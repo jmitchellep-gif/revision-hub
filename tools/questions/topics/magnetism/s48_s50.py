@@ -550,7 +550,7 @@ spot("S48-61", "P6.13", 2, "A straight wire passes through the page at right ang
       o("Right hand: first finger to the right, second finger into the page.", why="The motor effect uses the left hand. The right hand gives the opposite direction."),
       o("Right hand: first finger to the left, second finger into the page.", why="Two mistakes that happen to cancel: wrong hand and the field reversed. Use the left hand, first finger along the field (to the right)."),
       o("Left hand: first finger to the left, second finger into the page.", why="Line 1 is right: the field goes from north to south, which is to the right here.")],
-     "First finger = field, second finger = current. With the first finger to the right and the second into the page, the left thumb points towards the bottom of the page. The student swapped the two fingers.",
+     "The first finger is the field and the second finger is the current. With the first finger to the right and the second into the page, the left thumb points towards the bottom of the page. The student swapped the two fingers.",
      ["Fleming's left-hand rule"], carried=[3], practice=True)
 
 spot("S48-62", "P6.14", 2, "A student plans how to make a simple d.c. motor turn faster.",
@@ -1350,8 +1350,8 @@ spot("S50-61", "P6.16", 2, "A generator's coil makes 1800 rotations each minute.
      [o("Rotations each second = 1800 ÷ 60", True),
       o("Rotations each second = 1800 ÷ 3600", why="There are 60 seconds in a minute, not 3600. Divide by 60."),
       o("Rotations each second = 3600 ÷ 1800", why="There are 60 seconds in a minute, not 3600, and the rotations go on top: rotations ÷ seconds = 1800 ÷ 60."),
-      o("Rotations each second = 60 ÷ 1800", why="60 ÷ 1800 is the time for one rotation, in seconds. Rotations each second = rotations ÷ seconds = 1800 ÷ 60.")],
-     "A second is a sixtieth of a minute, so rotations each second = 1800 ÷ 60 = 30. The frequency is 30 Hz. 108 000 Hz is far too high for a generator.",
+      o("Rotations each second = 60 ÷ 1800", why="60 ÷ 1800 is the time for one rotation, in seconds. Divide the rotations by the seconds: rotations each second = 1800 ÷ 60.")],
+     "A second is a sixtieth of a minute.\nrotations each second = 1800 ÷ 60\n= 30\nThe frequency is 30 Hz. 108 000 Hz is far too high for a generator.",
      ["frequency", "generator"], carried=[1, 3], practice=True)
 
 spot("S50-62", "P6.16", 3, "A generator's coil makes 25 rotations each second. A student calculates how many times each second the induced voltage reverses direction.",

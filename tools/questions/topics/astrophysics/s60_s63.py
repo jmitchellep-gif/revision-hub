@@ -578,7 +578,7 @@ for b1, b, mE, mX in [("Eris (a dwarf planet)", "Eris", 41, 500), ("Triton (a mo
                       ("Oberon (a moon of Uranus)", "Oberon", 35, 1000), ("Rhea (a moon of Saturn)", "Rhea", 26, 1000)]:
     v.append({"b1": b1, "b": b, "mE": mE, "mX": mX, "answer": _r(10 * mE / mX)})
 numeric("S61-04", "P8.3", 3, "An astronaut can lift a box of mass up to {mE} kg on the Earth, where g = 10 N/kg. On {b1} she can lift a box of mass up to {mX} kg. The largest upward force she can exert is the same in both places. Calculate g on {b}.", "N/kg", v,
-        "Her largest force is the same in both places: {mE} × 10 = {mE}0 N. On {b} that force lifts {mX} kg. Weight = mass × g, so {mE}0 = {mX} × g and g = {mE}0 ÷ {mX} = {answer} N/kg.",
+        "Her largest force is the same in both places: the weight of {mE} kg on the Earth.\nW = m × g\nW = {mE} × 10\nW = {mE}0 N\nOn {b} that force lifts {mX} kg.\n{mE}0 = {mX} × g\ng = {mE}0 ÷ {mX}\ng = {answer} N/kg",
         ["gravitational field strength", "weight", "mass"], wrong_from=["10*mX/mE", "mE/mX", "mX/mE", "mE*10", "mX/10"],
         not_with=["S61-03"])
 
@@ -586,7 +586,7 @@ v = []
 for d in (8000, 12800, 16000, 32000, 64000, 128000):
     v.append({"ds": _n(d), "d": d, "answer": _r(10 * (6400 / d) ** 2)})
 numeric("S61-05", "P8.3", 3, "Above the Earth's surface, g × (distance from the Earth's centre)² has the same value at every distance. At the Earth's surface, 6400 km from its centre, g = 10 N/kg. Calculate g at {ds} km from the Earth's centre.", "N/kg", v,
-        "g × distance² is the same everywhere: 10 × 6400² = g × {ds}². So g = 10 × 6400² ÷ {ds}² = {answer} N/kg. g falls quickly with distance from the centre, but never reaches zero.",
+        "g × distance² is the same everywhere.\ng × {ds}² = 10 × 6400²\ng = 10 × 6400² ÷ {ds}²\ng = {answer} N/kg\ng falls quickly with distance from the centre, but never reaches zero.",
         ["gravitational field strength"], wrong_from=["64000/d", "10*d/6400", "10*d*d/40960000", "10-d/6400", "10*6400/(d*d)"],
         not_with=["S61-13", "S61-17", "S61-12"])
 
@@ -596,7 +596,7 @@ for We, Wx, body, b1, g in [(500, 39, "Triton", "Triton, a moon of Neptune,", 0.
                             (650, 53.3, "Eris", "Eris, a dwarf planet,", 0.82), (400, 9.2, "Dione", "Dione, a moon of Saturn,", 0.23)]:
     v.append({"We": We, "Wx": Wx, "Wes": _n(We), "Wxs": _n(Wx), "body": body, "b1": b1, "answer": g})
 numeric("S61-06", "P8.3", 3, "An object weighs {Wes} N on Earth, where g = 10 N/kg. On {b1} the same object weighs {Wxs} N. Calculate the gravitational field strength on {body}.", "N/kg", v,
-        "The mass is the same in both places. Put the Earth values into weight = mass × g and rearrange to find the mass. Then put that mass and the weight on {body} into weight = mass × g, and rearrange to find g.",
+        "The mass is the same in both places.\nPut the Earth values into weight = mass × g and rearrange to find the mass.\nThen put that mass and the weight on {body} into weight = mass × g, and rearrange to find g.",
         ["gravitational field strength", "weight", "mass"],
         wrong_from=["Wx/We", "We/Wx", "We/Wx*10", "Wx/(We*10)", "Wx/10", "We/10", "(We-Wx)/(We/10)"], not_with=["S61-20", "S61-03"])
 
@@ -656,7 +656,7 @@ cols("S61-11", "P8.3", 1, "What is the unit of each quantity? Choose one answer 
       ("Gravitational field strength", [o(_U[0], why="N is the unit of force. g is the force on each kilogram, so its unit is N/kg."),
                                         o(_U[1], why="kg is the unit of mass. g is the force on each kilogram: N/kg."), o(_U[2], True),
                                         o(_U[3], why="J is the unit of energy. g is in N/kg.")])],
-     "Weight in N, mass in kg, gravitational field strength in N/kg (newtons per kilogram). W = m × g: N = kg × N/kg.",
+     "Weight in N, mass in kg, gravitational field strength in N/kg (newtons per kilogram). In W = m × g, kg × N/kg gives N.",
      ["weight", "mass", "gravitational field strength"], not_with=["S61-16"])
 
 twotier("S61-12", "P8.3", 3, "The International Space Station orbits about 400 km above the Earth's surface. The Earth's radius is about 6400 km.",
@@ -685,7 +685,7 @@ twotier("S61-13", "P8.3", 3,
          o("g falls as the distance rises, which is what inversely proportional means.", why="Inversely proportional means more than 'one goes down as the other goes up': doubling one must halve the other.", sup="Yes"),
          o("10 × 6400 and 2.5 × 12 800 give the same value, so g × distance is constant.", why="Check it: 10 × 6400 = 64 000 but 2.5 × 12 800 = 32 000. The products are not the same.", sup="Yes"),
          o("Four readings are too few to show any pattern in the data.", why="Two pairs of readings are enough to test the idea, and the first two already fail it.", sup="There is not enough data to tell")],
-        "If g were inversely proportional to distance, g × distance would be constant. 10 × 6400 = 64 000 and 2.5 × 12 800 = 32 000, so it is not. g falls faster: doubling the distance makes it a quarter.",
+        "If g were inversely proportional to distance, g × distance would be constant.\n10 × 6400 = 64 000\n2.5 × 12 800 = 32 000\nThe products are not the same. g falls faster: doubling the distance makes it a quarter.",
         ["gravitational field strength"], not_with=["S61-05", "S61-17"])
 
 v = [{"which": "smallest", "where": "surface", "list": "the Earth 10 N/kg, Venus 8.9 N/kg, Mars 3.7 N/kg, the Moon 1.6 N/kg",
@@ -777,9 +777,9 @@ v = []
 for b1, b, m, dW, g in [("Ceres (a dwarf planet)", "Ceres", 50, 486, 0.28), ("Charon (a moon of Pluto)", "Charon", 100, 971, 0.29),
                         ("Oberon (a moon of Uranus)", "Oberon", 40, 386, 0.35), ("Dione (a moon of Saturn)", "Dione", 100, 977, 0.23),
                         ("Eris (a dwarf planet)", "Eris", 50, 459, 0.82), ("Enceladus (a moon of Saturn)", "Enceladus", 200, 1978, 0.11)]:
-    v.append({"b1": b1, "b": b, "m": m, "dW": dW, "answer": g})
+    v.append({"b1": b1, "b": b, "m": m, "dW": dW, "WE": 10 * m, "Wb": 10 * m - dW, "answer": g})
 numeric("S61-20", "P8.3", 3, "A {m} kg robot is taken from the Earth, where g = 10 N/kg, to {b1}. Its weight there is {dW} N less than its weight on the Earth. Calculate g on {b}.", "N/kg", v,
-        "Its mass stays the same. Weight on Earth = {m} × 10. Weight on {b} = {m} × 10 − {dW}. Then weight = mass × g on {b}: put in the weight there and {m} kg, then divide the weight by {m} to give g = {answer} N/kg.",
+        "Its mass stays the same, {m} kg.\nWeight on Earth = {m} × 10\n= {WE} N\nWeight on {b} = {WE} − {dW}\n= {Wb} N\nW = m × g\n{Wb} = {m} × g\ng = {Wb} ÷ {m}\ng = {answer} N/kg",
         ["gravitational field strength", "weight", "mass"],
         wrong_from=["dW/m", "10-m/dW", "10*m-dW", "10*m/dW", "dW/(10*m)"], not_with=["S61-06"])
 
@@ -877,7 +877,7 @@ spot("S61-61", "P8.3", 1, "g at the Earth's surface is 10 N/kg and at the Moon's
       o("Weight on Moon ÷ weight on Earth = 10 ÷ 1.6", why="Weight on the Moon is the smaller one, so this ratio must be less than 1. Weight on Earth ÷ weight on Moon = 10 ÷ 1.6."),
       o("Weight on Earth ÷ weight on Moon = 10 − 1.6", why="Taking away gives the difference in g, not how many times bigger. Divide: 10 ÷ 1.6."),
       o("Weight on Moon ÷ weight on Earth = 10 − 1.6", why="Two slips: the ratio is weight on Earth ÷ weight on Moon, and 'how many times' needs a division, 10 ÷ 1.6.")],
-     "With the same mass, weight is proportional to g. Weight on Earth ÷ weight on Moon = 10 ÷ 1.6 = 6.25: she weighs 6.25 times as much on Earth. Lines 3 and 4 are wrong only because of line 2.",
+     "With the same mass, weight is proportional to g. Weight on Earth ÷ weight on Moon is 10 ÷ 1.6 = 6.25: she weighs 6.25 times as much on Earth. Lines 3 and 4 are wrong only because of line 2.",
      ["weight", "gravitational field strength"], carried=[2, 3], practice=True)
 
 spot("S61-62", "P8.3", 2, "Above the Earth's surface, g × (distance from the Earth's centre)² stays the same. At the surface, 6400 km from the centre, g = 10 N/kg. A student calculates g at 12 800 km from the Earth's centre.",
@@ -886,7 +886,7 @@ spot("S61-62", "P8.3", 2, "Above the Earth's surface, g × (distance from the Ea
       o("So g is multiplied by 4.", why="Further from the centre, g gets smaller. Doubling the distance makes distance² four times bigger, so g is divided by 4."),
       o("So g is multiplied by 2.", why="Further from the centre, g gets smaller, not bigger. And with distance² in the rule, doubling the distance divides g by 4."),
       o("So g stays the same.", why="It is g × distance² that stays the same, not g. Doubling the distance divides g by 4.")],
-     "Doubling the distance makes distance² four times bigger, so g must be divided by 4: g = 10 ÷ 4 = 2.5 N/kg. Lines 3 and 4 are wrong only because of line 2.",
+     "Doubling the distance makes distance² four times bigger, so g must be divided by 4.\ng = 10 ÷ 4\ng = 2.5 N/kg\nLines 3 and 4 are wrong only because of line 2.",
      ["gravitational field strength"], carried=[2, 3], practice=True)
 
 spot("S61-63", "P8.3", 1, "A student explains why g at the Moon's surface is smaller than at the Earth's.",
@@ -1434,7 +1434,7 @@ _NW63 = {"S63-01": ["S63-02", "S63-03", "S63-05", "S63-06", "S63-09", "S63-16", 
          "S63-03": ["S63-04", "S63-05", "S63-06", "S63-08", "S63-09", "S63-14", "S63-19"]}
 _set("S63-02c", unit={"show": "days"},
      stem="{who} has an orbital radius of {r} and an orbital speed of {vs}. Calculate its time period in days. Give your answer to 3 significant figures.",
-     feedback="Put the numbers into v = 2πr ÷ T (r in m, v in m/s), then rearrange to find T in seconds. One day is 24 × 3600 = 86 400 s, so divide by 86 400 for days.")
+     feedback="Put the numbers into v = 2πr ÷ T (r in m, v in m/s), then rearrange to find T in seconds.\nOne day is 24 × 3600 = 86 400 s, so divide by 86 400 for days.")
 
 # ---- S63-03 r = vT / 2π: T in s / hours or minutes / days ----
 v = []
@@ -1481,7 +1481,7 @@ for q, tg, tu in [("The Moon's time period is {t}.", 27.3, "days"), ("A GPS sate
     Tg = float(tg)
     v.append({"q": q.replace("{t}", _tt(tg, tu)), "Tg": Tg, "answer": _r(Tg * _TS[tu])})
 numeric("S63-06", "P8.6", 1, "{q} What is this time period in seconds?", "s", v,
-        "Change times to seconds before using v = 2πr ÷ T: minutes × 60, hours × 3600, days × 24 × 3600 = 86 400, years × 365 × 86 400.",
+        "Change times to seconds before using v = 2πr ÷ T: minutes × 60, hours × 3600, days × 86 400 (24 × 3600), years × 365 × 86 400.",
         ["time period", "unit conversion"],
         wrong_from=["Tg*60", "Tg*3600", "Tg*86400", "Tg*1440", "Tg*24", "Tg*100", "Tg*365*24", "Tg/60"], not_with=["S63-17"])
 
@@ -1504,7 +1504,7 @@ for who, h, tg, tu in [("The International Space Station", 420, 92.8, "minutes")
     T = Tg * _TS[tu]
     v.append({"who": who, "hs": _n(h), "h": h, "Ts": _tt(tg, tu), "T": T, "Tg": Tg, "answer": _r4(2 * PI * (6370 + h) * 1000 / T)})
 numeric("S63-08", "P8.6", 3, "{who} orbits {hs} km above the Earth's surface. Its time period is {Ts}. The Earth's radius is 6370 km. Calculate its orbital speed. Give your answer to 3 significant figures.", "m/s", v,
-        "The orbital radius is measured from the Earth's centre: r = 6370 km + height. Change r to m and T to s, then v = 2πr ÷ T.",
+        "The orbital radius is measured from the Earth's centre: r = 6370 km + height.\nChange r to m and T to s, then v = 2πr ÷ T.",
         ["orbital speed", "orbital radius", "time period"],
         wrong_from=["2*3.141592653589793*h*1000/T", "2*3.141592653589793*(6370+h)/T", "2*3.141592653589793*(6370+h)*1000/Tg",
                     "2*3.141592653589793*6370*1000/T", "2*3.141592653589793*(6370-h)*1000/T", "3.141592653589793*(6370+h)*1000/T"],
@@ -1516,7 +1516,7 @@ for who, rtxt, R, vv in [("The International Space Station", "6.79 × 10⁶ m", 
                          ("A communications satellite", "1.44 × 10⁷ m", 1.44e7, 5250), ("A GPS satellite", "2.66 × 10⁷ m", 2.66e7, 3870)]:
     v.append({"who": who, "r": rtxt, "R": R, "v": vv, "vs": _n(vv), "answer": _r4(86400 / (2 * PI * R / vv))})
 numeric("S63-09", "P8.6", 3, "{who} has an orbital radius of {r} and an orbital speed of {vs} m/s. How many orbits does it make in one day (24 hours)? Give your answer to 3 significant figures.", "orbits", v,
-        "First find the time period: put the numbers into v = 2πr ÷ T, then rearrange to find T, in seconds. One day is 86 400 s, so the number of orbits = 86 400 ÷ T.",
+        "First find the time period: put the numbers into v = 2πr ÷ T, then rearrange to find T, in seconds.\nOne day is 86 400 s, so the number of orbits = 86 400 ÷ T.",
         ["time period", "orbital speed", "rearranging"],
         wrong_from=["2*3.141592653589793*R/v/86400", "1440/(2*3.141592653589793*R/v)", "24/(2*3.141592653589793*R/v)",
                     "86400/(3.141592653589793*R/v)", "86400/(R/v)", "3600/(2*3.141592653589793*R/v)"])
@@ -1554,7 +1554,7 @@ cols("S63-12", "P8.6", 2, "v = 2πr ÷ T. Choose the next line of working in eac
                o("r = 2π ÷ (3000 × 86 400)", why="That is upside down. Multiply both sides by 86 400, then divide by 2π."),
                o("r = 2π × 3000 × 86 400", why="Divide by 2π, don't multiply: r = 3000 × 86 400 ÷ 2π."),
                o("r = 3000 ÷ (2π × 86 400)", why="Multiply both sides by 86 400 first: 3000 × 86 400 = 2π × r.")])],
-     "Multiply both sides by T, then divide by 7600: T = 2π × 6.8 × 10⁶ ÷ 7600. Multiply both sides by 86 400, then divide by 2π: r = 3000 × 86 400 ÷ 2π.",
+     "Multiply both sides by T, then divide by 7600: T = 2π × 6.8 × 10⁶ ÷ 7600.\nMultiply both sides by 86 400, then divide by 2π: r = 3000 × 86 400 ÷ 2π.",
      ["rearranging", "orbital speed"])
 
 twotier("S63-13", "P8.6", 2, "Two moons orbit different planets. Each moon takes 2.0 days to complete one orbit. Moon A's orbital radius is twice moon B's.",
@@ -1606,16 +1606,16 @@ mcq("S63-16", "P8.6", 3, "The Moon's orbital radius is 3.84 × 10⁸ m and its t
      o("Using T in hours", why="27.3 days is 655.2 hours, and 2π × 3.84 × 10⁸ ÷ 655.2 = 3.68 × 10⁶ m/s, not 8.84 × 10⁷ m/s."),
      o("Leaving out 2 × π", why="With T in seconds, leaving out 2π gives 3.84 × 10⁸ ÷ 2 358 720 = 163 m/s, not 8.84 × 10⁷ m/s."),
      o("Using r ÷ 2", why="With T in seconds, half the radius gives about 511 m/s, not 8.84 × 10⁷ m/s.")],
-    "2π × 3.84 × 10⁸ ÷ 27.3 = 8.84 × 10⁷: the time was left in days. In seconds, T = 27.3 × 86 400 = 2 358 720 s, so v = 1020 m/s (about 1 km/s).",
+    "2π × 3.84 × 10⁸ ÷ 27.3 gives 8.84 × 10⁷: the time was left in days.\nT = 27.3 × 86 400\nT = 2 358 720 s\nv = 2πr ÷ T\nv = 2π × 3.84 × 10⁸ ÷ 2 358 720\nv = 1020 m/s (about 1 km/s)",
     ["orbital speed", "time period", "unit conversion"], not_with=["S63-17"])
 
 spot("S63-17", "P8.6", 2, "The Moon's orbital radius is 3.84 × 10⁸ m and its time period is 27.3 days. A student calculates its orbital speed.",
      ["v = 2 × π × r ÷ T", "= 2 × π × 3.84 × 10⁸ ÷ 27.3", "= 8.84 × 10⁷ m/s"], 1,
      [o("= 2 × π × 3.84 × 10⁸ ÷ 2 358 720", True),
-      o("= 2 × π × 3.84 × 10⁸ ÷ 98 280", why="27.3 × 3600 = 98 280 treats each day as an hour. One day is 24 × 3600 = 86 400 s."),
+      o("= 2 × π × 3.84 × 10⁸ ÷ 98 280", why="27.3 × 3600 treats each day as an hour. One day is 24 × 3600 = 86 400 s."),
       o("= π × 3.84 × 10⁸ ÷ 2 358 720", why="The time in seconds is right, but the distance round the orbit is 2 × π × r."),
       o("= π × 3.84 × 10⁸ ÷ 98 280", why="Two slips: keep 2 × π, and one day is 86 400 s, so 27.3 days = 2 358 720 s.")],
-     "T must be in seconds: 27.3 × 86 400 = 2 358 720 s. v = 2 × π × 3.84 × 10⁸ ÷ 2 358 720 = 1020 m/s. Leaving the time in days is a common exam mistake.",
+     "T must be in seconds.\nT = 27.3 × 86 400\nT = 2 358 720 s\nv = 2 × π × r ÷ T\nv = 2 × π × 3.84 × 10⁸ ÷ 2 358 720\nv = 1020 m/s\nLeaving the time in days is a common exam mistake.",
      ["orbital speed", "time period", "unit conversion"], carried=[2], not_with=["S63-16"])
 
 spot("S63-18", "P8.6", 3, "A BeiDou navigation satellite moves at 3780 m/s and takes 12.9 hours (46 440 s) to orbit the Earth once. The Earth's radius, R, is 6370 km. A student calculates the satellite's orbital radius, r, and its height above the Earth's surface, h.",
@@ -1624,14 +1624,14 @@ spot("S63-18", "P8.6", 3, "A BeiDou navigation satellite moves at 3780 m/s and t
       o("h = R − r", why="That gives a negative height: the orbit is far outside the Earth, so r is bigger than R. The height above the surface is r − R."),
       o("h = r − 6370", why="r is in metres, so R must be in metres too: 6370 km = 6.37 × 10⁶ m. The height above the surface is r − R."),
       o("h = 6370 − r", why="Two slips: r is bigger than R, so take R away from r, and R must be in metres (6.37 × 10⁶ m), like r.")],
-     "The orbital radius is measured from the Earth's centre, so the height above the surface is r − R = 2.79 × 10⁷ − 6.37 × 10⁶ = 2.15 × 10⁷ m (about 21 500 km).",
+     "The orbital radius is measured from the Earth's centre, so the height above the surface is r − R.\nh = r − R\nh = 2.79 × 10⁷ − 6.37 × 10⁶\nh = 2.15 × 10⁷ m (about 21 500 km)",
      ["orbital radius", "rearranging"], carried=[5, 6])
 
 mcq("S63-19", "P8.6", 2, "Satellite A: orbital radius 7.00 × 10⁶ m, time period 97.2 minutes. Satellite B: 2.66 × 10⁷ m, 12.0 hours. "
     "Satellite C: 4.22 × 10⁷ m, 24.0 hours. The Moon: 3.84 × 10⁸ m, 27.3 days. Which has the greatest orbital speed?",
     [o("Satellite A", True),
-     o("Satellite B", why="B: 2π × 2.66 × 10⁷ ÷ 43 200 = 3870 m/s. A: 2π × 7.00 × 10⁶ ÷ 5832 = 7540 m/s is faster."),
-     o("Satellite C", why="C: 2π × 4.22 × 10⁷ ÷ 86 400 = 3070 m/s. A: 2π × 7.00 × 10⁶ ÷ 5832 = 7540 m/s is faster."),
+     o("Satellite B", why="B: 2π × 2.66 × 10⁷ ÷ 43 200 = 3870 m/s. A is faster, at 7540 m/s."),
+     o("Satellite C", why="C: 2π × 4.22 × 10⁷ ÷ 86 400 = 3070 m/s. A is faster, at 7540 m/s."),
      o("The Moon", why="The Moon has the biggest orbit, but it takes 27.3 days: 2π × 3.84 × 10⁸ ÷ 2 358 720 = 1020 m/s, the slowest.")],
     "Work out v = 2πr ÷ T for each, with T in seconds: A 7540 m/s, B 3870 m/s, C 3070 m/s, the Moon 1020 m/s. The biggest orbit isn't the fastest.",
     ["orbital speed", "time period"], not_with=["S63-16", "S63-17"])
@@ -1653,17 +1653,17 @@ spot("S63-61", "P8.6", 1, "A geostationary satellite has an orbital radius of 4.
       o("v = 2 × π × T ÷ r", why="r and T are the wrong way round: v = 2 × π × r ÷ T."),
       o("v = π × r² ÷ T", why="π × r² is the area of the circle. The distance round it is 2 × π × r."),
       o("v = 2 × r ÷ T", why="2 × r is the diameter. The distance round the orbit is 2 × π × r.")],
-     "The distance round a circular orbit is 2 × π × r. v = 2 × π × 4.22 × 10⁷ ÷ 86 400 = 3070 m/s. Leaving out part of 2π is a common exam mistake.",
+     "The distance round a circular orbit is 2 × π × r.\nv = 2 × π × r ÷ T\nv = 2 × π × 4.22 × 10⁷ ÷ 86 400\nv = 3070 m/s\nLeaving out part of 2π is a common exam mistake.",
      ["orbital speed", "orbital radius"], carried=[1, 2], practice=True)
 
 spot("S63-62", "P8.6", 2, "Phobos, a moon of Mars, has an orbital radius of 9380 km and a time period of 7.65 hours. A student calculates its orbital speed in m/s.",
-     ["T = 7.65 × 3600", "= 27 540 s", "v = 2 × π × 9380 ÷ 27 540", "= 2.14 m/s"], 2,
+     ["T = 7.65 × 3600", "= 27 540 s", "v = 2 × π × r ÷ T", "v = 2 × π × 9380 ÷ 27 540", "= 2.14 m/s"], 3,
      [o("v = 2 × π × 9.38 × 10⁶ ÷ 27 540", True),
-      o("v = 2 × π × 9.38 × 10⁵ ÷ 27 540", why="1 km = 1000 m, so 9380 km = 9 380 000 m = 9.38 × 10⁶ m, not 9.38 × 10⁵ m."),
+      o("v = 2 × π × 9.38 × 10⁵ ÷ 27 540", why="1 km is 1000 m, so 9380 km = 9.38 × 10⁶ m, not 9.38 × 10⁵ m."),
       o("v = π × 9.38 × 10⁶ ÷ 27 540", why="The radius in metres is right, but the distance round the orbit is 2 × π × r."),
       o("v = π × 9.38 × 10⁵ ÷ 27 540", why="Two slips: keep 2 × π, and 9380 km = 9.38 × 10⁶ m.")],
-     "Lines 1 and 2 change the time to seconds correctly, but the radius must be in metres too: 9380 km = 9 380 000 m. v = 2 × π × 9.38 × 10⁶ ÷ 27 540 = 2140 m/s.",
-     ["orbital speed", "unit conversion"], carried=[3], practice=True)
+     "Lines 1 to 3 are right, but the radius must be in metres too.\n9380 km = 9 380 000 m\nv = 2 × π × 9.38 × 10⁶ ÷ 27 540\nv = 2140 m/s",
+     ["orbital speed", "unit conversion"], carried=[4], practice=True)
 
 spot("S63-63", "P8.6", 2, "The Earth's orbital radius is 1.50 × 10¹¹ m and its orbital speed is 29 800 m/s. A student calculates its time period in days.",
      ["v = 2 × π × r ÷ T", "29 800 = 2 × π × 1.50 × 10¹¹ ÷ T", "T = 2 × π × 1.50 × 10¹¹ ÷ 29 800", "T = 3.16 × 10⁷ s", "In days, T = 3.16 × 10⁷ ÷ 3600", "= 8780 days"], 4,
@@ -1671,7 +1671,7 @@ spot("S63-63", "P8.6", 2, "The Earth's orbital radius is 1.50 × 10¹¹ m and it
       o("In days, T = 3.16 × 10⁷ ÷ 24", why="There are 24 hours in a day, but T is in seconds, not hours. There are 24 × 3600 = 86 400 seconds in a day."),
       o("In days, T = 3.16 × 10⁷ ÷ 1440", why="1440 is the number of minutes in a day. There are 86 400 seconds in a day."),
       o("In days, T = 3.16 × 10⁷ ÷ 60", why="That changes seconds to minutes. There are 86 400 seconds in a day.")],
-     "Dividing by 3600 gives hours, not days. One day = 24 × 3600 = 86 400 s, so T = 3.16 × 10⁷ ÷ 86 400 = 366 days. Check: about one year.",
+     "Dividing by 3600 gives hours, not days. One day is 24 × 3600 = 86 400 s.\nT = 3.16 × 10⁷ ÷ 86 400\nT = 366 days\nCheck: about one year.",
      ["time period", "unit conversion"], carried=[5], practice=True)
 
 spot("S63-64", "P8.6", 2, "The Hubble Space Telescope has an orbital speed of 7590 m/s and a time period of 5730 s. A student calculates its orbital radius.",
@@ -1679,6 +1679,6 @@ spot("S63-64", "P8.6", 2, "The Hubble Space Telescope has an orbital speed of 75
      [o("r = 7590 × 5730 ÷ (2 × π)", True),
       o("r = 2 × π × 7590 ÷ 5730", why="Multiply both sides by 5730 first: 7590 × 5730 = 2 × π × r. Then divide by 2 × π."),
       o("r = 7590 ÷ (2 × π × 5730)", why="5730 should multiply 7590, not divide it: 7590 × 5730 = 2 × π × r."),
-      o("r = 2 × π × 5730 ÷ 7590", why="That is upside down. 7590 × 5730 = 2 × π × r, so r = 7590 × 5730 ÷ (2 × π).")],
-     "Multiply both sides of line 2 by 5730: 7590 × 5730 = 2 × π × r. Then divide by 2 × π: r = 7590 × 5730 ÷ (2 × π) = 6.92 × 10⁶ m. A radius of 10⁻⁷ m is clearly not sensible for an orbit.",
+      o("r = 2 × π × 5730 ÷ 7590", why="That is upside down: divide 7590 × 5730 by 2 × π.")],
+     "Multiply both sides of line 2 by 5730, then divide by 2 × π.\n7590 × 5730 = 2 × π × r\nr = 7590 × 5730 ÷ (2 × π)\nr = 6.92 × 10⁶ m\nA radius of 10⁻⁷ m is clearly not sensible for an orbit.",
      ["orbital radius", "rearranging"], carried=[3], practice=True)

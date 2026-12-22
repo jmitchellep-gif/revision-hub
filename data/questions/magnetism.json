@@ -6172,7 +6172,7 @@
      "answer": 2.5
     }
    ],
-   "feedback": "Field × distance is the same for every reading: 120 µT × 1 cm = 60 µT × 2 cm = 12 µT × 10 cm = 120. So at {d} cm the field is 120 ÷ {d} = {answer} µT.",
+   "feedback": "Field × distance is the same for every reading.\n120 × 1 = 120\n60 × 2 = 120\n12 × 10 = 120\nSo at {d} cm:\nfield × {d} = 120\nfield = 120 ÷ {d}\nfield = {answer} µT",
    "key_terms": [
     "magnetic field",
     "field strength"
@@ -9825,7 +9825,7 @@
      }
     ]
    },
-   "feedback": "First finger = field, second finger = current. With the first finger to the right and the second into the page, the left thumb points towards the bottom of the page. The student swapped the two fingers.",
+   "feedback": "The first finger is the field and the second finger is the current. With the first finger to the right and the second into the page, the left thumb points towards the bottom of the page. The student swapped the two fingers.",
    "key_terms": [
     "Fleming's left-hand rule"
    ],
@@ -15362,7 +15362,7 @@
       {
        "t": "2 V",
        "ok": false,
-       "why": "6 × 4 ÷ 12 = 2 V turns the ratio upside down. Turning faster gives a bigger peak, not a smaller one: 3 × 6 V = 18 V."
+       "why": "6 × 4 ÷ 12 gives 2 V, which turns the ratio upside down. Turning faster gives a bigger peak, not a smaller one: 3 × 6 V = 18 V."
       },
       {
        "t": "12 V",
@@ -15610,7 +15610,7 @@
      "answer": 5
     }
    ],
-   "feedback": "One rotation is one cycle, so the time period is {T} s. Frequency = 1 ÷ time period = 1 ÷ {T} = {answer} Hz.",
+   "feedback": "One rotation is one cycle, so the time period is {T} s.\nf = 1 ÷ T\nf = 1 ÷ {T}\nf = {answer} Hz",
    "key_terms": [
     "generator",
     "frequency",
@@ -15909,11 +15909,11 @@
      {
       "t": "Rotations each second = 60 ÷ 1800",
       "ok": false,
-      "why": "60 ÷ 1800 is the time for one rotation, in seconds. Rotations each second = rotations ÷ seconds = 1800 ÷ 60."
+      "why": "60 ÷ 1800 is the time for one rotation, in seconds. Divide the rotations by the seconds: rotations each second = 1800 ÷ 60."
      }
     ]
    },
-   "feedback": "A second is a sixtieth of a minute, so rotations each second = 1800 ÷ 60 = 30. The frequency is 30 Hz. 108 000 Hz is far too high for a generator.",
+   "feedback": "A second is a sixtieth of a minute.\nrotations each second = 1800 ÷ 60\n= 30\nThe frequency is 30 Hz. 108 000 Hz is far too high for a generator.",
    "key_terms": [
     "frequency",
     "generator"
@@ -18975,7 +18975,7 @@
       {
        "t": "It increases",
        "ok": false,
-       "why": "Power in = power out, so if the voltage goes up the current must go down: Vp × Ip = Vs × Is."
+       "why": "Power in equals power out (Vp × Ip = Vs × Is), so if the voltage goes up the current must go down."
       },
       {
        "t": "It stays the same",
@@ -19042,7 +19042,7 @@
       {
        "t": "It decreases",
        "ok": false,
-       "why": "Power in = power out, so if the voltage goes down the current must go up: Vp × Ip = Vs × Is."
+       "why": "Power in equals power out (Vp × Ip = Vs × Is), so if the voltage goes down the current must go up."
       },
       {
        "t": "It stays the same",
@@ -20447,7 +20447,7 @@
      "answer": 2000
     }
    ],
-   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, then rearrange to find Vs.",
+   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns:\nVp ÷ Vs = Np ÷ Ns\nPut in the three values you know, then rearrange to find Vs.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20533,7 +20533,7 @@
      "answer": 20
     }
    ],
-   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, then rearrange to find Vp.",
+   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns:\nVp ÷ Vs = Np ÷ Ns\nPut in the three values you know, then rearrange to find Vp.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20711,7 +20711,7 @@
      "answer": 60
     }
    ],
-   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, then rearrange to find Ns.",
+   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns:\nVp ÷ Vs = Np ÷ Ns\nPut in the three values you know, then rearrange to find Ns.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20802,7 +20802,7 @@
      "answer": 600
     }
    ],
-   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns. Put in the three values you know, then rearrange to find Np.",
+   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns:\nVp ÷ Vs = Np ÷ Ns\nPut in the three values you know, then rearrange to find Np.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20893,7 +20893,7 @@
      "answer": 50
     }
    ],
-   "feedback": "Put both voltages in the same unit first (kV × 1000 = V). Then put the values into Vp ÷ Vs = Np ÷ Ns and rearrange to find the turns you need. Check: the coil with more turns has the higher voltage.",
+   "feedback": "Put both voltages in the same unit first (multiply kV by 1000 to get V). Then put the values into Vp ÷ Vs = Np ÷ Ns and rearrange to find the turns you need. Check: the coil with more turns has the higher voltage.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20947,7 +20947,7 @@
      "why": "Two slips: the voltages are upside down, and 800 should multiply, not divide. Ns = 800 × 50 ÷ 200."
     }
    ],
-   "feedback": "Vp ÷ Vs = Np ÷ Ns, so 200 ÷ 50 = 800 ÷ Ns. Rearranged: Ns = 800 × 50 ÷ 200 = 200 turns. Check: 200 V down to 50 V needs a quarter of the turns.",
+   "feedback": "Put the numbers in first, then rearrange.\nVp ÷ Vs = Np ÷ Ns\n200 ÷ 50 = 800 ÷ Ns\nNs = 800 × 50 ÷ 200\nNs = 200 turns\nCheck: 200 V down to 50 V needs a quarter of the turns.",
    "key_terms": [
     "turns",
     "rearranging"
@@ -21091,7 +21091,7 @@
      }
     ]
    },
-   "feedback": "400 ÷ 20 = 1000 ÷ Ns, so Ns = 1000 × 20 ÷ 400 = 50 turns. Check: a step-down transformer must have fewer turns on the secondary, so 20 000 can't be right. Turning the ratio upside down is a common exam mistake.",
+   "feedback": "Vp ÷ Vs = Np ÷ Ns\n400 ÷ 20 = 1000 ÷ Ns\nNs = 1000 × 20 ÷ 400\nNs = 50 turns\nCheck: a step-down transformer must have fewer turns on the secondary, so 20 000 can't be right. Turning the ratio upside down is a common exam mistake.",
    "key_terms": [
     "turns",
     "rearranging",
@@ -21149,7 +21149,7 @@
      }
     ]
    },
-   "feedback": "Vp ÷ Vs = Np ÷ Ns, so 240 ÷ Vs = 2000 ÷ 100 and Vs = 240 × 100 ÷ 2000 = 12 V. Check: fewer secondary turns must give a lower voltage, so 4800 V can't be right.",
+   "feedback": "Vp ÷ Vs = Np ÷ Ns\n240 ÷ Vs = 2000 ÷ 100\nVs = 240 × 100 ÷ 2000\nVs = 12 V\nCheck: fewer secondary turns must give a lower voltage, so 4800 V can't be right.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -21191,7 +21191,7 @@
      {
       "t": "2500 ÷ 400 000 = 500 ÷ Ns",
       "ok": false,
-      "why": "1 kV = 1000 V, so 25 kV = 25 000 V, not 2500 V."
+      "why": "1 kV is 1000 V, so 25 kV is 25 000 V, not 2500 V."
      },
      {
       "t": "25 000 ÷ 400 = 500 ÷ Ns",
@@ -21205,7 +21205,7 @@
      }
     ]
    },
-   "feedback": "Both voltages must be in the same unit: 25 kV = 25 000 V and 400 kV = 400 000 V. Then 25 000 ÷ 400 000 = 500 ÷ Ns, so Ns = 500 × 400 000 ÷ 25 000 = 8000 turns.",
+   "feedback": "Both voltages must be in the same unit.\nVp = 25 000 V\nVs = 400 000 V\nVp ÷ Vs = Np ÷ Ns\n25 000 ÷ 400 000 = 500 ÷ Ns\nNs = 500 × 400 000 ÷ 25 000\nNs = 8000 turns",
    "key_terms": [
     "turns",
     "unit conversion",
@@ -21287,7 +21287,7 @@
      "answer": 30
     }
    ],
-   "feedback": "Input power = output power: Vp × Ip = Vs × Is. Put in the three values you know, then divide both sides by Vs to find Is.",
+   "feedback": "Input power = output power.\nVp × Ip = Vs × Is\nPut in the three values you know, then divide both sides by Vs to find Is.",
    "key_terms": [
     "input power",
     "output power",
@@ -21379,7 +21379,7 @@
      "answer": 20
     }
    ],
-   "feedback": "Input power = output power: Vp × Ip = Vs × Is. Put in the three values you know, then divide both sides by Vp to find Ip.",
+   "feedback": "Input power = output power.\nVp × Ip = Vs × Is\nPut in the three values you know, then divide both sides by Vp to find Ip.",
    "key_terms": [
     "input power",
     "output power",
@@ -21557,7 +21557,7 @@
      "answer": 240
     }
    ],
-   "feedback": "Input power = output power: Vp × Ip = Vs × Is. Put in the three values you know, then divide both sides by Is to find Vs. The turns aren't given, so use the power equation.",
+   "feedback": "Input power = output power.\nVp × Ip = Vs × Is\nPut in the three values you know, then divide both sides by Is to find Vs. The turns aren't given, so use the power equation.",
    "key_terms": [
     "input power",
     "output power",
@@ -21657,7 +21657,7 @@
      "answer": 4
     }
    ],
-   "feedback": "Two steps. First use Vp ÷ Vs = Np ÷ Ns to find the output voltage, Vs. Then input power = output power: put the values into Vp × Ip = Vs × Is and divide both sides by Vs to find Is. (The current changes by the turns ratio, the other way round from the voltage.)",
+   "feedback": "Two steps. First use Vp ÷ Vs = Np ÷ Ns to find the output voltage, Vs.\nThen input power equals output power: put the values into Vp × Ip = Vs × Is and divide both sides by Vs to find Is. (The current changes by the turns ratio, the other way round from the voltage.)",
    "key_terms": [
     "turns",
     "input power",
@@ -21874,7 +21874,7 @@
      }
     ]
    },
-   "feedback": "Compare the powers: input power = Vp × Ip = 230 × 0.50 = 115 W and output power = Vs × Is = 12 × 9.0 = 108 W. 108 ÷ 115 = 0.94, so the transformer is about 94% efficient: some energy is wasted, mostly by heating.",
+   "feedback": "Compare the powers.\ninput power = Vp × Ip\n= 230 × 0.50\n= 115 W\noutput power = Vs × Is\n= 12 × 9.0\n= 108 W\n108 ÷ 115 = 0.94, so the transformer is about 94% efficient: some energy is wasted, mostly by heating.",
    "key_terms": [
     "input power",
     "output power",
@@ -21917,7 +21917,7 @@
      {
       "t": "1100 × 30 = 400 × Is",
       "ok": false,
-      "why": "1 kV = 1000 V, so 11 kV = 11 000 V, not 1100 V."
+      "why": "1 kV is 1000 V, so 11 kV is 11 000 V, not 1100 V."
      },
      {
       "t": "1100 × 400 = 30 × Is",
@@ -21926,7 +21926,7 @@
      }
     ]
    },
-   "feedback": "11 kV = 11 000 V. 11 000 × 30 = 400 × Is, so Is = 11 000 × 30 ÷ 400 = 825 A. Check: stepping the voltage down makes the current bigger, so 0.825 A can't be right.",
+   "feedback": "Change kV to V first: 11 kV is 11 000 V.\nVp × Ip = Vs × Is\n11 000 × 30 = 400 × Is\nIs = 11 000 × 30 ÷ 400\nIs = 825 A\nCheck: stepping the voltage down makes the current bigger, so 0.825 A can't be right.",
    "key_terms": [
     "input power",
     "output power",
@@ -21985,7 +21985,7 @@
      }
     ]
    },
-   "feedback": "With voltages in V and current in A, the answer is in A: 0.125 A (125 mA). Check: power in = 240 × 0.125 = 30 W = 12 × 2.5 W out.",
+   "feedback": "With voltages in V and current in A, the answer is in A: 0.125 A (125 mA).\nCheck that power in equals power out.\npower in = 240 × 0.125\npower in = 30 W\npower out = 12 × 2.5\npower out = 30 W",
    "key_terms": [
     "input power",
     "output power",

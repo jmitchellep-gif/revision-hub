@@ -245,7 +245,7 @@ for d, tm in [(5.1, 15), (3.3, 10), (6.8, 20), (1.7, 5), (4.0, 12.5), (7.0, 20)]
     v.append({"band": 2, "D": d, "T": r6(tm / 1000), "dd": d, "tt": tm, "answer": r6(d / (tm / 1000)),
               "q": "Two microphones are placed %s m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads %s ms. Calculate the speed of sound." % (num(d), num(tm))})
 numeric("S73-10", "P3.25", 1, "{q}", "m/s", v,
-        "Speed = distance ÷ time, with the distance in metres and the time in seconds: 1 km = 1000 m and 1 ms = 0.001 s. Sound in air travels at about 330–340 m/s, so check your answer is close to that.",
+        "Speed = distance ÷ time, with the distance in metres and the time in seconds: 1 km is 1000 m and 1 ms is 0.001 s. Sound in air travels at about 330–340 m/s, so check your answer is close to that.",
         ["speed of sound", "distance", "time"], wrong_from=["T/D", "D*T", "dd/tt", "2*D/T", "D/(2*T)", "dd*tt", "D/tt", "dd/T"])
 split("S73-10", lambda v: v["band"], notes=("distance in m", "distance in km", "two microphones, time in ms"), levels=(1, 2, 2))
 
@@ -384,22 +384,22 @@ mcq("S73-20", "P3.25", 2, "A student improves her speed of sound experiment. She
     ["speed of sound", "reaction time", "accuracy"])
 
 spot("S73-21", "P3.25", 2, "A student stands 51 m from a wall and claps in time with the echoes. 20 intervals between claps take 6.0 s. She works out the speed of sound.",
-     ["Time for one interval = 6.0 ÷ 20", "= 0.30 s", "Distance travelled = 51 m", "Speed = 51 ÷ 0.30", "= 170 m/s"], 2,
+     ["Time for one interval = 6.0 ÷ 20", "= 0.30 s", "Distance travelled = 51 m", "Speed = distance ÷ time", "= 51 ÷ 0.30", "= 170 m/s"], 2,
      [o("Distance travelled = 2 × 51 m", True),
       o("Distance travelled = 51 ÷ 2 m", why="In one interval the sound goes to the wall and back, so it travels twice 51 m, not half."),
       o("Distance travelled = 20 × 51 m", why="20 is the number of intervals; the time line already used it. In one interval the sound goes to the wall and back: 2 × 51 m."),
       o("Distance travelled = 51 ÷ 20 m", why="20 is the number of intervals, already used to find the time for one. In one interval the sound goes there and back: 2 × 51 m.")],
-     "In one interval the sound travels to the wall and back: 2 × 51 = 102 m. Speed = 102 ÷ 0.30 = 340 m/s. Examiners report students forgetting to double the distance.",
-     ["echo", "speed of sound"], carried=[3, 4], not_with=["S73-11"])
+     "In one interval the sound travels to the wall and back.\nDistance = 2 × 51\nDistance = 102 m\nSpeed = distance ÷ time\nSpeed = 102 ÷ 0.30\nSpeed = 340 m/s\nExaminers report students forgetting to double the distance.",
+     ["echo", "speed of sound"], carried=[4, 5], not_with=["S73-11"])
 
 spot("S73-22", "P3.25", 2, "Two students stand 0.68 km apart. A bang takes 2.0 s to travel between them. One works out the speed of sound.",
-     ["Distance = 0.68 km", "= 68 m", "Speed = 68 ÷ 2.0", "= 34 m/s"], 1,
+     ["Distance = 0.68 km", "= 68 m", "Speed = distance ÷ time", "= 68 ÷ 2.0", "= 34 m/s"], 1,
      [o("= 680 m", True),
-      o("= 6800 m", why="1 km = 1000 m, so 0.68 km = 0.68 × 1000 = 680 m, not 6800 m."),
-      o("= 6.8 m", why="That divides by 10. 1 km = 1000 m, so multiply: 0.68 × 1000 = 680 m."),
+      o("= 6800 m", why="1 km is 1000 m, so 0.68 km is 680 m (0.68 × 1000), not 6800 m."),
+      o("= 6.8 m", why="That divides by 10. 1 km is 1000 m, so multiply: 0.68 × 1000 = 680 m."),
       o("= 0.00068 m", why="That divides by 1000. A kilometre is bigger than a metre, so multiply: 0.68 × 1000 = 680 m.")],
-     "0.68 km = 680 m, so speed = 680 ÷ 2.0 = 340 m/s. 34 m/s should look wrong: sound in air travels at about 340 m/s.",
-     ["speed of sound", "units"], carried=[2, 3], not_with=["S73-10"])
+     "Change km to m first.\nDistance = 0.68 × 1000\nDistance = 680 m\nSpeed = distance ÷ time\nSpeed = 680 ÷ 2.0\nSpeed = 340 m/s\n34 m/s should look wrong: sound in air travels at about 340 m/s.",
+     ["speed of sound", "units"], carried=[3, 4], not_with=["S73-10"])
 
 typed("S73-23", "P3.25", 1, "A student times a bang over the same distance five times. What should she work out from her five times before she calculates the speed of sound?", "One word or a short phrase",
       ["mean", "the mean", "average", "an average", "mean time", "the mean time", "average time", "the average time", "a mean", "mean of the times",
@@ -443,7 +443,7 @@ spot("S73-61", "P3.25", 2, "Two students stand 400 m apart. A bang takes 1.20 s 
       o("= 400 × 1.20", why="Speed = distance ÷ time, not distance × time."),
       o("= 2 × 400 ÷ 1.20", why="The bang travels once from one student to the other, so the distance isn't doubled. Only an echo goes there and back."),
       o("= 2 × 400 × 1.20", why="The distance isn't doubled (only an echo goes there and back), and speed = distance ÷ time, not distance × time.")],
-     "Speed = distance ÷ time = 400 ÷ 1.20 = 333 m/s. 0.003 m/s should look wrong: sound in air travels at about 330–340 m/s.",
+     "Speed = distance ÷ time\n= 400 ÷ 1.20\n= 333 m/s\n0.003 m/s should look wrong: sound in air travels at about 330–340 m/s.",
      ["speed of sound"], carried=[4], practice=True)
 spot("S73-62", "P3.25", 2, "A student plans how to measure the speed of sound using echoes.",
      ["Measure the distance to a tall wall with a trundle wheel.", "Stand 10 m from the wall so the echo is loud.",
@@ -557,7 +557,7 @@ mcq("S74-06", "P3.27", 1, "On an oscilloscope trace of a sound, one complete wav
      o("The time for half of one wave", why="4 squares cover one complete wave, crest to the next crest, so 8 ms is the time for a whole wave: the time period."),
      o("The time shown across the whole screen", why="The screen is 10 squares across, so it shows 10 × 2 ms = 20 ms. 4 squares cover one complete wave, so 8 ms is the time period."),
      o("The time the sound takes to arrive", why="The trace doesn't show when the sound reached the microphone. 4 squares cover one complete wave, so 8 ms is the time period.")],
-    "Squares for one complete wave × time base = the time period, T, the time for one complete wave. Then frequency f = 1 ÷ T, with T in seconds: 8 ms = 0.008 s, so f = 125 Hz.",
+    "Squares for one complete wave × time base gives the time period, T, the time for one complete wave.\nThen use f = 1 ÷ T, with T in seconds.\nT = 8 ÷ 1000\nT = 0.008 s\nf = 1 ÷ 0.008\nf = 125 Hz",
     ["time period", "time base", "oscilloscope"])
 
 MS = {"ms": 0.001, "µs": 0.000001}
@@ -576,7 +576,7 @@ for n, tb in [(4, 50), (5, 20), (2, 100), (4, 10), (2.5, 20), (4, 25)]:
     v.append({"band": 2, "N": n, "NT": n, "K": 1, "tb": tb, "tu": "µs", "S": 0.000001, "answer": r6(1 / T),
               "q": "On an oscilloscope trace of a sound, one complete wave spans %s squares across the screen. The time base is %s µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound." % (num(n), num(tb))})
 numeric("S74-10", "P3.27", 1, "{q}", "Hz", v,
-        "Time period T = squares for one complete wave × time base. Change ms or µs to seconds, then f = 1 ÷ T. Reading across several waves and dividing by the number of waves is more accurate.",
+        "The time period, T, is squares for one complete wave × time base. Change ms or µs to seconds, then f = 1 ÷ T. Reading across several waves and dividing by the number of waves is more accurate.",
         ["time period", "time base", "frequency"],
         wrong_from=["1/(N*tb)", "N*tb*S", "1/(NT*tb*S)", "1/(10*tb*S)", "1/(tb*S)", "1/(N*tb*0.001)", "N*tb", "2/(N*tb*S)", "1/(2*N*tb*S)"])
 split("S74-10", lambda v: v["band"], notes=("one wave, ms", "several waves, ms", "time base in µs"), levels=(1, 2, 3))
@@ -600,7 +600,7 @@ v = []
 for n, tb in [(4, 0.5), (5, 2), (2.5, 2), (4, 5), (5, 0.2), (2, 2.5)]:
     v.append({"N": n, "tb": tb, "ns": num(n), "tbs": num(tb), "answer": r6(n * tb * 0.001)})
 numeric("S74-12", "P3.27", 2, "On an oscilloscope trace of a sound, one complete wave spans {ns} squares across the screen. The time base is {tbs} ms per square. What is the time period of the sound, in seconds?", "s", v,
-        "Time period = squares for one complete wave × time base, in ms. Then change to seconds: 1 ms = 0.001 s, so divide by 1000.",
+        "Time period = squares for one complete wave × time base, in ms. Then change to seconds: 1 ms is 0.001 s, so divide by 1000.",
         ["time period", "time base", "millisecond"], wrong_from=["N*tb", "N*tb/100", "N*tb/10000", "1000/(N*tb)", "tb/1000", "10*tb/1000", "N/tb/1000"],
         not_with=["S74-10", "S74-06"])
 
@@ -609,7 +609,7 @@ mcq("S74-13", "P3.27", 1, "A student has a steady trace of a sound on an oscillo
      o("Count the squares across one complete wave and divide by the time base", why="The time base is the time per square, so the time for one wave is squares × time per square, not squares ÷ time base."),
      o("Count the squares across the whole screen and multiply by the time base", why="That gives the time for the whole screen, which may hold several waves. The period is the time for one complete wave."),
      o("Count the squares across the whole screen and divide by the time base", why="Use one complete wave, not the whole screen, and multiply: squares × time per square.")],
-    "Time period = number of squares for one complete wave × time base (time per square). Measuring across several waves and dividing by the number of waves is more accurate. Then f = 1 ÷ T.",
+    "The time period is the number of squares for one complete wave × time base (time per square). Measuring across several waves and dividing by the number of waves is more accurate. Then f = 1 ÷ T.",
     ["time period", "time base", "oscilloscope"], not_with=["S74-06"])
 
 multi("S74-14", "P3.27", 2, "A student uses an oscilloscope to find the frequency of the note from a tuning fork. Which of these are part of a good method? Choose all that apply.",
@@ -623,35 +623,35 @@ multi("S74-14", "P3.27", 2, "A student uses an oscilloscope to find the frequenc
       ["microphone", "time base", "time period", "frequency"], not_with=["S74-04", "S74-13"])
 
 spot("S74-15", "P3.27", 2, "On an oscilloscope trace of a sound, one complete wave spans 5 squares. The time base is 0.2 ms per square. A student works out the frequency.",
-     ["Squares for one wave = 5", "T = 5 × 0.2 ms", "= 1.0 ms", "= 0.01 s", "f = 1 ÷ 0.01", "= 100 Hz"], 3,
+     ["Squares for one wave = 5", "T = 5 × 0.2 ms", "= 1.0 ms", "= 0.01 s", "f = 1 ÷ T", "f = 1 ÷ 0.01", "= 100 Hz"], 3,
      [o("= 0.001 s", True),
-      o("= 0.1 s", why="1 ms = 0.001 s, so 1.0 ms = 0.001 s, not 0.1 s."),
+      o("= 0.1 s", why="1 ms is 0.001 s, so 1.0 ms is 0.001 s, not 0.1 s."),
       o("= 1000 s", why="A millisecond is a thousandth of a second, so divide by 1000: 1.0 ms = 0.001 s."),
-      o("= 0.0001 s", why="That divides by 10 000. 1 ms = 0.001 s, so 1.0 ms = 0.001 s.")],
-     "1 ms = 0.001 s, so T = 0.001 s and f = 1 ÷ 0.001 = 1000 Hz. Examiners report the milli prefix as a common lost mark.",
-     ["time period", "millisecond", "frequency"], carried=[4, 5], not_with=["S74-10", "S74-12"])
+      o("= 0.0001 s", why="That divides by 10 000. 1 ms is 0.001 s, so 1.0 ms is 0.001 s.")],
+     "1 ms is 0.001 s.\nT = 1.0 ÷ 1000\nT = 0.001 s\nf = 1 ÷ T\nf = 1 ÷ 0.001\nf = 1000 Hz\nExaminers report the milli prefix as a common lost mark.",
+     ["time period", "millisecond", "frequency"], carried=[5, 6], not_with=["S74-10", "S74-12"])
 
 spot("S74-16", "P3.27", 2, "An oscilloscope screen is 10 squares across. The trace shows exactly 2 complete waves across the screen. The time base is 0.5 ms per square. A student works out the frequency.",
-     ["Squares for one complete wave = 10", "T = 10 × 0.5 ms", "= 5 ms", "= 0.005 s", "f = 1 ÷ 0.005", "= 200 Hz"], 0,
+     ["Squares for one complete wave = 10", "T = 10 × 0.5 ms", "= 5 ms", "= 0.005 s", "f = 1 ÷ T", "f = 1 ÷ 0.005", "= 200 Hz"], 0,
      [o("Squares for one complete wave = 5", True),
       o("Squares for one complete wave = 2", why="2 is the number of waves, not squares. 2 waves across 10 squares means each wave spans 10 ÷ 2 = 5 squares."),
       o("Squares for one complete wave = 20", why="That multiplies instead of dividing. 2 waves share 10 squares, so each spans 5."),
       o("Squares for one complete wave = 2.5", why="That would be 4 waves. 2 waves across 10 squares means 10 ÷ 2 = 5 squares each.")],
-     "The whole screen holds 2 waves, so one wave spans 5 squares: T = 5 × 0.5 ms = 2.5 ms = 0.0025 s and f = 400 Hz. Examiners report students using the whole screen width instead of one wave.",
-     ["time period", "time base", "frequency"], carried=[1, 2, 3, 4, 5])
+     "The whole screen holds 2 waves, so one wave spans 5 squares.\nT = 5 × 0.5 ms\nT = 2.5 ms\nT = 0.0025 s\nf = 1 ÷ T\nf = 1 ÷ 0.0025\nf = 400 Hz\nExaminers report students using the whole screen width instead of one wave.",
+     ["time period", "time base", "frequency"], carried=[1, 2, 3, 5, 6])
 
 v = []
 for F, tb in [(500, 0.5), (250, 1), (1000, 0.2), (2000, 0.1), (200, 2), (400, 0.5)]:
     v.append({"F": F, "tb": tb, "Fs": num(F), "tbs": num(tb), "answer": r6(1000 / (F * tb))})
 numeric("S74-17", "P3.27", 3, "A tuning fork gives a note of {Fs} Hz. A microphone picks it up and an oscilloscope displays the trace, with the time base at {tbs} ms per square. How many squares across the screen does one complete wave span?", "squares", v,
-        "f = 1 ÷ T gives the period in seconds; change it to ms (× 1000). Squares for one wave = period ÷ time base. For 500 Hz: T = 0.002 s = 2 ms, and 2 ms ÷ 0.5 ms per square = 4 squares.",
+        "f = 1 ÷ T gives the period in seconds; change it to ms (× 1000).\nSquares for one wave = period ÷ time base.\nFor 500 Hz the period is 0.002 s, which is 2 ms, and 2 ms ÷ 0.5 ms per square gives 4 squares.",
         ["time period", "time base", "frequency"], wrong_from=["F*tb/1000", "1/(F*tb)", "F*tb", "1000*tb/F", "10/(F*tb)", "2000/(F*tb)"])
 
 v = []
 for F, tb in [(500, 1), (1000, 0.5), (250, 2), (400, 0.5), (2000, 0.2), (200, 5)]:
     v.append({"F": F, "tb": tb, "Fs": num(F), "tbs": num(tb), "answer": r6(F * 10 * tb / 1000)})
 numeric("S74-18", "P3.27", 3, "A steady note of {Fs} Hz is displayed on an oscilloscope screen that is 10 squares across. The time base is {tbs} ms per square. How many complete waves are shown across the screen?", "waves", v,
-        "The whole screen shows 10 × time base of time. Each wave lasts T, from f = 1 ÷ T. Waves on screen = screen time ÷ T. For 500 Hz at 1 ms per square: 10 ms ÷ 2 ms = 5 waves.",
+        "The whole screen shows 10 × time base of time. Each wave lasts T, from f = 1 ÷ T.\nWaves on screen = screen time ÷ T.\nFor 500 Hz at 1 ms per square: 10 ms ÷ 2 ms = 5 waves.",
         ["time period", "time base", "frequency"], wrong_from=["F*tb/1000", "F*tb", "1000/(F*tb)", "10000/(F*tb)", "F*10*tb", "F*tb/100"],
         not_with=["S74-17"])
 
@@ -670,7 +670,7 @@ for k, n, tb, tu in [(1, 4, 10, "µs"), (2, 5, 4, "ms"), (2, 5, 20, "µs"), (1, 
     rows.append({"wv": WV[k].format(n=num(n)), "tbs": num(tb), "tu": tu, "note": " (1 µs = 0.000 001 s)" if tu == "µs" else "",
                  "opts": grid4(f, wf, wnote)})
 tmcq("S74-19", "P3.27", 3, "A microphone picks up a sound and an oscilloscope displays it. {wv}. The time base is {tbs} {tu} per square{note}. What is the frequency, and can a healthy young person hear the sound?",
-     rows, "T = squares for one complete wave × time base, in seconds (1 ms = 0.001 s, 1 µs = 0.000 001 s); then f = 1 ÷ T. Compare with the range of human hearing, 20 Hz to 20 000 Hz.",
+     rows, "T = squares for one complete wave × time base, in seconds (1 ms is 0.001 s, 1 µs is 0.000 001 s).\nThen f = 1 ÷ T. Compare with the range of human hearing, 20 Hz to 20 000 Hz.",
      ["time period", "frequency", "range of hearing"])
 
 # ---------------- P3.28 pitch and frequency ----------------
@@ -821,13 +821,13 @@ spot("S74-30", "P3.29", 2, "A student compares the traces of a quiet and a loud 
 
 # ---------------- S74 Spot the error practice set ----------------
 spot("S74-61", "P3.27", 2, "On an oscilloscope trace, one complete wave spans 4 squares. The time base is 5 ms per square. A student works out the frequency.",
-     ["T = 4 × 5 ms", "= 20 s", "f = 1 ÷ 20", "= 0.05 Hz"], 1,
+     ["T = 4 × 5 ms", "= 20 s", "f = 1 ÷ T", "f = 1 ÷ 20", "= 0.05 Hz"], 1,
      [o("= 0.02 s", True),
-      o("= 0.2 s", why="1 ms = 0.001 s, so 20 ms = 0.020 s, not 0.2 s."),
+      o("= 0.2 s", why="1 ms is 0.001 s, so 20 ms is 0.020 s, not 0.2 s."),
       o("= 2 s", why="20 ms is 20 thousandths of a second: 0.02 s."),
       o("= 0.002 s", why="That divides by 10 000. 20 ms ÷ 1000 = 0.02 s.")],
-     "20 ms = 0.02 s, so f = 1 ÷ 0.02 = 50 Hz. A frequency of 0.05 Hz would be far below the range of hearing, which should look wrong for a sound on a trace.",
-     ["time period", "millisecond", "frequency"], carried=[2, 3], practice=True)
+     "Change ms to s first.\nT = 20 ÷ 1000\nT = 0.02 s\nf = 1 ÷ T\nf = 1 ÷ 0.02\nf = 50 Hz\nA frequency of 0.05 Hz would be far below the range of hearing, which should look wrong for a sound on a trace.",
+     ["time period", "millisecond", "frequency"], carried=[3, 4], practice=True)
 spot("S74-62", "P3.26", 3, "A student explains how to see fewer waves on an oscilloscope screen without changing the sound.",
      ["The microphone turns the sound into a changing voltage.", "Across the screen is time; up the screen is voltage.",
       "Each square across shows a set time, chosen by the time base.", "So turn the time base up to more ms per square."], 3,
@@ -846,10 +846,10 @@ spot("S74-63", "P3.29", 1, "A student describes what happens when a singer sings
      "Loudness depends on amplitude: a louder note means a bigger amplitude, so taller waves on the trace. The same note means the same frequency and pitch.",
      ["loudness", "amplitude", "pitch"], practice=True)
 spot("S74-64", "P3.27", 2, "The trace of a note shows 3 complete waves across 6 squares. The time base is 1 ms per square. A student works out the frequency.",
-     ["Squares for one wave = 6 × 3", "= 18", "T = 18 × 1 ms", "= 0.018 s", "f = 1 ÷ 0.018", "= 56 Hz"], 0,
+     ["Squares for one wave = 6 × 3", "= 18", "T = 18 × 1 ms", "= 0.018 s", "f = 1 ÷ T", "f = 1 ÷ 0.018", "= 56 Hz"], 0,
      [o("Squares for one wave = 6 ÷ 3", True),
       o("Squares for one wave = 3 ÷ 6", why="That gives waves per square, not squares per wave. 3 waves share 6 squares: 6 ÷ 3 = 2."),
       o("Squares for one wave = 6 + 3", why="Adding has no meaning here. 3 waves share 6 squares, so each wave spans 6 ÷ 3 = 2."),
       o("Squares for one wave = 6 − 3", why="3 waves share 6 squares, so each wave spans 6 ÷ 3 = 2 squares.")],
-     "3 waves across 6 squares means each wave spans 2 squares: T = 2 × 1 ms = 0.002 s and f = 1 ÷ 0.002 = 500 Hz. Measuring across several waves and dividing is the accurate way to read the period.",
-     ["time period", "time base", "frequency"], carried=[1, 2, 3, 4, 5], practice=True)
+     "3 waves across 6 squares means each wave spans 2 squares.\nT = 2 × 1 ms\nT = 0.002 s\nf = 1 ÷ T\nf = 1 ÷ 0.002\nf = 500 Hz\nMeasuring across several waves and dividing is the accurate way to read the period.",
+     ["time period", "time base", "frequency"], carried=[1, 2, 3, 5, 6], practice=True)

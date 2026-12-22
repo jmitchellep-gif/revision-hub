@@ -73,7 +73,7 @@ mcq("S42-25", "P5.17", 2,
      o("{w1}", why="{c} °C is {c} + 273 = {ck} K. Compare that with the probe's {k} K: the difference is the other way round."),
      o("{w2}", why="That compares {k} with {c} as if they were on the same scale. Change {c} °C to kelvin first: {ck} K."),
      o("{w3}", why="That compares {k} with {c} as if they were on the same scale. Change {c} °C to kelvin first: {ck} K, then compare with {k} K.")],
-    "Put both readings on one scale before comparing: {c} °C = {c} + 273 = {ck} K. The probe reads {k} K, a difference of {d} K.",
+    "Put both readings on one scale before comparing.\nTemperature in K = temperature in °C + 273\n= {c} + 273\n= {ck} K\nThe probe reads {k} K, a difference of {d} K.",
     ["kelvin", "Celsius"], variants=v, not_with=["S42-21"])
 
 twotier("S42-26", "P5.17", 2,
@@ -87,7 +87,7 @@ twotier("S42-26", "P5.17", 2,
          o("−9 °C should be 9 + 273, which is 282 K.", why="The minus sign belongs to the temperature: −9 + 273 = 264 K.", sup="No: the kelvin values are wrong"),
          o("6 °C should be 273 − 6, which is 267 K.", why="To change °C to kelvin, add 273: 6 + 273 = 279 K.", sup="No: the kelvin values are wrong"),
          o("A fall of 15 °C is a fall of 15 + 273, which is 288 K.", why="273 is added only when converting a temperature, not a change in temperature. A fall of 15 °C is a fall of 15 K.", sup="No: the fall is wrong")],
-        "Add 273 to change each temperature to kelvin: 6 °C = 279 K and −9 °C = 264 K. One kelvin is the same size as one degree Celsius, so the fall is 15 K either way.",
+        "Add 273 to change each temperature to kelvin.\n6 °C = 279 K\n−9 °C = 264 K\nOne kelvin is the same size as one degree Celsius, so the fall is 15 K either way.",
         ["kelvin", "Celsius", "temperature change"], not_with=["S42-11"])
 
 v = [{"what": "normal room temperature", "k": "293 K", "a": "20 K", "b": "253 K", "c": "−253 K",

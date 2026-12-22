@@ -381,7 +381,7 @@ for b, desc, E, outs, kj in [
         d["wd"] = _r(ans / 1000)
     v.append(d)
 numeric("S30-22", "P4.3", 1, "{desc}", "J", v,
-        "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So the missing amount = energy supplied − all the other outputs. Use the same unit for every value (1 kJ = 1000 J).",
+        "Energy is conserved: the energy supplied equals the total of all the energy transferred out.\nSo the missing amount = energy supplied − all the other outputs. Use the same unit for every value: 1 kJ is 1000 J.",
         ["conservation of energy", "dissipated"], wrong_from=["wa", "wb", "wc", "wd"])
 _split_by("S30-22", notes=("one output to take away", "two or more outputs to take away", "kJ and J mixed"), levels=(1, 2, 3))
 _item("S30-22a")["tests"]["wrong_from"] = ["wa"]
@@ -406,7 +406,7 @@ for K0, G, K1 in [(2000, 48000, 41000), (5000, 60000, 58000), (1200, 30000, 2750
 numeric("S30-24", "P4.3", 3,
         "A roller-coaster car is moving at the top of a slope, with {K0} J in its kinetic store. As it goes down the slope, its gravitational store decreases by {G} J. At the bottom, its kinetic store is {K1} J. How much energy has been dissipated by friction and air resistance on the way down?",
         "J", v,
-        "Energy is conserved. Energy at the start (kinetic + the gravitational energy lost) = energy at the end (kinetic) + energy dissipated. So dissipated = starting kinetic + gravitational energy lost − final kinetic.",
+        "Energy is conserved. The energy at the start (kinetic + the gravitational energy lost) equals the energy at the end (kinetic) + energy dissipated.\nSo energy dissipated = starting kinetic + gravitational energy lost − final kinetic.",
         ["conservation of energy", "dissipated", "kinetic store"], wrong_from=["g-b", "b-a", "a+g"])
 
 twotier("S30-25", "P4.3", 2,
@@ -544,7 +544,7 @@ spot("S30-63", "P4.3", 2, "A ball hits a wall with 20 J in its kinetic store. It
       o("Energy dissipated = 14 − 20", why="That gives a negative answer. The ball has less energy afterwards, so take the smaller value from the larger: 20 − 14."),
       o("Energy dissipated = 20 ÷ 14", why="Dividing gives a ratio, not an amount of energy. The energy dissipated is the difference: 20 − 14."),
       o("Energy dissipated = 14 ÷ 20", why="That is the fraction kept, not an amount of energy. The energy dissipated is the difference: 20 − 14.")],
-     "Energy is conserved: 20 J before = 14 J after + energy dissipated. So 20 − 14 = 6 J was dissipated, mostly to thermal stores.",
+     "Energy is conserved: the 20 J before equals the 14 J after plus the energy dissipated.\nEnergy dissipated = 20 − 14\n= 6 J\nMost of it goes to thermal stores.",
      ["conservation of energy", "dissipated"], carried=[3], practice=True)
 
 spot("S30-64", "P4.3", 2, "A battery-powered fan is switched on. A student writes about the energy.",
@@ -638,8 +638,8 @@ _split_by("S31-03", notes=("efficiency as a decimal", "efficiency as a percentag
 _item("S31-03a")["tests"]["wrong_from"] = ["wa", "wc"]
 _item("S31-03b")["tests"]["wrong_from"] = ["wa", "wb", "wc"]
 _item("S31-03a")["feedback"] = "Efficiency = useful energy output ÷ total energy supplied. Put the numbers in, then multiply both sides by the energy supplied. The useful energy must be less than the energy supplied."
-_item("S31-03b")["feedback"] = "Change the percentage to a decimal first (40% = 0.40). Then efficiency = useful energy output ÷ total energy supplied: put the numbers in, then multiply both sides by the energy supplied."
-_item("S31-03c")["feedback"] = "First the useful energy: put the numbers into efficiency = useful energy output ÷ total energy supplied (efficiency as a decimal), then rearrange. Then wasted energy = energy supplied − useful energy. Don't stop at the useful energy."
+_item("S31-03b")["feedback"] = "Change the percentage to a decimal first: 40% is 0.40. Then efficiency = useful energy output ÷ total energy supplied: put the numbers in, then multiply both sides by the energy supplied."
+_item("S31-03c")["feedback"] = "First the useful energy: put the numbers into efficiency = useful energy output ÷ total energy supplied (efficiency as a decimal), then rearrange.\nThen wasted energy = energy supplied − useful energy. Don't stop at the useful energy."
 
 v = []
 for dev, p, U, form in [("A lamp", 20, 36, "by light"), ("An electric motor", 75, 1200, "to the kinetic store of its load"),
@@ -702,7 +702,7 @@ twotier("S31-08", "P4.4", 2,
          o("B transfers more useful energy, so it is more efficient.", why="Efficiency compares the useful energy with the energy supplied, not the useful energy alone. B's fraction is smaller.", sup="Motor B"),
          o("Efficiency depends only on how much useful energy comes out.", why="Efficiency is a fraction: useful energy ÷ energy supplied. The amount alone doesn't decide it.", sup="Motor B"),
          o("Each motor wastes the same fraction of its energy supply.", why="A wastes 120 of 200 J (60%); B wastes 700 of 1000 J (70%). Those fractions are different.", sup="They are equally efficient")],
-        "Efficiency compares useful output with energy supplied. A: 80 ÷ 200 × 100% = 40%. B: 300 ÷ 1000 × 100% = 30%. A is more efficient, even though B gives more useful energy.",
+        "Efficiency compares useful output with energy supplied.\nA: 80 ÷ 200 × 100% = 40%\nB: 300 ÷ 1000 × 100% = 30%\nA is more efficient, even though B gives more useful energy.",
         ["efficiency", "useful energy"])
 
 multi("S31-09", "P4.4", 2, "An electric motor has an efficiency of 15%. Which statements are true? Choose all that apply.",
@@ -720,7 +720,7 @@ spot("S31-10", "P4.4", 2, "An electric motor is supplied with 2.0 kJ of energy. 
       o("= 2000 ÷ 1500 × 100%", why="The units now match, but that is supplied ÷ useful, which gives over 100%. Useful energy goes on top."),
       o("= 1.5 ÷ 2000 × 100%", why="That changes 1500 J into kJ but leaves 2000 in J. Both energies must be in the same unit."),
       o("= 2000 ÷ 1.5 × 100%", why="Upside down, and the units are mixed. Use useful ÷ supplied, both in J: 1500 ÷ 2000.")],
-     "The energies must be in the same unit: 2.0 kJ = 2000 J. Efficiency = 1500 ÷ 2000 × 100% = 75%. An answer over 100% always means a mistake.",
+     "The energies must be in the same unit.\n2.0 kJ = 2000 J\nEfficiency = 1500 ÷ 2000 × 100%\n= 75%\nAn answer over 100% always means a mistake.",
      ["efficiency", "kilojoule"], carried=[2])
 
 
@@ -762,7 +762,7 @@ for dev, wi, E, wu in [("an electric motor", 50, 2000, 15), ("a lamp", 40, 800, 
 numeric("S31-22", "P4.5", 3,
         "In a Sankey diagram for {dev}, the input arrow is {wi} mm wide and stands for {E} J. The useful energy arrow is {wu} mm wide. How much energy does the useful arrow stand for?",
         "J", v,
-        "The diagram is drawn to scale. Energy per mm = input energy ÷ input width; then useful energy = useful width × energy per mm.",
+        "The diagram is drawn to scale.\nEnergy per mm = input energy ÷ input width\nUseful energy = useful width × energy per mm",
         ["Sankey diagram", "useful energy"], wrong_from=["e-e*wu/wi", "e*wi/wu", "e/wi", "wu"])
 
 twotier("S31-23", "P4.5", 2,
@@ -847,7 +847,7 @@ spot("S31-27", "P4.5", 2, "A motor is supplied with 500 J and transfers 350 J us
       o("Wasted energy = 350 − 500", why="That gives a negative energy. Wasted = energy supplied − useful energy: 500 − 350."),
       o("Wasted energy = 500 ÷ 350", why="Dividing gives a ratio, not an amount of energy. Wasted = energy supplied − useful energy."),
       o("Wasted energy = 350 ÷ 500", why="That is the efficiency (0.7), not the wasted energy. Wasted = energy supplied − useful energy.")],
-     "Useful + wasted = energy supplied, so wasted = 500 − 350 = 150 J, an arrow 15 small squares wide. The wasted arrow can never be wider than the input arrow.",
+     "Energy supplied = useful + wasted\n500 = 350 + wasted\nWasted = 500 − 350\nWasted = 150 J\nThat is an arrow 15 small squares wide. The wasted arrow can never be wider than the input arrow.",
      ["Sankey diagram", "wasted energy"], carried=[3, 4, 5])
 
 mcq("S31-28", "P4.5", 2, "A Sankey diagram for a device has an input arrow for 250 J and a useful output arrow for 90 J. The only other arrow is for wasted energy. How much energy does the wasted arrow stand for?",
@@ -869,7 +869,7 @@ cols("S31-31", "P4.5", 3,
         o("90%", why="90% is kettle A (27 ÷ 30). Kettle B is 34 ÷ 40 × 100% = 85%."),
         o("15%", why="15% is the fraction kettle B wastes (6 mm of 40 mm). Efficiency is the useful fraction: 85%."),
         o("118%", why="That is 40 ÷ 34, input ÷ useful. Efficiency is useful ÷ input, and it can never be more than 100%.")])],
-     "Widths are to scale, so efficiency = useful width ÷ input width × 100%. A: 27 ÷ 30 = 90%. B: 34 ÷ 40 = 85%. Kettle A is more efficient.",
+     "Widths are to scale, so efficiency = useful width ÷ input width × 100%.\nA: 27 ÷ 30 × 100% = 90%\nB: 34 ÷ 40 × 100% = 85%\nKettle A is more efficient.",
      ["Sankey diagram", "efficiency"])
 
 
@@ -880,16 +880,16 @@ spot("S31-61", "P4.4", 2, "A lamp is supplied with 60 J of energy and gives out 
       o("Efficiency = 9 ÷ 60 ÷ 100%", why="9 ÷ 60 = 0.15 is right, but dividing by 100 gives 0.0015, far too small. Multiply by 100% to turn the fraction 0.15 into 15%."),
       o("Efficiency = 60 ÷ 9 ÷ 100%", why="Dividing by 100 gives 0.0667, which looks small enough, but 60 ÷ 9 is still upside down. Useful energy goes on top: 9 ÷ 60."),
       o("Efficiency = (60 − 9) ÷ 60 × 100%", why="60 − 9 = 51 J is the wasted energy, so this gives the percentage wasted. The useful energy, 9 J, goes on top.")],
-     "Efficiency = useful ÷ total supplied × 100% = 9 ÷ 60 × 100% = 15%. An answer over 100% always means a mistake.",
+     "Efficiency = useful ÷ total supplied × 100%\n= 9 ÷ 60 × 100%\n= 15%\nAn answer over 100% always means a mistake.",
      ["efficiency"], carried=[3], practice=True)
 
 spot("S31-62", "P4.4", 2, "A motor is 25% efficient. It is supplied with 1600 J. A student works out how much energy it wastes.",
-     ["Useful energy = 0.25 × 1600", "= 400 J", "So the wasted energy is 400 J."], 2,
+     ["Efficiency = useful energy ÷ total energy supplied", "0.25 = useful energy ÷ 1600", "Useful energy = 0.25 × 1600", "= 400 J", "So the wasted energy is 400 J."], 4,
      [o("So the wasted energy is 1200 J.", True),
       o("So the wasted energy is 2000 J.", why="That adds the useful energy to the energy supplied. Wasted = 1600 − 400."),
       o("So the wasted energy is 1575 J.", why="That takes 25 from 1600, using the 25% as if it were joules. Wasted = 1600 − 400."),
       o("So the wasted energy is 75 J.", why="75% is the fraction wasted, not the energy. 75% of 1600 J = 1200 J.")],
-     "400 J is the useful energy. Wasted = energy supplied − useful = 1600 − 400 = 1200 J (75% of 1600 J).",
+     "Lines 1 to 4 are right: 400 J is the useful energy.\nWasted energy = energy supplied − useful energy\n= 1600 − 400\n= 1200 J\nThat is 75% of 1600 J.",
      ["efficiency", "wasted energy"], practice=True, not_with=["S31-03"])
 
 spot("S31-63", "P4.5", 2, "A lamp is supplied with 100 J. It gives out 20 J of light and wastes 80 J by heating. A student describes its Sankey diagram.",

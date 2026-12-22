@@ -162,7 +162,7 @@ cols("S50-23", "P6.16", 3, "A generator's coil makes 4 rotations each second, an
      "The peak voltage is proportional to the rate of rotation. What is its output now? Choose one answer in each column.",
      [("Peak voltage", [o("18 V", True),
          o("6 V", why="Turning faster cuts field lines faster, so the peak voltage rises. Three times as fast gives three times the peak: 18 V."),
-         o("2 V", why="6 × 4 ÷ 12 = 2 V turns the ratio upside down. Turning faster gives a bigger peak, not a smaller one: 3 × 6 V = 18 V."),
+         o("2 V", why="6 × 4 ÷ 12 gives 2 V, which turns the ratio upside down. Turning faster gives a bigger peak, not a smaller one: 3 × 6 V = 18 V."),
          o("12 V", why="The peak voltage doesn't take the same number as the rotations each second. The rate went up 3 times (4 to 12), so the peak is 3 × 6 V = 18 V.")]),
       ("Time for one cycle", [o("0.083 s", True),
          o("0.25 s", why="That is the time for one rotation at the old rate of 4 each second. Now the coil makes 12 rotations each second, so one takes 1 ÷ 12 = 0.083 s."),
@@ -202,7 +202,7 @@ cols("S50-26", "P6.16", 2, "In generator A, a coil turns between fixed magnets. 
 
 numeric("S50-27", "P6.16", 2, "The coil of a generator takes {T} s to make one complete rotation. What is the frequency of the voltage it induces?", "Hz",
         [{"T": t, "answer": round(1 / t, 3)} for t in (0.02, 0.05, 0.25, 0.1, 0.04, 0.5, 0.125, 0.2)],
-        "One rotation is one cycle, so the time period is {T} s. Frequency = 1 ÷ time period = 1 ÷ {T} = {answer} Hz.",
+        "One rotation is one cycle, so the time period is {T} s.\nf = 1 ÷ T\nf = 1 ÷ {T}\nf = {answer} Hz",
         ["generator", "frequency", "time period"], wrong_from=["T", "1/(2*T)", "2/T", "T*60"])
 
 twotier("S50-28", "P6.16", 3, "A small lamp is connected to a small electric motor. No cell is connected. A student spins the motor's shaft quickly by hand.",

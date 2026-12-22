@@ -62,7 +62,7 @@ for sp, off in [(340, 0.1), (340, 0.2), (350, 0.1), (350, 0.2), (320, 0.1), (320
     d2 = r6(sp * 2.0)
     v.append({"off": off, "t2": t2, "d2": d2, "single": r6(d2 / t2), "answer": sp})
 numeric("S73-28", "P3.25", 3, "Students time a bang over several different distances across a field and plot distance against time. Use the gradient of their line to find the speed of sound.", "m/s", v,
-        "Speed = gradient = change in distance ÷ change in time, using two points on the line far apart. The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.",
+        "Speed is the gradient: change in distance ÷ change in time, using two points on the line far apart. The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.",
         ["speed of sound", "gradient", "distance-time graph"], wrong_from=["single", "1/answer", "t2/d2"],
         graph=dict(kind="line", xlabel="time in s", ylabel="distance in m", xmax=2.5, xstep=0.5, ymax=800, ystep=100,
                    lines=[dict(pts=[["{off}", 0], ["{t2}", "{d2}"]])]),

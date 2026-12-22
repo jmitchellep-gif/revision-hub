@@ -175,11 +175,11 @@ for y40, T in [(200, 60), (320, 70), (240, 90), (280, 50), (360, 60), (160, 100)
 numeric("S3-36", "P1.3", 2,
         "The graph shows the first 40 s of a train's journey. The train carries on at the same speed. What total distance will it have travelled after {T} s?",
         "m", v,
-        "The line passes through the origin, so speed = distance at 40 s ÷ 40 s. Then put that speed and the whole {T} s into speed = distance ÷ time, and rearrange to find the distance.",
+        "The line passes through the origin, so speed = distance at 40 s ÷ 40 s.\nThen put that speed and the whole {T} s into speed = distance ÷ time, and rearrange to find the distance.",
         ["gradient", "speed", "distance-time graph"], wrong_from=["y40", "y40/40*(T-40)", "y40+T"],
         graph=_G([[0, 0], [40, "{y40}"]], 40, 10, 400, 50))
 _it = items[-1]
-_it["feedback"] = "The line passes through the origin, so speed = distance at 40 s ÷ 40 s. Then put that speed and the whole time from the start into speed = distance ÷ time, and rearrange to find the distance."
+_it["feedback"] = "The line passes through the origin, so speed = distance at 40 s ÷ 40 s.\nThen put that speed and the whole time from the start into speed = distance ÷ time, and rearrange to find the distance."
 
 
 # =====================================================================
@@ -207,7 +207,7 @@ cols("S7-23", "P1.15", 2,
                                    o("Starts to move downwards", why="A downward resultant force slows the lift. It doesn't reverse it at once: the lift keeps moving up, more and more slowly."),
                                    o("Keeps moving up at the same speed", why="A resultant force changes the speed. Here it acts against the motion, so the lift slows down."),
                                    o("Keeps moving up, and speeds up", why="Speeding up upwards needs an upward resultant force. This one acts downwards.")])],
-     "Resultant = 7500 − 6000 = 1500 N downwards, against the motion. The lift keeps moving up, but slows down as it nears the top floor.",
+     "Resultant force = 7500 − 6000\n= 1500 N downwards, against the motion\nThe lift keeps moving up, but slows down as it nears the top floor.",
      ["resultant force", "weight", "tension"])
 
 v = []
@@ -289,7 +289,7 @@ multi("S7-27", "P1.15", 2,
       [o("2 N", True), o("10 N", True),
        o("0 N", why="Only equal forces in opposite directions cancel. 6 N and 4 N in opposite directions leave 6 − 4 = 2 N."),
        o("6 N", why="The larger force doesn't simply win on its own: the 4 N adds to it (10 N) or takes away from it (2 N).")],
-      "Along a line, forces in the same direction add (6 + 4 = 10 N) and forces in opposite directions subtract (6 − 4 = 2 N).",
+      "Along a line, forces in the same direction add (6 + 4 = 10 N).\nForces in opposite directions subtract (6 − 4 = 2 N).",
       ["resultant force", "direction"])
 
 mcq("S7-28", "P1.15", 2,
@@ -357,27 +357,27 @@ for m1, a1, m2 in [(2, 3, 6), (4, 1.5, 3), (0.5, 6, 1.5), (1.2, 2, 0.8), (3, 2, 
 numeric("S8-22", "P1.17", 2,
         "A resultant force gives a trolley of mass {m1} kg an acceleration of {a1} m/s². The same resultant force then acts on a trolley of mass {m2} kg. What is its acceleration?",
         "m/s²", v,
-        "Find the force first: F = m × a for the first trolley. Then put that force and the second trolley's mass into F = m × a, and divide the force by the mass.",
+        "Find the force first: F = m × a for the first trolley.\nThen put that force and the second trolley's mass into F = m × a, and divide the force by the mass.",
         ["acceleration", "resultant force", "mass"], wrong_from=["a1*m2/m1", "a1", "m1*a1"])
 
 mcq("S8-23", "P1.17", 3,
     "Force = mass × acceleration. Which of these units is the same as one newton?",
     [o("kg m/s²", True),
      o("kg m/s", why="Acceleration is in m/s², not m/s, so kg × m/s² gives kg m/s²."),
-     o("kg m²/s²", why="That is the unit of energy (the joule). Force = mass × acceleration: kg × m/s² = kg m/s²."),
+     o("kg m²/s²", why="That is the unit of energy (the joule). Force = mass × acceleration, so the unit is kg × m/s², which is kg m/s²."),
      o("kg m²/s", why="That multiplies by an extra metre and divides by only one second. Force is mass × acceleration: kg × m/s² = kg m/s².")],
-    "Units follow the equation: force (N) = mass (kg) × acceleration (m/s²), so 1 N = 1 kg m/s².",
+    "Units follow the equation: force (N) = mass (kg) × acceleration (m/s²).\nSo 1 N = 1 kg m/s².",
     ["newton", "acceleration", "mass"])
 
 cols("S8-24", "P1.17", 2,
      "A cyclist and bike have a total mass of 80 kg. They are moving forwards and slowing down at 2 m/s². Choose one answer in each column.",
      [("Size of the resultant force", [o("160 N", True),
-                                       o("40 N", why="That is mass ÷ acceleration. F = m × a = 80 × 2 = 160 N."),
-                                       o("800 N", why="That is the weight (80 × 10). The force that changes the speed is F = m × a = 80 × 2 = 160 N.")]),
+                                       o("40 N", why="That is mass ÷ acceleration. F = m × a, so F is 80 × 2 = 160 N."),
+                                       o("800 N", why="That is the weight (80 × 10). The force that changes the speed is F = m × a, so F is 80 × 2 = 160 N.")]),
       ("Direction of the resultant force", [o("Backwards", True),
                                             o("Forwards", why="A forward resultant would speed them up. Slowing down needs a resultant force against the motion."),
                                             o("Downwards", why="Their weight acts downwards, but the ground's push balances it. The resultant force that slows them acts backwards.")])],
-     "F = m × a = 80 × 2 = 160 N. They are slowing down, so the resultant force acts against the motion: backwards.",
+     "F = m × a\nF = 80 × 2\nF = 160 N\nThey are slowing down, so the resultant force acts against the motion: backwards.",
      ["resultant force", "acceleration", "deceleration"])
 
 v = []
@@ -397,7 +397,7 @@ for m, F, h in [(500, 0.25, 10), (1000, 0.5, 5), (600, 0.2, 10), (900, 0.3, 20),
 numeric("S8-26", "P1.17", 3,
         "Far from any planet, a space probe of mass {m} kg switches on a small engine that gives a thrust of {F} N. No other forces act on it. By how much does the probe's speed increase in {h} hours?",
         "m/s", v,
-        "F = m × a gives a tiny acceleration, but it acts for a long time. Put it into a = (v − u) ÷ t, with t in seconds (hours × 3600), and rearrange to find v − u, the change in speed. Even a small force changes the velocity a lot over a long time.",
+        "F = m × a gives a tiny acceleration, but it acts for a long time.\nPut it into a = (v − u) ÷ t, with t in seconds (hours × 3600), and rearrange to find v − u, the change in speed. Even a small force changes the velocity a lot over a long time.",
         ["acceleration", "resultant force", "change in velocity"], wrong_from=["F/m*h", "F/m*h*60", "F/m", "F*m*h*3600"])
 
 v = []
@@ -430,7 +430,7 @@ twotier("S8-29", "P1.17", 3,
          o("Its speed increases, so its acceleration increases.", why="Speed and acceleration are different things. The acceleration depends on the resultant force, which is falling.", sup="It increases"),
          o("Air resistance adds to its weight as it speeds up.", why="Air resistance acts upwards, against the motion, so it takes away from the weight.", sup="It increases"),
          o("Its weight doesn't change, so neither does its acceleration.", why="The acceleration depends on the resultant force: weight − air resistance. That gets smaller.", sup="It stays the same")],
-        "Resultant force = weight − air resistance. The air resistance grows, so the resultant force falls, and with the same mass, F = m × a means the acceleration falls too.",
+        "Resultant force = weight − air resistance. The air resistance grows, so the resultant force falls.\nWith the same mass, F = m × a means the acceleration falls too.",
         ["resultant force", "acceleration", "air resistance"])
 
 mcq("S8-30", "P1.17", 2,
@@ -472,7 +472,7 @@ for mE, place, g in [(60, "the Moon", 1.6), (40, "the Moon", 1.6), (48, "the Moo
 numeric("S9-23", "P1.18", 3,
         "On Earth, where g = 10 N/kg, the heaviest crate an astronaut can lift has a mass of {mE} kg. On {place}, where g = {g} N/kg, she can pull upwards with the same largest force. What is the mass of the heaviest crate she can lift there?",
         "kg", v,
-        "Her largest force is the weight of the heaviest crate on Earth: W = m × g. On the new world, put that weight and the g there into W = m × g, then divide the weight by g: a bigger mass weighs that much.",
+        "Her largest force is the weight of the heaviest crate on Earth: W = m × g.\nOn the new world, put that weight and the g there into W = m × g, then divide the weight by g: a bigger mass weighs that much.",
         ["weight", "mass", "gravitational field strength"], wrong_from=["mE", "mE*g/10", "mE*10", "mE*10*g"])
 
 twotier("S9-24", "P1.18", 2,
@@ -486,7 +486,7 @@ twotier("S9-24", "P1.18", 2,
          o("Its line reaches a greater weight.", why="That depends on how far the line goes. Compare the weight for each kilogram: the gradient.", sup="Planet B"),
          o("Its line goes on to a greater mass.", why="The range of masses tested doesn't set g. The gradient (weight ÷ mass) does.", sup="Planet B"),
          o("Both lines are straight and start at the origin.", why="That shows weight is proportional to mass on each planet, not that g is the same. The gradients differ.", sup="Both the same")],
-        "W = m × g, so g is the weight on each kilogram: the gradient of a weight-mass graph. A: 64 ÷ 8 = 8 N/kg. B: 80 ÷ 20 = 4 N/kg.",
+        "W = m × g, so g is the weight on each kilogram: the gradient of a weight-mass graph.\nA: 64 ÷ 8 = 8 N/kg\nB: 80 ÷ 20 = 4 N/kg",
         ["gravitational field strength", "gradient", "weight"],
         graph=dict(kind="line", xlabel="mass in kg", ylabel="weight in N", xmax=20, xstep=2, ymax=80, ystep=10,
                    lines=[dict(pts=[[0, 0], [8, 64]], label="A"), dict(pts=[[0, 0], [20, 80]], label="B")]))
@@ -494,10 +494,10 @@ twotier("S9-24", "P1.18", 2,
 spot("S9-25", "P1.18", 2, "A car has a mass of 1200 kg. On Earth, g = 10 N/kg. A student calculates its weight in kN.",
      ["W = m × g", "= 1200 × 10", "= 12 000 N", "= 120 kN"], 3,
      [o("= 12 kN", True),
-      o("= 1.2 kN", why="1 kN = 1000 N, so divide by 1000: 12 000 ÷ 1000 = 12 kN, not 1.2."),
-      o("= 1200 kN", why="That divides by 10. 1 kN = 1000 N, so 12 000 N = 12 kN."),
+      o("= 1.2 kN", why="1 kN is 1000 N, so divide by 1000: 12 000 ÷ 1000 = 12 kN, not 1.2."),
+      o("= 1200 kN", why="That divides by 10. 1 kN is 1000 N, so 12 000 N = 12 kN."),
       o("= 0.012 kN", why="That divides by 1000 twice. 12 000 N ÷ 1000 = 12 kN.")],
-     "W = 1200 × 10 = 12 000 N. 1 kN = 1000 N, so the weight is 12 kN.",
+     "W = m × g\nW = 1200 × 10\nW = 12 000 N\n1 kN is 1000 N, so the weight is 12 kN.",
      ["weight", "kilonewton"])
 
 v = []
@@ -507,24 +507,24 @@ for L, mp in [(8000, 80), (6400, 80), (9000, 75), (5600, 70), (12000, 80), (7200
 numeric("S9-26", "P1.18", 2,
         "The cable of a small lift can safely carry a load of {Ls} N. Take g = 10 N/kg. Each passenger has a mass of about {mp} kg. What is the largest number of passengers the lift can carry?",
         "passengers", v,
-        "The load is a weight, in N. Each passenger weighs m × g = mass × 10 N. Number = maximum load ÷ weight of one passenger.",
+        "The load is a weight, in N. Each passenger weighs m × g, their mass × 10 N.\nNumber = maximum load ÷ weight of one passenger.",
         ["weight", "mass"], wrong_from=["L/mp", "L*10/mp"])
 
 mcq("S9-27", "P1.18", 3,
     "A rock of mass 10 kg is on a planet where g = 4 N/kg. A second rock is on a planet where g = 8 N/kg. The two rocks have the same weight. What is the mass of the second rock?",
     [o("5 kg", True),
      o("20 kg", why="A bigger g means each kilogram weighs more, so a smaller mass gives the same weight: 40 ÷ 8 = 5 kg."),
-     o("10 kg", why="The same weight doesn't mean the same mass when g is different. W = 10 × 4 = 40 N, so m = 40 ÷ 8 = 5 kg."),
+     o("10 kg", why="The same weight doesn't mean the same mass when g is different. The weight is 10 × 4 = 40 N, and 40 ÷ 8 gives 5 kg."),
      o("40 kg", why="40 N is the weight of each rock. The mass of the second rock is 40 ÷ 8 = 5 kg.")],
-    "First rock: W = 10 × 4 = 40 N. Second rock: 40 = m × 8, so m = 40 ÷ 8 = 5 kg. Twice the g, half the mass for the same weight.",
+    "First rock:\nW = m × g\nW = 10 × 4\nW = 40 N\nSecond rock:\n40 = m × 8\nm = 40 ÷ 8\nm = 5 kg\nTwice the g, half the mass for the same weight.",
     ["weight", "mass", "gravitational field strength"])
 
 mcq("S9-28", "P1.18", 1,
     "A 5.0 kg mass weighs 8.0 N on the Moon. A student writes W = m × g, then 8.0 = 5.0 × g. What should the next line be?",
     [o("g = 8.0 ÷ 5.0", True),
-     o("g = 5.0 ÷ 8.0", why="That is upside down. Dividing both sides of 8.0 = 5.0 × g by 5.0 gives g = 8.0 ÷ 5.0."),
+     o("g = 5.0 ÷ 8.0", why="That is upside down. Dividing both sides of 8.0 = 5.0 × g by 5.0 leaves the 8.0 on top."),
      o("g = 8.0 × 5.0", why="g is multiplied by 5.0, so undo it by dividing by 5.0, not by multiplying again. 8.0 N × 5.0 kg would be in N kg, not N/kg.")],
-    "W = m × g, so 8.0 = 5.0 × g. Divide both sides by 5.0: g = 8.0 ÷ 5.0 = 1.6 N/kg. g is in N/kg: newtons for each kilogram.",
+    "Divide both sides by 5.0.\nW = m × g\n8.0 = 5.0 × g\ng = 8.0 ÷ 5.0\ng = 1.6 N/kg\ng is in N/kg: newtons for each kilogram.",
     ["gravitational field strength", "rearranging"])
 
 v = []
@@ -533,13 +533,13 @@ for Wb, mw in [(12, 2.5), (8, 4), (15, 6.5), (6, 3.2), (20, 9), (14, 5.5)]:
 numeric("S9-29", "P1.18", 2,
         "An empty bucket weighs {Wb} N. It is filled with {mw} kg of water. Take g = 10 N/kg. What is the total weight of the bucket and water?",
         "N", v,
-        "Change the water's mass into a weight first: W = m × g = mass × 10. Only then add it to the bucket's weight: N + N.",
+        "Change the water's mass into a weight first: W = m × g, with g as 10 N/kg. Only then add it to the bucket's weight: N + N.",
         ["weight", "mass"], wrong_from=["Wb+mw", "(Wb+mw)*10", "Wb*10+mw"])
 
 mcq("S9-30", "P1.18", 2, "Which of these rocks has the greatest weight?",
     [o("A 9 kg rock on Earth, where g = 10 N/kg", True),
-     o("A 50 kg rock on the Moon, where g = 1.6 N/kg", why="It has the most mass, but the Moon's g is small: 50 × 1.6 = 80 N, less than 9 × 10 = 90 N."),
+     o("A 50 kg rock on the Moon, where g = 1.6 N/kg", why="It has the most mass, but the Moon's g is small: 50 × 1.6 = 80 N, less than the 90 N of the rock on Earth."),
      o("A 3 kg rock on Jupiter, where g = 25 N/kg", why="Jupiter has the biggest g, but this rock has little mass: 3 × 25 = 75 N, less than 90 N."),
-     o("A 20 kg rock on Mars, where g = 3.7 N/kg", why="20 × 3.7 = 74 N, less than 9 × 10 = 90 N.")],
+     o("A 20 kg rock on Mars, where g = 3.7 N/kg", why="20 × 3.7 = 74 N, less than the 90 N of the rock on Earth.")],
     "Weight depends on both mass and g: W = m × g. Earth 90 N, Moon 80 N, Jupiter 75 N, Mars 74 N.",
     ["weight", "mass", "gravitational field strength"])

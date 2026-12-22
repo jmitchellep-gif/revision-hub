@@ -901,7 +901,7 @@
      {
       "t": "They have the same current",
       "ok": false,
-      "why": "Work out the charge each second: wire A 6 ÷ 3 = 2 A, wire B 10 ÷ 10 = 1 A."
+      "why": "Work out the charge each second: wire A carries 2 A (6 ÷ 3) and wire B carries 1 A (10 ÷ 10)."
      }
     ]
    },
@@ -934,7 +934,7 @@
      }
     ]
    },
-   "feedback": "Current is the rate of flow of charge. Wire A: 6 C ÷ 3 s = 2 A. Wire B: 10 C ÷ 10 s = 1 A.",
+   "feedback": "Current is the rate of flow of charge.\nWire A: 6 C ÷ 3 s = 2 A.\nWire B: 10 C ÷ 10 s = 1 A.",
    "key_terms": [
     "current",
     "rate of flow of charge"
@@ -1273,7 +1273,7 @@
      "answer": 2
     }
    ],
-   "feedback": "Q = I × t, with the time in seconds: substitute, then divide the charge by the time. 1 A = 1000 mA.",
+   "feedback": "Q = I × t, with the time in seconds: substitute, then divide the charge by the time. There are 1000 mA in 1 A.",
    "key_terms": [
     "current",
     "charge"
@@ -1351,7 +1351,7 @@
      "answer": 3
     }
    ],
-   "feedback": "Q = I × t, with the time in seconds: substitute, then divide the charge by the time. 1 A = 1000 mA.",
+   "feedback": "Q = I × t, with the time in seconds: substitute, then divide the charge by the time. There are 1000 mA in 1 A.",
    "key_terms": [
     "current",
     "charge"
@@ -1429,7 +1429,7 @@
      "answer": 20
     }
    ],
-   "feedback": "Q = I × t, with the time in seconds: substitute, then divide the charge by the time. 1 A = 1000 mA.",
+   "feedback": "Q = I × t, with the time in seconds: substitute, then divide the charge by the time. There are 1000 mA in 1 A.",
    "key_terms": [
     "current",
     "charge"
@@ -1782,11 +1782,11 @@
      {
       "t": "= 0.4 A ÷ 18 000 s",
       "ok": false,
-      "why": "Two slips: charge = current × time, so multiply, and five minutes is 5 × 60 = 300 s, not 5 × 3600."
+      "why": "Two slips: charge = current × time, so multiply, and five minutes is 300 s (5 × 60), not 5 × 3600."
      }
     ]
    },
-   "feedback": "Time must be in seconds: 5 minutes = 300 s. Q = 0.4 × 300 = 120 C.",
+   "feedback": "Time must be in seconds.\nt = 5 × 60\nt = 300 s\nQ = I × t\nQ = 0.4 × 300\nQ = 120 C",
    "key_terms": [
     "charge",
     "time"
@@ -1825,7 +1825,7 @@
      {
       "t": "t = 0.5 ÷ 30",
       "ok": false,
-      "why": "That is upside down. Divide both sides of 30 = 0.5 × t by 0.5: t = 30 ÷ 0.5."
+      "why": "That is upside down. Divide both sides of 30 = 0.5 × t by 0.5, which gives 30 ÷ 0.5."
      },
      {
       "t": "t = 30 − 0.5",
@@ -1835,11 +1835,11 @@
      {
       "t": "t = 1 ÷ (30 × 0.5)",
       "ok": false,
-      "why": "Divide both sides of 30 = 0.5 × t by 0.5, the number multiplying t: t = 30 ÷ 0.5."
+      "why": "Divide both sides of 30 = 0.5 × t by 0.5, the number multiplying t, which gives 30 ÷ 0.5."
      }
     ]
    },
-   "feedback": "Q = I × t, so 30 = 0.5 × t and t = 30 ÷ 0.5 = 60 s. A sense check: a small current takes a long time to move a lot of charge.",
+   "feedback": "Put the numbers in first, then rearrange.\nQ = I × t\n30 = 0.5 × t\nt = 30 ÷ 0.5\nt = 60 s\nA sense check: a small current takes a long time to move a lot of charge.",
    "key_terms": [
     "charge",
     "current",
@@ -1950,7 +1950,7 @@
      {
       "t": "= 2.5 A × 2 s",
       "ok": false,
-      "why": "Two slips: 250 mA ÷ 1000 = 0.25 A, not 2.5 A, and 2 minutes = 120 s."
+      "why": "Two slips: 250 mA is 0.25 A (250 ÷ 1000), not 2.5 A, and 2 minutes is 120 s."
      },
      {
       "t": "= 2.5 A × 120 s",
@@ -1959,7 +1959,7 @@
      }
     ]
    },
-   "feedback": "Current in A and time in s: 250 mA = 0.25 A, 2 minutes = 120 s. Q = 0.25 × 120 = 30 C.",
+   "feedback": "Change the current to A and the time to s first.\nI = 250 ÷ 1000\nI = 0.25 A\nt = 2 × 60\nt = 120 s\nQ = I × t\nQ = 0.25 × 120\nQ = 30 C",
    "key_terms": [
     "charge",
     "current"
@@ -2654,7 +2654,7 @@
      "why": "A coulomb per second is an ampere (current)."
     }
    ],
-   "feedback": "1 V = 1 J/C. Compare 1 A = 1 C/s and 1 W = 1 J/s.",
+   "feedback": "1 V = 1 J/C.\nCompare: 1 A is 1 C/s and 1 W is 1 J/s.",
    "key_terms": [
     "volt",
     "joule",
@@ -3295,7 +3295,7 @@
      "answer": 1.5
     }
    ],
-   "feedback": "Energy transferred = charge × voltage gives joules. 1 kJ = 1000 J, so divide by 1000.",
+   "feedback": "Energy transferred = charge × voltage gives joules. There are 1000 J in 1 kJ, so divide by 1000.",
    "key_terms": [
     "energy",
     "charge",
@@ -3379,7 +3379,7 @@
      "answer": 0.36
     }
    ],
-   "feedback": "Energy transferred = charge × voltage, with charge in coulombs and voltage in volts (1 kV = 1000 V, 1 mC = 0.001 C).",
+   "feedback": "Energy transferred = charge × voltage, with charge in coulombs and voltage in volts (1 kV is 1000 V, 1 mC is 0.001 C).",
    "key_terms": [
     "energy",
     "charge",
@@ -3670,7 +3670,7 @@
      "answer": 1.5
     }
    ],
-   "feedback": "Change the energy to joules first (1 kJ = 1000 J, 1 mJ = 0.001 J). Then E = Q × V: substitute the energy and the charge, and divide the energy by the charge.",
+   "feedback": "Change the energy to joules first (1 kJ is 1000 J, 1 mJ is 0.001 J). Then E = Q × V: substitute the energy and the charge, and divide the energy by the charge.",
    "key_terms": [
     "voltage",
     "energy",
@@ -3739,7 +3739,7 @@
      "answer": 4.5
     }
    ],
-   "feedback": "Change the energy to joules first (1 kJ = 1000 J, 1 mJ = 0.001 J). Then E = Q × V: substitute the energy and the charge, and divide the energy by the charge.",
+   "feedback": "Change the energy to joules first (1 kJ is 1000 J, 1 mJ is 0.001 J). Then E = Q × V: substitute the energy and the charge, and divide the energy by the charge.",
    "key_terms": [
     "voltage",
     "energy",
@@ -3808,7 +3808,7 @@
      "answer": 12
     }
    ],
-   "feedback": "Change the energy to joules first (1 kJ = 1000 J, 1 mJ = 0.001 J). Then E = Q × V: substitute the energy and the charge, and divide the energy by the charge.",
+   "feedback": "Change the energy to joules first (1 kJ is 1000 J, 1 mJ is 0.001 J). Then E = Q × V: substitute the energy and the charge, and divide the energy by the charge.",
    "key_terms": [
     "voltage",
     "energy",
@@ -3918,7 +3918,7 @@
      {
       "t": "= 0.0005 C × 800 V",
       "ok": false,
-      "why": "1 kV = 1000 V, so 8 kV = 8000 V, not 800 V."
+      "why": "1 kV is 1000 V, so 8 kV is 8000 V, not 800 V."
      },
      {
       "t": "= 0.0005 C ÷ 8000 V",
@@ -3928,11 +3928,11 @@
      {
       "t": "= 0.0005 C ÷ 800 V",
       "ok": false,
-      "why": "Two slips: energy = charge × voltage, so multiply, and 8 kV = 8000 V, not 800 V."
+      "why": "Two slips: energy = charge × voltage, so multiply, and 8 kV is 8000 V, not 800 V."
      }
     ]
    },
-   "feedback": "Convert kV to V first: 8 kV = 8000 V. E = 0.0005 × 8000 = 4 J.",
+   "feedback": "Change kV to V first.\nV = 8 × 1000\nV = 8000 V\nE = Q × V\nE = 0.0005 × 8000\nE = 4 J",
    "key_terms": [
     "energy",
     "voltage"
@@ -3971,7 +3971,7 @@
      {
       "t": "V = 30 × 360",
       "ok": false,
-      "why": "Dividing both sides of 360 = 30 × V by 30 gives V = 360 ÷ 30, not 30 × 360."
+      "why": "Dividing both sides of 360 = 30 × V by 30 gives 360 ÷ 30, not 30 × 360."
      },
      {
       "t": "V = 360 − 30",
@@ -3981,11 +3981,11 @@
      {
       "t": "V = 1 ÷ (360 × 30)",
       "ok": false,
-      "why": "Divide both sides of 360 = 30 × V by 30, the number multiplying V: V = 360 ÷ 30."
+      "why": "Divide both sides of 360 = 30 × V by 30, the number multiplying V, which gives 360 ÷ 30."
      }
     ]
    },
-   "feedback": "E = Q × V, so 360 = 30 × V and V = 360 ÷ 30 = 12 V. Check: each coulomb transfers 12 J.",
+   "feedback": "Put the numbers in first, then rearrange.\nE = Q × V\n360 = 30 × V\nV = 360 ÷ 30\nV = 12 V\nCheck: each coulomb transfers 12 J.",
    "key_terms": [
     "voltage",
     "rearranging"
@@ -4047,7 +4047,7 @@
      "answer": 1440
     }
    ],
-   "feedback": "Charge = current × time (in seconds). Then energy = charge × voltage.",
+   "feedback": "Charge = current × time, with the time in seconds.\nThen energy = charge × voltage.",
    "key_terms": [
     "energy",
     "charge"
@@ -4114,7 +4114,7 @@
      "answer": 96
     }
    ],
-   "feedback": "Find the voltage first (energy ÷ charge = joules per coulomb), then energy = charge × voltage. At the same voltage, the energy is proportional to the charge.",
+   "feedback": "Find the voltage first, in joules per coulomb (energy ÷ charge), then use energy = charge × voltage. At the same voltage, the energy is proportional to the charge.",
    "key_terms": [
     "energy",
     "charge",
@@ -4150,12 +4150,12 @@
     {
      "t": "Q = 60 × 12",
      "ok": false,
-     "why": "Q is multiplied by 12, so divide both sides of 60 = Q × 12 by 12: Q = 60 ÷ 12."
+     "why": "Q is multiplied by 12, so divide both sides of 60 = Q × 12 by 12, which gives 60 ÷ 12."
     },
     {
      "t": "Q = 12 ÷ 60",
      "ok": false,
-     "why": "That is upside down. Dividing both sides of 60 = Q × 12 by 12 gives Q = 60 ÷ 12."
+     "why": "That is upside down. Dividing both sides of 60 = Q × 12 by 12 gives 60 ÷ 12."
     },
     {
      "t": "Q = 60 − 12",
@@ -4163,7 +4163,7 @@
      "why": "Q × 12 is a multiplication, so undo it by dividing, not subtracting: Q = 60 ÷ 12."
     }
    ],
-   "feedback": "E = Q × V, so 60 = Q × 12. Divide both sides by 12: Q = 60 ÷ 12 = 5 C.",
+   "feedback": "Put the numbers in first, then divide both sides by 12.\nE = Q × V\n60 = Q × 12\nQ = 60 ÷ 12\nQ = 5 C",
    "key_terms": [
     "charge",
     "rearranging"
@@ -4202,7 +4202,7 @@
      {
       "t": "Both move the same charge",
       "ok": false,
-      "why": "E = Q × V: 360 = Q × 6 gives 60 C, but 360 = Q × 12 gives 30 C."
+      "why": "E = Q × V, so the 6 V battery needs 60 C (360 ÷ 6) but the 12 V battery needs only 30 C (360 ÷ 12)."
      }
     ]
    },
@@ -4274,17 +4274,17 @@
     {
      "t": "120 C passing through a voltage of 2 V",
      "ok": false,
-     "why": "120 ÷ 2 = 60, but energy = charge × voltage: 120 × 2 = 240 J."
+     "why": "120 ÷ 2 gives 60, but energy = charge × voltage, so multiply: 120 × 2 gives 240 J."
     },
     {
      "t": "50 C passing through a voltage of 10 V",
      "ok": false,
-     "why": "50 + 10 = 60, but energy = charge × voltage: 50 × 10 = 500 J."
+     "why": "50 + 10 gives 60, but energy = charge × voltage, so multiply: 50 × 10 gives 500 J."
     },
     {
      "t": "6 C passing through a voltage of 12 V",
      "ok": false,
-     "why": "Energy = charge × voltage = 6 × 12 = 72 J."
+     "why": "Energy = charge × voltage, so this gives 6 × 12, which is 72 J."
     }
    ],
    "feedback": "Energy transferred = charge × voltage. Multiply: 5 × 12, 20 × 3 and 0.5 × 120 all give 60 J.",
@@ -4535,7 +4535,7 @@
      }
     ]
    },
-   "feedback": "Milli means one thousandth: 72 mJ = 0.072 J. Then 0.072 = Q × 9, so Q = 0.072 ÷ 9 = 0.008 C. 8000 C for one short beep should look far too big.",
+   "feedback": "Milli means one thousandth.\nE = 72 ÷ 1000\nE = 0.072 J\nE = Q × V\n0.072 = Q × 9\nQ = 0.072 ÷ 9\nQ = 0.008 C\n8000 C for one short beep should look far too big.",
    "key_terms": [
     "energy",
     "charge",
@@ -4572,20 +4572,20 @@
     {
      "t": "2 C of charge passes through it at 12 V",
      "ok": false,
-     "why": "This lamp has the biggest voltage, but energy = charge × voltage = 2 × 12 = 24 J, less than 4 × 6.5 = 26 J."
+     "why": "This lamp has the biggest voltage, but energy = charge × voltage gives only 24 J (2 × 12), less than 26 J (4 × 6.5)."
     },
     {
      "t": "15 C of charge passes through it at 1.5 V",
      "ok": false,
-     "why": "This lamp has the most charge, but energy = charge × voltage = 15 × 1.5 = 22.5 J, less than 4 × 6.5 = 26 J."
+     "why": "This lamp has the most charge, but energy = charge × voltage gives only 22.5 J (15 × 1.5), less than 26 J (4 × 6.5)."
     },
     {
      "t": "3 C of charge passes through it at 8 V",
      "ok": false,
-     "why": "Energy = charge × voltage = 3 × 8 = 24 J, less than 4 × 6.5 = 26 J."
+     "why": "Energy = charge × voltage gives 24 J (3 × 8), less than 26 J (4 × 6.5)."
     }
    ],
-   "feedback": "Energy transferred = charge × voltage, so work out each one: 2 × 12 = 24 J, 3 × 8 = 24 J, 15 × 1.5 = 22.5 J and 4 × 6.5 = 26 J. Neither the biggest voltage nor the most charge on its own decides it.",
+   "feedback": "Energy transferred = charge × voltage, so work out each one: 2 × 12 gives 24 J, 3 × 8 gives 24 J, 15 × 1.5 gives 22.5 J and 4 × 6.5 gives 26 J. Neither the biggest voltage nor the most charge on its own decides it.",
    "key_terms": [
     "energy",
     "charge",
@@ -4624,17 +4624,17 @@
     {
      "t": "Twice the charge and twice the voltage",
      "ok": false,
-     "why": "Energy = charge × voltage, so doubling both makes it 2 × 2 = 4 times as much."
+     "why": "Energy = charge × voltage, so doubling both makes it 4 times as much (2 × 2)."
     },
     {
      "t": "Twice the charge and half the voltage",
      "ok": false,
-     "why": "Energy = charge × voltage: 2 × ½ = 1, so the energy stays the same."
+     "why": "Energy = charge × voltage, and 2 × ½ is 1, so the energy stays the same."
     },
     {
      "t": "Half the charge and twice the voltage",
      "ok": false,
-     "why": "Energy = charge × voltage: ½ × 2 = 1, so the energy stays the same."
+     "why": "Energy = charge × voltage, and ½ × 2 is 1, so the energy stays the same."
     }
    ],
    "feedback": "Energy transferred = charge × voltage. Multiply the two factors: 2 × 1, 1 × 2 and ½ × 4 all give 2, so the energy doubles.",
@@ -4674,21 +4674,21 @@
      {
       "t": "Q = 0.15 C",
       "ok": false,
-      "why": "10⁹ ÷ 10⁸ = 10¹ (subtract the powers: 9 − 8 = 1), not 10⁻¹. So 1.5 × 10 = 15 C."
+      "why": "10⁹ ÷ 10⁸ is 10¹ (subtract the powers: 9 − 8 = 1), not 10⁻¹. So the answer is 1.5 × 10, which is 15 C."
      },
      {
       "t": "Q = 1.5 C",
       "ok": false,
-      "why": "10⁹ ÷ 10⁸ = 10¹, not 1: subtract the powers, 9 − 8 = 1. So 1.5 × 10 = 15 C."
+      "why": "10⁹ ÷ 10⁸ is 10¹, not 1: subtract the powers, 9 − 8 = 1. So the answer is 1.5 × 10, which is 15 C."
      },
      {
       "t": "Q = 0.067 C",
       "ok": false,
-      "why": "That is the voltage ÷ the energy, upside down. The line above gives Q = (3.0 × 10⁹) ÷ (2.0 × 10⁸) = 15 C."
+      "why": "That is the voltage ÷ the energy, upside down. The line above gives (3.0 × 10⁹) ÷ (2.0 × 10⁸), which is 15 C."
      }
     ]
    },
-   "feedback": "When dividing in standard form, divide the numbers and subtract the powers: 3.0 ÷ 2.0 = 1.5 and 10⁹ ÷ 10⁸ = 10¹, so Q = 15 C. Adding the powers is for multiplying.",
+   "feedback": "When dividing in standard form, divide the numbers and subtract the powers.\nQ = (3.0 × 10⁹) ÷ (2.0 × 10⁸)\nQ = 1.5 × 10¹\nQ = 15 C\nAdding the powers is for multiplying.",
    "key_terms": [
     "charge",
     "energy",
@@ -4806,11 +4806,11 @@
      {
       "t": "6000 = Q ÷ 3000",
       "ok": false,
-      "why": "Two slips: E = Q × V, so multiply, and 6 mJ = 6 ÷ 1000 = 0.006 J, not 6000 J."
+      "why": "Two slips: E = Q × V, so multiply, and 6 mJ is 0.006 J (6 ÷ 1000), not 6000 J."
      }
     ]
    },
-   "feedback": "Convert first: 6 mJ = 0.006 J. Then 0.006 = Q × 3000, so Q = 0.006 ÷ 3000 = 0.000 002 C (2 × 10⁻⁶ C).",
+   "feedback": "Change mJ to J first.\nE = 6 ÷ 1000\nE = 0.006 J\nE = Q × V\n0.006 = Q × 3000\nQ = 0.006 ÷ 3000\nQ = 0.000 002 C (2 × 10⁻⁶ C)",
    "key_terms": [
     "charge",
     "energy"
@@ -4857,7 +4857,7 @@
      {
       "t": "E = I × V",
       "ok": false,
-      "why": "I × V gives the power, and there is no current here. Energy = charge × voltage: E = Q × V."
+      "why": "I × V gives the power, and there is no current here. Energy is charge × voltage: E = Q × V."
      },
      {
       "t": "E = Q − V",
@@ -4866,7 +4866,7 @@
      }
     ]
    },
-   "feedback": "E = Q × V = 40 × 12 = 480 J. Read the equation sheet carefully.",
+   "feedback": "E = Q × V\nE = 40 × 12\nE = 480 J\nRead the equation sheet carefully.",
    "key_terms": [
     "energy",
     "charge",
@@ -5609,7 +5609,7 @@
      "answer": 6
     }
    ],
-   "feedback": "Voltage = current × resistance, with current in amperes and resistance in ohms (1 mA = 0.001 A, 1 kΩ = 1000 Ω).",
+   "feedback": "Voltage = current × resistance, with current in amperes and resistance in ohms (1 mA is 0.001 A, 1 kΩ is 1000 Ω).",
    "key_terms": [
     "voltage",
     "current",
@@ -5677,7 +5677,7 @@
      "answer": 9
     }
    ],
-   "feedback": "Voltage = current × resistance, with current in amperes and resistance in ohms (1 mA = 0.001 A, 1 kΩ = 1000 Ω).",
+   "feedback": "Voltage = current × resistance, with current in amperes and resistance in ohms (1 mA is 0.001 A, 1 kΩ is 1000 Ω).",
    "key_terms": [
     "voltage",
     "current",
@@ -5745,7 +5745,7 @@
      "answer": 8.8
     }
    ],
-   "feedback": "Voltage = current × resistance, with current in amperes and resistance in ohms (1 mA = 0.001 A, 1 kΩ = 1000 Ω).",
+   "feedback": "Voltage = current × resistance, with current in amperes and resistance in ohms (1 mA is 0.001 A, 1 kΩ is 1000 Ω).",
    "key_terms": [
     "voltage",
     "current",
@@ -5818,7 +5818,7 @@
      "answer": 0.3
     }
    ],
-   "feedback": "V = I × R, with resistance in ohms: substitute, then divide the voltage by the resistance. 1 A = 1000 mA.",
+   "feedback": "V = I × R, with resistance in ohms: substitute, then divide the voltage by the resistance. There are 1000 mA in 1 A.",
    "key_terms": [
     "current",
     "voltage",
@@ -5891,7 +5891,7 @@
      "answer": 0.003
     }
    ],
-   "feedback": "V = I × R, with resistance in ohms: substitute, then divide the voltage by the resistance. 1 A = 1000 mA.",
+   "feedback": "V = I × R, with resistance in ohms: substitute, then divide the voltage by the resistance. There are 1000 mA in 1 A.",
    "key_terms": [
     "current",
     "voltage",
@@ -5964,7 +5964,7 @@
      "answer": 15
     }
    ],
-   "feedback": "V = I × R, with resistance in ohms: substitute, then divide the voltage by the resistance. 1 A = 1000 mA.",
+   "feedback": "V = I × R, with resistance in ohms: substitute, then divide the voltage by the resistance. There are 1000 mA in 1 A.",
    "key_terms": [
     "current",
     "voltage",
@@ -6111,7 +6111,7 @@
      "answer": 150
     }
    ],
-   "feedback": "V = I × R, with the current in amperes: change mA to A first (1 mA = 0.001 A), substitute, then divide the voltage by the current.",
+   "feedback": "V = I × R, with the current in amperes: change mA to A first (1 mA is 0.001 A), substitute, then divide the voltage by the current.",
    "key_terms": [
     "resistance",
     "voltage",
@@ -6185,7 +6185,7 @@
      "answer": 5
     }
    ],
-   "feedback": "V = I × R, with current in amperes: substitute, then divide the voltage by the current. 1 kΩ = 1000 Ω.",
+   "feedback": "V = I × R, with current in amperes: substitute, then divide the voltage by the current. There are 1000 Ω in 1 kΩ.",
    "key_terms": [
     "resistance",
     "voltage",
@@ -6303,7 +6303,7 @@
      {
       "t": "6 = 0.4 × R",
       "ok": false,
-      "why": "40 mA = 40 ÷ 1000 = 0.04 A, not 0.4 A."
+      "why": "40 mA is 0.04 A (40 ÷ 1000), not 0.4 A."
      },
      {
       "t": "0.04 = 6 × R",
@@ -6313,11 +6313,11 @@
      {
       "t": "0.4 = 6 × R",
       "ok": false,
-      "why": "Two slips: the voltage, 6, goes on its own in V = I × R, and 40 mA = 0.04 A, not 0.4 A."
+      "why": "Two slips: the voltage, 6, goes on its own in V = I × R, and 40 mA is 0.04 A, not 0.4 A."
      }
     ]
    },
-   "feedback": "Change mA to A first: 40 mA = 0.04 A. Then 6 = 0.04 × R, so R = 6 ÷ 0.04 = 150 Ω.",
+   "feedback": "Change mA to A first.\nI = 40 ÷ 1000\nI = 0.04 A\nV = I × R\n6 = 0.04 × R\nR = 6 ÷ 0.04\nR = 150 Ω",
    "key_terms": [
     "resistance",
     "current"
@@ -6357,7 +6357,7 @@
      {
       "t": "R = 0.25 × 12",
       "ok": false,
-      "why": "Dividing both sides of 12 = 0.25 × R by 0.25 gives R = 12 ÷ 0.25, not 0.25 × 12."
+      "why": "Dividing both sides of 12 = 0.25 × R by 0.25 gives 12 ÷ 0.25, not 0.25 × 12."
      },
      {
       "t": "R = 12 − 0.25",
@@ -6367,11 +6367,11 @@
      {
       "t": "R = 1 ÷ (12 × 0.25)",
       "ok": false,
-      "why": "Divide both sides of 12 = 0.25 × R by 0.25 to get R = 12 ÷ 0.25."
+      "why": "Divide both sides of 12 = 0.25 × R by 0.25, which gives 12 ÷ 0.25."
      }
     ]
    },
-   "feedback": "V = I × R, so 12 = 0.25 × R and R = 12 ÷ 0.25 = 48 Ω.",
+   "feedback": "Put the numbers in first, then rearrange.\nV = I × R\n12 = 0.25 × R\nR = 12 ÷ 0.25\nR = 48 Ω",
    "key_terms": [
     "resistance",
     "rearranging"
@@ -6433,7 +6433,7 @@
      "answer": 0.3
     }
    ],
-   "feedback": "Find the resistance first: put the first voltage and current into V = I × R. Then put the new voltage and that resistance into V = I × R to find the current. For a fixed resistance, the current is proportional to the voltage.",
+   "feedback": "Find the resistance first: put the first voltage and current into V = I × R.\nThen put the new voltage and that resistance into V = I × R to find the current.\nFor a fixed resistance, the current is proportional to the voltage.",
    "key_terms": [
     "resistance",
     "current",
@@ -6469,12 +6469,12 @@
     {
      "t": "I = 30 ÷ 6.0",
      "ok": false,
-     "why": "That is upside down. Dividing both sides of 6.0 = I × 30 by 30 gives I = 6.0 ÷ 30."
+     "why": "That is upside down. Dividing both sides of 6.0 = I × 30 by 30 gives 6.0 ÷ 30."
     },
     {
      "t": "I = 6.0 × 30",
      "ok": false,
-     "why": "I is multiplied by 30, so divide both sides of 6.0 = I × 30 by 30: I = 6.0 ÷ 30."
+     "why": "I is multiplied by 30, so divide both sides of 6.0 = I × 30 by 30, which gives 6.0 ÷ 30."
     },
     {
      "t": "I = 6.0 − 30",
@@ -6482,7 +6482,7 @@
      "why": "I × 30 is a multiplication, so undo it by dividing, not subtracting: I = 6.0 ÷ 30."
     }
    ],
-   "feedback": "V = I × R, so 6.0 = I × 30. Divide both sides by 30: I = 6.0 ÷ 30 = 0.20 A.",
+   "feedback": "Put the numbers in first, then divide both sides by 30.\nV = I × R\n6.0 = I × 30\nI = 6.0 ÷ 30\nI = 0.20 A",
    "key_terms": [
     "current",
     "rearranging"
@@ -6579,12 +6579,12 @@
     {
      "t": "0.15 ÷ 3.0 = 0.05 Ω",
      "ok": false,
-     "why": "That is current ÷ voltage, upside down. V = I × R gives 3.0 = 0.15 × R, so R = 3.0 ÷ 0.15."
+     "why": "That is current ÷ voltage, upside down. From 3.0 = 0.15 × R, R is 3.0 ÷ 0.15."
     },
     {
      "t": "3.0 × 0.15 = 0.45 Ω",
      "ok": false,
-     "why": "Voltage × current gives the power, not the resistance. V = I × R gives 3.0 = 0.15 × R, so divide."
+     "why": "Voltage × current gives the power, not the resistance. From 3.0 = 0.15 × R, divide 3.0 by 0.15."
     },
     {
      "t": "3.0 ÷ 150 = 0.020 Ω",
@@ -6592,7 +6592,7 @@
      "why": "That uses the current in mA. Keep it in amperes: R = 3.0 ÷ 0.15."
     }
    ],
-   "feedback": "V = I × R, so 3.0 = 0.15 × R and R = 3.0 ÷ 0.15 = 20 Ω. Check your answer is sensible: a resistor with 3 V across it and only 0.15 A through it can't have a tiny resistance.",
+   "feedback": "V = I × R\n3.0 = 0.15 × R\nR = 3.0 ÷ 0.15\nR = 20 Ω\nCheck your answer is sensible: a resistor with 3 V across it and only 0.15 A through it can't have a tiny resistance.",
    "key_terms": [
     "resistance",
     "rearranging"
@@ -6630,12 +6630,12 @@
      {
       "t": "R = 0.3 kΩ",
       "ok": false,
-      "why": "0.3 kΩ is 300 Ω. 1 kΩ = 1000 Ω, so 3000 Ω = 3 kΩ."
+      "why": "0.3 kΩ is 300 Ω. There are 1000 Ω in 1 kΩ, so 3000 Ω is 3 kΩ."
      },
      {
       "t": "R = 0.003 kΩ",
       "ok": false,
-      "why": "0.003 kΩ is 3 Ω. 1 kΩ = 1000 Ω, so 3000 Ω = 3 kΩ."
+      "why": "0.003 kΩ is 3 Ω. There are 1000 Ω in 1 kΩ, so 3000 Ω is 3 kΩ."
      },
      {
       "t": "R = 30 kΩ",
@@ -6644,7 +6644,7 @@
      }
     ]
    },
-   "feedback": "1 kΩ = 1000 Ω, so 3000 Ω = 3 kΩ.",
+   "feedback": "There are 1000 Ω in 1 kΩ, so 3000 Ω = 3 kΩ.",
    "key_terms": [
     "resistance",
     "kilohm"
@@ -6693,7 +6693,7 @@
      }
     ]
    },
-   "feedback": "The temperature (40 °C) only tells you the resistance. 4.8 = I × 60, so I = 4.8 ÷ 60 = 0.08 A.",
+   "feedback": "The temperature (40 °C) only tells you the resistance.\nV = I × R\n4.8 = I × 60\nI = 4.8 ÷ 60\nI = 0.08 A",
    "key_terms": [
     "current",
     "resistance"
@@ -6735,7 +6735,7 @@
      {
       "t": "9 = I × 470",
       "ok": false,
-      "why": "1 kΩ = 1000 Ω, so 4.7 kΩ = 4700 Ω, not 470 Ω."
+      "why": "1 kΩ is 1000 Ω, so 4.7 kΩ is 4700 Ω, not 470 Ω."
      },
      {
       "t": "9 = I ÷ 4700",
@@ -6745,11 +6745,11 @@
      {
       "t": "9 = I ÷ 470",
       "ok": false,
-      "why": "Two slips: V = I × R, so multiply, and 4.7 kΩ = 4700 Ω, not 470 Ω."
+      "why": "Two slips: V = I × R, so multiply, and 4.7 kΩ is 4700 Ω, not 470 Ω."
      }
     ]
    },
-   "feedback": "Convert kΩ to Ω: 4.7 kΩ = 4700 Ω. Then 9 = I × 4700, so I = 9 ÷ 4700 = 0.0019 A (1.9 mA).",
+   "feedback": "Change kΩ to Ω first.\nR = 4.7 × 1000\nR = 4700 Ω\nV = I × R\n9 = I × 4700\nI = 9 ÷ 4700\nI = 0.0019 A (1.9 mA)",
    "key_terms": [
     "current",
     "resistance"
@@ -8618,7 +8618,7 @@
      "answer": 2
     }
    ],
-   "feedback": "V = I × R, using the current in amps (1 mA = 0.001 A): substitute, then divide the voltage by the current. For a lamp this gives its resistance at that voltage only.",
+   "feedback": "V = I × R, using the current in amps (1 mA is 0.001 A): substitute, then divide the voltage by the current. For a lamp this gives its resistance at that voltage only.",
    "key_terms": [
     "resistance",
     "milliamp"
@@ -8673,7 +8673,7 @@
      "answer": 30
     }
    ],
-   "feedback": "V = I × R, using the current in amps (1 mA = 0.001 A): substitute, then divide the voltage by the current. For a lamp this gives its resistance at that voltage only.",
+   "feedback": "V = I × R, using the current in amps (1 mA is 0.001 A): substitute, then divide the voltage by the current. For a lamp this gives its resistance at that voltage only.",
    "key_terms": [
     "resistance",
     "milliamp"
@@ -8728,7 +8728,7 @@
      "answer": 250
     }
    ],
-   "feedback": "V = I × R, using the current in amps (1 mA = 0.001 A): substitute, then divide the voltage by the current. For a lamp this gives its resistance at that voltage only.",
+   "feedback": "V = I × R, using the current in amps (1 mA is 0.001 A): substitute, then divide the voltage by the current. For a lamp this gives its resistance at that voltage only.",
    "key_terms": [
     "resistance",
     "milliamp"
@@ -9032,7 +9032,7 @@
      }
     ]
    },
-   "feedback": "Use V = I × R with the readings at that point: 6.0 = 0.30 × R, so R = 6.0 ÷ 0.30 = 20 Ω. The change in V ÷ the change in I doesn't give the resistance of a curve, so line 2 is the error; lines 3 and 4 are wrong only because of it.",
+   "feedback": "Use the readings at that point.\nV = I × R\n6.0 = 0.30 × R\nR = 6.0 ÷ 0.30\nR = 20 Ω\nThe change in V ÷ the change in I doesn't give the resistance of a curve, so line 2 is the error; lines 3 and 4 are wrong only because of it.",
    "key_terms": [
     "resistance",
     "filament lamp"
@@ -9896,7 +9896,7 @@
     {
      "t": "It is inversely proportional to the temperature.",
      "ok": false,
-     "why": "Inverse proportion would mean temperature × resistance stays the same: 25 × 2000 = 50 000, but 50 × 720 = 36 000."
+     "why": "Inverse proportion would mean temperature × resistance stays the same, but 25 × 2000 gives 50 000 and 50 × 720 gives 36 000."
     }
    ],
    "feedback": "A thermistor's resistance falls as its temperature rises. Here the biggest fall is at the start (4500 Ω from 0 °C to 25 °C), and each fall after that is smaller.",
@@ -11038,7 +11038,7 @@
      "answer": 0.0035
     }
    ],
-   "feedback": "Read the resistance at that temperature and change it to ohms (1 kΩ = 1000 Ω). Then V = I × R: substitute, and divide the voltage by the resistance to get the current in amps.",
+   "feedback": "Read the resistance at that temperature and change it to ohms (1 kΩ is 1000 Ω). Then V = I × R: substitute, and divide the voltage by the resistance to get the current in amps.",
    "key_terms": [
     "thermistor",
     "resistance",
@@ -12299,7 +12299,7 @@
      "answer": 20
     }
    ],
-   "feedback": "In series, add the resistances: R = R₁ + R₂. Put both in ohms first (1 kΩ = 1000 Ω).",
+   "feedback": "In series, add the resistances: R = R₁ + R₂. Put both in ohms first (1 kΩ is 1000 Ω).",
    "key_terms": [
     "series",
     "total resistance",
@@ -12352,7 +12352,7 @@
      "answer": 13.5
     }
    ],
-   "feedback": "In series, add the resistances: R = R₁ + R₂. Put both in ohms first (1 kΩ = 1000 Ω).",
+   "feedback": "In series, add the resistances: R = R₁ + R₂. Put both in ohms first (1 kΩ is 1000 Ω).",
    "key_terms": [
     "series",
     "total resistance",
@@ -12405,7 +12405,7 @@
      "answer": 5380
     }
    ],
-   "feedback": "In series, add the resistances: R = R₁ + R₂. Put both in ohms first (1 kΩ = 1000 Ω).",
+   "feedback": "In series, add the resistances: R = R₁ + R₂. Put both in ohms first (1 kΩ is 1000 Ω).",
    "key_terms": [
     "series",
     "total resistance",
@@ -12656,7 +12656,7 @@
      "answer": 4
     }
    ],
-   "feedback": "Find the current from V = I × R with the total resistance, then the voltage across A from V = I × R with A's resistance. Check: the two voltages add up to the supply.",
+   "feedback": "Find the current from V = I × R with the total resistance.\nThen find the voltage across A from V = I × R with A's resistance.\nCheck: the two voltages add up to the supply.",
    "key_terms": [
     "series",
     "voltage",
@@ -12714,7 +12714,7 @@
      "answer": 3.3
     }
    ],
-   "feedback": "Find the current from V = I × R with the total resistance, then the voltage across A from V = I × R with A's resistance. Check: the two voltages add up to the supply.",
+   "feedback": "Find the current from V = I × R with the total resistance.\nThen find the voltage across A from V = I × R with A's resistance.\nCheck: the two voltages add up to the supply.",
    "key_terms": [
     "series",
     "voltage",
@@ -12772,7 +12772,7 @@
      "answer": 2.4
     }
    ],
-   "feedback": "Find the current from V = I × R with the total resistance, then the voltage across A from V = I × R with A's resistance. Check: the two voltages add up to the supply.",
+   "feedback": "Find the current from V = I × R with the total resistance.\nThen find the voltage across A from V = I × R with A's resistance.\nCheck: the two voltages add up to the supply.",
    "key_terms": [
     "series",
     "voltage",
@@ -12903,7 +12903,7 @@
      "answer": 4
     }
    ],
-   "feedback": "Use V = I × R with the supply voltage and the current in amps: substitute, then divide to find the total resistance. Then subtract the known resistor: R_X = R_total − R₁.",
+   "feedback": "Use V = I × R with the supply voltage and the current in amps: substitute, then divide to find the total resistance.\nThen subtract the known resistor: R_X = R_total − R₁.",
    "key_terms": [
     "series",
     "total resistance",
@@ -12960,7 +12960,7 @@
      "answer": 30
     }
    ],
-   "feedback": "Use V = I × R with the supply voltage and the current in amps: substitute, then divide to find the total resistance. Then subtract the known resistor: R_X = R_total − R₁.",
+   "feedback": "Use V = I × R with the supply voltage and the current in amps: substitute, then divide to find the total resistance.\nThen subtract the known resistor: R_X = R_total − R₁.",
    "key_terms": [
     "series",
     "total resistance",
@@ -13017,7 +13017,7 @@
      "answer": 330
     }
    ],
-   "feedback": "Use V = I × R with the supply voltage and the current in amps: substitute, then divide to find the total resistance. Then subtract the known resistor: R_X = R_total − R₁.",
+   "feedback": "Use V = I × R with the supply voltage and the current in amps: substitute, then divide to find the total resistance.\nThen subtract the known resistor: R_X = R_total − R₁.",
    "key_terms": [
     "series",
     "total resistance",
@@ -13106,7 +13106,7 @@
      "answer": 3.6
     }
    ],
-   "feedback": "Voltage across the resistor = I × R (current in amps). The LDR has the rest of the supply voltage: V_LDR = V − V_resistor. Don't use V = I × R for the LDR without its resistance.",
+   "feedback": "Voltage across the resistor = I × R (current in amps).\nThe LDR has the rest of the supply voltage: V_LDR = V − V_resistor.\nDon't use V = I × R for the LDR without its resistance.",
    "key_terms": [
     "series",
     "voltage",
@@ -13136,43 +13136,46 @@
    "lines": [
     "Total resistance = 4.0 + 8.0",
     "= 12 Ω",
-    "Current = 6.0 ÷ 4.0",
-    "= 1.5 A"
+    "V = I × R",
+    "6.0 = I × 4.0",
+    "I = 6.0 ÷ 4.0",
+    "I = 1.5 A"
    ],
-   "wrong": 2,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Current = 6.0 ÷ 12",
+      "t": "6.0 = I × 12",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Current = 6.0 × 12",
+      "t": "3.0 = I × 12",
       "ok": false,
-      "why": "Multiplying 6.0 by 12 gives 72, but voltage × resistance doesn't give a current. Divide the voltage by the total resistance."
+      "why": "Don't halve the voltage. With the total resistance, use the full 6.0 V of the battery."
      },
      {
-      "t": "Current = 6.0 ÷ 8.0",
+      "t": "6.0 = I × 8.0",
       "ok": false,
-      "why": "The full 6.0 V is across both resistors together, so divide by the total resistance, 12 Ω."
+      "why": "The full 6.0 V is across both resistors together, so use the total resistance, 12 Ω."
      },
      {
-      "t": "Current = 6.0 × 8.0",
+      "t": "6.0 = I × 4.0 × 8.0",
       "ok": false,
-      "why": "That uses one resistor only, and multiplies. V = I × R with the total resistance gives 6.0 = I × 12, so divide: 6.0 ÷ 12."
+      "why": "In series the resistances add, so the total is 4.0 + 8.0, which is 12 Ω."
      }
     ]
    },
-   "feedback": "The battery's voltage is shared between the two resistors, so use the total resistance: I = 6.0 ÷ 12 = 0.50 A. Applying the full voltage to one resistor is a common exam error.",
+   "feedback": "The battery's voltage is shared between the two resistors, so use the total resistance.\nV = I × R\n6.0 = I × 12\nI = 6.0 ÷ 12\nI = 0.50 A\nApplying the full voltage to one resistor is a common exam error.",
    "key_terms": [
     "series",
     "total resistance",
     "current"
    ],
    "carried": [
-    3
+    4,
+    5
    ],
    "use": [
     "check",
@@ -13328,7 +13331,7 @@
      }
     ]
    },
-   "feedback": "25 mA = 0.025 A (divide by 1000, not by 100). Then V = I × R, so V = 0.025 × 120 = 3.0 V. Lines 4, 6 and 7 are wrong only because of line 3.",
+   "feedback": "Change mA to A by dividing by 1000, not by 100.\nI = 25 ÷ 1000\nI = 0.025 A\nV = I × R\nV = 0.025 × 120\nV = 3.0 V\nLines 4, 6 and 7 are wrong only because of line 3.",
    "key_terms": [
     "milliamp",
     "voltage"
@@ -13358,36 +13361,37 @@
     "9.0 = I × 18",
     "I = 9.0 ÷ 18",
     "I = 0.50 A",
-    "Voltage across 12 Ω = 0.50 × 18",
-    "= 9.0 V"
+    "V = I × R",
+    "V = 0.50 × 18",
+    "V = 9.0 V"
    ],
-   "wrong": 6,
+   "wrong": 7,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Voltage across 12 Ω = 0.50 × 12",
+      "t": "V = 0.50 × 12",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Voltage across 12 Ω = 0.50 × 6",
+      "t": "V = 0.50 × 6",
       "ok": false,
       "why": "That gives the voltage across the 6 Ω resistor. Use the resistance of the one you want: 12 Ω."
      },
      {
-      "t": "Voltage across 12 Ω = 9.0 ÷ 12",
+      "t": "V = 9.0 ÷ 12",
       "ok": false,
       "why": "9.0 V ÷ 12 Ω gives a current, not a voltage. Use V = I × R with the current, 0.50 A."
      },
      {
-      "t": "Voltage across 12 Ω = 9.0 ÷ 6",
+      "t": "V = 9.0 ÷ 6",
       "ok": false,
       "why": "Supply voltage ÷ resistance gives a current, not a voltage, and 6 Ω is the other resistor. Use V = I × R: 0.50 × 12."
      }
     ]
    },
-   "feedback": "Use the resistance of that resistor only: 0.50 × 12 = 6.0 V. Check: 6.0 V + 3.0 V = 9.0 V, the supply.",
+   "feedback": "Use the resistance of that resistor only.\nV = I × R\nV = 0.50 × 12\nV = 6.0 V\nCheck: 6.0 V + 3.0 V makes 9.0 V, the supply.",
    "key_terms": [
     "series",
     "voltage"
@@ -13396,7 +13400,7 @@
     "practice"
    ],
    "carried": [
-    7
+    8
    ],
    "source": "original"
   },
@@ -13498,7 +13502,7 @@
      }
     ]
    },
-   "feedback": "The total (300 Ω) is the 100 Ω resistor plus X, so X = 300 − 100 = 200 Ω.",
+   "feedback": "The total (300 Ω) is the 100 Ω resistor plus X.\n300 = 100 + X\nX = 300 − 100\nX = 200 Ω",
    "key_terms": [
     "series",
     "total resistance"
@@ -14031,7 +14035,7 @@
      "answer": 3
     }
    ],
-   "feedback": "Current is conserved at a junction: current in = total current out. So the other branch carries the rest: supply current − known branch current.",
+   "feedback": "Current is conserved at a junction: current in = total current out.\nSo the other branch carries the rest: supply current − known branch current.",
    "key_terms": [
     "junction",
     "current"
@@ -14081,7 +14085,7 @@
      "answer": 0.4
     }
    ],
-   "feedback": "Current is conserved at a junction: current in = total current out. So the other branch carries the rest: supply current − known branch current.",
+   "feedback": "Current is conserved at a junction: current in = total current out.\nSo the other branch carries the rest: supply current − known branch current.",
    "key_terms": [
     "junction",
     "current"
@@ -14131,7 +14135,7 @@
      "answer": 1350
     }
    ],
-   "feedback": "Current is conserved at a junction: current in = total current out. So the other branch carries the rest: supply current − known branch current. Change A to mA first: 1 A = 1000 mA.",
+   "feedback": "Current is conserved at a junction: current in = total current out.\nSo the other branch carries the rest: supply current − known branch current. Change A to mA first: 1 A = 1000 mA.",
    "key_terms": [
     "junction",
     "current",
@@ -14622,7 +14626,7 @@
      }
     ]
    },
-   "feedback": "The three branch currents add up to 1.5 A, so C = 1.5 − 0.4 − 0.6 = 0.5 A. A branch can never carry more than the total.",
+   "feedback": "The three branch currents add up to 1.5 A.\n1.5 = 0.4 + 0.6 + C\nC = 1.5 − 0.4 − 0.6\nC = 0.5 A\nA branch can never carry more than the total.",
    "key_terms": [
     "junction",
     "current"
@@ -14909,7 +14913,7 @@
      "answer": 2
     }
    ],
-   "feedback": "Each branch has the full battery voltage across it. Use V = I × R with that branch's resistance: substitute, then divide the voltage by the resistance. The other branch makes no difference. Volts ÷ kilohms gives milliamps (1 kΩ = 1000 Ω).",
+   "feedback": "Each branch has the full battery voltage across it. Use V = I × R with that branch's resistance: substitute, then divide the voltage by the resistance. The other branch makes no difference. Volts ÷ kilohms gives milliamps (1 kΩ is 1000 Ω).",
    "key_terms": [
     "parallel",
     "voltage",
@@ -15205,7 +15209,7 @@
      }
     ]
    },
-   "feedback": "In parallel the battery voltage is not shared: each resistor has 6 V across it. V = I × R, so 6 = I × 12 and I = 6 ÷ 12 = 0.5 A.",
+   "feedback": "In parallel the battery voltage is not shared: each resistor has 6 V across it.\nV = I × R\n6 = I × 12\nI = 6 ÷ 12\nI = 0.5 A",
    "key_terms": [
     "parallel",
     "voltage"
@@ -16240,7 +16244,7 @@
      "answer": 39.130435
     }
    ],
-   "feedback": "Power = current × voltage: P in W, I in A, V in V. Substitute, then divide the power by the voltage, with the power in watts (1 kW = 1000 W).",
+   "feedback": "Power = current × voltage: P in W, I in A, V in V. Substitute, then divide the power by the voltage, with the power in watts (1 kW is 1000 W).",
    "key_terms": [
     "power",
     "current",
@@ -16307,7 +16311,7 @@
      "answer": 3
     }
    ],
-   "feedback": "Power = current × voltage: P in W, I in A, V in V. Substitute, then divide the power by the current, with the current in amps (1 mA = 0.001 A).",
+   "feedback": "Power = current × voltage: P in W, I in A, V in V. Substitute, then divide the power by the current, with the current in amps (1 mA is 0.001 A).",
    "key_terms": [
     "power",
     "voltage",
@@ -16351,7 +16355,7 @@
      "why": "A 13 A fuse would let a dangerous fault current flow without melting. Use the smallest rating above the normal current."
     }
    ],
-   "feedback": "Work out the normal current from P = I × V with V = 230 V, then choose the smallest fuse rating a little above it.",
+   "feedback": "Work out the normal current from P = I × V with a voltage of 230 V, then choose the smallest fuse rating a little above it.",
    "key_terms": [
     "fuse",
     "power",
@@ -16406,7 +16410,7 @@
      "why": "13 A is far above the normal current, so a fault current might not melt it. Use the smallest rating above the normal current."
     }
    ],
-   "feedback": "Work out the normal current from P = I × V with V = 230 V and the power in W, then choose the smallest fuse rating a little above it.",
+   "feedback": "Work out the normal current from P = I × V with a voltage of 230 V and the power in W, then choose the smallest fuse rating a little above it.",
    "key_terms": [
     "fuse",
     "power",
@@ -16461,7 +16465,7 @@
      "why": "The normal current is far more than 3 A, so this fuse would melt as soon as it was switched on."
     }
    ],
-   "feedback": "Work out the normal current from P = I × V with V = 230 V and the power in W, then choose the smallest fuse rating a little above it.",
+   "feedback": "Work out the normal current from P = I × V with a voltage of 230 V and the power in W, then choose the smallest fuse rating a little above it.",
    "key_terms": [
     "fuse",
     "power",
@@ -16556,7 +16560,7 @@
      }
     ]
    },
-   "feedback": "In parallel the voltage is the same (12 V), so power = current × voltage is biggest for the biggest current: Y has 0.5 × 12 = 6 W.",
+   "feedback": "In parallel the voltage is the same (12 V), so power = current × voltage is biggest for the biggest current: Y has 6 W (0.5 × 12).",
    "key_terms": [
     "power",
     "parallel",
@@ -16772,7 +16776,7 @@
      ]
     }
    ],
-   "feedback": "Current = 1200 W ÷ 230 V = 5.2 A. The smallest fuse above that is 13 A.",
+   "feedback": "Change kW to W first: 1.2 kW is 1200 W.\nP = I × V\n1200 = I × 230\nI = 1200 ÷ 230\nI = 5.2 A\nThe smallest fuse above that is 13 A.",
    "key_terms": [
     "power",
     "fuse",
@@ -16829,7 +16833,7 @@
      "answer": 12
     }
    ],
-   "feedback": "Both appliances take current through the lead, so add their powers (or their currents). P = I × V, so divide the total power, in watts (1 kW = 1000 W), by the voltage. If the total is above the lead's current rating, for example 14 A on a 13 A lead, the lead is overloaded and the two must not be used together on it.",
+   "feedback": "Both appliances take current through the lead, so add their powers (or their currents). P = I × V, so divide the total power, in watts (1 kW is 1000 W), by the voltage. If the total is above the lead's current rating, for example 14 A on a 13 A lead, the lead is overloaded and the two must not be used together on it.",
    "key_terms": [
     "power",
     "current",
@@ -16865,17 +16869,17 @@
     {
      "t": "A mains lamp taking 0.2 A from 230 V",
      "ok": false,
-     "why": "It has the biggest voltage, but power = current × voltage = 0.2 × 230 = 46 W, less than 3.0 × 20 = 60 W."
+     "why": "It has the biggest voltage, but power = current × voltage gives only 46 W (0.2 × 230), less than 60 W (3.0 × 20)."
     },
     {
      "t": "A car headlamp taking 4.5 A from 12 V",
      "ok": false,
-     "why": "It has the biggest current, but power = current × voltage = 4.5 × 12 = 54 W, less than 3.0 × 20 = 60 W."
+     "why": "It has the biggest current, but power = current × voltage gives only 54 W (4.5 × 12), less than 60 W (3.0 × 20)."
     },
     {
      "t": "A drill taking 2.5 A from 18 V",
      "ok": false,
-     "why": "Power = current × voltage = 2.5 × 18 = 45 W, less than 3.0 × 20 = 60 W."
+     "why": "Power = current × voltage gives 45 W (2.5 × 18), less than 60 W (3.0 × 20)."
     }
    ],
    "feedback": "Power = current × voltage: laptop 60 W, mains lamp 46 W, car headlamp 54 W and drill 45 W. Neither the biggest voltage nor the biggest current on its own decides it.",
@@ -16920,7 +16924,7 @@
      {
       "t": "= 0.161 kW",
       "ok": false,
-      "why": "That divides by 10 000. 1 kW = 1000 W, so 1610 W = 1.61 kW."
+      "why": "That divides by 10 000. There are 1000 W in 1 kW, so 1610 W is 1.61 kW."
      },
      {
       "t": "= 1 610 000 kW",
@@ -16929,7 +16933,7 @@
      }
     ]
    },
-   "feedback": "1 kW = 1000 W, so 1610 W ÷ 1000 = 1.61 kW. A hair dryer of about 1–2 kW is sensible; 16 kW is not.",
+   "feedback": "There are 1000 W in 1 kW.\nP = 1610 ÷ 1000\nP = 1.61 kW\nA hair dryer of about 1–2 kW is sensible; 16 kW is not.",
    "key_terms": [
     "power",
     "kilowatt"
@@ -16983,7 +16987,7 @@
      }
     ]
    },
-   "feedback": "Change kW to W first: 1.5 kW = 1500 W. P = I × V, so 1500 = I × 230 and I = 1500 ÷ 230 = 6.5 A. The fuse should be 13 A.",
+   "feedback": "Change kW to W first.\nP = 1.5 × 1000\nP = 1500 W\nP = I × V\n1500 = I × 230\nI = 1500 ÷ 230\nI = 6.5 A\nThe fuse should be 13 A.",
    "key_terms": [
     "power",
     "kilowatt",
@@ -17037,11 +17041,11 @@
      {
       "t": "I = 48 × 12",
       "ok": false,
-      "why": "Dividing both sides of 48 = I × 12 by 12 gives I = 48 ÷ 12, not 48 × 12."
+      "why": "Dividing both sides of 48 = I × 12 by 12 gives 48 ÷ 12, not 48 × 12."
      }
     ]
    },
-   "feedback": "P = I × V, so 48 = I × 12. Divide both sides by 12: I = 48 ÷ 12 = 4 A.",
+   "feedback": "Put the numbers in first, then divide both sides by 12.\nP = I × V\n48 = I × 12\nI = 48 ÷ 12\nI = 4 A",
    "key_terms": [
     "power",
     "current"
@@ -17235,7 +17239,7 @@
      "answer": 180
     }
    ],
-   "feedback": "Energy transferred = current × voltage × time: E in J, I in A, V in V, t in s. Substitute, then divide the energy by current × voltage, with energy in J (1 kJ = 1000 J).",
+   "feedback": "Energy transferred = current × voltage × time: E in J, I in A, V in V, t in s. Substitute, then divide the energy by current × voltage, with energy in J (1 kJ is 1000 J).",
    "key_terms": [
     "energy",
     "time",
@@ -17422,7 +17426,7 @@
      }
     ]
    },
-   "feedback": "The time must be in seconds: 2 minutes = 120 s, so E = 5 × 230 × 120 = 138 000 J.",
+   "feedback": "The time must be in seconds.\nt = 2 × 60\nt = 120 s\nE = I × V × t\nE = 5 × 230 × 120\nE = 138 000 J",
    "key_terms": [
     "energy",
     "time"
@@ -17527,12 +17531,12 @@
      {
       "t": "Heater A",
       "ok": false,
-      "why": "A runs for longer, but B takes a bigger current. Work out current × time for each: 3 × 10 = 30 and 4 × 8 = 32."
+      "why": "A runs for longer, but B takes a bigger current. Work out current × time for each: 30 for A (3 × 10) and 32 for B (4 × 8)."
      },
      {
       "t": "The same",
       "ok": false,
-      "why": "Both are on 230 V, but their currents and times differ. Work out current × time for each: 3 × 10 = 30 and 4 × 8 = 32."
+      "why": "Both are on 230 V, but their currents and times differ. Work out current × time for each: 30 for A (3 × 10) and 32 for B (4 × 8)."
      }
     ]
    },
@@ -17565,7 +17569,7 @@
      }
     ]
    },
-   "feedback": "E = I × V × t. Both have V = 230 V. Heater A: 3 × 230 × 600 = 414 000 J. Heater B: 4 × 230 × 480 = 441 600 J, so B transfers more.",
+   "feedback": "E = I × V × t, and both heaters are on 230 V.\nHeater A: 3 × 230 × 600 = 414 000 J.\nHeater B: 4 × 230 × 480 = 441 600 J, so B transfers more.",
    "key_terms": [
     "energy",
     "current",
@@ -17699,7 +17703,7 @@
      "answer": 1.25
     }
    ],
-   "feedback": "Read a point on the line, then current = energy ÷ (voltage × time), with the energy in joules (1 kJ = 1000 J) and the time in seconds (minutes × 60).",
+   "feedback": "Read a point on the line. Use E = I × V × t, with the energy in joules (1 kJ is 1000 J) and the time in seconds (minutes × 60): substitute, then divide.",
    "key_terms": [
     "energy",
     "current",
@@ -17785,7 +17789,7 @@
      }
     ]
    },
-   "feedback": "Kilo means 1000, so 2 kV = 2000 V. Then E = 0.03 × 2000 × 600 = 36 000 J.",
+   "feedback": "Kilo means 1000.\nV = 2 × 1000\nV = 2000 V\nE = I × V × t\nE = 0.03 × 2000 × 600\nE = 36 000 J",
    "key_terms": [
     "energy",
     "voltage",
@@ -17835,11 +17839,11 @@
      {
       "t": "= 0.5 × 230 ÷ 120",
       "ok": false,
-      "why": "Two slips: time is multiplied (E = I × V × t), and it must be in seconds: 2 × 60 × 60 = 7200 s, not 120."
+      "why": "Two slips: time is multiplied (E = I × V × t), and it must be in seconds: 2 × 60 × 60 gives 7200 s, not 120."
      }
     ]
    },
-   "feedback": "× 60 only changes 2 hours into minutes. For seconds use × 3600: 2 × 3600 = 7200 s, so E = 0.5 × 230 × 7200 = 828 000 J.",
+   "feedback": "× 60 only changes 2 hours into minutes. For seconds use × 3600.\nt = 2 × 3600\nt = 7200 s\nE = I × V × t\nE = 0.5 × 230 × 7200\nE = 828 000 J",
    "key_terms": [
     "energy",
     "time"
@@ -21628,7 +21632,7 @@
      }
     ]
    },
-   "feedback": "6.1 cm doesn't fit the pattern, so it is anomalous. Leave it out: mean = (3.4 + 3.6 + 3.5) ÷ 3 = 3.5 cm.",
+   "feedback": "6.1 cm doesn't fit the pattern, so it is anomalous. Leave it out.\nmean = (3.4 + 3.6 + 3.5) ÷ 3\nmean = 3.5 cm",
    "key_terms": [
     "mean",
     "anomalous result"

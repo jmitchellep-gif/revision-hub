@@ -54,7 +54,7 @@ for txt, F, Fk, d, dk, b in [
         ("A horse pulls a cart with a steady force of 3.6 kN. The cart moves 25 m in the direction of the pull.", 3.6, 1000, 25, 1, 2)]:
     v.append({"txt": txt, "F": F, "Fk": Fk, "d": d, "dk": dk, "answer": r6(F * Fk * d * dk), "_b": b})
 numeric("S34-01", "P4.11", 1, "{txt} How much work is done by the force?", "J", v,
-        "Work done = force × distance moved in the direction of the force, with the force in newtons and the distance in metres. 1 cm = 0.01 m, 1 mm = 0.001 m, 1 kN = 1000 N.",
+        "Work done = force × distance moved in the direction of the force, with the force in newtons and the distance in metres.\n1 cm = 0.01 m\n1 mm = 0.001 m\n1 kN = 1000 N",
         ["work done", "force", "distance moved"],
         wrong_from=["F*d", "F/d", "d/F", "F*Fk*d*dk/1000", "F*Fk*d*dk*1000", "F*Fk*d", "F*d*dk", "F*Fk*d*dk*10", "F*Fk*d*dk/10"])
 _split_by("S34-01", notes=("newtons and metres", "distance in cm or mm", "force in kN"))
@@ -82,7 +82,7 @@ for txt, W, Wk, d, dk, b in [
         ("A ship's engines do 60 MJ of work moving it 12 km.", 60, 1e6, 12, 1000, 2)]:
     v.append({"txt": txt, "W": W, "Wk": Wk, "d": d, "dk": dk, "answer": r6(W * Wk / (d * dk)), "_b": b})
 numeric("S34-02", "P4.11", 2, "{txt} Calculate the size of the force.", "N", v,
-        "Work done = force × distance. Change the work to joules and the distance to metres first (1 kJ = 1000 J, 1 MJ = 1 000 000 J, 1 km = 1000 m). Put the numbers in, then divide the work done by the distance.",
+        "Work done = force × distance. Change the work to joules and the distance to metres first.\n1 kJ = 1000 J\n1 MJ = 1 000 000 J\n1 km = 1000 m\nPut the numbers in, then divide the work done by the distance.",
         ["work done", "force", "distance moved"],
         wrong_from=["W/d", "W*d", "d/W", "W*Wk*d*dk", "W*Wk/d", "W/(d*dk)", "d*dk/(W*Wk)", "W*Wk/(d*dk)/1000"])
 _split_by("S34-02", notes=("joules and metres", "work in kJ", "work in MJ, distance in km"), levels=(2, 2, 3))
@@ -97,7 +97,7 @@ for txt, W, Wk, F, obj in [("A winch does 9.6 kJ of work pulling a boat with a s
                            ("A car's brakes do 300 kJ of work stopping it with a steady force of 7500 N.", 300, 1000, 7500, "car")]:
     v.append({"txt": txt, "W": W, "Wk": Wk, "F": F, "obj": obj, "answer": r6(W * Wk / F)})
 numeric("S34-03", "P4.11", 2, "{txt} How far does the {obj} move while the force acts on it?", "m", v,
-        "Work done = force × distance. Change the work to joules first (1 kJ = 1000 J). Put the numbers in, then divide the work done by the force.",
+        "Work done = force × distance. Change the work to joules first: 1 kJ is 1000 J. Put the numbers in, then divide the work done by the force.",
         ["work done", "distance moved"], wrong_from=["W/F", "W*F", "F/W", "W*Wk*F", "F/(W*Wk)", "W*Wk/F/1000"])
 
 mcq("S34-04", "P4.11", 3,
@@ -106,7 +106,7 @@ mcq("S34-04", "P4.11", 3,
      o("60 000 J", why="That uses 12 + 8.0 = 20 m. Only the 12 m upwards is in the direction of the upward force; the sideways move is at right angles to it."),
      o("24 000 J", why="That uses the 8.0 m sideways. The upward force only does work while the crate moves upwards: 3000 × 12."),
      o("12 000 J", why="That uses 12 − 8.0 = 4 m. Moving sideways doesn't undo the lift: the work is 3000 N × 12 m.")],
-    "Work done = force × distance moved in the direction of the force. The crate moves 12 m upwards, so the upward force does 3000 × 12 = 36 000 J. Moving sideways at the same height is at right angles to the upward force, so that force does no work then.",
+    "Work done = force × distance moved in the direction of the force. The crate moves 12 m upwards.\nW = F × d\n= 3000 × 12\n= 36 000 J\nMoving sideways at the same height is at right angles to the upward force, so that force does no work then.",
     ["work done", "distance moved"], not_with=["S34-62"])
 
 spot("S34-06", "P4.11", 2, "A drawer is pulled open with a steady force of 15 N. It moves 40 cm in the direction of the pull. A student calculates the work done.",
@@ -115,7 +115,7 @@ spot("S34-06", "P4.11", 2, "A drawer is pulled open with a steady force of 15 N.
       o("d = 0.040 m", why="That divides by 1000, which changes mm to m. There are 100 cm in a metre, so 40 cm = 0.40 m."),
       o("d = 0.0040 m", why="That divides by 10 000. There are 100 cm in 1 m, so divide by 100: 40 cm = 0.40 m."),
       o("d = 40 m", why="That leaves the distance in centimetres. 40 cm is less than a metre: divide by 100 to get 0.40 m.")],
-     "There are 100 cm in 1 m, so 40 cm = 0.40 m. W = 15 × 0.40 = 6.0 J. Not converting the distance to metres is a common exam mistake.",
+     "There are 100 cm in 1 m.\n40 cm = 0.40 m\nW = F × d\n= 15 × 0.40\n= 6.0 J\nNot converting the distance to metres is a common exam mistake.",
      ["work done", "unit conversion"], carried=[2, 3], not_with=["S34-61"])
 
 spot("S34-07", "P4.11", 2, "A motor does 4.8 kJ of work pulling a load 16 m. A student calculates the force on the load.",
@@ -124,7 +124,7 @@ spot("S34-07", "P4.11", 2, "A motor does 4.8 kJ of work pulling a load 16 m. A s
       o("480 = F × 16", why="1 kJ is 1000 J, so 4.8 kJ is 4800 J, not 480 J."),
       o("4800 = F × 0.016", why="4800 J is right, but the 16 m is already in metres, the unit W = F × d needs. Leave it as 16."),
       o("480 = F × 0.016", why="Two slips: 4.8 kJ is 4800 J, and the 16 m is already in metres, so leave it as 16.")],
-     "Change kJ to J before you substitute: 4.8 kJ = 4800 J. W = F × d, so 4800 = F × 16 and F = 4800 ÷ 16 = 300 N. Not converting kJ to J is the most common way marks are lost here.",
+     "Change kJ to J before you substitute.\n4.8 kJ = 4800 J\nW = F × d\n4800 = F × 16\nF = 4800 ÷ 16\nF = 300 N\nNot converting kJ to J is the most common way marks are lost here.",
      ["work done", "force", "unit conversion"], carried=[2, 3])
 
 spot("S34-08", "P4.11", 2, "A horse pulls a cart with a steady force of 350 N. The cart moves 1200 m in the direction of the pull. A student calculates the work done, in kJ.",
@@ -147,14 +147,14 @@ twotier("S34-09", "P4.11", 2,
          o("Force × distance is 1200 J for Amir and 1800 J for Beth.", why="That uses Amir's 6.0 m for Beth. Beth pushes for 4.0 m: 300 × 4.0 = 1200 J.", sup="Beth does more"),
          o("Force × distance is 1200 J for Amir and 800 J for Beth.", why="That uses Amir's 200 N for Beth. Beth pushes with 300 N: 300 × 4.0 = 1200 J.", sup="Amir does more"),
          o("Force ÷ distance is 33 N/m for Amir and 75 N/m for Beth.", why="Work done is force × distance, not force ÷ distance. Both come to 1200 J.", sup="Beth does more")],
-        "Work done = force × distance. Amir: 200 × 6.0 = 1200 J. Beth: 300 × 4.0 = 1200 J. A bigger force over a shorter distance can do the same work.",
+        "Work done = force × distance\nAmir: 200 × 6.0 = 1200 J\nBeth: 300 × 4.0 = 1200 J\nA bigger force over a shorter distance can do the same work.",
         ["work done", "force", "distance moved"])
 
 multi("S34-10", "P4.11", 2, "In which of these does the person do work on the object? Choose all that apply.",
       [o("Pushing a trolley along a corridor", True),
        o("Lifting a bag onto a shelf", True),
        o("Holding a heavy bag still for five minutes", why="The bag doesn't move, so the distance moved is zero and no work is done on it, however tiring it feels."),
-       o("Pushing hard against a wall that doesn't move", why="The wall doesn't move, so the distance is zero: work done = force × 0 = 0 J."),
+       o("Pushing hard against a wall that doesn't move", why="The wall doesn't move, so the distance is zero and the work done is force × 0, which is 0 J."),
        o("Carrying a bag at a steady speed and height along a level corridor", why="The person's force on the bag is upwards, but the bag moves sideways, at right angles to it. Its speed and height don't change, so no work is done on it.")],
       "Work is done on an object only when a force moves it a distance in the direction of the force. If the object doesn't move, or moves at right angles to the force, that force does no work on it.",
       ["work done", "distance moved"])
@@ -209,7 +209,7 @@ for F, d in [(80, 25), (65, 40), (120, 15), (48, 25), (60, 7.5), (150, 12)]:
     v.append({"F": F, "d": d, "answer": r6(F * d)})
 numeric("S34-05", "P4.12", 2, "A gardener pushes a wheelbarrow with a steady force of {F} N. It moves {d} m in the direction of the push. How much energy does the push transfer?",
         "J", v,
-        "Work done = energy transferred. The push does force × distance of work, so it transfers that much energy, in joules (1 J = 1 N m).",
+        "Work done = energy transferred. The push does force × distance of work, so it transfers that much energy, in joules: 1 J is 1 N m.",
         ["work done", "energy transferred"], wrong_from=["F/d", "d/F", "F*d/1000", "F+d", "F*d/2"])
 
 cols("S34-12", "P4.12", 1,
@@ -217,14 +217,14 @@ cols("S34-12", "P4.12", 1,
      [("Energy transferred to the box",
        [o("90 J", True),
         o("0 J", why="The box moves up, in the direction of her force, so work is done on it: 60 × 1.5 = 90 J, and work done = energy transferred."),
-        o("40 J", why="That is 60 ÷ 1.5. Work done = force × distance = 60 × 1.5 = 90 J, and work done = energy transferred."),
-        o("900 J", why="60 N is already the force, so don't multiply by g again: work done = 60 × 1.5 = 90 J.")]),
+        o("40 J", why="That is 60 ÷ 1.5. Work done = force × distance, so 60 × 1.5 = 90 J, and work done = energy transferred."),
+        o("900 J", why="60 N is already the force, so don't multiply by g again: work done is 60 × 1.5 = 90 J.")]),
       ("How the energy is transferred",
        [o("Mechanically", True),
         o("By heating", why="Heating is a transfer caused by a temperature difference. A force moving an object transfers energy mechanically."),
         o("Electrically", why="Electrical transfers need a current. A force moving an object transfers energy mechanically."),
         o("By radiation", why="Radiation transfers energy by waves such as light or infrared. A force moving an object transfers energy mechanically.")])],
-     "Work done = force × distance = 60 × 1.5 = 90 J, and work done = energy transferred: 90 J goes to the box's gravitational store. When a force moves an object, the energy is transferred mechanically.",
+     "Work done = force × distance\n= 60 × 1.5\n= 90 J\nWork done = energy transferred, so 90 J goes to the box's gravitational store. When a force moves an object, the energy is transferred mechanically.",
      ["work done", "energy transferred", "mechanically"])
 
 mcq("S34-13", "P4.12", 1, "What is work done?",
@@ -301,14 +301,14 @@ twotier("S34-15", "P4.12", 2,
         "How much work is done against friction as the puck stops?",
         [o("5.4 J", True),
          o("0 J", why="The puck slows down, so energy is transferred from its kinetic store. That transfer is the work done: ½ × 0.30 × 6.0² = 5.4 J."),
-         o("10.8 J", why="That is 0.30 × 6.0², without the ½. KE = ½ × m × v² = ½ × 0.30 × 6.0² = 5.4 J."),
-         o("0.90 J", why="That is ½ × 0.30 × 6.0, with the speed not squared. KE = ½ × 0.30 × 6.0² = 5.4 J.")],
+         o("10.8 J", why="That is 0.30 × 6.0², without the ½. KE = ½ × m × v², so KE is ½ × 0.30 × 6.0² = 5.4 J."),
+         o("0.90 J", why="That is ½ × 0.30 × 6.0, with the speed not squared. KE is ½ × 0.30 × 6.0² = 5.4 J.")],
         "Why?",
         [o("All the puck's kinetic energy is transferred to thermal stores.", True, sup="5.4 J"),
          o("The puck ends with no kinetic energy, so no work is done.", why="Ending with zero kinetic energy shows the energy has been transferred. Emptying that store took 5.4 J of work against friction.", sup="0 J"),
-         o("The work done is mass × speed², as the puck loses all its speed.", why="The kinetic energy has a ½ in it: KE = ½ × m × v² = ½ × 0.30 × 6.0² = 5.4 J, and that is the work done.", sup="10.8 J"),
+         o("The work done is mass × speed², as the puck loses all its speed.", why="The kinetic energy has a ½ in it: KE = ½ × m × v², so KE is ½ × 0.30 × 6.0² = 5.4 J, and that is the work done.", sup="10.8 J"),
          o("Kinetic energy is ½ × mass × speed, and friction removes all of it.", why="KE = ½ × m × v²: the speed must be squared. ½ × 0.30 × 6.0² = 5.4 J.", sup="0.90 J")],
-        "KE = ½ × m × v² = ½ × 0.30 × 6.0² = 5.4 J. Work done = energy transferred: friction transfers all 5.4 J from the puck's kinetic store to thermal stores (of the puck, the floor and the surroundings), so 5.4 J of work is done against friction.",
+        "KE = ½ × m × v²\n= ½ × 0.30 × 6.0²\n= 5.4 J\nWork done = energy transferred: friction transfers all 5.4 J from the puck's kinetic store to thermal stores (of the puck, the floor and the surroundings), so 5.4 J of work is done against friction.",
         ["work done", "energy transferred", "kinetic store"])
 
 v = []
@@ -354,7 +354,7 @@ numeric("S34-20", "P4.12", 2,
         ["work done", "energy transferred", "gravitational potential energy"], wrong_from=["E", "E*Ek/2", "E*Ek*10", "E*Ek*2", "E*Ek/10"])
 for it in items:
     if it["id"] == "S34-20":
-        it["feedback"] = "Work done = energy transferred. At a steady speed, the lifting force's work all goes into the gravitational store, so the work done equals the increase in gravitational potential energy. Give it in joules: 1 kJ = 1000 J."
+        it["feedback"] = "Work done = energy transferred. At a steady speed, the lifting force's work all goes into the gravitational store, so the work done equals the increase in gravitational potential energy. Give it in joules: 1 kJ is 1000 J."
 
 # ---- S34 Spot the error practice ----
 spot("S34-61", "P4.11", 2, "A hammer pushes a nail 24 mm into wood with an average force of 1500 N. A student calculates the work done.",
@@ -363,7 +363,7 @@ spot("S34-61", "P4.11", 2, "A hammer pushes a nail 24 mm into wood with an avera
       o("d = 0.0024 m", why="That divides by 10 000. There are 1000 mm in 1 m, so 24 mm = 0.024 m."),
       o("d = 2.4 m", why="That divides by 10. There are 1000 mm in 1 m, so divide by 1000: 0.024 m."),
       o("d = 24 000 m", why="Millimetres are smaller than metres, so divide, not multiply: 24 mm = 0.024 m.")],
-     "There are 1000 mm in 1 m, so 24 mm = 0.024 m (dividing by 100 changes cm to m, not mm). W = 1500 × 0.024 = 36 J.",
+     "There are 1000 mm in 1 m. Dividing by 100 changes cm to m, not mm.\n24 mm = 0.024 m\nW = F × d\n= 1500 × 0.024\n= 36 J",
      ["work done", "unit conversion"], carried=[2, 3], practice=True)
 
 spot("S34-62", "P4.11", 3, "A crane lifts a load with a steady upward force of 4000 N. It raises the load 15 m, then moves it 10 m sideways at the same height. A student calculates the work done by the upward force.",
@@ -372,16 +372,16 @@ spot("S34-62", "P4.11", 3, "A crane lifts a load with a steady upward force of 4
       o("d = 10 m", why="The 10 m sideways is at right angles to the upward force. The distance in the direction of the force is the 15 m upwards."),
       o("d = 5 m", why="Moving sideways doesn't undo the lift. Use the 15 m moved upwards, in the direction of the force."),
       o("d = 150 m", why="That multiplies the two distances (15 × 10). Only the 15 m moved upwards is in the direction of the upward force, so d = 15 m.")],
-     "Use the distance moved in the direction of the force. The upward force only moves the load 15 m (upwards), so W = 4000 × 15 = 60 000 J.",
+     "Use the distance moved in the direction of the force. The upward force only moves the load 15 m (upwards).\nW = F × d\n= 4000 × 15\n= 60 000 J",
      ["work done", "distance moved"], carried=[3, 4], practice=True)
 
 spot("S34-63", "P4.11", 2, "A shopper pushes a trolley with a steady force of 25 N. The trolley moves at a steady 0.80 m/s in the direction of the push for 40 s. A student calculates the work done.",
      ["F = 25 N", "d = 40 m", "W = F × d", "= 25 × 40", "= 1000 J"], 1,
      [o("d = 32 m", True),
-      o("d = 0.80 m", why="0.80 m/s is the speed, not the distance. The trolley moves 0.80 m every second for 40 s: d = 0.80 × 40 = 32 m."),
-      o("d = 50 m", why="That is 40 ÷ 0.80. Speed = distance ÷ time, so 0.80 = d ÷ 40 and d = 0.80 × 40 = 32 m."),
-      o("d = 0.020 m", why="That is 0.80 ÷ 40. Speed = distance ÷ time, so 0.80 = d ÷ 40 and d = 0.80 × 40 = 32 m.")],
-     "The 40 s is a time, not a distance. Speed = distance ÷ time, so 0.80 = d ÷ 40 and d = 0.80 × 40 = 32 m. Then W = 25 × 32 = 800 J.",
+      o("d = 0.80 m", why="0.80 m/s is the speed, not the distance. The trolley moves 0.80 m every second for 40 s, so 0.80 × 40 gives 32 m."),
+      o("d = 50 m", why="That is 40 ÷ 0.80. Speed = distance ÷ time, so multiply the speed by the time: 0.80 × 40 gives 32 m."),
+      o("d = 0.020 m", why="That is 0.80 ÷ 40. Speed = distance ÷ time, so multiply the speed by the time: 0.80 × 40 gives 32 m.")],
+     "The 40 s is a time, not a distance.\nSpeed = distance ÷ time\n0.80 = d ÷ 40\nd = 0.80 × 40\nd = 32 m\nW = F × d\n= 25 × 32\n= 800 J",
      ["work done", "distance moved"], carried=[3, 4], practice=True)
 
 spot("S34-64", "P4.12", 3, "A sledge has 480 J in its kinetic store. A steady friction force stops it in 16 m. A student calculates the friction force.",
@@ -390,7 +390,7 @@ spot("S34-64", "P4.12", 3, "A sledge has 480 J in its kinetic store. A steady fr
       o("F = 16 ÷ 480", why="That is upside down. Divide both sides of 480 = F × 16 by 16, so the 480 J goes on top."),
       o("F = 480 − 16", why="F is multiplied by 16, so undo it by dividing by 16, not subtracting."),
       o("F = 480 ÷ 10", why="10 N/kg is g, which isn't needed here. F is multiplied by the distance, 16 m, so divide by 16.")],
-     "W = F × d, so 480 = F × 16. Divide both sides by 16: F = 480 ÷ 16 = 30 N. Line 1 is right: friction does work equal to the 480 J it transfers from the kinetic store.",
+     "Line 1 is right: friction does work equal to the 480 J it transfers from the kinetic store.\nW = F × d\n480 = F × 16\nF = 480 ÷ 16\nF = 30 N",
      ["work done", "energy transferred", "friction"], carried=[4], practice=True)
 
 # =====================================================================
@@ -409,12 +409,12 @@ for obj, m, ms, mk, h, hs, hk, b in [
         ("phone", 150, "150 g", 0.001, 40, "40 cm", 0.01, 2), ("jar of honey", 900, "900 g", 0.001, 50, "50 cm", 0.01, 2)]:
     v.append({"obj": obj, "m": m, "ms": ms, "mk": mk, "h": h, "hs": hs, "hk": hk, "answer": r6(m * mk * 10 * h * hk), "_b": b})
 numeric("S35-01", "P4.13", 1, "A {obj} of mass {ms} is lifted {hs} straight up. Take g = 10 N/kg. Calculate the increase in its gravitational potential energy.", "J", v,
-        "GPE = m × g × h, with the mass in kg and the height in m (1 g = 0.001 kg, 1 cm = 0.01 m).",
+        "GPE = m × g × h, with the mass in kg and the height in m.\n1 g = 0.001 kg\n1 cm = 0.01 m",
         ["gravitational potential energy", "gravitational field strength"],
         wrong_from=["m*10*h", "m*h", "m*mk*h*hk", "m*10*h*hk", "m*mk*10*h", "m*mk*10*h*hk*1000", "m*mk*10*h*hk*10", "m*mk*10*h*hk/10", "m*mk*h*hk/10", "m*mk*10*h*hk/2"])
 _split_by("S35-01", notes=("kilograms and metres", "mass in grams", "grams and centimetres"))
 _set("S35-01a", feedback="GPE = m × g × h: mass in kg × 10 N/kg × height in m gives joules.")
-_set("S35-01b", feedback="GPE = m × g × h, with the mass in kg: 1 g = 0.001 kg, so divide the grams by 1000 first.")
+_set("S35-01b", feedback="GPE = m × g × h, with the mass in kg. 1 g is 0.001 kg, so divide the grams by 1000 first.")
 
 v = []
 for obj, E, Es, Ek, m, ms, mk, b in [
@@ -431,8 +431,8 @@ numeric("S35-02", "P4.13", 2, "A {obj} of mass {ms} is lifted straight up. Its g
         wrong_from=["E/(m*10)", "E/m", "E*Ek/(m*mk)", "E*Ek*m*mk*10", "m*mk*10/(E*Ek)", "E*Ek/(m*10)", "E/(m*mk*10)", "E*Ek*10/(m*mk)"])
 _split_by("S35-02", notes=("joules and kilograms", "energy in kJ", "mass in grams"), levels=(2, 2, 3))
 _set("S35-02a", feedback="GPE = m × g × h. Put the numbers in, then divide the energy by m × g.")
-_set("S35-02b", feedback="Change kJ to J first (1 kJ = 1000 J). Then GPE = m × g × h: put the numbers in, then divide the energy by m × g.")
-_set("S35-02c", feedback="Change grams to kilograms first (1 g = 0.001 kg). Then GPE = m × g × h: put the numbers in, then divide the energy by m × g.")
+_set("S35-02b", feedback="Change kJ to J first: 1 kJ is 1000 J. Then GPE = m × g × h: put the numbers in, then divide the energy by m × g.")
+_set("S35-02c", feedback="Change grams to kilograms first: 1 g is 0.001 kg. Then GPE = m × g × h: put the numbers in, then divide the energy by m × g.")
 
 v = []
 for E, Es, h, hs in [(240, "240 J", 4, "4.0 m"), (1800, "1800 J", 2.5, "2.5 m"), (45, "45 J", 1.5, "1.5 m"), (7.2, "7.2 J", 0.9, "0.90 m"), (13500, "13 500 J", 18, "18 m"), (96, "96 J", 1.2, "1.2 m")]:
@@ -446,13 +446,13 @@ spot("S35-04", "P4.13", 2, "A 400 g book is lifted 1.5 m onto a shelf. Take g = 
      [o("= 0.40 × 10 × 1.5", True),
       o("= 4.0 × 10 × 1.5", why="That divides by 100. There are 1000 g in 1 kg, so 400 g = 0.40 kg."),
       o("= 0.40 × 1.5", why="Right mass in kg, but g = 10 N/kg must be in the equation too."),
-      o("= 4.0 × 1.5", why="Two slips: 400 g = 0.40 kg (divide by 1000), and g = 10 N/kg must be in the equation.")],
-     "The mass must be in kilograms: 400 g = 0.40 kg. GPE = 0.40 × 10 × 1.5 = 6.0 J. Not converting grams to kilograms is a common exam mistake.",
+      o("= 4.0 × 1.5", why="Two slips: divide by 1000 to change 400 g to 0.40 kg, and g = 10 N/kg must be in the equation.")],
+     "The mass must be in kilograms.\n400 g = 0.40 kg\nGPE = m × g × h\n= 0.40 × 10 × 1.5\n= 6.0 J\nNot converting grams to kilograms is a common exam mistake.",
      ["gravitational potential energy", "unit conversion"], carried=[2])
 
 mcq("S35-05", "P4.13", 2, "Each object is lifted straight up. Take g = 10 N/kg. Which object gains the most gravitational potential energy?",
     [o("A 1.5 kg bag lifted 5.0 m", True),
-     o("A 2.0 kg bag lifted 3.0 m", why="2.0 × 10 × 3.0 = 60 J. The 1.5 kg bag lifted 5.0 m gains 1.5 × 10 × 5.0 = 75 J."),
+     o("A 2.0 kg bag lifted 3.0 m", why="2.0 × 10 × 3.0 gives 60 J. The 1.5 kg bag lifted 5.0 m gains 1.5 × 10 × 5.0, which is 75 J."),
      o("A 4.0 kg bag lifted 1.0 m", why="The heaviest bag isn't lifted far: 4.0 × 10 × 1.0 = 40 J. The 1.5 kg bag lifted 5.0 m gains 75 J."),
      o("A 500 g bag lifted 10 m", why="500 g is 0.50 kg, so this one gains 0.50 × 10 × 10 = 50 J, not 50 000 J. The 1.5 kg bag gains 75 J.")],
     "GPE = m × g × h, with the mass in kg: 1.5 kg × 5.0 m gives 75 J; 2.0 kg × 3.0 m gives 60 J; 0.50 kg × 10 m gives 50 J; 4.0 kg × 1.0 m gives 40 J.",
@@ -533,7 +533,7 @@ numeric("S35-08", "P4.14", 1, "A {obj} of mass {ms} moves at {ss}. Calculate its
         wrong_from=["m*mk*(v*vk)**2", "0.5*m*mk*v*vk", "m*mk*v*vk", "0.5*m*v**2", "(0.5*m*mk*v*vk)**2", "0.5*m*mk*v*vk*2", "(0.5*m*mk*v*vk)**2", "0.5*(m*mk*v*vk)**2"])
 _split_by("S35-08", notes=("kilograms and m/s", "mass in grams", "speed in km/h"))
 _set("S35-08a", feedback="KE = ½ × m × v². Square the speed first, then multiply by the mass and halve.")
-_set("S35-08b", feedback="KE = ½ × m × v², with the mass in kg (1 g = 0.001 kg). Square the speed before multiplying.")
+_set("S35-08b", feedback="KE = ½ × m × v², with the mass in kg: 1 g is 0.001 kg. Square the speed before multiplying.")
 _set("S35-08c", feedback="KE = ½ × m × v², with the speed in m/s: km/h ÷ 3.6 gives m/s. Square the speed before multiplying.")
 
 v = []
@@ -572,7 +572,7 @@ twotier("S35-11", "P4.14", 3, "Car A has a mass of 1000 kg and moves at 20 m/s. 
          o("Car B is twice as heavy, so it has twice the kinetic energy.", why="Twice the mass would double the KE at the same speed, but B is slower, and the speed is squared. A: 200 000 J; B: 100 000 J.", sup="Car B"),
          o("Mass × speed is 20 000 kg m/s for both of the cars.", why="Mass × speed is momentum, not kinetic energy. KE = ½ × m × v² uses speed squared.", sup="They have the same kinetic energy"),
          o("Kinetic energy depends only on speed squared, and Car A is faster.", why="KE depends on the mass too: KE = ½ × m × v². A wins because its doubled speed is squared, which outweighs B's doubled mass.", sup="Car A")],
-        "KE = ½ × m × v². A: ½ × 1000 × 20² = 200 000 J. B: ½ × 2000 × 10² = 100 000 J. Doubling the speed multiplies the KE by 4; doubling the mass only by 2.",
+        "KE = ½ × m × v²\nA: ½ × 1000 × 20² = 200 000 J\nB: ½ × 2000 × 10² = 100 000 J\nDoubling the speed multiplies the KE by 4; doubling the mass only by 2.",
         ["kinetic energy", "speed"])
 
 _K3 = ["2 times", "3 times", "4 times", "6 times", "9 times"]
@@ -583,7 +583,7 @@ cols("S35-12", "P4.14", 3, "How many times bigger does a trolley's kinetic energ
       ("Its speed is tripled; its mass stays the same",
        [o(_K3[4], True), o(_K3[1], why="The speed is squared: 3² = 9, so the KE becomes 9 times as big."), o(_K3[3], why="Squaring 3 gives 9, not 3 × 2 = 6."),
         o(_K3[0], why="The speed is squared: 3² = 9, so the KE becomes 9 times as big."), o(_K3[2], why="The speed is squared: 3² = 9, so the KE becomes 9 times as big.")])],
-     "KE = ½ × m × v². KE is proportional to the mass, so twice the mass gives twice the KE. KE is proportional to the speed squared, so 3 times the speed gives 3² = 9 times the KE.",
+     "KE = ½ × m × v². KE is proportional to the mass, so twice the mass gives twice the KE.\nKE is proportional to the speed squared, so 3 times the speed gives 3² = 9 times the KE.",
      ["kinetic energy", "speed"])
 
 spot("S35-13", "P4.14", 2, "A car of mass 1200 kg travels at 54 km/h. A student calculates its kinetic energy.",
@@ -592,16 +592,16 @@ spot("S35-13", "P4.14", 2, "A car of mass 1200 kg travels at 54 km/h. A student 
       o("= 0.5 × 1200 × 15 × 2", why="v² means v × v = 15 × 15, not 15 × 2."),
       o("= 1200 × 15²", why="Right to square the speed, but KE = ½ × m × v²: the ½ is needed."),
       o("= 1200 × 15 × 2", why="Two slips: the ½ is needed, and v² means 15 × 15, not 15 × 2.")],
-     "54 km/h ÷ 3.6 = 15 m/s, so line 1 is right. The speed must be squared: KE = 0.5 × 1200 × 15² = 135 000 J. Forgetting to square the speed is the most common KE mistake in exams.",
+     "54 km/h ÷ 3.6 gives 15 m/s, so line 1 is right. The speed must be squared.\nKE = ½ × m × v²\n= 0.5 × 1200 × 15²\n= 135 000 J\nForgetting to square the speed is the most common KE mistake in exams.",
      ["kinetic energy", "speed"], carried=[3], not_with=["S35-08"])
 
 spot("S35-14", "P4.14", 2, "A ball of mass 0.50 kg has 16 J of kinetic energy. A student calculates its speed.",
      ["KE = ½ × m × v²", "16 = ½ × 0.50 × v²", "16 = 0.25 × v²", "v² = 16 ÷ 0.25", "v² = 64", "v = 64 m/s"], 5,
      [o("v = 8.0 m/s", True),
       o("v = 8.0 m/s²", why="Taking the square root is right, but v is a speed, measured in m/s."),
-      o("v = 32 m/s", why="Halving doesn't undo a square. v² = 64, so v = √64 = 8.0 m/s."),
-      o("v = 32 m/s²", why="Two slips: v = √64 = 8.0 (not 64 ÷ 2), and a speed is in m/s.")],
-     "64 is v², not v. Take the square root as the last step: v = √64 = 8.0 m/s. Forgetting the square root is a common exam mistake.",
+      o("v = 32 m/s", why="Halving doesn't undo a square. v² = 64, so v is √64, which is 8.0 m/s."),
+      o("v = 32 m/s²", why="Two slips: v is √64, which is 8.0 (not 64 ÷ 2), and a speed is in m/s.")],
+     "64 is v², not v. Take the square root as the last step.\nv = √64\nv = 8.0 m/s\nForgetting the square root is a common exam mistake.",
      ["kinetic energy", "speed"])
 
 v = []
@@ -647,7 +647,7 @@ for m, ms, h, hs in [(0.4, "0.40 kg", 5, "5.0 m"), (2, "2.0 kg", 1.8, "1.8 m"), 
                      (1.5, "1.5 kg", 20, "20 m"), (0.25, "0.25 kg", 7.2, "7.2 m"), (3, "3.0 kg", 0.45, "0.45 m")]:
     v.append({"m": m, "ms": ms, "h": h, "hs": hs, "answer": r6((20 * h) ** 0.5)})
 numeric("S35-17", "P4.15", 3, "A ball of mass {ms} is dropped from rest from a height of {hs}. Air resistance can be ignored. Take g = 10 N/kg. How fast is it moving just before it hits the ground?", "m/s", v,
-        "GPE lost = KE gained: m × g × h = ½ × m × v². The mass cancels, so v² = 2 × g × h = 20h. Take the square root.",
+        "GPE lost = KE gained\nm × g × h = ½ × m × v²\nThe mass cancels, so v² = 2 × g × h, which is 20h. Take the square root.",
         ["conservation of energy", "gravitational potential energy", "kinetic energy"],
         wrong_from=["Math.sqrt(10*h)", "20*h", "10*h", "Math.sqrt(2*m*10*h)", "m*10*h", "Math.sqrt(m*10*h)", "Math.sqrt(20*h/m)", "2*Math.sqrt(10*h)*m"],
         not_with=["S35-24"])
@@ -657,7 +657,7 @@ for m, ms, sp, vs in [(0.2, "0.20 kg", 6, "6.0 m/s"), (0.5, "0.50 kg", 8, "8.0 m
                       (0.4, "0.40 kg", 12, "12 m/s"), (0.25, "0.25 kg", 14, "14 m/s"), (1, "1.0 kg", 3, "3.0 m/s")]:
     v.append({"m": m, "ms": ms, "v": sp, "vs": vs, "answer": r6(sp * sp / 20)})
 numeric("S35-18", "P4.15", 3, "A ball of mass {ms} is thrown straight up at {vs}. Air resistance can be ignored. Take g = 10 N/kg. How high does it rise above the point where it was thrown?", "m", v,
-        "At the top the ball stops for an instant, so all its kinetic energy has become gravitational potential energy: ½ × m × v² = m × g × h. So h = v² ÷ 2g = v² ÷ 20.",
+        "At the top the ball stops for an instant, so all its kinetic energy has become gravitational potential energy.\n½ × m × v² = m × g × h\nThe mass cancels, so h = v² ÷ 2g, which is v² ÷ 20.",
         ["conservation of energy", "kinetic energy", "gravitational potential energy"],
         wrong_from=["v**2/10", "v/20", "v/10", "0.5*m*v**2", "v**2/(20*m)", "0.5*m*v**2/m", "m*v**2/20", "v**2*20"])
 
@@ -674,7 +674,7 @@ for obj, m, ms, mk, h, hs, hk, sp, b in [
 numeric("S35-19", "P4.15", 3,
         "A {obj} of mass {ms} starts from rest at the top of a slope {hs} high and slides to the bottom. At the bottom its speed is {vs}. Air resistance can be ignored. Take g = 10 N/kg. How much work is done against friction on the way down?",
         "J", v,
-        "Conservation of energy: GPE lost = KE gained + work done against friction. So work against friction = m × g × h − ½ × m × v² (mass in kg, height in m).",
+        "Conservation of energy: GPE lost = KE gained + work done against friction.\nSo work against friction = (m × g × h) − (½ × m × v²), with mass in kg and height in m.",
         ["conservation of energy", "work done", "friction"],
         wrong_from=["m*mk*10*h*hk+0.5*m*mk*v**2", "m*mk*10*h*hk", "0.5*m*mk*v**2", "m*10*h*hk-0.5*m*v**2", "m*mk*10*h*hk-m*mk*v**2", "m*mk*10*h*hk-0.5*m*mk*v",
                     "m*mk*10*h-0.5*m*mk*v**2", "0.5*m*mk*v**2-m*mk*10*h*hk"])
@@ -741,13 +741,13 @@ typed("S35-22", "P4.15", 2,
 
 spot("S35-23", "P4.15", 3,
      "A 0.40 kg block slides from rest down a slope 2.0 m high. Its speed at the bottom is 6.0 m/s. Air resistance can be ignored. Take g = 10 N/kg. A student calculates the work done against friction.",
-     ["GPE lost = 0.40 × 10 × 2.0", "= 8.0 J", "KE gained = 0.5 × 0.40 × 6.0²", "= 7.2 J", "Work against friction = 8.0 + 7.2", "= 15.2 J"], 4,
+     ["GPE = m × g × h", "= 0.40 × 10 × 2.0", "= 8.0 J", "KE = ½ × m × v²", "= 0.5 × 0.40 × 6.0²", "= 7.2 J", "Work against friction = 8.0 + 7.2", "= 15.2 J"], 6,
      [o("Work against friction = 8.0 − 7.2", True),
       o("Work against friction = 7.2 − 8.0", why="That gives a negative answer. The GPE lost (8.0 J) is shared between KE (7.2 J) and work against friction, so 8.0 − 7.2."),
       o("Work against friction = 8.0 ÷ 7.2", why="Dividing gives a ratio, with no unit, not an amount of energy. The work against friction is what is left of the GPE lost: 8.0 − 7.2."),
       o("Work against friction = 7.2 ÷ 8.0", why="That is the fraction of the GPE that became KE, not an amount of energy. The work against friction is the rest: 8.0 − 7.2.")],
-     "GPE lost = KE gained + work against friction, so work against friction = 8.0 − 7.2 = 0.8 J. Adding the KE to the GPE instead of subtracting is a common exam mistake.",
-     ["conservation of energy", "work done", "friction"], carried=[5])
+     "GPE lost = KE gained + work against friction, so subtract the KE from the GPE.\nWork against friction = 8.0 − 7.2\n= 0.8 J\nAdding the KE to the GPE instead of subtracting is a common exam mistake.",
+     ["conservation of energy", "work done", "friction"], carried=[7])
 
 twotier("S35-24", "P4.15", 3, "A 0.10 kg ball and a 1.0 kg ball are dropped from rest from the same height. Air resistance can be ignored.",
         "Which ball is moving faster just before it lands?",
@@ -759,7 +759,7 @@ twotier("S35-24", "P4.15", 3, "A 0.10 kg ball and a 1.0 kg ball are dropped from
          o("The 1.0 kg ball loses more GPE, so it reaches a higher final speed.", why="It loses 10 times the GPE, but it needs 10 times the KE for each m/s. Its speed ends up the same.", sup="The 1.0 kg ball is faster"),
          o("Gravity pulls equally hard on both balls, so the speeds are equal.", why="The speeds are equal, but gravity pulls 10 times harder on the 1.0 kg ball. It also has 10 times the mass to speed up, so each kilogram gains the same KE.", sup="Both have the same speed"),
          o("The 0.10 kg ball is easier to speed up, so it reaches a higher speed.", why="It is easier to speed up, but gravity pulls on it 10 times less, in the same ratio. Both reach the same speed.", sup="The 0.10 kg ball is faster")],
-        "GPE lost = KE gained: m × g × h = ½ × m × v². Mass is on both sides, so it cancels: v² = 2 × g × h. With no air resistance, objects dropped from the same height land at the same speed.",
+        "GPE lost = KE gained\nm × g × h = ½ × m × v²\nMass is on both sides, so it cancels: v² = 2 × g × h. With no air resistance, objects dropped from the same height land at the same speed.",
         ["conservation of energy", "kinetic energy", "gravitational potential energy"], not_with=["S35-17"])
 
 # ---- S35 Spot the error practice ----
@@ -769,32 +769,32 @@ spot("S35-61", "P4.14", 2, "A car of mass 1.5 tonnes travels at 20 m/s. A studen
       o("m = 15 000 kg", why="1 tonne is 1000 kg, so 1.5 tonnes is 1.5 × 1000 = 1500 kg."),
       o("m = 1.5 kg", why="A tonne is much bigger than a kilogram: multiply by 1000, giving 1500 kg."),
       o("m = 0.0015 kg", why="That divides by 1000. To change tonnes to kg, multiply by 1000: 1500 kg.")],
-     "1 tonne = 1000 kg, so 1.5 tonnes = 1500 kg. KE = 0.5 × 1500 × 20² = 300 000 J. Not converting tonnes to kg loses marks in exams.",
+     "1 tonne = 1000 kg\n1.5 tonnes = 1500 kg\nKE = ½ × m × v²\n= 0.5 × 1500 × 20²\n= 300 000 J\nNot converting tonnes to kg loses marks in exams.",
      ["kinetic energy", "unit conversion"], carried=[2, 3], practice=True)
 
 spot("S35-62", "P4.13", 2, "A 2.0 kg bag is lifted 85 cm onto a table. Take g = 10 N/kg. A student calculates the increase in its gravitational potential energy.",
      ["h = 0.85 m", "GPE = m × g × h", "= 2.0 × 10 × 85", "= 1700 J"], 2,
      [o("= 2.0 × 10 × 0.85", True),
       o("= 2.0 × 10 × 8.5", why="85 cm is 0.85 m, as line 1 says: divide by 100, not by 10."),
-      o("= 2.0 ÷ 10 × 0.85", why="Right height, but GPE = m × g × h: multiply by g = 10 N/kg, don't divide."),
+      o("= 2.0 ÷ 10 × 0.85", why="Right height, but GPE = m × g × h: multiply by g (10 N/kg), don't divide."),
       o("= 2.0 ÷ 10 × 8.5", why="Two slips: GPE = m × g × h, so multiply by g, and the height is 0.85 m, as line 1 says.")],
-     "The student converted 85 cm to 0.85 m in line 1 but then used 85. GPE = 2.0 × 10 × 0.85 = 17 J.",
+     "The student converted 85 cm to 0.85 m in line 1 but then used 85.\nGPE = m × g × h\n= 2.0 × 10 × 0.85\n= 17 J",
      ["gravitational potential energy", "unit conversion"], carried=[3], practice=True)
 
 spot("S35-63", "P4.15", 3, "A 0.20 kg ball is thrown straight up at 8.0 m/s. Air resistance can be ignored. Take g = 10 N/kg. A student calculates how high it rises.",
-     ["KE = 0.5 × 0.20 × 8.0²", "= 6.4 J", "GPE = m × g × h", "6.4 = 0.20 × 10 × h", "h = 6.4 ÷ 0.20", "h = 32 m"], 4,
+     ["KE = ½ × m × v²", "= 0.5 × 0.20 × 8.0²", "= 6.4 J", "GPE = m × g × h", "6.4 = 0.20 × 10 × h", "h = 6.4 ÷ 0.20", "h = 32 m"], 5,
      [o("h = 6.4 ÷ (0.20 × 10)", True),
       o("h = 6.4 × (0.20 × 10)", why="In line 4, h is multiplied by 0.20 × 10, so divide by it, don't multiply."),
       o("h = 6.4 ÷ (0.20 ÷ 10)", why="Line 4 has 0.20 × 10, the ball's weight of 2.0 N, not 0.20 ÷ 10. So h = 6.4 ÷ (0.20 × 10)."),
       o("h = 6.4 × (0.20 ÷ 10)", why="Two slips: h is multiplied by 0.20 × 10, so divide, and keep 0.20 × 10, not 0.20 ÷ 10.")],
-     "At the top all the KE has become GPE, so 6.4 = 0.20 × 10 × h. Divide both sides by 0.20 × 10: h = 6.4 ÷ (0.20 × 10) = 3.2 m. Lines 1 to 4 are right.",
-     ["conservation of energy", "gravitational potential energy"], carried=[5], practice=True)
+     "Lines 1 to 5 are right: at the top all the KE has become GPE. Divide both sides by 0.20 × 10.\n6.4 = 0.20 × 10 × h\nh = 6.4 ÷ (0.20 × 10)\nh = 3.2 m",
+     ["conservation of energy", "gravitational potential energy"], carried=[6], practice=True)
 
 spot("S35-64", "P4.15", 2, "A 50 g egg falls from rest from a height of 5.0 m. Air resistance can be ignored. Take g = 10 N/kg. A student calculates its kinetic energy just before it lands.",
-     ["KE gained = GPE lost", "= 50 × 10 × 5.0", "= 2500 J"], 1,
+     ["KE gained = GPE lost", "GPE = m × g × h", "= 50 × 10 × 5.0", "= 2500 J"], 2,
      [o("= 0.050 × 10 × 5.0", True),
       o("= 0.50 × 10 × 5.0", why="That divides by 100. There are 1000 g in 1 kg, so 50 g = 0.050 kg."),
-      o("= 0.050 × 5.0", why="Right mass in kg, but GPE = m × g × h needs g = 10 N/kg too."),
-      o("= 0.50 × 5.0", why="Two slips: 50 g = 0.050 kg, and g = 10 N/kg must be in the equation.")],
-     "Line 1 is right: with no air resistance, the KE gained equals the GPE lost. But the mass must be in kg: 50 g = 0.050 kg. KE = 0.050 × 10 × 5.0 = 2.5 J.",
-     ["conservation of energy", "unit conversion"], carried=[2], practice=True)
+      o("= 0.050 × 5.0", why="Right mass in kg, but GPE = m × g × h needs g (10 N/kg) too."),
+      o("= 0.50 × 5.0", why="Two slips: 50 g is 0.050 kg, and g = 10 N/kg must be in the equation.")],
+     "Lines 1 and 2 are right: with no air resistance, the KE gained equals the GPE lost. But the mass must be in kg.\n50 g = 0.050 kg\nGPE = m × g × h\n= 0.050 × 10 × 5.0\n= 2.5 J\nSo the KE gained is 2.5 J.",
+     ["conservation of energy", "unit conversion"], carried=[3], practice=True)

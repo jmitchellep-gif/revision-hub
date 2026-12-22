@@ -3244,7 +3244,7 @@
      "answer": 0.26
     }
    ],
-   "feedback": "Her largest force is the same in both places: {mE} × 10 = {mE}0 N. On {b} that force lifts {mX} kg. Weight = mass × g, so {mE}0 = {mX} × g and g = {mE}0 ÷ {mX} = {answer} N/kg.",
+   "feedback": "Her largest force is the same in both places: the weight of {mE} kg on the Earth.\nW = m × g\nW = {mE} × 10\nW = {mE}0 N\nOn {b} that force lifts {mX} kg.\n{mE}0 = {mX} × g\ng = {mE}0 ÷ {mX}\ng = {answer} N/kg",
    "key_terms": [
     "gravitational field strength",
     "weight",
@@ -3310,7 +3310,7 @@
      "answer": 0.025
     }
    ],
-   "feedback": "g × distance² is the same everywhere: 10 × 6400² = g × {ds}². So g = 10 × 6400² ÷ {ds}² = {answer} N/kg. g falls quickly with distance from the centre, but never reaches zero.",
+   "feedback": "g × distance² is the same everywhere.\ng × {ds}² = 10 × 6400²\ng = 10 × 6400² ÷ {ds}²\ng = {answer} N/kg\ng falls quickly with distance from the centre, but never reaches zero.",
    "key_terms": [
     "gravitational field strength"
    ],
@@ -3400,7 +3400,7 @@
      "answer": 0.23
     }
    ],
-   "feedback": "The mass is the same in both places. Put the Earth values into weight = mass × g and rearrange to find the mass. Then put that mass and the weight on {body} into weight = mass × g, and rearrange to find g.",
+   "feedback": "The mass is the same in both places.\nPut the Earth values into weight = mass × g and rearrange to find the mass.\nThen put that mass and the weight on {body} into weight = mass × g, and rearrange to find g.",
    "key_terms": [
     "gravitational field strength",
     "weight",
@@ -3765,7 +3765,7 @@
      ]
     }
    ],
-   "feedback": "Weight in N, mass in kg, gravitational field strength in N/kg (newtons per kilogram). W = m × g: N = kg × N/kg.",
+   "feedback": "Weight in N, mass in kg, gravitational field strength in N/kg (newtons per kilogram). In W = m × g, kg × N/kg gives N.",
    "key_terms": [
     "weight",
     "mass",
@@ -3912,7 +3912,7 @@
      }
     ]
    },
-   "feedback": "If g were inversely proportional to distance, g × distance would be constant. 10 × 6400 = 64 000 and 2.5 × 12 800 = 32 000, so it is not. g falls faster: doubling the distance makes it a quarter.",
+   "feedback": "If g were inversely proportional to distance, g × distance would be constant.\n10 × 6400 = 64 000\n2.5 × 12 800 = 32 000\nThe products are not the same. g falls faster: doubling the distance makes it a quarter.",
    "key_terms": [
     "gravitational field strength"
    ],
@@ -4733,6 +4733,8 @@
      "b": "Ceres",
      "m": 50,
      "dW": 486,
+     "WE": 500,
+     "Wb": 14,
      "answer": 0.28
     },
     {
@@ -4740,6 +4742,8 @@
      "b": "Charon",
      "m": 100,
      "dW": 971,
+     "WE": 1000,
+     "Wb": 29,
      "answer": 0.29
     },
     {
@@ -4747,6 +4751,8 @@
      "b": "Oberon",
      "m": 40,
      "dW": 386,
+     "WE": 400,
+     "Wb": 14,
      "answer": 0.35
     },
     {
@@ -4754,6 +4760,8 @@
      "b": "Dione",
      "m": 100,
      "dW": 977,
+     "WE": 1000,
+     "Wb": 23,
      "answer": 0.23
     },
     {
@@ -4761,6 +4769,8 @@
      "b": "Eris",
      "m": 50,
      "dW": 459,
+     "WE": 500,
+     "Wb": 41,
      "answer": 0.82
     },
     {
@@ -4768,10 +4778,12 @@
      "b": "Enceladus",
      "m": 200,
      "dW": 1978,
+     "WE": 2000,
+     "Wb": 22,
      "answer": 0.11
     }
    ],
-   "feedback": "Its mass stays the same. Weight on Earth = {m} × 10. Weight on {b} = {m} × 10 − {dW}. Then weight = mass × g on {b}: put in the weight there and {m} kg, then divide the weight by {m} to give g = {answer} N/kg.",
+   "feedback": "Its mass stays the same, {m} kg.\nWeight on Earth = {m} × 10\n= {WE} N\nWeight on {b} = {WE} − {dW}\n= {Wb} N\nW = m × g\n{Wb} = {m} × g\ng = {Wb} ÷ {m}\ng = {answer} N/kg",
    "key_terms": [
     "gravitational field strength",
     "weight",
@@ -5275,17 +5287,17 @@
       {
        "t": "{we} N",
        "ok": false,
-       "why": "That is her weight on the Earth. On the Moon, weight = mass × g = {m} × 1.6 = {w} N."
+       "why": "That is her weight on the Earth. On the Moon, weight = mass × g, so it is {m} × 1.6 = {w} N."
       },
       {
        "t": "{m} N",
        "ok": false,
-       "why": "That is her mass, in kg. Weight is a force: mass × g = {m} × 1.6 = {w} N."
+       "why": "That is her mass, in kg. Weight is a force: mass × g, which is {m} × 1.6 = {w} N."
       }
      ]
     }
    ],
-   "feedback": "Mass stays the same everywhere: {m} kg. Weight = mass × g, so on the Moon it is {m} × 1.6 = {w} N, far less than {we} N on the Earth.",
+   "feedback": "Mass stays the same everywhere: {m} kg. On the Moon:\nW = m × g\nW = {m} × 1.6\nW = {w} N\nThat is far less than {we} N on the Earth.",
    "key_terms": [
     "mass",
     "weight",
@@ -5407,7 +5419,7 @@
      "y": 400
     }
    ],
-   "feedback": "g is the weight of each kilogram: weight ÷ mass. On line {P}, 40 kg weighs {y} N, so g = {y} ÷ 40 = {answer} N/kg. The planet with the steeper line has the larger g.",
+   "feedback": "g is the weight of each kilogram. On line {P}, 40 kg weighs {y} N.\nW = m × g\n{y} = 40 × g\ng = {y} ÷ 40\ng = {answer} N/kg\nThe planet with the steeper line has the larger g.",
    "key_terms": [
     "gravitational field strength",
     "weight",
@@ -5620,7 +5632,7 @@
      }
     ]
    },
-   "feedback": "The weight was measured on Mars, so 1110 = mass × 3.7 and mass = 1110 ÷ 3.7 = 300 kg. On the Moon: 300 × 1.6 = 480 N. Lines 3, 4, 6 and 7 are wrong only because of line 2.",
+   "feedback": "The weight was measured on Mars, so use Mars's g.\n1110 = mass × 3.7\nMass = 1110 ÷ 3.7\n= 300 kg\nWeight on the Moon = 300 × 1.6\n= 480 N\nLines 3, 4, 6 and 7 are wrong only because of line 2.",
    "key_terms": [
     "weight",
     "mass",
@@ -5724,7 +5736,7 @@
      "answer": 50
     }
    ],
-   "feedback": "Its mass is the same on both worlds. Weight = mass × g, so {Ws} = mass × {g} and mass = {Ws} ÷ {g} = {m} kg. On the Earth, weight = {m} × 10 = {answer} N.",
+   "feedback": "Its mass is the same on both worlds.\nW = m × g\n{Ws} = m × {g}\nm = {Ws} ÷ {g}\nm = {m} kg\nOn the Earth:\nW = {m} × 10\nW = {answer} N",
    "key_terms": [
     "weight",
     "mass",
@@ -5831,7 +5843,7 @@
      }
     ]
    },
-   "feedback": "With the same mass, weight is proportional to g. Weight on Earth ÷ weight on Moon = 10 ÷ 1.6 = 6.25: she weighs 6.25 times as much on Earth. Lines 3 and 4 are wrong only because of line 2.",
+   "feedback": "With the same mass, weight is proportional to g. Weight on Earth ÷ weight on Moon is 10 ÷ 1.6 = 6.25: she weighs 6.25 times as much on Earth. Lines 3 and 4 are wrong only because of line 2.",
    "key_terms": [
     "weight",
     "gravitational field strength"
@@ -5884,7 +5896,7 @@
      }
     ]
    },
-   "feedback": "Doubling the distance makes distance² four times bigger, so g must be divided by 4: g = 10 ÷ 4 = 2.5 N/kg. Lines 3 and 4 are wrong only because of line 2.",
+   "feedback": "Doubling the distance makes distance² four times bigger, so g must be divided by 4.\ng = 10 ÷ 4\ng = 2.5 N/kg\nLines 3 and 4 are wrong only because of line 2.",
    "key_terms": [
     "gravitational field strength"
    ],
@@ -10887,7 +10899,7 @@
      "answer": 1.774
     }
    ],
-   "feedback": "Put the numbers into v = 2πr ÷ T (r in m, v in m/s), then rearrange to find T in seconds. One day is 24 × 3600 = 86 400 s, so divide by 86 400 for days.",
+   "feedback": "Put the numbers into v = 2πr ÷ T (r in m, v in m/s), then rearrange to find T in seconds.\nOne day is 24 × 3600 = 86 400 s, so divide by 86 400 for days.",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -11340,7 +11352,7 @@
      "answer": 27540
     }
    ],
-   "feedback": "Change times to seconds before using v = 2πr ÷ T: minutes × 60, hours × 3600, days × 24 × 3600 = 86 400, years × 365 × 86 400.",
+   "feedback": "Change times to seconds before using v = 2πr ÷ T: minutes × 60, hours × 3600, days × 86 400 (24 × 3600), years × 365 × 86 400.",
    "key_terms": [
     "time period",
     "unit conversion"
@@ -11512,7 +11524,7 @@
      "answer": 3067
     }
    ],
-   "feedback": "The orbital radius is measured from the Earth's centre: r = 6370 km + height. Change r to m and T to s, then v = 2πr ÷ T.",
+   "feedback": "The orbital radius is measured from the Earth's centre: r = 6370 km + height.\nChange r to m and T to s, then v = 2πr ÷ T.",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -11597,7 +11609,7 @@
      "answer": 2.001
     }
    ],
-   "feedback": "First find the time period: put the numbers into v = 2πr ÷ T, then rearrange to find T, in seconds. One day is 86 400 s, so the number of orbits = 86 400 ÷ T.",
+   "feedback": "First find the time period: put the numbers into v = 2πr ÷ T, then rearrange to find T, in seconds.\nOne day is 86 400 s, so the number of orbits = 86 400 ÷ T.",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -11818,7 +11830,7 @@
      ]
     }
    ],
-   "feedback": "Multiply both sides by T, then divide by 7600: T = 2π × 6.8 × 10⁶ ÷ 7600. Multiply both sides by 86 400, then divide by 2π: r = 3000 × 86 400 ÷ 2π.",
+   "feedback": "Multiply both sides by T, then divide by 7600: T = 2π × 6.8 × 10⁶ ÷ 7600.\nMultiply both sides by 86 400, then divide by 2π: r = 3000 × 86 400 ÷ 2π.",
    "key_terms": [
     "rearranging",
     "orbital speed"
@@ -12684,7 +12696,7 @@
      "why": "With T in seconds, half the radius gives about 511 m/s, not 8.84 × 10⁷ m/s."
     }
    ],
-   "feedback": "2π × 3.84 × 10⁸ ÷ 27.3 = 8.84 × 10⁷: the time was left in days. In seconds, T = 27.3 × 86 400 = 2 358 720 s, so v = 1020 m/s (about 1 km/s).",
+   "feedback": "2π × 3.84 × 10⁸ ÷ 27.3 gives 8.84 × 10⁷: the time was left in days.\nT = 27.3 × 86 400\nT = 2 358 720 s\nv = 2πr ÷ T\nv = 2π × 3.84 × 10⁸ ÷ 2 358 720\nv = 1020 m/s (about 1 km/s)",
    "key_terms": [
     "orbital speed",
     "time period",
@@ -12723,7 +12735,7 @@
      {
       "t": "= 2 × π × 3.84 × 10⁸ ÷ 98 280",
       "ok": false,
-      "why": "27.3 × 3600 = 98 280 treats each day as an hour. One day is 24 × 3600 = 86 400 s."
+      "why": "27.3 × 3600 treats each day as an hour. One day is 24 × 3600 = 86 400 s."
      },
      {
       "t": "= π × 3.84 × 10⁸ ÷ 2 358 720",
@@ -12737,7 +12749,7 @@
      }
     ]
    },
-   "feedback": "T must be in seconds: 27.3 × 86 400 = 2 358 720 s. v = 2 × π × 3.84 × 10⁸ ÷ 2 358 720 = 1020 m/s. Leaving the time in days is a common exam mistake.",
+   "feedback": "T must be in seconds.\nT = 27.3 × 86 400\nT = 2 358 720 s\nv = 2 × π × r ÷ T\nv = 2 × π × 3.84 × 10⁸ ÷ 2 358 720\nv = 1020 m/s\nLeaving the time in days is a common exam mistake.",
    "key_terms": [
     "orbital speed",
     "time period",
@@ -12797,7 +12809,7 @@
      }
     ]
    },
-   "feedback": "The orbital radius is measured from the Earth's centre, so the height above the surface is r − R = 2.79 × 10⁷ − 6.37 × 10⁶ = 2.15 × 10⁷ m (about 21 500 km).",
+   "feedback": "The orbital radius is measured from the Earth's centre, so the height above the surface is r − R.\nh = r − R\nh = 2.79 × 10⁷ − 6.37 × 10⁶\nh = 2.15 × 10⁷ m (about 21 500 km)",
    "key_terms": [
     "orbital radius",
     "rearranging"
@@ -12828,12 +12840,12 @@
     {
      "t": "Satellite B",
      "ok": false,
-     "why": "B: 2π × 2.66 × 10⁷ ÷ 43 200 = 3870 m/s. A: 2π × 7.00 × 10⁶ ÷ 5832 = 7540 m/s is faster."
+     "why": "B: 2π × 2.66 × 10⁷ ÷ 43 200 = 3870 m/s. A is faster, at 7540 m/s."
     },
     {
      "t": "Satellite C",
      "ok": false,
-     "why": "C: 2π × 4.22 × 10⁷ ÷ 86 400 = 3070 m/s. A: 2π × 7.00 × 10⁶ ÷ 5832 = 7540 m/s is faster."
+     "why": "C: 2π × 4.22 × 10⁷ ÷ 86 400 = 3070 m/s. A is faster, at 7540 m/s."
     },
     {
      "t": "The Moon",
@@ -12930,7 +12942,7 @@
      "answer": 213300
     }
    ],
-   "feedback": "Change both to SI units first: r = 2.60 × 10⁴ × 9.46 × 10¹⁵ = 2.46 × 10²⁰ m and T = 2.30 × 10⁸ × 3.15 × 10⁷ = 7.25 × 10¹⁵ s. Then v = 2πr ÷ T = 2.13 × 10⁵ m/s (about 213 km/s).",
+   "feedback": "Change both to SI units first.\nr = 2.60 × 10⁴ × 9.46 × 10¹⁵\nr = 2.46 × 10²⁰ m\nT = 2.30 × 10⁸ × 3.15 × 10⁷\nT = 7.25 × 10¹⁵ s\nv = 2πr ÷ T\nv = 2π × 2.46 × 10²⁰ ÷ (7.25 × 10¹⁵)\nv = 2.13 × 10⁵ m/s (about 213 km/s)",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -12971,7 +12983,7 @@
      "answer": 4763
     }
    ],
-   "feedback": "Pluto takes longer for each orbit: T = 165 × 3 ÷ 2 = 247.5 years = 247.5 × 3.15 × 10⁷ s = 7.796 × 10⁹ s. Then v = 2πr ÷ T = 2π × 5.91 × 10¹² ÷ (7.796 × 10⁹) = 4760 m/s.",
+   "feedback": "Pluto takes longer for each orbit.\nT = 165 × 3 ÷ 2\nT = 247.5 years\nT = 247.5 × 3.15 × 10⁷\nT = 7.796 × 10⁹ s\nv = 2πr ÷ T\nv = 2π × 5.91 × 10¹² ÷ (7.796 × 10⁹)\nv = 4760 m/s",
    "key_terms": [
     "orbital speed",
     "time period"
@@ -13021,7 +13033,7 @@
      "why": "Two slips: the radius must be in metres ({rm} m), and one day is 86 400 s, not 3600 s."
     }
    ],
-   "feedback": "For v in m/s, r must be in m (km × 1000) and T in s (days × 86 400): v = 2π × {rm} ÷ ({T} × 86 400) = {vv} m/s.",
+   "feedback": "For v in m/s, r must be in m (km × 1000) and T in s (days × 86 400).\nv = 2πr ÷ T\nv = 2π × {rm} ÷ ({T} × 86 400)\nv = {vv} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -13165,7 +13177,7 @@
      "answer": 113.3
     }
    ],
-   "feedback": "The orbital radius is measured from the centre: r = {Rs} km + {h} km = {rk} km = {rm} m. v = 2πr ÷ T, so {vs} = 2π × {rm} ÷ T and T = 2π × {rm} ÷ {vs} = {Tsec} s. Divide by 60 for minutes: {ans3} minutes.",
+   "feedback": "The orbital radius is measured from the centre.\nr = {Rs} km + {h} km\nr = {rk} km\nr = {rm} m\nv = 2πr ÷ T\n{vs} = 2π × {rm} ÷ T\nT = 2π × {rm} ÷ {vs}\nT = {Tsec} s\nDivide by 60 for minutes: {ans3} minutes.",
    "key_terms": [
     "time period",
     "orbital radius",
@@ -13267,7 +13279,7 @@
      "answer": 58940000
     }
    ],
-   "feedback": "In one orbit it goes once round the circle in one time period. Speed = distance ÷ time, with the time in seconds, so {vs} = distance ÷ {Tsec} and distance = {vs} × {Tsec} = {ans} m. That distance is 2πr.",
+   "feedback": "In one orbit it goes once round the circle in one time period: {Ts} = {Tsec} s.\nspeed = distance ÷ time\n{vs} = distance ÷ {Tsec}\ndistance = {vs} × {Tsec}\ndistance = {ans} m\nThat distance is 2πr.",
    "key_terms": [
     "orbital speed",
     "time period",
@@ -13377,6 +13389,7 @@
      "v": 7500.0,
      "vs": "7500",
      "r": "7.09 × 10⁶ m",
+     "rn": "7.09 × 10⁶",
      "R": 7090000.0,
      "ans3": "5940",
      "tmax": 135.0,
@@ -13388,6 +13401,7 @@
      "v": 6833.333,
      "vs": "6833",
      "r": "8.54 × 10⁶ m",
+     "rn": "8.54 × 10⁶",
      "R": 8540000.0,
      "ans3": "7850",
      "tmax": 196.3,
@@ -13399,6 +13413,7 @@
      "v": 6333.333,
      "vs": "6333",
      "r": "9.94 × 10⁶ m",
+     "rn": "9.94 × 10⁶",
      "R": 9940000.0,
      "ans3": "9860",
      "tmax": 266.5,
@@ -13410,6 +13425,7 @@
      "v": 5833.333,
      "vs": "5833",
      "r": "1.17 × 10⁷ m",
+     "rn": "1.17 × 10⁷",
      "R": 11700000.0,
      "ans3": "12 600",
      "tmax": 370.7,
@@ -13421,13 +13437,14 @@
      "v": 5333.333,
      "vs": "5333",
      "r": "1.40 × 10⁷ m",
+     "rn": "1.40 × 10⁷",
      "R": 14000000.0,
      "ans3": "16 500",
      "tmax": 532.0,
      "answer": 16490
     }
    ],
-   "feedback": "Orbital speed = distance ÷ time from the graph: {Ds} thousand km in 40 minutes = {Ds} × 10⁶ m ÷ 2400 s = {vs} m/s. Then v = 2πr ÷ T, so {vs} = 2π × {r} ÷ T and T = 2π × {r} ÷ {vs} = {ans3} s.",
+   "feedback": "From the graph, it travels {Ds} thousand km ({Ds} × 10⁶ m) in 40 minutes (2400 s).\nspeed = distance ÷ time\nspeed = {Ds} × 10⁶ ÷ 2400\nspeed = {vs} m/s\nv = 2πr ÷ T\n{vs} = 2π × {rn} ÷ T\nT = 2π × {rn} ÷ {vs}\nT = {ans3} s",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -13485,6 +13502,7 @@
    "lines": [
     "T = 29.5 × 365 × 3600",
     "= 3.88 × 10⁷ s",
+    "v = 2 × π × r ÷ T",
     "v = 2 × π × 1.43 × 10¹² ÷ (3.88 × 10⁷)",
     "= 2.32 × 10⁵ m/s"
    ],
@@ -13500,12 +13518,12 @@
      {
       "t": "T = 29.5 × 365 × 24 × 60",
       "ok": false,
-      "why": "24 × 60 = 1440 is the number of minutes in a day. One day is 24 × 60 × 60 = 86 400 s."
+      "why": "24 × 60 gives 1440, the number of minutes in a day. One day is 24 × 60 × 60 = 86 400 s."
      },
      {
       "t": "T = 29.5 × 365 × 60 × 60",
       "ok": false,
-      "why": "60 × 60 = 3600 is the number of seconds in an hour: the same slip as line 1. One day is 24 hours, so 24 × 60 × 60 = 86 400 s."
+      "why": "60 × 60 gives 3600, the number of seconds in an hour: the same slip as line 1. One day is 24 × 60 × 60 = 86 400 s."
      },
      {
       "t": "T = 29.5 × 365 × 24",
@@ -13514,7 +13532,7 @@
      }
     ]
    },
-   "feedback": "Multiplying by 3600 treats each day as an hour. T = 29.5 × 365 × 86 400 = 9.30 × 10⁸ s, so v = 2 × π × 1.43 × 10¹² ÷ (9.30 × 10⁸) = 9660 m/s (about 9.7 km/s).",
+   "feedback": "Multiplying by 3600 treats each day as an hour.\nT = 29.5 × 365 × 86 400\nT = 9.30 × 10⁸ s\nv = 2 × π × r ÷ T\nv = 2 × π × 1.43 × 10¹² ÷ (9.30 × 10⁸)\nv = 9660 m/s (about 9.7 km/s)",
    "key_terms": [
     "orbital speed",
     "time period",
@@ -13522,8 +13540,8 @@
    ],
    "carried": [
     1,
-    2,
-    3
+    3,
+    4
    ],
    "use": [
     "check",
@@ -13542,6 +13560,7 @@
     "r = 3390 + 400",
     "= 3790 km",
     "= 3.79 × 10⁵ m",
+    "v = 2 × π × r ÷ T",
     "v = 2 × π × 3.79 × 10⁵ ÷ 7080",
     "= 336 m/s"
    ],
@@ -13571,15 +13590,15 @@
      }
     ]
    },
-   "feedback": "Lines 1 and 2 are right. 3790 km = 3 790 000 m = 3.79 × 10⁶ m, so v = 2 × π × 3.79 × 10⁶ ÷ 7080 = 3360 m/s. Lines 4 and 5 are wrong only because of line 3.",
+   "feedback": "Lines 1 and 2 are right.\n3790 km = 3 790 000 m\n= 3.79 × 10⁶ m\nv = 2 × π × 3.79 × 10⁶ ÷ 7080\nv = 3360 m/s\nLines 5 and 6 are wrong only because of line 3.",
    "key_terms": [
     "orbital speed",
     "orbital radius",
     "unit conversion"
    ],
    "carried": [
-    3,
-    4
+    4,
+    5
    ],
    "not_with": [
     "S63-07",
@@ -13709,7 +13728,7 @@
      }
     ]
    },
-   "feedback": "v = 2πr ÷ T. Radius × 4 makes v 4 times bigger; time period × 8 makes it 8 times smaller. Overall 4 ÷ 8 = ½: satellites further out move more slowly.",
+   "feedback": "v = 2πr ÷ T. Radius × 4 makes v 4 times bigger; time period × 8 makes it 8 times smaller.\nOverall 4 ÷ 8 = ½: satellites further out move more slowly.",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -13738,6 +13757,7 @@
     {
      "n": 16,
      "rs": "6.65 × 10⁶ m",
+     "rn": "6.65 × 10⁶",
      "R": 6650000.0,
      "T": 5400.0,
      "Ts": "5400",
@@ -13747,6 +13767,7 @@
     {
      "n": 15,
      "rs": "6.95 × 10⁶ m",
+     "rn": "6.95 × 10⁶",
      "R": 6950000.0,
      "T": 5760.0,
      "Ts": "5760",
@@ -13756,6 +13777,7 @@
     {
      "n": 12,
      "rs": "8.06 × 10⁶ m",
+     "rn": "8.06 × 10⁶",
      "R": 8060000.0,
      "T": 7200.0,
      "Ts": "7200",
@@ -13765,6 +13787,7 @@
     {
      "n": 10,
      "rs": "9.10 × 10⁶ m",
+     "rn": "9.10 × 10⁶",
      "R": 9100000.0,
      "T": 8640.0,
      "Ts": "8640",
@@ -13774,6 +13797,7 @@
     {
      "n": 8,
      "rs": "1.06 × 10⁷ m",
+     "rn": "1.06 × 10⁷",
      "R": 10600000.0,
      "T": 10800.0,
      "Ts": "10 800",
@@ -13783,6 +13807,7 @@
     {
      "n": 6,
      "rs": "1.28 × 10⁷ m",
+     "rn": "1.28 × 10⁷",
      "R": 12800000.0,
      "T": 14400.0,
      "Ts": "14 400",
@@ -13790,7 +13815,7 @@
      "answer": 5585
     }
    ],
-   "feedback": "First find the time period: 86 400 s ÷ {n} = {Ts} s for each orbit. Then v = 2πr ÷ T = {ans3} m/s.",
+   "feedback": "First find the time period for each orbit.\nT = 86 400 ÷ {n}\nT = {Ts} s\nv = 2πr ÷ T\nv = 2π × {rn} ÷ {Ts}\nv = {ans3} m/s",
    "key_terms": [
     "orbital speed",
     "time period",
@@ -13851,7 +13876,7 @@
      }
     ]
    },
-   "feedback": "The distance round a circular orbit is 2 × π × r. v = 2 × π × 4.22 × 10⁷ ÷ 86 400 = 3070 m/s. Leaving out part of 2π is a common exam mistake.",
+   "feedback": "The distance round a circular orbit is 2 × π × r.\nv = 2 × π × r ÷ T\nv = 2 × π × 4.22 × 10⁷ ÷ 86 400\nv = 3070 m/s\nLeaving out part of 2π is a common exam mistake.",
    "key_terms": [
     "orbital speed",
     "orbital radius"
@@ -13875,10 +13900,11 @@
    "lines": [
     "T = 7.65 × 3600",
     "= 27 540 s",
+    "v = 2 × π × r ÷ T",
     "v = 2 × π × 9380 ÷ 27 540",
     "= 2.14 m/s"
    ],
-   "wrong": 2,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -13890,7 +13916,7 @@
      {
       "t": "v = 2 × π × 9.38 × 10⁵ ÷ 27 540",
       "ok": false,
-      "why": "1 km = 1000 m, so 9380 km = 9 380 000 m = 9.38 × 10⁶ m, not 9.38 × 10⁵ m."
+      "why": "1 km is 1000 m, so 9380 km = 9.38 × 10⁶ m, not 9.38 × 10⁵ m."
      },
      {
       "t": "v = π × 9.38 × 10⁶ ÷ 27 540",
@@ -13904,7 +13930,7 @@
      }
     ]
    },
-   "feedback": "Lines 1 and 2 change the time to seconds correctly, but the radius must be in metres too: 9380 km = 9 380 000 m. v = 2 × π × 9.38 × 10⁶ ÷ 27 540 = 2140 m/s.",
+   "feedback": "Lines 1 to 3 are right, but the radius must be in metres too.\n9380 km = 9 380 000 m\nv = 2 × π × 9.38 × 10⁶ ÷ 27 540\nv = 2140 m/s",
    "key_terms": [
     "orbital speed",
     "unit conversion"
@@ -13913,7 +13939,7 @@
     "practice"
    ],
    "carried": [
-    3
+    4
    ],
    "source": "original"
   },
@@ -13958,7 +13984,7 @@
      }
     ]
    },
-   "feedback": "Dividing by 3600 gives hours, not days. One day = 24 × 3600 = 86 400 s, so T = 3.16 × 10⁷ ÷ 86 400 = 366 days. Check: about one year.",
+   "feedback": "Dividing by 3600 gives hours, not days. One day is 24 × 3600 = 86 400 s.\nT = 3.16 × 10⁷ ÷ 86 400\nT = 366 days\nCheck: about one year.",
    "key_terms": [
     "time period",
     "unit conversion"
@@ -14006,11 +14032,11 @@
      {
       "t": "r = 2 × π × 5730 ÷ 7590",
       "ok": false,
-      "why": "That is upside down. 7590 × 5730 = 2 × π × r, so r = 7590 × 5730 ÷ (2 × π)."
+      "why": "That is upside down: divide 7590 × 5730 by 2 × π."
      }
     ]
    },
-   "feedback": "Multiply both sides of line 2 by 5730: 7590 × 5730 = 2 × π × r. Then divide by 2 × π: r = 7590 × 5730 ÷ (2 × π) = 6.92 × 10⁶ m. A radius of 10⁻⁷ m is clearly not sensible for an orbit.",
+   "feedback": "Multiply both sides of line 2 by 5730, then divide by 2 × π.\n7590 × 5730 = 2 × π × r\nr = 7590 × 5730 ÷ (2 × π)\nr = 6.92 × 10⁶ m\nA radius of 10⁻⁷ m is clearly not sensible for an orbit.",
    "key_terms": [
     "orbital radius",
     "rearranging"
@@ -23577,29 +23603,33 @@
     {
      "d": 200,
      "D": 8,
+     "As": "4.8 × 10⁶",
      "answer": 4800000,
      "C": 300000000.0
     },
     {
      "d": 400,
      "D": 16,
+     "As": "9.6 × 10⁶",
      "answer": 9600000,
      "C": 300000000.0
     },
     {
      "d": 600,
      "D": 24,
+     "As": "1.44 × 10⁷",
      "answer": 14400000,
      "C": 300000000.0
     },
     {
      "d": 800,
      "D": 32,
+     "As": "1.92 × 10⁷",
      "answer": 19200000,
      "C": 300000000.0
     }
    ],
-   "feedback": "Read the change in wavelength at {d} million light years: {D} nm. Then Δλ ÷ λ₀ = v ÷ c, so {D} ÷ 500 = v ÷ (3.0 × 10⁸) and v = {D} ÷ 500 × 3.0 × 10⁸.",
+   "feedback": "Read the change in wavelength at {d} million light years: {D} nm.\nΔλ ÷ λ₀ = v ÷ c\n{D} ÷ 500 = v ÷ (3.0 × 10⁸)\nv = {D} ÷ 500 × 3.0 × 10⁸\nv = {As} m/s",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23679,7 +23709,7 @@
      "why": "The 500 divides the 10, so it stays underneath: v = 10 × 3.0 × 10⁸ ÷ 500."
     }
    ],
-   "feedback": "10 ÷ 500 = v ÷ (3.0 × 10⁸). Multiply both sides by 3.0 × 10⁸: v = 10 × 3.0 × 10⁸ ÷ 500 = 6.0 × 10⁶ m/s.",
+   "feedback": "Multiply both sides by 3.0 × 10⁸.\n10 ÷ 500 = v ÷ (3.0 × 10⁸)\nv = 10 × 3.0 × 10⁸ ÷ 500\nv = 6.0 × 10⁶ m/s",
    "key_terms": [
     "rearranging",
     "red-shift"
@@ -23788,7 +23818,7 @@
      }
     ]
    },
-   "feedback": "v ÷ c = Δλ ÷ λ₀. For A, {da} ÷ 656 = {z}; for B, {db} ÷ 486 = {z}. The fractions are equal, so the galaxies move away at the same speed.",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c\nA: {da} ÷ 656 = {z}\nB: {db} ÷ 486 = {z}\nThe fractions are equal, so the galaxies move away at the same speed.",
    "key_terms": [
     "red-shift",
     "reference wavelength"
@@ -23861,7 +23891,7 @@
      }
     ]
    },
-   "feedback": "λ₀ is the reference (laboratory) wavelength, 656 nm, not the observed 682.24 nm. 26.24 ÷ 656 = v ÷ (3.0 × 10⁸), so v = 26.24 ÷ 656 × 3.0 × 10⁸ = 1.2 × 10⁷ m/s.",
+   "feedback": "λ₀ is the reference (laboratory) wavelength, 656 nm, not the observed 682.24 nm.\n26.24 ÷ 656 = v ÷ (3.0 × 10⁸)\nv = 26.24 ÷ 656 × 3.0 × 10⁸\nv = 1.2 × 10⁷ m/s",
    "key_terms": [
     "reference wavelength",
     "red-shift"
@@ -23925,7 +23955,7 @@
      }
     ]
    },
-   "feedback": "Lines 1 to 6 are right. The galaxy is moving away, so its light is red-shifted to a longer wavelength: add the change. λ = 393 + 3.93 = 396.93 nm.",
+   "feedback": "Lines 1 to 6 are right. The galaxy is moving away, so its light is red-shifted to a longer wavelength: add the change.\nλ = 393 + 3.93\nλ = 396.93 nm",
    "key_terms": [
     "red-shift",
     "reference wavelength"
@@ -23982,7 +24012,7 @@
      }
     ]
    },
-   "feedback": "Δλ ÷ λ₀ = v ÷ c, so 14.725 ÷ 589 = v ÷ (3.0 × 10⁸) and v = 14.725 ÷ 589 × 3.0 × 10⁸ = 7.5 × 10⁶ m/s. The student's answer is faster than light, a sign the equation was upside down.",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c\n14.725 ÷ 589 = v ÷ (3.0 × 10⁸)\nv = 14.725 ÷ 589 × 3.0 × 10⁸\nv = 7.5 × 10⁶ m/s\nThe student's answer is faster than light, a sign the equation was upside down.",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -24078,21 +24108,21 @@
      {
       "t": "= 77.7 nm",
       "ok": false,
-      "why": "That is 10 times too big. 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 0.015, and 518 × 0.015 = 7.77 nm."
+      "why": "That is 10 times too big. 4.5 × 10⁶ ÷ (3.0 × 10⁸) is 0.015, and 518 × 0.015 = 7.77 nm."
      },
      {
       "t": "= 0.0777 nm",
       "ok": false,
-      "why": "That is 100 times too small. 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 0.015, and 518 × 0.015 = 7.77 nm."
+      "why": "That is 100 times too small. 4.5 × 10⁶ ÷ (3.0 × 10⁸) is 0.015, and 518 × 0.015 = 7.77 nm."
      },
      {
       "t": "= 777 nm",
       "ok": false,
-      "why": "That is 100 times too big: a change larger than the wavelength itself. 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 0.015, and 518 × 0.015 = 7.77 nm."
+      "why": "That is 100 times too big: a change larger than the wavelength itself. 4.5 × 10⁶ ÷ (3.0 × 10⁸) is 0.015, and 518 × 0.015 = 7.77 nm."
      }
     ]
    },
-   "feedback": "518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 518 × 0.015 = 7.77 nm (a power-of-ten slip in line 4). The new wavelength is 518 + 7.77 = 525.8 nm.",
+   "feedback": "Line 4 has a power-of-ten slip.\nΔλ = 518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸)\nΔλ = 518 × 0.015\nΔλ = 7.77 nm\nλ = 518 + 7.77\nλ = 525.8 nm",
    "key_terms": [
     "red-shift",
     "reference wavelength"

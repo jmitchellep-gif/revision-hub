@@ -1230,7 +1230,7 @@
      }
     ]
    },
-   "feedback": "In a neutral atom, electrons = protons = atomic number.",
+   "feedback": "In a neutral atom, the number of electrons equals the number of protons, which is the atomic number.",
    "key_terms": [
     "atomic number",
     "electron"
@@ -1340,7 +1340,7 @@
      }
     ]
    },
-   "feedback": "The mass number (23) counts protons and neutrons, so neutrons = 23 − 11 = 12.",
+   "feedback": "The mass number (23) counts protons and neutrons.\nneutrons = 23 − 11\nneutrons = 12",
    "key_terms": [
     "mass number",
     "neutron"
@@ -1987,7 +1987,7 @@
      }
     ]
    },
-   "feedback": "Same atomic number (92) = same element. Different mass numbers = different numbers of neutrons. So they are isotopes.",
+   "feedback": "Same atomic number (92) means the same element. Different mass numbers mean different numbers of neutrons. So they are isotopes.",
    "key_terms": [
     "isotope",
     "atomic number"
@@ -7264,7 +7264,7 @@
      "why": "This balances, but the alpha particle is upside down. It is [[4|2|α]]: mass number 4 and atomic number 2."
     }
    ],
-   "feedback": "An alpha particle is [[4|2|α]]. Mass numbers: 216 = 212 + 4. Atomic numbers: 84 = 82 + 2. Both must balance, with the right numbers for the particle.",
+   "feedback": "An alpha particle is [[4|2|α]].\nMass numbers: 216 = 212 + 4.\nAtomic numbers: 84 = 82 + 2.\nBoth must balance, with the right numbers for the particle.",
    "key_terms": [
     "nuclear equation",
     "alpha decay"
@@ -7378,7 +7378,7 @@
      }
     ]
    },
-   "feedback": "Don't forget the neutron on the left: 235 + 1 = 236. Then 236 − 140 − 93 = 3 neutrons released.",
+   "feedback": "Don't forget the neutron on the left.\n235 + 1 = 140 + 93 + x\n236 = 233 + x\nx = 236 − 233\nx = 3",
    "key_terms": [
     "nuclear equation",
     "fission"
@@ -7527,11 +7527,11 @@
      {
       "t": "Atomic numbers: 27 + 28 = Z",
       "ok": false,
-      "why": "P is on the right, with the new nucleus, so 27 = 28 + Z. That gives Z = 27 − 28 = −1."
+      "why": "P is on the right, with the new nucleus, so 27 = 28 + Z. That gives Z as 27 − 28, which is −1."
      }
     ]
    },
-   "feedback": "P is on the right of the arrow with the new nucleus, so 27 = 28 + Z and Z = 27 − 28 = −1. Mass number 0 and −1 below: a beta particle, [[0|−1|β]].",
+   "feedback": "P is on the right of the arrow with the new nucleus.\n27 = 28 + Z\nZ = 27 − 28\nZ = −1\nMass number 0 and −1 below: a beta particle, [[0|−1|β]].",
    "key_terms": [
     "beta particle",
     "balance"
@@ -8247,19 +8247,19 @@
       "why": ""
      },
      {
-      "t": "A Geiger-Müller detector can detect alpha, beta and radio waves.",
+      "t": "A Geiger-Müller detector can only detect alpha and beta.",
       "ok": false,
-      "why": "Radio waves are not ionising, so the detector doesn't count them. It detects alpha, beta and gamma."
+      "why": "Gamma is ionising too, so the detector counts it as well: alpha, beta and gamma."
      },
      {
-      "t": "A Geiger-Müller detector can detect alpha, beta and microwaves.",
+      "t": "A Geiger-Müller detector can only detect alpha particles.",
       "ok": false,
-      "why": "Microwaves are not ionising, so the detector doesn't count them. It detects alpha, beta and gamma."
+      "why": "Beta and gamma also ionise the gas in the tube, so it detects all three: alpha, beta and gamma."
      },
      {
-      "t": "A Geiger-Müller detector can detect alpha, beta and infrared.",
+      "t": "A Geiger-Müller detector can detect all electromagnetic waves.",
       "ok": false,
-      "why": "Infrared is not ionising, so the detector doesn't count it. It detects alpha, beta and gamma."
+      "why": "Only ionising radiation is counted. Radio waves, microwaves and light are not ionising. It detects alpha, beta and gamma."
      }
     ]
    },
@@ -8411,7 +8411,7 @@
      "answer": 190
     }
    ],
-   "feedback": "Corrected count rate = reading − background, with both in counts per minute. Background rate = counts ÷ time in minutes.",
+   "feedback": "Corrected count rate = reading − background, with both in counts per minute.\nBackground rate = counts ÷ time in minutes.",
    "key_terms": [
     "background radiation",
     "count rate"
@@ -8459,7 +8459,7 @@
      "answer": 335
     }
    ],
-   "feedback": "Corrected count rate = reading − background, with both in counts per minute. Counts per second × 60 = counts per minute.",
+   "feedback": "Corrected count rate = reading − background, with both in counts per minute. Counts per second × 60 gives counts per minute.",
    "key_terms": [
     "background radiation",
     "count rate"
@@ -9371,7 +9371,7 @@
      "why": "A reading near background is normal when little radiation reaches the tube."
     }
    ],
-   "feedback": "Corrected count rate = 27 − 25 = 2 counts per minute. Such a small difference could be just random variation, so little or none of the source's radiation reaches the detector.",
+   "feedback": "Corrected count rate = 27 − 25\n= 2 counts per minute\nSuch a small difference could be just random variation, so little or none of the source's radiation reaches the detector.",
    "key_terms": [
     "background radiation",
     "count rate"
@@ -9525,7 +9525,7 @@
      }
     ]
    },
-   "feedback": "Count rate = count ÷ time: 95 ÷ 5 = 19 counts per minute.",
+   "feedback": "Count rate = count ÷ time\n= 95 ÷ 5\n= 19 counts per minute",
    "key_terms": [
     "background",
     "count rate"
@@ -9631,7 +9631,7 @@
      "why": "That is a count rate, and per minute, not per second."
     }
    ],
-   "feedback": "Activity = the number of nuclei that decay each second. 1 Bq = 1 decay per second, on average.",
+   "feedback": "Activity is the number of nuclei that decay each second. 1 Bq = 1 decay per second, on average.",
    "key_terms": [
     "activity",
     "becquerel",
@@ -11357,7 +11357,7 @@
      {
       "t": "Activity = 2400 ÷ 8",
       "ok": false,
-      "why": "4 half-lives means halving 4 times, so 2400 ÷ 2⁴ = 2400 ÷ 16 = 150 Bq. Dividing by 2 × 4 = 8 is not the same."
+      "why": "4 half-lives means halving 4 times: divide by 2⁴, which is 16, not by 2 × 4, which is 8."
      },
      {
       "t": "Activity = 2400 ÷ 20",
@@ -11371,7 +11371,7 @@
      }
     ]
    },
-   "feedback": "Halve once for each half-life. After 4 half-lives the activity is 2400 ÷ 2⁴ = 2400 ÷ 16 = 150 Bq.",
+   "feedback": "Halve once for each half-life, so after 4 half-lives divide by 2⁴.\nActivity = 2400 ÷ 2⁴\n= 2400 ÷ 16\n= 150 Bq",
    "key_terms": [
     "half-life"
    ],
@@ -11503,7 +11503,7 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "After 2 hours the reading = (460 − 30) ÷ 2 + 30",
+      "t": "After 2 hours the reading = ((460 − 30) ÷ 2) + 30",
       "ok": true,
       "why": ""
      },
@@ -11520,7 +11520,7 @@
      {
       "t": "After 2 hours the reading = (460 ÷ 2) − 30",
       "ok": false,
-      "why": "That halves the background as well, then takes it off. Take the 30 off before halving, then add it back: (460 − 30) ÷ 2 + 30 = 245."
+      "why": "That halves the background as well, then takes it off. Take the 30 off before halving, then add it back: ((460 − 30) ÷ 2) + 30 = 245."
      }
     ]
    },
@@ -12434,7 +12434,7 @@
      "answer": 22920
     }
    ],
-   "feedback": "Count the half-lives: half = 1, a quarter = 2, an eighth = 3, a sixteenth = 4. Age = number of half-lives × 5730 years.",
+   "feedback": "Count the half-lives: half is 1, a quarter is 2, an eighth is 3, a sixteenth is 4. Age = number of half-lives × 5730 years.",
    "key_terms": [
     "carbon dating",
     "half-life"
@@ -16266,7 +16266,7 @@
      "why": "The mass numbers add up to 239, but there are only 235 + 1 = 236 nucleons to share."
     }
    ],
-   "feedback": "The daughter atomic numbers must add up to 92, and the mass numbers plus the 2 neutrons to 236. Xe (54) + Sr (38) = 92; 140 + 94 + 2 = 236.",
+   "feedback": "The daughter atomic numbers must add up to 92, and the mass numbers plus the 2 neutrons to 236. \nAtomic numbers: 54 + 38 = 92.\nMass numbers: 140 + 94 + 2 = 236.",
    "key_terms": [
     "fission",
     "daughter nuclei"
@@ -16516,7 +16516,7 @@
      }
     ]
    },
-   "feedback": "Include the neutron that is absorbed: 235 + 1 = 236. Then 236 − 233 = 3 neutrons are released.",
+   "feedback": "Include the neutron that is absorbed.\ntotal before = 235 + 1\n= 236\nneutrons released = 236 − 233\n= 3",
    "key_terms": [
     "fission",
     "mass number"

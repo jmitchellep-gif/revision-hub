@@ -209,7 +209,7 @@ typed("S56-25", "P7.14", 1, "Which isotope is used to date things that were once
 CDATE = [("half", 5730), ("a quarter", 11460), ("an eighth", 17190), ("a sixteenth", 22920)]
 numeric("S56-26", "P7.14", 2, "The carbon-14 activity per gram of carbon in an ancient bone is {frac} of that in living bone. The half-life of carbon-14 is 5730 years. How old is the bone?", "years",
         [{"frac": f, "answer": a} for f, a in CDATE],
-        "Count the half-lives: half = 1, a quarter = 2, an eighth = 3, a sixteenth = 4. Age = number of half-lives × 5730 years.", ["carbon dating", "half-life"])
+        "Count the half-lives: half is 1, a quarter is 2, an eighth is 3, a sixteenth is 4. Age = number of half-lives × 5730 years.", ["carbon dating", "half-life"])
 
 mcq("S56-27", "P7.14", 2, "Why can carbon dating only date things that were once alive?",
     [o("They stop taking in carbon-14 at death.", True), o("Carbon-14 only starts to decay at death.", why="Carbon-14 decays all the time. While alive, new carbon-14 replaces it; after death none is taken in."),
@@ -419,7 +419,7 @@ numeric("S57-30", "P7.19", 2, "A uranium-235 nucleus absorbs a neutron and split
 mcq("S57-31", "P7.19", 3, "[[235|92|U]] absorbs a neutron and splits, releasing two neutrons. Which could be the two daughter nuclei?",
     [o("[[140|54|Xe]] and [[94|38|Sr]]", True), o("[[141|56|Ba]] and [[92|37|Rb]]", why="The atomic numbers must add up to 92: 56 + 37 = 93."),
      o("[[139|54|Xe]] and [[96|38|Sr]]", why="The mass numbers add up to 235. With the two neutrons that makes 237, but there are only 235 + 1 = 236."), o("[[144|56|Ba]] and [[95|36|Kr]]", why="The mass numbers add up to 239, but there are only 235 + 1 = 236 nucleons to share.")],
-    "The daughter atomic numbers must add up to 92, and the mass numbers plus the 2 neutrons to 236. Xe (54) + Sr (38) = 92; 140 + 94 + 2 = 236.", ["fission", "daughter nuclei"])
+    "The daughter atomic numbers must add up to 92, and the mass numbers plus the 2 neutrons to 236. \nAtomic numbers: 54 + 38 = 92.\nMass numbers: 140 + 94 + 2 = 236.", ["fission", "daughter nuclei"])
 
 typed("S57-32", "P7.19", 3, "Daughter nuclei from fission are radioactive. They have too many of which particle?", "One word",
       ["neutrons", "neutron"], ["protons", "proton", "electrons", "electron"],
@@ -812,7 +812,7 @@ typed("S54-28", "P7.10", 1, "Name **one** natural source of background radiation
 mcq("S54-29", "P7.10", 3, "Background is 25 counts per minute. A detector is placed near a source and reads 27 counts per minute. What can you conclude?",
     [o("The detector picks up little from the source.", True), o("The source itself gives 27 counts per minute.", why="Take off background: only about 2 counts per minute are from the source."),
      o("The source is much more active than background.", why="The reading is almost all background."), o("The detector must not be working properly.", why="A reading near background is normal when little radiation reaches the tube.")],
-    "Corrected count rate = 27 − 25 = 2 counts per minute. Such a small difference could be just random variation, so little or none of the source's radiation reaches the detector.", ["background radiation", "count rate"])
+    "Corrected count rate = 27 − 25\n= 2 counts per minute\nSuch a small difference could be just random variation, so little or none of the source's radiation reaches the detector.", ["background radiation", "count rate"])
 
 mcq("S54-30", "P7.9", 2, "A worker's film badge does not show their dose straight away. Why not?",
     [o("The film has to be developed first.", True), o("The radiation takes days to darken it.", why="Radiation affects the film at once, but the darkening only shows when the film is developed."),

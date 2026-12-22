@@ -1816,7 +1816,7 @@
      "wd": 4.2
     }
    ],
-   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So the missing amount = energy supplied − all the other outputs. Use the same unit for every value (1 kJ = 1000 J).",
+   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out.\nSo the missing amount = energy supplied − all the other outputs. Use the same unit for every value: 1 kJ is 1000 J.",
    "key_terms": [
     "conservation of energy",
     "dissipated"
@@ -2014,7 +2014,7 @@
      "answer": 5200
     }
    ],
-   "feedback": "Energy is conserved. Energy at the start (kinetic + the gravitational energy lost) = energy at the end (kinetic) + energy dissipated. So dissipated = starting kinetic + gravitational energy lost − final kinetic.",
+   "feedback": "Energy is conserved. The energy at the start (kinetic + the gravitational energy lost) equals the energy at the end (kinetic) + energy dissipated.\nSo energy dissipated = starting kinetic + gravitational energy lost − final kinetic.",
    "key_terms": [
     "conservation of energy",
     "dissipated",
@@ -2528,7 +2528,7 @@
      }
     ]
    },
-   "feedback": "Energy is conserved: 20 J before = 14 J after + energy dissipated. So 20 − 14 = 6 J was dissipated, mostly to thermal stores.",
+   "feedback": "Energy is conserved: the 20 J before equals the 14 J after plus the energy dissipated.\nEnergy dissipated = 20 − 14\n= 6 J\nMost of it goes to thermal stores.",
    "key_terms": [
     "conservation of energy",
     "dissipated"
@@ -2967,7 +2967,7 @@
      "wc": 700.0
     }
    ],
-   "feedback": "Change the percentage to a decimal first (40% = 0.40). Then efficiency = useful energy output ÷ total energy supplied: put the numbers in, then multiply both sides by the energy supplied.",
+   "feedback": "Change the percentage to a decimal first: 40% is 0.40. Then efficiency = useful energy output ÷ total energy supplied: put the numbers in, then multiply both sides by the energy supplied.",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -3031,7 +3031,7 @@
      "wd": 720.0
     }
    ],
-   "feedback": "First the useful energy: put the numbers into efficiency = useful energy output ÷ total energy supplied (efficiency as a decimal), then rearrange. Then wasted energy = energy supplied − useful energy. Don't stop at the useful energy.",
+   "feedback": "First the useful energy: put the numbers into efficiency = useful energy output ÷ total energy supplied (efficiency as a decimal), then rearrange.\nThen wasted energy = energy supplied − useful energy. Don't stop at the useful energy.",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -3449,7 +3449,7 @@
      }
     ]
    },
-   "feedback": "Efficiency compares useful output with energy supplied. A: 80 ÷ 200 × 100% = 40%. B: 300 ÷ 1000 × 100% = 30%. A is more efficient, even though B gives more useful energy.",
+   "feedback": "Efficiency compares useful output with energy supplied.\nA: 80 ÷ 200 × 100% = 40%\nB: 300 ÷ 1000 × 100% = 30%\nA is more efficient, even though B gives more useful energy.",
    "key_terms": [
     "efficiency",
     "useful energy"
@@ -3545,7 +3545,7 @@
      }
     ]
    },
-   "feedback": "The energies must be in the same unit: 2.0 kJ = 2000 J. Efficiency = 1500 ÷ 2000 × 100% = 75%. An answer over 100% always means a mistake.",
+   "feedback": "The energies must be in the same unit.\n2.0 kJ = 2000 J\nEfficiency = 1500 ÷ 2000 × 100%\n= 75%\nAn answer over 100% always means a mistake.",
    "key_terms": [
     "efficiency",
     "kilojoule"
@@ -3598,7 +3598,7 @@
      }
     ]
    },
-   "feedback": "Efficiency = useful ÷ total supplied × 100% = 9 ÷ 60 × 100% = 15%. An answer over 100% always means a mistake.",
+   "feedback": "Efficiency = useful ÷ total supplied × 100%\n= 9 ÷ 60 × 100%\n= 15%\nAn answer over 100% always means a mistake.",
    "key_terms": [
     "efficiency"
    ],
@@ -3618,11 +3618,13 @@
    "level": 2,
    "stem": "Spot the error. A motor is 25% efficient. It is supplied with 1600 J. A student works out how much energy it wastes.",
    "lines": [
+    "Efficiency = useful energy ÷ total energy supplied",
+    "0.25 = useful energy ÷ 1600",
     "Useful energy = 0.25 × 1600",
     "= 400 J",
     "So the wasted energy is 400 J."
    ],
-   "wrong": 2,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -3648,7 +3650,7 @@
      }
     ]
    },
-   "feedback": "400 J is the useful energy. Wasted = energy supplied − useful = 1600 − 400 = 1200 J (75% of 1600 J).",
+   "feedback": "Lines 1 to 4 are right: 400 J is the useful energy.\nWasted energy = energy supplied − useful energy\n= 1600 − 400\n= 1200 J\nThat is 75% of 1600 J.",
    "key_terms": [
     "efficiency",
     "wasted energy"
@@ -3892,7 +3894,7 @@
      "answer": 540
     }
    ],
-   "feedback": "The diagram is drawn to scale. Energy per mm = input energy ÷ input width; then useful energy = useful width × energy per mm.",
+   "feedback": "The diagram is drawn to scale.\nEnergy per mm = input energy ÷ input width\nUseful energy = useful width × energy per mm",
    "key_terms": [
     "Sankey diagram",
     "useful energy"
@@ -4252,7 +4254,7 @@
      }
     ]
    },
-   "feedback": "Useful + wasted = energy supplied, so wasted = 500 − 350 = 150 J, an arrow 15 small squares wide. The wasted arrow can never be wider than the input arrow.",
+   "feedback": "Energy supplied = useful + wasted\n500 = 350 + wasted\nWasted = 500 − 350\nWasted = 150 J\nThat is an arrow 15 small squares wide. The wasted arrow can never be wider than the input arrow.",
    "key_terms": [
     "Sankey diagram",
     "wasted energy"
@@ -4362,7 +4364,7 @@
      ]
     }
    ],
-   "feedback": "Widths are to scale, so efficiency = useful width ÷ input width × 100%. A: 27 ÷ 30 = 90%. B: 34 ÷ 40 = 85%. Kettle A is more efficient.",
+   "feedback": "Widths are to scale, so efficiency = useful width ÷ input width × 100%.\nA: 27 ÷ 30 × 100% = 90%\nB: 34 ÷ 40 × 100% = 85%\nKettle A is more efficient.",
    "key_terms": [
     "Sankey diagram",
     "efficiency"
@@ -9695,7 +9697,7 @@
      "answer": 1.2
     }
    ],
-   "feedback": "Work done = force × distance moved in the direction of the force, with the force in newtons and the distance in metres. 1 cm = 0.01 m, 1 mm = 0.001 m, 1 kN = 1000 N.",
+   "feedback": "Work done = force × distance moved in the direction of the force, with the force in newtons and the distance in metres.\n1 cm = 0.01 m\n1 mm = 0.001 m\n1 kN = 1000 N",
    "key_terms": [
     "work done",
     "force",
@@ -9781,7 +9783,7 @@
      "answer": 90000
     }
    ],
-   "feedback": "Work done = force × distance moved in the direction of the force, with the force in newtons and the distance in metres. 1 cm = 0.01 m, 1 mm = 0.001 m, 1 kN = 1000 N.",
+   "feedback": "Work done = force × distance moved in the direction of the force, with the force in newtons and the distance in metres.\n1 cm = 0.01 m\n1 mm = 0.001 m\n1 kN = 1000 N",
    "key_terms": [
     "work done",
     "force",
@@ -9952,7 +9954,7 @@
      "answer": 25
     }
    ],
-   "feedback": "Work done = force × distance. Change the work to joules and the distance to metres first (1 kJ = 1000 J, 1 MJ = 1 000 000 J, 1 km = 1000 m). Put the numbers in, then divide the work done by the distance.",
+   "feedback": "Work done = force × distance. Change the work to joules and the distance to metres first.\n1 kJ = 1000 J\n1 MJ = 1 000 000 J\n1 km = 1000 m\nPut the numbers in, then divide the work done by the distance.",
    "key_terms": [
     "work done",
     "force",
@@ -10037,7 +10039,7 @@
      "answer": 5000
     }
    ],
-   "feedback": "Work done = force × distance. Change the work to joules and the distance to metres first (1 kJ = 1000 J, 1 MJ = 1 000 000 J, 1 km = 1000 m). Put the numbers in, then divide the work done by the distance.",
+   "feedback": "Work done = force × distance. Change the work to joules and the distance to metres first.\n1 kJ = 1000 J\n1 MJ = 1 000 000 J\n1 km = 1000 m\nPut the numbers in, then divide the work done by the distance.",
    "key_terms": [
     "work done",
     "force",
@@ -10122,7 +10124,7 @@
      "answer": 40
     }
    ],
-   "feedback": "Work done = force × distance. Change the work to joules first (1 kJ = 1000 J). Put the numbers in, then divide the work done by the force.",
+   "feedback": "Work done = force × distance. Change the work to joules first: 1 kJ is 1000 J. Put the numbers in, then divide the work done by the force.",
    "key_terms": [
     "work done",
     "distance moved"
@@ -10172,7 +10174,7 @@
      "why": "That uses 12 − 8.0 = 4 m. Moving sideways doesn't undo the lift: the work is 3000 N × 12 m."
     }
    ],
-   "feedback": "Work done = force × distance moved in the direction of the force. The crate moves 12 m upwards, so the upward force does 3000 × 12 = 36 000 J. Moving sideways at the same height is at right angles to the upward force, so that force does no work then.",
+   "feedback": "Work done = force × distance moved in the direction of the force. The crate moves 12 m upwards.\nW = F × d\n= 3000 × 12\n= 36 000 J\nMoving sideways at the same height is at right angles to the upward force, so that force does no work then.",
    "key_terms": [
     "work done",
     "distance moved"
@@ -10225,7 +10227,7 @@
      }
     ]
    },
-   "feedback": "There are 100 cm in 1 m, so 40 cm = 0.40 m. W = 15 × 0.40 = 6.0 J. Not converting the distance to metres is a common exam mistake.",
+   "feedback": "There are 100 cm in 1 m.\n40 cm = 0.40 m\nW = F × d\n= 15 × 0.40\n= 6.0 J\nNot converting the distance to metres is a common exam mistake.",
    "key_terms": [
     "work done",
     "unit conversion"
@@ -10282,7 +10284,7 @@
      }
     ]
    },
-   "feedback": "Change kJ to J before you substitute: 4.8 kJ = 4800 J. W = F × d, so 4800 = F × 16 and F = 4800 ÷ 16 = 300 N. Not converting kJ to J is the most common way marks are lost here.",
+   "feedback": "Change kJ to J before you substitute.\n4.8 kJ = 4800 J\nW = F × d\n4800 = F × 16\nF = 4800 ÷ 16\nF = 300 N\nNot converting kJ to J is the most common way marks are lost here.",
    "key_terms": [
     "work done",
     "force",
@@ -10404,7 +10406,7 @@
      }
     ]
    },
-   "feedback": "Work done = force × distance. Amir: 200 × 6.0 = 1200 J. Beth: 300 × 4.0 = 1200 J. A bigger force over a shorter distance can do the same work.",
+   "feedback": "Work done = force × distance\nAmir: 200 × 6.0 = 1200 J\nBeth: 300 × 4.0 = 1200 J\nA bigger force over a shorter distance can do the same work.",
    "key_terms": [
     "work done",
     "force",
@@ -10443,7 +10445,7 @@
     {
      "t": "Pushing hard against a wall that doesn't move",
      "ok": false,
-     "why": "The wall doesn't move, so the distance is zero: work done = force × 0 = 0 J."
+     "why": "The wall doesn't move, so the distance is zero and the work done is force × 0, which is 0 J."
     },
     {
      "t": "Carrying a bag at a steady speed and height along a level corridor",
@@ -10758,7 +10760,7 @@
      }
     ]
    },
-   "feedback": "There are 1000 mm in 1 m, so 24 mm = 0.024 m (dividing by 100 changes cm to m, not mm). W = 1500 × 0.024 = 36 J.",
+   "feedback": "There are 1000 mm in 1 m. Dividing by 100 changes cm to m, not mm.\n24 mm = 0.024 m\nW = F × d\n= 1500 × 0.024\n= 36 J",
    "key_terms": [
     "work done",
     "unit conversion"
@@ -10812,7 +10814,7 @@
      }
     ]
    },
-   "feedback": "Use the distance moved in the direction of the force. The upward force only moves the load 15 m (upwards), so W = 4000 × 15 = 60 000 J.",
+   "feedback": "Use the distance moved in the direction of the force. The upward force only moves the load 15 m (upwards).\nW = F × d\n= 4000 × 15\n= 60 000 J",
    "key_terms": [
     "work done",
     "distance moved"
@@ -10852,21 +10854,21 @@
      {
       "t": "d = 0.80 m",
       "ok": false,
-      "why": "0.80 m/s is the speed, not the distance. The trolley moves 0.80 m every second for 40 s: d = 0.80 × 40 = 32 m."
+      "why": "0.80 m/s is the speed, not the distance. The trolley moves 0.80 m every second for 40 s, so 0.80 × 40 gives 32 m."
      },
      {
       "t": "d = 50 m",
       "ok": false,
-      "why": "That is 40 ÷ 0.80. Speed = distance ÷ time, so 0.80 = d ÷ 40 and d = 0.80 × 40 = 32 m."
+      "why": "That is 40 ÷ 0.80. Speed = distance ÷ time, so multiply the speed by the time: 0.80 × 40 gives 32 m."
      },
      {
       "t": "d = 0.020 m",
       "ok": false,
-      "why": "That is 0.80 ÷ 40. Speed = distance ÷ time, so 0.80 = d ÷ 40 and d = 0.80 × 40 = 32 m."
+      "why": "That is 0.80 ÷ 40. Speed = distance ÷ time, so multiply the speed by the time: 0.80 × 40 gives 32 m."
      }
     ]
    },
-   "feedback": "The 40 s is a time, not a distance. Speed = distance ÷ time, so 0.80 = d ÷ 40 and d = 0.80 × 40 = 32 m. Then W = 25 × 32 = 800 J.",
+   "feedback": "The 40 s is a time, not a distance.\nSpeed = distance ÷ time\n0.80 = d ÷ 40\nd = 0.80 × 40\nd = 32 m\nW = F × d\n= 25 × 32\n= 800 J",
    "key_terms": [
     "work done",
     "distance moved"
@@ -10922,7 +10924,7 @@
      "answer": 1800
     }
    ],
-   "feedback": "Work done = energy transferred. The push does force × distance of work, so it transfers that much energy, in joules (1 J = 1 N m).",
+   "feedback": "Work done = energy transferred. The push does force × distance of work, so it transfers that much energy, in joules: 1 J is 1 N m.",
    "key_terms": [
     "work done",
     "energy transferred"
@@ -10966,12 +10968,12 @@
       {
        "t": "40 J",
        "ok": false,
-       "why": "That is 60 ÷ 1.5. Work done = force × distance = 60 × 1.5 = 90 J, and work done = energy transferred."
+       "why": "That is 60 ÷ 1.5. Work done = force × distance, so 60 × 1.5 = 90 J, and work done = energy transferred."
       },
       {
        "t": "900 J",
        "ok": false,
-       "why": "60 N is already the force, so don't multiply by g again: work done = 60 × 1.5 = 90 J."
+       "why": "60 N is already the force, so don't multiply by g again: work done is 60 × 1.5 = 90 J."
       }
      ]
     },
@@ -11001,7 +11003,7 @@
      ]
     }
    ],
-   "feedback": "Work done = force × distance = 60 × 1.5 = 90 J, and work done = energy transferred: 90 J goes to the box's gravitational store. When a force moves an object, the energy is transferred mechanically.",
+   "feedback": "Work done = force × distance\n= 60 × 1.5\n= 90 J\nWork done = energy transferred, so 90 J goes to the box's gravitational store. When a force moves an object, the energy is transferred mechanically.",
    "key_terms": [
     "work done",
     "energy transferred",
@@ -11286,12 +11288,12 @@
      {
       "t": "10.8 J",
       "ok": false,
-      "why": "That is 0.30 × 6.0², without the ½. KE = ½ × m × v² = ½ × 0.30 × 6.0² = 5.4 J."
+      "why": "That is 0.30 × 6.0², without the ½. KE = ½ × m × v², so KE is ½ × 0.30 × 6.0² = 5.4 J."
      },
      {
       "t": "0.90 J",
       "ok": false,
-      "why": "That is ½ × 0.30 × 6.0, with the speed not squared. KE = ½ × 0.30 × 6.0² = 5.4 J."
+      "why": "That is ½ × 0.30 × 6.0, with the speed not squared. KE is ½ × 0.30 × 6.0² = 5.4 J."
      }
     ]
    },
@@ -11313,7 +11315,7 @@
      {
       "t": "The work done is mass × speed², as the puck loses all its speed.",
       "ok": false,
-      "why": "The kinetic energy has a ½ in it: KE = ½ × m × v² = ½ × 0.30 × 6.0² = 5.4 J, and that is the work done.",
+      "why": "The kinetic energy has a ½ in it: KE = ½ × m × v², so KE is ½ × 0.30 × 6.0² = 5.4 J, and that is the work done.",
       "sup": "10.8 J"
      },
      {
@@ -11324,7 +11326,7 @@
      }
     ]
    },
-   "feedback": "KE = ½ × m × v² = ½ × 0.30 × 6.0² = 5.4 J. Work done = energy transferred: friction transfers all 5.4 J from the puck's kinetic store to thermal stores (of the puck, the floor and the surroundings), so 5.4 J of work is done against friction.",
+   "feedback": "KE = ½ × m × v²\n= ½ × 0.30 × 6.0²\n= 5.4 J\nWork done = energy transferred: friction transfers all 5.4 J from the puck's kinetic store to thermal stores (of the puck, the floor and the surroundings), so 5.4 J of work is done against friction.",
    "key_terms": [
     "work done",
     "energy transferred",
@@ -11563,7 +11565,7 @@
      "answer": 12000
     }
    ],
-   "feedback": "Work done = energy transferred. At a steady speed, the lifting force's work all goes into the gravitational store, so the work done equals the increase in gravitational potential energy. Give it in joules: 1 kJ = 1000 J.",
+   "feedback": "Work done = energy transferred. At a steady speed, the lifting force's work all goes into the gravitational store, so the work done equals the increase in gravitational potential energy. Give it in joules: 1 kJ is 1000 J.",
    "key_terms": [
     "work done",
     "energy transferred",
@@ -11624,7 +11626,7 @@
      }
     ]
    },
-   "feedback": "W = F × d, so 480 = F × 16. Divide both sides by 16: F = 480 ÷ 16 = 30 N. Line 1 is right: friction does work equal to the 480 J it transfers from the kinetic store.",
+   "feedback": "Line 1 is right: friction does work equal to the 480 J it transfers from the kinetic store.\nW = F × d\n480 = F × 16\nF = 480 ÷ 16\nF = 30 N",
    "key_terms": [
     "work done",
     "energy transferred",
@@ -11808,7 +11810,7 @@
      "answer": 2
     }
    ],
-   "feedback": "GPE = m × g × h, with the mass in kg: 1 g = 0.001 kg, so divide the grams by 1000 first.",
+   "feedback": "GPE = m × g × h, with the mass in kg. 1 g is 0.001 kg, so divide the grams by 1000 first.",
    "key_terms": [
     "gravitational potential energy",
     "gravitational field strength"
@@ -11906,7 +11908,7 @@
      "answer": 4.5
     }
    ],
-   "feedback": "GPE = m × g × h, with the mass in kg and the height in m (1 g = 0.001 kg, 1 cm = 0.01 m).",
+   "feedback": "GPE = m × g × h, with the mass in kg and the height in m.\n1 g = 0.001 kg\n1 cm = 0.01 m",
    "key_terms": [
     "gravitational potential energy",
     "gravitational field strength"
@@ -12100,7 +12102,7 @@
      "answer": 15
     }
    ],
-   "feedback": "Change kJ to J first (1 kJ = 1000 J). Then GPE = m × g × h: put the numbers in, then divide the energy by m × g.",
+   "feedback": "Change kJ to J first: 1 kJ is 1000 J. Then GPE = m × g × h: put the numbers in, then divide the energy by m × g.",
    "key_terms": [
     "gravitational potential energy",
     "height"
@@ -12196,7 +12198,7 @@
      "answer": 0.5
     }
    ],
-   "feedback": "Change grams to kilograms first (1 g = 0.001 kg). Then GPE = m × g × h: put the numbers in, then divide the energy by m × g.",
+   "feedback": "Change grams to kilograms first: 1 g is 0.001 kg. Then GPE = m × g × h: put the numbers in, then divide the energy by m × g.",
    "key_terms": [
     "gravitational potential energy",
     "height"
@@ -12329,11 +12331,11 @@
      {
       "t": "= 4.0 × 1.5",
       "ok": false,
-      "why": "Two slips: 400 g = 0.40 kg (divide by 1000), and g = 10 N/kg must be in the equation."
+      "why": "Two slips: divide by 1000 to change 400 g to 0.40 kg, and g = 10 N/kg must be in the equation."
      }
     ]
    },
-   "feedback": "The mass must be in kilograms: 400 g = 0.40 kg. GPE = 0.40 × 10 × 1.5 = 6.0 J. Not converting grams to kilograms is a common exam mistake.",
+   "feedback": "The mass must be in kilograms.\n400 g = 0.40 kg\nGPE = m × g × h\n= 0.40 × 10 × 1.5\n= 6.0 J\nNot converting grams to kilograms is a common exam mistake.",
    "key_terms": [
     "gravitational potential energy",
     "unit conversion"
@@ -12363,7 +12365,7 @@
     {
      "t": "A 2.0 kg bag lifted 3.0 m",
      "ok": false,
-     "why": "2.0 × 10 × 3.0 = 60 J. The 1.5 kg bag lifted 5.0 m gains 1.5 × 10 × 5.0 = 75 J."
+     "why": "2.0 × 10 × 3.0 gives 60 J. The 1.5 kg bag lifted 5.0 m gains 1.5 × 10 × 5.0, which is 75 J."
     },
     {
      "t": "A 4.0 kg bag lifted 1.0 m",
@@ -12709,7 +12711,7 @@
      {
       "t": "= 2.0 ÷ 10 × 0.85",
       "ok": false,
-      "why": "Right height, but GPE = m × g × h: multiply by g = 10 N/kg, don't divide."
+      "why": "Right height, but GPE = m × g × h: multiply by g (10 N/kg), don't divide."
      },
      {
       "t": "= 2.0 ÷ 10 × 8.5",
@@ -12718,7 +12720,7 @@
      }
     ]
    },
-   "feedback": "The student converted 85 cm to 0.85 m in line 1 but then used 85. GPE = 2.0 × 10 × 0.85 = 17 J.",
+   "feedback": "The student converted 85 cm to 0.85 m in line 1 but then used 85.\nGPE = m × g × h\n= 2.0 × 10 × 0.85\n= 17 J",
    "key_terms": [
     "gravitational potential energy",
     "unit conversion"
@@ -12899,7 +12901,7 @@
      "answer": 5.6
     }
    ],
-   "feedback": "KE = ½ × m × v², with the mass in kg (1 g = 0.001 kg). Square the speed before multiplying.",
+   "feedback": "KE = ½ × m × v², with the mass in kg: 1 g is 0.001 kg. Square the speed before multiplying.",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -13439,7 +13441,7 @@
      }
     ]
    },
-   "feedback": "KE = ½ × m × v². A: ½ × 1000 × 20² = 200 000 J. B: ½ × 2000 × 10² = 100 000 J. Doubling the speed multiplies the KE by 4; doubling the mass only by 2.",
+   "feedback": "KE = ½ × m × v²\nA: ½ × 1000 × 20² = 200 000 J\nB: ½ × 2000 × 10² = 100 000 J\nDoubling the speed multiplies the KE by 4; doubling the mass only by 2.",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -13519,7 +13521,7 @@
      ]
     }
    ],
-   "feedback": "KE = ½ × m × v². KE is proportional to the mass, so twice the mass gives twice the KE. KE is proportional to the speed squared, so 3 times the speed gives 3² = 9 times the KE.",
+   "feedback": "KE = ½ × m × v². KE is proportional to the mass, so twice the mass gives twice the KE.\nKE is proportional to the speed squared, so 3 times the speed gives 3² = 9 times the KE.",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -13569,7 +13571,7 @@
      }
     ]
    },
-   "feedback": "54 km/h ÷ 3.6 = 15 m/s, so line 1 is right. The speed must be squared: KE = 0.5 × 1200 × 15² = 135 000 J. Forgetting to square the speed is the most common KE mistake in exams.",
+   "feedback": "54 km/h ÷ 3.6 gives 15 m/s, so line 1 is right. The speed must be squared.\nKE = ½ × m × v²\n= 0.5 × 1200 × 15²\n= 135 000 J\nForgetting to square the speed is the most common KE mistake in exams.",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -13618,16 +13620,16 @@
      {
       "t": "v = 32 m/s",
       "ok": false,
-      "why": "Halving doesn't undo a square. v² = 64, so v = √64 = 8.0 m/s."
+      "why": "Halving doesn't undo a square. v² = 64, so v is √64, which is 8.0 m/s."
      },
      {
       "t": "v = 32 m/s²",
       "ok": false,
-      "why": "Two slips: v = √64 = 8.0 (not 64 ÷ 2), and a speed is in m/s."
+      "why": "Two slips: v is √64, which is 8.0 (not 64 ÷ 2), and a speed is in m/s."
      }
     ]
    },
-   "feedback": "64 is v², not v. Take the square root as the last step: v = √64 = 8.0 m/s. Forgetting the square root is a common exam mistake.",
+   "feedback": "64 is v², not v. Take the square root as the last step.\nv = √64\nv = 8.0 m/s\nForgetting the square root is a common exam mistake.",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -13957,7 +13959,7 @@
      }
     ]
    },
-   "feedback": "1 tonne = 1000 kg, so 1.5 tonnes = 1500 kg. KE = 0.5 × 1500 × 20² = 300 000 J. Not converting tonnes to kg loses marks in exams.",
+   "feedback": "1 tonne = 1000 kg\n1.5 tonnes = 1500 kg\nKE = ½ × m × v²\n= 0.5 × 1500 × 20²\n= 300 000 J\nNot converting tonnes to kg loses marks in exams.",
    "key_terms": [
     "kinetic energy",
     "unit conversion"
@@ -14284,7 +14286,7 @@
      "answer": 3
     }
    ],
-   "feedback": "GPE lost = KE gained: m × g × h = ½ × m × v². The mass cancels, so v² = 2 × g × h = 20h. Take the square root.",
+   "feedback": "GPE lost = KE gained\nm × g × h = ½ × m × v²\nThe mass cancels, so v² = 2 × g × h, which is 20h. Take the square root.",
    "key_terms": [
     "conservation of energy",
     "gravitational potential energy",
@@ -14372,7 +14374,7 @@
      "answer": 0.45
     }
    ],
-   "feedback": "At the top the ball stops for an instant, so all its kinetic energy has become gravitational potential energy: ½ × m × v² = m × g × h. So h = v² ÷ 2g = v² ÷ 20.",
+   "feedback": "At the top the ball stops for an instant, so all its kinetic energy has become gravitational potential energy.\n½ × m × v² = m × g × h\nThe mass cancels, so h = v² ÷ 2g, which is v² ÷ 20.",
    "key_terms": [
     "conservation of energy",
     "kinetic energy",
@@ -14480,7 +14482,7 @@
      "answer": 6125
     }
    ],
-   "feedback": "Conservation of energy: GPE lost = KE gained + work done against friction. So work against friction = m × g × h − ½ × m × v² (mass in kg, height in m).",
+   "feedback": "Conservation of energy: GPE lost = KE gained + work done against friction.\nSo work against friction = (m × g × h) − (½ × m × v²), with mass in kg and height in m.",
    "key_terms": [
     "conservation of energy",
     "work done",
@@ -14589,7 +14591,7 @@
      "answer": 0.6
     }
    ],
-   "feedback": "Conservation of energy: GPE lost = KE gained + work done against friction. So work against friction = m × g × h − ½ × m × v² (mass in kg, height in m).",
+   "feedback": "Conservation of energy: GPE lost = KE gained + work done against friction.\nSo work against friction = (m × g × h) − (½ × m × v²), with mass in kg and height in m.",
    "key_terms": [
     "conservation of energy",
     "work done",
@@ -14686,7 +14688,7 @@
      "answer": 0.9
     }
    ],
-   "feedback": "Conservation of energy: GPE lost = KE gained + work done against friction. So work against friction = m × g × h − ½ × m × v² (mass in kg, height in m).",
+   "feedback": "Conservation of energy: GPE lost = KE gained + work done against friction.\nSo work against friction = (m × g × h) − (½ × m × v²), with mass in kg and height in m.",
    "key_terms": [
     "conservation of energy",
     "work done",
@@ -14996,14 +14998,16 @@
    "level": 3,
    "stem": "Spot the error. A 0.40 kg block slides from rest down a slope 2.0 m high. Its speed at the bottom is 6.0 m/s. Air resistance can be ignored. Take g = 10 N/kg. A student calculates the work done against friction.",
    "lines": [
-    "GPE lost = 0.40 × 10 × 2.0",
+    "GPE = m × g × h",
+    "= 0.40 × 10 × 2.0",
     "= 8.0 J",
-    "KE gained = 0.5 × 0.40 × 6.0²",
+    "KE = ½ × m × v²",
+    "= 0.5 × 0.40 × 6.0²",
     "= 7.2 J",
     "Work against friction = 8.0 + 7.2",
     "= 15.2 J"
    ],
-   "wrong": 4,
+   "wrong": 6,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -15029,14 +15033,14 @@
      }
     ]
    },
-   "feedback": "GPE lost = KE gained + work against friction, so work against friction = 8.0 − 7.2 = 0.8 J. Adding the KE to the GPE instead of subtracting is a common exam mistake.",
+   "feedback": "GPE lost = KE gained + work against friction, so subtract the KE from the GPE.\nWork against friction = 8.0 − 7.2\n= 0.8 J\nAdding the KE to the GPE instead of subtracting is a common exam mistake.",
    "key_terms": [
     "conservation of energy",
     "work done",
     "friction"
    ],
    "carried": [
-    5
+    7
    ],
    "use": [
     "check",
@@ -15100,7 +15104,7 @@
      }
     ]
    },
-   "feedback": "GPE lost = KE gained: m × g × h = ½ × m × v². Mass is on both sides, so it cancels: v² = 2 × g × h. With no air resistance, objects dropped from the same height land at the same speed.",
+   "feedback": "GPE lost = KE gained\nm × g × h = ½ × m × v²\nMass is on both sides, so it cancels: v² = 2 × g × h. With no air resistance, objects dropped from the same height land at the same speed.",
    "key_terms": [
     "conservation of energy",
     "kinetic energy",
@@ -15123,14 +15127,15 @@
    "level": 3,
    "stem": "Spot the error. A 0.20 kg ball is thrown straight up at 8.0 m/s. Air resistance can be ignored. Take g = 10 N/kg. A student calculates how high it rises.",
    "lines": [
-    "KE = 0.5 × 0.20 × 8.0²",
+    "KE = ½ × m × v²",
+    "= 0.5 × 0.20 × 8.0²",
     "= 6.4 J",
     "GPE = m × g × h",
     "6.4 = 0.20 × 10 × h",
     "h = 6.4 ÷ 0.20",
     "h = 32 m"
    ],
-   "wrong": 4,
+   "wrong": 5,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -15156,7 +15161,7 @@
      }
     ]
    },
-   "feedback": "At the top all the KE has become GPE, so 6.4 = 0.20 × 10 × h. Divide both sides by 0.20 × 10: h = 6.4 ÷ (0.20 × 10) = 3.2 m. Lines 1 to 4 are right.",
+   "feedback": "Lines 1 to 5 are right: at the top all the KE has become GPE. Divide both sides by 0.20 × 10.\n6.4 = 0.20 × 10 × h\nh = 6.4 ÷ (0.20 × 10)\nh = 3.2 m",
    "key_terms": [
     "conservation of energy",
     "gravitational potential energy"
@@ -15165,7 +15170,7 @@
     "practice"
    ],
    "carried": [
-    5
+    6
    ],
    "source": "original"
   },
@@ -15178,10 +15183,11 @@
    "stem": "Spot the error. A 50 g egg falls from rest from a height of 5.0 m. Air resistance can be ignored. Take g = 10 N/kg. A student calculates its kinetic energy just before it lands.",
    "lines": [
     "KE gained = GPE lost",
+    "GPE = m × g × h",
     "= 50 × 10 × 5.0",
     "= 2500 J"
    ],
-   "wrong": 1,
+   "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -15198,16 +15204,16 @@
      {
       "t": "= 0.050 × 5.0",
       "ok": false,
-      "why": "Right mass in kg, but GPE = m × g × h needs g = 10 N/kg too."
+      "why": "Right mass in kg, but GPE = m × g × h needs g (10 N/kg) too."
      },
      {
       "t": "= 0.50 × 5.0",
       "ok": false,
-      "why": "Two slips: 50 g = 0.050 kg, and g = 10 N/kg must be in the equation."
+      "why": "Two slips: 50 g is 0.050 kg, and g = 10 N/kg must be in the equation."
      }
     ]
    },
-   "feedback": "Line 1 is right: with no air resistance, the KE gained equals the GPE lost. But the mass must be in kg: 50 g = 0.050 kg. KE = 0.050 × 10 × 5.0 = 2.5 J.",
+   "feedback": "Lines 1 and 2 are right: with no air resistance, the KE gained equals the GPE lost. But the mass must be in kg.\n50 g = 0.050 kg\nGPE = m × g × h\n= 0.050 × 10 × 5.0\n= 2.5 J\nSo the KE gained is 2.5 J.",
    "key_terms": [
     "conservation of energy",
     "unit conversion"
@@ -15216,7 +15222,7 @@
     "practice"
    ],
    "carried": [
-    2
+    3
    ],
    "source": "original"
   },
@@ -15853,7 +15859,7 @@
      }
     ]
    },
-   "feedback": "Power is the energy transferred per second, so on an energy-time graph it is the gradient. A: 800 ÷ 50 = 16 W. B: 600 ÷ 25 = 24 W.",
+   "feedback": "Power is the energy transferred per second, so on an energy-time graph it is the gradient.\nA: 800 ÷ 50 = 16 W\nB: 600 ÷ 25 = 24 W",
    "key_terms": [
     "power",
     "gradient",
@@ -15928,10 +15934,10 @@
     {
      "t": "A heater that transfers 4500 J in 90 s",
      "ok": false,
-     "why": "4500 ÷ 90 = 50 W. Work out each one: 2400 ÷ 40 = 60 W is the greatest."
+     "why": "4500 ÷ 90 gives 50 W. Work out each one: 2400 ÷ 40 gives 60 W, the greatest."
     }
    ],
-   "feedback": "Power = energy transferred ÷ time: 6000 ÷ 200 = 30 W, 2400 ÷ 40 = 60 W, 900 ÷ 20 = 45 W, 4500 ÷ 90 = 50 W. Neither the most energy nor the shortest time decides it on its own.",
+   "feedback": "Power = energy transferred ÷ time\n6000 ÷ 200 = 30 W\n2400 ÷ 40 = 60 W\n900 ÷ 20 = 45 W\n4500 ÷ 90 = 50 W\nNeither the most energy nor the shortest time decides it on its own.",
    "key_terms": [
     "power",
     "rate of energy transfer"
@@ -16111,7 +16117,7 @@
      "answer": 20
     }
    ],
-   "feedback": "Power = energy transferred ÷ time taken, with energy in J and time in s: kJ × 1000, MJ × 1 000 000, minutes × 60, hours × 3600, one day = 86 400 s.",
+   "feedback": "Power = energy transferred ÷ time taken, with energy in J and time in s: kJ × 1000, MJ × 1 000 000, minutes × 60, hours × 3600, and one day is 86 400 s.",
    "key_terms": [
     "power",
     "work done",
@@ -16208,7 +16214,7 @@
      "answer": 1500
     }
    ],
-   "feedback": "Power = energy transferred ÷ time taken, with energy in J and time in s: kJ × 1000, MJ × 1 000 000, minutes × 60, hours × 3600, one day = 86 400 s.",
+   "feedback": "Power = energy transferred ÷ time taken, with energy in J and time in s: kJ × 1000, MJ × 1 000 000, minutes × 60, hours × 3600, and one day is 86 400 s.",
    "key_terms": [
     "power",
     "work done",
@@ -16884,7 +16890,7 @@
      "answer": 45
     }
    ],
-   "feedback": "Work done lifting = weight × height. Power = work done ÷ time taken.",
+   "feedback": "Work done lifting = weight × height\nPower = work done ÷ time taken",
    "key_terms": [
     "power",
     "work done",
@@ -16982,7 +16988,7 @@
      "answer": 210
     }
    ],
-   "feedback": "Work done lifting = weight × height = m × g × h (in J, with mass in kg and height in m). Power = work done ÷ time in s.",
+   "feedback": "Work done lifting = weight × height, in J (weight from m × g, mass in kg, height in m).\nPower = work done ÷ time, with time in s.",
    "key_terms": [
     "power",
     "work done",
@@ -17080,7 +17086,7 @@
      "answer": 240
     }
    ],
-   "feedback": "Work done lifting = weight × height = m × g × h (in J, with mass in kg and height in m). Power = work done ÷ time in s.",
+   "feedback": "Work done lifting = weight × height, in J (weight from m × g, mass in kg, height in m).\nPower = work done ÷ time, with time in s.",
    "key_terms": [
     "power",
     "work done",
@@ -17172,7 +17178,7 @@
      "answer": 75
     }
    ],
-   "feedback": "Work done = m × g × h. Then power = work done ÷ time, with power in W: put the numbers in, then rearrange to find the time.",
+   "feedback": "Work done = m × g × h.\nThen power = work done ÷ time, with power in W: put the numbers in, then rearrange to find the time.",
    "key_terms": [
     "power",
     "work done",
@@ -17254,7 +17260,7 @@
      "answer": 180
     }
    ],
-   "feedback": "Energy transferred to the kinetic store = ½ × m × v². Power = that energy ÷ time taken.",
+   "feedback": "Energy transferred to the kinetic store = ½ × m × v².\nPower = that energy ÷ time taken.",
    "key_terms": [
     "power",
     "kinetic energy",
@@ -17421,7 +17427,7 @@
      "answer": 400
     }
    ],
-   "feedback": "Work done = m × g × h. Mean time = (sum of the three times) ÷ 3. Power = work done ÷ mean time.",
+   "feedback": "Work done = m × g × h\nMean time = (sum of the three times) ÷ 3\nPower = work done ÷ mean time",
    "key_terms": [
     "power",
     "work done",
@@ -17499,7 +17505,7 @@
      }
     ]
    },
-   "feedback": "Power = work done ÷ time, so the energy transferred is the power multiplied by the time, with power in W and time in s. X: 2400 W × 150 s = 360 000 J. Y: 2000 W × 180 s = 360 000 J. Greater power means faster transfer, not always more energy.",
+   "feedback": "Power = work done ÷ time, so the energy transferred is the power multiplied by the time, with power in W and time in s.\nX: 2400 W × 150 s = 360 000 J\nY: 2000 W × 180 s = 360 000 J\nGreater power means faster transfer, not always more energy.",
    "key_terms": [
     "power",
     "work done",
@@ -17543,7 +17549,7 @@
     {
      "t": "It transfers 250 J in 2 s.",
      "ok": false,
-     "why": "That divides by the time. 500 = W ÷ 2, so W = 500 × 2 = 1000 J."
+     "why": "That divides by the time. From 500 = W ÷ 2, multiply by the time: 500 × 2 gives 1000 J."
     },
     {
      "t": "It transfers 2500 J in 50 s.",
@@ -17631,7 +17637,7 @@
      {
       "t": "2400 = W ÷ 300",
       "ok": false,
-      "why": "A minute is 60 s, not 100 s: 3.0 minutes = 3.0 × 60 = 180 s."
+      "why": "A minute is 60 s, not 100 s, so 3.0 minutes is 3.0 × 60, which is 180 s."
      },
      {
       "t": "2400 = W × 180",
@@ -17645,7 +17651,7 @@
      }
     ]
    },
-   "feedback": "The time must be in seconds: 3.0 minutes = 3.0 × 60 = 180 s. P = W ÷ t, so 2400 = W ÷ 180 and W = 2400 × 180 = 432 000 J. Not changing minutes to seconds is a common exam mistake.",
+   "feedback": "The time must be in seconds.\nt = 3.0 × 60\n= 180 s\nP = W ÷ t\n2400 = W ÷ 180\nW = 2400 × 180\nW = 432 000 J\nNot changing minutes to seconds is a common exam mistake.",
    "key_terms": [
     "power",
     "work done",
@@ -17700,7 +17706,7 @@
      }
     ]
    },
-   "feedback": "Line 2 is right. Multiply both sides by t, then divide by 1500: t = 4500 ÷ 1500 = 3.0 s. Check the answer: 0.33 s is far too short for a 1.5 kW motor to transfer 4500 J.",
+   "feedback": "Line 2 is right. Multiply both sides by t, then divide by 1500.\nt = 4500 ÷ 1500\nt = 3.0 s\nCheck the answer: 0.33 s is far too short for a 1.5 kW motor to transfer 4500 J.",
    "key_terms": [
     "power",
     "rearranging"
@@ -17725,43 +17731,44 @@
     "W = m × g × h",
     "= 600 × 10 × 15",
     "= 90 000 J",
-    "P = 90 000 × 1.5",
+    "P = W ÷ t",
+    "= 90 000 × 1.5",
     "= 135 000 W"
    ],
-   "wrong": 3,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "P = 90 000 ÷ 90",
+      "t": "= 90 000 ÷ 90",
       "ok": true,
       "why": ""
      },
      {
-      "t": "P = 90 000 ÷ 150",
+      "t": "= 90 000 ÷ 150",
       "ok": false,
       "why": "Dividing is now right, but a minute is 60 s, not 100 s: 1.5 minutes = 90 s."
      },
      {
-      "t": "P = 90 000 × 90",
+      "t": "= 90 000 × 90",
       "ok": false,
       "why": "The time in seconds is right, but P = W ÷ t: divide the work done by the time."
      },
      {
-      "t": "P = 90 000 × 150",
+      "t": "= 90 000 × 150",
       "ok": false,
       "why": "Two slips: P = W ÷ t needs a divide, and 1.5 minutes is 90 s, not 150 s."
      }
     ]
    },
-   "feedback": "P = W ÷ t with t in seconds: 1.5 minutes = 90 s, so P = 90 000 ÷ 90 = 1000 W. The student multiplied, and left the time in minutes.",
+   "feedback": "The time must be in seconds.\n1.5 minutes = 90 s\nP = W ÷ t\n= 90 000 ÷ 90\n= 1000 W\nThe student multiplied, and left the time in minutes.",
    "key_terms": [
     "power",
     "work done",
     "unit conversion"
    ],
    "carried": [
-    4
+    5
    ],
    "use": [
     "check",
@@ -17780,7 +17787,8 @@
     "KE = ½ × m × v",
     "= ½ × 800 × 15",
     "= 6000 J",
-    "P = 6000 ÷ 10",
+    "P = W ÷ t",
+    "= 6000 ÷ 10",
     "= 600 W"
    ],
    "wrong": 0,
@@ -17809,7 +17817,7 @@
      }
     ]
    },
-   "feedback": "KE = ½ × m × v² = ½ × 800 × 15² = 90 000 J. P = 90 000 ÷ 10 = 9000 W. Forgetting to square the speed is a common exam mistake.",
+   "feedback": "KE = ½ × m × v²\n= ½ × 800 × 15²\n= 90 000 J\nP = W ÷ t\n= 90 000 ÷ 10\n= 9000 W\nForgetting to square the speed is a common exam mistake.",
    "key_terms": [
     "power",
     "kinetic energy"
@@ -17820,8 +17828,8 @@
    "carried": [
     1,
     2,
-    3,
-    4
+    4,
+    5
    ],
    "source": "original"
   },
@@ -17866,7 +17874,7 @@
      }
     ]
    },
-   "feedback": "An hour is 60 minutes of 60 s each: 3600 s. t = 2.5 × 3600 s = 9000 s. P = W ÷ t, so 60 = W ÷ 9000 and W = 60 × 9000 = 540 000 J. 2.5 × 60 s is only 2.5 minutes: missing a factor of 60 when changing hours to seconds is a common exam mistake.",
+   "feedback": "An hour is 60 minutes of 60 s each: 3600 s.\nt = 2.5 × 3600\n= 9000 s\nP = W ÷ t\n60 = W ÷ 9000\nW = 60 × 9000\nW = 540 000 J\n2.5 × 60 s is only 2.5 minutes: missing a factor of 60 when changing hours to seconds is a common exam mistake.",
    "key_terms": [
     "power",
     "work done",
@@ -17894,10 +17902,11 @@
     "W = m × g × h",
     "= 45 × 10 × 3.0",
     "= 1350 J",
-    "P = 1350 ÷ 4.5",
+    "P = W ÷ t",
+    "= 1350 ÷ 4.5",
     "= 300 J"
    ],
-   "wrong": 4,
+   "wrong": 5,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -17923,7 +17932,7 @@
      }
     ]
    },
-   "feedback": "Lines 1 to 4 are fine: 1350 J ÷ 4.5 s = 300 J/s. Power is measured in watts (1 W = 1 J/s), so the answer is 300 W. The joule is the unit of energy, not power.",
+   "feedback": "Lines 1 to 5 are right: 1350 J ÷ 4.5 s gives 300 J/s.\nPower is measured in watts (1 W = 1 J/s), so the answer is 300 W. The joule is the unit of energy, not power.",
    "key_terms": [
     "power",
     "work done",
@@ -17979,7 +17988,7 @@
      }
     ]
    },
-   "feedback": "The distance must be in metres: 1 km = 1000 m, so 0.60 km = 600 m, not 60 m. W = F × d, so W = 40 × 600 = 24 000 J. P = W ÷ t, so P = 24 000 ÷ 120 = 200 W.",
+   "feedback": "The distance must be in metres: 1 km is 1000 m, so 0.60 km is 600 m, not 60 m.\nW = F × d\n= 40 × 600\n= 24 000 J\nP = W ÷ t\n= 24 000 ÷ 120\n= 200 W",
    "key_terms": [
     "power",
     "work done",
@@ -20714,7 +20723,7 @@
      "answer": 200
     }
    ],
-   "feedback": "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit (1 GW = 1000 MW). If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
+   "feedback": "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit: 1 GW is 1000 MW. If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
    "key_terms": [
     "wind farm",
     "power",
@@ -20783,7 +20792,7 @@
      "answer": 800
     }
    ],
-   "feedback": "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit (1 GW = 1000 MW). If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
+   "feedback": "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit: 1 GW is 1000 MW. If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
    "key_terms": [
     "wind farm",
     "power",
@@ -20852,7 +20861,7 @@
      "answer": 1500
     }
    ],
-   "feedback": "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit (1 GW = 1000 MW). If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
+   "feedback": "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit: 1 GW is 1000 MW. If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
    "key_terms": [
     "wind farm",
     "power",

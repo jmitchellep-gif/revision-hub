@@ -550,7 +550,7 @@ mcq("S27-13", "P3.15", 2, "A student shines a ray at a flat mirror. She records 
 spot("S27-14", "P3.15", 2, "A ray of light hits a flat mirror. The angle between the ray and the surface of the mirror is 25°. A student works out the angle of reflection.",
      ["Angle of incidence = 25°", "Angle of reflection = angle of incidence", "= 25°"], 0,
      [o("Angle of incidence = 90° − 25°", True),
-      o("Angle of incidence = 180° − 25°", why="The normal is at 90° to the mirror, not 180°. The angle of incidence = 90° − 25° = 65°."),
+      o("Angle of incidence = 180° − 25°", why="The normal is at 90° to the mirror, not 180°, so the angle of incidence is 90° − 25°, which is 65°."),
       o("Angle of incidence = 90° + 25°", why="An angle of incidence can't be more than 90°. Take the 25° away from 90°: 65°."),
       o("Angle of incidence = 180° + 25°", why="An angle of incidence can't be more than 90°. The normal is at 90° to the mirror, so take 25° from 90°: 65°.")],
      "Angles are measured from the normal, which is at 90° to the mirror. The angle of incidence is 90° − 25° = 65°, so the angle of reflection is 65°.",

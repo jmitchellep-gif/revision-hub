@@ -39,7 +39,7 @@ v = []
 for vv, rt, b in [(20, 0.7, 30), (15, 0.6, 18), (25, 0.8, 40), (30, 0.5, 54), (12, 0.75, 10), (18, 0.9, 24), (24, 0.65, 36)]:
     v.append({"v": vv, "s": _nf(_r(vv * rt + b)), "sn": _r(vv * rt + b), "b": b, "answer": rt})
 numeric("S11-24", "P1.19", 3, "A car travels at {v} m/s. Its stopping distance is {s} m and its braking distance is {b} m. What is the driver's reaction time?", "s", v,
-        "Thinking distance = stopping distance − braking distance. Then thinking distance = speed × reaction time: substitute, and divide the thinking distance by the speed.",
+        "Thinking distance = stopping distance − braking distance.\nThen thinking distance = speed × reaction time: substitute, and divide the thinking distance by the speed.",
         ["stopping distance", "thinking distance", "reaction time"], wrong_from=["sn/v", "b/v", "(sn+b)/v", "v/(sn-b)", "(sn-b)*v", "sn-b"])
 
 mcq("S11-25", "P1.19", 2, "A car travels at a steady speed. The driver sees a hazard, brakes, and the car stops. Which describes the car's velocity-time graph, from the moment the driver sees the hazard until the car stops?",
@@ -138,7 +138,7 @@ spot("S11-31", "P1.19", 2, "A car travels at 25 m/s. The driver's reaction time 
       o("Braking distance = 55 − 0.6", why="Take away the thinking distance (15 m), not the reaction time: a time in seconds can't be taken from a distance in metres."),
       o("Braking distance = 55 ÷ 15", why="Stopping distance = thinking distance + braking distance, so the braking distance is what is left when you subtract: 55 − 15."),
       o("Braking distance = 55 ÷ 0.6", why="Stopping distance = thinking distance + braking distance, so subtract the thinking distance (15 m): 55 − 15.")],
-     "The stopping distance already includes the thinking distance. Braking distance = 55 − 15 = 40 m. Sense check: the braking distance must be less than the stopping distance.",
+     "The stopping distance already includes the thinking distance, so subtract.\nBraking distance = 55 − 15\n= 40 m\nSense check: the braking distance must be less than the stopping distance.",
      ["stopping distance", "thinking distance", "braking distance"], carried=[4])
 
 v = []
@@ -178,9 +178,9 @@ spot("S67-23", "P1.28", 3,
      ["F = (mv − mu) ÷ t", "600 = (mv − mu) ÷ 4", "mv − mu = 600 × 4", "mv − mu = 2400 kg m/s", "m = 2400 ÷ 8", "m = 300 kg"], 4,
      [o("m = 2400 ÷ (8 − 2)", True),
       o("m = 2400 ÷ (8 + 2)", why="The change in momentum is m × (change in velocity). The velocity changes by 8 − 2 = 6 m/s, not 8 + 2."),
-      o("m = 2400 × (8 − 2)", why="mv − mu = m × (8 − 2), so 2400 = m × (8 − 2): divide by the change in velocity, don't multiply."),
+      o("m = 2400 × (8 − 2)", why="2400 = m × (8 − 2), so divide by the change in velocity, don't multiply."),
       o("m = 2400 × (8 + 2)", why="Two slips: divide by the change in velocity, and the change is 8 − 2 = 6 m/s.")],
-     "Change in momentum = mv − mu = m × (v − u). The boat didn't start from rest, so 2400 = m × (8 − 2) and m = 2400 ÷ (8 − 2) = 400 kg.",
+     "The change in momentum, mv − mu, is m × (v − u). The boat didn't start from rest.\n2400 = m × (8 − 2)\nm = 2400 ÷ (8 − 2)\nm = 400 kg",
      ["change in momentum", "mass", "rearranging"], carried=[5])
 
 v = []
@@ -200,7 +200,7 @@ for th, m, t1, v0, v1 in [("trolley", 2, 4, 2, 6), ("toy car", 0.5, 2, 2, 8), ("
 numeric("S67-26", "P1.28", 2,
         "The graph shows how the velocity of a {th} of mass {m} kg changes with time. What is the change in its momentum during the first {t1} s?",
         "kg m/s", v,
-        "Read the velocity at the start ({v0} m/s) and at {t1} s ({v1} m/s). Change in momentum = m × change in velocity = {m} × ({v1} − {v0}) = {m} × {dv}.",
+        "Read the velocity at the start ({v0} m/s) and at {t1} s ({v1} m/s).\nChange in momentum = m × change in velocity\n= {m} × ({v1} − {v0})\n= {m} × {dv}\n= {answer} kg m/s",
         ["change in momentum", "momentum", "velocity-time graph"], wrong_from=["m*v1", "m*v0", "m*(v1+v0)", "v1-v0", "m*(v1-v0)/t1"],
         not_with=["S8-07"],
         graph=dict(kind="line", xlabel="time in s", ylabel="velocity in m/s", xmax=10, ymax=14, xstep=1, ystep=2,
@@ -220,7 +220,7 @@ twotier("S67-27", "P1.28", 2,
            why="Each ball has an external force on it from the foot, so its own momentum changes. Force = change in momentum ÷ time, and the basketball's change is bigger.", sup="The same on both"),
          o("The tennis ball is lighter, so its momentum changes faster.",
            why="The tennis ball's momentum changes by less (0.6 kg m/s, not 6 kg m/s) in the same time, so its momentum changes more slowly.", sup="Larger on the tennis ball")],
-        "Force = change in momentum ÷ time. Basketball: 0.60 × 10 ÷ 0.2 = 30 N. Tennis ball: 0.06 × 10 ÷ 0.2 = 3 N.",
+        "Force = change in momentum ÷ time.\nBasketball:\nF = 0.60 × 10 ÷ 0.2\nF = 30 N\nTennis ball:\nF = 0.06 × 10 ÷ 0.2\nF = 3 N",
         ["force", "change in momentum", "mass"])
 
 mcq("S67-28", "P1.26", 2,
@@ -270,9 +270,9 @@ twotier("S67-30", "P1.26", 2,
 mcq("S67-31", "P1.28", 3,
     "A stunt performer jumps from four different heights and lands on four different surfaces. Which landing gives the smallest average force on her as she stops?",
     [o("Landing at 5 m/s and stopping in 0.50 s", True),
-     o("Landing at 2 m/s and stopping in 0.10 s", why="This is the slowest landing, but the stop is quick: 2 ÷ 0.10 = 20, twice as much as 5 ÷ 0.50 = 10. Compare change in velocity ÷ time."),
-     o("Landing at 9 m/s and stopping in 0.60 s", why="This stop takes longest, but the speed is high: 9 ÷ 0.60 = 15, more than 5 ÷ 0.50 = 10. Compare change in velocity ÷ time."),
-     o("Landing at 3 m/s and stopping in 0.12 s", why="3 ÷ 0.12 = 25, the largest of all. Her mass is the same each time, so compare change in velocity ÷ time: 5 ÷ 0.50 = 10 is smallest.")],
+     o("Landing at 2 m/s and stopping in 0.10 s", why="This is the slowest landing, but the stop is quick: 2 ÷ 0.10 = 20, twice the 10 from 5 ÷ 0.50. Compare change in velocity ÷ time."),
+     o("Landing at 9 m/s and stopping in 0.60 s", why="This stop takes longest, but the speed is high: 9 ÷ 0.60 = 15, more than the 10 from 5 ÷ 0.50. Compare change in velocity ÷ time."),
+     o("Landing at 3 m/s and stopping in 0.12 s", why="3 ÷ 0.12 = 25, the largest of all. Her mass is the same each time, so compare change in velocity ÷ time: 5 ÷ 0.50 gives 10, the smallest.")],
     "Her mass is the same every time, so the force is proportional to change in velocity ÷ time: 20, 10, 15 and 25. The smallest is 5 m/s stopped in 0.50 s. Neither the slowest landing nor the longest stop alone decides it.",
     ["force", "change in momentum", "rate of change of momentum"])
 

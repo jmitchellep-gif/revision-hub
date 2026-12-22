@@ -21,7 +21,7 @@ mcq("S19-01", "P2.17", 1, "Why is the total current flowing into a junction equa
     "Current is the rate of flow of charge. Charge is not lost or gained at a junction, so the charge flowing in each second equals the charge flowing out each second.",
     ["junction", "charge", "current"], not_with=["S19-63", "S19-07"])
 
-FB_J = "Current is conserved at a junction: current in = total current out. So the other branch carries the rest: supply current − known branch current."
+FB_J = "Current is conserved at a junction: current in = total current out.\nSo the other branch carries the rest: supply current − known branch current."
 numeric("S19-02a", "P2.17", 1, "A current of {I} A flows into a junction and splits between two branches. One branch carries {I1} A. What is the current in the other branch?",
         "A", [{"I": i, "I1": a, "answer": i - a} for i, a in [(5, 2), (6, 4), (8, 3), (10, 7)]],
         FB_J, ["junction", "current"], wrong_from=["I+I1", "I/2"], band="whole numbers")
@@ -107,7 +107,7 @@ numeric("S19-11b", "P2.18", 2, "A {V} V battery is connected across two resistor
         FB_PV, ["parallel", "voltage"], wrong_from=["V/(R1+R2)", "V/2/R2", "V/R1"], band="decimals")
 numeric("S19-11c", "P2.18", 3, "A {V} V battery is connected across two resistors in parallel: one of {R1} kΩ and one of {R2} kΩ. What is the current in the {R2} kΩ resistor, in mA?",
         "mA", [{"V": v, "R1": a, "R2": b, "answer": r6(v / float(b))} for v, a, b in [(6, 2, "1.5"), (9, "4.5", 3), (12, "2.4", 6), (5, 1, "2.5")]],
-        FB_PV + " Volts ÷ kilohms gives milliamps (1 kΩ = 1000 Ω).", ["parallel", "voltage", "milliamp"],
+        FB_PV + " Volts ÷ kilohms gives milliamps (1 kΩ is 1000 Ω).", ["parallel", "voltage", "milliamp"],
         wrong_from=["V/(R2*1000)", "V/(R1+R2)", "V/2/R2"], band="kΩ and mA")
 
 twotier("S19-12", "P2.18", 2, "Two identical lamps are connected in parallel to a battery. One lamp is unscrewed, so its branch is broken. The battery voltage stays the same.",
@@ -152,7 +152,7 @@ spot("S19-16", "P2.18", 2, "A 6 V battery is connected across a 4 Ω resistor an
       o("Voltage across the 12 Ω resistor = 4.5 V", why="That shares the 6 V in the ratio of the resistances, which is what happens in series. In parallel each resistor has the full 6 V."),
       o("Voltage across the 12 Ω resistor = 1.5 V", why="That is the 4 Ω resistor's share in a series circuit. In parallel each resistor has the full 6 V."),
       o("Voltage across the 12 Ω resistor = 12 V", why="12 is the resistance, not the voltage. Each parallel branch has the battery voltage, 6 V.")],
-     "In parallel the battery voltage is not shared: each resistor has 6 V across it. V = I × R, so 6 = I × 12 and I = 6 ÷ 12 = 0.5 A.",
+     "In parallel the battery voltage is not shared: each resistor has 6 V across it.\nV = I × R\n6 = I × 12\nI = 6 ÷ 12\nI = 0.5 A",
      ["parallel", "voltage"], carried=[2, 3, 4])
 
 typed("S19-17", "P2.18", 1, "Two components are connected in parallel. How do the voltages across them compare?", "A few words",
@@ -349,32 +349,32 @@ numeric("S20-10b", "P2.4", 2, "A {P} W {dev} is connected to the {V} V mains. Wh
 numeric("S20-10c", "P2.4", 3, "A {kW} kW {dev} is connected to the 230 V mains. What current does it take?",
         "A", [{"kW": k, "dev": d, "answer": r6(float(k) * 1000 / 230)} for k, d in
               [("2.2", "kettle"), ("2.0", "fan heater"), ("1.5", "hairdryer"), ("0.9", "vacuum cleaner"), ("9.0", "electric shower")]],
-        FB_P + " Substitute, then divide the power by the voltage, with the power in watts (1 kW = 1000 W).", ["power", "current", "kilowatt"],
+        FB_P + " Substitute, then divide the power by the voltage, with the power in watts (1 kW is 1000 W).", ["power", "current", "kilowatt"],
         wrong_from=["kW/230", "kW*230", "230/kW"], band="kW", not_with=["S20-12", "S20-15", "S20-61"])
 
 numeric("S20-11", "P2.4", 3, "A small lamp takes a current of {mA} mA and has a power of {P} W. What is the voltage across it?",
         "V", [{"mA": m, "P": p, "answer": r6(float(p) / (m / 1000))} for m, p in
               [(20, "0.06"), (250, "1.5"), (200, "2.4"), (300, "1.35"), (500, "1.2"), (150, "0.45")]],
-        FB_P + " Substitute, then divide the power by the current, with the current in amps (1 mA = 0.001 A).", ["power", "voltage", "milliamp"],
+        FB_P + " Substitute, then divide the power by the current, with the current in amps (1 mA is 0.001 A).", ["power", "voltage", "milliamp"],
         wrong_from=["P/mA", "P*mA", "mA/P", "P*mA/1000"])
 
 FUSES = "Fuses of 3 A, 5 A and 13 A are available."
 mcq("S20-12a", "P2.4", 2, "A {P} W {dev} works on the 230 V mains. " + FUSES + " Which fuse should be fitted in its plug?",
     [o("The 3 A fuse", True), o("The 5 A fuse", why="The normal current is well under 3 A. A 5 A fuse might not melt quickly in a fault, so use the smallest rating above the normal current."),
      o("The 13 A fuse", why="A 13 A fuse would let a dangerous fault current flow without melting. Use the smallest rating above the normal current.")],
-    "Work out the normal current from P = I × V with V = 230 V, then choose the smallest fuse rating a little above it.",
+    "Work out the normal current from P = I × V with a voltage of 230 V, then choose the smallest fuse rating a little above it.",
     ["fuse", "power", "current"], band="current under 3 A",
     variants=[{"P": 60, "dev": "lamp"}, {"P": 150, "dev": "television"}, {"P": 400, "dev": "fridge"}, {"P": 500, "dev": "games console"}])
 mcq("S20-12b", "P2.4", 2, "A {P} {dev} works on the 230 V mains. " + FUSES + " Which fuse should be fitted in its plug?",
     [o("The 5 A fuse", True), o("The 3 A fuse", why="This fuse is rated below the normal current. Choose the smallest available rating above the normal current."),
      o("The 13 A fuse", why="13 A is far above the normal current, so a fault current might not melt it. Use the smallest rating above the normal current.")],
-    "Work out the normal current from P = I × V with V = 230 V and the power in W, then choose the smallest fuse rating a little above it.",
+    "Work out the normal current from P = I × V with a voltage of 230 V and the power in W, then choose the smallest fuse rating a little above it.",
     ["fuse", "power", "current"], band="current between 3 A and 5 A",
     variants=[{"P": "750 W", "dev": "bread maker"}, {"P": "1.0 kW", "dev": "toaster"}, {"P": "0.9 kW", "dev": "steam iron"}, {"P": "950 W", "dev": "coffee machine"}])
 mcq("S20-12c", "P2.4", 3, "A {P} {dev} works on the 230 V mains. " + FUSES + " Which fuse should be fitted in its plug?",
     [o("The 13 A fuse", True), o("The 5 A fuse", why="Work out the current: it is more than 5 A, so a 5 A fuse would melt in normal use."),
      o("The 3 A fuse", why="The normal current is far more than 3 A, so this fuse would melt as soon as it was switched on.")],
-    "Work out the normal current from P = I × V with V = 230 V and the power in W, then choose the smallest fuse rating a little above it.",
+    "Work out the normal current from P = I × V with a voltage of 230 V and the power in W, then choose the smallest fuse rating a little above it.",
     ["fuse", "power", "current"], band="current between 5 A and 13 A", not_with=["S20-10"],
     variants=[{"P": "2.8 kW", "dev": "kettle"}, {"P": "1.2 kW", "dev": "hair dryer"}, {"P": "2000 W", "dev": "fan heater"}, {"P": "1.6 kW", "dev": "vacuum cleaner"}])
 
@@ -388,7 +388,7 @@ twotier("S20-13", "P2.4", 3, "Lamps X, Y and Z are connected in parallel to a 12
          o("It has the smallest current, so it must have the most voltage.", why="In parallel all three lamps have the same 12 V. Power = current × voltage, so the smallest current gives the least power.", sup="X"),
          o("Lamps in parallel share the voltage, so they share the power equally.", why="Parallel lamps have the same voltage, not a share of it, and their currents differ.", sup="All the same"),
          o("They must be identical lamps, as they are on the same battery.", why="They can't be identical: they carry different currents.", sup="All the same")],
-        "In parallel the voltage is the same (12 V), so power = current × voltage is biggest for the biggest current: Y has 0.5 × 12 = 6 W.",
+        "In parallel the voltage is the same (12 V), so power = current × voltage is biggest for the biggest current: Y has 6 W (0.5 × 12).",
         ["power", "parallel", "current"])
 
 numeric("S20-14", "P2.4", 2, "An electric heater takes a current of {I} A from the 230 V mains. What is its power in kilowatts?",
@@ -418,7 +418,7 @@ cols("S20-17", "P2.4", 3, "A microwave oven takes an electrical input power of 1
                           o("276 A", why="That is 1.2 × 230: power × voltage. P = I × V, so divide the power, in W, by the voltage.")]),
       ("Fuse to fit", [o("The 13 A fuse", True), o("The 5 A fuse", why="This fuse is rated below the normal current of 5.2 A. Choose the smallest available rating above the normal current."),
                        o("The 3 A fuse", why="This fuse is rated below the normal current. Choose the smallest available rating above the normal current.")])],
-     "Current = 1200 W ÷ 230 V = 5.2 A. The smallest fuse above that is 13 A.",
+     "Change kW to W first: 1.2 kW is 1200 W.\nP = I × V\n1200 = I × 230\nI = 1200 ÷ 230\nI = 5.2 A\nThe smallest fuse above that is 13 A.",
      ["power", "fuse", "kilowatt"], not_with=['S20-12'])
 
 # ---------- P2.5 energy = current × voltage × time ----------
@@ -434,7 +434,7 @@ numeric("S20-20b", "P2.5", 2, "A {dev} takes a current of {I} A from a {V} V sup
 numeric("S20-20c", "P2.5", 3, "A {dev} transfers {EkJ} kJ of energy. It takes a current of {I} A from a {V} V supply. For how many seconds was it on?",
         "s", [{"dev": d, "EkJ": e, "I": i, "V": v, "answer": r6(e * 1000 / (float(i) * v))} for d, e, i, v in
               [("lamp", 69, "1.5", 230), ("motor", 36, "5", 12), ("heater", 920, "8", 230), ("motor", 27, "2", 9), ("kettle", 414, "10", 230)]],
-        FB_E + " Substitute, then divide the energy by current × voltage, with energy in J (1 kJ = 1000 J).", ["energy", "time", "kilojoule"],
+        FB_E + " Substitute, then divide the energy by current × voltage, with energy in J (1 kJ is 1000 J).", ["energy", "time", "kilojoule"],
         wrong_from=["EkJ/(I*V)", "EkJ*1000*I*V", "I*V/(EkJ*1000)", "EkJ*1000/I*V"], band="rearranging, kJ")
 
 numeric("S20-21", "P2.5", 3, "A kettle on the {V} V mains transfers {Es} J of energy in {m} minutes. What current does it take?",
@@ -455,7 +455,7 @@ spot("S20-23", "P2.5", 2, "A toaster takes 5 A from the 230 V mains for 2 minute
       o("= 5 × 230 × 2 × 60 × 60", why="× 60 × 60 changes hours to seconds. 2 minutes is 2 × 60 = 120 s."),
       o("= 5 × 230 ÷ 120", why="Time is multiplied, not divided: E = I × V × t."),
       o("= 5 × 230 × 120 ÷ 60", why="Dividing by 60 turns the seconds back into minutes. Use t = 120 s.")],
-     "The time must be in seconds: 2 minutes = 120 s, so E = 5 × 230 × 120 = 138 000 J.",
+     "The time must be in seconds.\nt = 2 × 60\nt = 120 s\nE = I × V × t\nE = 5 × 230 × 120\nE = 138 000 J",
      ["energy", "time"], carried=[2], not_with=["S20-62"])
 
 mcq("S20-24", "P2.5", 1, "A heater is switched on for {h} hours. What time should be used in energy = current × voltage × time?",
@@ -468,14 +468,14 @@ mcq("S20-24", "P2.5", 1, "A heater is switched on for {h} hours. What time shoul
 
 twotier("S20-25", "P2.5", 2, "Two heaters work on the same 230 V mains. Heater A takes 3 A for 10 minutes. Heater B takes 4 A for 8 minutes.",
         "Which heater transfers more energy?",
-        [o("Heater B", True), o("Heater A", why="A runs for longer, but B takes a bigger current. Work out current × time for each: 3 × 10 = 30 and 4 × 8 = 32."),
-         o("The same", why="Both are on 230 V, but their currents and times differ. Work out current × time for each: 3 × 10 = 30 and 4 × 8 = 32.")],
+        [o("Heater B", True), o("Heater A", why="A runs for longer, but B takes a bigger current. Work out current × time for each: 30 for A (3 × 10) and 32 for B (4 × 8)."),
+         o("The same", why="Both are on 230 V, but their currents and times differ. Work out current × time for each: 30 for A (3 × 10) and 32 for B (4 × 8).")],
         "Why?",
         [o("Current × time is bigger for heater B.", True, sup="Heater B"),
          o("Heater A runs for longer, so it must transfer more.", why="Time is only one factor. B's current is bigger, and current × time is bigger for B.", sup="Heater A"),
          o("Both heaters are on 230 V, so they transfer the same energy.", why="E = I × V × t. The voltage is the same, but the current and the time matter too.", sup="The same"),
          o("The energy depends only on the time, not the current.", why="E = I × V × t: current matters just as much as time.", sup="Heater A")],
-        "E = I × V × t. Both have V = 230 V. Heater A: 3 × 230 × 600 = 414 000 J. Heater B: 4 × 230 × 480 = 441 600 J, so B transfers more.",
+        "E = I × V × t, and both heaters are on 230 V.\nHeater A: 3 × 230 × 600 = 414 000 J.\nHeater B: 4 × 230 × 480 = 441 600 J, so B transfers more.",
         ["energy", "current", "time"])
 
 
@@ -834,7 +834,7 @@ spot("S19-61", "P2.17", 2, "Three lamps, A, B and C, are connected in parallel t
       o("Current in lamp C = 0.4 + 0.6 − 1.5", why="That gives −0.5 A: the subtraction is the wrong way round. Take the branch currents away from the total, 1.5 A."),
       o("Current in lamp C = 0.4 + 0.6 + 1.5", why="1.5 A is the total. The branch currents add up to it, so take A and B away from it."),
       o("Current in lamp C = 1.5 − 0.6", why="That only takes away lamp B's current. Lamp A's 0.4 A must come off too.")],
-     "The three branch currents add up to 1.5 A, so C = 1.5 − 0.4 − 0.6 = 0.5 A. A branch can never carry more than the total.",
+     "The three branch currents add up to 1.5 A.\n1.5 = 0.4 + 0.6 + C\nC = 1.5 − 0.4 − 0.6\nC = 0.5 A\nA branch can never carry more than the total.",
      ["junction", "current"], carried=[4], practice=True)
 spot("S19-62", "P2.18", 2, "A 12 V battery is connected across two lamps in parallel: one of 4 Ω and one of 8 Ω. A student describes the voltages.",
      ["Each lamp is connected straight across the battery.", "So the voltages across the lamps add up to 12 V.", "So the 8 Ω lamp has the bigger voltage."], 1,
@@ -866,15 +866,15 @@ spot("S20-61", "P2.4", 2, "A 1.5 kW heater works on the 230 V mains. Fuses of 3 
      [o("1500 = I × 230", True), o("150 = I × 230", why="1 kW is 1000 W, so 1.5 kW is 1500 W, not 150 W."),
       o("1500 = I × 0.23", why="1500 W is right, but the 230 V is already in volts, the unit P = I × V needs. Leave it as 230."),
       o("1.5 = I × 0.23", why="Only the power needs changing, from kW to W: 1.5 kW = 1500 W. The 230 V is already in volts.")],
-     "Change kW to W first: 1.5 kW = 1500 W. P = I × V, so 1500 = I × 230 and I = 1500 ÷ 230 = 6.5 A. The fuse should be 13 A.",
+     "Change kW to W first.\nP = 1.5 × 1000\nP = 1500 W\nP = I × V\n1500 = I × 230\nI = 1500 ÷ 230\nI = 6.5 A\nThe fuse should be 13 A.",
      ["power", "kilowatt", "fuse"], carried=[2, 3, 4], practice=True, not_with=["S20-10"])
 spot("S20-62", "P2.5", 2, "A television takes 0.5 A from the 230 V mains for 2 hours. A student works out the energy transferred.",
      ["Energy = current × voltage × time", "= 0.5 × 230 × 2 × 60", "= 13 800 J"], 1,
      [o("= 0.5 × 230 × 7200", True),
       o("= 0.5 × 230 ÷ 7200", why="7200 s is right, but time is multiplied: E = I × V × t."),
       o("= 0.5 × 230 × 120", why="120 is the time in minutes. Energy in joules needs the time in seconds: 2 × 60 × 60 = 7200 s."),
-      o("= 0.5 × 230 ÷ 120", why="Two slips: time is multiplied (E = I × V × t), and it must be in seconds: 2 × 60 × 60 = 7200 s, not 120.")],
-     "× 60 only changes 2 hours into minutes. For seconds use × 3600: 2 × 3600 = 7200 s, so E = 0.5 × 230 × 7200 = 828 000 J.",
+      o("= 0.5 × 230 ÷ 120", why="Two slips: time is multiplied (E = I × V × t), and it must be in seconds: 2 × 60 × 60 gives 7200 s, not 120.")],
+     "× 60 only changes 2 hours into minutes. For seconds use × 3600.\nt = 2 × 3600\nt = 7200 s\nE = I × V × t\nE = 0.5 × 230 × 7200\nE = 828 000 J",
      ["energy", "time"], carried=[2], practice=True, not_with=["S20-23"])
 spot("S20-63", "P2.3", 2, "A student explains why a heater coil gets hot.",
      ["There is a current in the heater coil.", "The coil has resistance.", "The electrons rub against each other, causing friction.", "So energy is transferred and the coil heats up."], 2,
@@ -889,8 +889,8 @@ spot("S20-64", "P2.4", 2, "A 12 V car lamp has a power of 48 W. A student works 
      [o("I = 48 ÷ 12", True),
       o("I = 48 − 12", why="I is multiplied by 12, so undo it by dividing by 12, not subtracting."),
       o("I = 48 ÷ 230", why="230 V is the mains voltage. This car lamp works on 12 V, so divide by 12."),
-      o("I = 48 × 12", why="Dividing both sides of 48 = I × 12 by 12 gives I = 48 ÷ 12, not 48 × 12.")],
-     "P = I × V, so 48 = I × 12. Divide both sides by 12: I = 48 ÷ 12 = 4 A.",
+      o("I = 48 × 12", why="Dividing both sides of 48 = I × 12 by 12 gives 48 ÷ 12, not 48 × 12.")],
+     "Put the numbers in first, then divide both sides by 12.\nP = I × V\n48 = I × 12\nI = 48 ÷ 12\nI = 4 A",
      ["power", "current"], carried=[3], practice=True)
 
 spot("S21-61", S, 2, "A student explains what a fuse does.",

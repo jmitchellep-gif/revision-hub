@@ -642,7 +642,7 @@ for b, th, m, mu, c, T1, T2 in [
     sub = th.split(" in ")[0]
     v.append({"_b": b, "lead": lead, "sub": sub, "c": c, "m": m, "kg": kg, "T1": T1 or 0, "T2": T2, "dT": dT, "answer": _sf3(r6(kg * c * dT))})
 numeric("S77-05", "P5.13", 1, "{lead} The specific heat capacity of the {sub} is {c} J/kg °C. How much energy is transferred to the {sub}?", "J", v,
-        "Change in thermal energy = mass × specific heat capacity × change in temperature: ΔQ = m × c × ΔT, with m in kg.",
+        "Change in thermal energy = mass × specific heat capacity × change in temperature\nΔQ = m × c × ΔT\nUse m in kg.",
         ["specific heat capacity", "change in thermal energy"], wrong_from=["m*c/dT", "kg*c", "c*dT"])
 _split_by("S77-05", notes=("mass in kg, temperature rise given", "mass in g", "mass in g, start and end temperatures given"))
 _item("S77-05b").update(feedback="ΔQ = m × c × ΔT with the mass in kg: divide grams by 1000 first.")
@@ -709,7 +709,7 @@ _split_by("S77-07", notes=("joules, kg and the temperature rise given", "one uni
           levels=(1, 2, 3))
 _item("S77-07b").update(feedback="Change the energy to J (kJ × 1000) and the mass to kg (g ÷ 1000) first. Then put the numbers into ΔQ = m × c × ΔT and divide the energy by m × ΔT to find c.")
 _item("S77-07b")["tests"]["wrong_from"] = ["Q/(mg*dT)", "Q/1000/(m*dT)", "Q*m*dT", "Q/dT"]
-_item("S77-07c").update(feedback="Energy supplied: P = W ÷ t with the time in seconds (minutes × 60), so multiply the power by the time. Temperature rise = final − start. Then put the numbers into ΔQ = m × c × ΔT and divide the energy by m × ΔT to find c.")
+_item("S77-07c").update(feedback="Energy supplied: P = W ÷ t with the time in seconds (minutes × 60), so multiply the power by the time.\nTemperature rise = final − start\nThen put the numbers into ΔQ = m × c × ΔT and divide the energy by m × ΔT to find c.")
 _item("S77-07c")["tests"]["wrong_from"] = ["P*tmin/(m*dT)", "P/(m*dT)", "Q/(m*T2)", "Q/(m*(T1+T2))", "P*tmin*60*m*dT"]
 
 v = []
@@ -767,9 +767,9 @@ spot("S77-12", "P5.13", 2, "A kettle gives 189 kJ of energy to 1.5 kg of water. 
      ["ΔQ = m × c × ΔT", "189 = 1.5 × 4200 × ΔT", "ΔT = 189 ÷ (1.5 × 4200)", "ΔT = 0.03 °C"], 1,
      [o("189 000 = 1.5 × 4200 × ΔT", True),
       o("189 000 = 1500 × 4200 × ΔT", why="The kJ is now in J, but 1.5 kg is already in kg: don't change it to grams."),
-      o("18 900 = 1.5 × 4200 × ΔT", why="1 kJ = 1000 J, so 189 kJ = 189 000 J, not 18 900 J."),
+      o("18 900 = 1.5 × 4200 × ΔT", why="1 kJ is 1000 J, so 189 kJ = 189 000 J, not 18 900 J."),
       o("18 900 = 1500 × 4200 × ΔT", why="Two slips: 189 kJ = 189 000 J, and 1.5 kg is already in kg.")],
-     "Energy must be in J: 189 kJ = 189 000 J. So 189 000 = 1.5 × 4200 × ΔT and ΔT = 189 000 ÷ (1.5 × 4200) = 30 °C. A rise of 0.03 °C from a kettle should look wrong. Not converting kJ to J is a common exam slip.",
+     "Energy must be in J.\n189 kJ = 189 000 J\nΔQ = m × c × ΔT\n189 000 = 1.5 × 4200 × ΔT\nΔT = 189 000 ÷ (1.5 × 4200)\nΔT = 30 °C\nA rise of 0.03 °C from a kettle should look wrong. Not converting kJ to J is a common exam slip.",
      ["specific heat capacity", "unit conversion"], carried=[2, 3], not_with=["S77-06"])
 
 spot("S77-13", "P5.13", 2, "A copper block of mass 500 g is heated from 20 °C to 60 °C. Specific heat capacity of copper = 385 J/kg °C. A student calculates the energy transferred.",
@@ -778,16 +778,16 @@ spot("S77-13", "P5.13", 2, "A copper block of mass 500 g is heated from 20 °C t
       o("= 0.5 × 385 × 60", why="The mass is now in kg, but ΔT is the change in temperature, 40 °C, not the final temperature."),
       o("= 5 × 385 × 40", why="500 g ÷ 1000 = 0.5 kg, not 5 kg."),
       o("= 5 × 385 × 60", why="Two slips: 500 g = 0.5 kg, and ΔT is the change, 40 °C.")],
-     "Mass must be in kg: 500 g = 0.5 kg. ΔQ = 0.5 × 385 × 40 = 7700 J. Forgetting to change g to kg makes the answer 1000 times too big.",
+     "Mass must be in kg.\n500 g = 0.5 kg\nΔQ = m × c × ΔT\n= 0.5 × 385 × 40\n= 7700 J\nForgetting to change g to kg makes the answer 1000 times too big.",
      ["specific heat capacity", "unit conversion"], carried=[4], not_with=["S77-05"])
 
 spot("S77-14", "P5.13", 2, "0.4 kg of water is heated from 15 °C to 65 °C. Specific heat capacity of water = 4200 J/kg °C. A student calculates the energy transferred.",
      ["ΔT = 65 °C", "ΔQ = m × c × ΔT", "= 0.4 × 4200 × 65", "= 109 200 J"], 0,
      [o("ΔT = 50 °C", True),
-      o("ΔT = 80 °C", why="That adds the temperatures. ΔT is the change: final − start = 65 − 15 = 50 °C."),
+      o("ΔT = 80 °C", why="That adds the temperatures. ΔT is the change, final − start: 65 − 15 = 50 °C."),
       o("ΔT = 15 °C", why="15 °C is the starting temperature. The change is 65 − 15 = 50 °C."),
       o("ΔT = 338 °C", why="That is 65 °C changed to kelvin, and still the final temperature. ΔT is the change, 65 − 15 = 50 °C, with no kelvin needed.")],
-     "ΔT is the change in temperature: 65 − 15 = 50 °C. ΔQ = 0.4 × 4200 × 50 = 84 000 J. Using the final temperature instead of the change is a common exam mistake.",
+     "ΔT is the change in temperature.\nΔT = 65 − 15\n= 50 °C\nΔQ = m × c × ΔT\n= 0.4 × 4200 × 50\n= 84 000 J\nUsing the final temperature instead of the change is a common exam mistake.",
      ["specific heat capacity", "temperature change"], carried=[2, 3], not_with=["S77-05"])
 
 v = []
@@ -796,15 +796,15 @@ for th, Q, Qs, m, dT in [("A metal block", 13500, "13 500 J", 1.5, 10), ("A liqu
     v.append({"st": "%s of mass %s kg is given %s of energy. Its temperature rises by %s °C. Calculate its specific heat capacity. Give the unit." % (th, _n(m), Qs, dT),
               "Q": Q, "m": m, "dT": dT, "answer": _sf3(r6(Q / (m * dT)))})
 numeric("S77-15", "P5.13", 2, "{st}", {"ask": True, "accept": _SHC}, v,
-        "Put the numbers into ΔQ = m × c × ΔT, then rearrange: divide the energy by m × ΔT to find c. The unit follows from the calculation: J ÷ (kg × °C) = J/kg °C.",
+        "Put the numbers into ΔQ = m × c × ΔT, then rearrange: divide the energy by m × ΔT to find c.\nThe unit follows from the calculation: J ÷ (kg × °C) = J/kg °C.",
         ["specific heat capacity", "J/kg °C"], wrong_from=["Q*m*dT", "Q/m", "Q/dT", "Q*dT/m"], not_with=["S77-03"])
 
 mcq("S77-16", "P5.13", 2, "Some water is heated. Which needs the most energy?",
     [o("Warming 1 kg of water by 30 °C", True),
-     o("Warming 2 kg of water by 10 °C", why="Twice the mass but a third of the rise: 2 × 10 = 20 kg °C, less than 1 × 30 = 30 kg °C."),
-     o("Warming 0.5 kg of water by 50 °C", why="0.5 × 50 = 25 kg °C, less than 1 × 30 = 30 kg °C. The energy depends on mass × temperature rise."),
-     o("Warming 4 kg of water by 7 °C", why="The largest mass, but a small rise: 4 × 7 = 28 kg °C, less than 1 × 30 = 30 kg °C.")],
-    "For the same substance, ΔQ = m × c × ΔT depends on mass × temperature rise. 1 × 30 = 30 is the largest, so it needs the most energy (126 000 J).",
+     o("Warming 2 kg of water by 10 °C", why="Twice the mass but a third of the rise: 2 × 10 gives 20 kg °C, less than the 30 kg °C from 1 × 30."),
+     o("Warming 0.5 kg of water by 50 °C", why="0.5 × 50 gives 25 kg °C, less than the 30 kg °C from 1 × 30. The energy depends on mass × temperature rise."),
+     o("Warming 4 kg of water by 7 °C", why="The largest mass, but a small rise: 4 × 7 gives 28 kg °C, less than the 30 kg °C from 1 × 30.")],
+    "For the same substance, ΔQ = m × c × ΔT depends on mass × temperature rise.\n1 × 30 = 30 is the largest, so it needs the most energy (126 000 J).",
     ["specific heat capacity", "change in thermal energy"], not_with=["S77-11"])
 
 # ---------------- P5.14 practical: measuring specific heat capacity ----------------
@@ -874,7 +874,7 @@ for th, m, P, T1, T2, ts in [("An aluminium block", 0.5, 30, 20, 60, 600), ("A b
     v.append({"th": th, "m": _n(m), "mk": m, "P": P, "T1": T1, "T2": T2, "t": ts, "answer": c, "tmax": round(c * 2 / (T2 - T1 - 2) + 0.05, 1)})
 numeric("S77-21", "P5.14", 3, "{th} of mass {m} kg is heated by a {P} W heater. The graph shows its temperature against time. Use the graph to calculate its specific heat capacity.",
         "J/kg °C", v,
-        "Energy supplied: {P} W for {t} s gives {P} × {t} J. Temperature rise from the graph = {T2} − {T1} °C. Put these and the mass into ΔQ = m × c × ΔT, then divide the energy by m × ΔT to find c.",
+        "Energy supplied: {P} W for {t} s gives {P} × {t} J.\nTemperature rise from the graph: {T2} − {T1} °C.\nPut these and the mass into ΔQ = m × c × ΔT, then divide the energy by m × ΔT to find c.",
         ["specific heat capacity", "practical", "temperature-time graph"], wrong_from=["P/(mk*(T2-T1))", "P*t/(mk*T2)", "P*t/(T2-T1)", "P*t*mk*(T2-T1)"], tol=dict(abs_from_tmax=1),
         graph=dict(kind="line", xlabel="time in s", ylabel="temperature in °C", xmax=600, ymax=70, xstep=100, ystep=10,
                    lines=[dict(pts=[[0, "{T1}"], [600, "{T2}"]])]), not_with=["S77-22"])
@@ -883,9 +883,9 @@ spot("S77-22", "P5.14", 3, "A 40 W heater warms a 1.0 kg metal block for 5 minut
      ["ΔT = 50 − 20", "= 30 °C", "ΔQ = 40 J", "ΔQ = m × c × ΔT", "40 = 1.0 × c × 30", "c = 40 ÷ (1.0 × 30)", "c = 1.3 J/kg °C"], 2,
      [o("ΔQ = 40 × 300 = 12 000 J", True),
       o("ΔQ = 40 × 5 = 200 J", why="Multiplying the power by the time is right, but the time must be in seconds: 5 minutes = 300 s."),
-      o("ΔQ = 40 ÷ 300 = 0.13 J", why="P = W ÷ t gives 40 = W ÷ 300, so multiply the power by the time, don't divide."),
+      o("ΔQ = 40 ÷ 300 = 0.13 J", why="From P = W ÷ t, multiply the power by the time (40 × 300), don't divide."),
       o("ΔQ = 40 ÷ 5 = 8 J", why="Two slips: from P = W ÷ t, multiply the power by the time (not ÷), and the time must be in seconds, 300 s.")],
-     "A 40 W heater supplies 40 J every second. In 5 minutes (300 s) it supplies 40 × 300 = 12 000 J. Then 12 000 = 1.0 × c × 30, so c = 12 000 ÷ (1.0 × 30) = 400 J/kg °C. Using the power without the time is a common exam slip.",
+     "A 40 W heater supplies 40 J every second, and 5 minutes is 300 s.\nΔQ = 40 × 300\n= 12 000 J\nΔQ = m × c × ΔT\n12 000 = 1.0 × c × 30\nc = 12 000 ÷ (1.0 × 30)\nc = 400 J/kg °C\nUsing the power without the time is a common exam slip.",
      ["specific heat capacity", "practical", "power"], carried=[4, 5, 6], not_with=["S77-17", "S77-20"])
 
 mcq("S77-23", "P5.14", 2, "A student heats a metal block and then switches the heater off. Why should the student keep watching the thermometer before recording the final temperature?",
@@ -957,7 +957,7 @@ spot("S77-61", "P5.13", 2, "A 2.0 kg aluminium block is given 54 kJ of energy. S
       o("Final temperature = 30", why="30 °C is the rise, not the final temperature. Add it to the starting temperature: 20 + 30."),
       o("Final temperature = 303 K", why="That changes the rise to kelvin. No kelvin is needed: the final temperature is the start plus the rise, 20 + 30."),
       o("Final temperature = 20 − 30", why="The block is heated, so its temperature goes up: add the rise to the start.")],
-     "ΔQ = m × c × ΔT gives the rise, 30 °C. The final temperature is the start plus the rise: 20 + 30 = 50 °C. Stopping at the change is a common exam slip.",
+     "ΔQ = m × c × ΔT gives the rise, 30 °C.\nThe final temperature is the start plus the rise: 20 + 30 = 50 °C. Stopping at the change is a common exam slip.",
      ["specific heat capacity", "temperature change"], carried=[6], practice=True)
 
 spot("S77-62", "P5.13", 2, "A student calculates the energy needed to heat 2.0 kg of water by 25 °C. Specific heat capacity of water = 4200 J/kg °C.",
@@ -966,15 +966,15 @@ spot("S77-62", "P5.13", 2, "A student calculates the energy needed to heat 2.0 k
       o("ΔQ = m × c ÷ ΔT", why="All three multiply: ΔQ = m × c × ΔT. A bigger temperature rise needs more energy, not less."),
       o("ΔQ = c ÷ (m × ΔT)", why="That is upside down. All three multiply: ΔQ = m × c × ΔT."),
       o("ΔQ = ΔT ÷ (m × c)", why="That is upside down. All three multiply: ΔQ = m × c × ΔT.")],
-     "ΔQ = m × c × ΔT = 2.0 × 4200 × 25 = 210 000 J. 0.012 J could never warm 2 kg of water by 25 °C: check that an answer is sensible.",
+     "ΔQ = m × c × ΔT\n= 2.0 × 4200 × 25\n= 210 000 J\n0.012 J could never warm 2 kg of water by 25 °C: check that an answer is sensible.",
      ["specific heat capacity", "change in thermal energy"], carried=[1, 2], practice=True)
 
 spot("S77-63", "P5.13", 3, "A 250 g iron block cools from 120 °C to 40 °C. Specific heat capacity of iron = 450 J/kg °C. A student calculates the energy transferred to the surroundings in kJ.",
-     ["m = 0.25 kg", "ΔT = 80 °C", "ΔQ = 0.25 × 450 × 80", "= 9000 J", "= 9 000 000 kJ"], 4,
+     ["m = 0.25 kg", "ΔT = 80 °C", "ΔQ = m × c × ΔT", "= 0.25 × 450 × 80", "= 9000 J", "= 9 000 000 kJ"], 5,
      [o("= 9.0 kJ", True),
-      o("= 0.9 kJ", why="1 kJ = 1000 J, so 9000 J = 9.0 kJ. Dividing by 10 000 moves the point one place too far."),
-      o("= 90 kJ", why="1 kJ = 1000 J, so 9000 J = 9.0 kJ. Dividing by 100 isn't enough."),
-      o("= 900 kJ", why="1 kJ = 1000 J, so 9000 J = 9.0 kJ: divide by 1000.")],
+      o("= 0.9 kJ", why="1 kJ is 1000 J, so 9000 J = 9.0 kJ. Dividing by 10 000 moves the point one place too far."),
+      o("= 90 kJ", why="1 kJ is 1000 J, so 9000 J = 9.0 kJ. Dividing by 100 isn't enough."),
+      o("= 900 kJ", why="1 kJ is 1000 J, so 9000 J = 9.0 kJ: divide by 1000.")],
      "J to kJ: divide by 1000, so 9000 J = 9.0 kJ. Multiplying by 1000 instead gives an answer a million times too big.",
      ["specific heat capacity", "unit conversion"], practice=True)
 

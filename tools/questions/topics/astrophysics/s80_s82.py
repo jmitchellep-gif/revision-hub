@@ -753,12 +753,13 @@ numeric("S81-14", "P8.16", 3, "A line in the spectrum of a galaxy is red-shifted
         "Δλ ÷ λ₀ = v ÷ c. Put the numbers in and work out v ÷ c. Then rearrange to find λ₀: divide the change in wavelength by that value.",
         ["reference wavelength", "red-shift", "rearranging"], wrong_from=["D*V/C", "V/(D*C)", "D*V", "D*C/V+D", "C/(D*V)"])
 
-v = [{"d": 200, "D": 8, "answer": 4.8e6}, {"d": 400, "D": 16, "answer": 9.6e6}, {"d": 600, "D": 24, "answer": 1.44e7}, {"d": 800, "D": 32, "answer": 1.92e7}]
+v = [{"d": 200, "D": 8, "As": "4.8 × 10⁶", "answer": 4.8e6}, {"d": 400, "D": 16, "As": "9.6 × 10⁶", "answer": 9.6e6},
+     {"d": 600, "D": 24, "As": "1.44 × 10⁷", "answer": 1.44e7}, {"d": 800, "D": 32, "As": "1.92 × 10⁷", "answer": 1.92e7}]
 for x in v:
     x["C"] = C
 numeric("S81-15", "P8.16", 3, "The graph shows the change in wavelength of a spectral line in light from galaxies at different distances. The line's reference wavelength is 500 nm. "
         + _CS + " Use the graph to find the velocity of a galaxy {d} million light years away.", "m/s", v,
-        "Read the change in wavelength at {d} million light years: {D} nm. Then Δλ ÷ λ₀ = v ÷ c, so {D} ÷ 500 = v ÷ (3.0 × 10⁸) and v = {D} ÷ 500 × 3.0 × 10⁸.",
+        "Read the change in wavelength at {d} million light years: {D} nm.\nΔλ ÷ λ₀ = v ÷ c\n{D} ÷ 500 = v ÷ (3.0 × 10⁸)\nv = {D} ÷ 500 × 3.0 × 10⁸\nv = {As} m/s",
         ["red-shift", "reference wavelength", "speed of light"], wrong_from=["D*C", "d/500*C", "500/D*C", "D/500", "D/500*C/1000"],
         graph=dict(kind="line", xlabel="distance in millions of light years", ylabel="change in wavelength in nm", xmax=1000, ymax=40, xstep=100, ystep=5,
                    lines=[dict(pts=[[0, 0], [1000, 40]])]),
@@ -769,7 +770,7 @@ mcq("S81-16", "P8.16", 2, "A spectral line with a reference wavelength of 500 nm
      o("v = 500 × 3.0 × 10⁸ ÷ 10", why="That is upside down. Multiply both sides of 10 ÷ 500 = v ÷ (3.0 × 10⁸) by 3.0 × 10⁸."),
      o("v = 10 × 500 ÷ (3.0 × 10⁸)", why="Multiply both sides by 3.0 × 10⁸, don't divide: v = 10 × 3.0 × 10⁸ ÷ 500."),
      o("v = 3.0 × 10⁸ ÷ (10 × 500)", why="The 500 divides the 10, so it stays underneath: v = 10 × 3.0 × 10⁸ ÷ 500.")],
-    "10 ÷ 500 = v ÷ (3.0 × 10⁸). Multiply both sides by 3.0 × 10⁸: v = 10 × 3.0 × 10⁸ ÷ 500 = 6.0 × 10⁶ m/s.",
+    "Multiply both sides by 3.0 × 10⁸.\n10 ÷ 500 = v ÷ (3.0 × 10⁸)\nv = 10 × 3.0 × 10⁸ ÷ 500\nv = 6.0 × 10⁶ m/s",
     ["rearranging", "red-shift"])
 
 mcq("S81-17", "P8.16", 2, "In the equation Δλ ÷ λ₀ = v ÷ c, what is the reference wavelength λ₀?",
@@ -790,7 +791,7 @@ twotier("S81-18", "P8.16", 3, "Galaxy A: a hydrogen line with a reference wavele
          o("A's line has the larger change in wavelength.", why="Speed depends on Δλ ÷ λ₀, not on Δλ alone.", sup="A is faster"),
          o("A's light has the longer wavelength.", why="Speed depends on the fraction Δλ ÷ λ₀, not on the wavelength itself.", sup="A is faster"),
          o("B's line is shifted by a smaller amount.", why="Speed depends on the fraction Δλ ÷ λ₀, not on the change alone.", sup="B is faster")],
-        "v ÷ c = Δλ ÷ λ₀. For A, {da} ÷ 656 = {z}; for B, {db} ÷ 486 = {z}. The fractions are equal, so the galaxies move away at the same speed.",
+        "Δλ ÷ λ₀ = v ÷ c\nA: {da} ÷ 656 = {z}\nB: {db} ÷ 486 = {z}\nThe fractions are equal, so the galaxies move away at the same speed.",
         ["red-shift", "reference wavelength"],
         variants=[{"da": "6.56", "db": "4.86", "z": "0.01"}, {"da": "13.12", "db": "9.72", "z": "0.02"}, {"da": "3.28", "db": "2.43", "z": "0.005"}])
 
@@ -800,7 +801,7 @@ spot("S81-19", "P8.16", 2, "In a laboratory, a hydrogen line has a wavelength of
       o("682.24 ÷ 656 = v ÷ (3.0 × 10⁸)", why="Use the change in wavelength, 26.24 nm, on top, not the observed wavelength. This gives a speed faster than light."),
       o("656 ÷ 26.24 = v ÷ (3.0 × 10⁸)", why="That is upside down: Δλ goes on top, λ₀ underneath. This gives a speed faster than light."),
       o("26.24 ÷ 682.24 = v × (3.0 × 10⁸)", why="Two slips: λ₀ is the reference wavelength, 656 nm, not the observed 682.24 nm, and the right-hand side is v ÷ c.")],
-     "λ₀ is the reference (laboratory) wavelength, 656 nm, not the observed 682.24 nm. 26.24 ÷ 656 = v ÷ (3.0 × 10⁸), so v = 26.24 ÷ 656 × 3.0 × 10⁸ = 1.2 × 10⁷ m/s.",
+     "λ₀ is the reference (laboratory) wavelength, 656 nm, not the observed 682.24 nm.\n26.24 ÷ 656 = v ÷ (3.0 × 10⁸)\nv = 26.24 ÷ 656 × 3.0 × 10⁸\nv = 1.2 × 10⁷ m/s",
      ["reference wavelength", "red-shift"], carried=[4, 5], not_with=["S81-11", "S81-13"])
 
 spot("S81-20", "P8.16", 3, "In a laboratory, a calcium line has a wavelength of 393 nm. A galaxy is moving away from the Earth at 3000 km/s. " + _CS + " A student calculates the wavelength of the line in light from the galaxy.",
@@ -809,7 +810,7 @@ spot("S81-20", "P8.16", 3, "In a laboratory, a calcium line has a wavelength of 
       o("λ = 393 + 0.01", why="0.01 is v ÷ c, which has no unit. Add the change in wavelength, 3.93 nm."),
       o("λ = 3.93", why="3.93 nm is the change in wavelength, not the new wavelength. Add it to the reference wavelength: 393 + 3.93."),
       o("λ = 393 − 0.01", why="0.01 is v ÷ c, which has no unit, and the galaxy is moving away, so the wavelength gets longer: add 3.93 nm.")],
-     "Lines 1 to 6 are right. The galaxy is moving away, so its light is red-shifted to a longer wavelength: add the change. λ = 393 + 3.93 = 396.93 nm.",
+     "Lines 1 to 6 are right. The galaxy is moving away, so its light is red-shifted to a longer wavelength: add the change.\nλ = 393 + 3.93\nλ = 396.93 nm",
      ["red-shift", "reference wavelength"], carried=[7], not_with=["S81-12"])
 
 # =====================================================================
@@ -934,7 +935,7 @@ spot("S81-61", "P8.16", 2, "In a laboratory, a sodium line has a wavelength of 5
       o("v × c = Δλ ÷ λ₀", why="The equation is a ratio: v ÷ c, not v × c."),
       o("v × c = λ₀ ÷ Δλ", why="The left side should be v ÷ c, and the right side is still upside down: Δλ ÷ λ₀ = v ÷ c."),
       o("v ÷ c = λ₀ × Δλ", why="Both sides are ratios: change in wavelength ÷ reference wavelength = velocity ÷ speed of light.")],
-     "Δλ ÷ λ₀ = v ÷ c, so 14.725 ÷ 589 = v ÷ (3.0 × 10⁸) and v = 14.725 ÷ 589 × 3.0 × 10⁸ = 7.5 × 10⁶ m/s. The student's answer is faster than light, a sign the equation was upside down.",
+     "Δλ ÷ λ₀ = v ÷ c\n14.725 ÷ 589 = v ÷ (3.0 × 10⁸)\nv = 14.725 ÷ 589 × 3.0 × 10⁸\nv = 7.5 × 10⁶ m/s\nThe student's answer is faster than light, a sign the equation was upside down.",
      ["red-shift", "reference wavelength", "speed of light"], carried=[1, 2, 3], practice=True)
 
 spot("S81-62", "P8.16", 3, "In a laboratory, a hydrogen line has a wavelength of 486 nm. In light from a galaxy, the line is at 490.86 nm. " + _CS + " A student calculates the velocity in km/s.",
@@ -959,10 +960,10 @@ spot("S81-63", "P8.15", 2, "A student explains what an observer detects from a s
 spot("S81-64", "P8.16", 2, "In a laboratory, a magnesium line has a wavelength of 518 nm. A galaxy is moving away at 4.5 × 10⁶ m/s. " + _CS + " A student calculates the line's wavelength in light from the galaxy.",
      ["Δλ ÷ λ₀ = v ÷ c", "Δλ ÷ 518 = 4.5 × 10⁶ ÷ (3.0 × 10⁸)", "Δλ = 518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸)", "= 0.777 nm", "λ = 518 + 0.777", "= 518.8 nm"], 3,
      [o("= 7.77 nm", True),
-      o("= 77.7 nm", why="That is 10 times too big. 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 0.015, and 518 × 0.015 = 7.77 nm."),
-      o("= 0.0777 nm", why="That is 100 times too small. 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 0.015, and 518 × 0.015 = 7.77 nm."),
-      o("= 777 nm", why="That is 100 times too big: a change larger than the wavelength itself. 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 0.015, and 518 × 0.015 = 7.77 nm.")],
-     "518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸) = 518 × 0.015 = 7.77 nm (a power-of-ten slip in line 4). The new wavelength is 518 + 7.77 = 525.8 nm.",
+      o("= 77.7 nm", why="That is 10 times too big. 4.5 × 10⁶ ÷ (3.0 × 10⁸) is 0.015, and 518 × 0.015 = 7.77 nm."),
+      o("= 0.0777 nm", why="That is 100 times too small. 4.5 × 10⁶ ÷ (3.0 × 10⁸) is 0.015, and 518 × 0.015 = 7.77 nm."),
+      o("= 777 nm", why="That is 100 times too big: a change larger than the wavelength itself. 4.5 × 10⁶ ÷ (3.0 × 10⁸) is 0.015, and 518 × 0.015 = 7.77 nm.")],
+     "Line 4 has a power-of-ten slip.\nΔλ = 518 × 4.5 × 10⁶ ÷ (3.0 × 10⁸)\nΔλ = 518 × 0.015\nΔλ = 7.77 nm\nλ = 518 + 7.77\nλ = 525.8 nm",
      ["red-shift", "reference wavelength"], carried=[4, 5], keep_values=True, practice=True)
 
 

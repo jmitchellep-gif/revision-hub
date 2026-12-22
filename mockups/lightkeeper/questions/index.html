@@ -77,7 +77,7 @@ table.vars th{color:var(--dim);font-weight:700}
 .lines li.nope::after{content:"✗ Not this line";font-size:var(--fs-small);font-weight:800;color:var(--ink)}
 .lines li.nope.carry::after{content:"✗ Wrong only because of an earlier line"}
 .fbw{display:grid;grid-template-columns:max-content 1.4em minmax(0,1fr);max-width:100%;column-gap:2px;row-gap:2px;margin:6px 0 8px}
-.fbw .lhs{text-align:right}.fbw .weq{text-align:center}
+.fbw .lhs{text-align:right}.fbp{display:block}.fbw .weq{text-align:center}
 .lines li.carry{border-style:dashed}
 .lines li.carry::after{content:"Wrong only because of an earlier line";font-size:var(--fs-small);color:var(--mut)}
 .fb{margin-top:12px;padding:10px 14px;border-left:3px solid var(--info);background:color-mix(in srgb,var(--info) 8%,transparent);border-radius:0 10px 10px 0;font-size:var(--fs-small)}
@@ -275,6 +275,17 @@ function rich(s, v){
 // Working lines: equals signs line up down the page, the way students should set out a calculation.
 /** Feedback text, with any chain like "a = 0.75 ÷ 0.25 = 3 m/s²" set out as working lined up on = (John's rule T3). */
 function fbRich(t, v){
+  // Feedback written with line breaks: each run of working lines ("12 = 2.0 × R") is set out one step per line, lined up on =
+  if (/\n/.test(t)){
+    var out = '', run = [];
+    var flush = function(){ if (run.length){ out += '<span class="work fbw">' + run.map(function(l){ var i = /^= /.test(l) ? -1 : l.indexOf(" = "), lhs = i < 0 ? '' : l.slice(0, i).trim(), rhs = i < 0 ? l.slice(2).trim() : l.slice(i + 3).trim(); return '<span class="lhs">' + rich(lhs, v) + '</span><span class="weq">=</span><span class="rhs">' + rich(rhs, v) + '</span>'; }).join('') + '</span>'; run = []; } };
+    String(t).split(/\n+/).forEach(function(l){
+      l = l.trim(); if (!l) return;
+      if (/^(?:[^=]{1,24}\s)?=\s[^=]+$/.test(l) && !/[.!?]$/.test(l)) run.push(l);
+      else { flush(); out += '<span class="fbp">' + fbRich(l, v) + '</span> '; }
+    });
+    flush(); return out;
+  }
   return String(t).split(/(?<=\.)\s+/).map(function(sen){
     var parts = sen.split(/\s=\s/);
     if (parts.length < 3) return rich(sen, v);

@@ -175,7 +175,7 @@ for W, D in [(800, 2000), (700, 1500), (650, 1800), (900, 2500)]:
 for m, D in [(75, 450), (80, 320), (65, 200), (90, 600), (85, 350)]:
     v.append({"intro": "A skydiver of mass %d kg is falling (g = 10 N/kg)." % m, "W": m * 10, "m": m, "D": D, "answer": m * 10 - D})
 numeric("S10-09", "P1.21", 1, "{intro} At one moment the air resistance on him is {D} N. What is the size of the resultant force on him?", "N", v,
-        "The two forces act in opposite directions, so the resultant force is the bigger force minus the smaller one. Use weight = mass × g = mass × 10 N/kg when you are given a mass.",
+        "The two forces act in opposite directions, so the resultant force is the bigger force minus the smaller one.\nUse weight = mass × g, with g as 10 N/kg, when you are given a mass.",
         ["resultant force", "weight", "air resistance"], wrong_from=["W+D", "W", "D", "m+D", "D-m"])
 split("S10-09", lambda v: 0 if "weight" in v["intro"] and "parachute" not in v["intro"] else 1 if "parachute" in v["intro"] else 2,
       notes=("weight given, speeding up", "parachute just opened", "mass given"), levels=(1, 2, 2))
@@ -195,7 +195,7 @@ split("S10-10", lambda v: 0 if v["desc"].startswith("A skydiver of mass") and "w
       notes=("mass in kg", "mass in grams", "two masses to add"), levels=(2, 2, 3))
 for _it in items:
     if _it["id"] == "S10-10a":
-        _it["feedback"] = "At terminal velocity the air resistance equals the weight. Weight = mass × g = mass × 10 N/kg."
+        _it["feedback"] = "At terminal velocity the air resistance equals the weight. Weight = mass × g, with g as 10 N/kg."
     elif _it["id"] == "S10-10b":
         _it["feedback"] = "At terminal velocity the air resistance equals the weight. Change the mass to kg first (grams ÷ 1000), then weight = mass × 10 N/kg."
     elif _it["id"] == "S10-10c":
@@ -205,7 +205,7 @@ v = []
 for m, D in [(80, 400), (60, 420), (75, 600), (50, 200), (90, 540), (70, 210), (100, 250), (64, 320)]:
     v.append({"m": m, "D": D, "answer": r6((m * 10 - D) / m)})
 numeric("S10-11", "P1.21", 3, "A skydiver of mass {m} kg is falling. At one moment the air resistance on her is {D} N. g = 10 N/kg. What is the size of her downward acceleration at this moment?", "m/s²", v,
-        "Weight = mass × g. Resultant force = weight − air resistance. Then resultant force = mass × acceleration: put the numbers in and divide the force by the mass. Using the weight alone (a = 10 m/s²) ignores the air resistance.",
+        "Weight = mass × g.\nResultant force = weight − air resistance.\nThen resultant force = mass × acceleration: put the numbers in and divide the force by the mass. Using the weight alone (an acceleration of 10 m/s²) ignores the air resistance.",
         ["acceleration", "resultant force", "weight"], wrong_from=["D/m", "(m*10+D)/m", "m*10/m", "m*10-D", "(m-D)/m"])
 
 # ---------- reading the terminal velocity from a velocity-time graph ----------
@@ -215,7 +215,7 @@ for vt in [36, 40, 44, 48, 50, 52, 56, 60]:
     d = {"vt": vt, "answer": vt}
     for k, t in enumerate(TS):
         d["p%d" % k] = round(vt * math.tanh(10 * t / vt), 1)
-    d["p1"] = 10.0   # first second: a = g = 10 m/s², as everywhere else in the course
+    d["p1"] = 10.0   # first second: a is g, 10 m/s², as everywhere else in the course
     v.append(d)
 numeric("S10-12", "P1.21", 1, "The graph shows the velocity of a skydiver from the moment she jumps. What is her terminal velocity?", "m/s", v,
         "Terminal velocity is the steady velocity where the line levels off and becomes horizontal.",
@@ -406,7 +406,7 @@ numeric("S11-06", "P1.20", 2, "A car travels at {v} m/s. Its thinking distance i
 
 numeric("S11-07", "P1.19", 2, "A car travels at {v} m/s. The driver's reaction time is {rt} s and the braking distance is {b} m. What is the stopping distance?", "m",
         [{"v": vv, "rt": rt, "b": b, "answer": r6(vv * rt + b)} for vv, rt, b in [(20, 0.7, 24), (15, 0.6, 14), (25, 0.8, 38), (30, 0.7, 54), (12, 0.5, 9), (18, 0.9, 20)]],
-        "First thinking distance = speed × reaction time. Then stopping distance = thinking distance + braking distance.",
+        "First thinking distance = speed × reaction time.\nThen stopping distance = thinking distance + braking distance.",
         ["stopping distance", "thinking distance", "braking distance"], wrong_from=["v*rt", "b", "v*rt*b", "v+rt+b", "v/rt+b", "b-v*rt"])
 
 numeric("S11-08", "P1.20", 3, "A driver's reaction time is normally {r1} s. While she uses a phone it is {r2} s. How much longer is her stopping distance at {v} m/s when she uses the phone?", "m",
@@ -587,7 +587,7 @@ spot("S11-21", "P1.20", 2, "A car travels at 24 m/s. The driver's reaction time 
       o("= 24 ÷ 0.75", why="Thinking distance = speed × reaction time: multiply. The 0.75 s is right."),
       o("= 24 × 0.075", why="750 ms ÷ 1000 = 0.75 s, not 0.075 s."),
       o("= 24 ÷ 0.075", why="Two slips: multiply speed by time, and 750 ms = 0.75 s.")],
-     "Change ms to s first: 750 ms = 0.75 s. Thinking distance = 24 × 0.75 = 18 m. Sense check: a car cannot travel 18 km while the driver reacts.",
+     "Change ms to s first: 750 ms = 0.75 s.\nThinking distance = 24 × 0.75\n= 18 m\nSense check: a car cannot travel 18 km while the driver reacts.",
      ["thinking distance", "reaction time"], carried=[2], not_with=["S11-05"])
 
 spot("S11-22", "P1.20", 2, "A student writes about how the weather affects stopping distance.",
@@ -640,7 +640,7 @@ for _it in items:
 
 numeric("S12-02", "P1.22", 2, "A student hangs a load on a spring. The spring's length is now {L1} cm and its extension is {e} cm. What was its original length?", "cm",
         [{"L1": a, "e": b, "answer": r6(a - b)} for a, b in [(12.5, 4.5), (9.6, 3.2), (15.0, 6.5), (7.3, 2.8), (20.4, 11.4), (10.0, 2.5)]],
-        "Extension = stretched length − original length, so original length = stretched length − extension.",
+        "Extension = stretched length − original length. Put the numbers in, then rearrange to find the original length.",
         ["extension", "original length"], wrong_from=["L1+e", "L1/e", "e"])
 
 v = []
@@ -997,16 +997,16 @@ spot("S11-61", "P1.19", 1, "A car's thinking distance is 9 m and its braking dis
       o("Stopping distance = braking distance − thinking distance", why="The car travels both distances, one after the other, so add them."),
       o("Stopping distance = thinking distance ÷ braking distance", why="The car travels both distances, one after the other, so add them."),
       o("Stopping distance = braking distance ÷ thinking distance", why="The car travels both distances, one after the other, so add them.")],
-     "Stopping distance = thinking distance + braking distance = 9 + 14 = 23 m.",
+     "Stopping distance = thinking distance + braking distance\n= 9 + 14\n= 23 m",
      ["stopping distance", "thinking distance", "braking distance"], carried=[1, 2], practice=True)
 
 spot("S11-62", "P1.20", 2, "A car travels at 72 km/h. The driver's reaction time is 0.5 s. A student calculates the thinking distance.",
      ["Thinking distance = speed × reaction time", "= 72 × 0.5", "= 36 m"], 1,
      [o("= 20 × 0.5", True),
-      o("= 20 ÷ 0.5", why="Thinking distance = speed × reaction time: multiply. 72 km/h = 20 m/s is right."),
+      o("= 20 ÷ 0.5", why="Thinking distance = speed × reaction time: multiply. Changing 72 km/h to 20 m/s was right."),
       o("= 259.2 × 0.5", why="That multiplies by 3.6. To change km/h to m/s, divide by 3.6: 72 ÷ 3.6 = 20 m/s."),
       o("= 259.2 ÷ 0.5", why="Two slips: km/h to m/s is ÷ 3.6, and thinking distance = speed × time.")],
-     "Change km/h to m/s first: 72 ÷ 3.6 = 20 m/s. Thinking distance = 20 × 0.5 = 10 m.",
+     "Change km/h to m/s first: 72 ÷ 3.6 = 20 m/s.\nThinking distance = 20 × 0.5\n= 10 m",
      ["thinking distance", "reaction time", "speed"], carried=[2], practice=True, not_with=["S11-05"])
 
 spot("S11-63", "P1.20", 1, "A student writes about a tired driver.",
@@ -1031,13 +1031,13 @@ spot("S11-64", "P1.20", 2, "A student writes about driving on an icy road.",
 
 # S12
 spot("S12-61", "P1.22", 1, "A spring is 4.0 cm long. With a 3 N load it is 9.6 cm long. A student works out the extension.",
-     ["Original length = 4.0 cm", "Stretched length = 9.6 cm", "Extension = 9.6 + 4.0", "= 13.6 cm"], 2,
+     ["Original length = 4.0 cm", "Stretched length = 9.6 cm", "Extension = stretched length − original length", "Extension = 9.6 + 4.0", "= 13.6 cm"], 3,
      [o("Extension = 9.6 − 4.0", True),
       o("Extension = 9.6 − 3", why="3 is the load in newtons, not a length. Extension = stretched length − original length."),
       o("Extension = 9.6 ÷ 4.0", why="Extension is how much longer the spring is: subtract, don't divide."),
       o("Extension = 9.6 ÷ 3", why="That divides the length by the load. Extension is how much longer the spring is: stretched length − original length.")],
-     "Extension = stretched length − original length = 9.6 − 4.0 = 5.6 cm.",
-     ["extension", "original length"], carried=[3], practice=True)
+     "Extension = stretched length − original length\n= 9.6 − 4.0\n= 5.6 cm",
+     ["extension", "original length"], carried=[4], practice=True)
 
 spot("S12-62", "P1.23", 1, "A student writes about Hooke's law.",
      ["Hooke's law is about how springs stretch.", "It says that the extension is directly proportional to the force.",
@@ -1062,8 +1062,8 @@ spot("S12-63", "P1.24", 2, "A student hangs masses on a rubber band, then takes 
 spot("S12-64", "P1.22", 2, "A student hangs a 300 g mass on a spring. g = 10 N/kg. She works out the downward force the mass exerts on the spring.",
      ["Force = weight", "W = m × g", "= 300 × 10", "= 3000 N"], 2,
      [o("= 0.3 × 10", True),
-      o("= 0.3 ÷ 10", why="Weight = mass × g: multiply. 300 g = 0.3 kg is right."),
+      o("= 0.3 ÷ 10", why="Weight = mass × g: multiply. Changing 300 g to 0.3 kg was right."),
       o("= 3 × 10", why="300 g ÷ 1000 = 0.3 kg, not 3 kg."),
-      o("= 3 ÷ 10", why="Two slips: 300 g = 0.3 kg, and weight = mass × g.")],
-     "Mass must be in kg: 300 g = 0.3 kg. W = 0.3 × 10 = 3 N. A sense check: 3000 N would be the weight of a small car's load.",
+      o("= 3 ÷ 10", why="Two slips: 300 g is 0.3 kg, and weight = mass × g.")],
+     "Mass must be in kg: 300 g = 0.3 kg.\nW = m × g\nW = 0.3 × 10\nW = 3 N\nA sense check: 3000 N would be the weight of a small car's load.",
      ["weight", "mass"], carried=[3], practice=True)

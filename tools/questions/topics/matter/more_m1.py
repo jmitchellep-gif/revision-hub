@@ -91,7 +91,7 @@ for l, w, m in [(30, 20, "3.24"), (40, 30, "4.86"), (25, 20, "2.70"), (60, 30, "
     v.append({"l": l, "w": w, "m": m, "mn": float(m), "answer": r6(float(m) / 2.7 / (l * w))})
 numeric("S37-25", "P5.3", 3, "A rectangle of aluminium foil measures {l} cm × {w} cm. Its mass is {m} g. The density of aluminium is 2.7 g/cm³. "
         "Calculate the thickness of the foil in cm.", "cm", v,
-        "First find the volume from density = mass ÷ volume: substitute, then rearrange, to get cm³. The foil is a very thin box, so volume = length × width × thickness. "
+        "First find the volume from density = mass ÷ volume: substitute, then rearrange, to get cm³.\nThe foil is a very thin box, so volume = length × width × thickness. "
         "Substitute the volume, length and width, then divide to find the thickness.",
         ["density", "volume"], wrong_from=["mn/2.7", "mn*2.7/(l*w)", "mn/2.7/(l+w)", "(l*w)/(mn/2.7)", "mn/2.7/(l*w)*10", "mn/(l*w)"])
 
@@ -101,8 +101,8 @@ spot("S37-26", "P5.3", 2, "A metal block has a mass of 540 g and a volume of 200
       o("= 540 ÷ 100", why="One half has only half the mass: 270 g, as line 2 says. Use the mass and the volume of the same piece."),
       o("= 100 ÷ 270", why="That is volume ÷ mass, upside down. Density = mass ÷ volume, so it is 270 ÷ 100."),
       o("= 100 ÷ 540", why="Two slips: density = mass ÷ volume, not volume ÷ mass, and one half has a mass of 270 g, not 540 g.")],
-     "Lines 1 to 3 are right, but one half also has half the volume: 100 cm³. So ρ = 270 ÷ 100 = 2.7 g/cm³, the same as the whole block "
-     "(540 ÷ 200 = 2.7 g/cm³). Cutting a block up doesn't change its density.",
+     "Lines 1 to 3 are right, but one half also has half the volume: 100 cm³.\nρ = m ÷ V\n= 270 ÷ 100\n= 2.7 g/cm³\n"
+     "That is the same as the whole block: 540 ÷ 200 gives 2.7 g/cm³. Cutting a block up doesn't change its density.",
      ["density", "mass", "volume"], carried=[4], not_with=NW("S37-10"))
 
 mcq("S37-27", "P5.3", 3, "Four students each give the density of the same pebble. Three of them are right. Which one is wrong?",
@@ -120,14 +120,14 @@ for m1, d1, v1, m2, d2, v2 in [("aluminium", "2.7", 150, "copper", "8.9", 50), (
     a, b = float(d1), float(d2)
     v.append({"m1": m1, "d1": d1, "v1": v1, "m2": m2, "d2": d2, "v2": v2, "a": a, "b": b, "answer": r6((a * v1 + b * v2) / (v1 + v2))})
 numeric("S37-28", "P5.3", 3, "A block is made of {v1} cm³ of {m1} (density {d1} g/cm³) fixed to {v2} cm³ of {m2} (density {d2} g/cm³). Calculate the density of the whole block.", "g/cm³", v,
-        "Find the mass of each part from density = mass ÷ volume, and add them. Then density = total mass ÷ total volume. Averaging the two densities only works when the volumes are equal.",
+        "Find the mass of each part from density = mass ÷ volume, and add them.\nThen density = total mass ÷ total volume. Averaging the two densities only works when the volumes are equal.",
         ["density", "mass", "volume"],
         wrong_from=["(a+b)/2", "a+b", "(a*v1+b*v2)/v1", "(a*v1+b*v2)/v2", "a*v1+b*v2", "(a*v1+b*v2)/(v1*v2)", "(v1+v2)/(a*v1+b*v2)"])
 
 mcq("S37-29", "P5.3", 2, "Which of these blocks has the greatest mass?",
     [o("100 cm³ of copper (density 8.9 g/cm³)", True),
-     o("60 cm³ of lead (density 11.3 g/cm³)", why="Lead is the densest, but this block is small: 11.3 × 60 = 678 g. The copper block is 8.9 × 100 = 890 g."),
-     o("300 cm³ of aluminium (density 2.7 g/cm³)", why="2.7 × 300 = 810 g. The copper block is 8.9 × 100 = 890 g."),
+     o("60 cm³ of lead (density 11.3 g/cm³)", why="Lead is the densest, but this block is small: 11.3 × 60 gives 678 g. The copper block is 8.9 × 100, which is 890 g."),
+     o("300 cm³ of aluminium (density 2.7 g/cm³)", why="2.7 × 300 gives 810 g. The copper block is 8.9 × 100, which is 890 g."),
      o("1000 cm³ of oak (density 0.70 g/cm³)", why="It is the biggest block, but oak has a low density: 0.70 × 1000 = 700 g. The copper block is 890 g.")],
     "Density = mass ÷ volume, so each mass is the density multiplied by the volume: copper 890 g, lead 678 g, aluminium 810 g, oak 700 g. Neither the densest material nor the biggest block decides it on its own.",
     ["density", "mass"])
@@ -239,13 +239,13 @@ for h, A in [(2.0, 1.5), (3.0, 2.0), (1.5, 0.80), (4.0, 2.5), (2.5, 1.6), (3.5, 
     v.append({"h": h, "hs": "%.1f" % h, "A": A, "As": "%.2f" % A if A < 1 else "%.1f" % A, "answer": r6(h * 1000 * 10 * A)})
 numeric("S40-25", "P5.7", 3, "A large aquarium has a glass viewing window of area {As} m². The centre of the window is {hs} m below the surface of the water. "
         "The density of the water is 1000 kg/m³. Use the pressure difference at the centre of the window to calculate the force of the water on the window. Take g = 10 N/kg.", "N", v,
-        "First the pressure difference: p = h × ρ × g, in Pa. Then put the pressure and area into p = F ÷ A and multiply the pressure by the area to find F.",
+        "First the pressure difference: p = h × ρ × g, in Pa.\nThen put the pressure and area into p = F ÷ A and multiply the pressure by the area to find F.",
         ["pressure difference", "force", "area"],
         wrong_from=["h*1000*10/A", "h*1000*10", "h*1000*A", "A/(h*1000*10)", "h*1000*10*A/1000", "h*10*A"])
 
 mcq("S40-26", "P5.7", 2, "Four open tanks each hold a different liquid. In which tank is the pressure difference between the surface and the bottom greatest?",
     [o("Sea water (1030 kg/m³), 3.0 m deep", True),
-     o("Water (1000 kg/m³), 2.8 m deep", why="2.8 × 1000 × 10 = 28 000 Pa. Sea water 3.0 m deep gives 3.0 × 1030 × 10 = 30 900 Pa."),
+     o("Water (1000 kg/m³), 2.8 m deep", why="2.8 × 1000 × 10 gives 28 000 Pa. Sea water 3.0 m deep gives 3.0 × 1030 × 10, which is 30 900 Pa."),
      o("Oil (800 kg/m³), 3.6 m deep", why="It is the deepest, but oil has a low density: 3.6 × 800 × 10 = 28 800 Pa. Sea water gives 30 900 Pa."),
      o("Glycerol (1260 kg/m³), 2.4 m deep", why="It is the densest, but the shallowest: 2.4 × 1260 × 10 = 30 240 Pa, just less than sea water's 30 900 Pa.")],
     "p = h × ρ × g depends on depth and density together: sea water 30 900 Pa, glycerol 30 240 Pa, oil 28 800 Pa, water 28 000 Pa. Neither the deepest nor the densest wins on its own.",
@@ -266,8 +266,8 @@ spot("S40-28", "P5.7", 2, "A pressure sensor on the floor of the deep end of a s
       o("p = (130 + 100) × 1000", why="The sensor's 130 kPa already includes the air pressing on the water. Take the 100 kPa away to leave the pressure due to the water."),
       o("p = (130 − 100) × 100", why="Taking away the 100 kPa is right, but 1 kPa = 1000 Pa, not 100 Pa."),
       o("p = (130 + 100) × 100", why="Two slips: the 130 kPa already includes the air's 100 kPa, so take it away, and 1 kPa = 1000 Pa.")],
-     "The sensor reads atmospheric pressure plus the pressure due to the water. Only the water's part, 130 − 100 = 30 kPa = 30 000 Pa, goes into p = h × ρ × g: "
-     "30 000 = h × 1000 × 10, so h = 30 000 ÷ (1000 × 10) = 3.0 m. Check: a 13 m deep end is far deeper than any swimming pool.",
+     "The sensor reads atmospheric pressure plus the pressure due to the water. Only the water's part goes into p = h × ρ × g.\np = 130 − 100\n= 30 kPa\n= 30 000 Pa\n"
+     "p = h × ρ × g\n30 000 = h × 1000 × 10\nh = 30 000 ÷ (1000 × 10)\nh = 3.0 m\nCheck: a 13 m deep end is far deeper than any swimming pool.",
      ["atmospheric pressure", "pressure difference", "rearranging"], carried=[1, 3, 4, 5], not_with=NW("S40-24"))
 
 cols("S40-29", "P5.6", 2, "A metal cube is held still under water, with its top face horizontal. Choose one answer in each column.",
@@ -329,8 +329,8 @@ for pis, pin, pos, pout, As, A, b in [("60 000 Pa", 60000, "100 000 Pa", 100000,
     v.append({"pis": pis, "pin": pin, "pos": pos, "pout": pout, "As": As, "A": A, "d": d, "answer": r6(d * A), "_b": b})
 numeric("S41-25", "P5.15", 2, "Gas molecules hit both sides of the lid of a sealed container. The gas inside is at a pressure of {pis}; the air outside is at {pos}. "
         "The lid has an area of {As}. Calculate the size of the resultant force of the gases on the lid.", "N", v,
-        "Molecules hit the lid from inside and from outside, so each side gets a force of pressure × area, in opposite directions. "
-        "The resultant force = (difference in pressure) × area, with the pressure in Pa and the area in m² (1 kPa = 1000 Pa; 1 m² = 10 000 cm²).",
+        "Molecules hit the lid from inside and from outside, so each side gets a force of pressure × area, in opposite directions.\n"
+        "The resultant force = (difference in pressure) × area, with the pressure in Pa and the area in m².\n1 kPa = 1000 Pa\n1 m² = 10 000 cm²",
         ["pressure", "force", "collisions"],
         wrong_from=["pin*A", "pout*A", "(pin+pout)*A", "d/A", "d*A/1000", "d*A*100", "d*A/100"])
 _split_by("S41-25", notes=("Pa and m²", "kPa and m²", "kPa and cm²"))
@@ -340,7 +340,7 @@ spot("S41-26", "P5.15", 3, "A sealed box of gas has a small end of area 0.020 m�
      "A student calculates the force of the gas on the large side.",
      ["p = F ÷ A", "= 3000 ÷ 0.020", "= 150 000 Pa", "Force on large side = 3000 N"], 3,
      [o("Force on large side = 150 000 × 0.060", True),
-      o("Force on large side = 150 000 ÷ 0.060", why="p = F ÷ A gives 150 000 = F ÷ 0.060, so multiply the pressure by the area."),
+      o("Force on large side = 150 000 ÷ 0.060", why="From p = F ÷ A, multiply the pressure by the area: 150 000 × 0.060."),
       o("Force on large side = 3000 × 0.060", why="3000 N is the force, not the pressure. Multiply the pressure, 150 000 Pa, by the area."),
       o("Force on large side = 3000 ÷ 0.060", why="That works out a pressure, not a force, and it uses the small end's force. Multiply the pressure, 150 000 Pa, by the area.")],
      "Lines 1 to 3 are right. The molecules move randomly, so they hit every part of every wall equally often and equally hard: the pressure is the same, 150 000 Pa, on every face. "

@@ -43,7 +43,7 @@ numeric("S4-02", "P1.6", 2, "A {th} speeds up from {u} m/s to {v} m/s in {t} s. 
         {"ask": True, "accept": ["m/s²", "m/s2", "m/s^2", "ms-2", "m s-2", "ms^-2", "m s^-2", "ms⁻²", "m s⁻²", "m/s/s", "m/s per s", "metres per second squared",
                                  "metres per second per second", "meters per second squared", "meters per second per second", "m/s per second", "m per s squared", "m/s squared",
                                  "metre per second squared", "meter per second squared", "metre per second per second", "meter per second per second", "m/(s^2)", "m/(s²)"]},
-        v, "Acceleration = change in velocity ÷ time = (v − u) ÷ t. Its unit is metres per second squared, m/s²: the velocity changes by that many m/s every second.",
+        v, "Acceleration is the change in velocity ÷ time: a = (v − u) ÷ t. Its unit is metres per second squared, m/s²: the velocity changes by that many m/s every second.",
         ["acceleration", "m/s²"], wrong_from=["v/t", "(v-u)*t", "t/(v-u)", "(v+u)/t"])
 
 v = []
@@ -55,12 +55,12 @@ for th, u, vv, t, b in [("car", 0, 24, 8, 0), ("cyclist", 0, 6, 4, 0), ("train",
     verb = ("starts from rest and accelerates steadily until it reaches %s %s" % (vv, su)) if u == 0 else ("speeds up from %s %s to %s %s" % (u, su, vv, su))
     v.append({"th": th, "verb": verb, "u": u, "v": vv, "t": t, "answer": r6((vs - us) / t), "_b": b})
 numeric("S4-03", "P1.6", 1, "A {th} {verb} in {t} s. What is its acceleration?", "m/s²", v,
-        "Acceleration = change in velocity ÷ time = (v − u) ÷ t, with velocities in m/s and time in s. To change km/h to m/s, divide by 3.6 (36 km/h = 10 m/s).",
+        "Acceleration is the change in velocity ÷ time: a = (v − u) ÷ t, with velocities in m/s and time in s.\nTo change km/h to m/s, divide by 3.6 (36 km/h = 10 m/s).",
         ["acceleration", "change in velocity"], wrong_from=["v/t", "(v-u)*t", "t/(v-u)", "(v-u)/t", "(v+u)/t"])
 _split_by("S4-03", notes=("from rest", "from a moving start", "speeds in km/h"))
 for _it in items:
     if _it["id"] in ("S4-03a", "S4-03b"):
-        _it["feedback"] = "Acceleration = change in velocity ÷ time = (v − u) ÷ t, with velocities in m/s and time in s."
+        _it["feedback"] = "Acceleration is the change in velocity ÷ time: a = (v − u) ÷ t, with velocities in m/s and time in s."
 
 v = []
 for th, u, vv, t in [("car", 20, 0, 4), ("car", 24, 0, 5), ("cyclist", 12, 4, 4), ("train", 30, 10, 8), ("bus", 15, 0, 6), ("lorry", 25, 5, 5), ("runner", 9, 3, 2.5)]:
@@ -122,16 +122,16 @@ twotier("S4-08", "P1.6", 2,
          o("It gains more velocity altogether.", why="A gains 20 m/s and B only 12 m/s, but A takes longer. Acceleration is the change each second.", sup="Car A"),
          o("It reaches the higher final velocity.", why="A final velocity doesn't decide the acceleration. What matters is how fast the velocity changes.", sup="Car A"),
          o("Both speed up steadily, so the rates match.", why="Steady means each acceleration is constant, not that they are equal: 2 m/s² and 3 m/s².", sup="They have the same acceleration")],
-        "Acceleration is the change in velocity each second. A: (30 − 10) ÷ 10 = 2 m/s². B: 12 ÷ 4 = 3 m/s².",
+        "Acceleration is the change in velocity each second.\nA: (30 − 10) ÷ 10 = 2 m/s²\nB: 12 ÷ 4 = 3 m/s²",
         ["acceleration", "change in velocity"])
 
 spot("S4-09", "P1.6", 2, "A train speeds up from 15 m/s to 35 m/s in 25 s. A student calculates its acceleration.",
      ["a = v ÷ t", "= 35 ÷ 25", "= 1.4 m/s²"], 0,
      [o("a = (v − u) ÷ t", True),
-      o("a = (v + u) ÷ t", why="The change in velocity is the final velocity minus the starting one: v − u = 35 − 15 = 20 m/s."),
+      o("a = (v + u) ÷ t", why="The change in velocity is the final velocity minus the starting one: 35 − 15 = 20 m/s."),
       o("a = (v − u) × t", why="Right change in velocity, but acceleration = change in velocity ÷ time, so divide by t."),
       o("a = (v + u) × t", why="Two slips: take the starting velocity away (v − u), and divide by the time.")],
-     "Acceleration = change in velocity ÷ time, a = (v − u) ÷ t. The train didn't start from rest, so a = (35 − 15) ÷ 25 = 0.80 m/s². Using the final velocity on its own is a common exam mistake.",
+     "The train didn't start from rest, so use the change in velocity.\na = (v − u) ÷ t\na = (35 − 15) ÷ 25\na = 0.80 m/s²\nUsing the final velocity on its own is a common exam mistake.",
      ["acceleration", "change in velocity"], carried=[1, 2])
 
 spot("S4-10", "P1.6", 2, "A car slows down from 24 m/s to rest in 5.0 s. A student calculates its acceleration.",
@@ -196,7 +196,7 @@ for th, u, a, s in [("car", 10, 2, 39), ("cyclist", 6, 2, 16), ("bus", 8, 1.5, 1
     v.append({"txt": "A %s moving at %s m/s accelerates at %s m/s² over a distance of %s m." % (th, u, a, s), "u": u, "a": a, "s": s,
               "q": "at the end of this distance", "answer": r6((u * u + 2 * a * s) ** 0.5), "_b": 2})
 numeric("S4-13", "P1.10", 2, "{txt} What is its speed {q}?", "m/s", v,
-        "Use v² = u² + 2as (no time is given). Work out u² + 2as, then take the square root to get v. A falling object with no air resistance has a = g = 10 m/s².",
+        "Use v² = u² + (2 × a × s), as no time is given.\nWork out u² + (2 × a × s), then take the square root to get v. With no air resistance, a falling object accelerates at g, 10 m/s².",
         ["v² = u² + 2as", "acceleration"],
         wrong_from=["2*a*s", "u**2+2*a*s", "Math.sqrt(a*s)", "a*s", "Math.sqrt(2*a*s)", "u+Math.sqrt(2*a*s)", "Math.sqrt(u+2*a*s)", "Math.sqrt(2*s)", "s/2"])
 for _it in items:
@@ -212,7 +212,7 @@ for u, a in [(72, 4), (54, 5), (90, 6.25), (36, 2.5), (108, 7.5)]:
 for u, vv, a in [(25, 15, 2), (20, 10, 3), (30, 20, 5), (16, 8, 2), (14, 6, 4)]:
     v.append({"u": u, "su": "m/s", "a": a, "v": vv, "until": "until its speed is %s m/s" % vv, "answer": r6((u * u - vv * vv) / (2 * a)), "_b": 2})
 numeric("S4-14", "P1.10", 2, "A car travelling at {u} {su} brakes with a steady deceleration of {a} m/s² {until}. How far does it travel while braking?", "m", v,
-        "Use v² = u² + 2as with a negative for slowing down: s = (u² − v²) ÷ (2 × deceleration). The speeds must be in m/s (km/h ÷ 3.6); v = 0 when the car stops.",
+        "Use v² = u² + (2 × a × s), with a negative for slowing down. Put the numbers in, then rearrange to find s.\nThe speeds must be in m/s (km/h ÷ 3.6); v = 0 when the car stops.",
         ["v² = u² + 2as", "braking distance"],
         wrong_from=["u**2/a", "u/(2*a)", "(u-v)**2/(2*a)", "u/a", "(u**2+v**2)/(2*a)", "u**2/(2*a)", "(u**2-v**2)/a"])
 _split_by("S4-14", notes=("stops, m/s", "stops, speed in km/h", "slows but doesn't stop"))
@@ -228,7 +228,7 @@ for th, u, vv, s in [("car", 10, 20, 50), ("cyclist", 5, 15, 40), ("van", 8, 12,
     v.append({"txt": "A %s speeds up steadily from %s m/s to %s m/s over a distance of %s m. Calculate the acceleration." % (th, u, vv, s), "u": u, "v": vv, "s": s,
               "answer": r6((vv * vv - u * u) / (2 * s)), "_b": 2})
 numeric("S4-15", "P1.10", 2, "{txt}", "m/s²", v,
-        "v² = u² + 2as. Put the numbers in, then rearrange to find a. Square each speed before you subtract.",
+        "v² = u² + (2 × a × s). Put the numbers in, then rearrange to find a. Square each speed before you subtract.",
         ["v² = u² + 2as", "acceleration"],
         wrong_from=["(v-u)**2/(2*s)", "(v**2-u**2)/s", "(v-u)/(2*s)", "(v**2+u**2)/(2*s)", "(v-u)/s", "v/s", "u/s", "u**2/s", "v**2/s"])
 _split_by("S4-15", notes=("from rest", "stops: deceleration", "between two speeds"), levels=(2, 2, 3))
@@ -237,28 +237,28 @@ for _it in items:
         # Edexcel allows a negative answer from v² = u² + 2as when a deceleration is asked for. Needs engine support
         # (mark.js) to accept −answer as well; until then the feedback explains the sign.
         _it["either_sign"] = True
-        _it["feedback"] = ("Put the numbers into v² = u² + 2as with v = 0, then rearrange to find a. It is negative because the car slows down. "
+        _it["feedback"] = ("Put the numbers into v² = u² + (2 × a × s), with a final speed of 0, then rearrange to find a. It is negative because the car slows down. "
                            "The deceleration is the size of that answer. Square the speed before you divide.")
 
 v = [{"s": s, "answer": r6((20 * s) ** 0.5)} for s in (7.2, 1.8, 3.2, 0.8, 11.25, 2.45)]
 numeric("S4-16", "P1.10", 3, "A ball is thrown straight up. It rises {s} m before it stops for an instant. Air resistance can be ignored. Take g = 10 N/kg. At what speed was the ball thrown?", "m/s", v,
-        "At the top v = 0, and the ball slows down at g = 10 m/s². So 0 = u² − 2 × 10 × s, which gives u² = 20s; take the square root.",
+        "At the top the ball stops for an instant. It slows down at g, so a = −10 m/s².\nv² = u² + (2 × a × s)\n0 = u² + (2 × −10 × {s})\nu² = 20 × {s}\nu = √(20 × {s})\nu = {answer} m/s",
         ["v² = u² + 2as", "acceleration"], wrong_from=["20*s", "Math.sqrt(10*s)", "10*s", "s/10", "Math.sqrt(2*s)", "2*s"])
 
 cols("S4-17", "P1.10", 2, "Which equation should be used for each calculation? Choose one in each column.",
      [("A car's acceleration, from its starting speed, its final speed and the time taken",
        [o("a = (v − u) ÷ t", True),
-        o("v² = u² + 2as", why="That needs the distance, not the time. With u, v and t known, use a = (v − u) ÷ t."),
+        o("v² = u² + (2 × a × s)", why="That needs the distance, not the time. With u, v and t known, use a = (v − u) ÷ t."),
         o("average speed = distance ÷ time", why="No distance is given, and you need the acceleration. Use a = (v − u) ÷ t.")]),
       ("A ball's speed after it falls a known distance from rest (time not known)",
-       [o("v² = u² + 2as", True),
-        o("a = (v − u) ÷ t", why="That needs the time, which isn't known. With u, a and s, use v² = u² + 2as."),
-        o("average speed = distance ÷ time", why="That gives an average speed and needs the time. The ball speeds up, so use v² = u² + 2as.")]),
+       [o("v² = u² + (2 × a × s)", True),
+        o("a = (v − u) ÷ t", why="That needs the time, which isn't known. With u, a and s, use v² = u² + (2 × a × s)."),
+        o("average speed = distance ÷ time", why="That gives an average speed and needs the time. The ball speeds up, so use v² = u² + (2 × a × s).")]),
       ("A train's speed, from the distance it travels at a steady speed and the time taken",
        [o("average speed = distance ÷ time", True),
         o("a = (v − u) ÷ t", why="The train's speed is steady, so there is no change in velocity to use. Speed = distance ÷ time."),
-        o("v² = u² + 2as", why="The speed is steady, so the acceleration is zero. Speed = distance ÷ time.")])],
-     "Pick the equation that links what you know to what you want. No time given: v² = u² + 2as. No distance: a = (v − u) ÷ t. Steady speed: speed = distance ÷ time.",
+        o("v² = u² + (2 × a × s)", why="The speed is steady, so the acceleration is zero. Speed = distance ÷ time.")])],
+     "Pick the equation that links what you know to what you want.\nNo time given: v² = u² + (2 × a × s).\nNo distance: a = (v − u) ÷ t.\nSteady speed: speed = distance ÷ time.",
      ["v² = u² + 2as", "acceleration", "average speed"])
 
 twotier("S4-18", "P1.10", 3,
@@ -268,47 +268,47 @@ twotier("S4-18", "P1.10", 3,
          o("15 m/s", why="45 m ÷ 3.0 s = 15 m/s is the average speed. The ball speeds up all the way down, so it lands faster than that."),
          o("900 m/s", why="900 is v², from 2 × 10 × 45. Take the square root: v = 30 m/s.")],
         "Why?",
-        [o("v² = 2 × 10 × 45 = 900, and v is the square root of that.", True, sup="30 m/s"),
+        [o("v² works out at 2 × 10 × 45 = 900, and v is the square root of that.", True, sup="30 m/s"),
          o("Its speed is steady as it falls, so distance ÷ time gives it.", why="A falling ball accelerates at 10 m/s², so its speed changes all the way down.", sup="15 m/s"),
          o("Distance ÷ time gives the speed at the moment that it lands.", why="Distance ÷ time gives the average speed over the whole fall, not the final speed.", sup="15 m/s"),
-         o("v² = u² + 2as gives 2 × 10 × 45, and that is its final speed.", why="2 × 10 × 45 = 900 is v², not v. You still need to take the square root.", sup="900 m/s")],
-        "v² = u² + 2as = 0 + (2 × 10 × 45) = 900, so v = 30 m/s. That is twice the average speed of 15 m/s (45 m ÷ 3.0 s), because the ball speeds up steadily from rest.",
+         o("v² = u² + (2 × a × s) gives 2 × 10 × 45, and that is its final speed.", why="2 × 10 × 45 = 900 is v², not v. You still need to take the square root.", sup="900 m/s")],
+        "v² = u² + (2 × a × s)\nv² = 0 + (2 × 10 × 45)\nv² = 900\nv = 30 m/s\nThat is twice the average speed of 15 m/s (45 m ÷ 3.0 s), because the ball speeds up steadily from rest.",
         ["v² = u² + 2as", "average speed"], not_with=["S4-13", "S4-21"])
 
 spot("S4-19", "P1.10", 2, "A car starts from rest and accelerates at 2.0 m/s² over 100 m. A student calculates its final speed.",
-     ["v² = u² + 2as", "v² = 0² + 2 × 2.0 × 100", "v² = 400", "v = 400 m/s"], 3,
+     ["v² = u² + (2 × a × s)", "v² = 0² + (2 × 2.0 × 100)", "v² = 400", "v = 400 m/s"], 3,
      [o("v = 20 m/s", True),
       o("v = 20 m/s²", why="Taking the square root is right, but v is a speed, so its unit is m/s. m/s² is the unit of acceleration."),
-      o("v = 200 m/s", why="Halving doesn't undo a square. v² = 400, so v = √400 = 20 m/s."),
-      o("v = 200 m/s²", why="Two slips: halving doesn't undo a square (v = √400 = 20), and a speed is in m/s, not m/s².")],
-     "400 is v², not v. Take the square root as the last step: v = √400 = 20 m/s. Forgetting the square root is a common exam mistake.",
+      o("v = 200 m/s", why="Halving doesn't undo a square: v is √400, which is 20 m/s."),
+      o("v = 200 m/s²", why="Two slips: halving doesn't undo a square (√400 is 20), and a speed is in m/s, not m/s².")],
+     "400 is v², not v. Take the square root as the last step.\nv = √400\nv = 20 m/s\nForgetting the square root is a common exam mistake.",
      ["v² = u² + 2as"])
 
 spot("S4-20", "P1.10", 3, "A car travelling at 18 m/s brakes steadily and stops in 27 m. A student calculates its acceleration.",
-     ["v² = u² + 2as", "0² = 18² + 2 × a × 27", "0 = 324 + 27a", "a = −12 m/s²"], 2,
+     ["v² = u² + (2 × a × s)", "0² = 18² + (2 × a × 27)", "0 = 324 + 27a", "a = −12 m/s²"], 2,
      [o("0 = 324 + 54a", True),
-      o("0 = 324 + 29a", why="18² = 324 is right, but 2 × a × 27 means multiply: 2 × 27 = 54, so 54a."),
-      o("0 = 36 + 54a", why="2 × 27 = 54 is right, but 18² means 18 × 18 = 324, not 18 × 2."),
+      o("0 = 324 + 29a", why="18² is 324, which is right, but 2 × a × 27 means multiply: 2 × 27 = 54, so 54a."),
+      o("0 = 36 + 54a", why="2 × 27 is 54, which is right, but 18² means 18 × 18 = 324, not 18 × 2."),
       o("0 = 36 + 29a", why="Two slips: 18² is 18 × 18 = 324, and 2 × a × 27 is 54a.")],
-     "2 × a × 27 = 54a, so 0 = 324 + 54a and a = −324 ÷ 54 = −6.0 m/s². The minus sign shows the car is slowing down: a deceleration of 6.0 m/s². Leaving out the 2 doubles the answer.",
+     "2 × a × 27 is 54a.\n0 = 324 + 54a\na = −324 ÷ 54\na = −6.0 m/s²\nThe minus sign shows the car is slowing down: a deceleration of 6.0 m/s². Leaving out the 2 doubles the answer.",
      ["v² = u² + 2as", "deceleration"], carried=[3])
 
 cols("S4-21", "P1.10", 2,
-     "A ball is dropped from rest from a height of 20 m. Air resistance can be ignored. Take g = 10 N/kg, and take downwards as positive. A student uses v² = u² + 2as to find its speed as it lands. Which values should go into the equation? Choose one in each column.",
+     "A ball is dropped from rest from a height of 20 m. Air resistance can be ignored. Take g = 10 N/kg, and take downwards as positive. A student uses v² = u² + (2 × a × s) to find its speed as it lands. Which values should go into the equation? Choose one in each column.",
      [("u", [o("0 m/s", True),
              o("10 m/s", why="u is the speed at the start. The ball is dropped from rest, so u = 0."),
              o("20 m/s", why="20 is the height in metres: that is s. The ball starts from rest, so u = 0.")]),
       ("a", [o("10 m/s²", True),
-             o("0 m/s²", why="The ball speeds up as it falls, so it is accelerating. With no air resistance, a = g = 10 m/s²."),
+             o("0 m/s²", why="The ball speeds up as it falls, so it is accelerating. With no air resistance, a is g, 10 m/s²."),
              o("−10 m/s²", why="Downwards is positive here, and the ball accelerates downwards, so a = +10 m/s².")])],
-     "Dropped means u = 0. With no air resistance, the acceleration is g = 10 m/s². So v² = 0 + (2 × 10 × 20) = 400 and v = 20 m/s.",
+     "Dropped means u = 0. With no air resistance, the acceleration is g, 10 m/s².\nv² = u² + (2 × a × s)\nv² = 0 + (2 × 10 × 20)\nv² = 400\nv = 20 m/s",
      ["v² = u² + 2as", "acceleration"], not_with=["S4-18", "S4-13"])
 
 v = []
 for km, a in [("1.2", 1.5), ("1.6", 2), ("1.0", 3.2), ("0.625", 2), ("1.6", 0.5), ("2.45", 1)]:
     v.append({"km": km, "a": a, "answer": r6((2 * a * float(km) * 1000) ** 0.5)})
 numeric("S4-22", "P1.10", 3, "A plane starts from rest and accelerates steadily at {a} m/s² along a runway. It takes off after travelling {km} km. What is its take-off speed?", "m/s", v,
-        "Change km to m first (× 1000). Then v² = u² + 2as with u = 0, and take the square root.",
+        "Change km to m first (× 1000).\nThen use v² = u² + (2 × a × s), starting from rest, and take the square root.",
         ["v² = u² + 2as", "unit conversion"], wrong_from=["Math.sqrt(2*a*km)", "2*a*km*1000", "Math.sqrt(a*km*1000)", "2*a*km", "Math.sqrt(2*a*km*100)"])
 
 # ---- S4 Spot the error practice ----
@@ -318,15 +318,15 @@ spot("S4-61", "P1.6", 2, "A train speeds up from 10 m/s to 34 m/s in 2.0 minutes
       o("t = 2.0 × 3600 = 7200 s", why="3600 s is one hour. One minute is 60 s, so 2.0 minutes = 120 s."),
       o("t = 2.0 ÷ 60 = 0.033 s", why="That changes seconds into minutes. To change minutes into seconds, multiply by 60: 120 s."),
       o("t = 2.0 ÷ 3600 = 0.00056 s", why="That divides, and uses the seconds in an hour. One minute is 60 s, so multiply: 2.0 × 60 = 120 s.")],
-     "A minute is 60 s, not 100 s, so 2.0 minutes = 120 s. a = (34 − 10) ÷ 120 = 0.20 m/s².", ["acceleration", "unit conversion"], carried=[1, 3, 4], practice=True)
+     "A minute is 60 s, not 100 s.\nt = 2.0 × 60\nt = 120 s\na = (v − u) ÷ t\na = (34 − 10) ÷ 120\na = 0.20 m/s²", ["acceleration", "unit conversion"], carried=[1, 3, 4], practice=True)
 
 spot("S4-62", "P1.10", 2, "A cyclist moving at 10 m/s accelerates at 2.0 m/s² over 24 m. A student calculates her final speed.",
-     ["v² = u² + 2as", "v² = 10² + 2 × 2.0 × 24", "v² = 20 + 96", "v² = 116", "v = 10.8 m/s"], 2,
+     ["v² = u² + (2 × a × s)", "v² = 10² + (2 × 2.0 × 24)", "v² = 20 + 96", "v² = 116", "v = 10.8 m/s"], 2,
      [o("v² = 100 + 96", True),
-      o("v² = 100 + 48", why="10² = 100 is now right, but 2 × 2.0 × 24 = 96: the 2 has been left out."),
-      o("v² = 20 + 48", why="Squaring means multiplying a number by itself: 10² = 10 × 10 = 100. And 2 × 2.0 × 24 = 96."),
+      o("v² = 100 + 48", why="10² is 100, which is now right, but 2 × 2.0 × 24 = 96: the 2 has been left out."),
+      o("v² = 20 + 48", why="Squaring means multiplying a number by itself, so 10² is 100. And 2 × 2.0 × 24 = 96."),
       o("v² = 10 + 96", why="10² is 10 × 10 = 100, not 10.")],
-     "10² means 10 × 10 = 100, not 10 × 2. v² = 100 + 96 = 196, so v = 14 m/s.", ["v² = u² + 2as"], carried=[3, 4], practice=True)
+     "10² means 10 × 10, which is 100, not 10 × 2.\nv² = 100 + 96\nv² = 196\nv = 14 m/s", ["v² = u² + 2as"], carried=[3, 4], practice=True)
 
 spot("S4-63", "P1.6", 2, "A cyclist accelerates from 2.0 m/s to 8.0 m/s at 1.5 m/s². A student works out how long this takes.",
      ["a = (v − u) ÷ t", "1.5 = (8.0 − 2.0) ÷ t", "t = (8.0 − 2.0) × 1.5", "t = 9.0 s"], 2,
@@ -334,7 +334,7 @@ spot("S4-63", "P1.6", 2, "A cyclist accelerates from 2.0 m/s to 8.0 m/s at 1.5 m
       o("t = 1.5 ÷ (8.0 − 2.0)", why="That is upside down. Multiply both sides by t, then divide by 1.5: t = (8.0 − 2.0) ÷ 1.5."),
       o("t = (8.0 + 2.0) ÷ 1.5", why="Dividing by 1.5 is right, but the change in velocity is 8.0 − 2.0, as in line 2."),
       o("t = 1.5 ÷ (8.0 + 2.0)", why="Two slips: the change in velocity is 8.0 − 2.0, and it goes on top: t = (8.0 − 2.0) ÷ 1.5.")],
-     "a = (v − u) ÷ t, so 1.5 = (8.0 − 2.0) ÷ t. Multiply both sides by t, then divide by 1.5: t = 6.0 ÷ 1.5 = 4.0 s.", ["acceleration", "rearranging"], carried=[3], practice=True, not_with=["S4-06"])
+     "Multiply both sides by t, then divide by 1.5.\na = (v − u) ÷ t\n1.5 = (8.0 − 2.0) ÷ t\nt = (8.0 − 2.0) ÷ 1.5\nt = 4.0 s", ["acceleration", "rearranging"], carried=[3], practice=True, not_with=["S4-06"])
 
 spot("S4-64", "P1.6", 3, "A car moving at 6.0 m/s accelerates at 1.5 m/s² for 8.0 s. A student calculates its final velocity.",
      ["a = (v − u) ÷ t", "1.5 = (v − 6.0) ÷ 8.0", "v − 6.0 = 1.5 × 8.0", "v = 1.5 × 8.0", "v = 12 m/s"], 3,
@@ -342,7 +342,7 @@ spot("S4-64", "P1.6", 3, "A car moving at 6.0 m/s accelerates at 1.5 m/s² for 8
       o("v = 6.0 − (1.5 × 8.0)", why="Moving − 6.0 to the other side changes it into + 6.0: v = 6.0 + (1.5 × 8.0)."),
       o("v = 6.0 + (1.5 ÷ 8.0)", why="Adding 6.0 is right, but line 3 has 1.5 × 8.0, not 1.5 ÷ 8.0."),
       o("v = 6.0 − (1.5 ÷ 8.0)", why="Two slips: the 6.0 is added (v = 6.0 + ...), and line 3 has 1.5 × 8.0.")],
-     "1.5 × 8.0 is only the change in velocity (12 m/s). Add the starting velocity: v = 6.0 + 12 = 18 m/s.", ["acceleration", "change in velocity"], carried=[4], practice=True)
+     "1.5 × 8.0 is only the change in velocity (12 m/s). Add the starting velocity.\nv = 6.0 + 12\nv = 18 m/s", ["acceleration", "change in velocity"], carried=[4], practice=True)
 
 # =====================================================================
 # S5 Velocity-time graphs
@@ -420,7 +420,7 @@ twotier("S5-06", "P1.7", 2, "The velocity-time graph shows two cars, A (solid li
          o("It reaches the higher velocity.", why="The highest velocity doesn't decide the acceleration. The gradient of the line does.", sup="Car B"),
          o("It speeds up for the longer time.", why="Speeding up for longer doesn't mean a bigger acceleration. Compare the gradients.", sup="Car B"),
          o("Both lines are straight and start at zero.", why="Straight lines mean each acceleration is constant. Their gradients still differ.", sup="They have the same acceleration")],
-        "The gradient of a velocity-time graph is the acceleration. A: 20 ÷ 10 = 2 m/s². B: 30 ÷ 20 = 1.5 m/s². The steeper line has the greater acceleration.",
+        "The gradient of a velocity-time graph is the acceleration.\nA: 20 ÷ 10 = 2 m/s²\nB: 30 ÷ 20 = 1.5 m/s²\nThe steeper line has the greater acceleration.",
         ["velocity-time graph", "gradient", "acceleration"], not_with=["S5-14"],
         graph=dict(VT, xmax=25, xstep=5, ymax=35, ystep=5, lines=[dict(pts=[[0, 0], [10, 20]], label="A"), dict(pts=[[0, 0], [20, 30]], label="B")]))
 
@@ -466,7 +466,7 @@ typed("S5-10", "P1.8", 1, "What does the gradient of a velocity-time graph repre
        "how fast the speed changes", "the change in speed per second", "how quickly the velocity changes with time"],
       ["constant acceleration", "zero acceleration", "acceleration divided by time", "deceleration", "velocity", "speed", "distance", "distance travelled", "the speed", "area", "time", "force", "rate of change of distance", "change in distance over time",
        "not acceleration", "velocity of the object", "speed of the object", "rate of change of displacement", "change in distance per second", "how fast it goes", "terminal acceleration"],
-      "Gradient = change in velocity ÷ time = acceleration. Above the time axis, a steeper line means a greater acceleration and a line sloping down means slowing down.",
+      "Gradient = change in velocity ÷ time, which is the acceleration. Above the time axis, a steeper line means a greater acceleration and a line sloping down means slowing down.",
       ["gradient", "acceleration", "velocity-time graph"],
       rw={"velocity": "Velocity is read from the height of the line. The gradient tells you how fast the velocity changes: the acceleration.",
           "the velocity": "Velocity is read from the height of the line. The gradient tells you how fast the velocity changes: the acceleration.",
@@ -494,7 +494,7 @@ for u, t0, v1, t1, b in [(0, 0, 20, 4, 0), (0, 0, 15, 5, 0), (0, 0, 20, 8, 0), (
                          (10, 4, 30, 14, 2), (5, 6, 20, 10, 2), (15, 2, 30, 12, 2), (10, 4, 25, 10, 2), (5, 4, 25, 8, 2)]:
     v.append({"u": u, "t0": t0, "v1": v1, "t1": t1, "answer": r6((v1 - u) / (t1 - t0)), "_b": b})
 numeric("S5-11", "P1.8", 1, "The graph shows how the velocity of a car changes. What is its acceleration between {t0} s and {t1} s?", "m/s²", v,
-        "Acceleration = gradient = change in velocity ÷ change in time. Read the velocity and the time at both ends of the sloping section and subtract.",
+        "The acceleration is the gradient: change in velocity ÷ change in time. Read the velocity and the time at both ends of the sloping section and subtract.",
         ["gradient", "acceleration", "velocity-time graph"], wrong_from=["v1/t1", "(v1-u)/t1", "(v1-u)*(t1-t0)", "(t1-t0)/(v1-u)", "v1/(t1-t0)"],
         graph=dict(VT, xmax=20, xstep=2, ymax=35, ystep=5, lines=[dict(pts=[[0, "{u}"], ["{t0}", "{u}"], ["{t1}", "{v1}"], [20, "{v1}"]])]))
 _split_by("S5-11", notes=("from rest at 0 s", "from a moving start", "a later section"))
@@ -504,7 +504,7 @@ for _it in items:
 
 v = [{"v1": v1, "t1": t1, "t2": t2, "answer": r6(-v1 / (t2 - t1))} for v1, t1, t2 in [(30, 4, 10), (30, 10, 20), (15, 8, 18), (20, 6, 14), (10, 12, 20)]]
 numeric("S5-12", "P1.8", 2, "The graph shows a car slowing down to a stop. Calculate its acceleration between {t1} s and {t2} s.", "m/s²", v,
-        "Gradient = change in velocity ÷ change in time = (0 − starting velocity) ÷ time taken. The velocity falls, so the acceleration is negative. Examiners do not accept a positive value here.",
+        "Gradient = change in velocity ÷ change in time, here (0 − starting velocity) ÷ time taken. The velocity falls, so the acceleration is negative. Examiners do not accept a positive value here.",
         ["gradient", "acceleration", "deceleration"], wrong_from=["v1/(t2-t1)", "v1/t2", "-v1/t2", "(t2-t1)/v1", "-v1*(t2-t1)"],
         graph=dict(VT, xmax=20, xstep=2, ymax=35, ystep=5, lines=[dict(pts=[[0, "{v1}"], ["{t1}", "{v1}"], ["{t2}", 0], [20, 0]])]))
 
@@ -530,7 +530,7 @@ spot("S5-15", "P1.8", 2, "A velocity-time graph is a straight line from 4 m/s at
       o("a = 28 ÷ 8", why="Velocity ÷ time is the right way up, but use the change in velocity: the line starts at 4 m/s, so 28 − 4 = 24 m/s."),
       o("a = 8 ÷ 28", why="The change in velocity is 24 m/s, as in line 3. The real error is the order: change in velocity ÷ change in time."),
       o("a = 24 × 8", why="The gradient is a division: change in velocity ÷ change in time.")],
-     "Gradient = change in velocity ÷ change in time = 24 ÷ 8 = 3.0 m/s². The student's division is upside down.",
+     "Gradient = change in velocity ÷ change in time.\na = 24 ÷ 8\na = 3.0 m/s²\nThe student's division is upside down.",
      ["gradient", "acceleration"], carried=[6], not_with=["S5-10"])
 
 multi("S5-16", "P1.7", 2, "A student has a velocity-time graph for a cyclist. Which of these can be found from the graph alone? Choose all that apply.",
@@ -586,7 +586,7 @@ _split_by("S5-18", notes=("triangle", "trapezium (moving start)", "whole journey
 
 v = [{"n": n, "dv": dv, "dt": dt, "answer": r6(n * dv * dt)} for n, dv, dt in [(9, 2, 5), (12, 5, 2), (14, 2, 10), (8, 0.5, 4), (11, 2, 2), (10, 4, 5)]]
 numeric("S5-19", "P1.9", 2, "The area under a curved velocity-time graph is about {n} large squares. On this graph, each large square is {dv} m/s high and {dt} s wide. Estimate the distance travelled.", "m", v,
-        "One large square stands for (velocity) × (time) = a distance. Distance = number of squares × the distance one square stands for.",
+        "One large square stands for (velocity) × (time), which is a distance. Distance = number of squares × the distance one square stands for.",
         ["area", "distance"], wrong_from=["n*dv", "n*dt", "n*dv/dt", "n*dt/dv", "dv*dt", "n+dv*dt"])
 
 twotier("S5-20", "P1.9", 2,
@@ -600,7 +600,7 @@ twotier("S5-20", "P1.9", 2,
          o("Her speed is 8.0 m/s, so the area is a 5.0 × 8.0 rectangle.", why="Her speed rises from 0 to 8.0 m/s, so the area is a triangle, not a rectangle: ½ × 5.0 × 8.0.", sup="40 m"),
          o("Distance is speed × time, and her speed is 8.0 m/s.", why="Her speed is only 8.0 m/s at the end. Use the area under the graph, a triangle.", sup="40 m"),
          o("Distance is the gradient of the graph: 8.0 ÷ 5.0.", why="The gradient gives the acceleration. Distance is the area under the line.", sup="1.6 m")],
-        "Distance = area under the velocity-time graph = ½ × 5.0 × 8.0 = 20 m. Multiplying the final speed by the time is a common exam mistake.",
+        "Distance = area under the velocity-time graph\n= ½ × 5.0 × 8.0\n= 20 m\nMultiplying the final speed by the time is a common exam mistake.",
         ["area", "distance", "velocity-time graph"])
 
 mcq("S5-21", "P1.9", 1, "Which feature of a velocity-time graph gives the distance travelled?",
@@ -617,7 +617,7 @@ spot("S5-22", "P1.9", 2, "A bus accelerates steadily from rest to 12 m/s in 8.0 
       o("Area = height ÷ base", why="Height ÷ base is the gradient of the line: the acceleration, not the distance."),
       o("Area = ½ × height ÷ base", why="Dividing gives a gradient, not an area. A triangle's area is ½ × base × height."),
       o("Area = ½ × (base + height)", why="A time can't be added to a velocity. A triangle's area is ½ × base × height.")],
-     "The shape under the line is a triangle, so distance = ½ × 8.0 × 12 = 48 m. Using base × height finds the whole rectangle and doubles the answer.",
+     "The shape under the line is a triangle.\nDistance = ½ × 8.0 × 12\n= 48 m\nUsing base × height finds the whole rectangle and doubles the answer.",
      ["area", "distance"], carried=[3, 4])
 
 # ---- S5 Spot the error practice ----
@@ -639,7 +639,7 @@ spot("S5-62", "P1.9", 2, "A car's velocity-time graph is a straight line from 5 
       o("Rectangle = ½ × 10 × 5", why="The height of 5 m/s is now right, but a rectangle's area is base × height, with no ½."),
       o("Rectangle = 10 × 20", why="20 m/s is the height of the triangle. The rectangle under it runs from 0 to 5 m/s."),
       o("Rectangle = ½ × 10 × 20", why="Two slips: the rectangle is only 5 m/s high, and its area has no ½.")],
-     "The rectangle runs from 0 up to 5 m/s, so its area is 10 × 5 = 50 m. Distance = 100 + 50 = 150 m (the same as ½ × (5 + 25) × 10). Using 25 m/s instead of 5 m/s as the rectangle's height adds an extra 10 × 20 = 200 m.",
+     "The rectangle runs from 0 up to 5 m/s.\nRectangle = 10 × 5\n= 50 m\nDistance = 100 + 50\n= 150 m\nThat is the same as ½ × (5 + 25) × 10. Using 25 m/s instead of 5 m/s as the rectangle's height adds an extra 10 × 20 = 200 m.",
      ["area", "distance"], carried=[5, 6, 7], practice=True, not_with=["S5-18"])
 
 spot("S5-63", "P1.8", 3, "A velocity-time graph is curved. At 4.0 s the velocity is 12 m/s. A student finds the acceleration at 4.0 s.",
@@ -655,9 +655,9 @@ spot("S5-64", "P1.9", 2, "A train's velocity-time graph shows it moving at a ste
      ["Distance = area under the line", "Distance = height × width", "= 20 × 3", "= 60 m"], 2,
      [o("= 20 × 180", True),
       o("= 20 ÷ 180", why="The area of a rectangle is height × width: multiply."),
-      o("= 20 × 10 800", why="10 800 s is 3 hours. 3 minutes = 3 × 60 = 180 s."),
+      o("= 20 × 10 800", why="10 800 s is 3 hours. 3 minutes is 3 × 60 = 180 s."),
       o("= 20 ÷ 10 800", why="Two slips: the area is height × width, and 3 minutes is 180 s, not 10 800 s.")],
-     "The velocity is in m/s, so the time must be in seconds: 3 minutes = 180 s. Distance = 20 × 180 = 3600 m.",
+     "The velocity is in m/s, so the time must be in seconds.\n3 minutes = 3 × 60\n= 180 s\nDistance = 20 × 180\n= 3600 m",
      ["area", "distance", "unit conversion"], carried=[3], practice=True)
 
 # =====================================================================

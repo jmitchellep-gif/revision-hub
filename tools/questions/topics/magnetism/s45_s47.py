@@ -1100,7 +1100,7 @@ numeric("S47-10", "P6.8", 1, WIRE_STEM + " Use the graph to find the magnetic fi
 
 numeric("S47-12", "P6.8", 3, WIRE_STEM + " The student moves the sensor to {d} cm from the wire, beyond the graph. Use the pattern in the results to predict the field there.", "µT",
         [{"d": d, "answer": b} for d, b in [(12, 10), (15, 8), (16, 7.5), (20, 6), (24, 5), (25, 4.8), (30, 4), (48, 2.5)]],
-        "Field × distance is the same for every reading: 120 µT × 1 cm = 60 µT × 2 cm = 12 µT × 10 cm = 120. So at {d} cm the field is 120 ÷ {d} = {answer} µT.",
+        "Field × distance is the same for every reading.\n120 × 1 = 120\n60 × 2 = 120\n12 × 10 = 120\nSo at {d} cm:\nfield × {d} = 120\nfield = 120 ÷ {d}\nfield = {answer} µT",
         ["magnetic field", "field strength"], wrong_from=["12 - (d - 10)", "12 - 0.5*(d - 10)", "120/(d*d)", "240/d"], graph=WIRE, not_with=["S47-09", "S47-10"])
 
 cols("S47-11", "P6.8", 2, "A student investigates how the magnetic field around a long, straight wire depends on the distance from the wire. Choose one answer in each column.",

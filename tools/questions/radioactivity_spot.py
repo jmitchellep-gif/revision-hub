@@ -19,7 +19,7 @@ sp("S51-61", "P7.2", 1, "A student works out the particles in [[23|11|X]].",
    [o("Neutrons = 12", True), o("Neutrons = 11", why="11 is the atomic number: the number of protons. The neutrons are the rest of the mass number: 23 − 11 = 12."),
     o("Neutrons = 34", why="That is 23 + 11. The mass number already includes the 11 protons, so take them away: 23 − 11 = 12."),
     o("Neutrons = 1", why="That is 23 − 11 − 11, taking the electrons away too. Electrons are not in the nucleus, so the mass number doesn't count them: 23 − 11 = 12.")],
-   "The mass number (23) counts protons and neutrons, so neutrons = 23 − 11 = 12.", ["mass number", "neutron"], carried=[3, 4])
+   "The mass number (23) counts protons and neutrons.\nneutrons = 23 − 11\nneutrons = 12", ["mass number", "neutron"], carried=[3, 4])
 sp("S51-62", "P7.3", 2, "A student explains why [[12|6|X]] and [[14|6|X]] are isotopes.",
    ["Both have atomic number 6.", "Their mass numbers are 12 and 14.", "So the second nucleus has two more protons.", "So they are isotopes of the same element."], 2,
    [o("So the second nucleus has two more neutrons.", True),
@@ -88,8 +88,8 @@ sp("S53-63", "P7.8", 2, "A student works out the numbers A and Z of the particle
    [o("Atomic numbers: 27 = 28 + Z", True),
     o("Atomic numbers: 27 = 28 − Z", why="Everything on the right of the arrow is added together: 27 = 28 + Z. Z can be negative."),
     o("Atomic numbers: 60 = 28 + Z", why="60 is the mass number. On the left the atomic number is 27, so 27 = 28 + Z."),
-    o("Atomic numbers: 27 + 28 = Z", why="P is on the right, with the new nucleus, so 27 = 28 + Z. That gives Z = 27 − 28 = −1.")],
-   "P is on the right of the arrow with the new nucleus, so 27 = 28 + Z and Z = 27 − 28 = −1. Mass number 0 and −1 below: a beta particle, [[0|−1|β]].", ["beta particle", "balance"], carried=[3, 4])
+    o("Atomic numbers: 27 + 28 = Z", why="P is on the right, with the new nucleus, so 27 = 28 + Z. That gives Z as 27 − 28, which is −1.")],
+   "P is on the right of the arrow with the new nucleus.\n27 = 28 + Z\nZ = 27 − 28\nZ = −1\nMass number 0 and −1 below: a beta particle, [[0|−1|β]].", ["beta particle", "balance"], carried=[3, 4])
 sp("S53-64", "P7.7", 1, "A student describes the effect of each radiation on a nucleus.",
    ["Alpha: mass number down 4, atomic number down 2", "Beta: mass number same, atomic number up 1", "Gamma: mass number down 1, atomic number same", "Neutron: mass number down 1, atomic number same"], 2,
    [o("Gamma: mass number same, atomic number same", True),
@@ -113,16 +113,16 @@ sp("S54-62", "P7.10", 2, "A student corrects a reading for background. The backg
 sp("S54-63", "P7.9", 1, "A student describes how ionising radiation is detected.",
    ["Exposed photographic film is darker once developed.", "So workers wear film badges to check their dose.", "A Geiger-Müller detector can only detect gamma rays.", "It is joined to a counter."], 2,
    [o("A Geiger-Müller detector can detect alpha, beta and gamma.", True),
-    o("A Geiger-Müller detector can detect alpha, beta and radio waves.", why="Radio waves are not ionising, so the detector doesn't count them. It detects alpha, beta and gamma."),
-    o("A Geiger-Müller detector can detect alpha, beta and microwaves.", why="Microwaves are not ionising, so the detector doesn't count them. It detects alpha, beta and gamma."),
-    o("A Geiger-Müller detector can detect alpha, beta and infrared.", why="Infrared is not ionising, so the detector doesn't count it. It detects alpha, beta and gamma.")],
+    o("A Geiger-Müller detector can only detect alpha and beta.", why="Gamma is ionising too, so the detector counts it as well: alpha, beta and gamma."),
+    o("A Geiger-Müller detector can only detect alpha particles.", why="Beta and gamma also ionise the gas in the tube, so it detects all three: alpha, beta and gamma."),
+    o("A Geiger-Müller detector can detect all electromagnetic waves.", why="Only ionising radiation is counted. Radio waves, microwaves and light are not ionising. It detects alpha, beta and gamma.")],
    "A Geiger-Müller detector detects all three ionising radiations: alpha, beta and gamma.", ["Geiger-Müller detector", "ionising"])
 sp("S54-64", "P7.10", 2, "A student measures the background count rate in counts per minute.",
    ["Count in 5 minutes = 95", "Background count rate = 95 × 5", "= 475 counts per minute"], 1,
    [o("Background count rate = 95 ÷ 5", True), o("Background count rate = 95 ÷ 300", why="Dividing by 300 seconds gives counts per second. For counts per minute, divide by 5 minutes."),
     o("Background count rate = 95 ÷ 60", why="The count took 5 minutes, not 60 seconds. Divide by the 5 minutes."),
     o("Background count rate = 5 ÷ 95", why="That is upside down. Count rate = count ÷ time: 95 ÷ 5.")],
-   "Count rate = count ÷ time: 95 ÷ 5 = 19 counts per minute.", ["background", "count rate"], carried=[2])
+   "Count rate = count ÷ time\n= 95 ÷ 5\n= 19 counts per minute", ["background", "count rate"], carried=[2])
 
 # ---------------- S55 Activity and half-life ----------------
 sp("S55-61", "P7.13", 2, "A source has an activity of 640 Bq and a half-life of 2 hours. A student works out its activity after 6 hours.",
@@ -190,7 +190,7 @@ sp("S57-62", "P7.19", 2, "A student finds how many neutrons are released: [[235|
    [o("Total mass number before = 235 + 1", True), o("Total mass number before = 235 + 0", why="0 is the neutron's atomic number. Its mass number is 1."),
     o("Total mass number before = 235 + 92", why="92 is uranium's atomic number. Its protons are already counted in 235."),
     o("Total mass number before = 235 − 92", why="That is the number of neutrons in U-235. You need the total mass number before: 235 + 1.")],
-   "Include the neutron that is absorbed: 235 + 1 = 236. Then 236 − 233 = 3 neutrons are released.", ["fission", "mass number"], carried=[3, 4])
+   "Include the neutron that is absorbed.\ntotal before = 235 + 1\n= 236\nneutrons released = 236 − 233\n= 3", ["fission", "mass number"], carried=[3, 4])
 sp("S57-63", "P7.18", 2, "A student explains where fission energy goes.",
    ["The U-235 nucleus splits.", "Energy is released.", "It is released as light energy of the fission products.", "This heats the water in the reactor."], 2,
    [o("It is released as kinetic energy of the fission products.", True),

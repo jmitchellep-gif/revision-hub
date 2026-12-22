@@ -72,6 +72,12 @@ def texts_of_item(it):
         yield "option", o.get("t", ""); yield "why", o.get("why", "")
     for k, l in enumerate(it.get("lines", []) or []):
         yield "line %d" % (k + 1), l
+    for part in ("tier1", "tier2"):
+        for o in (it.get(part) or {}).get("options", []) or []:
+            yield "part option", o.get("t", ""); yield "why", o.get("why", "")
+    for c in it.get("columns", []) or []:
+        for o in c.get("options", []) or []:
+            yield "column option", o.get("t", ""); yield "why", o.get("why", "")
     fx = it.get("fix") or {}
     for o in fx.get("options", []) or []:
         yield "fix option", o.get("t", ""); yield "fix why", o.get("why", "")
@@ -86,6 +92,11 @@ def main():
             for where, t in texts_of_item(it):
                 for hit in rearranged(str(t)):
                     found.append((topic, "question", it["id"], where, hit))
+                if where in ("feedback", "why", "fix why", "option", "fix option", "part option", "column option") and "--no-lines" not in sys.argv:
+                    # a chain of steps run along one line (separate statements such as "A: 80 ÷ 200 = 40%. B: ..." are fine)
+                    for ln in re.split(r"\n|(?<=[.;%])\s+|,\s|\sand\s|\sbut\s", str(t)):
+                        if len(re.findall(r"\s=\s", ln)) >= 2:
+                            found.append((topic, "question", it["id"], where, "one step per line: " + ln[:90]))
                 for hit in unbracketed(str(t)):
                     found.append((topic, "question", it["id"], where, "needs brackets: " + hit))
     for f in sorted(glob.glob("tools/questions/topics/*/learn_*.json")):

@@ -297,7 +297,7 @@ twotier("S43-14", "P5.19", 3, "A gas is at 17 °C. It is heated until the averag
          o("The Celsius temperature doubles, because 0 °C means zero energy.", why="At 0 °C (273 K) the molecules still move fast. Their energy is zero only at absolute zero, 0 K, so it is the kelvin temperature that doubles.", sup="34 °C"),
          o("580 K and 580 °C are the same temperature, because the degrees are the same size.", why="The degrees are the same size, but the two scales start at different zeros: 580 K is 580 − 273 = 307 °C.", sup="580 °C"),
          o("Energy is proportional to temperature, so any temperature scale works.", why="Only a scale that starts at absolute zero works. The energy is proportional to the kelvin temperature, not the Celsius temperature.", sup="34 °C")],
-        "The average kinetic energy is proportional to the kelvin temperature, so the kelvin temperature must double: 17 °C = 290 K, and 2 × 290 = 580 K. Change back to °C: 580 − 273 = 307 °C.",
+        "The average kinetic energy is proportional to the kelvin temperature, so the kelvin temperature must double.\n17 °C = 290 K\n2 × 290 = 580 K\nChange back to °C.\n580 − 273 = 307 °C",
         ["kelvin", "kinetic energy", "proportional"], not_with=["S43-12", "S43-13", "S43-17", "S43-18", "S43-10", "S43-20"])
 
 twotier("S43-15", "P5.19", 2, "Air in a sealed syringe is pushed slowly to half its volume. Its temperature stays at 20 °C the whole time.",
@@ -335,7 +335,7 @@ multi("S43-17", "P5.19", 3, "A gas is heated. Which of these changes double the 
        o("From 20 °C to 40 °C", why="In kelvin that is 293 K to 313 K, a rise of only about 7%."),
        o("From 300 K to 600 °C", why="600 °C is 873 K, so the kelvin temperature has nearly tripled, not doubled."),
        o("From 100 K to 200 °C", why="200 °C is 473 K, so the kelvin temperature has gone up nearly five times, not doubled.")],
-      "The average kinetic energy is proportional to the kelvin temperature, so it doubles when the kelvin temperature doubles. 27 °C = 300 K and 327 °C = 600 K; −73 °C = 200 K and 127 °C = 400 K.",
+      "The average kinetic energy is proportional to the kelvin temperature, so it doubles when the kelvin temperature doubles.\n27 °C = 300 K\n327 °C = 600 K\n−73 °C = 200 K\n127 °C = 400 K",
       ["kinetic energy", "kelvin", "proportional"], not_with=["S43-10", "S43-14", "S43-13"])
 
 spot("S43-18", "P5.19", 2, "A gas is heated from 27 °C to 87 °C. A student works out how many times greater the average kinetic energy of its molecules becomes.",
@@ -344,7 +344,7 @@ spot("S43-18", "P5.19", 2, "A gas is heated from 27 °C to 87 °C. A student wor
       o("Ratio = 300 ÷ 360", why="That is the wrong way up: the energy at the end goes on top, so 360 ÷ 300 = 1.2."),
       o("Ratio = 360 ÷ 27", why="Both temperatures must be in kelvin. 27 °C is 300 K, so 360 ÷ 300 = 1.2."),
       o("Ratio = 27 ÷ 360", why="Both temperatures must be in kelvin, and the energy at the end goes on top: 360 ÷ 300 = 1.2.")],
-     "Change both temperatures to kelvin: 27 + 273 = 300 K and 87 + 273 = 360 K. The ratio is 360 ÷ 300 = 1.2. Dividing Celsius values is the classic mistake.",
+     "Change both temperatures to kelvin.\nT₁ = 27 + 273\n= 300 K\nT₂ = 87 + 273\n= 360 K\nRatio = 360 ÷ 300\n= 1.2\nDividing Celsius values is the classic mistake.",
      ["kelvin", "kinetic energy", "proportional"], carried=[2], not_with=["S43-12", "S43-13", "S43-10", "S43-14"])
 
 v = []
@@ -362,7 +362,7 @@ mcq("S43-20", "P5.19", 3, "Gas A is at 0 °C. Gas B, the same gas, is at 273 °C
      o("B's is 273 times A's", why="0 °C isn't zero energy: it is 273 K. 273 °C is 546 K, which is twice 273 K, so B's is twice A's."),
      o("A's is zero, so only B's molecules move", why="At 0 °C (273 K) the molecules are still moving fast. Zero kinetic energy would need absolute zero, −273 °C."),
      o("B's is the same as A's", why="B is hotter: 546 K against 273 K. The average kinetic energy is proportional to the kelvin temperature, so B's is twice A's.")],
-    "Change to kelvin: 0 °C = 273 K and 273 °C = 546 K. The kelvin temperature has doubled, so the average kinetic energy doubles. 0 °C isn't zero energy.",
+    "Change to kelvin.\n0 °C = 273 K\n273 °C = 546 K\nThe kelvin temperature has doubled, so the average kinetic energy doubles. 0 °C isn't zero energy.",
     ["kelvin", "kinetic energy", "proportional"], not_with=["S43-13"])
 
 # ---- S43 Spot the error practice ----
@@ -382,7 +382,7 @@ spot("S43-62", "P5.19", 2, "A gas is heated from 27 °C to 227 °C. A student wo
       o("Average kinetic energy is proportional to the square of the temperature in °C.", why="It is directly proportional to the kelvin temperature: 500 ÷ 300 = 1.67."),
       o("Average speed is proportional to the temperature in °C.", why="The rule links the average kinetic energy (not the speed) to the kelvin temperature (not °C)."),
       o("Average speed is proportional to the temperature in K.", why="It is the average kinetic energy, not the average speed, that is proportional to the kelvin temperature.")],
-     "The average kinetic energy is proportional to the kelvin temperature. 27 °C = 300 K and 227 °C = 500 K, so the ratio is 500 ÷ 300 = 1.67.",
+     "The average kinetic energy is proportional to the kelvin temperature.\n27 °C = 300 K\n227 °C = 500 K\nRatio = 500 ÷ 300\n= 1.67",
      ["kelvin", "kinetic energy", "proportional"], carried=[1, 2], practice=True)
 
 spot("S43-63", "P5.19", 3, "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 27 °C. A student calculates it at 327 °C.",
@@ -390,8 +390,8 @@ spot("S43-63", "P5.19", 3, "The average kinetic energy of the molecules in a gas
      [o("New average kinetic energy = 6.2 × 10⁻²¹ × 600 ÷ 300", True),
       o("New average kinetic energy = 6.2 × 10⁻²¹ × 327 ÷ 27", why="The temperatures are already in kelvin on the lines above. Use them: 600 ÷ 300."),
       o("New average kinetic energy = 6.2 × 10⁻²¹ × (600 − 300)", why="The energy is proportional to the kelvin temperature, so multiply by the ratio 600 ÷ 300, not by the rise in temperature."),
-      o("New average kinetic energy = 6.2 × 10⁻²¹ × 300 × 600", why="The energy changes by the factor T₂ ÷ T₁ = 600 ÷ 300 = 2.")],
-     "The gas is hotter, so the energy must go up: new energy = 6.2 × 10⁻²¹ × 600 ÷ 300 = 1.24 × 10⁻²⁰ J. An answer smaller than the starting energy for a heated gas should look wrong.",
+      o("New average kinetic energy = 6.2 × 10⁻²¹ × 300 × 600", why="The energy changes by the factor T₂ ÷ T₁, which is 600 ÷ 300 = 2.")],
+     "The gas is hotter, so the energy must go up.\nNew energy = 6.2 × 10⁻²¹ × 600 ÷ 300\n= 1.24 × 10⁻²⁰ J\nAn answer smaller than the starting energy for a heated gas should look wrong.",
      ["kinetic energy", "kelvin"], carried=[5], practice=True)
 
 spot("S43-64", "P5.18", 2, "A student explains what happens to the air in a sealed can when it is put in a freezer.",
@@ -595,7 +595,7 @@ cols("S44-12", "P5.21", 1, "Which equation should be used for each situation? Ch
         o("p₁ ÷ T₁ = p₂ ÷ T₂", why="The temperature stays the same while the volume changes. Use p₁V₁ = p₂V₂."),
         o("p₁T₁ = p₂T₂", why="The temperature stays the same while the volume changes. Use p₁V₁ = p₂V₂."),
         o("p₁ ÷ V₁ = p₂ ÷ V₂", why="A smaller volume gives a larger pressure, so p × V stays constant, not p ÷ V.")])],
-     "Constant volume, changing temperature: p₁ ÷ T₁ = p₂ ÷ T₂ (kelvin). Constant temperature, changing volume: p₁V₁ = p₂V₂. Both need a fixed mass of gas.",
+     "Constant volume, changing temperature: p₁ ÷ T₁ = p₂ ÷ T₂ (kelvin).\nConstant temperature, changing volume: p₁V₁ = p₂V₂. Both need a fixed mass of gas.",
      ["pressure", "volume", "kelvin"], not_with=["S44-15", "S44-17", "S44-22"])
 
 typed("S44-13", "P5.21", 1, "Before you use p₁ ÷ T₁ = p₂ ÷ T₂, which unit must the temperatures be in?", "One word",
@@ -648,10 +648,10 @@ multi("S44-15", "P5.21", 2, "Which of these must be true for p₁ ÷ T₁ = p₂
 spot("S44-16", "P5.21", 3, "A sealed, rigid can holds gas at 100 kPa and 17 °C. A student calculates the temperature at which its pressure would be 150 kPa.",
      ["T₁ = 17 + 273", "= 290 K", "p₁ ÷ T₁ = p₂ ÷ T₂", "100 ÷ 290 = 150 ÷ T₂", "T₂ = 100 × 290 ÷ 150", "T₂ = 193 K"], 4,
      [o("T₂ = 150 × 290 ÷ 100", True),
-      o("T₂ = 100 × 150 ÷ 290", why="Check the units: kPa × kPa ÷ K is not a temperature. From 100 ÷ 290 = 150 ÷ T₂, T₂ = 150 × 290 ÷ 100."),
+      o("T₂ = 100 × 150 ÷ 290", why="Check the units: kPa × kPa ÷ K is not a temperature. From 100 ÷ 290 = 150 ÷ T₂, multiply 150 by 290, then divide by 100."),
       o("T₂ = 290 ÷ (100 × 150)", why="Multiply both sides of 100 ÷ 290 = 150 ÷ T₂ by T₂ and by 290, then divide by 100."),
       o("T₂ = 150 ÷ (100 × 290)", why="That divides 150 by both numbers. The 290 K starts underneath, so it ends up multiplying.")],
-     "Lines 1 to 4 are right. Rearranging 100 ÷ 290 = 150 ÷ T₂ gives T₂ = 150 × 290 ÷ 100 = 435 K. A higher pressure needs a higher temperature, so 193 K should have looked wrong.",
+     "Lines 1 to 4 are right.\n100 ÷ 290 = 150 ÷ T₂\nT₂ = 150 × 290 ÷ 100\nT₂ = 435 K\nA higher pressure needs a higher temperature, so 193 K should have looked wrong.",
      ["pressure", "kelvin"], carried=[5], not_with=["S44-13", "S44-14"])
 
 v = []
@@ -696,7 +696,7 @@ numeric("S44-18", "P5.22", 1, "{txt}", "{u}", v,
 _split_by("S44-18", notes=("find the pressure", "find the volume", "standard form, Pa and kPa"))
 _set("S44-18a", feedback="Put the numbers into p₁V₁ = p₂V₂, then divide both sides by V₂ to find p₂. A smaller volume gives a larger pressure.")
 _set("S44-18b", feedback="Put the numbers into p₁V₁ = p₂V₂, then divide both sides by p₂ to find V₂. A larger pressure gives a smaller volume; check your answer does that.")
-_set("S44-18c", feedback="Put both pressures in the same unit first (1 kPa = 1000 Pa). Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by p₂ to find V₂. Mixing Pa and kPa gives an answer 1000 times too big.")
+_set("S44-18c", feedback="Put both pressures in the same unit first: 1 kPa is 1000 Pa. Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by p₂ to find V₂. Mixing Pa and kPa gives an answer 1000 times too big.")
 
 v = []
 for L1, p1, L2 in [(20, 100, 8), (24, 100, 16), (15, 120, 9), (40, 90, 30), (30, 110, 22), (28, 100, 35)]:
@@ -783,7 +783,7 @@ spot("S44-25", "P5.22", 2, "Gas in a cylinder has a volume of 300 cm³ at a pres
       o("150 000 × 300 = 200 000 × V₂", why="The units now match, but 200 000 Pa is the starting pressure, so it goes with the starting volume, 300 cm³."),
       o("200 × 300 = 150 000 × V₂", why="Both pressures must be in the same unit: 200 kPa with 150 kPa, or 200 000 Pa with 150 000 Pa."),
       o("150 × 300 = 200 × V₂", why="Both pressures are in kPa now, but the starting pressure, 200 kPa, goes with the starting volume.")],
-     "Both pressures must be in the same unit: 150 kPa = 150 000 Pa. So 200 000 × 300 = 150 000 × V₂ and V₂ = 200 000 × 300 ÷ 150 000 = 400 cm³. A volume 1000 times bigger should have looked wrong.",
+     "Both pressures must be in the same unit.\n150 kPa = 150 000 Pa\np₁V₁ = p₂V₂\n200 000 × 300 = 150 000 × V₂\nV₂ = 200 000 × 300 ÷ 150 000\nV₂ = 400 cm³\nA volume 1000 times bigger should have looked wrong.",
      ["pressure", "volume", "unit conversion"], carried=[2, 3], not_with=["S44-18"])
 
 # ---- S44 Spot the error practice ----
@@ -793,7 +793,7 @@ spot("S44-61", "P5.21", 2, "A sealed, rigid can holds gas at 150 kPa and 27 °C.
       o("150 ÷ 360 = p₂ ÷ 300", why="The temperatures are now in kelvin, but the starting pressure, 150 kPa, goes with the starting temperature, 300 K."),
       o("150 ÷ 27 = p₂ ÷ 360", why="Both temperatures must be in kelvin: 27 °C is 300 K."),
       o("150 ÷ 360 = p₂ ÷ 27", why="Both temperatures must be in kelvin (27 °C is 300 K), and 150 kPa goes with the starting temperature.")],
-     "Change both temperatures to kelvin: 300 K and 360 K. So 150 ÷ 300 = p₂ ÷ 360 and p₂ = 150 × 360 ÷ 300 = 180 kPa. Using °C is the most common way marks are lost on this calculation.",
+     "Change both temperatures to kelvin: 300 K and 360 K.\np₁ ÷ T₁ = p₂ ÷ T₂\n150 ÷ 300 = p₂ ÷ 360\np₂ = 150 × 360 ÷ 300\np₂ = 180 kPa\nUsing °C is the most common way marks are lost on this calculation.",
      ["pressure", "kelvin"], carried=[2, 3], practice=True)
 
 spot("S44-62", "P5.22", 2, "Air in a syringe has a volume of 6.0 × 10⁻⁵ m³ at 100 kPa. A student calculates its pressure, in Pa, when it is squeezed to 2.0 × 10⁻⁵ m³ at constant temperature.",
@@ -802,7 +802,7 @@ spot("S44-62", "P5.22", 2, "Air in a syringe has a volume of 6.0 × 10⁻⁵ m³
       o("p₂ = 3.0 × 10⁻⁵ Pa", why="Check the size: squeezing the air to a third of its volume should triple 100 000 Pa, giving 300 000 Pa."),
       o("p₂ = 3.3 × 10⁴ Pa", why="That divides by 3. Squeezing the air makes the pressure go up: 3.0 × 10⁵ Pa."),
       o("p₂ = 3.0 × 10² Pa", why="That is the answer in kPa labelled as Pa. In pascals it is 3.0 × 10⁵ Pa.")],
-     "The volume falls to a third, so the pressure triples: 3 × 100 000 = 300 000 Pa = 3.0 × 10⁵ Pa. Powers of ten are an easy place to lose the mark; check the size of your answer.",
+     "The volume falls to a third, so the pressure triples.\np₂ = 3 × 100 000\n= 300 000 Pa\n= 3.0 × 10⁵ Pa\nPowers of ten are an easy place to lose the mark; check the size of your answer.",
      ["pressure", "volume"], practice=True)
 
 spot("S44-63", "P5.20", 2, "A student explains why the pressure of a gas falls when it expands into a larger volume at constant temperature.",
@@ -819,7 +819,7 @@ spot("S44-64", "P5.22", 2, "A gas has a volume of 40 cm³ at 100 kPa. A student 
      ["p₁ ÷ V₁ = p₂ ÷ V₂", "100 ÷ 40 = 250 ÷ V₂", "V₂ = 250 × 40 ÷ 100", "V₂ = 100 cm³"], 0,
      [o("p₁V₁ = p₂V₂", True),
       o("p₁ ÷ T₁ = p₂ ÷ T₂", why="That is for a change in temperature at constant volume. Here the temperature is constant and the volume changes."),
-      o("p₁V₂ = p₂V₁", why="That rearranges to p₁ ÷ V₁ = p₂ ÷ V₂, the same mistake: it says the volume rises with the pressure. Use p₁V₁ = p₂V₂."),
+      o("p₁V₂ = p₂V₁", why="That rearranges to p₁ ÷ V₁ = p₂ ÷ V₂, the same mistake: it says the volume rises with the pressure.\nUse p₁V₁ = p₂V₂."),
       o("p₁ + V₁ = p₂ + V₂", why="Pressure and volume are multiplied, not added: at constant temperature p × V stays the same, so p₁V₁ = p₂V₂.")],
-     "At constant temperature p × V stays the same: 100 × 40 = 250 × V₂, so V₂ = 100 × 40 ÷ 250 = 16 cm³. Raising the pressure must make the volume smaller, so 100 cm³ should have looked wrong.",
+     "At constant temperature p × V stays the same.\np₁V₁ = p₂V₂\n100 × 40 = 250 × V₂\nV₂ = 100 × 40 ÷ 250\nV₂ = 16 cm³\nRaising the pressure must make the volume smaller, so 100 cm³ should have looked wrong.",
      ["pressure", "volume"], carried=[1, 2, 3], practice=True)

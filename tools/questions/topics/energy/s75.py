@@ -628,7 +628,7 @@ for P, Ps, p, f, b in [(600, "600 MW", 2, 100, 0), (450, "450 MW", 3, 100, 0), (
     _v.append(dict(_b=b, txt=txt, P=P, Pg=P / 1000.0, p=p, f=f, answer=_r(P / (p * f / 100.0))))
 numeric("S75-34", "P4.19", 2,
         "{txt}", "turbines", _v,
-        "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit (1 GW = 1000 MW). If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
+        "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit: 1 GW is 1000 MW. If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
         ["wind farm", "power", "renewable"],
         wrong_from=["P/p", "Pg/p", "P*1000/p", "P/p*f/100", "P/(p*f)", "Pg/(p*f/100)", "P*f/100/p"])
 _split_by("S75-34", ("same unit", "GW and MW", "average output"), (2, 2, 3))

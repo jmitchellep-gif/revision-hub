@@ -55,7 +55,7 @@ mcq("S53-24", "P7.8", 2, "[[216|84|X]] decays by alpha emission to a nucleus Y. 
      o("[[216|84|X]] → [[212|80|Y]] + [[4|2|α]]", why="4 has been taken off the atomic number too. Check: 80 + 2 = 82, not 84. Alpha lowers the atomic number by 2."),
      o("[[216|84|X]] → [[212|84|Y]] + [[4|2|α]]", why="The atomic numbers don't balance: 84 + 2 = 86. The alpha particle takes 2 protons, so Y has 82."),
      o("[[216|84|X]] → [[214|80|Y]] + [[2|4|α]]", why="This balances, but the alpha particle is upside down. It is [[4|2|α]]: mass number 4 and atomic number 2.")],
-    "An alpha particle is [[4|2|α]]. Mass numbers: 216 = 212 + 4. Atomic numbers: 84 = 82 + 2. Both must balance, with the right numbers for the particle.",
+    "An alpha particle is [[4|2|α]].\nMass numbers: 216 = 212 + 4.\nAtomic numbers: 84 = 82 + 2.\nBoth must balance, with the right numbers for the particle.",
     ["nuclear equation", "alpha decay"], not_with=["S53-12", "S53-14"])
 
 spot("S53-25", "P7.8", 3, "A student works out how many alpha and beta particles are emitted as [[238|92|U]] decays to [[226|88|Ra]].",
@@ -82,7 +82,7 @@ spot("S53-26", "P7.8", 2, "A student finds how many neutrons are released when u
       o("Mass numbers: 235 + 1 = 140 + 93 + x + 1", why="x already counts every neutron released. Adding another 1 on the right counts one twice."),
       o("Mass numbers: 235 = 140 + 93 + x + 1", why="The extra 1 belongs on the left: the neutron that is absorbed. x already counts the neutrons released."),
       o("Mass numbers: 235 − 1 = 140 + 93 + x", why="The neutron is absorbed, so it adds 1 to the left-hand side: 235 + 1 = 236.")],
-     "Don't forget the neutron on the left: 235 + 1 = 236. Then 236 − 140 − 93 = 3 neutrons released.",
+     "Don't forget the neutron on the left.\n235 + 1 = 140 + 93 + x\n236 = 233 + x\nx = 236 − 233\nx = 3",
      ["nuclear equation", "fission"], carried=[3])
 _nw("S53-09", "S53-16")   # same method as S53-09; its line 1 and fix show the neutron's 1 and 0
 

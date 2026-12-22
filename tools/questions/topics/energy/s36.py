@@ -158,7 +158,7 @@ twotier("S36-07", "P4.16", 2,
          o("Its line ends higher, so it transfers more energy altogether.", why="The total energy depends on how long the motor runs. Power is the energy each second: the gradient.", sup="Motor A"),
          o("Its line goes on for longer, so it does more work altogether.", why="Running for longer adds to the total work, not to the work done each second.", sup="Motor A"),
          o("Both lines start at zero, so they transfer energy equally fast.", why="Every line starts at zero here. How fast energy is transferred is shown by the steepness.", sup="They have the same power")],
-        "Power is the energy transferred per second, so on an energy-time graph it is the gradient. A: 800 ÷ 50 = 16 W. B: 600 ÷ 25 = 24 W.",
+        "Power is the energy transferred per second, so on an energy-time graph it is the gradient.\nA: 800 ÷ 50 = 16 W\nB: 600 ÷ 25 = 24 W",
         ["power", "gradient", "rate of energy transfer"],
         graph=dict(kind="line", xlabel="time in s", ylabel="energy transferred in J", xmax=50, ymax=800, xstep=10, ystep=100,
                    lines=[dict(pts=[[0, 0], [50, 800]], label="A"), dict(pts=[[0, 0], [25, 600]], label="B")]))
@@ -171,8 +171,8 @@ mcq("S36-08", "P4.17", 2, "Which heater has the greatest power?",
     [o("A heater that transfers 2400 J in 40 s", True),
      o("A heater that transfers 6000 J in 200 s", why="It transfers the most energy, but over the longest time: 6000 ÷ 200 = 30 W."),
      o("A heater that transfers 900 J in 20 s", why="It takes the shortest time, but transfers little energy: 900 ÷ 20 = 45 W."),
-     o("A heater that transfers 4500 J in 90 s", why="4500 ÷ 90 = 50 W. Work out each one: 2400 ÷ 40 = 60 W is the greatest.")],
-    "Power = energy transferred ÷ time: 6000 ÷ 200 = 30 W, 2400 ÷ 40 = 60 W, 900 ÷ 20 = 45 W, 4500 ÷ 90 = 50 W. Neither the most energy nor the shortest time decides it on its own.",
+     o("A heater that transfers 4500 J in 90 s", why="4500 ÷ 90 gives 50 W. Work out each one: 2400 ÷ 40 gives 60 W, the greatest.")],
+    "Power = energy transferred ÷ time\n6000 ÷ 200 = 30 W\n2400 ÷ 40 = 60 W\n900 ÷ 20 = 45 W\n4500 ÷ 90 = 50 W\nNeither the most energy nor the shortest time decides it on its own.",
     ["power", "rate of energy transfer"])
 
 # ---- P = W / t ----
@@ -188,7 +188,7 @@ for th, eg, eu, tg, tu, b in [("lamp", 1800, "J", 40, "s", 0), ("motor", 4500, "
     v.append({"th": art(th), "E": "%s %s" % (ds(eg), eu), "t": "%s %s" % (ds(tg), tu), "Ej": r6(ej), "ts": r6(ts), "Eg": eg, "tg": tg,
               "answer": r6(ej / ts), "_b": b})
 numeric("S36-09", "P4.17", 1, "{th} transfers {E} of energy in {t}. Calculate its power.", "W", v,
-        "Power = energy transferred ÷ time taken, with energy in J and time in s: kJ × 1000, MJ × 1 000 000, minutes × 60, hours × 3600, one day = 86 400 s.",
+        "Power = energy transferred ÷ time taken, with energy in J and time in s: kJ × 1000, MJ × 1 000 000, minutes × 60, hours × 3600, and one day is 86 400 s.",
         ["power", "work done", "unit conversion"],
         wrong_from=["Ej*ts", "ts/Ej", "Eg/tg", "Eg/ts", "Ej/tg", "Ej/(tg*60)", "Ej/(tg*3600)", "Ej/(tg*100)"])
 _split_by("S36-09", notes=("joules and seconds", "one unit to convert", "MJ, kJ, hours or a day to convert"))
@@ -261,11 +261,11 @@ for txt, m, h, t, mg, hg, tg, b in [
         ("A winch lifts a 120 kg load through 80 cm in 4.0 s.", 120, 0.8, 4.0, 120, 80, 4.0, 2)]:
     v.append({"txt": txt, "m": m, "h": h, "t": t, "mg": mg, "hg": hg, "tg": tg, "answer": r6(m * 10 * h / t), "_b": b})
 numeric("S36-12", "P4.17", 2, "{txt} Take g = 10 N/kg. Calculate the useful power.", "W", v,
-        "Work done lifting = weight × height = m × g × h (in J, with mass in kg and height in m). Power = work done ÷ time in s.",
+        "Work done lifting = weight × height, in J (weight from m × g, mass in kg, height in m).\nPower = work done ÷ time, with time in s.",
         ["power", "work done", "gravitational potential energy"],
         wrong_from=["m*h/t", "m*10*h*t", "t/(m*10*h)", "mg*10*hg/tg", "m*10*hg/t", "m*10*h/tg", "mg*10*h/t", "m*10/t", "m*h*t"])
 _split_by("S36-12", notes=("weight given", "mass given", "g, cm or minutes to convert"))
-_set("S36-12a", stem="{txt} Calculate the useful power.", feedback="Work done lifting = weight × height. Power = work done ÷ time taken.")
+_set("S36-12a", stem="{txt} Calculate the useful power.", feedback="Work done lifting = weight × height\nPower = work done ÷ time taken")
 
 v = []
 for th, pg, pu, m, h in [("crane", 3.0, "kW", 500, 18), ("winch", 600, "W", 90, 8.0), ("lift motor", 12, "kW", 900, 20),
@@ -273,7 +273,7 @@ for th, pg, pu, m, h in [("crane", 3.0, "kW", 500, 18), ("winch", 600, "W", 90, 
     pw = pg * (1000 if pu == "kW" else 1)
     v.append({"th": th, "P": "%s %s" % (ds(pg), pu), "m": m, "h": h, "Pw": pw, "Pg": pg, "answer": r6(m * 10 * h / pw)})
 numeric("S36-13", "P4.17", 3, "A {th} has a useful power of {P}. It lifts a {m} kg load through a height of {h} m. Take g = 10 N/kg. How long does this take?", "s", v,
-        "Work done = m × g × h. Then power = work done ÷ time, with power in W: put the numbers in, then rearrange to find the time.",
+        "Work done = m × g × h.\nThen power = work done ÷ time, with power in W: put the numbers in, then rearrange to find the time.",
         ["power", "work done", "rearranging"],
         wrong_from=["m*h/Pw", "Pw/(m*10*h)", "m*10*h*Pw", "m*10*h/Pg", "m*10/Pw", "Pw/(m*h)"])
 
@@ -283,7 +283,7 @@ for th, m, s, t in [("car of mass", 1000, 20, 10), ("cyclist (including the bike
     v.append({"th": th, "m": sp(m), "mm": m, "v": s, "t": t, "answer": r6(0.5 * m * s * s / t)})
 numeric("S36-14", "P4.17", 3, "A {th} {m} kg speeds up from rest to {v} m/s in {t} s. Ignore friction and air resistance. "
         "Calculate the mean power transferred to its kinetic store.", "W", v,
-        "Energy transferred to the kinetic store = ½ × m × v². Power = that energy ÷ time taken.",
+        "Energy transferred to the kinetic store = ½ × m × v².\nPower = that energy ÷ time taken.",
         ["power", "kinetic energy", "work done"],
         wrong_from=["mm*v*v/t", "0.5*mm*v/t", "mm*v/t", "0.5*mm*v*v*t", "0.5*mm*v*v", "0.5*mm*v*v/t/60"])
 
@@ -302,7 +302,7 @@ for m, h, t1, t2, t3 in [(56, 3.0, 4.2, 3.7, 4.1), (46, 3.6, 4.4, 4.9, 4.5), (68
     v.append({"m": m, "h": h, "t1": t1, "t2": t2, "t3": t3, "answer": r6(m * 10 * h / ((t1 + t2 + t3) / 3))})
 numeric("S36-16", "P4.17", 3, "A student of mass {m} kg runs up stairs of vertical height {h} m. Her times for three runs are {t1} s, {t2} s and {t3} s. "
         "Take g = 10 N/kg. Use the mean time to calculate her useful power.", "W", v,
-        "Work done = m × g × h. Mean time = (sum of the three times) ÷ 3. Power = work done ÷ mean time.",
+        "Work done = m × g × h\nMean time = (sum of the three times) ÷ 3\nPower = work done ÷ mean time",
         ["power", "work done", "mean"],
         wrong_from=["m*10*h/t1", "m*10*h/t2", "m*10*h/t3", "m*h/((t1+t2+t3)/3)", "m*10*h/(t1+t2+t3)", "m*10*h*(t1+t2+t3)/3"])
 
@@ -317,7 +317,7 @@ twotier("S36-17", "P4.17", 3,
          o("Power × time is 360 000 J for X and 6000 J for Y.", why="Y's time is still in minutes: 3.0 minutes = 180 s, so Y is also 2000 × 180 = 360 000 J.", sup="Kettle X transfers more"),
          o("Power × time is 6.0 J for X and 6000 J for Y.", why="Change both to W and s first: X is 2400 × 150 and Y is 2000 × 180, both 360 000 J.", sup="Kettle Y transfers more"),
          o("Power × time is 6000 J for X and 6000 J for Y.", why="Both times are still in minutes. In seconds, X is 2400 × 150 and Y is 2000 × 180: 360 000 J each, not 6000 J.", sup="Both transfer the same")],
-        "Power = work done ÷ time, so the energy transferred is the power multiplied by the time, with power in W and time in s. X: 2400 W × 150 s = 360 000 J. Y: 2000 W × 180 s = 360 000 J. Greater power means faster transfer, not always more energy.",
+        "Power = work done ÷ time, so the energy transferred is the power multiplied by the time, with power in W and time in s.\nX: 2400 W × 150 s = 360 000 J\nY: 2000 W × 180 s = 360 000 J\nGreater power means faster transfer, not always more energy.",
         ["power", "work done", "rate of energy transfer"])
 
 multi("S36-18", "P4.17", 2, "A motor has a power of 500 W. Which of these are true? Choose all that apply.",
@@ -325,7 +325,7 @@ multi("S36-18", "P4.17", 2, "A motor has a power of 500 W. Which of these are tr
        o("It transfers 30 000 J in 1 minute.", True),
        o("It transfers 1000 J in 2 s.", True),
        o("It transfers 500 J in 1 minute.", why="1 minute is 60 s, so it transfers 500 × 60 = 30 000 J."),
-       o("It transfers 250 J in 2 s.", why="That divides by the time. 500 = W ÷ 2, so W = 500 × 2 = 1000 J."),
+       o("It transfers 250 J in 2 s.", why="That divides by the time. From 500 = W ÷ 2, multiply by the time: 500 × 2 gives 1000 J."),
        o("It transfers 2500 J in 50 s.", why="500 × 50 = 25 000 J, not 2500 J.")],
       "Power = work done ÷ time, with time in seconds. 500 W means 500 J every second: 1000 J in 2 s, 5000 J in 10 s, 30 000 J in 60 s.",
       ["power", "work done", "unit conversion"], not_with=["S36-03"])
@@ -342,10 +342,10 @@ mcq("S36-19", "P4.17", 2, "Which of these would double the power of a motor?",
 spot("S36-20", "P4.17", 2, "A 2.4 kW kettle is switched on for 3.0 minutes. A student calculates the energy it transfers.",
      ["P = W ÷ t", "2400 = W ÷ 3.0", "W = 2400 × 3.0", "W = 7200 J"], 1,
      [o("2400 = W ÷ 180", True),
-      o("2400 = W ÷ 300", why="A minute is 60 s, not 100 s: 3.0 minutes = 3.0 × 60 = 180 s."),
+      o("2400 = W ÷ 300", why="A minute is 60 s, not 100 s, so 3.0 minutes is 3.0 × 60, which is 180 s."),
       o("2400 = W × 180", why="The time in seconds is now right, but P = W ÷ t: the work done is divided by the time."),
       o("2400 = W × 300", why="Two slips: a minute is 60 s, not 100 s (180 s), and P = W ÷ t has a divide.")],
-     "The time must be in seconds: 3.0 minutes = 3.0 × 60 = 180 s. P = W ÷ t, so 2400 = W ÷ 180 and W = 2400 × 180 = 432 000 J. Not changing minutes to seconds is a common exam mistake.",
+     "The time must be in seconds.\nt = 3.0 × 60\n= 180 s\nP = W ÷ t\n2400 = W ÷ 180\nW = 2400 × 180\nW = 432 000 J\nNot changing minutes to seconds is a common exam mistake.",
      ["power", "work done", "unit conversion"], carried=[2, 3])
 
 spot("S36-21", "P4.17", 2, "A motor has a power of 1.5 kW. A student calculates how long it takes to transfer 4500 J.",
@@ -354,27 +354,27 @@ spot("S36-21", "P4.17", 2, "A motor has a power of 1.5 kW. A student calculates 
       o("t = 4500 ÷ 1.5", why="Energy on top is now right, but keep the power in watts, as in line 2: 1500 W. 4500 ÷ 1.5 gives 3000 s."),
       o("t = 4500 × 1500", why="From line 2, multiply both sides by t, then divide by 1500: the energy is divided by the power, not multiplied."),
       o("t = 4500 × 1.5", why="Two slips: divide the energy by the power, don't multiply, and the power is 1500 W, as in line 2.")],
-     "Line 2 is right. Multiply both sides by t, then divide by 1500: t = 4500 ÷ 1500 = 3.0 s. Check the answer: 0.33 s is far too short for a 1.5 kW motor to transfer 4500 J.",
+     "Line 2 is right. Multiply both sides by t, then divide by 1500.\nt = 4500 ÷ 1500\nt = 3.0 s\nCheck the answer: 0.33 s is far too short for a 1.5 kW motor to transfer 4500 J.",
      ["power", "rearranging"], carried=[3])
 
 spot("S36-22", "P4.17", 3, "A crane lifts a 600 kg load through a height of 15 m in 1.5 minutes. Take g = 10 N/kg. A student calculates the crane's useful power.",
-     ["W = m × g × h", "= 600 × 10 × 15", "= 90 000 J", "P = 90 000 × 1.5", "= 135 000 W"], 3,
-     [o("P = 90 000 ÷ 90", True),
-      o("P = 90 000 ÷ 150", why="Dividing is now right, but a minute is 60 s, not 100 s: 1.5 minutes = 90 s."),
-      o("P = 90 000 × 90", why="The time in seconds is right, but P = W ÷ t: divide the work done by the time."),
-      o("P = 90 000 × 150", why="Two slips: P = W ÷ t needs a divide, and 1.5 minutes is 90 s, not 150 s.")],
-     "P = W ÷ t with t in seconds: 1.5 minutes = 90 s, so P = 90 000 ÷ 90 = 1000 W. The student multiplied, and left the time in minutes.",
-     ["power", "work done", "unit conversion"], carried=[4])
+     ["W = m × g × h", "= 600 × 10 × 15", "= 90 000 J", "P = W ÷ t", "= 90 000 × 1.5", "= 135 000 W"], 4,
+     [o("= 90 000 ÷ 90", True),
+      o("= 90 000 ÷ 150", why="Dividing is now right, but a minute is 60 s, not 100 s: 1.5 minutes = 90 s."),
+      o("= 90 000 × 90", why="The time in seconds is right, but P = W ÷ t: divide the work done by the time."),
+      o("= 90 000 × 150", why="Two slips: P = W ÷ t needs a divide, and 1.5 minutes is 90 s, not 150 s.")],
+     "The time must be in seconds.\n1.5 minutes = 90 s\nP = W ÷ t\n= 90 000 ÷ 90\n= 1000 W\nThe student multiplied, and left the time in minutes.",
+     ["power", "work done", "unit conversion"], carried=[5])
 
 # ---- Spot the error practice set ----
 spot("S36-61", "P4.17", 2, "An 800 kg car speeds up from rest to 15 m/s in 10 s. Ignore friction and air resistance. A student calculates the mean power transferred to its kinetic store.",
-     ["KE = ½ × m × v", "= ½ × 800 × 15", "= 6000 J", "P = 6000 ÷ 10", "= 600 W"], 0,
+     ["KE = ½ × m × v", "= ½ × 800 × 15", "= 6000 J", "P = W ÷ t", "= 6000 ÷ 10", "= 600 W"], 0,
      [o("KE = ½ × m × v²", True),
       o("KE = m × v²", why="Squaring v is now right, but kinetic energy has a ½: KE = ½ × m × v²."),
       o("KE = ½ × m² × v", why="It is the speed that is squared, not the mass."),
       o("KE = m² × v", why="Two slips: keep the ½, and square the speed, not the mass.")],
-     "KE = ½ × m × v² = ½ × 800 × 15² = 90 000 J. P = 90 000 ÷ 10 = 9000 W. Forgetting to square the speed is a common exam mistake.",
-     ["power", "kinetic energy"], carried=[1, 2, 3, 4], practice=True)
+     "KE = ½ × m × v²\n= ½ × 800 × 15²\n= 90 000 J\nP = W ÷ t\n= 90 000 ÷ 10\n= 9000 W\nForgetting to square the speed is a common exam mistake.",
+     ["power", "kinetic energy"], carried=[1, 2, 4, 5], practice=True)
 
 spot("S36-62", "P4.17", 2, "A 60 W lamp is switched on for 2.5 hours. A student calculates the energy it transfers.",
      ["P = W ÷ t", "t = 2.5 × 60 s", "= 150 s", "60 = W ÷ 150", "W = 60 × 150", "W = 9000 J"], 1,
@@ -382,16 +382,16 @@ spot("S36-62", "P4.17", 2, "A 60 W lamp is switched on for 2.5 hours. A student 
       o("t = 2.5 ÷ 3600 s", why="Dividing makes the time smaller. Hours to seconds means multiplying: 2.5 × 3600 s."),
       o("t = 2.5 × 360 s", why="One hour is 60 × 60 = 3600 s, not 360 s."),
       o("t = 2.5 ÷ 360 s", why="Two slips: hours to seconds means multiplying, and one hour is 60 × 60 = 3600 s, not 360 s.")],
-     "An hour is 60 minutes of 60 s each: 3600 s. t = 2.5 × 3600 s = 9000 s. P = W ÷ t, so 60 = W ÷ 9000 and W = 60 × 9000 = 540 000 J. 2.5 × 60 s is only 2.5 minutes: missing a factor of 60 when changing hours to seconds is a common exam mistake.",
+     "An hour is 60 minutes of 60 s each: 3600 s.\nt = 2.5 × 3600\n= 9000 s\nP = W ÷ t\n60 = W ÷ 9000\nW = 60 × 9000\nW = 540 000 J\n2.5 × 60 s is only 2.5 minutes: missing a factor of 60 when changing hours to seconds is a common exam mistake.",
      ["power", "work done", "unit conversion"], carried=[2, 3, 4, 5], practice=True)
 
 spot("S36-63", "P4.17", 2, "Amira has a mass of 45 kg. She runs up stairs of vertical height 3.0 m in 4.5 s. Take g = 10 N/kg. She calculates her useful power.",
-     ["W = m × g × h", "= 45 × 10 × 3.0", "= 1350 J", "P = 1350 ÷ 4.5", "= 300 J"], 4,
+     ["W = m × g × h", "= 45 × 10 × 3.0", "= 1350 J", "P = W ÷ t", "= 1350 ÷ 4.5", "= 300 J"], 5,
      [o("= 300 W", True),
       o("= 0.30 W", why="The work done is already in joules, so 1350 ÷ 4.5 gives watts directly: 300 W. There is no need to divide by 1000."),
       o("= 300 kW", why="1350 J ÷ 4.5 s is 300 J every second, which is 300 W. 300 kW would be 300 000 J every second."),
       o("= 3.0 kW", why="300 W is 0.30 kW, not 3.0 kW: 1 kW = 1000 W.")],
-     "Lines 1 to 4 are fine: 1350 J ÷ 4.5 s = 300 J/s. Power is measured in watts (1 W = 1 J/s), so the answer is 300 W. The joule is the unit of energy, not power.",
+     "Lines 1 to 5 are right: 1350 J ÷ 4.5 s gives 300 J/s.\nPower is measured in watts (1 W = 1 J/s), so the answer is 300 W. The joule is the unit of energy, not power.",
      ["power", "work done", "unit conversion"], practice=True)
 
 spot("S36-64", "P4.17", 3, "A cyclist pushes with a steady forward force of 40 N over 0.60 km. This takes 2.0 minutes. A student calculates the cyclist's useful power.",
@@ -400,5 +400,5 @@ spot("S36-64", "P4.17", 3, "A cyclist pushes with a steady forward force of 40 N
       o("d = 0.60 × 60", why="× 60 changes minutes into seconds. To change km into m, multiply by 1000: 600 m."),
       o("d = 0.60 × 10 000", why="1 km is 1000 m, so 0.60 km = 600 m, not 6000 m."),
       o("d = 0.60 ÷ 100", why="That divides, and by 100. 1 km is 1000 m, so multiply: 0.60 × 1000 = 600 m.")],
-     "The distance must be in metres: 1 km = 1000 m, so 0.60 km = 600 m, not 60 m. W = F × d, so W = 40 × 600 = 24 000 J. P = W ÷ t, so P = 24 000 ÷ 120 = 200 W.",
+     "The distance must be in metres: 1 km is 1000 m, so 0.60 km is 600 m, not 60 m.\nW = F × d\n= 40 × 600\n= 24 000 J\nP = W ÷ t\n= 24 000 ÷ 120\n= 200 W",
      ["power", "work done", "unit conversion"], carried=[1, 5, 6, 8, 9], practice=True)

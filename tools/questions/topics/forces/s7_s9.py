@@ -78,7 +78,7 @@ cols("S7-02", "P1.15", 2,
       ("Direction of the resultant force", [o("East", True),
                                             o("West", why="The westward forces add up to 800 N, less than the 900 N east, so the resultant is east."),
                                             o("None: the forces balance", why="800 N west and 900 N east don't balance. There is 100 N left over, to the east.")])],
-     "West: 650 + 150 = 800 N. East: 900 N. Resultant = 900 − 800 = 100 N east, the direction of the larger total.",
+     "West: 650 + 150 = 800 N. East: 900 N.\nResultant force = 900 − 800\n= 100 N east\nIt acts in the direction of the larger total.",
      ["resultant force", "direction"])
 
 twotier("S7-03", "P1.15", 2,
@@ -143,7 +143,7 @@ for th, F, R in [("box", 85, 30), ("sledge", 120, 45), ("trolley", 40, 16), ("cr
 numeric("S7-08", "P1.15", 2,
         "A {thing} is pushed with a force of {F} N to the right. Friction acts to the left. The resultant force is {R} N to the right. What is the size of the friction force?",
         "N", v,
-        "Resultant = push − friction, so friction = push − resultant.",
+        "Resultant = push − friction. Put the numbers in, then rearrange to find the friction.",
         ["resultant force", "friction"], wrong_from=["F+R", "R"])
 
 spot("S7-09", "P1.15", 2,
@@ -199,7 +199,7 @@ twotier("S7-12", "P1.15", 2,
          o("It is still moving forwards, so the resultant force is forwards.", why="The direction of motion doesn't tell you the resultant force. 2600 N backwards minus 2000 N forwards leaves 600 N backwards.", sup="It speeds up"),
          o("There is still a driving force, so it keeps its speed.", why="A forward force alone doesn't keep the speed steady. That needs balanced forces, and here the backward forces are larger.", sup="It stays the same"),
          o("The driving force has fallen, so the resultant force is zero.", why="Zero needs equal forces. 2600 − 2000 = 600 N backwards.", sup="It stays the same")],
-        "Resultant force = 2600 − 2000 = 600 N backwards. A resultant force against the motion slows the car down.",
+        "Resultant force = 2600 − 2000\n= 600 N backwards\nA resultant force against the motion slows the car down.",
         ["resultant force", "driving force"], not_with=["S7-26", "S7-63"])
 
 mcq("S7-13", "P1.15", 2,
@@ -364,7 +364,7 @@ numeric("S8-01", "P1.17", 1, "{lead} accelerates at {a} m/s². What is the resul
 _split_by("S8-01", notes=("mass in kg, force in N", "mass in g or answer in kN", "weight given: find the mass first"), levels=(1, 2, 3))
 _item("S8-01b").update(feedback="Resultant force = mass × acceleration, with the mass in kg (g ÷ 1000). For an answer in kN, divide the force in N by 1000.")
 _item("S8-01b")["tests"]["wrong_from"] = ["m/a", "a/m", "m*a"]
-_item("S8-01c").update(feedback="Find the mass first: weight = mass × g, so put in the weight and g = 10 N/kg, then divide the weight by 10. Then resultant force = mass × acceleration.")
+_item("S8-01c").update(feedback="Find the mass first: put the weight into weight = mass × g, with g as 10 N/kg, then divide the weight by 10.\nThen use resultant force = mass × acceleration.")
 _item("S8-01c")["tests"]["wrong_from"] = ["m/a", "a/m", "W*a", "W/a"]
 
 # ---- S8-02 a = F ÷ m: numbers in N and kg / a unit to change (kN, mN, g) / weight given, so find the mass first ----
@@ -389,7 +389,7 @@ numeric("S8-02", "P1.17", 1, "A resultant force of {F} {Fu} acts on {obj}. What 
 _split_by("S8-02", notes=("force in N, mass in kg", "kN, mN or g to change", "weight given: find the mass first"), levels=(1, 2, 3))
 _item("S8-02b").update(feedback="Resultant force = mass × acceleration, with the force in N (kN × 1000, mN ÷ 1000) and the mass in kg (g ÷ 1000). Put the numbers in, then divide the force by the mass.")
 _item("S8-02b")["tests"]["wrong_from"] = ["F*m", "m/F", "F/m"]
-_item("S8-02c").update(feedback="Find the mass first: weight = mass × g, so divide the weight by 10. Then resultant force = mass × acceleration: put the numbers in, then divide the force by the mass.")
+_item("S8-02c").update(feedback="Find the mass first: weight = mass × g, so divide the weight by 10.\nThen resultant force = mass × acceleration: put the numbers in, then divide the force by the mass.")
 _item("S8-02c")["tests"]["wrong_from"] = ["F*m", "m/F", "F/W", "W/F"]
 
 # ---- S8-03 m = F ÷ a: resultant force in N / a unit to change (kN, answer in g) / find the resultant force first ----
@@ -411,7 +411,7 @@ numeric("S8-03", "P1.17", 1, "{q}", "{u}", v,
         "Resultant force = mass × acceleration. Put the numbers in, then divide the force by the acceleration.",
         ["mass", "resultant force", "acceleration"], wrong_from=["F*a", "a/F"])
 _split_by("S8-03", notes=("force in N", "kN or answer in g", "find the resultant force first"), levels=(1, 2, 3))
-_item("S8-03b").update(feedback="Resultant force = mass × acceleration, with the force in N (1 kN = 1000 N). Put the numbers in, then divide the force by the acceleration. The answer is in kg; × 1000 for g.")
+_item("S8-03b").update(feedback="Resultant force = mass × acceleration, with the force in N (1 kN is 1000 N). Put the numbers in, then divide the force by the acceleration. The answer is in kg; × 1000 for g.")
 _item("S8-03b")["tests"]["wrong_from"] = ["F*a", "a/F", "F/a"]
 _item("S8-03c").update(feedback="Find the resultant force first: forward force − resistive forces. Then resultant force = mass × acceleration: put the numbers in, then divide the force by the acceleration.")
 _item("S8-03c")["tests"]["wrong_from"] = ["F/a", "(F+R)/a", "R/a", "(F-R)*a"]
@@ -441,7 +441,7 @@ for b, desc, F, R, m, Fraw, Rraw in [
     v.append({"_b": b, "desc": desc, "answer": _r(ans), "w1": _r(F / m), "w2": _r((F + R) / m),
               "w3": _r((Fraw - Rraw) / m) if Fraw is not None else _r(ans), "pos": "their" if "cyclist" in desc else "its"})
 numeric("S8-04", "P1.17", 2, "{desc} What is {pos} acceleration?", "m/s²", v,
-        "Find the resultant force first: take away the forces acting the other way (resistive forces, or the weight, W = m × g, when the motion is upwards). Then F = m × a, with F in N: put the numbers in, then divide the force by the mass.",
+        "Find the resultant force first: take away the forces acting the other way (resistive forces, or the weight, W = m × g, when the motion is upwards).\nThen F = m × a, with F in N: put the numbers in, then divide the force by the mass.",
         ["resultant force", "acceleration", "weight"], wrong_from=["w1", "w2", "w3"], not_with=["S8-16"])
 _split_by("S8-04", notes=("forces in N", "forces in kN", "upwards: include the weight"), levels=(2, 3, 3))
 _item("S8-04a")["tests"]["wrong_from"] = ["w1", "w2"]
@@ -471,7 +471,7 @@ for b, th, m, u, vv, t in [
 numeric("S8-06", "P1.17", 2,
         "A {thing} of mass {ms} kg {change} from {u} m/s to {v} m/s in {t} s. What is the size of the resultant force on {pr}?",
         "N", v,
-        "First the acceleration: a = (v − u) ÷ t, using the change in velocity. Then F = m × a.",
+        "First the acceleration: a = (v − u) ÷ t, using the change in velocity.\nThen F = m × a.",
         ["resultant force", "acceleration", "change in velocity"], wrong_from=["m*v/t", "m*(v+u)/t", "m*(v-u)*t", "(v-u)/t", "m*u/t", "m*(v-u)"])
 _split_by("S8-06", notes=("from rest", "speeding up", "slowing down"), levels=(2, 3, 3))
 for _s in "abc":
@@ -483,7 +483,7 @@ for th, m, v1, t1 in [("car", 1000, 12, 4), ("cyclist (with bike)", 80, 6, 5), (
 numeric("S8-07", "P1.17", 3,
         "The graph shows how the velocity of a {thing} of mass {ms} kg changes with time. What is the resultant force on {pr} during the first {t1} s?",
         "N", v,
-        "The gradient of a velocity-time graph is the acceleration: a = change in velocity ÷ time. Then F = m × a.",
+        "The gradient of a velocity-time graph is the acceleration: a = change in velocity ÷ time.\nThen F = m × a.",
         ["resultant force", "acceleration", "gradient"], wrong_from=["m*v1", "v1/t1", "m*v1*t1", "m*t1/v1"],
         graph=dict(kind="line", xlabel="time in s", ylabel="velocity in m/s", xmax=10, ymax=20, xstep=1, ystep=2,
                    lines=[dict(pts=[[0, 0], ["{t1}", "{v1}"], [10, "{v1}"]])]))
@@ -492,7 +492,7 @@ mcq("S8-08", "P1.17", 2, "The graph shows how the velocity of a car changes. Dur
     [o("Between 4 s and 10 s", True),
      o("Between 0 s and 4 s", why="The velocity is rising, so the car is accelerating. That needs a resultant force."),
      o("Between 10 s and 14 s", why="The velocity is falling, so the car is decelerating. That needs a resultant force, acting backwards."),
-     o("At no time between 0 s and 14 s", why="Between 4 s and 10 s the line is flat: constant velocity, no acceleration, so F = m × a = 0.")],
+     o("At no time between 0 s and 14 s", why="Between 4 s and 10 s the line is flat: constant velocity, no acceleration, so the resultant force, m × a, is zero.")],
     "A flat line on a velocity-time graph means zero acceleration. F = m × a, so zero acceleration means zero resultant force.",
     ["resultant force", "acceleration"],
     graph=dict(kind="line", xlabel="time in s", ylabel="velocity in m/s", xmax=14, ymax=14, xstep=2, ystep=2,
@@ -524,10 +524,10 @@ twotier("S8-10", "P1.17", 2,
 
 mcq("S8-11", "P1.17", 1, "A resultant force of 1200 N gives a car an acceleration of 4 m/s². A student writes F = m × a, then 1200 = m × 4. What should the next line be?",
     [o("m = 1200 ÷ 4", True),
-     o("m = 4 ÷ 1200", why="That is upside down. Dividing both sides of 1200 = m × 4 by 4 gives m = 1200 ÷ 4."),
+     o("m = 4 ÷ 1200", why="That is upside down. Dividing both sides of 1200 = m × 4 by 4 leaves the 1200 on top."),
      o("m = 1200 − 4", why="m is multiplied by 4, so undo it by dividing, not subtracting: m = 1200 ÷ 4."),
      o("m = 4 − 1200", why="Two slips: undo a multiplication by dividing, and the force goes on top: m = 1200 ÷ 4.")],
-    "F = m × a, so 1200 = m × 4. Divide both sides by 4: m = 1200 ÷ 4 = 300 kg.", ["mass", "rearranging"], not_with=["S8-03"])
+    "Divide both sides by 4.\nF = m × a\n1200 = m × 4\nm = 1200 ÷ 4\nm = 300 kg", ["mass", "rearranging"], not_with=["S8-03"])
 
 mcq("S8-12", "P1.17", 1, "Which two quantities are needed to calculate the acceleration of a car using F = m × a?",
     [o("The resultant force and the mass", True),
@@ -548,7 +548,7 @@ twotier("S8-13", "P1.17", 3,
          o("The thrust is constant, so the acceleration is constant.", why="Resultant force = mass × acceleration. The weight falls, so the resultant force rises, and the mass falls.", sup="It stays the same"),
          o("Burning fuel uses up thrust, so the resultant force falls.", why="The thrust stays the same. Burning fuel lowers the mass, and so the weight.", sup="It decreases"),
          o("Its speed rises, so it needs more force to keep accelerating.", why="With air resistance ignored, speed doesn't change the forces. The acceleration depends only on the resultant force and the mass.", sup="It decreases")],
-        "Resultant force = thrust − weight. As fuel burns, the weight falls, so the resultant force rises; the mass falls too. F = m × a, so both make the acceleration bigger.",
+        "Resultant force = thrust − weight. As fuel burns, the weight falls, so the resultant force rises; the mass falls too.\nF = m × a, so both make the acceleration bigger.",
         ["resultant force", "acceleration", "weight"])
 
 _ACC = ["m/s²", "m/s2", "m/s^2", "m s⁻²", "m s-2", "m s^-2", "ms⁻²", "ms-2", "ms^-2", "m/s/s", "metres per second squared",
@@ -570,28 +570,28 @@ numeric("S8-14", "P1.17", 2, "A resultant force of {F} N acts on a {thing} of ma
 spot("S8-15", "P1.17", 2, "A car of mass 1200 kg has a resultant force of 3.6 kN on it. A student calculates its acceleration.",
      ["F = m × a", "3.6 = 1200 × a", "a = 3.6 ÷ 1200", "a = 0.003 m/s²"], 1,
      [o("3600 = 1200 × a", True),
-      o("360 = 1200 × a", why="1 kN = 1000 N, so 3.6 kN = 3600 N, not 360 N."),
+      o("360 = 1200 × a", why="1 kN is 1000 N, so 3.6 kN = 3600 N, not 360 N."),
       o("1200 = 3600 × a", why="That swaps the force and the mass. In F = m × a the force, 3600 N, is on its own. The force in N is right."),
-      o("1200 = 360 × a", why="Two slips: the force goes on its own, as in F = m × a, and 3.6 kN = 3600 N.")],
-     "Change kN to N first: 3.6 kN = 3600 N. F = m × a, so 3600 = 1200 × a and a = 3600 ÷ 1200 = 3 m/s².", ["acceleration", "kilonewton"], carried=[2, 3])
+      o("1200 = 360 × a", why="Two slips: the force goes on its own, as in F = m × a, and 3.6 kN is 3600 N.")],
+     "Change kN to N first.\n3.6 kN = 3600 N\nF = m × a\n3600 = 1200 × a\na = 3600 ÷ 1200\na = 3 m/s²", ["acceleration", "kilonewton"], carried=[2, 3])
 
 spot("S8-16", "P1.17", 3,
      "A lift of mass 600 kg is pulled upwards by its cable with a force of 7200 N. Take g = 10 N/kg. A student calculates its acceleration.",
      ["F = m × a", "7200 = 600 × a", "a = 7200 ÷ 600", "a = 12 m/s²"], 1,
      [o("7200 − 6000 = 600 × a", True),
       o("7200 + 6000 = 600 × a", why="The weight acts downwards, against the cable's pull, so subtract it."),
-      o("7200 − 600 = 600 × a", why="600 kg is the mass. Subtract the weight in newtons: W = 600 × 10 = 6000 N."),
+      o("7200 − 600 = 600 × a", why="600 kg is the mass. Subtract the weight in newtons: 600 × 10 = 6000 N."),
       o("7200 + 600 = 600 × a", why="Two slips: subtract the weight, as it acts downwards, and use the weight in N (6000 N), not the mass.")],
-     "F must be the resultant force. The weight (600 × 10 = 6000 N) acts down, so F = 7200 − 6000 = 1200 N. 1200 = 600 × a, so a = 1200 ÷ 600 = 2 m/s².",
+     "F must be the resultant force, so take away the weight, which acts down.\nW = m × g\nW = 600 × 10\nW = 6000 N\nF = 7200 − 6000\nF = 1200 N\nF = m × a\n1200 = 600 × a\na = 1200 ÷ 600\na = 2 m/s²",
      ["resultant force", "weight"], carried=[2, 3], not_with=["S8-04"])
 
 mcq("S8-17", "P1.17", 2,
     "A resultant force of 3000 N acts on a car of mass 1500 kg. A student writes: acceleration = 0.5 m/s². What mistake did the student make?",
     [o("They worked out mass ÷ force instead of force ÷ mass.", True),
-     o("They worked out force ÷ weight instead of force ÷ mass.", why="The weight is 1500 × 10 = 15 000 N, and 3000 ÷ 15 000 = 0.2, not 0.5. 1500 ÷ 3000 = 0.5: they divided the wrong way round."),
-     o("They used the force in kN instead of the force in N.", why="3 ÷ 1500 = 0.002, not 0.5. 1500 ÷ 3000 = 0.5: they divided the wrong way round."),
-     o("They worked out force − mass instead of force ÷ mass.", why="3000 − 1500 = 1500, not 0.5. 1500 ÷ 3000 = 0.5: they divided the wrong way round.")],
-    "F = m × a, so 3000 = 1500 × a and a = 3000 ÷ 1500 = 2 m/s². A sense check: a force twice as big (in N) as the mass (in kg) gives 2 m/s².",
+     o("They worked out force ÷ weight instead of force ÷ mass.", why="The weight is 1500 × 10 = 15 000 N, and 3000 ÷ 15 000 is 0.2, not 0.5. They divided 1500 by 3000: the wrong way round."),
+     o("They used the force in kN instead of the force in N.", why="3 ÷ 1500 = 0.002, not 0.5. They divided 1500 by 3000: the wrong way round."),
+     o("They worked out force − mass instead of force ÷ mass.", why="3000 − 1500 = 1500, not 0.5. They divided 1500 by 3000: the wrong way round.")],
+    "F = m × a\n3000 = 1500 × a\na = 3000 ÷ 1500\na = 2 m/s²\nA sense check: a force twice as big (in N) as the mass (in kg) gives 2 m/s².",
     ["acceleration", "rearranging"])
 
 typed("S8-18", "P1.17", 2,
@@ -643,7 +643,7 @@ twotier("S8-19", "P1.17", 3,
          o("It has the larger resultant force acting on it.", why="The force alone doesn't decide it. Q's mass is larger too, so its acceleration is smaller.", sup="Car Q"),
          o("Its mass is larger, so its acceleration is larger too.", why="More mass gives less acceleration for the same force, not more.", sup="Car Q"),
          o("Each force is about twice the mass in kg, so they match.", why="Only P's is exactly twice: 2400 is 1.6 times 1500, not 2.", sup="Both the same")],
-        "F = m × a, so divide each force by the mass. P: 2000 ÷ 1000 = 2 m/s². Q: 2400 ÷ 1500 = 1.6 m/s². P has more newtons of resultant force for each kilogram.",
+        "F = m × a, so divide each force by the mass.\nP: 2000 ÷ 1000 = 2 m/s²\nQ: 2400 ÷ 1500 = 1.6 m/s²\nP has more newtons of resultant force for each kilogram.",
         ["acceleration", "resultant force", "mass"])
 
 multi("S8-20", "P1.17", 2,
@@ -651,10 +651,10 @@ multi("S8-20", "P1.17", 2,
       [o("Its acceleration is 2 m/s².", True),
        o("Its velocity changes by 2 m/s every second.", True),
        o("Its speed is 2 m/s.", why="2 m/s² is the acceleration: how fast the velocity changes. The speed itself isn't given."),
-       o("It travels 0.5 m every second.", why="That is a speed, and 0.5 is mass ÷ force, upside down. 600 = 300 × a gives a = 2 m/s²: the velocity changes by 2 m/s each second."),
-       o("Its acceleration is 0.5 m/s².", why="That is mass ÷ force, upside down. 600 = 300 × a, so a = 600 ÷ 300 = 2 m/s²."),
-       o("Its velocity changes by 0.5 m/s every second.", why="0.5 is mass ÷ force, upside down. 600 = 300 × a gives a = 600 ÷ 300 = 2 m/s², so the velocity changes by 2 m/s each second.")],
-      "F = m × a, so 600 = 300 × a and a = 600 ÷ 300 = 2 m/s²: the velocity changes by 2 m/s every second.",
+       o("It travels 0.5 m every second.", why="That is a speed, and 0.5 is mass ÷ force, upside down. 600 ÷ 300 = 2 m/s²: the velocity changes by 2 m/s each second."),
+       o("Its acceleration is 0.5 m/s².", why="That is mass ÷ force, upside down. Force ÷ mass is 600 ÷ 300 = 2 m/s²."),
+       o("Its velocity changes by 0.5 m/s every second.", why="0.5 is mass ÷ force, upside down. 600 ÷ 300 = 2 m/s², so the velocity changes by 2 m/s each second.")],
+      "F = m × a\n600 = 300 × a\na = 600 ÷ 300\na = 2 m/s²\nThe velocity changes by 2 m/s every second.",
       ["acceleration", "velocity"])
 
 # =====================================================================
@@ -750,10 +750,10 @@ cols("S9-05", "P1.18", 2,
                                 o("500 kg", why="That divides her Earth weight by the Moon's g. Find her mass with Earth's g: 800 ÷ 10 = 80 kg. It doesn't change on the Moon."),
                                 o("128 kg", why="128 N is her weight on the Moon. Mass is the amount of matter in her, so it stays 80 kg.")]),
       ("Her weight on the Moon", [o("128 N", True),
-                                  o("800 N", why="That is her weight on Earth. Weight depends on g: on the Moon W = 80 × 1.6 = 128 N."),
-                                  o("500 N", why="That divides her Earth weight by g. Find her mass first, 800 ÷ 10 = 80 kg, then W = m × g = 80 × 1.6 = 128 N."),
-                                  o("80 N", why="80 kg is her mass, and it doesn't turn into a weight in N. W = m × g = 80 × 1.6 = 128 N.")])],
-     "Mass = 800 ÷ 10 = 80 kg, the same everywhere. Weight depends on g: on the Moon W = 80 × 1.6 = 128 N.",
+                                  o("800 N", why="That is her weight on Earth. Weight depends on g: on the Moon W is 80 × 1.6 = 128 N."),
+                                  o("500 N", why="That divides her Earth weight by g. Find her mass first, 800 ÷ 10 = 80 kg, then W = m × g, so W is 80 × 1.6 = 128 N."),
+                                  o("80 N", why="80 kg is her mass, and it doesn't turn into a weight in N. W = m × g, so W is 80 × 1.6 = 128 N.")])],
+     "W = m × g\n800 = m × 10\nm = 800 ÷ 10\nm = 80 kg\nMass is the same everywhere, but weight depends on g. On the Moon:\nW = 80 × 1.6\nW = 128 N",
      ["mass", "weight", "gravitational field strength"], not_with=["S9-08", "S9-19", "S9-64", "S9-14"])
 
 typed("S9-06", "P1.18", 1, "In the equation W = m × g, what is the name of the quantity g, measured in N/kg?", "A few words",
@@ -816,8 +816,8 @@ spot("S9-09", "P1.18", 2, "An apple has a mass of 150 g. On Earth, g = 10 N/kg. 
      [o("= 0.15 × 10", True),
       o("= 1.5 × 10", why="150 g ÷ 1000 = 0.15 kg, not 1.5 kg."),
       o("= 0.15 ÷ 10", why="W = m × g, so multiply. The mass in kg is right."),
-      o("= 1.5 ÷ 10", why="Two slips: 150 g = 0.15 kg, and W = m × g, so multiply.")],
-     "Mass must be in kg: 150 g = 0.15 kg. W = 0.15 × 10 = 1.5 N. A sense check: an apple can't weigh 1500 N.",
+      o("= 1.5 ÷ 10", why="Two slips: 150 g is 0.15 kg, and W = m × g, so multiply.")],
+     "Mass must be in kg: 150 g = 0.15 kg.\nW = m × g\nW = 0.15 × 10\nW = 1.5 N\nA sense check: an apple can't weigh 1500 N.",
      ["weight", "mass"], carried=[2])
 
 spot("S9-10", "P1.18", 2, "A rock weighs 74 N on Mars, where g = 3.7 N/kg. A student calculates its mass.",
@@ -826,7 +826,7 @@ spot("S9-10", "P1.18", 2, "A rock weighs 74 N on Mars, where g = 3.7 N/kg. A stu
       o("m = 3.7 ÷ 74", why="That is upside down. Divide both sides of 74 = m × 3.7 by 3.7, so the 74 goes on top."),
       o("m = 74 − 3.7", why="m is multiplied by 3.7, so undo it by dividing by 3.7, not subtracting."),
       o("m = 3.7 − 74", why="Two slips: undo a multiplication by dividing, and the weight, 74 N, goes on top.")],
-     "W = m × g, so 74 = m × 3.7. Divide both sides by 3.7: m = 74 ÷ 3.7 = 20 kg.", ["mass", "rearranging"], carried=[3])
+     "Divide both sides by 3.7.\nW = m × g\n74 = m × 3.7\nm = 74 ÷ 3.7\nm = 20 kg", ["mass", "rearranging"], carried=[3])
 
 spot("S9-11", "P1.18", 2, "An astronaut has a mass of 75 kg. On the Moon, g = 1.6 N/kg. A student calculates her weight on the Moon.",
      ["W = m × g", "= 75 × 10", "= 750 N"], 1,
@@ -834,14 +834,14 @@ spot("S9-11", "P1.18", 2, "An astronaut has a mass of 75 kg. On the Moon, g = 1.
       o("= 75 ÷ 1.6", why="W = m × g, so multiply. 1.6 N/kg is the right g."),
       o("= 750 × 1.6", why="750 N is her weight on Earth, not her mass. Use the mass, 75 kg."),
       o("= 750 ÷ 1.6", why="Use her mass (75 kg), not her Earth weight, and multiply by g: W = m × g.")],
-     "Use the g for where she is: on the Moon, W = 75 × 1.6 = 120 N.", ["weight", "gravitational field strength"], carried=[2])
+     "Use the g for where she is, the Moon.\nW = m × g\nW = 75 × 1.6\nW = 120 N", ["weight", "gravitational field strength"], carried=[2])
 
 mcq("S9-12", "P1.18", 1, "A student writes: 'The weight of my bag is 5 kg.' What is wrong with this?",
     [o("Weight is a force, so it is measured in newtons.", True),
      o("Weight should be given in grams, not in kilograms.", why="Grams and kilograms are both units of mass. Weight is a force, in newtons."),
      o("Weight is measured in N/kg, the same unit as g.", why="N/kg is the unit of gravitational field strength. Weight is a force, in newtons."),
      o("Nothing: weight and mass are the same thing.", why="Mass is the amount of matter, in kg. Weight is the force of gravity on it, in N.")],
-    "5 kg is the mass of the bag. Its weight is a force: W = 5 × 10 = 50 N on Earth.",
+    "5 kg is the mass of the bag. Its weight is a force. On Earth:\nW = m × g\nW = 5 × 10\nW = 50 N",
     ["weight", "mass", "newton"])
 
 typed("S9-13", "P1.18", 1, "What name is given to the downward force on an object caused by the Earth's gravitational field?", "One word or a short phrase",
@@ -885,7 +885,7 @@ for th, pron, We, place, g in [("An astronaut", "she", 650, "the Moon", 1.6), ("
     v.append({"thing": th, "pron": pron, "We": _nf(We), "W": We, "place": place, "g": g, "answer": _r(We / 10 * g)})
 numeric("S9-14", "P1.18", 3,
         "{thing} weighs {We} N on Earth, where g = 10 N/kg. What does {pron} weigh on {place}, where g = {g} N/kg?", "N", v,
-        "Find the mass first: put the weight on Earth into W = m × g, with g = 10 N/kg, and divide the weight by 10. Then weight there = m × g there.",
+        "Find the mass first: put the weight on Earth into W = m × g, with g as 10 N/kg, and divide the weight by 10.\nThen weight there = m × g there.",
         ["weight", "mass", "gravitational field strength"], wrong_from=["W*g", "W/g", "W", "W/10"])
 
 mcq("S9-15", "P1.18", 2, "Which is the best estimate of the weight of an adult on Earth?",
@@ -933,10 +933,10 @@ multi("S9-19", "P1.18", 2,
 
 mcq("S9-20", "P1.18", 2, "A ball of mass 0.4 kg floats at rest on water. Take g = 10 N/kg. What is the upthrust on the ball?",
     [o("4 N", True),
-     o("0.4 N", why="0.4 kg is the mass. The upthrust balances the weight: W = 0.4 × 10 = 4 N."),
+     o("0.4 N", why="0.4 kg is the mass. The upthrust balances the weight: 0.4 × 10 = 4 N."),
      o("0 N", why="The ball still has weight while it floats, so something must hold it up: the upthrust, equal to its weight."),
-     o("40 N", why="W = m × g = 0.4 × 10 = 4 N, not 40 N. The upthrust equals the weight.")],
-    "At rest the forces balance: upthrust = weight = 0.4 × 10 = 4 N.",
+     o("40 N", why="The weight is 0.4 × 10 = 4 N, not 40 N. The upthrust equals the weight.")],
+    "At rest the forces balance, so the upthrust equals the weight.\nW = m × g\nW = 0.4 × 10\nW = 4 N",
     ["weight", "upthrust"])
 
 # =====================================================================
@@ -975,10 +975,10 @@ spot("S7-64", "P1.15", 1, "A lamp of mass 2 kg hangs at rest from a cable. On Ea
      ["The lamp is at rest.", "So the resultant force on the lamp is zero.", "Its weight pulls the lamp downwards with a force of 2 N.",
       "So the cable pulls the lamp upwards with a force of 2 N."], 2,
      [o("Its weight pulls the lamp downwards with a force of 20 N.", True),
-      o("Its mass pulls the lamp downwards with a force of 20 N.", why="Mass is the amount of matter, not a force. The force is the weight: W = m × g = 2 × 10 = 20 N."),
-      o("Its weight pulls the lamp downwards with a force of 2 kg.", why="2 kg is the mass. A force is measured in newtons: W = m × g = 2 × 10 = 20 N."),
-      o("Its mass pulls the lamp downwards with a force of 2 kg.", why="Mass isn't a force, and forces are measured in newtons. The weight is W = m × g = 2 × 10 = 20 N.")],
-     "Weight = m × g = 2 × 10 = 20 N, downwards. The cable balances it with 20 N upwards.", ["weight", "tension"],
+      o("Its mass pulls the lamp downwards with a force of 20 N.", why="Mass is the amount of matter, not a force. The force is the weight, 2 × 10 = 20 N."),
+      o("Its weight pulls the lamp downwards with a force of 2 kg.", why="2 kg is the mass. A force is measured in newtons: the weight is 2 × 10 = 20 N."),
+      o("Its mass pulls the lamp downwards with a force of 2 kg.", why="Mass isn't a force, and forces are measured in newtons. The weight is 2 × 10 = 20 N.")],
+     "W = m × g\nW = 2 × 10\nW = 20 N, downwards\nThe cable balances it with 20 N upwards.", ["weight", "tension"],
      carried=[3], practice=True, not_with=["S7-05"])
 
 # S8
@@ -987,8 +987,8 @@ spot("S8-61", "P1.17", 2, "A toy car of mass 250 g has a resultant force of 0.75
      [o("0.75 = 0.25 × a", True),
       o("0.75 = 2.5 × a", why="250 g ÷ 1000 = 0.25 kg, not 2.5 kg."),
       o("0.25 = 0.75 × a", why="That swaps the force and the mass. In F = m × a the force, 0.75 N, is on its own. The mass in kg is right."),
-      o("2.5 = 0.75 × a", why="Two slips: the force goes on its own, as in F = m × a, and 250 g = 0.25 kg.")],
-     "Mass in kg: 250 g = 0.25 kg. F = m × a, so 0.75 = 0.25 × a and a = 0.75 ÷ 0.25 = 3 m/s².", ["acceleration", "mass"], carried=[2, 3], practice=True)
+      o("2.5 = 0.75 × a", why="Two slips: the force goes on its own, as in F = m × a, and 250 g is 0.25 kg.")],
+     "Mass in kg: 250 g = 0.25 kg.\nF = m × a\n0.75 = 0.25 × a\na = 0.75 ÷ 0.25\na = 3 m/s²", ["acceleration", "mass"], carried=[2, 3], practice=True)
 
 spot("S8-62", "P1.17", 2, "A resultant force of 1500 N gives a motorbike an acceleration of 6 m/s². A student calculates its mass.",
      ["F = m × a", "1500 = m × 6", "m = 1500 × 6", "m = 9000 kg"], 2,
@@ -996,7 +996,7 @@ spot("S8-62", "P1.17", 2, "A resultant force of 1500 N gives a motorbike an acce
       o("m = 6 ÷ 1500", why="That is upside down. Divide both sides of 1500 = m × 6 by 6, so the 1500 goes on top."),
       o("m = 1500 − 6", why="m is multiplied by 6, so undo it by dividing by 6, not subtracting."),
       o("m = 1500 ÷ 10", why="That divides by g = 10 N/kg, as if 1500 N were a weight. The acceleration here is 6 m/s², so divide by 6.")],
-     "F = m × a, so 1500 = m × 6. Divide both sides by 6: m = 1500 ÷ 6 = 250 kg.", ["mass", "rearranging"], carried=[3], practice=True)
+     "Divide both sides by 6.\nF = m × a\n1500 = m × 6\nm = 1500 ÷ 6\nm = 250 kg", ["mass", "rearranging"], carried=[3], practice=True)
 
 spot("S8-63", "P1.17", 1, "A resultant force of 12 N acts on a trolley of mass 4 kg. A student calculates its acceleration.",
      ["F = m × a", "12 = 4 × a", "a = 12 ÷ 4", "a = 3 N"], 3,
@@ -1012,17 +1012,17 @@ spot("S8-64", "P1.17", 2, "A car of mass 1000 kg has a driving force of 2000 N. 
       o("2000 + 500 = 1000 × a", why="The resistive forces act backwards, against the driving force, so subtract them."),
       o("2000 = (1000 − 500) × a", why="The 500 N is a force, so it comes off the driving force, not the mass."),
       o("2000 = (1000 + 500) × a", why="The 500 N is a force, not a mass. Subtract it from the driving force.")],
-     "F in F = m × a is the resultant force: 2000 − 500 = 1500 N. 1500 = 1000 × a, so a = 1500 ÷ 1000 = 1.5 m/s².",
+     "F in F = m × a is the resultant force.\nF = 2000 − 500\nF = 1500 N\n1500 = 1000 × a\na = 1500 ÷ 1000\na = 1.5 m/s²",
      ["resultant force", "acceleration"], carried=[2, 3], practice=True)
 
 # S9
 spot("S9-61", "P1.18", 2, "A coin has a mass of 5 g. On Earth, g = 10 N/kg. A student gives its weight in mN.",
      ["m = 5 ÷ 1000", "= 0.005 kg", "W = m × g", "= 0.005 × 10", "= 0.05 N", "= 5 mN"], 5,
      [o("= 50 mN", True),
-      o("= 0.5 mN", why="1 N = 1000 mN, so multiply by 1000: 0.05 × 1000 = 50 mN."),
+      o("= 0.5 mN", why="1 N is 1000 mN, so multiply by 1000: 0.05 × 1000 = 50 mN."),
       o("= 500 mN", why="0.05 × 1000 = 50, not 500."),
       o("= 0.000 05 mN", why="That divides by 1000. There are 1000 mN in 1 N, so multiply: 0.05 × 1000 = 50 mN.")],
-     "1 N = 1000 mN, so 0.05 N = 50 mN.", ["weight", "millinewton"], practice=True)
+     "1 N is 1000 mN, so 0.05 N = 50 mN.", ["weight", "millinewton"], practice=True)
 
 spot("S9-62", "P1.18", 1, "A climber has a mass of 60 kg. On Earth, g = 10 N/kg. A student calculates the climber's weight.",
      ["W = m × g", "= 60 × 10", "= 600 kg"], 2,
@@ -1038,7 +1038,7 @@ spot("S9-63", "P1.18", 2, "A toolbox weighs 200 N on Earth, where g = 10 N/kg. A
       o("Weight on Mars = 20 ÷ 3.7", why="W = m × g, so multiply the mass by g. Using the mass, 20 kg, was right."),
       o("Weight on Mars = 200 ÷ 3.7", why="Two slips: 200 N is the weight on Earth, not the mass, and W = m × g, so multiply."),
       o("Weight on Mars = 200 ÷ 10", why="That works out the mass again (20 kg), not the weight. Use W = m × g with g on Mars: 20 × 3.7.")],
-     "The mass is the same everywhere: 20 kg. On Mars, W = m × g, so W = 20 × 3.7 = 74 N.", ["weight", "mass", "gravitational field strength"],
+     "The mass is the same everywhere: 20 kg. On Mars:\nW = m × g\nW = 20 × 3.7\nW = 74 N", ["weight", "mass", "gravitational field strength"],
      carried=[5], practice=True)
 
 spot("S9-64", "P1.18", 1, "A student writes about an astronaut.",

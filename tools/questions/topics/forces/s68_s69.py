@@ -404,7 +404,7 @@ spot("S68-21", "P1.29", 3,
       o("120 = 120 × a", why="That uses the two skaters' total mass. The force of 120 N acts on P alone, so use P's mass, 40 kg."),
       o("240 = 40 × a", why="Only one force, 120 N, acts on P. The other force of the pair acts on Q."),
       o("240 = 120 × a", why="Only one force, 120 N, acts on P, and it accelerates P alone: use P's mass, 40 kg.")],
-     "The force on P is 120 N (third law). Use P's own mass: 120 = 40 × a, so a = 120 ÷ 40 = 3.0 m/s².",
+     "The force on P is 120 N (third law). Use P's own mass.\n120 = 40 × a\na = 120 ÷ 40\na = 3.0 m/s²",
      ["Newton's third law", "acceleration"], carried=[3, 4], not_with=["S68-10"])
 
 # ---- S68 Spot the error practice set ----
@@ -430,21 +430,21 @@ spot("S68-62", "P1.29", 1, "A ball hits a wall. A student describes the force of
 
 spot("S68-63", "P1.29", 3,
      "In space, an astronaut of mass 75 kg pushes a satellite of mass 300 kg. While she pushes, the satellite accelerates at 0.20 m/s². A student calculates the astronaut's acceleration.",
-     ["Force on the astronaut = 75 × 0.20", "= 15 N", "F = m × a", "15 = 75 × a", "a = 15 ÷ 75", "a = 0.20 m/s²"], 0,
+     ["F = m × a", "Force on the astronaut = 75 × 0.20", "= 15 N", "15 = 75 × a", "a = 15 ÷ 75", "a = 0.20 m/s²"], 1,
      [o("Force on the astronaut = 300 × 0.20", True),
       o("Force on the astronaut = 375 × 0.20", why="375 kg is both masses together, but only the satellite accelerates at 0.20 m/s². The force on it is 300 × 0.20 = 60 N, and by Newton's third law the astronaut feels the same 60 N."),
-      o("Force on the astronaut = 300 ÷ 0.20", why="Force = mass × acceleration, not mass ÷ acceleration. The force on the satellite is 300 × 0.20 = 60 N, and the astronaut feels the same."),
-      o("Force on the astronaut = 375 ÷ 0.20", why="Two slips: force = mass × acceleration, and use only the satellite's mass. The force on the satellite is 300 × 0.20 = 60 N, and the astronaut feels the same.")],
-     "The two bodies don't have the same acceleration. The force on the satellite is 300 × 0.20 = 60 N, so by Newton's third law the satellite pushes the astronaut with 60 N too. 60 = 75 × a, so a = 60 ÷ 75 = 0.80 m/s².",
-     ["Newton's third law", "acceleration"], carried=[1, 3, 4, 5], practice=True, not_with=["S68-10", "S68-21"])
+      o("Force on the astronaut = 300 ÷ 0.20", why="Force is mass × acceleration, not mass ÷ acceleration. The force on the satellite is 300 × 0.20 = 60 N, and the astronaut feels the same."),
+      o("Force on the astronaut = 375 ÷ 0.20", why="Two slips: force is mass × acceleration, and use only the satellite's mass. The force on the satellite is 300 × 0.20 = 60 N, and the astronaut feels the same.")],
+     "The two bodies don't have the same acceleration. By Newton's third law, the satellite pushes the astronaut with the same force as she pushes it.\nForce on the satellite = 300 × 0.20\n= 60 N\n60 = 75 × a\na = 60 ÷ 75\na = 0.80 m/s²",
+     ["Newton's third law", "acceleration"], carried=[2, 3, 4, 5], practice=True, not_with=["S68-10", "S68-21"])
 
 spot("S68-64", "P1.29", 2, "A girl of mass 50 kg is falling towards the Earth. Ignore air resistance. On Earth, g = 10 N/kg. A student describes the gravitational forces.",
      ["The Earth pulls the girl downwards with a force of 500 N.", "By Newton's third law, she pulls the Earth upwards with a force of 50 N.",
       "The Earth's mass is huge, so this force gives the Earth a tiny acceleration."], 1,
      [o("By Newton's third law, she pulls the Earth upwards with a force of 500 N.", True),
       o("By Newton's third law, she pulls the Earth downwards with a force of 500 N.", why="500 N is right, but the partner acts in the opposite direction to her weight: upwards."),
-      o("By Newton's third law, she pulls the Earth upwards with a force of 5 N.", why="That is 50 ÷ 10. The partner is the same size as her weight, and weight = m × g = 50 × 10 = 500 N."),
-      o("By Newton's third law, she pulls the Earth downwards with a force of 5 N.", why="Weight = m × g = 50 × 10 = 500 N (not 50 ÷ 10), and the partner acts opposite to her weight: upwards.")],
+      o("By Newton's third law, she pulls the Earth upwards with a force of 5 N.", why="That is 50 ÷ 10. The partner is the same size as her weight, 50 × 10 = 500 N."),
+      o("By Newton's third law, she pulls the Earth downwards with a force of 5 N.", why="Her weight is 50 × 10 = 500 N (not 50 ÷ 10), and the partner acts opposite to her weight: upwards.")],
      "Her weight is 50 × 10 = 500 N. Its third-law partner is her pull on the Earth: 500 N upwards.",
      ["Newton's third law", "weight"], practice=True, not_with=["S68-17", "S68-03"])
 
@@ -488,7 +488,7 @@ _item("S69-01a")["tests"]["wrong_from"] = ["F/d", "d/F"]
 _item("S69-01b")["tests"]["wrong_from"] = ["F*dc", "F/d", "F*dc/10"]
 _item("S69-01c")["tests"]["wrong_from"] = ["m*d", "F*dc", "m*dc"]
 _item("S69-01b")["feedback"] = "Change cm to m first (÷ 100). Moment = force × perpendicular distance from the pivot, in N m."
-_item("S69-01c")["feedback"] = "First find the weight: W = m × g. Change cm to m (÷ 100). Then moment = force × perpendicular distance from the pivot, in N m."
+_item("S69-01c")["feedback"] = "First find the weight: W = m × g. Change cm to m (÷ 100).\nThen moment = force × perpendicular distance from the pivot, in N m."
 
 # ---- S69-02 rearranging: find the force, or the distance ----
 v = []
@@ -545,10 +545,10 @@ multi("S69-05", "P1.30", 2,
 
 mcq("S69-06", "P1.30", 2, "Each force acts at right angles to a lever. Which one has the largest moment about the lever's pivot?",
     [o("30 N at 0.50 m from the pivot", True),
-     o("250 N at 5.6 cm from the pivot", why="5.6 cm = 0.056 m, so the moment is 250 × 0.056 = 14 N m, less than 15 N m. Change cm to m before comparing."),
-     o("12 N at 1.2 m from the pivot", why="12 × 1.2 = 14.4 N m, a little less than 30 × 0.50 = 15 N m."),
-     o("45 N at 30 cm from the pivot", why="30 cm = 0.30 m, so the moment is 45 × 0.30 = 13.5 N m, less than 15 N m.")],
-    "30 × 0.50 = 15 N m, 250 × 0.056 = 14 N m, 12 × 1.2 = 14.4 N m and 45 × 0.30 = 13.5 N m. The largest moment is 15 N m.",
+     o("250 N at 5.6 cm from the pivot", why="5.6 cm is 0.056 m, so the moment is 250 × 0.056 = 14 N m, less than 15 N m. Change cm to m before comparing."),
+     o("12 N at 1.2 m from the pivot", why="12 × 1.2 = 14.4 N m, a little less than the 15 N m from 30 × 0.50."),
+     o("45 N at 30 cm from the pivot", why="30 cm is 0.30 m, so the moment is 45 × 0.30 = 13.5 N m, less than 15 N m.")],
+    "30 × 0.50 = 15 N m\n250 × 0.056 = 14 N m\n12 × 1.2 = 14.4 N m\n45 × 0.30 = 13.5 N m\nThe largest moment is 15 N m.",
     ["moment"])
 
 typed("S69-07", "P1.31", 1,
@@ -657,13 +657,13 @@ for b, WA, dA, dB, W2, d2 in [(0, 400, 1.5, 2.0, 0, 0), (0, 360, 2.0, 1.6, 0, 0)
                   WA=WA, W2=W2, d2=d2, answer=_r((WA * dA + W2 * d2) / dB))
     v.append(d_)
 numeric("S69-13", "P1.32", 2, "{desc} Ignore the weight of the seesaw. What is the weight of child B?", "N", v,
-        "Balanced, so clockwise moments = anticlockwise moments: W(B) × d(B) = W(A) × d(A), so W(B) = W(A) × d(A) ÷ d(B).",
+        "Balanced, so clockwise moments = anticlockwise moments.\nW(B) × d(B) = W(A) × d(A)\nPut the numbers in, then rearrange to find W(B).",
         ["principle of moments", "moment"])
 _split_by("S69-13", notes=("weights in N", "masses in kg", "two children on one side"), levels=(2, 2, 3))
 _item("S69-13a")["tests"]["wrong_from"] = ["WA*dB/dA", "WA*dA*dB", "WA"]
 _item("S69-13b")["tests"]["wrong_from"] = ["mA*dA/dB", "mA*10*dB/dA", "mA*10"]
 _item("S69-13c")["tests"]["wrong_from"] = ["WA*dA/dB", "(WA+W2)*dA/dB", "(WA+W2)*dB/dA", "(WA*dA+W2*d2)*dB"]
-_item("S69-13b")["feedback"] = "Weight = m × g. Balanced, so clockwise moments = anticlockwise moments: W(B) × d(B) = W(A) × d(A)."
+_item("S69-13b")["feedback"] = "Weight = m × g.\nBalanced, so clockwise moments = anticlockwise moments.\nW(B) × d(B) = W(A) × d(A)"
 _item("S69-13c")["feedback"] = "Add the moments on one side: W(A) × d(A) + W(C) × d(C). Balanced, so this equals W(B) × d(B)."
 
 # ---- S69-14 metre rule: at which cm mark must a weight hang to balance it? ----
@@ -674,7 +674,7 @@ for W1, x1, W2 in [(3, 20, 2), (4, 30, 5), (2, 10, 4), (6, 35, 3), (1.5, 20, 2.5
 numeric("S69-14", "P1.32", 3,
         "A uniform metre rule balances on a pivot at its 50 cm mark. A {W1} N weight hangs from the {x1} cm mark. At which cm mark must a {W2} N weight hang, on the other side, to balance the rule again?",
         "cm mark", v,
-        "Distances are measured from the pivot, not from the end: the first weight is (50 − mark) cm from it. Balance: W1 × d1 = W2 × d2, so d2 = W1 × d1 ÷ W2. Then add d2 to 50 cm to get the mark.",
+        "Distances are measured from the pivot, not from the end: the first weight is (50 − mark) cm from it.\nBalance: W1 × d1 = W2 × d2. Put the numbers in, then rearrange to find d2.\nThen add d2 to 50 cm to get the mark.",
         ["principle of moments", "moment"], wrong_from=["w1*(50-x1)/w2", "50+w1*x1/w2", "w1*x1/w2", "50+w2*(50-x1)/w1"], not_with=["S69-18"])
 
 # ---- S69-15 uniform plank with its own weight, pivoted off-centre ----
@@ -686,7 +686,7 @@ numeric("S69-15", "P1.32", 3,
         "The weight acts at the middle, (half the length − {p}) m from the pivot. Balance: F × distance of A from pivot = weight × distance of the middle from the pivot.",
         ["principle of moments", "centre of gravity"],
         wrong_from=["W*(l/2)/pp", "W*(l-pp)/pp", "W*pp/(l/2-pp)", "W"], not_with=["S69-11", "S69-64"])
-_item("S69-15")["feedback"] = "The weight acts at the middle of the plank (its centre of gravity). Its distance from the pivot = half the length − the pivot's distance from A. Balance: F × (pivot to A) = weight × (pivot to middle)."
+_item("S69-15")["feedback"] = "The weight acts at the middle of the plank (its centre of gravity).\nIts distance from the pivot = half the length − the pivot's distance from A.\nBalance: F × (pivot to A) = weight × (pivot to middle)."
 
 twotier("S69-16", "P1.32", 2,
         "Two children balance a seesaw. Child P weighs 450 N and child Q weighs 300 N. Ignore the weight of the seesaw.",
@@ -715,13 +715,13 @@ _item("S69-17")["feedback"] = "Measure each distance from the pivot: the other e
 
 spot("S69-18", "P1.32", 2,
      "A uniform horizontal metre rule is pivoted at its 50 cm mark, with the 0 cm end on the left. A 3.0 N weight hangs at the 10 cm mark. A student finds the weight W, hung at the 70 cm mark, that balances the rule.",
-     ["Anticlockwise moment = 3.0 × 10", "= 30 N cm", "Clockwise moment = anticlockwise moment", "W × 20 = 30", "W = 1.5 N"], 0,
+     ["Moment = force × perpendicular distance", "Anticlockwise moment = 3.0 × 10", "= 30 N cm", "Clockwise moment = anticlockwise moment", "W × 20 = 30", "W = 1.5 N"], 1,
      [o("Anticlockwise moment = 3.0 × 40", True),
       o("Anticlockwise moment = 3.0 × 60", why="60 cm is the distance between the two weights. Measure from the pivot: 50 − 10 = 40 cm."),
       o("Anticlockwise moment = 3.0 × 90", why="90 cm is the distance from the 100 cm end. Measure from the pivot: 50 − 10 = 40 cm."),
       o("Anticlockwise moment = 3.0 × 50", why="50 cm is where the pivot is, not the weight's distance from it. Measure from the pivot: 50 − 10 = 40 cm.")],
-     "Distances are from the pivot: 50 − 10 = 40 cm. Anticlockwise moment = 3.0 × 40 = 120 N cm, so W × 20 = 120 and W = 6.0 N.",
-     ["principle of moments", "moment"], carried=[1, 3, 4], not_with=["S69-14"])
+     "Distances are from the pivot: 50 − 10 = 40 cm.\nAnticlockwise moment = 3.0 × 40\n= 120 N cm\nW × 20 = 120\nW = 120 ÷ 20\nW = 6.0 N",
+     ["principle of moments", "moment"], carried=[2, 4, 5], not_with=["S69-14"])
 
 spot("S69-19", "P1.30", 2, "A force of 28 N acts at right angles to a spanner, 15 cm from the nut. A student calculates the moment in N m.",
      ["Moment = force × perpendicular distance", "= 28 N × 15 m", "= 420 N m"], 1,
@@ -729,7 +729,7 @@ spot("S69-19", "P1.30", 2, "A force of 28 N acts at right angles to a spanner, 1
       o("= 28 N × 1.5 m", why="15 cm = 0.15 m (÷ 100), not 1.5 m (÷ 10)."),
       o("= 28 N × 0.015 m", why="15 cm = 0.15 m (÷ 100). 0.015 is 15 ÷ 1000, the change from mm to m."),
       o("= 28 N × 150 m", why="To change cm to m, divide by 100: 15 cm = 0.15 m. Multiplying makes the number bigger, not smaller.")],
-     "Change cm to m first: 15 cm = 0.15 m. Moment = 28 × 0.15 = 4.2 N m (or 420 N cm).",
+     "Change cm to m first: 15 cm = 0.15 m.\nMoment = 28 × 0.15\n= 4.2 N m (or 420 N cm)",
      ["moment", "perpendicular distance"], carried=[2])
 
 cols("S69-20", "P1.33", 2,
@@ -770,8 +770,8 @@ _item("S69-21a")["tests"]["wrong_from"] = ["W*(L-x)/L", "W/2", "W*L/x"]
 _item("S69-21b")["tests"]["wrong_from"] = ["W*x/L", "W/2", "W*L/(L-x)"]
 _item("S69-21c")["tests"]["wrong_from"] = ["W*(L-x)/L", "m*x/L", "W*xc/L", "W/2"]
 _item("S69-21a")["feedback"] = "Take moments about A, so A's force has no moment: force from B × beam length = load × distance of the load from A."
-_item("S69-21b")["feedback"] = "Take moments about B: force from A × beam length = load × distance of the load from B (beam length − distance from A). Or find B's force first, then A = load − B."
-_item("S69-21c")["feedback"] = "Weight = m × g; change cm to m. Take moments about A: force from B × beam length = weight × distance of the box from A."
+_item("S69-21b")["feedback"] = "Take moments about B: force from A × beam length = load × distance of the load from B (beam length − distance from A).\nOr find B's force first, then A = load − B."
+_item("S69-21c")["feedback"] = "Weight = m × g; change cm to m.\nTake moments about A: force from B × beam length = weight × distance of the box from A."
 
 _BG = dict(kind="line", xlabel="distance of load from support A in m", ylabel="upward force from support A in N", xmax=4, ymax=1000, xstep=0.5, ystep=100)
 
@@ -824,7 +824,7 @@ spot("S69-61", "P1.30", 1, "A force of 35 N acts at right angles to a lever, 0.4
       o("= 14 N s", why="N s is force × time, the unit of change in momentum. A moment is force × distance, so its unit is N m."),
       o("= 14 N/m²", why="N/m² is the unit of pressure (force ÷ area). A moment is force × distance: N m."),
       o("= 14 kg m/s", why="kg m/s is the unit of momentum (mass × velocity). The unit of moment is N m.")],
-     "Moment = 35 × 0.40 = 14 N m. Force × distance, so the units multiply: N m, not N/m.",
+     "Moment = 35 × 0.40\n= 14 N m\nForce × distance, so the units multiply: N m, not N/m.",
      ["moment", "unit"], practice=True, not_with=["S69-03"])
 
 spot("S69-62", "P1.32", 2,
@@ -834,25 +834,25 @@ spot("S69-62", "P1.32", 2,
       o("F × 2.0 = 600 × 0.25", why="That adds the 0.25 m to the length. F acts at the far end, 1.75 − 0.25 = 1.5 m from the pivot."),
       o("F × 0.25 = 600 × 1.5", why="Each force goes with its own distance from the pivot: F with 1.5 m and the 600 N load with 0.25 m."),
       o("F × 0.25 = 600 × 2.0", why="Two slips: F acts 1.75 − 0.25 = 1.5 m from the pivot (not 2.0 m), and each force goes with its own distance: F with 1.5 m, the load with 0.25 m.")],
-     "Distances are measured from the pivot: F acts 1.75 − 0.25 = 1.5 m from it. F × 1.5 = 600 × 0.25 = 150, so F = 100 N.",
+     "Distances are measured from the pivot: F acts 1.75 − 0.25 = 1.5 m from it.\nF × 1.5 = 600 × 0.25\nF × 1.5 = 150\nF = 150 ÷ 1.5\nF = 100 N",
      ["principle of moments", "moment"], carried=[2, 3], practice=True)
 
 spot("S69-63", "P1.33", 2,
      "A light beam 3.0 m long rests on supports A and B at its ends. A 600 N load sits 1.0 m from A. A student finds the force from each support.",
-     ["Take moments about A.", "Force from B × 3.0 = 600 × 2.0", "Force from B = 400 N", "Force from A = 600 − 400", "= 200 N"], 1,
+     ["Take moments about A.", "Clockwise moment = anticlockwise moment", "Force from B × 3.0 = 600 × 2.0", "Force from B = 400 N", "Force from A = 600 − 400", "= 200 N"], 2,
      [o("Force from B × 3.0 = 600 × 1.0", True),
       o("Force from B × 1.0 = 600 × 3.0", why="Each force goes with its own distance from A: B is 3.0 m from A and the load is 1.0 m from A."),
       o("Force from B × 2.0 = 600 × 1.0", why="Moments are about A, so B's distance is measured from A: the whole 3.0 m length."),
       o("Force from B × 1.0 = 600 × 2.0", why="Moments are about A, so measure both distances from A: 3.0 m for B and 1.0 m for the load.")],
-     "Taking moments about A, measure each distance from A. B × 3.0 = 600 × 1.0, so B = 200 N and A = 600 − 200 = 400 N. The support nearer the load (A) takes more.",
-     ["support forces", "principle of moments"], carried=[2, 3, 4], practice=True)
+     "Taking moments about A, measure each distance from A.\nForce from B × 3.0 = 600 × 1.0\nForce from B = 600 × 1.0 ÷ 3.0\n= 200 N\nForce from A = 600 − 200\n= 400 N\nThe support nearer the load (A) takes more.",
+     ["support forces", "principle of moments"], carried=[3, 4, 5], practice=True)
 
 spot("S69-64", "P1.31", 3,
      "A uniform plank of weight 200 N is 3.0 m long. It rests on a pivot 1.0 m from end A. A student finds the downward force F at end A that balances it.",
-     ["The centre of gravity is 1.5 m from end A.", "The pivot is 1.0 m from end A.", "So the weight acts 2.5 m from the pivot.", "F × 1.0 = 200 × 2.5", "F = 500 N"], 2,
+     ["The centre of gravity is 1.5 m from end A.", "The pivot is 1.0 m from end A.", "So the weight acts 2.5 m from the pivot.", "Clockwise moment = anticlockwise moment", "F × 1.0 = 200 × 2.5", "F = 500 N"], 2,
      [o("So the weight acts 0.5 m from the pivot.", True),
       o("So the weight acts 1.5 m from the pivot.", why="1.5 m is the distance from end A. Measure from the pivot: 1.5 − 1.0 = 0.5 m."),
       o("So the weight acts 2.0 m from the pivot.", why="2.0 m is the distance from the pivot to the far end. The weight acts at the middle, 1.5 − 1.0 = 0.5 m from the pivot."),
       o("So the weight acts 1.0 m from the pivot.", why="1.0 m is the pivot's distance from A. The weight acts at the middle: 1.5 − 1.0 = 0.5 m from the pivot.")],
-     "The weight acts at the centre of gravity, 1.5 m from A; the pivot is 1.0 m from A, so the weight is 0.5 m from the pivot. F × 1.0 = 200 × 0.5, so F = 100 N.",
-     ["centre of gravity", "principle of moments"], carried=[3, 4], practice=True, not_with=["S69-11", "S69-15"])
+     "The weight acts at the centre of gravity, 1.5 m from A; the pivot is 1.0 m from A, so the weight is 0.5 m from the pivot.\nF × 1.0 = 200 × 0.5\nF = 100 N",
+     ["centre of gravity", "principle of moments"], carried=[4, 5], practice=True, not_with=["S69-11", "S69-15"])

@@ -181,7 +181,7 @@ add(id="S51-10", star=S, spec="P7.2", type="spot", level=2,
                      o("A neutral atom of it has 20 electrons, the same as its number of neutrons.", why="Electrons balance the protons' charge, not the neutrons."),
                      o("A neutral atom of it has 0 electrons, as it has no overall charge.", why="Neutral means the charges balance, not that there are no charged particles. 17 electrons balance the 17 protons."),
                      o("A neutral atom of it has 54 electrons, its mass number plus its atomic number.", why="Electrons balance only the protons' charge. Adding the mass number counts the protons twice, and the neutrons too.")]},
-    feedback="In a neutral atom, electrons = protons = atomic number.",
+    feedback="In a neutral atom, the number of electrons equals the number of protons, which is the atomic number.",
     key_terms=["atomic number", "electron"])
 
 add(id="S51-11", star=S, spec="P7.2", type="typed", level=1,
@@ -272,7 +272,7 @@ add(id="S51-19", star=S, spec="P7.3", type="twotier", level=2,
                        o("Their mass numbers are nearly the same.", why="Mass number does not decide the element. Nuclei with the same mass number can be different elements.", sup="Yes"),
                        o("They have different mass numbers.", why="Isotopes of one element have different mass numbers. Only the number of protons decides the element.", sup="No"),
                        o("Their nuclei have different charges.", why="Both have 92 protons, so both nuclei have the same charge. Only the number of neutrons is different.", sup="No")]},
-    feedback="Same atomic number (92) = same element. Different mass numbers = different numbers of neutrons. So they are isotopes.",
+    feedback="Same atomic number (92) means the same element. Different mass numbers mean different numbers of neutrons. So they are isotopes.",
     key_terms=["isotope", "atomic number"])
 
 # X hides the element (John, 16 Dec), so students must use the numbers, not the symbol.
@@ -347,7 +347,7 @@ add(id="S55-02", star=S, spec="P7.11", type="mcq", level=1,
              o("One unstable nucleus decays each minute.", why="1 Bq is one decay per second, not per minute."),
              o("A detector records one count each second.", why="That is a count rate. A detector only catches some of the radiation, so activity is not the same as count rate."),
              o("A detector records one count each minute.", why="That is a count rate, and per minute, not per second.")],
-    feedback="Activity = the number of nuclei that decay each second. 1 Bq = 1 decay per second, on average.",
+    feedback="Activity is the number of nuclei that decay each second. 1 Bq = 1 decay per second, on average.",
     key_terms=["activity", "becquerel", "decay"])
 
 add(id="S55-03", star=S, spec="P7.11", type="mcq", level=2,
@@ -550,10 +550,10 @@ add(id="S55-20", star=S, spec="P7.13", type="spot", level=2,
     carried=[3],  # later lines that are wrong only because of the first mistake
     fix={"q": "What should that line say?",
          "options": [o("Activity = 2400 ÷ 16 = 150 Bq", True),
-                     o("Activity = 2400 ÷ 8 = 300 Bq", why="4 half-lives means halving 4 times, so 2400 ÷ 2⁴ = 2400 ÷ 16 = 150 Bq. Dividing by 2 × 4 = 8 is not the same."),
+                     o("Activity = 2400 ÷ 8 = 300 Bq", why="4 half-lives means halving 4 times: divide by 2⁴, which is 16, not by 2 × 4, which is 8."),
                      o("Activity = 2400 ÷ 20 = 120 Bq", why="Divide by 2 for each half-life, not by the time."),
                      o("Activity = 2400 ÷ 5 = 480 Bq", why="Divide by 2 for each half-life, not by the half-life itself.")]},
-    feedback="Halve once for each half-life. After 4 half-lives the activity is 2400 ÷ 2⁴ = 2400 ÷ 16 = 150 Bq.",
+    feedback="Halve once for each half-life, so after 4 half-lives divide by 2⁴.\nActivity = 2400 ÷ 2⁴\n= 2400 ÷ 16\n= 150 Bq",
     key_terms=["half-life"])
 
 add(id="S55-21", star=S, spec="P7.13", type="spot", level=2,
@@ -589,10 +589,10 @@ add(id="S55-23", star=S, spec="P7.13", type="spot", level=3, use=["fix"],
     wrong=1,
     carried=[2],  # later lines that are wrong only because of the first mistake
     fix={"q": "What should that line say?",
-         "options": [o("After 2 hours the reading = (460 − 30) ÷ 2 + 30", True),
+         "options": [o("After 2 hours the reading = ((460 − 30) ÷ 2) + 30", True),
                      o("After 2 hours the reading = (460 ÷ 2) − 30 + 30", why="Taking 30 off and adding it straight back changes nothing: this still halves the background. Take the 30 off before halving, then add it back."),
                      o("After 2 hours the reading = (460 − 30) ÷ 2", why="That is the source's part only (215). The counter still picks up the background, so add the 30 back on."),
-                     o("After 2 hours the reading = (460 ÷ 2) − 30", why="That halves the background as well, then takes it off. Take the 30 off before halving, then add it back: (460 − 30) ÷ 2 + 30 = 245.")]},
+                     o("After 2 hours the reading = (460 ÷ 2) − 30", why="That halves the background as well, then takes it off. Take the 30 off before halving, then add it back: ((460 − 30) ÷ 2) + 30 = 245.")]},
     feedback="Only the source's part halves. The average background stays the same.",
     key_terms=["background radiation", "count rate"])
 

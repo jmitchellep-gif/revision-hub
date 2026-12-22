@@ -378,10 +378,10 @@ numeric("S54-06a", "P7.10", 1, "A detector reads {R} counts per minute near a so
         FB54, ["background radiation", "count rate"], wrong_from=["R + B"])
 numeric("S54-06b", "P7.10", 2, "A detector reads {R} counts per minute near a source. With the source removed, it records {Bn} counts in 5 minutes. What is the corrected count rate?",
         "counts per minute", [{"R": r, "Bn": bn, "answer": r - bn / 5} for r, bn in [(150, 120), (86, 100), (310, 150), (212, 110)]],
-        FB54 + " Background rate = counts ÷ time in minutes.", ["background radiation", "count rate"], wrong_from=["R - Bn"])
+        FB54 + "\nBackground rate = counts ÷ time in minutes.", ["background radiation", "count rate"], wrong_from=["R - Bn"])
 numeric("S54-06c", "P7.10", 3, "A detector reads {R} counts per minute near a source. The background count rate is {Bs} counts per second. What is the corrected count rate in counts per minute?",
         "counts per minute", [{"R": r, "Bs": bs, "answer": round(r - float(bs) * 60, 6)} for r, bs in [(600, "0.5"), (275, "0.4"), (420, "0.6"), (350, "0.25")]],
-        FB54 + " Counts per second × 60 = counts per minute.", ["background radiation", "count rate"], wrong_from=["R - Bs"])
+        FB54 + " Counts per second × 60 gives counts per minute.", ["background radiation", "count rate"], wrong_from=["R - Bs"])
 
 mcq("S54-07", "P7.10", 2, "Why does a worker in a deep underground mine receive more background radiation than most people?",
     [o("Radon gas from the rocks builds up in the air.", True),

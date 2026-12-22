@@ -406,7 +406,7 @@ spot("S70-63", "P2.23", 2, "A student measures how far a charged rod pushes a ha
       o("Mean = (3.4 + 3.6 + 3.5) ÷ 4", why="She left out the anomaly, so only three readings remain: divide by 3."),
       o("Mean = (3.4 + 3.6 + 6.1 + 3.5) ÷ 3", why="6.1 cm is anomalous and must be left out, and then there are three readings."),
       o("Mean = (3.4 + 6.1 + 3.5) ÷ 3", why="That leaves out a good reading (3.6 cm) and keeps the anomaly (6.1 cm).")],
-     "6.1 cm doesn't fit the pattern, so it is anomalous. Leave it out: mean = (3.4 + 3.6 + 3.5) ÷ 3 = 3.5 cm.",
+     "6.1 cm doesn't fit the pattern, so it is anomalous. Leave it out.\nmean = (3.4 + 3.6 + 3.5) ÷ 3\nmean = 3.5 cm",
      ["mean", "anomalous result"], carried=[2, 3], practice=True, not_with=["S70-13", "S70-14"])
 
 spot("S70-64", "P2.24", 2, "A student explains why a glass rod becomes positively charged when it is rubbed with silk.",

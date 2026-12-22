@@ -414,7 +414,7 @@ for a, f1, l1, b, f2 in [("visible light", (6.0, 14), (5.0, -7), "radio waves", 
               "answer": float("%.6g" % (F1 * L1 / F2))})
 numeric("S25-02", "P3.10", 2, "In a vacuum, the wavelength of {a} of frequency {fs1} Hz is {ls1} m. What is the wavelength in a vacuum of {b} of frequency {fs2} Hz?", "m",
         v,
-        "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave: v = f × λ = 3.0 × 10⁸ m/s. Then for the second wave, substitute v and f into v = f × λ and divide v by f.",
+        "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave: f × λ gives 3.0 × 10⁸ m/s. Then for the second wave, substitute v and f into v = f × λ and divide v by f.",
         ["electromagnetic spectrum", "speed", "wavelength"], wrong_from=["L1", "L1*F2/F1", "F2/(F1*L1)", "F1*L1*F2"],
         not_with=["S25-01", "S25-03", "S25-04", "S25-05", "S25-10", "S25-14"])
 
@@ -720,9 +720,9 @@ spot("S25-35", "P3.11", 2, "A student compares gamma rays and x-rays.",
       "So gamma rays have a longer wavelength and a shorter time period than x-rays."], 3,
      [o("So gamma rays have a shorter wavelength and a shorter time period than x-rays.", True),
       o("So gamma rays have a shorter wavelength and a longer time period than x-rays.", why="The wavelength part is right, but frequency = 1 ÷ time period, so a higher frequency gives a shorter time period."),
-      o("So gamma rays have a longer wavelength and a longer time period than x-rays.", why="At the same speed, a higher frequency means a shorter wavelength (v = f × λ) and a shorter time period (f = 1 ÷ T)."),
+      o("So gamma rays have a longer wavelength and a longer time period than x-rays.", why="At the same speed, a higher frequency means a shorter wavelength (from v = f × λ) and a shorter time period (T is 1 ÷ f)."),
       o("So gamma rays have the same wavelength and a shorter time period than x-rays.", why="The time period part is right, but the same speed with a higher frequency needs a shorter wavelength, by v = f × λ.")],
-     "At the same speed, a higher frequency means a shorter wavelength (v = f × λ), and a shorter time period (f = 1 ÷ T). Gamma rays have a higher frequency, a shorter wavelength and a shorter time period than x-rays.",
+     "At the same speed, a higher frequency means a shorter wavelength (v = f × λ).\nIt also means a shorter time period (f = 1 ÷ T).\nGamma rays have a higher frequency, a shorter wavelength and a shorter time period than x-rays.",
      ["electromagnetic spectrum", "wavelength", "frequency"], not_with=["S25-28", "S25-31"])
 
 mcq("S25-36", "P3.11", 1, "Which colour of visible light lies between {a} and {b} in the spectrum?",

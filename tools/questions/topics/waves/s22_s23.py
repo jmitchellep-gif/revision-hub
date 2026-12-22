@@ -534,7 +534,7 @@ for band, ctx, f, fu, l, lu in [(0, "Waves on the sea", 0.25, "Hz", 12, "m"), (0
     Lm = l / (100 if lu == "cm" else 1)
     v.append({"band": band, "ctx": ctx, "f": f, "fs": num(f), "fu": fu, "l": l, "ls": num(l), "lu": lu, "F": F, "Lm": Lm, "answer": r6(F * Lm)})
 numeric("S23-01", "P3.5", 1, "{ctx} have a frequency of {fs} {fu} and a wavelength of {ls} {lu}. Calculate the wave speed.", "m/s", v,
-        "Wave speed = frequency × wavelength (v = f × λ). For m/s, the frequency must be in Hz (kHz × 1000) and the wavelength in metres (cm ÷ 100).",
+        "Wave speed = frequency × wavelength.\nv = f × λ\nFor m/s, the frequency must be in Hz (multiply kHz by 1000) and the wavelength in metres (divide cm by 100).",
         ["wave speed", "frequency", "wavelength"], wrong_from=["f/l", "l/f", "F/Lm", "Lm/F", "F*l", "f*Lm", "f*l"])
 split("S23-01", lambda v: v["band"], notes=("Hz and metres", "wavelength in cm", "kHz and cm"))
 
@@ -602,18 +602,18 @@ spot("S23-06", "P3.5", 2, "A wave on a wire has a frequency of 2.5 kHz and a wav
      ["f = 2.5 kHz", "v = f × λ", "= 2.5 × 0.12", "= 0.30 m/s"], 2,
      [o("= 2500 × 0.12", True),
       o("= 2500 × 12", why="The frequency is now right, but 0.12 m is already in metres. Don't change it."),
-      o("= 250 × 0.12", why="1 kHz = 1000 Hz, so 2.5 kHz = 2.5 × 1000 = 2500 Hz, not 250 Hz."),
-      o("= 250 × 12", why="1 kHz = 1000 Hz, so 2.5 kHz = 2500 Hz; and 0.12 m is already in metres.")],
-     "Change kHz to Hz before substituting: 2.5 kHz = 2500 Hz, so v = 2500 × 0.12 = 300 m/s. Examiners report not converting kHz as the most common lost mark.",
+      o("= 250 × 0.12", why="1 kHz is 1000 Hz, so 2.5 kHz is 2500 Hz (2.5 × 1000), not 250 Hz."),
+      o("= 250 × 12", why="1 kHz is 1000 Hz, so 2.5 kHz is 2500 Hz; and 0.12 m is already in metres.")],
+     "Change kHz to Hz before substituting.\nf = 2.5 × 1000\nf = 2500 Hz\nv = f × λ\nv = 2500 × 0.12\nv = 300 m/s\nExaminers report not converting kHz as the most common lost mark.",
      ["wave speed", "frequency", "kilohertz"], carried=[3])
 
 spot("S23-07", "P3.5", 2, "A water wave travels at 1.8 m/s with a frequency of 0.6 Hz. A student works out the wavelength.",
      ["v = f × λ", "1.8 = 0.6 × λ", "λ = 0.6 ÷ 1.8", "λ = 0.33 m"], 2,
      [o("λ = 1.8 ÷ 0.6", True),
-      o("λ = 0.6 × 1.8", why="λ is multiplied by 0.6, so divide both sides of 1.8 = 0.6 × λ by 0.6: λ = 1.8 ÷ 0.6."),
+      o("λ = 0.6 × 1.8", why="λ is multiplied by 0.6, so divide both sides of 1.8 = 0.6 × λ by 0.6, which gives 1.8 ÷ 0.6."),
       o("λ = 1.8 − 0.6", why="0.6 × λ is a multiplication, so undo it by dividing, not subtracting: λ = 1.8 ÷ 0.6."),
-      o("λ = 1 ÷ 0.6", why="1 ÷ 0.6 gives the time period in seconds, not the wavelength. Divide both sides of 1.8 = 0.6 × λ by 0.6: λ = 1.8 ÷ 0.6.")],
-     "v = f × λ, so 1.8 = 0.6 × λ and λ = 1.8 ÷ 0.6 = 3.0 m. Examiners advise substituting before rearranging.",
+      o("λ = 1 ÷ 0.6", why="1 ÷ 0.6 gives the time period in seconds, not the wavelength. Divide both sides of 1.8 = 0.6 × λ by 0.6, which gives 1.8 ÷ 0.6.")],
+     "v = f × λ\n1.8 = 0.6 × λ\nλ = 1.8 ÷ 0.6\nλ = 3.0 m\nExaminers advise substituting before rearranging.",
      ["wavelength", "rearranging"], carried=[3])
 
 # ---------------- P3.6 f = 1 / T ----------------
@@ -624,7 +624,7 @@ for band, t, tu in [(0, 0.5, "s"), (0, 0.25, "s"), (0, 2, "s"), (0, 4, "s"), (0,
     T = t * {"s": 1, "ms": 1e-3, "µs": 1e-6}[tu]
     v.append({"band": band, "t": t, "ts": num(t), "tu": tu, "T": T, "answer": r6(1 / T)})
 numeric("S23-09", "P3.6", 1, "A wave has a time period of {ts} {tu}. Calculate its frequency.", "Hz", v,
-        "f = 1 ÷ T, with T in seconds for f in Hz. 1 ms = 0.001 s and 1 µs = 0.000 001 s.",
+        "f = 1 ÷ T, with T in seconds for f in Hz. 1 ms is 0.001 s and 1 µs is 0.000 001 s.",
         ["frequency", "time period"], wrong_from=["1/t", "t", "T", "1/(T*1000)", "1000/T"])
 split("S23-09", lambda v: v["band"], notes=("time period in s", "time period in ms", "time period in µs"))
 
@@ -668,14 +668,14 @@ numeric("S23-12", "P3.6", 2, "{who} The graph shows how its height changes as wa
 twotier("S23-13", "P3.6", 2, "Wave A has a frequency of 5 Hz. Wave B has a frequency of 10 Hz.",
         "Which wave has the longer time period?",
         [o("Wave A", True),
-         o("Wave B", why="f = 1 ÷ T. B: 10 = 1 ÷ T, so T = 1 ÷ 10 = 0.1 s. A: T = 1 ÷ 5 = 0.2 s, which is longer."),
+         o("Wave B", why="From f = 1 ÷ T, B's period is 0.1 s (1 ÷ 10) and A's is 0.2 s (1 ÷ 5), which is longer."),
          o("They have the same time period", why="f = 1 ÷ T, and the frequencies are different, so the periods are different: A 0.2 s, B 0.1 s.")],
         "Why?",
         [o("Wave A has the lower frequency, so each wave takes longer.", True, sup="Wave A"),
-         o("Wave A has the lower frequency, so it travels more slowly.", why="The frequency doesn't tell you the speed, and the speed doesn't set the period. Fewer waves each second means each one takes longer: T = 1 ÷ 5 = 0.2 s.", sup="Wave A"),
-         o("Wave B has the higher frequency, so each wave takes longer.", why="More waves each second means each one takes less time, not more: T = 1 ÷ 10 = 0.1 s for B, against 0.2 s for A.", sup="Wave B"),
+         o("Wave A has the lower frequency, so it travels more slowly.", why="The frequency doesn't tell you the speed, and the speed doesn't set the period. Fewer waves each second means each one takes longer: A's period is 0.2 s (1 ÷ 5).", sup="Wave A"),
+         o("Wave B has the higher frequency, so each wave takes longer.", why="More waves each second means each one takes less time, not more: 0.1 s for B (1 ÷ 10), against 0.2 s for A.", sup="Wave B"),
          o("Wave B has the higher frequency, so it travels more slowly.", why="A higher frequency doesn't make a wave slower, and the period depends only on the frequency: f = 1 ÷ T gives 0.1 s for B, the shorter one.", sup="Wave B")],
-        "f = 1 ÷ T. A: 5 = 1 ÷ T, so T = 1 ÷ 5 = 0.2 s. B: T = 1 ÷ 10 = 0.1 s. The lower the frequency, the longer each wave takes.",
+        "Use f = 1 ÷ T for each wave.\nA: 5 = 1 ÷ T, so T is 0.2 s.\nB: 10 = 1 ÷ T, so T is 0.1 s.\nThe lower the frequency, the longer each wave takes.",
         ["time period", "frequency"])
 
 spot("S23-14", "P3.6", 2, "A wave has a time period of 4 ms. A student works out its frequency.",
@@ -684,7 +684,7 @@ spot("S23-14", "P3.6", 2, "A wave has a time period of 4 ms. A student works out
       o("= 0.04 s", why="That divides by 100. Milli means a thousandth, so divide by 1000: 4 ms = 0.004 s."),
       o("= 4000 s", why="A millisecond is a thousandth of a second, so divide by 1000: 4 ms = 0.004 s."),
       o("= 0.0004 s", why="That divides by 10 000. Milli means a thousandth, so divide by 1000: 4 ms = 0.004 s.")],
-     "1 ms = 0.001 s, so 4 ms = 0.004 s and f = 1 ÷ 0.004 = 250 Hz. Examiners report power-of-ten errors with the milli prefix.",
+     "1 ms is 0.001 s.\nT = 4 ÷ 1000\nT = 0.004 s\nf = 1 ÷ T\nf = 1 ÷ 0.004\nf = 250 Hz\nExaminers report power-of-ten errors with the milli prefix.",
      ["frequency", "time period", "millisecond"], carried=[3, 4])
 
 spot("S23-15", "P3.6", 2, "A float bobs up and down 15 times in 6 s as waves pass. A student works out the frequency and time period.",
@@ -692,8 +692,8 @@ spot("S23-15", "P3.6", 2, "A float bobs up and down 15 times in 6 s as waves pas
      [o("f = 15 ÷ 6", True),
       o("f = 15 × 6", why="Frequency is the number of waves each second: 15 waves ÷ 6 s, not ×."),
       o("T = 15 ÷ 6", why="15 ÷ 6 = 2.5 is the number of waves each second: that is the frequency, not the period."),
-      o("T = 15 × 6", why="15 × 6 = 90 has no meaning here. f = 15 ÷ 6 = 2.5 Hz, then 2.5 = 1 ÷ T gives T = 0.4 s.")],
-     "Frequency = number of waves ÷ time = 15 ÷ 6 = 2.5 Hz. Then f = 1 ÷ T, so 2.5 = 1 ÷ T and T = 1 ÷ 2.5 = 0.4 s: each bob takes 0.4 s.",
+      o("T = 15 × 6", why="15 × 6 has no meaning here. Divide the number of waves by the time: f = 15 ÷ 6, which is 2.5 Hz.")],
+     "Frequency is the number of waves each second.\nf = 15 ÷ 6\nf = 2.5 Hz\nf = 1 ÷ T\n2.5 = 1 ÷ T\nT = 1 ÷ 2.5\nT = 0.4 s\nEach bob takes 0.4 s.",
      ["frequency", "time period"], carried=[1, 3, 4, 5], not_with=["S23-11"])
 
 # ---------------- P3.7 sound and electromagnetic waves ----------------
@@ -709,7 +709,7 @@ for band, what, f, fu in [(0, "radio wave", 500000, "Hz"), (0, "radio wave", 200
     v.append({"band": band, "what": what, "x": f, "fs": num(f), "fu": fu, "F": F, "u": "cm" if cm else "m",
               "gw": " Give your answer in cm." if cm else "", "answer": r6(3e8 / F * (100 if cm else 1))})
 numeric("S23-16", "P3.7", 1, "A {what} has a frequency of {fs} {fu}. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength.{gw}", "{u}", v,
-        "Change the frequency to Hz first: 1 MHz = 1 000 000 Hz and 1 GHz = 1 000 000 000 Hz. Then substitute into v = f × λ, with v = 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
+        "Change the frequency to Hz first: 1 MHz is 1 000 000 Hz and 1 GHz is 1 000 000 000 Hz. Then substitute into v = f × λ, with a speed of 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
         ["wavelength", "frequency", "electromagnetic wave", "megahertz"],
         wrong_from=["300000000/x", "x/300000000", "F/300000000", "300000000*F", "300000000/F", "300000/x"])
 split("S23-16", lambda v: v["band"], notes=("frequency in Hz", "frequency in MHz", "GHz, answer in cm"))
@@ -784,10 +784,10 @@ cols("S23-20", "P3.7", 2, "A student sees a firework explode and hears the bang 
          o("34 m/s", why="Sound is about ten times faster than that: about 340 m/s.")]),
       ("So the firework is about", [
          o("680 m away", True),
-         o("170 m away", why="That is 340 ÷ 2. Speed = distance ÷ time, so 340 = distance ÷ 2.0 and distance = 340 × 2.0 = 680 m."),
+         o("170 m away", why="That is 340 ÷ 2. From speed = distance ÷ time, the distance is 340 × 2.0, which is 680 m."),
          o("340 m away", why="That halves 340 × 2.0 as if it were an echo. The bang travels one way only: 340 × 2.0 = 680 m."),
          o("6 × 10⁸ m away", why="That uses the speed of light. The 2.0 s delay is the time the sound takes: 340 × 2.0 = 680 m.")])],
-     "Light (an electromagnetic wave) travels at about 3 × 10⁸ m/s, so the flash arrives almost at once. Sound in air travels at about 340 m/s, so the bang takes 2.0 s: distance = 340 × 2.0 = 680 m.",
+     "Light (an electromagnetic wave) travels at about 3 × 10⁸ m/s, so the flash arrives almost at once. Sound in air travels at about 340 m/s, so the bang takes 2.0 s.\nspeed = distance ÷ time\n340 = distance ÷ 2.0\ndistance = 340 × 2.0\ndistance = 680 m",
      ["speed of light", "speed of sound"])
 
 v = []
@@ -795,7 +795,7 @@ for f, fu in [(200, "kHz"), (250, "kHz"), (625, "kHz"), (500, "kHz"), (1, "MHz")
     F = f * (1e6 if fu == "MHz" else 1e3)
     v.append({"f": f, "fu": fu, "F": F, "answer": r6(1 / F)})
 numeric("S23-22", "P3.7", 3, "A radio station broadcasts at a frequency of {f} {fu}. Calculate the time period of its radio waves.", "s", v,
-        "Change the frequency to Hz first: 1 kHz = 1000 Hz and 1 MHz = 1 000 000 Hz. Then f = 1 ÷ T: for 200 kHz, 200 000 = 1 ÷ T, so T = 1 ÷ 200 000 = 5 × 10⁻⁶ s. A tiny time is right for radio waves.",
+        "Change the frequency to Hz first: 1 kHz is 1000 Hz and 1 MHz is 1 000 000 Hz. For 200 kHz:\nf = 1 ÷ T\n200 000 = 1 ÷ T\nT = 1 ÷ 200 000\nT = 5 × 10⁻⁶ s\nA tiny time is right for radio waves.",
         ["time period", "frequency", "megahertz", "standard form"], wrong_from=["1/f", "F", "1/(f*1000)", "1/(f*1000000)", "f*1000000", "300000000/F"])
 
 twotier("S23-23", "P3.7", 3, "A sound wave passes from air into water. Its speed rises from 340 m/s to 1500 m/s. Its frequency stays the same.",
@@ -816,10 +816,10 @@ for sp, fk, F in [(340, "2", 2000), (330, "1.5", 1500), (340, "0.5", 500)]:
     v.append({"v": sp, "fk": fk, "F": num(F), "Fk": fk})
 mcq("S23-24", "P3.7", 1, "A sound wave in air has a frequency of {fk} kHz. The speed of sound in air is {v} m/s. Which calculation gives its wavelength in metres?",
     [o("{v} ÷ {F}", True),
-     o("{F} ÷ {v}", why="That is upside down. v = f × λ gives {v} = {F} × λ, so λ = {v} ÷ {F}."),
+     o("{F} ÷ {v}", why="That is upside down. From {v} = {F} × λ, divide {v} by {F}."),
      o("{v} ÷ {Fk}", why="The frequency must be in Hz: {fk} kHz = {F} Hz."),
      o("{Fk} ÷ {v}", why="Two slips: that is upside down, and the frequency must be in Hz: {fk} kHz = {F} Hz.")],
-    "Change the frequency to Hz: {fk} kHz = {F} Hz. Then v = f × λ gives {v} = {F} × λ, so λ = {v} ÷ {F}, in metres.",
+    "Change the frequency to Hz: {fk} kHz = {F} Hz.\nv = f × λ\n{v} = {F} × λ\nλ = {v} ÷ {F}\nThe answer is in metres.",
     ["wavelength", "frequency", "sound", "rearranging"], variants=v, not_with=["S23-63", "S23-18"])
 
 spot("S23-25", "P3.7", 2, "A radio station broadcasts at 100 MHz. A student works out the wavelength. Electromagnetic waves travel at 3.0 × 10⁸ m/s.",
@@ -828,25 +828,25 @@ spot("S23-25", "P3.7", 2, "A radio station broadcasts at 100 MHz. A student work
       o("f = 100 ÷ 10⁶", why="Mega means a million times bigger, so multiply: 100 MHz = 100 × 10⁶ Hz."),
       o("f = 100 × 10⁹", why="10⁹ is giga. Mega is 10⁶: 100 MHz = 100 × 10⁶ Hz."),
       o("f = 100 ÷ 10⁹", why="Mega means multiply by 10⁶: 100 MHz = 100 × 10⁶ Hz.")],
-     "1 MHz = 10⁶ Hz, so 100 MHz = 1.0 × 10⁸ Hz. Then 3.0 × 10⁸ = (1.0 × 10⁸) × λ, so λ = (3.0 × 10⁸) ÷ (1.0 × 10⁸) = 3.0 m. Examiners report MHz conversion as the most common lost mark.",
+     "1 MHz is 10⁶ Hz.\nf = 100 × 10⁶\nf = 1.0 × 10⁸ Hz\nv = f × λ\n3.0 × 10⁸ = (1.0 × 10⁸) × λ\nλ = (3.0 × 10⁸) ÷ (1.0 × 10⁸)\nλ = 3.0 m\nExaminers report MHz conversion as the most common lost mark.",
      ["wavelength", "megahertz", "frequency"], carried=[1, 3, 4, 5])
 
 spot("S23-26", "P3.7", 2, "A student claps in front of a cliff and hears the echo 1.2 s later. The speed of sound in air is 340 m/s. She works out the distance to the cliff.",
-     ["Distance there and back = 340 × 1.2", "= 408 m", "Distance to cliff = 408 × 2", "= 816 m"], 2,
+     ["Speed = distance ÷ time", "340 = distance ÷ 1.2", "Distance there and back = 340 × 1.2", "= 408 m", "Distance to cliff = 408 × 2", "= 816 m"], 4,
      [o("Distance to cliff = 408 ÷ 2", True),
       o("Distance to cliff = 340 ÷ 2", why="340 is the speed, not a distance. Halve the distance there and back: 408 ÷ 2."),
       o("Distance to cliff = 408 ÷ 1.2", why="408 ÷ 1.2 just gives the speed back. The sound went there and back, so halve 408."),
       o("Distance to cliff = 340 ÷ 1.2", why="That divides the speed by the time, which gives no distance. Halve the there-and-back distance: 408 ÷ 2.")],
      "The echo travels to the cliff and back, so the cliff is half of 408 m away: 204 m. Examiners report students forgetting to halve.",
-     ["echo", "speed of sound", "reflection"], carried=[3])
+     ["echo", "speed of sound", "reflection"], carried=[5])
 
 spot("S23-27", "P3.7", 3, "Light has a wavelength of 6.0 × 10⁻⁷ m. Its speed is 3.0 × 10⁸ m/s. A student works out its frequency.",
      ["v = f × λ", "3.0 × 10⁸ = f × (6.0 × 10⁻⁷)", "f = (3.0 × 10⁸) ÷ (6.0 × 10⁻⁷)", "f = 5.0 Hz"], 3,
      [o("f = 5.0 × 10¹⁴ Hz", True),
-      o("f = 5.0 × 10⁻¹⁵ Hz", why="Dividing by 10⁻⁷ is the same as multiplying by 10⁷, so the power goes up: 3.0 ÷ 6.0 = 0.5, and 0.5 × 10¹⁵ = 5.0 × 10¹⁴."),
+      o("f = 5.0 × 10⁻¹⁵ Hz", why="Dividing by 10⁻⁷ is the same as multiplying by 10⁷, so the power goes up. 3.0 ÷ 6.0 is 0.5, and 0.5 × 10¹⁵ is 5.0 × 10¹⁴."),
       o("f = 2.0 × 10¹⁴ Hz", why="6.0 ÷ 3.0 = 2.0 is upside down. The line above divides 3.0 by 6.0, which gives 0.5."),
       o("f = 2.0 × 10⁻¹⁵ Hz", why="That is the wavelength ÷ the speed, upside down. The line above gives 5.0 × 10¹⁴ Hz.")],
-     "(3.0 × 10⁸) ÷ (6.0 × 10⁻⁷) = 0.5 × 10¹⁵ = 5.0 × 10¹⁴ Hz. Put standard form into the calculator with the ×10ˣ key, and check the size: visible light is about 10¹⁴ Hz, not 5 Hz.",
+     "f = (3.0 × 10⁸) ÷ (6.0 × 10⁻⁷)\nf = 0.5 × 10¹⁵\nf = 5.0 × 10¹⁴ Hz\nPut standard form into the calculator with the ×10ˣ key, and check the size: visible light is about 10¹⁴ Hz, not 5 Hz.",
      ["frequency", "standard form", "electromagnetic wave"], not_with=["S23-17"])
 
 # ---------------- S23 Spot the error practice set ----------------
@@ -854,27 +854,27 @@ spot("S23-61", "P3.5", 2, "Ripples in a tank have a frequency of 6 Hz and a wave
      ["v = f × λ", "= 6 × 0.4", "= 2.4 m/s"], 1,
      [o("= 6 × 0.04", True),
       o("= 6 × 400", why="To go from cm to m, divide by 100: 4 cm = 0.04 m."),
-      o("= 6 × 0.004", why="That divides by 1000, which is for mm. 4 cm = 4 ÷ 100 = 0.04 m."),
+      o("= 6 × 0.004", why="That divides by 1000, which is for mm. 4 cm is 0.04 m (4 ÷ 100)."),
       o("= 6 × 40", why="That multiplies 4 by 10. To go from cm to m, divide by 100: 4 cm = 0.04 m.")],
-     "There are 100 cm in a metre, so 4 cm = 0.04 m and v = 6 × 0.04 = 0.24 m/s. Ripples moving at 2.4 m/s would be fast for a tank.",
+     "There are 100 cm in a metre.\nλ = 4 ÷ 100\nλ = 0.04 m\nv = f × λ\nv = 6 × 0.04\nv = 0.24 m/s\nRipples moving at 2.4 m/s would be fast for a tank.",
      ["wave speed", "wavelength", "units"], carried=[2], practice=True)
 
 spot("S23-62", "P3.6", 2, "A wave has a time period of 0.5 ms. A student works out its frequency.",
-     ["T = 0.5 ms", "= 0.0005 s", "f = 1 ÷ 0.0005", "= 200 Hz"], 3,
+     ["T = 0.5 ms", "= 0.0005 s", "f = 1 ÷ T", "f = 1 ÷ 0.0005", "= 200 Hz"], 4,
      [o("= 2000 Hz", True),
-      o("= 20 000 Hz", why="1 ÷ 0.0005 = 2000. Check by multiplying back: 2000 × 0.0005 = 1."),
+      o("= 20 000 Hz", why="1 ÷ 0.0005 is 2000. Check by multiplying back: 2000 × 0.0005 = 1."),
       o("= 0.002 Hz", why="That is 0.0005 × 4, not 1 ÷ 0.0005. Dividing 1 by a small number gives a big number: 2000 Hz."),
       o("= 500 Hz", why="500 Hz has a period of 0.002 s, not 0.0005 s. 1 ÷ 0.0005 = 2000 Hz.")],
-     "f = 1 ÷ 0.0005 = 2000 Hz. Check: 2000 waves each lasting 0.0005 s fill exactly 1 s.",
+     "f = 1 ÷ T\nf = 1 ÷ 0.0005\nf = 2000 Hz\nCheck: 2000 waves each lasting 0.0005 s fill exactly 1 s.",
      ["frequency", "time period", "millisecond"], practice=True)
 
 spot("S23-63", "P3.7", 2, "A sound in air has a frequency of 1.7 kHz. The speed of sound in air is 340 m/s. A student works out its wavelength.",
      ["v = f × λ", "340 = 1.7 × λ", "λ = 340 ÷ 1.7", "λ = 200 m"], 1,
      [o("340 = 1700 × λ", True),
       o("1700 = 340 × λ", why="That swaps the speed and the frequency. In v = f × λ the speed, 340, goes on its own."),
-      o("340 = 17 000 × λ", why="1 kHz = 1000 Hz, so 1.7 kHz = 1700 Hz, not 17 000 Hz."),
-      o("17 000 = 340 × λ", why="Two slips: 1.7 kHz = 1700 Hz, and the speed, 340, goes on its own in v = f × λ.")],
-     "1.7 kHz = 1700 Hz, so 340 = 1700 × λ and λ = 340 ÷ 1700 = 0.20 m. A sound wavelength of 200 m should look wrong.",
+      o("340 = 17 000 × λ", why="1 kHz is 1000 Hz, so 1.7 kHz is 1700 Hz, not 17 000 Hz."),
+      o("17 000 = 340 × λ", why="Two slips: 1.7 kHz is 1700 Hz, and the speed, 340, goes on its own in v = f × λ.")],
+     "Change kHz to Hz first.\nf = 1.7 × 1000\nf = 1700 Hz\nv = f × λ\n340 = 1700 × λ\nλ = 340 ÷ 1700\nλ = 0.20 m\nA sound wavelength of 200 m should look wrong.",
      ["wavelength", "kilohertz", "sound"], carried=[2, 3], practice=True, not_with=["S23-18", "S23-24"])
 
 spot("S23-64", "P3.5", 2, "A student explains what happens to light as it enters a glass block.",
@@ -883,6 +883,6 @@ spot("S23-64", "P3.5", 2, "A student explains what happens to light as it enters
      [o("So its wavelength decreases and its time period stays the same.", True),
       o("So its wavelength decreases and its time period decreases.", why="The wavelength part is right. But f = 1 ÷ T and the frequency stays the same, so the time period stays the same too."),
       o("So its wavelength stays the same and its time period stays the same.", why="The time period part is right, but v = f × λ: with v falling and f fixed, λ must fall too."),
-      o("So its wavelength stays the same and its time period decreases.", why="Both parts are wrong: in v = f × λ, λ falls as v falls with f fixed, and f = 1 ÷ T, so T stays the same because f does.")],
-     "v = f × λ. The frequency stays the same, so when the speed falls the wavelength falls in proportion. f = 1 ÷ T, so the time period stays the same as well.",
+      o("So its wavelength stays the same and its time period decreases.", why="Both parts are wrong: in v = f × λ, λ falls as v falls with f fixed. T stays the same because f does (T is 1 ÷ f).")],
+     "v = f × λ. The frequency stays the same, so when the speed falls the wavelength falls in proportion.\nf = 1 ÷ T, so the time period stays the same as well.",
      ["wavelength", "wave speed", "frequency", "time period"], practice=True)

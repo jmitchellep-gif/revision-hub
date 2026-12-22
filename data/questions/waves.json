@@ -4813,7 +4813,7 @@
      "answer": 2.4
     }
    ],
-   "feedback": "Wave speed = frequency × wavelength (v = f × λ). For m/s, the frequency must be in Hz (kHz × 1000) and the wavelength in metres (cm ÷ 100).",
+   "feedback": "Wave speed = frequency × wavelength.\nv = f × λ\nFor m/s, the frequency must be in Hz (multiply kHz by 1000) and the wavelength in metres (divide cm by 100).",
    "key_terms": [
     "wave speed",
     "frequency",
@@ -4927,7 +4927,7 @@
      "answer": 0.28
     }
    ],
-   "feedback": "Wave speed = frequency × wavelength (v = f × λ). For m/s, the frequency must be in Hz (kHz × 1000) and the wavelength in metres (cm ÷ 100).",
+   "feedback": "Wave speed = frequency × wavelength.\nv = f × λ\nFor m/s, the frequency must be in Hz (multiply kHz by 1000) and the wavelength in metres (divide cm by 100).",
    "key_terms": [
     "wave speed",
     "frequency",
@@ -5041,7 +5041,7 @@
      "answer": 280
     }
    ],
-   "feedback": "Wave speed = frequency × wavelength (v = f × λ). For m/s, the frequency must be in Hz (kHz × 1000) and the wavelength in metres (cm ÷ 100).",
+   "feedback": "Wave speed = frequency × wavelength.\nv = f × λ\nFor m/s, the frequency must be in Hz (multiply kHz by 1000) and the wavelength in metres (divide cm by 100).",
    "key_terms": [
     "wave speed",
     "frequency",
@@ -5934,16 +5934,16 @@
      {
       "t": "= 250 × 0.12",
       "ok": false,
-      "why": "1 kHz = 1000 Hz, so 2.5 kHz = 2.5 × 1000 = 2500 Hz, not 250 Hz."
+      "why": "1 kHz is 1000 Hz, so 2.5 kHz is 2500 Hz (2.5 × 1000), not 250 Hz."
      },
      {
       "t": "= 250 × 12",
       "ok": false,
-      "why": "1 kHz = 1000 Hz, so 2.5 kHz = 2500 Hz; and 0.12 m is already in metres."
+      "why": "1 kHz is 1000 Hz, so 2.5 kHz is 2500 Hz; and 0.12 m is already in metres."
      }
     ]
    },
-   "feedback": "Change kHz to Hz before substituting: 2.5 kHz = 2500 Hz, so v = 2500 × 0.12 = 300 m/s. Examiners report not converting kHz as the most common lost mark.",
+   "feedback": "Change kHz to Hz before substituting.\nf = 2.5 × 1000\nf = 2500 Hz\nv = f × λ\nv = 2500 × 0.12\nv = 300 m/s\nExaminers report not converting kHz as the most common lost mark.",
    "key_terms": [
     "wave speed",
     "frequency",
@@ -5983,7 +5983,7 @@
      {
       "t": "λ = 0.6 × 1.8",
       "ok": false,
-      "why": "λ is multiplied by 0.6, so divide both sides of 1.8 = 0.6 × λ by 0.6: λ = 1.8 ÷ 0.6."
+      "why": "λ is multiplied by 0.6, so divide both sides of 1.8 = 0.6 × λ by 0.6, which gives 1.8 ÷ 0.6."
      },
      {
       "t": "λ = 1.8 − 0.6",
@@ -5993,11 +5993,11 @@
      {
       "t": "λ = 1 ÷ 0.6",
       "ok": false,
-      "why": "1 ÷ 0.6 gives the time period in seconds, not the wavelength. Divide both sides of 1.8 = 0.6 × λ by 0.6: λ = 1.8 ÷ 0.6."
+      "why": "1 ÷ 0.6 gives the time period in seconds, not the wavelength. Divide both sides of 1.8 = 0.6 × λ by 0.6, which gives 1.8 ÷ 0.6."
      }
     ]
    },
-   "feedback": "v = f × λ, so 1.8 = 0.6 × λ and λ = 1.8 ÷ 0.6 = 3.0 m. Examiners advise substituting before rearranging.",
+   "feedback": "v = f × λ\n1.8 = 0.6 × λ\nλ = 1.8 ÷ 0.6\nλ = 3.0 m\nExaminers advise substituting before rearranging.",
    "key_terms": [
     "wavelength",
     "rearranging"
@@ -6040,7 +6040,7 @@
      {
       "t": "= 6 × 0.004",
       "ok": false,
-      "why": "That divides by 1000, which is for mm. 4 cm = 4 ÷ 100 = 0.04 m."
+      "why": "That divides by 1000, which is for mm. 4 cm is 0.04 m (4 ÷ 100)."
      },
      {
       "t": "= 6 × 40",
@@ -6049,7 +6049,7 @@
      }
     ]
    },
-   "feedback": "There are 100 cm in a metre, so 4 cm = 0.04 m and v = 6 × 0.04 = 0.24 m/s. Ripples moving at 2.4 m/s would be fast for a tank.",
+   "feedback": "There are 100 cm in a metre.\nλ = 4 ÷ 100\nλ = 0.04 m\nv = f × λ\nv = 6 × 0.04\nv = 0.24 m/s\nRipples moving at 2.4 m/s would be fast for a tank.",
    "key_terms": [
     "wave speed",
     "wavelength",
@@ -6098,11 +6098,11 @@
      {
       "t": "So its wavelength stays the same and its time period decreases.",
       "ok": false,
-      "why": "Both parts are wrong: in v = f × λ, λ falls as v falls with f fixed, and f = 1 ÷ T, so T stays the same because f does."
+      "why": "Both parts are wrong: in v = f × λ, λ falls as v falls with f fixed. T stays the same because f does (T is 1 ÷ f)."
      }
     ]
    },
-   "feedback": "v = f × λ. The frequency stays the same, so when the speed falls the wavelength falls in proportion. f = 1 ÷ T, so the time period stays the same as well.",
+   "feedback": "v = f × λ. The frequency stays the same, so when the speed falls the wavelength falls in proportion.\nf = 1 ÷ T, so the time period stays the same as well.",
    "key_terms": [
     "wavelength",
     "wave speed",
@@ -6174,7 +6174,7 @@
      "answer": 0.4
     }
    ],
-   "feedback": "f = 1 ÷ T, with T in seconds for f in Hz. 1 ms = 0.001 s and 1 µs = 0.000 001 s.",
+   "feedback": "f = 1 ÷ T, with T in seconds for f in Hz. 1 ms is 0.001 s and 1 µs is 0.000 001 s.",
    "key_terms": [
     "frequency",
     "time period"
@@ -6255,7 +6255,7 @@
      "answer": 25
     }
    ],
-   "feedback": "f = 1 ÷ T, with T in seconds for f in Hz. 1 ms = 0.001 s and 1 µs = 0.000 001 s.",
+   "feedback": "f = 1 ÷ T, with T in seconds for f in Hz. 1 ms is 0.001 s and 1 µs is 0.000 001 s.",
    "key_terms": [
     "frequency",
     "time period"
@@ -6336,7 +6336,7 @@
      "answer": 400000
     }
    ],
-   "feedback": "f = 1 ÷ T, with T in seconds for f in Hz. 1 ms = 0.001 s and 1 µs = 0.000 001 s.",
+   "feedback": "f = 1 ÷ T, with T in seconds for f in Hz. 1 ms is 0.001 s and 1 µs is 0.000 001 s.",
    "key_terms": [
     "frequency",
     "time period"
@@ -7630,7 +7630,7 @@
      {
       "t": "Wave B",
       "ok": false,
-      "why": "f = 1 ÷ T. B: 10 = 1 ÷ T, so T = 1 ÷ 10 = 0.1 s. A: T = 1 ÷ 5 = 0.2 s, which is longer."
+      "why": "From f = 1 ÷ T, B's period is 0.1 s (1 ÷ 10) and A's is 0.2 s (1 ÷ 5), which is longer."
      },
      {
       "t": "They have the same time period",
@@ -7651,13 +7651,13 @@
      {
       "t": "Wave A has the lower frequency, so it travels more slowly.",
       "ok": false,
-      "why": "The frequency doesn't tell you the speed, and the speed doesn't set the period. Fewer waves each second means each one takes longer: T = 1 ÷ 5 = 0.2 s.",
+      "why": "The frequency doesn't tell you the speed, and the speed doesn't set the period. Fewer waves each second means each one takes longer: A's period is 0.2 s (1 ÷ 5).",
       "sup": "Wave A"
      },
      {
       "t": "Wave B has the higher frequency, so each wave takes longer.",
       "ok": false,
-      "why": "More waves each second means each one takes less time, not more: T = 1 ÷ 10 = 0.1 s for B, against 0.2 s for A.",
+      "why": "More waves each second means each one takes less time, not more: 0.1 s for B (1 ÷ 10), against 0.2 s for A.",
       "sup": "Wave B"
      },
      {
@@ -7668,7 +7668,7 @@
      }
     ]
    },
-   "feedback": "f = 1 ÷ T. A: 5 = 1 ÷ T, so T = 1 ÷ 5 = 0.2 s. B: T = 1 ÷ 10 = 0.1 s. The lower the frequency, the longer each wave takes.",
+   "feedback": "Use f = 1 ÷ T for each wave.\nA: 5 = 1 ÷ T, so T is 0.2 s.\nB: 10 = 1 ÷ T, so T is 0.1 s.\nThe lower the frequency, the longer each wave takes.",
    "key_terms": [
     "time period",
     "frequency"
@@ -7719,7 +7719,7 @@
      }
     ]
    },
-   "feedback": "1 ms = 0.001 s, so 4 ms = 0.004 s and f = 1 ÷ 0.004 = 250 Hz. Examiners report power-of-ten errors with the milli prefix.",
+   "feedback": "1 ms is 0.001 s.\nT = 4 ÷ 1000\nT = 0.004 s\nf = 1 ÷ T\nf = 1 ÷ 0.004\nf = 250 Hz\nExaminers report power-of-ten errors with the milli prefix.",
    "key_terms": [
     "frequency",
     "time period",
@@ -7772,11 +7772,11 @@
      {
       "t": "T = 15 × 6",
       "ok": false,
-      "why": "15 × 6 = 90 has no meaning here. f = 15 ÷ 6 = 2.5 Hz, then 2.5 = 1 ÷ T gives T = 0.4 s."
+      "why": "15 × 6 has no meaning here. Divide the number of waves by the time: f = 15 ÷ 6, which is 2.5 Hz."
      }
     ]
    },
-   "feedback": "Frequency = number of waves ÷ time = 15 ÷ 6 = 2.5 Hz. Then f = 1 ÷ T, so 2.5 = 1 ÷ T and T = 1 ÷ 2.5 = 0.4 s: each bob takes 0.4 s.",
+   "feedback": "Frequency is the number of waves each second.\nf = 15 ÷ 6\nf = 2.5 Hz\nf = 1 ÷ T\n2.5 = 1 ÷ T\nT = 1 ÷ 2.5\nT = 0.4 s\nEach bob takes 0.4 s.",
    "key_terms": [
     "frequency",
     "time period"
@@ -7806,10 +7806,11 @@
    "lines": [
     "T = 0.5 ms",
     "= 0.0005 s",
+    "f = 1 ÷ T",
     "f = 1 ÷ 0.0005",
     "= 200 Hz"
    ],
-   "wrong": 3,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -7821,7 +7822,7 @@
      {
       "t": "= 20 000 Hz",
       "ok": false,
-      "why": "1 ÷ 0.0005 = 2000. Check by multiplying back: 2000 × 0.0005 = 1."
+      "why": "1 ÷ 0.0005 is 2000. Check by multiplying back: 2000 × 0.0005 = 1."
      },
      {
       "t": "= 0.002 Hz",
@@ -7835,7 +7836,7 @@
      }
     ]
    },
-   "feedback": "f = 1 ÷ 0.0005 = 2000 Hz. Check: 2000 waves each lasting 0.0005 s fill exactly 1 s.",
+   "feedback": "f = 1 ÷ T\nf = 1 ÷ 0.0005\nf = 2000 Hz\nCheck: 2000 waves each lasting 0.0005 s fill exactly 1 s.",
    "key_terms": [
     "frequency",
     "time period",
@@ -7924,7 +7925,7 @@
      "answer": 1200
     }
    ],
-   "feedback": "Change the frequency to Hz first: 1 MHz = 1 000 000 Hz and 1 GHz = 1 000 000 000 Hz. Then substitute into v = f × λ, with v = 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
+   "feedback": "Change the frequency to Hz first: 1 MHz is 1 000 000 Hz and 1 GHz is 1 000 000 000 Hz. Then substitute into v = f × λ, with a speed of 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8026,7 +8027,7 @@
      "answer": 6
     }
    ],
-   "feedback": "Change the frequency to Hz first: 1 MHz = 1 000 000 Hz and 1 GHz = 1 000 000 000 Hz. Then substitute into v = f × λ, with v = 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
+   "feedback": "Change the frequency to Hz first: 1 MHz is 1 000 000 Hz and 1 GHz is 1 000 000 000 Hz. Then substitute into v = f × λ, with a speed of 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8128,7 +8129,7 @@
      "answer": 6
     }
    ],
-   "feedback": "Change the frequency to Hz first: 1 MHz = 1 000 000 Hz and 1 GHz = 1 000 000 000 Hz. Then substitute into v = f × λ, with v = 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
+   "feedback": "Change the frequency to Hz first: 1 MHz is 1 000 000 Hz and 1 GHz is 1 000 000 000 Hz. Then substitute into v = f × λ, with a speed of 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -9136,7 +9137,7 @@
       {
        "t": "170 m away",
        "ok": false,
-       "why": "That is 340 ÷ 2. Speed = distance ÷ time, so 340 = distance ÷ 2.0 and distance = 340 × 2.0 = 680 m."
+       "why": "That is 340 ÷ 2. From speed = distance ÷ time, the distance is 340 × 2.0, which is 680 m."
       },
       {
        "t": "340 m away",
@@ -9151,7 +9152,7 @@
      ]
     }
    ],
-   "feedback": "Light (an electromagnetic wave) travels at about 3 × 10⁸ m/s, so the flash arrives almost at once. Sound in air travels at about 340 m/s, so the bang takes 2.0 s: distance = 340 × 2.0 = 680 m.",
+   "feedback": "Light (an electromagnetic wave) travels at about 3 × 10⁸ m/s, so the flash arrives almost at once. Sound in air travels at about 340 m/s, so the bang takes 2.0 s.\nspeed = distance ÷ time\n340 = distance ÷ 2.0\ndistance = 340 × 2.0\ndistance = 680 m",
    "key_terms": [
     "speed of light",
     "speed of sound"
@@ -9210,7 +9211,7 @@
      "answer": 8e-07
     }
    ],
-   "feedback": "Change the frequency to Hz first: 1 kHz = 1000 Hz and 1 MHz = 1 000 000 Hz. Then f = 1 ÷ T: for 200 kHz, 200 000 = 1 ÷ T, so T = 1 ÷ 200 000 = 5 × 10⁻⁶ s. A tiny time is right for radio waves.",
+   "feedback": "Change the frequency to Hz first: 1 kHz is 1000 Hz and 1 MHz is 1 000 000 Hz. For 200 kHz:\nf = 1 ÷ T\n200 000 = 1 ÷ T\nT = 1 ÷ 200 000\nT = 5 × 10⁻⁶ s\nA tiny time is right for radio waves.",
    "key_terms": [
     "time period",
     "frequency",
@@ -9321,7 +9322,7 @@
     {
      "t": "{F} ÷ {v}",
      "ok": false,
-     "why": "That is upside down. v = f × λ gives {v} = {F} × λ, so λ = {v} ÷ {F}."
+     "why": "That is upside down. From {v} = {F} × λ, divide {v} by {F}."
     },
     {
      "t": "{v} ÷ {Fk}",
@@ -9334,7 +9335,7 @@
      "why": "Two slips: that is upside down, and the frequency must be in Hz: {fk} kHz = {F} Hz."
     }
    ],
-   "feedback": "Change the frequency to Hz: {fk} kHz = {F} Hz. Then v = f × λ gives {v} = {F} × λ, so λ = {v} ÷ {F}, in metres.",
+   "feedback": "Change the frequency to Hz: {fk} kHz = {F} Hz.\nv = f × λ\n{v} = {F} × λ\nλ = {v} ÷ {F}\nThe answer is in metres.",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -9412,7 +9413,7 @@
      }
     ]
    },
-   "feedback": "1 MHz = 10⁶ Hz, so 100 MHz = 1.0 × 10⁸ Hz. Then 3.0 × 10⁸ = (1.0 × 10⁸) × λ, so λ = (3.0 × 10⁸) ÷ (1.0 × 10⁸) = 3.0 m. Examiners report MHz conversion as the most common lost mark.",
+   "feedback": "1 MHz is 10⁶ Hz.\nf = 100 × 10⁶\nf = 1.0 × 10⁸ Hz\nv = f × λ\n3.0 × 10⁸ = (1.0 × 10⁸) × λ\nλ = (3.0 × 10⁸) ÷ (1.0 × 10⁸)\nλ = 3.0 m\nExaminers report MHz conversion as the most common lost mark.",
    "key_terms": [
     "wavelength",
     "megahertz",
@@ -9438,12 +9439,14 @@
    "level": 2,
    "stem": "Spot the error. A student claps in front of a cliff and hears the echo 1.2 s later. The speed of sound in air is 340 m/s. She works out the distance to the cliff.",
    "lines": [
+    "Speed = distance ÷ time",
+    "340 = distance ÷ 1.2",
     "Distance there and back = 340 × 1.2",
     "= 408 m",
     "Distance to cliff = 408 × 2",
     "= 816 m"
    ],
-   "wrong": 2,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -9476,7 +9479,7 @@
     "reflection"
    ],
    "carried": [
-    3
+    5
    ],
    "use": [
     "check",
@@ -9509,7 +9512,7 @@
      {
       "t": "f = 5.0 × 10⁻¹⁵ Hz",
       "ok": false,
-      "why": "Dividing by 10⁻⁷ is the same as multiplying by 10⁷, so the power goes up: 3.0 ÷ 6.0 = 0.5, and 0.5 × 10¹⁵ = 5.0 × 10¹⁴."
+      "why": "Dividing by 10⁻⁷ is the same as multiplying by 10⁷, so the power goes up. 3.0 ÷ 6.0 is 0.5, and 0.5 × 10¹⁵ is 5.0 × 10¹⁴."
      },
      {
       "t": "f = 2.0 × 10¹⁴ Hz",
@@ -9523,7 +9526,7 @@
      }
     ]
    },
-   "feedback": "(3.0 × 10⁸) ÷ (6.0 × 10⁻⁷) = 0.5 × 10¹⁵ = 5.0 × 10¹⁴ Hz. Put standard form into the calculator with the ×10ˣ key, and check the size: visible light is about 10¹⁴ Hz, not 5 Hz.",
+   "feedback": "f = (3.0 × 10⁸) ÷ (6.0 × 10⁻⁷)\nf = 0.5 × 10¹⁵\nf = 5.0 × 10¹⁴ Hz\nPut standard form into the calculator with the ×10ˣ key, and check the size: visible light is about 10¹⁴ Hz, not 5 Hz.",
    "key_terms": [
     "frequency",
     "standard form",
@@ -9568,16 +9571,16 @@
      {
       "t": "340 = 17 000 × λ",
       "ok": false,
-      "why": "1 kHz = 1000 Hz, so 1.7 kHz = 1700 Hz, not 17 000 Hz."
+      "why": "1 kHz is 1000 Hz, so 1.7 kHz is 1700 Hz, not 17 000 Hz."
      },
      {
       "t": "17 000 = 340 × λ",
       "ok": false,
-      "why": "Two slips: 1.7 kHz = 1700 Hz, and the speed, 340, goes on its own in v = f × λ."
+      "why": "Two slips: 1.7 kHz is 1700 Hz, and the speed, 340, goes on its own in v = f × λ."
      }
     ]
    },
-   "feedback": "1.7 kHz = 1700 Hz, so 340 = 1700 × λ and λ = 340 ÷ 1700 = 0.20 m. A sound wavelength of 200 m should look wrong.",
+   "feedback": "Change kHz to Hz first.\nf = 1.7 × 1000\nf = 1700 Hz\nv = f × λ\n340 = 1700 × λ\nλ = 340 ÷ 1700\nλ = 0.20 m\nA sound wavelength of 200 m should look wrong.",
    "key_terms": [
     "wavelength",
     "kilohertz",
@@ -11911,7 +11914,7 @@
      "answer": 2.5e-07
     }
    ],
-   "feedback": "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave: v = f × λ = 3.0 × 10⁸ m/s. Then for the second wave, substitute v and f into v = f × λ and divide v by f.",
+   "feedback": "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave: f × λ gives 3.0 × 10⁸ m/s. Then for the second wave, substitute v and f into v = f × λ and divide v by f.",
    "key_terms": [
     "electromagnetic spectrum",
     "speed",
@@ -13657,7 +13660,7 @@
      {
       "t": "So gamma rays have a longer wavelength and a longer time period than x-rays.",
       "ok": false,
-      "why": "At the same speed, a higher frequency means a shorter wavelength (v = f × λ) and a shorter time period (f = 1 ÷ T)."
+      "why": "At the same speed, a higher frequency means a shorter wavelength (from v = f × λ) and a shorter time period (T is 1 ÷ f)."
      },
      {
       "t": "So gamma rays have the same wavelength and a shorter time period than x-rays.",
@@ -13666,7 +13669,7 @@
      }
     ]
    },
-   "feedback": "At the same speed, a higher frequency means a shorter wavelength (v = f × λ), and a shorter time period (f = 1 ÷ T). Gamma rays have a higher frequency, a shorter wavelength and a shorter time period than x-rays.",
+   "feedback": "At the same speed, a higher frequency means a shorter wavelength (v = f × λ).\nIt also means a shorter time period (f = 1 ÷ T).\nGamma rays have a higher frequency, a shorter wavelength and a shorter time period than x-rays.",
    "key_terms": [
     "electromagnetic spectrum",
     "wavelength",
@@ -17844,7 +17847,7 @@
      {
       "t": "Angle of incidence = 180° − 25°",
       "ok": false,
-      "why": "The normal is at 90° to the mirror, not 180°. The angle of incidence = 90° − 25° = 65°."
+      "why": "The normal is at 90° to the mirror, not 180°, so the angle of incidence is 90° − 25°, which is 65°."
      },
      {
       "t": "Angle of incidence = 90° + 25°",
@@ -20961,20 +20964,20 @@
     {
      "t": "55 ÷ 33",
      "ok": false,
-     "why": "Divide the sines of the angles, not the angles themselves. Examiners often see this mistake: 55 ÷ 33 = 1.67, but n = 1.50."
+     "why": "Divide the sines of the angles, not the angles themselves. Examiners often see this mistake: 55 ÷ 33 gives 1.67, but n is 1.50."
     },
     {
      "t": "sin 33° ÷ sin 55°",
      "ok": false,
-     "why": "That is upside down: it gives less than 1. The angle in air (i = 55°) goes on top: n = sin i ÷ sin r."
+     "why": "That is upside down: it gives less than 1. The angle in air (i, 55°) goes on top: n = sin i ÷ sin r."
     },
     {
      "t": "33 ÷ 55",
      "ok": false,
-     "why": "Two slips: divide the sines, not the angles, and the angle in air (i = 55°) goes on top: n = sin 55° ÷ sin 33°."
+     "why": "Two slips: divide the sines, not the angles, and the angle in air (i, 55°) goes on top: n = sin 55° ÷ sin 33°."
     }
    ],
-   "feedback": "n = sin i ÷ sin r = sin 55° ÷ sin 33° = 0.819 ÷ 0.545 = 1.50. A refractive index is always more than 1.",
+   "feedback": "n = sin i ÷ sin r\n= sin 55° ÷ sin 33°\n= 0.819 ÷ 0.545\n= 1.50\nA refractive index is always more than 1.",
    "key_terms": [
     "refractive index"
    ],
@@ -21016,7 +21019,7 @@
      "why": "25 ÷ 40 = 0.625, not 0.657. The student did use sines, but the wrong way up."
     }
    ],
-   "feedback": "sin 25° ÷ sin 40° = 0.423 ÷ 0.643 = 0.657, so the sines were divided the wrong way up. The right answer is sin 40° ÷ sin 25° = 1.52. A refractive index less than 1 is a sign of this mistake.",
+   "feedback": "The sines were divided the wrong way up: sin 25° ÷ sin 40° gives 0.657.\nn = sin i ÷ sin r\nn = sin 40° ÷ sin 25°\nn = 0.643 ÷ 0.423\nn = 1.52\nA refractive index less than 1 is a sign of this mistake.",
    "key_terms": [
     "refractive index"
    ],
@@ -21085,7 +21088,7 @@
      }
     ]
    },
-   "feedback": "n = sin i ÷ sin r. For the same i, a smaller angle of refraction (more bending) gives a larger n. X: sin 45° ÷ sin 28° = 1.51. Y: sin 45° ÷ sin 32° = 1.33.",
+   "feedback": "n = sin i ÷ sin r. For the same i, a smaller angle of refraction (more bending) gives a larger n.\nX: sin 45° ÷ sin 28° = 1.51.\nY: sin 45° ÷ sin 32° = 1.33.",
    "key_terms": [
     "refractive index",
     "angle of refraction"
@@ -21184,7 +21187,7 @@
      }
     ]
    },
-   "feedback": "The first line is right, but the student divided the angles, not their sines. n = sin 50° ÷ sin 30° = 0.766 ÷ 0.500 = 1.53.",
+   "feedback": "The first line is right, but the student divided the angles, not their sines.\nn = sin 50° ÷ sin 30°\n= 0.766 ÷ 0.500\n= 1.53",
    "key_terms": [
     "refractive index"
    ],
@@ -21227,7 +21230,7 @@
      {
       "t": "sin r = 1.50 ÷ sin 40°",
       "ok": false,
-      "why": "That gives 1.50 ÷ 0.643 = 2.33, and no sine can be more than 1. Rearrange 1.50 = sin 40° ÷ sin r: sin r = sin 40° ÷ 1.50."
+      "why": "That gives 2.33 (1.50 ÷ 0.643), and no sine can be more than 1. Rearranging 1.50 = sin 40° ÷ sin r makes sin r equal to sin 40° ÷ 1.50."
      },
      {
       "t": "r = sin 40° ÷ 1.50",
@@ -21241,7 +21244,7 @@
      }
     ]
    },
-   "feedback": "n = sin i ÷ sin r, so 1.50 = sin 40° ÷ sin r and sin r = sin 40° ÷ 1.50 = 0.643 ÷ 1.50 = 0.429, and r = sin⁻¹ 0.429 = 25.4°. An angle of refraction bigger than the angle of incidence should look wrong for light entering glass.",
+   "feedback": "n = sin i ÷ sin r\n1.50 = sin 40° ÷ sin r\nsin r = sin 40° ÷ 1.50\nsin r = 0.643 ÷ 1.50\nsin r = 0.429\nr = sin⁻¹ 0.429\nr = 25.4°\nAn angle of refraction bigger than the angle of incidence should look wrong for light entering glass.",
    "key_terms": [
     "refractive index",
     "angle of refraction",
@@ -21270,6 +21273,7 @@
    "lines": [
     "i = 55°",
     "r = 21°",
+    "n = sin i ÷ sin r",
     "n = sin 55° ÷ sin 21°",
     "= 2.29"
    ],
@@ -21285,7 +21289,7 @@
      {
       "t": "i = 145°",
       "ok": false,
-      "why": "That adds 90° instead of taking away. i = 90° − 55° = 35°."
+      "why": "That adds 90° instead of taking it away: i is 90° − 55°, which is 35°."
      },
      {
       "t": "i = 69°",
@@ -21295,11 +21299,11 @@
      {
       "t": "i = 125°",
       "ok": false,
-      "why": "That is 180° − 55°. The normal is at 90° to the side, so i = 90° − 55° = 35°."
+      "why": "That is 180° − 55°. The normal is at 90° to the side, so i is 90° − 55°, which is 35°."
      }
     ]
    },
-   "feedback": "Angles are measured from the normal. The student did this for r (90° − 69° = 21°) but not for i: i = 90° − 55° = 35°. n = sin 35° ÷ sin 21° = 1.60. A value of 2.29 for glass should look wrong.",
+   "feedback": "Angles are measured from the normal. The student did this for r (90° − 69° = 21°) but not for i.\ni = 90° − 55°\ni = 35°\nn = sin i ÷ sin r\nn = sin 35° ÷ sin 21°\nn = 1.60\nA value of 2.29 for glass should look wrong.",
    "key_terms": [
     "angle of incidence",
     "normal",
@@ -21309,8 +21313,8 @@
     "practice"
    ],
    "carried": [
-    2,
-    3
+    3,
+    4
    ],
    "source": "original"
   },
@@ -21371,7 +21375,7 @@
      "w2": 0.7
     }
    ],
-   "feedback": "n = sin i ÷ sin r, so on a graph of sin i (up) against sin r (across) the gradient is n. Use a big triangle: gradient = change in sin i ÷ change in sin r.",
+   "feedback": "n = sin i ÷ sin r, so on a graph of sin i (up) against sin r (across) the gradient is n.\nUse a big triangle: gradient = change in sin i ÷ change in sin r.",
    "key_terms": [
     "refractive index",
     "gradient"
@@ -21479,7 +21483,7 @@
      "w2": 0.7
     }
    ],
-   "feedback": "With sin r up and sin i across, the gradient is sin r ÷ sin i = 1 ÷ n. So n = 1 ÷ gradient. A refractive index is always more than 1.",
+   "feedback": "With sin r up and sin i across, the gradient is sin r ÷ sin i, which is 1 ÷ n. So n = 1 ÷ gradient. A refractive index is always more than 1.",
    "key_terms": [
     "refractive index",
     "gradient"
@@ -21961,7 +21965,7 @@
      }
     ]
    },
-   "feedback": "Gradient = change up ÷ change across = 0.90 ÷ 0.60 = 1.5, and that is the refractive index. A value below 1 should look wrong.",
+   "feedback": "Gradient = change up ÷ change across\n= 0.90 ÷ 0.60\n= 1.5\nThat is the refractive index. A value below 1 should look wrong.",
    "key_terms": [
     "gradient",
     "refractive index"
@@ -23810,7 +23814,7 @@
      {
       "t": "No",
       "ok": false,
-      "why": "Work out the critical angle: sin c = 1 ÷ {n}, so c = {c}°. The angle of incidence, {i}°, is bigger than this."
+      "why": "Work out the critical angle from sin c = 1 ÷ {n}: it is {c}°. The angle of incidence, {i}°, is bigger than this."
      }
     ]
    },
@@ -23919,7 +23923,7 @@
       {
        "t": "Totally internally reflected",
        "ok": false,
-       "why": "For A, sin c = 1 ÷ 1.30, so c = 50.3°. 45° is less than this, so the light refracts out."
+       "why": "For A, sin c = 1 ÷ 1.30, so c is 50.3°. 45° is less than this, so the light refracts out."
       },
       {
        "t": "Travels along the boundary",
@@ -23939,7 +23943,7 @@
       {
        "t": "Refracts out into the air",
        "ok": false,
-       "why": "For B, sin c = 1 ÷ 1.70, so c = 36.0°. 45° is more than this, so the light is totally internally reflected."
+       "why": "For B, sin c = 1 ÷ 1.70, so c is 36.0°. 45° is more than this, so the light is totally internally reflected."
       },
       {
        "t": "Travels along the boundary",
@@ -24065,7 +24069,7 @@
      "why": "Two slips: sin c is 1 ÷ n, not n, and to get the angle you need the inverse sine: sin⁻¹ (1 ÷ 1.45)."
     }
    ],
-   "feedback": "sin c = 1 ÷ n, so c = sin⁻¹ (1 ÷ n) = sin⁻¹ (1 ÷ 1.45) = 43.6°. Using sin instead of sin⁻¹, or n instead of 1 ÷ n, are the common slips.",
+   "feedback": "sin c = 1 ÷ n\nsin c = 1 ÷ 1.45\nc = sin⁻¹ (1 ÷ 1.45)\nc = 43.6°\nUsing sin instead of sin⁻¹, or n instead of 1 ÷ n, are the common slips.",
    "key_terms": [
     "critical angle",
     "refractive index"
@@ -24104,7 +24108,7 @@
      {
       "t": "c = 33.3°",
       "ok": false,
-      "why": "That is tan⁻¹ 0.658: the wrong button. sin c = 0.658, so c = sin⁻¹ 0.658 = 41.1°."
+      "why": "That is tan⁻¹ 0.658: the wrong button. sin c is 0.658, so c is sin⁻¹ 0.658, which is 41.1°."
      },
      {
       "t": "c = 0.718°",
@@ -24114,11 +24118,11 @@
      {
       "t": "c = 48.9°",
       "ok": false,
-      "why": "That is cos⁻¹ 0.658: the wrong button. sin c = 0.658, so c = sin⁻¹ 0.658 = 41.1°."
+      "why": "That is cos⁻¹ 0.658: the wrong button. sin c is 0.658, so c is sin⁻¹ 0.658, which is 41.1°."
      }
     ]
    },
-   "feedback": "The first three lines are right: sin c = 0.658. The last step needs sin⁻¹ (shift sin): c = sin⁻¹ 0.658 = 41.1°.",
+   "feedback": "The first three lines are right: sin c = 0.658. The last step needs sin⁻¹ (shift sin).\nc = sin⁻¹ 0.658\nc = 41.1°",
    "key_terms": [
     "critical angle",
     "refractive index"
@@ -24157,12 +24161,12 @@
      {
       "t": "n = 1 ÷ 40",
       "ok": false,
-      "why": "Keep the sine: n = 1 ÷ sin 40°. 1 ÷ 40 = 0.025 can't be a refractive index."
+      "why": "Keep the sine: n = 1 ÷ sin 40°. 1 ÷ 40 gives 0.025, which can't be a refractive index."
      },
      {
       "t": "n = sin⁻¹ (1 ÷ 40)",
       "ok": false,
-      "why": "sin⁻¹ turns a sine into an angle, but n is not an angle. Swap sin 40° and n in sin 40° = 1 ÷ n: n = 1 ÷ sin 40°."
+      "why": "sin⁻¹ turns a sine into an angle, but n is not an angle. Swap sin 40° and n in sin 40° = 1 ÷ n to get 1 ÷ sin 40° for n."
      },
      {
       "t": "n = sin⁻¹ 40",
@@ -24171,7 +24175,7 @@
      }
     ]
    },
-   "feedback": "sin c = 1 ÷ n, so sin 40° = 1 ÷ n and n = 1 ÷ sin 40° = 1 ÷ 0.643 = 1.56. A refractive index of 0.643 (less than 1) should look wrong.",
+   "feedback": "sin c = 1 ÷ n\nsin 40° = 1 ÷ n\nn = 1 ÷ sin 40°\nn = 1 ÷ 0.643\nn = 1.56\nA refractive index of 0.643 (less than 1) should look wrong.",
    "key_terms": [
     "refractive index",
     "critical angle",
@@ -24211,21 +24215,21 @@
      {
       "t": "sin 132° = 1 ÷ n",
       "ok": false,
-      "why": "The normal is at 90° to the flat side, so c = 90° − 48° = 42°, not 180° − 48°. sin 132° = sin 48°, so this still gives 1.35."
+      "why": "The normal is at 90° to the flat side, so c is 90° − 48°, which is 42°, not 180° − 48°. sin 132° = sin 48°, so this still gives 1.35."
      },
      {
       "t": "sin 42° = n",
       "ok": false,
-      "why": "The angle is right, but sin c = 1 ÷ n: sin 42° = 0.669 is 1 ÷ n, not n. A refractive index less than 1 should look wrong."
+      "why": "The angle is right, but sin c = 1 ÷ n: sin 42°, which is 0.669, is 1 ÷ n, not n. A refractive index less than 1 should look wrong."
      },
      {
       "t": "sin 132° = n",
       "ok": false,
-      "why": "Two slips: c = 90° − 48° = 42°, not 180° − 48°, and sin c = 1 ÷ n, not n."
+      "why": "Two slips: c is 90° − 48°, not 180° − 48°, and sin c = 1 ÷ n, not n."
      }
     ]
    },
-   "feedback": "The critical angle is measured from the normal: c = 90° − 48° = 42°. Then sin 42° = 1 ÷ n, so n = 1 ÷ sin 42° = 1.49.",
+   "feedback": "The critical angle is measured from the normal.\nc = 90° − 48°\nc = 42°\nsin c = 1 ÷ n\nsin 42° = 1 ÷ n\nn = 1 ÷ sin 42°\nn = 1.49",
    "key_terms": [
     "critical angle",
     "refractive index",
@@ -26380,7 +26384,7 @@
      "q": "Two students stand 660 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 2.0 s. Calculate the speed of sound."
     }
    ],
-   "feedback": "Speed = distance ÷ time, with the distance in metres and the time in seconds: 1 km = 1000 m and 1 ms = 0.001 s. Sound in air travels at about 330–340 m/s, so check your answer is close to that.",
+   "feedback": "Speed = distance ÷ time, with the distance in metres and the time in seconds: 1 km is 1000 m and 1 ms is 0.001 s. Sound in air travels at about 330–340 m/s, so check your answer is close to that.",
    "key_terms": [
     "speed of sound",
     "distance",
@@ -26472,7 +26476,7 @@
      "q": "Two students stand 1.4 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 4.0 s. Calculate the speed of sound in m/s."
     }
    ],
-   "feedback": "Speed = distance ÷ time, with the distance in metres and the time in seconds: 1 km = 1000 m and 1 ms = 0.001 s. Sound in air travels at about 330–340 m/s, so check your answer is close to that.",
+   "feedback": "Speed = distance ÷ time, with the distance in metres and the time in seconds: 1 km is 1000 m and 1 ms is 0.001 s. Sound in air travels at about 330–340 m/s, so check your answer is close to that.",
    "key_terms": [
     "speed of sound",
     "distance",
@@ -26564,7 +26568,7 @@
      "q": "Two microphones are placed 7 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 20 ms. Calculate the speed of sound."
     }
    ],
-   "feedback": "Speed = distance ÷ time, with the distance in metres and the time in seconds: 1 km = 1000 m and 1 ms = 0.001 s. Sound in air travels at about 330–340 m/s, so check your answer is close to that.",
+   "feedback": "Speed = distance ÷ time, with the distance in metres and the time in seconds: 1 km is 1000 m and 1 ms is 0.001 s. Sound in air travels at about 330–340 m/s, so check your answer is close to that.",
    "key_terms": [
     "speed of sound",
     "distance",
@@ -27535,7 +27539,8 @@
     "Time for one interval = 6.0 ÷ 20",
     "= 0.30 s",
     "Distance travelled = 51 m",
-    "Speed = 51 ÷ 0.30",
+    "Speed = distance ÷ time",
+    "= 51 ÷ 0.30",
     "= 170 m/s"
    ],
    "wrong": 2,
@@ -27564,14 +27569,14 @@
      }
     ]
    },
-   "feedback": "In one interval the sound travels to the wall and back: 2 × 51 = 102 m. Speed = 102 ÷ 0.30 = 340 m/s. Examiners report students forgetting to double the distance.",
+   "feedback": "In one interval the sound travels to the wall and back.\nDistance = 2 × 51\nDistance = 102 m\nSpeed = distance ÷ time\nSpeed = 102 ÷ 0.30\nSpeed = 340 m/s\nExaminers report students forgetting to double the distance.",
    "key_terms": [
     "echo",
     "speed of sound"
    ],
    "carried": [
-    3,
-    4
+    4,
+    5
    ],
    "not_with": [
     "S73-11"
@@ -27593,7 +27598,8 @@
    "lines": [
     "Distance = 0.68 km",
     "= 68 m",
-    "Speed = 68 ÷ 2.0",
+    "Speed = distance ÷ time",
+    "= 68 ÷ 2.0",
     "= 34 m/s"
    ],
    "wrong": 1,
@@ -27608,12 +27614,12 @@
      {
       "t": "= 6800 m",
       "ok": false,
-      "why": "1 km = 1000 m, so 0.68 km = 0.68 × 1000 = 680 m, not 6800 m."
+      "why": "1 km is 1000 m, so 0.68 km is 680 m (0.68 × 1000), not 6800 m."
      },
      {
       "t": "= 6.8 m",
       "ok": false,
-      "why": "That divides by 10. 1 km = 1000 m, so multiply: 0.68 × 1000 = 680 m."
+      "why": "That divides by 10. 1 km is 1000 m, so multiply: 0.68 × 1000 = 680 m."
      },
      {
       "t": "= 0.00068 m",
@@ -27622,14 +27628,14 @@
      }
     ]
    },
-   "feedback": "0.68 km = 680 m, so speed = 680 ÷ 2.0 = 340 m/s. 34 m/s should look wrong: sound in air travels at about 340 m/s.",
+   "feedback": "Change km to m first.\nDistance = 0.68 × 1000\nDistance = 680 m\nSpeed = distance ÷ time\nSpeed = 680 ÷ 2.0\nSpeed = 340 m/s\n34 m/s should look wrong: sound in air travels at about 340 m/s.",
    "key_terms": [
     "speed of sound",
     "units"
    ],
    "carried": [
-    2,
-    3
+    3,
+    4
    ],
    "not_with": [
     "S73-10"
@@ -28053,7 +28059,7 @@
      "answer": 320
     }
    ],
-   "feedback": "Speed = gradient = change in distance ÷ change in time, using two points on the line far apart. The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.",
+   "feedback": "Speed is the gradient: change in distance ÷ change in time, using two points on the line far apart. The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.",
    "key_terms": [
     "speed of sound",
     "gradient",
@@ -28197,7 +28203,7 @@
      }
     ]
    },
-   "feedback": "Speed = distance ÷ time = 400 ÷ 1.20 = 333 m/s. 0.003 m/s should look wrong: sound in air travels at about 330–340 m/s.",
+   "feedback": "Speed = distance ÷ time\n= 400 ÷ 1.20\n= 333 m/s\n0.003 m/s should look wrong: sound in air travels at about 330–340 m/s.",
    "key_terms": [
     "speed of sound"
    ],
@@ -29509,7 +29515,7 @@
      "why": "The trace doesn't show when the sound reached the microphone. 4 squares cover one complete wave, so 8 ms is the time period."
     }
    ],
-   "feedback": "Squares for one complete wave × time base = the time period, T, the time for one complete wave. Then frequency f = 1 ÷ T, with T in seconds: 8 ms = 0.008 s, so f = 125 Hz.",
+   "feedback": "Squares for one complete wave × time base gives the time period, T, the time for one complete wave.\nThen use f = 1 ÷ T, with T in seconds.\nT = 8 ÷ 1000\nT = 0.008 s\nf = 1 ÷ 0.008\nf = 125 Hz",
    "key_terms": [
     "time period",
     "time base",
@@ -29600,7 +29606,7 @@
      "q": "On an oscilloscope trace of a sound, one complete wave spans 2 squares across the screen. The time base is 0.5 ms per square. Calculate the frequency of the sound."
     }
    ],
-   "feedback": "Time period T = squares for one complete wave × time base. Change ms or µs to seconds, then f = 1 ÷ T. Reading across several waves and dividing by the number of waves is more accurate.",
+   "feedback": "The time period, T, is squares for one complete wave × time base. Change ms or µs to seconds, then f = 1 ÷ T. Reading across several waves and dividing by the number of waves is more accurate.",
    "key_terms": [
     "time period",
     "time base",
@@ -29705,7 +29711,7 @@
      "q": "On an oscilloscope trace of a sound, 4 complete waves span 10 squares across the screen. The time base is 0.4 ms per square. Calculate the frequency of the sound."
     }
    ],
-   "feedback": "Time period T = squares for one complete wave × time base. Change ms or µs to seconds, then f = 1 ÷ T. Reading across several waves and dividing by the number of waves is more accurate.",
+   "feedback": "The time period, T, is squares for one complete wave × time base. Change ms or µs to seconds, then f = 1 ÷ T. Reading across several waves and dividing by the number of waves is more accurate.",
    "key_terms": [
     "time period",
     "time base",
@@ -29810,7 +29816,7 @@
      "q": "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen. The time base is 25 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound."
     }
    ],
-   "feedback": "Time period T = squares for one complete wave × time base. Change ms or µs to seconds, then f = 1 ÷ T. Reading across several waves and dividing by the number of waves is more accurate.",
+   "feedback": "The time period, T, is squares for one complete wave × time base. Change ms or µs to seconds, then f = 1 ÷ T. Reading across several waves and dividing by the number of waves is more accurate.",
    "key_terms": [
     "time period",
     "time base",
@@ -30708,7 +30714,7 @@
      "answer": 0.005
     }
    ],
-   "feedback": "Time period = squares for one complete wave × time base, in ms. Then change to seconds: 1 ms = 0.001 s, so divide by 1000.",
+   "feedback": "Time period = squares for one complete wave × time base, in ms. Then change to seconds: 1 ms is 0.001 s, so divide by 1000.",
    "key_terms": [
     "time period",
     "time base",
@@ -30765,7 +30771,7 @@
      "why": "Use one complete wave, not the whole screen, and multiply: squares × time per square."
     }
    ],
-   "feedback": "Time period = number of squares for one complete wave × time base (time per square). Measuring across several waves and dividing by the number of waves is more accurate. Then f = 1 ÷ T.",
+   "feedback": "The time period is the number of squares for one complete wave × time base (time per square). Measuring across several waves and dividing by the number of waves is more accurate. Then f = 1 ÷ T.",
    "key_terms": [
     "time period",
     "time base",
@@ -30851,6 +30857,7 @@
     "T = 5 × 0.2 ms",
     "= 1.0 ms",
     "= 0.01 s",
+    "f = 1 ÷ T",
     "f = 1 ÷ 0.01",
     "= 100 Hz"
    ],
@@ -30866,7 +30873,7 @@
      {
       "t": "= 0.1 s",
       "ok": false,
-      "why": "1 ms = 0.001 s, so 1.0 ms = 0.001 s, not 0.1 s."
+      "why": "1 ms is 0.001 s, so 1.0 ms is 0.001 s, not 0.1 s."
      },
      {
       "t": "= 1000 s",
@@ -30876,19 +30883,19 @@
      {
       "t": "= 0.0001 s",
       "ok": false,
-      "why": "That divides by 10 000. 1 ms = 0.001 s, so 1.0 ms = 0.001 s."
+      "why": "That divides by 10 000. 1 ms is 0.001 s, so 1.0 ms is 0.001 s."
      }
     ]
    },
-   "feedback": "1 ms = 0.001 s, so T = 0.001 s and f = 1 ÷ 0.001 = 1000 Hz. Examiners report the milli prefix as a common lost mark.",
+   "feedback": "1 ms is 0.001 s.\nT = 1.0 ÷ 1000\nT = 0.001 s\nf = 1 ÷ T\nf = 1 ÷ 0.001\nf = 1000 Hz\nExaminers report the milli prefix as a common lost mark.",
    "key_terms": [
     "time period",
     "millisecond",
     "frequency"
    ],
    "carried": [
-    4,
-    5
+    5,
+    6
    ],
    "not_with": [
     "S74-10",
@@ -30913,6 +30920,7 @@
     "T = 10 × 0.5 ms",
     "= 5 ms",
     "= 0.005 s",
+    "f = 1 ÷ T",
     "f = 1 ÷ 0.005",
     "= 200 Hz"
    ],
@@ -30942,7 +30950,7 @@
      }
     ]
    },
-   "feedback": "The whole screen holds 2 waves, so one wave spans 5 squares: T = 5 × 0.5 ms = 2.5 ms = 0.0025 s and f = 400 Hz. Examiners report students using the whole screen width instead of one wave.",
+   "feedback": "The whole screen holds 2 waves, so one wave spans 5 squares.\nT = 5 × 0.5 ms\nT = 2.5 ms\nT = 0.0025 s\nf = 1 ÷ T\nf = 1 ÷ 0.0025\nf = 400 Hz\nExaminers report students using the whole screen width instead of one wave.",
    "key_terms": [
     "time period",
     "time base",
@@ -30952,8 +30960,8 @@
     1,
     2,
     3,
-    4,
-    5
+    5,
+    6
    ],
    "use": [
     "check",
@@ -31016,7 +31024,7 @@
      "answer": 5
     }
    ],
-   "feedback": "f = 1 ÷ T gives the period in seconds; change it to ms (× 1000). Squares for one wave = period ÷ time base. For 500 Hz: T = 0.002 s = 2 ms, and 2 ms ÷ 0.5 ms per square = 4 squares.",
+   "feedback": "f = 1 ÷ T gives the period in seconds; change it to ms (× 1000).\nSquares for one wave = period ÷ time base.\nFor 500 Hz the period is 0.002 s, which is 2 ms, and 2 ms ÷ 0.5 ms per square gives 4 squares.",
    "key_terms": [
     "time period",
     "time base",
@@ -31093,7 +31101,7 @@
      "answer": 10
     }
    ],
-   "feedback": "The whole screen shows 10 × time base of time. Each wave lasts T, from f = 1 ÷ T. Waves on screen = screen time ÷ T. For 500 Hz at 1 ms per square: 10 ms ÷ 2 ms = 5 waves.",
+   "feedback": "The whole screen shows 10 × time base of time. Each wave lasts T, from f = 1 ÷ T.\nWaves on screen = screen time ÷ T.\nFor 500 Hz at 1 ms per square: 10 ms ÷ 2 ms = 5 waves.",
    "key_terms": [
     "time period",
     "time base",
@@ -31148,7 +31156,7 @@
      "why": "{w3}"
     }
    ],
-   "feedback": "T = squares for one complete wave × time base, in seconds (1 ms = 0.001 s, 1 µs = 0.000 001 s); then f = 1 ÷ T. Compare with the range of human hearing, 20 Hz to 20 000 Hz.",
+   "feedback": "T = squares for one complete wave × time base, in seconds (1 ms is 0.001 s, 1 µs is 0.000 001 s).\nThen f = 1 ÷ T. Compare with the range of human hearing, 20 Hz to 20 000 Hz.",
    "key_terms": [
     "time period",
     "frequency",
@@ -31257,6 +31265,7 @@
    "lines": [
     "T = 4 × 5 ms",
     "= 20 s",
+    "f = 1 ÷ T",
     "f = 1 ÷ 20",
     "= 0.05 Hz"
    ],
@@ -31272,7 +31281,7 @@
      {
       "t": "= 0.2 s",
       "ok": false,
-      "why": "1 ms = 0.001 s, so 20 ms = 0.020 s, not 0.2 s."
+      "why": "1 ms is 0.001 s, so 20 ms is 0.020 s, not 0.2 s."
      },
      {
       "t": "= 2 s",
@@ -31286,7 +31295,7 @@
      }
     ]
    },
-   "feedback": "20 ms = 0.02 s, so f = 1 ÷ 0.02 = 50 Hz. A frequency of 0.05 Hz would be far below the range of hearing, which should look wrong for a sound on a trace.",
+   "feedback": "Change ms to s first.\nT = 20 ÷ 1000\nT = 0.02 s\nf = 1 ÷ T\nf = 1 ÷ 0.02\nf = 50 Hz\nA frequency of 0.05 Hz would be far below the range of hearing, which should look wrong for a sound on a trace.",
    "key_terms": [
     "time period",
     "millisecond",
@@ -31296,8 +31305,8 @@
     "practice"
    ],
    "carried": [
-    2,
-    3
+    3,
+    4
    ],
    "source": "original",
    "route": "4PH1"
@@ -31314,6 +31323,7 @@
     "= 18",
     "T = 18 × 1 ms",
     "= 0.018 s",
+    "f = 1 ÷ T",
     "f = 1 ÷ 0.018",
     "= 56 Hz"
    ],
@@ -31343,7 +31353,7 @@
      }
     ]
    },
-   "feedback": "3 waves across 6 squares means each wave spans 2 squares: T = 2 × 1 ms = 0.002 s and f = 1 ÷ 0.002 = 500 Hz. Measuring across several waves and dividing is the accurate way to read the period.",
+   "feedback": "3 waves across 6 squares means each wave spans 2 squares.\nT = 2 × 1 ms\nT = 0.002 s\nf = 1 ÷ T\nf = 1 ÷ 0.002\nf = 500 Hz\nMeasuring across several waves and dividing is the accurate way to read the period.",
    "key_terms": [
     "time period",
     "time base",
@@ -31356,8 +31366,8 @@
     1,
     2,
     3,
-    4,
-    5
+    5,
+    6
    ],
    "source": "original",
    "route": "4PH1"

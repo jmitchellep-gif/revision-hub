@@ -180,8 +180,8 @@ numeric("S40-09", "P5.7", 1, "{txt} Take g = 10 N/kg.", "{u}", v,
         wrong_from=["hm*rho/k", "h*rho*10/k", "hm*rho*10", "hm*rho/10/k", "h/10*rho*10/k", "h/1000*rho*10/k", "hm*rho*10/k/100"],
         not_with=["S40-21"])
 _split_by("S40-09", notes=("depth in m", "depth in cm", "answer in kPa"))
-_set("S40-09a", feedback="Pressure difference = height × density × gravitational field strength, p = h × ρ × g, with the depth in metres. The answer comes out in pascals (Pa).")
-_set("S40-09b", feedback="p = h × ρ × g, with the depth in metres: divide centimetres by 100 (45 cm = 0.45 m). Leaving the depth in cm is the most common way marks are lost here.")
+_set("S40-09a", feedback="Pressure difference = height × density × gravitational field strength\np = h × ρ × g\nUse the depth in metres. The answer comes out in pascals (Pa).")
+_set("S40-09b", feedback="p = h × ρ × g, with the depth in metres: divide centimetres by 100, so 45 cm is 0.45 m. Leaving the depth in cm is the most common way marks are lost here.")
 _set("S40-09c", feedback="p = h × ρ × g gives the answer in pascals. There are 1000 Pa in 1 kPa, so divide by 1000 to give the answer in kPa.")
 
 v = []
@@ -220,7 +220,7 @@ v = []
 for h, hu, hm, p in [(2.0, "m", 2.0, 16), (1.5, "m", 1.5, 18.9), (0.40, "m", 0.40, 54.4), (3.0, "m", 3.0, 30.9), (50, "cm", 0.50, 4.5), (25, "cm", 0.25, 2.0)]:
     v.append({"h": h, "hs": ("%.2f" % h) if h < 1 else ("%.1f" % h if hu == "m" else "%d" % h), "hu": hu, "hm": hm, "p": p, "P": p * 1000, "answer": r6(p * 1000 / (hm * 10))})
 numeric("S40-12", "P5.7", 3, "A tank is filled with a liquid. A sensor {hs} {hu} below the surface measures a pressure difference of {p} kPa between the surface and the sensor. Calculate the density of the liquid. Take g = 10 N/kg.", "kg/m³", v,
-        "Put the numbers into p = h × ρ × g, with the pressure in pascals (1 kPa = 1000 Pa) and the depth in metres (100 cm = 1 m), then rearrange: divide the pressure by h × g to find ρ.",
+        "Change the pressure to pascals and the depth to metres first.\n1 kPa = 1000 Pa\n100 cm = 1 m\nPut the numbers into p = h × ρ × g, then rearrange: divide the pressure by h × g to find ρ.",
         ["pressure difference", "density"],
         wrong_from=["p/(hm*10)", "P/hm", "P/(h*10)", "P*hm*10", "P*10/hm", "hm*10/P", "P/(hm*10)/1000"])
 
@@ -285,7 +285,7 @@ mcq("S40-15", "P5.7", 2, "A tank holds water 1.20 m deep. A small air bubble is 
      o("1.20 m", why="1.20 m is the depth of the bottom of the tank. The bubble is higher up, so there is less water above it."),
      o("0.30 m", why="0.30 m is the bubble's height above the bottom. h is the depth of water above the bubble: 1.20 − 0.30 = 0.90 m."),
      o("1.50 m", why="Adding the two heights gives a depth greater than the tank. h is the depth of water above the bubble: 1.20 − 0.30 = 0.90 m.")],
-    "In p = h × ρ × g, h is the depth of liquid above the point: the vertical distance from the surface down to it. Here that is 1.20 − 0.30 = 0.90 m.",
+    "In p = h × ρ × g, h is the depth of liquid above the point: the vertical distance from the surface down to it. Here that is 1.20 − 0.30, which is 0.90 m.",
     ["pressure difference", "depth"])
 
 mcq("S40-16", "P5.7", 2, "Three open containers stand on a table: a narrow tube, a wide tank, and a vase that is wider at the top than at the bottom. Each holds water to a depth of 20 cm. How do the pressure differences between the surface and the bottom compare?",
@@ -319,7 +319,7 @@ cols("S40-18", "P5.7", 2, "At a depth of 3.0 m in water, the pressure difference
        [o("24 kPa", True),
         o("30 kPa", why="The density is part of p = h × ρ × g. Oil is less dense than water (800 not 1000 kg/m³), so the pressure difference is less."),
         o("37.5 kPa", why="That divides by the density ratio instead of multiplying. Oil is less dense than water, so the pressure difference is less: 30 × 800 ÷ 1000 = 24 kPa.")])],
-     "Pressure difference = h × ρ × g is proportional to the depth and to the density. Double the depth doubles it; 800 kg/m³ is 0.8 of 1000 kg/m³, so it is 0.8 × 30 = 24 kPa.",
+     "Pressure difference = h × ρ × g is proportional to the depth and to the density. Double the depth doubles it; 800 kg/m³ is 0.8 of 1000 kg/m³, so it is 0.8 × 30 kPa, which is 24 kPa.",
      ["pressure difference", "density", "depth"])
 
 twotier("S40-19", "P5.7", 2,
@@ -350,7 +350,7 @@ spot("S40-21", "P5.7", 2, "A student calculates the pressure difference between 
       o("= 4.5 × 1000 × 10", why="That divides by 10. There are 100 cm in 1 m, so 45 cm = 0.45 m."),
       o("= 0.45 × 1000", why="The depth is now in metres, but g has been left out. p = h × ρ × g needs all three."),
       o("= 4.5 × 1000", why="Two slips: 45 cm is 0.45 m (÷ 100), and g = 10 N/kg must be multiplied in.")],
-     "The depth must be in metres: 45 cm = 0.45 m. p = 0.45 × 1000 × 10 = 4500 Pa. Not converting cm to m is the most common way marks are lost here.",
+     "The depth must be in metres.\n45 cm = 0.45 m\np = h × ρ × g\n= 0.45 × 1000 × 10\n= 4500 Pa\nNot converting cm to m is the most common way marks are lost here.",
      ["pressure difference", "unit conversion"], carried=[2], not_with=["S40-09"])
 
 spot("S40-22", "P5.7", 3, "A sensor in sea water measures a pressure difference of 61.8 kPa from the surface. Density of sea water = 1030 kg/m³. g = 10 N/kg. A student calculates how deep the sensor is.",
@@ -359,7 +359,7 @@ spot("S40-22", "P5.7", 3, "A sensor in sea water measures a pressure difference 
       o("6180 = h × 1030 × 10", why="That multiplies by 100. There are 1000 Pa in 1 kPa, so 61.8 kPa = 61 800 Pa."),
       o("61 800 = h ÷ (1030 × 10)", why="The pressure is now in Pa, but p = h × ρ × g: h is multiplied by ρ and g, not divided."),
       o("6180 = h ÷ (1030 × 10)", why="Two slips: 61.8 kPa is 61 800 Pa, and p = h × ρ × g multiplies h by ρ and g.")],
-     "Change kPa to Pa before you substitute: 61.8 kPa = 61 800 Pa. So 61 800 = h × 1030 × 10 and h = 61 800 ÷ 10 300 = 6.0 m. A depth of 6 mm for a reading of 61.8 kPa should look wrong.",
+     "Change kPa to Pa before you substitute.\n61.8 kPa = 61 800 Pa\np = h × ρ × g\n61 800 = h × 1030 × 10\nh = 61 800 ÷ (1030 × 10)\nh = 6.0 m\nA depth of 6 mm for a reading of 61.8 kPa should look wrong.",
      ["pressure difference", "unit conversion"], carried=[3, 4], not_with=["S40-11"])
 
 # ---- S40 Spot the error practice ----
@@ -369,7 +369,7 @@ spot("S40-61", "P5.7", 2, "A tank holds oil 3.0 m deep. Density of oil = 800 kg/
       o("p = h × m × g", why="That mixes in the gravitational potential energy equation. Pressure difference uses density ρ, not mass m."),
       o("p = h × ρ ÷ g", why="g multiplies: pressure difference = height × density × gravitational field strength."),
       o("p = h × m ÷ g", why="Two slips: it is density ρ, not mass, and g multiplies.")],
-     "Pressure difference = height × density × gravitational field strength: p = h × ρ × g = 3.0 × 800 × 10 = 24 000 Pa. Leaving out g usually scores no marks.",
+     "Pressure difference = height × density × gravitational field strength\np = h × ρ × g\n= 3.0 × 800 × 10\n= 24 000 Pa\nLeaving out g usually scores no marks.",
      ["pressure difference", "gravitational field strength"], carried=[1, 2], practice=True)
 
 spot("S40-62", "P5.7", 3, "A diver is 15 m below the surface of the sea. Density of sea water = 1030 kg/m³. Atmospheric pressure = 100 kPa. g = 10 N/kg. A student calculates the total pressure on the diver.",
@@ -378,7 +378,7 @@ spot("S40-62", "P5.7", 3, "A diver is 15 m below the surface of the sea. Density
       o("Total pressure = 154.5 − 100", why="Atmospheric pressure pushes on the surface as well, so it adds to the pressure from the water."),
       o("Total pressure = 154 500 − 100", why="Two slips: the 100 is in kPa while 154 500 is in Pa, and atmospheric pressure adds on."),
       o("Total pressure = 1545 + 100", why="That divides by 100. There are 1000 Pa in 1 kPa, so 154 500 Pa = 154.5 kPa.")],
-     "Both pressures must be in the same unit before adding: 154 500 Pa = 154.5 kPa, so the total is 154.5 + 100 = 254.5 kPa. Check that both pressures are in the same unit before you add them.",
+     "154 500 Pa = 154.5 kPa\nTotal pressure = 154.5 + 100\n= 254.5 kPa\nCheck that both pressures are in the same unit before you add them.",
      ["pressure difference", "atmospheric pressure", "unit conversion"], carried=[4], practice=True)
 
 spot("S40-63", "P5.7", 2, "A sensor in water measures a pressure difference of 25 000 Pa from the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates how deep the sensor is.",
@@ -387,7 +387,7 @@ spot("S40-63", "P5.7", 2, "A sensor in water measures a pressure difference of 2
       o("h = 25 000 × 1000 × 10", why="To get h on its own, divide both sides by 1000 × 10, don't multiply."),
       o("h = (25 000 × 10) ÷ 1000", why="Both 1000 and 10 multiply h, so divide 25 000 by both of them."),
       o("h = (25 000 × 1000) ÷ 10", why="h is multiplied by 1000 as well as by 10, so divide 25 000 by 1000 × 10.")],
-     "Lines 1 and 2 are right. Divide both sides of 25 000 = h × 1000 × 10 by 1000 × 10: h = 25 000 ÷ 10 000 = 2.5 m. Check a rearrangement by putting the numbers back in.",
+     "Lines 1 and 2 are right. Divide both sides by 1000 × 10.\nh = 25 000 ÷ (1000 × 10)\nh = 2.5 m\nCheck a rearrangement by putting the numbers back in.",
      ["pressure difference", "depth"], carried=[3], practice=True)
 
 spot("S40-64", "P5.7", 2, "In a lake, point A is 1.4 m below the surface and point B is 3.6 m below the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates the pressure difference between A and B.",
@@ -396,7 +396,7 @@ spot("S40-64", "P5.7", 2, "In a lake, point A is 1.4 m below the surface and poi
       o("h = 1.4", why="1.4 m is A's depth below the surface. The pressure difference between A and B depends on how much deeper B is than A: 3.6 − 1.4 = 2.2 m."),
       o("h = (3.6 + 1.4) ÷ 2", why="That is the average depth of A and B. The pressure difference between them depends on how much deeper B is than A: 3.6 − 1.4 = 2.2 m."),
       o("h = 3.6", why="3.6 m is B's depth below the surface. A is already 1.4 m down, so the difference in depth is 3.6 − 1.4 = 2.2 m.")],
-     "The pressure difference between A and B depends on the difference in their depths: 3.6 − 1.4 = 2.2 m. p = 2.2 × 1000 × 10 = 22 000 Pa.",
+     "The pressure difference between A and B depends on the difference in their depths.\nh = 3.6 − 1.4\n= 2.2 m\np = h × ρ × g\n= 2.2 × 1000 × 10\n= 22 000 Pa",
      ["pressure difference", "depth"], carried=[1, 3, 4], practice=True)
 
 
@@ -616,7 +616,7 @@ v = []
 for F, A in [(1500, "0.015"), (2400, "0.12"), (450, "0.0030"), (6000, "0.050"), (36, "0.00040"), (840, "0.0060"), (180, "0.0012"), (25000, "0.25")]:
     v.append({"F": F, "Fs": _n(F), "A": float(A), "As": A, "answer": r6(F / float(A))})
 numeric("S41-12", "P5.15", 2, "Gas molecules collide with one face of a sealed box. The area of the face is {As} m². The total force on the face from all the collisions is {Fs} N. Calculate the pressure of the gas on this face.", "Pa", v,
-        "The collisions add up to a total force on the face. Pressure = force ÷ area, so p = F ÷ A, in pascals (N/m²).",
+        "The collisions add up to a total force on the face.\nPressure is force ÷ area, p = F ÷ A, in pascals (N/m²).",
         ["gas pressure", "force", "area"], wrong_from=["F*A", "A/F", "F/A/1000", "F/A*1000"],
         not_with=["S41-02", "S41-07", "S41-18", "S41-13"])
 
@@ -953,7 +953,7 @@ for txt, x, b in [("Room temperature is 20 °C.", 20, 0), ("Normal body temperat
     v.append({"txt": txt, "x": x, "q": "What is this temperature in kelvin?" if toK else "What is this temperature in °C?", "u": "K" if toK else "°C",
               "answer": x + 273 if toK else x - 273, "_b": b})
 numeric("S42-10", "P5.17", 1, "{txt} {q}", "{u}", v,
-        "Temperature in K = temperature in °C + 273, and temperature in °C = temperature in K − 273. A kelvin temperature is never negative.",
+        "Temperature in K = temperature in °C + 273\nTemperature in °C = temperature in K − 273\nA kelvin temperature is never negative.",
         ["kelvin", "Celsius"], wrong_from=["x-273", "x+273", "x", "273-x", "-(x+273)"], tol=dict(abs=0.5), not_with=["S42-13", "S42-21"])
 _split_by("S42-10", notes=("°C to K", "K to °C", "below 0 °C"), levels=(1, 1, 2))
 _set("S42-10a", feedback="Temperature in K = temperature in °C + 273. Subtracting 273 instead of adding is the most common mistake: a kelvin temperature is never negative.")
@@ -984,7 +984,7 @@ cols("S42-13", "P5.17", 1, "Write each temperature in kelvin. Choose one answer 
       ("−273 °C", [o("0 K", True),
                    o("273 K", why="273 K is 0 °C. −273 + 273 = 0 K, absolute zero."),
                    o("373 K", why="373 K is 100 °C. −273 + 273 = 0 K.")])],
-     "Temperature in K = temperature in °C + 273. So 0 °C = 273 K, 100 °C = 373 K, and −273 °C = 0 K, absolute zero.",
+     "Temperature in K = temperature in °C + 273\n0 °C = 273 K\n100 °C = 373 K\n−273 °C = 0 K\nThat is absolute zero.",
      ["kelvin", "Celsius", "absolute zero"], not_with=["S42-01", "S42-04", "S42-06", "S42-11"])
 
 mcq("S42-14", "P5.17", 2, "Which of these temperatures is the {hl}?",
@@ -1013,7 +1013,7 @@ twotier("S42-15", "P5.17", 3, "A gas is heated from 20 °C to 40 °C. Its Celsiu
          o("Doubling a Celsius temperature always doubles it in kelvin.", why="Kelvin values are the Celsius values plus 273, so doubling one doesn't double the other.", sup="Yes"),
          o("It rose by 20 degrees, the same as its starting value of 20 °C.", why="On the Kelvin scale the starting value is 293 K, and a rise of 20 K on 293 K is small.", sup="Yes"),
          o("Each degree Celsius is worth 273 K, so 20 more degrees adds 5460 K.", why="One degree Celsius is the same size as one kelvin. A rise of 20 °C is a rise of 20 K.", sup="It has more than doubled")],
-        "Change to kelvin: 20 °C = 293 K and 40 °C = 313 K. The kelvin temperature has gone up by only 20 K, far less than double. Doubling a Celsius temperature doesn't double the kelvin temperature.",
+        "Change to kelvin.\n20 °C = 293 K\n40 °C = 313 K\nThe kelvin temperature has gone up by only 20 K, far less than double. Doubling a Celsius temperature doesn't double the kelvin temperature.",
         ["kelvin", "Celsius"], not_with=["S42-12", "S42-11"])
 
 multi("S42-16", "P5.17", 2, "Which of these pairs are the same temperature? Choose all that apply.",
@@ -1023,13 +1023,13 @@ multi("S42-16", "P5.17", 2, "Which of these pairs are the same temperature? Choo
        o("−40 °C and 313 K", why="313 K is +40 °C. −40 °C is −40 + 273 = 233 K."),
        o("390 K and 663 °C", why="That adds 273 to a kelvin value. 390 K is 390 − 273 = 117 °C."),
        o("60 °C and 213 K", why="That subtracts 273 from a Celsius value. 60 °C is 60 + 273 = 333 K.")],
-      "Temperature in K = temperature in °C + 273, and temperature in °C = temperature in K − 273. Check each pair by converting one side.",
+      "Temperature in K = temperature in °C + 273\nTemperature in °C = temperature in K − 273\nCheck each pair by converting one side.",
       ["kelvin", "Celsius"])
 
 spot("S42-17", "P5.17", 2, "A student converts 25 °C to kelvin.",
      ["Temperature in K = temperature in °C − 273", "= 25 − 273", "= −248 K"], 0,
      [o("Temperature in K = temperature in °C + 273", True),
-      o("Temperature in K = 273 − temperature in °C", why="That gives 273 − 25 = 248 K, which is below 0 °C. Add 273: 25 + 273 = 298 K."),
+      o("Temperature in K = 273 − temperature in °C", why="That gives 273 − 25, which is 248 K, below 0 °C. Add 273: 25 + 273 = 298 K."),
       o("Temperature in °C = temperature in K + 273", why="That is a rule for changing K to °C, and even then you subtract 273. To change °C to K, add 273."),
       o("Temperature in °C = 273 − temperature in K", why="That gives a Celsius temperature, and subtracting from 273 isn't the rule either way. To change °C to K, add 273: 25 + 273 = 298 K.")],
      "To change °C to kelvin, add 273: 25 + 273 = 298 K. A negative kelvin temperature is impossible, so −248 K should have looked wrong. Subtracting 273 instead of adding is the most common mistake.",
@@ -1059,15 +1059,15 @@ cols("S42-20", "P5.17", 1, "How do you convert between the two temperature scale
       ("To change K to °C", [o("Subtract 273", True),
                               o("Add 273", why="Celsius values are smaller than kelvin values (273 K = 0 °C), so subtract 273."),
                               o("Multiply by 273", why="The scales differ by 273, so add or subtract it. To go from K to °C, subtract 273.")])],
-     "Temperature in K = temperature in °C + 273. Temperature in °C = temperature in K − 273. One kelvin is the same size as one degree Celsius.",
+     "Temperature in K = temperature in °C + 273\nTemperature in °C = temperature in K − 273\nOne kelvin is the same size as one degree Celsius.",
      ["kelvin", "Celsius"], not_with=["S42-17", "S42-18"])
 
 mcq("S42-21", "P5.17", 3, "Liquid nitrogen boils at 77 K. Liquid oxygen boils at −183 °C. Which boils at the lower temperature, and by how much?",
     [o("Nitrogen, by 13 K", True),
      o("Oxygen, by 13 K", why="−183 °C is 90 K, which is higher than 77 K. So nitrogen boils at the lower temperature."),
-     o("Nitrogen, by 260 K", why="Nitrogen is right, but 260 compares numbers on two different scales. −183 °C = 90 K, and 90 − 77 = 13 K."),
+     o("Nitrogen, by 260 K", why="Nitrogen is right, but 260 compares numbers on two different scales. −183 °C = 90 K, and 90 − 77 gives 13 K."),
      o("Oxygen, by 260 K", why="That compares −183 with 77 as if they were on the same scale. −183 °C = 90 K, which is higher than 77 K.")],
-    "Put both on one scale: −183 °C = −183 + 273 = 90 K. 77 K is lower than 90 K by 13 K, so nitrogen boils at the lower temperature.",
+    "Put both on one scale.\nTemperature in K = temperature in °C + 273\n= −183 + 273\n= 90 K\n77 K is lower than 90 K by 13 K, so nitrogen boils at the lower temperature.",
     ["kelvin", "Celsius"], not_with=["S42-10", "S42-16"])
 
 # ---- S42 Spot the error practice ----

@@ -62,13 +62,13 @@ mcq("S13-04", "P2.14", 2, "The current in a wire doubles. Which statement must b
 twotier("S13-05", "P2.14", 2, "In wire A, 6 C of charge passes a point in 3 s. In wire B, 10 C of charge passes a point in 10 s.",
         "Which wire has the larger current?",
         [o("Wire A", True), o("Wire B", why="More charge passes in wire B altogether, but it takes much longer. Wire A has 2 C each second; wire B has 1 C each second."),
-         o("They have the same current", why="Work out the charge each second: wire A 6 ÷ 3 = 2 A, wire B 10 ÷ 10 = 1 A.")],
+         o("They have the same current", why="Work out the charge each second: wire A carries 2 A (6 ÷ 3) and wire B carries 1 A (10 ÷ 10).")],
         "Why?",
         [o("More charge passes a point each second.", True, sup="Wire A"),
          o("A bigger total of charge flows through it.", why="The total doesn't decide the current. Current is charge per second, and that is bigger in wire A.", sup="Wire B"),
          o("Its charge keeps flowing for a longer time.", why="Flowing for longer doesn't make a current bigger. Current is how much charge passes each second.", sup="Wire B"),
          o("Both wires carry charge the whole time, so the currents match.", why="Current is how much charge passes each second: wire A carries 2 A and wire B carries 1 A.", sup="They have the same current")],
-        "Current is the rate of flow of charge. Wire A: 6 C ÷ 3 s = 2 A. Wire B: 10 C ÷ 10 s = 1 A.",
+        "Current is the rate of flow of charge.\nWire A: 6 C ÷ 3 s = 2 A.\nWire B: 10 C ÷ 10 s = 1 A.",
         ["current", "rate of flow of charge"])
 
 # ---------------- P2.15 charge = current × time ----------------
@@ -94,7 +94,7 @@ for Q, t, tu, th, mA in [(60, 20, "s", "a heater", 0), (50, 25, "s", "a motor", 
     v.append({"Q": Q, "t": t, "tu": tu, "thing": th, "gw": " Give your answer in mA." if mA else "", "u": "mA" if mA else "A",
               "answer": r6(amps * 1000 if mA else amps)})
 numeric("S13-07", "P2.15", 1, "{Q} C of charge flows through {thing} in {t} {tu}. What is the current?{gw}", "{u}", v,
-        "Q = I × t, with the time in seconds: substitute, then divide the charge by the time. 1 A = 1000 mA.",
+        "Q = I × t, with the time in seconds: substitute, then divide the charge by the time. There are 1000 mA in 1 A.",
         ["current", "charge"], wrong_from=["Q*t", "t/Q", "Q/t", "Q/t*1000", "Q/(t*60)"])
 split("S13-07", lambda v: 2 if v["u"] == "mA" else 0 if v["tu"] == "s" else 1,
       notes=("time in seconds", "time in minutes", "answer in milliamperes"))
@@ -124,16 +124,16 @@ spot("S13-10", "P2.15", 2, "A current of 0.4 A flows through a lamp for 5 minute
      [o("= 0.4 A × 300 s", True),
       o("= 0.4 A × 18 000 s", why="That treats 5 as hours (5 × 3600). Five minutes is 5 × 60 = 300 s."),
       o("= 0.4 A ÷ 300 s", why="Charge = current × time, so multiply. The time in seconds is right."),
-      o("= 0.4 A ÷ 18 000 s", why="Two slips: charge = current × time, so multiply, and five minutes is 5 × 60 = 300 s, not 5 × 3600.")],
-     "Time must be in seconds: 5 minutes = 300 s. Q = 0.4 × 300 = 120 C.", ["charge", "time"], carried=[2])
+      o("= 0.4 A ÷ 18 000 s", why="Two slips: charge = current × time, so multiply, and five minutes is 300 s (5 × 60), not 5 × 3600.")],
+     "Time must be in seconds.\nt = 5 × 60\nt = 300 s\nQ = I × t\nQ = 0.4 × 300\nQ = 120 C", ["charge", "time"], carried=[2])
 
 spot("S13-11", "P2.15", 2, "A charge of 30 C flows through a lamp. The current is 0.5 A. A student works out how long this takes.",
      ["Q = I × t", "30 = 0.5 × t", "t = 30 × 0.5", "t = 15 s"], 2,
      [o("t = 30 ÷ 0.5", True),
-      o("t = 0.5 ÷ 30", why="That is upside down. Divide both sides of 30 = 0.5 × t by 0.5: t = 30 ÷ 0.5."),
+      o("t = 0.5 ÷ 30", why="That is upside down. Divide both sides of 30 = 0.5 × t by 0.5, which gives 30 ÷ 0.5."),
       o("t = 30 − 0.5", why="0.5 × t is a multiplication, so undo it by dividing, not subtracting: t = 30 ÷ 0.5."),
-      o("t = 1 ÷ (30 × 0.5)", why="Divide both sides of 30 = 0.5 × t by 0.5, the number multiplying t: t = 30 ÷ 0.5.")],
-     "Q = I × t, so 30 = 0.5 × t and t = 30 ÷ 0.5 = 60 s. A sense check: a small current takes a long time to move a lot of charge.",
+      o("t = 1 ÷ (30 × 0.5)", why="Divide both sides of 30 = 0.5 × t by 0.5, the number multiplying t, which gives 30 ÷ 0.5.")],
+     "Put the numbers in first, then rearrange.\nQ = I × t\n30 = 0.5 × t\nt = 30 ÷ 0.5\nt = 60 s\nA sense check: a small current takes a long time to move a lot of charge.",
      ["charge", "current", "rearranging"], carried=[3])
 
 twotier("S13-12", "P2.15", 2, "Two chargers are used in turn to put the same amount of charge into a phone battery. Charger X gives a current of 2 A. Charger Y gives a current of 1 A.",
@@ -345,7 +345,7 @@ mcq("S14-05", "P2.20", 1, "Which of these is the same as 1 volt?",
      o("1 coulomb per joule", why="That is upside down. Voltage is energy per charge: joules per coulomb."),
      o("1 joule per second", why="A joule per second is a watt (power)."),
      o("1 coulomb per second", why="A coulomb per second is an ampere (current).")],
-    "1 V = 1 J/C. Compare 1 A = 1 C/s and 1 W = 1 J/s.", ["volt", "joule", "coulomb"], not_with=["S14-01", "S14-02", "S14-03", "S14-09", "S14-62"])
+    "1 V = 1 J/C.\nCompare: 1 A is 1 C/s and 1 W is 1 J/s.", ["volt", "joule", "coulomb"], not_with=["S14-01", "S14-02", "S14-03", "S14-09", "S14-62"])
 
 twotier("S14-06", "P2.20", 2, "Lamp A and lamp B are in series with a battery, so the same current passes through each. The voltage across lamp A is 2 V. The voltage across lamp B is 4 V.",
         "Which lamp transfers more energy for each coulomb of charge that passes through it?",
@@ -412,7 +412,7 @@ for Q, Qu, V, Vu, th, kj in [(5, "C", 12, "V", "a car lamp", 0), (20, "C", 6, "V
     v.append({"Q": Q, "Qu": Qu, "V": V, "Vu": Vu, "thing": th, "gw": " Give your answer in kJ." if kj else "", "u": "kJ" if kj else "J",
               "answer": r6(q * vv / 1000 if kj else q * vv)})
 numeric("S14-11", "P2.21", 1, "A charge of {Q} {Qu} passes through {thing}. The voltage across it is {V} {Vu}. How much energy is transferred?{gw}", "{u}", v,
-        "Energy transferred = charge × voltage, with charge in coulombs and voltage in volts (1 kV = 1000 V, 1 mC = 0.001 C).",
+        "Energy transferred = charge × voltage, with charge in coulombs and voltage in volts (1 kV is 1000 V, 1 mC is 0.001 C).",
         ["energy", "charge", "voltage"], wrong_from=["Q/V", "V/Q", "Q*V", "Q*V*1000", "Q*V/1000"])
 split("S14-11", lambda v: 2 if v["Qu"] == "mC" or v["Vu"] == "kV" else 1 if v["u"] == "kJ" else 0,
       notes=("charge in C, voltage in V", "answer in kJ", "kV or mC"))
@@ -420,7 +420,7 @@ for _it in items:   # the kV/mC version needs the input reminder, the kJ version
     if _it["id"] == "S14-11a":
         _it["feedback"] = "Energy transferred = charge × voltage, with charge in coulombs and voltage in volts."
     if _it["id"] == "S14-11b":
-        _it["feedback"] = "Energy transferred = charge × voltage gives joules. 1 kJ = 1000 J, so divide by 1000."
+        _it["feedback"] = "Energy transferred = charge × voltage gives joules. There are 1000 J in 1 kJ, so divide by 1000."
 
 v = []
 for E, Eu, V, Vu, th in [(60, "J", 12, "V", "a car lamp"), (90, "J", 6, "V", "a motor"), (36, "J", 9, "V", "a buzzer"), (150, "J", 3, "V", "a torch"), (4600, "J", 230, "V", "a mains lamp"),
@@ -442,7 +442,7 @@ for E, Eu, Q, th in [(24, "J", 2, "a car lamp"), (90, "J", 10, "a motor"), (60, 
     e = E * 1000 if Eu == "kJ" else E / 1000 if Eu == "mJ" else E
     v.append({"E": E, "Eu": Eu, "Q": Q, "thing": th, "answer": r6(e / Q)})
 numeric("S14-13", "P2.21", 2, "When {Q} C of charge passes through {thing}, {E} {Eu} of energy is transferred. What is the voltage across it?", "V", v,
-        "Change the energy to joules first (1 kJ = 1000 J, 1 mJ = 0.001 J). Then E = Q × V: substitute the energy and the charge, and divide the energy by the charge.",
+        "Change the energy to joules first (1 kJ is 1000 J, 1 mJ is 0.001 J). Then E = Q × V: substitute the energy and the charge, and divide the energy by the charge.",
         ["voltage", "energy", "charge"], wrong_from=["Q/E", "E*Q", "E/Q", "E/Q*1000", "E/Q/1000"])
 split("S14-13", lambda v: 2 if v["Eu"] != "J" else 0 if float(v["E"]).is_integer() and float(v["Q"]).is_integer() else 1,
       notes=("whole numbers", "decimals", "kJ or mJ"))
@@ -456,44 +456,44 @@ numeric("S14-14", "P2.21", 2, "A {V} V battery moves {Q} C of charge round a cir
 spot("S14-15", "P2.21", 2, "Each pulse from an electric fence moves 0.0005 C of charge at a voltage of 8 kV. A student calculates the energy in each pulse.",
      ["E = Q × V", "= 0.0005 C × 8 V", "= 0.004 J"], 1,
      [o("= 0.0005 C × 8000 V", True),
-      o("= 0.0005 C × 800 V", why="1 kV = 1000 V, so 8 kV = 8000 V, not 800 V."),
+      o("= 0.0005 C × 800 V", why="1 kV is 1000 V, so 8 kV is 8000 V, not 800 V."),
       o("= 0.0005 C ÷ 8000 V", why="Energy = charge × voltage, so multiply. The voltage in volts is right."),
-      o("= 0.0005 C ÷ 800 V", why="Two slips: energy = charge × voltage, so multiply, and 8 kV = 8000 V, not 800 V.")],
-     "Convert kV to V first: 8 kV = 8000 V. E = 0.0005 × 8000 = 4 J.", ["energy", "voltage"], carried=[2])
+      o("= 0.0005 C ÷ 800 V", why="Two slips: energy = charge × voltage, so multiply, and 8 kV is 8000 V, not 800 V.")],
+     "Change kV to V first.\nV = 8 × 1000\nV = 8000 V\nE = Q × V\nE = 0.0005 × 8000\nE = 4 J", ["energy", "voltage"], carried=[2])
 
 spot("S14-16", "P2.21", 2, "A motor transfers 360 J of energy when 30 C of charge passes through it. A student works out the voltage across it.",
      ["E = Q × V", "360 = 30 × V", "V = 30 ÷ 360", "V = 0.083 V"], 2,
      [o("V = 360 ÷ 30", True),
-      o("V = 30 × 360", why="Dividing both sides of 360 = 30 × V by 30 gives V = 360 ÷ 30, not 30 × 360."),
+      o("V = 30 × 360", why="Dividing both sides of 360 = 30 × V by 30 gives 360 ÷ 30, not 30 × 360."),
       o("V = 360 − 30", why="30 × V is a multiplication, so undo it by dividing, not subtracting: V = 360 ÷ 30."),
-      o("V = 1 ÷ (360 × 30)", why="Divide both sides of 360 = 30 × V by 30, the number multiplying V: V = 360 ÷ 30.")],
-     "E = Q × V, so 360 = 30 × V and V = 360 ÷ 30 = 12 V. Check: each coulomb transfers 12 J.", ["voltage", "rearranging"], carried=[3])
+      o("V = 1 ÷ (360 × 30)", why="Divide both sides of 360 = 30 × V by 30, the number multiplying V, which gives 360 ÷ 30.")],
+     "Put the numbers in first, then rearrange.\nE = Q × V\n360 = 30 × V\nV = 360 ÷ 30\nV = 12 V\nCheck: each coulomb transfers 12 J.", ["voltage", "rearranging"], carried=[3])
 
 v = []
 for V, I, m in [(12, 2, 5), (6, 0.5, 4), (9, 0.3, 10), (3, 1.5, 2), (4.5, 0.4, 3), (12, 0.25, 8)]:
     v.append({"V": V, "I": I, "m": m, "answer": r6(I * m * 60 * V)})
 numeric("S14-17", "P2.21", 3, "A {V} V battery drives a current of {I} A through a motor for {m} minutes. Calculate the energy transferred. You can find the charge that flows first.", "J", v,
-        "Charge = current × time (in seconds). Then energy = charge × voltage.",
+        "Charge = current × time, with the time in seconds.\nThen energy = charge × voltage.",
         ["energy", "charge"], wrong_from=["V*I*m", "I*m*60", "V*I", "I*m*60/V"])
 
 v = []
 for Q, E, Q2 in [(5, 60, 15), (2, 460, 5), (10, 90, 4), (4, 48, 6), (20, 180, 50), (3, 36, 8)]:
     v.append({"Q": Q, "E": E, "Q2": Q2, "answer": r6(E * Q2 / Q)})
 numeric("S14-18", "P2.21", 2, "When {Q} C of charge passes through a heater, {E} J of energy is transferred. How much energy is transferred when {Q2} C passes through it at the same voltage?", "J", v,
-        "Find the voltage first (energy ÷ charge = joules per coulomb), then energy = charge × voltage. At the same voltage, the energy is proportional to the charge.",
+        "Find the voltage first, in joules per coulomb (energy ÷ charge), then use energy = charge × voltage. At the same voltage, the energy is proportional to the charge.",
         ["energy", "charge", "voltage"], wrong_from=["E*Q2", "E/Q", "E+Q2", "E*Q/Q2"])
 
 mcq("S14-19", "P2.21", 1, "A 12 V battery transfers 60 J of energy. A student works out the charge that flows. She writes E = Q × V, then 60 = Q × 12. What should the next line be?",
     [o("Q = 60 ÷ 12", True),
-     o("Q = 60 × 12", why="Q is multiplied by 12, so divide both sides of 60 = Q × 12 by 12: Q = 60 ÷ 12."),
-     o("Q = 12 ÷ 60", why="That is upside down. Dividing both sides of 60 = Q × 12 by 12 gives Q = 60 ÷ 12."),
+     o("Q = 60 × 12", why="Q is multiplied by 12, so divide both sides of 60 = Q × 12 by 12, which gives 60 ÷ 12."),
+     o("Q = 12 ÷ 60", why="That is upside down. Dividing both sides of 60 = Q × 12 by 12 gives 60 ÷ 12."),
      o("Q = 60 − 12", why="Q × 12 is a multiplication, so undo it by dividing, not subtracting: Q = 60 ÷ 12.")],
-    "E = Q × V, so 60 = Q × 12. Divide both sides by 12: Q = 60 ÷ 12 = 5 C.", ["charge", "rearranging"], not_with=["S14-25", "S14-28", "S14-61"])
+    "Put the numbers in first, then divide both sides by 12.\nE = Q × V\n60 = Q × 12\nQ = 60 ÷ 12\nQ = 5 C", ["charge", "rearranging"], not_with=["S14-25", "S14-28", "S14-61"])
 
 twotier("S14-20", "P2.21", 3, "A 6 V battery and a 12 V battery each transfer 360 J of energy to the components in their circuits.",
         "Which battery moves more charge round its circuit?",
         [o("The 6 V battery", True), o("The 12 V battery", why="The 12 V battery gives each coulomb 12 J, so only 30 C carry the 360 J."),
-         o("Both move the same charge", why="E = Q × V: 360 = Q × 6 gives 60 C, but 360 = Q × 12 gives 30 C.")],
+         o("Both move the same charge", why="E = Q × V, so the 6 V battery needs 60 C (360 ÷ 6) but the 12 V battery needs only 30 C (360 ÷ 12).")],
         "Why?",
         [o("Each coulomb carries less energy, so more coulombs are needed.", True, sup="The 6 V battery"),
          o("A bigger voltage pushes more charge round the circuit.", why="For the same energy, a bigger voltage needs less charge, because each coulomb carries more energy.", sup="The 12 V battery"),
@@ -506,9 +506,9 @@ multi("S14-21", "P2.21", 2, "Which of these transfer 60 J of energy? Choose all 
       [o("5 C passing through a voltage of 12 V", True),
        o("20 C passing through a voltage of 3 V", True),
        o("0.5 C passing through a voltage of 120 V", True),
-       o("120 C passing through a voltage of 2 V", why="120 ÷ 2 = 60, but energy = charge × voltage: 120 × 2 = 240 J."),
-       o("50 C passing through a voltage of 10 V", why="50 + 10 = 60, but energy = charge × voltage: 50 × 10 = 500 J."),
-       o("6 C passing through a voltage of 12 V", why="Energy = charge × voltage = 6 × 12 = 72 J.")],
+       o("120 C passing through a voltage of 2 V", why="120 ÷ 2 gives 60, but energy = charge × voltage, so multiply: 120 × 2 gives 240 J."),
+       o("50 C passing through a voltage of 10 V", why="50 + 10 gives 60, but energy = charge × voltage, so multiply: 50 × 10 gives 500 J."),
+       o("6 C passing through a voltage of 12 V", why="Energy = charge × voltage, so this gives 6 × 12, which is 72 J.")],
       "Energy transferred = charge × voltage. Multiply: 5 × 12, 20 × 3 and 0.5 × 120 all give 60 J.",
       ["energy", "charge", "voltage"])
 
@@ -632,7 +632,7 @@ for I, Iu, R, Ru in [(2, "A", 6, "Ω"), (0.5, "A", 16, "Ω"), (0.25, "A", 24, "�
     r = R * 1000 if Ru == "kΩ" else R
     v.append({"I": I, "Iu": Iu, "R": R, "Ru": Ru, "answer": r6(a * r)})
 numeric("S15-10", "P2.13", 1, "A current of {I} {Iu} flows through a {R} {Ru} resistor. What is the voltage across it?", "V", v,
-        "Voltage = current × resistance, with current in amperes and resistance in ohms (1 mA = 0.001 A, 1 kΩ = 1000 Ω).",
+        "Voltage = current × resistance, with current in amperes and resistance in ohms (1 mA is 0.001 A, 1 kΩ is 1000 Ω).",
         ["voltage", "current", "resistance"], wrong_from=["I*R", "R/I", "I/R", "I*R*1000"])
 split("S15-10", lambda v: 1 if v["Iu"] == "mA" else 2 if v["Ru"] == "kΩ" else 0,
       notes=("amperes and ohms", "current in mA", "resistance in kΩ"))
@@ -645,7 +645,7 @@ for V, R, Ru, mA in [(12, 4, "Ω", 0), (6, 12, "Ω", 0), (9, 36, "Ω", 0), (230,
     a = V / r
     v.append({"V": V, "R": R, "Ru": Ru, "gw": " Give your answer in mA." if mA else "", "u": "mA" if mA else "A", "answer": r6(a * 1000 if mA else a)})
 numeric("S15-11", "P2.13", 1, "There is a voltage of {V} V across a {R} {Ru} resistor. What is the current through it?{gw}", "{u}", v,
-        "V = I × R, with resistance in ohms: substitute, then divide the voltage by the resistance. 1 A = 1000 mA.",
+        "V = I × R, with resistance in ohms: substitute, then divide the voltage by the resistance. There are 1000 mA in 1 A.",
         ["current", "voltage", "resistance"], wrong_from=["V*R", "R/V", "V/R", "V/R*1000"])
 split("S15-11", lambda v: 2 if v["u"] == "mA" else 1 if v["Ru"] == "kΩ" else 0,
       notes=("ohms", "resistance in kΩ", "answer in mA"))
@@ -658,7 +658,7 @@ for V, I, Iu, k in [(12, 3, "A", 0), (6, 0.5, "A", 0), (230, 10, "A", 0), (9, 0.
     r = V / a
     v.append({"V": V, "I": I, "Iu": Iu, "gw": " Give your answer in kΩ." if k else "", "u": "kΩ" if k else "Ω", "answer": r6(r / 1000 if k else r)})
 numeric("S15-12", "P2.13", 2, "The voltage across a resistor is {V} V and the current through it is {I} {Iu}. What is its resistance?{gw}", "{u}", v,
-        "V = I × R, with current in amperes: substitute, then divide the voltage by the current. 1 kΩ = 1000 Ω.",
+        "V = I × R, with current in amperes: substitute, then divide the voltage by the current. There are 1000 Ω in 1 kΩ.",
         ["resistance", "voltage", "current"], wrong_from=["I/V", "V*I", "V/I", "V/I/1000", "V/I*1000"])
 split("S15-12", lambda v: 2 if v["u"] == "kΩ" else 1 if v["Iu"] == "mA" else 0,
       notes=("amperes", "current in mA", "answer in kΩ"), levels=(1, 2, 3))
@@ -666,7 +666,7 @@ for _it in items:   # unit reminders only where the version uses those units
     if _it["id"] == "S15-12a":
         _it["feedback"] = "V = I × R: substitute, then divide the voltage by the current."
     elif _it["id"] == "S15-12b":
-        _it["feedback"] = "V = I × R, with the current in amperes: change mA to A first (1 mA = 0.001 A), substitute, then divide the voltage by the current."
+        _it["feedback"] = "V = I × R, with the current in amperes: change mA to A first (1 mA is 0.001 A), substitute, then divide the voltage by the current."
 
 numeric("S15-13", "P2.13", 2, "The current through {thing} is {I} A when the voltage across it is {V} V. Calculate its resistance. Give the unit.",
         {"ask": True, "accept": ["Ω", "ohm", "ohms", "ohm (Ω)"]},
@@ -678,32 +678,32 @@ numeric("S15-13", "P2.13", 2, "The current through {thing} is {I} A when the vol
 spot("S15-14", "P2.13", 2, "The current through a resistor is 40 mA when the voltage across it is 6 V. A student calculates its resistance.",
      ["V = I × R", "6 = 40 × R", "R = 6 ÷ 40", "R = 0.15 Ω"], 1,
      [o("6 = 0.04 × R", True),
-      o("6 = 0.4 × R", why="40 mA = 40 ÷ 1000 = 0.04 A, not 0.4 A."),
+      o("6 = 0.4 × R", why="40 mA is 0.04 A (40 ÷ 1000), not 0.4 A."),
       o("0.04 = 6 × R", why="That swaps the current and the voltage. In V = I × R the voltage, 6, is on its own. The current in amperes is right."),
-      o("0.4 = 6 × R", why="Two slips: the voltage, 6, goes on its own in V = I × R, and 40 mA = 0.04 A, not 0.4 A.")],
-     "Change mA to A first: 40 mA = 0.04 A. Then 6 = 0.04 × R, so R = 6 ÷ 0.04 = 150 Ω.", ["resistance", "current"], carried=[2, 3])
+      o("0.4 = 6 × R", why="Two slips: the voltage, 6, goes on its own in V = I × R, and 40 mA is 0.04 A, not 0.4 A.")],
+     "Change mA to A first.\nI = 40 ÷ 1000\nI = 0.04 A\nV = I × R\n6 = 0.04 × R\nR = 6 ÷ 0.04\nR = 150 Ω", ["resistance", "current"], carried=[2, 3])
 
 spot("S15-15", "P2.13", 2, "A filament lamp has a current of 0.25 A through it when the voltage across it is 12 V. A student calculates its resistance.",
      ["V = I × R", "12 = 0.25 × R", "R = 0.25 ÷ 12", "R = 0.021 Ω"], 2,
      [o("R = 12 ÷ 0.25", True),
-      o("R = 0.25 × 12", why="Dividing both sides of 12 = 0.25 × R by 0.25 gives R = 12 ÷ 0.25, not 0.25 × 12."),
+      o("R = 0.25 × 12", why="Dividing both sides of 12 = 0.25 × R by 0.25 gives 12 ÷ 0.25, not 0.25 × 12."),
       o("R = 12 − 0.25", why="0.25 × R is a multiplication, so undo it by dividing, not subtracting: R = 12 ÷ 0.25."),
-      o("R = 1 ÷ (12 × 0.25)", why="Divide both sides of 12 = 0.25 × R by 0.25 to get R = 12 ÷ 0.25.")],
-     "V = I × R, so 12 = 0.25 × R and R = 12 ÷ 0.25 = 48 Ω.", ["resistance", "rearranging"], carried=[3])
+      o("R = 1 ÷ (12 × 0.25)", why="Divide both sides of 12 = 0.25 × R by 0.25, which gives 12 ÷ 0.25.")],
+     "Put the numbers in first, then rearrange.\nV = I × R\n12 = 0.25 × R\nR = 12 ÷ 0.25\nR = 48 Ω", ["resistance", "rearranging"], carried=[3])
 
 v = []
 for V1, I1, V2 in [(6, 0.3, 9), (4, 0.2, 10), (12, 0.6, 3), (3, 0.15, 7.5), (2, 0.5, 5), (9, 0.45, 6)]:
     v.append({"V1": V1, "I1": I1, "V2": V2, "answer": r6(V2 / (V1 / I1))})
 numeric("S15-16", "P2.13", 3, "The current through a resistor is {I1} A when the voltage across it is {V1} V. Its resistance does not change. What is the current when the voltage is {V2} V?", "A", v,
-        "Find the resistance first: put the first voltage and current into V = I × R. Then put the new voltage and that resistance into V = I × R to find the current. For a fixed resistance, the current is proportional to the voltage.",
+        "Find the resistance first: put the first voltage and current into V = I × R.\nThen put the new voltage and that resistance into V = I × R to find the current.\nFor a fixed resistance, the current is proportional to the voltage.",
         ["resistance", "current", "voltage"], wrong_from=["I1*V1/V2", "I1", "V2*I1", "V2/(V1*I1)"])
 
 mcq("S15-17", "P2.13", 1, "There is a voltage of 6.0 V across a 30 Ω resistor. A student works out the current. He writes V = I × R, then 6.0 = I × 30. What should the next line be?",
     [o("I = 6.0 ÷ 30", True),
-     o("I = 30 ÷ 6.0", why="That is upside down. Dividing both sides of 6.0 = I × 30 by 30 gives I = 6.0 ÷ 30."),
-     o("I = 6.0 × 30", why="I is multiplied by 30, so divide both sides of 6.0 = I × 30 by 30: I = 6.0 ÷ 30."),
+     o("I = 30 ÷ 6.0", why="That is upside down. Dividing both sides of 6.0 = I × 30 by 30 gives 6.0 ÷ 30."),
+     o("I = 6.0 × 30", why="I is multiplied by 30, so divide both sides of 6.0 = I × 30 by 30, which gives 6.0 ÷ 30."),
      o("I = 6.0 − 30", why="I × 30 is a multiplication, so undo it by dividing, not subtracting: I = 6.0 ÷ 30.")],
-    "V = I × R, so 6.0 = I × 30. Divide both sides by 30: I = 6.0 ÷ 30 = 0.20 A.", ["current", "rearranging"])
+    "Put the numbers in first, then divide both sides by 30.\nV = I × R\n6.0 = I × 30\nI = 6.0 ÷ 30\nI = 0.20 A", ["current", "rearranging"])
 
 v = []
 for T, R, V in [(50, 80, 9.6), (20, 150, 6), (30, 120, 3), (60, 40, 2), (80, 25, 1.5), (10, 300, 12)]:
@@ -714,10 +714,10 @@ numeric("S15-18", "P2.13", 2, "At {T} °C, a thermistor has a resistance of {R} 
 
 mcq("S15-19", "P2.13", 2, "A student measures a voltage of 3.0 V and a current of 0.15 A for a resistor. Which calculation gives its resistance?",
     [o("3.0 ÷ 0.15 = 20 Ω", True),
-     o("0.15 ÷ 3.0 = 0.05 Ω", why="That is current ÷ voltage, upside down. V = I × R gives 3.0 = 0.15 × R, so R = 3.0 ÷ 0.15."),
-     o("3.0 × 0.15 = 0.45 Ω", why="Voltage × current gives the power, not the resistance. V = I × R gives 3.0 = 0.15 × R, so divide."),
+     o("0.15 ÷ 3.0 = 0.05 Ω", why="That is current ÷ voltage, upside down. From 3.0 = 0.15 × R, R is 3.0 ÷ 0.15."),
+     o("3.0 × 0.15 = 0.45 Ω", why="Voltage × current gives the power, not the resistance. From 3.0 = 0.15 × R, divide 3.0 by 0.15."),
      o("3.0 ÷ 150 = 0.020 Ω", why="That uses the current in mA. Keep it in amperes: R = 3.0 ÷ 0.15.")],
-    "V = I × R, so 3.0 = 0.15 × R and R = 3.0 ÷ 0.15 = 20 Ω. Check your answer is sensible: a resistor with 3 V across it and only 0.15 A through it can't have a tiny resistance.",
+    "V = I × R\n3.0 = 0.15 × R\nR = 3.0 ÷ 0.15\nR = 20 Ω\nCheck your answer is sensible: a resistor with 3 V across it and only 0.15 A through it can't have a tiny resistance.",
     ["resistance", "rearranging"])
 
 # =====================================================================
@@ -728,9 +728,9 @@ spot("S13-61", "P2.15", 2, "A current of 250 mA flows through a torch lamp for 2
      ["Q = I × t", "= 250 A × 120 s", "= 30 000 C"], 1,
      [o("= 0.25 A × 120 s", True),
       o("= 0.25 A × 2 s", why="The current is right now, but the time must be in seconds: 2 minutes = 120 s."),
-      o("= 2.5 A × 2 s", why="Two slips: 250 mA ÷ 1000 = 0.25 A, not 2.5 A, and 2 minutes = 120 s."),
+      o("= 2.5 A × 2 s", why="Two slips: 250 mA is 0.25 A (250 ÷ 1000), not 2.5 A, and 2 minutes is 120 s."),
       o("= 2.5 A × 120 s", why="250 mA ÷ 1000 = 0.25 A, not 2.5 A.")],
-     "Current in A and time in s: 250 mA = 0.25 A, 2 minutes = 120 s. Q = 0.25 × 120 = 30 C.", ["charge", "current"], carried=[2], practice=True)
+     "Change the current to A and the time to s first.\nI = 250 ÷ 1000\nI = 0.25 A\nt = 2 × 60\nt = 120 s\nQ = I × t\nQ = 0.25 × 120\nQ = 30 C", ["charge", "current"], carried=[2], practice=True)
 
 spot("S13-62", "P2.14", 1, "A student explains what a current of 3 A means.",
      ["Current is the rate of flow of charge.", "Charge is measured in coulombs.",
@@ -766,8 +766,8 @@ spot("S14-61", "P2.21", 2, "A spark transfers 6 mJ of energy at a voltage of 300
      [o("0.006 = Q × 3000", True),
       o("0.006 = Q ÷ 3000", why="E = Q × V, so the charge is multiplied by the voltage. The energy in joules is right."),
       o("6000 = Q × 3000", why="That multiplies by 1000 instead of dividing. The m (milli) means ÷ 1000: 6 mJ = 0.006 J."),
-      o("6000 = Q ÷ 3000", why="Two slips: E = Q × V, so multiply, and 6 mJ = 6 ÷ 1000 = 0.006 J, not 6000 J.")],
-     "Convert first: 6 mJ = 0.006 J. Then 0.006 = Q × 3000, so Q = 0.006 ÷ 3000 = 0.000 002 C (2 × 10⁻⁶ C).", ["charge", "energy"], carried=[2, 3], practice=True, not_with=["S14-19", "S14-25"])
+      o("6000 = Q ÷ 3000", why="Two slips: E = Q × V, so multiply, and 6 mJ is 0.006 J (6 ÷ 1000), not 6000 J.")],
+     "Change mJ to J first.\nE = 6 ÷ 1000\nE = 0.006 J\nE = Q × V\n0.006 = Q × 3000\nQ = 0.006 ÷ 3000\nQ = 0.000 002 C (2 × 10⁻⁶ C)", ["charge", "energy"], carried=[2, 3], practice=True, not_with=["S14-19", "S14-25"])
 
 spot("S14-62", "P2.20", 1, "A student writes about voltage.",
      ["A voltmeter measures the voltage across a component.", "The unit of voltage is the volt.",
@@ -783,9 +783,9 @@ spot("S14-63", "P2.21", 1, "A charge of 40 C passes through a 12 V car lamp. A s
      ["E = Q ÷ V", "= 40 ÷ 12", "= 3.3 J"], 0,
      [o("E = Q × V", True),
       o("E = V ÷ Q", why="Energy = charge × voltage: multiply, don't divide."),
-      o("E = I × V", why="I × V gives the power, and there is no current here. Energy = charge × voltage: E = Q × V."),
+      o("E = I × V", why="I × V gives the power, and there is no current here. Energy is charge × voltage: E = Q × V."),
       o("E = Q − V", why="Energy = charge × voltage: multiply, don't subtract.")],
-     "E = Q × V = 40 × 12 = 480 J. Read the equation sheet carefully.", ["energy", "charge", "voltage"], carried=[1, 2], practice=True)
+     "E = Q × V\nE = 40 × 12\nE = 480 J\nRead the equation sheet carefully.", ["energy", "charge", "voltage"], carried=[1, 2], practice=True)
 
 spot("S14-64", "P2.21", 1, "A 1.5 V cell moves 15 C of charge round a circuit. A student calculates the energy transferred.",
      ["E = Q × V", "= 15 × 1.5", "= 22.5 C"], 2,
@@ -799,10 +799,10 @@ spot("S14-64", "P2.21", 1, "A 1.5 V cell moves 15 C of charge round a circuit. A
 spot("S15-61", "P2.13", 2, "The voltage across a resistor is 6 V and the current is 2 mA. A student gives the resistance in kΩ.",
      ["2 mA = 0.002 A", "V = I × R", "6 = 0.002 × R", "R = 6 ÷ 0.002", "R = 3000 Ω", "R = 3000 kΩ"], 5,
      [o("R = 3 kΩ", True),
-      o("R = 0.3 kΩ", why="0.3 kΩ is 300 Ω. 1 kΩ = 1000 Ω, so 3000 Ω = 3 kΩ."),
-      o("R = 0.003 kΩ", why="0.003 kΩ is 3 Ω. 1 kΩ = 1000 Ω, so 3000 Ω = 3 kΩ."),
+      o("R = 0.3 kΩ", why="0.3 kΩ is 300 Ω. There are 1000 Ω in 1 kΩ, so 3000 Ω is 3 kΩ."),
+      o("R = 0.003 kΩ", why="0.003 kΩ is 3 Ω. There are 1000 Ω in 1 kΩ, so 3000 Ω is 3 kΩ."),
       o("R = 30 kΩ", why="3000 ÷ 1000 = 3, not 30.")],
-     "1 kΩ = 1000 Ω, so 3000 Ω = 3 kΩ.", ["resistance", "kilohm"], practice=True)
+     "There are 1000 Ω in 1 kΩ, so 3000 Ω = 3 kΩ.", ["resistance", "kilohm"], practice=True)
 
 spot("S15-62", "P2.13", 2, "At 40 °C a thermistor has a resistance of 60 Ω. The voltage across it is 4.8 V. A student calculates the current.",
      ["V = I × R", "4.8 = I × 40", "I = 4.8 ÷ 40", "I = 0.12 A"], 1,
@@ -810,7 +810,7 @@ spot("S15-62", "P2.13", 2, "At 40 °C a thermistor has a resistance of 60 Ω. Th
       o("4.8 = I ÷ 60", why="V = I × R, so the current is multiplied by the resistance. The resistance is right."),
       o("40 = I × 4.8", why="40 is the temperature, and the voltage, 4.8, goes on its own. Use the resistance: 4.8 = I × 60."),
       o("60 = I × 4.8", why="The resistance is right, but it has swapped places with the voltage. In V = I × R the voltage, 4.8, goes on its own.")],
-     "The temperature (40 °C) only tells you the resistance. 4.8 = I × 60, so I = 4.8 ÷ 60 = 0.08 A.", ["current", "resistance"], carried=[2, 3], practice=True, not_with=["S15-18"])
+     "The temperature (40 °C) only tells you the resistance.\nV = I × R\n4.8 = I × 60\nI = 4.8 ÷ 60\nI = 0.08 A", ["current", "resistance"], carried=[2, 3], practice=True, not_with=["S15-18"])
 
 spot("S15-63", "P2.10", 1, "A lamp, a variable resistor and a battery are in series. A student explains what happens when the variable resistor's resistance is increased.",
      ["The total resistance of the circuit is larger.", "The battery voltage is the same, so the current is larger.", "So the lamp is brighter."], 1,
@@ -823,7 +823,7 @@ spot("S15-63", "P2.10", 1, "A lamp, a variable resistor and a battery are in ser
 spot("S15-64", "P2.13", 2, "There is a voltage of 9 V across a 4.7 kΩ resistor. A student calculates the current.",
      ["V = I × R", "9 = I × 4.7", "I = 9 ÷ 4.7", "I = 1.9 A"], 1,
      [o("9 = I × 4700", True),
-      o("9 = I × 470", why="1 kΩ = 1000 Ω, so 4.7 kΩ = 4700 Ω, not 470 Ω."),
+      o("9 = I × 470", why="1 kΩ is 1000 Ω, so 4.7 kΩ is 4700 Ω, not 470 Ω."),
       o("9 = I ÷ 4700", why="V = I × R, so the current is multiplied by the resistance. The resistance in ohms is right."),
-      o("9 = I ÷ 470", why="Two slips: V = I × R, so multiply, and 4.7 kΩ = 4700 Ω, not 470 Ω.")],
-     "Convert kΩ to Ω: 4.7 kΩ = 4700 Ω. Then 9 = I × 4700, so I = 9 ÷ 4700 = 0.0019 A (1.9 mA).", ["current", "resistance"], carried=[2, 3], practice=True)
+      o("9 = I ÷ 470", why="Two slips: V = I × R, so multiply, and 4.7 kΩ is 4700 Ω, not 470 Ω.")],
+     "Change kΩ to Ω first.\nR = 4.7 × 1000\nR = 4700 Ω\nV = I × R\n9 = I × 4700\nI = 9 ÷ 4700\nI = 0.0019 A (1.9 mA)", ["current", "resistance"], carried=[2, 3], practice=True)

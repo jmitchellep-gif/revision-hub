@@ -371,7 +371,7 @@ spot("S1-25", "P1.14", 2, "A box is pushed to the right with a force of 50 N. A 
       o("Force is a vector, so only the sizes matter.", why="Because force is a vector, its direction matters: forces in opposite directions partly cancel."),
       o("Force is a scalar, but it acts in a direction.", why="Anything that acts in a direction is a vector, not a scalar. Force is a vector, so the directions matter."),
       o("Force is a scalar, so the larger force wins.", why="Force is a vector. The forces act in opposite directions, so subtract: 50 − 20 = 30 N to the right.")],
-     "Force is a vector, so direction matters. The forces act in opposite directions: resultant = 50 − 20 = 30 N to the right.",
+     "Force is a vector, so direction matters. The forces act in opposite directions, so subtract.\nResultant force = 50 − 20\n= 30 N to the right",
      ["force", "vector", "resultant force"], carried=[3, 4], not_with=["S1-29"])
 
 multi("S1-26", "P1.14", 1, "Which of these quantities are vectors? Choose all that apply.",
@@ -470,7 +470,7 @@ split("S2-03", lambda v: 2 if v["u"] == "minutes" else 1 if v["du"] == "km" else
 numeric("S2-04", "P1.4", 2, "{thing} travels at {k} km/h. What is this speed in m/s?", "m/s",
         [{"thing": th, "k": k, "answer": r6(k * 1000 / 3600)} for th, k in
          [("A car", 36), ("A car", 54), ("A car", 72), ("A lorry", 90), ("A train", 108), ("A cyclist", 18), ("A bus", 45), ("A train", 126)]],
-        "1 km = 1000 m and 1 hour = 3600 s, so multiply by 1000 and divide by 3600 (the same as dividing by 3.6). For example 72 km/h = 72 000 m ÷ 3600 s = 20 m/s.",
+        "1 km is 1000 m and 1 hour is 3600 s, so multiply by 1000 and divide by 3600 (the same as dividing by 3.6). For example, for 72 km/h:\nSpeed = 72 000 ÷ 3600\nSpeed = 20 m/s",
         ["speed", "units"], wrong_from=["k*3.6", "k*1000/60", "k/60", "k*1000", "k*60/1000", "k/1000"])
 
 v = []
@@ -492,15 +492,15 @@ numeric("S2-06", "P1.4", 2, "An athlete runs {d} m in {t} s. Calculate her avera
                                  "m per s", "m per sec", "m per second", "metres per s", "meters per s", "metres/second", "meters/second", "metre/second", "meter/second",
                                  "metres/s", "meters/s", "metre/s", "meter/s", "metres / second", "metres / s", "metres/sec", "meters/sec"]},
         [{"d": d, "t": t, "answer": r6(d / t)} for d, t in [(200, 25), (1500, 300), (50, 20), (100, 10), (800, 125), (5000, 1250)]],
-        "Average speed = distance ÷ time = metres ÷ seconds, so the unit is metres per second (m/s).",
+        "Average speed = distance ÷ time, so with metres ÷ seconds the unit is metres per second (m/s).",
         ["average speed", "metres per second"], wrong_from=["t/d", "d*t"], not_with=["S2-01"])
 
 mcq("S2-07", "P1.4", 3, "Which of these is moving fastest?",
     [o("A train covering 1.8 km in 1 minute", True),
-     o("A car moving at 90 km/h", why="90 km/h = 90 000 m ÷ 3600 s = 25 m/s. The train covers 1800 m in 60 s: 30 m/s."),
+     o("A car moving at 90 km/h", why="90 km/h is 90 000 m ÷ 3600 s = 25 m/s. The train covers 1800 m in 60 s: 30 m/s."),
      o("A cheetah running at 28 m/s", why="28 m/s is fast, but the train covers 1800 m in 60 s: 30 m/s."),
      o("A cyclist covering 600 m in 50 s", why="600 m ÷ 50 s = 12 m/s. The train covers 1800 m in 60 s: 30 m/s.")],
-    "Put every speed into m/s before comparing. Train: 1800 m ÷ 60 s = 30 m/s. Cheetah: 28 m/s. Car: 90 km/h = 25 m/s. Cyclist: 12 m/s.",
+    "Put every speed into m/s before comparing. Train: 1800 m ÷ 60 s = 30 m/s.\nCheetah: 28 m/s. Car: 90 km/h is 25 m/s. Cyclist: 12 m/s.",
     ["speed", "units"], not_with=["S2-04"])
 
 mcq("S2-08", "P1.4", 2, "A bus takes 30 minutes to travel 12 km through a town. It stops at several bus stops on the way. A student calculates 12 km ÷ 0.5 h = 24 km/h. What does 24 km/h tell you?",
@@ -515,9 +515,9 @@ spot("S2-09", "P1.4", 2, "A cyclist rides 3 km in 10 minutes. A student works ou
      ["Speed = distance ÷ time", "= 3000 ÷ 10", "= 300 m/s"], 1,
      [o("= 3000 ÷ 600", True),
       o("= 3 ÷ 600", why="The time is now in seconds, but the distance must be in metres too: 3 km = 3000 m."),
-      o("= 3000 ÷ 100", why="A minute has 60 seconds, not 100, so 10 minutes = 10 × 60 = 600 s."),
+      o("= 3000 ÷ 100", why="A minute has 60 seconds, not 100, so 10 minutes is 10 × 60 = 600 s."),
       o("= 3 ÷ 10", why="That gives km per minute. For m/s, use metres and seconds: 3000 ÷ 600.")],
-     "For m/s, use metres and seconds: 3 km = 3000 m and 10 minutes = 600 s, so speed = 3000 ÷ 600 = 5 m/s. 300 m/s should look wrong: that is nearly the speed of sound.",
+     "For m/s, use metres and seconds.\n3 km = 3000 m\n10 minutes = 600 s\nSpeed = distance ÷ time\nSpeed = 3000 ÷ 600\nSpeed = 5 m/s\n300 m/s should look wrong: that is nearly the speed of sound.",
      ["average speed", "units"], carried=[2])
 
 spot("S2-10", "P1.4", 2, "A train travels 4800 m at an average speed of 40 m/s. A student works out the time taken.",
@@ -526,7 +526,7 @@ spot("S2-10", "P1.4", 2, "A train travels 4800 m at an average speed of 40 m/s. 
       o("Time = 40 ÷ 4800", why="40 m/s ÷ 4800 m gives units of 1/s, not seconds. To get a time, divide the distance by the speed."),
       o("Time = 4800 − 40", why="4800 m and 40 m/s have different units, so one can't be taken away from the other. Divide: 4800 ÷ 40."),
       o("Time = 40 − 4800", why="40 m/s and 4800 m have different units, so one can't be taken away from the other. Divide: 4800 ÷ 40.")],
-     "Speed = distance ÷ time, so 40 = 4800 ÷ time. Multiply both sides by the time, then divide by 40: time = 4800 ÷ 40 = 120 s.",
+     "Multiply both sides by the time, then divide by 40.\nSpeed = distance ÷ time\n40 = 4800 ÷ time\nTime = 4800 ÷ 40\nTime = 120 s",
      ["average speed", "rearranging"], carried=[3])
 
 twotier("S2-12", "P1.4", 2, "Runner A runs 200 m in 25 s. Runner B runs 300 m in 40 s.",
@@ -538,7 +538,7 @@ twotier("S2-12", "P1.4", 2, "Runner A runs 200 m in 25 s. Runner B runs 300 m in
          o("B covers more distance in total, over the whole run.", why="Total distance isn't speed: B also takes longer. On average A covers 8 m each second, B 7.5 m.", sup="Runner B"),
          o("B keeps running for longer.", why="Running for longer doesn't make a runner faster. Speed is the distance covered each second.", sup="Runner B"),
          o("Both run for less than a minute.", why="The times are different (25 s and 40 s), and so are the distances. Work out distance ÷ time for each.", sup="They have the same average speed")],
-        "Average speed = distance ÷ time. A: 200 ÷ 25 = 8 m/s. B: 300 ÷ 40 = 7.5 m/s. On average, A covers more distance per second.",
+        "Average speed = distance ÷ time.\nA: 200 ÷ 25 = 8 m/s\nB: 300 ÷ 40 = 7.5 m/s\nOn average, A covers more distance per second.",
         ["average speed"])
 
 v = []
@@ -609,7 +609,7 @@ for th, d, ts in [("a toy car", "1.20", (2.2, 2.5, 2.5)), ("a toy car", "0.90", 
     f = "%.1f" if all(round(x, 1) == x for x in ts) else "%.2f"
     v.append({"th": th, "d": d, "t1": f % t1, "t2": f % t2, "t3": f % t3, "answer": r6(float(d) / ((t1 + t2 + t3) / 3))})
 numeric("S2-25", "P1.5", 2, "A student times {th} as it rolls {d} m along a flat floor. She carries out three runs in total. Her times are {t1} s, {t2} s and {t3} s. Calculate the average speed, using the mean time.", "m/s", v,
-        "Mean time = (t₁ + t₂ + t₃) ÷ 3. Then average speed = distance ÷ mean time.",
+        "Mean time = (t₁ + t₂ + t₃) ÷ 3.\nThen average speed = distance ÷ mean time.",
         ["average speed", "mean", "practical"], wrong_from=["d/t1", "d/t3", "d/(t1+t2+t3)", "(t1+t2+t3)/3/d"], not_with=["S2-20"])
 
 v = []
@@ -673,7 +673,7 @@ mcq("S3-01", "P1.3", 1, "What does the gradient of a distance-time graph show?",
      o("Acceleration", why="The gradient of a velocity-time graph gives acceleration. On a distance-time graph the gradient is change in distance ÷ change in time: speed."),
      o("Distance travelled", why="Distance is read straight off the vertical axis. The gradient (change in distance ÷ change in time) gives speed."),
      o("Time taken", why="Time is read off the horizontal axis. The gradient (change in distance ÷ change in time) gives speed.")],
-    "Gradient = change in distance ÷ change in time = speed. Steeper line, greater speed.",
+    "Gradient = change in distance ÷ change in time, which is the speed. Steeper line, greater speed.",
     ["gradient", "speed", "distance-time graph"], not_with=["S3-23"])
 
 cols("S3-02", "P1.3", 1, "What does each shape of line on a distance-time graph show? Choose one answer in each column.",
@@ -704,7 +704,7 @@ for band, xm, xs, ym, ys, x1, y1, x2, y2, who in [
               "xl": "time in minutes" if band == 2 else "time in s", "yl": "distance in km" if band == 2 else "distance in m",
               "answer": r6((y2 - y1) / (x2 - x1) * k) if band == 1 else r6(y2 / x2 * k)})
 numeric("S3-03", "P1.3", 1, "The graph shows the journey of {who}. {ask}", "m/s", v,
-        "Speed = gradient = change in distance ÷ change in time. For one section, use the distance and time at each end of it. For m/s, the distance must be in metres and the time in seconds (km × 1000, minutes × 60).",
+        "The speed is the gradient: change in distance ÷ change in time. For one section, use the distance and time at each end of it. For m/s, the distance must be in metres and the time in seconds (km × 1000, minutes × 60).",
         ["gradient", "speed", "distance-time graph"], wrong_from=["y2/x2", "(y2-y1)/x2", "y2/(x2-x1)", "x2/y2", "y2*1000/x2", "y2/(x2*60)", "y2/x2*60", "y1/x1"],
         graph=G([[0, 0], ["{x1}", "{y1}"], ["{x2}", "{y2}"]], "{xm}", "{xs}", "{ym}", "{ys}", xl="{xl}", yl="{yl}"))
 split("S3-03", lambda v: v["band"], notes=("line from the origin", "one section of the journey", "km and minutes to m/s"))
@@ -898,7 +898,7 @@ spot("S3-14", "P1.3", 2, "The graph shows a scooter's journey. A student works o
       o("= 250 ÷ 20", why="250 m is the distance from the start at 60 s. The lines above already worked out the change in distance in this section: 150 m."),
       o("= 250 ÷ 60", why="That uses the readings at 60 s, which gives the average speed from the start. For this section use the changes: 150 m in 60 − 40 = 20 s."),
       o("= 150 ÷ 40", why="40 s is when the section starts, not how long it lasts. It lasts from 40 s to 60 s: 20 s.")],
-     "For one section, use the change in distance ÷ the change in time: 150 ÷ (60 − 40) = 150 ÷ 20 = 7.5 m/s.",
+     "For one section, use the change in distance ÷ the change in time.\nSpeed = 150 ÷ (60 − 40)\n= 150 ÷ 20\n= 7.5 m/s",
      ["gradient", "speed", "distance-time graph"], carried=[4],
      graph=G([[0, 0], [20, 100], [40, 100], [60, 250]], 60, 10, 300, 50))
 
@@ -970,7 +970,7 @@ twotier("S3-21", "P1.3", 2, "The graph shows two cyclists, A and B, riding along
          o("Its line reaches a greater distance.", why="The final distance depends on how long each rides, too. Speed is the gradient: A's line is steeper.", sup="Cyclist B"),
          o("Its line goes on for a longer time.", why="Riding for longer doesn't mean riding faster. Speed is the gradient: A's line is steeper.", sup="Cyclist B"),
          o("Both lines are straight.", why="Straight lines show that each speed is constant, not that they are equal. A's line is steeper.", sup="Both at the same speed")],
-        "Speed is the gradient of a distance-time graph. A's line is steeper: 200 m in 40 s = 5 m/s, against B's 240 m in 60 s = 4 m/s.",
+        "Speed is the gradient of a distance-time graph. A's line is steeper.\nA: 200 ÷ 40 = 5 m/s\nB: 240 ÷ 60 = 4 m/s",
         ["gradient", "speed", "distance-time graph"],
         graph=G([[0, 0], [40, 200]], 60, 10, 250, 50, label="A", pts2=[[0, 0], [60, 240]], label2="B"))
 
@@ -980,7 +980,7 @@ multi("S3-23", "P1.3", 2, "Which of these statements about distance-time graphs 
        o("The gradient of the line gives the acceleration.", why="That is true of a velocity-time graph. On a distance-time graph the gradient gives speed."),
        o("A line sloping down means the object is slowing down.", why="On a distance-time graph, slowing down shows as a line that gets less steep. A line sloping down means the object is moving back towards its start."),
        o("The area under the line gives the distance.", why="That is true of a velocity-time graph. On a distance-time graph you read the distance straight off the axis.")],
-      "Distance-time graph: gradient = speed; horizontal = stationary; straight slope = constant speed. Gradient = acceleration and area = distance belong to velocity-time graphs.",
+      "On a distance-time graph, the gradient is the speed, a horizontal line means stationary and a straight slope means constant speed. A gradient giving acceleration and an area giving distance belong to velocity-time graphs.",
       ["distance-time graph", "gradient", "velocity-time graph"], not_with=["S3-01", "S3-02", "S3-12", "S3-13"])
 
 mcq("S3-26", "P1.3", 2, "A student measures the distance a trolley has travelled at different times. Why should she plot her results as a line graph, not a bar chart?",
@@ -1035,13 +1035,13 @@ spot("S1-64", "P1.14", 2, "A ball is thrown straight up. A student describes the
 
 # S2
 spot("S2-61", "P1.4", 2, "A car travels at 54 km/h. A student converts this speed to m/s.",
-     ["54 km = 54 000 m", "1 hour = 60 s", "Speed = 54 000 ÷ 60", "= 900 m/s"], 1,
+     ["54 km = 54 000 m", "1 hour = 60 s", "Speed = distance ÷ time", "Speed = 54 000 ÷ 60", "= 900 m/s"], 1,
      [o("1 hour = 3600 s", True),
       o("1 hour = 6000 s", why="That uses 100 seconds in a minute. A minute has 60 s, so an hour is 60 × 60 = 3600 s."),
       o("1 hour = 600 s", why="600 s is 10 minutes. An hour is 60 × 60 = 3600 s."),
       o("1 hour = 360 s", why="360 s is 6 minutes. An hour is 60 × 60 = 3600 s.")],
-     "1 hour = 60 × 60 = 3600 s, so 54 km/h = 54 000 ÷ 3600 = 15 m/s. 900 m/s should look wrong: that is faster than sound.",
-     ["speed", "units"], carried=[2, 3], practice=True)
+     "An hour is 60 minutes of 60 s each.\n1 hour = 60 × 60\n= 3600 s\nSpeed = 54 000 ÷ 3600\nSpeed = 15 m/s\n900 m/s should look wrong: that is faster than sound.",
+     ["speed", "units"], carried=[3, 4], practice=True)
 
 spot("S2-62", "P1.4", 2, "A runner runs at an average speed of 4 m/s for 3 minutes. A student works out the distance.",
      ["Time = 3 × 60", "= 180 s", "Speed = distance ÷ time", "4 = distance ÷ 180", "Distance = 4 ÷ 180", "Distance = 0.022 m"], 4,
@@ -1049,7 +1049,7 @@ spot("S2-62", "P1.4", 2, "A runner runs at an average speed of 4 m/s for 3 minut
       o("Distance = 180 ÷ 4", why="That gives 45, which has no meaning here. 4 = distance ÷ 180, so multiply both sides by 180."),
       o("Distance = 4 × 180 × 60", why="Lines 1 and 2 have already changed 3 minutes to 180 s. Multiplying by 60 again converts the time twice."),
       o("Distance = 180 ÷ 4 × 60", why="180 ÷ 4 isn't a distance, and lines 1 and 2 have already changed the minutes to seconds, so don't multiply by 60 again.")],
-     "Speed = distance ÷ time, so 4 = distance ÷ 180 and distance = 4 × 180 = 720 m. A runner going 0.022 m in 3 minutes should look wrong.",
+     "Speed = distance ÷ time\n4 = distance ÷ 180\nDistance = 4 × 180\nDistance = 720 m\nA runner going 0.022 m in 3 minutes should look wrong.",
      ["average speed", "rearranging"], carried=[5], practice=True)
 
 spot("S2-63", "P1.5", 1, "A student plans an investigation into how the height of a ramp affects the speed of a toy car at the bottom.",
@@ -1077,7 +1077,7 @@ spot("S3-61", "P1.3", 2, "The graph shows a car's journey. A student works out t
       o("= 6 ÷ 240", why="The time is now in seconds, but the distance must be in metres too: 6 km = 6000 m."),
       o("= 6000 × 60 ÷ 4", why="6000 ÷ 4 is metres per minute. A second is shorter than a minute, so to get metres per second divide by 60, don't multiply."),
       o("= 6 ÷ 4", why="That gives km per minute. For m/s, use metres and seconds: 6000 ÷ 240.")],
-     "The graph is in km and minutes. For m/s, use 6 km = 6000 m and 4 minutes = 240 s: 6000 ÷ 240 = 25 m/s.",
+     "The graph is in km and minutes. For m/s, use metres and seconds.\n6 km = 6000 m\n4 minutes = 240 s\nSpeed = 6000 ÷ 240\nSpeed = 25 m/s",
      ["gradient", "speed", "units"], carried=[2], practice=True,
      graph=G([[0, 0], [4, 6]], 5, 1, 8, 2, xl="time in minutes", yl="distance in km"))
 
@@ -1097,7 +1097,7 @@ spot("S3-63", "P1.3", 2, "Two runners, A and B, set off together from the same s
       o("So runner A has the same speed as runner B.", why="The lines have different gradients, so the speeds are different. Both runners reach 200 m, but A gets there sooner: A is faster."),
       o("So runner A has a greater acceleration than runner B.", why="The gradient of a distance-time graph is the speed, not the acceleration. Both lines are straight, so neither runner is accelerating."),
       o("So runner A has a smaller acceleration than runner B.", why="The gradient of a distance-time graph is the speed, not the acceleration. Both lines are straight, so neither runner is accelerating.")],
-     "Gradient = speed, so the steeper line is the faster runner. A: 200 ÷ 40 = 5 m/s. B: 200 ÷ 50 = 4 m/s.",
+     "Gradient = speed, so the steeper line is the faster runner.\nA: 200 ÷ 40 = 5 m/s\nB: 200 ÷ 50 = 4 m/s",
      ["gradient", "speed", "distance-time graph"], practice=True,
      graph=G([[0, 0], [40, 200]], 50, 10, 250, 50, label="A", pts2=[[0, 0], [50, 200]], label2="B"))
 

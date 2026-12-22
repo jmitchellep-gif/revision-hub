@@ -121,9 +121,9 @@ cols("S61-24", "P8.3", 2, "An astronaut has a mass of {m} kg. On the Earth, wher
                                  o("{w} kg", why="That is her weight on the Moon in newtons ({m} × 1.6). Her mass, the amount of matter in her, doesn't change."),
                                  o("{we} kg", why="That is her weight on the Earth, in newtons, not a mass. Her mass doesn't change: it is still {m} kg.")]),
       ("Her weight on the Moon", [o("{w} N", True),
-                                  o("{we} N", why="That is her weight on the Earth. On the Moon, weight = mass × g = {m} × 1.6 = {w} N."),
-                                  o("{m} N", why="That is her mass, in kg. Weight is a force: mass × g = {m} × 1.6 = {w} N.")])],
-     "Mass stays the same everywhere: {m} kg. Weight = mass × g, so on the Moon it is {m} × 1.6 = {w} N, far less than {we} N on the Earth.",
+                                  o("{we} N", why="That is her weight on the Earth. On the Moon, weight = mass × g, so it is {m} × 1.6 = {w} N."),
+                                  o("{m} N", why="That is her mass, in kg. Weight is a force: mass × g, which is {m} × 1.6 = {w} N.")])],
+     "Mass stays the same everywhere: {m} kg. On the Moon:\nW = m × g\nW = {m} × 1.6\nW = {w} N\nThat is far less than {we} N on the Earth.",
      ["mass", "weight", "gravitational field strength"], variants=v)
 
 v = []
@@ -135,7 +135,7 @@ for gA, gB, P in [(20, 8, "B"), (16, 4, "B"), (24, 6, "B"), (15, 6, "A"), (12, 5
               "xa": round(xa, 3), "ya": round(gA * xa, 3), "xb": round(xb, 3), "yb": round(gB * xb, 3),
               "x": 40, "y": g * 40})
 numeric("S61-25", "P8.3", 2, "The graph shows how the weight of an object depends on its mass on two planets, A and B. Use the graph to find the gravitational field strength on planet {P}.", "N/kg", v,
-        "g is the weight of each kilogram: weight ÷ mass. On line {P}, 40 kg weighs {y} N, so g = {y} ÷ 40 = {answer} N/kg. The planet with the steeper line has the larger g.",
+        "g is the weight of each kilogram. On line {P}, 40 kg weighs {y} N.\nW = m × g\n{y} = 40 × g\ng = {y} ÷ 40\ng = {answer} N/kg\nThe planet with the steeper line has the larger g.",
         ["gravitational field strength", "weight", "mass"], wrong_from=["other", "inv", "answer*10"], tol={"abs": 0.5},
         graph=dict(kind="line", xlabel="mass in kg", ylabel="weight in N", xmax=50, ymax=1000, xstep=10, ystep=200,
                    lines=[dict(pts=[[0, 0], ["{xa}", "{ya}"]], label="A"), dict(pts=[[0, 0], ["{xb}", "{yb}"]], label="B")]))
@@ -167,7 +167,7 @@ spot("S61-28", "P8.3", 2, "A lander weighs 1110 N on Mars, where g = 3.7 N/kg. A
       o("1110 = mass ÷ 3.7", why="Weight = mass × g, so the mass is multiplied by Mars's g, 3.7 N/kg."),
       o("1110 = mass × 1.6", why="The 1110 N was measured on Mars, so use Mars's g, 3.7 N/kg. The Moon's g is used later, in line 6."),
       o("1110 = mass ÷ 1.6", why="Two slips: weight = mass × g, so multiply, and use Mars's g (3.7 N/kg), where the 1110 N was measured.")],
-     "The weight was measured on Mars, so 1110 = mass × 3.7 and mass = 1110 ÷ 3.7 = 300 kg. On the Moon: 300 × 1.6 = 480 N. Lines 3, 4, 6 and 7 are wrong only because of line 2.",
+     "The weight was measured on Mars, so use Mars's g.\n1110 = mass × 3.7\nMass = 1110 ÷ 3.7\n= 300 kg\nWeight on the Moon = 300 × 1.6\n= 480 N\nLines 3, 4, 6 and 7 are wrong only because of line 2.",
      ["weight", "mass", "gravitational field strength"], carried=[2, 3, 5, 6], not_with=["S61-29", "S61-06"])
 
 v = []
@@ -177,7 +177,7 @@ for b1, b, g, W in [("the Moon", "the Moon", "1.6", "4.8"), ("the Moon", "the Mo
     m = round(float(W) / float(g), 6)
     v.append({"b1": b1, "b": b, "g": g, "gv": float(g), "Ws": W, "W": float(W), "m": _n(round(m, 3)), "answer": round(m * 10, 6)})
 numeric("S61-29", "P8.3", 2, "A rock sample weighs {Ws} N on {b1}, where g = {g} N/kg. What would it weigh on the Earth, where g = 10 N/kg?", "N", v,
-        "Its mass is the same on both worlds. Weight = mass × g, so {Ws} = mass × {g} and mass = {Ws} ÷ {g} = {m} kg. On the Earth, weight = {m} × 10 = {answer} N.",
+        "Its mass is the same on both worlds.\nW = m × g\n{Ws} = m × {g}\nm = {Ws} ÷ {g}\nm = {m} kg\nOn the Earth:\nW = {m} × 10\nW = {answer} N",
         ["weight", "mass", "gravitational field strength"],
         wrong_from=["W*gv/10", "W*10", "W/gv", "W*gv", "W/10", "W+10-gv"])
 
@@ -277,7 +277,7 @@ _T = 2.30e8 * 3.15e7
 numeric("S63-21", "P8.6", 3, "The Sun orbits the centre of the Milky Way. Its orbital radius is about 2.60 × 10⁴ light years and its time period is about 2.30 × 10⁸ years. "
         "1 light year = 9.46 × 10¹⁵ m and 1 year = 3.15 × 10⁷ s. Calculate the Sun's orbital speed. Give your answer to 3 significant figures.", "m/s",
         [{"R": _R, "T": _T, "L": 26000, "Y": 2.30e8, "answer": _r4(2 * PI * _R / _T)}],
-        "Change both to SI units first: r = 2.60 × 10⁴ × 9.46 × 10¹⁵ = 2.46 × 10²⁰ m and T = 2.30 × 10⁸ × 3.15 × 10⁷ = 7.25 × 10¹⁵ s. Then v = 2πr ÷ T = 2.13 × 10⁵ m/s (about 213 km/s).",
+        "Change both to SI units first.\nr = 2.60 × 10⁴ × 9.46 × 10¹⁵\nr = 2.46 × 10²⁰ m\nT = 2.30 × 10⁸ × 3.15 × 10⁷\nT = 7.25 × 10¹⁵ s\nv = 2πr ÷ T\nv = 2π × 2.46 × 10²⁰ ÷ (7.25 × 10¹⁵)\nv = 2.13 × 10⁵ m/s (about 213 km/s)",
         ["orbital speed", "orbital radius", "time period"],
         wrong_from=["3.141592653589793*R/T", "R/T", "2*3.141592653589793*R/Y", "2*3.141592653589793*L/T", "2*3.141592653589793*R/T/1000", "2*3.141592653589793*L/Y",
                     "2*3.141592653589793*T/R"])
@@ -287,7 +287,7 @@ _TP = 165 * 3 / 2 * 3.15e7
 numeric("S63-22", "P8.6", 3, "Pluto, a dwarf planet, makes 2 orbits of the Sun in the time that Neptune makes 3. Neptune's time period is 165 years. "
         "Pluto's average orbital radius is 5.91 × 10¹² m. Take 1 year = 3.15 × 10⁷ s. Calculate Pluto's average orbital speed. Give your answer to 3 significant figures.", "m/s",
         [{"R": _RP, "N": 165, "Y": 3.15e7, "answer": _r4(2 * PI * _RP / _TP)}],
-        "Pluto takes longer for each orbit: T = 165 × 3 ÷ 2 = 247.5 years = 247.5 × 3.15 × 10⁷ s = 7.796 × 10⁹ s. Then v = 2πr ÷ T = 2π × 5.91 × 10¹² ÷ (7.796 × 10⁹) = 4760 m/s.",
+        "Pluto takes longer for each orbit.\nT = 165 × 3 ÷ 2\nT = 247.5 years\nT = 247.5 × 3.15 × 10⁷\nT = 7.796 × 10⁹ s\nv = 2πr ÷ T\nv = 2π × 5.91 × 10¹² ÷ (7.796 × 10⁹)\nv = 4760 m/s",
         ["orbital speed", "time period"],
         wrong_from=["2*3.141592653589793*R/(N*2/3*Y)", "2*3.141592653589793*R/(N*Y)", "2*3.141592653589793*R/(N*3*Y)", "2*3.141592653589793*R/(N*2*Y)",
                     "2*3.141592653589793*R/(N*1.5)", "3.141592653589793*R/(N*1.5*Y)"])
@@ -301,7 +301,7 @@ mcq("S63-23", "P8.6", 2, "{who} has an orbital radius of {rkm} km and a time per
      o("2 × π × {rk} ÷ ({T} × 86 400)", why="{rk} is the radius in km. For m/s it must be in metres: {rkm} km = {rm} m."),
      o("2 × π × {rm} ÷ ({T} × 3600)", why="Multiplying by 3600 treats each day as an hour. One day is 24 × 3600 = 86 400 s."),
      o("2 × π × {rk} ÷ ({T} × 3600)", why="Two slips: the radius must be in metres ({rm} m), and one day is 86 400 s, not 3600 s.")],
-    "For v in m/s, r must be in m (km × 1000) and T in s (days × 86 400): v = 2π × {rm} ÷ ({T} × 86 400) = {vv} m/s.",
+    "For v in m/s, r must be in m (km × 1000) and T in s (days × 86 400).\nv = 2πr ÷ T\nv = 2π × {rm} ÷ ({T} × 86 400)\nv = {vv} m/s",
     ["orbital speed", "orbital radius", "time period"], variants=v)
 
 v = []
@@ -312,7 +312,7 @@ for body, R, h in [("the Moon", 1740, 150), ("the Moon", 1740, 50), ("the Moon",
     v.append({"body": body, "Body": body[0].upper() + body[1:], "R": R, "Rs": _n(R), "h": h, "vs": _n(int(sp)), "v": sp,
               "rk": _n(R + h), "rm": _sf(r), "Tsec": _n(int(_sf3(T))), "ans3": _n(_sf3(T / 60)), "answer": _r4(T / 60)})
 numeric("S63-24", "P8.6", 3, "A spacecraft orbits {body} {h} km above its surface, at a speed of {vs} m/s. The radius of {body} is {Rs} km. Calculate the spacecraft's time period in minutes. Give your answer to 3 significant figures.", "minutes", v,
-        "The orbital radius is measured from the centre: r = {Rs} km + {h} km = {rk} km = {rm} m. v = 2πr ÷ T, so {vs} = 2π × {rm} ÷ T and T = 2π × {rm} ÷ {vs} = {Tsec} s. Divide by 60 for minutes: {ans3} minutes.",
+        "The orbital radius is measured from the centre.\nr = {Rs} km + {h} km\nr = {rk} km\nr = {rm} m\nv = 2πr ÷ T\n{vs} = 2π × {rm} ÷ T\nT = 2π × {rm} ÷ {vs}\nT = {Tsec} s\nDivide by 60 for minutes: {ans3} minutes.",
         ["time period", "orbital radius", "orbital speed"],
         wrong_from=["2*3.141592653589793*h*1000/v/60", "2*3.141592653589793*R*1000/v/60", "2*3.141592653589793*(R+h)*1000/v", "2*3.141592653589793*(R+h)/v/60",
                     "2*3.141592653589793*(R-h)*1000/v/60", "3.141592653589793*(R+h)*1000/v/60", "2*3.141592653589793*(R+h)*1000/v/3600",
@@ -328,7 +328,7 @@ for who, sp, tg, tu in [("Iapetus, a moon of Saturn,", 3260, "79.3", "days"), ("
     T = Tg * _TS[tu]
     v.append({"who": who, "vs": _n(sp), "v": sp, "Ts": "%s %s" % (tg, tu), "Tg": Tg, "T": T, "Tsec": _n(int(T)), "ans": _sf(sp * T), "answer": _r4(sp * T)})
 numeric("S63-25", "P8.6", 2, "{who} moves at an orbital speed of {vs} m/s and takes {Ts} to complete one orbit. How far does it travel in one complete orbit? Give your answer to 3 significant figures.", "m", v,
-        "In one orbit it goes once round the circle in one time period. Speed = distance ÷ time, with the time in seconds, so {vs} = distance ÷ {Tsec} and distance = {vs} × {Tsec} = {ans} m. That distance is 2πr.",
+        "In one orbit it goes once round the circle in one time period: {Ts} = {Tsec} s.\nspeed = distance ÷ time\n{vs} = distance ÷ {Tsec}\ndistance = {vs} × {Tsec}\ndistance = {ans} m\nThat distance is 2πr.",
         ["orbital speed", "time period", "orbit"],
         wrong_from=["v*Tg", "v*T*2*3.141592653589793", "v*T/(2*3.141592653589793)", "v*Tg*3600", "v*Tg*86400", "v*Tg*60", "v*Tg*24", "v/T"])
 _prune("S63-25")
@@ -354,10 +354,10 @@ for D in (18.0, 16.4, 15.2, 14.0, 12.8):   # every line ends on a small-square m
     r = _sf3(_GM["Earth"] / sp ** 2)
     T = 2 * PI * r / sp
     # tolerance: one small square either way on the reading (tmax holds it; mark.js divides by abs_from_tmax = 1)
-    v.append({"D": D, "Ds": ("%g" % D), "v": round(sp, 3), "vs": _n(int(round(sp))), "r": _sf(r) + " m", "R": r, "ans3": _n(_sf3(T)),
+    v.append({"D": D, "Ds": ("%g" % D), "v": round(sp, 3), "vs": _n(int(round(sp))), "r": _sf(r) + " m", "rn": _sf(r), "R": r, "ans3": _n(_sf3(T)),
               "tmax": round(T * 0.4 / (D - 0.4), 1), "answer": _r4(T)})
 numeric("S63-27", "P8.6", 3, "A satellite orbits the Earth with an orbital radius of {r}. The graph shows the distance it travels along its orbit. Use the graph to find its orbital speed, then calculate its time period. Give your answer to 3 significant figures.", "s", v,
-        "Orbital speed = distance ÷ time from the graph: {Ds} thousand km in 40 minutes = {Ds} × 10⁶ m ÷ 2400 s = {vs} m/s. Then v = 2πr ÷ T, so {vs} = 2π × {r} ÷ T and T = 2π × {r} ÷ {vs} = {ans3} s.",
+        "From the graph, it travels {Ds} thousand km ({Ds} × 10⁶ m) in 40 minutes (2400 s).\nspeed = distance ÷ time\nspeed = {Ds} × 10⁶ ÷ 2400\nspeed = {vs} m/s\nv = 2πr ÷ T\n{vs} = 2π × {rn} ÷ T\nT = 2π × {rn} ÷ {vs}\nT = {ans3} s",
         ["time period", "orbital speed", "orbital radius"],
         wrong_from=["2*3.141592653589793*R/v/60", "2*3.141592653589793*R/(v*60)", "R/v", "3.141592653589793*R/v", "2*3.141592653589793*R/(v/60)", "2*3.141592653589793*R/(v/1000)"],
         tol={"abs_from_tmax": 1},
@@ -365,22 +365,22 @@ numeric("S63-27", "P8.6", 3, "A satellite orbits the Earth with an orbital radiu
                    lines=[dict(pts=[[0, 0], [40, "{D}"]])]))
 
 spot("S63-28", "P8.6", 2, "Saturn's orbital radius is 1.43 × 10¹² m and its time period is 29.5 years. Take 1 year = 365 days. A student calculates Saturn's orbital speed.",
-     ["T = 29.5 × 365 × 3600", "= 3.88 × 10⁷ s", "v = 2 × π × 1.43 × 10¹² ÷ (3.88 × 10⁷)", "= 2.32 × 10⁵ m/s"], 0,
+     ["T = 29.5 × 365 × 3600", "= 3.88 × 10⁷ s", "v = 2 × π × r ÷ T", "v = 2 × π × 1.43 × 10¹² ÷ (3.88 × 10⁷)", "= 2.32 × 10⁵ m/s"], 0,
      [o("T = 29.5 × 365 × 86 400", True),
-      o("T = 29.5 × 365 × 24 × 60", why="24 × 60 = 1440 is the number of minutes in a day. One day is 24 × 60 × 60 = 86 400 s."),
-      o("T = 29.5 × 365 × 60 × 60", why="60 × 60 = 3600 is the number of seconds in an hour: the same slip as line 1. One day is 24 hours, so 24 × 60 × 60 = 86 400 s."),
+      o("T = 29.5 × 365 × 24 × 60", why="24 × 60 gives 1440, the number of minutes in a day. One day is 24 × 60 × 60 = 86 400 s."),
+      o("T = 29.5 × 365 × 60 × 60", why="60 × 60 gives 3600, the number of seconds in an hour: the same slip as line 1. One day is 24 × 60 × 60 = 86 400 s."),
       o("T = 29.5 × 365 × 24", why="That gives the time period in hours. For seconds, multiply the days by 24 × 60 × 60 = 86 400.")],
-     "Multiplying by 3600 treats each day as an hour. T = 29.5 × 365 × 86 400 = 9.30 × 10⁸ s, so v = 2 × π × 1.43 × 10¹² ÷ (9.30 × 10⁸) = 9660 m/s (about 9.7 km/s).",
-     ["orbital speed", "time period", "unit conversion"], carried=[1, 2, 3])
+     "Multiplying by 3600 treats each day as an hour.\nT = 29.5 × 365 × 86 400\nT = 9.30 × 10⁸ s\nv = 2 × π × r ÷ T\nv = 2 × π × 1.43 × 10¹² ÷ (9.30 × 10⁸)\nv = 9660 m/s (about 9.7 km/s)",
+     ["orbital speed", "time period", "unit conversion"], carried=[1, 3, 4])
 
 spot("S63-29", "P8.6", 2, "A spacecraft orbits Mars 400 km above its surface, with a time period of 118 minutes (7080 s). The radius of Mars is 3390 km. A student calculates the spacecraft's orbital speed.",
-     ["r = 3390 + 400", "= 3790 km", "= 3.79 × 10⁵ m", "v = 2 × π × 3.79 × 10⁵ ÷ 7080", "= 336 m/s"], 2,
+     ["r = 3390 + 400", "= 3790 km", "= 3.79 × 10⁵ m", "v = 2 × π × r ÷ T", "v = 2 × π × 3.79 × 10⁵ ÷ 7080", "= 336 m/s"], 2,
      [o("= 3.79 × 10⁶ m", True),
       o("= 3.79 × 10³ m", why="3.79 × 10³ is 3790, the number of kilometres, written in standard form. It still needs changing to metres: × 1000 gives 3.79 × 10⁶ m."),
       o("= 3.79 × 10⁷ m", why="One power of ten too many: 3790 × 1000 = 3 790 000, which has 6 digits after the 3, so 3.79 × 10⁶ m."),
       o("= 3.79 m", why="Metres are smaller than kilometres, so the number of metres is bigger: multiply by 1000, don't divide. 3790 km = 3.79 × 10⁶ m.")],
-     "Lines 1 and 2 are right. 3790 km = 3 790 000 m = 3.79 × 10⁶ m, so v = 2 × π × 3.79 × 10⁶ ÷ 7080 = 3360 m/s. Lines 4 and 5 are wrong only because of line 3.",
-     ["orbital speed", "orbital radius", "unit conversion"], carried=[3, 4], not_with=["S63-07", "S63-08", "S63-18", "S63-24"])
+     "Lines 1 and 2 are right.\n3790 km = 3 790 000 m\n= 3.79 × 10⁶ m\nv = 2 × π × 3.79 × 10⁶ ÷ 7080\nv = 3360 m/s\nLines 5 and 6 are wrong only because of line 3.",
+     ["orbital speed", "orbital radius", "unit conversion"], carried=[4, 5], not_with=["S63-07", "S63-08", "S63-18", "S63-24"])
 
 multi("S63-30", "P8.6", 1, "A student wants to use v = 2πr ÷ T to find orbital speeds in m/s. Which of these values must be changed to different units first? Choose all that apply.",
       [o("An orbital radius of 3.84 × 10⁵ km", True),
@@ -403,16 +403,16 @@ twotier("S63-31", "P8.6", 3, "Two satellites orbit the Earth. Satellite B's orbi
          o("A larger orbital radius always means a greater orbital speed.", why="Speed depends on the time period too: B's orbit takes 8 times as long.", sup="4 times A's"),
          o("Only the time period matters, and B's is 8 times as long.", why="Speed depends on the distance round the orbit too: B goes 4 times as far, so it is only half as fast, not one-eighth.", sup="One-eighth of A's"),
          o("Speed goes up with radius and with time period, so multiply 4 by 8.", why="v = 2πr ÷ T: T is on the bottom, so a longer time period makes v smaller.", sup="32 times A's")],
-        "v = 2πr ÷ T. Radius × 4 makes v 4 times bigger; time period × 8 makes it 8 times smaller. Overall 4 ÷ 8 = ½: satellites further out move more slowly.",
+        "v = 2πr ÷ T. Radius × 4 makes v 4 times bigger; time period × 8 makes it 8 times smaller.\nOverall 4 ÷ 8 = ½: satellites further out move more slowly.",
         ["orbital speed", "orbital radius", "time period"], not_with=["S63-13"])
 
 v = []
 for n in (16, 15, 12, 10, 8, 6):
     T = 86400 / n
     r = _sf3((_GM["Earth"] * T * T / (4 * PI * PI)) ** (1 / 3))
-    v.append({"n": n, "rs": _sf(r) + " m", "R": r, "T": T, "Ts": _n(int(T)), "ans3": _n(_sf3(2 * PI * r / T)), "answer": _r4(2 * PI * r / T)})
+    v.append({"n": n, "rs": _sf(r) + " m", "rn": _sf(r), "R": r, "T": T, "Ts": _n(int(T)), "ans3": _n(_sf3(2 * PI * r / T)), "answer": _r4(2 * PI * r / T)})
 numeric("S63-32", "P8.6", 3, "A satellite completes exactly {n} orbits of the Earth every day (24 hours). Its orbital radius is {rs}. Calculate its orbital speed. Give your answer to 3 significant figures.", "m/s", v,
-        "First find the time period: 86 400 s ÷ {n} = {Ts} s for each orbit. Then v = 2πr ÷ T = {ans3} m/s.",
+        "First find the time period for each orbit.\nT = 86 400 ÷ {n}\nT = {Ts} s\nv = 2πr ÷ T\nv = 2π × {rn} ÷ {Ts}\nv = {ans3} m/s",
         ["orbital speed", "time period", "orbital radius"],
         wrong_from=["2*3.141592653589793*R/(24/n)", "2*3.141592653589793*R/(1440/n)", "2*3.141592653589793*R/86400", "2*3.141592653589793*R/n",
                     "3.141592653589793*R*n/86400", "R*n/86400", "2*3.141592653589793*R*86400/n"])
