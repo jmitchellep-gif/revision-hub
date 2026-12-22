@@ -63,6 +63,27 @@ Real photos only. **Triggers:** % lit milestones, achievements (first light, fir
 
 NASA marks some images on its own site as owned by someone else, and those need the owner's permission. So each photo's own credit is checked when it's added.
 
+## Meaningful milestones (draft 2, after John's reply 22 Dec)
+
+John (22 Dec): option A, three paths at once, "but not quite that path": he asked for meaningful milestones instead. So every item now marks a real step in learning, not a count such as "every 3rd star". None of this is decided.
+
+**Quotes: what you know (24).** For each of the 8 topics: the first star reaching main sequence (a 90% pass), the topic review passed, and the arm complete (which also brings its book). 8 × 3 = 24.
+
+**Rocketry: how you work (18).**
+- 8 rocket parts, each from one setup or first-revision task: profile and target grade, all confidence ratings, the equation sheet task, the calculator task, finding a spec point, the first Star check, the first sim lab and the first marked exam question.
+- 1 for the launch.
+- 5 for exam practice: full marks on a 6-mark question, the first timed section, the first full past paper, beating your own mark on a paper, and every topic having at least one marked exam question.
+- 4 for the core skills: each skill reaching Mk III.
+
+**Space images: what you keep (20).**
+- 6 for remembering: the first fading star brought back, 10 brought back, 25 brought back, and the first star kept lit through its 1-week, 1-month and 3-month reviews.
+- 5 for the galaxy: 10%, 25%, 50%, 75% and 100% lit.
+- 2 for the big moments: the shutters opening and the core igniting.
+- 1 for a whole arm still fully lit a month after it was completed.
+- 6 probe postcards as surprises (not tied to anything).
+
+Guesses to check: the 6 probe postcards stay as surprises; "10" and "25" brought back; the one-month arm check. No streaks or daily counts, so a missed week never takes anything away (earned stays earned).
+
 ## How this fits what's already decided
 
 | Already decided | With three paths |
