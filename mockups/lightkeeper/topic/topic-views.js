@@ -196,8 +196,11 @@ function finalHTML(p, st, lock){
           : '<input class="tx num" id="fin" data-fin inputmode="decimal" autocomplete="off" value="' + esc(st.fin || "") + '">' + u) + '</div>';
 }
 
-function questionHTML(p, st, lock){
-  var h = contextHTML(p) + '<div class="qtext" data-check="question">' + para(p.ans ? p.text.replace(/\n+[^\n]*=\s*_{2,}[^\n]*$/, "") : p.text) + '</div>';
+// the question side (set-up, earlier parts, the question) and the answer side (options, or the answer box)
+function questionHTML(p, st, lock){ return askHTML(p) + answerHTML(p, st, lock); }
+function askHTML(p){ return contextHTML(p) + '<div class="qtext" data-check="question">' + para(p.ans ? p.text.replace(/\n+[^\n]*=\s*_{2,}[^\n]*$/, "") : p.text) + '</div>'; }
+function answerHTML(p, st, lock){
+  var h = "";
   if (p.opts.length){
     h += '<div class="opts">' + p.opts.map(function(o){
       var cls = st.pick === o[0] ? " on" : "", mark = "";
@@ -255,7 +258,10 @@ function renderPart(s, pid){
   var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1];
   var h = '<div class="headrow"><div class="grow">' + '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>' +
     '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + esc(p.spec) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
-  h += '<section class="box qbox">' + questionHTML(p, st, st.committed);
+  // laptops: the question on the left, scrolling in its own column if it's long; the answer, marking and next
+  // steps on the right, so the answer box and its button are always in view (John, 22 Dec: no scrolling to answer)
+  h += '<div class="qsplit"><section class="box qbox qside">' + askHTML(p) + '</section><div class="aside">';
+  h += '<section class="box qbox abox">' + answerHTML(p, st, st.committed);
   if (!st.committed) h += '<div class="acts"><button class="btn main" data-commit' + (mcq && !st.pick ? " disabled" : "") + '>' + (mcq ? "Check" : onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' + (mcq || onPaper(p) ? '' : '<span class="small">You can\'t change your answer after this.</span>') + '</div>';
   h += '</section>';
   if (st.committed && mcq){
@@ -275,11 +281,16 @@ function renderPart(s, pid){
     }
   }
   if (st.committed && (mcq || st.done || st.auto)) h += progressHTML(s, st) + '<div class="after">' + (nx ? '<a class="btn main" href="#' + s.id + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : '') + '<a class="btn" href="#' + s.id + '">Back to ' + esc(s.name) + '</a></div>';
+  h += '</div></div>';
   $("#main").innerHTML = h;
+  fitSplit();
   var ta = $("[data-ans]"); if (ta) ta.addEventListener("input", function(){ st.ans = ta.value; });
   var fi = $("[data-fin]"); if (fi) fi.addEventListener("input", function(){ st.fin = fi.value; });
   var fx = $("[data-fix]"); if (fx) fx.addEventListener("input", function(){ st.fix = fx.value; st.fixSaved = false; });
 }
+// the two columns fill the window below the title, so nothing on the page itself needs scrolling
+function fitSplit(){ var q = $(".qsplit"); if (q) q.style.setProperty("--qtop", Math.max(0, q.getBoundingClientRect().top + window.scrollY) + "px"); }
+window.addEventListener("resize", fitSplit);
 // save an exam result and note the star's stage before and after, so the result can show what changed
 function saveExam(s, st, r){
   var now = window.COSMOS_STAR_NOW;
