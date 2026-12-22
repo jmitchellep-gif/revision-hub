@@ -271,7 +271,7 @@ function renderPart(s, pid){
   var ps = partsOf(s.id), i = ps.map(function(p){ return p.id; }).indexOf(pid), p = ps[i];
   if (!p){ location.replace("#" + s.id + "/exam"); return; }
   var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1];
-  var h = '<div class="headrow"><div class="grow">' + '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>' +
+  var h = '<div class="headrow parthead"><div class="grow">' + '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>' +
     '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + esc(p.spec) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
   // laptops (John, 22 Dec: no scrolling to answer): the set-up (stem, earlier parts, pictures, tables) on the left,
   // scrolling in its own column if it's long; the question being asked, the answer box and its button on the right.
@@ -288,9 +288,9 @@ function renderPart(s, pid){
   var left = ctx, right = "";
   if (mcq){
     var ok = st.pick === p.key;
-    right = '<section class="box qbox abox fitbox' + (st.committed ? ' open' : '') + '">' + ask + answerHTML(p, st, st.committed);
-    right += '<div class="acts">' + (st.committed ? afterBtns(s, nx) + '<span class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time") + '</span>' : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
-    if (st.committed){ var ex = examinerHTML(p); right += progressHTML(s, st) + (ex ? '<section class="box">' + ex + '</section>' : ''); }
+    right = '<section class="box qbox abox fitbox">' + (st.committed ? '<div class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time") + '</div>' : '') + ask + answerHTML(p, st, st.committed);
+    right += '<div class="acts">' + (st.committed ? afterBtns(s, nx) : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
+    if (st.committed){ var ex = examinerHTML(p); left = progressHTML(s, st) + left + (ex ? '<div class="mine">' + ex + '</div>' : ''); }
   } else if (!st.committed){
     right = '<section class="box qbox abox fitbox">' + ask + answerHTML(p, st, false) + '<div class="acts"><button class="btn main" data-commit>' + (onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' +
       (onPaper(p) ? '' : '<span class="small">You can\'t change your answer after this.</span>') + '</div></section>';
@@ -313,6 +313,8 @@ function renderPart(s, pid){
   [".qside", ".aside"].forEach(function(k, j){ var e = $(k); if (e) e.scrollTop = keep[j]; });
   // on moving to marking, the question and answer (now on the left) are brought into view
   if (stage && !kept){ var qs = $(".qside"), q = $(".qside [data-check=question]"); if (qs && q && window.innerWidth >= 1000) qs.scrollTop = Math.max(0, q.getBoundingClientRect().top - qs.getBoundingClientRect().top - 24); }
+  var qs = $(".qside"), aq = $(".fitbox:not(.open)>.qtext");
+  if (qs && aq && window.innerWidth >= 1000 && aq.scrollHeight > aq.clientHeight + 2 && qs.scrollHeight + aq.scrollHeight + 16 <= qs.clientHeight){ aq.classList.add("moved"); qs.appendChild(aq); }
   moreCue(); document.querySelectorAll(".qside img,.fitbox img").forEach(function(im){ if (!im.complete) im.addEventListener("load", moreCue); });
   var ta = $("[data-ans]"); if (ta) ta.addEventListener("input", function(){ st.ans = ta.value; });
   var fi = $("[data-fin]"); if (fi) fi.addEventListener("input", function(){ st.fin = fi.value; });
@@ -323,7 +325,7 @@ var PART_KEY = "";
 function fitSplit(){ var q = $(".qsplit"), w = $(".wrap"); if (w) w.classList.toggle("fit", !!q); if (q) q.style.setProperty("--qtop", Math.max(0, q.getBoundingClientRect().top + window.scrollY) + "px"); }
 // a column or question box with more below fades at its foot until scrolled to the end, so cut-off text never looks finished
 function moreCue(){
-  document.querySelectorAll(".qside,.fitbox>.qtext").forEach(function(e){
+  document.querySelectorAll(".qside,.fitbox>.qtext,.fitbox>.opts").forEach(function(e){
     var set = function(){ e.classList.toggle("more", e.scrollHeight - e.clientHeight - e.scrollTop > 4); };
     if (!e._cue){ e._cue = 1; e.addEventListener("scroll", set, {passive: true}); }
     set();
