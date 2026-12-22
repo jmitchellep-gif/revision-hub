@@ -145,7 +145,17 @@
     if (s.indexOf(".") < 0) digits = digits.replace(/0+$/, "") || "0";
     return digits.length;
   }
+  // Counts (particles, half-lives, turns, passengers...) are whole numbers: only the exact answer is right, so 234 never passes for 235.
+  var COUNT_UNIT = /^(|(more )?(alpha|beta) particles|(more )?(electrons|protons|neutrons|nucleons)|fissions|half-lives|turbines|passengers|turns|times|waves|(small )?squares|cells|lamps|resistors)$/;
+  function isCount(item, v) {
+    if (item.exact) return true;
+    if (item.tol || !Number.isInteger(v.answer)) return false;
+    var u = item.unit || {};
+    if (u.ask) return false;
+    return COUNT_UNIT.test(String(fill(u.show || "", v)).trim().toLowerCase());
+  }
   function tolerance(item, v) {
+    if (isCount(item, v)) return 0;
     var t = item.tol || {};
     if (t.abs_from_tmax) return Number(fill("{tmax}", v)) / t.abs_from_tmax;
     if (t.abs != null) return t.abs;

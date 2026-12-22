@@ -185,6 +185,10 @@ for (const f of files) {
 // stop only once a pass is impossible (John): 10 questions at 40% needs 4 right
 !M.shouldStop([false, false], 10, 40) && !M.shouldStop([false, false, false, false, false, false], 10, 40) && M.shouldStop([false, false, false, false, false, false, false], 10, 40)
   && M.shouldStop([false, false], 5, 80) && !M.shouldStop([false], 5, 80) && !M.shouldStop([true, true, true, true, true], 5, 80) ? pass++ : bad("shouldStop", "");
+// counts are exact (ChatGPT review, 22 Dec): 234 never passes for 235 nucleons; measured values keep 0.5%
+(function(){ const c = {type: "numeric", unit: {show: "neutrons"}, variants: [{answer: 235}]}, m = {type: "numeric", unit: {show: "N"}, variants: [{answer: 235}]};
+  const ok = (it, x) => M.markNumeric(it, 0, {value: String(x)}).ok;
+  ok(c, 235) && !ok(c, 234) && !ok(c, 235.4) && ok(m, 234) ? pass++ : bad("exact counts", ""); })();
 // unit capitals: mW is never MW, but "hz" and "j" still count
 (function(){ const it = {kind: "numeric", unit: {ask: true, accept: ["mW", "Hz", "J", "kg"]}, variants: [{answer: 5}]};
   const ok = u => M.markNumeric(it, 0, {value: "5", unit: u}).ok;
