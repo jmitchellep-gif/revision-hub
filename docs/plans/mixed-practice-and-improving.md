@@ -31,9 +31,9 @@ As John was shown twice (coordinator, 22 Dec):
 - **One set reviews up to three fading stars at once:** 5 questions from each, 15 in all, shuffled together. The length is one setting (`mixPerStar` in `star-rules.js`), so it is easy to shorten.
 - **Which stars:** the most overdue first, then the weakest (Khan Academy's rule: time since review and weakness).
 - **No star label on a question**, so a student can't tell which idea is being tested (Khan Academy).
-- **A separate result for each star**, judged on the existing review rule: 4 of its 5 right restores it. A star that falls short stays fading, and its improving page is offered. Nothing is lowered further by a mixed set.
+- **A separate result for each star**, counted exactly as that star's own review: 4 of its 5 right restores it; a star that falls short stays fading and goes back one review gap, as a failed review does now, and its improving page is offered. The same five questions count the same way in a review or a mix, so there is no second rule. Mixed results save to the school sheet only after John's next deploy, so the page goes live after it.
 - **At most one set a day** (Khan Academy). Fewer than three fading stars: the set is filled with stars already learned, as practice that can't harm them.
-- **Where we differ from Khan Academy:** their challenge can move a skill down a level. Ours only restores, because earned stays earned (John's rule). Their sets are mostly the same question type; ours mix kinds (part 4).
+- **Where we differ from Khan Academy:** their challenge can drop a skill a whole level. Ours never takes a star's stage away (earned stays earned); a miss only brings its next review closer, as a failed review does now. Their sets are mostly one question type; ours mix kinds (part 4).
 
 The rule lives in `star-rules.js`, owned by "Polish Home, galaxy and rocket"; the page belongs to "Design a clearer student view". The bank supplies `LKMark.buildMix(items, stars, seen)`: 5 per star, never two from one family, spread across kinds.
 
