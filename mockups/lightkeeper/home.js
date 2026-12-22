@@ -105,7 +105,9 @@ const DEST=()=>[
  {k:"core",n:"Core skills",ic:"skills",d:"Graphs 41%"},
  {k:"exam",n:"Exam skills",ic:"exam",d:"6-markers 48%"},
  ...(STORY?[{k:"obs",n:"Observatory",ic:"obs",d:"38 of 86 cards"}]:[])];
-function go(k){const d=DEST().find(x=>x.k===k);uc(d?d.n:k)}
+/* built areas open their page; the rest show the "Under construction" card */
+const BUILT={core:"skills/index.html"};
+function go(k){if(BUILT[k]){location.href=BUILT[k];return}const d=DEST().find(x=>x.k===k);uc(d?d.n:k)}
 /* "Under construction": one centred card for every area not built yet (no ×: closes on Done, Esc or a click outside) */
 function uc(name){let m=$("#hkUC");if(!m){m=document.createElement("div");m.id="hkUC";m.className="modal uc";m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="hkUCt"><div class="mbody"><span class="uc-k">Under construction</span><h2 id="hkUCt"></h2></div><div class="mfoot"><span></span><button class="done" data-uc-done>Done</button></div></div>`;document.body.appendChild(m);
   m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-uc-done]"))m.classList.remove("open")})}

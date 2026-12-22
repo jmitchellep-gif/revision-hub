@@ -188,7 +188,7 @@ function render(){
  document.getElementById("dash").innerHTML=pToday()+pTopics()+pVerified()+pPractice()+pSims()+pSkills()+`<div class="det" id="det" role="dialog" aria-label="More detail"></div>`;
  requestAnimationFrame(()=>{epChart(document.getElementById("epviz"));if(OPEN)detail(...OPEN)})}
 document.addEventListener("click",e=>{
- const pg=e.target.closest("[data-page]");if(pg){e.preventDefault();e.stopPropagation();const n=(PAGES.find(p=>p[0]===pg.dataset.page)||[])[1];if(pg.dataset.page!=="home")HK.uc(n);return}
+ const pg=e.target.closest("[data-page]");if(pg){e.preventDefault();e.stopPropagation();const n=(PAGES.find(p=>p[0]===pg.dataset.page)||[])[1];if(pg.dataset.page==="skills"){location.href="skills/index.html";return}if(pg.dataset.page!=="home")HK.uc(n);return}
  if(e.target.closest("[data-close]")){document.getElementById("det").classList.remove("open");OPEN=null;return}
  if(e.target.closest("#det")||e.target.closest("[data-hk]"))return;
  const o=e.target.closest("[data-open]");if(o){detail(o.dataset.open,o.dataset.t?+o.dataset.t:null)}});
