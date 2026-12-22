@@ -168,6 +168,8 @@ def why_not(p, blocks, parts):
         return "held back by hand"
     if reachable(split_points(p["ms"])) < int(p["marks"]):
         return "full marks can't be ticked"
+    if scheme_fault(split_points(p["ms"]), int(p["marks"])):
+        return "mark scheme can't be ticked fairly"
     if pictures(p, blocks, parts):
         return "figure"
     if earlier(p, parts) and not all(q["id"] in EARLIER.get(p["id"], {}) for q in earlier(p, parts)):
@@ -198,9 +200,10 @@ def reflow(t):
     instruction and the answer line back on lines of their own."""
     out = []
     for para in t.split("\n\n"):
-        if "\n" not in para and len(para) > 80 and not para.lstrip().startswith(("|", "[[")):
-            para = re.sub(r"\s+([^.?\n]{1,60}=\s*_{2,}[^\n]*)$", r"\n\1", para)
-            para = re.sub(r"(?<=[a-z0-9)%°][.?])\s+(?=[A-Z\[])", "\n\n", para)
+        if "\n" not in para and not para.lstrip().startswith(("|", "[[")):
+            if len(para) > 80:
+                para = re.sub(r"(?<=[a-z0-9)%°][.?])\s+(?=[A-Z\[])", "\n\n", para)
+            para = re.sub(r"(?<=[.?])[ \t]+([^.?\n]{1,60}=\s*_{2,}[^\n]*)$", r"\n\1", para)
         out.append(para)
     return "\n\n".join(out)
 
@@ -243,6 +246,24 @@ def reachable(ms):
     return sum(pts) if pts else len(ms)
 
 
+def dedupe(t, stems):
+    """Drop a paragraph of the part's own text that its stem already says word for word."""
+    seen = {x.strip() for st in stems for x in st.split("\n\n") if x.strip()}
+    return "\n\n".join(x for x in t.split("\n\n") if x.strip() not in seen) or t
+
+
+def scheme_fault(ms, marks):
+    """True when ticking the scheme wouldn't be fair: a note from the bank's extraction in the scheme, one point
+    worth every mark beside other points (an examiner's note ending in the total), or a single all-or-nothing
+    point for a part worth 2 or more marks (partial marks can't be claimed)."""
+    if any(re.search(r"not in extracted|not legible|extracted MS|MS grid", m, re.I) for m in ms):
+        return True
+    w = [int(PT.search(m).group(1)) for m in ms if PT.search(m)]
+    if marks >= 2 and len(w) >= 2 and any(x >= marks for x in w):
+        return True
+    return marks >= 2 and len(w) == 1
+
+
 def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
     prev = earlier(p, parts or {})
     need_blocks = []
@@ -272,11 +293,14 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
         "label": p["label"], "marks": int(p["marks"]),
         "cmd": p["tags"].get("command_word", ""), "type": p["tags"].get("question_type", ""),
         "stem": unblank("\n\n".join(clean(b["text"], b) for b in need_blocks if clean(b["text"], b)), True),
-        "text": unblank(clean(text, p)), "opts": opts, "key": p["mcq_key"],
+        "text": dedupe(unblank(clean(text, p)), [clean(b["text"], b) for b in need_blocks]), "opts": opts, "key": p["mcq_key"],
         # earlier parts this one uses: their question (answer line dropped when the answer is shown) and the scheme's answer
         "prev": [{"label": q["label"], "text": unblank(clean(q["text"], q), True),
                   "ans": EARLIER[p["id"]][q["id"]]} for q in prev],
-        "ms": split_points(p["ms"]), "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
+        "ms": split_points(p["ms"]),
+        # answered by drawing, plotting, ticking a table or labelling: "I've drawn it on paper", then self-mark
+        "paper": p["tags"].get("response_format") in DRAWN or p["tags"].get("question_type") == "sketch or draw"
+                 or p["tags"].get("command_word", "").lower() in ("draw", "circle", "plot", "sketch", "label"), "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
         "po": bool(STAR_BY_ID[star].get("route")),   # Physics-only star: 4PH1 route only
         # key words are written per line of the scheme as printed: a part whose lines were split keeps none
         "kw": [[] for _ in split_points(p["ms"])] if kw is not None and p["id"] in kw and split_points(p["ms"]) != p["ms"] else None if kw is None or (p["id"] not in kw and p["tags"].get("question_type") != "calculation") else ([[] for _ in p["ms"]] if p["tags"].get("question_type") == "calculation"
@@ -324,7 +348,7 @@ def main(topics):
         if TOPICS[s["t"]] in topics:
             out[s["t"]].append(rec)
 
-    cols = ["released", "ready now", "figure", "uses an earlier answer", "uses the student's own drawing", "held back by hand", "full marks can't be ticked", "paper 1P", "paper 2P", "multiple choice", "calculation", "tag unsure", "marks"]
+    cols = ["released", "ready now", "figure", "uses an earlier answer", "uses the student's own drawing", "held back by hand", "full marks can't be ticked", "mark scheme can't be ticked fairly", "paper 1P", "paper 2P", "multiple choice", "calculation", "tag unsure", "marks"]
     with open(P("data/exam/parts-per-star.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["topic", "star", "star name"] + cols)

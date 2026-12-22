@@ -145,7 +145,7 @@ function renderLearn(s){
 // Double Award (4SD0) students sit Paper 1P only and have no Physics-only stars, so they never see those parts
 function route(){ var q = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1]; if (q) return q; try { return localStorage.getItem("lk-route") === "4SD0" ? "4SD0" : "4PH1"; } catch (e) { return "4PH1"; } }
 function partsOf(id){ var da = route() === "4SD0"; return EXAM.filter(function(p){ return p.star === id && !(da && (p.pp === "2P" || p.po)); }); }
-function onPaper(p){ return p.type === "sketch or draw"; }
+function onPaper(p){ return !!p.paper || p.type === "sketch or draw"; }
 function lastFor(pid){ var r = results().filter(function(x){ return x.part === pid; }); return r[r.length - 1]; }
 function renderExamList(s){
   var ps = partsOf(s.id);
