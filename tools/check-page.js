@@ -16,7 +16,7 @@
 //   fit      no sideways scroll; nothing clipped; nothing past the right edge; text never on top of other text; graph text
 //            never cut off by the figure's edge; a working label never wraps. Text that can't be seen (the back of a flip card,
 //            a page inside a closed book) is left out: overlaps and clipping count only where both can be seen on screen
-//   figure   small squares at least 12 px on laptops, 8 px on phones
+//   figure   small squares (and scope ticks) at least 12 px on laptops, 8 px on phones
 //   title    (also) an axis title within 16 px of its numbers, x and y
 //   page     the address that opened is the one asked for (a redirect fails)
 //   figure   a lone graph (svg.gfig) uses at least 45% of its panel on laptops and 85% on phones
@@ -79,8 +79,8 @@ async function audit() {
       const a = boxes[i].r, b = boxes[j].r;
       if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) bad.push('fit: graph text "' + boxes[i].t + '" overlaps "' + boxes[j].t + '"');
     }
-    // small squares big enough to count: 12 px on laptops, 8 px on phones
-    const sm = [...svg.querySelectorAll('line.g-s')].filter(l => l.getAttribute('y1') !== l.getAttribute('y2')).map(l => l.getBoundingClientRect().left).sort((a, b) => a - b);
+    // small squares (and an oscilloscope's minor ticks, .sc-t) big enough to count: 12 px on laptops, 8 px on phones
+    const sm = [...svg.querySelectorAll('line.g-s, line.sc-t')].filter(l => l.getAttribute('y1') !== l.getAttribute('y2')).map(l => l.getBoundingClientRect().left).sort((a, b) => a - b);
     if (sm.length > 2) {
       let gap = Infinity; for (let i = 1; i < sm.length; i++) if (sm[i] - sm[i - 1] > 0.5) gap = Math.min(gap, sm[i] - sm[i - 1]);
       const need = laptop ? 12 : 8;

@@ -5,12 +5,21 @@
   'use strict';
   const G = window.COSMOS_GRAPH, num = G.num, esc = G.esc;
 
-  /* ---- scales seen on exam graph paper: one big square, and small squares in it ---- */
-  const WHOLE = [[10, 5], [20, 5], [50, 5], [20, 10], [50, 10], [100, 10], [200, 10], [500, 10]];
-  const DEC = [[1, 10], [2, 10], [5, 10], [0.5, 10], [0.2, 10], [1, 5], [2, 5], [0.5, 5]];
-  /* quantities that suit each size of scale: [name, unit] */
-  const Q_WHOLE = [['force', 'N'], ['temperature', '°C'], ['mass', 'g'], ['distance', 'm'], ['energy', 'J'], ['height', 'cm'], ['pressure', 'kPa'], ['frequency', 'Hz']];
-  const Q_DEC = [['current', 'A'], ['voltage', 'V'], ['time', 's'], ['extension', 'cm'], ['speed', 'm/s'], ['length', 'm'], ['weight', 'N'], ['resistance', 'Ω']];
+  /* ---- quantities for a single scale: [name, unit, values one big square can take] so the ranges are real
+     (three big squares are drawn, so the scale ends at three times the value) ---- */
+  const QUANT = [
+    ['force', 'N', [1, 2, 5, 10, 20, 50]], ['temperature', '°C', [10, 20, 50]], ['mass', 'g', [10, 20, 50, 100, 200]],
+    ['distance', 'm', [1, 2, 5, 10, 20, 50, 100]], ['energy', 'J', [10, 20, 50, 100, 200, 500]], ['height', 'cm', [1, 2, 5, 10, 20]],
+    ['pressure', 'kPa', [10, 20, 50]], ['frequency', 'Hz', [10, 20, 50, 100, 200, 500]], ['current', 'A', [0.1, 0.2, 0.5, 1]],
+    ['voltage', 'V', [0.5, 1, 2, 5]], ['time', 's', [0.5, 1, 2, 5, 10, 20]], ['extension', 'cm', [0.5, 1, 2, 5]],
+    ['speed', 'm/s', [0.5, 1, 2, 5, 10]], ['resistance', 'Ω', [1, 2, 5, 10, 20]]];
+  /** every [big, n] a quantity can take; 'whole' = one small square is a whole number above 1, 'dec' = a decimal */
+  function scalesFor(q, kind) {
+    const out = [];
+    q[2].forEach(b => [5, 10].forEach(n => { const s = Number((b / n).toPrecision(10)), w = Number.isInteger(s);
+      if (kind === 'whole' ? w && s > 1 : !w) out.push([b, n]); }));
+    return out;
+  }
 
   /* graphs from real experiments: [x, y], each [name, unit, values one big square can take] so the ranges are real */
   const PAIRS = [
@@ -21,9 +30,8 @@
     [['force', 'N', [0.5, 1, 2]], ['extension', 'cm', [0.5, 1, 2]]],
     [['time', 's', [50, 100]], ['temperature', '°C', [10, 20]]],
     [['energy', 'J', [500, 1000, 2000]], ['temperature rise', '°C', [2, 5]]],
-    [['length', 'cm', [10, 20]], ['resistance', 'Ω', [0.5, 1, 2]]],
-    [['mass', 'kg', [0.2, 0.5, 1]], ['weight', 'N', [2, 5, 10]]],
-    [['depth', 'm', [0.5, 1, 2]], ['pressure', 'kPa', [5, 10, 20]]]];
+    [['length', 'cm', [10, 20]], ['resistance', 'Ω', [0.5, 1, 2]]]];
+  // no mass-weight or depth-pressure: their points lie on one fixed line (W = mg, p = ρgh), so a point placed at random is impossible
 
   function pick(r, a) { return a[Math.floor(r() * a.length)]; }
   function rint(r, lo, hi) { return lo + Math.floor(r() * (hi - lo + 1)); }
@@ -31,8 +39,8 @@
   function small(sc) { return Number((sc[0] / sc[1]).toPrecision(10)); }
   /** k small squares beyond the start, never on a big line */
   function kOff(r, n, nBig) { let k; do { k = rint(r, 1, nBig * n - 1); } while (k % n === 0); return k; }
-  function scaleOf(r, kind) { const n5 = G.narrow(); return pick(r, (kind === 'dec' ? DEC : WHOLE).filter(c => !n5 || c[1] === 5)); }
-  function quantOf(r, kind) { return kind === 'dec' ? pick(r, Q_DEC) : pick(r, Q_WHOLE); }
+  /** a quantity and a scale that suits it: [sc, q] */
+  function scaleQ(r, kind) { const q = pick(r, QUANT.filter(x => scalesFor(x, kind).length)); return [pick(r, scalesFor(q, kind)), q]; }
 
   /* worked method lines: [left, right] aligned on = (a single string is a full-width line) */
   function stepsSmall(sc, u) {
@@ -49,13 +57,13 @@
   /* ---- templates: each returns {type, stem, fig, answer, unit, steps} or a choice item ---- */
   const T = {
     small(r, kind) {
-      const sc = scaleOf(r, kind), q = quantOf(r, kind);
+      const [sc, q] = scaleQ(r, kind);
       return { type: 'num', stem: 'What is one small square worth?',
         fig: G.strip({ big: sc[0], n: sc[1], nBig: 3, start: 0, label: lab(q) }).svg,
         answer: small(sc), unit: q[1], steps: stepsSmall(sc, q[1]) };
     },
     axis(r, kind) {
-      const sc = scaleOf(r, kind), q = quantOf(r, kind), k = kOff(r, sc[1], 3);
+      const [sc, q] = scaleQ(r, kind), k = kOff(r, sc[1], 3);
       return { type: 'num', stem: 'What is the ' + q[0] + ' at P?',
         fig: G.strip({ big: sc[0], n: sc[1], nBig: 3, start: 0, label: lab(q), marks: [{ k, letter: 'P' }] }).svg,
         answer: Number((k * small(sc)).toPrecision(10)), unit: q[1], steps: stepsRead(sc, k, q[1], 'P') };
@@ -83,54 +91,64 @@
           ['small divisions', Math.floor(p / 5) + ' × 5 + ' + (p % 5) + ' = ' + p],
           ['time for one wave', p + ' × ' + num(tick) + ' = ' + num(Number((p * tick).toPrecision(10))) + ' ms']] };
     },
-    /* Spot the error: a student's reading with one mistake. Later lines wrong only because of it are marked as carried. */
+    /* Spot the error: a student's reading with one mistake. Later lines wrong only because of it are marked as carried.
+       Each line is worked from the line before as shown, so every sum on the page is true apart from the mistake. */
     spot(r) {
-      const kind = r() < 0.5 ? 'dec' : 'whole', sc = scaleOf(r, kind), q = quantOf(r, kind), u = q[1];
-      const err = pick(r, ['lines', 'base', 'label']), n = sc[1], big = sc[0];
-      let k = kOff(r, n, 3); if (err === 'base' || err === 'label') while (k < n) k = kOff(r, n, 3);
-      const base = Math.floor(k / n) * big, m = k % n, s = small(sc), right = Number((base + m * s).toPrecision(10));
-      const r3 = x => num(Number(x.toPrecision(3)));
-      let L, bad, why, carry = [];
-      if (err === 'lines') {
-        const s2 = big / (n + 1);
-        L = [['one big square', num(big) + ' − 0 = ' + num(big) + ' ' + u], ['small squares', String(n + 1)],
-          ['one small square', num(big) + ' ÷ ' + (n + 1) + ' = ' + r3(s2) + ' ' + u], ['P', num(base) + ' + ' + m + ' × ' + r3(s2) + ' = ' + r3(base + m * s2) + ' ' + u]];
-        bad = 2; carry = [3, 4]; why = 'Count the gaps, not the lines: ' + n + ', not ' + (n + 1) + '.';
-      } else if (err === 'base') {
-        L = [['one big square', num(big) + ' − 0 = ' + num(big) + ' ' + u], ['small squares', String(n)],
-          ['one small square', num(big) + ' ÷ ' + n + ' = ' + num(s) + ' ' + u], ['P', m + ' × ' + num(s) + ' = ' + num(m * s) + ' ' + u]];
-        bad = 4; why = 'Start from ' + num(base) + ', not 0.';
-      } else {
-        const a = base, b = Number((base + big).toPrecision(10));
-        L = [['one big square', num(b) + ' − 0 = ' + num(b) + ' ' + u], ['small squares', String(n)],
-          ['one small square', num(b) + ' ÷ ' + n + ' = ' + r3(b / n) + ' ' + u], ['P', num(a) + ' + ' + m + ' × ' + r3(b / n) + ' = ' + r3(a + m * b / n) + ' ' + u]];
-        bad = 1; carry = [3, 4]; why = 'Use two labels next to each other: ' + num(b) + ' − ' + num(a) + ' = ' + num(big) + ' ' + u + '.';
-      }
-      return { type: 'spot', stem: 'Which line has the error?',
-        fig: G.strip({ big, n, nBig: 3, start: 0, label: lab(q), marks: [{ k, letter: 'P' }] }).svg,
-        lines: L, bad, carried: L.map((_, i) => carry.indexOf(i + 1) >= 0), why, answer: bad, steps: stepsRead(sc, k, u, 'P'), right, unit: u };
+      for (;;) { const it = spotOnce(r); if (it) return it; }
     },
-    /* Recognise: one scale, three values. The wrong ones are real slips: taking the label as the small square,
-       and dividing by the wrong number of small squares (5 for 10, or 10 for 5). */
+    /* Recognise: one scale, three values. The wrong ones are real slips, picked so the right answer is equally
+       often the smallest, middle or largest value. */
     which(r) {
-      const kind = r() < 0.5 ? 'dec' : 'whole', sc = scaleOf(r, kind), q = quantOf(r, kind), big = sc[0], n = sc[1], u = q[1];
-      const fix = x => Number(x.toPrecision(10));
-      // real slips: the label read as the small square, the wrong count of small squares (5 for 10 or 10 for 5),
-      // the lines counted instead of the gaps, and the second label used instead of the difference. Two are shown.
-      const on = n === 5 ? 10 : 5, sw = small(sc), r3 = x => fix(Number(x.toPrecision(3)));
-      const slips = [[big, num(big) + ' ' + u + ' is one big square'], [fix(big / on), 'There are ' + n + ' small squares, not ' + on],
-        [r3(big / (n + 1)), 'Count the ' + n + ' gaps, not the ' + (n + 1) + ' lines'], [fix(2 * big / n), 'One big square is ' + num(big) + ' ' + u + ', not ' + num(2 * big)]]
+      const kind = r() < 0.5 ? 'dec' : 'whole', [sc, q] = scaleQ(r, kind), big = sc[0], n = sc[1], u = q[1];
+      const fix = x => Number(x.toPrecision(10)), sw = small(sc), on = n === 5 ? 10 : 5;
+      const slips = [[big, num(big) + ' ' + u + ' is one big square, not one small square'],
+        [fix(2 * big / n), 'One big square is ' + num(big) + ' ' + u + ', not ' + num(2 * big) + ' ' + u],
+        [fix(big / on), 'There are ' + n + ' small squares in one big square, not ' + on],
+        [fix(big / (2 * n)), 'There are ' + n + ' small squares between labels next to each other, not ' + 2 * n],
+        [fix(big / (n * n)), 'Count the small squares along the axis: ' + n + ', not ' + n + ' × ' + n]]
         .filter((v, i, a) => v[0] !== sw && a.findIndex(w => w[0] === v[0]) === i);
-      for (let i = slips.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [slips[i], slips[j]] = [slips[j], slips[i]]; }
-      const vals = [[sw, num(big) + ' ÷ ' + n + ' = ' + num(sw) + ' ' + u]].concat(slips.slice(0, 2));
-      for (let i = vals.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [vals[i], vals[j]] = [vals[j], vals[i]]; }
+      const lo = shuffle(r, slips.filter(v => v[0] < sw)), hi = shuffle(r, slips.filter(v => v[0] > sw));
+      const rank = pick(r, [0, 1, 2].filter(k => lo.length >= k && hi.length >= 2 - k));
+      const vals = lo.slice(0, rank).concat([[sw, num(big) + ' ÷ ' + n + ' = ' + num(sw) + ' ' + u]], hi.slice(0, 2 - rank)).sort((x, y) => x[0] - y[0]);
+      shuffle(r, vals);
       const key = 'ABC'[vals.findIndex(v => v[0] === sw)];
       return { type: 'choice', stem: 'What is one small square worth?',
         fig: G.strip({ big, n, nBig: 3, start: 0, label: lab(q) }).svg,
         opts: vals.map((v, i) => ({ k: 'ABC'[i], fig: '<span class="cval">' + esc(num(v[0]) + ' ' + u) + '</span>', why: v[1] })),
-        answer: key, steps: stepsSmall(sc, u) };
+        answer: key, rank, steps: stepsSmall(sc, u) };
     }
   };
+  function shuffle(r, a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  function spotOnce(r) {
+    const kind = r() < 0.5 ? 'dec' : 'whole', [sc, q] = scaleQ(r, kind), u = q[1];
+    const err = pick(r, ['lines', 'base', 'label']), n = sc[1], big = sc[0];
+    let k = kOff(r, n, 3); if (err === 'base' || err === 'label') while (k < n) k = kOff(r, n, 3);
+    const fix = x => Number(x.toPrecision(10)), r3 = x => Number(x.toPrecision(3));
+    const base = Math.floor(k / n) * big, m = k % n, s = small(sc), right = fix(base + m * s);
+    const sum = (a, s1) => { const v = r3(fix(a + m * s1)); return [num(a) + ' + ' + m + ' × ' + num(s1) + ' = ' + num(v) + ' ' + u, v]; };
+    let L, bad, why, carry = [], got;
+    if (err === 'lines') {
+      const s2 = r3(big / (n + 1)), p = sum(base, s2); got = p[1];
+      L = [['one big square', num(big) + ' − 0 = ' + num(big) + ' ' + u], ['small squares', String(n + 1)],
+        ['one small square', num(big) + ' ÷ ' + (n + 1) + ' = ' + num(s2) + ' ' + u], ['P', p[0]]];
+      bad = 2; carry = [3, 4]; why = 'Count the gaps, not the lines: ' + n + ' small squares, not ' + (n + 1) + '.';
+    } else if (err === 'base') {
+      got = fix(m * s);
+      L = [['one big square', num(big) + ' − 0 = ' + num(big) + ' ' + u], ['small squares', String(n)],
+        ['one small square', num(big) + ' ÷ ' + n + ' = ' + num(s) + ' ' + u], ['P', m + ' × ' + num(s) + ' = ' + num(got) + ' ' + u]];
+      bad = 4; why = 'Start from ' + num(base) + ' ' + u + ', not 0.';
+    } else {
+      const a = base, b = fix(base + big), s2 = r3(b / n), p = sum(a, s2); got = p[1];
+      L = [['one big square', num(b) + ' − 0 = ' + num(b) + ' ' + u], ['small squares', String(n)],
+        ['one small square', num(b) + ' ÷ ' + n + ' = ' + num(s2) + ' ' + u], ['P', p[0]]];
+      bad = 1; carry = [3, 4]; why = 'Use two labels next to each other: ' + num(b) + ' − ' + num(a) + ' = ' + num(big) + ' ' + u + '.';
+    }
+    if (Math.abs(got - right) <= Math.abs(right) * 0.005) return null;   // the slip must change the answer
+    return { type: 'spot', stem: 'In which line is the first error?',
+      fig: G.strip({ big, n, nBig: 3, start: 0, label: lab(q), marks: [{ k, letter: 'P' }] }).svg,
+      lines: L, bad, carried: L.map((_, i) => carry.indexOf(i + 1) >= 0), why, answer: bad, steps: stepsRead(sc, k, u, 'P'), right, got, unit: u };
+  }
 
   window.COSMOS_RUNG = window.COSMOS_RUNG || {};
   window.COSMOS_RUNG['8.3'] = {
@@ -139,10 +157,8 @@
     hook: 'Count the gaps, not the lines.',
     how: {
       q: 'What is the current at P?',
-      fig: () => G.strip({ big: 0.5, n: G.narrow() ? 5 : 10, nBig: 3, start: 0, label: 'Current (A)', marks: [{ k: G.narrow() ? 8 : 16, letter: 'P' }] }).svg,
-      steps: () => G.narrow()
-        ? [['one big square', '1.0 − 0.5 = 0.5 A'], ['small squares', '5'], ['one small square', '0.5 ÷ 5 = 0.1 A'], ['P', '0.5 + 3 × 0.1 = 0.8 A']]
-        : [['one big square', '1.0 − 0.5 = 0.5 A'], ['small squares', '10'], ['one small square', '0.5 ÷ 10 = 0.05 A'], ['P', '0.5 + 6 × 0.05 = 0.8 A']]
+      fig: () => G.strip({ big: 0.5, n: 10, nBig: 3, start: 0, label: 'Current (A)', marks: [{ k: 16, letter: 'P' }] }).svg,
+      steps: [['one big square', '1.0 − 0.5 = 0.5 A'], ['small squares', '10'], ['one small square', '0.5 ÷ 10 = 0.05 A'], ['P', '0.5 + 6 × 0.05 = 0.8 A']]
     },
     recognise: r => [T.which(r), T.which(r), T.which(r)],
     spot: r => [T.spot(r)],

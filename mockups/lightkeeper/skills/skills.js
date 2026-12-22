@@ -37,20 +37,26 @@
   function rng() { let s = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
   /* ---- marking ---- */
-  function readNum(s) {
-    s = String(s || '').trim().replace(/−/g, '-').replace(/\s+/g, '');
-    s = s.replace(/[a-zA-ZΩ°/%]+$/, '');                  // a unit typed after the number is fine
-    if (/^-?\d*,\d+$/.test(s)) s = s.replace(',', '.');
-    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
-    return Number(s);
+  /* An answer is a number, with or without its unit after it. The unit is printed beside the box, so a bare number is
+     fine; a unit typed in must be the right one, or the answer does not score. */
+  const UNIT_SAME = { 'Ω': ['ohm', 'ohms', 'Ω'], '°C': ['°C', 'oC', 'degC', 'C'], 'm/s': ['m/s', 'ms-1', 'ms^-1', 'ms−1'] };
+  function readAns(s, unit) {
+    s = String(s || '').trim().replace(/−/g, '-');
+    const m = /^(-?(?:\d+[.,]?\d*|[.,]\d+))\s*(.*)$/.exec(s); if (!m) return null;
+    const typed = m[2].replace(/\s+/g, ''), same = UNIT_SAME[unit] || [unit];
+    return { v: Number(m[1].replace(',', '.')), typed, unitOk: !typed || same.indexOf(typed) >= 0 };
   }
   function right(it, a) {
-    if (it.type === 'num') { const v = readNum(a); return v != null && Math.abs(v - it.answer) <= Math.max(1e-9, Math.abs(it.answer) * 0.005); }
+    if (it.type === 'num') { const r = readAns(a, it.unit); return !!r && r.unitOk && Math.abs(r.v - it.answer) <= Math.max(1e-9, Math.abs(it.answer) * 0.005); }
     return String(a) === String(it.answer);
   }
+  /** the student's answer as shown back to them, with the unit once */
+  function shown(it, a) { const r = readAns(a, it.unit); return !r ? String(a) : num(r.v) + ' ' + (r.typed || it.unit); }
+  function wrongUnit(it, a) { const r = readAns(a, it.unit); return !!r && !r.unitOk; }
 
   /* ---- icons (stroke only, coloured by CSS) ---- */
   const I = {
+    more: '<svg class="more" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     no: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5v5.5M12 16.2v.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
     lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
@@ -190,19 +196,20 @@
     const a = S.ans[j], done = S.done[j];
     return '<div class="qitem"><p class="q" data-check="question">' + esc(it.stem) + '</p>' + figure(it) +
       '<div class="ansrow"><input class="tx num" inputmode="decimal" autocomplete="off" aria-label="Answer" value="' + esc(a || '') + '"' + (done ? ' disabled' : '') + '><span class="unit">' + esc(it.unit) + '</span></div>' +
-      (done && showWorking ? fb(right(it, a), right(it, a) ? 'Right' : 'Not yet: ' + num(it.answer) + ' ' + it.unit) + work(it.steps) : '') + '</div>';
+      (done && showWorking ? fb(right(it, a), right(it, a) ? 'Right' : 'Not yet: ' + num(it.answer) + ' ' + it.unit) +
+        (wrongUnit(it, a) ? '<p class="whyline">The unit is ' + esc(it.unit) + ', not ' + esc(readAns(a, it.unit).typed) + '.</p>' : '') + work(it.steps) : '') + '</div>';
   }
 
   function doit() {
     if (S.i >= S.items.length) {
       const got = S.items.filter((it, j) => right(it, S.ans[j])).length, ok = got >= PASS_DOIT;
       return '<div class="result ' + (ok ? 'ok' : 'no') + '"><h2>' + (ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': passed' : '') + '</h2></div>' +
-        '<div class="after">' + (ok ? '<a class="btn main" href="#' + S.rung.id + '/test">Test</a>' : '<button class="btn main" data-act="again">Try Do it again</button>') + '</div>';
+        '<div class="after">' + (ok ? '<a class="btn main" href="#' + S.rung.id + '/test">Test</a>' : '<button class="btn main" data-act="again">Do it again</button>') + '</div>';
     }
     const it = S.items[S.i], j = S.i, done = S.done[j];
     return '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' + numItem(it, j, true) +
       '<div class="after">' + (done ? '<button class="btn main" data-act="nextq">' + (j + 1 < S.items.length ? 'Next' : 'See your score') + '</button>'
-        : '<button class="btn main" data-act="check" data-j="' + j + '">Check</button>') + '</div>';
+        : '<button class="btn main" data-act="check" data-j="' + j + '"' + (S.ans[j] ? '' : ' disabled') + '>Check</button>') + '</div>';
   }
 
   /* ---- Test ---- */
@@ -220,7 +227,7 @@
     const it = S.items[S.i], j = S.i;
     const body = it.type === 'spot' ? spotItem(it, j, false) : numItem(it, j, false);
     return '<section class="box tbox"><div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' + body +
-      '<div class="after"><button class="btn ' + (j + 1 < S.items.length ? 'main' : 'done') + '" data-act="tnext">' + (j + 1 < S.items.length ? 'Next' : 'Finish') + '</button></div></section>';
+      '<div class="after"><button class="btn ' + (j + 1 < S.items.length ? 'main' : 'done') + '" data-act="tnext"' + (S.ans[j] ? '' : ' disabled') + '>' + (j + 1 < S.items.length ? 'Next' : 'Finish') + '</button></div></section>';
   }
 
   function testResult(rung) {
@@ -229,10 +236,10 @@
       (ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
-        const yours = 'You: ' + (it.type === 'spot' ? (a ? 'line ' + a : 'no answer') : (a ? a + ' ' + it.unit : 'no answer'));
+        const yours = 'You: ' + (it.type === 'spot' ? 'line ' + a : shown(it, a));
         const key = it.type === 'spot' ? 'line ' + it.bad : num(it.answer) + ' ' + it.unit;
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +
-          '<span class="rq">' + esc(it.stem) + '</span><span class="ry">' + esc(yours) + (g ? '' : ' · Answer: ' + esc(key)) + '</span></summary>' +
+          '<span class="rq">' + esc(it.stem) + '</span><span class="ry"><span>' + esc(yours) + '</span>' + (g ? '' : '<span>Answer: ' + esc(key) + '</span>') + '</span>' + I.more + '</summary>' +
           '<div class="rb">' + (it.type === 'spot' ? spotItem(it, j, true).replace(/^<div class="qitem"><p[^>]*>.*?<\/p>/, '<div class="qitem">') : figure(it)) + work(it.steps) + '</div></details>';
       }).join('') +
       '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>';
@@ -263,7 +270,7 @@
     if (act === 'next') startStep(Math.min(S.step + 1, 4));
     else if (act === 'check') {
       const j = +b.dataset.j; if (S.items[j].type === 'num') grab();
-      if (S.ans[j] == null || S.ans[j] === '') return;
+      if (!String(S.ans[j] || '').trim()) return;
       S.done[j] = true; render();
     } else if (act === 'nextq') {
       S.i++;
@@ -278,6 +285,7 @@
     else if (act === 'start') { S.items = S.rung.test(rng()); S.ans = {}; S.done = {}; S.i = 0; render(); }
     else if (act === 'tnext') {
       if (S.items[S.i].type === 'num') grab();
+      if (!String(S.ans[S.i] || '').trim()) return;
       S.done[S.i] = true; S.i++;
       if (S.i >= S.items.length) {
         const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
@@ -287,6 +295,12 @@
       }
       render(); window.scrollTo(0, 0);
     }
+  });
+  // an empty answer box keeps Check, Next and Finish greyed out, so a question can't be skipped by accident
+  document.addEventListener('input', e => {
+    if (!S || !e.target.matches('#main input.tx')) return;
+    S.ans[S.i] = e.target.value;
+    const b = document.querySelector('#main [data-act="check"], #main [data-act="tnext"]'); if (b) b.disabled = !e.target.value.trim();
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || !S || !e.target.matches('input.tx')) return;

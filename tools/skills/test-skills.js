@@ -17,14 +17,26 @@ function check(id, it, where) {
     const ks = it.opts.map((o) => o.k), whys = it.opts.map((o) => o.why);
     if (ks.indexOf(it.answer) < 0) bad.push(where + ' answer not an option');
     if (new Set(whys).size !== whys.length) bad.push(where + ' two options are the same');
-    if (new Set(whys.map((w) => w.split('= ').pop())).size !== whys.length) bad.push(where + ' two options give the same value');
+    if (new Set(it.opts.map((o) => o.fig)).size !== it.opts.length) bad.push(where + ' two options give the same value');
+    if (it.rank != null) ranks[it.rank]++;
   }
-  if (it.type === 'spot' && !(it.bad >= 1 && it.bad <= it.lines.length)) bad.push(where + ' spot line ' + it.bad);
+  if (it.type === 'spot') {
+    if (!(it.bad >= 1 && it.bad <= it.lines.length)) bad.push(where + ' spot line ' + it.bad);
+    if (Math.abs(it.got - it.right) <= Math.abs(it.right) * 0.005) bad.push(where + ' the slip gives the right answer');
+    // every sum written on the page is true (to the 3 s.f. shown), so the only error is the one planted
+    it.lines.forEach((l) => {
+      const t = l[1].replace(/−/g, '-').replace(/ [^ ]+$/, ''), m = /^([\d.]+) \+ (\d+) × ([\d.]+) = ([\d.]+)$/.exec(t);
+      if (m) { const v = +m[1] + +m[2] * +m[3]; if (Math.abs(v - +m[4]) > Math.abs(v) * 0.005 + 1e-9) bad.push(where + ' false sum ' + l[1]); }
+    });
+  }
 }
+const ranks = [0, 0, 0];
 for (const id in R) for (let s = 1; s <= 400; s++) {
   const r = rng(s), L = R[id];
   [].concat(L.recognise(r), L.spot(r), L.doit(r), L.test(r)).forEach((it, i) => check(id, it, id + ' seed ' + s + ' item ' + i));
 }
-console.log(n + ' items checked, ' + bad.length + ' problems');
+const rt = ranks[0] + ranks[1] + ranks[2];
+if (rt && ranks.some((c) => c / rt < 0.25)) bad.push('Recognise: the right answer is not spread over smallest/middle/largest ' + ranks.join('/'));
+console.log(n + ' items checked, ' + bad.length + ' problems (Recognise right answer smallest/middle/largest: ' + ranks.join('/') + ')');
 bad.slice(0, 20).forEach((b) => console.log('  ' + b));
 process.exit(bad.length ? 1 : 0);

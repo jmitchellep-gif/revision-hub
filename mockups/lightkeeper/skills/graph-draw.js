@@ -13,7 +13,7 @@
 
   /** Axis label with the same number of decimal places all along (0, 0.5, 1.0, 1.5), as exam graphs print them. */
   function dp(v) { const t = num(v); return t.indexOf('.') < 0 ? 0 : t.length - t.indexOf('.') - 1; }
-  function lab(v, step) { return Number(v).toFixed(dp(step)); }
+  function lab(v, step) { return Number(v) === 0 ? '0' : Number(v).toFixed(dp(step)); }   // zero is always printed 0
 
   function el(tag, attrs, inner) {
     return '<' + tag + Object.keys(attrs).map(k => ' ' + k + '="' + attrs[k] + '"').join('') + (inner == null ? '/>' : '>' + inner + '</' + tag + '>');
@@ -63,7 +63,7 @@
     for (let j = 0; j <= H * ny; j++) { const y = T + j * px / ny; s += el('line', { x1: L, y1: y, x2: L + W * px, y2: y, class: j % ny ? 'g-s' : 'g-b' }); }
     s += el('line', { x1: L, y1: T, x2: L, y2: T + H * px, class: 'g-ax' }) + el('line', { x1: L, y1: T + H * px, x2: L + W * px, y2: T + H * px, class: 'g-ax' });
     for (let i = 0; i <= W; i++) s += el('text', { x: L + i * px, y: T + H * px + 10, class: 'g-num', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, lab(i * ax.big, ax.big));
-    for (let j = 1; j <= H; j++) s += el('text', { x: L - 12, y: T + (H - j) * px, class: 'g-num', 'text-anchor': 'end', 'dominant-baseline': 'central' }, lab(j * ay.big, ay.big));
+    for (let j = 0; j <= H; j++) s += el('text', { x: L - 12, y: T + (H - j) * px, class: 'g-num', 'text-anchor': 'end', 'dominant-baseline': 'central' }, lab(j * ay.big, ay.big));
     s += el('text', { x: L + W * px / 2, y: T + H * px + 50, class: 'g-title', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, esc(ax.label));
     s += el('text', { x: 24, y: T + H * px / 2, class: 'g-title', 'text-anchor': 'middle', transform: `rotate(-90 24 ${T + H * px / 2})` }, esc(ay.label));
     const cx = L + o.p.kx * px / nx, cy = T + H * px - o.p.ky * px / ny, d = 7;
@@ -73,17 +73,18 @@
     return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(ay.label + ' against ' + ax.label) }, s);
   }
 
-  /** Oscilloscope screen, 10 x 8 divisions, 5 minor ticks per division on the centre lines.
+  /** Oscilloscope screen, 10 x 8 divisions (6 x 6 on a phone, so the minor ticks stay far enough apart to count),
+      5 minor ticks per division on the centre lines.
       o: {periodTicks} the time for one wave in minor ticks (0.2 division each). */
   function scope(o) {
-    const d = 52, W = 10, H = 8, L = 10, T = 10, w = L * 2 + W * d, h = T * 2 + H * d;
+    const d = 52, W = narrow() ? 6 : 10, H = narrow() ? 6 : 8, L = 10, T = 10, w = L * 2 + W * d, h = T * 2 + H * d;
     let s = el('rect', { x: L, y: T, width: W * d, height: H * d, rx: 10, class: 'sc-bg' });
     for (let i = 0; i <= W; i++) s += el('line', { x1: L + i * d, y1: T, x2: L + i * d, y2: T + H * d, class: 'sc-g' });
     for (let j = 0; j <= H; j++) s += el('line', { x1: L, y1: T + j * d, x2: L + W * d, y2: T + j * d, class: 'sc-g' });
     const cy = T + H * d / 2, cx = L + W * d / 2;
     for (let i = 0; i <= W * 5; i++) s += el('line', { x1: L + i * d / 5, y1: cy - 4, x2: L + i * d / 5, y2: cy + 4, class: 'sc-t' });
     for (let j = 0; j <= H * 5; j++) s += el('line', { x1: cx - 4, y1: T + j * d / 5, x2: cx + 4, y2: T + j * d / 5, class: 'sc-t' });
-    const per = o.periodTicks * d / 5, amp = 2.6 * d;
+    const per = o.periodTicks * d / 5, amp = (H / 2 - 1.4) * d;
     let p = '';
     for (let x = 0; x <= W * d; x += 2) p += (x ? 'L' : 'M') + (L + x).toFixed(1) + ' ' + (cy - amp * Math.sin(2 * Math.PI * x / per)).toFixed(1);
     s += el('path', { d: p, class: 'sc-tr' });

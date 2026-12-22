@@ -35,7 +35,7 @@ ol.steps{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0;flex-wra
 .gfig .g-ax{stroke:var(--ink);stroke-width:2}
 .gfig .g-num{fill:var(--ink);font-weight:600;font-family:var(--font-body);font-size:calc(max(16px, 18px * var(--gs, 1)) / var(--gs, 1))}
 .gfig .g-title{fill:var(--ink);font-weight:600;font-family:var(--font-body);font-size:calc(max(16px, 19px * var(--gs, 1)) / var(--gs, 1))}
-.gfig .g-mark{fill:var(--info)}
+.gfig .g-mark{fill:var(--info);transform-box:fill-box;transform-origin:50% 100%;transform:scale(min(1.8,calc(1/var(--gs,1))))}   /* the tip keeps its size on a shrunk figure */
 .gfig .g-arrow{stroke:var(--info);stroke-width:2.5}
 .gfig .g-let{fill:var(--info);paint-order:stroke;stroke:var(--panel-solid);stroke-width:5px;stroke-linejoin:round;font-weight:800;font-family:var(--font-head);font-size:calc(max(17px, 18px * var(--gs, 1)) / var(--gs, 1))}
 .gfig .g-pt{stroke:var(--info);stroke-width:2.6;stroke-linecap:round}
@@ -84,19 +84,21 @@ ol.lines{list-style:none;margin:0;padding:0;display:grid;row-gap:6px}
 .result h2{display:flex;align-items:center;gap:10px;margin:0;font:800 26px var(--font-head)}
 .result .small{margin:6px 0 0}
 details.ritem{display:block;padding:0;border:1px solid var(--edge);border-radius:12px;margin:0}
-details.ritem summary{display:grid;grid-template-columns:28px 24px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:var(--tap);padding:8px 14px;cursor:pointer;list-style:none}
+details.ritem summary{display:grid;grid-template-columns:28px 24px minmax(0,1fr) auto 24px;gap:10px;align-items:center;min-height:var(--tap);padding:8px 14px;cursor:pointer;list-style:none}
 details.ritem summary::-webkit-details-marker{display:none}
 details.ritem .rn{font:800 16px var(--font-head);color:var(--dim);width:auto}
 details.ritem .ok svg,details.ritem .no svg,.hist .h svg{width:20px;height:20px;display:block}
 details.ritem .ok{color:var(--done)} details.ritem .no{color:var(--notyet)}
 details.ritem .rq{min-width:0}
-details.ritem .ry{color:var(--mut);font-size:var(--fs-small);white-space:nowrap}
+details.ritem .ry{display:flex;gap:4px 14px;color:var(--mut);font-size:var(--fs-small);white-space:nowrap}
+details.ritem .more{width:24px;height:24px;color:var(--mut);transition:transform .15s}
+details.ritem[open] .more{transform:rotate(180deg)}
 details.ritem .rb{display:flex;flex-direction:column;gap:12px;padding:4px 14px 16px 52px}
 details.ritem[open] summary .rq{white-space:normal}
 .tbox .stats{max-width:420px}
 .btn svg{width:20px;height:20px}
 @media (max-width:760px){
-.work{grid-template-columns:minmax(0,1fr) max-content max-content}
+.work{grid-template-columns:minmax(max-content,1fr) max-content max-content;font-size:18px}
 
   .headrow .seg{align-self:flex-start}
   .copts{grid-template-columns:minmax(0,1fr)}
@@ -105,8 +107,9 @@ details.ritem[open] summary .rq{white-space:normal}
   .lbtn .lhs{line-height:1.2}
   .lbtn .tag{grid-column:2/-1;grid-row:auto;justify-self:start;padding-left:0;order:9}
   .copts.vals{grid-template-columns:minmax(0,1fr)}
-  details.ritem summary{grid-template-columns:24px 22px minmax(0,1fr)}
-  details.ritem .ry{grid-column:3}
+  details.ritem summary{grid-template-columns:24px 22px minmax(0,1fr) 24px}
+  details.ritem .more{grid-column:4;grid-row:1}
+  details.ritem .ry{grid-column:3;flex-wrap:wrap}
   details.ritem .rb{padding-left:14px}
   .rule{font-size:21px}
 }
