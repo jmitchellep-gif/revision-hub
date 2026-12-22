@@ -105,8 +105,9 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 - Red, two blues and green are John's choice. The cut-offs and exact shades are ours, and must be easy to tell apart on a light page.
 - The number is always there, so nobody has to tell red from green.
 - The 1 to 5 rating buttons keep their agreed red, amber and green.
-- Nothing yet is an empty box, never 0%.
-- **Not enough answers yet** (John, 22 Dec: "Yes, we build in a threshold"). The numbers are *ours*: 5 answers for a star; 10 answers across at least 3 stars for a topic. Until then the result shows differently, "eg. smaller/fainter" (John). Our version: the same size, pale, with a thin outline in its usual colour, and the count beside it, "2 of 5 answers". It turns solid once there are enough. Teacher marks under 5 marks look the same, with the marks, such as 2 / 3. The count is always readable, so the pale look never carries the meaning alone. The teacher view settles the exact look, and this matches it.
+- Nothing yet is a dash, never 0%.
+- **Not enough answers yet** (John, 22 Dec): build in a threshold, or show an early result differently, "eg. smaller/fainter". The numbers are *ours*: 5 answers for a star; 10 answers across at least 3 stars for a topic; one teacher-marked piece with 10 or more marks on a topic counts by itself. Self-marked answers don't count towards it. The build reads these from `RULES.judge` in `star-rules.js`.
+- An early result keeps its box, pale with a thin outline in its usual colour, and shows "4 of 10" in place of the percentage. It turns solid once there are enough. Same style as the teacher view; ChatGPT may improve it for both.
 - Marks lost are a fact, so the improving page can follow a single quiz.
 - The teacher view is still changing. Whatever it settles on, this follows.
 
@@ -116,12 +117,12 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 | --- | --- | --- |
 | First visit | Set your target grade, then rate one topic, then a first Star check | Topics are empty and still look inviting |
 | A normal 20 minutes | The top suggestion | Nothing |
-| Back after a week | One mixed review: six questions across up to three fading stars | No count of what is overdue; nothing earned is lost |
+| Back after a week | One mixed review: six questions, two on each of three fading stars | No count of what is overdue; nothing earned is lost |
 | Night before a test | The test's name; lowest results in that topic, then exam questions on it | Other topics are quieter but still open |
 
 The student adds a test's date and topic in Plan (*ours*; needs new saving).
 
-**Mixed review.** John likes short mixed practice across stars already learned, merged with bringing back fading stars. With two or three stars fading, Next offers one mixed review in place of separate checks. With one fading, it stays a Star check. The number of questions and what restores a star are being planned in "Build an excellent question bank".
+**Mixed review.** John likes short mixed practice across stars already learned, merged with bringing back fading stars. It has six questions, two on each of three fading stars, modelled on Khan Academy's Mastery Challenge (John: "let's borrow from it"). With only one or two fading, Next offers a Star check (*ours*). What restores a star is being settled in "Build an excellent question bank".
 
 ## Rules the design keeps
 
