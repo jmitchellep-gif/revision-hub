@@ -8,8 +8,8 @@ window.Pages = (function () {
 
   /* ---- shared parts ---- */
   function bar(on) {
-    var L = [['home', 'Home'], ['topics', 'Topics'], ['exams', 'Exam questions'], ['labs', 'Labs'], ['skills', 'Skills']];
-    $('#bar').innerHTML = '<a class="brand" href="#home">' + Art.LOGO + 'Cosmos</a><nav class="nav" aria-label="Main">' + L.map(function (x) { return '<a href="#' + x[0] + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '<a href="../lightkeeper/planner.html?route=' + LK_ROUTE + '&student=' + StudentDemo.WHO[S.id].old + '">Plan</a></nav>' +
+    var L = [['home', 'Home'], ['topics', 'Topics'], ['exams', 'Exam questions'], ['labs', 'Labs'], ['skills', 'Skills'], ['plan', 'Plan']];
+    $('#bar').innerHTML = '<a class="brand" href="#home">' + Art.LOGO + 'Cosmos</a><nav class="nav" aria-label="Main">' + L.map(function (x) { return '<a href="#' + x[0] + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav>' +
       '<div class="me"><button class="line tools" data-act="tools">' + I('calc') + 'Tools</button><button class="who" data-act="me" aria-expanded="false">' + esc(S.who) + I('down') + '</button><button class="who more" data-act="nav" aria-expanded="false">Menu' + I('menu') + '</button></div>';
   }
   /** One box for marks: solid once there is enough to judge, pale with the number of answers before that, a dash for nothing. */
@@ -46,9 +46,10 @@ window.Pages = (function () {
     return '<nav class="rail" aria-label="More to do">' + r('#exams', 'paper', 'Exam questions', e.of ? e.got + ' of ' + e.of + ' marks · ' + S.date(e.last) : 'None tried yet') +
       r('#labs', 'lab', 'Labs', done.length + ' of ' + S.LABS.length + ' done' + (nl ? ' · Next: ' + nl.n : '')) + r('#skills', 'skill', 'Skills', 'Work on: ' + S.SKILLS[low]) + '</nav>';
   }
+  function scene() { return '<div class="scene ' + (S.story() ? 'dawn' : 'day') + '">' + (S.story() ? '<picture><source media="(max-width:760px)" srcset="img/home-sunrise-phone.webp"><img src="img/home-sunrise.webp" alt=""></picture>' : Art.sky()) + '</div>'; }
   function home() {
     var t = S.three(), a = t[0], full = /[?&]home=full/.test(location.search);
-    return '<div class="scene ' + (S.story() ? 'dawn' : 'day') + '">' + (S.story() ? '<picture><source media="(max-width:760px)" srcset="img/home-sunrise-phone.webp"><img src="img/home-sunrise.webp" alt=""></picture>' : Art.sky()) + '</div>' +
+    return scene() +
       '<main class="wrap" id="main"><h1 class="sr">Home</h1><section class="panel home"><div class="nx"><p class="lab">' + nextGlyph(a) + (a.label ? esc(a.label) : 'Next') + '</p><h2>' + esc(a.title).replace(/\S+-\S+/g, '<span class="nw">$&</span>') + '</h2><p class="why">' + esc(a.why) + (a.len ? '<br>' + esc(a.len) : '') + (a.pass ? '<br>' + esc(a.pass) : '') + '</p>' + gold(a) + '<div class="ors">' + t.slice(1).map(other).join('') + '</div></div>' +
       '<div class="tpc"><button class="fold" data-act="fold" aria-expanded="false">' + I('book') + '<b>Topics</b>' + I('down') + '</button>' + rows(full) + '</div>' + rail() + '</section>' + key() + '</main>';
   }
@@ -103,7 +104,7 @@ window.Pages = (function () {
     var L = S.life(), st = S.starsOf(t);
     return head(S.TOPICS[t], '<a href="#topic/' + t + '">' + Art.topic(t) + S.TOPICS[t] + '</a>').replace('<h1 tabindex="-1">' + S.TOPICS[t], '<h1 tabindex="-1">Rate your confidence') +
       '<main class="wrap" id="main"><section class="panel pad rt"><ol class="ky">' + LV.map(function (w, i) { return '<li><b class="r' + (i < 2 ? 'low' : i === 2 ? 'mid' : 'high') + '">' + (i + 1) + '</b>' + w + '</li>'; }).join('') + '</ol>' +
-      st.map(function (s) { return '<div class="rr"><b>' + esc(S.name(s.id)) + '</b>' + rate(L[s.id].level, s.id, true) + '</div>'; }).join('') + '<div class="end">' + link('#topic/' + t, 'Done', 'blue') + '</div></section></main>';
+      st.map(function (s) { return '<div class="rr"><b>' + esc(S.name(s.id)) + '</b>' + rate(L[s.id].level, s.id, true) + '</div>'; }).join('') + '<div class="end">' + link(Plan.live() ? '#plan' : '#topic/' + t, 'Done', 'blue') + '</div></section></main>';
   }
 
   /* ---- result ---- */
@@ -121,12 +122,15 @@ window.Pages = (function () {
   function result() {
     var r = S.last; if (!r) try { r = S.last = JSON.parse(sessionStorage.getItem('cs-last-' + S.id)); } catch (e) {}
     if (!r) { location.replace('#home'); return ''; }
+    Plan.after(r); var on = Plan.next(), onGold = on && '<button class="gold" data-pl="go"><span>' + (on.k === 'end' ? 'Finish session' : on.k === 'rest' ? 'Take a break' : 'Carry on') + '</span>' + I('arrow') + '</button>';
     var L = S.life(), one = r.star && r.type === 'check', lost = r.pts.filter(function (p) { return p.lost; }), next, side = '', big = '', isCheck = r.type === 'check' || r.type === 'mixed';
     var weak = isCheck ? lost.filter(function (p) { return S.mine.weak.some(function (w) { return w.pt === p.pt; }); }).slice(0, 3) : [];
     var name = r.type === 'mixed' ? 'Mixed review' : r.type === 'improve' ? S.point(r.pt) : S.name(r.star);
     if (weak.length) {
       var w = weak[0], x = S.improve(w);
-      big = '<p class="lab">' + (lost.length > 1 && lost[1].lost === w.lost && lost[0].lost === w.lost ? 'Improve next' : 'Most marks lost') + '</p><h2>' + esc(S.point(w.pt)) + '</h2><p class="why">' + (w.of === 1 ? '1 mark lost' : w.lost + ' of ' + w.of + ' marks lost') + (r.type === 'mixed' ? ' · ' + esc(S.name(w.star)) : '') + '</p>' + gold(x);
+      big = '<p class="lab">' + (lost.length > 1 && lost[1].lost === w.lost && lost[0].lost === w.lost ? 'Improve next' : 'Most marks lost') + '</p><h2>' + esc(S.point(w.pt)) + '</h2><p class="why">' + (w.of === 1 ? '1 mark lost' : w.lost + ' of ' + w.of + ' marks lost') + (r.type === 'mixed' ? ' · ' + esc(S.name(w.star)) : '') + '</p>' + gold(x) + (on ? '<button class="or" data-pl="go"><span>' + (on.k === 'end' ? 'Or finish your session' : 'Or carry on: ' + esc(on.title)) + '</span>' + I('go') + '</button>' : '');
+    } else if (on) {
+      big = '<p class="lab">Next in your session' + (on.k === 'end' ? '' : ' · ' + on.m + ' min') + '</p><h2>' + esc(on.title) + '</h2><p class="why">' + esc(on.why) + '</p>' + onGold;
     } else {
       var again = r.type !== 'check' && r.type !== 'mixed' && r.star && !(L[r.star].stage === 3 && !L[r.star].fading) && !L[r.star].full;
       next = again ? S.task(L[r.star].fading ? 'review' : 'check', r.star, L[r.star].failed ? 'missed' : L[r.star].stage === 2 ? 'raise' : '') : S.tasks().filter(function (z) { return z.star !== r.star; })[0];
@@ -144,7 +148,7 @@ window.Pages = (function () {
     var ch = one ? change(r.star, r.before[r.star]) : null, sum = r.type === 'learn' ? '<p class="score wd">Finished</p>' : '<p class="score" aria-label="' + r.got + ' out of ' + r.of + '">' + r.got + '/' + r.of + '</p><div class="pips big n' + r.of + '" aria-hidden="true">' + pips(r.marks, r.of) + '</div>';
     return head(esc(name), '<span>' + ({ check: S.W.check(), mixed: '', improve: 'Improving', learn: 'Learn', practise: 'Practice' }[r.type]) + '</span>') + '<main class="wrap" id="main"><section class="panel result"><div class="sum">' + sum +
       (ch ? '<div class="ch ' + ch[0] + '">' + (S.story() ? Art.night(L[r.star], ch[0]) : '<span class="stg">' + Art.stage(L[r.star]) + '</span>') + '<div><h2>' + ch[1] + '</h2><p>' + esc(ch[2]) + '</p></div></div>' : '') + '</div>' + (r.stop ? '<p class="stop">Stopped after ' + r.marks.length + (r.marks.length === 1 ? ' question' : ' questions') + ', because ' + r.need + ' was out of reach</p>' : '') +
-      '<div class="dn' + (side ? '' : ' solo') + '"><div class="mn">' + big + '</div>' + (side ? '<div class="sd">' + side + (r.type === 'check' && r.pts.length <= 2 && weak[0] ? Art.figure(weak[0].pt) : '') + '</div>' : '') + '</div><div class="end">' + (one ? link('#star/' + r.star, 'Back to ' + esc(S.name(r.star)), 'quiet') : '') + link('#home', 'Finish', 'line') + '</div></section></main>';
+      '<div class="dn' + (side ? '' : ' solo') + '"><div class="mn">' + big + '</div>' + (side ? '<div class="sd">' + side + (r.type === 'check' && r.pts.length <= 2 && weak[0] ? Art.figure(weak[0].pt) : '') + '</div>' : '') + '</div><div class="end">' + (one ? link('#star/' + r.star, 'Back to ' + esc(S.name(r.star)), 'quiet') : '') + (on ? link('#plan', 'Your session', 'line') : link('#home', 'Finish', 'line')) + '</div></section></main>';
   }
 
   /* ---- lists ---- */
@@ -185,7 +189,8 @@ window.Pages = (function () {
     if (p === 'run') { if (!Run.now() && !Run.resume()) { location.replace('#home'); return; } if (Stu.starting) return draw(); out = Run.draw(); }
     else { if (Run.now()) Run.leave();
       if (p === 'topics') out = topics(); else if (p === 'topic' && S.TOPICS[+a]) out = topic(+a); else if (p === 'star' && S.by[a]) out = star(a); else if (p === 'rate' && S.TOPICS[+a]) out = rating(+a); else if (p === 'result') out = result();
-      else if (p === 'exams') { out = examsPage(+a); on = 'exams'; } else if (p === 'labs') { out = labs(); on = 'labs'; } else if (p === 'skills') { out = skills(); on = 'skills'; } else { out = home(); on = 'home'; } }
+      else if (p === 'exams') { out = examsPage(+a); on = 'exams'; } else if (p === 'labs') { out = labs(); on = 'labs'; } else if (p === 'skills') { out = skills(); on = 'skills'; } else if (p === 'plan') { out = Plan.draw(a); on = 'plan'; } else { out = home(); on = 'home'; } }
+    if (Plan.live() && (p === 'run' || p === 'result')) on = 'plan';
     bar(on); document.body.className = 'p-' + p + (S.story() ? '' : ' plain'); $('#page').innerHTML = out;
     if (p === 'run') { Run.fit(); var box = document.querySelector('.card input'); if (box && innerWidth > 760) box.focus({ preventScroll: true }); }
     if (shown !== location.hash) { scrollTo(0, 0); shown = location.hash; }
@@ -222,10 +227,11 @@ window.Pages = (function () {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !document.body.classList.contains('lt-open')) { var v = $('.veil'); if (shut() && v) draw(); return; }
     var box = $('.veil .pop,.menu'); if (!box) return;
-    var l = [].slice.call(box.querySelectorAll('button,a')), i = l.indexOf(document.activeElement);
+    if (e.target.matches('input') && e.key !== 'Tab') return;
+    var l = [].slice.call(box.querySelectorAll('button,a,input')), i = l.indexOf(document.activeElement);
     var step = e.key === 'Tab' ? (e.shiftKey ? -1 : 1) : /^Arrow(Down|Right)$/.test(e.key) ? 1 : /^Arrow(Up|Left)$/.test(e.key) ? -1 : 0; if (!step) return; e.preventDefault(); l[(i + step + l.length) % l.length].focus();
   });
   addEventListener('hashchange', function () { shut(); draw(); var h = $('#page h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });
   document.addEventListener('DOMContentLoaded', draw);
-  return { draw: draw };
+  return { draw: draw, pop: pop, shut: shut, rate: rate, scene: scene };
 })();

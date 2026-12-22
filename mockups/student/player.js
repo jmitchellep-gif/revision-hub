@@ -237,7 +237,7 @@ window.Run = (function () {
     });
     tags.forEach(function (t) {
       t.style.cssText = ''; var row = t.closest('.ans,.ln'), R = row.getBoundingClientRect(), T0 = t.getBoundingClientRect(), up = T0.top - R.top, best = null;
-      var spots = []; for (var x = 0; x <= R.width - T0.width - 60; x += 12) spots.push(x);
+      var spots = []; for (var x = 0; !x || x <= R.width - T0.width - 60; x += 12) spots.push(x);
       [0, 1].forEach(function (low) { spots.forEach(function (x) {
         var l = T0.left - x, y = low ? R.bottom - up - T0.height : T0.top, hit = words.reduce(function (n, w) { return n + Math.max(0, Math.min(w[1], l + T0.width) - Math.max(w[0], l)) * Math.max(0, Math.min(w[3], y + T0.height) - Math.max(w[2], y)); }, 0);
         if (!best || hit < best.hit) best = { hit: hit, x: x, low: low };

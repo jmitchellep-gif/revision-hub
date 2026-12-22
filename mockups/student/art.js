@@ -4,6 +4,8 @@ window.Art = (function () {
   'use strict';
   function svg(w, h, body, cls, label) { return '<svg class="' + (cls || 'ic') + '" viewBox="0 0 ' + w + ' ' + h + '" ' + (label ? 'role="img" aria-label="' + label + '"' : 'aria-hidden="true"') + '>' + body + '</svg>'; }
   var I = {
+    plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>', cup: '<path d="M5 9h11v6a4 4 0 01-4 4H9a4 4 0 01-4-4zM16 10.500h1.500a2.500 2.500 0 010 5H16M8.500 3.500v2.500M12 3.500v2.500"/>',
+    undo: '<path d="M8.500 5L4 9.500 8.500 14M4 9.500h10.500a5 5 0 010 10H9"/>', redo: '<path d="M15.500 5L20 9.500 15.500 14M20 9.500H9.500a5 5 0 000 10H15"/>',
     go: '<path d="M9 5l7 7-7 7"/>', arrow: '<path d="M4 12h16M14 6l6 6-6 6"/>', down: '<path d="M5 9l7 7 7-7"/>', back: '<path d="M15 5l-7 7 7 7"/>',
     tick: '<path d="M4.5 12.5l5 5L20 6.5"/>', cross: '<path d="M6 6l12 12M18 6L6 18"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     calc: '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01"/>',
