@@ -1,0 +1,227 @@
+/* The pages: Home, topics, a topic, a star, rating, results, and the lists of exam questions, labs and skills. The address after # says which. */
+window.Pages = (function () {
+  'use strict';
+  var esc = QText.esc, I = Art.icon, S = Stu, $ = function (q) { return document.querySelector(q); };
+  var LV = ['Not learnt yet', "Seen it but can't do it yet", 'Can do it with notes or help', 'Can do it from memory', 'Exam-ready'];
+  function link(go, inner, cls) { return '<a class="' + (cls || '') + '" href="' + go + '">' + inner + '</a>'; }
+  function count(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+
+  /* ---- shared parts ---- */
+  function bar(on) {
+    var L = [['home', 'Home'], ['topics', 'Topics'], ['exams', 'Exam questions'], ['labs', 'Labs'], ['skills', 'Skills']];
+    $('#bar').innerHTML = '<a class="brand" href="#home">' + Art.LOGO + 'Cosmos</a><nav class="nav" aria-label="Main">' + L.map(function (x) { return '<a href="#' + x[0] + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '<a href="../lightkeeper/planner.html?student=' + StudentDemo.WHO[S.id].old + '">Plan</a></nav>' +
+      '<div class="me"><button class="line tools" data-act="tools">' + I('calc') + 'Tools</button><button class="who" data-act="me" aria-expanded="false">' + esc(S.who) + I('down') + '</button><button class="who more" data-act="nav" aria-expanded="false">Menu' + I('menu') + '</button></div>';
+  }
+  /** One box for marks: solid once there is enough to judge, pale with the number of answers before that, a dash for nothing. */
+  function box(b, label, cls) {
+    var c = 'none', t = '–', say = 'nothing yet';
+    if (b.state === 'early') { var n = b.few ? b.few + ' ' + S.W.star(b.few) : count(b.answers, 'answer'); c = 'early'; t = '<i class="b' + TeacherRules.band(b.pct) + '"></i>' + n; say = 'early result, ' + n; }
+    if (b.state === 'judged') { c = 'b' + TeacherRules.band(b.pct); t = b.pct + '%'; say = t; }
+    return '<span class="bx ' + c + ' ' + (cls || '') + '" role="img" aria-label="' + esc(label + ', ' + say) + '">' + t + '</span>';
+  }
+  function track(n, of) { return '<span class="lit"><span class="trk"><i style="width:' + 100 * n / of + '%"></i></span><span class="n">' + n + '/' + of + '</span></span>'; }
+  function gold(t, words) {
+    var inner = words || t.btn; inner = '<span>' + esc(inner) + '</span>' + I('arrow');
+    if (t.href) return link(t.href, inner, 'gold'); if (t.go) return link(t.go, inner, 'gold');
+    return '<button class="gold" ' + (t.act ? 'data-act="' + t.act + '"' : t.resume ? 'data-act="resume"' : 'data-run="' + put(t.run) + '"') + '>' + inner + '</button>';
+  }
+  var runs = []; function put(r) { runs.push(r); return runs.length - 1; }
+  function other(t) {
+    var inner = '<span>' + esc(t.or) + '</span>' + I('go');
+    return t.href || t.go ? link(t.href || t.go, inner, 'or') : '<button class="or" ' + (t.act ? 'data-act="' + t.act + '"' : 'data-run="' + put(t.run) + '"') + '>' + inner + '</button>';
+  }
+  function head(title, trail, extra, small) { return '<header class="top' + (small ? ' small' : '') + '">' + Art.sky() + '<div class="wrap">' + (trail ? '<nav class="trail" aria-label="Where you are">' + trail + '</nav>' : '') + '<div class="tt"><h1 tabindex="-1">' + title + '</h1>' + (extra || '') + '</div></div></header>'; }
+  function nextGlyph(t) { var L = t.star && S.life()[t.star]; return t.kind === 'mixed' ? Art.stage({ fading: true }) : L ? Art.stage(L) : Art.stage({ stage: 0 }); }
+
+  /* ---- Home ---- */
+  function rows(full) {
+    var h = '<div class="tb ' + (full ? 'full' : 'home') + '" role="table"><div class="tr th" role="row"><span role="columnheader">Topics</span><span role="columnheader">' + S.W.lit() + '</span><span role="columnheader">Confidence</span><span role="columnheader">Exam questions</span>' + (full ? '<span role="columnheader">Teacher marks</span>' : '') + '<span></span></div>';
+    for (var t = 1; t <= 8; t++) { var m = S.topic(t), n = S.TOPICS[t];
+      h += '<a class="tr" role="row" href="#topic/' + t + '"><span class="nm" role="cell">' + Art.topic(t) + n + '</span><span role="cell">' + track(m.lit, m.of) + '</span><span role="cell">' + Art.dots(m.conf, n + ' confidence') + '</span><span role="cell">' + box(m.exam, n + ' exam questions') + '</span>' + (full ? '<span role="cell">' + box(m.teacher, n + ' teacher marks') + '</span>' : '') + I('go') + '</a>'; }
+    return h + '</div>';
+  }
+  function rail() {
+    var e = S.exams(), done = S.LABS.filter(function (l) { return S.base.labs[l.t]; }), nl = S.LABS.filter(function (l) { return !S.base.labs[l.t]; })[0], sk = S.base.skills, low = sk.indexOf(Math.min.apply(null, sk));
+    function r(go, ic, n, d) { return '<a href="' + go + '">' + I(ic) + '<span><b>' + n + '</b><span>' + d + '</span></span>' + I('go') + '</a>'; }
+    return '<nav class="rail" aria-label="More to do">' + r('#exams', 'paper', 'Exam questions', e.of ? e.got + ' of ' + e.of + ' marks · ' + S.date(e.last) : 'None tried yet') +
+      r('#labs', 'lab', 'Labs', done.length + ' of ' + S.LABS.length + ' done' + (nl ? ' · Next: ' + nl.n : '')) + r('#skills', 'skill', 'Skills', 'Work on: ' + S.SKILLS[low]) + '</nav>';
+  }
+  function home() {
+    var t = S.three(), a = t[0], full = /[?&]home=full/.test(location.search);
+    return '<div class="scene ' + (S.story() ? 'dawn' : 'day') + '">' + (S.story() ? '<picture><source media="(max-width:760px)" srcset="img/home-sunrise-phone.webp"><img src="img/home-sunrise.webp" alt=""></picture>' : Art.sky()) + '</div>' +
+      '<main class="wrap" id="main"><h1 class="sr">Home</h1><section class="panel home"><div class="nx"><p class="lab">' + nextGlyph(a) + (a.label ? esc(a.label) : 'Next') + '</p><h2>' + esc(a.title) + '</h2><p class="why">' + esc(a.why) + (a.len ? '<br>' + esc(a.len) : '') + '</p>' + gold(a) + '<div class="ors">' + t.slice(1).map(other).join('') + '</div></div>' +
+      '<div class="tpc"><button class="fold" data-act="fold" aria-expanded="false">' + I('book') + '<b>Topics</b>' + I('down') + '</button>' + rows(full) + '</div>' + rail() + '</section></main>';
+  }
+  function key() { return '<ul class="key"><li><i class="b0"></i>Under 40%</li><li><i class="b1"></i>40–59%</li><li><i class="b2"></i>60–79%</li><li><i class="b3"></i>80% or more</li><li><i class="e"><i></i></i>Early result</li></ul>'; }
+  function topics() { return head('Topics', '', '', true) + '<main class="wrap" id="main"><section class="panel pad">' + rows(true) + key() + '</section></main>'; }
+
+  /* ---- one topic ---- */
+  function topic(t) {
+    var m = S.topic(t), L = S.life(), n = S.TOPICS[t], sugg = S.tasks().filter(function (x) { return x.star && S.by[x.star].t === t && x.run; })[0];
+    var list = S.starsOf(t).map(function (s, i) { return { s: s, i: i, r: S.latest(s.id) }; }).sort(function (a, b) {
+      if (sugg && a.s.id === sugg.star) return -1; if (sugg && b.s.id === sugg.star) return 1;
+      return (a.r.pct == null ? 999 : a.r.pct) - (b.r.pct == null ? 999 : b.r.pct) || a.i - b.i; });
+    var part = function (h, b, d) { return '<div><h2>' + h + '</h2>' + b + (d ? '<p>' + d + '</p>' : '') + '</div>'; };
+    var early = function (b) { return b.state === 'early' ? b.pct + '% so far, from ' + count(b.answers, 'mark') : ''; };
+    var h = head(Art.topic(t) + n) + '<main class="wrap" id="main"><section class="panel"><div class="four">' +
+      part(S.W.lit(), track(m.lit, m.of), m.fading ? m.fading + (S.story() ? ' fading' : ' due for review') : '') + part('Confidence', Art.dots(m.conf, 'Confidence'), m.rated && m.rated < m.of ? m.rated + ' of ' + m.of + ' rated' : '') +
+      part('Exam questions', box(m.exam, 'Exam questions', 'l'), early(m.exam) || (m.exam.pct != null ? m.exam.got + ' of ' + m.exam.answers + ' marks' : '')) + part('Teacher marks', box(m.teacher, 'Teacher marks', 'l'), early(m.teacher) || (m.teacher.t ? S.date(m.teacher.t) : '')) + '</div>' +
+      '<div class="hd"><h2>' + (S.story() ? 'Stars' : 'Key ideas') + '</h2><a class="line" href="#rate/' + t + '">Rate your confidence</a><a class="line" href="' + S.reviewUrl(t) + '">Review ' + n + '</a></div>' +
+      '<div class="tb stars" role="table"><div class="tr th" role="row"><span role="columnheader">' + (S.story() ? 'Star' : 'Key idea') + '</span><span role="columnheader">Stage</span><span role="columnheader">Confidence</span><span role="columnheader">Latest result</span><span></span></div>' +
+      list.map(function (x) { var g = sugg && sugg.star === x.s.id, l = L[x.s.id];
+        return '<div class="tr' + (g ? ' first' : '') + '" role="row"><span class="nm" role="cell"><a class="hit" href="#star/' + x.s.id + '">' + esc(S.name(x.s.id)) + '</a></span><span class="sgc" role="cell">' + Art.stage(l) + S.W.stage(l) + '</span><span role="cell">' + Art.dots(l.level, 'Confidence') + '</span><span role="cell">' + box(x.r, 'Latest result') + '</span>' + (g ? '<span class="go">' + gold(sugg, sugg.kind === 'review' ? 'Review' : sugg.kind === 'learn' ? 'Learn' : sugg.kind === 'improve' ? 'Improve' : 'Check') + '</span>' : I('go')) + '</div>'; }).join('') + '</div>' + key() + '</section></main>';
+    return h;
+  }
+
+  /* ---- one star ---- */
+  function rate(level, key, small) {
+    return '<div class="rate' + (small ? ' sm' : '') + '" role="radiogroup" aria-label="Confidence">' + LV.map(function (w, i) { return '<div><button role="radio" class="r' + (i < 2 ? 'low' : i === 2 ? 'mid' : 'high') + '" data-rate="' + (i + 1) + '" data-key="' + key + '" aria-checked="' + (level === i + 1) + '" aria-label="' + (i + 1) + ', ' + w + '">' + (i + 1) + '</button>' + (small ? '' : '<span>' + w + '</span>') + '</div>'; }).join('') + '</div>';
+  }
+  function path(L) {     // the four stages, with where this star is now
+    var words = S.story() ? CosmosStars.STAGES : CosmosStars.PLAIN;
+    return '<ol class="path" aria-label="Stages">' + words.map(function (w, i) { var at = i === L.stage; return '<li class="' + (at ? 'at' : i < L.stage ? 'past' : '') + '"' + (at ? ' aria-current="step"' : '') + '>' + Art.night({ stage: i, fading: at && L.fading }) + '<span>' + w + '</span></li>'; }).join('') + '</ol>';
+  }
+  function star(id) {
+    var s = S.by[id], L = S.life()[id], t = S.task(L.fading ? 'review' : 'check', id, L.fading ? (L.failed ? 'missed' : 'due') : L.stage === 2 ? 'raise' : ''), c = S.lastCheck(id), P = S.mine.open, lab = (COSMOS_LAB(s.t, id));
+    var ex = S.onStar(id).filter(function (r) { return r.kind === 'Exam question'; }), g = 0, o = 0; ex.forEach(function (r) { g += r.got; o += r.of; });
+    var weak = S.mine.weak.filter(function (w) { return w.star === id; })[0];
+    var open = P && P.star === id ? P.step : weak || (L.stage === 1 && L.pct < 50) ? 'learn' : L.stage === 3 && !L.fading ? 'exam' : 'check';
+    function step(k, name, inner) { var on = open === k; return '<section class="step' + (on ? ' on' : '') + '"><h2><button data-step="' + k + '" data-star="' + id + '" aria-expanded="' + on + '">' + I('go') + name + '</button></h2>' + (on ? '<div class="in">' + inner + '</div>' : '') + '</section>'; }
+    var facts = function (a) { return '<p class="why">' + a.filter(Boolean).map(esc).join('<br>') + '</p>'; };
+    var g1 = function (k, h) { return open === k ? h : h; };
+    var learn = weak ? facts([S.point(weak.pt), S.improve(weak).why]) + gold(S.improve(weak)) + '<button class="quiet" data-run="' + put({ type: 'learn', star: id }) + '">All of ' + esc(S.name(id)) + '</button>' :
+      '<ul class="plain">' + s.pts.map(function (p) { return '<li>' + esc(S.point(p)) + '</li>'; }).join('') + '</ul>' + gold({ btn: 'Start learning', run: { type: 'learn', star: id } });
+    var prac = facts(['5 questions · Spot the error']) + gold({ btn: 'Start practising', run: { type: 'practise', star: id } }) + (lab ? link(lab.url, esc(lab.name) + ' in the ' + S.TOPICS[s.t] + ' Lab' + I('go'), 'quiet') : '');
+    var due = L.stage === 3 && !L.fading ? 'Next review ' + S.date(L.due) : '';
+    var chk = facts([c ? 'Your last check was ' + c.got + '/' + c.of + ' ' + S.when(c.t) : 'No checks yet', due, L.full ? 'Two checks done today, so another is practice' : '', S.questions(S.checkLength(id))]) + gold({ btn: 'Start the check', run: { type: 'check', star: id } });
+    var exm = facts([o ? g + ' of ' + o + ' marks so far' : 'None tried yet', due]) + gold({ btn: 'Open the questions', href: S.examUrl(id) });
+    return head(esc(S.name(id)), '<a href="#topic/' + s.t + '">' + Art.topic(s.t) + S.TOPICS[s.t] + '</a>', '<span class="tag">' + Art.stage(L) + S.W.stage(L) + '</span>') +
+      '<main class="wrap" id="main"><section class="panel star"><div class="cf"><h2>Confidence</h2>' + rate(L.level, id) + '<button class="quiet res" data-act="results" data-star="' + id + '">Your results' + I('go') + '</button></div>' +
+      step('learn', 'Learn', learn) + step('practise', 'Practise', prac) + step('check', 'Check', '<div class="ck"><div>' + chk + '</div>' + path(L) + '</div>') + step('exam', 'Exam questions', exm) + '</section></main>';
+  }
+  function COSMOS_LAB(t, id) { var m = window.COSMOS_LAB_MAP && COSMOS_LAB_MAP[S.SLUGS[t]], l = m && m.stars && m.stars[id]; return l && l[0] ? { name: l[0].name, url: '../lightkeeper/sims/' + m.file + '#sim=' + l[0].sim + '&mode=explore&from=' + id } : null; }
+  function rating(t) {
+    var L = S.life(), st = S.starsOf(t);
+    return head(S.TOPICS[t], '<a href="#topic/' + t + '">' + Art.topic(t) + S.TOPICS[t] + '</a>', '', true).replace('<h1 tabindex="-1">' + S.TOPICS[t], '<h1 tabindex="-1">Rate your confidence') +
+      '<main class="wrap" id="main"><section class="panel pad rt"><ol class="ky">' + LV.map(function (w, i) { return '<li><b class="r' + (i < 2 ? 'low' : i === 2 ? 'mid' : 'high') + '">' + (i + 1) + '</b>' + w + '</li>'; }).join('') + '</ol>' +
+      st.map(function (s) { return '<div class="rr"><b>' + esc(S.name(s.id)) + '</b>' + rate(L[s.id].level, s.id, true) + '</div>'; }).join('') + '<div class="end">' + link('#home', 'Done' + I('arrow'), 'gold') + '</div></section></main>';
+  }
+
+  /* ---- result ---- */
+  function pips(marks, of) { var h = ''; for (var i = 0; i < of; i++) h += '<i class="' + (marks[i] ? 'y' : i < marks.length ? '' : 'skip') + '">' + (marks[i] ? I('tick') : '') + '</i>'; return h; }
+  function change(id, b) {
+    var L = S.life()[id], story = S.story(), a = story ? (L.stage === 2 ? 'an ' : 'a ') : '', nm = (story ? CosmosStars.STAGES : CosmosStars.PLAIN)[L.stage].toLowerCase(), next = L.due && !L.fading ? 'Next review ' + S.date(L.due) : '';
+    if (b.fading && !L.fading) return ['up', story ? 'Restored' : 'Strong again', next];
+    if (b.fading) return ['', 'Review still due', S.name(id) + (story ? ' is still lit' : ' stays strong until then')];
+    if (L.stage > b.stage && L.stage > 1) return ['up', 'Now ' + a + nm, L.stage === 3 ? next : S.RULES.strong + '% makes it ' + (story ? 'a main-sequence star' : 'strong')];
+    if (b.full) return ['', 'Practice', 'Two checks already done today'];
+    if (L.stage === 3) return ['', story ? 'Main-sequence star' : 'Strong', next];
+    if (L.stage === 2) return ['', 'Still ' + a + nm, S.RULES.strong + '% makes it ' + (story ? 'a main-sequence star' : 'strong')];
+    return ['', story ? 'Not lit yet' : 'Started', CosmosStars.lightMark(S.target()) + '% ' + (story ? 'lights this star' : 'moves it on')];
+  }
+  function result() {
+    var r = S.last; if (!r) try { r = S.last = JSON.parse(sessionStorage.getItem('cs-last-' + S.id)); } catch (e) {}
+    if (!r) { location.replace('#home'); return ''; }
+    var L = S.life(), one = r.star && r.type === 'check', lost = r.pts.filter(function (p) { return p.lost; }), next, side = '', big = '', isCheck = r.type === 'check' || r.type === 'mixed';
+    var weak = isCheck ? lost.filter(function (p) { return S.mine.weak.some(function (w) { return w.pt === p.pt; }); }).slice(0, 3) : [];
+    var name = r.type === 'mixed' ? 'Mixed review' : r.type === 'improve' ? S.point(r.pt) : S.name(r.star);
+    if (weak.length) {
+      var w = weak[0], x = S.improve(w);
+      big = '<p class="lab">Most marks lost</p><h2>' + esc(S.point(w.pt)) + '</h2><p class="why">' + (w.of === 1 ? '1 mark lost' : w.lost + ' of ' + w.of + ' marks lost') + (r.type === 'mixed' ? ' · ' + esc(S.name(w.star)) : '') + '</p>' + gold(x);
+    } else {
+      var again = r.type !== 'check' && r.type !== 'mixed' && r.star && !(L[r.star].stage === 3 && !L[r.star].fading) && !L[r.star].full;
+      next = again ? S.task(L[r.star].fading ? 'review' : 'check', r.star, L[r.star].failed ? 'missed' : L[r.star].stage === 2 ? 'raise' : '') : S.tasks().filter(function (z) { return z.star !== r.star; })[0];
+      if (again && r.type === 'improve') next.title = next.title.replace(/^(Review|Check) /, 'Check ') + ' again';
+      big = '<p class="lab">Next</p><h2>' + esc(next.title) + '</h2><p class="why">' + esc(next.why) + (next.len ? '<br>' + esc(next.len) : '') + '</p>' + gold(next);
+    }
+    if (r.type === 'mixed') side = '<h3>' + (S.story() ? 'Your three stars' : 'Your three key ideas') + '</h3><ul class="pts">' + r.stars.map(function (s) { var c = S.lastCheck(s), ch = change(s, r.before[s]); return '<li><a href="#star/' + s + '">' + Art.stage(L[s]) + '<span><b>' + esc(S.name(s)) + '</b><span>' + ch[1] + (ch[2] && ch[0] ? ' · ' + ch[2] : '') + '</span></span><b class="sc">' + c.got + '/' + c.of + '</b>' + I('go') + '</a></li>'; }).join('') + '</ul>';
+    var rest = r.type === 'mixed' ? weak.slice(1) : r.pts;
+    if (r.type === 'learn') side = '';
+    else if (r.type !== 'improve' && rest.length) side += '<h3>' + (r.type === 'mixed' ? 'Also worth improving' : 'Marks for each part') + '</h3><ul class="pts">' + rest.map(function (p) {
+      var m = []; for (var i = 0; i < p.of; i++) m.push(i < p.of - p.lost);
+      var inner = '<span><b>' + esc(S.point(p.pt)) + '</b></span><span class="pips">' + pips(m, p.of) + '</span><b class="sc">' + (p.of - p.lost) + '/' + p.of + '</b>', can = isCheck && p.lost && S.mine.weak.some(function (w) { return w.pt === p.pt; });
+      return '<li>' + (can ? '<button data-run="' + put(S.improve(p).run) + '" aria-label="Improve ' + esc(S.point(p.pt)) + ', ' + (p.of - p.lost) + ' of ' + p.of + '">' + inner + I('go') + '</button>' : '<div>' + inner + '<svg class="ic"></svg></div>') + '</li>'; }).join('') + '</ul>';
+    if (r.type === 'improve') { var more = S.mine.weak.filter(function (z) { return z.star === r.star; }); if (more.length) side = '<h3>Also worth improving</h3><ul class="pts">' + more.slice(0, 2).map(function (p) { return '<li><button data-run="' + put(S.improve(p).run) + '"><span><b>' + esc(S.point(p.pt)) + '</b></span><b class="sc">' + p.lost + ' of ' + p.of + ' marks lost</b>' + I('go') + '</button></li>'; }).join('') + '</ul>'; }
+    var ch = one ? change(r.star, r.before[r.star]) : null, sum = r.type === 'learn' ? '<p class="score wd">Finished</p>' : '<p class="score" aria-label="' + r.got + ' out of ' + r.of + '">' + r.got + '/' + r.of + '</p><div class="pips big n' + r.of + '" aria-hidden="true">' + pips(r.marks, r.of) + '</div>';
+    return head(esc(name), '<span>' + ({ check: S.W.check(), mixed: '', improve: 'Improving', learn: 'Learn', practise: 'Practice' }[r.type]) + '</span>') + '<main class="wrap" id="main"><section class="panel result"><div class="sum">' + sum +
+      (ch ? '<div class="ch ' + ch[0] + '">' + Art.night(L[r.star], ch[0]) + '<div><h2>' + ch[1] + '</h2><p>' + esc(ch[2]) + '</p></div></div>' : '') + '</div>' + (r.stop ? '<p class="stop">Stopped after ' + r.marks.length + ' questions, because a pass was out of reach</p>' : '') +
+      '<div class="dn' + (side ? '' : ' solo') + '"><div class="mn">' + big + '</div>' + (side ? '<div class="sd">' + side + '</div>' : '') + '</div><div class="end">' + (one ? link('#star/' + r.star, esc(S.name(r.star)), 'quiet') : '') + link('#home', 'Finish', 'line') + '</div></section></main>';
+  }
+
+  /* ---- lists ---- */
+  function list(title, items) { return head(title, '', '', true) + '<main class="wrap" id="main"><section class="panel pad"><ul class="big">' + items.map(function (x) { return '<li><a href="' + x.go + '">' + x.ic + '<span><b>' + esc(x.n) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + '</span>' + (x.r || '') + I('go') + '</a></li>'; }).join('') + '</ul></section></main>'; }
+  function examsPage(t) {
+    if (t) return list('Exam questions', S.starsOf(t).map(function (s) { var g = 0, o = 0; S.onStar(s.id).forEach(function (r) { if (r.kind === 'Exam question') { g += r.got; o += r.of; } }); return { go: S.examUrl(s.id), ic: Art.stage(S.life()[s.id]), n: S.name(s.id), d: o ? g + ' of ' + o + ' marks' : 'None tried yet' }; })).replace('<div class="tt">', '<nav class="trail"><a href="#exams">' + I('back') + 'All topics</a></nav><div class="tt">').replace('>Exam questions</h1>', '>Exam questions: ' + S.TOPICS[t] + '</h1>');
+    var l = []; for (var i = 1; i <= 8; i++) { var m = S.topic(i).exam; l.push({ go: '#exams/' + i, ic: Art.topic(i), n: S.TOPICS[i], d: m.got != null ? m.got + ' of ' + m.answers + ' marks' : 'None tried yet', r: box(m, S.TOPICS[i]) }); }
+    return list('Exam questions', l);
+  }
+  function labs() { return list('Labs', S.LABS.map(function (l) { var b = S.base.labs[l.t]; return { go: '../lightkeeper/sims/' + l.f, ic: Art.topic(l.t), n: l.n, d: b ? 'Best check ' + b[0] + '/' + b[1] : 'Not tried yet' }; })); }
+  function skills() { return list('Skills', S.SKILLS.map(function (n, i) { var k = S.base.skills[i]; return { go: '../lightkeeper/skills/index.html', ic: I('skill'), n: n, d: k ? 'Mk ' + ['', 'I', 'II', 'III'][k] + ' reached' : 'Not started' }; })); }
+
+  /* ---- pop-ups and menus ---- */
+  var back = null;
+  function shut() { var v = $('.veil'), m = $('.menu'); if (v) v.remove(); if (m) { m.previousElementSibling.setAttribute('aria-expanded', 'false'); m.remove(); } if ((v || m) && back && document.contains(back)) back.focus(); return !!(v || m); }
+  function pop(title, inner, foot) { shut(); back = document.activeElement; var d = document.createElement('div'); d.className = 'veil'; d.innerHTML = '<div class="pop" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2><div class="pb">' + inner + '</div><div class="pfoot">' + (foot || '<span></span><button class="blue" data-act="shut">Done</button>') + '</div></div>'; document.body.appendChild(d); (d.querySelector('[aria-checked=true]') || d.querySelector('button')).focus(); }
+  function targetPop() { pop('Target grade', '<div class="grades" role="radiogroup" aria-label="Target grade">' + [4, 5, 6, 7, 8, 9].map(function (g) { return '<button role="radio" data-grade="' + g + '" aria-checked="' + (S.mine.target === g) + '"><b>' + g + '</b><span>' + (S.story() ? 'Stars light' : 'Moves on') + ' at ' + CosmosStars.lightMark(g) + '%</span></button>'; }).join('') + '</div>'); }
+  function resultsPop(id) {
+    var l = S.onStar(id).reverse(), L = S.life()[id];
+    pop(S.name(id), (L.due && !L.fading ? '<p class="nr">Next review ' + S.date(L.due) + '</p>' : '') + (l.length ? '<ul class="hist">' + l.map(function (r) { return '<li><span>' + S.date(r.t) + '</span><b>' + (r.kind === 'Star check' ? S.W.check() : r.kind === 'Teacher exam' ? 'Teacher marks' : r.kind) + '</b><span class="n">' + r.got + '/' + r.of + '</span></li>'; }).join('') + '</ul>' : '<p>No results yet</p>'));
+  }
+  function menu(b, inner) { var was = b.getAttribute('aria-expanded') === 'true'; shut(); if (was) return; back = b; b.setAttribute('aria-expanded', 'true'); b.insertAdjacentHTML('afterend', '<div class="menu">' + inner + '</div>'); $('.menu a,.menu button').focus(); }
+  function meMenu(b) {
+    menu(b, '<button data-act="target"><span>Target grade</span><b>' + (S.mine.target || '–') + '</b></button><button data-act="story" role="switch" aria-checked="' + S.story() + '"><span>Story</span><span class="sw"></span></button><p>Demo students</p>' +
+      StudentDemo.ORDER.map(function (k) { var w = StudentDemo.WHO[k]; return '<button data-who="' + k + '"' + (k === S.id ? ' aria-current="true"' : '') + '><span>' + w.name + '</span><small>' + w.label + '</small></button>'; }).join('') + '<button data-act="reset"><span>Start ' + S.who + ' again</span></button>');
+  }
+
+  /* ---- which page ---- */
+  var shown = null;
+  function draw() {
+    var h = location.hash.slice(1).split('/'), p = h[0] || 'home', a = h[1], out, on = 'topics'; runs = [];
+    if (Stu.starting) { bar('topics'); $('#page').innerHTML = '<main class="wrap run" id="main"><section class="panel card load" aria-busy="true" aria-label="Loading"><i></i><i></i><i></i></section></main>'; return; }
+    if (p === 'run') { if (!Run.now() && !Run.resume()) { location.replace('#home'); return; } if (Stu.starting) return draw(); out = Run.draw(); }
+    else { if (Run.now()) Run.leave();
+      if (p === 'topics') out = topics(); else if (p === 'topic' && S.TOPICS[+a]) out = topic(+a); else if (p === 'star' && S.by[a]) out = star(a); else if (p === 'rate' && S.TOPICS[+a]) out = rating(+a); else if (p === 'result') out = result();
+      else if (p === 'exams') { out = examsPage(+a); on = 'exams'; } else if (p === 'labs') { out = labs(); on = 'labs'; } else if (p === 'skills') { out = skills(); on = 'skills'; } else { out = home(); on = 'home'; } }
+    bar(on); document.body.className = 'p-' + p + (S.story() ? '' : ' plain'); $('#page').innerHTML = out;
+    if (p === 'run') Run.fit();
+    if (shown !== location.hash) { scrollTo(0, 0); shown = location.hash; }
+    if (p === 'home' || p === '') { var t = S.tasks()[0]; if (t.run) (t.run.stars || [t.run.star]).forEach(function (s) { S.load(S.by[s].t).catch(function () {}); }); }
+    if (p === 'star') S.load(S.by[a].t).catch(function () {});
+  }
+  document.addEventListener('click', function (e) {
+    var x = e.target;
+    if (x.classList.contains('veil')) return shut();
+    var b = x.closest('button,a'), m = x.closest('.menu');
+    if (!b || !m && !b.closest('.me')) { if ($('.menu') && !m) shut(); }
+    if (x.closest('#ltDrawer')) return setTimeout(function () { try { var r = JSON.parse(localStorage.getItem('lk-rate5')); if (r && JSON.stringify(r) !== JSON.stringify(S.mine.ratings)) { S.mine.ratings = r; S.save(); if (!Run.now()) draw(); } } catch (z) {} });
+    if (!b || b.closest('.card')) { if (b && b.dataset.act === 'reload') location.reload(); return; }
+    var d = b.dataset, act = d.act;
+    if (m && b.tagName === 'A') shut();
+    if (d.run != null) return Run.start(runs[+d.run]);
+    if (d.rate) { var k = S.by[d.key]; k.pts.forEach(function (p) { S.mine.ratings[p] = +d.rate; }); S.save(); try { localStorage.setItem('lk-rate5', JSON.stringify(S.mine.ratings)); } catch (z) {}
+      b.closest('.rate').querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
+    if (d.step) { S.mine.open = { star: d.star, step: b.getAttribute('aria-expanded') === 'true' ? '' : d.step }; S.save(); draw(); var f = document.querySelector('[data-step=' + d.step + ']'); if (f) f.focus({ preventScroll: true }); return; }
+    if (d.grade) { S.mine.target = +d.grade; S.save(); document.querySelectorAll('[data-grade]').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
+    if (d.who) { S.setWho(d.who); location.href = location.pathname + '#home'; return location.reload(); }
+    if (act === 'resume') { if (location.hash === '#run') draw(); else location.hash = '#run'; }
+    if (act === 'reload') location.reload();
+    if (act === 'tools') { shut(); LKT.open(0); }
+    if (act === 'me') meMenu(b);
+    if (act === 'nav') menu(b, $('.nav').innerHTML);
+    if (act === 'target') targetPop();
+    if (act === 'results') resultsPop(d.star);
+    if (act === 'story') { S.setStory(!S.story()); location.href = location.pathname + location.hash; location.reload(); }
+    if (act === 'reset') { S.reset(); location.href = location.pathname + '#home'; location.reload(); }
+    if (act === 'shut') { shut(); draw(); }
+    if (act === 'fold') { var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.parentNode.classList.toggle('open', o); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !document.body.classList.contains('lt-open')) { var v = $('.veil'); if (shut() && v) draw(); return; }
+    var box = $('.veil .pop,.menu'); if (!box) return;
+    var l = [].slice.call(box.querySelectorAll('button,a')), i = l.indexOf(document.activeElement);
+    var step = e.key === 'Tab' ? (e.shiftKey ? -1 : 1) : /^Arrow(Down|Right)$/.test(e.key) ? 1 : /^Arrow(Up|Left)$/.test(e.key) ? -1 : 0; if (!step) return; e.preventDefault(); l[(i + step + l.length) % l.length].focus();
+  });
+  addEventListener('hashchange', function () { shut(); draw(); var h = $('#page h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });
+  document.addEventListener('DOMContentLoaded', draw);
+  return { draw: draw };
+})();

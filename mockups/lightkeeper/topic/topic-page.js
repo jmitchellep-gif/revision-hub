@@ -163,11 +163,11 @@ function checkLen(d){ return d.state === "fading" ? "5 questions" : "10 question
 function nextStep0(s){
   var d = DEMO[s.id], xn = VIEWS.parts(s.id).length;
   if (d.state === "rescue") return {why: "Last Star check: 5 of 10. Most slips were on " + d.miss + ".", btn: "Fix it in the lab", note: hasLab(s) ? "Opens " + s.lab[0].name + " in Learn mode, then a Star check." : "", or: ["Read the key idea card", "Spot the error"]};
-  if (d.state === "fading") return {why: STORY ? "This star is fading. A short Star check keeps it bright." : "Needs review. A short Star check keeps it strong.", btn: "Start Star check", note: checkLen(d), or: ["Learn first", "Try an exam question"]};
-  if (d.state === "lit" && !d.due) return {why: (STORY ? "Lit." : STAGE[2] + ".") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : STAGE[3].toLowerCase()) + ".", btn: "Start Star check", note: checkLen(d), or: ["Try an exam question", "Learn first"]};
+  if (d.state === "fading") return {why: STORY ? "This star is fading. A short Star check keeps it bright." : "Needs review. A short Star check keeps it strong.", btn: "Start the check", note: checkLen(d), or: ["Learn first", "Try an exam question"]};
+  if (d.state === "lit" && !d.due) return {why: (STORY ? "Lit." : STAGE[2] + ".") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : STAGE[3].toLowerCase()) + ".", btn: "Start the check", note: checkLen(d), or: ["Try an exam question", "Learn first"]};
   if (d.state === "lit") return {why: (d.due ? "Next review " + d.due + "." : (STORY ? "Lit." : STAGE[2] + ".") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : STAGE[3].toLowerCase()) + ".") + " Push it further with a real exam question.", btn: "Try an exam question", note: xn + " to choose from", or: ["Spot the error", "Open the lab"]};
-  if (d.state === "tried") return {why: "Started. A Star check at " + CosmosStars.lightMark(targetOf()) + "% " + (STORY ? "lights it." : "moves it to " + STAGE[2] + "."), btn: "Start Star check", note: checkLen(d), or: ["Learn first", "Open the lab"]};
-  return {why: (STORY ? "Not lit yet." : "Not started.") + " A first Star check shows where you are.", btn: "Start Star check", note: checkLen(d), or: ["Learn first", "Open the lab"]};
+  if (d.state === "tried") return {why: "Started. A Star check at " + CosmosStars.lightMark(targetOf()) + "% " + (STORY ? "lights it." : "moves it to " + STAGE[2] + "."), btn: "Start the check", note: checkLen(d), or: ["Learn first", "Open the lab"]};
+  return {why: (STORY ? "Not lit yet." : "Not started.") + " A first Star check shows where you are.", btn: "Start the check", note: checkLen(d), or: ["Learn first", "Open the lab"]};
 }
 
 function labUrl(l, mode, id){ return PAGE.lab && l ? '../sims/' + PAGE.lab.file + '#sim=' + l.sim + '&mode=' + mode + '&from=' + id : '#' + id + '/lab'; }
@@ -177,7 +177,7 @@ function act(s, what){
   var id = s.id;
   return {
     "Fix it in the lab": labUrl(s.lab[0], "learn", id), "Open the lab": labUrl(s.lab[0], "explore", id),
-    "Start Star check": checkUrl(id, "check"),
+    "Start the check": checkUrl(id, "check"),
     "Learn first": "#" + id + "/learn", "Read the key idea card": "#" + id + "/learn",
     "Spot the error": "#" + id + "/spot", "Try an exam question": "#" + id + "/exam"
   }[what] || "#" + id;
@@ -277,7 +277,7 @@ function renderStar(id){
         '</section>') +
       '<section class="box"><h2>' + ic("check") + 'Star check</h2>' +
         '<p>' + checkLen(d) + '.' + (d.stage < 2 ? ' ' + (STORY ? 'Lights' : STAGE[2]) + ' at ' + LIGHT + '%.' : '') + '</p>' +
-        '<div class="acts">' + (n.btn === "Start Star check" ? '' : s.check.questions ? '<a class="btn" href="' + checkUrl(s.id, "check") + '">Start Star check</a>' : ucBtn("Start Star check", "Star check: " + s.name)) + '</div></section>' +
+        '<div class="acts">' + (n.btn === "Start the check" ? '' : s.check.questions ? '<a class="btn" href="' + checkUrl(s.id, "check") + '">Start the check</a>' : ucBtn("Start the check", "Star check: " + s.name)) + '</div></section>' +
       '<section class="box wide"><h2>' + ic("spot") + 'Spot the error</h2><p>' + s.practice + ' worked answers, each with one mistake to find and fix.</p>' +
         '<div class="acts">' + (s.practice ? '<a class="btn" href="' + checkUrl(s.id, "spot") + '">Spot the error</a>' : ucBtn("Spot the error", "Spot the error: " + s.name)) + '</div></section>' +
       '<section class="box wide"><h2>' + ic("paper") + 'Exam questions</h2>' +

@@ -1,0 +1,78 @@
+/* Four made-up students for the student view, one for each moment in docs/student-view-brief.md. No real names or results.
+   Dates count back from today, so the page never looks out of date. */
+window.StudentDemo = (function () {
+  'use strict';
+  var DAY = 86400000;
+  var WHO = {
+    chloe: { name: 'Chloe', label: 'A normal 20 minutes', target: 6, old: 'discovering' },
+    sam: { name: 'Sam', label: 'First visit', target: null, old: 'new' },
+    leo: { name: 'Leo', label: 'Back after a week', target: 7, old: 'halfway' },
+    maya: { name: 'Maya', label: 'Night before a test', target: 7, old: 'ready' }
+  };
+  /* For each topic: stages out along its stars (0 not started, 1 tried, 2 igniting, 3 main-sequence, F main-sequence and fading),
+     exam questions as [% , marks on each star], the teacher's test as [%, days ago], and ratings (0 = not rated) */
+  var DATA = {
+    chloe: [
+      ['2233222322223F22', [64, 2], [58, 11], [4, 4, 5, 4, 3, 4, 4, 4, 5, 4, 3, 4, 4, 3, 3, 3]],
+      ['322232223222', [71, 2], [66, 11], [4, 3, 4, 3, 3, 3, 4, 3, 3, 4, 4, 3]],
+      ['2223222232', [48, 2], [35, 42], [4, 5, 4, 4, 5, 4, 4, 4, 4, 4]],
+      ['22100000', [50, 4], null, [3, 2, 2, 0, 0, 0, 0, 0]],
+      ['0000000000', null, null, []], ['00000000', null, null, []],
+      ['333223332', [83, 3], [81, 25], [5, 4, 4, 5, 4, 5, 4, 5, 4]],
+      ['000000000', null, null, []]],
+    sam: ['0000000000000000', '000000000000', '0000000000', '00000000', '0000000000', '00000000', '000000000', '000000000'].map(function (x) { return [x, null, null, []]; }),
+    leo: [
+      ['3322232223223F22', [68, 2], [71, 32], [4, 4, 4, 5, 4, 4, 3, 4, 4, 4, 4, 4, 3, 4, 4, 3]],
+      ['322221100000', [55, 2], [47, 32], [4, 3, 3, 2, 3, 2, 2, 0, 0, 0, 0, 0]],
+      ['0000000000', null, null, []], ['22310000', [62, 4], null, [4, 3, 4, 2, 0, 0, 0, 0]],
+      ['0000000000', null, null, []], ['00000000', null, null, []],
+      ['3FF323322', [77, 3], [74, 18], [5, 4, 4, 4, 3, 4, 4, 3, 3]],
+      ['000000000', null, null, []]],
+    maya: [
+      ['2232212212322112', [59, 2], [54, 25], [4, 4, 4, 3, 3, 4, 3, 3, 4, 3, 2, 4, 3, 2, 3, 3]],
+      ['332322332233', [74, 2], [70, 18], [4, 4, 4, 4, 3, 4, 4, 4, 5, 4, 4, 4]],
+      ['3223223222', [66, 2], [69, 39], [4, 4, 3, 4, 4, 4, 3, 3, 4, 4]],
+      ['33233222', [81, 3], [78, 25], [5, 4, 4, 4, 4, 4, 4, 3]],
+      ['2211000000', [44, 4], null, [3, 3, 2, 2, 0, 0, 0, 0, 0, 0]], ['00000000', null, null, []],
+      ['333333233', [86, 3], [84, 53], [5, 5, 4, 5, 4, 5, 4, 5, 5]],
+      ['210000000', null, null, [4, 2, 0, 0, 0, 0, 0, 0, 0]]]
+  };
+  /** The same number every time for the same words. */
+  function pick(words, n) { var v = 7; for (var i = 0; i < words.length; i++) v = (v * 31 + words.charCodeAt(i)) % 99991; return v % n; }
+  function weekday(t) { var d = new Date(t + 8 * 3600000).getUTCDay(); return t - (d === 0 ? 2 : d === 6 ? 1 : 0) * DAY; }
+
+  function build(id, stars, now) {
+    var w = WHO[id], out = { id: id, name: w.name, target: w.target, results: [], ratings: {}, test: null }, seen = {};
+    function add(star, ago, kind, got, of, more) {
+      var r = { id: 'd' + out.results.length, star: star, t: now - ago * DAY, kind: kind, got: got, of: of, auto: kind !== 'Teacher exam' };
+      for (var k in more || {}) r[k] = more[k];
+      out.results.push(r);
+    }
+    stars.forEach(function (s) {
+      var j = seen[s.t] = (seen[s.t] == null ? 0 : seen[s.t] + 1), T = DATA[id][s.t - 1], c = T[0][j], k = pick(id + s.id, 97), of, first, back = [1, 4, 11, 41];
+      if (c === '1') add(s.id, 3 + k % 12, 'Star check', k % 2 ? 3 : 2, 10);
+      if (c === '2') { of = k % 2 ? 10 : 5; add(s.id, 6 + k % 30, 'Star check', Math.round(of * [.5, .6, .6, .7, .8][k % 5]), of); }
+      if (c === '3') { first = [12.4, 13.4, 16.4, 20.4, 24.4][k % 5]; add(s.id, first, 'Star check', 9 + k % 2, 10); back.filter(function (d) { return d < first; }).forEach(function (d, i) { add(s.id, first - d, 'Star check', i % 2 ? 5 : 4, 5); }); }
+      if (c === 'F') {
+        if (id === 'chloe') { add(s.id, 13.4, 'Star check', 9, 10); add(s.id, 12.4, 'Star check', 4, 5); add(s.id, 4.2, 'Star check', 2, 5); }
+        else { first = 20.4 + k % 3; add(s.id, first, 'Star check', 9, 10); add(s.id, first - 1, 'Star check', 5, 5); add(s.id, first - 4, 'Star check', 4, 5); }     // the next review came round while they were away
+      }
+      if (T[3][j]) s.pts.forEach(function (p) { out.ratings[p] = T[3][j]; });
+    });
+    /* exam questions and the teacher's test: marks shared out so the topic comes to the percentage above */
+    DATA[id].forEach(function (T, i) {
+      var mine = stars.filter(function (s) { return s.t === i + 1; }), run = 0, sum = 0;
+      if (T[1]) mine.filter(function (s, j) { return T[0][j] !== '0' && T[0][j] !== 'F'; }).forEach(function (s, j) {
+        for (var n = 0; n < (T[1][1] > 2 ? T[1][1] : 1); n++) { run += 2; var want = Math.round(run * T[1][0] / 100), g = Math.max(0, Math.min(2, want - sum)); sum += g;
+          add(s.id, 4 + pick(id + s.id + n, 40) + n * 9, 'Exam question', g, 2, { part: s.id + '-' + n, auto: (j + n) % 4 !== 3 }); }
+      });
+      if (T[2]) { run = 0; sum = 0; var t = weekday(now - T[2][1] * DAY);
+        mine.forEach(function (s) { run += 2; var want = Math.round(run * T[2][0] / 100), g = Math.max(0, Math.min(2, want - sum)); sum += g; add(s.id, (now - t) / DAY, 'Teacher exam', g, 2, { name: 'Test' }); }); }
+    });
+    if (id === 'maya') out.test = { topic: 1, t: now + DAY };
+    out.labs = { chloe: { 7: [8, 10] }, sam: {}, leo: { 7: [9, 10], 1: [7, 10] }, maya: { 7: [10, 10], 1: [6, 10], 2: [8, 10] } }[id];
+    out.skills = { chloe: [2, 0, 1, 0], sam: [0, 0, 0, 0], leo: [2, 1, 1, 1], maya: [3, 2, 1, 2] }[id];
+    return out;
+  }
+  return { WHO: WHO, ORDER: ['chloe', 'sam', 'leo', 'maya'], build: build };
+})();

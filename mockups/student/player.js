@@ -1,0 +1,284 @@
+/* Runs a set of steps, one on screen at a time: a Star check, a mixed review, practice, a lesson, or improving one weak point.
+   A step is a question (k 'q'), a key idea ('idea') or a worked example ('ex'). A set left half way is kept until the tab closes. */
+window.Run = (function () {
+  'use strict';
+  var M = LKMark, T = QText, KEY = function () { return 'cs-run-' + Stu.id; }, run = null, items = {};
+  var A = 'ABCDEFGH';
+  function esc(s) { return T.esc(s); }
+  /** Text with an equation in it: the equation stays on one line wherever it fits. */
+  function eq(s, v) {
+    return String(s).split(/(?<=[.:;,?])\s+/).map(function (c) {
+      if (/ = /.test(c) && c.length <= 40) return '<span class="eqn">' + T.rich(c, v) + '</span>';
+      return T.rich(/ = /.test(c) ? c.replace(/ ([=÷×−+]) /g, '\u00a0$1\u00a0') : c, v);
+    }).join(' ');
+  }
+  /** Worked steps, one to a line, lined up on =. */
+  function working(steps, v) {
+    return '<div class="work">' + steps.map(function (l) {
+      l = String(l); var i = /^\s*= /.test(l) ? l.indexOf('=') : l.indexOf(' = ') + 1;
+      if (!i && !/^\s*= /.test(l) || /, (so|and|because|which) /.test(l)) return '<span class="say">' + eq(l, v) + '</span>';
+      return '<span class="lhs">' + T.rich(l.slice(0, i).trim(), v) + '</span><span class="weq">=</span><span class="rhs">' + T.rich(l.slice(i + 1).trim(), v) + '</span>';
+    }).join('') + '</div>';
+  }
+
+  /* ---- starting ---- */
+  function held() {
+    if (run) return run.over ? null : run;
+    try { var r = JSON.parse(sessionStorage.getItem(KEY())); return r && !r.over ? r : null; } catch (e) { return null; }
+  }
+  function keep() { try { if (run && !run.over) sessionStorage.setItem(KEY(), JSON.stringify(run)); else sessionStorage.removeItem(KEY()); } catch (e) {} }
+  function pool(s) {
+    var d = LK_QUESTIONS[Stu.SLUGS[Stu.by[s].t]]; if (d !== items[Stu.by[s].t]) items[Stu.by[s].t] = d;
+    return d.items;
+  }
+  function find(q) { return pool(q.star).filter(function (i) { return i.id === q.id; })[0]; }
+  function stars(o) { return o.stars || [o.star]; }
+  function ready(o) { return Promise.all(stars(o).map(function (s) { return Stu.load(Stu.by[s].t); })); }
+  function q(it, v) { return { k: 'q', id: it.id, star: it.star, pt: it.spec, v: v == null ? Math.floor(Math.random() * 1000) : v }; }
+  function check(s, n) { return M.buildCheck(pool(s), s, Stu.by[s].pts, { length: n }).map(function (x) { return q(x.item, x.variant); }); }
+  function make(o) {
+    var r = { type: o.type, star: o.star, stars: o.stars, pt: o.pt, pos: 0, resp: {}, done: {}, part: {}, order: {}, at: Date.now() }, s = o.star;
+    if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); r.need = Stu.life()[s].fading ? Stu.RULES.review : CosmosStars.lightMark(Stu.target()); }
+    if (o.type === 'mixed') r.steps = M.shuffle([].concat.apply([], o.stars.map(function (x) { return check(x, 5); })));
+    if (o.type === 'learn') r.steps = [].concat.apply([], Stu.by[s].pts.map(function (p) { return [{ k: 'idea', pt: p, star: s }, { k: 'ex', pt: p, star: s }]; }));
+    if (o.type === 'practise') r.steps = M.shuffle(pool(s).filter(function (i) { return i.star === s && (i.type === 'spot' || (i.use || []).indexOf('practice') >= 0); })).slice(0, 5).map(function (i) { return q(i); });
+    if (o.type === 'improve') {
+      var miss = (o.missed || []).map(function (x) { return { m: x, it: pool(s).filter(function (i) { return i.id === x.id; })[0] }; }).filter(function (x) { return x.it; });
+      var used = {}, fam = function (i) { return i.id.replace(/[abc]$/, ''); }; miss.forEach(function (x) { used[fam(x.it)] = 1; });
+      var easy = M.shuffle(pool(s).filter(function (i) { return i.star === s && i.spec === o.pt && i.type !== 'spot'; })).sort(function (a, b) { return a.level - b.level; }), two = [];
+      easy.forEach(function (i) { if (two.length < 2 && !used[fam(i)] && !two.some(function (z) { return (z.not_with || []).indexOf(fam(i)) >= 0 || (i.not_with || []).indexOf(fam(z)) >= 0; })) { used[fam(i)] = 1; two.push(i); } });
+      /* the question they missed comes back last, with changed numbers where it has them (John) */
+      var last = miss.filter(function (x) { return (x.it.variants || []).length > 1; })[0] || miss[0];
+      r.steps = [{ k: 'idea', pt: o.pt, star: s }, { k: 'ex', pt: o.pt, star: s }].concat(two.map(function (i) { return q(i); }));
+      if (last) { var n = (last.it.variants || []).length, b = q(last.it, n > 1 ? (last.m.v % n) + 1 + Math.floor(Math.random() * (n - 1)) : last.m.v); b.again = true; r.steps.push(b); }
+      r.missed = o.missed;
+    }
+    return r;
+  }
+  function start(o) { run = null; Stu.starting = true; location.hash = '#run'; ready(o).then(function () { Stu.starting = false; run = make(o); keep(); show(); }).catch(lost); show(); }
+  function resume() { run = held(); if (!run) return false; Stu.starting = true; ready({ stars: run.stars || [run.star] }).then(function () { Stu.starting = false; show(); }).catch(lost); return true; }
+  function lost() { Stu.starting = false; document.getElementById('page').innerHTML = '<main class="wrap" id="main"><section class="panel lost"><h1>The questions didn\'t load</h1><p>Check your connection.</p><button class="gold" data-act="reload">Try again</button></section></main>'; }
+  function title(r) { return { check: Stu.W.check() + ': ' + (r.star ? Stu.name(r.star) : ''), mixed: 'Mixed review', learn: 'Learn ' + (r.star ? Stu.name(r.star) : ''), practise: 'Practise ' + (r.star ? Stu.name(r.star) : ''), improve: r.pt ? Stu.point(r.pt) : '' }[r.type]; }
+
+  /* ---- marking ---- */
+  function scored() { return run.steps.map(function (s, i) { return s.k === 'q' && run.done[i] && !run.done[i].suggest ? { i: i, s: s, ok: run.done[i].ok } : null; }).filter(Boolean); }
+  function stopped() { return run.type === 'check' && M.shouldStop(scored().map(function (x) { return x.ok; }), run.steps.length, run.need); }
+  function ended() { return run.pos >= run.steps.length - 1 || stopped(); }
+  function answered(it, r, part) {
+    if (r == null) return false;
+    if (it.type === 'mcq') return true; if (it.type === 'multi') return r.length > 0;
+    if (it.type === 'twotier') return part === 2 ? r[1] != null : r[0] != null;
+    if (it.type === 'columns') return it.columns.every(function (c, k) { return r[k] != null; });
+    if (it.type === 'spot') return part === 2 ? r.fix != null : r.line != null;
+    if (it.type === 'numeric') return !!String(r.value || '').trim(); if (it.type === 'nuclide') return !!(r.A && r.Z);
+    return !!String(r).trim();
+  }
+  function unitOf(it, v) { return M.fill((it.unit && it.unit.show) || v.u || (it.unit && it.unit.accept && it.unit.accept[0]) || '', v); }
+  /** Why, in a sentence or two: what was wrong with this choice, then the physics. */
+  function reason(it, v, res, r) {
+    var why = [].concat(res.why || []).filter(Boolean), fb = it.feedback || '', say = [];
+    if (it.type === 'numeric' && !res.ok) {
+      if (res.numberOk && !res.unitOk) say.push('The number is right, but the unit is missing or wrong.');
+      else if (res.numberOk && !res.sfOk) say.push('The number is right, but not to ' + it.sf + ' significant figures.');
+      else if (res.unreadable) say.push("That isn't a number.");
+    }
+    if (it.type === 'spot' && !res.lineOk && (it.carried || []).indexOf((r || {}).line) >= 0) say.push('Line ' + (r.line + 1) + ' is wrong only because of line ' + (it.wrong + 1) + '.');
+    if (!res.ok) say = say.concat(why); else if (res.spelled) say.push('It\'s spelled ' + res.spelled + '.');
+    var long = M.fill(say.join(' '), v).length > 90 && !/\n/.test(fb);
+    if (fb && !long) say.push(fb);
+    return say.map(function (t) { return '<div class="r">' + T.fbRich(t, v) + '</div>'; }).join('');
+  }
+  /** Every reason this question could end with, so the space for the longest is kept from the start and nothing moves on marking. */
+  function reasons(it, v) {
+    var out = [reason(it, v, { ok: true }, {})], opts = function (l) { return (l || []).filter(function (o) { return !o.ok && o.why; }).map(function (o) { return M.fill(o.why, v); }); }, longest = function (l) { return l.sort(function (a, b) { return b.length - a.length; })[0]; };
+    if (it.type === 'mcq') opts(it.options).forEach(function (w) { out.push(reason(it, v, { ok: false, why: [w] }, {})); });
+    var sets = it.type === 'multi' ? [opts(it.options), opts(it.options), it.pick === 'all' ? opts(it.options) : []] : it.type === 'twotier' ? [opts(it.tier1.options), opts(it.tier2.options)] : it.type === 'columns' ? it.columns.map(function (c) { return opts(c.options); }) : it.type === 'spot' ? [opts(it.fix.options)] : [];
+    var mix = [[]]; sets.forEach(function (l) { mix = [].concat.apply([], mix.map(function (m) { return [m].concat(l.filter(function (w) { return m.indexOf(w) < 0; }).map(function (w) { return m.concat(w); })); })); });
+    mix.slice(1).forEach(function (m) { out.push(reason(it, v, { ok: false, lineOk: true, why: m }, {})); });
+    if (it.type === 'spot') (it.carried || []).forEach(function (n) { mix.forEach(function (m) { out.push(reason(it, v, { ok: false, lineOk: false, why: m }, { line: n })); }); });
+    if (it.type === 'numeric') out.push(reason(it, v, { ok: false, numberOk: true, unitOk: false }, {}));
+    if (it.type === 'typed') Object.keys(it.reject_why || {}).forEach(function (k) { out.push(reason(it, v, { ok: false, why: [it.reject_why[k]] }, {})); });
+    return out.filter(function (h, n) { return out.indexOf(h) === n; });
+  }
+  /** An answer that is wrong everywhere, for measuring the marked page. */
+  function wrongAnswer(it) {
+    var no = function (l) { return Math.max(0, l.findIndex(function (o) { return !o.ok; })); };
+    return { mcq: function () { return no(it.options); }, multi: function () { return it.options.map(function (o, n) { return o.ok ? -1 : n; }).filter(function (n) { return n >= 0; }).slice(0, 2); }, twotier: function () { return [no(it.tier1.options), no(it.tier2.options)]; },
+      columns: function () { return it.columns.map(function (c) { return no(c.options); }); }, spot: function () { return { line: it.wrong ? 0 : 1, fix: no(it.fix.options) }; }, numeric: function () { return { value: '8.88', unit: 'm' }; }, nuclide: function () { return { A: '1', Z: '9' }; }, typed: function () { return 'xxxxxxxx'; } }[it.type]();
+  }
+
+  /* ---- drawing one question ---- */
+  function order(key, n) { if (!run.order[key]) run.order[key] = M.shuffle(Array.from({ length: n }, function (_, i) { return i; })); return run.order[key]; }
+  function choices(i, list, f, picked, res, v, multi, off) {
+    return '<div class="answers" role="group">' + order(i + f, list.length).map(function (n, k) {
+      var o = list[n], on = multi ? (picked || []).indexOf(n) >= 0 : picked === n, c = '', mark = '';
+      if (res) {
+        if (on && o.ok || !on && o.ok) { c = ' right'; mark = Art.icon('tick'); } else if (on) { c = ' wrong'; mark = Art.icon('cross'); } else c = ' faded';
+        if (multi && !on && o.ok) mark = '<span class="missed">Missed</span>' + mark;
+      } else if (on) c = ' on';
+      return '<button class="ans' + c + (multi ? ' sq' : '') + '" data-f="' + f + '" data-i="' + n + '" aria-pressed="' + on + '"' + (res || off ? ' disabled' : '') + '><i>' + (multi ? (on ? Art.icon('tick') : '') : A[k]) + '</i><span class="t">' + eq(o.t, v) + '</span>' +
+        (mark ? '<span class="mk">' + mark + '<span class="sr">' + (c === ' right' ? 'Right answer' : 'Not right') + '</span></span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+  function given(it, v, r, res) {     // a typed answer after marking, and the right one under it
+    var mine, right;
+    if (it.type === 'numeric') { var u = unitOf(it, v); mine = esc(r && r.value || '') + ' ' + esc(it.unit && it.unit.ask ? r && r.unit || '' : u); right = T.fmtNum(res.answer, it.sf) + (u ? '&nbsp;' + esc(u) : ''); }
+    else if (it.type === 'nuclide') { mine = T.rich('[[' + (r && r.A || '?') + '|' + (r && r.Z || '?') + '|' + M.fill(it.symbol, v) + ']]'); right = T.rich('[[' + res.answer.A + '|' + res.answer.Z + '|' + M.fill(it.symbol, v) + ']]'); }
+    else { mine = esc(r || ''); right = esc(it.accept[0]); }
+    var row = function (c, t, m) { return '<div class="ans ' + c + '"><span class="t">' + t + '</span><span class="mk">' + Art.icon(m) + '<span class="sr">' + (c === 'right' ? 'Right answer' : 'Not right') + '</span></span></div>'; };
+    return '<div class="answers">' + (res.ok ? row('right', mine, 'tick') : (mine.replace(/&nbsp;|\s/g, '') && !res.skipped ? row('wrong', mine, 'cross') : '') + row('right', right, 'tick')) + '</div>';
+  }
+  function beside(fig, stem) { return stem + (fig ? '<div class="beside">' + fig : ''); }
+  function body(i) {
+    var s = run.steps[i], it = find(s), v = M.variantOf(it, s.v), r = run.resp[i], res = run.done[i] && !run.done[i].suggest ? run.done[i] : null, p = run.part[i], h = '';
+    var stem = '<h2 class="stem" data-check="question">' + eq(String(it.stem).replace(/^Spot the error\.\s*/, ''), v) + '</h2>', fig = it.graph ? '<div class="gfx">' + T.graph(it, v, it.type === 'columns' || it.type === 'twotier') + '</div>' : '';
+    if (it.type === 'mcq') h = choices(i, it.options, 'one', r, res, v);
+    if (it.type === 'multi') h = (/\bchoose\b/i.test(it.stem) ? '' : '<p class="pick">Choose ' + (it.pick === 'all' ? 'all that apply' : { 2: 'two', 3: 'three' }[it.pick] || it.pick) + '</p>') + choices(i, it.options, 'multi', r, res, v, true);
+    if (it.type === 'numeric' || it.type === 'typed' || it.type === 'nuclide') {
+      if (res) h = given(it, v, r, res);
+      else if (it.type === 'numeric') h = '<div class="type"><input class="big" data-f="value" inputmode="decimal" aria-label="Your answer" autocomplete="off" value="' + esc(r && r.value || '') + '">' + (it.unit && it.unit.ask ? '<input class="big unit" data-f="unit" placeholder="Unit" aria-label="Unit" autocomplete="off" value="' + esc(r && r.unit || '') + '">' : '<span class="u">' + esc(it.unit ? M.fill(it.unit.show || '', v) : '') + '</span>') + '</div>';
+      else if (it.type === 'typed') h = '<div class="type"><input class="big wide" data-f="text" aria-label="Your answer" autocomplete="off" spellcheck="false" placeholder="' + esc(it.answer_hint || '') + '" value="' + esc(r || '') + '"></div>';
+      else h = '<div class="type nucl"><span class="two"><input class="big" data-f="A" inputmode="numeric" aria-label="Top number" autocomplete="off" value="' + esc(r && r.A || '') + '"><input class="big" data-f="Z" inputmode="numeric" aria-label="Bottom number" autocomplete="off" value="' + esc(r && r.Z || '') + '"></span><b>' + esc(M.fill(it.symbol, v)) + '</b></div>';
+    }
+    if (it.type === 'columns') return beside(fig, stem) + '<div class="cols n' + it.columns.length + '">' + it.columns.map(function (c, k) { return '<div><h3>' + eq(c.q, v) + '</h3>' + choices(i, c.options, 'c' + k, r && r[k], res, v) + '</div>'; }).join('') + '</div>' + (fig ? '</div>' : '');
+    if (it.type === 'twotier') {
+      var two = p === 2 || res;
+      return beside(fig, stem) + '<div class="cols n2"><div><h3>' + eq(it.tier1.q, v) + '</h3>' + choices(i, it.tier1.options, 't1', r && r[0], res, v, false, two) + '</div><div>' + (two ? '<h3>' + eq(it.tier2.q, v) + '</h3>' + choices(i, it.tier2.options, 't2', r && r[1], res, v) : '') + '</div></div>' + (fig ? '</div>' : '');
+    }
+    if (it.type === 'spot') {
+      var lock = p === 2 || res;
+      return stem + '<div class="cols n2 spot"><div><h3>In which line was the error made?</h3><ol class="lines">' + it.lines.map(function (l, n) {
+        var on = r && r.line === n, c = '', mk = '', say = '';
+        if (res) { if (n === it.wrong) { c = on ? 'right' : 'truth'; mk = on ? 'tick' : ''; say = 'The error was made here'; } else if (on) { c = 'wrong'; mk = 'cross'; } else c = 'faded'; } else if (on) c = 'on';
+        var k = l.indexOf('= '), t = k < 0 ? '<span class="say">' + T.rich(l, v) + '</span>' : '<span class="lhs">' + T.rich(l.slice(0, k).trim(), v) + '</span><span class="weq">=</span><span class="rhs' + (M.fill(l.slice(k + 2), v).length > 24 ? '' : ' nw') + '">' + T.rich(l.slice(k + 2), v) + '</span>';
+        return '<li><button class="ln ' + c + '" data-f="line" data-i="' + n + '" aria-pressed="' + !!on + '"' + (lock ? ' disabled' : '') + '><i>' + (n + 1) + '</i>' + t + '<span class="mk">' + (say ? '<em>' + say + '</em>' : '') + (mk ? Art.icon(mk) : '') + '</span></button></li>';
+      }).join('') + '</ol></div><div>' + (lock ? '<h3>' + eq(it.fix.q, v) + '</h3>' + choices(i, it.fix.options, 'fix', r && r.fix, res, v) + (res ? '<div class="say on" role="status">' + reason(it, v, res, r) + '</div>' : '') : '') + '</div></div>';
+    }
+    return fig ? '<div class="cols fig">' + fig + '<div>' + stem + h + '</div></div>' : '<div class="one"><div class="qs">' + stem + '</div><div class="as">' + h + '</div></div>';
+  }
+  function lesson(s) {
+    var L = Stu.LEARN[s.pt];
+    if (s.k === 'idea') {
+      var fig = Art.figure(s.pt) || '<div class="pair"><div class="bad">' + Art.icon('cross') + '<div><h3>Common mistake</h3><p>' + eq(L.wrong) + '</p></div></div><div class="ok">' + Art.icon('tick') + '<div><h3>Do this instead</h3><p>' + eq(L.right) + '</p></div></div></div>';
+      return '<div class="cols idea"><div>' + fig + '</div><div><h2 class="kick">Key idea</h2><p class="lead">' + eq(L.key[0]) + '</p>' + (L.key.length > 1 ? '<ul class="keys">' + L.key.slice(1).map(function (k) { return '<li>' + eq(k) + '</li>'; }).join('') + '</ul>' : '') + '</div></div>';
+    }
+    return '<div class="cols idea ex"><div><h2 class="kick">Worked example</h2><p class="lead">' + eq(L.ex.q) + '</p></div><div class="sheet">' + working(L.ex.steps) + '</div></div>';
+  }
+  function foot(i) {
+    var s = run.steps[i], end = ended(), h = '', btn;
+    if (s.k !== 'q') {
+      var nx = run.steps[i + 1];
+      btn = '<button class="gold" data-act="next">' + (end ? 'Finish' : nx.k === 'ex' ? 'See worked example' : nx.k === 'q' ? 'Practise' : 'Next idea') + Art.icon('arrow') + '</button>';
+      return '<div class="say">' + (i ? '<button class="quiet" data-act="prev">' + Art.icon('back') + 'Back</button>' : '') + '</div><div class="act">' + btn + '</div>';
+    }
+    var it = find(s), v = M.variantOf(it, s.v), d = run.done[i], half = (it.type === 'twotier' || it.type === 'spot') && run.part[i] !== 2;
+    if (d && d.suggest) return '<div class="say"><p class="mean">Did you mean <b>' + esc(d.suggest) + '</b>?</p></div><div class="act"><button class="line" data-act="no">No</button><button class="gold" data-act="yes">Yes</button></div>';
+    if (d) return (it.type === 'spot' ? '<div class="say"></div>' : '<div class="say on" role="status">' + reason(it, v, d, run.resp[i]) + '</div>') + '<div class="act"><button class="gold" data-act="next">' + (end ? 'See your result' : 'Next question') + Art.icon('arrow') + '</button></div>';
+    return '<div class="say"></div><div class="act"><button class="quiet" data-act="skip">I don\'t know</button><button class="gold" data-act="' + (half ? 'part' : 'check') + '"' + (answered(it, run.resp[i], run.part[i]) ? '' : ' disabled') + '>' + (half ? 'Next part' : 'Check') + '</button></div>';
+  }
+  function draw() {
+    if (!run) return '';
+    var i = run.pos, s = run.steps[i], n = run.steps.length, head = title(run);
+    return '<main class="wrap run" id="main"><section class="panel card" data-type="' + (s.k === 'q' ? find(s).type : s.k) + '"><header class="ph"><h1>' + (run.type === 'check' ? Stu.W.check() + '<span>' + esc(Stu.name(run.star)) + '</span>' : esc(head)) + '</h1>' +
+      '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + (i + 1) + '" aria-label="' + (i + 1) + ' of ' + n + '"><i style="width:' + 100 * (i + 1) / n + '%"></i></div><b class="of">' + (i + 1) + ' of ' + n + '</b></header>' +
+      '<div class="bd">' + (s.k === 'q' ? body(i) : lesson(s)) + '</div><footer class="ft">' + foot(i) + '</footer></section></main>';
+  }
+  /** Keep room for the longest reason, then use the first layout that fits the screen. */
+  function fit() {
+    var c = document.querySelector('.card'); if (!c || !run) return;
+    var s = run.steps[run.pos], bd = c.querySelector('.bd'), ft = c.querySelector('.ft'); if (!s) return;
+    c.classList.remove('f1', 'f2', 'f3'); ft.style.minHeight = ''; if (innerWidth <= 760) return;
+    function measure() {
+      if (s.k !== 'q' || find(s).type === 'spot') return;
+      var it = find(s), say = ft.querySelector('.say'), was = say.innerHTML, cls = say.className, act = ft.querySelector('.act'), acts = act.innerHTML, top = 0; say.className = 'say on'; ft.style.minHeight = '';
+      act.innerHTML = '<button class="gold">Next question' + Art.icon('arrow') + '</button>';
+      reasons(it, M.variantOf(it, s.v)).forEach(function (h) { say.innerHTML = h; top = Math.max(top, ft.offsetHeight); }); say.innerHTML = was; say.className = cls; act.innerHTML = acts;
+      ft.style.minHeight = top + 'px';
+    }
+    /* a question is measured as it will be at its tallest: both parts showing, and marked wrong */
+    var i = run.pos, it = s.k === 'q' && find(s), was = bd.innerHTML, states = [was];
+    if (it && !run.done[i]) {
+      var part = run.part[i], resp = run.resp[i]; run.part[i] = 2; states = [body(i)];
+      run.resp[i] = wrongAnswer(it); run.done[i] = M.markItem(it, s.v, run.resp[i]); delete run.done[i].suggest; states.push(body(i));
+      if (it.type === 'spot') { var v = M.variantOf(it, s.v), cut = states[1].lastIndexOf('<div class="say on"'); reasons(it, v).forEach(function (h) { states.push(states[1].slice(0, cut) + '<div class="say on">' + h + '</div></div></div>'); }); }
+      delete run.done[i]; run.part[i] = part; run.resp[i] = resp;
+    }
+    function over() { return states.some(function (h) { if (states.length > 1) bd.innerHTML = h; return bd.scrollHeight > bd.clientHeight + 1; }); }
+    measure();
+    for (var k = 1; k <= 3 && over(); k++) { c.classList.add('f' + k); measure(); }
+    if (states.length > 1) bd.innerHTML = was;
+  }
+
+  /* ---- answering ---- */
+  function paint(keepFocus) {
+    var f = keepFocus && document.activeElement, sel = f && f.dataset && f.dataset.f ? '[data-f="' + f.dataset.f + '"]' + (f.dataset.i != null ? '[data-i="' + f.dataset.i + '"]' : '') : null;
+    keep(); var c = document.querySelector('.card'), t = document.createElement('div'); t.innerHTML = draw();
+    if (!c) return;
+    var had = c.querySelector('.ft').style.minHeight, cls = c.className;
+    c.replaceWith(t.querySelector('.card')); c = document.querySelector('.card'); c.className = cls; c.querySelector('.ft').style.minHeight = had;
+    if (sel) { var e = c.querySelector(sel); if (e) e.focus(); }
+  }
+  function mark(skip) {
+    var i = run.pos, s = run.steps[i], it = find(s), r = run.resp[i];
+    var res = skip ? Object.assign(M.markItem(it, s.v, it.type === 'multi' || it.type === 'twotier' || it.type === 'columns' ? [] : it.type === 'typed' ? '' : it.type === 'mcq' ? -1 : {}), { ok: false, skipped: true, why: [] }) : M.markItem(it, s.v, r);
+    if (skip) { delete run.resp[i]; res.blank = res.unreadable = false; if (it.type === 'spot') res.lineOk = true; }
+    run.done[i] = res; paint();
+    var b = document.querySelector('.act .gold'); if (b) { b.focus({ preventScroll: true }); if (innerWidth <= 760) document.querySelector('.ft').scrollIntoView({ block: 'end' }); }
+  }
+  function onClick(e) {
+    if (!run || !e.target.closest('.card')) return;
+    var b = e.target.closest('[data-f],[data-act]'); if (!b || b.matches('input') || b.disabled) return;
+    var i = run.pos, s = run.steps[i], f = b.dataset.f, n = +b.dataset.i, r = run.resp[i], a = b.dataset.act;
+    if (f && run.done[i]) return;
+    if (f) {
+      var it = find(s);
+      if (f === 'one') r = n;
+      if (f === 'multi') { r = (r || []).slice(); var at = r.indexOf(n); if (at >= 0) r.splice(at, 1); else if (it.pick === 'all' || r.length < it.pick) r.push(n); }
+      if (f === 't1' || f === 't2') { r = (r || [null, null]).slice(); r[f === 't1' ? 0 : 1] = n; }
+      if (/^c\d$/.test(f)) { r = (r || it.columns.map(function () { return null; })).slice(); r[+f[1]] = n; }
+      if (f === 'line') r = { line: n }; if (f === 'fix') r = { line: r.line, fix: n };
+      run.resp[i] = r; paint(true); return;
+    }
+    if (a === 'check') mark(); if (a === 'skip') mark(true);
+    if (a === 'part') { run.part[i] = 2; paint(); if (innerWidth <= 760) { var h = document.querySelector('.cols>div:last-child'); h.scrollIntoView({ block: 'center' }); } }
+    if (a === 'yes' || a === 'no') { run.done[i] = a === 'yes' ? { ok: true, spelled: run.done[i].suggest } : { ok: false }; paint(); document.querySelector('.act .gold').focus({ preventScroll: true }); }
+    if (a === 'prev') { run.pos--; keep(); show(); }
+    if (a === 'next') { if (ended()) finish(); else { run.pos++; keep(); show(); } }
+  }
+  function onInput(e) {
+    if (!run || !e.target.matches('.card input[data-f]')) return;
+    var i = run.pos, f = e.target.dataset.f; run.resp[i] = f === 'text' ? e.target.value : Object.assign({}, run.resp[i], (function () { var o = {}; o[f] = e.target.value; return o; })());
+    var b = document.querySelector('[data-act=check]'); if (b) b.disabled = !answered(find(run.steps[i]), run.resp[i], run.part[i]); keep();
+  }
+  function onKey(e) {
+    if (!run || run.over || !document.querySelector('.card') || document.body.classList.contains('lt-open') || document.querySelector('.menu,.veil') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Enter' && !e.target.closest('button,a')) { var g = document.querySelector('.act .gold:not([disabled])'); if (g) { e.preventDefault(); g.click(); } }
+    var k = A.indexOf(e.key.toUpperCase()); if (e.key.length === 1 && k >= 0 && !e.target.matches('input') && !run.done[run.pos] && run.steps[run.pos].k === 'q' && find(run.steps[run.pos]).type === 'mcq') { var o = document.querySelectorAll('.card .answers .ans')[k]; if (o) o.click(); }
+  }
+
+  /* ---- the end of a set: save it, and work out what it showed ---- */
+  function finish() {
+    var L0 = Stu.life(), sc = scored(), before = {}, now = Date.now(), byPt = {};
+    stars(run).forEach(function (s) { if (s) before[s] = { stage: L0[s].stage, fading: L0[s].fading, full: L0[s].full }; });
+    sc.forEach(function (x) { var p = byPt[x.s.pt] = byPt[x.s.pt] || { pt: x.s.pt, star: x.s.star, lost: 0, of: 0, t: now, missed: [] }; p.of++; if (!x.ok) { p.lost++; p.missed.push({ id: x.s.id, v: x.s.v }); } });
+    var pts = Object.keys(byPt).map(function (k) { return byPt[k]; }).sort(function (a, b) { return b.lost - a.lost || b.lost / b.of - a.lost / a.of; });
+    var res = { type: run.type, star: run.star, stars: run.stars, pt: run.pt, marks: sc.map(function (x) { return x.ok; }), of: run.type === 'check' ? run.steps.length : sc.length, before: before, pts: pts, t: now, stop: stopped() && sc.length < run.steps.length };
+    res.got = res.marks.filter(Boolean).length;
+    if (run.type === 'check' || run.type === 'mixed') {
+      stars(run).forEach(function (s, n) {
+        var mine = sc.filter(function (x) { return x.s.star === s; }), got = mine.filter(function (x) { return x.ok; }).length;
+        Stu.mine.results.push({ id: 's' + now + '-' + n, star: s, kind: 'Star check', got: got, of: run.type === 'check' ? run.steps.length : mine.length, auto: true, t: now, stop: res.stop,
+          miss: Stu.by[s].pts.filter(function (p) { return !mine.some(function (x) { return x.s.pt === p && x.ok; }); }), asked: mine.map(function (x) { return [x.s.id, x.ok ? 1 : 0]; }) });
+      });
+      Stu.mine.weak = pts.filter(function (p) { return p.lost; }).slice(0, 3).concat(Stu.mine.weak.filter(function (w) { return stars(run).indexOf(w.star) < 0; })).slice(0, 6);
+    }
+    if (run.type === 'improve') Stu.mine.weak = Stu.mine.weak.filter(function (w) { return w.pt !== run.pt; });
+    run.over = true; keep(); run = null; Stu.save(); Stu.last = res;
+    try { sessionStorage.setItem('cs-last-' + Stu.id, JSON.stringify(res)); } catch (e) {}
+    location.replace('#result'); show();
+  }
+  function show() { Pages.draw(); }
+  document.addEventListener('click', onClick); document.addEventListener('input', onInput); document.addEventListener('keydown', onKey);
+  addEventListener('resize', function () { if (run) fit(); });
+  return { start: start, resume: resume, held: held, title: title, draw: draw, fit: fit, eq: eq, now: function () { return run; }, leave: function () { keep(); run = null; }, set: function (r) { run = r; }, make: make, ready: ready };
+})();

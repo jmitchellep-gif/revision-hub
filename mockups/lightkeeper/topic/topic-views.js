@@ -145,7 +145,7 @@ function renderLearn(s){
       '<div class="mistake"><div class="k">' + ic("warn") + 'Common mistake</div><p>' + rich(c.wrong) + '</p><p class="right">' + ic("tick") + rich(c.right) + '</p></div></section>';
   }).join("");
   $("#main").innerHTML = head(s, "Learn: " + s.name) + '<div class="lgrid">' + cards + '</div>' +
-    '<div class="after"><a class="btn main" href="' + checkUrl(s.id, "check") + '">Start Star check</a>' + (hasLab(s) ? '<a class="btn" href="' + labUrl(s.lab[0], "learn", s.id) + '">Learn it in the lab</a>' : '') + '</div>';
+    '<div class="after"><a class="btn main" href="' + checkUrl(s.id, "check") + '">Start the check</a>' + (hasLab(s) ? '<a class="btn" href="' + labUrl(s.lab[0], "learn", s.id) + '">Learn it in the lab</a>' : '') + '</div>';
 }
 
 /* ---------- Exam questions: list ---------- */

@@ -99,9 +99,9 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 | Band | Marks | Confidence | Colour on light pages |
 | --- | --- | --- | --- |
 | Red | Under 40% | Under 2.5 | `#D33C36` (`--res-0`) |
-| Dark blue | 40% to 59% | 2.5 to 3.4 | `#3176C2` (`--res-1`) |
-| Light blue | 60% to 79% | None | `#9CD2F8` (`--res-2`) |
-| Green | 80% and over | 3.5 and over | `#4FC78A` (`--res-3`) |
+| Dark blue | 40% to 59% | 2.5 to 3.4 | `#5797E3` (`--res-1`) |
+| Light blue | 60% to 79% | None | `#BFE1FA` (`--res-2`) |
+| Green | 80% and over | 3.5 and over | `#59CB93` (`--res-3`) |
 
 - Red, two blues and green are John's choice. The cut-offs and exact shades are ours. The shades are in `tokens.css`, shared with the teacher view, with `-pale` and `-edge` versions for early results. White numbers on red and dark blue, dark numbers on light blue and green.
 - The number is always there, so nobody has to tell red from green.
