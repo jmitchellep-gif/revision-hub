@@ -43,6 +43,8 @@ function rich(t){
   var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:\\d+ )?(?:" + NUC + "|\\?)";
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  // a number never parts from its unit at a line end; "m / s" printed as "m/s"
+  t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
   return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="nst"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>'; });
 }
@@ -73,10 +75,11 @@ function tableHTML(p){
 // over the short headings that follow it, the other headings span both rows
 function headHTML(head, cell){
   var g = -1, m;
-  head.forEach(function(c, i){ if (g < 0 && (m = /^(.+?):\s*(\S.{0,9})$/.exec(c)) && i + 1 < head.length && head[i + 1].length <= 10) g = i; });
+  head.forEach(function(c, i){ if (g < 0 && (m = /^(.+?):\s*(\S.{0,9})$/.exec(c)) && i + 1 < head.length && /^(\d+|mean|average|\S+ \d+)$/i.test(head[i + 1])) g = i; });
   if (g < 0) return '<tr>' + head.map(function(c){ return cell("th", c); }).join("") + '</tr>';
   var parts = /^(.+?):\s*(\S.{0,9})$/.exec(head[g]), end = g + 1;
-  while (end < head.length && head[end].length <= 10) end++;
+  var w0 = parts[2].split(" ")[0].toLowerCase();
+  while (end < head.length && (/^(\d+|mean|average)$/i.test(head[end]) || (/\s\d+$/.test(head[end]) && head[end].split(" ")[0].toLowerCase() === w0))) end++;
   var sub = [parts[2]].concat(head.slice(g + 1, end)), span = function(c){ return '<th rowspan="2">' + rich(c) + '</th>'; };
   return '<tr>' + head.slice(0, g).map(span).join("") + '<th colspan="' + sub.length + '">' + rich(parts[1]) + '</th>' + head.slice(end).map(span).join("") + '</tr>' +
     '<tr>' + sub.map(function(c){ return cell("th", c); }).join("") + '</tr>';

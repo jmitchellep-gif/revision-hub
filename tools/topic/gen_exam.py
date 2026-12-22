@@ -82,6 +82,7 @@ def load():
         for i, b in enumerate(d["blocks"]):
             blocks[b["id"]] = b
             ORDER[b["id"]] = i
+            BY_PAPER.setdefault(d["paper_id"], []).append(b)
         for i, p in enumerate(d["parts"]):
             ORDER[p["id"]] = i
             r = rows.get(p["id"])
@@ -98,11 +99,36 @@ EARLIER = {k: v for k, v in json.load(open(P("data/exam/earlier-answers.json"), 
 ORDER = {}   # part or block id -> its place in its paper (the bank lists both in paper order)
 
 
+LBL = re.compile(r"-Q(\d+)([a-h]?)((?:viii|vii|vi|iv|v|ix|x|iii|ii|i)?)(?:-stem)?$")
+
+
+def own_stems(p, blocks):
+    """The stems this part sits under: those the bank lists, plus every stem of its own question above it
+    (Q4's and Q4b's for Q4biv), so a sub-part never shows without the set-up it builds on."""
+    out = [blocks[n["block"]] for n in p["needs"] if n.get("block") in blocks]
+    m = LBL.search(p["id"])
+    if m:
+        paper = p["id"][:m.start()]
+        for b in BY_PAPER.get(paper, []):
+            k = LBL.search(b["id"])
+            if k and k.group(1) == m.group(1) and (not k.group(2) or k.group(2) == m.group(2)) \
+                    and (not k.group(3) or (k.group(2) == m.group(2) and k.group(3) == m.group(3))) and b not in out:
+                out.append(b)
+    return out
+
+
+BY_PAPER = {}
+
+
 def earlier(p, parts):
     """The earlier parts whose answers this part uses. A part listed as needing itself, or a part that comes
     after it in the paper, is a bank slip: ignored."""
-    return [parts[n["part"]] for n in p["needs"] if "part" in n and n["part"] != p["id"] and n["part"] in parts
-            and ORDER.get(n["part"], 0) < ORDER.get(p["id"], 0)]
+    out = []
+    for n in p["needs"]:
+        if "part" in n and n["part"] != p["id"] and n["part"] in parts and ORDER.get(n["part"], 0) < ORDER.get(p["id"], 0) \
+                and parts[n["part"]] not in out:
+            out.append(parts[n["part"]])
+    return out
 
 
 DRAWN = ("draw or sketch", "label a diagram", "complete a table")
@@ -126,15 +152,20 @@ def pictures(p, blocks, parts, seen=None):
     if p["id"] in seen:
         return []
     seen.add(p["id"])
-    owners = [p] + [blocks[n["block"]] for n in p["needs"] if n.get("block") in blocks]
+    owners = [p] + own_stems(p, blocks)
     out = [(o["id"], f) for o in owners for f in o["figures"] if not typed_table(f, o) and not has_pic(o["id"], f)]
     for q in earlier(p, parts):
         out += pictures(q, blocks, parts, seen)
     return out
 
 
+HELD = {k: v for k, v in json.load(open(P("data/exam/held-back.json"), encoding="utf-8")).items() if not k.startswith("_")}
+
+
 def why_not(p, blocks, parts):
     """None if the part can be served now, else the reason it can't."""
+    if p["id"] in HELD:
+        return "held back by hand"
     if pictures(p, blocks, parts):
         return "figure"
     if earlier(p, parts) and not all(q["id"] in EARLIER.get(p["id"], {}) for q in earlier(p, parts)):
@@ -164,6 +195,11 @@ def unblank(t, answer_lines=False):
     """Drop the paper's empty answer lines ("____", "= ____", "1 ____", "[answer lines]"); with answer_lines,
     also lines such as "mean force = ____ N" (for earlier parts, whose answer lines are never filled in here)."""
     t = BLANK.sub("", t)
+    # a bank note for a heading over several columns ("(The Test 1 to Test 3 columns are headed '...'.)") goes
+    # back into the table as a grouped heading, which the page draws over those columns
+    m = re.search(r"\n*\(The (.+?) to .+? columns are headed '([^']+)'\.\)", t)
+    if m:
+        t = t.replace(m.group(0), "").replace("| " + m.group(1) + " |", "| " + m.group(2) + ": " + m.group(1) + " |", 1)
     if answer_lines:
         t = ANSLINE.sub("", t)
     return re.sub(r"\n{3,}", "\n\n", t).strip()
@@ -173,9 +209,8 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
     prev = earlier(p, parts or {})
     need_blocks = []
     for q in prev + [p]:   # the earlier parts' stems first, then this part's own (each stem once)
-        for n in q["needs"]:
-            b = blocks.get(n.get("block"))
-            if b and b not in need_blocks:
+        for b in own_stems(q, blocks):
+            if b not in need_blocks:
                 need_blocks.append(b)
     need_blocks.sort(key=lambda b: ORDER[b["id"]])   # in paper order: the question's stem before a sub-part's
     opts, text = [], p["text"]
@@ -250,7 +285,7 @@ def main(topics):
         if TOPICS[s["t"]] in topics:
             out[s["t"]].append(rec)
 
-    cols = ["released", "ready now", "figure", "uses an earlier answer", "uses the student's own drawing", "paper 1P", "paper 2P", "multiple choice", "calculation", "tag unsure", "marks"]
+    cols = ["released", "ready now", "figure", "uses an earlier answer", "uses the student's own drawing", "held back by hand", "paper 1P", "paper 2P", "multiple choice", "calculation", "tag unsure", "marks"]
     with open(P("data/exam/parts-per-star.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["topic", "star", "star name"] + cols)
