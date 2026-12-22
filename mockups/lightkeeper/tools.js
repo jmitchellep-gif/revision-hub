@@ -78,7 +78,7 @@ const picker=(key,cur)=>`<span class="rpick" role="radiogroup" aria-label="Your 
 /* ---- calculator: laid out like a natural-display scientific calculator (John, 22 Dec: "calc should resemble this in design").
    Only keys a 4PH1/4SD0 student needs; every key shown works. Input is a list of tokens with a cursor, drawn as on paper
    (fractions stacked, roots with a bar, powers raised). Degrees, as in the exam. Result shows as a fraction when it is exact;
-   S⇔D swaps fraction and decimal, ENG steps the power of ten in threes. ---- */
+   S⇔D swaps fraction and decimal. ---- */
 const C={t:[],p:0,res:null,sd:false,err:"",ans:0,done:false};
 /* tokens: digits ".", ops "+","−","×","÷", "neg", "(" ")", "fr(","fr|","fr)", "rt(","rt)", "pw(","pw)", "sq", "E" (×10), sin( asin(, "pi", "Ans" */
 const OPENER={"fr(":"fr)","rt(":"rt)","pw(":"pw)"},CLOSER={"fr)":1,"rt)":1,"pw)":1},
@@ -102,12 +102,12 @@ function cDraw(t,p,withCur){let i=0;const cur=()=>withCur&&i===p?'<i class="cur"
    if(k==="fr("){const a=seq(["fr|"]);i++;const b=seq(["fr)"]);h+=`<span class="cf"><span>${SL(a)}</span><span>${SL(b)}</span></span>`;i++}
    else if(k==="rt("){const a=seq(["rt)"]);i++;h+=`<span class="cr">√<span>${SL(a)}</span></span>`}
    else if(k==="pw("){const a=seq(["pw)"]);i++;h+=`<sup>${SL(a)}</sup>`}
-   else if(k==="sq")h+="<sup>2</sup>";else if(k==="inv")h+="<sup>−1</sup>";else if(k==="neg")h+="−";else if(k==="E"){let e="";while(i<t.length&&(ISNUM(t[i])||(!e&&(t[i]==="neg"||t[i]==="−")))){e+=cur()+(ISNUM(t[i])?t[i]:"−");i++}h+="×10<sup>"+(e||'<i class="fxslot"></i>')+"</sup>"}
-   else if(k==="pi")h+="π";else if(k==="e")h+="<i>e</i>";else if(FN[k])h+=FN[k]+"(";else if(k==="Ans")h+="Ans";else if(k===".")h+=".";else h+=esc(k)}
+   else if(k==="sq")h+="<sup>2</sup>";else if(k==="neg")h+="−";else if(k==="E"){let e="";while(i<t.length&&(ISNUM(t[i])||(!e&&(t[i]==="neg"||t[i]==="−")))){e+=cur()+(ISNUM(t[i])?t[i]:"−");i++}h+="×10<sup>"+(e||'<i class="fxslot"></i>')+"</sup>"}
+   else if(k==="pi")h+="π";else if(FN[k])h+=FN[k]+"(";else if(k==="Ans")h+="Ans";else if(k===".")h+=".";else h+=esc(k)}
   return h+cur()}
  /* a cursor just inside a closing slot is drawn by the inner seq; keep the outer loop in step */
  const out=seq([]);return out}
-const ISNUM=k=>/^[0-9.]$/.test(k),ENDS=k=>ISNUM(k)||[")","fr)","rt)","pw)","sq","inv","pi","e","Ans"].includes(k),STARTS=k=>ISNUM(k)||["(","fr(","rt(","pi","e","Ans"].includes(k)||!!FN[k];
+const ISNUM=k=>/^[0-9.]$/.test(k),ENDS=k=>ISNUM(k)||[")","fr)","rt)","pw)","sq","pi","Ans"].includes(k),STARTS=k=>ISNUM(k)||["(","fr(","rt(","pi","Ans"].includes(k)||!!FN[k];
 /* start of the last operand in s, so powers apply to it left to right, as on a real calculator (2²² = 16) */
 function opStart(s){let j=s.length;if(s[j-1]===")"){let d=0;for(j--;j>=0;j--){if(s[j]===")")d++;else if(s[j]==="("&&!--d)break}}while(j>0&&/[\w.]/.test(s[j-1]))j--;return j}
 const UNARY=k=>k===undefined||["+","−","×","÷","neg","(","fr(","fr|","rt(","pw(","E"].includes(k)||!!FN[k];
@@ -117,15 +117,15 @@ function cJS(t){let s="",open=0,eSt=null;const pst=[];const wrap=(st,tail)=>{s=s
   if(i&&ENDS(pr)&&STARTS(k)&&!(ISNUM(pr)&&ISNUM(k)))s+="*";
   if(ISNUM(k))s+=k;else if(k==="+")s+="+";else if((k==="−"||k==="neg")&&pr==="E")s+="-";else if(k==="−"&&!UNARY(pr))s+="-";else if(k==="−"||k==="neg")s+="(-1)*";else if(k==="×")s+="*";else if(k==="÷")s+="/";
   else if(k==="(")s+="(",open++;else if(k===")")s+=")",open--;else if(k==="fr(")s+="((";else if(k==="fr|")s+=")/(";else if(k==="fr)")s+="))";
-  else if(k==="rt(")s+="Math.sqrt(";else if(k==="rt)")s+=")";else if(k==="pw("){pst.push(opStart(s));s+="**("}else if(k==="pw)")wrap(pst.pop(),")");else if(k==="sq")wrap(opStart(s),"**2");else if(k==="inv")wrap(opStart(s),"**(-1)");
-  else if(k==="E"){if(i&&ENDS(pr))eSt=opStart(s);else{eSt=s.length;s+="1"}s+="*10**"}else if(k==="pi")s+="Math.PI";else if(k==="e")s+="Math.E";else if(k==="Ans")s+="("+C.ans+")";
+  else if(k==="rt(")s+="Math.sqrt(";else if(k==="rt)")s+=")";else if(k==="pw("){pst.push(opStart(s));s+="**("}else if(k==="pw)")wrap(pst.pop(),")");else if(k==="sq")wrap(opStart(s),"**2");
+  else if(k==="E"){if(i&&ENDS(pr))eSt=opStart(s);else{eSt=s.length;s+="1"}s+="*10**"}else if(k==="pi")s+="Math.PI";else if(k==="Ans")s+="("+C.ans+")";
   else if(FN[k])s+="F."+k.slice(0,-1)+"(",open++;else throw "Syntax"}
  if(eSt!=null)wrap(eSt,"");while(open-->0)s+=")";return s}
 const RAD=Math.PI/180,Z=v=>Math.abs(v)<1e-12?0:v,F={sin:d=>Z(Math.sin(d*RAD)),asin:x=>Math.asin(x)/RAD};
 function cEval(t){if(!t.length)throw "Syntax";let js;try{js=cJS(t)}catch(e){throw "Syntax"}
  if(/\*\*\*|^\*|\*$|[+\-*/]$|\(\)/.test(js))throw "Syntax";let v;try{v=Function("F","Math","return ("+js+")")(F,Math)}catch(e){throw e==="Math"?"Math":"Syntax"}
  if(typeof v!=="number"||!isFinite(v))throw "Math";return v}
-/* exact fraction for answers made only of numbers and + − × ÷ powers (no roots, trig, logs or π) */
+/* exact fraction for answers made only of numbers and + − × ÷ powers (no roots, trig or π) */
 function frac(v){if(Number.isInteger(v))return null;let h1=1,h0=0,k1=0,k0=1,b=v;for(let n=0;n<40;n++){const a=Math.floor(b),h=a*h1+h0,k=a*k1+k0;h0=h1;h1=h;k0=k1;k1=k;
   if(Math.abs(v-h/k)<1e-12*Math.max(1,Math.abs(v)))return k>1&&k<=99999?[h,k]:null;b=1/(b-a);if(!isFinite(b))break}return null}
 const sig=v=>{if(v===0)return "0";const a=Math.abs(v);if(a>=1e10||a<1e-2||/e/.test(String(+v.toPrecision(10)))){const n=Math.floor(Math.log10(a));let m=+(v/10**n).toPrecision(10);return [m,n]}return String(+v.toPrecision(10))};
@@ -138,11 +138,11 @@ function cKey(id){const K=KEYS[id];if(!K)return;const act=K[1];
    if(CLOSER[k]||k==="fr|"){C.p--;return cShow()}/* step back over a slot edge, as on the real thing */
    if(OPENER[k]){let d=0,j=C.p;for(;j<C.t.length;j++){if(C.t[j]===k)d++;if(C.t[j]===OPENER[k]){if(!d)break;d--}}const inner=C.t.slice(C.p,j).filter(x=>x!=="fr|");C.t.splice(C.p-1,j-C.p+2,...inner);C.p--;return cShow()}
    C.t.splice(C.p-1,1);C.p--}return cShow()}
- if(act==="eq"){if(!C.t.length)return;try{C.res=cEval(C.t);C.err="";C.exact=!C.t.some(k=>k==="rt("||k==="pi"||k==="e"||!!FN[k]||k==="E");C.ans=C.res}catch(e){C.err=e==="Math"?"Math":"Syntax";C.res=null}
+ if(act==="eq"){if(!C.t.length)return;try{C.res=cEval(C.t);C.err="";C.exact=!C.t.some(k=>k==="rt("||k==="pi"||!!FN[k]||k==="E");C.ans=C.res}catch(e){C.err=e==="Math"?"Math":"Syntax";C.res=null}
   C.sd=false;C.done=true;return cShow()}
  if(act==="sd"){if(C.res!=null)C.sd=!C.sd;return cShow()}
  if(C.done){C.done=false;C.err="";/* after =, an operator carries on from Ans; anything else starts afresh */
-  if(["+","−","×","÷"].includes(act[0])||["sq","inv","pw("].includes(act[0])){C.t=["Ans"];C.p=1}else{C.t=[];C.p=0}C.res=null}
+  if(["+","−","×","÷"].includes(act[0])||["sq","pw("].includes(act[0])){C.t=["Ans"];C.p=1}else{C.t=[];C.p=0}C.res=null}
  const at=C.p,oi=act.findIndex(k=>OPENER[k]);C.t.splice(at,0,...act);C.p=at+(oi>=0?oi+1:act.length);
  cShow()}
 function cKeep(){const s=$("#ltScr"),cin=s&&s.querySelector(".cin"),c=cin&&cin.querySelector(".cur");if(!c)return;const a=cin.getBoundingClientRect(),b=c.getBoundingClientRect();
@@ -154,12 +154,12 @@ const kLab=id=>{const K=KEYS[id];return K[0].replace("▭⁄▭",'<span class="c
 const sLab=id=>{const K=KEYS[id];return K[2]?K[2].replace("10▭",'10<sup><i class="bx"></i></sup>').replace("e▭",'e<sup><i class="bx"></i></sup>'):""};
 const KNAME={frac:"Fraction",root:"Square root",sq:"Squared",pow:"Power",neg:"Negative",pi:"Pi",
  sin:"sin",asin:"Inverse sin",lp:"Open bracket",rp:"Close bracket",sd:"Fraction or decimal",del:"Delete",ac:"Clear all",mul:"Times",div:"Divide",add:"Plus",sub:"Minus",dot:"Decimal point",exp:"Times ten to the power",ans:"Last answer",eq:"Equals"};
-function calcHTML(){const key=(id,cls)=>`<div class="fx-k ${cls}">${sLab(id)?`<span class="fx-s">${sLab(id)}</span>`:'<span class="fx-s"></span>'}<button data-fx="${id}" aria-label="${KNAME[id]||KEYS[id][0]}"${KNAME[id]?` title="${KNAME[id]}${KEYS[id][2]?" · Shift: "+KEYS[id][2].replace("▭","x"):""}"`:""}><span>${kLab(id)}</span></button></div>`;
+function calcHTML(){const key=(id,cls)=>`<div class="fx-k ${cls}">${sLab(id)?`<span class="fx-s">${sLab(id)}</span>`:'<span class="fx-s"></span>'}<button data-fx="${id}" aria-label="${KNAME[id]||KEYS[id][0]}"${KNAME[id]?` title="${KNAME[id]}"`:""}><span>${kLab(id)}</span></button></div>`;
  return `<div class="fx" aria-label="Calculator"><div class="fx-scr" id="ltScr" role="status" aria-live="polite"><div class="fx-ind"><span>D</span><span>Math</span></div><div class="cin"></div><div class="cout"></div></div>
  <div class="fx-top"><span></span><div class="fx-pad" role="group" aria-label="Cursor"><button data-fxm="left" title="Move left" aria-label="Move left">◀</button><button data-fxm="right" title="Move right" aria-label="Move right">▶</button></div><span></span></div>
  <div class="fx-small">${ROWS_S.map(r=>r.map(id=>key(id,"s")).join("")).join("")}</div>
  <div class="fx-big">${ROWS_B.map(r=>r.map(id=>key(id,id==="del"||id==="ac"?"g":/^d\d$|dot/.test(id)?"n":"o")).join("")).join("")}</div></div>`}
-const CKB={"/":"div","*":"mul","x":"mul","-":"sub","+":"add","(":"lp",")":"rp",".":"dot",",":"dot","Enter":"eq","=":"eq","Backspace":"del","Delete":"ac","a":"ans","e":"exp","^":"pow","r":"root","s":"sin","p":"pi"};
+const CKB={"/":"div","*":"mul","-":"sub","+":"add","(":"lp",")":"rp",".":"dot",",":"dot","Enter":"eq","=":"eq","Backspace":"del","a":"ans","e":"exp","^":"pow","r":"root","s":"sin","p":"pi"};
 
 function specHTML(){const T=HK.TOPICS,stars=HK.S.filter(s=>s.t===TOPIC),seg=(k,l)=>`<button data-sv="${k}" aria-pressed="${VIEW===k}">${l}</button>`;
  const head=`<div class="ltseg">${seg("grouped",HK.story?"By star":"By key idea")}${seg("simple","Simplified")}${seg("edexcel","Edexcel wording")}</div>
@@ -204,7 +204,7 @@ document.addEventListener("keydown",e=>{const d=$("#ltDrawer");if(!d||!d.classLi
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&TOOL===2){e.preventDefault();undo();return}
  if(TOOL!==0||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
  const mv={ArrowLeft:-1,ArrowRight:1}[e.key];if(mv){e.preventDefault();return cMove(mv)}
- if(e.key==="Enter"&&e.target.closest("button")&&!e.target.closest("[data-tool]"))return;
+ if(e.key==="Enter"&&e.target.closest("button")&&!e.target.closest("[data-tool],.fx"))return;
  
  const k=/^[0-9]$/.test(e.key)?"d"+e.key:CKB[e.key];if(!k)return;e.preventDefault();cKey(k);const b=document.querySelector(`#ltDrawer [data-fx="${k}"]`);if(b){b.classList.add("press");setTimeout(()=>b.classList.remove("press"),120)}});
 /* the tool rail for task pages: always on screen, opens the same drawer */
