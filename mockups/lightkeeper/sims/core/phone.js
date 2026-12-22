@@ -36,6 +36,8 @@
   /* labels stay on the screen; one whose place is off the screen is left out */
   pill = function(s, x, y, o = {}){ const bd = isBoard(), m = bd ? 36 : 4; if(isPhone() && inDraw && o.align === 'center' && (x < 0 || x > W)) return 0; if(!isPhone() || !(inDraw || bd) || x < 0 || x > W) return pl(s, x, y, o); let q = o, w; const wide = z => tw(s, Math.round(z*1.12), o.w || 650) + (o.pad || 9)*2 + (o.bar ? 4 : 0);
     w = wide(o.size || 13); while(w > W - 2*m && (q.size || 13) > 10){ q = Object.assign({}, q, {size:(q.size || 13) - .5}); w = wide(q.size); }
+    /* still too long: two lines, split at the colon or the middle space */
+    if(w > W - 2*m && / /.test(s)){ const at = s.indexOf(': ') > 0 ? s.indexOf(': ') + 1 : [...s].reduce((b, c, i) => c === ' ' && Math.abs(i - s.length/2) < Math.abs(b - s.length/2) ? i : b, s.indexOf(' ')); const a = s.slice(0, at), b = s.slice(at + 1); pl(a, W/2, y, Object.assign({}, q, {align:'center'})); return pill(b, W/2, y + 29, Object.assign({}, o, {align:'center', bar:undefined})); }
     const l = q.align === 'center' ? x - w/2 : q.align === 'right' ? x - w : x, d = clamp(l, m, Math.max(m, W - w - m)) - l; return pl(s, x + d, y, q); };
 
   let filled = false; const ground = () => { if(filled || !want) return; filled = true; ctx.fillStyle = '#0c171e'; ctx.fillRect(0, -strip, W, strip); };

@@ -120,5 +120,4 @@ function eMeter(kind, x, y, text, side = 'r'){ side = eSide(text, x, side); eSym
 function eVolt(xa, xb, y, d, text, o = {}){ eLine([xa, y], [xa, y + d], [xb, y + d], [xb, y]); dot(xa, y, 4, EC.wire); dot(xb, y, 4, EC.wire); if(text == null) eSym('V', (xa + xb)/2, y + d, o); else { eSym('V', (xa + xb)/2, y + d); pill(text, xb + 8, y + d, {size:15, w:800, bar:EC.V}); } }
 
 /* working with every = in one column: eW('V = I × R = 0.30 × 20 = 6 V'), with | between separate lines of working */
-const eW = t => `<span class="ework">${t.split('|').map(l => l.trim().split(' = ').map((p, i, a) => i ? `<span>${i === 1 ? a[0] : ''}</span><span>=</span><span>${p}</span>` : '').join('')).join('')}</span>`;
-document.head.insertAdjacentHTML('beforeend', '<style>.ework{display:grid;grid-template-columns:max-content max-content 1fr;column-gap:8px;justify-content:start;margin:6px 0;line-height:1.5;font-weight:650;white-space:nowrap}.ework>span{text-align:left}.ework>span:nth-child(3n+1){text-align:right}.cc .ework{justify-content:center;grid-template-columns:max-content max-content max-content;font-size:1.15rem}</style>');
+const eW = workHTML;

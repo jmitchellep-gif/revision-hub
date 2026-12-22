@@ -37,9 +37,6 @@ js = re.sub(r"const ph = \['S66'.*?a\.filter\(astro\)\); \}",
             "  COSMOS_LAB.save(LAB.topic, c.set.map((q, i) => ({star:starOf(app.sim.id, q), ok:!!(c.res && c.res[i])})).filter(x => x.star && !(app.dbl && only.includes(x.star)))); }",
             js, count=1, flags=re.S)
 js = re.sub(r"const TEACH = \{.*?\n\};", "const TEACH = {}; /* {section: {step number: text}}, filled in by each section */", js, count=1, flags=re.S)
-# text on the stage is never smaller than 15 px in the new labs (John's corrections, T1)
-js = swap(js, "${o.size||14}px ${FONT}", "${Math.max(15, o.size||14)}px ${FONT}")
-js = swap(js, "ctx.font = `${w} ${size}px ${FONT}`; const m", "ctx.font = `${w} ${Math.max(15, size)}px ${FONT}`; const m")
 # the side panel never shrinks its text below 16 px, and fits again once the fonts have loaded
 js = swap(js, "while(z > .8 + 1e-9 && fitOver(bar))", "while(z > 1 + 1e-9 && fitOver(bar))", 2)
 js = swap(js, "  addEventListener('resize', () => { for(const b of [$('#learnbar')", "  document.fonts.ready.then(() => dispatchEvent(new Event('resize')));\n  addEventListener('resize', () => { for(const b of [$('#learnbar')")
