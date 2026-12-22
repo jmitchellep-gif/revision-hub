@@ -138,11 +138,11 @@ sp("S55-62", "P7.12", 1, "A student defines half-life.",
     o("It is the time for each nucleus to lose half its mass.", why="A nucleus decays all at once, at a random moment. Half-life is about how many of a large number of nuclei have decayed.")],
    "Half-life: the time for half the unstable nuclei to decay, or for the activity to halve.", ["half-life"])
 sp("S55-63", "P7.13", 3, "A student uses a graph of activity against time to find the half-life.",
-   ["Activity at the start = 800 Bq", "The curve reaches 200 Bq at 60 s.", "So the half-life = 60 s", "So after 120 s the activity will be 200 Bq."], 2,
+   ["Activity at the start = 800 Bq", "The curve reaches 200 Bq at 60 s.", "So the half-life = 60 s", "So after 120 s the activity will be 100 Bq."], 2,
    [o("So the half-life = 30 s", True), o("So the half-life = 15 s", why="800 → 400 → 200 is two halvings, not four. Two half-lives take 60 s."),
     o("So the half-life = 20 s", why="800 → 400 → 200 is two halvings, not three. Two half-lives take 60 s."),
     o("So the half-life = 120 s", why="The activity fell to a quarter in 60 s, so one half-life is shorter than 60 s, not longer.")],
-   "800 → 400 → 200 Bq is two half-lives, so 60 s is two half-lives: the half-life is 30 s.", ["half-life", "graph"], carried=[3])
+   "800 → 400 → 200 Bq is two half-lives, so 60 s is two half-lives: the half-life is 30 s. After 120 s, four half-lives, the activity is 50 Bq.", ["half-life", "graph"], carried=[3])
 sp("S55-64", "P7.11", 1, "A student explains activity.",
    ["Activity is the number of decays each second.", "It is measured in hertz.", "Activity falls over time."], 1,
    [o("It is measured in becquerels.", True), o("It is measured in watts.", why="Watts measure power, energy each second. Decays each second are becquerels."),
@@ -187,10 +187,10 @@ sp("S57-61", "P7.18", 2, "A student describes fission of uranium-235 in a reacto
    "Fission of U-235 starts when the nucleus absorbs a neutron. It becomes unstable and splits.", ["fission", "neutron"])
 sp("S57-62", "P7.19", 2, "A student finds how many neutrons are released: [[235|92|U]] + [[1|0|n]] → [[144|56|Ba]] + [[89|36|Kr]] + neutrons.",
    ["Total mass number before = 235", "Total mass number of Ba and Kr = 144 + 89", "= 233", "Neutrons released = 235 − 233", "= 2"], 0,
-   [o("Total mass number before = 235 + 1 = 236", True), o("Total mass number before = 235 + 0 = 235", why="0 is the neutron's atomic number. Its mass number is 1."),
-    o("Total mass number before = 235 + 92 = 327", why="92 is uranium's atomic number. Its protons are already counted in 235."),
-    o("Total mass number before = 235 − 92 = 143", why="That is the number of neutrons in U-235. You need the total mass number before: 235 + 1.")],
-   "Include the neutron that is absorbed: 235 + 1 = 236. Then 236 − 233 = 3 neutrons are released.", ["fission", "mass number"], carried=[3, 4], keep_values=True)
+   [o("Total mass number before = 235 + 1", True), o("Total mass number before = 235 + 0", why="0 is the neutron's atomic number. Its mass number is 1."),
+    o("Total mass number before = 235 + 92", why="92 is uranium's atomic number. Its protons are already counted in 235."),
+    o("Total mass number before = 235 − 92", why="That is the number of neutrons in U-235. You need the total mass number before: 235 + 1.")],
+   "Include the neutron that is absorbed: 235 + 1 = 236. Then 236 − 233 = 3 neutrons are released.", ["fission", "mass number"], carried=[3, 4])
 sp("S57-63", "P7.18", 2, "A student explains where fission energy goes.",
    ["The U-235 nucleus splits.", "Energy is released.", "It is released as light energy of the fission products.", "This heats the water in the reactor."], 2,
    [o("It is released as kinetic energy of the fission products.", True),

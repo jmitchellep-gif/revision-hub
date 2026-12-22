@@ -446,7 +446,7 @@ for w, sp, t, tu, km in [("A cyclist rides", 6, 50, "s", 0), ("A walker walks", 
     v.append({"w": w, "v": sp, "t": t, "tu": tu, "T": T, "gw": " Give your answer in km." if km else "", "u": "km" if km else "m",
               "answer": r6(sp * T / 1000 if km else sp * T)})
 numeric("S2-02", "P1.4", 1, "{w} at an average speed of {v} m/s for {t} {tu}. Calculate the distance travelled.{gw}", "{u}", v,
-        "Distance = average speed × time, with the time in seconds when the speed is in m/s. The answer is in metres; divide by 1000 for km.",
+        "Speed = distance ÷ time, with the time in seconds when the speed is in m/s: substitute, then multiply both sides by the time. The answer is in metres; divide by 1000 for km.",
         ["average speed", "distance", "rearranging"], wrong_from=["v*t", "v/t", "t/v", "v*T", "v*t*60", "v*T/1000", "v*t*60/1000", "T/v"])
 split("S2-02", lambda v: 2 if v["u"] == "km" else 1 if v["tu"] != "s" else 0,
       notes=("seconds", "time in minutes", "answer in km"))
@@ -462,7 +462,7 @@ for who, d, du, sp, mins in [("a cyclist", 200, "m", 5, 0), ("a train", 1500, "m
     v.append({"who": who, "d": d, "du": du, "v": sp, "D": D, "gw": " Give your answer in minutes." if mins else "", "u": "minutes" if mins else "s",
               "answer": r6(D / sp / 60 if mins else D / sp)})
 numeric("S2-03", "P1.4", 2, "How long does it take {who} to travel {d} {du} at an average speed of {v} m/s?{gw}", "{u}", v,
-        "Time taken = distance moved ÷ average speed, with the distance in metres when the speed is in m/s. The answer is in seconds; divide by 60 for minutes.",
+        "Speed = distance ÷ time, with the distance in metres when the speed is in m/s: substitute, then rearrange to find the time. The answer is in seconds; divide by 60 for minutes.",
         ["average speed", "time", "rearranging"], wrong_from=["d/v", "v/d", "d*v", "D/v", "D*v", "D/v*60", "d/v*60", "v/D"])
 split("S2-03", lambda v: 2 if v["u"] == "minutes" else 1 if v["du"] == "km" else 0,
       notes=("metres", "distance in km", "answer in minutes"), levels=(1, 2, 3))
@@ -1044,13 +1044,13 @@ spot("S2-61", "P1.4", 2, "A car travels at 54 km/h. A student converts this spee
      ["speed", "units"], carried=[2, 3], practice=True)
 
 spot("S2-62", "P1.4", 2, "A runner runs at an average speed of 4 m/s for 3 minutes. A student works out the distance.",
-     ["Time = 3 × 60 = 180 s", "Speed = distance ÷ time", "4 = distance ÷ 180", "Distance = 4 ÷ 180", "Distance = 0.022 m"], 3,
+     ["Time = 3 × 60", "= 180 s", "Speed = distance ÷ time", "4 = distance ÷ 180", "Distance = 4 ÷ 180", "Distance = 0.022 m"], 4,
      [o("Distance = 4 × 180", True),
       o("Distance = 180 ÷ 4", why="That gives 45, which has no meaning here. 4 = distance ÷ 180, so multiply both sides by 180."),
-      o("Distance = 4 × 180 × 60", why="The first line has already changed 3 minutes to 180 s. Multiplying by 60 again converts the time twice."),
-      o("Distance = 180 ÷ 4 × 60", why="180 ÷ 4 isn't a distance, and the first line has already changed the minutes to seconds, so don't multiply by 60 again.")],
+      o("Distance = 4 × 180 × 60", why="Lines 1 and 2 have already changed 3 minutes to 180 s. Multiplying by 60 again converts the time twice."),
+      o("Distance = 180 ÷ 4 × 60", why="180 ÷ 4 isn't a distance, and lines 1 and 2 have already changed the minutes to seconds, so don't multiply by 60 again.")],
      "Speed = distance ÷ time, so 4 = distance ÷ 180 and distance = 4 × 180 = 720 m. A runner going 0.022 m in 3 minutes should look wrong.",
-     ["average speed", "rearranging"], carried=[4], practice=True)
+     ["average speed", "rearranging"], carried=[5], practice=True)
 
 spot("S2-63", "P1.5", 1, "A student plans an investigation into how the height of a ramp affects the speed of a toy car at the bottom.",
      ["I will change the height of the ramp.", "This is the dependent variable.", "I will measure the speed at the bottom with a light gate.", "I will use the same car each time."], 1,

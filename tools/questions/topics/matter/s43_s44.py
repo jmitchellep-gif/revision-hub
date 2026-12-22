@@ -389,7 +389,7 @@ spot("S43-63", "P5.19", 3, "The average kinetic energy of the molecules in a gas
      ["T₁ = 27 + 273", "= 300 K", "T₂ = 327 + 273", "= 600 K", "New average kinetic energy = 6.2 × 10⁻²¹ × 300 ÷ 600", "= 3.1 × 10⁻²¹ J"], 4,
      [o("New average kinetic energy = 6.2 × 10⁻²¹ × 600 ÷ 300", True),
       o("New average kinetic energy = 6.2 × 10⁻²¹ × 327 ÷ 27", why="The temperatures are already in kelvin on the lines above. Use them: 600 ÷ 300."),
-      o("New average kinetic energy = 6.2 × 10⁻²¹ + 600 − 300", why="The energy is multiplied by the ratio of the kelvin temperatures, not added to their difference."),
+      o("New average kinetic energy = 6.2 × 10⁻²¹ × (600 − 300)", why="The energy is proportional to the kelvin temperature, so multiply by the ratio 600 ÷ 300, not by the rise in temperature."),
       o("New average kinetic energy = 6.2 × 10⁻²¹ × 300 × 600", why="The energy changes by the factor T₂ ÷ T₁ = 600 ÷ 300 = 2.")],
      "The gas is hotter, so the energy must go up: new energy = 6.2 × 10⁻²¹ × 600 ÷ 300 = 1.24 × 10⁻²⁰ J. An answer smaller than the starting energy for a heated gas should look wrong.",
      ["kinetic energy", "kelvin"], carried=[5], practice=True)

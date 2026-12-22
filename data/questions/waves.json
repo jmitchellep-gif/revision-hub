@@ -8860,7 +8860,7 @@
      "q": "A student stands in front of a cliff and claps once. The echo returns 3 s later. The speed of sound in air is 330 m/s. How far is the student from the cliff?"
     }
    ],
-   "feedback": "An echo travels to the surface and back, so the sound covers twice the distance to it. Distance = speed × time, then halve it; time = 2 × distance ÷ speed. Change ms to s first.",
+   "feedback": "An echo travels to the surface and back, so the sound covers twice the distance to it. Change ms to s first. Then speed = distance ÷ time: substitute the speed and the time (or the doubled distance), and rearrange.",
    "key_terms": [
     "echo",
     "speed of sound",
@@ -8951,7 +8951,7 @@
      "q": "A student stands 198 m from a large wall and claps once. The speed of sound in air is 330 m/s. How long does the echo take to return?"
     }
    ],
-   "feedback": "An echo travels to the surface and back, so the sound covers twice the distance to it. Distance = speed × time, then halve it; time = 2 × distance ÷ speed. Change ms to s first.",
+   "feedback": "An echo travels to the surface and back, so the sound covers twice the distance to it. Change ms to s first. Then speed = distance ÷ time: substitute the speed and the time (or the doubled distance), and rearrange.",
    "key_terms": [
     "echo",
     "speed of sound",
@@ -9042,7 +9042,7 @@
      "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 40 ms later. The speed of sound in sea water is 1500 m/s. How deep is the sea bed below the ship?"
     }
    ],
-   "feedback": "An echo travels to the surface and back, so the sound covers twice the distance to it. Distance = speed × time, then halve it; time = 2 × distance ÷ speed. Change ms to s first.",
+   "feedback": "An echo travels to the surface and back, so the sound covers twice the distance to it. Change ms to s first. Then speed = distance ÷ time: substitute the speed and the time (or the doubled distance), and rearrange.",
    "key_terms": [
     "echo",
     "speed of sound",
@@ -9136,7 +9136,7 @@
       {
        "t": "170 m away",
        "ok": false,
-       "why": "That is 340 ÷ 2. Distance = speed × time: 340 × 2.0 = 680 m."
+       "why": "That is 340 ÷ 2. Speed = distance ÷ time, so 340 = distance ÷ 2.0 and distance = 340 × 2.0 = 680 m."
       },
       {
        "t": "340 m away",
@@ -10662,7 +10662,7 @@
      "answer": 618.181818182
     }
    ],
-   "feedback": "Frequency = wave speed ÷ wavelength, using the wavelength that reaches you. The wave speed is still 340 m/s: the movement changes only the wavelength, and so the frequency. Towards you gives more than the frequency given out; away gives less.",
+   "feedback": "Use v = f × λ with the wavelength that reaches you: substitute, then divide the wave speed by the wavelength. The wave speed is still 340 m/s: the movement changes only the wavelength, and so the frequency. Towards you gives more than the frequency given out; away gives less.",
    "key_terms": [
     "Doppler effect",
     "frequency",
@@ -12527,7 +12527,7 @@
    "lines": [
     "Sound is part of the electromagnetic spectrum.",
     "So sound can travel through a vacuum.",
-    "Light is also part of the electromagnetic spectrum.",
+    "Light is part of the electromagnetic spectrum.",
     "So sound and light travel at the same speed in a vacuum."
    ],
    "wrong": 0,

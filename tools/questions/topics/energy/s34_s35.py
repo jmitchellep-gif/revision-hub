@@ -122,8 +122,8 @@ spot("S34-07", "P4.11", 2, "A motor does 4.8 kJ of work pulling a load 16 m. A s
      ["W = F × d", "4.8 = F × 16", "F = 4.8 ÷ 16", "F = 0.30 N"], 1,
      [o("4800 = F × 16", True),
       o("480 = F × 16", why="1 kJ is 1000 J, so 4.8 kJ is 4800 J, not 480 J."),
-      o("16 = F × 4800", why="Right number of joules, but they are the work done, W. The 16 m is the distance, d."),
-      o("16 = F × 480", why="Two slips: 4.8 kJ is 4800 J, and that is the work done, W, while 16 m is the distance, d.")],
+      o("4800 = F × 0.016", why="4800 J is right, but the 16 m is already in metres, the unit W = F × d needs. Leave it as 16."),
+      o("480 = F × 0.016", why="Two slips: 4.8 kJ is 4800 J, and the 16 m is already in metres, so leave it as 16.")],
      "Change kJ to J before you substitute: 4.8 kJ = 4800 J. W = F × d, so 4800 = F × 16 and F = 4800 ÷ 16 = 300 N. Not converting kJ to J is the most common way marks are lost here.",
      ["work done", "force", "unit conversion"], carried=[2, 3])
 
@@ -389,7 +389,7 @@ spot("S34-64", "P4.12", 3, "A sledge has 480 J in its kinetic store. A steady fr
      [o("F = 480 ÷ 16", True),
       o("F = 16 ÷ 480", why="That is upside down. Divide both sides of 480 = F × 16 by 16, so the 480 J goes on top."),
       o("F = 480 − 16", why="F is multiplied by 16, so undo it by dividing by 16, not subtracting."),
-      o("F = 16 − 480", why="Two slips: undo a multiplication by dividing, and the 480 J goes on top.")],
+      o("F = 480 ÷ 10", why="10 N/kg is g, which isn't needed here. F is multiplied by the distance, 16 m, so divide by 16.")],
      "W = F × d, so 480 = F × 16. Divide both sides by 16: F = 480 ÷ 16 = 30 N. Line 1 is right: friction does work equal to the 480 J it transfers from the kinetic store.",
      ["work done", "energy transferred", "friction"], carried=[4], practice=True)
 
@@ -596,7 +596,7 @@ spot("S35-13", "P4.14", 2, "A car of mass 1200 kg travels at 54 km/h. A student 
      ["kinetic energy", "speed"], carried=[3], not_with=["S35-08"])
 
 spot("S35-14", "P4.14", 2, "A ball of mass 0.50 kg has 16 J of kinetic energy. A student calculates its speed.",
-     ["KE = ½ × m × v²", "v² = 2 × 16 ÷ 0.50", "= 64", "v = 64 m/s"], 3,
+     ["KE = ½ × m × v²", "16 = ½ × 0.50 × v²", "16 = 0.25 × v²", "v² = 16 ÷ 0.25", "v² = 64", "v = 64 m/s"], 5,
      [o("v = 8.0 m/s", True),
       o("v = 8.0 m/s²", why="Taking the square root is right, but v is a speed, measured in m/s."),
       o("v = 32 m/s", why="Halving doesn't undo a square. v² = 64, so v = √64 = 8.0 m/s."),

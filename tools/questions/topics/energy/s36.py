@@ -395,10 +395,10 @@ spot("S36-63", "P4.17", 2, "Amira has a mass of 45 kg. She runs up stairs of ver
      ["power", "work done", "unit conversion"], practice=True)
 
 spot("S36-64", "P4.17", 3, "A cyclist pushes with a steady forward force of 40 N over 0.60 km. This takes 2.0 minutes. A student calculates the cyclist's useful power.",
-     ["P = W ÷ t", "W = F × d", "= 40 × 60", "= 2400 J", "P = 2400 ÷ 120", "= 20 W"], 2,
-     [o("= 40 × 600", True),
-      o("= 40 ÷ 600", why="600 m is now right, but work done = force × distance: multiply."),
-      o("= 40 × 6000", why="1 km is 1000 m, so 0.60 km = 600 m, not 6000 m."),
-      o("= 40 ÷ 6000", why="Two slips: 0.60 km = 600 m, and work done = force × distance needs a multiply.")],
-     "The distance must be in metres: 1 km = 1000 m, so 0.60 km = 600 m, not 60 m. W = 40 × 600 = 24 000 J, so P = 24 000 ÷ 120 = 200 W.",
-     ["power", "work done", "unit conversion"], carried=[3, 4, 5], practice=True)
+     ["d = 0.60 × 100", "= 60 m", "t = 2.0 × 60", "= 120 s", "W = F × d", "= 40 × 60", "= 2400 J", "P = W ÷ t", "= 2400 ÷ 120", "= 20 W"], 0,
+     [o("d = 0.60 × 1000", True),
+      o("d = 0.60 × 60", why="× 60 changes minutes into seconds. To change km into m, multiply by 1000: 600 m."),
+      o("d = 0.60 × 10 000", why="1 km is 1000 m, so 0.60 km = 600 m, not 6000 m."),
+      o("d = 0.60 ÷ 100", why="That divides, and by 100. 1 km is 1000 m, so multiply: 0.60 × 1000 = 600 m.")],
+     "The distance must be in metres: 1 km = 1000 m, so 0.60 km = 600 m, not 60 m. W = F × d, so W = 40 × 600 = 24 000 J. P = W ÷ t, so P = 24 000 ÷ 120 = 200 W.",
+     ["power", "work done", "unit conversion"], carried=[1, 5, 6, 8, 9], practice=True)

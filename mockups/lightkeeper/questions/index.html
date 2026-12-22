@@ -61,7 +61,7 @@ table.vars{border-collapse:collapse;font-size:var(--fs-small);margin:8px 0}
 table.vars td,table.vars th{padding:4px 12px;border-bottom:1px solid var(--edge);text-align:left}
 table.vars th{color:var(--dim);font-weight:700}
 .lines{counter-reset:ln;margin:0 0 10px;padding:0;list-style:none;display:grid;column-gap:6px;grid-template-columns:28px max-content 24px minmax(0,1fr) max-content;row-gap:6px}
-.lines li{counter-increment:ln;display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;padding:8px 12px;border:1px solid var(--edge);border-radius:10px;background:var(--panel2)}
+.lines li{counter-increment:ln;min-height:48px;box-sizing:border-box;display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;padding:8px 12px;border:1px solid var(--edge);border-radius:10px;background:var(--panel2)}
 .lines li::before{content:counter(ln);grid-column:1;font:700 var(--fs-cap) var(--font-head);color:var(--dim)}
 .lines .lhs{grid-column:2;text-align:right}
 .lines .eqs{grid-column:3;text-align:center}
@@ -76,7 +76,7 @@ table.vars th{color:var(--dim);font-weight:700}
 .lines li.nope{border-color:var(--notyet);box-shadow:inset 3px 0 0 var(--notyet)}
 .lines li.nope::after{content:"✗ Not this line";font-size:var(--fs-small);font-weight:800;color:var(--ink)}
 .lines li.nope.carry::after{content:"✗ Wrong only because of an earlier line"}
-.fbw{display:grid;grid-template-columns:max-content 1.4em max-content;column-gap:2px;row-gap:2px;margin:6px 0 8px}
+.fbw{display:grid;grid-template-columns:max-content 1.4em minmax(0,1fr);max-width:100%;column-gap:2px;row-gap:2px;margin:6px 0 8px}
 .fbw .lhs{text-align:right}.fbw .weq{text-align:center}
 .lines li.carry{border-style:dashed}
 .lines li.carry::after{content:"Wrong because of the error above";font-size:var(--fs-small);color:var(--mut)}
@@ -149,7 +149,7 @@ a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:no
 .empty{color:var(--mut);padding:40px 0}
 svg.gr text{fill:var(--mut);font:600 16px var(--font-body)}
 .miss-list{margin:4px 0 14px;padding-left:22px}
-.back{color:var(--info);font-size:var(--fs-small)}
+.back{color:var(--info);font-size:var(--fs-small);display:inline-block;padding:13px 0}
 /* student view (from a topic page): one star, no builder tools */
 body.stu .top,body.stu nav:not(.toolrail){display:none}
 body.stu .wrap{grid-template-columns:minmax(0,1fr);max-width:860px}
@@ -268,6 +268,9 @@ function fbRich(t, v){
   return String(t).split(/(?<=\.)\s+/).map(function(sen){
     var parts = sen.split(/\s=\s/);
     if (parts.length < 3) return rich(sen, v);
+    // only a pure chain of working is set out on =; a sentence with words in the middle stays prose, or it shows false sums
+    var mathy = function(x){ return x.length <= 28 && !/\b(?:and|so|then|is|in|of|the|gives|by)\b|[,;:]/.test(x) && !/[A-Za-z]{5,}/.test(x); };
+    if (!parts.slice(1).every(function(x){ return mathy(x.replace(/\.$/, '')); })) return rich(sen, v);
     var lhs = parts[0], pre = '', m = lhs.match(/^(.*(?::|,| so| then))\s+(\S.{0,30})$/);
     if (m) { pre = m[1]; lhs = m[2]; }
     var last = parts.length - 1, end = parts[last].match(/\.$/) ? '' : '';
@@ -499,7 +502,7 @@ function tryCard(it, key, opts){
       if (res.numberOk && !res.unitOk) why.push("The number is right, but the unit is missing or wrong.");
       if (res.numberOk && res.unitOk && !res.sfOk) why.push("The number is right, but not to " + it.sf + " significant figures.");
       if (res.unreadable) why.push("That isn't a number.");
-      var un = M.fill((it.unit && it.unit.show) || (v.u || ''), v);
+      var un = M.fill((it.unit && it.unit.show) || (v.u || '') || (it.unit && it.unit.accept && it.unit.accept[0]) || '', v);
       why.push("Answer: " + fmtNum(res.answer, it.sf) + (un ? "\u00A0" + un : ""));
     }
     if (it.type === "nuclide" && !res.ok) why.push("Answer: " + res.answer.A + " on top, " + res.answer.Z + " at the bottom.");
@@ -507,7 +510,7 @@ function tryCard(it, key, opts){
     if (it.type === "spot" && !res.ok && !res.lineOk) why.unshift("The error was made in line " + (it.wrong + 1) + "." + ((it.carried || []).indexOf(state.resp[key].line) >= 0 ? " Line " + (state.resp[key].line + 1) + " is wrong too, but only because of that error." : ""));
     h += '<div class="res ' + (res.ok ? 'ok' : 'no') + '"><span class="rt">' + (res.ok ? '✓ Correct' : '✗ Not yet') + '</span>' + (why.length ? why.map(function(w){ return '<div class="why">' + rich(String(w), v) + '</div>'; }).join('') : '') + '</div>';
     h += '<div class="fb">' + fbRich(it.feedback || '', v) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
-    if (!opts.bare) h += '<div class="acts">' + (res.ok ? '<button class="btn main" data-act="nextcard">Next question</button>' : '') + '<button class="btn" data-act="again">' + (it.type === "numeric" && it.variants ? 'Try new numbers' : 'Try again') + '</button></div>';
+    if (!opts.bare) h += '<div class="acts">' + (res.ok ? '<button class="btn main" data-act="nextcard">Next question</button>' : '') + (res.ok && !(it.type === "numeric" && it.variants) ? '' : '<button class="btn" data-act="again">' + (it.type === "numeric" && it.variants ? 'Try new numbers' : 'Try again') + '</button>') + '</div>';
     else h += '<div class="acts"><button class="btn main" data-act="next">' + (opts.last ? 'See result' : 'Next') + '</button></div>';
   }
   return h + '</div>';
@@ -650,6 +653,8 @@ function renderStudent(){
   startCheck(len);   // the star page's Start button already started it: no second start screen
 }
 function fitLines(){
+  // "Next question" only where there is a next card
+  document.querySelectorAll('[data-act="nextcard"]').forEach(function(b){ var nx = b.closest(".card").nextElementSibling; while (nx && !nx.dataset.id) nx = nx.nextElementSibling; if (!nx) b.remove(); });
   document.querySelectorAll(".lines").forEach(function(ol){
     ol.classList.remove("stack");
     var wraps = [].some.call(ol.querySelectorAll(".lhs"), function(l){ return l.getClientRects().length > 1 || l.scrollWidth > l.clientWidth + 1; });

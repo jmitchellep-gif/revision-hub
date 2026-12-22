@@ -85,7 +85,7 @@ spot("S19-08", "P2.17", 2, "Two lamps, P and Q, are connected in parallel to a b
 
 numeric("S19-09", "P2.17", 3, "A {V} V battery is connected across two resistors in parallel: one of {R1} Ω and one of {R2} Ω. What is the current from the battery?",
         "A", [{"V": v, "R1": a, "R2": b, "answer": r6(v / a + v / b)} for v, a, b in [(6, 3, 6), (12, 4, 6), (9, 3, 9), (230, 115, 46), (12, 24, 8), (6, 12, 4)]],
-        "Each resistor has the full battery voltage across it, so find each branch current with current = voltage ÷ resistance. The battery current is the sum of the two branch currents.",
+        "Each resistor has the full battery voltage across it, so find each branch current from V = I × R: substitute the voltage and that resistance, then divide. The battery current is the sum of the two branch currents.",
         ["parallel", "junction", "current"], wrong_from=["V/(R1+R2)", "V/R1", "V/R2", "V/2/R1+V/2/R2"])
 
 # ---------- P2.18 voltage in parallel ----------
@@ -98,7 +98,7 @@ mcq("S19-10", "P2.18", 1, "A {V} V battery is connected across two resistors in 
     variants=[{"V": 6, "R1": 4, "R2": 8, "s": 4, "h": 3}, {"V": 12, "R1": 10, "R2": 30, "s": 9, "h": 6},
               {"V": 9, "R1": 12, "R2": 6, "s": 3, "h": "4.5"}, {"V": 10, "R1": 20, "R2": 30, "s": 6, "h": 5}])
 
-FB_PV = "Each branch has the full battery voltage across it, so the current in a branch = battery voltage ÷ that branch's resistance. The other branch makes no difference."
+FB_PV = "Each branch has the full battery voltage across it. Use V = I × R with that branch's resistance: substitute, then divide the voltage by the resistance. The other branch makes no difference."
 numeric("S19-11a", "P2.18", 1, "A {V} V battery is connected across two resistors in parallel: one of {R1} Ω and one of {R2} Ω. What is the current in the {R2} Ω resistor?",
         "A", [{"V": v, "R1": a, "R2": b, "answer": r6(v / b)} for v, a, b in [(12, 6, 4), (6, 2, 3), (24, 8, 12), (10, 5, 2)]],
         FB_PV, ["parallel", "voltage"], wrong_from=["V/(R1+R2)", "V/2/R2", "V/R1"], band="whole numbers")
@@ -147,13 +147,13 @@ cols("S19-15", "P2.18", 3, "A lamp is connected to a battery. A second, identica
      ["parallel", "voltage", "junction"], not_with=["S19-12"])
 
 spot("S19-16", "P2.18", 2, "A 6 V battery is connected across a 4 Ω resistor and a 12 Ω resistor in parallel. A student works out the current in the 12 Ω resistor.",
-     ["Voltage across the 12 Ω resistor = 3 V", "Current = voltage ÷ resistance", "= 3 ÷ 12", "= 0.25 A"], 0,
+     ["Voltage across the 12 Ω resistor = 3 V", "V = I × R", "3 = I × 12", "I = 3 ÷ 12", "I = 0.25 A"], 0,
      [o("Voltage across the 12 Ω resistor = 6 V", True),
       o("Voltage across the 12 Ω resistor = 4.5 V", why="That shares the 6 V in the ratio of the resistances, which is what happens in series. In parallel each resistor has the full 6 V."),
       o("Voltage across the 12 Ω resistor = 1.5 V", why="That is the 4 Ω resistor's share in a series circuit. In parallel each resistor has the full 6 V."),
       o("Voltage across the 12 Ω resistor = 12 V", why="12 is the resistance, not the voltage. Each parallel branch has the battery voltage, 6 V.")],
-     "In parallel the battery voltage is not shared: each resistor has 6 V across it, so the current is 6 ÷ 12 = 0.5 A.",
-     ["parallel", "voltage"], carried=[2, 3])
+     "In parallel the battery voltage is not shared: each resistor has 6 V across it. V = I × R, so 6 = I × 12 and I = 6 ÷ 12 = 0.5 A.",
+     ["parallel", "voltage"], carried=[2, 3, 4])
 
 typed("S19-17", "P2.18", 1, "Two components are connected in parallel. How do the voltages across them compare?", "A few words",
       ["same", "the same", "they are the same", "they are equal", "equal", "same voltage", "the same voltage", "equal voltages", "they have the same voltage",
@@ -345,36 +345,36 @@ numeric("S20-10a", "P2.4", 1, "A {dev} takes a current of {I} A from a {V} V sup
 numeric("S20-10b", "P2.4", 2, "A {P} W {dev} is connected to the {V} V mains. What current does it take?",
         "A", [{"P": p, "dev": d, "V": v, "answer": r6(p / v)} for p, d, v in
               [(2300, "kettle", 230), (460, "food mixer", 230), (1150, "toaster", 230), (115, "television", 230), (60, "lamp", 230)]],
-        FB_P + " Rearranged: current = power ÷ voltage.", ["power", "current", "voltage"], wrong_from=["P*V", "V/P"], band="rearranging")
+        FB_P + " Substitute, then divide the power by the voltage.", ["power", "current", "voltage"], wrong_from=["P*V", "V/P"], band="rearranging")
 numeric("S20-10c", "P2.4", 3, "A {kW} kW {dev} is connected to the 230 V mains. What current does it take?",
         "A", [{"kW": k, "dev": d, "answer": r6(float(k) * 1000 / 230)} for k, d in
               [("2.2", "kettle"), ("2.0", "fan heater"), ("1.5", "hairdryer"), ("0.9", "vacuum cleaner"), ("9.0", "electric shower")]],
-        FB_P + " Rearranged: current = power ÷ voltage, with the power in watts (1 kW = 1000 W).", ["power", "current", "kilowatt"],
+        FB_P + " Substitute, then divide the power by the voltage, with the power in watts (1 kW = 1000 W).", ["power", "current", "kilowatt"],
         wrong_from=["kW/230", "kW*230", "230/kW"], band="kW", not_with=["S20-12", "S20-15", "S20-61"])
 
 numeric("S20-11", "P2.4", 3, "A small lamp takes a current of {mA} mA and has a power of {P} W. What is the voltage across it?",
         "V", [{"mA": m, "P": p, "answer": r6(float(p) / (m / 1000))} for m, p in
               [(20, "0.06"), (250, "1.5"), (200, "2.4"), (300, "1.35"), (500, "1.2"), (150, "0.45")]],
-        FB_P + " Rearranged: voltage = power ÷ current, with the current in amps (1 mA = 0.001 A).", ["power", "voltage", "milliamp"],
+        FB_P + " Substitute, then divide the power by the current, with the current in amps (1 mA = 0.001 A).", ["power", "voltage", "milliamp"],
         wrong_from=["P/mA", "P*mA", "mA/P", "P*mA/1000"])
 
 FUSES = "Fuses of 3 A, 5 A and 13 A are available."
 mcq("S20-12a", "P2.4", 2, "A {P} W {dev} works on the 230 V mains. " + FUSES + " Which fuse should be fitted in its plug?",
     [o("The 3 A fuse", True), o("The 5 A fuse", why="The normal current is well under 3 A. A 5 A fuse might not melt quickly in a fault, so use the smallest rating above the normal current."),
      o("The 13 A fuse", why="A 13 A fuse would let a dangerous fault current flow without melting. Use the smallest rating above the normal current.")],
-    "Work out the normal current (current = power ÷ 230 V), then choose the smallest fuse rating a little above it.",
+    "Work out the normal current from P = I × V with V = 230 V, then choose the smallest fuse rating a little above it.",
     ["fuse", "power", "current"], band="current under 3 A",
     variants=[{"P": 60, "dev": "lamp"}, {"P": 150, "dev": "television"}, {"P": 400, "dev": "fridge"}, {"P": 500, "dev": "games console"}])
 mcq("S20-12b", "P2.4", 2, "A {P} {dev} works on the 230 V mains. " + FUSES + " Which fuse should be fitted in its plug?",
     [o("The 5 A fuse", True), o("The 3 A fuse", why="This fuse is rated below the normal current. Choose the smallest available rating above the normal current."),
      o("The 13 A fuse", why="13 A is far above the normal current, so a fault current might not melt it. Use the smallest rating above the normal current.")],
-    "Work out the normal current (current = power ÷ 230 V, with power in W), then choose the smallest fuse rating a little above it.",
+    "Work out the normal current from P = I × V with V = 230 V and the power in W, then choose the smallest fuse rating a little above it.",
     ["fuse", "power", "current"], band="current between 3 A and 5 A",
     variants=[{"P": "750 W", "dev": "bread maker"}, {"P": "1.0 kW", "dev": "toaster"}, {"P": "0.9 kW", "dev": "steam iron"}, {"P": "950 W", "dev": "coffee machine"}])
 mcq("S20-12c", "P2.4", 3, "A {P} {dev} works on the 230 V mains. " + FUSES + " Which fuse should be fitted in its plug?",
     [o("The 13 A fuse", True), o("The 5 A fuse", why="Work out the current: it is more than 5 A, so a 5 A fuse would melt in normal use."),
      o("The 3 A fuse", why="The normal current is far more than 3 A, so this fuse would melt as soon as it was switched on.")],
-    "Work out the normal current (current = power ÷ 230 V, with power in W), then choose the smallest fuse rating a little above it.",
+    "Work out the normal current from P = I × V with V = 230 V and the power in W, then choose the smallest fuse rating a little above it.",
     ["fuse", "power", "current"], band="current between 5 A and 13 A", not_with=["S20-10"],
     variants=[{"P": "2.8 kW", "dev": "kettle"}, {"P": "1.2 kW", "dev": "hair dryer"}, {"P": "2000 W", "dev": "fan heater"}, {"P": "1.6 kW", "dev": "vacuum cleaner"}])
 
@@ -396,7 +396,7 @@ numeric("S20-14", "P2.4", 2, "An electric heater takes a current of {I} A from t
         FB_P + " Then divide by 1000 to change W to kW.", ["power", "kilowatt"], wrong_from=["I*230", "I/230", "230/I"])
 
 spot("S20-15", "P2.4", 2, "A 2.2 kW kettle works on the 230 V mains. Fuses of 3 A, 5 A and 13 A are available. A student chooses a fuse.",
-     ["Power = 2.2 kW = 2200 W", "Current = power ÷ voltage", "= 2200 ÷ 230", "= 9.6 A", "So the 5 A fuse is the best choice."], 4,
+     ["Power = 2.2 × 1000", "= 2200 W", "P = I × V", "2200 = I × 230", "I = 2200 ÷ 230", "I = 9.6 A", "So the 5 A fuse is the best choice."], 6,
      [o("So the 13 A fuse is the best choice.", True),
       o("So the 3 A fuse is the best choice.", why="This fuse is rated far below the normal current of 9.6 A. Choose the smallest available rating above the normal current."),
       o("So no fuse is needed, as 9.6 A is a safe current.", why="The plug fuse protects the cable from overheating if a fault causes too big a current. A safe normal current doesn't remove the need for this."),
@@ -414,8 +414,8 @@ mcq("S20-16", "P2.4", 2, "Why is the fuse in a plug rated a little above the cur
 
 cols("S20-17", "P2.4", 3, "A microwave oven takes an electrical input power of 1.2 kW from the 230 V mains. Fuses of 3 A, 5 A and 13 A are available. Choose one answer in each column.",
      [("Normal current", [o("5.2 A", True), o("0.0052 A", why="That uses 1.2 W, not 1200 W. Change kW to W first."),
-                          o("0.19 A", why="That is voltage ÷ power. Current = power ÷ voltage."),
-                          o("276 A", why="That is 1.2 × 230: power × voltage. Current = power ÷ voltage, with power in W.")]),
+                          o("0.19 A", why="That is voltage ÷ power. P = I × V, so divide the power by the voltage."),
+                          o("276 A", why="That is 1.2 × 230: power × voltage. P = I × V, so divide the power, in W, by the voltage.")]),
       ("Fuse to fit", [o("The 13 A fuse", True), o("The 5 A fuse", why="This fuse is rated below the normal current of 5.2 A. Choose the smallest available rating above the normal current."),
                        o("The 3 A fuse", why="This fuse is rated below the normal current. Choose the smallest available rating above the normal current.")])],
      "Current = 1200 W ÷ 230 V = 5.2 A. The smallest fuse above that is 13 A.",
@@ -434,13 +434,13 @@ numeric("S20-20b", "P2.5", 2, "A {dev} takes a current of {I} A from a {V} V sup
 numeric("S20-20c", "P2.5", 3, "A {dev} transfers {EkJ} kJ of energy. It takes a current of {I} A from a {V} V supply. For how many seconds was it on?",
         "s", [{"dev": d, "EkJ": e, "I": i, "V": v, "answer": r6(e * 1000 / (float(i) * v))} for d, e, i, v in
               [("lamp", 69, "1.5", 230), ("motor", 36, "5", 12), ("heater", 920, "8", 230), ("motor", 27, "2", 9), ("kettle", 414, "10", 230)]],
-        FB_E + " Rearranged: time = energy ÷ (current × voltage), with energy in J (1 kJ = 1000 J).", ["energy", "time", "kilojoule"],
+        FB_E + " Substitute, then divide the energy by current × voltage, with energy in J (1 kJ = 1000 J).", ["energy", "time", "kilojoule"],
         wrong_from=["EkJ/(I*V)", "EkJ*1000*I*V", "I*V/(EkJ*1000)", "EkJ*1000/I*V"], band="rearranging, kJ")
 
 numeric("S20-21", "P2.5", 3, "A kettle on the {V} V mains transfers {Es} J of energy in {m} minutes. What current does it take?",
         "A", [{"V": 230, "E": e, "Es": f"{e:,}".replace(",", " "), "m": m, "answer": r6(e / (230 * float(m) * 60))} for e, m in
               [(331200, 3), (414000, "2.5"), (524400, 4), (227700, "1.5"), (496800, 6)]],
-        FB_E + " Rearranged: current = energy ÷ (voltage × time), with time in seconds.", ["energy", "current", "time"],
+        FB_E + " Substitute, then divide the energy by voltage × time, with time in seconds.", ["energy", "current", "time"],
         wrong_from=["E/(V*m)", "E*V*m", "E/V"])
 
 numeric("S20-22", "P2.5", 3, "A room has {n} identical lamps connected in parallel to the 230 V mains. Each lamp takes a current of {I} A. How much energy do the lamps transfer altogether in {h} hours?",
@@ -862,12 +862,12 @@ spot("S19-64", "P2.7", 2, "A student explains why the lamps in a house are wired
      ["parallel", "switch"], practice=True, not_with=["S19-20", "S19-24"])
 
 spot("S20-61", "P2.4", 2, "A 1.5 kW heater works on the 230 V mains. Fuses of 3 A, 5 A and 13 A are available. A student works out the current and chooses a fuse.",
-     ["Current = power ÷ voltage", "= 1.5 ÷ 230", "= 0.0065 A", "So a 3 A fuse is the right choice."], 1,
-     [o("= 1500 ÷ 230", True), o("= 230 ÷ 1.5", why="That is voltage ÷ power. Current = power ÷ voltage, with the power in watts: 1500 W."),
-      o("= 1.5 × 230", why="Multiplying gives power × voltage. Current = power ÷ voltage, with the power in watts."),
-      o("= 1500 × 230", why="The watts are right, but current = power ÷ voltage, not ×.")],
-     "Change kW to W first: 1.5 kW = 1500 W. Current = 1500 ÷ 230 = 6.5 A, so the fuse should be 13 A.",
-     ["power", "kilowatt", "fuse"], carried=[2, 3], practice=True, not_with=["S20-10"])
+     ["P = I × V", "1.5 = I × 230", "I = 1.5 ÷ 230", "I = 0.0065 A", "So a 3 A fuse is the right choice."], 1,
+     [o("1500 = I × 230", True), o("150 = I × 230", why="1 kW is 1000 W, so 1.5 kW is 1500 W, not 150 W."),
+      o("1500 = I × 0.23", why="1500 W is right, but the 230 V is already in volts, the unit P = I × V needs. Leave it as 230."),
+      o("1.5 = I × 0.23", why="Only the power needs changing, from kW to W: 1.5 kW = 1500 W. The 230 V is already in volts.")],
+     "Change kW to W first: 1.5 kW = 1500 W. P = I × V, so 1500 = I × 230 and I = 1500 ÷ 230 = 6.5 A. The fuse should be 13 A.",
+     ["power", "kilowatt", "fuse"], carried=[2, 3, 4], practice=True, not_with=["S20-10"])
 spot("S20-62", "P2.5", 2, "A television takes 0.5 A from the 230 V mains for 2 hours. A student works out the energy transferred.",
      ["Energy = current × voltage × time", "= 0.5 × 230 × 2 × 60", "= 13 800 J"], 1,
      [o("= 0.5 × 230 × 7200", True),
@@ -885,13 +885,13 @@ spot("S20-63", "P2.3", 2, "A student explains why a heater coil gets hot.",
      "Electrons collide with the ions in the coil, making them vibrate more, so the temperature rises.",
      ["electron", "ion", "resistance"], practice=True, not_with=["S20-01", "S20-02", "S20-04", "S20-05"])
 spot("S20-64", "P2.4", 2, "A 12 V car lamp has a power of 48 W. A student works out the current.",
-     ["Power = current × voltage", "Current = voltage ÷ power", "= 12 ÷ 48", "= 0.25 A"], 1,
-     [o("Current = power ÷ voltage", True),
-      o("Current = power − voltage", why="P = I × V is a multiplication, so undo it by dividing, not subtracting: current = power ÷ voltage."),
-      o("Current = voltage − power", why="Two slips: undo a multiplication by dividing, not subtracting, and the power goes on top: current = power ÷ voltage."),
-      o("Current = voltage × power", why="Dividing both sides of P = I × V by V gives current = power ÷ voltage, not voltage × power.")],
-     "From P = I × V, current = power ÷ voltage = 48 ÷ 12 = 4 A.",
-     ["power", "current"], carried=[2, 3], practice=True)
+     ["P = I × V", "48 = I × 12", "I = 12 ÷ 48", "I = 0.25 A"], 2,
+     [o("I = 48 ÷ 12", True),
+      o("I = 48 − 12", why="I is multiplied by 12, so undo it by dividing by 12, not subtracting."),
+      o("I = 48 ÷ 230", why="230 V is the mains voltage. This car lamp works on 12 V, so divide by 12."),
+      o("I = 48 × 12", why="Dividing both sides of 48 = I × 12 by 12 gives I = 48 ÷ 12, not 48 × 12.")],
+     "P = I × V, so 48 = I × 12. Divide both sides by 12: I = 48 ÷ 12 = 4 A.",
+     ["power", "current"], carried=[3], practice=True)
 
 spot("S21-61", S, 2, "A student explains what a fuse does.",
      ["A fault causes a current many times the fuse rating to flow.", "The fuse wire gets hot and melts.", "This sends the extra current down the earth wire.", "So the appliance is cut off from the supply."], 2,

@@ -3328,7 +3328,7 @@
      "answer": 90
     }
    ],
-   "feedback": "Distance = average speed × time, with the time in seconds when the speed is in m/s. The answer is in metres; divide by 1000 for km.",
+   "feedback": "Speed = distance ÷ time, with the time in seconds when the speed is in m/s: substitute, then multiply both sides by the time. The answer is in metres; divide by 1000 for km.",
    "key_terms": [
     "average speed",
     "distance",
@@ -3425,7 +3425,7 @@
      "answer": 180
     }
    ],
-   "feedback": "Distance = average speed × time, with the time in seconds when the speed is in m/s. The answer is in metres; divide by 1000 for km.",
+   "feedback": "Speed = distance ÷ time, with the time in seconds when the speed is in m/s: substitute, then multiply both sides by the time. The answer is in metres; divide by 1000 for km.",
    "key_terms": [
     "average speed",
     "distance",
@@ -3522,7 +3522,7 @@
      "answer": 12
     }
    ],
-   "feedback": "Distance = average speed × time, with the time in seconds when the speed is in m/s. The answer is in metres; divide by 1000 for km.",
+   "feedback": "Speed = distance ÷ time, with the time in seconds when the speed is in m/s: substitute, then multiply both sides by the time. The answer is in metres; divide by 1000 for km.",
    "key_terms": [
     "average speed",
     "distance",
@@ -3619,7 +3619,7 @@
      "answer": 60
     }
    ],
-   "feedback": "Time taken = distance moved ÷ average speed, with the distance in metres when the speed is in m/s. The answer is in seconds; divide by 60 for minutes.",
+   "feedback": "Speed = distance ÷ time, with the distance in metres when the speed is in m/s: substitute, then rearrange to find the time. The answer is in seconds; divide by 60 for minutes.",
    "key_terms": [
     "average speed",
     "time",
@@ -3716,7 +3716,7 @@
      "answer": 200
     }
    ],
-   "feedback": "Time taken = distance moved ÷ average speed, with the distance in metres when the speed is in m/s. The answer is in seconds; divide by 60 for minutes.",
+   "feedback": "Speed = distance ÷ time, with the distance in metres when the speed is in m/s: substitute, then rearrange to find the time. The answer is in seconds; divide by 60 for minutes.",
    "key_terms": [
     "average speed",
     "time",
@@ -3813,7 +3813,7 @@
      "answer": 60
     }
    ],
-   "feedback": "Time taken = distance moved ÷ average speed, with the distance in metres when the speed is in m/s. The answer is in seconds; divide by 60 for minutes.",
+   "feedback": "Speed = distance ÷ time, with the distance in metres when the speed is in m/s: substitute, then rearrange to find the time. The answer is in seconds; divide by 60 for minutes.",
    "key_terms": [
     "average speed",
     "time",
@@ -4506,13 +4506,14 @@
    "level": 2,
    "stem": "Spot the error. A runner runs at an average speed of 4 m/s for 3 minutes. A student works out the distance.",
    "lines": [
-    "Time = 3 × 60 = 180 s",
+    "Time = 3 × 60",
+    "= 180 s",
     "Speed = distance ÷ time",
     "4 = distance ÷ 180",
     "Distance = 4 ÷ 180",
     "Distance = 0.022 m"
    ],
-   "wrong": 3,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -4529,12 +4530,12 @@
      {
       "t": "Distance = 4 × 180 × 60",
       "ok": false,
-      "why": "The first line has already changed 3 minutes to 180 s. Multiplying by 60 again converts the time twice."
+      "why": "Lines 1 and 2 have already changed 3 minutes to 180 s. Multiplying by 60 again converts the time twice."
      },
      {
       "t": "Distance = 180 ÷ 4 × 60",
       "ok": false,
-      "why": "180 ÷ 4 isn't a distance, and the first line has already changed the minutes to seconds, so don't multiply by 60 again."
+      "why": "180 ÷ 4 isn't a distance, and lines 1 and 2 have already changed the minutes to seconds, so don't multiply by 60 again."
      }
     ]
    },
@@ -4547,7 +4548,7 @@
     "practice"
    ],
    "carried": [
-    4
+    5
    ],
    "source": "original"
   },
@@ -10733,12 +10734,14 @@
    "level": 2,
    "stem": "Spot the error. A car slows down from 24 m/s to rest in 5.0 s. A student calculates its acceleration.",
    "lines": [
-    "u = 24 m/s, v = 0, t = 5.0 s",
+    "u = 24 m/s",
+    "v = 0 m/s",
+    "t = 5.0 s",
     "a = (v − u) ÷ t",
     "= (24 − 0) ÷ 5.0",
     "= 4.8 m/s²"
    ],
-   "wrong": 2,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -10770,7 +10773,7 @@
     "deceleration"
    ],
    "carried": [
-    3
+    5
    ],
    "not_with": [
     "S4-04"
@@ -11040,7 +11043,8 @@
    "level": 2,
    "stem": "Spot the error. A train speeds up from 10 m/s to 34 m/s in 2.0 minutes. A student calculates its acceleration.",
    "lines": [
-    "t = 2.0 × 100 = 200 s",
+    "t = 2.0 × 100",
+    "= 200 s",
     "a = (v − u) ÷ t",
     "= (34 − 10) ÷ 200",
     "= 0.12 m/s²"
@@ -11080,8 +11084,9 @@
     "practice"
    ],
    "carried": [
-    2,
-    3
+    1,
+    3,
+    4
    ],
    "source": "original"
   },
@@ -12152,22 +12157,22 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "v = √400 = 20 m/s",
+      "t": "v = 20 m/s",
       "ok": true,
       "why": ""
      },
      {
-      "t": "v = √400 = 20 m/s²",
+      "t": "v = 20 m/s²",
       "ok": false,
       "why": "Taking the square root is right, but v is a speed, so its unit is m/s. m/s² is the unit of acceleration."
      },
      {
-      "t": "v = 400 ÷ 2 = 200 m/s",
+      "t": "v = 200 m/s",
       "ok": false,
       "why": "Halving doesn't undo a square. v² = 400, so v = √400 = 20 m/s."
      },
      {
-      "t": "v = 400 ÷ 2 = 200 m/s²",
+      "t": "v = 200 m/s²",
       "ok": false,
       "why": "Two slips: halving doesn't undo a square (v = √400 = 20), and a speed is in m/s, not m/s²."
      }
@@ -13951,12 +13956,14 @@
    "stem": "Spot the error. A velocity-time graph is a straight line from 4 m/s at 0 s to 28 m/s at 8 s. A student calculates the acceleration.",
    "lines": [
     "Acceleration = gradient of the line",
-    "Change in velocity = 28 − 4 = 24 m/s",
-    "Change in time = 8 − 0 = 8 s",
+    "Change in velocity = 28 − 4",
+    "= 24 m/s",
+    "Change in time = 8 − 0",
+    "= 8 s",
     "a = 8 ÷ 24",
     "= 0.33 m/s²"
    ],
-   "wrong": 3,
+   "wrong": 5,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -13973,7 +13980,7 @@
      {
       "t": "a = 8 ÷ 28",
       "ok": false,
-      "why": "The change in velocity is 24 m/s, as in line 2. The real error is the order: change in velocity ÷ change in time."
+      "why": "The change in velocity is 24 m/s, as in line 3. The real error is the order: change in velocity ÷ change in time."
      },
      {
       "t": "a = 24 × 8",
@@ -13988,7 +13995,7 @@
     "acceleration"
    ],
    "carried": [
-    4
+    6
    ],
    "not_with": [
     "S5-10"
@@ -14776,11 +14783,14 @@
    "lines": [
     "Distance = area under the line",
     "The area is a triangle on top of a rectangle",
-    "Triangle = ½ × 10 × (25 − 5) = 100 m",
-    "Rectangle = 10 × 25 = 250 m",
-    "Distance = 100 + 250 = 350 m"
+    "Triangle = ½ × 10 × (25 − 5)",
+    "= 100 m",
+    "Rectangle = 10 × 25",
+    "= 250 m",
+    "Distance = 100 + 250",
+    "= 350 m"
    ],
-   "wrong": 3,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -14815,7 +14825,9 @@
     "practice"
    ],
    "carried": [
-    4
+    5,
+    6,
+    7
    ],
    "not_with": [
     "S5-18"
@@ -22960,7 +22972,7 @@
      }
     ]
    },
-   "feedback": "F = m × a: for the same force, halving the mass doubles the acceleration. Trolley A accelerates twice as fast as B.",
+   "feedback": "A has half the mass of B, so the same force gives it twice the acceleration. For example, a 2 N force gives A 2 m/s² but B only 1 m/s².",
    "key_terms": [
     "acceleration",
     "mass"
@@ -23423,10 +23435,10 @@
    "answer_hint": "A short phrase",
    "accept": [
     "it triples",
+    "three times as big",
+    "it is tripled",
     "triples",
     "tripled",
-    "it is tripled",
-    "three times as big",
     "three times bigger",
     "three times as much",
     "3 times as big",
@@ -24438,9 +24450,9 @@
       "why": "m is multiplied by 6, so undo it by dividing by 6, not subtracting."
      },
      {
-      "t": "m = 6 − 1500",
+      "t": "m = 1500 ÷ 10",
       "ok": false,
-      "why": "Two slips: undo a multiplication by dividing, and the force, 1500 N, goes on top."
+      "why": "That divides by g = 10 N/kg, as if 1500 N were a weight. The acceleration here is 6 m/s², so divide by 6."
      }
     ]
    },
@@ -26879,12 +26891,14 @@
    "level": 2,
    "stem": "Spot the error. A coin has a mass of 5 g. On Earth, g = 10 N/kg. A student gives its weight in mN.",
    "lines": [
+    "m = 5 ÷ 1000",
+    "= 0.005 kg",
     "W = m × g",
     "= 0.005 × 10",
     "= 0.05 N",
     "= 5 mN"
    ],
-   "wrong": 3,
+   "wrong": 5,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -26976,12 +26990,14 @@
    "level": 2,
    "stem": "Spot the error. A toolbox weighs 200 N on Earth, where g = 10 N/kg. A student calculates its weight on Mars, where g = 3.7 N/kg.",
    "lines": [
-    "Mass = 200 ÷ 10",
-    "= 20 kg",
+    "W = m × g",
+    "200 = m × 10",
+    "m = 200 ÷ 10",
+    "m = 20 kg",
     "Weight on Mars = 200 × 3.7",
     "= 740 N"
    ],
-   "wrong": 2,
+   "wrong": 4,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -27003,11 +27019,11 @@
      {
       "t": "Weight on Mars = 200 ÷ 10",
       "ok": false,
-      "why": "That works out the mass again (20 kg), not the weight. Weight on Mars = mass × g on Mars = 20 × 3.7."
+      "why": "That works out the mass again (20 kg), not the weight. Use W = m × g with g on Mars: 20 × 3.7."
      }
     ]
    },
-   "feedback": "The mass is the same everywhere: 20 kg. Weight on Mars = m × g = 20 × 3.7 = 74 N.",
+   "feedback": "The mass is the same everywhere: 20 kg. On Mars, W = m × g, so W = 20 × 3.7 = 74 N.",
    "key_terms": [
     "weight",
     "mass",
@@ -27017,7 +27033,7 @@
     "practice"
    ],
    "carried": [
-    3
+    5
    ],
    "source": "original"
   },
@@ -30180,7 +30196,7 @@
      "answer": 0.65
     }
    ],
-   "feedback": "Thinking distance = stopping distance − braking distance. Then reaction time = thinking distance ÷ speed.",
+   "feedback": "Thinking distance = stopping distance − braking distance. Then thinking distance = speed × reaction time: substitute, and divide the thinking distance by the speed.",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -30889,7 +30905,7 @@
      "answer": 0.8
     }
    ],
-   "feedback": "Thinking distance = speed × reaction time, so reaction time = thinking distance ÷ speed.",
+   "feedback": "Thinking distance = speed × reaction time: substitute, then divide the thinking distance by the speed to find the reaction time.",
    "key_terms": [
     "reaction time",
     "thinking distance"
@@ -32014,7 +32030,7 @@
      "answer": 1.4
     }
    ],
-   "feedback": "Thinking distance = speed × reaction time, so reaction time = thinking distance ÷ speed. Choose a point on line T where the speed is greater than zero, and divide the thinking distance by the speed.",
+   "feedback": "Thinking distance = speed × reaction time. Choose a point on line T where the speed is greater than zero, substitute, and divide the thinking distance by the speed.",
    "key_terms": [
     "reaction time",
     "thinking distance"
@@ -37132,9 +37148,9 @@
       "why": "m is multiplied by 8, so undo it by dividing by 8, not subtracting."
      },
      {
-      "t": "m = 8 − 720",
+      "t": "m = 720 ÷ 64",
       "ok": false,
-      "why": "Two slips: undo a multiplication by dividing, and the momentum, 720 kg m/s, goes on top."
+      "why": "64 is 8², as in kinetic energy. Momentum is m × v, with v not squared, so divide by 8."
      }
     ]
    },
@@ -37563,7 +37579,7 @@
      "vB": 0
     }
    ],
-   "feedback": "Total momentum is zero before, so it is zero after: the two momenta are equal and opposite. Speed = momentum of the first object ÷ mass of the second.",
+   "feedback": "Total momentum is zero before, so it is zero after: the two momenta are equal and opposite. Find the first momentum, then p = m × v for the second object: substitute, and divide by its mass.",
    "key_terms": [
     "conservation of momentum",
     "recoil"
@@ -37662,7 +37678,7 @@
      "vB": 0
     }
    ],
-   "feedback": "Change g to kg first (÷ 1000). Momentum is zero before, so the gun's momentum equals the bullet's, in the opposite direction: recoil speed = bullet's momentum ÷ gun's mass.",
+   "feedback": "Change g to kg first (÷ 1000). Momentum is zero before, so the gun's momentum equals the bullet's, in the opposite direction. Then p = m × v for the gun: substitute, and divide the momentum by the gun's mass.",
    "key_terms": [
     "conservation of momentum",
     "recoil"
@@ -37760,7 +37776,7 @@
      "answer": 60
     }
    ],
-   "feedback": "Total momentum is zero before and after, so the two momenta are equal in size: mass = momentum of the first object ÷ speed of the second.",
+   "feedback": "Total momentum is zero before and after, so the two momenta are equal in size. Find the first momentum, then p = m × v for the second object: substitute, and divide by its speed.",
    "key_terms": [
     "conservation of momentum",
     "recoil"
@@ -38493,7 +38509,7 @@
      "answer": 0.75
     }
    ],
-   "feedback": "Momentum before = mass × velocity of the moving object. After, both move together, so total mass = momentum before ÷ velocity after. Then take away the first object's mass to find the other mass.",
+   "feedback": "Momentum before = mass × velocity of the moving object. After, both move together: p = m × v with the total mass, so substitute and divide the momentum by the velocity after. Then take away the first object's mass to find the other mass.",
    "key_terms": [
     "conservation of momentum",
     "mass"
@@ -38523,16 +38539,18 @@
    "level": 3,
    "stem": "Spot the error. Trolley A (mass 2 kg) moving at 5 m/s catches up with trolley B (mass 3 kg) moving at 2.5 m/s in the same direction. They stick together. A student calculates their velocity after the collision.",
    "lines": [
+    "p = m × v",
     "Momentum of A = 2 × 5",
     "= 10 kg m/s",
     "Momentum of B = 3 × 2.5",
     "= 7.5 kg m/s",
     "Total momentum = 10 − 7.5",
     "= 2.5 kg m/s",
-    "Velocity after = 2.5 ÷ 5",
-    "= 0.5 m/s"
+    "2.5 = (2 + 3) × v",
+    "v = 2.5 ÷ 5",
+    "v = 0.5 m/s"
    ],
-   "wrong": 4,
+   "wrong": 5,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -38558,7 +38576,7 @@
      }
     ]
    },
-   "feedback": "Both move the same way, so their momenta add: 10 + 7.5 = 17.5 kg m/s. Velocity after = 17.5 ÷ 5 = 3.5 m/s.",
+   "feedback": "Both move the same way, so their momenta add: 10 + 7.5 = 17.5 kg m/s. Then p = m × v, so 17.5 = 5 × v and v = 17.5 ÷ 5 = 3.5 m/s.",
    "key_terms": [
     "conservation of momentum",
     "direction"
@@ -38567,9 +38585,10 @@
     "practice"
    ],
    "carried": [
-    5,
     6,
-    7
+    7,
+    8,
+    9
    ],
    "source": "original",
    "route": "4PH1"

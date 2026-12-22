@@ -601,7 +601,7 @@ mcq("S77-03", "P5.12", 1, "What is the unit of specific heat capacity?",
      o("J/°C", why="That leaves out the mass. Specific heat capacity is energy per kilogram per °C."),
      o("J °C/kg", why="The °C should be dividing, not multiplying: it is energy per kilogram per degree Celsius."),
      o("J kg/°C", why="The kg should be dividing, not multiplying: it is energy per kilogram per degree Celsius.")],
-    "Specific heat capacity = energy ÷ (mass × temperature change), so its unit is J/kg °C: joules per kilogram per degree Celsius.",
+    "ΔQ = m × c × ΔT, so c is in joules for each kilogram for each degree: J/kg °C, joules per kilogram per degree Celsius.",
     ["specific heat capacity", "J/kg °C"], not_with=["S77-01", "S77-02", "S77-15"])
 
 twotier("S77-04", "P5.12", 3,
@@ -846,7 +846,7 @@ typed("S77-20", "P5.14", 1, "A student heats a metal block with an electric heat
        "voltmeter and ammeter", "electricity meter", "kilowatt meter"],
       ["joulemeter", "Joulemeter", "joule meter", "a joule meter", "joulmeter", "joulemetre", "jowlemeter", "energy meter"],
       ["voltmeter", "ammeter", "thermometer", "meter", "power meter", "balance", "multimeter", "newton meter", "wattmeter"],
-      "A joulemeter reads the energy supplied in joules. Without one, measure the power (or voltage and current) and the time, then energy = power × time.",
+      "A joulemeter reads the energy supplied in joules. Without one, measure the power (or voltage and current) and the time, then use power = energy transferred ÷ time to find the energy.",
       ["joulemeter", "practical"],
       rw={"voltmeter": "A voltmeter reads the voltage. You'd also need the current and the time to work out the energy. A joulemeter reads it directly.",
           "ammeter": "An ammeter reads the current. You'd also need the voltage and the time to work out the energy. A joulemeter reads it directly.",

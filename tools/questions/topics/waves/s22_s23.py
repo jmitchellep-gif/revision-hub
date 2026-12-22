@@ -767,7 +767,7 @@ for sp, t in [(1500, 80), (1500, 120), (1500, 400), (1480, 50), (1500, 240), (15
     v.append({"band": 2, "v": sp, "t": t, "d": 0, "u": "m", "answer": r6(sp * t / 1000 / 2),
               "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns %d ms later. The speed of sound in sea water is %s m/s. How deep is the sea bed below the ship?" % (t, num(sp))})
 numeric("S23-19", "P3.7", 2, "{q}", "{u}", v,
-        "An echo travels to the surface and back, so the sound covers twice the distance to it. Distance = speed × time, then halve it; time = 2 × distance ÷ speed. Change ms to s first.",
+        "An echo travels to the surface and back, so the sound covers twice the distance to it. Change ms to s first. Then speed = distance ÷ time: substitute the speed and the time (or the doubled distance), and rearrange.",
         ["echo", "speed of sound", "reflection"], wrong_from=["v*t", "v/t", "2*v*t", "d/v", "v/d", "d*v", "v*t/2", "v*t/1000"])
 split("S23-19", lambda v: v["band"], notes=("distance to a cliff", "time for an echo", "sonar time in ms"), levels=(2, 2, 3))
 
@@ -784,7 +784,7 @@ cols("S23-20", "P3.7", 2, "A student sees a firework explode and hears the bang 
          o("34 m/s", why="Sound is about ten times faster than that: about 340 m/s.")]),
       ("So the firework is about", [
          o("680 m away", True),
-         o("170 m away", why="That is 340 ÷ 2. Distance = speed × time: 340 × 2.0 = 680 m."),
+         o("170 m away", why="That is 340 ÷ 2. Speed = distance ÷ time, so 340 = distance ÷ 2.0 and distance = 340 × 2.0 = 680 m."),
          o("340 m away", why="That halves 340 × 2.0 as if it were an echo. The bang travels one way only: 340 × 2.0 = 680 m."),
          o("6 × 10⁸ m away", why="That uses the speed of light. The 2.0 s delay is the time the sound takes: 340 × 2.0 = 680 m.")])],
      "Light (an electromagnetic wave) travels at about 3 × 10⁸ m/s, so the flash arrives almost at once. Sound in air travels at about 340 m/s, so the bang takes 2.0 s: distance = 340 × 2.0 = 680 m.",

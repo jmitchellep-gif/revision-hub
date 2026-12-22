@@ -135,13 +135,13 @@ spot("S4-09", "P1.6", 2, "A train speeds up from 15 m/s to 35 m/s in 25 s. A stu
      ["acceleration", "change in velocity"], carried=[1, 2])
 
 spot("S4-10", "P1.6", 2, "A car slows down from 24 m/s to rest in 5.0 s. A student calculates its acceleration.",
-     ["u = 24 m/s, v = 0, t = 5.0 s", "a = (v − u) ÷ t", "= (24 − 0) ÷ 5.0", "= 4.8 m/s²"], 2,
+     ["u = 24 m/s", "v = 0 m/s", "t = 5.0 s", "a = (v − u) ÷ t", "= (24 − 0) ÷ 5.0", "= 4.8 m/s²"], 4,
      [o("= (0 − 24) ÷ 5.0", True),
       o("= (0 + 24) ÷ 5.0", why="v − u means final minus starting velocity: 0 − 24, not 0 + 24."),
       o("= (0 − 24) × 5.0", why="Right change in velocity, but divide it by the time, don't multiply."),
       o("= (0 + 24) × 5.0", why="Two slips: v − u is 0 − 24, and acceleration is the change in velocity divided by the time.")],
      "v − u is the final velocity minus the starting one: (0 − 24) ÷ 5.0 = −4.8 m/s². The minus sign shows it is slowing down: a deceleration of 4.8 m/s². Leaving out the minus sign when an acceleration is asked for is a common exam mistake.",
-     ["acceleration", "deceleration"], carried=[3], not_with=["S4-04"])
+     ["acceleration", "deceleration"], carried=[5], not_with=["S4-04"])
 
 typed("S4-11", "P1.6", 2, "A car is moving forwards along a straight road. Its acceleration is −2 m/s². What is happening to its speed?", "One word or a short phrase",
       ["decreasing at a constant rate", "it decreases at a constant rate", "it is decreasing at a constant rate", "slowing down", "it is slowing down", "decreases", "it decreases", "going down", "it is going down", "getting slower",
@@ -277,10 +277,10 @@ twotier("S4-18", "P1.10", 3,
 
 spot("S4-19", "P1.10", 2, "A car starts from rest and accelerates at 2.0 m/s² over 100 m. A student calculates its final speed.",
      ["v² = u² + 2as", "v² = 0² + 2 × 2.0 × 100", "v² = 400", "v = 400 m/s"], 3,
-     [o("v = √400 = 20 m/s", True),
-      o("v = √400 = 20 m/s²", why="Taking the square root is right, but v is a speed, so its unit is m/s. m/s² is the unit of acceleration."),
-      o("v = 400 ÷ 2 = 200 m/s", why="Halving doesn't undo a square. v² = 400, so v = √400 = 20 m/s."),
-      o("v = 400 ÷ 2 = 200 m/s²", why="Two slips: halving doesn't undo a square (v = √400 = 20), and a speed is in m/s, not m/s².")],
+     [o("v = 20 m/s", True),
+      o("v = 20 m/s²", why="Taking the square root is right, but v is a speed, so its unit is m/s. m/s² is the unit of acceleration."),
+      o("v = 200 m/s", why="Halving doesn't undo a square. v² = 400, so v = √400 = 20 m/s."),
+      o("v = 200 m/s²", why="Two slips: halving doesn't undo a square (v = √400 = 20), and a speed is in m/s, not m/s².")],
      "400 is v², not v. Take the square root as the last step: v = √400 = 20 m/s. Forgetting the square root is a common exam mistake.",
      ["v² = u² + 2as"])
 
@@ -313,12 +313,12 @@ numeric("S4-22", "P1.10", 3, "A plane starts from rest and accelerates steadily 
 
 # ---- S4 Spot the error practice ----
 spot("S4-61", "P1.6", 2, "A train speeds up from 10 m/s to 34 m/s in 2.0 minutes. A student calculates its acceleration.",
-     ["t = 2.0 × 100 = 200 s", "a = (v − u) ÷ t", "= (34 − 10) ÷ 200", "= 0.12 m/s²"], 0,
+     ["t = 2.0 × 100", "= 200 s", "a = (v − u) ÷ t", "= (34 − 10) ÷ 200", "= 0.12 m/s²"], 0,
      [o("t = 2.0 × 60 = 120 s", True),
       o("t = 2.0 × 3600 = 7200 s", why="3600 s is one hour. One minute is 60 s, so 2.0 minutes = 120 s."),
       o("t = 2.0 ÷ 60 = 0.033 s", why="That changes seconds into minutes. To change minutes into seconds, multiply by 60: 120 s."),
       o("t = 2.0 ÷ 3600 = 0.00056 s", why="That divides, and uses the seconds in an hour. One minute is 60 s, so multiply: 2.0 × 60 = 120 s.")],
-     "A minute is 60 s, not 100 s, so 2.0 minutes = 120 s. a = (34 − 10) ÷ 120 = 0.20 m/s².", ["acceleration", "unit conversion"], carried=[2, 3], practice=True)
+     "A minute is 60 s, not 100 s, so 2.0 minutes = 120 s. a = (34 − 10) ÷ 120 = 0.20 m/s².", ["acceleration", "unit conversion"], carried=[1, 3, 4], practice=True)
 
 spot("S4-62", "P1.10", 2, "A cyclist moving at 10 m/s accelerates at 2.0 m/s² over 24 m. A student calculates her final speed.",
      ["v² = u² + 2as", "v² = 10² + 2 × 2.0 × 24", "v² = 20 + 96", "v² = 116", "v = 10.8 m/s"], 2,
@@ -525,13 +525,13 @@ mcq("S5-14", "P1.8", 1, "Two straight lines on a velocity-time graph slope upwar
     ["gradient", "acceleration"], not_with=["S5-06", "S5-10"])
 
 spot("S5-15", "P1.8", 2, "A velocity-time graph is a straight line from 4 m/s at 0 s to 28 m/s at 8 s. A student calculates the acceleration.",
-     ["Acceleration = gradient of the line", "Change in velocity = 28 − 4 = 24 m/s", "Change in time = 8 − 0 = 8 s", "a = 8 ÷ 24", "= 0.33 m/s²"], 3,
+     ["Acceleration = gradient of the line", "Change in velocity = 28 − 4", "= 24 m/s", "Change in time = 8 − 0", "= 8 s", "a = 8 ÷ 24", "= 0.33 m/s²"], 5,
      [o("a = 24 ÷ 8", True),
       o("a = 28 ÷ 8", why="Velocity ÷ time is the right way up, but use the change in velocity: the line starts at 4 m/s, so 28 − 4 = 24 m/s."),
-      o("a = 8 ÷ 28", why="The change in velocity is 24 m/s, as in line 2. The real error is the order: change in velocity ÷ change in time."),
+      o("a = 8 ÷ 28", why="The change in velocity is 24 m/s, as in line 3. The real error is the order: change in velocity ÷ change in time."),
       o("a = 24 × 8", why="The gradient is a division: change in velocity ÷ change in time.")],
      "Gradient = change in velocity ÷ change in time = 24 ÷ 8 = 3.0 m/s². The student's division is upside down.",
-     ["gradient", "acceleration"], carried=[4], not_with=["S5-10"])
+     ["gradient", "acceleration"], carried=[6], not_with=["S5-10"])
 
 multi("S5-16", "P1.7", 2, "A student has a velocity-time graph for a cyclist. Which of these can be found from the graph alone? Choose all that apply.",
       [o("Her acceleration at any time", True),
@@ -633,14 +633,14 @@ spot("S5-61", "P1.7", 1, "A lift starts from rest, travels upwards and comes to 
      ["velocity-time graph", "deceleration"], practice=True)
 
 spot("S5-62", "P1.9", 2, "A car's velocity-time graph is a straight line from 5 m/s at 0 s to 25 m/s at 10 s. A student calculates how far it travels.",
-     ["Distance = area under the line", "The area is a triangle on top of a rectangle", "Triangle = ½ × 10 × (25 − 5) = 100 m", "Rectangle = 10 × 25 = 250 m",
-      "Distance = 100 + 250 = 350 m"], 3,
+     ["Distance = area under the line", "The area is a triangle on top of a rectangle", "Triangle = ½ × 10 × (25 − 5)", "= 100 m",
+      "Rectangle = 10 × 25", "= 250 m", "Distance = 100 + 250", "= 350 m"], 4,
      [o("Rectangle = 10 × 5", True),
       o("Rectangle = ½ × 10 × 5", why="The height of 5 m/s is now right, but a rectangle's area is base × height, with no ½."),
       o("Rectangle = 10 × 20", why="20 m/s is the height of the triangle. The rectangle under it runs from 0 to 5 m/s."),
       o("Rectangle = ½ × 10 × 20", why="Two slips: the rectangle is only 5 m/s high, and its area has no ½.")],
      "The rectangle runs from 0 up to 5 m/s, so its area is 10 × 5 = 50 m. Distance = 100 + 50 = 150 m (the same as ½ × (5 + 25) × 10). Using 25 m/s instead of 5 m/s as the rectangle's height adds an extra 10 × 20 = 200 m.",
-     ["area", "distance"], carried=[4], practice=True, not_with=["S5-18"])
+     ["area", "distance"], carried=[5, 6, 7], practice=True, not_with=["S5-18"])
 
 spot("S5-63", "P1.8", 3, "A velocity-time graph is curved. At 4.0 s the velocity is 12 m/s. A student finds the acceleration at 4.0 s.",
      ["The line is curved, so the acceleration is changing.", "Acceleration at 4.0 s = velocity ÷ time at that point", "= 12 ÷ 4.0", "= 3.0 m/s²"], 1,

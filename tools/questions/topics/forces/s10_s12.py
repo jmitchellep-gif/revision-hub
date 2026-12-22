@@ -401,7 +401,7 @@ split("S11-05", lambda v: 1 if v["ru"] == "ms" else 2 if v["vu"] == "km/h" else 
 
 numeric("S11-06", "P1.20", 2, "A car travels at {v} m/s. Its thinking distance is {d} m. What is the driver's reaction time?", "s",
         [{"v": vv, "d": d, "answer": r6(d / vv)} for vv, d in [(20, 14), (15, 9), (25, 20), (30, 18), (12, 6), (18, 12.6), (22, 17.6)]],
-        "Thinking distance = speed × reaction time, so reaction time = thinking distance ÷ speed.",
+        "Thinking distance = speed × reaction time: substitute, then divide the thinking distance by the speed to find the reaction time.",
         ["reaction time", "thinking distance"], wrong_from=["d*v", "v/d", "d-v"])
 
 numeric("S11-07", "P1.19", 2, "A car travels at {v} m/s. The driver's reaction time is {rt} s and the braking distance is {b} m. What is the stopping distance?", "m",
@@ -577,7 +577,7 @@ numeric("S11-19", "P1.19", 2, "The graph shows a car's thinking distance (line T
 
 numeric("S11-20", "P1.20", 3, "The graph shows a car's thinking distance (line T) and braking distance (line B) at different speeds. What is the driver's reaction time?", "s",
         [{"d": d, "answer": r6(d / 30)} for d in (18, 24, 27, 36, 42)],
-        "Thinking distance = speed × reaction time, so reaction time = thinking distance ÷ speed. Choose a point on line T where the speed is greater than zero, and divide the thinking distance by the speed.",
+        "Thinking distance = speed × reaction time. Choose a point on line T where the speed is greater than zero, substitute, and divide the thinking distance by the speed.",
         ["reaction time", "thinking distance"], wrong_from=["30/d", "d", "d/60"],
         graph=DG, tol=dict(abs=0.07))
 

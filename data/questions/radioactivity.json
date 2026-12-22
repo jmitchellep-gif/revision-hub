@@ -7288,11 +7288,13 @@
    "stem": "Spot the error. A student works out how many alpha and beta particles are emitted as [[238|92|U]] decays to [[226|88|Ra]].",
    "lines": [
     "Mass number falls by 238 − 226 = 12",
-    "Number of alpha particles = 12 ÷ 4 = 3",
-    "Atomic number after the alphas = 92 − 3 × 4 = 80",
+    "Number of alpha particles = 12 ÷ 4",
+    "= 3",
+    "Atomic number after the alphas = 92 − 3 × 4",
+    "= 80",
     "Radium is 88, and 88 − 80 = 8, so 8 beta particles"
    ],
-   "wrong": 2,
+   "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -7325,7 +7327,8 @@
     "beta decay"
    ],
    "carried": [
-    3
+    4,
+    5
    ],
    "use": [
     "check",
@@ -11594,7 +11597,7 @@
     "Activity at the start = 800 Bq",
     "The curve reaches 200 Bq at 60 s.",
     "So the half-life = 60 s",
-    "So after 120 s the activity will be 200 Bq."
+    "So after 120 s the activity will be 100 Bq."
    ],
    "wrong": 2,
    "fix": {
@@ -11622,7 +11625,7 @@
      }
     ]
    },
-   "feedback": "800 → 400 → 200 Bq is two half-lives, so 60 s is two half-lives: the half-life is 30 s.",
+   "feedback": "800 → 400 → 200 Bq is two half-lives, so 60 s is two half-lives: the half-life is 30 s. After 120 s, four half-lives, the activity is 50 Bq.",
    "key_terms": [
     "half-life",
     "graph"
@@ -16492,22 +16495,22 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Total mass number before = 235 + 1 = 236",
+      "t": "Total mass number before = 235 + 1",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Total mass number before = 235 + 0 = 235",
+      "t": "Total mass number before = 235 + 0",
       "ok": false,
       "why": "0 is the neutron's atomic number. Its mass number is 1."
      },
      {
-      "t": "Total mass number before = 235 + 92 = 327",
+      "t": "Total mass number before = 235 + 92",
       "ok": false,
       "why": "92 is uranium's atomic number. Its protons are already counted in 235."
      },
      {
-      "t": "Total mass number before = 235 − 92 = 143",
+      "t": "Total mass number before = 235 − 92",
       "ok": false,
       "why": "That is the number of neutrons in U-235. You need the total mass number before: 235 + 1."
      }

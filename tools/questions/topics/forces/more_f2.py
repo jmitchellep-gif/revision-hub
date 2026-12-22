@@ -39,7 +39,7 @@ v = []
 for vv, rt, b in [(20, 0.7, 30), (15, 0.6, 18), (25, 0.8, 40), (30, 0.5, 54), (12, 0.75, 10), (18, 0.9, 24), (24, 0.65, 36)]:
     v.append({"v": vv, "s": _nf(_r(vv * rt + b)), "sn": _r(vv * rt + b), "b": b, "answer": rt})
 numeric("S11-24", "P1.19", 3, "A car travels at {v} m/s. Its stopping distance is {s} m and its braking distance is {b} m. What is the driver's reaction time?", "s", v,
-        "Thinking distance = stopping distance − braking distance. Then reaction time = thinking distance ÷ speed.",
+        "Thinking distance = stopping distance − braking distance. Then thinking distance = speed × reaction time: substitute, and divide the thinking distance by the speed.",
         ["stopping distance", "thinking distance", "reaction time"], wrong_from=["sn/v", "b/v", "(sn+b)/v", "v/(sn-b)", "(sn-b)*v", "sn-b"])
 
 mcq("S11-25", "P1.19", 2, "A car travels at a steady speed. The driver sees a hazard, brakes, and the car stops. Which describes the car's velocity-time graph, from the moment the driver sees the hazard until the car stops?",

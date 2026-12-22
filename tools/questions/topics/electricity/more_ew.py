@@ -23,7 +23,7 @@ cols("S14-22", "P2.20", 2, "An AA cell and a D cell each supply a steady 1.5 V. 
           o("Four times the AA cell's", True),
           o("The same as the AA cell's", why="The D cell moves four times as much charge at the same voltage, so it transfers four times as much energy."),
           o("It depends on the lamp", why="The lamp affects how fast the charge flows, not the total. The D cell moves four times as much charge at the same voltage, so it transfers four times as much energy.")])],
-     "The voltage tells you the energy given to each coulomb: 1.5 V means 1.5 J for each coulomb, whatever the size of the cell. The D cell moves four times as much charge at the same voltage, so it transfers four times as much energy.",
+     "Voltage is energy per coulomb, so it sets the energy for each coulomb, not the total. The total comes from E = Q × V: four times the charge at the same 1.5 V means four times the energy.",
      ["voltage", "energy", "charge"], not_with=["S14-03", "S14-04"])
 
 # ---------------- P2.21 energy = charge × voltage ----------------
@@ -40,7 +40,7 @@ for X, Y in [(6, 2), (5, 3), (4.8, 1.2), (5.6, 2.4)]:
         g = X if c == "X" else Y
         v.append({"c": c, "ex": r6(10 * X), "ey": r6(10 * Y), "oth": Y if c == "X" else X, "answer": g})
 numeric("S14-24", "P2.21", 3, "The graph shows the energy transferred in two components, X and Y, against the charge that passes through each. What is the voltage across component {c}?", "V", v,
-        "Voltage = energy ÷ charge. Choose a point on the line where the charge is more than zero, for example the energy at 10 C divided by 10 C. The steeper line has the bigger voltage.",
+        "E = Q × V. Read the energy at a point on the line where the charge is more than zero, for example 10 C. Substitute both, then divide the energy by 10. The steeper line has the bigger voltage.",
         ["voltage", "energy", "charge"], wrong_from=["oth", "1/answer", "answer*10"],
         graph=dict(kind="line", xlabel="charge in C", ylabel="energy transferred in J", xmax=10, xstep=1, ymax=60, ystep=10,
                    lines=[dict(pts=[[0, 0], [10, "{ex}"]], label="X"), dict(pts=[[0, 0], [10, "{ey}"]], label="Y")]),
@@ -121,7 +121,7 @@ v = []
 for a, b in [(2.07, 0.92), (2.07, 0.69), (1.15, 0.69), (1.61, 0.92), (1.84, 0.46), (1.38, 1.38)]:
     v.append({"a": a, "b": b, "answer": r6((a + b) * 1000 / 230)})
 numeric("S20-28", "P2.4", 3, "A {a} kW kettle and a {b} kW toaster are both plugged into one extension lead on the 230 V mains and switched on. What is the total current in the extension lead's cable?", "A", v,
-        "Both appliances take current through the lead, so add their powers (or their currents). Current = power ÷ voltage, with the power in watts: 1 kW = 1000 W. If the total is above the lead's current rating, for example 14 A on a 13 A lead, the lead is overloaded and the two must not be used together on it.",
+        "Both appliances take current through the lead, so add their powers (or their currents). P = I × V, so divide the total power, in watts (1 kW = 1000 W), by the voltage. If the total is above the lead's current rating, for example 14 A on a 13 A lead, the lead is overloaded and the two must not be used together on it.",
         ["power", "current", "kilowatt"], wrong_from=["(a+b)/230", "a*1000/230", "b*1000/230", "(a+b)*230"])
 
 mcq("S20-29", "P2.4", 2, "Which of these has the greatest power?",

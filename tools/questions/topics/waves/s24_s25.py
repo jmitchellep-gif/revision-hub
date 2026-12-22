@@ -210,7 +210,7 @@ for th, f, dirn, lam in [("motorbike horn", 500, "towards", 0.64), ("motorbike h
     v.append({"thing": th, "f": f, "dir": dirn, "lam": lam, "answer": r9(340 / lam)})
 numeric("S24-15", "P3.8", 2, "A {thing} gives out sound of frequency {f} Hz. It moves {dir} you at a steady speed. The sound waves reaching you have a wavelength of {lam} m. The speed of sound in air is 340 m/s. What frequency do you hear?",
         "Hz", v,
-        "Frequency = wave speed ÷ wavelength, using the wavelength that reaches you. The wave speed is still 340 m/s: the movement changes only the wavelength, and so the frequency. Towards you gives more than the frequency given out; away gives less.",
+        "Use v = f × λ with the wavelength that reaches you: substitute, then divide the wave speed by the wavelength. The wave speed is still 340 m/s: the movement changes only the wavelength, and so the frequency. Towards you gives more than the frequency given out; away gives less.",
         ["Doppler effect", "frequency", "wavelength"], wrong_from=["340*lam", "lam/340", "f", "f*lam", "340/f"])
 
 spot("S24-16", "P3.8", 2, "A car sounding its horn drives away from you. A student explains what you hear.",
@@ -805,7 +805,7 @@ spot("S25-61", "P3.10", 1, "A student lists what all electromagnetic waves have 
 spot("S25-62", "P3.10", 2, "A student compares sound and light.",
      ["Sound is part of the electromagnetic spectrum.",
       "So sound can travel through a vacuum.",
-      "Light is also part of the electromagnetic spectrum.",
+      "Light is part of the electromagnetic spectrum.",
       "So sound and light travel at the same speed in a vacuum."], 0,
      [o("Sound is not part of the electromagnetic spectrum: it is a longitudinal wave.", True),
       o("Sound is not part of the electromagnetic spectrum: it is a transverse wave.", why="Sound is not electromagnetic, but it is longitudinal, not transverse."),

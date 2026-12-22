@@ -60,15 +60,17 @@ mcq("S53-24", "P7.8", 2, "[[216|84|X]] decays by alpha emission to a nucleus Y. 
 
 spot("S53-25", "P7.8", 3, "A student works out how many alpha and beta particles are emitted as [[238|92|U]] decays to [[226|88|Ra]].",
      ["Mass number falls by 238 − 226 = 12",
-      "Number of alpha particles = 12 ÷ 4 = 3",
-      "Atomic number after the alphas = 92 − 3 × 4 = 80",
-      "Radium is 88, and 88 − 80 = 8, so 8 beta particles"], 2,
-     [o("Atomic number after the alphas = 92 − 3 × 2 = 86", True),
-      o("Atomic number after the alphas = 92 + 3 × 2 = 98", why="Each alpha particle carries 2 protons away, so the atomic number goes down, not up."),
-      o("Atomic number after the alphas = 92 − 2 = 90", why="That allows for only one alpha particle. There are 3, each taking 2 off: 92 − 3 × 2."),
-      o("Atomic number after the alphas = 92 + 2 = 94", why="Two things are wrong: there are 3 alpha particles, not 1, and each lowers the atomic number by 2: 92 − 3 × 2 = 86.")],
+      "Number of alpha particles = 12 ÷ 4",
+      "= 3",
+      "Atomic number after the alphas = 92 − 3 × 4",
+      "= 80",
+      "Radium is 88, and 88 − 80 = 8, so 8 beta particles"], 3,
+     [o("Atomic number after the alphas = 92 − 3 × 2", True),
+      o("Atomic number after the alphas = 92 + 3 × 2", why="Each alpha particle carries 2 protons away, so the atomic number goes down, not up."),
+      o("Atomic number after the alphas = 92 − 2", why="That allows for only one alpha particle. There are 3, each taking 2 off: 92 − 3 × 2."),
+      o("Atomic number after the alphas = 92 + 2", why="Two things are wrong: there are 3 alpha particles, not 1, and each lowers the atomic number by 2: 92 − 3 × 2 = 86.")],
      "Each alpha lowers the atomic number by 2 (its 4 is the mass number). 92 − 6 = 86, and radium is 88, so there are 2 beta particles, each adding 1.",
-     ["nuclear equation", "alpha decay", "beta decay"], carried=[3])
+     ["nuclear equation", "alpha decay", "beta decay"], carried=[4, 5])
 _nw("S53-21")   # its working shows the method S53-21 asks for
 
 spot("S53-26", "P7.8", 2, "A student finds how many neutrons are released when uranium-235 absorbs a neutron and splits into caesium-140 and rubidium-93.",

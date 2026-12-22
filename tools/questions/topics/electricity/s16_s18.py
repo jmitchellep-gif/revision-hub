@@ -176,7 +176,7 @@ twotier("S16-13", "P2.9", 3,
          o("A steeper line on this graph means a larger resistance.", why="With current on the vertical axis, steeper means more current per volt: less resistance.", sup="P"),
          o("P has the larger current, so it gets hotter and its resistance rises.", why="Both lines are straight, so neither resistance is changing as the current rises.", sup="P"),
          o("Both lines are straight, so both have the same resistance.", why="Straight means each resistance is constant, not that they are equal. The slopes differ.", sup="They are the same")],
-        "Resistance = voltage ÷ current. At the same positive voltage, the resistor with the smaller current has the larger resistance. Its line on an I-V graph is less steep.",
+        "V = I × R, so at the same positive voltage, the resistor with the smaller current has the larger resistance. Its line on an I-V graph is less steep.",
         ["resistance", "I-V graph"])
 
 mcq("S16-14", "P2.9", 2,
@@ -396,7 +396,7 @@ S16R = ([("fixed resistor", 10, 2, "A", 2, 0), ("filament lamp", 12, 3, "A", 3, 
 numeric("S16-30", "P2.9", 2,
         "In an I-V investigation, the current through a {comp} is {I} {u} when the voltage across it is {V} V. What is its resistance at this voltage?", "Ω",
         [{"comp": c, "V": v, "I": i, "u": u, "Ia": ia, "answer": _r(f(v) / f(ia)), "_b": b} for c, v, i, u, ia, b in S16R],
-        "Resistance = voltage ÷ current, using the current in amps (1 mA = 0.001 A). For a lamp this gives its resistance at that voltage only.",
+        "V = I × R, using the current in amps (1 mA = 0.001 A): substitute, then divide the voltage by the current. For a lamp this gives its resistance at that voltage only.",
         ["resistance", "milliamp"], wrong_from=["Ia/V", "V*Ia", "V/I"])
 _split_by("S16-30", notes=("whole numbers", "decimals", "current in mA"))
 
@@ -420,16 +420,16 @@ numeric("S16-32", "P2.9", 3,
 
 # ---- S16 Spot the error practice ----
 spot("S16-61", "P2.9", 2, "A filament lamp carries 0.20 A at 2.0 V and 0.30 A at 6.0 V. A student works out its resistance at 6.0 V.",
-     ["Resistance = change in voltage ÷ change in current",
-      "= (6.0 − 2.0) ÷ (0.30 − 0.20)",
-      "= 4.0 ÷ 0.10",
-      "= 40 Ω"], 0,
-     [o("Resistance = voltage ÷ current at 6.0 V", True),
-      o("Resistance = current ÷ voltage at 6.0 V", why="That is current ÷ voltage, upside down. V = I × R, so divide the voltage by the current."),
-      o("Resistance = voltage ÷ current at 2.0 V", why="That is the resistance at 2.0 V. A lamp's resistance changes as it heats up, so use the readings at 6.0 V."),
-      o("Resistance = current ÷ voltage at 2.0 V", why="That uses the readings at 2.0 V, and upside down. Use V = I × R with the readings at 6.0 V.")],
-     "Use V = I × R with the readings at that point: 6.0 = 0.30 × R, so R = 6.0 ÷ 0.30 = 20 Ω. The change in V ÷ the change in I doesn't give the resistance of a curve, so the method in line 1 is the error; lines 2 to 4 are wrong only because of it.",
-     ["resistance", "filament lamp"], carried=[1, 2, 3], practice=True, not_with=["S16-15"])
+     ["V = I × R",
+      "(6.0 − 2.0) = (0.30 − 0.20) × R",
+      "R = 4.0 ÷ 0.10",
+      "R = 40 Ω"], 1,
+     [o("6.0 = 0.30 × R", True),
+      o("0.30 = 6.0 × R", why="That swaps the current and the voltage. In V = I × R the voltage, 6.0 V, goes on its own."),
+      o("2.0 = 0.20 × R", why="That gives the resistance at 2.0 V. A lamp's resistance changes as it heats up, so use the readings at 6.0 V."),
+      o("0.20 = 2.0 × R", why="That uses the readings at 2.0 V, and swaps the current and the voltage. Use V = I × R with the readings at 6.0 V.")],
+     "Use V = I × R with the readings at that point: 6.0 = 0.30 × R, so R = 6.0 ÷ 0.30 = 20 Ω. The change in V ÷ the change in I doesn't give the resistance of a curve, so line 2 is the error; lines 3 and 4 are wrong only because of it.",
+     ["resistance", "filament lamp"], carried=[2, 3], practice=True, not_with=["S16-15"])
 
 spot("S16-62", "P2.9", 1, "A student describes a diode.",
      ["A diode lets current pass in one direction only.",
@@ -797,7 +797,7 @@ _v30 += [{"q": "It is connected on its own to a supply at %s °C. The current th
           "I": i, "u": "V", "answer": _r(f(i) * f(rk)), "_b": 1} for t, rk, i in S17TB]
 numeric("S17-30", "P2.11", 2,
         "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. {q}", "{u}", _v30,
-        "Read the resistance at that temperature, then current = voltage ÷ resistance. Volts ÷ kilohms gives milliamps.",
+        "Read the resistance at that temperature. Then V = I × R: substitute, and divide the voltage by the resistance. Volts ÷ kilohms gives milliamps.",
         ["thermistor", "resistance", "milliamp"], wrong_from=["V/R", "V*Rk", "Rk/V"], not_with=["S17-01", "S17-03", "S17-11", "S17-22", "S17-26"])
 _split_by("S17-30", notes=("current in mA", "supply voltage from a current in mA", "answer in amps"))
 for _it in items:
@@ -805,7 +805,7 @@ for _it in items:
         _it["feedback"] = "Read the resistance at that temperature, then voltage = current × resistance. Milliamps × kilohms gives volts."
         _it["tests"] = {"wrong_from": ["I/Rk", "Rk/I", "I*R", "I*Rk/1000", "I/R"]}   # new dict: the split versions share one tests dict
     if _it["id"] == "S17-30c":
-        _it["feedback"] = "Read the resistance at that temperature and change it to ohms (1 kΩ = 1000 Ω). Then current = voltage ÷ resistance gives the current in amps."
+        _it["feedback"] = "Read the resistance at that temperature and change it to ohms (1 kΩ = 1000 Ω). Then V = I × R: substitute, and divide the voltage by the resistance to get the current in amps."
         _it["tests"] = {"wrong_from": ["V/Rk", "V*Rk", "Rk/V", "V*R"]}
         _it["key_terms"] = ["thermistor", "resistance", "kilohm"]
 
@@ -1046,16 +1046,19 @@ mcq("S18-29", "P2.19", 1, "Two resistors are connected in series with a battery.
     ["series", "voltage", "current"], not_with=["S18-01", "S18-03"])
 
 spot("S18-30", "P2.19", 2, "Two resistors of 80 Ω and 40 Ω are in series. The current is 25 mA. A student works out the supply voltage.",
-     ["Total resistance = 80 + 40 = 120 Ω",
-      "Current = 25 mA = 0.25 A",
-      "Voltage = 0.25 × 120",
-      "= 30 V"], 1,
-     [o("Current = 25 mA = 0.025 A", True),
-      o("Current = 25 mA = 2.5 A", why="Milli means one thousandth: divide by 1000, not by 10."),
-      o("Current = 25 mA = 0.0025 A", why="That divides by 10 000. Milli means one thousandth: 25 ÷ 1000 = 0.025 A."),
-      o("Current = 25 mA = 25 000 A", why="That multiplies by 1000. A milliamp is smaller than an amp, so divide: 25 ÷ 1000 = 0.025 A.")],
-     "25 mA = 0.025 A (divide by 1000, not by 100). Then V = 0.025 × 120 = 3.0 V. Lines 3 and 4 are wrong only because of line 2.",
-     ["milliamp", "voltage"], carried=[2, 3], keep_values=True)
+     ["Total resistance = 80 + 40",
+      "= 120 Ω",
+      "Current = 25 ÷ 100",
+      "= 0.25 A",
+      "V = I × R",
+      "= 0.25 × 120",
+      "= 30 V"], 2,
+     [o("Current = 25 ÷ 1000", True),
+      o("Current = 25 ÷ 10", why="Milli means one thousandth: divide by 1000, not by 10."),
+      o("Current = 25 ÷ 10 000", why="That divides by 10 000. Milli means one thousandth: 25 ÷ 1000 = 0.025 A."),
+      o("Current = 25 × 1000", why="That multiplies by 1000. A milliamp is smaller than an amp, so divide: 25 ÷ 1000 = 0.025 A.")],
+     "25 mA = 0.025 A (divide by 1000, not by 100). Then V = I × R, so V = 0.025 × 120 = 3.0 V. Lines 4, 6 and 7 are wrong only because of line 3.",
+     ["milliamp", "voltage"], carried=[3, 5, 6])
 
 # Numbers: realistic school-circuit values. Each variant's answer is precomputed.
 S18T = ([("2 Ω", "4 Ω", 2, 4, 0), ("5 Ω", "10 Ω", 5, 10, 0), ("12 Ω", "8 Ω", 12, 8, 0)]
@@ -1073,12 +1076,12 @@ S18I = ([(12, 2, 4, "A", 1, 0), (6, 1, 2, "A", 1, 0), (9, 1, 2, "A", 1, 0)]
 numeric("S18-21", "P2.19", 2, "A {V} V battery is connected in series with a {r1} resistor and a {r2} resistor. What is the current in the circuit?", "{u}",
         [{"V": v, "r1": _ohm(a), "r2": _ohm(b),
           "R1": a, "R2": b, "u": u, "answer": _r(m * f(v) / (f(a) + f(b))), "_b": k} for v, a, b, u, m, k in S18I],
-        "Add the resistances first, then current = voltage ÷ total resistance. Volts ÷ kilohms gives milliamps.",
+        "Add the resistances first. Then V = I × R with the total resistance: substitute, and divide the voltage by the total resistance. Volts ÷ kilohms gives milliamps.",
         ["series", "total resistance", "current"], wrong_from=["V/R1", "V/R2", "V/(R1+R2)", "(R1+R2)/V", "V/R1+V/R2"])
 _split_by("S18-21", notes=("whole numbers", "decimals", "kΩ, answer in mA"))
 for _it in items:
     if _it["id"] in ("S18-21a", "S18-21b"):
-        _it["feedback"] = "Add the resistances first, then current = voltage ÷ total resistance."
+        _it["feedback"] = "Add the resistances first. Then V = I × R with the total resistance: substitute, and divide the voltage by the total resistance."
     if _it["id"] in ("S18-21a", "S18-21b", "S18-21c"):
         _it["not_with"] = ["S18-22", "S18-24"]
 
@@ -1106,7 +1109,7 @@ S18X = ([(12, 2, 2, "A", 2, 0), (9, 1, 1, "A", 1, 0), (6, 2, 1, "A", 1, 0)]
 numeric("S18-24", "P2.19", 2,
         "A {V} V supply is connected in series with a {R1} Ω resistor and component X. The current in the circuit is {I} {u}. What is the resistance of X?", "Ω",
         [{"V": v, "R1": r, "I": i, "u": u, "Ia": ia, "answer": _r(f(v) / f(ia) - r), "_b": k} for v, r, i, u, ia, k in S18X],
-        "Total resistance = supply voltage ÷ current (current in amps). Then subtract the known resistor: R_X = R_total − R₁.",
+        "Use V = I × R with the supply voltage and the current in amps: substitute, then divide to find the total resistance. Then subtract the known resistor: R_X = R_total − R₁.",
         ["series", "total resistance", "milliamp"], wrong_from=["V/Ia", "V/Ia+R1", "V/I-R1", "V*Ia-R1"])
 _split_by("S18-24", levels=(2, 2, 3))
 
@@ -1121,16 +1124,18 @@ numeric("S18-25", "P2.19", 3,
 spot("S18-61", "P2.19", 2, "A 9.0 V battery is connected in series with a 6 Ω resistor and a 12 Ω resistor. A student works out the voltage across the 12 Ω resistor.",
      ["Total resistance = 6 + 12",
       "= 18 Ω",
-      "Current = 9.0 ÷ 18",
-      "= 0.50 A",
+      "V = I × R",
+      "9.0 = I × 18",
+      "I = 9.0 ÷ 18",
+      "I = 0.50 A",
       "Voltage across 12 Ω = 0.50 × 18",
-      "= 9.0 V"], 4,
+      "= 9.0 V"], 6,
      [o("Voltage across 12 Ω = 0.50 × 12", True),
       o("Voltage across 12 Ω = 0.50 × 6", why="That gives the voltage across the 6 Ω resistor. Use the resistance of the one you want: 12 Ω."),
       o("Voltage across 12 Ω = 9.0 ÷ 12", why="9.0 V ÷ 12 Ω gives a current, not a voltage. Use V = I × R with the current, 0.50 A."),
       o("Voltage across 12 Ω = 9.0 ÷ 6", why="Supply voltage ÷ resistance gives a current, not a voltage, and 6 Ω is the other resistor. Use V = I × R: 0.50 × 12.")],
      "Use the resistance of that resistor only: 0.50 × 12 = 6.0 V. Check: 6.0 V + 3.0 V = 9.0 V, the supply.",
-     ["series", "voltage"], carried=[5], practice=True)
+     ["series", "voltage"], carried=[7], practice=True)
 
 spot("S18-62", "P2.19", 1, "A 6.0 V battery is connected in series with a lamp and a resistor. A student works out the voltage across the resistor.",
      ["Supply voltage = 6.0 V",
@@ -1145,16 +1150,20 @@ spot("S18-62", "P2.19", 1, "A 6.0 V battery is connected in series with a lamp a
      ["series", "voltage"], carried=[3], practice=True, not_with=["S18-23"])
 
 spot("S18-63", "P2.19", 2, "A 12 V supply is connected in series with a 100 Ω resistor and component X. The current is 40 mA. A student works out the resistance of X.",
-     ["Total resistance = 12 ÷ 0.040",
-      "= 300 Ω",
+     ["Current = 40 ÷ 1000",
+      "= 0.040 A",
+      "V = I × R",
+      "12 = 0.040 × R",
+      "R = 12 ÷ 0.040",
+      "R = 300 Ω",
       "Resistance of X = 300 + 100",
-      "= 400 Ω"], 2,
+      "= 400 Ω"], 6,
      [o("Resistance of X = 300 − 100", True),
       o("Resistance of X = 300 ÷ 100", why="In series resistances add, so take the known one away: 300 − 100."),
       o("Resistance of X = 100 − 300", why="That gives a negative resistance. Take the known resistor from the total: 300 − 100."),
       o("Resistance of X = 100 ÷ 300", why="100 ÷ 300 gives the fraction of the total resistance from the known resistor. To find X in ohms, subtract: 300 − 100.")],
      "The total (300 Ω) is the 100 Ω resistor plus X, so X = 300 − 100 = 200 Ω.",
-     ["series", "total resistance"], carried=[3], practice=True)
+     ["series", "total resistance"], carried=[7], practice=True)
 
 spot("S18-64", "P2.8", 2, "A student predicts what happens when the battery in a series circuit is changed.",
      ["A 3.0 V battery is connected to two resistors in series.",

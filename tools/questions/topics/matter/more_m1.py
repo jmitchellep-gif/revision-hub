@@ -82,7 +82,7 @@ v = []
 for mat, a, m, b in [("aluminium", 2, "21.6", 4), ("copper", 2, "71.2", 3), ("oak", 5, "87.5", 10), ("iron", 2, "63.2", 6), ("glass", 2, "20", 3), ("wax", 4, "57.6", 2)]:
     v.append({"mat": mat, "a": a, "m": m, "mn": float(m), "b": b, "answer": r6(float(m) * (b / a) ** 3)})
 numeric("S37-24", "P5.3", 3, "A solid cube of {mat} with sides {a} cm long has a mass of {m} g. A second solid cube of {mat} has sides {b} cm long. Calculate the mass of the second cube.", "g", v,
-        "Both cubes have the same density. Find it from the first cube: mass ÷ (side × side × side). Then mass of the second cube = density × its volume (side × side × side). "
+        "Both cubes have the same density. Find it from the first cube: mass ÷ (side × side × side). Then use density = mass ÷ volume for the second cube, with its volume (side × side × side), to find its mass. "
         "The second cube's sides are {b} ÷ {a} times as long, so its volume, and so its mass, is ({b} ÷ {a}) × ({b} ÷ {a}) × ({b} ÷ {a}) times as big.",
         ["density", "volume"], wrong_from=["mn*b/a", "mn*(b/a)**2", "mn", "mn*(a/b)**3", "mn/a**3", "mn*b**3"])
 
@@ -91,8 +91,8 @@ for l, w, m in [(30, 20, "3.24"), (40, 30, "4.86"), (25, 20, "2.70"), (60, 30, "
     v.append({"l": l, "w": w, "m": m, "mn": float(m), "answer": r6(float(m) / 2.7 / (l * w))})
 numeric("S37-25", "P5.3", 3, "A rectangle of aluminium foil measures {l} cm × {w} cm. Its mass is {m} g. The density of aluminium is 2.7 g/cm³. "
         "Calculate the thickness of the foil in cm.", "cm", v,
-        "First find the volume: volume = mass ÷ density, in cm³. The foil is a very thin box, so volume = length × width × thickness. "
-        "Thickness = volume ÷ (length × width).",
+        "First find the volume from density = mass ÷ volume: substitute, then rearrange, to get cm³. The foil is a very thin box, so volume = length × width × thickness. "
+        "Substitute the volume, length and width, then divide to find the thickness.",
         ["density", "volume"], wrong_from=["mn/2.7", "mn*2.7/(l*w)", "mn/2.7/(l+w)", "(l*w)/(mn/2.7)", "mn/2.7/(l*w)*10", "mn/(l*w)"])
 
 spot("S37-26", "P5.3", 2, "A metal block has a mass of 540 g and a volume of 200 cm³. It is cut into two equal halves. A student calculates the density of one half.",
@@ -120,7 +120,7 @@ for m1, d1, v1, m2, d2, v2 in [("aluminium", "2.7", 150, "copper", "8.9", 50), (
     a, b = float(d1), float(d2)
     v.append({"m1": m1, "d1": d1, "v1": v1, "m2": m2, "d2": d2, "v2": v2, "a": a, "b": b, "answer": r6((a * v1 + b * v2) / (v1 + v2))})
 numeric("S37-28", "P5.3", 3, "A block is made of {v1} cm³ of {m1} (density {d1} g/cm³) fixed to {v2} cm³ of {m2} (density {d2} g/cm³). Calculate the density of the whole block.", "g/cm³", v,
-        "Find the mass of each part (density × volume) and add them. Then density = total mass ÷ total volume. Averaging the two densities only works when the volumes are equal.",
+        "Find the mass of each part from density = mass ÷ volume, and add them. Then density = total mass ÷ total volume. Averaging the two densities only works when the volumes are equal.",
         ["density", "mass", "volume"],
         wrong_from=["(a+b)/2", "a+b", "(a*v1+b*v2)/v1", "(a*v1+b*v2)/v2", "a*v1+b*v2", "(a*v1+b*v2)/(v1*v2)", "(v1+v2)/(a*v1+b*v2)"])
 
@@ -129,7 +129,7 @@ mcq("S37-29", "P5.3", 2, "Which of these blocks has the greatest mass?",
      o("60 cm³ of lead (density 11.3 g/cm³)", why="Lead is the densest, but this block is small: 11.3 × 60 = 678 g. The copper block is 8.9 × 100 = 890 g."),
      o("300 cm³ of aluminium (density 2.7 g/cm³)", why="2.7 × 300 = 810 g. The copper block is 8.9 × 100 = 890 g."),
      o("1000 cm³ of oak (density 0.70 g/cm³)", why="It is the biggest block, but oak has a low density: 0.70 × 1000 = 700 g. The copper block is 890 g.")],
-    "Mass = density × volume: copper 890 g, lead 678 g, aluminium 810 g, oak 700 g. Neither the densest material nor the biggest block decides it on its own.",
+    "Density = mass ÷ volume, so each mass is the density multiplied by the volume: copper 890 g, lead 678 g, aluminium 810 g, oak 700 g. Neither the densest material nor the biggest block decides it on its own.",
     ["density", "mass"])
 
 

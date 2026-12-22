@@ -153,9 +153,9 @@ numeric("S37-06", "P5.3", 2, "{th} {mass_word}{M}. {its} is {D}. Calculate the v
 _split_by("S37-06", notes=("kg and kg/m³", "kg and g/cm³, answer in cm³", "g and kg/m³, answer in cm³"), levels=(2, 2, 3))
 _set("S37-06a", level=1, feedback="Put the numbers into ρ = m ÷ V, then rearrange: divide the mass by the density to find the volume. Mass in kg with density in kg/m³ gives the volume in m³.")
 _set("S37-06b", unit={"show": "cm³"}, stem="{th} {mass_word}{M}. {its} is {D}. Calculate the volume in cm³.",
-     feedback="Volume = mass ÷ density. With the density in g/cm³, use the mass in grams (kg × 1000): grams ÷ g/cm³ gives cm³.")
+     feedback="Density = mass ÷ volume: substitute, then rearrange to find the volume. With the density in g/cm³, use the mass in grams (kg × 1000): grams ÷ g/cm³ gives cm³.")
 _set("S37-06c", unit={"show": "cm³"}, stem="{th} {mass_word}{M}. {its} is {D}. Calculate the volume in cm³.",
-     feedback="Volume = mass ÷ density. Change the density to g/cm³ first (÷ 1000, since 1 g/cm³ = 1000 kg/m³). Then grams ÷ g/cm³ gives cm³.")
+     feedback="Change the density to g/cm³ first (÷ 1000, since 1 g/cm³ = 1000 kg/m³). Then density = mass ÷ volume: substitute, and rearrange to find the volume. Grams ÷ g/cm³ gives cm³.")
 
 v = []
 for mat, d in [("Aluminium", "2.7"), ("Copper", "8.9"), ("Ethanol", "0.79"), ("Mercury", "13.6"), ("Seawater", "1.03"), ("Cork", "0.24")]:
@@ -255,7 +255,7 @@ for it in items:
         for vv in it["variants"]:
             vv["what"] = next(w for w in ("seawater", "air", "olive oil", "paraffin", "water") if w in vv["txt"])
 _split_by("S37-14", notes=("room in metres", "tank in cm, density in kg/m³", "tank in cm, density in g/cm³"), levels=(2, 3, 3))
-_set("S37-14a", feedback="Volume = length × width × height, in m³. Then mass = density × volume, in kg.")
+_set("S37-14a", feedback="Volume = length × width × height, in m³. Then density = mass ÷ volume: substitute, and multiply both sides by the volume to find the mass in kg.")
 
 mcq("S37-15", "P5.3", 3, "Four liquids have these densities. Which liquid has the greatest density?",
     [o("1.3 g/cm³", True),
@@ -861,7 +861,7 @@ numeric("S39-07", "P5.5", 2, "A force of {F} N produces a pressure of {p}. Calcu
 _split_by("S39-07", notes=("N and Pa", "kPa to convert", "answer in cm²"), levels=(2, 2, 3))
 _set("S39-07a", level=1)
 _set("S39-07c", unit={"show": "cm²"}, stem="A force of {F} N produces a pressure of {p}. Calculate the area the force acts on, in cm².",
-     feedback="Area = force ÷ pressure gives m². Then 1 m² = 10 000 cm², so multiply by 10 000 for cm².")
+     feedback="Pressure = force ÷ area: substitute, then rearrange to find the area in m². Then 1 m² = 10 000 cm², so multiply by 10 000 for cm².")
 
 v = []
 for A in ["250", "40", "1500", "6.0", "80 000", "0.50"]:

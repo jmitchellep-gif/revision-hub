@@ -819,11 +819,11 @@ for b, Pg, pu, Vg, vu in [(0, 600000, "W", 20000, "V"), (0, 1000000, "W", 25000,
               "answer": _r(P / V)})
 numeric("S79-13", "P6.18", 2,
         "Electrical power of {Ps} is sent along transmission cables at a voltage of {Vs}. Calculate the current in the cables.", "A", v,
-        "Current = power ÷ voltage (from P = I × V), with power in W (MW × 1 000 000) and voltage in V (kV × 1000). The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
+        "P = I × V, with power in W (MW × 1 000 000) and voltage in V (kV × 1000): substitute, then divide the power by the voltage. The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
         ["transmission", "current", "power"],
         wrong_from=["P*V", "V/P", "Pg/Vg", "Pg/V", "P/Vg", "P/V/1000", "P/V*1000"], not_with=["S79-14"])
 _split_by("S79-13", notes=("watts and volts", "MW or kV to convert", "MW and kV to convert"), levels=(1, 2, 3))
-_item("S79-13a").update(feedback="Current = power ÷ voltage (from P = I × V). The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.")
+_item("S79-13a").update(feedback="P = I × V: substitute, then divide the power by the voltage. The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.")
 
 multi("S79-14", "P6.18", 2, "Why are transformers used in the National Grid? Choose all that apply.",
       [o("Step-up transformers make the current in the cables smaller.", True),

@@ -5955,7 +5955,7 @@
    "level": 2,
    "stem": "Spot the error. A student explains why a rover weighs less on Mars.",
    "lines": [
-    "On Mars g = 3.7 N/kg, and on Earth g = 10 N/kg.",
+    "On Mars g is 3.7 N/kg, and on Earth it is 10 N/kg.",
     "This is because Mars is further from the Sun than the Earth.",
     "So the rover weighs less on Mars than on Earth.",
     "Its mass is the same on both planets."

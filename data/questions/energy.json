@@ -10271,14 +10271,14 @@
       "why": "1 kJ is 1000 J, so 4.8 kJ is 4800 J, not 480 J."
      },
      {
-      "t": "16 = F × 4800",
+      "t": "4800 = F × 0.016",
       "ok": false,
-      "why": "Right number of joules, but they are the work done, W. The 16 m is the distance, d."
+      "why": "4800 J is right, but the 16 m is already in metres, the unit W = F × d needs. Leave it as 16."
      },
      {
-      "t": "16 = F × 480",
+      "t": "480 = F × 0.016",
       "ok": false,
-      "why": "Two slips: 4.8 kJ is 4800 J, and that is the work done, W, while 16 m is the distance, d."
+      "why": "Two slips: 4.8 kJ is 4800 J, and the 16 m is already in metres, so leave it as 16."
      }
     ]
    },
@@ -11618,9 +11618,9 @@
       "why": "F is multiplied by 16, so undo it by dividing by 16, not subtracting."
      },
      {
-      "t": "F = 16 − 480",
+      "t": "F = 480 ÷ 10",
       "ok": false,
-      "why": "Two slips: undo a multiplication by dividing, and the 480 J goes on top."
+      "why": "10 N/kg is g, which isn't needed here. F is multiplied by the distance, 16 m, so divide by 16."
      }
     ]
    },
@@ -13595,11 +13595,13 @@
    "stem": "Spot the error. A ball of mass 0.50 kg has 16 J of kinetic energy. A student calculates its speed.",
    "lines": [
     "KE = ½ × m × v²",
-    "v² = 2 × 16 ÷ 0.50",
-    "= 64",
+    "16 = ½ × 0.50 × v²",
+    "16 = 0.25 × v²",
+    "v² = 16 ÷ 0.25",
+    "v² = 64",
     "v = 64 m/s"
    ],
-   "wrong": 3,
+   "wrong": 5,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -17940,40 +17942,44 @@
    "level": 3,
    "stem": "Spot the error. A cyclist pushes with a steady forward force of 40 N over 0.60 km. This takes 2.0 minutes. A student calculates the cyclist's useful power.",
    "lines": [
-    "P = W ÷ t",
+    "d = 0.60 × 100",
+    "= 60 m",
+    "t = 2.0 × 60",
+    "= 120 s",
     "W = F × d",
     "= 40 × 60",
     "= 2400 J",
-    "P = 2400 ÷ 120",
+    "P = W ÷ t",
+    "= 2400 ÷ 120",
     "= 20 W"
    ],
-   "wrong": 2,
+   "wrong": 0,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 40 × 600",
+      "t": "d = 0.60 × 1000",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 40 ÷ 600",
+      "t": "d = 0.60 × 60",
       "ok": false,
-      "why": "600 m is now right, but work done = force × distance: multiply."
+      "why": "× 60 changes minutes into seconds. To change km into m, multiply by 1000: 600 m."
      },
      {
-      "t": "= 40 × 6000",
+      "t": "d = 0.60 × 10 000",
       "ok": false,
       "why": "1 km is 1000 m, so 0.60 km = 600 m, not 6000 m."
      },
      {
-      "t": "= 40 ÷ 6000",
+      "t": "d = 0.60 ÷ 100",
       "ok": false,
-      "why": "Two slips: 0.60 km = 600 m, and work done = force × distance needs a multiply."
+      "why": "That divides, and by 100. 1 km is 1000 m, so multiply: 0.60 × 1000 = 600 m."
      }
     ]
    },
-   "feedback": "The distance must be in metres: 1 km = 1000 m, so 0.60 km = 600 m, not 60 m. W = 40 × 600 = 24 000 J, so P = 24 000 ÷ 120 = 200 W.",
+   "feedback": "The distance must be in metres: 1 km = 1000 m, so 0.60 km = 600 m, not 60 m. W = F × d, so W = 40 × 600 = 24 000 J. P = W ÷ t, so P = 24 000 ÷ 120 = 200 W.",
    "key_terms": [
     "power",
     "work done",
@@ -17983,9 +17989,11 @@
     "practice"
    ],
    "carried": [
-    3,
-    4,
-    5
+    1,
+    5,
+    6,
+    8,
+    9
    ],
    "source": "original"
   },

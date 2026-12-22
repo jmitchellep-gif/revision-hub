@@ -1070,7 +1070,7 @@
      "answer": 500
     }
    ],
-   "feedback": "Volume = mass ÷ density. With the density in g/cm³, use the mass in grams (kg × 1000): grams ÷ g/cm³ gives cm³.",
+   "feedback": "Density = mass ÷ volume: substitute, then rearrange to find the volume. With the density in g/cm³, use the mass in grams (kg × 1000): grams ÷ g/cm³ gives cm³.",
    "key_terms": [
     "density",
     "volume",
@@ -1167,7 +1167,7 @@
      "answer": 5
     }
    ],
-   "feedback": "Volume = mass ÷ density. Change the density to g/cm³ first (÷ 1000, since 1 g/cm³ = 1000 kg/m³). Then grams ÷ g/cm³ gives cm³.",
+   "feedback": "Change the density to g/cm³ first (÷ 1000, since 1 g/cm³ = 1000 kg/m³). Then density = mass ÷ volume: substitute, and rearrange to find the volume. Grams ÷ g/cm³ gives cm³.",
    "key_terms": [
     "density",
     "volume",
@@ -1658,7 +1658,7 @@
      "what": "air"
     }
    ],
-   "feedback": "Volume = length × width × height, in m³. Then mass = density × volume, in kg.",
+   "feedback": "Volume = length × width × height, in m³. Then density = mass ÷ volume: substitute, and multiply both sides by the volume to find the mass in kg.",
    "key_terms": [
     "density",
     "mass",
@@ -2440,7 +2440,7 @@
      "answer": 7.2
     }
    ],
-   "feedback": "Both cubes have the same density. Find it from the first cube: mass ÷ (side × side × side). Then mass of the second cube = density × its volume (side × side × side). The second cube's sides are {b} ÷ {a} times as long, so its volume, and so its mass, is ({b} ÷ {a}) × ({b} ÷ {a}) × ({b} ÷ {a}) times as big.",
+   "feedback": "Both cubes have the same density. Find it from the first cube: mass ÷ (side × side × side). Then use density = mass ÷ volume for the second cube, with its volume (side × side × side), to find its mass. The second cube's sides are {b} ÷ {a} times as long, so its volume, and so its mass, is ({b} ÷ {a}) × ({b} ÷ {a}) × ({b} ÷ {a}) times as big.",
    "key_terms": [
     "density",
     "volume"
@@ -2515,7 +2515,7 @@
      "answer": 0.0015
     }
    ],
-   "feedback": "First find the volume: volume = mass ÷ density, in cm³. The foil is a very thin box, so volume = length × width × thickness. Thickness = volume ÷ (length × width).",
+   "feedback": "First find the volume from density = mass ÷ volume: substitute, then rearrange, to get cm³. The foil is a very thin box, so volume = length × width × thickness. Substitute the volume, length and width, then divide to find the thickness.",
    "key_terms": [
     "density",
     "volume"
@@ -2712,7 +2712,7 @@
      "answer": 4
     }
    ],
-   "feedback": "Find the mass of each part (density × volume) and add them. Then density = total mass ÷ total volume. Averaging the two densities only works when the volumes are equal.",
+   "feedback": "Find the mass of each part from density = mass ÷ volume, and add them. Then density = total mass ÷ total volume. Averaging the two densities only works when the volumes are equal.",
    "key_terms": [
     "density",
     "mass",
@@ -2764,7 +2764,7 @@
      "why": "It is the biggest block, but oak has a low density: 0.70 × 1000 = 700 g. The copper block is 890 g."
     }
    ],
-   "feedback": "Mass = density × volume: copper 890 g, lead 678 g, aluminium 810 g, oak 700 g. Neither the densest material nor the biggest block decides it on its own.",
+   "feedback": "Density = mass ÷ volume, so each mass is the density multiplied by the volume: copper 890 g, lead 678 g, aluminium 810 g, oak 700 g. Neither the densest material nor the biggest block decides it on its own.",
    "key_terms": [
     "density",
     "mass"
@@ -6421,7 +6421,7 @@
      "answer": 200
     }
    ],
-   "feedback": "Area = force ÷ pressure gives m². Then 1 m² = 10 000 cm², so multiply by 10 000 for cm².",
+   "feedback": "Pressure = force ÷ area: substitute, then rearrange to find the area in m². Then 1 m² = 10 000 cm², so multiply by 10 000 for cm².",
    "key_terms": [
     "pressure",
     "area",
@@ -18659,9 +18659,9 @@
       "why": "The temperatures are already in kelvin on the lines above. Use them: 600 ÷ 300."
      },
      {
-      "t": "New average kinetic energy = 6.2 × 10⁻²¹ + 600 − 300",
+      "t": "New average kinetic energy = 6.2 × 10⁻²¹ × (600 − 300)",
       "ok": false,
-      "why": "The energy is multiplied by the ratio of the kelvin temperatures, not added to their difference."
+      "why": "The energy is proportional to the kelvin temperature, so multiply by the ratio 600 ÷ 300, not by the rise in temperature."
      },
      {
       "t": "New average kinetic energy = 6.2 × 10⁻²¹ × 300 × 600",
@@ -24470,7 +24470,7 @@
      "why": "The kg should be dividing, not multiplying: it is energy per kilogram per degree Celsius."
     }
    ],
-   "feedback": "Specific heat capacity = energy ÷ (mass × temperature change), so its unit is J/kg °C: joules per kilogram per degree Celsius.",
+   "feedback": "ΔQ = m × c × ΔT, so c is in joules for each kilogram for each degree: J/kg °C, joules per kilogram per degree Celsius.",
    "key_terms": [
     "specific heat capacity",
     "J/kg °C"
@@ -26514,7 +26514,7 @@
      "wattmeter"
     ]
    },
-   "feedback": "A joulemeter reads the energy supplied in joules. Without one, measure the power (or voltage and current) and the time, then energy = power × time.",
+   "feedback": "A joulemeter reads the energy supplied in joules. Without one, measure the power (or voltage and current) and the time, then use power = energy transferred ÷ time to find the energy.",
    "key_terms": [
     "joulemeter",
     "practical"

@@ -19891,7 +19891,7 @@
      "answer": 36
     }
    ],
-   "feedback": "Current = power ÷ voltage (from P = I × V). The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
+   "feedback": "P = I × V: substitute, then divide the power by the voltage. The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
    "key_terms": [
     "transmission",
     "current",
@@ -19985,7 +19985,7 @@
      "answer": 2000
     }
    ],
-   "feedback": "Current = power ÷ voltage (from P = I × V), with power in W (MW × 1 000 000) and voltage in V (kV × 1000). The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
+   "feedback": "P = I × V, with power in W (MW × 1 000 000) and voltage in V (kV × 1000): substitute, then divide the power by the voltage. The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
    "key_terms": [
     "transmission",
     "current",
@@ -20079,7 +20079,7 @@
      "answer": 1000
     }
    ],
-   "feedback": "Current = power ÷ voltage (from P = I × V), with power in W (MW × 1 000 000) and voltage in V (kV × 1000). The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
+   "feedback": "P = I × V, with power in W (MW × 1 000 000) and voltage in V (kV × 1000): substitute, then divide the power by the voltage. The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
    "key_terms": [
     "transmission",
     "current",

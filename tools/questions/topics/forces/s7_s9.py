@@ -519,7 +519,7 @@ twotier("S8-10", "P1.17", 2,
          o("Trolley B has more mass, so the force has more to push on.", why="More mass means more to speed up, so the same force gives it less acceleration.", sup="Trolley B"),
          o("Trolley B's weight adds to the force, so it speeds up more.", why="Weight acts downwards. On a flat bench it doesn't push the trolley along.", sup="Trolley B"),
          o("The force is the same, so the acceleration is the same.", why="The acceleration depends on the mass too: F = m × a.", sup="Both the same")],
-        "F = m × a: for the same force, halving the mass doubles the acceleration. Trolley A accelerates twice as fast as B.",
+        "A has half the mass of B, so the same force gives it twice the acceleration. For example, a 2 N force gives A 2 m/s² but B only 1 m/s².",
         ["acceleration", "mass"], not_with=["S8-09"])
 
 mcq("S8-11", "P1.17", 1, "A resultant force of 1200 N gives a car an acceleration of 4 m/s². A student writes F = m × a, then 1200 = m × 4. What should the next line be?",
@@ -596,7 +596,7 @@ mcq("S8-17", "P1.17", 2,
 
 typed("S8-18", "P1.17", 2,
       "The resultant force on a trolley is made three times as big. Its mass stays the same. How does its acceleration change?", "A short phrase",
-      ["it triples", "triples", "tripled", "it is tripled", "three times as big", "three times bigger", "three times as much", "3 times as big", "3 times bigger",
+      ["it triples", "three times as big", "it is tripled", "triples", "tripled", "three times bigger", "three times as much", "3 times as big", "3 times bigger",
        "3 times as much", "x3", "it is multiplied by 3", "multiplied by 3", "multiplied by three", "trebles", "it trebles", "trebled",
        "three times larger", "3 times larger", "it is three times bigger", "it is three times as big", "it becomes three times bigger",
        "increases by a factor of 3", "increases by a factor of three", "three times greater", "3 times greater", "triple", "it is 3 times bigger",
@@ -995,7 +995,7 @@ spot("S8-62", "P1.17", 2, "A resultant force of 1500 N gives a motorbike an acce
      [o("m = 1500 ÷ 6", True),
       o("m = 6 ÷ 1500", why="That is upside down. Divide both sides of 1500 = m × 6 by 6, so the 1500 goes on top."),
       o("m = 1500 − 6", why="m is multiplied by 6, so undo it by dividing by 6, not subtracting."),
-      o("m = 6 − 1500", why="Two slips: undo a multiplication by dividing, and the force, 1500 N, goes on top.")],
+      o("m = 1500 ÷ 10", why="That divides by g = 10 N/kg, as if 1500 N were a weight. The acceleration here is 6 m/s², so divide by 6.")],
      "F = m × a, so 1500 = m × 6. Divide both sides by 6: m = 1500 ÷ 6 = 250 kg.", ["mass", "rearranging"], carried=[3], practice=True)
 
 spot("S8-63", "P1.17", 1, "A resultant force of 12 N acts on a trolley of mass 4 kg. A student calculates its acceleration.",
@@ -1017,7 +1017,7 @@ spot("S8-64", "P1.17", 2, "A car of mass 1000 kg has a driving force of 2000 N. 
 
 # S9
 spot("S9-61", "P1.18", 2, "A coin has a mass of 5 g. On Earth, g = 10 N/kg. A student gives its weight in mN.",
-     ["W = m × g", "= 0.005 × 10", "= 0.05 N", "= 5 mN"], 3,
+     ["m = 5 ÷ 1000", "= 0.005 kg", "W = m × g", "= 0.005 × 10", "= 0.05 N", "= 5 mN"], 5,
      [o("= 50 mN", True),
       o("= 0.5 mN", why="1 N = 1000 mN, so multiply by 1000: 0.05 × 1000 = 50 mN."),
       o("= 500 mN", why="0.05 × 1000 = 50, not 500."),
@@ -1033,13 +1033,13 @@ spot("S9-62", "P1.18", 1, "A climber has a mass of 60 kg. On Earth, g = 10 N/kg.
      "Weight is a force, measured in newtons: 600 N.", ["weight", "newton"], practice=True)
 
 spot("S9-63", "P1.18", 2, "A toolbox weighs 200 N on Earth, where g = 10 N/kg. A student calculates its weight on Mars, where g = 3.7 N/kg.",
-     ["Mass = 200 ÷ 10", "= 20 kg", "Weight on Mars = 200 × 3.7", "= 740 N"], 2,
+     ["W = m × g", "200 = m × 10", "m = 200 ÷ 10", "m = 20 kg", "Weight on Mars = 200 × 3.7", "= 740 N"], 4,
      [o("Weight on Mars = 20 × 3.7", True),
       o("Weight on Mars = 20 ÷ 3.7", why="W = m × g, so multiply the mass by g. Using the mass, 20 kg, was right."),
       o("Weight on Mars = 200 ÷ 3.7", why="Two slips: 200 N is the weight on Earth, not the mass, and W = m × g, so multiply."),
-      o("Weight on Mars = 200 ÷ 10", why="That works out the mass again (20 kg), not the weight. Weight on Mars = mass × g on Mars = 20 × 3.7.")],
-     "The mass is the same everywhere: 20 kg. Weight on Mars = m × g = 20 × 3.7 = 74 N.", ["weight", "mass", "gravitational field strength"],
-     carried=[3], practice=True)
+      o("Weight on Mars = 200 ÷ 10", why="That works out the mass again (20 kg), not the weight. Use W = m × g with g on Mars: 20 × 3.7.")],
+     "The mass is the same everywhere: 20 kg. On Mars, W = m × g, so W = 20 × 3.7 = 74 N.", ["weight", "mass", "gravitational field strength"],
+     carried=[5], practice=True)
 
 spot("S9-64", "P1.18", 1, "A student writes about an astronaut.",
      ["An astronaut travels from the Earth to the Moon.", "The gravitational field strength on the Moon is smaller than on Earth.",

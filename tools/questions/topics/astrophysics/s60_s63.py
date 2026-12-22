@@ -900,7 +900,7 @@ spot("S61-63", "P8.3", 1, "A student explains why g at the Moon's surface is sma
      ["gravitational field strength", "mass", "radius"], practice=True)
 
 spot("S61-64", "P8.3", 2, "A student explains why a rover weighs less on Mars.",
-     ["On Mars g = 3.7 N/kg, and on Earth g = 10 N/kg.", "This is because Mars is further from the Sun than the Earth.",
+     ["On Mars g is 3.7 N/kg, and on Earth it is 10 N/kg.", "This is because Mars is further from the Sun than the Earth.",
       "So the rover weighs less on Mars than on Earth.", "Its mass is the same on both planets."], 1,
      [o("This is because Mars has a smaller mass than the Earth.", True),
       o("This is because Mars has a hotter core than the Earth.", why="Temperature doesn't set g, and Mars's core is in fact cooler. g depends on the planet's mass and radius."),

@@ -332,11 +332,11 @@ numeric("S66-15", "P1.27", 2, "{desc} {q}", "{u}", v,
         "Everything starts at rest, so the total momentum is zero before and after. The two momenta after are equal in size and opposite in direction.",
         ["conservation of momentum", "recoil"], wrong_from=["mA*vA", "vA"])
 _split_by("S66-15", notes=("find a speed", "find a speed: mass in g", "find a mass"), levels=(2, 2, 3))
-_item("S66-15a").update(feedback="Total momentum is zero before, so it is zero after: the two momenta are equal and opposite. Speed = momentum of the first object ÷ mass of the second.")
+_item("S66-15a").update(feedback="Total momentum is zero before, so it is zero after: the two momenta are equal and opposite. Find the first momentum, then p = m × v for the second object: substitute, and divide by its mass.")
 _item("S66-15a")["tests"]["wrong_from"] = ["mA*vA", "vA", "mB*vA/mA", "mA*vA/(mA+mB)"]
-_item("S66-15b").update(feedback="Change g to kg first (÷ 1000). Momentum is zero before, so the gun's momentum equals the bullet's, in the opposite direction: recoil speed = bullet's momentum ÷ gun's mass.")
+_item("S66-15b").update(feedback="Change g to kg first (÷ 1000). Momentum is zero before, so the gun's momentum equals the bullet's, in the opposite direction. Then p = m × v for the gun: substitute, and divide the momentum by the gun's mass.")
 _item("S66-15b")["tests"]["wrong_from"] = ["mAr*vA/mB", "mA*vA", "mB*vA/mA"]
-_item("S66-15c").update(feedback="Total momentum is zero before and after, so the two momenta are equal in size: mass = momentum of the first object ÷ speed of the second.")
+_item("S66-15c").update(feedback="Total momentum is zero before and after, so the two momenta are equal in size. Find the first momentum, then p = m × v for the second object: substitute, and divide by its speed.")
 _item("S66-15c")["tests"]["wrong_from"] = ["mA*vA", "mA*vA*vB", "mA*vB/vA", "vA/vB"]
 
 # ---- S66-16 A hits stationary B and both move: find B (A continues) / find A after / find B (A bounces back) ----
@@ -454,7 +454,7 @@ for desc, mA, uA, vv in [
     q = "the van" if "van" in desc else "the second skater" if "skater" in desc else "the second wagon" if "wagon" in desc else "trolley B"
     v.append({"desc": desc, "q": q, "mA": mA, "uA": uA, "v": vv, "answer": _r(mA * (uA - vv) / vv)})
 numeric("S66-22", "P1.27", 3, "{desc} What is the mass of {q}?", "kg", v,
-        "Momentum before = mass × velocity of the moving object. After, both move together, so total mass = momentum before ÷ velocity after. Then take away the first object's mass to find the other mass.",
+        "Momentum before = mass × velocity of the moving object. After, both move together: p = m × v with the total mass, so substitute and divide the momentum by the velocity after. Then take away the first object's mass to find the other mass.",
         ["conservation of momentum", "mass"], wrong_from=["mA*uA/v", "mA*v/uA", "mA*uA*v"], not_with=["S66-14"])
 
 # =====================================================================
@@ -775,20 +775,20 @@ spot("S66-62", "P1.25", 2, "A cyclist and bike moving at 8 m/s have a momentum o
      [o("m = 720 ÷ 8", True),
       o("m = 8 ÷ 720", why="That is upside down. Divide both sides of 720 = m × 8 by 8, so the 720 goes on top."),
       o("m = 720 − 8", why="m is multiplied by 8, so undo it by dividing by 8, not subtracting."),
-      o("m = 8 − 720", why="Two slips: undo a multiplication by dividing, and the momentum, 720 kg m/s, goes on top.")],
+      o("m = 720 ÷ 64", why="64 is 8², as in kinetic energy. Momentum is m × v, with v not squared, so divide by 8.")],
      "p = m × v, so 720 = m × 8. Divide both sides by 8: m = 720 ÷ 8 = 90 kg. A sense check: 5760 kg is far too heavy for a cyclist and bike.", ["momentum", "mass", "rearranging"],
      carried=[3], practice=True, not_with=["S66-03"])
 
 spot("S66-63", "P1.27", 3,
      "Trolley A (mass 2 kg) moving at 5 m/s catches up with trolley B (mass 3 kg) moving at 2.5 m/s in the same direction. They stick together. A student calculates their velocity after the collision.",
-     ["Momentum of A = 2 × 5", "= 10 kg m/s", "Momentum of B = 3 × 2.5", "= 7.5 kg m/s", "Total momentum = 10 − 7.5", "= 2.5 kg m/s",
-      "Velocity after = 2.5 ÷ 5", "= 0.5 m/s"], 4,
+     ["p = m × v", "Momentum of A = 2 × 5", "= 10 kg m/s", "Momentum of B = 3 × 2.5", "= 7.5 kg m/s", "Total momentum = 10 − 7.5", "= 2.5 kg m/s",
+      "2.5 = (2 + 3) × v", "v = 2.5 ÷ 5", "v = 0.5 m/s"], 5,
      [o("Total momentum = 10 + 7.5", True),
       o("Total momentum = 10 + 2.5", why="2.5 m/s is B's velocity. Add B's momentum, 7.5 kg m/s."),
       o("Total momentum = 5 + 2.5", why="That adds the two velocities. Momentum is conserved, not velocity: add the momenta, 10 + 7.5."),
       o("Total momentum = 5 + 7.5", why="5 m/s is A's velocity. Add A's momentum, 10 kg m/s.")],
-     "Both move the same way, so their momenta add: 10 + 7.5 = 17.5 kg m/s. Velocity after = 17.5 ÷ 5 = 3.5 m/s.",
-     ["conservation of momentum", "direction"], carried=[5, 6, 7], practice=True)
+     "Both move the same way, so their momenta add: 10 + 7.5 = 17.5 kg m/s. Then p = m × v, so 17.5 = 5 × v and v = 17.5 ÷ 5 = 3.5 m/s.",
+     ["conservation of momentum", "direction"], carried=[6, 7, 8, 9], practice=True)
 
 spot("S66-64", "P1.27", 2,
      "Skater A (mass 60 kg) and skater B (mass 80 kg) stand still on ice, then push apart. A moves off at 2 m/s. A student calculates the speed of B.",
