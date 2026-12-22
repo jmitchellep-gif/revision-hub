@@ -105,6 +105,13 @@ body{background:#07060a}
 .chip7{line-height:1.3}.lcol .or-btn b.ell{white-space:normal;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
 .cf a>*{min-width:max-content}
 @media (max-width:1300px){.cf a{grid-template-columns:auto 10px auto 1fr auto}.cf .cbar{display:none!important}}
+/* simpler Home (22 Dec): the scene fills the whole window (a soft copy of it behind), progress line, other options folded away */
+.room::before{content:"";position:absolute;inset:-40px;background:var(--roombg) center bottom/cover no-repeat;filter:blur(18px) brightness(.55);z-index:0}
+.room .stage{z-index:1}
+.prog7{margin:0 0 8px 4px;font:700 var(--fs-small) var(--font-body);color:#e9dcc4;text-shadow:0 1px 3px #000}.prog7 b{font:800 20px var(--font-head);color:#fff}
+.lcol:not(.more) .nx-a .or-btn{display:none}
+.or-more{display:block;width:max-content;text-align:left;margin:6px 0 4px 4px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--info);font:700 var(--fs-small) var(--font-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lcol.more .or-more{display:none}
 </style></head><body>
 <div class="room"><div class="stage" id="stage">
  <iframe class="sky" id="sky" src="map.html?bg=1&amp;win=1" tabindex="-1" title=""></iframe>
@@ -141,11 +148,13 @@ const gemT=l=>!l.length?"no sim":l.filter(x=>x===10).length+" of "+l.length+" la
 const gems=l=>l.length?`<span class="gems">${l.map(x=>`<i class="gem ${x===10?"on":x!=null?"half":""}"></i>`).join("")}</span>`:"";
 const ART=["hammer-feather","tesla-coil","galileo-telescope","heat-shield","depth-gauge","lodestone-compass","curie-notebook","golden-record"];
 let S=1,X=0;
-function fit(){const r=document.querySelector(".room"),W=r.clientWidth,H=r.clientHeight,lw=W<1300?330:Math.min(380,W*.26);
+function fit(){{const rm=document.querySelector(".rm");if(rm)document.querySelector(".room").style.setProperty("--roombg",`url("${rm.getAttribute("src")}")`)}const r=document.querySelector(".room"),W=r.clientWidth,H=r.clientHeight,lw=W<1300?330:Math.min(380,W*.26);
  S=Math.min(H/756,(W-lw-46)/1031);
  /* Earth scene: plinth plaques and gems sit low (~628px of 756), so on short screens zoom in (sky crops) until they clear the floor strip */
  if(EARTH){const sh=(document.querySelector(".strip7")||{}).offsetHeight||120;S=Math.max(S,Math.min((sh+16)/128,H/540))}
  X=W-1344*S;
+ /* fill the window's height when the plinth row still fits right of the left column (no dark band above the scene) */
+ if(!EARTH&&S<H/756){const S2=H/756,X2=Math.max(W-1344*S2,lw+24-262*S2);if(X2+1050*S2<=W-8){S=S2;X=X2}}
  /* when zoomed, keep the first plinth clear of the left column (the cabin side may crop) */
  if(EARTH)X=Math.max(X,lw+24-(GEO[0][0]-56)*S);const Y=H-756*S;
  document.getElementById("stage").style.transform=`translate(${X}px,${Y}px) scale(${S})`;
@@ -172,7 +181,12 @@ function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p
  return tabs+`<div class="srow">${row}</div>`}
 function render(){const st=HK.story;if(!st){location.href="home-plain.html";return}
  document.getElementById("top").innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`${st?`<button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button>`:`<button class="pill" data-hk="go" data-d="map">${ic("map")}${esc(HK.W("map"))}</button>`}<button class="pill" data-hkp-open>${ic("clock")}Plan</button><button class="pill" data-hk="tools">`);
- document.getElementById("lcol").innerHTML=`${HKC.nextHTML()}<h3>${st?"Needs you":"Also worth doing"}</h3>${HKC.NEEDS().map(x=>`<a class="chip7" href="#" data-hk="need" data-or="${x.or}"><span style="color:${x.col}">${ic(x.ic,20)}</span><span class="grow"><span>${esc(x.t)}</span><span class="cap2">${esc(x.d)}</span></span><span class="cap2" style="color:var(--ink)">${esc(x.btn)}</span>${ic("go",16)}</a>`).join("")}`;
+ /* simpler Home (John 22 Dec, from the visual audit): progress first, one next step with its other options folded away,
+    and at most two "Needs you" items that don't repeat the next step */
+ const done=HK.TOPICS.filter(t=>t.total&&t.lit===t.total).length,s0=HK.step(0),nOr=HK.ors().length,
+  needs=HKC.NEEDS().filter(x=>!(s0.rule===2&&x.or===2)).slice(0,2);
+ document.getElementById("lcol").innerHTML=`<p class="prog7"><b>${HK.lit}</b> of ${HK.S.length} ${HK.W("stars")} ${HK.W("lit")}${done?` · <b>${done}</b> ${done===1?"topic":"topics"} finished`:""}</p>${HKC.nextHTML()}${nOr?`<button class="or-more" data-ormore aria-expanded="false">${nOr} other ${nOr===1?"option":"options"}</button>`:""}${needs.length?`<h3>${st?"Needs you":"Also worth doing"}</h3>`:""}${needs.map(x=>`<a class="chip7" href="#" data-hk="need" data-or="${x.or}"><span style="color:${x.col}">${ic(x.ic,20)}</span><span class="grow"><span>${esc(x.t)}</span><span class="cap2">${esc(x.d)}</span></span><span class="cap2" style="color:var(--ink)">${esc(x.btn)}</span>${ic("go",16)}</a>`).join("")}`;
+ const om=document.querySelector("[data-ormore]");if(om)om.onclick=()=>{const l=document.getElementById("lcol"),o=l.classList.toggle("more");om.setAttribute("aria-expanded",o)};
  document.getElementById("ppan").innerHTML=`<h3 style="margin:0 0 8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)">Topics</h3>${HK.topicRows(11,0,1)}`;
  plinths();const s=document.getElementById("strip");s.innerHTML=strip();fit();requestAnimationFrame(()=>HKC.drawIn(s))}
 /* collection and tools behind the bookshelf (made-up earned items) */
