@@ -104,7 +104,7 @@
       for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
       const key = 'ABC'[opts.indexOf(want)];
       return { type: 'choice', stem: 'Which scale has one small square = ' + num(sw) + '?',
-        opts: opts.map((o, i) => ({ k: 'ABC'[i], fig: G.strip({ big: o[0], n: o[1], nBig: 2, h: 1, start: 0, title: false, label: 'Scale ' + 'ABC'[i] }).svg,
+        opts: opts.map((o, i) => ({ k: 'ABC'[i], fig: G.strip({ big: o[0], n: o[1], nBig: 2, h: 1, px: 75, start: 0, title: false, label: 'Scale ' + 'ABC'[i] }).svg,
           why: num(o[0]) + ' ÷ ' + o[1] + ' = ' + num(small(o)) })),
         answer: key, steps: stepsSmall(want, '').map(l => Array.isArray(l) ? [l[0], l[1].replace(/ $/, '')] : l) };
     }

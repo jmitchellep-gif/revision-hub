@@ -51,7 +51,7 @@ input.tx[disabled]{opacity:.85;border-style:dashed}
 .copt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px;background:var(--panel2);border:1px solid var(--edge2);border-radius:12px;text-align:left;min-width:0}
 .copt:hover:not([disabled]){border-color:var(--sel-edge)}
 .copt b{font:800 18px var(--font-head)}
-.copt .gfig{width:100%;max-width:260px}
+.copt .gfig{width:100%;max-width:290px}
 .copt .why{font-size:var(--fs-small);color:var(--mut)}
 .copt.on{background:var(--sel);border-color:var(--sel-edge)}
 .copt.right{border-color:var(--done);box-shadow:inset 0 0 0 1px var(--done)}
