@@ -55,7 +55,7 @@
   /** A graph with both axes and one plotted point.
       o: {x:{big,n,nBig,label}, y:{...}, p:{kx, ky, letter}} (both axes start at 0; k = small squares) */
   function graph(o) {
-    const px = 100, L = 130, T = 14, W = o.x.nBig, H = o.y.nBig, ax = o.x, ay = o.y;
+    const px = 125, L = 130, T = 14, W = o.x.nBig, H = o.y.nBig, ax = o.x, ay = o.y;
     const nx = ax.n, ny = ay.n;
     // one paper, small squares sized for each axis separately (both are drawn with the same big square)
     let s = '';
