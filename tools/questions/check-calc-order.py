@@ -1,0 +1,93 @@
+"""Find calculations that rearrange a formula before substituting (John, 22 Dec 2026).
+
+John's rule: write the formula as given, substitute the numbers, then rearrange, then the answer with its unit,
+equals signs lined up. So a formula written with its symbols rearranged (a = F ÷ m, I = V ÷ R, m = ρ × V) must
+never appear in our worked answers, Spot the error working, feedback or Learn cards.
+
+    python3 tools/questions/check-calc-order.py            # list every case, exit 1 if any
+    python3 tools/questions/check-calc-order.py --count    # counts only
+
+Checks data/questions/*.json (stems, feedback, option text and why, Spot the error lines) and
+tools/questions/topics/*/learn_*.json plus mockups/lightkeeper/topic/*-learn.js (all Learn card text).
+"""
+import glob, json, re, sys, collections
+
+# Each formula as the equation sheet gives it: (subject, other symbols). A symbolic line whose symbols are exactly
+# one formula's set, with a different symbol on the left, is a rearrangement.
+FORMULAS = [
+    ("v", "s t"), ("a", "v u t"), ("F", "m a"), ("W", "m g"), ("p", "m v"), ("V", "I R"), ("P", "I V"),
+    ("E", "I V t"), ("Q", "I t"), ("E", "Q V"), ("v", "f λ"), ("f", "T"), ("ρ", "m V"), ("p", "F A"),
+    ("p", "ρ g h"), ("P", "W t"), ("P", "E t"), ("W", "F d"), ("M", "F d"), ("moment", "F d"),
+    ("v", "r T"), ("ΔQ", "m c ΔT"), ("Q", "m c ΔT"), ("E", "m c ΔT"), ("GPE", "m g h"), ("KE", "m v"),
+    ("n", "i r"), ("z", "λ λ0"), ("Vp", "Vs np ns"), ("Ip", "Vs Is Vp"),
+]
+SYM = r"(?:Δ?[A-Za-zλρ][a-z0-9₀-₉]?|GPE|KE|moment)"
+LINE = re.compile(r"(?<![\w.])(" + SYM + r")\s*=\s*([^=.;:,]*?)(?=$|[.;,]\s|\s=|\))")
+
+
+def symbols(expr):
+    if re.search(r"\d", re.sub(r"[₀-₉²]|\b\d\b(?=\s*[×÷]?\s*[a-zλρ])|½|²", "", expr)):
+        return None     # has numbers: a substituted or numeric line, which may be rearranged
+    toks = re.findall(SYM, expr)
+    return set(toks) if toks else None
+
+
+def rearranged(text):
+    out = []
+    for m in LINE.finditer(text):
+        lhs, rhs = m.group(1), m.group(2).strip()
+        syms = symbols(rhs)
+        if not syms:
+            continue
+        allsyms = syms | {lhs}
+        for subj, rest in FORMULAS:
+            full = {subj} | set(rest.split())
+            if allsyms == full and lhs != subj and lhs in full:
+                out.append(m.group(0).strip())
+                break
+    return out
+
+
+def texts_of_item(it):
+    yield "stem", it.get("stem", "")
+    yield "feedback", it.get("feedback", "")
+    for o in it.get("options", []) or []:
+        yield "option", o.get("t", ""); yield "why", o.get("why", "")
+    for k, l in enumerate(it.get("lines", []) or []):
+        yield "line %d" % (k + 1), l
+    fx = it.get("fix") or {}
+    for o in fx.get("options", []) or []:
+        yield "fix option", o.get("t", ""); yield "fix why", o.get("why", "")
+
+
+def main():
+    found = []
+    for f in sorted(glob.glob("data/questions/*.json")):
+        d = json.load(open(f)); items = d["items"] if isinstance(d, dict) else d
+        topic = f.split("/")[-1][:-5]
+        for it in items:
+            for where, t in texts_of_item(it):
+                for hit in rearranged(str(t)):
+                    found.append((topic, "question", it["id"], where, hit))
+    for f in sorted(glob.glob("tools/questions/topics/*/learn_*.json")):
+        topic = f.split("/")[-2]
+        for p, c in json.load(open(f)).items():
+            for hit in rearranged(json.dumps(c, ensure_ascii=False)):
+                found.append((topic, "learn", p, "card", hit))
+    for f in sorted(glob.glob("mockups/lightkeeper/topic/radioactivity-learn.js")):
+        for hit in rearranged(open(f).read()):
+            found.append(("radioactivity", "learn", "", "card", hit))
+    if "--count" in sys.argv:
+        c = collections.Counter((t, k) for t, k, *_ in found)
+        ids = collections.Counter((a, b) for a, b, c_ in {(a, b, c_) for a, b, c_, *_ in found})
+        for (t, k), n in sorted(c.items()):
+            print("%-13s %-8s %4d places in %3d %s" % (t, k, n, ids[(t, k)], "questions" if k == "question" else "cards"))
+        print("total", len(found), "places in", len({(a, c_) for a, b, c_, *_ in found}), "questions or cards")
+    else:
+        for row in found:
+            print(" | ".join(row))
+    sys.exit(1 if found else 0)
+
+
+if __name__ == "__main__":
+    main()
