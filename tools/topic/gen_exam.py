@@ -34,9 +34,41 @@ def paper_name(pid):
     return f"{MON.get(m.group(3), m.group(3))} 20{m.group(2)} Paper {m.group(1)}{'R' if m.group(4) else ''}"
 
 
-def clean(t):
-    t = re.sub(r"\[\[fig:[^\]]*\]\]", "", t or "")
-    return re.sub(r"\n{3,}", "\n\n", t).strip()
+# pictures cut from the papers (tools/topic/extract_figures.py): "<paper>/<figure id>" -> [width, height] in pixels
+_SZ = P("mockups/lightkeeper/topic/fig/sizes.json")
+SIZES = json.load(open(_SZ, encoding="utf-8")) if os.path.exists(_SZ) else {}
+# each picture is checked by eye before students see it: only "ok" ones are shown (data/exam/figures-checked.json)
+CHECKED = {k: v for k, v in json.load(open(P("data/exam/figures-checked.json"), encoding="utf-8")).items() if not k.startswith("_")}
+
+
+def paper_of(owner_id):
+    return re.match(r"(IG-PH-\dP-\d{4}(?:-R)?)-", owner_id).group(1)
+
+
+def has_pic(owner_id, fig):
+    k = paper_of(owner_id) + "/" + fig["id"]
+    return k in SIZES and CHECKED.get(k) == "ok"
+
+
+def crop_state(paper, fid):
+    k = paper + "/" + fid
+    return "no picture" if k not in SIZES else CHECKED.get(k, "not checked yet")
+
+
+def clean(t, owner=None):
+    """Text without figure markers, except a picture we have: its own paragraph [[fig:<paper>/<id>|<width>|<alt>]]
+    (width in CSS px = the paper's printed size, roughly)."""
+    figs = {f["id"]: f for f in (owner or {}).get("figures", [])}
+
+    def fig(m):
+        f = figs.get(m.group(1))
+        if not f or typed_table(f, owner) or not has_pic(owner["id"], f):
+            return ""
+        k = paper_of(owner["id"]) + "/" + f["id"]
+        alt = re.sub(r"[|\]\[]", " ", f["label"]).strip()
+        return "\n\n[[fig:%s|%d|%s]]\n\n" % (k, round(SIZES[k][0] / 1.6), alt)
+    t = re.sub(r"\[\[fig:([^\]]*)\]\]", fig, t or "")
+    return re.sub(r"\n{3,}", "\n\n", re.sub(r"[ \t]+\n", "\n", t)).strip()
 
 
 def load():
@@ -78,7 +110,7 @@ def pictures(p, blocks, parts, seen=None):
         return []
     seen.add(p["id"])
     owners = [p] + [blocks[n["block"]] for n in p["needs"] if n.get("block") in blocks]
-    out = [(o["id"], f) for o in owners for f in o["figures"] if not typed_table(f, o)]
+    out = [(o["id"], f) for o in owners for f in o["figures"] if not typed_table(f, o) and not has_pic(o["id"], f)]
     for q in earlier(p, parts):
         out += pictures(q, blocks, parts, seen)
     return out
@@ -133,10 +165,10 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
         "paper": paper_name(p["paper_id"]), "pp": re.match(r"IG-PH-(\dP)", p["paper_id"]).group(1),
         "label": p["label"], "marks": int(p["marks"]),
         "cmd": p["tags"].get("command_word", ""), "type": p["tags"].get("question_type", ""),
-        "stem": "\n\n".join(clean(b["text"]) for b in need_blocks if clean(b["text"])),
-        "text": clean(text), "opts": opts, "key": p["mcq_key"],
+        "stem": "\n\n".join(clean(b["text"], b) for b in need_blocks if clean(b["text"], b)),
+        "text": clean(text, p), "opts": opts, "key": p["mcq_key"],
         # earlier parts this one uses: their question (answer line dropped when the answer is shown) and the scheme's answer
-        "prev": [{"label": q["label"], "text": re.sub(r"\n[^\n]*_{2,}[^\n]*\s*$", "", clean(q["text"])) if EARLIER[p["id"]][q["id"]] else clean(q["text"]),
+        "prev": [{"label": q["label"], "text": re.sub(r"\n[^\n]*_{2,}[^\n]*\s*$", "", clean(q["text"], q)) if EARLIER[p["id"]][q["id"]] else clean(q["text"], q),
                   "ans": EARLIER[p["id"]][q["id"]]} for q in prev],
         "ms": p["ms"], "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
         "po": bool(STAR_BY_ID[star].get("route")),   # Physics-only star: 4PH1 route only
@@ -246,13 +278,13 @@ def write_figures(rows, blocks, parts):
     with open(P("data/exam/figures-needed.csv"), "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["paper", "figure", "page", "box (x0 y0 x1 y1, PDF points)", "kind", "what it shows", "in", "topics", "stars",
-                    "parts waiting", "unlocks on its own", "part ids"])
+                    "parts waiting", "unlocks on its own", "picture", "part ids"])
         for (paper, fid), (owner, f) in sorted(figs.items()):
             ids = need[(paper, fid)]
             st = sorted({SPEC2STAR[rows[i]["spec_primary"]]["id"] for i in ids if rows[i]["spec_primary"] in SPEC2STAR}, key=lambda x: int(x[1:]))
             tp = sorted({TOPICS[STAR_BY_ID[x]["t"]] for x in st})
             w.writerow([paper, fid, f["page"], " ".join(str(round(v)) for v in f["box"]), f["kind"], f["label"],
-                        owner.replace(paper + "-", ""), " ".join(tp), " ".join(st), len(ids), alone[(paper, fid)], " ".join(ids)])
+                        owner.replace(paper + "-", ""), " ".join(tp), " ".join(st), len(ids), alone[(paper, fid)], crop_state(paper, fid), " ".join(ids)])
     print(f"figures-needed.csv: {len(figs)} pictures, {len({i for v in need.values() for i in v})} parts waiting")
 
 

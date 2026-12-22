@@ -46,7 +46,11 @@ function rich(t){
   return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
     return '<span class="nuc" aria-label="' + x + '-' + a + ', atomic number ' + z + '"><span class="nst"><span>' + a + '</span><span>' + z + '</span></span>' + x + '</span>'; });
 }
-function para(t){ return String(t || "").split(/\n{2,}/).map(function(p){ return isTable(p) ? tableHTML(p) : '<p>' + rich(p).replace(/\n/g, "<br>") + '</p>'; }).join(""); }
+// a picture cut from the paper: its own paragraph [[fig:<paper>/<id>|<width>|<alt>]], loaded only when it scrolls near
+var FIGRE = /^\s*\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]\s*$/;
+function figHTML(m){ return '<figure class="qfig"><img src="fig/' + m[1] + '.webp" alt="' + esc(m[3]) + '" style="width:' + m[2] + 'px" loading="lazy" decoding="async"></figure>'; }
+function noFigs(t){ return String(t || "").replace(/\[\[fig:[^\]]*\]\]/g, "").replace(/^\s+/, ""); }
+function para(t){ return String(t || "").split(/\n{2,}/).map(function(p){ var m = FIGRE.exec(p); return m ? figHTML(m) : isTable(p) ? tableHTML(p) : '<p>' + rich(p).replace(/\n/g, "<br>") + '</p>'; }).join(""); }
 // tables typed out in the exam bank as Markdown ("| a | b |", then "|---|---|")
 function isTable(p){ var L = p.trim().split("\n"); return L.length > 1 && L.every(function(l){ return /^\s*\|.*\|\s*$/.test(l); }); }
 function tableHTML(p){
@@ -122,7 +126,7 @@ function renderExamList(s){
   var rows = ps.map(function(p){
     var l = lastFor(p.id);
     return '<a class="prow" href="#' + s.id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(p.cmd || p.type) + (p.opts.length ? ' · marked for you' : '') + '</span>' +
-      '<span class="txt">' + rich(p.text.split("\n")[0]) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span>' +
+      '<span class="txt">' + rich(noFigs(p.text).split("\n")[0]) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span>' +
       (l ? '<span class="done">' + ic("tick") + l.got + '/' + l.of + '</span>' : '') + '</a>';
   }).join("");
   $("#main").innerHTML = head(s, "Exam questions: " + s.name) +
