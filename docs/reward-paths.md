@@ -41,6 +41,8 @@ The three working sets (16 Dec) become one set of 8 that tells a story: looking 
 
 ## Rocketry (8): how you work
 
+**Opening line for the path (John's suggestion, 22 Dec):** "For all but a brief moment near the dawn of history, the word 'ship' will mean simply – 'spaceship.'" Arthur C. Clarke, "Ships for the Stars", in *Voices from the Sky* (1965). This wording is from a reader's quotation of the book, and the book itself is still to be checked by eye. The popular version ("vanishingly brief instant") looks like a later rewording. It goes above the 8 rocketry slots, so the quote set stays at 8.
+
 Built from John's own timeline (the "History of Space Exploration" cards at the end of his KS3 Space lesson), checked and brought up to date. Each card is told his way: **what happened, in plain words · the year · who or what.** Each card belongs to one milestone, so the timeline can fill with gaps.
 
 | # | Unlocked by | What happened · year · who or what | Source |
