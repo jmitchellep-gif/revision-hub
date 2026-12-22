@@ -181,6 +181,12 @@ for (const f of files) {
 // engine checks
 [["–1", -1], ["- 1", -1], ["1600", 1600], ["1,600", 1600], ["1.6 × 10^3", 1600], ["1.6x10³", 1600], ["1.6e3", 1600], ["0.45", 0.45], ["abc", NaN]]
   .forEach(([s, n]) => (Object.is(M.parseNumber(s), n) || M.parseNumber(s) === n) ? pass++ : bad("parseNumber", s));
-M.shouldStop([false, false]) && !M.shouldStop([true, false]) && !M.shouldStop([false, false, true]) ? pass++ : bad("shouldStop", "");
+// stop only once a pass is impossible (John): 10 questions at 40% needs 4 right
+!M.shouldStop([false, false], 10, 40) && !M.shouldStop([false, false, false, false, false, false], 10, 40) && M.shouldStop([false, false, false, false, false, false, false], 10, 40)
+  && M.shouldStop([false, false], 5, 80) && !M.shouldStop([false], 5, 80) && !M.shouldStop([true, true, true, true, true], 5, 80) ? pass++ : bad("shouldStop", "");
+// unit capitals: mW is never MW, but "hz" and "j" still count
+(function(){ const it = {kind: "numeric", unit: {ask: true, accept: ["mW", "Hz", "J", "kg"]}, variants: [{answer: 5}]};
+  const ok = u => M.markNumeric(it, 0, {value: "5", unit: u}).ok;
+  ok("mW") && !ok("MW") && !ok("Mw") && ok("hz") && ok("j") && ok("Kg") && ok("KG") ? pass++ : bad("unit capitals", ""); })();
 console.log(`${pass} checks passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

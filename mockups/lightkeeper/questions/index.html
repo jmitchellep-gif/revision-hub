@@ -454,8 +454,9 @@ function resultHead(was, is, right, n, stop){
 }
 function renderCheck(){
   var c = state.check, star = D.stars[state.star], h = '<div class="chk">';
-  var stop = M.shouldStop(c.results);
-  var finished = c.pos >= c.list.length || (stop && c.pos >= 2);
+  var hubNow = window.COSMOS_HUB ? COSMOS_HUB.read().state[state.star] : null;
+  var stop = M.shouldStop(c.results, c.list.length, hubNow && hubNow.fading ? RULES.review : LIGHT);
+  var finished = c.pos >= c.list.length || (stop && c.pos >= c.results.length);
   h += '<div class="prog">' + c.list.map(function(_, i){ return '<i class="' + (i < c.results.length ? (c.results[i] ? 'ok' : 'no') : (i === c.pos ? 'now' : '')) + '"></i>'; }).join('') + '</div>';
   if (!finished){
     var q = c.list[c.pos], key = "chk" + c.run + "-" + c.pos;
@@ -470,7 +471,7 @@ function renderCheck(){
         all.push({star: state.star, kind: "Star check", got: right, of: n, miss: missed, stop: stop, t: d.getTime(), date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
         localStorage.setItem(SAVE, JSON.stringify(all)); } catch (e) {} }
     if (!c.head) c.head = resultHead(was, hub(), right, n, stop);
-    h += '<p class="big">' + c.head + '</p><p>' + (stop ? 'You missed the first two, so the check stopped early.' : right + ' of ' + n + ' right.') + '</p>';
+    h += '<p class="big">' + c.head + '</p><p>' + (stop ? right + ' of ' + c.results.length + ' right. A pass was out of reach, so the check stopped there.' : right + ' of ' + n + ' right.') + '</p>';
     if (missed.length) h += '<p>Still to get right: ' + missed.map(function(s){ return s + ' (' + esc(D.spec[s].key_idea) + ')'; }).join(', ') + '.</p>';
     h += '<div class="acts"><button class="btn main" id="again">New Star check</button>' + (PAGE ? '<a class="btn" href="' + PAGE + '#' + state.star + '">Back to the star page</a>' : '') + '</div>';
   }
@@ -488,7 +489,7 @@ function render(){
   $(".seg").onclick = function(e){ var b = e.target.closest("[data-mode]"); if (!b) return; state.mode = b.dataset.mode; state.check = null; state.only = null; render(); };
   if (!items.length){ $("#body").innerHTML = '<p class="empty">Questions for this star are not written yet. They follow once the sample is approved.</p>'; return; }
   if (state.mode === "check"){
-    $("#body").innerHTML = '<div class="chk"><p class="rules">Questions from this star only, spec points in turn, never two versions of the same question. First check 10 questions; a review check is shorter. Stops early after 2 wrong of the first 2. Lights at ' + LIGHT + '% (target grade ' + TARGET + '). ' + RULES.strong + '% makes it a main-sequence star. ' + RULES.review + '% brings back a fading one.</p><div class="acts"><button class="btn main" id="go">First check (10 questions)</button><button class="btn" id="go2">Review check (5 questions)</button></div></div>';
+    $("#body").innerHTML = '<div class="chk"><p class="rules">Questions from this star only, spec points in turn, never two versions of the same question. First check 10 questions; a review check is shorter. Stops once a pass is out of reach. Lights at ' + LIGHT + '% (target grade ' + TARGET + '). ' + RULES.strong + '% makes it a main-sequence star. ' + RULES.review + '% brings back a fading one.</p><div class="acts"><button class="btn main" id="go">First check (10 questions)</button><button class="btn" id="go2">Review check (5 questions)</button></div></div>';
     $("#go").onclick = function(){ startCheck(10); }; $("#go2").onclick = function(){ startCheck(5); }; return;
   }
   if (state.mode === "spot"){

@@ -158,6 +158,14 @@
     if (u.accept_from && u.accept_map) return u.accept_map[v[u.accept_from]] || [];
     return [];
   }
+  // Units: capitals only matter where they change the meaning: m/M (milli/mega) and p/P (pico/peta)
+  // must match exactly, so mW is never MW; otherwise "hz", "j" or "Kg" still count.
+  function unitSame(a, u) {
+    if (a === u) return true;
+    if (a.toLowerCase() !== u.toLowerCase()) return false;
+    for (var i = 0; i < a.length; i++) if (a[i] !== u[i] && "mMpP".indexOf(a[i]) >= 0) return false;
+    return true;
+  }
   function markNumeric(item, vi, resp) {
     var v = variantOf(item, vi);
     resp = resp || {};
@@ -174,8 +182,8 @@
     if (item.sf) res.sfOk = sigFigs(raw) === item.sf;
     var ul = unitList(item, v);
     if (ul) {
-      var u = String(resp.unit || "").trim().toLowerCase().replace(/\.$/, "");
-      res.unitOk = ul.some(function (a) { return a.toLowerCase() === u; });
+      var u = String(resp.unit || "").trim().replace(/\.$/, "");
+      res.unitOk = ul.some(function (a) { return unitSame(a, u); });
     }
     res.ok = res.numberOk && res.unitOk && res.sfOk;
     return res;
@@ -278,7 +286,12 @@
     return a;
   }
   // Stop early after 2 wrong of the first 2.
-  function shouldStop(results) { return results.length === 2 && !results[0] && !results[1]; }
+  /** Stop a check only once a pass is impossible (John): even all the questions left right can't reach pct% of n. */
+  function shouldStop(results, n, pct) {
+    if (!n || pct == null || results.length >= n) return false;
+    var right = results.filter(Boolean).length;
+    return 100 * (right + n - results.length) < pct * n;
+  }
 
   var api = { soundKey: soundKey, phraseKey: phraseKey, soundSuggest: soundSuggest, CONFUSABLE: CONFUSABLE, NOT_A_SLIP: NOT_A_SLIP, fill: fill, variantOf: variantOf, normText: normText, lev: lev, markTyped: markTyped,
               parseNumber: parseNumber, sigFigs: sigFigs, markNumeric: markNumeric, markItem: markItem,
