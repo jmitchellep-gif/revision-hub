@@ -62,13 +62,13 @@ spot("S53-25", "P7.8", 3, "A student works out how many alpha and beta particles
      ["Mass number falls by 238 − 226 = 12",
       "Number of alpha particles = 12 ÷ 4",
       "= 3",
-      "Atomic number after the alphas = 92 − 3 × 4",
+      "Atomic number after the alphas = 92 − (3 × 4)",
       "= 80",
       "Radium is 88, and 88 − 80 = 8, so 8 beta particles"], 3,
-     [o("Atomic number after the alphas = 92 − 3 × 2", True),
-      o("Atomic number after the alphas = 92 + 3 × 2", why="Each alpha particle carries 2 protons away, so the atomic number goes down, not up."),
-      o("Atomic number after the alphas = 92 − 2", why="That allows for only one alpha particle. There are 3, each taking 2 off: 92 − 3 × 2."),
-      o("Atomic number after the alphas = 92 + 2", why="Two things are wrong: there are 3 alpha particles, not 1, and each lowers the atomic number by 2: 92 − 3 × 2 = 86.")],
+     [o("Atomic number after the alphas = 92 − (3 × 2)", True),
+      o("Atomic number after the alphas = 92 + (3 × 2)", why="Each alpha particle carries 2 protons away, so the atomic number goes down, not up."),
+      o("Atomic number after the alphas = 92 − 2", why="That allows for only one alpha particle. There are 3, each taking 2 off: 92 − (3 × 2)."),
+      o("Atomic number after the alphas = 92 + 2", why="Two things are wrong: there are 3 alpha particles, not 1, and each lowers the atomic number by 2: 92 − (3 × 2) = 86.")],
      "Each alpha lowers the atomic number by 2 (its 4 is the mass number). 92 − 6 = 86, and radium is 88, so there are 2 beta particles, each adding 1.",
      ["nuclear equation", "alpha decay", "beta decay"], carried=[4, 5])
 _nw("S53-21")   # its working shows the method S53-21 asks for

@@ -590,9 +590,9 @@ add(id="S55-23", star=S, spec="P7.13", type="spot", level=3, use=["fix"],
     carried=[2],  # later lines that are wrong only because of the first mistake
     fix={"q": "What should that line say?",
          "options": [o("After 2 hours the reading = (460 − 30) ÷ 2 + 30", True),
-                     o("After 2 hours the reading = 460 ÷ 2 − 30 + 30", why="Taking 30 off and adding it straight back changes nothing: this still halves the background. Take the 30 off before halving, then add it back."),
+                     o("After 2 hours the reading = (460 ÷ 2) − 30 + 30", why="Taking 30 off and adding it straight back changes nothing: this still halves the background. Take the 30 off before halving, then add it back."),
                      o("After 2 hours the reading = (460 − 30) ÷ 2", why="That is the source's part only (215). The counter still picks up the background, so add the 30 back on."),
-                     o("After 2 hours the reading = 460 ÷ 2 − 30", why="That halves the background as well, then takes it off. Take the 30 off before halving, then add it back: (460 − 30) ÷ 2 + 30 = 245.")]},
+                     o("After 2 hours the reading = (460 ÷ 2) − 30", why="That halves the background as well, then takes it off. Take the 30 off before halving, then add it back: (460 − 30) ÷ 2 + 30 = 245.")]},
     feedback="Only the source's part halves. The average background stays the same.",
     key_terms=["background radiation", "count rate"])
 

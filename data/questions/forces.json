@@ -11164,22 +11164,22 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "v = 6.0 + 1.5 × 8.0",
+      "t": "v = 6.0 + (1.5 × 8.0)",
       "ok": true,
       "why": ""
      },
      {
-      "t": "v = 6.0 − 1.5 × 8.0",
+      "t": "v = 6.0 − (1.5 × 8.0)",
       "ok": false,
-      "why": "Moving − 6.0 to the other side changes it into + 6.0: v = 6.0 + 1.5 × 8.0."
+      "why": "Moving − 6.0 to the other side changes it into + 6.0: v = 6.0 + (1.5 × 8.0)."
      },
      {
-      "t": "v = 6.0 + 1.5 ÷ 8.0",
+      "t": "v = 6.0 + (1.5 ÷ 8.0)",
       "ok": false,
       "why": "Adding 6.0 is right, but line 3 has 1.5 × 8.0, not 1.5 ÷ 8.0."
      },
      {
-      "t": "v = 6.0 − 1.5 ÷ 8.0",
+      "t": "v = 6.0 − (1.5 ÷ 8.0)",
       "ok": false,
       "why": "Two slips: the 6.0 is added (v = 6.0 + ...), and line 3 has 1.5 × 8.0."
      }
@@ -12124,7 +12124,7 @@
      }
     ]
    },
-   "feedback": "v² = u² + 2as = 0 + 2 × 10 × 45 = 900, so v = 30 m/s. That is twice the average speed of 15 m/s (45 m ÷ 3.0 s), because the ball speeds up steadily from rest.",
+   "feedback": "v² = u² + 2as = 0 + (2 × 10 × 45) = 900, so v = 30 m/s. That is twice the average speed of 15 m/s (45 m ÷ 3.0 s), because the ball speeds up steadily from rest.",
    "key_terms": [
     "v² = u² + 2as",
     "average speed"
@@ -12290,7 +12290,7 @@
      ]
     }
    ],
-   "feedback": "Dropped means u = 0. With no air resistance, the acceleration is g = 10 m/s². So v² = 0 + 2 × 10 × 20 = 400 and v = 20 m/s.",
+   "feedback": "Dropped means u = 0. With no air resistance, the acceleration is g = 10 m/s². So v² = 0 + (2 × 10 × 20) = 400 and v = 20 m/s.",
    "key_terms": [
     "v² = u² + 2as",
     "acceleration"
@@ -41551,28 +41551,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "= 1200 × 5 − 1200 × 20",
+      "t": "= (1200 × 5) − (1200 × 20)",
       "ok": true,
       "why": ""
      },
      {
-      "t": "= 12 000 × 5 − 12 000 × 20",
+      "t": "= (12 000 × 5) − (12 000 × 20)",
       "ok": false,
       "why": "12 000 N is the weight. Momentum uses the mass in kg: 1200 kg."
      },
      {
-      "t": "= 1200 × 5 − 20",
+      "t": "= (1200 × 5) − 20",
       "ok": false,
-      "why": "Both momenta need the mass: mv − mu = 1200 × 5 − 1200 × 20."
+      "why": "Both momenta need the mass: mv − mu = (1200 × 5) − (1200 × 20)."
      },
      {
-      "t": "= 12 000 × 5 − 20",
+      "t": "= (12 000 × 5) − 20",
       "ok": false,
       "why": "Two slips: use the mass (1200 kg), not the weight, and multiply both velocities by it."
      }
     ]
    },
-   "feedback": "Change in momentum = 1200 × 5 − 1200 × 20 = −18 000 kg m/s. F = −18 000 ÷ 3 = −6000 N: a force of 6000 N backwards.",
+   "feedback": "Change in momentum = (1200 × 5) − (1200 × 20) = −18 000 kg m/s. F = −18 000 ÷ 3 = −6000 N: a force of 6000 N backwards.",
    "key_terms": [
     "change in momentum",
     "force",

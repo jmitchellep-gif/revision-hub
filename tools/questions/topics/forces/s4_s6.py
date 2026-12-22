@@ -272,7 +272,7 @@ twotier("S4-18", "P1.10", 3,
          o("Its speed is steady as it falls, so distance ÷ time gives it.", why="A falling ball accelerates at 10 m/s², so its speed changes all the way down.", sup="15 m/s"),
          o("Distance ÷ time gives the speed at the moment that it lands.", why="Distance ÷ time gives the average speed over the whole fall, not the final speed.", sup="15 m/s"),
          o("v² = u² + 2as gives 2 × 10 × 45, and that is its final speed.", why="2 × 10 × 45 = 900 is v², not v. You still need to take the square root.", sup="900 m/s")],
-        "v² = u² + 2as = 0 + 2 × 10 × 45 = 900, so v = 30 m/s. That is twice the average speed of 15 m/s (45 m ÷ 3.0 s), because the ball speeds up steadily from rest.",
+        "v² = u² + 2as = 0 + (2 × 10 × 45) = 900, so v = 30 m/s. That is twice the average speed of 15 m/s (45 m ÷ 3.0 s), because the ball speeds up steadily from rest.",
         ["v² = u² + 2as", "average speed"], not_with=["S4-13", "S4-21"])
 
 spot("S4-19", "P1.10", 2, "A car starts from rest and accelerates at 2.0 m/s² over 100 m. A student calculates its final speed.",
@@ -301,7 +301,7 @@ cols("S4-21", "P1.10", 2,
       ("a", [o("10 m/s²", True),
              o("0 m/s²", why="The ball speeds up as it falls, so it is accelerating. With no air resistance, a = g = 10 m/s²."),
              o("−10 m/s²", why="Downwards is positive here, and the ball accelerates downwards, so a = +10 m/s².")])],
-     "Dropped means u = 0. With no air resistance, the acceleration is g = 10 m/s². So v² = 0 + 2 × 10 × 20 = 400 and v = 20 m/s.",
+     "Dropped means u = 0. With no air resistance, the acceleration is g = 10 m/s². So v² = 0 + (2 × 10 × 20) = 400 and v = 20 m/s.",
      ["v² = u² + 2as", "acceleration"], not_with=["S4-18", "S4-13"])
 
 v = []
@@ -338,10 +338,10 @@ spot("S4-63", "P1.6", 2, "A cyclist accelerates from 2.0 m/s to 8.0 m/s at 1.5 m
 
 spot("S4-64", "P1.6", 3, "A car moving at 6.0 m/s accelerates at 1.5 m/s² for 8.0 s. A student calculates its final velocity.",
      ["a = (v − u) ÷ t", "1.5 = (v − 6.0) ÷ 8.0", "v − 6.0 = 1.5 × 8.0", "v = 1.5 × 8.0", "v = 12 m/s"], 3,
-     [o("v = 6.0 + 1.5 × 8.0", True),
-      o("v = 6.0 − 1.5 × 8.0", why="Moving − 6.0 to the other side changes it into + 6.0: v = 6.0 + 1.5 × 8.0."),
-      o("v = 6.0 + 1.5 ÷ 8.0", why="Adding 6.0 is right, but line 3 has 1.5 × 8.0, not 1.5 ÷ 8.0."),
-      o("v = 6.0 − 1.5 ÷ 8.0", why="Two slips: the 6.0 is added (v = 6.0 + ...), and line 3 has 1.5 × 8.0.")],
+     [o("v = 6.0 + (1.5 × 8.0)", True),
+      o("v = 6.0 − (1.5 × 8.0)", why="Moving − 6.0 to the other side changes it into + 6.0: v = 6.0 + (1.5 × 8.0)."),
+      o("v = 6.0 + (1.5 ÷ 8.0)", why="Adding 6.0 is right, but line 3 has 1.5 × 8.0, not 1.5 ÷ 8.0."),
+      o("v = 6.0 − (1.5 ÷ 8.0)", why="Two slips: the 6.0 is added (v = 6.0 + ...), and line 3 has 1.5 × 8.0.")],
      "1.5 × 8.0 is only the change in velocity (12 m/s). Add the starting velocity: v = 6.0 + 12 = 18 m/s.", ["acceleration", "change in velocity"], carried=[4], practice=True)
 
 # =====================================================================

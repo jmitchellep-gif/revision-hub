@@ -110,6 +110,8 @@ The full set of quiz questions, the full set of exam questions, the new simulati
    R = 6.0 Ω
   ```
 
+  Where a line adds or subtracts and also multiplies or divides, the multiplied or divided part goes in brackets: `0.5 + (6 × 0.05)` (John, 22 Dec). Students' typed answers are accepted either way.
+
   This covers all our own working: questions, Learn cards, labs, core skills and guided marking. Pearson's mark schemes stay as printed. It is about how we set working out, and doesn't change how students are marked.
 - Only three tools: Calculator, Equations, Specification. The equation list matches Pearson's exactly, and equations are never recalled.
 - Key terms appear in feedback after an answer, never as a lookup during a question. Command-word hints appear in Learn only.

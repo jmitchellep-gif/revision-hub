@@ -48,6 +48,23 @@ def rearranged(text):
     return out
 
 
+# John, 22 Dec: where a line adds or subtracts and also multiplies or divides, the multiplied or divided part goes in
+# brackets, as in 0.5 + (6 × 0.05). Scientific notation (4.2 × 10⁷) is one number, not a product.
+SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"
+NUM = r"(?:\d[\d ]*\d|\d)(?:\.\d+)?(?:\s*×\s*10[%s]+)?" % SUP
+MIXED = re.compile(r"(?<![\w(.])(%s(?:\s[+−×÷]\s%s){2,})(?![\w)]|\s[×÷])" % (NUM, NUM))
+
+
+def unbracketed(text):
+    out = []
+    for m in MIXED.finditer(text):
+        e = re.sub(r"×\s*10[%s]+" % SUP, "", m.group(1))
+        terms = re.split(r"\s[+−]\s", e)
+        if len(terms) > 1 and any(re.search(r"[×÷]", t) for t in terms):
+            out.append(m.group(1))
+    return out
+
+
 def texts_of_item(it):
     yield "stem", it.get("stem", "")
     yield "feedback", it.get("feedback", "")
@@ -69,13 +86,17 @@ def main():
             for where, t in texts_of_item(it):
                 for hit in rearranged(str(t)):
                     found.append((topic, "question", it["id"], where, hit))
+                for hit in unbracketed(str(t)):
+                    found.append((topic, "question", it["id"], where, "needs brackets: " + hit))
     for f in sorted(glob.glob("tools/questions/topics/*/learn_*.json")):
         topic = f.split("/")[-2]
         for p, c in json.load(open(f)).items():
             for hit in rearranged(json.dumps(c, ensure_ascii=False)):
                 found.append((topic, "learn", p, "card", hit))
+            for hit in unbracketed(json.dumps(c, ensure_ascii=False)):
+                found.append((topic, "learn", p, "card", "needs brackets: " + hit))
     for f in sorted(glob.glob("mockups/lightkeeper/topic/radioactivity-learn.js")):
-        for hit in rearranged(open(f).read()):
+        for hit in rearranged(open(f).read()) + ["needs brackets: " + h for h in unbracketed(open(f).read())]:
             found.append(("radioactivity", "learn", "", "card", hit))
     if "--count" in sys.argv:
         c = collections.Counter((t, k) for t, k, *_ in found)

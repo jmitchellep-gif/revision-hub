@@ -47,7 +47,7 @@
   "ex": {
    "q": "A trolley of mass 3 kg moving at 2 m/s hits a stationary trolley of mass 1 kg. They stick together. Find their velocity just after the collision.",
    "steps": [
-    "Momentum before = 3 × 2 + 1 × 0",
+    "Momentum before = (3 × 2) + (1 × 0)",
     " = 6 kg m/s",
     "v = 6 ÷ (3 + 1)",
     " = 1.5 m/s"

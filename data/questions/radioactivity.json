@@ -7290,7 +7290,7 @@
     "Mass number falls by 238 − 226 = 12",
     "Number of alpha particles = 12 ÷ 4",
     "= 3",
-    "Atomic number after the alphas = 92 − 3 × 4",
+    "Atomic number after the alphas = 92 − (3 × 4)",
     "= 80",
     "Radium is 88, and 88 − 80 = 8, so 8 beta particles"
    ],
@@ -7299,24 +7299,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Atomic number after the alphas = 92 − 3 × 2",
+      "t": "Atomic number after the alphas = 92 − (3 × 2)",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Atomic number after the alphas = 92 + 3 × 2",
+      "t": "Atomic number after the alphas = 92 + (3 × 2)",
       "ok": false,
       "why": "Each alpha particle carries 2 protons away, so the atomic number goes down, not up."
      },
      {
       "t": "Atomic number after the alphas = 92 − 2",
       "ok": false,
-      "why": "That allows for only one alpha particle. There are 3, each taking 2 off: 92 − 3 × 2."
+      "why": "That allows for only one alpha particle. There are 3, each taking 2 off: 92 − (3 × 2)."
      },
      {
       "t": "Atomic number after the alphas = 92 + 2",
       "ok": false,
-      "why": "Two things are wrong: there are 3 alpha particles, not 1, and each lowers the atomic number by 2: 92 − 3 × 2 = 86."
+      "why": "Two things are wrong: there are 3 alpha particles, not 1, and each lowers the atomic number by 2: 92 − (3 × 2) = 86."
      }
     ]
    },
@@ -11508,7 +11508,7 @@
       "why": ""
      },
      {
-      "t": "After 2 hours the reading = 460 ÷ 2 − 30 + 30",
+      "t": "After 2 hours the reading = (460 ÷ 2) − 30 + 30",
       "ok": false,
       "why": "Taking 30 off and adding it straight back changes nothing: this still halves the background. Take the 30 off before halving, then add it back."
      },
@@ -11518,7 +11518,7 @@
       "why": "That is the source's part only (215). The counter still picks up the background, so add the 30 back on."
      },
      {
-      "t": "After 2 hours the reading = 460 ÷ 2 − 30",
+      "t": "After 2 hours the reading = (460 ÷ 2) − 30",
       "ok": false,
       "why": "That halves the background as well, then takes it off. Take the 30 off before halving, then add it back: (460 − 30) ÷ 2 + 30 = 245."
      }
