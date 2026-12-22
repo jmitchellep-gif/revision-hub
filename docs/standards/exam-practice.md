@@ -49,6 +49,8 @@ After any change to the shared page code, run it for **all eight** topics, and l
 
 ## Review
 
+**Before John sees anything new**, it goes through the gate in `common.md`: layout check, `corrections.md`, then a fresh reviewer until its fault list is clear.
+
 The reviewer answers 10 parts four ways each (right, half right, misconception, blank), with Guided on and off, and goes through the topic pages as in `review.md`.
 
 ## Needed from John

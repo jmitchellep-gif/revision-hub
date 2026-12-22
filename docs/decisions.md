@@ -28,7 +28,6 @@ The split between sections 1, 2 and 3 is Claude's suggestion.
 | --- | --- | --- | --- |
 | Learn cards | Should Learn cards tell students to learn equations so they can write them down? | No, to match "equations are never recalled". Say "choose it from the sheet" instead | 13 cards on the newer topics say to learn the equation. See section 4, row 1 |
 | Activities 3 | Star check pass mark | By target grade: 60% (1–4), 70% (5–6), 80% (7–9), with every spec point right at least once | Page uses 70% for everyone |
-| Activities 14 | How star stages scale with target grade | 5 percentage points a grade from target 6: Igniting star 40%, Main-sequence star 70% | Not built |
 | Activities 15 | When the target changes, re-judge stars at once? | Yes, with a one-line note; rewards already earned are kept | Not built |
 | Activities 17 | Gaps between reviews | 1 day after a rescue, then 7, 14, 30, 60, 90 days | Not built |
 | Activities 19 | Exam phases | Learning until 10 weeks before the first physics paper, run-in from 10 to 4 weeks, then exam weeks | Not built |
@@ -129,8 +128,9 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 11 | `docs/rewards-schedule.md`; `HANDOVER.md` open questions | The shutters trigger is still proposed or open | John, 16 Dec: one topic fully lit, and its topic review passed | Mark it decided |
 | 12 | Design doc, "Decisions to make" tab | Constellation lines, Mk I needed for launch, and skills building the rocket are shown as decided | John dropped all three later on 16 Dec | Point the tab to this log |
 | 13 | `docs/guide-conflicts.md`, A3 | No full check has been run yet | Still true for the pages as far as the records show, so today's will be the first. Question pools have had their own blind reviews | Remove A3 once it's done |
+| 14 | `CLAUDE.md`: "students 16px+ body" | 16 px is enough for students | John, 22 Dec: 16 px body text on a core skills lesson was "too small". That page now uses 19 px | Set a bigger minimum for lesson and question pages. The core skills strand is using 18 px |
 
-**Added while writing the checklists, for John's OK:** what counts as a Blocker, Must fix or Polish (`review.md`; the plan named the three but didn't define them), and the check that one signed-in student can't see another's data (`engine.md`).
+**Added while writing the checklists, for John's OK:** what counts as a Blocker, Must fix or Polish (`review.md`; the plan named the three but didn't define them), and the check that one signed-in student can't see another's data (`engine.md`); and which small fixes can skip the gate's reviewer (`common.md`).
 
 ---
 
@@ -170,6 +170,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 17 Dec | Pop-ups have no ×; anything editable looks subtly clickable |
 | 22 Dec | Visuals parked. Images another AI should make go on a list |
 | 22 Dec | Priorities: all quiz questions, all exam questions, new labs, a better hub |
+| 22 Dec | For every strand: a fresh reviewer checks anything new, and it reaches John only once the fault list is clear; an automatic layout check on every page at every size; one shared list of his corrections (`docs/standards/corrections.md`) |
 | 22 Dec | A full check of everything today, later in the day |
 
 **Course, stars and ratings**

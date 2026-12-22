@@ -27,6 +27,8 @@ The question scripts, plus every rung clicked through in Learn and in Test at th
 
 ## Review
 
+**Before John sees anything new**, it goes through the gate in `common.md`: layout check, `corrections.md`, then a fresh reviewer until its fault list is clear.
+
 As the Pages and Questions rows in `review.md`.
 
 ## Needed from John

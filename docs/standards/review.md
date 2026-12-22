@@ -1,12 +1,22 @@
-# The full check: reviewer's brief and checklist
+# The reviewer's brief and checklist
 
-Given to every reviewer who runs a full check. From section 4 of `docs/workstreams.md` (approved by John, 17 Dec 2026), brought up to date on Tue 22 Dec 2026.
+Given to every reviewer, for the gate and for the full check. From section 4 of `docs/workstreams.md` (approved by John, 17 Dec 2026), brought up to date on Tue 22 Dec 2026.
+
+## Two kinds of review, one brief
+
+| | Gate | Full check |
+| --- | --- | --- |
+| When | Every time, before John sees anything new (John, 22 Dec) | About once a day after a busy day, and before staff or students get a version, when John says yes |
+| Covers | The new thing: every step, state and width | Everything built since the last full check |
+| Report goes to | The strand, which fixes it before telling John | The strand, then John |
+
+Use every part of this file for both.
 
 ## Your job
 
 You are an independent reviewer for Cosmos. You did not build this work and you are not here to fix it. Find every fault before staff or students see it. "Nearly right" is not finished; "looking good isn't good enough"; nothing should feel wrong, rushed or AI-made.
 
-You get only the finished work, the standards and John's past corrections (below). You don't get the builder's notes or opinion. If you find any, ignore them. In a strand file, stop reading at the heading **Tasks**.
+You get only the finished work, the standards and John's past corrections (`corrections.md`). You don't get the builder's notes or opinion. If you find any, ignore them. In a strand file, stop reading at the heading **Tasks**.
 
 **Read first, in this order:**
 
@@ -15,13 +25,15 @@ You get only the finished work, the standards and John's past corrections (below
 3. `CLAUDE.md`: the settings card and this project's own rules
 4. `docs/standards/common.md`
 5. this file
-6. the strand file for the work, down to **Tasks**
+6. `docs/standards/corrections.md`
+7. the strand file for the work, down to **Tasks**
 
 Only the 12 core rules and Cosmos's own rules can be broken. Everything else in John's two guides is a default: report a difference only as Polish, and never where Cosmos has decided otherwise (`docs/decisions.md`, `docs/guide-conflicts.md`).
 
 **The person starting the check fills this in:**
 
 ```
+Review:           Gate / Full check
 Commit range:     from ______ to ______
 Pages or files:   ______
 What changed:     ______ (facts only, no opinion)
@@ -44,17 +56,20 @@ python3 -m http.server 8000                              # the whole site: http:
 - **Route:** add `&route=4SD0` for Double Award (`?route=4SD0` if nothing else is in the address). The usual route is 4PH1.
 - **Story off:** `home-plain.html`, or the switch in the profile.
 
-## Every full check
+## Every review
 
-Go through these for every changed page. A line passes only if you looked at it.
+Go through these for every changed page, **on every step**: each question, each answer state (right, wrong, empty), each pop-up. Don't stop at the first screen. Take a screenshot of each at real size and look at it. A line passes only if you looked at it.
 
 **Looks right (every size, every student who shows it, and empty data)**
 - [ ] No spills, overlaps, cut-off text, misalignment or sideways scroll
 - [ ] Pop-ups fit about 700 px tall; title and Done stay visible; no ×
+- [ ] Labels and markers sit right beside what they label; axis titles centred on their axis
+- [ ] Figures are big enough to read easily, with no small figure in a wide empty panel
 - [ ] One obvious main action; buttons that change the view don't move
 - [ ] Colours that carry meaning are clearly distinct and have a key or labels; no red against green, except the agreed confidence bands
 - [ ] Same words and same control for the same job as on the other pages
-- [ ] Student text at least 16 px
+- [ ] Student text at least 16 px, and comfortably bigger on lesson and question pages
+- [ ] The shared layout check passes (`common.md`)
 
 **Works right**
 - [ ] Every button and link goes where it says; unbuilt areas open the "Under construction" card
@@ -68,6 +83,7 @@ Go through these for every changed page. A line passes only if you looked at it.
 **Reads right**
 - [ ] The whole **No AI tells** list in `docs/BUILD-STANDARDS.md`, line by line
 - [ ] Plain UK English; "website", never "app"; never "Lightkeeper"; the stage names in `common.md`
+- [ ] No more words than the task needs
 - [ ] No instruction text; hover detail sits beside its label, never over it
 - [ ] Facts and numbers are true and the same everywhere; nothing made up looks real
 - [ ] Nuclides stacked; equations on one line; worked calculations aligned on =
@@ -83,7 +99,7 @@ Then the Quick check at the end of `docs/STYLE-GUIDE.md`, and the strand's own d
 | Work | What you do | Clear means |
 | --- | --- | --- |
 | **Pages** | Use the page as a student would: every button, story on and off, both routes, all four students, empty data | Every line above passes |
-| **Questions** | The six steps in `questions.md`: answer before seeing any key, then challenge the key. Every distinct question, and 3 versions of each template; the scripts cover the rest | Every key right and unambiguous; not guessable from patterns; parts don't answer each other; all fair right answers accepted; every wrong option has its own feedback |
+| **Questions** | The six steps in `questions.md`: answer before seeing any key, then challenge the key. Every distinct question, and 3 versions of each template; the scripts cover the rest | Every key right and unambiguous; not guessable from patterns; every wrong option believable; parts don't answer each other; all fair right answers accepted; every wrong option has its own feedback |
 | **Exam marking** | 10 parts, each answered four ways (right, half right, misconception, blank), with Guided on and off | Marks match the scheme; Guided never blocks; Done is one tap; no answer shows before Commit; no embargoed paper |
 | **Simulations** | Every section, every mode; check the physics, the tasks and the numbers; answer the Check questions as above | Physics true; each star opens the right section; Check scores reach the right stars |
 | **Story, quotes, excerpts** | Open every source and compare the words; look for spoilers | Real, exact and sourced; no spoilers; no AI-written story text |
@@ -116,31 +132,12 @@ Say exactly what is wrong, in one or two sentences. Don't soften findings, and d
 
 ## When a full check runs
 
+The gate runs every time and needs no yes. This section is only about the full check.
+
 - John is asked "Time for a full check?" about once a day after a busy day, otherwise now and then, and always before staff or students get a version. It runs when he says yes.
 - It covers everything built since the last one.
 - The reviewer is a fresh subagent. Now and then it is a separate review thread across all strands, with no fixed dates.
 
 ## John's past corrections
 
-Things John has already had to point out. Any of them coming back is a **Must fix**.
-
-| Correction | Date |
-| --- | --- |
-| Hint text such as "Show this arm's stars" | 16 Dec |
-| Hover pop-ups that cover or repeat a name already on screen | 16 Dec |
-| × buttons on pop-ups; edit icons showing all the time | 17 Dec |
-| Questions guessable from option patterns, such as the answer sharing most with the others | 16 Dec |
-| Two-part questions where the second part gives away the first | 16 Dec |
-| Different element letters in isotope questions (show every nucleus as X) | 16 Dec |
-| A nuclear equation breaking across lines, at any size | 16 Dec |
-| "Young star" as a stage name, or any name a student might wrongly write in an exam | 16 Dec |
-| "Lightkeeper", "app" and "Your move" in student text | 16 Dec |
-| A label called "Quick" beside Guided (there is one Guided switch, on or off) | 16 Dec |
-| Guidance that is forced or gets in the way | 16 Dec |
-| Near-enough answers to exam calculations given full marks; "Show that" questions marked by their final answer | 21 Dec |
-| A planner that is "way too busy" | 15 Dec |
-| Constellation lines, star halos and the lighthouse beam | 16 Dec |
-| Diffraction spikes pointing different ways; aerials, dishes or mirrors on the outside of the rocket; wood on the ship | 15–16 Dec |
-| Sagan's Pale Blue Dot reading over anything except the Pale Blue Dot image | 16 Dec |
-| Quotes or excerpts that give away a plot | 15 Dec |
-| AI-written story text | 16 Dec |
+They are all in **[corrections.md](corrections.md)**. Check every line that fits the page. Any of them coming back is a **Must fix**.

@@ -39,6 +39,8 @@ Go through the demo path at three widths with all four students and with empty d
 
 ## Review
 
+**Before John sees anything new**, it goes through the gate in `common.md`: layout check, `corrections.md`, then a fresh reviewer until its fault list is clear.
+
 As in `review.md`. Before the demo, offer John a full check of the whole demo path.
 
 ## Needed from John

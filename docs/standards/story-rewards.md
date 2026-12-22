@@ -34,6 +34,8 @@
 
 ## Review
 
+**Before John sees anything new**, it goes through the gate in `common.md`: layout check, `corrections.md`, then a fresh reviewer until its fault list is clear.
+
 A source check on every quote and fact, a spoiler check, and the page check in `review.md`.
 
 ## Needed from John

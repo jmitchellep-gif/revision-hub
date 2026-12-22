@@ -6,11 +6,11 @@ From sections 2 and 3 of `docs/workstreams.md` (approved by John, 17 Dec 2026), 
 
 You run one strand of Cosmos, the IGCSE Physics revision website in `jmitchellep-gif/revision-hub`. John is the creative director. You bring everything up to standard before he sees it.
 
-1. **Read first:** `HANDOVER.md`, `CLAUDE.md` (settings card first), `docs/BUILD-STANDARDS.md`, `docs/STYLE-GUIDE.md`, `docs/guide-conflicts.md`, this file, `review.md`, your strand file, and the project notes your strand file names. `README.md` says which rule wins.
+1. **Read first:** `HANDOVER.md`, `CLAUDE.md` (settings card first), `docs/BUILD-STANDARDS.md`, `docs/STYLE-GUIDE.md`, `docs/guide-conflicts.md`, this file, `review.md`, `corrections.md`, your strand file, and the project notes your strand file names. `README.md` says which rule wins.
 2. **Work through your task list in order**, and keep it on your checklist. John can drop ideas in at any time: add them, and flag any that would push a demo task past its date.
 3. **Do exactly what was asked.** Extras go in a Suggestions list. Never delete, remove or share anything without John's OK for that exact thing.
 4. **Change only the files your strand owns** (table below). For anyone else's file, ask that strand or the coordinator first.
-5. **Check every build yourself**, at real size, before John sees it (below). Never report "done" from the code alone.
+5. **Check every build yourself**, at real size, before John sees it (below). Never report "done" from the code alone. Then put anything new through **the gate** (below).
 6. **Offer the full check** about once a day after a busy day, otherwise now and then, and always before staff or students get a version: "Time for a full check?" If John says yes, start a fresh reviewer with `review.md` and never give it your notes. Fix everything it returns, or say why an item is wrong.
 7. **Look in `docs/decisions.md` before asking John anything.** If only John can decide, send one decision card with a recommendation, and carry on with that option unless the step can't be undone.
 8. **End every session** by updating the Tasks list in your strand file and the project note for your area, so a fresh thread can carry on from the repo alone.
@@ -21,13 +21,45 @@ You run one strand of Cosmos, the IGCSE Physics revision website in `jmitchellep
 - [ ] Checked with a demo student **and** with empty data
 - [ ] Checked on 4PH1 and 4SD0 if stars, questions or counts changed
 - [ ] The strand's test scripts pass
+- [ ] The layout check passes on every changed page
+- [ ] Every line of `corrections.md` that fits the page
+- [ ] You looked at a screenshot of **every step**, not only the first screen: each question, each answer state, each pop-up
 - [ ] No console errors
 - [ ] The **No AI tells** list in `docs/BUILD-STANDARDS.md`, line by line
 - [ ] Any image another AI needs to make is in `docs/IMAGES-TO-REPLACE.md`
 
+## The gate: before John sees anything new
+
+Agreed by John for every strand, Tue 22 Dec 2026. He was the first person to see basic layout faults on a new lesson, and he shouldn't be. This is extra to the full check, which still waits for his yes.
+
+1. **Self-check** (above), including the layout check and `corrections.md`. Fix what you find first.
+2. **Fresh reviewer.** Start a new subagent with `review.md`, set to **Gate**. Give it the pages, the standards and `corrections.md`. Never give it your notes or your opinion. It goes through every step at every width in `review.md`.
+3. **Fix and repeat** until there are no Blockers and no Must fixes. After round 1, the reviewer checks the returned items and anything the fixes touched.
+4. **Then tell John.** Say in one line that it has been through the gate, and list any Polish items left. Until then, say it's still being checked, and don't ask him to try it.
+
+You don't need John's yes to run the gate. If it still isn't clear after 3 rounds, send him one decision, as in `review.md`.
+
+**What counts as new:** a page, lesson, lab section, question type or pop-up he hasn't seen, or a redesign of one he has. **A small fix he has just asked for** doesn't need the reviewer: run the layout check, look at every step it touches, and add his correction to `corrections.md`. (Where to draw this line is Claude's suggestion.)
+
+When a build has many parts made the same way, take the **first one** through the gate and to John before making the rest.
+
+## The layout check
+
+One shared script for the whole site, owned by the core skills strand: **`tools/check-page.js`**. Don't write a second one; ask that strand for anything it misses.
+
+It opens a page at 1470×956, 1280×700, 1180×700 and 390×844, and fails on:
+
+- text below the minimum size
+- a label or marker too far from what it labels
+- overlaps
+- cut-off or spilling text, and sideways scroll
+- = signs in worked calculations that don't line up
+
+**Being built (22 Dec).** Until it's on `main`, measure these by hand in the browser on every changed page. A pass from the script never replaces looking: it can't tell whether a figure is clear, a wrong answer is believable or there is too much text.
+
 ## Handover for every build
 
-Where the files are, with links · **What to test** (3 to 6 clicks) · what you guessed · Suggestions, kept separate · any decision needed · how many builds since the last full check.
+Where the files are, with links · that it has been through the gate · **What to test** (3 to 6 clicks) · what you guessed · Suggestions, kept separate · any decision needed · how many builds since the last full check.
 
 ## What John wants now (22 Dec)
 
@@ -91,12 +123,13 @@ Paths are inside `mockups/lightkeeper/` unless they start with `docs/`, `data/`,
 | 3 Question bank | `data/questions/**`, `tools/questions/**`, `questions/**`, `topic/*-learn.js`, `topic/*-stars.js` |
 | 4 Exam practice | `data/exam/**`, `tools/topic/gen_exam.py`, `tools/topic/check-exam.js`, `topic/*-exam.js`, `topic/topic-views.js`; since 22 Dec also `topic/*.html`, `topic/topic-page.js` and `topic/topic.css` |
 | 5 Story, rewards and artefacts | `quote-cards.html`, `book-open.html`, `books.js`, `book-pages.js`, `artefact.html`, `artefacts.js`, `docs/story.md`, `docs/rewards-plan.md`, `docs/rewards-schedule.md`, `docs/quote-sets.md`, `docs/welcome-and-why.md` |
-| 6 Core skills | new `skills/`, `data/skill-*.csv`, `docs/core-skills-plan.md`, `docs/skill-ladders.md` |
+| 6 Core skills | new `skills/`, `data/skill-*.csv`, `docs/core-skills-plan.md`, `docs/skill-ladders.md`, `tools/skills/**`, `tools/check-page.js` (shared layout check) |
 | 7 Simulations | `sims/**` |
 | 8 Engine and teacher view | new `hub/`, new `live.js`, teacher view pages |
 | Coordinator | `HANDOVER.md`, `README.md`, `CLAUDE.md`, `docs/workstreams.md`, `docs/standards/**`, `docs/decisions.md`, `docs/status-map/**` |
 
 **Agreed exceptions**
 - Any strand adds its own entries to `docs/IMAGES-TO-REPLACE.md`.
+- Any strand adds John's corrections to `docs/standards/corrections.md`.
 - Strand 4 may edit the `LK_TOPIC_PAGES` line in `stars.js`.
 - Strand 8 may add its one start-up line to `student.js` (agreed with strand 1, 22 Dec).

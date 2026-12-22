@@ -33,6 +33,8 @@ Go through every section in every mode at three widths and 390. Try the extreme 
 
 ## Review
 
+**Before John sees anything new**, it goes through the gate in `common.md`: layout check, `corrections.md`, then a fresh reviewer until its fault list is clear.
+
 As the Simulations and Questions rows in `review.md`.
 
 ## Needed from John

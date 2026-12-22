@@ -1,0 +1,93 @@
+# John's corrections: one list for every strand
+
+**New on Tue 22 Dec 2026.** Everything John has had to point out, written as rules a reviewer can check. He should never have to say the same thing twice.
+
+- **Builders:** read this before you start, and go down it again before you hand over.
+- **Reviewers:** check every line that fits the page. A correction that comes back is a **Must fix**.
+- **When John corrects something:** add a line here the same day, in the same push as the fix. Any strand may add lines. Write the general rule, not only the one page. Then look for the same fault on every other page you own, and tell the coordinator if other strands may have it.
+- Only things John said go here. A rule you worked out yourself belongs in your strand file.
+- If a later correction replaces an older one, change the older line; don't keep both.
+
+**Auto** marks what the shared layout check is meant to catch (`common.md`, "The layout check"). Everything else needs a person's eye.
+
+## Figures, graphs and scales
+
+| # | Check | Date | Auto |
+| --- | --- | --- | --- |
+| F1 | A marker, arrow or label touches or sits right beside the thing it marks. A point to be read off a scale reaches the scale line, with nothing (such as the axis numbers) in between | 22 Dec, twice | Yes |
+| F2 | An axis title is centred under its scale (or beside it), as part of the graph | 22 Dec | Yes |
+| F3 | Axis titles are written "Height (cm)", never "Height in cm" | 22 Dec | |
+| F4 | A figure is big enough to read easily and uses the space it has. No small graph in a wide empty panel | 22 Dec | |
+
+## Text and working
+
+| # | Check | Date | Auto |
+| --- | --- | --- | --- |
+| T1 | Text is comfortably big on a laptop. 16 px body text on a lesson page was too small | 22 Dec | Yes |
+| T2 | No more words than the task needs. Ask of every line: would a student miss it? | 22 Dec | |
+| T3 | Worked calculations line up on the = sign, with **every** = in one column. Don't run two = signs along a line: put the next step on a new line | 16 and 22 Dec | Yes |
+| T4 | An equation, in words, symbols or nuclides, never breaks across lines at any size | 15 and 16 Dec | Yes |
+| T5 | No instruction text or hints, such as "Show this arm's stars" | 16 Dec, repeated | |
+| T6 | A spec point shows as one line, without a second "what this means" line | 15 Dec | |
+| T7 | "Website", never "app". Never "Lightkeeper" or "Your move" | 16 Dec | |
+| T8 | A name must be safe if a student writes it in an exam. "Young star" wasn't | 16 Dec | |
+| T9 | Don't add a second label for one switch: "Guided" is on or off, with no "Quick" | 16 Dec | |
+
+## Questions
+
+| # | Check | Date |
+| --- | --- | --- |
+| Q1 | Every wrong option is believable: a student making a real mistake would pick it. None can be ruled out at a glance | 22 Dec |
+| Q2 | The answer can't be guessed from patterns, such as the option that shares most with the others | 16 Dec |
+| Q3 | One part never gives away another | 16 Dec |
+| Q4 | Isotope questions show every nucleus as X. Different letters wrongly suggest different elements | 16 Dec |
+| Q5 | Spot the error asks for the **first** mistake. Lines that are only wrong because of it are marked as such | 16 Dec |
+| Q6 | A letter slip in spelling is accepted, but never a different physics word | 16 Dec |
+| Q7 | Calculations get full marks only if exactly right, and never on "Show that". Claiming full marks yourself asks first | 21 Dec |
+| Q8 | GCSE only: exam axes are usually printed, and graph titles aren't tested | 16 Dec |
+| Q9 | A harder rung or version is visibly harder | 16 Dec |
+
+## Pages and controls
+
+| # | Check | Date | Auto |
+| --- | --- | --- | --- |
+| P1 | Hover detail goes beside the name already there, never in a pop-up that covers or repeats it | 16 Dec, repeated | |
+| P2 | Pop-ups have no × | 17 Dec | |
+| P3 | Anything editable looks subtly clickable; the pencil shows on hover only | 17 Dec | |
+| P4 | No "saved" pop-ups: a quiet "Saved" beside the thing is enough | 11 Dec | |
+| P5 | Home fits on the screen with no forced scroll | 15 Dec | Yes |
+| P6 | Calm pages: no busy timelines or repeated details. The first planner was "way too busy" | 15 Dec | |
+| P7 | A set of items has names and groups. A bare grid of stars means nothing | 15 Dec | |
+| P8 | Home shows what prepares students for the exam (progress, exam practice, labs, skills), and leads with one next step | 16 Dec | |
+| P9 | Guidance never blocks: a student can ignore it and carry on | 16 Dec | |
+| P10 | Tools are to hand inside every task, never somewhere to go and find | 16 Dec | |
+| P11 | Confidence buttons show the number only, with the meanings in a key | 11 Dec | |
+
+## Galaxy, ship and rewards
+
+Visuals are parked, so use these only to stop an old fault coming back.
+
+| # | Check | Date |
+| --- | --- | --- |
+| G1 | Stars sit inside their arm, on its brightest part | 16 Dec |
+| G2 | No constellation or trail lines, dark halos round stars, or lighthouse beam | 16 Dec |
+| G3 | The painted galaxy leads: no drawn lines or bubbles on top of it | 15 Dec |
+| G4 | Before launch the galaxy is white stars on black. The full painted galaxy is never given away early | 15 and 16 Dec |
+| G5 | Every diffraction spike points the same way | 15 Dec |
+| G6 | Nothing added to the outside of the rocket; no wood inside the ship; no photo background behind the rocket | 16 Dec |
+| G7 | Sagan's Pale Blue Dot reading plays only over that image | 16 Dec |
+| G8 | Star names show only for the arm being looked at | 16 Dec |
+| G9 | A discovery is an object in our galaxy, and its picture matches its name | 16 Dec |
+| G10 | Collectables are never questions or tasks | 14 Dec |
+| G11 | Books look like real cloth hardbacks, with no dust jackets | 15 Dec |
+| G12 | A passage from the middle of a book opens in the middle, not at page 1 | 16 Dec |
+| G13 | No spoilers | 15 Dec |
+| G14 | No AI-written story text: real quotes, or John's own words | 16 Dec |
+
+## How we work
+
+| # | Check | Date |
+| --- | --- | --- |
+| W1 | Faults like F1 to F4, T1 and T3 are found before John sees the page, not by him | 22 Dec |
+| W2 | Dead versions are deleted, not kept beside the new one | 16 Dec |
+| W3 | Rule changes go to John first; `HANDOVER.md` never replaces a rule | 17 Dec |

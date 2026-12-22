@@ -39,6 +39,8 @@ Save as 30 made-up students at once and count the rows. Update the site and chec
 
 ## Review
 
+**Before John sees anything new**, it goes through the gate in `common.md`: layout check, `corrections.md`, then a fresh reviewer until its fault list is clear.
+
 As the Saving and Pages rows in `review.md`, before any real student signs in.
 
 ## Needed from John

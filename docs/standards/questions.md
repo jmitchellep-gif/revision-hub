@@ -49,6 +49,8 @@ Then open 10 random questions in the review page (`questions/index.html?topic=<t
 
 ## Review
 
+**Before John sees anything new**, it goes through the gate in `common.md`: layout check, `corrections.md`, then a fresh reviewer until its fault list is clear.
+
 Make the student view with `python3 tools/questions/export_review.py data/questions/<topic>.json OUTDIR`. The reviewer gets that file and **no keys**, then:
 
 1. Answers every distinct question as a strong student, then as a typical student with the misconceptions in `data/exam/4PH1-past-papers-full-report.md`.
