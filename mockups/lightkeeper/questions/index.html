@@ -467,7 +467,7 @@ function renderCheck(){
     var hub = function(){ return window.COSMOS_HUB ? COSMOS_HUB.read().state[state.star] : null; }, was = c.saved ? null : hub();
     if (!c.saved){ c.saved = true; // the star page lists it under "Your evidence" (this browser only, demo data)
       try { var d = new Date(), all = JSON.parse(localStorage.getItem(SAVE)) || [];
-        all.push({star: state.star, kind: "Star check", got: right, of: n, miss: missed, stop: stop, date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
+        all.push({star: state.star, kind: "Star check", got: right, of: n, miss: missed, stop: stop, t: d.getTime(), date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
         localStorage.setItem(SAVE, JSON.stringify(all)); } catch (e) {} }
     if (!c.head) c.head = resultHead(was, hub(), right, n, stop);
     h += '<p class="big">' + c.head + '</p><p>' + (stop ? 'You missed the first two, so the check stopped early.' : right + ' of ' + n + ' right.') + '</p>';
