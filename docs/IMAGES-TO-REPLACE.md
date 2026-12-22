@@ -26,7 +26,7 @@ All 8: object alone on a **pure black background** (the page blends black away),
 
 | File | Must show | Facts it must get right | Change from the current image |
 | --- | --- | --- | --- |
-| `curie-notebook.png` | Open 1890s laboratory notebook, handwritten pages and sketches | Radioactive paper does **not** glow. Nothing luminous on the page | **Repaint without the green glow** (physically wrong) |
+| `curie-notebook.png` | Open 1890s laboratory notebook, handwritten pages and sketches | Radioactive paper does **not** glow. Nothing luminous on the page | **DONE 22 Dec**: ChatGPT repaint with no glow, approved by John. Now on the site (836 × 941, black margin added so the case's mask doesn't clip it). The ChatGPT original is 1,182 × 1,331, a little under the 1,250 × 1,410 asked for |
 | `hammer-feather.png` | Geological hammer and a falcon feather side by side | Apollo 15's hammer was an aluminium geological hammer (1.32 kg); the feather a falcon's | Current hammer is a modern blue-gripped rock pick: make it the Apollo-style hammer |
 | `tesla-coil.png` | 1890s Tesla coil with sparks from the top | Sparks are violet-white streamers | No change to what it shows; a larger version only |
 | `galileo-telescope.png` | Galileo's telescope | The real one (Museo Galileo, inventory 2427) is a long thin tube of wood covered in paper, 1.27 m long, no brass fittings, no tripod | Current image is a short brass-and-wood spyglass on a stand: remake as the real long, plain tube |
@@ -84,7 +84,7 @@ The sizes are the space to fill, not a promise: keep the largest original ChatGP
 | `rocket/l7-to-the-galaxy.jpg` | Launch last frame | Upper stage heading away towards a distant spiral galaxy | 16:9 | Yes, 4 (l7) |
 | `moments/shutters-1..3.jpg` | Shutters moment (`moment.html?m=shutters`), before the Pale Blue Dot | Deck camera: closed, half open with a thin line of starlight, fully open on black | 16:9, 3840 × 2160 | Yes, 5 |
 
-Kept as they are (no new art planned): `moments/pale-blue-dot.jpg` (NASA/JPL Voyager 1 photo); the colour galaxy `plate-lit-4k.jpg` / `plate-dark-4k.jpg` (`map.html`, already 4K); the star chart (`chart.html`), which is drawn in code; the 18 discovery-card images `disc/*.png` and 8 artefacts `artefacts/*.png` on Home (those belong to the story and rewards strand; `curie-notebook.png` repaint is prompt 7b).
+Kept as they are (no new art planned): `moments/pale-blue-dot.jpg` (NASA/JPL Voyager 1 photo); the colour galaxy `plate-lit-4k.jpg` / `plate-dark-4k.jpg` (`map.html`, already 4K); the star chart (`chart.html`), which is drawn in code; the 18 discovery-card images `disc/*.png` and 8 artefacts `artefacts/*.png` on Home (those belong to the story and rewards strand; `curie-notebook.png` repaint done 22 Dec).
 
 ## Forces Lab (`mockups/lightkeeper/sims/forces-lab.html`, strand 7, 22 Dec 2026)
 
