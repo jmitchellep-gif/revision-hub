@@ -39,7 +39,9 @@ const BK2=[["1. Forces and Motion",[["momentum = mass × velocity",ps("p = m × 
 /* symbol equations sit in one column with their equals signs lined up (John, 22 Dec): the part before the first "=" is right-aligned in a fixed width */
 const PSO='<span class="ps">';
 const eqAlign=s=>{const n=s.match(/<span class="pbk-note">.*$/);if(n)return eqAlign(s.slice(0,n.index))+n[0];if(!s.startsWith(PSO))return s;const i=s.indexOf(" = ",PSO.length);if(i<0)return s;return `<span class="ps peq"><span class="peq-l">${s.slice(PSO.length,i)}</span><span class="peq-e">=</span><span class="peq-r">${s.slice(i+3)}</span>`};
-const bkT=B=>`<table class="pbk">${B.map(([h,R])=>`<tr><th colspan="2">${h}</th></tr>`+R.map(([w,s,wide])=>wide===2?`<tr><td colspan="2">${w}</td></tr>`:wide===3?`<tr class="wide t3"><td colspan="2">${w}<div class="pws">${s}</div></td></tr>`:`<tr><td class="pw">${w}</td><td class="pq">${eqAlign(s)}</td></tr>`).join("")).join("")}</table>`;
+/* a word equation may only wrap at an operator (=, ×, +), never inside a quantity's name (corrections T4) */
+const opWrap=w=>w.replace(/(^|>)([^<]*)/g,(m,a,t)=>a+t.replace(/([^\s=×+−]) (?=[^\s=×+−])/g,"$1\u00a0"));
+const bkT=B=>`<table class="pbk">${B.map(([h,R])=>`<tr><th colspan="2">${h}</th></tr>`+R.map(([w,s,wide])=>wide===2?`<tr><td colspan="2">${opWrap(w)}</td></tr>`:wide===3?`<tr class="wide t3"><td colspan="2">${w}<div class="pws">${s}</div></td></tr>`:`<tr><td class="pw">${opWrap(w)}</td><td class="pq">${eqAlign(s)}</td></tr>`).join("")).join("")}</table>`;
 /* Student's route (John, 16 Dec): "4PH1" separate Physics (default) or "4SD0" Double Award. Double Award never sees Physics-only
    content: the booklet's Physics-only page and its lead-in line, and Physics-only units. Set in the student's profile; ?route=4SD0 for demos. */
 const ROUTE=()=>{const q=(location.search.match(/[?&]route=(4PH1|4SD0)/)||[])[1];if(q)return q;try{return localStorage.getItem("lk-route")||"4PH1"}catch(e){return "4PH1"}};

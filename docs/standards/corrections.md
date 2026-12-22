@@ -33,7 +33,7 @@
 | T7 | "Website", never "app". Never "Lightkeeper" or "Your move" | 16 Dec | |
 | T8 | A name must be safe if a student writes it in an exam. "Young star" wasn't | 16 Dec | |
 | T9 | Don't add a second label for one switch: "Guided" is on or off, with no "Quick" | 16 Dec | |
-| T10 | Equation sheet: every symbol equation starts at one left edge, in every section, with the = signs lined up. A long word equation wraps in its own column rather than pushing its symbols onto a line of their own | 22 Dec | |
+| T10 | Equation sheet: every symbol equation starts at one left edge, in every section, with the = signs lined up. Word equations stay on one line (T4): on laptops the drawer widens to fit them beside the symbols. Only on phones may a long word equation wrap, and only at an operator | 22 Dec | |
 
 ## Questions
 
