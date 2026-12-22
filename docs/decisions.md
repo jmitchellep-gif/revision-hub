@@ -255,6 +255,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 22 Dec | One Home layout for story on and story off. Story mode changes the picture, words and rewards, not where things are (`docs/student-view-brief.md`) |
 | 22 Dec | Students see their average confidence for each topic beside that topic's other measures, and click to open and see everything |
 | 22 Dec | The site should be "somewhere inviting (not black), clear visuals, easy to navigate. Info should be useful, or not exist". John wants us to take the initiative on design. **Our reading, not confirmed:** working pages become light; the galaxy, star chart and launch keep their night sky |
+| 22 Dec | Question pages: one large question on a calm page, with a clear marked state and the reason |
 | 22 Dec | **Ours, not John's:** a finished task offers the next one, and a star's page shows one step at a time. Asked by card, then withdrawn when he asked us to take the initiative |
 
 **Lighting a star** (John, 22 Dec, by card and in the project chat)

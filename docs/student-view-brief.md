@@ -56,6 +56,8 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 
 ### 4. Questions
 
+**Fixed. John likes this (22 Dec):** one large question on a calm page, with a clear marked state and the reason.
+
 - Start opens question 1, with no second "Start" page (*ours*).
 - One question on screen, large and centred, with a progress bar and "2 of 5". No topic list or side menus here. Tools stay to hand.
 - Each answer is a full-width box, easy to press.
