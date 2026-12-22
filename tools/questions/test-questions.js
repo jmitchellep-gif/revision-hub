@@ -200,5 +200,26 @@ for (const f of files) {
 (function(){ const it = {type: "order", statements: [{t: "a"}, {t: "b"}, {t: "c"}]}, it2 = Object.assign({}, it, {accept: [[0, 1, 2], [1, 0, 2]]});
   const ok = (x, r) => M.markItem(x, 0, r).ok;
   ok(it, [0, 1, 2]) && !ok(it, [1, 0, 2]) && !ok(it, [0, 1]) && ok(it2, [1, 0, 2]) && !ok(it2, [2, 1, 0]) && M.markItem(it, 0, [0, 2, 1]).places.join() === "true,false,false" ? pass++ : bad("order marking", ""); })();
+// missed questions come back (after MISS_WAIT_DAYS) with changed numbers, or as a sister on the same point; the improving page's set
+(function(){ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, fam = id => id.replace(/[abc]$/, "");
+  const day = 864e5, now = 100 * day;
+  for (const f of files) { const pool = JSON.parse(fs.readFileSync(f, "utf8")).items; if (!pool) continue;
+    const checks = pool.filter(i => i.use.indexOf("check") >= 0);
+    for (const it of checks) {
+      const vn = (it.variants || []).length, rows = [{t: now - 3 * day, asked: [[it.id + (vn > 1 ? "#0" : ""), 0]]}];
+      const due = M.missedDue(rows, it.star, now), soon = M.missedDue(rows, it.star, now - 2 * day);
+      if (due.length !== 1 || soon.length) { bad(it.id, "missed question not due after the wait"); continue; }
+      if (M.missedDue(rows.concat([{t: now - day, asked: [[it.id, 1]]}]), it.star, now).length) bad(it.id, "a later right answer still brings it back");
+      const b = M.comeback(pool, due[0], {[it.id]: true}, rnd);
+      if (vn > 1) { if (!b || b.item !== it || M.variantOf(it, b.variant) === it.variants[0]) bad(it.id, "comes back with the same numbers"); continue; }
+      if (!b) continue;   // no sister on this point: it simply doesn't come back
+      if (b.item.spec !== it.spec || fam(b.item.id) === fam(it.id) || (b.item.not_with || []).indexOf(fam(it.id)) >= 0 || (it.not_with || []).indexOf(fam(b.item.id)) >= 0) bad(it.id, "sister " + b.item.id + " not a fair stand-in");
+      const chk = M.buildCheck(pool, it.star, [...new Set(checks.filter(i => i.star === it.star).map(i => i.spec))], {length: 5, back: [b], random: rnd});
+      if (!chk.some(q => q.item === b.item) || new Set(chk.map(q => fam(q.item.id))).size !== chk.length) bad(it.id, "comeback missing from the check, or a family twice");
+      const im = M.improveSet(pool, it.star, it.spec, {}, due, rnd), all = im.practice.concat(im.back);
+      if (im.back.length !== 1 || new Set(all.map(q => fam(q.item.id))).size !== all.length || all.some(q => q.item.spec !== it.spec)) bad(it.id, "improving set");
+      else pass++;
+    }
+  } })();
 console.log(`${pass} checks passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

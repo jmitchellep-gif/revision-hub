@@ -269,6 +269,86 @@
     throw new Error("Unknown item type " + item.type);
   }
 
+  // ---------- missed questions come back; the improving page ----------
+  // What a question mainly asks for, so a sister question asks for the same kind of thing.
+  function kindOf(it) {
+    if (it.graph) return "graph";
+    if (it.type === "numeric" || it.type === "nuclide" || (it.type === "spot" && /\d/.test((it.lines || []).join(" ")))) return "calculation";
+    if (it.type === "typed") return "definition";
+    return "explain";
+  }
+  // Days before a missed question comes back (coordinator, 22 Dec: 2 days, easy to change).
+  var MISS_WAIT_DAYS = 2;
+  function famOf(id) { return String(id).replace(/#.*$/, "").replace(/[abc]$/, ""); }
+  // Every question a student has been asked, from saved result rows (row.asked = [["S56-21#2", 0], ...], row.t = ms).
+  // Returns {id: {t, ok, v}} with the latest answer to each question (v = version shown, or null).
+  function history(rows) {
+    var h = {};
+    (rows || []).forEach(function (r) {
+      (r.asked || []).forEach(function (a) {
+        var id = String(a[0]).replace(/#.*$/, ""), v = /#(\d+)$/.test(a[0]) ? +RegExp.$1 : null;
+        if (!h[id] || (r.t || 0) >= h[id].t) h[id] = { t: r.t || 0, ok: !!a[1], v: v };
+      });
+    });
+    return h;
+  }
+  // Questions on this star last answered wrong at least waitDays ago (John, 22 Dec: they come back with changed numbers).
+  function missedDue(rows, star, now, waitDays) {
+    var h = history(rows), out = [];
+    if (waitDays == null) waitDays = MISS_WAIT_DAYS;
+    Object.keys(h).forEach(function (id) {
+      var e = h[id];
+      if (id.slice(0, id.indexOf("-")) === star && !e.ok && now - e.t >= waitDays * 864e5) out.push({ id: id, v: e.v, t: e.t });
+    });
+    return out.sort(function (a, b) { return a.t - b.t; });
+  }
+  // The question again with changed numbers if it has other versions; otherwise a sister on the same spec point,
+  // of the same kind, that the student hasn't seen and that doesn't give its answer away (not_with).
+  function comeback(pool, miss, seen, rnd) {
+    rnd = rnd || Math.random; seen = seen || {};
+    var it = pool.filter(function (x) { return x.id === miss.id; })[0];
+    if (!it) return null;
+    var n = it.variants ? it.variants.length : 0;
+    if (n > 1) {
+      var vs = []; for (var i = 0; i < n; i++) if (i !== miss.v) vs.push(i);
+      return { item: it, variant: vs[Math.floor(rnd() * vs.length)], same: true };
+    }
+    var k = kindOf(it), fam = famOf(it.id);
+    var ok = function (x) {
+      return x.star === it.star && x.spec === it.spec && x.use.indexOf("check") >= 0 && !seen[x.id] && famOf(x.id) !== fam &&
+        (x.not_with || []).indexOf(fam) < 0 && (it.not_with || []).indexOf(famOf(x.id)) < 0;
+    };
+    var sis = pool.filter(function (x) { return ok(x) && kindOf(x) === k; });
+    if (!sis.length) sis = pool.filter(ok);
+    if (!sis.length) return null;
+    return { item: sis[Math.floor(rnd() * sis.length)], variant: Math.floor(rnd() * 1000), same: false };
+  }
+  // Everything a check needs to bring missed questions back: {back: [...], seen: {id: true}}.
+  function comebacks(pool, rows, star, now, waitDays, rnd) {
+    var h = history(rows), seen = {}; Object.keys(h).forEach(function (id) { seen[id] = true; });
+    var back = missedDue(rows, star, now, waitDays).map(function (m) { return comeback(pool, m, seen, rnd); }).filter(Boolean);
+    return { back: back, seen: seen };
+  }
+  // The improving page for one weak spec point: up to three practice questions of different kinds and families the
+  // student hasn't seen, then any missed question on that point back with changed numbers (or a sister).
+  function improveSet(pool, star, spec, seen, missed, rnd) {
+    rnd = rnd || Math.random; seen = seen || {};
+    var back = (missed || []).filter(function (m) { var it = pool.filter(function (x) { return x.id === m.id; })[0]; return it && it.spec === spec; })
+      .map(function (m) { return comeback(pool, m, seen, rnd); }).filter(Boolean).slice(0, 1);
+    var avoid = {}; back.forEach(function (b) { avoid[famOf(b.item.id)] = true; });
+    var cand = shuffle(pool.filter(function (x) { return x.star === star && x.spec === spec && x.use.indexOf("check") >= 0 && !seen[x.id]; }), rnd);
+    if (cand.length < 3) cand = cand.concat(shuffle(pool.filter(function (x) { return x.star === star && x.spec === spec && x.use.indexOf("check") >= 0 && seen[x.id]; }), rnd));
+    var practice = [], kinds = {};
+    var clash = function (c) { return practice.concat(back).some(function (o) { return (c.not_with || []).indexOf(famOf(o.item.id)) >= 0 || (o.item.not_with || []).indexOf(famOf(c.id)) >= 0; }); };
+    [true, false].forEach(function (newKind) {
+      cand.forEach(function (c) {
+        if (practice.length >= 3 || avoid[famOf(c.id)] || clash(c) || (newKind && kinds[kindOf(c)])) return;
+        avoid[famOf(c.id)] = true; kinds[kindOf(c)] = true; practice.push({ item: c, variant: Math.floor(rnd() * 1000) });
+      });
+    });
+    return { practice: practice, back: back };
+  }
+
   // ---------- building a Star check ----------
   // One question per spec point, 4 to 6 in all. Skips items seen in the last 14 days where it can.
   function buildCheck(pool, star, specs, opts) {
@@ -296,6 +376,10 @@
     var clash = function (c) { return out.some(function (o) {
       return (c.not_with || []).indexOf(fam(o.item)) >= 0 || (o.item.not_with || []).indexOf(fam(c)) >= 0; }); };
     if (opts.level) specs.forEach(function (s) { bySpec[s].sort(function (a, b) { return Math.abs(a.level - opts.level) - Math.abs(b.level - opts.level); }); });
+    // Missed questions that are due come back first (opts.back, from comeback()), at most 2 in 5 places.
+    (opts.back || []).slice(0, Math.max(1, Math.floor(len * 0.4))).forEach(function (b) {
+      if (b && b.item.star === star && !used[fam(b.item)] && !clash(b.item)) { used[fam(b.item)] = true; out.push({ item: b.item, variant: b.variant, back: true }); }
+    });
     while (out.length < len && guard++ < 200) {
       var s = specs[k++ % specs.length], list = bySpec[s], it = null;
       while (list.length && !it) { var c = list.shift(); if (!used[fam(c)] && !clash(c)) it = c; }
@@ -317,7 +401,7 @@
   }
 
   var api = { soundKey: soundKey, phraseKey: phraseKey, soundSuggest: soundSuggest, CONFUSABLE: CONFUSABLE, NOT_A_SLIP: NOT_A_SLIP, fill: fill, variantOf: variantOf, normText: normText, lev: lev, markTyped: markTyped,
-              parseNumber: parseNumber, sigFigs: sigFigs, markNumeric: markNumeric, markItem: markItem, markOrder: markOrder,
+              parseNumber: parseNumber, sigFigs: sigFigs, markNumeric: markNumeric, markItem: markItem, markOrder: markOrder, MISS_WAIT_DAYS: MISS_WAIT_DAYS, kindOf: kindOf, history: history, missedDue: missedDue, comeback: comeback, comebacks: comebacks, improveSet: improveSet,
               buildCheck: buildCheck, shuffle: shuffle, shouldStop: shouldStop };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LKMark = api;
 })(this);
