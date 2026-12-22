@@ -14,11 +14,9 @@
    <radialGradient id="sun" cx=".4" cy=".35"><stop offset="0" class="s1"/><stop offset=".55" class="s2"/><stop offset="1" class="s3"/></radialGradient>
    <radialGradient id="glow"><stop offset="0" class="g1"/><stop offset="1" class="g2"/></radialGradient>
    <radialGradient id="planet" cx=".35" cy=".3"><stop offset="0" class="p1"/><stop offset="1" class="p2"/></radialGradient>
-   <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#fff"/></linearGradient>
-   <mask id="m"><rect width="760" height="190" fill="url(#fade)"/></mask>
    <filter id="blur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
   </defs>
-  <g mask="url(#m)">
+  <g>
    <g class="cloud" filter="url(#blur)"><ellipse cx="250" cy="150" rx="150" ry="20"/><ellipse cx="420" cy="116" rx="120" ry="15"/><ellipse cx="600" cy="176" rx="190" ry="20"/><ellipse cx="330" cy="60" rx="90" ry="9"/></g>
    <g id="arcs"></g>
    <circle cx="610" cy="82" r="78" fill="url(#glow)"/><g id="rays"></g>
@@ -27,7 +25,7 @@
  </svg>
  <div class="wrap">
   <nav class="trail" id="trail" aria-label="Where you are"></nav>
-  <h1 id="title" tabindex="-1"></h1>
+  <div class="ttl"><h1 id="title" tabindex="-1"></h1><div id="under"></div></div>
  </div>
 </header>
 <main class="wrap" id="main"></main>

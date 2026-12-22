@@ -30,8 +30,8 @@ var TeacherRules = (function () {
       var t = exams[exams.length - 1].t, piece = sum(exams.filter(function (r) { return r.t === t; }));
       out.teacher = { t: t, name: exams[exams.length - 1].name, got: piece.got, of: piece.of, pct: piece.pct };
       var newer = checked.filter(function (r) { return r.t > t; });
-      out.since = sum(newer);
       var use = latest(newer), enough = sum(use).of >= need && starsIn(use) >= needStars;
+      out.since = { state: !use.length ? 'none' : enough ? 'judged' : 'early', pct: sum(use).pct, answers: sum(use).of, need: need };
       if (!enough && piece.of >= teacherNeed) { out.state = 'judged'; out.from = 'teacher'; out.pct = piece.pct; out.answers = piece.of; return out; }
       if (enough) { out.state = 'judged'; out.from = 'website'; out.pct = sum(use).pct; out.answers = sum(use).of; return out; }
     }
@@ -107,6 +107,8 @@ var TeacherRules = (function () {
     if (!b.length) return -1000;
     return b.reduce(function (a, x) { return a + x.pct; }, 0) / b.length - 100 * b.filter(function (x) { return x.pct < BANDS[0]; }).length;
   }
-  return { BANDS: BANDS, band: band, box: box, student: student, checkIn: checkIn, ideas: ideas, need: need };
+  /** Rated 4 or 5, scoring under 60%. */
+  function sure(level, b) { return level >= SURE && b.state === 'judged' && b.pct < SURE_UNDER; }
+  return { BANDS: BANDS, sure: sure, band: band, box: box, student: student, checkIn: checkIn, ideas: ideas, need: need };
 })();
 if (typeof module !== 'undefined') module.exports = TeacherRules;

@@ -101,11 +101,41 @@
     return h + '</div></div></section>';
   }
 
-  // Waiting for ChatGPT's redraw of this page: only the topic boxes for now
+  var STAR = '<svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z"/></svg>',
+    WARN = '<svg class="warn" viewBox="0 0 20 18" aria-hidden="true"><path d="M10 1.5 19 17H1z"/><path class="in" d="M10 7v4.5M10 14v.2"/></svg>';
+  function stars(lit, of) { var h = ''; for (var i = 0; i < of; i++) h += i < lit ? STAR.replace('"st"', '"st on"') : STAR; return h; }
+  /** Confidence: five dots in one colour, never the result colours, so the two can't be mixed up. sure = rated high but scoring low. */
+  function conf(v, sure) {
+    var h = ''; for (var i = 0; i < 5; i++) h += '<i style="--f:' + Math.round(100 * Math.max(0, Math.min(1, (v || 0) - i))) + '%"></i>';
+    return '<span class="conf' + (sure ? ' sure' : '') + '">' + (sure ? WARN : '') + '<span class="dots" aria-hidden="true">' + h + '</span>';
+  }
+  /** A box that isn't a button. */
+  function still(b) { return box(b, '', '').replace('<button', '<span').replace('</button>', '</span>').replace(/ data-go=""| aria-label="[^"]*"/g, ''); }
+
   function studentPage(w) {
-    var c = cls(w.cls);
-    return '<section class="panel one"><div class="grid" style="--n:' + c.taught.length + '"><div class="row"><div class="hd"></div>' + c.taught.map(function (t) { return '<div class="hd"><button disabled>' + TOPICS[t] + '</button></div>'; }).join('') + '</div><div class="row"><div class="nm"></div>' +
-      c.taught.map(function (t) { return '<div>' + box(w.student.topics[t], TOPICS[t], link(c.id, w.student.name.toLowerCase(), slug(t))) + '</div>'; }).join('') + '</div></div></section>';
+    var c = cls(w.cls), s = w.student, open = w.topic || (s.weak[0] || {}).t || c.taught[0];
+    var h = '<div class="pair"><section class="panel topics"><h2>Topics</h2><div class="cards">' + c.taught.map(function (t) {
+      var b = s.topics[t], sure = R.sure(b.conf, b);
+      return '<button class="card" data-go="' + link(c.id, s.name.toLowerCase(), slug(t)) + '" aria-pressed="' + (t === open) + '"><span class="h"><b>' + TOPICS[t] + '</b>' + still(b) + '</span>' +
+        '<span class="stars">' + stars(b.lit, b.total) + '<span>' + b.lit + ' of ' + b.total + '</span></span>' +
+        '<span class="f"><span>Confidence</span>' + (b.conf ? conf(b.conf, sure) + '<b>' + b.conf.toFixed(1) + '</b></span>' : '<span>–</span>') + '</span>' +
+        '<span class="f"><span>Teacher mark</span><span>' + (b.teacher ? date(b.teacher.t) : '–') + '</span></span></button>';
+    }).join('') + '</div></section>';
+    var o = s.topics[open], ideas = STARS.filter(function (x) { return x.t === open; });
+    function v(x) { var b = s.stars[x.id]; return b.state === 'judged' ? b.pct : b.state === 'early' ? 200 + b.pct : 400; }
+    ideas.sort(function (a, b) { return v(a) - v(b); });
+    h += '<section class="panel topic" id="open"><h2>' + TOPICS[open] + '</h2>';
+    if (o.teacher) h += '<div class="then"><div><span>' + esc(o.teacher.name) + '<br>' + date(o.teacher.t) + '</span>' + still({ state: 'judged', pct: o.teacher.pct }) + '</div><svg class="to" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg><div><span>Website<br>since then</span>' + still(o.since) + '</div></div>';
+    h += '<table><thead><tr><th>Key idea</th><th>Score</th><th>Star</th><th>Confidence</th></tr></thead><tbody>' + ideas.map(function (x) {
+      var b = s.stars[x.id], lit = b.stage >= 2, sure = R.sure(b.level, b);
+      return '<tr><th scope="row">' + idea(x) + '</th><td>' + still(b) + '</td><td><span class="stars one1" role="img" aria-label="' + (lit ? 'Lit' : 'Not lit') + '">' + stars(lit ? 1 : 0, 1) + '</span></td><td>' + (b.level ? conf(b.level, sure) + '<b>' + b.level + '</b></span>' : '<span class="conf"><b>–</b></span>') + '</td></tr>';
+    }).join('') + '</tbody></table></section></div>';
+    return h;
+  }
+  function studentHead(w) {
+    var s = w.student, f = s.weak.slice(0, 2);
+    return '<span class="last">' + (s.last ? 'Last worked ' + date(s.last) : 'Never signed in') + '</span>' + (f.length ? '<div class="first"><span>Work on first</span>' + f.map(function (x) {
+      return '<button data-go="' + link(w.cls, s.name.toLowerCase(), slug(x.t)) + '">' + idea(x) + '</button>'; }).join('') + '</div>' : '');
   }
 
   function crumb(kind, text, up) {
@@ -117,6 +147,7 @@
     $('trail').innerHTML = LOGO + '<span>Cosmos</span><span class="sep">/</span>' + crumb('class', name, sub && link(w.cls)) + (sub ? '<span class="sep">/</span>' + crumb(w.student ? 'student' : 'topic', title) : '');
     $('title').textContent = title; document.title = 'Cosmos · ' + (sub ? title : name);
     $('main').innerHTML = w.student ? studentPage(w) : w.topic ? topicPage(w) : classPage(w);
+    $('under').innerHTML = w.student ? studentHead(w) : ''; document.body.classList.toggle('stu', !!w.student);
     if (!keep) scrollTo(0, 0);
   }
 
@@ -159,7 +190,14 @@
     var l = [].slice.call(m.querySelectorAll('button,input')), i = l.indexOf(document.activeElement); e.preventDefault();
     l[(i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length].focus();
   });
-  addEventListener('hashchange', function () { draw(); $('title').focus({ preventScroll: true }); });
+  var was = {};
+  addEventListener('hashchange', function () {
+    var now = where(), same = was.student && now.student === was.student; was = now;
+    draw(same);
+    if (!same) return $('title').focus({ preventScroll: true });
+    document.querySelector('.card[aria-pressed=true]').focus({ preventScroll: true });
+    if (innerWidth <= 1000) $('open').scrollIntoView();
+  });
 
   (function sky() {
     var a = '', r = '';
@@ -170,5 +208,5 @@
     for (var i = 0; i < 24; i++) { var t = i * Math.PI / 12, o = i % 2 ? 32 : 44; r += '<line class="ray" x1="' + (610 + 24 * Math.cos(t)).toFixed(1) + '" y1="' + (82 + 24 * Math.sin(t)).toFixed(1) + '" x2="' + (610 + o * Math.cos(t)).toFixed(1) + '" y2="' + (82 + o * Math.sin(t)).toFixed(1) + '"/>'; }
     $('arcs').innerHTML = a; $('rays').innerHTML = r;
   })();
-  work(); draw();
+  work(); was = where(); draw();
 })();
