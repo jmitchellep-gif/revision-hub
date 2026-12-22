@@ -22,41 +22,53 @@ window.Run = (function () {
   }
 
   /* ---- starting ---- */
-  function held() {
+  function key(o) { return [o.type, o.star || '', (o.stars || []).join('+'), o.pt || ''].join('/'); }
+  function begun(r) { return r && !r.over && (r.pos > 0 || Object.keys(r.done).length > 0); }
+  /* other sets left half way, newest first: starting something else never loses them */
+  function kept() { try { return JSON.parse(sessionStorage.getItem(KEY() + '-kept')) || []; } catch (e) { return []; } }
+  function setKept(l) { try { sessionStorage.setItem(KEY() + '-kept', JSON.stringify(l.slice(0, 5))); } catch (e) {} }
+  function current() {
     if (run) return run.over ? null : run;
     try { var r = JSON.parse(sessionStorage.getItem(KEY())); return r && !r.over ? r : null; } catch (e) { return null; }
   }
+  function held() { return current() || kept()[0] || null; }
   function keep() { try { if (run && !run.over) sessionStorage.setItem(KEY(), JSON.stringify(run)); else sessionStorage.removeItem(KEY()); } catch (e) {} }
   function pool(s) {
     var d = LK_QUESTIONS[Stu.SLUGS[Stu.by[s].t]]; if (d !== items[Stu.by[s].t]) items[Stu.by[s].t] = d;
-    return d.items;
+    /* examples waiting for John's yes (use "sample") and kinds this page can't draw yet are left out */
+    return d.shown || (d.shown = d.items.filter(function (i) { return i.type !== 'order' && String(i.use) !== 'sample'; }));
   }
   function find(q) { return pool(q.star).filter(function (i) { return i.id === q.id; })[0]; }
   function stars(o) { return o.stars || [o.star]; }
   function ready(o) { return Promise.all(stars(o).map(function (s) { return Stu.load(Stu.by[s].t); })); }
   function q(it, v) { return { k: 'q', id: it.id, star: it.star, pt: it.spec, v: v == null ? Math.floor(Math.random() * 1000) : v }; }
-  function check(s, n) { return M.buildCheck(pool(s), s, Stu.by[s].pts, { length: n }).map(function (x) { return q(x.item, x.variant); }); }
+  /** What this student has been asked on a star, in checks and in practice. */
+  function past(s) { var c = M.comebacks(pool(s), Stu.onStar(s), s, Date.now()); (Stu.mine.seen[s] || []).forEach(function (i) { c.seen[i] = true; }); return c; }
+  function check(s, n) { var p = past(s); return M.buildCheck(pool(s), s, Stu.by[s].pts, { length: n, back: p.back, seen: p.seen }).map(function (x) { return q(x.item, x.variant); }); }
+  function lessonSteps(p, s) { var L = Stu.LEARN[p]; return [{ k: 'idea', pt: p, star: s }].concat(L.ex ? [{ k: 'ex', pt: p, star: s }] : []); }
   function make(o) {
     var r = { type: o.type, star: o.star, stars: o.stars, pt: o.pt, pos: 0, resp: {}, done: {}, part: {}, order: {}, at: Date.now() }, s = o.star;
     if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); r.need = Stu.life()[s].fading ? Stu.RULES.review : CosmosStars.lightMark(Stu.target()); }
     if (o.type === 'mixed') r.steps = M.shuffle([].concat.apply([], o.stars.map(function (x) { return check(x, 5); })));
-    if (o.type === 'learn') r.steps = [].concat.apply([], Stu.by[s].pts.map(function (p) { return [{ k: 'idea', pt: p, star: s }, { k: 'ex', pt: p, star: s }]; }));
+    if (o.type === 'learn') r.steps = [].concat.apply([], Stu.by[s].pts.map(function (p) { return lessonSteps(p, s); }));
     if (o.type === 'practise') r.steps = M.shuffle(pool(s).filter(function (i) { return i.star === s && (i.type === 'spot' || (i.use || []).indexOf('practice') >= 0); })).slice(0, 5).map(function (i) { return q(i); });
     if (o.type === 'improve') {
-      var miss = (o.missed || []).map(function (x) { return { m: x, it: pool(s).filter(function (i) { return i.id === x.id; })[0] }; }).filter(function (x) { return x.it; });
-      var used = {}, fam = function (i) { return i.id.replace(/[abc]$/, ''); }; miss.forEach(function (x) { used[fam(x.it)] = 1; });
-      var easy = M.shuffle(pool(s).filter(function (i) { return i.star === s && i.spec === o.pt && i.type !== 'spot'; })).sort(function (a, b) { return a.level - b.level; }), two = [];
-      easy.forEach(function (i) { if (two.length < 2 && !used[fam(i)] && !two.some(function (z) { return (z.not_with || []).indexOf(fam(i)) >= 0 || (i.not_with || []).indexOf(fam(z)) >= 0; })) { used[fam(i)] = 1; two.push(i); } });
-      /* the question they missed comes back last, with changed numbers where it has them (John) */
-      var last = miss.filter(function (x) { return (x.it.variants || []).length > 1; })[0] || miss[0];
-      r.steps = [{ k: 'idea', pt: o.pt, star: s }, { k: 'ex', pt: o.pt, star: s }].concat(two.map(function (i) { return q(i); }));
-      if (last) { var n = (last.it.variants || []).length, b = q(last.it, n > 1 ? (last.m.v % n) + 1 + Math.floor(Math.random() * (n - 1)) : last.m.v); b.again = true; r.steps.push(b); }
+      var set = M.improveSet(pool(s), s, o.pt, past(s).seen, o.missed);
+      r.steps = lessonSteps(o.pt, s).concat(set.practice.slice(0, 2).concat(set.back).map(function (x) { return q(x.item, x.variant); }));
       r.missed = o.missed;
     }
     return r;
   }
-  function start(o) { run = null; Stu.starting = true; location.hash = '#run'; ready(o).then(function () { Stu.starting = false; run = make(o); keep(); show(); }).catch(lost); show(); }
-  function resume() { run = held(); if (!run) return false; Stu.starting = true; ready({ stars: run.stars || [run.star] }).then(function () { Stu.starting = false; show(); }).catch(lost); return true; }
+  /** Start a set, or carry on with the same one if it was left half way. */
+  function start(o) {
+    var was = current(), l = kept();
+    if (was && key(was) === key(o) && begun(was)) { run = was; location.hash = '#run'; return resume() && show(); }
+    if (begun(was)) l.unshift(was);
+    var again = l.filter(function (r) { return key(r) === key(o); })[0]; setKept(l.filter(function (r) { return key(r) !== key(o); }));
+    if (again) { run = again; keep(); location.hash = '#run'; return resume() && show(); }
+    run = null; Stu.starting = true; location.hash = '#run'; ready(o).then(function () { Stu.starting = false; run = make(o); keep(); show(); }).catch(lost); show();
+  }
+  function resume() { run = held(); if (!run) return false; setKept(kept().filter(function (r) { return key(r) !== key(run); })); keep(); Stu.starting = true; ready({ stars: run.stars || [run.star] }).then(function () { Stu.starting = false; show(); }).catch(lost); return true; }
   function lost() { Stu.starting = false; document.getElementById('page').innerHTML = '<main class="wrap" id="main"><section class="panel lost"><h1>The questions didn\'t load</h1><p>Check your connection.</p><button class="gold" data-act="reload">Try again</button></section></main>'; }
   function title(r) { return { check: Stu.W.check() + ': ' + (r.star ? Stu.name(r.star) : ''), mixed: 'Mixed review', learn: 'Learn ' + (r.star ? Stu.name(r.star) : ''), practise: 'Practise ' + (r.star ? Stu.name(r.star) : ''), improve: r.pt ? Stu.point(r.pt) : '' }[r.type]; }
 
@@ -113,20 +125,26 @@ window.Run = (function () {
     return '<div class="answers" role="group">' + order(i + f, list.length).map(function (n, k) {
       var o = list[n], on = multi ? (picked || []).indexOf(n) >= 0 : picked === n, c = '', mark = '';
       if (res) {
-        if (on && o.ok || !on && o.ok) { c = ' right'; mark = Art.icon('tick'); } else if (on) { c = ' wrong'; mark = Art.icon('cross'); } else c = ' faded';
-        if (multi && !on && o.ok) mark = '<span class="missed">Missed</span>' + mark;
+        if (on && o.ok) { c = ' right'; mark = Art.icon('tick'); } else if (o.ok) { c = ' truth'; mark = '<span class="missed">' + (multi && !res.skipped ? 'Missed' : 'Answer') + '</span>'; } else if (on) { c = ' wrong'; mark = Art.icon('cross'); } else c = ' faded';
       } else if (on) c = ' on';
       return '<button class="ans' + c + (multi ? ' sq' : '') + '" data-f="' + f + '" data-i="' + n + '" aria-pressed="' + on + '"' + (res || off ? ' disabled' : '') + '><i>' + (multi ? (on ? Art.icon('tick') : '') : A[k]) + '</i><span class="t">' + eq(o.t, v) + '</span>' +
-        (mark ? '<span class="mk">' + mark + '<span class="sr">' + (c === ' right' ? 'Right answer' : 'Not right') + '</span></span>' : '') + '</button>';
+        (mark ? '<span class="mk">' + mark + '<span class="sr">' + (c === ' right' ? 'You were right' : c === ' truth' ? 'Right answer' : 'Not right') + '</span></span>' : '') + '</button>';
     }).join('') + '</div>';
+  }
+  /** The answer to show for a typed question: the usual wording, not the first of the unusual ones marking also accepts. */
+  function model(it) {
+    var w = (it.accept_if || [])[0]; if (it.model) return it.model; if (!w) return it.accept[0];
+    var all = it.accept.filter(function (a) { a = a.toLowerCase(); return w.every(function (x) { return a.indexOf(x) >= 0; }); }).sort(function (a, b) { return a.length - b.length; });
+    return all[0] || it.accept[0];
   }
   function given(it, v, r, res) {     // a typed answer after marking, and the right one under it
     var mine, right;
-    if (it.type === 'numeric') { var u = unitOf(it, v); mine = esc(r && r.value || '') + ' ' + esc(it.unit && it.unit.ask ? r && r.unit || '' : u); right = T.fmtNum(res.answer, it.sf) + (u ? '&nbsp;' + esc(u) : ''); }
+    if (it.type === 'numeric') { var u = unitOf(it, v); mine = esc(r && r.value || '') + ' ' + esc(it.unit && it.unit.ask ? r && r.unit || '' : /[a-zµΩ°%]/i.test(String(r && r.value || '').replace(/e[-+]?\d/i, '')) ? '' : u); right = T.fmtNum(res.answer, it.sf) + (u ? '&nbsp;' + esc(u) : ''); }
     else if (it.type === 'nuclide') { mine = T.rich('[[' + (r && r.A || '?') + '|' + (r && r.Z || '?') + '|' + M.fill(it.symbol, v) + ']]'); right = T.rich('[[' + res.answer.A + '|' + res.answer.Z + '|' + M.fill(it.symbol, v) + ']]'); }
-    else { mine = esc(r || ''); right = esc(it.accept[0]); }
-    var row = function (c, t, m) { return '<div class="ans ' + c + '"><span class="t">' + t + '</span><span class="mk">' + Art.icon(m) + '<span class="sr">' + (c === 'right' ? 'Right answer' : 'Not right') + '</span></span></div>'; };
-    return '<div class="answers">' + (res.ok ? row('right', mine, 'tick') : (mine.replace(/&nbsp;|\s/g, '') && !res.skipped ? row('wrong', mine, 'cross') : '') + row('right', right, 'tick')) + '</div>';
+    else { mine = esc(r || ''); right = esc(model(it)); }
+    var row = function (c, t, m, w) { return '<div class="ans ' + c + '"><span class="t">' + t + '</span><span class="mk">' + m + '<span class="sr">' + w + '</span></span></div>'; };
+    var said = mine.replace(/&nbsp;|\s/g, '') && !res.skipped;
+    return '<div class="answers">' + (res.ok ? row('right', mine, Art.icon('tick'), 'You were right') : (said ? row('wrong', mine, Art.icon('cross'), 'Not right') : '') + row('truth', right, '<span class="missed">Answer</span>', '')) + '</div>';
   }
   function beside(fig, stem) { return stem + (fig ? '<div class="beside">' + fig : ''); }
   function body(i) {
@@ -164,6 +182,7 @@ window.Run = (function () {
     }
     return '<div class="cols idea ex"><div><h2 class="kick">Worked example</h2><p class="lead">' + eq(L.ex.q) + '</p></div><div class="sheet">' + working(L.ex.steps) + '</div></div>';
   }
+  function verdict(d) { return d.skipped ? '' : '<b class="vd ' + (d.ok ? 'ok">' + Art.icon('tick') + 'Right' : 'no">' + Art.icon('cross') + 'Not this time') + '</b>'; }
   function foot(i) {
     var s = run.steps[i], end = ended(), h = '', btn;
     if (s.k !== 'q') {
@@ -173,25 +192,25 @@ window.Run = (function () {
     }
     var it = find(s), v = M.variantOf(it, s.v), d = run.done[i], half = (it.type === 'twotier' || it.type === 'spot') && run.part[i] !== 2;
     if (d && d.suggest) return '<div class="say"><p class="mean">Did you mean <b>' + esc(d.suggest) + '</b>?</p></div><div class="act"><button class="line" data-act="no">No</button><button class="gold" data-act="yes">Yes</button></div>';
-    if (d) return (it.type === 'spot' ? '<div class="say"></div>' : '<div class="say on" role="status">' + reason(it, v, d, run.resp[i]) + '</div>') + '<div class="act"><button class="gold" data-act="next">' + (end ? 'See your result' : 'Next question') + Art.icon('arrow') + '</button></div>';
+    if (d) return (it.type === 'spot' ? '<div class="say"></div>' : '<div class="say on" role="status">' + reason(it, v, d, run.resp[i]) + '</div>') + '<div class="act">' + verdict(d) + '<button class="gold" data-act="next">' + (end ? 'See your result' : 'Next question') + Art.icon('arrow') + '</button></div>';
     return '<div class="say"></div><div class="act"><button class="quiet" data-act="skip">I don\'t know</button><button class="gold" data-act="' + (half ? 'part' : 'check') + '"' + (answered(it, run.resp[i], run.part[i]) ? '' : ' disabled') + '>' + (half ? 'Next part' : 'Check') + '</button></div>';
   }
   function draw() {
     if (!run) return '';
     var i = run.pos, s = run.steps[i], n = run.steps.length, head = title(run);
     return '<main class="wrap run" id="main"><section class="panel card" data-type="' + (s.k === 'q' ? find(s).type : s.k) + '"><header class="ph"><h1>' + (run.type === 'check' ? Stu.W.check() + '<span>' + esc(Stu.name(run.star)) + '</span>' : esc(head)) + '</h1>' +
-      '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + (i + 1) + '" aria-label="' + (i + 1) + ' of ' + n + '"><i style="width:' + 100 * (i + 1) / n + '%"></i></div><b class="of">' + (i + 1) + ' of ' + n + '</b></header>' +
+      '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + (i + 1) + '" aria-label="' + (i + 1) + ' of ' + n + '"><i style="width:' + 100 * (i + (run.done[i] || s.k !== 'q' ? 1 : 0)) / n + '%"></i></div><b class="of">' + (i + 1) + ' of ' + n + '</b></header>' +
       '<div class="bd">' + (s.k === 'q' ? body(i) : lesson(s)) + '</div><footer class="ft">' + foot(i) + '</footer></section></main>';
   }
-  /** Keep room for the longest reason, then use the first layout that fits the screen. */
+  /** Keep room for the longest reason, then use the roomiest layout that fits the screen. */
   function fit() {
     var c = document.querySelector('.card'); if (!c || !run) return;
     var s = run.steps[run.pos], bd = c.querySelector('.bd'), ft = c.querySelector('.ft'); if (!s) return;
-    c.classList.remove('f1', 'f2', 'f3'); ft.style.minHeight = ''; if (innerWidth <= 760) return;
+    c.classList.remove('f0', 'f1', 'f2', 'f3'); ft.style.minHeight = ''; if (innerWidth <= 760) return;
     function measure() {
       if (s.k !== 'q' || find(s).type === 'spot') return;
       var it = find(s), say = ft.querySelector('.say'), was = say.innerHTML, cls = say.className, act = ft.querySelector('.act'), acts = act.innerHTML, top = 0; say.className = 'say on'; ft.style.minHeight = '';
-      act.innerHTML = '<button class="gold">Next question' + Art.icon('arrow') + '</button>';
+      act.innerHTML = verdict({}) + '<button class="gold">Next question' + Art.icon('arrow') + '</button>';
       reasons(it, M.variantOf(it, s.v)).forEach(function (h) { say.innerHTML = h; top = Math.max(top, ft.offsetHeight); }); say.innerHTML = was; say.className = cls; act.innerHTML = acts;
       ft.style.minHeight = top + 'px';
     }
@@ -204,7 +223,7 @@ window.Run = (function () {
       delete run.done[i]; run.part[i] = part; run.resp[i] = resp;
     }
     function over() { return states.some(function (h) { if (states.length > 1) bd.innerHTML = h; return bd.scrollHeight > bd.clientHeight + 1; }); }
-    measure();
+    c.classList.add('f0'); measure(); if (over()) { c.classList.remove('f0'); measure(); }
     for (var k = 1; k <= 3 && over(); k++) { c.classList.add('f' + k); measure(); }
     if (states.length > 1) bd.innerHTML = was;
   }
@@ -252,7 +271,7 @@ window.Run = (function () {
   }
   function onKey(e) {
     if (!run || run.over || !document.querySelector('.card') || document.body.classList.contains('lt-open') || document.querySelector('.menu,.veil') || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === 'Enter' && !e.target.closest('button,a')) { var g = document.querySelector('.act .gold:not([disabled])'); if (g) { e.preventDefault(); g.click(); } }
+    if (e.key === 'Enter' && (!e.target.closest('button,a') || e.target.closest('.on[data-f]'))) { var g = document.querySelector('.act .gold:not([disabled])'); if (g) { e.preventDefault(); g.click(); } }
     var k = A.indexOf(e.key.toUpperCase()); if (e.key.length === 1 && k >= 0 && !e.target.matches('input') && !run.done[run.pos] && run.steps[run.pos].k === 'q' && find(run.steps[run.pos]).type === 'mcq') { var o = document.querySelectorAll('.card .answers .ans')[k]; if (o) o.click(); }
   }
 
@@ -268,10 +287,12 @@ window.Run = (function () {
       stars(run).forEach(function (s, n) {
         var mine = sc.filter(function (x) { return x.s.star === s; }), got = mine.filter(function (x) { return x.ok; }).length;
         Stu.mine.results.push({ id: 's' + now + '-' + n, star: s, kind: 'Star check', got: got, of: run.type === 'check' ? run.steps.length : mine.length, auto: true, t: now, stop: res.stop,
-          miss: Stu.by[s].pts.filter(function (p) { return !mine.some(function (x) { return x.s.pt === p && x.ok; }); }), asked: mine.map(function (x) { return [x.s.id, x.ok ? 1 : 0]; }) });
+          miss: Stu.by[s].pts.filter(function (p) { return !mine.some(function (x) { return x.s.pt === p && x.ok; }); }), asked: mine.map(function (x) { return [x.s.id + '#' + x.s.v, x.ok ? 1 : 0]; }) });
       });
       Stu.mine.weak = pts.filter(function (p) { return p.lost; }).slice(0, 3).concat(Stu.mine.weak.filter(function (w) { return stars(run).indexOf(w.star) < 0; })).slice(0, 6);
     }
+    else sc.forEach(function (x) { var l = Stu.mine.seen[x.s.star] = Stu.mine.seen[x.s.star] || []; if (l.indexOf(x.s.id) < 0) l.push(x.s.id); });
+    if (run.type === 'learn') Stu.mine.learned[run.star] = now;
     if (run.type === 'improve') Stu.mine.weak = Stu.mine.weak.filter(function (w) { return w.pt !== run.pt; });
     run.over = true; keep(); run = null; Stu.save(); Stu.last = res;
     try { sessionStorage.setItem('cs-last-' + Stu.id, JSON.stringify(res)); } catch (e) {}

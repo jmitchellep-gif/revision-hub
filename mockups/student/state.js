@@ -16,7 +16,7 @@ window.Stu = (function () {
   if (/[?&]story=off/.test(location.search)) story = false; if (/[?&]story=on/.test(location.search)) story = true;
   set('cs-story', story);
   var mine = get('cs-' + id, {}), base = StudentDemo.build(id, STARS, Date.now());
-  mine.results = mine.results || []; mine.weak = mine.weak || [];
+  mine.results = mine.results || []; mine.weak = mine.weak || []; mine.seen = mine.seen || {}; mine.learned = mine.learned || {};
   if (!mine.ratings) mine.ratings = base.ratings;
   if (mine.target === undefined) mine.target = base.target;
   /* the tools drawer keeps ratings under its own name: give it this student's before it loads */
@@ -67,6 +67,13 @@ window.Stu = (function () {
   function short(n) { return n.replace(/ \(F = ma\)$/, ''); }
   function name(s) { return short(by[s].n); }
   function point(p) { return STUDENT_POINTS[p] || p; }
+  /** What it takes, said before a check starts. */
+  function pass(s) {
+    var L = life()[s], n = checkLength(s);
+    if (L.fading) return Math.ceil(n * RULES.review / 100) + '/' + n + ' ' + (story ? 'restores it' : 'keeps it strong');
+    return L.stage < 2 ? Math.ceil(n * CosmosStars.lightMark(target()) / 100) + '/' + n + ' ' + (story ? 'lights it' : 'moves it on') : '';
+  }
+  function checkLen(s) { return [questions(checkLength(s)), pass(s).replace(/ /g, '\u00a0')].filter(Boolean).join(' · '); }
   function checkLength(s) { return life()[s].fading ? 5 : 10; }
   function mins(n) { return 'About ' + n + ' minutes'; }
   function questions(n) { return n + ' questions · ' + mins(n); }
@@ -75,12 +82,12 @@ window.Stu = (function () {
   function task(kind, s, why) {
     var L = life()[s], c = lastCheck(s), n = name(s), T = TOPICS[by[s].t], lv = L.level;
     var said = c ? 'Your last check was ' + c.got + '/' + c.of + ' ' + when(c.t) : '';
-    if (kind === 'review') return { kind: kind, star: s, title: 'Review ' + n, why: why === 'missed' || !c ? said : (story ? 'This star is fading. ' : 'Due for review. ') + 'You last passed it ' + when(c.t), len: questions(5), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or review ' + n };
-    if (kind === 'learn') return { kind: kind, star: s, title: 'Learn ' + n, why: said, len: mins(2 * by[s].pts.length + 1), btn: 'Start learning', run: { type: 'learn', star: s }, or: 'Or learn ' + n };
+    if (kind === 'review') return { kind: kind, star: s, title: 'Review ' + n, why: why === 'missed' || !c ? said : (story ? 'This star is fading. ' : 'Due for review. ') + 'You last passed it ' + when(c.t), len: checkLen(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or review ' + n };
+    if (kind === 'learn') return { kind: kind, star: s, title: 'Learn ' + n, why: said || (lv ? 'You rated this ' + lv : ''), len: mins(2 * by[s].pts.length + 1), btn: 'Start learning', run: { type: 'learn', star: s }, or: 'Or learn ' + n };
     if (kind === 'exam') return { kind: kind, star: s, title: 'Exam questions on ' + n, why: (story ? CosmosStars.STAGES : CosmosStars.PLAIN)[L.stage] + ' in ' + T, len: '', btn: 'Open the questions', href: examUrl(s), or: 'Or try exam questions on ' + n };
     var y = kind === 'confirm' && lv ? 'You rated this ' + lv + (L.tries && latest(s).pct != null ? '. Your latest result is ' + latest(s).pct + '%' : ', with no results yet')
       : why === 'raise' ? said + '. ' + RULES.strong + '% makes it ' + (story ? 'a main-sequence star' : 'strong') : c ? said : 'Next in ' + T;
-    return { kind: 'check', star: s, title: 'Check ' + n, why: y, len: questions(checkLength(s)), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or check ' + n };
+    return { kind: 'check', star: s, title: 'Check ' + n, why: y, len: checkLen(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or check ' + n };
   }
   function improve(w) {
     return { kind: 'improve', star: w.star, title: point(w.pt), why: 'You lost ' + (w.of === 1 ? 'the mark' : w.lost + ' of ' + w.of + ' marks') + ' here ' + when(w.t), len: '5 steps · ' + mins(5), btn: 'Improve this now', run: { type: 'improve', star: w.star, pt: w.pt, missed: w.missed }, or: 'Or improve ' + point(w.pt) };
@@ -99,7 +106,7 @@ window.Stu = (function () {
     mine.weak.slice(0, 1).forEach(function (w) { out.push(improve(w)); });
     var steps = CosmosStars.nextSteps(STARS, L, Date.now()), rev = steps.filter(function (x) { return x.kind === 'review'; });
     if (rev.length === 3) out.push({ kind: 'mixed', title: 'Mixed review', why: rev.map(function (x) { return name(x.star); }).join(', '), len: questions(15), btn: 'Start the review', run: { type: 'mixed', stars: rev.map(function (x) { return x.star; }) }, or: 'Or do a mixed review' });
-    steps.forEach(function (x) { if (!(rev.length === 3 && x.kind === 'review')) out.push(task(x.kind, x.star, x.why)); });
+    steps.forEach(function (x) { if (!(rev.length === 3 && x.kind === 'review')) out.push(task(x.kind !== 'review' && x.kind !== 'exam' && L[x.star].level && L[x.star].level <= 2 && !L[x.star].tries && !mine.learned[x.star] ? 'learn' : x.kind, x.star, x.why)); });
     var seen = {};
     return out.filter(function (x) { var k = x.star || x.kind; if (seen[k]) return false; seen[k] = 1; return true; });
   }
@@ -110,8 +117,8 @@ window.Stu = (function () {
     rest.forEach(function (x) { if (pick.length < 2 && pick.indexOf(x) < 0) pick.push(x); });
     return [a].concat(pick);
   }
-  function examUrl(s) { return '../lightkeeper/topic/' + SLUGS[by[s].t] + '.html?student=' + StudentDemo.WHO[id].old + '#' + s + '/exam'; }
-  function reviewUrl(t) { return '../lightkeeper/topic/' + SLUGS[t] + '.html?student=' + StudentDemo.WHO[id].old + '#review'; }
+  function examUrl(s) { return '../lightkeeper/topic/' + SLUGS[by[s].t] + '.html?student=' + StudentDemo.WHO[id].old + '&route=' + LK_ROUTE + '#' + s + '/exam'; }
+  function reviewUrl(t) { return '../lightkeeper/topic/' + SLUGS[t] + '.html?student=' + StudentDemo.WHO[id].old + '&route=' + LK_ROUTE + '#review'; }
 
   /* ---- a topic's questions and lesson cards, loaded when first needed ---- */
   var LEARN = {}, waiting = {};
@@ -124,7 +131,7 @@ window.Stu = (function () {
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
     save: save, life: life, latest: latest, lastCheck: lastCheck, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target,
-    tasks: tasks, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, examUrl: examUrl, reviewUrl: reviewUrl, load: load, LEARN: LEARN,
-    setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); } catch (e) {} }
+    tasks: tasks, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, checkLen: checkLen, pass: pass, examUrl: examUrl, reviewUrl: reviewUrl, load: load, LEARN: LEARN,
+    setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };
 })();

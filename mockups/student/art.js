@@ -8,7 +8,7 @@ window.Art = (function () {
     tick: '<path d="M4.5 12.5l5 5L20 6.5"/>', cross: '<path d="M6 6l12 12M18 6L6 18"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     calc: '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01"/>',
     paper: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>', lab: '<path d="M9 3h6M10 3v6l-5.500 9.500a1.800 1.800 0 001.600 2.500h11.800a1.800 1.800 0 001.600-2.500L14 9V3M7.500 15h9"/>',
-    skill: '<path d="M4 20h16M5 20v-6h4v6M10 20V9h4v11M15 20V4h4v16"/>', book: '<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .500 9 2 2-1.500 5-2 9-2V4c-4 0-7 .500-9 2zM12 6v14"/>'
+    calcs: '<path d="M4 8h7M7.500 4.500v7M14 8h6M4.500 14.500l5 5M9.500 14.500l-5 5M14 17h6"/><path d="M17 13.800h.01M17 20.200h.01"/>', graph: '<path d="M4 3v17h17"/><path d="M7 16l4-5 3.500 2.500L20 6"/>', bench: '<path d="M12 3v11.500a3.500 3.500 0 11-4 0V5a2 2 0 014 0"/><path d="M16 6h4M16 10h3M16 14h4"/>', pen: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/><path d="M14 6.500l3.500 3.500"/>', skill: '<path d="M4 20h16M5 20v-6h4v6M10 20V9h4v11M15 20V4h4v16"/>', book: '<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .500 9 2 2-1.500 5-2 9-2V4c-4 0-7 .500-9 2zM12 6v14"/>'
   };
   function icon(n) { return svg(24, 24, I[n]); }
   function topic(t) { return '<img class="tp" src="img/topic-' + t + '.webp" alt="" width="40" height="40">'; }
@@ -39,6 +39,10 @@ window.Art = (function () {
   }
   var LOGO = '<svg class="logo" viewBox="0 0 44 40" aria-hidden="true"><g transform="rotate(-24 22 20)"><ellipse class="o" cx="22" cy="20" rx="20" ry="11"/><ellipse class="o" cx="22" cy="20" rx="11" ry="6"/><circle class="d" cx="22" cy="20" r="4"/><circle class="m" cx="41" cy="17" r="3.400"/></g></svg>';
 
+  /** A big picture for a star's steps: its own figure where there is one, or the topic's emblem. */
+  var PIC = { S67: 'img/passenger-airbag.webp' };
+  function picture(id, t) { return '<img class="pic' + (PIC[id] ? ' own' : '') + '" src="' + (PIC[id] || 'img/topic-' + t + '-big.webp') + '" alt="">'; }
+
   /* the teacher view's sky: orbits, a planet and the Sun */
   function sky() { return '<div class="sky" aria-hidden="true"></div>'; }
 
@@ -53,5 +57,5 @@ window.Art = (function () {
       one(38, 'passenger-no-airbag.webp', 'Without an airbag', '0.10 s', '6000 N', 240) + one(232, 'passenger-airbag.webp', 'With an airbag', '0.30 s', '2000 N', 80) + '</svg></figure>';
   }
   var FIG = { 'P1.26': crash, 'P1.28': crash };
-  return { icon: icon, topic: topic, stage: stage, night: night, dots: dots, LOGO: LOGO, sky: sky, figure: function (p) { return FIG[p] ? FIG[p]() : ''; } };
+  return { icon: icon, topic: topic, stage: stage, night: night, picture: picture, dots: dots, LOGO: LOGO, sky: sky, figure: function (p) { return FIG[p] ? FIG[p]() : ''; } };
 })();

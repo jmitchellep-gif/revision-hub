@@ -145,7 +145,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
 :root{
  /* student view (mockups/student), from ChatGPT's student design (22 Dec); shares the --lt- and --res- colours above */
  --stu-warm:#FFF8ED; --stu-gold:#F5B301; --stu-gold-hover:#FFC632; --stu-gold-press:#DFA200; --stu-gold-ink:#151107;
- --stu-right:#08734B; --stu-right-fill:#E3F7EC; --stu-wrong:#B43B25; --stu-wrong-fill:#FCE8E6;
+ --stu-right:#08734B; --stu-right-fill:#E3F7EC; --stu-wrong:#B34700; --stu-wrong-fill:#FFEBD9;
  --stu-rate-low:#F49B96; --stu-rate-mid:#FFD47A; --stu-rate-high:#83D5B1;      /* the 1 to 5 rating buttons only: John's red, amber, green */
  --stu-push:#D9730B;                                                            /* arrows for velocity and momentum in figures */
  --stu-off:#E1E7F0; --stu-veil:rgba(20,36,61,.45);
