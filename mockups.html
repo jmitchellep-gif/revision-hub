@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmos: every mock-up</title>
+<meta name="description" content="Index of every working mock-up for Cosmos (working name), a GCSE physics revision hub for Edexcel IGCSE 4PH1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b16;--panel:#0f1628;--line:#26314d;--ink:#eef2fb;--mute:#a6b0c8;--acc:#56B4E9;--amb:#E69F00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
+header{padding:40px 24px 28px;background:linear-gradient(180deg,rgba(7,11,22,.3),var(--bg)),url(docs/status-map/galaxy.jpg) center 40%/cover}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0 0 10px}
+header p{max-width:720px;margin:0;color:#d8deec;font-size:17px}
+main{max-width:1180px;margin:0 auto;padding:12px 24px 48px}
+h2{font-size:24px;margin:32px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);text-decoration:none;min-height:96px}
+a.card:hover,a.card:focus-visible{border-color:var(--acc);outline:none}
+a.card b{display:block;font-size:17px;margin-bottom:4px}
+a.card span{color:var(--mute);font-size:14px}
+a.card.star{border-color:var(--amb)}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:#000;background:var(--amb);border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.tryw{max-width:1180px;margin:0 auto;padding:12px 24px 0}
+.try{margin:8px 0 4px}
+.try .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+a.stu{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none;min-height:150px}
+a.stu:hover,a.stu:focus-visible{border-color:var(--amb);outline:none}
+a.stu b{font-size:20px}
+a.stu em{font-style:normal;color:var(--amb);font-weight:800;font-size:14px}
+a.stu span{color:var(--mute);font-size:14px}
+.try p{color:var(--mute);margin:10px 0 0;font-size:15px}
+footer{color:var(--mute);font-size:14px;max-width:1180px;margin:0 auto;padding:0 24px 32px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Cosmos: every mock-up</h1>
+<p>Working mock-ups for a GCSE physics revision hub (Pearson Edexcel International GCSE Physics 4PH1). Everything runs on made-up students and data. "Cosmos" is the working name; older pages still say Lightkeeper.</p>
+</div></header>
+<div class="tryw"><section class="try" aria-labelledby="tryH"><h2 id="tryH">Try it as a student</h2><div class="grid" id="stu"></div>
+<p>Each student is made up and saved only in your own browser, so everyone can try it at once. Inside, the Demo tab on the right edge switches student, replays a key moment, turns story mode off, or resets.</p></section></div>
+<main id="m"></main>
+<footer>Embargoed exam papers (not yet released by Pearson) are never stored here.</footer>
+<script>window.LK_DEMO_NOBAR=true</script><script src="mockups/lightkeeper/student.js"></script>
+<script>
+{const D=window.LK_STUDENT;document.getElementById('stu').innerHTML=D.order.map(k=>{const s=D.students[k];return `<a class="stu" href="mockups/lightkeeper/home-7.html?student=${k}"><em>${s.label} · ${s.when}</em><b>${s.name}</b><span>${s.blurb}</span></a>`}).join('')}
+</script>
+<script>
+{
+const S=[
+['Start here',[
+ ['docs/status-map/index.html','Status map','Where every part of the app stands, what is waiting on decisions, and the demo must-haves.',1],
+ ['mockups/lightkeeper/home-7.html','Home on Earth (story on)','The pre-launch Home: night launch site, topic plinths, telescope, cabin. Opens the star chart and the rocket.',1],
+ ['mockups/lightkeeper/home-plain.html','Home with story mode off','The plain Home: next step, topic cards, progress, practice and skills.',1]
+]],
+['Galaxy and star chart',[
+ ['mockups/lightkeeper/chart.html','Star chart (Earth)','Hand-drawn style pre-launch chart with layers: arms, stars, topics, names, spec points.',1],
+ ['mockups/lightkeeper/map.html','Colour galaxy map (space)','The painted galaxy revealed after launch, with live star stages.',1],
+ ['mockups/lightkeeper/finished-arms.html','Finished arms preview','How a completed arm glows, and the finishing moments.']
+]],
+['Rocket',[
+ ['mockups/lightkeeper/rocket.html','Rocket build and launch','Starship on a pre-dawn pad, built from setup tasks, fuelled by lit stars, with a launch sequence.',1]
+]],
+['Questions and tasks',[
+ ['mockups/lightkeeper/topic/radioactivity.html','Radioactivity, star by star','Topic map of the 9 stars (Learn, Star check, Spot the error, exam questions, lab) and a star page mock-up.',1],
+ ['mockups/lightkeeper/questions/index.html','Star check questions: Radioactivity','All 9 Radioactivity stars, 50+ versions each, with answers, wrong-answer notes and a short Star check.',1],
+ ['mockups/lightkeeper/task-demo.html','Inside a question','Tools on screen beside a question: calculator, equations, specification.']
+]],
+['Collection, books and planner',[
+ ['mockups/lightkeeper/book-open.html','Open a reward book','A reward book opened to its excerpt.'],
+ ['mockups/lightkeeper/planner.html','Revision planner','Exams, free times, weekly timetable and "How long have you got?" sessions.'],
+ ['mockups/lightkeeper/index.html','Dashboard v2','The earlier full dashboard: galaxy, Observatory, tool chest.']
+]],
+['Map brainstorm (14 Dec)',[
+ ['mockups/brainstorm/index.html','Map and unlocks brainstorm','36 ideas, scored, with the round 1 and round 2 mock-ups.'],
+ ['mockups/brainstorm/r2-e-codex-cards.html','Collectable cards','Foil card design with flip and rarity.'],
+ ['mockups/brainstorm/groups.html','Star groupings','The 65 stars and their spec points.']
+]],
+['Plans (read on GitHub)',[
+ ['docs/rocket-plan.md','Rocket plan',''],
+ ['docs/core-skills-plan.md','Core skills plan',''],
+ ['docs/skill-ladders.md','Skill ladders',''],
+ ['docs/revision-activities-plan.md','Revision activities plan',''],
+ ['docs/rewards-plan.md','Rewards plan',''],
+ ['docs/story.md','Story and opening',''],
+ ['docs/welcome-and-why.md','Welcome and why cards',''],
+ ['docs/STYLE-GUIDE.md','Style guide','']
+]],
+['Exam analysis (read on GitHub)',[
+ ['data/exam/4PH1-past-papers-full-report.md','Past-papers full report','54 papers with examiners\' reports: marks per topic, command words, where marks are lost.'],
+ ['data/exam/4PH1-teacher-summary-Dec2026.pdf','Teacher summary (PDF)','8-page summary of the report.'],
+ ['data/exam/README.md','Question bank','48 released papers as JSON with mark schemes and examiner comments, plus a parts index.']
+]]
+];
+const GH='https://github.com/jmitchellep-gif/revision-hub/blob/main/';const isDoc=u=>/\.(md|pdf)$/.test(u);
+document.getElementById('m').innerHTML=S.map(([h,items])=>`<h2>${h}</h2><div class="grid">${items.map(([u,t,d,k])=>`<a class="card${k?' star':''}" href="${isDoc(u)?GH+u:u}"><b>${t}${k?'<span class="tag">Demo</span>':''}</b><span>${d||'Plan document'}</span></a>`).join('')}</div>`).join('');
+}
+</script>
+</body>
+</html>

@@ -30,7 +30,6 @@ body{overflow:hidden;background:var(--black);color:var(--ink);font-family:var(--
 .welcome a.why{color:var(--info);font-weight:700}
 
 /* shutters: two armoured halves part top and bottom */
-#sh .pbd{position:absolute;inset:0;background:url(img/moments/pale-blue-dot.jpg) 59% 52%/cover}
 .sh{position:absolute;left:0;right:0;height:50.5%;transition:transform 4.2s cubic-bezier(.6,0,.25,1);
  background:repeating-linear-gradient(180deg,transparent 0 58px,var(--sh-seam) 58px 61px),
   radial-gradient(circle,var(--sh-rivet) 0 2.2px,transparent 3px) 0 0/44px 61px,
@@ -47,6 +46,10 @@ body{overflow:hidden;background:var(--black);color:var(--ink);font-family:var(--
 .cap .row{margin-top:18px;display:flex;justify-content:center;gap:12px}
 .gal{position:absolute;inset:0;background:url(img/plate-lit.jpg) center/cover;opacity:0;transform:scale(1.25);transition:opacity 3s ease,transform 9s cubic-bezier(.2,.7,.2,1)}
 #sh.gal-on .gal{opacity:1;transform:scale(1)}
+#cl .gal{transition:opacity 3s ease,transform 24s cubic-bezier(.2,.7,.2,1)}
+#cl.gal-on .gal{opacity:1;transform:scale(1)}
+.endc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:var(--black)}
+.endc h1{margin:0;font:800 clamp(48px,6vw,80px)/1 var(--font-head)}
 .skip{position:fixed;right:16px;top:14px;z-index:5}
 </style></head><body>
 
@@ -64,24 +67,34 @@ body{overflow:hidden;background:var(--black);color:var(--ink);font-family:var(--
 </section>
 
 <section class="scene" id="sh" aria-label="The shutters open">
- <div class="pbd" role="img" aria-label="Voyager 1's photo of Earth as a tiny dot in a band of scattered sunlight"></div>
  <div class="gal" role="img" aria-label="Your galaxy in full colour"></div>
  <div class="sh top"></div><div class="sh bot"></div>
- <div class="cap fade" id="shC1"><b>That dot is Earth.</b><span>Voyager 1 looked back from 6 billion km on 14 Feb 1990. NASA/JPL-Caltech (2020 reprocessing).</span><div class="row"><button class="main" id="shNext">Continue</button></div></div>
- <div class="cap fade" id="shC2" style="display:none"><b>The shutters are open.</b><span>Your galaxy, in full colour, for the first time.</span><div class="row"><button class="done" id="shDone">Done</button></div></div>
+ <div class="cap fade" id="shC2"><b>The shutters are open.</b><span>Your galaxy, in full colour, for the first time.</span><div class="row"><button class="done" id="shDone">Done</button></div></div>
+</section>
+
+<section class="scene" id="cl" aria-label="The whole galaxy">
+ <div class="gal" role="img" aria-label="A spiral galaxy in full colour, every star lit"></div>
+ <div class="cap fade" id="clC"><b>Every star lit.</b><span>Eight topics, every key idea proved.</span><div class="row"><button class="main" id="clNext">Continue</button></div></div>
+ <div class="endc fade" id="clEnd" style="display:none"><h1>Cosmos</h1><a class="btn quiet" id="clBack" href="../../index.html">Back to the start</a></div>
 </section>
 <button class="quiet skip" id="skip">Skip</button>
 
-<script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script>
+<script>if(/[?&]m=closing/.test(location.search))window.LK_DEMO_NOBAR=true</script><script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),M=(location.search.match(/[?&]m=(\w+)/)||[])[1]||"opening",ST=window.LK_STUDENT||{};
 const T=[];const at=(ms,f)=>T.push(setTimeout(f,ms));const home=()=>{location.href="home-7.html"};
 if(M==="shutters"){
  $("#sh").classList.add("on");document.title="Cosmos: the shutters open";
- at(900,()=>$("#sh").classList.add("open"));at(5200,()=>$("#shC1").classList.add("in"));
- $("#shNext").onclick=()=>{$("#shC1").classList.remove("in");$("#sh").classList.add("gal-on");at(900,()=>{$("#shC1").style.display="none";$("#shC2").style.display="";requestAnimationFrame(()=>$("#shC2").classList.add("in"))});at(1400,()=>$("#shDone").focus())};
+ at(900,()=>{$("#sh").classList.add("open");$("#sh").classList.add("gal-on")});at(4600,()=>{$("#shC2").classList.add("in");$("#shDone").focus()});
  const fin=()=>{if(ST.setShutters)ST.setShutters();home()};$("#shDone").onclick=fin;$("#skip").onclick=fin;
+}else if(M==="closing"){
+ /* staff demo ending: a finished galaxy, then the Pale Blue Dot, then the name */
+ $("#cl").classList.add("on");document.title="Cosmos";
+ at(300,()=>$("#cl").classList.add("gal-on"));at(3600,()=>{$("#clC").classList.add("in");$("#clNext").focus()});
+ const end=()=>{T.forEach(clearTimeout);$("#clC").style.display="none";$("#skip").style.display="none";$("#clEnd").style.display="";requestAnimationFrame(()=>requestAnimationFrame(()=>$("#clEnd").classList.add("in")));setTimeout(()=>$("#clBack").focus(),300)};
+ $("#clNext").onclick=()=>{T.forEach(clearTimeout);$("#clC").classList.remove("in");if(window.LK_PBD)LK_PBD.show({onDone:end});else end()};
+ $("#skip").onclick=end;
 }else{
  $("#op").classList.add("on");document.title="Cosmos";
  at(600,()=>$("#opq").classList.add("in"));at(3200,()=>{$("#opNext").classList.add("in");$("#opNext").focus()});

@@ -34,7 +34,7 @@ const STUDENTS={
   blurb:"On board the ship. Radioactivity finished, so the shutters have opened on the colour galaxy.",
   stars:["3333222211001000","332f22100000","2221100000","32210000","2100000000","21000000","333333333","000000000"],parts:ALLPARTS,launched:true,shutters:true,drive:0,days:[20,80],rated:true,mk:[2,1,1,1]},
  ready:{name:"Maya",cls:"10B",target:8,label:"Exam-ready",when:"Spring term",
-  blurb:"Nearly every star Bright, five arms finished, drives taking the ship deeper.",
+  blurb:"Nearly every star main-sequence, five arms finished, drives taking the ship deeper.",
   stars:["3333333333333333","333333333333","33333F3232","33333333","3333322f22","33333333","333333333","333221100"],parts:ALLPARTS,launched:true,shutters:true,drive:3,days:[3,80],rated:true,mk:[3,3,2,3]}};
 const ORDER=["new","discovering","halfway","ready"];
 
@@ -228,7 +228,7 @@ function build(){
  pan.innerHTML=`<h3>Try Cosmos as</h3><p>Made-up students. Saved only in this browser.</p><div class="lkd-st">${ORDER.map(k=>{const s=STUDENTS[k];return `<a href="${HERE}home-7.html?student=${k}" aria-current="${k===ID}"><b>${esc(s.name)}</b><em>${esc(s.label)} · ${esc(s.when)}</em><span>${esc(s.blurb)}</span></a>`}).join("")}</div>
  <h3>Show me</h3><div class="lkd-mo">${MOMENTS.map(([k,n,d,u])=>`<a href="${k==="jump"?"":HERE}${u()}" data-m="${k}">${esc(n)}<span>${esc(d)}</span></a>`).join("")}</div>
  <div class="lkd-row"><span class="lkd-lab">Story</span><span class="lkd-seg" role="group" aria-label="Story mode"><button type="button" data-story="on" aria-pressed="${story}">On</button><button type="button" data-story="off" aria-pressed="${!story}">Off</button></span><span class="lkd-grow"></span>${S?`<button type="button" class="lkd-btn" data-reset>${ICR}Reset ${esc(S.name)}</button>`:""}</div>
- <p class="lkd-note"><a href="${HERE}../../index.html" style="color:var(--info)">Every page</a></p>`;
+ <p class="lkd-note"><a href="${HERE}../../mockups.html" style="color:var(--info)">Every page</a></p>`;
  document.body.appendChild(pan);document.body.appendChild(pill);
  const open=v=>{pan.classList.toggle("open",v);pill.setAttribute("aria-expanded",v)};
  pill.addEventListener("click",e=>{e.stopPropagation();open(!pan.classList.contains("open"))});

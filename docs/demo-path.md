@@ -13,7 +13,7 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 
 | # | Student | Page | What staff see | Click | Today |
 | --- | --- | --- | --- | --- | --- |
-| 1 | none | Front page (`index.html`) | Title, four students to try | Sam | Works. The page also lists every mock-up (task 12 tidies it) |
+| 1 | none | Staff entrance (`index.html`) | Cosmos title, one purpose line, four students, Teacher view, The whole galaxy | Sam | Works (22 Dec). The full list of mock-ups moved to `mockups.html`, linked small at the foot |
 | 2 | Sam (brand new) | Opening (`moment.html?m=opening`) | Sarah Williams quote over the night launch site, then the welcome | Continue | Works |
 | 3 | Sam | Choose a target grade (profile pop-up) | What the target does and doesn't change | Pick a grade | Works |
 | 4 | Sam | Earth Home (`home-7.html`) | Night launch site: empty pad, dark plinths, telescope, field cabin | Rocket on the pad | **Gap:** rocket shows a "real hub" message, doesn't open (this build fixes it) |
@@ -21,13 +21,15 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 | 6 | Priya | Star chart (`chart.html`) | White points on black, explored arms brighter, one fading star | Radioactivity arm, then a star | **Gap:** telescope opens the grainy colour map, not the star chart (this build fixes it) |
 | 7 | Priya | Radioactivity star page (`topic/radioactivity.html`) | A Star check on that star | Back | Works (strand 3 owns the page) |
 | 8 | Priya | Rocket (`rocket.html`) | Task list builds parts, tower plaques, fuel gauge | Demo: Fuelled, then Launch | Works, **but** no way back to Home (this build), old launch stills (tasks 7, 8) |
-| 9 | Priya | Launch | Lift-off to orbit, skippable | Done | Works with old art (task 8) |
-| 10 | Leo (launched) | Shutters (`moment.html?m=shutters`) | Pale Blue Dot with Sagan's reading, then the sharp colour galaxy | Continue | Works; Sagan reading not added yet (task 9) |
+| 9 | Priya | Launch | Lift-off to orbit, then looking back: the Pale Blue Dot (photo, Sagan's words, his reading), then on board | Continue, Done | Works with the old rocket art; Sagan's text and recording wait for John (`pale-blue-dot.js`, LINES and AUDIO) |
+| 10 | Leo (launched) | Shutters (`moment.html?m=shutters`) | The shutters part on the colour galaxy | Done | Works (the Pale Blue Dot moved to the launch, John 22 Dec) |
 | 11 | Leo | Deck Home (`home-7.html?launched=1`) | On board: big window on his own galaxy, 7 plinths with their artefacts (an artefact is found with an arm's first lit star) | Window | **Stand-in art** (wooden observatory room; task 10, Visuals) |
 | 12 | Leo | Colour galaxy (`map.html`) | Radioactivity arm at full brightness; click an arm to focus it | Back | Works |
 | 13 | Maya (exam-ready) | Colour galaxy | Five arms finished, core bright from her core skills | Demo: Finish a topic | Works; moment ends on the book that arm earns (a book comes when every star on an arm is lit) |
 | 14 | Maya | Collection (field cabin / Collection) | 7 books, 8 artefacts, quote cards earned | A book | Shelf works; book opening and card packs owned by strand 5 |
 | 15 | Maya | Story mode off (`home-plain.html`) | Same student as a plain revision tool, no game | Story mode on | Works |
+| 16 | Teacher | Teacher view (`hub/demo.html`) | A made-up class: who is secure in each topic, who needs a look | Back | Works (strand 8 owns it) |
+| 17 | none | Closing (`moment.html?m=closing`) | A finished galaxy in full colour, then the Pale Blue Dot, then the Cosmos name | Continue | Works; Sagan's words and reading appear once John supplies them |
 
 ## 2. Everything else, within 2 clicks of Home
 

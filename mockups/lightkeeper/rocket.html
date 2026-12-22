@@ -125,7 +125,7 @@ h1{font-size:1.8rem}
  <div class="fin" id="fin"><div class="kick">Lift-off complete</div><h2 style="font-size:2rem;margin:6px 0 10px">You're on board</h2><p class="mut" style="margin:0 0 18px">The ship is clear of Earth. The blast shutters are still closed.</p><button class="done" id="finDone">Done</button></div>
 </div>
 
-<script src="student.js"></script>
+<script src="student.js"></script><script src="pale-blue-dot.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -224,13 +224,15 @@ function closeModal(){$("#modal").classList.remove("open");MFROM&&MFROM.focus&&M
 function openTopic(id){const t=T[id],s=state(t);
  openModal(esc(t.part),`<div class="pcard"><div class="pimg ${s==="built"?"":"bp"}" style="background-image:url(img/rocket/parts/${t.img}.png)" role="img" aria-label="${esc(t.part)}"></div><div><div class="kick">${esc(t.sk.n)} · ${esc(t.sk.sys)}</div><h3 style="font-size:1.3rem;margin:6px 0 10px">${esc(t.d||t.n)}</h3><p class="mut" style="margin:0">${s==="built"?"Built. This part is on your rocket.":"Do this once and the part is built."}</p></div></div>`,
  `<button class="quiet" data-close>Close</button>${s==="built"?`<button class="done" data-close>Done</button>`:`<button class="main" data-build="${t.id}">Go to ${esc(t.go)}</button>`}`)}
-/* launch sequence: 4 stills then on board (the shutters open later, as their own achievement) */
+/* launch sequence: 4 stills, the Pale Blue Dot, then on board (the shutters open later, as their own achievement) */
 const SEQ=[["l2-ready","Fuelled and ready"],["l3-liftoff","Lift-off"],["l4-staging","Stage separation"],["l5-booster-landing","The booster comes home"],["l7-to-the-galaxy","On your way"]];
 let TM=[];
 function launch(){const q=$("#seq");q.querySelectorAll("img").forEach(i=>i.remove());SEQ.forEach(([f])=>{const i=new Image();i.src=`img/rocket/${f}.jpg`;i.alt="";q.insertBefore(i,q.firstChild)});
  q.classList.add("open");$("#fin").classList.remove("on");$("#skip").style.display="";const imgs=[...q.querySelectorAll("img")].reverse();let k=0;
  const step=()=>{imgs.forEach((im,j)=>im.classList.toggle("on",j===k));$("#cap").textContent=SEQ[k][1];$("#cap").style.display="block";k++;
-  TM.push(setTimeout(k<SEQ.length?step:finish,k<SEQ.length?3600:3200))};step();$("#skip").focus()}
+  TM.push(setTimeout(k<SEQ.length?step:lookBack,k<SEQ.length?3600:3200))};step();$("#skip").focus()}
+/* looking back: the Pale Blue Dot (photo, Sagan's words and reading), then on board */
+function lookBack(){TM.forEach(clearTimeout);TM=[];$("#skip").style.display="none";$("#cap").style.display="none";if(window.LK_PBD)LK_PBD.show({onDone:finish});else finish()}
 function finish(){TM.forEach(clearTimeout);TM=[];const q=$("#seq"),imgs=[...q.querySelectorAll("img")];imgs.forEach((im,j)=>im.classList.toggle("on",j===0));$("#cap").style.display="none";$("#skip").style.display="none";$("#fin").classList.add("on");$("#finDone").focus()}
 
 document.addEventListener("click",e=>{const tEl=e.target.closest("[data-t]");if(tEl){openTopic(tEl.dataset.t);return}
