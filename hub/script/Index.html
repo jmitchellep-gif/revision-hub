@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<meta charset="utf-8">
+<style>
+  :root {
+    --ink: #1f2933; --muted: #616e7c; --line: #e4e7eb; --bg: #f5f7fa; --card: #fff; --accent: #2557a7;
+    --red-bg: #fde2e1; --red: #a50e0e; --amber-bg: #fff0c2; --amber: #7a4f01; --green-bg: #d8f0dc; --green: #146c2e;
+    --none-bg: #eceff3; --none: #616e7c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--accent); color: #fff; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; flex: 1; }
+  header .who { font-size: 13px; opacity: .9; }
+  header select { font: inherit; font-size: 13px; padding: 4px 6px; border-radius: 6px; border: 0; max-width: 260px; }
+  nav { background: #fff; border-bottom: 1px solid var(--line); display: flex; overflow-x: auto; position: sticky; top: 0; z-index: 5; }
+  nav button { border: 0; background: none; padding: 12px 14px; font: inherit; color: var(--muted); cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; }
+  nav button.on { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .banner { background: #fff7d6; border: 1px solid #f0d77a; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  h2 { font-size: 18px; margin: 4px 0 12px; }
+  h3 { font-size: 15px; margin: 14px 0 8px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .grow { flex: 1; min-width: 0; }
+  .pill { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .b-red { background: var(--red-bg); color: var(--red); } .b-amber { background: var(--amber-bg); color: var(--amber); }
+  .b-green { background: var(--green-bg); color: var(--green); } .b-none { background: var(--none-bg); color: var(--none); }
+  .id { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); min-width: 52px; display: inline-block; }
+  button.btn, a.btn { font: inherit; font-size: 13px; border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 5px 10px; cursor: pointer; color: var(--ink); text-decoration: none; display: inline-block; }
+  button.btn:hover, a.btn:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  .rate { display: inline-flex; gap: 3px; }
+  .rate button { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .rate button.sel.b-red { background: var(--red); color: #fff; border-color: var(--red); }
+  .rate button.sel.b-amber { background: #e0a100; color: #fff; border-color: #e0a100; }
+  .rate button.sel.b-green { background: var(--green); color: #fff; border-color: var(--green); }
+  .sp { border-top: 1px solid var(--line); padding: 10px 0; }
+  .sp:first-child { border-top: 0; }
+  .sp .main { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .sp .txt { flex: 1; min-width: 240px; cursor: pointer; }
+  .sp .detail { margin: 8px 0 0 62px; font-size: 14px; }
+  .sp .detail .box { background: var(--bg); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; white-space: pre-wrap; }
+  .flag { font-size: 12px; font-weight: 600; color: var(--red); }
+  .flag.under { color: var(--accent); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .filters select, .filters input { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+  .chips button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .chips button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .today { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .today .card { margin: 0; border-left: 5px solid var(--line); }
+  .today .k-check { border-left-color: var(--red); } .today .k-review { border-left-color: var(--accent); }
+  .today .k-weak { border-left-color: #e0a100; } .today .k-new { border-left-color: #9aa5b1; }
+  .bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--none-bg); }
+  .bar span { display: block; height: 100%; }
+  .grid-tbl { border-collapse: collapse; font-size: 13px; width: 100%; }
+  .grid-tbl th, .grid-tbl td { border: 1px solid var(--line); padding: 4px 6px; text-align: center; }
+  .grid-tbl th { background: #fafbfc; font-weight: 600; }
+  .grid-tbl td.name { text-align: left; white-space: nowrap; }
+  .tbl { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  .res { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+  .res .card { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .tag { display: inline-block; font-family: ui-monospace, Menlo, monospace; font-size: 11px; background: #eef2fb; color: var(--accent); border-radius: 5px; padding: 1px 5px; margin: 1px; cursor: pointer; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); display: none; align-items: flex-start; justify-content: center; z-index: 20; overflow-y: auto; padding: 30px 10px; }
+  .modal-bg.on { display: flex; }
+  .modal { background: #fff; border-radius: 12px; max-width: 760px; width: 100%; padding: 18px 20px; position: relative; }
+  .modal.wide { max-width: 1100px; }
+  .modal .x { position: absolute; right: 12px; top: 10px; border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+  .q { border-top: 1px solid var(--line); padding: 12px 0; }
+  .q label { display: block; padding: 6px 8px; border-radius: 7px; cursor: pointer; }
+  .q label:hover { background: var(--bg); }
+  .q label.right { background: var(--green-bg); } .q label.wrong { background: var(--red-bg); }
+  iframe.sim { width: 100%; height: 70vh; border: 1px solid var(--line); border-radius: 8px; }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #1f2933; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 14px; display: none; z-index: 30; }
+  #loading { padding: 40px; text-align: center; color: var(--muted); }
+  .legend { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; }
+  .toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+  .hist { display: inline-flex; gap: 2px; align-items: flex-end; height: 22px; }
+  .hist span { width: 6px; border-radius: 2px; display: block; }
+  .ctx { background: var(--bg); border-left: 3px solid #9aa5b1; padding: 8px 10px; border-radius: 6px; margin-bottom: 10px; }
+  .qtext table { border-collapse: collapse; margin: 6px 0; } .qtext td, .qtext th { border: 1px solid #c5ccd6; padding: 3px 8px; }
+  .fig { margin: 8px 0; } .fig img { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+  .fig .ph { display: inline-block; background: #eef2fb; color: var(--accent); border: 1px dashed #9fb3d9; border-radius: 6px; padding: 10px 14px; font-size: 13px; }
+  .ms { background: #f3f8ff; border: 1px solid #cfdcf3; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+  .markbtns button { min-width: 36px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hubName">Revision Hub</h1>
+  <span class="who" id="who"></span>
+  <select id="viewAs" style="display:none" onchange="switchView(this.value)"></select>
+</header>
+<nav id="nav"></nav>
+<main id="app"><div id="loading">Loading your revision hub…</div></main>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<div id="toast"></div>
+
+<script>
+var S = null;          // bootstrap payload
+var VIEW_AS = '';      // teacher: email of student being viewed
+var TAB = 'home';
+var F = { subject: '', topic: '', q: '', chip: 'all', official: false, open: {} };
+var T = null;          // teacher payload
+var TCLS = '';
+
+/* ---------------- server calls ---------------- */
+function call(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (res, rej) {
+    var r = google.script.run.withSuccessHandler(res).withFailureHandler(function (e) { rej(e); });
+    r[fn].apply(r, args);
+  });
+}
+function fail(e) { toast((e && e.message) || String(e)); console.error(e); }
+function toast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, 3500); }
+
+function load() {
+  document.getElementById('app').innerHTML = '<div id="loading">Loading…</div>';
+  call('api_bootstrap', VIEW_AS || null).then(function (d) {
+    S = d;
+    document.getElementById('hubName').textContent = d.hubName;
+    document.title = d.hubName;
+    if (d.mode === 'teacher' && ['teacher', 'lookup'].indexOf(TAB) < 0) TAB = 'teacher';
+    if (d.mode === 'student' && ['teacher', 'lookup'].indexOf(TAB) >= 0) TAB = 'home';
+    if (!F.subject && d.points.length) F.subject = d.points[0].subject;
+    renderHeader(); render();
+  }).catch(function (e) {
+    document.getElementById('app').innerHTML = '<div class="card"><h2>Sorry, something went wrong</h2><p>' + esc((e && e.message) || e) + '</p></div>';
+  });
+}
+function switchView(v) { VIEW_AS = v; F.open = {}; PQ = null; load(); }
+
+/* ---------------- helpers ---------------- */
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+var ICON = { green: '▲', amber: '■', red: '▼', none: '○' };
+function ic(b) { return '<span aria-hidden="true">' + (ICON[b] || ICON.none) + '</span> '; }
+function scaleOf(l) { return S.scale.filter(function (x) { return x.level === l; })[0]; }
+function fmtDate(ms) { if (!ms) return ''; var d = new Date(ms); return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); }
+function daysAgo(ms) { var n = Math.round((Date.now() - ms) / 86400000); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n + ' days ago'; }
+function pointById(id) { return S._pidx[id]; }
+function indexPoints() { S._pidx = {}; S.points.forEach(function (p) { S._pidx[p.id] = p; }); }
+function levelPill(t) {
+  if (!t || t.level == null) return '<span class="pill b-none" title="Not rated yet">' + ic('none') + 'Not rated</span>';
+  var s = scaleOf(t.level);
+  return '<span class="pill b-' + t.levelBand + '" title="Your rating: ' + esc(s ? s.label : '') + '">' + ic(t.levelBand) + t.level + ' · ' + esc(s ? s.label : '') + '</span>';
+}
+function evPill(ev) {
+  if (!ev || ev.pct == null) return '<span class="pill b-none" title="No quiz, exam or task results yet">' + ic('none') + 'No results yet</span>';
+  return '<span class="pill b-' + ev.band + '" title="From ' + ev.n + ' result(s). Teacher-marked exams count most and recent results count more.">' + ic(ev.band) + 'Results ' + ev.pct + '%</span>';
+}
+function rateButtons(id, cur) {
+  return '<span class="rate">' + S.scale.map(function (s) {
+    return '<button class="b-' + s.band + (cur === s.level ? ' sel' : '') + '" title="' + esc(s.level + ': ' + s.label) + '" onclick="event.stopPropagation();rate(\'' + id + '\',' + s.level + ',this)">' + s.level + '</button>';
+  }).join('') + '</span>';
+}
+function histBars(h) {
+  if (!h || !h.length) return '';
+  var max = S.scale[S.scale.length - 1].level;
+  return '<span class="hist" title="' + esc(h.map(function (x) { return fmtDate(x[0]) + ': ' + x[1]; }).join(', ')) + '">' + h.slice(-8).map(function (x) {
+    var s = scaleOf(x[1]); var c = { red: 'var(--red)', amber: '#e0a100', green: 'var(--green)' }[s ? s.band : ''] || '#9aa5b1';
+    return '<span style="height:' + Math.round(22 * x[1] / max) + 'px;background:' + c + '"></span>';
+  }).join('') + '</span>';
+}
+function flagText(t) {
+  if (!t) return '';
+  if (t.flag === 'over') return '<span class="flag">⚠ Rated high, results low</span>';
+  if (t.flag === 'under') return '<span class="flag under">★ Results better than your rating</span>';
+  return '';
+}
+function resourcesFor(id) { return S.resources.filter(function (r) { return r.hubs.indexOf(id) >= 0; }); }
+function applyUpdate(r) { S.tracker = r.tracker; S.today = r.today; }
+
+/* ---------------- header and nav ---------------- */
+function renderHeader() {
+  var who = S.student ? (S.student.viewingAs ? 'Viewing as ' : '') + S.student.name + ' · ' + S.student.cls + ' · ' + S.student.course : 'Teacher';
+  document.getElementById('who').textContent = who;
+  var sel = document.getElementById('viewAs');
+  if (S.me.isTeacher) {
+    sel.style.display = '';
+    sel.innerHTML = '<option value="">Teacher view</option>' + S.students.map(function (s) {
+      return '<option value="' + esc(s.email) + '"' + (s.email === VIEW_AS ? ' selected' : '') + '>View as ' + esc(s.name) + ' (' + esc(s.cls) + ')</option>';
+    }).join('');
+  }
+  var tabs = S.mode === 'student'
+    ? [['home', 'Home'], ['spec', 'My spec points'], ['quiz', 'Quick quizzes'], ['simulation', 'Simulations'], ['activity', 'Activities'], ['skill', 'Skills'], ['past paper', 'Past paper questions']]
+    : [['teacher', 'Teacher dashboard'], ['lookup', 'Spec point lookup']];
+  document.getElementById('nav').innerHTML = tabs.map(function (t) {
+    return '<button class="' + (TAB === t[0] ? 'on' : '') + '" onclick="go(\'' + t[0] + '\')">' + t[1] + '</button>';
+  }).join('');
+}
+function go(t) { TAB = t; renderHeader(); render(); window.scrollTo(0, 0); }
+
+function render() {
+  indexPoints();
+  var el = document.getElementById('app');
+  var pre = S.student && S.student.viewingAs ? '<div class="banner">You are viewing the hub as <b>' + esc(S.student.name) + '</b> (dummy test student). Anything you rate or submit is saved as this student.</div>' : '';
+  if (TAB === 'home') el.innerHTML = pre + homeHtml();
+  else if (TAB === 'spec') el.innerHTML = pre + specHtml();
+  else if (TAB === 'quiz') el.innerHTML = pre + quizHtml();
+  else if (TAB === 'teacher') { el.innerHTML = '<div id="loading">Working out alerts…</div>'; loadTeacher(); }
+  else if (TAB === 'lookup') el.innerHTML = lookupHtml();
+  else if (TAB === 'past paper') { el.innerHTML = pre + ppqShell(); loadPpq(); }
+  else el.innerHTML = pre + resHtml(TAB);
+}
+
+/* ---------------- home ---------------- */
+function homeHtml() {
+  var h = '<h2>Hi ' + esc(S.student.name.split(' ')[0]) + ' 👋</h2>';
+  h += '<div class="card"><div class="row"><h3 class="grow" style="margin:0">Today</h3><span class="muted">Picked from reviews that are due, points you find harder, and ratings to check</span></div><div style="height:10px"></div><div class="today">';
+  if (!S.today.length) h += '<p class="muted">Nothing due. Rate some spec points to get started.</p>';
+  S.today.forEach(function (x) {
+    var p = pointById(x.id), t = S.tracker[x.id];
+    if (!p) return;
+    var res = resourcesFor(x.id).filter(function (r) { return r.url; });
+    h += '<div class="card k-' + x.kind + '"><div class="row"><span class="id">' + p.id + '</span><span class="muted grow">' + esc(p.subject + ' · ' + p.topic) + '</span></div>' +
+      '<div style="font-weight:600;margin:4px 0">' + esc(F.official ? p.official : p.key) + '</div>' +
+      '<div class="muted" style="margin-bottom:8px">' + esc(x.reason) + '</div>' +
+      '<div class="row">' + levelPill(t) + evPill(t.ev) + '</div><div class="row" style="margin-top:8px">' +
+      rateButtons(x.id, t.level) +
+      (x.hasQuiz ? '<button class="btn primary" onclick="startQuiz({hubs:[\'' + x.id + '\']})">Quiz me</button>' : '') +
+      (res.length ? '<button class="btn" onclick="openRes(\'' + res[0].id + '\')">' + esc(typeLabel(res[0].type)) + '</button>' : '') +
+      '<button class="btn" onclick="jumpTo(\'' + x.id + '\')">Details</button></div></div>';
+  });
+  h += '</div></div>';
+  // progress by subject
+  var subs = {};
+  S.points.forEach(function (p) {
+    var t = S.tracker[p.id], s = subs[p.subject] = subs[p.subject] || { n: 0, r: { red: 0, amber: 0, green: 0, none: 0 }, e: { red: 0, amber: 0, green: 0, none: 0 }, over: 0 };
+    s.n++; s.r[t.levelBand]++; s.e[t.ev.band]++; if (t.flag === 'over') s.over++;
+  });
+  h += '<div class="card"><h3 style="margin-top:0">My progress</h3><table class="tbl"><tr><th>Subject</th><th style="width:38%">My ratings</th><th style="width:38%">My results</th><th>To check</th></tr>';
+  Object.keys(subs).forEach(function (k) {
+    var s = subs[k];
+    h += '<tr><td><a href="#" onclick="F.subject=\'' + esc(k) + '\';F.topic=\'\';go(\'spec\');return false">' + esc(k) + '</a><div class="muted">' + s.n + ' points</div></td><td>' + bar(s.r, s.n) + '<div class="muted">' + (s.n - s.r.none) + ' rated</div></td><td>' + bar(s.e, s.n) + '<div class="muted">' + (s.n - s.e.none) + ' with results</div></td><td>' + (s.over ? '<span class="flag">' + s.over + '</span>' : '0') + '</td></tr>';
+  });
+  h += '</table><div class="legend" style="margin-top:8px">' + S.scale.map(function (s) { return '<span class="pill b-' + s.band + '">' + ic(s.band) + s.level + ' ' + esc(s.label) + '</span>'; }).join('') + '</div></div>';
+  return h;
+}
+function bar(c, n) {
+  var col = { red: 'var(--red)', amber: '#e0a100', green: 'var(--green)' };
+  return '<div class="bar">' + ['green', 'amber', 'red'].map(function (k) { return c[k] ? '<span style="width:' + (100 * c[k] / n) + '%;background:' + col[k] + '" title="' + c[k] + ' ' + k + '"></span>' : ''; }).join('') + '</div><div class="muted">' + ['green', 'amber', 'red'].map(function (k) { return ICON[k] + ' ' + c[k]; }).join(' &nbsp; ') + '</div>';
+}
+function jumpTo(id) {
+  var p = pointById(id); F.subject = p.subject; F.topic = p.topicNo; F.chip = 'all'; F.q = ''; F.open = {}; F.open[id] = true;
+  go('spec');
+  setTimeout(function () { var e = document.getElementById('sp-' + id); if (e) e.scrollIntoView({ block: 'center' }); }, 50);
+}
+
+/* ---------------- spec points ---------------- */
+function specHtml() {
+  var subjects = uniq(S.points.map(function (p) { return p.subject; }));
+  var topics = uniq(S.points.filter(function (p) { return p.subject === F.subject; }).map(function (p) { return p.topicNo + '|' + p.topic; }));
+  var h = '<div class="card"><div class="filters">' +
+    '<select onchange="F.subject=this.value;F.topic=\'\';render()">' + subjects.map(function (s) { return '<option' + (s === F.subject ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>' +
+    '<select onchange="F.topic=this.value;render()"><option value="">All topics</option>' + topics.map(function (t) { var a = t.split('|'); return '<option value="' + a[0] + '"' + (a[0] === F.topic ? ' selected' : '') + '>' + a[0] + ' ' + esc(a[1]) + '</option>'; }).join('') + '</select>' +
+    '<input placeholder="Search…" value="' + esc(F.q) + '" oninput="F.q=this.value;clearTimeout(window._sq);window._sq=setTimeout(renderList,250)">' +
+    '<label class="toggle"><input type="checkbox"' + (F.official ? ' checked' : '') + ' onchange="F.official=this.checked;renderList()"> Official wording</label></div>' +
+    '<div class="filters chips">' + [['all', 'All'], ['none', 'Not rated'], ['red', 'Red'], ['amber', 'Amber'], ['green', 'Green'], ['check', 'To check'], ['due', 'Due for review']].map(function (c) {
+      return '<button class="' + (F.chip === c[0] ? 'on' : '') + '" onclick="F.chip=\'' + c[0] + '\';render()">' + c[1] + '</button>';
+    }).join('') + '</div><div class="legend">' + S.scale.map(function (s) { return '<span class="pill b-' + s.band + '">' + ic(s.band) + s.level + ' ' + esc(s.label) + '</span>'; }).join('') + '</div></div>';
+  h += '<div id="list"></div>';
+  setTimeout(renderList, 0);
+  return h;
+}
+function uniq(a) { var s = {}; return a.filter(function (x) { return s[x] ? false : (s[x] = 1); }); }
+function renderList() {
+  var q = F.q.trim().toLowerCase();
+  var pts = S.points.filter(function (p) {
+    if (q) { if ((p.id + ' ' + p.key + ' ' + p.means + ' ' + p.official).toLowerCase().indexOf(q) < 0) return false; }
+    else { if (p.subject !== F.subject) return false; if (F.topic && p.topicNo !== F.topic) return false; }
+    var t = S.tracker[p.id];
+    if (F.chip === 'none') return t.level == null;
+    if (F.chip === 'red' || F.chip === 'amber' || F.chip === 'green') return t.levelBand === F.chip;
+    if (F.chip === 'check') return !!t.flag;
+    if (F.chip === 'due') return t.due;
+    return true;
+  });
+  var h = '', lastSub = null, lastTopic = null;
+  if (!pts.length) h = '<div class="card muted">No spec points match.</div>';
+  pts.forEach(function (p) {
+    var tk = p.subject + p.topicNo;
+    if (tk !== lastTopic) { if (lastTopic) h += '</div>'; h += '<div class="card"><h3 style="margin-top:0">' + esc(p.subject + ' ' + p.topicNo + ': ' + p.topic) + '</h3>'; lastTopic = tk; lastSub = null; }
+    if (p.sub !== lastSub) { h += '<div class="muted" style="margin:10px 0 2px;font-weight:600">' + esc(p.sub) + '</div>'; lastSub = p.sub; }
+    h += spHtml(p);
+  });
+  if (lastTopic) h += '</div>';
+  var el = document.getElementById('list'); if (el) el.innerHTML = h;
+}
+function spHtml(p) {
+  var t = S.tracker[p.id];
+  var h = '<div class="sp" id="sp-' + p.id + '"><div class="main"><span class="id">' + p.id + '</span>' +
+    '<div class="txt" onclick="toggleOpen(\'' + p.id + '\')"><div>' + esc(F.official ? p.official : p.key) + (p.sepOnly ? ' <span class="pill b-none" title="Separate science only">Separate only</span>' : '') + '</div>' +
+    '<div class="row" style="margin-top:4px">' + levelPill(t) + evPill(t.ev) + histBars(t.history) + flagText(t) + (t.due ? '<span class="muted">Due for review</span>' : '') + '</div></div>' +
+    '<div>' + rateButtons(p.id, t.level) + '</div></div>';
+  if (F.open[p.id]) {
+    h += '<div class="detail">';
+    if (!F.official && p.means) h += '<div class="box"><b>What this means:</b> ' + esc(p.means) + '</div>';
+    if (F.official && p.guidance) h += '<div class="box"><b>Spec note:</b> ' + esc(p.guidance) + '</div>';
+    if (F.official) h += '<div class="muted" style="margin-bottom:6px">Student version: ' + esc(p.key) + '</div>';
+    else h += '<div class="muted" style="margin-bottom:6px">Official wording: ' + esc(p.official) + '</div>';
+    var meta = [p.practical ? 'Practical' : '', p.maths ? 'Maths skill' : '', p.papers ? 'Examined on: ' + p.papers : ''].filter(String).join(' · ');
+    if (meta) h += '<div class="muted" style="margin-bottom:6px">' + esc(meta) + '</div>';
+    if (t.history.length) h += '<div style="margin-bottom:6px"><b>Rating history:</b> ' + t.history.map(function (x) { return fmtDate(x[0]) + ' → ' + x[1]; }).join(', ') + '</div>';
+    if (t.recent.length) h += '<div style="margin-bottom:6px"><b>Recent results:</b><ul style="margin:4px 0">' + t.recent.map(function (r) { return '<li>' + esc(r.label) + ': ' + r.score + '/' + r.max + ' <span class="muted">(' + fmtDate(r.t) + ')</span></li>'; }).join('') + '</ul></div>';
+    var res = resourcesFor(p.id);
+    h += '<div class="row">' + (S.quizHubs[p.id] ? '<button class="btn primary" onclick="startQuiz({hubs:[\'' + p.id + '\']})">Quiz me on this</button>' : '<span class="muted">No quiz questions for this point yet.</span>') +
+      res.map(function (r) { return '<button class="btn" onclick="openRes(\'' + r.id + '\')">' + esc(typeLabel(r.type)) + ': ' + esc(r.title) + '</button>'; }).join('') + '</div>';
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function toggleOpen(id) { F.open[id] = !F.open[id]; var e = document.getElementById('sp-' + id); if (e) e.outerHTML = spHtml(pointById(id)); }
+function rate(id, level, btn) {
+  if (btn) { var sib = btn.parentNode.querySelectorAll('button'); for (var i = 0; i < sib.length; i++) sib[i].disabled = true; }
+  call('api_rate', id, level, VIEW_AS || null, '').then(function (r) {
+    applyUpdate(r); toast('Saved: ' + id + ' → ' + level + ' (' + scaleOf(level).label + ')');
+    if (TAB === 'spec') { var e = document.getElementById('sp-' + id); if (e) e.outerHTML = spHtml(pointById(id)); } else render();
+  }).catch(function (e) { fail(e); render(); });
+}
+
+/* ---------------- quizzes ---------------- */
+function quizHtml() {
+  var green = Object.keys(S.tracker).filter(function (id) { return S.tracker[id].levelBand === 'green' && S.quizHubs[id]; }).length;
+  var h = '<div class="card"><h2>Quick quizzes</h2><p class="muted">Short multiple-choice quizzes. Every answer is saved as a result for that spec point, so it checks your self-ratings.</p>' +
+    '<div class="row"><button class="btn primary" ' + (green ? '' : 'disabled') + ' onclick="startQuiz({confident:true})">Check my green ratings</button><span class="muted">' + green + ' of your green-rated points have questions</span></div></div>';
+  h += '<div class="res">';
+  S.quizzes.forEach(function (q) {
+    var elig = q.hubs.filter(function (id) { return S.tracker[id]; });
+    if (!elig.length) return;
+    h += '<div class="card"><b>' + esc(q.name) + '</b><div class="muted">' + q.count + ' questions</div><div>' + elig.map(tagHtml).join('') + '</div><div><button class="btn primary" onclick="startQuiz({quiz:\'' + esc(q.name).replace(/'/g, "\\'") + '\'})">Start</button></div></div>';
+  });
+  return h + '</div>';
+}
+function tagHtml(id) { var p = pointById(id); return '<span class="tag" title="' + esc(p ? p.key : '') + '" onclick="jumpTo(\'' + id + '\')">' + id + '</span>'; }
+var QUIZ = null;
+function startQuiz(spec) {
+  openModal('<div id="loading">Loading quiz…</div>');
+  call('api_getQuiz', spec, VIEW_AS || null).then(function (q) {
+    QUIZ = q; QUIZ.ans = {};
+    if (!q.questions.length) { openModal('<button class="x" onclick="closeModal()">×</button><h2>No questions yet</h2><p class="muted">There are no quiz questions for this yet.</p>'); return; }
+    var h = '<button class="x" onclick="closeModal()">×</button><h2>' + esc(q.title) + '</h2>';
+    q.questions.forEach(function (x, i) {
+      h += '<div class="q" id="q-' + x.qid + '"><div style="margin-bottom:6px"><b>' + (i + 1) + '.</b> ' + esc(x.q) + ' <span class="tag">' + x.hub + '</span></div>' +
+        x.opts.map(function (o) { return '<label data-k="' + o[0] + '"><input type="radio" name="' + x.qid + '" value="' + o[0] + '" onchange="QUIZ.ans[\'' + x.qid + '\']=this.value"> ' + esc(o[1]) + '</label>'; }).join('') + '<div class="fb muted"></div></div>';
+    });
+    h += '<div class="row" style="margin-top:10px"><button class="btn primary" id="qsub" onclick="submitQuiz()">Submit</button></div>';
+    openModal(h);
+  }).catch(function (e) { closeModal(); fail(e); });
+}
+function submitQuiz() {
+  var n = Object.keys(QUIZ.ans).length;
+  if (n < QUIZ.questions.length && !confirmInline()) return;
+  document.getElementById('qsub').disabled = true;
+  call('api_submitQuiz', QUIZ.ans, VIEW_AS || null).then(function (r) {
+    applyUpdate(r);
+    var right = 0;
+    r.feedback.forEach(function (f) {
+      if (f.ok) right++;
+      var el = document.getElementById('q-' + f.qid);
+      el.querySelectorAll('label').forEach(function (l) {
+        if (l.getAttribute('data-k') === f.correct) l.className = 'right';
+        else if (l.querySelector('input').checked) l.className = 'wrong';
+        l.querySelector('input').disabled = true;
+      });
+      el.querySelector('.fb').innerHTML = (f.ok ? '✅ ' : '❌ ') + esc(f.explanation || '');
+    });
+    var b = document.getElementById('qsub');
+    b.outerHTML = '<b>Score: ' + right + ' / ' + r.feedback.length + '</b><span class="muted">Saved to your results.</span><button class="btn" onclick="closeModal();render()">Done</button>';
+  }).catch(function (e) { document.getElementById('qsub').disabled = false; fail(e); });
+}
+function confirmInline() {
+  var b = document.getElementById('qsub');
+  if (b.dataset.warned) return true;
+  b.dataset.warned = '1'; b.textContent = 'Submit anyway (some unanswered)';
+  toast('Some questions are unanswered. Unanswered ones are not saved.');
+  return false;
+}
+
+/* ---------------- resources (sims, activities, skills, past papers) ---------------- */
+function typeLabel(t) { return { simulation: 'Simulation', activity: 'Activity', skill: 'Skill', 'past paper': 'Past paper' }[t] || t; }
+function resHtml(type) {
+  var intro = {
+    simulation: 'Simulations to explore. Some open inside the hub.',
+    activity: 'Revision activities. Log your score when you finish so it counts towards your results.',
+    skill: 'Practise the maths and practical skills. Log your score when you finish.',
+    'past paper': 'Past paper questions. Mark your answers with the mark scheme, then log your mark.'
+  }[type];
+  var list = S.resources.filter(function (r) { return r.type === type && r.hubs.some(function (h) { return S.tracker[h]; }); });
+  var h = '<div class="card"><h2>' + typeLabel(type) + (type === 'past paper' ? ' questions' : 's') + '</h2><p class="muted">' + intro + '</p></div><div class="res">';
+  if (!list.length) h += '<div class="card muted">Nothing here yet.</div>';
+  list.forEach(function (r) {
+    h += '<div class="card"><b>' + esc(r.title) + '</b><div class="muted">' + esc(r.desc || '') + '</div><div>' + r.hubs.filter(function (x) { return S.tracker[x]; }).map(tagHtml).join('') + '</div><div class="row">' +
+      (r.url ? (r.embed || /^drive:/.test(r.url) ? '<button class="btn primary" onclick="openRes(\'' + r.id + '\')">Open here</button>' : '') + (/^drive:/.test(r.url) ? '' : '<a class="btn" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open in new tab</a>') : '<span class="muted">Link coming soon</span>') +
+      (r.max ? '<button class="btn" onclick="logScore(\'' + r.id + '\')">Log my score</button>' : '') + '</div></div>';
+  });
+  return h + '</div>';
+}
+function resById(id) { return S.resources.filter(function (r) { return r.id === id; })[0]; }
+function simUrl(r) { return /^drive:/.test(r.url) ? S.url + '?sim=' + encodeURIComponent(r.id) + (VIEW_AS ? '&as=' + encodeURIComponent(VIEW_AS) : '') : r.url; }
+function openRes(id) {
+  var r = resById(id);
+  if (!r.url) { logScore(id); return; }
+  if (/^drive:/.test(r.url)) { openDriveSim(r); return; }
+  if (!r.embed) { window.open(r.url, '_blank'); return; }
+  document.getElementById('modal').className = 'modal wide';
+  openModal('<button class="x" onclick="closeModal()">×</button><h2>' + esc(r.title) + '</h2><iframe class="sim" src="' + esc(r.url) + '" allowfullscreen></iframe>' +
+    '<div class="row" style="margin-top:8px"><a class="btn" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open in new tab</a>' + (r.max ? '<button class="btn" onclick="logScore(\'' + r.id + '\')">Log my score</button>' : '') + '</div>', true);
+}
+var SIMRES = null;
+function openDriveSim(r) {
+  document.getElementById('modal').className = 'modal wide';
+  openModal('<button class="x" onclick="closeModal()">×</button><h2>' + esc(r.title) + '</h2><div id="simload" class="muted" style="padding:30px;text-align:center">Loading the lab… <span id="simpct"></span></div>' +
+    '<iframe class="sim" id="simframe" style="display:none" allowfullscreen allow="fullscreen"></iframe>' +
+    '<p class="muted">Your Check answers in this lab are saved to your tracker.</p><div class="row"><button class="btn" onclick="var f=document.getElementById(\'simframe\');if(f.requestFullscreen)f.requestFullscreen()">Full screen</button></div>', true);
+  SIMRES = r.id;
+  call('api_simHtml', r.id, 0, VIEW_AS || null).then(function (first) {
+    var parts = [first.text], got = 1;
+    function done() {
+      var f = document.getElementById('simframe'); if (!f) return;
+      f.srcdoc = parts.join(''); f.style.display = ''; document.getElementById('simload').style.display = 'none';
+    }
+    if (first.n === 1) return done();
+    for (var i = 1; i < first.n; i++) (function (i) {
+      call('api_simHtml', r.id, i, VIEW_AS || null).then(function (p) {
+        parts[i] = p.text; got++;
+        var el = document.getElementById('simpct'); if (el) el.textContent = Math.round(100 * got / first.n) + '%';
+        if (got === first.n) done();
+      }).catch(function (e) { var el = document.getElementById('simload'); if (el) el.textContent = (e && e.message) || 'The lab did not load.'; });
+    })(i);
+  }).catch(function (e) { var el = document.getElementById('simload'); if (el) el.textContent = (e && e.message) || 'The lab did not load.'; });
+}
+window.addEventListener('message', function (e) {
+  var f = document.getElementById('simframe');
+  if (!f || e.source !== f.contentWindow || !e.data || !e.data.hubSimResult) return;
+  call('api_simResult', e.data.resId, e.data.record, VIEW_AS || null).then(function (r) {
+    if (r && r.saved) toast('Lab answers saved to your tracker (' + r.saved + ').');
+  }).catch(fail);
+});
+function logScore(id) {
+  var r = resById(id);
+  document.getElementById('modal').className = 'modal';
+  openModal('<button class="x" onclick="closeModal()">×</button><h2>Log my score</h2><p><b>' + esc(r.title) + '</b></p>' +
+    (r.url ? '' : '<p class="muted">Your teacher hasn\'t added the link for this yet. You can still log a score if you did it on paper.</p>') +
+    '<div class="row">Score <input id="ls" type="number" min="0" max="' + (r.max || '') + '" style="width:80px;font:inherit;padding:5px"> out of <input id="lm" type="number" min="1" value="' + (r.max || '') + '" style="width:80px;font:inherit;padding:5px"></div>' +
+    '<p class="muted">This counts for: ' + r.hubs.filter(function (x) { return S.tracker[x]; }).join(', ') + '</p><button class="btn primary" id="lsb" onclick="saveScore(\'' + id + '\')">Save</button>');
+}
+function saveScore(id) {
+  var s = document.getElementById('ls').value, m = document.getElementById('lm').value;
+  if (s === '') { toast('Enter your score.'); return; }
+  document.getElementById('lsb').disabled = true;
+  call('api_logResult', id, Number(s), Number(m), VIEW_AS || null).then(function (r) { applyUpdate(r); closeModal(); toast('Score saved.'); render(); })
+    .catch(function (e) { document.getElementById('lsb').disabled = false; fail(e); });
+}
+
+
+/* ---------------- past paper question bank ---------------- */
+var PQ = null, PF = { topic: '', hub: '', type: '', untried: false }, PQCUR = null;
+function ppqShell() {
+  return '<div class="card"><h2>Past paper questions</h2><p class="muted">Real exam questions, one part at a time, with everything the part needs. Multiple-choice parts mark themselves; for the rest, check the mark scheme and give yourself a mark. Every mark counts towards that spec point.</p><div id="ppqf"></div></div><div id="ppql"><div id="loading">Loading questions…</div></div>' +
+    '<div id="ppqsets"></div>';
+}
+function loadPpq() {
+  var sets = S.resources.filter(function (r) { return r.type === 'past paper' && r.hubs.some(function (x) { return S.tracker[x]; }); });
+  if (sets.length) document.getElementById('ppqsets').innerHTML = '<h3>Linked question sets</h3>' + resHtml('past paper').replace(/^<div class="card">.*?<\/div>/, '');
+  if (PQ) { ppqFilters(); ppqList(); return; }
+  call('api_ppqList', VIEW_AS || null).then(function (l) { PQ = l; if (TAB === 'past paper') { ppqFilters(); ppqList(); } }).catch(fail);
+}
+function ppqFilters() {
+  var topics = uniq(PQ.map(function (q) { var p = pointById(q.hub); return p ? p.subject + '|' + p.topicNo + '|' + p.topic : ''; }).filter(String));
+  var types = uniq(PQ.map(function (q) { return q.type; }).filter(String)).sort();
+  var hubs = uniq(PQ.filter(function (q) { var p = pointById(q.hub); return p && (!PF.topic || p.subject + '|' + p.topicNo === PF.topic); }).map(function (q) { return q.hub; }));
+  hubs.sort(function (a, b) { var x = a.split('.'), y = b.split('.'); return x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : Number(x[1]) - Number(y[1]); });
+  document.getElementById('ppqf').innerHTML = '<div class="filters">' +
+    '<select onchange="PF.topic=this.value;PF.hub=\'\';ppqFilters();ppqList()"><option value="">All topics</option>' + topics.map(function (t) { var a = t.split('|'); var k = a[0] + '|' + a[1]; return '<option value="' + esc(k) + '"' + (k === PF.topic ? ' selected' : '') + '>' + esc(a[0] + ' ' + a[1] + ': ' + a[2]) + '</option>'; }).join('') + '</select>' +
+    '<select onchange="PF.hub=this.value;ppqList()"><option value="">All spec points</option>' + hubs.map(function (x) { var p = pointById(x); return '<option value="' + x + '"' + (x === PF.hub ? ' selected' : '') + '>' + x + ' ' + esc(p ? p.key : '').slice(0, 60) + '</option>'; }).join('') + '</select>' +
+    '<select onchange="PF.type=this.value;ppqList()"><option value="">All question types</option>' + types.map(function (t) { return '<option' + (t === PF.type ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>' +
+    '<label class="toggle"><input type="checkbox"' + (PF.untried ? ' checked' : '') + ' onchange="PF.untried=this.checked;ppqList()"> Not tried yet</label></div>';
+}
+function ppqFiltered() {
+  return PQ.filter(function (q) {
+    var p = pointById(q.hub); if (!p) return false;
+    if (PF.topic && p.subject + '|' + p.topicNo !== PF.topic) return false;
+    if (PF.hub && q.hub !== PF.hub) return false;
+    if (PF.type && q.type !== PF.type) return false;
+    if (PF.untried && q.last) return false;
+    return true;
+  });
+}
+function ppqList() {
+  var l = ppqFiltered(), shown = l.slice(0, 200);
+  var h = '<div class="card"><div class="muted" style="margin-bottom:6px">' + l.length + ' question parts' + (l.length > 200 ? ' (showing the first 200; narrow the filters to see more)' : '') + '</div>';
+  if (!PQ.length) h += '<p class="muted">No past paper questions have been loaded yet.</p>';
+  h += '<div class="scroll"><table class="tbl"><tr><th>Question</th><th>Marks</th><th>Spec point</th><th>Type</th><th>Your last mark</th></tr>' + shown.map(function (q) {
+    var p = pointById(q.hub), last = q.last ? Math.round(100 * q.last.score / q.last.max) : null;
+    return '<tr><td><a href="#" onclick="openPpq(\'' + q.id + '\');return false">' + esc(q.paper + ' · ' + q.series + ' · Q' + q.label) + '</a>' + (q.fig ? ' <span class="muted" title="Has a figure">🖼</span>' : '') + '</td><td>' + q.marks + '</td><td>' + tagHtml(q.hub) + ' <span class="muted">' + esc(p ? p.key : '') + '</span></td><td class="muted">' + esc(q.type) + '</td><td>' +
+      (q.last ? '<span class="pill b-' + bandOf(last) + '">' + ic(bandOf(last)) + q.last.score + '/' + q.last.max + '</span>' : '<span class="muted">Not tried</span>') + '</td></tr>';
+  }).join('') + '</table></div></div>';
+  document.getElementById('ppql').innerHTML = h;
+}
+function md(s) {
+  var lines = String(s || '').split('\n'), out = [], tbl = null;
+  function flush() { if (tbl) { out.push('<table>' + tbl.join('') + '</table>'); tbl = null; } }
+  lines.forEach(function (ln) {
+    var t = ln.trim(), f = t.match(/^\[\[fig:([^\]]+)\]\]$/);
+    if (/^\|.*\|$/.test(t)) {
+      if (/^\|[\s:\-|]+\|$/.test(t)) return;
+      tbl = tbl || [];
+      tbl.push('<tr>' + t.slice(1, -1).split('|').map(function (c) { return '<td>' + esc(c.trim()) + '</td>'; }).join('') + '</tr>');
+      return;
+    }
+    flush();
+    if (f) out.push('<div class="fig" data-fig="' + esc(f[1]) + '"></div>');
+    else out.push(t ? '<div>' + esc(ln) + '</div>' : '<div style="height:8px"></div>');
+  });
+  flush();
+  return out.join('');
+}
+function mathify(el) { try { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false }); } catch (e) {} }
+function openPpq(id) {
+  document.getElementById('modal').className = 'modal';
+  openModal('<div id="loading">Loading question…</div>', true);
+  call('api_ppqPart', id, VIEW_AS || null).then(function (q) {
+    PQCUR = q;
+    var p = pointById(q.hub);
+    var h = '<button class="x" onclick="closeModal()">×</button><div class="muted">' + esc(q.paper + ' · ' + q.series) + '</div><h2>Question ' + esc(q.label) + ' <span class="muted">[' + q.marks + ' mark' + (q.marks === 1 ? '' : 's') + ']</span></h2>' +
+      '<div style="margin-bottom:8px">' + tagHtml(q.hub) + ' <span class="muted">' + esc(p ? p.key : '') + '</span></div><div class="qtext" id="qtext">' +
+      (q.context ? '<div class="ctx">' + md(q.context) + '</div>' : '') + md(q.text) + '</div><div id="qact" style="margin-top:12px">';
+    if (q.mcq) h += '<div class="row">Your answer: ' + ['A', 'B', 'C', 'D'].map(function (k) { return '<button class="btn" onclick="ppqMcq(\'' + k + '\')">' + k + '</button>'; }).join('') + '</div>';
+    else h += '<textarea id="qans" rows="4" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px" placeholder="Write your answer here first (this box is not saved)"></textarea><div class="row" style="margin-top:6px"><button class="btn primary" onclick="ppqShowMs()">Show the mark scheme</button></div>';
+    h += '</div><div id="qms"></div>';
+    openModal(h, true);
+    var el = document.getElementById('qtext');
+    var labels = {}; q.figures.forEach(function (f) { labels[f.id] = f.label; });
+    el.querySelectorAll('.fig').forEach(function (d) { d.innerHTML = '<span class="ph">Figure' + (labels[d.dataset.fig] ? ': ' + esc(labels[d.dataset.fig]) : '') + ' (loading)</span>'; });
+    mathify(el);
+    if (q.figures.length) call('api_figures', q.figures.map(function (f) { return f.id; }), VIEW_AS || null).then(function (imgs) {
+      el.querySelectorAll('.fig').forEach(function (d) {
+        var src = imgs[d.dataset.fig];
+        d.innerHTML = src ? '<img alt="' + esc(labels[d.dataset.fig] || 'Figure') + '" src="' + src + '">' : '<span class="ph">Figure: ' + esc(labels[d.dataset.fig] || d.dataset.fig) + ' (image not added yet)</span>';
+      });
+    }).catch(function () {});
+  }).catch(function (e) { closeModal(); fail(e); });
+}
+function ppqMs(ms) {
+  return '<div class="ms"><b>Mark scheme</b><div class="qtext">' + md(ms.ms) + '</div>' +
+    (ms.accepted ? '<div style="margin-top:6px"><b>Also accept:</b> ' + md(ms.accepted) + '</div>' : '') +
+    (ms.rejected ? '<div style="margin-top:6px"><b>Do not accept:</b> ' + md(ms.rejected) + '</div>' : '') +
+    (ms.tip ? '<div style="margin-top:6px"><b>Examiner tip:</b> ' + esc(ms.tip) + '</div>' : '') + '</div>';
+}
+function ppqMcq(k) {
+  var q = PQCUR;
+  document.querySelectorAll('#qact button').forEach(function (b) { b.disabled = true; });
+  call('api_ppqSubmit', q.id, null, k, VIEW_AS || null).then(function (r) {
+    applyUpdate(r); ppqRecord(q.id, r.score, r.max);
+    document.getElementById('qact').innerHTML = (r.score ? '✅ Correct: ' : '❌ Not this time. You chose ' + k + '; the answer is ') + r.key + '. <span class="muted">Saved to your results.</span>' + ppqNextBtn();
+    return call('api_ppqMark', q.id, VIEW_AS || null);
+  }).then(function (ms) { if (ms) { document.getElementById('qms').innerHTML = ppqMs(ms); mathify(document.getElementById('qms')); } }).catch(fail);
+}
+function ppqShowMs() {
+  var q = PQCUR;
+  call('api_ppqMark', q.id, VIEW_AS || null).then(function (ms) {
+    var marks = []; for (var i = 0; i <= q.marks; i++) marks.push(i);
+    document.getElementById('qms').innerHTML = ppqMs(ms) + '<div class="row markbtns" style="margin-top:10px"><b>How many marks did you get?</b>' + marks.map(function (m) { return '<button class="btn" onclick="ppqSelf(' + m + ')">' + m + '</button>'; }).join('') + '</div>';
+    document.querySelector('#qact .btn.primary').disabled = true;
+    mathify(document.getElementById('qms'));
+  }).catch(fail);
+}
+function ppqSelf(m) {
+  var q = PQCUR;
+  document.querySelectorAll('.markbtns button').forEach(function (b) { b.disabled = true; });
+  call('api_ppqSubmit', q.id, m, null, VIEW_AS || null).then(function (r) {
+    applyUpdate(r); ppqRecord(q.id, r.score, r.max);
+    document.querySelector('.markbtns').innerHTML = '<b>Saved: ' + m + ' / ' + q.marks + '.</b><span class="muted">This counts towards ' + q.hub + '.</span>' + ppqNextBtn();
+  }).catch(function (e) { document.querySelectorAll('.markbtns button').forEach(function (b) { b.disabled = false; }); fail(e); });
+}
+function ppqRecord(id, score, max) { PQ.forEach(function (x) { if (x.id === id) x.last = { t: Date.now(), score: score, max: max }; }); }
+function ppqNextBtn() {
+  var l = ppqFiltered(), i = l.map(function (x) { return x.id; }).indexOf(PQCUR.id);
+  var nx = l[i + 1];
+  return ' <button class="btn" onclick="closeModal();ppqList()">Back to the list</button>' + (nx ? '<button class="btn primary" onclick="openPpq(\'' + nx.id + '\')">Next question</button>' : '');
+}
+
+/* ---------------- modal ---------------- */
+function openModal(html, keepClass) { if (!keepClass) document.getElementById('modal').className = 'modal'; document.getElementById('modal').innerHTML = html; document.getElementById('modalBg').classList.add('on'); }
+function closeModal() {
+  var hadSim = !!document.querySelector('#modal iframe.sim');
+  document.getElementById('modalBg').classList.remove('on'); document.getElementById('modal').innerHTML = '';
+  if (hadSim && S.mode === 'student') refreshTracker();
+}
+function refreshTracker() {
+  call('api_bootstrap', VIEW_AS || null).then(function (d) { S.tracker = d.tracker; S.today = d.today; if (TAB !== 'spec') render(); }).catch(function () {});
+}
+
+/* ---------------- teacher ---------------- */
+function loadTeacher() {
+  call('api_teacher', TCLS || null).then(function (t) { T = t; if (TAB === 'teacher') document.getElementById('app').innerHTML = teacherHtml(); }).catch(fail);
+}
+function teacherHtml() {
+  var h = '<div class="card"><div class="row"><h2 class="grow" style="margin:0">Teacher dashboard</h2><select onchange="TCLS=this.value;render()" style="font:inherit;padding:5px"><option value="">All classes</option>' +
+    T.classes.map(function (c) { return '<option' + (c === TCLS ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select><button class="btn" onclick="render()">Refresh</button></div>' +
+    '<p class="muted">Evidence = weighted results from teacher-marked exams (counted most), past papers, quizzes, activities, sims and skills, with recent results counting more. Green from ' + T.thresholds.green + '%, amber from ' + T.thresholds.amber + '%. Weights are in the Config tab.</p></div>';
+  // alerts
+  var over = T.alerts.filter(function (a) { return a.type === 'over'; }), inact = T.alerts.filter(function (a) { return a.type === 'inactive'; }), under = T.alerts.filter(function (a) { return a.type === 'under'; });
+  h += '<div class="card"><h3 style="margin-top:0">Alerts</h3>';
+  h += '<p><b>' + over.length + '</b> rated high but scoring low · <b>' + inact.length + '</b> inactive · <b>' + under.length + '</b> under-confident</p>';
+  if (inact.length) h += '<p>' + inact.map(function (a) { return '<span class="pill b-amber">' + ic('amber') + esc(a.name) + ': ' + (a.days == null ? 'no activity yet' : 'nothing for ' + a.days + ' days') + '</span>'; }).join(' ') + '</p>';
+  h += '<div class="scroll"><table class="tbl"><tr><th>Student</th><th>Spec point</th><th>Rating</th><th>Results</th><th></th></tr>';
+  over.concat(under).slice(0, 60).forEach(function (a) {
+    var s = scaleOf(a.level);
+    h += '<tr><td>' + esc(a.name) + '</td><td><span class="tag" onclick="lookup(\'' + a.id + '\')">' + a.id + '</span> ' + esc(a.key) + '</td><td><span class="pill b-' + (s ? s.band : 'none') + '">' + ic(s ? s.band : 'none') + a.level + ' ' + esc(s ? s.label : '') + '</span></td><td><span class="pill b-' + bandOf(a.pct) + '">' + ic(bandOf(a.pct)) + a.pct + '%</span> <span class="muted">(' + a.n + ')</span></td><td>' +
+      (a.type === 'over' ? '<span class="flag">Rated high, scored low</span>' : '<span class="flag under">Under-confident</span>') + '</td></tr>';
+  });
+  h += '</table></div>' + (over.length + under.length > 60 ? '<p class="muted">Showing the first 60.</p>' : '') + '</div>';
+  // heat map
+  var topics = T.topics.filter(function (tp) { return T.grid.some(function (r) { return r.cells[tp.key]; }); });
+  h += '<div class="card"><h3 style="margin-top:0">Class overview by topic</h3><p class="muted">Each cell: colour and symbol = evidence from results (▲ green, ■ amber, ▼ red, ○ none); number = average self-rating (rated points / points). Click a name to see the hub as that student.</p><div class="scroll"><table class="grid-tbl"><tr><th>Student</th><th>Rated</th>' +
+    topics.map(function (tp) { return '<th title="' + esc(tp.subject + ' ' + tp.no + ': ' + tp.name) + '">' + tp.subject[0] + tp.no + '</th>'; }).join('') + '</tr>';
+  T.grid.forEach(function (r) {
+    h += '<tr><td class="name"><a href="#" onclick="viewAs(\'' + r.email + '\');return false">' + esc(r.name) + '</a> <span class="muted">' + esc(r.cls) + '</span></td><td>' + r.rated + '/' + r.eligible + '</td>' +
+      topics.map(function (tp) {
+        var c = r.cells[tp.key]; if (!c) return '<td class="muted">–</td>';
+        return '<td class="b-' + c.evBand + '" title="' + esc(tp.name) + ': results ' + (c.ev == null ? 'none' : c.ev + '%') + ', avg rating ' + (c.lv == null ? 'none' : c.lv) + ', ' + c.rated + '/' + c.n + ' rated">' + ICON[c.evBand] + ' ' + (c.lv == null ? '·' : c.lv) + '</td>';
+      }).join('') + '</tr>';
+  });
+  h += '</table></div><p class="muted">Topic codes: ' + topics.map(function (tp) { return tp.subject[0] + tp.no + ' ' + esc(tp.name); }).join(' · ') + '</p></div>';
+  // weak points
+  h += '<div class="card"><h3 style="margin-top:0">Spec points where this group most often drops marks</h3><table class="tbl"><tr><th>Spec point</th><th>Avg results</th><th>Avg rating</th></tr>' +
+    T.weak.map(function (w) { return '<tr><td><span class="tag" onclick="lookup(\'' + w.id + '\')">' + w.id + '</span> ' + esc(w.key) + '</td><td><span class="pill b-' + w.band + '">' + ic(w.band) + w.ev + '%</span> <span class="muted">' + w.evN + ' students</span></td><td>' + (w.lv == null ? '–' : w.lv) + ' <span class="muted">' + w.lvN + ' rated</span></td></tr>'; }).join('') + '</table></div>';
+  return h;
+}
+function bandOf(p) { if (p == null) return 'none'; return p >= S.thresholds.green ? 'green' : p >= S.thresholds.amber ? 'amber' : 'red'; }
+function viewAs(email) { VIEW_AS = email; PQ = null; TAB = 'home'; load(); }
+function lookupHtml() {
+  return '<div class="card"><h2>Spec point lookup</h2><div class="row"><input id="lk" placeholder="e.g. P1.19" style="font:inherit;padding:6px;width:140px" onkeydown="if(event.key===\'Enter\')lookup(this.value)"><button class="btn primary" onclick="lookup(document.getElementById(\'lk\').value)">Show</button><span class="muted">Shows every student\'s rating and results for one point, plus your answer notes.</span></div></div><div id="lkout"></div>';
+}
+function lookup(id) {
+  id = String(id || '').trim().toUpperCase();
+  if (!id) return;
+  if (TAB !== 'lookup') { TAB = 'lookup'; renderHeader(); render(); document.getElementById('lk').value = id; }
+  document.getElementById('lkout').innerHTML = '<div id="loading">Loading…</div>';
+  call('api_teacherPoint', id, TCLS || null).then(function (r) {
+    var p = r.point;
+    var h = '<div class="card"><div class="row"><span class="id">' + p.id + '</span><b class="grow">' + esc(p.key) + '</b><span class="muted">' + esc(p.subject + ' ' + p.topicNo + ' ' + p.topic) + (p.sepOnly ? ' · Separate only' : '') + '</span></div>' +
+      '<div class="sp"><div class="detail" style="margin-left:0"><div class="box"><b>Official:</b> ' + esc(p.official) + '</div><div class="box"><b>What this means (students see):</b> ' + esc(p.means) + '</div><div class="box" style="background:#fff7d6"><b>Answer notes (teacher only):</b> ' + esc(p.answer || '') + '</div></div></div>' +
+      '<table class="tbl"><tr><th>Student</th><th>Rating</th><th>History</th><th>Results</th></tr>' + r.rows.map(function (x) {
+        var s = scaleOf(x.level);
+        return '<tr><td>' + esc(x.name) + ' <span class="muted">' + esc(x.cls) + '</span></td><td>' + (x.level == null ? '<span class="pill b-none">Not rated</span>' : '<span class="pill b-' + x.levelBand + '">' + ic(x.levelBand) + x.level + ' ' + esc(s ? s.label : '') + '</span>') + '</td><td>' + histBars(x.history) + '</td><td>' + evPill(x.ev) + '</td></tr>';
+      }).join('') + '</table></div>';
+    document.getElementById('lkout').innerHTML = h;
+  }).catch(function (e) { document.getElementById('lkout').innerHTML = ''; fail(e); });
+}
+
+load();
+</script>
+</body>
+</html>
