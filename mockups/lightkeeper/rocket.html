@@ -232,7 +232,7 @@ function launch(){const q=$("#seq");q.querySelectorAll("img").forEach(i=>i.remov
  const step=()=>{imgs.forEach((im,j)=>im.classList.toggle("on",j===k));$("#cap").textContent=SEQ[k][1];$("#cap").style.display="block";k++;
   TM.push(setTimeout(k<SEQ.length?step:lookBack,k<SEQ.length?3600:3200))};step();$("#skip").focus()}
 /* looking back: the Pale Blue Dot (photo, Sagan's words and reading), then on board */
-function lookBack(){TM.forEach(clearTimeout);TM=[];$("#skip").style.display="none";$("#cap").style.display="none";if(window.LK_PBD)LK_PBD.show({onDone:finish});else finish()}
+function lookBack(){TM.forEach(clearTimeout);TM=[];$("#skip").style.display="none";$("#cap").style.display="none";if(window.LK_PBD)LK_PBD.show({onDone:finish,onSkip:()=>{if(LKS){LKS.setLaunched();location.href="home-7.html"}else finish()}});else finish()}
 function finish(){TM.forEach(clearTimeout);TM=[];const q=$("#seq"),imgs=[...q.querySelectorAll("img")];imgs.forEach((im,j)=>im.classList.toggle("on",j===0));$("#cap").style.display="none";$("#skip").style.display="none";$("#fin").classList.add("on");$("#finDone").focus()}
 
 document.addEventListener("click",e=>{const tEl=e.target.closest("[data-t]");if(tEl){openTopic(tEl.dataset.t);return}
