@@ -41,9 +41,16 @@
  "IG-PH-2P-2011-Q2cii": {
   "v": [
    "1.1e-5",
-   "1.13e-5"
+   "1.13e-5",
+   "2.2e-5",
+   "2.3e-5",
+   "2.27e-5",
+   "5.5e-6",
+   "5.7e-6",
+   "5.67e-6"
   ],
-  "u": "A"
+  "u": "A",
+  "note": "the scheme allows a factor of 2 either way"
  },
  "IG-PH-2P-2411-Q2biii": {
   "v": [

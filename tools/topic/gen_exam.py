@@ -291,6 +291,21 @@ def scheme_fault(ms, marks):
     return marks >= 2 and len(w) == 1
 
 
+def kw_record(p, kw):
+    """Key words per (split) scheme line, each a list of accepted forms ("V = IR | R = V / I"). Lines that
+    split_points breaks up keep their words on the piece that is the mark point; notes get none."""
+    calc = p["tags"].get("question_type") == "calculation"
+    if kw is None or (p["id"] not in kw and not calc):
+        return None
+    out = []
+    for i, line in enumerate(p["ms"]):
+        words = [k.split(" | ") for k in kw.get(p["id"], {}).get(str(i), [])] if not calc else []
+        pieces = split_points([line])
+        pts = [j for j, x in enumerate(pieces) if re.search(r"(?:^|[^\d.])\(([1-9])\)\s*$", x)] or [len(pieces) - 1]
+        out += [words if j == pts[0] else [] for j in range(len(pieces))]
+    return out if len(out) == len(split_points(p["ms"])) else [[] for _ in split_points(p["ms"])]
+
+
 def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
     prev = earlier(p, parts or {})
     need_blocks = []
@@ -341,8 +356,7 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
         "onpaper": on_paper(p, text), "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
         "po": bool(STAR_BY_ID[star].get("route")),   # Physics-only star: 4PH1 route only
         # key words are written per line of the scheme as printed: a part whose lines were split keeps none
-        "kw": [[] for _ in split_points(p["ms"])] if kw is not None and p["id"] in kw and split_points(p["ms"]) != p["ms"] else None if kw is None or (p["id"] not in kw and p["tags"].get("question_type") != "calculation") else ([[] for _ in p["ms"]] if p["tags"].get("question_type") == "calculation"
-                                       else [[k.split(" / ") for k in kw.get(p["id"], {}).get(str(i), [])] for i in range(len(p["ms"]))]),
+        "kw": kw_record(p, kw),
         "ans": (ans or {}).get(p["id"]),
         "er": {"comment": er.get("comment", ""), "band": er.get("band", ""), "errors": [e["text"] for e in er.get("errors", [])]},
     }
