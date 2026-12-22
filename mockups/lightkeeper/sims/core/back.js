@@ -1,0 +1,12 @@
+/* The way out of every lab: Home, and the star page the student came from (or the lab's topic, if the lab was opened on its own).
+   Each lab names itself on its script tag: <script src="core/back.js" data-topic="forces" data-name="Forces and motion">. Load after the lab's own scripts. */
+(function(){
+  var me = document.currentScript, topic = me.dataset.topic, name = me.dataset.name, back = document.getElementById('backStar'), key = 'cosmos-home', home = '../home-plain.html', h;
+  try { var r = document.referrer; if(r && new URL(r).origin === location.origin && !/\/(topic|questions|sims|exam)\//.test(new URL(r).pathname)) sessionStorage.setItem(key, r.split('#')[0]); h = sessionStorage.getItem(key); } catch(e){}
+  var a = document.createElement('a'); a.className = 'tool backstar'; a.id = 'homeLink'; a.href = h || home; a.title = 'Cosmos home';
+  a.innerHTML = '<svg viewBox="0 0 16 16"><path d="M2 8l6-5.5L14 8M4 6.8V13.5h8V6.8"/></svg><span>Home</span>';
+  back.before(a);
+  function show(){ if(!back.classList.contains('hidden')) return; back.href = '../topic/' + topic + '.html'; back.title = 'Back to ' + name; back.querySelector('span').textContent = name; back.classList.remove('hidden'); }
+  /* the lab fills in the star itself once it has started; without a star this names the topic */
+  show(); var css = document.createElement('style'); css.textContent = '.backstar{text-transform:none !important;letter-spacing:0 !important;font-size:1rem;min-height:40px}@media (max-width:760px){.top .brand{flex:1 1 60%}#soundBtn{order:2}#homeLink,#backStar{order:3}.backstar span{max-width:56vw;overflow:hidden;text-overflow:ellipsis}}'; document.head.appendChild(css);
+})();
