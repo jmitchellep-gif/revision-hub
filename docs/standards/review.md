@@ -23,12 +23,13 @@ You get only the finished work, the standards and John's past corrections (`corr
 1. `docs/BUILD-STANDARDS.md`: the 12 core rules, No AI tells, Part 2 "What finished means"
 2. `docs/STYLE-GUIDE.md`: the core rules and the Quick check at the end
 3. `CLAUDE.md`: the settings card and this project's own rules
-4. `docs/standards/common.md`
-5. this file
-6. `docs/standards/corrections.md`
-7. the strand file for the work, down to **Tasks**
+4. `docs/visual-guide.md`: how Cosmos looks
+5. `docs/standards/common.md`
+6. this file
+7. `docs/standards/corrections.md`
+8. the strand file for the work, down to **Tasks**
 
-Only the 12 core rules and Cosmos's own rules can be broken. Everything else in John's two guides is a default: report a difference only as Polish, and never where Cosmos has decided otherwise (`docs/decisions.md`, `docs/guide-conflicts.md`).
+Only the 12 core rules and Cosmos's own rules, including the visual guide, can be broken. On a page nobody has changed since 22 Dec, report a difference from the visual guide as Polish. Everything else in John's two guides is a default: report a difference only as Polish, and never where Cosmos has decided otherwise (`docs/decisions.md`, `docs/guide-conflicts.md`).
 
 **The person starting the check fills this in:**
 

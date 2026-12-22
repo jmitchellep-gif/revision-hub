@@ -5,6 +5,7 @@ Written Tue 22 Dec 2026 from `docs/workstreams.md` (approved by John, 17 Dec 202
 | File | What it's for | Who reads it |
 | --- | --- | --- |
 | [common.md](common.md) | The brief and rules every strand shares, the gate before John sees anything new, the layout check, and who owns which files | Every strand, before any work |
+| [../visual-guide.md](../visual-guide.md) | How Cosmos looks: page families, colours, text sizes, spacing, controls, graphs, artwork, movement, words. In use since 22 Dec | Every strand and reviewer |
 | [review.md](review.md) | The full check: brief, checklist, fault list, severities. Used for the gate and the full check | The fresh reviewer |
 | [corrections.md](corrections.md) | Everything John has had to point out, as rules to check | Every builder and reviewer; every strand adds to it |
 | [home-galaxy-rocket.md](home-galaxy-rocket.md) | Strand 1 | Strand 1 and its reviewer |
@@ -20,11 +21,11 @@ Written Tue 22 Dec 2026 from `docs/workstreams.md` (approved by John, 17 Dec 202
 ## Which rule wins
 
 1. What John asks now
-2. Cosmos's own decisions: `CLAUDE.md`, `docs/decisions.md`, `HANDOVER.md`
+2. Cosmos's own decisions: `CLAUDE.md`, `docs/decisions.md`, `docs/visual-guide.md`, `HANDOVER.md`
 3. The 12 core rules in `docs/BUILD-STANDARDS.md` and `docs/STYLE-GUIDE.md`
 4. The defaults in those two guides
 
-A default never changes how Cosmos already works. `HANDOVER.md` is a guide and never replaces a rule on its own. When two Cosmos decisions disagree, the later one of John's wins.
+A default never changes how Cosmos already works. `HANDOVER.md` is a guide and never replaces a rule on its own. When two Cosmos decisions disagree, the later one of John's wins. Where the visual guide clashes with `CLAUDE.md` or `HANDOVER.md`, the clash is in `docs/decisions.md`, section 4: keep the older rule until John answers.
 
 ## Keeping these files right
 

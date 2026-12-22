@@ -6,7 +6,7 @@ From sections 2 and 3 of `docs/workstreams.md` (approved by John, 17 Dec 2026), 
 
 You run one strand of Cosmos, the IGCSE Physics revision website in `jmitchellep-gif/revision-hub`. John is the creative director. You bring everything up to standard before he sees it.
 
-1. **Read first:** `HANDOVER.md`, `CLAUDE.md` (settings card first), `docs/BUILD-STANDARDS.md`, `docs/STYLE-GUIDE.md`, `docs/guide-conflicts.md`, this file, `review.md`, `corrections.md`, your strand file, and the project notes your strand file names. `README.md` says which rule wins.
+1. **Read first:** `HANDOVER.md`, `CLAUDE.md` (settings card first), `docs/BUILD-STANDARDS.md`, `docs/STYLE-GUIDE.md`, `docs/guide-conflicts.md`, **`docs/visual-guide.md`**, this file, `review.md`, `corrections.md`, your strand file, and the project notes your strand file names. `README.md` says which rule wins.
 2. **Work through your task list in order**, and keep it on your checklist. John can drop ideas in at any time: add them, and flag any that would push a demo task past its date.
 3. **Do exactly what was asked.** Extras go in a Suggestions list. Never delete, remove or share anything without John's OK for that exact thing.
 4. **Change only the files your strand owns** (table below). For anyone else's file, ask that strand or the coordinator first.
@@ -20,6 +20,7 @@ You run one strand of Cosmos, the IGCSE Physics revision website in `jmitchellep
 - [ ] Every changed page opened at 1470×956, 1280×700 and 1180×700; also 390 wide for question, exam and topic pages
 - [ ] Checked with a demo student **and** with empty data
 - [ ] Checked on 4PH1 and 4SD0 if stars, questions or counts changed
+- [ ] It follows `docs/visual-guide.md`: colours, text sizes, spacing, controls and words
 - [ ] The strand's test scripts pass
 - [ ] The layout check passes on every changed page
 - [ ] Every line of `corrections.md` that fits the page
@@ -27,6 +28,13 @@ You run one strand of Cosmos, the IGCSE Physics revision website in `jmitchellep
 - [ ] No console errors
 - [ ] The **No AI tells** list in `docs/BUILD-STANDARDS.md`, line by line
 - [ ] Any image another AI needs to make is in `docs/IMAGES-TO-REPLACE.md`
+
+## The visual guide
+
+**`docs/visual-guide.md` is how Cosmos looks** (John said yes, 22 Dec 2026). Every strand follows it for anything new, and for any page it changes. Older pages move over as they are worked on, not in one sweep (this timing is Claude's suggestion).
+
+- Colours and text sizes go into `tokens.css` once, by its owner (strand 1). Don't put the guide's values into your own page.
+- The layout check's limits are the least that passes. The guide's sizes are what to aim for.
 
 ## The gate: before John sees anything new
 
@@ -138,7 +146,7 @@ Paths are inside `mockups/lightkeeper/` unless they start with `docs/`, `data/`,
 | 6 Core skills | new `skills/`, `data/skill-*.csv`, `docs/core-skills-plan.md`, `docs/skill-ladders.md`, `tools/skills/**`, `tools/check-page.js` (shared layout check) |
 | 7 Simulations | `sims/**` |
 | 8 Engine and teacher view | new `hub/`, new `live.js`, teacher view pages |
-| Coordinator | `HANDOVER.md`, `README.md`, `CLAUDE.md`, `docs/workstreams.md`, `docs/standards/**`, `docs/decisions.md`, `docs/status-map/**` |
+| Coordinator | `HANDOVER.md`, `README.md`, `CLAUDE.md`, `docs/workstreams.md`, `docs/standards/**`, `docs/decisions.md`, `docs/visual-guide.md`, `docs/status-map/**` |
 
 **Agreed exceptions**
 - Any strand adds its own entries to `docs/IMAGES-TO-REPLACE.md`.

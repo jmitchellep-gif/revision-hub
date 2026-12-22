@@ -1,10 +1,10 @@
-# Cosmos visual guide (proposed)
+# Cosmos visual guide
 
-> **Proposed, 22 Dec 2026. Don't build from this until John says yes.** ChatGPT led on images and visual style. Claude checked readability, physics, what can be built and John's decisions. Both agree with everything in it. Until then `docs/STYLE-GUIDE.md` applies, and it stays John's master afterwards: this would be Cosmos's own guide beside it.
+> **In use since Tue 22 Dec 2026, when John said yes.** ChatGPT led on images and visual style. Claude checked readability, physics, what can be built and John's decisions. This is Cosmos's own guide. John's masters, `docs/STYLE-GUIDE.md` and `docs/BUILD-STANDARDS.md`, are unchanged: their core rules always apply. Where this guide clashes with `CLAUDE.md`, `HANDOVER.md` or a master, the clash is listed for John in `docs/decisions.md`, section 4.
 
 Cosmos is a physics revision website for Pearson Edexcel International GCSE Physics and Double Award students aged 14–16.
 
-Values marked **proposed** await approval. Where a table or subsection is marked proposed, this applies to all new values within it. Dimensions are CSS pixels unless stated otherwise.
+Dimensions are CSS pixels unless stated otherwise.
 
 ## 1. The visual idea
 
@@ -45,27 +45,27 @@ Keep every colour in `tokens.css`. Canvas drawing reads the same values through 
 | Token | Hex | Purpose |
 |---|---|---|
 | Background | `#03050D` | Main background |
-| Surface | `#0E1429` | Cards and navigation, proposed |
-| Raised surface | `#171F3E` | Secondary controls, proposed |
-| Hover | `#222E55` | Hovered surfaces, proposed |
-| Divider | `#303B5C` | Decorative divisions, proposed |
-| Control edge | `#65749B` | Control boundaries, proposed |
-| Text | `#F4F5FC` | Main text, proposed |
-| Secondary text | `#BAC5DC` | Supporting text, proposed |
+| Surface | `#0E1429` | Cards and navigation |
+| Raised surface | `#171F3E` | Secondary controls |
+| Hover | `#222E55` | Hovered surfaces |
+| Divider | `#303B5C` | Decorative divisions |
+| Control edge | `#65749B` | Control boundaries |
+| Text | `#F4F5FC` | Main text |
+| Secondary text | `#BAC5DC` | Supporting text |
 | Gold | `#F5B301` | Start and primary action |
-| Gold ink | `#151107` | Text on gold, proposed |
+| Gold ink | `#151107` | Text on gold |
 | Selected | `#2C3F92` | Current tab or selection |
 | Blue | `#0072B2` | Done, Save and correct: fills, icons and edges only, never text on dark |
 | Vermillion | `#D55E00` | Incorrect and "not yet" |
 | Orange | `#E69F00` | Warnings only, always with the warning icon |
-| Link | `#8FD1FF` | Text links, proposed |
-| Focus | `#A9DCFF` | Keyboard focus, proposed |
+| Link | `#8FD1FF` | Text links |
+| Focus | `#A9DCFF` | Keyboard focus |
 
 ### 3.2 Topic colours
 
 These colours belong to the painted galaxy. Keep their order and identity across the website.
 
-| Topic | Colour | Hex | Icon, proposed |
+| Topic | Colour | Hex | Icon |
 |---|---|---|---|
 | Forces | Orange | `#FF9F43` | Force arrow |
 | Electricity | Yellow | `#FFD84A` | Lightning bolt |
@@ -94,7 +94,7 @@ Use Exo 2 for headings, Nunito Sans for reading, interfaces and data, and IM Fel
 
 Supply fonts as `.woff2`. Use tabular numerals for measurements and tables.
 
-### Type scale — proposed
+### Type scale
 
 Values show size and line height.
 
@@ -113,7 +113,7 @@ Values show size and line height.
 | Teacher table | 15/22 | 15/22 | 400 |
 
 1. Reserve 14px for captions. No smaller student text.
-2. Keep reading lines between 45 and 70 characters where space permits, proposed.
+2. Keep reading lines between 45 and 70 characters where space permits.
 3. Left-align teaching material. Use capitals only for short labels.
 4. Never truncate topic names, instructions within exam questions, answers or results.
 5. Give each specification point one concise statement without a second explanatory line.
@@ -121,7 +121,7 @@ Values show size and line height.
 
 ## 5. Layout and spacing
 
-### Grid — proposed
+### Grid
 
 | Viewport | Content | Each margin | Columns | Gutter | Study sidebar |
 |---|---:|---:|---:|---:|---:|
@@ -135,7 +135,7 @@ Values show size and line height.
 
 The sidebar sits inside the content width. Interpolate between laptop sizes. Below 768px use one main content column.
 
-### Dimensions — proposed
+### Dimensions
 
 - Use spacing of 4, 8, 12, 16, 24, 32, 48 and 64px.
 - Use minimum header heights of 64px on laptops and 56px on phones.
@@ -147,9 +147,9 @@ The sidebar sits inside the content width. Interpolate between laptop sizes. Bel
 ### Home
 
 1. Both Home modes fit laptop screens without scrolling at normal text size.
-2. Lead with one recommendation. Allow two secondary “Or” choices, proposed.
+2. Lead with one recommendation. Allow two secondary “Or” choices.
 3. Show progress, exam practice, labs and skills without duplicating recommendations.
-4. Keep the illustrated Home recommendation within 344px width and permanent panels within 35% of the scene, proposed.
+4. Keep the illustrated Home recommendation within 344px width and permanent panels within 35% of the scene.
 5. Protect the central sky, telescope and display cases. Extend artwork to every edge.
 6. Move detailed statistics into Progress.
 
@@ -171,7 +171,7 @@ The sidebar sits inside the content width. Interpolate between laptop sizes. Bel
 5. Keep unavailable controls visible and greyed. Give the reason on activation.
 6. Allow click placement wherever dragging is available.
 
-### Component dimensions — proposed
+### Component dimensions
 
 | Component | Specification |
 |---|---|
@@ -184,7 +184,7 @@ The sidebar sits inside the content width. Interpolate between laptop sizes. Bel
 | Focus ring | 3px outline, 3px offset |
 | Pop-up | 480px width, 85% maximum viewport height, 16px phone margins |
 
-Use one outline icon family. Limit nested panels to two levels, proposed.
+Use one outline icon family. Limit nested panels to two levels.
 
 ### States
 
@@ -212,7 +212,7 @@ Use one saving model throughout. Show routine feedback quietly in place.
 5. Put simulation controls in dedicated strips outside the scientific drawing.
 6. Use consistent particle representations and label simplified models.
 
-### Graph dimensions — proposed
+### Graph dimensions
 
 Use 16px axis titles and tick labels, 2.5px data lines and 8px markers. Give a laptop graph at least 320 × 220px. On phones use the full available width and at least 220px height.
 
@@ -248,7 +248,7 @@ Use a dominant light source and plausible reflected light. Preserve shadow detai
 4. Show individual names only for the selected arm.
 5. Every discovery depicts the named object in our galaxy.
 
-### Image production — proposed
+### Image production
 
 | Asset | Working size |
 |---|---|
@@ -273,7 +273,7 @@ Keep an approved picture sheet of the recurring places, instruments and material
 
 ## 9. Progress, rewards and movement
 
-| State | Symbol, proposed | Meaning |
+| State | Symbol | Meaning |
 |---|---|---|
 | Nebula | Dotted circle | Not started |
 | Protostar | Central dot | Learning |
@@ -290,7 +290,7 @@ Use these symbols in lists and keys. On the painted galaxy use the approved star
 5. Use verified quotations or John's own story text. Avoid spoilers.
 6. Play Sagan's Pale Blue Dot reading only over that photograph.
 
-### Motion — proposed
+### Motion
 
 | Event | Duration |
 |---|---:|
@@ -318,12 +318,12 @@ Keep scenes still between events, except that stars twinkle gently on the whole-
 2. Identify class, course, reporting period and last update.
 3. Distinguish Physics and Double Award totals, missing data and unattempted work.
 4. Use neutral wording such as “Self-marking differs from checked results”.
-5. Keep names and headings visible in large tables. Use 48px minimum rows and 12px horizontal cell padding, proposed.
+5. Keep names and headings visible in large tables. Use 48px minimum rows and 12px horizontal cell padding.
 6. Use fictional student data for demonstrations and shared development material.
 
 ## 12. Before anyone sees a page
 
-- Check real output at 1470 × 956, 1280 × 720, 1180 × 720, 390 and 320px wide (heights proposed), including empty and full data.
+- Check real output at 1470 × 956, 1280 × 720, 1180 × 720, 390 and 320px wide, including empty and full data.
 - Check the galaxy with the fewest and the most stars lit. Earned stars stand out against the brightest clouds.
 - Check alignment, text enlargement, longest names and every control state.
 - Check keyboard access, colour vision, contrast and reduced motion.
@@ -334,12 +334,12 @@ Keep scenes still between events, except that stars twinkle gently on the whole-
 
 ---
 
-# What changes from John's current guide
+# What this adds to John's style guide
 
 1. **Five kinds of page** (story, study, lab, teacher, story off), so that strands building separately make pages that match.
 2. **Set text sizes:** 19px lessons, 20px questions, 16px for controls, 14px for captions only.
-3. **Set spacing, column widths and button sizes**, where the current guide leaves them open.
-4. **Phones count from the start.** The current guide puts laptops first and phones only where an app says so.
+3. **Set spacing, column widths and button sizes**, where John's guide leaves them open.
+4. **Phones count from the start.** John's guide puts laptops first and phones only where an app says so.
 5. **Limits on Home**, so that panels don't crowd out the observatory.
 6. **Ticks only for ideas confirmed as correct**, never for matching words.
 7. **The labs use the same fonts as the rest of the site.**
@@ -357,14 +357,8 @@ Keep scenes still between events, except that stars twinkle gently on the whole-
 | Topic colours | Softer versions | Keep the galaxy's | Keep the galaxy's |
 | Colour with a key but no second sign | Not enough | Already this project's rule | A second sign every time |
 | Close cross on pop-ups | Yes | No | No: John's decision |
-| Ship | Polished wood and brass | No wood | Metal and glass, if John confirms |
+| Ship | Polished wood and brass | No wood | Metal and glass: John ruled out wood on 16 Dec |
 | Image masters | 3840px | About 1200px is what the tool makes | Keep the largest original, and check it at its real size on the page |
 | Home | Cut it down hard | Keep progress, practice, labs and skills | Keep all four, but move the detailed figures to their own pages |
 
 Nothing is left that the two couldn't agree on.
-
-# For John
-
-1. Are the text sizes right?
-2. Does "no wood inside the ship" cover the deck? Its picture on the site is wood-panelled now.
-3. Should "Review" replace "Rescue" in student text?

@@ -126,7 +126,12 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 11 | `docs/rewards-schedule.md`; `HANDOVER.md` open questions | The shutters trigger is still proposed or open | John, 16 Dec: one topic fully lit, and its topic review passed | Mark it decided |
 | 12 | Design doc, "Decisions to make" tab | Constellation lines, Mk I needed for launch, and skills building the rocket are shown as decided | John dropped all three later on 16 Dec | Point the tab to this log |
 | 13 | `docs/guide-conflicts.md`, A3 | No full check has been run yet | Still true for the pages as far as the records show, so today's will be the first. Question pools have had their own blind reviews | Remove A3 once it's done |
-| 14 | `CLAUDE.md`: "students 16px+ body" | 16 px is enough for students | John, 22 Dec: 16 px body text on a core skills lesson was "too small". That page now uses 19 px | Set a bigger minimum for lesson and question pages. Suggested: 18 px body text and 20 px questions. `tokens.css` also allows 14 px captions, which the shared layout check fails; suggested: keep 14 px for captions and card numbers only, and nothing smaller |
+| 14 | `CLAUDE.md`: "students 16px+ body" | 16 px is enough for students | The visual guide (John, 22 Dec) sets 19 px for lessons, 20 px for questions, 16 px for controls and 14 px for captions only | Point the line to the visual guide |
+| 15 | `CLAUDE.md` (check 1470, 1280 and 1180; laptops first) | Phones only have to work, with 390 checked for question pages | The visual guide (John, 22 Dec) checks every page at 390 and 320 too | Add 390 and 320 to the sizes |
+| 16 | `CLAUDE.md`: confirm only when saved work would be lost | One reason to ask "are you sure" | The visual guide also allows it when an assessment rule needs it, such as "Give yourself full marks anyway?" (John, 21 Dec) | Add the second reason |
+| 17 | `HANDOVER.md` section 4: Igniting star is small, soft and warm, with no spikes | How the stage looks | The visual guide's symbol for it in lists is a four-point star, which has points | Keep the galaxy as it is; use the four-point symbol only in lists and keys |
+| 18 | `HANDOVER.md` section 4 and the visual guide, section 8 | The rocket is the real Starship V3; the guide says "keep the approved exterior" | John, 22 Dec: the rocket will change to a predicted future Starship | Update both once John picks the design |
+| 19 | `docs/BUILD-STANDARDS.md` (John's master) and `CLAUDE.md`, Images lines | Gemini makes images, ChatGPT upscales | John, 22 Dec: ChatGPT makes them, and the visual guide says the same | John changes his master if he wants to. New wording for `CLAUDE.md` is with him |
 
 **Added while writing the checklists, for John's OK:** what counts as a Blocker, Must fix or Polish (`review.md`; the plan named the three but didn't define them), and the check that one signed-in student can't see another's data (`engine.md`); and which small fixes can skip the gate's reviewer (`common.md`).
 
@@ -167,6 +172,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 17 Dec | `HANDOVER.md` is a guide; rule changes go to John first |
 | 17 Dec | Pop-ups have no ×; anything editable looks subtly clickable |
 | 22 Dec | Claude's strands don't work on visuals. ChatGPT makes the images from `docs/IMAGES-TO-REPLACE.md`, with creative control, and John chooses. Replaces "Gemini creates, ChatGPT upscales" |
+| 22 Dec | The visual guide that Claude and ChatGPT agreed is in use (`docs/visual-guide.md`). John's two masters are unchanged |
 | 22 Dec | The student's rocket will change to a predicted future Starship. Its pictures are on hold until John picks the design |
 | 22 Dec | Priorities: all quiz questions, all exam questions, new labs, a better hub |
 | 22 Dec | For every strand: a fresh reviewer checks anything new, and it reaches John only once the fault list is clear; an automatic layout check on every page at every size; one shared list of his corrections (`docs/standards/corrections.md`) |
@@ -183,6 +189,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 16 Dec | One target grade the student can edit. It never changes real scores, and the site never suggests one |
 | 16 Dec | Physics-only content shows only on 4PH1 |
 | 16 Dec | Stages: Nebula, Protostar, Igniting star, Main-sequence star; Fading for review |
+| 22 Dec | "Review" replaces "Rescue" for fading stars, in everything students read |
 | 16 Dec | Three tools only. The equation list matches Pearson's exactly. Equations are never recalled |
 | 21 Dec | 17 Physics-only stars (S66–S82) on their own arms |
 
