@@ -3,7 +3,9 @@
    Load after the lab's own scripts, before labStart. Works with core/phone.css. */
 { const isPhone = () => innerWidth <= 760, wrap = $('#wrap'), isBoard = () => { const q = curQ(); return !!q && q.kind === 'board'; };
   const HB = 390, HS = 540, GH = 190; let strip = 0, want = 0, had = {g:false, n:false}, pick = 'n', last = '', inDraw = false, said = '';
-  const tall = () => isBoard() ? HB : app.sim && app.sim.phoneH ? app.sim.phoneH() : HS;
+  /* a board with cards on it grows until every card shows */
+  let grow = 0, grownFor = null;
+  const tall = () => isBoard() ? HB + (curQ() === grownFor ? grow : 0) : app.sim && app.sim.phoneH ? app.sim.phoneH() : HS;
   const crop = h => { const s = app.sim; if(!s || !s.overlay || isBoard()) return h; const o = s.overlay(), low = o && o.boxes ? o.boxes.filter(b => b.y > h*.5 && !b.keep) : []; return low.length ? Math.round(Math.min(...low.map(b => b.y)) - 4) : h; };
   const seg = document.createElement('div'); seg.className = 'phseg hidden'; seg.innerHTML = '<button class="tile" data-ph="n">Numbers</button><button class="tile" data-ph="g">Graph</button>'; wrap.before(seg);
   const mark = () => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ph === pick)); mark();
@@ -16,15 +18,16 @@
   resize = function(){ if(!app.sim) return; if(!isPhone()){ if(last){ last = ''; stage.classList.remove('nofig'); strip = 0; ['--sh', '--crop'].forEach(k => wrap.style.removeProperty(k)); } return desk(); }
     stage.classList.toggle('nofig', bare()); const w = width(), h = tall(), c = crop(h), S = isBoard() ? 0 : strip; W = w; H = h; wrap.style.setProperty('--sh', S + h + 'px'); wrap.style.setProperty('--crop', S + c + 'px'); last = [w, h, c, S, bare()].join();
     DPR = window.devicePixelRatio || 1; cv.style.touchAction = app.sim.plot ? 'none' : 'pan-y'; cv.width = Math.round(w*DPR); cv.height = Math.round((S + h)*DPR); ctx.setTransform(DPR, 0, 0, DPR, 0, S*DPR); if(app.sim.resize) app.sim.resize();
-    if(isBoard()) drawFig(curQ()); else app.sim.draw(); if(typeof renderDDov === 'function') renderDDov(); };
+    if(isBoard()) drawFig(curQ()); else app.sim.draw(); if(typeof renderDDov === 'function') renderDDov();
+    const dd = $('#ddov'), q = curQ(); if(isBoard() && dd && !dd.classList.contains('hidden')){ if(q !== grownFor){ grownFor = q; grow = 0; } const more = dd.scrollHeight - dd.clientHeight; if(more > 1 && grow < 900){ grow += more + 4; resize(); } } };
   const fit = () => { if([width(), tall(), crop(tall()), isBoard() ? 0 : strip, bare()].join() !== last) resize(); };
   renderOv = function(){ if(!isPhone()) return ov(); fit(); ov(); if(isBoard()) seg.classList.add('hidden');
     const s = app.sim, o = s && s.overlay ? s.overlay() : null; if(o && o.boxes) [...$('#ovctl').children].forEach((el, i) => { const b = o.boxes[i]; if(b) el.classList.toggle('onstage', !!b.keep || b.y <= H*.5); }); };
   stagePt = function(e){ const p = pt(e); return isPhone() && !isBoard() ? [p[0], p[1] - strip] : p; };
 
   /* a section whose graphs already fit side by side keeps its own layout */
-  const on = () => inDraw && isPhone() && !isBoard() && app.sim.id !== 'motion';
-  miniGraph = function(o){ if(!on()) return mg(o); had.g = true; const show = !had.n || pick === 'g'; if(show){ want = GH; ground(); } return mg(Object.assign({}, o, {x:8, y:show ? 6 - strip : -4000, w:W - 16, h:GH - 12})); };
+  const on = () => inDraw && isPhone() && !isBoard();
+  miniGraph = function(o){ if(!on() || app.sim.id === 'motion') return mg(o); had.g = true; const show = !had.n || pick === 'g'; if(show){ want = GH; ground(); } return mg(Object.assign({}, o, {x:8, y:show ? 6 - strip : -4000, w:W - 16, h:GH - 12})); };
   roBox = function(x, y, rows, w){ if(!on()) return rb(x, y, rows, w); had.n = true; if(pick === 'g' && seen.g) return 0; const h = 14 + rows.length*24; want = Math.max(want, h + 12); ground(); rb(8, 6 - strip, rows, W - 16); return h; };
   let seen = {g:false, n:false};
   /* labels stay on the screen */
