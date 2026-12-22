@@ -126,7 +126,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 11 | `docs/rewards-schedule.md`; `HANDOVER.md` open questions | The shutters trigger is still proposed or open | John, 16 Dec: one topic fully lit, and its topic review passed | Mark it decided |
 | 12 | Design doc, "Decisions to make" tab | Constellation lines, Mk I needed for launch, and skills building the rocket are shown as decided | John dropped all three later on 16 Dec | Point the tab to this log |
 | 13 | `docs/guide-conflicts.md`, A3 | No full check has been run yet | Still true for the pages as far as the records show, so today's will be the first. Question pools have had their own blind reviews | Remove A3 once it's done |
-| 14 | `CLAUDE.md`: "students 16px+ body" | 16 px is enough for students | The visual guide (John, 22 Dec) sets 19 px for lessons, 20 px for questions, 16 px for controls and 14 px for captions only | Point the line to the visual guide |
+| 14 | `CLAUDE.md`: "students 16px+ body" | 16 px is enough for students | The visual guide (John, 22 Dec) sets 19 px for lessons, 20 px for questions, 16 px for controls and 14 px for captions only. John will judge these on the real pages | Point the line to the visual guide once John has settled the sizes |
 | 15 | `CLAUDE.md` (check 1470, 1280 and 1180; laptops first) | Phones only have to work, with 390 checked for question pages | The visual guide (John, 22 Dec) checks every page at 390 and 320 too | Add 390 and 320 to the sizes |
 | 16 | `CLAUDE.md`: confirm only when saved work would be lost | One reason to ask "are you sure" | The visual guide also allows it when an assessment rule needs it, such as "Give yourself full marks anyway?" (John, 21 Dec) | Add the second reason |
 | 17 | `HANDOVER.md` section 4: Igniting star is small, soft and warm, with no spikes | How the stage looks | The visual guide's symbol for it in lists is a four-point star, which has points | Keep the galaxy as it is; use the four-point symbol only in lists and keys |
@@ -173,6 +173,9 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 17 Dec | Pop-ups have no ×; anything editable looks subtly clickable |
 | 22 Dec | Claude's strands don't work on visuals. ChatGPT makes the images from `docs/IMAGES-TO-REPLACE.md`, with creative control, and John chooses. Replaces "Gemini creates, ChatGPT upscales" |
 | 22 Dec | The visual guide that Claude and ChatGPT agreed is in use (`docs/visual-guide.md`). John's two masters are unchanged |
+| 22 Dec | Text sizes: use the visual guide's for now. **Not final:** John will judge them on the real pages |
+| 22 Dec | No wood inside the ship, the deck included: metal and glass |
+| 22 Dec | The mobile version, when we come to it: simplify by hiding elements behind buttons |
 | 22 Dec | The student's rocket will change to a predicted future Starship. Its pictures are on hold until John picks the design |
 | 22 Dec | Priorities: all quiz questions, all exam questions, new labs, a better hub |
 | 22 Dec | For every strand: a fresh reviewer checks anything new, and it reaches John only once the fault list is clear; an automatic layout check on every page at every size; one shared list of his corrections (`docs/standards/corrections.md`) |

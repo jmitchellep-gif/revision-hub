@@ -96,6 +96,8 @@ Supply fonts as `.woff2`. Use tabular numerals for measurements and tables.
 
 ### Type scale
 
+**Not final.** Use these sizes for now. John will judge them on the real pages (22 Dec).
+
 Values show size and line height.
 
 | Role | Laptop | Phone | Weight |
@@ -154,6 +156,8 @@ The sidebar sits inside the content width. Interpolate between laptop sizes. Bel
 6. Move detailed statistics into Progress.
 
 ### Phones
+
+**When we come to the mobile version, simplify each page by hiding elements behind buttons** (John, 22 Dec). Keep the next action in view.
 
 1. Stack content vertically. Replace desktop navigation with compact navigation and a menu.
 2. Put the next action before statistics.
@@ -234,7 +238,7 @@ Use 16px axis titles and tick labels, 2.5px data lines and 8px markers. Give a l
 ### Environments
 
 - **Earth.** Show the coastal observatory at night. Use stone, glass, amber cabin light, a distant launch site and a deep blue-black sky.
-- **Ship.** Use satin metal, glass, dark instrument housings and restrained warm lighting. No wood. Give the galaxy uninterrupted prominence.
+- **Ship.** Use satin metal, glass, dark instrument housings and restrained warm lighting. No wood anywhere, the deck included (John, 22 Dec). Give the galaxy uninterrupted prominence.
 - **Rocket.** Keep the approved exterior intact. Use an illustrated environment without a photographic backdrop.
 - **Collection.** Use museum lighting, believable materials and carefully controlled reflections.
 
@@ -337,7 +341,7 @@ Keep scenes still between events, except that stars twinkle gently on the whole-
 # What this adds to John's style guide
 
 1. **Five kinds of page** (story, study, lab, teacher, story off), so that strands building separately make pages that match.
-2. **Set text sizes:** 19px lessons, 20px questions, 16px for controls, 14px for captions only.
+2. **Set text sizes:** 19px lessons, 20px questions, 16px for controls, 14px for captions only. Not final.
 3. **Set spacing, column widths and button sizes**, where John's guide leaves them open.
 4. **Phones count from the start.** John's guide puts laptops first and phones only where an app says so.
 5. **Limits on Home**, so that panels don't crowd out the observatory.
@@ -357,7 +361,7 @@ Keep scenes still between events, except that stars twinkle gently on the whole-
 | Topic colours | Softer versions | Keep the galaxy's | Keep the galaxy's |
 | Colour with a key but no second sign | Not enough | Already this project's rule | A second sign every time |
 | Close cross on pop-ups | Yes | No | No: John's decision |
-| Ship | Polished wood and brass | No wood | Metal and glass: John ruled out wood on 16 Dec |
+| Ship | Polished wood and brass | No wood | Metal and glass: no wood, the deck included (John, 22 Dec) |
 | Image masters | 3840px | About 1200px is what the tool makes | Keep the largest original, and check it at its real size on the page |
 | Home | Cut it down hard | Keep progress, practice, labs and skills | Keep all four, but move the detailed figures to their own pages |
 

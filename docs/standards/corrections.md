@@ -75,7 +75,7 @@ Claude's strands don't work on visuals, so use these to stop an old fault coming
 | G3 | The painted galaxy leads: no drawn lines or bubbles on top of it | 15 Dec |
 | G4 | Before launch the galaxy is white stars on black. The full painted galaxy is never given away early | 15 and 16 Dec |
 | G5 | Every diffraction spike points the same way | 15 Dec |
-| G6 | Nothing added to the outside of the rocket; no wood inside the ship; no photo background behind the rocket | 16 Dec |
+| G6 | Nothing added to the outside of the rocket; no wood inside the ship, the deck included; no photo background behind the rocket | 16 Dec |
 | G7 | Sagan's Pale Blue Dot reading plays only over that image | 16 Dec |
 | G8 | Star names show only for the arm being looked at | 16 Dec |
 | G9 | A discovery is an object in our galaxy, and its picture matches its name | 16 Dec |
