@@ -16,10 +16,28 @@
 | Part | Shows | Behind a click |
 | --- | --- | --- |
 | Next | One task, its size or reason in a few words, two "Or" choices | All reviews due |
-| Topics | Eight topics, each with stars lit out of its total | The topic page |
+| Topics | One row per topic, with the four measures below | Everything for that topic, star by star |
 | Results | Exam questions, Labs, Skills: one fact each | Their own pages |
 
 Latest results, the star-by-star rows and the key move to the topic pages and Progress. With the story on, the topics are the eight display cases in the picture.
+
+### Each topic's measures
+
+**John, 22 Dec:** students see their average confidence for each topic beside that topic's other measures, and click to open and see everything.
+
+| Measure | Shown as | Notes |
+| --- | --- | --- |
+| Stars lit | Bar and count, 12 / 16 | Plain bar: a topic not taught yet shouldn't look like a failure (suggested) |
+| Confidence | Average of their ratings, 3.4 | Rated stars only |
+| Exam questions | Marks gained out of marks tried, as a % | Answers they marked themselves count here; the topic page shows the share automarked |
+| Teacher marks | Latest teacher-marked work on that topic, as a % | The topic page gives its date |
+
+- Colours match the teacher view: red under 40%, dark blue from 40%, light blue from 60%, green from 80%. The number always shows. The cut-offs are a guess from the teacher sketch.
+- Average confidence: red under 2.5, dark blue under 3.5, green from 3.5 (suggested). The 1 to 5 rating buttons keep their agreed red, amber and green.
+- Nothing yet is an empty dashed box, never 0%.
+- The teacher view is still being settled with John. If its measures or colours change, these change too.
+- Clicking a topic opens its page, where each star shows its own confidence and results.
+- With the story on, the rows sit on a solid panel over the picture.
 
 ## Four moments
 
