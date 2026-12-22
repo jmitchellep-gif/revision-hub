@@ -36,7 +36,7 @@ John, 22 Dec: the website is student led. Teachers don't set work, so nothing he
 
 | Part | Shows | Why a student needs it |
 | --- | --- | --- |
-| Next | One task, why it's suggested, and its length. Two "Or" choices. The reason uses the student's own results where it can: "You dropped 4 marks here on Fri 18 Dec" | Starts work at once |
+| Next | One task, why it's suggested, and its length. Two "Or" choices. The reason uses the student's own results where it can: "Half-life graphs, 6 questions, about 5 minutes. You lost 3 marks here on Fri 18 Dec" | Starts work at once |
 | Topics | One row per topic, with the four measures below | Shows where to put the time |
 | Three links | Exam questions: marks so far and when last done. Labs: the next one to do. Skills: the one that needs most work | A way in to each, with a reason |
 
@@ -139,6 +139,10 @@ After the games, from our review of 51 revision sites. Borrow the idea, not the 
 - `cognito-question.jpg`, `cognito-marked-wrong.jpg`: a calm question page on a warm light background, with clear marked answers. It gives no reason for a wrong answer; ours does.
 - `sme-question.jpg`: what to avoid. Menus take most of the width and the question gets about a third.
 - `duolingo.jpg`: one picture, one sentence, two buttons.
+
+- `prepwise-home-signed-in.jpg`: John says to learn from it, "both what to do, and what not to do". The points are ours. A reference for feel, not a design to copy.
+  - **Do:** say how big the task is beside it; make things look pressable on a light page; give each topic its own colour and picture.
+  - **Don't:** two Start buttons competing; a task "picked for you" with no name or reason; an exam date that has passed; adverts for features; menu icons with no words; slogans.
 
 ## What we need from ChatGPT
 
