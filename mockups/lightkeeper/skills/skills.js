@@ -57,9 +57,10 @@
     back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6L8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
+  /* Working set out one step per line, every = in one column: "a = b = c" becomes "a = b" then "  = c". */
   function work(lines) {
     return '<div class="work">' + lines.map(l => Array.isArray(l)
-      ? '<div class="wl"><span class="wlhs">' + esc(l[0]) + '</span><span class="weq">=</span><span class="wr eq">' + esc(l[1]) + '</span></div>'
+      ? String(l[1]).split(' = ').map((part, i) => '<div class="wl"><span class="wlhs">' + (i ? '' : esc(l[0])) + '</span><span class="weq">=</span><span class="wr eq">' + esc(part) + '</span></div>').join('')
       : '<div class="wl"><span class="wr wtxt">' + esc(l) + '</span></div>').join('') + '</div>';
   }
   function figure(it) { return it.fig ? '<div class="figw">' + it.fig + '</div>' : ''; }
@@ -113,6 +114,11 @@
     document.querySelectorAll('#main svg.gfig').forEach(svg => {
       const w = svg.getBoundingClientRect().width; if (!w) return;
       svg.style.setProperty('--gs', Math.min(1, w / svg.viewBox.baseVal.width).toFixed(3));
+      // numbers that would touch on a narrow screen: show every other one
+      const xs = [...svg.querySelectorAll('.g-num')].filter(n => n.getAttribute('text-anchor') === 'middle');
+      xs.forEach(n => { n.style.display = ''; });
+      const crowd = xs.some((n, i) => i && n.getBoundingClientRect().left < xs[i - 1].getBoundingClientRect().right + 6);
+      if (crowd) xs.forEach((n, i) => { if (i % 2) n.style.display = 'none'; });
       // the axis title goes just under the numbers, however big they had to be made
       const t = svg.querySelector('.g-title:not([transform])'); if (!t) return;
       const vb = svg.viewBox.baseVal, k = w / vb.width, top = svg.getBoundingClientRect().top;
@@ -145,7 +151,7 @@
 
   function choiceItem(it, j, feedback) {
     const a = S.ans[j], done = S.done[j];
-    return '<div class="qitem"><p class="q">' + esc(it.stem) + '</p><div class="copts">' + it.opts.map(o => {
+    return '<div class="qitem"><p class="q">' + esc(it.stem) + '</p>' + figure(it) + '<div class="copts' + (it.fig ? ' vals' : '') + '">' + it.opts.map(o => {
       const cls = done ? (o.k === it.answer ? ' right' : o.k === a ? ' wrong' : '') : (o.k === a ? ' on' : '');
       return '<button class="copt' + cls + '" data-pick="' + j + ':' + o.k + '"' + (done ? ' disabled' : '') + '><b>' + o.k + '</b>' + o.fig +
         (done && feedback && (o.k === a || o.k === it.answer) ? '<span class="why">' + esc(o.why) + '</span>' : '') + '</button>';
@@ -156,10 +162,11 @@
     const a = S.ans[j], done = S.done[j] && feedback;
     return '<div class="qitem"><p class="q">' + esc(it.stem) + '</p>' + figure(it) +
       '<ol class="lines">' + it.lines.map((l, i) => {
-        const n = i + 1, cls = done ? (n === it.bad ? ' bad' : it.carried[i] ? ' carry' : '') : (String(n) === String(a) ? ' on' : '');
+        const n = i + 1, cls = (String(n) === String(a) ? ' on' : '') + (done && n === it.bad ? ' bad' : '');
         return '<li><button class="lbtn' + cls + '" data-pick="' + j + ':' + n + '"' + (S.done[j] ? ' disabled' : '') + '><span class="ln">' + n + '</span>' +
-          '<span class="lhs">' + esc(l[0]) + '</span><span class="eqs">=</span><span class="rhs eq">' + esc(l[1]) + '</span>' +
-          (done && n === it.bad ? '<span class="tag">Error made here</span>' : '') + '</button></li>';
+          (done && n === it.bad ? '<span class="tag">Error made here</span>' : '') +
+          String(l[1]).split(' = ').map((part, k) => (k ? '' : '<span class="lhs">' + esc(l[0]) + '</span>') +
+            '<span class="eqs">=</span><span class="rhs eq">' + esc(part) + '</span>').join('') + '</button></li>';
       }).join('') + '</ol>' +
       (feedback && !S.done[j] ? '<div class="after"><button class="btn main" data-act="check" data-j="' + j + '"' + (a ? '' : ' disabled') + '>Check</button></div>' : '') +
       (done ? fb(right(it, a), right(it, a) ? 'Right: line ' + it.bad : 'Line ' + it.bad) + '<p class="whyline">' + esc(it.why) + '</p>' : '') + '</div>';
@@ -177,7 +184,7 @@
   function doit() {
     if (S.i >= S.items.length) {
       const got = S.items.filter((it, j) => right(it, S.ans[j])).length, ok = got >= PASS_DOIT;
-      return '<div class="result ' + (ok ? 'ok' : 'no') + '"><h2>' + (ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': rung passed' : '') + '</h2></div>' +
+      return '<div class="result ' + (ok ? 'ok' : 'no') + '"><h2>' + (ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': passed' : '') + '</h2></div>' +
         '<div class="after">' + (ok ? '<a class="btn main" href="#' + S.rung.id + '/test">Test</a>' : '<button class="btn main" data-act="again">Try Do it again</button>') + '</div>';
     }
     const it = S.items[S.i], j = S.i, done = S.done[j];
@@ -206,7 +213,7 @@
 
   function testResult(rung) {
     const got = S.items.filter((it, j) => right(it, S.ans[j])).length, ok = got >= PASS_TEST;
-    return '<section class="box tbox"><div class="result ' + (ok ? 'ok' : 'no') + '"><h2>' + (ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': rung passed' : '') + '</h2>' +
+    return '<section class="box tbox"><div class="result ' + (ok ? 'ok' : 'no') + '"><h2>' + (ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': passed' : '') + '</h2>' +
       (ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);

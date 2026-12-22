@@ -12,6 +12,14 @@
   const Q_WHOLE = [['force', 'N'], ['temperature', '°C'], ['mass', 'g'], ['distance', 'm'], ['energy', 'J'], ['height', 'cm'], ['pressure', 'kPa'], ['frequency', 'Hz']];
   const Q_DEC = [['current', 'A'], ['voltage', 'V'], ['time', 's'], ['extension', 'cm'], ['speed', 'm/s'], ['length', 'm'], ['weight', 'N'], ['resistance', 'Ω']];
 
+  const PAIRS = [
+    [['time', 's', 'dec'], ['distance', 'm', 'whole']], [['time', 's', 'whole'], ['speed', 'm/s', 'dec']],
+    [['voltage', 'V', 'dec'], ['current', 'A', 'dec']], [['current', 'A', 'dec'], ['voltage', 'V', 'dec']],
+    [['force', 'N', 'dec'], ['extension', 'cm', 'dec']], [['force', 'N', 'whole'], ['extension', 'mm', 'whole']],
+    [['time', 's', 'whole'], ['temperature', '°C', 'whole']], [['energy', 'J', 'whole'], ['temperature rise', '°C', 'dec']],
+    [['length', 'cm', 'whole'], ['resistance', 'Ω', 'dec']], [['mass', 'kg', 'dec'], ['weight', 'N', 'dec']],
+    [['temperature', '°C', 'whole'], ['pressure', 'kPa', 'whole']], [['depth', 'm', 'dec'], ['pressure', 'kPa', 'whole']]];
+
   function pick(r, a) { return a[Math.floor(r() * a.length)]; }
   function rint(r, lo, hi) { return lo + Math.floor(r() * (hi - lo + 1)); }
   function lab(q) { return q[0][0].toUpperCase() + q[0].slice(1) + ' (' + q[1] + ')'; }
@@ -43,14 +51,15 @@
     },
     axis(r, kind) {
       const sc = scaleOf(r, kind), q = quantOf(r, kind), k = kOff(r, sc[1], 4);
-      return { type: 'num', stem: 'What is the value at P?',
+      return { type: 'num', stem: 'What is the ' + q[0] + ' at P?',
         fig: G.strip({ big: sc[0], n: sc[1], nBig: 4, start: 0, label: lab(q), marks: [{ k, letter: 'P' }] }).svg,
         answer: Number((k * small(sc)).toPrecision(10)), unit: q[1], steps: stepsRead(sc, k, q[1], 'P') };
     },
     point(r, which, kind) {
-      const kx0 = r() < 0.5 ? 'dec' : 'whole', ky0 = kind === 'dec' ? 'dec' : (r() < 0.5 ? 'dec' : 'whole');
-      const sx = scaleOf(r, kx0), sy = scaleOf(r, ky0), qx = quantOf(r, kx0);
-      let qy; do { qy = quantOf(r, ky0); } while (qy[0] === qx[0]);
+      // pairs plotted against each other in real experiments, with the size of scale each suits: [x, y]
+      const pairs = PAIRS.filter(p => !kind || p[which === 'x' ? 0 : 1][2] === kind), pr = pick(r, pairs);
+      const qx = pr[0], qy = pr[1], n = r() < 0.7 ? 10 : 5;   // exam paper: same small squares both ways, usually 10
+      const sx = pick(r, (qx[2] === 'dec' ? DEC : WHOLE).filter(c => c[1] === n)), sy = pick(r, (qy[2] === 'dec' ? DEC : WHOLE).filter(c => c[1] === n));
       const ax = { big: sx[0], n: sx[1], nBig: 6, label: lab(qx) }, ay = { big: sy[0], n: sy[1], nBig: 5, label: lab(qy) };
       let kx, ky;   // keep P clear of the edges so it and its letter sit inside the grid
       do { kx = kOff(r, sx[1], 6); } while (kx < sx[1] / 2 || kx > 5.5 * sx[1]);
@@ -64,7 +73,7 @@
       const t = pick(r, [1, 2, 5, 10, 0.5, 20]);
       let p; do { p = rint(r, 8, 22); } while (p % 5 === 0);   // one wave in minor ticks: not a whole number of squares
       const tick = Number((t / 5).toPrecision(10));
-      return { type: 'num', stem: 'One square across = ' + num(t) + ' ms. How long is one wave?',
+      return { type: 'num', stem: 'One square across = ' + num(t) + ' ms. What is the time for one wave?',
         fig: G.scope({ periodTicks: p }), answer: Number((p * tick).toPrecision(10)), unit: 'ms',
         steps: [['one small division', num(t) + ' ÷ 5 = ' + num(tick) + ' ms'],
           ['small divisions in one wave', Math.floor(p / 5) + ' × 5 + ' + (p % 5) + ' = ' + p],
@@ -89,29 +98,27 @@
         bad = 4; why = 'Start from ' + num(base) + ', not 0.';
       } else {
         const a = base, b = Number((base + big).toPrecision(10));
-        L = [['one big square', num(b) + ' ' + u], ['small squares', String(n)],
+        L = [['one big square', num(b) + ' − 0 = ' + num(b) + ' ' + u], ['small squares', String(n)],
           ['one small square', num(b) + ' ÷ ' + n + ' = ' + r3(b / n) + ' ' + u], ['P', num(a) + ' + ' + m + ' × ' + r3(b / n) + ' = ' + r3(a + m * b / n) + ' ' + u]];
-        bad = 1; carry = [3, 4]; why = 'One big square = ' + num(b) + ' − ' + num(a) + ' = ' + num(big) + ' ' + u + '.';
+        bad = 1; carry = [3, 4]; why = 'Use two labels next to each other: ' + num(b) + ' − ' + num(a) + ' = ' + num(big) + ' ' + u + '.';
       }
       return { type: 'spot', stem: 'Which line has the error?',
         fig: G.strip({ big, n, nBig: 4, start: 0, label: lab(q), marks: [{ k, letter: 'P' }] }).svg,
         lines: L, bad, carried: L.map((_, i) => carry.indexOf(i + 1) >= 0), why, answer: bad, steps: stepsRead(sc, k, u, 'P'), right, unit: u };
     },
-    /* Recognise: which of three scales has a given small square? */
+    /* Recognise: one scale, three values. The wrong ones are real slips: taking the label as the small square,
+       and dividing by the wrong number of small squares (5 for 10, or 10 for 5). */
     which(r) {
-      // Near misses: the same big square cut into the other number of small squares, and a big square half or twice as big.
-      const pool = WHOLE.concat(DEC), want = pick(r, pool), sw = small(want), big = want[0], n = want[1];
+      const kind = r() < 0.5 ? 'dec' : 'whole', sc = scaleOf(r, kind), q = quantOf(r, kind), big = sc[0], n = sc[1], u = q[1];
       const fix = x => Number(x.toPrecision(10));
-      const nice = v => /^(1|2|5)0*$|^0\.0*(1|2|5)$/.test(num(v));   // labels that real exam graphs use
-      const other = [big, n === 5 ? 10 : 5], used = [sw, small(other)].map(fix);
-      const third = [big / 2, big * 2, big / 5, big * 5].map(b => [fix(b), n]).find(o => nice(o[0]) && used.indexOf(fix(small(o))) < 0);
-      const opts = [want, other, third];
-      for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
-      const key = 'ABC'[opts.indexOf(want)];
-      return { type: 'choice', stem: 'Which scale has one small square = ' + num(sw) + '?',
-        opts: opts.map((o, i) => ({ k: 'ABC'[i], fig: G.strip({ big: o[0], n: o[1], nBig: 2, h: 1, px: 75, start: 0, title: false, label: 'Scale ' + 'ABC'[i] }).svg,
-          why: num(o[0]) + ' ÷ ' + o[1] + ' = ' + num(small(o)) })),
-        answer: key, steps: stepsSmall(want, '').map(l => Array.isArray(l) ? [l[0], l[1].replace(/ $/, '')] : l) };
+      const vals = [[small(sc), num(big) + ' ÷ ' + n + ' = ' + num(small(sc))], [big, num(big) + ' is one big square'],
+        [fix(big / (n === 5 ? 10 : 5)), num(big) + ' ÷ ' + (n === 5 ? 10 : 5) + ': there are ' + n + ' small squares, not ' + (n === 5 ? 10 : 5)]];
+      for (let i = vals.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [vals[i], vals[j]] = [vals[j], vals[i]]; }
+      const key = 'ABC'[vals.findIndex(v => v[0] === small(sc))];
+      return { type: 'choice', stem: 'What is one small square worth?',
+        fig: G.strip({ big, n, nBig: 4, start: 0, label: lab(q) }).svg,
+        opts: vals.map((v, i) => ({ k: 'ABC'[i], fig: '<span class="cval">' + esc(num(v[0]) + ' ' + u) + '</span>', why: v[1] })),
+        answer: key, steps: stepsSmall(sc, u) };
     }
   };
 
@@ -126,7 +133,7 @@
       steps: [['one big square', '1.0 − 0.5 = 0.5 A'],
         ['small squares', '10'],
         ['one small square', '0.5 ÷ 10 = 0.05 A'],
-        ['current at P', '0.5 + 6 × 0.05 = 0.80 A']]
+        ['current at P', '0.5 + 6 × 0.05 = 0.8 A']]
     },
     recognise: r => [T.which(r), T.which(r), T.which(r)],
     spot: r => [T.spot(r)],
