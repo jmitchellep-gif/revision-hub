@@ -251,6 +251,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 16 Dec | Mission patches, blueprints and sounds of space are in |
 | 16 Dec | Three running quote sets of about 8: Looking up, Discoverers, Leaving Earth |
 | 21 Dec | In a focused arm's list, the stage sits under the star's name |
+| 22 Dec | One Home layout for story on and story off. Story mode changes the picture, words and rewards, not where things are (`docs/student-view-brief.md`) |
 
 **Lighting a star** (John, 22 Dec, by card and in the project chat)
 

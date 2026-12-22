@@ -11,7 +11,7 @@
 
 ## Home
 
-**John's choice:** one layout for story on and story off. Story mode changes the picture, the words and the rewards, not where things are.
+**Decided (John, 22 Dec):** one layout for story on and story off. The hub's plain Home goes. Story mode changes the picture, the words and the rewards, not where things are.
 
 | Part | Shows | Behind a click |
 | --- | --- | --- |
