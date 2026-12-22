@@ -84,7 +84,7 @@ const MIX={id:"mix",r:7,t:-1,k:"check",act:"Mixed recall",n:"4 questions from 4 
 const KIND={check:{ic:"check",n:"Check",c:"var(--k-check)"},review:{ic:"warn",n:"Review",c:"var(--k-review)"},rate:{ic:"conf",n:"Rating",c:"var(--k-rate)"},
  learn:{ic:"book",n:"Learn",c:"var(--k-learn)"},stretch:{ic:"exam",n:"Stretch",c:"var(--k-stretch)"},brk:{ic:"clock",n:"Break",c:"var(--k-break)"},wrap:{ic:"gem",n:"Finish line",c:"var(--k-wrap)"}};
 const topicName=t=>t===0?"Core skills":t<0?"Mixed":TOPICS[t-1].short;
-const itemTitle=it=>{if(!it.star)return it.n;if(HK.story){if(it.k==="check")return `Relight ${it.n}`;if(it.k==="review")return `Rescue ${it.n}`}return it.n};
+const itemTitle=it=>{if(!it.star)return it.n;if(HK.story){if(it.k==="check")return `Relight ${it.n}`;if(it.k==="review")return `Review ${it.n}`}return it.n};
 const BREAK_AFTER=25,BREAK=5;
 const CHECKY=k=>k==="check"||k==="review"||k==="rate";
 /* Build a session of `mins` minutes. Rules (see the design note):
@@ -164,7 +164,7 @@ function sessionView(){
  const seq=build(len,{skip:SKIP}),t0=startAt(len),R=rows(seq);
  const relight=seq.filter(s=>s.k==="check"&&s.star).length,rescue=seq.filter(s=>s.k==="review").length,bk=booked(seq);
  const nxt=nextPhys().find(b=>b.d>NOWD);
- const gain=[relight?`${relight} to ${HK.story?"relight":"confirm"}`:"",rescue?`${rescue} to ${HK.story?"rescue":"review"}`:""].filter(Boolean).join(" · ");
+ const gain=[relight?`${relight} to ${HK.story?"relight":"confirm"}`:"",rescue?`${rescue} to ${"review"}`:""].filter(Boolean).join(" · ");
  return `<section class="ses-ask">
    <h1>How long have you got?</h1>
    <div class="lens" role="group" aria-label="Session length">${CHOICES.map(c=>`<button class="lenb" aria-pressed="${c===len}" data-pl="len" data-m="${c}">${dur(c)}</button>`).join("")}
@@ -219,7 +219,7 @@ function runView(){const s=RUN.seq[RUN.i],K=KIND[s.k],spent=RUN.seq.slice(0,RUN.
     <p class="cap" style="text-align:center">Step ${RUN.i+1} of ${RUN.seq.length} · ${spent} of ${RUN.len} min</p>
    </aside></div></section>`}
 function doneView(){const R=DONE.results.filter(r=>r.s.id&&r.done),bk=R.filter(r=>r.s.book),sk=DONE.results.filter(r=>r.s.id&&!r.done),nxt=nextPhys().find(b=>b.d>NOWD);
- const word=s=>s.k==="check"&&s.star?(HK.story?"relit":"confirmed"):s.k==="review"?(HK.story?"rescued":"reviewed"):"";
+ const word=s=>s.k==="check"&&s.star?(HK.story?"relit":"confirmed"):s.k==="review"?"reviewed":"";
  return `<section class="done-wrap glass">
   <span class="tag" style="color:var(--k-wrap)">${ic("gem",18)}Finish line</span><h1>Session complete</h1>
   <ul class="res">${R.map(r=>`<li><span class="kd" style="--kc:${KIND[r.s.k].c}">${ic(KIND[r.s.k].ic,18)}${esc(r.s.act)}</span><span class="mut rs">${esc(r.s.res)}${word(r.s)?" · <b>"+word(r.s)+"</b>":""}</span><b class="rn">${esc(r.s.n)}</b></li>`).join("")}
@@ -414,7 +414,7 @@ function whyBox(){$("#modal").innerHTML=`<div class="mbox pl-ed" role="dialog" a
  <div class="mbody why-body">
   <p><b>Checks come first.</b> Remembering something after a gap is what makes it stick. A check from an earlier session is the best warm-up.</p>
   <p><b>Topics are mixed.</b> Switching between topics feels harder, but you remember more and get better at spotting which idea a question needs.</p>
-  <p><b>What's fading comes before what's new.</b> It's quicker to rescue something you nearly know than to relearn it later.</p>
+  <p><b>What's fading comes before what's new.</b> It's quicker to review something you nearly know than to relearn it later.</p>
   <p><b>Fixes get checked next time, not straight away.</b> Right after a fix everything feels easy. A check on another day shows whether it really stuck.</p>
   <p><b>Breaks are planned.</b> A short break after about 25 minutes keeps you sharper than working until you feel tired.</p>
   <p><b>The plan leaves a little spare time.</b> Everything takes longer than we expect, so the finish line soaks up any overrun.</p></div>

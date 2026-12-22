@@ -18,7 +18,7 @@ canvas.hot{cursor:pointer}canvas:active{cursor:grabbing}
 <canvas id="cv" role="img" aria-label="Galaxy map: a painted spiral galaxy hidden in dark nebula. Colour appears along the arms you have explored. The list view has the same information as text."></canvas>
 <div class="ctl"><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button><button id="homeb" title="Whole galaxy" aria-label="Whole galaxy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button></div>
 <div class="tip" id="tip"></div>
-<script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="palette.js"></script><script src="galaxy-layout.js"></script>
+<script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="palette.js"></script><script src="galaxy-layout.js"></script>
 <script>
 "use strict";
 /* ?bg=1: backdrop for the Home hero. The student's own lit galaxy only: no stars, labels, controls, polling or ignition. */
@@ -34,7 +34,7 @@ const fading=s=>stage(s)>=2&&s.pts.map(ptById).some(ptDue);
 let GAME=true;try{GAME=localStorage.getItem("lk-game")!=="off"}catch(e){}
 /* star looks to compare (John, 16 Dec): ?look=dim (default: plain white stars, galaxy a little darker), twinkle (stars scintillate), outline (fine dark edge) */
 const LOOK=((location.search.match(/[?&]look=(\w+)/)||[])[1])||"twinkle";
-const STN=GAME?["Nebula","Protostar","Igniting star","Main-sequence star"]:["Not started","Started","Secure","Exam-ready"];
+const STN=GAME?["Nebula","Protostar","Igniting star","Main-sequence star"]:(window.CosmosStars?CosmosStars.PLAIN:["Not started","Started","Getting there","Strong"]);
 /* set the dashboard's hash from inside its own realm: the artifact viewer blocks a child frame from navigating its parent */
 const nav=h=>{const rs=String(h).match(/^#star-(S\d+)$/),tp=rs&&LK_TOPIC_PAGE(rs[1]);if(tp){const u=new URL(tp,location.href).href;try{top.location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
 

@@ -125,7 +125,7 @@ a.dr:hover{border-color:var(--edge2);background:rgba(255,255,255,.06)}
  <main class="dash" id="dash" style="max-width:none;margin:0;padding:0"></main>
 </div>
 <script>try{localStorage.setItem("lk-game","off")}catch(e){}</script>
-<script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
 {
 const {ic,esc}=HK;
@@ -173,12 +173,12 @@ function pToday(){const s=HK.step(0);return `<section class="pn today" aria-labe
  <span class="tag">${esc(s.kind)} · ${s.mins} min</span><b class="tt">${esc(s.title)}</b><span class="why">${esc(s.why)}</span>
  <div class="go"><a class="btn main" href="#" data-hk="start">${esc(s.btn)}</a><a class="more" href="#" data-page="guide">${ic("swap",16)}3 more in today's plan</a></div></section>`}
 function pTopics(){const sz=innerWidth<1300||innerHeight<800?76:92;return `<section class="pn topics" aria-label="Topics"><div class="ph">${ic("map",20)}<h2>Your topics</h2>${door("progress","Progress")}</div>
- <div style="display:flex;align-items:baseline;gap:14px"><span class="hl">${HK.lit}<small> of ${HK.S.length} key ideas secure</small></span><span class="hs">${HK.fadingN?`<span class="due">${HK.warn} ${HK.fadingN} to review</span>`:""}</span></div>
- <div class="rings">${HK.TOPICS.map(t=>{const f=t.stars.filter(x=>x.fading).length;return `<button data-open="topic" data-t="${t.i}" style="--c:${t.hue}" title="${esc(t.n)}: ${t.lit} of ${t.total} secure">${ring(t,sz)}<span class="rn">${tIcon(t.i,16)}<span>${esc(t.short)}</span></span><span class="rs ${f?"due":t.i===CLASS_T?"cls":""}">${f?`${HK.warn} ${f} to review`:t.i===CLASS_T?"▶ In class":t.fog?"Not started":t.lit+" of "+t.total}</span></button>`}).join("")}</div></section>`}
+ <div style="display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap"><span class="hl">${HK.lit}<small> of ${HK.S.length} key ideas at ${HK.MARK()}% or more</small></span><span class="hs">${HK.fadingN?`<span class="due">${HK.warn} ${HK.fadingN} to review</span>`:""}</span></div>
+ <div class="rings">${HK.TOPICS.map(t=>{const f=t.stars.filter(x=>x.fading).length;return `<button data-open="topic" data-t="${t.i}" style="--c:${t.hue}" title="${esc(t.n)}: ${t.lit} of ${t.total} at ${HK.MARK()}% or more">${ring(t,sz)}<span class="rn">${tIcon(t.i,16)}<span>${esc(t.short)}</span></span><span class="rs ${f?"due":t.i===CLASS_T?"cls":""}">${f?`${HK.warn} ${f} to review`:t.i===CLASS_T?"▶ In class":t.fog?"Not started":t.lit+" of "+t.total}</span></button>`}).join("")}</div></section>`}
 function pVerified(){const row=t=>{const sec=t.lit/t.total,ver=t.stars.filter(s=>s.ver).length/t.total;return `<div class="vr"><span>${esc(t.short)}</span><span class="bars"><span class="tr"><i style="width:${100*sec}%;background:rgba(86,180,233,.45)"></i></span><span class="tr"><i style="width:${100*ver}%;background:var(--info)"></i></span></span></div>`};
  return `<section class="pn" data-open="verified" tabindex="0" aria-label="Verified by exam questions"><div class="ph">${ic("check",20)}<h2>Proved in exams</h2>${door("exam","Exam questions",1)}</div>
- <span class="hl">${VER}<small> of ${HK.S.length} key ideas</small></span><span class="hs"><b>${UNT.length}</b> secure but not yet tested</span>
- <div class="vrows">${HK.TOPICS.map(row).join("")}</div><div class="vkey"><span><i style="background:rgba(86,180,233,.45)"></i>Secure</span><span><i style="background:var(--info)"></i>Proved in exams</span></div></section>`}
+ <span class="hl">${VER}<small> of ${HK.S.length} key ideas</small></span><span class="hs"><b>${UNT.length}</b> more at ${HK.MARK()}%, not tested</span>
+ <div class="vrows">${HK.TOPICS.map(row).join("")}</div><div class="vkey"><span><i style="background:rgba(86,180,233,.45)"></i>${HK.MARK()}% or more</span><span><i style="background:var(--info)"></i>Proved in exams</span></div></section>`}
 function pPractice(){return `<section class="pn ep" data-open="practice" tabindex="0" aria-label="Exam practice"><div class="ph">${ic("paper",20)}<h2>Exam practice</h2>${door("exam","Exam questions",1)}</div>
  <span class="hl">${EP.lastAgo}<small> days since your last</small></span><span class="hs">${(d=>d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}).replace(",",""))(new Date(Date.now()-EP.lastAgo*864e5))} · <b>${EP.pct[EP.pct.length-1]}%</b>, up from 48%</span>
  <div class="viz" id="epviz"></div><div class="epn"><span><b>${EP.parts.reduce((a,b)=>a+b,0)}</b>parts in 8 weeks</span><span><b>${EP.marked}</b>self-marked · ${EP.fixes} fixed</span></div></section>`}
@@ -187,13 +187,13 @@ function pSims(){const S=window.LK.sims,st=S.filter(x=>x.best!=null).length,dn=S
  <div class="simg">${S.map(x=>`<span title="${esc(x.n)}: ${x.best==null?"not started":x.best>=10?"completed":"best "+x.best+" of 10"}">${simIcon(x)}<em>${esc(x.n.replace(/ (Lab|Builder|Explorer|Bench)$/,""))}</em></span>`).join("")}</div>
  <div class="skey"><span>${simIcon({n:"k0",best:null},16)}Not started</span><span>${simIcon({n:"k1",best:5},16)}Started</span><span>${simIcon({n:"k2",best:10},16)}Done</span></div></section>`}
 function pSkills(){const G=SK15.map(([g,ks])=>({g,ks,v:skAvg(ks)})),sec=G.filter(x=>x.v>=70).length,low=[...G].sort((a,b)=>a.v-b.v)[0];return `<section class="pn" data-open="skills" tabindex="0" aria-label="Core skills"><div class="ph">${ic("skills",20)}<h2>Core skills</h2>${door("skills","Skills",1)}</div>
- <span class="hl">${sec}<small> of 4 secure</small></span><span class="hs">Weakest: <b>${low.g.replace(/^S\d /,"")}</b> ${low.v}%</span>
+ <span class="hl">${sec}<small> of 4 at 70% or more</small></span><span class="hs">Weakest: <b>${low.g.replace(/^S\d /,"")}</b> ${low.v}%</span>
  <div class="skg">${G.map(x=>`<div class="gp"><span class="sgl" style="display:flex"><span>${x.g}</span><b style="margin-left:auto;color:var(--ink);letter-spacing:0">${x.v<50?HK.warn+" ":""}${x.v}%</b></span><span class="bs">${x.ks.map(([n,v])=>`<i class="${v<50?"low":""}" style="height:${v}%" title="${n}: ${v}%${v<50?" (below 50%)":""}"></i>`).join("")}</span></div>`).join("")}</div></section>`}
 /* in-place detail views */
 function detail(k,t){let h="",body="",cls="";const T=t?HK.TOPICS[t-1]:null;
- if(k==="topic"){h=`${tIcon(T.i,24)}<h2>${esc(T.n)}</h2><span class="hs">${T.lit} of ${T.total} secure</span>`;cls="c2";
+ if(k==="topic"){h=`${tIcon(T.i,24)}<h2>${esc(T.n)}</h2><span class="hs">${T.lit} of ${T.total} at ${HK.MARK()}% or more</span>`;cls="c2";
   body=T.stars.map(s=>`<a class="dr" href="#" data-hk="star" data-s="${s.id}">${cell(s,16)}<span class="n">${esc(s.n)}</span><span class="m">${HK.SN()[s.stage]}${s.fading?" · "+HK.warn+" review":""}</span><span class="m">${s.ev!=null?s.ev+"%":"–"}</span><span class="m" title="${s.ver?"Proved in exam questions":"Not yet tested in exam questions"}">${s.ver?ic("check",16):""}</span></a>`).join("")}
- else if(k==="verified"){h=`${ic("check",22)}<h2>Secure but not yet tested</h2><span class="hs">${UNT.length} key ideas</span>`;cls="c2";
+ else if(k==="verified"){h=`${ic("check",22)}<h2>Not yet tested in exams</h2><span class="hs">${UNT.length} key ideas</span>`;cls="c2";
   body=HK.TOPICS.filter(t=>UNT.some(s=>s.t===t.i)).map(t=>`<span class="dgh">${esc(t.short)}</span>`+UNT.filter(s=>s.t===t.i).map(s=>`<div class="dr"><span class="n">${esc(s.n)}</span><a class="btn" href="#" data-hk="more" data-uc="Exam questions: ${esc(s.n)}">Find questions</a></div>`).join("")).join("")}
  else if(k==="practice"){h=`${ic("paper",22)}<h2>Exam practice</h2>`;
   body=`<span class="dgh">Last 5 sessions</span>`+EP.recent.map(([d,w,p])=>`<div class="dr"><span class="m" style="width:7em">${d}</span><span class="n">${w}</span><b>${p}%</b></div>`).join("")+`<span class="dgh">What examiners would flag most in your answers</span>`+EP.errors.map(([e,n])=>`<div class="dr">${ic("warn",18)}<span class="n">${esc(e)}</span><span class="m">${n} times</span></div>`).join("")}

@@ -47,9 +47,9 @@ const starsSub=sb=>S.filter(s=>s.t===sb.t&&s.sub===sb.n);
 /* story mode on: galaxy, rewards and game words. Off: a plain dashboard with the same evidence */
 let GAME=true;try{GAME=localStorage.getItem("lk-game")!=="off"}catch(e){}if(/[?&]story=off/.test(location.search))GAME=false;
 const WG={star:"star",stars:"stars",Star:"Star",Stars:"Stars",lit:"lit",light:"light",unlit:"not lit yet",map:"Galaxy map",home:"Home",quest:"review"};
-const WP={star:"key idea",stars:"key ideas",Star:"Key idea",Stars:"Key ideas",lit:"secure",light:"secure",unlit:"not secure yet",map:"Key ideas",home:"Home",quest:"review"};
+const WP={star:"key idea",stars:"key ideas",Star:"Key idea",Stars:"Key ideas",lit:"getting there",light:"get there",unlit:"not there yet",map:"Key ideas",home:"Home",quest:"review"};
 const w=k=>(GAME?WG:WP)[k];
-const SN=()=>GAME?["Nebula","Protostar","Igniting star","Main-sequence star"]:["Not started","Started","Secure","Strong"];
+const SN=()=>GAME?["Nebula","Protostar","Igniting star","Main-sequence star"]:(window.CosmosStars?CosmosStars.PLAIN:["Not started","Started","Getting there","Strong"]);
 const stageName=s=>SN()[stageOf(s)]+(fading(s)?(GAME?" · fading":" · needs review"):"");
 
 /* shape-coded stage icons: never colour alone */
@@ -88,7 +88,7 @@ const evOf=h=>{let a=0,b=0;h.forEach(([d,s,sc])=>{const k=(EVW[s]||1)*Math.pow(.
 function applyResult(p,src,pct){p.h.unshift([0,src,pct]);p.n++;p.ev=evOf(p.h);if(pct>=70&&p.next!=null&&p.next<0){p.next=30;p.gap=30;p.inf=100}if(p.next==null&&p.ev>=40){p.next=14;p.gap=14}}
 function addResult(id,src,pct){const p=pt(id);if(!p)return;applyResult(p,src,pct);(DS.res[id]=DS.res[id]||[]).push([src,pct])}
 function starResult(s,src,pct){const was=stageOf(s),wasF=fading(s);s.pts.forEach(id=>addResult(id,src,pct));if(wasF&&!fading(s))DS.rescues=(DS.rescues||0)+1;dsSave();return {was,now:stageOf(s),rescued:wasF&&!fading(s)}}
-const stageLine=(s,ch)=>`<b>${esc(s.n)}</b>: ${ch.now>ch.was?`${SN()[ch.was]} → <b>${SN()[ch.now]}</b>`:SN()[ch.now]}${ch.rescued?(GAME?" · rescued":" · reviewed"):""}`;
+const stageLine=(s,ch)=>`<b>${esc(s.n)}</b>: ${ch.now>ch.was?`${SN()[ch.was]} → <b>${SN()[ch.now]}</b>`:SN()[ch.now]}${ch.rescued?" · reviewed":""}`;
 
 /* ratings per star: kept once a day, only when they change */
 const RSEED={};S.forEach((s,i)=>{if(!s.lv)return;RSEED[s.id]=s.lv>=4&&i%3===0?[[-63,3],[-21,s.lv]]:s.lv<=2&&i%2?[[-48,3],[-12,s.lv]]:[[-56,s.lv]]});
@@ -144,7 +144,7 @@ const ACH=[
  ["First light","A star reaches Protostar",()=>[Math.min(1,S.filter(s=>stageOf(s)>=1).length),1],"Saturn V"],
  ["Ignition","A star reaches Igniting star",()=>[Math.min(1,lit()),1],"Goddard's rocket, 1926"],
  ["Explorer","Stars forming in 3 topics",()=>[Math.min(3,topicsForming()),3],"Carina Nebula through Roman"],
- ["Second wind","Rescue a fading star",()=>[Math.min(1,DS.rescues),1],"Vostok 1, 1961"],
+ ["Second wind","Review a fading star",()=>[Math.min(1,DS.rescues),1],"Vostok 1, 1961"],
  ["Verified","A star reaches Main-sequence star",()=>[Math.min(1,bright()),1],"Crab Nebula through Hubble"],
  ["Pathfinder","Complete an arm",()=>[Math.min(1,R.filter((r,i)=>armDone(i+1)).length),1],"Falcon Heavy boosters landing"],
  ["Lighthouse","Light an arm fully (every star on the main sequence)",()=>[Math.min(1,R.filter((r,i)=>armFull(i+1)).length),1],"Space Shuttle launch"],
@@ -152,7 +152,7 @@ const ACH=[
  ["Sharpshooter","100% on a quiz of 10 or more",()=>[9,10],"Crab Nebula through the VLA"],
  ["Exam ready","70% or more on a full exam-style set",()=>[64,70],"Starship booster catch, 2024"],
  ["Steady orbit","3 results a week, 4 weeks running",()=>[4,4],"Artemis I, 2022"],
- ["Comeback kid","Rescue 10 fading stars",()=>[Math.min(10,DS.rescues),10],"The Sun through SDO"],
+ ["Comeback kid","Review 10 fading stars",()=>[Math.min(10,DS.rescues),10],"The Sun through SDO"],
  ["Sim pilot","Get 10/10 on every thread of a sim",()=>[SIMS.some(simMaster)?1:0,1],"Cassiopeia A through Webb"],
  ["All-rounder","A Main-sequence star in every topic",()=>[R.filter((r,i)=>starsT(i+1).some(isBright)).length,8],"Andromeda through Herschel"],
  ["Honest judge","Confidence matches evidence on 10 stars",()=>[Math.min(10,S.filter(s=>s.lv&&evOfStar(s)!=null&&!mismatch(s)).length),10],"The Milky Way through Fermi"],
@@ -198,9 +198,9 @@ const V={};
 /* Home */
 function expeditions(){const out=[];
  const near=SUBS.filter(sb=>!fog(sb.t)&&!subDone(sb)).map(sb=>{const ss=starsSub(sb),left=ss.filter(s=>!isLit(s));return{sb,left,frac:1-left.length/ss.length}}).sort((a,b)=>a.left.length-b.left.length||b.frac-a.frac)[0];
- if(near){const s=near.left[0];out.push({k:GAME?`${R[near.sb.t-1].short} · so close`:R[near.sb.t-1].short,b:GAME?`${near.left.length} more ${near.left.length>1?"stars":"star"} to discover the ${near.sb.d[0].toLowerCase()}`:`${near.left.length} more to secure ${near.sb.n}`,
+ if(near){const s=near.left[0];out.push({k:GAME?`${R[near.sb.t-1].short} · so close`:R[near.sb.t-1].short,b:GAME?`${near.left.length} more ${near.left.length>1?"stars":"star"} to discover the ${near.sb.d[0].toLowerCase()}`:`${near.left.length} more to finish ${near.sb.n}`,
   d:`Next: ${esc(s.n)} · ${stageName(s)}`,pic:GAME?`img/disc/${near.sb.d[1]}.png`:null,prog:[starsSub(near.sb).length-near.left.length,starsSub(near.sb).length],href:`#quiz-${s.id}`,btn:"Quick quiz",col:R[near.sb.t-1].hue})}
- const f=S.filter(fading);if(f.length)out.push({k:GAME?"Rescue mission":"Review due",b:`${f.length} ${f.length>1?w("stars"):w("star")} ${GAME?"fading":"due for review"} in ${R[f[0].t-1].short}`,d:f.map(s=>esc(s.n)).join(" · "),prog:null,href:"#quest",btn:"Start the review",col:"var(--fade)",warn:1});
+ const f=S.filter(fading);if(f.length)out.push({k:"Review due",b:`${f.length} ${f.length>1?w("stars"):w("star")} ${GAME?"fading":"due for review"} in ${R[f[0].t-1].short}`,d:f.map(s=>esc(s.n)).join(" · "),prog:null,href:"#quest",btn:"Start the review",col:"var(--fade)",warn:1});
  const unch=R.map((r,i)=>i+1).find(t=>!fog(t)&&starsT(t).some(s=>stageOf(s)===0))||R.map((r,i)=>i+1).find(t=>fog(t));
  if(unch){const g=starsT(unch).filter(s=>stageOf(s)===0);out.push({k:GAME?"Uncharted":"Not started",b:GAME?`Explore ${R[unch-1].short}`:`Start ${R[unch-1].short}`,d:fog(unch)?(GAME?"Something is forming in the nebula. Your class gets there soon.":"Your class starts this topic soon."):`${g.length} ${g.length>1?w("stars"):w("star")} still ${GAME?"hidden":"to start"}: ${esc(g[0].n)} first`,prog:null,href:`#realm-${unch}`,btn:"Take a look",col:R[unch-1].hue})}
  return out}
@@ -213,7 +213,7 @@ function nearlyThere(){const c=[],L=lit();
 function skyline(){return `<div class="skyline" role="img" aria-label="${lit()} of 65 stars lit">${S.map(s=>`<a href="#star-${s.id}" title="${esc(s.n)}: ${stageName(s)}" tabindex="-1">${stIcon(stageOf(s),18,fading(s))}</a>`).join("")}</div>`}
 const WEEKS=()=>[["W7",1],["W8",1],["W9",1],["W10",1],["W11",1],["W12",DS.wk3?1:0]];
 V.bridge=()=>{const L=lit(),f=S.filter(fading),ex=expeditions(),nt=nearlyThere(),mm=S.filter(s=>mismatch(s)==="over").slice(0,2).concat(S.filter(s=>mismatch(s)==="under").slice(0,1));
- const weak=[...SK].sort((a,b)=>a.v-b.v)[0];const main=f.length?{h:"#quest",t:GAME?`Rescue ${f.length} fading ${f.length>1?"stars":"star"}`:"Start your review"}:{h:ex[0]?ex[0].href:"#chart",t:"Next quick quiz"};
+ const weak=[...SK].sort((a,b)=>a.v-b.v)[0];const main=f.length?{h:"#quest",t:GAME?`Review ${f.length} fading ${f.length>1?"stars":"star"}`:"Start your review"}:{h:ex[0]?ex[0].href:"#chart",t:"Next quick quiz"};
  return `<div class="grid">
  <section class="panel hero s8"><div class="art" aria-hidden="true">${GAME?'<iframe src="map.html?bg=1" tabindex="-1" title="" aria-hidden="true"></iframe>':""}</div>
   <div class="kick">Week 12 of term · exams in 23 weeks</div>
@@ -334,7 +334,7 @@ function relight(ids,won){const ss=ids.map(st);return `<div class="relight ${won
 V.quest=()=>{const f=S.filter(fading),ids=Q.ids||f.map(s=>s.id);
  if(!ids.length&&Q.step<0)return `<div class="qwrap"><a class="back" href="#bridge">${ic("back",18)}Home</a><div class="panel" style="margin-top:10px"><h1>Nothing to review</h1><p class="mut">Every ${w("star")} is at full strength.</p><a class="btn main" href="#bridge" style="margin-top:12px">Back home</a></div></div>`;
  const qs=QUEST.filter(q=>ids.includes(starOfPt(q.id).id));
- if(Q.step<0)return `<div class="qwrap"><a class="back" href="#bridge">${ic("back",18)}Home</a><div class="panel" style="margin-top:10px"><div class="kick" style="color:var(--fade)">⚠ ${GAME?"Rescue mission":"Review"} · ${R[st(ids[0]).t-1].short}</div><h1 style="margin:6px 0">${ids.length} ${ids.length>1?w("stars"):w("star")} ${GAME?"fading":"due for review"}</h1>
+ if(Q.step<0)return `<div class="qwrap"><a class="back" href="#bridge">${ic("back",18)}Home</a><div class="panel" style="margin-top:10px"><div class="kick" style="color:var(--fade)">⚠ ${"Review"} · ${R[st(ids[0]).t-1].short}</div><h1 style="margin:6px 0">${ids.length} ${ids.length>1?w("stars"):w("star")} ${GAME?"fading":"due for review"}</h1>
   ${GAME?relight(ids,false):""}
   <ul class="ptl">${ids.map(st).map(s=>`<li>${stIcon(stageOf(s),26,true)}<span class="grow"><b>${esc(s.n)}</b><br><span class="small mut">Due since ${day(nextOf(s))} · ${s.pts.join(", ")}</span></span></li>`).join("")}</ul>
   <div class="row wrap" style="margin-top:14px"><button class="main" id="qStart">Start · ${qs.length} questions</button><span class="small mut">About 5 minutes, from memory.</span></div></div></div>`;
@@ -345,7 +345,7 @@ V.quest=()=>{const f=S.filter(fading),ids=Q.ids||f.map(s=>s.id);
  const ok=ids.filter(id=>qs.every((q,k)=>starOfPt(q.id).id!==id||Q.ans[k]));
  return `<div class="qwrap"><div class="panel"><div class="kick">${Q.ans.filter(Boolean).length} of ${qs.length} right</div><h1 style="margin:6px 0">${ok.length===ids.length?(GAME?"Shining again":"All reviewed"):ok.length?"Partly done":"Not this time"}</h1>
   ${GAME?relight(ok.length?ok:ids,false):""}
-  <ul class="ptl">${ids.map(st).map(s=>{const g=ok.includes(s.id);return `<li>${stIcon(stageOf(s),26,!g)}<span class="grow"><b>${esc(s.n)}</b> ${g?(GAME?"rescued":"reviewed"):(GAME?"still fading":"still due")}<br><span class="small mut">${g?"Next review "+day(30)+" (the gap grew to 30 days)":"Back on your list tomorrow, with a hint first"}</span></span></li>`}).join("")}</ul>
+  <ul class="ptl">${ids.map(st).map(s=>{const g=ok.includes(s.id);return `<li>${stIcon(stageOf(s),26,!g)}<span class="grow"><b>${esc(s.n)}</b> ${g?("reviewed"):(GAME?"still fading":"still due")}<br><span class="small mut">${g?"Next review "+day(30)+" (the gap grew to 30 days)":"Back on your list tomorrow, with a hint first"}</span></span></li>`}).join("")}</ul>
   <div class="row wrap" style="margin-top:14px"><a class="btn main" href="#bridge">Back home</a><button id="qAgain">Try the demo again</button></div></div></div>`};
 
 /* Simulations */
@@ -401,7 +401,7 @@ function slot(a){const no=String(a.no).padStart(2,"0");
  if(a.secret)return `<button class="slot secret" data-card="${a.no}" aria-label="Card ${no}: a secret find"><span class="no">??</span><span class="sil">?</span><b>Secret find</b></button>`;
  return `<button class="slot" data-card="${a.no}" title="${esc(a.need)}" aria-label="Card ${no}: ${esc(a.n)}, locked. ${esc(a.need)}"><span class="no">${no}</span>${a.img&&a.contain?`<span class="sil" style="background-image:url(${a.img})"></span>`:`<span class="sil" style="filter:none;display:grid;place-items:center;color:var(--dim)">${ic(a.ic||"gem",34)}</span>`}<b>${esc(a.set==="Did you know?"?"Did you know?":a.set==="Voices"?"Voice":a.n)}</b>${a.prog?bar(a.prog[0],a.prog[1],"var(--main)"):""}</button>`}
 function cardModal(no){const a=album().find(x=>x.no===+no);if(!a)return;const fin=a.fin==="gold"?"gold":a.fin==="rare"?"rare":"";
- if(!a.got){openModal(a.secret?"Secret find":esc(a.n),`<div class="row" style="gap:20px;align-items:flex-start"><div class="slot" style="width:150px;flex:none;cursor:default">${a.img&&a.contain&&!a.secret?`<span class="sil" style="background-image:url(${a.img})"></span>`:`<span class="sil" style="filter:none;display:grid;place-items:center;color:var(--dim)">${a.secret?"?":ic(a.ic||"gem",40)}</span>`}</div><div class="grow"><div class="kick">${esc(a.set)} · ${a.secret?"??":String(a.no).padStart(2,"0")} / 86</div><h2 style="margin:6px 0 10px">${a.secret?"Turns up after strong results":"How to earn it"}</h2><p>${a.secret?"Secret finds only appear after a strong result (80% or more) or a rescue, and they glint somewhere unexpected on the map.":esc(a.need)}</p>${a.prog?`<p class="small mut">${a.prog[0]} of ${a.prog[1]}</p>${bar(a.prog[0],a.prog[1],"var(--main)")}`:""}${a.go?`<a class="btn main" href="${a.go}" style="margin-top:14px">Go there</a>`:""}</div></div>`);return}
+ if(!a.got){openModal(a.secret?"Secret find":esc(a.n),`<div class="row" style="gap:20px;align-items:flex-start"><div class="slot" style="width:150px;flex:none;cursor:default">${a.img&&a.contain&&!a.secret?`<span class="sil" style="background-image:url(${a.img})"></span>`:`<span class="sil" style="filter:none;display:grid;place-items:center;color:var(--dim)">${a.secret?"?":ic(a.ic||"gem",40)}</span>`}</div><div class="grow"><div class="kick">${esc(a.set)} · ${a.secret?"??":String(a.no).padStart(2,"0")} / 86</div><h2 style="margin:6px 0 10px">${a.secret?"Turns up after strong results":"How to earn it"}</h2><p>${a.secret?"Secret finds only appear after a strong result (80% or more) or a review that brings back a fading star, and they glint somewhere unexpected on the map.":esc(a.need)}</p>${a.prog?`<p class="small mut">${a.prog[0]} of ${a.prog[1]}</p>${bar(a.prog[0],a.prog[1],"var(--main)")}`:""}${a.go?`<a class="btn main" href="${a.go}" style="margin-top:14px">Go there</a>`:""}</div></div>`);return}
  openModal(esc(a.n),`<div class="cardv"><div class="cc"><div class="ccin" id="ccin" tabindex="0" role="button" aria-label="Turn the card over">
   <div class="cface ${fin}"><div class="in"><div class="pic ${a.contain?"contain":""}" style="${a.img?`background-image:url(${a.img})`:""}">${a.img?"":a.q?`<div class="qface" style="inset:0;border-radius:0;font-size:1.05rem">“${esc(a.q)}”</div>`:`<span style="position:absolute;inset:0;display:grid;place-items:center;color:var(--acc-${fin||"silver"})">${ic(a.ic||"gem",96)}</span>`}<span class="set" style="color:var(--acc-${fin||"silver"})">${esc(a.set)}</span><span class="num">${String(a.no).padStart(2,"0")} / 86</span></div><div class="tx"><span class="kick" style="color:var(--acc-${fin||"silver"})">${fin==="gold"?"Legendary":fin==="rare"?"Rare":"Common"}</span><b>${esc(a.n)}</b></div></div><span class="foil"></span></div>
   <div class="cface back ${fin}"><div class="in"><b style="font:800 1.1rem var(--font-head)">${esc(a.n)}</b><p>${esc(a.story)}</p>${a.img?'<p class="cap" style="margin-top:auto">Mock-up art. The real build uses real photos and scans.</p>':'<p class="cap" style="margin-top:auto">Art still to come.</p>'}</div></div></div></div>

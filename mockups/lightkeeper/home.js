@@ -27,8 +27,10 @@ TOPICS.forEach(t=>{const ss=S.filter(s=>s.t===t.i);t.total=ss.length;t.lit=ss.fi
 
 let STORY=true;try{STORY=localStorage.getItem("lk-game")!=="off"}catch(e){}
 if(/[?&]story=off/.test(location.search))STORY=false;
-const W=k=>(STORY?{star:"star",stars:"stars",Stars:"Stars",lit:"lit",map:"Galaxy map"}:{star:"key idea",stars:"key ideas",Stars:"Key ideas",lit:"secure",map:"Key ideas"})[k];
-const SN=()=>STORY?["Nebula","Protostar","Igniting star","Main-sequence star"]:["Not started","Started","Secure","Strong"];
+/* story off: a key idea counts once it reaches the lighting mark, which moves with the target grade (star-rules.js) */
+const MARK=()=>{let g=6;try{g=JSON.parse(localStorage.getItem("lk-profile")||"{}").target||g}catch(e){}if(window.LK_STUDENT&&LK_STUDENT.student&&LK_STUDENT.student.target)g=LK_STUDENT.student.target;return window.CosmosStars?CosmosStars.lightMark(g):40};
+const W=k=>(STORY?{star:"star",stars:"stars",Stars:"Stars",lit:"lit",map:"Galaxy map"}:{star:"key idea",stars:"key ideas",Stars:"Key ideas",lit:`at ${MARK()}% or more`,map:"Key ideas"})[k];
+const SN=()=>STORY?["Nebula","Protostar","Igniting star","Main-sequence star"]:(window.CosmosStars?CosmosStars.PLAIN:["Not started","Started","Getting there","Strong"]);
 
 /* icons: the dashboard's own set */
 const IC={map:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
@@ -51,10 +53,10 @@ function stIcon(k,sz=22,fade=false){const c=sz/2,v=["glimmer","proto","young","b
 /* ---- the next-step queue: the six priority rules applied to this student (made-up) ---- */
 const STEPS=[
  {rule:1,t:3,star:"S28",art:"img/disc/ringed-planet.png",mins:5,kind:"Star check",
-  story:["Relight Refraction","Your fix lit it up. One Star check today keeps it lit."],plain:["Check Refraction and refractive index","Your fix worked. One check today makes it secure."],
-  why:"You fixed it on Sun 13 Dec and it lit up, then faded overnight, as fresh fixes do. A Star check today keeps it lit.",btn:"Start the check",res:"4 of 4 correct",resS:"Refraction relit",resP:"Refraction secure again"},
+  story:["Relight Refraction","Your fix lit it up. One Star check today keeps it lit."],plain:["Check Refraction and refractive index","Your fix worked. One check today keeps it there."],
+  why:"You fixed it on Sun 13 Dec and it lit up, then faded overnight, as fresh fixes do. A Star check today keeps it lit.",btn:"Start the check",res:"4 of 4 correct",resS:"Refraction relit",resP:"Refraction getting there again"},
  {rule:2,t:7,star:"S52",art:"img/disc/supernova-remnant.png",mins:6,kind:"Star check",
-  story:["Rescue Alpha, beta and gamma","This star is fading."],plain:["Review Alpha, beta and gamma","Due for review."],
+  story:["Review Alpha, beta and gamma","This star is fading."],plain:["Review Alpha, beta and gamma","Due for review."],
   why:"Last checked Mon 2 Nov. It was due on Fri 11 Dec, so it's starting to slip.",btn:"Start the check",res:"5 of 6 correct",resS:"Alpha, beta and gamma rescued",resP:"Alpha, beta and gamma reviewed"},
  {rule:3,t:2,star:"S16",art:"img/disc/storm-planet.png",mins:3,kind:"Rating check",
   story:["Check your rating: I-V graphs","3 questions."],plain:["Check your rating: I-V graphs","3 questions."],
@@ -155,7 +157,7 @@ const WARN=`<svg class="wi" width="1em" height="1em" viewBox="0 0 24 24" fill="n
 const tNote=t=>{const f=t.stars.filter(x=>x.fading).length;if(f)return `<span class="due">${WARN} ${f} ${STORY?"fading":"to review"}</span>`;if(t.fog)return `<span class="cap">${STORY?"In the nebula":"Not started"}</span>`;if(t.i===CLASS_T)return `<span class="cap" style="color:var(--info)">▶ In class now</span>`;if(t.lit===t.total)return `<span class="cap">${ic("check",14)} All ${W("lit")}</span>`;return `<span class="cap">${t.total-t.lit} to go</span>`};
 const topicRows=(sz=13,cur,one)=>`<div class="hk-rows ${one?"one":""}">${TOPICS.map(t=>`<a href="#" data-hk="topic" data-t="${t.i}" class="hk-row ${t.i===cur?"cur":""}" title="${esc(t.n)}" style="--c:${t.hue}"><span class="nm">${t.short}</span><span class="ic">${t.stars.map(x=>stIcon(x.stage,sz,x.fading)).join("")}</span><b class="ct">${one&&t.stars.some(x=>x.fading)?'<span class="due">'+WARN+'</span> ':""}${t.lit+"/"+t.total}</b><span class="nt">${tNote(t)}</span></a>`).join("")}</div>`;
 
-window.HK={warn:WARN,uc,topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
+window.HK={warn:WARN,MARK,uc,topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
  W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,setStory,toast,thresholds:{young:YT,bright:BT,target:TGT},on:f=>{subs.push(f);f()},fire,
  weekNow:()=>WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
 })();

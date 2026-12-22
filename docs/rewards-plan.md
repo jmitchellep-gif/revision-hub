@@ -71,7 +71,7 @@ Named feats, shown in a list with locked ones greyed out so students can see wha
 | First light | First star reaches Protostar | Saturn V |
 | Ignition | First star reaches Igniting star | Goddard's first liquid-fuel rocket, 1926 |
 | Explorer | Stars forming in 3 different topics | Carina Nebula through Roman (infrared) |
-| Second wind | First faded star rescued | Vostok 1: Gagarin's launch, 1961 |
+| Second wind | First fading star reviewed | Vostok 1: Gagarin's launch, 1961 |
 | Verified | First star reaches Main-sequence | Crab Nebula through Hubble (visible) |
 | Pathfinder | First arm complete | Falcon Heavy's twin boosters landing, 2018 |
 | Lighthouse | First arm fully lit (verified top confidence) | Space Shuttle launch |
@@ -79,7 +79,7 @@ Named feats, shown in a list with locked ones greyed out so students can see wha
 | Sharpshooter | 100% on a quiz of 10 or more questions | Crab Nebula through the VLA (radio) |
 | Exam ready | 70% or more on a full exam-style set | Starship booster caught by the tower, 2024 |
 | Steady orbit | 3 or more marked results a week, 4 weeks running | Artemis I lifts off, 2022 |
-| Comeback kid | 10 rescues | The Sun through SDO (ultraviolet) |
+| Comeback kid | 10 fading stars reviewed | The Sun through SDO (ultraviolet) |
 | Sim pilot | First sim at Main-sequence (10/10) | Cassiopeia A through Webb (infrared) |
 | All-rounder | A Main-sequence star in every topic | Andromeda through Herschel (far infrared) |
 | Honest judge ⚠ | Confidence matches evidence on 10 stars | The Milky Way through Fermi (gamma rays) |
