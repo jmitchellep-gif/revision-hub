@@ -63,7 +63,7 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 - It fits a laptop screen without scrolling (1180 wide, about 700 tall), before and after marking, with the reason and the Next button in view. A figure sits beside the question when there isn't room above it. Only a long exam question may scroll (*ours*).
 - Each answer is a full-width box, easy to press.
 - Right: a green tick (John, 22 Dec: "green check"). Wrong: a cross on the student's own choice, a tick on the right answer, and the other choices fade.
-- In a mixed review, the star each question belongs to shows after marking, not before (*ours*).
+- In a mixed review, nothing says which star a question tests, before or after marking. The result page does that.
 - A question that comes back has changed numbers (John).
 - Always say why, in a sentence or two. A cross appears only on a choice the student got wrong.
 
@@ -117,12 +117,12 @@ Fits a laptop screen without scrolling. On a phone, Next comes first and the res
 | --- | --- | --- |
 | First visit | Set your target grade, then rate one topic, then a first Star check | Topics are empty and still look inviting |
 | A normal 20 minutes | The top suggestion | Nothing |
-| Back after a week | One mixed review: six questions, two on each of three fading stars | No count of what is overdue; nothing earned is lost |
+| Back after a week | One mixed review of three fading stars | No count of what is overdue; nothing earned is lost |
 | Night before a test | The test's name; lowest results in that topic, then exam questions on it | Other topics are quieter but still open |
 
 The student adds a test's date and topic in Plan (*ours*; needs new saving).
 
-**Mixed review.** John likes short mixed practice across stars already learned, merged with bringing back fading stars. It has six questions, two on each of three fading stars, modelled on Khan Academy's Mastery Challenge (John: "let's borrow from it"). With only one or two fading, Next offers a Star check (*ours*). What restores a star is being settled in "Build an excellent question bank".
+**Mixed review.** John likes short mixed practice across stars already learned, merged with bringing back fading stars. It has 15 questions, five on each of three fading stars, and four right restores a star. The idea comes from Khan Academy's Mastery Challenge (John: "let's borrow from it"). With only one or two fading, Next offers a Star check (*ours*). The numbers may change, so the design mustn't depend on them.
 
 ## Rules the design keeps
 
