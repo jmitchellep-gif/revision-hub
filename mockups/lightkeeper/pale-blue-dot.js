@@ -13,7 +13,10 @@ const START=4.3, END=77.3;   /* John 22 Dec: first paragraph, start to 1:18. 1:1
 const TIMES=[];
 const BY="Carl Sagan, Pale Blue Dot (1994)";
 const IMG="img/moments/pale-blue-dot.jpg";
-const CREDIT="Voyager 1 looked back from 6 billion km on 14 Feb 1990. NASA/JPL-Caltech (2020 reprocessing).";
+/* the photo: "Pale Blue Dot Revisited" (NASA/JPL-Caltech, 2020), 1920 x 1899, not retouched; Earth is the dot at x 1141, y 986 (59.4%, 51.9%) */
+const CREDIT="Voyager 1, 14 Feb 1990, 6 billion km from the Sun. NASA/JPL-Caltech.";
+/* About this photo: only the facts John gave (22 Dec 2026) */
+const ABOUT=["Voyager 1 took this photo of Earth on 14 Feb 1990, 6 billion km from the Sun.","This version, \u201cPale Blue Dot Revisited\u201d, was made in 2020 for the photo\u2019s 30th anniversary. It uses modern image processing while respecting the original data.","The photo inspired the title of Carl Sagan\u2019s book Pale Blue Dot: A Vision of the Human Future in Space."];
 /* cues: each sentence, with long sentences broken after a comma or dash; short ones joined. Joined back they give PARAS exactly. */
 const CUES=(()=>{const MAX=110,out=[];PARAS.forEach((p,pi)=>{const S=p.match(/[^.!?]+(?:[.!?]+["\u201d]?|$)\s*/g).map(s=>s.trim()).filter(Boolean);
  let buf="";const push=()=>{if(buf){out.push({t:buf,p:pi});buf=""}};
@@ -22,7 +25,8 @@ const CUES=(()=>{const MAX=110,out=[];PARAS.forEach((p,pi)=>{const S=p.match(/[^
 
 const css=`.pbd-ov{position:fixed;inset:0;z-index:200;background:#000;opacity:0;transition:opacity 1.4s ease;outline:none}
 .pbd-ov.in{opacity:1}
-.pbd-ov .pic{position:absolute;inset:0;background:url(${IMG}) 59% 52%/cover}
+.pbd-ov .pic{position:absolute;inset:0;background:url(${IMG}) 59.4% 51.9%/cover;transform-origin:59.4% 51.9%;animation:pbdIn 70s linear forwards}
+@keyframes pbdIn{from{transform:scale(1)}to{transform:scale(1.12)}}
 .pbd-ov .words{position:absolute;left:50%;top:9vh;transform:translateX(-50%);width:min(860px,88vw);text-align:center;opacity:0;transition:opacity 1.6s ease 1s}
 .pbd-ov.in .words{opacity:1}
 .pbd-ov .cue{margin:0;min-height:3.2em;display:flex;align-items:center;justify-content:center;font:400 clamp(24px,2.3vw,34px)/1.45 "IM Fell English",Georgia,serif;color:var(--ink);text-shadow:0 2px 14px #000,0 0 3px #000;transition:opacity .5s ease}
@@ -44,11 +48,12 @@ const css=`.pbd-ov{position:fixed;inset:0;z-index:200;background:#000;opacity:0;
 .pbd-ov .pbd-fh{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--edge)}
 .pbd-ov .pbd-fh h2{margin:0;flex:1;font:800 1.3rem var(--font-head)}
 .pbd-ov .pbd-fb{overflow:auto;padding:16px 22px 20px;font:400 19px/1.6 "IM Fell English",Georgia,serif;color:var(--ink)}
+.pbd-ov .abtb{font:400 var(--fs) var(--font-body);line-height:1.6}
 .pbd-ov .pbd-fb p{margin:0 0 .8em}.pbd-ov .pbd-fb cite{display:block;font-style:italic;color:var(--mut)}
 @media (max-width:820px){.pbd-ov .words{top:76px}.pbd-ov .cue{font-size:21px}.pbd-ov .aud{right:12px;top:12px}}
 @media (max-height:760px){.pbd-ov .words{top:72px}.pbd-ov .cap{bottom:3vh;padding:14px 20px 12px}}
 body:has(.pbd-ov) .lkd-pill{display:none}
-@media (prefers-reduced-motion:reduce){.pbd-ov,.pbd-ov .words,.pbd-ov .cap,.pbd-ov .cue{transition:none}}`;
+@media (prefers-reduced-motion:reduce){.pbd-ov,.pbd-ov .words,.pbd-ov .cap,.pbd-ov .cue{transition:none}.pbd-ov .pic{animation:none}}`;
 const SVG=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const PLAY='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const PAUSE='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
@@ -66,10 +71,11 @@ function show(opts){
  o.innerHTML=`<div class="pic" role="img" aria-label="Voyager 1's photo of Earth as a tiny dot in a band of scattered sunlight"></div>
   <div class="words"><p class="cue" aria-live="polite"></p><div class="wnav"><button type="button" class="quiet ic pv" title="Previous line" aria-label="Previous line">${PREV}</button><span class="n"></span><button type="button" class="quiet ic nx" title="Next line" aria-label="Next line">${NEXT}</button></div></div>
   <div class="aud">${AUDIO?`<span class="t"></span><button type="button" class="ic pp" title="Play the reading" aria-label="Play the reading">${PLAY}</button>`:""}<button type="button" class="quiet sk">Skip</button></div>
-  <div class="cap"><b>That dot is Earth.</b><span>${esc(CREDIT)}</span><div class="row"><button type="button" class="quiet fl">Read it all</button><button class="main go" type="button">Continue</button></div></div>
-  <div class="full" role="dialog" aria-label="Pale Blue Dot, the whole passage"><div class="pbd-fbox"><div class="pbd-fh"><h2>Pale Blue Dot</h2><button type="button" class="done fd">Done</button></div><div class="pbd-fb">${PARAS.map(p=>`<p>${esc(p)}</p>`).join("")}<cite>${esc(BY)}</cite></div></div></div>`;
+  <div class="cap"><b>That dot is Earth.</b><span>${esc(CREDIT)}</span><div class="row"><button type="button" class="quiet fl">Read it all</button><button type="button" class="quiet ab">About this photo</button><button class="main go" type="button">Continue</button></div></div>
+  <div class="full" role="dialog" aria-label="Pale Blue Dot, the whole passage"><div class="pbd-fbox"><div class="pbd-fh"><h2>Pale Blue Dot</h2><button type="button" class="done fd">Done</button></div><div class="pbd-fb">${PARAS.map(p=>`<p>${esc(p)}</p>`).join("")}<cite>${esc(BY)}</cite></div></div></div>
+  <div class="full abt" role="dialog" aria-label="About this photo"><div class="pbd-fbox"><div class="pbd-fh"><h2>About this photo</h2><button type="button" class="done ad">Done</button></div><div class="pbd-fb abtb">${ABOUT.map(p=>`<p>${esc(p)}</p>`).join("")}<cite>NASA/JPL-Caltech</cite></div></div></div>`;
  document.body.appendChild(o);
- const q=c=>o.querySelector(c),go=q(".go"),sk=q(".sk"),pp=q(".pp"),tm=q(".t"),cue=q(".cue"),num=q(".wnav .n"),pv=q(".pv"),nx=q(".nx"),full=q(".full"),fd=q(".fd"),fl=q(".fl");
+ const q=c=>o.querySelector(c),go=q(".go"),sk=q(".sk"),pp=q(".pp"),tm=q(".t"),cue=q(".cue"),num=q(".wnav .n"),pv=q(".pv"),nx=q(".nx"),full=q(".full:not(.abt)"),fd=q(".fd"),fl=q(".fl"),abt=q(".abt"),ad=q(".ad"),ab=q(".ab");
  let k=0,au=null;
  const setCue=i=>{i=Math.max(0,Math.min(CUES.length-1,i));if(i===k&&cue.textContent)return;k=i;cue.classList.add("out");setTimeout(()=>{cue.textContent=CUES[k].t;cue.classList.remove("out")},cue.textContent?250:0);num.textContent=(k+1)+" of "+CUES.length;pv.disabled=k===0;nx.disabled=k===CUES.length-1};
  const jump=i=>{setCue(i);if(au&&TIMED&&!au.paused)au.currentTime=TIMES[k]};
@@ -87,14 +93,14 @@ function show(opts){
   pp.onclick=()=>{if(au.paused){try{localStorage.setItem("lk-sound","on")}catch(e){}play()}else au.pause()};
   paint();if(soundOn())play();
  }
- const openFull=()=>{full.classList.add("on");fd.focus()},shutFull=()=>{full.classList.remove("on");fl.focus()};
- fl.onclick=openFull;fd.onclick=shutFull;full.onclick=e=>{if(e.target===full)shutFull()};
+ let back=null;const openP=(pn,b,from)=>{pn.classList.add("on");back=from;b.focus()},shutP=()=>{const pn=o.querySelector(".full.on");if(pn){pn.classList.remove("on");if(back)back.focus()}};
+ fl.onclick=()=>openP(full,fd,fl);ab.onclick=()=>openP(abt,ad,ab);fd.onclick=ad.onclick=shutP;[full,abt].forEach(pn=>pn.onclick=e=>{if(e.target===pn)shutP()});
  let gone=false;
  const close=cb=>{if(gone)return;gone=true;removeEventListener("keydown",key,true);if(au){au.pause();au.removeAttribute("src");au.load()}o.classList.remove("in");setTimeout(()=>o.remove(),600);if(cb)cb()};
  const done=()=>close(opts.onDone),skip=()=>close(opts.onSkip||opts.onDone);
- const key=e=>{const fo=full.classList.contains("on");
-  if(e.key==="Escape"){e.stopImmediatePropagation();e.preventDefault();fo?shutFull():done()}
-  else if(e.key==="Tab"){e.preventDefault();const f=(fo?[fd]:[pv,nx,pp,sk,fl,go]).filter(b=>b&&!b.disabled);let i=f.indexOf(document.activeElement);i=(i+(e.shiftKey?-1:1)+f.length)%f.length;f[i<0?0:i].focus()}
+ const key=e=>{const fo=o.querySelector(".full.on");
+  if(e.key==="Escape"){e.stopImmediatePropagation();e.preventDefault();fo?shutP():done()}
+  else if(e.key==="Tab"){e.preventDefault();const f=(fo?[fo.querySelector(".done")]:[pv,nx,pp,sk,fl,ab,go]).filter(b=>b&&!b.disabled);let i=f.indexOf(document.activeElement);i=(i+(e.shiftKey?-1:1)+f.length)%f.length;f[i<0?0:i].focus()}
   else if(!fo&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();jump(k+(e.key==="ArrowRight"?1:-1))}};
  go.onclick=done;sk.onclick=skip;addEventListener("keydown",key,true);
  requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("in")));setTimeout(()=>go.focus(),400);
