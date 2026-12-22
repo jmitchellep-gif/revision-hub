@@ -312,3 +312,5 @@ input,select,textarea,button{font:inherit}
 .qfig{margin:12px 0 14px;padding:0}
 .qfig img{display:block;max-width:100%;height:auto;background:#fff;border-radius:6px;padding:8px;box-sizing:content-box}
 @media (max-width:760px){.qfig img{max-width:calc(100% - 16px)}}
+/* phones: exam tables keep their cells narrow so the widest bank table fits */
+@media (max-width:600px){.qtab th,.qtab td{padding:6px 5px}}
