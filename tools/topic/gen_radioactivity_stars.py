@@ -22,7 +22,7 @@ LAB = {
     "S51": ("atom", "Atom", "Build nuclei and isotopes; read the nuclear symbol.", ""),
     "S52": ("geiger", "Penetration", "Fire alpha, beta and gamma at paper, aluminium and lead.", ""),
     "S53": ("equation", "Decay", "Watch a nucleus decay and balance its equation.", ""),
-    "S54": ("detect", "Detection", "Switch between the Geiger-Müller tube and film; measure background.", ""),
+    "S54": ("detect", "Detection", "Take a Geiger-Müller tube to different places to compare background radiation, then test a source and film.", ""),
     "S55": ("decay", "Half-life", "Watch a sample decay, plot the curve and read off the half-life.", ""),
     "S56": ("uses", "Uses and dangers", "Smoke alarm, thickness gauge, tracers; irradiation versus contamination.", ""),
     "S57": ("fission", "Fission", "Fire a neutron at uranium-235 and watch it split.", ""),

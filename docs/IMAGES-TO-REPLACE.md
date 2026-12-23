@@ -298,6 +298,18 @@ John's lab numbers its own pictures; the same numbers are used here. These 13 ar
 | 120 | Added to the other stories | Doctors find her bones are radioactive |
 | 121 | Added to the other stories | Steel helmet: many holes, thin beams meeting |
 
+Detection's scene (23 Dec 2026) is drawn in code in the same flat style, in `sims/radioactivity/detect.js`. Wanted from ChatGPT, one flat style for all, with nothing important in the middle or the bottom fifth, where the counter stands:
+
+| Picture | What it must show |
+|---|---|
+| Classroom | Window, whiteboard, shelf |
+| At sea | Boat rail, open water, no land in sight |
+| Granite house | Speckled granite walls, small window on to a moor, fireplace |
+| Cellar | Stone walls, steps up to daylight, barrels |
+| Plane | Cabin windows, curved cloud tops far below, dark blue sky |
+| Counter with GM tube | A counter with a digital display and a meter; a GM tube in a clamp pointing down at a small source |
+| Film badge and developed film | Badge held above the source; the developed film large, its darkness set by the lab |
+
 ## Trial light lab page (`mockups/lightkeeper/sims/trial/motion.html`, 22 Dec 2026)
 
 Both pictures are cut out of ChatGPT's small page designs, so they are soft on a big screen. Needed only if John chooses this look.

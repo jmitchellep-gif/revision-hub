@@ -88,3 +88,21 @@ First section built to it: Motion graphs, on its own page for now (`sims/motion-
 - `sims/core/phone.css` and `phone.js` give every lab one column at 760 px wide or less: question or step, picture, controls, notes. Load `phone.js` last, before `labStart`.
 - The numbers box (`roBox`) and the live graph (`miniGraph`) move to a strip above the picture. When a section has both, a switch picks one.
 - A section that needs a taller picture on a phone gives `phoneH()` (or `tallOn()` in an Electricity section). Two panels side by side come from `eSplit`, which stacks them on a phone.
+
+## Detection's own scene (23 Dec 2026)
+
+John: Penetration and Detection "are visually identical". Penetration is unchanged. Detection now has its own scene (`sims/radioactivity/detect.js`): one counter is carried between five places, then a source or film is used in the classroom.
+
+Background count rates in the lab, in counts/min. Classroom is the lab's own 24 from John's version. **The others are our estimates**, scaled from published readings, because no single source measured all five with one counter.
+
+| Place | Space | Earth | Total | Based on |
+|---|---|---|---|---|
+| Classroom | 8 | 16 | 24 | John's lab. The split is an estimate: about a third cosmic |
+| At sea | 9 | 1 | 10 | Water shields the radiation from the sea bed, so offshore monitors record only the cosmic part (German Federal Office for Radiation Protection, odlinfo.bfs.de) |
+| Granite house | 8 | 32 | 40 | British Geological Survey: gamma from the ground over granite is about 1.6 times the average for Great Britain (78 against 49 nGy/h). Doubled here because granite walls surround you |
+| Cellar | 5 | 47 | 52 | Estimate only. Radon collects in cellars, but a GM tube picks up little of its alpha, so the rise is kept small |
+| Plane | 700 | 0 | 700 | Geiger counter on a flight: 12 counts/min on the ground, about 360 at 35,000 ft, 30 times more (blackcatsystems.com). Fourmilab's flight readings show about the same factor |
+
+A hospital is left out on purpose: its corridors have ordinary background, and medical radiation comes from a patient's own X-rays and scans. The world averages chart covers it.
+
+After a fresh review (23 Dec): the quiz always asks at least one question on where background radiation comes from; three new questions (GSN8, GSN9, GEN6) ask about the plane and the sea; PS18, PE12 and PS22 (ruler, tongs, lead) moved to Penetration. Known and left alone: PE22, John's gap-fill, prints the total its first gap asks for.

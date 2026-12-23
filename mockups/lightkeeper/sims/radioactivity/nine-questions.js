@@ -9,14 +9,14 @@ const NINE_QUIZ = {
     std:{'7.2':'AS1 AS2 AS7 AS12 AS14 AS15 AS16 AS17 AS23 AS33', '7.3':'AS4 AS5 AS6 AS9 AS10 AS11 AS13 AS18 AS21 AS22 AS24 AS26 AS27 AS29 AS31 AS32'},
     easy:{'7.2':'AE1 AE2 AE10 AE12 AE13 AE14 AE15 AE18 AE27 AE28 AE29 AE30 AE32', '7.3':'AE4 AE5 AE7 AE8 AE9 AE11 AE17 AE19 AE20 AE21 AE23 AE25 AE26 AE31 AE33 AE34'}},
   geiger:{
-    std:{'7.4':'AS25 HS9', '7.5':'DS10 DS23 DS24 DS25 DS27 DS34 DS35 DS36 PS17 PS27 PS28 PS29 PS31', '7.6':'PS1 PS2 PS3 PS4 PS5 PS9 PS11 PS12 PS13 PS14 PS19 PS21 PS24 PS25 PS26 PS30'},
-    easy:{'7.4':'AE35 HE10', '7.5':'DE16 DE20 DE21 DE22 DE23 DE28 PE17 PE20 PE24 PE27', '7.6':'PE1 PE2 PE3 PE7 PE8 PE9 PE10 PE14 PE15 PE16 PE21 PE25 PE26'}},
+    std:{'7.4':'AS25 HS9', '7.5':'DS10 DS23 DS24 DS25 DS27 DS34 DS35 DS36 PS17 PS27 PS28 PS29 PS31', '7.6':'PS1 PS2 PS3 PS4 PS5 PS9 PS11 PS12 PS13 PS14 PS19 PS21 PS24 PS25 PS26 PS30 PS18 PS22'},
+    easy:{'7.4':'AE35 HE10', '7.5':'DE16 DE20 DE21 DE22 DE23 DE28 PE17 PE20 PE24 PE27', '7.6':'PE1 PE2 PE3 PE7 PE8 PE9 PE10 PE14 PE15 PE16 PE21 PE25 PE26 PE12'}},
   equation:{
     std:{'7.7':'DS1 DS2 DS3 DS4 DS5 DS11 DS12 DS13 DS15 DS16 DS17 DS18 DS26 DS30 DS33', '7.8':'DS6 DS7 DS8 DS9 DS14'},
     easy:{'7.7':'DE1 DE2 DE3 DE4 DE5 DE9 DE10 DE12 DE13 DE19 DE24 DE25 DE26 DE27 DE29', '7.8':'DE6 DE7 DE8 DE17'}},
   detect:{
-    std:{'7.9':'PS18 PS33 US24 US25', '7.10':'PS6 PS7 PS10 PS15 PS16 PS20 PS22 PS32'},
-    easy:{'7.9':'PE12 PE19', '7.10':'PE4 PE5 PE6 PE11 PE13 PE18 PE22 PE28'}},
+    std:{'7.9':'PS33 US24 US25', '7.10':'PS6 PS7 PS10 PS15 PS16 PS20 PS32'},
+    easy:{'7.9':'PE19', '7.10':'PE4 PE5 PE6 PE11 PE13 PE18 PE22 PE28'}},
   decay:{
     std:{'7.11':'HS26 HS27 HS41 HS42', '7.12':'HS10 HS11 HS25 HS29', '7.13':'HS1 HS2 HS3 HS4 HS5 HS6 HS7 HS8 HS13 HS14 HS15 HS16 HS17 HS18 HS19 HS20 HS21 HS22 HS23 HS24 HS28 HS30 HS31 HS32 HS33 HS37 HS38 HS39 HS40'},
     easy:{'7.11':'HE4 HE7', '7.12':'HE5 HE6 HE22', '7.13':'HE1 HE2 HE3 HE8 HE11 HE12 HE13 HE14 HE15 HE16 HE19 HE20 HE21 HE23 HE24 HE25 HE26 HE27 HE28 HE30 HE31'}},
@@ -37,7 +37,7 @@ const NINE_QUIZ = {
 /* Near-copies that now sit in the same quiz: a round takes at most one from each set (added to QSET) */
 const NINE_SAME = [['FS13', 'CS7', 'CS28'], ['FS20', 'CS14', 'FS26'], ['FS19', 'CS8'], ['CS10', 'CS36'], ['CS24', 'CS29', 'CS37'], ['FE7', 'CE8', 'FE11'], ['CE14', 'CE19'], ['CE11', 'CE12'],
   ['DS29', 'CS23', 'US27'], ['DS28', 'US17', 'US18'], ['PS27', 'DS36'], ['PS31', 'DS27'], ['PE17', 'PE20', 'DE16'], ['DS10', 'DS34', 'DS35'], ['DE22', 'DE23', 'DE28'],
-  ['CSN1', 'CSN2'], ['GSN2', 'GSN3'], ['GEN1', 'GEN3'], ['CEN1', 'CEN2'], ['CS25', 'CS26'], ['NSN1', 'FS28']];
+  ['CSN1', 'CSN2'], ['GSN2', 'GSN3'], ['GSN8', 'GEN6'], ['GEN1', 'GEN3'], ['CEN1', 'CEN2'], ['CS25', 'CS26'], ['NSN1', 'FS28']];
 
 /* The new questions. [code, spec point, level (1 easier, 2 medium, 3 harder), question] */
 const NINE_NEW = (() => {
@@ -67,6 +67,8 @@ const NINE_NEW = (() => {
     'Ionising radiation is detected with photographic film or a Geiger-Müller (GM) tube.', 'There are two.', () => boardBg('Detecting radiation'));
   const detectMatch = wrong => board('Match each detector to what it shows.', ddMatch([['Photographic film', 'Gets darker with more radiation'], ['GM tube and counter', 'Counts the radiation as it arrives']], wrong, ['Detector', 'What it shows']),
     'Film gets darker the more radiation it receives. A GM tube and counter count the radiation as it arrives.', 'What does radiation do to film?', () => boardBg('Two detectors'));
+  const plane = () => board('The background count rate is much higher on a plane than on the ground. Why?', mcq(['There is less air above to absorb cosmic rays', 'The plane is further from the rocks on the ground', 'The plane engines give out ionising radiation', 'Radon gas rises and collects high in the air']),
+    'The air absorbs most cosmic rays before they reach the ground. High up there is less air above, so more of them arrive.', 'Which background radiation comes from space?', pics);
   const helium = easy => board('Hydrogen-2 and hydrogen-3 fuse to make helium-4. How many neutrons are given out?', {type:'num', v:1, tol:0, unit:'', label:'Neutrons'},
     'Mass number before = 2 + 3 = 5. Neutrons = 5 − 4 = 1.', 'The mass numbers must add up to the same before and after.', figRepel);
   return [
@@ -84,6 +86,10 @@ const NINE_NEW = (() => {
         () => { const r = boardBg('Corrected count rate'); figTable(r, ['', 'Count', 'Time (minutes)'], [['Source', fmt(c), m], ['Background', b, 1]]); }); }],
     ['GSN7', '7.10', 2, () => board('Background radiation is higher in one town than in another. What is the most likely reason?', mcq(['The rocks there release more radon gas', 'The town has more phone masts', 'The town gets more hours of sunshine', 'The people there use more electricity']),
       'Radon gas from rocks is the biggest source of background radiation, and some rocks release more than others. Phone masts, sunshine and electricity do not add to it.', 'Which of these gives out ionising radiation?', pics)],
+    ['GSN8', '7.10', 2, () => plane()],
+    ['GSN9', '7.10', 3, () => board('A GM tube on a boat far out at sea records fewer background counts than on land. Why?', mcq(['Water blocks the radiation from the rocks', 'Water blocks the cosmic rays from space', 'Salt in the water makes the GM tube less sensitive', 'Background radiation only comes from buildings']),
+      'The rocks are under deep water, which blocks their radiation. Cosmic rays still arrive from above.', 'What is under the boat, and what is above it?', pics)],
+    ['GEN6', '7.10', 2, () => plane()],
     ['GEN1', '7.9', 1, detectTick],
     ['GEN2', '7.9', 1, () => films()],
     ['GEN3', '7.9', 2, () => detectMatch(['Gets hotter with more radiation'])],

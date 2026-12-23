@@ -1018,7 +1018,7 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 .learnbar .lb-tmr{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden;max-width:220px}
 .learnbar .lb-tmr i{display:block;height:100%;width:0;background:var(--next);animation:lbtmr 8s linear forwards}
 @keyframes lbtmr{to{width:100%}}
-#lqpop .qbox{position:relative}#lqpop .lb-again2{position:absolute;top:12px;right:14px;margin:0}#lqpop .lb-again2 .btn{padding:6px 12px;font-size:1rem}
+#lqpop .qbox{position:relative}#lqpop .lb-again2{position:absolute;top:12px;right:14px;margin:0}#lqpop .lb-again2 .btn{padding:6px 12px;font-size:1rem}#lqpop .qbox:has(.lb-again2) .qq{margin-top:20px!important}
 #lqpop .ddsub{display:flex;gap:10px;justify-content:flex-end}
 /* v28 (item 408): the + and − buttons stay inside their box */
 .ovbox.pnc .pn-row{grid-template-columns:minmax(0,1fr) 36px 42px 36px;gap:5px}.ovbox.pnc .pn-name{white-space:nowrap;overflow:hidden;font-size:.9rem}
@@ -5407,18 +5407,18 @@ SIMS.push({
     /* item 247: corrected values never in Check, and in Learn only after you have worked one out */
     const bg = this.bgShown() ? this.bgMean() : null, showC = bg != null && (app.mode === 'explore' || (app.mode === 'learn' && this.corrDone)), RR = this.resRows();
     const rateT = x => x.n > 1 ? `${fmtM(x.rate)} <span class="avgn">mean of ${x.n}</span>` : fmt(x.rate);
-    const rows = RR.map(x => `<tr><td>${x.name}</td>${this.noAbs ? '' : `<td>${x.abs}</td>`}<td class="num">${x.d}</td><td class="num xph">${x.time}</td><td class="num xph">${x.count}</td><td class="num">${rateT(x)}</td>${showC ? `<td class="num">${x.src === 'none' ? '–' : fmt(x.rate - bg, x.n > 1 || bg % 1 ? 1 : 0)}</td>` : ''}</tr>`).join('');
+    const rows = RR.map(x => `<tr><td>${this.noAbs && x.src.startsWith('pl_') ? 'None' : x.name}</td>${this.noAbs ? '' : `<td>${x.abs}</td>`}${this.noAbs ? `<td>${PLACES[placeOf(x.src)].label}</td>` : `<td class="num">${x.d}</td>`}<td class="num xph">${x.time}</td><td class="num xph">${x.count}</td><td class="num">${rateT(x)}</td>${showC ? `<td class="num">${x.src === 'none' || x.src.startsWith('pl_') ? '–' : fmt(x.rate - bg, x.n > 1 || bg % 1 ? 1 : 0)}</td>` : ''}</tr>`).join('');
     openModal(`${modalHead('Results')}
-      ${this.results.length ? `<table class="res"><thead><tr><th>Source</th>${this.noAbs ? '' : '<th>Absorber</th>'}<th class="num">Distance (cm)</th><th class="num xph">Time (s)</th><th class="num xph">Count</th><th class="num">Rate (/min)</th>${showC ? '<th class="num">Corrected (/min)</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>
-      <p class="note" style="margin-top:10px">${bg == null ? (this.results.some(r => r.src === 'none') ? 'Each background count is shown on its own row.' : 'Measure the background (Source: None) to see corrected rates.') : showC ? `Mean background: ${fmt(bg,1)} counts/min. Corrected rate = rate − mean background.` : `Mean background: ${fmt(bg,1)} counts/min.`}${RR.some(x => x.n > 1) ? ' Repeated counts of the same set-up are shown as one mean.' : ''}</p>
+      ${this.results.length ? `<table class="res"><thead><tr><th>Source</th>${this.noAbs ? '' : '<th>Absorber</th>'}${this.noAbs ? '<th>Place</th>' : '<th class="num">Distance (cm)</th>'}<th class="num xph">Time (s)</th><th class="num xph">Count</th><th class="num">Rate (/min)</th>${showC ? '<th class="num">Corrected (/min)</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>
+      <p class="note" style="margin-top:10px">${bg == null ? (this.results.some(r => r.src === 'none') ? 'Each background count is shown on its own row.' : 'Measure the background (Source: None) to see corrected rates.') : showC ? `Mean background${this.noAbs ? ' in the classroom' : ''}: ${fmt(bg,1)} counts/min. Corrected rate = rate − mean background.` : `Mean background: ${fmt(bg,1)} counts/min.`}${RR.some(x => x.n > 1) ? ' Repeated counts of the same set-up are shown as one mean.' : ''}</p>
       <div class="acts"><button class="btn danger" id="resClear">Clear results…</button><button class="btn" id="resCopy">${ic('table')}Copy table</button>${app.mode !== 'check' ? !this.results.some(r => !r.saved) ? `<button class="btn" id="resSave" disabled>Saved</button>` : `<button class="btn" id="resSave">${ic('download')}Save results</button>` : ''}</div>`
       : '<p class="empty">No counts yet. Finished counts are added here.</p>'}`);
-    const cp = $('#resCopy'); if(cp) cp.onclick = () => { const t = [['Source','Absorber','Distance (cm)','Time (s)','Count','Rate (/min)','Readings', ...(showC ? ['Corrected (/min)'] : [])].join('\t'), ...RR.map(x => [x.name, x.abs, x.d, x.time, x.count, Math.round(x.rate), x.n, ...(showC ? [x.src === 'none' ? '' : Math.round(x.rate - bg)] : [])].join('\t'))].join('\n');
+    const cp = $('#resCopy'); if(cp) cp.onclick = () => { const t = [['Source','Absorber','Distance (cm)','Time (s)','Count','Rate (/min)','Readings', ...(showC ? ['Corrected (/min)'] : [])].join('\t'), ...RR.map(x => [x.name, x.abs, x.d, x.time, x.count, Math.round(x.rate), x.n, ...(showC ? [x.src === 'none' || x.src.startsWith('pl_') ? '' : Math.round(x.rate - bg)] : [])].join('\t'))].join('\n');
       const done = () => { cp.textContent = 'Copied'; }; try{ navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t, done)); }catch(e){ fallbackCopy(t, done); } };
     /* v36: practical readings are saved only when the student presses Save (one results record, one row per reading); a second Save adds only the new readings */
     const sv = $('#resSave'); if(sv && !sv.disabled) sv.onclick = () => { const list = this.results.filter(r => !r.saved), lab = r => r.lab ? 'Mystery ' + r.lab.slice(1) : r.src === 'none' ? 'Background (no source)' : SOURCES[r.src].label;
       whoAsk('Save my results', 'Save results', () => { try{ Storage.saveResultNow({part:this.id, activity:'practical', settings:{detector:this.film ? 'Film' : 'GM tube'},
-        measurements:list.map(r => ({name:`Count rate: ${lab(r)}, ${ABS[r.abs].label}, ${r.d} cm, count ${r.count} in ${r.time} s`, value:Math.round(r.rate*10)/10, unit:'counts per minute', spec:r.src === 'none' ? '7.10' : '7.6'}))});
+        measurements:list.map(r => ({name:`Count rate: ${lab(r)}, ${this.noAbs ? '' : `${ABS[r.abs].label}, ${r.d} cm, `}count ${r.count} in ${r.time} s`, value:Math.round(r.rate*10)/10, unit:'counts per minute', spec:this.noAbs || r.src === 'none' ? '7.10' : '7.6'}))});
         list.forEach(r => { r.saved = true; }); this.openResults(); const b = $('#resSave'); if(b){ b.textContent = `Saved ${list.length} reading${list.length === 1 ? '' : 's'}`; b.disabled = true; } }catch(e){ console.error(e); } }); };
     const cl = $('#resClear'); if(cl) cl.onclick = () => confirmBox('Clear all results?', this.results.length === 1 ? 'This removes the 1 row in the Results table.' : `This removes all ${this.results.length} rows from the Results table.`, 'Clear results', () => { this.results = []; renderTools(); renderControls(); });
   },
@@ -8493,6 +8493,7 @@ for(const sim in COMIC){ const d = BEY[sim]; if(!d) continue; const old = d.page
   const br = beyRender; beyRender = function(full){ br(full); const p = beyPage(); if(!p.h) $('#beyH').textContent = beyS.d.title; $('#beyH').classList.add('comic'); $('#beyT').style.display = p.comic ? 'none' : ''; }; }
 </script>
 <script src="radioactivity/nine-questions.js"></script>
+<script src="radioactivity/detect.js"></script>
 <script src="radioactivity/nine.js"></script>
 <script>
 "use strict";
