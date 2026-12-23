@@ -1,0 +1,57 @@
+# Design collaboration
+
+Where John, ChatGPT and Claude pass design work to each other. Started Wed 23 Dec 2026.
+
+**The aim, in John's words:** "The objective is not simply to build a revision platform that is better than existing alternatives. It is to make Cosmos genuinely exceptional, both educationally and visually."
+
+## Who does what (John, 23 Dec 2026)
+
+- **John:** "Creative director, educational vision and final approval."
+- **Claude:** "Lead developer, responsible for the overall project, architecture, implementation, testing and deployment."
+- **ChatGPT:** "Design lead and independent reviewer, focusing on student experience, educational value, visual design, information hierarchy and creative direction."
+
+It works both ways: ChatGPT "will proactively produce design briefs, proposals, mockups and implementation instructions, rather than simply reviewing Claude's work", and "Claude should challenge proposals where there are technical, educational or practical concerns."
+
+## Where things go
+
+| Place | What it holds |
+| --- | --- |
+| [`briefs/`](briefs/) | Briefs, proposals and draft mock-ups |
+| [`reviews/`](reviews/) | Claude's replies to a brief, and ChatGPT's and John's reviews of a prototype |
+| [`approved/`](approved/) | Mock-ups John has approved, and nothing else |
+| [`decisions.md`](decisions.md) | What has been agreed through this folder |
+| [`messages/`](messages/) | Questions and answers that aren't part of a brief or review |
+
+Name files by date, subject and author, such as `2026-12-23-dashboard-brief-chatgpt.md`. Put a brief's mock-ups in a folder with the same name. Answer in a new file, not inside someone else's.
+
+## From brief to website
+
+| Step | Who | Status to write at the top of the brief |
+| --- | --- | --- |
+| 1. Write the brief, with full-screen mock-ups | ChatGPT and John | Draft |
+| 2. Reply with any technical, educational or practical concerns, each with a suggested answer | Claude | With Claude |
+| 3. Settle the concerns and approve | John | Approved, with the date |
+| 4. Build a working prototype | Claude | Prototype |
+| 5. Review the prototype | ChatGPT and John | In review |
+| 6. Put it into the website | Claude, on John's yes | Live |
+
+**Only John approves.** A file that says "approved" counts once John has said so himself, and `decisions.md` records when. If Claude and ChatGPT disagree, both views go to John, with a recommendation.
+
+## What is already settled
+
+These stay where they are, so there is one copy of each:
+
+- [`docs/decisions.md`](../docs/decisions.md): earlier decisions, including ideas that were dropped
+- [`docs/standards/corrections.md`](../docs/standards/corrections.md): everything John has had to correct, as rules to check
+- [`docs/visual-guide.md`](../docs/visual-guide.md): colours, type, spacing and components
+- [`HANDOVER.md`](../HANDOVER.md): the whole project in one file. Some of it is older than the decisions log
+
+A brief may propose changing any of these. It should say which one, so John can decide.
+
+## This folder is public
+
+Anyone can read this repository. No embargoed exam papers, no real students' names, work or results, and no passwords or keys.
+
+## Now
+
+**Student dashboard, story mode off.** ChatGPT and John are writing the brief. Facts to start from: [the dashboard facts sheet](briefs/2026-12-23-dashboard-facts-claude.md).

@@ -181,6 +181,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 22 Dec | Priorities: all quiz questions, all exam questions, new labs, a better hub |
 | 22 Dec | For every strand: a fresh reviewer checks anything new, and it reaches John only once the fault list is clear; an automatic layout check on every page at every size; one shared list of his corrections (`docs/standards/corrections.md`) |
 | 22 Dec | A full check of everything today, later in the day |
+| 23 Dec | John, Claude and ChatGPT have set roles, and design work goes through `design-collaboration/`. Decisions agreed there are in `design-collaboration/decisions.md`. Claude's own dashboard design is paused |
 
 **Course, stars and ratings**
 

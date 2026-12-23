@@ -1,5 +1,7 @@
 # Student view: brief
 
+**Home is paused (John, 23 Dec 2026).** He and ChatGPT are writing a new dashboard brief in `design-collaboration/`. Leave Home as it is until he approves it. The rest of this brief still applies.
+
 **Ready for ChatGPT, Tue 22 Dec 2026.** ChatGPT designs the look. Claude builds it as one clickable route: Home, topic, star, questions, result, improving page, next task. Nothing here is built yet.
 
 **John, 22 Dec:** "It needs to be somewhere inviting (not black), clear visuals, easy to navigate. Info should be useful, or not exist." He asked us to take the initiative, so choices marked *ours* are working choices he can change.
