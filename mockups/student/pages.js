@@ -147,7 +147,7 @@ window.Pages = (function () {
     if (r.type === 'improve') { var more = S.mine.weak.filter(function (z) { return z.star === r.star; }); if (more.length) side = '<h3>Also worth improving</h3><ul class="pts">' + more.slice(0, 2).map(function (p) { return '<li><button data-run="' + put(S.improve(p).run) + '"><span><b>' + esc(S.point(p.pt)) + '</b></span><b class="sc">' + p.lost + ' of ' + p.of + ' marks lost</b>' + I('go') + '</button></li>'; }).join('') + '</ul>'; }
     var ch = one ? change(r.star, r.before[r.star]) : null, sum = r.type === 'learn' ? '<p class="score wd">Finished</p>' : '<p class="score" aria-label="' + r.got + ' out of ' + r.of + '">' + r.got + '/' + r.of + '</p><div class="pips big n' + r.of + '" aria-hidden="true">' + pips(r.marks, r.of) + '</div>';
     return head(esc(name), '<span>' + ({ check: S.W.check(), mixed: '', improve: 'Improving', learn: 'Learn', practise: 'Practice' }[r.type]) + '</span>') + '<main class="wrap" id="main"><section class="panel result"><div class="sum">' + sum +
-      (ch ? '<div class="ch ' + ch[0] + '">' + (S.story() ? Art.night(L[r.star], ch[0]) : '<span class="stg">' + Art.stage(L[r.star]) + '</span>') + '<div><h2>' + ch[1] + '</h2><p>' + esc(ch[2]) + '</p>' + (S.story() && ch[0] === 'up' ? link('#galaxy/' + S.by[r.star].t, 'See it in your galaxy' + I('go'), 'quiet') : '') + '</div></div>' : '') + '</div>' + (r.stop ? '<p class="stop">Stopped after ' + r.marks.length + (r.marks.length === 1 ? ' question' : ' questions') + ', because ' + r.need + ' was out of reach</p>' : '') +
+      (ch ? '<div class="ch ' + ch[0] + '">' + (S.story() ? Art.night(L[r.star], ch[0]) : '<span class="stg">' + Art.stage(L[r.star]) + '</span>') + '<div><h2>' + ch[1] + '</h2><p>' + esc(ch[2]) + '</p>' + (S.story() && L[r.star].stage > r.before[r.star].stage && ch[0] === 'up' ? link('#galaxy/' + S.by[r.star].t, 'See it in your galaxy' + I('go'), 'quiet') : '') + '</div></div>' : '') + '</div>' + (r.stop ? '<p class="stop">Stopped after ' + r.marks.length + (r.marks.length === 1 ? ' question' : ' questions') + ', because ' + r.need + ' was out of reach</p>' : '') +
       '<div class="dn' + (side ? '' : ' solo') + '"><div class="mn">' + big + '</div>' + (side ? '<div class="sd">' + side + (r.type === 'check' && r.pts.length <= 2 && weak[0] ? Art.figure(weak[0].pt) : '') + '</div>' : '') + '</div><div class="end">' + (one ? link('#star/' + r.star, 'Back to ' + esc(S.name(r.star)), 'quiet') : '') + (on ? link('#plan', 'Your session', 'line') : link('#home', 'Finish', 'line')) + '</div></section></main>';
   }
 
@@ -185,7 +185,6 @@ window.Pages = (function () {
   var shown = null;
   function draw() {
     var sent = Galaxy.address(location.hash); if (sent) { location.replace(sent); return; }
-    if (location.hash === '#codex') { history.replaceState(null, '', '#galaxy'); return; }
     var h = location.hash.slice(1).split('/'), p = h[0] || 'home', a = h[1], out, on = 'topics'; runs = [];
     if (Stu.starting) { bar('topics'); $('#page').innerHTML = '<main class="wrap run" id="main"><section class="panel card load" aria-busy="true" aria-label="Loading"><i></i><i></i><i></i></section></main>'; return; }
     if (p === 'run') { if (!Run.now() && !Run.resume()) { location.replace('#home'); return; } if (Stu.starting) return draw(); out = Run.draw(); }

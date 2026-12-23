@@ -120,7 +120,8 @@ window.Run = (function () {
   }
 
   /* ---- drawing one question ---- */
-  function order(key, n) { if (!run.order[key]) run.order[key] = M.shuffle(Array.from({ length: n }, function (_, i) { return i; })); return run.order[key]; }
+  var inOrder = false;     // options that form a scale (Smaller, The same, Larger) stay in the order written
+  function order(key, n) { if (!run.order[key]) { var l = Array.from({ length: n }, function (_, i) { return i; }); run.order[key] = inOrder ? l : M.shuffle(l); } return run.order[key]; }
   function choices(i, list, f, picked, res, v, multi, off) {
     return '<div class="answers" role="group">' + order(i + f, list.length).map(function (n, k) {
       var o = list[n], on = multi ? (picked || []).indexOf(n) >= 0 : picked === n, c = '', mark = '';
@@ -150,6 +151,7 @@ window.Run = (function () {
   function body(i) {
     var s = run.steps[i], it = find(s), v = M.variantOf(it, s.v), r = run.resp[i], res = run.done[i] && !run.done[i].suggest ? run.done[i] : null, p = run.part[i], h = '';
     var stem = '<h2 class="stem" data-check="question">' + eq(String(it.stem).replace(/^Spot the error\.\s*/, ''), v) + '</h2>', fig = it.graph ? '<div class="gfx">' + T.graph(it, v, it.type === 'columns' || it.type === 'twotier') + '</div>' : '';
+    inOrder = !!it.scale;
     if (it.type === 'mcq') h = choices(i, it.options, 'one', r, res, v);
     if (it.type === 'multi') h = (/\bchoose\b/i.test(it.stem) ? '' : '<p class="pick">Choose ' + (it.pick === 'all' ? 'all that apply' : { 2: 'two', 3: 'three' }[it.pick] || it.pick) + '</p>') + choices(i, it.options, 'multi', r, res, v, true);
     if (it.type === 'numeric' || it.type === 'typed' || it.type === 'nuclide') {
