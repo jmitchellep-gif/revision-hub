@@ -181,9 +181,9 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     return '<div class="head">' + '<span class="cap" style="flex:1">' + (DONE ? 'Done' : 'To look at') + ': ' + plural(FB.filter(function (r) { return r.done === DONE; }).length, 'comment') + '</span>' + (n || DONE ? '<button data-act="done" aria-pressed="' + DONE + '">Show done</button>' : '') + '</div>' +
       (l.length ? l.map(function (g, i) {
         var r = g.r, url = place(r), id = r.item.split('#')[0], s = C.stars.filter(function (x) { return x.id === id.split(/[-\/]/)[0]; })[0];
-        var title = r.about === 'general' ? 'General' : r.about === 'question' ? 'Question ' + id + (s ? ': ' + s.n : '') : r.name;
+        var title = r.about === 'general' ? 'General' : r.about === 'question' ? (s ? 'Question ' + id + ': ' + s.n : r.name || 'Question ' + id) : r.name;
         return '<section class="box fb"><div class="head"><h2>' + nm(title) + '</h2><span class="cap">' + plural(g.all.length, 'comment') + '</span>' + (url ? '<a class="to" href="' + esc(url) + '" target="_blank" rel="noopener">Open the ' + (r.about === 'question' ? 'question' : 'page') + '</a>' : '') + '<button data-fb="' + i + '">' + (DONE ? 'Not done' : 'Done') + '</button></div><ul>' +
-          g.all.map(function (x) { var v = x.item.split('#')[1]; return '<li>' + (x.why ? '<b>' + esc(x.why) + '</b>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '<div class="cap">' + esc(x.who) + ' · ' + date(x.t) + (x.about === 'question' && /^\d+$/.test(v) ? ' · version ' + (Number(v) + 1) + ' of its numbers' : '') + ' · screen ' + esc(x.screen) + '</div></li>'; }).join('') + '</ul></section>';
+          g.all.map(function (x) { var v = x.item.split('#')[1]; return '<li>' + (x.why ? '<b>' + esc(x.why) + '</b>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '<div class="cap">' + esc(x.who) + ' · ' + date(x.t) + (x.about === 'question' && /^\d+$/.test(v) ? ' · version ' + (Number(v) + 1) + ' of its numbers' : v ? ' · ' + esc(v) : '') + ' · screen ' + esc(x.screen) + '</div></li>'; }).join('') + '</ul></section>';
       }).join('') : '<section class="box">' + (DONE ? 'Nothing marked as done.' : 'No feedback to look at.') + '</section>');
   }
 

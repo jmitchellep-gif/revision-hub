@@ -307,6 +307,7 @@ test('feedback: its own tab, once each, never a formula, never holding work up, 
   const a = f(), b = f({ about: 'general', why: [], text: 'more\nlabs', item: '' }), r = { id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 1, of: 5, auto: true }, log = F.sheet('CosmosLog').rows.length;
   F.as(A); assert.deepEqual(J(save([a, r, b], null)), { saved: [r.id, a.id, b.id], refused: [] }); assert.deepEqual(J(save([a], null)).saved, [a.id]);
   assert.equal(F.sheet('CosmosLog').rows.length, log + 1); assert.equal(F.sheet('Feedback').rows.length, 3);
+  const long = f({ item: '8.4/learn/3/1#' + 'Which cross is at 1.4 s, 6.8 m/s? '.repeat(2).slice(0, 60) }); save([long], null); assert.equal(F.sheet('Feedback').rows.pop()[5], long.item);
   for (const bad of [f({ why: [], text: ' ' }), f({ about: 'x' }), f({ id: '<b>' }), f({ t: 'x' })]) assert.equal(J(save([bad], null)).refused.length, 1);
   assert.equal(F.sheet('Feedback').rows.length, 3); assert.throws(() => g.api_feedback(), /teachers/); assert.throws(() => g.api_feedbackDone([a.id], true), /teachers/);
   F.as('teacher@example.test'); assert.throws(() => g.api_save([a], 'nobody@example.test'));

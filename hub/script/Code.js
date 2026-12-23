@@ -411,7 +411,7 @@ function saveFeedback_(notes, email, now) {
   notes.forEach(function (e) {
     var why = (Array.isArray(e.why) ? e.why : []).filter(function (x) { return FEEDBACK_WHY.hasOwnProperty(x); }), text = typed_(e.text, 600), general = e.about === 'general';
     if (!/^[A-Za-z0-9][A-Za-z0-9-]{7,39}$/.test(String(e.id)) || !(Number(e.t) > 0) || !general && e.about !== 'question' && e.about !== 'page' || !text && !why.length) { refused.push(String(e.id)); return; }
-    rows.push([new Date(now), String(e.id), email, new Date(Math.min(Number(e.t), now)), e.about, typed_(e.item, 60), typed_(e.name, 120), why.map(function (x) { return FEEDBACK_WHY[x]; }).join(', '), text, typed_(e.page, 160), typed_(e.screen, 20), '']);
+    rows.push([new Date(now), String(e.id), email, new Date(Math.min(Number(e.t), now)), e.about, typed_(e.item, 120), typed_(e.name, 160), why.map(function (x) { return FEEDBACK_WHY[x]; }).join(', '), text, typed_(e.page, 160), typed_(e.screen, 20), '']);
   });
   if (!rows.length) return { saved: [], refused: refused };
   var lock = LockService.getScriptLock();
