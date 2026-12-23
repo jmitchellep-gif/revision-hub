@@ -36,7 +36,8 @@ John, 23 Dec 2026: his Radioactivity Lab (version 39, live at `sims/radioactivit
 - What happens in the picture and on the graph is linked: click one and the other shows the same moment.
 
 **Learn**
-- Each step goes: do one thing, look, answer. The thing to press glows and the rest goes quiet.
+- Each step goes: do one thing, look, answer. The parts not in use go quiet; nothing glows (his design guide).
+- Teach first: never ask about something the step hasn't taught. Predicting before teaching "makes them feel stupid" (John).
 - The look comes before the question, with the experiment in view, and Look again goes back to it.
 - Feedback names the student's answer, says why it was wrong, then gives the idea in two or three lines.
 - Steps vary: choose, type a number (two tries), drag, plot, set up a run. Each one builds on the last.
@@ -56,7 +57,8 @@ First section built to it: Motion graphs, on its own page for now (`sims/motion-
 - Aim for one simulation for each star, where the star suits one, with its own quiz of 10 questions. The quiz counts exactly like a Star check: it raises the star or renews it (marks in `mockups/lightkeeper/star-rules.js`).
 - `sims/lab-results.js` splits a quiz by star. A star needs 3 questions to count and 5 to reach Main-sequence, so a quiz spread over several stars gives little or nothing. **All 10 questions are on one star** (ours, to match his decision).
 - **One simulation is one star** (John, 23 Dec: "ideally every individual simulation should be equivalent to 1 star"). Radioactivity is done; the other labs follow later, when John says.
-- **On hold (John, 23 Dec, evening):** it may go to a different project. No edits to the Radioactivity Lab unless he asks. Unfinished work is on the branch `unfinished-lab-changes`.
+- **On hold (John, 23 Dec, evening):** it may go to a different project. No edits to the Radioactivity Lab unless he asks. Unfinished work is on the branch `unfinished-lab-changes`; its redrawn smoke alarm must not be used.
+- **Read his design guide first** ("Radioactivity Lab design choices", John, 23 Dec; in the project's files under `labs/`). Every choice in it stays unless he says otherwise. The purple, ivory and orange drawings are his house style. Claude never draws new pictures for this lab, and nothing is taken out without his OK for that exact thing.
 - He wants eight, not nine: Penetration takes detection and background radiation back in. The stars are joined already (S54 is now part of S52: 7.4, 7.5, 7.6, 7.9 and 7.10). The live lab still has both simulations, and S52 links to both.
 - Radioactivity's nine as they are live now, in star order: Atom (S51), Penetration (S52), Decay (S53), Detection (S52), Half-life (S55), Uses and dangers (S56), Fission (S57), Chain (S58), Fusion (S59). Detection is new and Fission is split from Fusion.
 - The split is in two files loaded by the lab: `sims/radioactivity/nine.js` (the simulations and Learn steps) and `sims/radioactivity/nine-questions.js` (which question belongs to which star, the 27 new questions, and the ones left out of the quizzes with the reason). John's own copy of the lab is untouched.
