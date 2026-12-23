@@ -541,3 +541,20 @@ body.paper-on .toolrail [data-lt-open="2"],body.paper-on #ltDrawer [data-tool="2
 ol.ms li>div{min-width:0;flex:1}
 ol.ms li.mswide{flex-wrap:wrap}ol.ms li.mswide>div{flex:1 1 100%}ol.ms li.note.mswide{padding-left:10px}
 ol.ms li>.pt{min-width:0;flex:1}
+/* circle or tick by clicking */
+.pk{cursor:pointer;position:relative;border-radius:999px;outline-offset:2px}
+.pk.locked{cursor:default}
+.pkw{display:inline-block;padding:4px 10px;margin:2px 0;border:2px solid transparent;border-radius:999px}
+.pkw.pk:not(.locked):hover,.qtab td.pk:not(.locked):hover{background:var(--ed-hover, rgba(86,180,233,.14))}
+.pkw.on{border-color:#0072B2}
+.qtab td.pk-circle.on{box-shadow:inset 0 0 0 2.5px #0072B2;border-radius:999px}
+.qtab td.pk-tick{text-align:center;min-width:3em}
+.pk-tick.on::after{content:"\2713";font-weight:700;font-size:1.2em;color:inherit}
+.pkbox{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#111}
+.pkbox.on::after{font-size:22px;color:#0072B2}
+.pkbox:not(.locked):hover{background:rgba(0,114,178,.12)}
+img.pkplace{cursor:crosshair}
+.pkmark{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none}
+.pkmark.pk-circle{border:2.5px solid #0072B2;border-radius:50%}
+.pkmark.pk-cross::before,.pkmark.pk-cross::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:2.5px;margin:-1.25px 0 0 -11px;background:#0072B2;transform:rotate(45deg)}
+.pkmark.pk-cross::after{transform:rotate(-45deg)}

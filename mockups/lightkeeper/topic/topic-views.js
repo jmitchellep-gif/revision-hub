@@ -467,6 +467,7 @@ function boxName(x){ var st = x.closest(".nst"), nu = x.closest(".nuc"); if (!st
   return (PARTICLE[sym] || sym || "Nucleus") + ", " + (top ? "top" : "bottom") + " number"; }
 // root: the part's own box (or the whole page for a single question); ans: its stored answer; lock: once committed
 function slotify(root, p, ans, lock, ta){ if (!root || p.opts.length || onPaper(p)) return;
+  var pk = (window.COSMOS_ONFIG || {})[p.id]; if (pk && pk.pick){ pickify(root, p, ans, lock, ta, pk); return; }
   var xs = slotsFor(root, p); if (!xs.length) return;
   var v = String(ans || "").split("\n");
   xs.forEach(function(x, i){ if (!x.dataset.filled){ x.value = v[i] || ""; x.dataset.filled = 1; } x.disabled = !!lock; x.autocomplete = "off"; x.spellcheck = false;
@@ -478,6 +479,60 @@ function slotify(root, p, ans, lock, ta){ if (!root || p.opts.length || onPaper(
   if (al && !al.dataset.slots){ al.dataset.slots = 1; al.innerHTML = '<ol class="slotans">' + xs.map(function(x, i){ return '<li><span class="mut">' + esc(x.dataset.name || ((x.classList.contains("box") ? "Box " : "Gap ") + (i + 1))) + '</span> ' + (x.value.trim() ? esc(x.value.trim()) : '<span class="none">blank</span>') + '</li>'; }).join("") + '</ol>'; }
   // a picture of the same equation with empty boxes, when the text copy is the one to type in, is left out
   if (xs.some(function(x){ return x.classList.contains("box"); })) root.querySelectorAll(".qfig img").forEach(function(im){ if (/empty (dashed )?boxes|empty box/i.test(im.alt)) im.closest(".qfig").style.display = "none"; }); }
+/* circle or tick by clicking, where the paper has the student circle, cross or tick (on-figure.js "pick"):
+   cells = values in the question's table (circle), words = a line of words (circle), ticks = the blank cells of a table's
+   tick column, grid = boxes on a picture of a table (tick), place = anywhere on a picture (a circle or cross put there).
+   The answer box keeps the choices, one a line ("19.34", "geothermal power station: Thermal", "@41.2,63.0"). */
+function pickTargets(root, c){ var out = [];
+  if (c.pick === "cells") root.querySelectorAll(".qtab tbody td").forEach(function(td){ var t = td.textContent.trim(); if (/^[+\-−]?\d/.test(t)) out.push({el: td, name: t}); });
+  if (c.pick === "ticks") root.querySelectorAll(".qtab tbody tr").forEach(function(tr){ var b = tr.querySelector("td.blank, td.pk"); if (b) out.push({el: b, name: tr.cells[0].textContent.trim()}); });
+  if (c.pick === "words") root.querySelectorAll(".qtext p").forEach(function(q){
+    if (!q.querySelector(".pkw") && /^\s*[a-z]+(\s{2,}[a-z]+)+\s*$/i.test(q.textContent)) q.innerHTML = q.textContent.trim().split(/\s{2,}/).map(function(w){ return '<span class="pkw">' + esc(w) + '</span>'; }).join(" ");
+    q.querySelectorAll(".pkw").forEach(function(w){ out.push({el: w, name: w.textContent}); }); });
+  var seen = {}; out.forEach(function(t){ seen[t.name] = (seen[t.name] || 0) + 1; });
+  // the same value twice in a table is told apart by its row and column ("+36 (glass, Mean)")
+  out.forEach(function(t, i){ if (seen[t.name] > 1){ var tr = t.el.closest("tr"), tb = t.el.closest("table"), hr = tb ? tb.querySelectorAll("thead tr") : [], hd = hr[hr.length - 1], ci = t.el.cellIndex - (hd ? tr.cells.length - hd.cells.length : 0),
+    rl = tr && tr.cells[0] !== t.el ? tr.cells[0].textContent.trim() : "", cl = hd && hd.cells[ci] ? hd.cells[ci].textContent.trim() : "";
+    if (/^\d+$/.test(cl)) cl = "reading " + cl;
+    t.name += " (" + ([rl, cl].filter(Boolean).join(", ") || "entry " + (i + 1)) + ")"; } });
+  return out; }
+function pickFig(root, c){ var im = [].filter.call(root.querySelectorAll(".qfig img"), function(i){ return i.getAttribute("src").indexOf(c.fig + ".webp") >= 0; })[0];
+  return im ? {im: im, f: im.closest(".qfig")} : null; }
+function pickify(root, p, ans, lock, ta, c){
+  var v = String(ans || "").trim(), L = v ? v.split("\n") : [], mark = c.mark || (c.pick === "ticks" || c.pick === "grid" ? "tick" : "circle");
+  var save = function(){ v = L.join("\n"); if (ta){ ta.value = v; ta.dispatchEvent(new Event("input", {bubbles: true})); } pickify(root, p, v, lock, ta, c); };
+  if (ta) ta.classList.add("slotted"); root.classList.add("hasslots");
+  var bind = function(el, name, row){ var on = L.indexOf(name) >= 0;
+    el.classList.add("pk", "pk-" + mark); el.classList.toggle("on", on); el.setAttribute("aria-pressed", on); el.setAttribute("aria-label", name);
+    if (lock){ el.removeAttribute("tabindex"); el.removeAttribute("role"); el.onclick = el.onkeydown = null; el.classList.add("locked"); return; }
+    el.setAttribute("role", "button"); el.tabIndex = 0;
+    el.onclick = function(){ var i = L.indexOf(name);
+      if (i >= 0) L.splice(i, 1);
+      else { if (c.one) L = []; if (row) L = L.filter(function(x){ return x.indexOf(row + ": ") !== 0; }); L.push(name); }
+      save(); };
+    el.onkeydown = function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); el.onclick(); } }; };
+  if (c.pick === "grid" || c.pick === "place"){ var g = pickFig(root, c); if (!g) return; var im = g.im, f = g.f; f.classList.add("slotfig");
+    if (!im.complete){ im.addEventListener("load", function(){ requestAnimationFrame(fitPage); }, {once: true}); return; }
+    // the picture to mark must be in view: if the set-up column hides it, it goes with the question asked
+    var qs = f.closest(".qside"), aq = root.querySelector(".aside .qtext");
+    if (!lock && qs && aq && f.getBoundingClientRect().bottom > qs.getBoundingClientRect().bottom + 1){ aq.insertBefore(f, aq.querySelector(".morecue")); }
+    var r = contentRect(im), fr = f.getBoundingClientRect(), X = function(x){ return r.left - fr.left + x * r.width / 100; }, Y = function(y){ return r.top - fr.top + y * r.height / 100; };
+    if (c.pick === "grid") c.rows.forEach(function(rn, i){ c.cols.forEach(function(cn, j){ var name = rn + ": " + cn, b = f.querySelector('[data-pk="' + i + "-" + j + '"]');
+      if (!b){ b = document.createElement("span"); b.dataset.pk = i + "-" + j; f.appendChild(b); }
+      b.style.left = X(c.x[j]) + "px"; b.style.top = Y(c.y[i]) + "px"; b.style.width = (X(c.x[j + 1]) - X(c.x[j])) + "px"; b.style.height = (Y(c.y[i + 1]) - Y(c.y[i])) + "px";
+      b.className = "pkbox"; bind(b, name, rn); }); });
+    else { var m = f.querySelector(".pkmark"), at = /^@([\d.]+),([\d.]+)$/.exec(L[0] || "");
+      im.classList.toggle("pkplace", !lock); im.onclick = lock ? null : function(e){ var rr = contentRect(im);
+        L = ["@" + (100 * (e.clientX - rr.left) / rr.width).toFixed(1) + "," + (100 * (e.clientY - rr.top) / rr.height).toFixed(1)]; save(); };
+      if (at){ if (!m){ m = document.createElement("span"); f.appendChild(m); } m.className = "pkmark pk-" + mark; m.style.left = X(+at[1]) + "px"; m.style.top = Y(+at[2]) + "px"; }
+      else if (m) m.remove(); } }
+  else pickTargets(root, c).forEach(function(t){ bind(t.el, t.name); });
+  // once committed, the answer says what was chosen, to set against the scheme
+  var al = lock && root.querySelector(".ans.locked");
+  if (al && !al.dataset.slots){ al.dataset.slots = 1; var verb = mark === "tick" ? "Ticked" : mark === "cross" ? "Your cross" : "Circled";
+    al.innerHTML = !L.length ? '<span class="none">Nothing ' + (mark === "tick" ? "ticked" : "marked") + '.</span>'
+      : c.pick === "place" ? "Your " + (mark === "cross" ? "cross" : "circle") + " is on the " + esc(c.what || "picture") + " above."
+      : '<ol class="slotans">' + L.map(function(x){ return '<li><span class="mut">' + verb + '</span> ' + esc(x) + '</li>'; }).join("") + '</ol>'; } }
 function slotAll(){
   if (RV && (RV.started || RV.submitted) && document.querySelector("[data-b]")) document.querySelectorAll(".ritem[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b]; if (b) slotify(el, b.part, b.ans, RV.submitted, el.querySelector("[data-bans]")); });
 }

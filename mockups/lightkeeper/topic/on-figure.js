@@ -15,5 +15,20 @@ window.COSMOS_ONFIG = {
   "IG-PH-1P-2506-R-Q2bi": {fig: "IG-PH-1P-2506-R/Q2b-fig1", at: [[27, 40, 12, 7, "Pole at the top of the block", 25], [27, 76, 12, 7, "Pole at the bottom of the block", 25]]},
   "IG-PH-1P-2206-R-Q7c": {fig: "IG-PH-1P-2206-R/Q7c-fig1", at: [[40.9, 54.7, 9.2, 35.9, "Radon, bottom number"], [80.7, 8.5, 9.2, 35.9, "Alpha particle, top number"], [80.7, 54.7, 9.2, 35.9, "Alpha particle, bottom number"]]},
   // a table to complete: its blank cells take the answers
-  "IG-PH-1P-2101-R-Q2a": {table: true}
+  "IG-PH-1P-2101-R-Q2a": {table: true},
+  // circled, crossed or ticked by clicking (pick: cells, words, ticks, grid, place; one: a single choice)
+  "IG-PH-1P-2201-R-Q4b": {pick: "words"},
+  "IG-PH-2P-2406-Q4bi": {pick: "cells", one: true},
+  "IG-PH-1P-2111-Q5ci": {pick: "cells", one: true},
+  "IG-PH-2P-2406-R-Q7bi": {pick: "cells", one: true},
+  "IG-PH-2P-2506-Q2b": {pick: "ticks"},
+  "IG-PH-2P-2201-R-Q1ai": {pick: "grid", fig: "IG-PH-2P-2201-R/Q1-fig1", rows: ["geothermal power station", "hydroelectric power station", "petrol generator", "wind turbine"],
+    cols: ["Thermal", "Gravitational potential", "Kinetic", "Chemical"], x: [30.2, 47.3, 64.4, 81.6, 98.7], y: [37.2, 51.8, 66.5, 81.4, 96.3]},
+  "IG-PH-2P-2206-Q1ci": {pick: "place", fig: "IG-PH-2P-2206/Q1c-fig1", what: "readings"},
+  "IG-PH-1P-2306-Q1cii": {pick: "place", fig: "IG-PH-1P-2306/Q1-fig2", what: "graph"},
+  "IG-PH-2P-2011-R-Q4biii": {pick: "place", fig: "IG-PH-2P-2011-R/Q4-fig4", what: "graph"},
+  "IG-PH-2P-2301-R-Q8bi": {pick: "place", fig: "IG-PH-2P-2301-R/Q8-fig1", what: "graph"},
+  "IG-PH-2P-2411-Q4ai": {pick: "place", fig: "IG-PH-2P-2411/Q4-fig1", mark: "cross", what: "HR diagram"},
+  "IG-PH-2P-2411-Q4aii": {pick: "place", fig: "IG-PH-2P-2411/Q4-fig1", what: "HR diagram"},
+  "IG-PH-1P-1906-Q5ai": {pick: "place", fig: "IG-PH-1P-1906/Q5-fig1", mark: "cross", what: "graph"}
 };
