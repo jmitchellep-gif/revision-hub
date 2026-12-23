@@ -21,7 +21,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .night body,.night{background:var(--night-desk)}
 .night .tip{background:var(--panel-solid);border-color:var(--edge2);color:var(--ink)}.night .tip small,.night .tip li i{color:var(--mut)}
 .bg .ctl,.bg .tip{display:none}.bg canvas{pointer-events:none;cursor:default}
-</style></head>
+#cv:focus-visible{outline:3px solid var(--info);outline-offset:-3px}</style></head>
 <body>
 <canvas id="cv" role="img" aria-label="Star chart: a hand-drawn map of the physics galaxy on aged paper. Eight spiral arms, one per topic, each with its stars. The list view has the same information as text."></canvas>
 <div class="ctl"><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button><button id="homeb" title="Whole chart" aria-label="Whole chart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button></div>
@@ -192,13 +192,17 @@ function clampCam(o){const hw=W/(2*o.s),hh=H/(2*o.s);o.x=SW*o.s>=W?Math.max(SX+h
 const clampS=s=>Math.max(homeS()*.9,Math.min(homeS()*4,s));
 
 /* --- labels: ink lettering with a paper halo, never overlapping --- */
+/* screen areas that labels and framed arms keep clear of: the key (bottom right, or under the chart on phones) and the zoom buttons */
+let RES_R=[];const keyR=()=>W>600?[W-262,H-196,248,182]:[12,H-196,248,182];
 const FS=getComputedStyle(document.documentElement),FONT=FS.getPropertyValue("--font-chart").trim(),FONTSC=FS.getPropertyValue("--font-chart-sc").trim();let PLACED=[];
 const overlaps=(a,b,p=3)=>a[0]<b[0]+b[2]+p&&b[0]<a[0]+a[2]+p&&a[1]<b[1]+b[3]+p&&b[1]<a[1]+a[3]+p;
 function letter(lines,x,y,align,force){/* lines: [[text,font,colour]] */let w=0,h=0;lines.forEach(([t,f])=>{ctx.font=f;w=Math.max(w,ctx.measureText(t).width);h+=parseInt(f.match(/(\d+)px/)[1])*1.2});
  let bx=align==="left"?x:align==="right"?x-w:x-w/2,by=y-h/2;const r=[bx,by,w,h];
  /* star names keep a wider gap, so the whole chart stays readable and more names appear as you zoom in */
  if(!force&&(bx<4||by<4||bx+w>W-70||by+h>H-70||PLACED.some(q=>overlaps(q,r,10))))return null;
- if(force){r[0]=bx=Math.max(6,Math.min(W-w-70,bx));for(let t=0;t<8&&PLACED.some(q=>overlaps(q,r));t++)r[1]=by+=(by>H/2?-1:1)*(h*.6)}
+ if(force){r[0]=bx=Math.max(6,Math.min(W-w-70,bx));for(let t=0;t<8&&PLACED.some(q=>overlaps(q,r));t++)r[1]=by+=(by>H/2?-1:1)*(h*.6);
+  /* never under the key or the zoom buttons: zoomed in, a label that can't move clear is left out */
+  if(RES_R.some(q=>overlaps(q,r,4))&&cam.s>homeS()*1.05)return null}
  PLACED.push(r);let yy=by;ctx.textAlign="left";ctx.textBaseline="top";ctx.lineJoin="round";
  /* night: every label sits on a small dark panel, so it never sits on the bright star clouds */
  if(NIGHT){ctx.fillStyle=C.halo;ctx.beginPath();ctx.roundRect(bx-7,by-4,w+14,h+6,7);ctx.fill()}
@@ -217,7 +221,7 @@ function drawStar(n,x,y,k){const st=n.st;
  if(n.fd){/* due for review: dashed ring and a small triangle (shape, not colour) */ctx.lineWidth=1.3;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(x,y,12*k,0,7);ctx.stroke();ctx.setLineDash([]);
   const tx=x+12*k,ty=y-12*k,s=5;ctx.fillStyle=C.halo;ctx.beginPath();ctx.moveTo(tx,ty-s-1.5);ctx.lineTo(tx+s+1.5,ty+s);ctx.lineTo(tx-s-1.5,ty+s);ctx.closePath();ctx.fill();ctx.fillStyle=C.ink;ctx.beginPath();ctx.moveTo(tx,ty-s);ctx.lineTo(tx+s,ty+s*.8);ctx.lineTo(tx-s,ty+s*.8);ctx.closePath();ctx.fill();ctx.fillStyle=C.halo;ctx.fillRect(tx-.7,ty-2,1.4,2.8);ctx.fillRect(tx-.7,ty+1.6,1.4,1.2)}}
 /* the key: the chart explains its own symbols, as real charts do */
-function key(){const x=W-262,y=H-196;if(x<300||!SHOW.stars)return;ctx.save();ctx.globalAlpha=.96;ctx.fillStyle=C.paper;ctx.strokeStyle=C.ink;ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect(x,y,248,182,8);ctx.fill();ctx.stroke();
+function key(){const [x,y]=keyR();if(!SHOW.stars)return;ctx.save();ctx.globalAlpha=.96;ctx.fillStyle=C.paper;ctx.strokeStyle=C.ink;ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect(x,y,248,182,8);ctx.fill();ctx.stroke();
  ctx.fillStyle=C.ink;ctx.font=`17px ${FONTSC}`;ctx.textAlign="left";ctx.fillText("Key",x+14,y+24);
  [0,1,2,3].forEach((st,i)=>{drawStar({st,fd:false},x+30,y+48+i*28,.85);ctx.fillStyle=C.ink;ctx.font=`italic 16px ${FONT}`;ctx.fillText(STN[st],x+56,y+53+i*28)});
  drawStar({st:2,fd:true},x+30,y+48+4*28+4,.7);ctx.fillStyle=C.ink;ctx.font=`italic 16px ${FONT}`;ctx.fillText(GAME?"Fading: due for review":"Needs review",x+56,y+53+4*28+4);ctx.restore()}
@@ -234,8 +238,9 @@ function draw(){if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW
  const z=cam.s/homeS(),k=Math.max(.9,Math.min(1.8,z*.95));
  const F=focusArm(z);
  NODES.forEach(n=>{const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;n.vis=SHOW.stars&&(!ARMSET||ARMSET.has(n.ti+1));if(n.vis){ctx.save();if(F>=0&&n.ti!==F)ctx.globalAlpha=.45;drawStar(n,x,y,k);ctx.restore()}});
- PLACED=[];TOP.forEach(T=>{T.lab=null;if(!SHOW.topics||(ARMSET&&!ARMSET.has(T.i+1)))return;const tipn=LK_LAYOUT.tip(T,at),[lx,ly]=SC(tipn.x,tipn.y),c=Math.cos(tipn.a),sn=Math.sin(tipn.a);
-  const lines=[[T.n,`${Math.round(22*Math.min(1.25,Math.max(1,z*.8)))}px ${FONTSC}`,LAB]];if(SHOW.stars)lines.push([T.L<0?"not yet explored":`${T.lit} of ${T.nodes.length} lit`,`italic 15px ${FONT}`,C.sepia]);
+ RES_R=[...(SHOW.stars?[keyR()]:[]),[W-84,0,84,260]];PLACED=[...RES_R];
+ TOP.forEach(T=>{T.lab=null;if(!SHOW.topics||(ARMSET&&!ARMSET.has(T.i+1)))return;const tipn=LK_LAYOUT.tip(T,at),[lx,ly]=SC(tipn.x,tipn.y),c=Math.cos(tipn.a),sn=Math.sin(tipn.a);
+  const PH=W<=600,lines=[[T.n,`${Math.round((PH?16:22)*Math.min(1.25,Math.max(1,z*.8)))}px ${FONTSC}`,LAB]];if(SHOW.stars)lines.push([T.L<0?"not yet explored":`${T.lit} of ${T.nodes.length} lit`,`italic ${PH?14:15}px ${FONT}`,C.sepia]);
   T.lab=letter(lines,lx+c*26,ly+sn*26,c>.35?"left":c<-.35?"right":"center",true)});
  NODES.forEach(n=>n.lab=null);
  if(FL.length){const now=performance.now();ctx.save();ctx.globalCompositeOperation="lighter";FL.forEach(f=>{const u=Math.min(1,(now-f.t0)/1600),[x,y]=SC(f.n.x,f.n.y),k=Math.max(.9,Math.min(1.8,cam.s/homeS()*.95));
@@ -251,7 +256,8 @@ let FOC=-1;const LAB=NIGHT?PAL.info:C.ink;
 function focusArm(z){if(z<1.12&&FOC>=0&&userMoved&&goal.s<=homeS()*1.12)FOC=-1;if(FOC>=0)return FOC;if(z<1.6)return -1;
  let best=-1,bd=1e9;NODES.forEach(n=>{if(ARMSET&&!ARMSET.has(n.ti+1))return;const [x,y]=SC(n.x,n.y),d=Math.hypot(x-W/2,y-H/2);if(d<bd){bd=d;best=n.ti}});return best}
 function focusOn(i){FOC=i;if(!W){setTimeout(()=>focusOn(i),60);return}const ps=TOP[i].nodes,xs=ps.map(n=>n.x),ys=ps.map(n=>n.y),x0=Math.min(...xs)-60,x1=Math.max(...xs)+60,y0=Math.min(...ys)-50,y1=Math.max(...ys)+50;
- userMoved=true;goal={x:(x0+x1)/2,y:(y0+y1)/2,s:clampS(Math.min((W-80)/(x1-x0),(H-160)/(y1-y0)))};dirty=1}
+ const kr=keyR(),L=40,R=W>600?Math.min(W-90,kr[0]-16):W-16,T0=40,B=W>600?H-40:Math.min(H-40,kr[1]-12),aw=Math.max(200,R-L),ah=Math.max(200,B-T0);
+ userMoved=true;const sc=clampS(Math.min(aw/(x1-x0),ah/(y1-y0)));goal={x:(x0+x1)/2-((L+R)/2-W/2)/sc,y:(y0+y1)/2-((T0+B)/2-H/2)/sc,s:sc};dirty=1}
 /* --- frame loop: draw only when something changes (still by default) --- */
 function frame(){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}if(moving||dirty){dirty=0;draw()}}
 /* a star that went up a stage since the student last looked (either galaxy view) flares once: a soft glow and one widening ink ring */
@@ -287,6 +293,7 @@ cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect(),x=e.cli
  showTip(h,x,y)});
 cv.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")tip.style.display="none"});
 cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);if(!h)return;
+ if(h.star&&FOC!==h.star.ti){focusOn(h.star.ti);return}
  if(h.star){if(e.pointerType==="touch"&&TAPPED!==h.star){TAPPED=h.star;showTip(h,e.clientX-b.left,e.clientY-b.top);return}nav("#star-"+h.star.s.id)}else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else focusOn(h.topic.i)}});
 cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
 document.getElementById("zin").onclick=()=>zoomAt(1.35);document.getElementById("zout").onclick=()=>zoomAt(1/1.35);
@@ -294,5 +301,18 @@ document.getElementById("homeb").onclick=()=>{userMoved=false;FOC=-1;home()};
 addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("button"))return;if(e.key==="+"||e.key==="=")zoomAt(1.25);else if(e.key==="-")zoomAt(.8);else if(e.key==="0"||e.key==="Escape"){userMoved=false;FOC=-1;home()}});
 function focusHash(){const m=location.hash.match(/topic-(\d)/);if(m)focusOn(+m[1]-1)}
 addEventListener("hashchange",focusHash);setTimeout(focusHash,50);
+
+/* keyboard: Tab to the chart, left and right arrows choose a topic, up and down choose a star on it, Enter opens it, Esc goes back to the whole view */
+{cv.tabIndex=0;cv.setAttribute("role","application");cv.setAttribute("aria-label","Star chart. Left and right arrows choose a topic, up and down arrows choose a star, Enter opens it.");
+ const live=document.createElement("div");live.setAttribute("aria-live","polite");live.style.cssText="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)";document.body.appendChild(live);
+ let KT=-1,KS=-1;const stn=n=>STN[n.st]+(n.fd?(GAME?", fading":", needs review"):"");const clr=()=>{tip.style.display="none"};
+ const arm=i=>NODES.filter(n=>n.ti===i&&n.vis);
+ cv.addEventListener("keydown",e=>{const N=TOP.length;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();const d=e.key==="ArrowRight"?1:-1;KT=KT<0?(FOC>=0?(FOC+d+N)%N:(d>0?0:N-1)):(KT+d+N)%N;KS=-1;focusOn(KT);clr();live.textContent=TOP[KT].n;return}
+  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&KT>=0){e.preventDefault();const ns=arm(KT);if(!ns.length)return;KS=(KS+(e.key==="ArrowDown"?1:-1)+ns.length)%ns.length;const n=ns[KS];
+   setTimeout(()=>{showTip({star:n},n.sx,n.sy)},RM?0:450);live.textContent=n.s.n+", "+stn(n);return}
+  if(e.key==="Enter"&&KT>=0){e.preventDefault();const ns=arm(KT);if(KS>=0&&ns[KS])nav("#star-"+ns[KS].s.id);else nav("#realm-"+(KT+1));return}
+  if(e.key==="Escape"){KT=-1;KS=-1;clr()}});
+ cv.addEventListener("blur",clr)}
 </script>
 </body></html>
