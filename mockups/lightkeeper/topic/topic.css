@@ -193,6 +193,8 @@ ol.ms .pt{display:block;color:var(--ink);padding-top:9px}
 .rintro .xt input{width:22px;height:22px}
 .timer{position:sticky;top:var(--toph,64px);z-index:4;display:flex;align-items:center;gap:16px;padding:12px 18px;margin-bottom:18px;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:var(--r)}
 .timer .lab{flex:1;font-weight:700}
+.eq.weq.split{white-space:normal;overflow:visible}
+@media (max-width:600px){.timer .lab{display:none}.timer .clock{flex:1;white-space:nowrap}}
 .timer .clock{font:800 26px var(--font-head);font-variant-numeric:tabular-nums}
 h2.sec{font:800 22px var(--font-head);margin:22px 0 10px}
 .ritem{display:flex;gap:14px;padding:16px 18px;margin-bottom:12px;background:var(--panel);border:1px solid var(--edge);border-radius:var(--r)}

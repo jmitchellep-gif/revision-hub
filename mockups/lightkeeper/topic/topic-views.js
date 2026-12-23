@@ -54,9 +54,10 @@ var FIGRE = /^\s*\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]\s*$/;
 // tapping a picture opens it full size in its own tab, where a phone can zoom in on small labels
 function figHTML(m){ return '<figure class="qfig"><a href="fig/' + m[1] + '.webp" target="_blank" rel="noopener"><img src="fig/' + m[1] + '.webp" alt="' + esc(m[3]) + '" style="width:' + m[2] + 'px" loading="lazy" decoding="async"></a></figure>'; }
 function noFigs(t){ return String(t || "").replace(/\[\[fig:[^\]]*\]\]/g, "").replace(/^\s+/, ""); }
-function para(t){ return String(t || "").split(/\n{2,}/).map(function(p){ var m = FIGRE.exec(p); return m ? figHTML(m) : isTable(p) ? tableHTML(p) : isEq(p) ? '<p><span class="eq weq">' + rich(p) + '</span></p>' : lines(p); }).join(""); }
+function para(t){ var ps = String(t || "").split(/\n{2,}/); return ps.map(function(p, i){ var m = FIGRE.exec(p); return m ? figHTML(m) : isTable(p) ? tableHTML(p) : isEq(p, ps[i - 1]) ? '<p><span class="eq weq">' + rich(p) + '</span></p>' : lines(p); }).join(""); }
 // a word or symbol equation printed as a paragraph of its own ("Use the formula" then the formula) stays on one line
-function isEq(p){ var t = delatex(p).replace(/[\u0001-\u0004]/g, "").trim(); return t.length <= 48 && !/\n/.test(t) && /^[A-Za-zΔ]+(?: [a-z]+){0,2} = [^=.?;:,]*[×÷\/][^=.?;:,]*$/.test(t); }
+function isEq(p, before){ var t = delatex(p).replace(/[\u0001-\u0004]/g, "").trim(); if (/\n|_{2,}/.test(t) || !/ = /.test(t)) return false;
+  return /use the (formula|equation)s?:?\s*$/i.test(String(before || "").trim()) && t.length <= 90 || t.length <= 48 && /^[A-Za-zΔ]+(?: [a-z]+){0,2} = [^=.?;:,]*[×÷\/][^=.?;:,]*$/.test(t); }
 // a paragraph's lines; a run of "- " lines (a method, a list of steps) becomes a list
 function lines(p){
   var out = "", txt = [], items = [];
@@ -388,8 +389,10 @@ function renderPart(s, pid){
 }
 var PART_KEY = "", RENDERS = 0;
 // a formula on its own line shrinks to fit a narrow column rather than break (never below 14px; then it may scroll)
-function fitEqs(){ document.querySelectorAll(".eq.weq").forEach(function(e){ e.style.fontSize = ""; var room = e.parentElement.clientWidth, w = e.scrollWidth;
-  if (w > room + 1){ var f = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = Math.max(14, Math.floor(f * room / w * 10) / 10) + "px"; } }); }
+function fitEqs(){ document.querySelectorAll(".eq.weq").forEach(function(e){ e.style.fontSize = ""; e.classList.remove("split"); var room = e.parentElement.clientWidth, w = e.scrollWidth;
+  if (w > room + 1){ var f = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = Math.max(15, Math.floor(f * room / w * 9.9) / 10) + "px"; }
+  // too long for the column even then (long word formulas in a narrow column): full size, wrapping between words
+  if (e.scrollWidth > room + 1){ e.style.fontSize = ""; e.classList.add("split"); } }); }
 // pinned bars sit just under the page heading, whose height changes when it wraps on a phone
 function fitTop(){ var t = document.querySelector(".top"); if (t) document.documentElement.style.setProperty("--toph", t.offsetHeight + "px"); }
 function fitPage(){ fitTop(); fitEqs(); }
