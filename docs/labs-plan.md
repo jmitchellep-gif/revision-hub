@@ -47,6 +47,17 @@ John, 23 Dec 2026: his Radioactivity Lab (version 39, live at `sims/radioactivit
 
 First section built to it: Motion graphs, on its own page for now (`sims/motion-lab.html`, `sims/forces/motion.js`). The Forces Lab changes only when John says so.
 
+## One simulation and one quiz for each star (John, 23 Dec)
+
+- Aim for one simulation for each star, where the star suits one, with its own quiz of 10 questions. The quiz counts exactly like a Star check: it raises the star or renews it (marks in `mockups/lightkeeper/star-rules.js`).
+- `sims/lab-results.js` splits a quiz by star. A star needs 3 questions to count and 5 to reach Main-sequence, so a quiz spread over several stars gives little or nothing. **All 10 questions are on one star** (ours, to match his decision).
+- Two stars may share a simulation, but each has its own quiz: opened from a star, the quiz asks only about that star.
+- Each star needs at least 15 question types at each level, so that a repeated quiz is mostly fresh. New numbers each time; the last quiz's questions come last.
+- The end message follows the same scale: 9 or 10 is excellent, 5 to 8 good.
+- Motion graphs does not meet this yet: its 40 Standard questions cover four stars (Speed 12, Distance-time graphs 4, Acceleration 12, Velocity-time graphs 12), so a quiz of 10 has two or three on each. The other Forces and Electricity sections need the same count.
+- The groups in "Proposed sections" below are to be split by star before each lab is built.
+- Radioactivity: review and proposal, waiting for John. Nothing in his lab changes before he says so.
+
 ## Proposed sections
 
 - **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19, built); Charge and energy (S13, S14, S20, built); LDRs and thermistors (S17); Static electricity (S70 to S72, Physics only); Mains safety (S21).

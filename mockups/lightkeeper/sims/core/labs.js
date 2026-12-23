@@ -795,7 +795,7 @@ function renderCheck(){
     renderCard(c, null);
     /* v13 (item 142): right first time, right on another try, not yet, and a message by first-time score */
     const f1 = c.score, f2 = (c.res2 || []).filter(Boolean).length, f0 = Math.max(0, n - f1 - f2), hn = (c.hinted||[]).filter((h,k) => h && c.res && c.res[k]).length;
-    const band = f1 <= 4 ? 'This topic needs some more review. Go back over it, in Learn or with your notes and lessons.' : f1 <= 7 ? 'You have a good understanding of this. It’s worth coming back to make it really secure.' : 'Congratulations, you have an excellent understanding of this topic.';
+    const band = f1 <= 4 ? 'This topic needs some more review. Go back over it, in Learn or with your notes and lessons.' : f1 <= 8 ? 'You have a good understanding of this. It’s worth coming back to make it really secure.' : 'Congratulations, you have an excellent understanding of this topic.';
     bar.innerHTML = `<div class="cb-top"><span class="tagq">Finished</span><span class="cb-sc">Score ${c.score} of ${n}${newBtn}</span></div>
       <div class="cb-res"><div class="r1"><b>${f1}</b>Right first time${hn ? `<small>${hn} with a hint</small>` : ''}</div><div class="r2"><b>${f2}</b>Right on a retry</div><div class="r0"><b>${f0}</b>Not yet</div></div>
       <div class="cb-fb plain cb-band">${band}</div>${c.ended ? `<div class="cb-fb plain">You ended this round early, so unanswered questions count as not yet.</div>` : ''}
