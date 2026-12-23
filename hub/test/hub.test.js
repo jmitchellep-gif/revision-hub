@@ -132,6 +132,12 @@ test('test dates: saved with the topic, changed and removed without losing the o
   for (const o of [{ topic: 9 }, { topic: '7' }, { date: '2027-02-30' }, { date: '12 Jan' }, { date: '=NOW()' }, { test: '=1' }, { test: '' }]) assert.equal(put(o), 0);
   assert.equal(J(g.api_start(null)).results.filter(r => !r.star).length, 0); F.as(B); assert.deepEqual(mine(), []);
 });
+test('finished lessons: star and date only, each time kept, never a result or a stage', () => {
+  F.as(A); const L = F.sheet('CosmosLog').rows, t = Date.now(), put = (star, at, o) => save([{ id: id(), t: at, type: 'lesson', star, ...o }], null).saved.length, d = () => J(g.api_start(null)), n = d().results.length;
+  assert.equal(put('S55', t - 9000, { answers: ['x'] }), 1); assert.equal(put('S55', t), 1); assert.equal(put('S54', t), 1); assert.equal(put('S999', t), 0); assert.ok(!JSON.stringify(L.slice(-3)).includes('answers'));
+  const want = [['S55', t - 9000], ['S55', t], ['S52', t]], got = () => d().learned.map(x => [x.star, x.t]); assert.deepEqual(got(), want); F.dropCache(); assert.deepEqual(got(), want); assert.equal(d().results.length, n);
+  F.as(B); assert.deepEqual(d().learned, []); assert.equal(put('S66', t), 0);
+});
 test('history: every rating, target and result stays in the log with its own date', () => {
   F.as(B); const L = F.sheet('CosmosLog').rows, n = L.length, t = Date.now();
   [1, 3, 5].forEach((l, i) => save([{ id: id(), t: t - 5000 + i * 1000, type: 'rating', pts: ['P1.14'], level: l }, { id: id(), t: t - 5000 + i * 1000, type: 'profile', target: 4 + i }, { id: id(), t: t - 5000 + i * 1000, type: 'result', kind: 'Star check', star: 'S2', got: i, of: 10, auto: true }], null));

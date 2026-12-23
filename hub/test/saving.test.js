@@ -28,6 +28,10 @@ const { chromium } = require('playwright'), assert = require('assert');
   }
   r = await step('skill', () => add('skills', 'S2.6', 'Skill test', { part: '8.3' })); assert.equal(r.length, 1); ok('topic reviews, Star checks, labs and core skills each save one row, with or without an id');
 
+  // finished lessons
+  r = await step('lesson finished', () => f().evaluate(() => localStorage.setItem('lk-learned', JSON.stringify([{ id: 'lesson-0001', star: 'S55', t: Date.now() }])))); assert.deepEqual(r.map(x => [x.what, x.star]), [['Lesson', 'S55']]);
+  await f().goto(S + 'hub/start.html'); await W(2500); assert.deepEqual(JSON.parse(await f().evaluate(() => localStorage.getItem('lk-learned'))).map(x => x.star), ['S55']); ok('a finished lesson is saved and comes back');
+
   // test dates: added, changed, removed; a past one that a page drops stays
   const tests = l => f().evaluate(x => localStorage.setItem('lk-tests', JSON.stringify(x)), l), a1 = { id: 'a1', topic: 7, date: '2090-01-12' }, old = { id: 'b2', topic: 0, date: '2026-05-25' };
   r = await step('test dates added', () => tests([a1, old])); assert.deepEqual(r.map(x => x.what), ['Test date', 'Test date']);
@@ -55,6 +59,7 @@ const { chromium } = require('playwright'), assert = require('assert');
   const f2 = () => p2.frame({ name: 'cosmos-frame' }), put = (fr, star) => fr.evaluate(x => { const k = 'lk-rad-results', a = JSON.parse(localStorage.getItem(k) || '[]'); a.push({ star: x, kind: 'Star check', got: 3, of: 4, auto: true }); localStorage.setItem(k, JSON.stringify(a)); }, star);
   await f().goto(S + 'hub/home.html'); await W(800); for (const t of [p, p2]) await t.evaluate(() => { FakeGoogle.offline = true; });
   for (let i = 0; i < 8; i++) { await Promise.all([put(f(), 'S58'), put(f2(), 'S56')]); }
+  await W(500);      // one tab's writes take a moment to show in the other
   assert.equal((await saved()).waiting, 16); await p.evaluate(() => { FakeGoogle.offline = false; }); await W(20000); await p2.evaluate(() => { FakeGoogle.offline = false; }); await W(30000);
   r = await rows(); assert.deepEqual([r.filter(x => x.star === 'S58').length, r.filter(x => x.star === 'S56').length, (await saved()).waiting], [8, 8, 0]); await p2.close(); ok('two tabs offline: all 16 results saved, none lost or doubled');
 

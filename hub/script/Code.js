@@ -112,7 +112,7 @@ function examResults_() {
   return out;
 }
 
-function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], profile: {}, set: {}, targets: [], tests: {}, last: 0, end: '' }; }
+function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], profile: {}, set: {}, targets: [], tests: {}, learned: [], last: 0, end: '' }; }
 
 /** The star an old id belongs to now: S54 became part of S52. */
 function starNow_(id) { return COSMOS_JOINED[id] || id; }
@@ -137,6 +137,8 @@ function apply_(u, r) {
   } else if (what === 'Test date') {
     var was = u.tests[extra.test];
     if (!was || !(was.t > t)) u.tests[extra.test] = { t: t, topic: extra.topic, date: extra.date, gone: extra.gone === true };
+  } else if (what === 'Lesson') {
+    u.learned.push({ id: String(r[1]), t: t, star: starNow_(String(r[5])) });
   } else if (SKILL_KINDS.indexOf(what) >= 0) {
     var sk = { id: String(r[1]), t: t, star: String(r[6]), kind: what, part: String(r[7]), got: Number(r[8]), of: Number(r[9]), auto: true };
     if (extra.pass !== undefined) sk.pass = extra.pass;
@@ -193,7 +195,7 @@ function who_(viewAs) {
      me:<email>     who they are, the settings and their teacher-marked exams, trusted for ME_TIME only.
      last:<email>   the last row saved for them, noted BEFORE the row is written. A copy of the work that doesn't end with it missed something and isn't used.
    The Sheet is always the truth: a missing or doubtful copy means reading it again. keepReady() makes everyone's copies, run by a timer. */
-var FORMAT = '4:';      // put a new number here whenever apply_, empty_ or me_ changes: the hourly timer and the live version can be running different code
+var FORMAT = '5:';      // put a new number here whenever apply_, empty_ or me_ changes: the hourly timer and the live version can be running different code
 var CACHE_TIME = 21600, ME_TIME = 2 * 3600000, CHUNK = 30000;     // characters; Google counts bytes, up to 100 KB each
 
 function cacheGet_(name) {
@@ -351,6 +353,7 @@ function start_(s, u, exams, site, readOnly) {
   out.set = u.set;
   out.results = u.results;
   out.skills = u.skills || [];
+  out.learned = u.learned;
   out.tests = Object.keys(u.tests).map(function (k) { var x = u.tests[k]; return { id: k, topic: x.topic, date: x.date, t: x.t, gone: x.gone }; });     // past ones too
   out.exams = exams;
   return out;
@@ -458,6 +461,13 @@ function row_(e, student, now) {
     if (typeof e.story === 'boolean') p.story = e.story;
     if (!Object.keys(p).length) return null;
     row[4] = 'Profile'; row[12] = JSON.stringify(p);
+    return row;
+  }
+  // a finished Learn lesson: its star and when, nothing else
+  if (e.type === 'lesson') {
+    var on = COSMOS_STARS.filter(function (s) { return s.id === starNow_(String(e.star)) && (!s.route || s.route === student.route); })[0];
+    if (!on) return null;
+    row[4] = 'Lesson'; row[5] = on.id;
     return row;
   }
   // a test or exam the student has coming up: its date and topic (0 = the whole course). Changing or removing one adds a row, so the old date stays in the log

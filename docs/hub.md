@@ -28,6 +28,8 @@ One row per event in `CosmosLog`, never changed or deleted: confidence ratings (
 
 **Dated history** (John, 23 Dec: "we might at some point choose to look at progress over time"). Nothing is overwritten. Each result, confidence rating, target grade change and test date is its own row with **Done at**, so progress can be worked out later, though no page shows it yet. What a student actually answered is never saved.
 
+**Finished lessons:** a page adds `{id, star, t}` to the list in `lk-learned` each time a Learn lesson is finished (`id` 8 to 40 letters, numbers or hyphens). It saves a `Lesson` row with the star and the date, nothing else. It never changes a star's stage. **Not on the test Sheet's script yet:** load it after John's deploy, and before the student pages are connected to the hub.
+
 **Test dates:** a page keeps them in `lk-tests`, as `[{id, topic, date}]`: topic 1 to 8, or 0 for the whole course, and a date like `2027-01-12`. Each needs its own fixed `id`. Adding, changing or removing one saves a row with **What** = `Test date` and the date and topic under **Details**. Past ones stay, even if a page drops them from its list; to delete one the student really doesn't want, write it once with `gone: true`.
 
 To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to its topic's results list in localStorage, as the Star check page does. `kind` must be in `KINDS` in `Code.js`; the labs use `Lab check`, through `sims/lab-results.js`.
