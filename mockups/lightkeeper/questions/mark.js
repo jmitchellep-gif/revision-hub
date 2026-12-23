@@ -356,8 +356,18 @@
   function buildCheck(pool, star, specs, opts) {
     // A random draw can strand itself on not_with clashes; try again rather than give a short check.
     opts = opts || {};
-    var best = [], want = opts.length || 10;
-    for (var t = 0; t < 25 && best.length < want; t++) { var c = buildOnce(pool, star, specs, opts); if (c.length > best.length) best = c; }
+    // With a mix, a few full draws are tried and the one closest to the mix is kept.
+    var best = [], want = opts.length || 10, bestOff = 1e9, full = 0;
+    var off = function (c) {
+      if (!opts.mix) return 0;
+      var g = [0, 0, 0]; c.forEach(function (q) { g[Math.min(3, Math.max(1, q.item.level || 2)) - 1]++; });
+      return Math.abs(g[0] - opts.mix[0]) + Math.abs(g[1] - opts.mix[1]) + Math.abs(g[2] - opts.mix[2]);
+    };
+    for (var t = 0; t < 40 && (best.length < want || (opts.mix && bestOff > 0 && full < 8)); t++) {
+      var c = buildOnce(pool, star, specs, opts), o = off(c);
+      if (c.length >= want) full++;
+      if (c.length > best.length || (c.length === best.length && o < bestOff)) { best = c; bestOff = o; }
+    }
     return best;
   }
   function buildOnce(pool, star, specs, opts) {
@@ -400,8 +410,8 @@
       for (var i = 0; i < list.length; i++) {
         var c = list[i];
         if (used[fam(c)] || clash(c)) continue;
-        var n = need(c); if (!best || n < best.n) best = { c: c, i: i, n: n };
-        if (n === 0) break;
+        // A level that still has the most places left goes first, so plentiful levels don't crowd out scarce ones.
+        var n = need(c) * 100 - (left ? left[lv(c)] : 0); if (!best || n < best.n) best = { c: c, i: i, n: n };
       }
       return best;
     };
@@ -409,14 +419,15 @@
     // Without a mix: spec points in turn. With one: every spec point once, then the place goes to whichever spec point has the best-fitting
     // question, taking spec points in turn on a tie so the check stays spread.
     while (out.length < len && guard++ < 200) {
-      var b = null, from = null;
+      var b = null, from = null, bj = 0;
       if (!left || k < specs.length) { from = bySpec[specs[k % specs.length]]; b = bestIn(from); k++; }
       else {
         for (var j = 0; j < specs.length; j++) {
           var l2 = bySpec[specs[(k + j) % specs.length]], c2 = bestIn(l2);
-          if (c2 && (!b || c2.n < b.n)) { b = c2; from = l2; if (c2.n === 0) { k += j + 1; break; } }
+          if (c2 && (!b || c2.n < b.n)) { b = c2; from = l2; bj = j; }
         }
         if (!b) break;
+        k += bj + 1;
       }
       if (b) take(from, b);
     }
