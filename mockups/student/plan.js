@@ -6,7 +6,7 @@ window.Plan = (function () {
   var S = Stu, I = Art.icon, esc = QText.esc, $ = function (q) { return document.querySelector(q); };
   var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var SUBJ = [['phys', 'Physics'], ['chem', 'Chemistry'], ['bio', 'Biology'], ['maths', 'Maths'], ['eng', 'English'], ['hist', 'History'], ['lang', 'French'], ['geog', 'Geography']];
-  var AHEAD = 40, LENS = [15, 30, 45, 60, 90], MIN = 10, MAX = 180, MOST = 7, EXAMS = 6;
+  var AHEAD = 40, LENS = [15, 30, 45, 60, 90], MIN = 10, MAX = 180, EXAMS = 6;
   function subj(k) { return SUBJ.filter(function (s) { return s[0] === k; })[0][1]; }
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function hm(m) { m = (m + 1440) % 1440; return two(Math.floor(m / 60)) + ':' + two(m % 60); }
@@ -47,12 +47,16 @@ window.Plan = (function () {
   }
   function marks(l) { var o = {}, w = iso(monday(0)); l.forEach(function (x) { o[x[0] + '@' + w] = x[1]; }); return o; }
   function P() { return S.mine.plan || (S.mine.plan = fresh()); }
-  var past = [], ahead = [], week = 0, sel = dayNo(), page = 0, exPage = 0, open = false, other = false;
+  var past = [], ahead = [], week = 0, sel = dayNo(), exPage = 0, other = false;
   /** Change the plan, keeping the old one for Undo. */
   function change(say, fn) { past.push([JSON.stringify(P()), say]); ahead = []; fn(P()); S.save(); redraw(); if (say) toast(say, true); }
+  /* today's plan has its own Undo, apart from the week and goals */
+  var past1 = [], ahead1 = [];
+  function onDay() { return !/week|goals/.test(location.hash); }
+  function swap1(from, to, word) { if (!from.length) return; var x = from.pop(); to.push([JSON.stringify(S.mine.own || null), x[1]]); S.mine.own = JSON.parse(x[0]); S.save(); redraw(); toast(word + ': ' + x[1].charAt(0).toLowerCase() + x[1].slice(1)); }
   function swap(from, to, word) { if (!from.length) return; var x = from.pop(); to.push([JSON.stringify(P()), x[1]]); var ids = P().next; S.mine.plan = JSON.parse(x[0]); P().next = Math.max(ids, P().next); S.save();     // a number is never used for two blocks
     redraw(); toast(word + (x[1] ? ': ' + x[1].charAt(0).toLowerCase() + x[1].slice(1) : '')); }
-  function undo() { swap(past, ahead, 'Undone'); } function redo() { swap(ahead, past, 'Redone'); }
+  function undo() { if (onDay()) swap1(past1, ahead1, 'Undone'); else swap(past, ahead, 'Undone'); } function redo() { if (onDay()) swap1(ahead1, past1, 'Redone'); else swap(ahead, past, 'Redone'); }
   var gone;
   function toast(t, back) { var o = $('.toast'); if (o) o.remove(); clearTimeout(gone); document.body.insertAdjacentHTML('beforeend', '<div class="toast" role="status"><span>' + esc(t) + '</span>' + (back ? '<button data-pl="undo">Undo</button>' : '') + '</div>'); gone = setTimeout(function () { var x = $('.toast'); if (x) x.remove(); }, 7000); }
   /** Draw again without losing the place on the page or the button in use. */
@@ -62,63 +66,86 @@ window.Plan = (function () {
   }
 
   /* ---- today's session ---- */
-  var KIND = { check: ['Check', 'check'], review: ['Review', 'review'], mixed: ['Mixed review', 'mixed review'], learn: ['Learn', 'lesson'], improve: ['Improve', 'idea to improve'], practise: ['Practise', 'practice set'], rate: ['Rate', 'rating'], rest: ['Break', 'break'], end: ['Finish', ''] };
+  var KIND = { check: ['Check'], review: ['Review'], mixed: ['Review'], learn: ['Learn'], improve: ['Improve'], practise: ['Practise'], rate: ['Rate'], exam: ['Exam questions'], lab: ['Lab'], rest: ['Break'], end: ['Finish'] };
   function tested(k) { return k === 'check' || k === 'review' || k === 'mixed'; }
   function item(t) {
-    var s = t.star, n = t.kind === 'mixed' || t.kind === 'rate' ? '' : t.kind === 'improve' ? S.point(t.run.pt) : S.name(s);
-    if (t.kind === 'confirm') t.kind = 'check';
-    var m = t.kind === 'check' ? S.checkLength(s) : t.kind === 'review' ? 5 : t.kind === 'mixed' ? 15 : t.kind === 'learn' ? 2 * S.by[s].pts.length + 1 : t.kind === 'rate' ? 2 : 5;
-    return { k: t.kind, star: s, t: s ? S.by[s].t : t.t || 0, m: m, title: t.kind === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : t.title, name: n || (t.kind === 'rate' ? S.TOPICS[t.t] : t.why), why: t.why, run: t.run, key: t.kind + (s || t.t || '') };
+    var s = t.star, k = t.kind === 'confirm' ? 'check' : t.kind, n = t.name || (k === 'improve' ? S.point(t.run.pt) : s ? S.name(s) : S.TOPICS[t.t]);
+    var m = t.m || (k === 'check' || k === 'review' ? S.checkLength(s) : k === 'learn' ? 2 * S.by[s].pts.length + 1 : k === 'rate' ? 2 : k === 'exam' ? 10 : k === 'lab' ? 15 : 5);
+    return { k: k, star: s, t: s ? S.by[s].t : t.t || 0, m: m, title: k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : t.title, name: n, why: t.why, run: t.run, href: t.href, key: k + (k === 'improve' ? t.run.pt : s || t.t || '') };
   }
   function result(s) { var r = S.latest(s); return r.state === 'judged' ? 'Your latest result is ' + r.pct + '%' : r.state === 'early' ? r.answers + (r.answers === 1 ? ' answer' : ' answers') + ' so far' : 'No results yet'; }
-  /** Everything worth doing today, best first: Home's own list, then lessons and practice on stars already begun, then new stars. */
-  function pool() {
-    var L = S.life(), out = [], had = {}, off = S.mine.off && S.mine.off.day === iso(midnight()) ? S.mine.off.keys : [];
-    function add(x) { if (!had[x.key] && off.indexOf(x.key) < 0) { had[x.key] = 1; out.push(x); } }
-    if (!Object.keys(S.mine.ratings).length) add(item({ kind: 'rate', t: 1, title: 'Rate ' + S.TOPICS[1], why: S.starsOf(1).length + ' ' + S.W.star(2) + ' to rate' }));
-    S.tasks().forEach(function (t) { if (t.run && t.kind !== 'held' && t.kind !== 'exam') add(item(t)); });
-    CosmosStars.nextSteps(S.STARS, L, Date.now()).forEach(function (x) { if (x.kind === 'review') { var i = item(S.task('review', x.star, x.why)); i.spare = 1; add(i); } });
-    for (var t = 1; t <= 8; t++) if (!S.topic(t).rated) { add(item({ kind: 'rate', t: t, title: 'Rate ' + S.TOPICS[t], why: S.starsOf(t).length + ' ' + S.W.star(2) + ' to rate' })); break; }
-    var low = S.STARS.filter(function (s) { return L[s.id].stage && L[s.id].stage < 3 && !L[s.id].full; }).sort(function (a, b) { return L[a.id].pct - L[b.id].pct; });
-    low.slice(0, 9).forEach(function (s, i) { add(item(i % 2 ? { kind: 'practise', star: s.id, title: 'Practise ' + S.name(s.id), why: result(s.id), run: { type: 'practise', star: s.id } } : Object.assign(S.task('learn', s.id), { kind: 'learn' }))); });
-    /* new stars from every topic in turn, so a long session is never one topic or one long finish */
-    for (var n = 0; n < 5; n++) for (t = 1; t <= 8; t++) { var s = S.starsOf(t).filter(function (x) { return !L[x.id].stage; })[n]; if (s) add(item(S.task('learn', s.id))); }
-    return out;
+  /** The stars due for review, as one set of five questions a star: at most three stars, and no more than fit. */
+  function reviews(room) {
+    var due = CosmosStars.nextSteps(S.STARS, S.life(), Date.now()).filter(function (x) { return x.kind === 'review'; }).slice(0, Math.min(3, Math.floor((room || 15) / 5))), n = due.length, w = S.story() ? 'fading stars' : 'key ideas due';
+    if (n < 2) return n ? item(S.task('review', due[0].star, due[0].why)) : null;
+    return item({ kind: 'mixed', title: 'Review ' + n + ' ' + w, name: n + ' ' + w, m: 5 * n, why: due.map(function (x) { return S.name(x.star); }).join(', '), run: { type: 'mixed', stars: due.map(function (x) { return x.star; }) } });
   }
-  /** Fit the pool to the time: best first, never the same topic or star twice running, a lesson or practice after two checks, and a
-      5 minute break after about 25 minutes. What is left over goes to the finish. */
+  /** Everything worth doing today, in one list for each kind of step, best first. */
+  function lists() {
+    var L = S.life(), T = S.tasks(), q = { test: [], improve: [], learn: [], exam: [], check: [], practise: [], rate: [], lab: [] }, t, n, s;
+    T.forEach(function (x) { if (x.run && (x.kind === 'check' || x.kind === 'confirm')) q[x.label ? 'test' : 'check'].push(item(x)); if (x.kind === 'learn') q.learn.push(item(x)); });
+    S.mine.weak.slice(0, 3).forEach(function (w) { q.improve.push(item(S.improve(w))); });
+    var low = S.STARS.filter(function (x) { return L[x.id].stage && L[x.id].stage < 3 && !L[x.id].full && !L[x.id].fading; }).sort(function (a, b) { return L[a.id].pct - L[b.id].pct; });
+    low.slice(0, 10).forEach(function (x, i) { if (i % 2) q.practise.push(item({ kind: 'practise', star: x.id, title: 'Practise ' + S.name(x.id), why: result(x.id), run: { type: 'practise', star: x.id } })); else q.learn.push(item(S.task('learn', x.id))); });
+    for (n = 0; n < 5; n++) for (t = 1; t <= 8; t++) { s = S.starsOf(t).filter(function (x) { return !L[x.id].stage; })[n]; if (s) q.learn.push(item(S.task('learn', s.id))); }
+    /* exam questions only on stars already lit, those with fewest exam marks first */
+    S.STARS.filter(function (x) { return L[x.id].stage >= 2 && !L[x.id].fading; }).map(function (x) { return { s: x.id, p: L[x.id].pct, n: S.onStar(x.id).reduce(function (a, r) { return a + (r.kind === 'Exam question' ? r.of : 0); }, 0) }; }).sort(function (a, b) { return a.n - b.n || a.p - b.p; }).slice(0, 12).forEach(function (x) { q.exam.push(item(S.task('exam', x.s))); });
+    for (t = 1; t <= 8; t++) if (!S.topic(t).rated) q.rate.push(item({ kind: 'rate', t: t, title: 'Rate ' + S.TOPICS[t], why: S.starsOf(t).length + ' ' + S.W.star(2) + ' to rate' }));
+    S.LABS.forEach(function (l) { q.lab.push(item({ kind: 'lab', t: l.t, title: l.n, name: l.n, why: S.TOPICS[l.t], href: '../lightkeeper/sims/' + l.f + '?route=' + LK_ROUTE })); });
+    return q;
+  }
+  /** Fill the time: reviews on one line, then something to improve, a lesson and its check, exam questions, and round again. A shorter
+      session has fewer steps, not shorter ones. A 5 minute break comes after about 25 minutes, never between a lesson and its check. */
   function build(len) {
-    var end = len < 20 ? 1 : 2, room = len - end, cand = pool(), seq = [], used = {}, since = 0, tests = 0, last = null;
-    var many = cand.some(function (x) { return x.k === 'mixed'; }) && room >= 20; cand = cand.filter(function (x) { return many ? !x.spare : x.k !== 'mixed'; });
-    for (var guard = 0; guard < 40 && room >= 2; guard++) {
-      if (len >= 45 && since >= 20 && room >= 10) { seq.push({ k: 'rest', m: 5, name: '', title: 'Break' }); room -= 5; since = 0; }
-      var fits = cand.filter(function (x) { return x.m <= room && !(x.star && used[x.star]); }); if (!fits.length) break;
-      var better = fits.filter(function (x) { return !last || x.t !== last.t || !x.t; }); if (tests >= 2) { var calm = (better.length ? better : fits).filter(function (x) { return !tested(x.k); }); if (calm.length) better = calm; }
-      var x = (better.length ? better : fits)[0]; cand.splice(cand.indexOf(x), 1); seq.push(x); if (x.star) used[x.star] = 1; if (x.k === 'mixed') x.run.stars.forEach(function (s) { used[s] = 1; });
-      room -= x.m; since += x.m; tests = tested(x.k) ? tests + 1 : x.k === 'rate' ? tests : 0; last = x;
+    var end = len < 20 ? 1 : 2, room = len - end, q = lists(), seq = [], used = {}, since = 0, breaks = Math.floor(len / 40), last = null, lone = false, taught = false;
+    function put(x) { seq.push(x); room -= x.m; since += x.m; last = x; (x.k === 'mixed' ? x.run.stars : [x.star]).forEach(function (s) { if (s) used[s] = 1; }); }
+    function add(x, y) { if (breaks && since >= 20 && room >= x.m + 5) { seq.push({ k: 'rest', m: 5, name: '', title: 'Break' }); room -= 5; since = 0; breaks--; } put(x); if (y) put(y); return true; }
+    function take(k) {
+      var fit = q[k].filter(function (x) { return x.m <= room && !(x.star && used[x.star]) && !(k === 'learn' && taught && !lone && x.m + S.checkLength(x.star) > room); }), x = fit.filter(function (x) { return !last || !last.t || x.t !== last.t; })[0] || fit[0]; if (!x) return false; q[k].splice(q[k].indexOf(x), 1);
+      if (k === 'learn') taught = true;
+      var c = k === 'learn' && item(S.task('check', x.star)); if (c) c.why = 'Straight after the lesson'; return add(x, c && x.m + c.m <= room ? c : null);
     }
-    if (seq.length && seq[seq.length - 1].k === 'rest') room += seq.pop().m;
-    seq.push({ k: 'end', m: end + room, name: '', title: 'Finish' }); var at = 0; seq.forEach(function (s) { s.at = at; at += s.m; }); return seq;
+    if (!Object.keys(S.mine.ratings).length) take('rate'); while (take('test'));
+    var rev = room >= 5 && reviews(room); if (rev && !used[rev.star]) add(rev);
+    for (var more = true, i = 0; more && i < 12; i++) more = ['improve', 'learn', 'exam', 'check', 'practise'].map(take).some(Boolean);
+    seq.forEach(function (x) { if (x.k === 'exam') { var g = 5 * Math.floor(Math.min(10, room) / 5); x.m += g; room -= g; } });     // spare minutes go to exam questions, then to the finish
+    lone = true; if (room > 3) take('learn');     // a lesson with no check only fills a gap at the end
+    seq.push({ k: 'end', m: end + room, name: '', title: 'Finish' }); return seq;
+  }
+  /** Today's plan: the suggestion, or the student's own version of it until they pick a time again or finish more work. */
+  function plan() {
+    var o = S.mine.own, len = length(); if (o && !(o.day === iso(midnight()) && o.len === len && o.n === S.mine.results.length)) o = null;
+    var seq = o ? JSON.parse(JSON.stringify(o.seq)) : build(len), at = 0; seq.forEach(function (s) { s.at = at; at += s.m; }); return seq;
+  }
+  /** A step in words, for the one line that says what changed. */
+  function said(s) { return s.k === 'rest' ? 'the break' : ({ check: 'the check on ', review: 'the review of ', mixed: 'the review of ', learn: 'the lesson on ', improve: 'work on ', practise: 'practice on ', rate: 'rating ', exam: 'exam questions on ' }[s.k] || '') + s.name; }
+  function total(seq) { return seq.reduce(function (n, s) { return n + s.m; }, 0); }
+  /** Change today's plan. Breaks that no longer sit between two steps go. */
+  function edit(say, fn) {
+    var seq = plan(); past1.push([JSON.stringify(S.mine.own || null), say]); ahead1 = []; fn(seq);
+    seq = seq.filter(function (s, i) { return s.k !== 'rest' || i && seq[i - 1].k !== 'rest' && seq[i + 1].k !== 'end'; });
+    S.mine.own = { day: iso(midnight()), len: length(), n: S.mine.results.length, seq: seq }; S.save(); redraw(); toast(say, true);
+  }
+  function move(i, to) { var s = plan()[i]; edit('Moved ' + said(s), function (q) { q.splice(to, 0, q.splice(i, 1)[0]); }); }
+  /** Up to five other things that could go in this line, one of each kind, none already in the plan. */
+  function others(seq) {
+    var q = lists(), rev = reviews(), have = {}, stars = {}; seq.forEach(function (s) { if (s.key) have[s.key] = 1; if (s.star) stars[s.star] = 1; }); if (seq.some(function (s) { return s.k === 'mixed' || s.k === 'review'; })) rev = null;
+    return (rev ? [rev] : []).concat(['improve', 'learn', 'check', 'exam', 'practise', 'lab'].map(function (k) { return q[k].filter(function (x) { return !have[x.key] && !stars[x.star]; })[0]; }).filter(Boolean)).slice(0, 6);
   }
   /** Why this order, saying only what is true of this session. */
   function reasons(seq) {
-    var work = seq.filter(function (s) { return s.t; }), run = 0, three = false, out = []; work.forEach(function (s) { if (tested(s.k)) { if (++run > 2) three = true; } else if (s.k !== 'rate') run = 0; });
-    var checks = work.filter(function (s) { return tested(s.k); }).length;
-    if (work.some(function (s) { return tested(s.k) && (s.k === 'mixed' || S.lastCheck(s.star)); })) out.push('A check after a gap shows what you remember.');
-    else if (checks) out.push('A check first shows what you know already.');
-    if (work.length > 2 && work.every(function (s, i) { return !i || s.t !== work[i - 1].t; })) out.push('Changing topic makes you choose which idea to use.');
-    if (checks > 2 && !three) out.push('A lesson or some practice follows every two checks.');
-    if (seq.some(function (s) { return s.k === 'rest'; })) out.push('A break after about 25 minutes helps you concentrate.');
+    var work = seq.filter(function (s) { return s.t; }), out = [];
+    if (seq.some(function (s) { return s.k === 'mixed' || s.k === 'review'; })) out.push('A review after a gap shows what you remember.');
+    if (seq.some(function (s, i) { return s.k === 'learn' && seq[i + 1].k === 'check' && seq[i + 1].star === s.star; })) out.push('A check straight after a lesson shows what you understood.');
+    if (seq.some(function (s) { return s.k === 'exam'; })) out.push('Exam questions are on ' + (S.story() ? 'stars you have lit.' : 'key ideas you already do well in.'));
+    if (work.length > 2 && work.every(function (s, i) { return !i || s.t !== work[i - 1].t || s.star === work[i - 1].star; })) out.push('Changing topic makes you choose which idea to use.');
+    if (seq.some(function (s) { return s.k === 'rest'; })) out.push('A short break helps you concentrate.');
     return out.length ? out : ['The step that helps you most comes first.'];
   }
   function todays() { var w = '@' + iso(monday(0)), did = S.mine.done || {}; return blocks(0).filter(function (b) { return b.sj === 'phys' && b.d === dayNo() && b.s + b.len > nowMin() && !P().marks[series(b) + w] && !did[series(b) + w]; })[0]; }
   function length() { var b = todays(); return S.mine.len || (b ? Math.max(MIN, b.len) : 30); }
   function begins() { return Math.ceil(nowMin() / 5) * 5; }
   function live() { var s = S.mine.session; return s && (s.day === iso(midnight()) || Date.now() - s.t0 < 4 * 3600000) ? s : null; }     // a session begun before midnight carries on after it
-  function counts(l) {
-    var n = {}, o = []; l.forEach(function (x) { if (x.k !== 'end') { if (!n[x.k]) o.push(x.k); n[x.k] = (n[x.k] || 0) + 1; } });
-    return o.map(function (k) { var w = KIND[k][1]; return n[k] + ' ' + (n[k] === 1 ? w : k === 'improve' ? 'ideas to improve' : w + 's'); }).join(' · ');
-  }
   function gold(act, word) { return '<button class="gold" data-pl="' + act + '"><span>' + word + '</span>' + I('arrow') + '</button>'; }
   function sentence(s) { return s.k === 'rest' ? 'Up next: ' + s.next : s.why; }
   function first(s, label, times, btn, act, extra) {
@@ -126,30 +153,37 @@ window.Plan = (function () {
   }
   function today() {
     var g = live(); if (g) return going(g);
-    var len = length(), seq = build(len), t0 = begins(len), a = seq[0], times = hm(t0) + ' to ' + hm(t0 + len), own = LENS.indexOf(len) < 0;
+    var len = length(), seq = plan(), sum = total(seq), t0 = begins(), own = LENS.indexOf(len) < 0;
     var ask = '<div class="ask"><h1 id="howlong">How long have you got?</h1><div class="lens" role="radiogroup" aria-labelledby="howlong">' + LENS.map(function (m) { var on = m === len && !other; return '<button role="radio" aria-checked="' + on + '" data-pl="len" data-n="' + m + '">' + (on ? I('tick') : '') + dur(m) + '</button>'; }).join('') +
       (other ? '<span class="oth"><input id="mins" inputmode="numeric" aria-label="Minutes" placeholder="Minutes" value="' + (own ? len : '') + '"><button class="blue" data-pl="mins">Done</button></span>' : '<button role="radio" aria-checked="' + own + '" data-pl="other">' + (own ? I('tick') + dur(len) : 'Other') + '</button>') + '</div>' + (other ? '<p class="err" role="alert"></p>' : '') + '</div>';
-    if (a.k === 'end') return ask + '<div class="nowt"><p>Nothing left to suggest today.</p><button class="line" data-pl="back-in">Put back what you left out</button></div>';
-    if (open) return ask + table(seq, t0, len, times);
-    return ask + first(a, 'First · ' + a.m + ' min', times, 'Start', 'start') + '<button class="then" data-pl="table" aria-expanded="false"><b>Then</b><span>' + (counts(seq.slice(1)) || 'Finish') + '</span><em>Show timetable' + I('down') + '</em></button>';
+    var none = seq[0].k === 'end', n = reviews(), due = n ? (n.run.stars || [1]).length : 0;
+    return ask + '<div class="tt2"><div class="go1">' + (none ? '' : '<b class="clk">' + hm(t0) + ' to ' + hm(t0 + sum) + '</b><p class="why">' + (sum === 60 ? '1 hour' : sum > 60 ? dur(sum) : sum + ' minutes') + '</p>' + gold('start', 'Start')) + '</div>' +
+      '<div class="pln">' + (none ? '<div class="nowt"><p>Nothing in this session</p></div>' : '<div class="tbl" role="table"><div class="tl th" role="row"><span role="columnheader">Time</span><span role="columnheader">Activity</span><span role="columnheader">Topic</span><span role="columnheader">Length</span></div>' +
+      seq.map(function (s, i) { var c = '<span role="cell" class="t">' + hm(t0 + s.at) + '</span><b role="cell">' + KIND[s.k][0] + '</b><span role="cell" class="nm1">' + (s.k === 'rest' ? I('cup') : s.t ? Art.topic(s.t) : s.k === 'mixed' ? Art.stage({ fading: true }) : '') + '<i>' + esc(s.name) + '</i></span><span role="cell" class="m">' + s.m + ' min</span>';
+        return s.k !== 'end' ? '<button role="row" class="tl" data-pl="row" data-n="' + i + '">' + c + '</button>' : '<div role="row" class="tl fin1">' + c + '</div>'; }).join('') + '</div>') +
+      '<div class="pf1">' + (none ? '' : '<button class="quiet" data-pl="why">Why this order?</button>') + (S.mine.own && seq.length && isOwn() ? '<button class="quiet" data-pl="again">Suggest again</button>' : '') + '<span class="gap"></span>' + backs() + '</div></div>' +
+      '<nav class="own1" aria-labelledby="own1"><h2 id="own1">Choose for myself</h2>' + (due ? '<button data-pl="reviews">' + Art.stage({ fading: true }) + '<span>' + (S.story() ? 'Star reviews' : 'Reviews') + '</span><b>' + due + '</b>' + I('go') + '</button>' : '') +
+      [['topics', 'book', 'Topics'], ['exams', 'paper', 'Exam questions'], ['labs', 'lab', 'Labs'], ['skills', 'skill', 'Skills']].map(function (x) { return '<a href="#' + x[0] + '">' + I(x[1]) + '<span>' + x[2] + '</span>' + I('go') + '</a>'; }).join('') + '</nav></div>';
   }
-  function table(seq, t0, len, times) {
-    var pages = Math.max(1, Math.ceil((seq.length - 1) / MOST));     // Finish never gets a page to itself page = Math.min(page, pages - 1);
-    return '<div class="tt2"><div><div class="tbl" role="table"><div class="tl th" role="row"><span role="columnheader">Time</span><span role="columnheader">Activity</span><span role="columnheader">Topic</span><span role="columnheader">Length</span></div>' +
-      seq.slice(page * MOST, page === pages - 1 ? seq.length : (page + 1) * MOST).map(function (s, i) { var n = page * MOST + i, c = '<span role="cell" class="t">' + (n ? '' : I('arrow')) + hm(t0 + s.at) + '</span><b role="cell">' + (s.k === 'rest' ? I('cup') : '') + KIND[s.k][0] + '</b><span role="cell">' + esc(s.name) + '</span><span role="cell" class="m">' + s.m + ' min</span>';
-        return s.key ? '<button role="row" class="tl' + (n ? '' : ' on') + '" data-pl="row" data-n="' + n + '">' + c + '</button>' : '<div role="row" class="tl">' + c + '</div>'; }).join('') + '</div>' + (pages > 1 ? pager('page', page, pages, page + 1 + ' of ' + pages) : '') + '</div>' +
-      '<aside><b class="clk">' + times + '</b><p class="why">' + (len === 60 ? '1 hour' : len > 60 ? dur(len) : len + ' minutes') + '</p>' + gold('start', 'Start') + '<button class="quiet" data-pl="why">Why this order?</button><button class="quiet upc" data-pl="table" aria-expanded="true">Hide timetable' + I('down') + '</button></aside></div>';
+  function isOwn() { var o = S.mine.own; return o && o.day === iso(midnight()) && o.len === length() && o.n === S.mine.results.length; }
+  /** One line of the plan: what it is, what could go there instead, and where it goes. */
+  function row(i) {
+    var seq = plan(), s = seq[i], last = seq.length - 2, o = s.k === 'rest' ? [] : others(seq); ed = { row: i, seq: o };
+    Pages.pop(s.title, '<p class="why">' + (s.k === 'rest' ? '' : esc(s.why || KIND[s.k][0]) + ' · ') + s.m + ' minutes</p><div class="mv"><button class="line" data-pl="mv" data-n="-1"' + (i ? '' : ' disabled') + '>' + '<span class="flip">' + I('down') + '</span>' + 'Earlier</button><button class="line" data-pl="mv" data-n="1"' + (i < last ? '' : ' disabled') + '>' + I('down') + 'Later</button></div>' +
+      (o.length ? '<h3>Swap for</h3><ul class="swp">' + o.map(function (x, n) { return '<li><button data-pl="swap" data-n="' + n + '"><b>' + KIND[x.k][0] + '</b><span>' + esc(x.name) + '</span><i>' + x.m + ' min</i></button></li>'; }).join('') + '</ul>' : ''),
+      '<button class="quiet" data-pl="leave">Leave out</button><button class="blue" data-act="shut">Done</button>');
   }
   function pager(act, at, of, words) { return '<div class="pgr"><button data-pl="' + act + '" data-n="-1" aria-label="Previous"' + (at ? '' : ' disabled') + '>' + I('back') + '</button><span>' + words + '</span><button data-pl="' + act + '" data-n="1" aria-label="Next"' + (at < of - 1 ? '' : ' disabled') + '>' + I('go') + '</button></div>'; }
 
   /* ---- a session under way: one step at a time. Each step is a real set, and its result page leads to the next one ---- */
   function step(g) { return g.steps[g.i]; }
   function left(g) { return g.steps.slice(g.i).reduce(function (n, s) { return n + s.m; }, 0); }
-  function begin() { var len = length(), seq = build(len); S.mine.session = { day: iso(midnight()), t0: Date.now(), i: 0, steps: seq.map(function (s, i) { var o = {}; ['k', 'star', 't', 'm', 'title', 'name', 'why', 'run'].forEach(function (f) { o[f] = s[f]; }); if (s.k === 'rest') o.next = seq[i + 1].title; return o; }), did: [] }; S.save(); go(); }
+  function begin() { var seq = plan(); S.mine.session = { day: iso(midnight()), t0: Date.now(), i: 0, steps: seq.map(function (s, i) { var o = {}; ['k', 'star', 't', 'm', 'title', 'name', 'why', 'run', 'href'].forEach(function (f) { o[f] = s[f]; }); if (s.k === 'rest') o.next = seq[i + 1].title; return o; }), did: [] }; S.save(); go(); }
   /** Do the step the session has reached. */
   function go() {
     var g = live(), s = g && step(g); if (!s) return;
     if (s.run) return Run.start(s.run);
+    if (s.href) { s.opened = 1; S.save(); redraw(); window.open(s.href, '_blank'); return; }     // exam questions and labs are pages of their own: they open in a new tab, and Done here moves on
     if (s.k === 'rate') { location.hash = '#rate/' + s.t; return; }
     if (location.hash === '#plan') redraw(); else location.hash = '#plan';
   }
@@ -168,7 +202,7 @@ window.Plan = (function () {
     var held = Run.held(), same = held && s.run && held.type === s.run.type && (held.star || '') === (s.run.star || '');
     if (s.k === 'end' && g.did.length) return over(g);
     if (s.k === 'end') { S.mine.session = null; S.save(); return today(); }
-    return '<h1 class="sr">Today\'s session</h1>' + first(s, 'Now · ' + s.m + ' min', left(g) + ' min left', same ? 'Carry on' : s.k === 'rest' ? 'Back to it' : 'Start', s.k === 'rest' ? 'skip' : 'go', s.k === 'rest' ? '' : '<button class="quiet" data-pl="skip">Skip</button>') + foot;
+    return '<h1 class="sr">Today\'s session</h1>' + first(s, 'Now · ' + s.m + ' min', left(g) + ' min left', same ? 'Carry on' : s.k === 'rest' ? 'Back to it' : s.opened ? 'Done' : 'Start', s.k === 'rest' ? 'skip' : s.opened ? 'did' : 'go', s.k === 'rest' ? '' : (s.opened ? '<button class="quiet" data-pl="go">Open again</button>' : '') + '<button class="quiet" data-pl="skip">Skip</button>') + foot;
   }
   /** The physics block this session was for is done. Its week is the one the session began in. */
   function finished(g) {
@@ -203,7 +237,7 @@ window.Plan = (function () {
           '<button class="add" data-pl="add" data-d="' + i + '" aria-label="Add a block on ' + d + '">' + I('plus') + '</button></section>'; }).join('') + '</div>' +
       '<div class="wkf"><button class="quiet" data-pl="hours">Weekly hours' + I('go') + '</button>' + (e ? '<button class="ex1" data-pl="exam" data-id="' + e.id + '"><b>First exam</b><span>' + esc(paper(e)) + ' · ' + day(fromIso(e.d)) + '</span>' + I('go') + '</button>' : '') + '</div>';
   }
-  function backs() { return '<span class="bks"><button data-pl="undo" aria-label="Undo" title="Undo"' + (past.length ? '' : ' disabled') + '>' + I('undo') + '</button><button data-pl="redo" aria-label="Redo" title="Redo"' + (ahead.length ? '' : ' disabled') + '>' + I('redo') + '</button></span>'; }
+  function backs() { var u = onDay() ? past1 : past, d = onDay() ? ahead1 : ahead; return '<span class="bks"><button data-pl="undo" aria-label="Undo" title="Undo"' + (u.length ? '' : ' disabled') + '>' + I('undo') + '</button><button data-pl="redo" aria-label="Redo" title="Redo"' + (d.length ? '' : ' disabled') + '>' + I('redo') + '</button></span>'; }
   /* a weekly block and everything changed from it share one series */
   function series(b) { return b.of || b.id; }
   function key(b) { return series(b) + '@' + iso(monday(week)); }
@@ -304,25 +338,40 @@ window.Plan = (function () {
     var after = [].filter.call(col.querySelectorAll('.blk:not(.lift)'), function (x) { return s != null && find(x.dataset.id).s < s; }).pop() || col.querySelector('h2');
     after.insertAdjacentHTML('afterend', '<div class="drop' + (s == null ? ' no' : '') + '">' + (s == null ? 'No free time' : hm(s) + '–' + hm(s + drag.b.len)) + '</div>'); if (s != null) drag.to = { d: d, s: s };
   });
+  var dr = null;     // a line of today's plan, dragged up or down
+  document.addEventListener('pointerdown', function (e) { var b = e.target.closest('.tl[data-pl=row]'); if (!b || e.button || e.pointerType === 'touch') return; dr = { el: b, i: +b.dataset.n, y: e.clientY }; });
+  document.addEventListener('pointermove', function (e) {
+    if (!dr) return; var dy = e.clientY - dr.y; if (!dr.on && Math.abs(dy) < 8) return; dr.on = true; document.body.classList.add('dragging'); dr.el.classList.add('lift'); dr.el.style.transform = 'translateY(' + dy + 'px)';
+    var all = [].slice.call(document.querySelectorAll('.tl[data-pl=row]')), n = 0; all.forEach(function (x) { x.classList.remove('over', 'under'); if (x !== dr.el) { var r = x.getBoundingClientRect(); if (r.top + r.height / 2 < e.clientY) n++; } }); dr.to = n;
+    if (n !== dr.i) { var rest = all.filter(function (x) { return x !== dr.el; }); if (rest[n]) rest[n].classList.add('over'); else rest[n - 1].classList.add('under'); }
+  });
+  function put(cancel) { if (!dr) return; var g = dr; dr = null; if (!g.on) return; justDragged = true; setTimeout(function () { justDragged = false; }, 50); document.body.classList.remove('dragging'); g.el.classList.remove('lift'); g.el.style.transform = ''; document.querySelectorAll('.over,.under').forEach(function (x) { x.classList.remove('over', 'under'); }); if (!cancel && g.to !== g.i) move(g.i, g.to); }
   function dropped(cancel) {
+    put(cancel);
     if (!drag) return; var g = drag; drag = null; if (!g.on) return; justDragged = true; setTimeout(function () { justDragged = false; }, 50); document.body.classList.remove('dragging'); var o = $('.drop'); if (o) o.remove(); g.el.classList.remove('lift'); g.el.style.transform = '';
     if (!cancel && g.to && (g.to.d !== g.b.d || g.to.s !== g.b.s)) change('Moved ' + subj(g.b.sj) + ' to ' + DAYS[g.to.d] + ' ' + hm(g.to.s) + (g.b.rep ? ', this week only' : ''), function (p) { var b = part(p, g.b.id); b.d = g.to.d; b.s = g.to.s; });
   }
   document.addEventListener('pointerup', function () { dropped(); }); document.addEventListener('pointercancel', function () { dropped(true); });
 
   /* ---- clicks ---- */
-  function setLen(m) { var was = other; S.mine.len = m; other = false; page = 0; S.save(); redraw(); if (was) $('[data-pl=other]').focus(); }
+  function setLen(m) { var was = other; S.mine.len = m; S.mine.own = null; past1 = []; ahead1 = []; other = false; S.save(); redraw(); if (was) $('[data-pl=other]').focus(); }
   function minutes() { var m = parseInt($('#mins').value, 10); if (!(m >= MIN && m <= MAX)) return bad('Enter ' + MIN + ' to ' + MAX + ' minutes'); setLen(m); }
   function leave(key) { var d = iso(midnight()); if (!S.mine.off || S.mine.off.day !== d) S.mine.off = { day: d, keys: [] }; S.mine.off.keys.push(key); S.save(); }
   var kept; function back(act) { $('.toast').insertAdjacentHTML('beforeend', '<button data-pl="' + act + '">Undo</button>'); }
   var ACT = {
     len: function (d) { setLen(+d.n); }, other: function () { other = true; redraw(); $('#mins').focus(); }, mins: minutes,
-    table: function () { open = !open; page = 0; redraw(); }, page: function (d) { page += +d.n; redraw(); }, start: begin, go: go, rated: function (d) { rated(+d.t); },
+    start: begin, go: go, rated: function (d) { rated(+d.t); },
     skip: function () { var g = live(), s = step(g); kept = JSON.stringify(g); g.i++; S.save(); redraw(); if (s.k !== 'rest') { toast('Skipped ' + s.title); back('unskip'); } }, stop: function () { var g = live(); kept = JSON.stringify(g); g.i = g.steps.length - 1; S.save(); redraw(); toast('Session ended'); back('unskip'); },
     unskip: function () { var g = S.mine.session; if (g && g.kept && S.mine.done) delete S.mine.done[g.kept]; S.mine.session = JSON.parse(kept); S.save(); redraw(); toast('Undone'); }, close: function () { S.mine.session = null; S.save(); location.hash = '#home'; },
-    why: function () { Pages.pop('Why this order?', '<ul class="plain why3">' + reasons(build(length())).map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>'); },
-    row: function (d) { var s = build(length())[+d.n]; ed = { key: s.key }; Pages.pop(s.title, '<p class="why">' + esc(s.why) + '</p><p class="why">' + s.m + ' minutes</p>', '<button class="quiet" data-pl="leave">Leave out today</button><button class="blue" data-act="shut">Done</button>'); },
-    leave: function () { leave(ed.key); Pages.shut(); redraw(); toast('Left out today'); back('unleave'); }, unleave: function () { S.mine.off.keys.pop(); S.save(); redraw(); toast('Undone'); }, 'back-in': function () { S.mine.off = null; S.save(); redraw(); },
+    why: function () { Pages.pop('Why this order?', '<ul class="plain why3">' + reasons(plan()).map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>'); },
+    did: function () { var g = live(), s = step(g); g.did.push({ k: s.k, star: s.star, name: s.name }); g.i++; S.save(); redraw(); },
+    row: function (d) { if (!justDragged) row(+d.n); }, leave: function () { var i = ed.row, s = plan()[i]; Pages.shut(); edit('Left out ' + said(s), function (q) { q.splice(i, 1); }); },
+    mv: function (d) { var to = ed.row + +d.n; Pages.shut(); move(ed.row, to); document.querySelector('[data-pl=row][data-n="' + to + '"]').focus(); row(to); var b = document.querySelector('.pop [data-pl=mv][data-n="' + d.n + '"]'); if (!b.disabled) b.focus(); },
+    swap: function (d) {
+      var i = ed.row, x = ed.seq[+d.n]; Pages.shut();
+      edit('Swapped in ' + said(x), function (q) { var old = q[i], c = q[i + 1]; q[i] = x; if (old.k === 'learn' && c.k === 'check' && c.star === old.star) { if (x.k === 'learn') { q[i + 1] = item(S.task('check', x.star)); q[i + 1].why = 'Straight after the lesson'; } else q.splice(i + 1, 1); } });     // a lesson's own check goes with it
+    },
+    again: function () { past1.push([JSON.stringify(S.mine.own), 'Suggested again']); ahead1 = []; S.mine.own = null; S.save(); redraw(); toast('Suggested again', true); }, reviews: function () { Run.start(reviews().run); },
     wk: function (d) { week = +d.n ? week + +d.n : 0; redraw(); }, day: function (d) { sel = +d.n; redraw(); }, fill: fill, undo: undo, redo: redo,
     add: function (d) { var k = SUBJ.filter(function (s) { return P().goals[s[0]]; }).sort(function (a, b) { return planned(a[0], week) - P().goals[a[0]] - planned(b[0], week) + P().goals[b[0]]; })[0] || SUBJ[0], at = innerWidth <= 760 ? sel : +d.d, len = 45, s = slot(at, 45, null, week); [30, 20].forEach(function (l) { if (s == null && (s = slot(at, l, null, week)) != null) len = l; }); for (var x = 960; s == null && x <= 1320; x += 15) if (clash(at, x, 45, null, week) == null) s = x; ed = { b: { sj: k[0], d: at, s: s == null ? 1020 : s, len: len, rep: 0 } }; editBlock(); },
     edit: function (d) { if (justDragged) return; ed = { b: find(d.id), scope: 'one' }; ed.was = ed.b.rep || ed.b.of; ed.st = mark(ed.b); editBlock(); },
@@ -347,10 +396,10 @@ window.Plan = (function () {
   document.addEventListener('input', function (e) { if (e.target.id === 'fs') { var t = readTime(e.target.value); if (t != null) $('.pop .to').textContent = 'to ' + hm(t + ed.b.len); } });
   document.addEventListener('keydown', function (e) {
     if (!/^#plan/.test(location.hash)) return;
-    if (e.key === 'Escape' && drag) return dropped(true);
+    if (e.key === 'Escape' && (drag || dr)) return dropped(true);
     if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); if (e.target.id === 'mins') return minutes(); if (e.target.dataset.goal) return e.target.blur(); if ($('.pop [data-pl=save]')) return ACT.save(); }
     if (e.key === 'Escape' && other) { other = false; redraw(); $('[data-pl=other]').focus(); }
-    if ((e.ctrlKey || e.metaKey) && /^z$/i.test(e.key) && !e.target.matches('input') && /week|goals/.test(location.hash) && !$('.veil')) { e.preventDefault(); (e.shiftKey ? redo : undo)(); }
+    if ((e.ctrlKey || e.metaKey) && /^z$/i.test(e.key) && !e.target.matches('input') && !$('.veil') && !(onDay() && live())) { e.preventDefault(); (e.shiftKey ? redo : undo)(); }
   });
 
   addEventListener('hashchange', function () { var o = $('.toast'); if (o) o.remove(); });

@@ -139,7 +139,7 @@ window.Pages = (function () {
       if (again && r.type === 'improve') next.title = next.title.replace(/^(Review|Check) /, 'Check ') + ' again';
       big = '<p class="lab">Next</p><h2>' + esc(next.title) + '</h2><p class="why">' + esc(next.why) + (next.len ? '<br>' + esc(next.len) : '') + (next.pass ? '<br>' + esc(next.pass) : '') + '</p>' + gold(next);
     }
-    if (r.type === 'mixed') side = '<h3>' + (S.story() ? 'Your three stars' : 'Your three key ideas') + '</h3><ul class="pts">' + r.stars.map(function (s) { var c = S.lastCheck(s), ch = change(s, r.before[s]); return '<li><a href="#star/' + s + '">' + Art.stage(L[s]) + '<span><b>' + esc(S.name(s)) + '</b><span>' + ch[1] + (ch[2] && ch[0] ? ' · ' + ch[2] : '') + '</span></span><b class="sc">' + c.got + '/' + c.of + '</b>' + I('go') + '</a></li>'; }).join('') + '</ul>';
+    if (r.type === 'mixed') side = '<h3>' + 'Your ' + (r.stars.length === 2 ? 'two ' : 'three ') + S.W.star(2) + '</h3><ul class="pts">' + r.stars.map(function (s) { var c = S.lastCheck(s), ch = change(s, r.before[s]); return '<li><a href="#star/' + s + '">' + Art.stage(L[s]) + '<span><b>' + esc(S.name(s)) + '</b><span>' + ch[1] + (ch[2] && ch[0] ? ' · ' + ch[2] : '') + '</span></span><b class="sc">' + c.got + '/' + c.of + '</b>' + I('go') + '</a></li>'; }).join('') + '</ul>';
     var rest = r.type === 'mixed' ? weak.slice(1) : r.pts;
     if (r.type === 'learn') side = '';
     else if (r.type !== 'improve' && rest.length) side += '<h3>' + (r.type === 'mixed' ? 'Also worth improving' : 'Marks for each part') + '</h3><ul class="pts">' + rest.map(function (p) {
