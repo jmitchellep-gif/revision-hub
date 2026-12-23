@@ -75,6 +75,7 @@
     return s + '<g class="g-above" data-top="' + T + '" transform="translate(0 ' + (T - 40) + ')">' + up + '</g>';
   }
 
+  /* Two-axis graphs print one 0, under the origin: a second 0 beside it touched the first on a phone. */
   /** A graph with both axes and one plotted point.
       o: {x:{big,n,nBig,label}, y:{...}, p:{kx, ky, letter}} (both axes start at 0; k = small squares) */
   function graph(o) {
@@ -86,7 +87,7 @@
     for (let j = 0; j <= H * ny; j++) { const y = T + j * px / ny; s += el('line', { x1: L, y1: y, x2: L + W * px, y2: y, class: j % ny ? 'g-s' : 'g-b' }); }
     s += el('line', { x1: L, y1: T, x2: L, y2: T + H * px, class: 'g-ax' }) + el('line', { x1: L, y1: T + H * px, x2: L + W * px, y2: T + H * px, class: 'g-ax' });
     for (let i = 0; i <= W; i++) s += el('text', { x: L + i * px, y: T + H * px + 10, class: 'g-num', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, lab(i * ax.big, ax.big));
-    for (let j = 0; j <= H; j++) s += el('text', { x: L - 12, y: T + (H - j) * px, class: 'g-num', 'text-anchor': 'end', 'dominant-baseline': 'central' }, lab(j * ay.big, ay.big));
+    for (let j = 1; j <= H; j++) s += el('text', { x: L - 12, y: T + (H - j) * px, class: 'g-num', 'text-anchor': 'end', 'dominant-baseline': 'central' }, lab(j * ay.big, ay.big));
     s += el('text', { x: L + W * px / 2, y: T + H * px + 50, class: 'g-title', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, esc(ax.label));
     s += el('text', { x: 24, y: T + H * px / 2, class: 'g-title', 'text-anchor': 'middle', transform: `rotate(-90 24 ${T + H * px / 2})` }, esc(ay.label));
     const cx = L + o.p.kx * px / nx, cy = T + H * px - o.p.ky * px / ny, d = 7;
@@ -119,7 +120,7 @@
     for (let j = 0; j <= H * ny; j++) s += el('line', { x1: L, y1: Y(j), x2: L + W * px, y2: Y(j), class: j % ny ? 'g-s' : 'g-b' });
     s += el('line', { x1: L, y1: T, x2: L, y2: bot, class: 'g-ax' }) + el('line', { x1: L, y1: bot, x2: L + W * px, y2: bot, class: 'g-ax' });
     for (let i = 0; i <= W; i++) s += el('text', { x: L + i * px, y: bot + 10, class: 'g-num', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, lab(i * ax.big, ax.big));
-    for (let j = 0; j <= H; j++) s += el('text', { x: L - 12, y: bot - j * px, class: 'g-num', 'text-anchor': 'end', 'dominant-baseline': 'central' }, lab(j * ay.big, ay.big));
+    for (let j = 1; j <= H; j++) s += el('text', { x: L - 12, y: bot - j * px, class: 'g-num', 'text-anchor': 'end', 'dominant-baseline': 'central' }, lab(j * ay.big, ay.big));
     s += el('text', { x: L + W * px / 2, y: bot + 50, class: 'g-title', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, esc(ax.label));
     s += el('text', { x: 24, y: T + H * px / 2, class: 'g-title', 'text-anchor': 'middle', transform: `rotate(-90 24 ${T + H * px / 2})` }, esc(ay.label));
     const g = o.guide, st = n => (g && g.staged ? { 'data-st': n } : {});
