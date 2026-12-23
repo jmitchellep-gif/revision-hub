@@ -3272,7 +3272,7 @@ const TEACH = [
   ['geiger', 'Label the apparatus', 'Look at the bench. The <b>GM tube</b> detects the radiation and the <b>counter</b> counts it. The <b>ruler</b> measures the distance. An <b>absorber</b> goes between the source and the tube.'],
   ['geiger', 'Work out the mean', 'To find a <b>mean</b>: add up the readings, then divide by how many readings there are.'],
   ['geiger', 'One is an anomaly', 'An <b>anomaly</b> is a reading that does not fit the pattern of the others. Leave it out before you work out the mean.'],
-  ['geiger', 'corrected count rate', '<span class="eqln"><b>Corrected count rate</b> = count rate − mean background</span>. It is the count from the source alone.'],
+  ['geiger', 'corrected count rate', '<span class="eqln"><b>Corrected</b> = count rate − mean background</span>. It is the count from the source alone.'],
   ['geiger', 'Next you test which absorber', 'In a <b>fair test</b> you change one thing and measure one thing. Everything else stays the same. Here you change the absorber and measure the count rate.'],
   ['geiger', 'A sheet of paper goes in front', 'Look at the count rate with paper. It fell to about the background count rate. <b>Paper stops alpha.</b>'],
   ['geiger', 'Now the beta source', 'Look at your two counts. Paper hardly changed the beta count. Aluminium brought it down to about background. <b>A few mm of aluminium stops beta.</b>'],
@@ -5806,7 +5806,7 @@ S.learnStepsEasy = function(){
   return easyLearnFrom(std, {
     before:{
       4:[exStep('Finding a mean', 'Add the readings, then divide by how many there are.<br>Example: 18, 22 and 20 counts/min.' + workHTML('Total = 18 + 22 + 20 = 60|Mean = 60 ÷ 3 = 20 counts/min'), readDg(['18', '22', '20'], '(18 + 22 + 20) ÷ 3 = 20')),
-        turn('Fill the gaps. Drag a number into each box.', ddWord(['Readings: 25, 21 and 23 counts/min. Total = ', {ans:['69'], show:'69'}, '. Mean = 69 ÷ 3 = ', {ans:['23'], show:'23'}, ' counts/min.'], ['3', '22', '63']),
+        turn('Fill the gaps. Drag a number into each box.', ddWord(['Readings: 25, 21 and 23 counts/min. Total = ', {ans:['69'], show:'69'}, '. Mean = total ÷ 3 = ', {ans:['23'], show:'23'}, ' counts/min.'], ['3', '22', '63']),
           workHTML('Total = 25 + 21 + 23 = 69|Mean = 69 ÷ 3 = 23 counts/min') + 'Now find the mean of your own readings.', {dg:readDg(['25', '21', '23'])})],
       7:[exStep('Corrected count rate', 'The counter picks up <b>background</b> as well as the source.<br>Corrected = count rate − background.<br>Example: 450 counts/min with the source, background 20 counts/min.' + workHTML('Corrected count rate = 450 − 20 = 430 counts/min'), readDg(['450', '20', '430'], 'source − background = corrected')),
         turn('Fill the gaps. Drag a number into each box.', ddWord(['With the source: 300 counts/min. Background: 24 counts/min. Corrected = 300 − ', {ans:['24'], show:'24'}, ' = ', {ans:['276'], show:'276'}, ' counts/min.'], ['324', '300']),
@@ -5838,7 +5838,7 @@ S.checkGenEasy = function(){
     PL(1, () => gqE('Match each absorber to what it stops.', null, ddMatch([['Paper', 'Stops alpha'], ['A few mm of aluminium', 'Stops beta'], ['Thick lead', 'Cuts gamma down']], ['Stops everything'], ['Absorber', 'What it does']),
       'Paper stops alpha. Aluminium stops beta. Lead cuts gamma down, but never stops all of it.', 'Lead does not stop all the gamma.', null, () => boardBg('Absorbers'))),
     PL(1, () => { const [a, b, c] = pick([[18, 22, 20], [25, 21, 23], [30, 26, 28]]), m = (a + b + c)/3;
-      return gqE('Fill the gaps. Drag a number into each box.', null, ddWord([`Background readings: ${a}, ${b} and ${c} counts/min. Total = `, {ans:[String(a + b + c)], show:String(a + b + c)}, `. Mean = ${a + b + c} ÷ 3 = `, {ans:[String(m)], show:String(m)}, ' counts/min.'], ['3', String(m + 2), String(a + b)]),
+      return gqE('Fill the gaps. Drag a number into each box.', null, ddWord([`Background readings: ${a}, ${b} and ${c} counts/min. Total = `, {ans:[String(a + b + c)], show:String(a + b + c)}, `. Mean = total ÷ 3 = `, {ans:[String(m)], show:String(m)}, ' counts/min.'], ['3', String(m + 2), String(a + b)]),
         workHTML(`Total = ${a} + ${b} + ${c} = ${a + b + c}|Mean = ${a + b + c} ÷ 3 = ${m} counts/min`), 'Add, then divide by 3.', null, () => boardBg('Background')); }),
     PL(2, () => { const [src, bg] = pick([[300, 24], [520, 20], [180, 26]]);
       return gqE(`With a source the count rate is ${src} counts/min. The background is ${bg} counts/min. Fill in the boxes.`, 'Corrected = count rate − background.', {type:'nums', f:[{label:'Count rate', v:src}, {label:'Background', v:bg}, {label:'Corrected count rate', v:src - bg}]} /* v26 (item 376, review R18): the "background doubled" box was wrong physics */,
@@ -7339,7 +7339,7 @@ SIMS.push({
       [3, () => ({kind:'sim', q:'Use <b>low</b> pressure and make the hydrogen nuclei fuse.', sub:'Make up for the low pressure.', setup:s => s.cfg({view:'fus', sp:10}),
         a:{type:'goal', first:FF((s, o) => s.sp > o.sp && !s.dense, 'The pressure must stay low. Make up for it with a higher temperature.'), test:s => !s.dense && s.fusHit > 0, prog:s => `Pressure: ${s.dense ? 'high (change it to low)' : 'low'}. Temperature: ${s.sp}. Fusions: ${s.fusHit}.`}, why:' With a low pressure you need a high temperature to get fusion.'})],
       [2, () => ({kind:'sim', q:'Fire a slow neutron at the uranium. How many neutrons come out?', setup:s => s.cfg({view:'fis', fast:false}), a:{type:'num', any:[2, 3], v:3, label:'Neutrons', gate:s => s.fisHit > 0, gateMsg:'Make a fission happen first.'}, why:' Fission gives out 2 or 3 neutrons, which can go on to split more nuclei.'})],
-      [1, () => ({kind:'sim', q:'Fire the hydrogen nuclei at a low temperature (below 15 million °C). What happens?', setup:s => s.cfg({view:'fus', sp:10}), a:mcq(['They repel and bounce apart', 'They attract and fuse every time', 'They pass through each other', 'They split into smaller nuclei']), why:' Slow nuclei never get close enough to fuse, because of electrostatic repulsion.'})],
+      [1, () => ({kind:'sim', q:'Fire the hydrogen nuclei at a temperature below 15 million °C. What happens?', setup:s => s.cfg({view:'fus', sp:10}), a:mcq(['They repel and bounce apart', 'They attract and fuse every time', 'They pass through each other', 'They split into smaller nuclei']), why:' Slow nuclei never get close enough to fuse, because of electrostatic repulsion.'})],
       /* spec 7.17 */
       /* v20 (item 221): two versions, so decay as an energy source (7.17) comes up either way */
       [2, () => pick([{kind:'board', q:'Which nuclear reactions can be a source of energy?', a:mcq(['Fission, fusion and radioactive decay', 'Fission and fusion, but not decay', 'Fission only, in power stations', 'Radioactive decay only, in stars']), why:'All three release energy. In radioactive decay the particles fly out fast, carrying energy away.', hint:'Think about what comes out of a decaying nucleus.', fig:() => { const r = boardBg('Energy from nuclei'); figThree216(r); }},
@@ -8606,7 +8606,7 @@ function cosmosLinks(){
 <script>var miniGraph = window.miniGraph || function(){}, roBox = window.roBox || function(){ return 0; };</script>
 <script src="radioactivity/phone.js"></script>
 <script src="core/phone.js"></script>
-<script src="radioactivity/v40/equations.js"></script>
+<script src="core/equations.js"></script>
 <script src="core/back.js" data-topic="radioactivity" data-name="Radioactivity"></script>
 </body>
 </html>

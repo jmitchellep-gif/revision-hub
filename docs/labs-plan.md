@@ -113,4 +113,4 @@ After a fresh review (23 Dec): the quiz always asks at least one question on whe
 
 ## Radioactivity Lab preview (24 Dec 2026)
 
-`sims/radioactivity-lab-preview.html` with `sims/radioactivity/v40/` holds the changes John agreed on 24 Dec. The live lab is untouched until he says yes. Eight simulations, one for each star; "Chain" is now "Reactor"; "increases" and "decreases" for quantities; every equation on one line (`v40/equations.js`); the stories are switched off and listed in `labs-stories-saved.md`. ChatGPT is reviewing the pictures: `design-collaboration/briefs/2026-12-24-radioactivity-lab-pictures-claude.md`.
+`sims/radioactivity-lab-preview.html` with `sims/radioactivity/v40/` holds the changes John agreed on 24 Dec. The live lab is untouched until he says yes. Eight simulations, one for each star; "Chain" is now "Reactor"; "increases" and "decreases" for quantities; every equation on one line (`core/equations.js`, now in the Motion, Forces and Electricity labs too); the stories are switched off and listed in `labs-stories-saved.md`. ChatGPT is reviewing the pictures: `design-collaboration/briefs/2026-12-24-radioactivity-lab-pictures-claude.md`.
