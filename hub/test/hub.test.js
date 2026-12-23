@@ -147,6 +147,15 @@ test('a teacher can try out made-up students but never saves as a real one', () 
   F.sheet('Students').rows.pop();
 });
 test('Double Award students have 64 stars, Physics 81', () => { const c = J(g.api_class('')); assert.equal(c.students.find(s => s.name.startsWith('Ben')).total, 64); assert.equal(c.students.find(s => s.name.startsWith('Aisha')).total, 81); });
+test('a joined star: results already in the Sheet for S54 count for S52, and so does one sent late by an old page', () => {
+  F.as(A); const L = F.sheet('CosmosLog').rows, mine = () => J(g.api_start(null)).results.filter(r => r.star === 'S52' && [x, y].includes(r.id)), x = id(), y = id(), z = id();
+  save([{ id: z, t: Date.now() - 5000, type: 'result', kind: 'Star check', star: 'S51', got: 1, of: 10, auto: true }], null);
+  const old = L[L.length - 1].slice(); old[1] = x; old[5] = 'S54'; old[8] = 9; old[12] = JSON.stringify({ miss: ['P7.9'], asked: [['S54-02#1', 0]] }); L.push(old); F.dropCache();
+  assert.deepEqual(mine().map(r => [r.got, r.miss, r.asked]), [[9, ['P7.9'], [['S54-02#1', 0]]]]);
+  assert.equal(save([{ id: y, t: Date.now(), type: 'result', kind: 'Star check', star: 'S54', got: 3, of: 10, auto: true }], null).saved.length, 1);
+  assert.equal(L[L.length - 1][5], 'S52'); assert.equal(old[5], 'S54'); assert.equal(mine().length, 2); F.dropCache(); assert.equal(mine().length, 2);
+  F.as('teacher@example.test'); const row = J(g.api_student(A)); assert.ok(!JSON.stringify(row).includes('"S54"')); assert.equal(J(g.api_class('')).stars.find(s => s.id === 'S52').stages[3], 1); L.splice(-3); g.forgetCopies();
+});
 test('teacher marks from ExamMarks count towards stars', () => { F.as('teacher@example.test'); assert.ok(J(g.api_student(A)).results.some(r => r.kind === 'Teacher exam')); });
 test('made-up class: builds once, and every flag turns up', () => {
   g.addTestData(); const rows = F.sheet('CosmosLog').rows.length; assert.ok(rows > 500); g.addTestData(); assert.equal(F.sheet('CosmosLog').rows.length, rows);
