@@ -18,7 +18,7 @@ const NOTES=[
  '<b>Gamma</b> is a high-frequency electromagnetic wave. It is the least ionising and very penetrating. Thick lead or concrete reduces it, but does not stop it all.',
  '<b>To find the type</b>, measure the count rate with no absorber, then with paper, aluminium and lead in turn.',
  'A <b>Geiger-Müller tube</b> or <b>photographic film</b> detects ionising radiation. Film goes darker.',
- '<b>Background radiation</b> is around us all the time. It comes from radon gas, rocks and buildings, food and drink, cosmic rays from space, and medical uses such as X-rays.',
+ '<b>Background radiation</b> is around us all the time. It comes from radon gas, rocks and buildings, food and drink, cosmic rays from space, and medical uses such as X‑rays.',
  'To <b>correct</b> for it, measure the count rate with no source there, then subtract it from every reading.'],
 ['In a <b>balanced</b> equation, the mass numbers (top) add up to the same total on each side. So do the atomic numbers (bottom).',
  '<b>Alpha decay:</b> the nucleus loses 2 protons and 2 neutrons. Mass number goes down by 4 and atomic number down by 2.',

@@ -627,7 +627,7 @@ GIVEAWAY = {
 }
 # Alpha, beta and gamma and Detection became one star (23 Dec): questions that ask the same thing in both halves
 for _f, _nw in {"S52-16": ["S54-06", "S54-10", "S54-21", "S54-62"], "S54-21": ["S54-06", "S54-10", "S54-62"], "S52-15": ["S54-15", "S54-22"],
-                "S52-27": ["S54-08"], "S52-62": ["S54-10", "S54-62"], "S52-40": ["S54-16"]}.items():
+                "S52-27": ["S54-08"], "S52-62": ["S54-10", "S54-62"], "S52-40": ["S54-16"], "S54-06": ["S54-10", "S54-62"]}.items():
     GIVEAWAY[_f] = GIVEAWAY.get(_f, []) + _nw
 GIVEAWAY["S51-63"] = GIVEAWAY["S51-63"] + ["S51-01", "S51-02"]
 # Second whole-pool scan (23 Dec, with the Electricity kinds): more items on other stars that state the answer

@@ -6689,7 +6689,11 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S54-10",
+    "S54-62"
+   ]
   },
   {
    "id": "S54-06b",
@@ -6745,7 +6749,11 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S54-10",
+    "S54-62"
+   ]
   },
   {
    "id": "S54-06c",
@@ -6801,7 +6809,11 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S54-10",
+    "S54-62"
+   ]
   },
   {
    "id": "S54-07",
