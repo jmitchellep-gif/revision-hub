@@ -1,0 +1,353 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cosmos connected pathway draft</title><style>body{margin:16px auto;max-width:1340px;padding:0 12px;background:#eef0f3}[hidden]{display:none!important}</style></head><body><div id="cosmos-full-route">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap');
+#cosmos-full-route{font-family:'Nunito Sans',Arial,sans-serif;max-width:100%;color:inherit}
+#cosmos-full-route *{box-sizing:border-box}
+#cosmos-full-route .review-controls{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 10px;font-size:14px}
+#cosmos-full-route .review-controls label{display:flex;align-items:center;gap:8px}
+#cosmos-full-route .review-controls select,#cosmos-full-route .review-controls button{font:inherit;border:1px solid #a0adb7;border-radius:7px;padding:8px;background:#fff;color:#253b4c}
+#cosmos-full-route .review-stage{position:relative;width:100%;overflow:hidden}
+#cosmos-full-route .screen{--ink:#183249;--muted:#4e6575;--edge:#d5e2e8;--page:#f2f7f8;--card:#fff;--blue:#255d84;--track:#dbe5e9;--gold:#f5b301;--goldink:#201805;--strong:#176b96;--develop:#83b7d9;--started:#c6a35d;--unstarted:#e4eaed;position:absolute;left:0;top:0;width:1280px;min-height:700px;transform-origin:top left;background:var(--page);color:var(--ink);font-family:'Nunito Sans',Arial,sans-serif;font-size:16px;line-height:23px;font-weight:600;overflow:hidden}
+#cosmos-full-route .screen h1,#cosmos-full-route .screen h2,#cosmos-full-route .screen h3{font-family:'Exo 2','Nunito Sans',Arial,sans-serif;margin:0;font-weight:700;line-height:1.15}
+#cosmos-full-route .screen button{font:inherit;border:0;background:none;color:inherit;min-height:48px;cursor:default}
+#cosmos-full-route .screen button:focus-visible,#cosmos-full-route .screen summary:focus-visible{outline:3px solid #327ca7;outline-offset:3px}
+#cosmos-full-route .screen header{height:64px;padding:0 32px;display:flex;align-items:center;gap:16px;background:var(--card);border-bottom:1px solid var(--edge)}
+#cosmos-full-route .brand{display:flex;align-items:center;gap:7px;font:800 26px/1 'Exo 2',sans-serif;letter-spacing:-.6px;white-space:nowrap}
+#cosmos-full-route .brandmark{height:27px;width:27px;border:2px solid currentColor;border-radius:50%;position:relative;transform:rotate(-30deg)}
+#cosmos-full-route .brandmark:before{content:'';position:absolute;inset:4px -7px;border:2px solid currentColor;border-radius:50%}
+#cosmos-full-route .brandmark:after{content:'';position:absolute;top:5px;left:11px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+#cosmos-full-route .nav{display:flex;gap:3px;align-items:center;flex:1}
+#cosmos-full-route .nav span{padding:10px 7px;white-space:nowrap;font-weight:700}
+#cosmos-full-route .nav .active{color:#21577e;background:#e8f0f5;border-radius:9px}
+#cosmos-full-route .profile{display:flex;gap:10px;align-items:center;margin-left:auto;white-space:nowrap}
+#cosmos-full-route .profile .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e4edf1;color:#264d67;font-weight:800}
+#cosmos-full-route .profile .story-toggle{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;padding:0 2px}
+#cosmos-full-route .switchmark{height:18px;width:32px;background:#b1c0cb;border-radius:15px;position:relative}
+#cosmos-full-route .switchmark:after{content:"";position:absolute;background:#fff;border-radius:50%;width:14px;height:14px;top:2px;left:2px}
+#cosmos-full-route .story-toggle[aria-pressed=true] .switchmark{background:#255d84}
+#cosmos-full-route .story-toggle[aria-pressed=true] .switchmark:after{left:16px}
+#cosmos-full-route .mobilemenu{display:none}
+#cosmos-full-route .content{padding:16px 48px 12px;position:relative}
+#cosmos-full-route .session{border:1px solid #c7d9e3;border-radius:16px;background:linear-gradient(105deg,#fff 25%,#eef6fa 100%);padding:10px 24px 10px;min-height:208px;position:relative;overflow:hidden}
+#cosmos-full-route .session-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
+#cosmos-full-route .session h1{font-size:26px;line-height:32px}
+#cosmos-full-route .duration{display:flex;gap:4px;padding:3px;border-radius:12px;background:#e5edf1}
+#cosmos-full-route .duration button{min-width:82px;min-height:48px;border-radius:9px;font-weight:800}
+#cosmos-full-route .duration .selected{background:#25557a;color:white}
+#cosmos-full-route .journey{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:12px;align-items:stretch}
+#cosmos-full-route .step{position:relative;border-left:1px solid #d9e4e9;padding:5px 10px 4px 16px;min-width:0;display:flex;flex-direction:column;gap:2px}
+#cosmos-full-route .step:first-child{border:none;padding-left:0}
+#cosmos-full-route .observatory .journey{grid-template-columns:minmax(0,1.35fr) repeat(var(--remaining),minmax(0,1fr))}
+#cosmos-full-route .observatory .step:first-child .step-name{font-size:21px;line-height:25px}
+#cosmos-full-route .observatory .journey[data-count="1"]{grid-template-columns:1fr}
+#cosmos-full-route .phone.observatory .journey{grid-template-columns:1fr}
+#cosmos-full-route .step-type{font-size:14px;line-height:20px;font-weight:800;color:#345f7b;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#cosmos-full-route .step-name{font-size:18px;font-weight:800;line-height:22px;overflow-wrap:break-word}
+#cosmos-full-route .step-reason{font-size:14px;line-height:20px;color:var(--muted);font-weight:600}
+#cosmos-full-route .session-foot{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:8px}
+#cosmos-full-route .finish{font-size:14px;color:var(--muted);margin-right:auto}
+#cosmos-full-route .start{background:var(--gold)!important;color:var(--goldink)!important;border-radius:12px;padding:0 24px;font-size:17px;font-weight:800;min-width:148px}
+#cosmos-full-route .edit{font-size:17px;font-weight:800;padding:0 12px}
+#cosmos-full-route .choose-topics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#cosmos-full-route .choose-topics button{display:flex;align-items:center;gap:8px;padding:3px 9px;border:1px solid #d4e1e9;border-radius:9px;background:#fff;text-align:left}
+#cosmos-full-route .choose-topics img{width:32px;height:32px;object-fit:contain}
+#cosmos-full-route .knowledge{margin-top:16px;display:grid;grid-template-columns:2fr 1fr;gap:24px}
+#cosmos-full-route .knowledge h2{font-size:24px;line-height:30px;margin:0 0 5px}
+#cosmos-full-route .physics-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#cosmos-full-route .legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;line-height:20px;color:var(--muted);font-weight:600;margin-bottom:4px}
+#cosmos-full-route .legend b{font-weight:700;white-space:nowrap}
+#cosmos-full-route .legend i{display:inline-block;width:10px;height:10px;border:1px solid #708796;margin-right:4px;vertical-align:0}
+#cosmos-full-route .stage0{background:var(--unstarted);border:1px solid #a7bac7}
+#cosmos-full-route .stage1{background:var(--started);background-image:repeating-linear-gradient(135deg,transparent,transparent 3px,#8d6b2d50 3px,#8d6b2d50 4px)}
+#cosmos-full-route .stage2{background:var(--develop)}
+#cosmos-full-route .stage3{background:var(--strong)}
+#cosmos-full-route .column-labels{display:grid;grid-template-columns:1fr 142px;align-items:end;height:20px;font-size:14px;line-height:20px;color:var(--muted);font-weight:600}
+#cosmos-full-route .column-labels span:last-child{text-align:center}
+#cosmos-full-route .topic-row{display:grid;grid-template-columns:1fr 142px;align-items:center;min-height:64px;gap:8px;border-bottom:1px solid var(--edge)}
+#cosmos-full-route .topic-row:last-child{border-bottom:0}
+#cosmos-full-route .topic-name{display:flex;align-items:center;gap:8px;min-width:0}
+#cosmos-full-route .topic-name img{width:35px;height:35px;object-fit:contain;flex:none}
+#cosmos-full-route .topic-name strong{display:block;font-size:17px;line-height:21px;font-weight:800}
+#cosmos-full-route .topic-name small{display:block;font-size:14px;line-height:20px;color:var(--muted);font-weight:600}
+#cosmos-full-route .bars{display:grid;gap:4px;position:relative}
+#cosmos-full-route .segments{display:flex;gap:1.5px;height:9px}
+#cosmos-full-route .segments i{flex:1;min-width:1px;border-radius:1px}
+#cosmos-full-route .measure{height:8px;position:relative;background:var(--track);border-radius:2px;overflow:hidden}
+#cosmos-full-route .measure b{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:1px}
+#cosmos-full-route .measure.early b{background:repeating-linear-gradient(135deg,#56829e 0 3px,#a5c1d1 3px 5px)}
+#cosmos-full-route .measure:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(20% - 1px),#f2f7f8a0 calc(20% - 1px),#f2f7f8a0 20%);pointer-events:none}
+#cosmos-full-route .measure.missing{background:none;color:var(--muted);height:8px;line-height:7px;overflow:visible}
+#cosmos-full-route .measure.missing:after{display:none}
+#cosmos-full-route .measure.zero{outline:1px solid var(--blue)}
+#cosmos-full-route .measure.zero:before{content:'0';position:absolute;left:0;top:-5px;font-size:14px}
+#cosmos-full-route .skill-group{border-left:1px solid var(--edge);padding-left:24px}
+#cosmos-full-route .skill-row{min-height:64px;border-bottom:1px solid var(--edge);display:flex;align-items:center;gap:12px}
+#cosmos-full-route .skill-row:last-child{border-bottom:0}
+#cosmos-full-route .skill-icon{width:38px;height:38px;flex:none;background:#e4edf1;border-radius:10px;display:grid;place-items:center;color:#356685;font-size:21px;font-weight:800}
+#cosmos-full-route .skill-title{font-size:17px;line-height:21px;font-weight:800}
+#cosmos-full-route .skill-caption{font-size:14px;line-height:20px;color:var(--muted);font-weight:600}
+#cosmos-full-route .skill-legend{font-size:14px;line-height:20px;color:var(--muted);margin-bottom:4px}
+#cosmos-full-route .mobile-section{display:none}
+#cosmos-full-route .flight{--page:#eef1f4;--ink:#23384e;--muted:#536577;--edge:#d7dfe5;--card:#fff}
+#cosmos-full-route .flight .session{background:#233e56;color:#fff;border-color:#233e56}
+#cosmos-full-route .flight .session .step-reason,#cosmos-full-route .flight .session .finish{color:#d2e0eb}
+#cosmos-full-route .flight .step-type{color:#c0d9ed}
+#cosmos-full-route .flight .duration{background:#395770}
+#cosmos-full-route .flight .duration .selected{background:#fff;color:#24435e}
+#cosmos-full-route .flight .step{border-color:#58748b}
+#cosmos-full-route .flight .step:first-child{background:#34536c;border-radius:8px;padding:6px 12px}
+#cosmos-full-route .flight .choose-topics button{background:#365670;border-color:#5c7890;color:#fff}
+#cosmos-full-route .flight .knowledge{background:#fff;border:1px solid #dce4e9;border-radius:16px;padding:8px 16px;margin-top:16px;gap:24px}
+#cosmos-full-route .flight .topic-row,#cosmos-full-route .flight .skill-row{min-height:64px}
+#cosmos-full-route .flight .skill-icon{background:#eef2f7}
+#cosmos-full-route .story .content{background-image:linear-gradient(180deg,#14355112,#f2f7f8 242px),var(--sky);background-repeat:no-repeat;background-size:100% 262px;background-position:top}
+#cosmos-full-route .story .session{background:linear-gradient(105deg,#fff 35%,#ffffffdf 100%);border-color:#c3d6e3}
+#cosmos-full-route .story.flight .session{background:#203b54eb;color:white;border-color:#5c7890}
+#cosmos-full-route .test-label{font-size:14px;font-weight:800;color:#9a6212}
+#cosmos-full-route .flight .test-label{color:#ffce73}
+#cosmos-full-route .due{display:inline-block;width:8px;height:8px;border:1.5px dashed #987016;border-radius:50%;margin-left:4px;vertical-align:2px}
+#cosmos-full-route .phone{width:390px;min-height:700px;overflow:visible}
+#cosmos-full-route .phone header{height:56px;padding:0 16px;gap:12px}
+#cosmos-full-route .phone .nav,#cosmos-full-route .phone .profile>span:not(.avatar){display:none}
+#cosmos-full-route .phone .mobilemenu{display:block;margin-left:auto;min-width:48px;font-weight:800}
+#cosmos-full-route .phone .brand{font-size:23px}
+#cosmos-full-route .phone .profile .story-toggle{font-size:14px}
+#cosmos-full-route .phone .content{padding:16px}
+#cosmos-full-route .phone .session{padding:16px;min-height:0}
+#cosmos-full-route .phone .session-top{display:grid;gap:12px}
+#cosmos-full-route .phone .session h1{font-size:25px}
+#cosmos-full-route .phone .duration{width:100%}
+#cosmos-full-route .phone .duration button{min-width:0;flex:1}
+#cosmos-full-route .phone .journey{display:grid;grid-template-columns:1fr;gap:0}
+#cosmos-full-route .phone .step{padding:8px 0;border:0;border-bottom:1px solid var(--edge)}
+#cosmos-full-route .phone.flight .step{border-color:#58748b}
+#cosmos-full-route .phone.flight .step:first-child{padding:8px}
+#cosmos-full-route .phone .step-name{font-size:17px;line-height:22px}
+#cosmos-full-route .phone .step-type{font-size:14px}
+#cosmos-full-route .phone .step-reason{font-size:14px}
+#cosmos-full-route .phone .step:not(:first-child) .step-reason{display:none}
+#cosmos-full-route .phone .session-foot{flex-wrap:wrap;gap:8px}
+#cosmos-full-route .phone .finish{width:100%;margin:0}
+#cosmos-full-route .phone .start{flex:1;min-width:0}
+#cosmos-full-route .phone .edit{padding:0 6px}
+#cosmos-full-route .phone .choose-topics{grid-template-columns:1fr 1fr}
+#cosmos-full-route .phone .choose-topics img{height:27px;width:27px}
+#cosmos-full-route .phone .choose-topics button{font-size:14px;padding:4px;gap:4px}
+#cosmos-full-route .phone .knowledge{display:block;margin-top:16px;padding:0;background:transparent;border:0}
+#cosmos-full-route .phone .physics-grid,#cosmos-full-route .phone .skill-group,#cosmos-full-route .phone .desktop-head{display:none}
+#cosmos-full-route .phone .mobile-section{display:block;background:#fff;border-radius:12px;margin-bottom:8px;padding:0 12px;border:1px solid #d5e2e8}
+#cosmos-full-route .phone details summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;list-style:none;font-size:17px;font-weight:800}
+#cosmos-full-route .phone details summary:after{content:'+';font-size:22px}
+#cosmos-full-route .phone details[open] summary:after{content:'−'}
+#cosmos-full-route .phone .topic-row{grid-template-columns:1fr 116px}
+#cosmos-full-route .phone .topic-name strong{font-size:16px}
+#cosmos-full-route .phone .topic-name img{width:30px;height:30px}
+#cosmos-full-route .phone .legend{gap:6px}
+#cosmos-full-route .phone .menu-panel{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;padding:12px 16px;border-bottom:1px solid var(--edge)}
+#cosmos-full-route .phone .menu-panel span{padding:8px 0}
+#cosmos-full-route .screen [hidden]{display:none!important}
+#cosmos-full-route .screen .hint{position:absolute;bottom:8px;left:48px;font-size:14px;color:var(--muted)}
+#cosmos-full-route .review-controls button[aria-pressed=true]{background:#23465e;color:#fff}
+#cosmos-full-route [hidden]{display:none!important}
+
+#cosmos-full-route .screen.flight{--ink:#20384b;--muted:#4d6171;--edge:#d5dfe6;--card:#102037;--blue:#29638d;--track:#d4e0e9;--strong:#176c88;--develop:#85bdd5;--started:#d4ab62;--unstarted:#e5ebef;--gold:#ffca52;background:#101c2d}
+#cosmos-full-route .screen header{background:#14243a;color:#f1f6fb;border-color:#40516a}
+#cosmos-full-route .screen header .nav .active{background:#334c65;color:#fff}
+#cosmos-full-route .screen header .avatar{background:#dbe7ee;color:#1a3448}
+#cosmos-full-route .screen .content{padding:18px 36px 24px;min-height:636px;background-image:linear-gradient(120deg,#07132566,#0915219c),var(--sky);background-size:cover;background-position:center}
+#cosmos-full-route .flight .session{background:#f8fafc;color:#20384b;border:1px solid #d5e0eb;border-radius:14px;padding:12px 20px 14px;min-height:0;box-shadow:0 5px 20px #0003}
+#cosmos-full-route .flight .session h1{color:#20384b!important;font-size:26px}
+#cosmos-full-route .flight .session-top{margin-bottom:8px}
+#cosmos-full-route .flight .duration{background:#e4eaf0}
+#cosmos-full-route .flight .duration .selected{background:#274a66;color:#fff}
+#cosmos-full-route .flight .duration button{color:#29475c}
+#cosmos-full-route .path-body{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,2fr);gap:22px}
+#cosmos-full-route .priority{background:#233e56;color:#f4f9ff;border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+#cosmos-full-route .priority-type{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#d5e8f4}
+#cosmos-full-route .priority-name{font-size:20px;line-height:24px;font-weight:800;color:#fff}
+#cosmos-full-route .flight .priority .step-reason{color:#d3e1ed;font-size:14px;line-height:19px}
+#cosmos-full-route .priority .start{margin-top:5px;min-height:48px}
+#cosmos-full-route .remaining{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+#cosmos-full-route .route-list{display:grid;grid-template-columns:repeat(var(--stops),minmax(0,1fr));position:relative;gap:14px}
+#cosmos-full-route .route-list::before{content:'';position:absolute;left:15px;right:18px;top:16px;height:2px;background:#a9bdca}
+#cosmos-full-route .route-step{display:flex;position:relative;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;text-align:left;padding:0 0 6px;min-height:48px;cursor:pointer}
+#cosmos-full-route .stop-number{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;font-weight:800;font-size:16px;background:#e1eaf2;color:#294d68;border:2px solid #f8fafc;position:relative}
+#cosmos-full-route .priority .stop-number{width:28px;height:28px;background:#ffca52;color:#253a4d;border:0}
+#cosmos-full-route .stop-text{display:flex;flex-direction:column;gap:4px}
+#cosmos-full-route .flight .route-step .step-type{color:#48667b;font-size:14px;line-height:20px}
+#cosmos-full-route .route-step .step-name{font-size:16px;line-height:21px;color:#20384b}
+#cosmos-full-route .route-step:hover .step-name{text-decoration:underline}
+#cosmos-full-route .flight .session-foot .finish{color:#536878}
+#cosmos-full-route .session-foot{margin-top:4px}
+#cosmos-full-route .edit{color:#244d6b!important}
+#cosmos-full-route .compact .path-body{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:26px}
+#cosmos-full-route .compact .priority{background:#f0e5c9;color:#20384b}
+#cosmos-full-route .compact .priority-name{color:#20384b}
+#cosmos-full-route .compact .priority-type,#cosmos-full-route .compact .priority .step-reason{color:#4c565a}
+#cosmos-full-route .compact .route-list{display:flex;flex-direction:column;gap:0}
+#cosmos-full-route .compact .route-list::before{left:15px;right:auto;top:16px;bottom:16px;height:auto;width:2px}
+#cosmos-full-route .compact .route-step{flex-direction:row;align-items:center;padding:3px 0;gap:12px;min-height:48px}
+#cosmos-full-route .compact .stop-text{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
+#cosmos-full-route .compact .stop-text .step-type{min-width:130px}
+#cosmos-full-route .flight .knowledge{background:transparent;border:0;padding:0;margin-top:14px;gap:14px;grid-template-columns:2fr 1fr}
+#cosmos-full-route .physics-panel,#cosmos-full-route .skill-group{background:#f2f7fb;border:1px solid #c9dbe6;border-radius:13px;padding:12px 16px;min-width:0;box-shadow:0 4px 16px #0003}
+#cosmos-full-route .skill-group{background:#e9f2eb;border-color:#c4d7c7;--edge:#cadbcf;--muted:#486355}
+#cosmos-full-route .physics-panel h2{color:#294d68!important}
+#cosmos-full-route .skill-group h2{color:#2b5c4b!important}
+#cosmos-full-route .flight .knowledge h2{font-size:23px;line-height:28px;margin-bottom:3px}
+#cosmos-full-route .physics-grid{gap:16px}
+#cosmos-full-route .topic-row{grid-template-columns:minmax(0,1fr) 132px;gap:8px;min-height:61px}
+#cosmos-full-route .column-labels{grid-template-columns:1fr 132px}
+#cosmos-full-route .skill-row{min-height:61px}
+#cosmos-full-route .topic-name strong{font-size:17px;line-height:21px}
+#cosmos-full-route .topic-name small{font-size:14px}
+#cosmos-full-route .flight .choose-topics button{background:#e5edf3;border:1px solid #cadbe5;color:#263f54;justify-content:center;text-align:center}
+#cosmos-full-route .flight .choose-topics button:hover{background:#ccdfe9}
+#cosmos-full-route .changed-segment{animation:cosmos-fill 850ms ease both}
+#cosmos-full-route .changed-segment.stage3{--before:var(--develop)}
+#cosmos-full-route .changed-segment.stage2{--before:var(--started)}
+#cosmos-full-route .changed-segment.stage1{--before:var(--unstarted)}
+#cosmos-full-route .topic-row.test-due .topic-name{border-left:3px solid #ba8523;padding-left:7px}
+@keyframes cosmos-fill{0%{background-color:var(--before);opacity:.75;transform:scaleY(.75)}100%{opacity:1;transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){#cosmos-full-route .changed-segment{animation:none}}
+#cosmos-full-route .phone .content{padding:14px;min-height:644px}
+#cosmos-full-route .phone .session{padding:14px}
+#cosmos-full-route .phone .path-body{grid-template-columns:1fr;gap:12px}
+#cosmos-full-route .phone .priority{padding:12px}
+#cosmos-full-route .phone .priority .start{width:100%}
+#cosmos-full-route .phone .route-list{display:flex;flex-direction:column;gap:0}
+#cosmos-full-route .phone .route-list::before{left:15px;right:auto;top:15px;bottom:15px;width:2px;height:auto}
+#cosmos-full-route .phone .route-step{flex-direction:row;align-items:center;padding:4px 0;gap:9px;min-height:48px}
+#cosmos-full-route .phone .stop-text{flex-direction:column;gap:0}
+#cosmos-full-route .phone .session-foot{flex-wrap:nowrap}
+#cosmos-full-route .phone .finish{width:auto;flex:1}
+#cosmos-full-route .phone .knowledge{display:block;padding:0;margin-top:12px;background:transparent}
+#cosmos-full-route .phone .physics-panel,#cosmos-full-route .phone .skill-group{display:none}
+#cosmos-full-route .phone .mobile-section{background:#f2f7fb;color:#294d68}
+#cosmos-full-route .phone .skills-mobile{background:#e9f2eb;color:#2b5c4b}
+#cosmos-full-route .phone .column-labels{grid-template-columns:1fr 124px}
+#cosmos-full-route .phone .topic-row{grid-template-columns:1fr 124px}
+#cosmos-full-route .phone .menu-panel{background:#17283c;color:#fff}
+#cosmos-full-route .phone .profile .story-toggle{color:#fff}
+#cosmos-full-route .progress-demo{font-size:14px;margin:0 0 10px}
+
+#cosmos-full-route .path-body{grid-template-columns:minmax(0,1fr) minmax(0,2.65fr);gap:18px}
+#cosmos-full-route .priority{padding:11px 13px}
+#cosmos-full-route .priority-name{font-size:19px;line-height:22px}
+#cosmos-full-route .route-list{gap:9px;grid-template-columns:repeat(var(--stops),minmax(0,1fr))}
+#cosmos-full-route .route-step{gap:7px}
+#cosmos-full-route .route-step .step-type{font-size:14px;line-height:19px;overflow-wrap:anywhere}
+#cosmos-full-route .route-step .step-name{font-size:16px;line-height:20px;overflow-wrap:break-word}
+#cosmos-full-route .stop-number{width:34px;height:34px;font-size:14px}
+#cosmos-full-route .route-list::before{top:17px;right:18px}
+#cosmos-full-route .pause .stop-number{background:#e1e6e8;color:#536573}
+#cosmos-full-route .pause .step-name{color:#506573;font-weight:700}
+#cosmos-full-route .plan-editor{border-top:1px solid #d4e0e8;padding-top:8px}
+#cosmos-full-route .editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}
+#cosmos-full-route .editor-head h2{color:#24445d!important;font-size:22px}
+#cosmos-full-route .editor-head .status{font-size:16px;font-weight:800;color:#34576d}
+#cosmos-full-route .editor-head .over{color:#a53923}
+#cosmos-full-route .editor-row{display:grid;grid-template-columns:30px minmax(0,1fr) 152px 86px;gap:10px;align-items:center;border-bottom:1px solid #dce5ec;min-height:49px}
+#cosmos-full-route .edit-index{font-size:15px;font-weight:800;color:#506a7d}
+#cosmos-full-route .edit-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+#cosmos-full-route .edit-name small{font-size:14px;color:#516878}
+#cosmos-full-route .time-stepper{display:flex;align-items:center;justify-content:space-between;background:#e7eef4;border-radius:8px;padding:0 3px;font-weight:800}
+#cosmos-full-route .time-stepper button{font-size:20px;min-width:42px}
+#cosmos-full-route .fixed-break{color:#435e71;font-size:14px;font-weight:700;text-align:center}
+#cosmos-full-route .editor-row .remove{font-size:14px;color:#476176}
+#cosmos-full-route .editor-footer{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;margin-top:8px}
+#cosmos-full-route .editor-footer button{padding:0 8px;font-weight:800}
+#cosmos-full-route .screen button:disabled{opacity:.45;cursor:not-allowed}
+#cosmos-full-route .phone .path-body{grid-template-columns:1fr;gap:10px}
+#cosmos-full-route .phone .route-step{display:flex;flex-direction:row;gap:10px}
+#cosmos-full-route .phone .editor-row{grid-template-columns:22px minmax(0,1fr) 124px;gap:4px 6px;padding:4px 0}
+#cosmos-full-route .phone .edit-name{display:block}
+#cosmos-full-route .phone .edit-name small{display:block}
+#cosmos-full-route .phone .editor-row .remove{grid-column:2/3;min-height:48px;text-align:left}
+#cosmos-full-route .phone .editor-empty{display:none}
+#cosmos-full-route .phone .time-stepper button{min-width:36px}
+#cosmos-full-route .phone .editor-head{align-items:flex-start;flex-direction:column;gap:4px}
+#cosmos-full-route .phone .editor-footer{grid-template-columns:1fr 1fr;gap:4px}
+#cosmos-full-route .phone .editor-footer>span{display:none}
+#cosmos-full-route .phone .editor-footer [data-reset-plan]{grid-column:1/-1;text-align:left}
+</style>
+<div class="review-controls"><label>Student <select id="cosmos-case"><option value="chloe">Chloe · 40 min</option><option value="sam">Sam · first visit</option><option value="maya">Maya · 1 hour</option><option value="story">Chloe · story on</option></select></label><label>Screen <select id="cosmos-device"><option value="desktop">Laptop · 1280 × 700</option><option value="phone">Phone · 390 px</option></select></label></div>
+<button id="cosmos-progress" class="progress-demo" aria-pressed="false">Preview progress change</button>
+<div aria-label="Cosmos dashboard preview">
+<section data-variant="Connected pathway" aria-label="Connected pathway dashboard"><div class="review-stage"><div class="screen flight connected"></div></div></section>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('cosmos-full-route'), data={"sam":{"topics":[{"n":"Forces","lit":0,"of":16,"fading":0,"conf":null,"rated":0,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Electricity","lit":0,"of":12,"fading":0,"conf":null,"rated":0,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Waves","lit":0,"of":10,"fading":0,"conf":null,"rated":0,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[0,0,0,0,0,0,0,0,0,0]},{"n":"Energy","lit":0,"of":8,"fading":0,"conf":null,"rated":0,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[0,0,0,0,0,0,0,0]},{"n":"Matter","lit":0,"of":10,"fading":0,"conf":null,"rated":0,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[0,0,0,0,0,0,0,0,0,0]},{"n":"Magnetism","lit":0,"of":8,"fading":0,"conf":null,"rated":0,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[0,0,0,0,0,0,0,0]},{"n":"Radioactivity","lit":0,"of":9,"fading":0,"conf":null,"rated":0,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[0,0,0,0,0,0,0,0,0]},{"n":"Astrophysics","lit":0,"of":9,"fading":0,"conf":null,"rated":0,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[0,0,0,0,0,0,0,0,0]}],"plans":{"20":[{"k":"learn","m":5,"title":"Learn Scalars and vectors","name":"Scalars and vectors","why":""},{"k":"check","m":10,"title":"Check Scalars and vectors","name":"Scalars and vectors","why":"Next in Forces"},{"k":"end","m":5,"name":"","title":"Finish"}],"40":[{"k":"learn","m":5,"title":"Learn Scalars and vectors","name":"Scalars and vectors","why":""},{"k":"check","m":10,"title":"Check Scalars and vectors","name":"Scalars and vectors","why":"Next in Forces"},{"k":"exam","m":18,"title":"Exam questions on Scalars and vectors","name":"Scalars and vectors","why":"About 12 marks, with time to mark them"},{"k":"end","m":5,"name":"","title":"Finish"}],"60":[{"k":"learn","m":5,"title":"Learn Scalars and vectors","name":"Scalars and vectors","why":""},{"k":"check","m":10,"title":"Check Scalars and vectors","name":"Scalars and vectors","why":"Next in Forces"},{"k":"exam","m":18,"title":"Exam questions on Scalars and vectors","name":"Scalars and vectors","why":"About 12 marks, with time to mark them"},{"k":"rest","m":3,"name":"","title":"Break"},{"k":"learn","m":5,"title":"Learn Speed","name":"Speed","why":""},{"k":"check","m":10,"title":"Check Speed","name":"Speed","why":"Next in Forces"},{"k":"end","m":5,"name":"","title":"Finish"}]},"byTopic":{"1":{"20":[{"k":"learn","m":5,"title":"Learn Scalars and vectors","name":"Scalars and vectors","why":""},{"k":"check","m":10,"title":"Check Scalars and vectors","name":"Scalars and vectors","why":"Next in Forces"},{"k":"end","m":5,"name":"","title":"Finish"}],"40":[{"k":"learn","m":5,"title":"Learn Scalars and vectors","name":"Scalars and vectors","why":""},{"k":"check","m":10,"title":"Check Scalars and vectors","name":"Scalars and vectors","why":"Next in Forces"},{"k":"exam","m":18,"title":"Exam questions on Scalars and vectors","name":"Scalars and vectors","why":"About 12 marks, with time to mark them"},{"k":"end","m":5,"name":"","title":"Finish"}],"60":[{"k":"learn","m":5,"title":"Learn Scalars and vectors","name":"Scalars and vectors","why":""},{"k":"check","m":10,"title":"Check Scalars and vectors","name":"Scalars and vectors","why":"Next in Forces"},{"k":"exam","m":18,"title":"Exam questions on Scalars and vectors","name":"Scalars and vectors","why":"About 12 marks, with time to mark them"},{"k":"rest","m":3,"name":"","title":"Break"},{"k":"learn","m":5,"title":"Learn Speed","name":"Speed","why":""},{"k":"check","m":10,"title":"Check Speed","name":"Speed","why":"Next in Forces"},{"k":"end","m":5,"name":"","title":"Finish"}]},"2":{"20":[{"k":"learn","m":5,"title":"Learn Voltage and energy","name":"Voltage and energy","why":""},{"k":"check","m":10,"title":"Check Voltage and energy","name":"Voltage and energy","why":"Next in Electricity"},{"k":"end","m":5,"name":"","title":"Finish"}],"40":[{"k":"learn","m":9,"title":"Learn Charge, current, a.c. and d.c.","name":"Charge, current, a.c. and d.c.","why":""},{"k":"check","m":10,"title":"Check Charge, current, a.c. and d.c.","name":"Charge, current, a.c. and d.c.","why":"Next in Electricity"},{"k":"exam","m":18,"title":"Exam questions on Charge, current, a.c. and d.c.","name":"Charge, current, a.c. and d.c.","why":"About 12 marks, with time to mark them"},{"k":"end","m":3,"name":"","title":"Finish"}],"60":[{"k":"learn","m":9,"title":"Learn Charge, current, a.c. and d.c.","name":"Charge, current, a.c. and d.c.","why":""},{"k":"check","m":10,"title":"Check Charge, current, a.c. and d.c.","name":"Charge, current, a.c. and d.c.","why":"Next in Electricity"},{"k":"exam","m":18,"title":"Exam questions on Charge, current, a.c. and d.c.","name":"Charge, current, a.c. and d.c.","why":"About 12 marks, with time to mark them"},{"k":"rest","m":3,"name":"","title":"Break"},{"k":"learn","m":5,"title":"Learn Voltage and energy","name":"Voltage and energy","why":""},{"k":"check","m":10,"title":"Check Voltage and energy","name":"Voltage and energy","why":"Next in Electricity"},{"k":"end","m":5,"name":"","title":"Finish"}]},"3":{"20":[{"k":"learn","m":7,"title":"Learn Wave basics","name":"Wave basics","why":""},{"k":"check","m":10,"title":"Check Wave basics","name":"Wave basics","why":"Next in Waves"},{"k":"end","m":3,"name":"","title":"Finish"}],"40":[{"k":"learn","m":7,"title":"Learn Wave basics","name":"Wave basics","why":""},{"k":"check","m":10,"title":"Check Wave basics","name":"Wave basics","why":"Next in Waves"},{"k":"exam","m":20,"title":"Exam questions on Wave basics","name":"Wave basics","why":"About 13 marks, with time to mark them"},{"k":"end","m":3,"name":"","title":"Finish"}],"60":[{"k":"learn","m":7,"title":"Learn Wave basics","name":"Wave basics","why":""},{"k":"check","m":10,"title":"Check Wave basics","name":"Wave basics","why":"Next in Waves"},{"k":"exam","m":18,"title":"Exam questions on Wave basics","name":"Wave basics","why":"About 12 marks, with time to mark them"},{"k":"rest","m":3,"name":"","title":"Break"},{"k":"learn","m":7,"title":"Learn Wave equations","name":"Wave equations","why":""},{"k":"check","m":10,"title":"Check Wave equations","name":"Wave equations","why":"Next in Waves"},{"k":"end","m":5,"name":"","title":"Finish"}]},"4":{"20":[{"k":"learn","m":5,"title":"Learn Energy stores and conservation","name":"Energy stores and conservation","why":""},{"k":"check","m":10,"title":"Check Energy stores and conservation","name":"Energy stores and conservation","why":"Next in Energy"},{"k":"end","m":5,"name":"","title":"Finish"}],"40":[{"k":"learn","m":5,"title":"Learn Energy stores and conservation","name":"Energy stores and conservation","why":""},{"k":"check","m":10,"title":"Check Energy stores and conservation","name":"Energy stores and conservation","why":"Next in Energy"},{"k":"exam","m":21,"title":"Exam questions on Energy stores and conservation","name":"Energy stores and conservation","why":"About 14 marks, with time to mark them"},{"k":"end","m":4,"name":"","title":"Finish"}],"60":[{"k":"learn","m":5,"title":"Learn Energy stores and conservation","name":"Energy stores and conservation","why":""},{"k":"check","m":10,"title":"Check Energy stores and conservation","name":"Energy stores and conservation","why":"Next in Energy"},{"k":"exam","m":23,"title":"Exam questions on Energy stores and conservation","name":"Energy stores and conservation","why":"About 15 marks, with time to mark them"},{"k":"rest","m":3,"name":"","title":"Break"},{"k":"learn","m":5,"title":"Learn Efficiency and Sankey diagrams","name":"Efficiency and Sankey diagrams","why":""},{"k":"check","m":10,"title":"Check Efficiency and Sankey diagrams","name":"Efficiency and Sankey diagrams","why":"Next in Energy"},{"k":"end","m":4,"name":"","title":"Finish"}]},"5":{"20":[{"k":"learn","m":3,"title":"Learn Density","name":"Density","why":""},{"k":"check","m":10,"title":"Check Density","name":"Density","why":"Next in Matter"},{"k":"end","m":5,"name":"","title":"Finish"}],"40":[{"k":"learn","m":3,"title":"Learn Density","name":"Density","why":""},{"k":"check","m":10,"title":"Check Density","name":"Density","why":"Next in Matter"},{"k":"exam","m":24,"title":"Exam questions on Density","name":"Density","why":"About 16 marks, with time to mark them"},{"k":"end","m":3,"name":"","title":"Finish"}],"60":[{"k":"learn","m":3,"title":"Learn Density","name":"Density","why":""},{"k":"check","m":10,"title":"Check Density","name":"Density","why":"Next in Matter"},{"k":"exam","m":24,"title":"Exam questions on Density","name":"Density","why":"About 16 marks, with time to mark them"},{"k":"rest","m":3,"name":"","title":"Break"},{"k":"learn","m":3,"title":"Learn Measuring density (practical)","name":"Measuring density (practical)","why":""},{"k":"check","m":10,"title":"Check Measuring density (practical)","name":"Measuring density (practical)","why":"Next in Matter"},{"k":"end","m":5,"name":"","title":"Finish"}]},"6":{"20":[{"k":"learn","m":7,"title":"Learn Magnets and materials","name":"Magnets and materials","why":""},{"k":"check","m":10,"title":"Check Magnets and materials","name":"Magnets and materials","why":"Next in Magnetism"},{"k":"end","m":3,"name":"","title":"Finish"}],"40":[{"k":"learn","m":7,"title":"Learn Magnets and materials","name":"Magnets and materials","why":""},{"k":"check","m":10,"title":"Check Magnets and materials","name":"Magnets and materials","why":"Next in Magnetism"},{"k":"exam","m":20,"title":"Exam questions on Magnets and materials","name":"Magnets and materials","why":"About 13 marks, with time to mark them"},{"k":"end","m":3,"name":"","title":"Finish"}],"60":[{"k":"learn","m":7,"title":"Learn Magnets and materials","name":"Magnets and materials","why":""},{"k":"check","m":10,"title":"Check Magnets and materials","name":"Magnets and materials","why":"Next in Magnetism"},{"k":"exam","m":18,"title":"Exam questions on Magnets and materials","name":"Magnets and materials","why":"About 12 marks, with time to mark them"},{"k":"rest","m":3,"name":"","title":"Break"},{"k":"learn","m":7,"title":"Learn Magnetic field patterns","name":"Magnetic field patterns","why":""},{"k":"check","m":10,"title":"Check Magnetic field patterns","name":"Magnetic field patterns","why":"Next in Magnetism"},{"k":"end","m":5,"name":"","title":"Finish"}]},"7":{"20":[{"k":"learn","m":5,"title":"Learn Atoms and isotopes","name":"Atoms and isotopes","why":""},{"k":"check","m":10,"title":"Check Atoms and isotopes","name":"Atoms and isotopes","why":"Next in Radioactivity"},{"k":"end","m":5,"name":"","title":"Finish"}],"40":[{"k":"learn","m":5,"title":"Learn Atoms and isotopes","name":"Atoms and isotopes","why":""},{"k":"check","m":10,"title":"Check Atoms and isotopes","name":"Atoms and isotopes","why":"Next in Radioactivity"},{"k":"exam","m":21,"title":"Exam questions on Atoms and isotopes","name":"Atoms and isotopes","why":"About 14 marks, with time to mark them"},{"k":"end","m":4,"name":"","title":"Finish"}],"60":[{"k":"learn","m":5,"title":"Learn Atoms and isotopes","name":"Atoms and isotopes","why":""},{"k":"check","m":10,"title":"Check Atoms and isotopes","name":"Atoms and isotopes","why":"Next in Radioactivity"},{"k":"exam","m":21,"title":"Exam questions on Atoms and isotopes","name":"Atoms and isotopes","why":"About 14 marks, with time to mark them"},{"k":"rest","m":3,"name":"","title":"Break"},{"k":"learn","m":7,"title":"Learn Alpha, beta and gamma","name":"Alpha, beta and gamma","why":""},{"k":"check","m":10,"title":"Check Alpha, beta and gamma","name":"Alpha, beta and gamma","why":"Next in Radioactivity"},{"k":"end","m":4,"name":"","title":"Finish"}]},"8":{"20":[{"k":"learn","m":3,"title":"Learn Galaxies and the universe","name":"Galaxies and the universe","why":""},{"k":"check","m":10,"title":"Check Galaxies and the universe","name":"Galaxies and the universe","why":"Next in Astrophysics"},{"k":"end","m":5,"name":"","title":"Finish"}],"40":[{"k":"learn","m":3,"title":"Learn Galaxies and the universe","name":"Galaxies and the universe","why":""},{"k":"check","m":10,"title":"Check Galaxies and the universe","name":"Galaxies and the universe","why":"Next in Astrophysics"},{"k":"exam","m":18,"title":"Exam questions on Galaxies and the universe","name":"Galaxies and the universe","why":"About 12 marks, with time to mark them"},{"k":"end","m":5,"name":"","title":"Finish"}],"60":[{"k":"learn","m":3,"title":"Learn Galaxies and the universe","name":"Galaxies and the universe","why":""},{"k":"check","m":10,"title":"Check Galaxies and the universe","name":"Galaxies and the universe","why":"Next in Astrophysics"},{"k":"exam","m":18,"title":"Exam questions on Galaxies and the universe","name":"Galaxies and the universe","why":"About 12 marks, with time to mark them"},{"k":"rest","m":3,"name":"","title":"Break"},{"k":"learn","m":3,"title":"Learn Gravity on other worlds","name":"Gravity on other worlds","why":""},{"k":"check","m":10,"title":"Check Gravity on other worlds","name":"Gravity on other worlds","why":"Next in Astrophysics"},{"k":"end","m":5,"name":"","title":"Finish"}]}}},"chloe":{"topics":[{"n":"Forces","lit":16,"of":16,"fading":1,"conf":3.8125,"rated":16,"exam":{"state":"judged","pct":63,"answers":30,"got":19,"few":12},"teacher":{"state":"judged","pct":59,"answers":32,"t":1796990063766},"stages":[2,2,3,3,2,2,2,3,2,2,2,2,3,3,2,2]},{"n":"Electricity","lit":12,"of":12,"fading":0,"conf":3.4166666666666665,"rated":12,"exam":{"state":"judged","pct":71,"answers":24,"got":17,"few":9},"teacher":{"state":"judged","pct":67,"answers":24,"t":1796990063766},"stages":[3,2,2,2,3,2,2,2,3,2,2,2]},{"n":"Waves","lit":10,"of":10,"fading":0,"conf":4.2,"rated":10,"exam":{"state":"judged","pct":50,"answers":20,"got":10,"few":8},"teacher":{"state":"judged","pct":35,"answers":20,"t":1794398063766},"stages":[2,2,2,3,2,2,2,2,3,2]},{"n":"Energy","lit":2,"of":8,"fading":0,"conf":2.3333333333333335,"rated":3,"exam":{"state":"judged","pct":50,"answers":24,"got":12,"few":3},"teacher":{"state":"none"},"stages":[2,2,1,0,0,0,0,0]},{"n":"Matter","lit":0,"of":10,"fading":0,"conf":null,"rated":0,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[0,0,0,0,0,0,0,0,0,0]},{"n":"Magnetism","lit":0,"of":8,"fading":0,"conf":null,"rated":0,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[0,0,0,0,0,0,0,0]},{"n":"Radioactivity","lit":9,"of":9,"fading":0,"conf":4.444444444444445,"rated":9,"exam":{"state":"judged","pct":83,"answers":54,"got":45,"few":9},"teacher":{"state":"judged","pct":83,"answers":18,"t":1795780463766},"stages":[3,3,3,2,2,3,3,3,2]},{"n":"Astrophysics","lit":0,"of":9,"fading":0,"conf":null,"rated":0,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[0,0,0,0,0,0,0,0,0]}],"plans":{"20":[{"k":"review","m":5,"title":"Review Momentum and safety","name":"Momentum and safety","why":"Your last check was 2/5 on Sat 19 Dec"},{"k":"exam","m":12,"title":"Exam questions on Momentum and safety","name":"Momentum and safety","why":"About 8 marks, with time to mark them"},{"k":"end","m":3,"name":"","title":"Finish"}],"40":[{"k":"review","m":5,"title":"Review Momentum and safety","name":"Momentum and safety","why":"Your last check was 2/5 on Sat 19 Dec"},{"k":"learn","m":7,"title":"Learn Conduction, convection and radiation","name":"Conduction, convection and radiation","why":"Your last check was 2/10 on Mon 14 Dec"},{"k":"check","m":10,"title":"Check Conduction, convection and radiation","name":"Conduction, convection and radiation","why":"Your last check was 2/10 on Mon 14 Dec"},{"k":"exam","m":15,"title":"Exam questions on Conduction, convection and radiation","name":"Conduction, convection and radiation","why":"About 10 marks, with time to mark them"},{"k":"end","m":3,"name":"","title":"Finish"}],"60":[{"k":"review","m":5,"title":"Review Momentum and safety","name":"Momentum and safety","why":"Your last check was 2/5 on Sat 19 Dec"},{"k":"learn","m":7,"title":"Learn Conduction, convection and radiation","name":"Conduction, convection and radiation","why":"Your last check was 2/10 on Mon 14 Dec"},{"k":"check","m":10,"title":"Check Conduction, convection and radiation","name":"Conduction, convection and radiation","why":"Your last check was 2/10 on Mon 14 Dec"},{"k":"exam","m":15,"title":"Exam questions on Conduction, convection and radiation","name":"Conduction, convection and radiation","why":"About 10 marks, with time to mark them"},{"k":"rest","m":3,"name":"","title":"Break"},{"k":"exam","m":15,"title":"Exam questions on Energy stores and conservation","name":"Energy stores and conservation","why":"About 10 marks, with time to mark them"},{"k":"end","m":5,"name":"","title":"Finish"}]}},"maya":{"topics":[{"n":"Forces","lit":12,"of":16,"fading":0,"conf":3.25,"rated":16,"exam":{"state":"judged","pct":59,"answers":32,"got":19,"few":12},"teacher":{"state":"judged","pct":53,"answers":32,"t":1795780463794},"stages":[2,2,3,2,2,1,2,2,1,2,3,2,2,1,1,2]},{"n":"Electricity","lit":12,"of":12,"fading":0,"conf":4,"rated":12,"exam":{"state":"judged","pct":75,"answers":24,"got":18,"few":9},"teacher":{"state":"judged","pct":71,"answers":24,"t":1796385263794},"stages":[3,3,2,3,2,2,3,3,2,2,3,3]},{"n":"Waves","lit":10,"of":10,"fading":0,"conf":3.7,"rated":10,"exam":{"state":"judged","pct":65,"answers":20,"got":13,"few":8},"teacher":{"state":"judged","pct":70,"answers":20,"t":1794570863794},"stages":[3,2,2,3,2,2,3,2,2,2]},{"n":"Energy","lit":8,"of":8,"fading":0,"conf":4,"rated":8,"exam":{"state":"judged","pct":81,"answers":48,"got":39,"few":8},"teacher":{"state":"judged","pct":75,"answers":16,"t":1795780463794},"stages":[3,3,2,3,3,2,2,2]},{"n":"Matter","lit":2,"of":10,"fading":0,"conf":2.5,"rated":4,"exam":{"state":"judged","pct":44,"answers":32,"got":14,"few":4},"teacher":{"state":"none"},"stages":[2,2,1,1,0,0,0,0,0,0]},{"n":"Magnetism","lit":0,"of":8,"fading":0,"conf":null,"rated":0,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[0,0,0,0,0,0,0,0]},{"n":"Radioactivity","lit":9,"of":9,"fading":0,"conf":4.666666666666667,"rated":9,"exam":{"state":"judged","pct":85,"answers":54,"got":46,"few":9},"teacher":{"state":"judged","pct":83,"answers":18,"t":1793361263794},"stages":[3,3,3,3,3,3,2,3,3]},{"n":"Astrophysics","lit":1,"of":9,"fading":0,"conf":3,"rated":2,"exam":{"state":"none"},"teacher":{"state":"none"},"stages":[2,1,0,0,0,0,0,0,0]}],"plans":{"20":[{"k":"exam","m":18,"title":"Exam questions on Momentum and safety","name":"Momentum and safety","why":"About 12 marks, with time to mark them"},{"k":"end","m":2,"name":"","title":"Finish"}],"40":[{"k":"learn","m":5,"title":"Learn Momentum and safety","name":"Momentum and safety","why":"Your last check was 2/10 on Wed 16 Dec"},{"k":"exam","m":17,"title":"Exam questions on Momentum and safety","name":"Momentum and safety","why":"About 11 marks, with time to mark them"},{"k":"exam","m":15,"title":"Exam questions on Types of force and friction","name":"Types of force and friction","why":"About 10 marks, with time to mark them"},{"k":"end","m":3,"name":"","title":"Finish"}],"60":[{"k":"learn","m":5,"title":"Learn Momentum and safety","name":"Momentum and safety","why":"Your last check was 2/10 on Wed 16 Dec"},{"k":"exam","m":18,"title":"Exam questions on Momentum and safety","name":"Momentum and safety","why":"About 12 marks, with time to mark them"},{"k":"exam","m":15,"title":"Exam questions on Types of force and friction","name":"Types of force and friction","why":"About 10 marks, with time to mark them"},{"k":"rest","m":3,"name":"","title":"Break"},{"k":"exam","m":15,"title":"Exam questions on Weight and gravitational field strength","name":"Weight and gravitational field strength","why":"About 10 marks, with time to mark them"},{"k":"end","m":4,"name":"","title":"Finish"}]}}}, assets={"sky":"../../../mockups/lightkeeper/img/abell-3128.jpg","story":"../../../mockups/lightkeeper/img/lmc-core.jpg"};
+const progress=root.querySelector("#cosmos-progress"); let improved=false; const cs=root.querySelector('#cosmos-case'),dv=root.querySelector('#cosmos-device');
+let who='chloe',duration=40,samTopic=null,menu=false,storyOverride=null,customPlan=null,draft=null;
+const storyOn=()=>storyOverride===null?who==='story':storyOverride;
+const h=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const all=()=>data[who==='story'?'chloe':who];
+function standardPlan(){
+ let p=(who==='sam'&&samTopic?all().byTopic[samTopic][duration]:all().plans[duration]).map(v=>({...v}));
+ if(duration>=60){let r=p.find(v=>v.k==='rest');if(r){let extra=5-r.m;r.m=5;let end=p.find(v=>v.k==='end');if(extra>0&&end)end.m=Math.max(1,end.m-extra);}}
+ return p;
+}
+const plan=()=>customPlan||standardPlan();
+const total=p=>p.reduce((n,v)=>n+v.m,0);
+const isPause=v=>v.k==='rest'||v.k==='end';
+const breakLabel=v=>v.k==='rest'?'Break':v.k==='end'?'Finish':(type[v.k]||v.title);
+function groups(p){let out=[];for(let i=0;i<p.length;i++){
+ let v=p[i];if(v.k==='learn'&&p[i+1]?.k==='check'&&v.name===p[i+1].name){out.push({name:v.name,parts:[v,p[i+1]],i,combined:true});i++}else{out.push({name:v.name||v.title,parts:[v],i,combined:false})}
+ }return out;
+}
+
+function demoTarget(){let ts=all().topics; let i=ts.findIndex(t=>t.stages.includes(2)); if(i<0)i=ts.findIndex(t=>t.stages.some(v=>v<3)); return i}
+const words=()=>storyOn()?['Nebula','Protostar','Igniting','Main-sequence']:['Not started','Started','Getting there','Strong'];
+const legend=()=>'<div class="legend">'+words().map((w,i)=>'<b><i class="stage'+i+'"></i>'+w+'</b>').join('')+'</div>';
+function bar(v,early,label){return v==null?'<div class="measure missing" aria-label="'+label+': no evidence">–</div>':'<div class="measure '+(early?'early ':'')+(v===0?'zero':'')+'" role="img" aria-label="'+label+' '+Math.round(v)+' percent'+(early?', limited evidence':'')+'"><b style="width:'+v+'%"></b></div>'}
+function row(t,i){let changed=improved&&i===demoTarget();let orig=t.stages.slice();if(changed){let idx=orig.indexOf(2);if(idx<0)idx=orig.findIndex(v=>v<3);if(idx>=0)orig[idx]++;t={...t,stages:orig};}let strong=t.stages.filter(s=>s===3).length, order=t.stages.slice().sort((a,b)=>b-a), conf=t.conf==null?null:t.conf*20, n=t.stages.length, info=(who==='sam'&&!changed?'Not started':strong+' of '+n+(storyOn()?' main-sequence':' strong')),counts=words().map((w,i)=>w+': '+t.stages.filter(s=>s===i).length).join(', '),ex=t.exam.pct??null;
+return '<div class="topic-row'+(who==='maya'&&t.n==='Forces'?' test-due':'')+'" title="'+h((who==='maya'&&t.n==='Forces'?'Test tomorrow; ':'')+counts+'; '+(t.conf==null?'Not rated':'Confidence '+t.conf.toFixed(2)+' out of 5')+'; '+(ex==null?'No exam questions':'Exam questions '+ex+'%, '+t.exam.answers+' marks'))+'"><div class="topic-name"><div><strong>'+h(t.n)+(t.fading?'<span class="due" aria-label="Review due"></span>':'')+'</strong><small>'+h(info)+'</small></div></div><div class="bars"><div class="segments" role="img" aria-label="'+h(counts)+'">'+order.map((j,k)=>'<i class="stage'+j+(changed&&k===Math.max(0,order.lastIndexOf(orig.find((v,idx)=>v!==all().topics[i].stages[idx])))?' changed-segment':'')+'"></i>').join('')+'</div>'+bar(conf,t.rated<n/2,'Confidence')+bar(ex,t.exam.state==='early','Exam questions')+'</div></div>'}
+function skillRows(){return ['Calculations','Data and graphs','Practical skills','Exam technique'].map((t,i)=>'<div class="skill-row"><div><div class="skill-title">'+t+'</div><div class="skill-caption">'+(i===1?'Drawing graphs available':'Under construction')+'</div></div></div>').join('')}
+function simplified(){let p=plan()||[],a=[];for(let i=0;i<p.length;i++){let s=p[i];if(s.k==='learn'&&p[i+1]?.k==='check'&&s.name===p[i+1].name){a.push({...s,k:'learncheck',m:s.m+p[i+1].m});i++;}else if(s.k!=='rest'&&s.k!=='end'){a.push(s);}}return a}
+const type={review:'Review',mixed:'Review',learn:'Learn',check:'Quiz',learncheck:'Learn and quiz',exam:'Exam questions',improve:'Improve',lab:'Simulation'};
+function session(){
+ let isSam=who==='sam'&&!samTopic,p=plan(),g=groups(p);
+ let dur='<div class="duration" aria-label="Revision duration">'+[20,40,60].map(v=>'<button data-time="'+v+'" class="'+(duration===v?'selected':'')+'" aria-pressed="'+(duration===v)+'">'+(v===60?'1 hour':v+' min')+'</button>').join('')+'</div>';
+ let title=who==='maya'?'Forces test tomorrow':isSam?'What are you studying?':'Recommended revision';
+ let first=g[0];
+ const groupLabel=v=>v.parts.map(t=>breakLabel(t)+' '+t.m+' min').join(' · ');
+ const groupNum=v=>v.combined?(v.i+1)+'–'+(v.i+2):String(v.i+1);
+ const step=v=>{
+  let pause=isPause(v.parts[0]),num=groupNum(v),label=groupLabel(v),contents='<span class="stop-number">'+num+'</span><span class="stop-text">'+(pause?'<strong class="step-name">'+breakLabel(v.parts[0])+'</strong><span class="step-type">'+v.parts[0].m+' min</span>':'<span class="step-type">'+h(label)+'</span><strong class="step-name">'+h(v.name)+'</strong>')+'</span>';
+  return pause?'<div class="route-step pause" aria-label="'+h(label)+'">'+contents+'</div>':'<button class="route-step" data-activity="'+v.i+'" aria-label="'+h(label+': '+v.name)+'">'+contents+'</button>';
+ };
+ let body=isSam?'<div class="choose-topics">'+all().topics.map((t,i)=>'<button data-topic="'+i+'">'+h(t.n)+'</button>').join('')+'</div>':draft?editor():first?'<div class="path-body"><div class="priority"><div class="priority-type"><span class="stop-number">'+groupNum(first)+'</span>'+h(groupLabel(first))+'</div><div class="priority-name">'+h(first.name)+'</div>'+(first.parts[0].why?'<div class="step-reason">'+h(first.parts[0].why)+'</div>':'')+'<button class="start" data-start>Start session</button></div><div class="remaining"><div class="route-list" style="--stops:'+Math.max(1,g.length-1)+'">'+g.slice(1).map(step).join('')+'</div><div class="session-foot"><span class="finish" aria-live="polite">'+total(p)+' min planned'+(total(p)<duration?' · '+(duration-total(p))+' min spare':'')+'</span><button class="edit" data-edit>Edit plan</button></div></div></div>':'<div class="finish">No activities available.</div>';
+ return '<section class="session"><div class="session-top"><h1>'+title+'</h1>'+dur+'</div>'+body+'</section>';
+}
+function editor(){
+ let diff=duration-total(draft),status=diff===0?total(draft)+' of '+duration+' min':diff>0?total(draft)+' of '+duration+' min · '+diff+' min spare':total(draft)+' min · '+(-diff)+' min over';
+ let rows=draft.map((v,i)=>'<div class="editor-row"><span class="edit-index">'+(i+1)+'</span><div class="edit-name"><strong>'+h(breakLabel(v))+'</strong>'+(v.name?'<small>'+h(v.name)+'</small>':'')+'</div>'+(v.k==='rest'?'<span class="fixed-break">5 min · required</span>':'<div class="time-stepper"><button data-adjust="'+i+'" data-delta="-1" aria-label="Reduce '+h(breakLabel(v))+' by one minute" '+(v.m<=1?'disabled':'')+'>−</button><span>'+v.m+' min</span><button data-adjust="'+i+'" data-delta="1" aria-label="Increase '+h(breakLabel(v))+' by one minute">+</button></div>')+(!isPause(v)?'<button class="remove" data-remove="'+i+'" aria-label="Remove '+h(breakLabel(v)+' '+v.name)+'" '+(draft.filter(x=>!isPause(x)).length<=1?'disabled':'')+'>Remove</button>':'<span class="editor-empty"></span>')+'</div>').join('');
+ return '<div class="plan-editor"><div class="editor-head"><h2>Edit plan</h2><span class="status '+(diff<0?'over':'')+'" aria-live="polite">'+h(status)+'</span></div><div class="editor-rows">'+rows+'</div><div class="editor-footer"><button data-reset-plan>Reset suggestion</button><span></span><button data-cancel>Cancel</button><button class="start" data-apply '+(diff<0?'disabled':'')+'>Apply changes</button></div></div>';
+}
+function render(){const isPhone=dv.value==='phone',story=storyOn(),topics=all().topics,barhead='<div class="column-labels"><span></span><span>Ideas / Conf. / Exam</span></div>';
+root.querySelectorAll('.screen').forEach(screen=>{
+screen.classList.toggle('phone',isPhone); screen.classList.toggle('story',story); screen.style.setProperty('--sky','url("'+(story?assets.story:assets.sky)+'")');
+const nav=['Home','Topics','Skills','Exams','Simulations','Plan','My results'].concat(story?['Galaxy']:[]),name=who==='story'?'Chloe':who[0].toUpperCase()+who.slice(1);
+screen.innerHTML='<header><div class="brand"><span class="brandmark"></span>Cosmos</div><div class="nav">'+nav.map((n,i)=>'<span class="'+(!i?'active':'')+'">'+n+'</span>').join('')+'</div><button class="mobilemenu" data-menu aria-label="Menu">Menu</button><div class="profile"><span>Tools</span><button class="story-toggle" data-story aria-pressed="' +story+'">Story <span class="switchmark"></span></button><span>'+name+'</span><span class="avatar">'+name[0]+'</span></div></header>'+(isPhone&&menu?'<div class="menu-panel">'+nav.concat(['Tools','Story mode','Profile']).map(n=>'<span>'+n+'</span>').join('')+'</div>':'')+'<main class="content">'+session()+'<div class="knowledge"><div class="physics-panel"><div class="desktop-head"><h2>Physics knowledge</h2>'+legend()+'</div><div class="physics-grid"><div>'+barhead+topics.slice(0,4).map(row).join('')+'</div><div>'+barhead+topics.slice(4).map((t,i)=>row(t,i+4)).join('')+'</div></div></div><div class="skill-group"><h2>Core skills</h2><div class="skill-legend">Steps passed</div><div class="column-labels"></div>'+skillRows()+'</div><details class="mobile-section physics-mobile"><summary>Physics knowledge</summary>'+legend()+barhead+topics.map(row).join('')+'</details><details class="mobile-section skills-mobile"><summary>Core skills</summary>'+skillRows()+'</details></div></main>';
+screen.querySelector('[data-story]')?.addEventListener('click',()=>{storyOverride=!storyOn();render()});screen.querySelectorAll('[data-time]').forEach(b=>b.addEventListener('click',()=>{duration=+b.dataset.time;customPlan=null;draft=null;render()}));screen.querySelector('[data-menu]')?.addEventListener('click',()=>{menu=!menu;render()});
+screen.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>{samTopic=+b.dataset.topic+1;customPlan=null;draft=null;render();}));screen.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',fit));
+screen.querySelectorAll('[data-start],[data-activity]').forEach(b=>b.addEventListener('click',()=>{const note=screen.querySelector('.finish');note.textContent=b.hasAttribute('data-start')?'Preview · session would start':'Preview · opens this activity';fit()}));
+screen.querySelector('[data-edit]')?.addEventListener('click',()=>{draft=plan().map(v=>({...v}));render()});
+screen.querySelectorAll('[data-adjust]').forEach(b=>b.addEventListener('click',()=>{let i=+b.dataset.adjust;draft[i].m=Math.max(1,draft[i].m+(+b.dataset.delta));render();root.querySelector('[data-adjust="'+i+'"][data-delta="'+b.dataset.delta+'"]')?.focus()}));
+screen.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{draft.splice(+b.dataset.remove,1);render()}));
+screen.querySelector('[data-reset-plan]')?.addEventListener('click',()=>{draft=standardPlan();render()});
+screen.querySelector('[data-cancel]')?.addEventListener('click',()=>{draft=null;render()});
+screen.querySelector('[data-apply]')?.addEventListener('click',()=>{if(total(draft)<=duration){customPlan=draft.map(v=>({...v}));draft=null;render()}});
+
+});fit()}
+function fit(){let mobile=dv.value==='phone';root.querySelectorAll('.review-stage').forEach(stage=>{if(!stage.clientWidth)return;let s=stage.firstElementChild,w=mobile?390:1280,scale=Math.min(1,stage.clientWidth/w);s.style.transform='scale('+scale+')';s.style.left=(stage.clientWidth-w*scale)/2+'px';stage.style.height=Math.ceil(Math.max(mobile?700:700,s.scrollHeight)*scale)+'px'})}
+cs.addEventListener('change',()=>{who=cs.value;duration=who==='sam'?20:who==='maya'?60:40;samTopic=null;menu=false;storyOverride=null;customPlan=null;draft=null;improved=false;progress.textContent='Preview progress change';progress.setAttribute('aria-pressed','false');render()});dv.addEventListener('change',render);
+progress.addEventListener('click',()=>{improved=!improved;progress.textContent=improved?'Reset progress preview':'Preview progress change';progress.setAttribute('aria-pressed',String(improved));render()});
+render();const observer=new ResizeObserver(fit);observer.observe(root);root.querySelectorAll('.review-stage').forEach(s=>observer.observe(s));
+/* REPO_JS */
+})();
+</script>
+</div>
+</body></html>
