@@ -143,6 +143,7 @@ test('why marks were lost: part, star, one of three reasons and the date; the ne
   assert.equal(put({ answer: 'their words' }), 1); assert.equal(put({ t: t - 5000, why: 'application' }), 1); assert.deepEqual(d().lost.map(x => x.why), ['knowledge']); assert.equal(put({ why: 'technique' }), 1);
   for (const bad of [{ why: 'lazy' }, { part: '<b>' }, { star: 'S999' }]) assert.equal(put(bad), 0);
   for (const quick of [true, false]) { if (!quick) F.dropCache(); assert.deepEqual(d().lost, [{ part: 'IG-PH-1P-2506-Q7a', star: 'S51', why: 'technique', t }]); }
+  assert.equal(put({ t: t + 1, why: '' }), 1); assert.equal(put({ t: t - 1 }), 1); assert.equal(d().lost[0].why, '');
   assert.deepEqual(d().results, was); assert.ok(!JSON.stringify(F.sheet('CosmosLog').rows).includes('their words'));
 });
 test('history: every rating, target and result stays in the log with its own date', () => {

@@ -573,7 +573,7 @@ function row_(e, student, now) {
   // why a student thinks they lost marks on an exam part. Its own row, because the mark is already saved; a changed mind adds another. The website doesn't send these until John says yes (live.js, KEEP_REASONS)
   if (e.type === 'lost') {
     var at = COSMOS_STARS.filter(function (s) { return s.id === starNow_(String(e.star)) && (!s.route || s.route === student.route); })[0];
-    if (!at || !/^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(String(e.part)) || ['knowledge', 'application', 'technique'].indexOf(e.why) < 0) return null;
+    if (!at || !/^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(String(e.part)) || ['knowledge', 'application', 'technique', ''].indexOf(e.why) < 0) return null;      // '' = the student took it off
     row[4] = 'Lost marks'; row[5] = at.id; row[7] = String(e.part); row[12] = JSON.stringify({ why: e.why });
     return row;
   }

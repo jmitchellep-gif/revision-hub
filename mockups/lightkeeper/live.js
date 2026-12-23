@@ -91,9 +91,10 @@
       });
       v = JSON.stringify(done);
     } else if (k === 'lk-lost') {
-      // [{part, star, why: 'knowledge', 'application' or 'technique'}], one for each exam part; a changed one is sent again
-      var told = {};
-      parse(old, []).forEach(function (x) { told[x.part] = x.why; });
+      // [{part, star, why: 'knowledge', 'application' or 'technique'}], one for each exam part; a changed one is sent again, and one left out is taken off
+      var told = {}, says = {};
+      parse(v, []).forEach(function (x) { says[x.part] = 1; });
+      parse(old, []).forEach(function (x) { told[x.part] = x.why; if (KEEP_REASONS && !says[x.part] && onRoute(x.star)) ev.push({ id: uid(), t: t, type: 'lost', part: x.part, star: x.star, why: '' }); });
       if (KEEP_REASONS) parse(v, []).forEach(function (x) { if (x.why && told[x.part] !== x.why && onRoute(x.star)) ev.push({ id: uid(), t: t, type: 'lost', part: x.part, star: x.star, why: x.why }); });
     } else if (k === 'lk-tests') {
       // [{id, topic: 1 to 8 or 0 for the whole course, date: "2027-01-12"}]. A test the student deletes: leave it out,
@@ -212,7 +213,7 @@
     var times = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { r[txt(k)] = Number(o[k]) || 0; }); return r; };
     return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), exams: rows(d.exams), tests: tests(d.tests),
       learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^S\d+$/.test(x.star) && x.t > 0; }),
-      lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part && x.why; }),
+      lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false } };
   }
 
@@ -249,7 +250,7 @@
     Object.keys(by).forEach(function (k) { raw.set('hub:lk-' + k + '-results', JSON.stringify(by[k])); });
     putSkills(skills);
     raw.set('hub:lk-learned', JSON.stringify(learned.sort(function (a, b) { return a.t - b.t; })));
-    raw.set('hub:lk-lost', JSON.stringify(Object.keys(lost).map(function (p) { return lost[p]; })));
+    raw.set('hub:lk-lost', JSON.stringify(Object.keys(lost).map(function (p) { return lost[p]; }).filter(function (x) { return x.why; })));
     raw.set('hub:lk-tests', JSON.stringify(Object.keys(tests).filter(function (i) { return !tests[i].gone; }).map(function (i) { return { id: i, topic: tests[i].topic, date: tests[i].date }; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })));
     raw.set('hub:lk-rate5', JSON.stringify(rate));
     raw.set('hub:lk-profile', JSON.stringify({ name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra, extraPct: st.extraPct }));
