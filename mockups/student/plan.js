@@ -426,7 +426,7 @@ window.Plan = (function () {
     len: function (d) { setLen(+d.n); }, other: function () { other = true; redraw(); $('#mins').focus(); }, mins: minutes,
     topic: function (d) { setTopic(+d.n); },
     start: begin, go: go, rated: function (d) { rated(+d.t); },
-    skip: function () { var g = live(), s = step(g); kept = JSON.stringify(g); g.i++; S.save(); redraw(); if (s.k !== 'rest') { toast('Skipped ' + s.title); back('unskip'); } }, stop: function () { var g = live(); kept = JSON.stringify(g); g.i = g.steps.length - 1; g.ended = 1; S.save(); redraw(); toast('Session ended'); back('unskip'); },
+    skip: function () { var g = live(), s = step(g), o = $('.toast'); if (o) o.remove(); kept = JSON.stringify(g); g.i++; S.save(); redraw(); if (s.k !== 'rest') { toast('Skipped ' + s.title); back('unskip'); } }, stop: function () { var g = live(); kept = JSON.stringify(g); g.i = g.steps.length - 1; g.ended = 1; S.save(); redraw(); toast('Session ended'); back('unskip'); },
     unskip: function () { var g = S.mine.session; if (g && g.kept && S.mine.done) delete S.mine.done[g.kept]; S.mine.session = JSON.parse(kept); S.save(); redraw(); toast('Undone'); }, close: function () { S.mine.session = null; S.save(); location.hash = '#home'; },
     why: function () { Pages.pop('Why this order?', '<ul class="plain why3">' + reasons(plan()).map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>'); },
     past: function () { var g = live(); g.i++; S.save(); go(); },
