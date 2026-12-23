@@ -16,7 +16,7 @@
 
 var LOG = 'CosmosLog';
 var LOG_HEAD = ['Saved at', 'Event ID', 'Student email', 'Done at', 'What', 'Star', 'Spec points', 'Item', 'Score', 'Max', 'Marked by', 'Level', 'Details'];
-var KINDS = ['Star check', 'Exam question', 'Topic review', 'Lab check'];
+var KINDS = ['Star check', 'Exam question', 'Topic review', 'Lab check', 'Diagnostic test', 'Mixed practice'];
 var SKILL_KINDS = ['Skill learn', 'Skill test'];   // core skills: kept apart from the stars, so they never light one
 var SKILL_ID = /^S[1-4]\.[1-9][0-9]?$/;            // S2.6 is a skill point; S26 is a star
 var MAX_EVENTS = 100;

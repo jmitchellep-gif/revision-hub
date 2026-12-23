@@ -57,6 +57,15 @@ test('star rules: two checks a day count, but reviews of a fading star always do
   assert.equal(at([R(0, 1, 10)], .1).full, false); assert.equal(at([R(0, 1, 10), R(.01, 2, 10)], .1).full, true); assert.equal(at([R(0, 1, 10), R(.01, 2, 10)], 1).full, false);
   assert.equal(at([R(0, 9, 10), R(1, 0, 5), R(1.01, 1, 5), R(1.02, 2, 5), R(1.03, 5, 5)], 1.1).fading, false);
 });
+test('star rules: a diagnostic test lights at 4 of 5, makes a main-sequence star at 5 of 5, and never lowers one', () => {
+  const x = (d, got, of) => R(d, got, of, { kind: 'Diagnostic test' });
+  assert.equal(at([x(0, 5, 5)], .1).stage, 3); assert.equal(at([x(0, 5, 5)], 1).fading, true); assert.equal(at([x(0, 4, 5)], .1).stage, 2);
+  const none = J(at([], .1)); for (const r of [x(0, 3, 5), x(0, 0, 2), x(0, 2, 2), x(0, 4, 4)]) assert.deepEqual(J(at([r], .1)), none);
+  const lit = [R(0, 4, 10)]; assert.deepEqual(J(at(lit.concat(x(1, 0, 2)), 1.1)), J(at(lit, 1.1)));
+  const old = [R(0, 9, 10), R(1, 4, 5)]; assert.deepEqual(J(at(old.concat(x(4, 3, 5)), 4.1)), J(at(old, 4.1)));      // fading: stays due, no gap lost
+  assert.deepEqual([at(old.concat(x(4, 4, 5)), 4.1).fading, at(old.concat(x(4, 4, 5)), 4.1).gap], [false, 7]);
+  assert.equal(at([R(0, 1, 10), R(.01, 2, 10), x(.02, 5, 5)], .1).stage, 3); assert.equal(at([x(0, 3, 5), R(.01, 1, 10)], .1).full, false);
+});
 test('star rules: self-marked work never lights or raises a star, but can restore one; auto-marked needs 3 marks', () => {
   const x = (d, got, of, auto, part) => R(d, got, of, { kind: 'Exam question', auto, part });
   assert.equal(at([x(0, 6, 6, false, 'a')], 1).stage, 1); assert.equal(at([R(0, 4, 10), x(0, 6, 6, false, 'a')], 1).stage, 2);

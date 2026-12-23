@@ -1,0 +1,82 @@
+/* The diagnostic test, checked in a real browser: how questions are chosen, stopping and carrying on, what is saved, what each ending shows.
+   Run from the repo root:  python3 -m http.server 8000   then   node tools/student/check-diagnostic.js [folder for pictures] */
+const { chromium } = require('playwright'), assert = require('assert'), fs = require('fs');
+const BASE = 'http://localhost:8000/mockups/student/', OUT = process.argv[2];
+const SIZES = [[1470, 956], [1280, 700], [1180, 700], [390, 844], [320, 700]];
+if (OUT) fs.mkdirSync(OUT, { recursive: true });
+(async () => {
+  const b = await chromium.launch(), errors = []; let n = 0;
+  const ok = (name) => console.log('ok   ' + name, ++n && '');
+  async function open(q, size, state) {
+    const c = await b.newContext({ viewport: { width: size[0], height: size[1] }, storageState: state }), p = await c.newPage();
+    p.on('pageerror', e => errors.push(q + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load/.test(m.text())) errors.push(q + ': ' + m.text()); });
+    await p.goto(BASE + q); await p.waitForFunction(() => window.Pages && document.querySelector('#page h1')); return p;
+  }
+  const shot = async (p, name) => {
+    const w = await p.evaluate(() => Math.max(0, ...[...document.querySelectorAll('#page *, .pop *')].filter(e => !e.closest('.sr, .sky')).map(e => e.getBoundingClientRect().right)) - innerWidth - 1); assert.ok(w <= 0, name + ' runs off the side by ' + w);
+    const spill = await p.evaluate(() => { const c = document.querySelector('.card'), d = c && c.querySelector('.bd'); return d && innerWidth > 760 ? d.scrollHeight - d.clientHeight : 0; }); assert.ok(spill <= 1, name + ' question scrolls by ' + spill);
+    if (OUT) await p.screenshot({ path: OUT + '/' + name + '.png', fullPage: true });
+  };
+  const start = async p => { await p.click('[data-act=diagnostic]'); await p.click('.pop [data-act=diagnostic-go]'); await p.waitForSelector('.card .act'); };
+  /** Answer the question on screen, right or wrong, through the page itself. */
+  const answer = (p, right) => p.evaluate(r => {
+    const run = Run.now(), i = run.pos, s = run.steps[i], it = LK_QUESTIONS.radioactivity.items.find(x => x.id === s.id), v = LKMark.variantOf(it, s.v);
+    const good = l => l.findIndex(o => o.ok), click = q => { const e = document.querySelector(q); if (!e || e.disabled) throw Error('no ' + q + ' on ' + s.id); e.click(); }, pick = (f, k) => click('.card [data-f="' + f + '"][data-i="' + k + '"]');
+    const type = (f, t) => { const e = document.querySelector('.card [data-f=' + f + ']'); e.value = t; e.dispatchEvent(new Event('input', { bubbles: true })); };
+    if (!r) { click('[data-act=skip]'); return; }
+    if (it.type === 'mcq') pick('one', good(it.options)); if (it.type === 'multi') it.options.forEach((o, k) => { if (o.ok) pick('multi', k); });
+    if (it.type === 'twotier') { pick('t1', good(it.tier1.options)); click('[data-act=part]'); pick('t2', good(it.tier2.options)); }
+    if (it.type === 'columns') it.columns.forEach((c, k) => pick('c' + k, good(c.options)));
+    if (it.type === 'spot') { pick('line', it.wrong); click('[data-act=part]'); pick('fix', good(it.fix.options)); }
+    if (it.type === 'numeric') { type('value', it.sf ? QText.fmtNum(v.answer, it.sf) : String(v.answer)); if (it.unit && it.unit.ask) type('unit', it.unit.accept ? it.unit.accept[0] : it.unit.accept_map[v[it.unit.accept_from]][0]); }
+    if (it.type === 'nuclide') { type('A', v.answer.A); type('Z', v.answer.Z); } if (it.type === 'typed') type('text', it.accept[0]);
+    click('[data-act=check]');
+  }, right);
+  /** Take the whole test: how many wrong on each star. */
+  async function take(p, wrong, each) { const w = Object.assign({}, wrong); let k = 0; while (await p.evaluate(() => !!Run.now())) { const s = await p.evaluate(() => Run.now().steps[Run.now().pos].star); if (each) await each(k); await answer(p, !(w[s] > 0 && w[s]--)); k++; assert.ok(k < 60); } await p.waitForSelector('.diag'); return k; }
+
+  let p = await open('?as=sam#topic/7', SIZES[0]);
+  const sim = await p.evaluate(async () => {
+    await Stu.load(7); const d = LK_QUESTIONS.radioactivity, pool = d.items.filter(i => i.type !== 'order' && String(i.use) !== 'sample'), fam = x => x.replace(/[abc]$/, ''), out = { bad: [], again: 0, near: 0, easy: 0, runs: 0 };
+    for (let k = 0; k < 60; k++) {
+      const l = Diagnostic.build(7, pool, () => ({})), ids = Stu.starsOf(7);
+      if (l.length !== 45 || new Set(l.map(x => fam(x.item.id))).size !== 45) out.bad.push('length or repeat');
+      l.forEach((x, i) => { if (i && l[i - 1].item.star === x.item.star) out.bad.push('same star twice running'); if (x.item.use.indexOf('check') < 0) out.bad.push('practice question'); });
+      ids.forEach(s => { const m = l.filter(x => x.item.star === s.id); if (new Set(m.map(x => x.item.spec)).size !== s.pts.length) out.bad.push(s.id + ' spec points'); if (m[0].item.spec === m[1].item.spec) out.bad.push(s.id + ' first two'); if (m.filter(x => x.item.level > 1).length < 2) out.easy++; out.runs++;
+        const seen = Diagnostic.sisters(pool, m.map(x => x.item.id)); const r = LKMark.buildCheck(pool, s.id, s.pts, { length: 5, seen }); r.forEach(x => { if (seen[x.item.id]) out.again++; else if (m.some(y => fam(y.item.id) === fam(x.item.id))) out.near++; }); });
+    }
+    return out;
+  });
+  console.log(sim); assert.deepEqual(sim.bad, []); assert.equal(sim.again + sim.near, 0); ok('45 questions, five a star, every spec point, none repeated, and none back in the next day\'s review');
+
+  await start(p); await answer(p, true); await answer(p, false);
+  const at = await p.evaluate(() => { const r = Run.now(); return [r.pos, r.steps[r.pos].id]; });
+  await p.click('[data-act=later]'); await p.waitForSelector('[data-act=diagnostic-go]');
+  const state = await p.context().storageState(); await p.context().close();
+  p = await open('?as=sam#topic/7', SIZES[0], state); await p.click('[data-act=diagnostic-go]'); await p.waitForSelector('.card .act');
+  assert.deepEqual(await p.evaluate(() => { const r = Run.now(); return [r.pos, r.steps[r.pos].id]; }), at); await p.reload(); await p.waitForSelector('.card .act');
+  assert.deepEqual(await p.evaluate(() => { const r = Run.now(); return [r.pos, r.steps[r.pos].id, Object.keys(r.resp).length, Object.values(r.done)]; }), [...at, 0, [{ ok: true }, { ok: false }]]); ok('carries on at the same question after the browser is shut, keeping only right or wrong'); await p.context().close();
+
+  p = await open('?as=sam#topic/7', SIZES[0]); await start(p); await p.evaluate(() => { Run.now().steps[3].id = 'S51-gone'; }); await answer(p, true); await p.click('[data-act=later]'); await p.waitForSelector('[data-act=diagnostic-go]'); await p.click('[data-act=diagnostic-go]'); await p.waitForSelector('.card .act');
+  assert.equal(await take(p, {}), 44); assert.ok(await p.evaluate(() => Stu.starsOf(7).every(s => Stu.life()[s.id].stage === 3))); ok('all right: nine main-sequence stars, even when a question has left the bank'); await p.context().close();
+
+  const CASES = [['none', 'sam', { S51: 5, S52: 5, S53: 5, S54: 5, S55: 5, S56: 5, S57: 5, S58: 5, S59: 5 }], ['some', 'sam', { S52: 1, S53: 2, S55: 3, S58: 5, S59: 5 }], ['all', 'sam', { S54: 1 }], ['chloe', 'chloe', { S54: 2, S55: 1 }]];
+  for (const [name, who, wrong] of CASES) for (const z of SIZES) for (const story of ['on', 'off']) {
+    if (story === 'off' && z !== SIZES[1]) continue; const id = [name, z[0], story].join('-');
+    p = await open('?as=' + who + '&story=' + story + '#topic/7', z); const before = await p.evaluate(() => Object.fromEntries(Stu.starsOf(7).map(s => [s.id, Stu.life()[s.id].stage])));
+    if (name === 'none' || name === 'chloe') { await shot(p, id + '-topic'); await p.click('[data-act=diagnostic]'); await shot(p, id + '-ask'); await p.keyboard.press('Escape'); }
+    await start(p); const count = await take(p, wrong, name === 'some' ? k => k < 14 && shot(p, id + '-q' + k) : null);
+    await shot(p, id + '-end');
+    const r = await p.evaluate(() => ({ rows: Stu.mine.results.filter(x => x.kind === 'Diagnostic test'), L: Object.fromEntries(Stu.starsOf(7).map(s => [s.id, Stu.life()[s.id].stage])), start: Stu.start(7), text: document.querySelector('#page').innerText, known: [...document.querySelectorAll('.sd a')].map(a => a.hash.slice(6)), kept: Stu.mine.diagnostic, info: Diagnostic.info(7) }));
+    r.rows.forEach(x => { const w = Math.min(2, wrong[x.star] || 0); assert.equal(x.of - x.got, w, x.star); assert.equal(r.L[x.star], w === 0 ? 3 : w === 1 ? Math.max(2, before[x.star]) : before[x.star]); assert.ok(x.asked.every(a => a.length === 2)); });
+    Object.keys(before).forEach(s => assert.ok(r.L[s] >= before[s])); assert.deepEqual(r.kept, {}); assert.equal(r.info, null);
+    if (name === 'none') { assert.equal(count, 18); assert.equal(r.start, 'S51'); assert.ok(!/0\/|know/.test(r.text), r.text); }
+    else assert.ok(r.start ? !r.known.includes(r.start) : true);
+    await p.click('.end .line'); await p.waitForSelector('.four'); await shot(p, id + '-after'); assert.ok(await p.$('a[href="#diagnostic/7"]'));
+    if (r.start) assert.match(await p.innerText('.tr.first'), /Learn/);
+    await p.goto(BASE + '#home'); await shot(p, id + '-home'); await p.context().close();
+  }
+  ok('every ending at five sizes, story on and off: stars only ever go up');
+  p = await open('?as=sam#topic/1', SIZES[0]); assert.equal(await p.$('[data-act=diagnostic]'), null); ok('only Radioactivity has one so far');
+  assert.deepEqual(errors, []); ok('no errors on any page'); await b.close(); console.log(n + ' passed');
+})().catch(e => { console.error(e); process.exit(1); });

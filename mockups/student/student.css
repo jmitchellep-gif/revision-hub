@@ -244,3 +244,9 @@ ul.big div{display:flex;align-items:center;gap:18px;min-height:76px;padding:8px 
 /* the galaxy: the night-sky page fills the screen under the menu */
 .gal iframe{display:block;width:100%;height:calc(100dvh - var(--bar));border:0;background:var(--night-bg)}
 .ch .quiet{margin:2px 0 -6px -14px;font-size:17px;min-height:44px}
+
+/* the diagnostic test: its start and its ending */
+.facts{font-size:19px;line-height:28px;display:grid;gap:10px;max-width:520px}.facts li{padding-left:22px;position:relative}.facts li:before{content:"";position:absolute;left:2px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--lt-main)}
+.ft .say .quiet{margin-left:-14px}.ft:has([data-act=later]){align-items:center}
+.diag .ors{margin-top:16px}.diag .solo .mn{max-width:560px;padding-right:0}
+@media(min-width:1001px){.diag .dn:has(.two){grid-template-columns:36fr 64fr}.pts.two{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.pts.two li:nth-child(2){border-top:0}.pts.two li>*{height:100%}}

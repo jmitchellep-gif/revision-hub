@@ -36,14 +36,22 @@ window.Stu = (function () {
   function date(t) { var x = new Date(t + 8 * 3600000); return WD[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MON[x.getUTCMonth()]; }
   function when(t) { var d = CosmosStars.dayOf(Date.now()) - CosmosStars.dayOf(t); return d === 0 ? 'today' : d === 1 ? 'yesterday' : 'on ' + date(t); }
 
-  /** A star's newest checked result: its last piece, or its last few if one piece has fewer than five answers. */
+  /** A diagnostic test that fell short is left out: it says where to start, and isn't shown as a mark. A star's newest checked result: its last piece, or its last few if one piece has fewer than five answers. */
   function latest(s) {
-    var l = onStar(s).filter(function (r) { return r.auto || r.kind === 'Teacher exam'; }), use = [], n = 0;
+    var l = onStar(s).filter(function (r) { return r.kind === CosmosStars.DIAGNOSTIC ? CosmosStars.passedDiagnostic(r) : r.auto || r.kind === 'Teacher exam'; }), use = [], n = 0;
     for (var i = l.length - 1; i >= 0 && n < J.star; i--) { use.push(l[i]); n += l[i].of; }
     if (!use.length) return { state: 'none' };
     var x = sum(use); return { state: x.of >= J.star ? 'judged' : 'early', pct: x.pct, answers: x.of, t: use[0].t };
   }
-  function lastCheck(s) { return onStar(s).filter(function (r) { return r.kind === 'Star check'; }).pop(); }
+  function lastCheck(s) { return onStar(s).filter(function (r) { return r.kind === 'Star check' || r.kind === CosmosStars.DIAGNOSTIC && r.of >= RULES.diagnostic.each; }).pop(); }
+  /** Stars whose newest result is a diagnostic test that fell short: unlit ones first, then in course order. start = the one to begin with. */
+  function shorts(t) {
+    var L = life(), l = starsOf(t).filter(function (s) { var r = onStar(s.id).pop(); return r && r.kind === CosmosStars.DIAGNOSTIC && !CosmosStars.passedDiagnostic(r); }).map(function (s) { return s.id; });
+    return l.filter(function (s) { return L[s].stage < 2; }).concat(l.filter(function (s) { return L[s].stage >= 2; }));
+  }
+  function start(t) { return shorts(t)[0]; }
+  /** Learn it, or check it once it has been learnt since the test. */
+  function lesson(s) { return task(mine.learned[s] > onStar(s).pop().t ? 'check' : 'learn', s); }
   /** A topic's four measures. */
   function topic(t) {
     var st = starsOf(t), L = life(), ids = {}, lv = []; st.forEach(function (s) { ids[s.id] = 1; if (L[s.id].level) lv.push(L[s.id].level); });
@@ -94,7 +102,7 @@ window.Stu = (function () {
     return { kind: 'improve', star: w.star, title: point(w.pt), why: 'You lost ' + (w.of === 1 ? 'the mark' : w.lost + ' of ' + w.of + ' marks') + ' here ' + when(w.t), len: '5 steps · ' + mins(5), btn: 'Improve this now', run: { type: 'improve', star: w.star, pt: w.pt, missed: w.missed }, or: 'Or improve ' + point(w.pt) };
   }
   function tasks() {
-    var out = [], L = life(), held = Run.held();
+    var out = [], L = life(), held = Run.held(true);
     if (held) out.push({ kind: 'held', star: held.star, title: Run.title(held), why: (held.type === 'learn' || held.type === 'improve' ? 'Step ' : 'Question ') + (held.pos + 1) + ' of ' + held.steps.length, len: '', btn: 'Carry on', resume: true, or: '' });
     if (!mine.target) { out.push({ kind: 'target', title: 'Set your target grade', why: 'It sets the mark that ' + (story ? 'lights a star' : 'counts as getting there'), len: '', btn: 'Choose a grade', act: 'target', or: 'Or set your target grade' }); }
     if (!Object.keys(mine.ratings).length) out.push({ kind: 'rate', title: 'Rate your confidence in Forces', why: starsOf(1).length + ' ' + W.star(2) + ' · ' + mins(2), len: '', btn: 'Start rating', go: '#rate/1', or: 'Or rate Forces' });
@@ -107,7 +115,7 @@ window.Stu = (function () {
     mine.weak.slice(0, 1).forEach(function (w) { out.push(improve(w)); });
     var steps = CosmosStars.nextSteps(STARS, L, Date.now()), rev = steps.filter(function (x) { return x.kind === 'review'; });
     if (rev.length === 3) out.push({ kind: 'mixed', title: 'Mixed review', why: rev.map(function (x) { return name(x.star); }).join(', '), len: questions(15), pass: '4/5 on each ' + (story ? 'star restores it' : 'keeps it strong'), btn: 'Start the review', run: { type: 'mixed', stars: rev.map(function (x) { return x.star; }) }, or: 'Or do a mixed review' });
-    steps.forEach(function (x) { if (!(rev.length === 3 && x.kind === 'review')) out.push(task(x.kind !== 'review' && x.kind !== 'exam' && L[x.star].level && L[x.star].level <= 2 && !L[x.star].tries && !mine.learned[x.star] ? 'learn' : x.kind, x.star, x.why)); });
+    steps.forEach(function (x) { var first = /^(learn|check|confirm)$/.test(x.kind) && start(by[x.star].t); if (first) return out.push(lesson(first)); if (!(rev.length === 3 && x.kind === 'review')) out.push(task(x.kind !== 'review' && x.kind !== 'exam' && L[x.star].level && L[x.star].level <= 2 && !L[x.star].tries && !mine.learned[x.star] ? 'learn' : x.kind, x.star, x.why)); });
     var seen = {};
     return out.filter(function (x) { var k = x.star || x.kind; if (seen[k]) return false; seen[k] = 1; return true; });
   }
@@ -132,7 +140,7 @@ window.Stu = (function () {
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
     save: save, life: life, latest: latest, lastCheck: lastCheck, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target,
-    tasks: tasks, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, load: load, LEARN: LEARN,
+    tasks: tasks, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, load: load, LEARN: LEARN,
     setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };
 })();
