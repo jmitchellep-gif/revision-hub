@@ -217,7 +217,7 @@
     return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + num(it.answer) + ' ' + it.unit : '')) +
       (it.type === 'num' && wrongUnit(it, a) ? '<p class="say">The unit is ' + esc(it.unit) + ', not ' + esc(readAns(a, it.unit).typed) + '.</p>' : '') +
       (it.type === 'choice' && !ok && !it.spot ? '<p class="say">' + nb(it.opts.find(o => o.k === a).why) + '.</p>' : '') +
-      '<p class="say">' + nb(say) + '</p>';
+      (!ok && it.type === 'choice' && !it.spot ? '' : '<p class="say">' + nb(say) + '</p>');   // a wrong pick gets one sentence, its slip; the figure shows the right reading
   }
   function itemBody(it, j, feedback) { return it.type === 'num' ? numBody(it, j, feedback) : choiceBody(it, j, feedback); }
 

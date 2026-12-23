@@ -13,6 +13,7 @@
 //            at least 15 px as shown on screen (a figure shrunk on a phone shrinks its text)
 //   marker   an arrow's tip (.g-mark) is within 3 px of its axis; its letter sits on the grid side
 //   title    an axis title (.g-title) is centred on its axis within 3 px
+//   equation an equation never wraps: no line break next to an operator, one word from one, or between a number and its unit
 //   equals   every = in a block of working (.work or data-check="working", the = in .weq; Spot the error .eqs) lines up within 1.5 px
 //   fit      no sideways scroll; nothing clipped; nothing past the right edge; text never on top of other text; graph text
 //            never cut off by the figure's edge; a working label never wraps. Text that can't be seen (the back of a flip card,
@@ -183,6 +184,27 @@ async function audit() {
   for (const [a, b] of pairs.slice(0, 200)) if (await seen(a) && await seen(b)) bad.push('fit: text "' + txt(a) + '" overlaps "' + txt(b) + '"');
   for (const el of clipped.slice(0, 200)) if (await seen(el)) bad.push('fit: clipped "' + txt(el) + '" (' + el.scrollWidth + ' > ' + el.clientWidth + ')');
   pe.remove(); scrollTo(0, y0);
+  // an equation never breaks across lines, at any width (John, 15, 16 and 23 Dec: "any equations always must be on one
+  // line"). A line break is in an equation when an operator sits next to it, or one word away (the number or name it
+  // joins), or it parts a number from its unit.
+  const OPS = /^[=+−×÷→≈<>≤≥-]$/, NUMB = /^\(?[−-]?\d[\d.,]*\)?[.,]?$/, UNIT = /^(?:[a-zA-Zµμ°Ω%]{1,4}(?:\/[a-zA-Z]{1,3})?|°C|m\/s²?|kg|kPa)[.,;:)]?$/;
+  const wk2 = document.createTreeWalker(main, NodeFilter.SHOW_TEXT); let tn;
+  while ((tn = wk2.nextNode())) {
+    const tx = tn.data; if (!/[=+−×÷→]|\d \S/.test(tx) || tn.parentElement.closest('svg, script, style, textarea') || !vis(tn.parentElement)) continue;
+    const toks = []; tx.replace(/\S+/g, (w, at) => { toks.push({ w, at }); return w; });
+    if (toks.length < 2) continue;
+    const top = i => { const R = document.createRange(); R.setStart(tn, toks[i].at); R.setEnd(tn, toks[i].at + 1); const q = R.getClientRects()[0]; return q ? q.top : null; };
+    let prev = top(0);
+    for (let i = 1; i < toks.length; i++) {
+      const t = top(i); if (t == null || prev == null) { prev = t; continue; }
+      if (t > prev + 4) {   // the line breaks between token i-1 and token i
+        const w = k => (toks[k] ? toks[k].w : ''), op = k => OPS.test(w(k).replace(/[(),.]/g, ''));
+        if (op(i - 1) || op(i) || op(i - 2) || op(i + 1) || (NUMB.test(w(i - 1)) && UNIT.test(w(i)))) {
+          bad.push('equation: breaks across lines at "' + toks.slice(Math.max(0, i - 3), i).map(o => o.w).join(' ') + ' | ' + toks.slice(i, i + 3).map(o => o.w).join(' ') + '"'); break; }
+      }
+      prev = t;
+    }
+  }
   // equals line up: measured on the = glyph itself, not its box
   const glyphX = e => { const r = textRect(e); return (r.left + r.right) / 2; };
   for (const w of main.querySelectorAll('.work, [data-check=working]')) {
@@ -263,9 +285,9 @@ if (require.main === module) (async () => {
     const page = 'file://' + path.join(__dirname, 'check-page-selftest.html');
     const found = await checkPage(page, { sizes: [[1180, 700]], out: '/tmp/check-page-selftest',
       steps: async (p, shot, ctx) => { await shot('page'); const a = await ctx.pos('#mover'); await p.click('#reveal'); await ctx.same('reveal', a, '#mover'); } });
-    const kinds = ['size:', 'marker:', 'title:', 'equals:', 'fit: page scrolls', 'fit: clipped', 'fit: text', 'figure: graph is', 'figure: small squares', 'cut off at the edge', 'label wraps', 'below its numbers', 'needs scrolling'];
+    const kinds = ['size:', 'marker:', 'title:', 'equals:', 'equation: breaks', 'fit: page scrolls', 'fit: clipped', 'fit: text', 'figure: graph is', 'figure: small squares', 'cut off at the edge', 'label wraps', 'below its numbers', 'needs scrolling'];
     const missed = kinds.filter(k => !found.some(f => f.includes(k)));
-    if (found.some(f => /Back of a flip card|Hidden hover name|Hidden text drawn|scroll box|More scrolled|"234" overlaps/.test(f))) missed.push('(false alarm on something that cannot be seen)');
+    if (found.some(f => /Back of a flip card|Hidden hover name|Hidden text drawn|scroll box|More scrolled|"234" overlaps|plain words/.test(f))) missed.push('(false alarm on something that cannot be seen)');
     if (!found.some(f => f.includes('the commit button'))) missed.push('a Commit button below the first screen');
     if (!found.some(f => f.includes('outline of a selected box touches "Right beside'))) missed.push('a focus outline touching text');
     if (!found.some(f => f.includes('moved: "#mover"'))) missed.push('text that moves on answering');

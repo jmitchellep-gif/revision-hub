@@ -162,7 +162,7 @@
   window.COSMOS_RUNG = window.COSMOS_RUNG || {};
   window.COSMOS_RUNG['8.3'] = {
     id: '8.3', name: 'Read the scale', topic: '8', mk: 'I', point: 'S2.6',
-    rule: 'One small square = one big square ÷ number of small squares',
+    rule: 'To find one small square, divide one big square by the number of small squares in it.',
     hook: 'Count the gaps, not the lines.',
     how: {
       q: 'What is the current at P?',

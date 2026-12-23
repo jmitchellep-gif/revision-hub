@@ -46,6 +46,10 @@
   <div class="box"><input type="text" aria-label="Roomy box" style="outline:3px solid #06c;outline-offset:2px;font-size:18px"><span style="font-size:18px;margin-left:24px">Well clear of the box</span></div>
   <div class="box"><p id="reveal-to" style="font-size:18px;margin:0"></p><p id="mover" style="font-size:18px;margin:0">Text that moves</p>
     <button id="reveal" style="font-size:18px" onclick="document.getElementById('reveal-to').textContent='A line that appears above'">Reveal</button></div>
+  <div class="box" style="width:150px;font-size:18px">So P is 0.5 + (6 × 0.05) = 0.8 A here</div>
+    <!-- an equation wrapped across lines: must be reported -->
+  <div class="box" style="width:150px;font-size:18px">A long sentence of plain words with no sums that wraps</div>
+    <!-- must NOT be reported: ordinary words may wrap -->
   <div class="wide"></div>
   <div style="height:900px"></div>
   <textarea aria-label="Answer">Written answer box</textarea>
