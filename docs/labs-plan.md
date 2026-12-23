@@ -16,6 +16,37 @@ Marks are the released exam marks tagged to each topic's stars in `data/exam/par
 | 5 | Magnetism and electromagnetism | 424 | Not started | Transformers alone carry 125 marks |
 | 6 | Astrophysics | 398 | Two stars covered by the Forces Lab | Fewest marks |
 
+## The standard for every new lab
+
+John, 23 Dec 2026: his Radioactivity Lab (version 39, live at `sims/radioactivity-lab.html`) is the model. "That's the overall layout we're going to use, and that's the expected level of quality." The labs need not share its look, and need not be dark. The list below is Claude's reading of what makes it good. Check a new lab against it, side by side, before John sees it.
+
+**Layout**
+- Title and the Physics and level menus top left. Explore, Learn and Check across the top. Sections down the left.
+- One large stage, about two thirds of the width, with a run bar above it: speed, time, one gold button, Reset.
+- A panel on the right for the words: numbered idea cards in Explore, the step in Learn, the question in Check.
+
+**The experiment**
+- It is big, and it looks like the real thing. Settings sit on or beside what they change.
+- Every setting changes something a student can see. Numbers are real, with real randomness where the physics has it.
+- Graphs are large, draw live, have small squares and can be clicked to read a value. Earlier runs stay in grey, with a key and a way to clear them.
+- What happens in the picture and on the graph is linked: click one and the other shows the same moment.
+
+**Learn**
+- Each step goes: do one thing, look, answer. The thing to press glows and the rest goes quiet.
+- The look comes before the question, with the experiment in view, and Look again goes back to it.
+- Feedback names the student's answer, says why it was wrong, then gives the idea in two or three lines.
+- Steps vary: choose, type a number (two tries), drag, plot, set up a run. Each one builds on the last.
+- Easier has smaller steps, worked examples and simple numbers. It is not Standard with fewer questions.
+
+**Check**
+- Ten questions, some on a picture or graph and some that use the experiment, with Stuck?, Pass and a score.
+- Each wrong option is a mistake students really make, with its own feedback.
+- Nothing on the screen gives the answer away: not the settings, the other graph or the title.
+
+**Ours to add** (John's rules since version 39): students record and plot for themselves (22 Dec); working goes formula, numbers, answer, with the = signs in line; text is 16 px or more; nobody scrolls to answer.
+
+First section built to it: Motion graphs, on its own page for now (`sims/motion-lab.html`, `sims/forces/motion.js`). The Forces Lab changes only when John says so.
+
 ## Proposed sections
 
 - **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19, built); Charge and energy (S13, S14, S20, built); LDRs and thermistors (S17); Static electricity (S70 to S72, Physics only); Mains safety (S21).

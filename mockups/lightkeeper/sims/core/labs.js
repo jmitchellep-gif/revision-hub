@@ -1535,7 +1535,7 @@ new MutationObserver(() => { if(!fitPopQ){ fitPopQ = true; requestAnimationFrame
 const TEACH = {}; /* {section: {step number: text}}, filled in by each section */
 /* attach the teach text to each step */
 { const f0 = addLearnDg; addLearnDg = function(id, steps){ const st = f0(id, steps); const T = TEACH[id]; if(T && !(app.sim && lvlFor(app.sim, 'learn') === 'easy')) st.forEach((x, i) => { const t = T[i + 1]; if(t && !x.dd){ x.teach = t; if(x.pred) x.pred.tag = 'Quick check'; } }); return st; }; }
-const tStep = st => !!(st && st.teach && !st.dd && !st.name);
+const tStep = st => !!(!LAB.lookFirst && st && st.teach && !st.dd && !st.name);
 const tPred = st => tStep(st) && !!st.pred;
 { const st = document.createElement('style'); st.textContent = `
 #lqpop .qbox .tch{font-size:1.08rem;line-height:1.5;margin:6px 0 10px}

@@ -314,3 +314,15 @@ John: "I don't love these icons that we've got, but as a placeholder for now, ye
 | Image | Used for | What it is now | What the final art should show |
 | --- | --- | --- | --- |
 | `mockups/teacher/art/forces.webp`, `electricity.webp`, `waves.webp`, `energy.webp`, `matter.webp`, `magnetism.webp`, `radioactivity.webp`, `astrophysics.webp` | One icon per topic: above the columns on the class page, on the topic heading and on a student's topic cards | ChatGPT's small engraved instruments: scales, circuit, prism, pendulum, particle boxes, magnet, nucleus, telescope | A new set of 8 in one style, clear at 36 px and good at 60 px, on a transparent background. The style is open: John hasn't said what he dislikes about these |
+
+## Motion graphs lab (`mockups/lightkeeper/sims/motion-lab.html`, 23 Dec 2026)
+
+Brief for ChatGPT: `design-collaboration/briefs/2026-12-23-lab-road-art-claude.md`. The car and road view are the trial page's cut-outs, listed above.
+
+| Where | Now | Wanted |
+|---|---|---|
+| Car | Trial cut-out, 415 px wide, wheels don't turn | Car side view, 1200 px, with separate wheels |
+| Scenery | One trial picture, repeated in a mirror, so the observatory shows twice | A far layer and a near layer with edges that join |
+| Road, light gates | Drawn in code | Road surface and a light gate |
+| Booster scene | Booster, tower, arms and sky drawn in code | One picture each |
+| Check: trolley, ramp, falling ball | Drawn in code | One style with the rest, after the lab scenes |
