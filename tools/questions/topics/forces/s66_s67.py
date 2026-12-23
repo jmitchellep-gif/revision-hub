@@ -226,7 +226,7 @@ typed("S66-07", "P1.25", 2,
       accept_if=[["opposite"], ["different", "direction"], ["different", "way"], ["direction", "matters"], ["depends", "direction"],
                  ["has", "direction"], ["momentum", "vector"], ["velocity", "vector"], ["velocities", "vector"], ["it", "vector"], ["its", "vector"],
                  ["velocity", "different"], ["velocities", "different"], ["negative"]],
-      reject_words=["both", "not", "isnt", "arent", "dont", "doesnt", "no", "scalar", "scalars", "speeds", "masses", "faster", "slower", "heavier", "lighter"])
+      reject_words=["both", "not", "isnt", "arent", "dont", "doesnt", "no", "scalar", "scalars", "speeds", "masses", "faster", "slower", "heavier", "lighter"], model="They move in opposite directions")
 
 mcq("S66-08", "P1.25", 1, "In equations, p stands for momentum, m for mass, v for velocity and a for acceleration. Which equation is correct?",
     [o("p = m × v", True),
@@ -738,7 +738,7 @@ typed("S67-15", "P1.26", 1,
       accept_if=[["decrease"], ["decreases"], ["decreased"], ["smaller"], ["less"], ["reduce"], ["reduces"], ["reduced"], ["lower"], ["lowered"],
                  ["goes", "down"], ["falls"], ["drops"], ["lessens"], ["weaker"]],
       reject_words=["zero", "half", "halves", "not", "doesnt", "unchanged", "isnt", "dont"],
-      not_with=["S67-13", "S67-16", "S67-19", "S67-20"])
+      not_with=["S67-13", "S67-16", "S67-19", "S67-20"], model="It decreases")
 
 multi("S67-16", "P1.26", 2,
       "A student explains how an airbag reduces injury to a driver's head in a crash. Which of these points are correct? Choose all that apply.",

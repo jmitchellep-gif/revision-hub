@@ -452,7 +452,7 @@ typed("S75-22", "P4.19", 1, "Wind, sunlight and the tides are renewable energy r
                  ["not", "used", "up"], ["never", "used", "up"], ["wont", "used", "up"], ["limitless"], ["endless"], ["never", "ends"],
                  ["never", "end"], ["isnt", "used", "up"], ["cant", "used", "up"], ["cannot", "used", "up"]],
       reject_words=["recycled", "recycle", "recycling", "reused", "reuse", "reusable", "long", "ages", "eventually", "while", "slowly", "soon"],
-      not_with=["S75-24", "S75-25", "S75-28"])
+      not_with=["S75-24", "S75-25", "S75-28"], model="It will not run out")
 
 typed("S75-23", "P4.19", 1,
       "Burning coal, oil and natural gas in power stations adds to global warming. Name the gas that is mainly responsible.",
@@ -701,3 +701,81 @@ spot("S75-64", "P4.19", 2, "A student compares a gas-fired power station with a 
       o("Natural gas is a renewable fuel, because it is always available when needed.", why="Being available when needed isn't what renewable means. Natural gas will run out, so it is non-renewable.")],
      "Natural gas is a fossil fuel: it took millions of years to form and will run out, so it is non-renewable. Renewable means replaced naturally, as fast as it is used.",
      ["non-renewable", "fossil fuel", "renewable"], practice=True)
+
+
+# =====================================================================
+# Worked working in numeric feedback (23 Dec): formula, substitute, rearrange, answer with unit.
+# _wk adds display fields to each variant; xA is the answer as shown. Field names never repeat a formula's
+# symbols, so a line such as "a = {Fs} ÷ {ms}" is never read as a rearranged formula.
+# =====================================================================
+import math as _wmath
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def _wn(x, p=3):
+    """A worked-working number: p significant figures, standard form when very big or small, 10 000 with a space, − for minus."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wmath.floor(_wmath.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else ("%.*g" % (p, x))
+    if "e" in s:
+        s = ("%f" % float(s)).rstrip("0").rstrip(".")
+    neg, s = s.startswith("-"), s.lstrip("-")
+    ip, _, fp = s.partition(".")
+    if len(ip) > 4:
+        ip = ip[:-3] + " " + ip[-3:]
+    return ("−" if neg else "") + ip + ("." + fp if fp else "")
+
+
+def _wb(x, p=3):
+    """_wn(x), in brackets when it is in standard form."""
+    s = _wn(x, p)
+    return "(" + s + ")" if "×" in s else s
+
+
+def _wk(item_id, fb, fields=None):
+    """Worked working for a numeric item (or its a/b/c split). fb: text, or {"a": .., "b": .., "c": ..}."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        if isinstance(fb, dict) and it["id"][-1] not in fb:
+            continue
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.setdefault("xA", _wn(v["answer"]))
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+
+
+def _f33(v):
+    """Display fields for the renewable percentage: every value in GJ."""
+    t = v["txt"]
+    rows = _wre_33.findall(r"([a-z][a-z ]+?) ([\d ]+?) (GJ|MJ)", t.split(": ", 1)[1])
+    gj = [(k.strip(), float(x.replace(" ", "")) / (1000 if u == "MJ" else 1), x, u) for k, x, u in rows]
+    ren = [r for r in gj if r[0] not in ("coal", "natural gas", "nuclear")]
+    d = {"rl": " + ".join(_wn(r[1]) for r in ren), "Rt": _wn(sum(r[1] for r in ren)),
+         "tl": " + ".join(_wn(r[1]) for r in gj), "T": _wn(sum(r[1] for r in gj))}
+    d["cv"] = ("Change MJ to GJ first (1 GJ = 1000 MJ): " + " and ".join("%s MJ is %s GJ" % (r[2], _wn(r[1])) for r in gj if r[3] == "MJ") + ".\n"
+               if any(r[3] == "MJ" for r in gj) else "")
+    d["xA"] = _wn(v["answer"]) + "%"
+    return d
+
+
+import re as _wre_33
+_R33 = ("{cv}Coal, natural gas and nuclear are non-renewable. Add up the renewable resources.\nRenewable energy = {rl}\nRenewable energy = {Rt} GJ\n"
+        "Total energy = {tl}\nTotal energy = {T} GJ\nPercentage = ({Rt} ÷ {T}) × 100\nPercentage = {xA}")
+_wk("S75-33", _R33, _f33)
+for _it in items:
+    if _it["id"] in ("S75-33a",):
+        _it["feedback"] = (_R33.replace("Coal, natural gas and nuclear are non-renewable. Add up the renewable resources.", "Coal and natural gas are non-renewable.")
+                           .replace("Renewable energy = {rl}\n", ""))
+
+_N34 = "Number of turbines = {Pms} ÷ {pa}\nNumber of turbines = {xA}\nThis is why wind farms need so much space."
+_wk("S75-34", {"a": "Both powers are in MW.\n" + _N34, "b": "{Pcv}" + _N34,
+               "c": "{Pcv}Use the turbine's average output, not its full output.\nAverage output = ({f} ÷ 100) × {ps}\nAverage output = {pa} MW\n" + _N34},
+    lambda v: {"Pms": _sp(v["P"]), "ps": _sp(v["p"]), "pa": _wn(v["p"] * v["f"] / 100.0) if v["f"] != 100 else _sp(v["p"]),
+               "Pcv": ("%s GW is %s MW: 1 GW is 1000 MW.\n" % (_wre_33.search(r"([\d.]+) GW", v["txt"]).group(1), _sp(v["P"]))) if "GW" in v["txt"] else ""})

@@ -323,7 +323,7 @@ typed("S76-15", "P5.9", 2,
       accept_if=[["apart"], ["separate"], ["separates"], ["separating"], ["escape"], ["escapes"], ["bonds"], ["bond"], ["overcome"], ["overcomes"], ["overcoming"], ["away", "each", "other"], ["into", "gas"], ["breaks", "forces"], ["break", "forces"], ["breaking", "forces"], ["spread"], ["spreads"], ["further"], ["potential", "energy"],
                  ["free"], ["frees"], ["evaporate"], ["evaporates"]],
       reject_words=["faster", "speed", "speeds", "quicker", "kinetic", "hotter", "temperature", "expand", "bigger", "slower"],
-      not_with=["S76-13", "S76-14", "S76-17", "S76-18"])
+      not_with=["S76-13", "S76-14", "S76-17", "S76-18"], model="It pulls them apart")
 
 # ---------------- P5.8 heating changes the energy stored: temperature rise or change of state ----------------
 mcq("S76-16", "P5.8", 1, "{th} is heated. The energy stored in it increases. What can this do?",
@@ -988,7 +988,7 @@ typed("S77-24", "P5.14", 2,
                  ["bench", "energy"], ["bench", "heat"], ["table", "energy"], ["table", "heat"], ["bench", "absorbing"], ["table", "absorbing"],
                  ["stop", "cooling"], ["take", "heat"]],
       reject_words=["increase", "increases", "let", "gain", "gained", "gaining", "absorb", "absorbs", "damage", "damaged", "burn", "burning", "safe", "protect", "protects"],
-      not_with=["S77-18", "S77-19"])
+      not_with=["S77-18", "S77-19"], model="To reduce energy losses")
 
 # ---- S77 Spot the error practice ----
 spot("S77-61", "P5.13", 2, "A 2.0 kg aluminium block is given 54 kJ of energy. Specific heat capacity of aluminium = 900 J/kg °C. Its starting temperature is 20 °C. A student calculates its final temperature.",

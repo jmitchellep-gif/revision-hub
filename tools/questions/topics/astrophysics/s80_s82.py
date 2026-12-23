@@ -603,7 +603,7 @@ typed("S81-03", "P8.15", 2, "The Andromeda galaxy is moving towards the Milky Wa
           "nothing": "A moving source changes the observed wavelength. Moving towards us makes it shorter."},
       accept_if=[["shorter"], ["decrease"], ["decreases"], ["smaller"], ["blue"], ["reduced"], ["compressed"], ["squashed"], ["shortened"]],
       reject_words=["longer", "increase", "increases", "red", "not", "same", "stretched", "bigger", "larger"],
-      not_with=["S81-01", "S81-02", "S81-10"])
+      not_with=["S81-01", "S81-02", "S81-10"], model="It gets shorter")
 
 mcq("S81-04", "P8.15", 1, "Light from a distant galaxy is red-shifted. What causes this red-shift?",
     [o("The galaxy is moving away from the Earth.", True),
@@ -914,7 +914,7 @@ typed("S81-27", "P8.17", 2, "Galaxy A is twice as far from the Earth as galaxy B
       accept_if=[["faster"], ["quicker"], ["quickly"], ["rapidly"], ["rapid"], ["speedier"], ["greater", "speed"], ["higher", "speed"], ["greater", "velocity"], ["higher", "velocity"], ["twice", "fast"], ["twice", "speed"], ["twice", "velocity"],
                  ["double", "speed"], ["double", "velocity"], ["double", "fast"]],
       reject_words=["slower", "not", "towards", "same", "less", "lower"],
-      not_with=["S81-21", "S81-22", "S81-23", "S81-28"])
+      not_with=["S81-21", "S81-22", "S81-23", "S81-28"], model="It is moving away faster")
 
 spot("S81-28", "P8.17", 2, "A student describes what astronomers find when they measure red-shift.",
      ["Light from most galaxies is red-shifted.",
@@ -1019,7 +1019,7 @@ typed("S82-03", "P8.13", 1, "The universe has been expanding since the Big Bang.
           "global warming": "Global warming is about the Earth's atmosphere, not the universe. The universe has cooled as it expanded."},
       accept_if=[["decreased"], ["decrease"], ["decreases"], ["cooled"], ["cooler"], ["colder"], ["cool"], ["fallen"], ["fell"], ["dropped"], ["lower"], ["down"], ["reduced"], ["less", "hot"]],
       reject_words=["increased", "increase", "hotter", "warmer", "risen", "not", "same", "warming", "up"],
-      not_with=["S82-02", "S82-05", "S82-62"])
+      not_with=["S82-02", "S82-05", "S82-62"], model="It has decreased")
 
 mcq("S82-04", "P8.13", 1, "About how long ago does the Big Bang theory say the universe began?",
     [o("13.8 billion years ago", True),
@@ -1277,7 +1277,7 @@ typed("S82-20", "P8.18", 2, "{st}",
                  ["receding", "each", "other"], ["spreading"], ["separating"], ["further", "each", "other"], ["distance", "increasing"]],
       reject_words=["not", "towards", "closer", "together", "colliding"],
       not_with=["S82-15", "S82-18", "S82-19", "S82-21", "S82-23", "S82-25"],
-    variants=[{"st": "Red-shift shows that distant galaxies are moving away from us, and the further away they are, the faster they move. What does this tell you the galaxies are doing relative to each other?"}, {"st": "An astronomer in any galaxy would see almost all other galaxies red-shifted, the more distant ones more strongly. What does this tell you the galaxies are doing relative to each other?"}])
+    variants=[{"st": "Red-shift shows that distant galaxies are moving away from us, and the further away they are, the faster they move. What does this tell you the galaxies are doing relative to each other?"}, {"st": "An astronomer in any galaxy would see almost all other galaxies red-shifted, the more distant ones more strongly. What does this tell you the galaxies are doing relative to each other?"}], model="They are moving apart")
 
 mcq("S82-21", "P8.18", 2, "Galaxies are moving apart today. What does this suggest about the universe long ago?",
     [o("All the matter in it was once together at a single point.", True),
@@ -1367,7 +1367,7 @@ typed("S82-36", "P8.13", 2, "{st}", "A short phrase",
       reject_words=["not", "increased", "increase", "denser", "more", "higher", "same"],
       variants=[{"st": "Soon after the Big Bang the universe was extremely dense. As it has expanded, what has happened to its density?"},
                 {"st": "The same matter has been spread through more and more space as the universe expanded. What has happened to the universe's density?"}],
-      not_with=["S82-05", "S82-06", "S82-62"])
+      not_with=["S82-05", "S82-06", "S82-62"], model="It has decreased")
 
 mcq("S82-27", "P8.14", 3, "CMB radiation was given out at much shorter wavelengths than microwaves. Why is it detected as microwaves today?",
     [o("The expansion of the universe has stretched its wavelength.", True),
@@ -1457,7 +1457,7 @@ typed("S82-31", "P8.18", 2, "{st}", "A short phrase",
       reject_words=["not", "bigger", "larger", "greater", "longer", "further", "same", "more", "increasing", "increased"],
       variants=[{"st": "Distant galaxies in every direction show red-shift, and the more distant they are, the larger it is. Compared with today, what were the distances between galaxies like billions of years ago?"},
                 {"st": "Red-shift shows that galaxies are moving apart today. Compared with today, what were the distances between galaxies like billions of years ago?"}],
-      not_with=["S82-20", "S82-24", "S82-22", "S82-21", "S82-08", "S82-37", "S82-23"])
+      not_with=["S82-20", "S82-24", "S82-22", "S82-21", "S82-08", "S82-37", "S82-23"], model="They were smaller")
 
 mcq("S82-34", "P8.18", 3, "{st}",
     [o("Light from distant galaxies is blue-shifted.", True),
@@ -1536,3 +1536,76 @@ for _a, _bs in {"S80-02": ["S80-11", "S80-12"], "S80-14": ["S80-16"], "S80-27": 
                 "S82-09": ["S82-11", "S82-12", "S82-13", "S82-14", "S82-17", "S82-27", "S82-29", "S82-32"],
                 "S82-17": ["S82-27", "S82-29", "S82-32", "S82-10", "S82-16"], "S82-20": ["S82-22", "S82-28"], "S82-31": ["S82-02"]}.items():
     _nw(_a, *_bs)
+
+
+# =====================================================================
+# Worked working in numeric feedback (23 Dec): formula, substitute, rearrange, answer with unit.
+# _wk adds display fields to each variant; xA is the answer as shown. Field names never repeat a formula's
+# symbols, so a line such as "a = {Fs} ÷ {ms}" is never read as a rearranged formula.
+# =====================================================================
+import math as _wmath
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def _wn(x, p=3):
+    """A worked-working number: p significant figures, standard form when very big or small, 10 000 with a space, − for minus."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wmath.floor(_wmath.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else ("%.*g" % (p, x))
+    if "e" in s:
+        s = ("%f" % float(s)).rstrip("0").rstrip(".")
+    neg, s = s.startswith("-"), s.lstrip("-")
+    ip, _, fp = s.partition(".")
+    if len(ip) > 4:
+        ip = ip[:-3] + " " + ip[-3:]
+    return ("−" if neg else "") + ip + ("." + fp if fp else "")
+
+
+def _wb(x, p=3):
+    """_wn(x), in brackets when it is in standard form."""
+    s = _wn(x, p)
+    return "(" + s + ")" if "×" in s else s
+
+
+def _wk(item_id, fb, fields=None):
+    """Worked working for a numeric item (or its a/b/c split). fb: text, or {"a": .., "b": .., "c": ..}."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        if isinstance(fb, dict) and it["id"][-1] not in fb:
+            continue
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.setdefault("xA", _wn(v["answer"]))
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+
+_RS = "Δλ ÷ λ₀ = v ÷ c"
+_C3 = "(3.0 × 10⁸)"
+_F11 = _RS + "\n{Ds} ÷ {L0} = v ÷ " + _C3 + "\n{zs} = v ÷ " + _C3 + "\nv = {zs} × 3.0 × 10⁸\nv = {vm} m/s"
+_DL = "The change in wavelength:\nΔλ = {Ls} − {L0}\nΔλ = {Ds} nm\n"
+_wk("S81-11", {"a": "The reference wavelength is the laboratory value.\n" + _F11, "b": _DL + _F11,
+               "c": _DL + _F11 + "\nThere are 1000 m in 1 km.\nv = ({vm}) ÷ 1000\nv = {xA} km/s"},
+    lambda v: {"Ds": _n(v["D"]), "Ls": _n(v["L"]), "zs": _n(_r(v["D"] / v["L0"])), "vm": _wn(_r(v["D"] / v["L0"] * C)), "xA": _wn(v["answer"])})
+
+_F12 = _RS + "\nΔλ ÷ {L0} = {Vb} ÷ " + _C3 + "\nΔλ ÷ {L0} = {zs}\nΔλ = {zs} × {L0}\nΔλ = {Ds} nm"
+_wk("S81-12", {"a": _F12, "b": _F12 + "\nThe galaxy is moving away, so the wavelength we detect is longer.\nλ = {L0} + {Ds}\nλ = {xA} nm",
+               "c": "{VKs} km/s is {Vs} m/s.\n" + _F12},
+    lambda v: {"Vs": _sf(v["V"], 1), "Vb": "(" + _sf(v["V"], 1) + ")", "VKs": _n(v["VK"]), "zs": _n(_r(v["V"] / C)), "Ds": _n(v["D"]),
+               "xA": _wn(v["L"], 4) if v["answer"] == v["L"] else _n(v["D"])})
+
+_wk("S81-13", "Δλ = {Ls} − {L0}\nΔλ = {Ds} nm\nDivide by the reference (laboratory) wavelength.\nΔλ ÷ λ₀ = {Ds} ÷ {L0}\nΔλ ÷ λ₀ = {xA}\n"
+    "Both wavelengths are in nm, so the answer has no unit.",
+    lambda v: {"Ds": _n(v["D"]), "xA": _n(v["answer"])})
+
+_wk("S81-14", _RS + "\n{Ds} ÷ λ₀ = ({Vs}) ÷ " + _C3 + "\n{Ds} ÷ λ₀ = {zs}\nλ₀ = {Ds} ÷ {zs}\nλ₀ = {xA} nm",
+    lambda v: {"zs": _n(_r(v["V"] / C))})
+
+_wk("S81-26", "The change in wavelength is directly proportional to the distance.\nNumber of times as far = {d2} ÷ {d1}\nNumber of times as far = {ks}\n"
+    "Δλ = {D1s} × {ks}\nΔλ = {xA} nm\nMore distant galaxies move away faster, so their red-shift is larger.",
+    lambda v: {"ks": _n(v["k"]), "D1s": _n(v["D1"]), "xA": _wn(v["answer"])})

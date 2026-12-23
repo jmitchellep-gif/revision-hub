@@ -135,7 +135,7 @@ typed("S1-02", "P1.13", 1, "Both scalar and vector quantities have a size. What 
           "no direction": "That's backwards: a scalar has no direction. A vector has a direction.",
           "mass": "Mass is a scalar quantity. What a vector has extra is a direction."},
       accept_if=[["direction"], ["directions"], ["which", "way"], ["way", "points"], ["way", "acts"], ["way", "goes"], ["way", "moves"], ["heading"]], reject_words=["no", "not", "without", "doesnt", "dont", "only", "irrelevant", "mass", "speed", "unit"],
-      not_with=["S1-01", "S1-14", "S1-19", "S1-13", "S1-21", "S1-28"])
+      not_with=["S1-01", "S1-14", "S1-19", "S1-13", "S1-21", "S1-28"], model="direction")
 
 multi("S1-05", "P1.13", 2, "A skydiver jumps from a plane. Which of these quantities about her fall are vectors? Choose all that apply.",
       [o("Her weight", True), o("Her velocity", True), o("The air resistance on her", True),
@@ -198,7 +198,7 @@ typed("S1-09", "P1.13", 2, "Force is a vector quantity. Name a vector quantity t
           "direction": "Direction is what a vector has, not a quantity. Name a vector that is not a force: velocity or acceleration."},
       accept_if=[["velocity"], ["velocities"], ["acceleration"], ["deceleration"], ["displacement"], ["momentum"], ["field", "strength"]],
       reject_words=["force", "forces", "weight", "friction", "drag", "tension", "thrust", "upthrust", "resistance", "not", "magnitude", "size", "speed", "scalar"],
-      not_with=["S1-26"])
+      not_with=["S1-26"], model="velocity")
 
 typed("S1-10", "P1.13", 2, "Mass is a scalar quantity. Name one other scalar quantity.", "One word or a short phrase",
       ["capacitance", "specific latent heat", "spring constant", "refractive index", "air pressure", "mass density", "magnitude of velocity", "magnitude of acceleration", "period", "distance travelled", "speed of sound", "speed", "distance", "time", "energy", "temperature", "power", "length", "volume", "density", "charge", "area", "work done", "work", "pressure",
@@ -233,7 +233,7 @@ typed("S1-10", "P1.13", 2, "Mass is a scalar quantity. Name one other scalar qua
                  ["current"], ["voltage"], ["potential", "difference"], ["charge"], ["resistance"], ["frequency"], ["wavelength"], ["efficiency"], ["pressure"]],
       reject_words=["force", "forces", "weight", "velocity", "acceleration", "displacement", "momentum", "direction", "air", "frictional", "drag",
                     "north", "south", "east", "west", "upwards", "downwards", "level", "levels", "not", "mass"],
-      not_with=["S1-04"])
+      not_with=["S1-04"], model="speed")
 
 twotier("S1-11", "P1.13", 2, "A car drives round a bend at a steady speed of 10 m/s.",
         "What happens to the car's velocity as it goes round the bend?",
@@ -372,7 +372,7 @@ typed("S1-23", "P1.14", 1, "In which direction does the weight of a ball act?", 
           **{w: "It's the other way round: weight always acts downwards." for w in ["up not down", "upwards not down", "upwards not downwards"]}},
       accept_if=[["down"], ["downwards"], ["downward"], ["towards", "earth"], ["towards", "ground"], ["towards", "floor"], ["to", "ground"], ["to", "floor"], ["centre", "earth"], ["center", "earth"],
                  ["direction", "gravity"], ["gravity", "pulls"]],
-      reject_words=["sideways", "away", "outwards", "horizontally", "both", "either", "all", "sky", "or", "round", "around", "parallel", "up", "upwards", "upward"], not_with=["S1-20", "S1-24"])
+      reject_words=["sideways", "away", "outwards", "horizontally", "both", "either", "all", "sky", "or", "round", "around", "parallel", "up", "upwards", "upward"], not_with=["S1-20", "S1-24"], model="downwards")
 
 twotier("S1-24", "P1.14", 2, "A bag of shopping has a mass of 5 kg and a weight of 50 N.",
         "Which of these two quantities is a vector?",
@@ -930,7 +930,7 @@ typed("S3-13", "P1.3", 2, "The line on a distance-time graph gets steeper and st
                  ["bigger"], ["greater"], ["higher"], ["rising"], ["rises"], ["quicker"]],
       reject_words=["not", "distance", "decreasing", "decreases", "decrease", "slower", "slowing", "down", "constant", "same", "steady", "less", "smaller", "lower", "decelerating",
                     "acceleration", "terminal"],
-      not_with=["S3-02", "S3-09", "S3-23", "S3-18"])
+      not_with=["S3-02", "S3-09", "S3-23", "S3-18"], model="It increases")
 
 spot("S3-14", "P1.3", 2, "The graph shows a scooter's journey. A student works out the scooter's speed between 40 s and 60 s.",
      ["Change in distance = 250 − 100", "= 150 m", "Speed = change in distance ÷ change in time", "= 150 ÷ 60", "= 2.5 m/s"], 3,

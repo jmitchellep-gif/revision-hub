@@ -147,7 +147,7 @@ typed("S43-02", "P5.18", 2, "A sealed tin of gas is moved from a warm room into 
       accept_if=[["slow"], ["slower"], ["slowly"], ["speed", "less"], ["speed", "lower"], ["speed", "decrease"], ["speed", "reduced"], ["speed", "falls"],
                  ["speed", "drops"], ["speed", "down"], ["kinetic", "down"], ["ke", "less"], ["ke", "lower"], ["ke", "decrease"], ["ke", "down"], ["kinetic", "less"], ["kinetic", "lower"], ["kinetic", "decrease"], ["kinetic", "reduced"], ["less", "fast"], ["less", "quickly"]],
       reject_words=["faster", "quicker", "increase", "increases", "vibrate", "vibrates", "vibrating", "no", "stop", "stops", "zero"],
-      not_with=["S43-07"])
+      not_with=["S43-07"], model="They move more slowly")
 
 twotier("S43-03", "P5.18", 2, "A heater gently warms the gas inside a sealed flask.",
         "Which energy stores of the gas molecules does most of the energy go into?",

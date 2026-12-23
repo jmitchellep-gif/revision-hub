@@ -4941,6 +4941,7 @@
     "some",
     "cold"
    ],
+   "model": "There are no particles",
    "use": [
     "check",
     "fix"
@@ -6060,6 +6061,7 @@
      "s": "Air over sunny land is heated and rises."
     }
    ],
+   "model": "It decreases",
    "use": [
     "check",
     "fix"
@@ -12194,7 +12196,10 @@
      "h": 1.5,
      "hs": "1.5 m",
      "hk": 1,
-     "answer": 30
+     "answer": 30,
+     "mkg": "2.0",
+     "hm": "1.5",
+     "xA": "30"
     },
     {
      "obj": "sack of rice",
@@ -12204,7 +12209,10 @@
      "h": 4,
      "hs": "4.0 m",
      "hk": 1,
-     "answer": 2000
+     "answer": 2000,
+     "mkg": "50",
+     "hm": "4.0",
+     "xA": "2000"
     },
     {
      "obj": "ball",
@@ -12214,7 +12222,10 @@
      "h": 2.5,
      "hs": "2.5 m",
      "hk": 1,
-     "answer": 15
+     "answer": 15,
+     "mkg": "0.60",
+     "hm": "2.5",
+     "xA": "15"
     },
     {
      "obj": "crate",
@@ -12224,7 +12235,10 @@
      "h": 12,
      "hs": "12 m",
      "hk": 1,
-     "answer": 9000
+     "answer": 9000,
+     "mkg": "75",
+     "hm": "12",
+     "xA": "9000"
     },
     {
      "obj": "bag of flour",
@@ -12234,7 +12248,10 @@
      "h": 0.8,
      "hs": "0.80 m",
      "hk": 1,
-     "answer": 9.6
+     "answer": 9.6,
+     "mkg": "1.2",
+     "hm": "0.80",
+     "xA": "9.6"
     },
     {
      "obj": "small car",
@@ -12244,10 +12261,13 @@
      "h": 6,
      "hs": "6.0 m",
      "hk": 1,
-     "answer": 48000
+     "answer": 48000,
+     "mkg": "800",
+     "hm": "6.0",
+     "xA": "48 000"
     }
    ],
-   "feedback": "GPE = m × g × h: mass in kg × 10 N/kg × height in m gives joules.",
+   "feedback": "GPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {xA} J",
    "key_terms": [
     "gravitational potential energy",
     "gravitational field strength"
@@ -12292,7 +12312,10 @@
      "h": 1.6,
      "hs": "1.6 m",
      "hk": 1,
-     "answer": 4
+     "answer": 4,
+     "mkg": "0.25",
+     "hm": "1.6",
+     "xA": "4"
     },
     {
      "obj": "mug",
@@ -12302,7 +12325,10 @@
      "h": 2.2,
      "hs": "2.2 m",
      "hk": 1,
-     "answer": 8.8
+     "answer": 8.8,
+     "mkg": "0.4",
+     "hm": "2.2",
+     "xA": "8.8"
     },
     {
      "obj": "pear",
@@ -12312,7 +12338,10 @@
      "h": 1.5,
      "hs": "1.5 m",
      "hk": 1,
-     "answer": 1.2
+     "answer": 1.2,
+     "mkg": "0.08",
+     "hm": "1.5",
+     "xA": "1.2"
     },
     {
      "obj": "pot plant",
@@ -12322,7 +12351,10 @@
      "h": 3,
      "hs": "3.0 m",
      "hk": 1,
-     "answer": 18
+     "answer": 18,
+     "mkg": "0.6",
+     "hm": "3.0",
+     "xA": "18"
     },
     {
      "obj": "toy",
@@ -12332,7 +12364,10 @@
      "h": 2.5,
      "hs": "2.5 m",
      "hk": 1,
-     "answer": 3
+     "answer": 3,
+     "mkg": "0.12",
+     "hm": "2.5",
+     "xA": "3"
     },
     {
      "obj": "hen's egg",
@@ -12342,10 +12377,13 @@
      "h": 4,
      "hs": "4.0 m",
      "hk": 1,
-     "answer": 2
+     "answer": 2,
+     "mkg": "0.05",
+     "hm": "4.0",
+     "xA": "2"
     }
    ],
-   "feedback": "GPE = m × g × h, with the mass in kg. 1 g is 0.001 kg, so divide the grams by 1000 first.",
+   "feedback": "{ms} is {mkg} kg.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {xA} J",
    "key_terms": [
     "gravitational potential energy",
     "gravitational field strength"
@@ -12390,7 +12428,10 @@
      "h": 40,
      "hs": "40 cm",
      "hk": 0.01,
-     "answer": 1.2
+     "answer": 1.2,
+     "mkg": "0.3",
+     "hm": "0.4",
+     "xA": "1.2"
     },
     {
      "obj": "bag of rice",
@@ -12400,7 +12441,10 @@
      "h": 80,
      "hs": "80 cm",
      "hk": 0.01,
-     "answer": 4
+     "answer": 4,
+     "mkg": "0.5",
+     "hm": "0.8",
+     "xA": "4"
     },
     {
      "obj": "cup",
@@ -12410,7 +12454,10 @@
      "h": 35,
      "hs": "35 cm",
      "hk": 0.01,
-     "answer": 0.7
+     "answer": 0.7,
+     "mkg": "0.2",
+     "hm": "0.35",
+     "xA": "0.7"
     },
     {
      "obj": "dictionary",
@@ -12420,7 +12467,10 @@
      "h": 60,
      "hs": "60 cm",
      "hk": 0.01,
-     "answer": 4.5
+     "answer": 4.5,
+     "mkg": "0.75",
+     "hm": "0.6",
+     "xA": "4.5"
     },
     {
      "obj": "phone",
@@ -12430,7 +12480,10 @@
      "h": 40,
      "hs": "40 cm",
      "hk": 0.01,
-     "answer": 0.6
+     "answer": 0.6,
+     "mkg": "0.15",
+     "hm": "0.4",
+     "xA": "0.6"
     },
     {
      "obj": "jar of honey",
@@ -12440,10 +12493,13 @@
      "h": 50,
      "hs": "50 cm",
      "hk": 0.01,
-     "answer": 4.5
+     "answer": 4.5,
+     "mkg": "0.9",
+     "hm": "0.5",
+     "xA": "4.5"
     }
    ],
-   "feedback": "GPE = m × g × h, with the mass in kg and the height in m.\n1 g = 0.001 kg\n1 cm = 0.01 m",
+   "feedback": "{ms} is {mkg} kg and {hs} is {hm} m.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {xA} J",
    "key_terms": [
     "gravitational potential energy",
     "gravitational field strength"
@@ -12488,7 +12544,11 @@
      "m": 20,
      "ms": "20 kg",
      "mk": 1,
-     "answer": 3
+     "answer": 3,
+     "EJ": "600",
+     "mkg": "20",
+     "mg": "200",
+     "xA": "3"
     },
     {
      "obj": "suitcase",
@@ -12498,7 +12558,11 @@
      "m": 24,
      "ms": "24 kg",
      "mk": 1,
-     "answer": 5
+     "answer": 5,
+     "EJ": "1200",
+     "mkg": "24",
+     "mg": "240",
+     "xA": "5"
     },
     {
      "obj": "bucket of water",
@@ -12508,7 +12572,11 @@
      "m": 1.5,
      "ms": "1.5 kg",
      "mk": 1,
-     "answer": 6
+     "answer": 6,
+     "EJ": "90",
+     "mkg": "1.5",
+     "mg": "15",
+     "xA": "6"
     },
     {
      "obj": "bag",
@@ -12518,7 +12586,11 @@
      "m": 0.3,
      "ms": "0.30 kg",
      "mk": 1,
-     "answer": 8
+     "answer": 8,
+     "EJ": "24",
+     "mkg": "0.30",
+     "mg": "3",
+     "xA": "8"
     },
     {
      "obj": "load of bricks",
@@ -12528,7 +12600,11 @@
      "m": 80,
      "ms": "80 kg",
      "mk": 1,
-     "answer": 6
+     "answer": 6,
+     "EJ": "4800",
+     "mkg": "80",
+     "mg": "800",
+     "xA": "6"
     },
     {
      "obj": "toolbox",
@@ -12538,10 +12614,14 @@
      "m": 2.5,
      "ms": "2.5 kg",
      "mk": 1,
-     "answer": 1.4
+     "answer": 1.4,
+     "EJ": "35",
+     "mkg": "2.5",
+     "mg": "25",
+     "xA": "1.4"
     }
    ],
-   "feedback": "GPE = m × g × h. Put the numbers in, then divide the energy by m × g.",
+   "feedback": "GPE = m × g × h\n{EJ} = {mkg} × 10 × h\n{EJ} = {mg} × h\nh = {EJ} ÷ {mg}\nh = {xA} m",
    "key_terms": [
     "gravitational potential energy",
     "height"
@@ -12584,7 +12664,11 @@
      "m": 120,
      "ms": "120 kg",
      "mk": 1,
-     "answer": 30
+     "answer": 30,
+     "EJ": "36 000",
+     "mkg": "120",
+     "mg": "1200",
+     "xA": "30"
     },
     {
      "obj": "crate",
@@ -12594,7 +12678,11 @@
      "m": 75,
      "ms": "75 kg",
      "mk": 1,
-     "answer": 6
+     "answer": 6,
+     "EJ": "4500",
+     "mkg": "75",
+     "mg": "750",
+     "xA": "6"
     },
     {
      "obj": "bag of cement",
@@ -12604,7 +12692,11 @@
      "m": 50,
      "ms": "50 kg",
      "mk": 1,
-     "answer": 4.8
+     "answer": 4.8,
+     "EJ": "2400",
+     "mkg": "50",
+     "mg": "500",
+     "xA": "4.8"
     },
     {
      "obj": "car",
@@ -12614,7 +12706,11 @@
      "m": 1200,
      "ms": "1200 kg",
      "mk": 1,
-     "answer": 10
+     "answer": 10,
+     "EJ": "120 000",
+     "mkg": "1200",
+     "mg": "12 000",
+     "xA": "10"
     },
     {
      "obj": "barrel",
@@ -12624,7 +12720,11 @@
      "m": 45,
      "ms": "45 kg",
      "mk": 1,
-     "answer": 20
+     "answer": 20,
+     "EJ": "9000",
+     "mkg": "45",
+     "mg": "450",
+     "xA": "20"
     },
     {
      "obj": "bike",
@@ -12634,10 +12734,14 @@
      "m": 12,
      "ms": "12 kg",
      "mk": 1,
-     "answer": 15
+     "answer": 15,
+     "EJ": "1800",
+     "mkg": "12",
+     "mg": "120",
+     "xA": "15"
     }
    ],
-   "feedback": "Change kJ to J first: 1 kJ is 1000 J. Then GPE = m × g × h: put the numbers in, then divide the energy by m × g.",
+   "feedback": "{Es} is {EJ} J.\nGPE = m × g × h\n{EJ} = {mkg} × 10 × h\n{EJ} = {mg} × h\nh = {EJ} ÷ {mg}\nh = {xA} m",
    "key_terms": [
     "gravitational potential energy",
     "height"
@@ -12680,7 +12784,11 @@
      "m": 200,
      "ms": "200 g",
      "mk": 0.001,
-     "answer": 1.5
+     "answer": 1.5,
+     "EJ": "3.0",
+     "mkg": "0.2",
+     "mg": "2",
+     "xA": "1.5"
     },
     {
      "obj": "pear",
@@ -12690,7 +12798,11 @@
      "m": 150,
      "ms": "150 g",
      "mk": 0.001,
-     "answer": 0.6
+     "answer": 0.6,
+     "EJ": "0.90",
+     "mkg": "0.15",
+     "mg": "1.5",
+     "xA": "0.6"
     },
     {
      "obj": "book",
@@ -12700,7 +12812,11 @@
      "m": 400,
      "ms": "400 g",
      "mk": 0.001,
-     "answer": 1.6
+     "answer": 1.6,
+     "EJ": "6.4",
+     "mkg": "0.4",
+     "mg": "4",
+     "xA": "1.6"
     },
     {
      "obj": "pen",
@@ -12710,7 +12826,11 @@
      "m": 60,
      "ms": "60 g",
      "mk": 0.001,
-     "answer": 2
+     "answer": 2,
+     "EJ": "1.2",
+     "mkg": "0.06",
+     "mg": "0.6",
+     "xA": "2"
     },
     {
      "obj": "bottle of water",
@@ -12720,7 +12840,11 @@
      "m": 500,
      "ms": "500 g",
      "mk": 0.001,
-     "answer": 2.4
+     "answer": 2.4,
+     "EJ": "12",
+     "mkg": "0.5",
+     "mg": "5",
+     "xA": "2.4"
     },
     {
      "obj": "lemon",
@@ -12730,10 +12854,14 @@
      "m": 90,
      "ms": "90 g",
      "mk": 0.001,
-     "answer": 0.5
+     "answer": 0.5,
+     "EJ": "0.45",
+     "mkg": "0.09",
+     "mg": "0.9",
+     "xA": "0.5"
     }
    ],
-   "feedback": "Change grams to kilograms first: 1 g is 0.001 kg. Then GPE = m × g × h: put the numbers in, then divide the energy by m × g.",
+   "feedback": "{ms} is {mkg} kg.\nGPE = m × g × h\n{EJ} = {mkg} × 10 × h\n{EJ} = {mg} × h\nh = {EJ} ÷ {mg}\nh = {xA} m",
    "key_terms": [
     "gravitational potential energy",
     "height"
@@ -12773,45 +12901,69 @@
      "Es": "240 J",
      "h": 4,
      "hs": "4.0 m",
-     "answer": 6
+     "answer": 6,
+     "EJ": "240",
+     "hm": "4.0",
+     "gh": "40",
+     "xA": "6"
     },
     {
      "E": 1800,
      "Es": "1800 J",
      "h": 2.5,
      "hs": "2.5 m",
-     "answer": 72
+     "answer": 72,
+     "EJ": "1800",
+     "hm": "2.5",
+     "gh": "25",
+     "xA": "72"
     },
     {
      "E": 45,
      "Es": "45 J",
      "h": 1.5,
      "hs": "1.5 m",
-     "answer": 3
+     "answer": 3,
+     "EJ": "45",
+     "hm": "1.5",
+     "gh": "15",
+     "xA": "3"
     },
     {
      "E": 7.2,
      "Es": "7.2 J",
      "h": 0.9,
      "hs": "0.90 m",
-     "answer": 0.8
+     "answer": 0.8,
+     "EJ": "7.2",
+     "hm": "0.90",
+     "gh": "9",
+     "xA": "0.8"
     },
     {
      "E": 13500,
      "Es": "13 500 J",
      "h": 18,
      "hs": "18 m",
-     "answer": 75
+     "answer": 75,
+     "EJ": "13 500",
+     "hm": "18",
+     "gh": "180",
+     "xA": "75"
     },
     {
      "E": 96,
      "Es": "96 J",
      "h": 1.2,
      "hs": "1.2 m",
-     "answer": 8
+     "answer": 8,
+     "EJ": "96",
+     "hm": "1.2",
+     "gh": "12",
+     "xA": "8"
     }
    ],
-   "feedback": "GPE = m × g × h. Put the numbers in, then divide the energy by g × h.",
+   "feedback": "GPE = m × g × h\n{EJ} = m × 10 × {hm}\n{EJ} = m × {gh}\nm = {EJ} ÷ {gh}\nm = {xA} kg",
    "key_terms": [
     "gravitational potential energy",
     "mass"
@@ -13287,7 +13439,11 @@
      "v": 3,
      "ss": "3.0 m/s",
      "vk": 1,
-     "answer": 9
+     "answer": 9,
+     "mkg": "2.0",
+     "vm": "3.0",
+     "v2": "9",
+     "xA": "9"
     },
     {
      "obj": "go-kart",
@@ -13297,7 +13453,11 @@
      "v": 5,
      "ss": "5.0 m/s",
      "vk": 1,
-     "answer": 750
+     "answer": 750,
+     "mkg": "60",
+     "vm": "5.0",
+     "v2": "25",
+     "xA": "750"
     },
     {
      "obj": "ball",
@@ -13307,7 +13467,11 @@
      "v": 12,
      "ss": "12 m/s",
      "vk": 1,
-     "answer": 36
+     "answer": 36,
+     "mkg": "0.50",
+     "vm": "12",
+     "v2": "144",
+     "xA": "36"
     },
     {
      "obj": "car",
@@ -13317,7 +13481,11 @@
      "v": 20,
      "ss": "20 m/s",
      "vk": 1,
-     "answer": 240000
+     "answer": 240000,
+     "mkg": "1200",
+     "vm": "20",
+     "v2": "400",
+     "xA": "240 000"
     },
     {
      "obj": "scooter",
@@ -13327,7 +13495,11 @@
      "v": 5,
      "ss": "5.0 m/s",
      "vk": 1,
-     "answer": 1000
+     "answer": 1000,
+     "mkg": "80",
+     "vm": "5.0",
+     "v2": "25",
+     "xA": "1000"
     },
     {
      "obj": "trolley",
@@ -13337,10 +13509,14 @@
      "v": 3,
      "ss": "3.0 m/s",
      "vk": 1,
-     "answer": 18
+     "answer": 18,
+     "mkg": "4.0",
+     "vm": "3.0",
+     "v2": "9",
+     "xA": "18"
     }
    ],
-   "feedback": "KE = ½ × m × v². Square the speed first, then multiply by the mass and halve.",
+   "feedback": "Square the speed first.\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = ½ × {mkg} × {v2}\nKE = {xA} J",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -13383,7 +13559,11 @@
      "v": 40,
      "ss": "40 m/s",
      "vk": 1,
-     "answer": 48
+     "answer": 48,
+     "mkg": "0.06",
+     "vm": "40",
+     "v2": "1600",
+     "xA": "48"
     },
     {
      "obj": "golf ball",
@@ -13393,7 +13573,11 @@
      "v": 60,
      "ss": "60 m/s",
      "vk": 1,
-     "answer": 81
+     "answer": 81,
+     "mkg": "0.045",
+     "vm": "60",
+     "v2": "3600",
+     "xA": "81"
     },
     {
      "obj": "cricket ball",
@@ -13403,7 +13587,11 @@
      "v": 25,
      "ss": "25 m/s",
      "vk": 1,
-     "answer": 50
+     "answer": 50,
+     "mkg": "0.16",
+     "vm": "25",
+     "v2": "625",
+     "xA": "50"
     },
     {
      "obj": "toy car",
@@ -13413,7 +13601,11 @@
      "v": 1.2,
      "ss": "1.2 m/s",
      "vk": 1,
-     "answer": 0.18
+     "answer": 0.18,
+     "mkg": "0.25",
+     "vm": "1.2",
+     "v2": "1.44",
+     "xA": "0.18"
     },
     {
      "obj": "hockey puck",
@@ -13423,7 +13615,11 @@
      "v": 10,
      "ss": "10 m/s",
      "vk": 1,
-     "answer": 8.5
+     "answer": 8.5,
+     "mkg": "0.17",
+     "vm": "10",
+     "v2": "100",
+     "xA": "8.5"
     },
     {
      "obj": "frisbee",
@@ -13433,10 +13629,14 @@
      "v": 8,
      "ss": "8.0 m/s",
      "vk": 1,
-     "answer": 5.6
+     "answer": 5.6,
+     "mkg": "0.175",
+     "vm": "8.0",
+     "v2": "64",
+     "xA": "5.6"
     }
    ],
-   "feedback": "KE = ½ × m × v², with the mass in kg: 1 g is 0.001 kg. Square the speed before multiplying.",
+   "feedback": "{ms} is {mkg} kg.\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = ½ × {mkg} × {v2}\nKE = {xA} J",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -13479,7 +13679,11 @@
      "v": 72,
      "ss": "72 km/h",
      "vk": 0.2777777777777778,
-     "answer": 240000
+     "answer": 240000,
+     "mkg": "1200",
+     "vm": "20",
+     "v2": "400",
+     "xA": "240 000"
     },
     {
      "obj": "moped",
@@ -13489,7 +13693,11 @@
      "v": 36,
      "ss": "36 km/h",
      "vk": 0.2777777777777778,
-     "answer": 4000
+     "answer": 4000,
+     "mkg": "80",
+     "vm": "10",
+     "v2": "100",
+     "xA": "4000"
     },
     {
      "obj": "car",
@@ -13499,7 +13707,11 @@
      "v": 72,
      "ss": "72 km/h",
      "vk": 0.2777777777777778,
-     "answer": 300000
+     "answer": 300000,
+     "mkg": "1500",
+     "vm": "20",
+     "v2": "400",
+     "xA": "300 000"
     },
     {
      "obj": "van",
@@ -13509,7 +13721,11 @@
      "v": 90,
      "ss": "90 km/h",
      "vk": 0.2777777777777778,
-     "answer": 562500
+     "answer": 562500,
+     "mkg": "1800",
+     "vm": "25",
+     "v2": "625",
+     "xA": "562 500"
     },
     {
      "obj": "racing go-kart",
@@ -13519,7 +13735,11 @@
      "v": 72,
      "ss": "72 km/h",
      "vk": 0.2777777777777778,
-     "answer": 12000
+     "answer": 12000,
+     "mkg": "60",
+     "vm": "20",
+     "v2": "400",
+     "xA": "12 000"
     },
     {
      "obj": "motorbike",
@@ -13529,10 +13749,14 @@
      "v": 108,
      "ss": "108 km/h",
      "vk": 0.2777777777777778,
-     "answer": 180000
+     "answer": 180000,
+     "mkg": "400",
+     "vm": "30",
+     "v2": "900",
+     "xA": "180 000"
     }
    ],
-   "feedback": "KE = ½ × m × v², with the speed in m/s: km/h ÷ 3.6 gives m/s. Square the speed before multiplying.",
+   "feedback": "To change km/h to m/s, divide by 3.6: {ss} is {vm} m/s.\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = ½ × {mkg} × {v2}\nKE = {xA} J",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -13575,7 +13799,12 @@
      "m": 2,
      "ms": "2.0 kg",
      "mk": 1,
-     "answer": 5
+     "answer": 5,
+     "EJ": "25",
+     "mkg": "2.0",
+     "hm": "1",
+     "v2": "25",
+     "xA": "5"
     },
     {
      "obj": "go-kart",
@@ -13585,7 +13814,12 @@
      "m": 50,
      "ms": "50 kg",
      "mk": 1,
-     "answer": 6
+     "answer": 6,
+     "EJ": "900",
+     "mkg": "50",
+     "hm": "25",
+     "v2": "36",
+     "xA": "6"
     },
     {
      "obj": "ball",
@@ -13595,7 +13829,12 @@
      "m": 0.5,
      "ms": "0.50 kg",
      "mk": 1,
-     "answer": 16
+     "answer": 16,
+     "EJ": "64",
+     "mkg": "0.50",
+     "hm": "0.25",
+     "v2": "256",
+     "xA": "16"
     },
     {
      "obj": "toy truck",
@@ -13605,7 +13844,12 @@
      "m": 0.4,
      "ms": "0.40 kg",
      "mk": 1,
-     "answer": 3
+     "answer": 3,
+     "EJ": "1.8",
+     "mkg": "0.40",
+     "hm": "0.2",
+     "v2": "9",
+     "xA": "3"
     },
     {
      "obj": "sledge",
@@ -13615,7 +13859,12 @@
      "m": 8,
      "ms": "8.0 kg",
      "mk": 1,
-     "answer": 7
+     "answer": 7,
+     "EJ": "196",
+     "mkg": "8.0",
+     "hm": "4",
+     "v2": "49",
+     "xA": "7"
     },
     {
      "obj": "scooter",
@@ -13625,10 +13874,15 @@
      "m": 75,
      "ms": "75 kg",
      "mk": 1,
-     "answer": 8
+     "answer": 8,
+     "EJ": "2400",
+     "mkg": "75",
+     "hm": "37.5",
+     "v2": "64",
+     "xA": "8"
     }
    ],
-   "feedback": "KE = ½ × m × v². Put the numbers in, rearrange to find v², then take the square root to get v.",
+   "feedback": "KE = ½ × m × v²\n{EJ} = ½ × {mkg} × v²\n{EJ} = {hm} × v²\nv² = {EJ} ÷ {hm}\nv² = {v2} m²/s²\nTake the square root to find v.\nv = √{v2}\nv = {xA} m/s",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -13671,7 +13925,12 @@
      "m": 800,
      "ms": "800 kg",
      "mk": 1,
-     "answer": 10
+     "answer": 10,
+     "EJ": "40 000",
+     "mkg": "800",
+     "hm": "400",
+     "v2": "100",
+     "xA": "10"
     },
     {
      "obj": "van",
@@ -13681,7 +13940,12 @@
      "m": 1250,
      "ms": "1250 kg",
      "mk": 1,
-     "answer": 12
+     "answer": 12,
+     "EJ": "90 000",
+     "mkg": "1250",
+     "hm": "625",
+     "v2": "144",
+     "xA": "12"
     },
     {
      "obj": "go-kart",
@@ -13691,7 +13955,12 @@
      "m": 60,
      "ms": "60 kg",
      "mk": 1,
-     "answer": 10
+     "answer": 10,
+     "EJ": "3000",
+     "mkg": "60",
+     "hm": "30",
+     "v2": "100",
+     "xA": "10"
     },
     {
      "obj": "car",
@@ -13701,7 +13970,12 @@
      "m": 1200,
      "ms": "1200 kg",
      "mk": 1,
-     "answer": 25
+     "answer": 25,
+     "EJ": "375 000",
+     "mkg": "1200",
+     "hm": "600",
+     "v2": "625",
+     "xA": "25"
     },
     {
      "obj": "small car",
@@ -13711,7 +13985,12 @@
      "m": 800,
      "ms": "800 kg",
      "mk": 1,
-     "answer": 30
+     "answer": 30,
+     "EJ": "360 000",
+     "mkg": "800",
+     "hm": "400",
+     "v2": "900",
+     "xA": "30"
     },
     {
      "obj": "moped",
@@ -13721,10 +14000,15 @@
      "m": 100,
      "ms": "100 kg",
      "mk": 1,
-     "answer": 6
+     "answer": 6,
+     "EJ": "1800",
+     "mkg": "100",
+     "hm": "50",
+     "v2": "36",
+     "xA": "6"
     }
    ],
-   "feedback": "Change kJ to J first (× 1000). Then put the numbers into KE = ½ × m × v², rearrange to find v², and take the square root.",
+   "feedback": "{Es} is {EJ} J.\nKE = ½ × m × v²\n{EJ} = ½ × {mkg} × v²\n{EJ} = {hm} × v²\nv² = {EJ} ÷ {hm}\nv² = {v2} m²/s²\nTake the square root to find v.\nv = √{v2}\nv = {xA} m/s",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -13767,7 +14051,12 @@
      "m": 40,
      "ms": "40 g",
      "mk": 0.001,
-     "answer": 10
+     "answer": 10,
+     "EJ": "2.0",
+     "mkg": "0.04",
+     "hm": "0.02",
+     "v2": "100",
+     "xA": "10"
     },
     {
      "obj": "toy",
@@ -13777,7 +14066,12 @@
      "m": 250,
      "ms": "250 g",
      "mk": 0.001,
-     "answer": 6
+     "answer": 6,
+     "EJ": "4.5",
+     "mkg": "0.25",
+     "hm": "0.125",
+     "v2": "36",
+     "xA": "6"
     },
     {
      "obj": "cricket ball",
@@ -13787,7 +14081,12 @@
      "m": 160,
      "ms": "160 g",
      "mk": 0.001,
-     "answer": 30
+     "answer": 30,
+     "EJ": "72",
+     "mkg": "0.16",
+     "hm": "0.08",
+     "v2": "900",
+     "xA": "30"
     },
     {
      "obj": "ball bearing",
@@ -13797,7 +14096,12 @@
      "m": 20,
      "ms": "20 g",
      "mk": 0.001,
-     "answer": 8
+     "answer": 8,
+     "EJ": "0.64",
+     "mkg": "0.02",
+     "hm": "0.01",
+     "v2": "64",
+     "xA": "8"
     },
     {
      "obj": "golf ball",
@@ -13807,7 +14111,12 @@
      "m": 45,
      "ms": "45 g",
      "mk": 0.001,
-     "answer": 60
+     "answer": 60,
+     "EJ": "81",
+     "mkg": "0.045",
+     "hm": "0.0225",
+     "v2": "3600",
+     "xA": "60"
     },
     {
      "obj": "hockey ball",
@@ -13817,10 +14126,15 @@
      "m": 160,
      "ms": "160 g",
      "mk": 0.001,
-     "answer": 10
+     "answer": 10,
+     "EJ": "8.0",
+     "mkg": "0.16",
+     "hm": "0.08",
+     "v2": "100",
+     "xA": "10"
     }
    ],
-   "feedback": "Change grams to kilograms first (÷ 1000). Then put the numbers into KE = ½ × m × v², rearrange to find v², and take the square root.",
+   "feedback": "{ms} is {mkg} kg.\nKE = ½ × m × v²\n{EJ} = ½ × {mkg} × v²\n{EJ} = {hm} × v²\nv² = {EJ} ÷ {hm}\nv² = {v2} m²/s²\nTake the square root to find v.\nv = √{v2}\nv = {xA} m/s",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -13860,45 +14174,69 @@
      "Es": "45 J",
      "v": 3,
      "vs": "3.0 m/s",
-     "answer": 10
+     "answer": 10,
+     "EJ": "45",
+     "vm": "3.0",
+     "hv2": "4.5",
+     "xA": "10"
     },
     {
      "E": 400,
      "Es": "400 J",
      "v": 4,
      "vs": "4.0 m/s",
-     "answer": 50
+     "answer": 50,
+     "EJ": "400",
+     "vm": "4.0",
+     "hv2": "8",
+     "xA": "50"
     },
     {
      "E": 1.6,
      "Es": "1.6 J",
      "v": 2,
      "vs": "2.0 m/s",
-     "answer": 0.8
+     "answer": 0.8,
+     "EJ": "1.6",
+     "vm": "2.0",
+     "hv2": "2",
+     "xA": "0.8"
     },
     {
      "E": 180000,
      "Es": "180 000 J",
      "v": 15,
      "vs": "15 m/s",
-     "answer": 1600
+     "answer": 1600,
+     "EJ": "180 000",
+     "vm": "15",
+     "hv2": "112.5",
+     "xA": "1600"
     },
     {
      "E": 3.6,
      "Es": "3.6 J",
      "v": 6,
      "vs": "6.0 m/s",
-     "answer": 0.2
+     "answer": 0.2,
+     "EJ": "3.6",
+     "vm": "6.0",
+     "hv2": "18",
+     "xA": "0.2"
     },
     {
      "E": 7.5,
      "Es": "7.5 J",
      "v": 5,
      "vs": "5.0 m/s",
-     "answer": 0.6
+     "answer": 0.6,
+     "EJ": "7.5",
+     "vm": "5.0",
+     "hv2": "12.5",
+     "xA": "0.6"
     }
    ],
-   "feedback": "KE = ½ × m × v². Square the speed, put the numbers in, then rearrange to find m.",
+   "feedback": "KE = ½ × m × v²\n{EJ} = ½ × m × {vm}²\n{EJ} = m × {hv2}\nm = {EJ} ÷ {hv2}\nm = {xA} kg",
    "key_terms": [
     "kinetic energy",
     "mass"
@@ -14213,7 +14551,10 @@
      "p17": 7.225,
      "p18": 8.1,
      "p19": 9.025,
-     "p20": 10.0
+     "p20": 10.0,
+     "Exs": "10",
+     "hv2": "12.5",
+     "xA": "0.8"
     },
     {
      "m": 1.2,
@@ -14242,7 +14583,10 @@
      "p17": 10.8375,
      "p18": 12.15,
      "p19": 13.5375,
-     "p20": 15.0
+     "p20": 15.0,
+     "Exs": "15",
+     "hv2": "12.5",
+     "xA": "1.2"
     },
     {
      "m": 1.6,
@@ -14271,7 +14615,10 @@
      "p17": 14.45,
      "p18": 16.2,
      "p19": 18.05,
-     "p20": 20.0
+     "p20": 20.0,
+     "Exs": "20",
+     "hv2": "12.5",
+     "xA": "1.6"
     },
     {
      "m": 2,
@@ -14300,7 +14647,10 @@
      "p17": 18.0625,
      "p18": 20.25,
      "p19": 22.5625,
-     "p20": 25.0
+     "p20": 25.0,
+     "Exs": "25",
+     "hv2": "12.5",
+     "xA": "2"
     },
     {
      "m": 4,
@@ -14329,10 +14679,13 @@
      "p17": 36.125,
      "p18": 40.5,
      "p19": 45.125,
-     "p20": 50.0
+     "p20": 50.0,
+     "Exs": "50",
+     "hv2": "12.5",
+     "xA": "4"
     }
    ],
-   "feedback": "Take a point you can read exactly, such as the end of the curve: 5 m/s and its kinetic energy. Then m = 2 × KE ÷ v².",
+   "feedback": "Read the end of the curve: at {vx} m/s the kinetic energy is {Exs} J.\nKE = ½ × m × v²\n{Exs} = ½ × m × {vx}²\n{Exs} = m × {hv2}\nm = {Exs} ÷ {hv2}\nm = {xA} kg",
    "key_terms": [
     "kinetic energy",
     "mass"
@@ -14525,7 +14878,13 @@
      "mk": 1,
      "h1": 5,
      "h2": 0,
-     "answer": 100
+     "answer": 100,
+     "mgr": "2.0",
+     "mkg": "2.0",
+     "h1s": "5.0",
+     "h2s": "",
+     "hd": "5.0",
+     "xA": "100"
     },
     {
      "txt": "A 0.50 kg ball falls from rest from a height of 3.2 m.",
@@ -14533,7 +14892,13 @@
      "mk": 1,
      "h1": 3.2,
      "h2": 0,
-     "answer": 16
+     "answer": 16,
+     "mgr": "0.50",
+     "mkg": "0.50",
+     "h1s": "3.2",
+     "h2s": "",
+     "hd": "3.2",
+     "xA": "16"
     },
     {
      "txt": "A 5.0 kg bag falls from rest from a height of 1.8 m.",
@@ -14541,7 +14906,13 @@
      "mk": 1,
      "h1": 1.8,
      "h2": 0,
-     "answer": 90
+     "answer": 90,
+     "mgr": "5.0",
+     "mkg": "5.0",
+     "h1s": "1.8",
+     "h2s": "",
+     "hd": "1.8",
+     "xA": "90"
     },
     {
      "txt": "A 0.20 kg stone falls from rest from a height of 20 m.",
@@ -14549,7 +14920,13 @@
      "mk": 1,
      "h1": 20,
      "h2": 0,
-     "answer": 40
+     "answer": 40,
+     "mgr": "0.20",
+     "mkg": "0.20",
+     "h1s": "20",
+     "h2s": "",
+     "hd": "20",
+     "xA": "40"
     },
     {
      "txt": "A 1.5 kg coconut falls from rest from a height of 2.4 m.",
@@ -14557,7 +14934,13 @@
      "mk": 1,
      "h1": 2.4,
      "h2": 0,
-     "answer": 36
+     "answer": 36,
+     "mgr": "1.5",
+     "mkg": "1.5",
+     "h1s": "2.4",
+     "h2s": "",
+     "hd": "2.4",
+     "xA": "36"
     },
     {
      "txt": "A 60 kg sandbag falls from rest from a height of 2.5 m.",
@@ -14565,10 +14948,16 @@
      "mk": 1,
      "h1": 2.5,
      "h2": 0,
-     "answer": 1500
+     "answer": 1500,
+     "mgr": "60",
+     "mkg": "60",
+     "h1s": "2.5",
+     "h2s": "",
+     "hd": "2.5",
+     "xA": "1500"
     }
    ],
-   "feedback": "With no air resistance, the kinetic energy gained equals the gravitational potential energy lost: KE = m × g × h, where h is the height it falls (mass in kg).",
+   "feedback": "With no air resistance, the kinetic energy gained equals the gravitational potential energy lost.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hd}\nGPE = {xA} J\nSo it has {xA} J of kinetic energy just before it lands.",
    "key_terms": [
     "conservation of energy",
     "gravitational potential energy",
@@ -14609,7 +14998,13 @@
      "mk": 0.001,
      "h1": 1.5,
      "h2": 0,
-     "answer": 3
+     "answer": 3,
+     "mgr": "200",
+     "mkg": "0.2",
+     "h1s": "1.5",
+     "h2s": "",
+     "hd": "1.5",
+     "xA": "3"
     },
     {
      "txt": "A 50 g egg falls from rest from a height of 4.0 m.",
@@ -14617,7 +15012,13 @@
      "mk": 0.001,
      "h1": 4,
      "h2": 0,
-     "answer": 2
+     "answer": 2,
+     "mgr": "50",
+     "mkg": "0.05",
+     "h1s": "4.0",
+     "h2s": "",
+     "hd": "4.0",
+     "xA": "2"
     },
     {
      "txt": "A 400 g book falls from rest from a height of 0.80 m.",
@@ -14625,7 +15026,13 @@
      "mk": 0.001,
      "h1": 0.8,
      "h2": 0,
-     "answer": 3.2
+     "answer": 3.2,
+     "mgr": "400",
+     "mkg": "0.4",
+     "h1s": "0.80",
+     "h2s": "",
+     "hd": "0.80",
+     "xA": "3.2"
     },
     {
      "txt": "A 120 g phone falls from rest from a height of 5.0 m.",
@@ -14633,7 +15040,13 @@
      "mk": 0.001,
      "h1": 5,
      "h2": 0,
-     "answer": 6
+     "answer": 6,
+     "mgr": "120",
+     "mkg": "0.12",
+     "h1s": "5.0",
+     "h2s": "",
+     "hd": "5.0",
+     "xA": "6"
     },
     {
      "txt": "A 650 g plant pot falls from rest from a height of 2.0 m.",
@@ -14641,7 +15054,13 @@
      "mk": 0.001,
      "h1": 2,
      "h2": 0,
-     "answer": 13
+     "answer": 13,
+     "mgr": "650",
+     "mkg": "0.65",
+     "h1s": "2.0",
+     "h2s": "",
+     "hd": "2.0",
+     "xA": "13"
     },
     {
      "txt": "An 80 g toy falls from rest from a height of 1.25 m.",
@@ -14649,10 +15068,16 @@
      "mk": 0.001,
      "h1": 1.25,
      "h2": 0,
-     "answer": 1
+     "answer": 1,
+     "mgr": "80",
+     "mkg": "0.08",
+     "h1s": "1.25",
+     "h2s": "",
+     "hd": "1.25",
+     "xA": "1"
     }
    ],
-   "feedback": "With no air resistance, the kinetic energy gained equals the gravitational potential energy lost: KE = m × g × h, where h is the height it falls (mass in kg).",
+   "feedback": "{mgr} g is {mkg} kg.\nWith no air resistance, the kinetic energy gained equals the gravitational potential energy lost.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hd}\nGPE = {xA} J\nSo it has {xA} J of kinetic energy just before it lands.",
    "key_terms": [
     "conservation of energy",
     "gravitational potential energy",
@@ -14693,7 +15118,13 @@
      "mk": 1,
      "h1": 2,
      "h2": 0.8,
-     "answer": 24
+     "answer": 24,
+     "mgr": "2.0",
+     "mkg": "2.0",
+     "h1s": "2.0",
+     "h2s": "0.80",
+     "hd": "1.2",
+     "xA": "24"
     },
     {
      "txt": "A 0.50 kg ball falls from rest from a window 12 m above the ground and lands on a balcony 2.0 m above the ground.",
@@ -14701,7 +15132,13 @@
      "mk": 1,
      "h1": 12,
      "h2": 2,
-     "answer": 50
+     "answer": 50,
+     "mgr": "0.50",
+     "mkg": "0.50",
+     "h1s": "12",
+     "h2s": "2.0",
+     "hd": "10",
+     "xA": "50"
     },
     {
      "txt": "A 3.0 kg bag falls from rest off a cupboard 1.8 m above the floor and lands on a bed 0.80 m above the floor.",
@@ -14709,7 +15146,13 @@
      "mk": 1,
      "h1": 1.8,
      "h2": 0.8,
-     "answer": 30
+     "answer": 30,
+     "mgr": "3.0",
+     "mkg": "3.0",
+     "h1s": "1.8",
+     "h2s": "0.80",
+     "hd": "1",
+     "xA": "30"
     },
     {
      "txt": "A 0.40 kg ball falls from rest from a ledge 6.5 m above the ground and lands on a wall 1.5 m above the ground.",
@@ -14717,7 +15160,13 @@
      "mk": 1,
      "h1": 6.5,
      "h2": 1.5,
-     "answer": 20
+     "answer": 20,
+     "mgr": "0.40",
+     "mkg": "0.40",
+     "h1s": "6.5",
+     "h2s": "1.5",
+     "hd": "5",
+     "xA": "20"
     },
     {
      "txt": "A 2.5 kg brick falls from rest from a scaffold 15 m above the ground and lands on a roof 3.0 m above the ground.",
@@ -14725,7 +15174,13 @@
      "mk": 1,
      "h1": 15,
      "h2": 3,
-     "answer": 300
+     "answer": 300,
+     "mgr": "2.5",
+     "mkg": "2.5",
+     "h1s": "15",
+     "h2s": "3.0",
+     "hd": "12",
+     "xA": "300"
     },
     {
      "txt": "A 0.25 kg ball falls from rest from a branch 9.0 m above the ground and lands on a shed roof 1.4 m above the ground.",
@@ -14733,10 +15188,16 @@
      "mk": 1,
      "h1": 9,
      "h2": 1.4,
-     "answer": 19
+     "answer": 19,
+     "mgr": "0.25",
+     "mkg": "0.25",
+     "h1s": "9.0",
+     "h2s": "1.4",
+     "hd": "7.6",
+     "xA": "19"
     }
    ],
-   "feedback": "With no air resistance, the kinetic energy gained equals the gravitational potential energy lost: KE = m × g × h, where h is the height it falls (mass in kg).",
+   "feedback": "It falls from {h1s} m down to {h2s} m.\nHeight fallen = {h1s} − {h2s}\nHeight fallen = {hd} m\nWith no air resistance, the kinetic energy gained equals the gravitational potential energy lost.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hd}\nGPE = {xA} J\nSo it has {xA} J of kinetic energy just before it lands.",
    "key_terms": [
     "conservation of energy",
     "gravitational potential energy",
@@ -14776,52 +15237,94 @@
      "ms": "0.40 kg",
      "h": 5,
      "hs": "5.0 m",
-     "answer": 10
+     "answer": 10,
+     "mkg": "0.40",
+     "hm": "5.0",
+     "Ep": "20",
+     "hm_": "0.2",
+     "v2": "100",
+     "xA": "10"
     },
     {
      "m": 2,
      "ms": "2.0 kg",
      "h": 1.8,
      "hs": "1.8 m",
-     "answer": 6
+     "answer": 6,
+     "mkg": "2.0",
+     "hm": "1.8",
+     "Ep": "36",
+     "hm_": "1",
+     "v2": "36",
+     "xA": "6"
     },
     {
      "m": 0.15,
      "ms": "0.15 kg",
      "h": 0.8,
      "hs": "0.80 m",
-     "answer": 4
+     "answer": 4,
+     "mkg": "0.15",
+     "hm": "0.80",
+     "Ep": "1.2",
+     "hm_": "0.075",
+     "v2": "16",
+     "xA": "4"
     },
     {
      "m": 0.6,
      "ms": "0.60 kg",
      "h": 3.2,
      "hs": "3.2 m",
-     "answer": 8
+     "answer": 8,
+     "mkg": "0.60",
+     "hm": "3.2",
+     "Ep": "19.2",
+     "hm_": "0.3",
+     "v2": "64",
+     "xA": "8"
     },
     {
      "m": 1.5,
      "ms": "1.5 kg",
      "h": 20,
      "hs": "20 m",
-     "answer": 20
+     "answer": 20,
+     "mkg": "1.5",
+     "hm": "20",
+     "Ep": "300",
+     "hm_": "0.75",
+     "v2": "400",
+     "xA": "20"
     },
     {
      "m": 0.25,
      "ms": "0.25 kg",
      "h": 7.2,
      "hs": "7.2 m",
-     "answer": 12
+     "answer": 12,
+     "mkg": "0.25",
+     "hm": "7.2",
+     "Ep": "18",
+     "hm_": "0.125",
+     "v2": "144",
+     "xA": "12"
     },
     {
      "m": 3,
      "ms": "3.0 kg",
      "h": 0.45,
      "hs": "0.45 m",
-     "answer": 3
+     "answer": 3,
+     "mkg": "3.0",
+     "hm": "0.45",
+     "Ep": "13.5",
+     "hm_": "1.5",
+     "v2": "9",
+     "xA": "3"
     }
    ],
-   "feedback": "GPE lost = KE gained\nm × g × h = ½ × m × v²\nThe mass cancels, so v² = 2 × g × h, which is 20h. Take the square root.",
+   "feedback": "GPE lost = KE gained\nm × g × h = ½ × m × v²\n{mkg} × 10 × {hm} = ½ × {mkg} × v²\n{Ep} = {hm_} × v²\nv² = {Ep} ÷ {hm_}\nv² = {v2} m²/s²\nTake the square root to find v.\nv = √{v2}\nv = {xA} m/s\nThe mass cancels, so any mass dropped from this height gives the same speed.",
    "key_terms": [
     "conservation of energy",
     "gravitational potential energy",
@@ -14864,52 +15367,87 @@
      "ms": "0.20 kg",
      "v": 6,
      "vs": "6.0 m/s",
-     "answer": 1.8
+     "answer": 1.8,
+     "mkg": "0.20",
+     "vm": "6.0",
+     "Ek_": "3.6",
+     "mg": "2",
+     "xA": "1.8"
     },
     {
      "m": 0.5,
      "ms": "0.50 kg",
      "v": 8,
      "vs": "8.0 m/s",
-     "answer": 3.2
+     "answer": 3.2,
+     "mkg": "0.50",
+     "vm": "8.0",
+     "Ek_": "16",
+     "mg": "5",
+     "xA": "3.2"
     },
     {
      "m": 0.15,
      "ms": "0.15 kg",
      "v": 10,
      "vs": "10 m/s",
-     "answer": 5
+     "answer": 5,
+     "mkg": "0.15",
+     "vm": "10",
+     "Ek_": "7.5",
+     "mg": "1.5",
+     "xA": "5"
     },
     {
      "m": 0.06,
      "ms": "0.060 kg",
      "v": 4,
      "vs": "4.0 m/s",
-     "answer": 0.8
+     "answer": 0.8,
+     "mkg": "0.060",
+     "vm": "4.0",
+     "Ek_": "0.48",
+     "mg": "0.6",
+     "xA": "0.8"
     },
     {
      "m": 0.4,
      "ms": "0.40 kg",
      "v": 12,
      "vs": "12 m/s",
-     "answer": 7.2
+     "answer": 7.2,
+     "mkg": "0.40",
+     "vm": "12",
+     "Ek_": "28.8",
+     "mg": "4",
+     "xA": "7.2"
     },
     {
      "m": 0.25,
      "ms": "0.25 kg",
      "v": 14,
      "vs": "14 m/s",
-     "answer": 9.8
+     "answer": 9.8,
+     "mkg": "0.25",
+     "vm": "14",
+     "Ek_": "24.5",
+     "mg": "2.5",
+     "xA": "9.8"
     },
     {
      "m": 1,
      "ms": "1.0 kg",
      "v": 3,
      "vs": "3.0 m/s",
-     "answer": 0.45
+     "answer": 0.45,
+     "mkg": "1.0",
+     "vm": "3.0",
+     "Ek_": "4.5",
+     "mg": "10",
+     "xA": "0.45"
     }
    ],
-   "feedback": "At the top the ball stops for an instant, so all its kinetic energy has become gravitational potential energy.\n½ × m × v² = m × g × h\nThe mass cancels, so h = v² ÷ 2g, which is v² ÷ 20.",
+   "feedback": "At the top the ball stops for an instant, so all its kinetic energy has become gravitational potential energy.\nKE lost = GPE gained\n½ × m × v² = m × g × h\n½ × {mkg} × {vm}² = {mkg} × 10 × h\n{Ek_} = {mg} × h\nh = {Ek_} ÷ {mg}\nh = {xA} m",
    "key_terms": [
     "conservation of energy",
     "kinetic energy",
@@ -14954,7 +15492,13 @@
      "hk": 1,
      "v": 7,
      "vs": "7.0 m/s",
-     "answer": 11
+     "answer": 11,
+     "mkg": "2.0",
+     "hm": "3.0",
+     "vm": "7.0",
+     "Ep": "60",
+     "Ek_": "49",
+     "xA": "11"
     },
     {
      "obj": "book",
@@ -14966,7 +15510,13 @@
      "hk": 1,
      "v": 8,
      "vs": "8.0 m/s",
-     "answer": 4
+     "answer": 4,
+     "mkg": "0.50",
+     "hm": "4.0",
+     "vm": "8.0",
+     "Ep": "20",
+     "Ek_": "16",
+     "xA": "4"
     },
     {
      "obj": "sack of sand",
@@ -14978,7 +15528,13 @@
      "hk": 1,
      "v": 6,
      "vs": "6.0 m/s",
-     "answer": 210
+     "answer": 210,
+     "mkg": "30",
+     "hm": "2.5",
+     "vm": "6.0",
+     "Ep": "750",
+     "Ek_": "540",
+     "xA": "210"
     },
     {
      "obj": "wooden block",
@@ -14990,7 +15546,13 @@
      "hk": 1,
      "v": 8,
      "vs": "8.0 m/s",
-     "answer": 18
+     "answer": 18,
+     "mkg": "1.0",
+     "hm": "5.0",
+     "vm": "8.0",
+     "Ep": "50",
+     "Ek_": "32",
+     "xA": "18"
     },
     {
      "obj": "crate",
@@ -15002,7 +15564,13 @@
      "hk": 1,
      "v": 5,
      "vs": "5.0 m/s",
-     "answer": 22
+     "answer": 22,
+     "mkg": "4.0",
+     "hm": "1.8",
+     "vm": "5.0",
+     "Ep": "72",
+     "Ek_": "50",
+     "xA": "22"
     },
     {
      "obj": "loaded sledge",
@@ -15014,10 +15582,16 @@
      "hk": 1,
      "v": 15,
      "vs": "15 m/s",
-     "answer": 6125
+     "answer": 6125,
+     "mkg": "70",
+     "hm": "20",
+     "vm": "15",
+     "Ep": "14 000",
+     "Ek_": "7875",
+     "xA": "6125"
     }
    ],
-   "feedback": "Conservation of energy: GPE lost = KE gained + work done against friction.\nSo work against friction = (m × g × h) − (½ × m × v²), with mass in kg and height in m.",
+   "feedback": "GPE lost = KE gained + work done against friction\nFirst the GPE lost:\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Ep} J\nThen the KE gained:\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = {Ek_} J\n{Ep} = {Ek_} + work against friction\nWork against friction = {Ep} − {Ek_}\nWork against friction = {xA} J",
    "key_terms": [
     "conservation of energy",
     "work done",
@@ -15063,7 +15637,13 @@
      "hk": 1,
      "v": 5,
      "vs": "5.0 m/s",
-     "answer": 0.5
+     "answer": 0.5,
+     "mkg": "0.2",
+     "hm": "1.5",
+     "vm": "5.0",
+     "Ep": "3",
+     "Ek_": "2.5",
+     "xA": "0.5"
     },
     {
      "obj": "small block",
@@ -15075,7 +15655,13 @@
      "hk": 1,
      "v": 6,
      "vs": "6.0 m/s",
-     "answer": 0.1
+     "answer": 0.1,
+     "mkg": "0.05",
+     "hm": "2.0",
+     "vm": "6.0",
+     "Ep": "1",
+     "Ek_": "0.9",
+     "xA": "0.1"
     },
     {
      "obj": "block",
@@ -15087,7 +15673,13 @@
      "hk": 1,
      "v": 4,
      "vs": "4.0 m/s",
-     "answer": 0.4
+     "answer": 0.4,
+     "mkg": "0.4",
+     "hm": "0.90",
+     "vm": "4.0",
+     "Ep": "3.6",
+     "Ek_": "3.2",
+     "xA": "0.4"
     },
     {
      "obj": "block of ice",
@@ -15099,7 +15691,13 @@
      "hk": 1,
      "v": 6,
      "vs": "6.0 m/s",
-     "answer": 0.84
+     "answer": 0.84,
+     "mkg": "0.12",
+     "hm": "2.5",
+     "vm": "6.0",
+     "Ep": "3",
+     "Ek_": "2.16",
+     "xA": "0.84"
     },
     {
      "obj": "puck",
@@ -15111,7 +15709,13 @@
      "hk": 1,
      "v": 4,
      "vs": "4.0 m/s",
-     "answer": 2
+     "answer": 2,
+     "mkg": "0.25",
+     "hm": "1.6",
+     "vm": "4.0",
+     "Ep": "4",
+     "Ek_": "2",
+     "xA": "2"
     },
     {
      "obj": "toy sledge",
@@ -15123,10 +15727,16 @@
      "hk": 1,
      "v": 7,
      "vs": "7.0 m/s",
-     "answer": 0.6
+     "answer": 0.6,
+     "mkg": "0.08",
+     "hm": "3.2",
+     "vm": "7.0",
+     "Ep": "2.56",
+     "Ek_": "1.96",
+     "xA": "0.6"
     }
    ],
-   "feedback": "Conservation of energy: GPE lost = KE gained + work done against friction.\nSo work against friction = (m × g × h) − (½ × m × v²), with mass in kg and height in m.",
+   "feedback": "{ms} is {mkg} kg.\nGPE lost = KE gained + work done against friction\nFirst the GPE lost:\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Ep} J\nThen the KE gained:\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = {Ek_} J\n{Ep} = {Ek_} + work against friction\nWork against friction = {Ep} − {Ek_}\nWork against friction = {xA} J",
    "key_terms": [
     "conservation of energy",
     "work done",
@@ -15172,7 +15782,13 @@
      "hk": 0.01,
      "v": 3,
      "vs": "3.0 m/s",
-     "answer": 0.7
+     "answer": 0.7,
+     "mkg": "0.2",
+     "hm": "0.8",
+     "vm": "3.0",
+     "Ep": "1.6",
+     "Ek_": "0.9",
+     "xA": "0.7"
     },
     {
      "obj": "block",
@@ -15184,7 +15800,13 @@
      "hk": 0.01,
      "v": 1,
      "vs": "1.0 m/s",
-     "answer": 2
+     "answer": 2,
+     "mkg": "0.5",
+     "hm": "0.45",
+     "vm": "1.0",
+     "Ep": "2.25",
+     "Ek_": "0.25",
+     "xA": "2"
     },
     {
      "obj": "puck",
@@ -15196,7 +15818,13 @@
      "hk": 0.01,
      "v": 2,
      "vs": "2.0 m/s",
-     "answer": 0.6
+     "answer": 0.6,
+     "mkg": "0.15",
+     "hm": "0.6",
+     "vm": "2.0",
+     "Ep": "0.9",
+     "Ek_": "0.3",
+     "xA": "0.6"
     },
     {
      "obj": "block of ice",
@@ -15208,7 +15836,13 @@
      "hk": 0.01,
      "v": 4,
      "vs": "4.0 m/s",
-     "answer": 0.1
+     "answer": 0.1,
+     "mkg": "0.1",
+     "hm": "0.9",
+     "vm": "4.0",
+     "Ep": "0.9",
+     "Ek_": "0.8",
+     "xA": "0.1"
     },
     {
      "obj": "small box",
@@ -15220,10 +15854,16 @@
      "hk": 0.01,
      "v": 2,
      "vs": "2.0 m/s",
-     "answer": 0.9
+     "answer": 0.9,
+     "mkg": "0.3",
+     "hm": "0.5",
+     "vm": "2.0",
+     "Ep": "1.5",
+     "Ek_": "0.6",
+     "xA": "0.9"
     }
    ],
-   "feedback": "Conservation of energy: GPE lost = KE gained + work done against friction.\nSo work against friction = (m × g × h) − (½ × m × v²), with mass in kg and height in m.",
+   "feedback": "{ms} is {mkg} kg and {hs} is {hm} m.\nGPE lost = KE gained + work done against friction\nFirst the GPE lost:\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Ep} J\nThen the KE gained:\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = {Ek_} J\n{Ep} = {Ek_} + work against friction\nWork against friction = {Ep} − {Ek_}\nWork against friction = {xA} J",
    "key_terms": [
     "conservation of energy",
     "work done",
@@ -16046,6 +16686,7 @@
     "times",
     "not"
    ],
+   "model": "The rate at which energy is transferred",
    "use": [
     "check",
     "fix"
@@ -16569,7 +17210,11 @@
      "ts": 40,
      "Eg": 1800,
      "tg": 40,
-     "answer": 45
+     "answer": 45,
+     "cv": "",
+     "EJs": "1800",
+     "tss": "40",
+     "xA": "45"
     },
     {
      "th": "A motor",
@@ -16579,7 +17224,11 @@
      "ts": 90,
      "Eg": 4500,
      "tg": 90,
-     "answer": 50
+     "answer": 50,
+     "cv": "",
+     "EJs": "4500",
+     "tss": "90",
+     "xA": "50"
     },
     {
      "th": "A heater",
@@ -16589,7 +17238,11 @@
      "ts": 20,
      "Eg": 24000,
      "tg": 20,
-     "answer": 1200
+     "answer": 1200,
+     "cv": "",
+     "EJs": "24 000",
+     "tss": "20",
+     "xA": "1200"
     },
     {
      "th": "A toaster",
@@ -16599,7 +17252,11 @@
      "ts": 10,
      "Eg": 8000,
      "tg": 10,
-     "answer": 800
+     "answer": 800,
+     "cv": "",
+     "EJs": "8000",
+     "tss": "10",
+     "xA": "800"
     },
     {
      "th": "A drill",
@@ -16609,7 +17266,11 @@
      "ts": 25,
      "Eg": 17500,
      "tg": 25,
-     "answer": 700
+     "answer": 700,
+     "cv": "",
+     "EJs": "17 500",
+     "tss": "25",
+     "xA": "700"
     },
     {
      "th": "A fan",
@@ -16619,10 +17280,14 @@
      "ts": 60,
      "Eg": 1500,
      "tg": 60,
-     "answer": 25
+     "answer": 25,
+     "cv": "",
+     "EJs": "1500",
+     "tss": "60",
+     "xA": "25"
     }
    ],
-   "feedback": "Power = energy transferred ÷ time taken. With energy in J and time in s, the power is in W.",
+   "feedback": "{cv}P = W ÷ t\nP = {EJs} ÷ {tss}\nP = {xA} W",
    "key_terms": [
     "power",
     "work done",
@@ -16666,7 +17331,11 @@
      "ts": 60,
      "Eg": 126,
      "tg": 60,
-     "answer": 2100
+     "answer": 2100,
+     "cv": "Change the units first: 126 kJ is 126 000 J.\n",
+     "EJs": "126 000",
+     "tss": "60",
+     "xA": "2100"
     },
     {
      "th": "A motor",
@@ -16676,7 +17345,11 @@
      "ts": 120,
      "Eg": 3600,
      "tg": 2,
-     "answer": 30
+     "answer": 30,
+     "cv": "Change the units first: 2 minutes is 120 s.\n",
+     "EJs": "3600",
+     "tss": "120",
+     "xA": "30"
     },
     {
      "th": "A hairdryer",
@@ -16686,7 +17359,11 @@
      "ts": 40,
      "Eg": 48,
      "tg": 40,
-     "answer": 1200
+     "answer": 1200,
+     "cv": "Change the units first: 48 kJ is 48 000 J.\n",
+     "EJs": "48 000",
+     "tss": "40",
+     "xA": "1200"
     },
     {
      "th": "A lamp",
@@ -16696,7 +17373,11 @@
      "ts": 180,
      "Eg": 6300,
      "tg": 3,
-     "answer": 35
+     "answer": 35,
+     "cv": "Change the units first: 3 minutes is 180 s.\n",
+     "EJs": "6300",
+     "tss": "180",
+     "xA": "35"
     },
     {
      "th": "A cooker",
@@ -16706,7 +17387,11 @@
      "ts": 35,
      "Eg": 63,
      "tg": 35,
-     "answer": 1800
+     "answer": 1800,
+     "cv": "Change the units first: 63 kJ is 63 000 J.\n",
+     "EJs": "63 000",
+     "tss": "35",
+     "xA": "1800"
     },
     {
      "th": "A fan",
@@ -16716,10 +17401,14 @@
      "ts": 90.0,
      "Eg": 1800,
      "tg": 1.5,
-     "answer": 20
+     "answer": 20,
+     "cv": "Change the units first: 1.5 minutes is 90 s.\n",
+     "EJs": "1800",
+     "tss": "90",
+     "xA": "20"
     }
    ],
-   "feedback": "Power = energy transferred ÷ time taken, with energy in J and time in s: kJ × 1000, MJ × 1 000 000, minutes × 60, hours × 3600, and one day is 86 400 s.",
+   "feedback": "{cv}P = W ÷ t\nP = {EJs} ÷ {tss}\nP = {xA} W",
    "key_terms": [
     "power",
     "work done",
@@ -16763,7 +17452,11 @@
      "ts": 150.0,
      "Eg": 270,
      "tg": 2.5,
-     "answer": 1800
+     "answer": 1800,
+     "cv": "Change the units first: 270 kJ is 270 000 J, and 2.5 minutes is 150 s.\n",
+     "EJs": "270 000",
+     "tss": "150",
+     "xA": "1800"
     },
     {
      "th": "A heater",
@@ -16773,7 +17466,11 @@
      "ts": 3600,
      "Eg": 9.0,
      "tg": 1,
-     "answer": 2500
+     "answer": 2500,
+     "cv": "Change the units first: 9.0 MJ is 9 000 000 J, and 1 hour is 3600 s.\n",
+     "EJs": "9 000 000",
+     "tss": "3600",
+     "xA": "2500"
     },
     {
      "th": "A lamp",
@@ -16783,7 +17480,11 @@
      "ts": 7200.0,
      "Eg": 0.36,
      "tg": 2.0,
-     "answer": 50
+     "answer": 50,
+     "cv": "Change the units first: 0.36 MJ is 360 000 J, and 2.0 hours is 7200 s.\n",
+     "EJs": "360 000",
+     "tss": "7200",
+     "xA": "50"
     },
     {
      "th": "A freezer",
@@ -16793,7 +17494,11 @@
      "ts": 86400,
      "Eg": 8.64,
      "tg": 1,
-     "answer": 100
+     "answer": 100,
+     "cv": "Change the units first: 8.64 MJ is 8 640 000 J, and 1 day is 86 400 s.\n",
+     "EJs": "8 640 000",
+     "tss": "86 400",
+     "xA": "100"
     },
     {
      "th": "A motor",
@@ -16803,7 +17508,11 @@
      "ts": 1200,
      "Eg": 1.2,
      "tg": 20,
-     "answer": 1000
+     "answer": 1000,
+     "cv": "Change the units first: 1.2 MJ is 1 200 000 J, and 20 minutes is 1200 s.\n",
+     "EJs": "1 200 000",
+     "tss": "1200",
+     "xA": "1000"
     },
     {
      "th": "An immersion heater",
@@ -16813,10 +17522,14 @@
      "ts": 5400.0,
      "Eg": 8.1,
      "tg": 1.5,
-     "answer": 1500
+     "answer": 1500,
+     "cv": "Change the units first: 8.1 MJ is 8 100 000 J, and 1.5 hours is 5400 s.\n",
+     "EJs": "8 100 000",
+     "tss": "5400",
+     "xA": "1500"
     }
    ],
-   "feedback": "Power = energy transferred ÷ time taken, with energy in J and time in s: kJ × 1000, MJ × 1 000 000, minutes × 60, hours × 3600, and one day is 86 400 s.",
+   "feedback": "{cv}P = W ÷ t\nP = {EJs} ÷ {tss}\nP = {xA} W",
    "key_terms": [
     "power",
     "work done",
@@ -16860,7 +17573,11 @@
      "ts": 30,
      "Pg": 40,
      "tg": 30,
-     "answer": 1200
+     "answer": 1200,
+     "cv": "",
+     "Pws": "40",
+     "tss": "30",
+     "xA": "1200"
     },
     {
      "th": "A motor",
@@ -16870,7 +17587,11 @@
      "ts": 12,
      "Pg": 250,
      "tg": 12,
-     "answer": 3000
+     "answer": 3000,
+     "cv": "",
+     "Pws": "250",
+     "tss": "12",
+     "xA": "3000"
     },
     {
      "th": "A heater",
@@ -16880,7 +17601,11 @@
      "ts": 20,
      "Pg": 1500,
      "tg": 20,
-     "answer": 30000
+     "answer": 30000,
+     "cv": "",
+     "Pws": "1500",
+     "tss": "20",
+     "xA": "30 000"
     },
     {
      "th": "A fan",
@@ -16890,7 +17615,11 @@
      "ts": 60,
      "Pg": 45,
      "tg": 60,
-     "answer": 2700
+     "answer": 2700,
+     "cv": "",
+     "Pws": "45",
+     "tss": "60",
+     "xA": "2700"
     },
     {
      "th": "A drill",
@@ -16900,7 +17629,11 @@
      "ts": 15,
      "Pg": 600,
      "tg": 15,
-     "answer": 9000
+     "answer": 9000,
+     "cv": "",
+     "Pws": "600",
+     "tss": "15",
+     "xA": "9000"
     },
     {
      "th": "A television",
@@ -16910,10 +17643,14 @@
      "ts": 50,
      "Pg": 120,
      "tg": 50,
-     "answer": 6000
+     "answer": 6000,
+     "cv": "",
+     "Pws": "120",
+     "tss": "50",
+     "xA": "6000"
     }
    ],
-   "feedback": "Power = work done ÷ time. Put the numbers in, then multiply both sides by the time. With power in W and time in s, the energy is in J.",
+   "feedback": "{cv}P = W ÷ t\n{Pws} = W ÷ {tss}\nW = {Pws} × {tss}\nW = {xA} J",
    "key_terms": [
     "power",
     "work done",
@@ -16956,7 +17693,11 @@
      "ts": 40,
      "Pg": 2.5,
      "tg": 40,
-     "answer": 100000
+     "answer": 100000,
+     "cv": "Change the units first: 2.5 kW is 2500 W.\n",
+     "Pws": "2500",
+     "tss": "40",
+     "xA": "100 000"
     },
     {
      "th": "A heater",
@@ -16966,7 +17707,11 @@
      "ts": 25,
      "Pg": 1.8,
      "tg": 25,
-     "answer": 45000
+     "answer": 45000,
+     "cv": "Change the units first: 1.8 kW is 1800 W.\n",
+     "Pws": "1800",
+     "tss": "25",
+     "xA": "45 000"
     },
     {
      "th": "A lamp",
@@ -16976,7 +17721,11 @@
      "ts": 300,
      "Pg": 60,
      "tg": 5,
-     "answer": 18000
+     "answer": 18000,
+     "cv": "Change the units first: 5 minutes is 300 s.\n",
+     "Pws": "60",
+     "tss": "300",
+     "xA": "18 000"
     },
     {
      "th": "A motor",
@@ -16986,7 +17735,11 @@
      "ts": 120,
      "Pg": 750,
      "tg": 2,
-     "answer": 90000
+     "answer": 90000,
+     "cv": "Change the units first: 2 minutes is 120 s.\n",
+     "Pws": "750",
+     "tss": "120",
+     "xA": "90 000"
     },
     {
      "th": "A toaster",
@@ -16996,7 +17749,11 @@
      "ts": 50,
      "Pg": 1.2,
      "tg": 50,
-     "answer": 60000
+     "answer": 60000,
+     "cv": "Change the units first: 1.2 kW is 1200 W.\n",
+     "Pws": "1200",
+     "tss": "50",
+     "xA": "60 000"
     },
     {
      "th": "A fan",
@@ -17006,10 +17763,14 @@
      "ts": 240,
      "Pg": 35,
      "tg": 4,
-     "answer": 8400
+     "answer": 8400,
+     "cv": "Change the units first: 4 minutes is 240 s.\n",
+     "Pws": "35",
+     "tss": "240",
+     "xA": "8400"
     }
    ],
-   "feedback": "Power = work done ÷ time, with power in W (kW × 1000) and time in s (minutes × 60, hours × 3600). Put the numbers in, then multiply both sides by the time.",
+   "feedback": "{cv}P = W ÷ t\n{Pws} = W ÷ {tss}\nW = {Pws} × {tss}\nW = {xA} J",
    "key_terms": [
     "power",
     "work done",
@@ -17052,7 +17813,11 @@
      "ts": 180,
      "Pg": 2.5,
      "tg": 3,
-     "answer": 450000
+     "answer": 450000,
+     "cv": "Change the units first: 2.5 kW is 2500 W, and 3 minutes is 180 s.\n",
+     "Pws": "2500",
+     "tss": "180",
+     "xA": "450 000"
     },
     {
      "th": "A heater",
@@ -17062,7 +17827,11 @@
      "ts": 9000.0,
      "Pg": 2.0,
      "tg": 2.5,
-     "answer": 18000000
+     "answer": 18000000,
+     "cv": "Change the units first: 2.0 kW is 2000 W, and 2.5 hours is 9000 s.\n",
+     "Pws": "2000",
+     "tss": "9000",
+     "xA": "1.8 × 10⁷"
     },
     {
      "th": "An oven",
@@ -17072,7 +17841,11 @@
      "ts": 1200,
      "Pg": 3.5,
      "tg": 20,
-     "answer": 4200000
+     "answer": 4200000,
+     "cv": "Change the units first: 3.5 kW is 3500 W, and 20 minutes is 1200 s.\n",
+     "Pws": "3500",
+     "tss": "1200",
+     "xA": "4.2 × 10⁶"
     },
     {
      "th": "A hairdryer",
@@ -17082,7 +17855,11 @@
      "ts": 270.0,
      "Pg": 1.6,
      "tg": 4.5,
-     "answer": 432000
+     "answer": 432000,
+     "cv": "Change the units first: 1.6 kW is 1600 W, and 4.5 minutes is 270 s.\n",
+     "Pws": "1600",
+     "tss": "270",
+     "xA": "432 000"
     },
     {
      "th": "A motor",
@@ -17092,7 +17869,11 @@
      "ts": 2400,
      "Pg": 0.75,
      "tg": 40,
-     "answer": 1800000
+     "answer": 1800000,
+     "cv": "Change the units first: 0.75 kW is 750 W, and 40 minutes is 2400 s.\n",
+     "Pws": "750",
+     "tss": "2400",
+     "xA": "1.8 × 10⁶"
     },
     {
      "th": "A heater",
@@ -17102,10 +17883,14 @@
      "ts": 10800,
      "Pg": 2.5,
      "tg": 3,
-     "answer": 27000000
+     "answer": 27000000,
+     "cv": "Change the units first: 2.5 kW is 2500 W, and 3 hours is 10 800 s.\n",
+     "Pws": "2500",
+     "tss": "10 800",
+     "xA": "2.7 × 10⁷"
     }
    ],
-   "feedback": "Power = work done ÷ time, with power in W (kW × 1000) and time in s (minutes × 60, hours × 3600). Put the numbers in, then multiply both sides by the time.",
+   "feedback": "{cv}P = W ÷ t\n{Pws} = W ÷ {tss}\nW = {Pws} × {tss}\nW = {xA} J",
    "key_terms": [
     "power",
     "work done",
@@ -17148,7 +17933,12 @@
      "Pw": 150,
      "Eg": 3000,
      "Pg": 150,
-     "answer": 20
+     "answer": 20,
+     "cv": "",
+     "EJs": "3000",
+     "Pws": "150",
+     "tsec": "20",
+     "xA": "20"
     },
     {
      "th": "A lamp",
@@ -17158,7 +17948,12 @@
      "Pw": 60,
      "Eg": 2400,
      "Pg": 60,
-     "answer": 40
+     "answer": 40,
+     "cv": "",
+     "EJs": "2400",
+     "Pws": "60",
+     "tsec": "40",
+     "xA": "40"
     },
     {
      "th": "A heater",
@@ -17168,7 +17963,12 @@
      "Pw": 1500,
      "Eg": 45000,
      "Pg": 1500,
-     "answer": 30
+     "answer": 30,
+     "cv": "",
+     "EJs": "45 000",
+     "Pws": "1500",
+     "tsec": "30",
+     "xA": "30"
     },
     {
      "th": "A drill",
@@ -17178,7 +17978,12 @@
      "Pw": 800,
      "Eg": 12000,
      "Pg": 800,
-     "answer": 15
+     "answer": 15,
+     "cv": "",
+     "EJs": "12 000",
+     "Pws": "800",
+     "tsec": "15",
+     "xA": "15"
     },
     {
      "th": "A fan",
@@ -17188,7 +17993,12 @@
      "Pw": 45,
      "Eg": 900,
      "Pg": 45,
-     "answer": 20
+     "answer": 20,
+     "cv": "",
+     "EJs": "900",
+     "Pws": "45",
+     "tsec": "20",
+     "xA": "20"
     },
     {
      "th": "A toaster",
@@ -17198,10 +18008,15 @@
      "Pw": 900,
      "Eg": 27000,
      "Pg": 900,
-     "answer": 30
+     "answer": 30,
+     "cv": "",
+     "EJs": "27 000",
+     "Pws": "900",
+     "tsec": "30",
+     "xA": "30"
     }
    ],
-   "feedback": "Power = work done ÷ time, with energy in J and power in W. Put the numbers in, then rearrange to find the time.",
+   "feedback": "{cv}P = W ÷ t\n{Pws} = {EJs} ÷ t\nt = {EJs} ÷ {Pws}\nt = {tsec} s",
    "key_terms": [
     "power",
     "work done",
@@ -17245,7 +18060,12 @@
      "Pw": 2000,
      "Eg": 240,
      "Pg": 2000,
-     "answer": 120
+     "answer": 120,
+     "cv": "Change the units first: 240 kJ is 240 000 J.\n",
+     "EJs": "240 000",
+     "Pws": "2000",
+     "tsec": "120",
+     "xA": "120"
     },
     {
      "th": "A motor",
@@ -17255,7 +18075,12 @@
      "Pw": 1200.0,
      "Eg": 7200,
      "Pg": 1.2,
-     "answer": 6
+     "answer": 6,
+     "cv": "Change the units first: 1.2 kW is 1200 W.\n",
+     "EJs": "7200",
+     "Pws": "1200",
+     "tsec": "6",
+     "xA": "6"
     },
     {
      "th": "A heater",
@@ -17265,7 +18090,12 @@
      "Pw": 1800,
      "Eg": 54,
      "Pg": 1800,
-     "answer": 30
+     "answer": 30,
+     "cv": "Change the units first: 54 kJ is 54 000 J.\n",
+     "EJs": "54 000",
+     "Pws": "1800",
+     "tsec": "30",
+     "xA": "30"
     },
     {
      "th": "A toaster",
@@ -17275,7 +18105,12 @@
      "Pw": 900,
      "Eg": 72,
      "Pg": 900,
-     "answer": 80
+     "answer": 80,
+     "cv": "Change the units first: 72 kJ is 72 000 J.\n",
+     "EJs": "72 000",
+     "Pws": "900",
+     "tsec": "80",
+     "xA": "80"
     },
     {
      "th": "A hairdryer",
@@ -17285,7 +18120,12 @@
      "Pw": 1600.0,
      "Eg": 9600,
      "Pg": 1.6,
-     "answer": 6
+     "answer": 6,
+     "cv": "Change the units first: 1.6 kW is 1600 W.\n",
+     "EJs": "9600",
+     "Pws": "1600",
+     "tsec": "6",
+     "xA": "6"
     },
     {
      "th": "A vacuum cleaner",
@@ -17295,10 +18135,15 @@
      "Pw": 1200.0,
      "Eg": 24000,
      "Pg": 1.2,
-     "answer": 20
+     "answer": 20,
+     "cv": "Change the units first: 1.2 kW is 1200 W.\n",
+     "EJs": "24 000",
+     "Pws": "1200",
+     "tsec": "20",
+     "xA": "20"
     }
    ],
-   "feedback": "Power = work done ÷ time, with energy in J and power in W. Put the numbers in, then rearrange to find the time.",
+   "feedback": "{cv}P = W ÷ t\n{Pws} = {EJs} ÷ t\nt = {EJs} ÷ {Pws}\nt = {tsec} s",
    "key_terms": [
     "power",
     "work done",
@@ -17342,7 +18187,12 @@
      "Pw": 2500,
      "Eg": 0.6,
      "Pg": 2500,
-     "answer": 4
+     "answer": 4,
+     "cv": "Change the units first: 0.60 MJ is 600 000 J.\n",
+     "EJs": "600 000",
+     "Pws": "2500",
+     "tsec": "240",
+     "xA": "4"
     },
     {
      "th": "A heater",
@@ -17352,7 +18202,12 @@
      "Pw": 3000,
      "Eg": 5.4,
      "Pg": 3000,
-     "answer": 30
+     "answer": 30,
+     "cv": "Change the units first: 5.4 MJ is 5 400 000 J.\n",
+     "EJs": "5 400 000",
+     "Pws": "3000",
+     "tsec": "1800",
+     "xA": "30"
     },
     {
      "th": "An oven",
@@ -17362,7 +18217,12 @@
      "Pw": 2500,
      "Eg": 1.8,
      "Pg": 2500,
-     "answer": 12
+     "answer": 12,
+     "cv": "Change the units first: 1.8 MJ is 1 800 000 J.\n",
+     "EJs": "1 800 000",
+     "Pws": "2500",
+     "tsec": "720",
+     "xA": "12"
     },
     {
      "th": "A motor",
@@ -17372,7 +18232,12 @@
      "Pw": 1500,
      "Eg": 0.9,
      "Pg": 1500,
-     "answer": 10
+     "answer": 10,
+     "cv": "Change the units first: 0.90 MJ is 900 000 J.\n",
+     "EJs": "900 000",
+     "Pws": "1500",
+     "tsec": "600",
+     "xA": "10"
     },
     {
      "th": "An immersion heater",
@@ -17382,7 +18247,12 @@
      "Pw": 3000,
      "Eg": 7.2,
      "Pg": 3000,
-     "answer": 40
+     "answer": 40,
+     "cv": "Change the units first: 7.2 MJ is 7 200 000 J.\n",
+     "EJs": "7 200 000",
+     "Pws": "3000",
+     "tsec": "2400",
+     "xA": "40"
     },
     {
      "th": "A lamp",
@@ -17392,10 +18262,15 @@
      "Pw": 60,
      "Eg": 0.18,
      "Pg": 60,
-     "answer": 50
+     "answer": 50,
+     "cv": "Change the units first: 0.18 MJ is 180 000 J.\n",
+     "EJs": "180 000",
+     "Pws": "60",
+     "tsec": "3000",
+     "xA": "50"
     }
    ],
-   "feedback": "Put the numbers into power = work done ÷ time, with energy in J (MJ × 1 000 000) and power in W, then rearrange to find the time. That gives the time in seconds: divide by 60 for minutes.",
+   "feedback": "{cv}P = W ÷ t\n{Pws} = {EJs} ÷ t\nt = {EJs} ÷ {Pws}\nt = {tsec} s\nThere are 60 s in 1 minute.\nTime = {tsec} ÷ 60\nTime = {xA} minutes",
    "key_terms": [
     "power",
     "work done",
@@ -17439,7 +18314,17 @@
      "mg": 50,
      "hg": 3.0,
      "tg": 6.0,
-     "answer": 250
+     "answer": 250,
+     "hgs": "3.0",
+     "tgs": "6.0",
+     "Wd": "1500",
+     "tss": "6.0",
+     "Fw": "500",
+     "mgs": "",
+     "mkg": "",
+     "hm": "3.0",
+     "cv": "",
+     "xA": "250"
     },
     {
      "txt": "A crane lifts a load of weight 1200 N through 5.0 m in 20 s.",
@@ -17449,7 +18334,17 @@
      "mg": 120,
      "hg": 5.0,
      "tg": 20,
-     "answer": 300
+     "answer": 300,
+     "hgs": "5.0",
+     "tgs": "20",
+     "Wd": "6000",
+     "tss": "20",
+     "Fw": "1200",
+     "mgs": "",
+     "mkg": "",
+     "hm": "5.0",
+     "cv": "",
+     "xA": "300"
     },
     {
      "txt": "A winch lifts a load of weight 800 N through 2.5 m in 4.0 s.",
@@ -17459,7 +18354,17 @@
      "mg": 80,
      "hg": 2.5,
      "tg": 4.0,
-     "answer": 500
+     "answer": 500,
+     "hgs": "2.5",
+     "tgs": "4.0",
+     "Wd": "2000",
+     "tss": "4.0",
+     "Fw": "800",
+     "mgs": "",
+     "mkg": "",
+     "hm": "2.5",
+     "cv": "",
+     "xA": "500"
     },
     {
      "txt": "A hoist lifts a load of weight 250 N through 12 m in 15 s.",
@@ -17469,7 +18374,17 @@
      "mg": 25,
      "hg": 12,
      "tg": 15,
-     "answer": 200
+     "answer": 200,
+     "hgs": "12",
+     "tgs": "15",
+     "Wd": "3000",
+     "tss": "15",
+     "Fw": "250",
+     "mgs": "",
+     "mkg": "",
+     "hm": "12",
+     "cv": "",
+     "xA": "200"
     },
     {
      "txt": "A crane lifts a load of weight 2000 N through 9.0 m in 30 s.",
@@ -17479,7 +18394,17 @@
      "mg": 200,
      "hg": 9.0,
      "tg": 30,
-     "answer": 600
+     "answer": 600,
+     "hgs": "9.0",
+     "tgs": "30",
+     "Wd": "18 000",
+     "tss": "30",
+     "Fw": "2000",
+     "mgs": "",
+     "mkg": "",
+     "hm": "9.0",
+     "cv": "",
+     "xA": "600"
     },
     {
      "txt": "A student lifts a bag of weight 60 N through 1.5 m in 2.0 s.",
@@ -17489,10 +18414,20 @@
      "mg": 6,
      "hg": 1.5,
      "tg": 2.0,
-     "answer": 45
+     "answer": 45,
+     "hgs": "1.5",
+     "tgs": "2.0",
+     "Wd": "90",
+     "tss": "2.0",
+     "Fw": "60",
+     "mgs": "",
+     "mkg": "",
+     "hm": "1.5",
+     "cv": "",
+     "xA": "45"
     }
    ],
-   "feedback": "Work done lifting = weight × height\nPower = work done ÷ time taken",
+   "feedback": "The work done lifting the load is its weight × the height.\nW = F × d\nW = {Fw} × {hm}\nW = {Wd} J\nP = W ÷ t\nP = {Wd} ÷ {tss}\nP = {xA} W",
    "key_terms": [
     "power",
     "work done",
@@ -17537,7 +18472,17 @@
      "mg": 400,
      "hg": 15,
      "tg": 20,
-     "answer": 3000
+     "answer": 3000,
+     "hgs": "15",
+     "tgs": "20",
+     "Wd": "60 000",
+     "tss": "20",
+     "Fw": "",
+     "mgs": "400",
+     "mkg": "400",
+     "hm": "15",
+     "cv": "",
+     "xA": "3000"
     },
     {
      "txt": "A lift raises a total mass of 600 kg through 12 m in 18 s.",
@@ -17547,7 +18492,17 @@
      "mg": 600,
      "hg": 12,
      "tg": 18,
-     "answer": 4000
+     "answer": 4000,
+     "hgs": "12",
+     "tgs": "18",
+     "Wd": "72 000",
+     "tss": "18",
+     "Fw": "",
+     "mgs": "600",
+     "mkg": "600",
+     "hm": "12",
+     "cv": "",
+     "xA": "4000"
     },
     {
      "txt": "A student of mass 55 kg climbs stairs of vertical height 4.0 m in 5.0 s.",
@@ -17557,7 +18512,17 @@
      "mg": 55,
      "hg": 4.0,
      "tg": 5.0,
-     "answer": 440
+     "answer": 440,
+     "hgs": "4.0",
+     "tgs": "5.0",
+     "Wd": "2200",
+     "tss": "5.0",
+     "Fw": "",
+     "mgs": "55",
+     "mkg": "55",
+     "hm": "4.0",
+     "cv": "",
+     "xA": "440"
     },
     {
      "txt": "A winch lifts an 80 kg load through 6.0 m in 8.0 s.",
@@ -17567,7 +18532,17 @@
      "mg": 80,
      "hg": 6.0,
      "tg": 8.0,
-     "answer": 600
+     "answer": 600,
+     "hgs": "6.0",
+     "tgs": "8.0",
+     "Wd": "4800",
+     "tss": "8.0",
+     "Fw": "",
+     "mgs": "80",
+     "mkg": "80",
+     "hm": "6.0",
+     "cv": "",
+     "xA": "600"
     },
     {
      "txt": "A forklift lifts a 250 kg crate through 2.4 m in 4.0 s.",
@@ -17577,7 +18552,17 @@
      "mg": 250,
      "hg": 2.4,
      "tg": 4.0,
-     "answer": 1500
+     "answer": 1500,
+     "hgs": "2.4",
+     "tgs": "4.0",
+     "Wd": "6000",
+     "tss": "4.0",
+     "Fw": "",
+     "mgs": "250",
+     "mkg": "250",
+     "hm": "2.4",
+     "cv": "",
+     "xA": "1500"
     },
     {
      "txt": "A climber of mass 70 kg climbs a vertical height of 9.0 m in 30 s.",
@@ -17587,10 +18572,20 @@
      "mg": 70,
      "hg": 9.0,
      "tg": 30,
-     "answer": 210
+     "answer": 210,
+     "hgs": "9.0",
+     "tgs": "30",
+     "Wd": "6300",
+     "tss": "30",
+     "Fw": "",
+     "mgs": "70",
+     "mkg": "70",
+     "hm": "9.0",
+     "cv": "",
+     "xA": "210"
     }
    ],
-   "feedback": "Work done lifting = weight × height, in J (weight from m × g, mass in kg, height in m).\nPower = work done ÷ time, with time in s.",
+   "feedback": "{cv}The work done lifting the load is its gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Wd} J\nP = W ÷ t\nP = {Wd} ÷ {tss}\nP = {xA} W",
    "key_terms": [
     "power",
     "work done",
@@ -17635,7 +18630,17 @@
      "mg": 400,
      "hg": 75,
      "tg": 5.0,
-     "answer": 0.6
+     "answer": 0.6,
+     "hgs": "75",
+     "tgs": "5.0",
+     "Wd": "3",
+     "tss": "5.0",
+     "Fw": "",
+     "mgs": "400",
+     "mkg": "0.4",
+     "hm": "0.75",
+     "cv": "Change the units first: 400 g is 0.4 kg, and 75 cm is 0.75 m.\n",
+     "xA": "0.6"
     },
     {
      "txt": "A crane lifts a 1500 kg load through 20 m in 2.0 minutes.",
@@ -17645,7 +18650,17 @@
      "mg": 1500,
      "hg": 20,
      "tg": 2.0,
-     "answer": 2500
+     "answer": 2500,
+     "hgs": "20",
+     "tgs": "2.0",
+     "Wd": "300 000",
+     "tss": "120",
+     "Fw": "",
+     "mgs": "1500",
+     "mkg": "1500",
+     "hm": "20",
+     "cv": "Change the units first: 2.0 minutes is 120 s.\n",
+     "xA": "2500"
     },
     {
      "txt": "A lift raises a total mass of 800 kg through 30 m in 0.5 minutes.",
@@ -17655,7 +18670,17 @@
      "mg": 800,
      "hg": 30,
      "tg": 0.5,
-     "answer": 8000
+     "answer": 8000,
+     "hgs": "30",
+     "tgs": "0.5",
+     "Wd": "240 000",
+     "tss": "30",
+     "Fw": "",
+     "mgs": "800",
+     "mkg": "800",
+     "hm": "30",
+     "cv": "Change the units first: 0.5 minutes is 30 s.\n",
+     "xA": "8000"
     },
     {
      "txt": "A model crane lifts a 250 g mass through 60 cm in 2.0 s.",
@@ -17665,7 +18690,17 @@
      "mg": 250,
      "hg": 60,
      "tg": 2.0,
-     "answer": 0.75
+     "answer": 0.75,
+     "hgs": "60",
+     "tgs": "2.0",
+     "Wd": "1.5",
+     "tss": "2.0",
+     "Fw": "",
+     "mgs": "250",
+     "mkg": "0.25",
+     "hm": "0.6",
+     "cv": "Change the units first: 250 g is 0.25 kg, and 60 cm is 0.6 m.\n",
+     "xA": "0.75"
     },
     {
      "txt": "A hoist lifts a 300 kg load through 45 m in 1.5 minutes.",
@@ -17675,7 +18710,17 @@
      "mg": 300,
      "hg": 45,
      "tg": 1.5,
-     "answer": 1500
+     "answer": 1500,
+     "hgs": "45",
+     "tgs": "1.5",
+     "Wd": "135 000",
+     "tss": "90",
+     "Fw": "",
+     "mgs": "300",
+     "mkg": "300",
+     "hm": "45",
+     "cv": "Change the units first: 1.5 minutes is 90 s.\n",
+     "xA": "1500"
     },
     {
      "txt": "A winch lifts a 120 kg load through 80 cm in 4.0 s.",
@@ -17685,10 +18730,20 @@
      "mg": 120,
      "hg": 80,
      "tg": 4.0,
-     "answer": 240
+     "answer": 240,
+     "hgs": "80",
+     "tgs": "4.0",
+     "Wd": "960",
+     "tss": "4.0",
+     "Fw": "",
+     "mgs": "120",
+     "mkg": "120",
+     "hm": "0.8",
+     "cv": "Change the units first: 80 cm is 0.8 m.\n",
+     "xA": "240"
     }
    ],
-   "feedback": "Work done lifting = weight × height, in J (weight from m × g, mass in kg, height in m).\nPower = work done ÷ time, with time in s.",
+   "feedback": "{cv}The work done lifting the load is its gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Wd} J\nP = W ÷ t\nP = {Wd} ÷ {tss}\nP = {xA} W",
    "key_terms": [
     "power",
     "work done",
@@ -17732,7 +18787,11 @@
      "h": 18,
      "Pw": 3000.0,
      "Pg": 3.0,
-     "answer": 30
+     "answer": 30,
+     "cv": "Change the units first: 3.0 kW is 3000 W.\n",
+     "Pws": "3000",
+     "Wd": "90 000",
+     "xA": "30"
     },
     {
      "th": "winch",
@@ -17741,7 +18800,11 @@
      "h": 8.0,
      "Pw": 600,
      "Pg": 600,
-     "answer": 12
+     "answer": 12,
+     "cv": "",
+     "Pws": "600",
+     "Wd": "7200",
+     "xA": "12"
     },
     {
      "th": "lift motor",
@@ -17750,7 +18813,11 @@
      "h": 20,
      "Pw": 12000,
      "Pg": 12,
-     "answer": 15
+     "answer": 15,
+     "cv": "Change the units first: 12 kW is 12 000 W.\n",
+     "Pws": "12 000",
+     "Wd": "180 000",
+     "xA": "15"
     },
     {
      "th": "motor",
@@ -17759,7 +18826,11 @@
      "h": 5.0,
      "Pw": 250,
      "Pg": 250,
-     "answer": 8
+     "answer": 8,
+     "cv": "",
+     "Pws": "250",
+     "Wd": "2000",
+     "xA": "8"
     },
     {
      "th": "hoist",
@@ -17768,7 +18839,11 @@
      "h": 15,
      "Pw": 2000.0,
      "Pg": 2.0,
-     "answer": 24
+     "answer": 24,
+     "cv": "Change the units first: 2.0 kW is 2000 W.\n",
+     "Pws": "2000",
+     "Wd": "48 000",
+     "xA": "24"
     },
     {
      "th": "crane",
@@ -17777,10 +18852,14 @@
      "h": 25,
      "Pw": 4000.0,
      "Pg": 4.0,
-     "answer": 75
+     "answer": 75,
+     "cv": "Change the units first: 4.0 kW is 4000 W.\n",
+     "Pws": "4000",
+     "Wd": "300 000",
+     "xA": "75"
     }
    ],
-   "feedback": "Work done = m × g × h.\nThen power = work done ÷ time, with power in W: put the numbers in, then rearrange to find the time.",
+   "feedback": "{cv}The work done is the load's gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {m} × 10 × {h}\nGPE = {Wd} J\nP = W ÷ t\n{Pws} = {Wd} ÷ t\nt = {Wd} ÷ {Pws}\nt = {xA} s",
    "key_terms": [
     "power",
     "work done",
@@ -17819,7 +18898,9 @@
      "mm": 1000,
      "v": 20,
      "t": 10,
-     "answer": 20000
+     "answer": 20000,
+     "Ek_": "200 000",
+     "xA": "20 000"
     },
     {
      "th": "cyclist (including the bike) of mass",
@@ -17827,7 +18908,9 @@
      "mm": 80,
      "v": 10,
      "t": 8,
-     "answer": 500
+     "answer": 500,
+     "Ek_": "4000",
+     "xA": "500"
     },
     {
      "th": "sprinter of mass",
@@ -17835,7 +18918,9 @@
      "mm": 60,
      "v": 9,
      "t": 3,
-     "answer": 810
+     "answer": 810,
+     "Ek_": "2430",
+     "xA": "810"
     },
     {
      "th": "motorbike (including the rider) of mass",
@@ -17843,7 +18928,9 @@
      "mm": 250,
      "v": 24,
      "t": 6,
-     "answer": 12000
+     "answer": 12000,
+     "Ek_": "72 000",
+     "xA": "12 000"
     },
     {
      "th": "tram of mass",
@@ -17851,7 +18938,9 @@
      "mm": 40000,
      "v": 15,
      "t": 60,
-     "answer": 75000
+     "answer": 75000,
+     "Ek_": "4 500 000",
+     "xA": "75 000"
     },
     {
      "th": "skateboarder of mass",
@@ -17859,10 +18948,12 @@
      "mm": 50,
      "v": 6,
      "t": 5,
-     "answer": 180
+     "answer": 180,
+     "Ek_": "900",
+     "xA": "180"
     }
    ],
-   "feedback": "Energy transferred to the kinetic store = ½ × m × v².\nPower = that energy ÷ time taken.",
+   "feedback": "First the energy transferred to the kinetic store.\nKE = ½ × m × v²\nKE = ½ × {m} × {v}²\nKE = {Ek_} J\nP = W ÷ t\nP = {Ek_} ÷ {t}\nP = {xA} W",
    "key_terms": [
     "power",
     "kinetic energy",
@@ -17898,35 +18989,41 @@
     {
      "x": 50,
      "e": 1000,
-     "answer": 20
+     "answer": 20,
+     "xA": "20"
     },
     {
      "x": 50,
      "e": 600,
-     "answer": 12
+     "answer": 12,
+     "xA": "12"
     },
     {
      "x": 40,
      "e": 1000,
-     "answer": 25
+     "answer": 25,
+     "xA": "25"
     },
     {
      "x": 50,
      "e": 800,
-     "answer": 16
+     "answer": 16,
+     "xA": "16"
     },
     {
      "x": 20,
      "e": 1000,
-     "answer": 50
+     "answer": 50,
+     "xA": "50"
     },
     {
      "x": 40,
      "e": 600,
-     "answer": 15
+     "answer": 15,
+     "xA": "15"
     }
    ],
-   "feedback": "Power = energy transferred ÷ time. Read any point on the line, for example the end: energy ÷ time. This is the gradient of the line.",
+   "feedback": "Read the end of the line: {e} J in {x} s.\nP = W ÷ t\nP = {e} ÷ {x}\nP = {xA} W\nThis is the gradient of the line.",
    "key_terms": [
     "power",
     "gradient",
@@ -17986,7 +19083,11 @@
      "t1": 4.2,
      "t2": 3.7,
      "t3": 4.1,
-     "answer": 420
+     "answer": 420,
+     "tsum": "12.0",
+     "tm": "4.0",
+     "Wd": "1680",
+     "xA": "420"
     },
     {
      "m": 46,
@@ -17994,7 +19095,11 @@
      "t1": 4.4,
      "t2": 4.9,
      "t3": 4.5,
-     "answer": 360
+     "answer": 360,
+     "tsum": "13.8",
+     "tm": "4.6",
+     "Wd": "1656",
+     "xA": "360"
     },
     {
      "m": 68,
@@ -18002,7 +19107,11 @@
      "t1": 3.1,
      "t2": 3.5,
      "t3": 3.6,
-     "answer": 500
+     "answer": 500,
+     "tsum": "10.2",
+     "tm": "3.4",
+     "Wd": "1700",
+     "xA": "500"
     },
     {
      "m": 45,
@@ -18010,7 +19119,11 @@
      "t1": 5.6,
      "t2": 6.1,
      "t3": 6.3,
-     "answer": 270
+     "answer": 270,
+     "tsum": "18.0",
+     "tm": "6.0",
+     "Wd": "1620",
+     "xA": "270"
     },
     {
      "m": 52,
@@ -18018,7 +19131,11 @@
      "t1": 2.4,
      "t2": 2.9,
      "t3": 2.5,
-     "answer": 600
+     "answer": 600,
+     "tsum": "7.8",
+     "tm": "2.6",
+     "Wd": "1560",
+     "xA": "600"
     },
     {
      "m": 60,
@@ -18026,10 +19143,14 @@
      "t1": 6.8,
      "t2": 7.5,
      "t3": 7.3,
-     "answer": 400
+     "answer": 400,
+     "tsum": "21.6",
+     "tm": "7.2",
+     "Wd": "2880",
+     "xA": "400"
     }
    ],
-   "feedback": "Work done = m × g × h\nMean time = (sum of the three times) ÷ 3\nPower = work done ÷ mean time",
+   "feedback": "Mean time = ({t1} + {t2} + {t3}) ÷ 3\nMean time = {tsum} ÷ 3\nMean time = {tm} s\nThe work done is her gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {m} × 10 × {h}\nGPE = {Wd} J\nP = W ÷ t\nP = {Wd} ÷ {tm}\nP = {xA} W",
    "key_terms": [
     "power",
     "work done",
@@ -20502,6 +21623,7 @@
     "slowly",
     "soon"
    ],
+   "model": "It will not run out",
    "use": [
     "check",
     "fix"
@@ -21119,7 +22241,13 @@
      "n": 0,
      "r1": 50,
      "r2": 0,
-     "answer": 25
+     "answer": 25,
+     "rl": "50",
+     "Rt": "50",
+     "tl": "90 + 60 + 50",
+     "T": "200",
+     "cv": "",
+     "xA": "25%"
     },
     {
      "txt": "In one day, the power stations on an island generated this much electrical energy: coal 120 GJ, natural gas 45 GJ, wind 85 GJ.",
@@ -21128,7 +22256,13 @@
      "n": 0,
      "r1": 85,
      "r2": 0,
-     "answer": 34
+     "answer": 34,
+     "rl": "85",
+     "Rt": "85",
+     "tl": "120 + 45 + 85",
+     "T": "250",
+     "cv": "",
+     "xA": "34%"
     },
     {
      "txt": "In one day, the power stations on an island generated this much electrical energy: coal 150 GJ, natural gas 130 GJ, solar cells 120 GJ.",
@@ -21137,7 +22271,13 @@
      "n": 0,
      "r1": 120,
      "r2": 0,
-     "answer": 30
+     "answer": 30,
+     "rl": "120",
+     "Rt": "120",
+     "tl": "150 + 130 + 120",
+     "T": "400",
+     "cv": "",
+     "xA": "30%"
     },
     {
      "txt": "In one day, the power stations on an island generated this much electrical energy: coal 70 GJ, natural gas 54 GJ, hydroelectric 76 GJ.",
@@ -21146,10 +22286,16 @@
      "n": 0,
      "r1": 76,
      "r2": 0,
-     "answer": 38
+     "answer": 38,
+     "rl": "76",
+     "Rt": "76",
+     "tl": "70 + 54 + 76",
+     "T": "200",
+     "cv": "",
+     "xA": "38%"
     }
    ],
-   "feedback": "Add up the renewable resources (wind, water, solar, geothermal), divide by the total from every source and multiply by 100. Coal, natural gas and nuclear are all non-renewable. Put every value in the same unit first: 1 GJ = 1000 MJ.",
+   "feedback": "{cv}Coal and natural gas are non-renewable.\nRenewable energy = {Rt} GJ\nTotal energy = {tl}\nTotal energy = {T} GJ\nPercentage = ({Rt} ÷ {T}) × 100\nPercentage = {xA}",
    "key_terms": [
     "renewable",
     "non-renewable",
@@ -21193,7 +22339,13 @@
      "n": 40,
      "r1": 30,
      "r2": 20,
-     "answer": 25
+     "answer": 25,
+     "rl": "30 + 20",
+     "Rt": "50",
+     "tl": "60 + 50 + 40 + 30 + 20",
+     "T": "200",
+     "cv": "",
+     "xA": "25%"
     },
     {
      "txt": "In one day, the power stations on an island generated this much electrical energy: coal 80 GJ, natural gas 90 GJ, nuclear 70 GJ, wind 40 GJ, solar cells 20 GJ.",
@@ -21202,7 +22354,13 @@
      "n": 70,
      "r1": 40,
      "r2": 20,
-     "answer": 20
+     "answer": 20,
+     "rl": "40 + 20",
+     "Rt": "60",
+     "tl": "80 + 90 + 70 + 40 + 20",
+     "T": "300",
+     "cv": "",
+     "xA": "20%"
     },
     {
      "txt": "In one day, the power stations on an island generated this much electrical energy: coal 35 GJ, natural gas 45 GJ, nuclear 60 GJ, wind 42 GJ, hydroelectric 18 GJ.",
@@ -21211,7 +22369,13 @@
      "n": 60,
      "r1": 42,
      "r2": 18,
-     "answer": 30
+     "answer": 30,
+     "rl": "42 + 18",
+     "Rt": "60",
+     "tl": "35 + 45 + 60 + 42 + 18",
+     "T": "200",
+     "cv": "",
+     "xA": "30%"
     },
     {
      "txt": "In one day, the power stations on an island generated this much electrical energy: coal 110 GJ, natural gas 130 GJ, nuclear 90 GJ, wind 48 GJ, geothermal 22 GJ.",
@@ -21220,10 +22384,16 @@
      "n": 90,
      "r1": 48,
      "r2": 22,
-     "answer": 17.5
+     "answer": 17.5,
+     "rl": "48 + 22",
+     "Rt": "70",
+     "tl": "110 + 130 + 90 + 48 + 22",
+     "T": "400",
+     "cv": "",
+     "xA": "17.5%"
     }
    ],
-   "feedback": "Add up the renewable resources (wind, water, solar, geothermal), divide by the total from every source and multiply by 100. Coal, natural gas and nuclear are all non-renewable. Put every value in the same unit first: 1 GJ = 1000 MJ.",
+   "feedback": "{cv}Coal, natural gas and nuclear are non-renewable. Add up the renewable resources.\nRenewable energy = {rl}\nRenewable energy = {Rt} GJ\nTotal energy = {tl}\nTotal energy = {T} GJ\nPercentage = ({Rt} ÷ {T}) × 100\nPercentage = {xA}",
    "key_terms": [
     "renewable",
     "non-renewable",
@@ -21267,7 +22437,13 @@
      "n": 24,
      "r1": 9600,
      "r2": 2400,
-     "answer": 10
+     "answer": 10,
+     "rl": "9.6 + 2.4",
+     "Rt": "12",
+     "tl": "48 + 36 + 24 + 9.6 + 2.4",
+     "T": "120",
+     "cv": "Change MJ to GJ first (1 GJ = 1000 MJ): 9600 MJ is 9.6 GJ and 2400 MJ is 2.4 GJ.\n",
+     "xA": "10%"
     },
     {
      "txt": "In one day, the power stations on an island generated this much electrical energy: coal 70 GJ, natural gas 55 GJ, nuclear 35 GJ, wind 28 000 MJ, hydroelectric 12 000 MJ.",
@@ -21276,7 +22452,13 @@
      "n": 35,
      "r1": 28000,
      "r2": 12000,
-     "answer": 20
+     "answer": 20,
+     "rl": "28 + 12",
+     "Rt": "40",
+     "tl": "70 + 55 + 35 + 28 + 12",
+     "T": "200",
+     "cv": "Change MJ to GJ first (1 GJ = 1000 MJ): 28 000 MJ is 28 GJ and 12 000 MJ is 12 GJ.\n",
+     "xA": "20%"
     },
     {
      "txt": "In one day, the power stations on an island generated this much electrical energy: coal 90 GJ, natural gas 75 GJ, nuclear 60 GJ, wind 52 500 MJ, solar cells 22 500 MJ.",
@@ -21285,7 +22467,13 @@
      "n": 60,
      "r1": 52500,
      "r2": 22500,
-     "answer": 25
+     "answer": 25,
+     "rl": "52.5 + 22.5",
+     "Rt": "75",
+     "tl": "90 + 75 + 60 + 52.5 + 22.5",
+     "T": "300",
+     "cv": "Change MJ to GJ first (1 GJ = 1000 MJ): 52 500 MJ is 52.5 GJ and 22 500 MJ is 22.5 GJ.\n",
+     "xA": "25%"
     },
     {
      "txt": "In one day, the power stations on an island generated this much electrical energy: coal 130 GJ, natural gas 110 GJ, nuclear 100 GJ, wind 42 000 MJ, hydroelectric 18 000 MJ.",
@@ -21294,10 +22482,16 @@
      "n": 100,
      "r1": 42000,
      "r2": 18000,
-     "answer": 15
+     "answer": 15,
+     "rl": "42 + 18",
+     "Rt": "60",
+     "tl": "130 + 110 + 100 + 42 + 18",
+     "T": "400",
+     "cv": "Change MJ to GJ first (1 GJ = 1000 MJ): 42 000 MJ is 42 GJ and 18 000 MJ is 18 GJ.\n",
+     "xA": "15%"
     }
    ],
-   "feedback": "Add up the renewable resources (wind, water, solar, geothermal), divide by the total from every source and multiply by 100. Coal, natural gas and nuclear are all non-renewable. Put every value in the same unit first: 1 GJ = 1000 MJ.",
+   "feedback": "{cv}Coal, natural gas and nuclear are non-renewable. Add up the renewable resources.\nRenewable energy = {rl}\nRenewable energy = {Rt} GJ\nTotal energy = {tl}\nTotal energy = {T} GJ\nPercentage = ({Rt} ÷ {T}) × 100\nPercentage = {xA}",
    "key_terms": [
     "renewable",
     "non-renewable",
@@ -21340,7 +22534,12 @@
      "Pg": 0.6,
      "p": 2,
      "f": 100,
-     "answer": 300
+     "answer": 300,
+     "Pms": "600",
+     "ps": "2",
+     "pa": "2",
+     "Pcv": "",
+     "xA": "300"
     },
     {
      "txt": "A gas-fired power station has a power output of 450 MW. A wind turbine has a power output of 3 MW in a good wind. How many of these turbines would give the same power output?",
@@ -21348,7 +22547,12 @@
      "Pg": 0.45,
      "p": 3,
      "f": 100,
-     "answer": 150
+     "answer": 150,
+     "Pms": "450",
+     "ps": "3",
+     "pa": "3",
+     "Pcv": "",
+     "xA": "150"
     },
     {
      "txt": "A gas-fired power station has a power output of 720 MW. A wind turbine has a power output of 4 MW in a good wind. How many of these turbines would give the same power output?",
@@ -21356,7 +22560,12 @@
      "Pg": 0.72,
      "p": 4,
      "f": 100,
-     "answer": 180
+     "answer": 180,
+     "Pms": "720",
+     "ps": "4",
+     "pa": "4",
+     "Pcv": "",
+     "xA": "180"
     },
     {
      "txt": "A gas-fired power station has a power output of 500 MW. A wind turbine has a power output of 2.5 MW in a good wind. How many of these turbines would give the same power output?",
@@ -21364,10 +22573,15 @@
      "Pg": 0.5,
      "p": 2.5,
      "f": 100,
-     "answer": 200
+     "answer": 200,
+     "Pms": "500",
+     "ps": "2.5",
+     "pa": "2.5",
+     "Pcv": "",
+     "xA": "200"
     }
    ],
-   "feedback": "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit: 1 GW is 1000 MW. If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
+   "feedback": "Both powers are in MW.\nNumber of turbines = {Pms} ÷ {pa}\nNumber of turbines = {xA}\nThis is why wind farms need so much space.",
    "key_terms": [
     "wind farm",
     "power",
@@ -21409,7 +22623,12 @@
      "Pg": 1.2,
      "p": 3,
      "f": 100,
-     "answer": 400
+     "answer": 400,
+     "Pms": "1200",
+     "ps": "3",
+     "pa": "3",
+     "Pcv": "1.2 GW is 1200 MW: 1 GW is 1000 MW.\n",
+     "xA": "400"
     },
     {
      "txt": "A gas-fired power station has a power output of 1.8 GW. A wind turbine has a power output of 2 MW in a good wind. How many of these turbines would give the same power output?",
@@ -21417,7 +22636,12 @@
      "Pg": 1.8,
      "p": 2,
      "f": 100,
-     "answer": 900
+     "answer": 900,
+     "Pms": "1800",
+     "ps": "2",
+     "pa": "2",
+     "Pcv": "1.8 GW is 1800 MW: 1 GW is 1000 MW.\n",
+     "xA": "900"
     },
     {
      "txt": "A gas-fired power station has a power output of 2.4 GW. A wind turbine has a power output of 4 MW in a good wind. How many of these turbines would give the same power output?",
@@ -21425,7 +22649,12 @@
      "Pg": 2.4,
      "p": 4,
      "f": 100,
-     "answer": 600
+     "answer": 600,
+     "Pms": "2400",
+     "ps": "4",
+     "pa": "4",
+     "Pcv": "2.4 GW is 2400 MW: 1 GW is 1000 MW.\n",
+     "xA": "600"
     },
     {
      "txt": "A gas-fired power station has a power output of 3.6 GW. A wind turbine has a power output of 4.5 MW in a good wind. How many of these turbines would give the same power output?",
@@ -21433,10 +22662,15 @@
      "Pg": 3.6,
      "p": 4.5,
      "f": 100,
-     "answer": 800
+     "answer": 800,
+     "Pms": "3600",
+     "ps": "4.5",
+     "pa": "4.5",
+     "Pcv": "3.6 GW is 3600 MW: 1 GW is 1000 MW.\n",
+     "xA": "800"
     }
    ],
-   "feedback": "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit: 1 GW is 1000 MW. If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
+   "feedback": "{Pcv}Number of turbines = {Pms} ÷ {pa}\nNumber of turbines = {xA}\nThis is why wind farms need so much space.",
    "key_terms": [
     "wind farm",
     "power",
@@ -21478,7 +22712,12 @@
      "Pg": 0.6,
      "p": 2,
      "f": 30,
-     "answer": 1000
+     "answer": 1000,
+     "Pms": "600",
+     "ps": "2",
+     "pa": "0.6",
+     "Pcv": "",
+     "xA": "1000"
     },
     {
      "txt": "A gas-fired power station has a steady power output of 1.2 GW. A wind turbine has a power output of 4 MW in a good wind, but over a year its average output is only 25% of this. How many of these turbines would give the same average power output?",
@@ -21486,7 +22725,12 @@
      "Pg": 1.2,
      "p": 4,
      "f": 25,
-     "answer": 1200
+     "answer": 1200,
+     "Pms": "1200",
+     "ps": "4",
+     "pa": "1",
+     "Pcv": "1.2 GW is 1200 MW: 1 GW is 1000 MW.\n",
+     "xA": "1200"
     },
     {
      "txt": "A gas-fired power station has a steady power output of 900 MW. A wind turbine has a power output of 3 MW in a good wind, but over a year its average output is only 40% of this. How many of these turbines would give the same average power output?",
@@ -21494,7 +22738,12 @@
      "Pg": 0.9,
      "p": 3,
      "f": 40,
-     "answer": 750
+     "answer": 750,
+     "Pms": "900",
+     "ps": "3",
+     "pa": "1.2",
+     "Pcv": "",
+     "xA": "750"
     },
     {
      "txt": "A gas-fired power station has a steady power output of 1.8 GW. A wind turbine has a power output of 3 MW in a good wind, but over a year its average output is only 40% of this. How many of these turbines would give the same average power output?",
@@ -21502,10 +22751,15 @@
      "Pg": 1.8,
      "p": 3,
      "f": 40,
-     "answer": 1500
+     "answer": 1500,
+     "Pms": "1800",
+     "ps": "3",
+     "pa": "1.2",
+     "Pcv": "1.8 GW is 1800 MW: 1 GW is 1000 MW.\n",
+     "xA": "1500"
     }
    ],
-   "feedback": "Number of turbines = power of the station ÷ power of one turbine, with both in the same unit: 1 GW is 1000 MW. If a turbine gives only part of its full output on average, use that average power. This is why wind farms need so much space.",
+   "feedback": "{Pcv}Use the turbine's average output, not its full output.\nAverage output = ({f} ÷ 100) × {ps}\nAverage output = {pa} MW\nNumber of turbines = {Pms} ÷ {pa}\nNumber of turbines = {xA}\nThis is why wind farms need so much space.",
    "key_terms": [
     "wind farm",
     "power",

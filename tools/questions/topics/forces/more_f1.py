@@ -543,3 +543,109 @@ mcq("S9-30", "P1.18", 2, "Which of these rocks has the greatest weight?",
      o("A 20 kg rock on Mars, where g = 3.7 N/kg", why="20 × 3.7 = 74 N, less than the 90 N of the rock on Earth.")],
     "Weight depends on both mass and g: W = m × g. Earth 90 N, Moon 80 N, Jupiter 75 N, Mars 74 N.",
     ["weight", "mass", "gravitational field strength"])
+
+
+# =====================================================================
+# Worked working in numeric feedback (23 Dec): formula, substitute, rearrange, answer with unit.
+# _wk adds display fields to each variant; xA is the answer as shown. Field names never repeat a formula's
+# symbols, so a line such as "a = {Fs} ÷ {ms}" is never read as a rearranged formula.
+# =====================================================================
+import math as _wmath
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def _wn(x, p=3):
+    """A worked-working number: p significant figures, standard form when very big or small, 10 000 with a space, − for minus."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wmath.floor(_wmath.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else ("%.*g" % (p, x))
+    if "e" in s:
+        s = ("%f" % float(s)).rstrip("0").rstrip(".")
+    neg, s = s.startswith("-"), s.lstrip("-")
+    ip, _, fp = s.partition(".")
+    if len(ip) > 4:
+        ip = ip[:-3] + " " + ip[-3:]
+    return ("−" if neg else "") + ip + ("." + fp if fp else "")
+
+
+def _wb(x, p=3):
+    """_wn(x), in brackets when it is in standard form."""
+    s = _wn(x, p)
+    return "(" + s + ")" if "×" in s else s
+
+
+def _wk(item_id, fb, fields=None):
+    """Worked working for a numeric item (or its a/b/c split). fb: text, or {"a": .., "b": .., "c": ..}."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        if isinstance(fb, dict) and it["id"][-1] not in fb:
+            continue
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.setdefault("xA", _wn(v["answer"]))
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+
+
+_wk("S7-24",
+    "Constant speed means the resultant force is zero. The balloon is rising, so air resistance acts downwards, with the weight.\n"
+    "Upthrust = weight + air resistance\n{Us} = {Ws} + air resistance\nAir resistance = {Us} − {Ws}\nAir resistance = {xA} N")
+
+_wk("S8-21",
+    "First the total mass of the van and its load.\nF = m × a\n{Fs} = m × {as_}\nm = {Fs} ÷ {as_}\nm = {mt} kg\n"
+    "Take away the mass of the empty van to leave the load.\nMass of load = {mt} − {mvs}\nMass of load = {xA} kg",
+    lambda v: {"as_": _nf(v["a"]), "mt": _wn(v["F"] / v["a"]), "mvs": _nf(v["mv"])})
+
+_wk("S8-22",
+    "Find the force first, from the first trolley.\nF = m × a\nF = {m1s} × {a1s}\nF = {F1} N\n"
+    "The same force acts on the second trolley.\nF = m × a\n{F1} = {m2s} × a\na = {F1} ÷ {m2s}\na = {xA} m/s²",
+    lambda v: {"m1s": _nf(v["m1"]), "a1s": _nf(v["a1"]), "m2s": _nf(v["m2"]), "F1": _wn(v["m1"] * v["a1"])})
+
+_wk("S8-26",
+    "First the acceleration.\nF = m × a\n{Fs} = {ms} × a\na = {Fs} ÷ {ms}\na = {acc} m/s²\n"
+    "The time in seconds: {h} hours is {ts} s.\na = (v − u) ÷ t\n{acc} = (v − u) ÷ {ts}\nv − u = {accb} × {ts}\nv − u = {xA} m/s\n"
+    "Even a tiny acceleration changes the speed a lot over a long time.",
+    lambda v: {"Fs": _nf(v["F"]), "ms": _nf(v["m"]), "acc": _wn(v["F"] / v["m"]), "accb": _wb(v["F"] / v["m"]), "ts": _nf(v["h"] * 3600)})
+
+_wk("S8-27",
+    "The rope must hold up her weight and also give her a resultant force upwards.\nHer weight:\nW = m × g\nW = {ms} × 10\nW = {Wt} N\n"
+    "The resultant force:\nF = m × a\nF = {ms} × {as_}\nF = {Fr} N\nTension = weight + resultant force\nTension = {Wt} + {Fr}\nTension = {xA} N",
+    lambda v: {"ms": _nf(v["m"]), "as_": _nf(v["a"]), "Wt": _wn(v["m"] * 10), "Fr": _wn(v["m"] * v["a"])})
+
+_wk("S9-21",
+    "Change in mass = {s1} − {s2}\nChange in mass = {dg} g\nThat is {dkg} kg: there are 1000 g in 1 kg.\n"
+    "W = m × g\nW = {dkg} × 10\nW = {WN} N\nThere are 1000 mN in 1 N.\nChange in weight = {WN} × 1000\nChange in weight = {xA} mN",
+    lambda v: {"dg": _nf(round(v["m1"] - v["m2"], 6)), "dkg": _nf(round((v["m1"] - v["m2"]) / 1000, 9)),
+               "WN": _nf(round((v["m1"] - v["m2"]) / 100, 9))})
+
+_wk("S9-23",
+    "Her largest force is the weight of the heaviest crate she can lift on Earth.\nW = m × g\nW = {mEs} × 10\nW = {WE} N\n"
+    "On {place} she can pull with the same force.\nW = m × g\n{WE} = m × {gs}\nm = {WE} ÷ {gs}\nm = {xA} kg",
+    lambda v: {"mEs": _nf(v["mE"]), "gs": _nf(v["g"]), "WE": _wn(v["mE"] * 10)})
+
+_wk("S9-26",
+    "The load is a weight, in N, so find the weight of one passenger.\nW = m × g\nW = {mp} × 10\nW = {Wp} N\n"
+    "Number of passengers = {Ls} ÷ {Wp}\nNumber of passengers = {xA}",
+    lambda v: {"Wp": _wn(v["mp"] * 10)})
+
+_wk("S9-29",
+    "Change the water's mass into a weight first. Only then add it to the bucket's weight: N + N.\nW = m × g\nW = {mws} × 10\nW = {Ww} N\n"
+    "Total weight = {Wbs} + {Ww}\nTotal weight = {xA} N",
+    lambda v: {"mws": _nf(v["mw"]), "Wbs": _nf(v["Wb"]), "Ww": _wn(v["mw"] * 10)})
+
+# Graph items that also calculate: the reading, then the working.
+_wk("S3-32", "Read both lines at {T} s: car A has travelled {dA} m and car B {dB} m.\nDistance apart = {dA} − {dB}\nDistance apart = {xA} m")
+
+_wk("S3-36",
+    "The line passes through the origin. At 40 s the train has travelled {y40} m.\nAverage speed = distance moved ÷ time taken\nAverage speed = {y40} ÷ 40\n"
+    "Average speed = {sp} m/s\nThe speed stays the same for the whole {T} s.\nAverage speed = distance moved ÷ time taken\n{sp} = distance ÷ {T}\n"
+    "Distance = {sp} × {T}\nDistance = {xA} m",
+    lambda v: {"sp": _wn(v["y40"] / 40)})
+
+_wk("S8-25", "Read the end of the line: a force of {Fe} N gives an acceleration of {ae} m/s².\nF = m × a\n{Fe} = m × {ae}\nm = {Fe} ÷ {ae}\nm = {xA} kg")

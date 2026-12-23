@@ -391,7 +391,7 @@ typed("S11-02", "P1.19", 1, "A driver sees a hazard and brakes. The car travels 
           "skidding distance": "The car hasn't started braking yet. This is the thinking distance.",
           "total distance": "The total is the stopping distance. This part is the thinking distance.",
           "safe distance": "This part of the stopping distance is the thinking distance.",
-          "displacement": "Name the part of the stopping distance: thinking distance."})
+          "displacement": "Name the part of the stopping distance: thinking distance."}, model="thinking distance")
 
 mcq("S11-03", "P1.19", 1, "What is the stopping distance of a car?",
     [o("The distance it travels from when the driver sees a hazard until it stops", True),

@@ -17630,6 +17630,7 @@
     "stops",
     "zero"
    ],
+   "model": "They move more slowly",
    "use": [
     "check",
     "fix"
@@ -24420,6 +24421,7 @@
     "bigger",
     "slower"
    ],
+   "model": "It pulls them apart",
    "use": [
     "check",
     "fix"
@@ -29722,6 +29724,7 @@
     "protect",
     "protects"
    ],
+   "model": "To reduce energy losses",
    "use": [
     "check",
     "fix"

@@ -312,7 +312,7 @@ for body, R, h in [("the Moon", 1740, 150), ("the Moon", 1740, 50), ("the Moon",
     v.append({"body": body, "Body": body[0].upper() + body[1:], "R": R, "Rs": _n(R), "h": h, "vs": _n(int(sp)), "v": sp,
               "rk": _n(R + h), "rm": _sf(r), "Tsec": _n(int(_sf3(T))), "ans3": _n(_sf3(T / 60)), "answer": _r4(T / 60)})
 numeric("S63-24", "P8.6", 3, "A spacecraft orbits {body} {h} km above its surface, at a speed of {vs} m/s. The radius of {body} is {Rs} km. Calculate the spacecraft's time period in minutes. Give your answer to 3 significant figures.", "minutes", v,
-        "The orbital radius is measured from the centre.\nr = {Rs} km + {h} km\nr = {rk} km\nr = {rm} m\nv = 2πr ÷ T\n{vs} = 2π × {rm} ÷ T\nT = 2π × {rm} ÷ {vs}\nT = {Tsec} s\nDivide by 60 for minutes: {ans3} minutes.",
+        "The orbital radius is measured from the centre.\nr = {Rs} km + {h} km\nr = {rk} km\nr = {rm} m\nv = 2πr ÷ T\n{vs} = 2π × {rm} ÷ T\nT = 2π × {rm} ÷ {vs}\nT = {Tsec} s\nThere are 60 s in 1 minute.\nT = {Tsec} ÷ 60\nT = {ans3} minutes",
         ["time period", "orbital radius", "orbital speed"],
         wrong_from=["2*3.141592653589793*h*1000/v/60", "2*3.141592653589793*R*1000/v/60", "2*3.141592653589793*(R+h)*1000/v", "2*3.141592653589793*(R+h)/v/60",
                     "2*3.141592653589793*(R-h)*1000/v/60", "3.141592653589793*(R+h)*1000/v/60", "2*3.141592653589793*(R+h)*1000/v/3600",

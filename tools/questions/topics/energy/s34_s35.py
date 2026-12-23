@@ -847,3 +847,120 @@ spot("S35-64", "P4.15", 2, "A 50 g egg falls from rest from a height of 5.0 m. A
       o("= 0.50 × 5.0", why="Two slips: 50 g is 0.050 kg, and g = 10 N/kg must be in the equation.")],
      "Lines 1 and 2 are right: with no air resistance, the KE gained equals the GPE lost. But the mass must be in kg.\n50 g = 0.050 kg\nGPE = m × g × h\n= 0.050 × 10 × 5.0\n= 2.5 J\nSo the KE gained is 2.5 J.",
      ["conservation of energy", "unit conversion"], carried=[3], practice=True)
+
+
+# =====================================================================
+# Worked working in numeric feedback (23 Dec): formula, substitute, rearrange, answer with unit.
+# _wk adds display fields to each variant; xA is the answer as shown. Field names never repeat a formula's
+# symbols, so a line such as "a = {Fs} ÷ {ms}" is never read as a rearranged formula.
+# =====================================================================
+import math as _wmath
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def _wn(x, p=3):
+    """A worked-working number: p significant figures, standard form when very big or small, 10 000 with a space, − for minus."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wmath.floor(_wmath.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else ("%.*g" % (p, x))
+    if "e" in s:
+        s = ("%f" % float(s)).rstrip("0").rstrip(".")
+    neg, s = s.startswith("-"), s.lstrip("-")
+    ip, _, fp = s.partition(".")
+    if len(ip) > 4:
+        ip = ip[:-3] + " " + ip[-3:]
+    return ("−" if neg else "") + ip + ("." + fp if fp else "")
+
+
+def _wb(x, p=3):
+    """_wn(x), in brackets when it is in standard form."""
+    s = _wn(x, p)
+    return "(" + s + ")" if "×" in s else s
+
+
+def _wk(item_id, fb, fields=None):
+    """Worked working for a numeric item (or its a/b/c split). fb: text, or {"a": .., "b": .., "c": ..}."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        if isinstance(fb, dict) and it["id"][-1] not in fb:
+            continue
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.setdefault("xA", _wn(v["answer"]))
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+import re as _wre
+
+
+def _n0(s):
+    """The number in a given value such as '2.0 kg' or '13 500 J', as the stem writes it."""
+    return s.rsplit(" ", 1)[0]
+
+
+_GPE = "GPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {xA} J"
+_wk("S35-01", {"a": _GPE, "b": "{ms} is {mkg} kg.\n" + _GPE, "c": "{ms} is {mkg} kg and {hs} is {hm} m.\n" + _GPE},
+    lambda v: {"mkg": _n0(v["ms"]) if v["mk"] == 1 else gp(v["m"] * v["mk"]), "hm": _n0(v["hs"]) if v["hk"] == 1 else gp(v["h"] * v["hk"])})
+
+_GH = "GPE = m × g × h\n{EJ} = {mkg} × 10 × h\n{EJ} = {mg} × h\nh = {EJ} ÷ {mg}\nh = {xA} m"
+_wk("S35-02", {"a": _GH, "b": "{Es} is {EJ} J.\n" + _GH, "c": "{ms} is {mkg} kg.\n" + _GH},
+    lambda v: {"EJ": _n0(v["Es"]) if v["Ek"] == 1 else gp(v["E"] * v["Ek"]), "mkg": _n0(v["ms"]) if v["mk"] == 1 else gp(v["m"] * v["mk"]),
+               "mg": gp(r6(v["m"] * v["mk"] * 10))})
+
+_wk("S35-03", "GPE = m × g × h\n{EJ} = m × 10 × {hm}\n{EJ} = m × {gh}\nm = {EJ} ÷ {gh}\nm = {xA} kg",
+    lambda v: {"EJ": _n0(v["Es"]), "hm": _n0(v["hs"]), "gh": gp(r6(10 * v["h"]))})
+
+_KE = "KE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = ½ × {mkg} × {v2}\nKE = {xA} J"
+_wk("S35-08", {"a": "Square the speed first.\n" + _KE, "b": "{ms} is {mkg} kg.\n" + _KE,
+               "c": "To change km/h to m/s, divide by 3.6: {ss} is {vm} m/s.\n" + _KE},
+    lambda v: {"mkg": _n0(v["ms"]) if v["mk"] == 1 else gp(v["m"] * v["mk"]), "vm": _n0(v["ss"]) if v["vk"] == 1 else gp(r6(v["v"] * v["vk"])),
+               "v2": gp(r6((v["v"] * v["vk"]) ** 2))})
+
+_KV = ("KE = ½ × m × v²\n{EJ} = ½ × {mkg} × v²\n{EJ} = {hm} × v²\nv² = {EJ} ÷ {hm}\nv² = {v2} m²/s²\n"
+       "Take the square root to find v.\nv = √{v2}\nv = {xA} m/s")
+_wk("S35-09", {"a": _KV, "b": "{Es} is {EJ} J.\n" + _KV, "c": "{ms} is {mkg} kg.\n" + _KV},
+    lambda v: {"EJ": _n0(v["Es"]) if v["Ek"] == 1 else gp(v["E"] * v["Ek"]), "mkg": _n0(v["ms"]) if v["mk"] == 1 else gp(v["m"] * v["mk"]),
+               "hm": gp(r6(v["m"] * v["mk"] / 2)), "v2": gp(r6(2 * v["E"] * v["Ek"] / (v["m"] * v["mk"])))})
+
+_wk("S35-10", "KE = ½ × m × v²\n{EJ} = ½ × m × {vm}²\n{EJ} = m × {hv2}\nm = {EJ} ÷ {hv2}\nm = {xA} kg",
+    lambda v: {"EJ": _n0(v["Es"]), "vm": _n0(v["vs"]), "hv2": gp(r6(v["v"] ** 2 / 2))})
+
+
+def _f16(v):
+    t = v["txt"]
+    d = {"mgr": _wre.search(r"An? ([\d.]+) (?:kg|g) ", t).group(1), "mkg": gp(v["m"] * v["mk"]) if v["mk"] != 1 else _wre.search(r"An? ([\d.]+) kg ", t).group(1)}
+    hs = _wre.findall(r"([\d.]+) m\b", t)
+    d.update(h1s=hs[0], h2s=hs[1] if len(hs) > 1 else "", hd=hs[0] if len(hs) == 1 else gp(r6(v["h1"] - v["h2"])))
+    return d
+
+
+_KG = ("With no air resistance, the kinetic energy gained equals the gravitational potential energy lost.\n"
+       "GPE = m × g × h\nGPE = {mkg} × 10 × {hd}\nGPE = {xA} J\nSo it has {xA} J of kinetic energy just before it lands.")
+_wk("S35-16", {"a": _KG, "b": "{mgr} g is {mkg} kg.\n" + _KG,
+               "c": "It falls from {h1s} m down to {h2s} m.\nHeight fallen = {h1s} − {h2s}\nHeight fallen = {hd} m\n" + _KG}, _f16)
+
+_wk("S35-17",
+    "GPE lost = KE gained\nm × g × h = ½ × m × v²\n{mkg} × 10 × {hm} = ½ × {mkg} × v²\n{Ep} = {hm_} × v²\nv² = {Ep} ÷ {hm_}\nv² = {v2} m²/s²\n"
+    "Take the square root to find v.\nv = √{v2}\nv = {xA} m/s\nThe mass cancels, so any mass dropped from this height gives the same speed.",
+    lambda v: {"mkg": _n0(v["ms"]), "hm": _n0(v["hs"]), "Ep": gp(r6(v["m"] * 10 * v["h"])), "hm_": gp(r6(v["m"] / 2)), "v2": gp(r6(20 * v["h"]))})
+
+_wk("S35-18",
+    "At the top the ball stops for an instant, so all its kinetic energy has become gravitational potential energy.\n"
+    "KE lost = GPE gained\n½ × m × v² = m × g × h\n½ × {mkg} × {vm}² = {mkg} × 10 × h\n{Ek_} = {mg} × h\nh = {Ek_} ÷ {mg}\nh = {xA} m",
+    lambda v: {"mkg": _n0(v["ms"]), "vm": _n0(v["vs"]), "Ek_": gp(r6(0.5 * v["m"] * v["v"] ** 2)), "mg": gp(r6(v["m"] * 10))})
+
+_FR = ("GPE lost = KE gained + work done against friction\nFirst the GPE lost:\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Ep} J\n"
+       "Then the KE gained:\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = {Ek_} J\n"
+       "{Ep} = {Ek_} + work against friction\nWork against friction = {Ep} − {Ek_}\nWork against friction = {xA} J")
+_wk("S35-19", {"a": _FR, "b": "{ms} is {mkg} kg.\n" + _FR, "c": "{ms} is {mkg} kg and {hs} is {hm} m.\n" + _FR},
+    lambda v: {"mkg": _n0(v["ms"]) if v["mk"] == 1 else gp(v["m"] * v["mk"]), "hm": _n0(v["hs"]) if v["hk"] == 1 else gp(r6(v["h"] * v["hk"])),
+               "vm": _n0(v["vs"]), "Ep": gp(r6(v["m"] * v["mk"] * 10 * v["h"] * v["hk"])), "Ek_": gp(r6(0.5 * v["m"] * v["mk"] * v["v"] ** 2))})
+
+_wk("S35-15",
+    "Read the end of the curve: at {vx} m/s the kinetic energy is {Exs} J.\nKE = ½ × m × v²\n{Exs} = ½ × m × {vx}²\n{Exs} = m × {hv2}\nm = {Exs} ÷ {hv2}\nm = {xA} kg",
+    lambda v: {"Exs": gp(v["Ex"]), "hv2": gp(r6(v["vx"] ** 2 / 2))})

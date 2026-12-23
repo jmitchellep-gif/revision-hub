@@ -101,7 +101,7 @@ typed("S36-02", "P4.16", 1, "What is meant by power? Answer in words.", "A short
                  ["energy", "divided", "time"], ["work", "divided", "time"],
                  ["how", "quick", "energy"], ["how", "quick", "work"], ["speed", "energy", "transferred"], ["fast", "energy", "transferred"]],
       reject_words=["given", "total", "stored", "store", "stores", "force", "current", "voltage", "charge", "distance", "multiplied", "times", "not"],
-      not_with=["S36-01", "S36-03", "S36-06"])
+      not_with=["S36-01", "S36-03", "S36-06"], model="The rate at which energy is transferred")
 
 v = [{"dev": d, "P": p} for d, p in [("lamp", 60), ("kettle", "2200"), ("motor", 750), ("heater", "1500")]]
 mcq("S36-03", "P4.16", 1, "A {dev} has a power of {P} W. What does this mean?",
@@ -402,3 +402,122 @@ spot("S36-64", "P4.17", 3, "A cyclist pushes with a steady forward force of 40 N
       o("d = 0.60 ÷ 100", why="That divides, and by 100. 1 km is 1000 m, so multiply: 0.60 × 1000 = 600 m.")],
      "The distance must be in metres: 1 km is 1000 m, so 0.60 km is 600 m, not 60 m.\nW = F × d\n= 40 × 600\n= 24 000 J\nP = W ÷ t\n= 24 000 ÷ 120\n= 200 W",
      ["power", "work done", "unit conversion"], carried=[1, 5, 6, 8, 9], practice=True)
+
+
+# =====================================================================
+# Worked working in numeric feedback (23 Dec): formula, substitute, rearrange, answer with unit.
+# _wk adds display fields to each variant; xA is the answer as shown. Field names never repeat a formula's
+# symbols, so a line such as "a = {Fs} ÷ {ms}" is never read as a rearranged formula.
+# =====================================================================
+import math as _wmath
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def _wn(x, p=3):
+    """A worked-working number: p significant figures, standard form when very big or small, 10 000 with a space, − for minus."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wmath.floor(_wmath.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else ("%.*g" % (p, x))
+    if "e" in s:
+        s = ("%f" % float(s)).rstrip("0").rstrip(".")
+    neg, s = s.startswith("-"), s.lstrip("-")
+    ip, _, fp = s.partition(".")
+    if len(ip) > 4:
+        ip = ip[:-3] + " " + ip[-3:]
+    return ("−" if neg else "") + ip + ("." + fp if fp else "")
+
+
+def _wb(x, p=3):
+    """_wn(x), in brackets when it is in standard form."""
+    s = _wn(x, p)
+    return "(" + s + ")" if "×" in s else s
+
+
+def _wk(item_id, fb, fields=None):
+    """Worked working for a numeric item (or its a/b/c split). fb: text, or {"a": .., "b": .., "c": ..}."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        if isinstance(fb, dict) and it["id"][-1] not in fb:
+            continue
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.setdefault("xA", _wn(v["answer"]))
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+import re as _wre
+
+_TS = {"s": 1, "minutes": 60, "minute": 60, "hour": 3600, "hours": 3600, "day": 86400}
+_TW = {"minutes": "There are 60 s in 1 minute", "hour": "There are 3600 s in 1 hour", "hours": "There are 3600 s in 1 hour", "day": "There are 86 400 s in 1 day"}
+_EW = {"kJ": "1 kJ is 1000 J", "MJ": "1 MJ is 1 000 000 J", "kW": "1 kW is 1000 W"}
+
+
+def _cv(*pairs):
+    """Unit changes as one sentence: pairs of (given text such as '2.5 minutes', value in SI, SI unit)."""
+    out = []
+    for given, si, u in pairs:
+        unit = given.split()[-1]
+        if unit in ("J", "W", "s"):
+            continue
+        out.append("%s is %s %s" % (given, sp(si), u))
+    return ("Change the units first: " + ", and ".join(out) + ".\n") if out else ""
+
+
+_wk("S36-09", "{cv}P = W ÷ t\nP = {EJs} ÷ {tss}\nP = {xA} W",
+    lambda v: {"cv": _cv((v["E"], v["Ej"], "J"), (v["t"], v["ts"], "s")), "EJs": sp(v["Ej"]), "tss": sp(v["ts"])})
+
+_wk("S36-10", "{cv}P = W ÷ t\n{Pws} = W ÷ {tss}\nW = {Pws} × {tss}\nW = {xA} J",
+    lambda v: {"cv": _cv((v["P"], v["Pw"], "W"), (v["t"], v["ts"], "s")), "Pws": sp(v["Pw"]), "tss": sp(v["ts"])})
+
+_T11 = "{cv}P = W ÷ t\n{Pws} = {EJs} ÷ t\nt = {EJs} ÷ {Pws}\nt = {tsec} s"
+_wk("S36-11", {"a": _T11, "b": _T11, "c": _T11 + "\nThere are 60 s in 1 minute.\nTime = {tsec} ÷ 60\nTime = {xA} minutes"},
+    lambda v: {"cv": _cv((v["E"], v["Ej"], "J"), (v["P"], v["Pw"], "W")), "EJs": sp(v["Ej"]), "Pws": sp(v["Pw"]), "tsec": _wn(v["Ej"] / v["Pw"])})
+
+
+def _f12(v):
+    t = v["txt"]
+    d = {"hgs": _wre.search(r"(?:through|height(?: of)?) ([\d.]+) (?:m|cm)\b", t).group(1),
+         "tgs": _wre.search(r"in ([\d.]+) (?:s|minutes)\.", t).group(1), "Wd": sp(r6(v["m"] * 10 * v["h"])), "tss": sp(v["t"])}
+    w = _wre.search(r"weight ([\d.]+) N", t)
+    m = _wre.search(r"([\d.]+) (kg|g)\b", t)
+    d["Fw"] = w.group(1) if w else ""
+    d["mgs"] = m.group(1) if m else ""
+    d["mkg"] = sp(v["m"]) if (m and m.group(2) == "g") else d["mgs"]
+    d["hm"] = sp(v["h"]) if " cm" in t else d["hgs"]
+    d["tss"] = sp(v["t"]) if "minutes" in t else d["tgs"]
+    cv = []
+    if m and m.group(2) == "g":
+        cv.append("%s g is %s kg" % (d["mgs"], d["mkg"]))
+    if " cm" in t:
+        cv.append("%s cm is %s m" % (d["hgs"], d["hm"]))
+    if "minutes" in t:
+        cv.append("%s minutes is %s s" % (d["tgs"], d["tss"]))
+    d["cv"] = ("Change the units first: " + ", and ".join(cv) + ".\n") if cv else ""
+    return d
+
+
+_P12 = "P = W ÷ t\nP = {Wd} ÷ {tss}\nP = {xA} W"
+_L12 = "{cv}The work done lifting the load is its gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Wd} J\n" + _P12
+_wk("S36-12", {"a": "The work done lifting the load is its weight × the height.\nW = F × d\nW = {Fw} × {hm}\nW = {Wd} J\n" + _P12, "b": _L12, "c": _L12}, _f12)
+
+_wk("S36-13",
+    "{cv}The work done is the load's gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {m} × 10 × {h}\nGPE = {Wd} J\n"
+    "P = W ÷ t\n{Pws} = {Wd} ÷ t\nt = {Wd} ÷ {Pws}\nt = {xA} s",
+    lambda v: {"cv": _cv((v["P"], v["Pw"], "W")), "Pws": sp(v["Pw"]), "Wd": sp(r6(v["m"] * 10 * v["h"]))})
+
+_wk("S36-14",
+    "First the energy transferred to the kinetic store.\nKE = ½ × m × v²\nKE = ½ × {m} × {v}²\nKE = {Ek_} J\nP = W ÷ t\nP = {Ek_} ÷ {t}\nP = {xA} W",
+    lambda v: {"Ek_": sp(r6(0.5 * v["mm"] * v["v"] ** 2))})
+
+_wk("S36-16",
+    "Mean time = ({t1} + {t2} + {t3}) ÷ 3\nMean time = {tsum} ÷ 3\nMean time = {tm} s\n"
+    "The work done is her gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {m} × 10 × {h}\nGPE = {Wd} J\n"
+    "P = W ÷ t\nP = {Wd} ÷ {tm}\nP = {xA} W",
+    lambda v: {"tsum": "%.1f" % (v["t1"] + v["t2"] + v["t3"]), "tm": "%.1f" % ((v["t1"] + v["t2"] + v["t3"]) / 3), "Wd": sp(r6(v["m"] * 10 * v["h"]))})
+
+_wk("S36-15", "Read the end of the line: {e} J in {x} s.\nP = W ÷ t\nP = {e} ÷ {x}\nP = {xA} W\nThis is the gradient of the line.")

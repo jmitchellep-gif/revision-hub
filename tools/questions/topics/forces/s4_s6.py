@@ -200,7 +200,7 @@ typed("S4-11", "P1.6", 2, "A car is moving forwards along a straight road. Its a
           "it has stopped": "It hasn't stopped yet: it is still moving forwards, and its speed is decreasing by 2 m/s every second."},
       accept_if=[["decreasing"], ["decreases"], ["decrease"], ["slowing"], ["slows"], ["slower"], ["decelerating"], ["decelerates"], ["deceleration"],
                  ["decelerate"], ["reducing"], ["reduces"], ["going", "down"], ["goes", "down"], ["falling"], ["falls"], ["dropping"], ["drops"]],
-      reject_words=["immediately", "instantly", "not", "isnt", "increasing", "increases", "increase", "accelerating", "accelerates", "faster", "speeding", "up", "constant", "same", "backwards", "reverse", "reversing"])
+      reject_words=["immediately", "instantly", "not", "isnt", "increasing", "increases", "increase", "accelerating", "accelerates", "faster", "speeding", "up", "constant", "same", "backwards", "reverse", "reversing"], model="It decreases at a constant rate")
 
 mcq("S4-12", "P1.6", 1, "A cyclist is speeding up with a constant acceleration of 3 m/s². What does this tell you?",
     [o("Each second, her velocity goes up by 3 m/s.", True),
@@ -613,7 +613,7 @@ typed("S5-17", "P1.9", 1, "The velocity stays positive throughout a journey. Wha
           "momentum": "The area under a velocity-time graph is the distance travelled.",
           "distance per second": "Distance per second is a speed. The area is the distance itself."},
       accept_if=[["distance"], ["displacement"], ["how", "far"]], reject_words=["not", "per", "second", "acceleration", "gradient", "divided", "squared", "change"],
-      not_with=["S5-21", "S5-16"])
+      not_with=["S5-21", "S5-16"], model="distance travelled")
 
 v = []
 for t1, v1, t2 in [(10, 20, 16), (8, 15, 14), (6, 25, 12), (4, 30, 10), (12, 20, 16)]:
@@ -802,7 +802,7 @@ typed("S6-05", "P1.11", 1, "A force can change an object's speed or its directio
           "gravity": "Name the effect on the object: the third one is a change of shape.",
           "material": "A force doesn't change what an object is made of. The third effect is a change of shape."},
       accept_if=[["shape"], ["deform"], ["deforms"], ["deformation"], ["stretch"], ["squash"], ["compress"], ["bend"], ["twist"], ["length"], ["size"], ["volume"], ["dimensions"]],
-      reject_words=["not", "mass", "weight", "colour", "energy", "temperature", "position"], not_with=["S6-01", "S6-03"])
+      reject_words=["not", "mass", "weight", "colour", "energy", "temperature", "position"], not_with=["S6-01", "S6-03"], model="Change its shape")
 
 # ---------------- P1.12 types of force ----------------
 _CN = ["Contact force", "Non-contact force"]
@@ -871,7 +871,7 @@ typed("S6-09", "P1.12", 1, "A boat floats on a lake. What is the name of the upw
           "pressure": "Water pressure causes the push, but name the force: upthrust.",
           "water pressure": "Water pressure causes the push, but name the force: upthrust.",
           "upforce": "Name the force: upthrust."},
-      accept_if=[["upthrust"], ["up", "thrust"], ["buoyancy"], ["buoyant"]], reject_words=["weight", "not", "down", "downthrust"])
+      accept_if=[["upthrust"], ["up", "thrust"], ["buoyancy"], ["buoyant"]], reject_words=["weight", "not", "down", "downthrust"], model="upthrust")
 
 typed("S6-10", "P1.12", 1, "A lamp hangs at rest from a cable fixed to the ceiling. What is the name of the force that the cable exerts on the lamp?", "One word or a short phrase",
       ["tension", "the tension", "tension force", "tension in the cable", "the tension in the cable", "cable tension", "tensile force", "tension (pull)",

@@ -235,7 +235,7 @@ typed("S68-12", "P1.29", 1,
           "no direction": "The air does push on the blades: upwards, opposite to the blades' push on the air.",
           "it doesnt push": "Every force has a partner: the air pushes the blades upwards."},
       accept_if=[["up"], ["upwards"], ["upward"]],
-      reject_words=["down", "downwards", "downward", "not", "doesnt", "dont", "isnt", "sideways"], not_with=["S68-22"])
+      reject_words=["down", "downwards", "downward", "not", "doesnt", "dont", "isnt", "sideways"], not_with=["S68-22"], model="upwards")
 
 typed("S68-13", "P1.29", 2,
       "A magnet is held just above a steel paper clip. The paper clip jumps up and sticks to the magnet. While the paper clip is still rising, what type of force (for example, friction) does it exert on the magnet as the third-law partner of the magnet's pull on it?",
@@ -279,7 +279,7 @@ typed("S68-13", "P1.29", 2,
           "a non-contact force": "True, but which non-contact force? Name the type: magnetic.",
           "magnetic field": "A field isn't a force. Say magnetic force.",
           "a magnetic field": "A field isn't a force. Say magnetic force."},
-      accept_if=[["magnetic"], ["magnetism"]], reject_words=["repulsion", "repulsive", "not", "gravitational", "gravity", "no", "isnt", "electrostatic"])
+      accept_if=[["magnetic"], ["magnetism"]], reject_words=["repulsion", "repulsive", "not", "gravitational", "gravity", "no", "isnt", "electrostatic"], model="magnetic force")
 
 multi("S68-14", "P1.29", 2, "Which of these are Newton's third-law pairs? Choose all that apply.",
       [o("A car's tyres push the road backwards; the road pushes the tyres forwards.", True),
@@ -362,7 +362,7 @@ typed("S68-18", "P1.29", 1,
                  ["equal", "other", "direction"], ["same", "size", "other", "direction"], ["equal", "other", "way"], ["same", "size", "other", "way"],
                  ["equal", "reverse"], ["same", "size", "reverse"], ["equal", "reversed"], ["same", "size", "reversed"]],
       reject_words=["not", "smaller", "bigger", "larger", "greater", "less", "more", "half", "double", "twice", "isnt", "arent"],
-      not_with=["S68-01", "S68-06", "S68-07", "S68-08", "S68-09", "S68-15"])
+      not_with=["S68-01", "S68-06", "S68-07", "S68-08", "S68-09", "S68-15"], model="equal and opposite")
 
 spot("S68-19", "P1.29", 2, "A book of weight 15 N rests on a table. A student describes the forces.",
      ["The Earth pulls the book downwards with a force of 15 N.",
@@ -856,3 +856,132 @@ spot("S69-64", "P1.31", 3,
       o("So the weight acts 1.0 m from the pivot.", why="1.0 m is the pivot's distance from A. The weight acts at the middle: 1.5 − 1.0 = 0.5 m from the pivot.")],
      "The weight acts at the centre of gravity, 1.5 m from A; the pivot is 1.0 m from A, so the weight is 0.5 m from the pivot.\nF × 1.0 = 200 × 0.5\nF = 100 N",
      ["centre of gravity", "principle of moments"], carried=[4, 5], practice=True, not_with=["S69-11", "S69-15"])
+
+
+# =====================================================================
+# Worked working in numeric feedback (23 Dec): formula, substitute, rearrange, answer with unit.
+# _wk adds display fields to each variant; xA is the answer as shown. Field names never repeat a formula's
+# symbols, so a line such as "a = {Fs} ÷ {ms}" is never read as a rearranged formula.
+# =====================================================================
+import math as _wmath
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def _wn(x, p=3):
+    """A worked-working number: p significant figures, standard form when very big or small, 10 000 with a space, − for minus."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wmath.floor(_wmath.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else ("%.*g" % (p, x))
+    if "e" in s:
+        s = ("%f" % float(s)).rstrip("0").rstrip(".")
+    neg, s = s.startswith("-"), s.lstrip("-")
+    ip, _, fp = s.partition(".")
+    if len(ip) > 4:
+        ip = ip[:-3] + " " + ip[-3:]
+    return ("−" if neg else "") + ip + ("." + fp if fp else "")
+
+
+def _wb(x, p=3):
+    """_wn(x), in brackets when it is in standard form."""
+    s = _wn(x, p)
+    return "(" + s + ")" if "×" in s else s
+
+
+def _wk(item_id, fb, fields=None):
+    """Worked working for a numeric item (or its a/b/c split). fb: text, or {"a": .., "b": .., "c": ..}."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        if isinstance(fb, dict) and it["id"][-1] not in fb:
+            continue
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.setdefault("xA", _wn(v["answer"]))
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+import re as _wre
+
+
+def _num_before(text, unit):
+    """The number written just before a unit in a stem (as the student sees it, e.g. 0.80)."""
+    return _wre.search(r"([\d.]+) " + unit + r"\b", text).group(1)
+
+
+_TL = "By Newton's third law, the object pulls the Earth up with a gravitational force of the same size as its weight.\n"
+_wk("S68-03", {"b": _TL + "W = m × g\nW = {ms} × 10\nW = {xA} N",
+               "c": _TL + "{mgs} g is {kg} kg.\nW = m × g\nW = {kg} × 10\nW = {xA} N"},
+    lambda v: {"ms": _nf(v["m"])} if "m" in v else {"mgs": _nf(v["mg"]), "kg": _nf(v["mg"] / 1000)} if "mg" in v else {})
+
+_wk("S68-10",
+    "By Newton's third law, the body that was pushed pushes back on {who} with an equal force, {Fs} N. Use the pusher's own mass.\n"
+    "F = m × a\n{Fs} = {mAs} × a\na = {Fs} ÷ {mAs}\na = {xA} m/s²",
+    lambda v: {"Fs": _num_before(v["desc"], "N"), "mAs": _num_before(v["desc"].split("pushes")[0], "kg"),
+               "xA": ("%.1f" % v["answer"]) if "2.0 kg" in v["desc"] else _wn(v["answer"])})
+
+_MOM = "Moment = force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m"
+_wk("S69-01", {"a": _MOM, "b": "{dcs} cm is {dm} m.\n" + _MOM,
+               "c": "First the weight.\nW = m × g\nW = {mks} × 10\nW = {Fs} N\n{dcs} cm is {dm} m.\n" + _MOM},
+    lambda v: {"Fs": _nf(v["F"]), "dm": _num_before(v["desc"], "m") if "dc" not in v else _nf(v["d"]),
+               "dcs": _num_before(v["desc"], "cm") if "dc" in v else "", "mks": _num_before(v["desc"], "kg") if "m" in v else ""})
+
+_wk("S69-02", {"a": "Moment = force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
+               "b": "{xs} cm is {xm} m.\nMoment = force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
+               "c": "Moment = force × perpendicular distance\n{Ms} = {xs} × distance\nDistance = {Ms} ÷ {xs}\nDistance = {dm} m\n"
+                    "The moment is in N m, so this distance is in m. There are 100 cm in 1 m.\nDistance = {dm} × 100\nDistance = {xA} cm"},
+    lambda v: {"Ms": _nf(v["M"]), "xs": _nf(v["x"]), "xm": _nf(v["x"] / 100) if "cm from" in v["desc"] else _nf(v["x"]),
+               "dm": _wn(v["M"] / v["x"])})
+
+_wk("S69-11",
+    "A uniform plank's centre of gravity is at its middle, half its length from either end.\nHalf the length = {L} ÷ 2\nHalf the length = {half} m\n"
+    "Distance from pivot = {half} − {p}\nDistance from pivot = {xA} m",
+    lambda v: {"half": _nf(float(v["L"]) / 2)})
+
+_SEE = ("Balanced, so the clockwise moment equals the anticlockwise moment.\nW(B) × d(B) = W(A) × d(A)\nW(B) × {dBs} = {WAs} × {dAs}\n"
+        "W(B) × {dBs} = {MA}\nW(B) = {MA} ÷ {dBs}\nW(B) = {xA} N")
+_wk("S69-13", {"a": _SEE, "b": "First child A's weight.\nW = m × g\nW(A) = {mAs} × 10\nW(A) = {WAs} N\n" + _SEE,
+               "c": "Children A and C both turn the seesaw the same way, so add their moments.\n"
+                    "W(B) × d(B) = (W(A) × d(A)) + (W(C) × d(C))\nW(B) × {dBs} = ({WAs} × {dAs}) + ({W2s} × {d2s})\n"
+                    "W(B) × {dBs} = {MA} + {MC}\nW(B) × {dBs} = {Mt}\nW(B) = {Mt} ÷ {dBs}\nW(B) = {xA} N"},
+    lambda v: (lambda WA: {"dAs": _nf(v["dA"]), "dBs": _nf(v["dB"]), "WAs": _nf(WA), "mAs": _nf(v.get("mA", 0)),
+                           "MA": _wn(WA * v["dA"]), "W2s": _nf(v.get("W2", 0)), "d2s": _nf(v.get("d2", 0)),
+                           "MC": _wn(v.get("W2", 0) * v.get("d2", 0)), "Mt": _wn(WA * v["dA"] + v.get("W2", 0) * v.get("d2", 0))})
+    (v["WA"] if "WA" in v else v["mA"] * 10))
+
+_wk("S69-14",
+    "Measure each distance from the pivot at the 50 cm mark, not from the end of the rule.\nd1 = 50 − {x1}\nd1 = {d1} cm\n"
+    "Balanced, so the clockwise moment equals the anticlockwise moment.\nW1 × d1 = W2 × d2\n{W1} × {d1} = {W2} × d2\n{M1} = {W2} × d2\n"
+    "d2 = {M1} ÷ {W2}\nd2 = {d2} cm\nThe second weight hangs on the other side, so add this to 50 cm.\nMark = 50 + {d2}\nMark = {xA} cm",
+    lambda v: {"d1": _nf(50 - v["x1"]), "M1": _wn(v["w1"] * (50 - v["x1"])), "d2": _wn(v["w1"] * (50 - v["x1"]) / v["w2"])})
+
+_wk("S69-15",
+    "The plank's weight acts at its middle (its centre of gravity).\nHalf the length = {L} ÷ 2\nHalf the length = {half} m\n"
+    "Pivot to middle = {half} − {p}\nPivot to middle = {dm} m\nBalanced, so the moment of the force at A equals the moment of the weight.\n"
+    "F × {p} = {W} × {dm}\nF × {p} = {Mw}\nF = {Mw} ÷ {p}\nF = {xA} N",
+    lambda v: {"half": _nf(v["l"] / 2), "dm": _nf(_r(v["l"] / 2 - v["pp"])), "Mw": _wn(v["W"] * (v["l"] / 2 - v["pp"]))})
+
+_wk("S69-17",
+    "Measure each distance from the pivot.\nPivot to other end = {L} − {a}\nPivot to other end = {b} m\n"
+    "Balanced, so the moment of your force equals the moment of the rock's force.\nF × {b} = {R} × {a}\nF × {b} = {M}\nF = {M} ÷ {b}\nF = {xA} N",
+    lambda v: {"b": _nf(_r(v["l"] - v["aa"])), "M": _wn(v["r"] * v["aa"])})
+
+_BM = "F(B) × beam length = load × distance from A\nF(B) × {Ls} = {Ws} × {xm}\nF(B) × {Ls} = {M}\nF(B) = {M} ÷ {Ls}\nF(B) = {xA} N"
+_wk("S69-21", {"a": "Take moments about A, so the force from A has no moment.\n" + _BM,
+               "b": "Take moments about B, so the force from B has no moment.\nLoad to B = {Ls} − {xm}\nLoad to B = {y} m\n"
+                    "F(A) × beam length = load × distance from B\nF(A) × {Ls} = {Ws} × {y}\nF(A) × {Ls} = {M}\nF(A) = {M} ÷ {Ls}\nF(A) = {xA} N",
+               "c": "First the box's weight.\nW = m × g\nW = {mks} × 10\nW = {Ws} N\n{xcs} cm is {xm} m. Take moments about A, so the force from A has no moment.\n" + _BM},
+    lambda v: {"Ls": _nf(v["L"]), "Ws": _nf(v["W"]), "xm": _nf(v["x"]), "y": _nf(_r(v["L"] - v["x"])), "mks": _nf(v.get("m", 0)), "xcs": _nf(v.get("xc", 0)),
+               "M": _wn(v["W"] * (v["L"] - v["x"] if v["S"] == "A" else v["x"]))})
+
+_wk("S69-25",
+    "The beam is light and balanced, so the two upward forces add up to the weight of the load.\nF(A) + F(B) = load\n{A_} + F(B) = {W_}\nF(B) = {W_} − {A_}\nF(B) = {xA} N",
+    lambda v: {"A_": _nf(v["A"]), "W_": _nf(v["W"])})
+
+_wk("S69-23",
+    "The graph starts at the load's weight, {W} N: with the load at A, A holds it all. At {x} m from A, the graph shows a force of {FA} N from A.\n"
+    "The two upward forces add up to the weight of the load.\nF(A) + F(B) = load\n{FA} + F(B) = {W}\nF(B) = {W} − {FA}\nF(B) = {xA} N",
+    lambda v: {"FA": _nf(_r(v["W"] * (4 - v["xx"]) / 4))})

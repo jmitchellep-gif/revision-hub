@@ -352,7 +352,7 @@ typed("S64-20", "P8.8", 2, "{r} is a red star. What does its colour tell you abo
       accept_if=[["cool"], ["cooler"], ["coolest"], ["colder"], ["low", "temperature"], ["lower", "temperature"], ["low", "temp"], ["lower", "temp"],
                  ["not", "very", "hot"], ["cold"]],
       reject_words=["hot", "hotter", "hottest", "high", "higher", "big", "bright"],
-      variants=v, not_with=["S64-02", "S64-13", "S64-26"])
+      variants=v, not_with=["S64-02", "S64-13", "S64-26"], model="It is cool")
 
 mcq("S64-22", "P8.8", 2, "The Sun, a yellow star, has a surface temperature of about 5800 K. The surface of another star cools from about 6000 K to about 3500 K. How does its colour change?",
     [o("From yellow to red", True),

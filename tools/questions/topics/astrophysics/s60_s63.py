@@ -867,7 +867,7 @@ typed("S61-23", "P8.3", 3, "{X} and {Y} are both moons. {X} has more mass than {
                  ["further", "centre"], ["farther", "centre"], ["further", "center"], ["spread"],
                  ["less", "dense"], ["lower", "density"], ["less", "density"], ["smaller", "density"]],
       reject_words=["not", "sun", "jupiter", "saturn", "neptune", "planet", "orbit", "orbits", "atmosphere", "air", "higher", "denser", "weight", "heavier"],
-      variants=v, not_with=["S61-02", "S61-19", "S61-22", "S61-07", "S61-08", "S61-09", "S61-18", "S61-21"])
+      variants=v, not_with=["S61-02", "S61-19", "S61-22", "S61-07", "S61-08", "S61-09", "S61-18", "S61-21"], model="It has a larger radius")
 
 # ---- S61 Spot the error practice set ----
 spot("S61-61", "P8.3", 1, "g at the Earth's surface is 10 N/kg and at the Moon's surface 1.6 N/kg. A student compares an astronaut's weight in the two places.",
@@ -1065,7 +1065,7 @@ typed("S62-09", "P8.4", 1, "Name one object, natural or made by people, that orb
           "titan": "Titan is a moon of Saturn. The Earth's moon is the Moon."},
       accept_if=[["satellite"], ["moon"], ["space", "station"], ["debris"], ["junk"], ["hubble"], ["rocket", "stage"], ["rocket", "body"]],
       reject_words=["not", "jupiter", "saturn", "mars", "comet", "asteroid", "sun"],
-      not_with=["S62-04", "S62-05"])
+      not_with=["S62-04", "S62-05"], model="the Moon")
 
 v = [{"s": "the International Space Station", "big": "the Earth", "pre": "The International Space Station"},
      {"s": "the Moon", "big": "the Earth", "pre": "The Moon"},
@@ -1682,3 +1682,161 @@ spot("S63-64", "P8.6", 2, "The Hubble Space Telescope has an orbital speed of 75
       o("r = 2 × π × 5730 ÷ 7590", why="That is upside down: divide 7590 × 5730 by 2 × π.")],
      "Multiply both sides of line 2 by 5730, then divide by 2 × π.\n7590 × 5730 = 2 × π × r\nr = 7590 × 5730 ÷ (2 × π)\nr = 6.92 × 10⁶ m\nA radius of 10⁻⁷ m is clearly not sensible for an orbit.",
      ["orbital radius", "rearranging"], carried=[3], practice=True)
+
+
+# =====================================================================
+# Worked working in numeric feedback (23 Dec): formula, substitute, rearrange, answer with unit.
+# _wk adds display fields to each variant; xA is the answer as shown. Field names never repeat a formula's
+# symbols, so a line such as "a = {Fs} ÷ {ms}" is never read as a rearranged formula.
+# =====================================================================
+import math as _wmath
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def _wn(x, p=3):
+    """A worked-working number: p significant figures, standard form when very big or small, 10 000 with a space, − for minus."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wmath.floor(_wmath.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else ("%.*g" % (p, x))
+    if "e" in s:
+        s = ("%f" % float(s)).rstrip("0").rstrip(".")
+    neg, s = s.startswith("-"), s.lstrip("-")
+    ip, _, fp = s.partition(".")
+    if len(ip) > 4:
+        ip = ip[:-3] + " " + ip[-3:]
+    return ("−" if neg else "") + ip + ("." + fp if fp else "")
+
+
+def _wb(x, p=3):
+    """_wn(x), in brackets when it is in standard form."""
+    s = _wn(x, p)
+    return "(" + s + ")" if "×" in s else s
+
+
+def _wk(item_id, fb, fields=None):
+    """Worked working for a numeric item (or its a/b/c split). fb: text, or {"a": .., "b": .., "c": ..}."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        if isinstance(fb, dict) and it["id"][-1] not in fb:
+            continue
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.setdefault("xA", _wn(v["answer"]))
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+import re as _wre
+
+
+def _wt(x):
+    """A time or length in working: in full below 10 million, otherwise standard form to 3 s.f."""
+    x = float("%.12g" % x)
+    return _n(int(x) if x == int(x) else x) if abs(x) < 1e7 else _wn(x)
+
+
+def _bk(s):
+    """In brackets when it is in standard form, so a divisor reads one way only."""
+    return "(" + s + ")" if "×" in s else s
+
+
+_TF = {"minutes": "60", "hours": "3600", "days": "86 400", "years": "365 × 86 400"}
+_TW = {"minutes": "There are 60 s in 1 minute.", "hours": "There are 3600 s in 1 hour.", "days": "There are 86 400 s in 1 day (24 × 3600).",
+       "years": "There are 86 400 s in 1 day, and 365 days in 1 year."}
+
+# ---- S61 ----
+_wk("S61-03a", "The object's mass is the same in both places, so its weight changes in the same proportion as g.\n"
+    "Percentage = ({g} ÷ 10) × 100\nPercentage = {xA}", lambda v: {"xA": _wn(v["answer"]) + "%"})
+_wk("S61-03b", "The probe's mass is the same in both places, so the ratio of its weights is the ratio of the g values.\n"
+    "Weight ratio = {gA} ÷ {gB}\nWeight ratio = {xA}")
+_wk("S61-03c", "The arm's largest force is the same: the weight of {mE} kg on the Earth.\nW = m × g\nW = {mE} × 10\nW = {WE} N\n"
+    "On {b} the same force:\nW = m × g\n{WE} = m × {g}\nm = {WE} ÷ {g}\nm = {xA} kg\nA smaller g means a larger mass can be lifted.",
+    lambda v: {"WE": _n(v["mE"] * 10)})
+_wk("S61-06", "The mass is the same in both places. First find it from the Earth values.\nW = m × g\n{Wes} = m × 10\nm = {Wes} ÷ 10\nm = {mk} kg\n"
+    "Then the weight on {body}:\nW = m × g\n{Wxs} = {mk} × g\ng = {Wxs} ÷ {mk}\ng = {xA} N/kg",
+    lambda v: {"mk": _n(v["We"] // 10)})
+
+# ---- S63 orbital speed: v = 2 × π × r ÷ T ----
+def _sfig(x, p=3):
+    """Exactly p significant figures, trailing zeros kept (2.00, 4.50 × 10¹²): these stems ask for 3 s.f."""
+    x = float("%.*g" % (p, x))
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wmath.floor(_wmath.log10(a))
+        ms = "%.*f" % (p - 1, x / 10 ** e)
+        if abs(float(ms)) >= 10:
+            e += 1
+            ms = "%.*f" % (p - 1, x / 10 ** e)
+        return ms.replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    if a >= 10 ** (p - 1):
+        return _n(int(round(x)))
+    return ("%#.*g" % (p, x)).rstrip(".")
+
+
+_wn = _sfig   # from here on, working numbers and answers are shown to the stated significant figures
+_V = "v = 2 × π × r ÷ T"
+
+
+def _f6301(v):
+    rt, tt = _wre.search(r"orbital radius is (.+?) and its time period is (.+?)\.(?:\s|$)", v["q"]).groups()
+    tg, tu = tt.rsplit(" ", 1)
+    d = {"Rm": rt.rsplit(" ", 1)[0] if rt.endswith(" m") else _wn(v["R"]), "Rk": rt.rsplit(" ", 1)[0], "Tb": _bk(_wt(v["T"]))}
+    cv = []
+    if rt.endswith(" km"):
+        cv.append("%s km is %s m (km × 1000)" % (d["Rk"], d["Rm"]))
+    if tu != "s":
+        cv.append("%s %s is %s × %s, which is %s s" % (tg, tu, tg, _TF[tu], _wt(v["T"])))
+    d["cv"] = ("Use r in m and T in s: " + ", and ".join(cv) + ".\n") if cv else ""
+    return d
+
+
+_wk("S63-01", "{cv}" + _V + "\nv = 2 × π × {Rm} ÷ {Tb}\nv = {xA} m/s", _f6301)
+
+_T02 = "{cv}" + _V + "\n{vu} = 2 × π × {Rm} ÷ T\nT = 2 × π × {Rm} ÷ {vb}\nT = {Tx} s"
+_wk("S63-02", {"a": _T02, "b": _T02, "c": _T02 + "\nThere are 86 400 s in 1 day.\nT = {Tb} ÷ 86 400\nT = {xA} days"},
+    lambda v: {"cv": ("Use r in m: %s is %s m.\n" % (v["r"], _wn(v["R"]))) if v["r"].endswith("km") else "",
+               "Rm": _wn(v["R"]) if v["r"].endswith("km") else v["r"][:-2], "vb": _bk(v["vs"][:-4]), "vu": v["vs"][:-4],
+               "Tx": _wt(float("%.3g" % (2 * PI * v["R"] / v["v"]))), "Tb": _bk(_wt(float("%.3g" % (2 * PI * v["R"] / v["v"]))))})
+
+_wk("S63-03", "{cv}" + _V + "\n{vs} = 2 × π × r ÷ {Tb}\nr = {vs} × {Tb} ÷ (2 × π)\nr = {xA} m",
+    lambda v: {"Tb": _bk(_wt(v["T"])),
+               "cv": "" if v["Ts"].endswith(" s") else "Use T in s: %s is %s × %s, which is %s s.\n" % (v["Ts"], v["Ts"].rsplit(" ", 1)[0], _TF[v["Ts"].rsplit(" ", 1)[1]], _wt(v["T"]))})
+
+_wk("S63-04", "One orbit is once round the circle: its circumference.\nDistance = 2 × π × r\nDistance = 2 × π × {Rm}\nDistance = {xA} m",
+    lambda v: {"Rm": v["r"][:-2]})
+
+_wk("S63-05", "The orbital radius is half the diameter.\nr = {dn} ÷ 2\nr = {rk} km\nThat is {rm} m (km × 1000).\n" + _V + "\nv = 2 × π × {rm} ÷ {Tb}\nv = {xA} m/s",
+    lambda v: {"dn": v["d"][:-3], "rk": _wt(v["dk"] / 2), "rm": _wn(v["dk"] * 500), "Tb": _bk(v["Ts"])})
+
+_wk("S63-06", "{tw}\nT = {Tg_} × {f}\nT = {xA} s",
+    lambda v: (lambda tg, tu: {"tw": _TW[tu], "Tg_": tg, "f": _TF[tu], "xA": _wt(v["answer"])})(
+        *_wre.search(r"is ([\d.]+) (minutes|hours|days|years)\.", v["q"]).groups()))
+
+_wk("S63-07", "Use v in m/s and T in s: {vk} km/s is {vm} m/s, and {Ts} hours is {Ts} × 3600, which is {Tsec} s.\n" + _V +
+    "\n{vm} = 2 × π × r ÷ {Tsec}\nr = {vm} × {Tsec} ÷ (2 × π)\nr = {rm} m\nThat is {rk4} km, measured from the Earth's centre.\n"
+    "Height = {rk4} − 6370\nHeight = {xA} km",
+    lambda v: {"vm": _n(int(round(v["vk"] * 1000))), "Tsec": _n(int(round(v["Th"] * 3600))), "rm": _wn(v["rk"] * 1000, 4), "rk4": _wn(v["rk"], 4)})
+
+_wk("S63-08", "The orbital radius is measured from the Earth's centre.\nr = 6370 + {hs}\nr = {rk} km\n"
+    "Use r in m and T in s: {rk} km is {rm} m, and {Ts} is {Tg_} × {f}, which is {Tsec} s.\n" + _V + "\nv = 2 × π × {rm} ÷ {Tsec}\nv = {xA} m/s",
+    lambda v: {"rk": _n(6370 + v["h"]), "rm": _wn((6370 + v["h"]) * 1000, 4), "Tg_": v["Ts"].rsplit(" ", 1)[0], "f": _TF[v["Ts"].rsplit(" ", 1)[1]],
+               "Tsec": _wt(v["T"])})
+
+_wk("S63-09", "First the time period.\n" + _V + "\n{vs} = 2 × π × {Rm} ÷ T\nT = 2 × π × {Rm} ÷ {vs}\nT = {Tp} s\n"
+    "One day is 86 400 s.\nNumber of orbits = 86 400 ÷ {Tp}\nNumber of orbits = {xA}",
+    lambda v: {"Rm": v["r"][:-2], "Tp": _wn(2 * PI * v["R"] / v["v"], 4)})
+
+# The stored answers are kept to 4 s.f.; the working shows the 3 s.f. answer rounded from the exact value.
+_X63 = {"S63-01": lambda v: 2 * PI * v["R"] / v["T"], "S63-03": lambda v: v["v"] * v["T"] / (2 * PI), "S63-04": lambda v: 2 * PI * v["R"],
+        "S63-05": lambda v: PI * v["dk"] * 1000 / v["T"], "S63-08": lambda v: 2 * PI * (6370 + v["h"]) * 1000 / v["T"],
+        "S63-09": lambda v: 86400 * v["v"] / (2 * PI * v["R"])}
+for _it in items:
+    _f = _X63.get(_it["id"].rstrip("abc"))
+    if _f:
+        for _v in _it["variants"]:
+            _v["xA"] = _sfig(_f(_v))
+            assert abs(float(_v["xA"].replace(" ", "").split("×")[0]) * (10 ** int(_v["xA"].split("10")[-1].translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-"))) if "×" in _v["xA"] else 1) - _v["answer"]) <= 0.005 * abs(_v["answer"]), (_it["id"], _v["xA"])

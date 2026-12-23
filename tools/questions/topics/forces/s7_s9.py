@@ -320,7 +320,7 @@ typed("S7-17", "P1.15", 1,
       accept_if=[["zero"], ["0"], ["balanced"], ["balance"], ["no", "resultant"], ["no", "net"], ["none"], ["nothing"], ["cancel"],
                  ["equal", "opposite"]],
       reject_words=["greater", "almost", "nearly", "act", "acts", "unbalanced", "forwards", "forward", "backwards", "not", "arent", "dont", "isnt", "doesnt", "never", "cant", "wont"],
-      not_with=["S7-03", "S7-19", "S7-04"])
+      not_with=["S7-03", "S7-19", "S7-04"], model="0 N")
 
 twotier("S7-18", "P1.15", 2,
         "A space probe moves in a straight line far from any planet or star. Its engine is switched off. No forces act on it.",
@@ -680,7 +680,7 @@ typed("S8-18", "P1.17", 2,
       accept_if=[["three", "times"], ["3", "times"], ["triple"], ["treble"], ["factor", "3"], ["factor", "three"], ["x3"], ["3x"],
                  ["threefold"], ["three", "fold"], ["3", "fold"], ["multiply", "3"], ["multiply", "three"], ["multiplied", "3"], ["multiplied", "three"]],
       reject_words=["third", "not", "smaller", "less", "decrease", "decreases", "divided", "same", "half", "halves", "doubles"],
-      not_with=["S8-09"])
+      not_with=["S8-09"], model="It triples")
 
 twotier("S8-19", "P1.17", 3,
         "Car P has a mass of 1000 kg and a resultant force of 2000 N on it. Car Q has a mass of 1500 kg and a resultant force of 2400 N on it.",

@@ -331,7 +331,7 @@ typed("S68-22", "P1.29", 2,
       accept_if=[["right"], ["away", "alpha"]],
       reject_words=["left", "not", "doesnt", "towards", "angle", "angles", "up", "upwards", "down", "downwards",
                     "light", "night", "fight", "sight", "tight", "might", "bright"],
-      not_with=["S68-02", "S68-12", "S68-62"])
+      not_with=["S68-02", "S68-12", "S68-62"], model="to the right")
 
 _S68_SZ = "Third-law partners are always equal in size, whatever the sizes, masses or motion of the two bodies."
 cols("S68-23", "P1.29", 2, "{desc} By Newton's third law, this force has a partner force. Choose one answer in each column.",
@@ -460,7 +460,7 @@ typed("S68-28", "P1.29", 2,
           "his hands push the wall": "That force acts on the wall. The force on him is the wall pushing back on his hands.",
           "his push on the wall": "That force acts on the wall. The force on him is the wall pushing back."},
       accept_if=[["wall"]], reject_words=["he", "his", "himself", "not", "friction", "ground", "floor", "boy", "skates", "ball", "hall", "walk", "well", "mall"],
-      not_with=["S68-11", "S68-08"])
+      not_with=["S68-11", "S68-08"], model="the wall")
 
 twotier("S68-29", "P1.29", 3,
         "A rocket is far out in space, where there is no air. Its engine fires, pushing hot exhaust gas out of the back.",
@@ -478,3 +478,89 @@ twotier("S68-29", "P1.29", 3,
            why="The engine never pushed on the air. It pushes on the gas, and the gas pushes the rocket forwards with an equal force.", sup="Only very slowly")],
         "The rocket pushes exhaust gas backwards, so by Newton's third law the gas pushes the rocket forwards with an equal force. No air is needed.",
         ["Newton's third law", "force"], not_with=["S68-11"])
+
+
+# =====================================================================
+# Worked working in numeric feedback (23 Dec): formula, substitute, rearrange, answer with unit.
+# _wk adds display fields to each variant; xA is the answer as shown. Field names never repeat a formula's
+# symbols, so a line such as "a = {Fs} ÷ {ms}" is never read as a rearranged formula.
+# =====================================================================
+import math as _wmath
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def _wn(x, p=3):
+    """A worked-working number: p significant figures, standard form when very big or small, 10 000 with a space, − for minus."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wmath.floor(_wmath.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else ("%.*g" % (p, x))
+    if "e" in s:
+        s = ("%f" % float(s)).rstrip("0").rstrip(".")
+    neg, s = s.startswith("-"), s.lstrip("-")
+    ip, _, fp = s.partition(".")
+    if len(ip) > 4:
+        ip = ip[:-3] + " " + ip[-3:]
+    return ("−" if neg else "") + ip + ("." + fp if fp else "")
+
+
+def _wb(x, p=3):
+    """_wn(x), in brackets when it is in standard form."""
+    s = _wn(x, p)
+    return "(" + s + ")" if "×" in s else s
+
+
+def _wk(item_id, fb, fields=None):
+    """Worked working for a numeric item (or its a/b/c split). fb: text, or {"a": .., "b": .., "c": ..}."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        if isinstance(fb, dict) and it["id"][-1] not in fb:
+            continue
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.setdefault("xA", _wn(v["answer"]))
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+
+
+_wk("S11-24",
+    "Stopping distance = thinking distance + braking distance\n{s} = thinking distance + {b}\nThinking distance = {s} − {b}\nThinking distance = {th} m\n"
+    "Thinking distance = speed × reaction time\n{th} = {v} × reaction time\nReaction time = {th} ÷ {v}\nReaction time = {xA} s",
+    lambda v: {"th": _nf(_r(v["sn"] - v["b"]))})
+
+_wk("S11-32",
+    "With the same reaction time, the thinking distance is proportional to the speed. Find the reaction time first.\n"
+    "Thinking distance = speed × reaction time\n{d1s} = {v1} × reaction time\nReaction time = {d1s} ÷ {v1}\nReaction time = {rt} s\n"
+    "At the new speed:\nThinking distance = speed × reaction time\nThinking distance = {v2} × {rt}\nThinking distance = {xA} m",
+    lambda v: {"d1s": _nf(v["d1"]), "rt": _wn(v["d1"] / v["v1"])})
+
+_S67_22 = "F = (mv − mu) ÷ t\n{FN} = (mv − mu) ÷ {tsec}\nmv − mu = {FN} × {tsec}\nmv − mu = {xA} kg m/s"
+_wk("S67-22", {"a": _S67_22, "b": "{Fs} is {FN} N.\n" + _S67_22, "c": "{ts} is {tsec} s.\n" + _S67_22},
+    lambda v: {"FN": _nf(v["F"]), "tsec": _nf(v["t"])})
+
+_wk("S67-24",
+    "First the change in momentum.\nF = (mv − mu) ÷ t\n{Fs} = (mv − mu) ÷ {ts_}\nmv − mu = {Fs} × {ts_}\nmv − mu = {dp} kg m/s\n"
+    "The change in momentum is the mass × the change in velocity. The braking force slows it down, so this is a fall in speed.\n"
+    "{dp} = {ms} × fall in speed\nFall in speed = {dp} ÷ {ms}\nFall in speed = {dv} m/s\nFinal speed = {u} − {dv}\nFinal speed = {xA} m/s",
+    lambda v: {"ts_": _nf(v["t"]), "dp": _wn(v["F"] * v["t"]), "dv": _wn(v["F"] * v["t"] / v["m"])})
+
+_wk("S67-29",
+    "The change in momentum is the same both ways (same speed to rest). Force = change in momentum ÷ time, so a time that is n times longer gives a force n times smaller.\n"
+    "Number of times smaller = {t2s} ÷ {t1s}\nNumber of times smaller = {xA}",
+    lambda v: {"t1s": _nf(v["t1"]), "t2s": _nf(v["t2"])})
+
+# Graph items that also calculate: the reading, then the working.
+_wk("S11-26",
+    "Read the graph: the brakes come on at {ths} m (the thinking distance), and the line goes flat at {tots} m (the stopping distance).\n"
+    "Braking distance = {tots} − {ths}\nBraking distance = {xA} m",
+    lambda v: {"ths": _nf(v["th"]), "tots": _nf(v["tot"])})
+
+_wk("S11-30",
+    "The thinking distance is the same on both roads, so the whole difference is extra braking distance. Read both lines at {s} m/s: {dds} m on the dry road and {ws} m on the wet road.\n"
+    "Extra braking distance = {ws} − {dds}\nExtra braking distance = {xA} m",
+    lambda v: {"dds": _nf(v["dd"]), "ws": _nf(v["w"])})

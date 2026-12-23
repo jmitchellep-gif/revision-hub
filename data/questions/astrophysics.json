@@ -2950,45 +2950,51 @@
      "b": "the Moon",
      "g": "1.6",
      "gv": 1.6,
-     "answer": 16
+     "answer": 16,
+     "xA": "16%"
     },
     {
      "b1": "Mars",
      "b": "Mars",
      "g": "3.7",
      "gv": 3.7,
-     "answer": 37
+     "answer": 37,
+     "xA": "37%"
     },
     {
      "b1": "Venus",
      "b": "Venus",
      "g": "8.9",
      "gv": 8.9,
-     "answer": 89
+     "answer": 89,
+     "xA": "89%"
     },
     {
      "b1": "Titan (a moon of Saturn)",
      "b": "Titan",
      "g": "1.4",
      "gv": 1.4,
-     "answer": 14
+     "answer": 14,
+     "xA": "14%"
     },
     {
      "b1": "Io (a moon of Jupiter)",
      "b": "Io",
      "g": "1.8",
      "gv": 1.8,
-     "answer": 18
+     "answer": 18,
+     "xA": "18%"
     },
     {
      "b1": "Pluto",
      "b": "Pluto",
      "g": "0.62",
      "gv": 0.62,
-     "answer": 6.2
+     "answer": 6.2,
+     "xA": "6.2%"
     }
    ],
-   "feedback": "The object's mass is the same in both places, so its weight changes in the same proportion as g. {g} ÷ 10 × 100 = {answer}%.",
+   "feedback": "The object's mass is the same in both places, so its weight changes in the same proportion as g.\nPercentage = ({g} ÷ 10) × 100\nPercentage = {xA}",
    "key_terms": [
     "weight",
     "gravitational field strength"
@@ -3031,7 +3037,8 @@
      "gB": "1.6",
      "a": 10.0,
      "bb": 1.6,
-     "answer": 6.25
+     "answer": 6.25,
+     "xA": "6.25"
     },
     {
      "A": "Io",
@@ -3040,7 +3047,8 @@
      "gB": "1.2",
      "a": 1.8,
      "bb": 1.2,
-     "answer": 1.5
+     "answer": 1.5,
+     "xA": "1.5"
     },
     {
      "A": "Mars",
@@ -3049,7 +3057,8 @@
      "gB": "1.6",
      "a": 3.7,
      "bb": 1.6,
-     "answer": 2.312
+     "answer": 2.312,
+     "xA": "2.31"
     },
     {
      "A": "Venus",
@@ -3058,7 +3067,8 @@
      "gB": "3.7",
      "a": 8.9,
      "bb": 3.7,
-     "answer": 2.405
+     "answer": 2.405,
+     "xA": "2.4"
     },
     {
      "A": "Mercury",
@@ -3067,7 +3077,8 @@
      "gB": "1.2",
      "a": 3.7,
      "bb": 1.2,
-     "answer": 3.083
+     "answer": 3.083,
+     "xA": "3.08"
     },
     {
      "A": "the Earth",
@@ -3076,10 +3087,11 @@
      "gB": "1.4",
      "a": 10.0,
      "bb": 1.4,
-     "answer": 7.143
+     "answer": 7.143,
+     "xA": "7.14"
     }
    ],
-   "feedback": "The probe's mass is the same in both places, so the ratio of its weights is the ratio of the g values: {gA} ÷ {gB} = {answer}.",
+   "feedback": "The probe's mass is the same in both places, so the ratio of its weights is the ratio of the g values.\nWeight ratio = {gA} ÷ {gB}\nWeight ratio = {xA}",
    "key_terms": [
     "weight",
     "gravitational field strength"
@@ -3122,7 +3134,9 @@
      "g": "1.6",
      "gv": 1.6,
      "mE": 40,
-     "answer": 250
+     "answer": 250,
+     "WE": "400",
+     "xA": "250"
     },
     {
      "b1": "Mars",
@@ -3130,7 +3144,9 @@
      "g": "3.7",
      "gv": 3.7,
      "mE": 37,
-     "answer": 100
+     "answer": 100,
+     "WE": "370",
+     "xA": "100"
     },
     {
      "b1": "Mercury",
@@ -3138,7 +3154,9 @@
      "g": "3.7",
      "gv": 3.7,
      "mE": 74,
-     "answer": 200
+     "answer": 200,
+     "WE": "740",
+     "xA": "200"
     },
     {
      "b1": "Titan (a moon of Saturn)",
@@ -3146,7 +3164,9 @@
      "g": "1.4",
      "gv": 1.4,
      "mE": 21,
-     "answer": 150
+     "answer": 150,
+     "WE": "210",
+     "xA": "150"
     },
     {
      "b1": "Europa (a moon of Jupiter)",
@@ -3154,7 +3174,9 @@
      "g": "1.3",
      "gv": 1.3,
      "mE": 26,
-     "answer": 200
+     "answer": 200,
+     "WE": "260",
+     "xA": "200"
     },
     {
      "b1": "Pluto",
@@ -3162,10 +3184,12 @@
      "g": "0.62",
      "gv": 0.62,
      "mE": 31,
-     "answer": 500
+     "answer": 500,
+     "WE": "310",
+     "xA": "500"
     }
    ],
-   "feedback": "The largest force is the same: the weight of {mE} kg on Earth, {mE} × 10 N. On {b} each kilogram weighs only {g} N, so the arm can lift that force ÷ {g}. A smaller g means a larger mass can be lifted.",
+   "feedback": "The arm's largest force is the same: the weight of {mE} kg on the Earth.\nW = m × g\nW = {mE} × 10\nW = {WE} N\nOn {b} the same force:\nW = m × g\n{WE} = m × {g}\nm = {WE} ÷ {g}\nm = {xA} kg\nA smaller g means a larger mass can be lifted.",
    "key_terms": [
     "weight",
     "mass",
@@ -3352,7 +3376,9 @@
      "Wxs": "39",
      "body": "Triton",
      "b1": "Triton, a moon of Neptune,",
-     "answer": 0.78
+     "answer": 0.78,
+     "mk": "50",
+     "xA": "0.78"
     },
     {
      "We": 750,
@@ -3361,7 +3387,9 @@
      "Wxs": "21",
      "body": "Ceres",
      "b1": "Ceres, a dwarf planet,",
-     "answer": 0.28
+     "answer": 0.28,
+     "mk": "75",
+     "xA": "0.28"
     },
     {
      "We": 700,
@@ -3370,7 +3398,9 @@
      "Wxs": "15.4",
      "body": "Iapetus",
      "b1": "Iapetus, a moon of Saturn,",
-     "answer": 0.22
+     "answer": 0.22,
+     "mk": "70",
+     "xA": "0.22"
     },
     {
      "We": 900,
@@ -3379,7 +3409,9 @@
      "Wxs": "9.9",
      "body": "Enceladus",
      "b1": "Enceladus, a moon of Saturn,",
-     "answer": 0.11
+     "answer": 0.11,
+     "mk": "90",
+     "xA": "0.11"
     },
     {
      "We": 650,
@@ -3388,7 +3420,9 @@
      "Wxs": "53.3",
      "body": "Eris",
      "b1": "Eris, a dwarf planet,",
-     "answer": 0.82
+     "answer": 0.82,
+     "mk": "65",
+     "xA": "0.82"
     },
     {
      "We": 400,
@@ -3397,10 +3431,12 @@
      "Wxs": "9.2",
      "body": "Dione",
      "b1": "Dione, a moon of Saturn,",
-     "answer": 0.23
+     "answer": 0.23,
+     "mk": "40",
+     "xA": "0.23"
     }
    ],
-   "feedback": "The mass is the same in both places.\nPut the Earth values into weight = mass × g and rearrange to find the mass.\nThen put that mass and the weight on {body} into weight = mass × g, and rearrange to find g.",
+   "feedback": "The mass is the same in both places. First find it from the Earth values.\nW = m × g\n{Wes} = m × 10\nm = {Wes} ÷ 10\nm = {mk} kg\nThen the weight on {body}:\nW = m × g\n{Wxs} = {mk} × g\ng = {Wxs} ÷ {mk}\ng = {xA} N/kg",
    "key_terms": [
     "gravitational field strength",
     "weight",
@@ -5242,6 +5278,7 @@
      "gY": "1.8"
     }
    ],
+   "model": "It has a larger radius",
    "use": [
     "check",
     "fix"
@@ -6831,6 +6868,7 @@
     "asteroid",
     "sun"
    ],
+   "model": "the Moon",
    "use": [
     "check",
     "fix"
@@ -10339,7 +10377,12 @@
      "Rg": 6790000.0,
      "T": 5570.0,
      "Tg": 5570.0,
-     "answer": 7659
+     "answer": 7659,
+     "Rm": "6.79 × 10⁶",
+     "Rk": "6.79 × 10⁶",
+     "Tb": "5570",
+     "cv": "",
+     "xA": "7660"
     },
     {
      "q": "A geostationary satellite orbits the Earth. Its orbital radius is 4.22 × 10⁷ m and its time period is 86 400 s.",
@@ -10347,7 +10390,12 @@
      "Rg": 42200000.0,
      "T": 86400.0,
      "Tg": 86400.0,
-     "answer": 3069
+     "answer": 3069,
+     "Rm": "4.22 × 10⁷",
+     "Rk": "4.22 × 10⁷",
+     "Tb": "86 400",
+     "cv": "",
+     "xA": "3070"
     },
     {
      "q": "A GPS satellite orbits the Earth. Its orbital radius is 2.66 × 10⁷ m and its time period is 43 100 s.",
@@ -10355,7 +10403,12 @@
      "Rg": 26600000.0,
      "T": 43100.0,
      "Tg": 43100.0,
-     "answer": 3878
+     "answer": 3878,
+     "Rm": "2.66 × 10⁷",
+     "Rk": "2.66 × 10⁷",
+     "Tb": "43 100",
+     "cv": "",
+     "xA": "3880"
     },
     {
      "q": "The Moon orbits the Earth. Its orbital radius is 3.84 × 10⁸ m and its time period is 2.36 × 10⁶ s.",
@@ -10363,7 +10416,12 @@
      "Rg": 384000000.0,
      "T": 2360000.0,
      "Tg": 2360000.0,
-     "answer": 1022
+     "answer": 1022,
+     "Rm": "3.84 × 10⁸",
+     "Rk": "3.84 × 10⁸",
+     "Tb": "2 360 000",
+     "cv": "",
+     "xA": "1020"
     },
     {
      "q": "The Earth orbits the Sun. Its orbital radius is 1.50 × 10¹¹ m and its time period is 3.16 × 10⁷ s.",
@@ -10371,7 +10429,12 @@
      "Rg": 150000000000.0,
      "T": 31600000.0,
      "Tg": 31600000.0,
-     "answer": 29830
+     "answer": 29830,
+     "Rm": "1.50 × 10¹¹",
+     "Rk": "1.50 × 10¹¹",
+     "Tb": "(3.16 × 10⁷)",
+     "cv": "",
+     "xA": "29 800"
     },
     {
      "q": "The Hubble Space Telescope orbits the Earth. Its orbital radius is 6.92 × 10⁶ m and its time period is 5730 s.",
@@ -10379,10 +10442,15 @@
      "Rg": 6920000.0,
      "T": 5730.0,
      "Tg": 5730.0,
-     "answer": 7588
+     "answer": 7588,
+     "Rm": "6.92 × 10⁶",
+     "Rk": "6.92 × 10⁶",
+     "Tb": "5730",
+     "cv": "",
+     "xA": "7590"
     }
    ],
-   "feedback": "Orbital speed = (2 × π × orbital radius) ÷ time period, with r in m and T in s: km × 1000, minutes × 60, hours × 3600, days × 86 400.",
+   "feedback": "{cv}v = 2 × π × r ÷ T\nv = 2 × π × {Rm} ÷ {Tb}\nv = {xA} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -10435,7 +10503,12 @@
      "Rg": 384000000.0,
      "T": 2358720.0,
      "Tg": 27.3,
-     "answer": 1023
+     "answer": 1023,
+     "Rm": "3.84 × 10⁸",
+     "Rk": "3.84 × 10⁸",
+     "Tb": "2 358 720",
+     "cv": "Use r in m and T in s: 27.3 days is 27.3 × 86 400, which is 2 358 720 s.\n",
+     "xA": "1020"
     },
     {
      "q": "A geostationary satellite orbits the Earth. Its orbital radius is 4.22 × 10⁷ m and its time period is 24.0 hours.",
@@ -10443,7 +10516,12 @@
      "Rg": 42200000.0,
      "T": 86400.0,
      "Tg": 24.0,
-     "answer": 3069
+     "answer": 3069,
+     "Rm": "4.22 × 10⁷",
+     "Rk": "4.22 × 10⁷",
+     "Tb": "86 400",
+     "cv": "Use r in m and T in s: 24.0 hours is 24.0 × 3600, which is 86 400 s.\n",
+     "xA": "3070"
     },
     {
      "q": "A GPS satellite orbits the Earth. Its orbital radius is 2.66 × 10⁷ m and its time period is 12.0 hours.",
@@ -10451,7 +10529,12 @@
      "Rg": 26600000.0,
      "T": 43200.0,
      "Tg": 12.0,
-     "answer": 3869
+     "answer": 3869,
+     "Rm": "2.66 × 10⁷",
+     "Rk": "2.66 × 10⁷",
+     "Tb": "43 200",
+     "cv": "Use r in m and T in s: 12.0 hours is 12.0 × 3600, which is 43 200 s.\n",
+     "xA": "3870"
     },
     {
      "q": "Io, a moon of Jupiter, orbits Jupiter. Its orbital radius is 4.22 × 10⁸ m and its time period is 1.77 days.",
@@ -10459,7 +10542,12 @@
      "Rg": 422000000.0,
      "T": 152928.0,
      "Tg": 1.77,
-     "answer": 17340
+     "answer": 17340,
+     "Rm": "4.22 × 10⁸",
+     "Rk": "4.22 × 10⁸",
+     "Tb": "152 928",
+     "cv": "Use r in m and T in s: 1.77 days is 1.77 × 86 400, which is 152 928 s.\n",
+     "xA": "17 300"
     },
     {
      "q": "Titan, a moon of Saturn, orbits Saturn. Its orbital radius is 1.22 × 10⁹ m and its time period is 15.9 days.",
@@ -10467,7 +10555,12 @@
      "Rg": 1220000000.0,
      "T": 1373760.0,
      "Tg": 15.9,
-     "answer": 5580
+     "answer": 5580,
+     "Rm": "1.22 × 10⁹",
+     "Rk": "1.22 × 10⁹",
+     "Tb": "1 373 760",
+     "cv": "Use r in m and T in s: 15.9 days is 15.9 × 86 400, which is 1 373 760 s.\n",
+     "xA": "5580"
     },
     {
      "q": "Phobos, a moon of Mars, orbits Mars. Its orbital radius is 9.38 × 10⁶ m and its time period is 7.65 hours.",
@@ -10475,7 +10568,12 @@
      "Rg": 9380000.0,
      "T": 27540.0,
      "Tg": 7.65,
-     "answer": 2140
+     "answer": 2140,
+     "Rm": "9.38 × 10⁶",
+     "Rk": "9.38 × 10⁶",
+     "Tb": "27 540",
+     "cv": "Use r in m and T in s: 7.65 hours is 7.65 × 3600, which is 27 540 s.\n",
+     "xA": "2140"
     },
     {
      "q": "The International Space Station orbits the Earth. Its orbital radius is 6.79 × 10⁶ m and its time period is 92.8 minutes.",
@@ -10483,10 +10581,15 @@
      "Rg": 6790000.0,
      "T": 5568.0,
      "Tg": 92.8,
-     "answer": 7662
+     "answer": 7662,
+     "Rm": "6.79 × 10⁶",
+     "Rk": "6.79 × 10⁶",
+     "Tb": "5568",
+     "cv": "Use r in m and T in s: 92.8 minutes is 92.8 × 60, which is 5568 s.\n",
+     "xA": "7660"
     }
    ],
-   "feedback": "Orbital speed = (2 × π × orbital radius) ÷ time period, with r in m and T in s: km × 1000, minutes × 60, hours × 3600, days × 86 400.",
+   "feedback": "{cv}v = 2 × π × r ÷ T\nv = 2 × π × {Rm} ÷ {Tb}\nv = {xA} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -10539,7 +10642,12 @@
      "Rg": 228000000.0,
      "T": 59356800.0,
      "Tg": 687.0,
-     "answer": 24130
+     "answer": 24130,
+     "Rm": "2.28 × 10¹¹",
+     "Rk": "2.28 × 10⁸",
+     "Tb": "(5.94 × 10⁷)",
+     "cv": "Use r in m and T in s: 2.28 × 10⁸ km is 2.28 × 10¹¹ m (km × 1000), and 687 days is 687 × 86 400, which is 5.94 × 10⁷ s.\n",
+     "xA": "24 100"
     },
     {
      "q": "Europa, a moon of Jupiter, orbits Jupiter. Its orbital radius is 671 000 km and its time period is 3.55 days.",
@@ -10547,7 +10655,12 @@
      "Rg": 671000,
      "T": 306720.0,
      "Tg": 3.55,
-     "answer": 13750
+     "answer": 13750,
+     "Rm": "6.71 × 10⁸",
+     "Rk": "671 000",
+     "Tb": "306 720",
+     "cv": "Use r in m and T in s: 671 000 km is 6.71 × 10⁸ m (km × 1000), and 3.55 days is 3.55 × 86 400, which is 306 720 s.\n",
+     "xA": "13 700"
     },
     {
      "q": "Venus orbits the Sun. Its orbital radius is 1.08 × 10⁸ km and its time period is 225 days.",
@@ -10555,7 +10668,12 @@
      "Rg": 108000000.0,
      "T": 19440000.0,
      "Tg": 225.0,
-     "answer": 34910
+     "answer": 34910,
+     "Rm": "1.08 × 10¹¹",
+     "Rk": "1.08 × 10⁸",
+     "Tb": "(1.94 × 10⁷)",
+     "cv": "Use r in m and T in s: 1.08 × 10⁸ km is 1.08 × 10¹¹ m (km × 1000), and 225 days is 225 × 86 400, which is 1.94 × 10⁷ s.\n",
+     "xA": "34 900"
     },
     {
      "q": "Jupiter orbits the Sun. Its orbital radius is 7.78 × 10⁸ km and its time period is 11.9 years. Take 1 year = 365 days.",
@@ -10563,7 +10681,12 @@
      "Rg": 778000000.0,
      "T": 375278400.0,
      "Tg": 11.9,
-     "answer": 13030
+     "answer": 13030,
+     "Rm": "7.78 × 10¹¹",
+     "Rk": "7.78 × 10⁸",
+     "Tb": "(3.75 × 10⁸)",
+     "cv": "Use r in m and T in s: 7.78 × 10⁸ km is 7.78 × 10¹¹ m (km × 1000), and 11.9 years is 11.9 × 365 × 86 400, which is 3.75 × 10⁸ s.\n",
+     "xA": "13 000"
     },
     {
      "q": "Ganymede, a moon of Jupiter, orbits Jupiter. Its orbital radius is 1.07 × 10⁶ km and its time period is 7.15 days.",
@@ -10571,7 +10694,12 @@
      "Rg": 1070000.0,
      "T": 617760.0,
      "Tg": 7.15,
-     "answer": 10880
+     "answer": 10880,
+     "Rm": "1.07 × 10⁹",
+     "Rk": "1.07 × 10⁶",
+     "Tb": "617 760",
+     "cv": "Use r in m and T in s: 1.07 × 10⁶ km is 1.07 × 10⁹ m (km × 1000), and 7.15 days is 7.15 × 86 400, which is 617 760 s.\n",
+     "xA": "10 900"
     },
     {
      "q": "Neptune orbits the Sun. Its orbital radius is 4.50 × 10⁹ km and its time period is 165 years. Take 1 year = 365 days.",
@@ -10579,10 +10707,15 @@
      "Rg": 4500000000.0,
      "T": 5203440000.0,
      "Tg": 165.0,
-     "answer": 5434
+     "answer": 5434,
+     "Rm": "4.50 × 10¹²",
+     "Rk": "4.50 × 10⁹",
+     "Tb": "(5.20 × 10⁹)",
+     "cv": "Use r in m and T in s: 4.50 × 10⁹ km is 4.50 × 10¹² m (km × 1000), and 165 years is 165 × 365 × 86 400, which is 5.20 × 10⁹ s.\n",
+     "xA": "5430"
     }
    ],
-   "feedback": "Orbital speed = (2 × π × orbital radius) ÷ time period, with r in m and T in s: km × 1000, minutes × 60, hours × 3600, days × 86 400.",
+   "feedback": "{cv}v = 2 × π × r ÷ T\nv = 2 × π × {Rm} ÷ {Tb}\nv = {xA} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -10640,7 +10773,14 @@
      "Rg": 7000000.0,
      "v": 7550,
      "vg": 7550,
-     "answer": 5825
+     "answer": 5825,
+     "cv": "",
+     "Rm": "7.00 × 10⁶",
+     "vb": "7550",
+     "vu": "7550",
+     "Tx": "5830",
+     "Tb": "5830",
+     "xA": "5820"
     },
     {
      "who": "The Moon",
@@ -10650,7 +10790,14 @@
      "Rg": 384000000.0,
      "v": 1020,
      "vg": 1020,
-     "answer": 2365000
+     "answer": 2365000,
+     "cv": "",
+     "Rm": "3.84 × 10⁸",
+     "vb": "1020",
+     "vu": "1020",
+     "Tx": "2 370 000",
+     "Tb": "2 370 000",
+     "xA": "2.36 × 10⁶"
     },
     {
      "who": "A GPS satellite",
@@ -10660,7 +10807,14 @@
      "Rg": 26600000.0,
      "v": 3870,
      "vg": 3870,
-     "answer": 43190
+     "answer": 43190,
+     "cv": "",
+     "Rm": "2.66 × 10⁷",
+     "vb": "3870",
+     "vu": "3870",
+     "Tx": "43 200",
+     "Tb": "43 200",
+     "xA": "43 200"
     },
     {
      "who": "The Hubble Space Telescope",
@@ -10670,7 +10824,14 @@
      "Rg": 6920000.0,
      "v": 7590,
      "vg": 7590,
-     "answer": 5729
+     "answer": 5729,
+     "cv": "",
+     "Rm": "6.92 × 10⁶",
+     "vb": "7590",
+     "vu": "7590",
+     "Tx": "5730",
+     "Tb": "5730",
+     "xA": "5730"
     },
     {
      "who": "Titan, a moon of Saturn,",
@@ -10680,7 +10841,14 @@
      "Rg": 1220000000.0,
      "v": 5570,
      "vg": 5570,
-     "answer": 1376000
+     "answer": 1376000,
+     "cv": "",
+     "Rm": "1.22 × 10⁹",
+     "vb": "5570",
+     "vu": "5570",
+     "Tx": "1 380 000",
+     "Tb": "1 380 000",
+     "xA": "1.38 × 10⁶"
     },
     {
      "who": "Io, a moon of Jupiter,",
@@ -10690,10 +10858,17 @@
      "Rg": 422000000.0,
      "v": 17300,
      "vg": 17300,
-     "answer": 153300
+     "answer": 153300,
+     "cv": "",
+     "Rm": "4.22 × 10⁸",
+     "vb": "17 300",
+     "vu": "17 300",
+     "Tx": "153 000",
+     "Tb": "153 000",
+     "xA": "153 000"
     }
    ],
-   "feedback": "v = 2πr ÷ T, with r in m and v in m/s. Put the numbers in, then rearrange to find T, in seconds.",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n{vu} = 2 × π × {Rm} ÷ T\nT = 2 × π × {Rm} ÷ {vb}\nT = {Tx} s",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -10742,7 +10917,14 @@
      "Rg": 42200,
      "v": 3070,
      "vg": 3070,
-     "answer": 86370
+     "answer": 86370,
+     "cv": "Use r in m: 42 200 km is 4.22 × 10⁷ m.\n",
+     "Rm": "4.22 × 10⁷",
+     "vb": "3070",
+     "vu": "3070",
+     "Tx": "86 400",
+     "Tb": "86 400",
+     "xA": "86 400"
     },
     {
      "who": "The Moon",
@@ -10752,7 +10934,14 @@
      "Rg": 384000,
      "v": 1020,
      "vg": 1020,
-     "answer": 2365000
+     "answer": 2365000,
+     "cv": "Use r in m: 384 000 km is 3.84 × 10⁸ m.\n",
+     "Rm": "3.84 × 10⁸",
+     "vb": "1020",
+     "vu": "1020",
+     "Tx": "2 370 000",
+     "Tb": "2 370 000",
+     "xA": "2.36 × 10⁶"
     },
     {
      "who": "The Earth",
@@ -10762,7 +10951,14 @@
      "Rg": 150000000.0,
      "v": 29800,
      "vg": 29800,
-     "answer": 31630000
+     "answer": 31630000,
+     "cv": "Use r in m: 1.50 × 10⁸ km is 1.50 × 10¹¹ m.\n",
+     "Rm": "1.50 × 10¹¹",
+     "vb": "29 800",
+     "vu": "29 800",
+     "Tx": "3.16 × 10⁷",
+     "Tb": "(3.16 × 10⁷)",
+     "xA": "3.16 × 10⁷"
     },
     {
      "who": "Mars",
@@ -10772,7 +10968,14 @@
      "Rg": 228000000.0,
      "v": 24100,
      "vg": 24100,
-     "answer": 59440000
+     "answer": 59440000,
+     "cv": "Use r in m: 2.28 × 10⁸ km is 2.28 × 10¹¹ m.\n",
+     "Rm": "2.28 × 10¹¹",
+     "vb": "24 100",
+     "vu": "24 100",
+     "Tx": "5.94 × 10⁷",
+     "Tb": "(5.94 × 10⁷)",
+     "xA": "5.94 × 10⁷"
     },
     {
      "who": "Europa, a moon of Jupiter,",
@@ -10782,7 +10985,14 @@
      "Rg": 671000,
      "v": 13700,
      "vg": 13700,
-     "answer": 307700
+     "answer": 307700,
+     "cv": "Use r in m: 671 000 km is 6.71 × 10⁸ m.\n",
+     "Rm": "6.71 × 10⁸",
+     "vb": "13 700",
+     "vu": "13 700",
+     "Tx": "308 000",
+     "Tb": "308 000",
+     "xA": "308 000"
     },
     {
      "who": "The International Space Station",
@@ -10792,10 +11002,17 @@
      "Rg": 6790,
      "v": 7660,
      "vg": 7660,
-     "answer": 5570
+     "answer": 5570,
+     "cv": "Use r in m: 6790 km is 6.79 × 10⁶ m.\n",
+     "Rm": "6.79 × 10⁶",
+     "vb": "7660",
+     "vu": "7660",
+     "Tx": "5570",
+     "Tb": "5570",
+     "xA": "5570"
     }
    ],
-   "feedback": "v = 2πr ÷ T, with r in m and v in m/s. Put the numbers in, then rearrange to find T, in seconds.",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n{vu} = 2 × π × {Rm} ÷ T\nT = 2 × π × {Rm} ÷ {vb}\nT = {Tx} s",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -10846,7 +11063,14 @@
      "Rg": 384000000.0,
      "v": 1020,
      "vg": 1020,
-     "answer": 27.38
+     "answer": 27.38,
+     "cv": "",
+     "Rm": "3.84 × 10⁸",
+     "vb": "1020",
+     "vu": "1020",
+     "Tx": "2 370 000",
+     "Tb": "2 370 000",
+     "xA": "27.4"
     },
     {
      "who": "Mars",
@@ -10856,7 +11080,14 @@
      "Rg": 228000000000.0,
      "v": 24100,
      "vg": 24100,
-     "answer": 688
+     "answer": 688,
+     "cv": "",
+     "Rm": "2.28 × 10¹¹",
+     "vb": "(2.41 × 10⁴)",
+     "vu": "2.41 × 10⁴",
+     "Tx": "5.94 × 10⁷",
+     "Tb": "(5.94 × 10⁷)",
+     "xA": "688"
     },
     {
      "who": "Titan, a moon of Saturn,",
@@ -10866,7 +11097,14 @@
      "Rg": 1220000000.0,
      "v": 5570,
      "vg": 5570,
-     "answer": 15.93
+     "answer": 15.93,
+     "cv": "",
+     "Rm": "1.22 × 10⁹",
+     "vb": "5570",
+     "vu": "5570",
+     "Tx": "1 380 000",
+     "Tb": "1 380 000",
+     "xA": "15.9"
     },
     {
      "who": "Venus",
@@ -10876,7 +11114,14 @@
      "Rg": 108000000000.0,
      "v": 35000,
      "vg": 35000,
-     "answer": 224.4
+     "answer": 224.4,
+     "cv": "",
+     "Rm": "1.08 × 10¹¹",
+     "vb": "(3.50 × 10⁴)",
+     "vu": "3.50 × 10⁴",
+     "Tx": "1.94 × 10⁷",
+     "Tb": "(1.94 × 10⁷)",
+     "xA": "224"
     },
     {
      "who": "The Earth",
@@ -10886,7 +11131,14 @@
      "Rg": 150000000000.0,
      "v": 29800,
      "vg": 29800,
-     "answer": 366.1
+     "answer": 366.1,
+     "cv": "",
+     "Rm": "1.50 × 10¹¹",
+     "vb": "(2.98 × 10⁴)",
+     "vu": "2.98 × 10⁴",
+     "Tx": "3.16 × 10⁷",
+     "Tb": "(3.16 × 10⁷)",
+     "xA": "366"
     },
     {
      "who": "Io, a moon of Jupiter,",
@@ -10896,10 +11148,17 @@
      "Rg": 422000000.0,
      "v": 17300,
      "vg": 17300,
-     "answer": 1.774
+     "answer": 1.774,
+     "cv": "",
+     "Rm": "4.22 × 10⁸",
+     "vb": "(1.73 × 10⁴)",
+     "vu": "1.73 × 10⁴",
+     "Tx": "153 000",
+     "Tb": "153 000",
+     "xA": "1.77"
     }
    ],
-   "feedback": "Put the numbers into v = 2πr ÷ T (r in m, v in m/s), then rearrange to find T in seconds.\nOne day is 24 × 3600 = 86 400 s, so divide by 86 400 for days.",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n{vu} = 2 × π × {Rm} ÷ T\nT = 2 × π × {Rm} ÷ {vb}\nT = {Tx} s\nThere are 86 400 s in 1 day.\nT = {Tb} ÷ 86 400\nT = {xA} days",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -10951,7 +11210,10 @@
      "v": 7590,
      "T": 5730.0,
      "Tg": 5730.0,
-     "answer": 6922000
+     "answer": 6922000,
+     "Tb": "5730",
+     "cv": "",
+     "xA": "6.92 × 10⁶"
     },
     {
      "who": "Io, a moon of Jupiter,",
@@ -10960,7 +11222,10 @@
      "v": 17300,
      "T": 153000.0,
      "Tg": 153000.0,
-     "answer": 421300000
+     "answer": 421300000,
+     "Tb": "153 000",
+     "cv": "",
+     "xA": "4.21 × 10⁸"
     },
     {
      "who": "A geostationary satellite",
@@ -10969,10 +11234,13 @@
      "v": 3070,
      "T": 86400.0,
      "Tg": 86400.0,
-     "answer": 42220000
+     "answer": 42220000,
+     "Tb": "86 400",
+     "cv": "",
+     "xA": "4.22 × 10⁷"
     }
    ],
-   "feedback": "v = 2πr ÷ T, with v in m/s and T in s. Put the numbers in, then rearrange to find r, in metres.",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n{vs} = 2 × π × r ÷ {Tb}\nr = {vs} × {Tb} ÷ (2 × π)\nr = {xA} m",
    "key_terms": [
     "orbital radius",
     "orbital speed",
@@ -11023,7 +11291,10 @@
      "v": 3870,
      "T": 43200.0,
      "Tg": 12.0,
-     "answer": 26610000
+     "answer": 26610000,
+     "Tb": "43 200",
+     "cv": "Use T in s: 12.0 hours is 12.0 × 3600, which is 43 200 s.\n",
+     "xA": "2.66 × 10⁷"
     },
     {
      "who": "The International Space Station",
@@ -11032,7 +11303,10 @@
      "v": 7660,
      "T": 5568.0,
      "Tg": 92.8,
-     "answer": 6788000
+     "answer": 6788000,
+     "Tb": "5568",
+     "cv": "Use T in s: 92.8 minutes is 92.8 × 60, which is 5568 s.\n",
+     "xA": "6.79 × 10⁶"
     },
     {
      "who": "Phobos, a moon of Mars,",
@@ -11041,10 +11315,13 @@
      "v": 2140,
      "T": 27540.0,
      "Tg": 7.65,
-     "answer": 9380000
+     "answer": 9380000,
+     "Tb": "27 540",
+     "cv": "Use T in s: 7.65 hours is 7.65 × 3600, which is 27 540 s.\n",
+     "xA": "9.38 × 10⁶"
     }
    ],
-   "feedback": "v = 2πr ÷ T, with v in m/s and T in s. Put the numbers in, then rearrange to find r, in metres.",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n{vs} = 2 × π × r ÷ {Tb}\nr = {vs} × {Tb} ÷ (2 × π)\nr = {xA} m",
    "key_terms": [
     "orbital radius",
     "orbital speed",
@@ -11096,7 +11373,10 @@
      "v": 1020,
      "T": 2358720.0,
      "Tg": 27.3,
-     "answer": 382900000
+     "answer": 382900000,
+     "Tb": "2 358 720",
+     "cv": "Use T in s: 27.3 days is 27.3 × 86 400, which is 2 358 720 s.\n",
+     "xA": "3.83 × 10⁸"
     },
     {
      "who": "The Earth",
@@ -11105,7 +11385,10 @@
      "v": 29800,
      "T": 31536000.0,
      "Tg": 365.0,
-     "answer": 149600000000
+     "answer": 149600000000,
+     "Tb": "(3.15 × 10⁷)",
+     "cv": "Use T in s: 365 days is 365 × 86 400, which is 3.15 × 10⁷ s.\n",
+     "xA": "1.50 × 10¹¹"
     },
     {
      "who": "Titan, a moon of Saturn,",
@@ -11114,10 +11397,13 @@
      "v": 5570,
      "T": 1373760.0,
      "Tg": 15.9,
-     "answer": 1218000000
+     "answer": 1218000000,
+     "Tb": "1 373 760",
+     "cv": "Use T in s: 15.9 days is 15.9 × 86 400, which is 1 373 760 s.\n",
+     "xA": "1.22 × 10⁹"
     }
    ],
-   "feedback": "v = 2πr ÷ T, with v in m/s and T in s. Put the numbers in, then rearrange to find r, in metres.",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n{vs} = 2 × π × r ÷ {Tb}\nr = {vs} × {Tb} ÷ (2 × π)\nr = {xA} m",
    "key_terms": [
     "orbital radius",
     "orbital speed",
@@ -11166,40 +11452,52 @@
      "who": "The International Space Station",
      "r": "6.79 × 10⁶ m",
      "R": 6790000.0,
-     "answer": 42660000
+     "answer": 42660000,
+     "Rm": "6.79 × 10⁶",
+     "xA": "4.27 × 10⁷"
     },
     {
      "who": "The Moon",
      "r": "3.84 × 10⁸ m",
      "R": 384000000.0,
-     "answer": 2413000000
+     "answer": 2413000000,
+     "Rm": "3.84 × 10⁸",
+     "xA": "2.41 × 10⁹"
     },
     {
      "who": "A GPS satellite",
      "r": "2.66 × 10⁷ m",
      "R": 26600000.0,
-     "answer": 167100000
+     "answer": 167100000,
+     "Rm": "2.66 × 10⁷",
+     "xA": "1.67 × 10⁸"
     },
     {
      "who": "The Earth",
      "r": "1.50 × 10¹¹ m",
      "R": 150000000000.0,
-     "answer": 942500000000
+     "answer": 942500000000,
+     "Rm": "1.50 × 10¹¹",
+     "xA": "9.42 × 10¹¹"
     },
     {
      "who": "A geostationary satellite",
      "r": "4.22 × 10⁷ m",
      "R": 42200000.0,
-     "answer": 265200000
+     "answer": 265200000,
+     "Rm": "4.22 × 10⁷",
+     "xA": "2.65 × 10⁸"
     },
     {
      "who": "Titan, a moon of Saturn,",
      "r": "1.22 × 10⁹ m",
      "R": 1220000000.0,
-     "answer": 7665000000
+     "answer": 7665000000,
+     "Rm": "1.22 × 10⁹",
+     "xA": "7.67 × 10⁹"
     }
    ],
-   "feedback": "One orbit is once round the circle: its circumference, 2 × π × r. That is the top of the orbital speed equation.",
+   "feedback": "One orbit is once round the circle: its circumference.\nDistance = 2 × π × r\nDistance = 2 × π × {Rm}\nDistance = {xA} m",
    "key_terms": [
     "orbital radius",
     "orbit"
@@ -11237,7 +11535,12 @@
      "dm": 18760000,
      "Ts": "27 540",
      "T": 27540,
-     "answer": 2140
+     "answer": 2140,
+     "dn": "18 760",
+     "rk": "9380",
+     "rm": "9.38 × 10⁶",
+     "Tb": "27 540",
+     "xA": "2140"
     },
     {
      "who": "Deimos, a moon of Mars,",
@@ -11246,7 +11549,12 @@
      "dm": 46900000,
      "Ts": "109 000",
      "T": 109000,
-     "answer": 1352
+     "answer": 1352,
+     "dn": "46 900",
+     "rk": "23 450",
+     "rm": "2.34 × 10⁷",
+     "Tb": "109 000",
+     "xA": "1350"
     },
     {
      "who": "Europa, a moon of Jupiter,",
@@ -11255,7 +11563,12 @@
      "dm": 1340000000.0,
      "Ts": "307 000",
      "T": 307000,
-     "answer": 13710
+     "answer": 13710,
+     "dn": "1.34 × 10⁶",
+     "rk": "670 000",
+     "rm": "6.70 × 10⁸",
+     "Tb": "307 000",
+     "xA": "13 700"
     },
     {
      "who": "Ganymede, a moon of Jupiter,",
@@ -11264,7 +11577,12 @@
      "dm": 2140000000.0,
      "Ts": "618 000",
      "T": 618000,
-     "answer": 10880
+     "answer": 10880,
+     "dn": "2.14 × 10⁶",
+     "rk": "1 070 000",
+     "rm": "1.07 × 10⁹",
+     "Tb": "618 000",
+     "xA": "10 900"
     },
     {
      "who": "Callisto, a moon of Jupiter,",
@@ -11273,7 +11591,12 @@
      "dm": 3770000000.0,
      "Ts": "1.44 × 10⁶",
      "T": 1440000.0,
-     "answer": 8225
+     "answer": 8225,
+     "dn": "3.77 × 10⁶",
+     "rk": "1 885 000",
+     "rm": "1.88 × 10⁹",
+     "Tb": "(1.44 × 10⁶)",
+     "xA": "8220"
     },
     {
      "who": "Triton, a moon of Neptune,",
@@ -11282,10 +11605,15 @@
      "dm": 710000000.0,
      "Ts": "508 000",
      "T": 508000,
-     "answer": 4391
+     "answer": 4391,
+     "dn": "7.10 × 10⁵",
+     "rk": "355 000",
+     "rm": "3.55 × 10⁸",
+     "Tb": "508 000",
+     "xA": "4390"
     }
    ],
-   "feedback": "The orbital radius is half the diameter, in metres (km × 1000). Then v = 2 × π × r ÷ T.",
+   "feedback": "The orbital radius is half the diameter.\nr = {dn} ÷ 2\nr = {rk} km\nThat is {rm} m (km × 1000).\nv = 2 × π × r ÷ T\nv = 2 × π × {rm} ÷ {Tb}\nv = {xA} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -11324,35 +11652,59 @@
     {
      "q": "The Moon's time period is 27.3 days.",
      "Tg": 27.3,
-     "answer": 2358720
+     "answer": 2358720,
+     "tw": "There are 86 400 s in 1 day (24 × 3600).",
+     "Tg_": "27.3",
+     "f": "86 400",
+     "xA": "2 358 720"
     },
     {
      "q": "A GPS satellite's time period is 12.0 hours.",
      "Tg": 12.0,
-     "answer": 43200
+     "answer": 43200,
+     "tw": "There are 3600 s in 1 hour.",
+     "Tg_": "12.0",
+     "f": "3600",
+     "xA": "43 200"
     },
     {
      "q": "The International Space Station's time period is 92.8 minutes.",
      "Tg": 92.8,
-     "answer": 5568
+     "answer": 5568,
+     "tw": "There are 60 s in 1 minute.",
+     "Tg_": "92.8",
+     "f": "60",
+     "xA": "5568"
     },
     {
      "q": "Io's time period is 1.77 days.",
      "Tg": 1.77,
-     "answer": 152928
+     "answer": 152928,
+     "tw": "There are 86 400 s in 1 day (24 × 3600).",
+     "Tg_": "1.77",
+     "f": "86 400",
+     "xA": "152 928"
     },
     {
      "q": "Jupiter's time period is 11.9 years. Take 1 year = 365 days.",
      "Tg": 11.9,
-     "answer": 375278400
+     "answer": 375278400,
+     "tw": "There are 86 400 s in 1 day, and 365 days in 1 year.",
+     "Tg_": "11.9",
+     "f": "365 × 86 400",
+     "xA": "3.75 × 10⁸"
     },
     {
      "q": "Phobos's time period is 7.65 hours.",
      "Tg": 7.65,
-     "answer": 27540
+     "answer": 27540,
+     "tw": "There are 3600 s in 1 hour.",
+     "Tg_": "7.65",
+     "f": "3600",
+     "xA": "27 540"
     }
    ],
-   "feedback": "Change times to seconds before using v = 2πr ÷ T: minutes × 60, hours × 3600, days × 86 400 (24 × 3600), years × 365 × 86 400.",
+   "feedback": "{tw}\nT = {Tg_} × {f}\nT = {xA} s",
    "key_terms": [
     "time period",
     "unit conversion"
@@ -11395,7 +11747,12 @@
      "Th": 12.0,
      "Ts": "12.0",
      "rk": 26608.160006,
-     "answer": 20240
+     "answer": 20240,
+     "vm": "3870",
+     "Tsec": "43 200",
+     "rm": "2.661 × 10⁷",
+     "rk4": "26 610",
+     "xA": "20 200"
     },
     {
      "who": "A geostationary satellite",
@@ -11403,7 +11760,12 @@
      "Th": 24.0,
      "Ts": "24.0",
      "rk": 42215.530345,
-     "answer": 35850
+     "answer": 35850,
+     "vm": "3070",
+     "Tsec": "86 400",
+     "rm": "4.222 × 10⁷",
+     "rk4": "42 220",
+     "xA": "35 800"
     },
     {
      "who": "A Galileo navigation satellite",
@@ -11411,7 +11773,12 @@
      "Th": 14.1,
      "Ts": 14.1,
      "rk": 29648.847025,
-     "answer": 23280
+     "answer": 23280,
+     "vm": "3670",
+     "Tsec": "50 760",
+     "rm": "2.965 × 10⁷",
+     "rk4": "29 650",
+     "xA": "23 300"
     },
     {
      "who": "A GLONASS navigation satellite",
@@ -11419,7 +11786,12 @@
      "Th": 11.3,
      "Ts": 11.3,
      "rk": 25573.971186,
-     "answer": 19200
+     "answer": 19200,
+     "vm": "3950",
+     "Tsec": "40 680",
+     "rm": "2.557 × 10⁷",
+     "rk4": "25 570",
+     "xA": "19 200"
     },
     {
      "who": "A communications satellite",
@@ -11427,10 +11799,15 @@
      "Th": 4.8,
      "Ts": "4.80",
      "rk": 14438.536437,
-     "answer": 8069
+     "answer": 8069,
+     "vm": "5250",
+     "Tsec": "17 280",
+     "rm": "1.444 × 10⁷",
+     "rk4": "14 440",
+     "xA": "8070"
     }
    ],
-   "feedback": "Put the numbers into v = 2πr ÷ T (v in m/s, T in s), then rearrange to find r, in m. This is the orbital radius, measured from the Earth's centre. The height above the surface is r − the Earth's radius.",
+   "feedback": "Use v in m/s and T in s: {vk} km/s is {vm} m/s, and {Ts} hours is {Ts} × 3600, which is {Tsec} s.\nv = 2 × π × r ÷ T\n{vm} = 2 × π × r ÷ {Tsec}\nr = {vm} × {Tsec} ÷ (2 × π)\nr = {rm} m\nThat is {rk4} km, measured from the Earth's centre.\nHeight = {rk4} − 6370\nHeight = {xA} km",
    "key_terms": [
     "orbital radius",
     "orbital speed",
@@ -11476,7 +11853,13 @@
      "Ts": "92.8 minutes",
      "T": 5568.0,
      "Tg": 92.8,
-     "answer": 7662
+     "answer": 7662,
+     "rk": "6790",
+     "rm": "6.790 × 10⁶",
+     "Tg_": "92.8",
+     "f": "60",
+     "Tsec": "5568",
+     "xA": "7660"
     },
     {
      "who": "The Hubble Space Telescope",
@@ -11485,7 +11868,13 @@
      "Ts": "95.4 minutes",
      "T": 5724.0,
      "Tg": 95.4,
-     "answer": 7585
+     "answer": 7585,
+     "rk": "6910",
+     "rm": "6.910 × 10⁶",
+     "Tg_": "95.4",
+     "f": "60",
+     "Tsec": "5724",
+     "xA": "7590"
     },
     {
      "who": "A weather satellite",
@@ -11494,7 +11883,13 @@
      "Ts": "102 minutes",
      "T": 6120.0,
      "Tg": 102.0,
-     "answer": 7413
+     "answer": 7413,
+     "rk": "7220",
+     "rm": "7.220 × 10⁶",
+     "Tg_": "102",
+     "f": "60",
+     "Tsec": "6120",
+     "xA": "7410"
     },
     {
      "who": "The Tiangong space station",
@@ -11503,7 +11898,13 @@
      "Ts": "92.2 minutes",
      "T": 5532.0,
      "Tg": 92.2,
-     "answer": 7678
+     "answer": 7678,
+     "rk": "6760",
+     "rm": "6.760 × 10⁶",
+     "Tg_": "92.2",
+     "f": "60",
+     "Tsec": "5532",
+     "xA": "7680"
     },
     {
      "who": "A GPS satellite",
@@ -11512,7 +11913,13 @@
      "Ts": "12.0 hours",
      "T": 43200.0,
      "Tg": 12.0,
-     "answer": 3864
+     "answer": 3864,
+     "rk": "26 570",
+     "rm": "2.657 × 10⁷",
+     "Tg_": "12.0",
+     "f": "3600",
+     "Tsec": "43 200",
+     "xA": "3860"
     },
     {
      "who": "A geostationary satellite",
@@ -11521,10 +11928,16 @@
      "Ts": "24.0 hours",
      "T": 86400.0,
      "Tg": 24.0,
-     "answer": 3067
+     "answer": 3067,
+     "rk": "42 170",
+     "rm": "4.217 × 10⁷",
+     "Tg_": "24.0",
+     "f": "3600",
+     "Tsec": "86 400",
+     "xA": "3070"
     }
    ],
-   "feedback": "The orbital radius is measured from the Earth's centre: r = 6370 km + height.\nChange r to m and T to s, then v = 2πr ÷ T.",
+   "feedback": "The orbital radius is measured from the Earth's centre.\nr = 6370 + {hs}\nr = {rk} km\nUse r in m and T in s: {rk} km is {rm} m, and {Ts} is {Tg_} × {f}, which is {Tsec} s.\nv = 2 × π × r ÷ T\nv = 2 × π × {rm} ÷ {Tsec}\nv = {xA} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -11566,7 +11979,10 @@
      "R": 6790000.0,
      "v": 7660,
      "vs": "7660",
-     "answer": 15.51
+     "answer": 15.51,
+     "Rm": "6.79 × 10⁶",
+     "Tp": "5570",
+     "xA": "15.5"
     },
     {
      "who": "The Hubble Space Telescope",
@@ -11574,7 +11990,10 @@
      "R": 6920000.0,
      "v": 7590,
      "vs": "7590",
-     "answer": 15.08
+     "answer": 15.08,
+     "Rm": "6.92 × 10⁶",
+     "Tp": "5729",
+     "xA": "15.1"
     },
     {
      "who": "The Tiangong space station",
@@ -11582,7 +12001,10 @@
      "R": 6760000.0,
      "v": 7680,
      "vs": "7680",
-     "answer": 15.62
+     "answer": 15.62,
+     "Rm": "6.76 × 10⁶",
+     "Tp": "5531",
+     "xA": "15.6"
     },
     {
      "who": "A weather satellite",
@@ -11590,7 +12012,10 @@
      "R": 7220000.0,
      "v": 7430,
      "vs": "7430",
-     "answer": 14.15
+     "answer": 14.15,
+     "Rm": "7.22 × 10⁶",
+     "Tp": "6106",
+     "xA": "14.2"
     },
     {
      "who": "A communications satellite",
@@ -11598,7 +12023,10 @@
      "R": 14400000.0,
      "v": 5250,
      "vs": "5250",
-     "answer": 5.013
+     "answer": 5.013,
+     "Rm": "1.44 × 10⁷",
+     "Tp": "17 230",
+     "xA": "5.01"
     },
     {
      "who": "A GPS satellite",
@@ -11606,10 +12034,13 @@
      "R": 26600000.0,
      "v": 3870,
      "vs": "3870",
-     "answer": 2.001
+     "answer": 2.001,
+     "Rm": "2.66 × 10⁷",
+     "Tp": "43 190",
+     "xA": "2.00"
     }
    ],
-   "feedback": "First find the time period: put the numbers into v = 2πr ÷ T, then rearrange to find T, in seconds.\nOne day is 86 400 s, so the number of orbits = 86 400 ÷ T.",
+   "feedback": "First the time period.\nv = 2 × π × r ÷ T\n{vs} = 2 × π × {Rm} ÷ T\nT = 2 × π × {Rm} ÷ {vs}\nT = {Tp} s\nOne day is 86 400 s.\nNumber of orbits = 86 400 ÷ {Tp}\nNumber of orbits = {xA}",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -13177,7 +13608,7 @@
      "answer": 113.3
     }
    ],
-   "feedback": "The orbital radius is measured from the centre.\nr = {Rs} km + {h} km\nr = {rk} km\nr = {rm} m\nv = 2πr ÷ T\n{vs} = 2π × {rm} ÷ T\nT = 2π × {rm} ÷ {vs}\nT = {Tsec} s\nDivide by 60 for minutes: {ans3} minutes.",
+   "feedback": "The orbital radius is measured from the centre.\nr = {Rs} km + {h} km\nr = {rk} km\nr = {rm} m\nv = 2πr ÷ T\n{vs} = 2π × {rm} ÷ T\nT = 2π × {rm} ÷ {vs}\nT = {Tsec} s\nThere are 60 s in 1 minute.\nT = {Tsec} ÷ 60\nT = {ans3} minutes",
    "key_terms": [
     "time period",
     "orbital radius",
@@ -16008,6 +16439,7 @@
      "r": "Mu Cephei"
     }
    ],
+   "model": "It is cool",
    "use": [
     "check",
     "fix"
@@ -22381,6 +22813,7 @@
     "bigger",
     "larger"
    ],
+   "model": "It gets shorter",
    "use": [
     "check",
     "fix"
@@ -22861,7 +23294,12 @@
      "D": 29.52,
      "L": 685.52,
      "C": 300000000.0,
-     "answer": 13500000
+     "answer": 13500000,
+     "Ds": "29.52",
+     "Ls": "685.52",
+     "zs": "0.045",
+     "vm": "1.35 × 10⁷",
+     "xA": "1.35 × 10⁷"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. In the light from a distant galaxy, this line is red-shifted by 7.29 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
@@ -22869,7 +23307,12 @@
      "D": 7.29,
      "L": 493.29,
      "C": 300000000.0,
-     "answer": 4500000
+     "answer": 4500000,
+     "Ds": "7.29",
+     "Ls": "493.29",
+     "zs": "0.015",
+     "vm": "4.5 × 10⁶",
+     "xA": "4.5 × 10⁶"
     },
     {
      "q": "In a laboratory, a sodium line has a wavelength of 589 nm. In the light from a distant galaxy, this line is red-shifted by 11.78 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
@@ -22877,7 +23320,12 @@
      "D": 11.78,
      "L": 600.78,
      "C": 300000000.0,
-     "answer": 6000000
+     "answer": 6000000,
+     "Ds": "11.78",
+     "Ls": "600.78",
+     "zs": "0.02",
+     "vm": "6 × 10⁶",
+     "xA": "6 × 10⁶"
     },
     {
      "q": "In a laboratory, a calcium line has a wavelength of 393 nm. In the light from a distant galaxy, this line is red-shifted by 15.72 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
@@ -22885,7 +23333,12 @@
      "D": 15.72,
      "L": 408.72,
      "C": 300000000.0,
-     "answer": 12000000
+     "answer": 12000000,
+     "Ds": "15.72",
+     "Ls": "408.72",
+     "zs": "0.04",
+     "vm": "1.2 × 10⁷",
+     "xA": "1.2 × 10⁷"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. In the light from a distant galaxy, this line is red-shifted by 8.68 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
@@ -22893,7 +23346,12 @@
      "D": 8.68,
      "L": 442.68,
      "C": 300000000.0,
-     "answer": 6000000
+     "answer": 6000000,
+     "Ds": "8.68",
+     "Ls": "442.68",
+     "zs": "0.02",
+     "vm": "6 × 10⁶",
+     "xA": "6 × 10⁶"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 656 nm. In the light from a distant galaxy, this line is red-shifted by 9.84 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
@@ -22901,10 +23359,15 @@
      "D": 9.84,
      "L": 665.84,
      "C": 300000000.0,
-     "answer": 4500000
+     "answer": 4500000,
+     "Ds": "9.84",
+     "Ls": "665.84",
+     "zs": "0.015",
+     "vm": "4.5 × 10⁶",
+     "xA": "4.5 × 10⁶"
     }
    ],
-   "feedback": "Use change in wavelength ÷ reference wavelength = velocity ÷ speed of light. The reference wavelength is the laboratory value. Put the numbers in, then multiply both sides by c to find v.",
+   "feedback": "The reference wavelength is the laboratory value.\nΔλ ÷ λ₀ = v ÷ c\n{Ds} ÷ {L0} = v ÷ (3.0 × 10⁸)\n{zs} = v ÷ (3.0 × 10⁸)\nv = {zs} × 3.0 × 10⁸\nv = {vm} m/s",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -22951,7 +23414,12 @@
      "D": 16.4,
      "L": 672.4,
      "C": 300000000.0,
-     "answer": 7500000
+     "answer": 7500000,
+     "Ds": "16.4",
+     "Ls": "672.4",
+     "zs": "0.025",
+     "vm": "7.5 × 10⁶",
+     "xA": "7.5 × 10⁶"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. In the light from a distant galaxy, the same line has a wavelength of 500.58 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
@@ -22959,7 +23427,12 @@
      "D": 14.58,
      "L": 500.58,
      "C": 300000000.0,
-     "answer": 9000000
+     "answer": 9000000,
+     "Ds": "14.58",
+     "Ls": "500.58",
+     "zs": "0.03",
+     "vm": "9 × 10⁶",
+     "xA": "9 × 10⁶"
     },
     {
      "q": "In a laboratory, a sodium line has a wavelength of 589 nm. In the light from a distant galaxy, the same line has a wavelength of 606.67 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
@@ -22967,7 +23440,12 @@
      "D": 17.67,
      "L": 606.67,
      "C": 300000000.0,
-     "answer": 9000000
+     "answer": 9000000,
+     "Ds": "17.67",
+     "Ls": "606.67",
+     "zs": "0.03",
+     "vm": "9 × 10⁶",
+     "xA": "9 × 10⁶"
     },
     {
      "q": "In a laboratory, a calcium line has a wavelength of 393 nm. In the light from a distant galaxy, the same line has a wavelength of 412.65 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
@@ -22975,7 +23453,12 @@
      "D": 19.65,
      "L": 412.65,
      "C": 300000000.0,
-     "answer": 15000000
+     "answer": 15000000,
+     "Ds": "19.65",
+     "Ls": "412.65",
+     "zs": "0.05",
+     "vm": "1.5 × 10⁷",
+     "xA": "1.5 × 10⁷"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. In the light from a distant galaxy, the same line has a wavelength of 444.85 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
@@ -22983,7 +23466,12 @@
      "D": 10.85,
      "L": 444.85,
      "C": 300000000.0,
-     "answer": 7500000
+     "answer": 7500000,
+     "Ds": "10.85",
+     "Ls": "444.85",
+     "zs": "0.025",
+     "vm": "7.5 × 10⁶",
+     "xA": "7.5 × 10⁶"
     },
     {
      "q": "In a laboratory, a magnesium line has a wavelength of 518 nm. In the light from a distant galaxy, the same line has a wavelength of 538.72 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy.",
@@ -22991,10 +23479,15 @@
      "D": 20.72,
      "L": 538.72,
      "C": 300000000.0,
-     "answer": 12000000
+     "answer": 12000000,
+     "Ds": "20.72",
+     "Ls": "538.72",
+     "zs": "0.04",
+     "vm": "1.2 × 10⁷",
+     "xA": "1.2 × 10⁷"
     }
    ],
-   "feedback": "Use change in wavelength ÷ reference wavelength = velocity ÷ speed of light. The reference wavelength is the laboratory value. Put the numbers in, then multiply both sides by c to find v.",
+   "feedback": "The change in wavelength:\nΔλ = {Ls} − {L0}\nΔλ = {Ds} nm\nΔλ ÷ λ₀ = v ÷ c\n{Ds} ÷ {L0} = v ÷ (3.0 × 10⁸)\n{zs} = v ÷ (3.0 × 10⁸)\nv = {zs} × 3.0 × 10⁸\nv = {vm} m/s",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23041,7 +23534,12 @@
      "D": 22.96,
      "L": 678.96,
      "C": 300000000.0,
-     "answer": 10500
+     "answer": 10500,
+     "Ds": "22.96",
+     "Ls": "678.96",
+     "zs": "0.035",
+     "vm": "1.05 × 10⁷",
+     "xA": "10 500"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. In the light from a distant galaxy, the same line has a wavelength of 507.87 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy in km/s.",
@@ -23049,7 +23547,12 @@
      "D": 21.87,
      "L": 507.87,
      "C": 300000000.0,
-     "answer": 13500
+     "answer": 13500,
+     "Ds": "21.87",
+     "Ls": "507.87",
+     "zs": "0.045",
+     "vm": "1.35 × 10⁷",
+     "xA": "13 500"
     },
     {
      "q": "In a laboratory, a calcium line has a wavelength of 393 nm. In the light from a distant galaxy, the same line has a wavelength of 416.58 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy in km/s.",
@@ -23057,7 +23560,12 @@
      "D": 23.58,
      "L": 416.58,
      "C": 300000000.0,
-     "answer": 18000
+     "answer": 18000,
+     "Ds": "23.58",
+     "Ls": "416.58",
+     "zs": "0.06",
+     "vm": "1.8 × 10⁷",
+     "xA": "18 000"
     },
     {
      "q": "In a laboratory, a sodium line has a wavelength of 589 nm. In the light from a distant galaxy, the same line has a wavelength of 612.56 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy in km/s.",
@@ -23065,7 +23573,12 @@
      "D": 23.56,
      "L": 612.56,
      "C": 300000000.0,
-     "answer": 12000
+     "answer": 12000,
+     "Ds": "23.56",
+     "Ls": "612.56",
+     "zs": "0.04",
+     "vm": "1.2 × 10⁷",
+     "xA": "12 000"
     },
     {
      "q": "In a laboratory, a magnesium line has a wavelength of 518 nm. In the light from a distant galaxy, the same line has a wavelength of 543.9 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy in km/s.",
@@ -23073,7 +23586,12 @@
      "D": 25.9,
      "L": 543.9,
      "C": 300000000.0,
-     "answer": 15000
+     "answer": 15000,
+     "Ds": "25.9",
+     "Ls": "543.9",
+     "zs": "0.05",
+     "vm": "1.5 × 10⁷",
+     "xA": "15 000"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. In the light from a distant galaxy, the same line has a wavelength of 447.02 nm. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the velocity of the galaxy in km/s.",
@@ -23081,10 +23599,15 @@
      "D": 13.02,
      "L": 447.02,
      "C": 300000000.0,
-     "answer": 9000
+     "answer": 9000,
+     "Ds": "13.02",
+     "Ls": "447.02",
+     "zs": "0.03",
+     "vm": "9 × 10⁶",
+     "xA": "9000"
     }
    ],
-   "feedback": "Use change in wavelength ÷ reference wavelength = velocity ÷ speed of light. The reference wavelength is the laboratory value. Put the numbers in, then multiply both sides by c to find v.",
+   "feedback": "The change in wavelength:\nΔλ = {Ls} − {L0}\nΔλ = {Ds} nm\nΔλ ÷ λ₀ = v ÷ c\n{Ds} ÷ {L0} = v ÷ (3.0 × 10⁸)\n{zs} = v ÷ (3.0 × 10⁸)\nv = {zs} × 3.0 × 10⁸\nv = {vm} m/s\nThere are 1000 m in 1 km.\nv = ({vm}) ÷ 1000\nv = {xA} km/s",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23132,7 +23655,13 @@
      "V": 3000000.0,
      "VK": 3000.0,
      "C": 300000000.0,
-     "answer": 6.56
+     "answer": 6.56,
+     "Vs": "3.0 × 10⁶",
+     "Vb": "(3.0 × 10⁶)",
+     "VKs": "3000",
+     "zs": "0.01",
+     "Ds": "6.56",
+     "xA": "6.56"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. A galaxy is moving away from the Earth at 6.0 × 10⁶ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
@@ -23142,7 +23671,13 @@
      "V": 6000000.0,
      "VK": 6000.0,
      "C": 300000000.0,
-     "answer": 9.72
+     "answer": 9.72,
+     "Vs": "6.0 × 10⁶",
+     "Vb": "(6.0 × 10⁶)",
+     "VKs": "6000",
+     "zs": "0.02",
+     "Ds": "9.72",
+     "xA": "9.72"
     },
     {
      "q": "In a laboratory, a sodium line has a wavelength of 589 nm. A galaxy is moving away from the Earth at 1.5 × 10⁶ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
@@ -23152,7 +23687,13 @@
      "V": 1500000.0,
      "VK": 1500.0,
      "C": 300000000.0,
-     "answer": 2.945
+     "answer": 2.945,
+     "Vs": "1.5 × 10⁶",
+     "Vb": "(1.5 × 10⁶)",
+     "VKs": "1500",
+     "zs": "0.005",
+     "Ds": "2.945",
+     "xA": "2.945"
     },
     {
      "q": "In a laboratory, a calcium line has a wavelength of 393 nm. A galaxy is moving away from the Earth at 9.0 × 10⁶ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
@@ -23162,7 +23703,13 @@
      "V": 9000000.0,
      "VK": 9000.0,
      "C": 300000000.0,
-     "answer": 11.79
+     "answer": 11.79,
+     "Vs": "9.0 × 10⁶",
+     "Vb": "(9.0 × 10⁶)",
+     "VKs": "9000",
+     "zs": "0.03",
+     "Ds": "11.79",
+     "xA": "11.79"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. A galaxy is moving away from the Earth at 1.2 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
@@ -23172,7 +23719,13 @@
      "V": 12000000.0,
      "VK": 12000.0,
      "C": 300000000.0,
-     "answer": 17.36
+     "answer": 17.36,
+     "Vs": "1.2 × 10⁷",
+     "Vb": "(1.2 × 10⁷)",
+     "VKs": "12 000",
+     "zs": "0.04",
+     "Ds": "17.36",
+     "xA": "17.36"
     },
     {
      "q": "In a laboratory, a magnesium line has a wavelength of 518 nm. A galaxy is moving away from the Earth at 4.5 × 10⁶ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
@@ -23182,10 +23735,16 @@
      "V": 4500000.0,
      "VK": 4500.0,
      "C": 300000000.0,
-     "answer": 7.77
+     "answer": 7.77,
+     "Vs": "4.5 × 10⁶",
+     "Vb": "(4.5 × 10⁶)",
+     "VKs": "4500",
+     "zs": "0.015",
+     "Ds": "7.77",
+     "xA": "7.77"
     }
    ],
-   "feedback": "Δλ ÷ λ₀ = v ÷ c, with v in m/s (km/s × 1000). Put the numbers in, then multiply both sides by λ₀ to find Δλ. A galaxy moving away has red-shift, so the wavelength we detect is λ₀ + Δλ.",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c\nΔλ ÷ {L0} = {Vb} ÷ (3.0 × 10⁸)\nΔλ ÷ {L0} = {zs}\nΔλ = {zs} × {L0}\nΔλ = {Ds} nm",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23234,7 +23793,13 @@
      "V": 18000000.0,
      "VK": 18000.0,
      "C": 300000000.0,
-     "answer": 695.36
+     "answer": 695.36,
+     "Vs": "1.8 × 10⁷",
+     "Vb": "(1.8 × 10⁷)",
+     "VKs": "18 000",
+     "zs": "0.06",
+     "Ds": "39.36",
+     "xA": "695.4"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. A galaxy is moving away from the Earth at 2.1 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
@@ -23244,7 +23809,13 @@
      "V": 21000000.0,
      "VK": 21000.0,
      "C": 300000000.0,
-     "answer": 520.02
+     "answer": 520.02,
+     "Vs": "2.1 × 10⁷",
+     "Vb": "(2.1 × 10⁷)",
+     "VKs": "21 000",
+     "zs": "0.07",
+     "Ds": "34.02",
+     "xA": "520"
     },
     {
      "q": "In a laboratory, a sodium line has a wavelength of 589 nm. A galaxy is moving away from the Earth at 1.5 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
@@ -23254,7 +23825,13 @@
      "V": 15000000.0,
      "VK": 15000.0,
      "C": 300000000.0,
-     "answer": 618.45
+     "answer": 618.45,
+     "Vs": "1.5 × 10⁷",
+     "Vb": "(1.5 × 10⁷)",
+     "VKs": "15 000",
+     "zs": "0.05",
+     "Ds": "29.45",
+     "xA": "618.5"
     },
     {
      "q": "In a laboratory, a calcium line has a wavelength of 393 nm. A galaxy is moving away from the Earth at 2.4 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
@@ -23264,7 +23841,13 @@
      "V": 24000000.0,
      "VK": 24000.0,
      "C": 300000000.0,
-     "answer": 424.44
+     "answer": 424.44,
+     "Vs": "2.4 × 10⁷",
+     "Vb": "(2.4 × 10⁷)",
+     "VKs": "24 000",
+     "zs": "0.08",
+     "Ds": "31.44",
+     "xA": "424.4"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. A galaxy is moving away from the Earth at 1.8 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
@@ -23274,7 +23857,13 @@
      "V": 18000000.0,
      "VK": 18000.0,
      "C": 300000000.0,
-     "answer": 460.04
+     "answer": 460.04,
+     "Vs": "1.8 × 10⁷",
+     "Vb": "(1.8 × 10⁷)",
+     "VKs": "18 000",
+     "zs": "0.06",
+     "Ds": "26.04",
+     "xA": "460"
     },
     {
      "q": "In a laboratory, a magnesium line has a wavelength of 518 nm. A galaxy is moving away from the Earth at 2.1 × 10⁷ m/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the wavelength of this line in the light from the galaxy.",
@@ -23284,10 +23873,16 @@
      "V": 21000000.0,
      "VK": 21000.0,
      "C": 300000000.0,
-     "answer": 554.26
+     "answer": 554.26,
+     "Vs": "2.1 × 10⁷",
+     "Vb": "(2.1 × 10⁷)",
+     "VKs": "21 000",
+     "zs": "0.07",
+     "Ds": "36.26",
+     "xA": "554.3"
     }
    ],
-   "feedback": "Δλ ÷ λ₀ = v ÷ c, with v in m/s (km/s × 1000). Put the numbers in, then multiply both sides by λ₀ to find Δλ. A galaxy moving away has red-shift, so the wavelength we detect is λ₀ + Δλ.",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c\nΔλ ÷ {L0} = {Vb} ÷ (3.0 × 10⁸)\nΔλ ÷ {L0} = {zs}\nΔλ = {zs} × {L0}\nΔλ = {Ds} nm\nThe galaxy is moving away, so the wavelength we detect is longer.\nλ = {L0} + {Ds}\nλ = {xA} nm",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23340,7 +23935,13 @@
      "V": 15000000.0,
      "VK": 15000.0,
      "C": 300000000.0,
-     "answer": 32.8
+     "answer": 32.8,
+     "Vs": "1.5 × 10⁷",
+     "Vb": "(1.5 × 10⁷)",
+     "VKs": "15 000",
+     "zs": "0.05",
+     "Ds": "32.8",
+     "xA": "32.8"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 486 nm. A galaxy is moving away from the Earth at 15 000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
@@ -23350,7 +23951,13 @@
      "V": 15000000.0,
      "VK": 15000.0,
      "C": 300000000.0,
-     "answer": 24.3
+     "answer": 24.3,
+     "Vs": "1.5 × 10⁷",
+     "Vb": "(1.5 × 10⁷)",
+     "VKs": "15 000",
+     "zs": "0.05",
+     "Ds": "24.3",
+     "xA": "24.3"
     },
     {
      "q": "In a laboratory, a sodium line has a wavelength of 589 nm. A galaxy is moving away from the Earth at 3000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
@@ -23360,7 +23967,13 @@
      "V": 3000000.0,
      "VK": 3000.0,
      "C": 300000000.0,
-     "answer": 5.89
+     "answer": 5.89,
+     "Vs": "3.0 × 10⁶",
+     "Vb": "(3.0 × 10⁶)",
+     "VKs": "3000",
+     "zs": "0.01",
+     "Ds": "5.89",
+     "xA": "5.89"
     },
     {
      "q": "In a laboratory, a calcium line has a wavelength of 393 nm. A galaxy is moving away from the Earth at 6000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
@@ -23370,7 +23983,13 @@
      "V": 6000000.0,
      "VK": 6000.0,
      "C": 300000000.0,
-     "answer": 7.86
+     "answer": 7.86,
+     "Vs": "6.0 × 10⁶",
+     "Vb": "(6.0 × 10⁶)",
+     "VKs": "6000",
+     "zs": "0.02",
+     "Ds": "7.86",
+     "xA": "7.86"
     },
     {
      "q": "In a laboratory, a hydrogen line has a wavelength of 434 nm. A galaxy is moving away from the Earth at 4500 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
@@ -23380,7 +23999,13 @@
      "V": 4500000.0,
      "VK": 4500.0,
      "C": 300000000.0,
-     "answer": 6.51
+     "answer": 6.51,
+     "Vs": "4.5 × 10⁶",
+     "Vb": "(4.5 × 10⁶)",
+     "VKs": "4500",
+     "zs": "0.015",
+     "Ds": "6.51",
+     "xA": "6.51"
     },
     {
      "q": "In a laboratory, a magnesium line has a wavelength of 518 nm. A galaxy is moving away from the Earth at 3000 km/s. Take the speed of light as 3.0 × 10⁸ m/s. Calculate the change in wavelength of this line in the light from the galaxy.",
@@ -23390,10 +24015,16 @@
      "V": 3000000.0,
      "VK": 3000.0,
      "C": 300000000.0,
-     "answer": 5.18
+     "answer": 5.18,
+     "Vs": "3.0 × 10⁶",
+     "Vb": "(3.0 × 10⁶)",
+     "VKs": "3000",
+     "zs": "0.01",
+     "Ds": "5.18",
+     "xA": "5.18"
     }
    ],
-   "feedback": "Δλ ÷ λ₀ = v ÷ c, with v in m/s (km/s × 1000). Put the numbers in, then multiply both sides by λ₀ to find Δλ. A galaxy moving away has red-shift, so the wavelength we detect is λ₀ + Δλ.",
+   "feedback": "{VKs} km/s is {Vs} m/s.\nΔλ ÷ λ₀ = v ÷ c\nΔλ ÷ {L0} = {Vb} ÷ (3.0 × 10⁸)\nΔλ ÷ {L0} = {zs}\nΔλ = {zs} × {L0}\nΔλ = {Ds} nm",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -23440,7 +24071,9 @@
      "Ls": "669.12",
      "L": 669.12,
      "D": 13.12,
-     "answer": 0.02
+     "answer": 0.02,
+     "Ds": "13.12",
+     "xA": "0.02"
     },
     {
      "line": "a hydrogen line",
@@ -23448,7 +24081,9 @@
      "Ls": "498.15",
      "L": 498.15,
      "D": 12.15,
-     "answer": 0.025
+     "answer": 0.025,
+     "Ds": "12.15",
+     "xA": "0.025"
     },
     {
      "line": "a sodium line",
@@ -23456,7 +24091,9 @@
      "Ls": "606.67",
      "L": 606.67,
      "D": 17.67,
-     "answer": 0.03
+     "answer": 0.03,
+     "Ds": "17.67",
+     "xA": "0.03"
     },
     {
      "line": "a calcium line",
@@ -23464,7 +24101,9 @@
      "Ls": "408.72",
      "L": 408.72,
      "D": 15.72,
-     "answer": 0.04
+     "answer": 0.04,
+     "Ds": "15.72",
+     "xA": "0.04"
     },
     {
      "line": "a hydrogen line",
@@ -23472,7 +24111,9 @@
      "Ls": "449.19",
      "L": 449.19,
      "D": 15.19,
-     "answer": 0.035
+     "answer": 0.035,
+     "Ds": "15.19",
+     "xA": "0.035"
     },
     {
      "line": "a magnesium line",
@@ -23480,10 +24121,12 @@
      "Ls": "543.9",
      "L": 543.9,
      "D": 25.9,
-     "answer": 0.05
+     "answer": 0.05,
+     "Ds": "25.9",
+     "xA": "0.05"
     }
    ],
-   "feedback": "Change in wavelength = {Ls} − {L0} nm. Divide it by the reference (laboratory) wavelength, {L0} nm. Both are in nm, so the answer has no unit.",
+   "feedback": "Δλ = {Ls} − {L0}\nΔλ = {Ds} nm\nDivide by the reference (laboratory) wavelength.\nΔλ ÷ λ₀ = {Ds} ÷ {L0}\nΔλ ÷ λ₀ = {xA}\nBoth wavelengths are in nm, so the answer has no unit.",
    "key_terms": [
     "red-shift",
     "reference wavelength"
@@ -23521,7 +24164,9 @@
      "Vs": "4.5 × 10⁶",
      "V": 4500000.0,
      "C": 300000000.0,
-     "answer": 656
+     "answer": 656,
+     "zs": "0.015",
+     "xA": "656"
     },
     {
      "Ds": "4.86",
@@ -23529,7 +24174,9 @@
      "Vs": "3.0 × 10⁶",
      "V": 3000000.0,
      "C": 300000000.0,
-     "answer": 486
+     "answer": 486,
+     "zs": "0.01",
+     "xA": "486"
     },
     {
      "Ds": "11.78",
@@ -23537,7 +24184,9 @@
      "Vs": "6.0 × 10⁶",
      "V": 6000000.0,
      "C": 300000000.0,
-     "answer": 589
+     "answer": 589,
+     "zs": "0.02",
+     "xA": "589"
     },
     {
      "Ds": "19.65",
@@ -23545,7 +24194,9 @@
      "Vs": "1.5 × 10⁷",
      "V": 15000000.0,
      "C": 300000000.0,
-     "answer": 393
+     "answer": 393,
+     "zs": "0.05",
+     "xA": "393"
     },
     {
      "Ds": "13.02",
@@ -23553,7 +24204,9 @@
      "Vs": "9.0 × 10⁶",
      "V": 9000000.0,
      "C": 300000000.0,
-     "answer": 434
+     "answer": 434,
+     "zs": "0.03",
+     "xA": "434"
     },
     {
      "Ds": "12.95",
@@ -23561,10 +24214,12 @@
      "Vs": "7.5 × 10⁶",
      "V": 7500000.0,
      "C": 300000000.0,
-     "answer": 518
+     "answer": 518,
+     "zs": "0.025",
+     "xA": "518"
     }
    ],
-   "feedback": "Δλ ÷ λ₀ = v ÷ c. Put the numbers in and work out v ÷ c. Then rearrange to find λ₀: divide the change in wavelength by that value.",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c\n{Ds} ÷ λ₀ = ({Vs}) ÷ (3.0 × 10⁸)\n{Ds} ÷ λ₀ = {zs}\nλ₀ = {Ds} ÷ {zs}\nλ₀ = {xA} nm",
    "key_terms": [
     "reference wavelength",
     "red-shift",
@@ -24510,7 +25165,10 @@
      "d2": "600",
      "k": 3,
      "L0": 500,
-     "answer": 21.6
+     "answer": 21.6,
+     "ks": "3",
+     "D1s": "7.2",
+     "xA": "21.6"
     },
     {
      "d1": 300,
@@ -24518,7 +25176,10 @@
      "d2": "600",
      "k": 2,
      "L0": 543,
-     "answer": 23.4
+     "answer": 23.4,
+     "ks": "2",
+     "D1s": "11.7",
+     "xA": "23.4"
     },
     {
      "d1": 400,
@@ -24526,7 +25187,10 @@
      "d2": "1000",
      "k": 2.5,
      "L0": 500,
-     "answer": 36
+     "answer": 36,
+     "ks": "2.5",
+     "D1s": "14.4",
+     "xA": "36"
     },
     {
      "d1": 250,
@@ -24534,7 +25198,10 @@
      "d2": "1000",
      "k": 4,
      "L0": 500,
-     "answer": 36
+     "answer": 36,
+     "ks": "4",
+     "D1s": "9",
+     "xA": "36"
     },
     {
      "d1": 150,
@@ -24542,7 +25209,10 @@
      "d2": "900",
      "k": 6,
      "L0": 500,
-     "answer": 32.4
+     "answer": 32.4,
+     "ks": "6",
+     "D1s": "5.4",
+     "xA": "32.4"
     },
     {
      "d1": 500,
@@ -24550,10 +25220,13 @@
      "d2": "750",
      "k": 1.5,
      "L0": 656,
-     "answer": 35.4
+     "answer": 35.4,
+     "ks": "1.5",
+     "D1s": "23.6",
+     "xA": "35.4"
     }
    ],
-   "feedback": "{d2} million light years is {k} times as far as {d1} million light years, so the shift is {k} times as big: {D1} × {k}. More distant galaxies move away faster, so their red-shift is larger.",
+   "feedback": "The change in wavelength is directly proportional to the distance.\nNumber of times as far = {d2} ÷ {d1}\nNumber of times as far = {ks}\nΔλ = {D1s} × {ks}\nΔλ = {xA} nm\nMore distant galaxies move away faster, so their red-shift is larger.",
    "key_terms": [
     "red-shift",
     "distance"
@@ -24752,6 +25425,7 @@
     "less",
     "lower"
    ],
+   "model": "It is moving away faster",
    "use": [
     "check",
     "fix"
@@ -25123,6 +25797,7 @@
     "warming",
     "up"
    ],
+   "model": "It has decreased",
    "use": [
     "check",
     "fix"
@@ -25681,6 +26356,7 @@
      "st": "The same matter has been spread through more and more space as the universe expanded. What has happened to the universe's density?"
     }
    ],
+   "model": "It has decreased",
    "use": [
     "check",
     "fix"
@@ -27055,6 +27731,7 @@
      "st": "An astronomer in any galaxy would see almost all other galaxies red-shifted, the more distant ones more strongly. What does this tell you the galaxies are doing relative to each other?"
     }
    ],
+   "model": "They are moving apart",
    "use": [
     "check",
     "fix"
@@ -27604,6 +28281,7 @@
      "st": "Red-shift shows that galaxies are moving apart today. Compared with today, what were the distances between galaxies like billions of years ago?"
     }
    ],
+   "model": "They were smaller",
    "use": [
     "check",
     "fix"

@@ -519,6 +519,7 @@
     "speed",
     "unit"
    ],
+   "model": "direction",
    "use": [
     "check",
     "fix"
@@ -1280,6 +1281,7 @@
     "speed",
     "scalar"
    ],
+   "model": "velocity",
    "use": [
     "check",
     "fix"
@@ -1518,6 +1520,7 @@
     "not",
     "mass"
    ],
+   "model": "speed",
    "use": [
     "check",
     "fix"
@@ -2479,6 +2482,7 @@
     "upwards",
     "upward"
    ],
+   "model": "downwards",
    "use": [
     "check",
     "fix"
@@ -7816,6 +7820,7 @@
     "acceleration",
     "terminal"
    ],
+   "model": "It increases",
    "use": [
     "check",
     "fix"
@@ -9235,7 +9240,8 @@
      "yB": 240,
      "dA": 300,
      "dB": 180,
-     "answer": 120
+     "answer": 120,
+     "xA": "120"
     },
     {
      "A": 7,
@@ -9245,7 +9251,8 @@
      "yB": 120,
      "dA": 210,
      "dB": 90,
-     "answer": 120
+     "answer": 120,
+     "xA": "120"
     },
     {
      "A": 9,
@@ -9255,7 +9262,8 @@
      "yB": 160,
      "dA": 180,
      "dB": 80,
-     "answer": 100
+     "answer": 100,
+     "xA": "100"
     },
     {
      "A": 10,
@@ -9265,7 +9273,8 @@
      "yB": 160,
      "dA": 200,
      "dB": 80,
-     "answer": 120
+     "answer": 120,
+     "xA": "120"
     },
     {
      "A": 8,
@@ -9275,7 +9284,8 @@
      "yB": 120,
      "dA": 240,
      "dB": 90,
-     "answer": 150
+     "answer": 150,
+     "xA": "150"
     },
     {
      "A": 9,
@@ -9285,10 +9295,11 @@
      "yB": 200,
      "dA": 270,
      "dB": 150,
-     "answer": 120
+     "answer": 120,
+     "xA": "120"
     }
    ],
-   "feedback": "Read each car's distance at that time and subtract: the vertical gap between the lines is how far apart the cars are.",
+   "feedback": "Read both lines at {T} s: car A has travelled {dA} m and car B {dB} m.\nDistance apart = {dA} − {dB}\nDistance apart = {xA} m",
    "key_terms": [
     "distance-time graph",
     "distance"
@@ -9615,35 +9626,47 @@
     {
      "y40": 200,
      "T": 60,
-     "answer": 300
+     "answer": 300,
+     "sp": "5",
+     "xA": "300"
     },
     {
      "y40": 320,
      "T": 70,
-     "answer": 560
+     "answer": 560,
+     "sp": "8",
+     "xA": "560"
     },
     {
      "y40": 240,
      "T": 90,
-     "answer": 540
+     "answer": 540,
+     "sp": "6",
+     "xA": "540"
     },
     {
      "y40": 280,
      "T": 50,
-     "answer": 350
+     "answer": 350,
+     "sp": "7",
+     "xA": "350"
     },
     {
      "y40": 360,
      "T": 60,
-     "answer": 540
+     "answer": 540,
+     "sp": "9",
+     "xA": "540"
     },
     {
      "y40": 160,
      "T": 100,
-     "answer": 400
+     "answer": 400,
+     "sp": "4",
+     "xA": "400"
     }
    ],
-   "feedback": "The line passes through the origin, so speed = distance at 40 s ÷ 40 s.\nThen put that speed and the whole time from the start into speed = distance ÷ time, and rearrange to find the distance.",
+   "feedback": "The line passes through the origin. At 40 s the train has travelled {y40} m.\nAverage speed = distance moved ÷ time taken\nAverage speed = {y40} ÷ 40\nAverage speed = {sp} m/s\nThe speed stays the same for the whole {T} s.\nAverage speed = distance moved ÷ time taken\n{sp} = distance ÷ {T}\nDistance = {sp} × {T}\nDistance = {xA} m",
    "key_terms": [
     "gradient",
     "speed",
@@ -11608,6 +11631,7 @@
     "reverse",
     "reversing"
    ],
+   "model": "It decreases at a constant rate",
    "use": [
     "check",
     "fix"
@@ -15130,6 +15154,7 @@
     "squared",
     "change"
    ],
+   "model": "distance travelled",
    "use": [
     "check",
     "fix"
@@ -16458,6 +16483,7 @@
     "temperature",
     "position"
    ],
+   "model": "Change its shape",
    "use": [
     "check",
     "fix"
@@ -16936,6 +16962,7 @@
     "down",
     "downthrust"
    ],
+   "model": "upthrust",
    "use": [
     "check",
     "fix"
@@ -21040,6 +21067,7 @@
     "cant",
     "wont"
    ],
+   "model": "0 N",
    "use": [
     "check",
     "fix"
@@ -21452,45 +21480,51 @@
      "W": 25600,
      "Us": "26 000",
      "Ws": "25 600",
-     "answer": 400
+     "answer": 400,
+     "xA": "400"
     },
     {
      "U": 31500,
      "W": 30800,
      "Us": "31 500",
      "Ws": "30 800",
-     "answer": 700
+     "answer": 700,
+     "xA": "700"
     },
     {
      "U": 24800,
      "W": 24350,
      "Us": "24 800",
      "Ws": "24 350",
-     "answer": 450
+     "answer": 450,
+     "xA": "450"
     },
     {
      "U": 28000,
      "W": 27200,
      "Us": "28 000",
      "Ws": "27 200",
-     "answer": 800
+     "answer": 800,
+     "xA": "800"
     },
     {
      "U": 35500,
      "W": 35000,
      "Us": "35 500",
      "Ws": "35 000",
-     "answer": 500
+     "answer": 500,
+     "xA": "500"
     },
     {
      "U": 22600,
      "W": 22150,
      "Us": "22 600",
      "Ws": "22 150",
-     "answer": 450
+     "answer": 450,
+     "xA": "450"
     }
    ],
-   "feedback": "Constant speed means the resultant force is zero. The balloon is rising, so air resistance acts downwards with the weight: upthrust = weight + air resistance.",
+   "feedback": "Constant speed means the resultant force is zero. The balloon is rising, so air resistance acts downwards, with the weight.\nUpthrust = weight + air resistance\n{Us} = {Ws} + air resistance\nAir resistance = {Us} − {Ws}\nAir resistance = {xA} N",
    "key_terms": [
     "resultant force",
     "balanced forces",
@@ -25377,6 +25411,7 @@
     "halves",
     "doubles"
    ],
+   "model": "It triples",
    "use": [
     "check",
     "fix"
@@ -25518,45 +25553,69 @@
      "Fs": "6000",
      "a": 2.5,
      "mv": 1800,
-     "answer": 600
+     "answer": 600,
+     "as_": "2.5",
+     "mt": "2400",
+     "mvs": "1800",
+     "xA": "600"
     },
     {
      "F": 9000,
      "Fs": "9000",
      "a": 2,
      "mv": 3800,
-     "answer": 700
+     "answer": 700,
+     "as_": "2",
+     "mt": "4500",
+     "mvs": "3800",
+     "xA": "700"
     },
     {
      "F": 3600,
      "Fs": "3600",
      "a": 1.2,
      "mv": 2500,
-     "answer": 500
+     "answer": 500,
+     "as_": "1.2",
+     "mt": "3000",
+     "mvs": "2500",
+     "xA": "500"
     },
     {
      "F": 7200,
      "Fs": "7200",
      "a": 3,
      "mv": 2000,
-     "answer": 400
+     "answer": 400,
+     "as_": "3",
+     "mt": "2400",
+     "mvs": "2000",
+     "xA": "400"
     },
     {
      "F": 5600,
      "Fs": "5600",
      "a": 2,
      "mv": 2300,
-     "answer": 500
+     "answer": 500,
+     "as_": "2",
+     "mt": "2800",
+     "mvs": "2300",
+     "xA": "500"
     },
     {
      "F": 10000,
      "Fs": "10 000",
      "a": 2.5,
      "mv": 3200,
-     "answer": 800
+     "answer": 800,
+     "as_": "2.5",
+     "mt": "4000",
+     "mvs": "3200",
+     "xA": "800"
     }
    ],
-   "feedback": "First the total mass: put the numbers into F = m × a, then divide the force by the acceleration. Then take away the mass of the empty van to leave the load.",
+   "feedback": "First the total mass of the van and its load.\nF = m × a\n{Fs} = m × {as_}\nm = {Fs} ÷ {as_}\nm = {mt} kg\nTake away the mass of the empty van to leave the load.\nMass of load = {mt} − {mvs}\nMass of load = {xA} kg",
    "key_terms": [
     "mass",
     "resultant force",
@@ -25590,40 +25649,70 @@
      "m1": 2,
      "a1": 3,
      "m2": 6,
-     "answer": 1
+     "answer": 1,
+     "m1s": "2",
+     "a1s": "3",
+     "m2s": "6",
+     "F1": "6",
+     "xA": "1"
     },
     {
      "m1": 4,
      "a1": 1.5,
      "m2": 3,
-     "answer": 2
+     "answer": 2,
+     "m1s": "4",
+     "a1s": "1.5",
+     "m2s": "3",
+     "F1": "6",
+     "xA": "2"
     },
     {
      "m1": 0.5,
      "a1": 6,
      "m2": 1.5,
-     "answer": 2
+     "answer": 2,
+     "m1s": "0.5",
+     "a1s": "6",
+     "m2s": "1.5",
+     "F1": "3",
+     "xA": "2"
     },
     {
      "m1": 1.2,
      "a1": 2,
      "m2": 0.8,
-     "answer": 3
+     "answer": 3,
+     "m1s": "1.2",
+     "a1s": "2",
+     "m2s": "0.8",
+     "F1": "2.4",
+     "xA": "3"
     },
     {
      "m1": 3,
      "a1": 2,
      "m2": 5,
-     "answer": 1.2
+     "answer": 1.2,
+     "m1s": "3",
+     "a1s": "2",
+     "m2s": "5",
+     "F1": "6",
+     "xA": "1.2"
     },
     {
      "m1": 2.5,
      "a1": 4,
      "m2": 4,
-     "answer": 2.5
+     "answer": 2.5,
+     "m1s": "2.5",
+     "a1s": "4",
+     "m2s": "4",
+     "F1": "10",
+     "xA": "2.5"
     }
    ],
-   "feedback": "Find the force first: F = m × a for the first trolley.\nThen put that force and the second trolley's mass into F = m × a, and divide the force by the mass.",
+   "feedback": "Find the force first, from the first trolley.\nF = m × a\nF = {m1s} × {a1s}\nF = {F1} N\nThe same force acts on the second trolley.\nF = m × a\n{F1} = {m2s} × a\na = {F1} ÷ {m2s}\na = {xA} m/s²",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -25760,45 +25849,51 @@
      "ae": 8,
      "ym": 10,
      "ys": 2,
-     "answer": 0.5
+     "answer": 0.5,
+     "xA": "0.5"
     },
     {
      "Fe": 3,
      "ae": 2,
      "ym": 5,
      "ys": 1,
-     "answer": 1.5
+     "answer": 1.5,
+     "xA": "1.5"
     },
     {
      "Fe": 3,
      "ae": 5,
      "ym": 5,
      "ys": 1,
-     "answer": 0.6
+     "answer": 0.6,
+     "xA": "0.6"
     },
     {
      "Fe": 6,
      "ae": 3,
      "ym": 5,
      "ys": 1,
-     "answer": 2
+     "answer": 2,
+     "xA": "2"
     },
     {
      "Fe": 5,
      "ae": 2,
      "ym": 5,
      "ys": 1,
-     "answer": 2.5
+     "answer": 2.5,
+     "xA": "2.5"
     },
     {
      "Fe": 4,
      "ae": 10,
      "ym": 10,
      "ys": 2,
-     "answer": 0.4
+     "answer": 0.4,
+     "xA": "0.4"
     }
    ],
-   "feedback": "Read a point on the line, such as its end. Put the force and the acceleration into F = m × a, then divide the force by the acceleration.",
+   "feedback": "Read the end of the line: a force of {Fe} N gives an acceleration of {ae} m/s².\nF = m × a\n{Fe} = m × {ae}\nm = {Fe} ÷ {ae}\nm = {xA} kg",
    "key_terms": [
     "mass",
     "resultant force",
@@ -25854,40 +25949,76 @@
      "m": 500,
      "F": 0.25,
      "h": 10,
-     "answer": 18
+     "answer": 18,
+     "Fs": "0.25",
+     "ms": "500",
+     "acc": "5 × 10⁻⁴",
+     "accb": "(5 × 10⁻⁴)",
+     "ts": "36 000",
+     "xA": "18"
     },
     {
      "m": 1000,
      "F": 0.5,
      "h": 5,
-     "answer": 9
+     "answer": 9,
+     "Fs": "0.5",
+     "ms": "1000",
+     "acc": "5 × 10⁻⁴",
+     "accb": "(5 × 10⁻⁴)",
+     "ts": "18 000",
+     "xA": "9"
     },
     {
      "m": 600,
      "F": 0.2,
      "h": 10,
-     "answer": 12
+     "answer": 12,
+     "Fs": "0.2",
+     "ms": "600",
+     "acc": "3.33 × 10⁻⁴",
+     "accb": "(3.33 × 10⁻⁴)",
+     "ts": "36 000",
+     "xA": "12"
     },
     {
      "m": 900,
      "F": 0.3,
      "h": 20,
-     "answer": 24
+     "answer": 24,
+     "Fs": "0.3",
+     "ms": "900",
+     "acc": "3.33 × 10⁻⁴",
+     "accb": "(3.33 × 10⁻⁴)",
+     "ts": "72 000",
+     "xA": "24"
     },
     {
      "m": 250,
      "F": 0.1,
      "h": 25,
-     "answer": 36
+     "answer": 36,
+     "Fs": "0.1",
+     "ms": "250",
+     "acc": "4 × 10⁻⁴",
+     "accb": "(4 × 10⁻⁴)",
+     "ts": "90 000",
+     "xA": "36"
     },
     {
      "m": 800,
      "F": 0.4,
      "h": 15,
-     "answer": 27
+     "answer": 27,
+     "Fs": "0.4",
+     "ms": "800",
+     "acc": "5 × 10⁻⁴",
+     "accb": "(5 × 10⁻⁴)",
+     "ts": "54 000",
+     "xA": "27"
     }
    ],
-   "feedback": "F = m × a gives a tiny acceleration, but it acts for a long time.\nPut it into a = (v − u) ÷ t, with t in seconds (hours × 3600), and rearrange to find v − u, the change in speed. Even a small force changes the velocity a lot over a long time.",
+   "feedback": "First the acceleration.\nF = m × a\n{Fs} = {ms} × a\na = {Fs} ÷ {ms}\na = {acc} m/s²\nThe time in seconds: {h} hours is {ts} s.\na = (v − u) ÷ t\n{acc} = (v − u) ÷ {ts}\nv − u = {accb} × {ts}\nv − u = {xA} m/s\nEven a tiny acceleration changes the speed a lot over a long time.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -25921,35 +26052,65 @@
     {
      "m": 80,
      "a": 0.5,
-     "answer": 840
+     "answer": 840,
+     "ms": "80",
+     "as_": "0.5",
+     "Wt": "800",
+     "Fr": "40",
+     "xA": "840"
     },
     {
      "m": 90,
      "a": 1,
-     "answer": 990
+     "answer": 990,
+     "ms": "90",
+     "as_": "1",
+     "Wt": "900",
+     "Fr": "90",
+     "xA": "990"
     },
     {
      "m": 75,
      "a": 0.4,
-     "answer": 780
+     "answer": 780,
+     "ms": "75",
+     "as_": "0.4",
+     "Wt": "750",
+     "Fr": "30",
+     "xA": "780"
     },
     {
      "m": 60,
      "a": 1.5,
-     "answer": 690
+     "answer": 690,
+     "ms": "60",
+     "as_": "1.5",
+     "Wt": "600",
+     "Fr": "90",
+     "xA": "690"
     },
     {
      "m": 85,
      "a": 0.2,
-     "answer": 867
+     "answer": 867,
+     "ms": "85",
+     "as_": "0.2",
+     "Wt": "850",
+     "Fr": "17",
+     "xA": "867"
     },
     {
      "m": 100,
      "a": 0.8,
-     "answer": 1080
+     "answer": 1080,
+     "ms": "100",
+     "as_": "0.8",
+     "Wt": "1000",
+     "Fr": "80",
+     "xA": "1080"
     }
    ],
-   "feedback": "The rope must hold up her weight (m × g) and give a resultant force of m × a upwards: tension = weight + m × a.",
+   "feedback": "The rope must hold up her weight and also give her a resultant force upwards.\nHer weight:\nW = m × g\nW = {ms} × 10\nW = {Wt} N\nThe resultant force:\nF = m × a\nF = {ms} × {as_}\nF = {Fr} N\nTension = weight + resultant force\nTension = {Wt} + {Fr}\nTension = {xA} N",
    "key_terms": [
     "resultant force",
     "tension",
@@ -28207,45 +28368,69 @@
      "m2": 248.6,
      "s1": "250.0",
      "s2": "248.6",
-     "answer": 14
+     "answer": 14,
+     "dg": "1.4",
+     "dkg": "0.0014",
+     "WN": "0.014",
+     "xA": "14"
     },
     {
      "m1": 182.5,
      "m2": 180.3,
      "s1": "182.5",
      "s2": "180.3",
-     "answer": 22
+     "answer": 22,
+     "dg": "2.2",
+     "dkg": "0.0022",
+     "WN": "0.022",
+     "xA": "22"
     },
     {
      "m1": 304.2,
      "m2": 303.5,
      "s1": "304.2",
      "s2": "303.5",
-     "answer": 7
+     "answer": 7,
+     "dg": "0.7",
+     "dkg": "0.0007",
+     "WN": "0.007",
+     "xA": "7"
     },
     {
      "m1": 126.8,
      "m2": 124.2,
      "s1": "126.8",
      "s2": "124.2",
-     "answer": 26
+     "answer": 26,
+     "dg": "2.6",
+     "dkg": "0.0026",
+     "WN": "0.026",
+     "xA": "26"
     },
     {
      "m1": 215.0,
      "m2": 213.8,
      "s1": "215.0",
      "s2": "213.8",
-     "answer": 12
+     "answer": 12,
+     "dg": "1.2",
+     "dkg": "0.0012",
+     "WN": "0.012",
+     "xA": "12"
     },
     {
      "m1": 98.4,
      "m2": 95.9,
      "s1": "98.4",
      "s2": "95.9",
-     "answer": 25
+     "answer": 25,
+     "dg": "2.5",
+     "dkg": "0.0025",
+     "WN": "0.025",
+     "xA": "25"
     }
    ],
-   "feedback": "Change in mass in kg (g ÷ 1000), then W = m × g gives the change in weight in N. × 1000 for mN.",
+   "feedback": "Change in mass = {s1} − {s2}\nChange in mass = {dg} g\nThat is {dkg} kg: there are 1000 g in 1 kg.\nW = m × g\nW = {dkg} × 10\nW = {WN} N\nThere are 1000 mN in 1 N.\nChange in weight = {WN} × 1000\nChange in weight = {xA} mN",
    "key_terms": [
     "weight",
     "mass",
@@ -28344,40 +28529,64 @@
      "mE": 60,
      "place": "the Moon",
      "g": 1.6,
-     "answer": 375
+     "answer": 375,
+     "mEs": "60",
+     "gs": "1.6",
+     "WE": "600",
+     "xA": "375"
     },
     {
      "mE": 40,
      "place": "the Moon",
      "g": 1.6,
-     "answer": 250
+     "answer": 250,
+     "mEs": "40",
+     "gs": "1.6",
+     "WE": "400",
+     "xA": "250"
     },
     {
      "mE": 48,
      "place": "the Moon",
      "g": 1.6,
-     "answer": 300
+     "answer": 300,
+     "mEs": "48",
+     "gs": "1.6",
+     "WE": "480",
+     "xA": "300"
     },
     {
      "mE": 37,
      "place": "Mars",
      "g": 3.7,
-     "answer": 100
+     "answer": 100,
+     "mEs": "37",
+     "gs": "3.7",
+     "WE": "370",
+     "xA": "100"
     },
     {
      "mE": 74,
      "place": "Mars",
      "g": 3.7,
-     "answer": 200
+     "answer": 200,
+     "mEs": "74",
+     "gs": "3.7",
+     "WE": "740",
+     "xA": "200"
     },
     {
      "mE": 55.5,
      "place": "Mars",
      "g": 3.7,
-     "answer": 150
+     "answer": 150,
+     "mEs": "55.5",
+     "gs": "3.7",
+     "WE": "555",
+     "xA": "150"
     }
    ],
-   "feedback": "Her largest force is the weight of the heaviest crate on Earth: W = m × g.\nOn the new world, put that weight and the g there into W = m × g, then divide the weight by g: a bigger mass weighs that much.",
+   "feedback": "Her largest force is the weight of the heaviest crate she can lift on Earth.\nW = m × g\nW = {mEs} × 10\nW = {WE} N\nOn {place} she can pull with the same force.\nW = m × g\n{WE} = m × {gs}\nm = {WE} ÷ {gs}\nm = {xA} kg",
    "key_terms": [
     "weight",
     "mass",
@@ -28567,40 +28776,52 @@
      "L": 8000,
      "Ls": "8000",
      "mp": 80,
-     "answer": 10
+     "answer": 10,
+     "Wp": "800",
+     "xA": "10"
     },
     {
      "L": 6400,
      "Ls": "6400",
      "mp": 80,
-     "answer": 8
+     "answer": 8,
+     "Wp": "800",
+     "xA": "8"
     },
     {
      "L": 9000,
      "Ls": "9000",
      "mp": 75,
-     "answer": 12
+     "answer": 12,
+     "Wp": "750",
+     "xA": "12"
     },
     {
      "L": 5600,
      "Ls": "5600",
      "mp": 70,
-     "answer": 8
+     "answer": 8,
+     "Wp": "700",
+     "xA": "8"
     },
     {
      "L": 12000,
      "Ls": "12 000",
      "mp": 80,
-     "answer": 15
+     "answer": 15,
+     "Wp": "800",
+     "xA": "15"
     },
     {
      "L": 7200,
      "Ls": "7200",
      "mp": 90,
-     "answer": 8
+     "answer": 8,
+     "Wp": "900",
+     "xA": "8"
     }
    ],
-   "feedback": "The load is a weight, in N. Each passenger weighs m × g, their mass × 10 N.\nNumber = maximum load ÷ weight of one passenger.",
+   "feedback": "The load is a weight, in N, so find the weight of one passenger.\nW = m × g\nW = {mp} × 10\nW = {Wp} N\nNumber of passengers = {Ls} ÷ {Wp}\nNumber of passengers = {xA}",
    "key_terms": [
     "weight",
     "mass"
@@ -28707,35 +28928,59 @@
     {
      "Wb": 12,
      "mw": 2.5,
-     "answer": 37
+     "answer": 37,
+     "mws": "2.5",
+     "Wbs": "12",
+     "Ww": "25",
+     "xA": "37"
     },
     {
      "Wb": 8,
      "mw": 4,
-     "answer": 48
+     "answer": 48,
+     "mws": "4",
+     "Wbs": "8",
+     "Ww": "40",
+     "xA": "48"
     },
     {
      "Wb": 15,
      "mw": 6.5,
-     "answer": 80
+     "answer": 80,
+     "mws": "6.5",
+     "Wbs": "15",
+     "Ww": "65",
+     "xA": "80"
     },
     {
      "Wb": 6,
      "mw": 3.2,
-     "answer": 38
+     "answer": 38,
+     "mws": "3.2",
+     "Wbs": "6",
+     "Ww": "32",
+     "xA": "38"
     },
     {
      "Wb": 20,
      "mw": 9,
-     "answer": 110
+     "answer": 110,
+     "mws": "9",
+     "Wbs": "20",
+     "Ww": "90",
+     "xA": "110"
     },
     {
      "Wb": 14,
      "mw": 5.5,
-     "answer": 69
+     "answer": 69,
+     "mws": "5.5",
+     "Wbs": "14",
+     "Ww": "55",
+     "xA": "69"
     }
    ],
-   "feedback": "Change the water's mass into a weight first: W = m × g, with g as 10 N/kg. Only then add it to the bucket's weight: N + N.",
+   "feedback": "Change the water's mass into a weight first. Only then add it to the bucket's weight: N + N.\nW = m × g\nW = {mws} × 10\nW = {Ww} N\nTotal weight = {Wbs} + {Ww}\nTotal weight = {xA} N",
    "key_terms": [
     "weight",
     "mass"
@@ -31559,6 +31804,7 @@
     "safe distance": "This part of the stopping distance is the thinking distance.",
     "displacement": "Name the part of the stopping distance: thinking distance."
    },
+   "model": "thinking distance",
    "use": [
     "check",
     "fix"
@@ -32164,52 +32410,66 @@
      "s": "44",
      "sn": 44.0,
      "b": 30,
-     "answer": 0.7
+     "answer": 0.7,
+     "th": "14",
+     "xA": "0.7"
     },
     {
      "v": 15,
      "s": "27",
      "sn": 27.0,
      "b": 18,
-     "answer": 0.6
+     "answer": 0.6,
+     "th": "9",
+     "xA": "0.6"
     },
     {
      "v": 25,
      "s": "60",
      "sn": 60.0,
      "b": 40,
-     "answer": 0.8
+     "answer": 0.8,
+     "th": "20",
+     "xA": "0.8"
     },
     {
      "v": 30,
      "s": "69",
      "sn": 69.0,
      "b": 54,
-     "answer": 0.5
+     "answer": 0.5,
+     "th": "15",
+     "xA": "0.5"
     },
     {
      "v": 12,
      "s": "19",
      "sn": 19.0,
      "b": 10,
-     "answer": 0.75
+     "answer": 0.75,
+     "th": "9",
+     "xA": "0.75"
     },
     {
      "v": 18,
      "s": "40.2",
      "sn": 40.2,
      "b": 24,
-     "answer": 0.9
+     "answer": 0.9,
+     "th": "16.2",
+     "xA": "0.9"
     },
     {
      "v": 24,
      "s": "51.6",
      "sn": 51.6,
      "b": 36,
-     "answer": 0.65
+     "answer": 0.65,
+     "th": "15.6",
+     "xA": "0.65"
     }
    ],
-   "feedback": "Thinking distance = stopping distance − braking distance.\nThen thinking distance = speed × reaction time: substitute, and divide the thinking distance by the speed.",
+   "feedback": "Stopping distance = thinking distance + braking distance\n{s} = thinking distance + {b}\nThinking distance = {s} − {b}\nThinking distance = {th} m\nThinking distance = speed × reaction time\n{th} = {v} × reaction time\nReaction time = {th} ÷ {v}\nReaction time = {xA} s",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -32311,7 +32571,10 @@
      "x7": 4.5,
      "y7": 59.375,
      "x8": 5.0,
-     "y8": 60.0
+     "y8": 60.0,
+     "ths": "20",
+     "tots": "60",
+     "xA": "40"
     },
     {
      "tr": 1.0,
@@ -32337,7 +32600,10 @@
      "x7": 4.5,
      "y7": 44.53125,
      "x8": 5.0,
-     "y8": 45.0
+     "y8": 45.0,
+     "ths": "15",
+     "tots": "45",
+     "xA": "30"
     },
     {
      "tr": 0.8,
@@ -32363,7 +32629,10 @@
      "x7": 4.3,
      "y7": 27.6875,
      "x8": 4.8,
-     "y8": 28.0
+     "y8": 28.0,
+     "ths": "8",
+     "tots": "28",
+     "xA": "20"
     },
     {
      "tr": 0.5,
@@ -32389,7 +32658,10 @@
      "x7": 3.125,
      "y7": 39.53125,
      "x8": 3.5,
-     "y8": 40.0
+     "y8": 40.0,
+     "ths": "10",
+     "tots": "40",
+     "xA": "30"
     },
     {
      "tr": 1.0,
@@ -32415,7 +32687,10 @@
      "x7": 5.375,
      "y7": 55.375,
      "x8": 6.0,
-     "y8": 56.0
+     "y8": 56.0,
+     "ths": "16",
+     "tots": "56",
+     "xA": "40"
     },
     {
      "tr": 0.5,
@@ -32441,10 +32716,13 @@
      "x7": 4.875,
      "y7": 35.53125,
      "x8": 5.5,
-     "y8": 36.0
+     "y8": 36.0,
+     "ths": "6",
+     "tots": "36",
+     "xA": "30"
     }
    ],
-   "feedback": "Read the distance when the brakes come on (the thinking distance) and the distance where the line goes flat (the stopping distance). Braking distance = stopping distance − thinking distance.",
+   "feedback": "Read the graph: the brakes come on at {ths} m (the thinking distance), and the line goes flat at {tots} m (the stopping distance).\nBraking distance = {tots} − {ths}\nBraking distance = {xA} m",
    "key_terms": [
     "braking distance",
     "thinking distance",
@@ -34624,7 +34902,10 @@
      "D5": 57.5,
      "W5": 95.0,
      "D6": 78.0,
-     "W6": 132.0
+     "W6": 132.0,
+     "dds": "14",
+     "ws": "20",
+     "xA": "6"
     },
     {
      "s": 20,
@@ -34645,7 +34926,10 @@
      "D5": 57.5,
      "W5": 95.0,
      "D6": 78.0,
-     "W6": 132.0
+     "W6": 132.0,
+     "dds": "40",
+     "ws": "64",
+     "xA": "24"
     },
     {
      "s": 30,
@@ -34666,7 +34950,10 @@
      "D5": 57.5,
      "W5": 95.0,
      "D6": 78.0,
-     "W6": 132.0
+     "W6": 132.0,
+     "dds": "78",
+     "ws": "132",
+     "xA": "54"
     },
     {
      "s": 20,
@@ -34687,7 +34974,10 @@
      "D5": 61.25,
      "W5": 92.5,
      "D6": 84.0,
-     "W6": 129.0
+     "W6": 129.0,
+     "dds": "42",
+     "ws": "62",
+     "xA": "20"
     },
     {
      "s": 10,
@@ -34708,7 +34998,10 @@
      "D5": 52.5,
      "W5": 90.0,
      "D6": 72.0,
-     "W6": 126.0
+     "W6": 126.0,
+     "dds": "12",
+     "ws": "18",
+     "xA": "6"
     },
     {
      "s": 30,
@@ -34729,10 +35022,13 @@
      "D5": 52.5,
      "W5": 90.0,
      "D6": 72.0,
-     "W6": 126.0
+     "W6": 126.0,
+     "dds": "72",
+     "ws": "126",
+     "xA": "54"
     }
    ],
-   "feedback": "The thinking distance doesn't depend on the road, so it is the same on both. The whole difference between the two stopping distances is extra braking distance: read both lines at that speed and subtract.",
+   "feedback": "The thinking distance is the same on both roads, so the whole difference is extra braking distance. Read both lines at {s} m/s: {dds} m on the dry road and {ws} m on the wet road.\nExtra braking distance = {ws} − {dds}\nExtra braking distance = {xA} m",
    "key_terms": [
     "braking distance",
     "thinking distance",
@@ -34847,46 +35143,67 @@
      "v1": 12,
      "d1": 9,
      "v2": 20,
-     "answer": 15
+     "answer": 15,
+     "d1s": "9",
+     "rt": "0.75",
+     "xA": "15"
     },
     {
      "v1": 15,
      "d1": 12,
      "v2": 25,
-     "answer": 20
+     "answer": 20,
+     "d1s": "12",
+     "rt": "0.8",
+     "xA": "20"
     },
     {
      "v1": 20,
      "d1": 14,
      "v2": 30,
-     "answer": 21
+     "answer": 21,
+     "d1s": "14",
+     "rt": "0.7",
+     "xA": "21"
     },
     {
      "v1": 10,
      "d1": 6,
      "v2": 25,
-     "answer": 15
+     "answer": 15,
+     "d1s": "6",
+     "rt": "0.6",
+     "xA": "15"
     },
     {
      "v1": 16,
      "d1": 12,
      "v2": 28,
-     "answer": 21
+     "answer": 21,
+     "d1s": "12",
+     "rt": "0.75",
+     "xA": "21"
     },
     {
      "v1": 18,
      "d1": 9,
      "v2": 30,
-     "answer": 15
+     "answer": 15,
+     "d1s": "9",
+     "rt": "0.5",
+     "xA": "15"
     },
     {
      "v1": 14,
      "d1": 10.5,
      "v2": 22,
-     "answer": 16.5
+     "answer": 16.5,
+     "d1s": "10.5",
+     "rt": "0.75",
+     "xA": "16.5"
     }
    ],
-   "feedback": "Thinking distance = speed × reaction time, so with the same reaction time it is proportional to speed. Find the reaction time ({d1} ÷ {v1}), then multiply by the new speed.",
+   "feedback": "With the same reaction time, the thinking distance is proportional to the speed. Find the reaction time first.\nThinking distance = speed × reaction time\n{d1s} = {v1} × reaction time\nReaction time = {d1s} ÷ {v1}\nReaction time = {rt} s\nAt the new speed:\nThinking distance = speed × reaction time\nThinking distance = {v2} × {rt}\nThinking distance = {xA} m",
    "key_terms": [
     "thinking distance",
     "reaction time",
@@ -39205,6 +39522,7 @@
     "heavier",
     "lighter"
    ],
+   "model": "They move in opposite directions",
    "use": [
     "check",
     "fix"
@@ -41901,6 +42219,7 @@
     "isnt",
     "dont"
    ],
+   "model": "It decreases",
    "use": [
     "check",
     "fix"
@@ -42320,45 +42639,63 @@
      "q": "She lands at the same speed either way. How many times smaller is the average force on her when she takes longer to stop?",
      "t1": 25,
      "t2": 200,
-     "answer": 8
+     "answer": 8,
+     "t1s": "25",
+     "t2s": "200",
+     "xA": "8"
     },
     {
      "desc": "A jumper bends her knees as she lands and takes 100 ms to stop. With straight legs she would take 20 ms.",
      "q": "She lands at the same speed either way. How many times smaller is the average force on her when she takes longer to stop?",
      "t1": 20,
      "t2": 100,
-     "answer": 5
+     "answer": 5,
+     "t1s": "20",
+     "t2s": "100",
+     "xA": "5"
     },
     {
      "desc": "A dropped phone in a rubber case takes 5 ms to stop on the floor. Without the case it would take 2 ms.",
      "q": "It lands at the same speed either way. How many times smaller is the average force on it when it takes longer to stop?",
      "t1": 2,
      "t2": 5,
-     "answer": 2.5
+     "answer": 2.5,
+     "t1s": "2",
+     "t2s": "5",
+     "xA": "2.5"
     },
     {
      "desc": "A dropped parcel packed in bubble wrap takes 24 ms to stop. Without the bubble wrap it would take 4 ms.",
      "q": "It lands at the same speed either way. How many times smaller is the average force on it when it takes longer to stop?",
      "t1": 4,
      "t2": 24,
-     "answer": 6
+     "answer": 6,
+     "t1s": "4",
+     "t2s": "24",
+     "xA": "6"
     },
     {
      "desc": "A long jumper lands in a sand pit and takes 240 ms to stop. On hard ground she would take 30 ms.",
      "q": "She lands at the same speed either way. How many times smaller is the average force on her when she takes longer to stop?",
      "t1": 30,
      "t2": 240,
-     "answer": 8
+     "answer": 8,
+     "t1s": "30",
+     "t2s": "240",
+     "xA": "8"
     },
     {
      "desc": "A dropped egg lands on a cushion and takes 9 ms to stop. On a hard floor it would take 1.5 ms.",
      "q": "It lands at the same speed either way. How many times smaller is the average force on it when it takes longer to stop?",
      "t1": 1.5,
      "t2": 9,
-     "answer": 6
+     "answer": 6,
+     "t1s": "1.5",
+     "t2s": "9",
+     "xA": "6"
     }
    ],
-   "feedback": "The change in momentum is the same both ways (same speed to rest). Force = change in momentum ÷ time, so a time that is n times longer gives a force n times smaller: longer time ÷ shorter time.",
+   "feedback": "The change in momentum is the same both ways (same speed to rest). Force = change in momentum ÷ time, so a time that is n times longer gives a force n times smaller.\nNumber of times smaller = {t2s} ÷ {t1s}\nNumber of times smaller = {xA}",
    "key_terms": [
     "rate of change of momentum",
     "force"
@@ -44017,7 +44354,10 @@
      "tr": 3.0,
      "ts": "3 s",
      "it": "a trolley",
-     "answer": 120
+     "answer": 120,
+     "FN": "40",
+     "tsec": "3",
+     "xA": "120"
     },
     {
      "F": 250,
@@ -44027,7 +44367,10 @@
      "tr": 4.0,
      "ts": "4 s",
      "it": "a rowing boat",
-     "answer": 1000
+     "answer": 1000,
+     "FN": "250",
+     "tsec": "4",
+     "xA": "1000"
     },
     {
      "F": 1500,
@@ -44037,7 +44380,10 @@
      "tr": 6.0,
      "ts": "6 s",
      "it": "a car",
-     "answer": 9000
+     "answer": 9000,
+     "FN": "1500",
+     "tsec": "6",
+     "xA": "9000"
     },
     {
      "F": 12,
@@ -44047,7 +44393,10 @@
      "tr": 2.5,
      "ts": "2.5 s",
      "it": "a sledge",
-     "answer": 30
+     "answer": 30,
+     "FN": "12",
+     "tsec": "2.5",
+     "xA": "30"
     },
     {
      "F": 600,
@@ -44057,7 +44406,10 @@
      "tr": 0.5,
      "ts": "0.5 s",
      "it": "a motorbike",
-     "answer": 300
+     "answer": 300,
+     "FN": "600",
+     "tsec": "0.5",
+     "xA": "300"
     },
     {
      "F": 90,
@@ -44067,10 +44419,13 @@
      "tr": 1.2,
      "ts": "1.2 s",
      "it": "a cyclist and bike",
-     "answer": 108
+     "answer": 108,
+     "FN": "90",
+     "tsec": "1.2",
+     "xA": "108"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time. Put the numbers in, then multiply both sides by the time.",
+   "feedback": "F = (mv − mu) ÷ t\n{FN} = (mv − mu) ÷ {tsec}\nmv − mu = {FN} × {tsec}\nmv − mu = {xA} kg m/s",
    "key_terms": [
     "change in momentum",
     "force",
@@ -44110,7 +44465,10 @@
      "tr": 4.0,
      "ts": "4 s",
      "it": "a car",
-     "answer": 10000
+     "answer": 10000,
+     "FN": "2500",
+     "tsec": "4",
+     "xA": "10 000"
     },
     {
      "F": 12000,
@@ -44120,7 +44478,10 @@
      "tr": 3.0,
      "ts": "3 s",
      "it": "a lorry",
-     "answer": 36000
+     "answer": 36000,
+     "FN": "12 000",
+     "tsec": "3",
+     "xA": "36 000"
     },
     {
      "F": 800,
@@ -44130,7 +44491,10 @@
      "tr": 5.0,
      "ts": "5 s",
      "it": "a boat",
-     "answer": 4000
+     "answer": 4000,
+     "FN": "800",
+     "tsec": "5",
+     "xA": "4000"
     },
     {
      "F": 6000,
@@ -44140,7 +44504,10 @@
      "tr": 2.5,
      "ts": "2.5 s",
      "it": "a van",
-     "answer": 15000
+     "answer": 15000,
+     "FN": "6000",
+     "tsec": "2.5",
+     "xA": "15 000"
     },
     {
      "F": 1500,
@@ -44150,10 +44517,13 @@
      "tr": 0.4,
      "ts": "0.4 s",
      "it": "a motorbike",
-     "answer": 600
+     "answer": 600,
+     "FN": "1500",
+     "tsec": "0.4",
+     "xA": "600"
     }
    ],
-   "feedback": "Change kN to N first (× 1000). Then force = change in momentum ÷ time: put the numbers in and multiply both sides by the time.",
+   "feedback": "{Fs} is {FN} N.\nF = (mv − mu) ÷ t\n{FN} = (mv − mu) ÷ {tsec}\nmv − mu = {FN} × {tsec}\nmv − mu = {xA} kg m/s",
    "key_terms": [
     "change in momentum",
     "force",
@@ -44193,7 +44563,10 @@
      "tr": 20.0,
      "ts": "20 ms",
      "it": "a punch bag",
-     "answer": 30
+     "answer": 30,
+     "FN": "1500",
+     "tsec": "0.02",
+     "xA": "30"
     },
     {
      "F": 3000,
@@ -44203,7 +44576,10 @@
      "tr": 1.5,
      "ts": "1.5 ms",
      "it": "a baseball",
-     "answer": 4.5
+     "answer": 4.5,
+     "FN": "3000",
+     "tsec": "0.0015",
+     "xA": "4.5"
     },
     {
      "F": 800,
@@ -44213,7 +44589,10 @@
      "tr": 12.0,
      "ts": "12 ms",
      "it": "a rugby ball",
-     "answer": 9.6
+     "answer": 9.6,
+     "FN": "800",
+     "tsec": "0.012",
+     "xA": "9.6"
     },
     {
      "F": 50,
@@ -44223,7 +44602,10 @@
      "tr": 4.0,
      "ts": "4 ms",
      "it": "a badminton shuttlecock",
-     "answer": 0.2
+     "answer": 0.2,
+     "FN": "50",
+     "tsec": "0.004",
+     "xA": "0.2"
     },
     {
      "F": 20,
@@ -44233,10 +44615,13 @@
      "tr": 1.2,
      "ts": "1.2 ms",
      "it": "a table tennis ball",
-     "answer": 0.024
+     "answer": 0.024,
+     "FN": "20",
+     "tsec": "0.0012",
+     "xA": "0.024"
     }
    ],
-   "feedback": "Change ms to s first (÷ 1000). Then force = change in momentum ÷ time: put the numbers in and multiply both sides by the time.",
+   "feedback": "{ts} is {tsec} s.\nF = (mv − mu) ÷ t\n{FN} = (mv − mu) ÷ {tsec}\nmv − mu = {FN} × {tsec}\nmv − mu = {xA} kg m/s",
    "key_terms": [
     "change in momentum",
     "force",
@@ -44334,7 +44719,11 @@
      "F": 4500,
      "Fs": "4500",
      "t": 3,
-     "answer": 15
+     "answer": 15,
+     "ts_": "3",
+     "dp": "13 500",
+     "dv": "9",
+     "xA": "15"
     },
     {
      "th": "lorry with its load",
@@ -44344,7 +44733,11 @@
      "F": 12000,
      "Fs": "12 000",
      "t": 4,
-     "answer": 14
+     "answer": 14,
+     "ts_": "4",
+     "dp": "48 000",
+     "dv": "6",
+     "xA": "14"
     },
     {
      "th": "cyclist with her bike",
@@ -44354,7 +44747,11 @@
      "F": 120,
      "Fs": "120",
      "t": 4,
-     "answer": 3
+     "answer": 3,
+     "ts_": "4",
+     "dp": "480",
+     "dv": "6",
+     "xA": "3"
     },
     {
      "th": "van",
@@ -44364,7 +44761,11 @@
      "F": 5000,
      "Fs": "5000",
      "t": 2,
-     "answer": 13
+     "answer": 13,
+     "ts_": "2",
+     "dp": "10 000",
+     "dv": "5",
+     "xA": "13"
     },
     {
      "th": "train",
@@ -44374,7 +44775,11 @@
      "F": 40000,
      "Fs": "40 000",
      "t": 15,
-     "answer": 18
+     "answer": 18,
+     "ts_": "15",
+     "dp": "600 000",
+     "dv": "12",
+     "xA": "18"
     },
     {
      "th": "motorbike",
@@ -44384,10 +44789,14 @@
      "F": 2000,
      "Fs": "2000",
      "t": 2.5,
-     "answer": 5
+     "answer": 5,
+     "ts_": "2.5",
+     "dp": "5000",
+     "dv": "20",
+     "xA": "5"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time: put the numbers in and multiply both sides by the time. Divide the change in momentum by the mass to get the change in velocity, then take it away from the starting speed (the force slows it down).",
+   "feedback": "First the change in momentum.\nF = (mv − mu) ÷ t\n{Fs} = (mv − mu) ÷ {ts_}\nmv − mu = {Fs} × {ts_}\nmv − mu = {dp} kg m/s\nThe change in momentum is the mass × the change in velocity. The braking force slows it down, so this is a fall in speed.\n{dp} = {ms} × fall in speed\nFall in speed = {dp} ÷ {ms}\nFall in speed = {dv} m/s\nFinal speed = {u} − {dv}\nFinal speed = {xA} m/s",
    "key_terms": [
     "change in momentum",
     "force",
@@ -45048,34 +45457,44 @@
      "thing": "parachutist",
      "desc": "A parachutist of mass 85 kg is falling towards the ground. g = 10 N/kg.",
      "m": 85,
-     "answer": 850
+     "answer": 850,
+     "ms": "85",
+     "xA": "850"
     },
     {
      "thing": "bag of sand",
      "desc": "A bag of sand of mass 25 kg is falling towards the ground. g = 10 N/kg.",
      "m": 25,
-     "answer": 250
+     "answer": 250,
+     "ms": "25",
+     "xA": "250"
     },
     {
      "thing": "rock",
      "desc": "A rock of mass 3.6 kg is falling towards the ground. g = 10 N/kg.",
      "m": 3.6,
-     "answer": 36
+     "answer": 36,
+     "ms": "3.6",
+     "xA": "36"
     },
     {
      "thing": "suitcase",
      "desc": "A suitcase of mass 18 kg is falling towards the ground. g = 10 N/kg.",
      "m": 18,
-     "answer": 180
+     "answer": 180,
+     "ms": "18",
+     "xA": "180"
     },
     {
      "thing": "melon",
      "desc": "A melon of mass 2.4 kg is falling towards the ground. g = 10 N/kg.",
      "m": 2.4,
-     "answer": 24
+     "answer": 24,
+     "ms": "2.4",
+     "xA": "24"
     }
    ],
-   "feedback": "Weight = m × g (mass in kg). The Earth pulls the object down with this weight. By Newton's third law the object pulls the Earth up with a gravitational force of the same size.",
+   "feedback": "By Newton's third law, the object pulls the Earth up with a gravitational force of the same size as its weight.\nW = m × g\nW = {ms} × 10\nW = {xA} N",
    "key_terms": [
     "Newton's third law",
     "weight"
@@ -45109,34 +45528,49 @@
      "thing": "tennis ball",
      "desc": "A tennis ball of mass 58 g is falling towards the ground. g = 10 N/kg.",
      "mg": 58,
-     "answer": 0.58
+     "answer": 0.58,
+     "mgs": "58",
+     "kg": "0.058",
+     "xA": "0.58"
     },
     {
      "thing": "pencil",
      "desc": "A pencil of mass 9 g is falling towards the ground. g = 10 N/kg.",
      "mg": 9,
-     "answer": 0.09
+     "answer": 0.09,
+     "mgs": "9",
+     "kg": "0.009",
+     "xA": "0.09"
     },
     {
      "thing": "coin",
      "desc": "A coin of mass 12 g is falling towards the ground. g = 10 N/kg.",
      "mg": 12,
-     "answer": 0.12
+     "answer": 0.12,
+     "mgs": "12",
+     "kg": "0.012",
+     "xA": "0.12"
     },
     {
      "thing": "golf ball",
      "desc": "A golf ball of mass 46 g is falling towards the ground. g = 10 N/kg.",
      "mg": 46,
-     "answer": 0.46
+     "answer": 0.46,
+     "mgs": "46",
+     "kg": "0.046",
+     "xA": "0.46"
     },
     {
      "thing": "orange",
      "desc": "An orange of mass 180 g is falling towards the ground. g = 10 N/kg.",
      "mg": 180,
-     "answer": 1.8
+     "answer": 1.8,
+     "mgs": "180",
+     "kg": "0.18",
+     "xA": "1.8"
     }
    ],
-   "feedback": "Weight = m × g (mass in kg). The Earth pulls the object down with this weight. By Newton's third law the object pulls the Earth up with a gravitational force of the same size.",
+   "feedback": "By Newton's third law, the object pulls the Earth up with a gravitational force of the same size as its weight.\n{mgs} g is {kg} kg.\nW = m × g\nW = {kg} × 10\nW = {xA} N",
    "key_terms": [
     "Newton's third law",
     "weight"
@@ -45578,7 +46012,10 @@
      "mA": 50,
      "mB": 75,
      "who": "skater A",
-     "answer": 3
+     "answer": 3,
+     "Fs": "150",
+     "mAs": "50",
+     "xA": "3"
     },
     {
      "desc": "An astronaut of mass 80 kg floats in space next to a satellite of mass 400 kg. She pushes the satellite with a force of 120 N.",
@@ -45586,7 +46023,10 @@
      "mA": 80,
      "mB": 400,
      "who": "the astronaut",
-     "answer": 1.5
+     "answer": 1.5,
+     "Fs": "120",
+     "mAs": "80",
+     "xA": "1.5"
     },
     {
      "desc": "Two ice skaters stand facing each other. Skater A, of mass 64 kg, pushes skater B, of mass 40 kg, with a force of 96 N.",
@@ -45594,7 +46034,10 @@
      "mA": 64,
      "mB": 40,
      "who": "skater A",
-     "answer": 1.5
+     "answer": 1.5,
+     "Fs": "96",
+     "mAs": "64",
+     "xA": "1.5"
     },
     {
      "desc": "Trolley A, of mass 2.0 kg, pushes trolley B, of mass 0.50 kg, with a force of 6.0 N.",
@@ -45602,7 +46045,10 @@
      "mA": 2,
      "mB": 0.5,
      "who": "trolley A",
-     "answer": 3
+     "answer": 3,
+     "Fs": "6.0",
+     "mAs": "2.0",
+     "xA": "3.0"
     },
     {
      "desc": "An astronaut of mass 90 kg floats in space next to a toolbox of mass 30 kg. He pushes the toolbox with a force of 45 N.",
@@ -45610,7 +46056,10 @@
      "mA": 90,
      "mB": 30,
      "who": "the astronaut",
-     "answer": 0.5
+     "answer": 0.5,
+     "Fs": "45",
+     "mAs": "90",
+     "xA": "0.5"
     },
     {
      "desc": "A student of mass 60 kg stands on a skateboard of negligible mass and pushes a 15 kg crate (also on wheels) with a force of 75 N.",
@@ -45618,10 +46067,13 @@
      "mA": 60,
      "mB": 15,
      "who": "the student",
-     "answer": 1.25
+     "answer": 1.25,
+     "Fs": "75",
+     "mAs": "60",
+     "xA": "1.25"
     }
    ],
-   "feedback": "By Newton's third law, the body that was pushed pushes back on the pusher with an equal force. Then F = m × a, using the pusher's own mass: put the numbers in, then divide the force by the mass.",
+   "feedback": "By Newton's third law, the body that was pushed pushes back on {who} with an equal force, {Fs} N. Use the pusher's own mass.\nF = m × a\n{Fs} = {mAs} × a\na = {Fs} ÷ {mAs}\na = {xA} m/s²",
    "key_terms": [
     "Newton's third law",
     "acceleration"
@@ -45849,6 +46301,7 @@
     "isnt",
     "sideways"
    ],
+   "model": "upwards",
    "use": [
     "check",
     "fix"
@@ -45993,6 +46446,7 @@
     "isnt",
     "electrostatic"
    ],
+   "model": "magnetic force",
    "use": [
     "check",
     "fix"
@@ -46398,6 +46852,7 @@
     "isnt",
     "arent"
    ],
+   "model": "equal and opposite",
    "use": [
     "check",
     "fix"
@@ -46808,6 +47263,7 @@
     "might",
     "bright"
    ],
+   "model": "to the right",
    "use": [
     "check",
     "fix"
@@ -47317,6 +47773,7 @@
     "well",
     "mall"
    ],
+   "model": "the wall",
    "use": [
     "check",
     "fix"
@@ -47636,7 +48093,12 @@
      "piv": "nut",
      "F": 40,
      "d": 0.25,
-     "answer": 10
+     "answer": 10,
+     "Fs": "40",
+     "dm": "0.25",
+     "dcs": "",
+     "mks": "",
+     "xA": "10"
     },
     {
      "desc": "A girl pushes a door at right angles with a force of 15 N, 0.80 m from the hinges.",
@@ -47644,7 +48106,12 @@
      "piv": "hinges",
      "F": 15,
      "d": 0.8,
-     "answer": 12
+     "answer": 12,
+     "Fs": "15",
+     "dm": "0.80",
+     "dcs": "",
+     "mks": "",
+     "xA": "12"
     },
     {
      "desc": "A child of weight 350 N sits on a level seesaw, 1.5 m from the pivot.",
@@ -47652,7 +48119,12 @@
      "piv": "pivot",
      "F": 350,
      "d": 1.5,
-     "answer": 525
+     "answer": 525,
+     "Fs": "350",
+     "dm": "1.5",
+     "dcs": "",
+     "mks": "",
+     "xA": "525"
     },
     {
      "desc": "A worker pushes down on the end of a crowbar with a force of 120 N, at right angles, 0.75 m from the pivot.",
@@ -47660,7 +48132,12 @@
      "piv": "pivot",
      "F": 120,
      "d": 0.75,
-     "answer": 90
+     "answer": 90,
+     "Fs": "120",
+     "dm": "0.75",
+     "dcs": "",
+     "mks": "",
+     "xA": "90"
     },
     {
      "desc": "A girl pushes a revolving door at right angles with a force of 80 N, 1.2 m from its central axle.",
@@ -47668,7 +48145,12 @@
      "piv": "axle",
      "F": 80,
      "d": 1.2,
-     "answer": 96
+     "answer": 96,
+     "Fs": "80",
+     "dm": "1.2",
+     "dcs": "",
+     "mks": "",
+     "xA": "96"
     },
     {
      "desc": "A boy pushes a gate at right angles with a force of 30 N, 1.4 m from its hinges.",
@@ -47676,10 +48158,15 @@
      "piv": "hinges",
      "F": 30,
      "d": 1.4,
-     "answer": 42
+     "answer": 42,
+     "Fs": "30",
+     "dm": "1.4",
+     "dcs": "",
+     "mks": "",
+     "xA": "42"
     }
    ],
-   "feedback": "Moment = force × perpendicular distance from the pivot, with the force in N and the distance in m, giving N m.",
+   "feedback": "Moment = force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
    "key_terms": [
     "moment",
     "perpendicular distance"
@@ -47716,7 +48203,12 @@
      "F": 30,
      "d": 0.22,
      "answer": 6.6,
-     "dc": 22
+     "dc": 22,
+     "Fs": "30",
+     "dm": "0.22",
+     "dcs": "22",
+     "mks": "",
+     "xA": "6.6"
     },
     {
      "desc": "A girl pushes a door at right angles with a force of 12 N, 75 cm from the hinges.",
@@ -47725,7 +48217,12 @@
      "F": 12,
      "d": 0.75,
      "answer": 9,
-     "dc": 75
+     "dc": 75,
+     "Fs": "12",
+     "dm": "0.75",
+     "dcs": "75",
+     "mks": "",
+     "xA": "9"
     },
     {
      "desc": "A cook pushes on a bottle opener with a force of 25 N, at right angles, 8.0 cm from the pivot.",
@@ -47734,7 +48231,12 @@
      "F": 25,
      "d": 0.08,
      "answer": 2,
-     "dc": 8
+     "dc": 8,
+     "Fs": "25",
+     "dm": "0.08",
+     "dcs": "8.0",
+     "mks": "",
+     "xA": "2"
     },
     {
      "desc": "A plumber pushes on a wrench with a force of 150 N, at right angles, 35 cm from the pipe it turns.",
@@ -47743,7 +48245,12 @@
      "F": 150,
      "d": 0.35,
      "answer": 52.5,
-     "dc": 35
+     "dc": 35,
+     "Fs": "150",
+     "dm": "0.35",
+     "dcs": "35",
+     "mks": "",
+     "xA": "52.5"
     },
     {
      "desc": "A student presses down at right angles on the end of a stapler with a force of 18 N, 12 cm from its hinge.",
@@ -47752,7 +48259,12 @@
      "F": 18,
      "d": 0.12,
      "answer": 2.16,
-     "dc": 12
+     "dc": 12,
+     "Fs": "18",
+     "dm": "0.12",
+     "dcs": "12",
+     "mks": "",
+     "xA": "2.16"
     },
     {
      "desc": "A cyclist pushes down on a pedal with a force of 400 N, at right angles to the crank, 17 cm from the axle.",
@@ -47761,10 +48273,15 @@
      "F": 400,
      "d": 0.17,
      "answer": 68,
-     "dc": 17
+     "dc": 17,
+     "Fs": "400",
+     "dm": "0.17",
+     "dcs": "17",
+     "mks": "",
+     "xA": "68"
     }
    ],
-   "feedback": "Change cm to m first (÷ 100). Moment = force × perpendicular distance from the pivot, in N m.",
+   "feedback": "{dcs} cm is {dm} m.\nMoment = force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
    "key_terms": [
     "moment",
     "perpendicular distance"
@@ -47803,7 +48320,12 @@
      "d": 0.3,
      "answer": 1.5,
      "dc": 30,
-     "m": 0.5
+     "m": 0.5,
+     "Fs": "5",
+     "dm": "0.3",
+     "dcs": "30",
+     "mks": "0.50",
+     "xA": "1.5"
     },
     {
      "desc": "A shop sign of mass 12 kg hangs from a horizontal bracket, 150 cm from the wall. g = 10 N/kg.",
@@ -47813,7 +48335,12 @@
      "d": 1.5,
      "answer": 180,
      "dc": 150,
-     "m": 12.0
+     "m": 12.0,
+     "Fs": "120",
+     "dm": "1.5",
+     "dcs": "150",
+     "mks": "12",
+     "xA": "180"
     },
     {
      "desc": "A tin of paint of mass 5.0 kg hangs from a horizontal pole, 40 cm from its pivot. g = 10 N/kg.",
@@ -47823,7 +48350,12 @@
      "d": 0.4,
      "answer": 20,
      "dc": 40,
-     "m": 5.0
+     "m": 5.0,
+     "Fs": "50",
+     "dm": "0.4",
+     "dcs": "40",
+     "mks": "5.0",
+     "xA": "20"
     },
     {
      "desc": "A child of mass 32 kg sits on a level seesaw, 175 cm from the pivot. g = 10 N/kg.",
@@ -47833,7 +48365,12 @@
      "d": 1.75,
      "answer": 560,
      "dc": 175,
-     "m": 32.0
+     "m": 32.0,
+     "Fs": "320",
+     "dm": "1.75",
+     "dcs": "175",
+     "mks": "32",
+     "xA": "560"
     },
     {
      "desc": "A bag of shopping of mass 4.0 kg hangs from the end of a horizontal handle, 60 cm from its hinge. g = 10 N/kg.",
@@ -47843,7 +48380,12 @@
      "d": 0.6,
      "answer": 24,
      "dc": 60,
-     "m": 4.0
+     "m": 4.0,
+     "Fs": "40",
+     "dm": "0.6",
+     "dcs": "60",
+     "mks": "4.0",
+     "xA": "24"
     },
     {
      "desc": "A bucket of water of mass 8.0 kg hangs from a horizontal crane arm, 250 cm from the pivot. g = 10 N/kg.",
@@ -47853,10 +48395,15 @@
      "d": 2.5,
      "answer": 200,
      "dc": 250,
-     "m": 8.0
+     "m": 8.0,
+     "Fs": "80",
+     "dm": "2.5",
+     "dcs": "250",
+     "mks": "8.0",
+     "xA": "200"
     }
    ],
-   "feedback": "First find the weight: W = m × g. Change cm to m (÷ 100).\nThen moment = force × perpendicular distance from the pivot, in N m.",
+   "feedback": "First the weight.\nW = m × g\nW = {mks} × 10\nW = {Fs} N\n{dcs} cm is {dm} m.\nMoment = force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
    "key_terms": [
     "moment",
     "perpendicular distance"
@@ -47893,7 +48440,12 @@
      "answer": 40,
      "desc": "A moment of 12 N m is needed to turn a valve. Its handle is pushed at right angles, 0.3 m from the centre of the valve.",
      "q": "What force is needed?",
-     "u": "N"
+     "u": "N",
+     "Ms": "12",
+     "xs": "0.3",
+     "xm": "0.3",
+     "dm": "40",
+     "xA": "40"
     },
     {
      "M": 45,
@@ -47901,7 +48453,12 @@
      "answer": 90,
      "desc": "A moment of 45 N m is needed to turn a valve. Its handle is pushed at right angles, 0.5 m from the centre of the valve.",
      "q": "What force is needed?",
-     "u": "N"
+     "u": "N",
+     "Ms": "45",
+     "xs": "0.5",
+     "xm": "0.5",
+     "dm": "90",
+     "xA": "90"
     },
     {
      "M": 60,
@@ -47909,7 +48466,12 @@
      "answer": 240,
      "desc": "A moment of 60 N m is needed to turn a valve. Its handle is pushed at right angles, 0.25 m from the centre of the valve.",
      "q": "What force is needed?",
-     "u": "N"
+     "u": "N",
+     "Ms": "60",
+     "xs": "0.25",
+     "xm": "0.25",
+     "dm": "240",
+     "xA": "240"
     },
     {
      "M": 18,
@@ -47917,7 +48479,12 @@
      "answer": 45,
      "desc": "A moment of 18 N m is needed to turn a valve. Its handle is pushed at right angles, 0.4 m from the centre of the valve.",
      "q": "What force is needed?",
-     "u": "N"
+     "u": "N",
+     "Ms": "18",
+     "xs": "0.4",
+     "xm": "0.4",
+     "dm": "45",
+     "xA": "45"
     },
     {
      "M": 2.4,
@@ -47925,7 +48492,12 @@
      "answer": 30,
      "desc": "A moment of 2.4 N m is needed to turn a valve. Its handle is pushed at right angles, 0.08 m from the centre of the valve.",
      "q": "What force is needed?",
-     "u": "N"
+     "u": "N",
+     "Ms": "2.4",
+     "xs": "0.08",
+     "xm": "0.08",
+     "dm": "30",
+     "xA": "30"
     },
     {
      "M": 36,
@@ -47933,10 +48505,15 @@
      "answer": 80,
      "desc": "A moment of 36 N m is needed to turn a valve. Its handle is pushed at right angles, 0.45 m from the centre of the valve.",
      "q": "What force is needed?",
-     "u": "N"
+     "u": "N",
+     "Ms": "36",
+     "xs": "0.45",
+     "xm": "0.45",
+     "dm": "80",
+     "xA": "80"
     }
    ],
-   "feedback": "Moment = force × distance. Put the numbers in (distance in m), then divide the moment by the distance.",
+   "feedback": "Moment = force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
    "key_terms": [
     "moment",
     "rearranging"
@@ -47972,7 +48549,12 @@
      "answer": 30,
      "desc": "A moment of 8.4 N m is needed to turn a valve. Its handle is pushed at right angles, 28 cm from the centre of the valve.",
      "q": "What force is needed?",
-     "u": "N"
+     "u": "N",
+     "Ms": "8.4",
+     "xs": "28",
+     "xm": "0.28",
+     "dm": "0.3",
+     "xA": "30"
     },
     {
      "M": 15,
@@ -47980,7 +48562,12 @@
      "answer": 60,
      "desc": "A moment of 15 N m is needed to turn a valve. Its handle is pushed at right angles, 25 cm from the centre of the valve.",
      "q": "What force is needed?",
-     "u": "N"
+     "u": "N",
+     "Ms": "15",
+     "xs": "25",
+     "xm": "0.25",
+     "dm": "0.6",
+     "xA": "60"
     },
     {
      "M": 3.6,
@@ -47988,7 +48575,12 @@
      "answer": 30,
      "desc": "A moment of 3.6 N m is needed to turn a valve. Its handle is pushed at right angles, 12 cm from the centre of the valve.",
      "q": "What force is needed?",
-     "u": "N"
+     "u": "N",
+     "Ms": "3.6",
+     "xs": "12",
+     "xm": "0.12",
+     "dm": "0.3",
+     "xA": "30"
     },
     {
      "M": 54,
@@ -47996,7 +48588,12 @@
      "answer": 120,
      "desc": "A moment of 54 N m is needed to turn a valve. Its handle is pushed at right angles, 45 cm from the centre of the valve.",
      "q": "What force is needed?",
-     "u": "N"
+     "u": "N",
+     "Ms": "54",
+     "xs": "45",
+     "xm": "0.45",
+     "dm": "1.2",
+     "xA": "120"
     },
     {
      "M": 7.5,
@@ -48004,7 +48601,12 @@
      "answer": 25,
      "desc": "A moment of 7.5 N m is needed to turn a valve. Its handle is pushed at right angles, 30 cm from the centre of the valve.",
      "q": "What force is needed?",
-     "u": "N"
+     "u": "N",
+     "Ms": "7.5",
+     "xs": "30",
+     "xm": "0.3",
+     "dm": "0.25",
+     "xA": "25"
     },
     {
      "M": 1.2,
@@ -48012,10 +48614,15 @@
      "answer": 30,
      "desc": "A moment of 1.2 N m is needed to turn a valve. Its handle is pushed at right angles, 4 cm from the centre of the valve.",
      "q": "What force is needed?",
-     "u": "N"
+     "u": "N",
+     "Ms": "1.2",
+     "xs": "4",
+     "xm": "0.04",
+     "dm": "0.3",
+     "xA": "30"
     }
    ],
-   "feedback": "Change cm to m first (÷ 100). Then put the numbers into moment = force × distance, and divide the moment by the distance.",
+   "feedback": "{xs} cm is {xm} m.\nMoment = force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
    "key_terms": [
     "moment",
     "rearranging"
@@ -48052,7 +48659,12 @@
      "answer": 24,
      "desc": "A force of 50 N, at right angles to a lever, gives a moment of 12 N m about the pivot.",
      "q": "How far from the pivot does the force act? Give your answer in cm.",
-     "u": "cm"
+     "u": "cm",
+     "Ms": "12",
+     "xs": "50",
+     "xm": "50",
+     "dm": "0.24",
+     "xA": "24"
     },
     {
      "M": 9,
@@ -48060,7 +48672,12 @@
      "answer": 15,
      "desc": "A force of 60 N, at right angles to a lever, gives a moment of 9 N m about the pivot.",
      "q": "How far from the pivot does the force act? Give your answer in cm.",
-     "u": "cm"
+     "u": "cm",
+     "Ms": "9",
+     "xs": "60",
+     "xm": "60",
+     "dm": "0.15",
+     "xA": "15"
     },
     {
      "M": 4.5,
@@ -48068,7 +48685,12 @@
      "answer": 25,
      "desc": "A force of 18 N, at right angles to a lever, gives a moment of 4.5 N m about the pivot.",
      "q": "How far from the pivot does the force act? Give your answer in cm.",
-     "u": "cm"
+     "u": "cm",
+     "Ms": "4.5",
+     "xs": "18",
+     "xm": "18",
+     "dm": "0.25",
+     "xA": "25"
     },
     {
      "M": 30,
@@ -48076,7 +48698,12 @@
      "answer": 40,
      "desc": "A force of 75 N, at right angles to a lever, gives a moment of 30 N m about the pivot.",
      "q": "How far from the pivot does the force act? Give your answer in cm.",
-     "u": "cm"
+     "u": "cm",
+     "Ms": "30",
+     "xs": "75",
+     "xm": "75",
+     "dm": "0.4",
+     "xA": "40"
     },
     {
      "M": 2.8,
@@ -48084,7 +48711,12 @@
      "answer": 8,
      "desc": "A force of 35 N, at right angles to a lever, gives a moment of 2.8 N m about the pivot.",
      "q": "How far from the pivot does the force act? Give your answer in cm.",
-     "u": "cm"
+     "u": "cm",
+     "Ms": "2.8",
+     "xs": "35",
+     "xm": "35",
+     "dm": "0.08",
+     "xA": "8"
     },
     {
      "M": 16.5,
@@ -48092,10 +48724,15 @@
      "answer": 55,
      "desc": "A force of 30 N, at right angles to a lever, gives a moment of 16.5 N m about the pivot.",
      "q": "How far from the pivot does the force act? Give your answer in cm.",
-     "u": "cm"
+     "u": "cm",
+     "Ms": "16.5",
+     "xs": "30",
+     "xm": "30",
+     "dm": "0.55",
+     "xA": "55"
     }
    ],
-   "feedback": "Put the numbers into moment = force × distance, then divide the moment by the force. That gives the distance in m, because moment is in N m. Then × 100 for cm.",
+   "feedback": "Moment = force × perpendicular distance\n{Ms} = {xs} × distance\nDistance = {Ms} ÷ {xs}\nDistance = {dm} m\nThe moment is in N m, so this distance is in m. There are 100 cm in 1 m.\nDistance = {dm} × 100\nDistance = {xA} cm",
    "key_terms": [
     "moment",
     "rearranging"
@@ -48706,35 +49343,47 @@
     {
      "L": "4",
      "p": "0.5",
-     "answer": 1.5
+     "answer": 1.5,
+     "half": "2",
+     "xA": "1.5"
     },
     {
      "L": "3",
      "p": "0.6",
-     "answer": 0.9
+     "answer": 0.9,
+     "half": "1.5",
+     "xA": "0.9"
     },
     {
      "L": "5",
      "p": "1.2",
-     "answer": 1.3
+     "answer": 1.3,
+     "half": "2.5",
+     "xA": "1.3"
     },
     {
      "L": "2.4",
      "p": "0.4",
-     "answer": 0.8
+     "answer": 0.8,
+     "half": "1.2",
+     "xA": "0.8"
     },
     {
      "L": "6",
      "p": "1.6",
-     "answer": 1.4
+     "answer": 1.4,
+     "half": "3",
+     "xA": "1.4"
     },
     {
      "L": "3.6",
      "p": "1",
-     "answer": 0.8
+     "answer": 0.8,
+     "half": "1.8",
+     "xA": "0.8"
     }
    ],
-   "feedback": "A uniform plank's centre of gravity is at its middle, half its length from either end. Distance from the pivot = half the length − distance of the pivot from the end.",
+   "feedback": "A uniform plank's centre of gravity is at its middle, half its length from either end.\nHalf the length = {L} ÷ 2\nHalf the length = {half} m\nDistance from pivot = {half} − {p}\nDistance from pivot = {xA} m",
    "key_terms": [
     "centre of gravity"
    ],
@@ -48877,45 +49526,105 @@
      "dB": 2.0,
      "desc": "A seesaw is balanced. Child A, of weight 400 N, sits 1.5 m from the pivot. Child B sits 2 m from the pivot on the other side.",
      "WA": 400,
-     "answer": 300
+     "answer": 300,
+     "dAs": "1.5",
+     "dBs": "2",
+     "WAs": "400",
+     "mAs": "0",
+     "MA": "600",
+     "W2s": "0",
+     "d2s": "0",
+     "MC": "0",
+     "Mt": "600",
+     "xA": "300"
     },
     {
      "dA": 2.0,
      "dB": 1.6,
      "desc": "A seesaw is balanced. Child A, of weight 360 N, sits 2 m from the pivot. Child B sits 1.6 m from the pivot on the other side.",
      "WA": 360,
-     "answer": 450
+     "answer": 450,
+     "dAs": "2",
+     "dBs": "1.6",
+     "WAs": "360",
+     "mAs": "0",
+     "MA": "720",
+     "W2s": "0",
+     "d2s": "0",
+     "MC": "0",
+     "Mt": "720",
+     "xA": "450"
     },
     {
      "dA": 1.2,
      "dB": 2.0,
      "desc": "A seesaw is balanced. Child A, of weight 500 N, sits 1.2 m from the pivot. Child B sits 2 m from the pivot on the other side.",
      "WA": 500,
-     "answer": 300
+     "answer": 300,
+     "dAs": "1.2",
+     "dBs": "2",
+     "WAs": "500",
+     "mAs": "0",
+     "MA": "600",
+     "W2s": "0",
+     "d2s": "0",
+     "MC": "0",
+     "Mt": "600",
+     "xA": "300"
     },
     {
      "dA": 2.4,
      "dB": 1.8,
      "desc": "A seesaw is balanced. Child A, of weight 300 N, sits 2.4 m from the pivot. Child B sits 1.8 m from the pivot on the other side.",
      "WA": 300,
-     "answer": 400
+     "answer": 400,
+     "dAs": "2.4",
+     "dBs": "1.8",
+     "WAs": "300",
+     "mAs": "0",
+     "MA": "720",
+     "W2s": "0",
+     "d2s": "0",
+     "MC": "0",
+     "Mt": "720",
+     "xA": "400"
     },
     {
      "dA": 1.6,
      "dB": 2.4,
      "desc": "A seesaw is balanced. Child A, of weight 450 N, sits 1.6 m from the pivot. Child B sits 2.4 m from the pivot on the other side.",
      "WA": 450,
-     "answer": 300
+     "answer": 300,
+     "dAs": "1.6",
+     "dBs": "2.4",
+     "WAs": "450",
+     "mAs": "0",
+     "MA": "720",
+     "W2s": "0",
+     "d2s": "0",
+     "MC": "0",
+     "Mt": "720",
+     "xA": "300"
     },
     {
      "dA": 2.5,
      "dB": 1.4,
      "desc": "A seesaw is balanced. Child A, of weight 280 N, sits 2.5 m from the pivot. Child B sits 1.4 m from the pivot on the other side.",
      "WA": 280,
-     "answer": 500
+     "answer": 500,
+     "dAs": "2.5",
+     "dBs": "1.4",
+     "WAs": "280",
+     "mAs": "0",
+     "MA": "700",
+     "W2s": "0",
+     "d2s": "0",
+     "MC": "0",
+     "Mt": "700",
+     "xA": "500"
     }
    ],
-   "feedback": "Balanced, so clockwise moments = anticlockwise moments.\nW(B) × d(B) = W(A) × d(A)\nPut the numbers in, then rearrange to find W(B).",
+   "feedback": "Balanced, so the clockwise moment equals the anticlockwise moment.\nW(B) × d(B) = W(A) × d(A)\nW(B) × {dBs} = {WAs} × {dAs}\nW(B) × {dBs} = {MA}\nW(B) = {MA} ÷ {dBs}\nW(B) = {xA} N",
    "key_terms": [
     "principle of moments",
     "moment"
@@ -48951,45 +49660,105 @@
      "dB": 2.0,
      "desc": "A seesaw is balanced. Child A, of mass 40 kg, sits 1.5 m from the pivot. Child B sits 2 m from the pivot on the other side. g = 10 N/kg.",
      "mA": 40,
-     "answer": 300
+     "answer": 300,
+     "dAs": "1.5",
+     "dBs": "2",
+     "WAs": "400",
+     "mAs": "40",
+     "MA": "600",
+     "W2s": "0",
+     "d2s": "0",
+     "MC": "0",
+     "Mt": "600",
+     "xA": "300"
     },
     {
      "dA": 2.0,
      "dB": 1.6,
      "desc": "A seesaw is balanced. Child A, of mass 36 kg, sits 2 m from the pivot. Child B sits 1.6 m from the pivot on the other side. g = 10 N/kg.",
      "mA": 36,
-     "answer": 450
+     "answer": 450,
+     "dAs": "2",
+     "dBs": "1.6",
+     "WAs": "360",
+     "mAs": "36",
+     "MA": "720",
+     "W2s": "0",
+     "d2s": "0",
+     "MC": "0",
+     "Mt": "720",
+     "xA": "450"
     },
     {
      "dA": 1.2,
      "dB": 2.0,
      "desc": "A seesaw is balanced. Child A, of mass 50 kg, sits 1.2 m from the pivot. Child B sits 2 m from the pivot on the other side. g = 10 N/kg.",
      "mA": 50,
-     "answer": 300
+     "answer": 300,
+     "dAs": "1.2",
+     "dBs": "2",
+     "WAs": "500",
+     "mAs": "50",
+     "MA": "600",
+     "W2s": "0",
+     "d2s": "0",
+     "MC": "0",
+     "Mt": "600",
+     "xA": "300"
     },
     {
      "dA": 2.4,
      "dB": 1.8,
      "desc": "A seesaw is balanced. Child A, of mass 30 kg, sits 2.4 m from the pivot. Child B sits 1.8 m from the pivot on the other side. g = 10 N/kg.",
      "mA": 30,
-     "answer": 400
+     "answer": 400,
+     "dAs": "2.4",
+     "dBs": "1.8",
+     "WAs": "300",
+     "mAs": "30",
+     "MA": "720",
+     "W2s": "0",
+     "d2s": "0",
+     "MC": "0",
+     "Mt": "720",
+     "xA": "400"
     },
     {
      "dA": 1.6,
      "dB": 2.4,
      "desc": "A seesaw is balanced. Child A, of mass 45 kg, sits 1.6 m from the pivot. Child B sits 2.4 m from the pivot on the other side. g = 10 N/kg.",
      "mA": 45,
-     "answer": 300
+     "answer": 300,
+     "dAs": "1.6",
+     "dBs": "2.4",
+     "WAs": "450",
+     "mAs": "45",
+     "MA": "720",
+     "W2s": "0",
+     "d2s": "0",
+     "MC": "0",
+     "Mt": "720",
+     "xA": "300"
     },
     {
      "dA": 2.5,
      "dB": 1.4,
      "desc": "A seesaw is balanced. Child A, of mass 28 kg, sits 2.5 m from the pivot. Child B sits 1.4 m from the pivot on the other side. g = 10 N/kg.",
      "mA": 28,
-     "answer": 500
+     "answer": 500,
+     "dAs": "2.5",
+     "dBs": "1.4",
+     "WAs": "280",
+     "mAs": "28",
+     "MA": "700",
+     "W2s": "0",
+     "d2s": "0",
+     "MC": "0",
+     "Mt": "700",
+     "xA": "500"
     }
    ],
-   "feedback": "Weight = m × g.\nBalanced, so clockwise moments = anticlockwise moments.\nW(B) × d(B) = W(A) × d(A)",
+   "feedback": "First child A's weight.\nW = m × g\nW(A) = {mAs} × 10\nW(A) = {WAs} N\nBalanced, so the clockwise moment equals the anticlockwise moment.\nW(B) × d(B) = W(A) × d(A)\nW(B) × {dBs} = {WAs} × {dAs}\nW(B) × {dBs} = {MA}\nW(B) = {MA} ÷ {dBs}\nW(B) = {xA} N",
    "key_terms": [
     "principle of moments",
     "moment"
@@ -49027,7 +49796,17 @@
      "WA": 300,
      "W2": 200,
      "d2": 1.0,
-     "answer": 320
+     "answer": 320,
+     "dAs": "2",
+     "dBs": "2.5",
+     "WAs": "300",
+     "mAs": "0",
+     "MA": "600",
+     "W2s": "200",
+     "d2s": "1",
+     "MC": "200",
+     "Mt": "800",
+     "xA": "320"
     },
     {
      "dA": 1.5,
@@ -49036,7 +49815,17 @@
      "WA": 400,
      "W2": 240,
      "d2": 0.5,
-     "answer": 360
+     "answer": 360,
+     "dAs": "1.5",
+     "dBs": "2",
+     "WAs": "400",
+     "mAs": "0",
+     "MA": "600",
+     "W2s": "240",
+     "d2s": "0.5",
+     "MC": "120",
+     "Mt": "720",
+     "xA": "360"
     },
     {
      "dA": 2.4,
@@ -49045,7 +49834,17 @@
      "WA": 250,
      "W2": 300,
      "d2": 1.0,
-     "answer": 450
+     "answer": 450,
+     "dAs": "2.4",
+     "dBs": "2",
+     "WAs": "250",
+     "mAs": "0",
+     "MA": "600",
+     "W2s": "300",
+     "d2s": "1",
+     "MC": "300",
+     "Mt": "900",
+     "xA": "450"
     },
     {
      "dA": 2.0,
@@ -49054,7 +49853,17 @@
      "WA": 350,
      "W2": 150,
      "d2": 1.5,
-     "answer": 370
+     "answer": 370,
+     "dAs": "2",
+     "dBs": "2.5",
+     "WAs": "350",
+     "mAs": "0",
+     "MA": "700",
+     "W2s": "150",
+     "d2s": "1.5",
+     "MC": "225",
+     "Mt": "925",
+     "xA": "370"
     },
     {
      "dA": 1.5,
@@ -49063,7 +49872,17 @@
      "WA": 320,
      "W2": 200,
      "d2": 1.2,
-     "answer": 300
+     "answer": 300,
+     "dAs": "1.5",
+     "dBs": "2.4",
+     "WAs": "320",
+     "mAs": "0",
+     "MA": "480",
+     "W2s": "200",
+     "d2s": "1.2",
+     "MC": "240",
+     "Mt": "720",
+     "xA": "300"
     },
     {
      "dA": 2.5,
@@ -49072,10 +49891,20 @@
      "WA": 280,
      "W2": 360,
      "d2": 1.0,
-     "answer": 530
+     "answer": 530,
+     "dAs": "2.5",
+     "dBs": "2",
+     "WAs": "280",
+     "mAs": "0",
+     "MA": "700",
+     "W2s": "360",
+     "d2s": "1",
+     "MC": "360",
+     "Mt": "1060",
+     "xA": "530"
     }
    ],
-   "feedback": "Add the moments on one side: W(A) × d(A) + W(C) × d(C). Balanced, so this equals W(B) × d(B).",
+   "feedback": "Children A and C both turn the seesaw the same way, so add their moments.\nW(B) × d(B) = (W(A) × d(A)) + (W(C) × d(C))\nW(B) × {dBs} = ({WAs} × {dAs}) + ({W2s} × {d2s})\nW(B) × {dBs} = {MA} + {MC}\nW(B) × {dBs} = {Mt}\nW(B) = {Mt} ÷ {dBs}\nW(B) = {xA} N",
    "key_terms": [
     "principle of moments",
     "moment"
@@ -49113,7 +49942,11 @@
      "W2": "2",
      "w1": 3,
      "w2": 2,
-     "answer": 95
+     "answer": 95,
+     "d1": "30",
+     "M1": "90",
+     "d2": "45",
+     "xA": "95"
     },
     {
      "W1": "4",
@@ -49121,7 +49954,11 @@
      "W2": "5",
      "w1": 4,
      "w2": 5,
-     "answer": 66
+     "answer": 66,
+     "d1": "20",
+     "M1": "80",
+     "d2": "16",
+     "xA": "66"
     },
     {
      "W1": "2",
@@ -49129,7 +49966,11 @@
      "W2": "4",
      "w1": 2,
      "w2": 4,
-     "answer": 70
+     "answer": 70,
+     "d1": "40",
+     "M1": "80",
+     "d2": "20",
+     "xA": "70"
     },
     {
      "W1": "6",
@@ -49137,7 +49978,11 @@
      "W2": "3",
      "w1": 6,
      "w2": 3,
-     "answer": 80
+     "answer": 80,
+     "d1": "15",
+     "M1": "90",
+     "d2": "30",
+     "xA": "80"
     },
     {
      "W1": "1.5",
@@ -49145,7 +49990,11 @@
      "W2": "2.5",
      "w1": 1.5,
      "w2": 2.5,
-     "answer": 68
+     "answer": 68,
+     "d1": "30",
+     "M1": "45",
+     "d2": "18",
+     "xA": "68"
     },
     {
      "W1": "5",
@@ -49153,10 +50002,14 @@
      "W2": "4",
      "w1": 5,
      "w2": 4,
-     "answer": 80
+     "answer": 80,
+     "d1": "24",
+     "M1": "120",
+     "d2": "30",
+     "xA": "80"
     }
    ],
-   "feedback": "Distances are measured from the pivot, not from the end: the first weight is (50 − mark) cm from it.\nBalance: W1 × d1 = W2 × d2. Put the numbers in, then rearrange to find d2.\nThen add d2 to 50 cm to get the mark.",
+   "feedback": "Measure each distance from the pivot at the 50 cm mark, not from the end of the rule.\nd1 = 50 − {x1}\nd1 = {d1} cm\nBalanced, so the clockwise moment equals the anticlockwise moment.\nW1 × d1 = W2 × d2\n{W1} × {d1} = {W2} × d2\n{M1} = {W2} × d2\nd2 = {M1} ÷ {W2}\nd2 = {d2} cm\nThe second weight hangs on the other side, so add this to 50 cm.\nMark = 50 + {d2}\nMark = {xA} cm",
    "key_terms": [
     "principle of moments",
     "moment"
@@ -49196,7 +50049,11 @@
      "p": "0.8",
      "l": 4.0,
      "pp": 0.8,
-     "answer": 225
+     "answer": 225,
+     "half": "2",
+     "dm": "1.2",
+     "Mw": "180",
+     "xA": "225"
     },
     {
      "L": "3",
@@ -49204,7 +50061,11 @@
      "p": "0.6",
      "l": 3.0,
      "pp": 0.6,
-     "answer": 180
+     "answer": 180,
+     "half": "1.5",
+     "dm": "0.9",
+     "Mw": "108",
+     "xA": "180"
     },
     {
      "L": "6",
@@ -49212,7 +50073,11 @@
      "p": "2",
      "l": 6.0,
      "pp": 2.0,
-     "answer": 120
+     "answer": 120,
+     "half": "3",
+     "dm": "1",
+     "Mw": "240",
+     "xA": "120"
     },
     {
      "L": "5",
@@ -49220,7 +50085,11 @@
      "p": "1",
      "l": 5.0,
      "pp": 1.0,
-     "answer": 270
+     "answer": 270,
+     "half": "2.5",
+     "dm": "1.5",
+     "Mw": "270",
+     "xA": "270"
     },
     {
      "L": "2",
@@ -49228,7 +50097,11 @@
      "p": "0.4",
      "l": 2.0,
      "pp": 0.4,
-     "answer": 75
+     "answer": 75,
+     "half": "1",
+     "dm": "0.6",
+     "Mw": "30",
+     "xA": "75"
     },
     {
      "L": "3.6",
@@ -49236,10 +50109,14 @@
      "p": "1.2",
      "l": 3.6,
      "pp": 1.2,
-     "answer": 45
+     "answer": 45,
+     "half": "1.8",
+     "dm": "0.6",
+     "Mw": "54",
+     "xA": "45"
     }
    ],
-   "feedback": "The weight acts at the middle of the plank (its centre of gravity).\nIts distance from the pivot = half the length − the pivot's distance from A.\nBalance: F × (pivot to A) = weight × (pivot to middle).",
+   "feedback": "The plank's weight acts at its middle (its centre of gravity).\nHalf the length = {L} ÷ 2\nHalf the length = {half} m\nPivot to middle = {half} − {p}\nPivot to middle = {dm} m\nBalanced, so the moment of the force at A equals the moment of the weight.\nF × {p} = {W} × {dm}\nF × {p} = {Mw}\nF = {Mw} ÷ {p}\nF = {xA} N",
    "key_terms": [
     "principle of moments",
     "centre of gravity"
@@ -49352,7 +50229,10 @@
      "l": 1.5,
      "aa": 0.3,
      "r": 800,
-     "answer": 200
+     "answer": 200,
+     "b": "1.2",
+     "M": "240",
+     "xA": "200"
     },
     {
      "L": "2",
@@ -49361,7 +50241,10 @@
      "l": 2.0,
      "aa": 0.4,
      "r": 1200,
-     "answer": 300
+     "answer": 300,
+     "b": "1.6",
+     "M": "480",
+     "xA": "300"
     },
     {
      "L": "1.4",
@@ -49370,7 +50253,10 @@
      "l": 1.4,
      "aa": 0.2,
      "r": 600,
-     "answer": 100
+     "answer": 100,
+     "b": "1.2",
+     "M": "120",
+     "xA": "100"
     },
     {
      "L": "1.8",
@@ -49379,7 +50265,10 @@
      "l": 1.8,
      "aa": 0.3,
      "r": 900,
-     "answer": 180
+     "answer": 180,
+     "b": "1.5",
+     "M": "270",
+     "xA": "180"
     },
     {
      "L": "2.5",
@@ -49388,7 +50277,10 @@
      "l": 2.5,
      "aa": 0.5,
      "r": 1000,
-     "answer": 250
+     "answer": 250,
+     "b": "2",
+     "M": "500",
+     "xA": "250"
     },
     {
      "L": "1.6",
@@ -49397,10 +50289,13 @@
      "l": 1.6,
      "aa": 0.4,
      "r": 960,
-     "answer": 320
+     "answer": 320,
+     "b": "1.2",
+     "M": "384",
+     "xA": "320"
     }
    ],
-   "feedback": "Measure each distance from the pivot: the other end is (bar length − rock-end distance) from it. Balance: F × that distance = rock's force × rock-end distance.",
+   "feedback": "Measure each distance from the pivot.\nPivot to other end = {L} − {a}\nPivot to other end = {b} m\nBalanced, so the moment of your force equals the moment of the rock's force.\nF × {b} = {R} × {a}\nF × {b} = {M}\nF = {M} ÷ {b}\nF = {xA} N",
    "key_terms": [
     "principle of moments",
     "moment"
@@ -49637,7 +50532,15 @@
      "S": "B",
      "W": 600,
      "x": 1.0,
-     "answer": 150
+     "answer": 150,
+     "Ls": "4",
+     "Ws": "600",
+     "xm": "1",
+     "y": "3",
+     "mks": "0",
+     "xcs": "0",
+     "M": "600",
+     "xA": "150"
     },
     {
      "L": 5.0,
@@ -49645,7 +50548,15 @@
      "S": "B",
      "W": 800,
      "x": 2.0,
-     "answer": 320
+     "answer": 320,
+     "Ls": "5",
+     "Ws": "800",
+     "xm": "2",
+     "y": "3",
+     "mks": "0",
+     "xcs": "0",
+     "M": "1600",
+     "xA": "320"
     },
     {
      "L": 2.0,
@@ -49653,7 +50564,15 @@
      "S": "B",
      "W": 300,
      "x": 0.5,
-     "answer": 75
+     "answer": 75,
+     "Ls": "2",
+     "Ws": "300",
+     "xm": "0.5",
+     "y": "1.5",
+     "mks": "0",
+     "xcs": "0",
+     "M": "150",
+     "xA": "75"
     },
     {
      "L": 3.0,
@@ -49661,7 +50580,15 @@
      "S": "B",
      "W": 900,
      "x": 1.2,
-     "answer": 360
+     "answer": 360,
+     "Ls": "3",
+     "Ws": "900",
+     "xm": "1.2",
+     "y": "1.8",
+     "mks": "0",
+     "xcs": "0",
+     "M": "1080",
+     "xA": "360"
     },
     {
      "L": 6.0,
@@ -49669,7 +50596,15 @@
      "S": "B",
      "W": 1200,
      "x": 1.5,
-     "answer": 300
+     "answer": 300,
+     "Ls": "6",
+     "Ws": "1200",
+     "xm": "1.5",
+     "y": "4.5",
+     "mks": "0",
+     "xcs": "0",
+     "M": "1800",
+     "xA": "300"
     },
     {
      "L": 2.5,
@@ -49677,10 +50612,18 @@
      "S": "B",
      "W": 400,
      "x": 1.0,
-     "answer": 160
+     "answer": 160,
+     "Ls": "2.5",
+     "Ws": "400",
+     "xm": "1",
+     "y": "1.5",
+     "mks": "0",
+     "xcs": "0",
+     "M": "400",
+     "xA": "160"
     }
    ],
-   "feedback": "Take moments about A, so A's force has no moment: force from B × beam length = load × distance of the load from A.",
+   "feedback": "Take moments about A, so the force from A has no moment.\nF(B) × beam length = load × distance from A\nF(B) × {Ls} = {Ws} × {xm}\nF(B) × {Ls} = {M}\nF(B) = {M} ÷ {Ls}\nF(B) = {xA} N",
    "key_terms": [
     "principle of moments",
     "support forces"
@@ -49717,7 +50660,15 @@
      "S": "A",
      "W": 800,
      "x": 1.0,
-     "answer": 600
+     "answer": 600,
+     "Ls": "4",
+     "Ws": "800",
+     "xm": "1",
+     "y": "3",
+     "mks": "0",
+     "xcs": "0",
+     "M": "2400",
+     "xA": "600"
     },
     {
      "L": 5.0,
@@ -49725,7 +50676,15 @@
      "S": "A",
      "W": 1000,
      "x": 1.5,
-     "answer": 700
+     "answer": 700,
+     "Ls": "5",
+     "Ws": "1000",
+     "xm": "1.5",
+     "y": "3.5",
+     "mks": "0",
+     "xcs": "0",
+     "M": "3500",
+     "xA": "700"
     },
     {
      "L": 2.0,
@@ -49733,7 +50692,15 @@
      "S": "A",
      "W": 500,
      "x": 0.4,
-     "answer": 400
+     "answer": 400,
+     "Ls": "2",
+     "Ws": "500",
+     "xm": "0.4",
+     "y": "1.6",
+     "mks": "0",
+     "xcs": "0",
+     "M": "800",
+     "xA": "400"
     },
     {
      "L": 3.0,
@@ -49741,7 +50708,15 @@
      "S": "A",
      "W": 600,
      "x": 2.0,
-     "answer": 200
+     "answer": 200,
+     "Ls": "3",
+     "Ws": "600",
+     "xm": "2",
+     "y": "1",
+     "mks": "0",
+     "xcs": "0",
+     "M": "600",
+     "xA": "200"
     },
     {
      "L": 6.0,
@@ -49749,7 +50724,15 @@
      "S": "A",
      "W": 900,
      "x": 4.0,
-     "answer": 300
+     "answer": 300,
+     "Ls": "6",
+     "Ws": "900",
+     "xm": "4",
+     "y": "2",
+     "mks": "0",
+     "xcs": "0",
+     "M": "1800",
+     "xA": "300"
     },
     {
      "L": 2.4,
@@ -49757,10 +50740,18 @@
      "S": "A",
      "W": 1200,
      "x": 0.6,
-     "answer": 900
+     "answer": 900,
+     "Ls": "2.4",
+     "Ws": "1200",
+     "xm": "0.6",
+     "y": "1.8",
+     "mks": "0",
+     "xcs": "0",
+     "M": "2160",
+     "xA": "900"
     }
    ],
-   "feedback": "Take moments about B: force from A × beam length = load × distance of the load from B (beam length − distance from A).\nOr find B's force first, then A = load − B.",
+   "feedback": "Take moments about B, so the force from B has no moment.\nLoad to B = {Ls} − {xm}\nLoad to B = {y} m\nF(A) × beam length = load × distance from B\nF(A) × {Ls} = {Ws} × {y}\nF(A) × {Ls} = {M}\nF(A) = {M} ÷ {Ls}\nF(A) = {xA} N",
    "key_terms": [
     "principle of moments",
     "support forces"
@@ -49799,7 +50790,15 @@
      "W": 400,
      "xc": 50,
      "x": 0.5,
-     "answer": 100
+     "answer": 100,
+     "Ls": "2",
+     "Ws": "400",
+     "xm": "0.5",
+     "y": "1.5",
+     "mks": "40",
+     "xcs": "50",
+     "M": "200",
+     "xA": "100"
     },
     {
      "L": 1.5,
@@ -49809,7 +50808,15 @@
      "W": 300,
      "xc": 60,
      "x": 0.6,
-     "answer": 120
+     "answer": 120,
+     "Ls": "1.5",
+     "Ws": "300",
+     "xm": "0.6",
+     "y": "0.9",
+     "mks": "30",
+     "xcs": "60",
+     "M": "180",
+     "xA": "120"
     },
     {
      "L": 3.0,
@@ -49819,7 +50826,15 @@
      "W": 750,
      "xc": 120,
      "x": 1.2,
-     "answer": 300
+     "answer": 300,
+     "Ls": "3",
+     "Ws": "750",
+     "xm": "1.2",
+     "y": "1.8",
+     "mks": "75",
+     "xcs": "120",
+     "M": "900",
+     "xA": "300"
     },
     {
      "L": 2.5,
@@ -49829,7 +50844,15 @@
      "W": 500,
      "xc": 75,
      "x": 0.75,
-     "answer": 150
+     "answer": 150,
+     "Ls": "2.5",
+     "Ws": "500",
+     "xm": "0.75",
+     "y": "1.75",
+     "mks": "50",
+     "xcs": "75",
+     "M": "375",
+     "xA": "150"
     },
     {
      "L": 1.2,
@@ -49839,7 +50862,15 @@
      "W": 180,
      "xc": 40,
      "x": 0.4,
-     "answer": 60
+     "answer": 60,
+     "Ls": "1.2",
+     "Ws": "180",
+     "xm": "0.4",
+     "y": "0.8",
+     "mks": "18",
+     "xcs": "40",
+     "M": "72",
+     "xA": "60"
     },
     {
      "L": 4.0,
@@ -49849,10 +50880,18 @@
      "W": 640,
      "xc": 150,
      "x": 1.5,
-     "answer": 240
+     "answer": 240,
+     "Ls": "4",
+     "Ws": "640",
+     "xm": "1.5",
+     "y": "2.5",
+     "mks": "64",
+     "xcs": "150",
+     "M": "960",
+     "xA": "240"
     }
    ],
-   "feedback": "Weight = m × g; change cm to m.\nTake moments about A: force from B × beam length = weight × distance of the box from A.",
+   "feedback": "First the box's weight.\nW = m × g\nW = {mks} × 10\nW = {Ws} N\n{xcs} cm is {xm} m. Take moments about A, so the force from A has no moment.\nF(B) × beam length = load × distance from A\nF(B) × {Ls} = {Ws} × {xm}\nF(B) × {Ls} = {M}\nF(B) = {M} ÷ {Ls}\nF(B) = {xA} N",
    "key_terms": [
     "principle of moments",
     "support forces"
@@ -49933,40 +50972,52 @@
      "W": 800,
      "x": "1",
      "xx": 1.0,
-     "answer": 200
+     "answer": 200,
+     "FA": "600",
+     "xA": "200"
     },
     {
      "W": 600,
      "x": "3",
      "xx": 3.0,
-     "answer": 450
+     "answer": 450,
+     "FA": "150",
+     "xA": "450"
     },
     {
      "W": 1000,
      "x": "1",
      "xx": 1.0,
-     "answer": 250
+     "answer": 250,
+     "FA": "750",
+     "xA": "250"
     },
     {
      "W": 400,
      "x": "3",
      "xx": 3.0,
-     "answer": 300
+     "answer": 300,
+     "FA": "100",
+     "xA": "300"
     },
     {
      "W": 800,
      "x": "3.5",
      "xx": 3.5,
-     "answer": 700
+     "answer": 700,
+     "FA": "100",
+     "xA": "700"
     },
     {
      "W": 1000,
      "x": "0.5",
      "xx": 0.5,
-     "answer": 125
+     "answer": 125,
+     "FA": "875",
+     "xA": "125"
     }
    ],
-   "feedback": "When the load is at A (distance 0), A holds the whole weight, so the graph starts at the load's weight. The two support forces add up to the weight: force from B = weight − force from A.",
+   "feedback": "The graph starts at the load's weight, {W} N: with the load at A, A holds it all. At {x} m from A, the graph shows a force of {FA} N from A.\nThe two upward forces add up to the weight of the load.\nF(A) + F(B) = load\n{FA} + F(B) = {W}\nF(B) = {W} − {FA}\nF(B) = {xA} N",
    "key_terms": [
     "support forces"
    ],
@@ -50099,35 +51150,53 @@
     {
      "W": 900,
      "A": 650,
-     "answer": 250
+     "answer": 250,
+     "A_": "650",
+     "W_": "900",
+     "xA": "250"
     },
     {
      "W": 1200,
      "A": 450,
-     "answer": 750
+     "answer": 750,
+     "A_": "450",
+     "W_": "1200",
+     "xA": "750"
     },
     {
      "W": 750,
      "A": 300,
-     "answer": 450
+     "answer": 450,
+     "A_": "300",
+     "W_": "750",
+     "xA": "450"
     },
     {
      "W": 500,
      "A": 125,
-     "answer": 375
+     "answer": 375,
+     "A_": "125",
+     "W_": "500",
+     "xA": "375"
     },
     {
      "W": 1600,
      "A": 1100,
-     "answer": 500
+     "answer": 500,
+     "A_": "1100",
+     "W_": "1600",
+     "xA": "500"
     },
     {
      "W": 840,
      "A": 360,
-     "answer": 480
+     "answer": 480,
+     "A_": "360",
+     "W_": "840",
+     "xA": "480"
     }
    ],
-   "feedback": "The beam is balanced and light, so the two upward forces add up to the weight of the load: force from B = load − force from A.",
+   "feedback": "The beam is light and balanced, so the two upward forces add up to the weight of the load.\nF(A) + F(B) = load\n{A_} + F(B) = {W_}\nF(B) = {W_} − {A_}\nF(B) = {xA} N",
    "key_terms": [
     "support forces"
    ],

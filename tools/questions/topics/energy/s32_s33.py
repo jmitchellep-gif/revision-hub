@@ -50,7 +50,7 @@ typed("S32-02", "P4.6", 2, "The space between the Sun and the Earth is a vacuum.
                  ["zero", "particles"], ["empty"], ["nothing", "in"], ["nothing", "there"], ["need", "particles"], ["needs", "particles"],
                  ["require", "particles"], ["requires", "particles"]],
       reject_words=["few", "fewer", "less", "far", "apart", "spread", "some", "cold"],
-      not_with=["S32-01", "S32-08"])
+      not_with=["S32-01", "S32-08"], model="There are no particles")
 
 cols("S32-03", "P4.6", 1, "Which method of thermal energy transfer matches each description? Choose one answer in each column.",
      [("Energy is passed from particle to particle through a solid", [o("Conduction", True),
@@ -252,7 +252,7 @@ typed("S32-15", "P4.7", 2, "{s} What happens to the density of the air as it is 
       reject_words=["more", "higher", "increase", "increases", "increased", "greater", "bigger", "denser", "same", "not"],
       not_with=["S32-14", "S32-31"],
       variants=[{"s": "Air above a hot radiator is heated and rises."}, {"s": "Air above a bonfire is heated and rises."},
-                {"s": "Air over sunny land is heated and rises."}])
+                {"s": "Air over sunny land is heated and rises."}], model="It decreases")
 
 twotier("S32-16", "P4.7", 3, "On a sunny day by the sea, the land warms up faster than the sea.",
         "Which way does the breeze near the ground blow?",
