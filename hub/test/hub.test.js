@@ -123,6 +123,21 @@ test('extra time: the amount is saved and given back, 25% unless set, and nonsen
   F.as(A); const put = pct => save([{ id: id(), t: Date.now(), type: 'profile', extra: true, extraPct: pct }], null), now = () => J(g.api_start(null)).student.extraPct;
   assert.equal(now(), 25); put(50); assert.equal(now(), 50); F.dropCache(); assert.equal(now(), 50); [0, 101, 12.5, '40', null].forEach(put); assert.equal(now(), 50); put(25); assert.equal(now(), 25);
 });
+test('test dates: saved with the topic, changed and removed without losing the old rows, past ones kept, nonsense refused', () => {
+  F.as(A); const now = Date.now(), put = (o, t) => save([{ id: id(), t: t || now, type: 'test', test: 'a1', topic: 7, date: '2027-01-12', ...o }], null).saved.length, mine = () => J(g.api_start(null)).tests.map(x => [x.id, x.topic, x.date, x.gone]);
+  const n = F.sheet('CosmosLog').rows.length; assert.deepEqual(mine(), []);
+  assert.equal(put({}, now - 9000), 1); put({ date: '2027-01-14' }, now - 5000); put({ date: '2027-01-01' }, now - 8000); put({ test: 'b2', topic: 0, date: '2020-05-25' });
+  const want = [['a1', 7, '2027-01-14', false], ['b2', 0, '2020-05-25', false]]; assert.deepEqual(mine(), want); F.dropCache(); assert.deepEqual(mine(), want);
+  put({ date: '2027-01-14', gone: true }); assert.equal(mine()[0][3], true); assert.equal(F.sheet('CosmosLog').rows.length, n + 5);
+  for (const o of [{ topic: 9 }, { topic: '7' }, { date: '2027-02-30' }, { date: '12 Jan' }, { date: '=NOW()' }, { test: '=1' }, { test: '' }]) assert.equal(put(o), 0);
+  assert.equal(J(g.api_start(null)).results.filter(r => !r.star).length, 0); F.as(B); assert.deepEqual(mine(), []);
+});
+test('history: every rating, target and result stays in the log with its own date', () => {
+  F.as(B); const L = F.sheet('CosmosLog').rows, n = L.length, t = Date.now();
+  [1, 3, 5].forEach((l, i) => save([{ id: id(), t: t - 5000 + i * 1000, type: 'rating', pts: ['P1.14'], level: l }, { id: id(), t: t - 5000 + i * 1000, type: 'profile', target: 4 + i }, { id: id(), t: t - 5000 + i * 1000, type: 'result', kind: 'Star check', star: 'S2', got: i, of: 10, auto: true }], null));
+  const add = L.slice(n); assert.deepEqual(add.filter(r => r[4] === 'Rating').map(r => r[11]), [1, 3, 5]); assert.deepEqual(add.filter(r => r[4] === 'Profile').map(r => JSON.parse(r[12]).target), [4, 5, 6]); assert.deepEqual(add.filter(r => r[4] === 'Star check').map(r => r[8]), [0, 1, 2]);
+  assert.deepEqual(add.map(r => +new Date(r[3]) - t), [-5000, -5000, -5000, -4000, -4000, -4000, -3000, -3000, -3000]); L.splice(n); g.forgetCopies && (F.as('teacher@example.test'), g.forgetCopies());
+});
 test('saving: nonsense is refused and never reaches the Sheet', () => {
   F.as(B); const t = Date.now(), before = F.sheet('CosmosLog').rows.length, ok = { t, type: 'result', kind: 'Star check', star: 'S1', got: 1, of: 2 };
   const bad = [null, {}, { ...ok, id: 'x' }, { ...ok, id: id(), got: 5 }, { ...ok, id: id(), star: 'S999' }, { ...ok, id: id(), kind: 'Teacher exam' }, { ...ok, id: id(), part: '=IMPORTXML(1)' },

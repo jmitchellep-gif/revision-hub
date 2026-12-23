@@ -112,7 +112,7 @@ function examResults_() {
   return out;
 }
 
-function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], profile: {}, set: {}, targets: [], last: 0, end: '' }; }
+function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], profile: {}, set: {}, targets: [], tests: {}, last: 0, end: '' }; }
 
 /** The star an old id belongs to now: S54 became part of S52. */
 function starNow_(id) { return COSMOS_JOINED[id] || id; }
@@ -121,7 +121,7 @@ function starNow_(id) { return COSMOS_JOINED[id] || id; }
 function apply_(u, r) {
   var t = ms_(r[3]), what = String(r[4]), extra = {};
   if (r[12]) try { extra = JSON.parse(r[12]); } catch (e) { extra = {}; }
-  if (t > u.last) u.last = t;
+  if (t > u.last && what !== 'Test date') u.last = t;     // noting a test isn't work
   if (what === 'Rating') {
     list_(r[6]).forEach(function (p) {
       if (u.rated[p] > t) return;
@@ -134,6 +134,9 @@ function apply_(u, r) {
       if (k === 'target' && extra.target !== u.profile.target) u.targets.push({ t: t, from: u.profile.target || null, to: extra.target });
       u.set[k] = t; u.profile[k] = extra[k];
     });
+  } else if (what === 'Test date') {
+    var was = u.tests[extra.test];
+    if (!was || !(was.t > t)) u.tests[extra.test] = { t: t, topic: extra.topic, date: extra.date, gone: extra.gone === true };
   } else if (SKILL_KINDS.indexOf(what) >= 0) {
     var sk = { id: String(r[1]), t: t, star: String(r[6]), kind: what, part: String(r[7]), got: Number(r[8]), of: Number(r[9]), auto: true };
     if (extra.pass !== undefined) sk.pass = extra.pass;
@@ -190,7 +193,7 @@ function who_(viewAs) {
      me:<email>     who they are, the settings and their teacher-marked exams, trusted for ME_TIME only.
      last:<email>   the last row saved for them, noted BEFORE the row is written. A copy of the work that doesn't end with it missed something and isn't used.
    The Sheet is always the truth: a missing or doubtful copy means reading it again. keepReady() makes everyone's copies, run by a timer. */
-var FORMAT = '3:';      // put a new number here whenever apply_, empty_ or me_ changes: the hourly timer and the live version can be running different code
+var FORMAT = '4:';      // put a new number here whenever apply_, empty_ or me_ changes: the hourly timer and the live version can be running different code
 var CACHE_TIME = 21600, ME_TIME = 2 * 3600000, CHUNK = 30000;     // characters; Google counts bytes, up to 100 KB each
 
 function cacheGet_(name) {
@@ -348,6 +351,7 @@ function start_(s, u, exams, site, readOnly) {
   out.set = u.set;
   out.results = u.results;
   out.skills = u.skills || [];
+  out.tests = Object.keys(u.tests).map(function (k) { var x = u.tests[k]; return { id: k, topic: x.topic, date: x.date, t: x.t, gone: x.gone }; });     // past ones too
   out.exams = exams;
   return out;
 }
@@ -454,6 +458,16 @@ function row_(e, student, now) {
     if (typeof e.story === 'boolean') p.story = e.story;
     if (!Object.keys(p).length) return null;
     row[4] = 'Profile'; row[12] = JSON.stringify(p);
+    return row;
+  }
+  // a test or exam the student has coming up: its date and topic (0 = the whole course). Changing or removing one adds a row, so the old date stays in the log
+  if (e.type === 'test') {
+    var day = String(e.date), ms = Date.parse(day + 'T00:00:00Z');
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,39}$/.test(String(e.test)) || [0, 1, 2, 3, 4, 5, 6, 7, 8].indexOf(e.topic) < 0) return null;
+    if (!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(day) || !(ms > 0) || new Date(ms).toISOString().slice(0, 10) !== day) return null;
+    var test = { test: String(e.test), topic: e.topic, date: day };
+    if (e.gone === true) test.gone = true;
+    row[4] = 'Test date'; row[12] = JSON.stringify(test);
     return row;
   }
   if (e.type === 'result' && SKILL_KINDS.indexOf(e.kind) >= 0) {

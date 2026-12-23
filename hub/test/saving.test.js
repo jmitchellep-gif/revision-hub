@@ -28,6 +28,15 @@ const { chromium } = require('playwright'), assert = require('assert');
   }
   r = await step('skill', () => add('skills', 'S2.6', 'Skill test', { part: '8.3' })); assert.equal(r.length, 1); ok('topic reviews, Star checks, labs and core skills each save one row, with or without an id');
 
+  // test dates: added, changed, removed; a past one that a page drops stays
+  const tests = l => f().evaluate(x => localStorage.setItem('lk-tests', JSON.stringify(x)), l), a1 = { id: 'a1', topic: 7, date: '2090-01-12' }, old = { id: 'b2', topic: 0, date: '2026-05-25' };
+  r = await step('test dates added', () => tests([a1, old])); assert.deepEqual(r.map(x => x.what), ['Test date', 'Test date']);
+  r = await step('test date changed', () => tests([{ ...a1, date: '2090-01-14' }, old])); assert.equal(r.length, 1); r = await step('same again', () => tests([{ ...a1, date: '2090-01-14' }, old])); assert.equal(r.length, 0);
+  await f().goto(S + 'hub/start.html'); await W(2500); const back = () => f().evaluate(() => localStorage.getItem('lk-tests')); assert.deepEqual(JSON.parse(await back()), [old, { ...a1, date: '2090-01-14' }]);
+  r = await step('test date removed, past one dropped', () => tests([])); assert.equal(r.length, 1); await f().goto(S + 'hub/start.html'); await W(2500); assert.deepEqual(JSON.parse(await back()), [old]);
+  r = await step('past test deleted', () => tests([{ ...old, gone: true }])); assert.equal(r.length, 1); await f().goto(S + 'hub/start.html'); await W(2500); assert.deepEqual(JSON.parse(await back()), []);
+  ok('test dates: added, changed and removed, and past ones kept');
+
   await p.evaluate(() => { FakeGoogle.offline = true; }); await add('rad', 'S53', 'Star check', {}); await W(800);
   assert.equal((await saved()).waiting, 1); assert.ok((await saved()).problem);
   await p.evaluate(() => { FakeGoogle.offline = false; }); await W(9000);

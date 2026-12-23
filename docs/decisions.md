@@ -288,6 +288,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | How exam results are shown (John) | Exam questions are one mark, kept apart from Star checks, with a smaller line under it such as "40% automarked" (the share, by marks, that the website marked) |
 | Kept | Fading never takes back a stage, artefact or book |
 | Where the numbers live | `RULES` in `mockups/lightkeeper/star-rules.js`, and nowhere else |
+| Test dates and progress over time (John, 23 Dec) | Save a student's test dates, just the date and topic. Keep dated data even where nothing shows it yet, so progress over time can be shown later. What a student answered is still never saved |
 | Arm complete (earns the book) | Every star on the arm lit, so Igniting or better |
 
 ## 7. Dropped or replaced: don't bring these back

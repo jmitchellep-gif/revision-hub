@@ -99,7 +99,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     START = d;
     if (READY) begin();
   }
-  function begin() { SENT = true; tell({ type: 'start', data: { student: START.student, ratings: START.ratings, rated: START.rated, set: START.set, results: START.results, skills: START.skills, exams: START.exams, now: START.now } }); }
+  function begin() { SENT = true; tell({ type: 'start', data: { student: START.student, ratings: START.ratings, rated: START.rated, set: START.set, results: START.results, skills: START.skills, tests: START.tests, exams: START.exams, now: START.now } }); }
   function tell(msg) { var f = document.getElementById('site'); if (f) { msg.cosmos = 1; msg.who = START.student.key; f.contentWindow.postMessage(msg, ORIGIN); } }
   window.addEventListener('message', function (e) {
     var f = document.getElementById('site');

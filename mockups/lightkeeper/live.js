@@ -46,6 +46,9 @@
     return !s || !s.route || !m || s.route === m.student.route;
   }
 
+  /** The date at a time, in Malaysia, as 2027-01-12. */
+  function dayName(t) { return new Date(t + 8 * 3600000).toISOString().slice(0, 10); }
+
   /** Extra time as a whole percentage, 25 unless the student set another amount. */
   function extraPct(v) { v = Number(v); return v >= 1 && v <= 100 && v % 1 === 0 ? v : 25; }
 
@@ -74,6 +77,19 @@
       if (!!q.extra !== !!p.extra) c.extra = !!q.extra;
       if (extraPct(q.extraPct) !== extraPct(p.extraPct)) c.extraPct = extraPct(q.extraPct);
       if (Object.keys(c).length) { c.id = uid(); c.t = t; c.type = 'profile'; ev.push(c); }
+    } else if (k === 'lk-tests') {
+      // [{id, topic: 1 to 8 or 0 for the whole course, date: "2027-01-12"}]. A test the student deletes: leave it out,
+      // or for a past one mark it gone: true, because past ones a page drops from its list are kept
+      var now = [].concat(parse(v, [])).filter(function (x) { return x && x.date; }), before = {}, still = {};
+      parse(old, []).forEach(function (x) { before[x.id] = x; });
+      now.forEach(function (x) {
+        still[x.id] = 1;
+        x.id = String(x.id || uid()); x.topic = Number(x.topic); var b = before[x.id];
+        if (x.gone) { if (b) ev.push({ id: uid(), t: t, type: 'test', test: x.id, topic: b.topic, date: b.date, gone: true }); }
+        else if (!b || b.topic !== x.topic || b.date !== x.date) ev.push({ id: uid(), t: t, type: 'test', test: x.id, topic: x.topic, date: x.date });
+      });
+      Object.keys(before).forEach(function (i) { if (!still[i] && before[i].date >= dayName(t)) ev.push({ id: uid(), t: t, type: 'test', test: i, topic: before[i].topic, date: before[i].date, gone: true }); });
+      v = JSON.stringify(now.filter(function (x) { return !x.gone; }));
     } else if (k === 'lk-game' && old !== null && old !== v) {
       ev.push({ id: uid(), t: t, type: 'profile', story: v !== 'off' });
     } else if (k === 'lk-route') {
@@ -168,8 +184,10 @@
       return o;
     }, rows = function (l) { return (Array.isArray(l) ? l : []).map(row).filter(function (r) { return /^S[0-9.]+$/.test(r.star) && r.t > 0 && r.of > 0 && r.got >= 0; }); };
     Object.keys(d.ratings || {}).forEach(function (p) { var l = Number(d.ratings[p]); if (/^P\d+\.\d+$/.test(p) && l >= 1 && l <= 5) rate[p] = l; });
+    var tests = function (l) { return (Array.isArray(l) ? l : []).map(function (x) { return { id: txt(x.id), topic: Number(x.topic), date: txt(x.date), t: Number(x.t) || 0, gone: x.gone === true }; })
+      .filter(function (x) { return x.id && x.topic >= 0 && x.topic <= 8 && /^\d{4}-\d{2}-\d{2}$/.test(x.date); }); };
     var times = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { r[txt(k)] = Number(o[k]) || 0; }); return r; };
-    return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), exams: rows(d.exams),
+    return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), exams: rows(d.exams), tests: tests(d.tests),
       student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false } };
   }
 
@@ -184,11 +202,13 @@
     raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0 }));
     list('queue').forEach(function (e) { e.tab = tab(); keep('queue', e); });      // left by a tab that closed: this one sends it now (twice does no harm)
     list('refused').forEach(function (e) { e.tab = tab(); if (keep('queue', e)) drop('refused', e.id); });
-    var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), st = d.student, have = {};
+    var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), st = d.student, have = {}, tests = {};
+    d.tests.forEach(function (x) { tests[x.id] = x; });
     res.concat(skills).forEach(function (r) { have[r.id] = 1; });
     list('queue').forEach(function (e) {           // work not yet in the Sheet still counts on this screen, unless the Sheet has newer
       if (e.type === 'rating') e.pts.forEach(function (p) { if (d.rated[p] > e.t) return; if (e.level) rate[p] = e.level; else delete rate[p]; });
       else if (e.type === 'result' && !have[e.id]) { e.star = starNow(e.star); (/^Skill /.test(e.kind) ? skills : res).push(e); }
+      else if (e.type === 'test') { if (!tests[e.test] || !(tests[e.test].t > e.t)) tests[e.test] = { id: e.test, topic: e.topic, date: e.date, t: e.t, gone: e.gone === true }; }
       else if (e.type === 'profile') ['target', 'extra', 'extraPct', 'story'].forEach(function (k) { if (e[k] !== undefined && !(d.set[k] > e.t)) st[k] = e[k]; });
     });
     var by = {}, D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -199,6 +219,7 @@
     });
     Object.keys(by).forEach(function (k) { raw.set('hub:lk-' + k + '-results', JSON.stringify(by[k])); });
     putSkills(skills);
+    raw.set('hub:lk-tests', JSON.stringify(Object.keys(tests).filter(function (i) { return !tests[i].gone; }).map(function (i) { return { id: i, topic: tests[i].topic, date: tests[i].date }; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })));
     raw.set('hub:lk-rate5', JSON.stringify(rate));
     raw.set('hub:lk-profile', JSON.stringify({ name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra, extraPct: st.extraPct }));
     raw.set('hub:lk-route', st.route);
