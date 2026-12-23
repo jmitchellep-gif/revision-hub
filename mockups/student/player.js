@@ -290,7 +290,7 @@ window.Run = (function () {
   function mark(skip) {
     var i = run.pos, s = run.steps[i], it = find(s), r = run.resp[i];
     var res = skip ? Object.assign(M.markItem(it, s.v, it.type === 'multi' || it.type === 'twotier' || it.type === 'columns' || it.type === 'order' ? [] : it.type === 'typed' ? '' : it.type === 'mcq' ? -1 : {}), { ok: false, skipped: true, why: [] }) : M.markItem(it, s.v, r);
-    if (isDiag(run)) { if (res.suggest && !skip) { run.done[i] = res; paint(); } else settle(!!res.ok); return; }
+    if (isDiag(run)) { settle(!!res.ok || !!res.suggest && !skip); return; }     // a sound-alike spelling counts without asking: "Did you mean" would say how it went
     if (skip) { delete run.resp[i]; res.blank = res.unreadable = false; if (it.type === 'spot') res.lineOk = true; }
     run.done[i] = res; paint();
     var b = document.querySelector('.act .gold'); if (b) { b.focus({ preventScroll: true }); if (innerWidth <= 760) document.querySelector('.ft').scrollIntoView({ block: 'end' }); }
@@ -314,7 +314,8 @@ window.Run = (function () {
       if (f === 't1' || f === 't2') { r = (r || [null, null]).slice(); r[f === 't1' ? 0 : 1] = n; }
       if (/^c\d$/.test(f)) { r = (r || it.columns.map(function () { return null; })).slice(); r[+f[1]] = n; }
       if (f === 'line') r = { line: n }; if (f === 'fix') r = { line: r.line, fix: n };
-      if (f === 'put') { if (e.isTrusted && innerWidth <= 760 && Date.now() - put < 350) return; put = Date.now(); place(it, i, n, null); }     // on a phone the list moves up under the finger if (f === 'take') { r = r.slice(); r[r.indexOf(n)] = null; }
+      if (f === 'put') { if (e.isTrusted && innerWidth <= 760 && Date.now() - put < 350) return; put = Date.now(); place(it, i, n, null); }     // on a phone the list moves up under the finger
+      if (f === 'take') { r = r.slice(); r[r.indexOf(n)] = null; }
       if (f !== 'put') run.resp[i] = r; paint(true);
       if (f === 'put' || f === 'take') { var on = f === 'take' ? document.querySelector('.card [data-f=put][data-i="' + n + '"]') : document.querySelector('.card [data-f=put]') || document.querySelector('.act .gold'); if (on) on.focus({ preventScroll: true }); }
       return;
