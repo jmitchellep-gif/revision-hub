@@ -7110,7 +7110,7 @@ SIMS.push({
     <div class="def"><b>Fusion</b>: two small nuclei (hydrogen) join to make a larger nucleus (helium). A little mass is lost and released as energy.</div>
     <p>Nuclei are positive, so there is <b>electrostatic repulsion</b> between them. Fusion needs them to move very fast (a <b>very high temperature</b>) and to be packed close together (a <b>high pressure</b>). This is why fusion happens in stars.</p>`; },
   step(dt){ this.autoT -= dt; if(this.autoT <= 0 && !this.wk){ this.autoT = .4; if(!this.busy()) this.fire(); } },
-  anim(dt){ if(this.wk){ this.wk.t += dt; return; } if(this.slow) dt *= .3; this.at = (this.at || 0) + (this.streaming() ? dt : 0);
+  anim(dt){ if(this.wk){ this.wk.t += dt; return; } if(this.slow) dt *= .3;
     const th = this.tHit();
     for(const s of this.shots){ s.t += dt;
       if(!s.hit && s.t >= th){ s.hit = true;
@@ -7119,26 +7119,6 @@ SIMS.push({
         renderControls(); }
       if(s.t > th + 2.2) s.done = true; }
     this.shots = this.shots.filter(s => !s.done); },
-  /* the faint particles whizzing past only run while nothing is happening in the window */
-  streaming(){ return !this.shots.length && !app.playing && !this.slow; },
-  /* v20 (item 225): fission does not happen in a collider. Its view is the inside of a reactor fuel rod, next to the graphite moderator. */
-  frameFis(g, bench){ const {wx, wy, ww, wh, cy, cx} = g;
-    const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2d2823'); bg.addColorStop(1, '#171411'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    const vg = ctx.createRadialGradient(cx, cy, 0, cx, cy, ww*.6); vg.addColorStop(0, '#143026'); vg.addColorStop(1, '#07130f'); rr(wx, wy, ww, wh, 10); ctx.fillStyle = vg; ctx.fill();
-    ctx.save(); rr(wx, wy, ww, wh, 10); ctx.clip();
-    const mw = Math.min(110, ww*.12), x0 = wx + (this.fast ? 0 : mw) + 26;
-    // other uranium nuclei in the fuel, faint and far behind
-    for(let j = 0, y = wy + 40; y < wy + wh - 20; y += 52, j++) for(let x = x0 + (j % 2)*30; x < wx + ww - 10; x += 60){ if(Math.abs(y - cy) < 44 || Math.hypot(x - cx, y - cy) < g.nR*3.2) continue; dot(x, y, 9, 'rgba(0,158,115,.16)', 'rgba(0,158,115,.24)', 1); }
-    // slow neutrons drifting about in the fuel
-    if(this.streaming()){ const tt = this.at || 0; for(let i = 0; i < 6; i++){ const a = i*2.4 + 1, px = x0 + ((i*197 + tt*22*Math.cos(a)) % (ww - mw - 60) + (ww - mw - 60)) % (ww - mw - 60), py = wy + 30 + ((i*131 + tt*22*Math.sin(a)) % (wh - 60) + (wh - 60)) % (wh - 60); if(Math.hypot(px - cx, py - cy) < g.nR*2.6) continue; dot(px, py, 3, 'rgba(234,242,245,.28)'); } }
-    // the fuel rod's metal casing, top and bottom
-    for(const y of [wy, wy + wh - 16]){ const cg = ctx.createLinearGradient(0, y, 0, y + 16); cg.addColorStop(0, '#9aa5ab'); cg.addColorStop(1, '#4a5257'); ctx.fillStyle = cg; ctx.fillRect(wx, y, ww, 16); }
-    // the graphite moderator the slow neutron has come through
-    if(!this.fast){ const n = 4, bh = (wh - 32)/n; for(let j = 0; j < n; j++){ rr(wx + 4, wy + 18 + j*bh, mw - 6, bh - 4, 4); ctx.fillStyle = '#3b4248'; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 1.5; ctx.stroke(); } ctx.fillStyle = '#9aa5ab'; ctx.fillRect(wx + mw, wy + 16, 5, wh - 32); }
-    ctx.restore();
-    ctx.save(); ctx.lineWidth = 8; ctx.strokeStyle = '#6b5f52'; rr(wx, wy, ww, wh, 10); ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(0,0,0,.5)'; rr(wx + 5, wy + 5, ww - 10, wh - 10, 7); ctx.stroke(); ctx.restore();
-    pill('Inside a fuel rod', wx + ww - 20, wy + 34, {align:'right', size:12}); if(!this.fast) pill('Moderator', wx + mw/2 + (narrow() ? 24 : 2), wy + wh - (narrow() ? 62 : 34), {align:'center', size:12});
-    ctx.fillStyle = '#1c1916'; ctx.fillRect(0, bench, W, H - bench); },
   frame(g, bench){ if(this.view === 'fis') return this.frameFis(g, bench); const {wx, wy, ww, wh, cy} = g;
     const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#26323a'); bg.addColorStop(1, '#151b1f'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     const vg = ctx.createRadialGradient(wx + ww/2, cy, 0, wx + ww/2, cy, ww*.6); vg.addColorStop(0, '#0c2230'); vg.addColorStop(1, '#040b11');
@@ -7147,12 +7127,6 @@ SIMS.push({
     ctx.strokeStyle = rgba(C.sky, .07); ctx.lineWidth = 1; for(let k = 1; k < 7; k++){ const yy = wy + wh*k/7; ctx.beginPath(); ctx.moveTo(wx, yy); ctx.bezierCurveTo(wx + ww*.3, yy + (yy - cy)*.25, wx + ww*.7, yy + (yy - cy)*.25, wx + ww, yy); ctx.stroke(); }
     ctx.strokeStyle = rgba(C.sky, .28); ctx.setLineDash([8, 10]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(wx, cy); ctx.lineTo(wx + ww, cy); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = 'rgba(255,255,255,.035)'; for(const [a, b] of [[.08, .2], [.26, .31], [.62, .72]]){ ctx.beginPath(); ctx.moveTo(wx + ww*a, wy); ctx.lineTo(wx + ww*b, wy); ctx.lineTo(wx + ww*b - wh*.5, wy + wh); ctx.lineTo(wx + ww*a - wh*.5, wy + wh); ctx.closePath(); ctx.fill(); }
-    if(this.streaming()){ const tt = this.at || 0;
-      /* v20 (item 226): the particles zip past, almost too fast to see */
-      [[.14, 1.0, 0], [.86, 1.3, .4], [.22, .8, .7], [.78, 1.1, .2], [.3, 1.2, .55], [.68, .9, .85]].forEach(([fy, sp, ph], i) => { const u = (tt*sp/1.5 + ph) % 1; if(u > .1) return;
-        const dir = i%2 ? -1 : 1, x = dir > 0 ? wx - 120 + u*(ww + 240)/.1 : wx + ww + 120 - u*(ww + 240)/.1, y = wy + wh*fy, gr = ctx.createLinearGradient(x - dir*260, 0, x, 0);
-        gr.addColorStop(0, rgba(C.sky, 0)); gr.addColorStop(1, rgba(C.sky, .35)); ctx.strokeStyle = gr; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - dir*260, y); ctx.lineTo(x, y); ctx.stroke();
-        ctx.fillStyle = rgba(C.sky, .5); ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); }); }
     ctx.restore();
     // the steel rim of the porthole, with bolts
     ctx.save(); ctx.lineWidth = 12; const rg = ctx.createLinearGradient(0, wy, 0, wy + wh); rg.addColorStop(0, '#d6e0e4'); rg.addColorStop(.5, '#7d9099'); rg.addColorStop(1, '#4e5d63'); ctx.strokeStyle = rg; rr(wx, wy, ww, wh, 28); ctx.stroke();

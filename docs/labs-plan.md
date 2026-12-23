@@ -128,3 +128,6 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - The engines hold the booster up as well as slow it, so the fuel burns at a rate set by g + a, with the mass taken as fixed and g = 10 N/kg. The load is a tenth more than the right catch needs. Stop too high and it hovers until the fuel is gone, then falls. This is our own simple model and is never tested, because it is not in the specification.
 - Learn: work out the deceleration, then test it. Check: find the value and type it.
 
+## On the preview, waiting for John
+
+- Fusion: the fast particles streaming past are gone (John, 24 Dec). ChatGPT is asked for a calmer movement to replace the glass reflection.
