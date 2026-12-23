@@ -30,7 +30,12 @@ window.Stu = (function () {
     mine.extra = pct; var p = profile(); p.who = id; p.extra = pct > 0; if (pct) p.extraPct = pct; else delete p.extraPct;
     try { localStorage.setItem('lk-profile', JSON.stringify(p)); } catch (e) {}
   }
-  (function () { var p = profile(); setExtra(p.who === id ? (p.extra ? +p.extraPct || 25 : 0) : mine.extra || 0); })();
+  var before = profile().who || id;     // whose work the exam pages were last doing
+  (function () {
+    var p = profile(), pct = p.extra ? +p.extraPct || 25 : 0, o = p.who && p.who !== id && get('cs-' + p.who, null);
+    if (o) { o.extra = pct; set('cs-' + p.who, o); }
+    setExtra(p.who === id ? pct : mine.extra || 0); set('cs-' + id, mine);
+  })();
 
   var by = {}; STARS.forEach(function (s) { by[s.id] = s; });
   function save() { set('cs-' + id, mine); fresh = null; }
@@ -138,10 +143,10 @@ window.Stu = (function () {
     return [a].concat(pick);
   }
   function examUrl(s) { return '../lightkeeper/topic/' + SLUGS[by[s].t] + '.html?student=' + StudentDemo.WHO[id].old + '&route=' + LK_ROUTE + '#' + s + '/exam'; }
-  /* papers (John, 23 Dec): whole questions against a timer. The paper page saves results without saying whose they are, so this student claims the new ones here. */
+  /* papers (John, 23 Dec): whole questions against a timer. The paper page saves results without saying whose they are, so a new one goes to the student whose extra time those pages were given. */
   function sat() { try { return JSON.parse(localStorage.getItem('lk-papers')) || []; } catch (e) { return []; } }
   function putSat(l) { try { localStorage.setItem('lk-papers', JSON.stringify(l)); } catch (e) {} }
-  if (sat().some(function (r) { return !r.who; })) putSat(sat().map(function (r) { r.who = r.who || id; return r; }));
+  if (sat().some(function (r) { return !r.who; })) putSat(sat().map(function (r) { r.who = r.who || before; return r; }));
   /** The papers on a topic, each with this student's own time for it (a minute a mark, plus any extra time) and latest result. */
   function papers(t) {
     return (window.COSMOS_PAPERS || []).filter(function (p) { return p.topic === t && (p.route === 'both' || p.route === LK_ROUTE); }).map(function (p) {
@@ -149,7 +154,7 @@ window.Stu = (function () {
       return { name: p.name, marks: p.marks, mins: minutes(p.marks), url: '../lightkeeper/' + u[0] + '?student=' + StudentDemo.WHO[id].old + '&route=' + LK_ROUTE + '#' + u[1], last: last };
     });
   }
-  function minutes(marks) { return Math.ceil(marks * (100 + mine.extra) / 100); }
+  function minutes(marks, pct) { return Math.ceil(marks * (100 + (pct == null ? mine.extra : pct)) / 100); }
   function reviewUrl(t) { return '../lightkeeper/topic/' + SLUGS[t] + '.html?student=' + StudentDemo.WHO[id].old + '&route=' + LK_ROUTE + '#review'; }
 
   /* ---- a topic's questions and lesson cards, loaded when first needed ---- */
