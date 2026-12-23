@@ -85,7 +85,7 @@ ol.focus span{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .dated{margin:0 0 12px;padding:10px 14px;border:2px solid var(--accent);border-radius:10px;display:inline-block}
 .needs{padding:22px 24px 26px;border-bottom:1px solid var(--line)}.needs h2{margin:0 0 12px}
-.ngrid{display:grid;grid-template-columns:1fr 1.4fr 1fr 1.2fr;gap:14px}
+.ngrid{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:14px}
 .ng{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .ng h3{margin:0 0 8px;font-size:17px}.ng h3 span{font-weight:500;color:var(--mute);font-size:14px}
 .ng ol{margin:0;padding-left:26px}.ng li{margin:0 0 12px}.ng li::marker{font-weight:800;color:var(--accent)}
@@ -157,7 +157,7 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin:0 0 6px;font-size
 <div class="card"><p>Each ring shows how complete a part is. A number in orange is how many of the items above sit on that part. Each part also has a shape for where it stands: live and reviewed, built but not reviewed, waiting, and so on (key above the map). Percentages marked ~ are estimates; "measured" ones are counted.</p></div>
 </section>
 </div>
-<p class="foot">Updated Thu 24 Dec, 02:50 (your time), against the repo (50 changes in the last two hours), the project notes and every thread.</p>
+<p class="foot">Updated Thu 24 Dec, 02:55 (your time), against the repo (50 changes in the last two hours), the project notes and every thread.</p>
 
 <script>
 {
@@ -170,11 +170,7 @@ const RADDOC='https://claude.ai/artifact/7c9b2FH5dgxGqMFsZA3o26';
 
 // What needs John: same numbers as the list in the project chat
 const NEEDS=[
- {g:'Do now',items:[
-  {n:1,t:'Paste the latest message into ChatGPT',r:'Design work only, to save its allowance (24% of its week left until Tue 29 Dec).',h:'Holds up the student dashboard, then the teacher one.',l:L('Project chat',PJ+'cmsg_01SbX8qSXpA6xHtsvoaTDXmwDVSgGU3Cx6hU7TdSV3j9ad')}
- ]},
  {g:'Quick answers',sub:'You can say "yes to all"',items:[
-  {n:2,t:'Can ChatGPT\'s new pictures go on the live Radioactivity Lab?',r:'Look at the preview; the live lab is untouched until you say yes.',h:'Holds up the lab\'s finished look.',l:L('Lab preview',LK+'sims/radioactivity-lab-preview.html')},
   {n:3,t:'Is 2 minutes a mark right for planned exam questions, including the review?',r:'Yes, it leaves time to mark and correct.',h:'Holds up the session planner\'s timings.'},
   {n:4,t:'Feedback: with the student\'s name, or anonymous?',r:'Try the small Feedback link on a star page.',h:'Holds up loading Feedback on Google.',l:L('Feedback on a star page',STU+'?as=maya#star/S51')}
  ]},
@@ -241,13 +237,13 @@ const B=[
  {n:'Marking and Guided',p:95,st:'live',done:['Answer first, then the scheme; key words underlined, never ticked','Calculation feedback shows the working with the question\'s own numbers, lined up on ='],links:[L('Thread',T.exam)]},
  {n:'Parts ready',p:91,est:false,st:'live',done:['1,795 of 1,971 released parts ready in all 8 topics','743 pictures from your figures file checked by eye; 740 shown, 3 sent back for a recut']},
  {n:'Spec point tags',p:100,st:'live',done:['All 385 unsure tags checked: 20 moved to a better star, 365 kept']},
- {n:'Core skills tags',p:100,st:'live',done:['All 1,978 released parts carry the skill points they test, totals checked']},
+ {n:'Core skills tags',p:100,st:'live',done:['The whole bank has been gone through for core skills (the other project\'s tags, totals checked)','594 of the 1,978 parts carry no core skill, many of them plain recall']},
  {n:'Timed papers',p:50,st:'live',done:['Radioactivity: rebalanced to 34 marks in the topic\'s real mix; 15 parts typed in place, as printed; timed with your extra time, estimated grade from Pearson\'s averaged boundaries','Specification hidden while sitting, like the exam'],miss:['Papers for the other 7 topics'],links:[L('Try it',LK+'topic/radioactivity.html#paper')]},
  {n:'Key words per mark point',p:15,st:'doc',miss:['Electricity drafted; the rest wait for your sample check (can wait)']}
 ]},
 {n:'Student view',sum:'The new student website: Home, topics, stars, Checks, Learn, Plan, Galaxy.',subs:[
  {n:'Pages and route',p:80,st:'live',done:['Home, topic, star, Check, result, next task','Star steps: Learn, Check, Exam questions (you, 23 Dec)','Galaxy in the menu; "See it in your galaxy" after a lit star'],links:[L('Open',STU+'?as=chloe'),L('Thread',T.stu)]},
- {n:'Dashboard (Home)',p:35,st:'hold',dec:['No. 1: paste the latest message into ChatGPT'],done:['Direction agreed with ChatGPT (23 Dec); ChatGPT is redrawing it; our review sent'],miss:['ChatGPT\'s next version, then your approval (aim about 30 Dec)','Our own Home designs are paused and kept']},
+ {n:'Dashboard (Home)',p:35,st:'hold',done:['You sent ChatGPT the latest message (24 Dec)','Direction agreed with ChatGPT (23 Dec); ChatGPT is redrawing it; our review sent'],miss:['ChatGPT\'s next version, then your approval (aim about 30 Dec)','Our own Home designs are paused and kept']},
  {n:'Learn: Radioactivity',p:85,st:'built',done:['All Radioactivity stars: notes, flashcards, write what you remember, worked examples','Nuclear equations now says why the numbers change, with a proton and neutron count before each rule']},
  {n:'Learn: other 7 topics',p:0,st:'plan',miss:['Start once you OK the Radioactivity style']},
  {n:'Planner',p:60,st:'hold',done:['Prototype: 20, 40, 60 minute sessions, swap, move, leave out','Your break and timing decisions recorded'],miss:['Paused while ChatGPT works on it (you, 23 Dec)']},
@@ -270,7 +266,7 @@ const B=[
  {n:'Data and rights',p:0,st:'plan',miss:['Can wait until before the pilot']}
 ]},
 {n:'Simulation labs',sum:'Your Radioactivity Lab is the model for every lab. Only Radioactivity matters for now (you, 23 Dec).',subs:[
- {n:'Radioactivity Lab',p:95,st:'live',dec:['No. 2: ChatGPT\'s new pictures on the live lab?'],done:['Version 40 live (your yes): eight simulations, each star opens its own','Every equation on one line'],miss:['ChatGPT\'s first new pictures are on the preview only'],links:[L('The list',RADDOC),L('Thread',T.labs)]},
+ {n:'Radioactivity Lab',p:95,st:'live',done:['Version 40 live (your yes): eight simulations, each star opens its own','Every equation on one line'],miss:['ChatGPT\'s new pictures stay on the preview (you); one combined picture brief goes to ChatGPT after 29 Dec'],links:[L('The list',RADDOC),L('Thread',T.labs)]},
  {n:'Motion graphs',p:75,st:'built',dec:['No. 5: try the booster'],done:['Built to your Radioactivity Lab\'s standard','Booster: fuel gauge, work out the deceleration in Learn and Check'],links:[L('Open',LK+'sims/motion-lab.html')]},
  {n:'Forces Lab',p:40,st:'built',miss:['Your first draft; to be rebuilt to the new standard']},
  {n:'Electricity Lab',p:50,st:'built',miss:['3 of 6 sections; paused']},
@@ -330,7 +326,7 @@ document.getElementById('ahead').innerHTML=AHEAD.map(x=>`<li>${esc(x)}</li>`).jo
 document.getElementById('later').innerHTML=LATER.map(([a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('');
 document.getElementById('settled').textContent=SETTLED;document.getElementById('aheadN').textContent=AHEAD.length;document.getElementById('laterN').textContent=LATER.length;
 const DEMO=[
- {n:'Dashboard and Home',p:55,need:'Student pages work. The dashboard waits on ChatGPT\'s next version (no. 1); approve one by about 30 Dec to leave time to build it.'},
+ {n:'Dashboard and Home',p:55,need:'Student pages work. The dashboard waits on ChatGPT\'s next version, now asked for; approve one by about 30 Dec to leave time to build it.'},
  {n:'Galaxy',p:90,need:'Star chart and colour galaxy work, on phones too, in the student menu.'},
  {n:'Rocket view',p:75,need:'Works. Its art waits for a future Starship design.'},
  {n:'Rocket launch',p:60,need:'Launch and Pale Blue Dot with your recording work. ChatGPT\'s video and new art not made yet.'},
