@@ -1,0 +1,215 @@
+/* Learn: a star's notes, its flashcards, then the activity (write what you remember, or calculations with less help each time),
+   and a topic's two pages, Topic notes and Flashcards. The words come from learn-<topic>.js.
+   A star's Learn is a run (player.js): the run is kept, carried on and finished there, and this file draws what is inside it. */
+window.Learn=(function(){
+'use strict';
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), GO=()=>Art.icon('arrow');
+const newBlurt=()=>({stage:'write',until:0,paper:false,text:'',ticks:{}});
+const newWorking=()=>({k:0,stage:'i',i:[0,0,0,0],step:1,vals:{},own:{},bad:[],good:[],msg:null,miss:0,res:'',done:[],used:0,keep:{}});
+let run=null,hook=null,S=null,D=null,here='',pages={},tick=0;      // the lesson on screen, or the topic page; D is the topic's words
+const words=['no','one','two','three','four','five'];
+const UN={bq:/^(bq|be[cq][a-z]*)$/i,minutes:/^(m|mins?|minutes?)$/i,hours:/^(h|hrs?|hours?)$/i,days:/^(d|days?)$/i,s:/^(s|secs?|seconds?)$/i,nuclei:/^(nuclei|nucleus)$/i};
+const num=(s,u)=>{const m=String(s??'').trim().replace(u===null?/\s*half[-‑ ]?li(fe|ves)$/i:/$^/,'').replace(/,/g,'').match(/^(-?\d+(?:\.\d+)?)\s*([a-z]*)\.?$/i);return m&&(!m[2]||u&&UN[u].test(m[2]))?+m[1]:NaN};
+const badUnit=(s,u)=>isNaN(num(s,u))&&/^-?[\d.,]+\s*[a-z]+/i.test(String(s??'').trim());
+const ICON={ok:'<svg width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="Right"><circle cx="13" cy="13" r="13" fill="var(--stu-right)"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="var(--lt-card)" stroke-width="3"/></svg>',no:'<svg width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="Not right"><circle cx="13" cy="13" r="13" fill="var(--stu-wrong)"/><path d="M8 8l10 10M18 8L8 18" stroke="var(--lt-card)" stroke-width="3"/></svg>'};
+const fb=(k,t)=>`<div class="l-fb" role="status">${ICON[k]||''}<p>${t}</p></div>`;
+const MK={ok:'<svg class="l-mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.500 5.500L20 6.500" stroke="var(--stu-right)"/></svg>',no:'<svg class="l-mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5.500l13 13M18.500 5.500l-13 13" stroke="var(--stu-wrong)"/></svg>'};
+
+const save=()=>{if(here==='run')hook.keep()};      // what is typed or ticked is kept with the run, in this tab only
+
+/* ---------- a lesson ---------- */
+const topicOf=s=>COSMOS_NOTES[Stu.by[s].t], has=s=>{const t=topicOf(s);return!!t&&t.ready.includes(s)}, section=s=>+s.slice(1)-topicOf(s).first;
+const steps=s=>(topicOf(s).calc===s?['notes','k0','k1','k2','k3']:['notes','write','look']).map(id=>({k:'learn',id,star:s}));
+const begin=s=>({v:1,notes:true,view:'notes',deck:{},blurt:newBlurt(),working:newWorking()});
+const frame=()=>'<main class="wrap l-page" id="main"><section class="panel lrn" id="lrn"></section><dialog class="lrn" id="note" aria-labelledby="nt"></dialog></main>';
+/** Put the lesson in its frame. h.keep saves the run, h.finish ends it. */
+function show(r,h){if(!$('#lrn'))return;const again=r===run&&$('#lrn').childElementCount;if(again)return resized();run=r;hook=h;S=r.learn;D=topicOf(r.star);here='run';wide=innerWidth;render(1)}
+const top=(name,sub,right)=>`<div class="l-top"><h1 tabindex="-1">${name}<span>${sub}</span></h1>${right||''}</div>`;
+const lead=r=>top('Learn',esc(Stu.name(run.star)),r);
+const VIEW=[['notes','Notes'],['cards','Flashcards']];
+function notes(){const i=section(run.star),calc=D.calc===run.star,label=(calc?'Half‑life calculations':'Write what you remember')+GO(),next=()=>{S.notes=false;S.blurt.until=0;render(1)},mine=[...D.cards,...D.long].filter(c=>c[0]===i),
+ h=lead(mine.length?`<div class="l-seg" role="group" aria-label="View">${VIEW.map(([id,l])=>`<button data-view="${id}" aria-pressed="${id===S.view}">${l}</button>`).join('')}</div>`:'');
+ if(S.view==='cards')deck(S.deck,mine,h,`<button class="l-main" id="after">${label}</button>`,next);
+ else{$('#lrn').innerHTML=h+`<div class="l-txt${D.beside[i]?' l-with':''}"><div>${words9(i)}</div>${D.beside[i]||''}</div><div class="l-acts l-end"><button class="l-main" id="nx">${label}</button></div>`;$('#nx').onclick=next}
+ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{S.view=b.dataset.view;render(1)})}
+function lesson(){const calc=D.calc===run.star;run.pos=S.notes&&!run.pos?0:calc?1+Math.min(3,S.working.done.length):S.blurt.stage==='write'?1:2;hook.keep();S.notes?notes():calc?working():blurt(S.blurt,section(run.star))}
+
+/* ---------- calculations: an example, one with help, then your turn ---------- */
+const SK=['Activity later','Time taken','Half-life','From a graph'];
+const cap=n=>words[n][0].toUpperCase()+words[n].slice(1);
+function fwQ(s,p){const[a,h,t,u]=p;
+ if(s===3)return 'Use the graph to find the half-life of the source.';
+ if(s===1)return `A source has an activity of ${a}&nbsp;Bq and a half-life of ${h}&nbsp;${u}. How long will it take for its activity to fall to ${a/2**(t/h)}&nbsp;Bq?`;
+ if(s===2)return `The activity of a source falls from ${a}&nbsp;Bq to ${h}&nbsp;Bq in ${t}&nbsp;${u}. What is its half-life?`;
+ return `A source has an activity of ${a}&nbsp;Bq and a half-life of ${h}&nbsp;${u}. What is its activity after ${t}&nbsp;${u}?`}
+const fwN=(s,p)=>s===2?Math.round(Math.log2(p[0]/p[1])):p[2]/p[1];
+const chain=(a,n)=>Array.from({length:n+1},(_,i)=>a/2**i);
+const workLines=(l,rows,box)=>`<div class="l-work${box?' l-box':''}">${rows.map((r,i)=>`<span>${i?'':l}</span><span class="weq">=</span><span>${r}</span>`).join('')}</div>`;
+// the two steps of a skill; f(id, right answer, label) gives a value or a box. Each step lists the boxes in it
+function fwSteps(s,p,f,box){const[a,h,t,u]=p,n=fwN(s,p),end=s===2?h:a/2**n;
+ if(s===3)return[['Halve the starting activity',`<div class="l-work${box?' l-box':''}"><span>half of ${a} Bq</span><span class="weq">=</span><span>${f('n',a/2,'Half of the starting activity')} Bq</span></div>`,{n:a/2}],['Go across to the curve, then down',workLines('half-life',[`${f('a',h,'Half-life')} ${uw(u)}`],1),{a:h}]];
+ if(s===0)return[['Find the number of half-lives',workLines('number of half-lives',['time ÷ half-life',`${f('t',t,'Time that has passed')} ÷ ${f('h',h,'Half-life')}`,f('n',n,'Number of half-lives')],box),{t,h,n}],
+  ['Halve the activity once for each half-life',`<div class="l-chain"><span>${a}</span>${chain(a,n).slice(1).map((v,i)=>`<span>→</span>${f('c'+(i+1),v,'Activity after '+(words[i+1]||i+1)+(i?' half-lives':' half-life'))}`).join('')}<span>Bq</span></div>`,Object.fromEntries(chain(a,n).slice(1).map((v,i)=>['c'+(i+1),v]))]];
+ const one=['Count the half-lives',box?`<p style="margin:0 0 6px">How many times does ${a} Bq halve to reach ${end} Bq?</p>`+workLines('number of half-lives',[f('n',n,'Number of half-lives')],1):`<div class="l-chain">${chain(a,n).join(' → ')} Bq</div>`+workLines('number of half-lives',[`<b class="l-res">${n}</b>`]),{n}];
+ return[one,s===1?['Find the time',workLines('time',['number of half-lives × half-life',`${f('m',n,'Number of half-lives')} × ${f('h',h,'Half-life')}`,`${f('a',t,'Time')} ${u}`],box),{m:n,h,a:t}]
+  :['Find the half-life',workLines('half-life',['time ÷ number of half-lives',`${f('t',t,'Time')} ÷ ${f('m',n,'Number of half-lives')}`,`${f('a',t/n,'Half-life')} ${u}`],box),{t,m:n,a:t/n}]]}
+const fwUnit=(s,k,u)=>k==='m'||k==='n'&&s!==3?null:k[0]==='c'||k==='n'||k==='a'&&s===0?'bq':u==='minutes'||u==='hours'||u==='days'?u:'s';
+const fwNear=(s,k,v,want,p)=>s===3&&k==='a'?Math.abs(v-want)<=p[2]*.026:Math.abs(v-want)<1e-9;
+const uw=u=>u==='s'?'seconds':u;
+function fwWhy(s,k,v,p,raw,you){const[a,h,t,u]=p,n=fwN(s,p),end=s===2?h:a/2**n,U=fwUnit(s,k,u),H=s===2?t/n:h;
+ if(/^\s*[\d.]+e\d/i.test(raw))return 'Write the number out in full.';
+ if(isNaN(v)&&badUnit(raw,U))return U==='bq'?'Activity is measured in Bq.':U?`The time here is in ${u==='s'?'seconds':u}.`:'This is a number of half-lives, so it has no unit.';
+ if(isNaN(v))return 'Give a number.';
+ if(s===3&&you){const w=`The curve reaches ${a/2} Bq at ${h} ${uw(u)}.`;return v===a/2?`${v} Bq is half the activity, not the half-life. ${w}`:Math.abs(v-t/2)<t*.02?`That is half of the time on the axis. Halve the activity: ${w[0].toLowerCase()+w.slice(1)}`:Math.abs(v-2*h)<t*.02?`That is two half-lives. ${w}`:`Half of ${a} is ${a/2}. ${w}`}
+ if(s===3)return k==='n'?`Halve the activity at 0 ${uw(u)}.`:v===a/2?`${v} Bq is half the activity. How long does it take to get there?`:Math.abs(v-t/2)<t*.02?'That is half of the time on the axis. Halve the activity, not the time.':Math.abs(v-2*h)<t*.02?'That is two half-lives. When has the activity halved once?':`Find ${a/2} Bq, go across to the curve, then straight down to the time.`;
+ if(!you&&(k==='t'||k==='h'))return s===0?v===(k==='t'?h:t)?'Those are the wrong way round: divide the time that has passed by the half-life.':`Divide the time that has passed by the half-life. Both are in ${u}.`:k==='t'?`Use the time in the question, in ${u}.`:`Use the half-life in the question, in ${u}.`;
+ if(!you&&s===2&&(k==='t'&&v===n||k==='m'&&v===t))return 'Those are the wrong way round: divide the time by the number of half-lives.';
+ if(!you&&k==='m')return 'Use the number of half-lives from step 1.';
+ if(s===0){if(!you&&k==='n')return `${t} ÷ ${h} is not ${esc(raw)}.`;
+  if(!you&&k[0]==='c')return `Each number is half the one before it. Half of ${chain(a,n)[+k[1]-1]} is not ${esc(raw)}.`;
+  if(v===a/n)return `That is ${a} ÷ ${n}. ${cap(n)} half-lives means halving ${words[n]} times, not dividing by ${n}.`;
+  if(v===0)return 'After each half-life, half of the activity is still left, so it is not zero.';
+  for(let i=1;i<8;i++)if(v===a/2**i)return `That is the activity after ${words[i]||i} half-li${i===1?'fe':'ves'}. ${t} ÷ ${h} is ${n}.`;
+  return `${t} ÷ ${h} is ${n}, so halve ${a} Bq ${words[n]} times.`}
+ const r=2**n;
+ if(!you&&k==='n')return v===r?`The activity is ${r} times smaller, but that is not ${r} half-lives. Count the halvings.`:v===n+1?`Count the halvings, not the numbers: ${a} → ${a/2} is one half-life.`:`Halve ${a} until you reach ${end}, and count the halvings.`;
+ if(!you)return s===1?`${n} × ${h} is not ${esc(raw)}.`:`${t} ÷ ${n} is not ${esc(raw)}.`;
+ if(v===n)return `That is the number of half-lives. ${s===1?`Each one lasts ${h} ${u}.`:'How long is each one?'}`;
+ if(s===2&&v===a/2)return `${v} Bq is half the activity. The half-life is the time it takes to get there.`;
+ if(v===(s===1?r*h:t/r))return `The activity is ${r} times smaller, but that is not ${r} half-lives. Count the halvings from ${a} to ${end}.`;
+ return `${a} Bq halves ${words[n]} times to reach ${end} Bq. ${s===1?`Each half-life is ${h} ${u}.`:`That many half-lives fit into ${t} ${u}.`}`}
+function working(){const w=S.working,s=w.k,p=w.stage==='i'?D.examples[s]:D.pool[s][w.i[s]%D.pool[s].length],[a,h,t,u]=p,I=w.stage==='i',W=w.stage==='w';
+ const seg=`<div class="l-seg l-many" role="group" aria-label="Skill">${SK.map((x,i)=>`<button data-s="${i}" aria-pressed="${i===s}">${x}<span style="display:flex;${w.done.includes(i)?'':'visibility:hidden'}">${MK.ok}</span></button>`).join('')}</div>`;
+ const track=`<div class="l-track" role="group" aria-label="Stage">${[['i','Example'],['w','With help'],['y','Your turn']].map(([k,l],i)=>`<button data-g="${k}" ${w.stage===k?'aria-current="step"':''}><i>${i+1}</i>${l}</button>`).join('')}</div>`;
+ let body='',btn='',msg='';const g=s===3,nx=[1,2,3].map(i=>(s+i)%4).find(i=>!w.done.includes(i))??-1;
+ const inp=(id,cls,ro,val,lab)=>`<input type="text" id="${id}" class="${cls&&'l-'+cls}" ${ro?'readonly':''} aria-label="${lab}" autocomplete="off" inputmode="decimal" value="${esc(val)}">`;
+ if(I||W){const cur=w.step,T=fwSteps(s,p,(id,v,l)=>{if(I)return `<b class="${id==='n'||id==='a'||id==='c'+fwN(s,p)?'l-res':''}">${v}</b>`;const k=w.used++,own=w.own[id];return inp(id,own===undefined?w.bad.includes(id)?'no':w.good.includes(id)?'ok':'':own,own!==undefined,own==='given'?v:w.vals[id]||'',l)},W);w.used=0;
+  body=T.map((x,i)=>`<section class="l-st ${I?i<cur?i===cur-1?'l-now':'':'l-hid':i<cur?Object.keys(x[2]).some(k=>w.own[k]==='given')?'':'l-was':i===cur?'l-now':'l-later'}"><h2><span class="l-num">${i+1}</span><span>${x[0].replace(/half-/g,'half‑')}</span></h2>${W&&i>cur?x[1].replace(/<input/g,'<input disabled'):x[1]}</section>`).join('');
+  btn=I?cur<2?`<button class="l-main" id="next">Next step${GO()}</button>`:'<button class="l-main" id="on">Try one with help'+GO()+'</button>':cur<2?'<button class="l-main" id="check">Check</button>':'<button class="l-main" id="on">Your turn'+GO()+'</button>';
+  msg=w.msg?fb(w.msg[0],w.msg[1]):''}
+ else{const L=['activity','time','half-life','half-life'][s],un=s===0?'Bq':uw(u);
+  body=`<section class="l-st l-now l-solo">${`<div class="l-work l-box"><span>${L}</span><span class="weq">=</span><span>${inp('a',w.res==='ok'?'ok':w.res?'no':'',!!w.res,w.vals.a||'','Your answer')} ${un}</span></div>`}</section>`;
+  btn=!w.res?'<button class="l-main" id="check">Check</button>':w.res==='ok'?(nx>=0?`<button id="more">Another one</button><button class="l-main" id="skill">Next: ${SK[nx]}${GO()}</button>`:'<button id="more">Another one</button><button class="l-main" id="tc">Finish'+GO()+'</button>'):'<button class="l-main" id="on">Another with help'+GO()+'</button>';
+  msg=w.msg?fb(w.msg[0],w.msg[1]):''}
+ const st=body,bar=`<div class="l-acts l-bar">${msg}${btn}</div>`,fig=`<svg id="fig" class="l-fig" role="img" aria-label="Graph of activity against time"></svg>`;
+ $('#lrn').innerHTML=`${lead(`<button id="nts" aria-haspopup="dialog">Notes</button>`+seg)}<div class="l-iwy${s===1||s===2?' l-eq2':''}${g?' l-wide':''}${I?' l-ido':''}"><div><p class="l-q" data-check="question">${fwQ(s,p).replace(/half-li/g,'half‑li')}</p>${track}</div><div class="l-stage">${g?`<div class="l-gr">${fig}<div>${st}</div></div>`:st}</div></div>${bar}`;
+ if(g){let wd=0;new ResizeObserver(()=>{const e=$('#fig');if(e&&e.clientWidth!==wd){wd=e.clientWidth;graph2(p,I||W?w.step:w.res?2:0)}}).observe($('#fig'));wd=$('#fig').clientWidth;graph2(p,I||W?w.step:w.res?2:0)}     // drawn again when the calculator opens beside it
+ const reset=o=>{Object.assign(w,{step:(o.stage||w.stage)==='i'?1:0,vals:{},own:{},bad:[],good:[],msg:null,miss:0,res:''},o);render(1)};
+ const KEEP=['i','step','vals','own','bad','good','msg','miss','res'],save=()=>w.keep[w.k+w.stage]=JSON.stringify(KEEP.map(f=>f==='i'?w.i[w.k]:w[f]));
+ const open=(k,g)=>{save();const old=w.keep[k+g];w.k=k;w.stage=g;if(old){JSON.parse(old).forEach((v,j)=>{if(j)w[KEEP[j]]=v;else w.i[k]=v});render(1)}else{w.i[k]++;reset({k,stage:g})}};
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(+b.dataset.s!==w.k)open(+b.dataset.s,['i','w','y'].filter(g=>w.keep[b.dataset.s+g]).pop()||'i')});
+ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(b.dataset.g!==w.stage)open(s,b.dataset.g)});
+ bind(w);$('#nts').onclick=()=>note(section(run.star),1);
+ const on=(q,f)=>$(q)&&($(q).onclick=f);
+ on('#next',()=>{w.step++;render();$('#next,#on').focus({preventScroll:true})});
+ on('#on',()=>{save();if(!I)w.i[s]++;if(!I&&!W)delete w.keep[s+'y'];delete w.keep[s+(I?'w':W?'y':'w')];reset({stage:I?'w':W?'y':'w'})});
+ on('#more',()=>{w.i[s]++;reset({})});on('#tc',()=>{save();hook.finish()});on('#skill',()=>{save();reset({k:nx,stage:'i'})});
+ on('#check',()=>{
+  if(!W){const want=[a/2**fwN(0,p),t,t/fwN(2,p),h][s],raw=w.vals.a||'',v=num(raw,fwUnit(s,'a',u));if(!raw.trim()){w.msg=['','Type your answer first.'];render();$('#a').focus();return}
+   if(fwNear(s,'a',v,want,p)){w.res='ok';w.vals.a=v+'';w.msg=['ok',s===3?`Half of ${a} is ${a/2}. The curve reaches ${a/2} Bq at ${h} ${uw(u)}.`:s===0?`${t} ÷ ${h} is ${fwN(0,p)}, so it halves ${words[fwN(0,p)]} times.`:s===1?`${cap(fwN(1,p))} half-lives of ${h} ${u} each.`:`${cap(fwN(2,p))} half-lives fit into ${t} ${u}.`];if(!w.done.includes(s))w.done.push(s);if(w.done.length===4)w.msg[1]+=' All four done.'}
+   else if(isNaN(v)){w.msg=['no',fwWhy(s,'a',v,p,raw,1)];render();$('#a').focus();return}
+   else{w.res='no';w.msg=['no',fwWhy(s,'a',v,p,raw,1)+(s===3?'':` The answer is ${want} ${s?u:'Bq'}.`)]}
+   render();($('#skill')||$('#on')||$('#tc')).focus({preventScroll:true});return}
+  const A=fwSteps(s,p,()=>'',1)[w.step][2],ks=Object.keys(A),empty=ks.find(k=>!(w.vals[k]||'').trim()&&!w.own[k]);
+  if(A.m&&A.h&&num(w.vals.m,null)===A.h&&num(w.vals.h,fwUnit(s,'h',u))===A.m){w.vals.m=A.m+'';w.vals.h=A.h+''}
+  const wrong=ks.filter(k=>(w.vals[k]||'').trim()&&!fwNear(s,k,num(w.vals[k],fwUnit(s,k,u)),A[k],p));
+  w.good=ks.filter(k=>(w.vals[k]||'').trim()&&!wrong.includes(k));w.bad=wrong;w.good.forEach(k=>w.vals[k]=String(num(w.vals[k],fwUnit(s,k,u))));
+  if(wrong.length){const k=wrong[0];w.miss++;w.msg=['no',fwWhy(s,k,num(w.vals[k],fwUnit(s,k,u)),p,w.vals[k])];
+   if(w.miss>1){ks.forEach(k=>w.own[k]=w.good.includes(k)?'ok':'given');w.msg=['no',w.msg[1]+(ks.length-w.good.length>1?' The right numbers are filled in.':' The right number is filled in.')];w.bad=[];w.miss=0;w.step++}}
+  else if(empty){w.msg=['','Fill in the empty box'+(ks.filter(k=>!(w.vals[k]||'').trim()).length>1?'es.':'.')];render();$('#'+empty).focus();return}
+  else{ks.forEach(k=>w.own[k]='ok');w.msg=['ok',w.step?'All the steps are right.':''];if(!w.msg[1])w.msg=null;w.miss=0;w.step++}
+  render();($(wrong.length&&w.bad.length?'#'+w.bad[0]:'.l-st.l-now input:not([readonly])')||$('#on')||$('#check')).focus({preventScroll:true})})}
+function bind(w){document.querySelectorAll('#lrn input[type=text]').forEach(e=>{e.oninput=()=>{w.vals[e.id]=e.value;save()};e.onkeydown=k=>{if(k.key==='Enter'){k.preventDefault();($('#check')||$('#lrn button.l-main'))?.click()}}})}
+function axes(o){const W=o.el.clientWidth||500,H=Math.max(280,Math.min(400,Math.round(W*.8),innerHeight-(innerHeight<696?360:394)-(innerWidth>760&&innerWidth<1081?32:0))),L=o.ny<100?62:74,R=38,TT=16,B=62,x=t=>L+(W-L-R)*t/o.tx,y=n=>TT+(H-TT-B)*(1-n/o.ny);let s='';
+ for(let n=0;n<=o.ny;n+=o.dy/2)s+=`<line x1="${L}" x2="${W-R}" y1="${y(n)}" y2="${y(n)}" stroke="${n%o.dy?'var(--lt-line)':'var(--lab-grid)'}"/>`+(n%o.dy?'':`<text class="g-num" x="${L-13}" y="${y(n)+5}" text-anchor="end">${n}</text>`);
+ for(let t=0;t<=o.tx;t+=o.dt/2)s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${TT}" y2="${H-B}" stroke="${t%o.dt?'var(--lt-line)':'var(--lab-grid)'}"/>`+(t%o.dt?'':`<text class="g-num" x="${x(t)}" y="${H-B+26}" text-anchor="middle">${t}</text>`);
+ s+=`<path class="g-ax" d="M${L} ${TT}V${H-B}H${W-R}" fill="none" stroke="var(--lt-ink)" stroke-width="2.5"/><text class="g-title" x="${(L+W-R)/2}" y="${H-7}" text-anchor="middle">${o.xt}</text><text class="g-title" transform="translate(18 ${(TT+H-B)/2}) rotate(-90)" text-anchor="middle">${o.yt}</text>`;
+ o.el.setAttribute('viewBox',`0 0 ${W} ${H}`);o.el.setAttribute('height',H);return{s,x,y,W,H,L,R,TT,B}}
+function graph2(o,show){const el=$('#fig');if(!el)return;const[A,h,X,u]=o,dy={80:20,400:100,60:10,200:50,120:20}[A],dt={12:2,20:5,60:10,8:2,40:10,24:4}[X],g=axes({el,tx:X,ny:A,dy,dt,xt:`Time (${u==='s'?'seconds':u})`,yt:'Activity (Bq)'}),{x,y}=g,f=t=>A*.5**(t/h);
+ let d=[];for(let i=0;i<=80;i++)d.push(x(X*i/80)+' '+y(f(X*i/80)));
+ let s=g.s+`<path d="M${d.join('L')}" fill="none" stroke="var(--lt-main)" stroke-width="3"/>`;
+ const D='fill="none" stroke="var(--lt-ink)" stroke-width="3" stroke-dasharray="7 5"';show=show===true?2:+show;if(show)s+=`<path d="M${x(0)} ${y(A/2)}H${x(show>1?h:X)}${show>1?`V${y(0)}`:''}" ${D}/><circle cx="${x(0)}" cy="${y(A/2)}" r="6" fill="var(--lt-ink)"/>`;
+ el.innerHTML=s}
+
+/* ---------- write what you remember ---------- */
+function dial(left,all){const n=30,on=Math.ceil(n*left/all);return`<svg class="l-dial" viewBox="0 0 66 66" role="timer" aria-label="${clock(left)} left">${Array.from({length:n},(_,i)=>{const a=(i/n*360-90)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return`<path d="M${33+26*c} ${33+26*s}L${33+31*c} ${33+31*s}" stroke="${i<on?'var(--lt-main)':'var(--lt-line)'}" stroke-width="2.500"/>`}).join('')}<text x="33" y="39" text-anchor="middle">${clock(left)}</text></svg>`}
+const words9=(i,miss=[])=>{let t=D.notes[i].map(x=>`<p>${x.replace(/half-l/g,'half‑l').replace(/(\d) Bq/g,"$1&nbsp;Bq").replace(/5 minutes/g,'5&nbsp;minutes')}</p>`).join('');miss.forEach(k=>{const p=D.points[i][k][2].replace(/half-l/g,'half‑l');t=t.replace(p,()=>`<mark>${p}</mark>`)});return t};
+const clock=t=>`${Math.floor(Math.max(0,t)/60)}:${String(Math.max(0,t)%60).padStart(2,'0')}`;
+function countdown(r,secs,end){if(!r.until)r.until=Date.now()+secs*1000;const f=()=>{const n=Math.ceil((r.until-Date.now())/1000),e=$('#time');if(!e)return clearInterval(tick);e.innerHTML=dial(Math.max(0,n),secs);if(n<=0){clearInterval(tick);end()}};tick=setInterval(f,250);f()}
+function blurt(r,i,k){const map=k==='map',P=D.points[i],G=[...new Set(P.map(p=>p[0]))],n=()=>P.filter((_,j)=>r.ticks[j]).length,own=r.text.trim()&&!r.paper;
+ const head=x=>map?`<div class="l-top"><h1>${D.map[i][0]}</h1>${x||''}</div>`:lead(x);
+ const leave=()=>{if(map){S.write=null;render();$(`[data-n="${i}"]`).focus({preventScroll:true})}else hook.finish()},out=map?'Back to topic notes':'Finish'+GO();
+ if(r.stage==='write'){
+  $('#lrn').innerHTML=head(`<div class="l-r l-tm"><span id="tl">Up to 3 minutes</span>${r.paper?'':'<span id="time"></span>'}</div>`)+`<div class="l-one"><div class="l-ask"><p class="l-q" data-check="question">Write down everything you can remember.</p><div class="l-seg" role="group" aria-label="Where to write"><button id="here" aria-pressed="${!r.paper}">Write here</button><button id="paper" aria-pressed="${r.paper}">On paper</button></div></div>${r.paper?'<div class="l-paper l-big"><span id="time"></span></div>':`<div class="l-pad"><textarea id="txt" class="l-sheet" aria-label="What you remember">${esc(r.text)}</textarea></div>`}<div class="l-acts" style="justify-content:space-between"><button class="l-quiet" id="none" ${r.paper?'disabled':''}>I can’t remember any</button><button class="l-main" id="cmp">I’m done${GO()}</button></div></div>`;
+  const b=$('#cmp'),t=$('#txt'),z=$('#none'),set=()=>{b.disabled=!r.paper&&!r.text.trim();z.disabled=r.paper||!!r.text.trim()};set();
+  if(t)t.oninput=()=>{r.text=t.value;set();save()};
+  z.onclick=()=>{r.text='';r.ticks={};r.stage='missed';render(1)};
+  $('#here').onclick=()=>{r.paper=false;render(1)};$('#paper').onclick=()=>{r.paper=true;render();$('#paper').focus()};
+  b.onclick=()=>{r.stage='tick';render(1)};countdown(r,180,()=>{$('#tl').textContent='Time’s up'})}
+ else if(r.stage==='tick'){
+  const go2=()=>n()<P.length?'See what you missed'+GO():out;
+  $('#lrn').innerHTML=head()+`<div class="l-cmp${own?'':' l-solo'}">${own?`<section><h2>You wrote</h2><div class="l-ownw"><p class="l-own" tabindex="0">${esc(r.text.trim())}</p><button id="down" hidden aria-label="Show the rest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div></section>`:''}<section><p class="l-q" data-check="question">Which of these did you write?</p><div class="l-three">${G.map(g=>`<div><p class="l-grp">${g}</p>${P.map((p,j)=>p[0]!==g?'':`<label class="l-pt"><input type="checkbox" data-i="${j}" ${r.ticks[j]?'checked':''}><span>${p[1]}</span></label>`).join('')}</div>`).join('')}</div></section></div><div class="l-acts l-end"><b id="n9">${n()} of ${P.length}</b><button class="l-main" id="see">${go2()}</button></div>`;
+  document.querySelectorAll('[data-i]').forEach(e=>e.onchange=()=>{r.ticks[e.dataset.i]=e.checked;save();$('#n9').textContent=`${n()} of ${P.length}`;$('#see').innerHTML=go2()});
+  const o=$('.l-own'),m=$('#down');if(o){const f=()=>{const h=o.scrollTop+o.clientHeight>=o.scrollHeight-4;if(h&&document.activeElement===m)o.focus({preventScroll:true});m.hidden=h};o.onscroll=f;f();m.onclick=()=>o.scrollBy({top:o.clientHeight-54,behavior:'smooth'})}
+  $('#see').onclick=()=>{if(n()<P.length){r.stage='missed';render(1)}else leave()}}
+ else{const miss=P.map((_,j)=>j).filter(j=>!r.ticks[j]);
+  $('#lrn').innerHTML=head()+`<div class="l-nts"><div>${words9(i,miss)}</div><div class="l-nf l-ms"><h2>You missed</h2>${G.filter(g=>miss.some(j=>P[j][0]===g)).map(g=>`<div><b>${g}</b><ul>${miss.filter(j=>P[j][0]===g).map(j=>`<li>${P[j][1]}</li>`).join('')}</ul></div>`).join('')}</div></div><div class="l-acts l-end"><button id="redo">Write it again</button><button class="l-main" id="out">${out}</button></div>`;
+  $('#redo').onclick=()=>{const N=newBlurt();if(map)S.write=Object.assign(N,{i});else S.blurt=N;render(1)};$('#out').onclick=leave}}
+
+/* ---------- flashcards ---------- */
+const isLong=c=>Array.isArray(c[3]);
+const mk=(n,all)=>`${n} of ${all} marks${n<all-1?': this card comes back':''}`;
+// one deck; r is where the student is in it, foot is an extra button once the deck is finished
+function deck(r,D,head,foot,after){if(!r.q){r.q=D.map((_,i)=>i);r.no=[];r.back=false;r.seen={};r.m={}}
+ let h='';
+ if(!r.q.length){const S1=D.map((_,i)=>i).filter(i=>!isLong(D[i])),L1=D.map((_,i)=>i).filter(i=>isLong(D[i]));
+  h=`<div class="l-one"><ul class="l-sum">${S1.length?`<li><span>Right first time</span><b>${S1.filter(i=>!r.no.includes(i)).length} of ${S1.length}</b></li>`:''}${S1.filter(i=>r.no.includes(i)).map(i=>`<li><span>${D[i][1]}</span><b>Needed another go</b></li>`).join('')}${L1.map(i=>`<li><span>${D[i][1]}</span><b>${r.m[i]} of ${D[i][3].length} marks first time</b></li>`).join('')}</ul><div class="l-acts l-end"><button id="again">Start again</button>${foot||''}</div></div>`}
+ else{const c=D[r.q[0]],long=isLong(c),n=long?c[3].filter((_,i)=>r.seen[i]).length:0;
+  const front=long?`<p class="l-q" style="margin:0 0 6px" data-check="question">${c[2]}</p><p class="l-say">${r.back?'Tick each point you made.':'Say your answer or write it down.'}</p>`:`<p class="l-word" data-check="question">${c[1]}</p>`;
+  h=`<p class="l-left">${r.q.length} card${r.q.length>1?'s':''} left</p><div class="l-card${long?' l-long':''}${r.q.length<2?' l-last':''}"><div class="l-face">${!r.back?front:long?`${front}<div>${c[3].map((p,i)=>`<label class="l-pt"><input type="checkbox" data-i="${i}" ${r.seen[i]?'checked':''}><span>${p}</span></label>`).join('')}</div>`:`${front}<p class="l-def">${c[2]}</p>${c[3]?`<p class="l-lose"><b>Doesn’t score:</b> ${c[3]}</p>`:''}`}</div><div class="l-acts">${!r.back?'<button class="l-main" id="turn">Turn over</button>':long?`<button class="l-main" id="done">Next${GO()}</button><b id="n">${mk(n,c[3].length)}</b>`:'<button id="no">'+MK.no+'Not yet</button><button id="yes">'+MK.ok+'Got it</button>'}</div></div>`}
+ $('#lrn').innerHTML=head+h;
+ document.querySelectorAll('[data-i]').forEach(e=>e.onchange=()=>{r.seen[e.dataset.i]=e.checked;$('#n').textContent=mk(Object.values(r.seen).filter(Boolean).length,D[r.q[0]][3].length)});
+ const on=(id,fn)=>$(id)&&($(id).onclick=fn),next=ok=>{const i=r.q.shift();if(!ok){r.q.push(i);if(!r.no.includes(i))r.no.push(i)}r.back=false;r.seen={};render(1)},pts=()=>Object.values(r.seen).filter(Boolean).length;
+ on('#turn',()=>{r.back=true;render(1);$('#lrn .l-card .l-acts button').focus({preventScroll:true})});on('#yes',()=>next(true));on('#no',()=>next(false));
+ on('#done',()=>{const i=r.q[0];if(r.m[i]===undefined)r.m[i]=pts();next(pts()>=D[i][3].length-1)});on('#again',()=>{r.q=null;render(1)});on('#after',after)}
+function cards(){const r=S.cards;
+ deck(r[r.set],r.set?D.long:D.cards,`<div class="l-top"><h1 tabindex="-1">Flashcards<span>${topicLink()}</span></h1><div class="l-seg" role="group" aria-label="Cards">${['Short questions','Longer questions'].map((x,i)=>`<button data-s="${i}" aria-pressed="${i===r.set}">${x}</button>`).join('')}</div></div>`);
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{r.set=+b.dataset.s;render(1)})}
+
+/* ---------- topic notes ---------- */
+function note(i,only){const d=$('#note'),nx=(i+1)%D.map.length;
+ d.innerHTML=`<div class="l-nbox"><h1 id="nt">${D.map[i][0]}</h1><div class="l-body${D.beside[i]?' l-eq':''}"><div>${words9(i)}</div>${D.beside[i]||''}</div><div class="l-acts">${only?'':`<button id="nn">Next: ${D.map[nx][0]}</button><button class="l-main" id="nw">Write what you remember${GO()}</button>`}<button class="l-done" id="nd">Done</button></div></div>`;
+ if(!d.open)d.showModal();$('#nd').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+ d.onclose=()=>{const b=only?$('#nts'):document.querySelector(`[data-n="${i}"]`);b&&b.focus({preventScroll:true})};
+ if(only){$('#nd').focus({preventScroll:true});return}
+ $('#nn').onclick=()=>note(nx);$('#nn').focus({preventScroll:true});
+ $('#nw').onclick=()=>{d.onclose=null;d.close();S.write=Object.assign(newBlurt(),{i});render(1)}}
+const mapTop=right=>`<div class="l-top"><h1 tabindex="-1">Topic notes<span>${topicLink()}</span></h1><div class="l-side">${right}<div class="l-seg" role="group" aria-label="View">${['Notes','From memory'].map((m,i)=>`<button data-m="${i}" aria-pressed="${i===S.map.mode}">${m}</button>`).join('')}</div></div></div>`;
+const at=q=>{const e=$(q);if(!e)return;e.focus({preventScroll:true});const b=e.getBoundingClientRect();if(b.top<70||b.bottom>innerHeight-8)e.scrollIntoView({block:'center'})};
+const views=()=>{const mode=n=>{S.map.mode=n;render();scrollTo(0,0);$(`[data-m="${n}"]`).focus({preventScroll:true})};document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>mode(+b.dataset.m));if($('#try'))$('#try').onclick=()=>mode(1)};
+function map(){if(S.write)return blurt(S.write,S.write.i,'map');if(S.map.mode===1)return recall();
+ const br=(b,i)=>`<section class="l-br l-op"><h2><button data-n="${i}" aria-haspopup="dialog">${b[0].replace('half-','half‑')}<svg class="l-go" viewBox="0 0 9 15" aria-hidden="true"><path d="M2 2l5 5.500-5 5.500"/></svg></button></h2>${b.slice(1).map(f=>`<div class="l-row"><b>${f[0]}</b><span class="l-f">${f[1]}</span></div>`).join('')}</section>`;
+ $('#lrn').innerHTML=mapTop('')+`<div class="l-mm"><svg aria-hidden="true"></svg><div class="l-col">${D.map.slice(0,5).map(br).join('')}</div><div class="l-hub"><img src="${D.art}" alt="" width="136" height="129"><span>${Stu.TOPICS[S.t]}</span></div><div class="l-col">${D.map.slice(5).map((b,i)=>br(b,i+5)).join('')}<div class="l-go2"><button class="l-main" id="try">Try from memory${GO()}</button></div></div></div>`;
+ const m=$('.l-mm').getBoundingClientRect(),h=$('.l-hub img').getBoundingClientRect(),cx=h.left+h.width/2-m.left,cy=h.top+h.height/2-m.top;
+ $('.l-mm>svg').innerHTML=[...document.querySelectorAll('.l-br')].map((e,i)=>{const b=e.getBoundingClientRect(),L=i<5,k=L?-1:1,X=(L?b.right:b.left)-m.left,y=(b.top+b.bottom)/2-m.top,ey=cy+(y-cy)*.13,ex=cx+k*Math.sqrt(Math.max(0,61*61-(ey-cy)**2)),q=Math.abs(X-ex)/2;return`<path d="M${ex} ${ey}C${ex+k*q} ${ey} ${X-k*q} ${y} ${X} ${y}" fill="none" stroke="var(--lt-main)" stroke-width="2.500"/><circle cx="${X}" cy="${y}" r="5" fill="var(--lt-main)"/>`}).join('');
+ document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>note(+b.dataset.n));views()}
+/** From memory: each fact is covered until it is pressed, then marked with a tick or a cross. */
+function recall(){const r=S.map,all=D.map.flatMap((b,i)=>b.slice(1).map((_,j)=>i+'-'+j)),done=all.filter(k=>r.marks[k]),miss=all.filter(k=>r.marks[k]==='no'),over=done.length===all.length,nxt=all.find(k=>!r.open[k]);
+ const row=(f,k)=>r.open[k]?`<div class="l-fact${f[1].replace(/&\w+;/g,' ').length>44?' l-tall':''}"><p><b>${f[0]}</b> ${f[1]}</p>${['no','ok'].map(v=>`<button data-v="${k}:${v}" aria-pressed="${r.marks[k]===v}" aria-label="${v==='ok'?'Got it':'Not yet'}" title="${v==='ok'?'Got it':'Not yet'}">${MK[v]}</button>`).join('')}</div>`:`<button class="l-cov${f[1].replace(/&\w+;/g,' ').length>44?' l-tall':''}${k===nxt?' l-nx':''}" data-k="${k}"><b>${f[0]}</b><i>Show</i></button>`;
+ const part=(b,i)=>{const F=b.slice(1),M=F.map((_,j)=>r.marks[i+'-'+j]);return`<section><h2>${b[0].replace('half-','half‑')}<span${M.every(Boolean)?'':' style="visibility:hidden"'}>${M.filter(x=>x==='ok').length} of ${F.length}</span></h2>${F.map((f,j)=>row(f,i+'-'+j)).join('')}</section>`};
+ $('#lrn').innerHTML=mapTop(over?`<b>${all.length-miss.length} of ${all.length}</b><button class="${miss.length?'l-main':''}" id="again">${miss.length?`Go again on ${miss.length}`+GO():'Start again'}</button>`:`<b>${all.length-done.length} left</b>`)+`<div class="l-mem">${[0,3,6].map(c=>`<div>${D.map.slice(c,c+3).map((b,i)=>part(b,c+i)).join('')}</div>`).join('')}</div>`;views();
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{r.open[b.dataset.k]=1;render();at(`[data-v="${b.dataset.k}:ok"]`)});
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.v.split(':');r.marks[k]=v;render();const nx=all.slice(all.indexOf(k)).concat(all).find(x=>!r.open[x]);at(nx?`[data-k="${nx}"]`:$('#again')?'#again':`[data-v="${k}:${v}"]`)});
+ if($('#again'))$('#again').onclick=()=>{(miss.length?miss:all).forEach(k=>{delete r.marks[k];delete r.open[k]});render();at('[data-k]')}}
+
+/* ---------- drawing ---------- */
+function page(k,t){run=null;D=COSMOS_NOTES[t];here=k;S=pages[t]=pages[t]||{t,cards:{set:0,0:{},1:{}},map:{mode:0,open:{},marks:{}},write:null};return frame()}
+const topicLink=()=>`<a href="#topic/${S.t}">${Stu.TOPICS[S.t]}</a>`;
+function render(focus){clearInterval(tick);({run:lesson,notes:map,cards})[here]();
+ if(focus===1){scrollTo(0,0);const f=$('#lrn input[type=text],#lrn textarea');innerWidth>860&&(here!=='notes'||S.write)&&(f||$('#lrn .l-main')||$('#lrn .l-acts button')||$('#lrn button'))?.focus({preventScroll:true})}}
+let wide=innerWidth;
+function resized(){if(innerWidth===wide||!$('#lrn'))return;wide=innerWidth;if(here==='notes'?!S.write:here==='run'&&D.calc===run.star&&!S.notes)render()}
+addEventListener('resize',()=>{if(here!=='run')resized()});
+addEventListener('focusin',e=>{const t=e.target;t.matches('.lrn input[type=text]')&&!t.readOnly&&t.select()});
+addEventListener('pointerdown',()=>document.documentElement.classList.add('mouse'),true);addEventListener('keydown',()=>document.documentElement.classList.remove('mouse'),true);
+return{has,steps,begin,frame,show,page,open:()=>render(1)}})();

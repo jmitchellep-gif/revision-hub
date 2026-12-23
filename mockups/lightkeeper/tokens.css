@@ -153,6 +153,8 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  /* planner subjects: a dark edge and a light fill, always with the subject's name */
  --stu-phys:#5545A6; --stu-phys-f:#EFECFC; --stu-chem:#923E74; --stu-chem-f:#F9EAF3; --stu-bio:#287351; --stu-bio-f:#E8F5ED; --stu-maths:#22678F; --stu-maths-f:#E8F3FA;
  --stu-eng:#95521D; --stu-eng-f:#FCF0E4; --stu-hist:#806318; --stu-hist-f:#FAF3DA; --stu-lang:#59677E; --stu-lang-f:#EEF1F6; --stu-geog:#216D71; --stu-geog-f:#E5F4F3;
+ --stu-cover:#CFDCF4; --stu-cover-hover:#B4C8EE;                               /* Topic notes: the cover over a hidden fact */
+ --stu-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308734B' stroke-width='5'%3E%3Cpath d='M4 13l5.5 5.5L20 6.5'/%3E%3C/svg%3E"); --stu-cross:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B34700' stroke-width='5'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E");
  --stu-off:#E1E7F0; --stu-veil:rgba(20,36,61,.45);
  /* the round windows onto the night sky that show a star's stage */
  --stu-night1:#2B3F7E; --stu-night2:#0E1429; --stu-night-dot:#C9D6FF; --stu-star:#FFF6D6; --stu-star-glow:#F5B301; --stu-ember:#E8925A; --stu-cloud:#8FA4E8;

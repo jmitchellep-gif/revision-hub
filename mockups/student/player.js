@@ -57,7 +57,8 @@ window.Run = (function () {
     if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); r.need = Stu.life()[s].fading ? Stu.RULES.review : Stu.RULES.light; }
     if (o.type === 'mixed') r.steps = M.shuffle([].concat.apply([], o.stars.map(function (x) { return check(x, 5); })));
     if (isDiag(o)) r.steps = Diagnostic.build(o.t, pool(stars(o)[0]), function (x) { return past(x).seen; }).map(function (x) { return q(x.item, x.variant); });
-    if (o.type === 'learn') r.steps = [].concat.apply([], Stu.by[s].pts.map(function (p) { return lessonSteps(p, s); }));
+    if (o.type === 'learn' && Learn.has(s)) { r.steps = Learn.steps(s); r.learn = Learn.begin(s); }     // learn.js draws these
+    else if (o.type === 'learn') r.steps = [].concat.apply([], Stu.by[s].pts.map(function (p) { return lessonSteps(p, s); }));
     if (o.type === 'practise') r.steps = M.shuffle(pool(s).filter(function (i) { return i.star === s && (i.type === 'spot' || (i.use || []).indexOf('practice') >= 0); })).slice(0, 5).map(function (i) { return q(i); });
     if (o.type === 'improve') {
       var set = M.improveSet(pool(s), s, o.pt, past(s).seen, o.missed);
@@ -228,7 +229,7 @@ window.Run = (function () {
     return '<div class="say">' + (isDiag(run) ? '<button class="quiet" data-act="later">Stop for now</button>' + (run.last == null ? '' : '<button class="quiet" data-act="undo">' + Art.icon('back') + 'Previous question</button>') : '') + '</div><div class="act"><button class="quiet" data-act="skip">I don\'t know</button><button class="gold" data-act="' + (half ? 'part' : 'check') + '"' + (answered(it, run.resp[i], run.part[i]) ? '' : ' disabled') + '>' + (half ? 'Next part' : isDiag(run) ? (Diagnostic.coming(run).length > 1 ? 'Next question' : 'See your result') : 'Check') + '</button></div>';
   }
   function draw() {
-    if (!run) return '';
+    if (!run) return ''; if (run.learn) return Learn.frame();
     var i = run.pos, s = run.steps[i], n = run.steps.length, head = title(run), test = isDiag(run), gone = Object.keys(run.done).filter(function (k) { return !run.done[k].suggest; }).length, far = test ? gone / (gone + Diagnostic.coming(run).length) : (i + (run.done[i] || s.k !== 'q' ? 1 : 0)) / n;
     return '<main class="wrap run" id="main"><section class="panel card" data-type="' + (s.k === 'q' ? find(s).type : s.k) + '"><header class="ph"><h1>' + (run.type === 'check' ? Stu.W.check() + '<span>' + esc(Stu.name(run.star)) + '</span>' : esc(head) + (test ? '<span>' + Stu.TOPICS[run.t] + '</span>' : '')) + '</h1>' +
       '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + (test ? 100 : n) + '" aria-valuenow="' + (test ? Math.round(100 * far) : i + 1) + '" aria-label="' + (test ? 'Progress' : (i + 1) + ' of ' + n) + '"><i style="width:' + 100 * far + '%"></i></div><b class="of">' + (test ? 'Question ' + (gone + 1) : (i + 1) + ' of ' + n) + '</b></header>' +
@@ -236,6 +237,7 @@ window.Run = (function () {
   }
   /** Keep room for the longest reason, then use the roomiest layout that fits the screen. */
   function fit() {
+    if (run && run.learn) return Learn.show(run, { keep: keep, finish: finish });
     var c = document.querySelector('.card'); if (!c || !run) return;
     var s = run.steps[run.pos], bd = c.querySelector('.bd'), ft = c.querySelector('.ft'); if (!s) return;
     c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'); ft.style.minHeight = ''; if (innerWidth <= 760) return;

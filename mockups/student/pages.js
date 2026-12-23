@@ -64,7 +64,7 @@ window.Pages = (function () {
       return (a.r.pct == null ? 999 : a.r.pct) - (b.r.pct == null ? 999 : b.r.pct) || a.i - b.i; });
     var part = function (h, b, d) { return '<div><h2>' + h + '</h2>' + b + (d ? '<p>' + d + '</p>' : '') + '</div>'; };
     var early = function (b) { return b.state === 'early' ? b.pct + '% so far, from ' + count(b.answers, 'mark') : ''; };
-    var h = head(Art.topic(t) + n) + '<main class="wrap" id="main"><section class="panel"><div class="four">' +
+    var h = head(Art.topic(t) + n, '', window.COSMOS_NOTES && COSMOS_NOTES[t] ? '<div class="res2">' + link('#notes/' + t, 'Topic notes', 'line') + link('#cards/' + t, 'Flashcards', 'line') + '</div>' : '') + '<main class="wrap" id="main"><section class="panel"><div class="four">' +
       part(S.W.lit(), track(m.lit, m.of), m.fading ? m.fading + (S.story() ? ' fading' : ' due for review') : '') + part('Confidence', Art.dots(m.conf, 'Confidence'), m.rated && m.rated < m.of ? m.rated + ' of ' + m.of + ' rated' : '') +
       part('Exam questions', box(m.exam, 'Exam questions', 'l'), early(m.exam) || (m.exam.pct != null ? m.exam.got + ' of ' + m.exam.answers + ' marks' : '')) + part('Teacher marks', box(m.teacher, 'Teacher marks', 'l'), early(m.teacher) || (m.teacher.t ? S.date(m.teacher.t) : '')) + '</div>' +
       '<div class="hd"><h2>' + (S.story() ? 'Stars' : 'Key ideas') + (S.stretch(t) ? '<small>' + S.stretch(t) + '</small>' : '') + '</h2>' + Diagnostic.button(t) + '<a class="line" href="#rate/' + t + '"><span>Rate <span class="xt">your </span>confidence</span></a><a class="line" href="' + S.reviewUrl(t) + '">Review ' + n + '</a></div>' +
@@ -216,14 +216,14 @@ window.Pages = (function () {
     if (Stu.starting) { bar('topics'); $('#page').innerHTML = '<main class="wrap run" id="main"><section class="panel card load" aria-busy="true" aria-label="Loading"><i></i><i></i><i></i></section></main>'; return; }
     if (p === 'run') { if (!Run.now() && !Run.resume()) { location.replace('#home'); return; } if (Stu.starting) return draw(); out = Run.draw(); }
     else { if (Run.now()) Run.leave();
-      if (p === 'topics') out = topics(); else if (p === 'topic' && S.TOPICS[+a]) out = topic(+a); else if (p === 'star' && S.by[a]) out = star(a); else if (p === 'rate' && S.TOPICS[+a]) out = rating(+a); else if (p === 'result') out = result();
+      if (p === 'topics') out = topics(); else if (p === 'topic' && S.TOPICS[+a]) out = topic(+a); else if (p === 'star' && S.by[a]) out = star(a); else if (/^(notes|cards)$/.test(p) && COSMOS_NOTES[a]) out = Learn.page(p, a); else if (p === 'rate' && S.TOPICS[+a]) out = rating(+a); else if (p === 'result') out = result();
       else if (p === 'diagnostic' && S.TOPICS[+a]) { out = Diagnostic.draw(+a, { head: head, gold: gold, other: other }); if (!out) { location.replace('#topic/' + a); return; } } else if (p === 'exams') { out = examsPage(+a); on = 'exams'; } else if (p === 'labs') { out = labs(); on = 'labs'; } else if (p === 'skills') { out = skills(); on = 'skills'; } else if (p === 'plan') { out = Plan.draw(a); on = 'plan'; } else if (p === 'galaxy' && S.story()) { Galaxy.before(); out = Galaxy.draw(+a); on = 'galaxy'; } else { out = home(); on = 'home'; } }
     if (Plan.live() && (p === 'run' || p === 'result' || p === 'rate')) on = 'plan';
     bar(on); document.body.className = 'p-' + p + (S.story() ? '' : ' plain'); $('#page').innerHTML = out;
     if (p === 'run') { Run.fit(); var box = document.querySelector('.card input'); if (box && innerWidth > 760) box.focus({ preventScroll: true }); }
     if (shown !== location.hash) { scrollTo(0, 0); shown = location.hash; }
     if (p === 'home' || p === '') { var t = S.tasks()[0]; if (t.run) (t.run.stars || [t.run.star]).forEach(function (s) { S.load(S.by[s].t).catch(function () {}); }); }
-    if (p === 'galaxy') Galaxy.ready();
+    if (p === 'galaxy') Galaxy.ready(); if (/^(notes|cards)$/.test(p)) Learn.open();
     if (p === 'star') S.load(S.by[a].t).catch(function () {});
   }
   document.addEventListener('click', function (e) {
