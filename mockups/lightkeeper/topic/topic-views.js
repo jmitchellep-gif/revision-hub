@@ -533,9 +533,9 @@ function partClick(e, s, pid){
     var ta = $("[data-ans]"); if (ta) st.ans = ta.value; var fi = $("[data-fin]"); if (fi) st.fin = fi.value; st.committed = true;
     if (p.ans && finalRight(p, st.fin)){
       st.auto = st.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) st.ticks[i] = true; });
-      saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: p.marks, of: p.marks, date: today(), auto: true});
+      saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: p.marks, of: p.marks, date: today(), auto: true, ans: ansOf(p, null, st.fin)});
     }
-    if (p.opts.length){ var ok = st.pick === p.key; saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: ok ? p.marks : 0, of: p.marks, date: today(), auto: true}); }
+    if (p.opts.length){ var ok = st.pick === p.key; saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: ok ? p.marks : 0, of: p.marks, date: today(), auto: true, ans: ansOf(p, st.pick)}); }
     renderPart(s, pid); return;
   }
   if (e.target.closest("[data-guided]")){ setGuided(!getGuided()); renderPart(s, pid); return; }
@@ -544,7 +544,7 @@ function partClick(e, s, pid){
   if ((t = e.target.closest("[data-done]")) && !t.hasAttribute("data-sure") && p.ans && marksFor(p, st.ticks) === p.marks){ st.sure = true; renderPart(s, pid); return; }
   if (e.target.closest("[data-done]")){
     st.done = true; var got = marksFor(p, st.ticks);
-    saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: got, of: p.marks, date: today(), auto: false}); renderPart(s, pid); return;
+    saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: got, of: p.marks, date: today(), auto: false, ans: ansOf(p, st.pick, st.fin)}); renderPart(s, pid); return;
   }
   if (e.target.closest("[data-savefix]")){ st.fixSaved = true; var el = $("#fixsaved"); if (el) el.textContent = "Saved."; return; }
 }
@@ -820,12 +820,18 @@ function renderPaperResults(got, of, open){
 // a finished paper, saved as the hub reads it (agreed with the hub thread, 23 Dec): ordinary "Topic review" rows, one
 // sitting = the same part and t; per star one row for the marks the website gave (auto) and one for those the student
 // gave, so self-marked marks never light a star. Marks, percentage and grade are worked out from these rows when shown.
+// the answer saved with a result (John, 24 Dec; docs/hub.md "Answers"): the option picked, counted from 0 in the data's
+// order, or the final number typed; written answers are never saved
+function ansOf(p, pick, fin){
+  if (p.opts.length){ var i = p.opts.map(function(o){ return o[0]; }).indexOf(pick); return i < 0 ? undefined : i; }
+  var f = String(fin || "").trim(); return f ? f.slice(0, 40) : undefined;
+}
 function paperPart(){ return "Paper " + RV.id + " " + (RV.everOff ? "untimed" : RV.everPaused ? "paused" : "timed") + (RV.over && !RV.everOff ? " late" : ""); }
 function savePaper(){
   var t = Date.now(), part = paperPart(), by = {}, got = 0, of = 0;
   RV.B.forEach(function(b){ var p = b.part, auto = !!(p.opts.length || b.auto), r = by[p.star] = by[p.star] || {a: [0, 0, []], s: [0, 0, []]}, x = auto ? r.a : r.s;
     var g = p.opts.length ? (b.pick === p.key ? p.marks : 0) : marksFor(p, b.ticks);
-    x[0] += g; x[1] += p.marks; x[2].push([p.id, g, p.marks]); got += g; of += p.marks; });
+    x[0] += g; x[1] += p.marks; var av = ansOf(p, b.pick, b.fin); x[2].push(av === undefined ? [p.id, g, p.marks] : [p.id, g, p.marks, av]); got += g; of += p.marks; });
   Object.keys(by).forEach(function(star){ [["a", true], ["s", false]].forEach(function(k){ var x = by[star][k[0]]; if (!x[1]) return;
     saveResult({id: "pp-" + t.toString(36) + "-" + star + (k[1] ? "a" : "s"), t: t, star: star, kind: "Topic review", part: part, auto: k[1], got: x[0], of: x[1], parts: x[2].slice(0, 40), date: today()}); }); });   // parts: [id, got, of], for the core skills
   // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
