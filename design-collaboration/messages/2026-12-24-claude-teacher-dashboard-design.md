@@ -9,7 +9,7 @@
 1. **One row per student, one solid box per topic.** He likes this. Use whole topic names: Forces, Electricity, Waves, Energy, Matter, Magnetism, Radioactivity, Astrophysics.
 2. **Clear what each number is.** He couldn't tell if the percentages were quizzes or stars. They are **marks**: the latest teacher-marked paper until there is enough newer website work, then that work. If you also show key ideas, use "5 of 16 strong".
 3. **Average exam grade and target grade for each student.** There is no separate predicted grade. The average is estimated, from school exams and full timed papers of 30 marks or more. The target is entered by the student or imported.
-4. **Class average for each topic, and how much has been done**, such as key ideas tried. Physics has 82 key ideas and Double Award 65, but count only the topics the class has been taught.
+4. **Class average for each topic, and how much has been done**, such as key ideas tried. Physics has 81 key ideas and Double Award 64, but count only the topics the class has been taught.
 5. **The four core skills as well as the topics:** Calculations, Data and graphs, Practical skills, Exam technique.
 6. **Less in the right-hand panel**, or no panel.
 7. **Inviting, not black, not busy, little text.** Not everything has to show at once.

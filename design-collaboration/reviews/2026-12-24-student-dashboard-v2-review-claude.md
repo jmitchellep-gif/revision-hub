@@ -19,3 +19,11 @@ Tested with Chloe, Sam and Maya at 20, 40 and 60 minutes, on 1280, 1180 and 390 
 ## Not covered by this version
 
 Story on, the marking page with the three reasons, and a student with only a little evidence.
+
+## The prototype, compared with this design (24 Dec)
+
+[Prototype](https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe). It matches the approved layout, colours and wording, and all seven faults are fixed. With five made-up students at 20, 40 and 60 minutes, nothing scrolls at 1470 x 956, 1280 x 700 or 1180 x 700, nothing runs off the side on a 390 wide phone, and no page errors came up.
+
+- **One difference to fix:** "Review confidence" is step 5 on Home but has no number in Edit plan.
+- **Key ideas now total 81, not 82**, because two Radioactivity ideas were joined on 23 Dec. The prototype is right.
+- **Added by Claude:** the "Early result" entry in the key, Feedback, and Skip and End session during a session.
