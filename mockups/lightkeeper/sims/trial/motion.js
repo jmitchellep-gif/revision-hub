@@ -54,26 +54,26 @@
   function startWords() { return R.on ? ['pause', 'Pause'] : done() ? ['reset', 'Run again'] : R.t > 0 ? ['play', 'Carry on'] : ['play', 'Start']; }
   function goldStart() { return P.mode === 'explore' || (phase() === 'run' && !(ask().goal && done())); }
   function controls() {
-    var w = startWords(), off = P.mode !== 'explore' && (phase() === 'pick' || phase() === 'end' || (phase() === 'type' && !ask().run && !ask().needs)), lk = !free() || R.on, mask = hidden('v');
+    var w = startWords(), off = P.mode !== 'explore' && (phase() === 'pick' || phase() === 'end' || (phase() === 'type' && !ask().run && !ask().needs)), lk = !free() || R.on, mask = hidden('v') || (!!ask() && ask().hideA && phase() !== 'ok');
     $('#ctl').innerHTML = '<button class="' + (goldStart() ? 'gold' : 'line') + ' go" data-act="start"' + (off ? ' disabled' : '') + '>' + ic(w[0]) + w[1] + '</button><button class="line sq" data-act="reset" aria-label="Reset" title="Reset"' + (off || !R.t ? ' disabled' : '') + '>' + ic('reset') + '</button>' +
-      '<button class="line setb" data-act="settings" aria-expanded="' + P.set + '">' + (P.set ? 'Graphs' : 'Settings') + '</button><div class="lb-sls' + (P.set ? ' on' : '') + '">' + (mask ? '' : slider('u', 'Starting speed', 0, 10, .5, R.u, f1(R.u) + ' m/s', lk) + slider('a', 'Acceleration', -2, 2, .5, R.a, fa(R.a) + ' m/s²', lk)) + '</div>';
+      (mask ? '' : '<button class="line setb" data-act="settings" aria-expanded="' + P.set + '">' + (P.set ? 'Graphs' : 'Settings') + '</button>') + '<div class="lb-sls' + (P.set ? ' on' : '') + '">' + (mask ? '' : slider('u', 'Starting speed', 0, 10, .5, R.u, f1(R.u) + ' m/s', lk) + slider('a', 'Acceleration', -2, 2, .5, R.a, fa(R.a) + ' m/s²', lk)) + '</div>';
   }
   function readings() {
     var c = [['Time', f1(R.t) + ' s'], ['Distance', hidden('d') ? '?' : f1(xAt(R.t)) + ' m'], ['Velocity', hidden('v') ? '?' : f1(vAt(R.t)) + ' m/s']];
-    if (showGates()) { var a = when(GA), b = when(GB); c.push(['Gate A to B', b != null && R.t >= b - 1e-9 ? (b - a).toFixed(2) + ' s' : '–']); }
+    if (showGates()) { var a = when(GA), b = when(GB); c.push([phone() ? 'A to B' : 'Gate A to B', b != null && R.t >= b - 1e-9 ? (b - a).toFixed(2) + ' s' : '–']); }
     var h = c.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join(''); if ($('#read').innerHTML !== h) $('#read').innerHTML = h;
   }
   var DX = [[40, 10], [50, 10], [60, 20], [80, 20], [100, 20], [125, 25], [150, 25], [200, 50]], VX = [[8, 2], [10, 2], [20, 4], [30, 10]];
   function areaOn() { return P.mode === 'explore' ? !!M.IDEAS[P.idea].area : P.mode === 'learn' && !!(step() || {}).area; }
   function graphs() {
     var box = $('#graphs'), w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; var one = phone(), gw = Math.floor(one ? w : (w - 16) / 2);
-    var N = 80, dp = [], vp = [], i, t, stop = stopT();
+    var noV = hidden('v') || (!!ask() && ask().hideG && phase() !== 'ok'), N = 80, dp = [], vp = [], i, t, stop = stopT();
     for (i = 0; i <= N; i++) { t = R.t * i / N; dp.push([t, xAt(t)]); vp.push([t, vAt(t)]); }
     if (R.t > stop && R.a < 0) { vp = [[0, R.u], [stop, 0], [R.t, 0]]; }
     if (!R.t) { dp = [[0, 0]]; vp = [[0, R.u]]; }
     var dx = LabGraph.axis(xAt(T), DX), vx = LabGraph.axis(Math.max(R.u, vAt(T)), VX), out = '';
     if (!one || P.tab === 'd') out += LabGraph.draw({ w: gw, h: h, cls: 'd', title: one ? false : 'Distance–time', yName: 'Distance', yUnit: 'm', top: dx[0], big: dx[1], pts: hidden('d') ? [[0, 0]] : dp, end: hidden('d') ? '' : 'circle', label: 'Distance–time graph' });
-    if (!one || P.tab === 'v') out += LabGraph.draw({ w: gw, h: h, cls: 'v', title: one ? false : 'Velocity–time', yName: 'Velocity', yUnit: 'm/s', top: vx[0], big: vx[1], pts: hidden('v') ? [[0, 0]] : vp, area: areaOn() && R.t > 0, end: hidden('v') ? '' : 'square', label: 'Velocity–time graph' });
+    if (!one || P.tab === 'v') out += LabGraph.draw({ w: gw, h: h, cls: 'v', title: one ? false : 'Velocity–time', yName: 'Velocity', yUnit: 'm/s', top: vx[0], big: vx[1], pts: noV ? [[0, 0]] : vp, area: areaOn() && R.t > 0, end: noV ? '' : 'square', label: 'Velocity–time graph' });
     box.innerHTML = out;
   }
   /** The road: one scale on the page, so the car is always 4.2 m long against the marks. Runs past the last mark are followed. */
@@ -83,7 +83,7 @@
     var RH = 58, y = H - RH, s = '', cw = CAR * px, ch = cw * 156 / 415, m;
     for (m = Math.max(0, Math.floor(cam - 5)); m <= cam + seen + 4; m++) { if (m % 5 && px < 9) continue; var mx = X(m); if (mx < 8 || mx > W - 8) continue; var big = m % 10 === 0;
       if (big || m % 5 === 0 || px > 12) s += '<path class="' + (big ? 'tk10' : 'tk1') + '" d="M' + mx.toFixed(1) + ' ' + (y + 22) + 'v' + (big ? 12 : m % 5 ? 5 : 8) + '"/>';
-      if (big && mx > 18 && mx < W - 22) s += '<text class="mk" x="' + mx.toFixed(1) + '" y="' + (y + 51) + '" text-anchor="middle">' + m + ' m</text>'; }
+      if (big && !hidden('d') && mx > 18 && mx < W - 22) s += '<text class="mk" x="' + mx.toFixed(1) + '" y="' + (y + 51) + '" text-anchor="middle">' + m + ' m</text>'; }
     s = '<path class="base" d="M0 ' + (y + 22) + 'h' + W + '"/>' + s;
     if (showGates()) [['A', GA], ['B', GB]].forEach(function (g) { var gx = X(g[1]); if (gx < 15 || gx > W - 15) return; var hit = when(g[1]) != null && R.t >= when(g[1]);
       s += '<path class="post" d="M' + gx + ' ' + (y + 22) + 'V' + (y - ch * 1.500 - 10) + '"/><path class="beam' + (hit ? ' hit' : '') + '" d="M' + gx + ' ' + (y + 18) + 'V' + (y - ch * 1.500) + '"/><g class="gl"><circle cx="' + gx + '" cy="' + (y - ch * 1.500 - 22) + '" r="13"/><text x="' + gx + '" y="' + (y - ch * 1.500 - 16.500) + '" text-anchor="middle">' + g[0] + '</text></g>'; });
@@ -99,7 +99,7 @@
   /* ---- the teaching column ---- */
   function ran() {
     var d = xAt(T), k = P.idea, V = vAt(T);
-    if (k === 5) { var a = when(GA), b = when(GB); return b == null ? '' : work([['Average speed', 'distance ÷ time'], ['', '20 ÷ ' + (b - a).toFixed(2)], ['', M.n(20 / (b - a)) + ' m/s']]); }
+    if (k === 5) { var a = when(GA), b = when(GB); return b == null ? '' : work([['Average speed', 'distance ÷ time'], ['', '20 ÷ ' + (b - a).toFixed(2)], ['', M.n(20 / +(b - a).toFixed(2)) + ' m/s']]); }
     if (k === 4) return R.a === 0 ? work([['Distance', 'area of the rectangle'], ['', M.n(R.u) + ' × 10'], ['', M.n(d) + ' m']]) : R.u === 0 && R.a > 0 ? work([['Distance', 'area of the triangle'], ['', '½ × 10 × ' + M.n(V)], ['', M.n(d) + ' m']]) : '';
     if (k === 6) { var q = R.u * R.u + 50 * R.a; return xAt(T) >= 25 && q >= 0 ? work([['v²', 'u² + 2as'], ['', M.n(R.u) + '² + (2 × ' + (R.a < 0 ? '(' + M.n(R.a) + ')' : M.n(R.a)) + ' × 25)'], ['', M.n(q)], ['v', '√' + M.n(q)], ['', M.n(Math.sqrt(q)) + ' m/s']]) : ''; }
     if (R.a === 0 && k < 2) return work([['Speed', 'distance ÷ time'], ['', M.n(d) + ' ÷ 10'], ['', M.n(R.u) + ' m/s']]);
@@ -124,7 +124,7 @@
     var msg = s.msg ? '<p class="say no">' + s.msg + '</p>' : s.hint ? '<p class="say">' + s.hint + '</p>' : '';
     if (ph === 'pick') h += '<p class="q">' + k.q + '</p>' + opts(k, s) + msg;
     if (ph === 'run') h += k.goal || k.needs ? '<p class="q">' + (k.q || k.num.q) + '</p>' + msg : '<p class="q">Press Start.</p>' + (k.o ? '<p class="sub">' + (R.t ? 'Watch the ' : 'Then watch the ') + (/velocity/.test(k.q) ? 'velocity–time' : 'distance–time') + ' graph.</p>' : '<p class="sub">' + k.say + '</p>') + msg;
-    if (ph === 'type') h += '<p class="q">' + (k.q || k.num.q) + '</p>' + (k.say ? '<p class="sub">' + k.say + '</p>' : '') + '<form class="type" data-form="1"><label class="sr" for="num">' + k.num.label + ' in ' + k.num.unit + '</label><input class="big" id="num" inputmode="decimal" autocomplete="off" value="' + (s.typed || '') + '"><span>' + k.num.unit + '</span></form>' + msg;
+    if (ph === 'type') h += '<p class="q">' + (k.q || k.num.q) + '</p>' + (k.say ? '<p class="sub">' + k.say + '</p>' : '') + '<form class="type" data-form="1"><label class="sr" for="num">' + k.num.label + ' in ' + k.num.unit + '</label><input class="big" id="num" data-at="' + P.mode + s.i + '" inputmode="decimal" autocomplete="off" value="' + (s.typed || '') + '"><span>' + k.num.unit + '</span></form>' + msg;
     if (ph === 'ok') h += '<p class="vd ok">' + ic('tick') + (s.passed ? 'The answer' : s.solved || s.picked ? 'Correct' : '') + '</p>' + (P.mode === 'check' ? '<p class="q sm">' + (k.q || k.num.q) + '</p>' : k.num ? '<p class="q sm">' + (k.q || k.num.q) + '</p>' : '') + (k.o && P.mode === 'check' ? '<p class="ansis"><b>' + k.o[0] + '</b></p>' : '') + (k.work ? work(k.work) : '') + (k.ok ? '<p>' + k.ok + '</p>' : '');
     if (ph === 'ok') f = '<button class="gold" data-act="next">' + (s.i + 1 < n ? 'Continue' : 'Finish') + ic('arrow') + '</button>';
     else { f = '<button class="quiet" data-act="skip">Skip</button>' + (k.hint ? '<button class="quiet" data-act="hint">Hint</button>' : '');
@@ -133,12 +133,23 @@
   }
   function ending() {
     var s = st(), learn = P.mode === 'learn', n = learn ? M.LEARN.length : s.q.length, g = Object.keys(s.got).filter(function (i) { return s.got[i]; }).length;
-    return '<div class="lb-b"><h2>' + (learn ? 'All the steps are done' : g + ' of ' + n + ' right first time') + '</h2>' + (learn ? '<p>' + g + ' of ' + n + ' right first time.</p>' : '<p>' + (g === n ? 'Every question was right first time.' : 'To practise: ' + ['reading graphs', 'using the experiment'].filter(function (_, j) { return s.q.some(function (q, i) { return !s.got[i] && !!q.graph === !j; }); }).join(' and ') + '.') + '</p>') + '</div><div class="lb-f"><button class="line" data-act="again">' + (learn ? 'Start again' : 'New questions') + '</button><button class="gold" data-mode="' + (learn ? 'check' : 'explore') + '">' + (learn ? 'Start the check' : 'Explore') + ic('arrow') + '</button></div>';
+    return '<div class="lb-b"><h2>' + (learn ? 'All the steps are done' : g + ' of ' + n + ' right first time') + '</h2>' + (learn ? '<p>' + g + ' of ' + n + ' right first time.</p>' : '<p>' + (g === n ? 'Every question was right first time.' : 'To practise: ' + ['reading graphs', 'using the experiment'].filter(function (_, j) { return s.q.some(function (q, i) { return !s.got[i] && !!q.graph === !j; }); }).join(' and ') + '.') + '</p>') + '</div><div class="lb-f"><button class="line" data-act="again">' + (learn ? 'Start again' : 'New questions') + '</button><button class="gold" data-mode="' + (learn ? 'check' : 'explore') + '">' + (learn ? 'Start Check' : 'Explore') + ic('arrow') + '</button></div>';
   }
   function chooser() { return '<div class="lb-b lb-ch">' + M.LABS.map(function (l, i) { return i ? '<a href="../forces-lab.html#sim=' + l[0] + '&mode=explore"><span>' + l[1] + (l[2] ? ' <small>Physics only</small>' : '') + '</span>' + ic('go') + '</a>' : '<button data-act="pick" aria-current="true"><span>' + l[1] + '</span>' + ic('tick') + '</button>'; }).join('') + '</div>'; }
   function teach() { var t = $('#teach'); t.innerHTML = P.pick ? chooser() : P.mode === 'explore' ? explore() : task(); }
 
+  /** The control in use, so that redrawing the page does not lose the keyboard's place. */
+  function held() {
+    var a = document.activeElement; if (!a || !el.contains(a)) return null; if (a.id === 'num') return '#num';
+    for (var n in a.dataset) if (/^(act|mode|tab|ref|o|k)$/.test(n)) return '[data-' + n + '="' + a.dataset[n] + '"]'; return null;
+  }
+  function hold(q) {
+    if (!q) return; var a = el.querySelector(q + ':not(:disabled)');
+    if (!a && phone() && phase() === 'type') return;
+    a = a || [].find.call(el.querySelectorAll('.lb-teach .gold,#num,.lb-ctl .gold,.ans,.lb-f button'), function (x) { return !x.disabled && x.offsetParent; }); if (a) a.focus({ preventScroll: true });
+  }
   function draw() {
+    var was = held(), box = $('#num'); if (box && st() && box.dataset.at === P.mode + st().i) st().typed = box.value.replace(/["<>&]/g, '');
     var k = ask(), fig = P.mode === 'check' && k && k.graph && !st().end;
     el.dataset.mode = P.mode; el.dataset.phase = P.mode === 'explore' ? 'explore' : phase(); el.classList.toggle('figs', !!fig); el.classList.toggle('told', !!k && !!(k.goal || k.needs) && phase() === 'run'); el.classList.toggle('norun', !!k && !k.run && !k.keep && !k.goal && !k.needs && !k.graph); el.classList.toggle('sets', P.set); el.classList.toggle('picking', P.pick);
     el.querySelectorAll('.lb-modes button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.mode === P.mode); });
@@ -146,7 +157,7 @@
     $('#tabs').innerHTML = [['d', 'Distance–time'], ['v', 'Velocity–time']].map(function (x) { return '<button data-tab="' + x[0] + '" aria-pressed="' + (P.tab === x[0]) + '">' + x[1] + '</button>'; }).join('');
     teach(); controls(); live();
     if (fig) { var b = $('#fig'), g = k.graph, w = Math.min(b.clientWidth, 860), d = g[0] === 'd'; b.innerHTML = LabGraph.draw({ w: w, h: Math.min(b.clientHeight || 260, w * .72), cls: g[0], title: d ? 'Distance–time' : 'Velocity–time', yName: d ? 'Distance' : 'Velocity', yUnit: d ? 'm' : 'm/s', top: g[2], big: g[3], pts: g[1], label: d ? 'Distance–time graph' : 'Velocity–time graph' }); }
-    if (window.LabTrial) LabTrial.phase = el.dataset.phase;
+    hold(was); if (window.LabTrial) LabTrial.phase = el.dataset.phase;
   }
   function live() { readings(); road(); graphs(); }
 
@@ -154,21 +165,27 @@
   var last = 0, raf = 0;
   function tick(now) {
     if (!R.on) return; R.t = Math.min(T, R.t + Math.min(.1, (now - last) / 1000) * (LabTrial.speed || 1)); last = now;
-    if (done()) { R.t = T; R.on = false; draw(); if (phase() === 'type' && !phone()) { var i = $('#num'); if (i) i.focus({ preventScroll: true }); } return; }
+    if (done()) { R.t = T; R.on = false; draw(); if (P.mode !== 'explore' && !phone()) { var i = $('#num') || $('.lb-teach .gold'); if (i) i.focus({ preventScroll: true }); } return; }
     live(); raf = requestAnimationFrame(tick);
   }
   function start() { if (R.on) R.on = false; else { if (done()) R.t = 0; if (st()) st().msg = ''; R.on = true; P.set = false; last = performance.now(); raf = requestAnimationFrame(tick); } draw(); }
   function load() { var k = ask(), s = st(); if (k && k.set && !(P.mode === 'learn' && k.keep && R.u === k.set.u && R.a === k.set.a && done())) { setRun(k.set); if (k.keep) R.t = T; } if (k) P.tab = k.num && !k.hideV && k.graph == null && P.mode === 'learn' ? 'v' : /velocity/.test(k.q || '') ? 'v' : 'd'; if (s) s.ord = s.wrong = s.picked = s.solved = s.msg = s.hint = s.typed = s.passed = null; if (s) s.missed = false; P.set = false; }
-  function mode(m) { R.on = false; P.mode = m; P.pick = false; P.ref = -1; P.set = false; if (m === 'check' && !P.check) P.check = { i: 0, q: M.round(), got: {} }; if (m === 'explore') setRun({ u: 4, a: 0 }); else load(); draw(); }
+  function mode(m) { if (m === P.mode && !P.pick) return; R.on = false; if (st()) st().R = { u: R.u, a: R.a, gates: R.gates, t: R.t, on: false }; P.mode = m; P.pick = false; P.ref = -1; P.set = false; if (m === 'check' && !P.check) P.check = { i: 0, q: M.round(), got: {} }; if (m === 'explore') setRun({ u: 4, a: 0 }); else if (st().R) { Object.assign(R, st().R); st().R = null; } else load(); draw(); }
   function next() { var s = st(), n = P.mode === 'learn' ? M.LEARN.length : s.q.length; R.on = false; if (s.i + 1 >= n) s.end = true; else { s.i++; load(); } draw(); var t = $('#teach'); t.scrollTop = 0; if (phone()) scrollTo(0, 0); }
   function win() { var s = st(); s.solved = true; s.msg = ''; if (!s.missed) s.got[s.i] = 1; R.on = false; draw(); }
   function lose(m) { var s = st(); s.msg = m; s.missed = true; draw(); }
-  /** One number: thousands spaces or commas, any minus sign, a unit after it. Anything else asks again. */
-  function number(t) { t = String(t).trim().replace(/[−–]/g, '-').replace(/^(-?[1-9]\d{0,2})((?:[, ]\d{3})+)(?![\d,])/, function (_, a, b) { return a + b.replace(/\D/g, ''); }); var m = t.match(/^(-?(?:\d+\.?\d*|\.\d+))\s*(?:[a-zA-Z][^,+=×÷]*)?$/); return m ? +m[1] : NaN; }
+  /** One number, with the question's own unit or none: thousands spaces or commas and any minus sign are fine. Gives [number, unit is wrong]. */
+  var UNITS = { 'm': /^(m|met(re|er)s?)$/i, 'm/s': /^(m\/s|ms\^?-1|ms⁻¹|metres?persecond)$/i, 'm/s²': /^(m\/s(²|\^?2)|ms\^?-2|ms⁻²)$/i };
+  function number(t, unit) {
+    t = String(t).trim().replace(/[−–]/g, '-').replace(/^(-?[1-9]\d{0,2})((?:[, ]\d{3})+)(?![\d,])/, function (_, a, b) { return a + b.replace(/\D/g, ''); });
+    var m = t.match(/^([-+]?(?:\d+\.?\d*|\.\d+))\s*([a-zA-Z][^,+=×÷]*)?$/); if (!m) return [NaN];
+    var u = (m[2] || '').replace(/\s/g, ''); return /\d\s*(or|to|and)\s*\d/i.test(t) ? [NaN] : [+m[1], !!u && !UNITS[unit].test(u)];
+  }
   function submit() {
     var k = ask(), s = st(); if (k.goal) { if (!done()) return; var why = k.goal({ u: R.u, a: R.a, x: xAt(T) }); return why ? lose(why) : win(); }
-    var raw = $('#num').value, v = number(raw); s.typed = raw.replace(/["<>&]/g, '');
+    var raw = $('#num').value, got = number(raw, k.num.unit), v = got[0]; s.typed = raw.replace(/["<>&]/g, '');
     if (isNaN(v)) { s.msg = !raw.trim() ? 'Type a number first.' : /\d\s*,\s*\d/.test(raw) ? 'Use a point for decimals, such as 2.5.' : 'Type one number, such as 2.5.'; draw(); }
+    else if (got[1]) { s.msg = 'Give the answer in ' + k.num.unit + '.'; draw(); }
     else if (Math.abs(v - k.num.v) <= (k.num.tol || 1e-6)) win(); else lose((k.num.bad && k.num.bad[v]) || k.num.no);
     var i = $('#num'); if (i) { i.focus({ preventScroll: true }); i.select(); }
   }
@@ -202,7 +219,7 @@
   });
   /** A new width can change the layout; a new height (a phone's keyboard) must leave the typing box alone. */
   var wide = 0;
-  function fit() { var w = el.clientWidth, was = phone(), i = $('#num'), at = i && document.activeElement === i; el.classList.toggle('slim', w <= 760); if (w === wide && was === phone()) return live(); wide = w; if (i && st()) st().typed = i.value.replace(/["<>&]/g, ''); draw(); if (at && (i = $('#num'))) i.focus({ preventScroll: true }); }
+  function fit() { var w = el.clientWidth, was = phone(); el.classList.toggle('slim', w <= 760); if (w === wide && was === phone()) return live(); wide = w; draw(); }
   addEventListener('resize', fit); if (window.ResizeObserver) new ResizeObserver(function () { if (el.clientWidth !== wide) fit(); }).observe(el);
   window.LabTrial = { R: R, P: P, draw: draw, speed: 1 };
   bar(); frame(); fit(); var h = /mode=(\w+)/.exec(location.hash); if (h && /^(learn|check)$/.test(h[1])) mode(h[1]); else draw(); document.fonts && document.fonts.ready.then(draw);
