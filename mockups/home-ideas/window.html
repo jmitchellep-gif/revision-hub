@@ -1,0 +1,19 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home idea</title>
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lightkeeper/tokens.css"><link rel="stylesheet" href="ideas.css">
+<style>.sp{flex:1;min-height:0;display:grid;grid-template-columns:minmax(500px,36fr) minmax(0,64fr)}
+.lf{padding:22px 24px 20px 32px;display:flex;flex-direction:column;min-height:0;background:var(--lt-card)}
+.nx{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;padding-bottom:18px}.nx h1{font-size:30px;line-height:35px}.nx p{color:var(--lt-soft)}
+.rows{flex:1;display:flex;flex-direction:column;min-height:0}.rows a{flex:1;min-height:0;display:grid;grid-template-columns:44px minmax(116px,1fr) minmax(50px,150px) 54px 72px 20px;gap:12px;align-items:center;padding:0 10px;border-top:1px solid var(--lt-line);font-weight:800;font-size:18px}.rows a:hover,.rows a.on{background:var(--lt-mist)}.rows .em{width:38px;height:38px}
+.tk{height:14px;min-width:0;border-radius:7px;background:var(--lt-track);overflow:hidden}.tk i{display:block;height:100%;background:var(--c);border-radius:7px}.rows .ic{width:20px}
+.rh{display:grid;grid-template-columns:44px minmax(116px,1fr) minmax(50px,150px) 54px 72px 20px;gap:12px;padding:0 10px 6px;font-size:16px;color:var(--lt-soft);white-space:nowrap}.rh span:last-child{grid-column:5/7;margin-left:-6px}
+.rt{position:relative;background:#04050d}.rt .gx{position:absolute;inset:0}.ctl{position:absolute;right:20px;top:18px;display:flex;gap:8px}.full[hidden]{display:none}.full{color:#fff;background:var(--glass);border-color:var(--glass-edge)}
+.cnt{position:absolute;left:24px;top:18px;color:#fff;font:800 24px/30px var(--font-head)}</style></head><body><script src="data.js"></script><script src="ideas.js"></script>
+<script>(function(){'use strict';var T=H.T,K=H.TASKS,I=H.icon,A=K[0],$=function(q){return document.querySelector(q)},$$=function(q){return [].slice.call(document.querySelectorAll(q))};
+H.page(2,H.top()+'<main class="sp"><section class="lf"><div class="nx"><div><h1>Review '+A.n+'</h1><p>'+A.why+'<br>'+A.len+' · '+A.min+' minutes</p></div>'+H.gold(A,'Start')+'</div><div class="rh"><span></span><span></span><span>Stars lit</span><span></span><span>Exam Qs</span></div><div class="rows">'+T.map(function(t){return '<a class="t'+t.t+'" data-t="'+t.t+'" href="'+H.topic(t.t)+'">'+H.img(t.t)+t.n+'<span class="tk"><i style="width:'+100*t.lit/t.of+'%"></i></span><span>'+t.lit+'/'+t.of+'</span><span class="pc b'+H.band(t.exam)+'">'+(t.exam==null?'–':t.exam+'%')+'</span>'+I('go')+'</a>'}).join('')+'</div></section><section class="rt">'+H.galaxy({fit:'xMidYMid meet'})+'<p class="cnt">'+H.lit+' of '+H.of+' stars lit</p><div class="ctl"><button class="line full wg" hidden>Whole galaxy</button><a class="line full" href="'+H.GALAXY+'">Open the galaxy</a></div></section></main>');
+var g=$('.gx');var at=0;function go(t){at=t;$('.wg').hidden=!t;H.look(g,t,{avoid:[$('.cnt'),$('.ctl')]});$$('.rows a').forEach(function(a){a.classList.toggle('on',+a.dataset.t===t)})}
+go(0);addEventListener('resize',function(){go(0)});
+$$('.rows a').forEach(function(a){a.onmouseenter=a.onfocus=function(){go(+a.dataset.t)}});
+$$('.arm').forEach(function(a){a.onclick=function(e){var s=e.target.closest('.st');if(at===+a.dataset.t&&s)location.href=H.star(s.dataset.s);else go(+a.dataset.t)}});$('.wg').onclick=function(){go(0)};
+var m=/t=(\d)/.exec(location.search);if(m)go(+m[1]);
+})();</script></body></html>

@@ -1,0 +1,22 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home idea</title>
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lightkeeper/tokens.css"><link rel="stylesheet" href="ideas.css">
+<style>#page{color:#fff;background:var(--d);transition:background .3s}
+.d1{--d:#A8341A}.d2{--d:#8A5E00}.d3{--d:#17569A}.d4{--d:#1B6B3D}.d5{--d:#8A3767}.d6{--d:#5334A0}.d7{--d:#146A59}.d8{--d:#414A82}
+.gl{position:absolute;inset:0;background:radial-gradient(60% 80% at 76% 38%,color-mix(in srgb,var(--c) 85%,#fff) 0,transparent 70%),linear-gradient(90deg,rgba(0,0,0,.18),transparent 60%)}
+.bar{background:none;border:0;color:#fff}.bar .nav a:not([aria-current]):hover{background:rgba(255,255,255,.16)}.bar .nav [aria-current]{background:#fff;color:var(--lt-ink)}.bar .logo .m{fill:var(--stu-gold)}
+.hero{flex:1;min-height:0;position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr);padding:10px 56px;align-items:center}
+.hero h1{font-size:clamp(56px,6.200vw,92px);line-height:1;letter-spacing:-.03em}.st3{display:flex;gap:40px;margin:22px 0 26px}.st3 b{display:block;font:800 34px/40px var(--font-head)}.st3 span{font-size:17px}.st3 .dots{height:40px;align-items:center;display:flex}
+.nxx{display:flex;gap:14px;align-items:center}.nxx .gold{min-width:300px;max-width:560px;min-height:64px}.nxx .line{white-space:nowrap}.nxx .line{min-height:56px;height:auto;padding:0 22px;border-radius:14px}.nxx .line:hover{background:rgba(255,255,255,.14)}
+.disc{position:relative;justify-self:center;height:min(42vh,370px);aspect-ratio:1;border-radius:50%;background:#FFF9EC;display:grid;place-items:center;box-shadow:0 30px 70px rgba(0,0,0,.3),0 0 0 14px rgba(255,255,255,.16)}.disc .em{width:64%;height:64%}
+.shelf{flex:none;position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;padding:12px 40px 26px}.shelf button{height:142px;border-radius:18px;background:#FFF9EC;color:var(--lt-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:17px;line-height:21px;position:relative;transition:transform .15s}.shelf button:hover{transform:translateY(-5px)}.shelf .em{width:56px;height:56px}.shelf [aria-pressed=true]{transform:translateY(-10px);box-shadow:0 0 0 4px #fff,0 0 0 8px var(--lt-ink),0 18px 30px rgba(0,0,0,.35)}
+.shelf .tk{width:76%;height:10px;border-radius:5px;background:var(--lt-track);overflow:hidden}.shelf .tk i{display:block;height:100%;background:var(--c)}
+@media(max-height:720px){.shelf button{height:122px}.shelf .em{width:46px;height:46px}.st3{margin:14px 0 18px}}</style></head><body><script src="data.js"></script><script src="ideas.js"></script>
+<script>(function(){'use strict';var T=H.T,K=H.TASKS,I=H.icon,A=K[0],$=function(q){return document.querySelector(q)},$$=function(q){return [].slice.call(document.querySelectorAll(q))};
+H.page(6,'<div class="gl"></div>'+H.top()+'<main class="hero"></main><nav class="shelf" aria-label="Topics">'+T.map(function(t){return '<button class="t'+t.t+'" data-t="'+t.t+'">'+H.img(t.t)+t.n+'<span class="tk"><i style="width:'+100*t.lit/t.of+'%"></i></span></button>'}).join('')+'</nav>');
+function go(t){var x=T[t-1],due=x.stars.filter(function(s){return s.f})[0],s=due||x.stars.filter(function(s){return s.st<2})[0]||x.stars.filter(function(s){return s.st===2})[0],w=H.kind(s)+' ';
+ $('#page').className='d'+t+' t'+t;$$('.shelf button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.t===t)});
+ $('.hero').innerHTML='<div><h1>'+x.n+'</h1><div class="st3"><div><b>'+x.lit+'/'+x.of+'</b><span>stars lit</span></div><div><b>'+(x.exam==null?'–':x.exam+'%')+'</b><span>exam questions</span></div><div>'+(x.conf?H.dots(x.conf):'<b>–</b>')+'<span>confidence</span></div></div><div class="nxx">'+H.gold({s:s.id},w+s.n)+'<a class="line" href="'+H.topic(t)+'">All '+x.of+' stars</a></div></div><div class="disc">'+H.img(t,1)+'</div>'}
+var m=/t=(\d)/.exec(location.search);go(m?+m[1]:1);$$('.shelf button').forEach(function(b){b.onclick=function(){go(+b.dataset.t)}});
+addEventListener('keydown',function(e){});
+})();</script></body></html>

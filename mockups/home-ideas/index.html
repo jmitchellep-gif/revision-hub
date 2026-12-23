@@ -1,0 +1,25 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ten Home ideas</title>
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lightkeeper/tokens.css"><link rel="stylesheet" href="ideas.css">
+<style>
+body{overflow:auto;padding:26px 36px 40px;background:linear-gradient(var(--lt-sky),var(--lt-page) 400px) no-repeat var(--lt-page)}
+h1{font-size:38px;line-height:44px;margin-bottom:18px}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:26px 24px}
+li a{display:block;border-radius:18px;overflow:hidden;background:var(--lt-card);border:1px solid var(--lt-line);box-shadow:var(--lt-shadow);height:100%;transition:transform .15s}li a:hover{transform:translateY(-4px);box-shadow:var(--lt-shadow-menu)}
+li img{display:block;width:100%;aspect-ratio:1470/790;object-fit:cover;object-position:top}
+li div{padding:14px 18px 18px}h2{font-size:23px;line-height:28px;display:flex;align-items:center;gap:12px;margin-bottom:4px}h2 i{margin-left:auto;font:800 16px/22px var(--font-body);background:var(--stu-gold);color:var(--stu-gold-ink);border-radius:14px;padding:4px 12px}
+li p{color:var(--lt-soft)}li b{color:var(--lt-ink)}
+</style></head><body><h1>Ten Home ideas</h1><ol></ol><script src="data.js"></script><script src="ideas.js"></script><script>
+(function(){'use strict';
+var SAY=[['Your galaxy is the page. Pick an arm to fly in and see its stars.','Dark, and the numbers are one click away.'],
+['Light working list, with your galaxy next to it. Pointing at a topic flies to its arm.','Closest to today’s Home.'],
+['Eight islands in the sky. Lamps light as you learn, and clouds hide what you haven’t started.','Exam marks aren’t shown.'],
+['One path to the exam, one stop at a time. Each topic has its own trail.','Hard to compare topics.'],
+['Three things to do. Pick one, or deal three more.','Shows very little progress.'],
+['One topic fills the screen, like a game library. The whole page changes colour with it.','Only one topic’s results at a time.'],
+['The whole course in one picture: a bar for every star, longer as it gets stronger.','Looks more like a chart than a game.'],
+['Say how long you have and it writes the running order. Swap anything, or choose the topics.','No results on the page.'],
+['Built around the exam: thicker bars are worth more marks, longer bars mean you score more.','The most serious of the ten.'],
+['The first question is already there. Nothing to choose.','Feels like a test, not a home.']],PICK=2;
+document.querySelector('ol').innerHTML=H.IDEAS.map(function(x,i){return '<li><a href="'+x[0]+'.html"><img src="img/shot-'+x[0]+'.webp" alt=""><div><h2>'+(i+1)+'. '+x[1]+(i+1===PICK?'<i>Claude’s pick</i>':'')+'</h2><p>'+SAY[i][0]+'<br><b>Weak point:</b> '+SAY[i][1]+'</p></div></a></li>'}).join('')})();
+</script></body></html>

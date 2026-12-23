@@ -1,0 +1,27 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home idea</title>
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lightkeeper/tokens.css"><link rel="stylesheet" href="ideas.css">
+<style>#page{background:linear-gradient(#5AA9E6 0,#A9D8F5 45%,#EAF6FB 100%)}.bar{background:rgba(255,255,255,.94)}
+.sea{flex:1;position:relative;min-height:0}.sea>svg{position:absolute;inset:0;width:100%;height:100%}
+.isl{cursor:pointer}.isl .g{transition:transform .25s}.isl:hover .g,.isl:focus .g{transform:translateY(-8px)}.isl:focus{outline:0}
+.isl text{font-family:var(--font-head);font-weight:800;font-size:25px;fill:var(--lt-ink)}.isl .ct{font:800 18px var(--font-body);fill:var(--lt-soft)}
+.pin{position:absolute;width:316px;background:#fff;border-radius:20px;padding:16px 18px 18px;box-shadow:0 14px 34px rgba(20,50,90,.28);z-index:3}.pin h1{font-size:23px;line-height:28px}.pin p{color:var(--lt-soft);margin:2px 0 12px}.pin .gold{width:100%}
+.pin:after{content:"";position:absolute;right:-13px;top:46px;border:14px solid transparent;border-left-color:#fff;border-right:0}</style></head><body><script src="data.js"></script><script src="ideas.js"></script>
+<script>(function(){'use strict';var T=H.T,K=H.TASKS,I=H.icon,A=K[0],$=function(q){return document.querySelector(q)},$$=function(q){return [].slice.call(document.querySelectorAll(q))};
+H.page(3,H.top()+'<main class="sea"></main>');
+var POS=[[600,235,1.18],[905,178,1.02],[1200,225,.95],[1105,528,.86],[830,452,.95],[545,535,.86],[262,512,.95],[1375,452,.88]];
+function isl(t,i){var p=POS[i],on=t.lit>0,k=p[2],rx=132,ry=44,lamps='';
+ t.stars.forEach(function(s,j){var a=Math.PI*(.04+.92*j/(t.of-1)),x=-Math.cos(a)*(rx-9),y=Math.sin(a)*(ry-6)+2;lamps+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5.500" fill="'+(s.st>1?'#FFD34D':'#E9EEF4')+'" stroke="'+(s.st>1?'#7A5200':'#7d8ba0')+'" stroke-width="1.600"/>'});
+ return '<g class="isl t'+t.t+'" tabindex="0" role="link" aria-label="'+t.n+', '+t.lit+' of '+t.of+' stars lit" data-t="'+t.t+'" transform="translate('+p[0]+' '+p[1]+') scale('+k+')"><g class="g"><ellipse cx="0" cy="172" rx="90" ry="11" fill="#2b5d8a" opacity=".13"/>'
+ +'<path d="M-132 0C-128 40-92 52-74 84C-60 112-36 104-20 140C-10 158 12 156 22 130C36 100 62 112 76 78C92 50 128 40 132 0z" fill="'+(on?'#8A6A4C':'#9FAAB8')+'"/><path d="M-20 140C-30 90-10 60-30 30L30 34C20 70 44 90 22 130C12 156-10 158-20 140z" fill="#000" opacity=".12"/>'
+ +'<ellipse cx="0" cy="8" rx="132" ry="46" fill="'+(on?'#3F8F55':'#B4BFCC')+'"/><ellipse cx="0" cy="0" rx="132" ry="44" fill="'+(on?'#74C47C':'#D3DBE4')+'"/><ellipse cx="0" cy="-4" rx="66" ry="20" fill="'+(on?'var(--c)':'#BAC5D1')+'" opacity="'+(on?.9:1)+'"/><ellipse cx="0" cy="-10" rx="66" ry="20" fill="'+(on?'#FFF6DF':'#EDF1F5')+'"/>'+lamps
+ +'<image href="../student/img/topic-'+t.t+'-big.webp" x="-62" y="-128" width="124" height="120" preserveAspectRatio="xMidYMax meet" '+(on?'':'opacity=".5"')+'/>'
+ +(on?'':'<g fill="#fff" opacity=".93"><ellipse cx="-86" cy="-6" rx="42" ry="15"/><ellipse cx="-62" cy="-18" rx="27" ry="15"/><ellipse cx="84" cy="-12" rx="46" ry="15"/><ellipse cx="66" cy="-24" rx="25" ry="14"/></g>')
+ +'<g class="pl" transform="translate(0 74)"><rect y="-21" height="42" rx="21" fill="#fff" stroke="#c4d6e6" stroke-width="1.500"/><text y="8">'+t.n+'</text><text class="ct" y="7">'+t.lit+'/'+t.of+'</text></g></g></g>'}
+/* name and count sit centred in their label, whatever the length of the name */
+function labels(){$$('.pl').forEach(function(g){var a=g.children[1],b=g.children[2],x=a.getComputedTextLength(),y=b.getComputedTextLength(),w=x+y+46;g.children[0].setAttribute('x',-w/2);g.children[0].setAttribute('width',w);a.setAttribute('x',-w/2+18);b.setAttribute('x',-w/2+28+x)})}
+function cloud(x,y,k,o){return '<g fill="#fff" opacity="'+o+'" transform="translate('+x+' '+y+') scale('+k+')"><ellipse rx="120" ry="24"/><ellipse cx="-40" cy="-20" rx="52" ry="32"/><ellipse cx="32" cy="-26" rx="62" ry="40"/></g>'}
+$('.sea').innerHTML='<svg viewBox="0 0 1520 728" preserveAspectRatio="xMidYMid meet" overflow="visible">'+cloud(180,90,1,.6)+cloud(1380,95,.9,.6)+cloud(700,360,1.2,.45)+cloud(60,690,1.7,.85)+cloud(1470,700,1.6,.85)+cloud(960,730,1.5,.8)+T.map(isl).join('')+'</svg><section class="pin"><h1>Review '+A.n+'</h1><p>'+A.len+' · '+A.min+' minutes</p>'+H.gold(A)+'</section>';
+function place(){var s=$('.sea svg').getScreenCTM(),r=$('.sea').getBoundingClientRect(),p=$('.pin'),x=(600-132*1.18)*s.a+s.e-r.left,y=130*s.d+s.f-r.top;p.style.left=Math.max(20,x-340)+'px';p.style.top=y-20+'px'}
+place();labels();document.fonts.ready.then(labels);addEventListener('resize',place);$$('.isl').forEach(function(a){a.onclick=function(){location.href=H.topic(a.dataset.t)};a.onkeydown=function(e){if(e.key==='Enter')a.onclick()}});
+})();</script></body></html>

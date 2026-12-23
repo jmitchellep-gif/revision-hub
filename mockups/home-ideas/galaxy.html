@@ -1,0 +1,21 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home idea</title>
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lightkeeper/tokens.css"><link rel="stylesheet" href="ideas.css">
+<style>#page{background:#04050d;color:#fff}.gx{position:absolute;inset:0}
+.gx .tip{pointer-events:auto}.hd{position:absolute;left:28px;right:28px;top:20px;display:flex;z-index:2;pointer-events:none}.hd>*{pointer-events:auto}
+.glass{background:var(--glass);border:1px solid var(--glass-edge);backdrop-filter:blur(10px);border-radius:20px}
+.nx{position:absolute;left:28px;bottom:26px;width:372px;padding:20px 22px 22px;z-index:2}.nx h1{font-size:28px;line-height:33px;margin:0 0 6px}.nx p{color:#d5ddfb}.nx .gold{width:100%;margin-top:16px}
+.dock{position:absolute;left:424px;right:28px;bottom:26px;height:84px;display:flex;justify-content:space-evenly;padding:8px;z-index:2;max-width:680px;margin:auto}.dock a{flex:1;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:16px;line-height:20px;font-weight:800;white-space:nowrap}.dock a:hover{background:rgba(255,255,255,.13)}
+.pn{position:absolute;right:28px;top:96px;width:310px;padding:20px 22px;z-index:2;display:none}.pn.on{display:block}.pn h2{font-size:28px;display:flex;align-items:center;gap:10px;margin-bottom:10px}.pn h2:before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c)}.pn dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center}.pn dd{margin:0;font-weight:800}.pn .line{justify-content:center;margin-top:16px;width:100%}.pn button{margin-top:6px;width:100%;height:44px;text-align:center;font-weight:800;border-radius:12px}.pn button:hover{background:rgba(255,255,255,.13)}</style></head><body><script src="data.js"></script><script src="ideas.js"></script>
+<script>(function(){'use strict';var T=H.T,K=H.TASKS,I=H.icon,A=K[0],$=function(q){return document.querySelector(q)},$$=function(q){return [].slice.call(document.querySelectorAll(q))};
+H.page(1,H.galaxy({})+'<header class="hd"><a class="brand" href="#">'+H.LOGO+'Cosmos</a>'+H.me()+'</header><section class="nx glass"><h1>Review '+A.n+'</h1><p>'+A.why+'</p><p>'+A.len+' · About '+A.min+' minutes</p>'+H.gold(A)+'</section><section class="pn glass"></section><nav class="dock glass" aria-label="Main">'+H.doors(['Galaxy'])+'</nav>');
+var g=$('.gx'),pn=$('.pn'),at=0;
+/* the whole galaxy, arm names included, sits clear of the top line and the dock */
+function base(){var w=g.clientWidth,h=g.clientHeight,u=Math.max(w/1344,h/756),S=Math.min((w-60)/1344,(h-148)/650),k=S/u,x=(w-1344*S)/2+Math.min(60,(w-1344*S)/2-10),y=18-45*S;if(!(x>10))x=10;g.dataset.base='translate('+((x-(w-1344*u)/2)/u)+'px,'+((y-(h-756*u)/2)/u)+'px) scale('+k+')'}
+base();addEventListener('resize',function(){base();go(at)});
+function go(t){at=t;pn.className='pn glass'+(t?' on t'+t:'');if(!t){H.look(g,0);return}var x=T[t-1];
+pn.innerHTML='<h2>'+x.n+'</h2><dl><dt>Stars lit</dt><dd>'+x.lit+'/'+x.of+'</dd><dt>Confidence</dt><dd>'+(x.conf?H.dots(x.conf):'–')+'</dd><dt>Exam questions</dt><dd>'+(x.exam==null?'–':'<span class="pc b'+H.band(x.exam)+'">'+x.exam+'%</span>')+'</dd></dl><a class="line" href="'+H.topic(t)+'">Open '+x.n+I('go')+'</a><button>Whole galaxy</button>';pn.querySelector('button').onclick=function(e){e.stopPropagation();go(0)};
+var w=g.clientWidth,h=g.clientHeight;H.look(g,t,{box:[t===3||t===4||t===8?200:430,50,w-380,h-150],avoid:[$('.nx'),pn,$('.dock'),$('.brand'),$('.me')]})}
+$$('.arm').forEach(function(a){a.onclick=function(e){e.stopPropagation();var s=e.target.closest('.st');if(at&&s)location.href=H.star(s.dataset.s);else go(+a.dataset.t)}});g.onclick=function(){go(0)};
+var m=/t=(\d)/.exec(location.search);go(m?+m[1]:0);
+})();</script></body></html>
