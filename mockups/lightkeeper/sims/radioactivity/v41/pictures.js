@@ -1,10 +1,6 @@
 /* ChatGPT's pictures of 24 Dec (numbers 51a and 73 to 79c), on the preview only until John says yes.
    The page still draws every ray, number, cable and label. A mystery source never shows what it gives out. */
 "use strict";
-/* change a simulation's Learn steps. Easier is made from the Standard steps by their number, so it must be given them unchanged */
-const learnChange = (sim, std, easy) => { const s0 = sim.learnSteps, e0 = sim.learnStepsEasy; let raw = false;
-  sim.learnSteps = function(){ const S = s0.call(this); return raw ? S : std(S); };
-  sim.learnStepsEasy = function(){ raw = true; let S; try{ S = e0.call(this); } finally { raw = false; } return easy(S); }; };
 {
 for(const k of ['n73', 'n74', 'n75', 'n77', 'n78', 'n79a', 'n79b', 'n79c']){ BEYIMG[k] = 'radioactivity/v41/img/' + k.slice(1) + '.webp'; JLAB.push(k); }
 BEYIMG.j51a = 'radioactivity/v41/img/51a.webp';
