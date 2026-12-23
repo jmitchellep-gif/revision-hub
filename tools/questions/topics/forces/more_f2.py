@@ -373,7 +373,7 @@ mcq("S68-24", "P1.29", 3,
 
 spot("S68-25", "P1.29", 2, "A hammer hits a nail, pushing it down into a block of wood with a force of 900 N. A student describes the forces.",
      ["The hammer pushes the nail downwards with a force of 900 N.",
-      "By Newton's third law, the nail pushes back on the hammer with less force, as the nail is lighter.",
+      "The lighter nail pushes back on it with less force.",
       "The nail pushes the hammer upwards with a force of less than 900 N.", "This force from the nail slows the hammer down."], 1,
      [o("By Newton's third law, the nail pushes back on the hammer with an equal force.", True),
       o("By Newton's third law, the nail pushes back on the hammer with a larger force.",

@@ -1092,6 +1092,8 @@
     "repel"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -1149,6 +1151,8 @@
     "conductor"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -2130,6 +2134,8 @@
     "iron"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -2755,6 +2761,8 @@
     "induced magnetism"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -3666,6 +3674,8 @@
     "north pole"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -3720,6 +3730,8 @@
     "field strength"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -4640,6 +4652,8 @@
     "plotting compass"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -5345,6 +5359,8 @@
     "unlike poles"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -7970,6 +7986,8 @@
     "direction"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -8023,6 +8041,8 @@
     "field strength"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -8078,6 +8098,8 @@
     "magnetic field"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -8131,6 +8153,8 @@
     "magnetic field"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -8979,6 +9003,8 @@
     "d.c. motor"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -9900,6 +9926,8 @@
     "Fleming's left-hand rule"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -9952,6 +9980,8 @@
     "coil"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -10830,6 +10860,8 @@
     "motor effect"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -13437,6 +13469,8 @@
     "direction of induced voltage"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -13489,6 +13523,8 @@
     "electromagnetic induction"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -13538,6 +13574,8 @@
     "induced voltage"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -13587,6 +13625,8 @@
     "induced voltage"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -16023,6 +16063,8 @@
     "generator"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -16077,6 +16119,8 @@
     "generator"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -16130,6 +16174,8 @@
     "induced voltage"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -16179,6 +16225,8 @@
     "relative movement"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -16969,6 +17017,8 @@
     "current"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -17822,6 +17872,8 @@
     "uniform field"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -17872,6 +17924,8 @@
     "field lines"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -18646,6 +18700,8 @@
     "current"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -20564,6 +20620,8 @@
     "heating"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -21614,6 +21672,8 @@
     "secondary coil"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -21670,6 +21730,8 @@
     "step-up transformer"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -22684,6 +22746,8 @@
     "current"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",

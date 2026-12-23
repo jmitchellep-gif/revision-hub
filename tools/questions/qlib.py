@@ -83,8 +83,8 @@ def spot(id, spec, level, stem, lines, wrong, options, fb, kt, carried=None, kee
     practice=True: Spot the error practice set only (never in a Star check)."""
     d = dict(id=id, star=_star(id), spec=spec, type="spot", level=level, stem="Spot the error. " + stem, lines=lines, wrong=wrong,
              fix={"q": "What should that line say?", "options": options}, feedback=fb, key_terms=kt)
-    if practice:
-        d["use"] = ["practice"]
+    if practice:   # Spot the error worked answers join the Star checks (John, 23 Dec: no separate section)
+        d["use"] = ["check", "fix", "practice"]
     if carried:
         d["carried"] = carried
     if keep_values:

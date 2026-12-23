@@ -3337,6 +3337,8 @@
     "unit conversion"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -3390,6 +3392,8 @@
     "rearranging"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -3444,6 +3448,8 @@
     "volume"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -3501,6 +3507,8 @@
     "unit conversion"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -6026,6 +6034,8 @@
     "mass"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -6076,6 +6086,8 @@
     "measuring cylinder"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -6125,6 +6137,8 @@
     "volume"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -6175,6 +6189,8 @@
     "density"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -8477,6 +8493,8 @@
     "rearranging"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -8531,6 +8549,8 @@
     "unit conversion"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -8583,6 +8603,8 @@
     "unit conversion"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -8640,6 +8662,8 @@
     "area"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -11644,6 +11668,8 @@
     "gravitational field strength"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -11699,6 +11725,8 @@
     "unit conversion"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -11751,6 +11779,8 @@
     "depth"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -11804,6 +11834,8 @@
     "depth"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -14666,6 +14698,8 @@
     "gas pressure"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -14715,6 +14749,8 @@
     "force"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -14765,6 +14801,8 @@
     "area"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -14814,6 +14852,8 @@
     "collisions"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -15641,6 +15681,8 @@
     "kelvin"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -17178,6 +17220,8 @@
     "Celsius"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -17231,6 +17275,8 @@
     "temperature change"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -17283,6 +17329,8 @@
     "Celsius"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -18674,6 +18722,8 @@
     "average speed"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -18723,6 +18773,8 @@
     "kinetic energy"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -20457,6 +20509,8 @@
     "proportional"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -20512,6 +20566,8 @@
     "kelvin"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -21317,6 +21373,8 @@
     "volume"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -22223,6 +22281,8 @@
     "kelvin"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -23265,6 +23325,8 @@
     "volume"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -23314,6 +23376,8 @@
     "volume"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -23796,6 +23860,8 @@
     "kinetic energy"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -24477,6 +24543,8 @@
     "change of state"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -25209,6 +25277,8 @@
     "particles"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -26425,6 +26495,8 @@
     "change of state"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -28812,6 +28884,8 @@
     "temperature change"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -28864,6 +28938,8 @@
     "change in thermal energy"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -28920,6 +28996,8 @@
     "unit conversion"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -29779,6 +29857,8 @@
     "practical"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",

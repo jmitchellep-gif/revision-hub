@@ -2509,6 +2509,8 @@
     "Milky Way"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -2558,6 +2560,8 @@
     "star"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -2607,6 +2611,8 @@
     "galaxy"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -2656,6 +2662,8 @@
     "universe"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -5887,6 +5895,8 @@
     "gravitational field strength"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -5939,6 +5949,8 @@
     "gravitational field strength"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -5993,6 +6005,8 @@
     "radius"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -6042,6 +6056,8 @@
     "mass"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -7223,6 +7239,8 @@
     "artificial satellite"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -7272,6 +7290,8 @@
     "gravitational force"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -10304,6 +10324,8 @@
     "elliptical"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -10354,6 +10376,8 @@
     "gravitational force"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -14314,6 +14338,8 @@
     "orbital radius"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -14368,6 +14394,8 @@
     "unit conversion"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -14422,6 +14450,8 @@
     "unit conversion"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -14474,6 +14504,8 @@
     "rearranging"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -15310,6 +15342,8 @@
     "kelvin"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -17193,6 +17227,8 @@
     "colour"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -17242,6 +17278,8 @@
     "colour"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -17294,6 +17332,8 @@
     "red giant"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -18735,6 +18775,8 @@
     "main sequence"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -18784,6 +18826,8 @@
     "white dwarf"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -19928,6 +19972,8 @@
     "black hole"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -19977,6 +20023,8 @@
     "supernova"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -20982,6 +21030,8 @@
     "standard distance"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -21032,6 +21082,8 @@
     "standard distance"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -22458,6 +22510,8 @@
     "absolute magnitude"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -22508,6 +22562,8 @@
     "red giant"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -23276,6 +23332,8 @@
     "frequency"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -24678,6 +24736,8 @@
     "speed of light"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -24735,6 +24795,8 @@
     "speed of light"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -24787,6 +24849,8 @@
     "reference wavelength"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -26413,6 +26477,8 @@
     "Big Bang"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -26464,6 +26530,8 @@
     "cooling"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -27418,6 +27486,8 @@
     "wavelength"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -28440,6 +28510,8 @@
     "expanding"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",

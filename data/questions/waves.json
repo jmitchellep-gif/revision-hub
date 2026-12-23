@@ -1154,6 +1154,8 @@
     "rarefaction"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -4349,6 +4351,8 @@
     "trough"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -4403,6 +4407,8 @@
     "wavelength"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -4804,6 +4810,8 @@
     "matter"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -6303,6 +6311,8 @@
     "units"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -6357,6 +6367,8 @@
     "time period"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -8192,6 +8204,8 @@
     "millisecond"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -10140,6 +10154,8 @@
     "sound"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -11391,6 +11407,8 @@
     "wave speed"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -11443,6 +11461,8 @@
     "frequency"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -12288,6 +12308,8 @@
     "refraction"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -12337,6 +12359,8 @@
     "reflection"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -13083,6 +13107,8 @@
     "speed"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -13132,6 +13158,8 @@
     "longitudinal"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -14374,6 +14402,8 @@
     "frequency"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -14423,6 +14453,8 @@
     "frequency"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -15670,6 +15702,8 @@
     "cooking"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -15724,6 +15758,8 @@
     "satellite"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -17709,6 +17745,8 @@
     "skin burns"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -17763,6 +17801,8 @@
     "shielding"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -18176,6 +18216,8 @@
     "longitudinal"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -18709,6 +18751,8 @@
     "normal"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -19471,6 +19515,8 @@
     "ray diagram"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -20336,6 +20382,8 @@
     "sound"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -21035,6 +21083,8 @@
     "normal"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -21085,6 +21135,8 @@
     "normal"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -22187,6 +22239,8 @@
     "refractive index"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -22524,7 +22578,8 @@
    "not_with": [
     "S28-20",
     "S28-21",
-    "S28-23"
+    "S28-23",
+    "S28-63"
    ],
    "accept_if": [
     [
@@ -22898,6 +22953,8 @@
     "refractive index"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -23061,7 +23118,9 @@
     "S29-10",
     "S29-15",
     "S29-21",
-    "S29-22"
+    "S29-22",
+    "S29-61",
+    "S29-64"
    ]
   },
   {
@@ -23536,7 +23595,8 @@
     "S29-03",
     "S29-04",
     "S29-05",
-    "S29-11"
+    "S29-11",
+    "S29-61"
    ]
   },
   {
@@ -23733,6 +23793,8 @@
     "total internal reflection"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -23783,6 +23845,8 @@
     "normal"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -24468,6 +24532,8 @@
     "angle of refraction"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -25235,6 +25301,8 @@
     "normal"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -27309,6 +27377,8 @@
     "frequency"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -29457,6 +29527,8 @@
     "speed of sound"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -29511,6 +29583,8 @@
     "reaction time"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",
@@ -29562,6 +29636,8 @@
     "reaction time"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -30732,6 +30808,8 @@
     "oscilloscope"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -32720,6 +32798,8 @@
     "frequency"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -32778,6 +32858,8 @@
     "frequency"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -35302,6 +35384,8 @@
     "pitch"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original",

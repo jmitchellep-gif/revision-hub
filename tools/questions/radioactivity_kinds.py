@@ -77,7 +77,7 @@ K(DEF, ["S51-09", "S51-15", "S51-16", "S51-61"])
 misc("S51-83", "P7.3", 2, "A student compares atoms of carbon-12 and carbon-14.",
      ["Carbon-12 and carbon-14 are both carbon, so both have 6 protons.",
       "The mass number of carbon-14 is 2 more than that of carbon-12.",
-      "So a carbon-14 atom has 2 more electrons than a carbon-12 atom.",
+      "So carbon-14 has 2 more electrons than carbon-12.",
       "So carbon-14 atoms have a negative charge."], 2,
      [o("It has no extra electrons, as the mass number counts only protons and neutrons.", True),
       o("It has no extra electrons, as extra electrons would make it a different element.",

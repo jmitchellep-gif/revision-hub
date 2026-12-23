@@ -665,6 +665,8 @@
     "d.c."
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -990,6 +992,8 @@
     "rate of flow of charge"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -2181,6 +2185,8 @@
     "current"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -2557,6 +2563,8 @@
     "current"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -3389,6 +3397,8 @@
     "coulomb"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -5414,6 +5424,8 @@
     "energy"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -5471,6 +5483,8 @@
     "voltage"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -5523,6 +5537,8 @@
     "joule"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -6149,6 +6165,8 @@
     "current"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -7491,6 +7509,8 @@
     "kilohm"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -7540,6 +7560,8 @@
     "resistance"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -7596,6 +7618,8 @@
     "resistance"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -9939,6 +9963,8 @@
     "filament lamp"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -9995,6 +10021,8 @@
     "resistance"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -10050,6 +10078,8 @@
     "parallel"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -10105,6 +10135,8 @@
     "directly proportional"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -12250,6 +12282,8 @@
     "resistance"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -12302,6 +12336,8 @@
     "temperature"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "source": "original"
@@ -12352,6 +12388,8 @@
     "resistance"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -12407,6 +12445,8 @@
     "resistance"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -12982,6 +13022,8 @@
     "current"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -14512,6 +14554,8 @@
     "voltage"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -14564,6 +14608,8 @@
     "voltage"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -14623,6 +14669,8 @@
     "total resistance"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -15065,6 +15113,8 @@
     "switch"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -15793,6 +15843,8 @@
     "current"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -15844,6 +15896,8 @@
     "charge"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -16670,6 +16724,8 @@
     "voltage"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -17256,6 +17312,8 @@
     "resistance"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -18248,6 +18306,8 @@
     "fuse"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -18305,6 +18365,8 @@
     "current"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -19186,6 +19248,8 @@
     "time"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -21362,6 +21426,8 @@
     "live wire"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -21417,6 +21483,8 @@
     "earth wire"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -21471,6 +21539,8 @@
     "circuit breaker"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -21525,6 +21595,8 @@
     "fuse"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -23094,6 +23166,8 @@
     "friction"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -23147,6 +23221,8 @@
     "anomalous result"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "carried": [
@@ -24178,6 +24254,8 @@
     "friction"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -24237,6 +24315,8 @@
     "proton"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -25615,6 +25695,8 @@
     "like charges"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -26349,6 +26431,8 @@
     "earth"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -26402,6 +26486,8 @@
     "friction"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -26455,6 +26541,8 @@
     "like charges"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -27350,6 +27438,8 @@
     "earthing"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -28487,6 +28577,8 @@
     "attract"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -28542,6 +28634,8 @@
     "electrostatic force"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
@@ -28596,6 +28690,8 @@
     "attract"
    ],
    "use": [
+    "check",
+    "fix",
     "practice"
    ],
    "not_with": [
