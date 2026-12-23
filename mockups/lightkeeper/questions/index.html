@@ -289,6 +289,8 @@ function fmtNum(x, sf){
 }
 // An equation never breaks across lines (John: "any equations always must be on one line"): every space next to an operator,
 // or one word from one, is kept, and each such run is set in one unbreakable span. A sentence end still lets a line break.
+/** A Check's mark, with the answer as saved (docs/hub.md, "Answers": the option chosen or the number typed, never words). */
+function keepResult(ok, it, resp){ var c = state.check; c.results.push(ok); (c.answers = c.answers || [])[c.results.length - 1] = M.savedAnswer(it, resp); }
 var OPS = /^[=+−×÷→≈<>≤≥-]$/;
 function glueEq(s){
   if (/\n/.test(s)) return s.split("\n").map(glueEq).join("\n");
@@ -638,12 +640,12 @@ document.addEventListener("click", function(e){
   if (f === "line" && state.part[key] === 2) return;
   if (f === "line"){ state.resp[key] = {line: i, fix: (r || {}).fix}; }
   if (f === "fix"){ state.resp[key] = {line: (r || {}).line, fix: i}; }
-  if (el.dataset.act === "check"){ readInputs(card, key, it); if (it.type === "typed" && !String(state.resp[key] || "").trim()) return; if (it.type === "numeric" && !String((state.resp[key] || {}).value || "").trim()) return; state.done[key] = M.markItem(it, state.vi[key] || 0, state.resp[key]); if (state.check && !state.done[key].suggest) state.check.results.push(state.done[key].ok); }
+  if (el.dataset.act === "check"){ readInputs(card, key, it); if (it.type === "typed" && !String(state.resp[key] || "").trim()) return; if (it.type === "numeric" && !String((state.resp[key] || {}).value || "").trim()) return; state.done[key] = M.markItem(it, state.vi[key] || 0, state.resp[key]); if (state.check && !state.done[key].suggest) keepResult(state.done[key].ok, it, state.resp[key]); }
   if (el.dataset.act === "part2") state.part[key] = 2;
   if (el.dataset.act === "yes" || el.dataset.act === "no"){
     var sg = state.done[key].suggest, yes = el.dataset.act === "yes";
     state.done[key] = yes ? {ok: true, matched: sg, why: ["Marked right. It's spelled " + sg + "."]} : {ok: false};
-    if (state.check) state.check.results.push(yes);
+    if (state.check) keepResult(yes, it, state.resp[key]);
   }
   if (el.dataset.act === "nextcard"){ var nx = card.nextElementSibling; while (nx && !nx.dataset.id) nx = nx.nextElementSibling; if (nx) nx.scrollIntoView({block: "start"}); return; }
   if (el.dataset.act === "again"){ delete state.done[key]; delete state.resp[key]; Object.keys(order).forEach(function(k){ if (k.indexOf(key) === 0 && /^(one|multi|fix|t\d|c\d)$/.test(k.slice(key.length))) delete order[k]; }); delete state.part[key]; state.vi[key] = (state.vi[key] || 0) + 1; }
@@ -760,7 +762,7 @@ function renderCheck(){
     var hub = function(){ return window.COSMOS_HUB ? COSMOS_HUB.read().state[state.star] : null; }, was = c.saved ? null : hub();
     if (!c.saved){ c.saved = true; // the star page lists it under "Your evidence" (this browser only, demo data)
       try { var d = new Date(), all = JSON.parse(LK_JOIN(localStorage.getItem(SAVE))) || [];
-        all.push({star: state.star, kind: "Star check", got: right, of: n, miss: missed, stop: stop, t: d.getTime(), asked: c.results.slice(0, 40).map(function(ok, i){ var q = c.list[i]; return [q.item.id + (q.item.variants && q.item.variants.length > 1 ? '#' + (q.variant || 0) : ''), ok ? 1 : 0]; }), date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
+        all.push({star: state.star, kind: "Star check", got: right, of: n, miss: missed, stop: stop, t: d.getTime(), asked: c.results.slice(0, 40).map(function(ok, i){ var q = c.list[i]; var e = [q.item.id + (q.item.variants && q.item.variants.length > 1 ? '#' + (q.variant || 0) : ''), ok ? 1 : 0], an = (c.answers || [])[i]; if (an != null) e.push(an); return e; }), date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
         localStorage.setItem(SAVE, JSON.stringify(all)); } catch (e) {} }
     if (!c.head) c.head = resultHead(was, hub(), right, n, stop);
     h += '<p class="big">' + c.head + '</p><p>' + (stop ? 'Stopped after ' + c.results.length + ' of ' + n + ' questions, as a pass was out of reach. ' + right + ' right.' : right + ' of ' + n + ' right.') + '</p>';

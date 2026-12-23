@@ -199,6 +199,13 @@ for (const f of files) {
 // calculation order (John, 22 Dec): formula, substitute, rearrange, answer; never a rearranged symbolic formula
 (function(){ const r = require("child_process").spawnSync("python3", [require("path").join(__dirname, "check-calc-order.py")], {encoding: "utf8"});
   r.status === 0 ? pass++ : bad("calculation order", (r.stdout || r.stderr).split("\n").slice(0, 5).join("; ")); })();
+// saved answers (docs/hub.md "Answers"): the option or number only, in data-file numbering; nothing for skips or words
+(function(){ const S = (type, r) => M.savedAnswer({type}, r);
+  const want = [["mcq", 2, "2"], ["multi", [3, 0], "0,3"], ["twotier", [1, null], "1,-"], ["columns", [0, 2, 1], "0,2,1"], ["order", [2, 0, 1], "2,0,1"],
+    ["spot", {line: 2, fix: 1}, "L2 F1"], ["spot", {line: 2}, "L2"], ["spot", {line: null, fix: 1}, null], ["numeric", {value: "0.25", unit: "m/s"}, "0.25 m/s"],
+    ["numeric", {value: "about five"}, null], ["nuclide", {A: "4", Z: "2"}, "4/2"], ["typed", "half-life 5", null], ["mcq", null, null], ["multi", [], null]];
+  const off = want.filter(([t, r, w]) => S(t, r) !== w);
+  off.length ? bad("saved answers", off.map(x => x[0] + " " + JSON.stringify(x[1])).join("; ")) : pass++; })();
 // put in order: right only when every place is right; other orders physics allows can be listed in accept
 (function(){ const it = {type: "order", statements: [{t: "a"}, {t: "b"}, {t: "c"}]}, it2 = Object.assign({}, it, {accept: [[0, 1, 2], [1, 0, 2]]});
   const ok = (x, r) => M.markItem(x, 0, r).ok;

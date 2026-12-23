@@ -256,6 +256,36 @@
     return { ok: lineOk && !!(f && f.ok), lineOk: lineOk, fixOk: !!(f && f.ok), why: f && f.why };
   }
 
+  /**
+   * The answer as saved with a result (docs/hub.md, "Answers"): the option chosen or the number typed, never words.
+   * Options, statements and lines are numbered from 0 in the data file's order, never the shuffled order on screen,
+   * so a number always means the same option. Returns null for nothing to save: skipped, typed words, "I don't know".
+   */
+  function savedAnswer(item, resp) {
+    if (!item || resp == null || resp === "") return null;
+    var n = function (x) { return x == null || x === "" || isNaN(+x) ? null : String(+x); };
+    var list = function (a, gap) { if (!Array.isArray(a) || !a.length) return null; var o = a.map(function (x) { return n(x) == null ? gap : n(x); }); return o.every(function (x) { return x === gap; }) ? null : o.join(","); };
+    var out = null;
+    switch (item.type) {
+      case "mcq": out = n(resp); break;
+      case "multi": out = Array.isArray(resp) && resp.length ? resp.filter(function (x) { return n(x) != null; }).map(Number).sort(function (a, b) { return a - b; }).join(",") || null : null; break;
+      case "twotier": case "columns": out = list(resp, "-"); break;
+      case "order": out = list(resp, "-"); break;
+      case "spot":
+        if (typeof resp !== "object" || n(resp.line) == null) return null;           // "I don't know" at the line: nothing
+        out = "L" + n(resp.line) + (n(resp.fix) != null ? " F" + n(resp.fix) : ""); break;   // the diagnostic asks for the line only
+      case "numeric":
+        var v = String(resp.value == null ? "" : resp.value).trim(), u = String(resp.unit == null ? "" : resp.unit).trim();
+        out = v ? v + (u ? " " + u : "") : null; break;
+      case "nuclide":
+        var A = String(resp.A == null ? "" : resp.A).trim(), Z = String(resp.Z == null ? "" : resp.Z).trim();
+        out = A || Z ? A + "/" + Z : null; break;
+      default: return null;                                                           // typed words are never saved
+    }
+    // the same test the Sheet's script uses: a digit, 24 characters or fewer, at most 5 letters
+    if (!out || !/\d/.test(out) || out.length > 24 || (out.match(/\p{L}/gu) || []).length > 5) return null;
+    return out;
+  }
   function markItem(item, vi, resp) {
     switch (item.type) {
       case "mcq": return markMcq(item, resp);
@@ -448,7 +478,7 @@
     return 100 * (right + n - results.length) < pct * n;
   }
 
-  var api = { soundKey: soundKey, phraseKey: phraseKey, soundSuggest: soundSuggest, CONFUSABLE: CONFUSABLE, NOT_A_SLIP: NOT_A_SLIP, fill: fill, variantOf: variantOf, normText: normText, lev: lev, markTyped: markTyped,
+  var api = { savedAnswer: savedAnswer, soundKey: soundKey, phraseKey: phraseKey, soundSuggest: soundSuggest, CONFUSABLE: CONFUSABLE, NOT_A_SLIP: NOT_A_SLIP, fill: fill, variantOf: variantOf, normText: normText, lev: lev, markTyped: markTyped,
               parseNumber: parseNumber, sigFigs: sigFigs, markNumeric: markNumeric, markItem: markItem, markOrder: markOrder, MISS_WAIT_DAYS: MISS_WAIT_DAYS, kindOf: kindOf, history: history, missedDue: missedDue, comeback: comeback, comebacks: comebacks, improveSet: improveSet,
               buildCheck: buildCheck, shuffle: shuffle, shouldStop: shouldStop };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LKMark = api;
