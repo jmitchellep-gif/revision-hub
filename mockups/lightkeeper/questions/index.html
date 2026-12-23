@@ -470,11 +470,11 @@ function markingLine(it){
     return "Marked: " + t + "; " + u + (it.sf ? "; must be " + it.sf + " s.f." : "") + ".";
   }
   if (it.type === "typed") return "Marked: case, spaces and punctuation ignored; small spelling slips allowed; not-accepted list checked first.";
-  if (it.type === "twotier") return "Marked: both parts must be right. Part 2 appears only after part 1 is locked, and its reasons point to different part-1 answers.";
+  if (it.type === "twotier") return "Marked: both parts must be right. Part 2 appears once part 1 is answered, and its reasons point to different part-1 answers.";
   if (it.type === "multi") return "Marked: every right answer ticked and nothing else" + (it.pick === "all" ? " (the number of right answers is not given)." : ".");
   if (it.type === "columns") return "Marked: one pick in each column; every column must be right. Options shuffled in each column.";
   if (it.type === "nuclide") return "Marked: both numbers must be exact whole numbers.";
-  if (it.type === "spot") return "Marked: the right line and the right correction. The line is locked before the corrections appear.";
+  if (it.type === "spot") return "Marked: the right line and the right correction. The line is checked first, then everyone corrects the line that is really wrong.";
   return "Marked: options shuffled each time.";
 }
 
@@ -559,9 +559,9 @@ function tryCard(it, key, opts){
   if (it.type === "mcq") h += choices(it.options, key, false, "one");
   // the stem nearly always says "Choose all that apply." already; say it only where it doesn't
   if (it.type === "multi") h += (/\bchoose\b/i.test(it.stem) ? '' : '<p class="qn">' + (it.pick === "all" ? 'Choose all that apply.' : 'Choose ' + ({2: 'two', 3: 'three'}[it.pick] || it.pick) + '.') + '</p>') + choices(it.options, key, true, "multi");
-  // Part 2 appears only once part 1 is locked, so its reasons can't be used to answer part 1.
-  var p2 = it.type === "twotier" && (state.part[key] === 2 || res);
-  if (it.type === "twotier") h += '<div class="tier"><b>' + rich(it.tier1.q, v) + '</b>' + (p2 ? choices(it.tier1.options, key, false, "t1").replace(/<button /g, '<button disabled ') : choices(it.tier1.options, key, false, "t1")) + '</div>' + (p2 ? '<div class="tier"><b>' + rich(it.tier2.q, v) + '</b>' + choices(it.tier2.options, key, false, "t2") + '</div>' : '');
+  // The reasons show as soon as the first part is answered, and the first answer can still be changed until Check (John, 24 Dec)
+  var p2 = it.type === "twotier" && (res || (r && r[0] != null));
+  if (it.type === "twotier") h += '<div class="tier"><b>' + rich(it.tier1.q, v) + '</b>' + choices(it.tier1.options, key, false, "t1") + '</div>' + (p2 ? '<div class="tier"><b>' + rich(it.tier2.q, v) + '</b>' + choices(it.tier2.options, key, false, "t2") + '</div>' : '');
   if (it.type === "columns") h += '<div class="' + colsClass(it) + '">' + it.columns.map(function(c, k){ return '<div><b>' + rich(c.q, v) + '</b><div>' + choices(c.options, key, false, "c" + k) + '</div></div>'; }).join('') + '</div>';
   if (it.type === "nuclide"){
     var nr = r || {};
@@ -580,19 +580,18 @@ function tryCard(it, key, opts){
     var locked = state.part[key] === 2 || res;
     h += '<p class="ask" data-check="question">' + (it.kind === "Spot the misconception" ? 'In which line does the misconception first appear?' : 'In which line was the error made?') + '</p><ol class="lines work' + (it.kind === "Spot the misconception" ? ' mc' : '') + (locked ? '' : ' pick') + '">' + it.lines.map(function(l, i){
       var cls = sr.line === i ? 'on' : '', carried = (it.carried || []).indexOf(i) >= 0;
-      if (res){   // a tick only where the student was right; a cross only on a line they picked that was wrong (John, 22 Dec)
+      if (locked){   // once the line is checked: a tick only where the student was right, a cross only on a line they picked that was wrong (John, 22 Dec)
         if (i === it.wrong) cls = sr.line === i ? 'found' : 'truth';
         else cls = (sr.line === i ? 'nope' : '') + (carried ? ' carry' : '');
       }
       return '<li class="' + cls + '" data-f="line" data-i="' + i + '">' + workLine(l, v) + '</li>';
     }).join('') + '</ol>';
-    // The correction options would show which line is wrong, so they appear only once the line is locked.
+    // The line is marked first and the line that is really wrong is shown; then everyone corrects that line.
     if (locked) h += '<div class="tier"><b>' + rich(it.fix.q, v) + '</b>' + choices(it.fix.options, key, false, "fix") + '</div>';
   }
   if (it.type === "order") h += orderBlock(it, key, v, r, res);
   if (!res && it.type === "order") h += '<div class="acts"><button class="btn main" data-act="check"' + (r && r.filter(function(x){ return x != null; }).length === it.statements.length ? '' : ' disabled') + '>Check</button></div>';
-  else if (!res && it.type === "spot" && state.part[key] !== 2) h += '<div class="acts"><button class="btn main" data-act="part2"' + (r && r.line != null ? '' : ' disabled') + '>Next part</button></div>';
-  else if (!res && it.type === "twotier" && !p2) h += '<div class="acts"><button class="btn main" data-act="part2"' + (r && r[0] != null ? '' : ' disabled') + '>Next part</button></div>';
+  else if (!res && it.type === "spot" && state.part[key] !== 2) h += '<div class="acts"><button class="btn main" data-act="part2"' + (r && r.line != null ? '' : ' disabled') + '>Check</button></div>';
   else if (!res) h += '<div class="acts"><button class="btn main" data-act="check"' + (needsPick(it, r) ? ' disabled' : '') + '>Check</button></div>';
   else if (res.suggest) {
     h += '<div class="res"><span class="rt">Did you mean <i>' + esc(res.suggest) + '</i>?</span><div class="acts"><button class="btn main" data-act="yes">Yes</button><button class="btn" data-act="no">No</button></div></div>';
