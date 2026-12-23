@@ -9,7 +9,7 @@ Thu 24 Dec 2026. Facts for the redesign John handed to you. It proposes no layou
 > "It's not kind of quite enough just to have percentages, maybe."
 
 - It must be clear what each figure stands for. He couldn't tell whether the percentage meant quizzes or stars.
-- Average grade in exams, and predicted grade.
+- Average grade in exams, and predicted grade. He has since said the predicted grade is the target grade, so there is one grade here, called the target grade.
 - Class average for each topic: "probably valuable".
 - "How much has actually been done": "a useful metric".
 - Averages for the "core topics", "alongside our content topics". We read this as the four core skills: Calculations, Data and graphs, Practical, Exam technique. Not confirmed.
@@ -26,7 +26,7 @@ Thu 24 Dec 2026. Facts for the redesign John handed to you. It proposes no layou
 | **Marks in a teacher's exam** | Yes, once a teacher enters them | Marks for each question part, with the exam's name and date. The teacher view gets them split by key idea, and a part that tests two key ideas counts in both, so **adding those up doesn't give the exam total**. The real total has to be added to the hub first |
 | **Grade in an exam** | Not saved. It can be estimated | We have Pearson's published grade boundaries, averaged as percentages. The website uses them for papers of 30 marks or more and calls the result an estimate |
 | **Average grade in exams** | No | Grades can't be averaged fairly. **Suggested:** average the marks as a percentage, then turn that into one estimated grade, next to the list of exams |
-| **Predicted grade** | **No source at all** | See section 3 |
+| **Target grade** (John's "predicted grade") | Yes, once the student sets it | One grade, entered by the student or imported. Importing isn't built yet |
 | **How much has been done** | Partly | We can count key ideas tried out of the total, answers given, and days since last work. We **don't save time spent** or what was only read |
 | **Core skills** | Hardly any | Learning and test results are saved for each skill point, separately from the topics. Only one lesson exists so far, "Read the scale" in Data and graphs. The other three skills would be empty |
 
@@ -36,7 +36,7 @@ Thu 24 Dec 2026. Facts for the redesign John handed to you. It proposes no layou
 
 ## 3. Open questions for John
 
-1. **Settled by John, 24 Dec:** the predicted grade is the same thing as the target grade, so there is only one. The student enters it, or it is imported. Keep it clearly different from an *estimated* exam grade. Wherever this sheet says "predicted grade", leave it out.
+1. **Settled by John, 24 Dec:** the predicted grade is the same thing as the target grade, so there is only one. The student enters it, or it is imported. Keep it clearly different from an *estimated* exam grade.
 2. **Does "core topics" mean the four core skills?**
 
 ## 4. Rules John has already set
@@ -59,13 +59,13 @@ Thu 24 Dec 2026. Facts for the redesign John handed to you. It proposes no layou
 | Nothing yet | A dash, never 0% |
 | Newest work over 28 days old | A small clock |
 | Teacher's marks but no website work | "Test marks only, no website work yet" |
-| No exam entered, no predicted grade, or a core skill with no lessons yet | **Not designed.** At first this will be most students |
+| No exam entered, no target grade set, or a core skill with no lessons yet | **Not designed.** At first this will be most students |
 
 ## 6. Sizes and amounts
 
 - Classes of up to about 25, and a teacher with several classes. Up to 8 topics, plus the 4 core skills.
 - Laptops 1470, 1280 and 1180 wide, with about 700 px of height. Phones 390 wide.
-- The table already uses the full width beside the panel at 1180. Four skill columns, a grade and a predicted grade won't fit there as well, so something has to move, group or open.
+- The table already uses the full width beside the panel at 1180. Four skill columns, an exam grade and a target grade won't fit there as well, so something has to move, group or open.
 
 ## 7. What exists now
 
