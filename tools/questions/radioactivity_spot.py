@@ -1,11 +1,12 @@
-# Spot the error PRACTICE set for Radioactivity (separate from the Star check pool).
-# use=["practice"]: buildCheck only draws items whose use includes "check", so these never appear in a Star check.
+# Spot the error set for Radioactivity, ids Sxx-61..64.
+# John, 23 Dec: Spot the error is not its own section, so these are Star check items too: use=["check", "fix", "practice"]
+# ("practice" kept so anything that still reads it keeps working).
 # Exec'd by build_radioactivity.py after the other item files (shares o() and add()).
 # Rules (John, 16 Dec): ask for the FIRST mistake ("In which line was the error made?"); later knock-on lines go in carried;
 # working laid out as students should, equals signs lined up; X for every nucleus in isotope items.
 
 def sp(id, spec, level, stem, lines, wrong, options, fb, kt, carried=None, keep_values=False):
-    d = dict(id=id, star=id[:3], spec=spec, type="spot", level=level, use=["practice"], stem="Spot the error. " + stem, lines=lines,
+    d = dict(id=id, star=id[:3], spec=spec, type="spot", level=level, use=["check", "fix", "practice"], stem="Spot the error. " + stem, lines=lines,
              wrong=wrong, fix={"q": "What should that line say?", "options": options}, feedback=fb, key_terms=kt)
     if carried:
         d["carried"] = carried
@@ -136,7 +137,7 @@ sp("S55-62", "P7.12", 1, "A student defines half-life.",
    [o("It is the time taken for the activity of a sample to halve.", True), o("It is the time taken for the mass of a sample to halve.", why="Examiners don't credit the mass of the sample: it hardly changes, because decayed nuclei become daughter nuclei, which are still there."),
     o("It is the time taken for the energy of the radiation to halve.", why="Half-life is about how many decays happen each second (the activity), not the energy of the radiation."),
     o("It is the time taken for the mass of each nucleus to halve.", why="A nucleus decays all at once, at a random moment. Half-life is about the activity of a large number of nuclei.")],
-   "Half-life is the time taken for the activity (count rate) of a sample to halve.", ["half-life", "activity"])
+   "Half-life is the time taken for the activity of a sample to halve.", ["half-life", "activity"])
 sp("S55-63", "P7.13", 3, "A student uses a graph of activity against time to find the half-life.",
    ["Activity at the start = 800 Bq", "The curve reaches 200 Bq at 60 s.", "So the half-life = 60 s", "So after 120 s the activity will be 100 Bq."], 2,
    [o("So the half-life = 30 s", True), o("So the half-life = 15 s", why="800 → 400 → 200 is two halvings, not four. Two half-lives take 60 s."),

@@ -245,7 +245,7 @@ add(id="S51-11", star=S, spec="P7.2", type="typed", level=1,
 # ---- P7.3
 add(id="S51-12", star=S, spec="P7.3", type="mcq", level=1,
     stem="What are isotopes?",
-    options=[o("Atoms with the same number of protons but different numbers of neutrons", True),
+    options=[o("Atoms with the same number of protons but a different number of neutrons", True),
              o("Atoms with the same number of neutrons but different numbers of protons", why="Different numbers of protons means different elements."),
              o("Atoms with the same number of protons but different numbers of electrons", why="Different numbers of electrons make ions, not isotopes."),
              o("Atoms with the same mass number but different numbers of protons", why="Nuclei with different numbers of protons are different elements, even if their mass numbers match.")],
@@ -495,7 +495,7 @@ add(id="S55-08", star=S, spec="P7.12", type="typed", level=2,
     accept=list(HL_ACCEPT), reject=list(HL_REJECT), reject_why=dict(HL_RW),
     accept_if=HL_ACCEPT_IF, reject_words=HL_REJECT_WORDS,
     tests={"right": list(HL_RIGHT), "wrong": list(HL_WRONG)},
-    feedback="Half-life is the time taken for the activity (count rate) of a sample to halve. 'Mass' or 'amount' is not precise enough to earn the mark.",
+    feedback="Half-life is the time taken for the activity of a sample to halve. 'Mass' or 'amount' is not precise enough to earn the mark.",
     model="activity",
     key_terms=["half-life", "activity", "undecayed nuclei"])
 
@@ -706,6 +706,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivit
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivity_more2.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivity_spot.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivity_samples.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivity_kinds.py"), encoding="utf-8").read())
 
 # Items whose text shows another's answer (outside review, 22 Dec): never in one check. Both directions are checked by the engine.
 EXTRA_NOT_WITH = {

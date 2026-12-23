@@ -673,7 +673,7 @@
  {
   "term": "isotope",
   "spec": "P7.3",
-  "say": "Atoms with the same number of protons but different numbers of neutrons.",
+  "say": "Atoms with the same number of protons but a different number of neutrons.",
   "marks": [
    "same number of protons",
    "different number of neutrons"
@@ -833,7 +833,7 @@
  {
   "term": "half-life",
   "spec": "P7.12",
-  "say": "The time taken for the activity (count rate) of a sample to halve.",
+  "say": "The time taken for the activity of a sample to halve.",
   "marks": [
    "time taken",
    "for the (radio)activity to halve, or for half of the (radioactive) nuclei to decay"

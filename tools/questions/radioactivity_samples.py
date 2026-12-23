@@ -9,7 +9,7 @@ SAMPLE = {"use": ["sample"]}
 # 1. Definition: choose the one that would score
 add(id="S51-71", star="S51", spec="P7.3", type="mcq", level=1, kind="Definition", **SAMPLE,
     stem="Which definition of isotopes would score both marks?",
-    options=[o("Atoms with the same number of protons but different numbers of neutrons.", True),
+    options=[o("Atoms with the same number of protons but a different number of neutrons.", True),
              o("Atoms with the same number of neutrons but different numbers of protons.",
                why="The number of protons fixes the element. Change it and you have a different element, not an isotope."),
              o("Atoms with the same number of protons but different numbers of electrons.",
@@ -23,7 +23,7 @@ add(id="S51-71", star="S51", spec="P7.3", type="mcq", level=1, kind="Definition"
 typed("S55-71", "P7.12", 1,
       "Complete the definition. The half-life of a radioactive isotope is the time taken for the ________ of a sample to fall to half its starting value.",
       "", list(HL_ACCEPT), list(HL_REJECT), list(HL_RIGHT), list(HL_WRONG),
-      "Half-life is the time taken for the activity (count rate) of a sample to halve. It halves again in the next half-life: a quarter is left after two.",
+      "Half-life is the time taken for the activity of a sample to halve. It halves again in the next half-life: a quarter is left after two.",
       ["half-life", "activity"], rw=dict(HL_RW))
 # same accept/reject behaviour as S55-08 (HL_* in build_radioactivity.py)
 items[-1].update(accept_if=HL_ACCEPT_IF, reject_words=HL_REJECT_WORDS)

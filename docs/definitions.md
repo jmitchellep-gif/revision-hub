@@ -24,11 +24,11 @@
 | non-renewable energy resource | P4.19 | An energy resource that will run out, because it cannot be replaced. | Only one released paper asks for this definition. |
 | specific heat capacity | P5.12 | The energy needed to change the temperature of 1 kg of a substance by 1 °C. |  |
 | magnetically hard | P6.3 | Difficult to magnetise and difficult to demagnetise, so it keeps its magnetism. | Only one released paper asks for this definition. |
-| isotope | P7.3 | Atoms with the same number of protons but different numbers of neutrons. |  |
+| isotope | P7.3 | Atoms with the same number of protons but a different number of neutrons. |  |
 | ionising radiation | P7.4 | Radiation that removes electrons from atoms (or molecules), turning them into ions. | One scheme allowed "gaining electrons" for ionisation; a later one rejects it. We teach "removes electrons". |
 | random (decay) | P7.4 | It is not possible to know when a nucleus will decay. | Only one released paper asks for this definition. |
 | background radiation | P7.10 | Ionising radiation that is around us all the time, from sources in the environment such as rocks, radon gas and cosmic rays. |  |
-| half-life | P7.12 | The time taken for the activity (count rate) of a sample to halve. | Schemes differ on "mass": some credit the mass of the isotope, others ignore it. We teach the activity, as the examiners advise. |
+| half-life | P7.12 | The time taken for the activity of a sample to halve. | Schemes differ on "mass": some credit the mass of the isotope, others ignore it. We teach the activity, as the examiners advise. |
 | nuclear fission | P7.18 | A large nucleus splitting into two smaller (daughter) nuclei, releasing neutrons and energy. | Only one released paper asks for this definition. |
 | chain reaction | P7.20 | Neutrons released by fission are absorbed by other uranium nuclei, which then undergo fission and release more neutrons. |  |
 | galaxy | P8.2 | A large collection of billions of stars. |  |
