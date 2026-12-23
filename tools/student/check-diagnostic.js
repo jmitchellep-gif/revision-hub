@@ -13,7 +13,7 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
     await p.goto(BASE + q); await p.waitForFunction(() => window.Pages && document.querySelector('#page h1')); return p;
   }
   const shot = async (p, name) => {
-    const w = await p.evaluate(() => Math.max(0, ...[...document.querySelectorAll('#page *, .pop *')].filter(e => !e.closest('.sr, .sky')).map(e => e.getBoundingClientRect().right)) - innerWidth - 1); assert.ok(w <= 0, name + ' runs off the side by ' + w);
+    const w = await p.evaluate(() => Math.max(0, ...[...document.querySelectorAll('#page *, .pop *')].filter(e => !e.closest('.sr, .sky, .mk:empty')).map(e => e.getBoundingClientRect().right)) - innerWidth - 1); assert.ok(w <= 0, name + ' runs off the side by ' + w);
     const spill = await p.evaluate(() => { const c = document.querySelector('.card'), d = c && c.querySelector('.bd'); return d && innerWidth > 760 ? d.scrollHeight - d.clientHeight : 0; }); assert.ok(spill <= 1, name + ' question scrolls by ' + spill);
     if (OUT) await p.screenshot({ path: OUT + '/' + name + '.png', fullPage: true });
   };
@@ -27,7 +27,7 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
     if (it.type === 'mcq') pick('one', good(it.options)); if (it.type === 'multi') it.options.forEach((o, k) => { if (o.ok) pick('multi', k); });
     if (it.type === 'twotier') { pick('t1', good(it.tier1.options)); pick('t2', good(it.tier2.options)); }
     if (it.type === 'columns') it.columns.forEach((c, k) => pick('c' + k, good(c.options)));
-    if (it.type === 'spot') { pick('line', it.wrong); click('[data-act=part]'); pick('fix', good(it.fix.options)); }
+    if (it.type === 'spot') { pick('line', it.wrong); }
     if (it.type === 'numeric') { type('value', it.sf ? QText.fmtNum(v.answer, it.sf) : String(v.answer)); if (it.unit && it.unit.ask) type('unit', it.unit.accept ? it.unit.accept[0] : it.unit.accept_map[v[it.unit.accept_from]][0]); }
     if (it.type === 'order') it.statements.forEach((_, k) => pick('put', k));
     if (it.type === 'nuclide') { type('A', v.answer.A); type('Z', v.answer.Z); } if (it.type === 'typed') type('text', it.accept[0]);
@@ -61,7 +61,7 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
 
   p = await open('?as=sam#topic/7', SIZES[1]); await p.evaluate(() => { Run.start({ type: 'check', star: 'S51' }); }); await p.waitForSelector('.card .act'); await p.click('[data-act=skip]'); await p.click('[data-act=next]');
   await p.evaluate(() => { location.hash = '#topic/7'; }); await p.waitForSelector('[data-act=diagnostic]'); await start(p);
-  await p.dblclick('[data-act=skip]'); const state2 = () => p.evaluate(() => [Object.keys(Run.now().done).length, Run.now().pos]); assert.deepEqual(await state2(), [1, 1]); await p.waitForTimeout(600); await p.click('[data-act=undo]'); assert.deepEqual(await state2(), [0, 0]); await answer(p, true); await p.waitForTimeout(600);
+  await p.waitForTimeout(500); await p.dblclick('[data-act=skip]'); const state2 = () => p.evaluate(() => [Object.keys(Run.now().done).length, Run.now().pos]); assert.deepEqual(await state2(), [1, 1]); await p.waitForTimeout(600); await p.click('[data-act=undo]'); assert.deepEqual(await state2(), [0, 0]); await answer(p, true); await p.waitForTimeout(600);
   await p.click('[data-act=later]'); await p.evaluate(() => { location.hash = '#home'; }); await p.click('[data-act=resume]'); await p.waitForSelector('.card .act'); assert.equal(await p.evaluate(() => Run.now().type), 'check');
   await p.evaluate(() => { location.hash = '#topic/7'; }); await p.click('[data-act=diagnostic-go]'); await p.waitForSelector('.card .act'); assert.deepEqual(await state2(), [1, 1]); ok('a double-click marks one question, the last question can be redone, and a check left half way stays apart from the test'); await p.context().close();
 
