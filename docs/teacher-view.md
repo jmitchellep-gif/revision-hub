@@ -60,6 +60,11 @@ John said no on 22 Dec to teachers setting work ("too much teacher led", the web
 
 One overall average across topics, total stars, share automarked, core skills and lab scores (too little yet), league tables, time logged in, rewards, predicted grades.
 
+## Waiting for John's reaction to the 23 Dec version
+Ours, from the scoring change of 23 Dec. The target grade now sets how hard a student's first questions are, so the same percentage can mean different things for two students. The teacher view doesn't show that yet. Suggested, as facts only:
+- the student's target grade beside their name;
+- stretch questions right, such as "4 of 6", for an opened topic. `CosmosStars.stretch` counts them. Nothing is shown when none were tried.
+
 ## Needs building before it is real
 - A tick for each topic taught, per class.
 - A star that is already lit stays lit after a bad teacher mark, so stars never set a box's colour.
