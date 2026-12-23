@@ -37,55 +37,65 @@ const NINE_QUIZ = {
 /* Near-copies that now sit in the same quiz: a round takes at most one from each set (added to QSET) */
 const NINE_SAME = [['FS13', 'CS7', 'CS28'], ['FS20', 'CS14', 'FS26'], ['FS19', 'CS8'], ['CS10', 'CS36'], ['CS24', 'CS29', 'CS37'], ['FE7', 'CE8', 'FE11'], ['CE14', 'CE19'], ['CE11', 'CE12'],
   ['DS29', 'CS23', 'US27'], ['DS28', 'US17', 'US18'], ['PS27', 'DS36'], ['PS31', 'DS27'], ['PE17', 'PE20', 'DE16'], ['DS10', 'DS34', 'DS35'], ['DE22', 'DE23', 'DE28'],
-  ['CSN1', 'CSN2'], ['GSN1', 'GSN3'], ['GEN1', 'GEN3'], ['NSN1', 'FS28']];
+  ['CSN1', 'CSN2'], ['GSN2', 'GSN3'], ['GEN1', 'GEN3'], ['CEN1', 'CEN2'], ['CS25', 'CS26'], ['NSN1', 'FS28']];
 
 /* The new questions. [code, spec point, level (1 easier, 2 medium, 3 harder), question] */
 const NINE_NEW = (() => {
   const board = (q, a, why, hint, fig, sub) => ({kind:'board', q, a, why, hint, fig, sub});
   const pics = () => { const r = boardBg('Background radiation'); figBgIcons(r, [BGL.cosmic, BGL.medical, BGL.radon, BGL.food, BGL.rocks, BGL.nuclear], ''); };
   /* three pieces of film, each a different shade; the letters are fixed and the shades move */
+  const drawFilms = s => { const L = ['A', 'B', 'C']; const r = boardBg('Film from three badges'), w = Math.min(150, r.w*.25), g = (r.w - 3*w)/4, y = r.y + r.h/2 - w*.45;
+        L.forEach((x, i) => { const px = r.x + g + i*(w + g); fFilm(px, y, w, w*.72, s[i]); txt('Worker ' + x, px + w/2, y + w*.72 + 26, {size:17, w:700, color:'#cfe0e6', align:'center'}); }); };
   const films = level => { const s = shuffle([.12, .42, .8]), L = ['A', 'B', 'C'], most = Math.random() < .5, at = s.indexOf(most ? .8 : .12);
     return board(`Three workers wore film badges for the same month. This is the film from each badge. Who received the <b>${most ? 'most' : 'least'}</b> radiation?`,
       {type:'mc', o:L.map(x => 'Worker ' + x), c:at, sh:true},
       `Radiation darkens photographic film, so the ${most ? 'darkest' : 'lightest'} film received the ${most ? 'most' : 'least'} radiation.`, 'What does radiation do to film?',
-      () => { const r = boardBg('Film from three badges'), w = Math.min(150, r.w*.25), g = (r.w - 3*w)/4, y = r.y + r.h/2 - w*.45;
-        L.forEach((x, i) => { const px = r.x + g + i*(w + g); fFilm(px, y, w, w*.72, s[i]); txt('Worker ' + x, px + w/2, y + w*.72 + 26, {size:17, w:700, color:'#cfe0e6', align:'center'}); }); }, level); };
+      () => drawFilms(s), level); };
+  /* Standard: all three in order */
+  const filmOrder = () => { const s = shuffle([.12, .42, .8]), L = ['A', 'B', 'C'], o = [0, 1, 2].sort((a, b) => s[a] - s[b]);
+    return board('Three workers wore film badges for the same month. This is the film from each badge. Which order goes from the <b>least</b> radiation to the <b>most</b>?', mcq([o, [o[2], o[1], o[0]], [o[1], o[0], o[2]], [o[0], o[2], o[1]]].map(x => x.map(i => L[i]).join(', '))),
+      `Radiation darkens photographic film, so the order is lightest to darkest: ${o.map(i => L[i]).join(', ')}.`, 'What does radiation do to film?', () => drawFilms(s)); };
+  const expect = () => { const m = pick([3, 4, 5]), k = pick([2, 6, 10]), b = ri(17, 27), c = m*b;
+    return board(`A GM tube records ${c} background counts in ${m} minutes. About how many would you expect in ${k} minutes?`, {type:'num', v:b*k, tol:0, unit:'counts', label:'Count'},
+      `Count rate = ${c} ÷ ${m} = ${b} counts/min. Count = ${b} × ${k} = ${b*k} counts.`, 'Find the count for one minute first.',
+      () => { const r = boardBg('Background count'); figTable(r, ['Count', 'Time (minutes)'], [[c, m], ['?', k]]); }); };
   const longCount = easy => { const m = pick([3, 4, 5]), b = ri(17, 27), c = m*b;
     return board(`With no source nearby, a GM tube records ${c} counts in ${m} minutes. What is the background count rate?`, {type:'num', v:b, tol:0, unit:'counts/min', label:'Background count rate'},
       `Count rate = count ÷ time = ${c} ÷ ${m} = ${b} counts/min.`, 'How many counts in just one minute?',
       () => { const r = boardBg('Background count'); figTable(r, ['Count', 'Time (minutes)'], [[c, m]]); }, easy ? 'Count rate = count ÷ time in minutes.' : ''); };
   const detectTick = () => board('Tick everything that can detect ionising radiation.', ddTick([['Photographic film', 1], ['A Geiger-Müller tube', 1], ['A thermometer', 0], ['An ammeter', 0], ['A light gate', 0]]),
     'Ionising radiation is detected with photographic film or a Geiger-Müller (GM) tube.', 'There are two.', () => boardBg('Detecting radiation'));
-  const detectMatch = (a, b) => board('Match each detector to what it shows.', ddMatch([['Photographic film', 'Gets darker with more radiation'], ['GM tube and counter', 'Counts the radiation as it arrives']], ['Gets hotter with more radiation', 'Sorts alpha from beta'], ['Detector', 'What it shows']),
-    'Film gets darker the more radiation it receives. A GM tube and counter count the radiation as it arrives.', 'Which one is used in a badge?', () => boardBg('Two detectors'));
+  const detectMatch = wrong => board('Match each detector to what it shows.', ddMatch([['Photographic film', 'Gets darker with more radiation'], ['GM tube and counter', 'Counts the radiation as it arrives']], wrong, ['Detector', 'What it shows']),
+    'Film gets darker the more radiation it receives. A GM tube and counter count the radiation as it arrives.', 'What does radiation do to film?', () => boardBg('Two detectors'));
   const helium = easy => board('Hydrogen-2 and hydrogen-3 fuse to make helium-4. How many neutrons are given out?', {type:'num', v:1, tol:0, unit:'', label:'Neutrons'},
     'Mass number before = 2 + 3 = 5. Neutrons = 5 − 4 = 1.', 'The mass numbers must add up to the same before and after.', figRepel);
   return [
     /* Detection: 7.9 and 7.10 */
-    ['GSN1', '7.9', 1, detectTick],
+    ['GSN1', '7.9', 2, () => board('Photographic film is wrapped in black paper before it is used to detect radiation. Why?', mcq(['So that light cannot darken the film', 'So that alpha radiation can reach the film', 'So that the film does not become radioactive', 'So that background radiation cannot reach it']),
+      'Light darkens photographic film too. The black paper keeps the light out, so only radiation can darken the film.', 'What else can darken film?', () => { const r = boardBg('Photographic film'); figFilmBadge(r); })],
     ['GSN2', '7.9', 2, () => board('Radiation hits a piece of photographic film. What does the film show once it is developed?', mcq(['It is darker where the radiation hit it', 'It is lighter where the radiation hit it', 'It has a small hole where the radiation hit it', 'It gives out radiation where it was hit']),
       'Radiation darkens photographic film. More radiation makes it darker.', 'Think of the film in a worker’s badge.', () => { const r = boardBg('Photographic film'); figFilmBadge(r); })],
-    ['GSN3', '7.9', 2, detectMatch],
-    ['GSN4', '7.9', 1, () => films()],
-    ['GSN5', '7.10', 3, () => longCount(false)],
+    ['GSN3', '7.9', 2, () => detectMatch(['Gets hotter with more radiation', 'Sorts alpha from beta'])],
+    ['GSN4', '7.9', 2, () => filmOrder()],
+    ['GSN5', '7.10', 3, expect],
     ['GSN6', '7.10', 3, () => { const m = pick([2, 3, 4]), b = ri(18, 27), n = ri(130, 290), c = m*(n + b);
       return board(`A source gives ${fmt(c)} counts in ${m} minutes. The background is ${b} counts/min. What is the corrected count rate?`, {type:'num', v:n, tol:0, unit:'counts/min', label:'Corrected count rate'},
         `Count rate = ${fmt(c)} ÷ ${m} = ${fmt(n + b)} counts/min. Corrected count rate = ${fmt(n + b)} − ${b} = ${n} counts/min.`, 'Find the count rate for one minute first.',
         () => { const r = boardBg('Corrected count rate'); figTable(r, ['', 'Count', 'Time (minutes)'], [['Source', fmt(c), m], ['Background', b, 1]]); }); }],
     ['GSN7', '7.10', 2, () => board('Background radiation is higher in one town than in another. What is the most likely reason?', mcq(['The rocks there release more radon gas', 'The town has more phone masts', 'The town gets more hours of sunshine', 'The people there use more electricity']),
-      'Radon gas from rocks is the biggest source of background radiation, and some rocks release more than others. Phone signals and sunlight are not where background radiation comes from.', 'What is the biggest source of background radiation?', pics)],
+      'Radon gas from rocks is the biggest source of background radiation, and some rocks release more than others. Phone masts, sunshine and electricity do not add to it.', 'Which of these gives out ionising radiation?', pics)],
     ['GEN1', '7.9', 1, detectTick],
     ['GEN2', '7.9', 1, () => films()],
-    ['GEN3', '7.9', 2, detectMatch],
+    ['GEN3', '7.9', 2, () => detectMatch(['Gets hotter with more radiation'])],
     ['GEN4', '7.10', 2, () => longCount(true)],
-    ['GEN5', '7.10', 2, () => ({kind:'sim', q:'Count with <b>no source</b>. What does the counter show?', sub:'Choose Source None, then start a count.', setup:s => { s.cfg({src:'none', d:3}); s.qBase = s.results.length; },
+    ['GEN5', '7.10', 2, () => ({kind:'sim', q:'Do one count with <b>no source</b>. What does the counter show at the end?', sub:'Choose Source None, then start a count.', setup:s => { s.cfg({src:'none', d:3}); s.qBase = s.results.length; },
       a:{...mcqW([['A few counts, from background radiation'], ['Zero, because there is no source', 'Background radiation is always there, so the counter still counts some.'], ['Hundreds of counts, from the lead box', 'The box stops nearly all the radiation from the sources inside it.']]),
         gate:s => s.results.slice(s.qBase || 0).some(r => r.src === 'none'), gateMsg:'Do one count with no source first.'}, why:' Background radiation is around us all the time, so the counter never stays at zero.', hint:'Where could radiation come from if there is no source?'})],
     /* Fission: 7.17 and 7.18 */
-    ['NSN1', '7.17', 1, () => board('Tick everything that releases energy from the <b>nucleus</b> of an atom.', ddTick([['Fission', 1], ['Fusion', 1], ['Radioactive decay', 1], ['Burning coal', 0], ['Boiling water', 0]]),
+    ['NSN1', '7.17', 1, () => board('Tick everything that releases energy from the <b>nucleus</b> of an atom.', ddTick([['Fission', 1], ['Fusion', 1], ['Radioactive decay', 1], ['Burning coal', 0], ['Burning hydrogen', 0]]),
       'Fission, fusion and radioactive decay all release energy from the nucleus. Burning is a chemical reaction: the nuclei do not change.', 'In which ones does a nucleus change?', () => boardBg('Energy from the nucleus'))],
     ['NSN2', '7.17', 3, () => board('A reactor is shut down, so fission stops. The used fuel stays hot. What is still releasing energy?', mcq(['Radioactive decay of the daughter nuclei', 'Fusion of the daughter nuclei', 'The uranium burning in the air', 'The control rods absorbing heat']),
-      'The daughter nuclei are radioactive. Each decay releases energy, so used fuel stays hot after fission has stopped.', 'What are daughter nuclei like?', () => { const r = boardBg('Used fuel'); fDrum(r, 'Used fuel'); })],
+      'The daughter nuclei are radioactive. Each decay releases energy, so used fuel stays hot after fission has stopped.', 'What carries on with no more neutrons?', () => { const r = boardBg('Used fuel'); fDrum(r, 'Used fuel'); })],
     ['NEN1', '7.17', 1, () => board('Sort these. Does the energy come from the nucleus?', ddSort([{name:'From the nucleus', items:['Fission', 'Fusion', 'Radioactive decay']}, {name:'Not from the nucleus', items:['Burning coal', 'A battery']}]),
       'Fission, fusion and radioactive decay all release energy from the nucleus. Burning and batteries are chemical: the nuclei do not change.', 'In which ones does a nucleus change?', () => boardBg('Energy from the nucleus'))],
     ['NEN2', '7.18', 2, () => board('Drag the right words into the gaps.', ddWord(['The energy released in fission is the ', {ans:['kinetic'], show:'kinetic'}, ' energy of the daughter nuclei and the ', {ans:['neutrons'], show:'neutrons'}, '.'], ['chemical', 'electrons', 'elastic']),
@@ -93,11 +103,11 @@ const NINE_NEW = (() => {
     /* Chain reactions and reactors: 7.20 and 7.22 */
     ['CSN1', '7.22', 1, () => board('What does the shielding around a reactor do?', mcq(['Absorbs radiation that leaves the core', 'Slows neutrons down so they cause fission', 'Absorbs neutrons to keep the fission rate steady', 'Carries heat from the core to the turbines']),
       'Thick concrete shielding absorbs neutrons and gamma rays that leave the core, so they do not reach people. The moderator slows neutrons, and control rods keep the rate steady.', 'It is built around the outside of the core.', () => { const r = boardBg('Inside a reactor'); figCore(r); })],
-    ['CSN2', '7.22', 2, () => board('Why is the shielding around a reactor made of thick concrete, not thin aluminium?', mcq(['Gamma rays and neutrons pass through thin aluminium', 'Thin aluminium would speed up the chain reaction', 'Concrete slows neutrons so they cause more fission', 'Aluminium becomes uranium when neutrons hit it']),
+    ['CSN2', '7.22', 2, () => board('Why is the shielding around a reactor made of thick concrete, not thin aluminium?', mcq(['Gamma rays and neutrons pass through thin aluminium', 'Thin aluminium would speed up the chain reaction', 'Concrete slows neutrons so they cause more fission', 'Thin aluminium stops gamma rays but not neutrons']),
       'Gamma rays and neutrons are very penetrating. Thin aluminium stops beta, but it takes thick concrete to absorb gamma rays and neutrons.', 'What does thin aluminium stop?', () => { const r = boardBg('Inside a reactor'); figCore(r); })],
     ['CSN3', '7.20', 3, () => { const n = pick([4, 5, 6]), v = 2**(n - 1);
-      return board(`One fission causes 2 more. Each of those causes 2 more, and so on. How many fissions are in step ${n}?`, {type:'num', v, tol:0, unit:'', label:'Fissions'},
-        `The number doubles each step: ${Array.from({length:n}, (_, i) => 2**i).join(', ')}.`, 'Step 1 has 1 fission. Step 2 has 2.',
+      return board(`Step 1 of a chain reaction is 1 fission. Each fission causes 2 more in the next step. How many fissions happen in step ${n}?`, {type:'num', v, tol:0, unit:'', label:'Fissions'},
+        `The number doubles each step: ${Array.from({length:n}, (_, i) => 2**i).join(', ')}.`, 'How many are in step 2? How many in step 3?',
         () => { const r = boardBg('A chain reaction'); figTable(r, ['Step', 'Fissions'], [[1, 1], [2, 2], ['…', '…'], [n, '?']]); }); }],
     ['CEN1', '7.22', 2, () => board('What does the thick concrete around a reactor do?', mcqW([['Absorbs radiation that leaves the core'], ['Slows the neutrons down', 'That is the job of the moderator, inside the core.'], ['Keeps the fission rate steady', 'That is the job of the control rods.'], ['Makes the steam', 'Water is boiled by the heat from the core.']]),
       'The concrete is <b>shielding</b>. It absorbs neutrons and gamma rays, so they do not reach people.', 'It is built around the outside of the core.', () => { const r = boardBg('Inside a reactor'); figCore(r); })],
@@ -107,11 +117,11 @@ const NINE_NEW = (() => {
     ['FSN1', '7.24', 1, () => board('What is nuclear fusion?', mcq(['Small nuclei joining to make a larger nucleus', 'A large nucleus splitting into smaller nuclei', 'Atoms sharing electrons to make a molecule', 'An unstable nucleus giving out radiation']),
       'In fusion, small nuclei join to make a larger nucleus. A little mass is lost and energy is released.', 'Fission splits.', () => { const r = boardBg('The Sun'); figSun216(r); })],
     ['FSN2', '7.24', 3, helium],
-    ['FSN3', '7.25', 2, () => board('Fusion happens in the core of the Sun but not at its surface. Why?', mcq(['The core is much hotter and at a much higher pressure', 'The surface has no hydrogen left to fuse', 'The core is made of uranium, which fuses easily', 'The surface is too bright for nuclei to join']),
+    ['FSN3', '7.26', 2, () => board('Fusion happens in the core of the Sun but not at its surface. Why?', mcq(['The core is much hotter and at a much higher pressure', 'The surface has no hydrogen left to fuse', 'The core is made of uranium, which fuses easily', 'The surface is too bright for nuclei to join']),
       'Fusion needs a very high temperature and pressure. In the Sun, only the core has both.', 'What does fusion need?', () => { const r = boardBg('The Sun'); figSun216(r); })],
     ['FSN4', '7.25', 2, () => board('Tick everything that happens in the core of the Sun.', ddTick([['Hydrogen nuclei fuse', 1], ['Helium is made', 1], ['Energy is released', 1], ['Uranium nuclei split', 0], ['Hydrogen burns in oxygen', 0]]),
       'Hydrogen nuclei fuse to make helium, and energy is released. Nothing burns: burning is a chemical reaction.', 'There are three.', () => boardBg('Inside the Sun'))],
-    ['FEN1', '7.24', 1, () => board('What is nuclear fusion?', mcqW([['Small nuclei join to make a larger nucleus'], ['A large nucleus splits in two', 'That is fission. Fusion joins nuclei.'], ['Atoms share electrons', 'That makes a molecule. In fusion it is the nuclei that join.'], ['A nucleus gives out radiation', 'That is radioactive decay.']]),
+    ['FEN1', '7.24', 1, () => board('What is nuclear fusion?', mcqW([['Small nuclei join to make a larger nucleus'], ['A large nucleus splits into smaller nuclei', 'That is fission. Fusion joins nuclei.'], ['Atoms share electrons to make a molecule', 'That makes a molecule. In fusion it is the nuclei that join.'], ['An unstable nucleus gives out radiation', 'That is radioactive decay.']]),
       'In fusion, small nuclei <b>join</b> to make a larger nucleus, and energy is released.', 'Fission splits.', () => { const r = boardBg('The Sun'); figSun216(r); })],
     ['FEN2', '7.25', 2, () => board('Drag the right words into the gaps.', ddWord(['In the core of the Sun, ', {ans:['hydrogen'], show:'hydrogen'}, ' nuclei fuse to make ', {ans:['helium'], show:'helium'}, '.'], ['uranium', 'oxygen', 'carbon']),
       'The Sun fuses <b>hydrogen</b> into <b>helium</b>, and energy is released.', 'The smallest nucleus is used up.', () => boardBg('The Sun'))],

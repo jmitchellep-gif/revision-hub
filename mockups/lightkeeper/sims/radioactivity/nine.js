@@ -52,7 +52,7 @@ Object.assign(pen, {CARDS:['Alpha', 'Beta (β⁻)', 'Gamma', 'Distance', 'What s
     <div class="def"><b>Alpha</b>: 2 protons and 2 neutrons, stopped by paper. <b>Beta</b>: a fast electron, stopped by a few mm of aluminium. <b>Gamma</b>: an electromagnetic wave, reduced by thick lead.</div>`; }});
 
 /* Detection has no absorber, so its apparatus is labelled without one */
-const appLabels = () => ddLabel('det-app', r => figPenApp(r, true), [{x:.14, y:.13, t:'Source'}, {x:.6, y:.13, t:'GM tube'}, {x:.86, y:.13, t:'Counter'}, {x:.36, y:.9, t:'Ruler'}], ['Lead box'], 560, 320);
+const appLabels = () => ddLabel('det-app', r => figPenApp(r, true), [{x:.14, y:.13, t:'Source'}, {x:.52, y:.13, t:'GM tube'}, {x:.88, y:.13, t:'Counter'}, {x:.36, y:.9, t:'Ruler'}], ['Lead box'], 560, 320);
 
 const APPWHY = 'The GM tube detects the radiation and the counter counts it. The ruler measures the distance from the source.';
 
@@ -70,6 +70,7 @@ learn(fis, (s, easy) => { const F = groups('fusion', s, easy), C = groups('chain
       'Fission, fusion and radioactive decay all release energy from the nucleus. Burning is a chemical reaction.', {teach:'In <b>fission</b> a large nucleus splits. In <b>fusion</b> small nuclei join. In <b>radioactive decay</b> an unstable nucleus gives out radiation. All three <b>release energy</b>.'})]
     .map(st => { if(st.allow == null) st.allow = '[data-tool="slow"]'; return st; }); });
 learn(fus, (s, easy) => { const F = groups('fusion', s, easy);
+  for(const st of F.flat()) if(st && st.pred && /Mass box/.test(st.pred.q)){ const was = st.setup; st.setup = (x, L) => { x.seenFus = true; if(was) was(x, L); }; }
   return [...F[3], ...F[4], ...F[5], ...F[6],
     {pred:{q:'Where in a star does fusion happen?', o:['In the core', 'At the surface', 'All the way through'], c:0, w:{1:'The surface is far cooler, at a much lower pressure.', 2:'Only the core is hot enough and at a high enough pressure.'}},
       teach:'Fusion is the energy source of <b>stars</b>. In the <b>core</b>, gravity squeezes hydrogen to a very high pressure and temperature, so hydrogen nuclei fuse into helium.', hint:'Where are the temperature and pressure highest?', title:'Fusion in stars',
@@ -88,6 +89,7 @@ learn(det, (s, easy) => { const G = groups('geiger', s, easy), run = '#playBtn';
   /* a student who skipped the counting still needs counts to work from */
   const stock = (x, L, src, n) => { while(x.results.slice(L.base || 0).filter(r => r.src === src && r.abs === 'none').length < n) x.results.push(x.autoRow(src, 'none')); };
   for(const st of [...G[4], ...G[7]]) if(st.num && /marked in Results/.test(st.do)){ const was = st.setup; st.setup = (x, L) => { stock(x, L, 'none', 3); if(/Source P/.test(st.do)) stock(x, L, 'P', 1); if(was) was(x, L); }; }
+  for(const st of [...G[1], ...G[3]]){ const was = st.setup; st.setup = (x, L) => { if(x.src !== 'none') x.cfg({src:'none', d:3}); if(was) was(x, L); }; }
   for(const st of G.flat()) if(st.q === 'Label the apparatus.') Object.assign(st, {dd:appLabels(), ok:APPWHY, hint:'Radiation goes from the source into the tube.'});
   const steps = [...G[2], ...G[0], ...G[1], ...G[3], ...G[4], ...G[5], ...G[22], sort, ...G[6], ...G[7], film, both];
   return steps.map(st => { if(st === film) st.allow += ', [data-tool^="sp"]'; return st; }); });
@@ -117,7 +119,7 @@ const BANK = {};
   for(const c of ['PS1', 'PE1']){ const f = BANK[c].f; BANK[c].f = () => f().slice(0, 2); }
   for(const c of ['PS33', 'PE19']){ const f = BANK[c].f; BANK[c].f = () => Object.assign(f(), {a:appLabels(), why:APPWHY, hint:'Radiation goes from the source into the tube, and the count shows on the counter.'}); } }
 QSET.push(...NINE_SAME);
-for(const [code, spec] of NINE_NEW){ const id = {'7.9':'detect', '7.10':'detect', '7.17':'fission', '7.18':'fission', '7.20':'chain', '7.22':'chain', '7.24':'fusion', '7.25':'fusion'}[spec], Q = NINE_QUIZ[id][/^.E/.test(code) ? 'easy' : 'std'];
+for(const [code, spec] of NINE_NEW){ const id = {'7.9':'detect', '7.10':'detect', '7.17':'fission', '7.18':'fission', '7.20':'chain', '7.22':'chain', '7.24':'fusion', '7.25':'fusion', '7.26':'fusion'}[spec], Q = NINE_QUIZ[id][/^.E/.test(code) ? 'easy' : 'std'];
   Q[spec] = (Q[spec] ? Q[spec] + ' ' : '') + code; }
 function pool(id, level){ const T = [], codes = [], P = NINE_QUIZ[id][level]; let lv = '';
   for(const spec in P) for(const c of P[spec].split(' ')){ const b = BANK[c]; if(!b) throw new Error('No question ' + c); codes.push(c); lv += b.lv;
