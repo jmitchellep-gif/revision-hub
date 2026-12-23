@@ -233,7 +233,7 @@ ul.big div{display:flex;align-items:center;gap:18px;min-height:76px;padding:8px 
 .pop .nr{min-height:26px;padding-top:12px}
 /* the tools drawer: leaves nothing behind when shut, and the question moves over for it */
 #ltDrawer.drawer{visibility:hidden;box-shadow:none;transition:transform .25s,visibility 0s .25s}#ltDrawer.drawer.open{visibility:visible;box-shadow:var(--lt-shadow-menu);transition:transform .25s}
-@media(min-width:1101px){.p-run #ltDrawer.drawer{width:480px}.p-run.lt-open .wrap{margin-left:var(--side);width:calc(100% - 480px - 2*var(--side))}}
+@media(min-width:1101px){.p-run #ltDrawer.drawer{width:480px;top:var(--bar)}.p-run.lt-open .wrap{margin-left:var(--side);width:calc(100% - 480px - 2*var(--side))}}
 @media(max-height:799px) and (min-width:761px){.path .at .night{width:96px;height:96px;margin:6px 0}.pic{height:170px}.pic.own{height:210px}.p-home .key{margin-top:-4px;padding-bottom:6px}.vd{font-size:18px;line-height:22px}}
 @media(max-width:760px){.xt{display:none}.lead .eqn,.keys .eqn{display:inline}.in.art{display:block;padding-right:16px}.pic,.pic.own{height:150px;margin:14px auto 0}.f0 .one .stem{font-size:22px;line-height:31px}.act:has(.vd){width:100%}.p-home .key{display:none}.p-home .wrap:has(.tpc.open) .key{display:grid;margin-top:0}.ky{margin:0;padding-left:0!important;padding-right:0!important}.tb.home [data-l]:before,.tb.full [data-l]:before{content:attr(data-l)!important;display:block;font-size:16px;line-height:22px;color:var(--lt-soft);margin-bottom:3px}.stars .go{margin-top:8px}.path li{hyphens:none}.sky{height:100%;width:100%;background-position:40% 20%;opacity:.5}.scene.day .sky{opacity:1;background-position:88% 30%}.ky{position:static}[data-type] .as{min-height:0!important}.f0 .big{width:190px;height:64px;font-size:26px}ul.big div{min-height:64px}}
 @media(max-width:760px){[data-type=spot].card .ft{min-height:0}.card .act:has(.vd){flex-direction:column;align-items:stretch}.card .act:has(.vd) .gold{width:100%!important}
@@ -271,3 +271,5 @@ ul.big div{display:flex;align-items:center;gap:18px;min-height:76px;padding:8px 
 ul.big .d2{display:block}
 @media(max-width:760px){ul.big a:has(.d2) .bx{width:60px}}
 @media(max-width:820px) and (min-width:761px){.bar{gap:6px;padding:0 10px}.nav a{padding:0 6px}}
+#ltDrawer .lttopics button[aria-pressed=true]{color:var(--lt-white)}#ltDrawer .lvt{color:var(--lt-ink)}
+@media(max-height:799px) and (min-width:1101px){.p-run #ltDrawer .fx-pad{height:46px!important}}

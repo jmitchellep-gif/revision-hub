@@ -182,8 +182,8 @@ function render(){const d=$("#ltDrawer");if(d){d.innerHTML=html();if(TOOL===0)cS
 function open(i){if(i!=null)TOOL=i;save();let d=$("#ltDrawer");if(!d){d=document.createElement("aside");d.id="ltDrawer";d.className="drawer lt";d.setAttribute("aria-label","Tools");document.body.appendChild(d)}
  if(!d.classList.contains("open"))BACK=document.activeElement;render();requestAnimationFrame(()=>{d.classList.add("open");document.body.classList.add("lt-open");const f=d.querySelector("[data-tool][aria-selected=true]")||d.querySelector("button");if(f)f.focus()})}
 let BACK=null;
-/* beside the page, not over it: laptops, on pages with the tool rail and on the student view's question pages */
-const beside=()=>{const c=document.body.classList;return c.contains("has-toolrail")&&innerWidth>600||c.contains("p-run")&&innerWidth>1100};
+/* beside the page, not over it: laptops, on pages with the tool rail and on the student view's question pages, except while the wide equation list covers the question */
+const beside=()=>{const c=document.body.classList;return c.contains("has-toolrail")&&innerWidth>600||c.contains("p-run")&&innerWidth>1100&&!$("#ltDrawer .pbk")};
 function close(){const d=$("#ltDrawer");if(d)d.classList.remove("open");document.body.classList.remove("lt-open");if(BACK&&BACK.focus&&document.contains(BACK))BACK.focus();BACK=null}
 document.addEventListener("click",e=>{const o=e.target.closest("[data-lt-open]");if(o){e.preventDefault();e.stopPropagation();const i=+o.dataset.ltOpen;const d=$("#ltDrawer");if(d&&d.classList.contains("open")&&TOOL===i)close();else open(i);return}
  const d=$("#ltDrawer");if(!d||!d.classList.contains("open"))return;
