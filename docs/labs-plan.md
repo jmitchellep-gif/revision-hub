@@ -110,3 +110,7 @@ Background count rates in the lab, in counts/min. Classroom is the lab's own 24 
 A hospital is left out on purpose: its corridors have ordinary background, and medical radiation comes from a patient's own X-rays and scans. The world averages chart covers it.
 
 After a fresh review (23 Dec): the quiz always asks at least one question on where background radiation comes from; three new questions (GSN8, GSN9, GEN6) ask about the plane and the sea; PS18, PE12 and PS22 (ruler, tongs, lead) moved to Penetration. Known and left alone: PE22, John's gap-fill, prints the total its first gap asks for.
+
+## Radioactivity Lab preview (24 Dec 2026)
+
+`sims/radioactivity-lab-preview.html` with `sims/radioactivity/v40/` holds the changes John agreed on 24 Dec. The live lab is untouched until he says yes. Eight simulations, one for each star; "Chain" is now "Reactor"; "increases" and "decreases" for quantities; every equation on one line (`v40/equations.js`); the stories are switched off and listed in `labs-stories-saved.md`. ChatGPT is reviewing the pictures: `design-collaboration/briefs/2026-12-24-radioactivity-lab-pictures-claude.md`.

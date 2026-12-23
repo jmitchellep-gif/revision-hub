@@ -1,0 +1,10 @@
+/* Radioactivity Lab on a laptop: John's version 39 layout and sizes. Only his smallest words are larger, and only where they fit. */
+.rail .tile{font-size:.93rem}
+.ovbox .oh,.lrow .oh{font-size:.93rem;letter-spacing:.03em}
+.hist,.gbox .hist,.gbox .note,.ro .k{font-size:1rem}
+.awcur{font-size:.9rem}
+#beyBtn .bk{font-size:.8rem}
+/* eight simulations on a short screen: every one in view, with its icon */
+@media (max-height:860px){.rail{gap:6px;padding:7px 9px}.rail .tile{padding:5px 4px 4px;gap:2px;line-height:1.1}.rail .tile svg{width:18px;height:18px}.rail .rsep{margin:0 6px}}
+@media (max-width:1300px){.rail .tile{font-size:.86rem}.ovbox .tiles.two .tile{padding-left:5px;padding-right:5px;gap:4px;white-space:nowrap}}
+@media (max-width:1300px){.ovbox .chrow .tile,.ovbox .chrow .btn{padding-left:6px;padding-right:6px;gap:4px;white-space:nowrap}}
