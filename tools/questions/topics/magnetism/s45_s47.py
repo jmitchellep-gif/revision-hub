@@ -110,15 +110,15 @@ twotier("S45-06", "P6.2", 2, "Two grey metal bars, X and Y, look the same. One i
         ["repel", "attract", "magnetic material"], not_with=["S45-20", "S45-22"],
         variants=[{"p": "north"}, {"p": "south"}])
 
-cols("S45-07", "P6.2", 3, "Magnet A rests on a top-pan balance with its north pole facing up. Magnet B is clamped a few centimetres above it, without touching it. How does the balance reading compare with the reading when B is not there? Choose one answer in each column.",
-     [("B's north pole faces down", [o("Higher", True),
-         o("Lower", why="Two north poles facing each other repel, so B pushes A down onto the balance. The reading goes up."),
-         o("No change", why="Magnetic forces act without contact. B repels A, pushing it down harder onto the balance, so the reading goes up.")]),
-      ("B's south pole faces down", [o("Lower", True),
-         o("Higher", why="A south pole above a north pole attracts it, pulling A upwards. Less force acts on the balance, so the reading goes down."),
-         o("No change", why="Magnetic forces act without contact. B attracts A upwards, so A presses on the balance less and the reading goes down.")])],
-     "Magnetic forces act at a distance. Like poles repel, so B pushes A down and the reading goes up. Unlike poles attract, so B pulls A up and the reading goes down.",
-     ["like poles", "unlike poles", "non-contact force"])
+cols("S45-07", "P6.2", 3, "A magnet sits on a top-pan balance with its north pole facing up. A second magnet is clamped just above it, not touching it. How does the balance reading change? Choose one answer in each column.",
+     [("Top magnet's north pole faces down", [o("Lower", why="Two north poles facing each other repel, so the top magnet pushes the bottom one down onto the balance. The reading goes up."),
+         o("No change", why="Magnetic forces act without contact. The top magnet repels the bottom one, pushing it down harder onto the balance, so the reading goes up."),
+         o("Higher", True)]),
+      ("Top magnet's south pole faces down", [o("Lower", True),
+         o("No change", why="Magnetic forces act without contact. The top magnet attracts the bottom one upwards, so it presses on the balance less and the reading goes down."),
+         o("Higher", why="A south pole above a north pole attracts it, pulling the bottom magnet upwards. Less force acts on the balance, so the reading goes down.")])],
+     "Magnetic forces act at a distance. Like poles repel, so the top magnet pushes the bottom one down and the reading goes up. Unlike poles attract, so it pulls the bottom one up and the reading goes down.",
+     ["like poles", "unlike poles", "non-contact force"], scale=True)
 
 mcq("S45-08", "P6.2", 1, "Two trolleys each carry a bar magnet. The {p} poles of the magnets face each other. The trolleys are held close together on a flat bench and then let go. What happens?",
     [o("The trolleys move apart.", True),
@@ -180,7 +180,7 @@ cols("S45-11", "P6.3", 1, "Which material matches each description? Choose one a
      "Iron is a magnetically soft material: easy to magnetise and easy to demagnetise. Steel is a magnetically hard material: harder to magnetise, but it keeps its magnetism, so it is used for permanent magnets.",
      ["magnetically soft", "magnetically hard", "iron", "steel"], not_with=["S45-14", "S45-15", "S45-17"])
 
-typed("S45-12", "P6.3", 2, "In an electric bell, an electromagnet pulls an iron arm that strikes the gong. The core of the electromagnet is made of iron. When the current stops, the core no longer pulls the arm, and a spring moves the arm back. What type of magnetic material is iron?", "A few words",
+typed("S45-12", "P6.3", 2, "In an electric bell, the electromagnet's iron core pulls the arm while the current flows, and stops pulling as soon as the current stops. Is iron magnetically hard or magnetically soft?", "A few words",
       ["soft", "magnetically soft", "soft magnetic material", "a soft magnetic material", "magnetically soft material", "a magnetically soft material", "soft iron", "it is magnetically soft", "magnetically soft metal", "a soft material magnetically", "soft magnetically",
        "it is soft", "its soft", "it is a soft material", "a soft material", "soft material", "soft magnet", "a soft magnet", "it is a soft magnet",
        "soft magnetic metal", "a soft magnetic metal", "a magnetically soft metal", "it is a soft magnetic metal", "it is a magnetically soft metal"],
@@ -298,12 +298,12 @@ twotier("S45-16", "P6.3", 2, "{thing} must keep working for many years.",
         ["magnetically hard", "permanent magnet", "steel"], not_with=["S45-13", "S45-15", "S45-28"],
         variants=[{"thing": "The magnet in a cupboard door catch"}, {"thing": "The needle of a walker's compass"}, {"thing": "The magnetic tip of a screwdriver"}])
 
-cols("S45-17", "P6.3", 3, "Bars {i} and {s} look the same. One is iron and one is steel. Each bar is held against a strong magnet and dipped into a tray of paperclips. Bar {i} picks up {i1} paperclips and bar {s} picks up {s1}. Each bar is then pulled away from the magnet and dipped again. Bar {i} now picks up {i2} and bar {s} picks up {s2}. Choose one answer in each column.",
+cols("S45-17", "P6.3", 3, "Bars {i} and {s} look the same: one is iron and one is steel. Each bar is held against a strong magnet and dipped into paperclips. It is then taken off the magnet and dipped in again. Bar {i} picks up {i1} paperclips, then {i2}. Bar {s} picks up {s1}, then {s2}. Choose one answer in each column.",
      [("Which bar is magnetically soft?", [o("Bar {i}", True),
          o("Bar {s}", why="Bar {s} kept most of its magnetism after leaving the magnet, so it is magnetically hard: steel."),
          o("Either bar", why="The bars behave differently. Bar {i} lost its magnetism as soon as it left the magnet, so it is the soft one.")]),
       ("Which bar would make the better permanent magnet?", [o("Bar {s}", True),
-         o("Bar {i}", why="Bar {i} picked up more while touching the magnet, but lost almost all its magnetism when pulled away. A permanent magnet must keep it."),
+         o("Bar {i}", why="Bar {i} picked up more while touching the magnet, but lost almost all its magnetism when taken off. A permanent magnet must keep it."),
          o("Either bar", why="Only bar {s} kept its magnetism away from the magnet, so only it would make a permanent magnet.")])],
      "The iron bar is easily magnetised (more paperclips while touching the magnet) but loses its magnetism when taken away: magnetically soft. The steel bar is harder to magnetise but keeps its magnetism: magnetically hard, right for a permanent magnet.",
      ["magnetically soft", "magnetically hard", "permanent magnet"], not_with=["S45-11", "S45-64"],
@@ -393,7 +393,7 @@ mcq("S45-23", "P6.5", 2, "A steel paperclip hangs from the {p} pole of a magnet.
     ["induced magnetism"], not_with=["S45-24", "S45-64"],
     variants=[{"p": "north"}, {"p": "south"}])
 
-cols("S45-24", "P6.5", 3, "Two short chains hang from a magnet, one made of small soft iron nails and one made of steel pins. Each piece is held up by the one above it. The magnet is then carefully lifted away from the top of each chain. What happens to each chain? Choose one answer in each column.",
+cols("S45-24", "P6.5", 3, "Two chains hang from a magnet: one of soft iron nails and one of steel pins. Each piece hangs from the one above it. The magnet is lifted away from the top of each chain. What happens to each chain? Choose one answer in each column.",
      [("The soft iron nails", [o("They fall apart at once", True),
          o("Some stay joined together", why="Soft iron loses its induced magnetism as soon as the magnet is removed, so nothing holds the nails together."),
          o("They jump back to the magnet", why="The magnet has been lifted away. Soft iron loses its induced magnetism straight away, so the nails fall apart.")]),
@@ -458,13 +458,13 @@ spot("S45-28", "P6.3", 2, "A student explains why fridge magnets are made of ste
 
 # Spot the error practice set (never in a Star check)
 spot("S45-61", "P6.2", 1, "A student predicts what happens when two magnets are brought together.",
-     ["The north pole of magnet A is brought near the north pole of magnet B.", "These are like poles.", "Like poles attract each other.",
-      "So magnet B moves towards magnet A."], 2,
+     ["The north pole of magnet X is brought near the north pole of magnet Y.", "These are like poles.", "Like poles attract each other.",
+      "So magnet Y moves towards magnet X."], 2,
      [o("Like poles repel each other.", True),
       o("Like poles repel only when very close.", why="Magnetic forces act across a gap. The repulsion is weaker further apart, but it doesn't switch on only when the magnets are very close."),
-      o("Like poles attract only when very close.", why="Like poles never attract, however close they are. They repel, so magnet B moves away from A."),
+      o("Like poles attract only when very close.", why="Like poles never attract, however close they are. They repel, so magnet Y moves away from X."),
       o("Unlike poles repel each other.", why="That mixes up the rule: unlike poles attract. Two north poles are like poles, and like poles repel.")],
-     "Like poles repel and unlike poles attract. Two north poles are like poles, so magnet B is pushed away from magnet A.",
+     "Like poles repel and unlike poles attract. Two north poles are like poles, so magnet Y is pushed away from magnet X.",
      ["like poles", "repel"], carried=[3], practice=True, not_with=["S45-01", "S45-08", "S45-09"])
 
 spot("S45-62", "P6.2", 2, "A student tests which materials a magnet attracts.",
@@ -864,7 +864,7 @@ mcq("S46-28", "P6.7", 2, "The north pole of magnet {x} faces the south pole of m
      o("From the middle out to both magnets", why="Lines start on a north pole and end on a south pole. They cross the gap one way, from {x} to {y}.")],
     "Field lines go from a north pole to a south pole. The north pole of {x} faces the south pole of {y}, so the lines in the gap point from {x} to {y}.",
     ["uniform field", "field line"], not_with=["S46-21"],
-    variants=[{"x": "A", "y": "B"}, {"x": "B", "y": "A"}, {"x": "P", "y": "Q"}, {"x": "Q", "y": "P"}])
+    variants=[{"x": "X", "y": "Y"}, {"x": "Y", "y": "X"}, {"x": "P", "y": "Q"}, {"x": "Q", "y": "P"}])
 
 mcq("S46-29", "P6.7", 3, "To make a uniform field, a north pole and a south pole are placed close together. Why must they be close?",
     [o("So most lines go straight across the gap, evenly spaced.", True),
@@ -1082,7 +1082,7 @@ mcq("S47-08", "P6.8", 2, "A plotting compass is moved further away from a wire c
 
 WIRE = dict(kind="line", xlabel="distance from the wire in cm", ylabel="magnetic field in µT", xmax=10, ymax=140, xstep=1, ystep=10,
             lines=[dict(pts=[[1, 120], [2, 60], [3, 40], [4, 30], [5, 24], [6, 20], [8, 15], [10, 12]])])
-WIRE_STEM = "A student uses a magnetic field sensor to measure the field at different distances from a long, straight wire. The sensor is set to zero before the current is switched on, and the current is kept the same. The graph shows the results."
+WIRE_STEM = "The graph shows the magnetic field measured at different distances from a long, straight wire carrying a steady current."
 
 mcq("S47-09", "P6.8", 3, WIRE_STEM + " Which statement describes the pattern?",
     [o("Doubling the distance halves the field.", True),
@@ -1098,7 +1098,7 @@ numeric("S47-10", "P6.8", 1, WIRE_STEM + " Use the graph to find the magnetic fi
         "Go up from {d} cm on the distance axis to the line, then across to the field axis.",
         ["magnetic field"], wrong_from=["answer*2", "answer/2"], graph=WIRE, tol=dict(abs=2), not_with=["S47-09", "S47-12"])
 
-numeric("S47-12", "P6.8", 3, WIRE_STEM + " The student moves the sensor to {d} cm from the wire, beyond the graph. Use the pattern in the results to predict the field there.", "µT",
+numeric("S47-12", "P6.8", 3, WIRE_STEM + " Use the pattern to predict the field {d} cm from the wire, beyond the end of the graph.", "µT",
         [{"d": d, "answer": b} for d, b in [(12, 10), (15, 8), (16, 7.5), (20, 6), (24, 5), (25, 4.8), (30, 4), (48, 2.5)]],
         "Field × distance is the same for every reading.\n120 × 1 = 120\n60 × 2 = 120\n12 × 10 = 120\nSo at {d} cm:\nfield × {d} = 120\nfield = 120 ÷ {d}\nfield = {answer} µT",
         ["magnetic field", "field strength"], wrong_from=["12 - (d - 10)", "12 - 0.5*(d - 10)", "120/(d*d)", "240/d"], graph=WIRE, not_with=["S47-09", "S47-10"])
@@ -1142,7 +1142,7 @@ multi("S47-15", "P6.8", 2, "Which of these have a magnetic field around them? Ch
       "Any conductor carrying a current has a magnetic field around it, whatever it is made of. With no current, there is no field.",
       ["current", "magnetic field", "conductor"], not_with=["S47-01", "S47-02", "S47-20", "S47-63"])
 
-mcq("S47-16", "P6.8", 3, "A plotting compass sits just below a long copper wire, with the wire lined up along the needle. With a small current in the wire, the needle turns through only a small angle. With a much larger current, it turns nearly at right angles to the wire. Why does it turn only a small angle with the small current?",
+mcq("S47-16", "P6.8", 3, "A long copper wire runs just above a plotting compass, in line with its needle. A small current turns the needle only a little. A much larger current turns it nearly at right angles to the wire. Why does the small current turn it only a little?",
     [o("The Earth's field still pulls the needle towards north.", True),
      o("The wire's field is only felt once the current is large.", why="Any current produces a magnetic field. The needle turns a little, which shows the field is there; it is just weaker than the Earth's field."),
      o("The copper wire blocks part of the Earth's field.", why="Copper is not a magnetic material and doesn't block magnetic fields. The Earth's field still acts on the needle, pulling it towards north."),

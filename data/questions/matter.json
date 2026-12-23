@@ -2769,11 +2769,16 @@
    "spec": "P5.3",
    "type": "columns",
    "level": 2,
-   "stem": "A plastic bottle filled to the top with water is put in a freezer. When the water freezes, the ice splits the bottle open because it takes up more space than the water did. How do the mass and the density of the ice compare with the water? Choose one answer in each column.",
+   "stem": "A bottle filled to the top with water is put in a freezer. The ice takes up more space than the water did and splits the bottle. How do the mass and the density of the ice compare with the water's? Choose one answer in each column.",
    "columns": [
     {
      "q": "Mass of the ice",
      "options": [
+      {
+       "t": "Smaller",
+       "ok": false,
+       "why": "No water escapes from the bottle as it freezes, so the mass of the ice is the same as the mass of the water."
+      },
       {
        "t": "The same",
        "ok": true,
@@ -2783,11 +2788,6 @@
        "t": "Greater",
        "ok": false,
        "why": "Freezing adds no water: the same particles are there, just arranged differently, so the mass is the same."
-      },
-      {
-       "t": "Smaller",
-       "ok": false,
-       "why": "No water escapes from the bottle as it freezes, so the mass of the ice is the same as the mass of the water."
       }
      ]
     },
@@ -2800,14 +2800,14 @@
        "why": ""
       },
       {
-       "t": "Greater",
-       "ok": false,
-       "why": "Being solid doesn't make it denser here. The same mass takes up more volume, so mass ÷ volume is smaller."
-      },
-      {
        "t": "The same",
        "ok": false,
        "why": "The mass is the same but the volume is bigger, so mass ÷ volume is smaller."
+      },
+      {
+       "t": "Greater",
+       "ok": false,
+       "why": "Being solid doesn't make it denser here. The same mass takes up more volume, so mass ÷ volume is smaller."
       }
      ]
     }
@@ -2818,6 +2818,7 @@
     "mass",
     "volume"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -5574,7 +5575,7 @@
    "spec": "P5.4",
    "type": "numeric",
    "level": 3,
-   "stem": "A measuring cylinder stands on a balance. A student pours in a liquid, a little at a time. After each pour she records the volume of liquid and the balance reading (cylinder and liquid together). The graph shows her results. Calculate the density of the liquid.",
+   "stem": "A measuring cylinder stands on a balance. A student pours in a liquid, a little at a time. The graph shows the balance reading (cylinder and liquid) against the volume of liquid. Calculate the density of the liquid.",
    "unit": {
     "show": "g/cm³"
    },
@@ -5794,9 +5795,9 @@
    "spec": "P5.4",
    "type": "twotier",
    "level": 2,
-   "stem": "To find the density of a liquid, a student can use either a 50 cm³ measuring cylinder marked every 1 cm³, or a 50 cm³ density bottle. A density bottle has a stopper with a narrow hole through it: when the full bottle is stoppered, any extra liquid comes out through the hole.",
+   "stem": "A student needs 50 cm³ of a liquid. She can use a measuring cylinder marked every 1 cm³, or a 50 cm³ density bottle. When the stopper is pushed into a full density bottle, extra liquid escapes through a narrow hole in the stopper.",
    "tier1": {
-    "q": "Which measures the volume of liquid more exactly?",
+    "q": "Which gives the more accurate volume?",
     "options": [
      {
       "t": "The density bottle",
@@ -5809,7 +5810,7 @@
       "why": "The cylinder's scale can only be read to about 1 cm³. The bottle holds exactly the same volume every time, with nothing to read."
      },
      {
-      "t": "They are equally exact",
+      "t": "They are equally accurate",
       "ok": false,
       "why": "Both hold about 50 cm³, but the cylinder can only be read to about 1 cm³, while the bottle is filled to exactly the same volume every time."
      }
@@ -5840,7 +5841,7 @@
       "t": "Both hold 50 cm³, so neither volume is more certain than the other.",
       "ok": false,
       "why": "The same volume doesn't mean the same certainty: the cylinder can only be read to about 1 cm³.",
-      "sup": "They are equally exact"
+      "sup": "They are equally accurate"
      }
     ]
    },
@@ -10338,7 +10339,7 @@
    "spec": "P5.7",
    "type": "numeric",
    "level": 2,
-   "stem": "The {liq} has a density of {rho} kg/m³. Point A is {h1s} m below the surface and point B is {h2s} m below the surface. Calculate the pressure difference between A and B. Take g = 10 N/kg.",
+   "stem": "The {liq} has a density of {rho} kg/m³. Point X is {h1s} m below the surface and point Y is {h2s} m below the surface. Calculate the pressure difference between X and Y. Take g = 10 N/kg.",
    "unit": {
     "show": "Pa"
    },
@@ -11763,7 +11764,7 @@
    "spec": "P5.7",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. In a lake, point A is 1.4 m below the surface and point B is 3.6 m below the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates the pressure difference between A and B.",
+   "stem": "Spot the error. In a lake, point X is 1.4 m below the surface and point Y is 3.6 m below the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates the pressure difference between X and Y.",
    "lines": [
     "h = 3.6 + 1.4",
     "= 5.0 m",
@@ -11783,21 +11784,21 @@
      {
       "t": "h = 1.4",
       "ok": false,
-      "why": "1.4 m is A's depth below the surface. The pressure difference between A and B depends on how much deeper B is than A: 3.6 − 1.4 = 2.2 m."
+      "why": "1.4 m is X's depth below the surface. The pressure difference between X and Y depends on how much deeper Y is than X: 3.6 − 1.4 = 2.2 m."
      },
      {
       "t": "h = (3.6 + 1.4) ÷ 2",
       "ok": false,
-      "why": "That is the average depth of A and B. The pressure difference between them depends on how much deeper B is than A: 3.6 − 1.4 = 2.2 m."
+      "why": "That is the average depth of X and Y. The pressure difference between them depends on how much deeper Y is than X: 3.6 − 1.4 = 2.2 m."
      },
      {
       "t": "h = 3.6",
       "ok": false,
-      "why": "3.6 m is B's depth below the surface. A is already 1.4 m down, so the difference in depth is 3.6 − 1.4 = 2.2 m."
+      "why": "3.6 m is Y's depth below the surface. X is already 1.4 m down, so the difference in depth is 3.6 − 1.4 = 2.2 m."
      }
     ]
    },
-   "feedback": "The pressure difference between A and B depends on the difference in their depths.\nh = 3.6 − 1.4\n= 2.2 m\np = h × ρ × g\n= 2.2 × 1000 × 10\n= 22 000 Pa",
+   "feedback": "The pressure difference between X and Y depends on the difference in their depths.\nh = 3.6 − 1.4\n= 2.2 m\np = h × ρ × g\n= 2.2 × 1000 × 10\n= 22 000 Pa",
    "key_terms": [
     "pressure difference",
     "depth"
@@ -14456,13 +14457,13 @@
    "spec": "P5.15",
    "type": "columns",
    "level": 3,
-   "stem": "Flasks A and B are identical and at the same temperature. Flask A holds twice as many gas molecules as flask B. Compare flask A with flask B. Choose one answer in each column.",
+   "stem": "Flasks X and Y are identical and at the same temperature. Flask X holds twice as many gas molecules as flask Y. How does flask X compare with flask Y? Choose one answer in each column.",
    "columns": [
     {
      "q": "Number of hits on each wall per second",
      "options": [
       {
-       "t": "Greater in A",
+       "t": "Greater in X",
        "ok": true,
        "why": ""
       },
@@ -14472,7 +14473,7 @@
        "why": "With twice as many molecules moving at the same speeds, twice as many hit each wall every second."
       },
       {
-       "t": "Smaller in A",
+       "t": "Smaller in X",
        "ok": false,
        "why": "More molecules in the same space means more of them hit each wall every second, not fewer."
       }
@@ -14487,12 +14488,12 @@
        "why": ""
       },
       {
-       "t": "Greater in A",
+       "t": "Greater in X",
        "ok": false,
        "why": "Each hit depends on how fast a molecule moves, which depends on the temperature. The temperature is the same."
       },
       {
-       "t": "Smaller in A",
+       "t": "Smaller in X",
        "ok": false,
        "why": "Being more crowded doesn't make the molecules slower. At the same temperature, each hit is just as hard."
       }
@@ -14502,7 +14503,7 @@
      "q": "Pressure on the walls",
      "options": [
       {
-       "t": "Greater in A",
+       "t": "Greater in X",
        "ok": true,
        "why": ""
       },
@@ -14512,7 +14513,7 @@
        "why": "Each hit is just as hard, but there are more hits each second, so the total force on each wall, and so the pressure, is greater."
       },
       {
-       "t": "Smaller in A",
+       "t": "Smaller in X",
        "ok": false,
        "why": "More hits each second with the same force each gives a bigger total force on each m² of wall."
       }
@@ -14529,6 +14530,7 @@
     "S41-11",
     "S41-15"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -14981,7 +14983,7 @@
    "spec": "P5.16",
    "type": "columns",
    "level": 3,
-   "stem": "A student measures the pressure of a fixed volume of gas at several temperatures between 0 °C and 100 °C. She plots pressure against temperature in °C and gets a straight line. She then extends the line back to lower temperatures until it reaches the temperature axis. Choose one answer in each column.",
+   "stem": "A student heats a fixed volume of gas from 0 °C to 100 °C. Her graph of pressure against temperature in °C is a straight line. She extends the line back until it meets the temperature axis. Choose one answer in each column.",
    "columns": [
     {
      "q": "Where the extended line meets the temperature axis",
@@ -15466,7 +15468,7 @@
    "spec": "P5.16",
    "type": "numeric",
    "level": 3,
-   "stem": "A student heats a sealed flask of air and measures its pressure. The volume stays the same. At 0 °C the pressure is {p1} kPa; at 100 °C it is {p2} kPa. Her graph of pressure against temperature in °C is a straight line. Use her results to estimate the temperature, in °C, at which the pressure of the air would fall to zero.",
+   "stem": "A sealed flask of air is heated. Its volume stays the same. At 0 °C its pressure is {p1} kPa; at 100 °C it is {p2} kPa. A graph of pressure against temperature in °C is a straight line. Use these results to estimate the temperature, in °C, at which the pressure would be zero.",
    "unit": {
     "show": "°C"
    },
@@ -15556,7 +15558,7 @@
    "spec": "P5.16",
    "type": "mcq",
    "level": 2,
-   "stem": "Two sealed flasks of the same volume are filled, one with helium and one with oxygen, at different pressures. Each flask is cooled and its pressure measured at several temperatures. Both graphs of pressure against temperature in °C are straight lines, but the helium line is steeper. Both lines are extended back to zero pressure. Where do they meet the temperature axis?",
+   "stem": "One sealed flask holds helium and another holds oxygen, at different pressures. For each, a graph of pressure against temperature in °C is a straight line. The helium line is steeper. Both lines are extended back to zero pressure. Where do they meet the temperature axis?",
    "options": [
     {
      "t": "In the same place for helium and oxygen",
@@ -16688,7 +16690,7 @@
    "spec": "P5.17",
    "type": "numeric",
    "level": 2,
-   "stem": "A sealed flask of gas is cooled in a bath of liquid nitrogen. A temperature probe records the temperature of the gas. The graph shows its temperature, in kelvin, against time. Use the graph to find the temperature of the gas, in °C, {when}.",
+   "stem": "A sealed flask of gas is cooled in liquid nitrogen. The graph shows the temperature of the gas, in kelvin, against time. What is its temperature, in °C, {when}?",
    "unit": {
     "show": "°C"
    },
@@ -17715,25 +17717,25 @@
    "spec": "P5.18",
    "type": "columns",
    "level": 1,
-   "stem": "Two identical sealed cans hold the same amount of the same gas. Can A is at 20 °C and can B is at 80 °C. Choose one answer in each column.",
+   "stem": "Two identical sealed cans hold the same amount of the same gas. One is at 20 °C and the other is at 80 °C. Which can has each of these? Choose one answer in each column.",
    "columns": [
     {
      "q": "Faster molecules on average",
      "options": [
       {
-       "t": "B",
+       "t": "The 80 °C can",
        "ok": true,
        "why": ""
       },
       {
-       "t": "A",
+       "t": "The 20 °C can",
        "ok": false,
-       "why": "B is hotter, so its molecules have more kinetic energy on average and move faster."
+       "why": "The 80 °C can is hotter, so its molecules have more kinetic energy on average and move faster."
       },
       {
        "t": "The same in both",
        "ok": false,
-       "why": "B is hotter, so its molecules have more kinetic energy on average and move faster."
+       "why": "The 80 °C can is hotter, so its molecules have more kinetic energy on average and move faster."
       }
      ]
     },
@@ -17746,12 +17748,12 @@
        "why": ""
       },
       {
-       "t": "B",
+       "t": "The 80 °C can",
        "ok": false,
        "why": "Temperature doesn't change the mass of a molecule. It is the same gas, so the molecules have the same mass."
       },
       {
-       "t": "A",
+       "t": "The 20 °C can",
        "ok": false,
        "why": "Temperature doesn't change the mass of a molecule. It is the same gas, so the molecules have the same mass."
       }
@@ -17766,12 +17768,12 @@
        "why": ""
       },
       {
-       "t": "B",
+       "t": "The 80 °C can",
        "ok": false,
        "why": "The cans hold the same amount of gas. Heating doesn't make more molecules."
       },
       {
-       "t": "A",
+       "t": "The 20 °C can",
        "ok": false,
        "why": "The cans hold the same amount of gas. Cooling doesn't make more molecules."
       }
@@ -18158,24 +18160,24 @@
    "spec": "P5.18",
    "type": "twotier",
    "level": 3,
-   "stem": "The graph shows how many molecules of a gas have each speed. Lines A and B are for the same sample of gas at two different temperatures.",
+   "stem": "The graph shows how many molecules of a gas have each speed. Lines P and Q are for the same sample of gas at two different temperatures.",
    "tier1": {
     "q": "Which line is for the higher temperature?",
     "options": [
      {
-      "t": "B",
+      "t": "Line Q",
       "ok": true,
       "why": ""
      },
      {
-      "t": "A",
+      "t": "Line P",
       "ok": false,
-      "why": "A has the higher peak, but that only means more molecules share speeds close to its most common speed. B's peak is at a higher speed."
+      "why": "P has the higher peak, but that only means more molecules share speeds close to its most common speed. Q's peak is at a higher speed."
      },
      {
       "t": "Neither: the temperatures are the same",
       "ok": false,
-      "why": "The lines are different shapes, so the speeds are different. B's peak is at a higher speed, so B is hotter."
+      "why": "The lines are different shapes, so the speeds are different. Q's peak is at a higher speed, so Q is hotter."
      }
     ]
    },
@@ -18186,29 +18188,29 @@
       "t": "Its peak is at a higher speed, so its molecules are faster on average.",
       "ok": true,
       "why": "",
-      "sup": "B"
+      "sup": "Line Q"
      },
      {
       "t": "Its peak is higher, so more of its molecules are moving.",
       "ok": false,
       "why": "Every molecule in both gases is moving. A higher peak only means more molecules have speeds close to the most common one.",
-      "sup": "A"
+      "sup": "Line P"
      },
      {
       "t": "Its line reaches higher speeds, so every one of its molecules is faster.",
       "ok": false,
-      "why": "Not every molecule: B still has some slow molecules. It is the average speed that is higher.",
-      "sup": "B"
+      "why": "Not every molecule: Q still has some slow molecules. It is the average speed that is higher.",
+      "sup": "Line Q"
      },
      {
       "t": "Both lines cover the same area, so the average speeds are the same.",
       "ok": false,
-      "why": "The same area means the same number of molecules. The average speeds differ: B's peak is at a higher speed.",
+      "why": "The same area means the same number of molecules. The average speeds differ: Q's peak is at a higher speed.",
       "sup": "Neither: the temperatures are the same"
      }
     ]
    },
-   "feedback": "At a higher temperature the molecules have more kinetic energy on average, so the whole spread of speeds shifts to higher speeds. B's peak is at a higher speed, so B is hotter. Some molecules are still slow, so it is the average speed that rises.",
+   "feedback": "At a higher temperature the molecules have more kinetic energy on average, so the whole spread of speeds shifts to higher speeds. Q's peak is at a higher speed, so Q is hotter. Some molecules are still slow, so it is the average speed that rises.",
    "key_terms": [
     "average speed",
     "temperature",
@@ -18227,7 +18229,7 @@
     "ystep": 2,
     "lines": [
      {
-      "label": "A",
+      "label": "P",
       "pts": [
        [
         0,
@@ -18336,7 +18338,7 @@
       ]
      },
      {
-      "label": "B",
+      "label": "Q",
       "pts": [
        [
         0,
@@ -18530,7 +18532,7 @@
    "spec": "P5.18",
    "type": "mcq",
    "level": 2,
-   "stem": "Two sealed flasks hold the same gas. Flask A is at {ta}. Flask B is at {tb}. In which flask do the molecules move faster on average?",
+   "stem": "Two sealed flasks hold the same gas. Flask X is at {ta}. Flask Y is at {tb}. In which flask do the molecules move faster on average?",
    "options": [
     {
      "t": "{k}",
@@ -18563,8 +18565,8 @@
     {
      "ta": "290 K",
      "tb": "20 °C",
-     "k": "Flask B",
-     "d1": "Flask A",
+     "k": "Flask Y",
+     "d1": "Flask X",
      "d2": "The same in both",
      "tbk": "293 K",
      "w1": "290 is the bigger number, but 20 °C is 293 K, which is hotter than 290 K.",
@@ -18573,8 +18575,8 @@
     {
      "ta": "250 K",
      "tb": "−20 °C",
-     "k": "Flask B",
-     "d1": "Flask A",
+     "k": "Flask Y",
+     "d1": "Flask X",
      "d2": "The same in both",
      "tbk": "253 K",
      "w1": "−20 °C is 253 K, which is hotter than 250 K.",
@@ -18583,8 +18585,8 @@
     {
      "ta": "350 K",
      "tb": "80 °C",
-     "k": "Flask B",
-     "d1": "Flask A",
+     "k": "Flask Y",
+     "d1": "Flask X",
      "d2": "The same in both",
      "tbk": "353 K",
      "w1": "350 is the bigger number, but 80 °C is 353 K, which is hotter than 350 K.",
@@ -18594,17 +18596,17 @@
      "ta": "300 K",
      "tb": "27 °C",
      "k": "The same in both",
-     "d1": "Flask A",
-     "d2": "Flask B",
+     "d1": "Flask X",
+     "d2": "Flask Y",
      "tbk": "300 K",
-     "w1": "The bigger number is not the hotter flask: 27 °C is 27 + 273 = 300 K, the same as flask A.",
-     "w2": "27 °C is 27 + 273 = 300 K, the same temperature as flask A, so neither is faster."
+     "w1": "The bigger number is not the hotter flask: 27 °C is 27 + 273 = 300 K, the same as flask X.",
+     "w2": "27 °C is 27 + 273 = 300 K, the same temperature as flask X, so neither is faster."
     },
     {
      "ta": "310 K",
      "tb": "30 °C",
-     "k": "Flask A",
-     "d1": "Flask B",
+     "k": "Flask X",
+     "d1": "Flask Y",
      "d2": "The same in both",
      "tbk": "303 K",
      "w1": "30 °C is 303 K, which is colder than 310 K.",
@@ -18614,11 +18616,11 @@
      "ta": "373 K",
      "tb": "100 °C",
      "k": "The same in both",
-     "d1": "Flask A",
-     "d2": "Flask B",
+     "d1": "Flask X",
+     "d2": "Flask Y",
      "tbk": "373 K",
-     "w1": "The bigger number is not the hotter flask: 100 °C is 100 + 273 = 373 K, the same as flask A.",
-     "w2": "100 °C is 100 + 273 = 373 K, the same temperature as flask A, so neither is faster."
+     "w1": "The bigger number is not the hotter flask: 100 °C is 100 + 273 = 373 K, the same as flask X.",
+     "w2": "100 °C is 100 + 273 = 373 K, the same temperature as flask X, so neither is faster."
     }
    ],
    "use": [
@@ -19861,7 +19863,7 @@
    "spec": "P5.19",
    "type": "columns",
    "level": 2,
-   "stem": "Cylinder A holds {g} at {t} and {pa} kPa. Cylinder B holds the same gas at {t} and {pb} kPa. Choose one answer in each column.",
+   "stem": "Cylinder X holds {g} at {t} and {pa} kPa. Cylinder Y holds the same gas at {t} and {pb} kPa. How do they compare? Choose one answer in each column.",
    "columns": [
     {
      "q": "Average kinetic energy of the molecules",
@@ -19872,12 +19874,12 @@
        "why": ""
       },
       {
-       "t": "Greater in A",
+       "t": "Greater in X",
        "ok": false,
-       "why": "A has the higher pressure because more molecules hit each square metre of its walls each second. At the same temperature the molecules have the same average kinetic energy."
+       "why": "X has the higher pressure because more molecules hit each square metre of its walls each second. At the same temperature the molecules have the same average kinetic energy."
       },
       {
-       "t": "Greater in B",
+       "t": "Greater in Y",
        "ok": false,
        "why": "The pressure doesn't set the energy of each molecule. Both gases are at the same temperature, so the average kinetic energy is the same."
       }
@@ -19887,24 +19889,24 @@
      "q": "Molecules hitting each square metre of wall each second",
      "options": [
       {
-       "t": "Greater in A",
+       "t": "Greater in X",
        "ok": true,
        "why": ""
       },
       {
        "t": "The same in both",
        "ok": false,
-       "why": "The molecules move just as fast in both, so the higher pressure in A must come from more of them hitting each square metre of wall each second."
+       "why": "The molecules move just as fast in both, so the higher pressure in X must come from more of them hitting each square metre of wall each second."
       },
       {
-       "t": "Greater in B",
+       "t": "Greater in Y",
        "ok": false,
-       "why": "A has the higher pressure. At the same temperature each hit is just as hard, so more molecules must hit each square metre of A's walls each second."
+       "why": "X has the higher pressure. At the same temperature each hit is just as hard, so more molecules must hit each square metre of X's walls each second."
       }
      ]
     }
    ],
-   "feedback": "The average kinetic energy of the molecules depends only on the kelvin temperature. Both cylinders are at the same temperature, so it is the same in both. A has a higher pressure because it has more molecules hitting each square metre of wall each second.",
+   "feedback": "The average kinetic energy of the molecules depends only on the kelvin temperature. Both cylinders are at the same temperature, so it is the same in both. X has a higher pressure because it has more molecules hitting each square metre of wall each second.",
    "key_terms": [
     "kinetic energy",
     "temperature"
@@ -20163,27 +20165,27 @@
    "spec": "P5.19",
    "type": "mcq",
    "level": 3,
-   "stem": "Gas A is at 0 °C. Gas B, the same gas, is at 273 °C. How does the average kinetic energy of the molecules of B compare with A?",
+   "stem": "A gas is heated from 0 °C to 273 °C. What happens to the average kinetic energy of its molecules?",
    "options": [
     {
-     "t": "B's is twice A's",
+     "t": "It doubles",
      "ok": true,
      "why": ""
     },
     {
-     "t": "B's is 273 times A's",
+     "t": "It becomes 273 times as big",
      "ok": false,
-     "why": "0 °C isn't zero energy: it is 273 K. 273 °C is 546 K, which is twice 273 K, so B's is twice A's."
+     "why": "0 °C isn't zero energy: it is 273 K. 273 °C is 546 K, which is twice 273 K, so it doubles."
     },
     {
-     "t": "A's is zero, so only B's molecules move",
+     "t": "It starts from zero, as molecules at 0 °C don't move",
      "ok": false,
      "why": "At 0 °C (273 K) the molecules are still moving fast. Zero kinetic energy would need absolute zero, −273 °C."
     },
     {
-     "t": "B's is the same as A's",
+     "t": "It stays the same, as it is the same gas",
      "ok": false,
-     "why": "B is hotter: 546 K against 273 K. The average kinetic energy is proportional to the kelvin temperature, so B's is twice A's."
+     "why": "The gas is hotter: 546 K against 273 K. The average kinetic energy is proportional to the kelvin temperature, so it doubles."
     }
    ],
    "feedback": "Change to kelvin.\n0 °C = 273 K\n273 °C = 546 K\nThe kelvin temperature has doubled, so the average kinetic energy doubles. 0 °C isn't zero energy.",
@@ -20207,7 +20209,7 @@
    "spec": "P5.19",
    "type": "mcq",
    "level": 2,
-   "stem": "Air is a mixture of nitrogen and oxygen at the same temperature. An oxygen molecule has slightly more mass than a nitrogen molecule. How does the average kinetic energy of the oxygen molecules compare with that of the nitrogen molecules?",
+   "stem": "In air, the nitrogen and oxygen are at the same temperature. An oxygen molecule has slightly more mass than a nitrogen molecule. How does the average kinetic energy of the oxygen molecules compare with the nitrogen molecules'?",
    "options": [
     {
      "t": "The same, as both gases are at the same temperature",
@@ -22595,7 +22597,7 @@
    "spec": "P5.22",
    "type": "numeric",
    "level": 3,
-   "stem": "A narrow glass tube of the same width all the way along is sealed at one end. A column of air {L1} cm long is trapped in it at a pressure of {p1} kPa. The air is {act} at constant temperature until the column is {L2} cm long. Calculate the new pressure of the air.",
+   "stem": "A narrow tube, the same width all along, is sealed at one end. It traps a column of air {L1} cm long at {p1} kPa. At constant temperature, the air is {act} until the column is {L2} cm long. Calculate the new pressure of the air.",
    "unit": {
     "show": "kPa"
    },
@@ -23610,7 +23612,7 @@
    "spec": "P5.8",
    "type": "twotier",
    "level": 3,
-   "stem": "Beaker A holds 1 kg of ice at 0 °C. Beaker B holds 1 kg of water at 0 °C.",
+   "stem": "One beaker holds 1 kg of ice at 0 °C. Another holds 1 kg of water at 0 °C.",
    "tier1": {
     "q": "Which stores more energy?",
     "options": [
@@ -26698,19 +26700,19 @@
    "spec": "P5.12",
    "type": "twotier",
    "level": 2,
-   "stem": "Blocks A and B have the same mass. Each is given the same amount of energy. Block A warms by 5 °C and block B warms by 10 °C.",
+   "stem": "Blocks X and Y have the same mass. Each is given the same amount of energy. Block X warms by 5 °C and block Y warms by 10 °C.",
    "tier1": {
     "q": "Which block is made of the material with the greater specific heat capacity?",
     "options": [
      {
-      "t": "Block A",
+      "t": "Block X",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Block B",
+      "t": "Block Y",
       "ok": false,
-      "why": "B warmed more, so each °C took less energy. The material needing more energy for each °C, A, has the greater specific heat capacity."
+      "why": "Y warmed more, so each °C took less energy. The material needing more energy for each °C, X, has the greater specific heat capacity."
      },
      {
       "t": "Both the same",
@@ -26726,19 +26728,19 @@
       "t": "Each kilogram needed more energy for each °C rise.",
       "ok": true,
       "why": "",
-      "sup": "Block A"
+      "sup": "Block X"
      },
      {
       "t": "Its temperature rose more for the same energy.",
       "ok": false,
       "why": "A bigger rise for the same energy means each °C took less energy: a smaller specific heat capacity.",
-      "sup": "Block B"
+      "sup": "Block Y"
      },
      {
       "t": "Its particles hold more energy at a higher temperature.",
       "ok": false,
       "why": "Both blocks received the same energy. What matters is how much energy each °C rise takes.",
-      "sup": "Block B"
+      "sup": "Block Y"
      },
      {
       "t": "Equal masses given equal energy store it equally.",
@@ -26748,7 +26750,7 @@
      }
     ]
    },
-   "feedback": "Specific heat capacity is the energy needed to raise 1 kg by 1 °C. Block A rose by only 5 °C for the same energy and mass, so each °C took twice as much energy: A's material has the greater specific heat capacity.",
+   "feedback": "Specific heat capacity is the energy needed to raise 1 kg by 1 °C. Block X rose by only 5 °C for the same energy and mass, so each °C took twice as much energy: X's material has the greater specific heat capacity.",
    "key_terms": [
     "specific heat capacity"
    ],

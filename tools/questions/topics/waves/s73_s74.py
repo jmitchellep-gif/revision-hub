@@ -264,7 +264,7 @@ tmulti("S73-08", "P3.24", 3, "A student tests two stretched metal wires, P and Q
                   lines=[dict(pts=[["{ax%d}" % i, "{ay%d}" % i] for i in range(NG)], label="P"),
                          dict(pts=[["{bx%d}" % i, "{by%d}" % i] for i in range(NG)], label="Q")]))
 
-mcq("S73-09", "P3.24", 2, "A loudspeaker is connected to a signal generator. A steady note is played, and the frequency is turned up slowly from 1000 Hz to 30 000 Hz. The loudspeaker keeps vibrating all the time. What does a teenager with healthy hearing notice?",
+mcq("S73-09", "P3.24", 2, "A loudspeaker plays a steady note. Its frequency is turned up slowly from 1000 Hz to 30 000 Hz, and the loudspeaker keeps vibrating. What does a teenager with healthy hearing notice?",
     [o("The note gets higher, then can't be heard above about 20 000 Hz.", True),
      o("The note gets higher, and can still be heard at 30 000 Hz.", why="Above about 20 000 Hz the loudspeaker still makes sound, but it is too high for humans to hear."),
      o("The note gets louder, then can't be heard above about 20 000 Hz.", why="Raising the frequency raises the pitch, not the loudness. Loudness depends on amplitude."),
@@ -296,14 +296,14 @@ work("S73-10", {"a": "speed = distance ÷ time\nspeed = {D} ÷ {xt}\nspeed = {xA
 v = []
 for d, ti in [(51, 0.30), (66, 0.40), (85, 0.50), (70, 0.40), (48, 0.30), (99, 0.60)]:
     v.append({"band": 0, "D": d, "TI": ti, "TT": ti, "N": 1, "answer": r6(2 * d / ti),
-              "q": "A student stands %d m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is %s s. Calculate the speed of sound." % (d, "%.2f" % ti)})
+              "q": "A student stands %d m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. The time between one clap and the next is %s s. Calculate the speed of sound." % (d, "%.2f" % ti)})
 for d, n, tt in [(51, 20, 6.0), (66, 20, 8.0), (85, 10, 5.0), (70, 20, 8.0), (48, 20, 6.0), (99, 10, 6.0)]:
     v.append({"band": 1, "D": d, "TI": r6(tt / n), "TT": tt, "N": n, "answer": r6(2 * d * n / tt),
-              "q": "A student stands %d m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times %d intervals between claps: %s s. Calculate the speed of sound." % (d, n, "%.1f" % tt)})
+              "q": "A student stands %d m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times %d intervals between claps: %s s. Calculate the speed of sound." % (d, n, "%.1f" % tt)})
 for d, a, b, c in [(52, 6.2, 6.0, 6.1), (61, 7.3, 7.1, 7.2), (75, 8.9, 8.7, 8.8), (81, 9.6, 9.4, 9.5), (50, 6.0, 5.8, 5.9)]:   # close repeats, no anomaly to leave out
     tt = r6((a + b + c) / 3)
     v.append({"band": 2, "D": d, "TI": r6(tt / 20), "TT": tt, "N": 20, "answer": r6(2 * d * 20 / tt), "ra": "%.1f" % a, "rb": "%.1f" % b, "rc": "%.1f" % c, "rs": "%.1f" % (a + b + c),
-              "q": "A student stands %d m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: %s s, %s s and %s s. Calculate the speed of sound." % (d, "%.1f" % a, "%.1f" % b, "%.1f" % c)})
+              "q": "A student stands %d m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times 20 intervals between claps three times: %s s, %s s and %s s. Calculate the speed of sound." % (d, "%.1f" % a, "%.1f" % b, "%.1f" % c)})
 numeric("S73-11", "P3.25", 2, "{q}", "m/s", v,
         "Between claps, the sound goes to the wall and back: 2 × the distance. Find the time for one interval (total time ÷ number of intervals, using the mean of any repeats), then speed = 2 × distance ÷ time for one interval.",
         ["speed of sound", "echo", "mean"], wrong_from=["D/TI", "2*D/TT", "D/TT", "D*N/TT", "TI/(2*D)", "2*D*TI"])
@@ -316,7 +316,7 @@ work("S73-11", {"a": "Between claps, the sound goes to the wall and back, so it 
                      "mean = ({ra} + {rb} + {rc}) ÷ 3\nmean = {rs} ÷ 3\nmean = {xTT} s\ntime for one interval = {xTT} ÷ {N}\ntime for one interval = {xTI} s\n" + _ECHO},
      lambda v: {"x2D": wn(2 * v["D"]), "xTI": "%.2f" % v["TI"] if v["band"] == 0 else wn(v["TI"]), "xTT": "%.1f" % v["TT"]})
 
-mcq("S73-12", "P3.25", 2, "Two students measure the speed of sound. One bangs two blocks together. The other, some distance away, uses a stopwatch, started on seeing the blocks hit and stopped on hearing the bang. Why should they stand at least 100 m apart, not 10 m apart?",
+mcq("S73-12", "P3.25", 2, "To measure the speed of sound, one student bangs two blocks together. Another times from seeing the blocks hit to hearing the bang. Why should they stand at least 100 m apart, not 10 m?",
     [o("So the time taken is long enough to measure", True),
      o("So the sound has room to reach its full speed", why="Sound travels at a steady speed through still air from the moment it is made. The problem with 10 m is that 0.03 s is far too short to time by hand."),
      o("So the light has time to reach the person timing", why="Light crosses 10 m or 100 m almost instantly. The problem is the sound's time: over 10 m it is only about 0.03 s, shorter than human reaction time."),
@@ -430,7 +430,7 @@ cols("S73-19", "P3.25", 1, "Two students measure the speed of sound across a pla
      "Distance with a trundle wheel (or long tape measure); time with a stopwatch, started on seeing the bang made and stopped on hearing it. Then speed = distance ÷ time.",
      ["trundle wheel", "stopwatch", "speed of sound"], not_with=["S73-14"])
 
-mcq("S73-20", "P3.25", 2, "A student improves her speed of sound experiment. She puts two microphones a measured distance apart, in line with a loudspeaker. A timer starts when a click reaches the first microphone and stops when it reaches the second. Why is this better than timing by hand with a stopwatch?",
+mcq("S73-20", "P3.25", 2, "To measure the speed of sound, a student puts two microphones a measured distance apart, in line with a loudspeaker. A timer starts when a click reaches the first microphone and stops when it reaches the second. Why is this better than timing by hand with a stopwatch?",
     [o("The timer starts and stops with no human reaction time.", True),
      o("The timer reads to 0.001 s, so reaction time no longer matters.", why="A finer reading doesn't remove reaction time on its own. Here the microphones start and stop the timer, so no person has to react."),
      o("The microphones can be much further apart than two people.", why="The microphones are usually only a few metres apart. Because the timer has no reaction time, even a short distance can be timed."),
@@ -601,7 +601,7 @@ for A, g, P in [(2, 5, 4), (3, 10, 5), (2.5, 2, 2.5), (1.5, 20, 4), (3.5, 4, 5)]
 pts = v[0]["pts"]
 for vv in v:
     del vv["pts"]
-numeric("S74-05", "P3.26", 2, "A microphone picks up a steady note. The graph shows the trace on the oscilloscope screen, which is 10 squares across and 8 squares up. With no sound, the trace is a flat line along the middle of the screen, 4 squares up. The vertical scale is {g} mV per square. What is the amplitude of the signal?", "mV", v,
+numeric("S74-05", "P3.26", 2, "The graph shows the oscilloscope trace of a steady note. With no sound, the trace is a flat line along the middle of the screen, 4 squares up. The vertical scale is {g} mV per square. What is the amplitude of the signal?", "mV", v,
         "Amplitude is measured from the middle line (where the trace sits with no sound) to the top of a wave: count those squares and multiply by the mV per square. Top to bottom is twice the amplitude.",
         ["amplitude", "oscilloscope", "voltage"], wrong_from=["2*A*g", "(4+A)*g", "A", "g", "A*g/2"],
         graph=screen([dict(pts=pts)]), tol={"abs_from_tmax": 1})
@@ -780,7 +780,7 @@ twotier("S74-22", "P3.28", 2, "Two notes are displayed on an oscilloscope with t
         "With the same time base, Q's period is half of P's, so Q's frequency is twice P's: Q has the higher pitch. The equal heights mean the two notes are equally loud.",
         ["pitch", "frequency", "time period"], not_with=["S74-20", "S74-21"])
 
-# two traces on one screen: B (dashed) compared with A (solid)
+# two traces on one screen: Q (dashed) compared with P (solid)
 PL = {(1, 1): "higher pitched and louder", (1, 0): "higher pitched and quieter", (0, 1): "lower pitched and louder", (0, 0): "lower pitched and quieter"}
 rows = []
 for pa, aa, pb, ab in [(4, 2, 2, 3), (2.5, 3, 5, 1.5), (5, 1.5, 2.5, 3), (2, 3, 4, 2), (4, 3, 2, 1.5), (2.5, 1.5, 5, 3)]:
@@ -789,10 +789,10 @@ for pa, aa, pb, ab in [(4, 2, 2, 3), (2.5, 3, 5, 1.5), (5, 1.5, 2.5, 3), (2, 3, 
     vv["ptsA"] = trace_pts(vv, "a", aa, pa)
     vv["ptsB"] = trace_pts(vv, "b", ab, pb, phase=math.pi / 2)
     assert abs(vv["ay80"] - vv["by80"]) >= 1, (pa, pb)
-    why = {(1, 1): "B's waves span fewer squares (higher frequency) and are taller (bigger amplitude).",
-           (1, 0): "B's waves span fewer squares (higher frequency) but are shorter (smaller amplitude).",
-           (0, 1): "B's waves span more squares (lower frequency) but are taller (bigger amplitude).",
-           (0, 0): "B's waves span more squares (lower frequency) and are shorter (smaller amplitude)."}[(hb, lb)]
+    why = {(1, 1): "Q's waves span fewer squares (higher frequency) and are taller (bigger amplitude).",
+           (1, 0): "Q's waves span fewer squares (higher frequency) but are shorter (smaller amplitude).",
+           (0, 1): "Q's waves span more squares (lower frequency) but are taller (bigger amplitude).",
+           (0, 0): "Q's waves span more squares (lower frequency) and are shorter (smaller amplitude)."}[(hb, lb)]
     opts = [(PL[(hb, lb)], "")]
     for key in [(1 - hb, lb), (hb, 1 - lb), (1 - hb, 1 - lb)]:
         rule = {(1, 0): "Pitch depends on frequency, read across the screen.", (0, 1): "Loudness depends on amplitude, the height of the waves.",
@@ -803,10 +803,10 @@ for pa, aa, pb, ab in [(4, 2, 2, 3), (2.5, 3, 5, 1.5), (5, 1.5, 2.5, 3), (2, 3, 
 ptsA, ptsB = rows[0]["ptsA"], rows[0]["ptsB"]
 for r in rows:
     del r["ptsA"], r["ptsB"]
-tmcq("S74-23", "P3.28", 2, "The graph shows the traces of two sounds, A (solid line) and B (dashed line), on an oscilloscope with the same settings for both. Compared with sound A, sound B is",
+tmcq("S74-23", "P3.28", 2, "The graph shows the traces of two sounds, P (solid line) and Q (dashed line), on an oscilloscope with the same settings for both. Compared with sound P, sound Q is",
      rows, "Across the screen: fewer squares per wave means a shorter period, a higher frequency and a higher pitch. Up the screen: taller waves mean a bigger amplitude and a louder sound.",
      ["pitch", "frequency", "loudness", "amplitude"],
-     graph=screen([dict(pts=ptsA, label="A"), dict(pts=ptsB, label="B")]))
+     graph=screen([dict(pts=ptsA, label="P"), dict(pts=ptsB, label="Q")]))
 
 typed("S74-24", "P3.28", 1, "A guitar string vibrates faster when it is tightened, so its frequency rises. Which property of the sound we hear depends on its frequency?", "One word",
       ["pitch", "the pitch", "its pitch", "pitch of the sound", "the pitch of the note", "how high the note is", "how high or low the note is", "how high it sounds", "how high or low it sounds"],
@@ -880,12 +880,12 @@ twotier("S74-28", "P3.29", 2, "A loudspeaker plays a steady note. A student move
         ["amplitude", "loudness", "frequency", "time period"], not_with=["S74-26"])
 
 cols("S74-29", "P3.29", 2, "A second sound is quieter and lower pitched than the first. Both are shown on an oscilloscope with the same settings. How does the second trace compare with the first? Choose one answer in each column.",
-     [("Height of the waves", [o("Smaller", True), o("Larger", why="Quieter means a smaller amplitude, so the waves are not as tall."),
-                               o("The same", why="Loudness depends on amplitude, so a quieter sound must have smaller waves.")]),
-      ("Squares for one complete wave", [o("More", True), o("Fewer", why="Lower pitch means lower frequency and a longer period, so each wave spans more squares."),
-                                       o("The same", why="Pitch depends on frequency. A lower pitch has a longer period, so each wave spans more squares.")])],
+     [("Height of the waves", [o("Smaller", True), o("The same", why="Loudness depends on amplitude, so a quieter sound must have smaller waves."),
+                               o("Larger", why="Quieter means a smaller amplitude, so the waves are not as tall.")]),
+      ("Squares for one complete wave", [o("Fewer", why="Lower pitch means lower frequency and a longer period, so each wave spans more squares."),
+                                       o("The same", why="Pitch depends on frequency. A lower pitch has a longer period, so each wave spans more squares."), o("More", True)])],
      "Quieter means smaller amplitude: shorter waves. Lower pitch means lower frequency and a longer period: each wave spans more squares. Examiners report students drawing the right height but the same or a shorter period.",
-     ["amplitude", "loudness", "pitch", "time period"], not_with=["S74-21", "S74-26"])
+     ["amplitude", "loudness", "pitch", "time period"], scale=True, not_with=["S74-21", "S74-26"])
 
 spot("S74-30", "P3.29", 2, "A student compares the traces of a quiet and a loud sound from the same tuning fork.",
      ["Both sounds come from the same tuning fork, so they have the same pitch.", "So the loud sound has a higher frequency.",

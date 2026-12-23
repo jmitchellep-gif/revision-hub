@@ -4536,24 +4536,24 @@
    "spec": "P1.4",
    "type": "twotier",
    "level": 2,
-   "stem": "Runner A runs 200 m in 25 s. Runner B runs 300 m in 40 s.",
+   "stem": "One runner runs 200 m in 25 s. Another runs 300 m in 40 s.",
    "tier1": {
     "q": "Which runner has the greater average speed?",
     "options": [
      {
-      "t": "Runner A",
+      "t": "The 200 m runner",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Runner B",
+      "t": "The 300 m runner",
       "ok": false,
-      "why": "B runs further, but takes longer. A: 200 ÷ 25 = 8 m/s. B: 300 ÷ 40 = 7.5 m/s."
+      "why": "The 300 m runner goes further, but takes longer. 200 ÷ 25 = 8 m/s and 300 ÷ 40 = 7.5 m/s."
      },
      {
       "t": "They have the same average speed",
       "ok": false,
-      "why": "Work out each one: A: 200 ÷ 25 = 8 m/s. B: 300 ÷ 40 = 7.5 m/s."
+      "why": "Work out each one: 200 ÷ 25 = 8 m/s and 300 ÷ 40 = 7.5 m/s."
      }
     ]
    },
@@ -4561,32 +4561,32 @@
     "q": "Why?",
     "options": [
      {
-      "t": "A covers more metres per second on average.",
+      "t": "This runner covers more metres per second on average.",
       "ok": true,
       "why": "",
-      "sup": "Runner A"
+      "sup": "The 200 m runner"
      },
      {
-      "t": "B covers more distance in total, over the whole run.",
+      "t": "This runner covers more distance in total.",
       "ok": false,
-      "why": "Total distance isn't speed: B also takes longer. On average A covers 8 m each second, B 7.5 m.",
-      "sup": "Runner B"
+      "why": "Total distance isn't speed: the 300 m runner also takes longer. On average the 200 m runner covers 8 m each second, the 300 m runner 7.5 m.",
+      "sup": "The 300 m runner"
      },
      {
-      "t": "B keeps running for longer.",
+      "t": "This runner keeps running for longer.",
       "ok": false,
       "why": "Running for longer doesn't make a runner faster. Speed is the distance covered each second.",
-      "sup": "Runner B"
+      "sup": "The 300 m runner"
      },
      {
-      "t": "Both run for less than a minute.",
+      "t": "This runner and the other both run for under a minute.",
       "ok": false,
       "why": "The times are different (25 s and 40 s), and so are the distances. Work out distance ÷ time for each.",
       "sup": "They have the same average speed"
      }
     ]
    },
-   "feedback": "Average speed = distance ÷ time.\nA: 200 ÷ 25 = 8 m/s\nB: 300 ÷ 40 = 7.5 m/s\nOn average, A covers more distance per second.",
+   "feedback": "Average speed = distance ÷ time.\n200 m runner: 200 ÷ 25 = 8 m/s\n300 m runner: 300 ÷ 40 = 7.5 m/s\nOn average, the 200 m runner covers more distance per second.",
    "key_terms": [
     "average speed"
    ],
@@ -7002,10 +7002,10 @@
    "spec": "P1.3",
    "type": "columns",
    "level": 2,
-   "stem": "The graph shows the motion of two cars, A and B. Choose one answer in each column.",
+   "stem": "The graph shows the motion of two cars, P and Q. Choose one answer in each column.",
    "columns": [
     {
-     "q": "Car A",
+     "q": "Car P",
      "options": [
       {
        "t": "Constant speed",
@@ -7015,22 +7015,22 @@
       {
        "t": "Speeding up",
        "ok": false,
-       "why": "A's line is straight, so its gradient (speed) doesn't change."
+       "why": "P's line is straight, so its gradient (speed) doesn't change."
       },
       {
        "t": "Slowing down",
        "ok": false,
-       "why": "A's line is straight, so its gradient (speed) doesn't change."
+       "why": "P's line is straight, so its gradient (speed) doesn't change."
       },
       {
        "t": "Stationary",
        "ok": false,
-       "why": "A's distance keeps increasing, so it is moving."
+       "why": "P's distance keeps increasing, so it is moving."
       }
      ]
     },
     {
-     "q": "Car B",
+     "q": "Car Q",
      "options": [
       {
        "t": "Slowing down",
@@ -7040,17 +7040,17 @@
       {
        "t": "Speeding up",
        "ok": false,
-       "why": "B's line gets less steep, so its speed is decreasing."
+       "why": "Q's line gets less steep, so its speed is decreasing."
       },
       {
        "t": "Constant speed",
        "ok": false,
-       "why": "B's line is curved: it gets less steep, so the speed is decreasing."
+       "why": "Q's line is curved: it gets less steep, so the speed is decreasing."
       },
       {
        "t": "Stationary",
        "ok": false,
-       "why": "B's distance keeps increasing until 10 s, so it is moving."
+       "why": "Q's distance keeps increasing until 10 s, so it is moving."
       }
      ]
     }
@@ -7085,7 +7085,7 @@
         80
        ]
       ],
-      "label": "A"
+      "label": "P"
      },
      {
       "pts": [
@@ -7134,7 +7134,7 @@
         100
        ]
       ],
-      "label": "B"
+      "label": "Q"
      }
     ]
    },
@@ -7150,27 +7150,27 @@
    "spec": "P1.3",
    "type": "mcq",
    "level": 2,
-   "stem": "The graph shows two runners, A and B, running from the same starting line along a straight track. B sets off later than A. What is true at the moment the two lines cross?",
+   "stem": "The graph shows two runners, P and Q, running from the same starting line along a straight track. Q sets off later than P. What is true at the moment the two lines cross?",
    "options": [
     {
-     "t": "A and B have run the same distance.",
+     "t": "P and Q have run the same distance.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "A and B are running at the same speed.",
+     "t": "P and Q are running at the same speed.",
      "ok": false,
      "why": "The lines have different gradients where they cross, so the speeds are different. Crossing means the same distance at the same time."
     },
     {
-     "t": "A and B have both stopped running.",
+     "t": "P and Q have both stopped running.",
      "ok": false,
      "why": "Stopped would mean horizontal lines. Both lines slope upwards where they cross."
     },
     {
-     "t": "B is running more slowly than A.",
+     "t": "Q is running more slowly than P.",
      "ok": false,
-     "why": "B's line is steeper where they cross, so B is faster. That is how B catches up."
+     "why": "Q's line is steeper where they cross, so Q is faster. That is how Q catches up."
     }
    ],
    "feedback": "Where two distance-time lines cross, both have covered the same distance at the same time: one runner draws level with the other. The steeper line is the faster runner.",
@@ -7198,7 +7198,7 @@
         160
        ]
       ],
-      "label": "A"
+      "label": "P"
      },
      {
       "pts": [
@@ -7211,7 +7211,7 @@
         200
        ]
       ],
-      "label": "B"
+      "label": "Q"
      }
     ]
    },
@@ -8402,24 +8402,24 @@
    "spec": "P1.3",
    "type": "twotier",
    "level": 2,
-   "stem": "The graph shows two cyclists, A and B, riding along the same road.",
+   "stem": "The graph shows two cyclists, P and Q, riding along the same road.",
    "tier1": {
     "q": "Which cyclist is riding faster?",
     "options": [
      {
-      "t": "Cyclist A",
+      "t": "Cyclist P",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Cyclist B",
+      "t": "Cyclist Q",
       "ok": false,
-      "why": "B rides further, but over a longer time. A: 200 m in 40 s = 5 m/s. B: 240 m in 60 s = 4 m/s."
+      "why": "Q rides further, but over a longer time. P: 200 m in 40 s = 5 m/s. Q: 240 m in 60 s = 4 m/s."
      },
      {
       "t": "Both at the same speed",
       "ok": false,
-      "why": "The lines have different gradients. A: 5 m/s. B: 4 m/s."
+      "why": "The lines have different gradients. P: 5 m/s. Q: 4 m/s."
      }
     ]
    },
@@ -8430,29 +8430,29 @@
       "t": "Its line is steeper.",
       "ok": true,
       "why": "",
-      "sup": "Cyclist A"
+      "sup": "Cyclist P"
      },
      {
       "t": "Its line reaches a greater distance.",
       "ok": false,
-      "why": "The final distance depends on how long each rides, too. Speed is the gradient: A's line is steeper.",
-      "sup": "Cyclist B"
+      "why": "The final distance depends on how long each rides, too. Speed is the gradient: P's line is steeper.",
+      "sup": "Cyclist Q"
      },
      {
       "t": "Its line goes on for a longer time.",
       "ok": false,
-      "why": "Riding for longer doesn't mean riding faster. Speed is the gradient: A's line is steeper.",
-      "sup": "Cyclist B"
+      "why": "Riding for longer doesn't mean riding faster. Speed is the gradient: P's line is steeper.",
+      "sup": "Cyclist Q"
      },
      {
       "t": "Both lines are straight.",
       "ok": false,
-      "why": "Straight lines show that each speed is constant, not that they are equal. A's line is steeper.",
+      "why": "Straight lines show that each speed is constant, not that they are equal. P's line is steeper.",
       "sup": "Both at the same speed"
      }
     ]
    },
-   "feedback": "Speed is the gradient of a distance-time graph. A's line is steeper.\nA: 200 ÷ 40 = 5 m/s\nB: 240 ÷ 60 = 4 m/s",
+   "feedback": "Speed is the gradient of a distance-time graph. P's line is steeper.\nP: 200 ÷ 40 = 5 m/s\nQ: 240 ÷ 60 = 4 m/s",
    "key_terms": [
     "gradient",
     "speed",
@@ -8478,7 +8478,7 @@
         200
        ]
       ],
-      "label": "A"
+      "label": "P"
      },
      {
       "pts": [
@@ -8491,7 +8491,7 @@
         240
        ]
       ],
-      "label": "B"
+      "label": "Q"
      }
     ]
    },
@@ -9413,7 +9413,7 @@
    "spec": "P1.3",
    "type": "twotier",
    "level": 2,
-   "stem": "The graph shows two trains, A and B, on parallel tracks. Both distances are measured from the same signal post.",
+   "stem": "The graph shows two trains, P and Q, on parallel tracks. Both distances are measured from the same signal post.",
    "tier1": {
     "q": "Which train is moving faster?",
     "options": [
@@ -9423,14 +9423,14 @@
       "why": ""
      },
      {
-      "t": "Train A is faster",
+      "t": "Train P is faster",
       "ok": false,
-      "why": "A is further from the signal post, but it is not moving faster: both lines rise 200 m in 40 s, so both speeds are 5 m/s."
+      "why": "P is further from the signal post, but it is not moving faster: both lines rise 200 m in 40 s, so both speeds are 5 m/s."
      },
      {
-      "t": "Train B is faster",
+      "t": "Train Q is faster",
       "ok": false,
-      "why": "B never catches up: the gap stays 50 m all the way. Both lines rise 200 m in 40 s, so both speeds are 5 m/s."
+      "why": "Q never catches up: the gap stays 50 m all the way. Both lines rise 200 m in 40 s, so both speeds are 5 m/s."
      }
     ]
    },
@@ -9444,22 +9444,22 @@
       "sup": "Neither is faster"
      },
      {
-      "t": "A's line is higher up the graph.",
+      "t": "P's line is higher up the graph.",
       "ok": false,
       "why": "Higher up means further from the signal post, not faster. Speed is the gradient, and the gradients are the same.",
-      "sup": "Train A is faster"
+      "sup": "Train P is faster"
      },
      {
-      "t": "A's line reaches a greater distance.",
+      "t": "P's line reaches a greater distance.",
       "ok": false,
-      "why": "A started further along. Both lines rise by the same 200 m in 40 s: the same gradient, the same speed.",
-      "sup": "Train A is faster"
+      "why": "P started further along. Both lines rise by the same 200 m in 40 s: the same gradient, the same speed.",
+      "sup": "Train P is faster"
      },
      {
-      "t": "B's line starts lower down the graph.",
+      "t": "Q's line starts lower down the graph.",
       "ok": false,
-      "why": "Starting lower means B started nearer the signal post, not that it goes faster. The gap stays 50 m: both lines have the same gradient.",
-      "sup": "Train B is faster"
+      "why": "Starting lower means Q started nearer the signal post, not that it goes faster. The gap stays 50 m: both lines have the same gradient.",
+      "sup": "Train Q is faster"
      }
     ]
    },
@@ -9489,7 +9489,7 @@
         250
        ]
       ],
-      "label": "A"
+      "label": "P"
      },
      {
       "pts": [
@@ -9502,7 +9502,7 @@
         200
        ]
       ],
-      "label": "B"
+      "label": "Q"
      }
     ]
    },
@@ -9862,40 +9862,40 @@
    "spec": "P1.3",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. Two runners, A and B, set off together from the same starting line on a straight track. The graph shows their distance-time graphs. A student compares them.",
+   "stem": "Spot the error. Two runners, P and Q, set off together from the same starting line on a straight track. The distance-time graph shows both runners. A student compares them.",
    "lines": [
     "Both runners start from the same place at the same time.",
-    "Line A is steeper than line B.",
-    "So runner A has a smaller speed than runner B.",
-    "Runner A's speed is 200 ÷ 40 = 5 m/s."
+    "Line P is steeper than line Q.",
+    "So runner P has a smaller speed than runner Q.",
+    "Runner P's speed is 200 ÷ 40 = 5 m/s."
    ],
    "wrong": 2,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "So runner A has a greater speed than runner B.",
+      "t": "So runner P has a greater speed than runner Q.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "So runner A has the same speed as runner B.",
+      "t": "So runner P has the same speed as runner Q.",
       "ok": false,
-      "why": "The lines have different gradients, so the speeds are different. Both runners reach 200 m, but A gets there sooner: A is faster."
+      "why": "The lines have different gradients, so the speeds are different. Both runners reach 200 m, but P gets there sooner: P is faster."
      },
      {
-      "t": "So runner A has a greater acceleration than runner B.",
+      "t": "So runner P has a greater acceleration than runner Q.",
       "ok": false,
       "why": "The gradient of a distance-time graph is the speed, not the acceleration. Both lines are straight, so neither runner is accelerating."
      },
      {
-      "t": "So runner A has a smaller acceleration than runner B.",
+      "t": "So runner P has a smaller acceleration than runner Q.",
       "ok": false,
       "why": "The gradient of a distance-time graph is the speed, not the acceleration. Both lines are straight, so neither runner is accelerating."
      }
     ]
    },
-   "feedback": "Gradient = speed, so the steeper line is the faster runner.\nA: 200 ÷ 40 = 5 m/s\nB: 200 ÷ 50 = 4 m/s",
+   "feedback": "Gradient = speed, so the steeper line is the faster runner.\nP: 200 ÷ 40 = 5 m/s\nQ: 200 ÷ 50 = 4 m/s",
    "key_terms": [
     "gradient",
     "speed",
@@ -9924,7 +9924,7 @@
         200
        ]
       ],
-      "label": "A"
+      "label": "P"
      },
      {
       "pts": [
@@ -9937,7 +9937,7 @@
         200
        ]
       ],
-      "label": "B"
+      "label": "Q"
      }
     ]
    },
@@ -11257,24 +11257,24 @@
    "spec": "P1.6",
    "type": "twotier",
    "level": 2,
-   "stem": "Car A speeds up steadily from 10 m/s to 30 m/s in 10 s. Car B speeds up steadily from rest to 12 m/s in 4 s.",
+   "stem": "A car speeds up steadily from 10 m/s to 30 m/s in 10 s. A motorbike speeds up steadily from rest to 12 m/s in 4 s.",
    "tier1": {
-    "q": "Which car has the greater acceleration?",
+    "q": "Which has the greater acceleration?",
     "options": [
      {
-      "t": "Car B",
+      "t": "The motorbike",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Car A",
+      "t": "The car",
       "ok": false,
-      "why": "A gains more velocity in total (20 m/s), but it takes 10 s. That is 2 m/s each second; B gains 3 m/s each second."
+      "why": "The car gains more velocity in total (20 m/s), but it takes 10 s. That is 2 m/s each second; the motorbike gains 3 m/s each second."
      },
      {
       "t": "They have the same acceleration",
       "ok": false,
-      "why": "Work out each one: A (30 − 10) ÷ 10 = 2 m/s², B (12 − 0) ÷ 4 = 3 m/s²."
+      "why": "Work out each one: car (30 − 10) ÷ 10 = 2 m/s², motorbike (12 − 0) ÷ 4 = 3 m/s²."
      }
     ]
    },
@@ -11285,19 +11285,19 @@
       "t": "Its velocity increases by more in each second.",
       "ok": true,
       "why": "",
-      "sup": "Car B"
+      "sup": "The motorbike"
      },
      {
       "t": "It gains more velocity altogether.",
       "ok": false,
-      "why": "A gains 20 m/s and B only 12 m/s, but A takes longer. Acceleration is the change each second.",
-      "sup": "Car A"
+      "why": "The car gains 20 m/s and the motorbike only 12 m/s, but the car takes longer. Acceleration is the change each second.",
+      "sup": "The car"
      },
      {
       "t": "It reaches the higher final velocity.",
       "ok": false,
       "why": "A final velocity doesn't decide the acceleration. What matters is how fast the velocity changes.",
-      "sup": "Car A"
+      "sup": "The car"
      },
      {
       "t": "Both speed up steadily, so the rates match.",
@@ -11307,7 +11307,7 @@
      }
     ]
    },
-   "feedback": "Acceleration is the change in velocity each second.\nA: (30 − 10) ÷ 10 = 2 m/s²\nB: 12 ÷ 4 = 3 m/s²",
+   "feedback": "Acceleration is the change in velocity each second.\nCar: (30 − 10) ÷ 10 = 2 m/s²\nMotorbike: 12 ÷ 4 = 3 m/s²",
    "key_terms": [
     "acceleration",
     "change in velocity"
@@ -13145,7 +13145,7 @@
    "spec": "P1.10",
    "type": "columns",
    "level": 2,
-   "stem": "A ball is dropped from rest from a height of 20 m. Air resistance can be ignored. Take g = 10 N/kg, and take downwards as positive. A student uses v² = u² + (2 × a × s) to find its speed as it lands. Which values should go into the equation? Choose one in each column.",
+   "stem": "A ball is dropped from rest from a height of 20 m. Ignore air resistance. Take g = 10 N/kg and downwards as positive. To find its landing speed with v² = u² + (2 × a × s), which values go in? Choose one answer in each column.",
    "columns": [
     {
      "q": "u",
@@ -13833,24 +13833,24 @@
    "spec": "P1.7",
    "type": "twotier",
    "level": 2,
-   "stem": "The velocity-time graph shows two cars, A (solid line) and B (dashed line), speeding up from rest.",
+   "stem": "The velocity-time graph shows two cars, P (solid line) and Q (dashed line), speeding up from rest.",
    "tier1": {
     "q": "Which car has the greater acceleration?",
     "options": [
      {
-      "t": "Car A",
+      "t": "Car P",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Car B",
+      "t": "Car Q",
       "ok": false,
-      "why": "B reaches a higher velocity, but it takes twice as long. A's line is steeper: 2 m/s² against B's 1.5 m/s²."
+      "why": "Q reaches a higher velocity, but it takes twice as long. P's line is steeper: 2 m/s² against Q's 1.5 m/s²."
      },
      {
       "t": "They have the same acceleration",
       "ok": false,
-      "why": "The lines have different gradients: A gains 20 m/s in 10 s (2 m/s²), B gains 30 m/s in 20 s (1.5 m/s²)."
+      "why": "The lines have different gradients: P gains 20 m/s in 10 s (2 m/s²), Q gains 30 m/s in 20 s (1.5 m/s²)."
      }
     ]
    },
@@ -13861,19 +13861,19 @@
       "t": "Its line is steeper.",
       "ok": true,
       "why": "",
-      "sup": "Car A"
+      "sup": "Car P"
      },
      {
       "t": "It reaches the higher velocity.",
       "ok": false,
       "why": "The highest velocity doesn't decide the acceleration. The gradient of the line does.",
-      "sup": "Car B"
+      "sup": "Car Q"
      },
      {
       "t": "It speeds up for the longer time.",
       "ok": false,
       "why": "Speeding up for longer doesn't mean a bigger acceleration. Compare the gradients.",
-      "sup": "Car B"
+      "sup": "Car Q"
      },
      {
       "t": "Both lines are straight and start at zero.",
@@ -13883,7 +13883,7 @@
      }
     ]
    },
-   "feedback": "The gradient of a velocity-time graph is the acceleration.\nA: 20 ÷ 10 = 2 m/s²\nB: 30 ÷ 20 = 1.5 m/s²\nThe steeper line has the greater acceleration.",
+   "feedback": "The gradient of a velocity-time graph is the acceleration.\nP: 20 ÷ 10 = 2 m/s²\nQ: 30 ÷ 20 = 1.5 m/s²\nThe steeper line has the greater acceleration.",
    "key_terms": [
     "velocity-time graph",
     "gradient",
@@ -13912,7 +13912,7 @@
         20
        ]
       ],
-      "label": "A"
+      "label": "P"
      },
      {
       "pts": [
@@ -13925,7 +13925,7 @@
         30
        ]
       ],
-      "label": "B"
+      "label": "Q"
      }
     ]
    },
@@ -13941,7 +13941,7 @@
    "spec": "P1.7",
    "type": "mcq",
    "level": 3,
-   "stem": "In a crash test, a car moving at 15 m/s hits a barrier and stops. In a second test, the car has a soft front, hits the barrier at the same speed and takes longer to stop. Assume the deceleration is constant in each test. How is the velocity-time graph for the second collision different?",
+   "stem": "In a crash test, a car hits a barrier at 15 m/s and stops. A second car, with a soft front, hits the barrier at the same speed and takes longer to stop. Each deceleration is constant. How does the second car's velocity-time graph compare with the first car's?",
    "options": [
     {
      "t": "Less steep, because the deceleration is smaller",
@@ -19765,7 +19765,7 @@
    "spec": "P1.15",
    "type": "columns",
    "level": 1,
-   "stem": "In a tug of war, team A pulls the rope to the left with a force of 1200 N. Team B pulls it to the right with a force of 1150 N. The rope starts at rest. Choose one answer in each column.",
+   "stem": "In a tug of war, one team pulls the rope to the left with 1200 N. The other team pulls it to the right with 1150 N. The rope starts at rest. Choose one answer in each column.",
    "columns": [
     {
      "q": "Size of the resultant force on the rope",
@@ -19798,7 +19798,7 @@
       {
        "t": "It moves to the right",
        "ok": false,
-       "why": "Team A's pull is the larger one, so the resultant force, and the movement, is towards team A."
+       "why": "The pull to the left is the larger one, so the resultant force, and the movement, is to the left."
       },
       {
        "t": "It stays still",
@@ -19808,7 +19808,7 @@
      ]
     }
    ],
-   "feedback": "1200 N left and 1150 N right give a resultant of 50 N to the left, so the rope starts to move to the left, towards team A.",
+   "feedback": "1200 N left and 1150 N right give a resultant of 50 N to the left, so the rope starts to move to the left.",
    "key_terms": [
     "resultant force"
    ],
@@ -21252,6 +21252,7 @@
     "resultant force",
     "balanced forces"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -21603,7 +21604,7 @@
    "spec": "P1.15",
    "type": "typed",
    "level": 2,
-   "stem": "A car is travelling forwards along a straight, level road. The driver brakes and the car slows down without changing direction. In which direction is the resultant force on the car while it slows down?",
+   "stem": "A car moving forwards along a straight road brakes and slows down. In which direction is the resultant force on it while it slows down?",
    "answer_hint": "A word or a short phrase",
    "accept": [
     "backwards",
@@ -21956,10 +21957,10 @@
    "spec": "P1.15",
    "type": "columns",
    "level": 2,
-   "stem": "A crane lifts a crate vertically upwards at a constant speed. A student draws a force diagram of the crate. The tension in the cable is an upward arrow 4 cm long. She adds one arrow for the only other force on the crate. Choose one answer in each column.",
+   "stem": "A crane lifts a crate straight up at a constant speed. On a force diagram of the crate, the tension in the cable is an upward arrow 4 cm long. One other force acts on the crate. How should its arrow be drawn? Choose one answer in each column.",
    "columns": [
     {
-     "q": "Label for the new arrow",
+     "q": "Label on the arrow",
      "options": [
       {
        "t": "Weight",
@@ -21979,7 +21980,7 @@
      ]
     },
     {
-     "q": "The new arrow",
+     "q": "Direction and length",
      "options": [
       {
        "t": "Downwards, 4 cm long",
@@ -24705,19 +24706,19 @@
    "spec": "P1.17",
    "type": "twotier",
    "level": 2,
-   "stem": "The same resultant force acts on two trolleys on a flat bench. Trolley A has a mass of 1 kg. Trolley B has a mass of 2 kg.",
+   "stem": "The same resultant force acts on a 1 kg trolley and a 2 kg trolley on a flat bench.",
    "tier1": {
     "q": "Which trolley has the larger acceleration?",
     "options": [
      {
-      "t": "Trolley A",
+      "t": "The 1 kg trolley",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Trolley B",
+      "t": "The 2 kg trolley",
       "ok": false,
-      "why": "B has more mass, so the same force gives it less acceleration: F = m × a."
+      "why": "It has more mass, so the same force gives it less acceleration: F = m × a."
      },
      {
       "t": "Both the same",
@@ -24730,22 +24731,22 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Trolley A has less mass, so it is easier to speed up.",
+      "t": "It has less mass, so it is easier to speed up.",
       "ok": true,
       "why": "",
-      "sup": "Trolley A"
+      "sup": "The 1 kg trolley"
      },
      {
-      "t": "Trolley B has more mass, so the force has more to push on.",
+      "t": "It has more mass, so the force has more to push on.",
       "ok": false,
       "why": "More mass means more to speed up, so the same force gives it less acceleration.",
-      "sup": "Trolley B"
+      "sup": "The 2 kg trolley"
      },
      {
-      "t": "Trolley B's weight adds to the force, so it speeds up more.",
+      "t": "Its greater weight adds to the force, so it speeds up more.",
       "ok": false,
       "why": "Weight acts downwards. On a flat bench it doesn't push the trolley along.",
-      "sup": "Trolley B"
+      "sup": "The 2 kg trolley"
      },
      {
       "t": "The force is the same, so the acceleration is the same.",
@@ -24755,7 +24756,7 @@
      }
     ]
    },
-   "feedback": "A has half the mass of B, so the same force gives it twice the acceleration. For example, a 2 N force gives A 2 m/s² but B only 1 m/s².",
+   "feedback": "The 1 kg trolley has half the mass, so the same force gives it twice the acceleration. For example, a 2 N force gives it 2 m/s² but the 2 kg trolley only 1 m/s².",
    "key_terms": [
     "acceleration",
     "mass"
@@ -28612,24 +28613,24 @@
    "spec": "P1.18",
    "type": "twotier",
    "level": 2,
-   "stem": "The graph shows how the weight of an object depends on its mass on two planets, A and B.",
+   "stem": "The graph shows how the weight of an object depends on its mass on two planets, P and Q.",
    "tier1": {
     "q": "Which planet has the greater gravitational field strength?",
     "options": [
      {
-      "t": "Planet A",
+      "t": "Planet P",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Planet B",
+      "t": "Planet Q",
       "ok": false,
-      "why": "B's line reaches a greater weight only because it goes on to a greater mass. For each kilogram, A gives 8 N and B only 4 N."
+      "why": "Q's line reaches a greater weight only because it goes on to a greater mass. For each kilogram, P gives 8 N and Q only 4 N."
      },
      {
       "t": "Both the same",
       "ok": false,
-      "why": "The lines have different gradients. A: 64 ÷ 8 = 8 N/kg. B: 80 ÷ 20 = 4 N/kg."
+      "why": "The lines have different gradients. P: 64 ÷ 8 = 8 N/kg. Q: 80 ÷ 20 = 4 N/kg."
      }
     ]
    },
@@ -28640,19 +28641,19 @@
       "t": "Its line has a greater gradient.",
       "ok": true,
       "why": "",
-      "sup": "Planet A"
+      "sup": "Planet P"
      },
      {
       "t": "Its line reaches a greater weight.",
       "ok": false,
       "why": "That depends on how far the line goes. Compare the weight for each kilogram: the gradient.",
-      "sup": "Planet B"
+      "sup": "Planet Q"
      },
      {
       "t": "Its line goes on to a greater mass.",
       "ok": false,
       "why": "The range of masses tested doesn't set g. The gradient (weight ÷ mass) does.",
-      "sup": "Planet B"
+      "sup": "Planet Q"
      },
      {
       "t": "Both lines are straight and start at the origin.",
@@ -28662,7 +28663,7 @@
      }
     ]
    },
-   "feedback": "W = m × g, so g is the weight on each kilogram: the gradient of a weight-mass graph.\nA: 64 ÷ 8 = 8 N/kg\nB: 80 ÷ 20 = 4 N/kg",
+   "feedback": "W = m × g, so g is the weight on each kilogram: the gradient of a weight-mass graph.\nP: 64 ÷ 8 = 8 N/kg\nQ: 80 ÷ 20 = 4 N/kg",
    "key_terms": [
     "gravitational field strength",
     "gradient",
@@ -28688,7 +28689,7 @@
         64
        ]
       ],
-      "label": "A"
+      "label": "P"
      },
      {
       "pts": [
@@ -28701,7 +28702,7 @@
         80
        ]
       ],
-      "label": "B"
+      "label": "Q"
      }
     ]
    },
@@ -29618,7 +29619,7 @@
    "spec": "P1.21",
    "type": "columns",
    "level": 2,
-   "stem": "A skydiver starts falling vertically from rest in still air. She reaches terminal velocity before opening her parachute. Compare her weight with the air resistance on her at each moment. Choose one answer in each column.",
+   "stem": "A skydiver falls from rest and reaches terminal velocity before she opens her parachute. How does her weight compare with the air resistance on her at each moment? Choose one answer in each column.",
    "columns": [
     {
      "q": "Just after she jumps",
@@ -29644,14 +29645,14 @@
      "q": "At terminal velocity",
      "options": [
       {
-       "t": "They are equal",
-       "ok": true,
-       "why": ""
-      },
-      {
        "t": "Weight is bigger",
        "ok": false,
        "why": "If weight were bigger she would still be speeding up. At terminal velocity the forces are balanced."
+      },
+      {
+       "t": "They are equal",
+       "ok": true,
+       "why": ""
       },
       {
        "t": "Air resistance is bigger",
@@ -29664,11 +29665,6 @@
      "q": "Just after the parachute opens",
      "options": [
       {
-       "t": "Air resistance is bigger",
-       "ok": true,
-       "why": ""
-      },
-      {
        "t": "Weight is bigger",
        "ok": false,
        "why": "Her weight hasn't changed, but the big parachute suddenly makes air resistance much bigger. That is why she slows down."
@@ -29677,6 +29673,11 @@
        "t": "They are equal",
        "ok": false,
        "why": "The parachute makes air resistance jump up while she is still moving fast, so it is bigger than her weight and she slows down."
+      },
+      {
+       "t": "Air resistance is bigger",
+       "ok": true,
+       "why": ""
       }
      ]
     }
@@ -29691,6 +29692,7 @@
    "not_with": [
     "S10-17"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -31246,24 +31248,24 @@
    "spec": "P1.21",
    "type": "twotier",
    "level": 3,
-   "stem": "Two balls have the same size, shape and surface texture. Ball A has twice the mass of ball B. Both are dropped from a tall tower.",
+   "stem": "Two balls have the same size, shape and surface texture, but one has twice the mass of the other. Both are dropped from a tall tower.",
    "tier1": {
     "q": "Which ball has the higher terminal velocity?",
     "options": [
      {
-      "t": "Ball A",
+      "t": "The heavier ball",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Ball B",
+      "t": "The lighter ball",
       "ok": false,
-      "why": "Ball B is lighter, so a smaller air resistance balances its weight. It reaches that at a lower speed."
+      "why": "It is lighter, so a smaller air resistance balances its weight. It reaches that at a lower speed."
      },
      {
       "t": "They have the same terminal velocity",
       "ok": false,
-      "why": "Same size and shape means the same air resistance at each speed, but ball A's weight is bigger, so it needs a higher speed to balance it."
+      "why": "Same size and shape means the same air resistance at each speed, but the heavier ball's weight is bigger, so it needs a higher speed to balance it."
      }
     ]
    },
@@ -31274,19 +31276,19 @@
       "t": "More air resistance is needed to balance its weight, so it must fall faster.",
       "ok": true,
       "why": "",
-      "sup": "Ball A"
+      "sup": "The heavier ball"
      },
      {
       "t": "Heavier objects always have a bigger acceleration caused by gravity.",
       "ok": false,
-      "why": "Without air resistance all objects fall with the same acceleration. A is faster at the end only because it needs more air resistance to balance its weight.",
-      "sup": "Ball A"
+      "why": "Without air resistance all objects fall with the same acceleration. The heavier ball is faster at the end only because it needs more air resistance to balance its weight.",
+      "sup": "The heavier ball"
      },
      {
       "t": "Lighter objects get less air resistance, so they keep speeding up for longer.",
       "ok": false,
       "why": "Air resistance depends on speed, size and shape, not mass. The lighter ball is balanced at a lower speed.",
-      "sup": "Ball B"
+      "sup": "The lighter ball"
      },
      {
       "t": "Same size and shape gives the same air resistance, so the speeds must match.",
@@ -36494,10 +36496,10 @@
    "spec": "P1.22",
    "type": "columns",
    "level": 2,
-   "stem": "A student investigates a steel spring, a copper wire and a rubber band. The spring and wire stay below their limits of proportionality. The rubber band is stretched over a wide range of lengths. What shape is each graph? Choose one answer in each column.",
+   "stem": "A student plots a force-extension graph for a steel spring and a copper wire, both kept below their limits of proportionality, and for a rubber band stretched a long way. What shape is each graph? Choose one answer in each column.",
    "columns": [
     {
-     "q": "A steel spring",
+     "q": "Steel spring",
      "options": [
       {
        "t": "Straight line through the origin",
@@ -36517,7 +36519,7 @@
      ]
     },
     {
-     "q": "A copper wire",
+     "q": "Copper wire",
      "options": [
       {
        "t": "Straight line through the origin",
@@ -36537,7 +36539,7 @@
      ]
     },
     {
-     "q": "A rubber band",
+     "q": "Rubber band",
      "options": [
       {
        "t": "Curve from the origin",
@@ -37909,29 +37911,29 @@
    "spec": "P1.24",
    "type": "twotier",
    "level": 2,
-   "stem": "Two springs, A and B, are each 5.0 cm long. Both are stretched with a heavy load. When the load is removed, spring A is 5.0 cm long and spring B is 5.8 cm long.",
+   "stem": "A steel spring and a brass spring are each 5.0 cm long. Both are stretched with a heavy load. When the load is removed, the steel spring is 5.0 cm long and the brass spring is 5.8 cm long.",
    "tier1": {
     "q": "Which spring showed fully elastic behaviour?",
     "options": [
      {
-      "t": "Spring A",
+      "t": "The steel spring",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Spring B",
+      "t": "The brass spring",
       "ok": false,
-      "why": "Spring B stayed 0.8 cm longer than it started, so it didn't recover its original shape."
+      "why": "It stayed 0.8 cm longer than it started, so it didn't recover its original shape."
      },
      {
-      "t": "Both A and B",
+      "t": "Both springs",
       "ok": false,
-      "why": "Spring B stayed longer than its original length, so it didn't behave elastically."
+      "why": "The brass spring stayed longer than its original length, so it didn't behave elastically."
      },
      {
-      "t": "Neither A nor B",
+      "t": "Neither spring",
       "ok": false,
-      "why": "Spring A went back to its original 5.0 cm, so it did behave elastically."
+      "why": "The steel spring went back to its original 5.0 cm, so it did behave elastically."
      }
     ]
    },
@@ -37942,29 +37944,29 @@
       "t": "It went back to its original length when unloaded.",
       "ok": true,
       "why": "",
-      "sup": "Spring A"
+      "sup": "The steel spring"
      },
      {
       "t": "It kept some extension, so it can still stretch further.",
       "ok": false,
       "why": "Keeping part of the extension means it did not recover its original shape: that is not elastic.",
-      "sup": "Spring B"
+      "sup": "The brass spring"
      },
      {
       "t": "Both springs got shorter when the load was removed.",
       "ok": false,
       "why": "Getting shorter isn't enough. Elastic means going all the way back to the original length.",
-      "sup": "Both A and B"
+      "sup": "Both springs"
      },
      {
       "t": "Neither spring went back to zero length when unloaded.",
       "ok": false,
-      "why": "It is the extension that should go back to zero, not the length. Spring A's extension did.",
-      "sup": "Neither A nor B"
+      "why": "It is the extension that should go back to zero, not the length. The steel spring's extension did.",
+      "sup": "Neither spring"
      }
     ]
    },
-   "feedback": "Elastic behaviour means recovering the original shape once the forces are removed. Spring A went back to 5.0 cm; spring B was permanently stretched.",
+   "feedback": "Elastic behaviour means recovering the original shape once the forces are removed. The steel spring went back to 5.0 cm; the brass spring was permanently stretched.",
    "key_terms": [
     "elastic behaviour",
     "extension"
@@ -37987,7 +37989,7 @@
    "spec": "P1.24",
    "type": "numeric",
    "level": 3,
-   "stem": "A student loads a metal wire past its limit of proportionality, up to 30 N, then removes the load. The graph shows the extension as the load goes up and then comes off. By how much is the wire longer than its original length once the load is removed?",
+   "stem": "A student loads a metal wire past its limit of proportionality, up to 30 N, then removes the load. The graph shows the extension. Once the load is removed, how much longer is the wire than at the start?",
    "unit": {
     "show": "mm"
    },
@@ -41450,16 +41452,16 @@
    "spec": "P1.27",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the error. Ball A (mass 0.2 kg) moves to the right at 3 m/s and hits ball B (mass 0.4 kg), which is at rest. A bounces back to the left at 1 m/s. Velocities to the right are positive. A student calculates B's velocity after the collision.",
+   "stem": "Spot the error. Ball P (mass 0.2 kg) moves to the right at 3 m/s and hits ball Q (mass 0.4 kg), which is at rest. P bounces back to the left at 1 m/s. Velocities to the right are positive. A student calculates Q's velocity after the collision.",
    "lines": [
     "p = m × v",
     "Momentum before = 0.2 × 3",
     "= 0.6 kg m/s",
-    "Momentum of A after = 0.2 × (+1)",
+    "Momentum of P after = 0.2 × (+1)",
     "= +0.2 kg m/s",
-    "Momentum of B after = 0.6 − (+0.2)",
+    "Momentum of Q after = 0.6 − (+0.2)",
     "= 0.4 kg m/s",
-    "Velocity of B = 0.4 ÷ 0.4",
+    "Velocity of Q = 0.4 ÷ 0.4",
     "= 1 m/s"
    ],
    "wrong": 3,
@@ -41467,28 +41469,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Momentum of A after = 0.2 × (−1)",
+      "t": "Momentum of P after = 0.2 × (−1)",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Momentum of A after = 0.4 × (−1)",
+      "t": "Momentum of P after = 0.4 × (−1)",
       "ok": false,
-      "why": "0.4 kg is B's mass. A's momentum uses A's mass, 0.2 kg."
+      "why": "0.4 kg is Q's mass. P's momentum uses P's mass, 0.2 kg."
      },
      {
-      "t": "Momentum of A after = 0.2 × (−3)",
+      "t": "Momentum of P after = 0.2 × (−3)",
       "ok": false,
-      "why": "3 m/s was A's speed before the collision. After it, A moves at 1 m/s to the left: −1 m/s."
+      "why": "3 m/s was P's speed before the collision. After it, P moves at 1 m/s to the left: −1 m/s."
      },
      {
-      "t": "Momentum of A after = 0.4 × (−3)",
+      "t": "Momentum of P after = 0.4 × (−3)",
       "ok": false,
-      "why": "Two slips: use A's mass (0.2 kg), and A's velocity after the collision (1 m/s to the left: −1 m/s)."
+      "why": "Two slips: use P's mass (0.2 kg), and P's velocity after the collision (1 m/s to the left: −1 m/s)."
      }
     ]
    },
-   "feedback": "A bounces back to the left, so its velocity after is −1 m/s.\nMomentum of A after = 0.2 × (−1)\n= −0.2 kg m/s\nMomentum of B after = 0.6 − (−0.2)\n= 0.8 kg m/s\nVelocity of B = 0.8 ÷ 0.4\n= 2 m/s",
+   "feedback": "P bounces back to the left, so its velocity after is −1 m/s.\nMomentum of P after = 0.2 × (−1)\n= −0.2 kg m/s\nMomentum of Q after = 0.6 − (−0.2)\n= 0.8 kg m/s\nVelocity of Q = 0.8 ÷ 0.4\n= 2 m/s",
    "key_terms": [
     "conservation of momentum",
     "vector",
@@ -41681,12 +41683,12 @@
    "spec": "P1.27",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the error. Trolley A (mass 2 kg) moving at 5 m/s catches up with trolley B (mass 3 kg) moving at 2.5 m/s in the same direction. They stick together. A student calculates their velocity after the collision.",
+   "stem": "Spot the error. Trolley P (mass 2 kg) moving at 5 m/s catches up with trolley Q (mass 3 kg) moving at 2.5 m/s in the same direction. They stick together. A student calculates their velocity after the collision.",
    "lines": [
     "p = m × v",
-    "Momentum of A = 2 × 5",
+    "Momentum of P = 2 × 5",
     "= 10 kg m/s",
-    "Momentum of B = 3 × 2.5",
+    "Momentum of Q = 3 × 2.5",
     "= 7.5 kg m/s",
     "Total momentum = 10 − 7.5",
     "= 2.5 kg m/s",
@@ -41706,7 +41708,7 @@
      {
       "t": "Total momentum = 10 + 2.5",
       "ok": false,
-      "why": "2.5 m/s is B's velocity. Add B's momentum, 7.5 kg m/s."
+      "why": "2.5 m/s is Q's velocity. Add Q's momentum, 7.5 kg m/s."
      },
      {
       "t": "Total momentum = 5 + 2.5",
@@ -41716,7 +41718,7 @@
      {
       "t": "Total momentum = 5 + 7.5",
       "ok": false,
-      "why": "5 m/s is A's velocity. Add A's momentum, 10 kg m/s."
+      "why": "5 m/s is P's velocity. Add P's momentum, 10 kg m/s."
      }
     ]
    },
@@ -41743,14 +41745,14 @@
    "spec": "P1.27",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. Skater A (mass 60 kg) and skater B (mass 80 kg) stand still on ice, then push apart. A moves off at 2 m/s. A student calculates the speed of B.",
+   "stem": "Spot the error. Skater P (mass 60 kg) and skater Q (mass 80 kg) stand still on ice, then push apart. P moves off at 2 m/s. A student calculates the speed of Q.",
    "lines": [
     "p = m × v",
     "Momentum before = 0",
-    "Momentum of A = 60 × 2",
+    "Momentum of P = 60 × 2",
     "= 120 kg m/s",
-    "Momentum of B = 120 kg m/s (opposite direction)",
-    "Speed of B = 120 ÷ 140",
+    "Momentum of Q = 120 kg m/s (opposite direction)",
+    "Speed of Q = 120 ÷ 140",
     "= 0.857 m/s"
    ],
    "wrong": 5,
@@ -41758,28 +41760,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Speed of B = 120 ÷ 80",
+      "t": "Speed of Q = 120 ÷ 80",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Speed of B = 80 ÷ 120",
+      "t": "Speed of Q = 80 ÷ 120",
       "ok": false,
       "why": "That is mass ÷ momentum, upside down. Momentum = mass × velocity, so divide the momentum by the mass."
      },
      {
-      "t": "Speed of B = 120 ÷ 60",
+      "t": "Speed of Q = 120 ÷ 60",
       "ok": false,
-      "why": "60 kg is A's mass. Divide by the mass of the skater whose speed you want: B, 80 kg."
+      "why": "60 kg is P's mass. Divide by the mass of the skater whose speed you want: Q, 80 kg."
      },
      {
-      "t": "Speed of B = 60 ÷ 120",
+      "t": "Speed of Q = 60 ÷ 120",
       "ok": false,
-      "why": "Two slips: divide momentum by mass, and use B's mass, 80 kg."
+      "why": "Two slips: divide momentum by mass, and use Q's mass, 80 kg."
      }
     ]
    },
-   "feedback": "The skaters move apart separately, so don't add their masses. B's momentum is 120 kg m/s, equal and opposite to A's.\nSpeed of B = 120 ÷ 80\n= 1.5 m/s",
+   "feedback": "The skaters move apart separately, so don't add their masses. Q's momentum is 120 kg m/s, equal and opposite to P's.\nSpeed of Q = 120 ÷ 80\n= 1.5 m/s",
    "key_terms": [
     "conservation of momentum",
     "explosion"
@@ -41799,9 +41801,9 @@
    "spec": "P1.26",
    "type": "twotier",
    "level": 2,
-   "stem": "Modern cars have a crumple zone at the front, which crushes in a crash. Two otherwise identical cars, one with a crumple zone and one without, hit a wall at the same speed and stop. Each carries a passenger of the same mass wearing a seat belt.",
+   "stem": "Two identical cars hit a wall at the same speed and stop. Only one has a crumple zone, a front part that crushes in a crash. Each carries a passenger of the same mass wearing a seat belt.",
    "tier1": {
-    "q": "Compared with the car without one, what is the average force on the passengers in the car with a crumple zone?",
+    "q": "With the crumple zone, the average force on the passenger is",
     "options": [
      {
       "t": "Smaller",
@@ -42290,9 +42292,9 @@
    "spec": "P1.26",
    "type": "twotier",
    "level": 3,
-   "stem": "A cycle helmet has a foam liner that crushes when the head hits the ground. A cyclist's helmet was damaged in a fall and the foam is now crushed. In a second fall, the head hits the ground at the same speed.",
+   "stem": "A cycle helmet has a foam liner that crushes when the head hits the ground. After one fall, the foam is crushed. In a second fall, the head hits the ground at the same speed.",
    "tier1": {
-    "q": "Compared with the first fall, what would the average force on the head be?",
+    "q": "In the second fall, the average force on the head is",
     "options": [
      {
       "t": "Larger",
@@ -46316,7 +46318,7 @@
    "spec": "P1.29",
    "type": "typed",
    "level": 2,
-   "stem": "A magnet is held just above a steel paper clip. The paper clip jumps up and sticks to the magnet. While the paper clip is still rising, what type of force (for example, friction) does it exert on the magnet as the third-law partner of the magnet's pull on it?",
+   "stem": "A magnet held just above a steel paper clip pulls the clip upwards. By Newton's third law, the clip pulls down on the magnet. What type of force is the clip's pull on the magnet?",
    "answer_hint": "One or two words",
    "accept": [
     "magnetic",
@@ -46405,16 +46407,16 @@
     "gravity": "Gravity is the Earth pulling the clip. The force between clip and magnet is magnetic, the same type as the magnet's pull.",
     "gravitational force": "The force between the clip and the magnet is magnetic, the same type as the magnet's pull on the clip.",
     "weight": "Weight is the Earth pulling the clip. The clip pulls the magnet with a magnetic force.",
-    "contact": "The clip is not yet touching the magnet. A third-law pair is the same type as the magnet's pull: magnetic.",
-    "contact force": "The clip is not yet touching the magnet. A third-law pair is the same type as the magnet's pull: magnetic.",
-    "normal reaction": "That needs touching surfaces. The clip and magnet aren't touching yet; the clip's pull is magnetic.",
+    "contact": "The clip is not touching the magnet. A third-law pair is the same type as the magnet's pull: magnetic.",
+    "contact force": "The clip is not touching the magnet. A third-law pair is the same type as the magnet's pull: magnetic.",
+    "normal reaction": "That needs touching surfaces. The clip and magnet aren't touching; the clip's pull is magnetic.",
     "reaction": "Which type? A third-law partner is the same type as the magnet's pull: magnetic.",
     "none": "Every force has a partner. The clip pulls the magnet with a magnetic force.",
     "no force": "Every force has a partner. The clip pulls the magnet with a magnetic force.",
     "nothing": "Every force has a partner. The clip pulls the magnet with a magnetic force.",
     "repulsion": "The magnet attracts the clip, so the clip attracts the magnet: a magnetic force.",
     "repulsive": "The magnet attracts the clip, so the clip attracts the magnet: a magnetic force.",
-    "friction": "Friction acts between touching surfaces. While the clip is rising it isn't touching the magnet; the clip pulls the magnet with a magnetic force.",
+    "friction": "Friction acts between touching surfaces. The clip isn't touching the magnet; it pulls the magnet with a magnetic force.",
     "tension": "Tension is a pull in a string or cable. The clip pulls the magnet with a magnetic force.",
     "electrostatic": "Electrostatic forces are between charges. A magnet and steel attract with a magnetic force.",
     "air resistance": "Air resistance acts on the clip as it moves. The force on the magnet from the clip is magnetic.",
@@ -47540,9 +47542,9 @@
    "spec": "P1.29",
    "type": "twotier",
    "level": 2,
-   "stem": "Trolley A rolls along a smooth track into trolley B, which is at rest. During the collision, A pushes B forwards with a force of 12 N.",
+   "stem": "A moving trolley rolls along a smooth track into a trolley at rest. During the collision, the moving trolley pushes the other one forwards with a force of 12 N.",
    "tier1": {
-    "q": "What happens to trolley A during the collision?",
+    "q": "What happens to the moving trolley during the collision?",
     "options": [
      {
       "t": "It slows down",
@@ -47552,12 +47554,12 @@
      {
       "t": "It keeps the same speed",
       "ok": false,
-      "why": "B pushes back on A with 12 N, so there is a resultant force on A, against its motion."
+      "why": "The other trolley pushes back on it with 12 N, so there is a resultant force on it, against its motion."
      },
      {
       "t": "It speeds up",
       "ok": false,
-      "why": "B's push on A is opposite to A's push on B: backwards, so it slows A down."
+      "why": "The other trolley's push on it is opposite to its own push: backwards, so it slows down."
      }
     ]
    },
@@ -47565,32 +47567,32 @@
     "q": "Why?",
     "options": [
      {
-      "t": "B pushes A backwards with a force of 12 N.",
+      "t": "The other trolley pushes it backwards with a force of 12 N.",
       "ok": true,
       "why": "",
       "sup": "It slows down"
      },
      {
-      "t": "A passes 12 N of its force on to B, so A has less force left.",
+      "t": "It passes 12 N of its force on to the other trolley, so it has less force left.",
       "ok": false,
-      "why": "A force isn't something a body has and hands over. A slows down because B pushes it backwards with 12 N.",
+      "why": "A force isn't something a body has and hands over. It slows down because the other trolley pushes it backwards with 12 N.",
       "sup": "It slows down"
      },
      {
-      "t": "B pushes A backwards, and this cancels A's force of 12 N.",
+      "t": "The other trolley pushes it backwards, and this cancels its own force of 12 N.",
       "ok": false,
-      "why": "The two forces act on different trolleys, so they can't cancel. The 12 N backwards is the only force along the track on A, so A slows down.",
+      "why": "The two forces act on different trolleys, so they can't cancel. The 12 N backwards is the only force along the track on the moving trolley, so it slows down.",
       "sup": "It keeps the same speed"
      },
      {
-      "t": "B pushes A forwards with a force of 12 N.",
+      "t": "The other trolley pushes it forwards with a force of 12 N.",
       "ok": false,
-      "why": "The partner force is opposite to A's push on B. A pushes B forwards, so B pushes A backwards.",
+      "why": "The partner force is opposite to its push on the other trolley. It pushes forwards, so it is pushed backwards.",
       "sup": "It speeds up"
      }
     ]
    },
-   "feedback": "A pushes B forwards with 12 N, so B pushes A backwards with 12 N. That backward force slows A down while B speeds up.",
+   "feedback": "The moving trolley pushes the other forwards with 12 N, so the other pushes it backwards with 12 N. That backward force slows it down while the other trolley speeds up.",
    "key_terms": [
     "Newton's third law",
     "resultant force"
@@ -49413,10 +49415,10 @@
    "spec": "P1.31",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the error. A uniform plank of weight 200 N is 3.0 m long. It rests on a pivot 1.0 m from end A. A student finds the downward force F at end A that balances it.",
+   "stem": "Spot the error. A uniform plank of weight 200 N is 3.0 m long. It rests on a pivot 1.0 m from its left end. A student finds the downward force F at the left end that balances it.",
    "lines": [
-    "The centre of gravity is 1.5 m from end A.",
-    "The pivot is 1.0 m from end A.",
+    "The centre of gravity is 1.5 m from the left end.",
+    "The pivot is 1.0 m from the left end.",
     "So the weight acts 2.5 m from the pivot.",
     "Clockwise moment = anticlockwise moment",
     "F × 1.0 = 200 × 2.5",
@@ -49434,7 +49436,7 @@
      {
       "t": "So the weight acts 1.5 m from the pivot.",
       "ok": false,
-      "why": "1.5 m is the distance from end A. Measure from the pivot: 1.5 − 1.0 = 0.5 m."
+      "why": "1.5 m is the distance from the left end. Measure from the pivot: 1.5 − 1.0 = 0.5 m."
      },
      {
       "t": "So the weight acts 2.0 m from the pivot.",
@@ -49444,11 +49446,11 @@
      {
       "t": "So the weight acts 1.0 m from the pivot.",
       "ok": false,
-      "why": "1.0 m is the pivot's distance from A. The weight acts at the middle: 1.5 − 1.0 = 0.5 m from the pivot."
+      "why": "1.0 m is the pivot's distance from the left end. The weight acts at the middle: 1.5 − 1.0 = 0.5 m from the pivot."
      }
     ]
    },
-   "feedback": "The weight acts at the centre of gravity, 1.5 m from A; the pivot is 1.0 m from A, so the weight is 0.5 m from the pivot.\nF × 1.0 = 200 × 0.5\nF = 100 N",
+   "feedback": "The weight acts at the centre of gravity, 1.5 m from the left end; the pivot is 1.0 m from it, so the weight is 0.5 m from the pivot.\nF × 1.0 = 200 × 0.5\nF = 100 N",
    "key_terms": [
     "centre of gravity",
     "principle of moments"
@@ -50039,7 +50041,7 @@
    "spec": "P1.32",
    "type": "numeric",
    "level": 3,
-   "stem": "A uniform plank is {L} m long and has a weight of {W} N. It rests on a pivot {p} m from end A. What downward force at end A will just balance the plank?",
+   "stem": "A uniform plank is {L} m long and has a weight of {W} N. It rests on a pivot {p} m from its left end. What downward force at the left end will just balance the plank?",
    "unit": {
     "show": "N"
    },
@@ -50117,7 +50119,7 @@
      "xA": "45"
     }
    ],
-   "feedback": "The plank's weight acts at its middle (its centre of gravity).\nHalf the length = {L} ÷ 2\nHalf the length = {half} m\nPivot to middle = {half} − {p}\nPivot to middle = {dm} m\nBalanced, so the moment of the force at A equals the moment of the weight.\nF × {p} = {W} × {dm}\nF × {p} = {Mw}\nF = {Mw} ÷ {p}\nF = {xA} N",
+   "feedback": "The plank's weight acts at its middle (its centre of gravity).\nHalf the length = {L} ÷ 2\nHalf the length = {half} m\nPivot to middle = {half} − {p}\nPivot to middle = {dm} m\nBalanced, so the moment of the force at the left end equals the moment of the weight.\nF × {p} = {W} × {dm}\nF × {p} = {Mw}\nF = {Mw} ÷ {p}\nF = {xA} N",
    "key_terms": [
     "principle of moments",
     "centre of gravity"
@@ -50218,7 +50220,7 @@
    "spec": "P1.32",
    "type": "numeric",
    "level": 3,
-   "stem": "A gardener uses a straight bar {L} m long as a lever to lift a rock. Ignore the weight of the bar. The pivot is {a} m from the rock end. The rock pushes down on the bar with a force of {R} N. What downward force at the other end of the bar will just balance it?",
+   "stem": "A gardener uses a light bar {L} m long as a lever to lift a rock. The pivot is {a} m from the rock end, and the rock pushes down on the bar with {R} N. What downward force at the other end will just balance it?",
    "unit": {
     "show": "N"
    },
@@ -50437,10 +50439,10 @@
    "spec": "P1.33",
    "type": "columns",
    "level": 2,
-   "stem": "A light plank rests on two supports, A and B, one at each end. A heavy box is slid along the plank from the middle towards support A. Choose one answer in each column.",
+   "stem": "A light plank rests on two supports, P and Q, one at each end. A heavy box is slid along the plank from the middle towards support P. Choose one answer in each column.",
    "columns": [
     {
-     "q": "Upward force from support A",
+     "q": "Upward force from support P",
      "options": [
       {
        "t": "Increases",
@@ -50448,34 +50450,34 @@
        "why": ""
       },
       {
-       "t": "Decreases",
-       "ok": false,
-       "why": "The support nearer the load takes more of its weight. As the box nears A, A's force increases."
-      },
-      {
        "t": "Stays the same",
        "ok": false,
-       "why": "Taking moments about B: the box moves further from B, so its moment about B grows, and A's force must grow to balance it."
+       "why": "Taking moments about Q: the box moves further from Q, so its moment about Q grows, and P's force must grow to balance it."
+      },
+      {
+       "t": "Decreases",
+       "ok": false,
+       "why": "The support nearer the load takes more of its weight. As the box nears P, P's force increases."
       }
      ]
     },
     {
-     "q": "Upward force from support B",
+     "q": "Upward force from support Q",
      "options": [
       {
        "t": "Increases",
        "ok": false,
-       "why": "The box moves away from B, so B takes less of its weight."
+       "why": "The box moves away from Q, so Q takes less of its weight."
+      },
+      {
+       "t": "Stays the same",
+       "ok": false,
+       "why": "Taking moments about P: the box moves nearer to P, so its moment about P falls, and Q's force falls with it."
       },
       {
        "t": "Decreases",
        "ok": true,
        "why": ""
-      },
-      {
-       "t": "Stays the same",
-       "ok": false,
-       "why": "Taking moments about A: the box moves nearer to A, so its moment about A falls, and B's force falls with it."
       }
      ]
     },
@@ -50488,19 +50490,19 @@
        "why": "The two support forces always add up to the weight of the box (the plank is light), which doesn't change."
       },
       {
-       "t": "Decreases",
-       "ok": false,
-       "why": "The two support forces always add up to the weight of the box, which doesn't change."
-      },
-      {
        "t": "Stays the same",
        "ok": true,
        "why": ""
+      },
+      {
+       "t": "Decreases",
+       "ok": false,
+       "why": "The two support forces always add up to the weight of the box, which doesn't change."
       }
      ]
     }
    ],
-   "feedback": "The support nearer the box takes more of its weight. The two forces always add up to the box's weight, so as A's force increases, B's decreases by the same amount.",
+   "feedback": "The support nearer the box takes more of its weight. The two forces always add up to the box's weight, so as P's force increases, Q's decreases by the same amount.",
    "key_terms": [
     "principle of moments",
     "support forces"
@@ -50509,6 +50511,7 @@
     "S69-24",
     "S69-22"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -50529,8 +50532,8 @@
    "variants": [
     {
      "L": 4.0,
-     "desc": "A light beam 4 m long rests on two supports, A and B, one at each end. A load of weight 600 N sits 1 m from A.",
-     "S": "B",
+     "desc": "A light beam 4 m long rests on two supports, P and Q, one at each end. A load of weight 600 N sits 1 m from P.",
+     "S": "Q",
      "W": 600,
      "x": 1.0,
      "answer": 150,
@@ -50545,8 +50548,8 @@
     },
     {
      "L": 5.0,
-     "desc": "A light beam 5 m long rests on two supports, A and B, one at each end. A load of weight 800 N sits 2 m from A.",
-     "S": "B",
+     "desc": "A light beam 5 m long rests on two supports, P and Q, one at each end. A load of weight 800 N sits 2 m from P.",
+     "S": "Q",
      "W": 800,
      "x": 2.0,
      "answer": 320,
@@ -50561,8 +50564,8 @@
     },
     {
      "L": 2.0,
-     "desc": "A light beam 2 m long rests on two supports, A and B, one at each end. A load of weight 300 N sits 0.5 m from A.",
-     "S": "B",
+     "desc": "A light beam 2 m long rests on two supports, P and Q, one at each end. A load of weight 300 N sits 0.5 m from P.",
+     "S": "Q",
      "W": 300,
      "x": 0.5,
      "answer": 75,
@@ -50577,8 +50580,8 @@
     },
     {
      "L": 3.0,
-     "desc": "A light beam 3 m long rests on two supports, A and B, one at each end. A load of weight 900 N sits 1.2 m from A.",
-     "S": "B",
+     "desc": "A light beam 3 m long rests on two supports, P and Q, one at each end. A load of weight 900 N sits 1.2 m from P.",
+     "S": "Q",
      "W": 900,
      "x": 1.2,
      "answer": 360,
@@ -50593,8 +50596,8 @@
     },
     {
      "L": 6.0,
-     "desc": "A light beam 6 m long rests on two supports, A and B, one at each end. A load of weight 1200 N sits 1.5 m from A.",
-     "S": "B",
+     "desc": "A light beam 6 m long rests on two supports, P and Q, one at each end. A load of weight 1200 N sits 1.5 m from P.",
+     "S": "Q",
      "W": 1200,
      "x": 1.5,
      "answer": 300,
@@ -50609,8 +50612,8 @@
     },
     {
      "L": 2.5,
-     "desc": "A light beam 2.5 m long rests on two supports, A and B, one at each end. A load of weight 400 N sits 1 m from A.",
-     "S": "B",
+     "desc": "A light beam 2.5 m long rests on two supports, P and Q, one at each end. A load of weight 400 N sits 1 m from P.",
+     "S": "Q",
      "W": 400,
      "x": 1.0,
      "answer": 160,
@@ -50624,7 +50627,7 @@
      "xA": "160"
     }
    ],
-   "feedback": "Take moments about A, so the force from A has no moment.\nF(B) × beam length = load × distance from A\nF(B) × {Ls} = {Ws} × {xm}\nF(B) × {Ls} = {M}\nF(B) = {M} ÷ {Ls}\nF(B) = {xA} N",
+   "feedback": "Take moments about P, so the force from P has no moment.\nF(Q) × beam length = load × distance from P\nF(Q) × {Ls} = {Ws} × {xm}\nF(Q) × {Ls} = {M}\nF(Q) = {M} ÷ {Ls}\nF(Q) = {xA} N",
    "key_terms": [
     "principle of moments",
     "support forces"
@@ -50657,8 +50660,8 @@
    "variants": [
     {
      "L": 4.0,
-     "desc": "A light beam 4 m long rests on two supports, A and B, one at each end. A load of weight 800 N sits 1 m from A.",
-     "S": "A",
+     "desc": "A light beam 4 m long rests on two supports, P and Q, one at each end. A load of weight 800 N sits 1 m from P.",
+     "S": "P",
      "W": 800,
      "x": 1.0,
      "answer": 600,
@@ -50673,8 +50676,8 @@
     },
     {
      "L": 5.0,
-     "desc": "A light beam 5 m long rests on two supports, A and B, one at each end. A load of weight 1000 N sits 1.5 m from A.",
-     "S": "A",
+     "desc": "A light beam 5 m long rests on two supports, P and Q, one at each end. A load of weight 1000 N sits 1.5 m from P.",
+     "S": "P",
      "W": 1000,
      "x": 1.5,
      "answer": 700,
@@ -50689,8 +50692,8 @@
     },
     {
      "L": 2.0,
-     "desc": "A light beam 2 m long rests on two supports, A and B, one at each end. A load of weight 500 N sits 0.4 m from A.",
-     "S": "A",
+     "desc": "A light beam 2 m long rests on two supports, P and Q, one at each end. A load of weight 500 N sits 0.4 m from P.",
+     "S": "P",
      "W": 500,
      "x": 0.4,
      "answer": 400,
@@ -50705,8 +50708,8 @@
     },
     {
      "L": 3.0,
-     "desc": "A light beam 3 m long rests on two supports, A and B, one at each end. A load of weight 600 N sits 2 m from A.",
-     "S": "A",
+     "desc": "A light beam 3 m long rests on two supports, P and Q, one at each end. A load of weight 600 N sits 2 m from P.",
+     "S": "P",
      "W": 600,
      "x": 2.0,
      "answer": 200,
@@ -50721,8 +50724,8 @@
     },
     {
      "L": 6.0,
-     "desc": "A light beam 6 m long rests on two supports, A and B, one at each end. A load of weight 900 N sits 4 m from A.",
-     "S": "A",
+     "desc": "A light beam 6 m long rests on two supports, P and Q, one at each end. A load of weight 900 N sits 4 m from P.",
+     "S": "P",
      "W": 900,
      "x": 4.0,
      "answer": 300,
@@ -50737,8 +50740,8 @@
     },
     {
      "L": 2.4,
-     "desc": "A light beam 2.4 m long rests on two supports, A and B, one at each end. A load of weight 1200 N sits 0.6 m from A.",
-     "S": "A",
+     "desc": "A light beam 2.4 m long rests on two supports, P and Q, one at each end. A load of weight 1200 N sits 0.6 m from P.",
+     "S": "P",
      "W": 1200,
      "x": 0.6,
      "answer": 900,
@@ -50752,7 +50755,7 @@
      "xA": "900"
     }
    ],
-   "feedback": "Take moments about B, so the force from B has no moment.\nLoad to B = {Ls} − {xm}\nLoad to B = {y} m\nF(A) × beam length = load × distance from B\nF(A) × {Ls} = {Ws} × {y}\nF(A) × {Ls} = {M}\nF(A) = {M} ÷ {Ls}\nF(A) = {xA} N",
+   "feedback": "Take moments about Q, so the force from Q has no moment.\nLoad to Q = {Ls} − {xm}\nLoad to Q = {y} m\nF(P) × beam length = load × distance from Q\nF(P) × {Ls} = {Ws} × {y}\nF(P) × {Ls} = {M}\nF(P) = {M} ÷ {Ls}\nF(P) = {xA} N",
    "key_terms": [
     "principle of moments",
     "support forces"
@@ -50769,7 +50772,7 @@
     "fix"
    ],
    "source": "original",
-   "band": "force at support A, using the distance from B",
+   "band": "force at support P, using the distance from Q",
    "route": "4PH1"
   },
   {
@@ -50785,8 +50788,8 @@
    "variants": [
     {
      "L": 2.0,
-     "desc": "A light beam 2 m long rests on two supports, A and B, one at each end. A box of mass 40 kg sits 50 cm from A. g = 10 N/kg.",
-     "S": "B",
+     "desc": "A light beam 2 m long rests on two supports, P and Q, one at each end. A box of mass 40 kg sits 50 cm from P. g = 10 N/kg.",
+     "S": "Q",
      "m": 40,
      "W": 400,
      "xc": 50,
@@ -50803,8 +50806,8 @@
     },
     {
      "L": 1.5,
-     "desc": "A light beam 1.5 m long rests on two supports, A and B, one at each end. A box of mass 30 kg sits 60 cm from A. g = 10 N/kg.",
-     "S": "B",
+     "desc": "A light beam 1.5 m long rests on two supports, P and Q, one at each end. A box of mass 30 kg sits 60 cm from P. g = 10 N/kg.",
+     "S": "Q",
      "m": 30,
      "W": 300,
      "xc": 60,
@@ -50821,8 +50824,8 @@
     },
     {
      "L": 3.0,
-     "desc": "A light beam 3 m long rests on two supports, A and B, one at each end. A box of mass 75 kg sits 120 cm from A. g = 10 N/kg.",
-     "S": "B",
+     "desc": "A light beam 3 m long rests on two supports, P and Q, one at each end. A box of mass 75 kg sits 120 cm from P. g = 10 N/kg.",
+     "S": "Q",
      "m": 75,
      "W": 750,
      "xc": 120,
@@ -50839,8 +50842,8 @@
     },
     {
      "L": 2.5,
-     "desc": "A light beam 2.5 m long rests on two supports, A and B, one at each end. A box of mass 50 kg sits 75 cm from A. g = 10 N/kg.",
-     "S": "B",
+     "desc": "A light beam 2.5 m long rests on two supports, P and Q, one at each end. A box of mass 50 kg sits 75 cm from P. g = 10 N/kg.",
+     "S": "Q",
      "m": 50,
      "W": 500,
      "xc": 75,
@@ -50857,8 +50860,8 @@
     },
     {
      "L": 1.2,
-     "desc": "A light beam 1.2 m long rests on two supports, A and B, one at each end. A box of mass 18 kg sits 40 cm from A. g = 10 N/kg.",
-     "S": "B",
+     "desc": "A light beam 1.2 m long rests on two supports, P and Q, one at each end. A box of mass 18 kg sits 40 cm from P. g = 10 N/kg.",
+     "S": "Q",
      "m": 18,
      "W": 180,
      "xc": 40,
@@ -50875,8 +50878,8 @@
     },
     {
      "L": 4.0,
-     "desc": "A light beam 4 m long rests on two supports, A and B, one at each end. A box of mass 64 kg sits 150 cm from A. g = 10 N/kg.",
-     "S": "B",
+     "desc": "A light beam 4 m long rests on two supports, P and Q, one at each end. A box of mass 64 kg sits 150 cm from P. g = 10 N/kg.",
+     "S": "Q",
      "m": 64,
      "W": 640,
      "xc": 150,
@@ -50892,7 +50895,7 @@
      "xA": "240"
     }
    ],
-   "feedback": "First the box's weight.\nW = m × g\nW = {mks} × 10\nW = {Ws} N\n{xcs} cm is {xm} m. Take moments about A, so the force from A has no moment.\nF(B) × beam length = load × distance from A\nF(B) × {Ls} = {Ws} × {xm}\nF(B) × {Ls} = {M}\nF(B) = {M} ÷ {Ls}\nF(B) = {xA} N",
+   "feedback": "First the box's weight.\nW = m × g\nW = {mks} × 10\nW = {Ws} N\n{xcs} cm is {xm} m. Take moments about P, so the force from P has no moment.\nF(Q) × beam length = load × distance from P\nF(Q) × {Ls} = {Ws} × {xm}\nF(Q) × {Ls} = {M}\nF(Q) = {M} ÷ {Ls}\nF(Q) = {xA} N",
    "key_terms": [
     "principle of moments",
     "support forces"
@@ -50919,7 +50922,7 @@
    "spec": "P1.33",
    "type": "mcq",
    "level": 2,
-   "stem": "A light beam 4.0 m long rests on supports A and B at its ends. A heavy load is moved at a steady speed along the beam, from A to B. How does the upward force from support A change?",
+   "stem": "A light beam 4.0 m long rests on supports P and Q at its ends. A heavy load is moved at a steady speed along the beam, from P to Q. How does the upward force from support P change?",
    "options": [
     {
      "t": "The force decreases at a steady rate as the load moves.",
@@ -50927,22 +50930,22 @@
      "why": ""
     },
     {
-     "t": "The force is inversely proportional to the load's distance from A.",
+     "t": "The force is inversely proportional to the load's distance from P.",
      "ok": false,
-     "why": "Inverse proportion never reaches zero. Taking moments about B, A's force × 4.0 m = weight × the load's distance from B, so A's force falls by the same amount for each metre and is zero at B."
+     "why": "Inverse proportion never reaches zero. Taking moments about Q, P's force × 4.0 m = weight × the load's distance from Q, so P's force falls by the same amount for each metre and is zero at Q."
     },
     {
      "t": "The force decreases more and more slowly as the load moves.",
      "ok": false,
-     "why": "Taking moments about B, A's force is proportional to the load's distance from B. That distance falls at a steady rate, so A's force does too."
+     "why": "Taking moments about Q, P's force is proportional to the load's distance from Q. That distance falls at a steady rate, so P's force does too."
     },
     {
      "t": "The force halves each time the load moves 1.0 m further.",
      "ok": false,
-     "why": "Halving each time would never reach zero. A's force is proportional to the load's distance from B, so it falls by the same amount, a quarter of the weight, for each 1.0 m."
+     "why": "Halving each time would never reach zero. P's force is proportional to the load's distance from Q, so it falls by the same amount, a quarter of the weight, for each 1.0 m."
     }
    ],
-   "feedback": "Taking moments about B: force from A × 4.0 m = weight × the load's distance from B. That distance falls at a steady rate, so A's force falls at a steady rate too, from the whole weight at A to zero at B.",
+   "feedback": "Taking moments about Q: force from P × 4.0 m = weight × the load's distance from Q. That distance falls at a steady rate, so P's force falls at a steady rate too, from the whole weight at P to zero at Q.",
    "key_terms": [
     "support forces",
     "principle of moments"
@@ -50964,7 +50967,7 @@
    "spec": "P1.33",
    "type": "numeric",
    "level": 3,
-   "stem": "A heavy load is moved along a light beam 4.0 m long, which rests on supports A and B at its ends. The graph shows the upward force from support A against the distance of the load from A. What is the upward force from support B when the load is {x} m from A?",
+   "stem": "A heavy load is moved along a light beam 4.0 m long, which rests on supports P and Q at its ends. The graph shows the upward force from support P against the distance of the load from P. What is the upward force from support Q when the load is {x} m from P?",
    "unit": {
     "show": "N"
    },
@@ -51018,7 +51021,7 @@
      "xA": "125"
     }
    ],
-   "feedback": "The graph starts at the load's weight, {W} N: with the load at A, A holds it all. At {x} m from A, the graph shows a force of {FA} N from A.\nThe two upward forces add up to the weight of the load.\nF(A) + F(B) = load\n{FA} + F(B) = {W}\nF(B) = {W} − {FA}\nF(B) = {xA} N",
+   "feedback": "The graph starts at the load's weight, {W} N: with the load at P, P holds it all. At {x} m from P, the graph shows a force of {FA} N from P.\nThe two upward forces add up to the weight of the load.\nF(P) + F(Q) = load\n{FA} + F(Q) = {W}\nF(Q) = {W} − {FA}\nF(Q) = {xA} N",
    "key_terms": [
     "support forces"
    ],
@@ -51035,8 +51038,8 @@
    ],
    "graph": {
     "kind": "line",
-    "xlabel": "distance of load from support A in m",
-    "ylabel": "upward force from support A in N",
+    "xlabel": "distance of load from support P in m",
+    "ylabel": "upward force from support P in N",
     "xmax": 4,
     "ymax": 1000,
     "xstep": 0.5,
@@ -51143,7 +51146,7 @@
    "spec": "P1.33",
    "type": "numeric",
    "level": 1,
-   "stem": "A load of weight {W} N rests on a light beam supported at its ends by supports A and B. Support A pushes up on the beam with a force of {A} N. What is the upward force from support B?",
+   "stem": "A load of weight {W} N rests on a light beam supported at its ends by supports P and Q. Support P pushes up on the beam with a force of {A} N. What is the upward force from support Q?",
    "unit": {
     "show": "N"
    },
@@ -51197,7 +51200,7 @@
      "xA": "480"
     }
    ],
-   "feedback": "The beam is light and balanced, so the two upward forces add up to the weight of the load.\nF(A) + F(B) = load\n{A_} + F(B) = {W_}\nF(B) = {W_} − {A_}\nF(B) = {xA} N",
+   "feedback": "The beam is light and balanced, so the two upward forces add up to the weight of the load.\nF(P) + F(Q) = load\n{A_} + F(Q) = {W_}\nF(Q) = {W_} − {A_}\nF(Q) = {xA} N",
    "key_terms": [
     "support forces"
    ],
@@ -51224,13 +51227,13 @@
    "spec": "P1.33",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A light beam 3.0 m long rests on supports A and B at its ends. A 600 N load sits 1.0 m from A. A student finds the force from each support.",
+   "stem": "Spot the error. A light beam 3.0 m long rests on supports P and Q at its ends. A 600 N load sits 1.0 m from P. A student finds the force from each support.",
    "lines": [
-    "Take moments about A.",
+    "Take moments about P.",
     "Clockwise moment = anticlockwise moment",
-    "Force from B × 3.0 = 600 × 2.0",
-    "Force from B = 400 N",
-    "Force from A = 600 − 400",
+    "Force from Q × 3.0 = 600 × 2.0",
+    "Force from Q = 400 N",
+    "Force from P = 600 − 400",
     "= 200 N"
    ],
    "wrong": 2,
@@ -51238,28 +51241,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Force from B × 3.0 = 600 × 1.0",
+      "t": "Force from Q × 3.0 = 600 × 1.0",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Force from B × 1.0 = 600 × 3.0",
+      "t": "Force from Q × 1.0 = 600 × 3.0",
       "ok": false,
-      "why": "Each force goes with its own distance from A: B is 3.0 m from A and the load is 1.0 m from A."
+      "why": "Each force goes with its own distance from P: Q is 3.0 m from P and the load is 1.0 m from P."
      },
      {
-      "t": "Force from B × 2.0 = 600 × 1.0",
+      "t": "Force from Q × 2.0 = 600 × 1.0",
       "ok": false,
-      "why": "Moments are about A, so B's distance is measured from A: the whole 3.0 m length."
+      "why": "Moments are about P, so Q's distance is measured from P: the whole 3.0 m length."
      },
      {
-      "t": "Force from B × 1.0 = 600 × 2.0",
+      "t": "Force from Q × 1.0 = 600 × 2.0",
       "ok": false,
-      "why": "Moments are about A, so measure both distances from A: 3.0 m for B and 1.0 m for the load."
+      "why": "Moments are about P, so measure both distances from P: 3.0 m for Q and 1.0 m for the load."
      }
     ]
    },
-   "feedback": "Taking moments about A, measure each distance from A.\nForce from B × 3.0 = 600 × 1.0\nForce from B = 600 × 1.0 ÷ 3.0\n= 200 N\nForce from A = 600 − 200\n= 400 N\nThe support nearer the load (A) takes more.",
+   "feedback": "Taking moments about P, measure each distance from P.\nForce from Q × 3.0 = 600 × 1.0\nForce from Q = 600 × 1.0 ÷ 3.0\n= 200 N\nForce from P = 600 − 200\n= 400 N\nThe support nearer the load (P) takes more.",
    "key_terms": [
     "support forces",
     "principle of moments"

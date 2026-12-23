@@ -456,7 +456,7 @@
    "spec": "P2.6",
    "type": "twotier",
    "level": 2,
-   "stem": "A student records how the current from two supplies changes with time. For supply P the graph is a horizontal straight line above the time axis. For supply Q it is a smooth wave that goes above and below the time axis and repeats.",
+   "stem": "On graphs of current against time, supply P gives a flat line above the time axis. Supply Q gives a wave that keeps going above and below the axis.",
    "tier1": {
     "q": "Which supply gives alternating current?",
     "options": [
@@ -884,24 +884,24 @@
    "spec": "P2.14",
    "type": "twotier",
    "level": 2,
-   "stem": "In wire A, 6 C of charge passes a point in 3 s. In wire B, 10 C of charge passes a point in 10 s.",
+   "stem": "In wire P, 6 C of charge passes a point in 3 s. In wire Q, 10 C of charge passes a point in 10 s.",
    "tier1": {
     "q": "Which wire has the larger current?",
     "options": [
      {
-      "t": "Wire A",
+      "t": "Wire P",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Wire B",
+      "t": "Wire Q",
       "ok": false,
-      "why": "More charge passes in wire B altogether, but it takes much longer. Wire A has 2 C each second; wire B has 1 C each second."
+      "why": "More charge passes in wire Q altogether, but it takes much longer. Wire P has 2 C each second; wire Q has 1 C each second."
      },
      {
       "t": "They have the same current",
       "ok": false,
-      "why": "Work out the charge each second: wire A carries 2 A (6 ÷ 3) and wire B carries 1 A (10 ÷ 10)."
+      "why": "Work out the charge each second: wire P carries 2 A (6 ÷ 3) and wire Q carries 1 A (10 ÷ 10)."
      }
     ]
    },
@@ -912,29 +912,29 @@
       "t": "More charge passes a point each second.",
       "ok": true,
       "why": "",
-      "sup": "Wire A"
+      "sup": "Wire P"
      },
      {
       "t": "A bigger total of charge flows through it.",
       "ok": false,
-      "why": "The total doesn't decide the current. Current is charge per second, and that is bigger in wire A.",
-      "sup": "Wire B"
+      "why": "The total doesn't decide the current. Current is charge per second, and that is bigger in wire P.",
+      "sup": "Wire Q"
      },
      {
       "t": "Its charge keeps flowing for a longer time.",
       "ok": false,
       "why": "Flowing for longer doesn't make a current bigger. Current is how much charge passes each second.",
-      "sup": "Wire B"
+      "sup": "Wire Q"
      },
      {
       "t": "Both wires carry charge the whole time, so the currents match.",
       "ok": false,
-      "why": "Current is how much charge passes each second: wire A carries 2 A and wire B carries 1 A.",
+      "why": "Current is how much charge passes each second: wire P carries 2 A and wire Q carries 1 A.",
       "sup": "They have the same current"
      }
     ]
    },
-   "feedback": "Current is the rate of flow of charge.\nWire A: 6 C ÷ 3 s = 2 A.\nWire B: 10 C ÷ 10 s = 1 A.",
+   "feedback": "Current is the rate of flow of charge.\nWire P: 6 C ÷ 3 s = 2 A.\nWire Q: 10 C ÷ 10 s = 1 A.",
    "key_terms": [
     "current",
     "rate of flow of charge"
@@ -2895,19 +2895,19 @@
    "spec": "P2.20",
    "type": "twotier",
    "level": 2,
-   "stem": "Lamp A and lamp B are in series with a battery, so the same current passes through each. The voltage across lamp A is 2 V. The voltage across lamp B is 4 V.",
+   "stem": "Lamp P and lamp Q are in series with a battery, so the same current passes through each. The voltage across lamp P is 2 V. The voltage across lamp Q is 4 V.",
    "tier1": {
     "q": "Which lamp transfers more energy for each coulomb of charge that passes through it?",
     "options": [
      {
-      "t": "Lamp B",
+      "t": "Lamp Q",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Lamp A",
+      "t": "Lamp P",
       "ok": false,
-      "why": "Lamp A has the smaller voltage, so less energy is transferred per coulomb (2 J)."
+      "why": "Lamp P has the smaller voltage, so less energy is transferred per coulomb (2 J)."
      },
      {
       "t": "Both transfer the same",
@@ -2923,19 +2923,19 @@
       "t": "Its voltage is bigger, and a volt is a joule per coulomb.",
       "ok": true,
       "why": "",
-      "sup": "Lamp B"
+      "sup": "Lamp Q"
      },
      {
       "t": "Its larger voltage pushes more coulombs through it each second.",
       "ok": false,
       "why": "The lamps are in series, so the same charge passes through each every second.",
-      "sup": "Lamp B"
+      "sup": "Lamp Q"
      },
      {
       "t": "Its voltage is smaller, so each coulomb transfers more there.",
       "ok": false,
-      "why": "A smaller voltage means less energy per coulomb. Lamp A transfers 2 J per coulomb, lamp B 4 J.",
-      "sup": "Lamp A"
+      "why": "A smaller voltage means less energy per coulomb. Lamp P transfers 2 J per coulomb, lamp Q 4 J.",
+      "sup": "Lamp P"
      },
      {
       "t": "The current is the same, so the energy per coulomb is the same.",
@@ -2945,7 +2945,7 @@
      }
     ]
    },
-   "feedback": "Voltage = energy per coulomb, so each coulomb transfers 4 J in lamp B and 2 J in lamp A.",
+   "feedback": "Voltage = energy per coulomb, so each coulomb transfers 4 J in lamp Q and 2 J in lamp P.",
    "key_terms": [
     "voltage",
     "energy transferred per unit charge"
@@ -8249,10 +8249,10 @@
    "spec": "P2.9",
    "type": "columns",
    "level": 2,
-   "stem": "A student measures three components, A, B and C. A: 1.0 V gives 0.10 A, 2.0 V gives 0.20 A, 4.0 V gives 0.40 A, −2.0 V gives −0.20 A. B: 1.0 V gives 0.20 A, 2.0 V gives 0.32 A, 4.0 V gives 0.45 A, −2.0 V gives −0.32 A. C: 1.0 V gives 0.15 A, 2.0 V gives 0.60 A, −1.0 V gives 0 A, −2.0 V gives 0 A. Which component is each one? Choose one answer in each column.",
+   "stem": "A student measures the current through three components, X, Y and Z. For X, 1.0 V gives 0.10 A, 2.0 V gives 0.20 A, 4.0 V gives 0.40 A and −2.0 V gives −0.20 A. For Y, 1.0 V gives 0.20 A, 2.0 V gives 0.32 A, 4.0 V gives 0.45 A and −2.0 V gives −0.32 A. For Z, 1.0 V gives 0.15 A, 2.0 V gives 0.60 A, −1.0 V gives 0 A and −2.0 V gives 0 A. Which type of component is each one? Choose one answer in each column.",
    "columns": [
     {
-     "q": "Component A",
+     "q": "Component X",
      "options": [
       {
        "t": "Fixed resistor",
@@ -8262,17 +8262,17 @@
       {
        "t": "Filament lamp",
        "ok": false,
-       "why": "A's current doubles when the voltage doubles: directly proportional, so its resistance is constant."
+       "why": "X's current doubles when the voltage doubles: directly proportional, so its resistance is constant."
       },
       {
        "t": "Diode",
        "ok": false,
-       "why": "A conducts in reverse too (−2.0 V gives −0.20 A), so it isn't a diode."
+       "why": "X conducts in reverse too (−2.0 V gives −0.20 A), so it isn't a diode."
       }
      ]
     },
     {
-     "q": "Component B",
+     "q": "Component Y",
      "options": [
       {
        "t": "Filament lamp",
@@ -8282,17 +8282,17 @@
       {
        "t": "Fixed resistor",
        "ok": false,
-       "why": "Doubling B's voltage from 2.0 V to 4.0 V doesn't double the current: its resistance is rising."
+       "why": "Doubling Y's voltage from 2.0 V to 4.0 V doesn't double the current: its resistance is rising."
       },
       {
        "t": "Diode",
        "ok": false,
-       "why": "B conducts in reverse (−2.0 V gives −0.32 A), so it isn't a diode."
+       "why": "Y conducts in reverse (−2.0 V gives −0.32 A), so it isn't a diode."
       }
      ]
     },
     {
-     "q": "Component C",
+     "q": "Component Z",
      "options": [
       {
        "t": "Diode",
@@ -8302,12 +8302,12 @@
       {
        "t": "Fixed resistor",
        "ok": false,
-       "why": "C gives no current in reverse. A resistor conducts both ways."
+       "why": "Z gives no current in reverse. A resistor conducts both ways."
       },
       {
        "t": "Filament lamp",
        "ok": false,
-       "why": "C gives no current in reverse. A lamp conducts both ways."
+       "why": "Z gives no current in reverse. A lamp conducts both ways."
       }
      ]
     }
@@ -11002,7 +11002,7 @@
    "spec": "P2.11",
    "type": "columns",
    "level": 2,
-   "stem": "A thermistor and an LDR are connected in series with a battery. The LDR is inside a closed box, so no light reaches it. The temperature of the room falls. Assume that only changes in light level affect the LDR's resistance. Choose one answer in each column.",
+   "stem": "A thermistor and an LDR are in series with a battery. The LDR is inside a closed box, so it stays dark. The room gets colder. What happens to the resistance of each? Choose one answer in each column.",
    "columns": [
     {
      "q": "Resistance of the thermistor",
@@ -11013,14 +11013,14 @@
        "why": ""
       },
       {
-       "t": "Decreases",
-       "ok": false,
-       "why": "A colder thermistor has a higher resistance."
-      },
-      {
        "t": "Stays the same",
        "ok": false,
        "why": "A thermistor's resistance depends on its temperature, so it changes when the room cools."
+      },
+      {
+       "t": "Decreases",
+       "ok": false,
+       "why": "A colder thermistor has a higher resistance."
       }
      ]
     },
@@ -11028,19 +11028,19 @@
      "q": "Resistance of the LDR",
      "options": [
       {
+       "t": "Increases",
+       "ok": false,
+       "why": "An LDR's resistance changes with light, and the box stays dark, so it stays the same."
+      },
+      {
        "t": "Stays the same",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Increases",
-       "ok": false,
-       "why": "The box stays dark, so with only light affecting it, the LDR's resistance stays the same."
-      },
-      {
        "t": "Decreases",
        "ok": false,
-       "why": "The box stays dark, so with only light affecting it, the LDR's resistance stays the same."
+       "why": "The room's temperature doesn't change an LDR's resistance. Only light does, and the box stays dark."
       }
      ]
     }
@@ -11054,6 +11054,7 @@
     "S17-16",
     "S17-06"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -13654,7 +13655,7 @@
    "spec": "P2.19",
    "type": "numeric",
    "level": 2,
-   "stem": "A {V} V supply is connected in series with resistor A ({r1}) and resistor B ({r2}). What is the voltage across resistor A?",
+   "stem": "A {V} V supply is connected in series with a {r1} resistor and a {r2} resistor. What is the voltage across the {r1} resistor?",
    "unit": {
     "show": "V"
    },
@@ -13696,7 +13697,7 @@
      "kc": ""
     }
    ],
-   "feedback": "Find the current first, using the total resistance.\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nNow use the current with A's resistance.\nV = I × R\nV = {Ia} × {R1}\nV = {ans} V\nCheck: the voltages across A and B add up to the supply.",
+   "feedback": "Find the current first, using the total resistance.\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nNow use the current with the {r1} resistor.\nV = I × R\nV = {Ia} × {R1}\nV = {ans} V\nCheck: the voltages across the two resistors add up to the supply.",
    "key_terms": [
     "series",
     "voltage",
@@ -13724,7 +13725,7 @@
    "spec": "P2.19",
    "type": "numeric",
    "level": 2,
-   "stem": "A {V} V supply is connected in series with resistor A ({r1}) and resistor B ({r2}). What is the voltage across resistor A?",
+   "stem": "A {V} V supply is connected in series with a {r1} resistor and a {r2} resistor. What is the voltage across the {r1} resistor?",
    "unit": {
     "show": "V"
    },
@@ -13766,7 +13767,7 @@
      "kc": ""
     }
    ],
-   "feedback": "Find the current first, using the total resistance.\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nNow use the current with A's resistance.\nV = I × R\nV = {Ia} × {R1}\nV = {ans} V\nCheck: the voltages across A and B add up to the supply.",
+   "feedback": "Find the current first, using the total resistance.\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nNow use the current with the {r1} resistor.\nV = I × R\nV = {Ia} × {R1}\nV = {ans} V\nCheck: the voltages across the two resistors add up to the supply.",
    "key_terms": [
     "series",
     "voltage",
@@ -13794,7 +13795,7 @@
    "spec": "P2.19",
    "type": "numeric",
    "level": 3,
-   "stem": "A {V} V supply is connected in series with resistor A ({r1}) and resistor B ({r2}). What is the voltage across resistor A?",
+   "stem": "A {V} V supply is connected in series with a {r1} resistor and a {r2} resistor. What is the voltage across the {r1} resistor?",
    "unit": {
     "show": "V"
    },
@@ -13836,7 +13837,7 @@
      "kc": "Use ohms: 1.2 kΩ is 1200 Ω and 1.8 kΩ is 1800 Ω."
     }
    ],
-   "feedback": "{kc}\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nNow use the current with A's resistance.\nV = I × R\nV = {Ia} × {R1}\nV = {ans} V\nCheck: the voltages across A and B add up to the supply.",
+   "feedback": "{kc}\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nNow use the current with the {r1} resistor.\nV = I × R\nV = {Ia} × {R1}\nV = {ans} V\nCheck: the voltages across the two resistors add up to the supply.",
    "key_terms": [
     "series",
     "voltage",
@@ -14925,7 +14926,7 @@
    "spec": "P2.7",
    "type": "columns",
    "level": 3,
-   "stem": "A heater has a warning lamp. The lamp must be on whenever the heater is on and off whenever it is off. If the lamp breaks, the heater must still work. One switch controls them. Choose one answer in each column.",
+   "stem": "A heater has a warning lamp that is on only when the heater is on. If the lamp breaks, the heater must still work. One switch controls both. How should they be wired? Choose one answer in each column.",
    "columns": [
     {
      "q": "Lamp connected to the heater",
@@ -14946,24 +14947,24 @@
      "q": "Where the switch goes",
      "options": [
       {
-       "t": "In the main wire",
+       "t": "Next to the supply, before the circuit splits",
        "ok": true,
        "why": ""
       },
       {
-       "t": "In the heater's branch",
+       "t": "In the heater's branch, after the circuit splits",
        "ok": false,
        "why": "Then the lamp would stay on when the heater is switched off."
       },
       {
-       "t": "In the lamp's branch",
+       "t": "In the lamp's branch, after the circuit splits",
        "ok": false,
        "why": "Then switching off would only turn off the lamp, not the heater."
       }
      ]
     }
    ],
-   "feedback": "Parallel means a broken lamp doesn't stop the heater, and both get the full voltage. A switch in the main wire, before the junction, turns both on and off together.",
+   "feedback": "Parallel means a broken lamp doesn't stop the heater, and both get the full voltage. A switch next to the battery, before the circuit splits, turns both on and off together.",
    "key_terms": [
     "parallel",
     "series",
@@ -15752,12 +15753,12 @@
    "spec": "P2.17",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. Three lamps, A, B and C, are connected in parallel to a battery. A student works out the current in lamp C.",
+   "stem": "Spot the error. Three lamps, P, Q and R, are connected in parallel to a battery. A student works out the current in lamp R.",
    "lines": [
     "Current from the battery = 1.5 A",
-    "Current in lamp A = 0.4 A",
-    "Current in lamp B = 0.6 A",
-    "Current in lamp C = 1.5 − 0.4 + 0.6",
+    "Current in lamp P = 0.4 A",
+    "Current in lamp Q = 0.6 A",
+    "Current in lamp R = 1.5 − 0.4 + 0.6",
     "= 1.7 A"
    ],
    "wrong": 3,
@@ -15765,28 +15766,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Current in lamp C = 1.5 − 0.4 − 0.6",
+      "t": "Current in lamp R = 1.5 − 0.4 − 0.6",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Current in lamp C = 0.4 + 0.6 − 1.5",
+      "t": "Current in lamp R = 0.4 + 0.6 − 1.5",
       "ok": false,
       "why": "That gives −0.5 A: the subtraction is the wrong way round. Take the branch currents away from the total, 1.5 A."
      },
      {
-      "t": "Current in lamp C = 0.4 + 0.6 + 1.5",
+      "t": "Current in lamp R = 0.4 + 0.6 + 1.5",
       "ok": false,
-      "why": "1.5 A is the total. The branch currents add up to it, so take A and B away from it."
+      "why": "1.5 A is the total. The branch currents add up to it, so take P and Q away from it."
      },
      {
-      "t": "Current in lamp C = 1.5 − 0.6",
+      "t": "Current in lamp R = 1.5 − 0.6",
       "ok": false,
-      "why": "That only takes away lamp B's current. Lamp A's 0.4 A must come off too."
+      "why": "That only takes away lamp Q's current. Lamp P's 0.4 A must come off too."
      }
     ]
    },
-   "feedback": "The three branch currents add up to 1.5 A.\n1.5 = 0.4 + 0.6 + C\nC = 1.5 − 0.4 − 0.6\nC = 0.5 A\nA branch can never carry more than the total.",
+   "feedback": "The three branch currents add up to 1.5 A.\n1.5 = 0.4 + 0.6 + R\nR = 1.5 − 0.4 − 0.6\nR = 0.5 A\nA branch can never carry more than the total.",
    "key_terms": [
     "junction",
     "current"
@@ -18822,24 +18823,24 @@
    "spec": "P2.5",
    "type": "twotier",
    "level": 2,
-   "stem": "Two heaters work on the same 230 V mains. Heater A takes 3 A for 10 minutes. Heater B takes 4 A for 8 minutes.",
+   "stem": "Two heaters work on the same 230 V mains. Heater P takes 3 A for 10 minutes. Heater Q takes 4 A for 8 minutes.",
    "tier1": {
     "q": "Which heater transfers more energy?",
     "options": [
      {
-      "t": "Heater B",
+      "t": "Heater Q",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Heater A",
+      "t": "Heater P",
       "ok": false,
-      "why": "A runs for longer, but B takes a bigger current. Work out current × time for each: 30 for A (3 × 10) and 32 for B (4 × 8)."
+      "why": "P runs for longer, but Q takes a bigger current. Work out current × time for each: 30 for P (3 × 10) and 32 for Q (4 × 8)."
      },
      {
       "t": "The same",
       "ok": false,
-      "why": "Both are on 230 V, but their currents and times differ. Work out current × time for each: 30 for A (3 × 10) and 32 for B (4 × 8)."
+      "why": "Both are on 230 V, but their currents and times differ. Work out current × time for each: 30 for P (3 × 10) and 32 for Q (4 × 8)."
      }
     ]
    },
@@ -18847,32 +18848,32 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Current × time is bigger for heater B.",
+      "t": "Its current × time is bigger, and the voltage is the same.",
       "ok": true,
       "why": "",
-      "sup": "Heater B"
+      "sup": "Heater Q"
      },
      {
-      "t": "Heater A runs for longer, so it must transfer more.",
+      "t": "It runs for longer, so it must transfer more.",
       "ok": false,
-      "why": "Time is only one factor. B's current is bigger, and current × time is bigger for B.",
-      "sup": "Heater A"
+      "why": "Time is only one factor. Q's current is bigger, and current × time is bigger for Q.",
+      "sup": "Heater P"
      },
      {
-      "t": "Both heaters are on 230 V, so they transfer the same energy.",
+      "t": "It is on the same 230 V as the other, so the energy is the same.",
       "ok": false,
       "why": "E = I × V × t. The voltage is the same, but the current and the time matter too.",
       "sup": "The same"
      },
      {
-      "t": "The energy depends only on the time, not the current.",
+      "t": "Its energy depends only on the time, not the current.",
       "ok": false,
       "why": "E = I × V × t: current matters just as much as time.",
-      "sup": "Heater A"
+      "sup": "Heater P"
      }
     ]
    },
-   "feedback": "E = I × V × t, and both heaters are on 230 V.\nHeater A: 3 × 230 × 600 = 414 000 J.\nHeater B: 4 × 230 × 480 = 441 600 J, so B transfers more.",
+   "feedback": "E = I × V × t, and both heaters are on 230 V.\nHeater P: 3 × 230 × 600 = 414 000 J.\nHeater Q: 4 × 230 × 480 = 441 600 J, so Q transfers more.",
    "key_terms": [
     "energy",
     "current",
@@ -22501,7 +22502,7 @@
    "spec": "P2.23",
    "type": "mcq",
    "level": 2,
-   "stem": "A student investigates how {iv} affects how far a charged rod pushes a hanging charged ball. Which of these must she keep the same, because changing it would change how far the ball moves?",
+   "stem": "A student charges a rod and measures how far it pushes a hanging charged ball. She investigates whether {iv} changes this distance. Which of these must she keep the same to make it a fair test?",
    "options": [
     {
      "t": "{key}",
@@ -22536,8 +22537,8 @@
      "key2": "the distance from the rod to the ball"
     },
     {
-     "iv": "the distance from the rod to the ball",
-     "ivc": "The distance from the rod to the ball",
+     "iv": "the gap between the rod and the ball",
+     "ivc": "The gap between the rod and the ball",
      "key": "The number of times the rod is rubbed",
      "key2": "the number of times the rod is rubbed"
     },
@@ -23107,7 +23108,7 @@
    "spec": "P2.23",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A student measures how far a charged rod pushes a hanging ball four times: 3.4 cm, 3.6 cm, 6.1 cm and 3.5 cm. A repeat test shows that 6.1 cm was anomalous. She works out the mean of the valid readings.",
+   "stem": "Spot the error. A student measures how far a charged rod pushes a hanging ball. Her readings are 3.4 cm, 3.6 cm, 6.1 cm and 3.5 cm, and 6.1 cm is anomalous. She works out the mean.",
    "lines": [
     "Readings: 3.4 cm, 3.6 cm, 6.1 cm, 3.5 cm",
     "Mean = (3.4 + 3.6 + 6.1 + 3.5) ÷ 4",
@@ -27798,17 +27799,17 @@
    "spec": "P2.28",
    "type": "twotier",
    "level": 2,
-   "stem": "Two ink drops with the same mass and speed pass between the same charged plates. Drop A has a bigger charge than drop B, of the same type.",
+   "stem": "Two ink drops with the same mass and speed pass between the same charged plates. Both drops have the same type of charge, but drop P has more of it.",
    "tier1": {
     "q": "Which drop is deflected more?",
     "options": [
      {
-      "t": "Drop A",
+      "t": "Drop P",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Drop B",
+      "t": "Drop Q",
       "ok": false,
       "why": "The drop with the bigger charge feels the bigger force, so it is deflected more."
      },
@@ -27826,13 +27827,13 @@
       "t": "A bigger charge feels a bigger force from the plates.",
       "ok": true,
       "why": "",
-      "sup": "Drop A"
+      "sup": "Drop P"
      },
      {
       "t": "A bigger charge makes the plates repel the drop less strongly.",
       "ok": false,
       "why": "For the same plates, a bigger charge feels a bigger electric force.",
-      "sup": "Drop B"
+      "sup": "Drop Q"
      },
      {
       "t": "The force depends only on the plates, not on the drop.",
@@ -27844,7 +27845,7 @@
       "t": "The plates pull harder on a drop that carries less charge.",
       "ok": false,
       "why": "For the same plates, a bigger charge feels a bigger electric force.",
-      "sup": "Drop B"
+      "sup": "Drop Q"
      }
     ]
    },

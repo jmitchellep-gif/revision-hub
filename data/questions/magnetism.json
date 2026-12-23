@@ -701,30 +701,30 @@
    "spec": "P6.2",
    "type": "columns",
    "level": 3,
-   "stem": "Magnet A rests on a top-pan balance with its north pole facing up. Magnet B is clamped a few centimetres above it, without touching it. How does the balance reading compare with the reading when B is not there? Choose one answer in each column.",
+   "stem": "A magnet sits on a top-pan balance with its north pole facing up. A second magnet is clamped just above it, not touching it. How does the balance reading change? Choose one answer in each column.",
    "columns": [
     {
-     "q": "B's north pole faces down",
+     "q": "Top magnet's north pole faces down",
      "options": [
-      {
-       "t": "Higher",
-       "ok": true,
-       "why": ""
-      },
       {
        "t": "Lower",
        "ok": false,
-       "why": "Two north poles facing each other repel, so B pushes A down onto the balance. The reading goes up."
+       "why": "Two north poles facing each other repel, so the top magnet pushes the bottom one down onto the balance. The reading goes up."
       },
       {
        "t": "No change",
        "ok": false,
-       "why": "Magnetic forces act without contact. B repels A, pushing it down harder onto the balance, so the reading goes up."
+       "why": "Magnetic forces act without contact. The top magnet repels the bottom one, pushing it down harder onto the balance, so the reading goes up."
+      },
+      {
+       "t": "Higher",
+       "ok": true,
+       "why": ""
       }
      ]
     },
     {
-     "q": "B's south pole faces down",
+     "q": "Top magnet's south pole faces down",
      "options": [
       {
        "t": "Lower",
@@ -732,24 +732,25 @@
        "why": ""
       },
       {
-       "t": "Higher",
-       "ok": false,
-       "why": "A south pole above a north pole attracts it, pulling A upwards. Less force acts on the balance, so the reading goes down."
-      },
-      {
        "t": "No change",
        "ok": false,
-       "why": "Magnetic forces act without contact. B attracts A upwards, so A presses on the balance less and the reading goes down."
+       "why": "Magnetic forces act without contact. The top magnet attracts the bottom one upwards, so it presses on the balance less and the reading goes down."
+      },
+      {
+       "t": "Higher",
+       "ok": false,
+       "why": "A south pole above a north pole attracts it, pulling the bottom magnet upwards. Less force acts on the balance, so the reading goes down."
       }
      ]
     }
    ],
-   "feedback": "Magnetic forces act at a distance. Like poles repel, so B pushes A down and the reading goes up. Unlike poles attract, so B pulls A up and the reading goes down.",
+   "feedback": "Magnetic forces act at a distance. Like poles repel, so the top magnet pushes the bottom one down and the reading goes up. Unlike poles attract, so it pulls the bottom one up and the reading goes down.",
    "key_terms": [
     "like poles",
     "unlike poles",
     "non-contact force"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -1054,10 +1055,10 @@
    "level": 1,
    "stem": "Spot the error. A student predicts what happens when two magnets are brought together.",
    "lines": [
-    "The north pole of magnet A is brought near the north pole of magnet B.",
+    "The north pole of magnet X is brought near the north pole of magnet Y.",
     "These are like poles.",
     "Like poles attract each other.",
-    "So magnet B moves towards magnet A."
+    "So magnet Y moves towards magnet X."
    ],
    "wrong": 2,
    "fix": {
@@ -1076,7 +1077,7 @@
      {
       "t": "Like poles attract only when very close.",
       "ok": false,
-      "why": "Like poles never attract, however close they are. They repel, so magnet B moves away from A."
+      "why": "Like poles never attract, however close they are. They repel, so magnet Y moves away from X."
      },
      {
       "t": "Unlike poles repel each other.",
@@ -1085,7 +1086,7 @@
      }
     ]
    },
-   "feedback": "Like poles repel and unlike poles attract. Two north poles are like poles, so magnet B is pushed away from magnet A.",
+   "feedback": "Like poles repel and unlike poles attract. Two north poles are like poles, so magnet Y is pushed away from magnet X.",
    "key_terms": [
     "like poles",
     "repel"
@@ -1229,7 +1230,7 @@
    "spec": "P6.3",
    "type": "typed",
    "level": 2,
-   "stem": "In an electric bell, an electromagnet pulls an iron arm that strikes the gong. The core of the electromagnet is made of iron. When the current stops, the core no longer pulls the arm, and a spring moves the arm back. What type of magnetic material is iron?",
+   "stem": "In an electric bell, the electromagnet's iron core pulls the arm while the current flows, and stops pulling as soon as the current stops. Is iron magnetically hard or magnetically soft?",
    "answer_hint": "A few words",
    "accept": [
     "soft",
@@ -1813,7 +1814,7 @@
    "spec": "P6.3",
    "type": "columns",
    "level": 3,
-   "stem": "Bars {i} and {s} look the same. One is iron and one is steel. Each bar is held against a strong magnet and dipped into a tray of paperclips. Bar {i} picks up {i1} paperclips and bar {s} picks up {s1}. Each bar is then pulled away from the magnet and dipped again. Bar {i} now picks up {i2} and bar {s} picks up {s2}. Choose one answer in each column.",
+   "stem": "Bars {i} and {s} look the same: one is iron and one is steel. Each bar is held against a strong magnet and dipped into paperclips. It is then taken off the magnet and dipped in again. Bar {i} picks up {i1} paperclips, then {i2}. Bar {s} picks up {s1}, then {s2}. Choose one answer in each column.",
    "columns": [
     {
      "q": "Which bar is magnetically soft?",
@@ -1846,7 +1847,7 @@
       {
        "t": "Bar {i}",
        "ok": false,
-       "why": "Bar {i} picked up more while touching the magnet, but lost almost all its magnetism when pulled away. A permanent magnet must keep it."
+       "why": "Bar {i} picked up more while touching the magnet, but lost almost all its magnetism when taken off. A permanent magnet must keep it."
       },
       {
        "t": "Either bar",
@@ -2446,7 +2447,7 @@
    "spec": "P6.5",
    "type": "columns",
    "level": 3,
-   "stem": "Two short chains hang from a magnet, one made of small soft iron nails and one made of steel pins. Each piece is held up by the one above it. The magnet is then carefully lifted away from the top of each chain. What happens to each chain? Choose one answer in each column.",
+   "stem": "Two chains hang from a magnet: one of soft iron nails and one of steel pins. Each piece hangs from the one above it. The magnet is lifted away from the top of each chain. What happens to each chain? Choose one answer in each column.",
    "columns": [
     {
      "q": "The soft iron nails",
@@ -4927,12 +4928,12 @@
    ],
    "variants": [
     {
-     "x": "A",
-     "y": "B"
+     "x": "X",
+     "y": "Y"
     },
     {
-     "x": "B",
-     "y": "A"
+     "x": "Y",
+     "y": "X"
     },
     {
      "x": "P",
@@ -5909,7 +5910,7 @@
    "spec": "P6.8",
    "type": "mcq",
    "level": 3,
-   "stem": "A student uses a magnetic field sensor to measure the field at different distances from a long, straight wire. The sensor is set to zero before the current is switched on, and the current is kept the same. The graph shows the results. Which statement describes the pattern?",
+   "stem": "The graph shows the magnetic field measured at different distances from a long, straight wire carrying a steady current. Which statement describes the pattern?",
    "options": [
     {
      "t": "Doubling the distance halves the field.",
@@ -6001,7 +6002,7 @@
    "spec": "P6.8",
    "type": "numeric",
    "level": 1,
-   "stem": "A student uses a magnetic field sensor to measure the field at different distances from a long, straight wire. The sensor is set to zero before the current is switched on, and the current is kept the same. The graph shows the results. Use the graph to find the magnetic field {d} cm from the wire.",
+   "stem": "The graph shows the magnetic field measured at different distances from a long, straight wire carrying a steady current. Use the graph to find the magnetic field {d} cm from the wire.",
    "unit": {
     "show": "µT"
    },
@@ -6200,7 +6201,7 @@
    "spec": "P6.8",
    "type": "numeric",
    "level": 3,
-   "stem": "A student uses a magnetic field sensor to measure the field at different distances from a long, straight wire. The sensor is set to zero before the current is switched on, and the current is kept the same. The graph shows the results. The student moves the sensor to {d} cm from the wire, beyond the graph. Use the pattern in the results to predict the field there.",
+   "stem": "The graph shows the magnetic field measured at different distances from a long, straight wire carrying a steady current. Use the pattern to predict the field {d} cm from the wire, beyond the end of the graph.",
    "unit": {
     "show": "µT"
    },
@@ -6467,7 +6468,7 @@
    "spec": "P6.8",
    "type": "mcq",
    "level": 3,
-   "stem": "A plotting compass sits just below a long copper wire, with the wire lined up along the needle. With a small current in the wire, the needle turns through only a small angle. With a much larger current, it turns nearly at right angles to the wire. Why does it turn only a small angle with the small current?",
+   "stem": "A long copper wire runs just above a plotting compass, in line with its needle. A small current turns the needle only a little. A much larger current turns it nearly at right angles to the wire. Why does the small current turn it only a little?",
    "options": [
     {
      "t": "The Earth's field still pulls the needle towards north.",
@@ -9690,7 +9691,7 @@
    "spec": "P6.13",
    "type": "mcq",
    "level": 2,
-   "stem": "You look along the axle of a motor, so you see its coil edge-on, as a line across the page. The force on the left-hand side of the coil is {l}. The force on the right-hand side is {r}. Which way does the coil turn, as you see it?",
+   "stem": "You look along a motor's axle, so its coil looks like a line across the page. The force on the coil's left-hand side is {l}. The force on its right-hand side is {r}. Which way does the coil turn?",
    "options": [
     {
      "t": "{o0}",
@@ -9758,7 +9759,7 @@
    "spec": "P6.13",
    "type": "mcq",
    "level": 3,
-   "stem": "A motor's coil sits between the poles of a magnet: the north pole is {N} and the south pole is {S}. You look along the axle, so you see the coil edge-on, as a line across the page with one long side at each end. The current flows {Il} in the left-hand side and {Ir} in the right-hand side. Which way does the coil start to turn, as you see it?",
+   "stem": "A motor's coil sits between the poles of a magnet: north {N} and south {S}. You look along the axle, so the coil looks like a line across the page. The current flows {Il} in the left-hand side and {Ir} in the right-hand side. Which way does the coil start to turn?",
    "options": [
     {
      "t": "{o0}",
@@ -9912,7 +9913,7 @@
    "spec": "P6.13",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the error. A motor's coil sits between the poles of a magnet, with the north pole on the left and the south pole on the right. You see the coil edge-on, as a line across the page. The current flows into the page in the left-hand side and out of the page in the right-hand side. A student works out which way it turns.",
+   "stem": "Spot the error. A motor's coil sits between the poles of a magnet: north on the left and south on the right. You look along the axle, so the coil looks like a line across the page. The current flows into the page in the left-hand side and out of the page in the right-hand side. A student works out which way it turns.",
    "lines": [
     "Field: to the right, from north to south.",
     "Left side: the force is towards the bottom of the page.",
@@ -11967,7 +11968,7 @@
    "spec": "P6.15",
    "type": "numeric",
    "level": 2,
-   "stem": "A bar magnet is pushed, north pole first, into a coil at a steady speed. The coil is connected to a centre-zero voltmeter, and the reading reaches +{r} mV. {txt} What reading does the voltmeter reach{when}? Put a minus sign in front if the needle moves the other way.",
+   "stem": "A bar magnet is pushed, north pole first, into a coil at a steady speed. The centre-zero voltmeter connected to the coil reaches +{r} mV. {txt} What reading does the voltmeter reach{when}? Put a minus sign in front if the needle moves the other way.",
    "unit": {
     "show": "mV"
    },
@@ -12029,7 +12030,7 @@
    "spec": "P6.15",
    "type": "numeric",
    "level": 2,
-   "stem": "A bar magnet is pushed, north pole first, into a coil at a steady speed. The coil is connected to a centre-zero voltmeter, and the reading reaches +{r} mV. {txt} What reading does the voltmeter reach{when}? Put a minus sign in front if the needle moves the other way.",
+   "stem": "A bar magnet is pushed, north pole first, into a coil at a steady speed. The centre-zero voltmeter connected to the coil reaches +{r} mV. {txt} What reading does the voltmeter reach{when}? Put a minus sign in front if the needle moves the other way.",
    "unit": {
     "show": "mV"
    },
@@ -12091,7 +12092,7 @@
    "spec": "P6.15",
    "type": "numeric",
    "level": 3,
-   "stem": "A bar magnet is pushed, north pole first, into a coil at a steady speed. The coil is connected to a centre-zero voltmeter, and the reading reaches +{r} mV. {txt} What reading does the voltmeter reach{when}? Put a minus sign in front if the needle moves the other way.",
+   "stem": "A bar magnet is pushed, north pole first, into a coil at a steady speed. The centre-zero voltmeter connected to the coil reaches +{r} mV. {txt} What reading does the voltmeter reach{when}? Put a minus sign in front if the needle moves the other way.",
    "unit": {
     "show": "mV"
    },
@@ -12239,6 +12240,7 @@
     "induced voltage",
     "direction of induced voltage"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -12331,7 +12333,7 @@
    "type": "multi",
    "pick": "all",
    "level": 3,
-   "stem": "A straight wire passes through the page at right angles to it, between two magnetic poles. {p} The wire is connected to a voltmeter. In which directions could the wire be moved to induce a voltage? Choose all that apply.",
+   "stem": "A straight wire runs into the page, between two magnetic poles. {p} The wire is connected to a voltmeter. In which directions could the wire be moved to induce a voltage? Choose all that apply.",
    "options": [
     {
      "t": "{o0}",
@@ -13351,30 +13353,30 @@
    "spec": "P6.15",
    "type": "mcq",
    "level": 2,
-   "stem": "Coils A and B are wound on the same iron ring, with no wires joining them. A steady current from a cell flows in coil A. Coil B is connected to a sensitive voltmeter, which reads zero. Why?",
+   "stem": "Coils P and Q are wound on the same iron ring, with no wires joining them. A steady current from a cell flows in coil P. Coil Q is connected to a sensitive voltmeter, which reads zero. Why?",
    "options": [
     {
-     "t": "The magnetic field through coil B is not changing.",
+     "t": "The magnetic field through coil Q is not changing.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The magnetic field of coil A doesn't reach coil B.",
+     "t": "The magnetic field of coil P doesn't reach coil Q.",
      "ok": false,
-     "why": "The iron ring carries the field round through coil B. It reads zero because that field is steady, not changing."
+     "why": "The iron ring carries the field round through coil Q. It reads zero because that field is steady, not changing."
     },
     {
-     "t": "No wires join coil B to the cell in coil A's circuit.",
+     "t": "No wires join coil Q to the cell in coil P's circuit.",
      "ok": false,
-     "why": "Induction needs no wires between the coils. A changing field through coil B would induce a voltage; a steady one doesn't."
+     "why": "Induction needs no wires between the coils. A changing field through coil Q would induce a voltage; a steady one doesn't."
     },
     {
-     "t": "A steady current gives too weak a magnetic field in coil B.",
+     "t": "A steady current gives too weak a magnetic field in coil Q.",
      "ok": false,
-     "why": "Strength isn't the problem: even a strong steady field induces nothing. Only a changing field through coil B induces a voltage."
+     "why": "Strength isn't the problem: even a strong steady field induces nothing. Only a changing field through coil Q induces a voltage."
     }
    ],
-   "feedback": "A voltage is induced in a coil only while the magnetic field through it changes. A steady current gives a steady field, so coil B reads zero except at the moments the current is switched on or off.",
+   "feedback": "A voltage is induced in a coil only while the magnetic field through it changes. A steady current gives a steady field, so coil Q reads zero except at the moments the current is switched on or off.",
    "key_terms": [
     "induced voltage",
     "changing magnetic field"
@@ -14021,6 +14023,7 @@
     "S50-63",
     "S50-12"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -15444,7 +15447,7 @@
    "spec": "P6.16",
    "type": "columns",
    "level": 3,
-   "stem": "A generator's coil makes 4 rotations each second, and its peak voltage is 6 V. The coil is then turned steadily at 12 rotations each second. The peak voltage is proportional to the rate of rotation. What is its output now? Choose one answer in each column.",
+   "stem": "A generator's coil turns 4 times each second, and its peak voltage is 6 V. The peak voltage is proportional to the rate of rotation. The coil is now turned steadily 12 times each second. What is its output now? Choose one answer in each column.",
    "columns": [
     {
      "q": "Peak voltage",
@@ -15608,10 +15611,10 @@
    "spec": "P6.16",
    "type": "columns",
    "level": 2,
-   "stem": "In generator A, a coil turns between fixed magnets. In generator B, a magnet turns inside a fixed coil. Where is the voltage induced in each? Choose one answer in each column.",
+   "stem": "In one generator, a coil turns between fixed magnets. In another, a magnet turns inside a fixed coil. Where is the voltage induced in each? Choose one answer in each column.",
    "columns": [
     {
-     "q": "Generator A",
+     "q": "Turning coil",
      "options": [
       {
        "t": "In the coil",
@@ -15631,7 +15634,7 @@
      ]
     },
     {
-     "q": "Generator B",
+     "q": "Turning magnet",
      "options": [
       {
        "t": "In the coil",
@@ -19045,7 +19048,7 @@
    "spec": "P6.17",
    "type": "columns",
    "level": 2,
-   "stem": "A 100% efficient transformer has 200 turns on its primary coil and 800 turns on its secondary coil. From the primary side to the secondary side, what happens to each quantity? Choose one answer in each column.",
+   "stem": "A 100% efficient transformer has 200 turns on its primary coil and 800 turns on its secondary coil. From the primary coil to the secondary coil, what happens to the voltage and the current? Choose one answer in each column.",
    "columns": [
     {
      "q": "Voltage",
@@ -19056,25 +19059,20 @@
        "why": ""
       },
       {
-       "t": "It decreases",
-       "ok": false,
-       "why": "The secondary coil has more turns than the primary, so the voltage goes up by the turns ratio, 800 ÷ 200 = 4."
-      },
-      {
        "t": "It stays the same",
        "ok": false,
        "why": "The voltage stays the same only when both coils have the same number of turns."
+      },
+      {
+       "t": "It decreases",
+       "ok": false,
+       "why": "The secondary coil has more turns than the primary, so the voltage goes up by the turns ratio, 800 ÷ 200 = 4."
       }
      ]
     },
     {
      "q": "Current",
      "options": [
-      {
-       "t": "It decreases",
-       "ok": true,
-       "why": ""
-      },
       {
        "t": "It increases",
        "ok": false,
@@ -19084,6 +19082,11 @@
        "t": "It stays the same",
        "ok": false,
        "why": "The voltage goes up, and power in = power out, so the current must go down."
+      },
+      {
+       "t": "It decreases",
+       "ok": true,
+       "why": ""
       }
      ]
     }
@@ -19099,6 +19102,7 @@
     "S79-34"
    ],
    "band": "more secondary turns",
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -19112,16 +19116,11 @@
    "spec": "P6.17",
    "type": "columns",
    "level": 2,
-   "stem": "A 100% efficient transformer has 1500 turns on its primary coil and 300 turns on its secondary coil. From the primary side to the secondary side, what happens to each quantity? Choose one answer in each column.",
+   "stem": "A 100% efficient transformer has 1500 turns on its primary coil and 300 turns on its secondary coil. From the primary coil to the secondary coil, what happens to the voltage and the current? Choose one answer in each column.",
    "columns": [
     {
      "q": "Voltage",
      "options": [
-      {
-       "t": "It decreases",
-       "ok": true,
-       "why": ""
-      },
       {
        "t": "It increases",
        "ok": false,
@@ -19131,6 +19130,11 @@
        "t": "It stays the same",
        "ok": false,
        "why": "The voltage stays the same only when both coils have the same number of turns."
+      },
+      {
+       "t": "It decreases",
+       "ok": true,
+       "why": ""
       }
      ]
     },
@@ -19143,14 +19147,14 @@
        "why": ""
       },
       {
-       "t": "It decreases",
-       "ok": false,
-       "why": "Power in equals power out (Vp × Ip = Vs × Is), so if the voltage goes down the current must go up."
-      },
-      {
        "t": "It stays the same",
        "ok": false,
        "why": "The voltage goes down, and power in = power out, so the current must go up."
+      },
+      {
+       "t": "It decreases",
+       "ok": false,
+       "why": "Power in equals power out (Vp × Ip = Vs × Is), so if the voltage goes down the current must go up."
       }
      ]
     }
@@ -19166,6 +19170,7 @@
     "S79-34"
    ],
    "band": "fewer secondary turns",
+   "scale": true,
    "use": [
     "check",
     "fix"

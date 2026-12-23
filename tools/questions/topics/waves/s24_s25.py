@@ -189,7 +189,7 @@ multi("S24-11", "P3.8", 2, "A {src} moves steadily away from Leo. Compared with 
       not_with=["S24-02"],
       variants=[{"src": "buzzer"}, {"src": "car sounding its horn"}, {"src": "siren"}])
 
-typed("S24-12", "P3.8", 2, "A toy boat moves forward across a still pond of the same depth everywhere, bobbing up and down to make water waves. The wavefronts in front of the boat are closer together than those behind it. Which property of the waves must be the same in front of the boat and behind it?",
+typed("S24-12", "P3.8", 2, "A toy boat bobs up and down as it moves across a still pond of even depth, making water waves. The wavefronts in front of it are closer together than those behind. Which property of the waves is the same in front of the boat and behind it?",
       "One or two words",
       ["wave speed", "speed", "speed of the waves", "speed of the wave", "their speed", "the speed", "how fast they travel", "how fast the waves travel", "how fast they move",
        "speed does not change", "wave speed does not change", "the speed does not change", "the wave speed does not change", "speed of the waves does not change",
@@ -233,7 +233,7 @@ mcq("S24-13", "P3.8", 1, "What causes the Doppler effect?",
     "The Doppler effect is the change in observed frequency and wavelength when the source moves relative to the observer. Examiners look for the idea of movement, not just 'close' or 'far'.",
     ["Doppler effect"], not_with=["S24-03", "S24-26"])
 
-cols("S24-14", "P3.8", 2, "A diagram shows circular wavefronts from a source of sound moving in a straight line at a steady speed. The wavefronts are closest together on the left of the source and furthest apart on the right. Choose one answer in each column.",
+cols("S24-14", "P3.8", 2, "A source of sound moves in a straight line at a steady speed. Its wavefronts are closest together on the left of the source and furthest apart on the right. Choose one answer in each column.",
      [("Which way is the source moving?", [o("To the left", True),
                                            o("To the right", why="The source squashes the waves in front of it. They are closest together on the left, so it is moving left."),
                                            o("It is not moving", why="A still source makes evenly spaced circles. Uneven spacing shows it is moving, towards where they are squashed.")]),

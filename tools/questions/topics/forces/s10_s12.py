@@ -110,18 +110,18 @@ typed("S10-03", "P1.21", 1, "A stone falls through the air. Name the downward fo
       reject_words=["mass", "air", "drag", "upthrust", "resistance", "not", "no", "without"],
       not_with=["S10-01"])
 
-cols("S10-04", "P1.21", 2, "A skydiver starts falling vertically from rest in still air. She reaches terminal velocity before opening her parachute. Compare her weight with the air resistance on her at each moment. Choose one answer in each column.",
+cols("S10-04", "P1.21", 2, "A skydiver falls from rest and reaches terminal velocity before she opens her parachute. How does her weight compare with the air resistance on her at each moment? Choose one answer in each column.",
      [("Just after she jumps", [o("Weight is bigger", True),
                                 o("They are equal", why="Her speed is still low, so air resistance is small. Weight is bigger, so she speeds up."),
                                 o("Air resistance is bigger", why="Just after she jumps her speed is low, so air resistance is small. She speeds up because weight is bigger.")]),
-      ("At terminal velocity", [o("They are equal", True),
-                                o("Weight is bigger", why="If weight were bigger she would still be speeding up. At terminal velocity the forces are balanced."),
+      ("At terminal velocity", [o("Weight is bigger", why="If weight were bigger she would still be speeding up. At terminal velocity the forces are balanced."),
+                                o("They are equal", True),
                                 o("Air resistance is bigger", why="Then she would slow down. At terminal velocity her speed is constant, so the forces are equal.")]),
-      ("Just after the parachute opens", [o("Air resistance is bigger", True),
-                                          o("Weight is bigger", why="Her weight hasn't changed, but the big parachute suddenly makes air resistance much bigger. That is why she slows down."),
-                                          o("They are equal", why="The parachute makes air resistance jump up while she is still moving fast, so it is bigger than her weight and she slows down.")])],
+      ("Just after the parachute opens", [o("Weight is bigger", why="Her weight hasn't changed, but the big parachute suddenly makes air resistance much bigger. That is why she slows down."),
+                                          o("They are equal", why="The parachute makes air resistance jump up while she is still moving fast, so it is bigger than her weight and she slows down."),
+                                          o("Air resistance is bigger", True)])],
      "Speeding up: weight > air resistance. Terminal velocity: weight = air resistance. Parachute just opened: air resistance > weight, so she slows down (still moving downwards).",
-     ["terminal velocity", "weight", "air resistance", "resultant force"], not_with=["S10-17"])
+     ["terminal velocity", "weight", "air resistance", "resultant force"], not_with=["S10-17"], scale=True)
 
 twotier("S10-05", "P1.21", 2, "A ball is dropped from a high tower. It speeds up as it falls but has not yet reached terminal velocity. Take downwards as positive.",
         "What happens to its acceleration as it speeds up?",
@@ -308,15 +308,15 @@ twotier("S10-18", "P1.21", 3, "An astronaut drops a hammer on the Moon, which ha
         "Terminal velocity happens when air resistance grows to equal the weight. With no air, only the weight acts, so the hammer keeps accelerating until it hits the ground.",
         ["terminal velocity", "air resistance", "weight"])
 
-twotier("S10-19", "P1.21", 3, "Two balls have the same size, shape and surface texture. Ball A has twice the mass of ball B. Both are dropped from a tall tower.",
+twotier("S10-19", "P1.21", 3, "Two balls have the same size, shape and surface texture, but one has twice the mass of the other. Both are dropped from a tall tower.",
         "Which ball has the higher terminal velocity?",
-        [o("Ball A", True),
-         o("Ball B", why="Ball B is lighter, so a smaller air resistance balances its weight. It reaches that at a lower speed."),
-         o("They have the same terminal velocity", why="Same size and shape means the same air resistance at each speed, but ball A's weight is bigger, so it needs a higher speed to balance it.")],
+        [o("The heavier ball", True),
+         o("The lighter ball", why="It is lighter, so a smaller air resistance balances its weight. It reaches that at a lower speed."),
+         o("They have the same terminal velocity", why="Same size and shape means the same air resistance at each speed, but the heavier ball's weight is bigger, so it needs a higher speed to balance it.")],
         "Why?",
-        [o("More air resistance is needed to balance its weight, so it must fall faster.", True, sup="Ball A"),
-         o("Heavier objects always have a bigger acceleration caused by gravity.", why="Without air resistance all objects fall with the same acceleration. A is faster at the end only because it needs more air resistance to balance its weight.", sup="Ball A"),
-         o("Lighter objects get less air resistance, so they keep speeding up for longer.", why="Air resistance depends on speed, size and shape, not mass. The lighter ball is balanced at a lower speed.", sup="Ball B"),
+        [o("More air resistance is needed to balance its weight, so it must fall faster.", True, sup="The heavier ball"),
+         o("Heavier objects always have a bigger acceleration caused by gravity.", why="Without air resistance all objects fall with the same acceleration. The heavier ball is faster at the end only because it needs more air resistance to balance its weight.", sup="The heavier ball"),
+         o("Lighter objects get less air resistance, so they keep speeding up for longer.", why="Air resistance depends on speed, size and shape, not mass. The lighter ball is balanced at a lower speed.", sup="The lighter ball"),
          o("Same size and shape gives the same air resistance, so the speeds must match.", why="Air resistance must equal the weight at terminal velocity, and the weights are different.", sup="They have the same terminal velocity")],
         "At terminal velocity, air resistance = weight. The heavier ball needs more air resistance, and for the same shape that means a higher speed.",
         ["terminal velocity", "air resistance", "weight"])
@@ -765,12 +765,12 @@ multi("S12-08", "P1.22", 2, "A student measures how a spring stretches. Which of
       ["extension", "parallax"], not_with=["S12-04"])
 
 GS = ["Straight line through the origin", "Curve from the origin", "Straight line not through the origin"]
-cols("S12-09", "P1.22", 2, "A student investigates a steel spring, a copper wire and a rubber band. The spring and wire stay below their limits of proportionality. The rubber band is stretched over a wide range of lengths. What shape is each graph? Choose one answer in each column.",
-     [("A steel spring", [o(GS[0], True), o(GS[1], why="For small forces a spring obeys Hooke's law, so its graph is straight."),
+cols("S12-09", "P1.22", 2, "A student plots a force-extension graph for a steel spring and a copper wire, both kept below their limits of proportionality, and for a rubber band stretched a long way. What shape is each graph? Choose one answer in each column.",
+     [("Steel spring", [o(GS[0], True), o(GS[1], why="For small forces a spring obeys Hooke's law, so its graph is straight."),
                           o(GS[2], why="Zero force gives zero extension, so the line goes through the origin.")]),
-      ("A copper wire", [o(GS[0], True), o(GS[1], why="For small forces a metal wire obeys Hooke's law, so its graph is straight."),
+      ("Copper wire", [o(GS[0], True), o(GS[1], why="For small forces a metal wire obeys Hooke's law, so its graph is straight."),
                          o(GS[2], why="Zero force gives zero extension, so the line goes through the origin.")]),
-      ("A rubber band", [o(GS[1], True), o(GS[0], why="Rubber doesn't obey Hooke's law: its extension is not proportional to force, so the graph curves."),
+      ("Rubber band", [o(GS[1], True), o(GS[0], why="Rubber doesn't obey Hooke's law: its extension is not proportional to force, so the graph curves."),
                          o(GS[2], why="Zero force gives zero extension, so the graph starts at the origin. It is curved, not straight.")])],
      "Below the limit of proportionality, springs and metal wires obey Hooke's law: straight lines through the origin. Over a wide range, a rubber band gives a curve.",
      ["Hooke's law", "extension", "force-extension graph"])
@@ -942,18 +942,18 @@ numeric("S12-22", "P1.24", 2, "A spring is {L0} cm long. With a large load on it
         "Compare the unloaded length with the original length.\nExtra length = {L2} − {L0}\nExtra length = {ans} cm\nA spring that stays longer has been stretched beyond its elastic limit: it hasn't behaved elastically.",
         ["elastic behaviour", "extension"], wrong_from=["L1-L0", "L1-L2", "L2", "L1"])
 
-twotier("S12-23", "P1.24", 2, "Two springs, A and B, are each 5.0 cm long. Both are stretched with a heavy load. When the load is removed, spring A is 5.0 cm long and spring B is 5.8 cm long.",
+twotier("S12-23", "P1.24", 2, "A steel spring and a brass spring are each 5.0 cm long. Both are stretched with a heavy load. When the load is removed, the steel spring is 5.0 cm long and the brass spring is 5.8 cm long.",
         "Which spring showed fully elastic behaviour?",
-        [o("Spring A", True),
-         o("Spring B", why="Spring B stayed 0.8 cm longer than it started, so it didn't recover its original shape."),
-         o("Both A and B", why="Spring B stayed longer than its original length, so it didn't behave elastically."),
-         o("Neither A nor B", why="Spring A went back to its original 5.0 cm, so it did behave elastically.")],
+        [o("The steel spring", True),
+         o("The brass spring", why="It stayed 0.8 cm longer than it started, so it didn't recover its original shape."),
+         o("Both springs", why="The brass spring stayed longer than its original length, so it didn't behave elastically."),
+         o("Neither spring", why="The steel spring went back to its original 5.0 cm, so it did behave elastically.")],
         "Why?",
-        [o("It went back to its original length when unloaded.", True, sup="Spring A"),
-         o("It kept some extension, so it can still stretch further.", why="Keeping part of the extension means it did not recover its original shape: that is not elastic.", sup="Spring B"),
-         o("Both springs got shorter when the load was removed.", why="Getting shorter isn't enough. Elastic means going all the way back to the original length.", sup="Both A and B"),
-         o("Neither spring went back to zero length when unloaded.", why="It is the extension that should go back to zero, not the length. Spring A's extension did.", sup="Neither A nor B")],
-        "Elastic behaviour means recovering the original shape once the forces are removed. Spring A went back to 5.0 cm; spring B was permanently stretched.",
+        [o("It went back to its original length when unloaded.", True, sup="The steel spring"),
+         o("It kept some extension, so it can still stretch further.", why="Keeping part of the extension means it did not recover its original shape: that is not elastic.", sup="The brass spring"),
+         o("Both springs got shorter when the load was removed.", why="Getting shorter isn't enough. Elastic means going all the way back to the original length.", sup="Both springs"),
+         o("Neither spring went back to zero length when unloaded.", why="It is the extension that should go back to zero, not the length. The steel spring's extension did.", sup="Neither spring")],
+        "Elastic behaviour means recovering the original shape once the forces are removed. The steel spring went back to 5.0 cm; the brass spring was permanently stretched.",
         ["elastic behaviour", "extension"], not_with=["S12-22", "S12-20", "S12-25", "S12-10"])
 
 v = []
@@ -963,7 +963,7 @@ for p in [0.4, 0.6, 0.8, 1.0]:
     for j, F in enumerate(LF):
         d["l%d" % j] = r6(round(0.05 * F + (p / 100) * (F - 20) ** 2, 3))
     v.append(d)
-numeric("S12-24", "P1.24", 3, "A student loads a metal wire past its limit of proportionality, up to 30 N, then removes the load. The graph shows the extension as the load goes up and then comes off. By how much is the wire longer than its original length once the load is removed?", "mm", v,
+numeric("S12-24", "P1.24", 3, "A student loads a metal wire past its limit of proportionality, up to 30 N, then removes the load. The graph shows the extension. Once the load is removed, how much longer is the wire than at the start?", "mm", v,
         "Read where the line meets zero force after the load comes off: the extension that is left. The unloading line is straight and parallel to the first part of the loading line.",
         ["elastic behaviour", "extension", "force-extension graph"], wrong_from=["top", "top-p"], tol=dict(abs=0.2),
         graph=dict(kind="line", xlabel="force in N", ylabel="extension in mm", xmax=30, ymax=4, xstep=5, ystep=1,

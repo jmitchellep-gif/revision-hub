@@ -238,7 +238,7 @@ typed("S68-12", "P1.29", 1,
       reject_words=["down", "downwards", "downward", "not", "doesnt", "dont", "isnt", "sideways"], not_with=["S68-22"], model="upwards")
 
 typed("S68-13", "P1.29", 2,
-      "A magnet is held just above a steel paper clip. The paper clip jumps up and sticks to the magnet. While the paper clip is still rising, what type of force (for example, friction) does it exert on the magnet as the third-law partner of the magnet's pull on it?",
+      "A magnet held just above a steel paper clip pulls the clip upwards. By Newton's third law, the clip pulls down on the magnet. What type of force is the clip's pull on the magnet?",
       "One or two words",
       ["magnetic", "magnetic force", "a magnetic force", "magnetic attraction", "magnetic pull", "an attractive magnetic force", "attractive magnetic force",
        "magnetism", "magnetic attractive force", "magnetic force of attraction", "magnetic not gravity", "magnetic not gravitational",
@@ -256,16 +256,16 @@ typed("S68-13", "P1.29", 2,
           "gravity": "Gravity is the Earth pulling the clip. The force between clip and magnet is magnetic, the same type as the magnet's pull.",
           "gravitational force": "The force between the clip and the magnet is magnetic, the same type as the magnet's pull on the clip.",
           "weight": "Weight is the Earth pulling the clip. The clip pulls the magnet with a magnetic force.",
-          "contact": "The clip is not yet touching the magnet. A third-law pair is the same type as the magnet's pull: magnetic.",
-          "contact force": "The clip is not yet touching the magnet. A third-law pair is the same type as the magnet's pull: magnetic.",
-          "normal reaction": "That needs touching surfaces. The clip and magnet aren't touching yet; the clip's pull is magnetic.",
+          "contact": "The clip is not touching the magnet. A third-law pair is the same type as the magnet's pull: magnetic.",
+          "contact force": "The clip is not touching the magnet. A third-law pair is the same type as the magnet's pull: magnetic.",
+          "normal reaction": "That needs touching surfaces. The clip and magnet aren't touching; the clip's pull is magnetic.",
           "reaction": "Which type? A third-law partner is the same type as the magnet's pull: magnetic.",
           "none": "Every force has a partner. The clip pulls the magnet with a magnetic force.",
           "no force": "Every force has a partner. The clip pulls the magnet with a magnetic force.",
           "nothing": "Every force has a partner. The clip pulls the magnet with a magnetic force.",
           "repulsion": "The magnet attracts the clip, so the clip attracts the magnet: a magnetic force.",
           "repulsive": "The magnet attracts the clip, so the clip attracts the magnet: a magnetic force.",
-          "friction": "Friction acts between touching surfaces. While the clip is rising it isn't touching the magnet; the clip pulls the magnet with a magnetic force.",
+          "friction": "Friction acts between touching surfaces. The clip isn't touching the magnet; it pulls the magnet with a magnetic force.",
           "tension": "Tension is a pull in a string or cable. The clip pulls the magnet with a magnetic force.",
           "electrostatic": "Electrostatic forces are between charges. A magnet and steel attract with a magnetic force.",
           "air resistance": "Air resistance acts on the clip as it moves. The force on the magnet from the clip is magnetic.",
@@ -682,11 +682,11 @@ v = []
 for L, W, p in [(4.0, 150, 0.8), (3.0, 120, 0.6), (6.0, 240, 2.0), (5.0, 180, 1.0), (2.0, 50, 0.4), (3.6, 90, 1.2)]:
     v.append({"L": _nf(L), "W": W, "p": _nf(p), "l": L, "pp": p, "answer": _r(W * (L / 2 - p) / p)})
 numeric("S69-15", "P1.32", 3,
-        "A uniform plank is {L} m long and has a weight of {W} N. It rests on a pivot {p} m from end A. What downward force at end A will just balance the plank?", "N", v,
-        "The weight acts at the middle, (half the length − {p}) m from the pivot. Balance: F × distance of A from pivot = weight × distance of the middle from the pivot.",
+        "A uniform plank is {L} m long and has a weight of {W} N. It rests on a pivot {p} m from its left end. What downward force at the left end will just balance the plank?", "N", v,
+        "The weight acts at the middle, (half the length − {p}) m from the pivot. Balance: F × distance of the left end from the pivot = weight × distance of the middle from the pivot.",
         ["principle of moments", "centre of gravity"],
         wrong_from=["W*(l/2)/pp", "W*(l-pp)/pp", "W*pp/(l/2-pp)", "W"], not_with=["S69-11", "S69-64"])
-_item("S69-15")["feedback"] = "The weight acts at the middle of the plank (its centre of gravity).\nIts distance from the pivot = half the length − the pivot's distance from A.\nBalance: F × (pivot to A) = weight × (pivot to middle)."
+_item("S69-15")["feedback"] = "The weight acts at the middle of the plank (its centre of gravity).\nIts distance from the pivot = half the length − the pivot's distance from the left end.\nBalance: F × (pivot to left end) = weight × (pivot to middle)."
 
 twotier("S69-16", "P1.32", 2,
         "Two children balance a seesaw. Child P weighs 450 N and child Q weighs 300 N. Ignore the weight of the seesaw.",
@@ -707,7 +707,7 @@ v = []
 for L, a, R in [(1.5, 0.3, 800), (2.0, 0.4, 1200), (1.4, 0.2, 600), (1.8, 0.3, 900), (2.5, 0.5, 1000), (1.6, 0.4, 960)]:
     v.append({"L": _nf(L), "a": _nf(a), "R": _nf(R), "l": L, "aa": a, "r": R, "answer": _r(R * a / (L - a))})
 numeric("S69-17", "P1.32", 3,
-        "A gardener uses a straight bar {L} m long as a lever to lift a rock. Ignore the weight of the bar. The pivot is {a} m from the rock end. The rock pushes down on the bar with a force of {R} N. What downward force at the other end of the bar will just balance it?",
+        "A gardener uses a light bar {L} m long as a lever to lift a rock. The pivot is {a} m from the rock end, and the rock pushes down on the bar with {R} N. What downward force at the other end will just balance it?",
         "N", v,
         "Measure each distance from the pivot: the other end is (length − {a}) m from it. Balance: F × (length − {a}) = rock's force × {a}.",
         ["principle of moments", "moment"], wrong_from=["r*aa/l", "r*(l-aa)/aa", "r*aa", "r*l/aa"])
@@ -733,18 +733,18 @@ spot("S69-19", "P1.30", 2, "A force of 28 N acts at right angles to a spanner, 1
      ["moment", "perpendicular distance"], carried=[2])
 
 cols("S69-20", "P1.33", 2,
-     "A light plank rests on two supports, A and B, one at each end. A heavy box is slid along the plank from the middle towards support A. Choose one answer in each column.",
-     [("Upward force from support A", [o("Increases", True, ),
-                                        o("Decreases", why="The support nearer the load takes more of its weight. As the box nears A, A's force increases."),
-                                        o("Stays the same", why="Taking moments about B: the box moves further from B, so its moment about B grows, and A's force must grow to balance it.")]),
-      ("Upward force from support B", [o("Increases", why="The box moves away from B, so B takes less of its weight."),
-                                        o("Decreases", True),
-                                        o("Stays the same", why="Taking moments about A: the box moves nearer to A, so its moment about A falls, and B's force falls with it.")]),
+     "A light plank rests on two supports, P and Q, one at each end. A heavy box is slid along the plank from the middle towards support P. Choose one answer in each column.",
+     [("Upward force from support P", [o("Increases", True),
+                                        o("Stays the same", why="Taking moments about Q: the box moves further from Q, so its moment about Q grows, and P's force must grow to balance it."),
+                                        o("Decreases", why="The support nearer the load takes more of its weight. As the box nears P, P's force increases.")]),
+      ("Upward force from support Q", [o("Increases", why="The box moves away from Q, so Q takes less of its weight."),
+                                        o("Stays the same", why="Taking moments about P: the box moves nearer to P, so its moment about P falls, and Q's force falls with it."),
+                                        o("Decreases", True)]),
       ("Total of the two upward forces", [o("Increases", why="The two support forces always add up to the weight of the box (the plank is light), which doesn't change."),
-                                           o("Decreases", why="The two support forces always add up to the weight of the box, which doesn't change."),
-                                           o("Stays the same", True)])],
-     "The support nearer the box takes more of its weight. The two forces always add up to the box's weight, so as A's force increases, B's decreases by the same amount.",
-     ["principle of moments", "support forces"], not_with=["S69-24", "S69-22"])
+                                           o("Stays the same", True),
+                                           o("Decreases", why="The two support forces always add up to the weight of the box, which doesn't change.")])],
+     "The support nearer the box takes more of its weight. The two forces always add up to the box's weight, so as P's force increases, Q's decreases by the same amount.",
+     ["principle of moments", "support forces"], not_with=["S69-24", "S69-22"], scale=True)
 
 # ---- S69-21 support forces on a light beam (far support / near support / mass in kg and distance in cm) ----
 v = []
@@ -753,44 +753,44 @@ for b, L, Wm, x in [(0, 4.0, 600, 1.0), (0, 5.0, 800, 2.0), (0, 2.0, 300, 0.5), 
                     (2, 2.0, 40, 50), (2, 1.5, 30, 60), (2, 3.0, 75, 120), (2, 2.5, 50, 75), (2, 1.2, 18, 40), (2, 4.0, 64, 150)]:
     d_ = {"_b": b, "L": L}
     if b == 0:
-        d_.update(desc="A light beam {Ls} m long rests on two supports, A and B, one at each end. A load of weight {Ws} N sits {xs} m from A.".format(Ls=_nf(L), Ws=_nf(Wm), xs=_nf(x)),
-                  S="B", W=Wm, x=x, answer=_r(Wm * x / L))
+        d_.update(desc="A light beam {Ls} m long rests on two supports, P and Q, one at each end. A load of weight {Ws} N sits {xs} m from P.".format(Ls=_nf(L), Ws=_nf(Wm), xs=_nf(x)),
+                  S="Q", W=Wm, x=x, answer=_r(Wm * x / L))
     elif b == 1:
-        d_.update(desc="A light beam {Ls} m long rests on two supports, A and B, one at each end. A load of weight {Ws} N sits {xs} m from A.".format(Ls=_nf(L), Ws=_nf(Wm), xs=_nf(x)),
-                  S="A", W=Wm, x=x, answer=_r(Wm * (L - x) / L))
+        d_.update(desc="A light beam {Ls} m long rests on two supports, P and Q, one at each end. A load of weight {Ws} N sits {xs} m from P.".format(Ls=_nf(L), Ws=_nf(Wm), xs=_nf(x)),
+                  S="P", W=Wm, x=x, answer=_r(Wm * (L - x) / L))
     else:
-        d_.update(desc="A light beam {Ls} m long rests on two supports, A and B, one at each end. A box of mass {ms} kg sits {xs} cm from A. g = 10 N/kg.".format(Ls=_nf(L), ms=_nf(Wm), xs=_nf(x)),
-                  S="B", m=Wm, W=Wm * 10, xc=x, x=x / 100, answer=_r(Wm * 10 * (x / 100) / L))
+        d_.update(desc="A light beam {Ls} m long rests on two supports, P and Q, one at each end. A box of mass {ms} kg sits {xs} cm from P. g = 10 N/kg.".format(Ls=_nf(L), ms=_nf(Wm), xs=_nf(x)),
+                  S="Q", m=Wm, W=Wm * 10, xc=x, x=x / 100, answer=_r(Wm * 10 * (x / 100) / L))
     v.append(d_)
 numeric("S69-21", "P1.33", 2, "{desc} What upward force does support {S} exert on the beam?", "N", v,
         "Take moments about the other support, so its force has no moment. Force × beam length = load × distance of the load from that support.",
         ["principle of moments", "support forces"])
-_split_by("S69-21", notes=("force at the far support", "force at support A, using the distance from B", "mass in kg and distance in cm"), levels=(2, 3, 3))
+_split_by("S69-21", notes=("force at the far support", "force at support P, using the distance from Q", "mass in kg and distance in cm"), levels=(2, 3, 3))
 _item("S69-21a")["tests"]["wrong_from"] = ["W*(L-x)/L", "W/2", "W*L/x"]
 _item("S69-21b")["tests"]["wrong_from"] = ["W*x/L", "W/2", "W*L/(L-x)"]
 _item("S69-21c")["tests"]["wrong_from"] = ["W*(L-x)/L", "m*x/L", "W*xc/L", "W/2"]
-_item("S69-21a")["feedback"] = "Take moments about A, so A's force has no moment: force from B × beam length = load × distance of the load from A."
-_item("S69-21b")["feedback"] = "Take moments about B: force from A × beam length = load × distance of the load from B (beam length − distance from A).\nOr find B's force first, then A = load − B."
-_item("S69-21c")["feedback"] = "Weight = m × g; change cm to m.\nTake moments about A: force from B × beam length = weight × distance of the box from A."
+_item("S69-21a")["feedback"] = "Take moments about P, so P's force has no moment: force from Q × beam length = load × distance of the load from P."
+_item("S69-21b")["feedback"] = "Take moments about Q: force from P × beam length = load × distance of the load from Q (beam length − distance from P).\nOr find Q's force first, then P = load − Q."
+_item("S69-21c")["feedback"] = "Weight = m × g; change cm to m.\nTake moments about P: force from Q × beam length = weight × distance of the box from P."
 
-_BG = dict(kind="line", xlabel="distance of load from support A in m", ylabel="upward force from support A in N", xmax=4, ymax=1000, xstep=0.5, ystep=100)
+_BG = dict(kind="line", xlabel="distance of load from support P in m", ylabel="upward force from support P in N", xmax=4, ymax=1000, xstep=0.5, ystep=100)
 
 mcq("S69-22", "P1.33", 2,
-    "A light beam 4.0 m long rests on supports A and B at its ends. A heavy load is moved at a steady speed along the beam, from A to B. How does the upward force from support A change?",
+    "A light beam 4.0 m long rests on supports P and Q at its ends. A heavy load is moved at a steady speed along the beam, from P to Q. How does the upward force from support P change?",
     [o("The force decreases at a steady rate as the load moves.", True),
-     o("The force is inversely proportional to the load's distance from A.", why="Inverse proportion never reaches zero. Taking moments about B, A's force × 4.0 m = weight × the load's distance from B, so A's force falls by the same amount for each metre and is zero at B."),
-     o("The force decreases more and more slowly as the load moves.", why="Taking moments about B, A's force is proportional to the load's distance from B. That distance falls at a steady rate, so A's force does too."),
-     o("The force halves each time the load moves 1.0 m further.", why="Halving each time would never reach zero. A's force is proportional to the load's distance from B, so it falls by the same amount, a quarter of the weight, for each 1.0 m.")],
-    "Taking moments about B: force from A × 4.0 m = weight × the load's distance from B. That distance falls at a steady rate, so A's force falls at a steady rate too, from the whole weight at A to zero at B.",
+     o("The force is inversely proportional to the load's distance from P.", why="Inverse proportion never reaches zero. Taking moments about Q, P's force × 4.0 m = weight × the load's distance from Q, so P's force falls by the same amount for each metre and is zero at Q."),
+     o("The force decreases more and more slowly as the load moves.", why="Taking moments about Q, P's force is proportional to the load's distance from Q. That distance falls at a steady rate, so P's force does too."),
+     o("The force halves each time the load moves 1.0 m further.", why="Halving each time would never reach zero. P's force is proportional to the load's distance from Q, so it falls by the same amount, a quarter of the weight, for each 1.0 m.")],
+    "Taking moments about Q: force from P × 4.0 m = weight × the load's distance from Q. That distance falls at a steady rate, so P's force falls at a steady rate too, from the whole weight at P to zero at Q.",
     ["support forces", "principle of moments"], not_with=["S69-20", "S69-23"])
 
 v = []
 for W, x in [(800, 1.0), (600, 3.0), (1000, 1.0), (400, 3.0), (800, 3.5), (1000, 0.5)]:
     v.append({"W": W, "x": _nf(x), "xx": x, "answer": _r(W * x / 4)})
 numeric("S69-23", "P1.33", 3,
-        "A heavy load is moved along a light beam 4.0 m long, which rests on supports A and B at its ends. The graph shows the upward force from support A against the distance of the load from A. What is the upward force from support B when the load is {x} m from A?",
+        "A heavy load is moved along a light beam 4.0 m long, which rests on supports P and Q at its ends. The graph shows the upward force from support P against the distance of the load from P. What is the upward force from support Q when the load is {x} m from P?",
         "N", v,
-        "When the load is at A (distance 0), A holds the whole weight, so the graph starts at the load's weight. The two support forces add up to the weight: force from B = weight − force from A.",
+        "When the load is at P (distance 0), P holds the whole weight, so the graph starts at the load's weight. The two support forces add up to the weight: force from Q = weight − force from P.",
         ["support forces"], wrong_from=["W*(4-xx)/4", "W", "W/2"],
         graph=dict(_BG, lines=[dict(pts=[[0, "{W}"], [4, 0]])]), tol=dict(abs=20), not_with=["S69-22", "S69-25"])
 
@@ -812,9 +812,9 @@ v = []
 for W, A in [(900, 650), (1200, 450), (750, 300), (500, 125), (1600, 1100), (840, 360)]:
     v.append({"W": W, "A": A, "answer": W - A})
 numeric("S69-25", "P1.33", 1,
-        "A load of weight {W} N rests on a light beam supported at its ends by supports A and B. Support A pushes up on the beam with a force of {A} N. What is the upward force from support B?",
+        "A load of weight {W} N rests on a light beam supported at its ends by supports P and Q. Support P pushes up on the beam with a force of {A} N. What is the upward force from support Q?",
         "N", v,
-        "The beam is balanced and light, so the two upward forces add up to the weight of the load: force from B = load − force from A.",
+        "The beam is balanced and light, so the two upward forces add up to the weight of the load: force from Q = load − force from P.",
         ["support forces"], wrong_from=["W+A", "A", "W/2"], not_with=["S69-23"])
 
 # ---- S69 Spot the error practice set ----
@@ -838,23 +838,23 @@ spot("S69-62", "P1.32", 2,
      ["principle of moments", "moment"], carried=[2, 3], practice=True)
 
 spot("S69-63", "P1.33", 2,
-     "A light beam 3.0 m long rests on supports A and B at its ends. A 600 N load sits 1.0 m from A. A student finds the force from each support.",
-     ["Take moments about A.", "Clockwise moment = anticlockwise moment", "Force from B × 3.0 = 600 × 2.0", "Force from B = 400 N", "Force from A = 600 − 400", "= 200 N"], 2,
-     [o("Force from B × 3.0 = 600 × 1.0", True),
-      o("Force from B × 1.0 = 600 × 3.0", why="Each force goes with its own distance from A: B is 3.0 m from A and the load is 1.0 m from A."),
-      o("Force from B × 2.0 = 600 × 1.0", why="Moments are about A, so B's distance is measured from A: the whole 3.0 m length."),
-      o("Force from B × 1.0 = 600 × 2.0", why="Moments are about A, so measure both distances from A: 3.0 m for B and 1.0 m for the load.")],
-     "Taking moments about A, measure each distance from A.\nForce from B × 3.0 = 600 × 1.0\nForce from B = 600 × 1.0 ÷ 3.0\n= 200 N\nForce from A = 600 − 200\n= 400 N\nThe support nearer the load (A) takes more.",
+     "A light beam 3.0 m long rests on supports P and Q at its ends. A 600 N load sits 1.0 m from P. A student finds the force from each support.",
+     ["Take moments about P.", "Clockwise moment = anticlockwise moment", "Force from Q × 3.0 = 600 × 2.0", "Force from Q = 400 N", "Force from P = 600 − 400", "= 200 N"], 2,
+     [o("Force from Q × 3.0 = 600 × 1.0", True),
+      o("Force from Q × 1.0 = 600 × 3.0", why="Each force goes with its own distance from P: Q is 3.0 m from P and the load is 1.0 m from P."),
+      o("Force from Q × 2.0 = 600 × 1.0", why="Moments are about P, so Q's distance is measured from P: the whole 3.0 m length."),
+      o("Force from Q × 1.0 = 600 × 2.0", why="Moments are about P, so measure both distances from P: 3.0 m for Q and 1.0 m for the load.")],
+     "Taking moments about P, measure each distance from P.\nForce from Q × 3.0 = 600 × 1.0\nForce from Q = 600 × 1.0 ÷ 3.0\n= 200 N\nForce from P = 600 − 200\n= 400 N\nThe support nearer the load (P) takes more.",
      ["support forces", "principle of moments"], carried=[3, 4, 5], practice=True)
 
 spot("S69-64", "P1.31", 3,
-     "A uniform plank of weight 200 N is 3.0 m long. It rests on a pivot 1.0 m from end A. A student finds the downward force F at end A that balances it.",
-     ["The centre of gravity is 1.5 m from end A.", "The pivot is 1.0 m from end A.", "So the weight acts 2.5 m from the pivot.", "Clockwise moment = anticlockwise moment", "F × 1.0 = 200 × 2.5", "F = 500 N"], 2,
+     "A uniform plank of weight 200 N is 3.0 m long. It rests on a pivot 1.0 m from its left end. A student finds the downward force F at the left end that balances it.",
+     ["The centre of gravity is 1.5 m from the left end.", "The pivot is 1.0 m from the left end.", "So the weight acts 2.5 m from the pivot.", "Clockwise moment = anticlockwise moment", "F × 1.0 = 200 × 2.5", "F = 500 N"], 2,
      [o("So the weight acts 0.5 m from the pivot.", True),
-      o("So the weight acts 1.5 m from the pivot.", why="1.5 m is the distance from end A. Measure from the pivot: 1.5 − 1.0 = 0.5 m."),
+      o("So the weight acts 1.5 m from the pivot.", why="1.5 m is the distance from the left end. Measure from the pivot: 1.5 − 1.0 = 0.5 m."),
       o("So the weight acts 2.0 m from the pivot.", why="2.0 m is the distance from the pivot to the far end. The weight acts at the middle, 1.5 − 1.0 = 0.5 m from the pivot."),
-      o("So the weight acts 1.0 m from the pivot.", why="1.0 m is the pivot's distance from A. The weight acts at the middle: 1.5 − 1.0 = 0.5 m from the pivot.")],
-     "The weight acts at the centre of gravity, 1.5 m from A; the pivot is 1.0 m from A, so the weight is 0.5 m from the pivot.\nF × 1.0 = 200 × 0.5\nF = 100 N",
+      o("So the weight acts 1.0 m from the pivot.", why="1.0 m is the pivot's distance from the left end. The weight acts at the middle: 1.5 − 1.0 = 0.5 m from the pivot.")],
+     "The weight acts at the centre of gravity, 1.5 m from the left end; the pivot is 1.0 m from it, so the weight is 0.5 m from the pivot.\nF × 1.0 = 200 × 0.5\nF = 100 N",
      ["centre of gravity", "principle of moments"], carried=[4, 5], practice=True, not_with=["S69-11", "S69-15"])
 
 
@@ -960,7 +960,7 @@ _wk("S69-14",
 
 _wk("S69-15",
     "The plank's weight acts at its middle (its centre of gravity).\nHalf the length = {L} ÷ 2\nHalf the length = {half} m\n"
-    "Pivot to middle = {half} − {p}\nPivot to middle = {dm} m\nBalanced, so the moment of the force at A equals the moment of the weight.\n"
+    "Pivot to middle = {half} − {p}\nPivot to middle = {dm} m\nBalanced, so the moment of the force at the left end equals the moment of the weight.\n"
     "F × {p} = {W} × {dm}\nF × {p} = {Mw}\nF = {Mw} ÷ {p}\nF = {xA} N",
     lambda v: {"half": _nf(v["l"] / 2), "dm": _nf(_r(v["l"] / 2 - v["pp"])), "Mw": _wn(v["W"] * (v["l"] / 2 - v["pp"]))})
 
@@ -969,19 +969,19 @@ _wk("S69-17",
     "Balanced, so the moment of your force equals the moment of the rock's force.\nF × {b} = {R} × {a}\nF × {b} = {M}\nF = {M} ÷ {b}\nF = {xA} N",
     lambda v: {"b": _nf(_r(v["l"] - v["aa"])), "M": _wn(v["r"] * v["aa"])})
 
-_BM = "F(B) × beam length = load × distance from A\nF(B) × {Ls} = {Ws} × {xm}\nF(B) × {Ls} = {M}\nF(B) = {M} ÷ {Ls}\nF(B) = {xA} N"
-_wk("S69-21", {"a": "Take moments about A, so the force from A has no moment.\n" + _BM,
-               "b": "Take moments about B, so the force from B has no moment.\nLoad to B = {Ls} − {xm}\nLoad to B = {y} m\n"
-                    "F(A) × beam length = load × distance from B\nF(A) × {Ls} = {Ws} × {y}\nF(A) × {Ls} = {M}\nF(A) = {M} ÷ {Ls}\nF(A) = {xA} N",
-               "c": "First the box's weight.\nW = m × g\nW = {mks} × 10\nW = {Ws} N\n{xcs} cm is {xm} m. Take moments about A, so the force from A has no moment.\n" + _BM},
+_BM = "F(Q) × beam length = load × distance from P\nF(Q) × {Ls} = {Ws} × {xm}\nF(Q) × {Ls} = {M}\nF(Q) = {M} ÷ {Ls}\nF(Q) = {xA} N"
+_wk("S69-21", {"a": "Take moments about P, so the force from P has no moment.\n" + _BM,
+               "b": "Take moments about Q, so the force from Q has no moment.\nLoad to Q = {Ls} − {xm}\nLoad to Q = {y} m\n"
+                    "F(P) × beam length = load × distance from Q\nF(P) × {Ls} = {Ws} × {y}\nF(P) × {Ls} = {M}\nF(P) = {M} ÷ {Ls}\nF(P) = {xA} N",
+               "c": "First the box's weight.\nW = m × g\nW = {mks} × 10\nW = {Ws} N\n{xcs} cm is {xm} m. Take moments about P, so the force from P has no moment.\n" + _BM},
     lambda v: {"Ls": _nf(v["L"]), "Ws": _nf(v["W"]), "xm": _nf(v["x"]), "y": _nf(_r(v["L"] - v["x"])), "mks": _nf(v.get("m", 0)), "xcs": _nf(v.get("xc", 0)),
-               "M": _wn(v["W"] * (v["L"] - v["x"] if v["S"] == "A" else v["x"]))})
+               "M": _wn(v["W"] * (v["L"] - v["x"] if v["S"] == "P" else v["x"]))})
 
 _wk("S69-25",
-    "The beam is light and balanced, so the two upward forces add up to the weight of the load.\nF(A) + F(B) = load\n{A_} + F(B) = {W_}\nF(B) = {W_} − {A_}\nF(B) = {xA} N",
+    "The beam is light and balanced, so the two upward forces add up to the weight of the load.\nF(P) + F(Q) = load\n{A_} + F(Q) = {W_}\nF(Q) = {W_} − {A_}\nF(Q) = {xA} N",
     lambda v: {"A_": _nf(v["A"]), "W_": _nf(v["W"])})
 
 _wk("S69-23",
-    "The graph starts at the load's weight, {W} N: with the load at A, A holds it all. At {x} m from A, the graph shows a force of {FA} N from A.\n"
-    "The two upward forces add up to the weight of the load.\nF(A) + F(B) = load\n{FA} + F(B) = {W}\nF(B) = {W} − {FA}\nF(B) = {xA} N",
+    "The graph starts at the load's weight, {W} N: with the load at P, P holds it all. At {x} m from P, the graph shows a force of {FA} N from P.\n"
+    "The two upward forces add up to the weight of the load.\nF(P) + F(Q) = load\n{FA} + F(Q) = {W}\nF(Q) = {W} − {FA}\nF(Q) = {xA} N",
     lambda v: {"FA": _nf(_r(v["W"] * (4 - v["xx"]) / 4))})

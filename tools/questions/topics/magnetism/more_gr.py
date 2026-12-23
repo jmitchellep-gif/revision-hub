@@ -135,12 +135,12 @@ mcq("S49-29", "P6.15", 2, "To study induction, a student connects a coil to a ce
     "Pushing a magnet in and pulling it out induce voltages in opposite directions. A centre-zero meter shows both, one on each side of zero.",
     ["induced voltage", "direction"], not_with=["S49-10", "S49-11", "S49-22"])
 
-mcq("S49-30", "P6.15", 2, "Coils A and B are wound on the same iron ring, with no wires joining them. A steady current from a cell flows in coil A. Coil B is connected to a sensitive voltmeter, which reads zero. Why?",
-    [o("The magnetic field through coil B is not changing.", True),
-     o("The magnetic field of coil A doesn't reach coil B.", why="The iron ring carries the field round through coil B. It reads zero because that field is steady, not changing."),
-     o("No wires join coil B to the cell in coil A's circuit.", why="Induction needs no wires between the coils. A changing field through coil B would induce a voltage; a steady one doesn't."),
-     o("A steady current gives too weak a magnetic field in coil B.", why="Strength isn't the problem: even a strong steady field induces nothing. Only a changing field through coil B induces a voltage.")],
-    "A voltage is induced in a coil only while the magnetic field through it changes. A steady current gives a steady field, so coil B reads zero except at the moments the current is switched on or off.",
+mcq("S49-30", "P6.15", 2, "Coils P and Q are wound on the same iron ring, with no wires joining them. A steady current from a cell flows in coil P. Coil Q is connected to a sensitive voltmeter, which reads zero. Why?",
+    [o("The magnetic field through coil Q is not changing.", True),
+     o("The magnetic field of coil P doesn't reach coil Q.", why="The iron ring carries the field round through coil Q. It reads zero because that field is steady, not changing."),
+     o("No wires join coil Q to the cell in coil P's circuit.", why="Induction needs no wires between the coils. A changing field through coil Q would induce a voltage; a steady one doesn't."),
+     o("A steady current gives too weak a magnetic field in coil Q.", why="Strength isn't the problem: even a strong steady field induces nothing. Only a changing field through coil Q induces a voltage.")],
+    "A voltage is induced in a coil only while the magnetic field through it changes. A steady current gives a steady field, so coil Q reads zero except at the moments the current is switched on or off.",
     ["induced voltage", "changing magnetic field"], not_with=["S49-02", "S49-06", "S49-12", "S49-19"])
 
 # =====================================================================
@@ -158,8 +158,8 @@ twotier("S50-22", "P6.16", 2, "Generators X and Y are identical, except that Y's
         "A generator's peak voltage is bigger with a bigger coil area, more turns, a stronger magnet or faster turning. Each of these means more field lines are cut each second.",
         ["generator", "induced voltage", "coil area"], not_with=["S50-04"])
 
-cols("S50-23", "P6.16", 3, "A generator's coil makes 4 rotations each second, and its peak voltage is 6 V. The coil is then turned steadily at 12 rotations each second. "
-     "The peak voltage is proportional to the rate of rotation. What is its output now? Choose one answer in each column.",
+cols("S50-23", "P6.16", 3, "A generator's coil turns 4 times each second, and its peak voltage is 6 V. The peak voltage is proportional to the rate of rotation. "
+     "The coil is now turned steadily 12 times each second. What is its output now? Choose one answer in each column.",
      [("Peak voltage", [o("18 V", True),
          o("6 V", why="Turning faster cuts field lines faster, so the peak voltage rises. Three times as fast gives three times the peak: 18 V."),
          o("2 V", why="6 × 4 ÷ 12 gives 2 V, which turns the ratio upside down. Turning faster gives a bigger peak, not a smaller one: 3 × 6 V = 18 V."),
@@ -190,11 +190,11 @@ mcq("S50-25", "P6.16", 3, "A bicycle dynamo lights a filament lamp. When the bic
     "A dynamo's output is alternating: twice each turn the voltage passes through zero. At low speed this happens slowly enough for the lamp to dim visibly each time.",
     ["generator", "alternating current"])
 
-cols("S50-26", "P6.16", 2, "In generator A, a coil turns between fixed magnets. In generator B, a magnet turns inside a fixed coil. Where is the voltage induced in each? Choose one answer in each column.",
-     [("Generator A", [o("In the coil", True),
+cols("S50-26", "P6.16", 2, "In one generator, a coil turns between fixed magnets. In another, a magnet turns inside a fixed coil. Where is the voltage induced in each? Choose one answer in each column.",
+     [("Turning coil", [o("In the coil", True),
          o("In the slip rings", why="The slip rings and brushes only connect the turning coil to the outside circuit. The voltage is induced in the coil, whose wires cut the field lines."),
          o("In both the coil and the magnets", why="The magnets only provide the field. The voltage is induced in the coil, whose wires cut the field lines.")]),
-      ("Generator B", [o("In the coil", True),
+      ("Turning magnet", [o("In the coil", True),
          o("In the magnet", why="The magnet moves, but the voltage is induced in the coil: the magnet's field lines sweep across the coil's wires."),
          o("In both the coil and the magnet", why="The magnet only provides the moving field. The voltage is induced in the coil, as the field lines sweep across its wires.")])],
      "In both kinds of generator the voltage is induced in the coil. It doesn't matter which part turns: what counts is that the coil's wires and the field lines move across each other.",

@@ -470,7 +470,7 @@ add(id="S55-08", star=S, spec="P7.12", type="typed", level=2,
 
 # Numeric, not choice (review 16 Dec): half / same / twice / four times left "the same" as the middle guess.
 add(id="S55-09", star=S, spec="P7.12", type="numeric", level=2,
-    stem="Sample B of a radioactive isotope has a half-life of {T} {u}. Sample A of the same isotope has {m} the mass of sample B. What is the half-life of sample A?",
+    stem="A sample of a radioactive isotope has a half-life of {T} {u}. A second sample of the same isotope has {m} the mass. What is the half-life of the second sample?",
     unit={"show": "{u}"},
     variants=[{"T": T, "u": u, "m": m, "answer": T} for T, u, m in
               [(8, "hours", "twice"), (6, "minutes", "three times"), (20, "seconds", "half"), (5, "days", "four times"), (12, "hours", "half"), (30, "years", "twice")]],

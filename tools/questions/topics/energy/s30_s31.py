@@ -433,7 +433,7 @@ for K0, G, K1 in [(2000, 48000, 41000), (5000, 60000, 58000), (1200, 30000, 2750
                   (3500, 40000, 38000), (900, 25000, 21400), (6000, 90000, 84500), (2500, 36000, 33300)]:
     v.append({"K0": _nf(K0), "G": _nf(G), "K1": _nf(K1), "a": K0, "g": G, "b": K1, "answer": _r(K0 + G - K1), "ans": fa(K0 + G - K1)})
 numeric("S30-24", "P4.3", 3,
-        "A roller-coaster car is moving at the top of a slope, with {K0} J in its kinetic store. As it goes down the slope, its gravitational store decreases by {G} J. At the bottom, its kinetic store is {K1} J. How much energy has been dissipated by friction and air resistance on the way down?",
+        "A roller-coaster car has {K0} J in its kinetic store at the top of a slope. On the way down, its gravitational store decreases by {G} J. At the bottom, its kinetic store is {K1} J. How much energy is dissipated by friction and air resistance?",
         "J", v,
         "Energy is conserved. The energy at the start (kinetic + the gravitational energy lost) equals the energy at the end (kinetic) + energy dissipated.\n"
         "Energy dissipated = {K0} + {G} − {K1}\nEnergy dissipated = {ans} J",
@@ -738,17 +738,17 @@ twotier("S31-07", "P4.4", 2,
         ["efficiency", "conservation of energy"])
 
 twotier("S31-08", "P4.4", 2,
-        "Motor A is supplied with 200 J and transfers 80 J usefully. Motor B is supplied with 1000 J and transfers 300 J usefully.",
+        "A small motor is supplied with 200 J and transfers 80 J usefully. A large motor is supplied with 1000 J and transfers 300 J usefully.",
         "Which motor is more efficient?",
-        [o("Motor A", True),
-         o("Motor B", why="B gives more useful energy, but it is supplied with far more. A: 80 ÷ 200 = 40%. B: 300 ÷ 1000 = 30%."),
-         o("They are equally efficient", why="Work out each one: A: 80 ÷ 200 = 40%. B: 300 ÷ 1000 = 30%.")],
+        [o("The small motor", True),
+         o("The large motor", why="The large motor gives more useful energy, but it is supplied with far more. Small: 80 ÷ 200 = 40%. Large: 300 ÷ 1000 = 30%."),
+         o("They are equally efficient", why="Work out each one. Small: 80 ÷ 200 = 40%. Large: 300 ÷ 1000 = 30%.")],
         "Why?",
-        [o("A transfers a larger fraction of its energy supply usefully.", True, sup="Motor A"),
-         o("B transfers more useful energy, so it is more efficient.", why="Efficiency compares the useful energy with the energy supplied, not the useful energy alone. B's fraction is smaller.", sup="Motor B"),
-         o("Efficiency depends only on how much useful energy comes out.", why="Efficiency is a fraction: useful energy ÷ energy supplied. The amount alone doesn't decide it.", sup="Motor B"),
-         o("Each motor wastes the same fraction of its energy supply.", why="A wastes 120 of 200 J (60%); B wastes 700 of 1000 J (70%). Those fractions are different.", sup="They are equally efficient")],
-        "Efficiency compares useful output with energy supplied.\nA: 80 ÷ 200 × 100% = 40%\nB: 300 ÷ 1000 × 100% = 30%\nA is more efficient, even though B gives more useful energy.",
+        [o("It transfers a larger fraction of its energy supply usefully.", True, sup="The small motor"),
+         o("It transfers more useful energy, so it is more efficient.", why="Efficiency compares the useful energy with the energy supplied, not the useful energy alone. The large motor's fraction is smaller.", sup="The large motor"),
+         o("Efficiency depends only on how much useful energy comes out.", why="Efficiency is a fraction: useful energy ÷ energy supplied. The amount alone doesn't decide it.", sup="The large motor"),
+         o("Each motor wastes the same fraction of its energy supply.", why="The small motor wastes 120 of 200 J (60%); the large one wastes 700 of 1000 J (70%). Those fractions are different.", sup="They are equally efficient")],
+        "Efficiency compares useful output with energy supplied.\nSmall motor: 80 ÷ 200 × 100% = 40%\nLarge motor: 300 ÷ 1000 × 100% = 30%\nThe small motor is more efficient, even though the large one gives more useful energy.",
         ["efficiency", "useful energy"])
 
 multi("S31-09", "P4.4", 2, "An electric motor has an efficiency of 15%. Which statements are true? Choose all that apply.",
@@ -906,17 +906,17 @@ mcq("S31-28", "P4.5", 2, "A Sankey diagram for a device has an input arrow for 2
     ["Sankey diagram", "conservation of energy"])
 
 cols("S31-31", "P4.5", 3,
-     "Sankey diagrams for two kettles are drawn to the same scale. Kettle A: input arrow 30 mm wide, useful arrow 27 mm wide. Kettle B: input arrow 40 mm wide, useful arrow 34 mm wide. Choose one answer in each column.",
+     "Sankey diagrams for two kettles are drawn to the same scale. Plastic kettle: input arrow 30 mm wide, useful arrow 27 mm wide. Steel kettle: input arrow 40 mm wide, useful arrow 34 mm wide. Choose one answer in each column.",
      [("More efficient kettle",
-       [o("Kettle A", True),
-        o("Kettle B", why="B's useful arrow is wider, but so is its input. As a fraction: A 27 ÷ 30 = 90%, B 34 ÷ 40 = 85%."),
-        o("Neither: they are the same", why="Work out each fraction: A 27 ÷ 30 = 90%, B 34 ÷ 40 = 85%.")]),
-      ("Efficiency of kettle B",
+       [o("The plastic kettle", True),
+        o("The steel kettle", why="The steel kettle's useful arrow is wider, but so is its input. As a fraction: plastic 27 ÷ 30 = 90%, steel 34 ÷ 40 = 85%."),
+        o("Neither: they are the same", why="Work out each fraction: plastic 27 ÷ 30 = 90%, steel 34 ÷ 40 = 85%.")]),
+      ("Efficiency of the steel kettle",
        [o("85%", True),
-        o("90%", why="90% is kettle A (27 ÷ 30). Kettle B is 34 ÷ 40 × 100% = 85%."),
-        o("15%", why="15% is the fraction kettle B wastes (6 mm of 40 mm). Efficiency is the useful fraction: 85%."),
+        o("90%", why="90% is the plastic kettle (27 ÷ 30). The steel kettle is 34 ÷ 40 × 100% = 85%."),
+        o("15%", why="15% is the fraction the steel kettle wastes (6 mm of 40 mm). Efficiency is the useful fraction: 85%."),
         o("118%", why="That is 40 ÷ 34, input ÷ useful. Efficiency is useful ÷ input, and it can never be more than 100%.")])],
-     "Widths are to scale, so efficiency = useful width ÷ input width × 100%.\nA: 27 ÷ 30 × 100% = 90%\nB: 34 ÷ 40 × 100% = 85%\nKettle A is more efficient.",
+     "Widths are to scale, so efficiency = useful width ÷ input width × 100%.\nPlastic: 27 ÷ 30 × 100% = 90%\nSteel: 34 ÷ 40 × 100% = 85%\nThe plastic kettle is more efficient.",
      ["Sankey diagram", "efficiency"])
 
 

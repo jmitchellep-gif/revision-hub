@@ -7967,24 +7967,24 @@
    "spec": "P3.6",
    "type": "twotier",
    "level": 2,
-   "stem": "Wave A has a frequency of 5 Hz. Wave B has a frequency of 10 Hz.",
+   "stem": "Wave P has a frequency of 5 Hz. Wave Q has a frequency of 10 Hz.",
    "tier1": {
     "q": "Which wave has the longer time period?",
     "options": [
      {
-      "t": "Wave A",
+      "t": "Wave P",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Wave B",
+      "t": "Wave Q",
       "ok": false,
-      "why": "From f = 1 ÷ T, B's period is 0.1 s (1 ÷ 10) and A's is 0.2 s (1 ÷ 5), which is longer."
+      "why": "From f = 1 ÷ T, Q's period is 0.1 s (1 ÷ 10) and P's is 0.2 s (1 ÷ 5), which is longer."
      },
      {
       "t": "They have the same time period",
       "ok": false,
-      "why": "f = 1 ÷ T, and the frequencies are different, so the periods are different: A 0.2 s, B 0.1 s."
+      "why": "f = 1 ÷ T, and the frequencies are different, so the periods are different: P 0.2 s, Q 0.1 s."
      }
     ]
    },
@@ -7992,32 +7992,32 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Wave A has the lower frequency, so each wave takes longer.",
+      "t": "Wave P has the lower frequency, so each wave takes longer.",
       "ok": true,
       "why": "",
-      "sup": "Wave A"
+      "sup": "Wave P"
      },
      {
-      "t": "Wave A has the lower frequency, so it travels more slowly.",
+      "t": "Wave P has the lower frequency, so it travels more slowly.",
       "ok": false,
-      "why": "The frequency doesn't tell you the speed, and the speed doesn't set the period. Fewer waves each second means each one takes longer: A's period is 0.2 s (1 ÷ 5).",
-      "sup": "Wave A"
+      "why": "The frequency doesn't tell you the speed, and the speed doesn't set the period. Fewer waves each second means each one takes longer: P's period is 0.2 s (1 ÷ 5).",
+      "sup": "Wave P"
      },
      {
-      "t": "Wave B has the higher frequency, so each wave takes longer.",
+      "t": "Wave Q has the higher frequency, so each wave takes longer.",
       "ok": false,
-      "why": "More waves each second means each one takes less time, not more: 0.1 s for B (1 ÷ 10), against 0.2 s for A.",
-      "sup": "Wave B"
+      "why": "More waves each second means each one takes less time, not more: 0.1 s for Q (1 ÷ 10), against 0.2 s for P.",
+      "sup": "Wave Q"
      },
      {
-      "t": "Wave B has the higher frequency, so it travels more slowly.",
+      "t": "Wave Q has the higher frequency, so it travels more slowly.",
       "ok": false,
-      "why": "A higher frequency doesn't make a wave slower, and the period depends only on the frequency: f = 1 ÷ T gives 0.1 s for B, the shorter one.",
-      "sup": "Wave B"
+      "why": "A higher frequency doesn't make a wave slower, and the period depends only on the frequency: f = 1 ÷ T gives 0.1 s for Q, the shorter one.",
+      "sup": "Wave Q"
      }
     ]
    },
-   "feedback": "Use f = 1 ÷ T for each wave.\nA: 5 = 1 ÷ T, so T is 0.2 s.\nB: 10 = 1 ÷ T, so T is 0.1 s.\nThe lower the frequency, the longer each wave takes.",
+   "feedback": "Use f = 1 ÷ T for each wave.\nP: 5 = 1 ÷ T, so T is 0.2 s.\nQ: 10 = 1 ÷ T, so T is 0.1 s.\nThe lower the frequency, the longer each wave takes.",
    "key_terms": [
     "time period",
     "frequency"
@@ -10886,7 +10886,7 @@
    "spec": "P3.8",
    "type": "typed",
    "level": 2,
-   "stem": "A toy boat moves forward across a still pond of the same depth everywhere, bobbing up and down to make water waves. The wavefronts in front of the boat are closer together than those behind it. Which property of the waves must be the same in front of the boat and behind it?",
+   "stem": "A toy boat bobs up and down as it moves across a still pond of even depth, making water waves. The wavefronts in front of it are closer together than those behind. Which property of the waves is the same in front of the boat and behind it?",
    "answer_hint": "One or two words",
    "accept": [
     "wave speed",
@@ -11092,7 +11092,7 @@
    "spec": "P3.8",
    "type": "columns",
    "level": 2,
-   "stem": "A diagram shows circular wavefronts from a source of sound moving in a straight line at a steady speed. The wavefronts are closest together on the left of the source and furthest apart on the right. Choose one answer in each column.",
+   "stem": "A source of sound moves in a straight line at a steady speed. Its wavefronts are closest together on the left of the source and furthest apart on the right. Choose one answer in each column.",
    "columns": [
     {
      "q": "Which way is the source moving?",
@@ -14972,7 +14972,7 @@
    "spec": "P3.12",
    "type": "mcq",
    "level": 2,
-   "stem": "In a fluorescent lamp, the gas inside the tube gives out electromagnetic waves that are absorbed by a coating on the inside of the glass. The coating then gives out visible light. Which waves does the gas give out?",
+   "stem": "In a fluorescent lamp, the gas in the tube gives out electromagnetic waves. A coating on the glass absorbs them and gives out visible light. Which waves does the gas give out?",
    "options": [
     {
      "t": "Ultraviolet",
@@ -20390,7 +20390,7 @@
    "spec": "P3.17",
    "type": "columns",
    "level": 2,
-   "stem": "A ray of light enters one side of a rectangular glass block at an angle of incidence of 30°. It crosses the block and leaves through the opposite side into the air. Describe the ray at each side. Choose one answer in each column.",
+   "stem": "A ray of light enters a rectangular glass block at an angle of incidence of 30°. It crosses the block and leaves through the opposite side. What does the ray do at each side? Choose one answer in each column.",
    "columns": [
     {
      "q": "Where it enters the block",
@@ -20561,7 +20561,7 @@
    "spec": "P3.17",
    "type": "columns",
    "level": 2,
-   "stem": "A ray of light enters a semicircular glass block through its curved side, aimed at the centre of the flat side. It then leaves through the flat side into the air at a small angle of incidence. Describe the ray at each side. Choose one answer in each column.",
+   "stem": "A ray of light enters a semicircular glass block through its curved side, aimed at the centre of the flat side. It leaves through the flat side at a small angle of incidence. What does the ray do at each side? Choose one answer in each column.",
    "columns": [
     {
      "q": "At the curved side",
@@ -24314,7 +24314,7 @@
    "spec": "P3.21",
    "type": "numeric",
    "level": 2,
-   "stem": "A student shines a ray into a semicircular glass block through its curved side, aimed at the centre of the flat side. She turns the block until the ray leaving the flat side just travels along it. Inside the block, the ray now makes an angle of {f}° with the flat side. What is the critical angle for the glass?",
+   "stem": "A ray enters a semicircular glass block through its curved side, aimed at the centre of the flat side. The block is turned until the ray that comes out just skims along the flat side. Inside the block, the ray now makes an angle of {f}° with the flat side. What is the critical angle for the glass?",
    "unit": {
     "show": "°"
    },
@@ -24909,10 +24909,10 @@
    "spec": "P3.22",
    "type": "columns",
    "level": 3,
-   "stem": "Material A has a refractive index of 1.30. Material B has a refractive index of 1.70. In each material, light meets the boundary with air at an angle of incidence of 45°. What happens to the light? Choose one answer in each column.",
+   "stem": "Material X has a refractive index of 1.30. Material Y has a refractive index of 1.70. In each material, light meets the boundary with air at an angle of incidence of 45°. What happens to the light? Choose one answer in each column.",
    "columns": [
     {
-     "q": "In material A",
+     "q": "In material X",
      "options": [
       {
        "t": "Refracts out into the air",
@@ -24922,17 +24922,17 @@
       {
        "t": "Totally internally reflected",
        "ok": false,
-       "why": "For A, sin c = 1 ÷ 1.30, so c is 50.3°. 45° is less than this, so the light refracts out."
+       "why": "For X, sin c = 1 ÷ 1.30, so c is 50.3°. 45° is less than this, so the light refracts out."
       },
       {
        "t": "Travels along the boundary",
        "ok": false,
-       "why": "That needs exactly the critical angle. For A, c = 50.3°, not 45°."
+       "why": "That needs exactly the critical angle. For X, c = 50.3°, not 45°."
       }
      ]
     },
     {
-     "q": "In material B",
+     "q": "In material Y",
      "options": [
       {
        "t": "Totally internally reflected",
@@ -24942,17 +24942,17 @@
       {
        "t": "Refracts out into the air",
        "ok": false,
-       "why": "For B, sin c = 1 ÷ 1.70, so c is 36.0°. 45° is more than this, so the light is totally internally reflected."
+       "why": "For Y, sin c = 1 ÷ 1.70, so c is 36.0°. 45° is more than this, so the light is totally internally reflected."
       },
       {
        "t": "Travels along the boundary",
        "ok": false,
-       "why": "That needs exactly the critical angle. For B, c = 36.0°, not 45°."
+       "why": "That needs exactly the critical angle. For Y, c = 36.0°, not 45°."
       }
      ]
     }
    ],
-   "feedback": "Find each critical angle with sin c = 1 ÷ n: A 50.3°, B 36.0°. Total internal reflection happens only where 45° is bigger than the critical angle: in B. The larger refractive index gives the smaller critical angle.",
+   "feedback": "Find each critical angle with sin c = 1 ÷ n: X 50.3°, Y 36.0°. Total internal reflection happens only where 45° is bigger than the critical angle: in Y. The larger refractive index gives the smaller critical angle.",
    "key_terms": [
     "critical angle",
     "refractive index",
@@ -27126,7 +27126,7 @@
    "spec": "P3.24",
    "type": "mcq",
    "level": 2,
-   "stem": "A loudspeaker is connected to a signal generator. A steady note is played, and the frequency is turned up slowly from 1000 Hz to 30 000 Hz. The loudspeaker keeps vibrating all the time. What does a teenager with healthy hearing notice?",
+   "stem": "A loudspeaker plays a steady note. Its frequency is turned up slowly from 1000 Hz to 30 000 Hz, and the loudspeaker keeps vibrating. What does a teenager with healthy hearing notice?",
    "options": [
     {
      "t": "The note gets higher, then can't be heard above about 20 000 Hz.",
@@ -27701,7 +27701,7 @@
      "TT": 0.3,
      "N": 1,
      "answer": 340,
-     "q": "A student stands 51 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.30 s. Calculate the speed of sound.",
+     "q": "A student stands 51 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. The time between one clap and the next is 0.30 s. Calculate the speed of sound.",
      "x2D": "102",
      "xTI": "0.30",
      "xTT": "0.3",
@@ -27714,7 +27714,7 @@
      "TT": 0.4,
      "N": 1,
      "answer": 330,
-     "q": "A student stands 66 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.40 s. Calculate the speed of sound.",
+     "q": "A student stands 66 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. The time between one clap and the next is 0.40 s. Calculate the speed of sound.",
      "x2D": "132",
      "xTI": "0.40",
      "xTT": "0.4",
@@ -27727,7 +27727,7 @@
      "TT": 0.5,
      "N": 1,
      "answer": 340,
-     "q": "A student stands 85 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.50 s. Calculate the speed of sound.",
+     "q": "A student stands 85 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. The time between one clap and the next is 0.50 s. Calculate the speed of sound.",
      "x2D": "170",
      "xTI": "0.50",
      "xTT": "0.5",
@@ -27740,7 +27740,7 @@
      "TT": 0.4,
      "N": 1,
      "answer": 350,
-     "q": "A student stands 70 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.40 s. Calculate the speed of sound.",
+     "q": "A student stands 70 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. The time between one clap and the next is 0.40 s. Calculate the speed of sound.",
      "x2D": "140",
      "xTI": "0.40",
      "xTT": "0.4",
@@ -27753,7 +27753,7 @@
      "TT": 0.3,
      "N": 1,
      "answer": 320,
-     "q": "A student stands 48 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.30 s. Calculate the speed of sound.",
+     "q": "A student stands 48 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. The time between one clap and the next is 0.30 s. Calculate the speed of sound.",
      "x2D": "96",
      "xTI": "0.30",
      "xTT": "0.3",
@@ -27766,7 +27766,7 @@
      "TT": 0.6,
      "N": 1,
      "answer": 330,
-     "q": "A student stands 99 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.60 s. Calculate the speed of sound.",
+     "q": "A student stands 99 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. The time between one clap and the next is 0.60 s. Calculate the speed of sound.",
      "x2D": "198",
      "xTI": "0.60",
      "xTT": "0.6",
@@ -27815,7 +27815,7 @@
      "TT": 6.0,
      "N": 20,
      "answer": 340,
-     "q": "A student stands 51 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps: 6.0 s. Calculate the speed of sound.",
+     "q": "A student stands 51 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times 20 intervals between claps: 6.0 s. Calculate the speed of sound.",
      "x2D": "102",
      "xTI": "0.3",
      "xTT": "6.0",
@@ -27828,7 +27828,7 @@
      "TT": 8.0,
      "N": 20,
      "answer": 330,
-     "q": "A student stands 66 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps: 8.0 s. Calculate the speed of sound.",
+     "q": "A student stands 66 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times 20 intervals between claps: 8.0 s. Calculate the speed of sound.",
      "x2D": "132",
      "xTI": "0.4",
      "xTT": "8.0",
@@ -27841,7 +27841,7 @@
      "TT": 5.0,
      "N": 10,
      "answer": 340,
-     "q": "A student stands 85 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 10 intervals between claps: 5.0 s. Calculate the speed of sound.",
+     "q": "A student stands 85 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times 10 intervals between claps: 5.0 s. Calculate the speed of sound.",
      "x2D": "170",
      "xTI": "0.5",
      "xTT": "5.0",
@@ -27854,7 +27854,7 @@
      "TT": 8.0,
      "N": 20,
      "answer": 350,
-     "q": "A student stands 70 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps: 8.0 s. Calculate the speed of sound.",
+     "q": "A student stands 70 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times 20 intervals between claps: 8.0 s. Calculate the speed of sound.",
      "x2D": "140",
      "xTI": "0.4",
      "xTT": "8.0",
@@ -27867,7 +27867,7 @@
      "TT": 6.0,
      "N": 20,
      "answer": 320,
-     "q": "A student stands 48 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps: 6.0 s. Calculate the speed of sound.",
+     "q": "A student stands 48 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times 20 intervals between claps: 6.0 s. Calculate the speed of sound.",
      "x2D": "96",
      "xTI": "0.3",
      "xTT": "6.0",
@@ -27880,7 +27880,7 @@
      "TT": 6.0,
      "N": 10,
      "answer": 330,
-     "q": "A student stands 99 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 10 intervals between claps: 6.0 s. Calculate the speed of sound.",
+     "q": "A student stands 99 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times 10 intervals between claps: 6.0 s. Calculate the speed of sound.",
      "x2D": "198",
      "xTI": "0.6",
      "xTT": "6.0",
@@ -27933,7 +27933,7 @@
      "rb": "6.0",
      "rc": "6.1",
      "rs": "18.3",
-     "q": "A student stands 52 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 6.2 s, 6.0 s and 6.1 s. Calculate the speed of sound.",
+     "q": "A student stands 52 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times 20 intervals between claps three times: 6.2 s, 6.0 s and 6.1 s. Calculate the speed of sound.",
      "x2D": "104",
      "xTI": "0.305",
      "xTT": "6.1",
@@ -27950,7 +27950,7 @@
      "rb": "7.1",
      "rc": "7.2",
      "rs": "21.6",
-     "q": "A student stands 61 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 7.3 s, 7.1 s and 7.2 s. Calculate the speed of sound.",
+     "q": "A student stands 61 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times 20 intervals between claps three times: 7.3 s, 7.1 s and 7.2 s. Calculate the speed of sound.",
      "x2D": "122",
      "xTI": "0.36",
      "xTT": "7.2",
@@ -27967,7 +27967,7 @@
      "rb": "8.7",
      "rc": "8.8",
      "rs": "26.4",
-     "q": "A student stands 75 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 8.9 s, 8.7 s and 8.8 s. Calculate the speed of sound.",
+     "q": "A student stands 75 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times 20 intervals between claps three times: 8.9 s, 8.7 s and 8.8 s. Calculate the speed of sound.",
      "x2D": "150",
      "xTI": "0.44",
      "xTT": "8.8",
@@ -27984,7 +27984,7 @@
      "rb": "9.4",
      "rc": "9.5",
      "rs": "28.5",
-     "q": "A student stands 81 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 9.6 s, 9.4 s and 9.5 s. Calculate the speed of sound.",
+     "q": "A student stands 81 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times 20 intervals between claps three times: 9.6 s, 9.4 s and 9.5 s. Calculate the speed of sound.",
      "x2D": "162",
      "xTI": "0.475",
      "xTT": "9.5",
@@ -28001,7 +28001,7 @@
      "rb": "5.8",
      "rc": "5.9",
      "rs": "17.7",
-     "q": "A student stands 50 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 6.0 s, 5.8 s and 5.9 s. Calculate the speed of sound.",
+     "q": "A student stands 50 m from a tall wall. She claps each time she hears the echo of her last clap, so between claps the sound goes to the wall and back. She times 20 intervals between claps three times: 6.0 s, 5.8 s and 5.9 s. Calculate the speed of sound.",
      "x2D": "100",
      "xTI": "0.295",
      "xTT": "5.9",
@@ -28038,7 +28038,7 @@
    "spec": "P3.25",
    "type": "mcq",
    "level": 2,
-   "stem": "Two students measure the speed of sound. One bangs two blocks together. The other, some distance away, uses a stopwatch, started on seeing the blocks hit and stopped on hearing the bang. Why should they stand at least 100 m apart, not 10 m apart?",
+   "stem": "To measure the speed of sound, one student bangs two blocks together. Another times from seeing the blocks hit to hearing the bang. Why should they stand at least 100 m apart, not 10 m?",
    "options": [
     {
      "t": "So the time taken is long enough to measure",
@@ -28709,7 +28709,7 @@
    "spec": "P3.25",
    "type": "mcq",
    "level": 2,
-   "stem": "A student improves her speed of sound experiment. She puts two microphones a measured distance apart, in line with a loudspeaker. A timer starts when a click reaches the first microphone and stops when it reaches the second. Why is this better than timing by hand with a stopwatch?",
+   "stem": "To measure the speed of sound, a student puts two microphones a measured distance apart, in line with a loudspeaker. A timer starts when a click reaches the first microphone and stops when it reaches the second. Why is this better than timing by hand with a stopwatch?",
    "options": [
     {
      "t": "The timer starts and stops with no human reaction time.",
@@ -29034,7 +29034,7 @@
    "spec": "P3.25",
    "type": "columns",
    "level": 3,
-   "stem": "Two students measure the speed of sound across a field. The student with the stopwatch starts it at the right moment, but her reaction time delays her when she hears the bang. Choose one answer in each column.",
+   "stem": "Two students measure the speed of sound across a field. The student timing starts the stopwatch at the right moment, but her reaction time makes her stop it late. Choose one answer in each column.",
    "columns": [
     {
      "q": "The times she records are",
@@ -29045,25 +29045,20 @@
        "why": ""
       },
       {
-       "t": "Too short",
-       "ok": false,
-       "why": "A slow reaction stops the stopwatch after the sound has arrived, which adds time; it cannot take time away."
-      },
-      {
        "t": "Not affected",
        "ok": false,
        "why": "Her reaction time is added to every reading, so each one is longer than the true time."
+      },
+      {
+       "t": "Too short",
+       "ok": false,
+       "why": "A slow reaction stops the stopwatch after the sound has arrived, which adds time; it cannot take time away."
       }
      ]
     },
     {
      "q": "The speed she calculates is",
      "options": [
-      {
-       "t": "Too low",
-       "ok": true,
-       "why": ""
-      },
       {
        "t": "Too high",
        "ok": false,
@@ -29073,6 +29068,11 @@
        "t": "Not affected",
        "ok": false,
        "why": "The times are wrong, so the speed worked out from them is wrong too: a time that is too long gives a speed that is too low."
+      },
+      {
+       "t": "Too low",
+       "ok": true,
+       "why": ""
       }
      ]
     }
@@ -29083,6 +29083,7 @@
     "speed of sound",
     "accuracy"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -29096,7 +29097,7 @@
    "spec": "P3.25",
    "type": "twotier",
    "level": 3,
-   "stem": "Two students, A and B, measure the speed of sound across a field. A steady wind blows from A towards B. Student A makes the bang and student B times it.",
+   "stem": "Two students measure the speed of sound across a field. One makes a bang and the other times it. A steady wind blows from the bang towards the timer.",
    "tier1": {
     "q": "Compared with the speed of sound in still air, the speed they measure is",
     "options": [
@@ -29106,14 +29107,14 @@
       "why": ""
      },
      {
-      "t": "Lower",
-      "ok": false,
-      "why": "The wind blows from A to B, the same way as the sound, so it helps the sound along."
-     },
-     {
       "t": "The same",
       "ok": false,
-      "why": "Sound travels through the air, and here the air itself is moving towards B, so the sound covers the ground faster."
+      "why": "Sound travels through the air, and here the air itself is moving towards the timer, so the sound covers the ground faster."
+     },
+     {
+      "t": "Lower",
+      "ok": false,
+      "why": "The wind blows the same way as the sound, so it helps the sound along."
      }
     ]
    },
@@ -29121,7 +29122,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The moving air carries the sound along towards B.",
+      "t": "The moving air carries the sound along towards the timer.",
       "ok": true,
       "why": "",
       "sup": "Higher"
@@ -29129,29 +29130,30 @@
      {
       "t": "The wind makes the bang louder, so it travels faster.",
       "ok": false,
-      "why": "Loudness doesn't change the speed of sound. The air the sound travels through is moving towards B.",
+      "why": "Loudness doesn't change the speed of sound. The air the sound travels through is moving towards the timer.",
       "sup": "Higher"
      },
      {
       "t": "The wind blows against the sound and holds it back.",
       "ok": false,
-      "why": "The wind blows from A to B, the same way as the sound, so it carries the sound along.",
+      "why": "The wind blows the same way as the sound, so it carries the sound along.",
       "sup": "Lower"
      },
      {
       "t": "Sound has a fixed speed, whatever the air is doing.",
       "ok": false,
-      "why": "Sound has a fixed speed through the air, but here the air is itself moving towards B.",
+      "why": "Sound has a fixed speed through the air, but here the air is itself moving towards the timer.",
       "sup": "The same"
      }
     ]
    },
-   "feedback": "Sound travels through the air, so air moving from A to B carries the sound to B sooner and the measured speed is too high. Choose a calm day, or time the sound both ways and take the mean.",
+   "feedback": "Sound travels through the air, so air moving towards the timer carries the sound there sooner and the measured speed is too high. Choose a calm day, or time the sound both ways and take the mean.",
    "key_terms": [
     "speed of sound",
     "control variable",
     "wind"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -29165,7 +29167,7 @@
    "spec": "P3.25",
    "type": "numeric",
    "level": 3,
-   "stem": "A loudspeaker plays a steady {f} Hz note. Two microphones in line with it are connected to an oscilloscope, which shows a trace from each. Microphone 2 starts beside microphone 1 and is moved slowly away from it, until the two traces line up again, peak above peak, for the first time. The microphones are now one wavelength apart. It has moved {cm} cm. Calculate the speed of sound.",
+   "stem": "A loudspeaker plays a steady {f} Hz note. Two microphones in line with it each show a trace on an oscilloscope. Microphone 2 starts beside microphone 1 and is moved slowly away until the traces first line up again, peak above peak. The microphones are now one wavelength apart: microphone 2 has moved {cm} cm. Calculate the speed of sound.",
    "unit": {
     "show": "m/s"
    },
@@ -29875,7 +29877,7 @@
    "spec": "P3.26",
    "type": "numeric",
    "level": 2,
-   "stem": "A microphone picks up a steady note. The graph shows the trace on the oscilloscope screen, which is 10 squares across and 8 squares up. With no sound, the trace is a flat line along the middle of the screen, 4 squares up. The vertical scale is {g} mV per square. What is the amplitude of the signal?",
+   "stem": "The graph shows the oscilloscope trace of a steady note. With no sound, the trace is a flat line along the middle of the screen, 4 squares up. The vertical scale is {g} mV per square. What is the amplitude of the signal?",
    "unit": {
     "show": "mV"
    },
@@ -32974,7 +32976,7 @@
    "spec": "P3.28",
    "type": "mcq",
    "level": 2,
-   "stem": "The graph shows the traces of two sounds, A (solid line) and B (dashed line), on an oscilloscope with the same settings for both. Compared with sound A, sound B is",
+   "stem": "The graph shows the traces of two sounds, P (solid line) and Q (dashed line), on an oscilloscope with the same settings for both. Compared with sound P, sound Q is",
    "options": [
     {
      "t": "{o0}",
@@ -33340,7 +33342,7 @@
         "{ay80}"
        ]
       ],
-      "label": "A"
+      "label": "P"
      },
      {
       "pts": [
@@ -33669,7 +33671,7 @@
         "{by80}"
        ]
       ],
-      "label": "B"
+      "label": "Q"
      }
     ]
    },
@@ -33840,11 +33842,11 @@
      "o0": "higher pitched and louder",
      "w0": "",
      "o1": "lower pitched and louder",
-     "w1": "Pitch depends on frequency, read across the screen. B's waves span fewer squares (higher frequency) and are taller (bigger amplitude).",
+     "w1": "Pitch depends on frequency, read across the screen. Q's waves span fewer squares (higher frequency) and are taller (bigger amplitude).",
      "o2": "higher pitched and quieter",
-     "w2": "Loudness depends on amplitude, the height of the waves. B's waves span fewer squares (higher frequency) and are taller (bigger amplitude).",
+     "w2": "Loudness depends on amplitude, the height of the waves. Q's waves span fewer squares (higher frequency) and are taller (bigger amplitude).",
      "o3": "lower pitched and quieter",
-     "w3": "Pitch depends on frequency (across the screen) and loudness on amplitude (height). B's waves span fewer squares (higher frequency) and are taller (bigger amplitude)."
+     "w3": "Pitch depends on frequency (across the screen) and loudness on amplitude (height). Q's waves span fewer squares (higher frequency) and are taller (bigger amplitude)."
     },
     {
      "ay0": 4.0,
@@ -34012,11 +34014,11 @@
      "o0": "lower pitched and quieter",
      "w0": "",
      "o1": "higher pitched and quieter",
-     "w1": "Pitch depends on frequency, read across the screen. B's waves span more squares (lower frequency) and are shorter (smaller amplitude).",
+     "w1": "Pitch depends on frequency, read across the screen. Q's waves span more squares (lower frequency) and are shorter (smaller amplitude).",
      "o2": "lower pitched and louder",
-     "w2": "Loudness depends on amplitude, the height of the waves. B's waves span more squares (lower frequency) and are shorter (smaller amplitude).",
+     "w2": "Loudness depends on amplitude, the height of the waves. Q's waves span more squares (lower frequency) and are shorter (smaller amplitude).",
      "o3": "higher pitched and louder",
-     "w3": "Pitch depends on frequency (across the screen) and loudness on amplitude (height). B's waves span more squares (lower frequency) and are shorter (smaller amplitude)."
+     "w3": "Pitch depends on frequency (across the screen) and loudness on amplitude (height). Q's waves span more squares (lower frequency) and are shorter (smaller amplitude)."
     },
     {
      "ay0": 4.0,
@@ -34184,11 +34186,11 @@
      "o0": "higher pitched and louder",
      "w0": "",
      "o1": "lower pitched and louder",
-     "w1": "Pitch depends on frequency, read across the screen. B's waves span fewer squares (higher frequency) and are taller (bigger amplitude).",
+     "w1": "Pitch depends on frequency, read across the screen. Q's waves span fewer squares (higher frequency) and are taller (bigger amplitude).",
      "o2": "higher pitched and quieter",
-     "w2": "Loudness depends on amplitude, the height of the waves. B's waves span fewer squares (higher frequency) and are taller (bigger amplitude).",
+     "w2": "Loudness depends on amplitude, the height of the waves. Q's waves span fewer squares (higher frequency) and are taller (bigger amplitude).",
      "o3": "lower pitched and quieter",
-     "w3": "Pitch depends on frequency (across the screen) and loudness on amplitude (height). B's waves span fewer squares (higher frequency) and are taller (bigger amplitude)."
+     "w3": "Pitch depends on frequency (across the screen) and loudness on amplitude (height). Q's waves span fewer squares (higher frequency) and are taller (bigger amplitude)."
     },
     {
      "ay0": 4.0,
@@ -34356,11 +34358,11 @@
      "o0": "lower pitched and quieter",
      "w0": "",
      "o1": "higher pitched and quieter",
-     "w1": "Pitch depends on frequency, read across the screen. B's waves span more squares (lower frequency) and are shorter (smaller amplitude).",
+     "w1": "Pitch depends on frequency, read across the screen. Q's waves span more squares (lower frequency) and are shorter (smaller amplitude).",
      "o2": "lower pitched and louder",
-     "w2": "Loudness depends on amplitude, the height of the waves. B's waves span more squares (lower frequency) and are shorter (smaller amplitude).",
+     "w2": "Loudness depends on amplitude, the height of the waves. Q's waves span more squares (lower frequency) and are shorter (smaller amplitude).",
      "o3": "higher pitched and louder",
-     "w3": "Pitch depends on frequency (across the screen) and loudness on amplitude (height). B's waves span more squares (lower frequency) and are shorter (smaller amplitude)."
+     "w3": "Pitch depends on frequency (across the screen) and loudness on amplitude (height). Q's waves span more squares (lower frequency) and are shorter (smaller amplitude)."
     },
     {
      "ay0": 4.0,
@@ -34528,11 +34530,11 @@
      "o0": "higher pitched and quieter",
      "w0": "",
      "o1": "lower pitched and quieter",
-     "w1": "Pitch depends on frequency, read across the screen. B's waves span fewer squares (higher frequency) but are shorter (smaller amplitude).",
+     "w1": "Pitch depends on frequency, read across the screen. Q's waves span fewer squares (higher frequency) but are shorter (smaller amplitude).",
      "o2": "higher pitched and louder",
-     "w2": "Loudness depends on amplitude, the height of the waves. B's waves span fewer squares (higher frequency) but are shorter (smaller amplitude).",
+     "w2": "Loudness depends on amplitude, the height of the waves. Q's waves span fewer squares (higher frequency) but are shorter (smaller amplitude).",
      "o3": "lower pitched and louder",
-     "w3": "Pitch depends on frequency (across the screen) and loudness on amplitude (height). B's waves span fewer squares (higher frequency) but are shorter (smaller amplitude)."
+     "w3": "Pitch depends on frequency (across the screen) and loudness on amplitude (height). Q's waves span fewer squares (higher frequency) but are shorter (smaller amplitude)."
     },
     {
      "ay0": 4.0,
@@ -34700,11 +34702,11 @@
      "o0": "lower pitched and louder",
      "w0": "",
      "o1": "higher pitched and louder",
-     "w1": "Pitch depends on frequency, read across the screen. B's waves span more squares (lower frequency) but are taller (bigger amplitude).",
+     "w1": "Pitch depends on frequency, read across the screen. Q's waves span more squares (lower frequency) but are taller (bigger amplitude).",
      "o2": "lower pitched and quieter",
-     "w2": "Loudness depends on amplitude, the height of the waves. B's waves span more squares (lower frequency) but are taller (bigger amplitude).",
+     "w2": "Loudness depends on amplitude, the height of the waves. Q's waves span more squares (lower frequency) but are taller (bigger amplitude).",
      "o3": "higher pitched and quieter",
-     "w3": "Pitch depends on frequency (across the screen) and loudness on amplitude (height). B's waves span more squares (lower frequency) but are taller (bigger amplitude)."
+     "w3": "Pitch depends on frequency (across the screen) and loudness on amplitude (height). Q's waves span more squares (lower frequency) but are taller (bigger amplitude)."
     }
    ],
    "use": [
@@ -35146,25 +35148,20 @@
        "why": ""
       },
       {
-       "t": "Larger",
-       "ok": false,
-       "why": "Quieter means a smaller amplitude, so the waves are not as tall."
-      },
-      {
        "t": "The same",
        "ok": false,
        "why": "Loudness depends on amplitude, so a quieter sound must have smaller waves."
+      },
+      {
+       "t": "Larger",
+       "ok": false,
+       "why": "Quieter means a smaller amplitude, so the waves are not as tall."
       }
      ]
     },
     {
      "q": "Squares for one complete wave",
      "options": [
-      {
-       "t": "More",
-       "ok": true,
-       "why": ""
-      },
       {
        "t": "Fewer",
        "ok": false,
@@ -35174,6 +35171,11 @@
        "t": "The same",
        "ok": false,
        "why": "Pitch depends on frequency. A lower pitch has a longer period, so each wave spans more squares."
+      },
+      {
+       "t": "More",
+       "ok": true,
+       "why": ""
       }
      ]
     }
@@ -35189,6 +35191,7 @@
     "S74-21",
     "S74-26"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"

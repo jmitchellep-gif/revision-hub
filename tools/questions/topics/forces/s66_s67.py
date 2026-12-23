@@ -454,14 +454,14 @@ cols("S66-19", "P1.27", 2,
      ["conservation of momentum", "explosion"], not_with=["S66-17"])
 
 spot("S66-20", "P1.27", 3,
-     "Ball A (mass 0.2 kg) moves to the right at 3 m/s and hits ball B (mass 0.4 kg), which is at rest. A bounces back to the left at 1 m/s. Velocities to the right are positive. A student calculates B's velocity after the collision.",
-     ["p = m × v", "Momentum before = 0.2 × 3", "= 0.6 kg m/s", "Momentum of A after = 0.2 × (+1)", "= +0.2 kg m/s", "Momentum of B after = 0.6 − (+0.2)",
-      "= 0.4 kg m/s", "Velocity of B = 0.4 ÷ 0.4", "= 1 m/s"], 3,
-     [o("Momentum of A after = 0.2 × (−1)", True),
-      o("Momentum of A after = 0.4 × (−1)", why="0.4 kg is B's mass. A's momentum uses A's mass, 0.2 kg."),
-      o("Momentum of A after = 0.2 × (−3)", why="3 m/s was A's speed before the collision. After it, A moves at 1 m/s to the left: −1 m/s."),
-      o("Momentum of A after = 0.4 × (−3)", why="Two slips: use A's mass (0.2 kg), and A's velocity after the collision (1 m/s to the left: −1 m/s).")],
-     "A bounces back to the left, so its velocity after is −1 m/s.\nMomentum of A after = 0.2 × (−1)\n= −0.2 kg m/s\nMomentum of B after = 0.6 − (−0.2)\n= 0.8 kg m/s\nVelocity of B = 0.8 ÷ 0.4\n= 2 m/s",
+     "Ball P (mass 0.2 kg) moves to the right at 3 m/s and hits ball Q (mass 0.4 kg), which is at rest. P bounces back to the left at 1 m/s. Velocities to the right are positive. A student calculates Q's velocity after the collision.",
+     ["p = m × v", "Momentum before = 0.2 × 3", "= 0.6 kg m/s", "Momentum of P after = 0.2 × (+1)", "= +0.2 kg m/s", "Momentum of Q after = 0.6 − (+0.2)",
+      "= 0.4 kg m/s", "Velocity of Q = 0.4 ÷ 0.4", "= 1 m/s"], 3,
+     [o("Momentum of P after = 0.2 × (−1)", True),
+      o("Momentum of P after = 0.4 × (−1)", why="0.4 kg is Q's mass. P's momentum uses P's mass, 0.2 kg."),
+      o("Momentum of P after = 0.2 × (−3)", why="3 m/s was P's speed before the collision. After it, P moves at 1 m/s to the left: −1 m/s."),
+      o("Momentum of P after = 0.4 × (−3)", why="Two slips: use P's mass (0.2 kg), and P's velocity after the collision (1 m/s to the left: −1 m/s).")],
+     "P bounces back to the left, so its velocity after is −1 m/s.\nMomentum of P after = 0.2 × (−1)\n= −0.2 kg m/s\nMomentum of Q after = 0.6 − (−0.2)\n= 0.8 kg m/s\nVelocity of Q = 0.8 ÷ 0.4\n= 2 m/s",
      ["conservation of momentum", "vector", "direction"], carried=[4, 5, 6, 7, 8], not_with=["S66-16"])
 
 spot("S66-21", "P1.27", 2,
@@ -658,8 +658,8 @@ mcq("S67-21", "P1.28", 1, "The resultant force on an object is equal to the rate
 
 # ---- P1.26 safety features ----
 twotier("S67-12", "P1.26", 2,
-        "Modern cars have a crumple zone at the front, which crushes in a crash. Two otherwise identical cars, one with a crumple zone and one without, hit a wall at the same speed and stop. Each carries a passenger of the same mass wearing a seat belt.",
-        "Compared with the car without one, what is the average force on the passengers in the car with a crumple zone?",
+        "Two identical cars hit a wall at the same speed and stop. Only one has a crumple zone, a front part that crushes in a crash. Each carries a passenger of the same mass wearing a seat belt.",
+        "With the crumple zone, the average force on the passenger is",
         [o("Smaller", True),
          o("Larger", why="The crumple zone makes the crash last longer. The same change in momentum over a longer time needs a smaller force."),
          o("The same", why="The change in momentum is the same, but it happens over a longer time, so the force is smaller.")],
@@ -752,8 +752,8 @@ multi("S67-16", "P1.26", 2,
       ["airbag", "rate of change of momentum", "deceleration"], not_with=["S67-20"])
 
 twotier("S67-17", "P1.26", 3,
-        "A cycle helmet has a foam liner that crushes when the head hits the ground. A cyclist's helmet was damaged in a fall and the foam is now crushed. In a second fall, the head hits the ground at the same speed.",
-        "Compared with the first fall, what would the average force on the head be?",
+        "A cycle helmet has a foam liner that crushes when the head hits the ground. After one fall, the foam is crushed. In a second fall, the head hits the ground at the same speed.",
+        "In the second fall, the average force on the head is",
         [o("Larger", True),
          o("Smaller", why="Crushed foam can't crush again, so the head stops in a shorter time. The same change in momentum in less time needs a larger force."),
          o("The same", why="The change in momentum is the same, but the crushed foam stops the head more quickly, so the force is larger.")],
@@ -815,25 +815,25 @@ spot("S66-62", "P1.25", 2, "A cyclist and bike moving at 8 m/s have a momentum o
      carried=[3], practice=True, not_with=["S66-03"])
 
 spot("S66-63", "P1.27", 3,
-     "Trolley A (mass 2 kg) moving at 5 m/s catches up with trolley B (mass 3 kg) moving at 2.5 m/s in the same direction. They stick together. A student calculates their velocity after the collision.",
-     ["p = m × v", "Momentum of A = 2 × 5", "= 10 kg m/s", "Momentum of B = 3 × 2.5", "= 7.5 kg m/s", "Total momentum = 10 − 7.5", "= 2.5 kg m/s",
+     "Trolley P (mass 2 kg) moving at 5 m/s catches up with trolley Q (mass 3 kg) moving at 2.5 m/s in the same direction. They stick together. A student calculates their velocity after the collision.",
+     ["p = m × v", "Momentum of P = 2 × 5", "= 10 kg m/s", "Momentum of Q = 3 × 2.5", "= 7.5 kg m/s", "Total momentum = 10 − 7.5", "= 2.5 kg m/s",
       "2.5 = (2 + 3) × v", "v = 2.5 ÷ 5", "v = 0.5 m/s"], 5,
      [o("Total momentum = 10 + 7.5", True),
-      o("Total momentum = 10 + 2.5", why="2.5 m/s is B's velocity. Add B's momentum, 7.5 kg m/s."),
+      o("Total momentum = 10 + 2.5", why="2.5 m/s is Q's velocity. Add Q's momentum, 7.5 kg m/s."),
       o("Total momentum = 5 + 2.5", why="That adds the two velocities. Momentum is conserved, not velocity: add the momenta, 10 + 7.5."),
-      o("Total momentum = 5 + 7.5", why="5 m/s is A's velocity. Add A's momentum, 10 kg m/s.")],
+      o("Total momentum = 5 + 7.5", why="5 m/s is P's velocity. Add P's momentum, 10 kg m/s.")],
      "Both move the same way, so their momenta add.\nTotal momentum = 10 + 7.5\n= 17.5 kg m/s\n17.5 = (2 + 3) × v\nv = 17.5 ÷ 5\nv = 3.5 m/s",
      ["conservation of momentum", "direction"], carried=[6, 7, 8, 9], practice=True)
 
 spot("S66-64", "P1.27", 2,
-     "Skater A (mass 60 kg) and skater B (mass 80 kg) stand still on ice, then push apart. A moves off at 2 m/s. A student calculates the speed of B.",
-     ["p = m × v", "Momentum before = 0", "Momentum of A = 60 × 2", "= 120 kg m/s", "Momentum of B = 120 kg m/s (opposite direction)",
-      "Speed of B = 120 ÷ 140", "= 0.857 m/s"], 5,
-     [o("Speed of B = 120 ÷ 80", True),
-      o("Speed of B = 80 ÷ 120", why="That is mass ÷ momentum, upside down. Momentum = mass × velocity, so divide the momentum by the mass."),
-      o("Speed of B = 120 ÷ 60", why="60 kg is A's mass. Divide by the mass of the skater whose speed you want: B, 80 kg."),
-      o("Speed of B = 60 ÷ 120", why="Two slips: divide momentum by mass, and use B's mass, 80 kg.")],
-     "The skaters move apart separately, so don't add their masses. B's momentum is 120 kg m/s, equal and opposite to A's.\nSpeed of B = 120 ÷ 80\n= 1.5 m/s",
+     "Skater P (mass 60 kg) and skater Q (mass 80 kg) stand still on ice, then push apart. P moves off at 2 m/s. A student calculates the speed of Q.",
+     ["p = m × v", "Momentum before = 0", "Momentum of P = 60 × 2", "= 120 kg m/s", "Momentum of Q = 120 kg m/s (opposite direction)",
+      "Speed of Q = 120 ÷ 140", "= 0.857 m/s"], 5,
+     [o("Speed of Q = 120 ÷ 80", True),
+      o("Speed of Q = 80 ÷ 120", why="That is mass ÷ momentum, upside down. Momentum = mass × velocity, so divide the momentum by the mass."),
+      o("Speed of Q = 120 ÷ 60", why="60 kg is P's mass. Divide by the mass of the skater whose speed you want: Q, 80 kg."),
+      o("Speed of Q = 60 ÷ 120", why="Two slips: divide momentum by mass, and use Q's mass, 80 kg.")],
+     "The skaters move apart separately, so don't add their masses. Q's momentum is 120 kg m/s, equal and opposite to P's.\nSpeed of Q = 120 ÷ 80\n= 1.5 m/s",
      ["conservation of momentum", "explosion"], carried=[6], practice=True)
 
 # S67

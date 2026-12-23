@@ -92,8 +92,8 @@ mcq("S64-05", "P8.7", 2, "Astronomers put two stars in the same colour class. Wh
     "Each colour class covers a range of surface temperature. Two stars in the same class have similar surface temperatures, even if their mass, size and distance are very different.",
     ["colour class", "surface temperature"], not_with=["S64-10", "S64-11"])
 
-cols("S64-06", "P8.7", 2, "Stars P, Q and R are a red star, a yellow star and a blue star, in some order. Their surface temperatures are: "
-     "star P about 22 000 K, star Q about 3500 K, star R about 5800 K. Which colour is each star? Choose one answer in each column.",
+cols("S64-06", "P8.7", 2, "The surface temperatures of three stars are about: star P 22 000 K, star Q 3500 K, star R 5800 K. "
+     "One is red, one is yellow and one is blue. Which colour is each star? Choose one answer in each column.",
      [("Star P", [o("Red", why="Red stars are the coolest. P, at about 22 000 K, is the hottest of the three, so it is blue."),
                   o("Yellow", why="P is the hottest of the three, so it has the colour of the hottest stars: blue."),
                   o("Blue", True)]),
@@ -134,14 +134,14 @@ mcq("S64-10", "P8.7", 3, "Betelgeuse and Proxima Centauri are both classified as
     "A colour class groups stars by surface temperature only. A huge red supergiant and a small red star are both red because both have cool surfaces.",
     ["colour class", "surface temperature"], not_with=["S64-05"])
 
-spot("S64-21", "P8.7", 2, "Star A is red, star B is yellow and star C is blue. A student puts them in order of surface temperature.",
+spot("S64-21", "P8.7", 2, "A student puts a red star, a yellow star and a blue star in order of surface temperature.",
      ["A star's colour depends on its surface temperature.", "From coolest to hottest, the classes are blue, white, yellow, orange, red.",
-      "So from coolest to hottest the stars are C, B, A."], 1,
+      "So from coolest to hottest the stars are blue, yellow, red."], 1,
      [o("From coolest to hottest, the classes are red, orange, yellow, white, blue.", True),
       o("From coolest to hottest, the classes are orange, red, yellow, white, blue.", why="Red stars are cooler than orange ones, so red comes first: it is the coolest colour of all."),
       o("From coolest to hottest, the classes are red, orange, yellow, blue, white.", why="Blue stars are hotter than white ones, so blue comes last."),
       o("From coolest to hottest, the classes are orange, red, yellow, blue, white.", why="Two swaps: red stars are cooler than orange ones, so red comes first, and blue stars are hotter than white ones, so blue comes last.")],
-     "Line 2 has the order backwards: blue is the hottest class and red the coolest. With the right order, the stars from coolest to hottest are A, B, C.",
+     "Line 2 has the order backwards: blue is the hottest class and red the coolest. With the right order, the stars from coolest to hottest are red, yellow, blue.",
      ["colour class", "surface temperature"], carried=[2],
      not_with=["S64-01", "S64-02", "S64-03", "S64-04", "S64-09", "S64-14", "S64-15", "S64-16", "S64-19", "S64-20", "S64-22"])
 
@@ -242,13 +242,13 @@ mcq("S64-15", "P8.8", 2, "Which of these stars has the coolest surface?",
 
 v = [{"ca": "yellow", "cb": "red", "cc": "white"}, {"ca": "orange", "cb": "red", "cc": "blue"}, {"ca": "yellow", "cb": "orange", "cc": "blue"},
      {"ca": "white", "cb": "orange", "cc": "blue"}, {"ca": "yellow", "cb": "red", "cc": "blue"}]
-cols("S64-16", "P8.8", 2, "Star A is {ca}, star B is {cb} and star C is {cc}. Which star has the hottest surface, and which has the coolest? Choose one answer in each column.",
-     [("Hottest surface", [o("Star A", why="Star A's colour is in the middle of these three on the colour scale, so it is neither the hottest nor the coolest."),
-                           o("Star B", why="Star B's colour is the nearest of the three to red, so it is the coolest, not the hottest."),
-                           o("Star C", True)]),
-      ("Coolest surface", [o("Star A", why="Star A's colour is in the middle of these three on the colour scale, so it is neither the hottest nor the coolest."),
-                           o("Star B", True),
-                           o("Star C", why="Star C's colour is the nearest of the three to blue, so it is the hottest, not the coolest.")])],
+cols("S64-16", "P8.8", 2, "Three stars are {ca}, {cb} and {cc}. Which has the hottest surface, and which has the coolest? Choose one answer in each column.",
+     [("Hottest surface", [o("The {ca} star", why="Its colour is in the middle of these three on the colour scale, so it is neither the hottest nor the coolest."),
+                           o("The {cb} star", why="Its colour is the nearest of the three to red, so it is the coolest, not the hottest."),
+                           o("The {cc} star", True)]),
+      ("Coolest surface", [o("The {ca} star", why="Its colour is in the middle of these three on the colour scale, so it is neither the hottest nor the coolest."),
+                           o("The {cb} star", True),
+                           o("The {cc} star", why="Its colour is the nearest of the three to blue, so it is the hottest, not the coolest.")])],
      "From coolest to hottest: red, orange, yellow, white, blue. The star nearest the blue end is the hottest; the one nearest the red end is the coolest.",
      ["surface temperature", "colour"], variants=v)
 
@@ -532,16 +532,16 @@ mcq("S65-05", "P8.9", 2, "Stars form in a nebula. What first pulls the dust and 
 
 cols("S65-06", "P8.9", 3, "Gravity pulls gas in a nebula together to form a protostar. As the gas falls inwards, before any fusion starts, what happens to the energy in each store of the gas? Choose one answer in each column.",
      [("Gravitational store", [o("Increases", why="The gas falls inwards, closer together, so its gravitational store goes down, like a ball falling."),
-                               o("Decreases", True),
-                               o("Stays the same", why="The gas moves closer together, so its gravitational store changes: it goes down.")]),
+                               o("Stays the same", why="The gas moves closer together, so its gravitational store changes: it goes down."),
+                               o("Decreases", True)]),
       ("Thermal store", [o("Increases", True),
-                         o("Decreases", why="Energy from the gravitational store goes to the thermal store: the gas gets hotter."),
-                         o("Stays the same", why="The falling gas speeds up and its particles collide, so it gets hotter: its thermal store goes up.")]),
+                         o("Stays the same", why="The falling gas speeds up and its particles collide, so it gets hotter: its thermal store goes up."),
+                         o("Decreases", why="Energy from the gravitational store goes to the thermal store: the gas gets hotter.")]),
       ("Nuclear store", [o("Increases", why="Nothing adds to the nuclear store. No nuclei are joining yet."),
-                         o("Decreases", why="The nuclear store only goes down when fusion releases energy, and fusion hasn't started yet."),
-                         o("Stays the same", True)])],
+                         o("Stays the same", True),
+                         o("Decreases", why="The nuclear store only goes down when fusion releases energy, and fusion hasn't started yet.")])],
      "As the gas falls together, energy moves from its gravitational store to its thermal store, so the protostar heats up. No fusion has started, so its nuclear store doesn't change. Mixing up the nuclear and chemical stores here is a common exam mistake.",
-     ["protostar", "gravitational store", "thermal store", "nuclear store"], not_with=["S65-05", "S65-14"])
+     ["protostar", "gravitational store", "thermal store", "nuclear store"], not_with=["S65-05", "S65-14"], scale=True)
 
 mcq("S65-07", "P8.9", 2, "For billions of years a main sequence star stays about the same size. Why?",
     [o("Gravity pulling inwards is balanced by outward pressure from energy released by fusion.", True),
@@ -579,13 +579,13 @@ multi("S65-10", "P8.9", 2, "A red giant and a white dwarf are two stages in the 
 
 cols("S65-11", "P8.9", 2, "When the Sun becomes a red giant, how will its surface temperature and its brightness change? Choose one answer in each column.",
      [("Surface temperature", [o("Increases", why="The outer layers expand and cool, so the surface gets cooler and looks red."),
-                               o("Decreases", True),
-                               o("Stays the same", why="The outer layers expand and cool, so the surface temperature goes down.")]),
+                               o("Stays the same", why="The outer layers expand and cool, so the surface temperature goes down."),
+                               o("Decreases", True)]),
       ("Brightness", [o("Increases", True),
-                      o("Decreases", why="The surface is cooler, but it is so much larger that the star gives out far more light."),
-                      o("Stays the same", why="The star becomes hugely larger, so it gives out far more light.")])],
+                      o("Stays the same", why="The star becomes hugely larger, so it gives out far more light."),
+                      o("Decreases", why="The surface is cooler, but it is so much larger that the star gives out far more light.")])],
      "As a red giant the Sun will be much larger, with a cooler surface. Its huge size means it will give out far more light. Examiners found far fewer candidates knew both changes.",
-     ["red giant", "surface temperature"], not_with=["S65-09", "S65-10", "S65-02"])
+     ["red giant", "surface temperature"], not_with=["S65-09", "S65-10", "S65-02"], scale=True)
 
 typed("S65-12", "P8.9", 1, "Stars form in clouds of dust and gas in space. What is the name for one of these clouds?", "One word",
       ["nebula", "a nebula", "nebulae", "stellar nebula", "nebular cloud", "a stellar nebula", "nebula cloud"],
@@ -763,15 +763,15 @@ mcq("S65-21", "P8.10", 2, "{m} is a red supergiant, many times the mass of the S
     "When the core of a red supergiant collapses, the star explodes as a supernova. Only then is a neutron star or black hole left.",
     ["red supergiant", "supernova"], variants=_RSG, not_with=["S65-16", "S65-17", "S65-26", "S65-27", "S65-23"])
 
-v = [{"a": "Alpha Centauri A", "b": "Betelgeuse"}, {"a": "18 Scorpii", "b": "Antares"}, {"a": "Alpha Centauri B", "b": "Rigel"}]
+v = [{"a": "51 Pegasi", "b": "Betelgeuse"}, {"a": "18 Scorpii", "b": "Antares"}, {"a": "18 Scorpii", "b": "Rigel"}]
 _END = ["A white dwarf", "A neutron star or a black hole", "A red giant", "A red supergiant"]
-cols("S65-22", "P8.10", 2, "Star A, {a}, has about the same mass as the Sun. Star B, {b}, has many times the mass of the Sun. "
+cols("S65-22", "P8.10", 2, "{a} has about the same mass as the Sun. {b} has many times the mass of the Sun. "
      "What will each star be at the very end of its life? Choose one answer in each column.",
-     [("Star A", [o(_END[0], True),
-                  o(_END[1], why="These are left by supernovae of stars much more massive than the Sun. Star A has about the Sun's mass."),
+     [("{a}", [o(_END[0], True),
+                  o(_END[1], why="These are left by supernovae of stars much more massive than the Sun. {a} has about the Sun's mass."),
                   o(_END[2], why="A red giant is the stage before the end. Its outer layers drift away, leaving a white dwarf."),
                   o(_END[3], why="Red supergiants come from stars much more massive than the Sun, and they are not the end.")]),
-      ("Star B", [o(_END[0], why="White dwarfs come from stars like the Sun. Ending a massive star as a white dwarf is a common exam mistake."),
+      ("{b}", [o(_END[0], why="White dwarfs come from stars like the Sun. Ending a massive star as a white dwarf is a common exam mistake."),
                   o(_END[1], True),
                   o(_END[2], why="Red giants come from stars like the Sun, and they are not the end."),
                   o(_END[3], why="A red supergiant comes before the supernova, so it is not the end.")])],

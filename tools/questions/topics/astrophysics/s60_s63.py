@@ -577,7 +577,7 @@ for b1, b, mE, mX in [("Eris (a dwarf planet)", "Eris", 41, 500), ("Triton (a mo
                       ("Ceres (a dwarf planet)", "Ceres", 28, 1000), ("Charon (a moon of Pluto)", "Charon", 29, 1000),
                       ("Oberon (a moon of Uranus)", "Oberon", 35, 1000), ("Rhea (a moon of Saturn)", "Rhea", 26, 1000)]:
     v.append({"b1": b1, "b": b, "mE": mE, "mX": mX, "answer": _r(10 * mE / mX)})
-numeric("S61-04", "P8.3", 3, "An astronaut can lift a box of mass up to {mE} kg on the Earth, where g = 10 N/kg. On {b1} she can lift a box of mass up to {mX} kg. The largest upward force she can exert is the same in both places. Calculate g on {b}.", "N/kg", v,
+numeric("S61-04", "P8.3", 3, "An astronaut's largest lifting force is the same everywhere. On the Earth, where g = 10 N/kg, the heaviest box she can lift has a mass of {mE} kg. On {b1}, it is {mX} kg. Calculate g on {b}.", "N/kg", v,
         "Her largest force is the same in both places: the weight of {mE} kg on the Earth.\nW = m × g\nW = {mE} × 10\nW = {mE}0 N\nOn {b} that force lifts {mX} kg.\n{mE}0 = {mX} × g\ng = {mE}0 ÷ {mX}\ng = {answer} N/kg",
         ["gravitational field strength", "weight", "mass"], wrong_from=["10*mX/mE", "mE/mX", "mX/mE", "mE*10", "mX/10"],
         not_with=["S61-03"])
@@ -601,24 +601,24 @@ numeric("S61-06", "P8.3", 3, "An object weighs {Wes} N on Earth, where g = 10 N/
         wrong_from=["Wx/We", "We/Wx", "We/Wx*10", "Wx/(We*10)", "Wx/10", "We/10", "(We-Wx)/(We/10)"], not_with=["S61-20", "S61-03"])
 
 # ---- what changes g at a surface: each column is one change from planet P to planet Q ----
-v = [{"c1": "more mass, same radius", "c2": "same mass, larger radius", "c3": "same mass and radius, further from the Sun",
+v = [{"c1": "more mass, the same radius", "c2": "the same mass, a larger radius", "c3": "the same mass and radius, and is further from the Sun",
       "c3w": "Distance from the Sun doesn't set g at a planet's surface."},
-     {"c1": "same mass, smaller radius", "c2": "less mass, same radius", "c3": "same mass and radius, closer to the Sun",
+     {"c1": "the same mass, a smaller radius", "c2": "less mass, the same radius", "c3": "the same mass and radius, and is closer to the Sun",
       "c3w": "Distance from the Sun doesn't set g at a planet's surface."},
-     {"c1": "more mass, smaller radius", "c2": "less mass, larger radius", "c3": "same mass and radius, more moons",
+     {"c1": "more mass, a smaller radius", "c2": "less mass, a larger radius", "c3": "the same mass and radius, and more moons",
       "c3w": "The number of moons doesn't set g at a planet's surface."}]
-cols("S61-07", "P8.3", 2, "Each column describes a planet Q compared with a planet P. How does g at the surface of Q compare with g at the surface of P? Choose one answer in each column.",
-     [("Q: {c1}", [o("Bigger", True),
-                    o("Smaller", why="More mass makes g bigger, and so does a smaller radius (the surface is closer to the centre). Neither makes it smaller."),
-                    o("The same", why="g depends on the planet's mass and radius, and one of them has changed in a way that makes g bigger.")]),
-      ("Q: {c2}", [o("Bigger", why="Less mass makes g smaller, and so does a larger radius (the surface is further from the centre). Neither makes it bigger."),
-                    o("Smaller", True),
-                    o("The same", why="g depends on the planet's mass and radius, and one of them has changed in a way that makes g smaller.")]),
-      ("Q: {c3}", [o("Bigger", why="{c3w} With the same mass and radius, g is the same."),
-                    o("Smaller", why="{c3w} With the same mass and radius, g is the same."),
-                    o("The same", True)])],
+cols("S61-07", "P8.3", 2, "Planet Q is compared with planet P in three ways. Each time, how does g at the surface of Q compare with g at the surface of P? Choose one answer in each column.",
+     [("Q has {c1}", [o("Smaller", why="More mass makes g bigger, and so does a smaller radius (the surface is closer to the centre). Neither makes it smaller."),
+                    o("The same", why="g depends on the planet's mass and radius, and one of them has changed in a way that makes g bigger."),
+                    o("Bigger", True)]),
+      ("Q has {c2}", [o("Smaller", True),
+                    o("The same", why="g depends on the planet's mass and radius, and one of them has changed in a way that makes g smaller."),
+                    o("Bigger", why="Less mass makes g smaller, and so does a larger radius (the surface is further from the centre). Neither makes it bigger.")]),
+      ("Q has {c3}", [o("Smaller", why="{c3w} With the same mass and radius, g is the same."),
+                    o("The same", True),
+                    o("Bigger", why="{c3w} With the same mass and radius, g is the same.")])],
      "g at a planet's surface depends on the planet's mass and on how far the surface is from its centre (its radius). More mass or a smaller radius makes g bigger. Distance from the Sun and the number of moons make no difference.",
-     ["gravitational field strength", "mass", "radius"], variants=v, not_with=["S61-10", "S61-18", "S61-21"])
+     ["gravitational field strength", "mass", "radius"], variants=v, not_with=["S61-10", "S61-18", "S61-21"], scale=True)
 
 mcq("S61-08", "P8.3", 3, "Mars has about twice the mass of Mercury, yet g at the surface of each planet is about 3.7 N/kg. What is the best explanation?",
     [o("The surface of Mars is further from its centre.", True),
@@ -1557,17 +1557,17 @@ cols("S63-12", "P8.6", 2, "v = 2πr ÷ T. Choose the next line of working in eac
      "Multiply both sides by T, then divide by 7600: T = 2π × 6.8 × 10⁶ ÷ 7600.\nMultiply both sides by 86 400, then divide by 2π: r = 3000 × 86 400 ÷ 2π.",
      ["rearranging", "orbital speed"])
 
-twotier("S63-13", "P8.6", 2, "Two moons orbit different planets. Each moon takes 2.0 days to complete one orbit. Moon A's orbital radius is twice moon B's.",
-        "How does A's orbital speed compare with B's?",
-        [o("Twice B's", True),
-         o("Half B's", why="Both take the same time, and A goes twice as far, so A is faster: twice as fast."),
-         o("The same as B's", why="Equal time periods don't mean equal speeds. A covers twice the distance in the same time."),
-         o("Four times B's", why="v = 2πr ÷ T has r, not r², so doubling r with the same T doubles v.")],
+twotier("S63-13", "P8.6", 2, "Two moons orbit different planets. Both take 2.0 days to orbit once. Moon X's orbital radius is twice moon Y's.",
+        "How does X's orbital speed compare with Y's?",
+        [o("Twice Y's", True),
+         o("Half Y's", why="Both take the same time, and X goes twice as far, so X is faster: twice as fast."),
+         o("The same as Y's", why="Equal time periods don't mean equal speeds. X covers twice the distance in the same time."),
+         o("Four times Y's", why="v = 2πr ÷ T has r, not r², so doubling r with the same T doubles v.")],
         "Why?",
-        [o("It travels twice as far as B in the same time period.", True, sup="Twice B's"),
-         o("Equal time periods always mean equal orbital speeds.", why="Speed is distance ÷ time. With the same time, the moon going further is faster.", sup="The same as B's"),
-         o("A bigger radius means a weaker pull, so it moves more slowly.", why="Here the time periods are equal, so the speed just depends on the distance round the orbit.", sup="Half B's"),
-         o("The distance round an orbit depends on r², so it is four times as far.", why="The distance round is 2πr, which doubles when r doubles. (π r² is the area.)", sup="Four times B's")],
+        [o("It travels twice as far as Y in the same time period.", True, sup="Twice Y's"),
+         o("Equal time periods always mean equal orbital speeds.", why="Speed is distance ÷ time. With the same time, the moon going further is faster.", sup="The same as Y's"),
+         o("A bigger radius means a weaker pull, so it moves more slowly.", why="Here the time periods are equal, so the speed just depends on the distance round the orbit.", sup="Half Y's"),
+         o("The distance round an orbit depends on r², so it is four times as far.", why="The distance round is 2πr, which doubles when r doubles. (π r² is the area.)", sup="Four times Y's")],
         "v = 2πr ÷ T. With the same T, v is proportional to r: twice the radius means twice the distance in the same time, so twice the speed.",
         ["orbital speed", "orbital radius", "time period"])
 
@@ -1627,13 +1627,13 @@ spot("S63-18", "P8.6", 3, "A BeiDou navigation satellite moves at 3780 m/s and t
      "The orbital radius is measured from the Earth's centre, so the height above the surface is r − R.\nh = r − R\nh = 2.79 × 10⁷ − 6.37 × 10⁶\nh = 2.15 × 10⁷ m (about 21 500 km)",
      ["orbital radius", "rearranging"], carried=[5, 6])
 
-mcq("S63-19", "P8.6", 2, "Satellite A: orbital radius 7.00 × 10⁶ m, time period 97.2 minutes. Satellite B: 2.66 × 10⁷ m, 12.0 hours. "
-    "Satellite C: 4.22 × 10⁷ m, 24.0 hours. The Moon: 3.84 × 10⁸ m, 27.3 days. Which has the greatest orbital speed?",
-    [o("Satellite A", True),
-     o("Satellite B", why="B: 2π × 2.66 × 10⁷ ÷ 43 200 = 3870 m/s. A is faster, at 7540 m/s."),
-     o("Satellite C", why="C: 2π × 4.22 × 10⁷ ÷ 86 400 = 3070 m/s. A is faster, at 7540 m/s."),
+mcq("S63-19", "P8.6", 2, "Satellite P has an orbital radius of 7.00 × 10⁶ m and a time period of 97.2 minutes. Satellite Q has an orbital radius of 2.66 × 10⁷ m and a time period of 12.0 hours. "
+    "Satellite R has an orbital radius of 4.22 × 10⁷ m and a time period of 24.0 hours. The Moon has an orbital radius of 3.84 × 10⁸ m and a time period of 27.3 days. Which has the greatest orbital speed?",
+    [o("Satellite P", True),
+     o("Satellite Q", why="Q: 2π × 2.66 × 10⁷ ÷ 43 200 = 3870 m/s. P is faster, at 7540 m/s."),
+     o("Satellite R", why="R: 2π × 4.22 × 10⁷ ÷ 86 400 = 3070 m/s. P is faster, at 7540 m/s."),
      o("The Moon", why="The Moon has the biggest orbit, but it takes 27.3 days: 2π × 3.84 × 10⁸ ÷ 2 358 720 = 1020 m/s, the slowest.")],
-    "Work out v = 2πr ÷ T for each, with T in seconds: A 7540 m/s, B 3870 m/s, C 3070 m/s, the Moon 1020 m/s. The biggest orbit isn't the fastest.",
+    "Work out v = 2πr ÷ T for each, with T in seconds: P 7540 m/s, Q 3870 m/s, R 3070 m/s, the Moon 1020 m/s. The biggest orbit isn't the fastest.",
     ["orbital speed", "time period"], not_with=["S63-16", "S63-17"])
 
 multi("S63-20", "P8.6", 2, "Satellite X orbits one planet. Satellite Y orbits a different planet. Compared with X's orbit, which of these orbits would give Y a greater orbital speed? Choose all that apply.",

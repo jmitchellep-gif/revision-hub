@@ -1980,7 +1980,7 @@
    "spec": "P4.3",
    "type": "numeric",
    "level": 3,
-   "stem": "A roller-coaster car is moving at the top of a slope, with {K0} J in its kinetic store. As it goes down the slope, its gravitational store decreases by {G} J. At the bottom, its kinetic store is {K1} J. How much energy has been dissipated by friction and air resistance on the way down?",
+   "stem": "A roller-coaster car has {K0} J in its kinetic store at the top of a slope. On the way down, its gravitational store decreases by {G} J. At the bottom, its kinetic store is {K1} J. How much energy is dissipated by friction and air resistance?",
    "unit": {
     "show": "J"
    },
@@ -3631,24 +3631,24 @@
    "spec": "P4.4",
    "type": "twotier",
    "level": 2,
-   "stem": "Motor A is supplied with 200 J and transfers 80 J usefully. Motor B is supplied with 1000 J and transfers 300 J usefully.",
+   "stem": "A small motor is supplied with 200 J and transfers 80 J usefully. A large motor is supplied with 1000 J and transfers 300 J usefully.",
    "tier1": {
     "q": "Which motor is more efficient?",
     "options": [
      {
-      "t": "Motor A",
+      "t": "The small motor",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Motor B",
+      "t": "The large motor",
       "ok": false,
-      "why": "B gives more useful energy, but it is supplied with far more. A: 80 ÷ 200 = 40%. B: 300 ÷ 1000 = 30%."
+      "why": "The large motor gives more useful energy, but it is supplied with far more. Small: 80 ÷ 200 = 40%. Large: 300 ÷ 1000 = 30%."
      },
      {
       "t": "They are equally efficient",
       "ok": false,
-      "why": "Work out each one: A: 80 ÷ 200 = 40%. B: 300 ÷ 1000 = 30%."
+      "why": "Work out each one. Small: 80 ÷ 200 = 40%. Large: 300 ÷ 1000 = 30%."
      }
     ]
    },
@@ -3656,32 +3656,32 @@
     "q": "Why?",
     "options": [
      {
-      "t": "A transfers a larger fraction of its energy supply usefully.",
+      "t": "It transfers a larger fraction of its energy supply usefully.",
       "ok": true,
       "why": "",
-      "sup": "Motor A"
+      "sup": "The small motor"
      },
      {
-      "t": "B transfers more useful energy, so it is more efficient.",
+      "t": "It transfers more useful energy, so it is more efficient.",
       "ok": false,
-      "why": "Efficiency compares the useful energy with the energy supplied, not the useful energy alone. B's fraction is smaller.",
-      "sup": "Motor B"
+      "why": "Efficiency compares the useful energy with the energy supplied, not the useful energy alone. The large motor's fraction is smaller.",
+      "sup": "The large motor"
      },
      {
       "t": "Efficiency depends only on how much useful energy comes out.",
       "ok": false,
       "why": "Efficiency is a fraction: useful energy ÷ energy supplied. The amount alone doesn't decide it.",
-      "sup": "Motor B"
+      "sup": "The large motor"
      },
      {
       "t": "Each motor wastes the same fraction of its energy supply.",
       "ok": false,
-      "why": "A wastes 120 of 200 J (60%); B wastes 700 of 1000 J (70%). Those fractions are different.",
+      "why": "The small motor wastes 120 of 200 J (60%); the large one wastes 700 of 1000 J (70%). Those fractions are different.",
       "sup": "They are equally efficient"
      }
     ]
    },
-   "feedback": "Efficiency compares useful output with energy supplied.\nA: 80 ÷ 200 × 100% = 40%\nB: 300 ÷ 1000 × 100% = 30%\nA is more efficient, even though B gives more useful energy.",
+   "feedback": "Efficiency compares useful output with energy supplied.\nSmall motor: 80 ÷ 200 × 100% = 40%\nLarge motor: 300 ÷ 1000 × 100% = 30%\nThe small motor is more efficient, even though the large one gives more useful energy.",
    "key_terms": [
     "efficiency",
     "useful energy"
@@ -4567,30 +4567,30 @@
    "spec": "P4.5",
    "type": "columns",
    "level": 3,
-   "stem": "Sankey diagrams for two kettles are drawn to the same scale. Kettle A: input arrow 30 mm wide, useful arrow 27 mm wide. Kettle B: input arrow 40 mm wide, useful arrow 34 mm wide. Choose one answer in each column.",
+   "stem": "Sankey diagrams for two kettles are drawn to the same scale. Plastic kettle: input arrow 30 mm wide, useful arrow 27 mm wide. Steel kettle: input arrow 40 mm wide, useful arrow 34 mm wide. Choose one answer in each column.",
    "columns": [
     {
      "q": "More efficient kettle",
      "options": [
       {
-       "t": "Kettle A",
+       "t": "The plastic kettle",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Kettle B",
+       "t": "The steel kettle",
        "ok": false,
-       "why": "B's useful arrow is wider, but so is its input. As a fraction: A 27 ÷ 30 = 90%, B 34 ÷ 40 = 85%."
+       "why": "The steel kettle's useful arrow is wider, but so is its input. As a fraction: plastic 27 ÷ 30 = 90%, steel 34 ÷ 40 = 85%."
       },
       {
        "t": "Neither: they are the same",
        "ok": false,
-       "why": "Work out each fraction: A 27 ÷ 30 = 90%, B 34 ÷ 40 = 85%."
+       "why": "Work out each fraction: plastic 27 ÷ 30 = 90%, steel 34 ÷ 40 = 85%."
       }
      ]
     },
     {
-     "q": "Efficiency of kettle B",
+     "q": "Efficiency of the steel kettle",
      "options": [
       {
        "t": "85%",
@@ -4600,12 +4600,12 @@
       {
        "t": "90%",
        "ok": false,
-       "why": "90% is kettle A (27 ÷ 30). Kettle B is 34 ÷ 40 × 100% = 85%."
+       "why": "90% is the plastic kettle (27 ÷ 30). The steel kettle is 34 ÷ 40 × 100% = 85%."
       },
       {
        "t": "15%",
        "ok": false,
-       "why": "15% is the fraction kettle B wastes (6 mm of 40 mm). Efficiency is the useful fraction: 85%."
+       "why": "15% is the fraction the steel kettle wastes (6 mm of 40 mm). Efficiency is the useful fraction: 85%."
       },
       {
        "t": "118%",
@@ -4615,7 +4615,7 @@
      ]
     }
    ],
-   "feedback": "Widths are to scale, so efficiency = useful width ÷ input width × 100%.\nA: 27 ÷ 30 × 100% = 90%\nB: 34 ÷ 40 × 100% = 85%\nKettle A is more efficient.",
+   "feedback": "Widths are to scale, so efficiency = useful width ÷ input width × 100%.\nPlastic: 27 ÷ 30 × 100% = 90%\nSteel: 34 ÷ 40 × 100% = 85%\nThe plastic kettle is more efficient.",
    "key_terms": [
     "Sankey diagram",
     "efficiency"
@@ -6550,7 +6550,7 @@
    "spec": "P4.9",
    "type": "columns",
    "level": 2,
-   "stem": "A student compares how well different metals conduct. Rods of four metals, all the same length and thickness, are heated at one end by the same flame. A pin is stuck with wax to the far end of each rod, and the student times how long each pin takes to fall. Choose one answer in each column.",
+   "stem": "A student heats one end of four rods of different metals, all the same size, with the same flame. A pin is stuck with wax to the far end of each rod. She times how long each pin takes to fall. Choose one answer in each column.",
    "columns": [
     {
      "q": "Independent variable",
@@ -6635,7 +6635,7 @@
    "spec": "P4.9",
    "type": "mcq",
    "level": 2,
-   "stem": "A student compares how well different metals conduct. Rods of four metals, all the same length and thickness, are heated at one end by the same flame. A pin is stuck with wax to the far end of each rod, and the student times how long each pin takes to fall. Results: {res}. Which metal is the best conductor?",
+   "stem": "A student heats one end of four rods of different metals, all the same size, with the same flame. A pin is stuck with wax to the far end of each rod. She times how long each pin takes to fall. Results: {res}. Which metal is the best conductor?",
    "options": [
     {
      "t": "{best}",
@@ -6742,7 +6742,7 @@
    "spec": "P4.9",
    "type": "mcq",
    "level": 2,
-   "stem": "A student compares how well different metals conduct. Rods of four metals, all the same length and thickness, are heated at one end by the same flame. A pin is stuck with wax to the far end of each rod, and the student times how long each pin takes to fall. How could the student make the results more reliable?",
+   "stem": "A student heats one end of four rods of different metals, all the same size, with the same flame. A pin is stuck with wax to the far end of each rod. She times how long each pin takes to fall. How could the student make the results more reliable?",
    "options": [
     {
      "t": "Repeat the test for each metal and calculate a mean time.",
@@ -7697,19 +7697,19 @@
    "spec": "P4.8",
    "type": "twotier",
    "level": 2,
-   "stem": "Two identical metal cans are filled with water at 80 °C and left to cool in a room at 20 °C. One can is matt black and the other is shiny silver. The graph shows their temperatures.",
+   "stem": "Two identical metal cans, one matt black and one shiny silver, are filled with water at 80 °C and left to cool. The graph shows their temperatures.",
    "tier1": {
     "q": "Which line shows the matt black can?",
     "options": [
      {
-      "t": "Line A",
+      "t": "Line P",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Line B",
+      "t": "Line Q",
       "ok": false,
-      "why": "Line B cools more slowly. Matt black is the better emitter, so the black can cools faster: line A."
+      "why": "Line Q cools more slowly. Matt black is the better emitter, so the black can cools faster: line P."
      }
     ]
    },
@@ -7720,29 +7720,29 @@
       "t": "Matt black is a good emitter, so that can cools faster.",
       "ok": true,
       "why": "",
-      "sup": "Line A"
+      "sup": "Line P"
      },
      {
       "t": "Matt black is a good absorber, so that can holds on to its heat.",
       "ok": false,
       "why": "Absorbing is what happens to infrared arriving at the can. A hot can loses energy by emitting, and matt black emits well, so it cools faster.",
-      "sup": "Line B"
+      "sup": "Line Q"
      },
      {
       "t": "Matt black is a dark colour, so that can stays hot for longer.",
       "ok": false,
       "why": "Being dark doesn't keep energy in. A hot can loses energy by emitting infrared, and matt black emits well, so it cools faster.",
-      "sup": "Line B"
+      "sup": "Line Q"
      },
      {
       "t": "Matt black is a good conductor, so heat leaves the water quickly.",
       "ok": false,
       "why": "Colour doesn't change how well a can conducts. The black can cools faster because matt black is a good emitter of infrared.",
-      "sup": "Line A"
+      "sup": "Line P"
      }
     ]
    },
-   "feedback": "Both cans are hotter than the room, so they lose energy by emitting infrared. Matt black is the better emitter, so the black can cools faster (line A).",
+   "feedback": "Both cans are hotter than the room, so they lose energy by emitting infrared. Matt black is the better emitter, so the black can cools faster (line P).",
    "key_terms": [
     "emitter",
     "cooling",
@@ -7794,7 +7794,7 @@
         35.5
        ]
       ],
-      "label": "A"
+      "label": "P"
      },
      {
       "pts": [
@@ -7827,7 +7827,7 @@
         42.5
        ]
       ],
-      "label": "B"
+      "label": "Q"
      }
     ]
    },
@@ -11102,7 +11102,7 @@
    "spec": "P4.11",
    "type": "columns",
    "level": 3,
-   "stem": "A worker needs to raise a heavy crate onto a lorry. Instead of lifting it straight up at a steady speed, she pushes it at a steady speed up a long, gentle ramp. There is a small friction force between the crate and the ramp. Compared with lifting it straight up, how big are the force she needs and the work she does? Choose one answer in each column.",
+   "stem": "A worker pushes a heavy crate at a steady speed up a long, gentle ramp onto a lorry, instead of lifting it straight up. There is a little friction on the ramp. Compared with lifting it straight up, how big are the force she needs and the work she does? Choose one answer in each column.",
    "columns": [
     {
      "q": "The force she needs",
@@ -11128,9 +11128,9 @@
      "q": "The work she does",
      "options": [
       {
-       "t": "Bigger",
-       "ok": true,
-       "why": ""
+       "t": "Smaller",
+       "ok": false,
+       "why": "The crate gains the same gravitational potential energy either way, and she also does work against friction, so she can't do less work."
       },
       {
        "t": "The same",
@@ -11138,9 +11138,9 @@
        "why": "It would be the same with no friction. Here she also does work against friction, so she does more work in total."
       },
       {
-       "t": "Smaller",
-       "ok": false,
-       "why": "The crate gains the same gravitational potential energy either way, and she also does work against friction, so she can't do less work."
+       "t": "Bigger",
+       "ok": true,
+       "why": ""
       }
      ]
     }
@@ -11151,6 +11151,7 @@
     "force",
     "friction"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -14264,24 +14265,24 @@
    "spec": "P4.14",
    "type": "twotier",
    "level": 3,
-   "stem": "Car A has a mass of 1000 kg and moves at 20 m/s. Car B has a mass of 2000 kg and moves at 10 m/s.",
+   "stem": "A car of mass 1000 kg moves at 20 m/s. A van of mass 2000 kg moves at 10 m/s.",
    "tier1": {
-    "q": "Which car has more kinetic energy?",
+    "q": "Which has more kinetic energy?",
     "options": [
      {
-      "t": "Car A",
+      "t": "The car",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Car B",
+      "t": "The van",
       "ok": false,
-      "why": "B has twice the mass, but A has twice the speed, and speed is squared. A: 200 000 J; B: 100 000 J."
+      "why": "The van has twice the mass, but the car has twice the speed, and speed is squared. Car: 200 000 J; van: 100 000 J."
      },
      {
       "t": "They have the same kinetic energy",
       "ok": false,
-      "why": "Mass × speed is the same for both, but KE uses speed squared: A has 200 000 J and B has 100 000 J."
+      "why": "Mass × speed is the same for both, but KE uses speed squared: the car has 200 000 J and the van 100 000 J."
      }
     ]
    },
@@ -14289,32 +14290,32 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Car A's speed is double Car B's, and the speed is squared.",
+      "t": "The car's speed is double the van's, and the speed is squared.",
       "ok": true,
       "why": "",
-      "sup": "Car A"
+      "sup": "The car"
      },
      {
-      "t": "Car B is twice as heavy, so it has twice the kinetic energy.",
+      "t": "The van is twice as heavy, so it has twice the kinetic energy.",
       "ok": false,
-      "why": "Twice the mass would double the KE at the same speed, but B is slower, and the speed is squared. A: 200 000 J; B: 100 000 J.",
-      "sup": "Car B"
+      "why": "Twice the mass would double the KE at the same speed, but the van is slower, and the speed is squared. Car: 200 000 J; van: 100 000 J.",
+      "sup": "The van"
      },
      {
-      "t": "Mass × speed is 20 000 kg m/s for both of the cars.",
+      "t": "Mass × speed is 20 000 kg m/s for both of them.",
       "ok": false,
       "why": "Mass × speed is momentum, not kinetic energy. KE = ½ × m × v² uses speed squared.",
       "sup": "They have the same kinetic energy"
      },
      {
-      "t": "Kinetic energy depends only on speed squared, and Car A is faster.",
+      "t": "Kinetic energy depends only on speed squared, and the car is faster.",
       "ok": false,
-      "why": "KE depends on the mass too: KE = ½ × m × v². A wins because its doubled speed is squared, which outweighs B's doubled mass.",
-      "sup": "Car A"
+      "why": "KE depends on the mass too: KE = ½ × m × v². The car wins because its doubled speed is squared, which outweighs the van's doubled mass.",
+      "sup": "The car"
      }
     ]
    },
-   "feedback": "KE = ½ × m × v²\nA: ½ × 1000 × 20² = 200 000 J\nB: ½ × 2000 × 10² = 100 000 J\nDoubling the speed multiplies the KE by 4; doubling the mass only by 2.",
+   "feedback": "KE = ½ × m × v²\nCar: ½ × 1000 × 20² = 200 000 J\nVan: ½ × 2000 × 10² = 100 000 J\nDoubling the speed multiplies the KE by 4; doubling the mass only by 2.",
    "key_terms": [
     "kinetic energy",
     "speed"
@@ -16763,24 +16764,24 @@
    "spec": "P4.16",
    "type": "twotier",
    "level": 2,
-   "stem": "Two cranes lift identical loads through the same height. Crane A takes 20 s. Crane B takes 30 s.",
+   "stem": "Two cranes lift identical loads through the same height. A tower crane takes 20 s. A mobile crane takes 30 s.",
    "tier1": {
     "q": "Which crane has the greater power?",
     "options": [
      {
-      "t": "Crane A",
+      "t": "The tower crane",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Crane B",
+      "t": "The mobile crane",
       "ok": false,
-      "why": "B takes longer to do the same work, so it transfers energy more slowly: less power."
+      "why": "It takes longer to do the same work, so it transfers energy more slowly: less power."
      },
      {
       "t": "They have the same power",
       "ok": false,
-      "why": "They do the same work, but A does it in less time. Power is work done ÷ time."
+      "why": "They do the same work, but the tower crane does it in less time. Power is work done ÷ time."
      }
     ]
    },
@@ -16791,29 +16792,29 @@
       "t": "It does the same work in less time.",
       "ok": true,
       "why": "",
-      "sup": "Crane A"
+      "sup": "The tower crane"
      },
      {
       "t": "It does more work on its load.",
       "ok": false,
       "why": "The loads and heights are the same, so each crane does the same work.",
-      "sup": "Crane A"
+      "sup": "The tower crane"
      },
      {
       "t": "It transfers energy for more time.",
       "ok": false,
       "why": "Taking longer to do the same work means a smaller power, not a greater one.",
-      "sup": "Crane B"
+      "sup": "The mobile crane"
      },
      {
       "t": "Equal loads and heights mean equal power.",
       "ok": false,
-      "why": "They mean equal work done, but power also depends on the time. A does the work faster.",
+      "why": "They mean equal work done, but power also depends on the time. The tower crane does the work faster.",
       "sup": "They have the same power"
      }
     ]
    },
-   "feedback": "Power is the rate of doing work. Both cranes do the same work, and A does it in less time, so A has the greater power.",
+   "feedback": "Power is the rate of doing work. Both cranes do the same work, and the tower crane does it in less time, so it has the greater power.",
    "key_terms": [
     "power",
     "rate of doing work",
@@ -16985,24 +16986,24 @@
    "spec": "P4.16",
    "type": "twotier",
    "level": 2,
-   "stem": "The graph shows the energy transferred by two motors, A and B, against time.",
+   "stem": "The graph shows the energy transferred by two motors, P and Q, against time.",
    "tier1": {
     "q": "Which motor has the greater power?",
     "options": [
      {
-      "t": "Motor B",
+      "t": "Motor Q",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Motor A",
+      "t": "Motor P",
       "ok": false,
-      "why": "A transfers more energy altogether, but over a longer time. Per second, A transfers 800 ÷ 50 = 16 J and B transfers 600 ÷ 25 = 24 J."
+      "why": "P transfers more energy altogether, but over a longer time. Per second, P transfers 800 ÷ 50 = 16 J and Q transfers 600 ÷ 25 = 24 J."
      },
      {
       "t": "They have the same power",
       "ok": false,
-      "why": "Work out each gradient: A 800 ÷ 50 = 16 W, B 600 ÷ 25 = 24 W."
+      "why": "Work out each gradient: P 800 ÷ 50 = 16 W, Q 600 ÷ 25 = 24 W."
      }
     ]
    },
@@ -17013,19 +17014,19 @@
       "t": "Its line is steeper, so it transfers more energy each second.",
       "ok": true,
       "why": "",
-      "sup": "Motor B"
+      "sup": "Motor Q"
      },
      {
       "t": "Its line ends higher, so it transfers more energy altogether.",
       "ok": false,
       "why": "The total energy depends on how long the motor runs. Power is the energy each second: the gradient.",
-      "sup": "Motor A"
+      "sup": "Motor P"
      },
      {
       "t": "Its line goes on for longer, so it does more work altogether.",
       "ok": false,
       "why": "Running for longer adds to the total work, not to the work done each second.",
-      "sup": "Motor A"
+      "sup": "Motor P"
      },
      {
       "t": "Both lines start at zero, so they transfer energy equally fast.",
@@ -17035,7 +17036,7 @@
      }
     ]
    },
-   "feedback": "Power is the energy transferred per second, so on an energy-time graph it is the gradient.\nA: 800 ÷ 50 = 16 W\nB: 600 ÷ 25 = 24 W",
+   "feedback": "Power is the energy transferred per second, so on an energy-time graph it is the gradient.\nP: 800 ÷ 50 = 16 W\nQ: 600 ÷ 25 = 24 W",
    "key_terms": [
     "power",
     "gradient",
@@ -17061,7 +17062,7 @@
         800
        ]
       ],
-      "label": "A"
+      "label": "P"
      },
      {
       "pts": [
@@ -17074,7 +17075,7 @@
         600
        ]
       ],
-      "label": "B"
+      "label": "Q"
      }
     ]
    },
@@ -17090,19 +17091,19 @@
    "spec": "P4.16",
    "type": "twotier",
    "level": 2,
-   "stem": "Motor A transfers twice as much energy as motor B, but takes three times as long to do it.",
+   "stem": "One motor transfers twice as much energy as a second motor, but takes three times as long to do it.",
    "tier1": {
     "q": "Which motor is more powerful?",
     "options": [
      {
-      "t": "Motor B",
+      "t": "The second motor",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Motor A",
+      "t": "The first motor",
       "ok": false,
-      "why": "A transfers more energy in total, but over three times as long, so it transfers less energy each second."
+      "why": "It transfers more energy in total, but over three times as long, so it transfers less energy each second."
      },
      {
       "t": "Both the same",
@@ -17118,19 +17119,19 @@
       "t": "Its rate of energy transfer is higher.",
       "ok": true,
       "why": "",
-      "sup": "Motor B"
+      "sup": "The second motor"
      },
      {
       "t": "It transfers more energy in total.",
       "ok": false,
-      "why": "Power is about how fast energy is transferred, not the total. A transfers 2 units in 3 times the time: less each second.",
-      "sup": "Motor A"
+      "why": "Power is about how fast energy is transferred, not the total. The first motor transfers 2 units in 3 times the time: less each second.",
+      "sup": "The first motor"
      },
      {
       "t": "It runs for longer, so it does more work.",
       "ok": false,
       "why": "Running longer doesn't mean more powerful. Power is the energy transferred each second.",
-      "sup": "Motor A"
+      "sup": "The first motor"
      },
      {
       "t": "Both transfer energy, so their powers match.",
@@ -17140,7 +17141,7 @@
      }
     ]
    },
-   "feedback": "Power is the rate of transfer of energy. A transfers 2 units of energy in 3 units of time, about 0.67 units of energy per unit of time. B transfers 1 unit of energy in 1 unit of time. B is more powerful.",
+   "feedback": "Power is the rate of transfer of energy. The first motor transfers 2 units of energy in 3 units of time, about 0.67 units per unit of time. The second transfers 1 unit of energy in 1 unit of time, so it is more powerful.",
    "key_terms": [
     "power",
     "rate of transfer of energy"

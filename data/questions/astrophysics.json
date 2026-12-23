@@ -3220,7 +3220,7 @@
    "spec": "P8.3",
    "type": "numeric",
    "level": 3,
-   "stem": "An astronaut can lift a box of mass up to {mE} kg on the Earth, where g = 10 N/kg. On {b1} she can lift a box of mass up to {mX} kg. The largest upward force she can exert is the same in both places. Calculate g on {b}.",
+   "stem": "An astronaut's largest lifting force is the same everywhere. On the Earth, where g = 10 N/kg, the heaviest box she can lift has a mass of {mE} kg. On {b1}, it is {mX} kg. Calculate g on {b}.",
    "unit": {
     "show": "N/kg"
    },
@@ -3469,16 +3469,11 @@
    "spec": "P8.3",
    "type": "columns",
    "level": 2,
-   "stem": "Each column describes a planet Q compared with a planet P. How does g at the surface of Q compare with g at the surface of P? Choose one answer in each column.",
+   "stem": "Planet Q is compared with planet P in three ways. Each time, how does g at the surface of Q compare with g at the surface of P? Choose one answer in each column.",
    "columns": [
     {
-     "q": "Q: {c1}",
+     "q": "Q has {c1}",
      "options": [
-      {
-       "t": "Bigger",
-       "ok": true,
-       "why": ""
-      },
       {
        "t": "Smaller",
        "ok": false,
@@ -3488,17 +3483,17 @@
        "t": "The same",
        "ok": false,
        "why": "g depends on the planet's mass and radius, and one of them has changed in a way that makes g bigger."
+      },
+      {
+       "t": "Bigger",
+       "ok": true,
+       "why": ""
       }
      ]
     },
     {
-     "q": "Q: {c2}",
+     "q": "Q has {c2}",
      "options": [
-      {
-       "t": "Bigger",
-       "ok": false,
-       "why": "Less mass makes g smaller, and so does a larger radius (the surface is further from the centre). Neither makes it bigger."
-      },
       {
        "t": "Smaller",
        "ok": true,
@@ -3508,17 +3503,17 @@
        "t": "The same",
        "ok": false,
        "why": "g depends on the planet's mass and radius, and one of them has changed in a way that makes g smaller."
+      },
+      {
+       "t": "Bigger",
+       "ok": false,
+       "why": "Less mass makes g smaller, and so does a larger radius (the surface is further from the centre). Neither makes it bigger."
       }
      ]
     },
     {
-     "q": "Q: {c3}",
+     "q": "Q has {c3}",
      "options": [
-      {
-       "t": "Bigger",
-       "ok": false,
-       "why": "{c3w} With the same mass and radius, g is the same."
-      },
       {
        "t": "Smaller",
        "ok": false,
@@ -3528,6 +3523,11 @@
        "t": "The same",
        "ok": true,
        "why": ""
+      },
+      {
+       "t": "Bigger",
+       "ok": false,
+       "why": "{c3w} With the same mass and radius, g is the same."
       }
      ]
     }
@@ -3543,23 +3543,24 @@
     "S61-18",
     "S61-21"
    ],
+   "scale": true,
    "variants": [
     {
-     "c1": "more mass, same radius",
-     "c2": "same mass, larger radius",
-     "c3": "same mass and radius, further from the Sun",
+     "c1": "more mass, the same radius",
+     "c2": "the same mass, a larger radius",
+     "c3": "the same mass and radius, and is further from the Sun",
      "c3w": "Distance from the Sun doesn't set g at a planet's surface."
     },
     {
-     "c1": "same mass, smaller radius",
-     "c2": "less mass, same radius",
-     "c3": "same mass and radius, closer to the Sun",
+     "c1": "the same mass, a smaller radius",
+     "c2": "less mass, the same radius",
+     "c3": "the same mass and radius, and is closer to the Sun",
      "c3w": "Distance from the Sun doesn't set g at a planet's surface."
     },
     {
-     "c1": "more mass, smaller radius",
-     "c2": "less mass, larger radius",
-     "c3": "same mass and radius, more moons",
+     "c1": "more mass, a smaller radius",
+     "c2": "less mass, a larger radius",
+     "c3": "the same mass and radius, and more moons",
      "c3w": "The number of moons doesn't set g at a planet's surface."
     }
    ],
@@ -5378,13 +5379,13 @@
    "spec": "P8.3",
    "type": "numeric",
    "level": 2,
-   "stem": "The graph shows how the weight of an object depends on its mass on two planets, A and B. Use the graph to find the gravitational field strength on planet {P}.",
+   "stem": "The graph shows weight against mass on two planets, P and Q. Use the graph to find the gravitational field strength on planet {P}.",
    "unit": {
     "show": "N/kg"
    },
    "variants": [
     {
-     "P": "B",
+     "P": "Q",
      "answer": 8,
      "other": 20,
      "inv": 0.125,
@@ -5396,7 +5397,7 @@
      "y": 320
     },
     {
-     "P": "B",
+     "P": "Q",
      "answer": 4,
      "other": 16,
      "inv": 0.25,
@@ -5408,7 +5409,7 @@
      "y": 160
     },
     {
-     "P": "B",
+     "P": "Q",
      "answer": 6,
      "other": 24,
      "inv": 0.1667,
@@ -5420,7 +5421,7 @@
      "y": 240
     },
     {
-     "P": "A",
+     "P": "P",
      "answer": 15,
      "other": 6,
      "inv": 0.0667,
@@ -5432,7 +5433,7 @@
      "y": 600
     },
     {
-     "P": "A",
+     "P": "P",
      "answer": 12,
      "other": 5,
      "inv": 0.0833,
@@ -5444,7 +5445,7 @@
      "y": 480
     },
     {
-     "P": "B",
+     "P": "Q",
      "answer": 10,
      "other": 20,
      "inv": 0.1,
@@ -5489,7 +5490,7 @@
         "{ya}"
        ]
       ],
-      "label": "A"
+      "label": "P"
      },
      {
       "pts": [
@@ -5502,7 +5503,7 @@
         "{yb}"
        ]
       ],
-      "label": "B"
+      "label": "Q"
      }
     ]
    },
@@ -8303,24 +8304,24 @@
    "spec": "P8.5",
    "type": "twotier",
    "level": 2,
-   "stem": "The graph shows how the distances of two objects, A and B, from the Sun change over 80 years.",
+   "stem": "The graph shows how the distances of two objects, P and Q, from the Sun change over 80 years.",
    "tier1": {
     "q": "Which of them is a comet?",
     "options": [
      {
-      "t": "B only",
+      "t": "Object Q",
       "ok": true,
       "why": ""
      },
      {
-      "t": "A only",
+      "t": "Object P",
       "ok": false,
-      "why": "A's distance from the Sun hardly changes, so its orbit is almost circular: that is a planet's orbit."
+      "why": "P's distance from the Sun hardly changes, so its orbit is almost circular: that is a planet's orbit."
      },
      {
       "t": "Neither of them",
       "ok": false,
-      "why": "B comes close to the Sun and then goes far away, again and again: that is a comet on a very elliptical orbit."
+      "why": "Q comes close to the Sun and then goes far away, again and again: that is a comet on a very elliptical orbit."
      }
     ]
    },
@@ -8328,32 +8329,32 @@
     "q": "Why?",
     "options": [
      {
-      "t": "B swings from close to the Sun to far away, again and again.",
+      "t": "Its distance from the Sun swings from small to large, again and again.",
       "ok": true,
       "why": "",
-      "sup": "B only"
+      "sup": "Object Q"
      },
      {
-      "t": "A comet's orbit is almost circular, so its distance hardly changes.",
+      "t": "Its distance from the Sun hardly changes, as a comet's orbit is almost circular.",
       "ok": false,
       "why": "Planets have almost circular orbits. A comet's orbit is very elliptical, so its distance changes a lot.",
-      "sup": "A only"
+      "sup": "Object P"
      },
      {
-      "t": "Comets always stay further from the Sun than planets do.",
+      "t": "Its distance from the Sun stays large, as comets keep further out than planets.",
       "ok": false,
-      "why": "Comets come very close to the Sun, then travel far out. B dips close to the Sun once in each orbit.",
-      "sup": "A only"
+      "why": "Comets come very close to the Sun, then travel far out. Q dips close to the Sun once in each orbit.",
+      "sup": "Object P"
      },
      {
-      "t": "A comet passes the Sun once and never comes back, so it can't repeat.",
+      "t": "Its distance from the Sun can't repeat, as a comet passes the Sun only once.",
       "ok": false,
-      "why": "Comets orbit the Sun, so they come back again and again: each low point on line B is one closest approach.",
+      "why": "Comets orbit the Sun, so they come back again and again: each low point on line Q is one closest approach.",
       "sup": "Neither of them"
      }
     ]
    },
-   "feedback": "A comet's very elliptical orbit takes it close to the Sun and then far away, so its distance changes a lot (B). A planet's almost circular orbit keeps its distance nearly the same (A).",
+   "feedback": "A comet's very elliptical orbit takes it close to the Sun and then far away, so its distance changes a lot (Q). A planet's almost circular orbit keeps its distance nearly the same (P).",
    "key_terms": [
     "comet",
     "planet",
@@ -8384,7 +8385,7 @@
         "{yA}"
        ]
       ],
-      "label": "A"
+      "label": "P"
      },
      {
       "pts": [
@@ -8713,7 +8714,7 @@
         "{y80}"
        ]
       ],
-      "label": "B"
+      "label": "Q"
      }
     ]
    },
@@ -12278,27 +12279,27 @@
    "spec": "P8.6",
    "type": "twotier",
    "level": 2,
-   "stem": "Two moons orbit different planets. Each moon takes 2.0 days to complete one orbit. Moon A's orbital radius is twice moon B's.",
+   "stem": "Two moons orbit different planets. Both take 2.0 days to orbit once. Moon X's orbital radius is twice moon Y's.",
    "tier1": {
-    "q": "How does A's orbital speed compare with B's?",
+    "q": "How does X's orbital speed compare with Y's?",
     "options": [
      {
-      "t": "Twice B's",
+      "t": "Twice Y's",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Half B's",
+      "t": "Half Y's",
       "ok": false,
-      "why": "Both take the same time, and A goes twice as far, so A is faster: twice as fast."
+      "why": "Both take the same time, and X goes twice as far, so X is faster: twice as fast."
      },
      {
-      "t": "The same as B's",
+      "t": "The same as Y's",
       "ok": false,
-      "why": "Equal time periods don't mean equal speeds. A covers twice the distance in the same time."
+      "why": "Equal time periods don't mean equal speeds. X covers twice the distance in the same time."
      },
      {
-      "t": "Four times B's",
+      "t": "Four times Y's",
       "ok": false,
       "why": "v = 2πr ÷ T has r, not r², so doubling r with the same T doubles v."
      }
@@ -12308,28 +12309,28 @@
     "q": "Why?",
     "options": [
      {
-      "t": "It travels twice as far as B in the same time period.",
+      "t": "It travels twice as far as Y in the same time period.",
       "ok": true,
       "why": "",
-      "sup": "Twice B's"
+      "sup": "Twice Y's"
      },
      {
       "t": "Equal time periods always mean equal orbital speeds.",
       "ok": false,
       "why": "Speed is distance ÷ time. With the same time, the moon going further is faster.",
-      "sup": "The same as B's"
+      "sup": "The same as Y's"
      },
      {
       "t": "A bigger radius means a weaker pull, so it moves more slowly.",
       "ok": false,
       "why": "Here the time periods are equal, so the speed just depends on the distance round the orbit.",
-      "sup": "Half B's"
+      "sup": "Half Y's"
      },
      {
       "t": "The distance round an orbit depends on r², so it is four times as far.",
       "ok": false,
       "why": "The distance round is 2πr, which doubles when r doubles. (π r² is the area.)",
-      "sup": "Four times B's"
+      "sup": "Four times Y's"
      }
     ]
    },
@@ -13261,22 +13262,22 @@
    "spec": "P8.6",
    "type": "mcq",
    "level": 2,
-   "stem": "Satellite A: orbital radius 7.00 × 10⁶ m, time period 97.2 minutes. Satellite B: 2.66 × 10⁷ m, 12.0 hours. Satellite C: 4.22 × 10⁷ m, 24.0 hours. The Moon: 3.84 × 10⁸ m, 27.3 days. Which has the greatest orbital speed?",
+   "stem": "Satellite P has an orbital radius of 7.00 × 10⁶ m and a time period of 97.2 minutes. Satellite Q has an orbital radius of 2.66 × 10⁷ m and a time period of 12.0 hours. Satellite R has an orbital radius of 4.22 × 10⁷ m and a time period of 24.0 hours. The Moon has an orbital radius of 3.84 × 10⁸ m and a time period of 27.3 days. Which has the greatest orbital speed?",
    "options": [
     {
-     "t": "Satellite A",
+     "t": "Satellite P",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Satellite B",
+     "t": "Satellite Q",
      "ok": false,
-     "why": "B: 2π × 2.66 × 10⁷ ÷ 43 200 = 3870 m/s. A is faster, at 7540 m/s."
+     "why": "Q: 2π × 2.66 × 10⁷ ÷ 43 200 = 3870 m/s. P is faster, at 7540 m/s."
     },
     {
-     "t": "Satellite C",
+     "t": "Satellite R",
      "ok": false,
-     "why": "C: 2π × 4.22 × 10⁷ ÷ 86 400 = 3070 m/s. A is faster, at 7540 m/s."
+     "why": "R: 2π × 4.22 × 10⁷ ÷ 86 400 = 3070 m/s. P is faster, at 7540 m/s."
     },
     {
      "t": "The Moon",
@@ -13284,7 +13285,7 @@
      "why": "The Moon has the biggest orbit, but it takes 27.3 days: 2π × 3.84 × 10⁸ ÷ 2 358 720 = 1020 m/s, the slowest."
     }
    ],
-   "feedback": "Work out v = 2πr ÷ T for each, with T in seconds: A 7540 m/s, B 3870 m/s, C 3070 m/s, the Moon 1020 m/s. The biggest orbit isn't the fastest.",
+   "feedback": "Work out v = 2πr ÷ T for each, with T in seconds: P 7540 m/s, Q 3870 m/s, R 3070 m/s, the Moon 1020 m/s. The biggest orbit isn't the fastest.",
    "key_terms": [
     "orbital speed",
     "time period"
@@ -14104,27 +14105,27 @@
    "spec": "P8.6",
    "type": "twotier",
    "level": 3,
-   "stem": "Two satellites orbit the Earth. Satellite B's orbital radius is 4 times satellite A's, and B's time period is 8 times A's.",
+   "stem": "Two satellites orbit the Earth. Satellite Y's orbital radius is 4 times satellite X's, and its time period is 8 times X's.",
    "tier1": {
-    "q": "How does B's orbital speed compare with A's?",
+    "q": "How does Y's orbital speed compare with X's?",
     "options": [
      {
-      "t": "Half of A's",
+      "t": "Half of X's",
       "ok": true,
       "why": ""
      },
      {
-      "t": "One-eighth of A's",
+      "t": "One-eighth of X's",
       "ok": false,
-      "why": "The 8 times longer time period makes B slower, but B also goes 4 times as far round: 4 ÷ 8 = ½."
+      "why": "The 8 times longer time period makes Y slower, but Y also goes 4 times as far round: 4 ÷ 8 = ½."
      },
      {
-      "t": "4 times A's",
+      "t": "4 times X's",
       "ok": false,
-      "why": "That would be true if the time periods were the same. B also takes 8 times as long, which makes it slower."
+      "why": "That would be true if the time periods were the same. Y also takes 8 times as long, which makes it slower."
      },
      {
-      "t": "32 times A's",
+      "t": "32 times X's",
       "ok": false,
       "why": "Speed = distance ÷ time, so divide the factors (4 ÷ 8); don't multiply them."
      }
@@ -14134,28 +14135,28 @@
     "q": "Why?",
     "options": [
      {
-      "t": "B travels 4 times as far but takes 8 times as long.",
+      "t": "Y travels 4 times as far but takes 8 times as long.",
       "ok": true,
       "why": "",
-      "sup": "Half of A's"
+      "sup": "Half of X's"
      },
      {
       "t": "A larger orbital radius always means a greater orbital speed.",
       "ok": false,
-      "why": "Speed depends on the time period too: B's orbit takes 8 times as long.",
-      "sup": "4 times A's"
+      "why": "Speed depends on the time period too: Y's orbit takes 8 times as long.",
+      "sup": "4 times X's"
      },
      {
-      "t": "Only the time period matters, and B's is 8 times as long.",
+      "t": "Only the time period matters, and Y's is 8 times as long.",
       "ok": false,
-      "why": "Speed depends on the distance round the orbit too: B goes 4 times as far, so it is only half as fast, not one-eighth.",
-      "sup": "One-eighth of A's"
+      "why": "Speed depends on the distance round the orbit too: Y goes 4 times as far, so it is only half as fast, not one-eighth.",
+      "sup": "One-eighth of X's"
      },
      {
       "t": "Speed goes up with radius and with time period, so multiply 4 by 8.",
       "ok": false,
       "why": "v = 2πr ÷ T: T is on the bottom, so a longer time period makes v smaller.",
-      "sup": "32 times A's"
+      "sup": "32 times X's"
      }
     ]
    },
@@ -14842,7 +14843,7 @@
    "spec": "P8.7",
    "type": "columns",
    "level": 2,
-   "stem": "Stars P, Q and R are a red star, a yellow star and a blue star, in some order. Their surface temperatures are: star P about 22 000 K, star Q about 3500 K, star R about 5800 K. Which colour is each star? Choose one answer in each column.",
+   "stem": "The surface temperatures of three stars are about: star P 22 000 K, star Q 3500 K, star R 5800 K. One is red, one is yellow and one is blue. Which colour is each star? Choose one answer in each column.",
    "columns": [
     {
      "q": "Star P",
@@ -15057,11 +15058,11 @@
    "spec": "P8.7",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. Star A is red, star B is yellow and star C is blue. A student puts them in order of surface temperature.",
+   "stem": "Spot the error. A student puts a red star, a yellow star and a blue star in order of surface temperature.",
    "lines": [
     "A star's colour depends on its surface temperature.",
     "From coolest to hottest, the classes are blue, white, yellow, orange, red.",
-    "So from coolest to hottest the stars are C, B, A."
+    "So from coolest to hottest the stars are blue, yellow, red."
    ],
    "wrong": 1,
    "fix": {
@@ -15089,7 +15090,7 @@
      }
     ]
    },
-   "feedback": "Line 2 has the order backwards: blue is the hottest class and red the coolest. With the right order, the stars from coolest to hottest are A, B, C.",
+   "feedback": "Line 2 has the order backwards: blue is the hottest class and red the coolest. With the right order, the stars from coolest to hottest are red, yellow, blue.",
    "key_terms": [
     "colour class",
     "surface temperature"
@@ -15807,23 +15808,23 @@
    "spec": "P8.8",
    "type": "columns",
    "level": 2,
-   "stem": "Star A is {ca}, star B is {cb} and star C is {cc}. Which star has the hottest surface, and which has the coolest? Choose one answer in each column.",
+   "stem": "Three stars are {ca}, {cb} and {cc}. Which has the hottest surface, and which has the coolest? Choose one answer in each column.",
    "columns": [
     {
      "q": "Hottest surface",
      "options": [
       {
-       "t": "Star A",
+       "t": "The {ca} star",
        "ok": false,
-       "why": "Star A's colour is in the middle of these three on the colour scale, so it is neither the hottest nor the coolest."
+       "why": "Its colour is in the middle of these three on the colour scale, so it is neither the hottest nor the coolest."
       },
       {
-       "t": "Star B",
+       "t": "The {cb} star",
        "ok": false,
-       "why": "Star B's colour is the nearest of the three to red, so it is the coolest, not the hottest."
+       "why": "Its colour is the nearest of the three to red, so it is the coolest, not the hottest."
       },
       {
-       "t": "Star C",
+       "t": "The {cc} star",
        "ok": true,
        "why": ""
       }
@@ -15833,19 +15834,19 @@
      "q": "Coolest surface",
      "options": [
       {
-       "t": "Star A",
+       "t": "The {ca} star",
        "ok": false,
-       "why": "Star A's colour is in the middle of these three on the colour scale, so it is neither the hottest nor the coolest."
+       "why": "Its colour is in the middle of these three on the colour scale, so it is neither the hottest nor the coolest."
       },
       {
-       "t": "Star B",
+       "t": "The {cb} star",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Star C",
+       "t": "The {cc} star",
        "ok": false,
-       "why": "Star C's colour is the nearest of the three to blue, so it is the hottest, not the coolest."
+       "why": "Its colour is the nearest of the three to blue, so it is the hottest, not the coolest."
       }
      ]
     }
@@ -17686,14 +17687,14 @@
        "why": "The gas falls inwards, closer together, so its gravitational store goes down, like a ball falling."
       },
       {
-       "t": "Decreases",
-       "ok": true,
-       "why": ""
-      },
-      {
        "t": "Stays the same",
        "ok": false,
        "why": "The gas moves closer together, so its gravitational store changes: it goes down."
+      },
+      {
+       "t": "Decreases",
+       "ok": true,
+       "why": ""
       }
      ]
     },
@@ -17706,14 +17707,14 @@
        "why": ""
       },
       {
-       "t": "Decreases",
-       "ok": false,
-       "why": "Energy from the gravitational store goes to the thermal store: the gas gets hotter."
-      },
-      {
        "t": "Stays the same",
        "ok": false,
        "why": "The falling gas speeds up and its particles collide, so it gets hotter: its thermal store goes up."
+      },
+      {
+       "t": "Decreases",
+       "ok": false,
+       "why": "Energy from the gravitational store goes to the thermal store: the gas gets hotter."
       }
      ]
     },
@@ -17726,14 +17727,14 @@
        "why": "Nothing adds to the nuclear store. No nuclei are joining yet."
       },
       {
-       "t": "Decreases",
-       "ok": false,
-       "why": "The nuclear store only goes down when fusion releases energy, and fusion hasn't started yet."
-      },
-      {
        "t": "Stays the same",
        "ok": true,
        "why": ""
+      },
+      {
+       "t": "Decreases",
+       "ok": false,
+       "why": "The nuclear store only goes down when fusion releases energy, and fusion hasn't started yet."
       }
      ]
     }
@@ -17749,6 +17750,7 @@
     "S65-05",
     "S65-14"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -17963,14 +17965,14 @@
        "why": "The outer layers expand and cool, so the surface gets cooler and looks red."
       },
       {
-       "t": "Decreases",
-       "ok": true,
-       "why": ""
-      },
-      {
        "t": "Stays the same",
        "ok": false,
        "why": "The outer layers expand and cool, so the surface temperature goes down."
+      },
+      {
+       "t": "Decreases",
+       "ok": true,
+       "why": ""
       }
      ]
     },
@@ -17983,14 +17985,14 @@
        "why": ""
       },
       {
-       "t": "Decreases",
-       "ok": false,
-       "why": "The surface is cooler, but it is so much larger that the star gives out far more light."
-      },
-      {
        "t": "Stays the same",
        "ok": false,
        "why": "The star becomes hugely larger, so it gives out far more light."
+      },
+      {
+       "t": "Decreases",
+       "ok": false,
+       "why": "The surface is cooler, but it is so much larger that the star gives out far more light."
       }
      ]
     }
@@ -18005,6 +18007,7 @@
     "S65-10",
     "S65-02"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -18573,9 +18576,9 @@
      "q": "Surface temperature",
      "options": [
       {
-       "t": "Hotter",
-       "ok": true,
-       "why": ""
+       "t": "Cooler",
+       "ok": false,
+       "why": "A white dwarf has no fusion, but it is the very hot core of the old star. It starts much hotter than the Sun's surface is now, which is why it looks white."
       },
       {
        "t": "About the same",
@@ -18583,9 +18586,9 @@
        "why": "The Sun is yellow now. A new white dwarf is white, the colour of a hotter surface."
       },
       {
-       "t": "Cooler",
-       "ok": false,
-       "why": "A white dwarf has no fusion, but it is the very hot core of the old star. It starts much hotter than the Sun's surface is now, which is why it looks white."
+       "t": "Hotter",
+       "ok": true,
+       "why": ""
       }
      ]
     }
@@ -18594,6 +18597,7 @@
    "key_terms": [
     "white dwarf"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
@@ -19299,10 +19303,10 @@
    "spec": "P8.10",
    "type": "columns",
    "level": 2,
-   "stem": "Star A, {a}, has about the same mass as the Sun. Star B, {b}, has many times the mass of the Sun. What will each star be at the very end of its life? Choose one answer in each column.",
+   "stem": "{a} has about the same mass as the Sun. {b} has many times the mass of the Sun. What will each star be at the very end of its life? Choose one answer in each column.",
    "columns": [
     {
-     "q": "Star A",
+     "q": "{a}",
      "options": [
       {
        "t": "A white dwarf",
@@ -19312,7 +19316,7 @@
       {
        "t": "A neutron star or a black hole",
        "ok": false,
-       "why": "These are left by supernovae of stars much more massive than the Sun. Star A has about the Sun's mass."
+       "why": "These are left by supernovae of stars much more massive than the Sun. {a} has about the Sun's mass."
       },
       {
        "t": "A red giant",
@@ -19327,7 +19331,7 @@
      ]
     },
     {
-     "q": "Star B",
+     "q": "{b}",
      "options": [
       {
        "t": "A white dwarf",
@@ -19366,7 +19370,7 @@
    ],
    "variants": [
     {
-     "a": "Alpha Centauri A",
+     "a": "51 Pegasi",
      "b": "Betelgeuse"
     },
     {
@@ -19374,7 +19378,7 @@
      "b": "Antares"
     },
     {
-     "a": "Alpha Centauri B",
+     "a": "18 Scorpii",
      "b": "Rigel"
     }
    ],
@@ -20583,8 +20587,8 @@
      "b": "Y"
     },
     {
-     "a": "B",
-     "b": "A"
+     "a": "Z",
+     "b": "X"
     }
    ],
    "use": [
@@ -20640,8 +20644,8 @@
      "mb": "+2"
     },
     {
-     "a": "A",
-     "b": "B",
+     "a": "Z",
+     "b": "X",
      "ma": "−1",
      "mb": "+5"
     },
@@ -20761,11 +20765,11 @@
    "spec": "P8.11",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. Star A has an absolute magnitude of −3. Star B has an absolute magnitude of +6. A student compares them.",
+   "stem": "Spot the error. Star P has an absolute magnitude of −3 and star Q has an absolute magnitude of +6. A student compares them.",
    "lines": [
     "Absolute magnitude is how bright a star would look from a standard distance.",
     "The larger the absolute magnitude, the brighter the star.",
-    "So star B gives out more light than star A."
+    "So star Q gives out more light than star P."
    ],
    "wrong": 1,
    "fix": {
@@ -20793,7 +20797,7 @@
      }
     ]
    },
-   "feedback": "Line 2 has the scale backwards: the lower (more negative) the absolute magnitude, the brighter the star. So star A, at −3, gives out more light than star B, at +6.",
+   "feedback": "Line 2 has the scale backwards: the lower (more negative) the absolute magnitude, the brighter the star. So star P, at −3, gives out more light than star Q, at +6.",
    "key_terms": [
     "absolute magnitude",
     "brightness"
@@ -24423,7 +24427,7 @@
    "spec": "P8.16",
    "type": "twotier",
    "level": 3,
-   "stem": "Galaxy A: a hydrogen line with a reference wavelength of 656 nm is red-shifted by {da} nm. Galaxy B: a hydrogen line with a reference wavelength of 486 nm is red-shifted by {db} nm.",
+   "stem": "Galaxy X: a hydrogen line with a reference wavelength of 656 nm is red-shifted by {da} nm. Galaxy Y: a hydrogen line with a reference wavelength of 486 nm is red-shifted by {db} nm.",
    "tier1": {
     "q": "Which galaxy is moving away faster?",
     "options": [
@@ -24433,14 +24437,14 @@
       "why": ""
      },
      {
-      "t": "A is faster",
+      "t": "X is faster",
       "ok": false,
-      "why": "A's change in wavelength is bigger, but so is its reference wavelength. Δλ ÷ λ₀ is the same for both."
+      "why": "X's change in wavelength is bigger, but so is its reference wavelength. Δλ ÷ λ₀ is the same for both."
      },
      {
-      "t": "B is faster",
+      "t": "Y is faster",
       "ok": false,
-      "why": "B's line has a shorter wavelength, but Δλ ÷ λ₀ is the same for both, so the speeds are equal."
+      "why": "Y's line has a shorter wavelength, but Δλ ÷ λ₀ is the same for both, so the speeds are equal."
      }
     ]
    },
@@ -24454,26 +24458,26 @@
       "sup": "Same speed"
      },
      {
-      "t": "A's line has the larger change in wavelength.",
+      "t": "X's line has the larger change in wavelength.",
       "ok": false,
       "why": "Speed depends on Δλ ÷ λ₀, not on Δλ alone.",
-      "sup": "A is faster"
+      "sup": "X is faster"
      },
      {
-      "t": "A's light has the longer wavelength.",
+      "t": "X's light has the longer wavelength.",
       "ok": false,
       "why": "Speed depends on the fraction Δλ ÷ λ₀, not on the wavelength itself.",
-      "sup": "A is faster"
+      "sup": "X is faster"
      },
      {
-      "t": "B's line is shifted by a smaller amount.",
+      "t": "Y's line is shifted by a smaller amount.",
       "ok": false,
       "why": "Speed depends on the fraction Δλ ÷ λ₀, not on the change alone.",
-      "sup": "B is faster"
+      "sup": "Y is faster"
      }
     ]
    },
-   "feedback": "Δλ ÷ λ₀ = v ÷ c\nA: {da} ÷ 656 = {z}\nB: {db} ÷ 486 = {z}\nThe fractions are equal, so the galaxies move away at the same speed.",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c\nX: {da} ÷ 656 = {z}\nY: {db} ÷ 486 = {z}\nThe fractions are equal, so the galaxies move away at the same speed.",
    "key_terms": [
     "red-shift",
     "reference wavelength"
@@ -24918,8 +24922,8 @@
      "nf": "ten"
     },
     {
-     "f": "B",
-     "n": "A",
+     "f": "R",
+     "n": "P",
      "nf": "five"
     }
    ],
@@ -24942,11 +24946,6 @@
      "q": "Its red-shift",
      "options": [
       {
-       "t": "Larger",
-       "ok": true,
-       "why": ""
-      },
-      {
        "t": "Smaller",
        "ok": false,
        "why": "More distant galaxies show larger red-shifts, not smaller."
@@ -24955,17 +24954,17 @@
        "t": "The same",
        "ok": false,
        "why": "Red-shift depends on how fast a galaxy moves away, and more distant galaxies move away faster."
+      },
+      {
+       "t": "Larger",
+       "ok": true,
+       "why": ""
       }
      ]
     },
     {
      "q": "Its speed away from us",
      "options": [
-      {
-       "t": "Faster",
-       "ok": true,
-       "why": ""
-      },
       {
        "t": "Slower",
        "ok": false,
@@ -24975,6 +24974,11 @@
        "t": "The same",
        "ok": false,
        "why": "The further away a galaxy is, the faster it is moving away."
+      },
+      {
+       "t": "Faster",
+       "ok": true,
+       "why": ""
       }
      ]
     }
@@ -24990,6 +24994,7 @@
     "S81-27",
     "S81-28"
    ],
+   "scale": true,
    "variants": [
     {
      "f": "P",
@@ -25000,8 +25005,8 @@
      "n": "X"
     },
     {
-     "f": "B",
-     "n": "A"
+     "f": "R",
+     "n": "P"
     }
    ],
    "use": [
@@ -25154,7 +25159,7 @@
    "spec": "P8.17",
    "type": "numeric",
    "level": 3,
-   "stem": "For galaxies, the change in wavelength of a spectral line is directly proportional to the galaxy's distance from the Earth. In light from a galaxy {d1} million light years away, a line with a reference wavelength of {L0} nm is shifted by {D1} nm. Calculate the shift of the same line for a galaxy {d2} million light years away.",
+   "stem": "The change in wavelength of a spectral line is directly proportional to a galaxy's distance from the Earth. For a galaxy {d1} million light years away, a line with a reference wavelength of {L0} nm is shifted by {D1} nm. Calculate the shift of the same line for a galaxy {d2} million light years away.",
    "unit": {
     "show": "nm"
    },
@@ -25253,7 +25258,7 @@
    "spec": "P8.17",
    "type": "typed",
    "level": 2,
-   "stem": "Galaxy A is twice as far from the Earth as galaxy B, and its light shows a larger red-shift. What does this tell you about how galaxy A is moving, compared with galaxy B?",
+   "stem": "Galaxy X is twice as far from the Earth as galaxy Y, and its light shows a larger red-shift. What does this tell you about how galaxy X is moving, compared with galaxy Y?",
    "answer_hint": "A short phrase",
    "accept": [
     "faster",
@@ -25269,7 +25274,7 @@
     "it is receding faster",
     "twice as fast",
     "moving away twice as fast",
-    "faster than b",
+    "faster than y",
     "greater velocity",
     "higher velocity",
     "quicker",
@@ -25302,7 +25307,7 @@
      "Moving away faster",
      "fastr",
      "it moves away faster",
-     "it's moving away faster than B",
+     "it's moving away faster than Y",
      "higher speed",
      "greater speed away from us",
      "moving away more quickly",
@@ -25316,7 +25321,7 @@
      "it is moving away from us more rapidly",
      "moving away more rapidly",
      "it is receding more rapidly",
-     "it moves away more rapidly than B"
+     "it moves away more rapidly than Y"
     ],
     "wrong": [
      "slower",
@@ -25340,16 +25345,16 @@
     "moving slower": "A larger red-shift means faster movement away, not slower.",
     "moving away slower": "A larger red-shift means faster movement away, not slower.",
     "same speed": "Different red-shifts mean different speeds. The larger red-shift means faster.",
-    "further away": "That is given in the question. Red-shift tells you about movement: A is moving away faster.",
-    "it is further away": "That is given in the question. Red-shift tells you about movement: A is moving away faster.",
-    "it is further": "That is given in the question. Red-shift tells you about movement: A is moving away faster.",
+    "further away": "That is given in the question. Red-shift tells you about movement: X is moving away faster.",
+    "it is further away": "That is given in the question. Red-shift tells you about movement: X is moving away faster.",
+    "it is further": "That is given in the question. Red-shift tells you about movement: X is moving away faster.",
     "moving towards us": "Red-shift means moving away. A larger red-shift means moving away faster.",
     "towards us": "Red-shift means moving away. A larger red-shift means moving away faster.",
-    "closer": "A is further away, and red-shift shows it is moving away faster.",
-    "bigger": "Red-shift tells you about movement, not size: A is moving away faster.",
-    "older": "Red-shift tells you about movement: A is moving away faster.",
-    "hotter": "Red-shift tells you about movement, not temperature: A is moving away faster.",
-    "red": "Say how it is moving: away from us, faster than B."
+    "closer": "X is further away, and red-shift shows it is moving away faster.",
+    "bigger": "Red-shift tells you about movement, not size: X is moving away faster.",
+    "older": "Red-shift tells you about movement: X is moving away faster.",
+    "hotter": "Red-shift tells you about movement, not temperature: X is moving away faster.",
+    "red": "Say how it is moving: away from us, faster than Y."
    },
    "not_with": [
     "S81-21",
@@ -25556,14 +25561,14 @@
        "why": ""
       },
       {
-       "t": "Decreased",
-       "ok": false,
-       "why": "The universe has been expanding since the Big Bang, so it is now much bigger."
-      },
-      {
        "t": "Stayed the same",
        "ok": false,
        "why": "The universe has been expanding since the Big Bang: galaxies are still moving apart."
+      },
+      {
+       "t": "Decreased",
+       "ok": false,
+       "why": "The universe has been expanding since the Big Bang, so it is now much bigger."
       }
      ]
     },
@@ -25576,14 +25581,14 @@
        "why": "As the universe expanded, it cooled. It started extremely hot."
       },
       {
-       "t": "Decreased",
-       "ok": true,
-       "why": ""
-      },
-      {
        "t": "Stayed the same",
        "ok": false,
        "why": "The universe began extremely hot and has cooled as it expanded."
+      },
+      {
+       "t": "Decreased",
+       "ok": true,
+       "why": ""
       }
      ]
     }
@@ -25600,6 +25605,7 @@
     "S82-06",
     "S82-62"
    ],
+   "scale": true,
    "variants": [
     {
      "st": "Since the Big Bang, how have the size and the temperature of the universe changed? Choose one answer in each column."

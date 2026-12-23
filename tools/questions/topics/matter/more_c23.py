@@ -1,15 +1,15 @@
 # Added 23 Dec after ChatGPT's coverage check: points that couldn't fill their share of a check.
-twotier("S77-51", "P5.12", 2, "Blocks A and B have the same mass. Each is given the same amount of energy. Block A warms by 5 °C and block B warms by 10 °C.",
+twotier("S77-51", "P5.12", 2, "Blocks X and Y have the same mass. Each is given the same amount of energy. Block X warms by 5 °C and block Y warms by 10 °C.",
         "Which block is made of the material with the greater specific heat capacity?",
-        [o("Block A", True),
-         o("Block B", why="B warmed more, so each °C took less energy. The material needing more energy for each °C, A, has the greater specific heat capacity."),
+        [o("Block X", True),
+         o("Block Y", why="Y warmed more, so each °C took less energy. The material needing more energy for each °C, X, has the greater specific heat capacity."),
          o("Both the same", why="Equal masses given equal energy warmed by different amounts, so the materials differ.")],
         "Why?",
-        [o("Each kilogram needed more energy for each °C rise.", True, sup="Block A"),
-         o("Its temperature rose more for the same energy.", why="A bigger rise for the same energy means each °C took less energy: a smaller specific heat capacity.", sup="Block B"),
-         o("Its particles hold more energy at a higher temperature.", why="Both blocks received the same energy. What matters is how much energy each °C rise takes.", sup="Block B"),
+        [o("Each kilogram needed more energy for each °C rise.", True, sup="Block X"),
+         o("Its temperature rose more for the same energy.", why="A bigger rise for the same energy means each °C took less energy: a smaller specific heat capacity.", sup="Block Y"),
+         o("Its particles hold more energy at a higher temperature.", why="Both blocks received the same energy. What matters is how much energy each °C rise takes.", sup="Block Y"),
          o("Equal masses given equal energy store it equally.", why="They store the same energy, but their temperatures rose by different amounts, so the materials differ.", sup="Both the same")],
-        "Specific heat capacity is the energy needed to raise 1 kg by 1 °C. Block A rose by only 5 °C for the same energy and mass, so each °C took twice as much energy: A's material has the greater specific heat capacity.",
+        "Specific heat capacity is the energy needed to raise 1 kg by 1 °C. Block X rose by only 5 °C for the same energy and mass, so each °C took twice as much energy: X's material has the greater specific heat capacity.",
         ["specific heat capacity"])
 
 mcq("S77-52", "P5.12", 2, "A student says that a 2 kg block of copper has a greater specific heat capacity than a 1 kg block of copper. Why is the student wrong?",

@@ -150,7 +150,7 @@ typed("S26-09", "P3.12", 1, "{dev} Name the part of the electromagnetic spectrum
       variants=[{"dev": "A patio heater warms people sitting outside a café."}, {"dev": "An electric grill cooks the top of a slice of toast."},
                 {"dev": "An electric bar heater warms a cold room."}])
 
-mcq("S26-10", "P3.12", 2, "In a fluorescent lamp, the gas inside the tube gives out electromagnetic waves that are absorbed by a coating on the inside of the glass. The coating then gives out visible light. Which waves does the gas give out?",
+mcq("S26-10", "P3.12", 2, "In a fluorescent lamp, the gas in the tube gives out electromagnetic waves. A coating on the glass absorbs them and gives out visible light. Which waves does the gas give out?",
     [o("Ultraviolet", True),
      o("Infrared", why="Mixing up infrared and ultraviolet is a common exam mistake. The gas gives out ultraviolet, and the coating changes it into visible light."),
      o("Visible light", why="Visible light is what the coating gives out, not what it absorbs. The gas gives out ultraviolet."),

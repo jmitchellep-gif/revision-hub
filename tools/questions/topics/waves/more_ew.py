@@ -64,35 +64,35 @@ numeric("S73-24", "P3.24", 2, "A loudspeaker plays a note from a signal generato
         tol=dict(abs=1), not_with=["S73-09", "S73-63"])
 
 # ---------------- P3.25 practical: speed of sound in air ----------------
-cols("S73-25", "P3.25", 3, "Two students measure the speed of sound across a field. The student with the stopwatch starts it at the right moment, but her reaction time delays her when she hears the bang. Choose one answer in each column.",
+cols("S73-25", "P3.25", 3, "Two students measure the speed of sound across a field. The student timing starts the stopwatch at the right moment, but her reaction time makes her stop it late. Choose one answer in each column.",
      [("The times she records are", [
          o("Too long", True),
-         o("Too short", why="A slow reaction stops the stopwatch after the sound has arrived, which adds time; it cannot take time away."),
-         o("Not affected", why="Her reaction time is added to every reading, so each one is longer than the true time.")]),
+         o("Not affected", why="Her reaction time is added to every reading, so each one is longer than the true time."),
+         o("Too short", why="A slow reaction stops the stopwatch after the sound has arrived, which adds time; it cannot take time away.")]),
       ("The speed she calculates is", [
-          o("Too low", True),
           o("Too high", why="A longer time goes on the bottom of distance ÷ time, so the speed comes out lower, not higher."),
-          o("Not affected", why="The times are wrong, so the speed worked out from them is wrong too: a time that is too long gives a speed that is too low.")])],
+          o("Not affected", why="The times are wrong, so the speed worked out from them is wrong too: a time that is too long gives a speed that is too low."),
+          o("Too low", True)])],
      "Her reaction time is added to every time she records, so each one is too long. Speed = distance ÷ time, so a time that is too long gives a speed that is too low. A larger distance makes this delay a smaller part of the time.",
-     ["reaction time", "speed of sound", "accuracy"])
+     ["reaction time", "speed of sound", "accuracy"], scale=True)
 
-twotier("S73-26", "P3.25", 3, "Two students, A and B, measure the speed of sound across a field. A steady wind blows from A towards B. Student A makes the bang and student B times it.",
+twotier("S73-26", "P3.25", 3, "Two students measure the speed of sound across a field. One makes a bang and the other times it. A steady wind blows from the bang towards the timer.",
         "Compared with the speed of sound in still air, the speed they measure is",
         [o("Higher", True),
-         o("Lower", why="The wind blows from A to B, the same way as the sound, so it helps the sound along."),
-         o("The same", why="Sound travels through the air, and here the air itself is moving towards B, so the sound covers the ground faster.")],
+         o("The same", why="Sound travels through the air, and here the air itself is moving towards the timer, so the sound covers the ground faster."),
+         o("Lower", why="The wind blows the same way as the sound, so it helps the sound along.")],
         "Why?",
-        [o("The moving air carries the sound along towards B.", True, sup="Higher"),
-         o("The wind makes the bang louder, so it travels faster.", why="Loudness doesn't change the speed of sound. The air the sound travels through is moving towards B.", sup="Higher"),
-         o("The wind blows against the sound and holds it back.", why="The wind blows from A to B, the same way as the sound, so it carries the sound along.", sup="Lower"),
-         o("Sound has a fixed speed, whatever the air is doing.", why="Sound has a fixed speed through the air, but here the air is itself moving towards B.", sup="The same")],
-        "Sound travels through the air, so air moving from A to B carries the sound to B sooner and the measured speed is too high. Choose a calm day, or time the sound both ways and take the mean.",
-        ["speed of sound", "control variable", "wind"])
+        [o("The moving air carries the sound along towards the timer.", True, sup="Higher"),
+         o("The wind makes the bang louder, so it travels faster.", why="Loudness doesn't change the speed of sound. The air the sound travels through is moving towards the timer.", sup="Higher"),
+         o("The wind blows against the sound and holds it back.", why="The wind blows the same way as the sound, so it carries the sound along.", sup="Lower"),
+         o("Sound has a fixed speed, whatever the air is doing.", why="Sound has a fixed speed through the air, but here the air is itself moving towards the timer.", sup="The same")],
+        "Sound travels through the air, so air moving towards the timer carries the sound there sooner and the measured speed is too high. Choose a calm day, or time the sound both ways and take the mean.",
+        ["speed of sound", "control variable", "wind"], scale=True)
 
 v = []
 for f, cm in [(1500, 22.4), (1200, 28.8), (2000, 16.6), (800, 41.5), (2500, 13.4), (1000, 34.6)]:
     v.append({"f": f, "cm": cm, "answer": r6(f * cm / 100)})
-numeric("S73-27", "P3.25", 3, "A loudspeaker plays a steady {f} Hz note. Two microphones in line with it are connected to an oscilloscope, which shows a trace from each. Microphone 2 starts beside microphone 1 and is moved slowly away from it, until the two traces line up again, peak above peak, for the first time. The microphones are now one wavelength apart. It has moved {cm} cm. Calculate the speed of sound.", "m/s", v,
+numeric("S73-27", "P3.25", 3, "A loudspeaker plays a steady {f} Hz note. Two microphones in line with it each show a trace on an oscilloscope. Microphone 2 starts beside microphone 1 and is moved slowly away until the traces first line up again, peak above peak. The microphones are now one wavelength apart: microphone 2 has moved {cm} cm. Calculate the speed of sound.", "m/s", v,
         "When the traces first line up again, peak above peak, the microphones are one wavelength apart. Change cm to m (÷ 100), then wave speed = frequency × wavelength.",
         ["speed of sound", "wavelength", "oscilloscope"], wrong_from=["f*cm", "f/(cm/100)", "f*cm/200", "f*cm/50"])
 work("S73-27", "When the traces first line up again, peak above peak, the microphones are one wavelength apart. Change cm to m first: divide by 100.\n"

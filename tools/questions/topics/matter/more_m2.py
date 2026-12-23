@@ -27,8 +27,8 @@ for p1, p2 in [(100, 138), (95, 131), (110, 152), (104, 144), (120, 165), (105, 
     n = p1 / r
     v.append({"p1": p1, "p2": p2, "answer": round(-p1 * 100 / (p2 - p1), 6), "r": "%g" % r, "n": "%d" % round(n), "ans": _m(-round(n))})
 numeric("S42-22", "P5.16", 3,
-        "A student heats a sealed flask of air and measures its pressure. The volume stays the same. At 0 °C the pressure is {p1} kPa; at 100 °C it is {p2} kPa. "
-        "Her graph of pressure against temperature in °C is a straight line. Use her results to estimate the temperature, in °C, at which the pressure of the air would fall to zero.",
+        "A sealed flask of air is heated. Its volume stays the same. At 0 °C its pressure is {p1} kPa; at 100 °C it is {p2} kPa. "
+        "A graph of pressure against temperature in °C is a straight line. Use these results to estimate the temperature, in °C, at which the pressure would be zero.",
         "°C", v,
         "Find how much the pressure changes for each degree. Dividing {p1} kPa by this gives how many degrees below 0 °C the pressure reaches zero.\n"
         "Change per °C = ({p2} − {p1}) ÷ 100\nChange per °C = {r} kPa\nDegrees below 0 °C = {p1} ÷ {r}\nDegrees below 0 °C = {n}\nT = 0 − {n}\nT = {ans} °C\n"
@@ -38,8 +38,8 @@ numeric("S42-22", "P5.16", 3,
         not_with=["S42-04", "S42-05"])
 
 mcq("S42-23", "P5.16", 2,
-    "Two sealed flasks of the same volume are filled, one with helium and one with oxygen, at different pressures. Each flask is cooled and its pressure measured at several temperatures. "
-    "Both graphs of pressure against temperature in °C are straight lines, but the helium line is steeper. Both lines are extended back to zero pressure. Where do they meet the temperature axis?",
+    "One sealed flask holds helium and another holds oxygen, at different pressures. For each, a graph of pressure against temperature in °C is a straight line. "
+    "The helium line is steeper. Both lines are extended back to zero pressure. Where do they meet the temperature axis?",
     [o("In the same place for helium and oxygen", True),
      o("At a higher temperature for the steeper line", why="A steeper line does fall faster, but it starts from a higher pressure. Both lines reach zero pressure at the same temperature, absolute zero."),
      o("At each gas's own freezing point", why="Absolute zero isn't a freezing point: substances freeze at many different temperatures. Every gas's line meets the axis at the same temperature."),
@@ -52,8 +52,8 @@ v = []
 for t, T in [(0, 360), (5, 280), (10, 220), (15, 170), (20, 130), (30, 90)]:
     v.append({"t": t, "T": T, "when": "at the start" if t == 0 else "after %d minutes" % t, "as": _m(T - 273), "answer": T - 273})
 numeric("S42-24", "P5.17", 2,
-        "A sealed flask of gas is cooled in a bath of liquid nitrogen. A temperature probe records the temperature of the gas. The graph shows its temperature, in kelvin, against time. "
-        "Use the graph to find the temperature of the gas, in °C, {when}.",
+        "A sealed flask of gas is cooled in liquid nitrogen. The graph shows the temperature of the gas, in kelvin, against time. "
+        "What is its temperature, in °C, {when}?",
         "°C", v,
         "Read the temperature in kelvin from the graph, then subtract 273 to change it to °C.\nT = {T} − 273\nT = {as} °C",
         ["kelvin", "Celsius"], wrong_from=["T", "T+273", "273-T"], tol=dict(abs=5),
@@ -144,25 +144,25 @@ spot("S43-22", "P5.18", 2, "A sealed glass bottle of air cools overnight. A stud
     ["kinetic energy", "average speed", "pressure"], not_with=["S43-02", "S43-07"])
 
 _DIST = dict(kind="line", xlabel="speed in m/s", ylabel="relative number of molecules", xmax=1600, ymax=12, xstep=200, ystep=2,
-             lines=[dict(label="A", pts=[[0, 0], [50, 0.37], [100, 1.42], [150, 2.98], [200, 4.8], [250, 6.61], [300, 8.15], [350, 9.25], [400, 9.78], [450, 9.75],
+             lines=[dict(label="P", pts=[[0, 0], [50, 0.37], [100, 1.42], [150, 2.98], [200, 4.8], [250, 6.61], [300, 8.15], [350, 9.25], [400, 9.78], [450, 9.75],
                                          [500, 9.22], [550, 8.31], [600, 7.16], [650, 5.91], [700, 4.7], [750, 3.59], [800, 2.64], [850, 1.88], [900, 1.29],
                                          [950, 0.85], [1000, 0.55], [1100, 0.2], [1200, 0.07], [1300, 0.02], [1400, 0], [1600, 0]]),
-                    dict(label="B", pts=[[0, 0], [50, 0.13], [100, 0.52], [150, 1.12], [200, 1.9], [250, 2.78], [300, 3.71], [350, 4.61], [400, 5.42], [450, 6.09],
+                    dict(label="Q", pts=[[0, 0], [50, 0.13], [100, 0.52], [150, 1.12], [200, 1.9], [250, 2.78], [300, 3.71], [350, 4.61], [400, 5.42], [450, 6.09],
                                          [500, 6.58], [550, 6.87], [600, 6.96], [650, 6.85], [700, 6.57], [750, 6.15], [800, 5.63], [850, 5.04], [900, 4.42],
                                          [950, 3.8], [1000, 3.2], [1050, 2.65], [1100, 2.15], [1150, 1.71], [1200, 1.34], [1250, 1.03], [1300, 0.78],
                                          [1350, 0.58], [1400, 0.42], [1450, 0.3], [1500, 0.22], [1550, 0.15], [1600, 0.1]])])
 twotier("S43-23", "P5.18", 3,
-        "The graph shows how many molecules of a gas have each speed. Lines A and B are for the same sample of gas at two different temperatures.",
+        "The graph shows how many molecules of a gas have each speed. Lines P and Q are for the same sample of gas at two different temperatures.",
         "Which line is for the higher temperature?",
-        [o("B", True),
-         o("A", why="A has the higher peak, but that only means more molecules share speeds close to its most common speed. B's peak is at a higher speed."),
-         o("Neither: the temperatures are the same", why="The lines are different shapes, so the speeds are different. B's peak is at a higher speed, so B is hotter.")],
+        [o("Line Q", True),
+         o("Line P", why="P has the higher peak, but that only means more molecules share speeds close to its most common speed. Q's peak is at a higher speed."),
+         o("Neither: the temperatures are the same", why="The lines are different shapes, so the speeds are different. Q's peak is at a higher speed, so Q is hotter.")],
         "Why?",
-        [o("Its peak is at a higher speed, so its molecules are faster on average.", True, sup="B"),
-         o("Its peak is higher, so more of its molecules are moving.", why="Every molecule in both gases is moving. A higher peak only means more molecules have speeds close to the most common one.", sup="A"),
-         o("Its line reaches higher speeds, so every one of its molecules is faster.", why="Not every molecule: B still has some slow molecules. It is the average speed that is higher.", sup="B"),
-         o("Both lines cover the same area, so the average speeds are the same.", why="The same area means the same number of molecules. The average speeds differ: B's peak is at a higher speed.", sup="Neither: the temperatures are the same")],
-        "At a higher temperature the molecules have more kinetic energy on average, so the whole spread of speeds shifts to higher speeds. B's peak is at a higher speed, so B is hotter. Some molecules are still slow, so it is the average speed that rises.",
+        [o("Its peak is at a higher speed, so its molecules are faster on average.", True, sup="Line Q"),
+         o("Its peak is higher, so more of its molecules are moving.", why="Every molecule in both gases is moving. A higher peak only means more molecules have speeds close to the most common one.", sup="Line P"),
+         o("Its line reaches higher speeds, so every one of its molecules is faster.", why="Not every molecule: Q still has some slow molecules. It is the average speed that is higher.", sup="Line Q"),
+         o("Both lines cover the same area, so the average speeds are the same.", why="The same area means the same number of molecules. The average speeds differ: Q's peak is at a higher speed.", sup="Neither: the temperatures are the same")],
+        "At a higher temperature the molecules have more kinetic energy on average, so the whole spread of speeds shifts to higher speeds. Q's peak is at a higher speed, so Q is hotter. Some molecules are still slow, so it is the average speed that rises.",
         ["average speed", "temperature", "kinetic energy"], not_with=["S43-05"], graph=_DIST)
 
 mcq("S43-24", "P5.18", 1, "Which of these would make the air molecules in a closed room move faster on average?",
@@ -173,19 +173,19 @@ mcq("S43-24", "P5.18", 1, "Which of these would make the air molecules in a clos
     "The average speed of air molecules depends on the temperature. Heating gives the molecules more kinetic energy, so they move faster on average. Making the air flow or adding more air doesn't change the temperature.",
     ["average speed", "temperature", "kinetic energy"], not_with=["S43-09"])
 
-v = [{"ta": "290 K", "tb": "20 °C", "k": "Flask B", "d1": "Flask A", "d2": "The same in both", "tbk": "293 K",
+v = [{"ta": "290 K", "tb": "20 °C", "k": "Flask Y", "d1": "Flask X", "d2": "The same in both", "tbk": "293 K",
       "w1": "290 is the bigger number, but 20 °C is 293 K, which is hotter than 290 K.", "w2": "20 °C is 293 K, not 290 K, so the flasks are at different temperatures."},
-     {"ta": "250 K", "tb": "−20 °C", "k": "Flask B", "d1": "Flask A", "d2": "The same in both", "tbk": "253 K",
+     {"ta": "250 K", "tb": "−20 °C", "k": "Flask Y", "d1": "Flask X", "d2": "The same in both", "tbk": "253 K",
       "w1": "−20 °C is 253 K, which is hotter than 250 K.", "w2": "−20 °C is 253 K, not 250 K, so the flasks are at different temperatures."},
-     {"ta": "350 K", "tb": "80 °C", "k": "Flask B", "d1": "Flask A", "d2": "The same in both", "tbk": "353 K",
+     {"ta": "350 K", "tb": "80 °C", "k": "Flask Y", "d1": "Flask X", "d2": "The same in both", "tbk": "353 K",
       "w1": "350 is the bigger number, but 80 °C is 353 K, which is hotter than 350 K.", "w2": "80 °C is 353 K, not 350 K, so the flasks are at different temperatures."},
-     {"ta": "300 K", "tb": "27 °C", "k": "The same in both", "d1": "Flask A", "d2": "Flask B", "tbk": "300 K",
-      "w1": "The bigger number is not the hotter flask: 27 °C is 27 + 273 = 300 K, the same as flask A.", "w2": "27 °C is 27 + 273 = 300 K, the same temperature as flask A, so neither is faster."},
-     {"ta": "310 K", "tb": "30 °C", "k": "Flask A", "d1": "Flask B", "d2": "The same in both", "tbk": "303 K",
+     {"ta": "300 K", "tb": "27 °C", "k": "The same in both", "d1": "Flask X", "d2": "Flask Y", "tbk": "300 K",
+      "w1": "The bigger number is not the hotter flask: 27 °C is 27 + 273 = 300 K, the same as flask X.", "w2": "27 °C is 27 + 273 = 300 K, the same temperature as flask X, so neither is faster."},
+     {"ta": "310 K", "tb": "30 °C", "k": "Flask X", "d1": "Flask Y", "d2": "The same in both", "tbk": "303 K",
       "w1": "30 °C is 303 K, which is colder than 310 K.", "w2": "30 °C is 303 K, not 310 K, so the flasks are at different temperatures."},
-     {"ta": "373 K", "tb": "100 °C", "k": "The same in both", "d1": "Flask A", "d2": "Flask B", "tbk": "373 K",
-      "w1": "The bigger number is not the hotter flask: 100 °C is 100 + 273 = 373 K, the same as flask A.", "w2": "100 °C is 100 + 273 = 373 K, the same temperature as flask A, so neither is faster."}]
-mcq("S43-25", "P5.18", 2, "Two sealed flasks hold the same gas. Flask A is at {ta}. Flask B is at {tb}. In which flask do the molecules move faster on average?",
+     {"ta": "373 K", "tb": "100 °C", "k": "The same in both", "d1": "Flask X", "d2": "Flask Y", "tbk": "373 K",
+      "w1": "The bigger number is not the hotter flask: 100 °C is 100 + 273 = 373 K, the same as flask X.", "w2": "100 °C is 100 + 273 = 373 K, the same temperature as flask X, so neither is faster."}]
+mcq("S43-25", "P5.18", 2, "Two sealed flasks hold the same gas. Flask X is at {ta}. Flask Y is at {tb}. In which flask do the molecules move faster on average?",
     [o("{k}", True), o("{d1}", why="{w1}"), o("{d2}", why="{w2}"),
      o("You can't tell, as the scales differ", why="Change one temperature to the other scale: {tb} is {tbk}. Then compare.")],
     "Put both temperatures on one scale: {tb} = {tbk}. The hotter gas has the higher average kinetic energy, so its molecules move faster on average.",
@@ -193,7 +193,7 @@ mcq("S43-25", "P5.18", 2, "Two sealed flasks hold the same gas. Flask A is at {t
 
 # ---------------- P5.19 kelvin temperature proportional to average kinetic energy ----------------
 mcq("S43-26", "P5.19", 2,
-    "Air is a mixture of nitrogen and oxygen at the same temperature. An oxygen molecule has slightly more mass than a nitrogen molecule. How does the average kinetic energy of the oxygen molecules compare with that of the nitrogen molecules?",
+    "In air, the nitrogen and oxygen are at the same temperature. An oxygen molecule has slightly more mass than a nitrogen molecule. How does the average kinetic energy of the oxygen molecules compare with the nitrogen molecules'?",
     [o("The same, as both gases are at the same temperature", True),
      o("Greater, as each oxygen molecule has more mass", why="Oxygen molecules do have more mass, but they move a little more slowly, so their average kinetic energy is the same. It depends only on the kelvin temperature."),
      o("Greater, as oxygen molecules move faster on average", why="Heavier molecules move a little more slowly at the same temperature, not faster. Their average kinetic energy is the same, because it depends only on the kelvin temperature."),
@@ -238,7 +238,7 @@ multi("S43-29", "P5.19", 3, "A fixed amount of gas in a sealed container is heat
 # =====================================================================
 
 # ---------------- P5.8 heating: temperature rise or change of state ----------------
-twotier("S76-28", "P5.8", 3, "Beaker A holds 1 kg of ice at 0 °C. Beaker B holds 1 kg of water at 0 °C.",
+twotier("S76-28", "P5.8", 3, "One beaker holds 1 kg of ice at 0 °C. Another holds 1 kg of water at 0 °C.",
         "Which stores more energy?",
         [o("The water", True),
          o("The ice", why="The ice has to be given energy to melt into water at 0 °C. So the water stores more energy, even at the same temperature."),

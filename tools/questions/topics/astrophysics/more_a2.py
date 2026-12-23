@@ -169,11 +169,11 @@ cols("S65-32", "P8.9", 2, "One day the Sun will end its life as a white dwarf. W
      [("Size", [o("Much smaller", True),
                 o("About the same", why="A white dwarf is only the core left behind: about the size of the Earth, far smaller than the Sun is now."),
                 o("Much larger", why="The red giant stage is much larger. The white dwarf left after it is only the core: about the size of the Earth.")]),
-      ("Surface temperature", [o("Hotter", True),
+      ("Surface temperature", [o("Cooler", why="A white dwarf has no fusion, but it is the very hot core of the old star. It starts much hotter than the Sun's surface is now, which is why it looks white."),
                                o("About the same", why="The Sun is yellow now. A new white dwarf is white, the colour of a hotter surface."),
-                               o("Cooler", why="A white dwarf has no fusion, but it is the very hot core of the old star. It starts much hotter than the Sun's surface is now, which is why it looks white.")])],
+                               o("Hotter", True)])],
      "A white dwarf is the hot core left behind: about the size of the Earth, with a surface far hotter than the Sun's today. It has no fusion, so it slowly cools over billions of years.",
-     ["white dwarf"])
+     ["white dwarf"], scale=True)
 
 mcq("S65-33", "P8.9", 3, "A white dwarf glows for billions of years. Where does the energy it gives out come from?",
     [o("Its hot core, which is slowly cooling", True),

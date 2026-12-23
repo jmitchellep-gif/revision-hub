@@ -561,16 +561,16 @@ spot("S2-10", "P1.4", 2, "A train travels 4800 m at an average speed of 40 m/s. 
      "Multiply both sides by the time, then divide by 40.\nSpeed = distance ÷ time\n40 = 4800 ÷ time\nTime = 4800 ÷ 40\nTime = 120 s",
      ["average speed", "rearranging"], carried=[3])
 
-twotier("S2-12", "P1.4", 2, "Runner A runs 200 m in 25 s. Runner B runs 300 m in 40 s.",
+twotier("S2-12", "P1.4", 2, "One runner runs 200 m in 25 s. Another runs 300 m in 40 s.",
         "Which runner has the greater average speed?",
-        [o("Runner A", True), o("Runner B", why="B runs further, but takes longer. A: 200 ÷ 25 = 8 m/s. B: 300 ÷ 40 = 7.5 m/s."),
-         o("They have the same average speed", why="Work out each one: A: 200 ÷ 25 = 8 m/s. B: 300 ÷ 40 = 7.5 m/s.")],
+        [o("The 200 m runner", True), o("The 300 m runner", why="The 300 m runner goes further, but takes longer. 200 ÷ 25 = 8 m/s and 300 ÷ 40 = 7.5 m/s."),
+         o("They have the same average speed", why="Work out each one: 200 ÷ 25 = 8 m/s and 300 ÷ 40 = 7.5 m/s.")],
         "Why?",
-        [o("A covers more metres per second on average.", True, sup="Runner A"),
-         o("B covers more distance in total, over the whole run.", why="Total distance isn't speed: B also takes longer. On average A covers 8 m each second, B 7.5 m.", sup="Runner B"),
-         o("B keeps running for longer.", why="Running for longer doesn't make a runner faster. Speed is the distance covered each second.", sup="Runner B"),
-         o("Both run for less than a minute.", why="The times are different (25 s and 40 s), and so are the distances. Work out distance ÷ time for each.", sup="They have the same average speed")],
-        "Average speed = distance ÷ time.\nA: 200 ÷ 25 = 8 m/s\nB: 300 ÷ 40 = 7.5 m/s\nOn average, A covers more distance per second.",
+        [o("This runner covers more metres per second on average.", True, sup="The 200 m runner"),
+         o("This runner covers more distance in total.", why="Total distance isn't speed: the 300 m runner also takes longer. On average the 200 m runner covers 8 m each second, the 300 m runner 7.5 m.", sup="The 300 m runner"),
+         o("This runner keeps running for longer.", why="Running for longer doesn't make a runner faster. Speed is the distance covered each second.", sup="The 300 m runner"),
+         o("This runner and the other both run for under a minute.", why="The times are different (25 s and 40 s), and so are the distances. Work out distance ÷ time for each.", sup="They have the same average speed")],
+        "Average speed = distance ÷ time.\n200 m runner: 200 ÷ 25 = 8 m/s\n300 m runner: 300 ÷ 40 = 7.5 m/s\nOn average, the 200 m runner covers more distance per second.",
         ["average speed"])
 
 v = []
@@ -827,23 +827,23 @@ twotier("S3-09", "P1.3", 2, "The graph shows a car pulling away from traffic lig
         ["gradient", "speed", "distance-time graph"], not_with=["S3-13", "S3-18"],
         graph=G([[t, t * t] for t in range(11)], 10, 2, 100, 20))
 
-cols("S3-10", "P1.3", 2, "The graph shows the motion of two cars, A and B. Choose one answer in each column.",
-     [("Car A", [o("Constant speed", True), o("Speeding up", why="A's line is straight, so its gradient (speed) doesn't change."),
-                 o("Slowing down", why="A's line is straight, so its gradient (speed) doesn't change."), o("Stationary", why="A's distance keeps increasing, so it is moving.")]),
-      ("Car B", [o("Slowing down", True), o("Speeding up", why="B's line gets less steep, so its speed is decreasing."),
-                 o("Constant speed", why="B's line is curved: it gets less steep, so the speed is decreasing."), o("Stationary", why="B's distance keeps increasing until 10 s, so it is moving.")])],
+cols("S3-10", "P1.3", 2, "The graph shows the motion of two cars, P and Q. Choose one answer in each column.",
+     [("Car P", [o("Constant speed", True), o("Speeding up", why="P's line is straight, so its gradient (speed) doesn't change."),
+                 o("Slowing down", why="P's line is straight, so its gradient (speed) doesn't change."), o("Stationary", why="P's distance keeps increasing, so it is moving.")]),
+      ("Car Q", [o("Slowing down", True), o("Speeding up", why="Q's line gets less steep, so its speed is decreasing."),
+                 o("Constant speed", why="Q's line is curved: it gets less steep, so the speed is decreasing."), o("Stationary", why="Q's distance keeps increasing until 10 s, so it is moving.")])],
      "A straight line means constant speed. A curve that gets less steep means the speed is decreasing: the car is slowing down.",
      ["gradient", "speed", "distance-time graph"], not_with=["S3-02", "S3-18"],
-     graph=G([[0, 0], [10, 80]], 10, 2, 100, 20, label="A", pts2=[[t, 20 * t - t * t] for t in range(11)], label2="B"))
+     graph=G([[0, 0], [10, 80]], 10, 2, 100, 20, label="P", pts2=[[t, 20 * t - t * t] for t in range(11)], label2="Q"))
 
-mcq("S3-11", "P1.3", 2, "The graph shows two runners, A and B, running from the same starting line along a straight track. B sets off later than A. What is true at the moment the two lines cross?",
-    [o("A and B have run the same distance.", True),
-     o("A and B are running at the same speed.", why="The lines have different gradients where they cross, so the speeds are different. Crossing means the same distance at the same time."),
-     o("A and B have both stopped running.", why="Stopped would mean horizontal lines. Both lines slope upwards where they cross."),
-     o("B is running more slowly than A.", why="B's line is steeper where they cross, so B is faster. That is how B catches up.")],
+mcq("S3-11", "P1.3", 2, "The graph shows two runners, P and Q, running from the same starting line along a straight track. Q sets off later than P. What is true at the moment the two lines cross?",
+    [o("P and Q have run the same distance.", True),
+     o("P and Q are running at the same speed.", why="The lines have different gradients where they cross, so the speeds are different. Crossing means the same distance at the same time."),
+     o("P and Q have both stopped running.", why="Stopped would mean horizontal lines. Both lines slope upwards where they cross."),
+     o("Q is running more slowly than P.", why="Q's line is steeper where they cross, so Q is faster. That is how Q catches up.")],
     "Where two distance-time lines cross, both have covered the same distance at the same time: one runner draws level with the other. The steeper line is the faster runner.",
     ["distance-time graph", "gradient"],
-    graph=G([[0, 0], [40, 160]], 40, 10, 200, 50, yl="distance from the start in m", label="A", pts2=[[20, 0], [40, 200]], label2="B"))
+    graph=G([[0, 0], [40, 160]], 40, 10, 200, 50, yl="distance from the start in m", label="P", pts2=[[20, 0], [40, 200]], label2="Q"))
 
 typed("S3-12", "P1.3", 1, "Part of a distance-time graph is a horizontal line. What does this show about the object?", "A few words",
       ["stationary", "it is stationary", "at rest", "it is at rest", "not moving", "it is not moving", "its not moving", "it isnt moving", "stopped", "it has stopped",
@@ -1001,18 +1001,18 @@ numeric("S3-20", "P1.3", 1, "The graph shows a runner's journey. How long after 
         ["distance-time graph", "time"], tol=dict(abs=2),
         graph=G([["{x%d}" % i, "{y%d}" % i] for i in range(4)], 60, 10, 300, 50))
 
-twotier("S3-21", "P1.3", 2, "The graph shows two cyclists, A and B, riding along the same road.",
+twotier("S3-21", "P1.3", 2, "The graph shows two cyclists, P and Q, riding along the same road.",
         "Which cyclist is riding faster?",
-        [o("Cyclist A", True), o("Cyclist B", why="B rides further, but over a longer time. A: 200 m in 40 s = 5 m/s. B: 240 m in 60 s = 4 m/s."),
-         o("Both at the same speed", why="The lines have different gradients. A: 5 m/s. B: 4 m/s.")],
+        [o("Cyclist P", True), o("Cyclist Q", why="Q rides further, but over a longer time. P: 200 m in 40 s = 5 m/s. Q: 240 m in 60 s = 4 m/s."),
+         o("Both at the same speed", why="The lines have different gradients. P: 5 m/s. Q: 4 m/s.")],
         "How does the graph show this?",
-        [o("Its line is steeper.", True, sup="Cyclist A"),
-         o("Its line reaches a greater distance.", why="The final distance depends on how long each rides, too. Speed is the gradient: A's line is steeper.", sup="Cyclist B"),
-         o("Its line goes on for a longer time.", why="Riding for longer doesn't mean riding faster. Speed is the gradient: A's line is steeper.", sup="Cyclist B"),
-         o("Both lines are straight.", why="Straight lines show that each speed is constant, not that they are equal. A's line is steeper.", sup="Both at the same speed")],
-        "Speed is the gradient of a distance-time graph. A's line is steeper.\nA: 200 ÷ 40 = 5 m/s\nB: 240 ÷ 60 = 4 m/s",
+        [o("Its line is steeper.", True, sup="Cyclist P"),
+         o("Its line reaches a greater distance.", why="The final distance depends on how long each rides, too. Speed is the gradient: P's line is steeper.", sup="Cyclist Q"),
+         o("Its line goes on for a longer time.", why="Riding for longer doesn't mean riding faster. Speed is the gradient: P's line is steeper.", sup="Cyclist Q"),
+         o("Both lines are straight.", why="Straight lines show that each speed is constant, not that they are equal. P's line is steeper.", sup="Both at the same speed")],
+        "Speed is the gradient of a distance-time graph. P's line is steeper.\nP: 200 ÷ 40 = 5 m/s\nQ: 240 ÷ 60 = 4 m/s",
         ["gradient", "speed", "distance-time graph"],
-        graph=G([[0, 0], [40, 200]], 60, 10, 250, 50, label="A", pts2=[[0, 0], [60, 240]], label2="B"))
+        graph=G([[0, 0], [40, 200]], 60, 10, 250, 50, label="P", pts2=[[0, 0], [60, 240]], label2="Q"))
 
 multi("S3-23", "P1.3", 2, "Which of these statements about distance-time graphs are true? Choose all that apply.",
       [o("A steeper line means a greater speed.", True), o("A horizontal line means the object is stationary.", True),
@@ -1131,15 +1131,15 @@ spot("S3-62", "P1.3", 1, "The graph shows a cyclist's journey. A student describ
      ["gradient", "speed", "distance-time graph"], practice=True,
      graph=G([[0, 0], [60, 300]], 60, 10, 300, 50))
 
-spot("S3-63", "P1.3", 2, "Two runners, A and B, set off together from the same starting line on a straight track. The graph shows their distance-time graphs. A student compares them.",
-     ["Both runners start from the same place at the same time.", "Line A is steeper than line B.", "So runner A has a smaller speed than runner B.", "Runner A's speed is 200 ÷ 40 = 5 m/s."], 2,
-     [o("So runner A has a greater speed than runner B.", True),
-      o("So runner A has the same speed as runner B.", why="The lines have different gradients, so the speeds are different. Both runners reach 200 m, but A gets there sooner: A is faster."),
-      o("So runner A has a greater acceleration than runner B.", why="The gradient of a distance-time graph is the speed, not the acceleration. Both lines are straight, so neither runner is accelerating."),
-      o("So runner A has a smaller acceleration than runner B.", why="The gradient of a distance-time graph is the speed, not the acceleration. Both lines are straight, so neither runner is accelerating.")],
-     "Gradient = speed, so the steeper line is the faster runner.\nA: 200 ÷ 40 = 5 m/s\nB: 200 ÷ 50 = 4 m/s",
+spot("S3-63", "P1.3", 2, "Two runners, P and Q, set off together from the same starting line on a straight track. The distance-time graph shows both runners. A student compares them.",
+     ["Both runners start from the same place at the same time.", "Line P is steeper than line Q.", "So runner P has a smaller speed than runner Q.", "Runner P's speed is 200 ÷ 40 = 5 m/s."], 2,
+     [o("So runner P has a greater speed than runner Q.", True),
+      o("So runner P has the same speed as runner Q.", why="The lines have different gradients, so the speeds are different. Both runners reach 200 m, but P gets there sooner: P is faster."),
+      o("So runner P has a greater acceleration than runner Q.", why="The gradient of a distance-time graph is the speed, not the acceleration. Both lines are straight, so neither runner is accelerating."),
+      o("So runner P has a smaller acceleration than runner Q.", why="The gradient of a distance-time graph is the speed, not the acceleration. Both lines are straight, so neither runner is accelerating.")],
+     "Gradient = speed, so the steeper line is the faster runner.\nP: 200 ÷ 40 = 5 m/s\nQ: 200 ÷ 50 = 4 m/s",
      ["gradient", "speed", "distance-time graph"], practice=True,
-     graph=G([[0, 0], [40, 200]], 50, 10, 250, 50, label="A", pts2=[[0, 0], [50, 200]], label2="B"))
+     graph=G([[0, 0], [40, 200]], 50, 10, 250, 50, label="P", pts2=[[0, 0], [50, 200]], label2="Q"))
 
 spot("S3-64", "P1.3", 2, "The graph shows a ball rolling to a stop along a carpet. A student describes the motion.",
      ["The distance keeps increasing until 10 s.", "The line gets less and less steep.", "So the ball's speed is increasing.", "After 10 s the line is horizontal, so the ball has stopped."], 2,

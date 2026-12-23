@@ -95,7 +95,7 @@ mcq("S28-01", "P3.17", 1, "A ray of light passes from air into a rectangular gla
     "Going from air into glass, light slows down and bends towards the normal, so the angle of refraction is smaller than the angle of incidence.",
     ["refraction", "normal", "angle of incidence"], not_with=["S28-02"])
 
-cols("S28-02", "P3.17", 2, "A ray of light enters one side of a rectangular glass block at an angle of incidence of 30°. It crosses the block and leaves through the opposite side into the air. Describe the ray at each side. Choose one answer in each column.",
+cols("S28-02", "P3.17", 2, "A ray of light enters a rectangular glass block at an angle of incidence of 30°. It crosses the block and leaves through the opposite side. What does the ray do at each side? Choose one answer in each column.",
      [("Where it enters the block", [o("Bends towards the normal", True),
                                      o("Bends away from the normal", why="Going into glass the light slows down, so it bends towards the normal."),
                                      o("Does not change direction", why="It would only go straight on if it travelled along the normal. At 30° it bends.")]),
@@ -126,7 +126,7 @@ mcq("S28-04", "P3.17", 2, "A ray of light passes through a rectangular glass blo
     "With parallel sides, the ray bends towards the normal going in and away by the same amount coming out, so it leaves parallel to the incident ray but shifted sideways.",
     ["refraction", "rectangular block"])
 
-cols("S28-05", "P3.17", 2, "A ray of light enters a semicircular glass block through its curved side, aimed at the centre of the flat side. It then leaves through the flat side into the air at a small angle of incidence. Describe the ray at each side. Choose one answer in each column.",
+cols("S28-05", "P3.17", 2, "A ray of light enters a semicircular glass block through its curved side, aimed at the centre of the flat side. It leaves through the flat side at a small angle of incidence. What does the ray do at each side? Choose one answer in each column.",
      [("At the curved side", [o("Does not change direction", True),
                               o("Bends towards the normal", why="Aimed at the centre, the ray travels along a radius, which is the normal to the curved side. So it doesn't bend there."),
                               o("Bends away from the normal", why="Aimed at the centre, the ray travels along a radius, which is the normal to the curved side. So it doesn't bend there.")]),
@@ -655,7 +655,7 @@ typed("S29-17", "P3.21", 2, "Light inside a glass block meets the boundary with 
 v = []
 for f in [48, 49, 46, 51, 50, 52]:
     v.append(_far({"f": f, "answer": 90 - f, "w1": f, "w2": 180 - f}, ["w1", "w2"]))
-numeric("S29-18", "P3.21", 2, "A student shines a ray into a semicircular glass block through its curved side, aimed at the centre of the flat side. She turns the block until the ray leaving the flat side just travels along it. Inside the block, the ray now makes an angle of {f}° with the flat side. What is the critical angle for the glass?", "°", v,
+numeric("S29-18", "P3.21", 2, "A ray enters a semicircular glass block through its curved side, aimed at the centre of the flat side. The block is turned until the ray that comes out just skims along the flat side. Inside the block, the ray now makes an angle of {f}° with the flat side. What is the critical angle for the glass?", "°", v,
         "The critical angle is an angle of incidence, so it is measured from the normal, not from the flat side. Critical angle = 90° − the angle to the flat side.",
         ["critical angle", "normal", "semicircular block"], wrong_from=["w1", "w2"], not_with=["S29-63"])
 work("S29-18", "The critical angle is an angle of incidence, so it is measured from the normal, not from the flat side. The normal is at 90° to the flat side.\n"
@@ -721,14 +721,14 @@ twotier("S29-21", "P3.22", 3, "Light travels inside a block of {m} with a refrac
                   for m, n, i in [("glass", 1.75, 40), ("glass", 1.56, 45), ("dense glass", 1.90, 35), ("glass", 1.70, 40), ("glass", 1.58, 42)]],
         not_with=["S29-22"])
 
-cols("S29-22", "P3.22", 3, "Material A has a refractive index of 1.30. Material B has a refractive index of 1.70. In each material, light meets the boundary with air at an angle of incidence of 45°. What happens to the light? Choose one answer in each column.",
-     [("In material A", [o("Refracts out into the air", True),
-                         o("Totally internally reflected", why="For A, sin c = 1 ÷ 1.30, so c is 50.3°. 45° is less than this, so the light refracts out."),
-                         o("Travels along the boundary", why="That needs exactly the critical angle. For A, c = 50.3°, not 45°.")]),
-      ("In material B", [o("Totally internally reflected", True),
-                         o("Refracts out into the air", why="For B, sin c = 1 ÷ 1.70, so c is 36.0°. 45° is more than this, so the light is totally internally reflected."),
-                         o("Travels along the boundary", why="That needs exactly the critical angle. For B, c = 36.0°, not 45°.")])],
-     "Find each critical angle with sin c = 1 ÷ n: A 50.3°, B 36.0°. Total internal reflection happens only where 45° is bigger than the critical angle: in B. The larger refractive index gives the smaller critical angle.",
+cols("S29-22", "P3.22", 3, "Material X has a refractive index of 1.30. Material Y has a refractive index of 1.70. In each material, light meets the boundary with air at an angle of incidence of 45°. What happens to the light? Choose one answer in each column.",
+     [("In material X", [o("Refracts out into the air", True),
+                         o("Totally internally reflected", why="For X, sin c = 1 ÷ 1.30, so c is 50.3°. 45° is less than this, so the light refracts out."),
+                         o("Travels along the boundary", why="That needs exactly the critical angle. For X, c = 50.3°, not 45°.")]),
+      ("In material Y", [o("Totally internally reflected", True),
+                         o("Refracts out into the air", why="For Y, sin c = 1 ÷ 1.70, so c is 36.0°. 45° is more than this, so the light is totally internally reflected."),
+                         o("Travels along the boundary", why="That needs exactly the critical angle. For Y, c = 36.0°, not 45°.")])],
+     "Find each critical angle with sin c = 1 ÷ n: X 50.3°, Y 36.0°. Total internal reflection happens only where 45° is bigger than the critical angle: in Y. The larger refractive index gives the smaller critical angle.",
      ["critical angle", "refractive index", "total internal reflection"], not_with=["S29-21", "S29-16", "S29-23"])
 
 twotier("S29-23", "P3.22", 2, "Diamond has a refractive index of 2.42. Glass has a refractive index of 1.50.",

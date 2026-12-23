@@ -392,8 +392,8 @@ for l, r in [("top", "bottom"), ("bottom", "top")]:
         ("It does not turn, as the two forces are equal and opposite",
          "Equal and opposite forces cancel only if they act along the same line. These act at opposite ends of the coil, so together they turn it."),
         ("It moves %s without turning" % LOW[l], "Only one side is pushed %s. The other side is pushed the opposite way, so the coil turns." % LOW[l])]})
-vmcq("S48-17", "P6.13", 2, "You look along the axle of a motor, so you see its coil edge-on, as a line across the page. "
-     "The force on the left-hand side of the coil is {l}. The force on the right-hand side is {r}. Which way does the coil turn, as you see it?",
+vmcq("S48-17", "P6.13", 2, "You look along a motor's axle, so its coil looks like a line across the page. "
+     "The force on the coil's left-hand side is {l}. The force on its right-hand side is {r}. Which way does the coil turn?",
      rows, "The two sides are pushed in opposite directions at opposite ends, so the coil turns. Left side {l}, right side {r}: think of where each end of the line goes.",
      ["motor effect", "coil"], not_with=["S48-18", "S48-64"])
 
@@ -414,9 +414,9 @@ for N, Il in [("left", "into"), ("left", "out"), ("right", "into"), ("right", "o
         ("It does not turn, as the two forces are equal and opposite",
          "The forces are equal and opposite, but they act at opposite ends of the coil, so together they turn it."),
         ("It moves %s without turning" % LOW[Fl], "That is only the force on the left side. The right side is pushed %s, so the coil turns." % LOW[Fr])]})
-vmcq("S48-18", "P6.13", 3, "A motor's coil sits between the poles of a magnet: the north pole is {N} and the south pole is {S}. "
-     "You look along the axle, so you see the coil edge-on, as a line across the page with one long side at each end. "
-     "The current flows {Il} in the left-hand side and {Ir} in the right-hand side. Which way does the coil start to turn, as you see it?",
+vmcq("S48-18", "P6.13", 3, "A motor's coil sits between the poles of a magnet: north {N} and south {S}. "
+     "You look along the axle, so the coil looks like a line across the page. "
+     "The current flows {Il} in the left-hand side and {Ir} in the right-hand side. Which way does the coil start to turn?",
      rows, "{fb}", ["Fleming's left-hand rule", "motor effect", "coil"], not_with=["S48-17", "S48-64"])
 
 # =====================================================================
@@ -595,7 +595,7 @@ spot("S48-63", "P6.12", 2, "A student explains what the split-ring commutator an
      "The split ring is fixed to the axle and turns with the coil. The brushes stay still and press on it, so every half turn they swap halves, reversing the current in the coil.",
      ["split-ring commutator", "brushes", "d.c. motor"], practice=True)
 
-spot("S48-64", "P6.13", 3, "A motor's coil sits between the poles of a magnet, with the north pole on the left and the south pole on the right. You see the coil edge-on, as a line across the page. The current flows into the page in the left-hand side and out of the page in the right-hand side. A student works out which way it turns.",
+spot("S48-64", "P6.13", 3, "A motor's coil sits between the poles of a magnet: north on the left and south on the right. You look along the axle, so the coil looks like a line across the page. The current flows into the page in the left-hand side and out of the page in the right-hand side. A student works out which way it turns.",
      ["Field: to the right, from north to south.",
       "Left side: the force is towards the bottom of the page.",
       "Right side: the force is towards the top of the page.",
@@ -879,8 +879,8 @@ for b, txt, r, sign in [
         (2, "The magnet is turned round, pushed in south pole first, and then pulled back out at the same speed.", 5.5, 1),
         (2, "The magnet is turned round, pushed in south pole first, and then pulled back out at the same speed.", 2.6, 1)]:
     rows.append({"txt": txt, "r": "%.1f" % r, "when": " while it moves out" if b in (0, 2) else "", "answer": r6(sign * r), "_b": b})
-numeric("S49-11", "P6.15", 2, "A bar magnet is pushed, north pole first, into a coil at a steady speed. The coil is connected to a centre-zero voltmeter, "
-        "and the reading reaches +{r} mV. {txt} What reading does the voltmeter reach{when}? Put a minus sign in front if the needle moves the other way.", "mV", rows,
+numeric("S49-11", "P6.15", 2, "A bar magnet is pushed, north pole first, into a coil at a steady speed. "
+        "The centre-zero voltmeter connected to the coil reaches +{r} mV. {txt} What reading does the voltmeter reach{when}? Put a minus sign in front if the needle moves the other way.", "mV", rows,
         "Pulling out instead of pushing in reverses the voltage. A south pole instead of a north pole reverses it too. At the same speed the size stays {r} mV.",
         ["induced voltage", "direction of induced voltage"], wrong_from=["r", "-r", "0", "2*r", "-2*r"],
         not_with=["S49-10", "S49-22", "S49-61"])
@@ -902,7 +902,7 @@ cols("S49-13", "P6.15", 3, "A bar magnet is dropped, north pole first, through a
       ("Direction", [o("The opposite direction", True),
                      o("The same direction", why="Entering, the field through the coil grows. Leaving, it shrinks. So the voltage reverses.")])],
      "As the magnet enters, the field through the coil grows; as it leaves, the field shrinks, so the voltage reverses. It is moving faster as it leaves, so the voltage is bigger.",
-     ["induced voltage", "direction of induced voltage"])
+     ["induced voltage", "direction of induced voltage"], scale=True)
 
 rows = [{"dev": "A small generator is fixed to a car's suspension. A magnet inside it moves up and down through a fixed coil as the car goes over bumps.",
          "when": "on a bumpy road than on a smooth road"},
@@ -927,7 +927,7 @@ for B, cut, along in [("right", ["top", "bottom"], ["left", "right"]), ("top", [
                           (ANS[along[0]], "Moving %s is along the field lines, so the wire cuts none of them and no voltage is induced." % LOW[along[0]]),
                           (ANS[along[1]], "Moving %s is along the field lines, so the wire cuts none of them and no voltage is induced." % LOW[along[1]]),
                           ("Into the page, along its own length", "Sliding the wire along its own length cuts no field lines, so no voltage is induced.")]})
-vmulti("S49-15", "P6.15", 3, "A straight wire passes through the page at right angles to it, between two magnetic poles. {p} The wire is connected to a voltmeter. "
+vmulti("S49-15", "P6.15", 3, "A straight wire runs into the page, between two magnetic poles. {p} The wire is connected to a voltmeter. "
        "In which directions could the wire be moved to induce a voltage? Choose all that apply.", rows, 2, "{fb}",
        ["induced voltage", "cutting field lines"], not_with=["S49-63"])
 
@@ -1139,7 +1139,7 @@ cols("S50-05", "P6.16", 2, "A simple generator's coil is turned faster than befo
       ("Time for one cycle", [o(_IN[0], why="Each rotation takes less time when the coil turns faster, so each cycle is shorter."),
                               o(_IN[1], why="One cycle takes one rotation, and each rotation is quicker now."), o(_IN[2], True)])],
      "Turning faster makes field lines be cut faster (bigger peak voltage) and makes the voltage reverse more often (higher frequency, shorter cycle).",
-     ["generator", "frequency", "alternating current"], not_with=["S50-07", "S50-21", "S50-63", "S50-12"])
+     ["generator", "frequency", "alternating current"], not_with=["S50-07", "S50-21", "S50-63", "S50-12"], scale=True)
 
 rows = [{"dev": "A bicycle dynamo is connected to a lamp. The bicycle stops at traffic lights."},
         {"dev": "A hand-turned generator is connected to a lamp. The handle is let go and the coil stops."},

@@ -732,17 +732,17 @@ numeric("S23-12", "P3.6", 2, "{who} The graph shows how its height changes as wa
 work("S23-12", "Read the time period from crest to next crest (or across several waves and divide): here one complete wave takes {T} s. Reading the time of one crest on its own does not give the period.\n"
      "f = 1 ÷ T\nf = 1 ÷ {T}\nf = {xA} Hz")
 
-twotier("S23-13", "P3.6", 2, "Wave A has a frequency of 5 Hz. Wave B has a frequency of 10 Hz.",
+twotier("S23-13", "P3.6", 2, "Wave P has a frequency of 5 Hz. Wave Q has a frequency of 10 Hz.",
         "Which wave has the longer time period?",
-        [o("Wave A", True),
-         o("Wave B", why="From f = 1 ÷ T, B's period is 0.1 s (1 ÷ 10) and A's is 0.2 s (1 ÷ 5), which is longer."),
-         o("They have the same time period", why="f = 1 ÷ T, and the frequencies are different, so the periods are different: A 0.2 s, B 0.1 s.")],
+        [o("Wave P", True),
+         o("Wave Q", why="From f = 1 ÷ T, Q's period is 0.1 s (1 ÷ 10) and P's is 0.2 s (1 ÷ 5), which is longer."),
+         o("They have the same time period", why="f = 1 ÷ T, and the frequencies are different, so the periods are different: P 0.2 s, Q 0.1 s.")],
         "Why?",
-        [o("Wave A has the lower frequency, so each wave takes longer.", True, sup="Wave A"),
-         o("Wave A has the lower frequency, so it travels more slowly.", why="The frequency doesn't tell you the speed, and the speed doesn't set the period. Fewer waves each second means each one takes longer: A's period is 0.2 s (1 ÷ 5).", sup="Wave A"),
-         o("Wave B has the higher frequency, so each wave takes longer.", why="More waves each second means each one takes less time, not more: 0.1 s for B (1 ÷ 10), against 0.2 s for A.", sup="Wave B"),
-         o("Wave B has the higher frequency, so it travels more slowly.", why="A higher frequency doesn't make a wave slower, and the period depends only on the frequency: f = 1 ÷ T gives 0.1 s for B, the shorter one.", sup="Wave B")],
-        "Use f = 1 ÷ T for each wave.\nA: 5 = 1 ÷ T, so T is 0.2 s.\nB: 10 = 1 ÷ T, so T is 0.1 s.\nThe lower the frequency, the longer each wave takes.",
+        [o("Wave P has the lower frequency, so each wave takes longer.", True, sup="Wave P"),
+         o("Wave P has the lower frequency, so it travels more slowly.", why="The frequency doesn't tell you the speed, and the speed doesn't set the period. Fewer waves each second means each one takes longer: P's period is 0.2 s (1 ÷ 5).", sup="Wave P"),
+         o("Wave Q has the higher frequency, so each wave takes longer.", why="More waves each second means each one takes less time, not more: 0.1 s for Q (1 ÷ 10), against 0.2 s for P.", sup="Wave Q"),
+         o("Wave Q has the higher frequency, so it travels more slowly.", why="A higher frequency doesn't make a wave slower, and the period depends only on the frequency: f = 1 ÷ T gives 0.1 s for Q, the shorter one.", sup="Wave Q")],
+        "Use f = 1 ÷ T for each wave.\nP: 5 = 1 ÷ T, so T is 0.2 s.\nQ: 10 = 1 ÷ T, so T is 0.1 s.\nThe lower the frequency, the longer each wave takes.",
         ["time period", "frequency"])
 
 spot("S23-14", "P3.6", 2, "A wave has a time period of 4 ms. A student works out its frequency.",

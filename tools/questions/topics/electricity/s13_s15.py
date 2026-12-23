@@ -85,16 +85,16 @@ mcq("S13-04", "P2.14", 2, "The current in a wire doubles. Which statement must b
     "Current is the rate of flow of charge. Double the current means double the charge passing a point every second.",
     ["current", "rate of flow of charge"], not_with=["S13-03"])
 
-twotier("S13-05", "P2.14", 2, "In wire A, 6 C of charge passes a point in 3 s. In wire B, 10 C of charge passes a point in 10 s.",
+twotier("S13-05", "P2.14", 2, "In wire P, 6 C of charge passes a point in 3 s. In wire Q, 10 C of charge passes a point in 10 s.",
         "Which wire has the larger current?",
-        [o("Wire A", True), o("Wire B", why="More charge passes in wire B altogether, but it takes much longer. Wire A has 2 C each second; wire B has 1 C each second."),
-         o("They have the same current", why="Work out the charge each second: wire A carries 2 A (6 ÷ 3) and wire B carries 1 A (10 ÷ 10).")],
+        [o("Wire P", True), o("Wire Q", why="More charge passes in wire Q altogether, but it takes much longer. Wire P has 2 C each second; wire Q has 1 C each second."),
+         o("They have the same current", why="Work out the charge each second: wire P carries 2 A (6 ÷ 3) and wire Q carries 1 A (10 ÷ 10).")],
         "Why?",
-        [o("More charge passes a point each second.", True, sup="Wire A"),
-         o("A bigger total of charge flows through it.", why="The total doesn't decide the current. Current is charge per second, and that is bigger in wire A.", sup="Wire B"),
-         o("Its charge keeps flowing for a longer time.", why="Flowing for longer doesn't make a current bigger. Current is how much charge passes each second.", sup="Wire B"),
-         o("Both wires carry charge the whole time, so the currents match.", why="Current is how much charge passes each second: wire A carries 2 A and wire B carries 1 A.", sup="They have the same current")],
-        "Current is the rate of flow of charge.\nWire A: 6 C ÷ 3 s = 2 A.\nWire B: 10 C ÷ 10 s = 1 A.",
+        [o("More charge passes a point each second.", True, sup="Wire P"),
+         o("A bigger total of charge flows through it.", why="The total doesn't decide the current. Current is charge per second, and that is bigger in wire P.", sup="Wire Q"),
+         o("Its charge keeps flowing for a longer time.", why="Flowing for longer doesn't make a current bigger. Current is how much charge passes each second.", sup="Wire Q"),
+         o("Both wires carry charge the whole time, so the currents match.", why="Current is how much charge passes each second: wire P carries 2 A and wire Q carries 1 A.", sup="They have the same current")],
+        "Current is the rate of flow of charge.\nWire P: 6 C ÷ 3 s = 2 A.\nWire Q: 10 C ÷ 10 s = 1 A.",
         ["current", "rate of flow of charge"])
 
 # ---------------- P2.15 charge = current × time ----------------
@@ -305,7 +305,7 @@ multi("S13-20", "P2.6", 1, "Which of these supply direct current (d.c.)? Choose 
        o("The mains supply to a kettle", why="Mains is alternating current (a.c.), whatever it powers.")],
       "Cells and batteries, including solar cells and the battery inside a power bank, supply d.c. Mains sockets, and the power station generators that feed the mains, supply a.c.", ["d.c.", "direct current", "a.c."], not_with=["S13-18", "S13-64"])
 
-twotier("S13-21", "P2.6", 2, "A student records how the current from two supplies changes with time. For supply P the graph is a horizontal straight line above the time axis. For supply Q it is a smooth wave that goes above and below the time axis and repeats.",
+twotier("S13-21", "P2.6", 2, "On graphs of current against time, supply P gives a flat line above the time axis. Supply Q gives a wave that keeps going above and below the axis.",
         "Which supply gives alternating current?",
         [o("Supply Q", True), o("Supply P", why="A steady line on one side of the axis is a current that flows one way all the time: direct current."),
          o("Both supplies", why="P's current never goes below the axis, so it never changes direction."), o("Neither supply", why="Q's current goes below the axis, so it changes direction.")],
@@ -406,16 +406,16 @@ mcq("S14-05", "P2.20", 1, "Which of these is the same as 1 volt?",
      o("1 coulomb per second", why="A coulomb per second is an ampere (current).")],
     "1 V = 1 J/C.\nCompare: 1 A is 1 C/s and 1 W is 1 J/s.", ["volt", "joule", "coulomb"], not_with=["S14-01", "S14-02", "S14-03", "S14-09", "S14-62"])
 
-twotier("S14-06", "P2.20", 2, "Lamp A and lamp B are in series with a battery, so the same current passes through each. The voltage across lamp A is 2 V. The voltage across lamp B is 4 V.",
+twotier("S14-06", "P2.20", 2, "Lamp P and lamp Q are in series with a battery, so the same current passes through each. The voltage across lamp P is 2 V. The voltage across lamp Q is 4 V.",
         "Which lamp transfers more energy for each coulomb of charge that passes through it?",
-        [o("Lamp B", True), o("Lamp A", why="Lamp A has the smaller voltage, so less energy is transferred per coulomb (2 J)."),
+        [o("Lamp Q", True), o("Lamp P", why="Lamp P has the smaller voltage, so less energy is transferred per coulomb (2 J)."),
          o("Both transfer the same", why="The current is the same, but the voltages differ, so the energy per coulomb differs.")],
         "Why?",
-        [o("Its voltage is bigger, and a volt is a joule per coulomb.", True, sup="Lamp B"),
-         o("Its larger voltage pushes more coulombs through it each second.", why="The lamps are in series, so the same charge passes through each every second.", sup="Lamp B"),
-         o("Its voltage is smaller, so each coulomb transfers more there.", why="A smaller voltage means less energy per coulomb. Lamp A transfers 2 J per coulomb, lamp B 4 J.", sup="Lamp A"),
+        [o("Its voltage is bigger, and a volt is a joule per coulomb.", True, sup="Lamp Q"),
+         o("Its larger voltage pushes more coulombs through it each second.", why="The lamps are in series, so the same charge passes through each every second.", sup="Lamp Q"),
+         o("Its voltage is smaller, so each coulomb transfers more there.", why="A smaller voltage means less energy per coulomb. Lamp P transfers 2 J per coulomb, lamp Q 4 J.", sup="Lamp P"),
          o("The current is the same, so the energy per coulomb is the same.", why="The same current means the same charge each second, but the energy per coulomb is the voltage.", sup="Both transfer the same")],
-        "Voltage = energy per coulomb, so each coulomb transfers 4 J in lamp B and 2 J in lamp A.",
+        "Voltage = energy per coulomb, so each coulomb transfers 4 J in lamp Q and 2 J in lamp P.",
         ["voltage", "energy transferred per unit charge"], not_with=["S14-01", "S14-02", "S14-03", "S14-05", "S14-09", "S14-62", "S14-04", "S14-07"])
 
 spot("S14-07", "P2.20", 2, "A student explains what the voltage across a lamp means.",

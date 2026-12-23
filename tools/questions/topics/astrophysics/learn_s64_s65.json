@@ -24,11 +24,11 @@
    "Colour does not show a star's mass, size, brightness or distance: a huge, bright red giant still has a cool surface."
   ],
   "ex": {
-   "q": "Star A is orange. Star B has a hotter surface than star A. Could star B be a red star?",
+   "q": "Star P is orange. Star Q has a hotter surface than star P. Could star Q be a red star?",
    "steps": [
     "Colour shows surface temperature.",
     "Red stars are cooler than orange stars.",
-    "So star B cannot be red: it must be yellow, white or blue."
+    "So star Q cannot be red: it must be yellow, white or blue."
    ]
   },
   "wrong": "Saying red stars are hot and blue stars are cold, or linking colour to mass, size or brightness instead of temperature.",

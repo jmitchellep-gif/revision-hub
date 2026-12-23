@@ -127,18 +127,18 @@ cols("S61-24", "P8.3", 2, "An astronaut has a mass of {m} kg. On the Earth, wher
      ["mass", "weight", "gravitational field strength"], variants=v)
 
 v = []
-for gA, gB, P in [(20, 8, "B"), (16, 4, "B"), (24, 6, "B"), (15, 6, "A"), (12, 5, "A"), (20, 10, "B")]:
-    g = gA if P == "A" else gB
-    other = gB if P == "A" else gA
+for gA, gB, P in [(20, 8, "Q"), (16, 4, "Q"), (24, 6, "Q"), (15, 6, "P"), (12, 5, "P"), (20, 10, "Q")]:
+    g = gA if P == "P" else gB
+    other = gB if P == "P" else gA
     xa, xb = min(50, 1000 / gA), min(50, 1000 / gB)
     v.append({"P": P, "answer": g, "other": other, "inv": round(1 / g, 4),
               "xa": round(xa, 3), "ya": round(gA * xa, 3), "xb": round(xb, 3), "yb": round(gB * xb, 3),
               "x": 40, "y": g * 40})
-numeric("S61-25", "P8.3", 2, "The graph shows how the weight of an object depends on its mass on two planets, A and B. Use the graph to find the gravitational field strength on planet {P}.", "N/kg", v,
+numeric("S61-25", "P8.3", 2, "The graph shows weight against mass on two planets, P and Q. Use the graph to find the gravitational field strength on planet {P}.", "N/kg", v,
         "g is the weight of each kilogram. On line {P}, 40 kg weighs {y} N.\nW = m × g\n{y} = 40 × g\ng = {y} ÷ 40\ng = {answer} N/kg\nThe planet with the steeper line has the larger g.",
         ["gravitational field strength", "weight", "mass"], wrong_from=["other", "inv", "answer*10"], tol={"abs": 0.5},
         graph=dict(kind="line", xlabel="mass in kg", ylabel="weight in N", xmax=50, ymax=1000, xstep=10, ystep=200,
-                   lines=[dict(pts=[[0, 0], ["{xa}", "{ya}"]], label="A"), dict(pts=[[0, 0], ["{xb}", "{yb}"]], label="B")]))
+                   lines=[dict(pts=[[0, 0], ["{xa}", "{ya}"]], label="P"), dict(pts=[[0, 0], ["{xb}", "{yb}"]], label="Q")]))
 
 twotier("S61-26", "P8.3", 2, "In 1971 an astronaut on the Moon dropped a heavy hammer and a light feather from the same height at the same time. There is no air on the Moon.",
         "Which reached the ground first?",
@@ -211,20 +211,20 @@ for P, t0, yA in [(20, 5, 2.85), (25, 10, 2.75)]:
     for t in range(81):
         vv["y%d" % t] = round(_kepler_r(P, t0, 0.8, t)[0], 3)
     v.append(vv)
-twotier("S62-29", "P8.5", 2, "The graph shows how the distances of two objects, A and B, from the Sun change over 80 years.",
+twotier("S62-29", "P8.5", 2, "The graph shows how the distances of two objects, P and Q, from the Sun change over 80 years.",
         "Which of them is a comet?",
-        [o("B only", True),
-         o("A only", why="A's distance from the Sun hardly changes, so its orbit is almost circular: that is a planet's orbit."),
-         o("Neither of them", why="B comes close to the Sun and then goes far away, again and again: that is a comet on a very elliptical orbit.")],
+        [o("Object Q", True),
+         o("Object P", why="P's distance from the Sun hardly changes, so its orbit is almost circular: that is a planet's orbit."),
+         o("Neither of them", why="Q comes close to the Sun and then goes far away, again and again: that is a comet on a very elliptical orbit.")],
         "Why?",
-        [o("B swings from close to the Sun to far away, again and again.", True, sup="B only"),
-         o("A comet's orbit is almost circular, so its distance hardly changes.", why="Planets have almost circular orbits. A comet's orbit is very elliptical, so its distance changes a lot.", sup="A only"),
-         o("Comets always stay further from the Sun than planets do.", why="Comets come very close to the Sun, then travel far out. B dips close to the Sun once in each orbit.", sup="A only"),
-         o("A comet passes the Sun once and never comes back, so it can't repeat.", why="Comets orbit the Sun, so they come back again and again: each low point on line B is one closest approach.", sup="Neither of them")],
-        "A comet's very elliptical orbit takes it close to the Sun and then far away, so its distance changes a lot (B). A planet's almost circular orbit keeps its distance nearly the same (A).",
+        [o("Its distance from the Sun swings from small to large, again and again.", True, sup="Object Q"),
+         o("Its distance from the Sun hardly changes, as a comet's orbit is almost circular.", why="Planets have almost circular orbits. A comet's orbit is very elliptical, so its distance changes a lot.", sup="Object P"),
+         o("Its distance from the Sun stays large, as comets keep further out than planets.", why="Comets come very close to the Sun, then travel far out. Q dips close to the Sun once in each orbit.", sup="Object P"),
+         o("Its distance from the Sun can't repeat, as a comet passes the Sun only once.", why="Comets orbit the Sun, so they come back again and again: each low point on line Q is one closest approach.", sup="Neither of them")],
+        "A comet's very elliptical orbit takes it close to the Sun and then far away, so its distance changes a lot (Q). A planet's almost circular orbit keeps its distance nearly the same (P).",
         ["comet", "planet", "orbit", "elliptical"], variants=v, not_with=["S62-15", "S63-15"],
         graph=dict(kind="line", xlabel="time in years", ylabel="distance from the Sun in billion km", xmax=80, ymax=3, xstep=10, ystep=0.5,
-                   lines=[dict(pts=[[0, "{yA}"], [80, "{yA}"]], label="A"), dict(pts=[[t, "{y%d}" % t] for t in range(81)], label="B")]))
+                   lines=[dict(pts=[[0, "{yA}"], [80, "{yA}"]], label="P"), dict(pts=[[t, "{y%d}" % t] for t in range(81)], label="Q")]))
 
 
 def _comet_speed(P, t0, e, t):
@@ -392,17 +392,17 @@ multi("S63-30", "P8.6", 1, "A student wants to use v = 2πr ÷ T to find orbital
       "For v in m/s, r must be in m and T in s: km × 1000, minutes × 60, days × 86 400. Values already in m or s can be used as they are, however large the number or however it is written.",
       ["orbital radius", "time period", "unit conversion"], not_with=["S63-11"])
 
-twotier("S63-31", "P8.6", 3, "Two satellites orbit the Earth. Satellite B's orbital radius is 4 times satellite A's, and B's time period is 8 times A's.",
-        "How does B's orbital speed compare with A's?",
-        [o("Half of A's", True),
-         o("One-eighth of A's", why="The 8 times longer time period makes B slower, but B also goes 4 times as far round: 4 ÷ 8 = ½."),
-         o("4 times A's", why="That would be true if the time periods were the same. B also takes 8 times as long, which makes it slower."),
-         o("32 times A's", why="Speed = distance ÷ time, so divide the factors (4 ÷ 8); don't multiply them.")],
+twotier("S63-31", "P8.6", 3, "Two satellites orbit the Earth. Satellite Y's orbital radius is 4 times satellite X's, and its time period is 8 times X's.",
+        "How does Y's orbital speed compare with X's?",
+        [o("Half of X's", True),
+         o("One-eighth of X's", why="The 8 times longer time period makes Y slower, but Y also goes 4 times as far round: 4 ÷ 8 = ½."),
+         o("4 times X's", why="That would be true if the time periods were the same. Y also takes 8 times as long, which makes it slower."),
+         o("32 times X's", why="Speed = distance ÷ time, so divide the factors (4 ÷ 8); don't multiply them.")],
         "Why?",
-        [o("B travels 4 times as far but takes 8 times as long.", True, sup="Half of A's"),
-         o("A larger orbital radius always means a greater orbital speed.", why="Speed depends on the time period too: B's orbit takes 8 times as long.", sup="4 times A's"),
-         o("Only the time period matters, and B's is 8 times as long.", why="Speed depends on the distance round the orbit too: B goes 4 times as far, so it is only half as fast, not one-eighth.", sup="One-eighth of A's"),
-         o("Speed goes up with radius and with time period, so multiply 4 by 8.", why="v = 2πr ÷ T: T is on the bottom, so a longer time period makes v smaller.", sup="32 times A's")],
+        [o("Y travels 4 times as far but takes 8 times as long.", True, sup="Half of X's"),
+         o("A larger orbital radius always means a greater orbital speed.", why="Speed depends on the time period too: Y's orbit takes 8 times as long.", sup="4 times X's"),
+         o("Only the time period matters, and Y's is 8 times as long.", why="Speed depends on the distance round the orbit too: Y goes 4 times as far, so it is only half as fast, not one-eighth.", sup="One-eighth of X's"),
+         o("Speed goes up with radius and with time period, so multiply 4 by 8.", why="v = 2πr ÷ T: T is on the bottom, so a longer time period makes v smaller.", sup="32 times X's")],
         "v = 2πr ÷ T. Radius × 4 makes v 4 times bigger; time period × 8 makes it 8 times smaller.\nOverall 4 ÷ 8 = ½: satellites further out move more slowly.",
         ["orbital speed", "orbital radius", "time period"], not_with=["S63-13"])
 

@@ -320,7 +320,7 @@ cols("S32-22", "P4.7", 2, "A cold room is heated by a radiator fixed low on one 
      ["convection current"], not_with=["S32-17", "S32-31"])
 
 # ---------- P4.9 practical: investigating conduction, convection and radiation ----------
-ROD = "A student compares how well different metals conduct. Rods of four metals, all the same length and thickness, are heated at one end by the same flame. A pin is stuck with wax to the far end of each rod, and the student times how long each pin takes to fall."
+ROD = "A student heats one end of four rods of different metals, all the same size, with the same flame. A pin is stuck with wax to the far end of each rod. She times how long each pin takes to fall."
 cols("S32-23", "P4.9", 2, ROD + " Choose one answer in each column.",
      [("Independent variable", [o("The metal the rod is made of", True),
          o("The time taken for the pin to fall", why="This is what the student measures: the dependent variable."),
@@ -568,18 +568,18 @@ mcq("S33-07", "P4.8", 2, "Two identical matt black cans hold the same volume of 
     variants=[{"hi": 80, "lo": 50}, {"hi": 90, "lo": 40}, {"hi": 70, "lo": 35}])
 
 CANS = dict(kind="line", xlabel="time in minutes", ylabel="temperature in °C", xmax=30, ymax=100, xstep=5, ystep=10,
-            lines=[dict(pts=[[0, 80], [5, 68], [10, 58], [15, 50.5], [20, 44.5], [25, 39.5], [30, 35.5]], label="A"),
-                   dict(pts=[[0, 80], [5, 71], [10, 63], [15, 56.5], [20, 51], [25, 46.5], [30, 42.5]], label="B")])
-twotier("S33-08", "P4.8", 2, "Two identical metal cans are filled with water at 80 °C and left to cool in a room at 20 °C. One can is matt black and the other is shiny silver. The graph shows their temperatures.",
+            lines=[dict(pts=[[0, 80], [5, 68], [10, 58], [15, 50.5], [20, 44.5], [25, 39.5], [30, 35.5]], label="P"),
+                   dict(pts=[[0, 80], [5, 71], [10, 63], [15, 56.5], [20, 51], [25, 46.5], [30, 42.5]], label="Q")])
+twotier("S33-08", "P4.8", 2, "Two identical metal cans, one matt black and one shiny silver, are filled with water at 80 °C and left to cool. The graph shows their temperatures.",
         "Which line shows the matt black can?",
-        [o("Line A", True),
-         o("Line B", why="Line B cools more slowly. Matt black is the better emitter, so the black can cools faster: line A.")],
+        [o("Line P", True),
+         o("Line Q", why="Line Q cools more slowly. Matt black is the better emitter, so the black can cools faster: line P.")],
         "Why?",
-        [o("Matt black is a good emitter, so that can cools faster.", True, sup="Line A"),
-         o("Matt black is a good absorber, so that can holds on to its heat.", why="Absorbing is what happens to infrared arriving at the can. A hot can loses energy by emitting, and matt black emits well, so it cools faster.", sup="Line B"),
-         o("Matt black is a dark colour, so that can stays hot for longer.", why="Being dark doesn't keep energy in. A hot can loses energy by emitting infrared, and matt black emits well, so it cools faster.", sup="Line B"),
-         o("Matt black is a good conductor, so heat leaves the water quickly.", why="Colour doesn't change how well a can conducts. The black can cools faster because matt black is a good emitter of infrared.", sup="Line A")],
-        "Both cans are hotter than the room, so they lose energy by emitting infrared. Matt black is the better emitter, so the black can cools faster (line A).",
+        [o("Matt black is a good emitter, so that can cools faster.", True, sup="Line P"),
+         o("Matt black is a good absorber, so that can holds on to its heat.", why="Absorbing is what happens to infrared arriving at the can. A hot can loses energy by emitting, and matt black emits well, so it cools faster.", sup="Line Q"),
+         o("Matt black is a dark colour, so that can stays hot for longer.", why="Being dark doesn't keep energy in. A hot can loses energy by emitting infrared, and matt black emits well, so it cools faster.", sup="Line Q"),
+         o("Matt black is a good conductor, so heat leaves the water quickly.", why="Colour doesn't change how well a can conducts. The black can cools faster because matt black is a good emitter of infrared.", sup="Line P")],
+        "Both cans are hotter than the room, so they lose energy by emitting infrared. Matt black is the better emitter, so the black can cools faster (line P).",
         ["emitter", "cooling", "infrared"], graph=CANS, not_with=["S33-09", "S33-10", "S33-11", "S33-29"])
 
 COMP = ["Better than shiny silver", "Worse than shiny silver", "The same as shiny silver"]

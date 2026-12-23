@@ -162,19 +162,19 @@ twotier("S43-03", "P5.18", 2, "A heater gently warms the gas inside a sealed fla
         "Heating a gas transfers energy to the kinetic energy stores of its molecules. Kinetic energy = ½ × mass × speed², and the mass of each molecule doesn't change, so more kinetic energy means a higher average speed.",
         ["kinetic energy", "average speed"], not_with=["S43-01", "S43-05", "S43-08"])
 
-cols("S43-04", "P5.18", 1, "Two identical sealed cans hold the same amount of the same gas. Can A is at 20 °C and can B is at 80 °C. Choose one answer in each column.",
+cols("S43-04", "P5.18", 1, "Two identical sealed cans hold the same amount of the same gas. One is at 20 °C and the other is at 80 °C. Which can has each of these? Choose one answer in each column.",
      [("Faster molecules on average",
-       [o("B", True),
-        o("A", why="B is hotter, so its molecules have more kinetic energy on average and move faster."),
-        o("The same in both", why="B is hotter, so its molecules have more kinetic energy on average and move faster.")]),
+       [o("The 80 °C can", True),
+        o("The 20 °C can", why="The 80 °C can is hotter, so its molecules have more kinetic energy on average and move faster."),
+        o("The same in both", why="The 80 °C can is hotter, so its molecules have more kinetic energy on average and move faster.")]),
       ("Heavier molecules",
        [o("The same in both", True),
-        o("B", why="Temperature doesn't change the mass of a molecule. It is the same gas, so the molecules have the same mass."),
-        o("A", why="Temperature doesn't change the mass of a molecule. It is the same gas, so the molecules have the same mass.")]),
+        o("The 80 °C can", why="Temperature doesn't change the mass of a molecule. It is the same gas, so the molecules have the same mass."),
+        o("The 20 °C can", why="Temperature doesn't change the mass of a molecule. It is the same gas, so the molecules have the same mass.")]),
       ("More molecules",
        [o("The same in both", True),
-        o("B", why="The cans hold the same amount of gas. Heating doesn't make more molecules."),
-        o("A", why="The cans hold the same amount of gas. Cooling doesn't make more molecules.")])],
+        o("The 80 °C can", why="The cans hold the same amount of gas. Heating doesn't make more molecules."),
+        o("The 20 °C can", why="The cans hold the same amount of gas. Cooling doesn't make more molecules.")])],
      "The hotter gas has molecules with more kinetic energy on average, so they move faster. Temperature doesn't change how many molecules there are or the mass of each one.",
      ["kinetic energy", "average speed", "temperature"], not_with=["S43-09"])
 
@@ -348,16 +348,16 @@ twotier("S43-15", "P5.19", 2, "Air in a sealed syringe is pushed slowly to half 
         "The average kinetic energy of the molecules is proportional to the kelvin temperature. If the temperature stays the same, so does the average kinetic energy, whatever happens to the volume or pressure.",
         ["kinetic energy", "kelvin", "temperature"], not_with=["S43-16", "S43-09"])
 
-cols("S43-16", "P5.19", 2, "Cylinder A holds {g} at {t} and {pa} kPa. Cylinder B holds the same gas at {t} and {pb} kPa. Choose one answer in each column.",
+cols("S43-16", "P5.19", 2, "Cylinder X holds {g} at {t} and {pa} kPa. Cylinder Y holds the same gas at {t} and {pb} kPa. How do they compare? Choose one answer in each column.",
     [("Average kinetic energy of the molecules",
       [o("The same in both", True),
-       o("Greater in A", why="A has the higher pressure because more molecules hit each square metre of its walls each second. At the same temperature the molecules have the same average kinetic energy."),
-       o("Greater in B", why="The pressure doesn't set the energy of each molecule. Both gases are at the same temperature, so the average kinetic energy is the same.")]),
+       o("Greater in X", why="X has the higher pressure because more molecules hit each square metre of its walls each second. At the same temperature the molecules have the same average kinetic energy."),
+       o("Greater in Y", why="The pressure doesn't set the energy of each molecule. Both gases are at the same temperature, so the average kinetic energy is the same.")]),
      ("Molecules hitting each square metre of wall each second",
-      [o("Greater in A", True),
-       o("The same in both", why="The molecules move just as fast in both, so the higher pressure in A must come from more of them hitting each square metre of wall each second."),
-       o("Greater in B", why="A has the higher pressure. At the same temperature each hit is just as hard, so more molecules must hit each square metre of A's walls each second.")])],
-    "The average kinetic energy of the molecules depends only on the kelvin temperature. Both cylinders are at the same temperature, so it is the same in both. A has a higher pressure because it has more molecules hitting each square metre of wall each second.",
+      [o("Greater in X", True),
+       o("The same in both", why="The molecules move just as fast in both, so the higher pressure in X must come from more of them hitting each square metre of wall each second."),
+       o("Greater in Y", why="X has the higher pressure. At the same temperature each hit is just as hard, so more molecules must hit each square metre of X's walls each second.")])],
+    "The average kinetic energy of the molecules depends only on the kelvin temperature. Both cylinders are at the same temperature, so it is the same in both. X has a higher pressure because it has more molecules hitting each square metre of wall each second.",
     ["kinetic energy", "temperature"],
     variants=[{"g": "nitrogen", "t": "300 K", "pa": "400", "pb": "200"}, {"g": "oxygen", "t": "20 °C", "pa": "600", "pb": "300"},
               {"g": "helium", "t": "15 °C", "pa": "1000", "pb": "500"}],
@@ -393,11 +393,11 @@ numeric("S43-19", "P5.19", 2, "The graph shows how the average kinetic energy of
         graph=dict(kind="line", xlabel="temperature in K", ylabel="average kinetic energy in 10⁻²¹ J", xmax=600, ymax=14, xstep=100, ystep=2,
                    lines=[dict(pts=[[0, 0], [600, 12.42]])]))
 
-mcq("S43-20", "P5.19", 3, "Gas A is at 0 °C. Gas B, the same gas, is at 273 °C. How does the average kinetic energy of the molecules of B compare with A?",
-    [o("B's is twice A's", True),
-     o("B's is 273 times A's", why="0 °C isn't zero energy: it is 273 K. 273 °C is 546 K, which is twice 273 K, so B's is twice A's."),
-     o("A's is zero, so only B's molecules move", why="At 0 °C (273 K) the molecules are still moving fast. Zero kinetic energy would need absolute zero, −273 °C."),
-     o("B's is the same as A's", why="B is hotter: 546 K against 273 K. The average kinetic energy is proportional to the kelvin temperature, so B's is twice A's.")],
+mcq("S43-20", "P5.19", 3, "A gas is heated from 0 °C to 273 °C. What happens to the average kinetic energy of its molecules?",
+    [o("It doubles", True),
+     o("It becomes 273 times as big", why="0 °C isn't zero energy: it is 273 K. 273 °C is 546 K, which is twice 273 K, so it doubles."),
+     o("It starts from zero, as molecules at 0 °C don't move", why="At 0 °C (273 K) the molecules are still moving fast. Zero kinetic energy would need absolute zero, −273 °C."),
+     o("It stays the same, as it is the same gas", why="The gas is hotter: 546 K against 273 K. The average kinetic energy is proportional to the kelvin temperature, so it doubles.")],
     "Change to kelvin.\n0 °C = 273 K\n273 °C = 546 K\nThe kelvin temperature has doubled, so the average kinetic energy doubles. 0 °C isn't zero energy.",
     ["kelvin", "kinetic energy", "proportional"], not_with=["S43-13"])
 
@@ -748,7 +748,7 @@ _set("S44-18c", feedback="Put both pressures in the same unit first: 1 kPa is 10
 v = []
 for L1, p1, L2 in [(20, 100, 8), (24, 100, 16), (15, 120, 9), (40, 90, 30), (30, 110, 22), (28, 100, 35)]:
     v.append({"L1": L1, "p1": p1, "L2": L2, "act": "squeezed" if L2 < L1 else "allowed to expand", "answer": r6(p1 * L1 / L2), "ans": fa(p1 * L1 / L2)})
-numeric("S44-19", "P5.22", 3, "A narrow glass tube of the same width all the way along is sealed at one end. A column of air {L1} cm long is trapped in it at a pressure of {p1} kPa. The air is {act} at constant temperature until the column is {L2} cm long. Calculate the new pressure of the air.", "kPa", v,
+numeric("S44-19", "P5.22", 3, "A narrow tube, the same width all along, is sealed at one end. It traps a column of air {L1} cm long at {p1} kPa. At constant temperature, the air is {act} until the column is {L2} cm long. Calculate the new pressure of the air.", "kPa", v,
         "The tube is the same width all along, so the volume of air is proportional to the length of the column. So the lengths can stand in for the volumes in p₁V₁ = p₂V₂.\n"
         "p₁ × L₁ = p₂ × L₂\n{p1} × {L1} = p₂ × {L2}\np₂ = {p1} × {L1} ÷ {L2}\np₂ = {ans} kPa",
         ["pressure", "volume"], wrong_from=["p1*L2/L1", "p1*(L1/L2)**3", "p1*(L1/L2)**2", "p1*(L1-L2)"])

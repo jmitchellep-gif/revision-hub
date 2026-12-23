@@ -7671,7 +7671,7 @@
    "use": [
     "practice"
    ],
-   "stem": "Spot the error. A student works out the numbers A and Z of the particle P in [[60|27|X]] → [[60|28|Y]] + [[A|Z|P]].",
+   "stem": "Spot the error. A student works out the mass number A and the atomic number Z of particle P in [[60|27|X]] → [[60|28|Y]] + [[A|Z|P]].",
    "lines": [
     "Mass numbers: 60 = 60 + A",
     "A = 0",
@@ -10341,7 +10341,7 @@
    "spec": "P7.12",
    "type": "numeric",
    "level": 2,
-   "stem": "Sample B of a radioactive isotope has a half-life of {T} {u}. Sample A of the same isotope has {m} the mass of sample B. What is the half-life of sample A?",
+   "stem": "A sample of a radioactive isotope has a half-life of {T} {u}. A second sample of the same isotope has {m} the mass. What is the half-life of the second sample?",
    "unit": {
     "show": "{u}"
    },

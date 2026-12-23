@@ -270,7 +270,7 @@ for liq, rho, h1, h2 in [("water in a lake", 1000, 2.0, 5.0), ("water in a swimm
     v.append({"liq": liq, "rho": rho, "h1": h1, "h2": h2, "h1s": ("%.2f" % h1) if h1 < 1 else ("%d" % h1 if h1 >= 10 else "%.1f" % h1),
               "h2s": "%d" % h2 if h2 >= 10 else "%.1f" % h2, "answer": r6((h2 - h1) * rho * 10),
               "dh": ("%d" % (h2 - h1)) if h2 >= 10 else "%.1f" % (h2 - h1), "ans": fa((h2 - h1) * rho * 10)})
-numeric("S40-13", "P5.7", 2, "The {liq} has a density of {rho} kg/m³. Point A is {h1s} m below the surface and point B is {h2s} m below the surface. Calculate the pressure difference between A and B. Take g = 10 N/kg.", "Pa", v,
+numeric("S40-13", "P5.7", 2, "The {liq} has a density of {rho} kg/m³. Point X is {h1s} m below the surface and point Y is {h2s} m below the surface. Calculate the pressure difference between X and Y. Take g = 10 N/kg.", "Pa", v,
         "The pressure difference between two points depends on the difference in their depths. Subtract the depths first.\n"
         "h = {h2s} − {h1s}\nh = {dh} m\np = h × ρ × g\np = {dh} × {rho} × 10\np = {ans} Pa",
         ["pressure difference", "depth"],
@@ -432,13 +432,13 @@ spot("S40-63", "P5.7", 2, "A sensor in water measures a pressure difference of 2
      "Lines 1 and 2 are right. Divide both sides by 1000 × 10.\nh = 25 000 ÷ (1000 × 10)\nh = 2.5 m\nCheck a rearrangement by putting the numbers back in.",
      ["pressure difference", "depth"], carried=[3], practice=True)
 
-spot("S40-64", "P5.7", 2, "In a lake, point A is 1.4 m below the surface and point B is 3.6 m below the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates the pressure difference between A and B.",
+spot("S40-64", "P5.7", 2, "In a lake, point X is 1.4 m below the surface and point Y is 3.6 m below the surface. Density of water = 1000 kg/m³. g = 10 N/kg. A student calculates the pressure difference between X and Y.",
      ["h = 3.6 + 1.4", "= 5.0 m", "p = h × ρ × g", "= 5.0 × 1000 × 10", "= 50 000 Pa"], 0,
      [o("h = 3.6 − 1.4", True),
-      o("h = 1.4", why="1.4 m is A's depth below the surface. The pressure difference between A and B depends on how much deeper B is than A: 3.6 − 1.4 = 2.2 m."),
-      o("h = (3.6 + 1.4) ÷ 2", why="That is the average depth of A and B. The pressure difference between them depends on how much deeper B is than A: 3.6 − 1.4 = 2.2 m."),
-      o("h = 3.6", why="3.6 m is B's depth below the surface. A is already 1.4 m down, so the difference in depth is 3.6 − 1.4 = 2.2 m.")],
-     "The pressure difference between A and B depends on the difference in their depths.\nh = 3.6 − 1.4\n= 2.2 m\np = h × ρ × g\n= 2.2 × 1000 × 10\n= 22 000 Pa",
+      o("h = 1.4", why="1.4 m is X's depth below the surface. The pressure difference between X and Y depends on how much deeper Y is than X: 3.6 − 1.4 = 2.2 m."),
+      o("h = (3.6 + 1.4) ÷ 2", why="That is the average depth of X and Y. The pressure difference between them depends on how much deeper Y is than X: 3.6 − 1.4 = 2.2 m."),
+      o("h = 3.6", why="3.6 m is Y's depth below the surface. X is already 1.4 m down, so the difference in depth is 3.6 − 1.4 = 2.2 m.")],
+     "The pressure difference between X and Y depends on the difference in their depths.\nh = 3.6 − 1.4\n= 2.2 m\np = h × ρ × g\n= 2.2 × 1000 × 10\n= 22 000 Pa",
      ["pressure difference", "depth"], carried=[1, 3, 4], practice=True)
 
 
@@ -888,7 +888,7 @@ twotier("S42-03", "P5.16", 2, "A scientist says she will cool a gas to −300 °
         ["absolute zero", "kinetic energy"], not_with=["S42-01", "S42-06", "S42-07", "S42-09"])
 
 cols("S42-04", "P5.16", 3,
-     "A student measures the pressure of a fixed volume of gas at several temperatures between 0 °C and 100 °C. She plots pressure against temperature in °C and gets a straight line. She then extends the line back to lower temperatures until it reaches the temperature axis. Choose one answer in each column.",
+     "A student heats a fixed volume of gas from 0 °C to 100 °C. Her graph of pressure against temperature in °C is a straight line. She extends the line back until it meets the temperature axis. Choose one answer in each column.",
      [("Where the extended line meets the temperature axis",
        [o("At about −273 °C", True),
         o("At 0 °C", why="At 0 °C the gas still has a large pressure; the line only meets the axis much further back, at about −273 °C."),

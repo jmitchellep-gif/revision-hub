@@ -180,14 +180,14 @@ spot("S16-10", "P2.9", 2, "A student uses a filament lamp and a variable resisto
      ["voltmeter", "filament lamp"], not_with=["S16-06", "S16-08", "S16-27", "S16-63"])
 
 cols("S16-12", "P2.9", 2,
-     "A student measures three components, A, B and C. "
-     "A: 1.0 V gives 0.10 A, 2.0 V gives 0.20 A, 4.0 V gives 0.40 A, −2.0 V gives −0.20 A. "
-     "B: 1.0 V gives 0.20 A, 2.0 V gives 0.32 A, 4.0 V gives 0.45 A, −2.0 V gives −0.32 A. "
-     "C: 1.0 V gives 0.15 A, 2.0 V gives 0.60 A, −1.0 V gives 0 A, −2.0 V gives 0 A. "
-     "Which component is each one? Choose one answer in each column.",
-     [("Component A", [o("Fixed resistor", True), o("Filament lamp", why="A's current doubles when the voltage doubles: directly proportional, so its resistance is constant."), o("Diode", why="A conducts in reverse too (−2.0 V gives −0.20 A), so it isn't a diode.")]),
-      ("Component B", [o("Filament lamp", True), o("Fixed resistor", why="Doubling B's voltage from 2.0 V to 4.0 V doesn't double the current: its resistance is rising."), o("Diode", why="B conducts in reverse (−2.0 V gives −0.32 A), so it isn't a diode.")]),
-      ("Component C", [o("Diode", True), o("Fixed resistor", why="C gives no current in reverse. A resistor conducts both ways."), o("Filament lamp", why="C gives no current in reverse. A lamp conducts both ways.")])],
+     "A student measures the current through three components, X, Y and Z. "
+     "For X, 1.0 V gives 0.10 A, 2.0 V gives 0.20 A, 4.0 V gives 0.40 A and −2.0 V gives −0.20 A. "
+     "For Y, 1.0 V gives 0.20 A, 2.0 V gives 0.32 A, 4.0 V gives 0.45 A and −2.0 V gives −0.32 A. "
+     "For Z, 1.0 V gives 0.15 A, 2.0 V gives 0.60 A, −1.0 V gives 0 A and −2.0 V gives 0 A. "
+     "Which type of component is each one? Choose one answer in each column.",
+     [("Component X", [o("Fixed resistor", True), o("Filament lamp", why="X's current doubles when the voltage doubles: directly proportional, so its resistance is constant."), o("Diode", why="X conducts in reverse too (−2.0 V gives −0.20 A), so it isn't a diode.")]),
+      ("Component Y", [o("Filament lamp", True), o("Fixed resistor", why="Doubling Y's voltage from 2.0 V to 4.0 V doesn't double the current: its resistance is rising."), o("Diode", why="Y conducts in reverse (−2.0 V gives −0.32 A), so it isn't a diode.")]),
+      ("Component Z", [o("Diode", True), o("Fixed resistor", why="Z gives no current in reverse. A resistor conducts both ways."), o("Filament lamp", why="Z gives no current in reverse. A lamp conducts both ways.")])],
      "Proportional both ways: resistor. Rising less and less, same both ways: filament lamp. No current in reverse: diode.",
      ["fixed resistor", "filament lamp", "diode"])
 
@@ -676,15 +676,15 @@ typed("S17-14", "P2.11", 2, "An LDR is moved from a brightly lit room into darkn
       not_with=["S17-02", "S17-01", "S17-19"], model="higher")
 
 cols("S17-15", "P2.11", 2,
-     "A thermistor and an LDR are connected in series with a battery. The LDR is inside a closed box, so no light reaches it. The temperature of the room falls. Assume that only changes in light level affect the LDR's resistance. Choose one answer in each column.",
+     "A thermistor and an LDR are in series with a battery. The LDR is inside a closed box, so it stays dark. The room gets colder. What happens to the resistance of each? Choose one answer in each column.",
      [("Resistance of the thermistor", [o("Increases", True),
-                                         o("Decreases", why="A colder thermistor has a higher resistance."),
-                                         o("Stays the same", why="A thermistor's resistance depends on its temperature, so it changes when the room cools.")]),
-      ("Resistance of the LDR", [o("Stays the same", True),
-                                 o("Increases", why="The box stays dark, so with only light affecting it, the LDR's resistance stays the same."),
-                                 o("Decreases", why="The box stays dark, so with only light affecting it, the LDR's resistance stays the same.")])],
+                                         o("Stays the same", why="A thermistor's resistance depends on its temperature, so it changes when the room cools."),
+                                         o("Decreases", why="A colder thermistor has a higher resistance.")]),
+      ("Resistance of the LDR", [o("Increases", why="An LDR's resistance changes with light, and the box stays dark, so it stays the same."),
+                                 o("Stays the same", True),
+                                 o("Decreases", why="The room's temperature doesn't change an LDR's resistance. Only light does, and the box stays dark.")])],
      "Cooling increases the thermistor's resistance. The light level at the LDR is unchanged, so its resistance stays the same.",
-     ["thermistor", "resistance"], not_with=["S17-16", "S17-06"])
+     ["thermistor", "resistance"], scale=True, not_with=["S17-16", "S17-06"])
 
 cols("S17-16", "P2.11", 3,
      "A thermistor and a fixed resistor are connected in series with a battery. The thermistor is warmed. Choose one answer in each column.",
@@ -1149,13 +1149,13 @@ S18V = ([(12, 2, 4, 0), (9, 1, 2, 0), (6, 4, 2, 0)]
         + [("9.0", 22, 68, 1), ("6.0", 10, 15, 1), ("4.5", 33, 12, 1)]
         + [(12, 1800, 1200, 2), ("9.0", 2200, 3300, 2), ("6.0", 1200, 1800, 2)])
 numeric("S18-22", "P2.19", 2,
-        "A {V} V supply is connected in series with resistor A ({r1}) and resistor B ({r2}). What is the voltage across resistor A?", "V",
+        "A {V} V supply is connected in series with a {r1} resistor and a {r2} resistor. What is the voltage across the {r1} resistor?", "V",
         [{"V": v, "r1": _ohm(a), "r2": _ohm(b),
           "R1": a, "R2": b, "answer": _r(f(v) * a / (a + b)), "_b": k} for v, a, b, k in S18V],
-        "Find the current from V = I × R with the total resistance.\nThen find the voltage across A from V = I × R with A's resistance.\nCheck: the two voltages add up to the supply.",
+        "Find the current from V = I × R with the total resistance.\nThen find the voltage across the {r1} resistor from V = I × R with its resistance.\nCheck: the two voltages add up to the supply.",
         ["series", "voltage", "total resistance"], wrong_from=["V", "V/2", "V*R2/(R1+R2)", "V/(R1+R2)", "V*R1/R2"])
 _split_by("S18-22", levels=(2, 2, 3))
-_W22 = "R = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nNow use the current with A's resistance.\nV = I × R\nV = {Ia} × {R1}\nV = {ans} V\nCheck: the voltages across A and B add up to the supply."
+_W22 = "R = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nNow use the current with the {r1} resistor.\nV = I × R\nV = {Ia} × {R1}\nV = {ans} V\nCheck: the voltages across the two resistors add up to the supply."
 work("S18-22a S18-22b", "Find the current first, using the total resistance.\n" + _W22, _f21)
 work("S18-22c", "{kc}\n" + _W22, _f21)
 

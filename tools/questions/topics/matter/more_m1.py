@@ -90,18 +90,18 @@ numeric("S37-22", "P5.3", 2, "A student measures the mass and the volume of seve
                    lines=[dict(pts=[[0, 0], ["{x}", "{y}"]])]))
 
 cols("S37-23", "P5.3", 2,
-     "A plastic bottle filled to the top with water is put in a freezer. When the water freezes, the ice splits the bottle open because it takes up more space than the water did. "
-     "How do the mass and the density of the ice compare with the water? Choose one answer in each column.",
+     "A bottle filled to the top with water is put in a freezer. The ice takes up more space than the water did and splits the bottle. "
+     "How do the mass and the density of the ice compare with the water's? Choose one answer in each column.",
      [("Mass of the ice",
-       [o("The same", True),
-        o("Greater", why="Freezing adds no water: the same particles are there, just arranged differently, so the mass is the same."),
-        o("Smaller", why="No water escapes from the bottle as it freezes, so the mass of the ice is the same as the mass of the water.")]),
+       [o("Smaller", why="No water escapes from the bottle as it freezes, so the mass of the ice is the same as the mass of the water."),
+        o("The same", True),
+        o("Greater", why="Freezing adds no water: the same particles are there, just arranged differently, so the mass is the same.")]),
       ("Density of the ice",
        [o("Smaller", True),
-        o("Greater", why="Being solid doesn't make it denser here. The same mass takes up more volume, so mass ÷ volume is smaller."),
-        o("The same", why="The mass is the same but the volume is bigger, so mass ÷ volume is smaller.")])],
+        o("The same", why="The mass is the same but the volume is bigger, so mass ÷ volume is smaller."),
+        o("Greater", why="Being solid doesn't make it denser here. The same mass takes up more volume, so mass ÷ volume is smaller.")])],
      "Freezing doesn't change the mass. The ice takes up more volume, so its density (mass ÷ volume) is less than the water's. That is why ice floats on water.",
-     ["density", "mass", "volume"])
+     ["density", "mass", "volume"], scale=True)
 
 v = []
 for mat, a, m, b in [("aluminium", 2, "21.6", 4), ("copper", 2, "71.2", 3), ("oak", 5, "87.5", 10), ("iron", 2, "63.2", 6), ("glass", 2, "20", 3), ("wax", 4, "57.6", 2)]:
@@ -173,8 +173,8 @@ v = []
 for c, r in [(60, 0.8), (80, 1.2), (40, 1.6), (100, 0.9), (60, 1.4), (40, 0.8)]:
     top = r6(c + 100 * r)
     v.append({"c": c, "r": r, "top": top, "answer": r, "tops": sp(top), "ml": sp(round(top - c, 6)), "ans": fa(r)})
-numeric("S38-24", "P5.4", 3, "A measuring cylinder stands on a balance. A student pours in a liquid, a little at a time. After each pour she records the volume of liquid "
-        "and the balance reading (cylinder and liquid together). The graph shows her results. Calculate the density of the liquid.", "g/cm³", v,
+numeric("S38-24", "P5.4", 3, "A measuring cylinder stands on a balance. A student pours in a liquid, a little at a time. "
+        "The graph shows the balance reading (cylinder and liquid) against the volume of liquid. Calculate the density of the liquid.", "g/cm³", v,
         "Where the line meets the axis (no liquid) is the mass of the empty cylinder, {c} g. At 100 cm³ the reading is {tops} g, so the mass of liquid is the reading minus the cylinder. "
         "This is the gradient of the line.\nm = {tops} − {c}\nm = {ml} g\nρ = m ÷ V\nρ = {ml} ÷ 100\nρ = {ans} g/cm³",
         ["density", "gradient", "mass"], wrong_from=["top/100", "c/100", "100/top", "100/(top-c)", "(top+c)/100", "top"],
@@ -204,17 +204,17 @@ twotier("S38-26", "P5.4", 2, "With nothing on its pan, a student's electronic ba
         ["zero error", "density", "balance"])
 
 twotier("S38-27", "P5.4", 2,
-        "To find the density of a liquid, a student can use either a 50 cm³ measuring cylinder marked every 1 cm³, or a 50 cm³ density bottle. A density bottle has a stopper "
-        "with a narrow hole through it: when the full bottle is stoppered, any extra liquid comes out through the hole.",
-        "Which measures the volume of liquid more exactly?",
+        "A student needs 50 cm³ of a liquid. She can use a measuring cylinder marked every 1 cm³, or a 50 cm³ density bottle. "
+        "When the stopper is pushed into a full density bottle, extra liquid escapes through a narrow hole in the stopper.",
+        "Which gives the more accurate volume?",
         [o("The density bottle", True),
          o("The measuring cylinder", why="The cylinder's scale can only be read to about 1 cm³. The bottle holds exactly the same volume every time, with nothing to read."),
-         o("They are equally exact", why="Both hold about 50 cm³, but the cylinder can only be read to about 1 cm³, while the bottle is filled to exactly the same volume every time.")],
+         o("They are equally accurate", why="Both hold about 50 cm³, but the cylinder can only be read to about 1 cm³, while the bottle is filled to exactly the same volume every time.")],
         "Why?",
         [o("It holds the same volume every time, with nothing to read.", True, sup="The density bottle"),
          o("A cylinder can be read at the bottom of the meniscus, at eye level.", why="Reading the meniscus well still only gives the volume to about 1 cm³ on this scale.", sup="The measuring cylinder"),
          o("Liquid lost through the hole makes the bottle's volume uncertain.", why="Only the extra liquid comes out of the hole. What stays in fills the bottle exactly, every time.", sup="The measuring cylinder"),
-         o("Both hold 50 cm³, so neither volume is more certain than the other.", why="The same volume doesn't mean the same certainty: the cylinder can only be read to about 1 cm³.", sup="They are equally exact")],
+         o("Both hold 50 cm³, so neither volume is more certain than the other.", why="The same volume doesn't mean the same certainty: the cylinder can only be read to about 1 cm³.", sup="They are equally accurate")],
         "A density bottle always holds the same exactly known volume, so there is no scale or meniscus to read. Find the mass of liquid from the full and empty bottle on a balance.",
         ["density bottle", "accurate", "volume"])
 
@@ -444,22 +444,22 @@ multi("S41-30", "P5.15", 2, "A steel cylinder holds air. A small hollow rubber b
       "The air molecules move randomly in all directions and hit every surface they can reach, including the top of the cylinder and any object inside it. Each hit exerts a force, so there is a pressure on every one of those surfaces.",
       ["pressure", "collisions", "random motion"])
 
-cols("S41-31", "P5.15", 3, "Flasks A and B are identical and at the same temperature. Flask A holds twice as many gas molecules as flask B. "
-     "Compare flask A with flask B. Choose one answer in each column.",
+cols("S41-31", "P5.15", 3, "Flasks X and Y are identical and at the same temperature. Flask X holds twice as many gas molecules as flask Y. "
+     "How does flask X compare with flask Y? Choose one answer in each column.",
      [("Number of hits on each wall per second",
-       [o("Greater in A", True),
+       [o("Greater in X", True),
         o("The same", why="With twice as many molecules moving at the same speeds, twice as many hit each wall every second."),
-        o("Smaller in A", why="More molecules in the same space means more of them hit each wall every second, not fewer.")]),
+        o("Smaller in X", why="More molecules in the same space means more of them hit each wall every second, not fewer.")]),
       ("Average force of each hit",
        [o("The same", True),
-        o("Greater in A", why="Each hit depends on how fast a molecule moves, which depends on the temperature. The temperature is the same."),
-        o("Smaller in A", why="Being more crowded doesn't make the molecules slower. At the same temperature, each hit is just as hard.")]),
+        o("Greater in X", why="Each hit depends on how fast a molecule moves, which depends on the temperature. The temperature is the same."),
+        o("Smaller in X", why="Being more crowded doesn't make the molecules slower. At the same temperature, each hit is just as hard.")]),
       ("Pressure on the walls",
-       [o("Greater in A", True),
+       [o("Greater in X", True),
         o("The same", why="Each hit is just as hard, but there are more hits each second, so the total force on each wall, and so the pressure, is greater."),
-        o("Smaller in A", why="More hits each second with the same force each gives a bigger total force on each m² of wall.")])],
+        o("Smaller in X", why="More hits each second with the same force each gives a bigger total force on each m² of wall.")])],
      "At the same temperature each hit gives the same force on average. Twice as many molecules make more hits on each wall per second, so the total force on each m² (the pressure) is greater.",
-     ["pressure", "collisions", "force"], not_with=NW("S41-11", "S41-15"))
+     ["pressure", "collisions", "force"], scale=True, not_with=NW("S41-11", "S41-15"))
 
 mcq("S41-32", "P5.15", 2, "A partly blown-up balloon is tied shut and put inside a sealed glass jar. Air is pumped out of the jar, and the balloon gets bigger. Why?",
     [o("Fewer air molecules hit the outside of the balloon each second", True),

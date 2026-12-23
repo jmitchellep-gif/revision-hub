@@ -668,30 +668,30 @@ multi("S79-05", "P6.17", 2, "Which of these are true for a working transformer? 
 _UPD = ["It increases", "It decreases", "It stays the same"]
 cols("S79-06a", "P6.17", 2,
      "A 100% efficient transformer has 200 turns on its primary coil and 800 turns on its secondary coil. "
-     "From the primary side to the secondary side, what happens to each quantity? Choose one answer in each column.",
+     "From the primary coil to the secondary coil, what happens to the voltage and the current? Choose one answer in each column.",
      [("Voltage",
        [o(_UPD[0], True),
-        o(_UPD[1], why="The secondary coil has more turns than the primary, so the voltage goes up by the turns ratio, 800 ÷ 200 = 4."),
-        o(_UPD[2], why="The voltage stays the same only when both coils have the same number of turns.")]),
+        o(_UPD[2], why="The voltage stays the same only when both coils have the same number of turns."),
+        o(_UPD[1], why="The secondary coil has more turns than the primary, so the voltage goes up by the turns ratio, 800 ÷ 200 = 4.")]),
       ("Current",
-       [o(_UPD[1], True),
-        o(_UPD[0], why="Power in equals power out (Vp × Ip = Vs × Is), so if the voltage goes up the current must go down."),
-        o(_UPD[2], why="The voltage goes up, and power in = power out, so the current must go down.")])],
+       [o(_UPD[0], why="Power in equals power out (Vp × Ip = Vs × Is), so if the voltage goes up the current must go down."),
+        o(_UPD[2], why="The voltage goes up, and power in = power out, so the current must go down."),
+        o(_UPD[1], True)])],
      "More turns on the secondary coil means a higher output voltage (step-up). Power in = power out, so the current goes down by the same factor: here voltage × 4, current ÷ 4.",
-     ["step-up transformer", "turns", "current"], not_with=["S79-24", "S79-34"], band="more secondary turns")
+     ["step-up transformer", "turns", "current"], not_with=["S79-24", "S79-34"], band="more secondary turns", scale=True)
 cols("S79-06b", "P6.17", 2,
      "A 100% efficient transformer has 1500 turns on its primary coil and 300 turns on its secondary coil. "
-     "From the primary side to the secondary side, what happens to each quantity? Choose one answer in each column.",
+     "From the primary coil to the secondary coil, what happens to the voltage and the current? Choose one answer in each column.",
      [("Voltage",
-       [o(_UPD[1], True),
-        o(_UPD[0], why="The secondary coil has fewer turns than the primary, so the voltage goes down by the turns ratio, 1500 ÷ 300 = 5."),
-        o(_UPD[2], why="The voltage stays the same only when both coils have the same number of turns.")]),
+       [o(_UPD[0], why="The secondary coil has fewer turns than the primary, so the voltage goes down by the turns ratio, 1500 ÷ 300 = 5."),
+        o(_UPD[2], why="The voltage stays the same only when both coils have the same number of turns."),
+        o(_UPD[1], True)]),
       ("Current",
        [o(_UPD[0], True),
-        o(_UPD[1], why="Power in equals power out (Vp × Ip = Vs × Is), so if the voltage goes down the current must go up."),
-        o(_UPD[2], why="The voltage goes down, and power in = power out, so the current must go up.")])],
+        o(_UPD[2], why="The voltage goes down, and power in = power out, so the current must go up."),
+        o(_UPD[1], why="Power in equals power out (Vp × Ip = Vs × Is), so if the voltage goes down the current must go up.")])],
      "Fewer turns on the secondary coil means a lower output voltage (step-down). Power in = power out, so the current goes up by the same factor: here voltage ÷ 5, current × 5.",
-     ["step-down transformer", "turns", "current"], not_with=["S79-24", "S79-34"], band="fewer secondary turns")
+     ["step-down transformer", "turns", "current"], not_with=["S79-24", "S79-34"], band="fewer secondary turns", scale=True)
 
 mcq("S79-07", "P6.17", 2,
     "The input voltage to a transformer stays the same. How could the primary coil be changed to give a larger output voltage?",

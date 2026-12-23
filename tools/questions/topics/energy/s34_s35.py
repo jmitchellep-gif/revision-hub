@@ -224,17 +224,17 @@ numeric("S34-11", "P4.11", 3,
                    lines=[dict(pts=[[0, "{F1}"], ["{d1}", "{F1}"], ["{d1}", "{F2}"], ["{D}", "{F2}"]])]))
 
 cols("S34-17", "P4.11", 3,
-     "A worker needs to raise a heavy crate onto a lorry. Instead of lifting it straight up at a steady speed, she pushes it at a steady speed up a long, gentle ramp. There is a small friction force between the crate and the ramp. Compared with lifting it straight up, how big are the force she needs and the work she does? Choose one answer in each column.",
+     "A worker pushes a heavy crate at a steady speed up a long, gentle ramp onto a lorry, instead of lifting it straight up. There is a little friction on the ramp. Compared with lifting it straight up, how big are the force she needs and the work she does? Choose one answer in each column.",
      [("The force she needs",
        [o("Smaller", True),
         o("The same", why="On a gentle ramp she only has to push against part of the crate's weight, plus friction, so she needs a smaller force."),
         o("Bigger", why="A long, gentle ramp lets her use a smaller force; the price is that she pushes over a longer distance.")]),
       ("The work she does",
-       [o("Bigger", True),
+       [o("Smaller", why="The crate gains the same gravitational potential energy either way, and she also does work against friction, so she can't do less work."),
         o("The same", why="It would be the same with no friction. Here she also does work against friction, so she does more work in total."),
-        o("Smaller", why="The crate gains the same gravitational potential energy either way, and she also does work against friction, so she can't do less work.")])],
+        o("Bigger", True)])],
      "A ramp swaps a smaller force for a longer distance. The crate gains the same gravitational potential energy either way, but on the ramp she also does work against friction, which transfers extra energy to thermal stores. So the force is smaller and the work done is bigger.",
-     ["work done", "force", "friction"])
+     ["work done", "force", "friction"], scale=True)
 
 _W3 = ["It doubles", "It stays the same", "It halves", "It becomes 4 times as big"]
 cols("S34-21", "P4.11", 2, "A force pushes a box across a floor. What happens to the work done by the force in each case? Choose one answer in each column.",
@@ -611,17 +611,17 @@ numeric("S35-10", "P4.14", 2, "An object moving at {vs} has {Es} of kinetic ener
         "KE = ½ × m × v². Square the speed, put the numbers in, then rearrange to find m.",
         ["kinetic energy", "mass"], wrong_from=["2*E/v", "E/v**2", "E/v", "0.5*E*v**2", "E/(2*v**2)", "2*E*v**2", "E/(0.5*v)"])
 
-twotier("S35-11", "P4.14", 3, "Car A has a mass of 1000 kg and moves at 20 m/s. Car B has a mass of 2000 kg and moves at 10 m/s.",
-        "Which car has more kinetic energy?",
-        [o("Car A", True),
-         o("Car B", why="B has twice the mass, but A has twice the speed, and speed is squared. A: 200 000 J; B: 100 000 J."),
-         o("They have the same kinetic energy", why="Mass × speed is the same for both, but KE uses speed squared: A has 200 000 J and B has 100 000 J.")],
+twotier("S35-11", "P4.14", 3, "A car of mass 1000 kg moves at 20 m/s. A van of mass 2000 kg moves at 10 m/s.",
+        "Which has more kinetic energy?",
+        [o("The car", True),
+         o("The van", why="The van has twice the mass, but the car has twice the speed, and speed is squared. Car: 200 000 J; van: 100 000 J."),
+         o("They have the same kinetic energy", why="Mass × speed is the same for both, but KE uses speed squared: the car has 200 000 J and the van 100 000 J.")],
         "Why?",
-        [o("Car A's speed is double Car B's, and the speed is squared.", True, sup="Car A"),
-         o("Car B is twice as heavy, so it has twice the kinetic energy.", why="Twice the mass would double the KE at the same speed, but B is slower, and the speed is squared. A: 200 000 J; B: 100 000 J.", sup="Car B"),
-         o("Mass × speed is 20 000 kg m/s for both of the cars.", why="Mass × speed is momentum, not kinetic energy. KE = ½ × m × v² uses speed squared.", sup="They have the same kinetic energy"),
-         o("Kinetic energy depends only on speed squared, and Car A is faster.", why="KE depends on the mass too: KE = ½ × m × v². A wins because its doubled speed is squared, which outweighs B's doubled mass.", sup="Car A")],
-        "KE = ½ × m × v²\nA: ½ × 1000 × 20² = 200 000 J\nB: ½ × 2000 × 10² = 100 000 J\nDoubling the speed multiplies the KE by 4; doubling the mass only by 2.",
+        [o("The car's speed is double the van's, and the speed is squared.", True, sup="The car"),
+         o("The van is twice as heavy, so it has twice the kinetic energy.", why="Twice the mass would double the KE at the same speed, but the van is slower, and the speed is squared. Car: 200 000 J; van: 100 000 J.", sup="The van"),
+         o("Mass × speed is 20 000 kg m/s for both of them.", why="Mass × speed is momentum, not kinetic energy. KE = ½ × m × v² uses speed squared.", sup="They have the same kinetic energy"),
+         o("Kinetic energy depends only on speed squared, and the car is faster.", why="KE depends on the mass too: KE = ½ × m × v². The car wins because its doubled speed is squared, which outweighs the van's doubled mass.", sup="The car")],
+        "KE = ½ × m × v²\nCar: ½ × 1000 × 20² = 200 000 J\nVan: ½ × 2000 × 10² = 100 000 J\nDoubling the speed multiplies the KE by 4; doubling the mass only by 2.",
         ["kinetic energy", "speed"])
 
 _K3 = ["2 times", "3 times", "4 times", "6 times", "9 times"]

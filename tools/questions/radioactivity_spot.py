@@ -83,7 +83,7 @@ sp("S53-62", "P7.7", 2, "A student describes beta decay of [[14|6|X]].",
    [o("The atomic number goes up by 1, to 7.", True), o("The atomic number stays the same, at 6.", why="A proton is gained, so it goes up."),
     o("The atomic number goes up by 2, to 8.", why="One neutron becomes one proton."), o("The atomic number goes down by 2, to 4.", why="That's alpha decay.")],
    "Beta decay: a neutron becomes a proton, so the atomic number goes up by 1.", ["beta decay", "atomic number"])
-sp("S53-63", "P7.8", 2, "A student works out the numbers A and Z of the particle P in [[60|27|X]] → [[60|28|Y]] + [[A|Z|P]].",
+sp("S53-63", "P7.8", 2, "A student works out the mass number A and the atomic number Z of particle P in [[60|27|X]] → [[60|28|Y]] + [[A|Z|P]].",
    ["Mass numbers: 60 = 60 + A", "A = 0", "Atomic numbers: 27 + Z = 28", "Z = 28 − 27", "= +1"], 2,
    [o("Atomic numbers: 27 = 28 + Z", True),
     o("Atomic numbers: 27 = 28 − Z", why="Everything on the right of the arrow is added together: 27 = 28 + Z. Z can be negative."),

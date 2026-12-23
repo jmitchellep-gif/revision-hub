@@ -158,7 +158,7 @@ cols("S70-10", "P2.23", 2, "{stem} Choose one answer in each column.",
                {"stem": "A student tests how the number of rubs affects the charge on a polythene rod. After rubbing, she holds the rod 3 cm from a hanging charged ball and measures how far the ball moves.",
                 "iv": "The number of rubs", "dv": "How far the ball moves", "cv": "The rod-to-ball distance"}])
 
-mcq("S70-11", "P2.23", 2, "A student investigates how {iv} affects how far a charged rod pushes a hanging charged ball. Which of these must she keep the same, because changing it would change how far the ball moves?",
+mcq("S70-11", "P2.23", 2, "A student charges a rod and measures how far it pushes a hanging charged ball. She investigates whether {iv} changes this distance. Which of these must she keep the same to make it a fair test?",
     [o("{key}", True),
      o("{ivc}", why="That is what she changes on purpose: the independent variable. It can't also be kept the same."),
      o("How far the hanging ball moves each time", why="That is what she measures: the dependent variable. It is her result, so it can't be kept the same."),
@@ -166,7 +166,7 @@ mcq("S70-11", "P2.23", 2, "A student investigates how {iv} affects how far a cha
     "A control variable is one that would change the result if it changed, such as {key2}, so it is kept the same. {ivc} is what she changes (independent variable), and how far the ball moves is what she measures (dependent variable).",
     ["control variable"],
     variants=[{"iv": "the material of the rod", "ivc": "The material of the rod", "key": "The distance from the rod to the ball", "key2": "the distance from the rod to the ball"},
-              {"iv": "the distance from the rod to the ball", "ivc": "The distance from the rod to the ball", "key": "The number of times the rod is rubbed", "key2": "the number of times the rod is rubbed"},
+              {"iv": "the gap between the rod and the ball", "ivc": "The gap between the rod and the ball", "key": "The number of times the rod is rubbed", "key2": "the number of times the rod is rubbed"},
               {"iv": "the type of cloth used", "ivc": "The type of cloth used", "key": "The number of times the rod is rubbed", "key2": "the number of times the rod is rubbed"}])
 
 mcq("S70-12", "P2.23", 2, "A student measures the charge on {what}. Which graph should she draw, and why?",
@@ -415,7 +415,7 @@ spot("S70-62", "P2.23", 2, "A student plans how to show that a rubbed rod is cha
      "A charged rod attracts small pieces of uncharged paper, whatever the sign of its charge, so the paper jumps up to it.",
      ["attract", "friction"], practice=True, not_with=["S70-08"])
 
-spot("S70-63", "P2.23", 2, "A student measures how far a charged rod pushes a hanging ball four times: 3.4 cm, 3.6 cm, 6.1 cm and 3.5 cm. A repeat test shows that 6.1 cm was anomalous. She works out the mean of the valid readings.",
+spot("S70-63", "P2.23", 2, "A student measures how far a charged rod pushes a hanging ball. Her readings are 3.4 cm, 3.6 cm, 6.1 cm and 3.5 cm, and 6.1 cm is anomalous. She works out the mean.",
      ["Readings: 3.4 cm, 3.6 cm, 6.1 cm, 3.5 cm", "Mean = (3.4 + 3.6 + 6.1 + 3.5) ÷ 4", "= 16.6 ÷ 4", "= 4.15 cm"], 1,
      [o("Mean = (3.4 + 3.6 + 3.5) ÷ 3", True),
       o("Mean = (3.4 + 3.6 + 3.5) ÷ 4", why="She left out the anomaly, so only three readings remain: divide by 3."),
@@ -1054,15 +1054,15 @@ multi("S72-29", "P2.28", 3, "In an inkjet printer, charged ink drops are deflect
       "A bigger charge on the drop or a bigger voltage on the plates gives a bigger force. A smaller mass with the same charge is accelerated more by the same force. Each gives more deflection.",
       ["inkjet printer"], not_with=["S72-30"])
 
-twotier("S72-30", "P2.28", 2, "Two ink drops with the same mass and speed pass between the same charged plates. Drop A has a bigger charge than drop B, of the same type.",
+twotier("S72-30", "P2.28", 2, "Two ink drops with the same mass and speed pass between the same charged plates. Both drops have the same type of charge, but drop P has more of it.",
         "Which drop is deflected more?",
-        [o("Drop A", True), o("Drop B", why="The drop with the bigger charge feels the bigger force, so it is deflected more."),
+        [o("Drop P", True), o("Drop Q", why="The drop with the bigger charge feels the bigger force, so it is deflected more."),
          o("Both the same", why="The force depends on the drop's charge too, so the drop with more charge is deflected more.")],
         "Why?",
-        [o("A bigger charge feels a bigger force from the plates.", True, sup="Drop A"),
-         o("A bigger charge makes the plates repel the drop less strongly.", why="For the same plates, a bigger charge feels a bigger electric force.", sup="Drop B"),
+        [o("A bigger charge feels a bigger force from the plates.", True, sup="Drop P"),
+         o("A bigger charge makes the plates repel the drop less strongly.", why="For the same plates, a bigger charge feels a bigger electric force.", sup="Drop Q"),
          o("The force depends only on the plates, not on the drop.", why="The force depends on the drop's charge as well as on the plates.", sup="Both the same"),
-         o("The plates pull harder on a drop that carries less charge.", why="For the same plates, a bigger charge feels a bigger electric force.", sup="Drop B")],
+         o("The plates pull harder on a drop that carries less charge.", why="For the same plates, a bigger charge feels a bigger electric force.", sup="Drop Q")],
         "The force on a charged drop between the plates gets bigger when its charge is bigger. With the same mass and speed, the drop with more charge is deflected more.",
         ["inkjet printer"], not_with=["S72-29"])
 

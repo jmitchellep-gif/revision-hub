@@ -79,16 +79,16 @@
    "The forces change at a steady rate (a straight-line graph), not in inverse proportion. To find one support force, take moments about the other support."
   ],
   "ex": {
-   "q": "A light beam 3.5 m long rests on supports A and B at its ends. A 700 N load sits 1.0 m from A. Find the force from each support.",
+   "q": "A light beam 3.5 m long rests on supports P and Q at its ends. A 700 N load sits 1.0 m from P. Find the force from each support.",
    "steps": [
-    "Moments about A: force from B × 3.5 = 700 × 1.0",
-    "Force from B = 700 ÷ 3.5",
+    "Moments about P: force from Q × 3.5 = 700 × 1.0",
+    "Force from Q = 700 ÷ 3.5",
     " = 200 N",
-    "Force from A = 700 − 200",
+    "Force from P = 700 − 200",
     " = 500 N"
    ]
   },
-  "wrong": "Just saying the load is nearer support A, or calling the change 'inversely proportional', without saying how each support force changes.",
-  "right": "Name the forces and say how each changes: 'as the load moves towards A, the force from A increases and the force from B decreases; they always add up to the load's weight'."
+  "wrong": "Just saying the load is nearer support P, or calling the change 'inversely proportional', without saying how each support force changes.",
+  "right": "Name the forces and say how each changes: 'as the load moves towards P, the force from P increases and the force from Q decreases; they always add up to the load's weight'."
  }
 }

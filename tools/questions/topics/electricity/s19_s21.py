@@ -257,13 +257,13 @@ spot("S19-24", "P2.7", 2, "A student explains how the lamps in a house are wired
      "Parallel branches are each connected across the supply, so each lamp gets the full mains voltage (230 V). The voltage is only shared in series.",
      ["parallel", "voltage"], not_with=["S19-20", "S19-64"])
 
-cols("S19-25", "P2.7", 3, "A heater has a warning lamp. The lamp must be on whenever the heater is on and off whenever it is off. If the lamp breaks, the heater must still work. One switch controls them. Choose one answer in each column.",
+cols("S19-25", "P2.7", 3, "A heater has a warning lamp that is on only when the heater is on. If the lamp breaks, the heater must still work. One switch controls both. How should they be wired? Choose one answer in each column.",
      [("Lamp connected to the heater", [o("In parallel", True),
                                         o("In series", why="In series a broken lamp would stop the heater too, and the two would share the voltage.")]),
-      ("Where the switch goes", [o("In the main wire", True),
-                                 o("In the heater's branch", why="Then the lamp would stay on when the heater is switched off."),
-                                 o("In the lamp's branch", why="Then switching off would only turn off the lamp, not the heater.")])],
-    "Parallel means a broken lamp doesn't stop the heater, and both get the full voltage. A switch in the main wire, before the junction, turns both on and off together.",
+      ("Where the switch goes", [o("Next to the supply, before the circuit splits", True),
+                                 o("In the heater's branch, after the circuit splits", why="Then the lamp would stay on when the heater is switched off."),
+                                 o("In the lamp's branch, after the circuit splits", why="Then switching off would only turn off the lamp, not the heater.")])],
+    "Parallel means a broken lamp doesn't stop the heater, and both get the full voltage. A switch next to the battery, before the circuit splits, turns both on and off together.",
     ["parallel", "series", "switch"])
 
 mcq("S19-26", "P2.7", 3, "A string of 40 identical filament lamps, each made to work at about 6 V, is connected in series to the 230 V mains. Why are they connected in series?",
@@ -483,16 +483,16 @@ mcq("S20-24", "P2.5", 1, "A heater is switched on for {h} hours. What time shoul
     variants=[{"h": "1.5", "s": 5400, "a": 90, "b": 150, "c": 9000}, {"h": "2.5", "s": 9000, "a": 150, "b": 250, "c": 15000},
               {"h": "0.5", "s": 1800, "a": 30, "b": 50, "c": 3000}, {"h": 4, "s": 14400, "a": 240, "b": 400, "c": 24000}])
 
-twotier("S20-25", "P2.5", 2, "Two heaters work on the same 230 V mains. Heater A takes 3 A for 10 minutes. Heater B takes 4 A for 8 minutes.",
+twotier("S20-25", "P2.5", 2, "Two heaters work on the same 230 V mains. Heater P takes 3 A for 10 minutes. Heater Q takes 4 A for 8 minutes.",
         "Which heater transfers more energy?",
-        [o("Heater B", True), o("Heater A", why="A runs for longer, but B takes a bigger current. Work out current × time for each: 30 for A (3 × 10) and 32 for B (4 × 8)."),
-         o("The same", why="Both are on 230 V, but their currents and times differ. Work out current × time for each: 30 for A (3 × 10) and 32 for B (4 × 8).")],
+        [o("Heater Q", True), o("Heater P", why="P runs for longer, but Q takes a bigger current. Work out current × time for each: 30 for P (3 × 10) and 32 for Q (4 × 8)."),
+         o("The same", why="Both are on 230 V, but their currents and times differ. Work out current × time for each: 30 for P (3 × 10) and 32 for Q (4 × 8).")],
         "Why?",
-        [o("Current × time is bigger for heater B.", True, sup="Heater B"),
-         o("Heater A runs for longer, so it must transfer more.", why="Time is only one factor. B's current is bigger, and current × time is bigger for B.", sup="Heater A"),
-         o("Both heaters are on 230 V, so they transfer the same energy.", why="E = I × V × t. The voltage is the same, but the current and the time matter too.", sup="The same"),
-         o("The energy depends only on the time, not the current.", why="E = I × V × t: current matters just as much as time.", sup="Heater A")],
-        "E = I × V × t, and both heaters are on 230 V.\nHeater A: 3 × 230 × 600 = 414 000 J.\nHeater B: 4 × 230 × 480 = 441 600 J, so B transfers more.",
+        [o("Its current × time is bigger, and the voltage is the same.", True, sup="Heater Q"),
+         o("It runs for longer, so it must transfer more.", why="Time is only one factor. Q's current is bigger, and current × time is bigger for Q.", sup="Heater P"),
+         o("It is on the same 230 V as the other, so the energy is the same.", why="E = I × V × t. The voltage is the same, but the current and the time matter too.", sup="The same"),
+         o("Its energy depends only on the time, not the current.", why="E = I × V × t: current matters just as much as time.", sup="Heater P")],
+        "E = I × V × t, and both heaters are on 230 V.\nHeater P: 3 × 230 × 600 = 414 000 J.\nHeater Q: 4 × 230 × 480 = 441 600 J, so Q transfers more.",
         ["energy", "current", "time"])
 
 
@@ -845,13 +845,13 @@ mcq("S21-33", S, 3, "Why can a circuit breaker give better protection than a fus
 # =====================================================================
 # Spot the error practice set (never in a Star check)
 # =====================================================================
-spot("S19-61", "P2.17", 2, "Three lamps, A, B and C, are connected in parallel to a battery. A student works out the current in lamp C.",
-     ["Current from the battery = 1.5 A", "Current in lamp A = 0.4 A", "Current in lamp B = 0.6 A", "Current in lamp C = 1.5 − 0.4 + 0.6", "= 1.7 A"], 3,
-     [o("Current in lamp C = 1.5 − 0.4 − 0.6", True),
-      o("Current in lamp C = 0.4 + 0.6 − 1.5", why="That gives −0.5 A: the subtraction is the wrong way round. Take the branch currents away from the total, 1.5 A."),
-      o("Current in lamp C = 0.4 + 0.6 + 1.5", why="1.5 A is the total. The branch currents add up to it, so take A and B away from it."),
-      o("Current in lamp C = 1.5 − 0.6", why="That only takes away lamp B's current. Lamp A's 0.4 A must come off too.")],
-     "The three branch currents add up to 1.5 A.\n1.5 = 0.4 + 0.6 + C\nC = 1.5 − 0.4 − 0.6\nC = 0.5 A\nA branch can never carry more than the total.",
+spot("S19-61", "P2.17", 2, "Three lamps, P, Q and R, are connected in parallel to a battery. A student works out the current in lamp R.",
+     ["Current from the battery = 1.5 A", "Current in lamp P = 0.4 A", "Current in lamp Q = 0.6 A", "Current in lamp R = 1.5 − 0.4 + 0.6", "= 1.7 A"], 3,
+     [o("Current in lamp R = 1.5 − 0.4 − 0.6", True),
+      o("Current in lamp R = 0.4 + 0.6 − 1.5", why="That gives −0.5 A: the subtraction is the wrong way round. Take the branch currents away from the total, 1.5 A."),
+      o("Current in lamp R = 0.4 + 0.6 + 1.5", why="1.5 A is the total. The branch currents add up to it, so take P and Q away from it."),
+      o("Current in lamp R = 1.5 − 0.6", why="That only takes away lamp Q's current. Lamp P's 0.4 A must come off too.")],
+     "The three branch currents add up to 1.5 A.\n1.5 = 0.4 + 0.6 + R\nR = 1.5 − 0.4 − 0.6\nR = 0.5 A\nA branch can never carry more than the total.",
      ["junction", "current"], carried=[4], practice=True)
 spot("S19-62", "P2.18", 2, "A 12 V battery is connected across two lamps in parallel: one of 4 Ω and one of 8 Ω. A student describes the voltages.",
      ["Each lamp is connected straight across the battery.", "So the voltages across the lamps add up to 12 V.", "So the 8 Ω lamp has the bigger voltage."], 1,

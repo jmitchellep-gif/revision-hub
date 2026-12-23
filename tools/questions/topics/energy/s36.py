@@ -113,17 +113,17 @@ mcq("S36-03", "P4.16", 1, "A {dev} has a power of {P} W. What does this mean?",
     ["power", "watt"], variants=v, not_with=["S36-01", "S36-02", "S36-06", "S36-18"])
 
 twotier("S36-04", "P4.16", 2,
-        "Two cranes lift identical loads through the same height. Crane A takes 20 s. Crane B takes 30 s.",
+        "Two cranes lift identical loads through the same height. A tower crane takes 20 s. A mobile crane takes 30 s.",
         "Which crane has the greater power?",
-        [o("Crane A", True),
-         o("Crane B", why="B takes longer to do the same work, so it transfers energy more slowly: less power."),
-         o("They have the same power", why="They do the same work, but A does it in less time. Power is work done ÷ time.")],
+        [o("The tower crane", True),
+         o("The mobile crane", why="It takes longer to do the same work, so it transfers energy more slowly: less power."),
+         o("They have the same power", why="They do the same work, but the tower crane does it in less time. Power is work done ÷ time.")],
         "Why?",
-        [o("It does the same work in less time.", True, sup="Crane A"),
-         o("It does more work on its load.", why="The loads and heights are the same, so each crane does the same work.", sup="Crane A"),
-         o("It transfers energy for more time.", why="Taking longer to do the same work means a smaller power, not a greater one.", sup="Crane B"),
-         o("Equal loads and heights mean equal power.", why="They mean equal work done, but power also depends on the time. A does the work faster.", sup="They have the same power")],
-        "Power is the rate of doing work. Both cranes do the same work, and A does it in less time, so A has the greater power.",
+        [o("It does the same work in less time.", True, sup="The tower crane"),
+         o("It does more work on its load.", why="The loads and heights are the same, so each crane does the same work.", sup="The tower crane"),
+         o("It transfers energy for more time.", why="Taking longer to do the same work means a smaller power, not a greater one.", sup="The mobile crane"),
+         o("Equal loads and heights mean equal power.", why="They mean equal work done, but power also depends on the time. The tower crane does the work faster.", sup="They have the same power")],
+        "Power is the rate of doing work. Both cranes do the same work, and the tower crane does it in less time, so it has the greater power.",
         ["power", "rate of doing work", "work done"])
 
 _U = ["watt (W)", "joule (J)", "second (s)", "newton (N)"]
@@ -148,20 +148,20 @@ multi("S36-06", "P4.16", 2, "Which of these is the same as a power of 1 W? Choos
       ["watt", "power", "rate of doing work"], not_with=["S36-01", "S36-02", "S36-03"])
 
 twotier("S36-07", "P4.16", 2,
-        "The graph shows the energy transferred by two motors, A and B, against time.",
+        "The graph shows the energy transferred by two motors, P and Q, against time.",
         "Which motor has the greater power?",
-        [o("Motor B", True),
-         o("Motor A", why="A transfers more energy altogether, but over a longer time. Per second, A transfers 800 ÷ 50 = 16 J and B transfers 600 ÷ 25 = 24 J."),
-         o("They have the same power", why="Work out each gradient: A 800 ÷ 50 = 16 W, B 600 ÷ 25 = 24 W.")],
+        [o("Motor Q", True),
+         o("Motor P", why="P transfers more energy altogether, but over a longer time. Per second, P transfers 800 ÷ 50 = 16 J and Q transfers 600 ÷ 25 = 24 J."),
+         o("They have the same power", why="Work out each gradient: P 800 ÷ 50 = 16 W, Q 600 ÷ 25 = 24 W.")],
         "Why?",
-        [o("Its line is steeper, so it transfers more energy each second.", True, sup="Motor B"),
-         o("Its line ends higher, so it transfers more energy altogether.", why="The total energy depends on how long the motor runs. Power is the energy each second: the gradient.", sup="Motor A"),
-         o("Its line goes on for longer, so it does more work altogether.", why="Running for longer adds to the total work, not to the work done each second.", sup="Motor A"),
+        [o("Its line is steeper, so it transfers more energy each second.", True, sup="Motor Q"),
+         o("Its line ends higher, so it transfers more energy altogether.", why="The total energy depends on how long the motor runs. Power is the energy each second: the gradient.", sup="Motor P"),
+         o("Its line goes on for longer, so it does more work altogether.", why="Running for longer adds to the total work, not to the work done each second.", sup="Motor P"),
          o("Both lines start at zero, so they transfer energy equally fast.", why="Every line starts at zero here. How fast energy is transferred is shown by the steepness.", sup="They have the same power")],
-        "Power is the energy transferred per second, so on an energy-time graph it is the gradient.\nA: 800 ÷ 50 = 16 W\nB: 600 ÷ 25 = 24 W",
+        "Power is the energy transferred per second, so on an energy-time graph it is the gradient.\nP: 800 ÷ 50 = 16 W\nQ: 600 ÷ 25 = 24 W",
         ["power", "gradient", "rate of energy transfer"],
         graph=dict(kind="line", xlabel="time in s", ylabel="energy transferred in J", xmax=50, ymax=800, xstep=10, ystep=100,
-                   lines=[dict(pts=[[0, 0], [50, 800]], label="A"), dict(pts=[[0, 0], [25, 600]], label="B")]))
+                   lines=[dict(pts=[[0, 0], [50, 800]], label="P"), dict(pts=[[0, 0], [25, 600]], label="Q")]))
 
 # =====================================================================
 # P4.17 power = work done ÷ time taken

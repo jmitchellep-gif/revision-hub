@@ -138,17 +138,17 @@ numeric("S4-07", "P1.6", 3, "A {th} accelerates steadily at {a} m/s² for {t} s.
         ["acceleration", "change in velocity"], wrong_from=["v+a*t", "a*t", "v-a/t", "v/(a*t)", "v-a"])
 
 twotier("S4-08", "P1.6", 2,
-        "Car A speeds up steadily from 10 m/s to 30 m/s in 10 s. Car B speeds up steadily from rest to 12 m/s in 4 s.",
-        "Which car has the greater acceleration?",
-        [o("Car B", True),
-         o("Car A", why="A gains more velocity in total (20 m/s), but it takes 10 s. That is 2 m/s each second; B gains 3 m/s each second."),
-         o("They have the same acceleration", why="Work out each one: A (30 − 10) ÷ 10 = 2 m/s², B (12 − 0) ÷ 4 = 3 m/s².")],
+        "A car speeds up steadily from 10 m/s to 30 m/s in 10 s. A motorbike speeds up steadily from rest to 12 m/s in 4 s.",
+        "Which has the greater acceleration?",
+        [o("The motorbike", True),
+         o("The car", why="The car gains more velocity in total (20 m/s), but it takes 10 s. That is 2 m/s each second; the motorbike gains 3 m/s each second."),
+         o("They have the same acceleration", why="Work out each one: car (30 − 10) ÷ 10 = 2 m/s², motorbike (12 − 0) ÷ 4 = 3 m/s².")],
         "Why?",
-        [o("Its velocity increases by more in each second.", True, sup="Car B"),
-         o("It gains more velocity altogether.", why="A gains 20 m/s and B only 12 m/s, but A takes longer. Acceleration is the change each second.", sup="Car A"),
-         o("It reaches the higher final velocity.", why="A final velocity doesn't decide the acceleration. What matters is how fast the velocity changes.", sup="Car A"),
+        [o("Its velocity increases by more in each second.", True, sup="The motorbike"),
+         o("It gains more velocity altogether.", why="The car gains 20 m/s and the motorbike only 12 m/s, but the car takes longer. Acceleration is the change each second.", sup="The car"),
+         o("It reaches the higher final velocity.", why="A final velocity doesn't decide the acceleration. What matters is how fast the velocity changes.", sup="The car"),
          o("Both speed up steadily, so the rates match.", why="Steady means each acceleration is constant, not that they are equal: 2 m/s² and 3 m/s².", sup="They have the same acceleration")],
-        "Acceleration is the change in velocity each second.\nA: (30 − 10) ÷ 10 = 2 m/s²\nB: 12 ÷ 4 = 3 m/s²",
+        "Acceleration is the change in velocity each second.\nCar: (30 − 10) ÷ 10 = 2 m/s²\nMotorbike: 12 ÷ 4 = 3 m/s²",
         ["acceleration", "change in velocity"])
 
 spot("S4-09", "P1.6", 2, "A train speeds up from 15 m/s to 35 m/s in 25 s. A student calculates its acceleration.",
@@ -335,7 +335,7 @@ spot("S4-20", "P1.10", 3, "A car travelling at 18 m/s brakes steadily and stops 
      ["v² = u² + 2as", "deceleration"], carried=[3])
 
 cols("S4-21", "P1.10", 2,
-     "A ball is dropped from rest from a height of 20 m. Air resistance can be ignored. Take g = 10 N/kg, and take downwards as positive. A student uses v² = u² + (2 × a × s) to find its speed as it lands. Which values should go into the equation? Choose one in each column.",
+     "A ball is dropped from rest from a height of 20 m. Ignore air resistance. Take g = 10 N/kg and downwards as positive. To find its landing speed with v² = u² + (2 × a × s), which values go in? Choose one answer in each column.",
      [("u", [o("0 m/s", True),
              o("10 m/s", why="u is the speed at the start. The ball is dropped from rest, so u = 0."),
              o("20 m/s", why="20 is the height in metres: that is s. The ball starts from rest, so u = 0.")]),
@@ -452,22 +452,22 @@ numeric("S5-05", "P1.7", 1, "The graph shows how the velocity of a car changes. 
         ["velocity-time graph"], wrong_from=["v1", "tq"], tol=dict(abs=1),
         graph=dict(VT, xmax=20, xstep=2, ymax=35, ystep=5, lines=[dict(pts=[[0, 0], ["{t1}", "{v1}"], [20, "{v1}"]])]))
 
-twotier("S5-06", "P1.7", 2, "The velocity-time graph shows two cars, A (solid line) and B (dashed line), speeding up from rest.",
+twotier("S5-06", "P1.7", 2, "The velocity-time graph shows two cars, P (solid line) and Q (dashed line), speeding up from rest.",
         "Which car has the greater acceleration?",
-        [o("Car A", True),
-         o("Car B", why="B reaches a higher velocity, but it takes twice as long. A's line is steeper: 2 m/s² against B's 1.5 m/s²."),
-         o("They have the same acceleration", why="The lines have different gradients: A gains 20 m/s in 10 s (2 m/s²), B gains 30 m/s in 20 s (1.5 m/s²).")],
+        [o("Car P", True),
+         o("Car Q", why="Q reaches a higher velocity, but it takes twice as long. P's line is steeper: 2 m/s² against Q's 1.5 m/s²."),
+         o("They have the same acceleration", why="The lines have different gradients: P gains 20 m/s in 10 s (2 m/s²), Q gains 30 m/s in 20 s (1.5 m/s²).")],
         "Why?",
-        [o("Its line is steeper.", True, sup="Car A"),
-         o("It reaches the higher velocity.", why="The highest velocity doesn't decide the acceleration. The gradient of the line does.", sup="Car B"),
-         o("It speeds up for the longer time.", why="Speeding up for longer doesn't mean a bigger acceleration. Compare the gradients.", sup="Car B"),
+        [o("Its line is steeper.", True, sup="Car P"),
+         o("It reaches the higher velocity.", why="The highest velocity doesn't decide the acceleration. The gradient of the line does.", sup="Car Q"),
+         o("It speeds up for the longer time.", why="Speeding up for longer doesn't mean a bigger acceleration. Compare the gradients.", sup="Car Q"),
          o("Both lines are straight and start at zero.", why="Straight lines mean each acceleration is constant. Their gradients still differ.", sup="They have the same acceleration")],
-        "The gradient of a velocity-time graph is the acceleration.\nA: 20 ÷ 10 = 2 m/s²\nB: 30 ÷ 20 = 1.5 m/s²\nThe steeper line has the greater acceleration.",
+        "The gradient of a velocity-time graph is the acceleration.\nP: 20 ÷ 10 = 2 m/s²\nQ: 30 ÷ 20 = 1.5 m/s²\nThe steeper line has the greater acceleration.",
         ["velocity-time graph", "gradient", "acceleration"], not_with=["S5-14"],
-        graph=dict(VT, xmax=25, xstep=5, ymax=35, ystep=5, lines=[dict(pts=[[0, 0], [10, 20]], label="A"), dict(pts=[[0, 0], [20, 30]], label="B")]))
+        graph=dict(VT, xmax=25, xstep=5, ymax=35, ystep=5, lines=[dict(pts=[[0, 0], [10, 20]], label="P"), dict(pts=[[0, 0], [20, 30]], label="Q")]))
 
 mcq("S5-07", "P1.7", 3,
-    "In a crash test, a car moving at 15 m/s hits a barrier and stops. In a second test, the car has a soft front, hits the barrier at the same speed and takes longer to stop. Assume the deceleration is constant in each test. How is the velocity-time graph for the second collision different?",
+    "In a crash test, a car hits a barrier at 15 m/s and stops. A second car, with a soft front, hits the barrier at the same speed and takes longer to stop. Each deceleration is constant. How does the second car's velocity-time graph compare with the first car's?",
     [o("Less steep, because the deceleration is smaller", True),
      o("Less steep, because the deceleration is larger", why="A less steep line does mean a different deceleration, but a smaller one: the same change in velocity takes longer."),
      o("Steeper, because the deceleration is smaller", why="A smaller deceleration gives a less steep line, not a steeper one."),

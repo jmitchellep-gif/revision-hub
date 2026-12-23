@@ -243,14 +243,14 @@ mcq("S7-13", "P1.15", 2,
     ["resultant force", "weight"])
 
 cols("S7-14", "P1.15", 1,
-     "In a tug of war, team A pulls the rope to the left with a force of 1200 N. Team B pulls it to the right with a force of 1150 N. The rope starts at rest. Choose one answer in each column.",
+     "In a tug of war, one team pulls the rope to the left with 1200 N. The other team pulls it to the right with 1150 N. The rope starts at rest. Choose one answer in each column.",
      [("Size of the resultant force on the rope", [o("50 N", True),
                                                    o("2350 N", why="That adds the two pulls. They act in opposite directions, so subtract them: 1200 − 1150 = 50 N."),
                                                    o("0 N", why="The pulls are not equal, so they don't cancel: 1200 − 1150 = 50 N.")]),
       ("What the rope does", [o("It moves to the left", True),
-                              o("It moves to the right", why="Team A's pull is the larger one, so the resultant force, and the movement, is towards team A."),
+                              o("It moves to the right", why="The pull to the left is the larger one, so the resultant force, and the movement, is to the left."),
                               o("It stays still", why="There is a resultant force of 50 N to the left, so the rope starts to move that way.")])],
-     "1200 N left and 1150 N right give a resultant of 50 N to the left, so the rope starts to move to the left, towards team A.",
+     "1200 N left and 1150 N right give a resultant of 50 N to the left, so the rope starts to move to the left.",
      ["resultant force"])
 
 mcq("S7-15", "P1.15", 2, "Which pair of forces, acting along the same line, has a resultant of 20 N to the right?",
@@ -356,7 +356,7 @@ cols("S7-20", "P1.15", 2,
                                o("Stays the same", why="The resultant force acts in the direction of motion, so her speed increases."),
                                o("Decreases", why="A resultant force forwards, in the direction she moves, makes her speed up, not slow down.")])],
      "Before: balanced forces, steady speed. After: the forward force is larger, so the resultant is forwards and she speeds up.",
-     ["resultant force", "balanced forces"])
+     ["resultant force", "balanced forces"], scale=True)
 
 v = []
 for th, A, B in [("van", 1200, 300), ("car", 450, 150), ("lorry", 2500, 800), ("motorbike", 90, 30), ("coach", 3600, 1400), ("car", 700, 250)]:
@@ -559,17 +559,17 @@ cols("S8-09", "P1.17", 2, "How does the acceleration of a trolley change in each
      ["acceleration", "resultant force", "mass"], not_with=["S8-10", "S8-18"])
 
 twotier("S8-10", "P1.17", 2,
-        "The same resultant force acts on two trolleys on a flat bench. Trolley A has a mass of 1 kg. Trolley B has a mass of 2 kg.",
+        "The same resultant force acts on a 1 kg trolley and a 2 kg trolley on a flat bench.",
         "Which trolley has the larger acceleration?",
-        [o("Trolley A", True),
-         o("Trolley B", why="B has more mass, so the same force gives it less acceleration: F = m × a."),
+        [o("The 1 kg trolley", True),
+         o("The 2 kg trolley", why="It has more mass, so the same force gives it less acceleration: F = m × a."),
          o("Both the same", why="The force is the same but the masses aren't. F = m × a, so the lighter trolley accelerates more.")],
         "Why?",
-        [o("Trolley A has less mass, so it is easier to speed up.", True, sup="Trolley A"),
-         o("Trolley B has more mass, so the force has more to push on.", why="More mass means more to speed up, so the same force gives it less acceleration.", sup="Trolley B"),
-         o("Trolley B's weight adds to the force, so it speeds up more.", why="Weight acts downwards. On a flat bench it doesn't push the trolley along.", sup="Trolley B"),
+        [o("It has less mass, so it is easier to speed up.", True, sup="The 1 kg trolley"),
+         o("It has more mass, so the force has more to push on.", why="More mass means more to speed up, so the same force gives it less acceleration.", sup="The 2 kg trolley"),
+         o("Its greater weight adds to the force, so it speeds up more.", why="Weight acts downwards. On a flat bench it doesn't push the trolley along.", sup="The 2 kg trolley"),
          o("The force is the same, so the acceleration is the same.", why="The acceleration depends on the mass too: F = m × a.", sup="Both the same")],
-        "A has half the mass of B, so the same force gives it twice the acceleration. For example, a 2 N force gives A 2 m/s² but B only 1 m/s².",
+        "The 1 kg trolley has half the mass, so the same force gives it twice the acceleration. For example, a 2 N force gives it 2 m/s² but the 2 kg trolley only 1 m/s².",
         ["acceleration", "mass"], not_with=["S8-09"])
 
 mcq("S8-11", "P1.17", 1, "A resultant force of 1200 N gives a car an acceleration of 4 m/s². A student writes F = m × a, then 1200 = m × 4. What should the next line be?",
