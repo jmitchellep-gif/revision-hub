@@ -334,19 +334,22 @@ window.Run = (function () {
     c.replaceWith(t.querySelector('.card')); c = document.querySelector('.card'); c.className = cls; c.querySelector('.ft').style.minHeight = had; if (tight()) oneLine(); placeTags();
     if (sel) { var e = c.querySelector(sel); if (e) e.focus(); }
   }
+  /** The option chosen or the number typed, saved beside right or wrong so questions can be reviewed later; never words (John, 24 Dec; docs/hub.md, "Answers"). */
+  function answer(it, r, skip) { var a = skip || r == null || it.type === 'typed' || it.type === 'spot' && r.line == null || !M.savedAnswer ? null : M.savedAnswer(it, r); return a == null || a === '' ? null : String(a); }
   function mark(skip) {
     var i = run.pos, s = run.steps[i], it = find(s), r = run.resp[i];
     var res = skip ? Object.assign(M.markItem(it, s.v, it.type === 'multi' || it.type === 'twotier' || it.type === 'columns' || it.type === 'order' ? [] : it.type === 'typed' ? '' : it.type === 'mcq' ? -1 : {}), { ok: false, skipped: true, why: [] }) : M.markItem(it, s.v, r);
-    if (isDiag(run) && it.type === 'spot') return settle(!skip && r.line === it.wrong);
-    if (isDiag(run)) { settle(!!res.ok || !!res.suggest && !skip); return; }     // a sound-alike spelling counts without asking: "Did you mean" would say how it went
+    if (isDiag(run) && it.type === 'spot') return settle(!skip && r.line === it.wrong, answer(it, r, skip));
+    if (isDiag(run)) { settle(!!res.ok || !!res.suggest && !skip, answer(it, r, skip)); return; }     // a sound-alike spelling counts without asking: "Did you mean" would say how it went
     if (skip) { if (it.type === 'spot') run.resp[i] = { line: r ? r.line : null }; else delete run.resp[i]; res.blank = res.unreadable = false; if (it.type === 'spot') res.lineOk = true; }
+    var a = answer(it, r, skip); if (a) res.a = a;
     moved = Date.now(); run.done[i] = res; paint();
     var b = document.querySelector('.act .gold'); if (b) { b.focus({ preventScroll: true }); if (innerWidth <= 760) document.querySelector('.ft').scrollIntoView({ block: 'end' }); }
   }
   /** A diagnostic test keeps only right or wrong, then moves straight on. */
   var moved = 0;
-  function settle(ok) {
-    moved = Date.now(); var i = run.last = run.pos; run.done[i] = { ok: ok }; delete run.resp[i]; delete run.part[i]; Object.keys(run.order).forEach(function (k) { if (parseInt(k, 10) === i) delete run.order[k]; });
+  function settle(ok, a) {
+    moved = Date.now(); var i = run.last = run.pos; run.done[i] = a ? { ok: ok, a: a } : { ok: ok }; delete run.resp[i]; delete run.part[i]; Object.keys(run.order).forEach(function (k) { if (parseInt(k, 10) === i) delete run.order[k]; });
     var l = Diagnostic.coming(run); if (l.length) { run.pos = l[0]; keep(); return show(); }
     var t = run.t; Diagnostic.save(run); run.over = true; keep(); run = null; location.replace('#diagnostic/' + t);
   }
@@ -432,7 +435,7 @@ window.Run = (function () {
       stars(run).forEach(function (s, n) {
         var mine = sc.filter(function (x) { return x.s.star === s; }), got = mine.filter(function (x) { return x.ok; }).length;
         Stu.mine.results.push({ id: 's' + now + '-' + n, star: s, kind: 'Star check', got: got, of: run.type === 'check' ? run.steps.length : mine.length, auto: true, t: now, stop: res.stop,
-          miss: Stu.by[s].pts.filter(function (p) { return !mine.some(function (x) { return x.s.pt === p && x.ok; }); }), asked: mine.map(function (x) { return [x.s.id + '#' + x.s.v, x.ok ? 1 : 0]; }) });
+          miss: Stu.by[s].pts.filter(function (p) { return !mine.some(function (x) { return x.s.pt === p && x.ok; }); }), asked: mine.map(function (x) { var a = run.done[x.i].a; return [x.s.id + '#' + x.s.v, x.ok ? 1 : 0].concat(a ? [a] : []); }) });
       });
       Stu.mine.weak = pts.filter(function (p) { return p.lost; }).slice(0, 3).concat(Stu.mine.weak.filter(function (w) { return stars(run).indexOf(w.star) < 0; })).slice(0, 6);
     }

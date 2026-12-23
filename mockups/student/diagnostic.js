@@ -56,14 +56,14 @@ window.Diagnostic = (function () {
   /** Questions still to come. Every star gets all of its questions, so nothing during the test hints at how it is going. */
   function coming(run) { return run.steps.map(function (s, i) { return i; }).filter(function (i) { return !run.done[i] || run.done[i].suggest; }); }
 
-  /* ---- the end: saved as question ids with right or wrong, never what was typed or picked ---- */
+  /* ---- the end: saved as question ids with right or wrong, and the option chosen or number typed, never words (docs/hub.md, "Answers") ---- */
   function save(run) {
     var o = tally(run), now = Date.now(), weak = [], short = false;
     Object.keys(o).forEach(function (s, n) {
       var mine = run.steps.map(function (x, i) { return { x: x, d: run.done[i] }; }).filter(function (z) { return z.x.star === s && z.d; }), row;
       if (!mine.length) return;
       S.mine.results.push(row = { id: 'g' + now + '-' + n, star: s, kind: KIND, got: o[s].got, of: o[s].of, auto: true, t: now,
-        miss: S.by[s].pts.filter(function (p) { return !mine.some(function (z) { return z.x.pt === p && z.d.ok; }); }), asked: mine.map(function (z) { return [z.x.id + '#' + z.x.v, z.d.ok ? 1 : 0]; }) });
+        miss: S.by[s].pts.filter(function (p) { return !mine.some(function (z) { return z.x.pt === p && z.d.ok; }); }), asked: mine.map(function (z) { return [z.x.id + '#' + z.x.v, z.d.ok ? 1 : 0].concat(z.d.a ? [z.d.a] : []); }) });
       if (!CosmosStars.passedDiagnostic(row)) { short = true; return; }
       S.by[s].pts.forEach(function (p) {
         var on = mine.filter(function (z) { return z.x.pt === p; }), bad = on.filter(function (z) { return !z.d.ok; });
@@ -109,7 +109,7 @@ window.Diagnostic = (function () {
       '<div class="end">' + (S.story() && lit ? '<a class="quiet" href="#galaxy/' + t + '">See it in your galaxy' + I('go') + '</a>' : '') + '<a class="line" href="' + (on ? '#plan">Your session' : '#topic/' + t + '">Back to ' + S.TOPICS[t]) + '</a></div></section></main>';
   }
 
-  /* ---- one star's questions, with the right answers. What the student answered is never saved, so it can't be shown ---- */
+  /* ---- one star's questions, with the right answers. What the student answered is saved for reviewing the questions, but never comes back from the school Sheet, so it isn't shown ---- */
   function right(l) { return (l || []).filter(function (o) { return o.ok; }); }
   function line(l, n, it, v) {
     var k = l.indexOf('= '), e = function (x) { return QText.rich(x, v); };
