@@ -6724,7 +6724,7 @@
    "lines": [
     "The resistor adds to the total resistance of the circuit.",
     "The battery voltage stays the same.",
-    "The current reaches the lamp before the resistor, so the current in the lamp doesn't change.",
+    "The lamp comes first, so the current in it doesn't change.",
     "So the lamp is just as bright as before."
    ],
    "wrong": 2,

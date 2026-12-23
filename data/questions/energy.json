@@ -362,7 +362,10 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S34-14"
+   ]
   },
   {
    "id": "S30-04",
@@ -1468,7 +1471,11 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S30-15",
+    "S31-26"
+   ]
   },
   {
    "id": "S30-62",
@@ -1521,9 +1528,144 @@
     "practice"
    ],
    "not_with": [
+    "S30-02",
     "S30-06"
    ],
    "source": "original"
+  },
+  {
+   "id": "S30-82",
+   "star": "S30",
+   "spec": "P4.2",
+   "type": "order",
+   "level": 2,
+   "stem": "A child winds up a clockwork toy car and lets it go on a flat floor. It runs until it stops. Put the statements in order to describe the energy transfers.",
+   "statements": [
+    {
+     "t": "The child's chemical store decreases as she turns the key.",
+     "why": "Her muscles push the key round, transferring energy mechanically."
+    },
+    {
+     "t": "The spring inside the toy is wound tighter, so its elastic store increases.",
+     "why": "A twisted or stretched spring stores energy."
+    },
+    {
+     "t": "The toy is let go and speeds up, so its kinetic store increases.",
+     "why": "The spring unwinds and turns the wheels."
+    },
+    {
+     "t": "Friction and air resistance act against the motion until it stops.",
+     "why": "These forces transfer energy away from the kinetic store."
+    },
+    {
+     "t": "The energy has been dissipated to thermal stores of the surroundings.",
+     "why": "It is spread out and can't be used again, but none of it has been destroyed."
+    }
+   ],
+   "feedback": "Chemical store of the child, then elastic store of the spring, then kinetic store of the toy. Forces transfer the energy mechanically from one store to the next. Friction and air resistance then dissipate it to thermal stores of the surroundings.",
+   "key_terms": [
+    "energy store",
+    "elastic",
+    "kinetic",
+    "dissipated"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S30-03",
+    "S30-08",
+    "S30-12",
+    "S30-25",
+    "S30-26",
+    "S30-28",
+    "S31-24",
+    "S34-14"
+   ]
+  },
+  {
+   "id": "S30-84",
+   "star": "S30",
+   "spec": "P4.2",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A battery-powered drone hovers at a fixed height. Its propellers push air downwards.",
+   "tier1": {
+    "q": "As it hovers, what happens to the energy in the drone's gravitational and kinetic stores?",
+    "options": [
+     {
+      "t": "Both stay the same",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Its gravitational store increases",
+      "ok": false,
+      "why": "Its height doesn't change, so its gravitational store stays the same."
+     },
+     {
+      "t": "Its kinetic store increases",
+      "ok": false,
+      "why": "Its speed doesn't change, so its kinetic store stays the same."
+     },
+     {
+      "t": "Both increase",
+      "ok": false,
+      "why": "Its height and speed don't change, so neither store changes."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Its height and speed are steady, so the energy goes to the moving air and thermal stores.",
+      "ok": true,
+      "why": "",
+      "sup": "Both stay the same"
+     },
+     {
+      "t": "Holding it up against gravity puts energy into its gravitational store all the time.",
+      "ok": false,
+      "why": "Its gravitational store depends on its height, which stays the same. The battery's energy goes to the air pushed downwards and to thermal stores.",
+      "sup": "Its gravitational store increases"
+     },
+     {
+      "t": "The battery's energy has to go somewhere, so it goes into the drone's gravitational store.",
+      "ok": false,
+      "why": "It does go somewhere: to the kinetic store of the air pushed downwards, and to thermal stores. The drone's height doesn't change.",
+      "sup": "Its gravitational store increases"
+     },
+     {
+      "t": "The propellers keep spinning, so the drone's kinetic store keeps growing.",
+      "ok": false,
+      "why": "They spin at a steady rate, so their kinetic store stays the same. The battery's energy goes to the moving air and to thermal stores.",
+      "sup": "Its kinetic store increases"
+     }
+    ]
+   },
+   "feedback": "The drone's height and speed stay the same, so its gravitational and kinetic stores don't change. The battery's chemical store decreases: the energy is transferred mechanically to the air pushed downwards, and by heating to thermal stores of the motors and the air.",
+   "key_terms": [
+    "energy store",
+    "gravitational",
+    "kinetic",
+    "chemical"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S30-02",
+    "S30-06",
+    "S30-62",
+    "S35-06"
+   ]
   },
   {
    "id": "S30-20",
@@ -2420,7 +2562,10 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S34-14"
+   ]
   },
   {
    "id": "S30-29",
@@ -2648,7 +2793,130 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S30-20",
+    "S30-21",
+    "S30-25",
+    "S30-26",
+    "S30-27",
+    "S30-28",
+    "S31-24"
+   ]
+  },
+  {
+   "id": "S30-81",
+   "star": "S30",
+   "spec": "P4.3",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which statement of the principle of conservation of energy would score the mark?",
+   "options": [
+    {
+     "t": "Energy cannot be created or destroyed, only transferred.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Energy cannot be lost, only transferred from store to store.",
+     "ok": false,
+     "why": "Examiners give no mark for 'lost': the word they want is destroyed. Energy cannot be created or destroyed."
+    },
+    {
+     "t": "Energy cannot be created, only transferred from store to store.",
+     "ok": false,
+     "why": "That is only half of it. Energy cannot be created, and it cannot be destroyed: both are needed for the mark."
+    },
+    {
+     "t": "Energy should not be wasted, so use devices that are efficient.",
+     "ok": false,
+     "why": "That is about saving energy. The principle says energy cannot be created or destroyed, only transferred."
+    }
+   ],
+   "feedback": "The principle of conservation of energy: energy cannot be created or destroyed. It can only be transferred from one store to another. Examiners withhold the mark for 'lost' in place of destroyed, or for giving only one of the two.",
+   "key_terms": [
+    "conservation of energy",
+    "created",
+    "destroyed"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S30-20",
+    "S30-21",
+    "S30-27",
+    "S30-29",
+    "S30-64"
+   ]
+  },
+  {
+   "id": "S30-83",
+   "star": "S30",
+   "spec": "P4.3",
+   "type": "spot",
+   "level": 3,
+   "stem": "A roller-coaster car starts from rest at the top of a hill 20 m high. It rolls down and then up a second hill, also 20 m high. There is friction on the track. A student predicts what happens.",
+   "lines": [
+    "The car starts from rest, so it has no energy in its kinetic store.",
+    "As it rolls down, its gravitational store decreases and its kinetic store increases.",
+    "Energy is conserved, so its gravitational and kinetic stores add up to the same total all the way.",
+    "So the car just reaches the top of the second hill."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Their total falls as it goes: friction transfers some to thermal stores.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Their total falls as it goes: friction destroys some of the energy on the way.",
+      "ok": false,
+      "why": "Energy can't be destroyed. Friction transfers some of it to thermal stores of the car, the track and the air."
+     },
+     {
+      "t": "Their total falls as it goes: the car's weight uses up some of the energy.",
+      "ok": false,
+      "why": "The weight transfers energy from the gravitational store to the kinetic store; it uses none up. Friction transfers some to thermal stores."
+     },
+     {
+      "t": "Their total falls as it goes: the energy is turned into the friction force.",
+      "ok": false,
+      "why": "A force is not an energy store. Friction transfers energy to thermal stores of the car, the track and the air."
+     }
+    ]
+   },
+   "feedback": "Energy is conserved, but friction transfers some of it to thermal stores of the car, the track and the air. So the car's gravitational and kinetic stores add up to less and less, and it can't climb back up to 20 m: it stops below the top of the second hill and rolls back.",
+   "key_terms": [
+    "conservation of energy",
+    "friction",
+    "dissipated"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S30-25",
+    "S30-26",
+    "S30-29",
+    "S30-64",
+    "S31-24",
+    "S35-19",
+    "S35-20",
+    "S35-23"
+   ]
   },
   {
    "id": "S31-01a",
@@ -3908,6 +4176,118 @@
    "source": "original"
   },
   {
+   "id": "S31-81",
+   "star": "S31",
+   "spec": "P4.4",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A motor has an efficiency of 30%. Which statement of what this means is correct?",
+   "options": [
+    {
+     "t": "30% of the total energy supplied to it is transferred usefully.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Of each 100 J supplied, it wastes 30 J and the rest is useful.",
+     "ok": false,
+     "why": "It is the other way round: 30% is transferred usefully and the other 70% is wasted."
+    },
+    {
+     "t": "It transfers 30 J usefully for every 100 J that it wastes.",
+     "ok": false,
+     "why": "Efficiency compares the useful energy with the total supplied, not with the wasted energy. It transfers 30 J usefully for every 100 J supplied."
+    },
+    {
+     "t": "It transfers 30 J of energy usefully for every second that it runs.",
+     "ok": false,
+     "why": "That would be a useful power of 30 W. Efficiency is a proportion: 30% of the total energy supplied is transferred usefully."
+    }
+   ],
+   "feedback": "Efficiency is the proportion of the total energy supplied that is transferred usefully. An efficiency of 30% means 30% of the total energy supplied is transferred usefully, and the other 70% is wasted. Examiners look for the link between the useful energy and the total supplied.",
+   "key_terms": [
+    "efficiency",
+    "useful energy",
+    "total energy supplied"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S31-09",
+    "S31-10",
+    "S31-62"
+   ]
+  },
+  {
+   "id": "S31-82",
+   "star": "S31",
+   "spec": "P4.4",
+   "type": "spot",
+   "level": 2,
+   "stem": "A motor is supplied with 800 J. It transfers 200 J usefully and wastes 600 J. A student works out its efficiency.",
+   "lines": [
+    "Efficiency compares the useful energy with the wasted energy",
+    "Useful energy = 200 J",
+    "Wasted energy = 600 J",
+    "Efficiency = 200 ÷ 600 × 100%",
+    "= 33%"
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Efficiency compares the useful energy with the total energy supplied",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Efficiency compares the useful energy with the energy the motor still has left",
+      "ok": false,
+      "why": "A motor doesn't keep the energy: it transfers it. Efficiency is the useful energy ÷ the total energy supplied: 25%."
+     },
+     {
+      "t": "Efficiency compares the wasted energy with the 800 J put into the motor",
+      "ok": false,
+      "why": "That gives the proportion wasted, 75%. Efficiency is the useful energy ÷ the total energy supplied: 25%."
+     },
+     {
+      "t": "Efficiency compares the useful energy with the time the motor runs",
+      "ok": false,
+      "why": "Energy ÷ time is power, not efficiency. Efficiency is the useful energy ÷ the total energy supplied: 25%."
+     }
+    ]
+   },
+   "feedback": "Efficiency compares the useful energy with the total energy supplied, never with the wasted energy.\nEfficiency = useful energy ÷ total energy supplied × 100%\n= 200 ÷ 800 × 100%\n= 25%",
+   "key_terms": [
+    "efficiency",
+    "useful energy",
+    "total energy supplied"
+   ],
+   "carried": [
+    3,
+    4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S31-07",
+    "S31-09",
+    "S31-10",
+    "S31-61",
+    "S31-62",
+    "S31-81"
+   ]
+  },
+  {
    "id": "S31-11",
    "star": "S31",
    "spec": "P4.5",
@@ -4386,7 +4766,10 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S75-13"
+   ]
   },
   {
    "id": "S31-25",
@@ -4686,7 +5069,10 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S31-20"
+   ]
   },
   {
    "id": "S31-64",
@@ -4737,7 +5123,152 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S31-24"
+   ]
+  },
+  {
+   "id": "S31-83",
+   "star": "S31",
+   "spec": "P4.5",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A Sankey diagram for a lamp has an input arrow 40 mm wide. The useful arrow, for light, is 10 mm wide. The only other arrow is for energy wasted by heating.",
+   "tier1": {
+    "q": "How wide should the wasted arrow be?",
+    "options": [
+     {
+      "t": "30 mm",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "50 mm",
+      "ok": false,
+      "why": "That adds the useful arrow to the input. The two output arrows together must be as wide as the input: 40 − 10 = 30 mm."
+     },
+     {
+      "t": "10 mm",
+      "ok": false,
+      "why": "The wasted energy needn't equal the useful energy. The two output arrows together must be as wide as the input: 30 mm."
+     },
+     {
+      "t": "40 mm",
+      "ok": false,
+      "why": "Then the outputs would add up to more than the input. The wasted arrow is 40 − 10 = 30 mm."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Energy is conserved, so the outputs add up to the input.",
+      "ok": true,
+      "why": "",
+      "sup": "30 mm"
+     },
+     {
+      "t": "The wasted energy is the input plus the useful energy.",
+      "ok": false,
+      "why": "Energy is conserved: the useful and wasted energy add up to the input, so the wasted arrow is 40 − 10 = 30 mm.",
+      "sup": "50 mm"
+     },
+     {
+      "t": "A lamp always wastes the same energy as it gives out as light.",
+      "ok": false,
+      "why": "There's no rule like that: this lamp wastes three times as much energy as it gives out as light.",
+      "sup": "10 mm"
+     },
+     {
+      "t": "Energy is conserved, so the wasted arrow matches the input arrow.",
+      "ok": false,
+      "why": "Energy is conserved, so the outputs together match the input. A 40 mm wasted arrow would make the outputs add up to 50 mm.",
+      "sup": "40 mm"
+     }
+    ]
+   },
+   "feedback": "Energy is conserved, so the useful and wasted arrows together are as wide as the input arrow.\nWasted arrow = 40 − 10\n= 30 mm\nThe lamp is 25% efficient: 10 mm of the 40 mm input is useful.",
+   "key_terms": [
+    "Sankey diagram",
+    "conservation of energy"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S31-05",
+    "S31-27",
+    "S31-28",
+    "S31-63"
+   ]
+  },
+  {
+   "id": "S31-84",
+   "star": "S31",
+   "spec": "P4.5",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A filament lamp is only 5% efficient. A student explains what happens to the energy supplied to it. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Most of the energy supplied heats the lamp and its surroundings.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Only 5 J in every 100 J supplied is given out as light.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The wasted energy spreads out into the surroundings and can't be used.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Most of the energy supplied to the lamp is destroyed as it glows.",
+     "ok": false,
+     "why": "Energy can't be destroyed. 95% of it is wasted by heating the lamp and its surroundings."
+    },
+    {
+     "t": "The lamp uses up 95% of the energy before it can give out light.",
+     "ok": false,
+     "why": "Energy isn't used up: it is transferred. 95% of it heats the lamp and its surroundings."
+    },
+    {
+     "t": "The wasted energy is stored in the filament, ready to give out later.",
+     "ok": false,
+     "why": "The filament doesn't keep it: the wasted energy spreads out into the surroundings."
+    },
+    {
+     "t": "The lamp is dim, so it must be wasting most of the light it makes.",
+     "ok": false,
+     "why": "Light is the useful output, not the waste. 95% of the energy supplied heats the lamp and its surroundings."
+    }
+   ],
+   "feedback": "Only 5% of the energy supplied is given out as light. The other 95% is wasted: it heats the filament, the glass and the air around the lamp, and spreads out into the surroundings. None of it is destroyed or used up.",
+   "key_terms": [
+    "efficiency",
+    "wasted energy",
+    "dissipated"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S31-23",
+    "S31-24",
+    "S31-63"
+   ]
   },
   {
    "id": "S32-01",
@@ -5565,7 +6096,29 @@
    "not_with": [
     "S32-01",
     "S32-03",
-    "S32-08"
+    "S32-08",
+    "S32-32",
+    "S32-33",
+    "S32-83",
+    "S33-01",
+    "S33-02",
+    "S33-03",
+    "S33-05",
+    "S33-06",
+    "S33-07",
+    "S33-09",
+    "S33-10",
+    "S33-11",
+    "S33-14",
+    "S33-15",
+    "S33-17",
+    "S33-18",
+    "S33-20",
+    "S33-24",
+    "S33-30",
+    "S33-61",
+    "S33-62",
+    "S33-84"
    ],
    "accept_if": [
     [
@@ -5802,7 +6355,68 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S32-01",
+    "S32-02",
+    "S32-08"
+   ]
+  },
+  {
+   "id": "S32-82",
+   "star": "S32",
+   "spec": "P4.6",
+   "type": "spot",
+   "level": 2,
+   "stem": "On a cold morning, a metal bench and a wooden bench stand side by side in a park. A student explains why the metal bench feels colder to touch.",
+   "lines": [
+    "Both benches have been outside all night.",
+    "So they are both at the same temperature as the air.",
+    "Your hand is warmer than either bench.",
+    "Metal holds more cold than wood, so cold flows from the metal into your hand.",
+    "So your hand cools down faster on the metal bench."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Energy flows from your hand into the bench: metal is a better conductor than wood.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Energy flows from your hand into the bench: metal is at a lower temperature than wood.",
+      "ok": false,
+      "why": "Both benches are at the same temperature. Metal feels colder because it is a better conductor, so it carries energy away from your hand faster."
+     },
+     {
+      "t": "Energy flows from your hand into the bench: metal is a better insulator than wood.",
+      "ok": false,
+      "why": "It is the other way round: metal is a better conductor, so energy passes from your hand into it faster."
+     },
+     {
+      "t": "Energy flows from your hand into the bench: metal is a better emitter of infrared than wood.",
+      "ok": false,
+      "why": "Touching passes energy on by conduction, not radiation. Metal is a better conductor than wood, so it carries energy away from your hand faster."
+     }
+    ]
+   },
+   "feedback": "There is no 'cold' to flow. Energy flows from your warmer hand into the bench. Both benches are at the same temperature, but metal is a much better conductor than wood, so it carries energy away from your hand faster and your hand cools more quickly.",
+   "key_terms": [
+    "conduction",
+    "conductor",
+    "temperature"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S32-09"
+   ]
   },
   {
    "id": "S32-14",
@@ -6559,10 +7173,65 @@
     "practice"
    ],
    "not_with": [
+    "S32-14",
+    "S32-15",
     "S32-16",
     "S32-19"
    ],
    "source": "original"
+  },
+  {
+   "id": "S32-81",
+   "star": "S32",
+   "spec": "P4.7",
+   "type": "order",
+   "level": 2,
+   "stem": "A hot-water tank has a heater near the bottom. Put the statements in order to explain how all the water in the tank is heated.",
+   "statements": [
+    {
+     "t": "Water next to the heater is heated.",
+     "why": "Energy passes from the heater to the water touching it."
+    },
+    {
+     "t": "Its particles move further apart, so it becomes less dense.",
+     "why": "The same mass of water now takes up more space."
+    },
+    {
+     "t": "It rises to the top of the tank.",
+     "why": "Less dense water floats up through denser water."
+    },
+    {
+     "t": "Cooler, denser water sinks down to the heater.",
+     "why": "It takes the place of the water that rose, and is heated in turn."
+    },
+    {
+     "t": "A convection current carries energy round until all the water is hot.",
+     "why": "The heated water keeps rising and the cooler water keeps sinking."
+    }
+   ],
+   "feedback": "Heated water expands and becomes less dense, so it rises. Cooler, denser water sinks to the heater and is heated in turn. This convection current carries energy through all the water in the tank.",
+   "key_terms": [
+    "convection",
+    "density",
+    "convection current"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S32-14",
+    "S32-15",
+    "S32-16",
+    "S32-17",
+    "S32-18",
+    "S32-22",
+    "S32-27",
+    "S32-31",
+    "S32-62"
+   ]
   },
   {
    "id": "S32-23",
@@ -7130,7 +7799,10 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S32-24"
+   ]
   },
   {
    "id": "S32-64",
@@ -7181,7 +7853,149 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S32-27",
+    "S32-28"
+   ]
+  },
+  {
+   "id": "S32-83",
+   "star": "S32",
+   "spec": "P4.9",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A metal cube full of hot water has a different surface on each side. A student holds an infrared detector 5 cm from side P and 10 cm from side Q. The reading for side P is larger.",
+   "tier1": {
+    "q": "Does this show that side P is the better emitter of infrared?",
+    "options": [
+     {
+      "t": "No, not from these readings",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes, as its reading is larger",
+      "ok": false,
+      "why": "The detector was nearer to side P, so its reading would be larger anyway. Both distances must be the same."
+     },
+     {
+      "t": "Yes, as the cube is at one temperature",
+      "ok": false,
+      "why": "Every side is at one temperature, but the distances are different, so the readings can't be compared."
+     },
+     {
+      "t": "No, as side Q is further from the hot water",
+      "ok": false,
+      "why": "Every side touches the same hot water. The problem is the detector's distance from each side."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Readings are larger closer up, so both distances must be the same.",
+      "ok": true,
+      "why": "",
+      "sup": "No, not from these readings"
+     },
+     {
+      "t": "A larger reading always means a surface gives out more infrared.",
+      "ok": false,
+      "why": "Not if the detector is closer to it: the reading also depends on the distance.",
+      "sup": "Yes, as its reading is larger"
+     },
+     {
+      "t": "Every side of the cube is at the same temperature, so only the surface matters.",
+      "ok": false,
+      "why": "The temperature is the same, but the distance isn't, and the reading depends on the distance too.",
+      "sup": "Yes, as the cube is at one temperature"
+     },
+     {
+      "t": "The detector also picks up infrared from the student's hand, so it can't be trusted.",
+      "ok": false,
+      "why": "That would affect both readings alike. The real problem is the distance: the detector was nearer to side P.",
+      "sup": "No, not from these readings"
+     }
+    ]
+   },
+   "feedback": "The reading depends on how far the detector is from the surface, as well as on the surface. Side P was nearer, so its larger reading proves nothing. Hold the detector the same distance from every side, then compare the readings.",
+   "key_terms": [
+    "infrared",
+    "emitter",
+    "fair test"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S32-32",
+    "S32-33"
+   ]
+  },
+  {
+   "id": "S32-84",
+   "star": "S32",
+   "spec": "P4.9",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student compares how well four metal rods conduct. She fixes a pin with wax to one end of each rod, heats the other end and times how long each pin takes to fall. Which of these would help make it a fair test? Choose all that apply.",
+   "options": [
+    {
+     "t": "Use rods of the same length and thickness.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Heat each rod with the same flame, in the same way.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Use the same amount of wax to fix each pin.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Repeat the test for each metal and work out a mean.",
+     "ok": false,
+     "why": "That makes the results more reliable, but it doesn't make the test fair: that needs everything except the metal kept the same."
+    },
+    {
+     "t": "Use a hotter flame for the metals that conduct poorly.",
+     "ok": false,
+     "why": "That changes a second variable, so the times can't be compared. Use the same flame for every rod."
+    },
+    {
+     "t": "Use longer rods for the metals that conduct well.",
+     "ok": false,
+     "why": "That changes a second variable. Every rod should be the same size, so that only the metal is different."
+    }
+   ],
+   "feedback": "A fair test changes only one variable, the metal, and keeps everything else the same: the size of the rods, the flame and how it is used, and the amount of wax. Repeating and taking a mean makes the results more reliable, but it doesn't make the test fair.",
+   "key_terms": [
+    "fair test",
+    "control variable",
+    "conduction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S32-23",
+    "S32-24",
+    "S32-26",
+    "S32-29",
+    "S32-63"
+   ]
   },
   {
    "id": "S33-01",
@@ -7692,6 +8506,7 @@
     "infrared"
    ],
    "not_with": [
+    "S32-08",
     "S33-30",
     "S33-62"
    ],
@@ -8262,7 +9077,31 @@
     "radio waves": "Radio waves carry broadcasts. The Sun warms the surface with infrared."
    },
    "not_with": [
-    "S33-03"
+    "S32-03",
+    "S32-08",
+    "S32-32",
+    "S32-33",
+    "S32-61",
+    "S32-83",
+    "S33-01",
+    "S33-02",
+    "S33-03",
+    "S33-05",
+    "S33-06",
+    "S33-07",
+    "S33-09",
+    "S33-10",
+    "S33-11",
+    "S33-14",
+    "S33-15",
+    "S33-17",
+    "S33-18",
+    "S33-20",
+    "S33-24",
+    "S33-30",
+    "S33-61",
+    "S33-62",
+    "S33-84"
    ],
    "accept_if": [
     [
@@ -8519,7 +9358,13 @@
     2
    ],
    "not_with": [
-    "S33-05"
+    "S33-05",
+    "S33-08",
+    "S33-09",
+    "S33-10",
+    "S33-11",
+    "S33-24",
+    "S33-29"
    ],
    "source": "original"
   },
@@ -8576,9 +9421,134 @@
     3
    ],
    "not_with": [
-    "S33-07"
+    "S33-07",
+    "S33-30"
    ],
    "source": "original"
+  },
+  {
+   "id": "S33-82",
+   "star": "S33",
+   "spec": "P4.8",
+   "type": "spot",
+   "level": 3,
+   "stem": "A cup of tea at 80 °C cools in a room. The walls of the room are at 20 °C. A student explains the infrared.",
+   "lines": [
+    "The tea is hot, so it gives out a lot of infrared.",
+    "The walls are cold, so they give out no infrared.",
+    "So the tea takes in no infrared from the walls.",
+    "So the tea cools down as it gives out infrared."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The walls do give out infrared: all objects do, but cooler ones give out less.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The walls do give out infrared: only objects below 0 °C give out none at all.",
+      "ok": false,
+      "why": "No object gives out none: every object gives out infrared, whatever its temperature. Cooler objects give out less."
+     },
+     {
+      "t": "The walls do give out infrared: but only when sunlight has warmed them up.",
+      "ok": false,
+      "why": "Every object gives out infrared all the time, whatever its temperature. Cooler objects give out less."
+     },
+     {
+      "t": "The walls do give out infrared: all objects at any temperature give out the same.",
+      "ok": false,
+      "why": "Hotter objects give out more infrared. The walls at 20 °C give out less from each square metre than the tea at 80 °C."
+     }
+    ]
+   },
+   "feedback": "Every object gives out infrared, whatever its temperature, and hotter objects give out more. The tea takes in some infrared from the cooler walls, but it gives out more than it takes in, so overall it loses energy and cools down.",
+   "key_terms": [
+    "infrared",
+    "emit",
+    "temperature"
+   ],
+   "carried": [
+    2
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S32-08",
+    "S32-12",
+    "S33-07",
+    "S33-10",
+    "S33-30",
+    "S33-62"
+   ]
+  },
+  {
+   "id": "S33-84",
+   "star": "S33",
+   "spec": "P4.8",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "In a solar oven, sunlight shines onto a matt black tray that holds a pot of food. A student explains why the tray is matt black. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Matt black is a good absorber of infrared.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Matt black reflects less infrared than a shiny surface.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Matt black attracts the Sun's rays towards the tray.",
+     "ok": false,
+     "why": "A colour can't pull rays towards it. Matt black absorbs more of the infrared that reaches it."
+    },
+    {
+     "t": "Matt black is a good conductor, so it heats the food faster.",
+     "ok": false,
+     "why": "Colour doesn't change how well the tray conducts. Matt black scores because it is a good absorber of infrared."
+    },
+    {
+     "t": "Matt black is a poor emitter, so the tray keeps its energy in.",
+     "ok": false,
+     "why": "Matt black is a good emitter as well as a good absorber. It scores because it absorbs more of the infrared that reaches it."
+    },
+    {
+     "t": "Matt black stores more thermal energy than other colours do.",
+     "ok": false,
+     "why": "Colour doesn't change how much energy a tray can store. Matt black scores because it is a good absorber of infrared."
+    }
+   ],
+   "feedback": "Matt black absorbs most of the infrared that reaches it, so the tray takes in energy from the sunlight quickly and heats the food. A matt black surface is a good emitter too, not a poor one.",
+   "key_terms": [
+    "infrared",
+    "absorber",
+    "matt black"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S33-01",
+    "S33-03",
+    "S33-09",
+    "S33-10",
+    "S33-12",
+    "S33-25"
+   ]
   },
   {
    "id": "S33-14",
@@ -8807,6 +9777,7 @@
     "vacuum flask"
    ],
    "not_with": [
+    "S32-02",
     "S33-16",
     "S33-26"
    ],
@@ -9351,6 +10322,8 @@
     "reflector"
    ],
    "not_with": [
+    "S32-01",
+    "S32-02",
     "S33-16",
     "S33-17",
     "S33-28"
@@ -9800,7 +10773,13 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S33-14",
+    "S33-15",
+    "S33-23",
+    "S33-27"
+   ]
   },
   {
    "id": "S33-64",
@@ -9853,6 +10832,131 @@
     "practice"
    ],
    "source": "original"
+  },
+  {
+   "id": "S33-81",
+   "star": "S33",
+   "spec": "P4.10",
+   "type": "order",
+   "level": 1,
+   "stem": "A student tests how well different materials insulate a beaker of hot water. Each beaker is wrapped in a different material. Put the steps in order.",
+   "statements": [
+    {
+     "t": "Pour the same volume of hot water into each beaker.",
+     "why": "The same volume keeps the test fair."
+    },
+    {
+     "t": "Measure the starting temperature of each beaker's water.",
+     "why": "It is needed to work out the fall in temperature."
+    },
+    {
+     "t": "Leave all the beakers to cool for 10 minutes.",
+     "why": "Every beaker gets the same time."
+    },
+    {
+     "t": "Measure the final temperature of the water in each beaker.",
+     "why": "Take it after the same time for every beaker."
+    },
+    {
+     "t": "Compare the falls in temperature: the smallest fall shows the best insulator.",
+     "why": "It lets energy out of the water most slowly."
+    }
+   ],
+   "feedback": "Pour in the same volume of hot water, measure its starting temperature, leave every beaker for the same time, then measure the final temperature. The material whose water has the smallest fall in temperature is the best insulator.",
+   "key_terms": [
+    "insulation",
+    "fair test",
+    "temperature"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S33-31",
+    "S33-32"
+   ]
+  },
+  {
+   "id": "S33-83",
+   "star": "S33",
+   "spec": "P4.10",
+   "type": "twotier",
+   "level": 2,
+   "stem": "On a cold day, a small bird fluffs up its feathers.",
+   "tier1": {
+    "q": "What does fluffing up its feathers do?",
+    "options": [
+     {
+      "t": "It traps a thicker layer of air",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It lets more air reach its skin",
+      "ok": false,
+      "why": "Fluffed-up feathers hold a thicker layer of air still; they don't let air flow through to the skin."
+     },
+     {
+      "t": "It makes its feathers shinier",
+      "ok": false,
+      "why": "Fluffing up doesn't change how shiny the feathers are. It traps a thicker layer of air."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why does this help to keep the bird warm?",
+    "options": [
+     {
+      "t": "Still air is a poor conductor and can't form convection currents.",
+      "ok": true,
+      "why": "",
+      "sup": "It traps a thicker layer of air"
+     },
+     {
+      "t": "Air soaks up the cold before it is able to reach the bird's skin.",
+      "ok": false,
+      "why": "There is no 'cold' to soak up. Still air is a poor conductor and can't form convection currents, so energy leaves the bird more slowly.",
+      "sup": "It traps a thicker layer of air"
+     },
+     {
+      "t": "Moving air carries the bird's warmth evenly all over its body.",
+      "ok": false,
+      "why": "Moving air carries energy away from the skin by convection. Still, trapped air keeps it in.",
+      "sup": "It lets more air reach its skin"
+     },
+     {
+      "t": "Shiny feathers reflect infrared back in towards the bird's body.",
+      "ok": false,
+      "why": "Fluffing up doesn't make the feathers shinier. The help comes from the thicker layer of trapped air.",
+      "sup": "It makes its feathers shinier"
+     }
+    ]
+   },
+   "feedback": "Fluffed-up feathers trap a thicker layer of air. Still air is a poor conductor, and trapped air can't move to form convection currents, so energy is transferred from the bird's body more slowly.",
+   "key_terms": [
+    "insulation",
+    "trapped air",
+    "conductor",
+    "convection"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S33-14",
+    "S33-15",
+    "S33-20",
+    "S33-23",
+    "S33-27",
+    "S33-63",
+    "S33-64"
+   ]
   },
   {
    "id": "S34-01a",
@@ -11429,6 +12533,67 @@
    "source": "original"
   },
   {
+   "id": "S34-82",
+   "star": "S34",
+   "spec": "P4.11",
+   "type": "spot",
+   "level": 3,
+   "stem": "A waiter holds a tray up with a steady upward force of 15 N. He carries it 8.0 m across a level floor, keeping it at the same height. A student works out the work done on the tray by his upward force.",
+   "lines": [
+    "F = 15 N",
+    "d = 8.0 m, as the tray moves 8.0 m",
+    "W = F × d",
+    "= 15 × 8.0",
+    "= 120 J"
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "d = 0 m: the tray moves sideways, at right angles to the force",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "d = 0 m: the tray moves at a steady speed, so no force acts on it",
+      "ok": false,
+      "why": "The upward force still acts: it holds the tray up. No work is done because the tray doesn't move upwards, in the direction of the force."
+     },
+     {
+      "t": "d = 0 m: the force is too small to do any work on a tray",
+      "ok": false,
+      "why": "Even a small force does work if the object moves in its direction. Here the tray moves sideways, at right angles to the force."
+     },
+     {
+      "t": "d = 0 m: work is only done when an object speeds up",
+      "ok": false,
+      "why": "Work is done whenever an object moves in the direction of a force, even at a steady speed, as when lifting. Here the tray moves at right angles to the force."
+     }
+    ]
+   },
+   "feedback": "Work done = force × distance moved in the direction of the force. The upward force holds the tray up, but the tray moves sideways, at right angles to the force, so the distance moved in its direction is 0 m.\nW = F × d\n= 15 × 0\n= 0 J",
+   "key_terms": [
+    "work done",
+    "direction of the force"
+   ],
+   "carried": [
+    3,
+    4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S34-04",
+    "S34-10",
+    "S34-62"
+   ]
+  },
+  {
    "id": "S34-05",
    "star": "S34",
    "spec": "P4.12",
@@ -12217,6 +13382,203 @@
     4
    ],
    "source": "original"
+  },
+  {
+   "id": "S34-81",
+   "star": "S34",
+   "spec": "P4.12",
+   "type": "typed",
+   "level": 1,
+   "stem": "Complete the sentence. Work done is equal to the ________ transferred.",
+   "answer_hint": "One word",
+   "accept": [
+    "energy",
+    "the energy",
+    "amount of energy",
+    "energy in joules"
+   ],
+   "reject": [
+    "force",
+    "power",
+    "heat",
+    "distance",
+    "work",
+    "charge",
+    "momentum"
+   ],
+   "tests": {
+    "right": [
+     "energy",
+     "Energy.",
+     "the energy",
+     "enrgy"
+    ],
+    "wrong": [
+     "force",
+     "power",
+     "heat",
+     "distance"
+    ]
+   },
+   "feedback": "Work done is equal to the energy transferred, and both are measured in joules. A force of 50 N that moves an object 2.0 m in its direction does 100 J of work, so it transfers 100 J of energy.",
+   "key_terms": [
+    "work done",
+    "energy transferred"
+   ],
+   "reject_why": {
+    "force": "A force is what does the work. Work done is equal to the energy transferred.",
+    "power": "Power is the rate of energy transfer. Work done is equal to the energy transferred, measured in joules.",
+    "heat": "Some work transfers energy by heating, but not all of it. Work done is equal to the energy transferred.",
+    "distance": "Work done = force × distance moved, but what it is equal to is the energy transferred.",
+    "work": "That repeats the question. Work done is equal to the energy transferred.",
+    "charge": "Work done is equal to the energy transferred, measured in joules.",
+    "momentum": "Momentum isn't transferred by doing work. Work done is equal to the energy transferred."
+   },
+   "model": "energy",
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S34-05",
+    "S34-13",
+    "S34-18"
+   ]
+  },
+  {
+   "id": "S34-83",
+   "star": "S34",
+   "spec": "P4.12",
+   "type": "twotier",
+   "level": 3,
+   "stem": "Two identical cars brake with the same steady braking force. Car P is moving at 10 m/s and car Q at 20 m/s.",
+   "tier1": {
+    "q": "How does car Q's braking distance compare with car P's?",
+    "options": [
+     {
+      "t": "4 times as far",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Twice as far",
+      "ok": false,
+      "why": "Q has twice the speed but 4 times the kinetic energy, so the brakes must do 4 times the work."
+     },
+     {
+      "t": "The same distance",
+      "ok": false,
+      "why": "The force is the same, but Q has more kinetic energy to remove, so the brakes must act over a longer distance."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Q has 4 times the kinetic energy, and work done = force × distance.",
+      "ok": true,
+      "why": "",
+      "sup": "4 times as far"
+     },
+     {
+      "t": "Q has twice the speed, so it needs twice the work to stop.",
+      "ok": false,
+      "why": "Kinetic energy goes with speed squared, so Q has 4 times the kinetic energy and the brakes must do 4 times the work. With the same force, that takes 4 times the distance.",
+      "sup": "Twice as far"
+     },
+     {
+      "t": "Q has twice the speed, so twice the kinetic energy and twice the work done.",
+      "ok": false,
+      "why": "Kinetic energy depends on speed squared: twice the speed means 4 times the kinetic energy.",
+      "sup": "Twice as far"
+     },
+     {
+      "t": "The braking force is the same, so both cars stop in the same distance.",
+      "ok": false,
+      "why": "The same force must do more work to stop Q, so it has to act over a longer distance.",
+      "sup": "The same distance"
+     }
+    ]
+   },
+   "feedback": "KE = ½ × m × v², so twice the speed gives 4 times the kinetic energy. The brakes must do work equal to all of it. Work done = force × distance, so with the same force, car Q needs 4 times the braking distance.",
+   "key_terms": [
+    "work done",
+    "kinetic energy",
+    "braking distance"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S35-11",
+    "S35-12"
+   ]
+  },
+  {
+   "id": "S34-84",
+   "star": "S34",
+   "spec": "P4.12",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A car brakes and stops, and its brakes get hot. A student explains why, using work done. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "The friction force from the brakes does work as the car slows down.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Energy is transferred from the car's kinetic store to thermal stores of the brakes.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Friction destroys the energy in the car's kinetic store as the brakes slow the car down.",
+     "ok": false,
+     "why": "Energy can't be destroyed. The work done by friction transfers it to thermal stores of the brakes."
+    },
+    {
+     "t": "The friction force from the brakes creates energy in their thermal stores.",
+     "ok": false,
+     "why": "Energy can't be created. The work done by friction transfers energy from the kinetic store to thermal stores."
+    },
+    {
+     "t": "No work is done, because the car ends up not moving at all.",
+     "ok": false,
+     "why": "Work is done while the car moves and the friction force acts. It doesn't matter that the car ends at rest."
+    },
+    {
+     "t": "Energy is transferred from the car's kinetic store to an elastic store in the brake pads.",
+     "ok": false,
+     "why": "The brake pads aren't stretched or squashed to store it. The energy goes to thermal stores of the brakes and the air."
+    }
+   ],
+   "feedback": "As the car slows down, the friction force from the brakes does work on the wheels. Work done is equal to energy transferred, so energy goes from the car's kinetic store to thermal stores of the brakes and the surroundings.",
+   "key_terms": [
+    "work done",
+    "friction",
+    "thermal store"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S30-03",
+    "S30-28",
+    "S34-13",
+    "S34-14",
+    "S34-81"
+   ]
   },
   {
    "id": "S35-01a",
@@ -13462,6 +14824,77 @@
     3
    ],
    "source": "original"
+  },
+  {
+   "id": "S35-83",
+   "star": "S35",
+   "spec": "P4.13",
+   "type": "twotier",
+   "level": 1,
+   "stem": "Two identical books are lifted from the floor. Book P is put on a shelf 2.0 m high. Book Q is put on a table 0.80 m high.",
+   "tier1": {
+    "q": "Which book gained more gravitational potential energy?",
+    "options": [
+     {
+      "t": "Book P",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Book Q",
+      "ok": false,
+      "why": "Q was lifted through a smaller height, so it gained less gravitational potential energy."
+     },
+     {
+      "t": "Both the same",
+      "ok": false,
+      "why": "They have the same mass, but P was lifted higher, so it gained more."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Book P was lifted higher, and the two books have equal mass.",
+      "ok": true,
+      "why": "",
+      "sup": "Book P"
+     },
+     {
+      "t": "Book P is further from the Earth, so gravity pulls on it more strongly.",
+      "ok": false,
+      "why": "Gravity is the same on the shelf as on the table: g is about 10 N/kg for both. P gained more because it was lifted higher.",
+      "sup": "Book P"
+     },
+     {
+      "t": "The books have the same mass, so they gain the same energy.",
+      "ok": false,
+      "why": "The mass is the same, but GPE also depends on the height lifted, and P was lifted higher.",
+      "sup": "Both the same"
+     },
+     {
+      "t": "Book Q is nearer the ground, so gravity pulls on it harder.",
+      "ok": false,
+      "why": "Gravity pulls just as hard on both: g is about 10 N/kg near the ground. P gained more because it was lifted higher.",
+      "sup": "Book Q"
+     }
+    ]
+   },
+   "feedback": "GPE = m × g × h. The books have the same mass and g is the same for both, so the one lifted higher gains more. Book P was lifted 2.0 m and book Q only 0.80 m, so P gained 2.5 times as much.",
+   "key_terms": [
+    "gravitational potential energy",
+    "height"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S35-06"
+   ]
   },
   {
    "id": "S35-08a",
@@ -14905,6 +16338,145 @@
     3
    ],
    "source": "original"
+  },
+  {
+   "id": "S35-81",
+   "star": "S35",
+   "spec": "P4.14",
+   "type": "typed",
+   "level": 1,
+   "stem": "Complete the sentence. The kinetic energy of an object depends on its mass and its ________.",
+   "answer_hint": "One word",
+   "accept": [
+    "speed",
+    "velocity",
+    "speed squared",
+    "velocity squared",
+    "the speed",
+    "v"
+   ],
+   "reject": [
+    "height",
+    "weight",
+    "acceleration",
+    "momentum",
+    "force",
+    "distance",
+    "direction",
+    "energy"
+   ],
+   "tests": {
+    "right": [
+     "speed",
+     "Speed.",
+     "velocity",
+     "speeed"
+    ],
+    "wrong": [
+     "height",
+     "weight",
+     "acceleration",
+     "momentum"
+    ]
+   },
+   "feedback": "Kinetic energy depends on mass and speed: KE = ½ × m × v². The speed counts for more, because it is squared: twice the speed gives 4 times the kinetic energy.",
+   "key_terms": [
+    "kinetic energy",
+    "speed",
+    "mass"
+   ],
+   "reject_why": {
+    "height": "Height sets the gravitational store. The kinetic store depends on mass and speed.",
+    "weight": "The sentence already has the mass. The other quantity is the speed: KE = ½ × m × v².",
+    "acceleration": "An object at a steady speed still has kinetic energy. It depends on mass and speed.",
+    "momentum": "Momentum is a different quantity. Kinetic energy depends on mass and speed.",
+    "force": "No force is needed for an object to have kinetic energy. It depends on mass and speed.",
+    "distance": "How far it has gone doesn't matter. Kinetic energy depends on mass and speed.",
+    "direction": "Kinetic energy has no direction. It depends on mass and speed.",
+    "energy": "That repeats the question. Kinetic energy depends on mass and speed."
+   },
+   "model": "speed",
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S34-15",
+    "S35-08",
+    "S35-09",
+    "S35-10",
+    "S35-11",
+    "S35-12",
+    "S35-13",
+    "S35-14",
+    "S35-61",
+    "S35-84",
+    "S36-14",
+    "S36-61"
+   ]
+  },
+  {
+   "id": "S35-84",
+   "star": "S35",
+   "spec": "P4.14",
+   "type": "spot",
+   "level": 2,
+   "stem": "A cyclist speeds up from 4.0 m/s to 8.0 m/s. At 4.0 m/s her kinetic energy is 640 J. A student works out her kinetic energy at 8.0 m/s.",
+   "lines": [
+    "Her mass stays the same as she speeds up.",
+    "Her speed goes from 4.0 m/s to 8.0 m/s, so it doubles.",
+    "So her kinetic energy doubles too.",
+    "New kinetic energy = 2 × 640",
+    "= 1280 J"
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "It doesn't double: kinetic energy depends on speed squared, so it is 4 times bigger.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It doesn't double: kinetic energy depends on her mass alone, so it stays just the same.",
+      "ok": false,
+      "why": "Kinetic energy depends on mass and speed: KE = ½ × m × v². The speed is squared, so twice the speed gives 4 times the energy."
+     },
+     {
+      "t": "It doesn't double: kinetic energy depends on half the speed, so it rises by half.",
+      "ok": false,
+      "why": "The ½ in KE = ½ × m × v² multiplies everything; it doesn't halve the effect of the speed. The speed is squared: 4 times the energy."
+     },
+     {
+      "t": "It doesn't double: speeding up wastes some energy, so it is less than twice as big.",
+      "ok": false,
+      "why": "Energy wasted on the way doesn't change her kinetic energy at 8.0 m/s. The speed is squared, so twice the speed gives 4 times the energy."
+     }
+    ]
+   },
+   "feedback": "KE = ½ × m × v². The speed is squared, so twice the speed gives 2² = 4 times the kinetic energy.\nNew kinetic energy = 4 × 640\n= 2560 J",
+   "key_terms": [
+    "kinetic energy",
+    "speed squared"
+   ],
+   "carried": [
+    3,
+    4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S34-83",
+    "S35-11",
+    "S35-12"
+   ]
   },
   {
    "id": "S35-16a",
@@ -16394,7 +17966,10 @@
    "carried": [
     6
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S35-18"
+   ]
   },
   {
    "id": "S35-64",
@@ -16448,7 +18023,138 @@
    "carried": [
     3
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S35-16"
+   ]
+  },
+  {
+   "id": "S35-82",
+   "star": "S35",
+   "spec": "P4.15",
+   "type": "typed",
+   "level": 1,
+   "stem": "Complete the sentence. When an object falls and air resistance can be ignored, the gravitational potential energy it loses is equal to the ________ energy it gains.",
+   "answer_hint": "One word",
+   "accept": [
+    "kinetic",
+    "KE",
+    "kinetic energy",
+    "kinetic store"
+   ],
+   "reject": [
+    "thermal",
+    "elastic",
+    "chemical",
+    "gravitational",
+    "potential",
+    "heat",
+    "sound",
+    "electrical",
+    "nuclear",
+    "movement"
+   ],
+   "tests": {
+    "right": [
+     "kinetic",
+     "Kinetic.",
+     "KE",
+     "kinetc"
+    ],
+    "wrong": [
+     "thermal",
+     "elastic",
+     "potential",
+     "heat"
+    ]
+   },
+   "feedback": "With no air resistance, all the gravitational potential energy an object loses as it falls goes to its kinetic store: GPE lost = KE gained. With air resistance, some of it is transferred to thermal stores of the air, so the kinetic energy gained is less.",
+   "key_terms": [
+    "gravitational potential energy",
+    "kinetic energy",
+    "conservation of energy"
+   ],
+   "reject_why": {
+    "thermal": "With air resistance ignored, nothing is wasted on the way down. All the energy lost from the gravitational store goes to the kinetic store.",
+    "elastic": "Nothing is stretched or squashed as it falls. The energy goes to its kinetic store: it speeds up.",
+    "chemical": "The energy goes to its kinetic store: it speeds up as it falls.",
+    "gravitational": "That is the store that loses energy. It goes to the kinetic store: the object speeds up.",
+    "potential": "Gravitational potential energy is what it loses. It gains kinetic energy: it speeds up.",
+    "heat": "With air resistance ignored, nothing is wasted on the way down. The energy goes to the kinetic store.",
+    "sound": "The energy goes to its kinetic store: it speeds up as it falls.",
+    "electrical": "The energy goes to its kinetic store: it speeds up as it falls.",
+    "nuclear": "The energy goes to its kinetic store: it speeds up as it falls.",
+    "movement": "The store's name is kinetic."
+   },
+   "model": "kinetic",
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S30-01",
+    "S30-16",
+    "S35-16",
+    "S35-17",
+    "S35-18",
+    "S35-20",
+    "S35-21",
+    "S35-22",
+    "S35-24",
+    "S35-63",
+    "S35-64",
+    "S35-85"
+   ]
+  },
+  {
+   "id": "S35-85",
+   "star": "S35",
+   "spec": "P4.15",
+   "type": "order",
+   "level": 2,
+   "stem": "A bungee jumper steps off a high platform. Her elastic cord becomes tight partway down and stops her at the lowest point. Put the statements in order.",
+   "statements": [
+    {
+     "t": "She falls freely, so her kinetic store increases as her gravitational store decreases.",
+     "why": "Her weight speeds her up."
+    },
+    {
+     "t": "The cord becomes tight and starts to stretch, so its elastic store increases.",
+     "why": "A stretched cord stores energy."
+    },
+    {
+     "t": "She slows down as the cord stretches further, so her kinetic store decreases.",
+     "why": "The stretched cord pulls up on her harder than her weight pulls down."
+    },
+    {
+     "t": "At the lowest point she is at rest for a moment, and the elastic store is at its greatest.",
+     "why": "Her kinetic store is empty, and the energy from her gravitational store is now in the cord."
+    },
+    {
+     "t": "The cord pulls her back up, and its elastic store decreases.",
+     "why": "The energy goes back to her kinetic and gravitational stores."
+    }
+   ],
+   "feedback": "While she falls freely, her gravitational store decreases and her kinetic store increases. Once the cord is tight it stretches, so its elastic store increases. She slows down and stops for a moment at the lowest point, where the elastic store is greatest. Then the cord pulls her back up.",
+   "key_terms": [
+    "gravitational store",
+    "kinetic store",
+    "elastic store"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S30-01",
+    "S30-08",
+    "S30-12",
+    "S30-16"
+   ]
   },
   {
    "id": "S36-01",
@@ -17213,6 +18919,177 @@
     "fix"
    ],
    "source": "original"
+  },
+  {
+   "id": "S36-81",
+   "star": "S36",
+   "spec": "P4.16",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which definition of power would score the mark?",
+   "options": [
+    {
+     "t": "The energy transferred per unit time",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The amount of energy transferred in a given time",
+     "ok": false,
+     "why": "Examiners give no mark for this: it is still an amount of energy, not a rate. Say per unit time, or per second."
+    },
+    {
+     "t": "The current in a device multiplied by the voltage",
+     "ok": false,
+     "why": "That works out electrical power, but it doesn't say what power is: the energy transferred per unit time."
+    },
+    {
+     "t": "The total energy transferred by a device in use",
+     "ok": false,
+     "why": "That is an amount of energy, not a rate. Power is the energy transferred per unit time."
+    }
+   ],
+   "feedback": "Power is the rate of energy transfer, or the rate of doing work: the energy transferred per second (per unit time). Examiners give no mark for 'energy in a given time', which is still an amount, or for a formula such as P = I × V.",
+   "key_terms": [
+    "power",
+    "rate of energy transfer"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S36-01",
+    "S36-02",
+    "S36-03",
+    "S36-06",
+    "S36-51"
+   ]
+  },
+  {
+   "id": "S36-82",
+   "star": "S36",
+   "spec": "P4.16",
+   "type": "spot",
+   "level": 2,
+   "stem": "A 2000 W kettle and a 1000 W kettle each heat 1.0 kg of water from 20 °C to 100 °C. Ignore any energy wasted. A student compares them.",
+   "lines": [
+    "The 2000 W kettle is more powerful, so it transfers more energy to its water.",
+    "So the water in the 2000 W kettle gains more energy in its thermal store.",
+    "The 2000 W kettle boils its water in less time."
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Both transfer the same energy: a more powerful kettle transfers it faster.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Both transfer the same energy: a more powerful kettle wastes more of it.",
+      "ok": false,
+      "why": "The question says ignore any energy wasted. A more powerful kettle transfers the energy faster: power is the rate of energy transfer."
+     },
+     {
+      "t": "Both transfer the same energy: a more powerful kettle stays on for longer.",
+      "ok": false,
+      "why": "It is the other way round: the 2000 W kettle boils its water in half the time, because it transfers energy faster."
+     },
+     {
+      "t": "Both transfer the same energy: a more powerful kettle holds less water.",
+      "ok": false,
+      "why": "Both kettles heat 1.0 kg of water. A more powerful kettle transfers the energy faster: power is the rate of energy transfer."
+     }
+    ]
+   },
+   "feedback": "Power is the rate of energy transfer. Both kettles heat 1.0 kg of water by 80 °C, so (ignoring waste) both transfer the same energy to it. The 2000 W kettle transfers 2000 J each second, twice as much as the 1000 W kettle, so it takes half the time.",
+   "key_terms": [
+    "power",
+    "rate of energy transfer"
+   ],
+   "carried": [
+    1
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S36-01",
+    "S36-03",
+    "S36-04",
+    "S36-17",
+    "S36-19",
+    "S36-51",
+    "S36-81"
+   ]
+  },
+  {
+   "id": "S36-84",
+   "star": "S36",
+   "spec": "P4.16",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Lamp P has a power of 60 W and lamp Q has a power of 9 W. Both are switched on for 10 minutes. A student explains which lamp transfers more energy. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Lamp P transfers more energy each second than lamp Q.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Both are on for the same time, so lamp P transfers more energy in total.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Lamp P must be more efficient, so it transfers more energy each second.",
+     "ok": false,
+     "why": "Efficiency is about how much of the energy is useful, not how fast it is transferred. P transfers more each second because its power is higher."
+    },
+    {
+     "t": "Lamp Q transfers less because a 9 W lamp has less energy stored in it.",
+     "ok": false,
+     "why": "A lamp doesn't store the energy: it is supplied all the time it is on. Q transfers less because its power is lower."
+    },
+    {
+     "t": "Power is the total energy a lamp transfers, so P transfers 60 J.",
+     "ok": false,
+     "why": "Power is the energy transferred each second. In 10 minutes, P transfers 60 × 600 = 36 000 J."
+    },
+    {
+     "t": "Lamp P transfers more energy in total, as it is switched on for longer.",
+     "ok": false,
+     "why": "Both are on for 10 minutes. P transfers more because it transfers more energy each second."
+    }
+   ],
+   "feedback": "Power is the energy transferred each second. P transfers 60 J each second and Q only 9 J. Both are on for the same time, 600 s, so P transfers more in total: 36 000 J, against 5400 J for Q.",
+   "key_terms": [
+    "power",
+    "energy transferred",
+    "time"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S36-01",
+    "S36-02",
+    "S36-03",
+    "S36-06",
+    "S36-18",
+    "S36-81"
+   ]
   },
   {
    "id": "S36-08",
@@ -19560,7 +21437,10 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S34-20"
+   ]
   },
   {
    "id": "S36-61",
@@ -19619,7 +21499,11 @@
     4,
     5
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S35-13",
+    "S36-14"
+   ]
   },
   {
    "id": "S36-62",
@@ -19733,7 +21617,10 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S34-20"
+   ]
   },
   {
    "id": "S36-64",
@@ -19799,6 +21686,79 @@
     9
    ],
    "source": "original"
+  },
+  {
+   "id": "S36-83",
+   "star": "S36",
+   "spec": "P4.17",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A 1200 W motor lifts a load through a height in 30 s. A 600 W motor lifts an identical load through the same height. Ignore any energy wasted.",
+   "tier1": {
+    "q": "How long does the 600 W motor take?",
+    "options": [
+     {
+      "t": "60 s",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "15 s",
+      "ok": false,
+      "why": "Half the power means energy is transferred at half the rate, so the same energy takes twice as long: 60 s."
+     },
+     {
+      "t": "30 s",
+      "ok": false,
+      "why": "The same work is done, but at half the rate, so it takes twice as long: 60 s."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "With half the power, the same work takes it twice as long.",
+      "ok": true,
+      "why": "",
+      "sup": "60 s"
+     },
+     {
+      "t": "It has only half the power, so it does the job in half the time.",
+      "ok": false,
+      "why": "Less power means a lower rate of energy transfer, so the job takes longer, not less time.",
+      "sup": "15 s"
+     },
+     {
+      "t": "It does the same work, so it takes the same time as the 1200 W one.",
+      "ok": false,
+      "why": "The work is the same, but it is done at half the rate, so it takes twice as long.",
+      "sup": "30 s"
+     },
+     {
+      "t": "A less powerful motor does less work, so it finishes the job sooner.",
+      "ok": false,
+      "why": "Both motors do the same work: identical loads through the same height. The 600 W motor does it at half the rate.",
+      "sup": "15 s"
+     }
+    ]
+   },
+   "feedback": "Both motors do the same work, lifting identical loads through the same height.\nP = W ÷ t\n1200 = W ÷ 30\nW = 1200 × 30\n= 36 000 J\nFor the 600 W motor:\n600 = 36 000 ÷ t\nt = 36 000 ÷ 600\n= 60 s",
+   "key_terms": [
+    "power",
+    "work done",
+    "time"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S36-04",
+    "S36-19"
+   ]
   },
   {
    "id": "S75-01",
@@ -20909,6 +22869,10 @@
     "fix"
    ],
    "source": "original",
+   "not_with": [
+    "S30-09",
+    "S30-15"
+   ],
    "route": "4PH1"
   },
   {
@@ -21129,6 +23093,12 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S75-02",
+    "S75-08",
+    "S75-09",
+    "S75-10"
+   ],
    "route": "4PH1"
   },
   {
@@ -21182,6 +23152,141 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S75-02",
+    "S75-03",
+    "S75-08",
+    "S75-10",
+    "S75-11"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-82",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "order",
+   "level": 2,
+   "stem": "Put the statements in order to describe how a geothermal power station generates electricity.",
+   "statements": [
+    {
+     "t": "Cold water is pumped down a borehole to hot rocks deep underground.",
+     "why": "Some places have hot rocks near enough to the surface to reach."
+    },
+    {
+     "t": "The rocks' thermal store decreases as they heat the water until it boils.",
+     "why": "Energy is transferred to the water by heating."
+    },
+    {
+     "t": "Steam rises to the surface through a second borehole.",
+     "why": "It carries the energy up in its thermal store."
+    },
+    {
+     "t": "A turbine is pushed round, so its kinetic store increases.",
+     "why": "The steam is forced through the turbine's blades."
+    },
+    {
+     "t": "A generator transfers the energy electrically to the grid.",
+     "why": "The turbine turns the generator."
+    }
+   ],
+   "feedback": "Cold water is pumped down to hot rocks, which heat it until it boils. The steam rises and turns a turbine, the turbine turns a generator, and the generator transfers the energy electrically to the grid.",
+   "key_terms": [
+    "geothermal",
+    "turbine",
+    "generator"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S75-01",
+    "S75-02",
+    "S75-03",
+    "S75-04",
+    "S75-05",
+    "S75-07",
+    "S75-08",
+    "S75-10",
+    "S75-31"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-83",
+   "star": "S75",
+   "spec": "P4.18",
+   "type": "twotier",
+   "level": 3,
+   "stem": "At night, a pumped-storage power station uses electricity to pump water up to a high lake. In the day, the water flows back down through its turbines to generate electricity.",
+   "tier1": {
+    "q": "How does the electricity it generates compare with the electricity it used for pumping?",
+    "options": [
+     {
+      "t": "Less than it used",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "More than it used",
+      "ok": false,
+      "why": "That would mean energy was created. Some of it is dissipated in the pumps, pipes and turbines, so it gets back less."
+     },
+     {
+      "t": "The same as it used",
+      "ok": false,
+      "why": "Energy is conserved, but not all of it comes back as electricity: some is dissipated by heating in the pumps, pipes and turbines."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Some energy is dissipated by heating in the pumps and turbines.",
+      "ok": true,
+      "why": "",
+      "sup": "Less than it used"
+     },
+     {
+      "t": "The water speeds up as it falls, so it gains extra energy.",
+      "ok": false,
+      "why": "The water's kinetic energy comes from its gravitational store; nothing extra is gained. Some energy is dissipated, so less comes back.",
+      "sup": "More than it used"
+     },
+     {
+      "t": "Energy is conserved, so all of it comes back as electricity.",
+      "ok": false,
+      "why": "Energy is conserved, but some of it is transferred to thermal stores in the pumps, pipes and turbines, not back to electricity.",
+      "sup": "The same as it used"
+     },
+     {
+      "t": "The raised water keeps gaining energy while it waits in the lake.",
+      "ok": false,
+      "why": "Its gravitational store stays the same while it waits. Some energy is dissipated, so less comes back.",
+      "sup": "More than it used"
+     }
+    ]
+   },
+   "feedback": "Energy is conserved, but no pump or turbine is 100% efficient. Some energy is dissipated by heating in the pumps, pipes and turbines, so the station generates less electricity than it used. It is still worth doing: it keeps energy ready for when demand is high.",
+   "key_terms": [
+    "pumped storage",
+    "conservation of energy",
+    "dissipated"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S30-30",
+    "S75-32"
+   ],
    "route": "4PH1"
   },
   {
@@ -23063,6 +25168,121 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S75-20",
+    "S75-21",
+    "S75-25",
+    "S75-26"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-81",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which definition of a non-renewable energy resource would score the mark?",
+   "options": [
+    {
+     "t": "A resource that will run out, as it cannot be replaced",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A resource that cannot be renewed once it has been used",
+     "ok": false,
+     "why": "Examiners ignore this: it just repeats the word. Say it will run out, because it cannot be replaced."
+    },
+    {
+     "t": "A resource that cannot be re-used once it has been burned",
+     "ok": false,
+     "why": "Examiners ignore this, and uranium isn't burned anyway. Say it will run out, because it cannot be replaced."
+    },
+    {
+     "t": "A resource that releases carbon dioxide when it is used",
+     "ok": false,
+     "why": "That isn't what non-renewable means: uranium releases none, but it is non-renewable. It will run out, because it cannot be replaced."
+    }
+   ],
+   "feedback": "A non-renewable energy resource will run out, because it cannot be replaced: coal, oil, natural gas and uranium are examples. Examiners ignore answers that only say it can't be renewed or re-used.",
+   "key_terms": [
+    "non-renewable",
+    "energy resource"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S75-22",
+    "S75-24",
+    "S75-25",
+    "S75-64"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S75-84",
+   "star": "S75",
+   "spec": "P4.19",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student argues that nuclear power is a renewable energy resource.",
+   "lines": [
+    "Uranium is not burned, so no carbon dioxide is released while generating.",
+    "Only a small mass of uranium is used each year.",
+    "There is enough uranium in the ground to last for many years.",
+    "So uranium will never run out, and nuclear power is renewable."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Nuclear power is non-renewable: uranium is not replaced once it is mined.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Nuclear power is non-renewable: uranium is a fossil fuel, like coal and gas.",
+      "ok": false,
+      "why": "Uranium isn't a fossil fuel. Nuclear power is non-renewable because uranium will run out: it isn't replaced."
+     },
+     {
+      "t": "Nuclear power is non-renewable: its waste stays radioactive for a long time.",
+      "ok": false,
+      "why": "That is a disadvantage, but it isn't why it is non-renewable. Uranium will run out, because it isn't replaced."
+     },
+     {
+      "t": "Nuclear power is non-renewable: it releases carbon dioxide as it generates.",
+      "ok": false,
+      "why": "It releases none while generating, as the first line says. It is non-renewable because uranium will run out: it isn't replaced."
+     }
+    ]
+   },
+   "feedback": "However slowly it is used, uranium is not replaced once it has been mined, so in the end it will run out. That makes nuclear power non-renewable, even though it releases no carbon dioxide while generating.",
+   "key_terms": [
+    "non-renewable",
+    "nuclear power",
+    "uranium"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S75-20",
+    "S75-21",
+    "S75-24",
+    "S75-35",
+    "S75-62",
+    "S75-81"
+   ],
    "route": "4PH1"
   }
  ],
