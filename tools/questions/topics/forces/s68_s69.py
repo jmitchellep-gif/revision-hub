@@ -627,14 +627,14 @@ numeric("S69-11", "P1.31", 2,
         ["centre of gravity"], wrong_from=["L-p", "L/2", "L/2+p", "p"], not_with=["S69-07", "S69-15"])
 
 mcq("S69-12", "P1.32", 1, "Which statement is the principle of moments?",
-    [o("For a balanced object, total clockwise moment = total anticlockwise moment about a point.", True),
-     o("Moments are found by multiplying each force by its perpendicular distance from the pivot.",
-       why="That is how to work out one moment. The principle of moments compares the clockwise and anticlockwise moments on a balanced object."),
-     o("If body A exerts a force on body B, then body B exerts an equal and opposite force on body A.",
-       why="That is Newton's third law, about forces between two bodies, not about turning effects."),
-     o("When two bodies collide in an isolated system, their total momentum before equals their total momentum after the collision.",
-       why="That is conservation of momentum in an isolated system. Moment (turning effect) and momentum (mass × velocity) are different quantities.")],
-    "Principle of moments: when an object is balanced (in equilibrium), the total clockwise moment about a point equals the total anticlockwise moment about that point.",
+    [o("For a balanced object, the sum of the clockwise moments about a pivot equals the sum of the anticlockwise moments.", True),
+     o("For a balanced object, the sum of the clockwise forces about a pivot equals the sum of the anticlockwise forces.",
+       why="It is the moments that balance, not the forces: a small force far from the pivot can balance a large force close to it."),
+     o("For a turning object, the sum of the clockwise forces about a pivot equals the sum of the anticlockwise forces.",
+       why="Two slips: it is the moments that balance, not the forces, and the principle is for a balanced object, not one that is turning."),
+     o("For a turning object, the sum of the clockwise moments about a pivot equals the sum of the anticlockwise moments.",
+       why="When the moments balance, the object does not start to turn. The principle is for a balanced object.")],
+    "Principle of moments: for a balanced object, the sum of the clockwise moments about a pivot equals the sum of the anticlockwise moments.",
     ["principle of moments", "moment"], not_with=["S68-01"])
 
 # ---- S69-13 balancing a seesaw (weights / masses / two children on one side) ----

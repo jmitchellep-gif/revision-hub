@@ -50,11 +50,11 @@ mcq("S52-01", "P7.4", 1, "Which statement describes radioactive decay?",
     "Radioactive decay: unstable nuclei emit radiation at random. We can't say when any one nucleus will decay.", ["random", "unstable nucleus"])
 
 mcq("S52-02", "P7.4", 1, "Alpha, beta and gamma are ionising radiations. What does ionising mean?",
-    [o("It knocks electrons out of atoms.", True),
-     o("It splits atoms into smaller atoms.", why="Splitting happens to nuclei, in fission. Ionising radiation knocks electrons out of atoms."),
-     o("It makes stable nuclei become radioactive.", why="Ionising does not mean making things radioactive. It means knocking electrons out of atoms."),
-     o("It adds electrons to the nuclei it hits.", why="Nothing is added to the nucleus. Ionising radiation knocks electrons out of atoms, leaving ions.")],
-    "Ionising radiation knocks electrons out of atoms, turning them into ions.", ["ionising", "ion", "electron"])
+    [o("It removes electrons from atoms.", True),
+     o("It splits atoms into smaller atoms.", why="Splitting happens to nuclei, in fission. Ionising radiation removes electrons from atoms."),
+     o("It makes stable nuclei become radioactive.", why="Ionising does not mean making things radioactive. It means removing electrons from atoms."),
+     o("It adds electrons to atoms.", why="An older mark scheme allowed this, but the current one rejects it: ionising radiation removes electrons from atoms.")],
+    "Ionising radiation removes electrons from atoms, turning them into ions.", ["ionising", "ion", "electron"])
 
 multi("S52-03", "P7.4", 1, "Which of these can be emitted by an unstable nucleus in radioactive decay? Choose all that apply.",
       [o("Alpha particles", True), o("Beta particles", True), o("Gamma rays", True),
@@ -451,7 +451,7 @@ twotier("S54-13", "P7.9", 2, "A Geiger-Müller tube is placed near a source.",
 mcq("S54-14", "P7.10", 1, "What is background radiation?",
     [o("Ionising radiation that is around us all the time", True), o("Ionising radiation from the source being tested", why="That's the reading you correct; background is everything else."),
      o("Ionising radiation given off only by man-made sources", why="Most background is natural: radon from rocks, cosmic rays, food."), o("Ionising radiation that reaches us from space", why="Cosmic rays are only one part. Background also comes from rocks, food and medical uses.")],
-    "Background radiation is the low level of ionising radiation always present, from natural and man-made sources.", ["background radiation"])
+    "Background radiation is ionising radiation that is around us all the time, from sources in the environment such as rocks, radon gas and cosmic rays, and from man-made sources.", ["background radiation"])
 
 spot("S54-15", "P7.9", 2, "A student plans how to measure background.",
      ["Set up the Geiger-Müller tube and counter.", "Put the source 5 cm from the tube.", "Count for 5 minutes.", "Divide by 5 to get the background count rate in counts per minute."], 1,

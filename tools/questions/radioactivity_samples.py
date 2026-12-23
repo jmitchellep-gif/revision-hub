@@ -8,36 +8,27 @@ SAMPLE = {"use": ["sample"]}
 
 # 1. Definition: choose the one that would score
 add(id="S51-71", star="S51", spec="P7.3", type="mcq", level=1, kind="Definition", **SAMPLE,
-    stem="Which definition of isotopes would score the mark?",
-    options=[o("Forms of an element whose nuclei hold different numbers of neutrons.", True),
-             o("Atoms of one element that have different numbers of protons in the nucleus.",
+    stem="Which definition of isotopes would score both marks?",
+    options=[o("Atoms with the same number of protons but different numbers of neutrons.", True),
+             o("Atoms with the same number of neutrons but different numbers of protons.",
                why="The number of protons fixes the element. Change it and you have a different element, not an isotope."),
-             o("Atoms of one element that have gained or lost some of their electrons.",
+             o("Atoms with the same number of protons but different numbers of electrons.",
                why="Gaining or losing electrons makes an ion. Isotopes differ inside the nucleus: in the number of neutrons."),
-             o("Atoms of different elements that have the same mass number as each other.",
-               why="Isotopes are always one element. Atoms of different elements can share a mass number without being isotopes.")],
+             o("Atoms with the same mass number but different numbers of protons.",
+               why="Different numbers of protons means different elements. Isotopes are one element, with different mass numbers.")],
     feedback="Isotopes have the same number of protons, so they are the same element, but different numbers of neutrons, so their mass numbers differ.",
     key_terms=["isotope", "proton", "neutron"])
 
 # 2. Definition: fill in the missing key word
 typed("S55-71", "P7.12", 1,
       "Complete the definition. The half-life of a radioactive isotope is the time taken for the ________ of a sample to fall to half its starting value.",
-      "", ["activity", "radioactivity", "count rate", "rate of decay", "decay rate"],
-      ["mass", "energy", "reactivity", "actively", "number of nuclei", "number of decayed nuclei"],
-      ["activity", "count rate"], ["mass", "energy"],
-      "In one half-life the activity halves. It halves again in the next half-life: a quarter is left after two.",
-      ["half-life", "activity"],
-      rw={"mass": "The mass hardly changes: each nucleus that decays becomes a new nucleus of nearly the same mass.",
-          "reactivity": "Reactivity is about chemical reactions. Here it is the activity: the number of decays each second.",
-          "actively": "The word needed is the activity: the number of decays each second.",
-          "number of nuclei": "Close, but it must be the nuclei that can still decay: the unstable ones.",
-          "number of decayed nuclei": "The decayed nuclei go up, not down. It is the undecayed (unstable) nuclei that halve.",
-          "energy": "Energy isn't what is measured. The activity, the number of decays each second, halves in each half-life."})
-# any phrasing with one of these key words (undecayed, unstable or radioactive nuclei; decays or counts each second)
-items[-1].update(accept_if=[["undecayed"], ["unstable"], ["radioactive"], ["activity"], ["radioactivity"], ["count", "rate"], ["decay", "rate"],
-                            ["decays", "second"], ["counts", "second"]],
-                 reject_words=["decayed", "stable", "mass", "energy", "not"])
+      "", list(HL_ACCEPT), list(HL_REJECT), list(HL_RIGHT), list(HL_WRONG),
+      "Half-life is the time taken for the activity (count rate) of a sample to halve. It halves again in the next half-life: a quarter is left after two.",
+      ["half-life", "activity"], rw=dict(HL_RW))
+# same accept/reject behaviour as S55-08 (HL_* in build_radioactivity.py)
+items[-1].update(accept_if=HL_ACCEPT_IF, reject_words=HL_REJECT_WORDS)
 items[-1].update(SAMPLE, kind="Definition")
+items[-1]["model"] = "activity"
 
 # 3. Stepped explanation: which is right, then why (part 2 shows once part 1 is locked)
 twotier("S56-71", "P7.14", 2, "A smoke alarm has a small alpha source. The alpha particles ionise the air between two metal plates, so a small current flows. Smoke gets in between the plates.",

@@ -19,8 +19,8 @@
  },
  "P6.3": {
   "key": [
-   "Magnetically soft (iron): easy to magnetise and loses its magnetism easily. Used for electromagnet cores.",
-   "Magnetically hard (steel): harder to magnetise, but keeps its magnetism. Used for permanent magnets and compass needles.",
+   "Magnetically soft (iron): easy to magnetise and easy to demagnetise, so it loses its magnetism easily. Used for electromagnet cores.",
+   "Magnetically hard (steel): difficult to magnetise and difficult to demagnetise, so it keeps its magnetism. Used for permanent magnets and compass needles.",
    "'Soft' and 'hard' are about magnetism, not about bending or scratching."
   ],
   "ex": {

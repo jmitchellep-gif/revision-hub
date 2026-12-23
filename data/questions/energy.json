@@ -16516,7 +16516,6 @@
      "how fast energy is transfered",
      "how quick energy is transferred",
      "the speed at which energy is transferred",
-     "rate of change of energy",
      "joules transferred per second",
      "joules of energy per second"
     ],
@@ -16537,7 +16536,10 @@
      "joules per second",
      "energy transferred in one second",
      "not energy per second",
-     "force times distance"
+     "force times distance",
+     "rate of energy",
+     "rate of work",
+     "rate of change of energy"
     ]
    },
    "feedback": "Power is the rate of energy transfer (or the rate of doing work): the energy transferred per second.",
@@ -16561,7 +16563,7 @@
     "energy over time": "Make the rate clear: energy transferred per second, or energy transferred divided by time.",
     "work done over time": "Make the rate clear: work done per second, or work done divided by time.",
     "energy transferred over time": "Make the rate clear: energy transferred per second, or energy transferred divided by time.",
-    "joules per second": "That is the unit of power (J/s, the watt). Say what is measured: the energy transferred per second.",
+    "joules per second": "That is the unit of power, not what power is.",
     "energy transferred in one second": "Make it a rate: energy transferred per second (or each second).",
     "energy transferred in 1 second": "Make it a rate: energy transferred per second (or each second)."
    },
@@ -16573,11 +16575,23 @@
    "accept_if": [
     [
      "rate",
-     "energy"
+     "energy",
+     "transfer"
     ],
     [
      "rate",
+     "energy",
+     "transferred"
+    ],
+    [
+     "rate",
+     "doing",
      "work"
+    ],
+    [
+     "rate",
+     "work",
+     "done"
     ],
     [
      "energy",
@@ -16687,7 +16701,7 @@
     "times",
     "not"
    ],
-   "model": "The rate at which energy is transferred",
+   "model": "The rate of energy transfer",
    "use": [
     "check",
     "fix"

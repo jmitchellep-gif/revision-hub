@@ -1,0 +1,1118 @@
+[
+ {
+  "term": "vector quantity",
+  "spec": "P1.13",
+  "say": "A quantity that has both magnitude (size) and direction.",
+  "marks": [
+   "magnitude",
+   "direction"
+  ],
+  "also_right": [
+   "size and direction",
+   "amount and direction",
+   "value and direction"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-1P-2001-Q2aii",
+   "IG-PH-1P-2206-Q6a"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2001-Q2aii",
+    "comment": "Nearly three quarters gave a correct statement; some did not state clearly that vector quantities have magnitude, but most knew direction."
+   },
+   {
+    "paper": "IG-PH-1P-2206-Q6a",
+    "comment": "Most linked direction to their definition, but some did not give a general definition, e.g. 'a force with a direction'."
+   }
+  ],
+  "loses_mark": [
+   "Not stating clearly that a vector has magnitude",
+   "Defined using force only rather than a general quantity with magnitude and direction."
+  ],
+  "unsure": false
+ },
+ {
+  "term": "elastic behaviour",
+  "spec": "P1.24",
+  "say": "A material returns to its original shape (or length) when the load is removed.",
+  "marks": [
+   "returns to its original shape or length",
+   "when the load (force) is removed"
+  ],
+  "also_right": [
+   "recovers its original shape after the forces are removed",
+   "when the force, weight or mass is removed"
+  ],
+  "not_right": [
+   {
+    "text": "returns to its original shape",
+    "why": "Scores 1 of 2: add when the load is removed."
+   }
+  ],
+  "schemes": [
+   "IG-PH-1P-2301-Q1a"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2301-Q1a",
+    "comment": "Harder than expected; nearly half scored nothing, often writing about Hooke's law. Scorers knew it returns to original shape or length; only the most able added when the force is removed."
+   }
+  ],
+  "loses_mark": [
+   "Answered about Hooke's law instead of elastic behaviour",
+   "Omitted that recovery happens when the force is removed"
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "principle of conservation of momentum",
+  "spec": "P1.27",
+  "say": "The total momentum before a collision equals the total momentum after it, if no external forces act.",
+  "marks": [
+   "total momentum before = total momentum after"
+  ],
+  "also_right": [
+   "before and after an explosion or other event, not only a collision"
+  ],
+  "not_right": [
+   {
+    "text": "momentum is conserved",
+    "why": "Not enough on its own: say total momentum before equals total momentum after."
+   }
+  ],
+  "schemes": [
+   "IG-PH-2P-2001-R-Q3c",
+   "IG-PH-2P-2206-Q2bi"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-2P-2001-R-Q3c",
+    "comment": "Described well; common errors were confusion with the principle of moments or an equation using incorrect suffixes."
+   },
+   {
+    "paper": "IG-PH-2P-2206-Q2bi",
+    "comment": "Repeating the question ('momentum is conserved') scores nothing; some confused moments or energy with momentum. Many gave momentum before = momentum after."
+   }
+  ],
+  "loses_mark": [
+   "confusion with the principle of moments",
+   "equation with incorrect suffixes",
+   "restating the question as 'momentum is conserved'",
+   "confusing moments or energy with momentum"
+  ],
+  "unsure": false
+ },
+ {
+  "term": "principle of moments",
+  "spec": "P1.32",
+  "say": "For a balanced object, the sum of the clockwise moments about a pivot equals the sum of the anticlockwise moments.",
+  "marks": [
+   "sum of clockwise moments = sum of anticlockwise moments"
+  ],
+  "also_right": [
+   "total clockwise moment = total anticlockwise moment"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-2P-2506-Q4aii"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-2P-2506-Q4aii",
+    "comment": "Most correctly quoted the principle of moments; others confused it with conservation of momentum or energy."
+   }
+  ],
+  "loses_mark": [
+   "Confused principle of moments with conservation of momentum or energy"
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "direct current",
+  "spec": "P2.6",
+  "say": "A current that passes in one direction only.",
+  "marks": [
+   "current in one direction only"
+  ],
+  "also_right": [
+   "a current that does not change direction"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-2P-2201-R-Q4bi"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-2P-2201-R-Q4bi",
+    "comment": "Most said the current travels in one direction; stating it had one constant value was insufficient."
+   }
+  ],
+  "loses_mark": [
+   "saying current has one constant value"
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "electric current",
+  "spec": "P2.14",
+  "say": "The rate of flow of charge.",
+  "marks": [
+   "rate of flow of charge"
+  ],
+  "also_right": [
+   "amount of charge passing a point per second",
+   "amount of charge per unit time"
+  ],
+  "not_right": [
+   {
+    "text": "rate of flow of electrons",
+    "why": "One scheme (2111) credits it, another (2206) ignores it: say charge."
+   }
+  ],
+  "schemes": [
+   "IG-PH-1P-2001-Q3a",
+   "IG-PH-1P-2111-Q2a",
+   "IG-PH-1P-2206-Q7a"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2001-Q3a",
+    "comment": "Most students knew the definition of current."
+   },
+   {
+    "paper": "IG-PH-1P-2111-Q2a",
+    "comment": "Recall mark but unusual to see it scored; most omitted the idea of rate."
+   },
+   {
+    "paper": "IG-PH-1P-2206-Q7a",
+    "comment": "Many linked current to time, but some said 'number of electrons' per second rather than charge; occasionally per minute."
+   }
+  ],
+  "loses_mark": [
+   "omitted idea of rate of flow",
+   "Said number of electrons per second instead of charge."
+  ],
+  "unsure": true,
+  "unsure_why": "\"Rate of flow of electrons\" is credited in one scheme and ignored in another. We teach \"rate of flow of charge\"."
+ },
+ {
+  "term": "voltage",
+  "spec": "P2.20",
+  "say": "The energy transferred per unit charge passed.",
+  "marks": [
+   "energy transferred per unit charge"
+  ],
+  "also_right": [
+   "work done per unit charge",
+   "energy transferred per coulomb",
+   "V = E ÷ Q, only with every letter defined"
+  ],
+  "not_right": [
+   {
+    "text": "joules per coulomb",
+    "why": "That is the unit of voltage, not what it is."
+   }
+  ],
+  "schemes": [
+   "IG-PH-1P-2001-Q3b",
+   "IG-PH-1P-2406-Q7ci",
+   "IG-PH-1P-2506-Q11ai"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2001-Q3b",
+    "comment": "Definition of voltage less well known, with less than half choosing the correct response."
+   },
+   {
+    "paper": "IG-PH-1P-2406-Q7ci",
+    "comment": "Less than a quarter of all candidates knew the correct definition of voltage."
+   },
+   {
+    "paper": "IG-PH-1P-2506-Q11ai",
+    "comment": "A surprising number did not gain the mark; some gave potential difference or defined via V = IR. Learn core definitions accurately."
+   }
+  ],
+  "loses_mark": [
+   "Definition of voltage not known",
+   "defined voltage as current times resistance or as potential difference"
+  ],
+  "unsure": false
+ },
+ {
+  "term": "transverse wave",
+  "spec": "P3.2",
+  "say": "A wave whose vibrations are at right angles (perpendicular) to the direction the wave travels.",
+  "marks": [
+   "oscillations or vibrations",
+   "perpendicular to the direction the wave travels (or of energy transfer)"
+  ],
+  "also_right": [
+   "oscillations for vibrations",
+   "at 90° or at right angles",
+   "direction of energy transfer for direction of travel"
+  ],
+  "not_right": [
+   {
+    "text": "perpendicular to the motion",
+    "why": "Say what the vibrations are compared with: the direction the wave travels."
+   }
+  ],
+  "schemes": [
+   "IG-PH-1P-2506-Q8a"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2506-Q8a",
+    "comment": "Answered well in most cases; some confused longitudinal and transverse. Diagrams often unlabelled; 'perpendicular to motion' was too vague."
+   }
+  ],
+  "loses_mark": [
+   "perpendicular to motion rather than to the direction of travel of the wave",
+   "confused longitudinal and transverse waves"
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "longitudinal wave",
+  "spec": "P3.2",
+  "say": "A wave whose vibrations are parallel to the direction the wave travels.",
+  "marks": [
+   "vibrations (of particles) are parallel",
+   "to the direction the wave travels"
+  ],
+  "also_right": [
+   "oscillations for vibrations",
+   "direction of energy transfer for direction of travel"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-1P-2011-R-Q3b"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2011-R-Q3b",
+    "comment": "Still catching candidates out. Best responses made clear that something vibrates and that the direction of vibration relative to wave travel distinguishes the two types."
+   }
+  ],
+  "loses_mark": [
+   "Did not relate direction of vibration to direction of wave travel."
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "frequency",
+  "spec": "P3.3",
+  "say": "The number of waves passing a point each second.",
+  "marks": [
+   "number of waves (vibrations, oscillations)",
+   "in 1 second"
+  ],
+  "also_right": [
+   "number of wavelengths or wavefronts per second",
+   "40 kHz means 40 000 waves each second"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-1P-2206-Q3a"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2206-Q3a",
+    "comment": "Most knew frequency is waves per second, but a significant proportion failed to convert kHz to 40 000 Hz, suggesting 40 waves per second. Others gave time period or per minute."
+   }
+  ],
+  "loses_mark": [
+   "Did not convert kHz to Hz (40 waves per second).",
+   "Gave definition of time period or used per minute."
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "refraction",
+  "spec": "P3.9",
+  "say": "A wave changes speed (and usually direction) when it passes from one material into another.",
+  "marks": [
+   "waves change speed, wavelength or direction when they change medium"
+  ],
+  "also_right": [
+   "waves bending as they pass from one material into another",
+   "changing optical density"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-1P-1906-Q7a"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-1906-Q7a",
+    "comment": "Most knew refraction involves change of direction but just over half also said it happens when the medium changes."
+   }
+  ],
+  "loses_mark": [
+   "Omitted the change of medium"
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "total internal reflection",
+  "spec": "P3.20",
+  "say": "All the light is reflected inside a material, when it travels towards a material with a lower refractive index at an angle of incidence greater than the critical angle.",
+  "marks": [
+   "all the light is reflected inside the material",
+   "going from a higher to a lower refractive index",
+   "angle of incidence greater than the critical angle"
+  ],
+  "also_right": [
+   "higher to lower optical density",
+   "all light reflected rather than refracted",
+   "any two of the three points earn both marks"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-1P-2411-Q6biii"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2411-Q6biii",
+    "comment": "Found surprisingly challenging; successful candidates gave at least one required criterion, but attempts to describe TIR itself (MP1) were usually too imprecise."
+   }
+  ],
+  "loses_mark": [
+   "Description of total internal reflection itself too imprecise to credit."
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "critical angle",
+  "spec": "P3.21",
+  "say": "The angle of incidence (in the material with the higher refractive index) that gives an angle of refraction of 90°; above it, the light is totally internally reflected.",
+  "marks": [
+   "the angle of incidence (in the slower material)",
+   "above which there is total internal reflection, or which gives an angle of refraction of 90°"
+  ],
+  "also_right": [
+   "TIR for total internal reflection",
+   "the ideas shown clearly on a diagram"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-1P-1906-Q7ci"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-1906-Q7ci",
+    "comment": "Wide range of quality. A significant proportion did not say that the critical angle is a specific angle of incidence, and many confused it with the angle at which TIR would occur."
+   }
+  ],
+  "loses_mark": [
+   "Critical angle confused with the angle at which total internal reflection occurs",
+   "Did not state it is an angle of incidence"
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "principle of conservation of energy",
+  "spec": "P4.3",
+  "say": "Energy cannot be created or destroyed.",
+  "marks": [
+   "cannot be created and cannot be destroyed (both needed)"
+  ],
+  "also_right": [],
+  "not_right": [
+   {
+    "text": "energy cannot be lost",
+    "why": "'Lost' or 'removed' is ignored: the word is destroyed."
+   },
+   {
+    "text": "energy cannot be created",
+    "why": "Only half of it: both created and destroyed are needed."
+   }
+  ],
+  "schemes": [
+   "IG-PH-1P-2206-Q8a"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2206-Q8a",
+    "comment": "Most correct. Mark withheld for imprecise language such as 'lost' for destroyed, or not saying energy can be neither created nor destroyed. Some wrote about reducing energy usage."
+   }
+  ],
+  "loses_mark": [
+   "Used 'lost' instead of 'destroyed' or gave only one of created/destroyed.",
+   "Answered about saving energy."
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "efficiency",
+  "spec": "P4.4",
+  "say": "The proportion of the total energy supplied that is transferred usefully: an efficiency of 15% means 15% of the total energy is transferred usefully.",
+  "marks": [
+   "15% of the total energy",
+   "is transferred usefully"
+  ],
+  "also_right": [
+   "85% of the total energy is wasted"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-1P-2201-R-Q5a"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2201-R-Q5a",
+    "comment": "Parts (a) and (b) showed candidates find ideas about efficiency challenging; relate total output energy to useful output energy."
+   }
+  ],
+  "loses_mark": [
+   "Did not relate useful output energy to total energy."
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "power",
+  "spec": "P4.16",
+  "say": "The rate of energy transfer (or the rate of doing work).",
+  "marks": [
+   "rate of energy transfer or rate of doing work"
+  ],
+  "also_right": [
+   "energy transferred per second",
+   "energy transferred per unit time",
+   "amount of energy transferred each second",
+   "a correct word equation"
+  ],
+  "not_right": [
+   {
+    "text": "amount of energy in a given time",
+    "why": "Still an amount of energy: make it a rate, per second."
+   },
+   {
+    "text": "energy transferred in a unit time",
+    "why": "Rejected: say per unit time (or per second)."
+   },
+   {
+    "text": "P = I × V",
+    "why": "That works out electrical power; it does not say what power is."
+   }
+  ],
+  "schemes": [
+   "IG-PH-2P-2111-Q2ci",
+   "IG-PH-2P-2206-Q1a",
+   "IG-PH-2P-2301-Q3ci"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-2P-2111-Q2ci",
+    "comment": "Only energy per unit time (a rate) was acceptable; energy 'in' a given time is still an energy. Specific expressions such as P = VI were not general enough."
+   },
+   {
+    "paper": "IG-PH-2P-2206-Q1a",
+    "comment": "Answers such as 'amount of energy in a given time' were ambiguous; a clear sense of rate of energy transfer was needed."
+   },
+   {
+    "paper": "IG-PH-2P-2301-Q3ci",
+    "comment": "Power is the rate of energy transfer, not a specific formula containing it such as electrical power."
+   }
+  ],
+  "loses_mark": [
+   "energy in a given time rather than per unit time; specific formula such as P = VI",
+   "Giving an electrical power formula instead of the definition."
+  ],
+  "unsure": false
+ },
+ {
+  "term": "renewable energy resource",
+  "spec": "P4.19",
+  "say": "An energy resource that will not run out, because it is replaced naturally.",
+  "marks": [
+   "will not run out, or can be replaced"
+  ],
+  "also_right": [
+   "replenished",
+   "infinite (condoned)"
+  ],
+  "not_right": [
+   {
+    "text": "it can be recycled",
+    "why": "Ignored: nothing is recycled."
+   },
+   {
+    "text": "it can be re-used",
+    "why": "Ignored: the same wind or sunlight is not used again."
+   }
+  ],
+  "schemes": [
+   "IG-PH-2P-2406-Q7a"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-2P-2406-Q7a",
+    "comment": "Many scored. Those who did not thought renewable meant 'always available', which is not true for wind, or involved some element of recycling."
+   }
+  ],
+  "loses_mark": [
+   "Renewable means always available, or involves recycling"
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "non-renewable energy resource",
+  "spec": "P4.19",
+  "say": "An energy resource that will run out, because it cannot be replaced.",
+  "marks": [
+   "will run out, or cannot be replaced"
+  ],
+  "also_right": [],
+  "not_right": [
+   {
+    "text": "it cannot be renewed",
+    "why": "Ignored: it repeats the word."
+   },
+   {
+    "text": "it cannot be re-used",
+    "why": "Ignored: say it will run out."
+   }
+  ],
+  "schemes": [
+   "IG-PH-2P-2101-Q4ai"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-2P-2101-Q4ai",
+    "comment": "Most recognised the term, but a sizable minority described it too literally, as if the fuel supply could be regenerated."
+   }
+  ],
+  "loses_mark": [
+   "Thought a fuel supply could be somehow regenerated"
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "specific heat capacity",
+  "spec": "P5.12",
+  "say": "The energy needed to change the temperature of 1 kg of a substance by 1 °C.",
+  "marks": [
+   "energy needed",
+   "per kilogram (unit mass)",
+   "to change the temperature by 1 °C"
+  ],
+  "also_right": [
+   "1 K for 1 °C",
+   "raise, increase or decrease for change",
+   "per gram (one scheme)"
+  ],
+  "not_right": [
+   {
+    "text": "heat needed",
+    "why": "'Heat' is ignored for energy: say energy."
+   },
+   {
+    "text": "an equation",
+    "why": "Equations are ignored: say it in words."
+   }
+  ],
+  "schemes": [
+   "IG-PH-2P-2206-Q7a",
+   "IG-PH-2P-2306-R-Q5a"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-2P-2206-Q7a",
+    "comment": "Many recalled raising temperature by 1 degree Celsius; significantly fewer related 'specific' to energy per unit mass."
+   },
+   {
+    "paper": "IG-PH-2P-2306-R-Q5a",
+    "comment": "Many gave a well-revised full-mark response, but a significant number described the variables in the equation instead; often omitted either unit mass or unit temperature change."
+   }
+  ],
+  "loses_mark": [
+   "omitting per unit mass",
+   "Unit mass or unit temperature change omitted.",
+   "Describing the variables in the equation rather than defining the term."
+  ],
+  "unsure": false
+ },
+ {
+  "term": "magnetically hard",
+  "spec": "P6.3",
+  "say": "Difficult to magnetise and difficult to demagnetise, so it keeps its magnetism.",
+  "marks": [
+   "difficult to magnetise",
+   "difficult to demagnetise",
+   "keeps (retains) its magnetism",
+   "any two"
+  ],
+  "also_right": [
+   "takes a long time to magnetise or demagnetise"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-1P-2106-Q2c"
+  ],
+  "examiners": [],
+  "loses_mark": [],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "isotope",
+  "spec": "P7.3",
+  "say": "Atoms with the same number of protons but different numbers of neutrons.",
+  "marks": [
+   "same number of protons",
+   "different number of neutrons"
+  ],
+  "also_right": [
+   "nuclei for atoms",
+   "same atomic number",
+   "different mass (nucleon) number"
+  ],
+  "not_right": [
+   {
+    "text": "different numbers of electrons",
+    "why": "Ignored: that makes an ion, not an isotope."
+   },
+   {
+    "text": "same element",
+    "why": "Credited in 2019, ignored in 2025: say same number of protons."
+   }
+  ],
+  "schemes": [
+   "IG-PH-1P-1906-R-Q3a",
+   "IG-PH-1P-1906-Q9bi",
+   "IG-PH-1P-2106-Q7bi",
+   "IG-PH-2P-2506-R-Q2a"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-1906-R-Q3a",
+    "comment": "Isotopes, proton number and neutron number were tested extensively in the previous specification."
+   },
+   {
+    "paper": "IG-PH-1P-1906-Q9bi",
+    "comment": "Well known; most gained both marks. A few thought the number of electrons differs."
+   },
+   {
+    "paper": "IG-PH-2P-2506-R-Q2a",
+    "comment": "Idea of isotopes well understood. Mistakes: different numbers of electrons, confusing protons and neutrons, or only saying same element. A minority used atomic and mass numbers successfully."
+   }
+  ],
+  "loses_mark": [
+   "Isotopes differ in number of electrons",
+   "Different number of electrons given as the difference.",
+   "'Same element' given instead of same number of protons."
+  ],
+  "unsure": false
+ },
+ {
+  "term": "ionising radiation",
+  "spec": "P7.4",
+  "say": "Radiation that removes electrons from atoms (or molecules), turning them into ions.",
+  "marks": [
+   "removes electrons from atoms or molecules"
+  ],
+  "also_right": [
+   "turns atoms or molecules into (positive) ions (condoned)"
+  ],
+  "not_right": [
+   {
+    "text": "adds electrons to atoms",
+    "why": "Rejected for ionising radiation (2506), though one scheme allowed it for ionisation (2001-R)."
+   }
+  ],
+  "schemes": [
+   "IG-PH-1P-2001-R-Q9aii",
+   "IG-PH-1P-2506-Q4di"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2001-R-Q9aii",
+    "comment": "Approximately half of the students remembered that ionisation is an atom losing or gaining electrons."
+   },
+   {
+    "paper": "IG-PH-1P-2506-Q4di",
+    "comment": "Many gave examples of ionising radiation rather than explaining it; others said electrons removed from objects or substances; some said electrons gained."
+   }
+  ],
+  "loses_mark": [
+   "Not stating loss or gain of electrons",
+   "gave examples of ionising radiation instead of a meaning",
+   "electrons removed from objects/substances rather than atoms or molecules",
+   "electrons gained during ionisation"
+  ],
+  "unsure": true,
+  "unsure_why": "One scheme allowed \"gaining electrons\" for ionisation; a later one rejects it. We teach \"removes electrons\"."
+ },
+ {
+  "term": "random (decay)",
+  "spec": "P7.4",
+  "say": "It is not possible to know when a nucleus will decay.",
+  "marks": [
+   "not possible to know when nuclei will decay"
+  ],
+  "also_right": [
+   "decay is unpredictable",
+   "decay has no pattern"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-1P-2506-Q4dii"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2506-Q4dii",
+    "comment": "Some mixed up spontaneous with unpredictable; many reworded the stem."
+   }
+  ],
+  "loses_mark": [
+   "confused spontaneous with unpredictable",
+   "reworded the question stem"
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "background radiation",
+  "spec": "P7.10",
+  "say": "Ionising radiation that is around us all the time, from sources in the environment such as rocks, radon gas and cosmic rays.",
+  "marks": [
+   "always present (all around us, everywhere)",
+   "from sources in the environment, or a named source"
+  ],
+  "also_right": [
+   "no obvious source",
+   "named sources: the Sun, cosmic rays, rocks, soil, radon, food, weapons testing, nuclear accidents, medical uses"
+  ],
+  "not_right": [
+   {
+    "text": "CMBR (cosmic microwave background radiation)",
+    "why": "Rejected as a source of background radiation."
+   }
+  ],
+  "schemes": [
+   "IG-PH-1P-2206-R-Q7a",
+   "IG-PH-1P-2411-Q4b",
+   "IG-PH-2P-2101-R-Q5bi"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2206-R-Q7a",
+    "comment": "Many could give one feature of background radiation, although few could describe enough to gain the second mark. Two distinct ideas needed for 2 marks."
+   },
+   {
+    "paper": "IG-PH-1P-2411-Q4b",
+    "comment": "Most scored at least one mark for a valid source or a description; more able candidates did both for two marks."
+   },
+   {
+    "paper": "IG-PH-2P-2101-R-Q5bi",
+    "comment": "Few had a clear idea of what background radiation was; saying it was natural radiation was not enough, though most gave a valid source."
+   }
+  ],
+  "loses_mark": [
+   "Gave only one feature rather than two distinct ideas",
+   "said only that it is natural radiation"
+  ],
+  "unsure": false
+ },
+ {
+  "term": "half-life",
+  "spec": "P7.12",
+  "say": "The time taken for the activity (count rate) of a sample to halve.",
+  "marks": [
+   "time taken",
+   "for the (radio)activity to halve, or for half of the (radioactive) nuclei to decay"
+  ],
+  "also_right": [
+   "how long it takes, or any other word for time taken",
+   "count rate for activity",
+   "radioactivity for activity",
+   "the number of (radioactive, unstable or undecayed) nuclei halves",
+   "atoms for nuclei",
+   "half of the nuclei, atoms or isotope decay",
+   "mass of the isotope (some schemes)"
+  ],
+  "not_right": [
+   {
+    "text": "half the time",
+    "why": "Rejected: half-life is a time taken for something to halve, not half of a time."
+   },
+   {
+    "text": "mass of the sample (or substance)",
+    "why": "Ignored or rejected: the sample's mass hardly changes."
+   }
+  ],
+  "schemes": [
+   "IG-PH-1P-2001-R-Q9bi",
+   "IG-PH-1P-2101-Q5di",
+   "IG-PH-1P-2201-Q2bi",
+   "IG-PH-1P-2206-R-Q7bi",
+   "IG-PH-1P-2406-R-Q8aii",
+   "IG-PH-1P-2411-Q4ci",
+   "IG-PH-2P-2011-R-Q7ci"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2001-R-Q9bi",
+    "comment": "Recall of the definition of half-life was very good."
+   },
+   {
+    "paper": "IG-PH-1P-2101-Q5di",
+    "comment": "Despite being recall, students had difficulty communicating the specific property that halves during one half-life."
+   },
+   {
+    "paper": "IG-PH-1P-2201-Q2bi",
+    "comment": "Despite being a standard definition, students struggled to produce an adequate definition. Simplest is the time for the activity to halve."
+   },
+   {
+    "paper": "IG-PH-1P-2206-R-Q7bi",
+    "comment": "By far the easiest way is to discuss the time taken for the activity of a sample to halve. Defining in terms of other quantities often did not make meaning clear."
+   },
+   {
+    "paper": "IG-PH-1P-2406-R-Q8aii",
+    "comment": "A standard definition; most economical is the time taken for the activity to halve. Half the amount of radioactive substance was insufficient."
+   },
+   {
+    "paper": "IG-PH-1P-2411-Q4ci",
+    "comment": "Definitions usually sufficient for both marks; weaker candidates were imprecise about what is halved. Simplest correct answer: 'the time for the activity to halve'."
+   },
+   {
+    "paper": "IG-PH-2P-2011-R-Q7ci",
+    "comment": "Most were unable to score both marks: they recognised a time period but could not link it to decay of the isotope. Errors: halving of mass, decay of an atom/nucleus, halving of reactivity."
+   }
+  ],
+  "loses_mark": [
+   "Did not say what quantity halves in one half-life.",
+   "Inadequate definition of half-life",
+   "Imprecise definitions not using activity halving",
+   "Used non-standard wording such as half the amount of substance, or implied one nucleus decays.",
+   "Imprecise about what quantity is being halved.",
+   "referring to halving of mass, decay of an atom or nucleus, or halving of reactivity"
+  ],
+  "unsure": true,
+  "unsure_why": "Schemes differ on \"mass\": some credit the mass of the isotope, others ignore it. We teach the activity, as the examiners advise."
+ },
+ {
+  "term": "nuclear fission",
+  "spec": "P7.18",
+  "say": "A large nucleus splitting into two smaller (daughter) nuclei, releasing neutrons and energy.",
+  "marks": [
+   "a nucleus splitting",
+   "releasing daughter nuclei, neutrons or energy"
+  ],
+  "also_right": [
+   "breaking apart for splitting",
+   "smaller or lighter nuclei for daughter nuclei"
+  ],
+  "not_right": [
+   {
+    "text": "daughter cells",
+    "why": "Rejected: cells are biology. The products are daughter nuclei."
+   }
+  ],
+  "schemes": [
+   "IG-PH-1P-2106-Q3aii"
+  ],
+  "examiners": [],
+  "loses_mark": [],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "chain reaction",
+  "spec": "P7.20",
+  "say": "Neutrons released by fission are absorbed by other uranium nuclei, which then undergo fission and release more neutrons.",
+  "marks": [
+   "fission releases neutrons",
+   "they are absorbed (captured) by other uranium nuclei",
+   "these nuclei then undergo fission"
+  ],
+  "also_right": [
+   "atoms for nuclei"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-1P-2101-R-Q10b",
+   "IG-PH-1P-2106-Q3aiii"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2101-R-Q10b",
+    "comment": "The most successful responses described a chain reaction as a process affecting the uranium nucleus rather than the whole atom."
+   }
+  ],
+  "loses_mark": [
+   "described the atom rather than the nucleus undergoing fission"
+  ],
+  "unsure": false
+ },
+ {
+  "term": "galaxy",
+  "spec": "P8.2",
+  "say": "A large collection of billions of stars.",
+  "marks": [
+   "a (large) collection of (billions of) stars"
+  ],
+  "also_right": [
+   "solar systems for stars"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-2P-2201-R-Q6a",
+   "IG-PH-1P-1906-R-Q1b"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-2P-2201-R-Q6a",
+    "comment": "Very few students could not give a suitable definition."
+   }
+  ],
+  "loses_mark": [],
+  "unsure": false
+ },
+ {
+  "term": "day",
+  "spec": "P8.4",
+  "say": "The time for the Earth to rotate once.",
+  "marks": [
+   "time for the Earth to rotate once"
+  ],
+  "also_right": [],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-1P-2011-R-Q1c"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2011-R-Q1c",
+    "comment": "Less well answered, commonly by candidates drawing two lines from each of the units of time."
+   }
+  ],
+  "loses_mark": [
+   "Drew two lines from each unit of time."
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "year",
+  "spec": "P8.4",
+  "say": "The time for the Earth to orbit the Sun once.",
+  "marks": [
+   "time for the Earth to orbit the Sun"
+  ],
+  "also_right": [],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-1P-2011-R-Q1c"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-1P-2011-R-Q1c",
+    "comment": "Less well answered, commonly by candidates drawing two lines from each of the units of time."
+   }
+  ],
+  "loses_mark": [
+   "Drew two lines from each unit of time."
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ },
+ {
+  "term": "absolute magnitude",
+  "spec": "P8.11",
+  "say": "The brightness of a star at a standard distance.",
+  "marks": [
+   "brightness",
+   "at a standard distance"
+  ],
+  "also_right": [
+   "luminosity, power or intensity for brightness",
+   "fixed, same or set distance",
+   "10 parsecs or 32.6 light years"
+  ],
+  "not_right": [
+   {
+    "text": "apparent magnitude",
+    "why": "Rejected: that is how bright the star looks from the Earth."
+   }
+  ],
+  "schemes": [
+   "IG-PH-2P-2001-Q6a",
+   "IG-PH-2P-2106-Q1aiv",
+   "IG-PH-2P-2111-Q1c",
+   "IG-PH-2P-2206-R-Q1b",
+   "IG-PH-2P-2406-Q1b",
+   "IG-PH-2P-2411-Q4ciii"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-2P-2001-Q6a",
+    "comment": "Majority linked magnitude to brightness. Considerably fewer knew absolute magnitude is brightness at a standard distance. The value of the distance is not required."
+   },
+   {
+    "paper": "IG-PH-2P-2111-Q1c",
+    "comment": "Candidates are more comfortable with absolute magnitude at a fixed distance; many knew 10 parsecs or 32.6 light years though not required."
+   },
+   {
+    "paper": "IG-PH-2P-2206-R-Q1b",
+    "comment": "Most knew the answer and many gave the correct distance despite parsecs being beyond the specification. Some weaker candidates discussed size or distance with no mention of brightness."
+   },
+   {
+    "paper": "IG-PH-2P-2406-Q1b",
+    "comment": "Many answered perfectly. Those that did not missed or miscommunicated the idea of a standard distance requirement."
+   }
+  ],
+  "loses_mark": [
+   "Omitted the standard distance",
+   "Idea of standard distance unclear or missing",
+   "Discussed size or distance rather than brightness",
+   "Missing or poorly expressed idea of a standard distance"
+  ],
+  "unsure": false
+ },
+ {
+  "term": "red-shift",
+  "spec": "P8.15",
+  "say": "An increase in the wavelength of light because the source (a galaxy) is moving away from the observer.",
+  "marks": [
+   "increase in wavelength",
+   "because the source is moving away from the observer"
+  ],
+  "also_right": [
+   "decrease in frequency",
+   "stretching of the wavelength",
+   "the observer moving away from the source"
+  ],
+  "not_right": [],
+  "schemes": [
+   "IG-PH-2P-2301-R-Q8a"
+  ],
+  "examiners": [
+   {
+    "paper": "IG-PH-2P-2301-R-Q8a",
+    "comment": "Surprisingly difficult; many wrote objects being further away from Earth rather than moving away from Earth, and did not score."
+   }
+  ],
+  "loses_mark": [
+   "Red-shift described as galaxies being further away, not moving away."
+  ],
+  "unsure": true,
+  "unsure_why": "Only one released paper asks for this definition."
+ }
+]

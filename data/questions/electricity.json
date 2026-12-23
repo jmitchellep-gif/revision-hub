@@ -707,9 +707,9 @@
      "why": "Current is about charge, not energy, and it is a rate: charge flowing each second."
     },
     {
-     "t": "The number of electrons that pass each second",
+     "t": "The speed of flow of charge",
      "ok": false,
-     "why": "Close, but the definition is about charge, not a number of particles. Examiners reject 'electrons per second': say rate of flow of charge."
+     "why": "Current is not how fast the charges move. It is how much charge passes a point each second: the rate of flow of charge."
     }
    ],
    "feedback": "Current is the rate of flow of charge: the amount of charge that passes a point each second. 'Rate' is the word most students leave out.",

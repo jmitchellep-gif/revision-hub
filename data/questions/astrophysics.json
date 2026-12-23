@@ -20126,7 +20126,7 @@
      "light year"
     ]
    },
-   "feedback": "Absolute magnitude imagines every star at the same standard distance (10 parsecs, about 32.6 light years). Then differences in brightness come only from the light the stars give out.",
+   "feedback": "Absolute magnitude imagines every star at the same standard distance. Then differences in brightness come only from the light the stars give out.",
    "key_terms": [
     "absolute magnitude",
     "standard distance"
@@ -20150,8 +20150,8 @@
     "real": "At its real distance, a star's brightness depends on how far away it is. Absolute magnitude uses a standard distance.",
     "different": "The point is that the distance is the same for every star: a standard distance.",
     "average": "The distance isn't an average of real distances. It is one agreed, standard distance for every star.",
-    "light year": "The standard distance is 10 parsecs, about 32.6 light years, not 1 light year. The word needed is standard.",
-    "1 light year": "The standard distance is 10 parsecs, about 32.6 light years, not 1 light year. The word needed is standard."
+    "light year": "It isn't a light year: the word needed is standard, the same distance for every star.",
+    "1 light year": "It isn't a light year: the word needed is standard, the same distance for every star."
    },
    "not_with": [
     "S80-01",

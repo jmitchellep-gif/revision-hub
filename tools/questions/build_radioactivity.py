@@ -450,22 +450,53 @@ add(id="S55-07", star=S, spec="P7.12", type="mcq", level=1,
     feedback="Half-life: the time for the activity (or the number of undecayed nuclei) to halve.",
     key_terms=["half-life", "activity"])
 
+# Half-life gap (S55-08 here, S55-71 in radioactivity_samples.py): one shared accept/reject behaviour.
+# We teach and show the activity; the schemes also credit the number of (undecayed) nuclei or atoms (John, 23 Dec).
+HL_ACCEPT = ["activity", "count rate", "radioactivity", "decay rate", "rate of decay", "corrected count rate",
+             "number of decays per second", "decays per second", "number of unstable nuclei", "number of undecayed nuclei",
+             "number of radioactive nuclei", "number of undecayed atoms", "number of radioactive atoms", "number of unstable atoms",
+             "undecayed nuclei", "unstable nuclei", "radioactive nuclei", "undecayed atoms", "unstable atoms", "radioactive atoms",
+             "number of parent nuclei", "parent nuclei", "number of parent atoms", "parent atoms",
+             "amount of radioactive nuclei", "amount of undecayed nuclei", "amount of unstable nuclei",
+             "amount of radioactive atoms", "amount of undecayed atoms", "amount of unstable atoms",
+             "number of unstable nucleus", "number of undecayed nucleus", "number of radioactive nucleus",
+             "quantity of undecayed nuclei", "quantity of radioactive nuclei", "quantity of unstable nuclei",
+             "number of nuclei", "number of atoms"]
+HL_REJECT = ["mass", "amount", "substance", "size", "half life", "energy", "radiation", "nuclei", "atoms", "number of decayed nuclei",
+             "reactivity", "actively"]
+HL_RW = {"mass": "The mass of the sample hardly changes: each nucleus that decays becomes a new nucleus of nearly the same mass. Say the activity.",
+         "amount": "Too vague for the mark. Say the activity.",
+         "substance": "Too vague for the mark. Say the activity.",
+         "size": "Too vague for the mark. Say the activity.",
+         "half life": "Half-life is the time itself. Say what halves in that time: the activity.",
+         "energy": "Energy isn't what is measured. The activity, the number of decays each second, halves in each half-life.",
+         "radiation": "Too vague for the mark. Say the activity: the number of decays each second.",
+         "nuclei": "Say what about the nuclei halves: the activity, or the number of nuclei.",
+         "atoms": "Say what about the atoms halves: the activity, or the number of atoms.",
+         "number of decayed nuclei": "The number of decayed nuclei goes up, not down. Say the activity.",
+         "reactivity": "Reactivity is about chemical reactions. Here it is the activity: the number of decays each second.",
+         "actively": "The word needed is the activity: the number of decays each second."}
+# any phrasing with these key words (undecayed, unstable or radioactive nuclei or atoms; decays or counts each second)
+HL_ACCEPT_IF = [["undecayed", "nuclei"], ["undecayed", "atoms"], ["unstable", "nuclei"], ["unstable", "atoms"],
+                ["radioactive", "nuclei"], ["radioactive", "atoms"], ["activity"], ["radioactivity"], ["count", "rate"],
+                ["decay", "rate"], ["decays", "second"], ["counts", "second"]]
+HL_REJECT_WORDS = ["decayed", "stable", "mass", "energy", "not", "substance", "material", "sample", "particles"]
+HL_RIGHT = ["activity", "Activity.", "count rate", "radioactivity", "number of undecayed nuclei", "activty", "number of radioactive nuclei",
+            "radioactive atoms", "unstable atoms", "number of parent nuclei", "parent nuclei", "amount of radioactive nuclei",
+            "number of unstable nucleus", "amount of undecayed nuclei", "number of nuclei", "number of atoms", "number of decays per second",
+            "the number of unstable nuclei left", "rate of decay"]
+HL_WRONG = ["mass", "amount", "substance", "radiation", "energy", "time", "nuclei", "number of decayed nuclei", "reactivity",
+            "radioactive substance", "radioactive material", "radioactive sample", "radioactive decay", "radioactive", "unstable",
+            "number of radioactive particles", "undecayed"]
+
 add(id="S55-08", star=S, spec="P7.12", type="typed", level=2,
     stem="Complete the definition. Half-life is the time taken for the ________ of a sample to halve.",
     answer_hint="One to four words",
-    accept=["activity", "count rate", "decay rate", "rate of decay", "corrected count rate", "number of unstable nuclei", "number of undecayed nuclei",
-            "number of radioactive nuclei", "number of undecayed atoms", "number of radioactive atoms", "number of unstable atoms",
-            "undecayed nuclei", "unstable nuclei", "radioactive nuclei", "undecayed atoms", "unstable atoms", "radioactive atoms",
-            "number of parent nuclei", "parent nuclei", "number of parent atoms", "parent atoms",
-            "amount of radioactive nuclei", "amount of undecayed nuclei", "amount of unstable nuclei",
-            "amount of radioactive atoms", "amount of undecayed atoms", "amount of unstable atoms",
-            "number of unstable nucleus", "number of undecayed nucleus", "number of radioactive nucleus",
-            "quantity of undecayed nuclei", "quantity of radioactive nuclei", "quantity of unstable nuclei"],
-    reject=["mass", "amount", "substance", "size", "half life", "energy", "radiation", "number of nuclei", "number of atoms", "nuclei", "atoms", "radioactivity"],
-    tests={"right": ["activity", "Activity.", "count rate", "number of undecayed nuclei", "activty", "number of radioactive nuclei", "radioactive atoms", "unstable atoms",
-                     "number of parent nuclei", "parent nuclei", "amount of radioactive nuclei", "number of unstable nucleus", "amount of undecayed nuclei"],
-           "wrong": ["mass", "amount", "substance", "radiation", "energy", "time", "number of nuclei", "radioactivity", "nuclei"]},
-    feedback="Say what halves: the activity, or the number of undecayed nuclei. 'Mass' or 'amount' is not precise enough to earn the mark.",
+    accept=list(HL_ACCEPT), reject=list(HL_REJECT), reject_why=dict(HL_RW),
+    accept_if=HL_ACCEPT_IF, reject_words=HL_REJECT_WORDS,
+    tests={"right": list(HL_RIGHT), "wrong": list(HL_WRONG)},
+    feedback="Half-life is the time taken for the activity (count rate) of a sample to halve. 'Mass' or 'amount' is not precise enough to earn the mark.",
+    model="activity",
     key_terms=["half-life", "activity", "undecayed nuclei"])
 
 # Numeric, not choice (review 16 Dec): half / same / twice / four times left "the same" as the middle guess.
@@ -722,14 +753,6 @@ REJECT_WHY = {
     "S51-22": {"ions": "An ion is an atom that has gained or lost electrons. Isotopes differ in neutrons.", "isomers": "Isomers are something else. Atoms of one element with different numbers of neutrons are isotopes."},
     "S55-01": {"counts per second": "Counts per second is a count rate from a detector. Activity is decays per second, in becquerels.",
                "hertz": "Hertz is the unit of frequency.", "sievert": "The sievert measures radiation dose, not activity.", "gray": "The gray measures absorbed dose, not activity."},
-    "S55-08": {"mass": "Examiners don't accept mass. Say the activity, or the number of undecayed nuclei.",
-               "amount": "Too vague for the mark. Say the activity, or the number of undecayed nuclei.",
-               "substance": "Too vague for the mark. Say the activity, or the number of undecayed nuclei.",
-               "number of nuclei": "Which nuclei? Say the number of undecayed (unstable) nuclei.",
-               "number of atoms": "Which atoms? Say the number of undecayed (unstable) nuclei.",
-               "nuclei": "Which nuclei? Say the number of undecayed (unstable) nuclei.",
-               "atoms": "Which atoms? Say the number of undecayed (unstable) nuclei.",
-               "radioactivity": "Too vague for the mark. Say the activity, or the number of undecayed nuclei."},
     "S55-11": {"half time": "The name is half-life."},
 }
 for it in items:

@@ -133,10 +133,10 @@ sp("S55-61", "P7.13", 2, "A source has an activity of 640 Bq and a half-life of 
    "Halve three times: 640 → 320 → 160 → 80 Bq.", ["half-life", "activity"], carried=[3])
 sp("S55-62", "P7.12", 1, "A student defines half-life.",
    ["Half-life is a property of each isotope.", "It is half the time it takes for all the nuclei to decay.", "Different isotopes have different half-lives."], 1,
-   [o("It is the time for the number of unstable nuclei to halve.", True), o("It is the time for the mass of the source to halve.", why="The mass hardly changes: decayed nuclei become daughter nuclei, which are still there."),
-    o("It is the time for the energy of each particle to halve.", why="Half-life is about how many unstable nuclei are left, not the energy of the radiation."),
-    o("It is the time for each nucleus to lose half its mass.", why="A nucleus decays all at once, at a random moment. Half-life is about how many of a large number of nuclei have decayed.")],
-   "Half-life: the time for half the unstable nuclei to decay, or for the activity to halve.", ["half-life"])
+   [o("It is the time taken for the activity of a sample to halve.", True), o("It is the time taken for the mass of a sample to halve.", why="Examiners don't credit the mass of the sample: it hardly changes, because decayed nuclei become daughter nuclei, which are still there."),
+    o("It is the time taken for the energy of the radiation to halve.", why="Half-life is about how many decays happen each second (the activity), not the energy of the radiation."),
+    o("It is the time taken for the mass of each nucleus to halve.", why="A nucleus decays all at once, at a random moment. Half-life is about the activity of a large number of nuclei.")],
+   "Half-life is the time taken for the activity (count rate) of a sample to halve.", ["half-life", "activity"])
 sp("S55-63", "P7.13", 3, "A student uses a graph of activity against time to find the half-life.",
    ["Activity at the start = 800 Bq", "The curve reaches 200 Bq at 60 s.", "So the half-life = 60 s", "So after 120 s the activity will be 100 Bq."], 2,
    [o("So the half-life = 30 s", True), o("So the half-life = 15 s", why="800 → 400 → 200 is two halvings, not four. Two half-lives take 60 s."),

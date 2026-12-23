@@ -2440,27 +2440,27 @@
    "use": [
     "sample"
    ],
-   "stem": "Which definition of isotopes would score the mark?",
+   "stem": "Which definition of isotopes would score both marks?",
    "options": [
     {
-     "t": "Forms of an element whose nuclei hold different numbers of neutrons.",
+     "t": "Atoms with the same number of protons but different numbers of neutrons.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Atoms of one element that have different numbers of protons in the nucleus.",
+     "t": "Atoms with the same number of neutrons but different numbers of protons.",
      "ok": false,
      "why": "The number of protons fixes the element. Change it and you have a different element, not an isotope."
     },
     {
-     "t": "Atoms of one element that have gained or lost some of their electrons.",
+     "t": "Atoms with the same number of protons but different numbers of electrons.",
      "ok": false,
      "why": "Gaining or losing electrons makes an ion. Isotopes differ inside the nucleus: in the number of neutrons."
     },
     {
-     "t": "Atoms of different elements that have the same mass number as each other.",
+     "t": "Atoms with the same mass number but different numbers of protons.",
      "ok": false,
-     "why": "Isotopes are always one element. Atoms of different elements can share a mass number without being isotopes."
+     "why": "Different numbers of protons means different elements. Isotopes are one element, with different mass numbers."
     }
    ],
    "feedback": "Isotopes have the same number of protons, so they are the same element, but different numbers of neutrons, so their mass numbers differ.",
@@ -2520,27 +2520,27 @@
    "stem": "Alpha, beta and gamma are ionising radiations. What does ionising mean?",
    "options": [
     {
-     "t": "It knocks electrons out of atoms.",
+     "t": "It removes electrons from atoms.",
      "ok": true,
      "why": ""
     },
     {
      "t": "It splits atoms into smaller atoms.",
      "ok": false,
-     "why": "Splitting happens to nuclei, in fission. Ionising radiation knocks electrons out of atoms."
+     "why": "Splitting happens to nuclei, in fission. Ionising radiation removes electrons from atoms."
     },
     {
      "t": "It makes stable nuclei become radioactive.",
      "ok": false,
-     "why": "Ionising does not mean making things radioactive. It means knocking electrons out of atoms."
+     "why": "Ionising does not mean making things radioactive. It means removing electrons from atoms."
     },
     {
-     "t": "It adds electrons to the nuclei it hits.",
+     "t": "It adds electrons to atoms.",
      "ok": false,
-     "why": "Nothing is added to the nucleus. Ionising radiation knocks electrons out of atoms, leaving ions."
+     "why": "An older mark scheme allowed this, but the current one rejects it: ionising radiation removes electrons from atoms."
     }
    ],
-   "feedback": "Ionising radiation knocks electrons out of atoms, turning them into ions.",
+   "feedback": "Ionising radiation removes electrons from atoms, turning them into ions.",
    "key_terms": [
     "ionising",
     "ion",
@@ -8984,7 +8984,7 @@
      "why": "Cosmic rays are only one part. Background also comes from rocks, food and medical uses."
     }
    ],
-   "feedback": "Background radiation is the low level of ionising radiation always present, from natural and man-made sources.",
+   "feedback": "Background radiation is ionising radiation that is around us all the time, from sources in the environment such as rocks, radon gas and cosmic rays, and from man-made sources.",
    "key_terms": [
     "background radiation"
    ],
@@ -10239,9 +10239,12 @@
    "accept": [
     "activity",
     "count rate",
+    "radioactivity",
     "decay rate",
     "rate of decay",
     "corrected count rate",
+    "number of decays per second",
+    "decays per second",
     "number of unstable nuclei",
     "number of undecayed nuclei",
     "number of radioactive nuclei",
@@ -10269,7 +10272,9 @@
     "number of radioactive nucleus",
     "quantity of undecayed nuclei",
     "quantity of radioactive nuclei",
-    "quantity of unstable nuclei"
+    "quantity of unstable nuclei",
+    "number of nuclei",
+    "number of atoms"
    ],
    "reject": [
     "mass",
@@ -10279,17 +10284,91 @@
     "half life",
     "energy",
     "radiation",
-    "number of nuclei",
-    "number of atoms",
     "nuclei",
     "atoms",
-    "radioactivity"
+    "number of decayed nuclei",
+    "reactivity",
+    "actively"
+   ],
+   "reject_why": {
+    "mass": "The mass of the sample hardly changes: each nucleus that decays becomes a new nucleus of nearly the same mass. Say the activity.",
+    "amount": "Too vague for the mark. Say the activity.",
+    "substance": "Too vague for the mark. Say the activity.",
+    "size": "Too vague for the mark. Say the activity.",
+    "half life": "Half-life is the time itself. Say what halves in that time: the activity.",
+    "energy": "Energy isn't what is measured. The activity, the number of decays each second, halves in each half-life.",
+    "radiation": "Too vague for the mark. Say the activity: the number of decays each second.",
+    "nuclei": "Say what about the nuclei halves: the activity, or the number of nuclei.",
+    "atoms": "Say what about the atoms halves: the activity, or the number of atoms.",
+    "number of decayed nuclei": "The number of decayed nuclei goes up, not down. Say the activity.",
+    "reactivity": "Reactivity is about chemical reactions. Here it is the activity: the number of decays each second.",
+    "actively": "The word needed is the activity: the number of decays each second."
+   },
+   "accept_if": [
+    [
+     "undecayed",
+     "nuclei"
+    ],
+    [
+     "undecayed",
+     "atoms"
+    ],
+    [
+     "unstable",
+     "nuclei"
+    ],
+    [
+     "unstable",
+     "atoms"
+    ],
+    [
+     "radioactive",
+     "nuclei"
+    ],
+    [
+     "radioactive",
+     "atoms"
+    ],
+    [
+     "activity"
+    ],
+    [
+     "radioactivity"
+    ],
+    [
+     "count",
+     "rate"
+    ],
+    [
+     "decay",
+     "rate"
+    ],
+    [
+     "decays",
+     "second"
+    ],
+    [
+     "counts",
+     "second"
+    ]
+   ],
+   "reject_words": [
+    "decayed",
+    "stable",
+    "mass",
+    "energy",
+    "not",
+    "substance",
+    "material",
+    "sample",
+    "particles"
    ],
    "tests": {
     "right": [
      "activity",
      "Activity.",
      "count rate",
+     "radioactivity",
      "number of undecayed nuclei",
      "activty",
      "number of radioactive nuclei",
@@ -10299,7 +10378,12 @@
      "parent nuclei",
      "amount of radioactive nuclei",
      "number of unstable nucleus",
-     "amount of undecayed nuclei"
+     "amount of undecayed nuclei",
+     "number of nuclei",
+     "number of atoms",
+     "number of decays per second",
+     "the number of unstable nuclei left",
+     "rate of decay"
     ],
     "wrong": [
      "mass",
@@ -10308,12 +10392,21 @@
      "radiation",
      "energy",
      "time",
-     "number of nuclei",
-     "radioactivity",
-     "nuclei"
+     "nuclei",
+     "number of decayed nuclei",
+     "reactivity",
+     "radioactive substance",
+     "radioactive material",
+     "radioactive sample",
+     "radioactive decay",
+     "radioactive",
+     "unstable",
+     "number of radioactive particles",
+     "undecayed"
     ]
    },
-   "feedback": "Say what halves: the activity, or the number of undecayed nuclei. 'Mass' or 'amount' is not precise enough to earn the mark.",
+   "feedback": "Half-life is the time taken for the activity (count rate) of a sample to halve. 'Mass' or 'amount' is not precise enough to earn the mark.",
+   "model": "activity",
    "key_terms": [
     "half-life",
     "activity",
@@ -10323,17 +10416,7 @@
     "check",
     "fix"
    ],
-   "source": "original",
-   "reject_why": {
-    "mass": "Examiners don't accept mass. Say the activity, or the number of undecayed nuclei.",
-    "amount": "Too vague for the mark. Say the activity, or the number of undecayed nuclei.",
-    "substance": "Too vague for the mark. Say the activity, or the number of undecayed nuclei.",
-    "number of nuclei": "Which nuclei? Say the number of undecayed (unstable) nuclei.",
-    "number of atoms": "Which atoms? Say the number of undecayed (unstable) nuclei.",
-    "nuclei": "Which nuclei? Say the number of undecayed (unstable) nuclei.",
-    "atoms": "Which atoms? Say the number of undecayed (unstable) nuclei.",
-    "radioactivity": "Too vague for the mark. Say the activity, or the number of undecayed nuclei."
-   }
+   "source": "original"
   },
   {
    "id": "S55-09",
@@ -10598,30 +10681,31 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "It is the time for the number of unstable nuclei to halve.",
+      "t": "It is the time taken for the activity of a sample to halve.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It is the time for the mass of the source to halve.",
+      "t": "It is the time taken for the mass of a sample to halve.",
       "ok": false,
-      "why": "The mass hardly changes: decayed nuclei become daughter nuclei, which are still there."
+      "why": "Examiners don't credit the mass of the sample: it hardly changes, because decayed nuclei become daughter nuclei, which are still there."
      },
      {
-      "t": "It is the time for the energy of each particle to halve.",
+      "t": "It is the time taken for the energy of the radiation to halve.",
       "ok": false,
-      "why": "Half-life is about how many unstable nuclei are left, not the energy of the radiation."
+      "why": "Half-life is about how many decays happen each second (the activity), not the energy of the radiation."
      },
      {
-      "t": "It is the time for each nucleus to lose half its mass.",
+      "t": "It is the time taken for the mass of each nucleus to halve.",
       "ok": false,
-      "why": "A nucleus decays all at once, at a random moment. Half-life is about how many of a large number of nuclei have decayed."
+      "why": "A nucleus decays all at once, at a random moment. Half-life is about the activity of a large number of nuclei."
      }
     ]
    },
-   "feedback": "Half-life: the time for half the unstable nuclei to decay, or for the activity to halve.",
+   "feedback": "Half-life is the time taken for the activity (count rate) of a sample to halve.",
    "key_terms": [
-    "half-life"
+    "half-life",
+    "activity"
    ],
    "source": "original"
   },
@@ -10635,41 +10719,118 @@
    "answer_hint": "",
    "accept": [
     "activity",
-    "radioactivity",
     "count rate",
+    "radioactivity",
+    "decay rate",
     "rate of decay",
-    "decay rate"
+    "corrected count rate",
+    "number of decays per second",
+    "decays per second",
+    "number of unstable nuclei",
+    "number of undecayed nuclei",
+    "number of radioactive nuclei",
+    "number of undecayed atoms",
+    "number of radioactive atoms",
+    "number of unstable atoms",
+    "undecayed nuclei",
+    "unstable nuclei",
+    "radioactive nuclei",
+    "undecayed atoms",
+    "unstable atoms",
+    "radioactive atoms",
+    "number of parent nuclei",
+    "parent nuclei",
+    "number of parent atoms",
+    "parent atoms",
+    "amount of radioactive nuclei",
+    "amount of undecayed nuclei",
+    "amount of unstable nuclei",
+    "amount of radioactive atoms",
+    "amount of undecayed atoms",
+    "amount of unstable atoms",
+    "number of unstable nucleus",
+    "number of undecayed nucleus",
+    "number of radioactive nucleus",
+    "quantity of undecayed nuclei",
+    "quantity of radioactive nuclei",
+    "quantity of unstable nuclei",
+    "number of nuclei",
+    "number of atoms"
    ],
    "reject": [
     "mass",
+    "amount",
+    "substance",
+    "size",
+    "half life",
     "energy",
+    "radiation",
+    "nuclei",
+    "atoms",
+    "number of decayed nuclei",
     "reactivity",
-    "actively",
-    "number of nuclei",
-    "number of decayed nuclei"
+    "actively"
    ],
    "tests": {
     "right": [
      "activity",
-     "count rate"
+     "Activity.",
+     "count rate",
+     "radioactivity",
+     "number of undecayed nuclei",
+     "activty",
+     "number of radioactive nuclei",
+     "radioactive atoms",
+     "unstable atoms",
+     "number of parent nuclei",
+     "parent nuclei",
+     "amount of radioactive nuclei",
+     "number of unstable nucleus",
+     "amount of undecayed nuclei",
+     "number of nuclei",
+     "number of atoms",
+     "number of decays per second",
+     "the number of unstable nuclei left",
+     "rate of decay"
     ],
     "wrong": [
      "mass",
-     "energy"
+     "amount",
+     "substance",
+     "radiation",
+     "energy",
+     "time",
+     "nuclei",
+     "number of decayed nuclei",
+     "reactivity",
+     "radioactive substance",
+     "radioactive material",
+     "radioactive sample",
+     "radioactive decay",
+     "radioactive",
+     "unstable",
+     "number of radioactive particles",
+     "undecayed"
     ]
    },
-   "feedback": "In one half-life the activity halves. It halves again in the next half-life: a quarter is left after two.",
+   "feedback": "Half-life is the time taken for the activity (count rate) of a sample to halve. It halves again in the next half-life: a quarter is left after two.",
    "key_terms": [
     "half-life",
     "activity"
    ],
    "reject_why": {
-    "mass": "The mass hardly changes: each nucleus that decays becomes a new nucleus of nearly the same mass.",
+    "mass": "The mass of the sample hardly changes: each nucleus that decays becomes a new nucleus of nearly the same mass. Say the activity.",
+    "amount": "Too vague for the mark. Say the activity.",
+    "substance": "Too vague for the mark. Say the activity.",
+    "size": "Too vague for the mark. Say the activity.",
+    "half life": "Half-life is the time itself. Say what halves in that time: the activity.",
+    "energy": "Energy isn't what is measured. The activity, the number of decays each second, halves in each half-life.",
+    "radiation": "Too vague for the mark. Say the activity: the number of decays each second.",
+    "nuclei": "Say what about the nuclei halves: the activity, or the number of nuclei.",
+    "atoms": "Say what about the atoms halves: the activity, or the number of atoms.",
+    "number of decayed nuclei": "The number of decayed nuclei goes up, not down. Say the activity.",
     "reactivity": "Reactivity is about chemical reactions. Here it is the activity: the number of decays each second.",
-    "actively": "The word needed is the activity: the number of decays each second.",
-    "number of nuclei": "Close, but it must be the nuclei that can still decay: the unstable ones.",
-    "number of decayed nuclei": "The decayed nuclei go up, not down. It is the undecayed (unstable) nuclei that halve.",
-    "energy": "Energy isn't what is measured. The activity, the number of decays each second, halves in each half-life."
+    "actively": "The word needed is the activity: the number of decays each second."
    },
    "use": [
     "sample"
@@ -10677,13 +10838,28 @@
    "source": "original",
    "accept_if": [
     [
-     "undecayed"
+     "undecayed",
+     "nuclei"
     ],
     [
-     "unstable"
+     "undecayed",
+     "atoms"
     ],
     [
-     "radioactive"
+     "unstable",
+     "nuclei"
+    ],
+    [
+     "unstable",
+     "atoms"
+    ],
+    [
+     "radioactive",
+     "nuclei"
+    ],
+    [
+     "radioactive",
+     "atoms"
     ],
     [
      "activity"
@@ -10713,9 +10889,14 @@
     "stable",
     "mass",
     "energy",
-    "not"
+    "not",
+    "substance",
+    "material",
+    "sample",
+    "particles"
    ],
-   "kind": "Definition"
+   "kind": "Definition",
+   "model": "activity"
   },
   {
    "id": "S55-13a",

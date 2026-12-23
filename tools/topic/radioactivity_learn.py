@@ -23,7 +23,7 @@ CARDS = {
 "P7.3": dict(
   key=["Atomic (proton) number: the number of protons in the nucleus.",
        "Mass (nucleon) number: the number of protons plus neutrons. Protons and neutrons are both called nucleons.",
-       "Isotopes: atoms of the same element with the same number of protons but different numbers of neutrons."],
+       "Isotopes: atoms with the same number of protons but different numbers of neutrons. Same number of protons means the same element."],
   ex=dict(q="[[35|17|Cl]] and [[37|17|Cl]] are isotopes of chlorine. How are their nuclei different?",
           steps=["both have atomic number 17, so both have 17 protons",
                  "neutrons in chlorine-35 = 35 − 17", " = 18",
@@ -34,7 +34,7 @@ CARDS = {
 "P7.4": dict(
   key=["Some nuclei are unstable. They give out radiation to become more stable.",
        "Unstable nuclei can give out ionising radiation: alpha (α) particles, beta (β−) particles and gamma (γ) rays. (Some also give out neutrons: see 7.7.)",
-       "Ionising radiation knocks electrons out of atoms, turning them into ions.",
+       "Ionising radiation removes electrons from atoms, turning them into ions.",
        "Decay is random: you cannot predict which nucleus will decay next, or when."],
   ex=dict(q="A detector clicks 30 times in one minute and 26 times the next, with the same source. Why?",
           steps=["decay is random: each nucleus decays at an unpredictable moment",
@@ -118,8 +118,7 @@ CARDS = {
   wrong="Giving the unit of activity as counts per second.",
   right="Activity is in becquerels (Bq). Counts per second is the unit of count rate, which is what a detector records."),
 "P7.12": dict(
-  key=["Half-life is the time taken for the activity of a sample to halve.",
-       "It is also the time for half of the unstable nuclei in the sample to decay.",
+  key=["Half-life is the time taken for the activity (count rate) of a sample to halve.",
        "Each isotope has its own half-life, from fractions of a second to billions of years."],
   ex=dict(q="Technetium-99m has a half-life of 6 hours. Why is it made at the hospital, not shipped from far away?",
           steps=["its half-life is short: its activity halves every 6 hours",

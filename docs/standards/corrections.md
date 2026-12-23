@@ -63,6 +63,7 @@
 | Q14 | The front of a flashcard is a question, not one word ("even if Q is what does x mean?") | 22 Dec |
 | Q15 | A time for writing from memory is a limit, never a wait: "up to 3 minutes", with a button to finish sooner | 22 Dec |
 | Q16 | A student knows what to do after one read: a short set-up, the ask in plain words, no "passenger A" and "passenger B" when the options are lettered A, B, C. Name things by what they are ("really unclear... way too wordy, and talking about passenger A, passenger B, la di da") | 23 Dec |
+| Q17 | Definitions use the mark schemes' own words, one taught wording per term, from the shared bank data/definitions.json (isotopes: "same number of protons, different number of neutrons"; half-life: the activity version only, "point students in one direction"). Other wordings the schemes credit still mark right | 23 Dec |
 
 ## Pages and controls
 

@@ -45,7 +45,7 @@ mcq("S13-01", "P2.14", 1, "Which of these is the definition of electric current?
      o("The rate of flow of energy", why="Energy transferred each second is power, not current. Current is about charge: the rate of flow of charge."),
      o("The total amount of charge that flows", why="This misses the idea of rate. Current is how much charge flows each second, not the total."),
      o("The total amount of energy that flows", why="Current is about charge, not energy, and it is a rate: charge flowing each second."),
-     o("The number of electrons that pass each second", why="Close, but the definition is about charge, not a number of particles. Examiners reject 'electrons per second': say rate of flow of charge.")],
+     o("The speed of flow of charge", why="Current is not how fast the charges move. It is how much charge passes a point each second: the rate of flow of charge.")],
     "Current is the rate of flow of charge: the amount of charge that passes a point each second. 'Rate' is the word most students leave out.",
     ["current", "rate of flow of charge"])
 

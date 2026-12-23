@@ -1040,7 +1040,7 @@ spot("S1-61", "P1.13", 1, "A student writes a definition.",
      ["A scalar quantity has a size only.", "Mass and speed are examples of scalars.", "A vector quantity has a direction only.", "Velocity and force are examples of vectors."], 2,
      [o("A vector quantity has a size and a direction.", True),
       o("A vector quantity has a size only.", why="That is a scalar. A vector has a direction as well."),
-      o("A vector quantity has a direction but no magnitude.", why="A vector must have both magnitude and direction."),
+      o("A vector quantity has a direction but no size.", why="A vector must have both: magnitude (size) and direction."),
       o("A vector quantity has a size and a unit.", why="Scalars have a size and a unit too. A vector also has a direction.")],
      "A vector has a size and a direction. Examiners often see answers that give only the direction.",
      ["vector", "scalar", "magnitude"], practice=True, not_with=["S1-01", "S1-02", "S1-14", "S1-13", "S1-21"])

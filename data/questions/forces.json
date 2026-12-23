@@ -2105,9 +2105,9 @@
       "why": "That is a scalar. A vector has a direction as well."
      },
      {
-      "t": "A vector quantity has a direction but no magnitude.",
+      "t": "A vector quantity has a direction but no size.",
       "ok": false,
-      "why": "A vector must have both magnitude and direction."
+      "why": "A vector must have both: magnitude (size) and direction."
      },
      {
       "t": "A vector quantity has a size and a unit.",
@@ -49478,27 +49478,27 @@
    "stem": "Which statement is the principle of moments?",
    "options": [
     {
-     "t": "For a balanced object, total clockwise moment = total anticlockwise moment about a point.",
+     "t": "For a balanced object, the sum of the clockwise moments about a pivot equals the sum of the anticlockwise moments.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Moments are found by multiplying each force by its perpendicular distance from the pivot.",
+     "t": "For a balanced object, the sum of the clockwise forces about a pivot equals the sum of the anticlockwise forces.",
      "ok": false,
-     "why": "That is how to work out one moment. The principle of moments compares the clockwise and anticlockwise moments on a balanced object."
+     "why": "It is the moments that balance, not the forces: a small force far from the pivot can balance a large force close to it."
     },
     {
-     "t": "If body A exerts a force on body B, then body B exerts an equal and opposite force on body A.",
+     "t": "For a turning object, the sum of the clockwise forces about a pivot equals the sum of the anticlockwise forces.",
      "ok": false,
-     "why": "That is Newton's third law, about forces between two bodies, not about turning effects."
+     "why": "Two slips: it is the moments that balance, not the forces, and the principle is for a balanced object, not one that is turning."
     },
     {
-     "t": "When two bodies collide in an isolated system, their total momentum before equals their total momentum after the collision.",
+     "t": "For a turning object, the sum of the clockwise moments about a pivot equals the sum of the anticlockwise moments.",
      "ok": false,
-     "why": "That is conservation of momentum in an isolated system. Moment (turning effect) and momentum (mass × velocity) are different quantities."
+     "why": "When the moments balance, the object does not start to turn. The principle is for a balanced object."
     }
    ],
-   "feedback": "Principle of moments: when an object is balanced (in equilibrium), the total clockwise moment about a point equals the total anticlockwise moment about that point.",
+   "feedback": "Principle of moments: for a balanced object, the sum of the clockwise moments about a pivot equals the sum of the anticlockwise moments.",
    "key_terms": [
     "principle of moments",
     "moment"
