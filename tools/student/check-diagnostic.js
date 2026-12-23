@@ -50,14 +50,20 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
   console.log(sim); assert.deepEqual(sim.bad, []); assert.equal(sim.again + sim.near, 0); ok('45 questions, five a star, every spec point, none repeated, and none back in the next day\'s review');
 
   await start(p); await answer(p, true); await answer(p, false);
-  const at = await p.evaluate(() => { const r = Run.now(); return [r.pos, r.steps[r.pos].id]; });
+  await p.waitForTimeout(600); const at = await p.evaluate(() => { const r = Run.now(); return [r.pos, r.steps[r.pos].id]; });
   await p.click('[data-act=later]'); await p.waitForSelector('[data-act=diagnostic-go]');
   const state = await p.context().storageState(); await p.context().close();
   p = await open('?as=sam#topic/7', SIZES[0], state); await p.click('[data-act=diagnostic-go]'); await p.waitForSelector('.card .act');
   assert.deepEqual(await p.evaluate(() => { const r = Run.now(); return [r.pos, r.steps[r.pos].id]; }), at); await p.reload(); await p.waitForSelector('.card .act');
   assert.deepEqual(await p.evaluate(() => { const r = Run.now(); return [r.pos, r.steps[r.pos].id, Object.keys(r.resp).length, Object.values(r.done)]; }), [...at, 0, [{ ok: true }, { ok: false }]]); ok('carries on at the same question after the browser is shut, keeping only right or wrong'); await p.context().close();
 
-  p = await open('?as=sam#topic/7', SIZES[0]); await start(p); await p.evaluate(() => { Run.now().steps[3].id = 'S51-gone'; }); await answer(p, true); await p.click('[data-act=later]'); await p.waitForSelector('[data-act=diagnostic-go]'); await p.click('[data-act=diagnostic-go]'); await p.waitForSelector('.card .act');
+  p = await open('?as=sam#topic/7', SIZES[1]); await p.evaluate(() => { Run.start({ type: 'check', star: 'S51' }); }); await p.waitForSelector('.card .act'); await p.click('[data-act=skip]'); await p.click('[data-act=next]');
+  await p.evaluate(() => { location.hash = '#topic/7'; }); await p.waitForSelector('[data-act=diagnostic]'); await start(p);
+  await p.dblclick('[data-act=skip]'); const state2 = () => p.evaluate(() => [Object.keys(Run.now().done).length, Run.now().pos]); assert.deepEqual(await state2(), [1, 1]); await p.waitForTimeout(600); await p.click('[data-act=undo]'); assert.deepEqual(await state2(), [0, 0]); await answer(p, true); await p.waitForTimeout(600);
+  await p.click('[data-act=later]'); await p.evaluate(() => { location.hash = '#home'; }); await p.click('[data-act=resume]'); await p.waitForSelector('.card .act'); assert.equal(await p.evaluate(() => Run.now().type), 'check');
+  await p.evaluate(() => { location.hash = '#topic/7'; }); await p.click('[data-act=diagnostic-go]'); await p.waitForSelector('.card .act'); assert.deepEqual(await state2(), [1, 1]); ok('a double-click marks one question, the last question can be redone, and a check left half way stays apart from the test'); await p.context().close();
+
+  p = await open('?as=sam#topic/7', SIZES[0]); await start(p); await p.evaluate(() => { Run.now().steps[3].id = 'S51-gone'; }); await answer(p, true); await p.waitForTimeout(600); await p.click('[data-act=later]'); await p.waitForSelector('[data-act=diagnostic-go]'); await p.click('[data-act=diagnostic-go]'); await p.waitForSelector('.card .act');
   assert.equal(await take(p, {}), 44); assert.ok(await p.evaluate(() => Stu.starsOf(7).every(s => Stu.life()[s.id].stage === 3))); ok('all right: nine main-sequence stars, even when a question has left the bank'); await p.context().close();
 
   const CASES = [['none', 'sam', { S51: 5, S52: 5, S53: 5, S54: 5, S55: 5, S56: 5, S57: 5, S58: 5, S59: 5 }], ['some', 'sam', { S52: 1, S53: 2, S55: 3, S58: 5, S59: 5 }], ['all', 'sam', { S54: 1 }], ['chloe', 'chloe', { S54: 2, S55: 1 }]];

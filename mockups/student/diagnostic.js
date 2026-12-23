@@ -79,10 +79,10 @@ window.Diagnostic = (function () {
     return rows(t).length ? '<a class="line" href="#diagnostic/' + t + '">Diagnostic result</a>' : '';
   }
   function ask(t) {
-    var i = info(t), story = S.story(), e = D.each, p = Math.ceil(e * D.pass / 100); if (!i) return;
+    var i = info(t), story = S.story(), e = D.each, p = Math.ceil(e * D.pass / 100), up = stars(t).some(function (s) { return S.life()[s].stage < 2; }); if (!i) return;
     Pages.pop('Diagnostic test: ' + S.TOPICS[t], '<ul class="facts"><li>Up to ' + S.questions(i.n).replace(' · About', ', about') + '</li><li>Stop at any time and carry on later</li><li>' +
-      (story ? e + '/' + e + ' makes a main-sequence star, ' + p + '/' + e + ' an igniting star' : e + '/' + e + ' makes a key idea strong, ' + p + '/' + e + ' gets it there') + '</li></ul>',
-      '<button class="line" data-act="shut">Cancel</button><button class="gold" data-act="diagnostic-go" data-t="' + t + '">Start the test' + I('arrow') + '</button>');
+      e + '/' + e + ' on a ' + S.W.star(1) + ' makes it ' + (story ? 'main-sequence' : 'Strong') + (up ? ', ' + p + '/' + e + (story ? ' igniting' : ' Getting there') : '') + '</li></ul>',
+      '<button class="line" data-act="shut">Cancel</button><button class="gold" data-act="diagnostic-go" data-t="' + t + '">Start' + I('arrow') + '</button>');
   }
   function next(t) {
     var s = S.start(t); if (s) return [s].concat(S.shorts(t).filter(function (x) { return x !== s; }).slice(0, 2)).map(function (x) { return S.lesson(x); });
@@ -91,10 +91,11 @@ window.Diagnostic = (function () {
   /** What they already know and where to start. No overall score, and nothing about the stars that fell short. */
   function draw(t, parts) {
     if (!rows(t).length) return null;
-    var L = S.life(), short = S.shorts(t), known = S.starsOf(t).filter(function (s) { return L[s.id].stage > 1 && short.indexOf(s.id) < 0; }), n = next(t), a = n[0], on = Plan.next();
+    var L = S.life(), passed = rows(t).filter(CosmosStars.passedDiagnostic).map(function (r) { return r.star; }), short = S.shorts(t),
+      known = S.starsOf(t).filter(function (s) { return passed.indexOf(s.id) >= 0 || L[s.id].stage === 3 && !L[s.id].fading && short.indexOf(s.id) < 0; }), n = next(t), a = n[0], on = Plan.next();
     var main = '<p class="lab">' + (S.start(t) ? 'Start here' : 'Next') + '</p><h2>' + esc(a.title) + '</h2><p class="why">' + [a.kind === 'learn' ? '' : a.why, a.len, a.pass].filter(Boolean).map(esc).join('<br>') + '</p>' + parts.gold(a) + '<div class="ors">' + n.slice(1).map(parts.other).join('') + '</div>';
     var side = known.length ? '<h3>What you already know</h3><ul class="pts' + (known.length > 5 ? ' two' : '') + '">' + known.map(function (s) { var l = L[s.id]; return '<li><a href="#star/' + s.id + '">' + Art.stage(l) + '<span><b>' + esc(S.name(s.id)) + '</b><span>' + S.W.stage(l) + '</span></span>' + I('go') + '</a></li>'; }).join('') + '</ul>' : '';
-    return parts.head('Diagnostic test', '<a href="#topic/' + t + '">' + Art.topic(t) + S.TOPICS[t] + '</a>') + '<main class="wrap" id="main"><section class="panel result diag"><div class="dn' + (side ? '' : ' solo') + '"><div class="mn">' + main + '</div>' + (side ? '<div class="sd">' + side + '</div>' : '') + '</div>' +
+    return parts.head('Diagnostic test', '<a href="#topic/' + t + '">' + Art.topic(t) + S.TOPICS[t] + '</a>', '<span class="tag">Finished</span>') + '<main class="wrap" id="main"><section class="panel result diag"><div class="dn' + (side ? '' : ' solo') + '"><div class="mn">' + main + '</div>' + (side ? '<div class="sd">' + side + '</div>' : Art.picture(a.star, t)) + '</div>' +
       '<div class="end">' + (S.story() && known.length ? '<a class="quiet" href="#galaxy/' + t + '">See it in your galaxy' + I('go') + '</a>' : '') + '<a class="line" href="' + (on ? '#plan">Your session' : '#topic/' + t + '">Back to ' + S.TOPICS[t]) + '</a></div></section></main>';
   }
   return { sisters: sisters, info: info, open: open, build: build, coming: coming, save: save, button: button, ask: ask, draw: draw };

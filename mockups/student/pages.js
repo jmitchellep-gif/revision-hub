@@ -222,7 +222,7 @@ window.Pages = (function () {
     if (d.step) { S.mine.open = { star: d.star, step: b.getAttribute('aria-expanded') === 'true' ? '' : d.step }; S.save(); draw(); var f = document.querySelector('[data-step=' + d.step + ']'); if (f) f.focus({ preventScroll: true }); return; }
     if (d.grade) { var lit = function () { var l = S.life(); return S.STARS.filter(function (x) { return l[x.id].stage >= 2; }).length; }, n0 = lit(), n1; S.mine.target = +d.grade; S.save(); n1 = lit(); $('.pop .nr').textContent = n1 === n0 ? '' : n1 + ' ' + S.W.star(n1) + (S.story() ? ' lit, was ' : ' at this mark, was ') + n0 + '. Your results stay the same.'; document.querySelectorAll('[data-grade]').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
     if (d.who) { S.setWho(d.who); return again('#home'); }
-    if (act === 'resume') { if (location.hash === '#run') draw(); else location.hash = '#run'; }
+    if (act === 'resume') { Run.resume(true); if (location.hash === '#run') draw(); else location.hash = '#run'; }
     if (act === 'reload') location.reload();
     if (act === 'tools') { shut(); LKT.open(0); }
     if (act === 'me') meMenu(b);

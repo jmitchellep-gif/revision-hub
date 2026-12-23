@@ -76,7 +76,7 @@ window.Run = (function () {
     if (again) { run = again; keep(); location.hash = '#run'; return resume() && show(); }
     run = null; Stu.starting = true; location.hash = '#run'; ready(o).then(function () { Stu.starting = false; run = make(o); keep(); show(); }).catch(lost); show();
   }
-  function resume() { run = held(); if (!run) return false; setKept(kept().filter(function (r) { return key(r) !== key(run); })); keep(); Stu.starting = true; ready(run).then(function () { Stu.starting = false; mend(); show(); }).catch(lost); return true; }
+  function resume(notTest) { run = held(notTest); if (!run) return false; setKept(kept().filter(function (r) { return key(r) !== key(run); })); keep(); Stu.starting = true; ready(run).then(function () { Stu.starting = false; mend(); show(); }).catch(lost); return true; }
   /** A test kept from another day: a question the bank has dropped since is swapped for another on the same spec point. */
   function mend() {
     if (!isDiag(run)) return;
@@ -212,7 +212,7 @@ window.Run = (function () {
     var it = find(s), v = M.variantOf(it, s.v), d = run.done[i], half = (it.type === 'twotier' || it.type === 'spot') && run.part[i] !== 2;
     if (d && d.suggest) return '<div class="say"><p class="mean">Did you mean <b>' + esc(d.suggest) + '</b>?</p></div><div class="act"><button class="line" data-act="no">No</button><button class="gold" data-act="yes">Yes</button></div>';
     if (d) return (it.type === 'spot' ? '<div class="say"></div>' : '<div class="say on" role="status">' + reason(it, v, d, run.resp[i]) + '</div>') + '<div class="act">' + verdict(d) + '<button class="gold" data-act="next">' + (end ? 'See your result' : 'Next question') + Art.icon('arrow') + '</button></div>';
-    return '<div class="say">' + (isDiag(run) ? '<button class="quiet" data-act="later">Stop for now</button>' : '') + '</div><div class="act"><button class="quiet" data-act="skip">I don\'t know</button><button class="gold" data-act="' + (half ? 'part' : 'check') + '"' + (answered(it, run.resp[i], run.part[i]) ? '' : ' disabled') + '>' + (half ? 'Next part' : isDiag(run) ? (Diagnostic.coming(run).length > 1 ? 'Next question' : 'See your result') : 'Check') + '</button></div>';
+    return '<div class="say">' + (isDiag(run) ? '<button class="quiet" data-act="later">Stop for now</button>' + (run.last == null ? '' : '<button class="quiet" data-act="undo">' + Art.icon('back') + 'Previous question</button>') : '') + '</div><div class="act"><button class="quiet" data-act="skip">I don\'t know</button><button class="gold" data-act="' + (half ? 'part' : 'check') + '"' + (answered(it, run.resp[i], run.part[i]) ? '' : ' disabled') + '>' + (half ? 'Next part' : isDiag(run) ? (Diagnostic.coming(run).length > 1 ? 'Next question' : 'See your result') : 'Check') + '</button></div>';
   }
   function draw() {
     if (!run) return '';
@@ -283,8 +283,9 @@ window.Run = (function () {
     var b = document.querySelector('.act .gold'); if (b) { b.focus({ preventScroll: true }); if (innerWidth <= 760) document.querySelector('.ft').scrollIntoView({ block: 'end' }); }
   }
   /** A diagnostic test keeps only right or wrong, then moves straight on. */
+  var moved = 0;
   function settle(ok) {
-    var i = run.pos; run.done[i] = { ok: ok }; delete run.resp[i]; delete run.part[i]; Object.keys(run.order).forEach(function (k) { if (parseInt(k, 10) === i) delete run.order[k]; });
+    moved = Date.now(); var i = run.last = run.pos; run.done[i] = { ok: ok }; delete run.resp[i]; delete run.part[i]; Object.keys(run.order).forEach(function (k) { if (parseInt(k, 10) === i) delete run.order[k]; });
     var l = Diagnostic.coming(run); if (l.length) { run.pos = l[0]; keep(); return show(); }
     var t = run.t; Diagnostic.save(run); run.over = true; keep(); run = null; location.replace('#diagnostic/' + t);
   }
@@ -302,8 +303,10 @@ window.Run = (function () {
       if (f === 'line') r = { line: n }; if (f === 'fix') r = { line: r.line, fix: n };
       run.resp[i] = r; paint(true); return;
     }
+    if (isDiag(run) && a && e.isTrusted && Date.now() - moved < 500) return;     // a double-click never answers the next question too
     if (a === 'check') mark(); if (a === 'skip') mark(true);
     if (a === 'part') { run.part[i] = 2; paint(); if (innerWidth <= 760) { var h = document.querySelector('.cols>div:last-child'); h.scrollIntoView({ block: 'center' }); } }
+    if (a === 'undo') { run.pos = run.last; delete run.done[run.last]; delete run.last; keep(); return show(); }
     if (a === 'later') { location.hash = '#topic/' + run.t; return; }
     if ((a === 'yes' || a === 'no') && isDiag(run)) return settle(a === 'yes');
     if (a === 'yes' || a === 'no') { run.done[i] = a === 'yes' ? { ok: true, spelled: run.done[i].suggest } : { ok: false }; paint(); document.querySelector('.act .gold').focus({ preventScroll: true }); }
@@ -317,6 +320,7 @@ window.Run = (function () {
   }
   function onKey(e) {
     if (!run || run.over || !document.querySelector('.card') || document.body.classList.contains('lt-open') || document.querySelector('.menu,.veil') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isDiag(run) && e.repeat) return;
     if (e.key === 'Enter' && (!e.target.closest('button,a') || e.target.closest('.on[data-f]'))) { var g = document.querySelector('.act .gold:not([disabled])'); if (g) { e.preventDefault(); g.click(); } }
     var k = A.indexOf(e.key.toUpperCase()); if (e.key.length === 1 && k >= 0 && !e.target.matches('input') && !run.done[run.pos] && run.steps[run.pos].k === 'q' && find(run.steps[run.pos]).type === 'mcq') { var o = document.querySelectorAll('.card .answers .ans')[k]; if (o) o.click(); }
   }

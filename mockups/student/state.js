@@ -43,7 +43,7 @@ window.Stu = (function () {
     if (!use.length) return { state: 'none' };
     var x = sum(use); return { state: x.of >= J.star ? 'judged' : 'early', pct: x.pct, answers: x.of, t: use[0].t };
   }
-  function lastCheck(s) { return onStar(s).filter(function (r) { return r.kind === 'Star check' || r.kind === CosmosStars.DIAGNOSTIC && r.of >= RULES.diagnostic.each; }).pop(); }
+  function lastCheck(s) { return onStar(s).filter(function (r) { return r.kind === 'Star check' || r.kind === CosmosStars.DIAGNOSTIC && CosmosStars.passedDiagnostic(r); }).pop(); }
   /** Stars whose newest result is a diagnostic test that fell short: unlit ones first, then in course order. start = the one to begin with. */
   function shorts(t) {
     var L = life(), l = starsOf(t).filter(function (s) { var r = onStar(s.id).pop(); return r && r.kind === CosmosStars.DIAGNOSTIC && !CosmosStars.passedDiagnostic(r); }).map(function (s) { return s.id; });
