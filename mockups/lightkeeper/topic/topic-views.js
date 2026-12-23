@@ -742,7 +742,7 @@ function gradeWhy(){
 function endBox(open, line){
   if (open){ var left = RV.B.map(function(b, k){ return b.done || b.auto || b.part.opts.length ? null : '<a href="#" data-goto-b="' + k + '">' + esc(RV.kind === "paper" ? "Question " + (b.q + 1) + b.part.label.replace(/^\d+/, "") : "Question " + (RV.A.length + k + 1)) + '</a>'; }).filter(Boolean);
     return '<section class="box endbox"><h2>' + open + ' still to mark</h2><p class="left">' + left.join("") + '</p></section>'; }
-  return '<section class="box endbox"><h2>Marking finished</h2><p>' + line + '</p><div class="acts"><button class="btn" data-totop>See your result</button><a class="btn main" href="#map">Back to ' + esc(TOPIC) + '</a></div></section>';
+  return '<section class="box endbox"><h2>Marking finished</h2><p>' + line + '</p><div class="acts"><button class="btn" data-totop>See your result</button>' + (RV.kind !== "paper" && !RV.saved ? '<button class="btn done" data-rsave>Save to your stars</button>' : '<a class="btn main" href="#map">Back to ' + esc(TOPIC) + '</a>') + '</div></section>';
 }
 function renderPaperResults(got, of, open){
   var pc = of ? Math.round(100 * got / of) : 0, sm = selfMarked(), flags = [];
