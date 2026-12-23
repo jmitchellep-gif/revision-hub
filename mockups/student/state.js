@@ -138,6 +138,18 @@ window.Stu = (function () {
     return [a].concat(pick);
   }
   function examUrl(s) { return '../lightkeeper/topic/' + SLUGS[by[s].t] + '.html?student=' + StudentDemo.WHO[id].old + '&route=' + LK_ROUTE + '#' + s + '/exam'; }
+  /* papers (John, 23 Dec): whole questions against a timer. The paper page saves results without saying whose they are, so this student claims the new ones here. */
+  function sat() { try { return JSON.parse(localStorage.getItem('lk-papers')) || []; } catch (e) { return []; } }
+  function putSat(l) { try { localStorage.setItem('lk-papers', JSON.stringify(l)); } catch (e) {} }
+  if (sat().some(function (r) { return !r.who; })) putSat(sat().map(function (r) { r.who = r.who || id; return r; }));
+  /** The papers on a topic, each with this student's own time for it (a minute a mark, plus any extra time) and latest result. */
+  function papers(t) {
+    return (window.COSMOS_PAPERS || []).filter(function (p) { return p.topic === t && (p.route === 'both' || p.route === LK_ROUTE); }).map(function (p) {
+      var u = p.url.split('#'), last = sat().filter(function (r) { return r.id === p.id && r.who === id; }).sort(function (a, b) { return b.t - a.t; })[0];
+      return { name: p.name, marks: p.marks, mins: minutes(p.marks), url: '../lightkeeper/' + u[0] + '?student=' + StudentDemo.WHO[id].old + '&route=' + LK_ROUTE + '#' + u[1], last: last };
+    });
+  }
+  function minutes(marks) { return Math.ceil(marks * (100 + mine.extra) / 100); }
   function reviewUrl(t) { return '../lightkeeper/topic/' + SLUGS[t] + '.html?student=' + StudentDemo.WHO[id].old + '&route=' + LK_ROUTE + '#review'; }
 
   /* ---- a topic's questions and lesson cards, loaded when first needed ---- */
@@ -151,7 +163,7 @@ window.Stu = (function () {
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
     save: save, life: life, latest: latest, lastCheck: lastCheck, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
-    tasks: tasks, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, load: load, LEARN: LEARN,
-    setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
+    tasks: tasks, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, minutes: minutes, load: load, LEARN: LEARN,
+    setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };
 })();

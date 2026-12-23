@@ -50,7 +50,7 @@ window.Run = (function () {
   /** What this student has been asked on a star, in checks and in practice. */
   function past(s) { var c = M.comebacks(pool(s), Stu.onStar(s), s, Date.now()); (Stu.mine.seen[s] || []).forEach(function (i) { c.seen[i] = true; });
     Object.assign(c.seen, Diagnostic.sisters(pool(s), [].concat.apply([], Stu.onStar(s).filter(function (r) { return r.kind === CosmosStars.DIAGNOSTIC; }).map(function (r) { return r.asked.map(function (a) { return a[0].replace(/#.*/, ''); }); })))); return c; }
-  function check(s, n) { var p = past(s); return M.buildCheck(pool(s), s, Stu.by[s].pts, { length: n, back: p.back, seen: p.seen }).map(function (x) { return q(x.item, x.variant); }); }
+  function check(s, n) { var p = past(s), mix = CosmosStars.mixOf(CosmosStars.mix(Stu.onStar(s), Stu.target()), n); return M.buildCheck(pool(s), s, Stu.by[s].pts, { length: n, back: p.back, seen: p.seen, mix: mix }).map(function (x) { return q(x.item, x.variant); }); }
   function lessonSteps(p, s) { var L = Stu.LEARN[p]; return [{ k: 'idea', pt: p, star: s }].concat(L.ex ? [{ k: 'ex', pt: p, star: s }] : []); }
   function make(o) {
     var r = { type: o.type, t: o.t, star: o.star, stars: o.stars, pt: o.pt, pos: 0, resp: {}, done: {}, part: {}, order: {}, at: Date.now() }, s = o.star;

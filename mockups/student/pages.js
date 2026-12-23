@@ -154,9 +154,15 @@ window.Pages = (function () {
   }
 
   /* ---- lists ---- */
-  function list(title, items) { return head(title, '', '', true) + '<main class="wrap" id="main"><section class="panel pad"><ul class="big">' + items.map(function (x) { return '<li><' + (x.go ? 'a href="' + x.go + '"' : 'div') + '>' + x.ic + '<span><b>' + esc(x.n) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + '</span>' + (x.r || '') + (x.go ? I('go') + '</a>' : '</div>') + '</li>'; }).join('') + '</ul></section></main>'; }
+  function list(title, items, above) { return head(title, '', '', true) + '<main class="wrap" id="main"><section class="panel pad">' + (above || '') + links(items) + '</section></main>'; }
+  function links(items) { return '<ul class="big">' + items.map(function (x) { return '<li><' + (x.go ? 'a href="' + x.go + '"' : 'div') + '>' + x.ic + '<span><b>' + esc(x.n) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + '</span>' + (x.r || '') + (x.go ? I('go') + '</a>' : '</div>') + '</li>'; }).join('') + '</ul>'; }
+  function paperRow(p) {     // the grade is an estimate, so it always says so, and says when the clock wasn't kept to
+    var l = p.last, how = l && (/ untimed/.test(l.part) ? ', untimed' : / paused/.test(l.part) ? ', paused' : '') + (/ late$/.test(l.part) ? ', over time' : '');
+    return { go: p.url, ic: I('paper'), n: p.name, d: p.marks + '\u00a0marks · ' + p.mins + '\u00a0minutes' + (l ? ' · ' + (l.grade ? 'Estimated grade ' + l.grade : 'Last tried ' + S.date(l.t)) + how : ''), r: l ? box({ state: 'judged', pct: Math.round(100 * l.got / l.of) }, p.name) : '' };
+  }
   function examsPage(t) {
-    if (t) return list('Exam questions', S.starsOf(t).map(function (s) { var g = 0, o = 0; S.onStar(s.id).forEach(function (r) { if (r.kind === 'Exam question') { g += r.got; o += r.of; } }); return { go: S.examUrl(s.id), ic: Art.stage(S.life()[s.id]), n: S.name(s.id), d: o ? g + ' of ' + o + ' marks' : 'None tried yet' }; })).replace('<div class="tt">', '<nav class="trail"><a href="#exams">' + I('back') + 'All topics</a></nav><div class="tt">').replace('>Exam questions</h1>', '>Exam questions: ' + S.TOPICS[t] + '</h1>');
+    var ps = t ? S.papers(t).map(paperRow) : [];
+    if (t) return list('Exam questions', S.starsOf(t).map(function (s) { var g = 0, o = 0; S.onStar(s.id).forEach(function (r) { if (r.kind === 'Exam question') { g += r.got; o += r.of; } }); return { go: S.examUrl(s.id), ic: Art.stage(S.life()[s.id]), n: S.name(s.id), d: o ? g + ' of ' + o + ' marks' : 'None tried yet' }; }), ps.length ? '<h2 class="gp">' + (ps.length > 1 ? 'Papers' : 'Paper') + '</h2>' + links(ps) + '<h2 class="gp">Practice questions</h2>' : '').replace('<div class="tt">', '<nav class="trail"><a href="#exams">' + I('back') + 'All topics</a></nav><div class="tt">').replace('>Exam questions</h1>', '>Exam questions: ' + S.TOPICS[t] + '</h1>');
     var l = []; for (var i = 1; i <= 8; i++) { var m = S.topic(i).exam; l.push({ go: '#exams/' + i, ic: Art.topic(i), n: S.TOPICS[i], d: m.got != null ? m.got + ' of ' + m.answers + ' marks' : 'None tried yet', r: box(m, S.TOPICS[i]) }); }
     return list('Exam questions', l).replace('</section></main>', key() + '</section></main>');
   }
@@ -177,14 +183,14 @@ window.Pages = (function () {
   function pop(title, inner, foot) { shut(); back = document.activeElement; var d = document.createElement('div'); d.className = 'veil'; d.innerHTML = '<div class="pop" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2><div class="pb">' + inner + '</div><div class="pfoot">' + (foot || '<span></span><button class="blue" data-act="shut">Done</button>') + '</div></div>'; document.body.appendChild(d); (d.querySelector('[aria-checked=true]') || d.querySelector('button')).focus(); }
   function targetPop() { pop('Target grade', '<div class="grades" role="radiogroup" aria-label="Target grade">' + [4, 5, 6, 7, 8, 9].map(function (g) { return '<button role="radio" data-grade="' + g + '" aria-checked="' + (S.mine.target === g) + '"><b>' + g + '</b><span>' + { easier: 'Easier', middle: 'Middle', harder: 'Harder' }[CosmosStars.mix([], g)] + ' start</span></button>'; }).join('') + '</div>'); }
   var EXTRA = [0, 25, 50];
-  function extraLine(pct) { return 'A 36-mark paper: ' + Math.ceil(36 * (1 + pct / 100)) + ' minutes'; }
+  function extraLine() { return 'A 36-mark paper: ' + S.minutes(36) + ' minutes'; }
   function extraPop(other) {
     var x = S.extra(), own = other || EXTRA.indexOf(x) < 0;
     pop('Extra time', '<div class="grades xt4" role="radiogroup" aria-label="Extra time">' + EXTRA.map(function (p) { return '<button role="radio" data-extra="' + p + '" aria-checked="' + (!own && x === p) + '"><b>' + (p ? p + '%' : 'None') + '</b></button>'; }).join('') +
-      '<button role="radio" data-extra="other" aria-checked="' + own + '"><b>Other</b></button></div>' + (own ? '<label class="xtin"><input id="xtp" inputmode="numeric" maxlength="3" value="' + (EXTRA.indexOf(x) < 0 ? x : '') + '"><span>% extra</span></label>' : '') + '<p class="xtl" role="status">' + extraLine(x) + '</p>');
+      '<button role="radio" data-extra="other" aria-checked="' + own + '"><b>Other</b></button></div>' + (own ? '<label class="xtin"><input id="xtp" inputmode="numeric" maxlength="3" value="' + (EXTRA.indexOf(x) < 0 ? x : '') + '"><span>% extra</span></label>' : '') + '<p class="xtl" role="status">' + extraLine() + '</p>');
     if (other) $('#xtp').focus();
   }
-  function extraTyped(v) { var n = /^\s*\d{1,3}\s*%?\s*$/.test(v) ? parseInt(v, 10) : 0, ok = n >= 1 && n <= 100, l = $('.xtl'); if (ok) S.setExtra(n); l.classList.toggle('bad', !ok); l.textContent = ok ? extraLine(n) : 'Type a number from 1 to 100'; }
+  function extraTyped(v) { var n = /^\s*\d{1,3}\s*%?\s*$/.test(v) ? parseInt(v, 10) : 0, ok = n >= 1 && n <= 100, l = $('.xtl'); if (ok) S.setExtra(n); l.classList.toggle('bad', !ok); l.textContent = ok ? extraLine() : 'Type a number from 1 to 100'; }
   function resultsPop(id) {
     var l = S.onStar(id).reverse(), L = S.life()[id];
     pop(S.name(id), (L.due && !L.fading ? '<p class="nr">Next review ' + S.date(L.due) + '</p>' : '') + (l.length ? '<ul class="hist">' + l.map(function (r) { return '<li><span>' + S.date(r.t) + '</span><b>' + (r.kind === 'Star check' ? S.W.check() : r.kind === 'Teacher exam' ? 'Teacher marks' : r.kind) + '</b><span class="n">' + r.got + '/' + r.of + '</span></li>'; }).join('') + '</ul>' : '<p>No results yet</p>'));

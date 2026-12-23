@@ -42,8 +42,9 @@ const ORDER=["new","discovering","halfway","ready"];
 const qs=(Q.match(/[?&]student=(\w+)/)||[])[1];
 let ID=get("lk-student");
 function wipe(){try{Object.keys(localStorage).filter(k=>k.indexOf("lk-")===0).forEach(k=>localStorage.removeItem(k))}catch(e){}}
-function choose(id){const s=STUDENTS[id];if(!s)return;wipe();set("lk-student",id);set("lk-student-mod","{}");set("lk-game","on");
- set("lk-profile",JSON.stringify({name:s.name,cls:s.cls,board:"edexcel",target:s.target,extra:false}));set("lk-route","4PH1")}
+/* the student view (mockups/student) opens these pages for its own student, marked by who: their extra time comes with them */
+function choose(id){const s=STUDENTS[id],was=getJ("lk-profile",{}),papers=getJ("lk-papers",null);if(!s)return;wipe();if(papers)set("lk-papers",JSON.stringify(papers));set("lk-student",id);set("lk-student-mod","{}");set("lk-game","on");
+ set("lk-profile",JSON.stringify({name:s.name,cls:s.cls,board:"edexcel",target:s.target,extra:!!(was.who&&was.extra),...(was.who?{who:was.who,extraPct:was.extraPct}:{})}));set("lk-route","4PH1")}
 if(qs&&(STUDENTS[qs]||qs==="none")){if(qs==="none"){wipe()}else choose(qs);ID=get("lk-student");
  if(TOP)history.replaceState(null,"",location.pathname+Q.replace(/([?&])student=\w+&?/,"$1").replace(/[?&]$/,"")+location.hash)}
 const S=STUDENTS[ID]||null,MOD=getJ("lk-student-mod",{});

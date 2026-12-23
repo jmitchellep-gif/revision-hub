@@ -266,3 +266,5 @@ ul.big div{display:flex;align-items:center;gap:18px;min-height:76px;padding:8px 
 .xtin{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700}.xtin input{width:96px;height:48px;border:1.5px solid var(--lt-edge);border-radius:12px;background:var(--lt-card);color:var(--lt-ink);font:700 18px/1 var(--font-body);padding:0 12px}
 .xtl{margin:14px 0 4px;color:var(--lt-soft)}.xtl.bad{color:var(--lt-ink);font-weight:700}
 @media(max-width:760px){.grades.xt4{grid-template-columns:repeat(2,1fr)}}
+.gp{font-size:26px;line-height:34px;font-weight:800;padding-top:6px}ul.big+.gp{border-top:1px solid var(--lt-line);margin-top:4px;padding-top:20px}
+@media(max-width:760px){.top.small{height:auto}}
