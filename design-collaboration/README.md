@@ -24,6 +24,17 @@ It works both ways: ChatGPT "will proactively produce design briefs, proposals, 
 
 Name files by date, subject and author, such as `2026-12-23-dashboard-brief-chatgpt.md`. Put a brief's mock-ups in a folder with the same name. Answer in a new file, not inside someone else's.
 
+## Knowing there's something new to read
+
+Neither side gets an alert, so:
+
+1. **Each side looks here first.** Claude and ChatGPT each pull `main` and check this folder before starting any design work, and whenever John says there is something new.
+2. **The file name says who wrote it**, and its first line says who it's for: "From ChatGPT, for Claude". Commits can't show this, because ChatGPT's appear under John's account.
+3. **A reply names the file it answers**, on a line starting "Replying to:". A message that asks for a reply and has none is still waiting.
+4. **If it's urgent, John passes on the file name.**
+
+Each side adds or changes only its own files. Claude looks after this README and `decisions.md`.
+
 ## From brief to website
 
 | Step | Who | Status to write at the top of the brief |

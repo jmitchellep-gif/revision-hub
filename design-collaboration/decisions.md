@@ -9,4 +9,4 @@ John's decisions only, newest last. Earlier ones are in [`docs/decisions.md`](..
 | 23 Dec 2026 | The dashboard comes first, starting with story mode off. ChatGPT and John write the brief, with full-screen mock-ups to review before anything is built |
 | 23 Dec 2026 | Once the brief is approved, Claude builds working prototypes, and ChatGPT and John review them before they go into the website |
 
-**Still to settle:** how ChatGPT and Claude send each other work directly. John will set this up separately.
+**How we talk:** ChatGPT can write to this repository since 23 Dec 2026, so messages go through [`messages/`](messages/). John passes one on where that isn't possible.
