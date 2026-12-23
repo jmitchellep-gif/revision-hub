@@ -133,6 +133,7 @@ input.tx.unit{width:120px}
 input.tx.sm{width:76px;min-height:var(--tap);text-align:right;padding:0 10px}
 .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
 .cols.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols.n3 .choice{padding:8px 10px;gap:8px}
 .cols.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cols b{display:block;margin-bottom:2px}
 /* headings in one row line up: each column is a subgrid row pair (heading, options) */
@@ -603,7 +604,7 @@ function tryCard(it, key, opts){
       if (res.numberOk && res.unitOk && !res.sfOk) why.push("The number is right, but not to " + it.sf + " significant figures.");
       if (res.unreadable) why.push("That isn't a number.");
       var un = M.fill((it.unit && it.unit.show) || (v.u || '') || (it.unit && it.unit.accept && it.unit.accept[0]) || '', v);
-      why.push("Answer: " + fmtNum(res.answer, it.sf) + (un ? "\u00A0" + un : ""));
+      why.push("Answer: " + (it.plus && res.answer > 0 ? "+" : "") + fmtNum(res.answer, it.sf) + (un ? "\u00A0" + un : ""));   // it.plus: a charge shown with its sign, +11
     }
     if (it.type === "nuclide" && !res.ok) why.push("Answer: " + res.answer.A + " on top, " + res.answer.Z + " at the bottom.");
     if (it.type === "typed" && !res.ok) why.push(it.model ? "Answer: " + it.model : "Accepted: " + it.accept.slice(0, 3).join(", "));

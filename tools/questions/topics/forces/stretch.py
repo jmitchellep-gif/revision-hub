@@ -41,7 +41,7 @@ twotier("S1-91", "P1.13", 3,
            why="Only vectors carry a direction sign. Mass, speed and kinetic energy are scalars, so they stay positive.", sup="It is negative now"),
          o("Its velocity has changed, so its kinetic energy must change as well.",
            why="Its velocity has changed direction, but its speed hasn't. Kinetic energy depends on speed, so it stays the same.", sup="It acts the other way")],
-        "Kinetic energy = ½ × mass × speed². The speed is 20 m/s both times, so the kinetic energy is the same. Energy is a scalar: it has a size but no direction, even though velocity is a vector.",
+        "Kinetic energy = ½ × m × v². The speed is 20 m/s both times, so the kinetic energy is the same. Energy is a scalar: it has a size but no direction, even though velocity is a vector.",
         ["scalar", "vector", "kinetic energy"])
 K(TWO, ["S1-03", "S1-04", "S1-10", "S1-26"])
 
@@ -121,7 +121,7 @@ for E, D, R in [(800, 300, 200), (1200, 500, 100), (950, 400, 150), (600, 250, 5
 numeric("S7-91", "P1.15", 3,
         "A boat is moving forwards. Its engine pushes it forwards with {E} N. Water drag acts on it backwards with {D} N. The wind also pushes it backwards. The resultant force on the boat is {R} N backwards. What is the size of the wind force?",
         "N", v,
-        "The resultant is backwards, so the backward forces add up to more than the forward force.\nResultant force = backward forces − forward force\n{R} = ({D} + wind) − {E}\nwind = {R} + {E} − {D}\n= {answer} N",
+        "The resultant is backwards, so the backward forces add up to more than the forward force. Take the forward force away from the backward forces.\n{R} = ({D} + wind) − {E}\nwind = {R} + {E} − {D}\n= {answer} N",
         ["resultant force", "direction"], wrong_from=["E-D-R", "E-D", "R", "D+R", "E+D+R"])
 K(None, ["S7-02", "S7-08"])
 
@@ -143,7 +143,7 @@ multi("S7-93", "P1.15", 3,
        o("2 N", why="No arrangement gives 2 N. The possible sizes are 10 N (all one way), 6 N (2 N reversed), 4 N (3 N reversed) and 0 N (5 N against the other two)."),
        o("4 N", True),
        o("6 N", True),
-       o("8 N", why="No arrangement gives 8 N. Reversing any one force takes away twice its size from 10 N: 10 − 4 = 6, 10 − 6 = 4, 10 − 10 = 0."),
+       o("8 N", why="No arrangement gives 8 N. Reversing any one force takes away twice its size from 10 N: 10 − 4 = 6; 10 − 6 = 4; 10 − 10 = 0."),
        o("10 N", True)],
       "Try each arrangement. All one way: 5 + 3 + 2 = 10 N. Reverse the 2 N: 5 + 3 − 2 = 6 N. Reverse the 3 N: 5 − 3 + 2 = 4 N. Reverse the 5 N: 3 + 2 − 5 = 0 N.",
       ["resultant force", "direction"])

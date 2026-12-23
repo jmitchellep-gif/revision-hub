@@ -2467,7 +2467,7 @@
      }
     ]
    },
-   "feedback": "Kinetic energy = ½ × mass × speed². The speed is 20 m/s both times, so the kinetic energy is the same. Energy is a scalar: it has a size but no direction, even though velocity is a vector.",
+   "feedback": "Kinetic energy = ½ × m × v². The speed is 20 m/s both times, so the kinetic energy is the same. Energy is a scalar: it has a size but no direction, even though velocity is a vector.",
    "key_terms": [
     "scalar",
     "vector",
@@ -3558,7 +3558,7 @@
      "ans": "0.003"
     }
    ],
-   "feedback": "Average speed = distance moved ÷ time taken\nAverage speed = {d} ÷ {t}\nAverage speed = {ans} m/s",
+   "feedback": "Average speed = distance ÷ time\nAverage speed = {d} ÷ {t}\nAverage speed = {ans} m/s",
    "key_terms": [
     "average speed",
     "distance",
@@ -3677,7 +3677,7 @@
      "ans": "15"
     }
    ],
-   "feedback": "For m/s, the distance must be in metres and the time in seconds. {cv}\nAverage speed = distance moved ÷ time taken\nAverage speed = {Ds} ÷ {Ts}\nAverage speed = {ans} m/s",
+   "feedback": "For m/s, the distance must be in metres and the time in seconds. {cv}\nAverage speed = distance ÷ time\nAverage speed = {Ds} ÷ {Ts}\nAverage speed = {ans} m/s",
    "key_terms": [
     "average speed",
     "distance",
@@ -3796,7 +3796,7 @@
      "ans": "20"
     }
    ],
-   "feedback": "For m/s, the distance must be in metres and the time in seconds. {cv}\nAverage speed = distance moved ÷ time taken\nAverage speed = {Ds} ÷ {Ts}\nAverage speed = {ans} m/s",
+   "feedback": "For m/s, the distance must be in metres and the time in seconds. {cv}\nAverage speed = distance ÷ time\nAverage speed = {Ds} ÷ {Ts}\nAverage speed = {ans} m/s",
    "key_terms": [
     "average speed",
     "distance",
@@ -3909,7 +3909,7 @@
      "ans": "90"
     }
    ],
-   "feedback": "Average speed = distance moved ÷ time taken\n{v} = distance ÷ {t}\nDistance = {v} × {t}\nDistance = {ans} m",
+   "feedback": "Average speed = distance ÷ time\n{v} = distance ÷ {t}\nDistance = {v} × {t}\nDistance = {ans} m",
    "key_terms": [
     "average speed",
     "distance",
@@ -4024,7 +4024,7 @@
      "ans": "180"
     }
    ],
-   "feedback": "The speed is in m/s, so the time must be in seconds: {t} {tu} is {Ts} s.\nAverage speed = distance moved ÷ time taken\n{v} = distance ÷ {Ts}\nDistance = {v} × {Ts}\nDistance = {ans} m",
+   "feedback": "The speed is in m/s, so the time must be in seconds: {t} {tu} is {Ts} s.\nAverage speed = distance ÷ time\n{v} = distance ÷ {Ts}\nDistance = {v} × {Ts}\nDistance = {ans} m",
    "key_terms": [
     "average speed",
     "distance",
@@ -4139,7 +4139,7 @@
      "ans": "12"
     }
    ],
-   "feedback": "The speed is in m/s, so the time must be in seconds: {t} {tu} is {Ts} s.\nAverage speed = distance moved ÷ time taken\n{v} = distance ÷ {Ts}\nDistance = {v} × {Ts}\nDistance = {Dm} m\n= {ans} km\nThere are 1000 m in 1 km.",
+   "feedback": "The speed is in m/s, so the time must be in seconds: {t} {tu} is {Ts} s.\nAverage speed = distance ÷ time\n{v} = distance ÷ {Ts}\nDistance = {v} × {Ts}\nDistance = {Dm} m\n= {ans} km\nThere are 1000 m in 1 km.",
    "key_terms": [
     "average speed",
     "distance",
@@ -4254,7 +4254,7 @@
      "ans": "60"
     }
    ],
-   "feedback": "Average speed = distance moved ÷ time taken\n{v} = {d} ÷ time\nTime = {d} ÷ {v}\nTime = {ans} s",
+   "feedback": "Average speed = distance ÷ time\n{v} = {d} ÷ time\nTime = {d} ÷ {v}\nTime = {ans} s",
    "key_terms": [
     "average speed",
     "time",
@@ -4369,7 +4369,7 @@
      "ans": "200"
     }
    ],
-   "feedback": "The speed is in m/s, so the distance must be in metres: {d} km is {Ds} m.\nAverage speed = distance moved ÷ time taken\n{v} = {Ds} ÷ time\nTime = {Ds} ÷ {v}\nTime = {ans} s",
+   "feedback": "The speed is in m/s, so the distance must be in metres: {d} km is {Ds} m.\nAverage speed = distance ÷ time\n{v} = {Ds} ÷ time\nTime = {Ds} ÷ {v}\nTime = {ans} s",
    "key_terms": [
     "average speed",
     "time",
@@ -4484,7 +4484,7 @@
      "ans": "60"
     }
    ],
-   "feedback": "The speed is in m/s, so the distance must be in metres: {d} km is {Ds} m.\nAverage speed = distance moved ÷ time taken\n{v} = {Ds} ÷ time\nTime = {Ds} ÷ {v}\nTime = {Ts} s\n= {ans} minutes\nThere are 60 s in 1 minute.",
+   "feedback": "The speed is in m/s, so the distance must be in metres: {d} km is {Ds} m.\nAverage speed = distance ÷ time\n{v} = {Ds} ÷ time\nTime = {Ds} ÷ {v}\nTime = {Ts} s\n= {ans} minutes\nThere are 60 s in 1 minute.",
    "key_terms": [
     "average speed",
     "time",
@@ -4700,7 +4700,7 @@
      "ans": "25"
     }
    ],
-   "feedback": "The total time includes any time spent stopped.\nAverage speed = distance moved ÷ time taken\nAverage speed = ({D1} + {D2}) ÷ ({t1} + {t2}{tx})\nAverage speed = {Dt} ÷ {Tt}\nAverage speed = {ans} m/s\nA simple mean of two speeds gives the average speed only if the two stages take equal times and there are no stops.",
+   "feedback": "The total time includes any time spent stopped.\nAverage speed = distance ÷ time\nTotal distance = {D1} + {D2}\nTotal distance = {Dt} m\nTotal time = {t1} + {t2}{tx}\nTotal time = {Tt} s\nAverage speed = {Dt} ÷ {Tt}\nAverage speed = {ans} m/s\nA simple mean of two speeds gives the average speed only if the two stages take equal times and there are no stops.",
    "key_terms": [
     "average speed",
     "distance",
@@ -4810,7 +4810,7 @@
      "answer": 4
     }
    ],
-   "feedback": "Average speed = distance moved ÷ time taken\nAverage speed = {d} ÷ {t}\nAverage speed = {ans} m/s\nMetres ÷ seconds gives metres per second (m/s).",
+   "feedback": "Average speed = distance ÷ time\nAverage speed = {d} ÷ {t}\nAverage speed = {ans} m/s\nMetres ÷ seconds gives metres per second (m/s).",
    "key_terms": [
     "average speed",
     "metres per second"
@@ -5294,7 +5294,7 @@
    "level": 2,
    "stem": "A car travels 3000 m at 30 m/s, then another 3000 m at 10 m/s. A student works out its average speed for the whole journey.",
    "lines": [
-    "Average speed = distance moved ÷ time taken",
+    "Average speed = distance ÷ time",
     "The car's two speeds are 30 m/s and 10 m/s.",
     "Average speed = (30 + 10) ÷ 2",
     "= 20 m/s"
@@ -5325,7 +5325,7 @@
      }
     ]
    },
-   "feedback": "The car spends 3000 ÷ 30 = 100 s on the first part but 3000 ÷ 10 = 300 s on the second, so the mean of the two speeds is too high.\nAverage speed = total distance ÷ total time\n= 6000 ÷ 400\n= 15 m/s",
+   "feedback": "The car spends 3000 ÷ 30 = 100 s on the first part but 3000 ÷ 10 = 300 s on the second, so the mean of the two speeds is too high.\nUse total distance ÷ total time.\nAverage speed = 6000 ÷ 400\n= 15 m/s",
    "key_terms": [
     "average speed"
    ],
@@ -5394,7 +5394,7 @@
      }
     ]
    },
-   "feedback": "Average speed = distance moved ÷ time taken, for the whole ride. It tells you nothing about the speed at each moment.\n18 km = 18 000 m and 1 hour = 3600 s\nAverage speed = 18 000 ÷ 3600\n= 5 m/s",
+   "feedback": "Average speed is for the whole ride: it tells you nothing about the speed at each moment.\n18 km = 18 000 m and 1 hour = 3600 s\nAverage speed = distance ÷ time\nAverage speed = 18 000 ÷ 3600\n= 5 m/s",
    "key_terms": [
     "average speed"
    ],
@@ -5445,7 +5445,7 @@
      "why": "Weight isn't in average speed = distance ÷ time. She needs only the distance and the time."
     }
    ],
-   "feedback": "Average speed = distance moved ÷ time taken, so measure the distance (metre rule or tape measure) and the time (stopwatch or light gates).",
+   "feedback": "Measure the distance (metre rule or tape measure) and the time (stopwatch or light gates). Average speed = distance ÷ time.",
    "key_terms": [
     "average speed",
     "practical"
@@ -5791,7 +5791,7 @@
      "ans": "0.5"
     }
    ],
-   "feedback": "Mean time = ({t1} + {t2} + {t3}) ÷ 3\nMean time = {mt} s\nAverage speed = distance moved ÷ time taken\nAverage speed = {d} ÷ {mt}\nAverage speed = {ans} m/s",
+   "feedback": "Mean time = ({t1} + {t2} + {t3}) ÷ 3\nMean time = {mt} s\nAverage speed = distance ÷ time\nAverage speed = {d} ÷ {mt}\nAverage speed = {ans} m/s",
    "key_terms": [
     "average speed",
     "mean",
@@ -5906,7 +5906,7 @@
      "ans": "3.3"
     }
    ],
-   "feedback": "{odd} s doesn't fit the pattern of the others, so it is the anomalous result. Leave it out and take the mean of the other four.\nMean time = ({g1} + {g2} + {g3} + {g4}) ÷ 4\nMean time = {sm} ÷ 4\nMean time = {ans} s",
+   "feedback": "{odd} s doesn't fit the pattern of the others, so it is the anomalous result. Leave it out and take the mean of the other four.\nTotal = {g1} + {g2} + {g3} + {g4}\nTotal = {sm} s\nMean time = {sm} ÷ 4\nMean time = {ans} s",
    "key_terms": [
     "mean",
     "anomalous",
@@ -6125,7 +6125,7 @@
      "answer": 4
     }
    ],
-   "feedback": "While the beam is blocked, the trolley moves the length of the card. For m/s, change the length to metres: {L} is {Lm} m.\nAverage speed = distance moved ÷ time taken\nAverage speed = {Lm} ÷ {t}\nAverage speed = {ans} m/s",
+   "feedback": "While the beam is blocked, the trolley moves the length of the card. For m/s, change the length to metres: {L} is {Lm} m.\nAverage speed = distance ÷ time\nAverage speed = {Lm} ÷ {t}\nAverage speed = {ans} m/s",
    "key_terms": [
     "light gate",
     "speed",
@@ -6211,7 +6211,7 @@
    "lines": [
     "Times: 2.4 s, 2.5 s, 3.9 s, 2.6 s",
     "3.9 s is anomalous, so I leave it out.",
-    "Mean time = (2.4 + 2.5 + 3.9 + 2.6) ÷ 4",
+    "Mean = (2.4 + 2.5 + 3.9 + 2.6) ÷ 4",
     "= 2.85 s"
    ],
    "wrong": 2,
@@ -6219,22 +6219,22 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Mean time = (2.4 + 2.5 + 2.6) ÷ 3",
+      "t": "Mean = (2.4 + 2.5 + 2.6) ÷ 3",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Mean time = (2.4 + 2.5 + 2.6) ÷ 4",
+      "t": "Mean = (2.4 + 2.5 + 2.6) ÷ 4",
       "ok": false,
       "why": "With 3.9 s left out there are three times, so divide by 3."
      },
      {
-      "t": "Mean time = (2.4 + 2.5 + 3.9 + 2.6) ÷ 3",
+      "t": "Mean = (2.4 + 2.5 + 3.9 + 2.6) ÷ 3",
       "ok": false,
       "why": "The anomalous 3.9 s must be left out of the total as well as the count."
      },
      {
-      "t": "Mean time = (2.4 + 2.6) ÷ 2",
+      "t": "Mean = (2.4 + 2.6) ÷ 2",
       "ok": false,
       "why": "Only the anomalous result is left out. Use all three of the others."
      }
@@ -6281,10 +6281,10 @@
     },
     {
      "t": "Divide the distance by the mean time.",
-     "why": "Average speed = distance moved ÷ time taken."
+     "why": "Average speed = distance ÷ time."
     }
    ],
-   "feedback": "Fix the distance first, measure it and the time, repeat, then work out average speed = distance moved ÷ time taken. She can measure the distance at any point before the last step.",
+   "feedback": "Fix the distance first, measure it and the time, repeat, then work out average speed = distance ÷ time. She can measure the distance at any point before the last step.",
    "key_terms": [
     "average speed",
     "distance",
@@ -6414,7 +6414,7 @@
      "why": "Time is read off the horizontal axis. The gradient (change in distance ÷ change in time) gives speed."
     }
    ],
-   "feedback": "Gradient = change in distance ÷ change in time, which is the speed. Steeper line, greater speed.",
+   "feedback": "The gradient is the speed: change in distance ÷ change in time. Steeper line, greater speed.",
    "key_terms": [
     "gradient",
     "speed",
@@ -6670,7 +6670,7 @@
      "ans": "10"
     }
    ],
-   "feedback": "The speed is the gradient of the line. Read any point on it, such as its end.\nSpeed = change in distance ÷ change in time\nSpeed = {y2} ÷ {x2}\nSpeed = {ans} m/s",
+   "feedback": "The speed is the gradient of the line. Read any point on it, such as its end.\nSpeed\n= change in distance ÷ change in time\nSpeed = {y2} ÷ {x2}\nSpeed = {ans} m/s",
    "key_terms": [
     "gradient",
     "speed",
@@ -6839,7 +6839,7 @@
      "ans": "8"
     }
    ],
-   "feedback": "The speed is the gradient of that section. Read the distance and the time at each end of it.\nSpeed = change in distance ÷ change in time\nSpeed = ({y2} − {y1}) ÷ ({x2} − {x1})\nSpeed = {dy} ÷ {dx}\nSpeed = {ans} m/s",
+   "feedback": "The speed is the gradient of that section. Read the distance and the time at each end of it.\nSpeed\n= change in distance ÷ change in time\nSpeed = ({y2} − {y1}) ÷ ({x2} − {x1})\nSpeed = {dy} ÷ {dx}\nSpeed = {ans} m/s",
    "key_terms": [
     "gradient",
     "speed",
@@ -7008,7 +7008,7 @@
      "ans": "12.5"
     }
    ],
-   "feedback": "The speed is the gradient of the line. For m/s, the distance must be in metres and the time in seconds: {y2} km is {Dm} m and {x2} minutes is {Ts} s.\nSpeed = change in distance ÷ change in time\nSpeed = {Dm} ÷ {Ts}\nSpeed = {ans} m/s",
+   "feedback": "The speed is the gradient of the line. For m/s, the distance must be in metres and the time in seconds: {y2} km is {Dm} m and {x2} minutes is {Ts} s.\nSpeed\n= change in distance ÷ change in time\nSpeed = {Dm} ÷ {Ts}\nSpeed = {ans} m/s",
    "key_terms": [
     "gradient",
     "speed",
@@ -7557,7 +7557,7 @@
      "y4": 300
     }
    ],
-   "feedback": "Read the total distance and the total time at the end of the line. The total time includes the time spent stationary.\nAverage speed = distance moved ÷ time taken\nAverage speed = {D} ÷ {T}\nAverage speed = {ans} m/s",
+   "feedback": "Read the total distance and the total time at the end of the line. The total time includes the time spent stationary.\nAverage speed = distance ÷ time\nAverage speed = {D} ÷ {T}\nAverage speed = {ans} m/s",
    "key_terms": [
     "average speed",
     "distance-time graph"
@@ -10415,7 +10415,7 @@
      "xA": "400"
     }
    ],
-   "feedback": "The line passes through the origin. At 40 s the train has travelled {y40} m.\nAverage speed = distance moved ÷ time taken\nAverage speed = {y40} ÷ 40\nAverage speed = {sp} m/s\nThe speed stays the same for the whole {T} s.\nAverage speed = distance moved ÷ time taken\n{sp} = distance ÷ {T}\nDistance = {sp} × {T}\nDistance = {xA} m",
+   "feedback": "The line passes through the origin. At 40 s the train has travelled {y40} m.\nAverage speed = distance ÷ time\nAverage speed = {y40} ÷ 40\nAverage speed = {sp} m/s\nThe speed stays the same for the whole {T} s.\nAverage speed = distance ÷ time\n{sp} = distance ÷ {T}\nDistance = {sp} × {T}\nDistance = {xA} m",
    "key_terms": [
     "gradient",
     "speed",
@@ -11040,7 +11040,7 @@
      "why": "That isn't a physical quantity. Acceleration is the change in velocity divided by the time taken."
     }
    ],
-   "feedback": "Acceleration = change in velocity ÷ time taken: how much the velocity changes each second. Its unit is m/s².",
+   "feedback": "Acceleration is the change in velocity ÷ time taken: how much the velocity changes each second. Its unit is m/s².",
    "key_terms": [
     "acceleration",
     "change in velocity"
@@ -12302,7 +12302,7 @@
      {
       "t": "a = (v − u) × t",
       "ok": false,
-      "why": "Right change in velocity, but acceleration = change in velocity ÷ time, so divide by t."
+      "why": "Right change in velocity, but a = (v − u) ÷ t, so divide by t."
      },
      {
       "t": "a = (v + u) × t",
@@ -13931,7 +13931,7 @@
        "why": "That needs the distance, not the time. With u, v and t known, use a = (v − u) ÷ t."
       },
       {
-       "t": "average speed = distance ÷ time",
+       "t": "speed = distance ÷ time",
        "ok": false,
        "why": "No distance is given, and you need the acceleration. Use a = (v − u) ÷ t."
       }
@@ -13951,7 +13951,7 @@
        "why": "That needs the time, which isn't known. With u, a and s, use v² = u² + (2 × a × s)."
       },
       {
-       "t": "average speed = distance ÷ time",
+       "t": "speed = distance ÷ time",
        "ok": false,
        "why": "That gives an average speed and needs the time. The ball speeds up, so use v² = u² + (2 × a × s)."
       }
@@ -13961,7 +13961,7 @@
      "q": "A train's speed, from the distance it travels at a steady speed and the time taken",
      "options": [
       {
-       "t": "average speed = distance ÷ time",
+       "t": "speed = distance ÷ time",
        "ok": true,
        "why": ""
       },
@@ -14039,7 +14039,7 @@
       "sup": "15 m/s"
      },
      {
-      "t": "v² = u² + (2 × a × s) gives 2 × 10 × 45, and that is its final speed.",
+      "t": "v² = u² + (2 × a × s). Its final speed is 2 × 10 × 45.",
       "ok": false,
       "why": "2 × 10 × 45 = 900 is v², not v. You still need to take the square root.",
       "sup": "900 m/s"
@@ -14145,7 +14145,7 @@
      {
       "t": "0 = 36 + 29a",
       "ok": false,
-      "why": "Two slips: 18² is 18 × 18 = 324, and 2 × a × 27 is 54a."
+      "why": "Two slips: 18² is 18 × 18 = 324. Also 2 × a × 27 is 54a."
      }
     ]
    },
@@ -14448,7 +14448,7 @@
    "type": "multi",
    "pick": "all",
    "level": 2,
-   "stem": "A car moving at 5 m/s accelerates at 2 m/s² over 50 m. A student finds its final speed with v² = u² + (2 × a × s), not a = (v − u) ÷ t. Which statements would score marks for explaining her choice? Choose all that apply.",
+   "stem": "A car moving at 5 m/s accelerates at 2 m/s² over 50 m. A student finds its final speed with v² = u² + (2 × a × s). She does not use a = (v − u) ÷ t. Which statements would score marks for explaining her choice? Choose all that apply.",
    "options": [
     {
      "t": "The distance is known, but the time is not.",
@@ -15490,7 +15490,7 @@
      "terminal acceleration"
     ]
    },
-   "feedback": "Gradient = change in velocity ÷ time, which is the acceleration. Above the time axis, a steeper line means a greater acceleration and a line sloping down means slowing down.",
+   "feedback": "The gradient is the acceleration: change in velocity ÷ time. Above the time axis, a steeper line means a greater acceleration and a line sloping down means slowing down.",
    "key_terms": [
     "gradient",
     "acceleration",
@@ -16185,7 +16185,7 @@
      }
     ]
    },
-   "feedback": "Gradient = change in velocity ÷ change in time.\na = 24 ÷ 8\na = 3.0 m/s²\nThe student's division is upside down.",
+   "feedback": "The gradient is the change in velocity ÷ the change in time.\na = 24 ÷ 8\na = 3.0 m/s²\nThe student's division is upside down.",
    "key_terms": [
     "gradient",
     "acceleration"
@@ -16729,7 +16729,7 @@
      "ans": "200"
     }
    ],
-   "feedback": "The distance travelled is the area under the line: a rectangle {u} m/s high, with a triangle on top of it.\nDistance = ({t1} × {u}) + (½ × {t1} × {dv})\nDistance = {R} + {T}\nDistance = {ans} m",
+   "feedback": "The distance travelled is the area under the line: a rectangle {u} m/s high, with a triangle on top of it.\nRectangle = {t1} × {u}\nRectangle = {R} m\nTriangle = ½ × {t1} × {dv}\nTriangle = {T} m\nDistance = {R} + {T}\nDistance = {ans} m",
    "key_terms": [
     "area",
     "distance",
@@ -16891,7 +16891,7 @@
      "ans": "325"
     }
    ],
-   "feedback": "The distance travelled is the area under the line: a triangle, a rectangle, then another triangle.\nDistance = (½ × {t1} × {v1}) + ({d2} × {v1}) + (½ × {d3} × {v1})\nDistance = {A1} + {A2} + {A3}\nDistance = {ans} m",
+   "feedback": "The distance travelled is the area under the line: a triangle, a rectangle, then another triangle.\nFirst triangle = ½ × {t1} × {v1}\nFirst triangle = {A1} m\nRectangle = {d2} × {v1}\nRectangle = {A2} m\nLast triangle = ½ × {d3} × {v1}\nLast triangle = {A3} m\nDistance = {A1} + {A2} + {A3}\nDistance = {ans} m",
    "key_terms": [
     "area",
     "distance",
@@ -20628,7 +20628,7 @@
      "cv": "."
     }
    ],
-   "feedback": "Add the forces acting in the same direction. Take away the forces acting in the opposite direction.\nResultant force = {ex}\nResultant force = {mid}\nResultant force = {ans} N",
+   "feedback": "Add the forces acting in the same direction. Take away the forces acting in the opposite direction to find the resultant force, F.\nF = {ex}\nF = {mid}\nF = {ans} N",
    "key_terms": [
     "resultant force"
    ],
@@ -20723,7 +20723,7 @@
      "cv": "25 kN is 25 000 N and 8.5 kN is 8500 N."
     }
    ],
-   "feedback": "Change kN to N first: {cv} Then add the forces acting in the same direction and take away the forces acting in the opposite direction.\nResultant force = {ex}\nResultant force = {mid}\nResultant force = {ans} N",
+   "feedback": "Change kN to N first: {cv} Then add the forces acting in the same direction and take away the forces acting in the opposite direction to find the resultant force, F.\nF = {ex}\nF = {mid}\nF = {ans} N",
    "key_terms": [
     "resultant force"
    ],
@@ -21159,7 +21159,7 @@
      "ans": "15 000"
     }
    ],
-   "feedback": "Thrust acts upwards. Weight acts downwards, and so does air resistance on a rising rocket.\nResultant force = {Ts} − ({Ws} + {Ds})\nResultant force = {Ts} − {WD}\nResultant force = {ans} N",
+   "feedback": "Thrust acts upwards. Weight acts downwards, and so does air resistance on a rising rocket.\nDownward forces = {Ws} + {Ds}\nDownward forces = {WD} N\nResultant force = {Ts} − {WD}\nResultant force = {ans} N",
    "key_terms": [
     "resultant force",
     "thrust",
@@ -24432,7 +24432,7 @@
      "answer": 800
     }
    ],
-   "feedback": "The resultant is backwards, so the backward forces add up to more than the forward force.\nResultant force = backward forces − forward force\n{R} = ({D} + wind) − {E}\nwind = {R} + {E} − {D}\n= {answer} N",
+   "feedback": "The resultant is backwards, so the backward forces add up to more than the forward force. Take the forward force away from the backward forces.\n{R} = ({D} + wind) − {E}\nwind = {R} + {E} − {D}\n= {answer} N",
    "key_terms": [
     "resultant force",
     "direction"
@@ -24539,7 +24539,7 @@
     {
      "t": "8 N",
      "ok": false,
-     "why": "No arrangement gives 8 N. Reversing any one force takes away twice its size from 10 N: 10 − 4 = 6, 10 − 6 = 4, 10 − 10 = 0."
+     "why": "No arrangement gives 8 N. Reversing any one force takes away twice its size from 10 N: 10 − 4 = 6; 10 − 6 = 4; 10 − 10 = 0."
     },
     {
      "t": "10 N",
@@ -26999,7 +26999,7 @@
    "spec": "P1.17",
    "type": "mcq",
    "level": 1,
-   "stem": "A resultant force of 1200 N gives a car an acceleration of 4 m/s². A student writes F = m × a, then 1200 = m × 4. What should the next line be?",
+   "stem": "A resultant force of 1200 N gives a car an acceleration of 4 m/s². A student writes F = m × a. Then she writes 1200 = m × 4. What should the next line be?",
    "options": [
     {
      "t": "m = 1200 ÷ 4",
@@ -27115,7 +27115,7 @@
      {
       "t": "The thrust is constant, so the acceleration is constant.",
       "ok": false,
-      "why": "Resultant force = mass × acceleration. The weight falls, so the resultant force rises, and the mass falls.",
+      "why": "Resultant force = m × a. The weight falls, so the resultant force rises, and the mass falls.",
       "sup": "It stays the same"
      },
      {
@@ -27745,7 +27745,7 @@
     {
      "t": "Its acceleration is 0.5 m/s².",
      "ok": false,
-     "why": "That is mass ÷ force, upside down. Force ÷ mass is 600 ÷ 300 = 2 m/s²."
+     "why": "That is mass ÷ force, upside down. Divide force by mass: 600 ÷ 300 = 2 m/s²."
     },
     {
      "t": "Its velocity changes by 0.5 m/s every second.",
@@ -27987,7 +27987,7 @@
      "why": "That multiplies by an extra metre and divides by only one second. Force is mass × acceleration: kg × m/s² = kg m/s²."
     }
    ],
-   "feedback": "Units follow the equation: force (N) = mass (kg) × acceleration (m/s²).\nSo 1 N = 1 kg m/s².",
+   "feedback": "The unit comes from F = m × a.\nSo 1 N = 1 kg m/s².",
    "key_terms": [
     "newton",
     "acceleration",
@@ -28395,7 +28395,7 @@
      "why": "Speed isn't in F = m × a. If anything, more air resistance at a higher speed makes the resultant force, and so the acceleration, smaller."
     }
    ],
-   "feedback": "Resultant force = mass × acceleration. Less mass, or a bigger resultant force (less friction taken away from the driving force), gives a bigger acceleration.",
+   "feedback": "Resultant force = m × a. Less mass, or a bigger resultant force (less friction taken away from the driving force), gives a bigger acceleration.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -28463,7 +28463,7 @@
      }
     ]
    },
-   "feedback": "Resultant force = weight − air resistance. The air resistance grows, so the resultant force falls.\nWith the same mass, F = m × a means the acceleration falls too.",
+   "feedback": "The resultant force is weight − air resistance. The air resistance grows, so the resultant force falls.\nWith the same mass, F = m × a means the acceleration falls too.",
    "key_terms": [
     "resultant force",
     "acceleration",
@@ -31329,7 +31329,7 @@
    "spec": "P1.18",
    "type": "mcq",
    "level": 1,
-   "stem": "A 5.0 kg mass weighs 8.0 N on the Moon. A student writes W = m × g, then 8.0 = 5.0 × g. What should the next line be?",
+   "stem": "A 5.0 kg mass weighs 8.0 N on the Moon. A student writes W = m × g. Then she writes 8.0 = 5.0 × g. What should the next line be?",
    "options": [
     {
      "t": "g = 8.0 ÷ 5.0",
@@ -32203,7 +32203,7 @@
      "gravity pulling it down"
     ]
    },
-   "feedback": "The downward force on a falling object is its weight, caused by the Earth's gravity. Weight = mass × gravitational field strength.",
+   "feedback": "The downward force on a falling object is its weight, caused by the Earth's gravity. W = m × g, where g is the gravitational field strength.",
    "key_terms": [
     "weight",
     "gravitational field strength"
@@ -32422,7 +32422,7 @@
      }
     ]
    },
-   "feedback": "Resultant force = weight − air resistance. As speed rises, air resistance rises, so the resultant force and the acceleration fall. The ball still speeds up, but more slowly, until the forces balance.",
+   "feedback": "The resultant force is weight − air resistance. As speed rises, air resistance rises, so the resultant force and the acceleration fall. The ball still speeds up, but more slowly, until the forces balance.",
    "key_terms": [
     "acceleration",
     "air resistance",
@@ -34533,7 +34533,7 @@
    "spec": "P1.19",
    "type": "typed",
    "level": 1,
-   "stem": "Complete the sentence. Stopping distance = thinking distance + ________ distance.",
+   "stem": "Complete the sentence. Stopping distance is thinking distance plus ________ distance.",
    "answer_hint": "One word",
    "accept": [
     "braking",
@@ -34574,7 +34574,7 @@
      "total"
     ]
    },
-   "feedback": "Stopping distance = thinking distance + braking distance. Thinking distance is covered during the reaction time; braking distance while the brakes slow the car.",
+   "feedback": "Stopping distance is the thinking distance plus the braking distance. Thinking distance is covered during the reaction time; braking distance while the brakes slow the car.",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -34707,7 +34707,7 @@
      "why": "It starts when the driver sees the hazard, not when the brakes come on, and it ends when the car stops, wherever the hazard is."
     }
    ],
-   "feedback": "Stopping distance = thinking distance + braking distance: everything from seeing the hazard to the car stopping.",
+   "feedback": "Stopping distance is the thinking distance plus the braking distance: everything from seeing the hazard to the car stopping.",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -34773,7 +34773,7 @@
      "ans": "24"
     }
    ],
-   "feedback": "Stopping distance = thinking distance + braking distance\nStopping distance = {t} + {b}\nStopping distance = {ans} m",
+   "feedback": "Stopping distance is the thinking distance plus the braking distance.\nStopping distance = {t} + {b}\nStopping distance = {ans} m",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -34856,7 +34856,7 @@
      "ans": "36.2"
     }
    ],
-   "feedback": "First the thinking distance:\nThinking distance = speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {td} m\nThen the stopping distance:\nStopping distance = thinking distance + braking distance\nStopping distance = {td} + {b}\nStopping distance = {ans} m",
+   "feedback": "First the thinking distance:\nThinking distance\n= speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {td} m\nThen the stopping distance:\nStopping distance is the thinking distance plus the braking distance.\nStopping distance = {td} + {b}\nStopping distance = {ans} m",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -34932,7 +34932,7 @@
      "ans": "10.8"
     }
    ],
-   "feedback": "The thinking distance is travelled at a constant {v} m/s until the brakes come on at {tr} s: the area of the rectangle under the flat part.\nThinking distance = speed × reaction time\nThinking distance = {v} × {tr}\nThinking distance = {ans} m",
+   "feedback": "The thinking distance is travelled at a constant {v} m/s until the brakes come on at {tr} s: the area of the rectangle under the flat part.\nThinking distance\n= speed × reaction time\nThinking distance = {v} × {tr}\nThinking distance = {ans} m",
    "key_terms": [
     "thinking distance",
     "velocity-time graph",
@@ -35045,7 +35045,7 @@
      "ans": "32.4"
     }
    ],
-   "feedback": "The braking distance is the area under the sloping part, from {tr} s to {ts} s: a triangle.\nBraking time = {ts} − {tr}\nBraking time = {bt} s\nBraking distance = ½ × base × height\nBraking distance = ½ × {bt} × {v}\nBraking distance = {ans} m\nMultiplying the initial speed by the braking time gives twice the braking distance, because the speed falls steadily to zero.",
+   "feedback": "The braking distance is the area under the sloping part, from {tr} s to {ts} s: a triangle.\nBraking time = {ts} − {tr}\nBraking time = {bt} s\nTriangle area = ½ × base × height\nBraking distance = ½ × {bt} × {v}\nBraking distance = {ans} m\nMultiplying the initial speed by the braking time gives twice the braking distance, because the speed falls steadily to zero.",
    "key_terms": [
     "braking distance",
     "velocity-time graph"
@@ -35179,7 +35179,7 @@
      "ans": "84"
     }
    ],
-   "feedback": "Read both lines at {s} m/s: the thinking distance is {td} m and the braking distance is {bd} m.\nStopping distance = thinking distance + braking distance\nStopping distance = {td} + {bd}\nStopping distance = {ans} m",
+   "feedback": "Read both lines at {s} m/s: the thinking distance is {td} m and the braking distance is {bd} m.\nStopping distance is the thinking distance plus the braking distance.\nStopping distance = {td} + {bd}\nStopping distance = {ans} m",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -35336,7 +35336,7 @@
      "xA": "0.65"
     }
    ],
-   "feedback": "Stopping distance = thinking distance + braking distance\n{s} = thinking distance + {b}\nThinking distance = {s} − {b}\nThinking distance = {th} m\nThinking distance = speed × reaction time\n{th} = {v} × reaction time\nReaction time = {th} ÷ {v}\nReaction time = {xA} s",
+   "feedback": "Stopping distance is the thinking distance plus the braking distance.\n{s} = thinking distance + {b}\nThinking distance = {s} − {b}\nThinking distance = {th} m\nThinking distance\n= speed × reaction time\n{th} = {v} × reaction time\nReaction time = {th} ÷ {v}\nReaction time = {xA} s",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -35702,12 +35702,12 @@
      {
       "t": "Braking distance = 55 ÷ 15",
       "ok": false,
-      "why": "Stopping distance = thinking distance + braking distance, so the braking distance is what is left when you subtract: 55 − 15."
+      "why": "Stopping distance is the thinking distance plus the braking distance, so the braking distance is what is left when you subtract: 55 − 15."
      },
      {
       "t": "Braking distance = 55 ÷ 0.6",
       "ok": false,
-      "why": "Stopping distance = thinking distance + braking distance, so subtract the thinking distance (15 m): 55 − 15."
+      "why": "Stopping distance is the thinking distance plus the braking distance, so subtract the thinking distance (15 m): 55 − 15."
      }
     ]
    },
@@ -35734,8 +35734,7 @@
    "level": 1,
    "stem": "Spot the error. A car's thinking distance is 9 m and its braking distance is 14 m. A student works out the stopping distance.",
    "lines": [
-    "Stopping distance = thinking distance × braking distance",
-    "= 9 × 14",
+    "Stopping distance = 9 × 14",
     "= 126 m"
    ],
    "wrong": 0,
@@ -35743,28 +35742,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Stopping distance = thinking distance + braking distance",
+      "t": "Stopping distance = 9 + 14",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Stopping distance = braking distance − thinking distance",
+      "t": "Stopping distance = 14 − 9",
       "ok": false,
       "why": "The car travels both distances, one after the other, so add them."
      },
      {
-      "t": "Stopping distance = thinking distance ÷ braking distance",
+      "t": "Stopping distance = 9 ÷ 14",
       "ok": false,
       "why": "The car travels both distances, one after the other, so add them."
      },
      {
-      "t": "Stopping distance = braking distance ÷ thinking distance",
+      "t": "Stopping distance = 14 ÷ 9",
       "ok": false,
       "why": "The car travels both distances, one after the other, so add them."
      }
     ]
    },
-   "feedback": "Stopping distance = thinking distance + braking distance\n= 9 + 14\n= 23 m",
+   "feedback": "Stopping distance is the thinking distance plus the braking distance.\nStopping distance = 9 + 14\n= 23 m",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -35776,8 +35775,7 @@
     "practice"
    ],
    "carried": [
-    1,
-    2
+    1
    ],
    "source": "original"
   },
@@ -35807,10 +35805,10 @@
     },
     {
      "t": "The car comes to rest.",
-     "why": "Thinking distance + braking distance = stopping distance."
+     "why": "Together, the thinking and braking distances make the stopping distance."
     }
    ],
-   "feedback": "Stopping distance = thinking distance + braking distance. The thinking distance is covered at full speed while the driver reacts; the braking distance is covered while the brakes slow the car.",
+   "feedback": "Stopping distance is the thinking distance plus the braking distance. The thinking distance is covered at full speed while the driver reacts; the braking distance is covered while the brakes slow the car.",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -35844,7 +35842,7 @@
      "why": ""
     },
     {
-     "t": "Stopping distance = thinking distance + braking distance",
+     "t": "Stopping distance is the thinking distance plus the braking distance.",
      "ok": true,
      "why": ""
     },
@@ -35864,7 +35862,7 @@
      "why": "True, but it doesn't explain why stopping distance is longer than braking distance at any speed."
     }
    ],
-   "feedback": "The car travels the thinking distance while the driver reacts, then the braking distance once the brakes are on. Stopping distance = thinking distance + braking distance.",
+   "feedback": "The car travels the thinking distance while the driver reacts, then the braking distance once the brakes are on. Stopping distance is the thinking distance plus the braking distance.",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -35957,7 +35955,7 @@
      "ans": "27"
     }
    ],
-   "feedback": "Thinking distance = speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {ans} m",
+   "feedback": "Thinking distance\n= speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {ans} m",
    "key_terms": [
     "thinking distance",
     "reaction time",
@@ -36051,7 +36049,7 @@
      "ans": "18"
     }
    ],
-   "feedback": "Change the reaction time to seconds first: {rt} ms is {rS} s.\nThinking distance = speed × reaction time\nThinking distance = {v} × {rS}\nThinking distance = {ans} m",
+   "feedback": "Change the reaction time to seconds first: {rt} ms is {rS} s.\nThinking distance\n= speed × reaction time\nThinking distance = {v} × {rS}\nThinking distance = {ans} m",
    "key_terms": [
     "thinking distance",
     "reaction time",
@@ -36145,7 +36143,7 @@
      "ans": "9"
     }
    ],
-   "feedback": "Change the speed to m/s first: {v} km/h is {vS} m/s (divide by 3.6).\nThinking distance = speed × reaction time\nThinking distance = {vS} × {rt}\nThinking distance = {ans} m",
+   "feedback": "Change the speed to m/s first: {v} km/h is {vS} m/s (divide by 3.6).\nThinking distance\n= speed × reaction time\nThinking distance = {vS} × {rt}\nThinking distance = {ans} m",
    "key_terms": [
     "thinking distance",
     "reaction time",
@@ -36221,7 +36219,7 @@
      "ans": "0.8"
     }
    ],
-   "feedback": "Thinking distance = speed × reaction time\n{d} = {v} × reaction time\nReaction time = {d} ÷ {v}\nReaction time = {ans} s",
+   "feedback": "Thinking distance\n= speed × reaction time\n{d} = {v} × reaction time\nReaction time = {d} ÷ {v}\nReaction time = {ans} s",
    "key_terms": [
     "reaction time",
     "thinking distance"
@@ -36299,7 +36297,7 @@
      "ans": "11"
     }
    ],
-   "feedback": "Only the thinking distance changes: the braking distance doesn't depend on the driver.\nExtra reaction time = {r2} − {r1}\nExtra reaction time = {dr} s\nExtra distance = speed × extra reaction time\nExtra distance = {v} × {dr}\nExtra distance = {ans} m",
+   "feedback": "Only the thinking distance changes: the braking distance doesn't depend on the driver.\nExtra reaction time = {r2} − {r1}\nExtra reaction time = {dr} s\nExtra distance\n= speed × extra reaction time\nExtra distance = {v} × {dr}\nExtra distance = {ans} m",
    "key_terms": [
     "thinking distance",
     "reaction time",
@@ -36589,7 +36587,7 @@
      "why": "More mass increases the braking distance. It doesn't change how long the driver takes to react."
     }
    ],
-   "feedback": "Thinking distance = speed × reaction time. Anything that slows the driver's reactions, or a higher speed, increases it.",
+   "feedback": "Thinking distance is speed × reaction time. Anything that slows the driver's reactions, or a higher speed, increases it.",
    "key_terms": [
     "thinking distance",
     "reaction time"
@@ -37232,7 +37230,7 @@
      {
       "t": "It is four times as big",
       "ok": false,
-      "why": "Thinking distance = speed × reaction time, so it doubles when the speed doubles. (Braking distance increases by more.)"
+      "why": "Thinking distance is speed × reaction time, so it doubles when the speed doubles. (Braking distance increases by more.)"
      },
      {
       "t": "It is half as big",
@@ -37259,7 +37257,7 @@
      {
       "t": "The thinking distance depends on the square of the speed.",
       "ok": false,
-      "why": "Thinking distance = speed × reaction time, which is proportional to speed, not speed squared.",
+      "why": "Thinking distance is speed × reaction time, which is proportional to speed, not speed squared.",
       "sup": "It is four times as big"
      },
      {
@@ -37270,7 +37268,7 @@
      }
     ]
    },
-   "feedback": "Thinking distance = speed × reaction time. With the same reaction time, double the speed gives double the thinking distance.",
+   "feedback": "Thinking distance is speed × reaction time. With the same reaction time, double the speed gives double the thinking distance.",
    "key_terms": [
     "thinking distance",
     "reaction time",
@@ -37311,7 +37309,7 @@
      "why": "Thinking distance goes 7, 14, 21 m: it doubles when the speed doubles, so it is proportional to speed."
     }
    ],
-   "feedback": "Thinking distance = speed × reaction time, so it is proportional to speed. Braking distance increases much faster: double the speed and it is about four times bigger.",
+   "feedback": "Thinking distance is speed × reaction time, so it is proportional to speed. Braking distance increases much faster: double the speed and it is about four times bigger.",
    "key_terms": [
     "thinking distance",
     "braking distance",
@@ -37363,7 +37361,7 @@
      "ans": "1.4"
     }
    ],
-   "feedback": "Choose a point on line T where the speed is greater than zero, such as its end: {d} m at 30 m/s.\nThinking distance = speed × reaction time\n{d} = 30 × reaction time\nReaction time = {d} ÷ 30\nReaction time = {ans} s",
+   "feedback": "Choose a point on line T where the speed is greater than zero, such as its end: {d} m at 30 m/s.\nThinking distance\n= speed × reaction time\n{d} = 30 × reaction time\nReaction time = {d} ÷ 30\nReaction time = {ans} s",
    "key_terms": [
     "reaction time",
     "thinking distance"
@@ -37465,7 +37463,7 @@
      {
       "t": "= 24 ÷ 0.75",
       "ok": false,
-      "why": "Thinking distance = speed × reaction time: multiply. The 0.75 s is right."
+      "why": "Thinking distance is speed × reaction time: multiply. The 0.75 s is right."
      },
      {
       "t": "= 24 × 0.075",
@@ -37754,7 +37752,7 @@
      ]
     }
    ],
-   "feedback": "Thinking distance = speed × reaction time. It changes with the speed and with anything that changes the driver's reaction time (tiredness, alcohol, drugs, distractions). The car and the road don't affect it.",
+   "feedback": "Thinking distance is speed × reaction time. It changes with the speed and with anything that changes the driver's reaction time (tiredness, alcohol, drugs, distractions). The car and the road don't affect it.",
    "key_terms": [
     "thinking distance",
     "reaction time"
@@ -38176,7 +38174,7 @@
      "xA": "16.5"
     }
    ],
-   "feedback": "With the same reaction time, the thinking distance is proportional to the speed. Find the reaction time first.\nThinking distance = speed × reaction time\n{d1s} = {v1} × reaction time\nReaction time = {d1s} ÷ {v1}\nReaction time = {rt} s\nAt the new speed:\nThinking distance = speed × reaction time\nThinking distance = {v2} × {rt}\nThinking distance = {xA} m",
+   "feedback": "With the same reaction time, the thinking distance is proportional to the speed. Find the reaction time first.\nThinking distance\n= speed × reaction time\n{d1s} = {v1} × reaction time\nReaction time = {d1s} ÷ {v1}\nReaction time = {rt} s\nAt the new speed:\nThinking distance\n= speed × reaction time\nThinking distance = {v2} × {rt}\nThinking distance = {xA} m",
    "key_terms": [
     "thinking distance",
     "reaction time",
@@ -38225,7 +38223,7 @@
      {
       "t": "= 20 ÷ 0.5",
       "ok": false,
-      "why": "Thinking distance = speed × reaction time: multiply. Changing 72 km/h to 20 m/s was right."
+      "why": "Thinking distance is speed × reaction time: multiply. Changing 72 km/h to 20 m/s was right."
      },
      {
       "t": "= 259.2 × 0.5",
@@ -38577,7 +38575,7 @@
      "ans": "2.2"
     }
    ],
-   "feedback": "Extension = stretched length − original length\nExtension = {L1} − {L0}\nExtension = {ans} cm",
+   "feedback": "The extension is the stretched length minus the original length.\nExtension = {L1} − {L0}\nExtension = {ans} cm",
    "key_terms": [
     "extension",
     "length"
@@ -38663,7 +38661,7 @@
      "ans": "6.8"
     }
    ],
-   "feedback": "Extension = stretched length − original length\nExtension = {L1} − {L0}\nExtension = {mm} mm\n= {ans} cm\nThere are 10 mm in 1 cm, so divide by 10.",
+   "feedback": "The extension is the stretched length minus the original length.\nExtension = {L1} − {L0}\nExtension = {mm} mm\n= {ans} cm\nThere are 10 mm in 1 cm, so divide by 10.",
    "key_terms": [
     "extension",
     "length"
@@ -38818,7 +38816,7 @@
      "ans": "7.5"
     }
    ],
-   "feedback": "Extension = stretched length − original length\n{e} = {L1} − original length\nOriginal length = {L1} − {e}\nOriginal length = {ans} cm",
+   "feedback": "The extension is the stretched length minus the original length.\n{e} = {L1} − original length\nOriginal length = {L1} − {e}\nOriginal length = {ans} cm",
    "key_terms": [
     "extension",
     "original length"
@@ -39442,7 +39440,7 @@
      {
       "t": "Length is directly proportional to force, just as extension is for a spring.",
       "ok": false,
-      "why": "Extension is proportional to force. Length = original length + extension, so it is not proportional.",
+      "why": "Extension is proportional to force. Length is the original length plus the extension, so it is not proportional.",
       "sup": "A straight line through the origin"
      },
      {
@@ -39453,7 +39451,7 @@
      }
     ]
    },
-   "feedback": "Length = original length + extension. The extension is proportional to force, so a length-force graph is straight but starts at the original length, not at zero.",
+   "feedback": "Length is the original length plus the extension. The extension is proportional to force, so a length-force graph is straight but starts at the original length, not at zero.",
    "key_terms": [
     "extension",
     "Hooke's law",
@@ -39471,7 +39469,7 @@
    "spec": "P1.22",
    "type": "typed",
    "level": 1,
-   "stem": "Complete the sentence. Extension = stretched length − ________ length.",
+   "stem": "Complete the sentence. The extension is the stretched length minus the ________ length.",
    "answer_hint": "One word",
    "accept": [
     "original",
@@ -39525,7 +39523,7 @@
      "loaded"
     ]
    },
-   "feedback": "Extension = stretched length − original (unstretched) length. It is how much longer the spring has become.",
+   "feedback": "The extension is the stretched length minus the original (unstretched) length. It is how much longer the spring has become.",
    "key_terms": [
     "extension",
     "original length"
@@ -39724,10 +39722,10 @@
     {
      "t": "Find the extension as the new length plus the old length.",
      "ok": false,
-     "why": "Extension = stretched length − original length."
+     "why": "Extension is the stretched length minus the original length."
     }
    ],
-   "feedback": "Measure the original length first, then add equal loads and measure the length after each one; extension = stretched length − original length. A long wire gives a measurable extension, and eye protection guards against a snapping wire.",
+   "feedback": "Measure the original length first, then add equal loads and measure the length after each one; extension is the stretched length minus the original length. A long wire gives a measurable extension, and eye protection guards against a snapping wire.",
    "key_terms": [
     "extension",
     "original length"
@@ -39764,7 +39762,7 @@
      {
       "t": "Extension = 9.6 − 3",
       "ok": false,
-      "why": "3 is the load in newtons, not a length. Extension = stretched length − original length."
+      "why": "3 is the load in newtons, not a length. Extension is the stretched length minus the original length."
      },
      {
       "t": "Extension = 9.6 ÷ 4.0",
@@ -39774,11 +39772,11 @@
      {
       "t": "Extension = 9.6 ÷ 3",
       "ok": false,
-      "why": "That divides the length by the load. Extension is how much longer the spring is: stretched length − original length."
+      "why": "That divides the length by the load. Extension is how much longer the spring is: the stretched length minus the original length."
      }
     ]
    },
-   "feedback": "Extension = stretched length − original length\n= 9.6 − 4.0\n= 5.6 cm",
+   "feedback": "The extension is the stretched length minus the original length.\n= 9.6 − 4.0\n= 5.6 cm",
    "key_terms": [
     "extension",
     "original length"
@@ -39869,14 +39867,14 @@
     },
     {
      "t": "Take the original length away from each length.",
-     "why": "Extension = stretched length − original length."
+     "why": "Extension is the stretched length minus the original length."
     },
     {
      "t": "Plot a graph of extension against force.",
      "why": "A straight line through the origin shows Hooke's law."
     }
    ],
-   "feedback": "Measure the original length first, then the length after each load. Extension = stretched length − original length. Plot extension against force.",
+   "feedback": "Measure the original length first, then the length after each load. Extension is the stretched length minus the original length. Plot extension against force.",
    "key_terms": [
     "extension",
     "original length",
@@ -40680,7 +40678,7 @@
      "why": "A bigger force stretches the spring more, so its length increases."
     }
    ],
-   "feedback": "Hooke's law is about extension. Length = original length + extension, so when the extension doubles the length goes up by less than double.",
+   "feedback": "Hooke's law is about extension. Length is the original length plus the extension, so when the extension doubles the length goes up by less than double.",
    "key_terms": [
     "Hooke's law",
     "extension",
@@ -40725,12 +40723,12 @@
      {
       "t": "So the extension was inversely proportional to the length.",
       "ok": false,
-      "why": "Stretched length = original length + extension. Her graph was of extension against force, and a line going up through the origin means directly proportional."
+      "why": "Stretched length is the original length plus the extension. Her graph was of extension against force, and a line going up through the origin means directly proportional."
      },
      {
       "t": "So the extension was directly proportional to the length.",
       "ok": false,
-      "why": "Stretched length = original length + extension. At zero extension the spring still has its original length, so extension is not proportional to the total length."
+      "why": "Stretched length is the original length plus the extension. At zero extension the spring still has its original length, so extension is not proportional to the total length."
      }
     ]
    },
@@ -43048,7 +43046,7 @@
     {
      "t": "{q} kg m/s",
      "ok": false,
-     "why": "Two slips: momentum = mass × velocity (not ÷), and a velocity to the left is negative here."
+     "why": "Two slips: momentum is mass × velocity (multiply), and a velocity to the left is negative here."
     }
    ],
    "feedback": "p = m × v. With right as positive, a velocity to the left is negative, so the momentum is −{p} kg m/s: its sign shows its direction.",
@@ -43641,7 +43639,7 @@
      "ans": "0.6"
     }
    ],
-   "feedback": "Total momentum before = total momentum after. Both objects move the same way before, so add their momenta.\np = m × v\nMomentum before = ({mAs} × {uA}) + ({mBs} × {uB})\nMomentum before = {pA} + {pB}\nMomentum before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s",
+   "feedback": "Total momentum before = total momentum after. Both objects move the same way before, so add their momenta.\np = m × v\np before = ({mAs} × {uA}) + ({mBs} × {uB})\np before = {pA} + {pB}\np before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -43764,7 +43762,7 @@
      "ans": "−2"
     }
    ],
-   "feedback": "Total momentum before = total momentum after. Right is positive, so the object moving left has a velocity of −{uB} m/s.\np = m × v\nMomentum before = ({mAs} × {uA}) + ({mBs} × −{uB})\nMomentum before = {pA} − {pB}\nMomentum before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s\nA negative answer means they move to the left.",
+   "feedback": "Total momentum before = total momentum after. Right is positive, so the object moving left has a velocity of −{uB} m/s.\np = m × v\np before = ({mAs} × {uA}) + ({mBs} × −{uB})\np before = {pA} − {pB}\np before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s\nA negative answer means they move to the left.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -45669,8 +45667,8 @@
     "it stays the same": "The change in momentum is the same, but the time isn't. F = change in momentum ÷ time, so the force is smaller.",
     "stays the same": "The change in momentum is the same, but the time isn't. F = change in momentum ÷ time, so the force is smaller.",
     "same": "The change in momentum is the same, but the time isn't. F = change in momentum ÷ time, so the force is smaller.",
-    "no change": "The time is longer, so the force changes: F = change in momentum ÷ time gives a smaller force.",
-    "unchanged": "The time is longer, so the force changes: F = change in momentum ÷ time gives a smaller force.",
+    "no change": "The time is longer, so the force changes: F = change in momentum ÷ time, so the force is smaller.",
+    "unchanged": "The time is longer, so the force changes: F = change in momentum ÷ time, so the force is smaller.",
     "it doubles": "A longer time means a smaller force, not a bigger one.",
     "zero": "The head still has to stop, so there is still a force on it, just a smaller one.",
     "it becomes zero": "The head still has to stop, so there is still a force on it, just a smaller one.",
@@ -45982,7 +45980,7 @@
      "ans": "210"
     }
    ],
-   "feedback": "The change in momentum is the same both times.\nChange in momentum = {ms} × {u}\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time taken. Without a crumple zone:\nF = {dp} ÷ {t1}\nF = {F1s} N\nWith a crumple zone:\nF = {dp} ÷ {t2}\nF = {F2s} N\nReduction = {F1s} − {F2s}\nReduction = {dN} N\n= {ans} kN",
+   "feedback": "The change in momentum is the same both times.\nChange in momentum = {ms} × {u}\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. Without a crumple zone:\nF = {dp} ÷ {t1}\nF = {F1s} N\nWith a crumple zone:\nF = {dp} ÷ {t2}\nF = {F2s} N\nReduction = {F1s} − {F2s}\nReduction = {dN} N\n= {ans} kN",
    "key_terms": [
     "crumple zone",
     "force",
@@ -46219,7 +46217,7 @@
      "xA": "6"
     }
    ],
-   "feedback": "The change in momentum is the same both ways (same speed to rest). Force = change in momentum ÷ time, so a time that is n times longer gives a force n times smaller.\nNumber of times smaller = {t2s} ÷ {t1s}\nNumber of times smaller = {xA}",
+   "feedback": "The change in momentum is the same both ways (same speed to rest). F = change in momentum ÷ time, so a time that is n times longer gives a force n times smaller.\nNumber of times smaller = {t2s} ÷ {t1s}\nNumber of times smaller = {xA}",
    "key_terms": [
     "rate of change of momentum",
     "force"
@@ -46404,7 +46402,7 @@
     },
     {
      "t": "A smaller force acts on the head, so there is less injury.",
-     "why": "Force = change in momentum ÷ time taken."
+     "why": "Force = change in momentum ÷ time."
     }
    ],
    "feedback": "The head's change in momentum is the same either way. The airbag makes the time taken longer, so the momentum changes at a lower rate and the force on the head is smaller.",
@@ -46653,7 +46651,7 @@
      "ans": "750"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time taken. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {v}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {t}\nF = {ans} N",
+   "feedback": "Force = change in momentum ÷ time. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {v}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {t}\nF = {ans} N",
    "key_terms": [
     "force",
     "change in momentum",
@@ -46777,7 +46775,7 @@
      "ans": "6000"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time taken. The speed changes from {u} m/s to {v} m/s, by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {t}\nF = {ans} N",
+   "feedback": "Force = change in momentum ÷ time. The speed changes from {u} m/s to {v} m/s, by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {t}\nF = {ans} N",
    "key_terms": [
     "force",
     "change in momentum",
@@ -46903,7 +46901,7 @@
      "ans": "5400"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time taken. Change ms to s first: {tr} ms is {ts_} s. The speed changes by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {ts_}\nF = {ans} N",
+   "feedback": "Force = change in momentum ÷ time. Change ms to s first: {tr} ms is {ts_} s. The speed changes by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {ts_}\nF = {ans} N",
    "key_terms": [
     "force",
     "change in momentum",
@@ -47040,7 +47038,7 @@
      "cv": ""
     }
    ],
-   "feedback": "Force = change in momentum ÷ time taken. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
+   "feedback": "Force = change in momentum ÷ time. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
    "key_terms": [
     "force",
     "change in momentum",
@@ -47175,7 +47173,7 @@
      "cv": "2.5 kN is 2500 N. "
     }
    ],
-   "feedback": "Force = change in momentum ÷ time taken. Change kN to N first: {cv}It comes to rest, so the size of the change in momentum is m × u.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
+   "feedback": "Force = change in momentum ÷ time. Change kN to N first: {cv}It comes to rest, so the size of the change in momentum is m × u.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
    "key_terms": [
     "force",
     "change in momentum",
@@ -47311,7 +47309,7 @@
      "cv": "7 kN is 7000 N. "
     }
    ],
-   "feedback": "Force = change in momentum ÷ time taken, with the force in N. {cv}The speed changes by {dv} m/s, so the size of the change in momentum is m × {dv}.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {tS} s\n= {ans} ms\n1 s is 1000 ms.",
+   "feedback": "Force = change in momentum ÷ time. Use the force in N. {cv}The speed changes by {dv} m/s, so the size of the change in momentum is m × {dv}.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {tS} s\n= {ans} ms\n1 s is 1000 ms.",
    "key_terms": [
     "force",
     "change in momentum",
@@ -47423,7 +47421,7 @@
      "ans": "300"
     }
    ],
-   "feedback": "The direction reverses, so the speeds add: the size of the change in velocity is {u} + {v}, not {u} − {v}.\nChange in velocity = {u} + {v}\nChange in velocity = {dvv} m/s\nChange in momentum = {m} × {dvv}\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time taken, with the time in s: {tms} ms is {tS} s.\nF = change in momentum ÷ t\nF = {dp} ÷ {tS}\nF = {ans} N",
+   "feedback": "The direction reverses, so the speeds add: the size of the change in velocity is {u} + {v}, not {u} − {v}.\nChange in velocity = {u} + {v}\nChange in velocity = {dvv} m/s\nChange in momentum = {m} × {dvv}\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. The time must be in s: {tms} ms is {tS} s.\nF = change in momentum ÷ t\nF = {dp} ÷ {tS}\nF = {ans} N",
    "key_terms": [
     "force",
     "change in momentum",
@@ -47666,12 +47664,12 @@
       {
        "t": "It halves",
        "ok": false,
-       "why": "Both halve: (½ × change in momentum) ÷ (½ × time) gives the same force."
+       "why": "Both halve. Half the change in momentum ÷ half the time gives the same force."
       },
       {
        "t": "It doubles",
        "ok": false,
-       "why": "Both halve: (½ × change in momentum) ÷ (½ × time) gives the same force."
+       "why": "Both halve. Half the change in momentum ÷ half the time gives the same force."
       }
      ]
     }
@@ -47719,7 +47717,7 @@
      {
       "t": "F = 4.8 × 0.006",
       "ok": false,
-      "why": "The time in s is right, but force = change in momentum ÷ time, not ×."
+      "why": "The time in s is right. Force = change in momentum ÷ time: divide, not multiply."
      },
      {
       "t": "F = 4.8 × 0.06",
@@ -47857,7 +47855,7 @@
      "answer": 1.5
     }
    ],
-   "feedback": "Force = change in momentum ÷ time, which is the gradient of a momentum-time graph.\nF = {p1} ÷ {t1}\nF = {answer} N\nAfter {t1} s the momentum is constant, so the resultant force is zero.",
+   "feedback": "Force = change in momentum ÷ time: the gradient of a momentum-time graph.\nF = {p1} ÷ {t1}\nF = {answer} N\nAfter {t1} s the momentum is constant, so the resultant force is zero.",
    "key_terms": [
     "force",
     "rate of change of momentum",
@@ -47973,7 +47971,7 @@
      ]
     }
    ],
-   "feedback": "Force = change in momentum ÷ time, so the force acts in the direction of the change in momentum. The ball's momentum goes from down to up, so the floor pushes it upwards.",
+   "feedback": "F = change in momentum ÷ time, so the force acts in the direction of the change in momentum. The ball's momentum goes from down to up, so the floor pushes it upwards.",
    "key_terms": [
     "force",
     "change in momentum",
@@ -48019,7 +48017,7 @@
      "why": "Force = mass × acceleration, and acceleration is itself the rate of change of velocity. Force is the rate of change of momentum."
     }
    ],
-   "feedback": "Force = change in momentum ÷ time taken. This is the rate of change of momentum.",
+   "feedback": "Force = change in momentum ÷ time. This is the rate of change of momentum.",
    "key_terms": [
     "force",
     "rate of change of momentum"
@@ -48679,7 +48677,7 @@
      {
       "t": "Momentum is conserved, so each ball gets the same push.",
       "ok": false,
-      "why": "Each ball has an external force on it from the foot, so its own momentum changes. Force = change in momentum ÷ time, and the basketball's change is bigger.",
+      "why": "Each ball has an external force on it from the foot, so its own momentum changes. F = change in momentum ÷ time, and the basketball's change is bigger.",
       "sup": "The same on both"
      },
      {
@@ -48776,7 +48774,7 @@
      {
       "t": "= (1200 × 5) − 20",
       "ok": false,
-      "why": "Both momenta need the mass: mv − mu = (1200 × 5) − (1200 × 20)."
+      "why": "Both momenta need the mass: 1200 × 5 and 1200 × 20."
      },
      {
       "t": "= (12 000 × 5) − 20",
@@ -48785,7 +48783,7 @@
      }
     ]
    },
-   "feedback": "Change in momentum = (1200 × 5) − (1200 × 20)\n= −18 000 kg m/s\nF = −18 000 ÷ 3\n= −6000 N\nThat is a force of 6000 N backwards.",
+   "feedback": "Change in momentum = mv − mu\n= (1200 × 5) − (1200 × 20)\n= −18 000 kg m/s\nF = −18 000 ÷ 3\n= −6000 N\nThat is a force of 6000 N backwards.",
    "key_terms": [
     "change in momentum",
     "force",
@@ -48981,7 +48979,7 @@
      }
     ]
    },
-   "feedback": "Force = change in momentum ÷ time taken. Q's velocity changes by 20 m/s and P's by 10 m/s, in the same 0.1 s, so the force on Q is twice the force on P.",
+   "feedback": "Force = change in momentum ÷ time. Q's velocity changes by 20 m/s and P's by 10 m/s, in the same 0.1 s, so the force on Q is twice the force on P.",
    "key_terms": [
     "momentum",
     "force",
@@ -51787,7 +51785,7 @@
      {
       "t": "Force on the astronaut = 300 ÷ 0.20",
       "ok": false,
-      "why": "Force is mass × acceleration, not mass ÷ acceleration. The force on the satellite is 300 × 0.20 = 60 N, and the astronaut feels the same."
+      "why": "Force is mass × acceleration: multiply, don't divide. The force on the satellite is 300 × 0.20 = 60 N, and the astronaut feels the same."
      },
      {
       "t": "Force on the astronaut = 375 ÷ 0.20",
@@ -52165,7 +52163,7 @@
      "xA": "42"
     }
    ],
-   "feedback": "Moment = force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
+   "feedback": "Moment\n= force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
    "key_terms": [
     "moment",
     "perpendicular distance"
@@ -52280,7 +52278,7 @@
      "xA": "68"
     }
    ],
-   "feedback": "{dcs} cm is {dm} m.\nMoment = force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
+   "feedback": "{dcs} cm is {dm} m.\nMoment\n= force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
    "key_terms": [
     "moment",
     "perpendicular distance"
@@ -52402,7 +52400,7 @@
      "xA": "200"
     }
    ],
-   "feedback": "First the weight.\nW = m × g\nW = {mks} × 10\nW = {Fs} N\n{dcs} cm is {dm} m.\nMoment = force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
+   "feedback": "First the weight.\nW = m × g\nW = {mks} × 10\nW = {Fs} N\n{dcs} cm is {dm} m.\nMoment\n= force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
    "key_terms": [
     "moment",
     "perpendicular distance"
@@ -52512,7 +52510,7 @@
      "xA": "80"
     }
    ],
-   "feedback": "Moment = force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
+   "feedback": "Moment\n= force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
    "key_terms": [
     "moment",
     "rearranging"
@@ -52621,7 +52619,7 @@
      "xA": "30"
     }
    ],
-   "feedback": "{xs} cm is {xm} m.\nMoment = force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
+   "feedback": "{xs} cm is {xm} m.\nMoment\n= force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
    "key_terms": [
     "moment",
     "rearranging"
@@ -52731,7 +52729,7 @@
      "xA": "55"
     }
    ],
-   "feedback": "Moment = force × perpendicular distance\n{Ms} = {xs} × distance\nDistance = {Ms} ÷ {xs}\nDistance = {dm} m\nThe moment is in N m, so this distance is in m. There are 100 cm in 1 m.\nDistance = {dm} × 100\nDistance = {xA} cm",
+   "feedback": "Moment\n= force × perpendicular distance\n{Ms} = {xs} × distance\nDistance = {Ms} ÷ {xs}\nDistance = {dm} m\nThe moment is in N m, so this distance is in m. There are 100 cm in 1 m.\nDistance = {dm} × 100\nDistance = {xA} cm",
    "key_terms": [
     "moment",
     "rearranging"
@@ -52825,7 +52823,7 @@
      "why": "That is distance ÷ force (0.80 ÷ 20). A moment is force × perpendicular distance, and the perpendicular distance is 0 m here, because the force points straight at the hinges."
     }
    ],
-   "feedback": "Moment = force × perpendicular distance from the pivot to the line of the force. A force pointing straight at the pivot has zero perpendicular distance, so no turning effect.",
+   "feedback": "The moment is the force × the perpendicular distance from the pivot to the line of the force. A force pointing straight at the pivot has zero perpendicular distance, so no turning effect.",
    "key_terms": [
     "moment",
     "perpendicular distance"
@@ -52877,7 +52875,7 @@
      "why": "The spanner's mass doesn't add to the moment she applies. Only her force and its perpendicular distance from the nut count."
     }
    ],
-   "feedback": "Moment = force × perpendicular distance from the pivot. Increase it with a bigger force, a longer handle, or by pushing at right angles (which makes the perpendicular distance as big as possible).",
+   "feedback": "The moment is the force × the perpendicular distance from the pivot. Increase it with a bigger force, a longer handle, or by pushing at right angles (which makes the perpendicular distance as big as possible).",
    "key_terms": [
     "moment",
     "perpendicular distance"
@@ -53078,7 +53076,7 @@
      }
     ]
    },
-   "feedback": "Moment = force × perpendicular distance from the pivot. A handle far from the hinges gives a bigger moment for the same push, so the door opens easily.",
+   "feedback": "The moment is the force × the perpendicular distance from the pivot. A handle far from the hinges gives a bigger moment for the same push, so the door opens easily.",
    "key_terms": [
     "moment",
     "pivot"
@@ -54093,7 +54091,7 @@
      "xA": "530"
     }
    ],
-   "feedback": "Children A and C both turn the seesaw the same way, so add their moments.\nW(B) × d(B) = (W(A) × d(A)) + (W(C) × d(C))\nW(B) × {dBs} = ({WAs} × {dAs}) + ({W2s} × {d2s})\nW(B) × {dBs} = {MA} + {MC}\nW(B) × {dBs} = {Mt}\nW(B) = {Mt} ÷ {dBs}\nW(B) = {xA} N",
+   "feedback": "Children A and C both turn the seesaw the same way, so B's moment equals their two moments added together.\nW(B) × {dBs} = ({WAs} × {dAs}) + ({W2s} × {d2s})\nW(B) × {dBs} = {MA} + {MC}\nW(B) × {dBs} = {Mt}\nW(B) = {Mt} ÷ {dBs}\nW(B) = {xA} N",
    "key_terms": [
     "principle of moments",
     "moment"
@@ -54893,7 +54891,7 @@
      "xA": "160"
     }
    ],
-   "feedback": "Take moments about P, so the force from P has no moment.\nF(Q) × beam length = load × distance from P\nF(Q) × {Ls} = {Ws} × {xm}\nF(Q) × {Ls} = {M}\nF(Q) = {M} ÷ {Ls}\nF(Q) = {xA} N",
+   "feedback": "Take moments about P, so the force from P has no moment.\nQ's moment about P equals the load's moment about P.\nF(Q) × {Ls} = {Ws} × {xm}\nF(Q) × {Ls} = {M}\nF(Q) = {M} ÷ {Ls}\nF(Q) = {xA} N",
    "key_terms": [
     "principle of moments",
     "support forces"
@@ -55021,7 +55019,7 @@
      "xA": "900"
     }
    ],
-   "feedback": "Take moments about Q, so the force from Q has no moment.\nLoad to Q = {Ls} − {xm}\nLoad to Q = {y} m\nF(P) × beam length = load × distance from Q\nF(P) × {Ls} = {Ws} × {y}\nF(P) × {Ls} = {M}\nF(P) = {M} ÷ {Ls}\nF(P) = {xA} N",
+   "feedback": "Take moments about Q, so the force from Q has no moment.\nLoad to Q = {Ls} − {xm}\nLoad to Q = {y} m\nP's moment about Q equals the load's moment about Q.\nF(P) × {Ls} = {Ws} × {y}\nF(P) × {Ls} = {M}\nF(P) = {M} ÷ {Ls}\nF(P) = {xA} N",
    "key_terms": [
     "principle of moments",
     "support forces"
@@ -55161,7 +55159,7 @@
      "xA": "240"
     }
    ],
-   "feedback": "First the box's weight.\nW = m × g\nW = {mks} × 10\nW = {Ws} N\n{xcs} cm is {xm} m. Take moments about P, so the force from P has no moment.\nF(Q) × beam length = load × distance from P\nF(Q) × {Ls} = {Ws} × {xm}\nF(Q) × {Ls} = {M}\nF(Q) = {M} ÷ {Ls}\nF(Q) = {xA} N",
+   "feedback": "First the box's weight.\nW = m × g\nW = {mks} × 10\nW = {Ws} N\n{xcs} cm is {xm} m. Take moments about P, so the force from P has no moment.\nQ's moment about P equals the load's moment about P.\nF(Q) × {Ls} = {Ws} × {xm}\nF(Q) × {Ls} = {M}\nF(Q) = {M} ÷ {Ls}\nF(Q) = {xA} N",
    "key_terms": [
     "principle of moments",
     "support forces"
@@ -55198,7 +55196,7 @@
     {
      "t": "The force is inversely proportional to the load's distance from P.",
      "ok": false,
-     "why": "Inverse proportion never reaches zero. Taking moments about Q, P's force × 4.0 m = weight × the load's distance from Q, so P's force falls by the same amount for each metre and is zero at Q."
+     "why": "Inverse proportion never reaches zero. Taking moments about Q, P's force × 4.0 m equals the weight × the load's distance from Q, so P's force falls by the same amount for each metre and is zero at Q."
     },
     {
      "t": "The force decreases more and more slowly as the load moves.",
@@ -55211,7 +55209,7 @@
      "why": "Halving each time would never reach zero. P's force is proportional to the load's distance from Q, so it falls by the same amount, a quarter of the weight, for each 1.0 m."
     }
    ],
-   "feedback": "Taking moments about Q: force from P × 4.0 m = weight × the load's distance from Q. That distance falls at a steady rate, so P's force falls at a steady rate too, from the whole weight at P to zero at Q.",
+   "feedback": "Taking moments about Q: P's force × 4.0 m equals the weight × the load's distance from Q. That distance falls at a steady rate, so P's force falls at a steady rate too, from the whole weight at P to zero at Q.",
    "key_terms": [
     "support forces",
     "principle of moments"
@@ -55374,7 +55372,7 @@
      {
       "t": "About P, Q is 5.0 m away and the box only 1.0 m, so Q must push harder.",
       "ok": false,
-      "why": "About P, Q's force × 5.0 m = the box's weight × 1.0 m, so Q takes only one-fifth of the weight. Q pushes less, not more.",
+      "why": "About P, Q's force × 5.0 m equals the box's weight × 1.0 m, so Q takes only one-fifth of the weight. Q pushes less, not more.",
       "sup": "Support Q"
      },
      {

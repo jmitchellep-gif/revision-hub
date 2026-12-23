@@ -325,6 +325,7 @@
    "unit": {
     "show": ""
    },
+   "plus": true,
    "variants": [
     {
      "p": 11,
@@ -508,7 +509,7 @@
      "xA": "21"
     }
    ],
-   "feedback": "Neutrons = mass number − atomic number.\nneutrons = {A} − {Z}\nneutrons = {xA}",
+   "feedback": "The number of neutrons is the mass number minus the atomic number.\nneutrons = {A} − {Z}\nneutrons = {xA}",
    "tests": {
     "wrong_from": [
      "A+Z",
@@ -567,7 +568,7 @@
      "xA": "56"
     }
    ],
-   "feedback": "Neutrons = mass number − atomic number.\nneutrons = {A} − {Z}\nneutrons = {xA}",
+   "feedback": "The number of neutrons is the mass number minus the atomic number.\nneutrons = {A} − {Z}\nneutrons = {xA}",
    "tests": {
     "wrong_from": [
      "A+Z",
@@ -640,7 +641,7 @@
      "xA": "145"
     }
    ],
-   "feedback": "Neutrons = mass number − atomic number.\nneutrons = {A} − {Z}\nneutrons = {xA}",
+   "feedback": "The number of neutrons is the mass number minus the atomic number.\nneutrons = {A} − {Z}\nneutrons = {xA}",
    "tests": {
     "wrong_from": [
      "A+Z",
@@ -1711,7 +1712,7 @@
      "mass"
     ]
    },
-   "feedback": "Mass number (nucleon number) = protons + neutrons.",
+   "feedback": "Mass number (nucleon number) is protons + neutrons.",
    "key_terms": [
     "mass number",
     "nucleon"
@@ -6675,7 +6676,7 @@
      "xA": "167"
     }
    ],
-   "feedback": "Corrected count rate = reading − background, with both in counts per minute.\ncorrected count rate = {R} − {B}\ncorrected count rate = {xA} counts per minute",
+   "feedback": "Corrected count rate = reading − background. Both must be in counts per minute.\ncorrected count rate = {R} − {B}\ncorrected count rate = {xA} counts per minute",
    "key_terms": [
     "background radiation",
     "count rate"
@@ -6735,7 +6736,7 @@
      "xA": "190"
     }
    ],
-   "feedback": "Corrected count rate = reading − background, with both in counts per minute. First find the background rate: counts ÷ time in minutes.\nbackground = {Bn} ÷ 5\nbackground = {xB} counts per minute\ncorrected count rate = {R} − {xB}\ncorrected count rate = {xA} counts per minute",
+   "feedback": "Corrected count rate = reading − background. Both must be in counts per minute. First find the background rate: counts ÷ time in minutes.\nbackground = {Bn} ÷ 5\nbackground = {xB} counts per minute\ncorrected count rate = {R} − {xB}\ncorrected count rate = {xA} counts per minute",
    "key_terms": [
     "background radiation",
     "count rate"
@@ -6795,7 +6796,7 @@
      "xA": "335"
     }
    ],
-   "feedback": "Corrected count rate = reading − background, with both in counts per minute. Counts per second × 60 gives counts per minute.\nbackground = {Bs} × 60\nbackground = {xB} counts per minute\ncorrected count rate = {R} − {xB}\ncorrected count rate = {xA} counts per minute",
+   "feedback": "Corrected count rate = reading − background. Both must be in counts per minute. Counts per second × 60 gives counts per minute.\nbackground = {Bs} × 60\nbackground = {xB} counts per minute\ncorrected count rate = {R} − {xB}\ncorrected count rate = {xA} counts per minute",
    "key_terms": [
     "background radiation",
     "count rate"
@@ -8157,7 +8158,7 @@
      ]
     }
    ],
-   "feedback": "Alpha decay: mass number − 4, atomic number − 2.",
+   "feedback": "Alpha decay: mass number − 4; atomic number − 2.",
    "key_terms": [
     "alpha decay",
     "mass number",
@@ -8745,7 +8746,7 @@
      "xA": "132"
     }
    ],
-   "feedback": "An alpha particle takes 4 off the mass number and 2 off the atomic number. Neutrons = mass number − atomic number.\nnew mass number = {A} − 4\nnew mass number = {xm}\nnew atomic number = {Z} − 2\nnew atomic number = {xz}\nneutrons = {xm} − {xz}\nneutrons = {xA}",
+   "feedback": "An alpha particle takes 4 off the mass number and 2 off the atomic number. The number of neutrons is the mass number minus the atomic number.\nnew mass number = {A} − 4\nnew mass number = {xm}\nnew atomic number = {Z} − 2\nnew atomic number = {xz}\nneutrons = {xm} − {xz}\nneutrons = {xA}",
    "key_terms": [
     "alpha decay",
     "neutron"
@@ -8850,7 +8851,7 @@
      "why": "Beta leaves the mass number the same, and four of them raise the atomic number by 4."
     }
    ],
-   "feedback": "Alpha: mass number − 4, atomic number − 2. Beta: atomic number + 1. Neutron: mass number − 1. One alpha and two betas, or four neutrons, give mass number − 4 with the atomic number back where it started.",
+   "feedback": "Alpha: mass number − 4; atomic number − 2. Beta: atomic number + 1. Neutron: mass number − 1. One alpha and two betas, or four neutrons, give mass number − 4 with the atomic number back where it started.",
    "key_terms": [
     "alpha decay",
     "beta decay",
@@ -9796,7 +9797,7 @@
    "spec": "P7.8",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A student checks whether [[226|88|Ra]] → [[222|86|Rn]] + [[4|2|α]] balances.",
+   "stem": "Spot the error. A student checks that this equation balances: [[226|88|Ra]] → [[222|86|Rn]] + [[4|2|α]].",
    "lines": [
     "Mass numbers: 226 = 222 + 4",
     "Atomic numbers: 88 = 86 + 4",
@@ -10386,7 +10387,7 @@
      ]
     }
    ],
-   "feedback": "Work backwards: the nucleus that decayed = the new nucleus + the particle. Alpha: add 4 to the mass number and 2 to the atomic number. Beta: the mass number is the same and the atomic number is 1 less.",
+   "feedback": "Work backwards: the new nucleus and the particle together make the nucleus that decayed. Alpha: add 4 to the mass number and 2 to the atomic number. Beta: the mass number is the same and the atomic number is 1 less.",
    "key_terms": [
     "nuclear equation",
     "alpha decay",
@@ -10620,34 +10621,34 @@
    "level": 3,
    "stem": "Spot the error. A student works out how many alpha and beta particles are emitted as [[238|92|U]] decays to [[226|88|Ra]].",
    "lines": [
-    "Mass number falls by 238 − 226 = 12",
-    "Number of alpha particles = 12 ÷ 4",
+    "Fall in mass number = 238 − 226 = 12",
+    "Alphas = 12 ÷ 4",
     "= 3",
-    "Atomic number after the alphas = 92 − (3 × 4)",
+    "Z after alphas = 92 − (3 × 4)",
     "= 80",
-    "Radium is 88, and 88 − 80 = 8, so 8 beta particles"
+    "Betas = 88 − 80 = 8"
    ],
    "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Atomic number after the alphas = 92 − (3 × 2)",
+      "t": "Z after alphas = 92 − (3 × 2)",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Atomic number after the alphas = 92 + (3 × 2)",
+      "t": "Z after alphas = 92 + (3 × 2)",
       "ok": false,
       "why": "Each alpha particle carries 2 protons away, so the atomic number goes down, not up."
      },
      {
-      "t": "Atomic number after the alphas = 92 − 2",
+      "t": "Z after alphas = 92 − 2",
       "ok": false,
       "why": "That allows for only one alpha particle. There are 3, each taking 2 off: 92 − (3 × 2)."
      },
      {
-      "t": "Atomic number after the alphas = 92 + 2",
+      "t": "Z after alphas = 92 + 2",
       "ok": false,
       "why": "Two things are wrong: there are 3 alpha particles, not 1, and each lowers the atomic number by 2: 92 − (3 × 2) = 86."
      }
@@ -10680,7 +10681,7 @@
    "level": 2,
    "stem": "Spot the error. A student finds how many neutrons are released when uranium-235 absorbs a neutron and splits into caesium-140 and rubidium-93.",
    "lines": [
-    "Uranium-235 + 1 neutron → caesium-140 + rubidium-93 + x neutrons",
+    "[[235|92|U]] + [[1|0|n]] → [[140|55|Cs]] + [[93|37|Rb]] + x [[1|0|n]]",
     "Atomic numbers: 92 + 0 = 55 + 37, so they balance",
     "Mass numbers: 235 = 140 + 93 + x",
     "So x = 2"
@@ -12462,7 +12463,7 @@
      "t": 12,
      "answer": 100,
      "xn": 4,
-     "chain": "1600 → 800 → 400 → 200 → 100 Bq",
+     "chain": "1600 → 800 → 400 → 200\n→ 100 Bq",
      "xA": "100"
     },
     {
@@ -12472,7 +12473,7 @@
      "t": 80,
      "answer": 400,
      "xn": 4,
-     "chain": "6400 → 3200 → 1600 → 800 → 400 Bq",
+     "chain": "6400 → 3200 → 1600 → 800\n→ 400 Bq",
      "xA": "400"
     },
     {
@@ -12482,7 +12483,7 @@
      "t": 8,
      "answer": 75,
      "xn": 4,
-     "chain": "1200 → 600 → 300 → 150 → 75 Bq",
+     "chain": "1200 → 600 → 300 → 150\n→ 75 Bq",
      "xA": "75"
     }
    ],
@@ -12763,7 +12764,7 @@
      "ukey": "min",
      "answer": 15,
      "xn": 4,
-     "chain": "4800 → 2400 → 1200 → 600 → 300 Bq",
+     "chain": "4800 → 2400 → 1200 → 600\n→ 300 Bq",
      "xA": "15"
     },
     {
@@ -12774,7 +12775,7 @@
      "ukey": "d",
      "answer": 3,
      "xn": 4,
-     "chain": "6400 → 3200 → 1600 → 800 → 400 Bq",
+     "chain": "6400 → 3200 → 1600 → 800\n→ 400 Bq",
      "xA": "3"
     },
     {
@@ -13023,7 +13024,7 @@
      "answer": 125,
      "xC": "1600",
      "xn": 4,
-     "chain": "1600 → 800 → 400 → 200 → 100 counts per minute",
+     "chain": "1600 → 800 → 400 → 200\n→ 100 counts per minute",
      "xCn": "100",
      "xA": "125"
     },
@@ -13098,7 +13099,7 @@
      "t": 552,
      "answer": 200,
      "xn": 4,
-     "chain": "3200 → 1600 → 800 → 400 → 200 Bq",
+     "chain": "3200 → 1600 → 800 → 400\n→ 200 Bq",
      "xA": "200"
     },
     {
@@ -13241,35 +13242,35 @@
      "A0": 9600,
      "A1": 300,
      "answer": 5,
-     "chain": "9600 → 4800 → 2400 → 1200 → 600 → 300 Bq",
+     "chain": "9600 → 4800 → 2400 → 1200\n→ 600 → 300 Bq",
      "xA": "5"
     },
     {
      "A0": 6400,
      "A1": 400,
      "answer": 4,
-     "chain": "6400 → 3200 → 1600 → 800 → 400 Bq",
+     "chain": "6400 → 3200 → 1600 → 800\n→ 400 Bq",
      "xA": "4"
     },
     {
      "A0": 4800,
      "A1": 300,
      "answer": 4,
-     "chain": "4800 → 2400 → 1200 → 600 → 300 Bq",
+     "chain": "4800 → 2400 → 1200 → 600\n→ 300 Bq",
      "xA": "4"
     },
     {
      "A0": 1600,
      "A1": 100,
      "answer": 4,
-     "chain": "1600 → 800 → 400 → 200 → 100 Bq",
+     "chain": "1600 → 800 → 400 → 200\n→ 100 Bq",
      "xA": "4"
     },
     {
      "A0": 9600,
      "A1": 600,
      "answer": 4,
-     "chain": "9600 → 4800 → 2400 → 1200 → 600 Bq",
+     "chain": "9600 → 4800 → 2400 → 1200\n→ 600 Bq",
      "xA": "4"
     }
    ],
@@ -13528,7 +13529,7 @@
    "stem": "Spot the error. A counter reads 460 counts per minute near a source. The background count rate is 30 counts per minute. The half-life is 2 hours. A student predicts the reading after 2 hours.",
    "lines": [
     "One half-life passes in 2 hours.",
-    "After 2 hours the reading = 460 ÷ 2",
+    "Reading after 2 hours = 460 ÷ 2",
     "= 230 counts per minute"
    ],
    "wrong": 1,
@@ -13539,22 +13540,22 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "After 2 hours the reading = ((460 − 30) ÷ 2) + 30",
+      "t": "Reading after 2 hours = ((460 − 30) ÷ 2) + 30",
       "ok": true,
       "why": ""
      },
      {
-      "t": "After 2 hours the reading = (460 ÷ 2) − 30 + 30",
+      "t": "Reading after 2 hours = (460 ÷ 2) − 30 + 30",
       "ok": false,
       "why": "Taking 30 off and adding it straight back changes nothing: this still halves the background. Take the 30 off before halving, then add it back."
      },
      {
-      "t": "After 2 hours the reading = (460 − 30) ÷ 2",
+      "t": "Reading after 2 hours = (460 − 30) ÷ 2",
       "ok": false,
       "why": "That is the source's part only (215). The counter still picks up the background, so add the 30 back on."
      },
      {
-      "t": "After 2 hours the reading = (460 ÷ 2) − 30",
+      "t": "Reading after 2 hours = (460 ÷ 2) − 30",
       "ok": false,
       "why": "That halves the background as well, then takes it off. Take the 30 off before halving, then add it back: ((460 − 30) ÷ 2) + 30 = 245."
      }
@@ -18223,30 +18224,30 @@
    "spec": "P7.18",
    "type": "mcq",
    "level": 3,
-   "stem": "Which shows the energy transfers in a nuclear power station?",
+   "stem": "Which lists, in order, the energy transfers in a nuclear power station?",
    "options": [
     {
-     "t": "nuclear → thermal → kinetic → electrical",
+     "t": "nuclear, thermal, kinetic, electrical",
      "ok": true,
      "why": ""
     },
     {
-     "t": "chemical → thermal → kinetic → electrical",
+     "t": "chemical, thermal, kinetic, electrical",
      "ok": false,
      "why": "That is a coal or gas station. Uranium's energy is in its nuclear store."
     },
     {
-     "t": "nuclear → thermal → electrical → kinetic",
+     "t": "nuclear, thermal, electrical, kinetic",
      "ok": false,
      "why": "The turbine's kinetic store comes before the electrical output of the generator."
     },
     {
-     "t": "chemical → thermal → electrical → kinetic",
+     "t": "chemical, thermal, electrical, kinetic",
      "ok": false,
      "why": "Uranium's energy is in its nuclear store, not a chemical store. And the spinning turbine (kinetic) drives the generator (electrical), so kinetic comes first."
     }
    ],
-   "feedback": "Nuclear store of the fuel → thermal store of the core and water (the fast fission products heat it) → kinetic store of the turbine → electrical (generator).",
+   "feedback": "Nuclear store of the fuel → thermal store of the core and water (the fast fission products heat it) → kinetic store of the turbine. The generator then transfers the energy electrically.",
    "key_terms": [
     "fission",
     "energy store"
@@ -19052,7 +19053,7 @@
      "xA": "50"
     }
    ],
-   "feedback": "Neutrons released = neutrons per fission × number of fissions.\nneutrons = {k} × {n}\nneutrons = {xA}",
+   "feedback": "Multiply the neutrons per fission by the number of fissions.\nneutrons = {k} × {n}\nneutrons = {xA}",
    "key_terms": [
     "fission",
     "neutron"
@@ -19545,7 +19546,7 @@
     "fix",
     "practice"
    ],
-   "stem": "Spot the error. A student finds how many neutrons are released: [[235|92|U]] + [[1|0|n]] → [[144|56|Ba]] + [[89|36|Kr]] + neutrons.",
+   "stem": "Spot the error. A student finds x, the number of neutrons released: [[235|92|U]] + [[1|0|n]] → [[144|56|Ba]] + [[89|36|Kr]] + x [[1|0|n]].",
    "lines": [
     "Total mass number before = 235",
     "Total mass number of Ba and Kr = 144 + 89",

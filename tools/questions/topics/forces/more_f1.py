@@ -366,7 +366,7 @@ mcq("S8-23", "P1.17", 3,
      o("kg m/s", why="Acceleration is in m/s², not m/s, so kg × m/s² gives kg m/s²."),
      o("kg m²/s²", why="That is the unit of energy (the joule). Force = mass × acceleration, so the unit is kg × m/s², which is kg m/s²."),
      o("kg m²/s", why="That multiplies by an extra metre and divides by only one second. Force is mass × acceleration: kg × m/s² = kg m/s².")],
-    "Units follow the equation: force (N) = mass (kg) × acceleration (m/s²).\nSo 1 N = 1 kg m/s².",
+    "The unit comes from F = m × a.\nSo 1 N = 1 kg m/s².",
     ["newton", "acceleration", "mass"])
 
 cols("S8-24", "P1.17", 2,
@@ -416,7 +416,7 @@ multi("S8-28", "P1.17", 2,
        o("A heavier engine that gives the same driving force", why="More mass with the same force gives less acceleration: F = m × a."),
        o("A bigger fuel tank, filled right up", why="The extra fuel adds mass, so the same force gives less acceleration."),
        o("Starting from a higher speed", why="Speed isn't in F = m × a. If anything, more air resistance at a higher speed makes the resultant force, and so the acceleration, smaller.")],
-      "Resultant force = mass × acceleration. Less mass, or a bigger resultant force (less friction taken away from the driving force), gives a bigger acceleration.",
+      "Resultant force = m × a. Less mass, or a bigger resultant force (less friction taken away from the driving force), gives a bigger acceleration.",
       ["acceleration", "resultant force", "mass"])
 
 twotier("S8-29", "P1.17", 3,
@@ -430,7 +430,7 @@ twotier("S8-29", "P1.17", 3,
          o("Its speed increases, so its acceleration increases.", why="Speed and acceleration are different things. The acceleration depends on the resultant force, which is falling.", sup="It increases"),
          o("Air resistance adds to its weight as it speeds up.", why="Air resistance acts upwards, against the motion, so it takes away from the weight.", sup="It increases"),
          o("Its weight doesn't change, so neither does its acceleration.", why="The acceleration depends on the resultant force: weight − air resistance. That gets smaller.", sup="It stays the same")],
-        "Resultant force = weight − air resistance. The air resistance grows, so the resultant force falls.\nWith the same mass, F = m × a means the acceleration falls too.",
+        "The resultant force is weight − air resistance. The air resistance grows, so the resultant force falls.\nWith the same mass, F = m × a means the acceleration falls too.",
         ["resultant force", "acceleration", "air resistance"])
 
 mcq("S8-30", "P1.17", 2,
@@ -520,7 +520,7 @@ mcq("S9-27", "P1.18", 3,
     ["weight", "mass", "gravitational field strength"])
 
 mcq("S9-28", "P1.18", 1,
-    "A 5.0 kg mass weighs 8.0 N on the Moon. A student writes W = m × g, then 8.0 = 5.0 × g. What should the next line be?",
+    "A 5.0 kg mass weighs 8.0 N on the Moon. A student writes W = m × g. Then she writes 8.0 = 5.0 × g. What should the next line be?",
     [o("g = 8.0 ÷ 5.0", True),
      o("g = 5.0 ÷ 8.0", why="That is upside down. Dividing both sides of 8.0 = 5.0 × g by 5.0 leaves the 8.0 on top."),
      o("g = 8.0 × 5.0", why="g is multiplied by 5.0, so undo it by dividing by 5.0, not by multiplying again. 8.0 N × 5.0 kg would be in N kg, not N/kg.")],
@@ -643,8 +643,8 @@ _wk("S9-29",
 _wk("S3-32", "Read both lines at {T} s: car A has travelled {dA} m and car B {dB} m.\nDistance apart = {dA} − {dB}\nDistance apart = {xA} m")
 
 _wk("S3-36",
-    "The line passes through the origin. At 40 s the train has travelled {y40} m.\nAverage speed = distance moved ÷ time taken\nAverage speed = {y40} ÷ 40\n"
-    "Average speed = {sp} m/s\nThe speed stays the same for the whole {T} s.\nAverage speed = distance moved ÷ time taken\n{sp} = distance ÷ {T}\n"
+    "The line passes through the origin. At 40 s the train has travelled {y40} m.\nAverage speed = distance ÷ time\nAverage speed = {y40} ÷ 40\n"
+    "Average speed = {sp} m/s\nThe speed stays the same for the whole {T} s.\nAverage speed = distance ÷ time\n{sp} = distance ÷ {T}\n"
     "Distance = {sp} × {T}\nDistance = {xA} m",
     lambda v: {"sp": _wn(v["y40"] / 40)})
 

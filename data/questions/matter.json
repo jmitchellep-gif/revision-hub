@@ -207,12 +207,12 @@
     {
      "t": "volume = density ÷ mass",
      "ok": false,
-     "why": "Rearranging density = mass ÷ volume gives volume as mass ÷ density: mass goes on top."
+     "why": "Density = mass ÷ volume. Rearranged, it gives volume as mass ÷ density: mass goes on top."
     },
     {
      "t": "mass = volume ÷ density",
      "ok": false,
-     "why": "Rearranging density = mass ÷ volume gives mass as density × volume, not a divide."
+     "why": "Density = mass ÷ volume. Rearranged, it gives mass as density × volume, not a divide."
     }
    ],
    "feedback": "Density = mass ÷ volume\nρ = m ÷ V\nIt is the mass of each cubic metre (or cubic centimetre) of a material.",
@@ -3021,7 +3021,7 @@
      "ans": "0.0015"
     }
    ],
-   "feedback": "First find the volume of the foil.\nρ = m ÷ V\n2.7 = {m} ÷ V\nV = {m} ÷ 2.7\nV = {vol} cm³\nThe foil is a very thin box, so its volume = length × width × thickness.\n{vol} = {l} × {w} × t\n{vol} = {lw} × t\nt = {vol} ÷ {lw}\nt = {ans} cm",
+   "feedback": "First find the volume of the foil.\nρ = m ÷ V\n2.7 = {m} ÷ V\nV = {m} ÷ 2.7\nV = {vol} cm³\nThe foil is a very thin box, so its volume is its length × width × thickness.\n{vol} = {l} × {w} × t\n{vol} = {lw} × t\nt = {vol} ÷ {lw}\nt = {ans} cm",
    "key_terms": [
     "density",
     "volume"
@@ -3078,7 +3078,7 @@
      {
       "t": "= 100 ÷ 540",
       "ok": false,
-      "why": "Two slips: density = mass ÷ volume, not volume ÷ mass, and one half has a mass of 270 g, not 540 g."
+      "why": "Two slips. Density = mass ÷ volume, not the other way up. Also, one half has a mass of 270 g, not 540 g."
      }
     ]
    },
@@ -3450,7 +3450,7 @@
      {
       "t": "V = 2 × 5.0 × 4.0 × 2.5",
       "ok": false,
-      "why": "The 2 × comes from surface area, where each face appears twice. The volume of a box is just length × width × height = 5.0 × 4.0 × 2.5."
+      "why": "The 2 × comes from surface area, where each face appears twice. The volume of a box is just length × width × height: 5.0 × 4.0 × 2.5."
      },
      {
       "t": "V = 5.0 × 4.0",
@@ -3567,7 +3567,7 @@
     {
      "t": "The mass of a material times its volume",
      "ok": false,
-     "why": "Density is mass ÷ volume, not mass × volume: it is the mass per unit volume."
+     "why": "Density is mass ÷ volume: the mass per unit volume. It is not mass × volume."
     }
    ],
    "feedback": "Density is the mass of a material per unit volume: density = mass ÷ volume. It is measured in kg/m³ or g/cm³. Weight is a force, so it doesn't belong in the definition.",
@@ -4004,7 +4004,7 @@
      ]
     }
    ],
-   "feedback": "Mass: balance. Volume of an irregular solid or a liquid: measuring cylinder. Lengths of a regular solid: ruler, then volume = length × width × height.",
+   "feedback": "Mass: balance. Volume of an irregular solid or a liquid: measuring cylinder. Lengths of a regular solid: ruler. Volume = length × width × height.",
    "key_terms": [
     "balance",
     "measuring cylinder",
@@ -4941,7 +4941,7 @@
      "why": "Adding lengths gives a length, not a volume, and an irregular stone has no single length, width or height. Use water in a measuring cylinder."
     }
    ],
-   "feedback": "An irregular solid pushes aside its own volume of water. Read the measuring cylinder before and after lowering the stone in: volume = final level − starting level.",
+   "feedback": "An irregular solid pushes aside its own volume of water. Read the measuring cylinder before and after lowering the stone in. The stone's volume is the rise in the water level.",
    "key_terms": [
     "displacement",
     "measuring cylinder",
@@ -5646,7 +5646,7 @@
      }
     ]
    },
-   "feedback": "A cube's volume is side cubed: side × side × side (for a cuboid, length × width × height), not side × 3.",
+   "feedback": "A cube's volume is side cubed: side × side × side, not side × 3. (For a cuboid, it is length × width × height.)",
    "key_terms": [
     "volume",
     "regular solid"
@@ -6280,29 +6280,29 @@
     "Put an empty measuring cylinder on a balance and record its mass.",
     "Pour in some liquid and read its volume at eye level, at the bottom of the meniscus.",
     "Record the new mass shown on the balance.",
-    "Density = new mass ÷ volume of liquid"
+    "Density = new mass ÷ volume"
    ],
    "wrong": 3,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Density = (new mass − empty mass) ÷ volume of liquid",
+      "t": "Density = (new − empty) ÷ volume",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Density = (new mass + empty mass) ÷ volume of liquid",
+      "t": "Density = (new + empty) ÷ volume",
       "ok": false,
       "why": "Adding counts the cylinder twice. The liquid's mass is the new mass − the empty mass."
      },
      {
-      "t": "Density = volume of liquid ÷ (new mass − empty mass)",
+      "t": "Density = volume ÷ (new − empty)",
       "ok": false,
-      "why": "The liquid's mass is right, but density = mass ÷ volume, not volume ÷ mass."
+      "why": "The liquid's mass is right, but it is upside down: density = mass ÷ volume."
      },
      {
-      "t": "Density = volume of liquid ÷ (new mass + empty mass)",
+      "t": "Density = volume ÷ (new + empty)",
       "ok": false,
       "why": "Two slips: subtract the empty mass, and put the mass on top."
      }
@@ -6758,12 +6758,12 @@
     {
      "t": "area = pressure ÷ force",
      "ok": false,
-     "why": "Rearranging pressure = force ÷ area gives area as force ÷ pressure: force goes on top."
+     "why": "Pressure = force ÷ area. Rearranged, it gives area as force ÷ pressure: force goes on top."
     },
     {
      "t": "force = area ÷ pressure",
      "ok": false,
-     "why": "Rearranging pressure = force ÷ area gives force as pressure × area, not a divide."
+     "why": "Pressure = force ÷ area. Rearranged, it gives force as pressure × area, not a divide."
     }
    ],
    "feedback": "Pressure = force ÷ area\np = F ÷ A\nIt is the force acting on each square metre.",
@@ -10300,7 +10300,7 @@
      "ans": "6300"
     }
    ],
-   "feedback": "Pressure difference = height × density × gravitational field strength. Use the depth in metres. The answer comes out in pascals (Pa).\np = h × ρ × g\np = {h0} × {rhos} × 10\np = {ans} Pa",
+   "feedback": "p is the pressure difference, h the depth in metres, ρ the density and g the gravitational field strength. The answer comes out in pascals (Pa).\np = h × ρ × g\np = {h0} × {rhos} × 10\np = {ans} Pa",
    "key_terms": [
     "pressure difference",
     "density",
@@ -11504,12 +11504,12 @@
     {
      "t": "Greatest in the tank",
      "ok": false,
-     "why": "The tank holds the most water, but the extra water is spread over a bigger base. Pressure difference = h × ρ × g depends only on depth, density and g."
+     "why": "The tank holds the most water, but the extra water is spread over a bigger base. Pressure difference = h × ρ × g. It depends only on depth, density and g."
     },
     {
      "t": "Equal in the tank and vase, least in the tube",
      "ok": false,
-     "why": "The tube holds the least water, but the amount doesn't matter. Pressure difference = h × ρ × g depends only on depth, density and g, which are the same in all three."
+     "why": "The tube holds the least water, but the amount doesn't matter. Pressure difference = h × ρ × g. It depends only on depth, density and g, which are the same in all three."
     },
     {
      "t": "Greatest in the vase",
@@ -11587,7 +11587,7 @@
      }
     ]
    },
-   "feedback": "Pressure difference = h × ρ × g, so the water pressure increases with depth. The bottom of the dam has the greatest depth of water above it, so it needs the thickest wall. Thinking the water's density changes with depth is a common exam mistake.",
+   "feedback": "Pressure difference = h × ρ × g: the water pressure increases with depth. The bottom of the dam has the greatest depth of water above it, so it needs the thickest wall. Thinking the water's density changes with depth is a common exam mistake.",
    "key_terms": [
     "pressure difference",
     "depth"
@@ -11620,7 +11620,7 @@
       {
        "t": "30 kPa",
        "ok": false,
-       "why": "Pressure difference = h × ρ × g, so it increases with depth. Twice the depth gives twice the pressure difference."
+       "why": "Pressure difference = h × ρ × g: it increases with depth. Twice the depth gives twice the pressure difference."
       },
       {
        "t": "15 kPa",
@@ -11718,7 +11718,7 @@
      }
     ]
    },
-   "feedback": "Pressure difference = h × ρ × g, so the pressure is greatest at the hole with the most water above it. Water squirts out of Z fastest.",
+   "feedback": "Pressure difference = h × ρ × g: the pressure is greatest at the hole with the most water above it. Water squirts out of Z fastest.",
    "key_terms": [
     "pressure difference",
     "depth"
@@ -12477,7 +12477,7 @@
      {
       "t": "p = h × ρ ÷ g",
       "ok": false,
-      "why": "g multiplies: pressure difference = height × density × gravitational field strength."
+      "why": "g multiplies: pressure difference = h × ρ × g."
      },
      {
       "t": "p = h × m ÷ g",
@@ -12486,7 +12486,7 @@
      }
     ]
    },
-   "feedback": "Pressure difference = height × density × gravitational field strength\np = h × ρ × g\n= 3.0 × 800 × 10\n= 24 000 Pa\nLeaving out g usually scores no marks.",
+   "feedback": "The missing factor is g, the gravitational field strength.\np = h × ρ × g\n= 3.0 × 800 × 10\n= 24 000 Pa\nLeaving out g usually scores no marks.",
    "key_terms": [
     "pressure difference",
     "gravitational field strength"
@@ -12810,7 +12810,7 @@
      "why": "The depth is the same, but the pressure difference also depends on the density of the liquid: p = h × ρ × g."
     }
    ],
-   "feedback": "Pressure difference = height × density × g. The depth and g are the same, but oil is less dense than water, so the pressure difference between the surface and the bottom is smaller.",
+   "feedback": "Pressure difference = h × ρ × g. The depth and g are the same, but oil is less dense than water, so the pressure difference between the surface and the bottom is smaller.",
    "key_terms": [
     "pressure difference",
     "density",
@@ -12835,7 +12835,7 @@
    "level": 2,
    "stem": "A garden pond and a narrow water butt both hold water 1.2 m deep. The pond holds far more water. A student compares the pressure difference between the surface and the bottom of each.",
    "lines": [
-    "The pond holds far more water, so more weight presses on each square metre of its bottom.",
+    "More water in the pond puts more weight on each m².",
     "The water in both is 1.2 m deep, and it has the same density in both.",
     "So the pressure difference is greater at the bottom of the pond."
    ],
@@ -12941,7 +12941,7 @@
      }
     ]
    },
-   "feedback": "Pressure difference = height × density × g. The depth and the density of the water are the same in both tanks, but g on the Moon is 1.6 N/kg instead of 10 N/kg. The water has less weight, so the pressure difference on the Moon is less than a sixth of the one on Earth.",
+   "feedback": "Pressure difference = h × ρ × g. The depth and the density of the water are the same in both tanks, but g on the Moon is 1.6 N/kg instead of 10 N/kg. The water has less weight, so the pressure difference on the Moon is less than a sixth of the one on Earth.",
    "key_terms": [
     "pressure difference",
     "gravitational field strength"
@@ -13298,7 +13298,7 @@
       {
        "t": "Total force × area of wall",
        "ok": false,
-       "why": "Pressure = force ÷ area, not force × area."
+       "why": "Pressure = force ÷ area. It is not force × area."
       },
       {
        "t": "Total hits ÷ area of wall",
@@ -14518,13 +14518,13 @@
     "area"
    ],
    "reject_why": {
-    "volume": "Pressure is force ÷ area, not force ÷ volume. The wall is a surface: use its area.",
+    "volume": "Pressure is force ÷ area. It is not force ÷ volume. The wall is a surface: use its area.",
     "mass": "Pressure is force ÷ area. Mass doesn't come into it.",
     "size": "Say which size: pressure = force ÷ area.",
     "length": "Pressure = force ÷ area: a length alone isn't enough.",
     "width": "Pressure = force ÷ area: a width alone isn't enough.",
     "height": "Pressure = force ÷ area: a height alone isn't enough.",
-    "perimeter": "Pressure = force ÷ area, not ÷ perimeter.",
+    "perimeter": "Pressure = force ÷ area. It is not force ÷ perimeter.",
     "thickness": "The wall's thickness doesn't matter. Pressure = force ÷ area.",
     "weight": "Pressure = force ÷ area. The weight of the wall doesn't come into it.",
     "time": "Pressure = force ÷ area. Dividing by time doesn't give a pressure.",
@@ -17506,7 +17506,7 @@
      "ans": "−73"
     }
    ],
-   "feedback": "Temperature in K = temperature in °C + 273, and temperature in °C = temperature in K − 273. A kelvin temperature is never negative.\nT = {xs} {op} 273\nT = {ans} {u}",
+   "feedback": "Temperature in K = temperature in °C + 273. Temperature in °C = temperature in K − 273. A kelvin temperature is never negative.\nT = {xs} {op} 273\nT = {ans} {u}",
    "key_terms": [
     "kelvin",
     "Celsius"
@@ -19434,7 +19434,7 @@
      }
     ]
    },
-   "feedback": "Heating a gas transfers energy to the kinetic energy stores of its molecules. Kinetic energy = ½ × mass × speed², and the mass of each molecule doesn't change, so more kinetic energy means a higher average speed.",
+   "feedback": "Heating a gas transfers energy to the kinetic energy stores of its molecules. The kinetic energy of a molecule is ½ × mass × speed². Its mass doesn't change, so more kinetic energy means a higher average speed.",
    "key_terms": [
     "kinetic energy",
     "average speed"
@@ -19733,7 +19733,7 @@
      }
     ]
    },
-   "feedback": "The kelvin temperature doubles, so the average kinetic energy of the molecules doubles. Kinetic energy = ½ × mass × speed², so for the same mass, doubling the kinetic energy raises the speed by less than double (about 1.4 times).",
+   "feedback": "The kelvin temperature doubles, so the average kinetic energy of the molecules doubles. Kinetic energy is ½ × mass × speed². For the same mass, doubling the kinetic energy raises the speed by less than double (about 1.4 times).",
    "key_terms": [
     "kinetic energy",
     "average speed",
@@ -22412,7 +22412,7 @@
     "= 300 K",
     "T₂ = 327 + 273",
     "= 600 K",
-    "New average kinetic energy = 6.2 × 10⁻²¹ × 300 ÷ 600",
+    "KE₂ = 6.2 × 10⁻²¹ × 300 ÷ 600",
     "= 3.1 × 10⁻²¹ J"
    ],
    "wrong": 4,
@@ -22420,28 +22420,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "New average kinetic energy = 6.2 × 10⁻²¹ × 600 ÷ 300",
+      "t": "KE₂ = 6.2 × 10⁻²¹ × 600 ÷ 300",
       "ok": true,
       "why": ""
      },
      {
-      "t": "New average kinetic energy = 6.2 × 10⁻²¹ × 327 ÷ 27",
+      "t": "KE₂ = 6.2 × 10⁻²¹ × 327 ÷ 27",
       "ok": false,
       "why": "The temperatures are already in kelvin on the lines above. Use them: 600 ÷ 300."
      },
      {
-      "t": "New average kinetic energy = 6.2 × 10⁻²¹ × (600 − 300)",
+      "t": "KE₂ = 6.2 × 10⁻²¹ × (600 − 300)",
       "ok": false,
       "why": "The energy is proportional to the kelvin temperature, so multiply by the ratio 600 ÷ 300, not by the rise in temperature."
      },
      {
-      "t": "New average kinetic energy = 6.2 × 10⁻²¹ × 300 × 600",
+      "t": "KE₂ = 6.2 × 10⁻²¹ × 300 × 600",
       "ok": false,
       "why": "The energy changes by the factor T₂ ÷ T₁, which is 600 ÷ 300 = 2."
      }
     ]
    },
-   "feedback": "The gas is hotter, so the energy must go up.\nNew energy = 6.2 × 10⁻²¹ × 600 ÷ 300\n= 1.24 × 10⁻²⁰ J\nAn answer smaller than the starting energy for a heated gas should look wrong.",
+   "feedback": "The gas is hotter, so the new average kinetic energy, KE₂, must go up.\nKE₂ = 6.2 × 10⁻²¹ × 600 ÷ 300\n= 1.24 × 10⁻²⁰ J\nAn answer smaller than the starting energy for a heated gas should look wrong.",
    "key_terms": [
     "kinetic energy",
     "kelvin"
@@ -24232,7 +24232,7 @@
      {
       "t": "T₂ = 100 × 150 ÷ 290",
       "ok": false,
-      "why": "Check the units: kPa × kPa ÷ K is not a temperature. From 100 ÷ 290 = 150 ÷ T₂, multiply 150 by 290, then divide by 100."
+      "why": "Check the units: kPa × kPa ÷ K is not a temperature. From 100 ÷ 290 = 150 ÷ T₂: multiply 150 by 290, then divide by 100."
      },
      {
       "t": "T₂ = 290 ÷ (100 × 150)",
@@ -25419,10 +25419,11 @@
     "= 100 000 Pa",
     "p₁V₁ = p₂V₂",
     "100 000 × 6.0 × 10⁻⁵ = p₂ × 2.0 × 10⁻⁵",
-    "p₂ = 100 000 × 6.0 × 10⁻⁵ ÷ (2.0 × 10⁻⁵)",
+    "6.0 = p₂ × 2.0 × 10⁻⁵",
+    "p₂ = 6.0 ÷ (2.0 × 10⁻⁵)",
     "p₂ = 3.0 × 10³ Pa"
    ],
-   "wrong": 5,
+   "wrong": 6,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -29682,7 +29683,7 @@
      "ans": "240 000"
     }
    ],
-   "feedback": "Change in thermal energy = mass × specific heat capacity × change in temperature, with m in kg.\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J",
+   "feedback": "ΔQ is the change in thermal energy, m the mass in kg, c the specific heat capacity and ΔT the change in temperature.\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J",
    "key_terms": [
     "specific heat capacity",
     "change in thermal energy"
@@ -29950,7 +29951,7 @@
      "ans": "160 000"
     }
    ],
-   "feedback": "Mass in kg (g ÷ 1000), and ΔT is the change: final temperature − starting temperature.\nm = {ms} ÷ 1000\nm = {kgs} kg\nΔT = {T2s} − {T1s}\nΔT = {dTs} °C\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J",
+   "feedback": "Mass in kg (g ÷ 1000), and ΔT is the change: final − starting temperature.\nm = {ms} ÷ 1000\nm = {kgs} kg\nΔT = {T2s} − {T1s}\nΔT = {dTs} °C\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J",
    "key_terms": [
     "specific heat capacity",
     "change in thermal energy"
@@ -31707,7 +31708,7 @@
    "stem": "A cup holds 0.25 kg of tea at 80 °C. A bath holds 100 kg of water at 40 °C. The room is at 20 °C. A student compares the energy in their thermal stores.",
    "lines": [
     "The tea is at a higher temperature than the bath water.",
-    "The hotter of two objects always has more energy in its thermal store.",
+    "The hotter object always has more thermal energy.",
     "So the tea's thermal store holds more energy than the bath water's.",
     "So as they cool to 20 °C, the tea gives out more energy."
    ],
@@ -32062,7 +32063,7 @@
      "wattmeter"
     ]
    },
-   "feedback": "A joulemeter reads the energy supplied in joules. Without one, measure the power (or voltage and current) and the time, then use power = energy transferred ÷ time to find the energy.",
+   "feedback": "A joulemeter reads the energy supplied in joules. Without one, measure the power (or voltage and current) and the time. The energy transferred is then power × time.",
    "key_terms": [
     "joulemeter",
     "practical"

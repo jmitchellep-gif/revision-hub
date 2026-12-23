@@ -119,14 +119,14 @@ order("S2-81", "P1.5", 1,
        ("Measure the distance from start to finish with a tape measure.", "This is the distance moved."),
        ("Time the car with a stopwatch as it rolls from start to finish.", "This is the time taken."),
        ("Repeat the run several more times.", "Repeats let her spot an odd result and take a mean."),
-       ("Divide the distance by the mean time.", "Average speed = distance moved ÷ time taken.")],
-      "Fix the distance first, measure it and the time, repeat, then work out average speed = distance moved ÷ time taken. She can measure the distance at any point before the last step.",
+       ("Divide the distance by the mean time.", "Average speed = distance ÷ time.")],
+      "Fix the distance first, measure it and the time, repeat, then work out average speed = distance ÷ time. She can measure the distance at any point before the last step.",
       ["average speed", "distance", "time"], accept=[[0, 1, 2, 3, 4], [0, 2, 1, 3, 4], [0, 2, 3, 1, 4]])
 K(ORDER, ["S2-20", "S2-21", "S2-24", "S2-27", "S2-63", "S2-64"])
 
 misc("S2-82", "P1.4", 2,
      "A car travels 3000 m at 30 m/s, then another 3000 m at 10 m/s. A student works out its average speed for the whole journey.",
-     ["Average speed = distance moved ÷ time taken",
+     ["Average speed = distance ÷ time",
       "The car's two speeds are 30 m/s and 10 m/s.",
       "Average speed = (30 + 10) ÷ 2",
       "= 20 m/s"], 2,
@@ -137,7 +137,7 @@ misc("S2-82", "P1.4", 2,
         why="It spends most of the time at 10 m/s, so the average is well below 30 m/s. Use total distance ÷ total time."),
       o("Not the mean of the speeds: use the last one, as it ends at that speed.",
         why="The average covers the whole journey, not just the end. Use total distance ÷ total time.")],
-     "The car spends 3000 ÷ 30 = 100 s on the first part but 3000 ÷ 10 = 300 s on the second, so the mean of the two speeds is too high.\nAverage speed = total distance ÷ total time\n= 6000 ÷ 400\n= 15 m/s",
+     "The car spends 3000 ÷ 30 = 100 s on the first part but 3000 ÷ 10 = 300 s on the second, so the mean of the two speeds is too high.\nUse total distance ÷ total time.\nAverage speed = 6000 ÷ 400\n= 15 m/s",
      ["average speed"], carried=[3])
 K(MISC, ["S2-05", "S2-08"])
 
@@ -150,7 +150,7 @@ twotier("S2-83", "P1.4", 2, "A cyclist rides 18 km in 1 hour. Her average speed 
          o("She must have stopped at least once to rest.", why="She may have, but she needn't have. She could simply have gone faster in some places and slower in others.", sup="No"),
          o("Average speed is her speed at every moment of the ride.", why="It is the total distance ÷ the total time. Her speed at any moment can be higher or lower.", sup="Yes"),
          o("A steady average means she never sped up or slowed down.", why="Any ride of 18 km in 1 hour has an average of 5 m/s, however much her speed changed on the way.", sup="Yes")],
-        "Average speed = distance moved ÷ time taken, for the whole ride. It tells you nothing about the speed at each moment.\n18 km = 18 000 m and 1 hour = 3600 s\nAverage speed = 18 000 ÷ 3600\n= 5 m/s",
+        "Average speed is for the whole ride: it tells you nothing about the speed at each moment.\n18 km = 18 000 m and 1 hour = 3600 s\nAverage speed = distance ÷ time\nAverage speed = 18 000 ÷ 3600\n= 5 m/s",
         ["average speed"])
 K(TWO, ["S2-05", "S2-08", "S2-82"])
 
@@ -254,7 +254,7 @@ twotier("S4-82", "P1.10", 3,
 K(TWO, ["S4-14", "S4-20", "S11-13", "S11-18"])
 
 multi("S4-83", "P1.10", 2,
-      "A car moving at 5 m/s accelerates at 2 m/s² over 50 m. A student finds its final speed with v² = u² + (2 × a × s), not a = (v − u) ÷ t. Which statements would score marks for explaining her choice? Choose all that apply.",
+      "A car moving at 5 m/s accelerates at 2 m/s² over 50 m. A student finds its final speed with v² = u² + (2 × a × s). She does not use a = (v − u) ÷ t. Which statements would score marks for explaining her choice? Choose all that apply.",
       [o("The distance is known, but the time is not.", True),
        o("This equation links speed, acceleration and distance.", True),
        o("a = (v − u) ÷ t works only for slowing down.",
@@ -587,8 +587,8 @@ order("S11-81", "P1.19", 1,
        ("The car carries on at the same speed while she reacts.", "This is the thinking distance."),
        ("Her foot presses the brake pedal.", "Braking starts here."),
        ("Friction between the brakes and wheels slows the car.", "This is the braking distance."),
-       ("The car comes to rest.", "Thinking distance + braking distance = stopping distance.")],
-      "Stopping distance = thinking distance + braking distance. The thinking distance is covered at full speed while the driver reacts; the braking distance is covered while the brakes slow the car.",
+       ("The car comes to rest.", "Together, the thinking and braking distances make the stopping distance.")],
+      "Stopping distance is the thinking distance plus the braking distance. The thinking distance is covered at full speed while the driver reacts; the braking distance is covered while the brakes slow the car.",
       ["stopping distance", "thinking distance", "braking distance"])
 K(ORDER, ["S11-01", "S11-02", "S11-03", "S11-25"])
 
@@ -627,14 +627,14 @@ K(TWO, ["S11-11", "S11-12", "S11-13", "S11-15", "S11-16", "S11-22", "S11-27", "S
 multi("S11-84", "P1.19", 2,
       "A student explains why a car's stopping distance is longer than its braking distance. Which statements would score marks? Choose all that apply.",
       [o("The car keeps moving while the driver reacts.", True),
-       o("Stopping distance = thinking distance + braking distance", True),
+       o("Stopping distance is the thinking distance plus the braking distance.", True),
        o("The brakes need time to warm up before they work.",
          why="Brakes work straight away. The extra distance is covered during the driver's reaction time."),
        o("The braking distance includes the reaction time.",
          why="The reaction time is part of the thinking distance, not the braking distance."),
        o("A faster car has a longer braking distance.",
          why="True, but it doesn't explain why stopping distance is longer than braking distance at any speed.")],
-      "The car travels the thinking distance while the driver reacts, then the braking distance once the brakes are on. Stopping distance = thinking distance + braking distance.",
+      "The car travels the thinking distance while the driver reacts, then the braking distance once the brakes are on. Stopping distance is the thinking distance plus the braking distance.",
       ["stopping distance", "thinking distance", "braking distance"])
 K(SCORE, ["S11-01", "S11-02", "S11-03", "S11-31", "S11-61", "S11-81"])
 
@@ -685,9 +685,9 @@ order("S12-83", "P1.22", 1,
       [("Measure the length of the spring with no masses on it.", "This is the original length."),
        ("Hang one 100 g mass on the spring and measure its length.", "The first reading with a load."),
        ("Add more masses one at a time, measuring the length after each.", "Equal steps give a good spread of readings."),
-       ("Take the original length away from each length.", "Extension = stretched length − original length."),
+       ("Take the original length away from each length.", "Extension is the stretched length minus the original length."),
        ("Plot a graph of extension against force.", "A straight line through the origin shows Hooke's law.")],
-      "Measure the original length first, then the length after each load. Extension = stretched length − original length. Plot extension against force.",
+      "Measure the original length first, then the length after each load. Extension is the stretched length minus the original length. Plot extension against force.",
       ["extension", "original length", "force-extension graph"])
 K(ORDER, ["S12-04", "S12-05", "S12-07", "S12-08", "S12-51", "S12-61", "S12-64", "S12-82"])
 
@@ -747,7 +747,7 @@ order("S67-81", "P1.26", 2,
        ("The driver's head keeps moving forwards into the airbag.", "Nothing has stopped the head yet."),
        ("The airbag squashes, so the head takes longer to stop.", "The bag gives way as the head pushes into it."),
        ("The head's momentum changes at a lower rate.", "The same change in momentum, over a longer time."),
-       ("A smaller force acts on the head, so there is less injury.", "Force = change in momentum ÷ time taken.")],
+       ("A smaller force acts on the head, so there is less injury.", "Force = change in momentum ÷ time.")],
       "The head's change in momentum is the same either way. The airbag makes the time taken longer, so the momentum changes at a lower rate and the force on the head is smaller.",
       ["momentum", "airbag", "force"])
 K(ORDER, ["S67-12", "S67-13", "S67-14", "S67-15", "S67-16", "S67-20", "S67-21", "S67-28", "S67-63"])
@@ -793,7 +793,7 @@ twotier("S67-84", "P1.28", 3,
          o("P loses all of its momentum, so its change is the biggest.", why="P's change is from 10 m/s to 0. Q's is from 10 m/s to −10 m/s: twice as much.", sup="Ball P"),
          o("Both hit at the same speed, so the change is the same.", why="What counts is the change in velocity: 10 m/s for P, 20 m/s for Q.", sup="The same on both"),
          o("A ball that bounces keeps its momentum, so less force acts.", why="Q's momentum reverses direction, which is a bigger change than stopping.", sup="Ball P")],
-        "Force = change in momentum ÷ time taken. Q's velocity changes by 20 m/s and P's by 10 m/s, in the same 0.1 s, so the force on Q is twice the force on P.",
+        "Force = change in momentum ÷ time. Q's velocity changes by 20 m/s and P's by 10 m/s, in the same 0.1 s, so the force on Q is twice the force on P.",
         ["momentum", "force", "rate of change of momentum"])
 K(TWO, ["S1-16", "S67-06", "S67-09", "S67-11"])
 
@@ -883,7 +883,7 @@ misc("S69-82", "P1.30", 2, "A student explains why a door handle is fixed far fr
         why="The hinges grip the door the same wherever you push. The moment is force × perpendicular distance from the pivot."),
       o("A push far from the hinges has the bigger moment: the force has further to travel to reach them.",
         why="A force doesn't travel. The moment is force × perpendicular distance from the pivot, so more distance gives more moment.")],
-     "Moment = force × perpendicular distance from the pivot. A handle far from the hinges gives a bigger moment for the same push, so the door opens easily.",
+     "The moment is the force × the perpendicular distance from the pivot. A handle far from the hinges gives a bigger moment for the same push, so the door opens easily.",
      ["moment", "pivot"], carried=[2])
 K(MISC, ["S69-03", "S69-04", "S69-05", "S69-06"])
 

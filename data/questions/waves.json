@@ -25520,7 +25520,7 @@
      {
       "t": "Gradient = 0.30 ÷ 0.45",
       "ok": false,
-      "why": "That is still change across ÷ change up, just from the other point, so it gives 0.67 again. Gradient = change up ÷ change across: 0.90 ÷ 0.60."
+      "why": "That is still change across ÷ change up, just from the other point, so it gives 0.67 again. Gradient is change up ÷ change across: 0.90 ÷ 0.60."
      },
      {
       "t": "Gradient = 0.45 ÷ 0.60",
@@ -25534,7 +25534,7 @@
      }
     ]
    },
-   "feedback": "Gradient = change up ÷ change across\n= 0.90 ÷ 0.60\n= 1.5\nThat is the refractive index. A value below 1 should look wrong.",
+   "feedback": "Gradient\n= change up ÷ change across\n= 0.90 ÷ 0.60\n= 1.5\nThat is the refractive index. A value below 1 should look wrong.",
    "key_terms": [
     "gradient",
     "refractive index"
@@ -28753,9 +28753,9 @@
      "o1": "42 500 Hz, so it is within the range of hearing",
      "w1": "The frequency is right, but 42 500 Hz is above 20 000 Hz, so it is too high to hear.",
      "o2": "42.5 Hz, so it is within the range of hearing",
-     "w2": "The wavelength must be in metres: 8.0 mm = 0.008 m. Then 340 = f × 0.008, so f = 42 500 Hz. 42 500 Hz is above 20 000 Hz, so it is too high to hear.",
+     "w2": "The wavelength must be in metres: 8.0 mm = 0.008 m. Then 340 = f × 0.008. That gives f = 42 500 Hz. 42 500 Hz is above 20 000 Hz, so it is too high to hear.",
      "o3": "42.5 Hz, so it is below the range of hearing",
-     "w3": "The wavelength must be in metres: 8.0 mm = 0.008 m. Then 340 = f × 0.008, so f = 42 500 Hz. 42 500 Hz is above 20 000 Hz, so it is too high to hear."
+     "w3": "The wavelength must be in metres: 8.0 mm = 0.008 m. Then 340 = f × 0.008. That gives f = 42 500 Hz. 42 500 Hz is above 20 000 Hz, so it is too high to hear."
     },
     {
      "ls": "34 m",
@@ -28764,9 +28764,9 @@
      "o1": "10 Hz, so it is within the range of hearing",
      "w1": "The frequency is right, but 10 Hz is below 20 Hz, so it is too low to hear.",
      "o2": "11 560 Hz, so it is within the range of hearing",
-     "w2": "That is v × λ. From v = f × λ, 340 = f × 34, so f = 10 Hz. 10 Hz is below 20 Hz, so it is too low to hear.",
+     "w2": "That is v × λ. From v = f × λ: 340 = f × 34. That gives f = 10 Hz. 10 Hz is below 20 Hz, so it is too low to hear.",
      "o3": "11 560 Hz, so it is above the range of hearing",
-     "w3": "That is v × λ. From v = f × λ, 340 = f × 34, so f = 10 Hz. 10 Hz is below 20 Hz, so it is too low to hear."
+     "w3": "That is v × λ. From v = f × λ: 340 = f × 34. That gives f = 10 Hz. 10 Hz is below 20 Hz, so it is too low to hear."
     },
     {
      "ls": "8.5 cm",
@@ -28775,9 +28775,9 @@
      "o1": "4000 Hz, so it is above the range of hearing",
      "w1": "The frequency is right, but 4000 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
      "o2": "40 Hz, so it is within the range of hearing",
-     "w2": "The wavelength must be in metres: 8.5 cm = 0.085 m. Then 340 = f × 0.085, so f = 4000 Hz. 4000 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
+     "w2": "The wavelength must be in metres: 8.5 cm = 0.085 m. Then 340 = f × 0.085. That gives f = 4000 Hz. 4000 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
      "o3": "40 Hz, so it is below the range of hearing",
-     "w3": "The wavelength must be in metres: 8.5 cm = 0.085 m. Then 340 = f × 0.085, so f = 4000 Hz. 4000 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing."
+     "w3": "The wavelength must be in metres: 8.5 cm = 0.085 m. Then 340 = f × 0.085. That gives f = 4000 Hz. 4000 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing."
     },
     {
      "ls": "20 m",
@@ -28786,9 +28786,9 @@
      "o1": "17 Hz, so it is within the range of hearing",
      "w1": "The frequency is right, but 17 Hz is below 20 Hz, so it is too low to hear.",
      "o2": "6800 Hz, so it is within the range of hearing",
-     "w2": "That is v × λ. From v = f × λ, 340 = f × 20, so f = 17 Hz. 17 Hz is below 20 Hz, so it is too low to hear.",
+     "w2": "That is v × λ. From v = f × λ: 340 = f × 20. That gives f = 17 Hz. 17 Hz is below 20 Hz, so it is too low to hear.",
      "o3": "6800 Hz, so it is above the range of hearing",
-     "w3": "That is v × λ. From v = f × λ, 340 = f × 20, so f = 17 Hz. 17 Hz is below 20 Hz, so it is too low to hear."
+     "w3": "That is v × λ. From v = f × λ: 340 = f × 20. That gives f = 17 Hz. 17 Hz is below 20 Hz, so it is too low to hear."
     },
     {
      "ls": "5.0 cm",
@@ -28797,9 +28797,9 @@
      "o1": "6800 Hz, so it is above the range of hearing",
      "w1": "The frequency is right, but 6800 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
      "o2": "68 Hz, so it is within the range of hearing",
-     "w2": "The wavelength must be in metres: 5.0 cm = 0.05 m. Then 340 = f × 0.05, so f = 6800 Hz. 6800 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
+     "w2": "The wavelength must be in metres: 5.0 cm = 0.05 m. Then 340 = f × 0.05. That gives f = 6800 Hz. 6800 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing.",
      "o3": "68 Hz, so it is below the range of hearing",
-     "w3": "The wavelength must be in metres: 5.0 cm = 0.05 m. Then 340 = f × 0.05, so f = 6800 Hz. 6800 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing."
+     "w3": "The wavelength must be in metres: 5.0 cm = 0.05 m. Then 340 = f × 0.05. That gives f = 6800 Hz. 6800 Hz is between 20 Hz and 20 000 Hz, so it is in the range of hearing."
     },
     {
      "ls": "6.8 mm",
@@ -28808,9 +28808,9 @@
      "o1": "50 000 Hz, so it is within the range of hearing",
      "w1": "The frequency is right, but 50 000 Hz is above 20 000 Hz, so it is too high to hear.",
      "o2": "50 Hz, so it is within the range of hearing",
-     "w2": "The wavelength must be in metres: 6.8 mm = 0.0068 m. Then 340 = f × 0.0068, so f = 50 000 Hz. 50 000 Hz is above 20 000 Hz, so it is too high to hear.",
+     "w2": "The wavelength must be in metres: 6.8 mm = 0.0068 m. Then 340 = f × 0.0068. That gives f = 50 000 Hz. 50 000 Hz is above 20 000 Hz, so it is too high to hear.",
      "o3": "50 Hz, so it is below the range of hearing",
-     "w3": "The wavelength must be in metres: 6.8 mm = 0.0068 m. Then 340 = f × 0.0068, so f = 50 000 Hz. 50 000 Hz is above 20 000 Hz, so it is too high to hear."
+     "w3": "The wavelength must be in metres: 6.8 mm = 0.0068 m. Then 340 = f × 0.0068. That gives f = 50 000 Hz. 50 000 Hz is above 20 000 Hz, so it is too high to hear."
     }
    ],
    "use": [
@@ -31716,7 +31716,7 @@
      "xA": "350"
     }
    ],
-   "feedback": "One reading, {xbad} s, is far from the others: it is anomalous, so leave it out and take the mean of the other four.\nmean = ({g1} + {g2} + {g3} + {g4}) ÷ 4\nmean = {xS} ÷ 4\nmean = {xM} s\nspeed = distance ÷ time\nspeed = {D} ÷ {xM}\nspeed = {xA} m/s",
+   "feedback": "One reading, {xbad} s, is far from the others: it is anomalous, so leave it out and take the mean of the other four.\ntotal = {g1} + {g2} + {g3} + {g4}\ntotal = {xS} s\nmean = {xS} ÷ 4\nmean = {xM} s\nspeed = distance ÷ time\nspeed = {D} ÷ {xM}\nspeed = {xA} m/s",
    "key_terms": [
     "anomalous result",
     "mean",
@@ -32473,7 +32473,7 @@
      "xA": "320"
     }
    ],
-   "feedback": "Speed is the gradient of a distance-time graph: change in distance ÷ change in time, using two points on the line far apart, such as ({off} s, 0 m) and ({t2} s, {xd2} m). The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.\ngradient = change in distance ÷ change in time\ngradient = {xd2} ÷ ({t2} − {off})\ngradient = {xd2} ÷ {xdt}\ngradient = {xA} m/s",
+   "feedback": "Speed is the gradient of a distance-time graph: change in distance ÷ change in time, using two points on the line far apart, such as ({off} s, 0 m) and ({t2} s, {xd2} m). The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.\ngradient\n= change in distance ÷ change in time\ngradient = {xd2} ÷ ({t2} − {off})\ngradient = {xd2} ÷ {xdt}\ngradient = {xA} m/s",
    "key_terms": [
     "speed of sound",
     "gradient",
@@ -32604,7 +32604,7 @@
      {
       "t": "= 400 × 1.20",
       "ok": false,
-      "why": "Speed = distance ÷ time, not distance × time."
+      "why": "Speed = distance ÷ time: divide, not multiply."
      },
      {
       "t": "= 2 × 400 ÷ 1.20",
@@ -32614,7 +32614,7 @@
      {
       "t": "= 2 × 400 × 1.20",
       "ok": false,
-      "why": "The distance isn't doubled (only an echo goes there and back), and speed = distance ÷ time, not distance × time."
+      "why": "The distance isn't doubled (only an echo goes there and back), and speed = distance ÷ time: divide, not multiply."
      }
     ]
    },

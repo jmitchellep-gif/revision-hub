@@ -56,7 +56,7 @@ mcq("S37-81", "P5.3", 1, "Which definition of density is correct?",
      o("The volume of a material per unit mass",
        why="That is the wrong way up. Density is the mass per unit volume: density = mass ÷ volume."),
      o("The mass of a material times its volume",
-       why="Density is mass ÷ volume, not mass × volume: it is the mass per unit volume.")],
+       why="Density is mass ÷ volume: the mass per unit volume. It is not mass × volume.")],
     "Density is the mass of a material per unit volume: density = mass ÷ volume. It is measured in kg/m³ or g/cm³. Weight is a force, so it doesn't belong in the definition.",
     ["density", "mass", "volume"])
 K(DEF, RHO_EQ + ["S37-02"])
@@ -279,13 +279,13 @@ mcq("S40-83", "P5.7", 1,
     [o("It decreases", True),
      o("It increases", why="A less dense liquid gives a smaller pressure difference at the same depth, not a greater one."),
      o("It stays the same", why="The depth is the same, but the pressure difference also depends on the density of the liquid: p = h × ρ × g.")],
-    "Pressure difference = height × density × g. The depth and g are the same, but oil is less dense than water, so the pressure difference between the surface and the bottom is smaller.",
+    "Pressure difference = h × ρ × g. The depth and g are the same, but oil is less dense than water, so the pressure difference between the surface and the bottom is smaller.",
     ["pressure difference", "density", "depth"])
 K(None, ["S40-18", "S40-20", "S40-26"])
 
 misc("S40-84", "P5.7", 2,
      "A garden pond and a narrow water butt both hold water 1.2 m deep. The pond holds far more water. A student compares the pressure difference between the surface and the bottom of each.",
-     ["The pond holds far more water, so more weight presses on each square metre of its bottom.",
+     ["More water in the pond puts more weight on each m².",
       "The water in both is 1.2 m deep, and it has the same density in both.",
       "So the pressure difference is greater at the bottom of the pond."], 0,
      [o("The same weight presses on each square metre of both: the water above each square metre is 1.2 m deep in both.", True),
@@ -313,7 +313,7 @@ twotier("S40-85", "P5.7", 2,
            why="The pressure difference also depends on g, which is smaller on the Moon: p = h × ρ × g.", sup="The same in both"),
          o("With weaker gravity, the water spreads out and pushes harder.",
            why="The water fills the tank to the same depth either way. Weaker gravity gives it less weight, so it pushes less hard.", sup="Greater on the Moon")],
-        "Pressure difference = height × density × g. The depth and the density of the water are the same in both tanks, but g on the Moon is 1.6 N/kg instead of 10 N/kg. The water has less weight, so the pressure difference on the Moon is less than a sixth of the one on Earth.",
+        "Pressure difference = h × ρ × g. The depth and the density of the water are the same in both tanks, but g on the Moon is 1.6 N/kg instead of 10 N/kg. The water has less weight, so the pressure difference on the Moon is less than a sixth of the one on Earth.",
         ["pressure difference", "gravitational field strength"])
 K(TWO, ["S40-27"])
 
@@ -691,7 +691,7 @@ K(ORDER, ["S77-17", "S77-19", "S77-20", "S77-23", "S77-24", "S77-64"])
 misc("S77-83", "P5.13", 2,
      "A cup holds 0.25 kg of tea at 80 °C. A bath holds 100 kg of water at 40 °C. The room is at 20 °C. A student compares the energy in their thermal stores.",
      ["The tea is at a higher temperature than the bath water.",
-      "The hotter of two objects always has more energy in its thermal store.",
+      "The hotter object always has more thermal energy.",
       "So the tea's thermal store holds more energy than the bath water's.",
       "So as they cool to 20 °C, the tea gives out more energy."], 1,
      [o("A higher temperature needn't mean more energy: the mass matters too.", True),

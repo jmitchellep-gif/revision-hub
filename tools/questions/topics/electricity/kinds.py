@@ -76,10 +76,10 @@ twotier("S13-83", "P2.15", 2,
          o("Charger X", why="X's current is twice as big, but it runs for half the time, so it moves the same charge."),
          o("Charger Y", why="Y runs for twice as long, but with half the current, so it moves the same charge.")],
         "Why?",
-        [o("Charge = current × time, and 2 × 1 is the same as 1 × 2.", True, sup="The same"),
+        [o("Charge = current × time. 2 × 1 is the same as 1 × 2.", True, sup="The same"),
          o("A bigger current always moves more charge, however long it runs.", why="The time counts too. Charge = current × time.", sup="Charger X"),
          o("A longer time always moves more charge, whatever the current.", why="The current counts too. Charge = current × time.", sup="Charger Y"),
-         o("Charge = current ÷ time, so the shorter time gives more charge.", why="Charge = current × time, not current ÷ time. Both chargers give 2 × 3600 = 7200 C.", sup="Charger X")],
+         o("Charge = current ÷ time, so the shorter time gives more charge.", why="Charge = current × time: multiply, not divide. Both chargers give 2 × 3600 = 7200 C.", sup="Charger X")],
         "Q = I × t. Charger X: 2 × 3600 = 7200 C. Charger Y: 1 × 7200 = 7200 C. Half the current for twice as long moves the same charge.",
         ["charge", "current", "time"])
 K(TWO, ["S13-05", "S13-12"])
@@ -141,7 +141,7 @@ twotier("S14-83", "P2.21", 2,
         [o("Energy = charge × voltage, and both give 120 J.", True, sup="The same"),
          o("A bigger voltage always transfers more energy, whatever the charge.", why="The charge counts too: energy = charge × voltage.", sup="The lamp"),
          o("More charge always transfers more energy, whatever the voltage.", why="The voltage counts too: energy = charge × voltage.", sup="The motor"),
-         o("Energy = charge ÷ voltage, so the motor transfers more.", why="Energy = charge × voltage, not charge ÷ voltage. Both work out at 120 J.", sup="The motor")],
+         o("Energy = charge ÷ voltage, so the motor transfers more.", why="Energy = charge × voltage: multiply, not divide. Both work out at 120 J.", sup="The motor")],
         "E = Q × V. Lamp: 10 × 12 = 120 J. Motor: 20 × 6 = 120 J. Half the charge at twice the voltage transfers the same energy.",
         ["energy", "charge", "voltage"])
 K(TWO, ["S14-20", "S14-21", "S14-26", "S14-27", "S14-29"])
@@ -149,7 +149,7 @@ K(TWO, ["S14-20", "S14-21", "S14-26", "S14-27", "S14-29"])
 multi("S14-84", "P2.21", 2,
       "The same charge flows from a 6 V battery and from a 12 V battery. A student explains why the 12 V battery transfers more energy. Which statements would score marks? Choose all that apply.",
       [o("Each coulomb gets twice as much energy from the 12 V battery.", True),
-       o("Energy transferred = charge × voltage, and the charge is the same.", True),
+       o("Energy = charge × voltage, and the charge is the same.", True),
        o("The 12 V battery pushes more charge round the circuit.",
          why="The question says the same charge flows. The extra energy comes from the bigger energy per coulomb."),
        o("Its charge gets used up twice as fast as the 6 V battery's.",
@@ -191,7 +191,7 @@ twotier("S15-82", "P2.13", 2,
         "Why?",
         [o("Voltage ÷ current is bigger for Q than for P.", True, sup="Resistor Q"),
          o("Q has the bigger current, so it must have less resistance.", why="Q also has a bigger voltage across it. Compare voltage ÷ current: 3.0 Ω for P, 4.0 Ω for Q.", sup="Resistor P"),
-         o("Resistance = voltage × current, which is bigger for Q.", why="V = I × R, so resistance is voltage ÷ current, not voltage × current.", sup="Resistor Q"),
+         o("Resistance = voltage × current, so it is bigger for Q.", why="V = I × R, so resistance is voltage ÷ current: divide, not multiply.", sup="Resistor Q"),
          o("A smaller current always means a bigger resistance.", why="Only for the same voltage. Here the voltages differ, so compare voltage ÷ current.", sup="Resistor P")],
         "V = I × R for each resistor.\nP: 6.0 = 2.0 × R\nR = 6.0 ÷ 2.0\nR = 3.0 Ω\nQ: 12 = 3.0 × R\nR = 12 ÷ 3.0\nR = 4.0 Ω",
         ["resistance", "voltage", "current"])
@@ -487,7 +487,7 @@ twotier("S20-83", "P2.4", 2, "A 12 V car lamp and a 230 V mains lamp each take a
         [o("Power = current × voltage, and its voltage is bigger.", True, sup="The mains lamp"),
          o("The same current always means the same power.", why="Power = current × voltage, so the voltage counts too.", sup="Both the same"),
          o("A smaller voltage gives each coulomb more energy.", why="It is the other way round: a bigger voltage gives each coulomb more energy.", sup="The car lamp"),
-         o("Power = current ÷ voltage, so the smaller voltage wins.", why="Power = current × voltage, not current ÷ voltage.", sup="The car lamp")],
+         o("Power = current ÷ voltage, so the smaller voltage wins.", why="Power = current × voltage: multiply, not divide.", sup="The car lamp")],
         "P = I × V. Car lamp: 0.5 × 12 = 6 W. Mains lamp: 0.5 × 230 = 115 W.",
         ["power", "current", "voltage"])
 K(TWO, ["S20-13", "S20-29"])

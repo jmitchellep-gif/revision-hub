@@ -2212,7 +2212,7 @@
      "ans": "5200"
     }
    ],
-   "feedback": "Energy is conserved. The energy at the start (kinetic + the gravitational energy lost) equals the energy at the end (kinetic) + energy dissipated.\nEnergy dissipated = {K0} + {G} − {K1}\nEnergy dissipated = {ans} J",
+   "feedback": "Energy is conserved. The energy at the start (kinetic + the gravitational energy lost) equals the energy at the end (kinetic) + energy dissipated.\nEnergy dissipated = start − end\n= {K0} + {G} − {K1}\n= {ans} J",
    "key_terms": [
     "conservation of energy",
     "dissipated",
@@ -2863,7 +2863,7 @@
    "lines": [
     "The car starts from rest, so it has no energy in its kinetic store.",
     "As it rolls down, its gravitational store decreases and its kinetic store increases.",
-    "Energy is conserved, so its gravitational and kinetic stores add up to the same total all the way.",
+    "So the two stores keep the same total all the way.",
     "So the car just reaches the top of the second hill."
    ],
    "wrong": 2,
@@ -2990,7 +2990,7 @@
      "conv": ""
     }
    ],
-   "feedback": "Efficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({U} ÷ {E}) × 100%\nEfficiency = {ans}%\nThe useful energy is always the smaller one, so the answer can't be more than 100%.",
+   "feedback": "Efficiency = useful ÷ total × 100%\nEfficiency = {U} ÷ {E} × 100%\nEfficiency = {ans}%\nThe useful energy is always the smaller one, so the answer can't be more than 100%.",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -3073,7 +3073,7 @@
      "wc": 35000.0
     }
    ],
-   "feedback": "Both energies must be in the same unit: {conv}. The units cancel, so efficiency has no unit except %.\nEfficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({U} ÷ {E}) × 100%\nEfficiency = {ans}%",
+   "feedback": "Both energies must be in the same unit: {conv}. The units cancel, so efficiency has no unit except %.\nEfficiency = useful ÷ total × 100%\nEfficiency = {U} ÷ {E} × 100%\nEfficiency = {ans}%",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -3157,7 +3157,7 @@
      "wd": 30.0
     }
    ],
-   "feedback": "First find the useful energy: energy supplied − energy wasted. Using the wasted energy on top gives the fraction wasted instead.\nUseful energy = {E} − {W}\nUseful energy = {U} {un}\nEfficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({U} ÷ {E}) × 100%\nEfficiency = {ans}%",
+   "feedback": "First find the useful energy: energy supplied − energy wasted. Using the wasted energy on top gives the fraction wasted instead.\nUseful energy = {E} − {W}\nUseful energy = {U} {un}\nEfficiency = useful ÷ total × 100%\nEfficiency = {U} ÷ {E} × 100%\nEfficiency = {ans}%",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -3261,7 +3261,7 @@
      "ans": "0.4"
     }
    ],
-   "feedback": "As a decimal, efficiency is between 0 and 1; multiply by 100 only when a percentage is asked for.\nEfficiency = useful energy output ÷ total energy output\nEfficiency = {U} ÷ {E}\nEfficiency = {ans}",
+   "feedback": "As a decimal, efficiency is between 0 and 1; multiply by 100 only when a percentage is asked for.\nEfficiency = useful ÷ total\nEfficiency = {U} ÷ {E}\nEfficiency = {ans}",
    "key_terms": [
     "efficiency",
     "Sankey diagram"
@@ -3340,7 +3340,7 @@
      "wc": 450.0
     }
    ],
-   "feedback": "Efficiency = useful energy output ÷ total energy output\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {ans} J\nThe useful energy must be less than the energy supplied.",
+   "feedback": "Efficiency = useful ÷ total\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {ans} J\nThe useful energy must be less than the energy supplied.",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -3419,7 +3419,7 @@
      "wc": 700.0
     }
    ],
-   "feedback": "Change the percentage to a decimal first: {pc}% is {eff}.\nEfficiency = useful energy output ÷ total energy output\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {ans} J",
+   "feedback": "Change the percentage to a decimal first: {pc}% is {eff}.\nEfficiency = useful ÷ total\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {ans} J",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -3503,7 +3503,7 @@
      "wd": 720.0
     }
    ],
-   "feedback": "First find the useful energy, with the efficiency as a decimal ({pc}% is {eff}). Then take it away from the energy supplied: don't stop at the useful energy.\nEfficiency = useful energy output ÷ total energy output\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {use} J\nWasted energy = {E} − {use}\nWasted energy = {ans} J",
+   "feedback": "First find the useful energy, with the efficiency as a decimal ({pc}% is {eff}). Then take it away from the energy supplied: don't stop at the useful energy.\nEfficiency = useful ÷ total\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {use} J\nWasted energy = {E} − {use}\nWasted energy = {ans} J",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -3616,7 +3616,7 @@
      "ans": "50"
     }
    ],
-   "feedback": "Use the efficiency as a decimal: {p}% is {eff}. The total energy output is the same as the energy supplied, and it must be more than the useful output.\nEfficiency = useful energy output ÷ total energy output\n{eff} = {U} ÷ total energy output\nTotal energy output = {U} ÷ {eff}\nTotal energy output = {ans} J",
+   "feedback": "Use the efficiency as a decimal: {p}% is {eff}. The total energy output is the same as the energy supplied, and it must be more than the useful output.\nEfficiency = useful ÷ total\n{eff} = {U} ÷ total energy output\nTotal energy output = {U} ÷ {eff}\nTotal energy output = {ans} J",
    "key_terms": [
     "efficiency",
     "useful energy"
@@ -3724,7 +3724,7 @@
      "ans": "85"
     }
    ],
-   "feedback": "Energy is conserved, so the total energy is the useful output + the wasted output. Useful ÷ wasted is not the efficiency.\nTotal energy output = {U} + {W}\nTotal energy output = {T} J\nEfficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({U} ÷ {T}) × 100%\nEfficiency = {ans}%",
+   "feedback": "Energy is conserved, so the total energy is the useful output + the wasted output. Useful ÷ wasted is not the efficiency.\nTotal energy output = {U} + {W}\nTotal energy output = {T} J\nEfficiency = useful ÷ total × 100%\nEfficiency = {U} ÷ {T} × 100%\nEfficiency = {ans}%",
    "key_terms": [
     "efficiency",
     "Sankey diagram",
@@ -3785,7 +3785,7 @@
      "ans": "90"
     }
    ],
-   "feedback": "Read any point on the line, for example at 500 J supplied: {y} J useful. The line is straight through the origin, so the efficiency is the same at every point.\nEfficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({y} ÷ 500) × 100%\nEfficiency = {ans}%",
+   "feedback": "Read any point on the line, for example at 500 J supplied: {y} J useful. The line is straight through the origin, so the efficiency is the same at every point.\nEfficiency = useful ÷ total × 100%\nEfficiency = {y} ÷ 500 × 100%\nEfficiency = {ans}%",
    "key_terms": [
     "efficiency",
     "useful energy"
@@ -4023,7 +4023,7 @@
    "level": 2,
    "stem": "Spot the error. An electric motor is supplied with 2.0 kJ of energy. It transfers 1500 J usefully. A student works out its efficiency.",
    "lines": [
-    "Efficiency = useful energy ÷ total energy supplied × 100%",
+    "Efficiency = useful ÷ total × 100%",
     "= 1500 ÷ 2.0 × 100%",
     "= 75 000%"
    ],
@@ -4106,7 +4106,7 @@
      }
     ]
    },
-   "feedback": "Efficiency = useful ÷ total supplied × 100%\n= 9 ÷ 60 × 100%\n= 15%\nAn answer over 100% always means a mistake.",
+   "feedback": "Efficiency = useful ÷ total × 100%\n= 9 ÷ 60 × 100%\n= 15%\nAn answer over 100% always means a mistake.",
    "key_terms": [
     "efficiency"
    ],
@@ -4160,7 +4160,7 @@
      }
     ]
    },
-   "feedback": "Lines 1 to 4 are right: 400 J is the useful energy.\nWasted energy = energy supplied − useful energy\n= 1600 − 400\n= 1200 J\nThat is 75% of 1600 J.",
+   "feedback": "Lines 1 to 4 are right: 400 J is the useful energy.\nWasted energy = supplied − useful\n= 1600 − 400\n= 1200 J\nThat is 75% of 1600 J.",
    "key_terms": [
     "efficiency",
     "wasted energy"
@@ -4262,7 +4262,7 @@
      }
     ]
    },
-   "feedback": "Efficiency compares the useful energy with the total energy supplied, never with the wasted energy.\nEfficiency = useful energy ÷ total energy supplied × 100%\n= 200 ÷ 800 × 100%\n= 25%",
+   "feedback": "Efficiency compares the useful energy with the total energy supplied, never with the wasted energy.\nEfficiency = useful ÷ total × 100%\n= 200 ÷ 800 × 100%\n= 25%",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -4612,7 +4612,7 @@
      }
     ]
    },
-   "feedback": "Efficiency = useful output ÷ energy supplied. Both lamps give the same useful output (10 J of light), and a larger fraction of the LED's supply becomes light, so it needs less energy supplied. The filament lamp wastes more by heating.",
+   "feedback": "Efficiency is the fraction of the energy supplied that is useful. Both lamps give the same useful output (10 J of light), and a larger fraction of the LED's supply becomes light, so it needs less energy supplied. The filament lamp wastes more by heating.",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -4886,17 +4886,17 @@
      {
       "t": "Wasted energy = 350 − 500",
       "ok": false,
-      "why": "That gives a negative energy. Wasted = energy supplied − useful energy: 500 − 350."
+      "why": "That gives a negative energy. Wasted energy = supplied − useful: 500 − 350."
      },
      {
       "t": "Wasted energy = 500 ÷ 350",
       "ok": false,
-      "why": "Dividing gives a ratio, not an amount of energy. Wasted = energy supplied − useful energy."
+      "why": "Dividing gives a ratio, not an amount of energy. Wasted energy = supplied − useful."
      },
      {
       "t": "Wasted energy = 350 ÷ 500",
       "ok": false,
-      "why": "That is the efficiency (0.7), not the wasted energy. Wasted = energy supplied − useful energy."
+      "why": "That is the efficiency (0.7), not the wasted energy. Wasted energy = supplied − useful."
      }
     ]
    },
@@ -4975,12 +4975,12 @@
       {
        "t": "The steel kettle",
        "ok": false,
-       "why": "The steel kettle's useful arrow is wider, but so is its input. As a fraction: plastic 27 ÷ 30 = 90%, steel 34 ÷ 40 = 85%."
+       "why": "The steel kettle's useful arrow is wider, but so is its input. As a fraction: plastic 27 ÷ 30 = 90%; steel 34 ÷ 40 = 85%."
       },
       {
        "t": "Neither: they are the same",
        "ok": false,
-       "why": "Work out each fraction: plastic 27 ÷ 30 = 90%, steel 34 ÷ 40 = 85%."
+       "why": "Work out each fraction: plastic 27 ÷ 30 = 90%; steel 34 ÷ 40 = 85%."
       }
      ]
     },
@@ -5010,7 +5010,7 @@
      ]
     }
    ],
-   "feedback": "Widths are to scale, so efficiency = useful width ÷ input width × 100%.\nPlastic: 27 ÷ 30 × 100% = 90%\nSteel: 34 ÷ 40 × 100% = 85%\nThe plastic kettle is more efficient.",
+   "feedback": "Widths are to scale, so each width stands for an energy.\nEfficiency = useful ÷ total × 100%\nPlastic: 27 ÷ 30 × 100% = 90%\nSteel: 34 ÷ 40 × 100% = 85%\nThe plastic kettle is more efficient.",
    "key_terms": [
     "Sankey diagram",
     "efficiency"
@@ -12024,7 +12024,7 @@
      {
       "t": "Force ÷ distance is 33 N/m for Amir and 75 N/m for Beth.",
       "ok": false,
-      "why": "Work done is force × distance, not force ÷ distance. Both come to 1200 J.",
+      "why": "Work done is force × distance. It is not force ÷ distance. Both come to 1200 J.",
       "sup": "Beth does more"
      }
     ]
@@ -12685,7 +12685,7 @@
       {
        "t": "40 J",
        "ok": false,
-       "why": "That is 60 ÷ 1.5. Work done = force × distance, so 60 × 1.5 = 90 J, and work done = energy transferred."
+       "why": "That is 60 ÷ 1.5. Work done = force × distance. Here that is 60 × 1.5 = 90 J. Work done = energy transferred."
       },
       {
        "t": "900 J",
@@ -13179,7 +13179,7 @@
     {
      "t": "Force",
      "ok": false,
-     "why": "Force is measured in newtons (N). Work done = force × distance, so newtons × metres gives joules."
+     "why": "Force is measured in newtons (N). Work done = force × distance. So newtons × metres gives joules."
     },
     {
      "t": "Gravitational potential energy",
@@ -13429,7 +13429,7 @@
     "force": "A force is what does the work. Work done is equal to the energy transferred.",
     "power": "Power is the rate of energy transfer. Work done is equal to the energy transferred, measured in joules.",
     "heat": "Some work transfers energy by heating, but not all of it. Work done is equal to the energy transferred.",
-    "distance": "Work done = force × distance moved, but what it is equal to is the energy transferred.",
+    "distance": "Work done = force × distance. What it is equal to is the energy transferred.",
     "work": "That repeats the question. Work done is equal to the energy transferred.",
     "charge": "Work done is equal to the energy transferred, measured in joules.",
     "momentum": "Momentum isn't transferred by doing work. Work done is equal to the energy transferred."
@@ -17825,7 +17825,7 @@
      }
     ]
    },
-   "feedback": "GPE lost = KE gained + work against friction, so subtract the KE from the GPE.\nWork against friction = 8.0 − 7.2\n= 0.8 J\nAdding the KE to the GPE instead of subtracting is a common exam mistake.",
+   "feedback": "The GPE lost becomes KE plus work done against friction, so subtract the KE from the GPE.\nWork against friction = 8.0 − 7.2\n= 0.8 J\nAdding the KE to the GPE instead of subtracting is a common exam mistake.",
    "key_terms": [
     "conservation of energy",
     "work done",
@@ -18678,7 +18678,7 @@
      ]
     }
    ],
-   "feedback": "Power in watts (W), work done in joules (J), time in seconds (s). With these units, power = work done ÷ time taken.",
+   "feedback": "Power in watts (W), work done in joules (J), time in seconds (s). With these units: power = work done ÷ time taken.",
    "key_terms": [
     "watt",
     "joule",
@@ -24475,7 +24475,7 @@
      "xA": "38%"
     }
    ],
-   "feedback": "{cv}Coal and natural gas are non-renewable.\nRenewable energy = {Rt} GJ\nTotal energy = {tl}\nTotal energy = {T} GJ\nPercentage = ({Rt} ÷ {T}) × 100\nPercentage = {xA}",
+   "feedback": "{cv}Coal and natural gas are non-renewable.\nRenewable energy = {Rt} GJ\nTotal = {tl}\nTotal = {T} GJ\nPercentage = ({Rt} ÷ {T}) × 100\nPercentage = {xA}",
    "key_terms": [
     "renewable",
     "non-renewable",
@@ -24573,7 +24573,7 @@
      "xA": "17.5%"
     }
    ],
-   "feedback": "{cv}Coal, natural gas and nuclear are non-renewable. Add up the renewable resources.\nRenewable energy = {rl}\nRenewable energy = {Rt} GJ\nTotal energy = {tl}\nTotal energy = {T} GJ\nPercentage = ({Rt} ÷ {T}) × 100\nPercentage = {xA}",
+   "feedback": "{cv}Coal, natural gas and nuclear are non-renewable. Add up the renewable resources.\nRenewable energy = {rl}\nRenewable energy = {Rt} GJ\nTotal = {tl}\nTotal = {T} GJ\nPercentage = ({Rt} ÷ {T}) × 100\nPercentage = {xA}",
    "key_terms": [
     "renewable",
     "non-renewable",
@@ -24671,7 +24671,7 @@
      "xA": "15%"
     }
    ],
-   "feedback": "{cv}Coal, natural gas and nuclear are non-renewable. Add up the renewable resources.\nRenewable energy = {rl}\nRenewable energy = {Rt} GJ\nTotal energy = {tl}\nTotal energy = {T} GJ\nPercentage = ({Rt} ÷ {T}) × 100\nPercentage = {xA}",
+   "feedback": "{cv}Coal, natural gas and nuclear are non-renewable. Add up the renewable resources.\nRenewable energy = {rl}\nRenewable energy = {Rt} GJ\nTotal = {tl}\nTotal = {T} GJ\nPercentage = ({Rt} ÷ {T}) × 100\nPercentage = {xA}",
    "key_terms": [
     "renewable",
     "non-renewable",

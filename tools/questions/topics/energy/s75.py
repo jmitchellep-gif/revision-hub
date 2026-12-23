@@ -767,7 +767,7 @@ def _f33(v):
 
 import re as _wre_33
 _R33 = ("{cv}Coal, natural gas and nuclear are non-renewable. Add up the renewable resources.\nRenewable energy = {rl}\nRenewable energy = {Rt} GJ\n"
-        "Total energy = {tl}\nTotal energy = {T} GJ\nPercentage = ({Rt} ÷ {T}) × 100\nPercentage = {xA}")
+        "Total = {tl}\nTotal = {T} GJ\nPercentage = ({Rt} ÷ {T}) × 100\nPercentage = {xA}")
 _wk("S75-33", _R33, _f33)
 for _it in items:
     if _it["id"] in ("S75-33a",):

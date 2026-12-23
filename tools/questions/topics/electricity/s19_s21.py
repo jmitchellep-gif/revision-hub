@@ -475,7 +475,7 @@ spot("S20-23", "P2.5", 2, "A toaster takes 5 A from the 230 V mains for 2 minute
      "The time must be in seconds.\nt = 2 × 60\nt = 120 s\nE = I × V × t\nE = 5 × 230 × 120\nE = 138 000 J",
      ["energy", "time"], carried=[2], not_with=["S20-62"])
 
-mcq("S20-24", "P2.5", 1, "A heater is switched on for {h} hours. What time should be used in energy = current × voltage × time?",
+mcq("S20-24", "P2.5", 1, "A heater is switched on for {h} hours. What time should be used in E = I × V × t?",
     [o("{s} s", True), o("{a} s", why="That is × 60, which changes minutes to seconds. Hours need × 3600 (60 × 60)."),
      o("{b} s", why="There are 3600 seconds in an hour, not 100."),
      o("{c} s", why="That treats each hour as 100 minutes. There are 60 minutes in an hour, so multiply the hours by 3600.")],

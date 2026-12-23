@@ -637,7 +637,7 @@ mcq("S17-11", "P2.11", 2,
     [o("It falls quickly at first, then more slowly.", True),
      o("It falls steadily, by the same amount each time.", why="The falls get smaller: 4500 Ω, then 1280 Ω, then 420 Ω, then 160 Ω."),
      o("It halves for each 25 °C rise.", why="From 0 °C to 25 °C it falls from 6500 Ω to 2000 Ω, much more than half. The fraction it falls by changes too."),
-     o("It is inversely proportional to the temperature.", why="Inverse proportion would mean temperature × resistance stays the same, but 25 × 2000 gives 50 000 and 50 × 720 gives 36 000.")],
+     o("It is inversely proportional to the temperature.", why="Inverse proportion would keep temperature × resistance the same, but 25 × 2000 gives 50 000 and 50 × 720 gives 36 000.")],
     "A thermistor's resistance falls as its temperature rises. Here the biggest fall is at the start (4500 Ω from 0 °C to 25 °C), and each fall after that is smaller.",
     ["thermistor", "resistance"], not_with=["S17-08", "S17-01"])
 

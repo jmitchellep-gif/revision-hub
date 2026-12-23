@@ -159,7 +159,7 @@ window.Run = (function () {
   }
   function given(it, v, r, res) {     // a typed answer after marking, and the right one under it
     var mine, right;
-    if (it.type === 'numeric') { var u = unitOf(it, v); mine = esc(r && r.value || '') + ' ' + esc(it.unit && it.unit.ask ? r && r.unit || '' : /[a-zµΩ°%]/i.test(String(r && r.value || '').replace(/e[-+]?\d/i, '')) ? '' : u); right = T.fmtNum(res.answer, it.sf) + (u ? '&nbsp;' + esc(u) : ''); }
+    if (it.type === 'numeric') { var u = unitOf(it, v); mine = esc(r && r.value || '') + ' ' + esc(it.unit && it.unit.ask ? r && r.unit || '' : /[a-zµΩ°%]/i.test(String(r && r.value || '').replace(/e[-+]?\d/i, '')) ? '' : u); right = (it.plus && res.answer > 0 ? '+' : '') + T.fmtNum(res.answer, it.sf) + (u ? '&nbsp;' + esc(u) : ''); }   // it.plus: a charge shown with its sign, +11
     else if (it.type === 'nuclide') { mine = T.rich('[[' + (r && r.A || '?') + '|' + (r && r.Z || '?') + '|' + M.fill(it.symbol, v) + ']]'); right = T.rich('[[' + res.answer.A + '|' + res.answer.Z + '|' + M.fill(it.symbol, v) + ']]'); }
     else { mine = esc(r || ''); right = esc(model(it)); }
     var row = function (c, t, m, w) { return '<div class="ans ' + c + '"><span class="t">' + t + '</span><span class="mk">' + m + '<span class="sr">' + w + '</span></span></div>'; };

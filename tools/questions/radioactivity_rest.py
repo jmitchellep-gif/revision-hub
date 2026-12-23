@@ -211,7 +211,7 @@ twotier("S52-21", "P7.5", 2, "Beta particles are more penetrating than alpha par
 cols("S53-01", "P7.7", 1, "How does alpha decay change a nucleus? Choose one answer in each column.",
      [("Mass number", [o("Goes down by 4", True), o("Goes down by 2", why="An alpha particle has 4 nucleons."), o("Goes up by 1", why="A nucleus loses particles in alpha decay."), o("Stays the same", why="It loses 4 nucleons.")]),
       ("Atomic number", [o("Goes down by 2", True), o("Goes down by 4", why="Alpha has 2 protons, so the atomic number falls by 2."), o("Goes up by 1", why="That happens in beta decay."), o("Stays the same", why="It loses 2 protons.")])],
-     "Alpha decay: mass number − 4, atomic number − 2.", ["alpha decay", "mass number", "atomic number"])
+     "Alpha decay: mass number − 4; atomic number − 2.", ["alpha decay", "mass number", "atomic number"])
 
 cols("S53-02", "P7.7", 1, "How does beta decay change a nucleus? Choose one answer in each column.",
      [("Mass number", [o("Stays the same", True), o("Goes down by 4", why="That's alpha decay."), o("Goes up by 1", why="The number of nucleons doesn't change in beta decay."), o("Goes down by 1", why="That's neutron emission.")]),
@@ -294,7 +294,7 @@ mcq("S53-11", "P7.8", 2, "[[{A}|{Z}|{X}]] → [[{A}|{Z1}|{Y}]] + particle P. Wha
     variants=[{"A": a, "Z": z, "X": x, "Z1": z + 1, "Y": y} for a, z, x, y in BETA],
     not_with=["S53-08", "S53-13"])   # S53-08b's stem and S53-13's options show [[0|−1|β]]
 
-spot("S53-12", "P7.8", 2, "A student checks whether [[226|88|Ra]] → [[222|86|Rn]] + [[4|2|α]] balances.",
+spot("S53-12", "P7.8", 2, "A student checks that this equation balances: [[226|88|Ra]] → [[222|86|Rn]] + [[4|2|α]].",
      ["Mass numbers: 226 = 222 + 4", "Atomic numbers: 88 = 86 + 4", "So the equation does not balance."], 1,
      [o("Atomic numbers: 88 = 86 + 2", True),
       o("Atomic numbers: 88 = 84 + 4", why="The alpha's atomic number is 2, not 4 (4 is its mass number). Radon's 86 was right."),
@@ -380,7 +380,7 @@ multi("S54-05", "P7.10", 1, "Which of these are sources of background radiation?
        o("Visible light from the Sun", why="Visible light is not ionising.")],
       "Background radiation: radon from rocks, cosmic rays, food and drink, buildings and medical uses.", ["background radiation", "radon", "cosmic rays"])
 
-FB54 = "Corrected count rate = reading − background, with both in counts per minute."
+FB54 = "Corrected count rate = reading − background. Both must be in counts per minute."
 numeric("S54-06a", "P7.10", 1, "A detector reads {R} counts per minute near a source. The background count rate is {B} counts per minute. What is the corrected count rate?",
         "counts per minute", [{"R": r, "B": b, "answer": r - b} for r, b in [(150, 20), (96, 24), (230, 30), (184, 17)]],
         FB54, ["background radiation", "count rate"], wrong_from=["R + B"])
@@ -659,8 +659,8 @@ mcq("S57-11", "P7.17", 1, "Which of these releases energy from a nuclear store?"
 
 numeric("S57-12", "P7.19", 2, "Suppose each fission of uranium-235 releases {k} neutrons. How many neutrons are released by {n} fissions?", "neutrons",
         [{"k": k, "n": n, "answer": k * n} for k, n in [(2, 5), (3, 4), (3, 7), (2, 12), (3, 20), (2, 25)]],
-        "Neutrons released = neutrons per fission × number of fissions.", ["fission", "neutron"], wrong_from=["k+n"])
-work("S57-12", "Neutrons released = neutrons per fission × number of fissions.\nneutrons = {k} × {n}\nneutrons = {xA}")
+        "Multiply the neutrons per fission by the number of fissions.", ["fission", "neutron"], wrong_from=["k+n"])
+work("S57-12", "Multiply the neutrons per fission by the number of fissions.\nneutrons = {k} × {n}\nneutrons = {xA}")
 
 mcq("S57-13", "P7.18", 2, "What makes a U-235 nucleus split after it absorbs a neutron?",
     [o("It becomes unstable.", True), o("It becomes too hot.", why="It splits because the extra neutron makes it unstable."),

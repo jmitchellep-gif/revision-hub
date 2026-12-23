@@ -83,8 +83,15 @@ def work(item_id, fb, fields=None):
 
 
 def halving(a0, n, unit=""):
-    """The halvings written out: 800 → 400 → 200 Bq."""
-    return " → ".join(wn(a0 / 2 ** k) for k in range(n + 1)) + (" " + unit if unit else "")
+    """The halvings written out: 800 → 400 → 200 Bq. A long chain goes on to a new line (starting "→ ") so it fits a phone."""
+    lines, cur = [], wn(a0)
+    for k in range(1, n + 1):
+        t = wn(a0 / 2 ** k)
+        if len(cur) + 3 + len(t) > 26:
+            lines.append(cur); cur = "→ " + t
+        else:
+            cur += " → " + t
+    return "\n".join(lines + [cur]) + (" " + unit if unit else "")
 
 # Real nuclides used in templates (A, Z, symbol, name)
 NUC = [(7, 3, "Li", "lithium-7"), (17, 8, "O", "oxygen-17"), (19, 9, "F", "fluorine-19"), (27, 13, "Al", "aluminium-27"),
@@ -110,7 +117,7 @@ add(id="S51-01a", star=S, spec="P7.2", type="multi", pick="all", level=1, band="
 
 add(id="S51-01c", star=S, spec="P7.2", type="numeric", level=3, band="use it with numbers",
     stem="An atom or ion has {p} protons, {n} neutrons and {e} electrons. What is the relative charge of its nucleus?",
-    unit={"show": ""},
+    unit={"show": ""}, plus=True,
     variants=[{"p": p, "n": n, "e": e, "answer": p} for p, n, e in [(11, 12, 11), (6, 8, 6), (17, 18, 18), (8, 8, 10), (26, 30, 23), (3, 4, 2)]],
     feedback="Only the protons in the nucleus carry charge: +1 each. Neutrons add nothing, and electrons are outside the nucleus.",
     tests={"wrong_from": ["p-e", "p+n", "-e", "p+n-e"]},
@@ -146,7 +153,7 @@ add(id="S51-03", star=S, spec="P7.2", type="numeric", level=1,
     stem="How many neutrons are in a nucleus of [[{A}|{Z}|{X}]]?",
     unit={"show": "neutrons"},
     variants=[{"A": a, "Z": z, "X": x, "answer": a - z} for a, z, x, _ in NUC],
-    feedback="Neutrons = mass number − atomic number.",
+    feedback="The number of neutrons is the mass number minus the atomic number.",
     tests={"wrong_from": ["A+Z", "Z", "A"]},
     key_terms=["mass number", "atomic number"])
 
@@ -278,7 +285,7 @@ add(id="S51-15", star=S, spec="P7.3", type="typed", level=1,
     accept=["mass number", "nucleon number"],
     reject=["atomic number", "proton number", "atomic mass", "relative atomic mass"],
     tests={"right": ["Mass number", "nucleon number", "mass numbr"], "wrong": ["atomic number", "atomic mass", "proton number", "mass"]},
-    feedback="Mass number (nucleon number) = protons + neutrons.",
+    feedback="Mass number (nucleon number) is protons + neutrons.",
     key_terms=["mass number", "nucleon"])
 
 add(id="S51-16", star=S, spec="P7.3", type="numeric", level=1,
@@ -675,14 +682,14 @@ add(id="S55-22", star=S, spec="P7.13", type="spot", level=3,
 # fix only (review 2): S55-16 tests the same background-then-halve skill in the Star check.
 add(id="S55-23", star=S, spec="P7.13", type="spot", level=3, use=["fix"],
     stem="Spot the error. A counter reads 460 counts per minute near a source. The background count rate is 30 counts per minute. The half-life is 2 hours. A student predicts the reading after 2 hours.",
-    lines=["One half-life passes in 2 hours.", "After 2 hours the reading = 460 ÷ 2", "= 230 counts per minute"],
+    lines=["One half-life passes in 2 hours.", "Reading after 2 hours = 460 ÷ 2", "= 230 counts per minute"],
     wrong=1,
     carried=[2],  # later lines that are wrong only because of the first mistake
     fix={"q": "What should that line say?",
-         "options": [o("After 2 hours the reading = ((460 − 30) ÷ 2) + 30", True),
-                     o("After 2 hours the reading = (460 ÷ 2) − 30 + 30", why="Taking 30 off and adding it straight back changes nothing: this still halves the background. Take the 30 off before halving, then add it back."),
-                     o("After 2 hours the reading = (460 − 30) ÷ 2", why="That is the source's part only (215). The counter still picks up the background, so add the 30 back on."),
-                     o("After 2 hours the reading = (460 ÷ 2) − 30", why="That halves the background as well, then takes it off. Take the 30 off before halving, then add it back: ((460 − 30) ÷ 2) + 30 = 245.")]},
+         "options": [o("Reading after 2 hours = ((460 − 30) ÷ 2) + 30", True),
+                     o("Reading after 2 hours = (460 ÷ 2) − 30 + 30", why="Taking 30 off and adding it straight back changes nothing: this still halves the background. Take the 30 off before halving, then add it back."),
+                     o("Reading after 2 hours = (460 − 30) ÷ 2", why="That is the source's part only (215). The counter still picks up the background, so add the 30 back on."),
+                     o("Reading after 2 hours = (460 ÷ 2) − 30", why="That halves the background as well, then takes it off. Take the 30 off before halving, then add it back: ((460 − 30) ÷ 2) + 30 = 245.")]},
     feedback="Only the source's part halves. The average background stays the same.",
     key_terms=["background radiation", "count rate"])
 
@@ -793,7 +800,7 @@ for sfx, n, d in (("a", 2, 4), ("b", 3, 8), ("c", 4, 16)):
         vv["xA"] = wn(vv["answer"])
 
 # Worked working for the split items (the numbers come from each variant)
-work("S51-03", "Neutrons = mass number − atomic number.\nneutrons = {A} − {Z}\nneutrons = {xA}")
+work("S51-03", "The number of neutrons is the mass number minus the atomic number.\nneutrons = {A} − {Z}\nneutrons = {xA}")
 work("S51-16", "Mass number = protons + neutrons.\nmass number = {Z} + {N}\nmass number = {xA}")
 work("S55-06", {"a": "1 kBq = 1000 Bq, so multiply by 1000.\nactivity = {k} × 1000\nactivity = {xA} Bq",
                 "b": "1 kBq = 1000 Bq, so multiply by 1000.\nactivity = {k} × 1000\nactivity = {xA} Bq",

@@ -277,7 +277,7 @@ _T = 2.30e8 * 3.15e7
 numeric("S63-21", "P8.6", 3, "The Sun orbits the centre of the Milky Way. Its orbital radius is about 2.60 × 10⁴ light years and its time period is about 2.30 × 10⁸ years. "
         "1 light year = 9.46 × 10¹⁵ m and 1 year = 3.15 × 10⁷ s. Calculate the Sun's orbital speed. Give your answer to 3 significant figures.", "m/s",
         [{"R": _R, "T": _T, "L": 26000, "Y": 2.30e8, "answer": _r4(2 * PI * _R / _T)}],
-        "Change both to SI units first.\nr = 2.60 × 10⁴ × 9.46 × 10¹⁵\nr = 2.46 × 10²⁰ m\nT = 2.30 × 10⁸ × 3.15 × 10⁷\nT = 7.25 × 10¹⁵ s\nv = 2πr ÷ T\nv = 2π × 2.46 × 10²⁰ ÷ (7.25 × 10¹⁵)\nv = 2.13 × 10⁵ m/s (about 213 km/s)",
+        "Change both to SI units first.\nr = 2.60 × 10⁴ × 9.46 × 10¹⁵\nr = 2.46 × 10²⁰ m\nT = 2.30 × 10⁸ × 3.15 × 10⁷\nT = 7.25 × 10¹⁵ s\nv = 2πr ÷ T\nDistance = 2π × 2.46 × 10²⁰\nDistance = 1.546 × 10²¹ m\nv = 1.546 × 10²¹ ÷ (7.25 × 10¹⁵)\nv = 2.13 × 10⁵ m/s (about 213 km/s)",
         ["orbital speed", "orbital radius", "time period"],
         wrong_from=["3.141592653589793*R/T", "R/T", "2*3.141592653589793*R/Y", "2*3.141592653589793*L/T", "2*3.141592653589793*R/T/1000", "2*3.141592653589793*L/Y",
                     "2*3.141592653589793*T/R"])
@@ -287,7 +287,7 @@ _TP = 165 * 3 / 2 * 3.15e7
 numeric("S63-22", "P8.6", 3, "Pluto, a dwarf planet, makes 2 orbits of the Sun in the time that Neptune makes 3. Neptune's time period is 165 years. "
         "Pluto's average orbital radius is 5.91 × 10¹² m. Take 1 year = 3.15 × 10⁷ s. Calculate Pluto's average orbital speed. Give your answer to 3 significant figures.", "m/s",
         [{"R": _RP, "N": 165, "Y": 3.15e7, "answer": _r4(2 * PI * _RP / _TP)}],
-        "Pluto takes longer for each orbit.\nT = 165 × 3 ÷ 2\nT = 247.5 years\nT = 247.5 × 3.15 × 10⁷\nT = 7.796 × 10⁹ s\nv = 2πr ÷ T\nv = 2π × 5.91 × 10¹² ÷ (7.796 × 10⁹)\nv = 4760 m/s",
+        "Pluto takes longer for each orbit.\nT = 165 × 3 ÷ 2\nT = 247.5 years\nT = 247.5 × 3.15 × 10⁷\nT = 7.796 × 10⁹ s\nv = 2πr ÷ T\nDistance = 2π × 5.91 × 10¹²\nDistance = 3.713 × 10¹³ m\nv = 3.713 × 10¹³ ÷ (7.796 × 10⁹)\nv = 4760 m/s",
         ["orbital speed", "time period"],
         wrong_from=["2*3.141592653589793*R/(N*2/3*Y)", "2*3.141592653589793*R/(N*Y)", "2*3.141592653589793*R/(N*3*Y)", "2*3.141592653589793*R/(N*2*Y)",
                     "2*3.141592653589793*R/(N*1.5)", "3.141592653589793*R/(N*1.5*Y)"])
@@ -295,13 +295,13 @@ numeric("S63-22", "P8.6", 3, "Pluto, a dwarf planet, makes 2 orbits of the Sun i
 v = []
 for who, rk, T in [("Enceladus, a moon of Saturn,", 238000, 1.37), ("Dione, a moon of Saturn,", 377000, 2.74), ("Rhea, a moon of Saturn,", 527000, 4.52),
                    ("Titania, a moon of Uranus,", 436000, 8.71), ("Oberon, a moon of Uranus,", 584000, 13.5), ("Ariel, a moon of Uranus,", 191000, 2.52)]:
-    v.append({"who": who, "rkm": _n(rk), "T": T, "rm": _sf(rk * 1000), "rk": _sf(rk), "vv": _n(_sf3(2 * PI * rk * 1000 / (T * 86400)))})
+    v.append({"who": who, "rkm": _n(rk), "T": T, "rm": _sf(rk * 1000), "rk": _sf(rk), "Ts": _n(int(round(T * 86400))), "vv": _n(_sf3(2 * PI * rk * 1000 / (T * 86400)))})
 mcq("S63-23", "P8.6", 2, "{who} has an orbital radius of {rkm} km and a time period of {T} days. Which calculation gives its orbital speed in m/s?",
-    [o("2 × π × {rm} ÷ ({T} × 86 400)", True),
-     o("2 × π × {rk} ÷ ({T} × 86 400)", why="{rk} is the radius in km. For m/s it must be in metres: {rkm} km = {rm} m."),
-     o("2 × π × {rm} ÷ ({T} × 3600)", why="Multiplying by 3600 treats each day as an hour. One day is 24 × 3600 = 86 400 s."),
-     o("2 × π × {rk} ÷ ({T} × 3600)", why="Two slips: the radius must be in metres ({rm} m), and one day is 86 400 s, not 3600 s.")],
-    "For v in m/s, r must be in m (km × 1000) and T in s (days × 86 400).\nv = 2πr ÷ T\nv = 2π × {rm} ÷ ({T} × 86 400)\nv = {vv} m/s",
+    [o("2π × {rm} ÷ ({T} × 86 400)", True),
+     o("2π × {rk} ÷ ({T} × 86 400)", why="{rk} is the radius in km. For m/s it must be in metres: {rkm} km = {rm} m."),
+     o("2π × {rm} ÷ ({T} × 3600)", why="Multiplying by 3600 treats each day as an hour. One day is 24 × 3600 = 86 400 s."),
+     o("2π × {rk} ÷ ({T} × 3600)", why="Two slips: the radius must be in metres ({rm} m), and one day is 86 400 s, not 3600 s.")],
+    "For v in m/s, r must be in m (km × 1000) and T in s (days × 86 400).\nT = {T} × 86 400\nT = {Ts} s\nv = 2πr ÷ T\nv = 2π × {rm} ÷ {Ts}\nv = {vv} m/s",
     ["orbital speed", "orbital radius", "time period"], variants=v)
 
 v = []
@@ -370,13 +370,13 @@ spot("S63-28", "P8.6", 2, "Saturn's orbital radius is 1.43 × 10¹² m and its t
       o("T = 29.5 × 365 × 24 × 60", why="24 × 60 gives 1440, the number of minutes in a day. One day is 24 × 60 × 60 = 86 400 s."),
       o("T = 29.5 × 365 × 60 × 60", why="60 × 60 gives 3600, the number of seconds in an hour: the same slip as line 1. One day is 24 × 60 × 60 = 86 400 s."),
       o("T = 29.5 × 365 × 24", why="That gives the time period in hours. For seconds, multiply the days by 24 × 60 × 60 = 86 400.")],
-     "Multiplying by 3600 treats each day as an hour.\nT = 29.5 × 365 × 86 400\nT = 9.30 × 10⁸ s\nv = 2 × π × r ÷ T\nv = 2 × π × 1.43 × 10¹² ÷ (9.30 × 10⁸)\nv = 9660 m/s (about 9.7 km/s)",
+     "Multiplying by 3600 treats each day as an hour.\nT = 29.5 × 365 × 86 400\nT = 9.30 × 10⁸ s\nv = 2 × π × r ÷ T\nDistance = 2 × π × 1.43 × 10¹²\nDistance = 8.985 × 10¹² m\nv = 8.985 × 10¹² ÷ (9.30 × 10⁸)\nv = 9660 m/s (about 9.7 km/s)",
      ["orbital speed", "time period", "unit conversion"], carried=[1, 3, 4])
 
 spot("S63-29", "P8.6", 2, "A spacecraft orbits Mars 400 km above its surface, with a time period of 118 minutes (7080 s). The radius of Mars is 3390 km. A student calculates the spacecraft's orbital speed.",
      ["r = 3390 + 400", "= 3790 km", "= 3.79 × 10⁵ m", "v = 2 × π × r ÷ T", "v = 2 × π × 3.79 × 10⁵ ÷ 7080", "= 336 m/s"], 2,
      [o("= 3.79 × 10⁶ m", True),
-      o("= 3.79 × 10³ m", why="3.79 × 10³ is 3790, the number of kilometres, written in standard form. It still needs changing to metres: × 1000 gives 3.79 × 10⁶ m."),
+      o("= 3.79 × 10³ m", why="3.79 × 10³ is 3790, the number of kilometres, written in standard form. It still needs changing to metres, so multiply by 1000: 3.79 × 10⁶ m."),
       o("= 3.79 × 10⁷ m", why="One power of ten too many: 3790 × 1000 = 3 790 000, which has 6 digits after the 3, so 3.79 × 10⁶ m."),
       o("= 3.79 m", why="Metres are smaller than kilometres, so the number of metres is bigger: multiply by 1000, don't divide. 3790 km = 3.79 × 10⁶ m.")],
      "Lines 1 and 2 are right.\n3790 km = 3 790 000 m\n= 3.79 × 10⁶ m\nv = 2 × π × 3.79 × 10⁶ ÷ 7080\nv = 3360 m/s\nLines 5 and 6 are wrong only because of line 3.",
@@ -389,7 +389,7 @@ multi("S63-30", "P8.6", 1, "A student wants to use v = 2πr ÷ T to find orbital
        o("An orbital radius of 4.22 × 10⁷ m", why="This is already in metres, so it can go straight into the equation. Standard form doesn't change the unit."),
        o("A time period of 8.64 × 10⁴ s", why="This is already in seconds, so it can go straight into the equation. Standard form doesn't change the unit."),
        o("An orbital radius of 671 000 000 m", why="This is already in metres. It is a large number, but the unit is right.")],
-      "For v in m/s, r must be in m and T in s: km × 1000, minutes × 60, days × 86 400. Values already in m or s can be used as they are, however large the number or however it is written.",
+      "For v in m/s, r must be in m and T in s: km × 1000; minutes × 60; days × 86 400. Values already in m or s can be used as they are, however large the number or however it is written.",
       ["orbital radius", "time period", "unit conversion"], not_with=["S63-11"])
 
 twotier("S63-31", "P8.6", 3, "Two satellites orbit the Earth. Satellite Y's orbital radius is 4 times satellite X's, and its time period is 8 times X's.",

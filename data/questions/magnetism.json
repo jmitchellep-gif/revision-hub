@@ -23887,7 +23887,7 @@
    "spec": "P6.19",
    "type": "mcq",
    "level": 2,
-   "stem": "A transformer steps 200 V down to 50 V. Its primary coil has 800 turns. A student works out the number of turns on the secondary coil. She writes Vp ÷ Vs = Np ÷ Ns, then 200 ÷ 50 = 800 ÷ Ns. What should the next line be?",
+   "stem": "A transformer steps 200 V down to 50 V. Its primary coil has 800 turns. A student works out the number of turns on the secondary coil. She writes Vp ÷ Vs = Np ÷ Ns. Then she writes 200 ÷ 50 = 800 ÷ Ns. What should the next line be?",
    "options": [
     {
      "t": "Ns = 800 × 50 ÷ 200",
@@ -24104,7 +24104,7 @@
      {
       "t": "Vp × Vs = Np × Ns",
       "ok": false,
-      "why": "The equation is a ratio: input voltage ÷ output voltage = primary turns ÷ secondary turns."
+      "why": "The equation is a ratio of voltages and a ratio of turns: Vp ÷ Vs = Np ÷ Ns."
      },
      {
       "t": "Vs ÷ Vp = Np ÷ Ns",

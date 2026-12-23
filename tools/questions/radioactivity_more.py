@@ -405,10 +405,10 @@ spot("S57-27", "P7.18", 2, "A student describes fission.",
       o("This makes the nucleus give out light.", why="The extra neutron makes it unstable, so it splits."), o("This makes the nucleus much smaller.", why="Gaining a neutron raises the mass number by one. Then the nucleus splits.")],
      "Absorbing a neutron makes U-235 unstable, so it splits.", ["fission", "unstable nucleus"])
 
-mcq("S57-28", "P7.18", 3, "Which shows the energy transfers in a nuclear power station?",
-    [o("nuclear → thermal → kinetic → electrical", True), o("chemical → thermal → kinetic → electrical", why="That is a coal or gas station. Uranium's energy is in its nuclear store."),
-     o("nuclear → thermal → electrical → kinetic", why="The turbine's kinetic store comes before the electrical output of the generator."), o("chemical → thermal → electrical → kinetic", why="Uranium's energy is in its nuclear store, not a chemical store. And the spinning turbine (kinetic) drives the generator (electrical), so kinetic comes first.")],
-    "Nuclear store of the fuel → thermal store of the core and water (the fast fission products heat it) → kinetic store of the turbine → electrical (generator).", ["fission", "energy store"])
+mcq("S57-28", "P7.18", 3, "Which lists, in order, the energy transfers in a nuclear power station?",
+    [o("nuclear, thermal, kinetic, electrical", True), o("chemical, thermal, kinetic, electrical", why="That is a coal or gas station. Uranium's energy is in its nuclear store."),
+     o("nuclear, thermal, electrical, kinetic", why="The turbine's kinetic store comes before the electrical output of the generator."), o("chemical, thermal, electrical, kinetic", why="Uranium's energy is in its nuclear store, not a chemical store. And the spinning turbine (kinetic) drives the generator (electrical), so kinetic comes first.")],
+    "Nuclear store of the fuel → thermal store of the core and water (the fast fission products heat it) → kinetic store of the turbine. The generator then transfers the energy electrically.", ["fission", "energy store"])
 
 typed("S57-29", "P7.18", 1, "The products of fission fly apart very fast. Which energy store goes with their motion?", "One word",
       ["kinetic", "kinetic energy", "kinetic store", "ke", "kinetic energy store"], ["thermal", "chemical", "potential", "nuclear", "movement"],

@@ -13,6 +13,6 @@ multi("S12-51", "P1.22", 2, "A student investigates how a long copper wire and a
        o("Wear eye protection in case the wire snaps.", True),
        o("Use a short wire so that its extension is bigger.", why="A short wire stretches less. A long wire gives an extension big enough to measure."),
        o("Measure the length only once, with the largest load.", why="One reading can't show how extension changes with force. Measure after each load."),
-       o("Find the extension as the new length plus the old length.", why="Extension = stretched length − original length.")],
-      "Measure the original length first, then add equal loads and measure the length after each one; extension = stretched length − original length. A long wire gives a measurable extension, and eye protection guards against a snapping wire.",
+       o("Find the extension as the new length plus the old length.", why="Extension is the stretched length minus the original length.")],
+      "Measure the original length first, then add equal loads and measure the length after each one; extension is the stretched length minus the original length. A long wire gives a measurable extension, and eye protection guards against a snapping wire.",
       ["extension", "original length"])

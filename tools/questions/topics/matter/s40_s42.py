@@ -208,7 +208,7 @@ numeric("S40-09", "P5.7", 1, "{txt} Take g = 10 N/kg.", "{u}", v,
         wrong_from=["hm*rho/k", "h*rho*10/k", "hm*rho*10", "hm*rho/10/k", "h/10*rho*10/k", "h/1000*rho*10/k", "hm*rho*10/k/100"],
         not_with=["S40-21"])
 _split_by("S40-09", notes=("depth in m", "depth in cm", "answer in kPa"))
-_set("S40-09a", feedback="Pressure difference = height × density × gravitational field strength. Use the depth in metres. The answer comes out in pascals (Pa).\n"
+_set("S40-09a", feedback="p is the pressure difference, h the depth in metres, ρ the density and g the gravitational field strength. The answer comes out in pascals (Pa).\n"
                          "p = h × ρ × g\np = {h0} × {rhos} × 10\np = {ans} Pa")
 _set("S40-09b", feedback="Use the depth in metres: divide centimetres by 100. Leaving the depth in cm is the most common way marks are lost here.\n"
                          "h = {h0} ÷ 100\nh = {hms} m\np = h × ρ × g\np = {hms} × {rhos} × 10\np = {ans} Pa")
@@ -332,8 +332,8 @@ mcq("S40-15", "P5.7", 2, "A tank holds water 1.20 m deep. A small air bubble is 
 
 mcq("S40-16", "P5.7", 2, "Three open containers stand on a table: a narrow tube, a wide tank, and a vase that is wider at the top than at the bottom. Each holds water to a depth of 20 cm. How do the pressure differences between the surface and the bottom compare?",
     [o("Equal in all three", True),
-     o("Greatest in the tank", why="The tank holds the most water, but the extra water is spread over a bigger base. Pressure difference = h × ρ × g depends only on depth, density and g."),
-     o("Equal in the tank and vase, least in the tube", why="The tube holds the least water, but the amount doesn't matter. Pressure difference = h × ρ × g depends only on depth, density and g, which are the same in all three."),
+     o("Greatest in the tank", why="The tank holds the most water, but the extra water is spread over a bigger base. Pressure difference = h × ρ × g. It depends only on depth, density and g."),
+     o("Equal in the tank and vase, least in the tube", why="The tube holds the least water, but the amount doesn't matter. Pressure difference = h × ρ × g. It depends only on depth, density and g, which are the same in all three."),
      o("Greatest in the vase", why="The vase holds extra water above its sloping sides, but those sides also push back on the water. Only the depth, the density and g decide the pressure difference.")],
     "Pressure difference = h × ρ × g. The depth (20 cm), the density (water) and g are the same for all three, so the pressure difference at the bottom is the same. The shape and amount of water don't matter.",
     ["pressure difference", "depth"], not_with=["S40-07"])
@@ -349,13 +349,13 @@ twotier("S40-17", "P5.7", 2,
          o("The water at the bottom is much denser than at the top.", why="Water's density is almost the same at every depth. The pressure is greater lower down because there is more water above.", sup="At the bottom"),
          o("Waves at the surface hit the top of the wall hardest.", why="Waves add little. In still water the pressure increases steadily with depth, so it is greatest at the bottom.", sup="At the top"),
          o("Water pressure depends only on direction, not on depth.", why="At a point the pressure is the same in every direction, and it increases with depth: p = h × ρ × g.", sup="The same at every height")],
-        "Pressure difference = h × ρ × g, so the water pressure increases with depth. The bottom of the dam has the greatest depth of water above it, so it needs the thickest wall. Thinking the water's density changes with depth is a common exam mistake.",
+        "Pressure difference = h × ρ × g: the water pressure increases with depth. The bottom of the dam has the greatest depth of water above it, so it needs the thickest wall. Thinking the water's density changes with depth is a common exam mistake.",
         ["pressure difference", "depth"], not_with=["S40-07"])
 
 cols("S40-18", "P5.7", 2, "At a depth of 3.0 m in water, the pressure difference from the surface is 30 kPa. Choose one answer in each column.",
      [("Pressure difference at a depth of 6.0 m in water",
        [o("60 kPa", True),
-        o("30 kPa", why="Pressure difference = h × ρ × g, so it increases with depth. Twice the depth gives twice the pressure difference."),
+        o("30 kPa", why="Pressure difference = h × ρ × g: it increases with depth. Twice the depth gives twice the pressure difference."),
         o("15 kPa", why="Going deeper increases the pressure. Twice the depth gives twice the pressure difference.")]),
       ("Pressure difference at a depth of 3.0 m in oil of density 800 kg/m³",
        [o("24 kPa", True),
@@ -375,7 +375,7 @@ twotier("S40-19", "P5.7", 2,
          o("X is highest, so the water there has the most gravitational potential energy.", why="What pushes water out is the pressure, which increases with the depth of water above the hole. X has the least.", sup="X"),
          o("Pressure is the same at every point in water that is at rest.", why="At one point it is the same in every direction, but it increases with depth: p = h × ρ × g.", sup="They are all the same"),
          o("X has the least water above it pushing down, so its water escapes most easily.", why="Less water above means less pressure pushing the water out, so X is the slowest.", sup="X")],
-        "Pressure difference = h × ρ × g, so the pressure is greatest at the hole with the most water above it. Water squirts out of Z fastest.",
+        "Pressure difference = h × ρ × g: the pressure is greatest at the hole with the most water above it. Water squirts out of Z fastest.",
         ["pressure difference", "depth"], not_with=["S40-02"])
 
 multi("S40-20", "P5.7", 2, "The bottom of a swimming pool is 2.0 m below the surface. Which of these would increase the pressure difference between the surface and the bottom? Choose all that apply.",
@@ -409,9 +409,9 @@ spot("S40-61", "P5.7", 2, "A tank holds oil 3.0 m deep. Density of oil = 800 kg/
      ["p = h × ρ", "= 3.0 × 800", "= 2400 Pa"], 0,
      [o("p = h × ρ × g", True),
       o("p = h × m × g", why="That mixes in the gravitational potential energy equation. Pressure difference uses density ρ, not mass m."),
-      o("p = h × ρ ÷ g", why="g multiplies: pressure difference = height × density × gravitational field strength."),
+      o("p = h × ρ ÷ g", why="g multiplies: pressure difference = h × ρ × g."),
       o("p = h × m ÷ g", why="Two slips: it is density ρ, not mass, and g multiplies.")],
-     "Pressure difference = height × density × gravitational field strength\np = h × ρ × g\n= 3.0 × 800 × 10\n= 24 000 Pa\nLeaving out g usually scores no marks.",
+     "The missing factor is g, the gravitational field strength.\np = h × ρ × g\n= 3.0 × 800 × 10\n= 24 000 Pa\nLeaving out g usually scores no marks.",
      ["pressure difference", "gravitational field strength"], carried=[1, 2], practice=True)
 
 spot("S40-62", "P5.7", 3, "A diver is 15 m below the surface of the sea. Density of sea water = 1030 kg/m³. Atmospheric pressure = 100 kPa. g = 10 N/kg. A student calculates the total pressure on the diver.",
@@ -511,7 +511,7 @@ cols("S41-04", "P5.15", 2, "How does a gas cause a pressure on the walls of its 
         o("Pulls the wall inwards", why="A molecule bouncing off the wall pushes it outwards, not inwards.")]),
       ("How this gives a pressure",
        [o("Total force ÷ area of wall", True),
-        o("Total force × area of wall", why="Pressure = force ÷ area, not force × area."),
+        o("Total force × area of wall", why="Pressure = force ÷ area. It is not force × area."),
         o("Total hits ÷ area of wall", why="A count of hits isn't a force. Pressure = total force ÷ area.")])],
      "Molecules move randomly and collide with the walls. Each collision exerts a force on the wall. The total force divided by the area of the wall is the pressure.",
      ["gas pressure", "collisions", "force"],
@@ -739,13 +739,13 @@ typed("S41-18", "P5.15", 2, "Complete the sentence. The pressure of a gas on a w
       ["volume", "mass", "size", "length", "time", "density", "height", "width", "thickness", "number of molecules", "temperature", "number of collisions", "volume of the container", "surface"],
       "Pressure = force ÷ area. The total force from all the collisions, divided by the area of the wall, gives the gas pressure on it.",
       ["gas pressure", "force", "area"],
-      rw={"volume": "Pressure is force ÷ area, not force ÷ volume. The wall is a surface: use its area.",
+      rw={"volume": "Pressure is force ÷ area. It is not force ÷ volume. The wall is a surface: use its area.",
           "mass": "Pressure is force ÷ area. Mass doesn't come into it.",
           "size": "Say which size: pressure = force ÷ area.",
           "length": "Pressure = force ÷ area: a length alone isn't enough.",
           "width": "Pressure = force ÷ area: a width alone isn't enough.",
           "height": "Pressure = force ÷ area: a height alone isn't enough.",
-          "perimeter": "Pressure = force ÷ area, not ÷ perimeter.",
+          "perimeter": "Pressure = force ÷ area. It is not force ÷ perimeter.",
           "thickness": "The wall's thickness doesn't matter. Pressure = force ÷ area.",
           "weight": "Pressure = force ÷ area. The weight of the wall doesn't come into it.",
           "time": "Pressure = force ÷ area. Dividing by time doesn't give a pressure.",
@@ -1001,7 +1001,7 @@ _split_by("S42-10", notes=("°C to K", "K to °C", "below 0 °C"), levels=(1, 1,
 _set("S42-10a", feedback="Temperature in K = temperature in °C + 273. Subtracting 273 instead of adding is the most common mistake: a kelvin temperature is never negative.\n"
                          "T = {xs} + 273\nT = {ans} K")
 _set("S42-10b", feedback="Temperature in °C = temperature in K − 273.\nT = {xs} − 273\nT = {ans} °C")
-_set("S42-10c", feedback="Temperature in K = temperature in °C + 273, and temperature in °C = temperature in K − 273. A kelvin temperature is never negative.\n"
+_set("S42-10c", feedback="Temperature in K = temperature in °C + 273. Temperature in °C = temperature in K − 273. A kelvin temperature is never negative.\n"
                          "T = {xs} {op} 273\nT = {ans} {u}")
 
 v = []

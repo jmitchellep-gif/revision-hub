@@ -471,7 +471,7 @@ for Q, Qu, V, Vu, th, kj in [(5, "C", 12, "V", "a car lamp", 0), (20, "C", 6, "V
     v.append({"Q": Q, "Qu": Qu, "V": V, "Vu": Vu, "thing": th, "gw": " Give your answer in kJ." if kj else "", "u": "kJ" if kj else "J",
               "answer": r6(q * vv / 1000 if kj else q * vv)})
 numeric("S14-11", "P2.21", 1, "A charge of {Q} {Qu} passes through {thing}. The voltage across it is {V} {Vu}. How much energy is transferred?{gw}", "{u}", v,
-        "Energy transferred = charge × voltage, with charge in coulombs and voltage in volts (1 kV is 1000 V, 1 mC is 0.001 C).",
+        "Energy = charge × voltage, with charge in coulombs and voltage in volts (1 kV is 1000 V, 1 mC is 0.001 C).",
         ["energy", "charge", "voltage"], wrong_from=["Q/V", "V/Q", "Q*V", "Q*V*1000", "Q*V/1000"])
 split("S14-11", lambda v: 2 if v["Qu"] == "mC" or v["Vu"] == "kV" else 1 if v["u"] == "kJ" else 0,
       notes=("charge in C, voltage in V", "answer in kJ", "kV or mC"))
@@ -569,7 +569,7 @@ numeric("S14-18", "P2.21", 2, "When {Q} C of charge passes through a heater, {E}
         "Find the voltage first.\nE = Q × V\n{E} = {Q} × V\nV = {En} ÷ {Qn}\nV = {Vc} V\nThe voltage stays the same, so put it in with the new charge.\nE = Q × V\nE = {Q2} × {Vc}\nE = {ans} J",
         ["energy", "charge", "voltage"], wrong_from=["E*Q2", "E/Q", "E+Q2", "E*Q/Q2"])
 
-mcq("S14-19", "P2.21", 1, "A 12 V battery transfers 60 J of energy. A student works out the charge that flows. She writes E = Q × V, then 60 = Q × 12. What should the next line be?",
+mcq("S14-19", "P2.21", 1, "A 12 V battery transfers 60 J of energy. A student works out the charge that flows. She writes E = Q × V. Then she writes 60 = Q × 12. What should the next line be?",
     [o("Q = 60 ÷ 12", True),
      o("Q = 60 × 12", why="Q is multiplied by 12, so divide both sides of 60 = Q × 12 by 12, which gives 60 ÷ 12."),
      o("Q = 12 ÷ 60", why="That is upside down. Dividing both sides of 60 = Q × 12 by 12 gives 60 ÷ 12."),
@@ -595,7 +595,7 @@ multi("S14-21", "P2.21", 2, "Which of these transfer 60 J of energy? Choose all 
        o("120 C passing through a voltage of 2 V", why="120 ÷ 2 gives 60, but energy = charge × voltage, so multiply: 120 × 2 gives 240 J."),
        o("50 C passing through a voltage of 10 V", why="50 + 10 gives 60, but energy = charge × voltage, so multiply: 50 × 10 gives 500 J."),
        o("6 C passing through a voltage of 12 V", why="Energy = charge × voltage, so this gives 6 × 12, which is 72 J.")],
-      "Energy transferred = charge × voltage. Multiply: 5 × 12, 20 × 3 and 0.5 × 120 all give 60 J.",
+      "Energy = charge × voltage. Multiply: 5 × 12, 20 × 3 and 0.5 × 120 all give 60 J.",
       ["energy", "charge", "voltage"])
 
 # =====================================================================
@@ -811,7 +811,7 @@ numeric("S15-16", "P2.13", 3, "The current through a resistor is {I1} A when the
         "Find the resistance first.\nV = I × R\n{V1} = {I1} × R\nR = {V1} ÷ {I1}\nR = {Rc} Ω\nThen put the new voltage and that resistance into the same equation.\nV = I × R\n{V2} = I × {Rc}\nI = {V2} ÷ {Rc}\nI = {ans} A\nFor a fixed resistance, the current is proportional to the voltage.",
         ["resistance", "current", "voltage"], wrong_from=["I1*V1/V2", "I1", "V2*I1", "V2/(V1*I1)"])
 
-mcq("S15-17", "P2.13", 1, "There is a voltage of 6.0 V across a 30 Ω resistor. A student works out the current. He writes V = I × R, then 6.0 = I × 30. What should the next line be?",
+mcq("S15-17", "P2.13", 1, "There is a voltage of 6.0 V across a 30 Ω resistor. A student works out the current. He writes V = I × R. Then he writes 6.0 = I × 30. What should the next line be?",
     [o("I = 6.0 ÷ 30", True),
      o("I = 30 ÷ 6.0", why="That is upside down. Dividing both sides of 6.0 = I × 30 by 30 gives 6.0 ÷ 30."),
      o("I = 6.0 × 30", why="I is multiplied by 30, so divide both sides of 6.0 = I × 30 by 30, which gives 6.0 ÷ 30."),

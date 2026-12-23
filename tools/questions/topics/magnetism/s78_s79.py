@@ -984,7 +984,7 @@ _item("S79-21c").update(feedback="{conv}\n" + _W21 + "\nCheck: the coil with mor
 for _id in ("S79-21a", "S79-21b", "S79-21c"):
     _fields(_item(_id), _f21)
 
-mcq("S79-23", "P6.19", 2, "A transformer steps 200 V down to 50 V. Its primary coil has 800 turns. A student works out the number of turns on the secondary coil. She writes Vp ÷ Vs = Np ÷ Ns, then 200 ÷ 50 = 800 ÷ Ns. What should the next line be?",
+mcq("S79-23", "P6.19", 2, "A transformer steps 200 V down to 50 V. Its primary coil has 800 turns. A student works out the number of turns on the secondary coil. She writes Vp ÷ Vs = Np ÷ Ns. Then she writes 200 ÷ 50 = 800 ÷ Ns. What should the next line be?",
     [o("Ns = 800 × 50 ÷ 200", True),
      o("Ns = 800 × 200 ÷ 50", why="That is upside down: it gives more turns to the coil with the lower voltage. The coil with the higher voltage must have more turns."),
      o("Ns = 50 ÷ (800 × 200)", why="800 should multiply, not divide: more primary turns means more secondary turns for the same voltages. Only 200 goes on the bottom."),
@@ -1128,7 +1128,7 @@ spot("S79-37", "P6.20", 2, "A substation transformer has an input voltage of 11 
 spot("S79-61", "P6.19", 2, "A transformer has 2000 turns on its primary coil and 100 turns on its secondary coil. The input voltage is 240 V. A student calculates the output voltage.",
      ["Vp ÷ Vs = Ns ÷ Np", "240 ÷ Vs = 100 ÷ 2000", "Vs = 240 × 2000 ÷ 100", "Vs = 4800 V"], 0,
      [o("Vp ÷ Vs = Np ÷ Ns", True),
-      o("Vp × Vs = Np × Ns", why="The equation is a ratio: input voltage ÷ output voltage = primary turns ÷ secondary turns."),
+      o("Vp × Vs = Np × Ns", why="The equation is a ratio of voltages and a ratio of turns: Vp ÷ Vs = Np ÷ Ns."),
       o("Vs ÷ Vp = Np ÷ Ns", why="Both sides must be the same way up: input over output for the voltages and for the turns."),
       o("Vp × Np = Vs × Ns", why="That is the same mistake rearranged: it says the coil with more turns has the lower voltage. Keep it as a ratio: Vp ÷ Vs = Np ÷ Ns.")],
      "Vp ÷ Vs = Np ÷ Ns\n240 ÷ Vs = 2000 ÷ 100\nVs = 240 × 100 ÷ 2000\nVs = 12 V\nCheck: fewer secondary turns must give a lower voltage, so 4800 V can't be right.",

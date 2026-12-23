@@ -32,7 +32,7 @@ add(id="S53-22", star="S53", spec="P7.8", type="nuclide", errors={"swap": "The n
     stem="A nucleus decays by {how} emission. The new nucleus is [[{B}|{W}|{Y}]]. Complete the symbol for the nucleus that decayed.", symbol="{X}",
     variants=[{"how": how, "B": b, "W": w, "Y": y, "X": x, "answer": {"A": a, "Z": z}, "common": _pcommon(how, a, z)}
               for how, a, z, x, b, w, y in PARENT],
-    feedback="Work backwards: the nucleus that decayed = the new nucleus + the particle. Alpha: add 4 to the mass number and 2 to the atomic number. Beta: the mass number is the same and the atomic number is 1 less.",
+    feedback="Work backwards: the new nucleus and the particle together make the nucleus that decayed. Alpha: add 4 to the mass number and 2 to the atomic number. Beta: the mass number is the same and the atomic number is 1 less.",
     key_terms=["nuclear equation", "alpha decay", "beta decay"])
 
 # Real reactions: D + T fusion, both D + D branches, Chadwick's Be-9 + α, Rutherford's N-14 + α, Li-7 + p
@@ -62,22 +62,22 @@ mcq("S53-24", "P7.8", 2, "[[216|84|X]] decays by alpha emission to a nucleus Y. 
     ["nuclear equation", "alpha decay"], not_with=["S53-12", "S53-14"])
 
 spot("S53-25", "P7.8", 3, "A student works out how many alpha and beta particles are emitted as [[238|92|U]] decays to [[226|88|Ra]].",
-     ["Mass number falls by 238 − 226 = 12",
-      "Number of alpha particles = 12 ÷ 4",
+     ["Fall in mass number = 238 − 226 = 12",
+      "Alphas = 12 ÷ 4",
       "= 3",
-      "Atomic number after the alphas = 92 − (3 × 4)",
+      "Z after alphas = 92 − (3 × 4)",
       "= 80",
-      "Radium is 88, and 88 − 80 = 8, so 8 beta particles"], 3,
-     [o("Atomic number after the alphas = 92 − (3 × 2)", True),
-      o("Atomic number after the alphas = 92 + (3 × 2)", why="Each alpha particle carries 2 protons away, so the atomic number goes down, not up."),
-      o("Atomic number after the alphas = 92 − 2", why="That allows for only one alpha particle. There are 3, each taking 2 off: 92 − (3 × 2)."),
-      o("Atomic number after the alphas = 92 + 2", why="Two things are wrong: there are 3 alpha particles, not 1, and each lowers the atomic number by 2: 92 − (3 × 2) = 86.")],
+      "Betas = 88 − 80 = 8"], 3,
+     [o("Z after alphas = 92 − (3 × 2)", True),
+      o("Z after alphas = 92 + (3 × 2)", why="Each alpha particle carries 2 protons away, so the atomic number goes down, not up."),
+      o("Z after alphas = 92 − 2", why="That allows for only one alpha particle. There are 3, each taking 2 off: 92 − (3 × 2)."),
+      o("Z after alphas = 92 + 2", why="Two things are wrong: there are 3 alpha particles, not 1, and each lowers the atomic number by 2: 92 − (3 × 2) = 86.")],
      "Each alpha lowers the atomic number by 2 (its 4 is the mass number). 92 − 6 = 86, and radium is 88, so there are 2 beta particles, each adding 1.",
      ["nuclear equation", "alpha decay", "beta decay"], carried=[4, 5])
 _nw("S53-21")   # its working shows the method S53-21 asks for
 
 spot("S53-26", "P7.8", 2, "A student finds how many neutrons are released when uranium-235 absorbs a neutron and splits into caesium-140 and rubidium-93.",
-     ["Uranium-235 + 1 neutron → caesium-140 + rubidium-93 + x neutrons",
+     ["[[235|92|U]] + [[1|0|n]] → [[140|55|Cs]] + [[93|37|Rb]] + x [[1|0|n]]",
       "Atomic numbers: 92 + 0 = 55 + 37, so they balance",
       "Mass numbers: 235 = 140 + 93 + x",
       "So x = 2"], 2,
@@ -112,9 +112,9 @@ _nw("S53-06")   # its options state that a neutron changes into a proton
 NALPHA = [(224, 88, "Ra"), (244, 96, "Cm"), (243, 95, "Am"), (234, 92, "U"), (232, 90, "Th"), (220, 86, "Rn")]
 numeric("S53-29", "P7.7", 2, "[[{A}|{Z}|{X}]] emits an alpha particle. How many neutrons are in the new nucleus?", "neutrons",
         [{"A": a, "Z": z, "X": x, "answer": a - z - 2} for a, z, x in NALPHA],
-        "The new nucleus has mass number {A} − 4 and atomic number {Z} − 2. Neutrons = mass number − atomic number: 2 fewer than the {X} nucleus had.",
+        "The new nucleus has mass number {A} − 4 and atomic number {Z} − 2. The number of neutrons is the mass number minus the atomic number: 2 fewer than the {X} nucleus had.",
         ["alpha decay", "neutron"], wrong_from=["A-Z", "A-Z-4", "A-4", "Z-2", "A-Z+2"])
-work("S53-29", "An alpha particle takes 4 off the mass number and 2 off the atomic number. Neutrons = mass number − atomic number.\n"
+work("S53-29", "An alpha particle takes 4 off the mass number and 2 off the atomic number. The number of neutrons is the mass number minus the atomic number.\n"
      "new mass number = {A} − 4\nnew mass number = {xm}\nnew atomic number = {Z} − 2\nnew atomic number = {xz}\nneutrons = {xm} − {xz}\nneutrons = {xA}",
      lambda v: {"xm": v["A"] - 4, "xz": v["Z"] - 2})
 
@@ -133,5 +133,5 @@ multi("S53-31", "P7.7", 3, "A nucleus emits radiation several times. The final n
        o("Two alpha particles and four beta particles", why="The atomic numbers cancel (−4 + 4), but two alphas lower the mass number by 8, not 4."),
        o("One alpha particle and two gamma rays", why="Gamma changes neither number, so the atomic number is still 2 less."),
        o("Four beta particles", why="Beta leaves the mass number the same, and four of them raise the atomic number by 4.")],
-      "Alpha: mass number − 4, atomic number − 2. Beta: atomic number + 1. Neutron: mass number − 1. One alpha and two betas, or four neutrons, give mass number − 4 with the atomic number back where it started.",
+      "Alpha: mass number − 4; atomic number − 2. Beta: atomic number + 1. Neutron: mass number − 1. One alpha and two betas, or four neutrons, give mass number − 4 with the atomic number back where it started.",
       ["alpha decay", "beta decay", "neutron"])

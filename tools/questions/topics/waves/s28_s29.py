@@ -794,10 +794,10 @@ spot("S28-62", "P3.18", 2, "On a student's tracing, the incident ray makes an an
 spot("S28-63", "P3.19", 2, "A student plots sin i on the y-axis against sin r on the x-axis. She uses her straight line to find the refractive index of the glass.",
      ["The line passes through the origin.", "It also passes through the points (0.30, 0.45) and (0.60, 0.90).", "Gradient = 0.60 ÷ 0.90", "= 0.67", "So the refractive index is 0.67."], 2,
      [o("Gradient = 0.90 ÷ 0.60", True),
-      o("Gradient = 0.30 ÷ 0.45", why="That is still change across ÷ change up, just from the other point, so it gives 0.67 again. Gradient = change up ÷ change across: 0.90 ÷ 0.60."),
+      o("Gradient = 0.30 ÷ 0.45", why="That is still change across ÷ change up, just from the other point, so it gives 0.67 again. Gradient is change up ÷ change across: 0.90 ÷ 0.60."),
       o("Gradient = 0.45 ÷ 0.60", why="That takes the value up from one point and the value across from the other. Use one point on a line through the origin: 0.90 ÷ 0.60."),
       o("Gradient = 0.90 ÷ 0.30", why="That takes the value up from one point and the value across from the other, giving 3.0. Use one point on a line through the origin: 0.90 ÷ 0.60.")],
-     "Gradient = change up ÷ change across\n= 0.90 ÷ 0.60\n= 1.5\nThat is the refractive index. A value below 1 should look wrong.",
+     "Gradient\n= change up ÷ change across\n= 0.90 ÷ 0.60\n= 1.5\nThat is the refractive index. A value below 1 should look wrong.",
      ["gradient", "refractive index"], carried=[3, 4], practice=True)
 
 spot("S28-64", "P3.17", 2, "A student describes a ray of light passing through a triangular glass prism.",

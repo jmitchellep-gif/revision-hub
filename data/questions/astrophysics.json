@@ -6495,7 +6495,7 @@
    "stem": "Spot the error. g at the Earth's surface is 10 N/kg and at the Moon's surface 1.6 N/kg. A student compares an astronaut's weight in the two places.",
    "lines": [
     "Her mass is the same in both places.",
-    "Weight on Earth ÷ weight on Moon = 1.6 ÷ 10",
+    "W on Earth ÷ W on Moon = 1.6 ÷ 10",
     "= 0.16",
     "So she weighs 0.16 times as much on Earth as on the Moon."
    ],
@@ -6504,22 +6504,22 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Weight on Earth ÷ weight on Moon = 10 ÷ 1.6",
+      "t": "W on Earth ÷ W on Moon = 10 ÷ 1.6",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Weight on Moon ÷ weight on Earth = 10 ÷ 1.6",
+      "t": "W on Moon ÷ W on Earth = 10 ÷ 1.6",
       "ok": false,
-      "why": "Weight on the Moon is the smaller one, so this ratio must be less than 1. Weight on Earth ÷ weight on Moon = 10 ÷ 1.6."
+      "why": "Weight on the Moon is the smaller one, so this ratio must be less than 1. Weight on Earth ÷ weight on Moon is 10 ÷ 1.6."
      },
      {
-      "t": "Weight on Earth ÷ weight on Moon = 10 − 1.6",
+      "t": "W on Earth ÷ W on Moon = 10 − 1.6",
       "ok": false,
       "why": "Taking away gives the difference in g, not how many times bigger. Divide: 10 ÷ 1.6."
      },
      {
-      "t": "Weight on Moon ÷ weight on Earth = 10 − 1.6",
+      "t": "W on Moon ÷ W on Earth = 10 − 1.6",
       "ok": false,
       "why": "Two slips: the ratio is weight on Earth ÷ weight on Moon, and 'how many times' needs a division, 10 ÷ 1.6."
      }
@@ -11912,6 +11912,7 @@
      "Rk": "6.79 × 10⁶",
      "Tb": "5570",
      "cv": "",
+     "C": "4.266 × 10⁷",
      "xA": "7660"
     },
     {
@@ -11925,6 +11926,7 @@
      "Rk": "4.22 × 10⁷",
      "Tb": "86 400",
      "cv": "",
+     "C": "2.652 × 10⁸",
      "xA": "3070"
     },
     {
@@ -11938,6 +11940,7 @@
      "Rk": "2.66 × 10⁷",
      "Tb": "43 100",
      "cv": "",
+     "C": "1.671 × 10⁸",
      "xA": "3880"
     },
     {
@@ -11951,6 +11954,7 @@
      "Rk": "3.84 × 10⁸",
      "Tb": "2 360 000",
      "cv": "",
+     "C": "2.413 × 10⁹",
      "xA": "1020"
     },
     {
@@ -11964,6 +11968,7 @@
      "Rk": "1.50 × 10¹¹",
      "Tb": "(3.16 × 10⁷)",
      "cv": "",
+     "C": "9.425 × 10¹¹",
      "xA": "29 800"
     },
     {
@@ -11977,10 +11982,11 @@
      "Rk": "6.92 × 10⁶",
      "Tb": "5730",
      "cv": "",
+     "C": "4.348 × 10⁷",
      "xA": "7590"
     }
    ],
-   "feedback": "{cv}v = 2 × π × r ÷ T\nv = 2 × π × {Rm} ÷ {Tb}\nv = {xA} m/s",
+   "feedback": "{cv}v = 2 × π × r ÷ T\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -12044,6 +12050,7 @@
      "Rk": "3.84 × 10⁸",
      "Tb": "2 358 720",
      "cv": "Use r in m and T in s: 27.3 days is 27.3 × 86 400, which is 2 358 720 s.\n",
+     "C": "2.413 × 10⁹",
      "xA": "1020"
     },
     {
@@ -12057,6 +12064,7 @@
      "Rk": "4.22 × 10⁷",
      "Tb": "86 400",
      "cv": "Use r in m and T in s: 24.0 hours is 24.0 × 3600, which is 86 400 s.\n",
+     "C": "2.652 × 10⁸",
      "xA": "3070"
     },
     {
@@ -12070,6 +12078,7 @@
      "Rk": "2.66 × 10⁷",
      "Tb": "43 200",
      "cv": "Use r in m and T in s: 12.0 hours is 12.0 × 3600, which is 43 200 s.\n",
+     "C": "1.671 × 10⁸",
      "xA": "3870"
     },
     {
@@ -12083,6 +12092,7 @@
      "Rk": "4.22 × 10⁸",
      "Tb": "152 928",
      "cv": "Use r in m and T in s: 1.77 days is 1.77 × 86 400, which is 152 928 s.\n",
+     "C": "2.652 × 10⁹",
      "xA": "17 300"
     },
     {
@@ -12096,6 +12106,7 @@
      "Rk": "1.22 × 10⁹",
      "Tb": "1 373 760",
      "cv": "Use r in m and T in s: 15.9 days is 15.9 × 86 400, which is 1 373 760 s.\n",
+     "C": "7.665 × 10⁹",
      "xA": "5580"
     },
     {
@@ -12109,6 +12120,7 @@
      "Rk": "9.38 × 10⁶",
      "Tb": "27 540",
      "cv": "Use r in m and T in s: 7.65 hours is 7.65 × 3600, which is 27 540 s.\n",
+     "C": "5.894 × 10⁷",
      "xA": "2140"
     },
     {
@@ -12122,10 +12134,11 @@
      "Rk": "6.79 × 10⁶",
      "Tb": "5568",
      "cv": "Use r in m and T in s: 92.8 minutes is 92.8 × 60, which is 5568 s.\n",
+     "C": "4.266 × 10⁷",
      "xA": "7660"
     }
    ],
-   "feedback": "{cv}v = 2 × π × r ÷ T\nv = 2 × π × {Rm} ÷ {Tb}\nv = {xA} m/s",
+   "feedback": "{cv}v = 2 × π × r ÷ T\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -12189,6 +12202,7 @@
      "Rk": "2.28 × 10⁸",
      "Tb": "(5.94 × 10⁷)",
      "cv": "Use r in m and T in s: 2.28 × 10⁸ km is 2.28 × 10¹¹ m (km × 1000), and 687 days is 687 × 86 400, which is 5.94 × 10⁷ s.\n",
+     "C": "1.433 × 10¹²",
      "xA": "24 100"
     },
     {
@@ -12202,6 +12216,7 @@
      "Rk": "671 000",
      "Tb": "306 720",
      "cv": "Use r in m and T in s: 671 000 km is 6.71 × 10⁸ m (km × 1000), and 3.55 days is 3.55 × 86 400, which is 306 720 s.\n",
+     "C": "4.216 × 10⁹",
      "xA": "13 700"
     },
     {
@@ -12215,6 +12230,7 @@
      "Rk": "1.08 × 10⁸",
      "Tb": "(1.94 × 10⁷)",
      "cv": "Use r in m and T in s: 1.08 × 10⁸ km is 1.08 × 10¹¹ m (km × 1000), and 225 days is 225 × 86 400, which is 1.94 × 10⁷ s.\n",
+     "C": "6.786 × 10¹¹",
      "xA": "34 900"
     },
     {
@@ -12228,6 +12244,7 @@
      "Rk": "7.78 × 10⁸",
      "Tb": "(3.75 × 10⁸)",
      "cv": "Use r in m and T in s: 7.78 × 10⁸ km is 7.78 × 10¹¹ m (km × 1000), and 11.9 years is 11.9 × 365 × 86 400, which is 3.75 × 10⁸ s.\n",
+     "C": "4.888 × 10¹²",
      "xA": "13 000"
     },
     {
@@ -12241,6 +12258,7 @@
      "Rk": "1.07 × 10⁶",
      "Tb": "617 760",
      "cv": "Use r in m and T in s: 1.07 × 10⁶ km is 1.07 × 10⁹ m (km × 1000), and 7.15 days is 7.15 × 86 400, which is 617 760 s.\n",
+     "C": "6.723 × 10⁹",
      "xA": "10 900"
     },
     {
@@ -12254,10 +12272,11 @@
      "Rk": "4.50 × 10⁹",
      "Tb": "(5.20 × 10⁹)",
      "cv": "Use r in m and T in s: 4.50 × 10⁹ km is 4.50 × 10¹² m (km × 1000), and 165 years is 165 × 365 × 86 400, which is 5.20 × 10⁹ s.\n",
+     "C": "2.827 × 10¹³",
      "xA": "5430"
     }
    ],
-   "feedback": "{cv}v = 2 × π × r ÷ T\nv = 2 × π × {Rm} ÷ {Tb}\nv = {xA} m/s",
+   "feedback": "{cv}v = 2 × π × r ÷ T\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -13616,7 +13635,7 @@
    "spec": "P8.6",
    "type": "mcq",
    "level": 1,
-   "stem": "In orbital speed = (2 × π × orbital radius) ÷ time period, what does 2 × π × orbital radius stand for?",
+   "stem": "Orbital speed v = 2 × π × r ÷ T. Here r is the orbital radius and T is the time period. What does 2 × π × r stand for?",
    "options": [
     {
      "t": "The distance round the orbit",
@@ -13660,7 +13679,7 @@
    "spec": "P8.6",
    "type": "columns",
    "level": 1,
-   "stem": "To use orbital speed = (2 × π × orbital radius) ÷ time period, what unit should each quantity be in? Choose one answer in each column.",
+   "stem": "Orbital speed v = 2 × π × r ÷ T. Here r is the orbital radius and T is the time period. To use it, what unit should each quantity be in? Choose one answer in each column.",
    "columns": [
     {
      "q": "Orbital speed",
@@ -14662,12 +14681,12 @@
     {
      "t": "Using T in hours",
      "ok": false,
-     "why": "27.3 days is 655.2 hours, and 2π × 3.84 × 10⁸ ÷ 655.2 = 3.68 × 10⁶ m/s, not 8.84 × 10⁷ m/s."
+     "why": "27.3 days is 655.2 hours. Using hours gives 3.68 × 10⁶ m/s, not 8.84 × 10⁷ m/s."
     },
     {
      "t": "Leaving out 2 × π",
      "ok": false,
-     "why": "With T in seconds, leaving out 2π gives 3.84 × 10⁸ ÷ 2 358 720 = 163 m/s, not 8.84 × 10⁷ m/s."
+     "why": "With T in seconds, leaving out 2π gives 163 m/s, not 8.84 × 10⁷ m/s."
     },
     {
      "t": "Using r ÷ 2",
@@ -14675,7 +14694,7 @@
      "why": "With T in seconds, half the radius gives about 511 m/s, not 8.84 × 10⁷ m/s."
     }
    ],
-   "feedback": "2π × 3.84 × 10⁸ ÷ 27.3 gives 8.84 × 10⁷: the time was left in days.\nT = 27.3 × 86 400\nT = 2 358 720 s\nv = 2πr ÷ T\nv = 2π × 3.84 × 10⁸ ÷ 2 358 720\nv = 1020 m/s (about 1 km/s)",
+   "feedback": "8.84 × 10⁷ comes from leaving the time in days: 2π × 3.84 × 10⁸ ÷ 27.3.\nT = 27.3 × 86 400\nT = 2 358 720 s\nv = 2πr ÷ T\nv = 2π × 3.84 × 10⁸ ÷ 2 358 720\nv = 1020 m/s (about 1 km/s)",
    "key_terms": [
     "orbital speed",
     "time period",
@@ -14819,17 +14838,17 @@
     {
      "t": "Satellite Q",
      "ok": false,
-     "why": "Q: 2π × 2.66 × 10⁷ ÷ 43 200 = 3870 m/s. P is faster, at 7540 m/s."
+     "why": "Q: v = 2π × 2.66 × 10⁷ ÷ 43 200. That is 3870 m/s. P is faster, at 7540 m/s."
     },
     {
      "t": "Satellite R",
      "ok": false,
-     "why": "R: 2π × 4.22 × 10⁷ ÷ 86 400 = 3070 m/s. P is faster, at 7540 m/s."
+     "why": "R: v = 2π × 4.22 × 10⁷ ÷ 86 400. That is 3070 m/s. P is faster, at 7540 m/s."
     },
     {
      "t": "The Moon",
      "ok": false,
-     "why": "The Moon has the biggest orbit, but it takes 27.3 days: 2π × 3.84 × 10⁸ ÷ 2 358 720 = 1020 m/s, the slowest."
+     "why": "The Moon has the biggest orbit, but it takes 27.3 days: v = 2π × 3.84 × 10⁸ ÷ 2 358 720. That is 1020 m/s, the slowest."
     }
    ],
    "feedback": "Work out v = 2πr ÷ T for each, with T in seconds: P 7540 m/s, Q 3870 m/s, R 3070 m/s, the Moon 1020 m/s. The biggest orbit isn't the fastest.",
@@ -14921,7 +14940,7 @@
      "answer": 213300
     }
    ],
-   "feedback": "Change both to SI units first.\nr = 2.60 × 10⁴ × 9.46 × 10¹⁵\nr = 2.46 × 10²⁰ m\nT = 2.30 × 10⁸ × 3.15 × 10⁷\nT = 7.25 × 10¹⁵ s\nv = 2πr ÷ T\nv = 2π × 2.46 × 10²⁰ ÷ (7.25 × 10¹⁵)\nv = 2.13 × 10⁵ m/s (about 213 km/s)",
+   "feedback": "Change both to SI units first.\nr = 2.60 × 10⁴ × 9.46 × 10¹⁵\nr = 2.46 × 10²⁰ m\nT = 2.30 × 10⁸ × 3.15 × 10⁷\nT = 7.25 × 10¹⁵ s\nv = 2πr ÷ T\nDistance = 2π × 2.46 × 10²⁰\nDistance = 1.546 × 10²¹ m\nv = 1.546 × 10²¹ ÷ (7.25 × 10¹⁵)\nv = 2.13 × 10⁵ m/s (about 213 km/s)",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -14968,7 +14987,7 @@
      "answer": 4763
     }
    ],
-   "feedback": "Pluto takes longer for each orbit.\nT = 165 × 3 ÷ 2\nT = 247.5 years\nT = 247.5 × 3.15 × 10⁷\nT = 7.796 × 10⁹ s\nv = 2πr ÷ T\nv = 2π × 5.91 × 10¹² ÷ (7.796 × 10⁹)\nv = 4760 m/s",
+   "feedback": "Pluto takes longer for each orbit.\nT = 165 × 3 ÷ 2\nT = 247.5 years\nT = 247.5 × 3.15 × 10⁷\nT = 7.796 × 10⁹ s\nv = 2πr ÷ T\nDistance = 2π × 5.91 × 10¹²\nDistance = 3.713 × 10¹³ m\nv = 3.713 × 10¹³ ÷ (7.796 × 10⁹)\nv = 4760 m/s",
    "key_terms": [
     "orbital speed",
     "time period"
@@ -14998,27 +15017,27 @@
    "stem": "{who} has an orbital radius of {rkm} km and a time period of {T} days. Which calculation gives its orbital speed in m/s?",
    "options": [
     {
-     "t": "2 × π × {rm} ÷ ({T} × 86 400)",
+     "t": "2π × {rm} ÷ ({T} × 86 400)",
      "ok": true,
      "why": ""
     },
     {
-     "t": "2 × π × {rk} ÷ ({T} × 86 400)",
+     "t": "2π × {rk} ÷ ({T} × 86 400)",
      "ok": false,
      "why": "{rk} is the radius in km. For m/s it must be in metres: {rkm} km = {rm} m."
     },
     {
-     "t": "2 × π × {rm} ÷ ({T} × 3600)",
+     "t": "2π × {rm} ÷ ({T} × 3600)",
      "ok": false,
      "why": "Multiplying by 3600 treats each day as an hour. One day is 24 × 3600 = 86 400 s."
     },
     {
-     "t": "2 × π × {rk} ÷ ({T} × 3600)",
+     "t": "2π × {rk} ÷ ({T} × 3600)",
      "ok": false,
      "why": "Two slips: the radius must be in metres ({rm} m), and one day is 86 400 s, not 3600 s."
     }
    ],
-   "feedback": "For v in m/s, r must be in m (km × 1000) and T in s (days × 86 400).\nv = 2πr ÷ T\nv = 2π × {rm} ÷ ({T} × 86 400)\nv = {vv} m/s",
+   "feedback": "For v in m/s, r must be in m (km × 1000) and T in s (days × 86 400).\nT = {T} × 86 400\nT = {Ts} s\nv = 2πr ÷ T\nv = 2π × {rm} ÷ {Ts}\nv = {vv} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -15031,6 +15050,7 @@
      "T": 1.37,
      "rm": "2.38 × 10⁸",
      "rk": "2.38 × 10⁵",
+     "Ts": "118 368",
      "vv": "12 600"
     },
     {
@@ -15039,6 +15059,7 @@
      "T": 2.74,
      "rm": "3.77 × 10⁸",
      "rk": "3.77 × 10⁵",
+     "Ts": "236 736",
      "vv": "10 000"
     },
     {
@@ -15047,6 +15068,7 @@
      "T": 4.52,
      "rm": "5.27 × 10⁸",
      "rk": "5.27 × 10⁵",
+     "Ts": "390 528",
      "vv": "8480"
     },
     {
@@ -15055,6 +15077,7 @@
      "T": 8.71,
      "rm": "4.36 × 10⁸",
      "rk": "4.36 × 10⁵",
+     "Ts": "752 544",
      "vv": "3640"
     },
     {
@@ -15063,6 +15086,7 @@
      "T": 13.5,
      "rm": "5.84 × 10⁸",
      "rk": "5.84 × 10⁵",
+     "Ts": "1 166 400",
      "vv": "3150"
     },
     {
@@ -15071,6 +15095,7 @@
      "T": 2.52,
      "rm": "1.91 × 10⁸",
      "rk": "1.91 × 10⁵",
+     "Ts": "217 728",
      "vv": "5510"
     }
    ],
@@ -15517,7 +15542,7 @@
      }
     ]
    },
-   "feedback": "Multiplying by 3600 treats each day as an hour.\nT = 29.5 × 365 × 86 400\nT = 9.30 × 10⁸ s\nv = 2 × π × r ÷ T\nv = 2 × π × 1.43 × 10¹² ÷ (9.30 × 10⁸)\nv = 9660 m/s (about 9.7 km/s)",
+   "feedback": "Multiplying by 3600 treats each day as an hour.\nT = 29.5 × 365 × 86 400\nT = 9.30 × 10⁸ s\nv = 2 × π × r ÷ T\nDistance = 2 × π × 1.43 × 10¹²\nDistance = 8.985 × 10¹² m\nv = 8.985 × 10¹² ÷ (9.30 × 10⁸)\nv = 9660 m/s (about 9.7 km/s)",
    "key_terms": [
     "orbital speed",
     "time period",
@@ -15561,7 +15586,7 @@
      {
       "t": "= 3.79 × 10³ m",
       "ok": false,
-      "why": "3.79 × 10³ is 3790, the number of kilometres, written in standard form. It still needs changing to metres: × 1000 gives 3.79 × 10⁶ m."
+      "why": "3.79 × 10³ is 3790, the number of kilometres, written in standard form. It still needs changing to metres, so multiply by 1000: 3.79 × 10⁶ m."
      },
      {
       "t": "= 3.79 × 10⁷ m",
@@ -15637,7 +15662,7 @@
      "why": "This is already in metres. It is a large number, but the unit is right."
     }
    ],
-   "feedback": "For v in m/s, r must be in m and T in s: km × 1000, minutes × 60, days × 86 400. Values already in m or s can be used as they are, however large the number or however it is written.",
+   "feedback": "For v in m/s, r must be in m and T in s: km × 1000; minutes × 60; days × 86 400. Values already in m or s can be used as they are, however large the number or however it is written.",
    "key_terms": [
     "orbital radius",
     "time period",
@@ -16138,7 +16163,7 @@
    "spec": "P8.6",
    "type": "mcq",
    "level": 1,
-   "stem": "In orbital speed = (2 × π × orbital radius) ÷ time period, what is the time period?",
+   "stem": "Orbital speed v = 2 × π × r ÷ T. Here r is the orbital radius and T is the time period. What is the time period?",
    "options": [
     {
      "t": "The time taken to complete one orbit",
@@ -16161,7 +16186,7 @@
      "why": "The time period is the time taken to complete one orbit, however long the satellite has been in orbit."
     }
    ],
-   "feedback": "The time period, T, is the time taken to complete one orbit. In that time the object travels once round the orbit, a distance of 2 × π × r, so v = 2 × π × r ÷ T. T must be in seconds to give v in m/s.",
+   "feedback": "The time period, T, is the time taken to complete one orbit. In that time the object travels once round the orbit, a distance of 2 × π × r. So v = 2 × π × r ÷ T. T must be in seconds to give v in m/s.",
    "key_terms": [
     "time period",
     "orbital speed"
@@ -16204,7 +16229,7 @@
      "why": "v = 2 × π × r ÷ T has no mass in it. The same r and a shorter T give X the greater speed."
     }
    ],
-   "feedback": "Orbital speed = (2 × π × orbital radius) ÷ time period. The two orbits have the same radius, so the satellites travel the same distance in one orbit. X does it in less time, so X has the greater orbital speed.",
+   "feedback": "Orbital speed v = 2 × π × r ÷ T. The two orbits have the same radius r, so the satellites travel the same distance in one orbit. X does it in less time, so X has the greater orbital speed.",
    "key_terms": [
     "orbital speed",
     "time period"
@@ -19488,22 +19513,22 @@
    "stem": "Which shows the main stages in the life of {s}, in order?",
    "options": [
     {
-     "t": "nebula → main sequence star → red giant → white dwarf",
+     "t": "nebula, main sequence star, red giant, white dwarf",
      "ok": true,
      "why": ""
     },
     {
-     "t": "nebula → red giant → main sequence star → white dwarf",
+     "t": "nebula, red giant, main sequence star, white dwarf",
      "ok": false,
      "why": "The star spends most of its life on the main sequence first. It only swells into a red giant when the hydrogen in its core runs out."
     },
     {
-     "t": "nebula → main sequence star → white dwarf → red giant",
+     "t": "nebula, main sequence star, white dwarf, red giant",
      "ok": false,
      "why": "The white dwarf is the last stage: the hot core left behind after the red giant's outer layers drift away."
     },
     {
-     "t": "nebula → white dwarf → main sequence star → red giant",
+     "t": "nebula, white dwarf, main sequence star, red giant",
      "ok": false,
      "why": "Stars don't start small and grow. The white dwarf is the last stage: the hot core left after the red giant's outer layers drift away."
     }
@@ -21254,22 +21279,22 @@
    "stem": "Which shows the stages in the life of {m}, from the main sequence onwards, in order?",
    "options": [
     {
-     "t": "main sequence star → red supergiant → supernova → neutron star or black hole",
+     "t": "main sequence star, red supergiant, supernova, neutron star or black hole",
      "ok": true,
      "why": ""
     },
     {
-     "t": "main sequence star → supernova → red supergiant → neutron star or black hole",
+     "t": "main sequence star, supernova, red supergiant, neutron star or black hole",
      "ok": false,
      "why": "The star swells into a red supergiant first. The supernova is the explosion when its core finally collapses."
     },
     {
-     "t": "main sequence star → red supergiant → neutron star or black hole → supernova",
+     "t": "main sequence star, red supergiant, neutron star or black hole, supernova",
      "ok": false,
      "why": "The neutron star or black hole is what is left after the supernova, so it comes last."
     },
     {
-     "t": "main sequence star → neutron star or black hole → red supergiant → supernova",
+     "t": "main sequence star, neutron star or black hole, red supergiant, supernova",
      "ok": false,
      "why": "The neutron star or black hole is the collapsed core left after the supernova, at the very end."
     }
@@ -26875,7 +26900,7 @@
      "xA": "7.77"
     }
    ],
-   "feedback": "Δλ ÷ λ₀ = v ÷ c\nΔλ ÷ {L0} = {Vb} ÷ (3.0 × 10⁸)\nΔλ ÷ {L0} = {zs}\nΔλ = {zs} × {L0}\nΔλ = {Ds} nm",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c\nv ÷ c = {Vb} ÷ (3.0 × 10⁸)\nv ÷ c = {zs}\nΔλ ÷ {L0} = {zs}\nΔλ = {zs} × {L0}\nΔλ = {Ds} nm",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -27013,7 +27038,7 @@
      "xA": "554.3"
     }
    ],
-   "feedback": "Δλ ÷ λ₀ = v ÷ c\nΔλ ÷ {L0} = {Vb} ÷ (3.0 × 10⁸)\nΔλ ÷ {L0} = {zs}\nΔλ = {zs} × {L0}\nΔλ = {Ds} nm\nThe galaxy is moving away, so the wavelength we detect is longer.\nλ = {L0} + {Ds}\nλ = {xA} nm",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c\nv ÷ c = {Vb} ÷ (3.0 × 10⁸)\nv ÷ c = {zs}\nΔλ ÷ {L0} = {zs}\nΔλ = {zs} × {L0}\nΔλ = {Ds} nm\nThe galaxy is moving away, so the wavelength we detect is longer.\nλ = {L0} + {Ds}\nλ = {xA} nm",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -27155,7 +27180,7 @@
      "xA": "5.18"
     }
    ],
-   "feedback": "{VKs} km/s is {Vs} m/s.\nΔλ ÷ λ₀ = v ÷ c\nΔλ ÷ {L0} = {Vb} ÷ (3.0 × 10⁸)\nΔλ ÷ {L0} = {zs}\nΔλ = {zs} × {L0}\nΔλ = {Ds} nm",
+   "feedback": "{VKs} km/s is {Vs} m/s.\nΔλ ÷ λ₀ = v ÷ c\nv ÷ c = {Vb} ÷ (3.0 × 10⁸)\nv ÷ c = {zs}\nΔλ ÷ {L0} = {zs}\nΔλ = {zs} × {L0}\nΔλ = {Ds} nm",
    "key_terms": [
     "red-shift",
     "reference wavelength",
@@ -27191,7 +27216,7 @@
    "spec": "P8.16",
    "type": "numeric",
    "level": 1,
-   "stem": "In a laboratory, {line} has a wavelength of {L0} nm. In the light from a galaxy, the same line has a wavelength of {Ls} nm. Calculate the change in wavelength ÷ reference wavelength for this line.",
+   "stem": "In a laboratory, {line} has a wavelength of {L0} nm. In the light from a galaxy, the same line has a wavelength of {Ls} nm. Calculate Δλ ÷ λ₀ for this line, where Δλ is the change in wavelength and λ₀ is the reference wavelength.",
    "unit": {
     "show": "(no unit)"
    },
@@ -27350,7 +27375,7 @@
      "xA": "518"
     }
    ],
-   "feedback": "Δλ ÷ λ₀ = v ÷ c\n{Ds} ÷ λ₀ = ({Vs}) ÷ (3.0 × 10⁸)\n{Ds} ÷ λ₀ = {zs}\nλ₀ = {Ds} ÷ {zs}\nλ₀ = {xA} nm",
+   "feedback": "Δλ ÷ λ₀ = v ÷ c\nv ÷ c = ({Vs}) ÷ (3.0 × 10⁸)\nv ÷ c = {zs}\n{Ds} ÷ λ₀ = {zs}\nλ₀ = {Ds} ÷ {zs}\nλ₀ = {xA} nm",
    "key_terms": [
     "reference wavelength",
     "red-shift",
@@ -27472,7 +27497,7 @@
    "spec": "P8.16",
    "type": "mcq",
    "level": 2,
-   "stem": "A spectral line with a reference wavelength of 500 nm is red-shifted by 10 nm. Take the speed of light as 3.0 × 10⁸ m/s. A student writes Δλ ÷ λ₀ = v ÷ c, then 10 ÷ 500 = v ÷ (3.0 × 10⁸). What should the next line be?",
+   "stem": "A spectral line with a reference wavelength of 500 nm is red-shifted by 10 nm. Take the speed of light as 3.0 × 10⁸ m/s. A student writes Δλ ÷ λ₀ = v ÷ c. Next the student writes 10 ÷ 500 = v ÷ (3.0 × 10⁸). What should the next line be?",
    "options": [
     {
      "t": "v = 10 × 3.0 × 10⁸ ÷ 500",
@@ -27482,7 +27507,7 @@
     {
      "t": "v = 500 × 3.0 × 10⁸ ÷ 10",
      "ok": false,
-     "why": "That is upside down. Multiply both sides of 10 ÷ 500 = v ÷ (3.0 × 10⁸) by 3.0 × 10⁸."
+     "why": "That is upside down. Multiply both sides by 3.0 × 10⁸."
     },
     {
      "t": "v = 10 × 500 ÷ (3.0 × 10⁸)",
@@ -27794,7 +27819,7 @@
      {
       "t": "v ÷ c = λ₀ × Δλ",
       "ok": false,
-      "why": "Both sides are ratios: change in wavelength ÷ reference wavelength = velocity ÷ speed of light."
+      "why": "Both sides are ratios: Δλ ÷ λ₀ = v ÷ c."
      }
     ]
    },
@@ -30772,7 +30797,7 @@
    "stem": "A student argues about whether CMB radiation supports the Big Bang theory.",
    "lines": [
     "The Big Bang theory says the universe began from a single tiny, hot, dense point.",
-    "So CMB radiation from the Big Bang should all reach us from the direction of that point.",
+    "So all CMB radiation should come from one direction.",
     "CMB radiation reaches us from every direction in space.",
     "So CMB radiation can't be evidence for the Big Bang."
    ],

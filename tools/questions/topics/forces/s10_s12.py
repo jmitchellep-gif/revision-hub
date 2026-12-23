@@ -87,7 +87,7 @@ typed("S10-03", "P1.21", 1, "A stone falls through the air. Name the downward fo
        "gravitational pull of the Earth", "the weight of the stone", "pull of the earth", "the earths pull", "Earth's gravitational pull", "earths pull on it",
        "gravity force", "force due to gravity", "pull of gravity", "the pull of the Earth"],
       ["gravity", "mass", "g", "gravitational field strength", "air resistance", "acceleration", "the earths gravity", "gravity pulling it down"],
-      "The downward force on a falling object is its weight, caused by the Earth's gravity. Weight = mass × gravitational field strength.",
+      "The downward force on a falling object is its weight, caused by the Earth's gravity. W = m × g, where g is the gravitational field strength.",
       ["weight", "gravitational field strength"],
       rw={"gravity": "Gravity is the cause. Give the name of the force: weight (or gravitational force).",
           "earth's gravity": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
@@ -134,7 +134,7 @@ twotier("S10-05", "P1.21", 2, "A ball is dropped from a high tower. It speeds up
          o("Its speed grows, so the resultant force on it grows too.", why="A bigger speed means more air resistance, which makes the resultant force smaller, not bigger.", sup="It increases"),
          o("Its weight doesn't change, so the resultant force doesn't change.", why="Weight stays the same, but air resistance grows, so the resultant force (weight − air resistance) falls.", sup="It stays the same"),
          o("Air resistance grows with speed, so it soon becomes bigger than the weight.", why="Air resistance only rises until it equals the weight. It never gets bigger than the weight while the ball falls freely.", sup="It becomes negative")],
-        "Resultant force = weight − air resistance. As speed rises, air resistance rises, so the resultant force and the acceleration fall. The ball still speeds up, but more slowly, until the forces balance.",
+        "The resultant force is weight − air resistance. As speed rises, air resistance rises, so the resultant force and the acceleration fall. The ball still speeds up, but more slowly, until the forces balance.",
         ["acceleration", "air resistance", "resultant force"], not_with=["S10-21"])
 
 mcq("S10-06", "P1.21", 1, "Why does the air resistance on a falling stone increase as it falls?",
@@ -352,12 +352,12 @@ mcq("S10-22", "P1.21", 2, "A heavy ball is dropped from a very tall tower and fa
 # S11 Stopping distances (P1.19 stopping = thinking + braking, P1.20 factors)
 # =====================================================================
 
-typed("S11-01", "P1.19", 1, "Complete the sentence. Stopping distance = thinking distance + ________ distance.", "One word",
+typed("S11-01", "P1.19", 1, "Complete the sentence. Stopping distance is thinking distance plus ________ distance.", "One word",
       ["braking", "breaking", "brake", "braking distance", "breaking distance", "brake distance", "brakeing"],
       ["thinking", "stopping", "reaction", "reacting", "skidding", "slowing", "total", "travelling", "driving", "stop"],
       ["braking", "Braking", "breaking", "braking distance", "brakng", "brakign", "BRAKING."],
       ["thinking", "stopping", "reaction", "skidding", "total"],
-      "Stopping distance = thinking distance + braking distance. Thinking distance is covered during the reaction time; braking distance while the brakes slow the car.",
+      "Stopping distance is the thinking distance plus the braking distance. Thinking distance is covered during the reaction time; braking distance while the brakes slow the car.",
       ["stopping distance", "thinking distance", "braking distance"],
       rw={"thinking": "Thinking distance is already in the sentence. The other part is the braking distance.",
           "stopping": "Stopping distance is the total. The two parts are thinking distance and braking distance.",
@@ -398,12 +398,12 @@ mcq("S11-03", "P1.19", 1, "What is the stopping distance of a car?",
      o("The distance it travels from when the brakes come on until it stops", why="That is only the braking distance. The stopping distance adds the thinking distance, travelled before the brakes come on."),
      o("The distance it travels from when the driver sees a hazard until it reaches it", why="That is how far away the hazard is. The car may stop before it gets there: the stopping distance ends when the car stops."),
      o("The distance it travels from when the brakes come on until it reaches the hazard", why="It starts when the driver sees the hazard, not when the brakes come on, and it ends when the car stops, wherever the hazard is.")],
-    "Stopping distance = thinking distance + braking distance: everything from seeing the hazard to the car stopping.",
+    "Stopping distance is the thinking distance plus the braking distance: everything from seeing the hazard to the car stopping.",
     ["stopping distance", "thinking distance", "braking distance"])
 
 numeric("S11-04", "P1.19", 1, "A car's thinking distance is {t} m and its braking distance is {b} m. What is its stopping distance?", "m",
         [{"t": t, "b": b, "answer": r6(t + b), "ans": nf(t + b)} for t, b in [(12, 24), (9, 14), (15, 38), (18, 55), (6, 6), (21, 75), (10.5, 13.5)]],
-        "Stopping distance = thinking distance + braking distance\nStopping distance = {t} + {b}\nStopping distance = {ans} m",
+        "Stopping distance is the thinking distance plus the braking distance.\nStopping distance = {t} + {b}\nStopping distance = {ans} m",
         ["stopping distance", "thinking distance", "braking distance"], wrong_from=["b-t", "t*b", "b", "t"], not_with=["S11-01"])
 
 v = []
@@ -414,42 +414,42 @@ for vv, rt in [(20, 700), (25, 600), (18, 500), (30, 800), (15, 1200)]:
 for vv, rt in [(72, 0.5), (54, 0.8), (90, 0.6), (108, 0.7), (36, 0.9)]:
     v.append({"v": vv, "vu": "km/h", "rt": rt, "ru": "s", "vs": r6(vv / 3.6), "rs": rt, "answer": r6(vv / 3.6 * rt)})
 numeric("S11-05", "P1.20", 1, "A car travels at a steady {v} {vu}. The driver's reaction time is {rt} {ru}. What is the thinking distance?", "m", v,
-        "Thinking distance = speed × reaction time, with the speed in m/s and the time in s (ms ÷ 1000; km/h ÷ 3.6).",
+        "Thinking distance is speed × reaction time, with the speed in m/s and the time in s (ms ÷ 1000; km/h ÷ 3.6).",
         ["thinking distance", "reaction time", "speed"], wrong_from=["v*rt", "vs/rs", "rs/vs", "vs+rs", "v*3.6*rs"])
 for _v in v:
     _v.update(vS=nf(_v["vs"]), rS=nf(_v["rs"]), ans=nf(_v["answer"]))
 split("S11-05", lambda v: 1 if v["ru"] == "ms" else 2 if v["vu"] == "km/h" else 0,
       notes=("m/s and seconds", "reaction time in ms", "speed in km/h"))
-setfb("S11-05a", "Thinking distance = speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {ans} m")
-setfb("S11-05b", "Change the reaction time to seconds first: {rt} ms is {rS} s.\nThinking distance = speed × reaction time\nThinking distance = {v} × {rS}\nThinking distance = {ans} m")
-setfb("S11-05c", "Change the speed to m/s first: {v} km/h is {vS} m/s (divide by 3.6).\nThinking distance = speed × reaction time\nThinking distance = {vS} × {rt}\nThinking distance = {ans} m")
+setfb("S11-05a", "Thinking distance\n= speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {ans} m")
+setfb("S11-05b", "Change the reaction time to seconds first: {rt} ms is {rS} s.\nThinking distance\n= speed × reaction time\nThinking distance = {v} × {rS}\nThinking distance = {ans} m")
+setfb("S11-05c", "Change the speed to m/s first: {v} km/h is {vS} m/s (divide by 3.6).\nThinking distance\n= speed × reaction time\nThinking distance = {vS} × {rt}\nThinking distance = {ans} m")
 
 numeric("S11-06", "P1.20", 2, "A car travels at {v} m/s. Its thinking distance is {d} m. What is the driver's reaction time?", "s",
         [{"v": vv, "d": d, "answer": r6(d / vv), "ans": nf(d / vv)} for vv, d in [(20, 14), (15, 9), (25, 20), (30, 18), (12, 6), (18, 12.6), (22, 17.6)]],
-        "Thinking distance = speed × reaction time\n{d} = {v} × reaction time\nReaction time = {d} ÷ {v}\nReaction time = {ans} s",
+        "Thinking distance\n= speed × reaction time\n{d} = {v} × reaction time\nReaction time = {d} ÷ {v}\nReaction time = {ans} s",
         ["reaction time", "thinking distance"], wrong_from=["d*v", "v/d", "d-v"])
 
 numeric("S11-07", "P1.19", 2, "A car travels at {v} m/s. The driver's reaction time is {rt} s and the braking distance is {b} m. What is the stopping distance?", "m",
         [{"v": vv, "rt": rt, "b": b, "answer": r6(vv * rt + b), "td": nf(vv * rt), "ans": nf(vv * rt + b)} for vv, rt, b in [(20, 0.7, 24), (15, 0.6, 14), (25, 0.8, 38), (30, 0.7, 54), (12, 0.5, 9), (18, 0.9, 20)]],
-        "First the thinking distance:\nThinking distance = speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {td} m\nThen the stopping distance:\nStopping distance = thinking distance + braking distance\nStopping distance = {td} + {b}\nStopping distance = {ans} m",
+        "First the thinking distance:\nThinking distance\n= speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {td} m\nThen the stopping distance:\nStopping distance is the thinking distance plus the braking distance.\nStopping distance = {td} + {b}\nStopping distance = {ans} m",
         ["stopping distance", "thinking distance", "braking distance"], wrong_from=["v*rt", "b", "v*rt*b", "v+rt+b", "v/rt+b", "b-v*rt"])
 
 numeric("S11-08", "P1.20", 3, "A driver's reaction time is normally {r1} s. While she uses a phone it is {r2} s. How much longer is her stopping distance at {v} m/s when she uses the phone?", "m",
         [{"v": vv, "r1": a, "r2": b, "answer": r6(vv * (b - a)), "dr": nf(b - a), "ans": nf(vv * (b - a))} for vv, a, b in [(20, 0.7, 1.5), (25, 0.6, 1.4), (15, 0.8, 2.0), (30, 0.7, 1.2), (18, 0.5, 1.5), (22, 0.6, 1.1)]],
-        "Only the thinking distance changes: the braking distance doesn't depend on the driver.\nExtra reaction time = {r2} − {r1}\nExtra reaction time = {dr} s\nExtra distance = speed × extra reaction time\nExtra distance = {v} × {dr}\nExtra distance = {ans} m",
+        "Only the thinking distance changes: the braking distance doesn't depend on the driver.\nExtra reaction time = {r2} − {r1}\nExtra reaction time = {dr} s\nExtra distance\n= speed × extra reaction time\nExtra distance = {v} × {dr}\nExtra distance = {ans} m",
         ["thinking distance", "reaction time", "stopping distance"], wrong_from=["v*r2", "v*r1", "v*(r2+r1)", "r2-r1"])
 
 SV = [(20, 0.6, 4.6), (15, 0.8, 3.8), (25, 0.6, 5.6), (30, 0.8, 5.8), (10, 1.0, 4.0), (18, 0.6, 4.2)]
 SG = dict(kind="line", xlabel="time in s", ylabel="velocity in m/s", xmax=6, ymax=30, xstep=0.2, ystep=5, lines=[dict(pts=[[0, "{v}"], ["{tr}", "{v}"], ["{ts}", 0]])])
 numeric("S11-09", "P1.19", 2, "A driver sees a hazard at time 0 and brakes. The graph shows the car's velocity until it stops. What is the thinking distance?", "m",
         [{"v": a, "tr": b, "ts": c, "answer": r6(a * b), "ans": nf(a * b)} for a, b, c in SV],
-        "The thinking distance is travelled at a constant {v} m/s until the brakes come on at {tr} s: the area of the rectangle under the flat part.\nThinking distance = speed × reaction time\nThinking distance = {v} × {tr}\nThinking distance = {ans} m",
+        "The thinking distance is travelled at a constant {v} m/s until the brakes come on at {tr} s: the area of the rectangle under the flat part.\nThinking distance\n= speed × reaction time\nThinking distance = {v} × {tr}\nThinking distance = {ans} m",
         ["thinking distance", "velocity-time graph", "reaction time"], wrong_from=["v*ts", "0.5*v*tr", "0.5*v*(ts-tr)", "v*(ts-tr)"],
         graph=SG, tol=dict(abs=0.6), not_with=["S11-10"])
 
 numeric("S11-10", "P1.19", 3, "A driver sees a hazard at time 0 and brakes. The graph shows the car's velocity until it stops. What is the braking distance?", "m",
         [{"v": a, "tr": b, "ts": c, "answer": r6(0.5 * a * (c - b)), "bt": nf(c - b), "ans": nf(0.5 * a * (c - b))} for a, b, c in SV],
-        "The braking distance is the area under the sloping part, from {tr} s to {ts} s: a triangle.\nBraking time = {ts} − {tr}\nBraking time = {bt} s\nBraking distance = ½ × base × height\nBraking distance = ½ × {bt} × {v}\nBraking distance = {ans} m\nMultiplying the initial speed by the braking time gives twice the braking distance, because the speed falls steadily to zero.",
+        "The braking distance is the area under the sloping part, from {tr} s to {ts} s: a triangle.\nBraking time = {ts} − {tr}\nBraking time = {bt} s\nTriangle area = ½ × base × height\nBraking distance = ½ × {bt} × {v}\nBraking distance = {ans} m\nMultiplying the initial speed by the braking time gives twice the braking distance, because the speed falls steadily to zero.",
         ["braking distance", "velocity-time graph"], wrong_from=["v*(ts-tr)", "0.5*v*ts", "v*ts", "v*tr", "0.5*v*ts+v*tr"],
         graph=SG, tol=dict(abs=1))
 
@@ -487,7 +487,7 @@ multi("S11-14", "P1.20", 2, "Which of these increase the thinking distance of a 
        o("An icy road", why="Ice reduces grip, so it increases the braking distance. It doesn't change the driver's reactions."),
        o("Worn tyres", why="Worn tyres grip less, so they increase the braking distance, not the thinking distance."),
        o("A heavier car", why="More mass increases the braking distance. It doesn't change how long the driver takes to react.")],
-      "Thinking distance = speed × reaction time. Anything that slows the driver's reactions, or a higher speed, increases it.",
+      "Thinking distance is speed × reaction time. Anything that slows the driver's reactions, or a higher speed, increases it.",
       ["thinking distance", "reaction time"], not_with=["S11-11", "S11-12"])
 
 typed("S11-15", "P1.20", 2, "Give one change, not to do with the driver's condition, that would increase a car's braking distance. Say which way it changes.", "A short phrase",
@@ -573,14 +573,14 @@ twotier("S11-17", "P1.20", 3, "A driver with the same reaction time drives first
         "How does the thinking distance at 30 m/s compare with that at 15 m/s?",
         [o("It is twice as big", True),
          o("It is the same", why="The reaction time is the same, but at double the speed the car covers twice the distance in that time."),
-         o("It is four times as big", why="Thinking distance = speed × reaction time, so it doubles when the speed doubles. (Braking distance increases by more.)"),
+         o("It is four times as big", why="Thinking distance is speed × reaction time, so it doubles when the speed doubles. (Braking distance increases by more.)"),
          o("It is half as big", why="A faster car covers more distance in the same reaction time, not less.")],
         "Why?",
         [o("In the same reaction time, the car covers twice the distance.", True, sup="It is twice as big"),
          o("The reaction time is the same, so the distance must be the same.", why="Speed = distance ÷ time. Same time but double the speed gives double the distance.", sup="It is the same"),
-         o("The thinking distance depends on the square of the speed.", why="Thinking distance = speed × reaction time, which is proportional to speed, not speed squared.", sup="It is four times as big"),
+         o("The thinking distance depends on the square of the speed.", why="Thinking distance is speed × reaction time, which is proportional to speed, not speed squared.", sup="It is four times as big"),
          o("At a higher speed the driver reacts in half the time.", why="Reaction time depends on the driver, not the speed.", sup="It is half as big")],
-        "Thinking distance = speed × reaction time. With the same reaction time, double the speed gives double the thinking distance.",
+        "Thinking distance is speed × reaction time. With the same reaction time, double the speed gives double the thinking distance.",
         ["thinking distance", "reaction time", "speed"])
 
 mcq("S11-18", "P1.20", 3, "A test car is driven at three speeds. At 10 m/s: thinking distance 7 m, braking distance 6 m. At 20 m/s: thinking distance 14 m, braking distance 24 m. At 30 m/s: thinking distance 21 m, braking distance 54 m. Which statement describes these results?",
@@ -588,7 +588,7 @@ mcq("S11-18", "P1.20", 3, "A test car is driven at three speeds. At 10 m/s: thin
      o("Thinking distance grows faster than speed; braking distance is proportional to speed.", why="Doubling the speed from 10 to 20 m/s doubles the thinking distance (7 to 14 m) but quadruples the braking distance (6 to 24 m)."),
      o("Thinking distance is proportional to speed; braking distance is proportional to speed.", why="Braking distance goes 6, 24, 54 m: doubling the speed makes it four times bigger, not twice."),
      o("Thinking distance grows faster than speed; braking distance grows faster than speed.", why="Thinking distance goes 7, 14, 21 m: it doubles when the speed doubles, so it is proportional to speed.")],
-    "Thinking distance = speed × reaction time, so it is proportional to speed. Braking distance increases much faster: double the speed and it is about four times bigger.",
+    "Thinking distance is speed × reaction time, so it is proportional to speed. Braking distance increases much faster: double the speed and it is about four times bigger.",
     ["thinking distance", "braking distance", "speed"], not_with=["S11-17"])
 
 BG = [[0, 0], [5, 1.5], [10, 6], [15, 13.5], [20, 24], [25, 37.5], [30, 54]]
@@ -596,20 +596,20 @@ DG = dict(kind="line", xlabel="speed in m/s", ylabel="distance in m", xmax=30, y
           lines=[dict(pts=[[0, 0], [30, "{d}"]], label="T"), dict(pts=BG, label="B")])
 numeric("S11-19", "P1.19", 2, "The graph shows a car's thinking distance (line T) and braking distance (line B) at different speeds. Use it to find the car's stopping distance at {s} m/s.", "m",
         [{"s": s, "d": d, "answer": r6(s * d / 30 + 0.06 * s * s), "td": nf(s * d / 30), "bd": nf(0.06 * s * s), "ans": nf(s * d / 30 + 0.06 * s * s)} for s in (10, 20, 30) for d in (18, 24, 30)],
-        "Read both lines at {s} m/s: the thinking distance is {td} m and the braking distance is {bd} m.\nStopping distance = thinking distance + braking distance\nStopping distance = {td} + {bd}\nStopping distance = {ans} m",
+        "Read both lines at {s} m/s: the thinking distance is {td} m and the braking distance is {bd} m.\nStopping distance is the thinking distance plus the braking distance.\nStopping distance = {td} + {bd}\nStopping distance = {ans} m",
         ["stopping distance", "thinking distance", "braking distance"], wrong_from=["s*d/30", "0.06*s*s", "0.06*s*s-s*d/30"],
         graph=DG, tol=dict(abs=2), not_with=["S11-20"])
 
 numeric("S11-20", "P1.20", 3, "The graph shows a car's thinking distance (line T) and braking distance (line B) at different speeds. What is the driver's reaction time?", "s",
         [{"d": d, "answer": r6(d / 30), "ans": nf(d / 30)} for d in (18, 24, 27, 36, 42)],
-        "Choose a point on line T where the speed is greater than zero, such as its end: {d} m at 30 m/s.\nThinking distance = speed × reaction time\n{d} = 30 × reaction time\nReaction time = {d} ÷ 30\nReaction time = {ans} s",
+        "Choose a point on line T where the speed is greater than zero, such as its end: {d} m at 30 m/s.\nThinking distance\n= speed × reaction time\n{d} = 30 × reaction time\nReaction time = {d} ÷ 30\nReaction time = {ans} s",
         ["reaction time", "thinking distance"], wrong_from=["30/d", "d", "d/60"],
         graph=DG, tol=dict(abs=0.07))
 
 spot("S11-21", "P1.20", 2, "A car travels at 24 m/s. The driver's reaction time is 750 ms. A student calculates the thinking distance.",
      ["Thinking distance = speed × reaction time", "= 24 × 750", "= 18 000 m"], 1,
      [o("= 24 × 0.75", True),
-      o("= 24 ÷ 0.75", why="Thinking distance = speed × reaction time: multiply. The 0.75 s is right."),
+      o("= 24 ÷ 0.75", why="Thinking distance is speed × reaction time: multiply. The 0.75 s is right."),
       o("= 24 × 0.075", why="750 ms ÷ 1000 = 0.75 s, not 0.075 s."),
       o("= 24 ÷ 0.075", why="Two slips: multiply speed by time, and 750 ms = 0.75 s.")],
      "Change ms to s first: 750 ms = 0.75 s.\nThinking distance = 24 × 0.75\n= 18 m\nSense check: a car cannot travel 18 km while the driver reacts.",
@@ -648,7 +648,7 @@ for a, b in [(6.0, 9.6), (5.4, 7.8), (8.2, 12.0), (7.5, 10.9), (4.6, 6.1)]:
     v.append({"intro": "With a 2 N load, a spring is", "L0": a, "u": "cm", "mid": "With a 5 N load, it is", "ask": "How much further does it stretch when the load goes from 2 N to 5 N?",
               "answer": r6(b - a), "L1": b})
 numeric("S12-01", "P1.22", 1, "{intro} {L0} {u} long. {mid} {L1} {u} long. {ask}", "cm", v,
-        "Extension = stretched length − original length. Convert mm to cm by dividing by 10. The change in extension between two loads is the change in length.",
+        "Extension is the stretched length minus the original length. Convert mm to cm by dividing by 10. The change in extension between two loads is the change in length.",
         ["extension", "length"], wrong_from=["L1+L0", "L1", "L1-L0", "L0"])
 split("S12-01", lambda v: 1 if v["u"] == "mm" else 2 if "2 N" in v["intro"] else 0,
       notes=("lengths in cm", "lengths in mm", "between two loads"), levels=(1, 2, 2))
@@ -656,10 +656,10 @@ for _v in (x for it in items if it["id"].startswith("S12-01") for x in it["varia
     _v.update(mm=nf(_v["L1"] - _v["L0"]), ans=nf(_v["answer"]))
 for _it in items:
     if _it["id"] == "S12-01a":
-        _it["feedback"] = "Extension = stretched length − original length\nExtension = {L1} − {L0}\nExtension = {ans} cm"
+        _it["feedback"] = "The extension is the stretched length minus the original length.\nExtension = {L1} − {L0}\nExtension = {ans} cm"
         _it["tests"]["wrong_from"] = ["L1+L0", "L1", "L0"]
     elif _it["id"] == "S12-01b":
-        _it["feedback"] = "Extension = stretched length − original length\nExtension = {L1} − {L0}\nExtension = {mm} mm\n= {ans} cm\nThere are 10 mm in 1 cm, so divide by 10."
+        _it["feedback"] = "The extension is the stretched length minus the original length.\nExtension = {L1} − {L0}\nExtension = {mm} mm\n= {ans} cm\nThere are 10 mm in 1 cm, so divide by 10."
         _it["tests"]["wrong_from"] = ["L1+L0", "L1", "L1-L0", "L0", "(L1-L0)/100"]
     elif _it["id"] == "S12-01c":
         _it["feedback"] = "The extra stretch is the change in length between the two loads.\nExtra stretch = {L1} − {L0}\nExtra stretch = {ans} cm"
@@ -667,7 +667,7 @@ for _it in items:
 
 numeric("S12-02", "P1.22", 2, "A student hangs a load on a spring. The spring's length is now {L1} cm and its extension is {e} cm. What was its original length?", "cm",
         [{"L1": a, "e": b, "answer": r6(a - b), "ans": nf(a - b)} for a, b in [(12.5, 4.5), (9.6, 3.2), (15.0, 6.5), (7.3, 2.8), (20.4, 11.4), (10.0, 2.5)]],
-        "Extension = stretched length − original length\n{e} = {L1} − original length\nOriginal length = {L1} − {e}\nOriginal length = {ans} cm",
+        "The extension is the stretched length minus the original length.\n{e} = {L1} − original length\nOriginal length = {L1} − {e}\nOriginal length = {ans} cm",
         ["extension", "original length"], wrong_from=["L1+e", "L1/e", "e"])
 
 v = []
@@ -730,17 +730,17 @@ twotier("S12-06", "P1.22", 3, "A student forgets to work out extensions. She plo
          o("A curve through the origin", why="At zero force the spring still has its original length, and it grows by the same amount for each newton: a straight line starting above zero.")],
         "Why?",
         [o("It has an original length, and each newton adds the same length.", True, sup="A straight line not through the origin"),
-         o("Length is directly proportional to force, just as extension is for a spring.", why="Extension is proportional to force. Length = original length + extension, so it is not proportional.", sup="A straight line through the origin"),
+         o("Length is directly proportional to force, just as extension is for a spring.", why="Extension is proportional to force. Length is the original length plus the extension, so it is not proportional.", sup="A straight line through the origin"),
          o("A spring gets harder to stretch as its length grows.", why="Below the limit of proportionality each extra newton gives the same extra length, so the line is straight.", sup="A curve not through the origin")],
-        "Length = original length + extension. The extension is proportional to force, so a length-force graph is straight but starts at the original length, not at zero.",
+        "Length is the original length plus the extension. The extension is proportional to force, so a length-force graph is straight but starts at the original length, not at zero.",
         ["extension", "Hooke's law", "original length"])
 
-typed("S12-07", "P1.22", 1, "Complete the sentence. Extension = stretched length − ________ length.", "One word",
+typed("S12-07", "P1.22", 1, "Complete the sentence. The extension is the stretched length minus the ________ length.", "One word",
       ["original", "un stretched", "natural", "starting", "initial", "start", "normal", "first", "original length", "un stretched length", "initial length", "un loaded", "relaxed", "old", "old length"],
       ["new", "final", "stretched", "extended", "total", "longest", "end", "maximum", "loaded", "shortest"],
       ["original", "Original", "orignal", "unstretched", "un-stretched", "unloaded", "initial", "natural", "original length", "orginal", "unstretched length"],
       ["new", "final", "stretched", "extended", "total", "loaded"],
-      "Extension = stretched length − original (unstretched) length. It is how much longer the spring has become.",
+      "The extension is the stretched length minus the original (unstretched) length. It is how much longer the spring has become.",
       ["extension", "original length"],
       rw={"new": "The new length is the stretched length. Take away the length it had before any force: the original length.",
           "final": "The final length is the stretched length. Take away the original length.",
@@ -894,7 +894,7 @@ mcq("S12-18", "P1.23", 3, "A spring obeys Hooke's law. The stretching force is d
      o("It doubles, as the extension does.", why="The extension doubles, not the whole length. The original length stays part of it, so the length less than doubles."),
      o("It more than doubles.", why="Only the extension doubles; the original length doesn't grow. So the length goes up by less than double."),
      o("It stays the same as before.", why="A bigger force stretches the spring more, so its length increases.")],
-    "Hooke's law is about extension. Length = original length + extension, so when the extension doubles the length goes up by less than double.",
+    "Hooke's law is about extension. Length is the original length plus the extension, so when the extension doubles the length goes up by less than double.",
     ["Hooke's law", "extension", "original length"], not_with=["S12-06"])
 
 spot("S12-19", "P1.23", 2, "A student describes her results for a spring.",
@@ -902,8 +902,8 @@ spot("S12-19", "P1.23", 2, "A student describes her results for a spring.",
       "My graph of extension against force was a straight line through the origin.", "So the length was directly proportional to the force."], 3,
      [o("So the extension was directly proportional to the force.", True),
       o("So the extension was inversely proportional to the force.", why="Inversely proportional would mean more force gives less extension. Her line goes up through the origin: directly proportional."),
-      o("So the extension was inversely proportional to the length.", why="Stretched length = original length + extension. Her graph was of extension against force, and a line going up through the origin means directly proportional."),
-      o("So the extension was directly proportional to the length.", why="Stretched length = original length + extension. At zero extension the spring still has its original length, so extension is not proportional to the total length.")],
+      o("So the extension was inversely proportional to the length.", why="Stretched length is the original length plus the extension. Her graph was of extension against force, and a line going up through the origin means directly proportional."),
+      o("So the extension was directly proportional to the length.", why="Stretched length is the original length plus the extension. At zero extension the spring still has its original length, so extension is not proportional to the total length.")],
      "Her graph was of extension, so the extension is directly proportional to the force. The length isn't: at zero force the spring still has its original length.",
      ["Hooke's law", "directly proportional"], not_with=["S12-12", "S12-11"])
 
@@ -1025,18 +1025,18 @@ spot("S10-64", "P1.21", 2, "A skydiver of mass 70 kg is falling. The air resista
 
 # S11
 spot("S11-61", "P1.19", 1, "A car's thinking distance is 9 m and its braking distance is 14 m. A student works out the stopping distance.",
-     ["Stopping distance = thinking distance × braking distance", "= 9 × 14", "= 126 m"], 0,
-     [o("Stopping distance = thinking distance + braking distance", True),
-      o("Stopping distance = braking distance − thinking distance", why="The car travels both distances, one after the other, so add them."),
-      o("Stopping distance = thinking distance ÷ braking distance", why="The car travels both distances, one after the other, so add them."),
-      o("Stopping distance = braking distance ÷ thinking distance", why="The car travels both distances, one after the other, so add them.")],
-     "Stopping distance = thinking distance + braking distance\n= 9 + 14\n= 23 m",
-     ["stopping distance", "thinking distance", "braking distance"], carried=[1, 2], practice=True)
+     ["Stopping distance = 9 × 14", "= 126 m"], 0,
+     [o("Stopping distance = 9 + 14", True),
+      o("Stopping distance = 14 − 9", why="The car travels both distances, one after the other, so add them."),
+      o("Stopping distance = 9 ÷ 14", why="The car travels both distances, one after the other, so add them."),
+      o("Stopping distance = 14 ÷ 9", why="The car travels both distances, one after the other, so add them.")],
+     "Stopping distance is the thinking distance plus the braking distance.\nStopping distance = 9 + 14\n= 23 m",
+     ["stopping distance", "thinking distance", "braking distance"], carried=[1], practice=True)
 
 spot("S11-62", "P1.20", 2, "A car travels at 72 km/h. The driver's reaction time is 0.5 s. A student calculates the thinking distance.",
      ["Thinking distance = speed × reaction time", "= 72 × 0.5", "= 36 m"], 1,
      [o("= 20 × 0.5", True),
-      o("= 20 ÷ 0.5", why="Thinking distance = speed × reaction time: multiply. Changing 72 km/h to 20 m/s was right."),
+      o("= 20 ÷ 0.5", why="Thinking distance is speed × reaction time: multiply. Changing 72 km/h to 20 m/s was right."),
       o("= 259.2 × 0.5", why="That multiplies by 3.6. To change km/h to m/s, divide by 3.6: 72 ÷ 3.6 = 20 m/s."),
       o("= 259.2 ÷ 0.5", why="Two slips: km/h to m/s is ÷ 3.6, and thinking distance = speed × time.")],
      "Change km/h to m/s first: 72 ÷ 3.6 = 20 m/s.\nThinking distance = 20 × 0.5\n= 10 m",
@@ -1066,10 +1066,10 @@ spot("S11-64", "P1.20", 2, "A student writes about driving on an icy road.",
 spot("S12-61", "P1.22", 1, "A spring is 4.0 cm long. With a 3 N load it is 9.6 cm long. A student works out the extension.",
      ["Original length = 4.0 cm", "Stretched length = 9.6 cm", "Extension = stretched length − original length", "Extension = 9.6 + 4.0", "= 13.6 cm"], 3,
      [o("Extension = 9.6 − 4.0", True),
-      o("Extension = 9.6 − 3", why="3 is the load in newtons, not a length. Extension = stretched length − original length."),
+      o("Extension = 9.6 − 3", why="3 is the load in newtons, not a length. Extension is the stretched length minus the original length."),
       o("Extension = 9.6 ÷ 4.0", why="Extension is how much longer the spring is: subtract, don't divide."),
-      o("Extension = 9.6 ÷ 3", why="That divides the length by the load. Extension is how much longer the spring is: stretched length − original length.")],
-     "Extension = stretched length − original length\n= 9.6 − 4.0\n= 5.6 cm",
+      o("Extension = 9.6 ÷ 3", why="That divides the length by the load. Extension is how much longer the spring is: the stretched length minus the original length.")],
+     "The extension is the stretched length minus the original length.\n= 9.6 − 4.0\n= 5.6 cm",
      ["extension", "original length"], carried=[4], practice=True)
 
 spot("S12-62", "P1.23", 1, "A student writes about Hooke's law.",

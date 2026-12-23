@@ -256,7 +256,7 @@ mcq("S66-10", "P1.25", 2,
     [o("−{p} kg m/s", True),
      o("{p} kg m/s", why="The size is right, but the trolley moves to the left, the negative direction, so its momentum is negative."),
      o("−{q} kg m/s", why="That is mass ÷ velocity. Momentum = mass × velocity, and it is negative because the trolley moves to the left."),
-     o("{q} kg m/s", why="Two slips: momentum = mass × velocity (not ÷), and a velocity to the left is negative here.")],
+     o("{q} kg m/s", why="Two slips: momentum is mass × velocity (multiply), and a velocity to the left is negative here.")],
     "p = m × v. With right as positive, a velocity to the left is negative, so the momentum is −{p} kg m/s: its sign shows its direction.",
     ["momentum", "vector", "direction"], variants=v)
 
@@ -320,9 +320,9 @@ for _v in v:
               pb=nf(_v["mA"] * _v["uA"] + (-1 if _v["_b"] == 2 else 1) * _v["mB"] * _v["uB"]), ans=nf(_v["answer"]))
 _split_by("S66-14", notes=("one object at rest", "both moving the same way", "moving towards each other"), levels=(2, 3, 3))
 setfb("S66-14a", "Total momentum before = total momentum after. Before, only the moving object has momentum.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s")
-setfb("S66-14b", "Total momentum before = total momentum after. Both objects move the same way before, so add their momenta.\np = m × v\nMomentum before = ({mAs} × {uA}) + ({mBs} × {uB})\nMomentum before = {pA} + {pB}\nMomentum before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s")
+setfb("S66-14b", "Total momentum before = total momentum after. Both objects move the same way before, so add their momenta.\np = m × v\np before = ({mAs} × {uA}) + ({mBs} × {uB})\np before = {pA} + {pB}\np before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s")
 _item("S66-14b")["tests"]["wrong_from"] = ["mA*uA/(mA+mB)", "(mA*uA-mB*uB)/(mA+mB)", "(mA*uA+mB*uB)/mA", "(uA+uB)/2"]
-setfb("S66-14c", "Total momentum before = total momentum after. Right is positive, so the object moving left has a velocity of −{uB} m/s.\np = m × v\nMomentum before = ({mAs} × {uA}) + ({mBs} × −{uB})\nMomentum before = {pA} − {pB}\nMomentum before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s\nA negative answer means they move to the left.")
+setfb("S66-14c", "Total momentum before = total momentum after. Right is positive, so the object moving left has a velocity of −{uB} m/s.\np = m × v\np before = ({mAs} × {uA}) + ({mBs} × −{uB})\np before = {pA} − {pB}\np before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s\nA negative answer means they move to the left.")
 _item("S66-14c")["tests"]["wrong_from"] = ["(mA*uA+mB*uB)/(mA+mB)", "(mB*uB-mA*uA)/(mA+mB)", "mA*uA/(mA+mB)"]
 
 # ---- S66-15 explosions from rest: find a speed (kg) / find a speed (mass in g) / find a mass ----
@@ -517,13 +517,13 @@ for b, desc, it, m, u, vv, t, tu in [
     v.append({"_b": b, "desc": desc, "it": it, "m": m, "u": u, "v": vv, "t": ts, "tr": t, "answer": _r(m * abs(vv - u) / ts),
               "Ms": nf(m), "ts_": nf(ts), "dvv": nf(abs(vv - u)), "dp": nf(m * abs(vv - u)), "ans": nf(m * abs(vv - u) / ts)})
 numeric("S67-01", "P1.28", 1, "{desc} What is the size of the average resultant force on {it}?", "N", v,
-        "Force = change in momentum ÷ time taken: F = (mv − mu) ÷ t.",
+        "Force = change in momentum ÷ time: F = (mv − mu) ÷ t.",
         ["force", "change in momentum", "rate of change of momentum"], wrong_from=["v/t", "m*v*t", "m*v"], either_sign=True)
 _split_by("S67-01", notes=("from rest", "between two speeds", "time in ms"), levels=(1, 2, 3))
-setfb("S67-01a", "Force = change in momentum ÷ time taken. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {v}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {t}\nF = {ans} N")
-setfb("S67-01b", "Force = change in momentum ÷ time taken. The speed changes from {u} m/s to {v} m/s, by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {t}\nF = {ans} N")
+setfb("S67-01a", "Force = change in momentum ÷ time. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {v}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {t}\nF = {ans} N")
+setfb("S67-01b", "Force = change in momentum ÷ time. The speed changes from {u} m/s to {v} m/s, by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {t}\nF = {ans} N")
 _item("S67-01b")["tests"]["wrong_from"] = ["m*v/t", "m*u/t", "m*(v+u)/t", "(v-u)/t", "m*(v-u)*t"]
-setfb("S67-01c", "Force = change in momentum ÷ time taken. Change ms to s first: {tr} ms is {ts_} s. The speed changes by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {ts_}\nF = {ans} N")
+setfb("S67-01c", "Force = change in momentum ÷ time. Change ms to s first: {tr} ms is {ts_} s. The speed changes by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {ts_}\nF = {ans} N")
 _item("S67-01c")["tests"]["wrong_from"] = ["m*(v-u)/tr", "(v-u)/t", "m*(v-u)*t", "m*(v-u)/(tr/100)"]
 
 # ---- S67-02 t = change in momentum ÷ F: force in N / force in kN / answer in ms ----
@@ -552,12 +552,12 @@ for b, desc, m, dv, F, Fr, u in [
               "gw": " Give your answer in ms." if u == "ms" else "", "Ms": nf(m), "FN": nf(F), "dp": nf(m * dv), "tS": nf(t), "ans": nf(t * 1000 if u == "ms" else t),
               "cv": "%s kN is %s N. " % (_nf(Fr), nf(F)) if Fr != F else ""})
 numeric("S67-02", "P1.28", 2, "{desc} For how long does the force act?{gw}", "{u}", v,
-        "Force = change in momentum ÷ time taken. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
+        "Force = change in momentum ÷ time. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
         ["force", "change in momentum", "rearranging"], wrong_from=["F/(m*dv)", "m*dv*F", "dv/F"])
 _split_by("S67-02", notes=("force in N", "force in kN", "answer in ms"), levels=(2, 2, 3))
-setfb("S67-02b", "Force = change in momentum ÷ time taken. Change kN to N first: {cv}It comes to rest, so the size of the change in momentum is m × u.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s")
+setfb("S67-02b", "Force = change in momentum ÷ time. Change kN to N first: {cv}It comes to rest, so the size of the change in momentum is m × u.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s")
 _item("S67-02b")["tests"]["wrong_from"] = ["m*dv/Fr", "F/(m*dv)", "dv/F", "m*dv/(Fr*100)"]
-setfb("S67-02c", "Force = change in momentum ÷ time taken, with the force in N. {cv}The speed changes by {dv} m/s, so the size of the change in momentum is m × {dv}.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {tS} s\n= {ans} ms\n1 s is 1000 ms.")
+setfb("S67-02c", "Force = change in momentum ÷ time. Use the force in N. {cv}The speed changes by {dv} m/s, so the size of the change in momentum is m × {dv}.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {tS} s\n= {ans} ms\n1 s is 1000 ms.")
 _item("S67-02c")["tests"]["wrong_from"] = ["ts", "m*dv/Fr", "F/(m*dv)", "dv/F*1000"]
 
 v = []
@@ -568,7 +568,7 @@ for th, m, a, b, t in [("tennis ball", 0.06, 25, 20, 6), ("football", 0.45, 15, 
 numeric("S67-03", "P1.28", 3,
         "A {thing} of mass {m} kg hits a wall at {u} m/s and bounces straight back at {v} m/s. It is in contact with the wall for {tms} ms. What is the size of the average force from the wall on the {thing}?",
         "N", v,
-        "The direction reverses, so the speeds add: the size of the change in velocity is {u} + {v}, not {u} − {v}.\nChange in velocity = {u} + {v}\nChange in velocity = {dvv} m/s\nChange in momentum = {m} × {dvv}\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time taken, with the time in s: {tms} ms is {tS} s.\nF = change in momentum ÷ t\nF = {dp} ÷ {tS}\nF = {ans} N",
+        "The direction reverses, so the speeds add: the size of the change in velocity is {u} + {v}, not {u} − {v}.\nChange in velocity = {u} + {v}\nChange in velocity = {dvv} m/s\nChange in momentum = {m} × {dvv}\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. The time must be in s: {tms} ms is {tS} s.\nF = change in momentum ÷ t\nF = {dp} ÷ {tS}\nF = {ans} N",
         ["force", "change in momentum", "vector"], wrong_from=["m*(u-v)/t", "m*(u+v)/tms", "(u+v)/t", "m*u/t"], either_sign=True)
 
 v = []
@@ -598,8 +598,8 @@ cols("S67-06", "P1.28", 2, "How does the average force on an object change in ea
                                                    o("It halves", why="Force = change in momentum ÷ time. A bigger change in momentum in the same time needs a bigger force."),
                                                    o("It stays the same", why="F = change in momentum ÷ time, so doubling the change in momentum doubles F.")]),
       ("Half the change in momentum, half the time", [o("It stays the same", True),
-                                                      o("It halves", why="Both halve: (½ × change in momentum) ÷ (½ × time) gives the same force."),
-                                                      o("It doubles", why="Both halve: (½ × change in momentum) ÷ (½ × time) gives the same force.")])],
+                                                      o("It halves", why="Both halve. Half the change in momentum ÷ half the time gives the same force."),
+                                                      o("It doubles", why="Both halve. Half the change in momentum ÷ half the time gives the same force.")])],
      "F = change in momentum ÷ time. The force is the rate of change of momentum: a bigger change, or a shorter time, means a bigger force.",
      ["force", "rate of change of momentum"])
 
@@ -608,7 +608,7 @@ spot("S67-08", "P1.28", 2,
      ["F = (mv − mu) ÷ t", "Change in momentum = 0.16 × 30", "= 4.8 kg m/s", "F = 4.8 ÷ 6", "= 0.8 N"], 3,
      [o("F = 4.8 ÷ 0.006", True),
       o("F = 4.8 ÷ 0.06", why="6 ms is 6 ÷ 1000 = 0.006 s, not 0.06 s."),
-      o("F = 4.8 × 0.006", why="The time in s is right, but force = change in momentum ÷ time, not ×."),
+      o("F = 4.8 × 0.006", why="The time in s is right. Force = change in momentum ÷ time: divide, not multiply."),
       o("F = 4.8 × 0.06", why="Two slips: divide by the time, and 6 ms = 0.006 s.")],
      "Time in s: 6 ms = 0.006 s.\nF = 4.8 ÷ 0.006\nF = 800 N\nA sense check: a hit is a large force over a very short time.",
      ["force", "change in momentum", "millisecond"], carried=[4])
@@ -629,7 +629,7 @@ for t1, p1, th in [(4, 12, "trolley"), (5, 10, "trolley"), (2, 8, "toy car"), (8
 numeric("S67-10", "P1.28", 3,
         "The graph shows how the momentum of a {thing} changes with time. What is the size of the resultant force on the {thing} during the first {t1} s?",
         "N", v,
-        "Force = change in momentum ÷ time, which is the gradient of a momentum-time graph.\nF = {p1} ÷ {t1}\nF = {answer} N\nAfter {t1} s the momentum is constant, so the resultant force is zero.",
+        "Force = change in momentum ÷ time: the gradient of a momentum-time graph.\nF = {p1} ÷ {t1}\nF = {answer} N\nAfter {t1} s the momentum is constant, so the resultant force is zero.",
         ["force", "rate of change of momentum", "gradient"], wrong_from=["p1*t1", "t1/p1", "p1"],
         graph=dict(kind="line", xlabel="time in s", ylabel="momentum in kg m/s", xmax=10, ymax=20, xstep=1, ystep=2,
                    lines=[dict(pts=[[0, 0], ["{t1}", "{p1}"], [10, "{p1}"]])]))
@@ -645,7 +645,7 @@ cols("S67-11", "P1.28", 2,
       ("Direction of the force from the floor on the ball", [o("Upwards", True),
                                                               o("Downwards", why="The force is in the direction of the change in momentum. The floor pushes the ball up."),
                                                               o("None: a floor can't push", why="A floor squashes very slightly and pushes back. That force acts in the direction of the change in momentum: upwards.")])],
-     "Force = change in momentum ÷ time, so the force acts in the direction of the change in momentum. The ball's momentum goes from down to up, so the floor pushes it upwards.",
+     "F = change in momentum ÷ time, so the force acts in the direction of the change in momentum. The ball's momentum goes from down to up, so the floor pushes it upwards.",
      ["force", "change in momentum", "vector"], not_with=["S67-03", "S67-09"])
 
 mcq("S67-21", "P1.28", 1, "The resultant force on an object is equal to the rate of change of which quantity?",
@@ -653,7 +653,7 @@ mcq("S67-21", "P1.28", 1, "The resultant force on an object is equal to the rate
      o("Its velocity", why="The rate of change of velocity is the acceleration. Force = rate of change of momentum (mass × velocity)."),
      o("Its kinetic energy", why="Force = change in momentum ÷ time. Kinetic energy is not part of this equation."),
      o("Its acceleration", why="Force = mass × acceleration, and acceleration is itself the rate of change of velocity. Force is the rate of change of momentum.")],
-    "Force = change in momentum ÷ time taken. This is the rate of change of momentum.",
+    "Force = change in momentum ÷ time. This is the rate of change of momentum.",
     ["force", "rate of change of momentum"], not_with=["S67-05"])
 
 # ---- P1.26 safety features ----
@@ -726,8 +726,8 @@ typed("S67-15", "P1.26", 1,
           "it stays the same": "The change in momentum is the same, but the time isn't. F = change in momentum ÷ time, so the force is smaller.",
           "stays the same": "The change in momentum is the same, but the time isn't. F = change in momentum ÷ time, so the force is smaller.",
           "same": "The change in momentum is the same, but the time isn't. F = change in momentum ÷ time, so the force is smaller.",
-          "no change": "The time is longer, so the force changes: F = change in momentum ÷ time gives a smaller force.",
-          "unchanged": "The time is longer, so the force changes: F = change in momentum ÷ time gives a smaller force.",
+          "no change": "The time is longer, so the force changes: F = change in momentum ÷ time, so the force is smaller.",
+          "unchanged": "The time is longer, so the force changes: F = change in momentum ÷ time, so the force is smaller.",
           "it doubles": "A longer time means a smaller force, not a bigger one.",
           "zero": "The head still has to stop, so there is still a force on it, just a smaller one.",
           "it becomes zero": "The head still has to stop, so there is still a force on it, just a smaller one.",
@@ -773,7 +773,7 @@ for m, u, t1, t2 in [(1000, 15, 0.05, 0.15), (1200, 10, 0.06, 0.15), (800, 20, 0
 numeric("S67-18", "P1.26", 3,
         "A car of mass {ms} kg hits a wall at {u} m/s and stops. Without a crumple zone it would stop in {t1} s. With a crumple zone it stops in {t2} s. By how much does the crumple zone reduce the average force on the car? Give your answer in kN.",
         "kN", v,
-        "The change in momentum is the same both times.\nChange in momentum = {ms} × {u}\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time taken. Without a crumple zone:\nF = {dp} ÷ {t1}\nF = {F1s} N\nWith a crumple zone:\nF = {dp} ÷ {t2}\nF = {F2s} N\nReduction = {F1s} − {F2s}\nReduction = {dN} N\n= {ans} kN",
+        "The change in momentum is the same both times.\nChange in momentum = {ms} × {u}\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. Without a crumple zone:\nF = {dp} ÷ {t1}\nF = {F1s} N\nWith a crumple zone:\nF = {dp} ÷ {t2}\nF = {F2s} N\nReduction = {F1s} − {F2s}\nReduction = {dN} N\n= {ans} kN",
         ["crumple zone", "force", "change in momentum"], wrong_from=["F1-F2", "F2/1000", "F1/1000", "m*u/(t2-t1)/1000"])
 
 mcq("S67-19", "P1.26", 2, "A gymnast lands on a thick, soft mat instead of a hard floor. She reaches either surface at the same speed and comes to rest. Why is she less likely to be injured?",
@@ -842,9 +842,9 @@ spot("S67-61", "P1.28", 2,
      ["Change in momentum = mv − mu", "= 5 − 20", "= −15 kg m/s", "F = −15 ÷ 3", "= −5 N"], 1,
      [o("= (1200 × 5) − (1200 × 20)", True),
       o("= (12 000 × 5) − (12 000 × 20)", why="12 000 N is the weight. Momentum uses the mass in kg: 1200 kg."),
-      o("= (1200 × 5) − 20", why="Both momenta need the mass: mv − mu = (1200 × 5) − (1200 × 20)."),
+      o("= (1200 × 5) − 20", why="Both momenta need the mass: 1200 × 5 and 1200 × 20."),
       o("= (12 000 × 5) − 20", why="Two slips: use the mass (1200 kg), not the weight, and multiply both velocities by it.")],
-     "Change in momentum = (1200 × 5) − (1200 × 20)\n= −18 000 kg m/s\nF = −18 000 ÷ 3\n= −6000 N\nThat is a force of 6000 N backwards.",
+     "Change in momentum = mv − mu\n= (1200 × 5) − (1200 × 20)\n= −18 000 kg m/s\nF = −18 000 ÷ 3\n= −6000 N\nThat is a force of 6000 N backwards.",
      ["change in momentum", "force", "mass"], carried=[2, 3, 4], practice=True)
 
 spot("S67-62", "P1.28", 2,

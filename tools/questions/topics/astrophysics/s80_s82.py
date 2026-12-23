@@ -740,7 +740,7 @@ for L0, z in [(656, 0.02), (486, 0.025), (589, 0.03), (393, 0.04), (434, 0.035),
     D = _r(L0 * z)
     v.append({"line": _LINE[L0], "L0": L0, "Ls": _n(_r(L0 + D)), "L": _r(L0 + D), "D": D, "answer": z})
 numeric("S81-13", "P8.16", 1, "In a laboratory, {line} has a wavelength of {L0} nm. In the light from a galaxy, the same line has a wavelength of {Ls} nm. "
-        "Calculate the change in wavelength ÷ reference wavelength for this line.", "(no unit)", v,
+        "Calculate Δλ ÷ λ₀ for this line, where Δλ is the change in wavelength and λ₀ is the reference wavelength.", "(no unit)", v,
         "Change in wavelength = {Ls} − {L0} nm. Divide it by the reference (laboratory) wavelength, {L0} nm. Both are in nm, so the answer has no unit.",
         ["red-shift", "reference wavelength"], wrong_from=["D/L", "L/L0", "L0/D", "D", "L0/L"])
 
@@ -765,9 +765,9 @@ numeric("S81-15", "P8.16", 3, "The graph shows the change in wavelength of a spe
                    lines=[dict(pts=[[0, 0], [1000, 40]])]),
         tol=dict(abs=6e5), not_with=["S81-25"])
 
-mcq("S81-16", "P8.16", 2, "A spectral line with a reference wavelength of 500 nm is red-shifted by 10 nm. " + _CS + " A student writes Δλ ÷ λ₀ = v ÷ c, then 10 ÷ 500 = v ÷ (3.0 × 10⁸). What should the next line be?",
+mcq("S81-16", "P8.16", 2, "A spectral line with a reference wavelength of 500 nm is red-shifted by 10 nm. " + _CS + " A student writes Δλ ÷ λ₀ = v ÷ c. Next the student writes 10 ÷ 500 = v ÷ (3.0 × 10⁸). What should the next line be?",
     [o("v = 10 × 3.0 × 10⁸ ÷ 500", True),
-     o("v = 500 × 3.0 × 10⁸ ÷ 10", why="That is upside down. Multiply both sides of 10 ÷ 500 = v ÷ (3.0 × 10⁸) by 3.0 × 10⁸."),
+     o("v = 500 × 3.0 × 10⁸ ÷ 10", why="That is upside down. Multiply both sides by 3.0 × 10⁸."),
      o("v = 10 × 500 ÷ (3.0 × 10⁸)", why="Multiply both sides by 3.0 × 10⁸, don't divide: v = 10 × 3.0 × 10⁸ ÷ 500."),
      o("v = 3.0 × 10⁸ ÷ (10 × 500)", why="The 500 divides the 10, so it stays underneath: v = 10 × 3.0 × 10⁸ ÷ 500.")],
     "Multiply both sides by 3.0 × 10⁸.\n10 ÷ 500 = v ÷ (3.0 × 10⁸)\nv = 10 × 3.0 × 10⁸ ÷ 500\nv = 6.0 × 10⁶ m/s",
@@ -934,7 +934,7 @@ spot("S81-61", "P8.16", 2, "In a laboratory, a sodium line has a wavelength of 5
      [o("v ÷ c = Δλ ÷ λ₀", True),
       o("v × c = Δλ ÷ λ₀", why="The equation is a ratio: v ÷ c, not v × c."),
       o("v × c = λ₀ ÷ Δλ", why="The left side should be v ÷ c, and the right side is still upside down: Δλ ÷ λ₀ = v ÷ c."),
-      o("v ÷ c = λ₀ × Δλ", why="Both sides are ratios: change in wavelength ÷ reference wavelength = velocity ÷ speed of light.")],
+      o("v ÷ c = λ₀ × Δλ", why="Both sides are ratios: Δλ ÷ λ₀ = v ÷ c.")],
      "Δλ ÷ λ₀ = v ÷ c\n14.725 ÷ 589 = v ÷ (3.0 × 10⁸)\nv = 14.725 ÷ 589 × 3.0 × 10⁸\nv = 7.5 × 10⁶ m/s\nThe student's answer is faster than light, a sign the equation was upside down.",
      ["red-shift", "reference wavelength", "speed of light"], carried=[1, 2, 3], practice=True)
 
@@ -1593,7 +1593,7 @@ _wk("S81-11", {"a": "The reference wavelength is the laboratory value.\n" + _F11
                "c": _DL + _F11 + "\nThere are 1000 m in 1 km.\nv = ({vm}) ÷ 1000\nv = {xA} km/s"},
     lambda v: {"Ds": _n(v["D"]), "Ls": _n(v["L"]), "zs": _n(_r(v["D"] / v["L0"])), "vm": _wn(_r(v["D"] / v["L0"] * C)), "xA": _wn(v["answer"])})
 
-_F12 = _RS + "\nΔλ ÷ {L0} = {Vb} ÷ " + _C3 + "\nΔλ ÷ {L0} = {zs}\nΔλ = {zs} × {L0}\nΔλ = {Ds} nm"
+_F12 = _RS + "\nv ÷ c = {Vb} ÷ " + _C3 + "\nv ÷ c = {zs}\nΔλ ÷ {L0} = {zs}\nΔλ = {zs} × {L0}\nΔλ = {Ds} nm"
 _wk("S81-12", {"a": _F12, "b": _F12 + "\nThe galaxy is moving away, so the wavelength we detect is longer.\nλ = {L0} + {Ds}\nλ = {xA} nm",
                "c": "{VKs} km/s is {Vs} m/s.\n" + _F12},
     lambda v: {"Vs": _sf(v["V"], 1), "Vb": "(" + _sf(v["V"], 1) + ")", "VKs": _n(v["VK"]), "zs": _n(_r(v["V"] / C)), "Ds": _n(v["D"]),
@@ -1603,7 +1603,7 @@ _wk("S81-13", "Δλ = {Ls} − {L0}\nΔλ = {Ds} nm\nDivide by the reference (la
     "Both wavelengths are in nm, so the answer has no unit.",
     lambda v: {"Ds": _n(v["D"]), "xA": _n(v["answer"])})
 
-_wk("S81-14", _RS + "\n{Ds} ÷ λ₀ = ({Vs}) ÷ " + _C3 + "\n{Ds} ÷ λ₀ = {zs}\nλ₀ = {Ds} ÷ {zs}\nλ₀ = {xA} nm",
+_wk("S81-14", _RS + "\nv ÷ c = ({Vs}) ÷ " + _C3 + "\nv ÷ c = {zs}\n{Ds} ÷ λ₀ = {zs}\nλ₀ = {Ds} ÷ {zs}\nλ₀ = {xA} nm",
     lambda v: {"zs": _n(_r(v["V"] / C))})
 
 _wk("S81-26", "The change in wavelength is directly proportional to the distance.\nNumber of times as far = {d2} ÷ {d1}\nNumber of times as far = {ks}\n"

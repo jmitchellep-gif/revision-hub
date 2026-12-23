@@ -871,12 +871,12 @@ typed("S61-23", "P8.3", 3, "{X} and {Y} are both moons. {X} has more mass than {
 
 # ---- S61 Spot the error practice set ----
 spot("S61-61", "P8.3", 1, "g at the Earth's surface is 10 N/kg and at the Moon's surface 1.6 N/kg. A student compares an astronaut's weight in the two places.",
-     ["Her mass is the same in both places.", "Weight on Earth ÷ weight on Moon = 1.6 ÷ 10", "= 0.16",
+     ["Her mass is the same in both places.", "W on Earth ÷ W on Moon = 1.6 ÷ 10", "= 0.16",
       "So she weighs 0.16 times as much on Earth as on the Moon."], 1,
-     [o("Weight on Earth ÷ weight on Moon = 10 ÷ 1.6", True),
-      o("Weight on Moon ÷ weight on Earth = 10 ÷ 1.6", why="Weight on the Moon is the smaller one, so this ratio must be less than 1. Weight on Earth ÷ weight on Moon = 10 ÷ 1.6."),
-      o("Weight on Earth ÷ weight on Moon = 10 − 1.6", why="Taking away gives the difference in g, not how many times bigger. Divide: 10 ÷ 1.6."),
-      o("Weight on Moon ÷ weight on Earth = 10 − 1.6", why="Two slips: the ratio is weight on Earth ÷ weight on Moon, and 'how many times' needs a division, 10 ÷ 1.6.")],
+     [o("W on Earth ÷ W on Moon = 10 ÷ 1.6", True),
+      o("W on Moon ÷ W on Earth = 10 ÷ 1.6", why="Weight on the Moon is the smaller one, so this ratio must be less than 1. Weight on Earth ÷ weight on Moon is 10 ÷ 1.6."),
+      o("W on Earth ÷ W on Moon = 10 − 1.6", why="Taking away gives the difference in g, not how many times bigger. Divide: 10 ÷ 1.6."),
+      o("W on Moon ÷ W on Earth = 10 − 1.6", why="Two slips: the ratio is weight on Earth ÷ weight on Moon, and 'how many times' needs a division, 10 ÷ 1.6.")],
      "With the same mass, weight is proportional to g. Weight on Earth ÷ weight on Moon is 10 ÷ 1.6 = 6.25: she weighs 6.25 times as much on Earth. Lines 3 and 4 are wrong only because of line 2.",
      ["weight", "gravitational field strength"], carried=[2, 3], practice=True)
 
@@ -1526,7 +1526,7 @@ for _it in items:
         if _it["id"].rstrip("abc") == _f:
             _it["not_with"] = sorted(set(_it.get("not_with", []) + _l))
 
-mcq("S63-10", "P8.6", 1, "In orbital speed = (2 × π × orbital radius) ÷ time period, what does 2 × π × orbital radius stand for?",
+mcq("S63-10", "P8.6", 1, "Orbital speed v = 2 × π × r ÷ T. Here r is the orbital radius and T is the time period. What does 2 × π × r stand for?",
     [o("The distance round the orbit", True),
      o("The area inside the orbit", why="The area of a circle is π × r². 2 × π × r is the distance round the circle: the circumference."),
      o("The time taken for one orbit", why="That is the time period, T, on the bottom of the equation. 2 × π × r is a distance."),
@@ -1535,7 +1535,7 @@ mcq("S63-10", "P8.6", 1, "In orbital speed = (2 × π × orbital radius) ÷ time
     ["orbital speed", "orbital radius", "time period"], not_with=["S63-04"])
 
 _U = ["m/s", "m", "s", "N"]
-cols("S63-11", "P8.6", 1, "To use orbital speed = (2 × π × orbital radius) ÷ time period, what unit should each quantity be in? Choose one answer in each column.",
+cols("S63-11", "P8.6", 1, "Orbital speed v = 2 × π × r ÷ T. Here r is the orbital radius and T is the time period. To use it, what unit should each quantity be in? Choose one answer in each column.",
      [("Orbital speed", [o(_U[0], True), o(_U[1], why="m is the unit of distance. Speed is in m/s."), o(_U[2], why="s is the unit of time. Speed is in m/s."),
                          o(_U[3], why="N is the unit of force. Speed is in m/s.")]),
       ("Orbital radius", [o(_U[0], why="m/s is the unit of speed. The radius is a distance, in m."), o(_U[1], True),
@@ -1603,10 +1603,10 @@ numeric("S63-15", "P8.6", 2, "The graph shows how a comet's distance from the Su
 
 mcq("S63-16", "P8.6", 3, "The Moon's orbital radius is 3.84 × 10⁸ m and its time period is 27.3 days. A student calculates its orbital speed as 8.84 × 10⁷ m/s. What mistake did the student make?",
     [o("Leaving T in days", True),
-     o("Using T in hours", why="27.3 days is 655.2 hours, and 2π × 3.84 × 10⁸ ÷ 655.2 = 3.68 × 10⁶ m/s, not 8.84 × 10⁷ m/s."),
-     o("Leaving out 2 × π", why="With T in seconds, leaving out 2π gives 3.84 × 10⁸ ÷ 2 358 720 = 163 m/s, not 8.84 × 10⁷ m/s."),
+     o("Using T in hours", why="27.3 days is 655.2 hours. Using hours gives 3.68 × 10⁶ m/s, not 8.84 × 10⁷ m/s."),
+     o("Leaving out 2 × π", why="With T in seconds, leaving out 2π gives 163 m/s, not 8.84 × 10⁷ m/s."),
      o("Using r ÷ 2", why="With T in seconds, half the radius gives about 511 m/s, not 8.84 × 10⁷ m/s.")],
-    "2π × 3.84 × 10⁸ ÷ 27.3 gives 8.84 × 10⁷: the time was left in days.\nT = 27.3 × 86 400\nT = 2 358 720 s\nv = 2πr ÷ T\nv = 2π × 3.84 × 10⁸ ÷ 2 358 720\nv = 1020 m/s (about 1 km/s)",
+    "8.84 × 10⁷ comes from leaving the time in days: 2π × 3.84 × 10⁸ ÷ 27.3.\nT = 27.3 × 86 400\nT = 2 358 720 s\nv = 2πr ÷ T\nv = 2π × 3.84 × 10⁸ ÷ 2 358 720\nv = 1020 m/s (about 1 km/s)",
     ["orbital speed", "time period", "unit conversion"], not_with=["S63-17"])
 
 spot("S63-17", "P8.6", 2, "The Moon's orbital radius is 3.84 × 10⁸ m and its time period is 27.3 days. A student calculates its orbital speed.",
@@ -1630,9 +1630,9 @@ spot("S63-18", "P8.6", 3, "A BeiDou navigation satellite moves at 3780 m/s and t
 mcq("S63-19", "P8.6", 2, "Satellite P has an orbital radius of 7.00 × 10⁶ m and a time period of 97.2 minutes. Satellite Q has an orbital radius of 2.66 × 10⁷ m and a time period of 12.0 hours. "
     "Satellite R has an orbital radius of 4.22 × 10⁷ m and a time period of 24.0 hours. The Moon has an orbital radius of 3.84 × 10⁸ m and a time period of 27.3 days. Which has the greatest orbital speed?",
     [o("Satellite P", True),
-     o("Satellite Q", why="Q: 2π × 2.66 × 10⁷ ÷ 43 200 = 3870 m/s. P is faster, at 7540 m/s."),
-     o("Satellite R", why="R: 2π × 4.22 × 10⁷ ÷ 86 400 = 3070 m/s. P is faster, at 7540 m/s."),
-     o("The Moon", why="The Moon has the biggest orbit, but it takes 27.3 days: 2π × 3.84 × 10⁸ ÷ 2 358 720 = 1020 m/s, the slowest.")],
+     o("Satellite Q", why="Q: v = 2π × 2.66 × 10⁷ ÷ 43 200. That is 3870 m/s. P is faster, at 7540 m/s."),
+     o("Satellite R", why="R: v = 2π × 4.22 × 10⁷ ÷ 86 400. That is 3070 m/s. P is faster, at 7540 m/s."),
+     o("The Moon", why="The Moon has the biggest orbit, but it takes 27.3 days: v = 2π × 3.84 × 10⁸ ÷ 2 358 720. That is 1020 m/s, the slowest.")],
     "Work out v = 2πr ÷ T for each, with T in seconds: P 7540 m/s, Q 3870 m/s, R 3070 m/s, the Moon 1020 m/s. The biggest orbit isn't the fastest.",
     ["orbital speed", "time period"], not_with=["S63-16", "S63-17"])
 
@@ -1794,7 +1794,7 @@ def _f6301(v):
     return d
 
 
-_wk("S63-01", "{cv}" + _V + "\nv = 2 × π × {Rm} ÷ {Tb}\nv = {xA} m/s", _f6301)
+_wk("S63-01", "{cv}" + _V + "\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s", lambda v: dict(_f6301(v), C=_sfig(2 * PI * v["R"], 4)))
 
 _T02 = "{cv}" + _V + "\n{vu} = 2 × π × {Rm} ÷ T\nT = 2 × π × {Rm} ÷ {vb}\nT = {Tx} s"
 _wk("S63-02", {"a": _T02, "b": _T02, "c": _T02 + "\nThere are 86 400 s in 1 day.\nT = {Tb} ÷ 86 400\nT = {xA} days"},

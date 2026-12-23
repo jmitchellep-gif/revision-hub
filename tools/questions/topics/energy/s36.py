@@ -134,7 +134,7 @@ cols("S36-05", "P4.16", 1, "What is the unit of each quantity? Choose one answer
                      o(_U[2], why="The second is the unit of time. Work done is in joules."), o(_U[3], why="The newton is the unit of force. Work done = force × distance, in joules.")]),
       ("Time taken", [o(_U[0], why="The watt is the unit of power. Time is in seconds."), o(_U[1], why="The joule is the unit of energy. Time is in seconds."),
                       o(_U[2], True), o(_U[3], why="The newton is the unit of force. Time is in seconds.")])],
-     "Power in watts (W), work done in joules (J), time in seconds (s). With these units, power = work done ÷ time taken.",
+     "Power in watts (W), work done in joules (J), time in seconds (s). With these units: power = work done ÷ time taken.",
      ["watt", "joule", "power", "work done"])
 
 multi("S36-06", "P4.16", 2, "Which of these is the same as a power of 1 W? Choose all that apply.",

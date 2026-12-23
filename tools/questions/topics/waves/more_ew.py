@@ -111,7 +111,7 @@ numeric("S73-28", "P3.25", 3, "Students time a bang over several different dista
         tol=dict(abs=10))
 work("S73-28", "Speed is the gradient of a distance-time graph: change in distance ÷ change in time, using two points on the line far apart, such as ({off} s, 0 m) and ({t2} s, {xd2} m). "
      "The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.\n"
-     "gradient = change in distance ÷ change in time\ngradient = {xd2} ÷ ({t2} − {off})\ngradient = {xd2} ÷ {xdt}\ngradient = {xA} m/s",
+     "gradient\n= change in distance ÷ change in time\ngradient = {xd2} ÷ ({t2} − {off})\ngradient = {xd2} ÷ {xdt}\ngradient = {xA} m/s",
      lambda v: {"xd2": wn(v["d2"]), "xdt": "%.1f" % (v["t2"] - v["off"])})
 
 multi("S73-29", "P3.25", 2, "A student measures the speed of sound by clapping in time with the echoes from a tall wall, and timing the claps with a stopwatch. Which of these does she measure or count directly? Choose all that apply.",

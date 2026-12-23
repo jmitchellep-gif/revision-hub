@@ -219,9 +219,9 @@ for ls, L in WL:
     fs = num(f)
     if not ls.endswith(" m"):   # common slip: not changing cm or mm to m
         Lr = float(ls.split()[0])
-        wf, wnote = r6(340 / Lr), "The wavelength must be in metres: %s = %s m. Then 340 = f × %s, so f = %s Hz." % (ls, dec(L), dec(L), fs)
+        wf, wnote = r6(340 / Lr), "The wavelength must be in metres: %s = %s m. Then 340 = f × %s. That gives f = %s Hz." % (ls, dec(L), dec(L), fs)
     else:                # common slip: f = v × λ
-        wf, wnote = r6(340 * L), "That is v × λ. From v = f × λ, 340 = f × %s, so f = %s Hz." % (num(L), fs)
+        wf, wnote = r6(340 * L), "That is v × λ. From v = f × λ: 340 = f × %s. That gives f = %s Hz." % (num(L), fs)
     rows.append({"ls": ls, "opts": grid4(f, wf, wnote)})
 tmcq("S73-06", "P3.24", 3, "A sound in air has a wavelength of {ls}. The speed of sound in air is 340 m/s. What is its frequency, and can a healthy young person hear it?",
      rows, "v = f × λ, with λ in metres: substitute, then divide 340 by the wavelength. Then compare with the range of human hearing, 20 Hz to 20 000 Hz.",
@@ -408,7 +408,7 @@ numeric("S73-17", "P3.25", 3, "Two students stand {D} m apart. One bangs two blo
         "One reading is far from the others: it is anomalous, so leave it out. Take the mean of the other four, then speed = distance ÷ mean time.",
         ["anomalous result", "mean", "speed of sound"], wrong_from=["D/M5", "M4/D", "2*D/M4", "D/(2*M4)", "D*M4"])
 work("S73-17", "One reading, {xbad} s, is far from the others: it is anomalous, so leave it out and take the mean of the other four.\n"
-     "mean = ({g1} + {g2} + {g3} + {g4}) ÷ 4\nmean = {xS} ÷ 4\nmean = {xM} s\nspeed = distance ÷ time\nspeed = {D} ÷ {xM}\nspeed = {xA} m/s")
+     "total = {g1} + {g2} + {g3} + {g4}\ntotal = {xS} s\nmean = {xS} ÷ 4\nmean = {xM} s\nspeed = distance ÷ time\nspeed = {D} ÷ {xM}\nspeed = {xA} m/s")
 
 mcq("S73-18", "P3.25", 2, "In a speed of sound experiment, the student with the stopwatch stands 300 m from a friend who bangs two blocks together. Why does she start the stopwatch when she sees the blocks hit, not when she hears the bang?",
     [o("Light arrives almost at once, so it shows when the bang is made.", True),
@@ -495,9 +495,9 @@ typed("S73-23", "P3.25", 1, "A student times a bang over the same distance five 
 spot("S73-61", "P3.25", 2, "Two students stand 400 m apart. A bang takes 1.20 s to travel between them. One works out the speed of sound.",
      ["Distance = 400 m", "Time = 1.20 s", "Speed = distance ÷ time", "= 1.20 ÷ 400", "= 0.003 m/s"], 3,
      [o("= 400 ÷ 1.20", True),
-      o("= 400 × 1.20", why="Speed = distance ÷ time, not distance × time."),
+      o("= 400 × 1.20", why="Speed = distance ÷ time: divide, not multiply."),
       o("= 2 × 400 ÷ 1.20", why="The bang travels once from one student to the other, so the distance isn't doubled. Only an echo goes there and back."),
-      o("= 2 × 400 × 1.20", why="The distance isn't doubled (only an echo goes there and back), and speed = distance ÷ time, not distance × time.")],
+      o("= 2 × 400 × 1.20", why="The distance isn't doubled (only an echo goes there and back), and speed = distance ÷ time: divide, not multiply.")],
      "Speed = distance ÷ time\n= 400 ÷ 1.20\n= 333 m/s\n0.003 m/s should look wrong: sound in air travels at about 330–340 m/s.",
      ["speed of sound"], carried=[4], practice=True)
 spot("S73-62", "P3.25", 2, "A student plans how to measure the speed of sound using echoes.",

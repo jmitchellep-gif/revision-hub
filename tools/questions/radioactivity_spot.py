@@ -186,7 +186,7 @@ sp("S57-61", "P7.18", 2, "A student describes fission of uranium-235 in a reacto
     o("A U-235 nucleus absorbs a gamma ray.", why="Gamma rays are given out in fission, but in a reactor it is a neutron that starts it."),
     o("A U-235 nucleus absorbs an alpha particle.", why="An alpha particle is positive, so the nucleus repels it. Fission of U-235 is started by a neutron.")],
    "Fission of U-235 starts when the nucleus absorbs a neutron. It becomes unstable and splits.", ["fission", "neutron"])
-sp("S57-62", "P7.19", 2, "A student finds how many neutrons are released: [[235|92|U]] + [[1|0|n]] → [[144|56|Ba]] + [[89|36|Kr]] + neutrons.",
+sp("S57-62", "P7.19", 2, "A student finds x, the number of neutrons released: [[235|92|U]] + [[1|0|n]] → [[144|56|Ba]] + [[89|36|Kr]] + x [[1|0|n]].",
    ["Total mass number before = 235", "Total mass number of Ba and Kr = 144 + 89", "= 233", "Neutrons released = 235 − 233", "= 2"], 0,
    [o("Total mass number before = 235 + 1", True), o("Total mass number before = 235 + 0", why="0 is the neutron's atomic number. Its mass number is 1."),
     o("Total mass number before = 235 + 92", why="92 is uranium's atomic number. Its protons are already counted in 235."),

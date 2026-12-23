@@ -96,8 +96,8 @@ numeric("S7-01", "P1.15", 1, "{desc} What is the size of the resultant force?", 
         ["resultant force"], wrong_from=["S", "P", "K"])
 _split_by("S7-01", notes=("two forces", "three forces", "some forces in kN"), levels=(1, 2, 3))
 setfb("S7-01a", "The forces act in opposite directions, so take the smaller from the larger.\nResultant force = {ex}\nResultant force = {ans} N")
-setfb("S7-01b", "Add the forces acting in the same direction. Take away the forces acting in the opposite direction.\nResultant force = {ex}\nResultant force = {mid}\nResultant force = {ans} N")
-setfb("S7-01c", "Change kN to N first: {cv} Then add the forces acting in the same direction and take away the forces acting in the opposite direction.\nResultant force = {ex}\nResultant force = {mid}\nResultant force = {ans} N")
+setfb("S7-01b", "Add the forces acting in the same direction. Take away the forces acting in the opposite direction to find the resultant force, F.\nF = {ex}\nF = {mid}\nF = {ans} N")
+setfb("S7-01c", "Change kN to N first: {cv} Then add the forces acting in the same direction and take away the forces acting in the opposite direction to find the resultant force, F.\nF = {ex}\nF = {mid}\nF = {ans} N")
 _item("S7-01a")["tests"]["wrong_from"] = ["S"]
 _item("S7-01b")["tests"]["wrong_from"] = ["S", "P"]
 
@@ -165,7 +165,7 @@ for T, W, D in [(60000, 40000, 5000), (9000, 6000, 1200), (150000, 120000, 8000)
 numeric("S7-07", "P1.15", 2,
         "A rocket is rising during its launch. Its engine gives an upward thrust of {Ts} N. Its weight is {Ws} N and air resistance on it is {Ds} N. What is the size of the resultant force on the rocket?",
         "N", v,
-        "Thrust acts upwards. Weight acts downwards, and so does air resistance on a rising rocket.\nResultant force = {Ts} − ({Ws} + {Ds})\nResultant force = {Ts} − {WD}\nResultant force = {ans} N",
+        "Thrust acts upwards. Weight acts downwards, and so does air resistance on a rising rocket.\nDownward forces = {Ws} + {Ds}\nDownward forces = {WD} N\nResultant force = {Ts} − {WD}\nResultant force = {ans} N",
         ["resultant force", "thrust", "weight"], wrong_from=["T+W+D", "T-W", "T-D", "T-W+D"])
 
 v = []
@@ -572,7 +572,7 @@ twotier("S8-10", "P1.17", 2,
         "The 1 kg trolley has half the mass, so the same force gives it twice the acceleration. For example, a 2 N force gives it 2 m/s² but the 2 kg trolley only 1 m/s².",
         ["acceleration", "mass"], not_with=["S8-09"])
 
-mcq("S8-11", "P1.17", 1, "A resultant force of 1200 N gives a car an acceleration of 4 m/s². A student writes F = m × a, then 1200 = m × 4. What should the next line be?",
+mcq("S8-11", "P1.17", 1, "A resultant force of 1200 N gives a car an acceleration of 4 m/s². A student writes F = m × a. Then she writes 1200 = m × 4. What should the next line be?",
     [o("m = 1200 ÷ 4", True),
      o("m = 4 ÷ 1200", why="That is upside down. Dividing both sides of 1200 = m × 4 by 4 leaves the 1200 on top."),
      o("m = 1200 − 4", why="m is multiplied by 4, so undo it by dividing, not subtracting: m = 1200 ÷ 4."),
@@ -595,7 +595,7 @@ twotier("S8-13", "P1.17", 3,
          o("It stays the same", why="Both the resultant force and the mass change, so the acceleration changes too: F = m × a.")],
         "Why?",
         [o("The resultant force rises while the mass falls.", True, sup="It increases"),
-         o("The thrust is constant, so the acceleration is constant.", why="Resultant force = mass × acceleration. The weight falls, so the resultant force rises, and the mass falls.", sup="It stays the same"),
+         o("The thrust is constant, so the acceleration is constant.", why="Resultant force = m × a. The weight falls, so the resultant force rises, and the mass falls.", sup="It stays the same"),
          o("Burning fuel uses up thrust, so the resultant force falls.", why="The thrust stays the same. Burning fuel lowers the mass, and so the weight.", sup="It decreases"),
          o("Its speed rises, so it needs more force to keep accelerating.", why="With air resistance ignored, speed doesn't change the forces. The acceleration depends only on the resultant force and the mass.", sup="It decreases")],
         "Resultant force = thrust − weight. As fuel burns, the weight falls, so the resultant force rises; the mass falls too.\nF = m × a, so both make the acceleration bigger.",
@@ -702,7 +702,7 @@ multi("S8-20", "P1.17", 2,
        o("Its velocity changes by 2 m/s every second.", True),
        o("Its speed is 2 m/s.", why="2 m/s² is the acceleration: how fast the velocity changes. The speed itself isn't given."),
        o("It travels 0.5 m every second.", why="That is a speed, and 0.5 is mass ÷ force, upside down. 600 ÷ 300 = 2 m/s²: the velocity changes by 2 m/s each second."),
-       o("Its acceleration is 0.5 m/s².", why="That is mass ÷ force, upside down. Force ÷ mass is 600 ÷ 300 = 2 m/s²."),
+       o("Its acceleration is 0.5 m/s².", why="That is mass ÷ force, upside down. Divide force by mass: 600 ÷ 300 = 2 m/s²."),
        o("Its velocity changes by 0.5 m/s every second.", why="0.5 is mass ÷ force, upside down. 600 ÷ 300 = 2 m/s², so the velocity changes by 2 m/s each second.")],
       "F = m × a\n600 = 300 × a\na = 600 ÷ 300\na = 2 m/s²\nThe velocity changes by 2 m/s every second.",
       ["acceleration", "velocity"])

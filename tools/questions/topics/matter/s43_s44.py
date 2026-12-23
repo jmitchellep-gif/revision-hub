@@ -159,7 +159,7 @@ twotier("S43-03", "P5.18", 2, "A heater gently warms the gas inside a sealed fla
          o("Their potential energy rises, so they move apart faster.", why="Warming a gas doesn't fill the potential energy stores of its molecules. Their kinetic energy rises, and with the same mass that means a higher speed.", sup="Their potential energy stores"),
          o("Energy stored in their bonds is released as they move about.", why="Warming a gas doesn't store energy in its molecules' bonds or release it. The energy goes into their kinetic energy stores.", sup="Their chemical energy stores"),
          o("Each molecule becomes heavier, so it carries more kinetic energy.", why="Heating doesn't change the mass of a molecule. With the same mass, more kinetic energy means more speed.", sup="Their kinetic energy stores")],
-        "Heating a gas transfers energy to the kinetic energy stores of its molecules. Kinetic energy = ½ × mass × speed², and the mass of each molecule doesn't change, so more kinetic energy means a higher average speed.",
+        "Heating a gas transfers energy to the kinetic energy stores of its molecules. The kinetic energy of a molecule is ½ × mass × speed². Its mass doesn't change, so more kinetic energy means a higher average speed.",
         ["kinetic energy", "average speed"], not_with=["S43-01", "S43-05", "S43-08"])
 
 cols("S43-04", "P5.18", 1, "Two identical sealed cans hold the same amount of the same gas. One is at 20 °C and the other is at 80 °C. Which can has each of these? Choose one answer in each column.",
@@ -213,7 +213,7 @@ twotier("S43-08", "P5.18", 3, "A sealed tank of gas is heated from 300 K to 600 
          o("The average speed is directly proportional to the kelvin temperature.", why="It is the average kinetic energy that is proportional to the kelvin temperature, not the speed.", sup="Exactly twice as fast"),
          o("The molecules collide with each other more often, so they slow each other down.", why="Collisions between gas molecules don't lose kinetic energy overall, so they don't slow the gas down. The speed rises by less than double because kinetic energy depends on speed squared.", sup="Less than twice as fast"),
          o("Speed squared is proportional to temperature, so doubling it quadruples the speed.", why="It works the other way: if speed² doubles, the speed goes up by less than double (about 1.4 times), not four times.", sup="Four times as fast")],
-        "The kelvin temperature doubles, so the average kinetic energy of the molecules doubles. Kinetic energy = ½ × mass × speed², so for the same mass, doubling the kinetic energy raises the speed by less than double (about 1.4 times).",
+        "The kelvin temperature doubles, so the average kinetic energy of the molecules doubles. Kinetic energy is ½ × mass × speed². For the same mass, doubling the kinetic energy raises the speed by less than double (about 1.4 times).",
         ["kinetic energy", "average speed", "kelvin"], not_with=["S43-03", "S43-12", "S43-13"])
 
 mcq("S43-09", "P5.18", 2, "A sealed container of gas stands on a bench. Which change would make the average speed of its molecules decrease?",
@@ -422,12 +422,12 @@ spot("S43-62", "P5.19", 2, "A gas is heated from 27 °C to 227 °C. A student wo
      ["kelvin", "kinetic energy", "proportional"], carried=[1, 2], practice=True)
 
 spot("S43-63", "P5.19", 3, "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 27 °C. A student calculates it at 327 °C.",
-     ["T₁ = 27 + 273", "= 300 K", "T₂ = 327 + 273", "= 600 K", "New average kinetic energy = 6.2 × 10⁻²¹ × 300 ÷ 600", "= 3.1 × 10⁻²¹ J"], 4,
-     [o("New average kinetic energy = 6.2 × 10⁻²¹ × 600 ÷ 300", True),
-      o("New average kinetic energy = 6.2 × 10⁻²¹ × 327 ÷ 27", why="The temperatures are already in kelvin on the lines above. Use them: 600 ÷ 300."),
-      o("New average kinetic energy = 6.2 × 10⁻²¹ × (600 − 300)", why="The energy is proportional to the kelvin temperature, so multiply by the ratio 600 ÷ 300, not by the rise in temperature."),
-      o("New average kinetic energy = 6.2 × 10⁻²¹ × 300 × 600", why="The energy changes by the factor T₂ ÷ T₁, which is 600 ÷ 300 = 2.")],
-     "The gas is hotter, so the energy must go up.\nNew energy = 6.2 × 10⁻²¹ × 600 ÷ 300\n= 1.24 × 10⁻²⁰ J\nAn answer smaller than the starting energy for a heated gas should look wrong.",
+     ["T₁ = 27 + 273", "= 300 K", "T₂ = 327 + 273", "= 600 K", "KE₂ = 6.2 × 10⁻²¹ × 300 ÷ 600", "= 3.1 × 10⁻²¹ J"], 4,
+     [o("KE₂ = 6.2 × 10⁻²¹ × 600 ÷ 300", True),
+      o("KE₂ = 6.2 × 10⁻²¹ × 327 ÷ 27", why="The temperatures are already in kelvin on the lines above. Use them: 600 ÷ 300."),
+      o("KE₂ = 6.2 × 10⁻²¹ × (600 − 300)", why="The energy is proportional to the kelvin temperature, so multiply by the ratio 600 ÷ 300, not by the rise in temperature."),
+      o("KE₂ = 6.2 × 10⁻²¹ × 300 × 600", why="The energy changes by the factor T₂ ÷ T₁, which is 600 ÷ 300 = 2.")],
+     "The gas is hotter, so the new average kinetic energy, KE₂, must go up.\nKE₂ = 6.2 × 10⁻²¹ × 600 ÷ 300\n= 1.24 × 10⁻²⁰ J\nAn answer smaller than the starting energy for a heated gas should look wrong.",
      ["kinetic energy", "kelvin"], carried=[5], practice=True)
 
 spot("S43-64", "P5.18", 2, "A student explains what happens to the air in a sealed can when it is put in a freezer.",
@@ -688,7 +688,7 @@ multi("S44-15", "P5.21", 2, "Which of these must be true for p₁ ÷ T₁ = p₂
 spot("S44-16", "P5.21", 3, "A sealed, rigid can holds gas at 100 kPa and 17 °C. A student calculates the temperature at which its pressure would be 150 kPa.",
      ["T₁ = 17 + 273", "= 290 K", "p₁ ÷ T₁ = p₂ ÷ T₂", "100 ÷ 290 = 150 ÷ T₂", "T₂ = 100 × 290 ÷ 150", "T₂ = 193 K"], 4,
      [o("T₂ = 150 × 290 ÷ 100", True),
-      o("T₂ = 100 × 150 ÷ 290", why="Check the units: kPa × kPa ÷ K is not a temperature. From 100 ÷ 290 = 150 ÷ T₂, multiply 150 by 290, then divide by 100."),
+      o("T₂ = 100 × 150 ÷ 290", why="Check the units: kPa × kPa ÷ K is not a temperature. From 100 ÷ 290 = 150 ÷ T₂: multiply 150 by 290, then divide by 100."),
       o("T₂ = 290 ÷ (100 × 150)", why="Multiply both sides of 100 ÷ 290 = 150 ÷ T₂ by T₂ and by 290, then divide by 100."),
       o("T₂ = 150 ÷ (100 × 290)", why="That divides 150 by both numbers. The 290 K starts underneath, so it ends up multiplying.")],
      "Lines 1 to 4 are right.\n100 ÷ 290 = 150 ÷ T₂\nT₂ = 150 × 290 ÷ 100\nT₂ = 435 K\nA higher pressure needs a higher temperature, so 193 K should have looked wrong.",
@@ -848,7 +848,7 @@ spot("S44-61", "P5.21", 2, "A sealed, rigid can holds gas at 150 kPa and 27 °C.
      ["pressure", "kelvin"], carried=[2, 3], practice=True)
 
 spot("S44-62", "P5.22", 2, "Air in a syringe has a volume of 6.0 × 10⁻⁵ m³ at 100 kPa. A student calculates its pressure, in Pa, when it is squeezed to 2.0 × 10⁻⁵ m³ at constant temperature.",
-     ["p₁ = 100 kPa", "= 100 000 Pa", "p₁V₁ = p₂V₂", "100 000 × 6.0 × 10⁻⁵ = p₂ × 2.0 × 10⁻⁵", "p₂ = 100 000 × 6.0 × 10⁻⁵ ÷ (2.0 × 10⁻⁵)", "p₂ = 3.0 × 10³ Pa"], 5,
+     ["p₁ = 100 kPa", "= 100 000 Pa", "p₁V₁ = p₂V₂", "100 000 × 6.0 × 10⁻⁵ = p₂ × 2.0 × 10⁻⁵", "6.0 = p₂ × 2.0 × 10⁻⁵", "p₂ = 6.0 ÷ (2.0 × 10⁻⁵)", "p₂ = 3.0 × 10³ Pa"], 6,
      [o("p₂ = 3.0 × 10⁵ Pa", True),
       o("p₂ = 3.0 × 10⁻⁵ Pa", why="Check the size: squeezing the air to a third of its volume should triple 100 000 Pa, giving 300 000 Pa."),
       o("p₂ = 3.3 × 10⁴ Pa", why="That divides by 3. Squeezing the air makes the pressure go up: 3.0 × 10⁵ Pa."),

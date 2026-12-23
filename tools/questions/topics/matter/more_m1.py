@@ -120,7 +120,7 @@ for l, w, m in [(30, 20, "3.24"), (40, 30, "4.86"), (25, 20, "2.70"), (60, 30, "
 numeric("S37-25", "P5.3", 3, "A rectangle of aluminium foil measures {l} cm × {w} cm. Its mass is {m} g. The density of aluminium is 2.7 g/cm³. "
         "Calculate the thickness of the foil in cm.", "cm", v,
         "First find the volume of the foil.\nρ = m ÷ V\n2.7 = {m} ÷ V\nV = {m} ÷ 2.7\nV = {vol} cm³\n"
-        "The foil is a very thin box, so its volume = length × width × thickness.\n{vol} = {l} × {w} × t\n{vol} = {lw} × t\nt = {vol} ÷ {lw}\nt = {ans} cm",
+        "The foil is a very thin box, so its volume is its length × width × thickness.\n{vol} = {l} × {w} × t\n{vol} = {lw} × t\nt = {vol} ÷ {lw}\nt = {ans} cm",
         ["density", "volume"], wrong_from=["mn/2.7", "mn*2.7/(l*w)", "mn/2.7/(l+w)", "(l*w)/(mn/2.7)", "mn/2.7/(l*w)*10", "mn/(l*w)"])
 
 spot("S37-26", "P5.3", 2, "A metal block has a mass of 540 g and a volume of 200 cm³. It is cut into two equal halves. A student calculates the density of one half.",
@@ -128,7 +128,7 @@ spot("S37-26", "P5.3", 2, "A metal block has a mass of 540 g and a volume of 200
      [o("= 270 ÷ 100", True),
       o("= 540 ÷ 100", why="One half has only half the mass: 270 g, as line 2 says. Use the mass and the volume of the same piece."),
       o("= 100 ÷ 270", why="That is volume ÷ mass, upside down. Density = mass ÷ volume, so it is 270 ÷ 100."),
-      o("= 100 ÷ 540", why="Two slips: density = mass ÷ volume, not volume ÷ mass, and one half has a mass of 270 g, not 540 g.")],
+      o("= 100 ÷ 540", why="Two slips. Density = mass ÷ volume, not the other way up. Also, one half has a mass of 270 g, not 540 g.")],
      "Lines 1 to 3 are right, but one half also has half the volume: 100 cm³.\nρ = m ÷ V\n= 270 ÷ 100\n= 2.7 g/cm³\n"
      "That is the same as the whole block: 540 ÷ 200 gives 2.7 g/cm³. Cutting a block up doesn't change its density.",
      ["density", "mass", "volume"], carried=[4], not_with=NW("S37-10"))

@@ -668,12 +668,12 @@ for b, th, m, mu, c, T1, T2 in [
     v.append({"_b": b, "lead": lead, "sub": sub, "c": c, "m": m, "kg": kg, "T1": T1 or 0, "T2": T2, "dT": dT, "answer": _sf3(r6(kg * c * dT)),
               "ms": _n(m), "kgs": _n(kg), "dTs": _n(dT), "T1s": _n(T1 or 0), "T2s": _n(T2), "ans": fa(kg * c * dT)})
 numeric("S77-05", "P5.13", 1, "{lead} The specific heat capacity of the {sub} is {c} J/kg °C. How much energy is transferred to the {sub}?", "J", v,
-        "Change in thermal energy = mass × specific heat capacity × change in temperature, with m in kg.\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J",
+        "ΔQ is the change in thermal energy, m the mass in kg, c the specific heat capacity and ΔT the change in temperature.\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J",
         ["specific heat capacity", "change in thermal energy"], wrong_from=["m*c/dT", "kg*c", "c*dT"])
 _split_by("S77-05", notes=("mass in kg, temperature rise given", "mass in g", "mass in g, start and end temperatures given"))
 _item("S77-05b").update(feedback="Use the mass in kg: divide grams by 1000 first.\nm = {ms} ÷ 1000\nm = {kgs} kg\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J")
 _item("S77-05b")["tests"]["wrong_from"] = ["m*c*dT", "kg*c", "m*c/dT"]
-_item("S77-05c").update(feedback="Mass in kg (g ÷ 1000), and ΔT is the change: final temperature − starting temperature.\n"
+_item("S77-05c").update(feedback="Mass in kg (g ÷ 1000), and ΔT is the change: final − starting temperature.\n"
                                 "m = {ms} ÷ 1000\nm = {kgs} kg\nΔT = {T2s} − {T1s}\nΔT = {dTs} °C\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J")
 _item("S77-05c")["tests"]["wrong_from"] = ["m*c*dT", "kg*c*T2", "kg*c*T1", "kg*c*(T1+T2)", "m*c*T2"]
 
@@ -883,7 +883,7 @@ typed("S77-20", "P5.14", 1, "A student heats a metal block with an electric heat
        "voltmeter and ammeter", "electricity meter", "kilowatt meter"],
       ["joulemeter", "Joulemeter", "joule meter", "a joule meter", "joulmeter", "joulemetre", "jowlemeter", "energy meter"],
       ["voltmeter", "ammeter", "thermometer", "meter", "power meter", "balance", "multimeter", "newton meter", "wattmeter"],
-      "A joulemeter reads the energy supplied in joules. Without one, measure the power (or voltage and current) and the time, then use power = energy transferred ÷ time to find the energy.",
+      "A joulemeter reads the energy supplied in joules. Without one, measure the power (or voltage and current) and the time. The energy transferred is then power × time.",
       ["joulemeter", "practical"],
       rw={"voltmeter": "A voltmeter reads the voltage. You'd also need the current and the time to work out the energy. A joulemeter reads it directly.",
           "ammeter": "An ammeter reads the current. You'd also need the voltage and the time to work out the energy. A joulemeter reads it directly.",

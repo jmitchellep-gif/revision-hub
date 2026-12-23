@@ -74,8 +74,8 @@ def fa(x, sf=None):
 mcq("S37-01", "P5.3", 1, "Which equation links mass, volume and density?",
     [o("density = mass ÷ volume", True),
      o("density = volume ÷ mass", why="That is upside down. Density is the mass of each unit of volume, so mass goes on top: density = mass ÷ volume."),
-     o("volume = density ÷ mass", why="Rearranging density = mass ÷ volume gives volume as mass ÷ density: mass goes on top."),
-     o("mass = volume ÷ density", why="Rearranging density = mass ÷ volume gives mass as density × volume, not a divide.")],
+     o("volume = density ÷ mass", why="Density = mass ÷ volume. Rearranged, it gives volume as mass ÷ density: mass goes on top."),
+     o("mass = volume ÷ density", why="Density = mass ÷ volume. Rearranged, it gives mass as density × volume, not a divide.")],
     "Density = mass ÷ volume\nρ = m ÷ V\nIt is the mass of each cubic metre (or cubic centimetre) of a material.",
     ["density", "mass", "volume"], not_with=["S37-02", "S37-19", "S37-20", "S37-21"])
 
@@ -390,7 +390,7 @@ spot("S37-62", "P5.3", 2, "An iron weight has a mass of 79 g. Iron has a density
 spot("S37-63", "P5.3", 2, "A room measures 5.0 m × 4.0 m × 2.5 m. The density of air is 1.2 kg/m³. A student calculates the mass of air in the room.",
      ["V = 5.0 + 4.0 + 2.5", "= 11.5 m³", "ρ = m ÷ V", "1.2 = m ÷ 11.5", "m = 1.2 × 11.5", "m = 13.8 kg"], 0,
      [o("V = 5.0 × 4.0 × 2.5", True),
-      o("V = 2 × 5.0 × 4.0 × 2.5", why="The 2 × comes from surface area, where each face appears twice. The volume of a box is just length × width × height = 5.0 × 4.0 × 2.5."),
+      o("V = 2 × 5.0 × 4.0 × 2.5", why="The 2 × comes from surface area, where each face appears twice. The volume of a box is just length × width × height: 5.0 × 4.0 × 2.5."),
       o("V = 5.0 × 4.0", why="5.0 × 4.0 is the floor area in m². The volume needs the height too: 5.0 × 4.0 × 2.5."),
       o("V = 2 × (5.0 + 4.0) × 2.5", why="That is the area of the four walls in m², not a volume. Volume = length × width × height: 5.0 × 4.0 × 2.5.")],
      "Volume = length × width × height\n= 5.0 × 4.0 × 2.5\n= 50 m³\nρ = m ÷ V\n1.2 = m ÷ 50\nm = 1.2 × 50\nm = 60 kg",
@@ -449,7 +449,7 @@ cols("S38-02", "P5.4", 1, "Which instrument should a student use for each measur
       ("Side of a metal cube", [o(_I[0], why="A balance measures mass. Measure the length of a side with a ruler."),
                                 o(_I[1], why="A measuring cylinder measures volume. A cube's side is a length: use a ruler."), o(_I[2], True),
                                 o(_I[3], why="A newtonmeter measures force. A cube's side is a length: use a ruler.")])],
-     "Mass: balance. Volume of an irregular solid or a liquid: measuring cylinder. Lengths of a regular solid: ruler, then volume = length × width × height.",
+     "Mass: balance. Volume of an irregular solid or a liquid: measuring cylinder. Lengths of a regular solid: ruler. Volume = length × width × height.",
      ["balance", "measuring cylinder", "ruler"], not_with=["S38-01"])
 
 # ---- regular solid: measure the sides, then density ----
@@ -537,7 +537,7 @@ mcq("S38-07", "P5.4", 1, "How can a student find the volume of a small stone wit
      o("Lower it into water in a measuring cylinder and read the final water level", why="The final level includes the water that was there first. The stone's volume is the rise: final level − starting level."),
      o("Measure its length, width and height with a ruler and multiply them", why="That only works for a regular shape such as a cuboid. An irregular stone's volume is found by displacing water."),
      o("Measure its length, width and height with a ruler and add them", why="Adding lengths gives a length, not a volume, and an irregular stone has no single length, width or height. Use water in a measuring cylinder.")],
-    "An irregular solid pushes aside its own volume of water. Read the measuring cylinder before and after lowering the stone in: volume = final level − starting level.",
+    "An irregular solid pushes aside its own volume of water. Read the measuring cylinder before and after lowering the stone in. The stone's volume is the rise in the water level.",
     ["displacement", "measuring cylinder", "volume"])
 
 mcq("S38-08", "P5.4", 2, "A stone is too wide to fit into a measuring cylinder. How can a student find its volume?",
@@ -675,7 +675,7 @@ spot("S38-20", "P5.4", 2, "A student describes how she finds the density of a me
       o("Volume = side × side × 3", why="side × side is the area of one face; multiplying it by 3 doesn't give a volume. Volume = side × side × side."),
       o("Volume = side × side", why="That is the area of one face. A cube's volume is side × side × side."),
       o("Volume = 6 × side × side", why="That is the total area of the six faces, not the volume. Volume = side × side × side.")],
-     "A cube's volume is side cubed: side × side × side (for a cuboid, length × width × height), not side × 3.",
+     "A cube's volume is side cubed: side × side × side, not side × 3. (For a cuboid, it is length × width × height.)",
      ["volume", "regular solid"])
 
 # ---- more practical knowledge ----
@@ -725,11 +725,11 @@ spot("S38-61", "P5.4", 2, "A student describes how she finds the density of a li
      ["Put an empty measuring cylinder on a balance and record its mass.",
       "Pour in some liquid and read its volume at eye level, at the bottom of the meniscus.",
       "Record the new mass shown on the balance.",
-      "Density = new mass ÷ volume of liquid"], 3,
-     [o("Density = (new mass − empty mass) ÷ volume of liquid", True),
-      o("Density = (new mass + empty mass) ÷ volume of liquid", why="Adding counts the cylinder twice. The liquid's mass is the new mass − the empty mass."),
-      o("Density = volume of liquid ÷ (new mass − empty mass)", why="The liquid's mass is right, but density = mass ÷ volume, not volume ÷ mass."),
-      o("Density = volume of liquid ÷ (new mass + empty mass)", why="Two slips: subtract the empty mass, and put the mass on top.")],
+      "Density = new mass ÷ volume"], 3,
+     [o("Density = (new − empty) ÷ volume", True),
+      o("Density = (new + empty) ÷ volume", why="Adding counts the cylinder twice. The liquid's mass is the new mass − the empty mass."),
+      o("Density = volume ÷ (new − empty)", why="The liquid's mass is right, but it is upside down: density = mass ÷ volume."),
+      o("Density = volume ÷ (new + empty)", why="Two slips: subtract the empty mass, and put the mass on top.")],
      "The new mass includes the cylinder.\nMass of liquid = new mass − empty mass\nDensity = mass of liquid ÷ volume\nUsing the full mass is a common exam mistake.",
      ["density", "mass"], practice=True)
 
@@ -775,8 +775,8 @@ spot("S38-64", "P5.4", 2, "A stone of mass 52 g is lowered into a measuring cyli
 mcq("S39-01", "P5.5", 1, "Which equation links area, force and pressure?",
     [o("pressure = force ÷ area", True),
      o("pressure = area ÷ force", why="That is upside down. Pressure is the force on each unit of area: force ÷ area."),
-     o("area = pressure ÷ force", why="Rearranging pressure = force ÷ area gives area as force ÷ pressure: force goes on top."),
-     o("force = area ÷ pressure", why="Rearranging pressure = force ÷ area gives force as pressure × area, not a divide.")],
+     o("area = pressure ÷ force", why="Pressure = force ÷ area. Rearranged, it gives area as force ÷ pressure: force goes on top."),
+     o("force = area ÷ pressure", why="Pressure = force ÷ area. Rearranged, it gives force as pressure × area, not a divide.")],
     "Pressure = force ÷ area\np = F ÷ A\nIt is the force acting on each square metre.",
     ["pressure", "force", "area"], not_with=["S39-02", "S39-20", "S39-21", "S39-22"])
 

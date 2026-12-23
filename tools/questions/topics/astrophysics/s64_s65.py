@@ -455,10 +455,10 @@ _SUNLIKE = [{"s": "the Sun"}, {"s": "Alpha Centauri A, a star with about the sam
             {"s": "Alpha Centauri B, a star with about the same mass as the Sun"}, {"s": "18 Scorpii, a star with about the same mass as the Sun"}]
 
 mcq("S65-01", "P8.9", 1, "Which shows the main stages in the life of {s}, in order?",
-    [o("nebula → main sequence star → red giant → white dwarf", True),
-     o("nebula → red giant → main sequence star → white dwarf", why="The star spends most of its life on the main sequence first. It only swells into a red giant when the hydrogen in its core runs out."),
-     o("nebula → main sequence star → white dwarf → red giant", why="The white dwarf is the last stage: the hot core left behind after the red giant's outer layers drift away."),
-     o("nebula → white dwarf → main sequence star → red giant", why="Stars don't start small and grow. The white dwarf is the last stage: the hot core left after the red giant's outer layers drift away.")],
+    [o("nebula, main sequence star, red giant, white dwarf", True),
+     o("nebula, red giant, main sequence star, white dwarf", why="The star spends most of its life on the main sequence first. It only swells into a red giant when the hydrogen in its core runs out."),
+     o("nebula, main sequence star, white dwarf, red giant", why="The white dwarf is the last stage: the hot core left behind after the red giant's outer layers drift away."),
+     o("nebula, white dwarf, main sequence star, red giant", why="Stars don't start small and grow. The white dwarf is the last stage: the hot core left after the red giant's outer layers drift away.")],
     "A star like the Sun forms from a nebula, spends most of its life as a main sequence star, swells into a red giant, then leaves a white dwarf.",
     ["nebula", "main sequence", "red giant", "white dwarf"], variants=_SUNLIKE,
     not_with=["S65-02", "S65-03", "S65-12", "S65-13", "S65-22", "S65-28"])
@@ -664,10 +664,10 @@ mcq("S65-28", "P8.9", 2, "A student lists the stages in the life of the Sun: neb
 _BIG = [{"m": "a star about 15 times the mass of the Sun"}, {"m": "a star about 20 times the mass of the Sun"},
         {"m": "a star about 25 times the mass of the Sun"}]
 mcq("S65-16", "P8.10", 1, "Which shows the stages in the life of {m}, from the main sequence onwards, in order?",
-    [o("main sequence star → red supergiant → supernova → neutron star or black hole", True),
-     o("main sequence star → supernova → red supergiant → neutron star or black hole", why="The star swells into a red supergiant first. The supernova is the explosion when its core finally collapses."),
-     o("main sequence star → red supergiant → neutron star or black hole → supernova", why="The neutron star or black hole is what is left after the supernova, so it comes last."),
-     o("main sequence star → neutron star or black hole → red supergiant → supernova", why="The neutron star or black hole is the collapsed core left after the supernova, at the very end.")],
+    [o("main sequence star, red supergiant, supernova, neutron star or black hole", True),
+     o("main sequence star, supernova, red supergiant, neutron star or black hole", why="The star swells into a red supergiant first. The supernova is the explosion when its core finally collapses."),
+     o("main sequence star, red supergiant, neutron star or black hole, supernova", why="The neutron star or black hole is what is left after the supernova, so it comes last."),
+     o("main sequence star, neutron star or black hole, red supergiant, supernova", why="The neutron star or black hole is the collapsed core left after the supernova, at the very end.")],
     "A star much more massive than the Sun: main sequence star, red supergiant, supernova, then a neutron star or, for the most massive stars, a black hole.",
     ["red supergiant", "supernova", "neutron star"], variants=_BIG, not_with=["S65-17", "S65-21", "S65-25", "S65-18"])
 

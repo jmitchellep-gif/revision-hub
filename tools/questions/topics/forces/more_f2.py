@@ -39,7 +39,7 @@ v = []
 for vv, rt, b in [(20, 0.7, 30), (15, 0.6, 18), (25, 0.8, 40), (30, 0.5, 54), (12, 0.75, 10), (18, 0.9, 24), (24, 0.65, 36)]:
     v.append({"v": vv, "s": _nf(_r(vv * rt + b)), "sn": _r(vv * rt + b), "b": b, "answer": rt})
 numeric("S11-24", "P1.19", 3, "A car travels at {v} m/s. Its stopping distance is {s} m and its braking distance is {b} m. What is the driver's reaction time?", "s", v,
-        "Thinking distance = stopping distance − braking distance.\nThen thinking distance = speed × reaction time: substitute, and divide the thinking distance by the speed.",
+        "Thinking distance = stopping distance − braking distance.\nThen thinking distance is speed × reaction time: substitute, and divide the thinking distance by the speed.",
         ["stopping distance", "thinking distance", "reaction time"], wrong_from=["sn/v", "b/v", "(sn+b)/v", "v/(sn-b)", "(sn-b)*v", "sn-b"])
 
 mcq("S11-25", "P1.19", 2, "A car travels at a steady speed. The driver sees a hazard, brakes, and the car stops. Which describes the car's velocity-time graph, from the moment the driver sees the hazard until the car stops?",
@@ -95,7 +95,7 @@ cols("S11-28", "P1.20", 2, "How does each change affect a car's thinking distanc
       ("The driver has taken a medicine that makes her drowsy", [o(BD[0], True),
                                                                  o(BD[1], why="Drowsiness slows her reactions. A longer reaction time means a longer thinking distance."),
                                                                  o(BD[2], why="Drowsiness slows her reactions, so the car travels further before she brakes.")])],
-     "Thinking distance = speed × reaction time. It changes with the speed and with anything that changes the driver's reaction time (tiredness, alcohol, drugs, distractions). The car and the road don't affect it.",
+     "Thinking distance is speed × reaction time. It changes with the speed and with anything that changes the driver's reaction time (tiredness, alcohol, drugs, distractions). The car and the road don't affect it.",
      ["thinking distance", "reaction time"], not_with=["S11-11", "S11-12", "S11-13", "S11-14", "S11-27"])
 
 twotier("S11-29", "P1.20", 2, "Ama and Ben take turns to drive one car along a dry road at 20 m/s. Ama has a longer reaction time than Ben.",
@@ -136,8 +136,8 @@ spot("S11-31", "P1.19", 2, "A car travels at 25 m/s. The driver's reaction time 
      ["Thinking distance = speed × reaction time", "= 25 × 0.6", "= 15 m", "Braking distance = 55 + 15", "= 70 m"], 3,
      [o("Braking distance = 55 − 15", True),
       o("Braking distance = 55 − 0.6", why="Take away the thinking distance (15 m), not the reaction time: a time in seconds can't be taken from a distance in metres."),
-      o("Braking distance = 55 ÷ 15", why="Stopping distance = thinking distance + braking distance, so the braking distance is what is left when you subtract: 55 − 15."),
-      o("Braking distance = 55 ÷ 0.6", why="Stopping distance = thinking distance + braking distance, so subtract the thinking distance (15 m): 55 − 15.")],
+      o("Braking distance = 55 ÷ 15", why="Stopping distance is the thinking distance plus the braking distance, so the braking distance is what is left when you subtract: 55 − 15."),
+      o("Braking distance = 55 ÷ 0.6", why="Stopping distance is the thinking distance plus the braking distance, so subtract the thinking distance (15 m): 55 − 15.")],
      "The stopping distance already includes the thinking distance, so subtract.\nBraking distance = 55 − 15\n= 40 m\nSense check: the braking distance must be less than the stopping distance.",
      ["stopping distance", "thinking distance", "braking distance"], carried=[4])
 
@@ -145,7 +145,7 @@ v = []
 for v1, d1, v2 in [(12, 9, 20), (15, 12, 25), (20, 14, 30), (10, 6, 25), (16, 12, 28), (18, 9, 30), (14, 10.5, 22)]:
     v.append({"v1": v1, "d1": d1, "v2": v2, "answer": _r(d1 * v2 / v1)})
 numeric("S11-32", "P1.20", 2, "At {v1} m/s, a driver's thinking distance is {d1} m. Her reaction time stays the same. What is her thinking distance at {v2} m/s?", "m", v,
-        "Thinking distance = speed × reaction time, so with the same reaction time it is proportional to speed. Find the reaction time ({d1} ÷ {v1}), then multiply by the new speed.",
+        "Thinking distance is speed × reaction time, so with the same reaction time it is proportional to speed. Find the reaction time ({d1} ÷ {v1}), then multiply by the new speed.",
         ["thinking distance", "reaction time", "speed"], wrong_from=["d1*v1/v2", "d1+v2-v1", "d1*(v2/v1)**2", "d1*v2", "d1"], not_with=["S11-17", "S11-18"])
 
 
@@ -217,7 +217,7 @@ twotier("S67-27", "P1.28", 2,
          o("Both change velocity by the same amount in the same time.",
            why="Same change in velocity, but force depends on the change in momentum, which includes the mass.", sup="The same on both"),
          o("Momentum is conserved, so each ball gets the same push.",
-           why="Each ball has an external force on it from the foot, so its own momentum changes. Force = change in momentum ÷ time, and the basketball's change is bigger.", sup="The same on both"),
+           why="Each ball has an external force on it from the foot, so its own momentum changes. F = change in momentum ÷ time, and the basketball's change is bigger.", sup="The same on both"),
          o("The tennis ball is lighter, so its momentum changes faster.",
            why="The tennis ball's momentum changes by less (0.6 kg m/s, not 6 kg m/s) in the same time, so its momentum changes more slowly.", sup="Larger on the tennis ball")],
         "Force = change in momentum ÷ time.\nBasketball:\nF = 0.60 × 10 ÷ 0.2\nF = 30 N\nTennis ball:\nF = 0.06 × 10 ÷ 0.2\nF = 3 N",
@@ -247,7 +247,7 @@ for desc, it, t1, t2 in [
          else "It lands at the same speed either way. How many times smaller is the average force on it when it takes longer to stop?")
     v.append({"desc": desc.replace("{t1}", _nf(t1)).replace("{t2}", _nf(t2)), "q": q, "t1": t1, "t2": t2, "answer": _r(t2 / t1)})
 numeric("S67-29", "P1.26", 2, "{desc} {q}", "", v,
-        "The change in momentum is the same both ways (same speed to rest). Force = change in momentum ÷ time, so a time that is n times longer gives a force n times smaller: longer time ÷ shorter time.",
+        "The change in momentum is the same both ways (same speed to rest). F = change in momentum ÷ time, so a time that is n times longer gives a force n times smaller: longer time ÷ shorter time.",
         ["rate of change of momentum", "force"], wrong_from=["t1/t2", "t2-t1"], not_with=["S67-12", "S67-15", "S67-19", "S67-28", "S67-30"])
 
 twotier("S67-30", "P1.26", 2,
@@ -529,14 +529,14 @@ def _wk(item_id, fb, fields=None):
 
 
 _wk("S11-24",
-    "Stopping distance = thinking distance + braking distance\n{s} = thinking distance + {b}\nThinking distance = {s} − {b}\nThinking distance = {th} m\n"
-    "Thinking distance = speed × reaction time\n{th} = {v} × reaction time\nReaction time = {th} ÷ {v}\nReaction time = {xA} s",
+    "Stopping distance is the thinking distance plus the braking distance.\n{s} = thinking distance + {b}\nThinking distance = {s} − {b}\nThinking distance = {th} m\n"
+    "Thinking distance\n= speed × reaction time\n{th} = {v} × reaction time\nReaction time = {th} ÷ {v}\nReaction time = {xA} s",
     lambda v: {"th": _nf(_r(v["sn"] - v["b"]))})
 
 _wk("S11-32",
     "With the same reaction time, the thinking distance is proportional to the speed. Find the reaction time first.\n"
-    "Thinking distance = speed × reaction time\n{d1s} = {v1} × reaction time\nReaction time = {d1s} ÷ {v1}\nReaction time = {rt} s\n"
-    "At the new speed:\nThinking distance = speed × reaction time\nThinking distance = {v2} × {rt}\nThinking distance = {xA} m",
+    "Thinking distance\n= speed × reaction time\n{d1s} = {v1} × reaction time\nReaction time = {d1s} ÷ {v1}\nReaction time = {rt} s\n"
+    "At the new speed:\nThinking distance\n= speed × reaction time\nThinking distance = {v2} × {rt}\nThinking distance = {xA} m",
     lambda v: {"d1s": _nf(v["d1"]), "rt": _wn(v["d1"] / v["v1"])})
 
 _S67_22 = "F = (mv − mu) ÷ t\n{FN} = (mv − mu) ÷ {tsec}\nmv − mu = {FN} × {tsec}\nmv − mu = {xA} kg m/s"
@@ -550,7 +550,7 @@ _wk("S67-24",
     lambda v: {"ts_": _nf(v["t"]), "dp": _wn(v["F"] * v["t"]), "dv": _wn(v["F"] * v["t"] / v["m"])})
 
 _wk("S67-29",
-    "The change in momentum is the same both ways (same speed to rest). Force = change in momentum ÷ time, so a time that is n times longer gives a force n times smaller.\n"
+    "The change in momentum is the same both ways (same speed to rest). F = change in momentum ÷ time, so a time that is n times longer gives a force n times smaller.\n"
     "Number of times smaller = {t2s} ÷ {t1s}\nNumber of times smaller = {xA}",
     lambda v: {"t1s": _nf(v["t1"]), "t2s": _nf(v["t2"])})
 

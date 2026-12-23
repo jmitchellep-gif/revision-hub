@@ -433,7 +433,7 @@ spot("S68-63", "P1.29", 3,
      ["F = m × a", "Force on the astronaut = 75 × 0.20", "= 15 N", "15 = 75 × a", "a = 15 ÷ 75", "a = 0.20 m/s²"], 1,
      [o("Force on the astronaut = 300 × 0.20", True),
       o("Force on the astronaut = 375 × 0.20", why="375 kg is both masses together, but only the satellite accelerates at 0.20 m/s². The force on it is 300 × 0.20 = 60 N, and by Newton's third law the astronaut feels the same 60 N."),
-      o("Force on the astronaut = 300 ÷ 0.20", why="Force is mass × acceleration, not mass ÷ acceleration. The force on the satellite is 300 × 0.20 = 60 N, and the astronaut feels the same."),
+      o("Force on the astronaut = 300 ÷ 0.20", why="Force is mass × acceleration: multiply, don't divide. The force on the satellite is 300 × 0.20 = 60 N, and the astronaut feels the same."),
       o("Force on the astronaut = 375 ÷ 0.20", why="Two slips: force is mass × acceleration, and use only the satellite's mass. The force on the satellite is 300 × 0.20 = 60 N, and the astronaut feels the same.")],
      "The two bodies don't have the same acceleration. By Newton's third law, the satellite pushes the astronaut with the same force as she pushes it.\nForce on the satellite = 300 × 0.20\n= 60 N\n60 = 75 × a\na = 60 ÷ 75\na = 0.80 m/s²",
      ["Newton's third law", "acceleration"], carried=[2, 3, 4, 5], practice=True, not_with=["S68-10", "S68-21"])
@@ -481,13 +481,13 @@ for b, desc, fn, piv, F, d, extra in [
         d_["m"] = F / 10
     v.append(d_)
 numeric("S69-01", "P1.30", 1, "{desc} Calculate the moment of {fn} about the {piv}.", "N m", v,
-        "Moment = force × perpendicular distance from the pivot, with the force in N and the distance in m, giving N m.",
+        "The moment is the force × the perpendicular distance from the pivot, with the force in N and the distance in m, giving N m.",
         ["moment", "perpendicular distance"])
 _split_by("S69-01", notes=("distance in m", "distance in cm", "mass in kg and distance in cm"), levels=(1, 2, 3))
 _item("S69-01a")["tests"]["wrong_from"] = ["F/d", "d/F"]
 _item("S69-01b")["tests"]["wrong_from"] = ["F*dc", "F/d", "F*dc/10"]
 _item("S69-01c")["tests"]["wrong_from"] = ["m*d", "F*dc", "m*dc"]
-_item("S69-01b")["feedback"] = "Change cm to m first (÷ 100). Moment = force × perpendicular distance from the pivot, in N m."
+_item("S69-01b")["feedback"] = "Change cm to m first (÷ 100). The moment is the force × the perpendicular distance from the pivot, in N m."
 _item("S69-01c")["feedback"] = "First find the weight: W = m × g. Change cm to m (÷ 100).\nThen moment = force × perpendicular distance from the pivot, in N m."
 
 # ---- S69-02 rearranging: find the force, or the distance ----
@@ -529,7 +529,7 @@ mcq("S69-04", "P1.30", 3,
      o("16 N m", why="0.80 m is not the perpendicular distance. Her force points straight at the hinges, so its line passes through the pivot: perpendicular distance 0 m."),
      o("25 N m", why="That is force ÷ distance. And the perpendicular distance here is 0 m, because the force points straight at the hinges."),
      o("0.04 N m", why="That is distance ÷ force (0.80 ÷ 20). A moment is force × perpendicular distance, and the perpendicular distance is 0 m here, because the force points straight at the hinges.")],
-    "Moment = force × perpendicular distance from the pivot to the line of the force. A force pointing straight at the pivot has zero perpendicular distance, so no turning effect.",
+    "The moment is the force × the perpendicular distance from the pivot to the line of the force. A force pointing straight at the pivot has zero perpendicular distance, so no turning effect.",
     ["moment", "perpendicular distance"])
 
 multi("S69-05", "P1.30", 2,
@@ -540,7 +540,7 @@ multi("S69-05", "P1.30", 2,
        o("Push the handle at a point nearer to the nut.", why="A smaller distance from the pivot gives a smaller moment, not a larger one."),
        o("Push along the handle, straight towards the nut.", why="A force along the handle passes through the pivot. Its perpendicular distance is zero, so it has no moment."),
        o("Use a heavier spanner with a handle of the same length.", why="The spanner's mass doesn't add to the moment she applies. Only her force and its perpendicular distance from the nut count.")],
-      "Moment = force × perpendicular distance from the pivot. Increase it with a bigger force, a longer handle, or by pushing at right angles (which makes the perpendicular distance as big as possible).",
+      "The moment is the force × the perpendicular distance from the pivot. Increase it with a bigger force, a longer handle, or by pushing at right angles (which makes the perpendicular distance as big as possible).",
       ["moment", "perpendicular distance"], not_with=["S69-04"])
 
 mcq("S69-06", "P1.30", 2, "Each force acts at right angles to a lever. Which one has the largest moment about the lever's pivot?",
@@ -778,10 +778,10 @@ _BG = dict(kind="line", xlabel="distance of load from support P in m", ylabel="u
 mcq("S69-22", "P1.33", 2,
     "A light beam 4.0 m long rests on supports P and Q at its ends. A heavy load is moved at a steady speed along the beam, from P to Q. How does the upward force from support P change?",
     [o("The force decreases at a steady rate as the load moves.", True),
-     o("The force is inversely proportional to the load's distance from P.", why="Inverse proportion never reaches zero. Taking moments about Q, P's force × 4.0 m = weight × the load's distance from Q, so P's force falls by the same amount for each metre and is zero at Q."),
+     o("The force is inversely proportional to the load's distance from P.", why="Inverse proportion never reaches zero. Taking moments about Q, P's force × 4.0 m equals the weight × the load's distance from Q, so P's force falls by the same amount for each metre and is zero at Q."),
      o("The force decreases more and more slowly as the load moves.", why="Taking moments about Q, P's force is proportional to the load's distance from Q. That distance falls at a steady rate, so P's force does too."),
      o("The force halves each time the load moves 1.0 m further.", why="Halving each time would never reach zero. P's force is proportional to the load's distance from Q, so it falls by the same amount, a quarter of the weight, for each 1.0 m.")],
-    "Taking moments about Q: force from P × 4.0 m = weight × the load's distance from Q. That distance falls at a steady rate, so P's force falls at a steady rate too, from the whole weight at P to zero at Q.",
+    "Taking moments about Q: P's force × 4.0 m equals the weight × the load's distance from Q. That distance falls at a steady rate, so P's force falls at a steady rate too, from the whole weight at P to zero at Q.",
     ["support forces", "principle of moments"], not_with=["S69-20", "S69-23"])
 
 v = []
@@ -802,7 +802,7 @@ twotier("S69-24", "P1.33", 3,
          o("Both push equally", why="They share the weight equally only when the box is in the middle.")],
         "Why?",
         [o("About Q, P is 5.0 m away and the box 4.0 m, so P takes most of the weight.", True, sup="Support P"),
-         o("About P, Q is 5.0 m away and the box only 1.0 m, so Q must push harder.", why="About P, Q's force × 5.0 m = the box's weight × 1.0 m, so Q takes only one-fifth of the weight. Q pushes less, not more.", sup="Support Q"),
+         o("About P, Q is 5.0 m away and the box only 1.0 m, so Q must push harder.", why="About P, Q's force × 5.0 m equals the box's weight × 1.0 m, so Q takes only one-fifth of the weight. Q pushes less, not more.", sup="Support Q"),
          o("About the box, P is 1.0 m away and Q is 4.0 m, so P needs less force.", why="About the box, P's force × 1.0 m must equal Q's force × 4.0 m. P has the smaller distance, so it needs the larger force.", sup="Support Q"),
          o("About the middle, P and Q are both 2.5 m away, so they push equally.", why="About the middle, the box's weight has a moment too (it is 1.5 m from the middle), so the support forces can't be equal.", sup="Both push equally")],
         "Moments about Q: F(P) × 5.0 = W × 4.0, so P takes four-fifths of the weight. The support nearer the load always takes more.",
@@ -923,15 +923,15 @@ _wk("S68-10",
     lambda v: {"Fs": _num_before(v["desc"], "N"), "mAs": _num_before(v["desc"].split("pushes")[0], "kg"),
                "xA": ("%.1f" % v["answer"]) if "2.0 kg" in v["desc"] else _wn(v["answer"])})
 
-_MOM = "Moment = force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m"
+_MOM = "Moment\n= force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m"
 _wk("S69-01", {"a": _MOM, "b": "{dcs} cm is {dm} m.\n" + _MOM,
                "c": "First the weight.\nW = m × g\nW = {mks} × 10\nW = {Fs} N\n{dcs} cm is {dm} m.\n" + _MOM},
     lambda v: {"Fs": _nf(v["F"]), "dm": _num_before(v["desc"], "m") if "dc" not in v else _nf(v["d"]),
                "dcs": _num_before(v["desc"], "cm") if "dc" in v else "", "mks": _num_before(v["desc"], "kg") if "m" in v else ""})
 
-_wk("S69-02", {"a": "Moment = force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
-               "b": "{xs} cm is {xm} m.\nMoment = force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
-               "c": "Moment = force × perpendicular distance\n{Ms} = {xs} × distance\nDistance = {Ms} ÷ {xs}\nDistance = {dm} m\n"
+_wk("S69-02", {"a": "Moment\n= force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
+               "b": "{xs} cm is {xm} m.\nMoment\n= force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
+               "c": "Moment\n= force × perpendicular distance\n{Ms} = {xs} × distance\nDistance = {Ms} ÷ {xs}\nDistance = {dm} m\n"
                     "The moment is in N m, so this distance is in m. There are 100 cm in 1 m.\nDistance = {dm} × 100\nDistance = {xA} cm"},
     lambda v: {"Ms": _nf(v["M"]), "xs": _nf(v["x"]), "xm": _nf(v["x"] / 100) if "cm from" in v["desc"] else _nf(v["x"]),
                "dm": _wn(v["M"] / v["x"])})
@@ -944,8 +944,8 @@ _wk("S69-11",
 _SEE = ("Balanced, so the clockwise moment equals the anticlockwise moment.\nW(B) × d(B) = W(A) × d(A)\nW(B) × {dBs} = {WAs} × {dAs}\n"
         "W(B) × {dBs} = {MA}\nW(B) = {MA} ÷ {dBs}\nW(B) = {xA} N")
 _wk("S69-13", {"a": _SEE, "b": "First child A's weight.\nW = m × g\nW(A) = {mAs} × 10\nW(A) = {WAs} N\n" + _SEE,
-               "c": "Children A and C both turn the seesaw the same way, so add their moments.\n"
-                    "W(B) × d(B) = (W(A) × d(A)) + (W(C) × d(C))\nW(B) × {dBs} = ({WAs} × {dAs}) + ({W2s} × {d2s})\n"
+               "c": "Children A and C both turn the seesaw the same way, so B's moment equals their two moments added together.\n"
+                    "W(B) × {dBs} = ({WAs} × {dAs}) + ({W2s} × {d2s})\n"
                     "W(B) × {dBs} = {MA} + {MC}\nW(B) × {dBs} = {Mt}\nW(B) = {Mt} ÷ {dBs}\nW(B) = {xA} N"},
     lambda v: (lambda WA: {"dAs": _nf(v["dA"]), "dBs": _nf(v["dB"]), "WAs": _nf(WA), "mAs": _nf(v.get("mA", 0)),
                            "MA": _wn(WA * v["dA"]), "W2s": _nf(v.get("W2", 0)), "d2s": _nf(v.get("d2", 0)),
@@ -969,10 +969,10 @@ _wk("S69-17",
     "Balanced, so the moment of your force equals the moment of the rock's force.\nF × {b} = {R} × {a}\nF × {b} = {M}\nF = {M} ÷ {b}\nF = {xA} N",
     lambda v: {"b": _nf(_r(v["l"] - v["aa"])), "M": _wn(v["r"] * v["aa"])})
 
-_BM = "F(Q) × beam length = load × distance from P\nF(Q) × {Ls} = {Ws} × {xm}\nF(Q) × {Ls} = {M}\nF(Q) = {M} ÷ {Ls}\nF(Q) = {xA} N"
+_BM = "Q's moment about P equals the load's moment about P.\nF(Q) × {Ls} = {Ws} × {xm}\nF(Q) × {Ls} = {M}\nF(Q) = {M} ÷ {Ls}\nF(Q) = {xA} N"
 _wk("S69-21", {"a": "Take moments about P, so the force from P has no moment.\n" + _BM,
                "b": "Take moments about Q, so the force from Q has no moment.\nLoad to Q = {Ls} − {xm}\nLoad to Q = {y} m\n"
-                    "F(P) × beam length = load × distance from Q\nF(P) × {Ls} = {Ws} × {y}\nF(P) × {Ls} = {M}\nF(P) = {M} ÷ {Ls}\nF(P) = {xA} N",
+                    "P's moment about Q equals the load's moment about Q.\nF(P) × {Ls} = {Ws} × {y}\nF(P) × {Ls} = {M}\nF(P) = {M} ÷ {Ls}\nF(P) = {xA} N",
                "c": "First the box's weight.\nW = m × g\nW = {mks} × 10\nW = {Ws} N\n{xcs} cm is {xm} m. Take moments about P, so the force from P has no moment.\n" + _BM},
     lambda v: {"Ls": _nf(v["L"]), "Ws": _nf(v["W"]), "xm": _nf(v["x"]), "y": _nf(_r(v["L"] - v["x"])), "mks": _nf(v.get("m", 0)), "xcs": _nf(v.get("xc", 0)),
                "M": _wn(v["W"] * (v["L"] - v["x"] if v["S"] == "P" else v["x"]))})

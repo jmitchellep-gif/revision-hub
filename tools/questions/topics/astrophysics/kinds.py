@@ -266,7 +266,7 @@ misc("S63-81", "P8.6", 2,
      ["orbital radius", "orbital speed"], carried=[3, 4])
 K(MISC, ["S63-07", "S63-08", "S63-18", "S63-19", "S63-24", "S63-29"])
 
-mcq("S63-82", "P8.6", 1, "In orbital speed = (2 × π × orbital radius) ÷ time period, what is the time period?",
+mcq("S63-82", "P8.6", 1, "Orbital speed v = 2 × π × r ÷ T. Here r is the orbital radius and T is the time period. What is the time period?",
     [o("The time taken to complete one orbit", True),
      o("The number of orbits made each second",
        why="That is how often it orbits, not a time. The time period is the time taken to complete one orbit."),
@@ -274,7 +274,7 @@ mcq("S63-82", "P8.6", 1, "In orbital speed = (2 × π × orbital radius) ÷ time
        why="The orbital radius is only part of the way round. The time period is the time for the whole orbit, a distance of 2 × π × r."),
      o("The time since the satellite was launched",
        why="The time period is the time taken to complete one orbit, however long the satellite has been in orbit.")],
-    "The time period, T, is the time taken to complete one orbit. In that time the object travels once round the orbit, a distance of 2 × π × r, so v = 2 × π × r ÷ T. T must be in seconds to give v in m/s.",
+    "The time period, T, is the time taken to complete one orbit. In that time the object travels once round the orbit, a distance of 2 × π × r. So v = 2 × π × r ÷ T. T must be in seconds to give v in m/s.",
     ["time period", "orbital speed"])
 K(None, ["S63-10"])
 
@@ -284,7 +284,7 @@ mcq("S63-83", "P8.6", 1,
      o("Satellite Y", why="Y travels the same distance in one orbit but takes longer, so it is slower."),
      o("They have the same speed", why="The distance round is the same, but X takes less time, so X is faster."),
      o("It depends on their masses", why="v = 2 × π × r ÷ T has no mass in it. The same r and a shorter T give X the greater speed.")],
-    "Orbital speed = (2 × π × orbital radius) ÷ time period. The two orbits have the same radius, so the satellites travel the same distance in one orbit. X does it in less time, so X has the greater orbital speed.",
+    "Orbital speed v = 2 × π × r ÷ T. The two orbits have the same radius r, so the satellites travel the same distance in one orbit. X does it in less time, so X has the greater orbital speed.",
     ["orbital speed", "time period"])
 K(None, ["S63-20"])
 
@@ -629,7 +629,7 @@ K(ORDER, ["S81-04", "S81-09", "S81-81", "S82-01", "S82-08", "S82-15", "S82-18", 
 
 misc("S82-82", "P8.14", 3, "A student argues about whether CMB radiation supports the Big Bang theory.",
      ["The Big Bang theory says the universe began from a single tiny, hot, dense point.",
-      "So CMB radiation from the Big Bang should all reach us from the direction of that point.",
+      "So all CMB radiation should come from one direction.",
       "CMB radiation reaches us from every direction in space.",
       "So CMB radiation can't be evidence for the Big Bang."], 1,
      [o("It shouldn't all come from one direction: all of space was once that hot point, so it now reaches us from every direction.", True),

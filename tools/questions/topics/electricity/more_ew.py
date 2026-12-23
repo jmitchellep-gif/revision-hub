@@ -74,10 +74,10 @@ spot("S14-25", "P2.21", 2, "A smoke alarm's 9 V battery transfers 72 mJ of energ
 
 mcq("S14-26", "P2.21", 2, "Four lamps are each switched on for a short time. Which lamp transfers the most energy?",
     [o("4 C of charge passes through it at 6.5 V", True),
-     o("2 C of charge passes through it at 12 V", why="This lamp has the biggest voltage, but energy = charge × voltage gives only 24 J (2 × 12), less than 26 J (4 × 6.5)."),
-     o("15 C of charge passes through it at 1.5 V", why="This lamp has the most charge, but energy = charge × voltage gives only 22.5 J (15 × 1.5), less than 26 J (4 × 6.5)."),
+     o("2 C of charge passes through it at 12 V", why="This lamp has the biggest voltage. Energy = charge × voltage gives only 24 J (2 × 12), less than 26 J (4 × 6.5)."),
+     o("15 C of charge passes through it at 1.5 V", why="This lamp has the most charge. Energy = charge × voltage gives only 22.5 J (15 × 1.5), less than 26 J (4 × 6.5)."),
      o("3 C of charge passes through it at 8 V", why="Energy = charge × voltage gives 24 J (3 × 8), less than 26 J (4 × 6.5).")],
-    "Energy transferred = charge × voltage, so work out each one: 2 × 12 gives 24 J, 3 × 8 gives 24 J, 15 × 1.5 gives 22.5 J and 4 × 6.5 gives 26 J. Neither the biggest voltage nor the most charge on its own decides it.",
+    "Energy = charge × voltage, so work out each one: 2 × 12 gives 24 J, 3 × 8 gives 24 J, 15 × 1.5 gives 22.5 J and 4 × 6.5 gives 26 J. Neither the biggest voltage nor the most charge on its own decides it.",
     ["energy", "charge", "voltage"])
 
 multi("S14-27", "P2.21", 3, "Some charge passes through a heater and energy is transferred. Which of these would transfer twice as much energy? Choose all that apply.",
@@ -85,9 +85,9 @@ multi("S14-27", "P2.21", 3, "Some charge passes through a heater and energy is t
        o("The same charge and twice the voltage", True),
        o("Half the charge and four times the voltage", True),
        o("Twice the charge and twice the voltage", why="Energy = charge × voltage, so doubling both makes it 4 times as much (2 × 2)."),
-       o("Twice the charge and half the voltage", why="Energy = charge × voltage, and 2 × ½ is 1, so the energy stays the same."),
-       o("Half the charge and twice the voltage", why="Energy = charge × voltage, and ½ × 2 is 1, so the energy stays the same.")],
-      "Energy transferred = charge × voltage. Multiply the two factors: 2 × 1, 1 × 2 and ½ × 4 all give 2, so the energy doubles.",
+       o("Twice the charge and half the voltage", why="Energy = charge × voltage. 2 × ½ is 1, so the energy stays the same."),
+       o("Half the charge and twice the voltage", why="Energy = charge × voltage. ½ × 2 is 1, so the energy stays the same.")],
+      "Energy = charge × voltage. Multiply the two factors: 2 × 1, 1 × 2 and ½ × 4 all give 2, so the energy doubles.",
       ["energy", "charge", "voltage"])
 
 spot("S14-28", "P2.21", 3, "In a simple model of a lightning flash, the voltage between a thundercloud and the ground stays at 2.0 × 10⁸ V. One flash transfers 3.0 × 10⁹ J. A student works out the charge that flows.",
@@ -95,7 +95,7 @@ spot("S14-28", "P2.21", 3, "In a simple model of a lightning flash, the voltage 
      [o("Q = 15 C", True),
       o("Q = 0.15 C", why="10⁹ ÷ 10⁸ is 10¹ (subtract the powers: 9 − 8 = 1), not 10⁻¹. So the answer is 1.5 × 10, which is 15 C."),
       o("Q = 1.5 C", why="10⁹ ÷ 10⁸ is 10¹, not 1: subtract the powers, 9 − 8 = 1. So the answer is 1.5 × 10, which is 15 C."),
-      o("Q = 0.067 C", why="That is the voltage ÷ the energy, upside down. The line above gives (3.0 × 10⁹) ÷ (2.0 × 10⁸), which is 15 C.")],
+      o("Q = 0.067 C", why="That is the voltage ÷ the energy, upside down. The line above works out at 15 C: (3.0 × 10⁹) ÷ (2.0 × 10⁸).")],
      "When dividing in standard form, divide the numbers and subtract the powers.\nQ = (3.0 × 10⁹) ÷ (2.0 × 10⁸)\nQ = 1.5 × 10¹\nQ = 15 C\nAdding the powers is for multiplying.",
      ["charge", "energy", "standard form"], not_with=["S14-19"])
 
@@ -109,7 +109,7 @@ twotier("S14-29", "P2.21", 2, "A 1.5 V cell runs a wall clock for a year. A 9 V 
          o("The energy depends on the voltage, not the charge.", why="Energy = charge × voltage, so the charge matters just as much as the voltage.", sup="The 9 V battery"),
          o("A smaller voltage gives each coulomb more energy.", why="It is the other way round: 1.5 V gives each coulomb 1.5 J, and 9 V gives each coulomb 9 J.", sup="The 1.5 V cell"),
          o("Each coulomb gets the same energy from either one.", why="The voltage is the energy given to each coulomb: 9 J from the battery, 1.5 J from the cell.", sup="They transfer the same")],
-        "Energy transferred = charge × voltage. The battery gives each coulomb 9 J and the cell only 1.5 J, but far more coulombs flow from the cell in a year than from the battery in one short beep, so the cell transfers more energy.",
+        "Energy = charge × voltage. The battery gives each coulomb 9 J and the cell only 1.5 J, but far more coulombs flow from the cell in a year than from the battery in one short beep, so the cell transfers more energy.",
         ["energy", "charge", "voltage"])
 
 # =====================================================================
@@ -143,8 +143,8 @@ numeric("S20-28", "P2.4", 3, "A {a} kW kettle and a {b} kW toaster are both plug
 
 mcq("S20-29", "P2.4", 2, "Which of these has the greatest power?",
     [o("A laptop taking 3.0 A from 20 V", True),
-     o("A mains lamp taking 0.2 A from 230 V", why="It has the biggest voltage, but power = current × voltage gives only 46 W (0.2 × 230), less than 60 W (3.0 × 20)."),
-     o("A car headlamp taking 4.5 A from 12 V", why="It has the biggest current, but power = current × voltage gives only 54 W (4.5 × 12), less than 60 W (3.0 × 20)."),
+     o("A mains lamp taking 0.2 A from 230 V", why="It has the biggest voltage. Power = current × voltage gives only 46 W (0.2 × 230), less than 60 W (3.0 × 20)."),
+     o("A car headlamp taking 4.5 A from 12 V", why="It has the biggest current. Power = current × voltage gives only 54 W (4.5 × 12), less than 60 W (3.0 × 20)."),
      o("A drill taking 2.5 A from 18 V", why="Power = current × voltage gives 45 W (2.5 × 18), less than 60 W (3.0 × 20).")],
     "Power = current × voltage: laptop 60 W, mains lamp 46 W, car headlamp 54 W and drill 45 W. Neither the biggest voltage nor the biggest current on its own decides it.",
     ["power", "current", "voltage"])
