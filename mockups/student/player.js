@@ -237,7 +237,7 @@ window.Run = (function () {
   }
   /** Keep room for the longest reason, then use the roomiest layout that fits the screen. */
   function fit() {
-    if (run && run.learn) return Learn.show(run, { keep: keep, finish: finish });
+    if (run && run.learn) return Learn.show(run, { keep: keep, finish: finish, stop: stopLesson });
     var c = document.querySelector('.card'); if (!c || !run) return;
     var s = run.steps[run.pos], bd = c.querySelector('.bd'), ft = c.querySelector('.ft'); if (!s) return;
     c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'); ft.style.minHeight = ''; if (innerWidth <= 760) return;
@@ -387,6 +387,8 @@ window.Run = (function () {
     try { sessionStorage.setItem('cs-last-' + Stu.id, JSON.stringify(res)); } catch (e) {}
     location.replace('#result'); show();
   }
+  /** A lesson that has stopped helping today: it closes without marking the star as learned, and rests until tomorrow. True if a planned session is waiting. */
+  function stopLesson() { var s = run.star; Stu.mine.rest[s] = Date.now(); run.over = true; keep(); run = null; Stu.save(); return Plan.stopped(s); }
   function show() { Pages.draw(); }
   document.addEventListener('pointerdown', onDown); document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', onUp); document.addEventListener('pointercancel', onUp);
   document.addEventListener('click', onClick); document.addEventListener('input', onInput); document.addEventListener('keydown', onKey);

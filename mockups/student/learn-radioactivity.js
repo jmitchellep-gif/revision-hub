@@ -2,8 +2,8 @@
    Section n of the notes belongs to star number n of `ready`, counting from 0. Definitions use the wording in data/definitions.json. */
 {
 const nu=(a,z,x)=>`<span class="l-nu"><span><i>${a}</i><i>${z}</i></span>${x}</span>`;
-const sums=(a,b)=>`<div class="l-tot">${[a,b].map(t=>{const[l,r]=t.split(' = ');return`<span>${l}</span><span>= ${r}</span>`}).join('')}</div>`;
-const EQS=`<div class="l-eqs"><span>Alpha</span><span>${nu(226,88,'Ra')} → ${nu(222,86,'Rn')} + ${nu(4,2,'α')}</span><span></span>${sums('226 = 222 + 4','88 = 86 + 2')}<span>Beta</span><span>${nu(14,6,'C')} → ${nu(14,7,'N')} + ${nu(0,'−1','β')}</span><span></span>${sums('14 = 14 + 0','6 = 7 − 1')}</div>`;
+/* one kind of decay: its name, its equation (before, after, what is given out) and what happens in the nucleus */
+const decay=(name,a,b,out,why)=>`<span class="l-er"><b>${name}</b><span class="l-ee"><span>${nu(...a)}</span><span>→</span><span>${nu(...b)}</span><span>+</span><span>${nu(...out)}</span></span><span>${why}</span></span>`;
 /* the words of each section */
 const NOTES=[
 ['An atom has a tiny nucleus of protons and neutrons, with electrons around it. A neutral atom has the same number of electrons as protons.',
@@ -20,10 +20,11 @@ const NOTES=[
  'A <b>Geiger-Müller tube</b> or <b>photographic film</b> detects ionising radiation. Film goes darker.',
  '<b>Background radiation</b> is around us all the time. It comes from radon gas, rocks and buildings, food and drink, cosmic rays from space, and medical uses such as X‑rays.',
  'To <b>correct</b> for it, measure the count rate with no source there, then subtract it from every reading.'],
-['In a <b>balanced</b> equation, the mass numbers (top) add up to the same total on each side. So do the atomic numbers (bottom).',
- '<b>Alpha decay:</b> the nucleus loses 2 protons and 2 neutrons. Mass number goes down by 4 and atomic number down by 2.',
- '<b>Beta decay:</b> a neutron turns into a proton. Mass number stays the same and atomic number goes up by 1.',
- '<b>Gamma</b> changes neither number. Giving out a <b>neutron</b> takes 1 off the mass number.'],
+['The <b>mass number</b> (top) counts protons and neutrons. The <b>atomic number</b> (bottom) counts protons only. In a <b>balanced</b> equation, the top numbers have the same total on both sides of the arrow, and so do the bottom numbers.',
+ decay('Alpha',[226,88,'Ra'],[222,86,'Rn'],[4,2,'α'],'The nucleus loses 2 protons and 2 neutrons. That is 4 particles, so the mass number goes down by 4. Only 2 of them are protons, so the atomic number goes down by 2.'),
+ decay('Beta',[14,6,'C'],[14,7,'N'],[0,'−1','β'],'A neutron turns into a proton and an electron. The electron leaves: it is the beta particle. There is 1 more proton, so the atomic number goes up by 1. A proton has replaced a neutron, so the mass number stays the same.'),
+ decay('Gamma',[99,43,'Tc'],[99,43,'Tc'],[0,0,'γ'],'The nucleus gives out energy as a wave. It loses no protons and no neutrons, so both numbers stay the same.'),
+ decay('Neutron',[13,4,'Be'],[12,4,'Be'],[1,0,'n'],'The nucleus loses 1 neutron, so the mass number goes down by 1. It loses no protons, so the atomic number stays the same.')],
 ['<b>Activity</b> is the number of nuclei that decay each second, in becquerels (Bq). It falls as time goes on.',
  '<b>Half-life</b> is the time taken for the activity of a sample to halve. Each isotope has its own half-life, and it stays the same. If it is 5 minutes, the activity falls from 640 Bq to 320 Bq in 5 minutes.',
  'Decay is <b>random</b>: it is not possible to know when a nucleus will decay.'],
@@ -47,7 +48,7 @@ const NOTES=[
 /* the map: each section's name, then its facts */
 const MAP=[['Atoms and isotopes',['atomic number','protons in the nucleus'],['mass number','protons + neutrons'],['isotopes','same number of protons, different number of neutrons']],
 ['Alpha, beta, gamma and detection',['alpha','2 protons, 2 neutrons; stopped by paper'],['beta','fast electron; stopped by aluminium'],['gamma','electromagnetic wave; reduced by lead'],['detectors','Geiger-Müller tube, film'],['background','radon, rocks, food, cosmic rays'],['corrected count','reading − background']],
-['Nuclear equations',['alpha','mass number&nbsp;−4, atomic&nbsp;number&nbsp;−2'],['beta','mass number same, atomic&nbsp;number&nbsp;+1'],['balanced','both totals match on each side']],
+['Nuclear equations',['alpha','mass number&nbsp;−4, atomic&nbsp;number&nbsp;−2'],['beta','mass number same, atomic&nbsp;number&nbsp;+1'],['gamma','both numbers stay the same']],
 ['Activity and half-life',['activity','decays per second, in Bq'],['half-life','time for the activity to halve'],['random','can’t know when a nucleus will decay']],
 ['Uses and dangers',['uses','tracers, sterilising, thickness gauges'],['irradiation','from outside; stops if you leave'],['contamination','source is on or in something'],['dangers','damaged cells, mutations, cancer']],
 ['Fission',['start','uranium-235 absorbs a neutron'],['splits into','two nuclei, and 2 or 3 neutrons'],['releases','energy, as the products move fast']],
@@ -66,10 +67,11 @@ const PTS=[
  ['Detectors','Geiger-Müller tube','<b>Geiger-Müller tube</b>'],['Detectors','Photographic film','<b>photographic film</b>'],
  ['Background','It is around us all the time','is around us all the time'],['Background','From radon gas, rocks and buildings','radon gas, rocks and buildings'],['Background','From cosmic rays from space','cosmic rays from space'],
  ['Correcting','Measure the count rate with no source','measure the count rate with no source there'],['Correcting','Subtract it from every reading','subtract it from every reading']],
-[['Balanced','Mass numbers have the same total on each side','the mass numbers (top) add up to the same total on each side'],['Balanced','Atomic numbers do too','So do the atomic numbers (bottom)'],
- ['Alpha','Mass number goes down by 4','Mass number goes down by 4'],['Alpha','Atomic number goes down by 2','atomic number down by 2'],
- ['Beta','Mass number stays the same','Mass number stays the same'],['Beta','Atomic number goes up by 1','atomic number goes up by 1'],
- ['Others','Gamma changes neither number','changes neither number'],['Others','Giving out a neutron: mass number goes down by 1','takes 1 off the mass number']],
+[['Balanced','Mass numbers and atomic numbers: same total on both sides','the top numbers have the same total on both sides of the arrow, and so do the bottom numbers'],
+ ['Alpha','Mass number goes down by 4','the mass number goes down by 4'],['Alpha','Atomic number goes down by 2','the atomic number goes down by 2'],
+ ['Beta','Mass number stays the same','the mass number stays the same'],['Beta','Atomic number goes up by 1','the atomic number goes up by 1'],
+ ['Gamma','Both numbers stay the same','both numbers stay the same'],
+ ['Neutron','Mass number goes down by 1','the mass number goes down by 1'],['Neutron','Atomic number stays the same','the atomic number stays the same']],
 [['Activity','The number of nuclei that decay each second','the number of nuclei that decay each second'],['Activity','Measured in becquerels (Bq)','in becquerels (Bq)'],['Activity','Falls as time goes on','It falls as time goes on'],
  ['Half-life','The time taken for the activity to halve','the time taken for the activity of a sample to halve'],['Half-life','Each isotope has its own, and it stays the same','Each isotope has its own half-life, and it stays the same'],
  ['Decay','Random: you can’t know when a nucleus will decay','it is not possible to know when a nucleus will decay']],
@@ -120,7 +122,9 @@ const POOL=[
 const DECAYS=[
  [['Uranium','U',238,92,'Th'],['Polonium','Po',210,84,'Pb'],['Americium','Am',241,95,'Np'],['Radon','Rn',222,86,'Po'],['Thorium','Th',232,90,'Ra'],['Plutonium','Pu',239,94,'U']],
  [['Strontium','Sr',90,38,'Y'],['Iodine','I',131,53,'Xe'],['Caesium','Cs',137,55,'Ba'],['Cobalt','Co',60,27,'Ni'],['Sodium','Na',24,11,'Mg'],['Phosphorus','P',32,15,'S']],
+ [['Barium','Ba',137,56,'Ba'],['Nickel','Ni',60,28,'Ni'],['Magnesium','Mg',24,12,'Mg'],['Xenon','Xe',131,54,'Xe']],
+ [['Lithium','Li',10,3,'Li'],['Oxygen','O',25,8,'O'],['Helium','He',7,2,'He'],['Boron','B',16,5,'B'],['Helium','He',5,2,'He']],
  [['Uranium','U',238,92,'Rn',222,86],['Thorium','Th',232,90,'Pb',208,82],['Uranium','U',235,92,'Ac',227,89],['Radium','Ra',226,88,'Bi',210,83],['Radium','Ra',226,88,'Pb',206,82],['Thorium','Th',232,90,'Bi',212,83]]];
-const FIRST=[['Radium','Ra',226,88,'Rn'],['Carbon','C',14,6,'N'],['Uranium','U',238,92,'Ra',226,88]];
-(window.COSMOS_NOTES=window.COSMOS_NOTES||{})[7]={art:'img/nucleus.webp',left:4,thirds:[0,2,5],ready:['S51','S52','S53','S55','S56','S57','S58','S59'],calc:{S53:'equations',S55:'halflife'},notes:NOTES,map:MAP,points:PTS,cards:CARDS,long:LONG,beside:{2:`<div class="l-nf">${EQS}</div>`},sums:{halflife:{examples:EXS,pool:POOL},equations:{examples:FIRST,pool:DECAYS}}};
+const FIRST=[['Radium','Ra',226,88,'Rn'],['Carbon','C',14,6,'N'],['Technetium','Tc',99,43,'Tc'],['Beryllium','Be',13,4,'Be']];
+(window.COSMOS_NOTES=window.COSMOS_NOTES||{})[7]={art:'img/nucleus.webp',left:4,thirds:[0,2,5],ready:['S51','S52','S53','S55','S56','S57','S58','S59'],calc:{S53:'equations',S55:'halflife'},lab:'radioactivity-lab.html',sims:{S53:['equation','Decay'],S55:['decay','Half-life']},notes:NOTES,map:MAP,points:PTS,cards:CARDS,long:LONG,beside:{},sums:{halflife:{examples:EXS,pool:POOL},equations:{examples:FIRST,pool:DECAYS}}};
 }

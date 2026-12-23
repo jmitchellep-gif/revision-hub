@@ -90,7 +90,7 @@ window.Plan = (function () {
   function why(s, before) { return s.k === 'check' && before && before.star === s.star ? before.k === 'learn' ? 'Straight after the lesson' : before.k === 'improve' ? 'Straight after the improving page' : s.why : s.why; }
   /** The stars due for review, as one set of five questions a star: at most n of them. */
   function reviews(n, t) {
-    var due = CosmosStars.nextSteps(S.STARS, S.life(), Date.now()).filter(function (x) { return x.kind === 'review' && (!t || S.by[x.star].t === t); }).slice(0, n || 3), w = S.story() ? 'fading stars' : 'key ideas due';
+    var due = CosmosStars.nextSteps(S.STARS.filter(function (x) { return !S.resting(x.id); }), S.life(), Date.now()).filter(function (x) { return x.kind === 'review' && (!t || S.by[x.star].t === t); }).slice(0, n || 3), w = S.story() ? 'fading stars' : 'key ideas due';
     if (due.length < 2) return due.length ? item(S.task('review', due[0].star, due[0].why)) : null;
     return item({ kind: 'mixed', title: 'Review ' + due.length + ' ' + w, name: due.length + ' ' + w, m: 5 * due.length, why: due.map(function (x) { return S.name(x.star); }).join(', '), run: { type: 'mixed', stars: due.map(function (x) { return x.star; }) } });
   }
@@ -106,7 +106,7 @@ window.Plan = (function () {
   function scored(s) { var x = S.latest(s); return x.state === 'judged' ? x.pct : null; }
   /** Key ideas to work on, best first, each as the steps it needs: [improve or learn, check], or just a check. */
   function blocksFor(t) {
-    var L = S.life(), out = [], seen = {}, here = function (s) { return !seen[s] && (!t || S.by[s].t === t) && !L[s].fading; };
+    var L = S.life(), out = [], seen = {}, here = function (s) { return !seen[s] && (!t || S.by[s].t === t) && !L[s].fading && !S.resting(s); };
     function add(s, steps) { if (here(s)) { seen[s] = 1; out.push(steps); } }
     function study(s) { return [item(S.task('learn', s)), checked(s)]; }
     S.mine.weak.forEach(function (w) { add(w.star, [item(S.improve(w)), checked(w.star)]); });
@@ -118,7 +118,7 @@ window.Plan = (function () {
   }
   /** Stars for exam questions: tried already, lowest results first, taking each topic in turn. */
   function examStars(t) {
-    var L = S.life(), by = {}, out = [], l = S.STARS.filter(function (x) { return (!t || x.t === t) && (L[x.id].stage || L[x.id].tries) && !L[x.id].fading && marksOn(x.id); }).sort(function (a, b) { return (scored(a.id) == null ? 101 : scored(a.id)) - (scored(b.id) == null ? 101 : scored(b.id)); });
+    var L = S.life(), by = {}, out = [], l = S.STARS.filter(function (x) { return (!t || x.t === t) && (L[x.id].stage || L[x.id].tries) && !L[x.id].fading && !S.resting(x.id) && marksOn(x.id); }).sort(function (a, b) { return (scored(a.id) == null ? 101 : scored(a.id)) - (scored(b.id) == null ? 101 : scored(b.id)); });
     l.forEach(function (x) { (by[x.t] = by[x.t] || []).push(x.id); }); var ts = Object.keys(by); while (ts.some(function (k) { return by[k].length; })) ts.forEach(function (k) { if (by[k].length) out.push(by[k].shift()); });
     return out;
   }
@@ -248,6 +248,15 @@ window.Plan = (function () {
     if (s.run && r.type === s.run.type && (r.star || '') === (s.run.star || '') && (r.pt || '') === (s.run.pt || '') && (s.k !== 'diagnostic' || r.topic === s.run.t)) { g.did.push({ k: s.k, star: s.star, stars: s.run.stars, name: s.name, got: r.got, of: r.of }); g.i++; adapt(g, s, r); }
     else g.did.push({ k: r.type, star: r.star, stars: r.stars, name: r.type === 'diagnostic' ? S.TOPICS[r.topic] : r.type === 'improve' ? S.point(r.pt) : r.star ? S.name(r.star) : '', got: r.got, of: r.of });     // extra work, such as an improving page, is listed too
     S.save();
+  }
+  /** A lesson stopped (player.js): the check and exam questions on that star go too, with any break left first or last, and the session moves on. */
+  function stopped(star) {
+    var g = live(), s = g && step(g); if (!s) return false;
+    if (s.k === 'learn' && s.star === star) {
+      g.i++; g.steps = g.steps.filter(function (x, i) { return i < g.i || !(x.star === star && /^(check|exam)$/.test(x.k)); });
+      g.steps = g.steps.filter(function (x, i) { return i < g.i || x.k !== 'rest' || i > g.i && g.steps[i - 1].k !== 'rest' && g.steps[i + 1].k !== 'end'; }); S.save();
+    }
+    return true;
   }
   /** A check that went badly: the point that lost most marks comes before the exam questions on the same idea, inside the same time. */
   function adapt(g, s, r) {
@@ -481,5 +490,5 @@ window.Plan = (function () {
     view = view === 'week' || view === 'goals' ? view : 'today'; var L = [['today', "Today's session", '#plan'], ['week', 'My week', '#plan/week'], ['goals', 'Exams and goals', '#plan/goals']];
     return Pages.scene() + '<main class="wrap" id="main"><section class="panel plan ' + view + '"><nav class="tabs" aria-label="Planner">' + L.map(function (x) { return '<a href="' + x[2] + '"' + (x[0] === view ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav>' + (view === 'week' ? myWeek() : view === 'goals' ? goals() : today()) + '</section></main>';
   }
-  return { rated: rated, draw: draw, after: after, next: next, go: go, live: live, build: build };
+  return { rated: rated, draw: draw, after: after, stopped: stopped, next: next, go: go, live: live, build: build };
 })();
