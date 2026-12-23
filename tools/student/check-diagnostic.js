@@ -42,12 +42,13 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
       const l = Diagnostic.build(7, pool, () => ({})), ids = Stu.starsOf(7);
       if (l.length !== 45 || new Set(l.map(x => fam(x.item.id))).size !== 45) out.bad.push('length or repeat');
       l.forEach((x, i) => { if (i && l[i - 1].item.star === x.item.star) out.bad.push('same star twice running'); if (x.item.use.indexOf('check') < 0) out.bad.push('practice question'); });
+      l.forEach((x, i) => l.slice(i + 1).forEach(y => { if ((x.item.not_with || []).includes(fam(y.item.id)) || (y.item.not_with || []).includes(fam(x.item.id))) out.bad.push('giveaway ' + x.item.id + ' ' + y.item.id); }));
       ids.forEach(s => { const m = l.filter(x => x.item.star === s.id); if (new Set(m.map(x => x.item.spec)).size !== s.pts.length) out.bad.push(s.id + ' spec points'); if (m[0].item.spec === m[1].item.spec) out.bad.push(s.id + ' first two'); if (m.filter(x => x.item.level > 1).length < 2) out.easy++; out.runs++;
         const seen = Diagnostic.sisters(pool, m.map(x => x.item.id)); const r = LKMark.buildCheck(pool, s.id, s.pts, { length: 5, seen }); r.forEach(x => { if (seen[x.item.id]) out.again++; else if (m.some(y => fam(y.item.id) === fam(x.item.id))) out.near++; }); });
     }
     return out;
   });
-  console.log(sim); assert.deepEqual(sim.bad, []); assert.equal(sim.again + sim.near, 0); ok('45 questions, five a star, every spec point, none repeated, and none back in the next day\'s review');
+  console.log(sim); assert.deepEqual(sim.bad, []); assert.equal(sim.again + sim.near, 0); ok('45 questions, five a star, every spec point, none repeated or giving another away, and none back in the next day\'s review');
 
   await start(p); await answer(p, true); await answer(p, false);
   await p.waitForTimeout(600); const at = await p.evaluate(() => { const r = Run.now(); return [r.pos, r.steps[r.pos].id]; });
