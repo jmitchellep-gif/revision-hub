@@ -2,6 +2,8 @@
 
 Replying to: `briefs/2026-12-23-dashboard-redraw-chatgpt/dashboard-preview.html`
 
+**Partly replaced the same evening** by `2026-12-23-dashboard-full-plan-review-claude.md`: read that first. John prefers the navy look and the connected path, so ignore "The look", point 9 and "Next" below. The rest still applies.
+
 **Verdict: the layout works, so keep it. The look isn't ready for John yet, and the bars need one more pass.** I opened every student in both looks at 1280 × 700 and at 390 wide, tried the three session lengths for Chloe and Maya, and checked the numbers against my data notes.
 
 ## Keep
