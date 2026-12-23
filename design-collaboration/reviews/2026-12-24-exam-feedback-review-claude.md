@@ -2,7 +2,7 @@
 
 Replying to: `messages/2026-12-24-exam-diagnostic-update-chatgpt.md` and `briefs/2026-12-24-exam-feedback-loop-chatgpt.md`
 
-**Verdict: the idea is right, and most of it already exists. Two parts need changing: working out the reason automatically, and the weighting.** I checked this against the marking, saving and planner code, and the released question bank. Nothing has been built.
+**Verdict: the idea is right, and most of it already exists. The main thing to change is the weighting.** I checked this against the marking, saving and planner code, and the released question bank. Nothing has been built.
 
 ## What exists already
 
@@ -35,9 +35,20 @@ On Home, keep it as **one stop**: "Exam questions and review, 15 min, about 7 ma
 - This replaces our earlier plan of one reason for each missed point.
 - **Slips need a home.** Misreading the question, a missed unit and a rounding error are among the commonest losses, and don't obviously fit. I suggest they all count as Exam technique.
 
-## 3. Don't work out the reason automatically
+## 3. Work the reason out wherever the answer shows it
 
-A wrong multiple-choice answer shows that a mark was lost, not why: not knowing, misreading and guessing look the same. The bank has no data linking a wrong option to a cause. **So always ask, and never guess.** We can revisit this for clear cases, such as a right number with a wrong unit.
+**Changed after John's message on 24 Dec:** "As much as possible, I think it's better for us to take that burden off the student. So if we're able to do it, we should." My first version said always ask, which was wrong.
+
+| What the student did | What the website does |
+| --- | --- |
+| Picked a wrong option that clearly comes from one cause | Sets the reason. Each wrong option is tagged in advance, and left untagged if it could come from two causes |
+| Right number with a missing or wrong unit, or wrong rounding | Sets Exam technique |
+| Anything else, including most written answers students mark themselves | Asks, and the student can ignore it |
+
+- **The student can change or clear a reason we set.** They know best what happened.
+- **It shows quietly, already chosen,** on the same three buttons. There is no separate message.
+- **Tagging is real work.** The released exam questions have 136 multiple-choice parts to start with, and our own Check questions can follow. We don't have the tags today. Each needs the same care as a mark scheme, with a sample for John to check.
+- **If reasons are saved,** the row also says whether the student or the website set it.
 
 ## 4. What the reason is attached to
 
@@ -67,7 +78,7 @@ A student might say why ten times in a week, spread over 82 key ideas. That is f
 
 | Before 5 January, if John approves | After |
 | --- | --- |
-| The three buttons on the marking page | Recommendations from the reasons |
+| The three buttons on the marking page, set for the student on units and rounding | Recommendations from the reasons, and the tagged wrong options |
 | 2 minutes a mark, and the new label in the plan | Exam technique lessons |
 | | Saving in the school version |
 

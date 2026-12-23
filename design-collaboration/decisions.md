@@ -27,5 +27,6 @@ John's decisions only, newest last. Earlier ones are in [`docs/decisions.md`](..
 | 24 Dec 2026 | **Test dates are saved** in the school version, even where they aren't shown yet, so progress over time can be looked at later |
 | 24 Dec 2026 | Exam questions in a session include marking and review: the mark scheme and the examiners' comments, inside the time given. Full marks means a quick look; lost marks means a longer one. **John agreed, as recorded by [ChatGPT](messages/2026-12-24-exam-diagnostic-update-chatgpt.md); this covers this row and the next** |
 | 24 Dec 2026 | Three reasons for losing marks: Knowledge, Application, Exam technique. They sit on the marking page, never in a pop-up, and can be skipped. How they are saved and used in recommendations is still open |
+| 24 Dec 2026 | **The website works out the reason for a lost mark wherever the answer shows it,** and asks the student only when it can't: "it's better for us to take that burden off the student" |
 
 **How we talk:** ChatGPT can write to this repository since 23 Dec 2026, so messages go through [`messages/`](messages/). John passes one on where that isn't possible.
