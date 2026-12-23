@@ -223,5 +223,21 @@ for (const f of files) {
       else pass++;
     }
   } })();
+// the question mix (target grade): every spec point still covered, no family twice, never short, and the mix moves the levels the right way
+(function(){ let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, fam = id => id.replace(/[abc]$/, ""), lv = i => i.level || 2;
+  for (const f of files) { const pool = JSON.parse(fs.readFileSync(f, "utf8")).items; if (!pool) continue;
+    for (const star of [...new Set(pool.map(i => i.star))]) {
+      const specs = [...new Set(pool.filter(i => i.star === star && i.use.indexOf("check") >= 0).map(i => i.spec))];
+      const lev = (mix) => { const g = [0, 0, 0]; let ok = true;
+        for (let t = 0; t < 20; t++) { const c = M.buildCheck(pool, star, specs, {length: 10, mix: mix, random: rnd});
+          if (c.length !== 10 || new Set(c.map(q => fam(q.item.id))).size !== 10 || specs.some(s => !c.some(q => q.item.spec === s))) ok = false;
+          c.forEach(q => g[lv(q.item) - 1]++); }
+        return {g, ok}; };
+      const e = lev([5, 4, 1]), h = lev([1, 5, 4]);
+      if (!e.ok || !h.ok) bad(star, "check with a mix is short, repeats a family or misses a spec point");
+      else if (e.g[0] < h.g[0] || h.g[2] < e.g[2]) bad(star, "mix doesn't move the levels");
+      else pass++;
+    }
+  } })();
 console.log(`${pass} checks passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

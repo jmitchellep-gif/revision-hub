@@ -681,7 +681,10 @@ function startCheck(len){
   // missed questions on this star come back after a wait, with changed numbers (or a sister question)
   var rows = []; try { rows = JSON.parse(localStorage.getItem(SAVE)) || []; } catch (e) {}
   var cb = M.comebacks(ITEMS, rows, state.star, Date.now(), RULES.missWait);
-  var list = M.buildCheck(ITEMS, state.star, star.spec, {length: len, back: cb.back, seen: cb.seen});
+  // the target grade (profile) and this star's past scores set how many recall, apply and stretch questions it starts with
+  var target = null; try { target = (JSON.parse(localStorage.getItem("lk-profile")) || {}).target; } catch (e) {}
+  var mix = CosmosStars.mixOf(CosmosStars.mix(rows.filter(function(r){ return r.star === state.star; }), target), len);
+  var list = M.buildCheck(ITEMS, state.star, star.spec, {length: len, back: cb.back, seen: cb.seen, mix: mix});
   state.check = {list: list, pos: 0, results: [], run: Date.now(), jump: true};
   list.forEach(function(q, i){ var k = "chk" + state.check.run + "-" + i; state.vi[k] = q.variant; });
   renderCheck();

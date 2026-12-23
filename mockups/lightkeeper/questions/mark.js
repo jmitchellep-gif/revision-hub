@@ -382,10 +382,43 @@
     (opts.back || []).slice(0, Math.max(1, Math.floor(len * 0.4))).forEach(function (b) {
       if (b && b.item.star === star && !used[fam(b.item)] && !clash(b.item)) { used[fam(b.item)] = true; out.push({ item: b.item, variant: b.variant, back: true }); }
     });
+    // opts.mix = [recall, apply, stretch]: how many of each level (1, 2, 3), from CosmosStars.mixOf. Spec point cover and give-away pairs come
+    // first; within a spec point the pick is a level that still has places, else the nearest level that does. Returning questions count to their own level.
+    var left = opts.mix ? opts.mix.slice() : null;
+    var lv = function (it) { return Math.min(3, Math.max(1, it.level || 2)) - 1; };
+    var need = function (it) {
+      if (!left) return 0;
+      var l = lv(it), d = 9;
+      if (left[l] > 0) return 0;
+      for (var j = 0; j < 3; j++) if (left[j] > 0) d = Math.min(d, Math.abs(j - l));
+      return d === 9 ? 0 : d;
+    };
+    if (left) out.forEach(function (o) { left[lv(o.item)]--; });
+    // Best usable question in one spec point's list: the lowest need, first in the shuffled list on a tie.
+    var bestIn = function (list) {
+      var best = null;
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i];
+        if (used[fam(c)] || clash(c)) continue;
+        var n = need(c); if (!best || n < best.n) best = { c: c, i: i, n: n };
+        if (n === 0) break;
+      }
+      return best;
+    };
+    var take = function (list, b) { list.splice(b.i, 1); used[fam(b.c)] = true; if (left) left[lv(b.c)]--; out.push({ item: b.c, variant: Math.floor(rnd() * 1000) }); };
+    // Without a mix: spec points in turn. With one: every spec point once, then the place goes to whichever spec point has the best-fitting
+    // question, taking spec points in turn on a tie so the check stays spread.
     while (out.length < len && guard++ < 200) {
-      var s = specs[k++ % specs.length], list = bySpec[s], it = null;
-      while (list.length && !it) { var c = list.shift(); if (!used[fam(c)] && !clash(c)) it = c; }
-      if (it) { used[fam(it)] = true; out.push({ item: it, variant: Math.floor(rnd() * 1000) }); }
+      var b = null, from = null;
+      if (!left || k < specs.length) { from = bySpec[specs[k % specs.length]]; b = bestIn(from); k++; }
+      else {
+        for (var j = 0; j < specs.length; j++) {
+          var l2 = bySpec[specs[(k + j) % specs.length]], c2 = bestIn(l2);
+          if (c2 && (!b || c2.n < b.n)) { b = c2; from = l2; if (c2.n === 0) { k += j + 1; break; } }
+        }
+        if (!b) break;
+      }
+      if (b) take(from, b);
     }
     return shuffle(out, rnd);
   }
