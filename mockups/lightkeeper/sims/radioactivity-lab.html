@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
 .tile[aria-pressed="true"] svg{stroke:var(--yellow)}
 .tile:disabled{opacity:.45;cursor:not-allowed}
 
-.main{display:grid;grid-template-columns:112px minmax(0,1fr) 330px;gap:12px;padding:12px;min-height:0}
+.main{display:grid;grid-template-columns:118px minmax(0,1fr) 330px;gap:12px;padding:12px;min-height:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
 .rail{display:flex;flex-direction:column;gap:5px;padding:8px 8px;overflow-y:auto}
 .rail .grp{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center;margin:4px 0 0;line-height:1.2}
@@ -195,7 +195,7 @@ table.res td.num,table.res th.num{text-align:right}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @keyframes popin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (max-width:1400px){ .tool .lg{display:none} .tool .sh{display:inline} }
-@media (max-width:1180px){ #resetBtn .rl{display:none} #resetBtn{padding:9px 11px} .panel{gap:8px} .panel .card{padding:10px 11px} .why .def,.why p{font-size:.88rem;line-height:1.36} .main{grid-template-columns:100px minmax(0,1fr) 300px} .tool{padding:0 8px} .btn.main{min-width:120px} }
+@media (max-width:1180px){ #resetBtn .rl{display:none} #resetBtn{padding:9px 11px} .panel{gap:8px} .panel .card{padding:10px 11px} .why .def,.why p{font-size:.88rem;line-height:1.36} .main{grid-template-columns:112px minmax(0,1fr) 300px} .tool{padding:0 8px} .btn.main{min-width:120px} }
 /* ---- v3: richer frame ---- */
 body{background:
   radial-gradient(1200px 500px at 15% -10%, rgba(255,197,61,.10), transparent 60%),
@@ -680,7 +680,7 @@ body.lb-wait .ovctl{pointer-events:none;opacity:.4}
 /* v17: boxes of controls on the stage (several per lab) */
 .ovctl.multi{width:0;height:0;display:block}
 .ovbox{position:absolute;display:flex;flex-direction:column;gap:8px}
-.ovbox.pnl{background:rgba(12,24,31,.95);border:1.5px solid var(--line2);border-radius:14px;padding:10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.ovbox.pnl{background:#0c181f;border:1.5px solid var(--line2);border-radius:14px;padding:10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
 .ovbox.dimmed{opacity:.3;transition:opacity .2s}
 .ovbox.off select,.ovbox.off .tile,.ovbox.off input,.ovbox.off .btn{pointer-events:none;opacity:.6}
 .ovbox .ctl{margin:0}
@@ -1032,6 +1032,7 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 .ddsent .ddnw{white-space:nowrap}.ddsent .ddz.gap{width:var(--gw,auto);min-width:var(--gw,150px);justify-content:center;white-space:normal}
 </style>
 <link rel="stylesheet" href="core/text.css">
+<link rel="stylesheet" href="radioactivity/site.css">
 <link rel="stylesheet" href="core/phone.css">
 <link rel="stylesheet" href="radioactivity/fit.css">
 </head>
@@ -1508,7 +1509,14 @@ function renderOv(){ const s = app.sim, q = curQ(), el = $('#ovctl'); const o = 
   if(o.boxes){ const at = [...el.children].map(b => [b, b.offsetTop, H - 8 - b.offsetHeight]); /* boxes in one row are lifted together */ for(const [b, y] of at){ const top = Math.min(...at.filter(v => Math.abs(v[1] - y) < 12).map(v => v[2])); if(y > top && y + 60 > H*.6) b.style.top = Math.round(top) + 'px'; } }
   else { el.classList.remove('multi'); el.classList.toggle('off', !!o.off); el.style.left = o.x + 'px'; el.style.top = o.y + 'px'; el.style.width = o.w + 'px'; el.innerHTML = o.html; }
   el.querySelectorAll('input[type=range]').forEach(r => r.style.setProperty('--p', (r.value - r.min)/(r.max - r.min)*100 + '%'));
+  if(o.boxes) growBench(s, el);
   if(typeof applyLock === 'function') applyLock(); if(fk){ const r = el.querySelector(`[data-k="${fk}"]`); if(r) r.focus({preventScroll:true}); } }
+/* the bench top sits just above the console under it, so nothing covers the bench and no empty cupboard is left below. The console's tallest
+   size so far is kept for each scene, so the bench does not move as the results fill in */
+const NEEDH = {};
+const needKey = s => [s.id, s.out ? 'out' : s.scn || '', s.scn === 'med' ? s.use || '' : '', app.mode === 'check' ? 'c' : '', Math.round(W), Math.round(H)].join('|');
+function benchTop(s, gap, first){ return Math.round(clamp(H - (NEEDH[needKey(s)] || first) - gap - 12, H*.46, H*.8)); }
+function growBench(s, el){ if(narrow() || !s.benchFit) return; const k = needKey(s), h = Math.max(0, ...[...el.children].filter(b => ['src', 'res', 'a', 'b', 'c'].includes(b.dataset.box)).map(b => b.offsetHeight)); if(h > (NEEDH[k] || 0) + 1){ NEEDH[k] = h; ovCache = null; renderOv(); s.draw(); } }
 let ovDrag = false;
 /* v17: the numbered info cards, shared by every lab (first made for Half-life in v13 to v16) */
 function infoCardsHTML(titles, n, pic, body, tr){
@@ -1902,7 +1910,7 @@ function renderCheck(){
     const band = f1 <= 4 ? 'This topic needs some more review. Go back over it, in Learn or with your notes and lessons.' : f1 <= 8 ? 'You have a good understanding of this. It’s worth coming back to make it really secure.' : 'Congratulations, you have an excellent understanding of this topic.';
     bar.innerHTML = `<div class="cb-top"><span class="tagq">Finished</span><span class="cb-sc">Score ${c.score} of ${n}${newBtn}</span></div>
       <div class="cb-res"><div class="r1"><b>${f1}</b>Right first time${hn ? `<small>${hn} with a hint</small>` : ''}</div><div class="r2"><b>${f2}</b>Right on a retry</div><div class="r0"><b>${f0}</b>Not yet</div></div>
-      <div class="cb-fb plain cb-band">${band}</div>${c.ended ? `<div class="cb-fb plain">You ended this round early, so unanswered questions count as not yet.</div>` : ''}
+      <div class="cb-fb plain cb-band">${band}</div>${window.missedPoints ? missedPoints(c) : ''}${c.ended ? `<div class="cb-fb plain">You ended this round early, so unanswered questions count as not yet.</div>` : ''}
       <div class="cb-row cb-endacts"><button class="btn" data-cact="scores">${ic('chart')}My scores</button><button class="btn primary" data-cact="new">New set of questions</button></div>`;
     renderDDov(); saveProg(); return;
   }
@@ -3956,7 +3964,7 @@ SIMS.push({
     for(let v = 0; v <= span + 1e-6; v += xs) txt(fmt(v, xs < 1 ? 1 : 0), X(v), y + h + 26, {size:13, w:700, color:'#ffffff', align:'center'});
     txt(disc ? `Number of ${this.I.unit}` : `Time (${this.I.unit})`, x + w/2, y + h + 46, {size:12, w:650, color:C.muted, align:'center'});
     for(let v = 0; v <= ymax + 1e-6; v += ys) txt(fmt(v*aK, ys*aK < 1 ? 1 : 0), x - 18, Y(v), {size:13, w:700, color:'#ffffff', align:'right'});
-    ctx.save(); ctx.translate(x - 58, y + h/2); ctx.rotate(-Math.PI/2); txt(act ? `Activity (${this.actUnit()})` : disc ? `${this.I.things} left` : 'Undecayed nuclei', 0, 0, {size:12, w:650, color:C.muted, align:'center'}); ctx.restore();
+    ctx.save(); ctx.translate(x - Math.max(...[ymax, ymax - ys].map(v => tw(fmt(v, 0), 13, 700))) - 34, y + h/2); ctx.rotate(-Math.PI/2); txt(act ? `Activity (${this.actUnit()})` : disc ? `${this.I.things} left` : 'Undecayed nuclei', 0, 0, {size:12, w:650, color:C.muted, align:'center'}); ctx.restore();
     /* v13 (item 144): in Check, say how to answer */
     const tag = app.mode === 'check' && typeof curQ === 'function' && curQ() && curQ().kind === 'sim';
     const hlD = this.disp(this.hlSim);
@@ -5067,21 +5075,21 @@ const ION_GAP = {alpha:13, beta:70, gamma:260}; // px of air between ions
 const CPM = {alpha:1500, beta:1200, gamma:480}, BG = 24, DMIN = 2, DMAX = 15; // counts per minute at 3 cm, background
 /* v21 (item 263): the penetration apparatus, from John's drawings; returns false while a drawing is still loading */
 function padlock(x, y){ ctx.save(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y - 4, 4.5, Math.PI, 0); ctx.stroke(); rr(x - 7, y - 4, 14, 11, 2.5); ctx.fillStyle = C.yellow; ctx.fill(); dot(x, y + 1.5, 1.6, '#1d2a31'); ctx.restore(); }
-function figPenApp(r, noAbs){ const ks = ['j52', 'j53b', 'j51b', 'j51a'], im = ks.map(bImg); if(im.some(x => !x)) return false;
+function figPenApp(r){ const ks = ['j52', 'j53b', 'j51b', 'j51a'], im = ks.map(bImg); if(im.some(x => !x)) return false;
   const fit = (m, x, y, w, h) => { const k = Math.min(w/m.naturalWidth, h/m.naturalHeight), dw = m.naturalWidth*k, dh = m.naturalHeight*k; ctx.drawImage(m, x + (w - dw)/2, y + h - dh, dw, dh); return [x + w/2, y + h - dh/2]; };
   const by = 238; ctx.fillStyle = '#5b3b22'; ctx.fillRect(0, by, r.w, 12); ctx.fillStyle = '#3a2615'; ctx.fillRect(0, by + 12, r.w, 6);
-  const p0 = fit(im[0], 6, 150, 170, 88), p1 = noAbs ? null : fit(im[1], 186, 104, 44, 134), p2 = fit(im[2], 240, 118, 170, 120), p3 = fit(im[3], 418, 92, 136, 146);
+  const p0 = fit(im[0], 6, 150, 170, 88), p1 = fit(im[1], 186, 104, 44, 134), p2 = fit(im[2], 240, 118, 170, 120), p3 = fit(im[3], 418, 92, 136, 146);
   /* ruler under the bench edge */
   const rx = 60, rw = 300, ry = 254; ctx.fillStyle = '#E69F00'; rr(rx, ry, rw, 18, 3); ctx.fill(); ctx.strokeStyle = '#3a2615'; ctx.lineWidth = 1.2; for(let i = 0; i <= 30; i++){ const x = rx + 4 + i*(rw - 8)/30; ctx.beginPath(); ctx.moveTo(x, ry); ctx.lineTo(x, ry + (i % 5 ? 5 : 9)); ctx.stroke(); }
   /* leader lines from each label to its part */
   ctx.strokeStyle = 'rgba(230,242,246,.75)'; ctx.lineWidth = 2; const lead = (lx, ly, p) => { ctx.beginPath(); ctx.moveTo(lx*r.w, ly*r.h); ctx.lineTo(p[0], p[1]); ctx.stroke(); ctx.beginPath(); ctx.arc(p[0], p[1], 3.5, 0, 7); ctx.fillStyle = '#e6f2f6'; ctx.fill(); };
-  lead(.14, .2, p0); if(p1) lead(.36, .2, p1); lead(noAbs ? .52 : .6, .2, p2); lead(noAbs ? .88 : .86, .2, p3); lead(.36, .84, [rx + rw*.5, ry + 9]); return true; }
+  lead(.14, .2, p0); lead(.36, .2, p1); lead(.6, .2, p2); lead(.86, .2, p3); lead(.36, .84, [rx + rw*.5, ry + 9]); return true; }
 const MIXNAME = m => { if(!m.length) return 'Nothing'; if(m.length === 1) return RAD[m[0]].name + ' only'; const n = m.map((k, i) => i ? RAD[k].name.toLowerCase() : RAD[k].name); return n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; };
 /* v19 (item 189): what distance and each absorber do to alpha, beta and gamma */
 function penSum(){ return cardImg('pensum', r => cardPen(r, null, 1), 160); }
 function poisson(l){ if(l > 30) return Math.max(0, Math.round(l + Math.sqrt(l)*(Math.random()+Math.random()+Math.random()-1.5)*2)); let k = 0, p = Math.exp(-l), s = p, u = Math.random(); while(u > s){ k++; p *= l/k; s += p; } return k; }
 SIMS.push({
-  id:'geiger', name:'Penetration', grp:'Radiation', icon:'geiger',
+  benchFit:true, id:'geiger', name:'Penetration', grp:'Radiation', icon:'geiger',
   init(){ this.src = 'none'; this.abs = 'none'; this.d = 3; this.dur = 60; this.speed = 1; this.colour = true; this.film = false; this.results = []; this.parts = []; this.hits = []; this.live = 0; this.drag = null; this.mystery = null; this.mysN = 1; this.mysSet = null; this.tong = null; this.ions = []; this.reveal = false; this.chartOn = false; this.chartBase = 0; this.corrDone = !!store('corr'); this.fresh(); },
   fresh(){ this.t = 0; this.count = 0; this.acc = 0; this.jf = null; this.done = false; },
   /* v19 (item 194): finish the count straight away (the counts are still random) */
@@ -5093,7 +5101,7 @@ SIMS.push({
   leave(){ app.playing = false; },
   modeChanged(){ this.ionOn = false; this.ions = []; this.closeTable(); this.mystery = null; this.film = false; this.tong = null; this.reveal = false; this.chartOn = app.mode === 'explore'; this.chartBase = 0; if(!this.srcKeys().includes(this.src)) this.src = 'none'; this.fresh(); },
   cfg(o){ this.ionOn = false; this.mystery = null; this.hideP = false; this.film = false; this.tong = null; Object.assign(this, {abs:'none', d:3, src:'none'}, o); if(this.mystery) SOURCES.X.mix = this.mystery; SOURCES.X.label = 'Source ' + (o.mlabel || 'X'); this.fresh(); this.parts = []; },
-  srcKeys(){ return this.mystery ? ['none','X'] : this.noAbs && app.mode === 'explore' ? ['none','alpha','beta','gamma'] : app.mode === 'learn' ? ['none','P','alpha','beta','gamma'] : app.mode === 'explore' ? ['none','alpha','beta','gamma','ag'] : ['none','alpha','beta','gamma']; },
+  srcKeys(){ return this.mystery ? ['none','X'] : app.mode === 'learn' ? ['none','P','alpha','beta','gamma'] : app.mode === 'explore' ? ['none','alpha','beta','gamma','ag'] : ['none','alpha','beta','gamma']; },
   mys(){ return 'ABCXP'.includes(this.src) && !(this.reveal && app.mode === 'explore'); },
   /* v20 (item 241): radiation already in the air from a mystery source stays disguised after the source is taken away */
   hid(p){ return p.m && !(this.reveal && app.mode === 'explore'); },
@@ -5119,7 +5127,7 @@ SIMS.push({
     if(a === 'reveal'){ this.mysAnswer(); return; }
     if(a === 'd-') this.setD(this.d - 1); if(a === 'd+') this.setD(this.d + 1); if(a === 'res') this.openResults(); renderControls(); },
   /* v20 (item 202): keys ×1 ×10 ×60, no Skip to end. v18 (item 178): speed keys like Half-life; Results and the film badge moved onto the stage */
-  tools(){ return [...[1, 10, 60].map(v => ({id:'sp' + v, label:'×' + v, pressed:this.speed === v, title:v === 1 ? 'Real speed' : v + ' times faster'})), ...(app.mode === 'explore' && !this.noAbs ? [{sep:true}, {id:'ion', label:'Ionisation', pressed:!!this.ionOn, title:'Show the ions the radiation makes in the air'}] : [])]; },
+  tools(){ return [...[1, 10, 60].map(v => ({id:'sp' + v, label:'×' + v, pressed:this.speed === v, title:v === 1 ? 'Real speed' : v + ' times faster'})), ...(app.mode === 'explore' ? [{sep:true}, {id:'ion', label:'Ionisation', pressed:!!this.ionOn, title:'Show the ions the radiation makes in the air'}, {id:'places', label:'Other places', title:'Background radiation in other places', pressed:!!this.out}] : [])]; },
   tool(id){ if(id.startsWith('sp')){ this.speed = +id.slice(2); renderControls(); return; } /* v22 (item 310, John): ions only when asked for */ if(id === 'ion'){ this.ionOn = !this.ionOn; if(!this.ionOn) this.ions = []; renderTools(); renderControls(); return; } if(id === 'end'){ this.skipEnd(); return; }
     if(id === 'film'){ this.film = !this.film; this.fresh(); app.playing = false; renderPlay(); }
     if(id==='fast') this.speed = this.speed === 10 ? 1 : 10; if(id==='res') this.openResults(); if(id==='bg') this.openBg(); renderControls(); },
@@ -5136,12 +5144,12 @@ SIMS.push({
     let tiles = tilesHTML('src', this.srcKeys().map(so), this.src, this.srcKeys().length >= 5 ? 'five' : '');
     if(false) tiles = tiles.replace(/<\/div>$/, `<button class="tile" data-act="mys" aria-pressed="${this.src === 'X'}" title="Mystery sources">?</button></div>`);
     /* v22 (items 312, 315, John): one box: Source, Absorber, then Detector. The mystery controls are a card in the lab; every count is 1 minute */
-    let a = `<div class="oh">Source <b class="srcname">${sname}</b></div>${tiles}${this.noAbs ? '' : '<div class="oh">Absorber</div>'}${this.noAbs ? '' : tilesHTML('abs', Object.keys(ABS).map(k => ({v:k, label:k === 'al' && W < 1100 ? 'Al' : ABS[k].short||ABS[k].label, title:ABS[k].label})), this.abs, 'four')}`;
-    if(app.mode !== 'check' && this.noAbs) a += `<div class="oh">Detector</div><div class="tiles"><button class="tile" data-act="det:gm" aria-pressed="${!this.film}">GM tube</button><button class="tile" data-act="det:film" aria-pressed="${this.film}">Film</button></div>`;
+    let a = `<div class="oh">Source <b class="srcname">${sname}</b></div>${tiles}<div class="oh">Absorber</div>${tilesHTML('abs', Object.keys(ABS).map(k => ({v:k, label:k === 'al' && W < 1100 ? 'Al' : ABS[k].short||ABS[k].label, title:ABS[k].label})), this.abs, 'four')}`;
+    if(app.mode !== 'check') a += `<div class="oh">Detector</div><div class="tiles"><button class="tile" data-act="det:gm" aria-pressed="${!this.film}">GM tube</button><button class="tile" data-act="det:film" aria-pressed="${this.film}">Film</button></div>`;
     const b = '';
     return {a, b}; },
   /* v18 (item 178): a console of three boxes under the bench: source and absorber | count time and detector | results */
-  overlay(){ const G = this.geo(), P = this.ctlParts(), y = G.bench + 30, w = W - 32 - 20, nar = W < 900, wa = Math.round(w*(nar ? .41 : .43)), wb = Math.round(w*(nar ? .27 : .28)), wc = w - wa - wb;
+  overlay(){ const G = this.geo(), P = this.ctlParts(), y = G.bench + 32, w = W - 32 - 20, nar = W < 900, wa = Math.round(w*(nar ? .41 : .43)), wb = Math.round(w*(nar ? .27 : .28)), wc = w - wa - wb;
     /* v20 (item 245, John: "table too small for the task, rows not aligned"): Results is a real table with aligned columns.
        In the steps where Results is the task (mean background, corrected count rate) it takes the space of the middle box too. */
     const hiN = app.mode === 'learn' ? this.hiNums : false, focus = !!hiN, bg = this.bgShown() ? this.bgMean() : null, last = (bg != null ? this.results.filter(r => r.src !== 'none') : this.results).slice(-3).reverse();
@@ -5151,9 +5159,9 @@ SIMS.push({
     const cor = this.corrDone && bg != null && app.mode !== 'check'; /* item 245: never in Check, where it would give the answer */
     /* v20 (item 204): in the corrected-rate step, mark the two numbers to use */
     const hiP = hiN === true ? last.find(r => r.src === 'P' && r.abs === 'none') : null, isHi = r => r === hiP || (hiN === 'bg' && r.src === 'none');
-    const row = r => `<tr${isHi(r) ? ' class="hin"' : ''}><td>${srcT(r)}</td>${this.noAbs ? '' : `<td>${absT(r)}</td>`}<td class="n">${r.d}</td><td class="n"><b>${fmt(r.rate)}</b></td>${cor ? `<td class="n cr">${r.src !== 'none' ? fmt(r.rate - bg) : ''}</td>` : ''}</tr>`;
-    const mean = bg != null && hiN !== 'bg' ? `<tr class="mbg${hiN ? ' hin' : ''}"><td colspan="${this.noAbs ? 2 : 3}">Mean background</td><td class="n"><b>${fmtM(bg)}</b></td>${cor ? '<td></td>' : ''}</tr>` : '';
-    const tab = last.length || mean ? `<table class="rtab2${focus ? ' big' : nar ? ' nar' : ''}"><thead><tr><th>Source</th>${this.noAbs ? '' : '<th>Absorber</th>'}<th class="n">cm</th><th class="n">Rate</th>${cor ? '<th class="n cr">Corr.</th>' : ''}</tr></thead><tbody>${mean}${last.map(row).join('')}</tbody></table>` : '<div class="hist">No counts yet.</div>';
+    const row = r => `<tr${isHi(r) ? ' class="hin"' : ''}><td>${srcT(r)}</td><td>${absT(r)}</td><td class="n">${r.d}</td><td class="n"><b>${fmt(r.rate)}</b></td>${cor ? `<td class="n cr">${r.src !== 'none' ? fmt(r.rate - bg) : ''}</td>` : ''}</tr>`;
+    const mean = bg != null && hiN !== 'bg' ? `<tr class="mbg${hiN ? ' hin' : ''}"><td colspan="3">Mean background</td><td class="n"><b>${fmtM(bg)}</b></td>${cor ? '<td></td>' : ''}</tr>` : '';
+    const tab = last.length || mean ? `<table class="rtab2${focus ? ' big' : nar ? ' nar' : ''}"><thead><tr><th>Source</th><th>Absorber</th><th class="n">cm</th><th class="n">Rate</th>${cor ? '<th class="n cr">Corr.</th>' : ''}</tr></thead><tbody>${mean}${last.map(row).join('')}</tbody></table>` : '<div class="hist">No counts yet.</div>';
     const allB = `<button class="btn sm rvbtn" data-act="res">${ic('table')}All results</button>`;
     const res = `<div class="oh"><span>${focus ? 'Results <span class="u">counts/min' + (cor ? ' · <span class="cr">corrected</span>' : '') + '</span>' : this.resTitle()}</span>${allB}</div>${focus ? tab : this.srcTableHTML(bg, cor)}`;
     const wl = Math.round(w*(nar ? .5 : .47)), wr = w - wl - 10;
@@ -5168,6 +5176,8 @@ SIMS.push({
     if(this.ionOn && app.mode !== 'check'){ const k = RAD[this.src] ? this.src : null, mysOn = boxes.some(b => b.id === 'mys'), x0 = ch ? 16 + chW + 10 : 16, wI = Math.min(390, W - 16 - x0);
       const line = {alpha:'<b>Alpha</b> is <b>strongly ionising</b>: it makes lots of ions, so it loses its energy fast and stops after about 5 cm of air.', beta:'<b>Beta</b> is <b>less ionising</b>: it makes fewer ions, so it travels much further in air.', gamma:'<b>Gamma</b> is <b>weakly ionising</b>: it makes very few ions, so it travels a very long way.'}[k] || '';
       const mq = this.src === 'X' || this.mystery; boxes.push({id:'ion', cls:'pnl gbox ionnote', x:x0, y:mysOn ? 104 : 12, w:wI, html:mq ? '<div>Ions are hidden for mystery sources: they would give the answer away.</div>' : `<div><b>Ionising radiation</b> knocks electrons out of atoms. Each <b class="ionp">+</b> is an <b>ion</b>: an atom that has lost an electron.</div>${line ? `<div>${line}</div>` : ''}`}); }
+    { const L = app.mode === 'learn' ? lrn() : null, on = this.src === 'X' || this.mystery ? [] : this.mixNow(), asks = L && !['look', 'do', 'shown'].includes(L.ph), st = L && curStep();
+      if(!narrow() && app.mode !== 'check' && !this.film && !asks && !(st && st.dd) && !boxes.some(b => b.id === 'mys')){ const kw = 344, x = W - kw - 16, left = Math.max(0, ...boxes.filter(b => b.y === 12).map(b => b.x + b.w)); if(left + 10 <= x && G.y > 230) boxes.push({id:'made', cls:'pnl gbox madebox', x, y:12, w:kw, html:madeHTML(on)}); } }
     /* the tube itself carries the Learn glow for moving it */
     boxes.push({id:'tube', cls:'tubehit', x:G.tx - 14, y:G.y - 22, w:126, html:'<div class="tubehit-in" data-k="d"></div>'});
     return {boxes}; },
@@ -5194,8 +5204,8 @@ SIMS.push({
   srcTableHTML(bg, cor){ const B = this.results.filter(r => r.src === 'none'), HI = this.hiSet(), hc = k => HI.has(k) ? ' class="hin"' : '';
     if(this.src === 'none'){ if(!B.length) return '<div class="hist">No counts yet. Count with no source to measure the background.</div>';
       return `<table class="rtab2 srct"><thead><tr><th>Count</th><th class="n">Count rate</th></tr></thead><tbody>${B.slice(-4).map((r, i, a) => `<tr${hc('bg')}><td>${B.length - a.length + i + 1}</td><td class="n"><b>${fmt(r.rate)}</b></td></tr>`).join('')}${bg != null ? `<tr class="bgsep"><td>Mean background</td><td class="n"><b>${fmtM(bg)}</b></td></tr>` : ''}</tbody></table>`; }
-    const S = this.srcRows(), ab = this.noAbs ? ['none'] : ['none', 'paper', 'al', 'lead'], nm = {none:this.noAbs ? 'With the source' : 'None', paper:'Paper', al:'Aluminium', lead:'Lead'};
-    return `<table class="rtab2 srct"><thead><tr><th>${this.noAbs ? 'Count' : 'Absorber'}</th><th class="n">Count rate</th>${cor ? '<th class="n cr">Corrected</th>' : ''}</tr></thead><tbody>${ab.map(k => S[k] ? `<tr${hc(k)}><td>${nm[k]}</td><td class="n"><b>${fmt(S[k].rate)}</b></td>${cor ? `<td class="n cr">${fmt(S[k].rate - bg)}</td>` : ''}</tr>` : `<tr class="dimr"><td>${nm[k]}</td><td class="n">–</td>${cor ? '<td></td>' : ''}</tr>`).join('')}<tr class="bgsep${HI.has('bg') ? ' hin' : ''}"><td>Background</td><td class="n">${bg != null ? `<b>${fmtM(bg)}</b>` : '–'}</td>${cor ? '<td></td>' : ''}</tr></tbody></table>`; },
+    const S = this.srcRows(), ab = ['none', 'paper', 'al', 'lead'], nm = {none:'None', paper:'Paper', al:'Aluminium', lead:'Lead'};
+    return `<table class="rtab2 srct"><thead><tr><th>Absorber</th><th class="n">Count rate</th>${cor ? '<th class="n cr">Corrected</th>' : ''}</tr></thead><tbody>${ab.map(k => S[k] ? `<tr${hc(k)}><td>${nm[k]}</td><td class="n"><b>${fmt(S[k].rate)}</b></td>${cor ? `<td class="n cr">${fmt(S[k].rate - bg)}</td>` : ''}</tr>` : `<tr class="dimr"><td>${nm[k]}</td><td class="n">–</td>${cor ? '<td></td>' : ''}</tr>`).join('')}<tr class="bgsep${HI.has('bg') ? ' hin' : ''}"><td>Background</td><td class="n">${bg != null ? `<b>${fmtM(bg)}</b>` : '–'}</td>${cor ? '<td></td>' : ''}</tr></tbody></table>`; },
   /* v22 (item 312, John): Show answer explains the answer from the student's own counts */
   mysAnswer(){ const mix = SOURCES.X.mix, nm = mix.map(k => RAD[k].name.toLowerCase()), list = nm.length === 1 ? nm[0] : nm.slice(0, -1).join(', ') + ' and ' + nm[nm.length - 1];
     const S = this.srcRows(), bg = this.bgMean() != null ? this.bgMean() : null, f = v => fmt(Math.round(v)), col = k => `<b style="color:${RAD[k].c}">${RAD[k].name.toLowerCase()}</b>`;
@@ -5220,10 +5230,10 @@ SIMS.push({
       /* and if it gets through a thick one, it gets through a thinner one */
       let th = false; for(const ab of ['lead','al','paper']){ if(out[k][ab] === 'thru') th = true; else if(th && !out[k][ab]) out[k][ab] = 'thru~'; } }
     return out; },
-  chartHTML(){ if(this.noAbs || app.mode === 'check' || (app.mode === 'learn' && !this.chartOn) || this.film) return ''; const c = this.chartCells();
+  chartHTML(){ if(app.mode === 'check' || (app.mode === 'learn' && !this.chartOn) || this.film) return ''; const c = this.chartCells();
     if(app.mode === 'explore' && !['alpha','beta','gamma'].some(k => c[k].ref)) return '';
     const L = {stop:'Stopped', 'stop~':'Stopped', less:'Less', thru:'Through', 'thru~':'Through'}, cell = v => `<td class="pcc ${v ? 'c-' + v.replace('~', ' inf') : 'c-no'}">${v ? L[v] : ''}</td>`;
-    return `<div class="oh">What stops each type?</div><table class="pchart"><thead><tr><th></th><th>Paper</th><th>Aluminium</th><th>Lead</th></tr></thead><tbody>${['alpha','beta','gamma'].map(k => `<tr><th><b class="sym" style="color:${RAD[k].c}">${RAD[k].sym}</b></th>${['paper','al','lead'].map(ab => cell(c[k][ab])).join('')}</tr>`).join('')}</tbody></table>${['alpha','beta','gamma'].some(k => ['paper','al','lead'].some(ab => /~/.test(c[k][ab] || ''))) ? '<div class="pc-note">Lighter: a thicker barrier stops it too.</div>' : ''}`; },
+    return `<div class="oh">What stops each type?</div><table class="pchart"><thead><tr><th></th><th>Paper</th><th>Aluminium</th><th>Lead</th></tr></thead><tbody>${['alpha','beta','gamma'].map(k => `<tr><th><span class="pcp"><b class="sym" style="color:${RAD[k].c}">${RAD[k].sym}</b><svg viewBox="0 0 40 32" width="30" height="24" aria-hidden="true">${madeSvg(k)}</svg></span></th>${['paper','al','lead'].map(ab => cell(c[k][ab])).join('')}</tr>`).join('')}</tbody></table>${['alpha','beta','gamma'].some(k => ['paper','al','lead'].some(ab => /~/.test(c[k][ab] || ''))) ? '<div class="pc-note">Lighter: a thicker barrier stops it too.</div>' : ''}`; },
   dark(){ return 1 - Math.exp(-this.count/900); },
   barTime(){ return `${fmt(this.t,0)} s <small>of ${this.dur} s</small>`; },
   readouts(){ return []; },
@@ -5248,12 +5258,12 @@ SIMS.push({
   },
   /* v22 (items 317, 319): John's bench drawing (72) sets where the source clamp and absorber holder are; the counter (70) is smaller */
   geo(){ if(narrow()){ const bench = H - 34, s = Math.max(.27, W/2170), sx = 390*s + 10, face = sx + 14, ppc = (W - 148 - face)/DMAX; return {bench, y:bench - 10 - Math.round(226*s), sx, face, ppc, tx:face + this.d*ppc, ax:513*s, cx:W/2, cw:150, s, cb:bench - 164}; }
-    const bench = Math.round(H*.6), s = W/2170, y = bench - 10 - Math.round(226*s), sx = 390*s + 10, face = sx + 14, cw = Math.round(Math.min(150, W*.18)), cx = W - cw/2 - 14, ppc = (cx - cw/2 - 112 - face)/DMAX;
+    const bench = benchTop(this, 32, 200), s = W/2170, y = bench - 10 - Math.round(226*s), sx = 390*s + 10, face = sx + 14, cw = Math.round(Math.min(150, W*.18)), cx = W - cw/2 - 14, ppc = (cx - cw/2 - 112 - face)/DMAX;
     const tx = face + this.d*ppc, ax = 513*s;
     return {bench, y, sx, face, ppc, tx, ax, cx, cw, s}; },
   anim(dt){
     if(this.tong){ this.tong.t += dt/1.5; /* v22 (item 320): slower, so the move is clear */ if(this.tong.t >= 1){ this.tong = null; renderControls(); } }
-    const G = this.geo(), mix = this.mixNow(), a = ABS[this.abs].t, VR = {alpha:34, beta:30, gamma:22}, SP = {alpha:240, beta:420, gamma:600};
+    const G = this.geo(), mix = this.mixNow(), a = ABS[this.abs].t, VR = {alpha:11, beta:12, gamma:9}, SP = {alpha:150, beta:260, gamma:340};
     const mm = 'ABCXP'.includes(this.src);
     for(const k of mix) if(Math.random() < VR[k]*dt*1.4){ const ang = rand(-.62,.62);
       this.parts.push({k, m:mm, h:mm && (app.mode === 'check' || this.hideP), x:G.face, y:G.y + rand(-3,3), vx:SP[k]*Math.cos(ang), vy:SP[k]*Math.sin(ang), x0:G.face, pass: Math.random() < a[k], range: k === 'alpha' ? G.ppc*rand(4.6, 5.6) : 1e9, life:1}); }
@@ -5284,10 +5294,10 @@ SIMS.push({
     // rail and ruler
     const rx0 = G.face, rx1 = G.face + DMAX*G.ppc;
     { const im = bImg('g72'); if(im) ctx.drawImage(im, 0, G.bench - 10 - 484*G.s, 2170*G.s, 725*G.s); else { ctx.fillStyle = '#5c6870'; rr(G.sx - 40, G.bench-10, rx1 - G.sx + 160, 10, 3); ctx.fill(); } }
-    ctx.fillStyle = '#e9dfb8'; rr(rx0 - 6, G.bench + 6, rx1 - rx0 + 36, 22, 3); ctx.fill();
+    ctx.fillStyle = '#e9dfb8'; rr(rx0 - 6, G.bench + 6, rx1 - rx0 + 46, 22, 3); ctx.fill();
     ctx.strokeStyle = '#3a3a3a'; ctx.lineWidth = 1; ctx.beginPath(); for(let c=0;c<=DMAX;c++){ const xx = rx0 + c*G.ppc; ctx.moveTo(xx+.5, G.bench + 6); ctx.lineTo(xx+.5, G.bench + 6 + (c%5 ? 6 : 10)); } ctx.stroke();
     for(let c=0;c<=DMAX;c+=(G.ppc < 22 ? 5 : 1)) txt(String(c), rx0 + c*G.ppc, G.bench + 22, {size:9.5, w:700, color:'#3a3a3a', align:'center'});
-    txt('cm', rx1 + 18, G.bench + 22, {size:10, w:700, color:'#3a3a3a', align:'center'});
+    txt('cm', rx1 + 24, G.bench + 22, {size:10, w:700, color:'#3a3a3a', align:'center'});
     ctx.fillStyle = C.yellow; ctx.beginPath(); ctx.moveTo(G.tx, G.bench + 6); ctx.lineTo(G.tx - 6, G.bench - 2); ctx.lineTo(G.tx + 6, G.bench - 2); ctx.fill();
     // absorber (v22: drawn behind the source, so a sheet close to it sits just in front of its mouth)
     const ax = G.ax;
@@ -5303,8 +5313,7 @@ SIMS.push({
     for(const p of this.parts){ if(p.h) continue; /* v20 (items 243, 244): hidden radiation, counts only */ const mys = this.hid(p), col = this.colour && !mys && RAD[p.k] ? RAD[p.k].c : '#e6eef1'; ctx.globalAlpha = Math.max(0, p.life)*(p.k === 'bg' ? 1 : .9);
       if(p.k === 'bg'){ dot(p.x, p.y, 2.4, 'rgba(201,211,230,.55)'); continue; }
       if(mys){ dot(p.x, p.y, 3, col); continue; }
-      if(p.k === 'gamma'){ const an = Math.atan2(p.vy, p.vx); ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(an); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); for(let q=-10;q<=10;q+=2){ const yy = Math.sin((q + p.x)/3)*3; q===-10?ctx.moveTo(q,yy):ctx.lineTo(q,yy); } ctx.stroke(); ctx.restore(); }
-      else dot(p.x, p.y, p.k==='alpha' ? 4.5 : 2.6, col); }
+      particle(p.k, p.x, p.y, narrow() ? 4 : 5.6, Math.atan2(p.vy, p.vx)); }
     ctx.globalAlpha = 1;
     for(const o of this.ions){ ctx.globalAlpha = Math.min(1, o.t*1.5)*.7; txt('+', o.x, o.y, {size:9, w:700, color:'#d8e6ec', align:'center'}); } ctx.globalAlpha = 1;
     if(this.tong) this.drawTongs(G);
@@ -5347,12 +5356,12 @@ SIMS.push({
     const C8 = [
       [(BEYIMG.j51a && BEYIMG.j51b ? `<div class="dg jpair" aria-hidden="true"><span><img src="${BEYIMG.j51b}" alt=""><i>GM tube</i></span><span><img src="${BEYIMG.j51a}" alt=""><i>Counter</i></span></div>` : `<svg class="dg" viewBox="0 0 300 90" aria-hidden="true"><rect x="20" y="30" width="110" height="26" rx="6" fill="#9aa6ad"/><rect x="14" y="28" width="8" height="30" rx="2" fill="#2b3338"/><path d="M130 43 C160 43 170 60 190 60" stroke="#222b30" stroke-width="4" fill="none"/><rect x="190" y="14" width="96" height="68" rx="8" fill="#d9cfa8"/><rect x="198" y="22" width="80" height="24" rx="4" fill="#10221a"/><text x="272" y="40" fill="#F0E442" font-size="16" font-weight="700" text-anchor="end">1234</text><text x="75" y="80" fill="#9fb8c2" font-size="12" font-weight="700" text-anchor="middle">GM tube</text></svg>`), '<p>A <b>GM tube</b> detects radiation. Each particle or ray that reaches it makes the <b>counter</b> click once.</p><p><b>Count rate</b> = counts ÷ time, in <b>counts per minute</b>.</p>', 'Pick <b>α</b> and press <b>Start count</b>. Watch the counter.'],
       [cardImg('bg', cardBg, 136), `<p>With <b>no source</b>, the counter still clicks. This is <b>background radiation</b>. It is around us all the time.</p><p>The biggest part is from <b>radon gas</b> in the air. The rest is from medical uses, rocks and buildings, food and drink, and cosmic rays from space. (World averages.)${bg != null ? ` Your mean background: <b>${fmtM(bg)} counts/min</b>.` : ''}</p>`, 'Pick Source <b>None</b> and press <b>Start count</b>.'],
-      [cardImg('pen-a', r => cardPen(r, 'alpha'), 160), '<p><b>Alpha</b> is 2 protons and 2 neutrons. It is the <b>most ionising</b>, so it loses its energy quickly.</p><p>It is stopped by a <b>sheet of paper</b>, or by about <b>5 cm of air</b>.</p>', 'Pick <b>α</b>. Count with no absorber, then with <b>paper</b>.'],
-      [cardImg('pen-b', r => cardPen(r, 'beta'), 160), '<p><b>Beta (β⁻)</b> is a fast electron from the nucleus. It is <b>less ionising</b> than alpha.</p><p>It goes through paper, but is stopped by a few <b>mm of aluminium</b>.</p>', 'Pick <b>β</b>. Count with <b>paper</b>, then <b>aluminium</b>.'],
-      [cardImg('pen-g', r => cardPen(r, 'gamma'), 160), '<p><b>Gamma</b> is an <b>electromagnetic wave</b>. It is the <b>least ionising</b> and the most penetrating.</p><p>It goes through paper and aluminium. <b>Thick lead</b> cuts it down a lot, but never to zero.</p>', 'Pick <b>γ</b>. Count with <b>aluminium</b>, then <b>lead</b>.'],
+      [cardImg('made-a', r => cardMade(r, 'alpha'), 222), '<p><b>Alpha</b> is 2 protons and 2 neutrons. It is the <b>most ionising</b>, so it loses its energy quickly.</p><p>It is stopped by a <b>sheet of paper</b>, or by about <b>5 cm of air</b>.</p>', 'Pick <b>α</b>. Count with no absorber, then with <b>paper</b>.'],
+      [cardImg('made-b', r => cardMade(r, 'beta'), 222), '<p><b>Beta (β⁻)</b> is a fast electron from the nucleus. It is <b>less ionising</b> than alpha.</p><p>It goes through paper, but is stopped by a few <b>mm of aluminium</b>.</p>', 'Pick <b>β</b>. Count with <b>paper</b>, then <b>aluminium</b>.'],
+      [cardImg('made-g', r => cardMade(r, 'gamma'), 222), '<p><b>Gamma</b> is an <b>electromagnetic wave</b>. It is the <b>least ionising</b> and the most penetrating.</p><p>It goes through paper and aluminium. <b>Thick lead</b> cuts it down a lot, but never to zero.</p>', 'Pick <b>γ</b>. Count with <b>aluminium</b>, then <b>lead</b>.'],
       [cardImg('dist', cardDist, 176), '<p>Radiation <b>spreads out</b> as it travels. Move the tube <b>further away</b> and less of it reaches the tube, so the count rate falls.</p><p><b>Alpha</b> only travels about <b>5 cm in air</b>.</p>', 'Pick <b>α</b>. Count at <b>3 cm</b>, then drag the tube to <b>7 cm</b>.'],
       [cardImg('corr', cardCorr, 112) + `<div class="eqd" style="font-size:1.08rem">Corrected = count rate − background</div>`, `<p>The counter always picks up <b>background</b> too. Take it away to get the source’s own count rate.</p><p><b>Mixed source</b>: count it with each absorber. Each big drop means one type was stopped.</p>`, bg != null ? `Try ${AGSYM}: it gives out alpha and gamma. Count it with each absorber, then open <b>Results</b>.` : 'First count the background (Source <b>None</b>), then a source.'],
-      [`<svg class="dg" viewBox="0 0 300 80" aria-hidden="true">${[0, .25, .5, .8].map((d, i) => { const sh = Math.round(232 - d*215); return `<rect x="${14 + i*72}" y="8" width="56" height="44" rx="5" fill="rgb(${sh},${sh},${sh + 8})" stroke="#59646b"/><text x="${42 + i*72}" y="72" fill="#9fb8c2" font-size="11" font-weight="700" text-anchor="middle">${['none','a little','more','a lot'][i]}</text>`; }).join('')}</svg>`, '<p>Radiation darkens <b>photographic film</b>, just as light does. People who work with radiation wear a <b>film badge</b>.</p><p>A GM tube gives the count <b>right now</b>. The film shows the <b>total</b> over days or weeks.</p>', this.film ? `Press <b>Expose film</b>. ${this.noAbs ? 'Then try another source.' : 'Then try an absorber in the way.'}` : 'Press <b>Film</b> in the console to swap the GM tube for a film badge.'],
+      [`<svg class="dg" viewBox="0 0 300 80" aria-hidden="true">${[0, .25, .5, .8].map((d, i) => { const sh = Math.round(232 - d*215); return `<rect x="${14 + i*72}" y="8" width="56" height="44" rx="5" fill="rgb(${sh},${sh},${sh + 8})" stroke="#59646b"/><text x="${42 + i*72}" y="72" fill="#9fb8c2" font-size="11" font-weight="700" text-anchor="middle">${['none','a little','more','a lot'][i]}</text>`; }).join('')}</svg>`, '<p>Radiation darkens <b>photographic film</b>, just as light does. People who work with radiation wear a <b>film badge</b>.</p><p>A GM tube gives the count <b>right now</b>. The film shows the <b>total</b> over days or weeks.</p>', this.film ? `Press <b>Expose film</b>. Then try an absorber in the way.` : 'Press <b>Film</b> in the console to swap the GM tube for a film badge.'],
       [penSum(), '<p><b>Paper</b> or about 5 cm of air stops <b>alpha</b>. A few mm of <b>aluminium</b> stops <b>beta</b>. Thick <b>lead</b> cuts <b>gamma</b> down, but never to zero.</p><p>Further away, the count rate falls for all three, because the radiation spreads out.</p>', 'Test each source with each absorber. Your chart fills in at the top left.'],
     ];
     const [pic, body, tr] = (this.OWNCARDS || {})[cardRaw(this, n)] || C8[cardRaw(this, n) - 1];
@@ -5397,28 +5406,28 @@ SIMS.push({
      None (background) first, then alpha, beta, gamma, then the named sources; absorbers None, paper, aluminium, lead; then distance.
      Not averaged while students work out the mean background themselves. */
   resRows(){ const SO = ['none','alpha','beta','gamma','ag','A','B','C','P','X'], AO = ['none','paper','al','lead'], bgS = this.bgShown();
-    const name = r => r.lab ? 'Mystery ' + r.lab.slice(1) : SOURCES[r.src].label, key = r => [name(r), r.abs, r.d].join('|'), g = new Map();
+    const name = r => r.lab ? 'Mystery ' + r.lab.slice(1) : r.src.startsWith('pl_') ? 'Background: ' + SOURCES[r.src].label.toLowerCase() : SOURCES[r.src].label, key = r => [name(r), r.abs, r.d].join('|'), g = new Map();
     this.results.forEach(r => { const k = r.src !== 'none' || bgS ? key(r) : key(r) + '|' + g.size; if(!g.has(k)) g.set(k, []); g.get(k).push(r); });
     const rk = r => [SO.indexOf(r.src) < 0 ? 99 : SO.indexOf(r.src), name(r), AO.indexOf(r.abs), r.d];
     const cmp = (a, b) => { const x = rk(a[0]), y = rk(b[0]); for(let k = 0; k < x.length; k++){ if(x[k] < y[k]) return -1; if(x[k] > y[k]) return 1; } return 0; };
     return [...g.values()].sort(cmp).map(rs => { const n = rs.length, t = new Set(rs.map(r => r.time));
-      return {name:name(rs[0]), abs:ABS[rs[0].abs].label, src:rs[0].src, d:rs[0].d, n, time:t.size === 1 ? rs[0].time : '–', count:n === 1 ? rs[0].count : '–', rate:rs.reduce((a, r) => a + r.rate, 0)/n}; }); },
+      return {name:name(rs[0]), abs:ABS[rs[0].abs].label, src:rs[0].src, away:rs[0].src.startsWith('pl_'), d:rs[0].d, n, time:t.size === 1 ? rs[0].time : '–', count:n === 1 ? rs[0].count : '–', rate:rs.reduce((a, r) => a + r.rate, 0)/n}; }); },
   openResults(){
     /* item 247: corrected values never in Check, and in Learn only after you have worked one out */
     const bg = this.bgShown() ? this.bgMean() : null, showC = bg != null && (app.mode === 'explore' || (app.mode === 'learn' && this.corrDone)), RR = this.resRows();
     const rateT = x => x.n > 1 ? `${fmtM(x.rate)} <span class="avgn">mean of ${x.n}</span>` : fmt(x.rate);
-    const rows = RR.map(x => `<tr><td>${this.noAbs && x.src.startsWith('pl_') ? 'None' : x.name}</td>${this.noAbs ? '' : `<td>${x.abs}</td>`}${this.noAbs ? `<td>${PLACES[placeOf(x.src)].label}</td>` : `<td class="num">${x.d}</td>`}<td class="num xph">${x.time}</td><td class="num xph">${x.count}</td><td class="num">${rateT(x)}</td>${showC ? `<td class="num">${x.src === 'none' || x.src.startsWith('pl_') ? '–' : fmt(x.rate - bg, x.n > 1 || bg % 1 ? 1 : 0)}</td>` : ''}</tr>`).join('');
+    const rows = RR.map(x => `<tr><td>${x.name}</td><td>${x.away ? '–' : x.abs}</td><td class="num">${x.away ? '–' : x.d}</td><td class="num xph">${x.time}</td><td class="num xph">${x.count}</td><td class="num">${rateT(x)}</td>${showC ? `<td class="num">${x.src === 'none' || x.away ? '–' : fmt(x.rate - bg, x.n > 1 || bg % 1 ? 1 : 0)}</td>` : ''}</tr>`).join('');
     openModal(`${modalHead('Results')}
-      ${this.results.length ? `<table class="res"><thead><tr><th>Source</th>${this.noAbs ? '' : '<th>Absorber</th>'}${this.noAbs ? '<th>Place</th>' : '<th class="num">Distance (cm)</th>'}<th class="num xph">Time (s)</th><th class="num xph">Count</th><th class="num">Rate (/min)</th>${showC ? '<th class="num">Corrected (/min)</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>
-      <p class="note" style="margin-top:10px">${bg == null ? (this.results.some(r => r.src === 'none') ? 'Each background count is shown on its own row.' : 'Measure the background (Source: None) to see corrected rates.') : showC ? `Mean background${this.noAbs ? ' in the classroom' : ''}: ${fmt(bg,1)} counts/min. Corrected rate = rate − mean background.` : `Mean background: ${fmt(bg,1)} counts/min.`}${RR.some(x => x.n > 1) ? ' Repeated counts of the same set-up are shown as one mean.' : ''}</p>
+      ${this.results.length ? `<table class="res"><thead><tr><th>Source</th><th>Absorber</th><th class="num">Distance (cm)</th><th class="num xph">Time (s)</th><th class="num xph">Count</th><th class="num">Rate (/min)</th>${showC ? '<th class="num">Corrected (/min)</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>
+      <p class="note" style="margin-top:10px">${bg == null ? (this.results.some(r => r.src === 'none') ? 'Each background count is shown on its own row.' : 'Measure the background (Source: None) to see corrected rates.') : showC ? `Mean background${this.results.some(r => r.src.startsWith('pl_')) ? ' in the classroom' : ''}: ${fmt(bg,1)} counts/min. Corrected rate = rate − mean background.` : `Mean background: ${fmt(bg,1)} counts/min.`}${RR.some(x => x.n > 1) ? ' Repeated counts of the same set-up are shown as one mean.' : ''}</p>
       <div class="acts"><button class="btn danger" id="resClear">Clear results…</button><button class="btn" id="resCopy">${ic('table')}Copy table</button>${app.mode !== 'check' ? !this.results.some(r => !r.saved) ? `<button class="btn" id="resSave" disabled>Saved</button>` : `<button class="btn" id="resSave">${ic('download')}Save results</button>` : ''}</div>`
       : '<p class="empty">No counts yet. Finished counts are added here.</p>'}`);
-    const cp = $('#resCopy'); if(cp) cp.onclick = () => { const t = [['Source','Absorber','Distance (cm)','Time (s)','Count','Rate (/min)','Readings', ...(showC ? ['Corrected (/min)'] : [])].join('\t'), ...RR.map(x => [x.name, x.abs, x.d, x.time, x.count, Math.round(x.rate), x.n, ...(showC ? [x.src === 'none' || x.src.startsWith('pl_') ? '' : Math.round(x.rate - bg)] : [])].join('\t'))].join('\n');
+    const cp = $('#resCopy'); if(cp) cp.onclick = () => { const t = [['Source','Absorber','Distance (cm)','Time (s)','Count','Rate (/min)','Readings', ...(showC ? ['Corrected (/min)'] : [])].join('\t'), ...RR.map(x => [x.name, x.away ? '' : x.abs, x.away ? '' : x.d, x.time, x.count, Math.round(x.rate), x.n, ...(showC ? [x.src === 'none' || x.away ? '' : Math.round(x.rate - bg)] : [])].join('\t'))].join('\n');
       const done = () => { cp.textContent = 'Copied'; }; try{ navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t, done)); }catch(e){ fallbackCopy(t, done); } };
     /* v36: practical readings are saved only when the student presses Save (one results record, one row per reading); a second Save adds only the new readings */
-    const sv = $('#resSave'); if(sv && !sv.disabled) sv.onclick = () => { const list = this.results.filter(r => !r.saved), lab = r => r.lab ? 'Mystery ' + r.lab.slice(1) : r.src === 'none' ? 'Background (no source)' : SOURCES[r.src].label;
+    const sv = $('#resSave'); if(sv && !sv.disabled) sv.onclick = () => { const list = this.results.filter(r => !r.saved), lab = r => r.lab ? 'Mystery ' + r.lab.slice(1) : r.src === 'none' ? 'Background (no source)' : r.src.startsWith('pl_') ? 'Background, ' + SOURCES[r.src].label.toLowerCase() : SOURCES[r.src].label;
       whoAsk('Save my results', 'Save results', () => { try{ Storage.saveResultNow({part:this.id, activity:'practical', settings:{detector:this.film ? 'Film' : 'GM tube'},
-        measurements:list.map(r => ({name:`Count rate: ${lab(r)}, ${this.noAbs ? '' : `${ABS[r.abs].label}, ${r.d} cm, `}count ${r.count} in ${r.time} s`, value:Math.round(r.rate*10)/10, unit:'counts per minute', spec:this.noAbs || r.src === 'none' ? '7.10' : '7.6'}))});
+        measurements:list.map(r => ({name:`Count rate: ${lab(r)}, ${r.src.startsWith('pl_') ? '' : `${ABS[r.abs].label}, ${r.d} cm, `}count ${r.count} in ${r.time} s`, value:Math.round(r.rate*10)/10, unit:'counts per minute', spec:r.src === 'none' || r.src.startsWith('pl_') ? '7.10' : '7.6'}))});
         list.forEach(r => { r.saved = true; }); this.openResults(); const b = $('#resSave'); if(b){ b.textContent = `Saved ${list.length} reading${list.length === 1 ? '' : 's'}`; b.disabled = true; } }catch(e){ console.error(e); } }); };
     const cl = $('#resClear'); if(cl) cl.onclick = () => confirmBox('Clear all results?', this.results.length === 1 ? 'This removes the 1 row in the Results table.' : `This removes all ${this.results.length} rows from the Results table.`, 'Clear results', () => { this.results = []; renderTools(); renderControls(); });
   },
@@ -5452,7 +5461,7 @@ SIMS.push({
     const draw = (fresh) => { const all = self.results.slice(base), b = all.filter(r => r.src === 'none'), bg = b.length ? b.reduce((a,r) => a + r.rate, 0)/b.length : null, cor = self.corrDone && bg != null && app.mode !== 'check';
       /* v19 (item 187): only the rows this step is about */
       const rows = only ? all.filter(only) : all, n0 = all.length - fresh;
-      body.innerHTML = `<h3>Results table</h3><div class="rt-scroll"><table class="res"><thead><tr><th>Source</th>${self.noAbs ? '' : '<th>Absorber</th>'}<th class="num">Count rate (/min)</th>${cor ? '<th class="num">Corrected (/min)</th>' : ''}</tr></thead><tbody>${rows.map(r => `<tr class="${all.indexOf(r) >= n0 ? 'new' : ''}"><td>${SOURCES[r.src].label.replace('Source ', '')}</td>${self.noAbs ? '' : `<td>${ABS[r.abs].label}</td>`}<td class="num">${fmt(r.rate)}</td>${cor ? `<td class="num">${r.src === 'none' ? '–' : fmt(r.rate - bg)}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+      body.innerHTML = `<h3>Results table</h3><div class="rt-scroll"><table class="res"><thead><tr><th>Source</th><th>Absorber</th><th class="num">Count rate (/min)</th>${cor ? '<th class="num">Corrected (/min)</th>' : ''}</tr></thead><tbody>${rows.map(r => `<tr class="${all.indexOf(r) >= n0 ? 'new' : ''}"><td>${SOURCES[r.src].label.replace('Source ', '')}</td><td>${ABS[r.abs].label}</td><td class="num">${fmt(r.rate)}</td>${cor ? `<td class="num">${r.src === 'none' ? '–' : fmt(r.rate - bg)}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
       const sc = box.querySelector('.rt-scroll'); sc.scrollTop = sc.scrollHeight; };
     draw(0);
     /* v19 (item 193): a Skip button fills the rest of the table at once */
@@ -5782,7 +5791,7 @@ const WASTE = {low:{n:'Low-level', what:'Gloves, lab coats, tools', hl:30}, high
 const radTiles = (cur, keys = ['alpha','beta','gamma']) => tilesHTML('rad', keys.map(k => ({v:k, label:`<b class="sym" style="color:${RAD[k].c}">${RAD[k].sym}</b> ${RAD[k].name}`, title:RAD[k].name})), cur, 'grid3');
 const fmtYr = y => y >= 1000 ? Math.round(y).toLocaleString('en-GB') : String(Math.round(y));
 SIMS.push({
-  id:'uses', name:'Uses and dangers', grp:'Radiation', icon:'uses',
+  benchFit:true, id:'uses', name:'Uses and dangers', grp:'Radiation', icon:'uses',
   init(){ this.scn = 'smoke'; this.rad = 'alpha'; this.thk = 'mid'; this.hl = 'short'; this.where = 'out'; this.hand = 'hands'; this.shield = 'none'; this.tmin = 10; this.wk = 'high'; this.yr = 0; this.fresh(); },
   fresh(){ this.an = null; this.smoke = 0; this.ions = []; this.parts = []; this.hits = 0; this.live = 24; this.apple = 'fresh'; this.aL = 'fresh'; this.aR = 'fresh'; this.liveL = 24; this.liveR = 24; this.puffs = []; this.flash = []; this.specks = []; this.bugs = 12; this.dmg = 0; this.cellIons = 0; this.fired = false;
     this.jobs = []; this.dose = 0; this.badge = 0; this.alarmT = 0; this.tried = {}; this.gaugeR = {}; this.inj = 1; this.seen = {}; },
@@ -5850,8 +5859,8 @@ SIMS.push({
   doseNow(){ return this.tmin*(this.hand === 'hands' ? 36 : 1)*(this.shield === 'lead' ? .1 : 1); },
   wasteLeft(){ return Math.pow(.5, this.yr/WASTE[this.wk].hl); },
   /* ---- layout ---- */
-  G(){ const top = narrow() ? 14 : 22, bench = narrow() ? H - 34 : Math.round(H*.64); return {top, bench, cx:W*.5, cy:(top + bench)/2}; },
-  overlay(){ const g = this.G(), y = g.bench + 24, w = W - 32 - 20, wa = Math.round(w*.4), wb = Math.round(w*.3), wc = w - wa - wb;
+  G(){ const top = narrow() ? 14 : 22, bench = narrow() ? H - 34 : benchTop(this, 24, 110); return {top, bench, cx:W*.5, cy:(top + bench)/2}; },
+  overlay(){ const g = this.G(), y = g.bench + 24, w = W - 32 - 20, wa = Math.round(w*.37), wb = Math.round(w*.34), wc = w - wa - wb;
     const P = this.ctl(), nc = W < 900 ? ' gnar' : '', boxes = []; /* v25 (item 328): the topics are a dropdown in the stage bar */
     boxes.push({id:'a', cls:'pnl gbox' + nc, x:16, y, w:P.b ? wa : wa + wb + 10, html:P.a});
     if(P.b) boxes.push({id:'b', cls:'pnl gbox' + nc, x:16 + wa + 10, y, w:wb, html:P.b});
@@ -5894,12 +5903,12 @@ SIMS.push({
     if(k === 'gauge' && app.playing) this.roll = ((this.roll || 0) + dt*60) % 40;
     /* particles for the scenes that spray radiation */
     const spray = (x, y, ang, sp, k2, life) => this.parts.push({x, y, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp, k:k2, life, t:0});
-    if(k === 'smoke'){ const c = this.alarmBox(g), n = {alpha:24, beta:10, gamma:6}[this.rad]; if(Math.random() < n*dt) spray(c.x + 30, c.y + c.h/2, rand(-.35, .35), {alpha:140, beta:320, gamma:480}[this.rad], this.rad, {alpha:c.w*.55/140, beta:3, gamma:3}[this.rad]);
-      const ip = {alpha:1.1, beta:.12, gamma:.03}; for(const q of this.parts) if(this.ions.length < 44 && q.x > c.x + 60 && q.x < c.x + c.w - 14 && Math.random() < ip[q.k]*dt){ this.ions.push({x:q.x, y:q.y, s:1, t:0}, {x:q.x + 5, y:q.y + 3, s:-1, t:0}); }
+    if(k === 'smoke'){ const c = this.alarmBox(g), n = {alpha:8, beta:7, gamma:5}[this.rad]; if(Math.random() < n*dt) spray(c.x + 46, c.y + c.h/2, rand(-.42, .42), {alpha:140, beta:320, gamma:480}[this.rad], this.rad, {alpha:c.w*.8/140, beta:3, gamma:3}[this.rad]);
+      const ip = {alpha:2.4, beta:.18, gamma:.05}; for(const q of this.parts) if(this.ions.length < 44 && q.x > c.x + 60 && q.x < c.x + c.w - 14 && Math.random() < ip[q.k]*dt){ this.ions.push({x:q.x, y:q.y, s:1, t:0}, {x:q.x + 5, y:q.y + 3, s:-1, t:0}); }
       for(const s of this.puffs){ s.x += s.vx*dt; if(s.x < s.stop){ s.x = s.stop; s.vx = 0; } s.a = this.smoke*1.3; } this.puffs = this.puffs.filter(s => s.a > .03);
       for(const h of this.flash) h.t += dt; this.flash = this.flash.filter(h => h.t < .35); }
-    if(k === 'gauge' && this.rad){ const p = this.gaugeXY(g); if(Math.random() < 26*dt) spray(p.sx, p.sy - 14, -Math.PI/2 + rand(-.2, .2), {alpha:140, beta:300, gamma:420}[this.rad], this.rad, 1.2); }
-    if(k === 'med' && this.use !== 'pipe' && (this.inj >= 1 || (this.an && this.an.k === 'inj' && this.an.t > 1.2))){ const p = this.medXY(g); if(Math.random() < 28*dt) spray(p.tx, p.ty, -Math.PI/2 + rand(-.5, .5), {alpha:120, beta:260, gamma:380}[this.rad], this.rad, 1.4); }
+    if(k === 'gauge' && this.rad){ const p = this.gaugeXY(g); if(Math.random() < 11*dt) spray(p.sx, p.sy - 14, -Math.PI/2 + rand(-.2, .2), {alpha:140, beta:300, gamma:420}[this.rad], this.rad, 1.2); }
+    if(k === 'med' && this.use !== 'pipe' && (this.inj >= 1 || (this.an && this.an.k === 'inj' && this.an.t > 1.2))){ const p = this.medXY(g); if(Math.random() < 11*dt) spray(p.tx, p.ty, -Math.PI/2 + rand(-.5, .5), {alpha:120, beta:260, gamma:380}[this.rad], this.rad, 1.4); }
     if(k === 'body' && this.an && this.an.k === 'fire'){ const p = this.bodyXY(g); if(Math.random() < 14*dt) spray(p.sx, p.sy + rand(-30, 30), rand(-.15, .15), {alpha:160, beta:320, gamma:420}[this.rad], this.rad, 2); }
     if(k === 'irr' && this.an && this.an.k === 'cont'){}
     for(const p of this.parts){ p.t += dt; const ox = p.x; p.x += p.vx*dt; p.y += p.vy*dt; if(p.t > p.life) p.dead = true;
@@ -5913,7 +5922,7 @@ SIMS.push({
     for(const o of this.ions){ o.t += dt; if(k === 'smoke'){ const c = this.alarmBox(g); o.y += o.s*dt*40; if(o.y < c.y + 24 || o.y > c.y + c.h - 24) o.dead = true; } else if(o.t > 1.6) o.dead = true; }
     this.ions = this.ions.filter(o => !o.dead); if(this.ions.length > 300) this.ions.splice(0, this.ions.length - 300);
   },
-  alarmBox(g){ const w = Math.min(420, W*.5), h = Math.min(170, (g.bench - g.top)*.6); return {x:g.cx - w/2 - 40, y:g.cy - h/2 + 6, w, h}; },
+  alarmBox(g){ const nar = narrow(), w = Math.min(460, W*.5), h = nar ? Math.min(170, (g.bench - g.top)*.6) : Math.min(230, (g.bench - g.top)*.56); return {x:g.cx - w/2 - (nar ? 26 : 70), y:g.cy - h/2 - (nar ? -6 : 4), w, h}; },
   gaugeXY(g){ const py = g.cy + 44; return {sx:g.cx - 20, sy:g.bench - 30, py, dx:g.cx - 20, dy:py - 40}; },
   medXY(g){ const jm = bImg('j56'); if(jm){ const ra = jm.naturalWidth/jm.naturalHeight, h = Math.min((g.bench - g.top - 22)/.97, Math.min(560, W*.72)/ra), w = h*ra, x0 = g.cx - w*.5 - 14, y0 = g.bench - 2 - .97*h; return {tx:x0 + .47*w, ty:y0 + .66*h, cam:y0 + .50*h - 22, bt:y0 + .72*h, bw:.84*w, bx:x0 + .13*w, skin:y0 + .592*h, rng:{alpha:.02*h, beta:.062*h, gamma:1e9}, j:{x0, y0, w, h}}; }
     const bw = Math.min(520, W*.66), bt = g.bench - 62; return {tx:g.cx - 30, ty:bt - 24, cam:g.top + 28, bt, bw}; },
@@ -5923,49 +5932,47 @@ SIMS.push({
   /* ---- drawing ---- */
   draw(){ const g = this.G(), k = this.scn; drawLab(g.bench, {deco:[], lamps:narrow() && k === 'waste' ? [] : [W*.5], bench:[]});
     if(k === 'smoke') this.drawSmoke(g); if(k === 'gauge') this.drawGauge(g); if(k === 'med') this.drawMed(g); if(k === 'rt') this.drawRT(g); if(k === 'irr') this.drawIrr(g); if(k === 'body') this.drawBody(g); if(k === 'safe') this.drawSafe(g); if(k === 'waste') this.drawWaste(g);
-    const wide = !narrow(); /* on a phone there is no room for the extra pictures */ if(wide && k === 'smoke') bJ('j54', 18, g.bench - 100, 92, 92, {pad:0}); if(wide && k === 'gauge') bJ('j55', 16, g.top + 6, 150, 78, {pad:0}); if(wide && k === 'rt') bJ('j57a', W - 176, g.bench - 92, 164, 88, {pad:0, ay:1}); if(k === 'med' && this.use === 'pipe') bJ('j62', W - 142, g.top + 2, 126, 77, {pad:0});
     this.drawFocus(g); },
-  rays(){ for(const p of this.parts){ const col = RAD[p.k].c; ctx.globalAlpha = Math.max(0, 1 - p.t/p.life*.4);
-      if(p.k === 'gamma'){ const an = Math.atan2(p.vy, p.vx); ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(an); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); for(let q = -10; q <= 10; q += 2){ const yy = Math.sin((q + p.t*400)/3)*3; q === -10 ? ctx.moveTo(q, yy) : ctx.lineTo(q, yy); } ctx.stroke(); ctx.restore(); }
-      else dot(p.x, p.y, p.k === 'alpha' ? 4.5 : 2.8, col); } ctx.globalAlpha = 1; },
+  rays(){ for(const p of this.parts){ ctx.globalAlpha = Math.max(0, 1 - p.t/p.life*.4);
+      particle(p.k, p.x, p.y, narrow() ? 3.4 : 4.6, Math.atan2(p.vy, p.vx)); } ctx.globalAlpha = 1; },
   /* v20 (item 212): the alarm shows each step: alpha makes ions, ions move to the plates, charge flows round the circuit, smoke soaks up the alpha */
-  drawSmoke(g){ const c = this.alarmBox(g), now = performance.now()/1000, f = clamp(this.smokeIons(), 0, 1);
+  /* the site's copy (John, 23 Dec: "this is sloppy"): drawn in the same flat cream style as the apparatus; every word sits beside its part, never on it */
+  drawSmoke(g){ const c = this.alarmBox(g), now = performance.now()/1000, f = clamp(this.smokeIons(), 0, 1), nar = narrow(), INK_ = '#3b1440', CR = '#fdf0e1', LAB = '#eef4f6';
+    const box = (x, y, w, h, r, col, lw = 2.5) => { rr(x, y, w, h, r); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = INK_; ctx.lineWidth = lw; ctx.stroke(); };
     // the alarm case, cut open, with vents for smoke
-    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5; rr(c.x - 24, c.y - 24, c.w + 48, c.h + 48, 26); ctx.fillStyle = '#e6eaec'; ctx.fill(); ctx.restore();
-    const cg = ctx.createLinearGradient(0, c.y - 24, 0, c.y + c.h + 24); cg.addColorStop(0, 'rgba(255,255,255,.5)'); cg.addColorStop(1, 'rgba(0,0,0,.12)'); rr(c.x - 24, c.y - 24, c.w + 48, c.h + 48, 26); ctx.fillStyle = cg; ctx.fill();
-    for(let i = 0; i < 4; i++){ rr(c.x + c.w + 6, c.y + 20 + i*(c.h - 40)/3 - 4, 14, 8, 3); ctx.fillStyle = '#9aa4aa'; ctx.fill(); }
-    rr(c.x, c.y, c.w, c.h, 10); ctx.fillStyle = '#132229'; ctx.fill();
-    // the two metal plates
-    const pg = (y) => { const gg = ctx.createLinearGradient(0, y, 0, y + 10); gg.addColorStop(0, '#dfe5e8'); gg.addColorStop(1, '#8e9aa1'); return gg; };
-    const px0 = c.x + 46, px1 = c.x + c.w - 12, tpy = c.y + 8, bpy = c.y + c.h - 18;
-    ctx.fillStyle = pg(tpy); rr(px0, tpy, px1 - px0, 10, 3); ctx.fill(); ctx.fillStyle = pg(bpy); rr(px0, bpy, px1 - px0, 10, 3); ctx.fill();
-    dot(px0 + 14, tpy + 22, 10, '#ffd27a', '#7a5a10', 1.5); txt('+', px0 + 14, tpy + 22, {size:16, w:900, color:'#3a2a00', align:'center'});
-    dot(px0 + 14, bpy - 12, 10, '#9fd8f7', '#24546e', 1.5); txt('−', px0 + 14, bpy - 13, {size:16, w:900, color:'#0b2a3a', align:'center'});
+    box(c.x - 22, c.y - 22, c.w + 44, c.h + 44, 26, CR, 3); for(let i = 0; i < 4; i++) box(c.x + c.w + 5, c.y + 20 + i*(c.h - 40)/3 - 4, 12, 9, 4, '#c9c2d6', 2);
+    box(c.x, c.y, c.w, c.h, 10, '#132229');
+    // the two metal plates and which one is positive
+    const px0 = c.x + 50, px1 = c.x + c.w - 14, tpy = c.y + 10, bpy = c.y + c.h - 21; for(const y of [tpy, bpy]) box(px0, y, px1 - px0, 11, 3, '#c9d3da', 1.5);
     // smoke drifts in through the vents
     for(const s of this.puffs || []){ ctx.globalAlpha = Math.min(1, s.a)*.75; const sg = ctx.createRadialGradient(s.x, s.y, 1, s.x, s.y, s.r); sg.addColorStop(0, 'rgba(196,200,204,.95)'); sg.addColorStop(1, 'rgba(160,166,170,0)'); ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
-    // ions: + and − heading for opposite plates
-    for(const o of this.ions){ const pos = o.s > 0; dot(o.x, o.y, 6, pos ? '#ffd27a' : '#9fd8f7'); txt(pos ? '+' : '−', o.x, o.y - .5, {size:11, w:900, color:pos ? '#3a2a00' : '#0b2a3a', align:'center'}); }
-    for(const h of this.flash || []){ ctx.globalAlpha = Math.max(0, 1 - h.t/.35); dot(h.x, h.y, 4 + h.t*20, null, '#eaf2f5', 1.5); } ctx.globalAlpha = 1;
-    // the alpha source, inside the case
-    rr(c.x + 6, c.y + c.h/2 - 18, 30, 36, 5); ctx.fillStyle = '#5b6a72'; ctx.fill(); rr(c.x + 32, c.y + c.h/2 - 8, 6, 16, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(c.x + 20, c.y + c.h/2, 8, C.yellow);
+    // ions: open rings, so they never look like the solid parts of an alpha particle
+    for(const o of this.ions) airIon(o.x, o.y, o.s > 0, nar ? 7 : 8);
+    for(const h of this.flash || []){ ctx.globalAlpha = Math.max(0, 1 - h.t/.35); dot(h.x, h.y, 5 + h.t*20, null, '#eaf2f5', 1.5); } ctx.globalAlpha = 1;
+    // the source, inside the case
+    box(c.x + 7, c.y + c.h/2 - 19, 30, 38, 5, '#c9c2d6'); box(c.x + 34, c.y + c.h/2 - 8, 6, 16, 2, C.yellow, 1.5); trefoil(c.x + 21, c.y + c.h/2, 9, C.yellow);
     ctx.save(); ctx.beginPath(); rr(c.x, c.y, c.w, c.h, 10); ctx.clip(); this.rays(); ctx.restore();
-    // the circuit: wires, battery and a current meter, with charge moving round
-    const mx = Math.min(W - 60, c.x + c.w + 96), my = c.y + c.h/2 - 18, yT = tpy + 5, yB = bpy + 5, bx = mx, byy = c.y + c.h - 20;
-    const path = [[px1, yT], [mx, yT], [mx, my - 34], null, [mx, my + 34], [mx, byy - 12], null, [mx, byy + 6], [mx, yB], [px1, yB]];
-    ctx.strokeStyle = '#9aa6ad'; ctx.lineWidth = 3; ctx.beginPath(); let pen = false; for(const p of path){ if(!p){ pen = false; continue; } pen ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); pen = true; } ctx.stroke();
-    ctx.strokeStyle = '#c9d1d6'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(bx - 16, byy - 12); ctx.lineTo(bx + 16, byy - 12); ctx.stroke(); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(bx - 9, byy + 6); ctx.lineTo(bx + 9, byy + 6); ctx.stroke(); narrow() ? txt('Battery', bx, yB + 18, {size:11, w:700, color:C.muted, align:'center'}) : txt('Battery', bx + 22, byy - 3, {size:11, w:700, color:C.muted});
-    const segs = [[px1, yT, mx, yT], [mx, yT, mx, my - 34], [mx, my + 34, mx, byy - 12], [mx, byy + 6, mx, yB], [mx, yB, px1, yB]], tot = segs.reduce((s, q) => s + Math.hypot(q[2] - q[0], q[3] - q[1]), 0);
+    // the circuit: wires, a meter above and a battery below, with charge moving round
+    const R = nar ? 28 : 40, mx = nar ? Math.min(W - 40, c.x + c.w + 64) : Math.min(W - 70, c.x + c.w + 112), yT = tpy + 5, yB = bpy + 5, my = Math.max(yT + R - 6, c.y + R - 4), bh = nar ? 38 : 50, bw = nar ? 22 : 28, by = yB - bh - (nar ? 6 : 10);
+    const segs = [[px1, yT, mx, yT], [mx, my + R, mx, by - 6], [mx, by + bh, mx, yB], [mx, yB, px1, yB]], tot = segs.reduce((s, q) => s + Math.hypot(q[2] - q[0], q[3] - q[1]), 0);
+    for(const [col, lw] of [[INK_, 7], ['#c9d3da', 3.5]]){ ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath(); for(const q of segs){ ctx.moveTo(q[0], q[1]); ctx.lineTo(q[2], q[3]); } ctx.stroke(); ctx.lineCap = 'butt'; }
     this.flow = ((this.flow || 0) + f*0.9) % 26; const nd = Math.floor(tot/26);
-    for(let i = 0; i < nd; i++){ let d = (i*26 + this.flow) % tot; for(const q of segs){ const L = Math.hypot(q[2] - q[0], q[3] - q[1]); if(d <= L){ dot(q[0] + (q[2] - q[0])*d/L, q[1] + (q[3] - q[1])*d/L, 3, rgba(C.sky, .25 + .75*f)); break; } d -= L; } }
-    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 8; dot(mx, my, 34, '#f6f2e2', '#3a3a3a', 2); ctx.restore();
-    ctx.strokeStyle = '#555'; ctx.lineWidth = 1.5; for(let i = 0; i <= 6; i++){ const a = Math.PI*(1.15 + i*.7/6); ctx.beginPath(); ctx.moveTo(mx + Math.cos(a)*24, my + 8 + Math.sin(a)*24); ctx.lineTo(mx + Math.cos(a)*29, my + 8 + Math.sin(a)*29); ctx.stroke(); }
-    const an = Math.PI*(1.15 + f*.7); ctx.strokeStyle = C.verm; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(mx, my + 8); ctx.lineTo(mx + Math.cos(an)*26, my + 8 + Math.sin(an)*26); ctx.stroke(); dot(mx, my + 8, 3, '#333');
-    txt('Current', mx, my + 22, {size:10.5, w:800, color:'#333', align:'center'});
-    // labels outside the case
-    const lab = (s, x1, y1, x2, y2, al) => { ctx.strokeStyle = 'rgba(234,242,245,.5)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); txt(s, x2 + (al === 'right' ? -4 : 4), y2, {size:12, w:700, color:'#dfe9ee', align:al || 'left'}); };
-    const smk = this.smoke > .08 && (this.puffs || []).some(s => s.x < c.x + c.w - 30); if(!narrow()) lab(RAD[this.rad].name + ' source', c.x + 14, c.y + c.h/2 - 18, c.x - 20, c.y - 40, 'right'); else if(!smk) lab(RAD[this.rad].name + ' source', c.x + 18, c.y + c.h/2 - 18, c.x + 18, c.y - 36); lab('Metal plates', px0 + 70, bpy + 10, px0 + 100, c.y + c.h + 38);
-    if(smk) pill('Smoke absorbs the alpha', c.x + c.w/2 + 30, c.y - 42, {align:'center', size:13, w:800});
-    if(this.alarmOn()){ const on = (now*4 | 0) % 2; pill('BEEP!', mx, c.y - 42, {align:'center', size:18, w:800, border:on ? C.orange : C.yellow}); } },
+    for(let i = 0; i < nd; i++){ let d = (i*26 + this.flow) % tot; for(const q of segs){ const L = Math.hypot(q[2] - q[0], q[3] - q[1]); if(d <= L){ dot(q[0] + (q[2] - q[0])*d/L, q[1] + (q[3] - q[1])*d/L, 3.4, rgba(C.blue, .25 + .75*f)); break; } d -= L; } }
+    dot(mx, my, R, CR, INK_, 3); ctx.strokeStyle = INK_; ctx.lineWidth = 2; for(let i = 0; i <= 6; i++){ const a = Math.PI*(1.15 + i*.7/6); ctx.beginPath(); ctx.moveTo(mx + Math.cos(a)*R*.68, my + R*.22 + Math.sin(a)*R*.68); ctx.lineTo(mx + Math.cos(a)*R*.84, my + R*.22 + Math.sin(a)*R*.84); ctx.stroke(); }
+    const an = Math.PI*(1.15 + f*.7); ctx.strokeStyle = C.verm; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(mx, my + R*.22); ctx.lineTo(mx + Math.cos(an)*R*.74, my + R*.22 + Math.sin(an)*R*.74); ctx.stroke(); dot(mx, my + R*.22, 4, INK_);
+    // the battery: + end joined to the top plate
+    box(mx - bw*.22, by - 6, bw*.44, 8, 2, '#c9d3da', 2); box(mx - bw/2, by, bw, bh, 5, INK_); rr(mx - bw/2 + 2, by + 2, bw - 4, bh*.32, 3); ctx.fillStyle = '#E69F00'; ctx.fill();
+    ctx.strokeStyle = CR; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(mx - 5, by + bh*.8); ctx.lineTo(mx + 5, by + bh*.8); ctx.stroke(); ctx.strokeStyle = INK_; ctx.beginPath(); const py = by + 2 + bh*.16; ctx.moveTo(mx - 5, py); ctx.lineTo(mx + 5, py); ctx.moveTo(mx, py - 5); ctx.lineTo(mx, py + 5); ctx.stroke();
+    // names beside the parts
+    const lab = (s, x1, y1, x2, y2, al) => { ctx.strokeStyle = 'rgba(234,242,245,.7)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); txt(s, x2 + (al === 'right' ? 6 : al === 'center' ? 0 : -6), y2 - 9, {size:15, w:700, color:LAB, align:al === 'right' ? 'right' : al || 'left'}); };
+    const smk = this.smoke > .08 && (this.puffs || []).some(s => s.x < c.x + c.w - 30), top = c.y - 32;
+    txt('Current', nar ? mx : mx + R + 10, nar ? my - R - 12 : my, {size:15, w:700, color:LAB, align:nar ? 'center' : 'left'}); txt('Battery', nar ? mx : mx + bw/2 + 12, nar ? yB + 18 : by + bh/2, {size:15, w:700, color:LAB, align:nar ? 'center' : 'left'});
+    if(!nar || !smk) lab(RAD[this.rad].name + ' source', c.x + 21, c.y + c.h/2 - 20, c.x + 21, top, nar ? 'left' : 'center'); if(!smk && !nar) lab('Metal plates', px1 - 60, tpy + 2, px1 - 60, top, 'center');
+    if(smk) pill('Smoke absorbs the alpha', c.x + c.w/2 + (nar ? 0 : 60), c.y - 44, {align:'center', size:13, w:800});
+    if(this.alarmOn()){ const on = (now*4 | 0) % 2; pill('BEEP!', nar ? mx - 6 : mx + 30, nar ? c.y + c.h + 46 : c.y - 44, {align:'center', size:18, w:800, border:on ? C.orange : C.yellow}); }
+    // the key: what is moving in the air between the plates
+    if(!nar){ const ky = Math.min(g.bench - 24, c.y + c.h + 66), it = [[RAD[this.rad].name + (this.rad === 'gamma' ? ' ray' : ' particle'), x => particle(this.rad, x, ky, 5.6)], ['Positive ion', x => airIon(x, ky, true, 9)], ['Negative ion', x => airIon(x, ky, false, 9)]]; let x = c.x + c.w/2 - 225 + 20;
+      for(const [t, d] of it){ d(x); x += 22 + txt(t, x + 20, ky, {size:15, w:700, color:LAB}) + 40; } } },
   /* v20 (item 213): a paper mill line: paper off a big roll, through rollers, past a source below and a detector above */
   drawGauge(g){ const p = this.gaugeXY(g), w = Math.min(W - 110, 600), x0 = g.cx - w/2 - 20, th = {thin:3, mid:8, thick:14}[this.thk], roll = this.roll || 0;
     const wheel = (x, y, r, spin) => { const gr = ctx.createRadialGradient(x - r*.3, y - r*.3, 2, x, y, r); gr.addColorStop(0, '#aab6bd'); gr.addColorStop(1, '#4e5a61'); dot(x, y, r, null); ctx.fillStyle = gr; ctx.fill(); ctx.strokeStyle = '#2b353b'; ctx.lineWidth = 2; ctx.stroke(); dot(x, y, r*.22, '#2b353b');
@@ -5977,7 +5984,7 @@ SIMS.push({
     ctx.fillStyle = '#f4f1e6'; ctx.fillRect(rx, p.py - th/2, x0 + w - rx, th); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(rx, p.py + th/2 - 1.5, x0 + w - rx, 1.5);
     ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 1; for(let x = rx - 40 + roll; x < x0 + w; x += 40){ if(x > rx + 4){ ctx.beginPath(); ctx.moveTo(x, p.py - th/2); ctx.lineTo(x - 3, p.py + th/2); ctx.stroke(); } }
     for(const wx of [x0 + 120, x0 + w - 30]){ wheel(wx, p.py - th/2 - 15, 15, roll/15); wheel(wx, p.py + th/2 + 15, 15, -roll/15); }
-    fArrow(x0 + w + 6, p.py, x0 + w + 44, p.py, C.muted, {lw:2.5, h:9}); txt('Paper', x0 + w + 26, p.py + 20, {size:12, w:700, color:C.muted, align:'center'});
+    fArrow(x0 + w + 6, p.py, x0 + w + 44, p.py, C.muted, {lw:2.5, h:9}); txt('Paper', x0 + w + 26, p.py + 20, {size:12, w:700, color:'#eef4f6', align:'center'});
     // source below
     ctx.fillStyle = '#6d7880'; ctx.fillRect(p.sx - 4, p.sy + 10, 8, g.bench - p.sy - 10); rr(p.sx - 24, p.sy - 18, 48, 30, 6); ctx.fillStyle = '#5b6a72'; ctx.fill(); rr(p.sx - 8, p.sy - 24, 16, 8, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(p.sx, p.sy - 3, 8, C.yellow);
     this.rays();
@@ -5987,7 +5994,7 @@ SIMS.push({
     const nar = narrow(), cw = nar ? 108 : 136, cx = nar ? W - cw - 8 : p.dx + 96, cy = p.dy - 112, ch = 84; ctx.strokeStyle = '#222b30'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(p.dx, p.dy - 74); ctx.bezierCurveTo(p.dx, p.dy - 100, cx - 30, cy + ch - 10, cx, cy + ch - 24); ctx.stroke();
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3; rr(cx, cy, cw, ch, 10); ctx.fillStyle = '#d9cfa8'; ctx.fill(); ctx.restore(); rr(cx + 9, cy + 9, cw - 18, 40, 6); ctx.fillStyle = '#10221a'; ctx.fill();
     txt(fmt(this.gaugeRate()), cx + cw - 18, cy + 30, {size:23, w:800, color:C.yellow, align:'right'}); txt('counts/min', cx + cw/2, cy + 66, {size:12, w:700, color:'#4a4330', align:'center'});
-    txt('Detector', p.dx - 22, p.dy - (nar ? 28 : 62), {size:12, w:700, color:C.muted, align:'right'}); txt('Source', p.sx + 32, p.sy - 3, {size:12, w:700, color:C.muted}); },
+    txt('Detector', p.dx - 22, p.dy - (nar ? 28 : 62), {size:12, w:700, color:'#eef4f6', align:'right'}); txt('Source', p.sx + 32, p.sy - 3, {size:12, w:700, color:'#eef4f6'}); },
   /* v20 (item 213): a patient on a scanner bed, the tracer travelling from the arm to a kidney, gamma rays out to the camera, and the image on screen */
   drawMed(g){ const p = this.medXY(g), bw = p.bw, bx = p.bx != null ? p.bx : p.tx - bw*.55, bt = p.bt;
     // the gamma camera on its stand, above the patient
@@ -5998,7 +6005,7 @@ SIMS.push({
     const gl = this.inj >= 1 ? 1 : this.an && this.an.k === 'inj' ? clamp((this.an.t - 1.2)/.8, 0, 1) : 0, kx = p.tx, ky = p.ty, P = uPatient(bx, bt, bw, kx, ky, gl, g.bench), ax0 = P.ax0, ax1 = P.ax1, ay = P.ay;
     // the syringe and the tracer moving up the arm to the kidney
     const a = this.an, inj = a && a.k === 'inj';
-    if(inj && a.t < 1.3){ const sxp = ax1 + 6, syp = ay + 18; ctx.save(); ctx.translate(sxp, syp); ctx.rotate(-.9); rr(0, -5, 40, 10, 2); ctx.fillStyle = '#eaf2f5'; ctx.fill(); ctx.fillStyle = rgba(C.yellow, .8); ctx.fillRect(12, -3, 24*(1 - clamp(a.t/.5, 0, 1)), 6); ctx.strokeStyle = '#aab'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-14, 0); ctx.stroke(); ctx.restore(); txt('Tracer injected', sxp + 20, syp + 18, {size:11, w:700, color:C.muted}); }
+    if(inj && a.t < 1.3){ const sxp = ax1 + 6, syp = ay + 18; ctx.save(); ctx.translate(sxp, syp); ctx.rotate(-.9); rr(0, -5, 40, 10, 2); ctx.fillStyle = '#eaf2f5'; ctx.fill(); ctx.fillStyle = rgba(C.yellow, .8); ctx.fillRect(12, -3, 24*(1 - clamp(a.t/.5, 0, 1)), 6); ctx.strokeStyle = '#aab'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-14, 0); ctx.stroke(); ctx.restore(); txt('Tracer injected', sxp + 20, syp + 18, {size:11, w:700, color:'#eef4f6'}); }
     if(inj && a.t > .4 && a.t < 1.6){ const u = clamp((a.t - .4)/1, 0, 1); const qx = u < .6 ? ax1 + (ax0 + 50 - ax1)*(u/.6)*.15 + (kx - ax1)*0 : 0;
       const pts = [[ax1, ay], [kx + 30, ay - 4], [kx + 8, ky + 4]]; const s1 = Math.min(1, u*1.6), s2 = clamp((u - .62)/.38, 0, 1); const x = s2 > 0 ? pts[1][0] + (pts[2][0] - pts[1][0])*s2 : pts[0][0] + (pts[1][0] - pts[0][0])*s1, y = s2 > 0 ? pts[1][1] + (pts[2][1] - pts[1][1])*s2 : pts[0][1] + (pts[1][1] - pts[0][1])*s1;
       const rg = ctx.createRadialGradient(x, y, 1, x, y, 9); rg.addColorStop(0, C.yellow); rg.addColorStop(1, rgba(C.yellow, 0)); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); }
@@ -6009,30 +6016,30 @@ SIMS.push({
     ctx.fillStyle = '#56616a'; ctx.fillRect(sx + sw/2 - 4, sy + sh, 8, 18); rr(sx - 6, sy - 6, sw + 12, sh + 12, 8); ctx.fillStyle = '#3a4a52'; ctx.fill(); rr(sx, sy, sw, sh, 4); ctx.fillStyle = '#060c0f'; ctx.fill();
     ctx.save(); ctx.beginPath(); rr(sx, sy, sw, sh, 4); ctx.clip(); ctx.strokeStyle = 'rgba(159,195,208,.3)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(sx + sw/2, sy + sh*.62, 26, 40, 0, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(sx + sw/2, sy + 12, 10, 0, 7); ctx.stroke();
     if(out > 0) for(const dx of [-12, 12]){ const rg = ctx.createRadialGradient(sx + sw/2 + dx, sy + sh*.58, 1, sx + sw/2 + dx, sy + sh*.58, 4 + out*12); rg.addColorStop(0, rgba('#ffffff', Math.min(1, out*1.1))); rg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = rg; ctx.fillRect(sx, sy, sw, sh); }
-    ctx.restore(); txt('Screen', sx + sw/2, sy + sh + 28, {size:11, w:700, color:C.muted, align:'center'}); },
+    ctx.restore(); txt('Screen', sx + sw/2, sy + sh + 28, {size:11, w:700, color:'#eef4f6', align:'center'}); },
   /* v20 (item 214): two apples side by side, each with its own GM tube and counter */
   drawIrr(g){ const S = W/2, a = this.an;
-    for(const side of [0, 1]){ const ax = side*S + S*.27, ay = g.bench - 42, r = 30, tx = ax + 46, st = side ? this.aR : this.aL, live = side ? this.liveR : this.liveL;
+    for(const side of [0, 1]){ const r = narrow() ? 30 : clamp((g.bench - g.top)/9, 30, 46), ax = side*S + S*.27, ay = g.bench - r*1.4, top = narrow() ? g.top : Math.max(g.top, ay - r*6.4), tx = ax + r*1.55, st = side ? this.aR : this.aL, live = side ? this.liveR : this.liveL;
       if(side){ ctx.strokeStyle = 'rgba(159,195,208,.18)'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(S, g.top + 10); ctx.lineTo(S, g.bench - 8); ctx.stroke(); ctx.setLineDash([]); }
       ctx.beginPath(); ctx.ellipse(ax, g.bench - 9, 50, 8, 0, 0, 7); ctx.fillStyle = '#c9d1d6'; ctx.fill(); ctx.beginPath(); ctx.ellipse(ax, g.bench - 11, 40, 5, 0, 0, 7); ctx.fillStyle = '#e6eaec'; ctx.fill();
       const JA = jApple(ax, ay, r, side ? 0 : this.bugs/12); if(!JA) uApple(ax, ay, r);
       if(!side){ for(let i = 0; i < (JA ? 0 : this.bugs); i++){ const an = i*2.4 + .5, d = r*(.2 + .62*((i*7) % 5)/4); ctx.beginPath(); const bx2 = ax + Math.cos(an)*d, by2 = ay + Math.sin(an)*d*.8, ba = i*1.7; ctx.lineCap = 'round'; ctx.strokeStyle = '#0b2a3a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(bx2 - Math.cos(ba)*2.6, by2 - Math.sin(ba)*2.6); ctx.lineTo(bx2 + Math.cos(ba)*2.6, by2 + Math.sin(ba)*2.6); ctx.stroke(); ctx.strokeStyle = '#9fd8f7'; ctx.lineWidth = 2.6; ctx.stroke(); ctx.lineCap = 'butt'; } if(this.bugs > 0){ ctx.strokeStyle = 'rgba(234,242,245,.55)'; ctx.lineWidth = 1.2; if(ax - r - 70 < 0){ ctx.beginPath(); ctx.moveTo(ax - r*.45, ay - r*.3); ctx.lineTo(ax - r*.95, ay - r*.86); ctx.stroke(); txt('Bacteria', Math.max(36, ax - 38), narrow() ? ay - r*1.75 - 12 : ay - r*1.15, {size:12, w:700, color:'#dfe9ee', align:'center'}); } else { ctx.beginPath(); ctx.moveTo(ax - r*.5, ay + 4); ctx.lineTo(ax - r - 10, ay + 4); ctx.stroke(); txt('Bacteria', ax - r - 14, ay + 4, {size:12, w:700, color:'#dfe9ee', align:'right'}); } } }
-      else for(const s of this.specks){ const u = s.stuck ? 1 : a && a.k === 'cont' ? clamp((a.t - s.t)/.6, 0, 1) : 0; if(u <= 0) continue; const x0 = ax - 8, y0 = g.top + 46, x = x0 + (ax + s.dx*r*.8 - x0)*u, y = y0 + (ay + s.dy*r*.7 - y0)*u; dot(x, y, 3.4, C.yellow, '#6b5a00', 1); }
+      else for(const s of this.specks){ const u = s.stuck ? 1 : a && a.k === 'cont' ? clamp((a.t - s.t)/.6, 0, 1) : 0; if(u <= 0) continue; const x0 = ax - 8, y0 = top + 46, x = x0 + (ax + s.dx*r*.8 - x0)*u, y = y0 + (ay + s.dy*r*.7 - y0)*u; dot(x, y, 3.4, C.yellow, '#6b5a00', 1); }
       txt(side ? {fresh:'Fresh apple', cont:'Contaminated', washed:'Washed'}[st] : {fresh:'Fresh apple', irr:'Irradiated'}[st], ax, ay - r*(JA ? 1.75 : 1) - (JA ? 12 : 22) - (narrow() ? 22 : 0), {size:14, w:800, color:'#eaf2f5', align:'center'});
       // GM tube on a stand, window facing the apple, cable up to the counter
       ctx.fillStyle = '#6d7880'; ctx.fillRect(tx + 40, ay + 12, 6, g.bench - ay - 20); rr(tx + 28, g.bench - 10, 30, 8, 3); ctx.fill();
       const tg = ctx.createLinearGradient(0, ay - 13, 0, ay + 13); tg.addColorStop(0, '#e2e8ec'); tg.addColorStop(.5, '#a3afb6'); tg.addColorStop(1, '#66727a'); rr(tx, ay - 13, 86, 26, 7); ctx.fillStyle = tg; ctx.fill(); rr(tx - 4, ay - 15, 8, 30, 3); ctx.fillStyle = '#2b3338'; ctx.fill();
-      const cw = narrow() ? 86 : Math.min(140, S*.38), cx = Math.min(side*S + S - cw - (narrow() ? 3 : 12), tx + 86 - cw*.2), cy = g.top + 22, ch = 92;
+      const cw = narrow() ? 86 : Math.min(140, S*.38), cx = Math.min(side*S + S - cw - (narrow() ? 3 : 12), tx + 86 - cw*.2), cy = top + 22, ch = 92;
       ctx.strokeStyle = '#222b30'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(tx + 86, ay); ctx.bezierCurveTo(tx + 120, ay, cx + cw*.6, ay - 10, cx + cw*.6, cy + ch); ctx.stroke();
       ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3; rr(cx, cy, cw, ch, 10); ctx.fillStyle = '#d9cfa8'; ctx.fill(); ctx.restore();
       rr(cx + 9, cy + 10, cw - 18, 42, 6); ctx.fillStyle = '#10221a'; ctx.fill(); const busy = a && ((side && a.k === 'cont') || (!side && a.k === 'irr'));
       txt(busy ? '…' : fmt(live), cx + cw - 18, cy + 32, {size:24, w:800, color:C.yellow, align:'right'}); txt('counts/min', cx + cw/2, cy + 72, {size:12, w:700, color:'#4a4330', align:'center'});
       // the gamma source (left) or the dust (right) while the demo runs
-      if(!side && a && a.k === 'irr'){ const down = clamp(a.t/.6, 0, 1), up = clamp((a.t - 2.5)/.6, 0, 1), sy = g.top + 4 + (down - up)*30; ctx.globalAlpha = 1 - up*.9;
+      if(!side && a && a.k === 'irr'){ const down = clamp(a.t/.6, 0, 1), up = clamp((a.t - 2.5)/.6, 0, 1), sy = top + 4 + (down - up)*30; ctx.globalAlpha = 1 - up*.9;
         rr(ax - 30, sy, 60, 32, 6); ctx.fillStyle = '#56616a'; ctx.fill(); trefoil(ax, sy + 16, 8, C.yellow); txt('Gamma source', ax, sy + 44, {size:12, w:800, color:'#eaf2f5', align:'center'});
         if(a.t > .6 && a.t < 2.5){ ctx.strokeStyle = C.gamma; ctx.lineWidth = 2.4; const ph = a.t*12; for(const ox of [-20, -7, 6, 19]){ ctx.beginPath(); for(let q = 0; q <= g.bench - 22 - sy - 40; q += 3){ const yy = sy + 36 + q, xx = ax + ox + Math.sin(q/5 + ph)*3; q ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); } this.bugs = Math.max(0, Math.round(12*(1 - (a.t - .8)/1.4))); }
         ctx.globalAlpha = 1; }
-      if(side && a && a.k === 'cont'){ const tip = clamp(a.t/.4, 0, 1); ctx.save(); ctx.translate(ax - 8, g.top + 46); ctx.rotate(-.8*tip); rr(-24, -13, 48, 26, 6); ctx.fillStyle = '#56616a'; ctx.fill(); trefoil(0, 0, 7, C.yellow); ctx.restore(); txt('Radioactive dust', ax - 8, g.top + 74, {size:12, w:800, color:'#eaf2f5', align:'center'}); } } },
+      if(side && a && a.k === 'cont'){ const tip = clamp(a.t/.4, 0, 1); ctx.save(); ctx.translate(ax - 8, top + 46); ctx.rotate(-.8*tip); rr(-24, -13, 48, 26, 6); ctx.fillStyle = '#56616a'; ctx.fill(); trefoil(0, 0, 7, C.yellow); ctx.restore(); txt('Radioactive dust', ax - 8, top + 74, {size:12, w:800, color:'#eaf2f5', align:'center'}); } } },
   /* v20 (item 215): a slice through skin, with a GCSE animal cell in the living tissue */
   drawBody(g){ const p = this.bodyXY(g), inside = this.where === 'in', t0 = g.top, t1 = g.bench;
     // outside air | dead outer layer | living skin | tissue with cells
@@ -6047,7 +6054,7 @@ SIMS.push({
     lab(narrow() ? 'Dead layer' : 'Dead outer layer', dx + 4, t1 - 30, dx - 22, t1 - 18, 'right'); lab('Living skin', p.skin + 9, t0 + 34, dx - 22, t0 + 22, 'right');
     // the source: outside the body, or swallowed and sitting in the tissue
     const sx = p.sx, sy = p.sy; rr(sx - 24, sy - 18, 34, 36, 6); ctx.fillStyle = '#5b6a72'; ctx.fill(); rr(sx + 6, sy - 7, 6, 14, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(sx - 7, sy, 8, C.yellow);
-    inside ? pill('Swallowed source', sx - 7, sy + 34, {size:12, align:'center'}) : txt('Source', sx - 7, sy + 32, {size:12, w:700, color:C.muted, align:'center'});
+    inside ? pill('Swallowed source', sx - 7, sy + 34, {size:12, align:'center'}) : txt('Source', sx - 7, sy + 32, {size:12, w:700, color:'#eef4f6', align:'center'});
     ctx.save(); ctx.beginPath(); ctx.rect(0, t0, W, t1 - t0); ctx.clip(); this.rays(); ctx.restore();
     for(const o of this.ions){ ctx.globalAlpha = Math.max(0, 1 - o.t/1.6); txt('+', o.x, o.y, {size:12, w:900, color:'#ffe08a', align:'center'}); } ctx.globalAlpha = 1;
     if(this.fired && dmg > .2) pill(dmg > .7 ? 'DNA badly damaged' : 'DNA damaged', p.cx, p.cy + (nar ? p.R + 64 : p.R*.86 + 22), {align:'center', size:13, w:800, border:C.orange}); },
@@ -6071,7 +6078,7 @@ SIMS.push({
     const nar = narrow(), cx = nar ? W - 66 : g.cx + 170, cy = g.top + (nar ? 48 : 70), u = job ? this.an.t/this.an.dur : 0; dot(cx, cy, 34, '#f6f2e2', '#3a3a3a', 2); ctx.strokeStyle = '#333'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy); const ha = -Math.PI/2 + u*Math.PI*2*(this.tmin/10); ctx.lineTo(cx + Math.cos(ha)*24, cy + Math.sin(ha)*24); ctx.stroke(); txt(`${this.tmin} min`, cx, cy + 50, {size:13, w:800, color:'#eaf2f5', align:'center'});
     // the dose bar
     const bx = nar ? W - 128 : g.cx + 100, by = nar ? g.top + 146 : g.bench - 60, bw = nar ? 116 : Math.min(220, W - bx - 30), val = job ? this.doseNow()*u : this.dose; rr(bx, by, bw, 18, 9); ctx.fillStyle = '#223843'; ctx.fill(); if(val > 0){ rr(bx, by, Math.max(6, bw*Math.min(1, val/360)), 18, 9); ctx.fillStyle = C.orange; ctx.fill(); }
-    txt('Dose received', bx, by - 12, {size:12, w:700, color:C.muted}); },
+    txt('Dose received', bx, by - 12, {size:12, w:700, color:'#eef4f6'}); },
   drawWaste(g){ const nar = narrow(), gy = g.top + (nar ? 236 : 46), x0 = nar ? 12 : 30, x1 = W - x0, w = WASTE[this.wk], high = this.wk === 'high';
     const JW = high && jWaste(g, x0, this.wasteLeft()); if(!JW){
     // ground layers
@@ -6081,14 +6088,14 @@ SIMS.push({
     ctx.fillStyle = '#161d21'; ctx.fillRect(x0 + 77, gy, 16, depth - gy + 8); ctx.fillRect(x0 + 77, depth - 8, sx - 62 - x0 - 77, 16); ctx.strokeStyle = '#8b979e'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0 + 77, gy); ctx.lineTo(x0 + 77, depth + 8); ctx.lineTo(sx - 62, depth + 8); ctx.moveTo(x0 + 93, gy); ctx.lineTo(x0 + 93, depth - 8); ctx.lineTo(sx - 62, depth - 8); ctx.stroke(); rr(x0 + 79, gy + (depth - gy)*.45, 12, 16, 2); ctx.fillStyle = '#c9d3d8'; ctx.fill(); ctx.strokeStyle = '#c9d3d8'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0 + 85, gy); ctx.lineTo(x0 + 85, gy + (depth - gy)*.45); ctx.stroke(); txt('Shaft', x0 + 100, gy + (depth - gy)*.45 + 8, {size:11.5, w:700, color:'#dfe9ee'}); txt(high ? 'Waste canisters' : 'Waste drums', sx + 11, high ? depth - 46 : depth + 36, {size:11.5, w:700, color:'#dfe9ee', align:'center'});
     for(let i = 0; i < 4; i++){ const cx = sx - 40 + i*34; if(!i){ rr(sx - 62, depth - 34, 34*4 + 12, 52, 8); ctx.fillStyle = 'rgba(8,14,17,.55)'; ctx.fill(); } const dj = bImg('j61a'); if(dj){ ctx.drawImage(dj, cx - 15, depth - 30, 30, 30*dj.naturalHeight/dj.naturalWidth); bGlow(cx, depth - 6, 18, C.yellow, .1 + .45*this.wasteLeft()); continue; } const cg = ctx.createLinearGradient(cx - 13, 0, cx + 13, 0); cg.addColorStop(0, high ? '#c3ccd1' : '#e6cf7a'); cg.addColorStop(1, high ? '#6d7880' : '#9a7f2e'); rr(cx - 13, depth - 28, 26, 40, 5); ctx.fillStyle = cg; ctx.fill(); ctx.strokeStyle = '#2b353b'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx - 13, depth - 16); ctx.lineTo(cx + 13, depth - 16); ctx.moveTo(cx - 13, depth); ctx.lineTo(cx + 13, depth); ctx.stroke(); const l = this.wasteLeft(); ctx.globalAlpha = .25 + .75*l; trefoil(cx, depth - 8, 6, C.yellow); ctx.globalAlpha = 1; }
     txt(high ? 'Sealed in glass and steel, deep underground' : 'Sealed in drums, buried near the surface', nar ? x0 : x0 + 145, nar ? g.top + 12 : gy - 26, {size:12, w:700, color:'#eaf2f5'});
-    txt(high ? 'Hundreds of metres down, in stable rock' : 'Low-level waste, such as gloves and coats', nar ? x0 : x0 + 145, nar ? g.top + 30 : gy - 10, {size:11, w:700, color:C.muted});
+    txt(high ? 'Hundreds of metres down, in stable rock' : 'Low-level waste, such as gloves and coats', nar ? x0 : x0 + 145, nar ? g.top + 30 : gy - 10, {size:11, w:700, color:'#eef4f6'});
     }
     // the activity graph
     const gx = nar ? 30 : W - 250, gyy = g.top + 84, gw = nar ? W - 60 : 210, gh = 80; rr(gx - 10, gyy - 30, gw + 20, gh + 52, 8); ctx.fillStyle = 'rgba(11,20,24,.85)'; ctx.fill();
-    txt('Activity', gx, gyy - 16, {size:11, w:700, color:C.muted}); ctx.strokeStyle = '#8fabb6'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(gx, gyy); ctx.lineTo(gx, gyy + gh); ctx.lineTo(gx + gw, gyy + gh); ctx.stroke();
+    txt('Activity', gx, gyy - 16, {size:11, w:700, color:'#eef4f6'}); ctx.strokeStyle = '#8fabb6'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(gx, gyy); ctx.lineTo(gx, gyy + gh); ctx.lineTo(gx + gw, gyy + gh); ctx.stroke();
     ctx.strokeStyle = C.yellow; ctx.lineWidth = 2.5; ctx.beginPath(); for(let i = 0; i <= 100; i++){ const yr = i*1000, y = gyy + gh - gh*Math.pow(.5, yr/w.hl); i ? ctx.lineTo(gx + i*gw/100, y) : ctx.moveTo(gx, y); } ctx.stroke();
     const mx = gx + gw*this.yr/100000; ctx.strokeStyle = C.sky; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mx, gyy); ctx.lineTo(mx, gyy + gh); ctx.stroke();
-    txt('0', gx, gyy + gh + 12, {size:10, w:700, color:C.muted, align:'center'}); txt('100,000 years', gx + gw, gyy + gh + 12, {size:10, w:700, color:C.muted, align:'right'}); },
+    txt('0', gx, gyy + gh + 12, {size:10, w:700, color:'#eef4f6', align:'center'}); txt('100,000 years', gx + gw, gyy + gh + 12, {size:10, w:700, color:'#eef4f6', align:'right'}); },
   drawFocus(g){ focusBoxes(false); },
   /* ---- info cards ---- */
   CARDS:['Smoke alarms','Thickness checks','Tracers','Irradiated or contaminated','Sterilising','Dangers to the body','Staying safe','Film badges','Radioactive waste','Radiotherapy'],
@@ -8493,12 +8500,13 @@ for(const sim in COMIC){ const d = BEY[sim]; if(!d) continue; const old = d.page
   const br = beyRender; beyRender = function(full){ br(full); const p = beyPage(); if(!p.h) $('#beyH').textContent = beyS.d.title; $('#beyH').classList.add('comic'); $('#beyT').style.display = p.comic ? 'none' : ''; }; }
 </script>
 <script src="radioactivity/nine-questions.js"></script>
-<script src="radioactivity/detect.js"></script>
+<script src="radioactivity/particles.js"></script>
+<script src="radioactivity/places.js"></script>
 <script src="radioactivity/nine.js"></script>
 <script>
 "use strict";
 /* ----- start ----- */
-const ORDER = ['atom','geiger','equation','detect','decay','uses','fission','chain','fusion']; SIMS.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+const ORDER = ['atom','geiger','equation','decay','uses','fission','chain','fusion']; SIMS.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 function boot(){
   const snd = store('sound'); app.sound = snd == null ? true : !!snd; app.dbl = !!store('dbl'); renderTop();
   const id = store('sim'), list = visibleSims();
@@ -8509,7 +8517,7 @@ function boot(){
 Promise.race([jPreload(), new Promise(r => setTimeout(r, 4000))]).then(boot, boot).then(cosmosLinks);
 /* Cosmos: open at a section and mode from a star page, e.g. radioactivity-lab.html#sim=geiger&mode=learn&from=S52 */
 function cosmosLinks(){
-  const go = () => { const h = new URLSearchParams(location.hash.slice(1)), sim = visibleSims().find(x => x.id === h.get('sim')), mode = h.get('mode'), from = h.get('from');
+  const go = () => { const h = new URLSearchParams(location.hash.slice(1)), sim = visibleSims().find(x => x.id === (h.get('sim') === 'detect' ? 'geiger' : h.get('sim'))), mode = h.get('mode'), from = window.LK_STAR ? LK_STAR(h.get('from')) : h.get('from');
     if(sim && sim !== app.sim) selectSim(sim);
     if(sim && mode && mode !== app.mode){ const b = document.querySelector('#modeSeg [data-mode="' + mode + '"]'); if(b) b.click(); }
     const st = (window.LK_STARS_ALL || window.LK_STARS || []).find(x => x.id === from), bk = $('#backStar');

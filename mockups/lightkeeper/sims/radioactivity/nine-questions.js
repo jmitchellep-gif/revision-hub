@@ -4,19 +4,20 @@
    Left out of the quizzes because they aren't in the stars' spec points:
      ions AS8 AS20 AS28 AS30 AE6 AE22 AE24 · coins and dice HS34 HS35 HS36 HE17 HE18 · power stations CS21 CS31 CS32 CS33 CS34 CS35 CE16 CE17
    Left out because they need the controls of a different simulation: DS19 DS20 DS21 DS22 DE14 DE15 CS30 CE15 */
+/* what each spec point is about, in a few words: the end of a quiz lists the ones that were missed */
+const NINE_POINT = {'7.2':'Protons, neutrons, electrons and isotopes', '7.3':'Atomic number and mass number', '7.4':'Unstable nuclei and random decay', '7.5':'What alpha, beta and gamma are', '7.6':'What stops each type of radiation', '7.7':'What decay does to the nucleus', '7.8':'Balancing nuclear equations',
+  '7.9':'Detecting radiation: film and the GM tube', '7.10':'Background radiation from Earth and space', '7.11':'Activity falls with time, in becquerels', '7.12':'What half-life means', '7.13':'Half-life calculations and graphs', '7.14':'Uses of radioactivity', '7.15':'Contamination and irradiation', '7.16':'Dangers of radiation and waste',
+  '7.17':'Fission, fusion and decay as energy sources', '7.18':'Fission of uranium-235', '7.19':'What fission gives out', '7.20':'Chain reactions', '7.21':'Control rods and the moderator', '7.22':'Shielding around a reactor', '7.23':'Fission and fusion compared', '7.24':'Fusion makes a larger nucleus', '7.25':'Fusion in stars', '7.26':'Why fusion needs high temperature and pressure'};
 const NINE_QUIZ = {
   atom:{
     std:{'7.2':'AS1 AS2 AS7 AS12 AS14 AS15 AS16 AS17 AS23 AS33', '7.3':'AS4 AS5 AS6 AS9 AS10 AS11 AS13 AS18 AS21 AS22 AS24 AS26 AS27 AS29 AS31 AS32'},
     easy:{'7.2':'AE1 AE2 AE10 AE12 AE13 AE14 AE15 AE18 AE27 AE28 AE29 AE30 AE32', '7.3':'AE4 AE5 AE7 AE8 AE9 AE11 AE17 AE19 AE20 AE21 AE23 AE25 AE26 AE31 AE33 AE34'}},
   geiger:{
-    std:{'7.4':'AS25 HS9', '7.5':'DS10 DS23 DS24 DS25 DS27 DS34 DS35 DS36 PS17 PS27 PS28 PS29 PS31', '7.6':'PS1 PS2 PS3 PS4 PS5 PS9 PS11 PS12 PS13 PS14 PS19 PS21 PS24 PS25 PS26 PS30 PS18 PS22'},
-    easy:{'7.4':'AE35 HE10', '7.5':'DE16 DE20 DE21 DE22 DE23 DE28 PE17 PE20 PE24 PE27', '7.6':'PE1 PE2 PE3 PE7 PE8 PE9 PE10 PE14 PE15 PE16 PE21 PE25 PE26 PE12'}},
+    std:{'7.4':'AS25 HS9', '7.5':'DS10 DS23 DS24 DS25 DS27 DS34 DS35 DS36 PS17 PS27 PS28 PS29 PS31', '7.6':'PS1 PS2 PS3 PS4 PS5 PS9 PS11 PS12 PS13 PS14 PS19 PS21 PS24 PS25 PS26 PS30 PS18 PS22', '7.9':'PS33 US24 US25', '7.10':'PS6 PS7 PS10 PS15 PS16 PS20 PS32'},
+    easy:{'7.4':'AE35 HE10', '7.5':'DE16 DE20 DE21 DE22 DE23 DE28 PE17 PE20 PE24 PE27', '7.6':'PE1 PE2 PE3 PE7 PE8 PE9 PE10 PE14 PE15 PE16 PE21 PE25 PE26 PE12', '7.9':'PE19', '7.10':'PE4 PE5 PE6 PE11 PE13 PE18 PE22 PE28'}},
   equation:{
     std:{'7.7':'DS1 DS2 DS3 DS4 DS5 DS11 DS12 DS13 DS15 DS16 DS17 DS18 DS26 DS30 DS33', '7.8':'DS6 DS7 DS8 DS9 DS14'},
     easy:{'7.7':'DE1 DE2 DE3 DE4 DE5 DE9 DE10 DE12 DE13 DE19 DE24 DE25 DE26 DE27 DE29', '7.8':'DE6 DE7 DE8 DE17'}},
-  detect:{
-    std:{'7.9':'PS33 US24 US25', '7.10':'PS6 PS7 PS10 PS15 PS16 PS20 PS32'},
-    easy:{'7.9':'PE19', '7.10':'PE4 PE5 PE6 PE11 PE13 PE18 PE22 PE28'}},
   decay:{
     std:{'7.11':'HS26 HS27 HS41 HS42', '7.12':'HS10 HS11 HS25 HS29', '7.13':'HS1 HS2 HS3 HS4 HS5 HS6 HS7 HS8 HS13 HS14 HS15 HS16 HS17 HS18 HS19 HS20 HS21 HS22 HS23 HS24 HS28 HS30 HS31 HS32 HS33 HS37 HS38 HS39 HS40'},
     easy:{'7.11':'HE4 HE7', '7.12':'HE5 HE6 HE22', '7.13':'HE1 HE2 HE3 HE8 HE11 HE12 HE13 HE14 HE15 HE16 HE19 HE20 HE21 HE23 HE24 HE25 HE26 HE27 HE28 HE30 HE31'}},
@@ -37,7 +38,7 @@ const NINE_QUIZ = {
 /* Near-copies that now sit in the same quiz: a round takes at most one from each set (added to QSET) */
 const NINE_SAME = [['FS13', 'CS7', 'CS28'], ['FS20', 'CS14', 'FS26'], ['FS19', 'CS8'], ['CS10', 'CS36'], ['CS24', 'CS29', 'CS37'], ['FE7', 'CE8', 'FE11'], ['CE14', 'CE19'], ['CE11', 'CE12'],
   ['DS29', 'CS23', 'US27'], ['DS28', 'US17', 'US18'], ['PS27', 'DS36'], ['PS31', 'DS27'], ['PE17', 'PE20', 'DE16'], ['DS10', 'DS34', 'DS35'], ['DE22', 'DE23', 'DE28'],
-  ['CSN1', 'CSN2'], ['GSN2', 'GSN3'], ['GSN8', 'GEN6'], ['GEN1', 'GEN3'], ['CEN1', 'CEN2'], ['CS25', 'CS26'], ['NSN1', 'FS28']];
+  ['CSN1', 'CSN2'], ['GSN2', 'GSN3'], ['AS25', 'GSN10'], ['HS9', 'GSN12'], ['AE35', 'GEN7'], ['HE10', 'GEN10'], ['PS18', 'PS33'], ['GSN8', 'GEN6'], ['GEN1', 'GEN3'], ['CEN1', 'CEN2'], ['CS25', 'CS26'], ['NSN1', 'FS28']];
 
 /* The new questions. [code, spec point, level (1 easier, 2 medium, 3 harder), question] */
 const NINE_NEW = (() => {
@@ -72,7 +73,24 @@ const NINE_NEW = (() => {
   const helium = easy => board('Hydrogen-2 and hydrogen-3 fuse to make helium-4. How many neutrons are given out?', {type:'num', v:1, tol:0, unit:'', label:'Neutrons'},
     'Mass number before = 2 + 3 = 5. Neutrons = 5 − 4 = 1.', 'The mass numbers must add up to the same before and after.', figRepel);
   return [
-    /* Detection: 7.9 and 7.10 */
+    /* Penetration: 7.4 */
+    ['GSN10', '7.4', 2, () => board('Which part of an atom gives out beta radiation?', mcq(['The nucleus, when it is unstable', 'The outer electron shell', 'The space around the nucleus', 'The nucleus, when it is stable']),
+      'Alpha, beta and gamma all come from unstable nuclei. A beta particle is an electron, but it is made in the nucleus as it decays.', 'Which nuclei are radioactive?', () => boardBg('Beta radiation'))],
+    ['GSN11', '7.4', 2, () => board('Why are alpha, beta and gamma called <b>ionising</b> radiation?', mcq(['They knock electrons off atoms', 'They split the nuclei of atoms', 'They add protons to atoms', 'They make atoms radioactive']),
+      'Knocking an electron off an atom leaves an ion. This is what ionising means.', 'What is an ion?', () => boardBg('Ionising radiation'))],
+    ['GSN12', '7.4', 3, () => board('Tick everything that is true about radioactive decay.', ddTick([['It happens in unstable nuclei', 1], ['It is random', 1], ['It gets faster if the source is heated', 0], ['You can tell which nucleus is next', 0]]),
+      'Unstable nuclei decay at random. Nothing outside the nucleus, such as heating it, changes this.', 'There are two.', () => boardBg('Radioactive decay'))],
+    ['GSN13', '7.4', 2, () => { const a = ri(215, 235), b = a + ri(9, 17); return board(`The same source is counted twice, for one minute each time: ${a} counts, then ${b} counts. Nothing was moved. Why are the counts different?`, mcq(['Decay is random', 'The source gets stronger with time', 'The GM tube absorbs some counts', 'The source gains new nuclei']),
+      'Decay is random, so two counts of the same source are nearly always slightly different.', 'Can you tell when a nucleus will decay?', () => { const r = boardBg('Two counts'); figTable(r, ['Count', 'Counts in 1 minute'], [['1st', a], ['2nd', b]]); }); }],
+    ['GEN7', '7.4', 1, () => board('What gives out alpha, beta and gamma radiation?', mcq(['Unstable nuclei', 'Stable nuclei', 'Electron shells']),
+      'Unstable nuclei decay and give out alpha, beta or gamma radiation.', 'Which nuclei are radioactive?', () => boardBg('Alpha, beta and gamma'))],
+    ['GEN8', '7.4', 1, () => board('Tick the types of ionising radiation.', ddTick([['Alpha', 1], ['Beta', 1], ['Gamma', 1], ['Sound', 0], ['Visible light', 0]]),
+      'Alpha, beta and gamma knock electrons off atoms, so they are ionising. Sound and visible light do not.', 'There are three.', () => boardBg('Ionising radiation'))],
+    ['GEN9', '7.4', 2, () => board('What does ionising radiation do to atoms?', mcq(['Knocks electrons off them', 'Adds protons to them', 'Makes them radioactive']),
+      'Knocking an electron off an atom leaves an ion. This is what ionising means.', 'What is an ion?', () => boardBg('Ionising radiation'))],
+    ['GEN10', '7.4', 2, () => { const a = ri(215, 235), b = a + ri(9, 17); return board(`The same source is counted twice: ${a} counts, then ${b} counts. Nothing was moved. Why are the counts different?`, mcq(['Decay is random', 'The source gets stronger with time', 'The source gains new nuclei']),
+      'Decay is random, so two counts of the same source are nearly always slightly different.', 'Can you tell when a nucleus will decay?', () => { const r = boardBg('Two counts'); figTable(r, ['Count', 'Counts in 1 minute'], [['1st', a], ['2nd', b]]); }); }],
+    /* Penetration: 7.9 and 7.10 */
     ['GSN1', '7.9', 2, () => board('Photographic film is wrapped in black paper before it is used to detect radiation. Why?', mcq(['So that light cannot darken the film', 'So that alpha radiation can reach the film', 'So that the film does not become radioactive', 'So that background radiation cannot reach it']),
       'Light darkens photographic film too. The black paper keeps the light out, so only radiation can darken the film.', 'What else can darken film?', () => { const r = boardBg('Photographic film'); figFilmBadge(r); })],
     ['GSN2', '7.9', 2, () => board('Radiation hits a piece of photographic film. What does the film show once it is developed?', mcq(['It is darker where the radiation hit it', 'It is lighter where the radiation hit it', 'It has a small hole where the radiation hit it', 'It gives out radiation where it was hit']),

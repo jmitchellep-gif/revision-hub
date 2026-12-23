@@ -1,0 +1,8 @@
+/* The website's own fixes to the look of the Radioactivity Lab (John, 23 Dec). Loads last, after core/text.css. */
+/* every word in a button keeps clear of its sides */
+@media (min-width:761px){.main{grid-template-columns:122px minmax(0,1fr) 316px}.rail .tile{padding-left:6px;padding-right:6px}}
+.ovbox .tiles .tile{padding-left:7px;padding-right:7px}
+.ovbox[data-box="b"] .tile::before,.ovbox .tiles.four .tile::before{display:none}
+/* nine or ten information cards make two rows, so their numbers fit */
+.why.info .ik:has(:nth-child(9)){display:grid;grid-template-columns:repeat(5,1fr)}.why.info .ikb{padding:0}
+.bartime .k,.bartime .v small{font-size:1rem;letter-spacing:.02em}
