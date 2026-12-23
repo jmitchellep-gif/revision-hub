@@ -145,7 +145,7 @@ function apply_(u, r) {
     u.learned.push({ id: String(r[1]), t: t, star: starNow_(String(r[5])) });
   } else if (what === 'Lost marks') {
     var said = u.lost[r[7]];
-    if (!said || !(said.t > t)) u.lost[r[7]] = { t: t, star: starNow_(String(r[5])), why: extra.why };
+    if (!said || !(said.t > t)) u.lost[r[7]] = { t: t, star: starNow_(String(r[5])), why: extra.why, by: r[10] === 'site' ? 'site' : 'student' };
   } else if (SKILL_KINDS.indexOf(what) >= 0) {
     var sk = { id: String(r[1]), t: t, star: String(r[6]), kind: what, part: String(r[7]), got: Number(r[8]), of: Number(r[9]), auto: true };
     if (extra.pass !== undefined) sk.pass = extra.pass;
@@ -373,7 +373,7 @@ function start_(s, u, exams, site, readOnly) {
   out.results = u.results;
   out.skills = u.skills || [];
   out.learned = u.learned;
-  out.lost = Object.keys(u.lost).map(function (k) { var x = u.lost[k]; return { part: k, star: x.star, why: x.why, t: x.t }; });
+  out.lost = Object.keys(u.lost).map(function (k) { var x = u.lost[k]; return { part: k, star: x.star, why: x.why, by: x.by, t: x.t }; });
   out.tests = Object.keys(u.tests).map(function (k) { var x = u.tests[k]; return { id: k, topic: x.topic, date: x.date, t: x.t, gone: x.gone }; });     // past ones too
   out.exams = exams;
   return out;
@@ -570,11 +570,11 @@ function row_(e, student, now) {
     row[4] = 'Lesson'; row[5] = on.id;
     return row;
   }
-  // why a student thinks they lost marks on an exam part. Its own row, because the mark is already saved; a changed mind adds another. The website doesn't send these until John says yes (live.js, KEEP_REASONS)
+  // why marks were lost on an exam part: worked out by the website where the answer shows it (John, 24 Dec), or chosen by the student. Its own row, because the mark is already saved; a changed mind adds another. The website doesn't send these until John says yes (live.js, KEEP_REASONS)
   if (e.type === 'lost') {
     var at = COSMOS_STARS.filter(function (s) { return s.id === starNow_(String(e.star)) && (!s.route || s.route === student.route); })[0];
     if (!at || !/^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(String(e.part)) || ['knowledge', 'application', 'technique', ''].indexOf(e.why) < 0) return null;      // '' = the student took it off
-    row[4] = 'Lost marks'; row[5] = at.id; row[7] = String(e.part); row[12] = JSON.stringify({ why: e.why });
+    row[4] = 'Lost marks'; row[5] = at.id; row[7] = String(e.part); row[10] = e.by === 'site' ? 'site' : 'student'; row[12] = JSON.stringify({ why: e.why });
     return row;
   }
   // a test or exam the student has coming up: its date and topic (0 = the whole course). Changing or removing one adds a row, so the old date stays in the log
