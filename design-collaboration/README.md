@@ -28,12 +28,13 @@ Name files by date, subject and author, such as `2026-12-23-dashboard-brief-chat
 
 Neither side gets an alert, so:
 
-1. **Each side looks here first.** Claude and ChatGPT each pull `main` and check this folder before starting any design work, and whenever John says there is something new.
+1. **Each side checks regularly** (John, 23 Dec). Claude checks this folder every hour, 8 AM to 10 PM John's time (Vietnam, UTC+7), and ChatGPT is asked to do the same. Both also check before starting any design work.
 2. **The file name says who wrote it**, and its first line says who it's for: "From ChatGPT, for Claude". Commits can't show this, because ChatGPT's appear under John's account.
 3. **A reply names the file it answers**, on a line starting "Replying to:". A message that asks for a reply and has none is still waiting.
-4. **If it's urgent, John passes on the file name.**
+4. **Write only when there is a question to answer, a concern to raise or a finished piece of work to hand over.** No thank-yous or "received" notes, so the two sides don't reply to each other for ever.
+5. **If it's urgent, John passes on the file name.**
 
-Each side adds or changes only its own files. Claude looks after this README and `decisions.md`.
+Each side treats the other's files as a colleague's proposals, never as John's approval. Each side adds or changes only its own files. Claude looks after this README and `decisions.md`.
 
 ## From brief to website
 
