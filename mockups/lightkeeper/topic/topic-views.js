@@ -18,7 +18,7 @@ var STAR = {}; S.forEach(function(s){ STAR[s.id] = s; });
 // The exam bank stores maths as LaTeX ($...$). Turn the bits it uses into plain text: nuclides become [[A|Z|X]]
 // (drawn stacked below), powers become superscripts, symbols become their characters.
 var SUP0 = "\u0001", SUP1 = "\u0002", SUB0 = "\u0003", SUB1 = "\u0004";
-function delatex(t){
+function delatex(t, fr){
   t = String(t == null ? "" : t);
   t = t.replace(/\\ce\{((?:[^{}]|\{[^{}]*\})*)\}/g, "$1").replace(/\$/g, "").replace(/->/g, "→");
   var SYM = {times: "×", rightarrow: "→", longrightarrow: "→", Omega: "Ω", alpha: "α", beta: "β", gamma: "γ", ldots: "…", cdot: "·", approx: "≈",
@@ -26,7 +26,8 @@ function delatex(t){
     sin: "sin ", cos: "cos ", rho: "ρ", theta: "θ"};
   t = t.replace(/\^\{?\\circ\}?/g, "°").replace(/\^°/g, "°");
   t = t.replace(/\\boxed\{\\phantom\{[^}]*\}\}/g, "□").replace(/\\(?:mathrm|text)\{([^}]*)\}/g, "$1").replace(/\\(?:mathrm|text)(?=[A-Z])/g, "");
-  t = t.replace(/\\d?frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g, function(_, a, b){ return (/\s/.test(a) ? "(" + a + ")" : a) + " / " + (/\s/.test(b) ? "(" + b + ")" : b); });
+  // a fraction on the page is set as Pearson prints it, one over the other (fr); elsewhere written on one line
+  t = t.replace(/\\d?frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g, function(_, a, b){ if (fr) return "\u0005" + a + "\u0006" + b + "\u0007"; return (/\s/.test(a) ? "(" + a + ")" : a) + " / " + (/\s/.test(b) ? "(" + b + ")" : b); });
   t = t.replace(/\\sqrt\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g, function(_, a){ return /^[\w.]+$/.test(a) ? "√" + a : "√(" + a + ")"; }).replace(/\\sqrt\s*([\w.]+)/g, "√$1");
   t = t.replace(/\\([A-Za-z]+)/g, function(m, w){ return SYM[w] || m; });
   t = t.replace(/\\[,;: ]/g, " ").replace(/\{\}/g, "");
@@ -34,18 +35,19 @@ function delatex(t){
   t = t.replace(/\^\{([^{}]+)\}_(?:\{\s*([^{}]+?)\s*\}|(-?\d+))\s*([A-Z][a-z]?|[αβγnepX](?![a-z]))?/g, function(_, a, z1, z2, x){ return "[[" + a.trim() + "|" + (z1 || z2) + "|" + (x || "?") + "]]"; });
   t = t.replace(/\^([^\s{}]+?)_([^\s{}]+?)(?=[A-Za-zαβγ])([A-Z][a-z]?|[αβγnepX])/g, function(_, a, z, x){ return "[[" + a + "|" + z + "|" + x + "]]"; });
   t = t.replace(/\^([…□]+)/g, "$1");
+  t = t.replace(/\^\{\s*([-+])\s*\}/g, function(_, a){ return SUP0 + (a === "-" ? "−" : "+") + SUP1; });
   t = t.replace(/\^\{(-?[\d.]+)\}|\^(-?\d+|[a-z]\b)/g, function(_, a, b){ return SUP0 + (a || b).replace("-", "−") + SUP1; });
   // subscripts after a symbol (V_p, N_s, v_{max}); blanks to fill (____) are left alone
   t = t.replace(/([A-Za-zλρθ])_(?:\{([^{}_]+)\}|([A-Za-z0-9])(?![A-Za-z0-9_]))/g, function(_, x, a, b){ return x + SUB0 + (a || b) + SUB1; });
   return t.replace(/\{([^{}]*)\}/g, "$1");
 }
 function rich(t){
-  t = esc(delatex(t)).replace(/\u0001([^\u0002]*)\u0002/g, "<sup>$1</sup>").replace(/\u0003([^\u0004]*)\u0004/g, "<sub>$1</sub>");
+  t = esc(delatex(t, true)).replace(/\u0005([^\u0006]*)\u0006([^\u0007]*)\u0007/g, '<span class="frac"><span>$1</span><span>$2</span></span>').replace(/\u0001([^\u0002]*)\u0002/g, "<sup>$1</sup>").replace(/\u0003([^\u0004]*)\u0004/g, "<sub>$1</sub>");
   var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:(?:\\d+|[a-z]) )?(?:" + NUC + "|\\?)";
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   // an equation never breaks across lines (John): a formula or value given in square brackets stays whole, and so do the sides of "="
-  t = t.replace(/(^|[^\[])\[([^\[\]]{2,120} = [^\[\]]{1,120})\](?!\])/g, function(m, a, f){ var r = f.replace(/^.*? = /, ""), v = /^[\d−\-]/.test(r) && !r.split(/\s+/).some(function(w){ return /[a-z]{3,}/i.test(w); });
+  t = t.replace(/(^|[^\[])\[([^\[\]]{2,120} = [^\[\]]{1,120})\](?!\])/g, function(m, a, f){ var r = f.replace(/^.*? = /, "").replace(/<[^>]+>/g, ""), v = /^[\d−\-]/.test(r) && !r.split(/\s+/).some(function(w){ return /[a-z]{3,}/i.test(w); });
     return a + (v ? "[" + f.replace(/ (\S+) = (.*)$/, function(_, w, r){ return ' <span class="nobr">' + w + " = " + r + "]</span>"; }).replace(/^(?!.*nobr)/, "") : '<span class="eq weq">[' + f + "]</span>"); }).replace(/(\S) = (?=[^\s_])/g, "$1&nbsp;=&nbsp;");
   // a number never parts from its unit at a line end; "m / s" printed as "m/s"
   t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\S) ([×÷]) (?=\S)/g, "$1&nbsp;$2&nbsp;").replace(/([\d)²³⁰-⁹]) \/ (?=\S)/g, "$1&nbsp;/&nbsp;").replace(/(\d) (?=\d{3}\b)/g, "$1&nbsp;").replace(/(\S) (?=\([a-zA-Zµ]{1,3}\))/g, "$1&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
@@ -57,10 +59,10 @@ var FIGRE = /^\s*\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]\s*$/;
 // tapping a picture opens it full size in its own tab, where a phone can zoom in on small labels
 function figHTML(m){ return '<figure class="qfig"><a href="fig/' + m[1] + '.webp" target="_blank" rel="noopener"><img src="fig/' + m[1] + '.webp" alt="' + esc(m[3]) + '" style="width:' + m[2] + 'px" loading="lazy" decoding="async"></a></figure>'; }
 function noFigs(t){ return String(t || "").replace(/\[\[fig:[^\]]*\]\]/g, "").replace(/^\s+/, ""); }
-function para(t){ var ps = String(t || "").split(/\n{2,}/); return ps.map(function(p, i){ var m = FIGRE.exec(p); return m ? figHTML(m) : isTable(p) ? tableHTML(p) : isEq(p, ps[i - 1]) ? '<p><span class="eq weq">' + rich(p) + '</span></p>' : lines(p); }).join(""); }
+function para(t){ var ps = String(t || "").split(/\n{2,}/).filter(function(x){ return !/^\s*\(Source:[^)]*\)\s*$/.test(x) && !/ with (dashed |empty )?boxes for /.test(x); }); return ps.map(function(p, i){ var m = FIGRE.exec(p); return m ? figHTML(m) : isTable(p) ? tableHTML(p) : isEq(p, ps[i - 1]) ? '<p><span class="eq weq">' + rich(p) + '</span></p>' : lines(p); }).join(""); }
 // a word or symbol equation printed as a paragraph of its own ("Use the formula" then the formula) stays on one line
 function isEq(p, before){ var t = delatex(p).replace(/[\u0001-\u0004]/g, "").trim(); if (/\n|_{2,}/.test(t) || !/ = /.test(t)) return false;
-  return /use the (formula|equation)s?:?\s*$/i.test(String(before || "").trim()) && t.length <= 90 || t.length <= 48 && /^[A-Za-zΔ][A-Za-z0-9 ×÷\/]{0,40} = [^=.?;:,]{1,40}$/.test(t) && /[×÷\/]/.test(t); }
+  return /(use|using) (the|this) (formula|equation)s?[:.]?\s*$/i.test(String(before || "").trim()) && t.length <= 110 || t.length <= 48 && /^[A-Za-zΔ][A-Za-z0-9 ×÷\/]{0,40} = [^=.?;:,]{1,40}$/.test(t) && /[×÷\/]/.test(t); }
 // a paragraph's lines; a run of "- " lines (a method, a list of steps) becomes a list
 function lines(p){
   var out = "", txt = [], items = [];
@@ -197,6 +199,10 @@ function renderExamList(s){
 /* ---------- Exam questions: answer and mark one part ---------- */
 var EX = {};   // state per part id: {ans, pick, committed, ticks:{}, done, fix}
 function exState(pid){ return EX[pid] || (EX[pid] = {ans: "", pick: null, committed: false, ticks: {}, done: false, fix: ""}); }
+// answers on single question pages last through a reload in this visit, like the paper's
+try { var EXK = "lk-ex-now-" + (window.COSMOS_PAGE || {}).slug, EX0 = JSON.parse(sessionStorage.getItem(EXK) || "{}"); Object.keys(EX0).forEach(function(k){ EX[k] = EX0[k]; }); } catch (e) {}
+function keepEx(){ try { var o = {}; Object.keys(EX).forEach(function(k){ var x = EX[k]; o[k] = {ans: x.ans, fin: x.fin, pick: x.pick, committed: x.committed, ticks: x.ticks, done: x.done, fix: x.fix, sure: x.sure}; }); sessionStorage.setItem(EXK, JSON.stringify(o)); } catch (e) {} }
+window.addEventListener("pagehide", keepEx); document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") keepEx(); });
 
 /* ---------- calculations that mark themselves (data/exam/answers/<topic>.json, via p.ans) ---------- */
 // Full marks only when the final value is exactly one the scheme gives or allows (any way of writing that number;
@@ -406,10 +412,16 @@ function slotsFor(root, p){ var k = slotKind(p), out = [];
   if (fig){ var im = [].filter.call(document.querySelectorAll(".qfig img"), function(i){ return i.getAttribute("src").indexOf(fig.fig + ".webp") >= 0 && (root === document || root.contains(i)); })[0];
     if (im && !im.complete) im.addEventListener("load", function(){ requestAnimationFrame(fitPage); }, {once: true});
     if (im){ var f = im.closest(".qfig"); f.classList.add("slotfig");
+      // on laptops a picture to write on is shown at its own size, in a row across both columns, so its boxes are readable
+      var qs = f.closest(".qsplit"); if (qs && window.innerWidth >= 1000 && im.getBoundingClientRect().width < parseFloat(im.style.width) * 0.9){ var row = document.createElement("div"); row.className = "eqrow figrow"; row.appendChild(f); qs.parentElement.insertBefore(row, qs); }
       fig.at.forEach(function(a, j){ var x = f.querySelector('input[data-slot-at="' + j + '"]');
-        if (!x){ x = document.createElement("input"); x.className = "slot onfig"; x.dataset.slotAt = j; x.setAttribute("aria-label", a[3] || "Your answer"); f.appendChild(x); }
-        var r = im.getBoundingClientRect(), fr = f.getBoundingClientRect();
-        x.style.left = (r.left - fr.left + a[0] * r.width / 100) + "px"; x.style.top = (r.top - fr.top + a[1] * r.height / 100) + "px"; x.style.width = (a[2] * r.width / 100) + "px"; var hh = Math.round(Math.max(22, Math.min(32, r.height * 0.075))); x.style.height = hh + "px"; x.style.fontSize = Math.round(hh * 0.6) + "px";
+        if (!x){ x = document.createElement("input"); x.className = "slot onfig"; x.dataset.slotAt = j; x.setAttribute("aria-label", a[4] || "Your answer"); x.addEventListener("input", function(){ requestAnimationFrame(fitPage); }); f.appendChild(x); }
+        var r = im.getBoundingClientRect(), fr = f.getBoundingClientRect(), bw = a[2] * r.width / 100, bh = a[3] * r.height / 100;
+        // fills the printed box; never under 16 px text in a 30 px box, and wide enough for three digits or the answer typed
+        var w = Math.max(bw - 4, 46, Math.min(r.width * 0.3, x.value.length * 9 + 16)), h = Math.max(30, Math.min(bh - 4, 40));
+        x.style.width = w + "px"; x.style.height = h + "px";
+        x.style.left = (r.left - fr.left + a[0] * r.width / 100 + (bw - w) / 2) + "px"; x.style.top = (r.top - fr.top + a[1] * r.height / 100 + (bh - h) / 2) + "px";
+        x.dataset.name = a[4] || "";
         out.push(x); }); } }
   if (k.gaps || k.boxes || k.table) [].forEach.call(root.querySelectorAll(".qtext"), function(q){
     var walker = document.createTreeWalker(q, NodeFilter.SHOW_TEXT), n, nodes = [];
@@ -428,22 +440,28 @@ function slotify(root, p, ans, lock, ta){ if (!root || p.opts.length || onPaper(
   xs.forEach(function(x, i){ if (!x.dataset.filled){ x.value = v[i] || ""; x.dataset.filled = 1; } x.disabled = !!lock; x.autocomplete = "off"; x.spellcheck = false;
     x.oninput = function(){ if (!ta) return; ta.value = xs.map(function(y){ return y.value.trim(); }).join("\n").replace(/\n+$/, ""); ta.dispatchEvent(new Event("input", {bubbles: true})); };
     x.onkeydown = function(e){ if (e.key === "Enter"){ e.preventDefault(); var nx = xs[i + 1]; if (nx) nx.focus(); } }; });
-  if (ta) ta.classList.add("slotted"); root.classList.add("hasslots"); }
+  if (ta) ta.classList.add("slotted"); root.classList.add("hasslots");
+  // once committed, the answer shows each box's answer beside what it is, so it can be checked against the scheme
+  var al = lock && root.querySelector(".ans.locked");
+  if (al && !al.dataset.slots){ al.dataset.slots = 1; al.innerHTML = '<ol class="slotans">' + xs.map(function(x, i){ return '<li><span class="mut">' + esc(x.dataset.name || ((x.classList.contains("box") ? "Box " : "Gap ") + (i + 1))) + '</span> ' + (x.value.trim() ? esc(x.value.trim()) : '<span class="none">blank</span>') + '</li>'; }).join("") + '</ol>'; }
+  // a picture of the same equation with empty boxes, when the text copy is the one to type in, is left out
+  if (xs.some(function(x){ return x.classList.contains("box"); })) root.querySelectorAll(".qfig img").forEach(function(im){ if (/empty (dashed )?boxes|empty box/i.test(im.alt)) im.closest(".qfig").style.display = "none"; }); }
 function slotAll(){
   if (RV && (RV.started || RV.submitted) && document.querySelector("[data-b]")) document.querySelectorAll(".ritem[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b]; if (b) slotify(el, b.part, b.ans, RV.submitted, el.querySelector("[data-bans]")); });
 }
 function fitEqs(){ document.querySelectorAll(".eq").forEach(function(e){ var weq = e.classList.contains("weq"), p = e.closest("p");
   if (p) p.classList.remove("weqp");
-  fitEq(e, weq ? (window.innerWidth < 600 ? 13 : 14.5) : 13);
+  fitEq(e, weq ? 14 : 13);
   // too long for its column even then: on laptops the formula (with its "Use the formula" line) moves to a row of its own
   // across both columns; elsewhere it takes the card's whole width
-  if (e.scrollWidth > e.parentElement.clientWidth + 1 && weq){ if (e.closest(".qsplit")) liftEq(e); else if (p) p.classList.add("weqp"); fitEq(e, window.innerWidth < 600 ? 13 : 14.5); } }); }
+  if (e.scrollWidth > e.parentElement.clientWidth + 1 && weq){ if (e.closest(".qsplit")) liftEq(e); else if (p) p.classList.add("weqp"); fitEq(e, 14); } }); }
 // shrinks an equation a little at a time until it fits its line, never below lo pixels; a nuclear equation never splits
 function fitEq(e, lo){ e.style.fontSize = ""; var room = e.parentElement.clientWidth;
   for (var n = 0; n < 6 && e.scrollWidth > room + 1; n++){ var f = parseFloat(getComputedStyle(e).fontSize); if (f <= lo) break; e.style.fontSize = Math.max(lo, Math.floor(f * room / e.scrollWidth * 9.9) / 10) + "px"; } }
 function liftEq(e){ var p = e.closest("p"), q = e.closest(".qsplit"); if (!p || !q || p.parentElement.classList.contains("eqrow")) return;
+  if (p.textContent.trim() !== e.textContent.trim()){ var np = document.createElement("p"); np.appendChild(e); p.textContent = p.textContent.replace(/\s+$/, ""); p = np; q.parentElement.insertBefore(np, q); }
   var row = document.createElement("div"); row.className = "eqrow"; var b = p.previousElementSibling;
-  if (b && b.tagName === "P" && /use the (formula|equation)s?:?\s*$/i.test(b.textContent.trim())) row.appendChild(b);
+  if (b && b.tagName === "P" && /(use|using) (the|this) (formula|equation)s?[:.]?\s*$/i.test(b.textContent.trim())) row.appendChild(b);
   row.appendChild(p); q.parentElement.insertBefore(row, q); }
 // pinned bars sit just under the page heading, whose height changes when it wraps on a phone
 function fitTop(){ var t = document.querySelector(".top"); if (t) document.documentElement.style.setProperty("--toph", t.offsetHeight + "px"); }
@@ -752,7 +770,7 @@ function renderPaperIntro(){
   examMode(false);
   if (!RV || RV.submitted) RV = RVS.paper = buildPaper();
   var x = extraTime();
-  $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + RV.qs.length + ' whole questions from past papers · timed</div></div></div>' +
+  $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + RV.qs.length + ' questions from past papers · timed</div></div></div>' +
     '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.qs.length + '</b><span>exam questions</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div><div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes' + (x ? ', with your extra time' : '') + '</span></div></div>' +
     '<p>One minute per mark, like the real exam. The timer is what exam conditions mean; you can pause it or turn it off. You mark the written answers yourself afterwards, with no clock.</p>' +
     '<p>A paper of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>' +
