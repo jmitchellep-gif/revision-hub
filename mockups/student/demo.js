@@ -6,8 +6,8 @@ window.StudentDemo = (function () {
   var WHO = {
     chloe: { name: 'Chloe', label: 'A normal 20 minutes', target: 6, old: 'discovering' },
     sam: { name: 'Sam', label: 'First visit', target: null, old: 'new' },
-    leo: { name: 'Leo', label: 'Back after a week', target: 7, old: 'halfway' },
-    maya: { name: 'Maya', label: 'Night before a test', target: 7, old: 'ready' }
+    leo: { name: 'Leo', label: 'Back after a week', target: 7, old: 'halfway', launched: true },
+    maya: { name: 'Maya', label: 'Night before a test', target: 7, old: 'ready', launched: true }
   };
   /* For each topic: stages out along its stars (0 not started, 1 tried, 2 igniting, 3 main-sequence, F main-sequence and fading),
      exam questions as [% , marks on each star], the teacher's test as [%, days ago], and ratings (0 = not rated) */

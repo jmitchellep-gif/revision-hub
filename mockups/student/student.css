@@ -240,3 +240,7 @@ ul.big div{display:flex;align-items:center;gap:18px;min-height:76px;padding:8px 
 .later{display:none!important}
 .card .fbw{display:grid;grid-template-columns:fit-content(42%) auto minmax(0,1fr)}
 .card .lines{grid-template-columns:auto fit-content(38%) auto minmax(0,1fr) 38px}.card .ln{line-height:23px}.card .ans{gap:10px;padding-right:10px;font-size:18px}.card .stem .eq{white-space:normal}.card .ans .mk{width:24px}.card .ans .eq,.card .ln .eq,.card .ln .lhs *{white-space:normal}.card .ans .mk .ic{width:24px;height:24px}.card .ln .nw,.card .ans .nw,.card .ans .eqn{white-space:normal}}
+
+/* the galaxy: the night-sky page fills the screen under the menu */
+.gal iframe{display:block;width:100%;height:calc(100dvh - var(--bar));border:0;background:var(--night-bg)}
+.ch .quiet{margin:2px 0 -6px -14px;font-size:17px;min-height:44px}
