@@ -277,16 +277,16 @@ test('real Sheets: ways of saying inactive, surname first, marks that are not nu
   const h = F.sheet('ExamMarks').rows[0], w = h[3]; h[3] = 'Marks'; assert.throws(() => g.setupCosmos(), /ExamMarks: Mark/); h[3] = w;
 });
 test('answers: options and numbers kept in the Sheet, nothing in words, and never sent back to a student or a teacher', () => {
-  const x = { id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 1, of: 6, auto: true, asked: [['S1-01', 1, 'zq mass number'], ['S1-03#2', 0, 7], ['S1-04', 0, 'zq ' + 'long '.repeat(50)], ['S1-05', 1, { a: 1 }], ['S1-06', 0, '0.25 zq/s²'], ['<b>', 1], 'x', null] };
-  const y = { ...x, id: id(), kind: 'Exam question', part: 'IG-Q1a', asked: undefined, ans: 'zq 4.2 m/s' };
-  const z = { ...x, id: id(), kind: 'Topic review', part: 'Paper RAD-1 timed', asked: undefined, got: 3, of: 5, parts: [['2020-Jan-2P-7ai', 1, 2, 'zq 1'], ['2021-Jun-1P-3b', 2, 3], ['x', 3, 2], ['<b>', 1, 1]] };
+  const x = { id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 1, of: 6, auto: true, asked: [['S1-01', 1, 'ZQ mass number'], ['S1-03#2', 0, 7], ['S1-04', 0, 'ZQ ' + 'long '.repeat(50)], ['S1-05', 1, { a: 1 }], ['S1-06', 0, '0.25 ZQ/s²'], ['<b>', 1], 'x', null] };
+  const y = { ...x, id: id(), kind: 'Exam question', part: 'IG-Q1a', asked: undefined, ans: 'ZQ 4.2 m/s' };
+  const z = { ...x, id: id(), kind: 'Topic review', part: 'Paper RAD-1 timed', asked: undefined, got: 3, of: 5, parts: [['2020-Jan-2P-7ai', 1, 2, 'ZQ 1'], ['2021-Jun-1P-3b', 2, 3], ['x', 3, 2], ['<b>', 1, 1]] };
   F.as(A); assert.deepEqual(J(save([x, y, z], null)).refused, []);
   const kept = [x, y, z].map(e => JSON.parse(F.sheet('CosmosLog').rows.find(r => r[1] === e.id)[12]));
-  assert.deepEqual(kept[0].asked, [['S1-01', 1], ['S1-03#2', 0, '7'], ['S1-04', 0], ['S1-05', 1], ['S1-06', 0, '0.25 zq/s²']]);
-  assert.equal(kept[1].ans, 'zq 4.2 m/s'); assert.deepEqual(kept[2].parts, [['2020-Jan-2P-7ai', 1, 2, 'zq 1'], ['2021-Jun-1P-3b', 2, 3]]);
+  assert.deepEqual(kept[0].asked, [['S1-01', 1], ['S1-03#2', 0, '7'], ['S1-04', 0], ['S1-05', 1], ['S1-06', 0, '0.25 ZQ/s²']]);
+  assert.equal(kept[1].ans, 'ZQ 4.2 m/s'); assert.deepEqual(kept[2].parts, [['2020-Jan-2P-7ai', 1, 2, 'ZQ 1'], ['2021-Jun-1P-3b', 2, 3]]);
   for (const quick of [true, false]) { if (!quick) F.dropCache(); const d = J(g.api_start(null)), f = e => d.results.find(r => r.id === e.id);
-    assert.deepEqual(f(x).asked, [['S1-01', 1], ['S1-03#2', 0], ['S1-04', 0], ['S1-05', 1], ['S1-06', 0]]); assert.deepEqual(f(z).parts, [['2020-Jan-2P-7ai', 1, 2], ['2021-Jun-1P-3b', 2, 3]]); assert.ok(!JSON.stringify(d).includes('zq')); }
-  F.as('teacher@example.test'); for (const seen of [g.api_class(''), g.api_student(A), g.api_start(A)]) assert.ok(!JSON.stringify(seen).includes('zq')); F.as(A);
+    assert.deepEqual(f(x).asked, [['S1-01', 1], ['S1-03#2', 0], ['S1-04', 0], ['S1-05', 1], ['S1-06', 0]]); assert.deepEqual(f(z).parts, [['2020-Jan-2P-7ai', 1, 2], ['2021-Jun-1P-3b', 2, 3]]); assert.ok(!JSON.stringify(d).includes('ZQ')); }
+  F.as('teacher@example.test'); for (const seen of [g.api_class(''), g.api_student(A), g.api_start(A)]) assert.ok(!JSON.stringify(seen).includes('ZQ')); F.as(A);
 });
 test('saves that arrive together are written as one group, each once, and every copy stays right', () => {
   const rows = () => F.sheet('CosmosLog').rows, mk = (star, got) => ({ id: id(), t: Date.now(), type: 'result', star, kind: 'Star check', got, of: 10, auto: true }), people = J(g.students_()).map(s => s.email).slice(0, 12);
