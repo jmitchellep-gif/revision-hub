@@ -628,7 +628,7 @@ function renderReviewResults(){
 // how the clock went, in one line: "Took 31:20 of 45:00", plus "paused", "timer off" or "4:10 over time"
 function timeLine(){
   var t = "Took " + fmt(RV.took) + " of " + fmt(reviewSecs()), x = [];
-  if (RV.everOff) x.push("timer off for part of it"); else if (RV.everPaused) x.push("paused");
+  if (RV.everOff) x.push("untimed"); else if (RV.everPaused) x.push("paused");
   if (RV.over && !RV.everOff) x.push(RV.took > reviewSecs() ? fmt(RV.took - reviewSecs()) + " over time" : "over time");
   return t + (x.length ? " · " + x.join(" · ") : "");
 }
@@ -708,7 +708,7 @@ function gradeFor(got, of){ var g = gradeTable(), m = gradeMarks(of); if (!g) re
 function selfMarked(){ return RV.B.filter(function(b){ return !b.part.opts.length && !b.auto; }).length; }
 function gradeWhy(){
   var g = gradeTable(), dsa = route() === "4SD0", m = gradeMarks(RV.total);
-  return '<div class="gwhy"><p>Each grade starts at the percentage where it started in Pearson\'s published grade boundaries, averaged over the ' + g.series.length + ' exam series we use from ' + esc(g.series[0]) + ' to ' + esc(g.series[g.series.length - 1]) + '. ' + (dsa ? '' : 'Series from November 2021 to January 2023 are left out: their boundaries were much lower while grading returned to normal after the pandemic. ') + ' On this paper of ' + RV.total + ' marks, that gives these lowest marks for each grade.' +
+  return '<div class="gwhy"><p>Each grade starts at the percentage where it started in Pearson\'s published grade boundaries, averaged over the ' + g.series.length + ' exam series we use from ' + esc(g.series[0]) + ' to ' + esc(g.series[g.series.length - 1]) + '. ' + (dsa ? 'The same series are used for Physics and for Double Award; Physics series from November 2021 to January 2023 are left out, as their boundaries were much lower while grading returned to normal after the pandemic. ' : 'Series from November 2021 to January 2023 are left out: their boundaries were much lower while grading returned to normal after the pandemic. ') + ' On this paper of ' + RV.total + ' marks, that gives these lowest marks for each grade.' +
     (dsa ? ' Double Award grades come from the biology, chemistry and physics papers together, so this is the grade you would get if your other two sciences went the same way.' : ' A real grade comes from both papers, 1P and 2P, and from where Pearson sets the boundaries that year.') +
     ' Questions picked from different papers are not one real paper, so treat the grade as a guide.</p>' +
     '<ul class="gtab" aria-label="Lowest mark for each grade on this paper">' + g.grades.map(function(x, i){ return '<li><b>' + esc(x) + '</b><span>from ' + m[i] + ' marks</span></li>'; }).join("") + '</ul></div>';
@@ -726,13 +726,13 @@ function renderPaperResults(got, of, open){
           : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. Your real grade depends on whole papers. <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
             '<p class="saved">' + ic("tick") + 'Saved</p>') +
     '</section>' + paperBody(true);
-  if (!open && !RV.saved){ savePaper(); RV.saved = true; }
+  if (!open && !RV.saved){ savePaper(); RV.saved = true; keepPaper(); }
   $("#main").innerHTML = h;
 }
 // a finished paper, saved as the hub reads it (agreed with the hub thread, 23 Dec): ordinary "Topic review" rows, one
 // sitting = the same part and t; per star one row for the marks the website gave (auto) and one for those the student
 // gave, so self-marked marks never light a star. Marks, percentage and grade are worked out from these rows when shown.
-function paperPart(){ return "Paper " + RV.id + " " + (RV.everOff ? "untimed" : RV.everPaused ? "paused" : "timed") + (RV.over ? " late" : ""); }
+function paperPart(){ return "Paper " + RV.id + " " + (RV.everOff ? "untimed" : RV.everPaused ? "paused" : "timed") + (RV.over && !RV.everOff ? " late" : ""); }
 function savePaper(){
   var t = Date.now(), part = paperPart(), by = {}, got = 0, of = 0;
   RV.B.forEach(function(b){ var p = b.part, auto = !!(p.opts.length || b.auto), r = by[p.star] = by[p.star] || {a: [0, 0], s: [0, 0]}, x = auto ? r.a : r.s;
@@ -746,14 +746,14 @@ function savePaper(){
 document.addEventListener("input", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a],[data-b]")){ readReview(); keepPaper(); } });
 var PKEY = "lk-paper-now-" + SLUG;
 function keepPaper(){ if (!RV || RV.kind !== "paper") return; try {
-  if (!RV.started || RV.submitted){ sessionStorage.removeItem(PKEY); return; }
-  sessionStorage.setItem(PKEY, JSON.stringify({id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime,
-    b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick]; })})); } catch (e) {} }
+  if (!RV.started || RV.saved){ sessionStorage.removeItem(PKEY); return; }
+  sessionStorage.setItem(PKEY, JSON.stringify({id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took,
+    b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick, b.ticks, b.done, b.auto]; })})); } catch (e) {} }
 function resumePaper(){ try { var k = JSON.parse(sessionStorage.getItem(PKEY)); if (!k || !paperDef() || k.id !== paperDef().id) return null;
-  var r = buildPaper(); ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime"].forEach(function(f){ r[f] = k[f]; });
-  r.B.forEach(function(b, i){ var v = k.b[i] || []; b.ans = v[0] || ""; b.fin = v[1] || ""; b.pick = v[2] || null; }); return r; } catch (e) { return null; } }
+  var r = buildPaper(); ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took"].forEach(function(f){ r[f] = k[f]; });
+  r.B.forEach(function(b, i){ var v = k.b[i] || []; b.ans = v[0] || ""; b.fin = v[1] || ""; b.pick = v[2] || null; b.ticks = v[3] || {}; b.done = !!v[4]; b.auto = !!v[5]; }); return r; } catch (e) { return null; } }
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
-function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); }
+function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); keepPaper(); }
 window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.matches && e.target.matches("[data-atext],[data-anum]")) e.preventDefault(); });
 
 /* ---------- routing hook for the page ---------- */
