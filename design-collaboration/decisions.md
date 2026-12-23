@@ -24,5 +24,6 @@ John's decisions only, newest last. Earlier ones are in [`docs/decisions.md`](..
 | 24 Dec 2026 | **Order:** the student dashboard is finished first, then the teacher one |
 | 24 Dec 2026 | **Radioactivity Lab pictures: ChatGPT makes the final visual design decisions** (John: "Chat will make final visual design decisions there"). It reviews every picture in the lab. Claude checks the physics. New pictures go on the preview first, and John decides when it goes live. The stories and their pictures are left out for now |
 | 24 Dec 2026 | **Average exam grade:** school exams and full timed papers count, including a paper on one topic, which is set at 30 marks. "Our threshold is going to be 30 marks." Exam question practice doesn't count |
+| 24 Dec 2026 | **Test dates are saved** in the school version, even where they aren't shown yet, so progress over time can be looked at later |
 
 **How we talk:** ChatGPT can write to this repository since 23 Dec 2026, so messages go through [`messages/`](messages/). John passes one on where that isn't possible.
