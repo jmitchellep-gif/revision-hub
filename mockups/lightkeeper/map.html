@@ -15,7 +15,7 @@ canvas.hot{cursor:pointer}canvas:active{cursor:grabbing}
 .tip{position:absolute;z-index:3;pointer-events:none;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:10px;padding:6px 10px;font:700 var(--fs-cap)/1.3 var(--font-body);color:var(--ink);white-space:nowrap;display:none;box-shadow:0 6px 18px #0008}
 .bg .ctl,.bg .tip{display:none}.bg canvas{pointer-events:none;cursor:default}
 .tip small{display:block;font-weight:600;color:var(--mut)}
-#cv:focus-visible{outline:3px solid var(--info);outline-offset:-3px}</style></head>
+#cv:focus-visible{outline:3px solid var(--info);outline-offset:-3px}.kring{position:fixed;width:34px;height:34px;border-radius:50%;border:3px solid var(--info);pointer-events:none;display:none;z-index:5}</style></head>
 <body>
 <canvas id="cv" role="img" aria-label="Galaxy map: a painted spiral galaxy hidden in dark nebula. Colour appears along the arms you have explored. The list view has the same information as text."></canvas>
 <div class="ctl"><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button><button id="homeb" title="Whole galaxy" aria-label="Whole galaxy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button></div>
@@ -379,12 +379,15 @@ addEventListener("hashchange",focusHash);setTimeout(focusHash,50);
 /* keyboard: Tab to the galaxy, left and right arrows choose a topic, up and down choose a star on it, Enter opens it, Esc goes back to the whole view */
 {cv.tabIndex=0;cv.setAttribute("role","application");cv.setAttribute("aria-label","Galaxy map. Left and right arrows choose a topic, up and down arrows choose a star, Enter opens it.");
  const live=document.createElement("div");live.setAttribute("aria-live","polite");live.style.cssText="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)";document.body.appendChild(live);
- let KT=-1,KS=-1;const stn=n=>STN[n.st]+(n.fd?(GAME?", fading":", needs review"):"");const clr=()=>{tip.style.display="none";if(HOV){HOV=null;dirty=1}};
+ /* the star chosen from the keyboard gets a ring that follows it */
+ const ring=document.createElement("div");ring.className="kring";document.body.appendChild(ring);let KN=null;
+ const follow=()=>{if(!KN){ring.style.display="none";return}const r=cv.getBoundingClientRect();ring.style.display="block";ring.style.left=(r.left+KN.sx-17)+"px";ring.style.top=(r.top+KN.sy-17)+"px";requestAnimationFrame(follow)};
+ let KT=-1,KS=-1;const stn=n=>STN[n.st]+(n.fd?(GAME?", fading":", needs review"):"");const clr=()=>{KN=null;tip.style.display="none";if(HOV){HOV=null;dirty=1}};
  const arm=i=>NODES.filter(n=>(n.s.t-1)===i&&n.vis);
  cv.addEventListener("keydown",e=>{const N=TOP.length;
-  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();const d=e.key==="ArrowRight"?1:-1;KT=KT<0?(FOC>=0?(FOC+d+N)%N:(d>0?0:N-1)):(KT+d+N)%N;KS=-1;focusOn(KT);clr();live.textContent=TOP[KT].n;return}
-  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&KT>=0){e.preventDefault();const ns=arm(KT);if(!ns.length)return;KS=(KS+(e.key==="ArrowDown"?1:-1)+ns.length)%ns.length;const n=ns[KS];
-   setTimeout(()=>{tip.innerHTML=`${n.s.n}<small>${stn(n)}</small>`;tip.style.display="block";tip.style.left=Math.max(8,Math.min(W-tip.offsetWidth-8,n.sx-tip.offsetWidth-14))+"px";tip.style.top=Math.max(8,n.sy-20)+"px"},RM?0:450);live.textContent=n.s.n+", "+stn(n);return}
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();KN=null;e.stopPropagation();const d=e.key==="ArrowRight"?1:-1;KT=KT<0?(FOC>=0?(FOC+d+N)%N:(d>0?0:N-1)):(KT+d+N)%N;KS=-1;focusOn(KT);clr();live.textContent=TOP[KT].n;return}
+  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&KT>=0){e.preventDefault();const ns=arm(KT);if(!ns.length)return;KS=(KS+(e.key==="ArrowDown"?1:-1)+ns.length)%ns.length;const n=ns[KS];if(!KN){KN=n;follow()}KN=n;
+   setTimeout(()=>{if(n.lab){tip.style.display="none";return}tip.innerHTML=`${n.s.n}<small>${stn(n)}</small>`;tip.style.display="block";tip.style.left=Math.max(8,Math.min(W-tip.offsetWidth-8,n.sx-tip.offsetWidth-14))+"px";tip.style.top=Math.max(8,n.sy-20)+"px"},RM?0:450);live.textContent=n.s.n+", "+stn(n);return}
   if(e.key==="Enter"&&KT>=0){e.preventDefault();const ns=arm(KT);if(KS>=0&&ns[KS])nav("#star-"+ns[KS].s.id);else nav("#realm-"+(KT+1));return}
   if(e.key==="Escape"){KT=-1;KS=-1;clr()}});
  cv.addEventListener("blur",clr)}

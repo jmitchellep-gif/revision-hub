@@ -21,7 +21,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .night body,.night{background:var(--night-desk)}
 .night .tip{background:var(--panel-solid);border-color:var(--edge2);color:var(--ink)}.night .tip small,.night .tip li i{color:var(--mut)}
 .bg .ctl,.bg .tip{display:none}.bg canvas{pointer-events:none;cursor:default}
-#cv:focus-visible{outline:3px solid var(--info);outline-offset:-3px}</style></head>
+#cv:focus-visible{outline:3px solid var(--info);outline-offset:-3px}.kring{position:fixed;width:34px;height:34px;border-radius:50%;border:3px solid var(--info);pointer-events:none;display:none;z-index:5}</style></head>
 <body>
 <canvas id="cv" role="img" aria-label="Star chart: a hand-drawn map of the physics galaxy on aged paper. Eight spiral arms, one per topic, each with its stars. The list view has the same information as text."></canvas>
 <div class="ctl"><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button><button id="homeb" title="Whole chart" aria-label="Whole chart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button></div>
@@ -311,12 +311,15 @@ addEventListener("hashchange",focusHash);setTimeout(focusHash,50);
 /* keyboard: Tab to the chart, left and right arrows choose a topic, up and down choose a star on it, Enter opens it, Esc goes back to the whole view */
 {cv.tabIndex=0;cv.setAttribute("role","application");cv.setAttribute("aria-label","Star chart. Left and right arrows choose a topic, up and down arrows choose a star, Enter opens it.");
  const live=document.createElement("div");live.setAttribute("aria-live","polite");live.style.cssText="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)";document.body.appendChild(live);
- let KT=-1,KS=-1;const stn=n=>STN[n.st]+(n.fd?(GAME?", fading":", needs review"):"");const clr=()=>{tip.style.display="none"};
+ /* the star chosen from the keyboard gets a ring that follows it */
+ const ring=document.createElement("div");ring.className="kring";document.body.appendChild(ring);let KN=null;
+ const follow=()=>{if(!KN){ring.style.display="none";return}const r=cv.getBoundingClientRect();ring.style.display="block";ring.style.left=(r.left+KN.sx-17)+"px";ring.style.top=(r.top+KN.sy-17)+"px";requestAnimationFrame(follow)};
+ let KT=-1,KS=-1;const stn=n=>STN[n.st]+(n.fd?(GAME?", fading":", needs review"):"");const clr=()=>{KN=null;tip.style.display="none"};
  const arm=i=>NODES.filter(n=>n.ti===i&&n.vis);
  cv.addEventListener("keydown",e=>{const N=TOP.length;
-  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();const d=e.key==="ArrowRight"?1:-1;KT=KT<0?(FOC>=0?(FOC+d+N)%N:(d>0?0:N-1)):(KT+d+N)%N;KS=-1;focusOn(KT);clr();live.textContent=TOP[KT].n;return}
-  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&KT>=0){e.preventDefault();const ns=arm(KT);if(!ns.length)return;KS=(KS+(e.key==="ArrowDown"?1:-1)+ns.length)%ns.length;const n=ns[KS];
-   setTimeout(()=>{showTip({star:n},n.sx,n.sy);const k=keyR(),t=tip.getBoundingClientRect();if(t.right>k[0]&&t.left<k[0]+k[2]&&t.bottom>k[1])tip.style.top=Math.max(8,k[1]-t.height-8)+"px"},RM?0:450);live.textContent=n.s.n+", "+stn(n);return}
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();KN=null;e.stopPropagation();const d=e.key==="ArrowRight"?1:-1;KT=KT<0?(FOC>=0?(FOC+d+N)%N:(d>0?0:N-1)):(KT+d+N)%N;KS=-1;focusOn(KT);clr();live.textContent=TOP[KT].n;return}
+  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&KT>=0){e.preventDefault();const ns=arm(KT);if(!ns.length)return;KS=(KS+(e.key==="ArrowDown"?1:-1)+ns.length)%ns.length;const n=ns[KS];if(!KN){KN=n;follow()}KN=n;
+   setTimeout(()=>{showTip({star:n},n.sx,n.sy);if(W<=600){tip.style.maxWidth=(W-100)+"px";tip.style.left="8px";tip.style.top="8px";return}const k=keyR(),t=tip.getBoundingClientRect();if(t.right>k[0]&&t.left<k[0]+k[2]&&t.bottom>k[1])tip.style.top=Math.max(8,k[1]-t.height-8)+"px"},RM?0:450);live.textContent=n.s.n+", "+stn(n);return}
   if(e.key==="Enter"&&KT>=0){e.preventDefault();const ns=arm(KT);if(KS>=0&&ns[KS])nav("#star-"+ns[KS].s.id);else nav("#realm-"+(KT+1));return}
   if(e.key==="Escape"){KT=-1;KS=-1;clr()}});
  cv.addEventListener("blur",clr)}
