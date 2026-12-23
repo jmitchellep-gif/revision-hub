@@ -52,7 +52,7 @@
    "physics_only": false
   },
   "P4.11": {
-   "key_idea": "Select and use work done = force × distance moved (W = F × d).",
+   "key_idea": "Select and use W = F × d. W is work done, F is force and d is distance moved.",
    "official": "know and use the relationship between work done, force and distance moved in the direction of the force:\nwork done = force × distance moved\nW = F × d",
    "physics_only": false
   },
@@ -62,12 +62,12 @@
    "physics_only": false
   },
   "P4.13": {
-   "key_idea": "Select and use gravitational potential energy = mass × gravitational field strength × height (GPE = m × g × h).",
+   "key_idea": "Select and use GPE = m × g × h. GPE is gravitational potential energy, m is mass, g is gravitational field strength and h is height.",
    "official": "know and use the relationship between gravitational potential energy, mass, gravitational field strength and height:\ngravitational potential energy = mass × gravitational field strength × height\nGPE = m × g × h",
    "physics_only": false
   },
   "P4.14": {
-   "key_idea": "Select and use kinetic energy = ½ × mass × speed² (KE = ½ × m × v²).",
+   "key_idea": "Select and use KE = ½ × m × v². KE is kinetic energy, m is mass and v is speed.",
    "official": "know and use the relationship:\nkinetic energy = ½ × mass × speed²\nKE = ½ × m × v²",
    "physics_only": false
   },
@@ -82,7 +82,7 @@
    "physics_only": false
   },
   "P4.17": {
-   "key_idea": "Select and use power = work done ÷ time taken (P = W / t).",
+   "key_idea": "Select and use P = W / t. P is power, W is work done and t is time taken.",
    "official": "use the relationship between power, work done (energy transferred) and time taken:\npower = work done ÷ time taken\nP = W / t",
    "physics_only": false
   },

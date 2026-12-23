@@ -82,12 +82,12 @@
    "physics_only": false
   },
   "P1.17": {
-   "key_idea": "Select and use force = mass × acceleration (F = m × a).",
+   "key_idea": "Select and use F = m × a. F is force, m is mass and a is acceleration.",
    "official": "know and use the relationship between unbalanced force, mass and acceleration:\nforce = mass × acceleration\nF = m × a",
    "physics_only": false
   },
   "P1.18": {
-   "key_idea": "Select and use weight = mass × gravitational field strength (W = m × g).",
+   "key_idea": "Select and use W = m × g. W is weight, m is mass and g is gravitational field strength.",
    "official": "know and use the relationship between weight, mass and gravitational field strength:\nweight = mass × gravitational field strength\nW = m × g",
    "physics_only": false
   },
@@ -122,7 +122,7 @@
    "physics_only": false
   },
   "P1.25": {
-   "key_idea": "Select and use momentum = mass × velocity (p = m × v).",
+   "key_idea": "Select and use p = m × v. p is momentum, m is mass and v is velocity.",
    "official": "know and use the relationship between momentum, mass and velocity:\nmomentum = mass × velocity\np = m × v",
    "physics_only": true
   },

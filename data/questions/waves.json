@@ -22,12 +22,12 @@
    "physics_only": false
   },
   "P3.5": {
-   "key_idea": "Select and use wave speed = frequency × wavelength (v = f × λ).",
+   "key_idea": "Select and use v = f × λ. v is wave speed, f is frequency and λ is wavelength.",
    "official": "know and use the relationship between the speed, frequency and wavelength of a wave:\nwave speed = frequency × wavelength\nv = f × λ",
    "physics_only": false
   },
   "P3.6": {
-   "key_idea": "Select and use frequency = 1 ÷ time period (f = 1 / T).",
+   "key_idea": "Select and use f = 1 / T. f is frequency and T is the time period.",
    "official": "use the relationship between frequency and time period:\nfrequency = 1 ÷ time period\nf = 1 / T",
    "physics_only": false
   },

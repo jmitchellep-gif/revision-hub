@@ -1208,25 +1208,25 @@
     3
    ],
    "fix": {
-    "q": "What should that line say?",
+    "q": "In that line, what should come after “Neutrons =”?",
     "options": [
      {
-      "t": "Neutrons = mass number − atomic number",
+      "t": "mass number − atomic number",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Neutrons = mass number − 2 × atomic number",
+      "t": "mass number − 2 × atomic number",
       "ok": false,
       "why": "That takes away the electrons as well as the protons. Electrons are not in the nucleus and are not counted in the mass number, so take away the 27 protons only."
      },
      {
-      "t": "Neutrons = mass number",
+      "t": "mass number",
       "ok": false,
       "why": "The mass number counts protons and neutrons together, so 59 is too many. Take the 27 protons away."
      },
      {
-      "t": "Neutrons = mass number ÷ 2",
+      "t": "mass number ÷ 2",
       "ok": false,
       "why": "Protons and neutrons are not always equal in number. Here there are 27 protons, so take 27 off the mass number."
      }

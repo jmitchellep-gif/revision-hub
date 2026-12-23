@@ -97,7 +97,7 @@
    "physics_only": true
   },
   "P6.20": {
-   "key_idea": "Select and use input power = output power (VₚIₚ = VₛIₛ) for a 100% efficient transformer.",
+   "key_idea": "Select and use Vₚ × Iₚ = Vₛ × Iₛ for a 100% efficient transformer: input power equals output power.",
    "official": "know and use the relationship:\ninput power = output power\nVₚIₚ = VₛIₛ\nfor 100% efficiency",
    "physics_only": true
   }

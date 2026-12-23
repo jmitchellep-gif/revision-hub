@@ -56,6 +56,7 @@ nav h2{font:700 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transfo
 .rowl .lab{color:var(--mut);font-size:var(--fs-small);padding-top:2px}
 .rowl .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{padding:2px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--edge2);font-size:var(--fs-small)}
+.chip .cv{white-space:nowrap}
 .chip.no{border-style:dashed;color:var(--mut)}
 table.vars{border-collapse:collapse;font-size:var(--fs-small);margin:8px 0}
 table.vars td,table.vars th{padding:4px 12px;border-bottom:1px solid var(--edge);text-align:left}
@@ -198,7 +199,9 @@ nav .star .nm{white-space:nowrap}
 .head h2{font-size:24px}
 .seg{margin-left:0;display:grid;grid-template-columns:1fr 1fr}
 .seg button{min-width:0;padding:0 6px;border-bottom:1px solid var(--change-edge)}
-.card{padding:14px 14px}
+.card{padding:14px 10px}
+.rowl{grid-template-columns:minmax(0,1fr)}
+.rowl .lab:empty{display:none}
 .lines{grid-template-columns:22px max-content 18px minmax(0,1fr)}
 table.vars{display:block;overflow-x:auto}
 .cols,.cols.n3,.cols.n4{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -277,8 +280,28 @@ function fmtNum(x, sf){
   var t = sf ? x.toPrecision(p) : String(+x.toPrecision(p));
   return group(/e/.test(t) ? String(+t) : t).replace(/^-/, "−");
 }
+// An equation never breaks across lines (John: "any equations always must be on one line"): every space next to an operator,
+// or one word from one, is kept, and each such run is set in one unbreakable span. A sentence end still lets a line break.
+var OPS = /^[=+−×÷→≈<>≤≥-]$/;
+function glueEq(s){
+  if (/\n/.test(s)) return s.split("\n").map(glueEq).join("\n");
+  var t = s.split(" "); if (t.length < 3) return s;
+  // the same test as tools/check-page.js: an operator next to the space, or one word from it unless a sentence ends there
+  var op = function(i){ return i >= 0 && i < t.length && OPS.test(t[i].replace(/[(),.]/g, "")); };
+  var ends = function(i){ return /[.:;!?]$/.test(t[i]); };
+  var keep = function(i){ return op(i) || op(i + 1) || ((op(i - 1) || op(i + 2)) && !ends(i)); };
+  var out = "", open = false;
+  for (var i = 0; i < t.length; i++){
+    var k = i < t.length - 1 && keep(i);
+    if (k && !open){ out += '<span class="eq">'; open = true; }
+    out += t[i];
+    if (open && !k){ out += '</span>'; open = false; }
+    if (i < t.length - 1) out += " ";
+  }
+  return out;
+}
 function rich(s, v){
-  s = esc(M.fill(s, v));
+  s = glueEq(esc(M.fill(s, v)));
   // A nuclear equation never breaks across lines (John, 16 Dec): wrap the whole chain of symbols in one unbreakable span.
   var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:(?:\\d+|x) )?(?:" + NUC + "|\\?)";
   s = s.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+(?: \\+ [a-z]+(?: [a-z]+)?(?=[.,?]|$))?", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
@@ -449,47 +472,47 @@ function reviewCard(it){
   if (it.graph) h += graph(it, v);
   if (it.type === "mcq" || it.type === "multi"){
     h += '<ul class="opts">' + it.options.map(function(o){
-      return '<li>' + (o.ok ? '<span class="tick" aria-label="Answer">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
+      return '<li>' + (o.ok ? '<span class="tick" aria-label="Answer">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + rich(o.why || '', v) + '</span>') + '</li>';
     }).join('') + '</ul>';
   }
   if (it.type === "twotier"){
     [it.tier1, it.tier2].forEach(function(t){
       h += '<div class="tier"><b>' + rich(t.q, v) + '</b><ul class="opts">' + t.options.map(function(o){
-        return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
+        return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + rich(o.why || '', v) + '</span>') + '</li>';
       }).join('') + '</ul></div>';
     });
   }
   if (it.type === "columns"){
     h += '<div class="' + colsClass(it) + '">' + it.columns.map(function(c){
       return '<div><b>' + rich(c.q, v) + '</b><ul class="opts">' + c.options.map(function(o){
-        return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
+        return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + rich(o.why || '', v) + '</span>') + '</li>';
       }).join('') + '</ul></div>';
     }).join('') + '</div>';
   }
   if (it.type === "nuclide"){
     h += '<div class="rowl"><span class="lab">' + it.variants.length + ' versions</span><span class="chips">' + it.variants.map(function(vv){
-      return '<span class="chip">' + esc(vv.name) + ' → <b class="ans">' + rich('[[' + vv.answer.A + '|' + vv.answer.Z + '|' + vv.X + ']]') + '</b></span>';
+      return '<span class="chip"><span class="cv">' + esc(vv.name) + '</span> <span class="cv">→ <b class="ans">' + rich('[[' + vv.answer.A + '|' + vv.answer.Z + '|' + vv.X + ']]') + '</b></span></span>';
     }).join('') + '</span></div>';
     if (it.errors) h += '<div class="rowl"><span class="lab">Wrong answers it explains</span><span class="hint">' + Object.keys(it.errors || {}).map(function(k){ return rich((it.errors || {})[k]); }).join(' · ') + '</span></div>';
   }
   if (it.type === "typed"){
     h += '<div class="rowl"><span class="lab">Accepted</span><span class="chips">' + it.accept.map(function(a){ return '<span class="chip">' + esc(a) + '</span>'; }).join('') + '</span></div>';
-    if (it.reject && it.reject.length) h += '<div class="rowl"><span class="lab">Not accepted</span><span class="chips">' + it.reject.map(function(a){ var w = (it.reject_why || {})[a]; return '<span class="chip no"' + (w ? ' title="' + esc(w) + '"' : '') + '>' + esc(a) + '</span>'; }).join('') + '</span></div>' + Object.keys(it.reject_why || {}).map(function(k){ return '<div class="rowl"><span class="lab"></span><span class="hint">“' + esc(k) + '”: ' + esc(it.reject_why[k]) + '</span></div>'; }).join('');
+    if (it.reject && it.reject.length) h += '<div class="rowl"><span class="lab">Not accepted</span><span class="chips">' + it.reject.map(function(a){ var w = (it.reject_why || {})[a]; return '<span class="chip no"' + (w ? ' title="' + esc(w) + '"' : '') + '>' + esc(a) + '</span>'; }).join('') + '</span></div>' + Object.keys(it.reject_why || {}).map(function(k){ return '<div class="rowl"><span class="lab"></span><span class="hint">“' + esc(k) + '”: ' + rich(it.reject_why[k]) + '</span></div>'; }).join('');
     h += '<div class="rowl"><span class="lab">Box hint</span><span class="hint">' + esc(it.answer_hint || '') + '</span></div>';
   }
   if (it.type === "numeric"){
     var keys = Object.keys(it.variants[0]).filter(function(k){ return k !== "answer" && k !== "ukey" && k !== "u" && k !== "frac"; });
     h += '<div class="rowl"><span class="lab">' + it.variants.length + ' versions</span><span class="chips">' + it.variants.map(function(vv){
-      return '<span class="chip">' + keys.map(function(k){ return k + ' ' + vv[k]; }).join(', ') + (vv.frac ? ', ' + vv.frac : '') + ' → <b class="ans">' + vv.answer + (vv.u && !(it.unit && it.unit.show && it.unit.show.indexOf('{u}') < 0) ? ' ' + vv.u : '') + '</b></span>';
+      return '<span class="chip">' + keys.map(function(k){ return '<span class="cv">' + esc(k + ' ' + vv[k]) + ',</span> '; }).join('') + (vv.frac ? '<span class="cv">' + esc(vv.frac) + ',</span> ' : '') + '<span class="cv">→ <b class="ans">' + vv.answer + (vv.u && !(it.unit && it.unit.show && it.unit.show.indexOf('{u}') < 0) ? ' ' + vv.u : '') + '</b></span></span>';
     }).join('') + '</span></div><div class="hint">Each try picks one version at random.</div>';
   }
   if (it.type === "spot"){
     h += '<p class="ask">In which line was the error made?</p><ol class="lines work">' + it.lines.map(function(l, i){ return '<li class="' + (i === it.wrong ? 'bad' : (it.carried || []).indexOf(i) >= 0 ? 'carry' : '') + '">' + workLine(l, v) + '</li>'; }).join('') + '</ol>';
     h += '<b>' + rich(it.fix.q, v) + '</b><ul class="opts">' + it.fix.options.map(function(o){
-      return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + esc(M.fill(o.why || '', v)) + '</span>') + '</li>';
+      return '<li>' + (o.ok ? '<span class="tick">✓</span><span class="ans">' + rich(o.t, v) + '</span>' : '<span class="cross">·</span><span>' + rich(o.t, v) + '</span><span class="why">' + rich(o.why || '', v) + '</span>') + '</li>';
     }).join('') + '</ul>';
   }
-  h += '<div class="fb">' + rich(it.feedback || '', v) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
+  h += '<div class="fb">' + fbRich(it.feedback || '', v) + (it.key_terms ? '<span class="kt">Key terms: ' + it.key_terms.map(esc).join(', ') + '</span>' : '') + '</div>';
   h += '<div class="mk">' + markingLine(it) + '</div>';
   return h + '</div>';
 }
@@ -529,14 +552,14 @@ function tryCard(it, key, opts){
   if (it.type === "columns") h += '<div class="' + colsClass(it) + '">' + it.columns.map(function(c, k){ return '<div><b>' + rich(c.q, v) + '</b><div>' + choices(c.options, key, false, "c" + k) + '</div></div>'; }).join('') + '</div>';
   if (it.type === "nuclide"){
     var nr = r || {};
-    h += '<div class="nucin"><span class="st"><input class="tx sm" data-f="A" inputmode="numeric" aria-label="Top number" value="' + esc(nr.A || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off"><input class="tx sm" data-f="Z" inputmode="numeric" aria-label="Bottom number" value="' + esc(nr.Z || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off"></span><span class="sym">' + esc(M.fill(it.symbol, v)) + '</span></div>';
+    h += '<div class="nucin"><span class="st"><input class="tx sm" data-f="A" inputmode="numeric" aria-label="Top number" value="' + esc(nr.A || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off"><input class="tx sm" data-f="Z" inputmode="numeric" aria-label="Bottom number" value="' + esc(nr.Z || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off"></span><span class="sym">' + rich(it.symbol, v) + '</span></div>';
   }
   if (it.type === "typed") h += '<div class="inrow"><input class="tx" data-f="text" value="' + esc(r || '') + '" placeholder="' + esc(it.answer_hint || '') + '"' + (res ? ' disabled' : '') + ' autocomplete="off" spellcheck="false"></div>';
   if (it.type === "numeric"){
     var rr = r || {};
     h += '<div class="inrow"><input class="tx num" inputmode="decimal" data-f="value" value="' + esc(rr.value || '') + '" aria-label="Answer"' + (res ? ' disabled' : '') + ' autocomplete="off">';
     if (it.unit && it.unit.ask) h += '<input class="tx unit" data-f="unit" value="' + esc(rr.unit || '') + '" placeholder="Unit" aria-label="Unit"' + (res ? ' disabled' : '') + ' autocomplete="off">';
-    else if (it.unit && M.fill(it.unit.show, v)) h += '<span>' + esc(M.fill(it.unit.show, v)) + '</span>';
+    else if (it.unit && M.fill(it.unit.show, v)) h += '<span>' + rich(it.unit.show, v) + '</span>';
     h += '</div>';
   }
   if (it.type === "spot"){
@@ -794,7 +817,8 @@ function fitLines(){
   document.querySelectorAll(".lines").forEach(function(ol){
     ol.classList.remove("stack");
     var wraps = [].some.call(ol.querySelectorAll(".lhs"), function(l){ return l.getClientRects().length > 1 || l.scrollWidth > l.clientWidth + 1; });
-    if (ol.scrollWidth > ol.clientWidth + 1 || wraps) ol.classList.add("stack");
+    var tight = [].some.call(ol.querySelectorAll(".eq"), function(e){ return e.scrollWidth > e.clientWidth + 1; });
+    if (ol.scrollWidth > ol.clientWidth + 1 || wraps || tight) ol.classList.add("stack");
   });
 }
 new MutationObserver(function(){ if (!fitLines.busy){ fitLines.busy = true; requestAnimationFrame(function(){ fitLines(); fitLines.busy = false; }); } }).observe(document.getElementById("main"), {childList: true, subtree: true});

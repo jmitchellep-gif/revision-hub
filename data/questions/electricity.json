@@ -17,12 +17,12 @@
    "physics_only": false
   },
   "P2.4": {
-   "key_idea": "Select and use power = current × voltage (P = I × V), and use it to choose the right fuse.",
+   "key_idea": "Select and use P = I × V, and use it to choose the right fuse. P is power, I is current and V is voltage.",
    "official": "know and use the relationship between power, current and voltage:\npower = current × voltage\nP = I × V\nand apply the relationship to the selection of appropriate fuses",
    "physics_only": false
   },
   "P2.5": {
-   "key_idea": "Select and use energy transferred = current × voltage × time (E = I × V × t).",
+   "key_idea": "Select and use E = I × V × t. E is energy transferred, I is current, V is voltage and t is time.",
    "official": "use the relationship between energy transferred, current, voltage and time:\nenergy transferred = current × voltage × time\nE = I × V × t",
    "physics_only": false
   },
@@ -62,7 +62,7 @@
    "physics_only": false
   },
   "P2.13": {
-   "key_idea": "Select and use voltage = current × resistance (V = I × R).",
+   "key_idea": "Select and use V = I × R. V is voltage, I is current and R is resistance.",
    "official": "know and use the relationship between voltage, current and resistance:\nvoltage = current × resistance\nV = I × R",
    "physics_only": false
   },
@@ -72,7 +72,7 @@
    "physics_only": false
   },
   "P2.15": {
-   "key_idea": "Select and use charge = current × time (Q = I × t).",
+   "key_idea": "Select and use Q = I × t. Q is charge, I is current and t is time.",
    "official": "know and use the relationship between charge, current and time:\ncharge = current × time\nQ = I × t",
    "physics_only": false
   },
@@ -102,7 +102,7 @@
    "physics_only": false
   },
   "P2.21": {
-   "key_idea": "Select and use energy transferred = charge × voltage (E = Q × V).",
+   "key_idea": "Select and use E = Q × V. E is energy transferred, Q is charge and V is voltage.",
    "official": "know and use the relationship between energy transferred, charge and voltage:\nenergy transferred = charge × voltage\nE = Q × V",
    "physics_only": false
   },

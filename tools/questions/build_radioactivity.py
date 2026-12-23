@@ -210,11 +210,11 @@ add(id="S51-09", star=S, spec="P7.2", type="spot", level=1,
     lines=["Mass number = protons + neutrons", "Neutrons = mass number + atomic number", "= 59 + 27", "= 86 neutrons"],
     wrong=1,
     carried=[2, 3],  # later lines that are wrong only because of the first mistake
-    fix={"q": "What should that line say?",
-         "options": [o("Neutrons = mass number − atomic number", True),
-                     o("Neutrons = mass number − 2 × atomic number", why="That takes away the electrons as well as the protons. Electrons are not in the nucleus and are not counted in the mass number, so take away the 27 protons only."),
-                     o("Neutrons = mass number", why="The mass number counts protons and neutrons together, so 59 is too many. Take the 27 protons away."),
-                     o("Neutrons = mass number ÷ 2", why="Protons and neutrons are not always equal in number. Here there are 27 protons, so take 27 off the mass number.")]},
+    fix={"q": "In that line, what should come after “Neutrons =”?",
+         "options": [o("mass number − atomic number", True),
+                     o("mass number − 2 × atomic number", why="That takes away the electrons as well as the protons. Electrons are not in the nucleus and are not counted in the mass number, so take away the 27 protons only."),
+                     o("mass number", why="The mass number counts protons and neutrons together, so 59 is too many. Take the 27 protons away."),
+                     o("mass number ÷ 2", why="Protons and neutrons are not always equal in number. Here there are 27 protons, so take 27 off the mass number.")]},
     feedback="The mass number already includes the protons, so subtract: 59 − 27 = 32 neutrons.",
     key_terms=["mass number", "atomic number"])
 

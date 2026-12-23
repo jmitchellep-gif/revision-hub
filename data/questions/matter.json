@@ -12,7 +12,7 @@
    "physics_only": true
   },
   "P5.3": {
-   "key_idea": "Select and use density = mass ÷ volume (ρ = m / V).",
+   "key_idea": "Select and use ρ = m / V. ρ is density, m is mass and V is volume.",
    "official": "know and use the relationship between density, mass and volume:\ndensity = mass ÷ volume\nρ = m / V",
    "physics_only": false
   },
@@ -22,7 +22,7 @@
    "physics_only": false
   },
   "P5.5": {
-   "key_idea": "Select and use pressure = force ÷ area (p = F / A).",
+   "key_idea": "Select and use p = F / A. p is pressure, F is force and A is area.",
    "official": "know and use the relationship between pressure, force and area:\npressure = force ÷ area\np = F / A",
    "physics_only": false
   },
@@ -32,7 +32,7 @@
    "physics_only": false
   },
   "P5.7": {
-   "key_idea": "Select and use pressure difference = height × density × gravitational field strength (p = h × ρ × g).",
+   "key_idea": "Select and use p = h × ρ × g. p is pressure difference, h is height, ρ is density and g is gravitational field strength.",
    "official": "know and use the relationship for pressure difference:\npressure difference = height × density × gravitational field strength\np = h × ρ × g",
    "physics_only": false
   },
@@ -62,7 +62,7 @@
    "physics_only": true
   },
   "P5.13": {
-   "key_idea": "Select and use change in thermal energy = mass × specific heat capacity × change in temperature (ΔQ = m × c × ΔT).",
+   "key_idea": "Select and use ΔQ = m × c × ΔT. ΔQ is the change in thermal energy, m is mass, c is specific heat capacity and ΔT is the change in temperature.",
    "official": "use the equation:\nchange in thermal energy = mass × specific heat capacity × change in temperature\nΔQ = m × c × ΔT",
    "physics_only": true
   },
