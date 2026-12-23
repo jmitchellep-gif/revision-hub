@@ -548,7 +548,8 @@
    "not_with": [
     "S22-05",
     "S22-07",
-    "S22-62"
+    "S22-62",
+    "S27-41"
    ],
    "accept_if": [
     [
@@ -654,7 +655,8 @@
    "not_with": [
     "S22-04",
     "S22-07",
-    "S22-62"
+    "S22-62",
+    "S27-41"
    ],
    "accept_if": [
     [
@@ -800,10 +802,14 @@
    ],
    "not_with": [
     "S22-01",
-    "S22-09",
     "S22-04",
     "S22-05",
-    "S22-62"
+    "S22-09",
+    "S22-62",
+    "S27-01",
+    "S27-40",
+    "S27-46",
+    "S27-63"
    ],
    "use": [
     "check",
@@ -1105,7 +1111,11 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S22-25",
+    "S22-63"
+   ]
   },
   {
    "id": "S22-62",
@@ -1161,9 +1171,65 @@
    "not_with": [
     "S22-04",
     "S22-05",
-    "S22-07"
+    "S22-07",
+    "S27-01",
+    "S27-40",
+    "S27-44",
+    "S27-46",
+    "S27-63"
    ],
    "source": "original"
+  },
+  {
+   "id": "S22-81",
+   "star": "S22",
+   "spec": "P3.2",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which definition of a transverse wave would score the marks?",
+   "options": [
+    {
+     "t": "A wave whose vibrations are at right angles to the direction the wave travels",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A wave whose wavefronts are always at right angles to the direction the wave travels",
+     "ok": false,
+     "why": "That is true of every wave, longitudinal waves too. In a transverse wave it is the vibrations that are at right angles to the direction the wave travels."
+    },
+    {
+     "t": "A wave whose vibrations are at right angles to the wavefronts, in the direction the wave travels",
+     "ok": false,
+     "why": "That describes a longitudinal wave: vibrations along the direction the wave travels."
+    },
+    {
+     "t": "A wave whose vibrations are at right angles to the motion",
+     "ok": false,
+     "why": "Examiners give no mark for 'the motion': it doesn't say the motion of what. Say at right angles to the direction the wave travels."
+    }
+   ],
+   "feedback": "A transverse wave's vibrations are at right angles to the direction the wave travels (or the direction of energy transfer). Examiners give no mark for 'perpendicular to the motion'.",
+   "key_terms": [
+    "transverse wave",
+    "vibrations",
+    "direction of travel"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S22-01",
+    "S22-07",
+    "S22-09",
+    "S22-62",
+    "S27-02",
+    "S27-40",
+    "S27-48"
+   ]
   },
   {
    "id": "S22-11",
@@ -4418,6 +4484,81 @@
    "source": "original"
   },
   {
+   "id": "S22-82",
+   "star": "S22",
+   "spec": "P3.3",
+   "type": "typed",
+   "level": 1,
+   "stem": "Complete the definition. Frequency is the number of waves passing a point each ________.",
+   "answer_hint": "One word",
+   "accept": [
+    "second",
+    "seconds",
+    "1 second",
+    "one second",
+    "second (s)"
+   ],
+   "reject": [
+    "minute",
+    "minutes",
+    "hour",
+    "hours",
+    "metre",
+    "metres",
+    "wavelength",
+    "period",
+    "time period",
+    "cycle",
+    "oscillation"
+   ],
+   "tests": {
+    "right": [
+     "second",
+     "Second.",
+     "seconds",
+     "one second",
+     "secnd"
+    ],
+    "wrong": [
+     "minute",
+     "hour",
+     "metre",
+     "wavelength",
+     "period",
+     "time"
+    ]
+   },
+   "feedback": "Frequency is the number of waves passing a point each second, measured in hertz (Hz). Examiners say some students give the time period instead, or waves per minute. A frequency of 40 kHz means 40 000 waves each second.",
+   "key_terms": [
+    "frequency",
+    "hertz"
+   ],
+   "reject_why": {
+    "minute": "Examiners give no mark for per minute. Frequency counts the waves each second: 1 Hz is one wave per second.",
+    "minutes": "Examiners give no mark for per minute. Frequency counts the waves each second: 1 Hz is one wave per second.",
+    "hour": "Frequency counts the waves each second: 1 Hz is one wave per second.",
+    "hours": "Frequency counts the waves each second: 1 Hz is one wave per second.",
+    "metre": "Waves per metre would be about the spacing. Frequency counts the waves passing a point each second.",
+    "metres": "Waves per metre would be about the spacing. Frequency counts the waves passing a point each second.",
+    "wavelength": "The wavelength is a distance. Frequency counts the waves passing a point each second.",
+    "period": "The time period is the time for one wave. Frequency is the number of waves each second.",
+    "time period": "The time period is the time for one wave. Frequency is the number of waves each second.",
+    "cycle": "A cycle is one complete wave. Frequency counts how many pass a point each second.",
+    "oscillation": "An oscillation is one complete vibration. Frequency counts how many waves pass a point each second."
+   },
+   "model": "second",
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S22-13",
+    "S22-21"
+   ]
+  },
+  {
    "id": "S22-25",
    "star": "S22",
    "spec": "P3.4",
@@ -4814,7 +4955,122 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S22-26",
+    "S22-27"
+   ]
+  },
+  {
+   "id": "S22-83",
+   "star": "S22",
+   "spec": "P3.4",
+   "type": "order",
+   "level": 1,
+   "stem": "A loudspeaker plays a note to a listener across a room. Put the statements in order to explain how the sound carries energy to her ear.",
+   "statements": [
+    {
+     "t": "The loudspeaker cone vibrates backwards and forwards.",
+     "why": "This is the source of the sound."
+    },
+    {
+     "t": "The air next to the cone is pushed and pulled, so its particles vibrate.",
+     "why": "The cone passes its vibration to the air touching it."
+    },
+    {
+     "t": "Each layer of particles makes the next layer vibrate, passing the energy on.",
+     "why": "Each particle only vibrates about one place."
+    },
+    {
+     "t": "Compressions and rarefactions reach the listener's ear.",
+     "why": "The longitudinal wave has crossed the room."
+    },
+    {
+     "t": "Her eardrum vibrates at the same frequency as the cone.",
+     "why": "The wave has transferred energy to the ear."
+    }
+   ],
+   "feedback": "The cone's vibrations are passed from particle to particle through the air. Each particle only vibrates about one place, but the energy travels across the room until the eardrum vibrates too.",
+   "key_terms": [
+    "sound wave",
+    "energy",
+    "vibration"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S22-28",
+    "S22-29",
+    "S27-40",
+    "S27-49"
+   ]
+  },
+  {
+   "id": "S22-84",
+   "star": "S22",
+   "spec": "P3.4",
+   "type": "spot",
+   "level": 2,
+   "stem": "Ripples on a pond travel towards the bank. A leaf floats on the pond. A student explains what happens to the leaf.",
+   "lines": [
+    "The ripples travel across the pond towards the bank.",
+    "The ripples carry the water along with them as they go.",
+    "So the leaf is carried along on the water to the bank.",
+    "So the leaf reaches the bank at about the same time as the ripples."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The water doesn't travel with the ripples: it moves up and down as the energy passes.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The water doesn't travel with the ripples: it moves the other way, back from the bank, as the energy passes.",
+      "ok": false,
+      "why": "The water has no overall movement either way. It moves up and down as the energy passes, so the leaf bobs in about the same place."
+     },
+     {
+      "t": "The water doesn't travel with the ripples: only the energy and the leaf travel.",
+      "ok": false,
+      "why": "The leaf floats on the water, so it moves as the water does: up and down in about the same place. Only the energy travels to the bank."
+     },
+     {
+      "t": "The water doesn't travel with the ripples: it stays still as the energy passes over it.",
+      "ok": false,
+      "why": "The water does move: it moves up and down as each ripple passes, and that is the wave. Only the energy travels to the bank."
+     }
+    ]
+   },
+   "feedback": "Waves transfer energy, not matter. The water moves up and down as each ripple passes, but it doesn't travel to the bank, so the leaf bobs up and down in about the same place.",
+   "key_terms": [
+    "energy",
+    "matter",
+    "transverse wave"
+   ],
+   "carried": [
+    2,
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S22-25",
+    "S22-26",
+    "S22-27",
+    "S22-51",
+    "S22-63"
+   ]
   },
   {
    "id": "S23-01a",
@@ -6150,8 +6406,16 @@
     "frequency"
    ],
    "not_with": [
+    "S23-23",
     "S23-64",
-    "S23-23"
+    "S24-22",
+    "S24-23",
+    "S24-28",
+    "S24-29",
+    "S27-21",
+    "S27-22",
+    "S27-26",
+    "S27-32"
    ],
    "use": [
     "check",
@@ -6371,7 +6635,75 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S24-22",
+    "S24-23",
+    "S24-28",
+    "S24-29",
+    "S27-21",
+    "S27-26"
+   ]
+  },
+  {
+   "id": "S23-81",
+   "star": "S23",
+   "spec": "P3.5",
+   "type": "spot",
+   "level": 2,
+   "stem": "A dipper makes ripples in a tank of water that is the same depth all over. The dipper is then made to vibrate twice as often. A student predicts what happens.",
+   "lines": [
+    "The dipper now vibrates twice as many times each second.",
+    "So the ripples have twice the frequency.",
+    "A higher frequency makes ripples travel faster, so they now go twice as fast.",
+    "So the wavelength of the ripples stays the same."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The ripples travel at the same speed: their speed depends on the depth of the water, not on the frequency.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The ripples travel at the same speed: the energy from the dipper is shared between more ripples.",
+      "ok": false,
+      "why": "Sharing out the energy would change the amplitude, not the speed. The speed is set by the water, so it stays the same and the wavelength halves."
+     },
+     {
+      "t": "The ripples travel at the same speed: their speed depends only on the wavelength of the ripples.",
+      "ok": false,
+      "why": "The speed is set by the water, not by the wavelength. It stays the same, so with twice the frequency the wavelength halves."
+     },
+     {
+      "t": "The ripples travel at the same speed: a higher frequency gives the ripples a smaller amplitude.",
+      "ok": false,
+      "why": "The amplitude has no effect on the speed. The speed is set by the water, so it stays the same and the wavelength halves."
+     }
+    ]
+   },
+   "feedback": "v = f × λ. The speed of the ripples is set by the water they travel through, so it stays the same. With twice the frequency, the wavelength halves.",
+   "key_terms": [
+    "wave speed",
+    "frequency",
+    "wavelength"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S23-04",
+    "S24-04",
+    "S24-12"
+   ]
   },
   {
    "id": "S23-09a",
@@ -8211,6 +8543,79 @@
    "source": "original"
   },
   {
+   "id": "S23-82",
+   "star": "S23",
+   "spec": "P3.6",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Wave P has a time period of 0.2 s. Wave Q has a time period of 0.5 s.",
+   "tier1": {
+    "q": "Which wave has the higher frequency?",
+    "options": [
+     {
+      "t": "Wave P",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Wave Q",
+      "ok": false,
+      "why": "Each of Q's waves takes longer, so fewer pass each second. P has 5 Hz and Q has 2 Hz."
+     },
+     {
+      "t": "Both the same",
+      "ok": false,
+      "why": "Different time periods mean different frequencies. P has 5 Hz and Q has 2 Hz."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "f = 1 ÷ T, so the shorter time period gives the higher frequency.",
+      "ok": true,
+      "why": "",
+      "sup": "Wave P"
+     },
+     {
+      "t": "Using f = 1 × T, wave Q, with the longer time period, has the higher frequency.",
+      "ok": false,
+      "why": "The equation is f = 1 ÷ T: a longer time period means each wave takes longer, so fewer pass each second.",
+      "sup": "Wave Q"
+     },
+     {
+      "t": "Frequency goes up with the time period, as both measure the wave.",
+      "ok": false,
+      "why": "They change in opposite ways: f = 1 ÷ T, so a longer time period means a lower frequency.",
+      "sup": "Wave Q"
+     },
+     {
+      "t": "Frequency depends on the wave speed, not on the time period.",
+      "ok": false,
+      "why": "Frequency and time period are linked by f = 1 ÷ T. The speed isn't given, and isn't needed.",
+      "sup": "Both the same"
+     }
+    ]
+   },
+   "feedback": "f = 1 ÷ T\nP: f = 1 ÷ 0.2\n= 5 Hz\nQ: f = 1 ÷ 0.5\n= 2 Hz",
+   "key_terms": [
+    "frequency",
+    "time period"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S23-09",
+    "S23-10",
+    "S23-13"
+   ]
+  },
+  {
    "id": "S23-16a",
    "star": "S23",
    "spec": "P3.7",
@@ -8328,7 +8733,15 @@
     "fix"
    ],
    "source": "original",
-   "band": "frequency in Hz"
+   "band": "frequency in Hz",
+   "not_with": [
+    "S25-01",
+    "S25-03",
+    "S25-05",
+    "S25-10",
+    "S25-15",
+    "S25-31"
+   ]
   },
   {
    "id": "S23-16b",
@@ -8448,7 +8861,15 @@
     "fix"
    ],
    "source": "original",
-   "band": "frequency in MHz"
+   "band": "frequency in MHz",
+   "not_with": [
+    "S25-01",
+    "S25-03",
+    "S25-05",
+    "S25-10",
+    "S25-15",
+    "S25-31"
+   ]
   },
   {
    "id": "S23-16c",
@@ -8568,7 +8989,15 @@
     "fix"
    ],
    "source": "original",
-   "band": "GHz, answer in cm"
+   "band": "GHz, answer in cm",
+   "not_with": [
+    "S25-01",
+    "S25-03",
+    "S25-05",
+    "S25-10",
+    "S25-15",
+    "S25-31"
+   ]
   },
   {
    "id": "S23-17a",
@@ -8684,7 +9113,15 @@
     "fix"
    ],
    "source": "original",
-   "band": "wavelength in m"
+   "band": "wavelength in m",
+   "not_with": [
+    "S25-01",
+    "S25-03",
+    "S25-05",
+    "S25-10",
+    "S25-15",
+    "S25-31"
+   ]
   },
   {
    "id": "S23-17b",
@@ -8800,7 +9237,15 @@
     "fix"
    ],
    "source": "original",
-   "band": "wavelength in nm"
+   "band": "wavelength in nm",
+   "not_with": [
+    "S25-01",
+    "S25-03",
+    "S25-05",
+    "S25-10",
+    "S25-15",
+    "S25-31"
+   ]
   },
   {
    "id": "S23-17c",
@@ -8916,7 +9361,15 @@
     "fix"
    ],
    "source": "original",
-   "band": "answer in nm"
+   "band": "answer in nm",
+   "not_with": [
+    "S25-01",
+    "S25-03",
+    "S25-05",
+    "S25-10",
+    "S25-15",
+    "S25-31"
+   ]
   },
   {
    "id": "S23-18a",
@@ -9036,7 +9489,13 @@
     "fix"
    ],
    "source": "original",
-   "band": "frequency in Hz"
+   "band": "frequency in Hz",
+   "not_with": [
+    "S73-10",
+    "S73-11",
+    "S73-17",
+    "S73-28"
+   ]
   },
   {
    "id": "S23-18b",
@@ -9156,7 +9615,13 @@
     "fix"
    ],
    "source": "original",
-   "band": "frequency in kHz"
+   "band": "frequency in kHz",
+   "not_with": [
+    "S73-10",
+    "S73-11",
+    "S73-17",
+    "S73-28"
+   ]
   },
   {
    "id": "S23-18c",
@@ -9276,7 +9741,13 @@
     "fix"
    ],
    "source": "original",
-   "band": "kHz, answer in cm"
+   "band": "kHz, answer in cm",
+   "not_with": [
+    "S73-10",
+    "S73-11",
+    "S73-17",
+    "S73-28"
+   ]
   },
   {
    "id": "S23-19a",
@@ -9391,7 +9862,10 @@
     "fix"
    ],
    "source": "original",
-   "band": "distance to a cliff"
+   "band": "distance to a cliff",
+   "not_with": [
+    "S27-42"
+   ]
   },
   {
    "id": "S23-19b",
@@ -9500,7 +9974,10 @@
     "fix"
    ],
    "source": "original",
-   "band": "time for an echo"
+   "band": "time for an echo",
+   "not_with": [
+    "S27-42"
+   ]
   },
   {
    "id": "S23-19c",
@@ -9609,7 +10086,10 @@
     "fix"
    ],
    "source": "original",
-   "band": "sonar time in ms"
+   "band": "sonar time in ms",
+   "not_with": [
+    "S27-42"
+   ]
   },
   {
    "id": "S23-20",
@@ -9865,7 +10345,10 @@
     "sound"
    ],
    "not_with": [
-    "S23-05"
+    "S23-05",
+    "S24-22",
+    "S24-23",
+    "S24-29"
    ],
    "use": [
     "check",
@@ -9910,8 +10393,12 @@
     "rearranging"
    ],
    "not_with": [
+    "S23-18",
     "S23-63",
-    "S23-18"
+    "S73-10",
+    "S73-11",
+    "S73-17",
+    "S73-28"
    ],
    "variants": [
     {
@@ -9996,7 +10483,15 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S25-01",
+    "S25-03",
+    "S25-05",
+    "S25-10",
+    "S25-15",
+    "S25-31"
+   ]
   },
   {
    "id": "S23-26",
@@ -10052,7 +10547,11 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S27-42",
+    "S73-21"
+   ]
   },
   {
    "id": "S23-27",
@@ -10164,9 +10663,130 @@
    ],
    "not_with": [
     "S23-18",
-    "S23-24"
+    "S23-24",
+    "S73-10",
+    "S73-11",
+    "S73-17",
+    "S73-28"
    ],
    "source": "original"
+  },
+  {
+   "id": "S23-83",
+   "star": "S23",
+   "spec": "P3.7",
+   "type": "order",
+   "level": 2,
+   "stem": "A ship measures the depth of the sea below it with pulses of sound. Put the steps in order.",
+   "statements": [
+    {
+     "t": "A pulse of sound is sent down into the water, and a timer starts.",
+     "why": "Timing starts as the pulse leaves the ship."
+    },
+    {
+     "t": "The pulse reflects off the sea bed.",
+     "why": "Sound can be reflected: this is an echo."
+    },
+    {
+     "t": "The echo reaches the ship, and the timer stops.",
+     "why": "The time is for the trip down and back up."
+    },
+    {
+     "t": "The speed of sound in water is multiplied by the time.",
+     "why": "This gives the distance down and back up."
+    },
+    {
+     "t": "The answer is halved to give the depth.",
+     "why": "The sound went down and back up, twice the depth."
+    }
+   ],
+   "feedback": "The pulse goes down to the sea bed and back up, so speed × time gives twice the depth. Halve it to get the depth of the sea.",
+   "key_terms": [
+    "echo",
+    "reflection",
+    "speed of sound"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S23-19",
+    "S23-26",
+    "S27-42",
+    "S27-47",
+    "S27-64",
+    "S73-11",
+    "S73-21",
+    "S73-62"
+   ]
+  },
+  {
+   "id": "S23-84",
+   "star": "S23",
+   "spec": "P3.7",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student sees a flash of lightning and hears the thunder 3.0 s later. She works out how far away the lightning is.",
+   "lines": [
+    "Thunder is an electromagnetic wave, so it travels at 3.0 × 10⁸ m/s.",
+    "Speed = distance ÷ time",
+    "3.0 × 10⁸ = distance ÷ 3.0",
+    "Distance = 3.0 × 10⁸ × 3.0",
+    "= 9.0 × 10⁸ m"
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Thunder travels at about 340 m/s: it is sound, a vibration passed on by the air.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Thunder travels at about 340 m/s: it is far too loud to be an electromagnetic wave.",
+      "ok": false,
+      "why": "Loudness has nothing to do with it. Thunder is sound: a vibration passed on by the air, not an electromagnetic wave."
+     },
+     {
+      "t": "Thunder travels at about 340 m/s: electromagnetic waves can't travel through air.",
+      "ok": false,
+      "why": "They can: the light from the flash reaches her through the air. Thunder is slower because it is sound, a vibration passed on by the air."
+     },
+     {
+      "t": "Thunder travels at about 340 m/s: it is a low-frequency wave, too low for an electromagnetic wave.",
+      "ok": false,
+      "why": "Radio waves are electromagnetic and have low frequencies. Thunder is slower because it is sound, a vibration passed on by the air."
+     }
+    ]
+   },
+   "feedback": "Thunder is sound. The light from the flash reaches her almost at once, but the sound takes 3.0 s.\nSpeed = distance ÷ time\n340 = distance ÷ 3.0\nDistance = 340 × 3.0\n= 1020 m (about 1.0 km)",
+   "key_terms": [
+    "speed of sound",
+    "electromagnetic wave"
+   ],
+   "carried": [
+    2,
+    3,
+    4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S23-20",
+    "S25-06",
+    "S25-62",
+    "S27-44",
+    "S27-46",
+    "S73-18"
+   ]
   },
   {
    "id": "S24-01",
@@ -11261,7 +11881,13 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S73-10",
+    "S73-11",
+    "S73-17",
+    "S73-28"
+   ]
   },
   {
    "id": "S24-16",
@@ -11414,7 +12040,15 @@
    "carried": [
     3
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S24-01",
+    "S24-04",
+    "S24-05",
+    "S24-06",
+    "S24-12",
+    "S73-15"
+   ]
   },
   {
    "id": "S24-62",
@@ -11465,7 +12099,137 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S24-01",
+    "S24-02",
+    "S24-04",
+    "S24-05",
+    "S24-06",
+    "S24-11",
+    "S24-12",
+    "S24-14"
+   ]
+  },
+  {
+   "id": "S24-82",
+   "star": "S24",
+   "spec": "P3.8",
+   "type": "order",
+   "level": 2,
+   "stem": "A car sounding its horn drives towards Sam, who stands still. Put the statements in order to explain why Sam hears a higher note.",
+   "statements": [
+    {
+     "t": "The horn gives out one wavefront.",
+     "why": "It spreads out from where the horn was."
+    },
+    {
+     "t": "The car moves forward before the horn gives out the next one.",
+     "why": "The source moves towards Sam between wavefronts."
+    },
+    {
+     "t": "The wavefronts reaching Sam are closer together.",
+     "why": "So the wavelength in front of the car is shorter."
+    },
+    {
+     "t": "More waves reach Sam each second, at the usual speed of sound.",
+     "why": "The wave speed doesn't change."
+    },
+    {
+     "t": "Sam hears a higher frequency, so a higher pitch.",
+     "why": "Pitch depends on frequency."
+    }
+   ],
+   "feedback": "The horn moves forward between one wavefront and the next, so the wavefronts ahead of it are bunched up. The wavelength reaching Sam is shorter and the speed is the same, so more waves arrive each second: a higher frequency.",
+   "key_terms": [
+    "Doppler effect",
+    "wavelength",
+    "frequency"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S24-01",
+    "S24-02",
+    "S24-04",
+    "S24-05",
+    "S24-06",
+    "S24-11",
+    "S24-12",
+    "S24-13",
+    "S24-14",
+    "S24-61",
+    "S24-62"
+   ]
+  },
+  {
+   "id": "S24-83",
+   "star": "S24",
+   "spec": "P3.8",
+   "type": "spot",
+   "level": 2,
+   "stem": "An ambulance with its siren on drives towards Ravi, then past him. A student explains what Ravi hears.",
+   "lines": [
+    "The siren gives out a higher frequency while the ambulance moves towards Ravi.",
+    "So the driver in the cab hears the same higher note as Ravi.",
+    "After it passes Ravi, the ambulance moves away from him.",
+    "So the siren then gives out a lower frequency."
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The siren gives out the same frequency all along: its motion squashes up the waves reaching Ravi.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The siren gives out the same frequency all along: the sound speeds up as the ambulance nears Ravi.",
+      "ok": false,
+      "why": "The speed of sound depends on the air, not on the ambulance. Ravi hears a higher note because the motion squashes up the waves reaching him."
+     },
+     {
+      "t": "The siren gives out the same frequency all along: its note only rises when it is very close to Ravi.",
+      "ok": false,
+      "why": "Distance doesn't change the pitch. The note is higher all the time the ambulance moves towards Ravi, because its motion squashes up the waves."
+     },
+     {
+      "t": "The siren gives out the same frequency all along: Ravi's ears pick up more energy as it nears.",
+      "ok": false,
+      "why": "More energy makes the sound louder, not higher. The pitch rises because the motion squashes up the waves reaching Ravi."
+     }
+    ]
+   },
+   "feedback": "The siren always gives out the same frequency. Moving towards Ravi squashes up the waves in front of it, so he hears a higher frequency; moving away stretches them, so he hears a lower one. The driver moves with the siren, so hears its true note all the time.",
+   "key_terms": [
+    "Doppler effect",
+    "frequency"
+   ],
+   "carried": [
+    1,
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S24-04",
+    "S24-05",
+    "S24-06",
+    "S24-07",
+    "S24-16",
+    "S24-61",
+    "S24-62",
+    "S24-82"
+   ]
   },
   {
    "id": "S24-20",
@@ -11760,7 +12524,12 @@
    "not_with": [
     "S24-22",
     "S24-28",
-    "S24-29"
+    "S24-29",
+    "S27-21",
+    "S27-22",
+    "S27-26",
+    "S27-32",
+    "S28-01"
    ],
    "variants": [
     {
@@ -12103,7 +12872,10 @@
    ],
    "not_with": [
     "S24-23",
-    "S24-27"
+    "S24-27",
+    "S27-21",
+    "S27-26",
+    "S28-01"
    ],
    "variants": [
     {
@@ -12312,7 +13084,18 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S24-21",
+    "S24-26",
+    "S24-30",
+    "S27-04",
+    "S27-06",
+    "S27-42",
+    "S27-47",
+    "S27-51",
+    "S27-64"
+   ]
   },
   {
    "id": "S24-64",
@@ -12369,9 +13152,131 @@
    ],
    "not_with": [
     "S24-20",
-    "S24-25"
+    "S24-25",
+    "S24-31",
+    "S27-43",
+    "S27-44"
    ],
    "source": "original"
+  },
+  {
+   "id": "S24-81",
+   "star": "S24",
+   "spec": "P3.9",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which definition of refraction would score the mark?",
+   "options": [
+    {
+     "t": "A wave changes speed when it passes from one material into another",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A wave keeps its speed but changes its frequency in a new material",
+     "ok": false,
+     "why": "The frequency never changes: the source sets it. Refraction is a change of speed when a wave passes from one material into another."
+    },
+    {
+     "t": "A wave bends and changes its direction as it travels through a material",
+     "ok": false,
+     "why": "Examiners give no mark for this: it leaves out the change of material. Say the wave changes speed when it passes from one material into another."
+    },
+    {
+     "t": "A wave changes its direction when it bounces off the surface of a material",
+     "ok": false,
+     "why": "That is reflection. Refraction happens when a wave passes from one material into another and changes speed."
+    }
+   ],
+   "feedback": "Refraction: a wave changes speed (and usually direction) when it passes from one material into another. In one paper, only just over half of students said that the material changes.",
+   "key_terms": [
+    "refraction",
+    "speed",
+    "material"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S24-20",
+    "S24-21",
+    "S24-26",
+    "S27-04",
+    "S27-51"
+   ]
+  },
+  {
+   "id": "S24-84",
+   "star": "S24",
+   "spec": "P3.9",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A ray of light passes at an angle from air into a glass block and changes direction. A student explains why. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Light travels more slowly in glass than in air.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "One side of each wavefront reaches the glass and slows down first.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The glass absorbs some of the energy of the light.",
+     "ok": false,
+     "why": "True, but absorption doesn't change the direction. The marks are for the change of speed."
+    },
+    {
+     "t": "The frequency of the light falls as it enters the glass.",
+     "ok": false,
+     "why": "The frequency stays the same: the source sets it. The speed changes, and so does the wavelength."
+    },
+    {
+     "t": "Light travels faster in glass, as glass is denser than air.",
+     "ok": false,
+     "why": "Light slows down in glass. The marks are for the change of speed at the boundary."
+    },
+    {
+     "t": "The light reflects off the atoms in the glass that lie in its path.",
+     "ok": false,
+     "why": "Reflection sends light back; it doesn't explain the bend. The light changes direction because it slows down."
+    }
+   ],
+   "feedback": "Light slows down as it passes into glass. Meeting the surface at an angle, one side of each wavefront slows down first, so the wave changes direction, towards the normal.",
+   "key_terms": [
+    "refraction",
+    "wavefront",
+    "speed"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S23-05",
+    "S23-64",
+    "S24-20",
+    "S24-23",
+    "S24-24",
+    "S24-25",
+    "S24-31",
+    "S24-64",
+    "S25-14",
+    "S27-04",
+    "S27-21",
+    "S27-26",
+    "S27-31",
+    "S28-01",
+    "S28-61"
+   ]
   },
   {
    "id": "S25-01",
@@ -12996,7 +13901,13 @@
    "not_with": [
     "S25-01",
     "S25-02",
-    "S25-03"
+    "S25-03",
+    "S27-02",
+    "S27-21",
+    "S27-22",
+    "S27-26",
+    "S27-32",
+    "S28-01"
    ],
    "use": [
     "check",
@@ -13111,7 +14022,19 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S22-03",
+    "S22-10",
+    "S25-01",
+    "S25-03",
+    "S25-04",
+    "S25-05",
+    "S25-10",
+    "S25-11",
+    "S27-01",
+    "S27-03"
+   ]
   },
   {
    "id": "S25-62",
@@ -13166,7 +14089,80 @@
     1,
     3
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S22-02",
+    "S22-03",
+    "S22-10",
+    "S25-06",
+    "S27-01",
+    "S27-44",
+    "S27-45",
+    "S27-46"
+   ]
+  },
+  {
+   "id": "S25-82",
+   "star": "S25",
+   "spec": "P3.10",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student explains how a radio station's signal reaches a radio in a car.",
+   "lines": [
+    "The station sends out radio waves from a tall mast.",
+    "Radio waves are sound waves of a very low frequency.",
+    "So the radio waves travel at the speed of sound.",
+    "So they take about 30 s to reach a car 10 km away."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Radio waves are not sound waves: they are electromagnetic waves, transverse like light.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Radio waves are not sound waves: they are longitudinal waves that travel faster than sound.",
+      "ok": false,
+      "why": "Radio waves are electromagnetic and transverse, like light, so they travel at the speed of light."
+     },
+     {
+      "t": "Radio waves are not sound waves: they are made by a mast, not by a loudspeaker.",
+      "ok": false,
+      "why": "That isn't what makes them different. Radio waves are electromagnetic waves, transverse like light, so they travel at 3.0 × 10⁸ m/s."
+     },
+     {
+      "t": "Radio waves are not sound waves: sound can't travel as far as 10 km through air.",
+      "ok": false,
+      "why": "Loud sounds can travel that far. Radio waves are different because they are electromagnetic waves, transverse like light."
+     }
+    ]
+   },
+   "feedback": "Radio waves are part of the electromagnetic spectrum. They are transverse, like light, and travel at 3.0 × 10⁸ m/s, so they reach the car almost at once. The radio turns the signal into sound.",
+   "key_terms": [
+    "radio waves",
+    "electromagnetic spectrum"
+   ],
+   "carried": [
+    2,
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S22-10",
+    "S25-06",
+    "S25-11",
+    "S25-62",
+    "S26-01",
+    "S26-13"
+   ]
   },
   {
    "id": "S25-20",
@@ -14406,7 +15402,11 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S25-25",
+    "S25-30"
+   ]
   },
   {
    "id": "S25-64",
@@ -14457,7 +15457,137 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S25-20",
+    "S25-21",
+    "S25-22",
+    "S25-28",
+    "S25-29",
+    "S25-30",
+    "S25-31",
+    "S25-32"
+   ]
+  },
+  {
+   "id": "S25-81",
+   "star": "S25",
+   "spec": "P3.11",
+   "type": "order",
+   "level": 1,
+   "stem": "Put these parts of the electromagnetic spectrum in order of increasing frequency, lowest first.",
+   "statements": [
+    {
+     "t": "Microwaves",
+     "why": "Next to radio waves, at the low-frequency end."
+    },
+    {
+     "t": "Infrared",
+     "why": "Just below red light."
+    },
+    {
+     "t": "Visible light",
+     "why": "Red has the lowest frequency, violet the highest."
+    },
+    {
+     "t": "Ultraviolet",
+     "why": "Just above violet light."
+    },
+    {
+     "t": "X-rays",
+     "why": "Only gamma rays have a higher frequency."
+    }
+   ],
+   "feedback": "In order of increasing frequency: radio waves, microwaves, infrared, visible light, ultraviolet, x-rays, gamma rays. The wavelength gets shorter in the same order.",
+   "key_terms": [
+    "electromagnetic spectrum",
+    "frequency"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S25-20",
+    "S25-21",
+    "S25-22",
+    "S25-26",
+    "S25-27",
+    "S25-28",
+    "S25-30",
+    "S25-31",
+    "S25-32",
+    "S25-35",
+    "S25-64"
+   ]
+  },
+  {
+   "id": "S25-83",
+   "star": "S25",
+   "spec": "P3.11",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student explains how x-rays differ from microwaves. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "X-rays have a shorter wavelength than microwaves.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "X-rays have a higher frequency than microwaves.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "X-rays travel faster than microwaves in a vacuum.",
+     "ok": false,
+     "why": "All electromagnetic waves travel at the same speed in a vacuum."
+    },
+    {
+     "t": "X-rays and microwaves have different wavelengths.",
+     "ok": false,
+     "why": "True, but too vague to score: say which one has the shorter wavelength."
+    },
+    {
+     "t": "Microwaves have a higher frequency than x-rays.",
+     "ok": false,
+     "why": "It is the other way round: x-rays are much nearer the gamma-ray end of the spectrum."
+    },
+    {
+     "t": "X-rays and microwaves are both transverse waves.",
+     "ok": false,
+     "why": "True, but it is the same for both, so it isn't a difference."
+    }
+   ],
+   "feedback": "From microwaves to x-rays, the wavelength gets shorter and the frequency gets higher. A comparison should say which one is shorter or higher.",
+   "key_terms": [
+    "wavelength",
+    "frequency",
+    "electromagnetic spectrum"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S25-01",
+    "S25-03",
+    "S25-20",
+    "S25-26",
+    "S25-27",
+    "S25-31",
+    "S25-32",
+    "S25-33",
+    "S25-35",
+    "S25-64",
+    "S25-81"
+   ]
   },
   {
    "id": "S26-01",
@@ -15216,7 +16346,10 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S29-09"
+   ]
   },
   {
    "id": "S26-13",
@@ -15762,7 +16895,113 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S26-02",
+    "S26-03"
+   ]
+  },
+  {
+   "id": "S26-81",
+   "star": "S26",
+   "spec": "P3.12",
+   "type": "order",
+   "level": 1,
+   "stem": "Put the statements in order to show how an x-ray image of a broken arm is made.",
+   "statements": [
+    {
+     "t": "X-rays are sent through the patient's arm.",
+     "why": "They come from an x-ray tube on one side."
+    },
+    {
+     "t": "Bone absorbs most of the x-rays, but soft tissue lets most through.",
+     "why": "Bone absorbs x-rays more strongly."
+    },
+    {
+     "t": "The x-rays that get through reach a detector behind the arm.",
+     "why": "Fewer arrive behind the bone."
+    },
+    {
+     "t": "The bone shows up as a pale shape, with the break as a dark line.",
+     "why": "The gap at the break lets x-rays through."
+    }
+   ],
+   "feedback": "Bone absorbs x-rays more strongly than soft tissue, so fewer reach the detector behind it and the bone shows up pale. X-rays pass through the gap at a break, so it shows as a dark line.",
+   "key_terms": [
+    "x-rays",
+    "absorb"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S26-05",
+    "S26-06",
+    "S26-13",
+    "S26-16",
+    "S26-19"
+   ]
+  },
+  {
+   "id": "S26-83",
+   "star": "S26",
+   "spec": "P3.12",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student explains how gamma rays are used to keep a packet of spices free of bacteria.",
+   "lines": [
+    "The packet is sealed first, so no new bacteria can get in.",
+    "Gamma rays pass through the packaging into the spices.",
+    "The gamma rays kill the bacteria inside.",
+    "But the spices are left radioactive, so they must be stored until it fades."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The spices are not left radioactive: they are only exposed to rays, and no radioactive material enters them.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The spices are not left radioactive: the packaging absorbs the radioactivity before it gets in.",
+      "ok": false,
+      "why": "The packaging can't stop gamma rays: they pass straight through it to reach the bacteria. Being exposed to gamma rays doesn't make the spices radioactive."
+     },
+     {
+      "t": "The spices are not left radioactive: the bacteria soak up all of the radioactivity as they die.",
+      "ok": false,
+      "why": "The bacteria don't soak anything up. Being exposed to gamma rays doesn't make the spices radioactive."
+     },
+     {
+      "t": "The spices are not left radioactive: the gamma rays are all used up in killing off the bacteria.",
+      "ok": false,
+      "why": "Most of the gamma rays pass straight on through. Being exposed to gamma rays doesn't make the spices radioactive."
+     }
+    ]
+   },
+   "feedback": "Gamma rays pass through the sealed packet and kill the bacteria. Being exposed to gamma rays doesn't make the food radioactive, so it is safe to eat straight away.",
+   "key_terms": [
+    "gamma rays",
+    "sterilising"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S26-11",
+    "S26-14",
+    "S26-15",
+    "S26-28",
+    "S26-64"
+   ]
   },
   {
    "id": "S26-20",
@@ -17806,9 +19045,156 @@
     "practice"
    ],
    "not_with": [
-    "S26-28"
+    "S26-26",
+    "S26-28",
+    "S26-30",
+    "S26-32"
    ],
    "source": "original"
+  },
+  {
+   "id": "S26-82",
+   "star": "S26",
+   "spec": "P3.13",
+   "type": "twotier",
+   "level": 1,
+   "stem": "A sunbed gives out visible light, infrared and ultraviolet.",
+   "tier1": {
+    "q": "Which of these can damage surface cells of the skin, leading to skin cancer, and cause blindness?",
+    "options": [
+     {
+      "t": "Ultraviolet",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Infrared",
+      "ok": false,
+      "why": "Too much infrared burns the skin by heating it. Damage to surface cells and to the eyes comes from ultraviolet."
+     },
+     {
+      "t": "Visible light",
+      "ok": false,
+      "why": "Visible light is the least harmful of the three. Damage to surface cells and to the eyes comes from ultraviolet."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Ultraviolet has a higher frequency, so it carries more energy.",
+      "ok": true,
+      "why": "",
+      "sup": "Ultraviolet"
+     },
+     {
+      "t": "Infrared is the part that heats things, and heating is what causes skin cancer.",
+      "ok": false,
+      "why": "Infrared heating causes burns, not skin cancer. That damage comes from ultraviolet, which has a higher frequency and more energy.",
+      "sup": "Infrared"
+     },
+     {
+      "t": "Visible light is what the eyes detect, so it harms them most.",
+      "ok": false,
+      "why": "The eyes detect visible light safely. Ultraviolet has a higher frequency and more energy, so it does the damage.",
+      "sup": "Visible light"
+     },
+     {
+      "t": "Ultraviolet has a longer wavelength, so it goes deeper into the body.",
+      "ok": false,
+      "why": "Ultraviolet has a shorter wavelength than visible light, and it is absorbed near the surface, which is why it harms surface cells.",
+      "sup": "Ultraviolet"
+     }
+    ]
+   },
+   "feedback": "Too much ultraviolet damages surface cells, which can lead to skin cancer, and can cause blindness. It has a higher frequency than visible light and infrared, so it carries more energy. Too much infrared burns the skin.",
+   "key_terms": [
+    "ultraviolet",
+    "infrared"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S26-20",
+    "S26-23",
+    "S26-24",
+    "S26-25",
+    "S26-27",
+    "S26-31",
+    "S26-33"
+   ]
+  },
+  {
+   "id": "S26-84",
+   "star": "S26",
+   "spec": "P3.13",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Workers in a factory that sterilises food with gamma rays are shielded from them. A student explains why gamma rays are dangerous to the workers. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Gamma rays can cause mutations in cells, which can lead to cancer.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Gamma rays are ionising, so they can damage the cells of the body.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Gamma rays make the bodies of the workers radioactive.",
+     "ok": false,
+     "why": "Being exposed to gamma rays doesn't make the body radioactive. The danger is mutations in cells, which can lead to cancer."
+    },
+    {
+     "t": "Gamma rays burn the skin by heating up its surface.",
+     "ok": false,
+     "why": "That is the danger from infrared. Gamma rays pass deep into the body and can cause mutations, which can lead to cancer."
+    },
+    {
+     "t": "Gamma rays heat up the tissue deep inside the body.",
+     "ok": false,
+     "why": "That is the danger from microwaves. Gamma rays can cause mutations in cells, which can lead to cancer."
+    },
+    {
+     "t": "Gamma rays damage surface cells of the skin and can cause blindness.",
+     "ok": false,
+     "why": "That is the danger from ultraviolet. Gamma rays pass deep into the body and can cause mutations, which can lead to cancer."
+    },
+    {
+     "t": "Gamma rays travel at the same speed as light in a vacuum.",
+     "ok": false,
+     "why": "True, but it doesn't explain the danger. The marks are for damage to cells, which can lead to cancer."
+    }
+   ],
+   "feedback": "Too much gamma radiation can cause mutations in the cells of the body, which can lead to cancer. Gamma rays are very penetrating, so they reach organs deep inside, and the workers need thick shielding.",
+   "key_terms": [
+    "gamma rays",
+    "mutation",
+    "cancer"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S26-20",
+    "S26-26",
+    "S26-28",
+    "S26-30",
+    "S26-32",
+    "S26-64",
+    "S26-83"
+   ]
   },
   {
    "id": "S27-01",
@@ -18220,7 +19606,91 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S22-02",
+    "S22-03",
+    "S22-10",
+    "S27-01",
+    "S27-02",
+    "S27-03"
+   ]
+  },
+  {
+   "id": "S27-83",
+   "star": "S27",
+   "spec": "P3.14",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student explains how light waves differ from sound waves. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Light waves are transverse, but sound waves are longitudinal.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Light can travel through a vacuum, but sound can't.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Light travels much faster than sound does in air.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Light can be reflected, but sound can't.",
+     "ok": false,
+     "why": "Sound can be reflected too: an echo is reflected sound."
+    },
+    {
+     "t": "Light can be refracted, but sound can't.",
+     "ok": false,
+     "why": "Sound is refracted too, when its speed changes at a boundary."
+    },
+    {
+     "t": "Light and sound are both electromagnetic waves that carry energy.",
+     "ok": false,
+     "why": "Only light is electromagnetic. Sound is a vibration passed on by particles."
+    }
+   ],
+   "feedback": "Light is a transverse electromagnetic wave: it can cross a vacuum and travels at 3.0 × 10⁸ m/s. Sound is a longitudinal wave passed on by particles, so it can't cross a vacuum, and it travels at about 340 m/s in air. Both can be reflected and refracted.",
+   "key_terms": [
+    "transverse",
+    "longitudinal",
+    "vacuum"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S22-02",
+    "S22-03",
+    "S22-08",
+    "S22-10",
+    "S24-20",
+    "S24-64",
+    "S25-06",
+    "S25-62",
+    "S27-01",
+    "S27-02",
+    "S27-03",
+    "S27-40",
+    "S27-42",
+    "S27-43",
+    "S27-44",
+    "S27-45",
+    "S27-46",
+    "S27-47",
+    "S27-48",
+    "S27-63",
+    "S27-82"
+   ]
   },
   {
    "id": "S27-10a",
@@ -18758,7 +20228,63 @@
    "carried": [
     4
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S27-10",
+    "S27-11",
+    "S28-11"
+   ]
+  },
+  {
+   "id": "S27-84",
+   "star": "S27",
+   "spec": "P3.15",
+   "type": "order",
+   "level": 1,
+   "stem": "A student investigates reflection with a ray box and a flat mirror. Put the steps of her method in order.",
+   "statements": [
+    {
+     "t": "Draw a line along the back of the mirror, and a normal to it.",
+     "why": "The normal is drawn at 90° to the mirror."
+    },
+    {
+     "t": "Shine a narrow ray at the point where the normal meets the mirror.",
+     "why": "The ray hits the mirror where the normal is."
+    },
+    {
+     "t": "Mark the path of each ray with two crosses, far apart.",
+     "why": "One ray going in, one reflected."
+    },
+    {
+     "t": "Remove the mirror and use a ruler to draw each ray.",
+     "why": "This shows the path of the light."
+    },
+    {
+     "t": "Measure both angles from the normal with a protractor.",
+     "why": "Then compare the angle of incidence with the angle of reflection."
+    }
+   ],
+   "feedback": "Draw the mirror line and the normal first, so the ray can be aimed at the right point. Mark each ray before moving the mirror, then draw the rays and measure the angles from the normal. The angle of incidence equals the angle of reflection.",
+   "key_terms": [
+    "law of reflection",
+    "normal",
+    "angle of incidence"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S27-11",
+    "S27-13",
+    "S27-29",
+    "S27-30",
+    "S28-08",
+    "S28-26",
+    "S28-81"
+   ]
   },
   {
    "id": "S27-20",
@@ -19463,7 +20989,10 @@
     "S27-22",
     "S27-24",
     "S27-25",
-    "S27-32"
+    "S27-32",
+    "S28-01",
+    "S28-02",
+    "S28-04"
    ],
    "use": [
     "check",
@@ -19519,7 +21048,82 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S27-28",
+    "S28-06"
+   ]
+  },
+  {
+   "id": "S27-81",
+   "star": "S27",
+   "spec": "P3.16",
+   "type": "spot",
+   "level": 2,
+   "stem": "A ray of light passes at an angle from air into a glass block. A student describes the ray diagram.",
+   "lines": [
+    "Light speeds up as it passes from air into glass.",
+    "So the ray bends away from the normal as it enters the glass.",
+    "So the angle of refraction is bigger than the angle of incidence.",
+    "The ray is drawn as a straight line inside the block."
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Light slows down as it passes from air into glass: glass is a different material, and light travels more slowly in it.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Light slows down as it passes from air into glass: some of its energy is absorbed by the glass.",
+      "ok": false,
+      "why": "Absorption makes light dimmer, not slower. Light simply travels more slowly in glass than in air."
+     },
+     {
+      "t": "Light slows down as it passes from air into glass: its frequency is lowered as it enters the glass.",
+      "ok": false,
+      "why": "The frequency doesn't change: the source sets it. Light simply travels more slowly in glass than in air."
+     },
+     {
+      "t": "Light slows down as it passes from air into glass: it has further to travel inside the glass block than in air.",
+      "ok": false,
+      "why": "Distance doesn't change speed. Light simply travels more slowly in glass than in air."
+     }
+    ]
+   },
+   "feedback": "Light slows down as it enters glass, so a ray at an angle bends towards the normal, and the angle of refraction is smaller than the angle of incidence. Inside the block the ray is a straight line.",
+   "key_terms": [
+    "refraction",
+    "normal",
+    "refractive index"
+   ],
+   "carried": [
+    1,
+    2
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S23-05",
+    "S23-64",
+    "S24-23",
+    "S24-28",
+    "S24-84",
+    "S25-14",
+    "S27-21",
+    "S27-26",
+    "S27-31",
+    "S27-34",
+    "S28-01",
+    "S28-61",
+    "S29-19"
+   ]
   },
   {
    "id": "S27-40",
@@ -20170,6 +21774,10 @@
     "opposite directions": "The particles move both ways, back and forth along the direction of travel. Say parallel."
    },
    "not_with": [
+    "S22-02",
+    "S22-03",
+    "S22-09",
+    "S22-10",
     "S27-01",
     "S27-40",
     "S27-46"
@@ -20324,6 +21932,8 @@
     "sound"
    ],
    "not_with": [
+    "S22-04",
+    "S22-05",
     "S27-40",
     "S27-41",
     "S27-44",
@@ -20386,7 +21996,88 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S27-42",
+    "S27-47"
+   ]
+  },
+  {
+   "id": "S27-82",
+   "star": "S27",
+   "spec": "P3.23",
+   "type": "twotier",
+   "level": 2,
+   "stem": "On a still evening, the air near the ground is cooler than the air higher up. Sound travels faster in warmer air. A sound wave travels upwards at an angle into the warmer air.",
+   "tier1": {
+    "q": "What happens to the sound as it crosses into the warmer air?",
+    "options": [
+     {
+      "t": "It changes direction",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It carries straight on",
+      "ok": false,
+      "why": "Its speed changes as it crosses into the warmer air, so a sound wave meeting the boundary at an angle is refracted, just as light is."
+     },
+     {
+      "t": "It stops at the boundary",
+      "ok": false,
+      "why": "Sound carries on into warmer air; it changes speed, so it is refracted."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Its speed changes, so it is refracted, as light is.",
+      "ok": true,
+      "why": "",
+      "sup": "It changes direction"
+     },
+     {
+      "t": "Only light can be refracted; sound always goes straight on.",
+      "ok": false,
+      "why": "All waves can be refracted. Sound changes speed in the warmer air, so it changes direction.",
+      "sup": "It carries straight on"
+     },
+     {
+      "t": "Sound needs a solid surface to make it change direction.",
+      "ok": false,
+      "why": "Sound changes direction at any boundary where its speed changes, such as between cool and warm air.",
+      "sup": "It carries straight on"
+     },
+     {
+      "t": "The warm air pushes the sound wave upwards as it rises.",
+      "ok": false,
+      "why": "Rising air isn't the reason. The sound changes speed in the warmer air, so it is refracted.",
+      "sup": "It changes direction"
+     }
+    ]
+   },
+   "feedback": "Sound is a wave, so it can be refracted. It changes speed as it passes into the warmer air, so a sound wave meeting the boundary at an angle changes direction.",
+   "key_terms": [
+    "refraction",
+    "sound wave"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S24-20",
+    "S24-21",
+    "S24-25",
+    "S24-31",
+    "S24-64",
+    "S27-43",
+    "S27-44"
+   ]
   },
   {
    "id": "S28-01",
@@ -21087,7 +22778,19 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S27-21",
+    "S27-22",
+    "S27-24",
+    "S27-25",
+    "S27-31",
+    "S27-32",
+    "S27-34",
+    "S28-01",
+    "S28-02",
+    "S28-04"
+   ]
   },
   {
    "id": "S28-64",
@@ -21139,7 +22842,67 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S27-21",
+    "S27-22",
+    "S27-31",
+    "S27-32",
+    "S28-01",
+    "S28-02",
+    "S28-07"
+   ]
+  },
+  {
+   "id": "S28-81",
+   "star": "S28",
+   "spec": "P3.17",
+   "type": "order",
+   "level": 2,
+   "stem": "A student traces the path of a ray of light through a rectangular glass block. Put the steps of her method in order.",
+   "statements": [
+    {
+     "t": "Draw round the glass block on a sheet of paper.",
+     "why": "The outline shows where the sides were."
+    },
+    {
+     "t": "Shine a narrow ray from a ray box into one side, at an angle.",
+     "why": "A narrow ray can be marked accurately."
+    },
+    {
+     "t": "Mark the ray going in and the ray coming out with crosses.",
+     "why": "Two crosses, far apart, on each ray."
+    },
+    {
+     "t": "Lift off the block and draw the ray's path through the outline.",
+     "why": "Join the points where the ray went in and came out."
+    },
+    {
+     "t": "Draw a normal where the ray enters, and measure both angles from it.",
+     "why": "Angles are measured from the normal, not the side."
+    }
+   ],
+   "feedback": "Draw round the block first, so you know where its sides were. Mark the rays while the block is in place, then remove it and join them up. Measure the angles of incidence and refraction from the normal, with a protractor.",
+   "key_terms": [
+    "refraction",
+    "normal",
+    "ray box"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S27-84",
+    "S28-08",
+    "S28-09",
+    "S28-10",
+    "S28-23",
+    "S28-26",
+    "S28-62"
+   ]
   },
   {
    "id": "S28-12a",
@@ -22247,7 +24010,76 @@
     3,
     4
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S27-10",
+    "S27-14",
+    "S28-11"
+   ]
+  },
+  {
+   "id": "S28-82",
+   "star": "S28",
+   "spec": "P3.18",
+   "type": "spot",
+   "level": 2,
+   "stem": "A ray of light passes from air into a glass block. The angle of incidence is 30° and the angle of refraction is 19°. A student works out the refractive index, then predicts what happens at a bigger angle.",
+   "lines": [
+    "n = sin i ÷ sin r",
+    "= sin 30° ÷ sin 19°",
+    "= 1.54",
+    "At 60°, the ray bends more, so the refractive index of the glass is bigger than 1.54.",
+    "So at 60°, the angle of refraction is well below 34°."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The refractive index is still 1.54: it depends on the glass, not on the angle of incidence.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The refractive index is still 1.54: it depends on the angle of refraction, not of incidence.",
+      "ok": false,
+      "why": "It doesn't depend on either angle: sin i ÷ sin r is the same at every angle. The refractive index depends on the glass."
+     },
+     {
+      "t": "The refractive index is still 1.54: it can only be measured at an angle of 30°.",
+      "ok": false,
+      "why": "It can be measured at any angle, and gives the same value each time, because it depends on the glass."
+     },
+     {
+      "t": "The refractive index is still 1.54: it depends on the block's thickness, not on the angle of incidence.",
+      "ok": false,
+      "why": "Thickness makes no difference. The refractive index depends only on the glass, so it is 1.54 at any angle."
+     }
+    ]
+   },
+   "feedback": "The refractive index is a property of the glass, so it is the same at every angle.\nAt 60°: n = sin i ÷ sin r\n1.54 = sin 60° ÷ sin r\nsin r = sin 60° ÷ 1.54\n= 0.562\nr = 34°",
+   "key_terms": [
+    "refractive index",
+    "angle of incidence"
+   ],
+   "carried": [
+    4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S28-12",
+    "S28-14",
+    "S28-15",
+    "S28-16",
+    "S28-17",
+    "S28-18",
+    "S28-25"
+   ]
   },
   {
    "id": "S28-20",
@@ -22579,7 +24411,8 @@
     "S28-20",
     "S28-21",
     "S28-23",
-    "S28-63"
+    "S28-63",
+    "S28-83"
    ],
    "accept_if": [
     [
@@ -22961,7 +24794,72 @@
     3,
     4
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S28-20",
+    "S28-21"
+   ]
+  },
+  {
+   "id": "S28-83",
+   "star": "S28",
+   "spec": "P3.19",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student measures the angle of refraction for several angles of incidence. She explains how she finds the refractive index of the glass from a graph. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Plot sin i on the y-axis against sin r on the x-axis.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Draw a straight line of best fit through the origin.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The gradient of the line is the refractive index.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Plot the angle i against the angle r, without sines.",
+     "ok": false,
+     "why": "i and r themselves aren't proportional, so that graph curves. Plot sin i against sin r."
+    },
+    {
+     "t": "The refractive index is where the line meets the y-axis.",
+     "ok": false,
+     "why": "The line passes through the origin. The refractive index is its gradient."
+    },
+    {
+     "t": "Join each point to the next one with a ruler.",
+     "ok": false,
+     "why": "Draw one straight line of best fit through the points, not dot to dot."
+    }
+   ],
+   "feedback": "n = sin i ÷ sin r, so sin i is proportional to sin r. A graph of sin i against sin r is a straight line through the origin, and its gradient is n. A line of best fit uses all the readings, so it gives a more accurate value.",
+   "key_terms": [
+    "refractive index",
+    "gradient",
+    "line of best fit"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S28-20",
+    "S28-21",
+    "S28-22",
+    "S28-23",
+    "S28-24",
+    "S28-63"
+   ]
   },
   {
    "id": "S29-01",
@@ -23120,7 +25018,10 @@
     "S29-21",
     "S29-22",
     "S29-61",
-    "S29-64"
+    "S29-64",
+    "S29-81",
+    "S29-82",
+    "S29-84"
    ]
   },
   {
@@ -23797,7 +25698,11 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S29-03",
+    "S29-10"
+   ]
   },
   {
    "id": "S29-64",
@@ -23849,7 +25754,90 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S27-23",
+    "S28-03",
+    "S29-01",
+    "S29-06",
+    "S29-08"
+   ]
+  },
+  {
+   "id": "S29-82",
+   "star": "S29",
+   "spec": "P3.20",
+   "type": "typed",
+   "level": 1,
+   "stem": "Complete the definition. Total internal reflection is when all the light is reflected inside a material, as it travels towards a material with a lower refractive index at an angle of incidence greater than the ________ angle.",
+   "answer_hint": "One word",
+   "accept": [
+    "critical",
+    "critical angle",
+    "the critical angle"
+   ],
+   "reject": [
+    "incidence",
+    "refraction",
+    "reflection",
+    "right",
+    "normal",
+    "acute",
+    "obtuse",
+    "refracted",
+    "reflected"
+   ],
+   "tests": {
+    "right": [
+     "critical",
+     "Critical.",
+     "critical angle",
+     "critcal"
+    ],
+    "wrong": [
+     "refraction",
+     "incidence",
+     "normal",
+     "right",
+     "reflection"
+    ]
+   },
+   "feedback": "Total internal reflection: all the light is reflected inside the material. It happens when light travels towards a material with a lower refractive index, at an angle of incidence greater than the critical angle. Examiners give the marks for any two of these three points.",
+   "key_terms": [
+    "total internal reflection",
+    "critical angle"
+   ],
+   "reject_why": {
+    "incidence": "The angle of incidence is the one that must be bigger. It must be bigger than the critical angle.",
+    "refraction": "It is the angle of incidence that matters here: it must be greater than the critical angle.",
+    "reflection": "It is the angle of incidence that matters here: it must be greater than the critical angle.",
+    "right": "No angle of incidence can be greater than a right angle. Say the critical angle.",
+    "normal": "Angles are measured from the normal. The angle of incidence must be greater than the critical angle.",
+    "acute": "Say the critical angle: it is a particular angle for each material.",
+    "obtuse": "No angle of incidence can be obtuse. Say the critical angle.",
+    "refracted": "Say the critical angle: above it, no light is refracted out.",
+    "reflected": "Say the critical angle: above it, all the light is reflected."
+   },
+   "model": "critical",
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S29-01",
+    "S29-02",
+    "S29-04",
+    "S29-10",
+    "S29-11",
+    "S29-15",
+    "S29-16",
+    "S29-21",
+    "S29-22",
+    "S29-62",
+    "S29-81"
+   ]
   },
   {
    "id": "S29-12",
@@ -24536,7 +26524,117 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S29-12",
+    "S29-13",
+    "S29-14",
+    "S29-16",
+    "S29-17"
+   ]
+  },
+  {
+   "id": "S29-81",
+   "star": "S29",
+   "spec": "P3.21",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which definition of the critical angle would score the marks?",
+   "options": [
+    {
+     "t": "The angle of incidence that gives an angle of refraction of 90°",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The angle at which all of the light is totally internally reflected",
+     "ok": false,
+     "why": "Examiners often see this: it mixes up the critical angle with the angles beyond it. Say the angle of incidence that gives an angle of refraction of 90°."
+    },
+    {
+     "t": "The angle of refraction when the ray passes along the boundary",
+     "ok": false,
+     "why": "That angle of refraction is 90°. The critical angle is the angle of incidence that gives it."
+    },
+    {
+     "t": "The angle between the ray and the surface when it is reflected",
+     "ok": false,
+     "why": "Angles are measured from the normal. The critical angle is the angle of incidence that gives an angle of refraction of 90°."
+    }
+   ],
+   "feedback": "The critical angle is the angle of incidence (in the material with the higher refractive index) that gives an angle of refraction of 90°. Above it, the light is totally internally reflected. Examiners say many students don't make clear that it is an angle of incidence.",
+   "key_terms": [
+    "critical angle",
+    "angle of incidence",
+    "angle of refraction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S29-12",
+    "S29-13",
+    "S29-14",
+    "S29-16",
+    "S29-17",
+    "S29-18",
+    "S29-19",
+    "S29-62",
+    "S29-63"
+   ]
+  },
+  {
+   "id": "S29-83",
+   "star": "S29",
+   "spec": "P3.21",
+   "type": "order",
+   "level": 2,
+   "stem": "Light inside a semicircular glass block is aimed at the centre of its flat side. The angle of incidence at the flat side is slowly made bigger, starting from a small angle. Put the statements in order.",
+   "statements": [
+    {
+     "t": "The ray passes out into the air, bending away from the normal.",
+     "why": "At a small angle of incidence, the light refracts out."
+    },
+    {
+     "t": "The ray leaving the block swings closer to the flat side.",
+     "why": "The angle of refraction grows faster than the angle of incidence."
+    },
+    {
+     "t": "The light that leaves just skims along the flat side, at 90° to the normal.",
+     "why": "This happens at the critical angle."
+    },
+    {
+     "t": "No light leaves the block: all of it is reflected inside.",
+     "why": "Above the critical angle, there is total internal reflection."
+    }
+   ],
+   "feedback": "As the angle of incidence grows, the refracted ray bends further from the normal. At the critical angle the angle of refraction is 90°, so the ray travels along the flat side. Above it, all the light is totally internally reflected.",
+   "key_terms": [
+    "critical angle",
+    "total internal reflection"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S28-05",
+    "S28-06",
+    "S29-12",
+    "S29-13",
+    "S29-14",
+    "S29-15",
+    "S29-17",
+    "S29-18",
+    "S29-62",
+    "S29-63",
+    "S29-81"
+   ]
   },
   {
    "id": "S29-20a",
@@ -25315,6 +27413,71 @@
    "source": "original"
   },
   {
+   "id": "S29-84",
+   "star": "S29",
+   "spec": "P3.22",
+   "type": "spot",
+   "level": 2,
+   "stem": "Glass has a refractive index of 1.50 and a critical angle of 42°. Water has a refractive index of 1.33. A student compares their critical angles.",
+   "lines": [
+    "Water's refractive index is smaller than the glass's.",
+    "sin c = 1 ÷ n, so a smaller refractive index gives a smaller critical angle.",
+    "So water's critical angle is less than 42°.",
+    "So light in water is totally internally reflected at smaller angles than in glass."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "A smaller refractive index gives a bigger critical angle: as n gets smaller, 1 ÷ n gets bigger.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A smaller refractive index gives a bigger critical angle: light is slower in a material with a smaller n.",
+      "ok": false,
+      "why": "Light travels faster in a material with a smaller n. The critical angle is bigger because 1 ÷ n gets bigger as n gets smaller."
+     },
+     {
+      "t": "A smaller refractive index gives a bigger critical angle: a smaller n means light bends more.",
+      "ok": false,
+      "why": "A smaller n means light bends less. The critical angle is bigger because 1 ÷ n gets bigger as n gets smaller."
+     },
+     {
+      "t": "A smaller refractive index gives a bigger critical angle: it is measured from the surface.",
+      "ok": false,
+      "why": "The critical angle is measured from the normal. It is bigger because 1 ÷ n gets bigger as n gets smaller."
+     }
+    ]
+   },
+   "feedback": "sin c = 1 ÷ n\nsin c = 1 ÷ 1.33\nsin c = 0.752\nc = 49°\nWater's critical angle is bigger than the glass's 42°.",
+   "key_terms": [
+    "critical angle",
+    "refractive index"
+   ],
+   "carried": [
+    2,
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S29-16",
+    "S29-20",
+    "S29-21",
+    "S29-22",
+    "S29-23",
+    "S29-24",
+    "S29-25",
+    "S29-26"
+   ]
+  },
+  {
    "id": "S73-01",
    "star": "S73",
    "spec": "P3.24",
@@ -25729,7 +27892,11 @@
    ],
    "not_with": [
     "S73-01",
-    "S73-02"
+    "S73-02",
+    "S73-10",
+    "S73-11",
+    "S73-17",
+    "S73-28"
    ],
    "variants": [
     {
@@ -27382,9 +29549,77 @@
     "practice"
    ],
    "not_with": [
+    "S73-01",
+    "S73-02",
+    "S73-07",
     "S73-09"
    ],
    "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S73-83",
+   "star": "S73",
+   "spec": "P3.24",
+   "type": "multi",
+   "pick": "all",
+   "level": 1,
+   "stem": "A loudspeaker cone vibrates strongly, 30 000 times each second, but a teenager with healthy hearing hears nothing. A student explains why. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "30 000 vibrations each second is a frequency of 30 000 Hz.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Its frequency is above the top of the range of human hearing.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The cone vibrates too fast to make the air around it vibrate.",
+     "ok": false,
+     "why": "The cone does make the air vibrate, so a sound wave is sent out. Its frequency is just too high for humans to hear."
+    },
+    {
+     "t": "Sound of such a high frequency can't travel through air at all.",
+     "ok": false,
+     "why": "It travels through air as a sound wave. 30 000 Hz is above 20 000 Hz, the top of the range of human hearing."
+    },
+    {
+     "t": "The sound is too quiet, as its amplitude is too small.",
+     "ok": false,
+     "why": "The cone vibrates strongly, so the sound isn't quiet. Its frequency is too high for humans to hear."
+    },
+    {
+     "t": "Humans can hear sounds only up to about 2000 Hz.",
+     "ok": false,
+     "why": "The range of human hearing goes up to 20 000 Hz. 30 000 Hz is above that."
+    }
+   ],
+   "feedback": "30 000 vibrations each second is a frequency of 30 000 Hz. Humans can hear from 20 Hz to 20 000 Hz, so this sound is too high to hear, however loud it is.",
+   "key_terms": [
+    "range of human hearing",
+    "frequency"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S73-01",
+    "S73-02",
+    "S73-03",
+    "S73-05",
+    "S73-06",
+    "S73-07",
+    "S73-09",
+    "S73-24",
+    "S73-63",
+    "S74-19"
+   ],
    "route": "4PH1"
   },
   {
@@ -27865,6 +30100,9 @@
    ],
    "source": "original",
    "band": "time between claps given",
+   "not_with": [
+    "S27-42"
+   ],
    "route": "4PH1"
   },
   {
@@ -27979,6 +30217,9 @@
    ],
    "source": "original",
    "band": "time for several intervals",
+   "not_with": [
+    "S27-42"
+   ],
    "route": "4PH1"
   },
   {
@@ -28100,6 +30341,9 @@
    ],
    "source": "original",
    "band": "mean of repeats first",
+   "not_with": [
+    "S27-42"
+   ],
    "route": "4PH1"
   },
   {
@@ -28866,6 +31110,7 @@
     5
    ],
    "not_with": [
+    "S27-42",
     "S73-11"
    ],
    "use": [
@@ -29304,6 +31549,9 @@
     "fix"
    ],
    "source": "original",
+   "not_with": [
+    "S74-01"
+   ],
    "route": "4PH1"
   },
   {
@@ -29471,6 +31719,7 @@
     "measurement"
    ],
    "not_with": [
+    "S27-42",
     "S73-11",
     "S73-21",
     "S73-62"
@@ -29588,6 +31837,13 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S27-42",
+    "S73-11",
+    "S73-14",
+    "S73-19",
+    "S73-21"
+   ],
    "route": "4PH1"
   },
   {
@@ -29644,6 +31900,205 @@
     2
    ],
    "source": "original",
+   "not_with": [
+    "S73-16",
+    "S73-17",
+    "S73-23",
+    "S73-25"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S73-81",
+   "star": "S73",
+   "spec": "P3.25",
+   "type": "order",
+   "level": 1,
+   "stem": "Two students measure the speed of sound across a playing field. Put the steps of their method in order.",
+   "statements": [
+    {
+     "t": "One student bangs two blocks together, high above her head.",
+     "why": "The other student must be able to see the blocks hit."
+    },
+    {
+     "t": "The other starts a stopwatch on seeing the blocks hit.",
+     "why": "Light arrives almost at once, so this marks when the bang is made."
+    },
+    {
+     "t": "The same student stops the stopwatch on hearing the bang.",
+     "why": "The sound has now crossed the field."
+    },
+    {
+     "t": "They repeat this several times and work out the mean time.",
+     "why": "A mean reduces the effect of random errors, such as reaction time."
+    },
+    {
+     "t": "They divide the measured distance by the mean time.",
+     "why": "Speed = distance ÷ time."
+    }
+   ],
+   "feedback": "Light arrives almost at once, so timing starts when the blocks are seen to hit and stops when the bang is heard. Repeat and take a mean, then speed = distance ÷ mean time.",
+   "key_terms": [
+    "speed of sound",
+    "mean",
+    "stopwatch"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S73-10",
+    "S73-12",
+    "S73-13",
+    "S73-16",
+    "S73-17",
+    "S73-18",
+    "S73-22",
+    "S73-23",
+    "S73-25",
+    "S73-61",
+    "S73-64"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S73-82",
+   "star": "S73",
+   "spec": "P3.25",
+   "type": "spot",
+   "level": 2,
+   "stem": "Two students measure the speed of sound across a playing field, timing a bang with a stopwatch. One of them plans how to get a better result.",
+   "lines": [
+    "Stand at least 100 m apart, so the time is long enough to measure.",
+    "Repeat the timing several times and work out the mean.",
+    "Bang the blocks together as hard as possible, so the bang is easy to hear.",
+    "A louder bang also travels faster, so it reaches the timer sooner than a quiet bang would."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "A louder bang is easier to hear, but no faster: its speed depends on the air, not the loudness.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A louder bang is easier to hear, but no faster: its extra energy is lost in the first few metres.",
+      "ok": false,
+      "why": "The loud bang keeps its extra energy far enough to be heard clearly. Its speed is the same because the speed of sound depends on the air, not on the loudness."
+     },
+     {
+      "t": "A louder bang is easier to hear, but no faster: a bigger amplitude is cancelled by a lower frequency.",
+      "ok": false,
+      "why": "Loudness doesn't change the frequency. The speed of sound depends on the air, not on the loudness."
+     },
+     {
+      "t": "A louder bang is easier to hear, but no faster: sound always travels at its speed in a vacuum.",
+      "ok": false,
+      "why": "Sound can't travel through a vacuum at all. Its speed depends on the air, not on the loudness."
+     }
+    ]
+   },
+   "feedback": "The speed of sound is set by the air it travels through, mainly its temperature, not by how loud the sound is. A loud bang is still worth making, so that it is easy to hear.",
+   "key_terms": [
+    "speed of sound",
+    "loudness"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S24-04",
+    "S24-61",
+    "S73-12",
+    "S73-13",
+    "S73-15",
+    "S73-16",
+    "S73-26"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S73-84",
+   "star": "S73",
+   "spec": "P3.25",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A student claps in time with the echoes from a tall wall 85 m away. She then moves back until she is 170 m from the wall.",
+   "tier1": {
+    "q": "How does the time between claps change?",
+    "options": [
+     {
+      "t": "It doubles",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It stays the same",
+      "ok": false,
+      "why": "The sound now travels twice as far to the wall and back, at the same speed, so it takes twice as long."
+     },
+     {
+      "t": "It halves",
+      "ok": false,
+      "why": "The sound has further to go, not less far. Twice the distance at the same speed takes twice the time."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The sound travels twice as far, at the same speed.",
+      "ok": true,
+      "why": "",
+      "sup": "It doubles"
+     },
+     {
+      "t": "The speed of sound goes up over a longer distance.",
+      "ok": false,
+      "why": "The speed of sound is set by the air, not by the distance. Twice as far at the same speed takes twice as long.",
+      "sup": "It stays the same"
+     },
+     {
+      "t": "The echo comes back at once, however far away the wall is.",
+      "ok": false,
+      "why": "Sound takes time to travel: twice as far at the same speed takes twice as long.",
+      "sup": "It stays the same"
+     },
+     {
+      "t": "A fainter echo from further away is heard sooner.",
+      "ok": false,
+      "why": "Loudness doesn't change the speed. The echo has twice as far to travel, so it takes twice as long.",
+      "sup": "It halves"
+     }
+    ]
+   },
+   "feedback": "Between claps the sound goes to the wall and back. At 170 m it travels 340 m instead of 170 m, at the same speed, so the time between claps doubles.",
+   "key_terms": [
+    "echo",
+    "speed of sound"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S27-42",
+    "S73-11",
+    "S73-21",
+    "S73-29",
+    "S73-62"
+   ],
    "route": "4PH1"
   },
   {
@@ -30813,6 +33268,9 @@
     "practice"
    ],
    "not_with": [
+    "S74-01",
+    "S74-02",
+    "S74-03",
     "S74-04"
    ],
    "source": "original",
@@ -32807,6 +35265,10 @@
     4
    ],
    "source": "original",
+   "not_with": [
+    "S74-06",
+    "S74-13"
+   ],
    "route": "4PH1"
   },
   {
@@ -32870,6 +35332,133 @@
     6
    ],
    "source": "original",
+   "not_with": [
+    "S74-13",
+    "S74-14"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S74-81",
+   "star": "S74",
+   "spec": "P3.27",
+   "type": "order",
+   "level": 2,
+   "stem": "A student uses a microphone and an oscilloscope to find the frequency of the note from a tuning fork. Put the steps in order.",
+   "statements": [
+    {
+     "t": "Connect the microphone to the oscilloscope and hold it near the fork.",
+     "why": "The microphone turns the sound into a changing voltage."
+    },
+    {
+     "t": "Adjust the time base until a few complete waves fill the screen.",
+     "why": "Then the waves are easy to count and measure."
+    },
+    {
+     "t": "Count the squares across one complete wave.",
+     "why": "One complete wave takes one time period."
+    },
+    {
+     "t": "Multiply by the time base, in seconds per square, to get the time period.",
+     "why": "Each square across shows a set time."
+    },
+    {
+     "t": "Use f = 1 ÷ T to work out the frequency.",
+     "why": "The frequency is the number of waves each second."
+    }
+   ],
+   "feedback": "The microphone turns the sound into a trace. With a few waves on the screen, the squares across one wave × the time base gives the time period, T. Then f = 1 ÷ T.",
+   "key_terms": [
+    "oscilloscope",
+    "time base",
+    "frequency"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S74-01",
+    "S74-02",
+    "S74-04",
+    "S74-06",
+    "S74-12",
+    "S74-13",
+    "S74-14",
+    "S74-15",
+    "S74-16",
+    "S74-61",
+    "S74-62",
+    "S74-64"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S74-83",
+   "star": "S74",
+   "spec": "P3.27",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "On an oscilloscope trace of a note, one complete wave spans 5 squares. The time base is 0.4 ms per square. A student works out the frequency. Which steps would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "T = 5 × 0.4 ms",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "T = 0.0020 s",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "f = 1 ÷ 0.0020",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "f = 5 × 0.4 ms",
+     "ok": false,
+     "why": "5 × 0.4 ms is the time for one wave, the time period, not the frequency."
+    },
+    {
+     "t": "f = 1 ÷ 2.0",
+     "ok": false,
+     "why": "The time period must be in seconds: 2.0 ms is 0.0020 s."
+    },
+    {
+     "t": "T = 5 ÷ 0.4 ms",
+     "ok": false,
+     "why": "Multiply the squares by the time per square: 5 × 0.4 ms = 2.0 ms."
+    }
+   ],
+   "feedback": "T = 5 × 0.4 ms\n= 2.0 ms\n= 0.0020 s\nf = 1 ÷ T\nf = 1 ÷ 0.0020\n= 500 Hz",
+   "key_terms": [
+    "time base",
+    "time period",
+    "frequency"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S74-06",
+    "S74-10",
+    "S74-11",
+    "S74-12",
+    "S74-13",
+    "S74-15",
+    "S74-16",
+    "S74-61",
+    "S74-64",
+    "S74-81"
+   ],
    "route": "4PH1"
   },
   {
@@ -34957,6 +37546,83 @@
    "route": "4PH1"
   },
   {
+   "id": "S74-84",
+   "star": "S74",
+   "spec": "P3.28",
+   "type": "twotier",
+   "level": 1,
+   "stem": "Tuning fork P vibrates 256 times each second. Tuning fork Q vibrates 512 times each second.",
+   "tier1": {
+    "q": "Which fork gives the higher-pitched note?",
+    "options": [
+     {
+      "t": "Fork Q",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Fork P",
+      "ok": false,
+      "why": "P vibrates fewer times each second, so its frequency is lower, and so is its pitch."
+     },
+     {
+      "t": "Both the same",
+      "ok": false,
+      "why": "Pitch depends on the frequency of vibration, and Q's is twice P's."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Pitch depends on frequency, which is higher for fork Q.",
+      "ok": true,
+      "why": "",
+      "sup": "Fork Q"
+     },
+     {
+      "t": "Pitch depends on amplitude, which is higher for fork P.",
+      "ok": false,
+      "why": "Amplitude sets the loudness, not the pitch, and neither amplitude is given. Pitch depends on frequency, and Q's is twice P's.",
+      "sup": "Fork P"
+     },
+     {
+      "t": "Pitch depends on loudness, which is the same for both forks.",
+      "ok": false,
+      "why": "Loudness isn't given, and it sets how loud the note is, not its pitch. Pitch depends on frequency.",
+      "sup": "Both the same"
+     },
+     {
+      "t": "Pitch depends on wave speed, which is higher for fork P.",
+      "ok": false,
+      "why": "Both sounds travel at the same speed in air. Pitch depends on frequency, and Q's is higher.",
+      "sup": "Fork P"
+     }
+    ]
+   },
+   "feedback": "The pitch of a sound depends on the frequency of vibration of its source. Q vibrates 512 times each second (512 Hz), twice as often as P, so its note is higher.",
+   "key_terms": [
+    "pitch",
+    "frequency"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S74-20",
+    "S74-21",
+    "S74-22",
+    "S74-24",
+    "S74-25",
+    "S74-82"
+   ],
+   "route": "4PH1"
+  },
+  {
    "id": "S74-26",
    "star": "S74",
    "spec": "P3.29",
@@ -35389,6 +38055,80 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S74-20",
+    "S74-24",
+    "S74-26",
+    "S74-27"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S74-82",
+   "star": "S74",
+   "spec": "P3.29",
+   "type": "spot",
+   "level": 2,
+   "stem": "A guitar string is plucked gently, then plucked harder. Its sound is shown on an oscilloscope with the same settings each time. A student explains how the trace changes.",
+   "lines": [
+    "Plucked harder, the string vibrates with a bigger amplitude.",
+    "So the second sound is louder.",
+    "A louder sound has a higher frequency, so the waves on the trace are closer together.",
+    "So the second note sounds higher than the first."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The waves stay the same distance apart: loudness depends on amplitude, so only their height changes.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The waves stay the same distance apart: the louder sound travels faster, which cancels out the change.",
+      "ok": false,
+      "why": "Loudness doesn't change the speed of sound. The waves stay the same distance apart because the frequency is the same: only the amplitude has changed."
+     },
+     {
+      "t": "The waves stay the same distance apart: the oscilloscope changes its time base to suit each sound.",
+      "ok": false,
+      "why": "The settings stay the same. The waves stay the same distance apart because the frequency is the same: only the amplitude has changed."
+     },
+     {
+      "t": "The waves stay the same distance apart: a louder sound has a longer wavelength, keeping f fixed.",
+      "ok": false,
+      "why": "The wavelength doesn't change either. Loudness depends on amplitude, so only the height of the waves changes."
+     }
+    ]
+   },
+   "feedback": "Loudness depends on the amplitude of vibration, and pitch on its frequency. Plucking harder gives a bigger amplitude but the same frequency, so the trace has taller waves, the same distance apart, and the note has the same pitch.",
+   "key_terms": [
+    "amplitude",
+    "loudness",
+    "pitch"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S74-20",
+    "S74-21",
+    "S74-24",
+    "S74-25",
+    "S74-26",
+    "S74-27",
+    "S74-28",
+    "S74-29",
+    "S74-30",
+    "S74-63"
+   ],
    "route": "4PH1"
   }
  ],
