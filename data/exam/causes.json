@@ -1,0 +1,610 @@
+{
+ "_about": "Why a wrong option loses the mark, decided in advance for released multiple-choice parts (John, 24 Dec 2026: the website, not the student, works out the reason where it can). Keyed by part id, then option letter. knowledge = didn't know the idea; application = knew it but couldn't use it here; technique = units, powers of ten, rounding or misreading. An option is left out when it could come from two causes; picture-only options are mostly left out. Read by tools/topic/gen_exam.py (record field \"cause\").",
+ "IG-PH-1P-1906-Q1ai": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-1906-Q1bi": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-1906-Q1bii": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-1906-Q5bii": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-1906-R-Q1aii": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-1906-R-Q1aiii": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-1906-R-Q3b": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "application"
+ },
+ "IG-PH-1P-1906-R-Q8ai": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-1906-R-Q8aii": {
+  "A": "knowledge"
+ },
+ "IG-PH-1P-1906-R-Q8c": {
+  "A": "knowledge",
+  "C": "application"
+ },
+ "IG-PH-1P-2001-Q3a": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2001-Q3b": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2001-Q9eii": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2001-R-Q1a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2001-R-Q1b": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2001-R-Q1c": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2001-R-Q3ai": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2001-R-Q3aii": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2001-R-Q7ai": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2011-R-Q2c": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2011-R-Q4a": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2011-R-Q4di": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2101-Q5b": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "application"
+ },
+ "IG-PH-1P-2101-Q5dii": {
+  "A": "application",
+  "B": "application"
+ },
+ "IG-PH-1P-2101-R-Q1bi": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2101-R-Q1bii": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2106-Q1ai": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2106-Q1aii": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2106-Q1aiii": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2111-Q12a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2111-Q5a": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2111-Q5b": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2201-Q12bii": {
+  "A": "application"
+ },
+ "IG-PH-1P-2201-Q1a": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2201-Q1bi": {
+  "A": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2201-Q1bii": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2201-Q3ci": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2201-R-Q1a": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "application"
+ },
+ "IG-PH-1P-2201-R-Q1b": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2201-R-Q2a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2201-R-Q2d": {
+  "A": "application",
+  "C": "application",
+  "D": "application"
+ },
+ "IG-PH-1P-2206-Q12di": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2206-Q2a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2206-Q2b": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2206-Q2c": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2206-Q2d": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2206-Q2e": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2206-Q2f": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2206-R-Q1a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2206-R-Q1b": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2206-R-Q1c": {
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2301-Q5b": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2301-Q6a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2301-R-Q2c": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2306-Q1a": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2306-Q1b": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2306-R-Q2a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2306-R-Q2b": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2306-R-Q4a": {
+  "C": "technique"
+ },
+ "IG-PH-1P-2306-R-Q7bi": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2311-Q1a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2311-Q1b": {
+  "A": "knowledge",
+  "B": "knowledge"
+ },
+ "IG-PH-1P-2311-Q1c": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2311-Q4a": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2406-Q2a": {
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2406-Q2b": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2406-Q2c": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2406-Q2d": {
+  "B": "application",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2406-Q2e": {
+  "A": "application",
+  "B": "application",
+  "D": "application"
+ },
+ "IG-PH-1P-2406-Q6b": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2406-R-Q7biii": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2406-R-Q8ai": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "application"
+ },
+ "IG-PH-1P-2411-Q11a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2411-Q1bii": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2506-Q4b": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2506-Q4c": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2506-Q7ai": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-1P-2506-R-Q10aiv": {
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2506-R-Q1biii": {
+  "A": "knowledge",
+  "B": "knowledge"
+ },
+ "IG-PH-1P-2506-R-Q9ai": {
+  "A": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-1P-2506-R-Q9bi": {
+  "A": "application",
+  "C": "application",
+  "D": "application"
+ },
+ "IG-PH-2P-1906-Q1a": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-1906-Q1b": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-2P-1906-Q1c": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-1906-R-Q1aii": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-1906-R-Q1aiii": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-1906-R-Q3ai": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2001-Q1bi": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2001-Q4bi": {
+  "B": "application",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2001-Q8a": {
+  "C": "application"
+ },
+ "IG-PH-2P-2001-R-Q1b": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2011-Q3bi": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "technique"
+ },
+ "IG-PH-2P-2011-Q8cii": {
+  "C": "application"
+ },
+ "IG-PH-2P-2011-R-Q1aiii": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2011-R-Q5ai": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2011-R-Q5aii": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2101-Q1bi": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2101-Q1bii": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2101-Q1biii": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-2P-2101-R-Q1ai": {
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2101-R-Q1aii": {
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2101-R-Q1aiv": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-2P-2106-Q1ai": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2106-Q1bi": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2106-Q1bii": {
+  "B": "application",
+  "C": "application",
+  "D": "application"
+ },
+ "IG-PH-2P-2111-Q1b": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2111-Q2bii": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2201-Q1a": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2201-Q1biv": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2201-Q3a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-2P-2201-R-Q6b": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-2P-2206-Q2a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-2P-2206-R-Q3ci": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "application"
+ },
+ "IG-PH-2P-2301-R-Q1a": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2306-Q1a": {
+  "A": "technique",
+  "C": "technique"
+ },
+ "IG-PH-2P-2306-Q2bii": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-2P-2306-Q5di": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2311-Q2aii": {
+  "B": "application",
+  "C": "application",
+  "D": "application"
+ },
+ "IG-PH-2P-2406-Q4ai": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2406-Q4aii": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2411-Q1a": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2411-Q1b": {
+  "A": "knowledge",
+  "C": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2506-Q2a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ },
+ "IG-PH-2P-2506-Q6a": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "C": "knowledge"
+ },
+ "IG-PH-2P-2506-R-Q2bi": {
+  "B": "knowledge",
+  "C": "knowledge",
+  "D": "application"
+ },
+ "IG-PH-2P-2506-R-Q2cii": {
+  "A": "knowledge",
+  "B": "knowledge",
+  "D": "knowledge"
+ }
+}
