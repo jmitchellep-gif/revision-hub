@@ -88,3 +88,5 @@ button.tl{cursor:pointer}.tl.lift{position:relative;z-index:5;background:var(--l
 .pwh .gold:has(~.quiet~.quiet){width:min(300px,100%)}
 .ask .err{order:9}
 @media(max-width:760px){.pwh .gold:has(~.quiet~.quiet){width:100%}}
+.fin .rr{padding:5px 0}
+@media(max-width:360px){.plan .tabs a{white-space:normal}.plan .tabs{gap:6px;justify-content:space-between}}

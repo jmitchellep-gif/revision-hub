@@ -161,7 +161,7 @@ window.Plan = (function () {
     var seq = o ? JSON.parse(JSON.stringify(o.seq)) : build(len), at = 0; seq.forEach(function (s) { s.at = at; at += s.m; }); return seq;
   }
   /** A step in words, for the one line that says what changed. */
-  function said(s) { return s.k === 'rest' ? 'the break' : ({ check: 'the check on ', review: 'the review of ', mixed: 'the review of ', learn: 'the lesson on ', improve: 'work on ', practise: 'practice on ', rate: 'rating ', exam: 'exam questions on ' }[s.k] || '') + s.name; }
+  function said(s) { return s.k === 'rest' ? 'the break' : ({ check: 'the check on ', review: 'the review of ', mixed: 'the review of ', learn: 'the lesson on ', improve: 'work on ', practise: 'practice on ', rate: 'rating ', diagnostic: 'the diagnostic test on ', lab: 'the ', exam: 'exam questions on ' }[s.k] || '') + s.name; }
   function total(seq) { return seq.reduce(function (n, s) { return n + s.m; }, 0); }
   /** Change today's plan. Breaks that no longer sit between two steps go. */
   function edit(say, fn) {
@@ -177,7 +177,7 @@ window.Plan = (function () {
     if (!had) add(reviews(3)); if (!seq.some(function (x) { return x.k === 'diagnostic'; })) add(diagnostic(t));
     var B = blocksFor(t).concat(topicNow() ? [] : blocksFor(0)); B.some(function (b) { return b.length > 1 && add(b[0]) && ++n === 2; }); B.some(function (b) { return b.length === 1 && add(b[0]); });
     n = 0; examStars(t).concat(topicNow() ? [] : examStars(0)).some(function (x) { return !have[x] && add(exam(x, s.k === 'exam' ? s.m : 10)) && ++n === (s.k === 'exam' ? 2 : 1); });
-    var l = S.LABS.filter(function (l) { return l.t === t; })[0] || S.LABS[0]; if (!seq.some(function (x) { return x.k === 'lab'; })) add(item(labStep(l)));
+    var l = S.LABS.filter(function (l) { return l.t === t; })[0]; if (l && !seq.some(function (x) { return x.k === 'lab'; })) add(item(labStep(l)));
     return out.slice(0, 6);
   }
   /** Why this order, saying only what is true of this session. */
@@ -236,7 +236,7 @@ window.Plan = (function () {
   function begin() { var seq = plan(); S.mine.session = { day: iso(midnight()), t0: Date.now(), i: 0, steps: seq.map(function (s, i) { var o = {}; ['k', 'star', 't', 'm', 'title', 'name', 'why', 'run', 'href'].forEach(function (f) { o[f] = s[f]; }); if (s.k === 'rest') o.next = seq[i + 1].title; return o; }), did: [] }; S.save(); go(); }
   /** Do the step the session has reached. */
   function go() {
-    var g = live(), s = g && step(g); if (!s) return;
+    var g = live(), s = g && step(g), o = $('.toast'); if (!s) return; if (o) o.remove();     // an old Undo must not take back a finished step
     if (s.run) return Run.start(s.run);
     if (s.href) { s.opened = 1; S.save(); window.open(s.href, '_blank'); if (location.hash === '#plan') redraw(); else location.hash = '#plan'; return; }     // exam questions and labs are pages of their own: they open in a new tab, and Done here moves on
     if (s.k === 'rate') { location.hash = '#rate/' + s.t; return; }
@@ -251,8 +251,8 @@ window.Plan = (function () {
   }
   /** A check that went badly: the point that lost most marks comes before the exam questions on the same idea, inside the same time. */
   function adapt(g, s, r) {
-    var n = step(g), w = s.k === 'check' && r.of && 100 * r.got / r.of < CosmosStars.lightMark(S.target()) && S.mine.weak.filter(function (w) { return w.star === s.star; })[0];
-    if (w && n.k === 'exam' && n.star === s.star) { var fits = n.m >= 11; if (fits) size(n, n.m - 5); g.steps.splice(g.i, fits ? 0 : 1, item(S.improve(w))); }
+    var n = step(g).k === 'rest' ? g.steps[g.i + 1] : step(g), at = g.steps.indexOf(n), w = s.k === 'check' && r.of && 100 * r.got / r.of < CosmosStars.lightMark(S.target()) && S.mine.weak.filter(function (w) { return w.star === s.star; })[0];
+    if (w && n.k === 'exam' && n.star === s.star) { var fits = n.m >= 11; if (fits) size(n, n.m - 5); else g.steps.splice(at, 1); g.steps.splice(g.i, 0, item(S.improve(w))); if (step(g).k !== 'end' && g.steps[g.i + 1].k === 'rest' && g.steps[g.i + 2].k === 'end') g.steps.splice(g.i + 1, 1); }
   }
   /** Done on the rating page. The step is only finished if something was rated. */
   function rated(t) { var g = live(), s = g && step(g); if (s && s.k === 'rate' && s.t === t && S.topic(t).rated) { g.did.push({ k: 'rate', name: s.name }); g.i++; S.save(); } location.hash = '#plan'; }
@@ -430,15 +430,17 @@ window.Plan = (function () {
     unskip: function () { var g = S.mine.session; if (g && g.kept && S.mine.done) delete S.mine.done[g.kept]; S.mine.session = JSON.parse(kept); S.save(); redraw(); toast('Undone'); }, close: function () { S.mine.session = null; S.save(); location.hash = '#home'; },
     why: function () { Pages.pop('Why this order?', '<ul class="plain why3">' + reasons(plan()).map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>'); },
     past: function () { var g = live(); g.i++; S.save(); go(); },
-    did: function () { var g = live(), s = step(g); g.did.push({ k: s.k, star: s.star, name: s.name }); g.i++; S.save(); redraw(); },
+    did: function () { var o = $('.toast'); if (o) o.remove(); var g = live(), s = step(g); g.did.push({ k: s.k, star: s.star, name: s.name }); g.i++; S.save(); redraw(); },
     row: function (d) { if (!justDragged) row(+d.n); }, leave: function () { var i = ed.row, s = plan()[i]; Pages.shut(); edit('Left out ' + said(s), function (q) { q.splice(i, 1); }); },
     mv: function (d) { var to = ed.row + +d.n; Pages.shut(); move(ed.row, to); document.querySelector('[data-pl=row][data-n="' + to + '"]').focus(); row(to); var b = document.querySelector('.pop [data-pl=mv][data-n="' + d.n + '"]'); if (!b.disabled) b.focus(); },
     swap: function (d) {
       var i = ed.row, x = ed.seq[+d.n]; Pages.shut();
       edit('Swapped in ' + said(x), function (q) {     // a lesson's own check, and the exam questions on the same idea, go with it
-        var old = q[i], c = q[i + 1], pair = old.k === 'learn' || old.k === 'improve', to = x.k === 'learn' || x.k === 'improve'; q[i] = x; if (!pair) return;
+        var old = q[i], c = q[i + 1], pair = old.k === 'learn' || old.k === 'improve', to = x.k === 'learn' || x.k === 'improve'; q[i] = x; if (!pair) { if (x.k === 'learn') q.splice(i + 1, 0, checked(x.star)); return; }
         if (c.k === 'check' && c.star === old.star) { if (to) q[i + 1] = checked(x.star); else q.splice(i + 1, 1); }
         if (to) q.forEach(function (e, n) { if (n > i && e.k === 'exam' && e.star === old.star) q[n] = exam(x.star, e.m); });
+        else if (!S.life()[old.star].stage) for (var n = q.length - 1; n > i; n--) if (q[n].k === 'exam' && q[n].star === old.star) q.splice(n, 1);     // no exam questions on an idea that is no longer taught
+        if (x.k === 'diagnostic') while (total(q) > length() && q.length > i + 2) { var out = q.splice(q.length - 2, 1)[0]; if (out.k === 'check' && q[q.length - 2].k === 'learn' && q.length > i + 2) q.splice(q.length - 2, 1); }     // a long test takes the time of the steps after it
       });
     },
     again: function () { renew('Back to the suggestion', function () {}); }, reviews: function () { Run.start(reviews().run); },
