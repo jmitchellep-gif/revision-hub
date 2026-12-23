@@ -159,3 +159,18 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  /* the round windows onto the night sky that show a star's stage */
  --stu-night1:#2B3F7E; --stu-night2:#0E1429; --stu-night-dot:#C9D6FF; --stu-star:#FFF6D6; --stu-star-glow:#F5B301; --stu-ember:#E8925A; --stu-cloud:#8FA4E8;
 }
+:root{
+ /* the approved student dashboard, story off (mockups/student/dashboard.html), from ChatGPT's design of 24 Dec */
+ --dash-night:#14263B; --dash-bar:linear-gradient(90deg,#0E2135E8 0%,#11263BE5 62%,#10263DCC 100%); --dash-veil:linear-gradient(115deg,#101E32A0,#182A435E 62%,#1021398F); --dash-bar-line:#71899A;
+ --dash-bar-ink:#FAFCFF; --dash-bar-on:#45657C; --dash-switch:#70869B; --dash-face:#E7F0F7; --dash-face-ink:#244054; --dash-core:#FFDE8F; --dash-arm:#DCEFFF; --dash-arm2:#B5D9F6;
+ --dash-ink:#1F3749; --dash-shadow:0 5px 15px #0002; --dash-shadow-low:0 3px 10px #0002;
+ --dash-now:#223F58; --dash-now-ink:#F8FBFF; --dash-now-soft:#DBE8F2; --dash-now-dot:#FFD25C; --dash-now-dot-ink:#21364A;                    /* the first step, navy */
+ --dash-plan:#FFF1D9; --dash-plan-line:#EDCB95; --dash-plan-head:#54351D; --dash-plan-ink:#3E3225; --dash-plan-soft:#70501F; --dash-plan-note:#745D40; --dash-plan-link:#74501C;     /* the session, cream */
+ --dash-seg:#EED9AC; --dash-seg-ink:#50391E; --dash-route:#B49A68; --dash-dot:#F2D8A6; --dash-dot-ink:#64471F; --dash-rest:#E8DFCD; --dash-rest-ink:#6A573B; --dash-pick:#F4DFB7; --dash-pick-line:#DFC18A; --dash-pick-hover:#EBCC8B;
+ --dash-stats:#F9F7FC; --dash-stats-line:#E3DDEB; --dash-stats-soft:#58476F; --dash-stats-ink:#3F2F61; --dash-stats-hover:#EEE8F6;                                /* grades and totals, lilac */
+ --dash-know:#E8F3FA; --dash-know-line:#C7DEED; --dash-know-rule:#C9DFE8; --dash-know-head:#274D6A; --dash-know-soft:#465D70; --dash-know-hover:#D7EBF6; --dash-track:#C3D7E6; --dash-none:#485F75;     /* physics, blue */
+ --dash-strong:#168367; --dash-getting:#428BC3; --dash-started:#C6DBEB; --dash-started-line:#7BA2C1; --dash-empty:#FFFFFF; --dash-empty-line:#8FA6B8;             /* the four stages */
+ --dash-conf:#297BA3; --dash-exam:#40517F; --dash-hatch:#FFFFFF7F; --dash-notch:#FFFFFF9C; --dash-due:#B78529; --dash-review:#795719;
+ --dash-skill:#CEE8DB; --dash-skill-line:#AFD3C1; --dash-skill-rule:#ADCCBA; --dash-skill-head:#315B4B; --dash-skill-soft:#40594C; --dash-skill-track:#B5D4C1; --dash-skill-link:#1F5A45; --dash-skill-hover:#BCDDCB;     /* core skills, green */
+ --dash-step:#E3EDF3; --dash-over:#A23C27;
+}

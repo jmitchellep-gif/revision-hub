@@ -1,4 +1,4 @@
-/* Four made-up students for the student view, one for each moment in docs/student-view-brief.md. No real names or results.
+/* Five made-up students for the student view, one for each moment in docs/student-view-brief.md. No real names or results.
    Dates count back from today, so the page never looks out of date. */
 window.StudentDemo = (function () {
   'use strict';
@@ -7,6 +7,7 @@ window.StudentDemo = (function () {
     chloe: { name: 'Chloe', label: 'A normal 20 minutes', target: 6, old: 'discovering' },
     sam: { name: 'Sam', label: 'First visit', target: null, old: 'new' },
     leo: { name: 'Leo', label: 'Back after a week', target: 7, old: 'halfway', launched: true },
+    ella: { name: 'Ella', label: 'A little evidence', target: 5, old: 'discovering' },
     maya: { name: 'Maya', label: 'Night before a test', target: 7, old: 'ready', launched: true }
   };
   /* For each topic: stages out along its stars (0 not started, 1 tried, 2 igniting, 3 main-sequence, F main-sequence and fading),
@@ -28,6 +29,11 @@ window.StudentDemo = (function () {
       ['0000000000', null, null, []], ['00000000', null, null, []],
       ['3FF23322', [77, 3], [74, 18], [5, 4, 4, 3, 4, 4, 3, 3]],
       ['000000000', null, null, []]],
+    ella: [
+      ['2110000000000000', [67, 2], null, [3, 2, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+      ['100000000000', null, null, [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+      ['0000000000', null, null, []], ['00000000', null, null, []], ['0000000000', null, null, []], ['00000000', null, null, []],
+      ['00000000', null, null, []], ['000000000', null, null, []]],
     maya: [
       ['2232212212322112', [59, 2], [54, 25], [4, 4, 4, 3, 3, 4, 3, 3, 4, 3, 2, 4, 3, 2, 3, 3]],
       ['332322332233', [74, 2], [70, 18], [4, 4, 4, 4, 3, 4, 4, 4, 5, 4, 4, 4]],
@@ -69,10 +75,13 @@ window.StudentDemo = (function () {
       if (T[2]) { run = 0; sum = 0; var t = weekday(now - T[2][1] * DAY);
         mine.forEach(function (s) { run += 2; var want = Math.round(run * T[2][0] / 100), g = Math.max(0, Math.min(2, want - sum)); sum += g; add(s.id, (now - t) / DAY, 'Teacher exam', g, 2, { name: 'Test' }); }); }
     });
+    /* whole school exams: name, marks, out of, days ago. With tests and papers of 30 marks or more, these make the average exam grade */
+    out.exams = ({ chloe: [['Year 10 exam, Paper 1P', 66, 110, 180], ['November exam, Paper 1P', 60, 110, 33]], leo: [['Year 10 exam, Paper 1P', 71, 110, 180]], maya: [['Year 10 exam, Paper 1P', 64, 110, 180], ['November exam, Paper 1P', 68, 110, 33]] }[id] || [])
+      .map(function (x) { return { name: x[0], got: x[1], of: x[2], t: weekday(now - x[3] * DAY) }; });
     if (id === 'maya') out.test = { topic: 1, t: now + DAY };
-    out.labs = { chloe: { 7: [8, 10] }, sam: {}, leo: { 7: [9, 10], 1: [7, 10] }, maya: { 7: [10, 10], 1: [6, 10], 2: [8, 10] } }[id];
-    out.skills = { chloe: [2, 0, 1, 0], sam: [0, 0, 0, 0], leo: [2, 1, 1, 1], maya: [3, 2, 1, 2] }[id];
+    out.labs = { chloe: { 7: [8, 10] }, sam: {}, leo: { 7: [9, 10], 1: [7, 10] }, ella: {}, maya: { 7: [10, 10], 1: [6, 10], 2: [8, 10] } }[id];
+    out.skills = { chloe: [2, 0, 1, 0], sam: [0, 0, 0, 0], leo: [2, 1, 1, 1], ella: [0, 0, 0, 0], maya: [3, 2, 1, 2] }[id];
     return out;
   }
-  return { WHO: WHO, ORDER: ['chloe', 'sam', 'leo', 'maya'], build: build };
+  return { WHO: WHO, ORDER: ['chloe', 'sam', 'ella', 'leo', 'maya'], build: build };
 })();

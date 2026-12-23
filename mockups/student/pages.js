@@ -8,6 +8,7 @@ window.Pages = (function () {
 
   /* ---- shared parts ---- */
   function bar(on) {
+    if (window.Dash) { $('#bar').innerHTML = Dash.bar(on); return; }
     var L = [['home', 'Home'], ['topics', 'Topics']].concat(S.story() ? [['galaxy', 'Galaxy']] : [], [['exams', 'Exam questions'], ['labs', 'Labs'], ['skills', 'Skills'], ['plan', 'Plan']]);
     $('#bar').innerHTML = '<a class="brand" href="#home">' + Art.LOGO + 'Cosmos</a><nav class="nav" aria-label="Main">' + L.map(function (x) { return '<a href="#' + x[0] + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav>' +
       '<div class="me"><button class="line tools" data-act="tools">' + I('calc') + 'Tools</button><button class="who" data-act="me" aria-expanded="false">' + esc(S.who) + I('down') + '</button><button class="who more" data-act="nav" aria-expanded="false">Menu' + I('menu') + '</button></div>';
@@ -150,7 +151,7 @@ window.Pages = (function () {
     var ch = one ? change(r.star, r.before[r.star]) : null, sum = r.type === 'learn' ? '<p class="score wd">Finished</p>' : '<p class="score" aria-label="' + r.got + ' out of ' + r.of + '">' + r.got + '/' + r.of + '</p><div class="pips big n' + r.of + '" aria-hidden="true">' + pips(r.marks, r.of) + '</div>';
     return head(esc(name), '<span>' + ({ check: S.W.check(), mixed: '', improve: 'Improving', learn: 'Learn', practise: 'Practice' }[r.type]) + '</span>') + '<main class="wrap" id="main"><section class="panel result"><div class="sum">' + sum +
       (ch ? '<div class="ch ' + ch[0] + '">' + (S.story() ? Art.night(L[r.star], ch[0]) : '<span class="stg">' + Art.stage(L[r.star]) + '</span>') + '<div><h2>' + ch[1] + '</h2><p>' + esc(ch[2]) + '</p>' + (S.story() && L[r.star].stage > r.before[r.star].stage && ch[0] === 'up' ? link('#galaxy/' + S.by[r.star].t, 'See it in your galaxy' + I('go'), 'quiet') : '') + '</div></div>' : '') + '</div>' + (r.stop ? '<p class="stop">Stopped after ' + r.marks.length + (r.marks.length === 1 ? ' question' : ' questions') + ', because ' + r.need + ' was out of reach</p>' : '') +
-      '<div class="dn' + (side ? '' : ' solo') + '"><div class="mn">' + big + '</div>' + (side ? '<div class="sd">' + side + (r.type === 'check' && r.pts.length <= 2 && weak[0] ? Art.figure(weak[0].pt) : '') + '</div>' : '') + '</div><div class="end">' + (one ? link('#star/' + r.star, 'Back to ' + esc(S.name(r.star)), 'quiet') : '') + (on ? link('#plan', 'Your session', 'line') : link('#home', 'Finish', 'line')) + '</div></section></main>';
+      '<div class="dn' + (side ? '' : ' solo') + '"><div class="mn">' + big + '</div>' + (side ? '<div class="sd">' + side + (r.type === 'check' && r.pts.length <= 2 && weak[0] ? Art.figure(weak[0].pt) : '') + '</div>' : '') + '</div><div class="end">' + (one ? link('#star/' + r.star, 'Back to ' + esc(S.name(r.star)), 'quiet') : '') + (on ? link(window.Dash ? '#home' : '#plan', 'Your session', 'line') : link('#home', 'Finish', 'line')) + '</div></section></main>';
   }
 
   /* ---- lists ---- */
@@ -166,7 +167,7 @@ window.Pages = (function () {
     var l = []; for (var i = 1; i <= 8; i++) { var m = S.topic(i).exam; l.push({ go: '#exams/' + i, ic: Art.topic(i), n: S.TOPICS[i], d: m.got != null ? m.got + ' of ' + m.answers + ' marks' : 'None tried yet', r: box(m, S.TOPICS[i]) }); }
     return list('Exam questions', l).replace('</section></main>', key() + '</section></main>');
   }
-  function labs() { return list('Labs', S.LABS.map(function (l) { var b = S.base.labs[l.t]; return { go: '../lightkeeper/sims/' + l.f + '?route=' + LK_ROUTE, ic: Art.topic(l.t), n: l.n, d: b ? 'Best check ' + b[0] + '/' + b[1] : 'Not tried yet' }; })); }
+  function labs() { return list(window.Dash ? 'Simulations' : 'Labs', S.LABS.map(function (l) { var b = S.base.labs[l.t]; return { go: '../lightkeeper/sims/' + l.f + '?route=' + LK_ROUTE, ic: Art.topic(l.t), n: l.n, d: b ? 'Best check ' + b[0] + '/' + b[1] : 'Not tried yet' }; })); }
   function skills() {     // only Drawing graphs is built so far
     return list('Skills', S.SKILLS.map(function (n, i) { var k = S.base.skills[i]; return { go: i === 1 ? '../lightkeeper/skills/index.html#8.3' : '', ic: I(['calcs', 'graph', 'bench', 'pen'][i]), n: n, d: i === 1 ? (k ? 'Mk ' + ['', 'I', 'II', 'III'][k] + ' reached' : 'Drawing graphs') : 'Under construction' }; }));
   }
@@ -201,7 +202,7 @@ window.Pages = (function () {
   }
   function menu(b, inner) { var was = b.getAttribute('aria-expanded') === 'true'; shut(); if (was) return; back = b; b.setAttribute('aria-expanded', 'true'); b.insertAdjacentHTML('afterend', '<div class="menu">' + inner + '</div>'); $('.menu a,.menu button').focus(); }
   function meMenu(b) {
-    menu(b, '<button data-act="target"><span>Target grade</span><b>' + (S.mine.target || '–') + '</b></button><button data-act="extra"><span>Extra time</span><b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button><button data-act="story" role="switch" aria-checked="' + S.story() + '"><span>Story</span><span class="sw"></span></button><p>Demo students</p>' +
+    menu(b, '<button data-act="target"><span>Target grade</span><b>' + (S.mine.target || '–') + '</b></button><button data-act="extra"><span>Extra time</span><b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button>' + (window.Dash ? '' : '<button data-act="story" role="switch" aria-checked="' + S.story() + '"><span>Story</span><span class="sw"></span></button>') + '<p>Demo students</p>' +
       StudentDemo.ORDER.map(function (k) { var w = StudentDemo.WHO[k]; return '<button data-who="' + k + '"' + (k === S.id ? ' aria-current="true"' : '') + '><span>' + w.name + '</span><small>' + w.label + '</small></button>'; }).join('') + '<button data-act="reset"><span>Start ' + S.who + ' again</span></button>');
   }
 
@@ -217,7 +218,7 @@ window.Pages = (function () {
     if (p === 'run') { if (!Run.now() && !Run.resume()) { location.replace('#home'); return; } if (Stu.starting) return draw(); out = Run.draw(); }
     else { if (Run.now()) Run.leave();
       if (p === 'topics') out = topics(); else if (p === 'topic' && S.TOPICS[+a]) out = topic(+a); else if (p === 'star' && S.by[a]) out = star(a); else if (/^(notes|cards)$/.test(p) && COSMOS_NOTES[a]) out = Learn.page(p, a); else if (p === 'rate' && S.TOPICS[+a]) out = rating(+a); else if (p === 'result') out = result();
-      else if (p === 'diagnostic' && S.TOPICS[+a]) { out = Diagnostic.draw(+a, { head: head, gold: gold, other: other }); if (!out) { location.replace('#topic/' + a); return; } } else if (p === 'exams') { out = examsPage(+a); on = 'exams'; } else if (p === 'labs') { out = labs(); on = 'labs'; } else if (p === 'skills') { out = skills(); on = 'skills'; } else if (p === 'plan') { out = Plan.draw(a); on = 'plan'; } else if (p === 'galaxy' && S.story()) { Galaxy.before(); out = Galaxy.draw(+a); on = 'galaxy'; } else { out = home(); on = 'home'; } }
+      else if (p === 'diagnostic' && S.TOPICS[+a]) { out = Diagnostic.draw(+a, { head: head, gold: gold, other: other }); if (!out) { location.replace('#topic/' + a); return; } } else if (p === 'exams') { out = examsPage(+a); on = 'exams'; } else if (p === 'labs') { out = labs(); on = 'labs'; } else if (p === 'skills') { out = skills(); on = 'skills'; } else if (p === 'plan') { out = Plan.draw(a); on = 'plan'; } else if (p === 'galaxy' && S.story()) { Galaxy.before(); out = Galaxy.draw(+a); on = 'galaxy'; } else if (window.Dash && p === 'results') { out = Dash.results(); on = 'results'; } else { out = window.Dash ? Dash.home() : home(); on = 'home'; } }
     if (Plan.live() && (p === 'run' || p === 'result' || p === 'rate')) on = 'plan';
     bar(on); document.body.className = 'p-' + p + (S.story() ? '' : ' plain') + (document.body.classList.contains('lt-open') ? ' lt-open' : ''); $('#page').innerHTML = out;
     if (p === 'run') { Run.fit(); var box = document.querySelector('.card input'); if (box && innerWidth > 760) box.focus({ preventScroll: true }); }
@@ -271,5 +272,5 @@ window.Pages = (function () {
   addEventListener('storage', function (e) { if (e.key === 'lk-papers' && /^#exams/.test(location.hash) && !$('.veil,.menu')) draw(); });     // a paper finished in another tab
   addEventListener('hashchange', function () { shut(); draw(); var h = $('#page h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });
   document.addEventListener('DOMContentLoaded', draw);
-  return { draw: draw, pop: pop, shut: shut, rate: rate, scene: scene };
+  return { draw: draw, pop: pop, shut: shut, rate: rate, scene: scene, head: head, LEVELS: LV };
 })();

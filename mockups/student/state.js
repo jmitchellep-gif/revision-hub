@@ -15,7 +15,7 @@ window.Stu = (function () {
   if (StudentDemo.WHO[asked]) set('cs-who', asked);
   var id = get('cs-who', 'chloe'), story = get('cs-story', true);
   if (/[?&]story=off/.test(location.search)) story = false; if (/[?&]story=on/.test(location.search)) story = true;
-  set('cs-story', story);
+  if (window.COSMOS_DASHBOARD) story = false; else set('cs-story', story);     // the new dashboard is designed with the story off only, and leaves the student's own choice alone
   if (/[?&]route=/.test(location.search)) try { localStorage.setItem('lk-route', LK_ROUTE); } catch (e) {}
   var mine = get('cs-' + id, {}), base = StudentDemo.build(id, STARS, Date.now());
   mine.results = mine.results || []; mine.weak = mine.weak || []; mine.seen = mine.seen || {}; mine.learned = mine.learned || {}; mine.rest = mine.rest || {};
