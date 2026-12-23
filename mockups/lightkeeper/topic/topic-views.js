@@ -388,11 +388,50 @@ function renderPart(s, pid){
   Promise.race([Promise.all(wait), new Promise(function(ok){ setTimeout(ok, 1200); })]).then(function(){ if ($(".qsplit") && RENDERS === at) arrange(stage && !kept, true); });
   arrange(false);
   var ta = $("[data-ans]"); if (ta) ta.addEventListener("input", function(){ st.ans = ta.value; });
+  window.SLOT_ONE = function(){ var m = document.getElementById("main"); if (m && m.querySelector(".qtext")) slotify(m, p, st.ans, st.committed, $("[data-ans]")); };
+  SLOT_ONE();
   var fi = $("[data-fin]"); if (fi) fi.addEventListener("input", function(){ st.fin = fi.value; });
   var fx = $("[data-fix]"); if (fx) fx.addEventListener("input", function(){ st.fix = fx.value; st.fixSaved = false; });
 }
 var PART_KEY = "", RENDERS = 0;
 // a formula on its own line shrinks to fit a narrow column rather than break (never below 14px; then it may scroll)
+/* ---------- answers written in place: on a picture, in a sentence's gap, in an empty table cell or a nuclear equation's box ----------
+   The answer box stays the store (its value is the slots' answers, one a line), hidden while the slots are in use. */
+function slotKind(p){ var t = String(p.text || "").replace(/\[\[fig:[^\]]*\]\]/g, "");
+  return { gaps: /complete the (sentences?|passage)|blank spaces?|in each (space|gap)|fill in/i.test(t),
+           table: /complete the table/i.test(t) && !/tick|✓|\\checkmark|circle|cross/i.test(t),
+           boxes: /complete the (nuclear )?equation|in the boxes/i.test(t) }; }
+function slotsFor(root, p){ var k = slotKind(p), out = [];
+  var fig = (window.COSMOS_ONFIG || {})[p.id];
+  if (fig){ var im = [].filter.call(document.querySelectorAll(".qfig img"), function(i){ return i.getAttribute("src").indexOf(fig.fig + ".webp") >= 0 && (root === document || root.contains(i)); })[0];
+    if (im && !im.complete) im.addEventListener("load", function(){ requestAnimationFrame(fitPage); }, {once: true});
+    if (im){ var f = im.closest(".qfig"); f.classList.add("slotfig");
+      fig.at.forEach(function(a, j){ var x = f.querySelector('input[data-slot-at="' + j + '"]');
+        if (!x){ x = document.createElement("input"); x.className = "slot onfig"; x.dataset.slotAt = j; x.setAttribute("aria-label", a[3] || "Your answer"); f.appendChild(x); }
+        var r = im.getBoundingClientRect(), fr = f.getBoundingClientRect();
+        x.style.left = (r.left - fr.left + a[0] * r.width / 100) + "px"; x.style.top = (r.top - fr.top + a[1] * r.height / 100) + "px"; x.style.width = (a[2] * r.width / 100) + "px"; var hh = Math.round(Math.max(22, Math.min(32, r.height * 0.075))); x.style.height = hh + "px"; x.style.fontSize = Math.round(hh * 0.6) + "px";
+        out.push(x); }); } }
+  if (k.gaps || k.boxes || k.table) [].forEach.call(root.querySelectorAll(".qtext"), function(q){
+    var walker = document.createTreeWalker(q, NodeFilter.SHOW_TEXT), n, nodes = [];
+    while ((n = walker.nextNode())) if ((k.gaps && /_{2,}|…{2,}|\.{4,}/.test(n.nodeValue)) || (k.boxes && /□/.test(n.nodeValue))) nodes.push(n);
+    nodes.forEach(function(n){ var parts = n.nodeValue.split(/(_{2,}|…{2,}|\.{4,}|□)/), fr = document.createDocumentFragment();
+      parts.forEach(function(t){ if (/^(_{2,}|…{2,}|\.{4,}|□)$/.test(t) && (t === "□" ? k.boxes : k.gaps)){ var x = document.createElement("input"); x.className = "slot " + (t === "□" ? "box" : "gap"); x.setAttribute("aria-label", t === "□" ? "Number" : "Missing word"); if (t === "□") x.inputMode = "numeric"; fr.appendChild(x); }
+        else if (t) fr.appendChild(document.createTextNode(t)); });
+      n.parentNode.replaceChild(fr, n); });
+    if (k.table) q.querySelectorAll(".qtab td.blank").forEach(function(c){ var x = document.createElement("input"); x.className = "slot cell"; x.setAttribute("aria-label", "Missing entry"); c.appendChild(x); });
+    out = out.concat([].slice.call(q.querySelectorAll("input.slot"))); });
+  return out; }
+// root: the part's own box (or the whole page for a single question); ans: its stored answer; lock: once committed
+function slotify(root, p, ans, lock, ta){ if (!root || p.opts.length || onPaper(p)) return;
+  var xs = slotsFor(root, p); if (!xs.length) return;
+  var v = String(ans || "").split("\n");
+  xs.forEach(function(x, i){ if (!x.dataset.filled){ x.value = v[i] || ""; x.dataset.filled = 1; } x.disabled = !!lock; x.autocomplete = "off"; x.spellcheck = false;
+    x.oninput = function(){ if (!ta) return; ta.value = xs.map(function(y){ return y.value.trim(); }).join("\n").replace(/\n+$/, ""); ta.dispatchEvent(new Event("input", {bubbles: true})); };
+    x.onkeydown = function(e){ if (e.key === "Enter"){ e.preventDefault(); var nx = xs[i + 1]; if (nx) nx.focus(); } }; });
+  if (ta) ta.classList.add("slotted"); root.classList.add("hasslots"); }
+function slotAll(){
+  if (RV && (RV.started || RV.submitted) && document.querySelector("[data-b]")) document.querySelectorAll(".ritem[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b]; if (b) slotify(el, b.part, b.ans, RV.submitted, el.querySelector("[data-bans]")); });
+}
 function fitEqs(){ document.querySelectorAll(".eq").forEach(function(e){ var weq = e.classList.contains("weq"), p = e.closest("p");
   if (p) p.classList.remove("weqp");
   fitEq(e, weq ? (window.innerWidth < 600 ? 13 : 14.5) : 13);
@@ -411,7 +450,7 @@ function fitTop(){ var t = document.querySelector(".top"); if (t) document.docum
 // the timer bar keeps to one row: on a narrow window its title gives way before anything is cut
 function fitTimer(){ var l = document.querySelector(".timer .lab"); if (!l) return; l.style.display = ""; l.parentElement.classList.remove("nolab");
   if (l.scrollWidth > l.clientWidth + 1){ l.style.display = "none"; l.parentElement.classList.add("nolab"); } }
-function fitPage(){ fitTop(); fitEqs(); fitTimer(); }
+function fitPage(){ fitTop(); fitEqs(); fitTimer(); slotAll(); if (window.SLOT_ONE) SLOT_ONE(); }
 window.addEventListener("resize", fitPage);
 (function(){ var m = document.getElementById("main"); if (m && window.MutationObserver) new MutationObserver(function(){ requestAnimationFrame(fitPage); }).observe(m, {childList: true}); })();
 // laptops: a long question moves left when the set-up leaves room; a long answer box gives up height if the question is cut;
