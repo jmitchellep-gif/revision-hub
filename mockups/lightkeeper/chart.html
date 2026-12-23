@@ -34,8 +34,8 @@ const BG=/[?&]bg=1/.test(location.search);if(BG)document.documentElement.classLi
 const HOST=(()=>{try{if(parent!==window&&parent.LK&&parent.LK_STARS&&typeof parent.stageOf==="function")return parent}catch(e){}return null})();
 const SRC=HOST||window,STARS=SRC.LK_STARS;
 const ptById=id=>SRC.LK.points.find(p=>p.id===id);
-const ptTier=p=>p.ev==null?null:p.ev>=70?3:p.ev>=40?2:1;
-const ptDue=p=>p.ev!=null&&p.ev>=40&&p.next!=null&&p.next<0;
+const ptTier=p=>p.ev==null?null:p.ev>=CosmosStars.RULES.strong?3:p.ev>=CosmosStars.RULES.light?2:1;
+const ptDue=p=>p.ev!=null&&p.ev>=CosmosStars.RULES.light&&p.next!=null&&p.next<0;
 const stage=s=>{if(HOST)return HOST.stageOf(s);const ts=s.pts.map(ptById).map(ptTier);if(ts.every(x=>x==null))return 0;if(ts.some(x=>x==null||x===1))return 1;return ts.every(x=>x===3)?3:2};
 const fading=s=>stage(s)>=2&&s.pts.map(ptById).some(ptDue);
 let GAME=true;try{GAME=localStorage.getItem("lk-game")!=="off"}catch(e){}

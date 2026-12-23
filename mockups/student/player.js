@@ -54,7 +54,7 @@ window.Run = (function () {
   function lessonSteps(p, s) { var L = Stu.LEARN[p]; return [{ k: 'idea', pt: p, star: s }].concat(L.ex ? [{ k: 'ex', pt: p, star: s }] : []); }
   function make(o) {
     var r = { type: o.type, t: o.t, star: o.star, stars: o.stars, pt: o.pt, pos: 0, resp: {}, done: {}, part: {}, order: {}, at: Date.now() }, s = o.star;
-    if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); r.need = Stu.life()[s].fading ? Stu.RULES.review : CosmosStars.lightMark(Stu.target()); }
+    if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); r.need = Stu.life()[s].fading ? Stu.RULES.review : Stu.RULES.light; }
     if (o.type === 'mixed') r.steps = M.shuffle([].concat.apply([], o.stars.map(function (x) { return check(x, 5); })));
     if (isDiag(o)) r.steps = Diagnostic.build(o.t, pool(stars(o)[0]), function (x) { return past(x).seen; }).map(function (x) { return q(x.item, x.variant); });
     if (o.type === 'learn') r.steps = [].concat.apply([], Stu.by[s].pts.map(function (p) { return lessonSteps(p, s); }));

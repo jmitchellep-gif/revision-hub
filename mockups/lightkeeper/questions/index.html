@@ -244,9 +244,8 @@ document.write('<script src="' + TOPIC + '-data.js"><\/script>');
 "use strict";
 var D = window.LK_QUESTIONS[TOPIC], M = window.LKMark;
 var PAGE = "../topic/" + TOPIC + ".html";
-// the marks for this student's target grade: set in ../star-rules.js
-var TARGET = 6; try { TARGET = (JSON.parse(localStorage.getItem("lk-profile")) || {}).target || 6; } catch (e) {}
-var LIGHT = CosmosStars.lightMark(TARGET), RULES = CosmosStars.RULES;
+// the marks are set in ../star-rules.js
+var RULES = CosmosStars.RULES, LIGHT = RULES.light;
 var SAVE = TOPIC === "radioactivity" ? "lk-rad-results" : "lk-" + TOPIC + "-results";
 // This student's route (stars.js reads ?route= or lk-route): Double Award (4SD0) never sees a Physics-only star.
 var ROUTE_IDS = window.LK_STARS ? window.LK_STARS.map(function(s){ return s.id; }) : null;
@@ -690,12 +689,12 @@ function startCheck(len){
 /** The result in a few words. was, is = the star before and after this check for a signed-in student; null on the public demo. */
 function resultHead(was, is, right, n, stop){
   var story = true, reach = CosmosStars.reaches; try { story = localStorage.getItem("lk-game") !== "off"; } catch (e) {}
-  var W = story ? ['Not lit yet', 'Lit!', 'Main-sequence star!', 'Still fading', 'Bright again!'] : ['Not secure yet', 'Secure!', 'Strong!', 'Still due for review', 'Strong again!'];
+  var W = story ? ['Not lit yet', 'Lit!', 'Main-sequence star!', 'Still fading', 'Bright again!'] : ['Not there yet', 'Getting there', 'Strong!', 'Still due for review', 'Strong again!'];
   if (!is) return W[stop || !reach(right, n, LIGHT) ? 0 : n >= RULES.strongMin && reach(right, n, RULES.strong) ? 2 : 1];
   if (was.fading) return W[is.fading ? 3 : 4];
   if (was.full || was.stage === 3) return 'Practice';
   if (is.stage > was.stage && is.stage >= 2) return W[is.stage - 1];
-  return is.stage < 2 ? W[0] : (story ? 'Igniting star' : 'Secure');
+  return is.stage < 2 ? W[0] : (story ? 'Igniting star' : 'Getting there');
 }
 function renderCheck(){
   var c = state.check, star = D.stars[state.star], h = '<div class="chk">';
@@ -745,7 +744,7 @@ function render(){
   if (!items.length){ $("#body").innerHTML = '<p class="empty">Questions for this star are not written yet. They follow once the sample is approved.</p>'; return; }
   if (state.mode === "check"){
     // the builder's note on how a check is drawn; the marks come from star-rules.js
-    $("#body").innerHTML = '<div class="chk"><p class="rules">Questions from this star only, spec points in turn, never two versions of the same question. First check 10 questions; a review check is shorter. Stops once a pass is out of reach. Lights at ' + LIGHT + '% (target grade ' + TARGET + '). ' + RULES.strong + '% makes it a main-sequence star. ' + RULES.review + '% brings back a fading one.</p><div class="acts"><button class="btn main" id="go">First check (10 questions)</button><button class="btn" id="go2">Review check (5 questions)</button></div></div>';
+    $("#body").innerHTML = '<div class="chk"><p class="rules">Questions from this star only, spec points in turn, never two versions of the same question. First check 10 questions; a review check is shorter. Stops once a pass is out of reach. Lights at ' + LIGHT + '%. ' + RULES.strong + '% makes it a main-sequence star. ' + RULES.review + '% brings back a fading one.</p><div class="acts"><button class="btn main" id="go">First check (10 questions)</button><button class="btn" id="go2">Review check (5 questions)</button></div></div>';
     $("#go").onclick = function(){ startCheck(10); }; $("#go2").onclick = function(){ startCheck(5); }; return;
   }
   if (state.mode === "spot"){

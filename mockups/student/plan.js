@@ -110,15 +110,15 @@ window.Plan = (function () {
     function add(s, steps) { if (here(s)) { seen[s] = 1; out.push(steps); } }
     function study(s) { return [item(S.task('learn', s)), checked(s)]; }
     S.mine.weak.forEach(function (w) { add(w.star, [item(S.improve(w)), checked(w.star)]); });
-    S.tasks().sort(function (a, b) { return (a.kind === 'learn' ? 0 : 1) - (b.kind === 'learn' ? 0 : 1); }).forEach(function (x) { if (!x.star || !x.run || x.kind === 'review' || x.kind === 'improve' || x.kind === 'held') return; var l = L[x.star]; if (l.stage || l.level >= 4) add(x.star, x.kind === 'learn' || l.stage === 1 ? study(x.star) : [item(x)]); });
-    S.STARS.filter(function (x) { return L[x.id].stage && !L[x.id].full && scored(x.id) != null; }).sort(function (a, b) { return scored(a.id) - scored(b.id); }).forEach(function (x) { add(x.id, L[x.id].stage === 1 || scored(x.id) < 70 ? study(x.id) : [checked(x.id)]); });
+    S.tasks().sort(function (a, b) { return (a.kind === 'learn' ? 0 : 1) - (b.kind === 'learn' ? 0 : 1); }).forEach(function (x) { if (!x.star || !x.run || x.kind === 'review' || x.kind === 'improve' || x.kind === 'held') return; var l = L[x.star]; if (l.stage || l.tries || l.level >= 4) add(x.star, x.kind === 'learn' || l.stage < 2 && (l.stage || l.tries) ? study(x.star) : [item(x)]); });
+    S.STARS.filter(function (x) { return (L[x.id].stage || L[x.id].tries) && !L[x.id].full && scored(x.id) != null; }).sort(function (a, b) { return scored(a.id) - scored(b.id); }).forEach(function (x) { add(x.id, L[x.id].stage < 2 || scored(x.id) < 70 ? study(x.id) : [checked(x.id)]); });
     var last = 0, at = 0; S.STARS.forEach(function (x) { if (L[x.id].last > at) { at = L[x.id].last; last = x.t; } });
-    var fresh = S.STARS.filter(function (x) { return !L[x.id].stage; }); fresh.filter(function (x) { return x.t === last; }).concat(fresh).forEach(function (x) { add(x.id, L[x.id].level >= 4 ? [checked(x.id)] : study(x.id)); });
+    var fresh = S.STARS.filter(function (x) { return !L[x.id].stage && !L[x.id].tries; }); fresh.filter(function (x) { return x.t === last; }).concat(fresh).forEach(function (x) { add(x.id, L[x.id].level >= 4 ? [checked(x.id)] : study(x.id)); });
     return out;
   }
   /** Stars for exam questions: tried already, lowest results first, taking each topic in turn. */
   function examStars(t) {
-    var L = S.life(), by = {}, out = [], l = S.STARS.filter(function (x) { return (!t || x.t === t) && L[x.id].stage && !L[x.id].fading && marksOn(x.id); }).sort(function (a, b) { return (scored(a.id) == null ? 101 : scored(a.id)) - (scored(b.id) == null ? 101 : scored(b.id)); });
+    var L = S.life(), by = {}, out = [], l = S.STARS.filter(function (x) { return (!t || x.t === t) && (L[x.id].stage || L[x.id].tries) && !L[x.id].fading && marksOn(x.id); }).sort(function (a, b) { return (scored(a.id) == null ? 101 : scored(a.id)) - (scored(b.id) == null ? 101 : scored(b.id)); });
     l.forEach(function (x) { (by[x.t] = by[x.t] || []).push(x.id); }); var ts = Object.keys(by); while (ts.some(function (k) { return by[k].length; })) ts.forEach(function (k) { if (by[k].length) out.push(by[k].shift()); });
     return out;
   }
@@ -251,7 +251,7 @@ window.Plan = (function () {
   }
   /** A check that went badly: the point that lost most marks comes before the exam questions on the same idea, inside the same time. */
   function adapt(g, s, r) {
-    var n = step(g).k === 'rest' ? g.steps[g.i + 1] : step(g), at = g.steps.indexOf(n), w = s.k === 'check' && r.of && 100 * r.got / r.of < CosmosStars.lightMark(S.target()) && S.mine.weak.filter(function (w) { return w.star === s.star; })[0];
+    var n = step(g).k === 'rest' ? g.steps[g.i + 1] : step(g), at = g.steps.indexOf(n), w = s.k === 'check' && r.of && 100 * r.got / r.of < S.RULES.light && S.mine.weak.filter(function (w) { return w.star === s.star; })[0];
     if (w && n.k === 'exam' && n.star === s.star) { var fits = n.m >= 11; if (fits) size(n, n.m - 5); else g.steps.splice(at, 1); g.steps.splice(g.i, 0, item(S.improve(w))); if (step(g).k !== 'end' && g.steps[g.i + 1].k === 'rest' && g.steps[g.i + 2].k === 'end') g.steps.splice(g.i + 1, 1); }
   }
   /** Done on the rating page. The step is only finished if something was rated. */

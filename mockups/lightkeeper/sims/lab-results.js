@@ -1,6 +1,6 @@
 /* Sends a lab's Check scores to the stars they prove (window.COSMOS_LAB). Every lab page loads this before its own script.
    A finished Check round is split by star and saved in the same list the Star checks use, so the star page shows it under
-   "Your evidence". It works because the labs and the website share one address; a lab hosted somewhere else would need
+   "Your evidence". It counts exactly like a Star check (John, 23 Dec). It works because the labs and the website share one address; a lab hosted somewhere else would need
    to post its results to the website instead.
 
    COSMOS_LAB.fresh(prefix)            call before the lab reads its own saved work: a new demo student starts with a clean lab
@@ -22,7 +22,7 @@ window.COSMOS_LAB = (function(){
     var by = {}, d = new Date(), rows;
     answers.forEach(function(a){ if (!a.star) return; var r = by[a.star] = by[a.star] || {got: 0, of: 0}; r.of++; if (a.ok) r.got++; });
     rows = Object.keys(by).filter(function(s){ return by[s].of >= MIN; }).sort().map(function(s){
-      return {t: d.getTime(), id: d.getTime() + "-" + Math.random().toString(36).slice(2, 7), star: s, kind: "Lab check", got: by[s].got, of: by[s].of, date: D[d.getDay()] + " " + d.getDate() + " " + MO[d.getMonth()]}; });
+      return {t: d.getTime(), id: d.getTime() + "-" + Math.random().toString(36).slice(2, 7), star: s, kind: "Lab check", auto: true, got: by[s].got, of: by[s].of, date: D[d.getDay()] + " " + d.getDate() + " " + MO[d.getMonth()]}; });
     if (rows.length) try { localStorage.setItem(key(topic), JSON.stringify((JSON.parse(localStorage.getItem(key(topic))) || []).concat(rows))); } catch (e) { return []; }
     return rows;
   }

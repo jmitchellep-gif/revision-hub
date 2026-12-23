@@ -38,12 +38,12 @@ window.Stu = (function () {
 
   /** A diagnostic test that fell short is left out: it says where to start, and isn't shown as a mark. A star's newest checked result: its last piece, or its last few if one piece has fewer than five answers. */
   function latest(s) {
-    var l = onStar(s).filter(function (r) { return r.kind === CosmosStars.DIAGNOSTIC ? CosmosStars.passedDiagnostic(r) : r.auto || r.kind === 'Teacher exam'; }), use = [], n = 0;
+    var l = onStar(s).filter(function (r) { return r.kind === CosmosStars.DIAGNOSTIC ? CosmosStars.passedDiagnostic(r) : r.auto || r.kind === 'Lab check' || r.kind === 'Teacher exam'; }), use = [], n = 0;
     for (var i = l.length - 1; i >= 0 && n < J.star; i--) { use.push(l[i]); n += l[i].of; }
     if (!use.length) return { state: 'none' };
     var x = sum(use); return { state: x.of >= J.star ? 'judged' : 'early', pct: x.pct, answers: x.of, t: use[0].t };
   }
-  function lastCheck(s) { return onStar(s).filter(function (r) { return r.kind === 'Star check' || r.kind === CosmosStars.DIAGNOSTIC && CosmosStars.passedDiagnostic(r); }).pop(); }
+  function lastCheck(s) { return onStar(s).filter(function (r) { return r.kind === 'Star check' || r.kind === 'Lab check' || r.kind === CosmosStars.DIAGNOSTIC && CosmosStars.passedDiagnostic(r); }).pop(); }
   /** Stars whose newest result is a diagnostic test that fell short: unlit ones first, then in course order. start = the one to begin with. */
   function shorts(t) {
     var L = life(), l = starsOf(t).filter(function (s) { var r = onStar(s.id).pop(); return r && r.kind === CosmosStars.DIAGNOSTIC && !CosmosStars.passedDiagnostic(r); }).map(function (s) { return s.id; });
@@ -69,14 +69,14 @@ window.Stu = (function () {
   /* ---- words: with the story off, a star is a key idea ---- */
   var W = {
     stage: function (x) { return x.fading ? (story ? 'Fading' : 'Due for review') : (story ? CosmosStars.STAGES : CosmosStars.PLAIN)[x.stage]; },
-    lit: function () { return story ? 'Stars lit' : 'Key ideas at ' + CosmosStars.lightMark(target()) + '%'; },
+    lit: function () { return story ? 'Stars lit' : 'Key ideas at ' + RULES.light + '%'; },
     star: function (n) { return n === 1 ? (story ? 'star' : 'key idea') : (story ? 'stars' : 'key ideas'); },
     check: function () { return story ? 'Star check' : 'Check'; }
   };
   function short(n) { return n.replace(/ \(F = ma\)$/, ''); }
   function name(s) { return short(by[s].n); }
   function point(p) { return STUDENT_POINTS[p] || p; }
-  function need(n) { return Math.ceil(n * CosmosStars.lightMark(target()) / 100) + '/' + n; }
+  function need(n) { return Math.ceil(n * RULES.light / 100) + '/' + n; }
   /** What it takes, said before a check starts. */
   function pass(s) {
     var L = life()[s], n = checkLength(s);
@@ -104,7 +104,7 @@ window.Stu = (function () {
   function tasks() {
     var out = [], L = life(), held = Run.held(true);
     if (held) out.push({ kind: 'held', star: held.star, title: Run.title(held), why: (held.type === 'learn' || held.type === 'improve' ? 'Step ' : 'Question ') + (held.pos + 1) + ' of ' + held.steps.length, len: '', btn: 'Carry on', resume: true, or: '' });
-    if (!mine.target) { out.push({ kind: 'target', title: 'Set your target grade', why: 'It sets the mark that ' + (story ? 'lights a star' : 'counts as getting there'), len: '', btn: 'Choose a grade', act: 'target', or: 'Or set your target grade' }); }
+    if (!mine.target) { out.push({ kind: 'target', title: 'Set your target grade', why: 'It sets how hard your questions start', len: '', btn: 'Choose a grade', act: 'target', or: 'Or set your target grade' }); }
     if (!Object.keys(mine.ratings).length) out.push({ kind: 'rate', title: 'Rate your confidence in Forces', why: starsOf(1).length + ' ' + W.star(2) + ' · ' + mins(2), len: '', btn: 'Start rating', go: '#rate/1', or: 'Or rate Forces' });
     var test = mine.test || base.test, days = test ? CosmosStars.dayOf(test.t) - CosmosStars.dayOf(Date.now()) : 99;
     if (days >= 0 && days <= 2) {

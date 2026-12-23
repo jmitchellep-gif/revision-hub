@@ -26,8 +26,9 @@ const fog=t=>R[t-1].fog&&!OPENALL;
 /* ---------- spec points (evidence lives here) ---------- */
 const P=LK.points;P.forEach(p=>{p.lv=p.r?({r:2,a:3,g:p.ev!=null&&p.ev>=85?5:4})[p.r]:null});
 const pt=id=>P.find(x=>x.id===id);
-const ptTier=p=>p.ev==null?null:p.ev>=70?3:p.ev>=40?2:1;      // 1 protostar, 2 young, 3 bright
-const ptDue=p=>p.ev!=null&&p.ev>=40&&p.next!=null&&p.next<0;
+const LITPCT=CosmosStars.RULES.light,STRONG=CosmosStars.RULES.strong;
+const ptTier=p=>p.ev==null?null:p.ev>=STRONG?3:p.ev>=LITPCT?2:1;      // 1 protostar, 2 young, 3 bright
+const ptDue=p=>p.ev!=null&&p.ev>=LITPCT&&p.next!=null&&p.next<0;
 
 /* ---------- stars: 65 groups of spec points ---------- */
 const S=LK_STARS.map(s=>Object.assign({},s));
@@ -85,7 +86,7 @@ try{DS=Object.assign(DS,JSON.parse(localStorage.getItem("lk-demo2")||"{}"))}catc
 const dsSave=()=>{try{localStorage.setItem("lk-demo2",JSON.stringify(DS))}catch(e){}};
 const EVW={exam:3,"past paper":2};
 const evOf=h=>{let a=0,b=0;h.forEach(([d,s,sc])=>{const k=(EVW[s]||1)*Math.pow(.5,d/30);a+=k*sc;b+=k});return b?Math.round(a/b):null};
-function applyResult(p,src,pct){p.h.unshift([0,src,pct]);p.n++;p.ev=evOf(p.h);if(pct>=70&&p.next!=null&&p.next<0){p.next=30;p.gap=30;p.inf=100}if(p.next==null&&p.ev>=40){p.next=14;p.gap=14}}
+function applyResult(p,src,pct){p.h.unshift([0,src,pct]);p.n++;p.ev=evOf(p.h);if(pct>=70&&p.next!=null&&p.next<0){p.next=30;p.gap=30;p.inf=100}if(p.next==null&&p.ev>=LITPCT){p.next=14;p.gap=14}}
 function addResult(id,src,pct){const p=pt(id);if(!p)return;applyResult(p,src,pct);(DS.res[id]=DS.res[id]||[]).push([src,pct])}
 function starResult(s,src,pct){const was=stageOf(s),wasF=fading(s);s.pts.forEach(id=>addResult(id,src,pct));if(wasF&&!fading(s))DS.rescues=(DS.rescues||0)+1;dsSave();return {was,now:stageOf(s),rescued:wasF&&!fading(s)}}
 const stageLine=(s,ch)=>`<b>${esc(s.n)}</b>: ${ch.now>ch.was?`${SN()[ch.was]} → <b>${SN()[ch.now]}</b>`:SN()[ch.now]}${ch.rescued?" · reviewed":""}`;
@@ -289,7 +290,7 @@ V.star=(id)=>{const s=st(id)||S[0],r=R[s.t-1],k=stageOf(s),f=fading(s),mm=mismat
  <section class="s7 stack">
   <div class="panel"><div class="phead"><h2>Spec points in this ${w("star")}</h2><span class="small mut">${s.pts.length}</span></div>
    <ul class="ptl">${ptsOf(s).map(p=>{const tt=ptTier(p);return `<li><span class="pid">${p.id}</span><span class="grow"><span>${eqHTML(WORD==="student"?ptLines(p)[0]:p.o)}</span></span><span class="small" style="white-space:nowrap;text-align:right">${p.ev==null?'<span class="mut">No results yet</span>':`<b>${p.ev}%</b><br><span class="${ptDue(p)?"due":"mut"}">${ptDue(p)?"⚠ Due "+dayShort(p.next):p.next!=null&&tt>=2?"Next "+dayShort(p.next):""}</span>`}</span></li>`}).join("")}</ul></div>
-  <div class="panel"><div class="phead"><h2>Your results</h2>${info("ev")}</div>${helpBox("ev","Newer results count more (30-day half-life). Teacher-marked exams count ×3 and past papers ×2. Igniting star = 40% or more on every spec point; Main-sequence star = 70% or more on every point.")}
+  <div class="panel"><div class="phead"><h2>Your results</h2>${info("ev")}</div>${helpBox("ev","Newer results count more (30-day half-life). Teacher-marked exams count ×3 and past papers ×2. Igniting star = "+LITPCT+"% or more on every spec point; Main-sequence star = "+STRONG+"% or more on every point.")}
    ${hist.length?`<ul class="ptl">${hist.slice(0,8).map(x=>`<li><span class="pid">${x.id}</span><span class="grow">${x.src[0].toUpperCase()+x.src.slice(1)}<br><span class="small mut">${day(-x.d)}</span></span><b>${x.v}%</b></li>`).join("")}</ul>`:`<p class="empty">No results yet. One quick quiz will start this ${w("star")}.</p>`}</div>
   <div class="panel"><h2>${GAME?"Keep it bright":"Keep it fresh"}</h2>${curve(s)}</div>
  </section>
@@ -427,7 +428,7 @@ V.teacher=()=>{const rnd=(()=>{let x=9;return()=>{x=(x*16807)%2147483647;return(
  <div class="grid"><section class="panel s4"><h2>This week</h2><div class="statgrid" style="grid-template-columns:1fr 1fr;margin-top:12px"><div class="stat"><div class="v">19/24</div><div class="small mut">met the weekly target</div></div><div class="stat"><div class="v">412</div><div class="small mut">marked results</div></div><div class="stat"><div class="v">63</div><div class="small mut">reviews passed</div></div><div class="stat"><div class="v due">5</div><div class="small mut">with 5+ overdue</div></div></div></section>
  <section class="panel s8"><h2>Might need a word</h2><ul class="ptl" style="margin-top:8px">${help.map(h=>`<li>${ic(h[2])}<span class="grow"><b>${h[0]}</b><br><span class="small mut">${h[1]}</span></span><button data-demo="${h[0]}'s dashboard">Open</button></li>`).join("")}</ul></section>
  <section class="panel s12"><h2>Teaching timeline · 10B</h2>${R.map((r,i)=>{const t=i+1,T=TEACH[t];return `<div class="trow"><b>${r.n}</b>${teachTag(t)}<label class="btn datebtn quiet"><span class="small mut">Lessons start</span><span>${T.s!=null?day(T.s):"Not set"}</span><input type="date" data-teach="${t}" data-k="s" value="${isoOf(T.s)}" aria-label="${r.short}: lessons start"></label><label class="btn datebtn quiet"><span class="small mut">Unit complete</span><span>${T.d!=null?day(T.d):"Not set"}</span><input type="date" data-teach="${t}" data-k="d" value="${isoOf(T.d)}" aria-label="${r.short}: unit complete"></label></div>`}).join("")}</section>
- <section class="panel s12"><div class="phead"><h2>Class average by key idea</h2><span class="row small" style="gap:14px">${[0,1,2,3].map(k=>`<span class="stg">${stIcon(k,18)}${["No results","Under 40%","40% or more","70% or more"][k]}</span>`).join("")}</span></div>
+ <section class="panel s12"><div class="phead"><h2>Class average by key idea</h2><span class="row small" style="gap:14px">${[0,1,2,3].map(k=>`<span class="stg">${stIcon(k,18)}${["No results",`Under ${LITPCT}%`,`${LITPCT}% or more`,`${STRONG}% or more`][k]}</span>`).join("")}</span></div>
   ${R.map((r,i)=>`<div style="margin-top:12px"><div class="small"><b>${r.n}</b></div><div class="heat" style="margin-top:6px">${starsT(i+1).map(s=>{const v=r.fog?null:Math.max(15,Math.min(95,(evOfStar(s)||45)+Math.round((rnd()-.5)*30))),k=v==null?0:v>=70?3:v>=40?2:1;return `<button data-heat="${esc(s.n)}: class average ${v==null?"no results yet":v+"%"}" title="${esc(s.n)}: ${v==null?"no results yet":v+"%"}" aria-label="${esc(s.n)}: ${v==null?"no results yet":v+"%"}">${stIcon(k,22)}</button>`}).join("")}</div></div>`).join("")}</section></div>`};
 const isoOf=d=>{if(d==null)return "";const x=dOf(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`};
 const offOf=v=>v?Math.round((new Date(v+"T00:00:00")-TODAY)/864e5):null;

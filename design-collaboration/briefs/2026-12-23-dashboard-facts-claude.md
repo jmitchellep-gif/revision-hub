@@ -53,13 +53,13 @@ The new student pages aren't connected to the school version's saving yet. They 
 
 With nothing yet, the page shows a dash, never 0% (**working choice**).
 
-**Stages with story off** (**John** chose the names, the 90% pass and the review gaps; the exact 40% is a **working choice**):
+**Stages with story off** (**John** chose the names, the 90% pass and the review gaps; the scale is John's too, 23 Dec, the same for every target grade):
 
 | Stage | Reached by |
 | --- | --- |
-| Not started | No results |
+| Not started | No results, or nothing right yet |
 | Started | Below the "Getting there" mark |
-| Getting there | 40% at target grade 6, moving 5% for each grade |
+| Getting there | 50% or more |
 | Strong | One pass at 90% |
 | Due for review | A strong key idea, after 1 day, then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year |
 

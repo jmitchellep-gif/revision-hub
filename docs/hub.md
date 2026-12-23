@@ -32,10 +32,13 @@ To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to
 
 ## Star rules used
 
-John, 22 Dec 2026 (`docs/decisions.md`, "Lighting a star"; it replaces the marks and gaps in `docs/revision-activities-plan.md`):
+John, 22 and 23 Dec 2026 (`docs/decisions.md`, "Lighting a star"; it replaces the marks and gaps in `docs/revision-activities-plan.md`):
 
-- **40% ignites a star** at target grade 6, moving 5% per grade (25% to 55%).
-- **One pass at 90% makes a main-sequence star**, for every target grade.
+- **One scale for checks, simulation quizzes, the diagnostic test and exam marks** (John, 23 Dec). Out of 10: 0 is a nebula, 1 to 4 a protostar, 5 to 8 igniting, 9 or 10 main-sequence. A star that has been tried with nothing right stays a nebula.
+- **The marks are the same for every target grade.** The target grade sets how hard the first questions on a star are. `CosmosStars.mix(results, target)` gives easier, middle or harder for a star's next questions: a main-sequence score moves it one step harder, a score below half one step easier. It is worked out from the saved results, so nothing new is stored. `mixOf(name, n)` turns it into numbers of recall, apply and stretch questions.
+- **Stretch results:** `CosmosStars.stretch(results, COSMOS_STRETCH)` counts the level 3 questions a student has got right, from the saved question ids, each question once by its latest answer. The list, `mockups/lightkeeper/stretch-questions.js`, is made by the same `make-star-list.js` run, so run it after adding questions. It isn't on the Google side yet.
+- **A simulation quiz counts exactly like a Star check:** it raises, restores or sets back a star the same way, and the two share the two-a-day limit. The hub's one percentage for Star checks includes them.
+- **The diagnostic test** uses the same marks, but never sets a fading star back and doesn't use up the two a day. Below the igniting mark it can only turn a nebula into a protostar.
 - **It fades after 1 day, then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year.** It fades at midnight, so work done on Monday evening is due from Tuesday morning. A review at 80% (4 out of 5) restores it and moves it to the next gap; a failed one takes it back a gap.
 - **Reviewing late changes nothing** (John): the next gap depends on how many reviews the student has passed, not how long they were away.
 - **Exam date:** a star that would next fade after the exam fades 3 weeks before it instead. Set it in `Config` as `Exam date`, or per student in an `Exam date` column in `Students`. Both are optional.

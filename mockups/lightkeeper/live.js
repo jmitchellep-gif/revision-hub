@@ -245,7 +245,7 @@
         var s = d.state[starOf[p.id]], l = d.ratings[p.id];
         p.r = !l ? null : l <= 2 ? 'r' : l === 3 ? 'a' : 'g';
         p.n = s ? s.stage : 0;
-        p.ev = !s || !s.stage ? null : [0, 30, 55, 95][s.stage];     // only places the star in its stage; real scores come from the results
+        p.ev = !s || !s.stage ? null : [0, 30, 70, 95][s.stage];     // only places the star in its stage; real scores come from the results
         p.next = s && s.due ? (s.fading ? -1 : Math.max(0, Math.ceil((s.due - now) / 86400000))) : null;
         p.gap = null;
         p.h = (meta().exams || []).filter(function (r) { return r.star === starOf[p.id]; }).map(function (r) { return [Math.max(0, Math.round((now - r.t) / 86400000)), 'exam', Math.round(100 * r.got / r.of)]; });

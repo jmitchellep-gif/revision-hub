@@ -81,7 +81,7 @@ if(S){
   else{p=pick(x=>x.st<2);if(p){const [t,j]=p;API.was=stageTJ(t,j).st;(MOD.lit=MOD.lit||[]).push(key(t,j));saveMod();API.focus={t,j}}}}
  const c=counts();API.counts=c;
  /* made-up results behind each star's stage, for the star pages' forgetting curve (CosmosStars.star in star-rules.js), within the
-    student's time so far (AGE days). Protostar: one Star check below the light mark. Igniting: 3 of 5. Main-sequence: 5 of 5, then a
+    student's time so far (AGE days). Protostar: 1 of 5. Igniting: 3 of 5. Main-sequence: 5 of 5, then a
     review (4 or 5 of 5) each time it was due, 1, 4, 11 and 41 days later, so it isn't due yet. Fading main-sequence: its last review never
     happened. Leo's and Maya's first main-sequence Radioactivity star was first passed 50 days ago, so it shows all four reviews.
     Igniting stars marked fading ("f") get igniting rows only: under the 22 Dec rule only main-sequence stars fade (guess, unconfirmed). */
@@ -89,7 +89,7 @@ if(S){
    h=x=>{let v=7;for(const c of x)v=(v*31+c.charCodeAt(0))%9973;return v},
    row=(id,ago,kind,got,of)=>R.push({id:id+"-"+R.length,t:now-ago*D,star:id,kind,got,of,auto:true});let long=ID!=="discovering";
   (window.LK_STARS_ALL||[]).forEach(s=>{const j=JALL[s.id];if(j==null||HID.has(s.t+":"+j)||!AGE)return;const {st,fd}=stageTJ(s.t,j),k=h(s.id+ID);
-   if(st===1)row(s.id,1+k%Math.min(20,AGE),"Star check",1,4);
+   if(st===1)row(s.id,1+k%Math.min(20,AGE),"Star check",1,5);
    else if(st===2)row(s.id,1+k%AGE,"Star check",3,5);
    else if(st===3){let first=2+k%(AGE-2)+.5;if(long&&s.t===7&&!fd){first=50.5;long=false}
     let rv=CUM.filter(d=>d<first);if(fd){if(!rv.length)first=2.5,rv=[1];rv=rv.slice(0,-1)}
@@ -110,7 +110,7 @@ if(S&&window.LK&&STARS){
  STARS.forEach(s=>{const j=JALL[s.id];const {st,fd}=stageTJ(s.t,j);seen[s.id]=st;(fd?L.fade:st===1?L.proto:st===0?L.none:st===2?L.young:L.bright).push(s);if(API.focus&&API.focus.t===s.t&&API.focus.j===j){API.focus.id=s.id;API.focus.n=s.n}
   s.pts.forEach(id=>{const p=byId[id];if(!p||done.has(id))return;done.add(id);const r=rnd(id+ID),[d0,d1]=S.days;
    if(st===0){p.ev=null;p.n=0;p.h=[];p.r=S.rated?"r":null;p.next=null;p.gap=null;return}
-   const base=st===1?30:st===2?62:90,ev=Math.round(base+(r-.5)*8),n=st===1?1:st===2?2:3;
+   const base=st===1?30:st===2?70:95,ev=Math.round(base+(r-.5)*8),n=st===1?1:st===2?2:3;
    p.ev=ev;p.n=n;p.h=[];for(let k=0;k<n;k++){const d=Math.round(d0+(d1-d0)*((k+1+r)/(n+1)));p.h.push([Math.min(d1,d),["quiz","exam","simulation"][(k+Math.floor(r*3))%3],Math.max(5,Math.min(100,ev+Math.round((rnd(id+k)-.5)*16)))])}
    p.r=st===1?"r":st===2?"a":"g";p.gap=st===3?28:st===2?7:1;p.next=fd?-2:st===3?Math.round(8+r*20):st===2?Math.round(2+r*6):1})});
  /* points no star uses */

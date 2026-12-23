@@ -5,10 +5,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LK=window.LK,P=LK.points;
 const pt=id=>P.find(x=>x.id===id);
-/* DRAFT (not approved by John): thresholds follow the student's target grade. Young = 40+5*(target-6), clamped 25-55%;
-   Main-sequence star (John, 22 Dec) = one pass at 90% for every target; the light mark comes from star-rules.js. */
+/* both marks come from star-rules.js, the same for every target grade */
 const TGT=(()=>{try{const t=JSON.parse(localStorage.getItem("lk-profile")||"{}").target;return t==null?6:t}catch(e){return 6}})();
-const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),YT=cl(40+5*(TGT-6),25,55),BT=cl(70+5*(TGT-6),55,85);
+const YT=CosmosStars.RULES.light,BT=CosmosStars.RULES.strong;
 const ptTier=p=>p.ev==null?null:p.ev>=BT?3:p.ev>=YT?2:1;
 const ptDue=p=>p.ev!=null&&p.ev>=YT&&p.next!=null&&p.next<0;
 const TOPICS=[
@@ -29,8 +28,8 @@ TOPICS.forEach(t=>{const ss=S.filter(s=>s.t===t.i);t.total=ss.length;t.lit=ss.fi
 
 let STORY=true;try{STORY=localStorage.getItem("lk-game")!=="off"}catch(e){}
 if(/[?&]story=off/.test(location.search))STORY=false;
-/* story off: a key idea counts once it reaches the lighting mark, which moves with the target grade (star-rules.js) */
-const MARK=()=>{let g=6;try{g=JSON.parse(localStorage.getItem("lk-profile")||"{}").target||g}catch(e){}if(window.LK_STUDENT&&LK_STUDENT.student&&LK_STUDENT.student.target)g=LK_STUDENT.student.target;return window.CosmosStars?CosmosStars.lightMark(g):40};
+/* story off: a key idea counts once it reaches the lighting mark (star-rules.js) */
+const MARK=()=>window.CosmosStars?CosmosStars.RULES.light:50;
 const W=k=>(STORY?{star:"star",stars:"stars",Stars:"Stars",lit:"lit",map:"Galaxy map"}:{star:"key idea",stars:"key ideas",Stars:"Key ideas",lit:`at ${MARK()}% or more`,map:"Key ideas"})[k];
 const SN=()=>STORY?["Nebula","Protostar","Igniting star","Main-sequence star"]:(window.CosmosStars?CosmosStars.PLAIN:["Not started","Started","Getting there","Strong"]);
 

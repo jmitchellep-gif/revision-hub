@@ -73,8 +73,8 @@ function buildState(){   // run on every view, so a result saved a moment ago sh
   S.forEach(function(s){
     var pts = s.pts.map(function(p){ return byId[p.id]; }).filter(Boolean);
     var conf = pts.length ? {r: 2, a: 3, g: 4}[pts[0].r] || 0 : 0;
-    var rows = starResults(s.id).sort(function(a, b){ return a.t - b.t; }), st = starState(s.id, rows), L = CosmosStars.lightMark(targetOf());
-    DEMO[s.id] = {state: !st.tries ? "dark" : st.fading ? "fading" : st.stage >= 2 ? "lit" : "tried", stage: st.stage || 0, conf: conf,
+    var rows = starResults(s.id).sort(function(a, b){ return a.t - b.t; }), st = starState(s.id, rows), L = CosmosStars.RULES.light;
+    DEMO[s.id] = {state: st.fading ? "fading" : st.stage >= 2 ? "lit" : st.tries || st.stage ? "tried" : "dark", stage: st.stage || 0, conf: conf,
       due: st.due && !st.fading ? dateWord(st.due) : null, st: st,
       hist: rows.map(function(r){ return [dateWord(r.t), r.kind, r.got, r.of, 100 * r.got >= L * r.of]; })};
   });
@@ -85,7 +85,7 @@ var STORY = true; try { STORY = localStorage.getItem("lk-game") !== "off"; } cat
 /* stage names (John, 17 Dec): Nebula, Protostar, Igniting star, Main-sequence star; plain words when the story is off */
 var STAGE = STORY ? ["Nebula", "Protostar", "Igniting star", "Main-sequence star"] : CosmosStars.PLAIN.slice();
 var STATE = {lit: ["star", "Lit"], fading: ["warn", STORY ? "Fading" : "Needs review"], dark: ["starO", STAGE[0]], tried: ["starO", STAGE[1]], rescue: ["fix", "Fixing"]};
-function stateWord(id){ var d = DEMO[id]; return d.state === "lit" ? STAGE[d.stage || 2] : STATE[d.state][1]; }
+function stateWord(id){ var d = DEMO[id]; return d.state === "lit" ? STAGE[d.stage || 2] : d.state === "tried" ? STAGE[d.stage] : STATE[d.state][1]; }
 // one icon per stage everywhere: outline (not lit), half-filled (igniting star), filled (main-sequence star), warning (fading)
 function stateIcon(id){ var d = DEMO[id]; return d.state === "lit" ? ((d.stage || 2) >= 3 ? "star" : "starH") : STATE[d.state][0]; }
 function stateTag(id){ return '<span class="st ' + DEMO[id].state + '">' + ic(stateIcon(id)) + stateWord(id) + '</span>'; }
@@ -165,7 +165,7 @@ function nextStep0(s){
   if (d.state === "fading") return {why: STORY ? "This star is fading. A short Star check keeps it bright." : "Needs review. A short Star check keeps it strong.", btn: "Start the check", note: checkLen(d), or: ["Learn first", "Try an exam question"]};
   if (d.state === "lit" && !d.due) return {why: (STORY ? "Lit." : STAGE[2] + ".") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : STAGE[3].toLowerCase()) + ".", btn: "Start the check", note: checkLen(d), or: ["Try an exam question", "Learn first"]};
   if (d.state === "lit") return {why: (d.due ? "Next review " + d.due + "." : (STORY ? "Lit." : STAGE[2] + ".") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : STAGE[3].toLowerCase()) + ".") + " Push it further with a real exam question.", btn: "Try an exam question", note: xn + " to choose from", or: ["Start the check", "Open the lab"]};
-  if (d.state === "tried") return {why: "Started. A Star check at " + CosmosStars.lightMark(targetOf()) + "% " + (STORY ? "lights it." : "moves it to " + STAGE[2] + "."), btn: "Start the check", note: checkLen(d), or: ["Learn first", "Open the lab"]};
+  if (d.state === "tried") return {why: (d.stage ? "Started. " : "") + "A Star check at " + CosmosStars.RULES.light + "% " + (STORY ? "lights it." : "moves it to " + STAGE[2] + "."), btn: "Start the check", note: checkLen(d), or: ["Learn first", "Open the lab"]};
   return {why: (STORY ? "Not lit yet." : "Not started.") + " A first Star check shows where you are.", btn: "Start the check", note: checkLen(d), or: ["Learn first", "Open the lab"]};
 }
 

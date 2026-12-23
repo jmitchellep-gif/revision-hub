@@ -187,6 +187,8 @@ Students rate each star on this scale. Choosing level 3, or tapping "Not sure, s
 
 ### Target grade sets the bar (proposal)
 
+**Replaced on 23 Dec:** the marks in this section are history. The current ones are in `docs/decisions.md`, "Lighting a star".
+
 The student's target grade (one editable value, decided by John on Wed 16 Dec) moves the game thresholds in steps of 5 percentage points per grade, anchored on target 6, which keeps today's rules (Young at 40%, Bright at 70%). Real scores never change: the student and teacher always see the actual percentage.
 
 | Target grade | Star lit (Young): every point at least | Bright: every point at least | Extra for Bright | Question mix when starting (recall / apply / multi-step or extended) |

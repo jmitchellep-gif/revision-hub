@@ -482,10 +482,10 @@ function row_(e, student, now) {
 /* ------------------------------------------------------------------ teacher */
 
 /** The whole class (or every class): one row per student and one per star. */
-/** The star stages by the names students see, with the marks that reach them: [name, percentage and when]. The first one moves with the target grade. */
-function stages_(target) {
+/** The star stages by the names students see, with the marks that reach them: [name, percentage]. */
+function stages_() {
   var S = CosmosStars;
-  return S.STAGES.map(function (n, i) { return [n, i === 2 ? S.lightMark(target || 6) + '%' + (target ? '' : ' at grade 6') : i === 3 ? S.RULES.strong + '%' : '']; });
+  return S.STAGES.map(function (n, i) { return [n, i === 2 ? S.RULES.light + '%' : i === 3 ? S.RULES.strong + '%' : '']; });
 }
 
 function api_class(cls) {
@@ -511,7 +511,7 @@ function classView_(w, cls) {
     stars.forEach(function (x) {
       var v = st[x.id], T = row.topics[x.t - 1], A = perStar[x.id];
       T.total++; A.students++; A.stages[v.stage]++;
-      if (v.stage >= 1) T.tried++;
+      if (v.stage || v.tries) T.tried++;
       if (v.stage >= 2) { row.lit++; T.lit++; }
       if (v.fading) { row.fading++; T.fading++; A.fading++; }
       if (v.level != null) { row.rated++; A.rated++; A.levels += v.level; }
@@ -549,11 +549,11 @@ function selfMark_(results) {
 }
 
 /** One student, star by star, with their latest results. */
-/** One percentage for each kind of work, by marks. Exam questions are one mark, with the share of it that the website marked (John, 22 Dec). */
+/** One percentage for each kind of work, by marks. A simulation quiz is the same as a Star check (John, 23 Dec). Exam questions are one mark, with the share of it that the website marked (John, 22 Dec). */
 function marks_(res) {
-  return [['Star checks', 'Star check'], ['Exam questions', 'Exam question']].map(function (k) {
+  return [['Star checks', 'Star check', 'Lab check'], ['Exam questions', 'Exam question']].map(function (k) {
     var got = 0, of = 0, auto = 0;
-    res.forEach(function (r) { if (r.kind === k[1]) { got += r.got; of += r.of; if (r.auto) auto += r.of; } });
+    res.forEach(function (r) { if (r.kind === k[1] || r.kind === k[2]) { got += r.got; of += r.of; if (r.auto) auto += r.of; } });
     return { name: k[0], pct: of ? Math.round(100 * got / of) : null, auto: of && k[1] === 'Exam question' ? Math.round(100 * auto / of) : null };
   });
 }
@@ -564,7 +564,7 @@ function api_student(email) {
   var s = w.student, u = studentLog_(s.email);
   var res = u.results.concat(examResults_()[s.email] || []), now = Date.now();
   var stars = COSMOS_STARS.filter(function (x) { return !x.route || x.route === s.route; });
-  return { email: s.email, name: s.name, cls: s.cls, route: s.route, target: u.profile.target || null, targets: u.targets, stages: stages_(u.profile.target), now: now, last: u.last || null,
+  return { email: s.email, name: s.name, cls: s.cls, route: s.route, target: u.profile.target || null, targets: u.targets, stages: stages_(), now: now, last: u.last || null,
     test: !w.readOnly, topics: COSMOS_TOPICS, state: CosmosStars.all(stars, res, u.ratings, u.profile.target, now, s.exam),
     stars: stars.map(function (x) { return { id: x.id, t: x.t, n: x.n, pts: x.pts }; }),
     marks: marks_(res), results: res.sort(function (a, b) { return b.t - a.t; }).slice(0, 40) };

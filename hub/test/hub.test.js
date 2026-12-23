@@ -13,15 +13,30 @@ const save = (ev, as) => { let k; try { k = g.api_start(as).student.key; } catch
 g.setupCosmos();
 
 // T0 is 10:00 in Malaysia; stars fade at midnight there
-test('star rules: 40% ignites, 90% reaches the main sequence in one pass', () => {
-  assert.equal(at([], 0).stage, 0); assert.equal(at([R(0, 3, 10)], 1).stage, 1); assert.equal(at([R(0, 4, 10)], 1).stage, 2);
+test('star rules: one scale, 0 nebula, 1 to 4 protostar, 5 to 8 igniting, 9 or 10 main sequence, for every target grade', () => {
+  const stages = (of, target, kind) => Array.from({ length: of + 1 }, (_, i) => at([R(0, i, of, { kind })], .1, target).stage).join('');
+  for (const kind of ['Star check', 'Lab check', 'Diagnostic test']) for (const t of [undefined, 1, 4, 6, 9]) { assert.equal(stages(10, t, kind), '01111222233'); assert.equal(stages(5, t, kind), '011223'); }
+  const z = at([R(0, 0, 5)], .1); assert.deepEqual([z.stage, z.tries, z.pct], [0, 1, 0]);
+  assert.equal(at([R(0, 5, 10), R(1, 0, 10)], 1.1).stage, 2); assert.equal(at([R(0, 1, 10), R(1, 0, 10)], 1.1).stage, 1);      // never drops a stage
+});
+test('star rules: a simulation quiz is a check: raises, renews, sets back, and shares the two a day', () => {
+  const Q = (d, got, of) => R(d, got, of, { kind: 'Lab check' }), l = [Q(0, 9, 10)];
+  assert.deepEqual([at(l.concat(Q(1, 8, 10)), 1.1).fading, at(l.concat(Q(1, 8, 10)), 1.1).gap], [false, 3]); assert.equal(at(l.concat(Q(1, 7, 10)), 1.1).fading, true);
+  assert.equal(at([Q(0, 1, 10), R(.01, 2, 10), Q(.02, 10, 10)], .1).stage, 1);
+});
+test('star rules: a star tried with nothing right is offered as one to learn, not as new', () => {
+  const S = g.CosmosStars, st = [1, 2].map(i => ({ id: 'S' + i, t: 1, pts: [] })), next = l => J(S.nextSteps(st, S.all(st, l, {}, 6, T0 + D), T0 + D)).map(x => x.star + x.kind + x.why).join(' ');
+  assert.equal(next([R(0, 0, 10)]), 'S1learnweak S2checknew'); assert.equal(next([R(0, 2, 5, { kind: 'Diagnostic test' })]), 'S1checknew S2checknew');
+});
+test('star rules: half ignites, 90% reaches the main sequence in one pass', () => {
+  assert.equal(at([], 0).stage, 0); assert.equal(at([R(0, 3, 10)], 1).stage, 1); assert.equal(at([R(0, 5, 10)], 1).stage, 2);
   assert.equal(at([R(0, 8, 10)], 1).stage, 2); assert.equal(at([R(0, 9, 10)], .1).stage, 3); assert.equal(at([R(0, 9, 10, { miss: ['P1.13'] })], .1).stage, 3);
-  assert.equal(at([R(0, 4, 10), R(3, 9, 10)], 3.1).stage, 3); assert.equal(at([R(0, 3, 3)], .1).stage, 2);
+  assert.equal(at([R(0, 5, 10), R(3, 9, 10)], 3.1).stage, 3); assert.equal(at([R(0, 3, 3)], .1).stage, 2);
 });
 test('star rules: a main-sequence star fades after 1 day, then 3 and 7 days, 1, 3 and 6 months and 1 year', () => {
   const l = [R(0, 9, 10)]; assert.equal(at(l, .5).fading, false); assert.equal(at(l, .6).fading, true); assert.equal(at(l, 90).stage, 3);
   let day = 0; for (const g of [1, 3, 7, 30, 90, 180, 365, 365]) { assert.equal(at(l, day + .1).gap, g); assert.equal(at(l, day + g - 1).fading, false); assert.equal(at(l, day + g).fading, true); day += g; l.push(R(day, 4, 5)); }
-  assert.equal(at([R(0, 4, 10)], 300).fading, false);
+  assert.equal(at([R(0, 5, 10)], 300).fading, false);
 });
 test('star rules: a review needs 4 out of 5; a failed one goes back one gap and stays a main-sequence star', () => {
   const l = [R(0, 9, 10), R(1, 4, 5), R(4, 5, 5)]; assert.equal(at(l, 4.1).gap, 7);
@@ -60,22 +75,34 @@ test('star rules: two checks a day count, but reviews of a fading star always do
 test('star rules: a diagnostic test lights at 4 of 5, makes a main-sequence star at 5 of 5, and never lowers one', () => {
   const x = (d, got, of) => R(d, got, of, { kind: 'Diagnostic test' });
   assert.equal(at([x(0, 5, 5)], .1).stage, 3); assert.equal(at([x(0, 5, 5)], 1).fading, true); assert.equal(at([x(0, 4, 5)], .1).stage, 2);
-  const none = J(at([], .1)); for (const r of [x(0, 3, 5), x(0, 0, 2), x(0, 2, 2), x(0, 4, 4)]) assert.deepEqual(J(at([r], .1)), none);
-  const lit = [R(0, 4, 10)]; assert.deepEqual(J(at(lit.concat(x(1, 0, 2)), 1.1)), J(at(lit, 1.1)));
-  const old = [R(0, 9, 10), R(1, 4, 5)]; assert.deepEqual(J(at(old.concat(x(4, 3, 5)), 4.1)), J(at(old, 4.1)));      // fading: stays due, no gap lost
+  const none = J(at([], .1)); for (const r of [x(0, 0, 5), x(0, 0, 2)]) assert.deepEqual(J(at([r], .1)), none);
+  for (const r of [x(0, 2, 5), x(0, 2, 2), x(0, 4, 4)]) assert.deepEqual(J(at([r], .1)), { ...none, stage: 1 });      // seen, but no result to show
+  const lit = [R(0, 5, 10)]; assert.deepEqual(J(at(lit.concat(x(1, 0, 2)), 1.1)), J(at(lit, 1.1)));
+  const old = [R(0, 9, 10), R(1, 4, 5)]; { const a = at(old.concat(x(4, 3, 5)), 4.1), b = at(old, 4.1); assert.deepEqual([a.stage, a.fading, a.failed, a.gap, a.due, a.passes.length], [b.stage, b.fading, b.failed, b.gap, b.due, b.passes.length]); }      // fading: stays due, no gap lost
   assert.deepEqual([at(old.concat(x(4, 4, 5)), 4.1).fading, at(old.concat(x(4, 4, 5)), 4.1).gap], [false, 7]);
   assert.equal(at([R(0, 1, 10), R(.01, 2, 10), x(.02, 5, 5)], .1).stage, 3); assert.equal(at([x(0, 3, 5), R(.01, 1, 10)], .1).full, false);
 });
 test('star rules: self-marked work never lights or raises a star, but can restore one; auto-marked needs 3 marks', () => {
   const x = (d, got, of, auto, part) => R(d, got, of, { kind: 'Exam question', auto, part });
-  assert.equal(at([x(0, 6, 6, false, 'a')], 1).stage, 1); assert.equal(at([R(0, 4, 10), x(0, 6, 6, false, 'a')], 1).stage, 2);
+  assert.equal(at([x(0, 6, 6, false, 'a')], 1).stage, 1); assert.equal(at([R(0, 5, 10), x(0, 6, 6, false, 'a')], 1).stage, 2);
   assert.equal(at([x(0, 2, 2, true, 'a')], 1).stage, 1);
   assert.equal(at([x(0, 2, 2, true, 'a'), x(1, 2, 2, true, 'b')], 2).stage, 2);
   assert.equal(at([x(0, 2, 2, true, 'a'), x(1, 2, 2, true, 'b'), x(1, 1, 1, true, 'c')], 1.1).stage, 3);
   assert.equal(at([x(0, 2, 2, true, 'a'), x(1, 2, 2, true, 'a')], 2).stage, 1);
   assert.equal(at([R(0, 9, 10), x(1, 4, 4, false, 'a')], 1.1).fading, false); assert.equal(at([R(0, 9, 10), x(.1, 0, 4, false, 'a')], .2).fading, false);
 });
-test('star rules: the lighting mark follows the target grade; 90% does not', () => { const S = g.CosmosStars; assert.deepEqual([3, 6, 9].map(S.lightMark), [25, 40, 55]); assert.equal(at([R(0, 4, 10)], 1, 8).stage, 1); assert.equal(at([R(0, 9, 10)], .1, 9).stage, 3); assert.equal(at([R(0, 8, 10)], .1, 1).stage, 2); });
+test('star rules: the question mix starts from the target, then follows the scores on that star', () => {
+  const S = g.CosmosStars, m = (t, ...l) => S.mix(l.map(([got, of, kind], i) => R(i, got, of, { kind: kind || 'Star check' })).reverse(), t);
+  assert.deepEqual([undefined, 1, 4, 5, 7, 8, 9].map(t => m(t)), ['middle', 'easier', 'easier', 'middle', 'middle', 'harder', 'harder']);
+  assert.equal(m(4, [9, 10]), 'middle'); assert.equal(m(4, [9, 10], [5, 5]), 'harder'); assert.equal(m(4, [9, 10], [5, 5], [5, 5]), 'harder'); assert.equal(m(6, [5, 10]), 'middle'); assert.equal(m(6, [4, 10]), 'easier');
+  assert.equal(m(9, [10, 10], [4, 10], [8, 10]), 'middle'); assert.equal(m(6, [3, 3]), 'middle'); assert.equal(m(6, [0, 6, 'Exam question']), 'middle'); assert.equal(m(1, [0, 5]), 'easier');
+  for (const k of ['easier', 'middle', 'harder']) for (let n = 1; n <= 10; n++) assert.equal(S.mixOf(k, n).reduce((a, b) => a + b), n);
+  assert.deepEqual(J([S.mixOf('easier', 10), S.mixOf('middle', 10), S.mixOf('harder', 10), S.mixOf('easier', 5), S.mixOf('middle', 5), S.mixOf('harder', 5)]), [[5, 4, 1], [3, 5, 2], [1, 5, 4], [3, 2, 0], [2, 2, 1], [1, 2, 2]]);
+});
+test('stretch questions: counted from the saved ids, each once by its latest answer', () => {
+  const l = [R(1, 1, 2, { asked: [['S1-03#2', 1], ['S1-04', 1]] }), R(0, 1, 2, { asked: [['S1-03#1', 0], ['S1-09', 0]] }), R(2, 1, 1)];
+  assert.deepEqual(J(g.CosmosStars.stretch(l, { S1: ['S1-03', 'S1-09'] })), { got: 1, of: 2 }); assert.deepEqual(J(g.CosmosStars.stretch(l)), { got: 0, of: 0 });
+});
 
 const A = 'aisha.test@example.test', B = 'ben.test@example.test';
 test('a student only ever gets their own work, and cannot open another student or the class', () => {
