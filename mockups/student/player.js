@@ -236,10 +236,28 @@ window.Run = (function () {
       '<div class="bd">' + (s.k === 'q' ? body(i) : lesson(s)) + '</div><footer class="ft">' + foot(i) + '</footer></section></main>';
   }
   /** An equation inside a sentence moves to the next line whole. */
-  var EQN = /[(−]?[\w.²³()µΩλρΔ]{1,14}(?:\s[=+−×÷≈→]\s[(−]?[\w.,²³()µΩλρΔ\/°]{1,14})+(?:\s(?:[kMmcµ]?(?:g|m|s|A|V|W|J|N|C|K|Hz|Pa|Bq)(?:[\/²³][\w\/²³]*)?|Ω|°C?|%)(?![\w]))?/g;
+  var TERM = '(?:\\d{1,3}(?:\\s\\d{3})+(?!\\w)|[(−]?[\\w.,²³()µΩλρΔπ½₀-₉⁰-⁹⁻\\/°]{1,14})';
+  var NEXT = '(?:\\s[=+−×÷≈→\\/]\\s' + TERM + ')', EQN = new RegExp('(?:\\([=+−×÷]\\s' + TERM + NEXT + '*|' + TERM + NEXT + '+)(?:(?<![,.;:])\\s(?:[kMGmcµ]?(?:g|m|s|A|V|W|J|N|C|K|Hz|Pa|Bq)(?:[\\/²³][\\w\\/²³]*)?|Ω|°C?|%)(?!\\w))?', 'g');
   function hold(l) {
-    var w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT), t, all = []; while ((t = w.nextNode())) if (/\s[=+−×÷≈→]\s/.test(t.data) && !t.parentElement.closest('.eq,.eqn:not(.wrap1),.t.nw,.fbw,svg')) all.push(t);
+    var w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT), t, all = []; while ((t = w.nextNode())) if (/[=+−×÷≈→]\s/.test(t.data) && !t.parentElement.closest('.eq,.eqn:not(.wrap1),.t.nw,.fbw,svg')) all.push(t);
     all.forEach(function (t) { var b = document.createElement('span'); b.innerHTML = esc(t.data).replace(EQN, '<span class="eq">$&</span>'); t.replaceWith.apply(t, [].slice.call(b.childNodes)); });
+  }
+  /** Key ideas and worked examples: the same, and one too long for its column takes a smaller size, down to 14 px. */
+  function holdLesson(bd) {
+    [].forEach.call(bd.querySelectorAll('.lead,.keys li,.pair p,.work .say'), function (l) {
+      [].forEach.call(l.querySelectorAll('.eqn'), function (e) { e.classList.add(SENTENCE.test(e.textContent) || e.querySelector('.eq') ? 'wrap1' : 'eq'); });
+      hold(l); var R = l.getBoundingClientRect().right + 1, g = document.createRange(), out = function (e) { g.selectNodeContents(e); return g.getBoundingClientRect().right > R; };
+      [].forEach.call(l.querySelectorAll('.eq'), function (e) {
+        for (var px = parseFloat(getComputedStyle(e).fontSize); out(e) && px > 14; px -= .5) e.style.fontSize = px + 'px';
+        if (out(e)) { e.style.fontSize = ''; e.style.whiteSpace = 'normal'; }
+      });
+    });
+    [].forEach.call(bd.querySelectorAll('.sheet .work'), function (w) {
+      var R = w.getBoundingClientRect().right + 1, cells = [].slice.call(w.querySelectorAll('.lhs,.rhs')), k = document.createRange(), px = parseFloat(getComputedStyle(w).fontSize);
+      function wide() { return cells.some(function (c) { k.selectNodeContents(c); return k.getBoundingClientRect().right > R; }); }
+      w.classList.add('one1'); while (wide() && px > 14) w.style.fontSize = (px -= .5) + 'px';
+      if (wide()) { w.style.fontSize = ''; w.classList.add('words'); cells.forEach(function (c) { if (c.textContent.length > (c.matches('.lhs') ? 12 : 24)) c.style.whiteSpace = 'normal'; }); }     // a line of words wraps, the sums under it don't
+    });
   }
   /** An equation stays on one line, on a phone too (John, 24 Dec): each list takes the largest size at which all its equations fit, the same size for the whole list. */
   var SENTENCE = /[,.;:?] |\b(?:is|are|was|the|an|so|because|gives|give|works|not|only|use|uses|it|its|than|and|that|to|by|has|have|a(?! [=+−×÷]))\b/i;
@@ -265,7 +283,7 @@ window.Run = (function () {
     if (run && run.learn) return Learn.show(run, { keep: keep, finish: finish, stop: stopLesson });
     var c = document.querySelector('.card'); if (!c || !run) return;
     var s = run.steps[run.pos], bd = c.querySelector('.bd'), ft = c.querySelector('.ft'); if (!s) return;
-    c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'); ft.style.minHeight = ''; c.classList.toggle('tight', tight()); if (innerWidth <= 760) return oneLine();
+    c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'); ft.style.minHeight = ''; c.classList.toggle('tight', tight()); if (innerWidth <= 760) { if (s.k !== 'q') holdLesson(bd); return oneLine(); }
     function measure() {
       if (s.k !== 'q' || find(s).type === 'spot' || isDiag(run)) return;
       var it = find(s), say = ft.querySelector('.say'), was = say.innerHTML, cls = say.className, act = ft.querySelector('.act'), acts = act.innerHTML, top = 0; say.className = 'say on'; ft.style.minHeight = '';
@@ -285,6 +303,7 @@ window.Run = (function () {
     c.classList.add('f0'); measure(); if (over()) { c.classList.remove('f0'); measure(); }
     for (var k = 1; k <= 7 && over(); k++) { c.classList.add('f' + k); measure(); }
     if (states.length > 1) bd.innerHTML = was;
+    if (s.k !== 'q') holdLesson(bd);
     if (tight()) oneLine();
     placeTags();
   }
