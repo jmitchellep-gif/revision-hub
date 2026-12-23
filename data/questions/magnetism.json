@@ -1156,6 +1156,8 @@
     "practice"
    ],
    "not_with": [
+    "S45-02",
+    "S45-03",
     "S45-04",
     "S45-05"
    ],
@@ -1332,7 +1334,13 @@
     "S45-14",
     "S45-18",
     "S45-19",
-    "S45-63"
+    "S45-63",
+    "S78-02",
+    "S78-04",
+    "S78-08",
+    "S78-28",
+    "S78-61",
+    "S78-81"
    ],
    "accept_if": [
     [
@@ -1941,7 +1949,13 @@
    "not_with": [
     "S45-12",
     "S45-19",
-    "S45-63"
+    "S45-63",
+    "S78-02",
+    "S78-04",
+    "S78-08",
+    "S78-28",
+    "S78-61",
+    "S78-81"
    ],
    "use": [
     "check",
@@ -2026,7 +2040,12 @@
    ],
    "not_with": [
     "S45-12",
-    "S45-18"
+    "S45-18",
+    "S78-02",
+    "S78-04",
+    "S78-28",
+    "S78-61",
+    "S78-81"
    ],
    "use": [
     "check",
@@ -2141,9 +2160,194 @@
    "not_with": [
     "S45-12",
     "S45-14",
-    "S45-18"
+    "S45-18",
+    "S78-04",
+    "S78-28",
+    "S78-81"
    ],
    "source": "original"
+  },
+  {
+   "id": "S45-81",
+   "star": "S45",
+   "spec": "P6.3",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which definition of a magnetically hard material is correct?",
+   "options": [
+    {
+     "t": "Difficult to magnetise and to demagnetise, so it keeps its magnetism",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Easy to magnetise and to demagnetise, so it loses its magnetism",
+     "ok": false,
+     "why": "That describes a magnetically soft material, such as iron. A magnetically hard material is difficult to magnetise and difficult to demagnetise."
+    },
+    {
+     "t": "Easy to magnetise but difficult to demagnetise, so it keeps its magnetism",
+     "ok": false,
+     "why": "It does keep its magnetism, but it is also difficult to magnetise in the first place. Magnetically hard: difficult to magnetise and difficult to demagnetise."
+    },
+    {
+     "t": "Difficult to magnetise but easy to demagnetise, so it loses its magnetism",
+     "ok": false,
+     "why": "Then it wouldn't keep its magnetism. A magnetically hard material is difficult to magnetise and difficult to demagnetise, so it keeps its magnetism."
+    }
+   ],
+   "feedback": "A magnetically hard material, such as steel, is difficult to magnetise and difficult to demagnetise, so it keeps its magnetism. That is why permanent magnets are made of steel. A magnetically soft material, such as iron, is easy to magnetise and easy to demagnetise.",
+   "key_terms": [
+    "magnetically hard",
+    "magnetise",
+    "demagnetise"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S45-13",
+    "S45-14",
+    "S45-15",
+    "S45-16",
+    "S45-28",
+    "S45-63"
+   ]
+  },
+  {
+   "id": "S45-82",
+   "star": "S45",
+   "spec": "P6.3",
+   "type": "typed",
+   "level": 1,
+   "stem": "Complete the sentence. A magnetically soft material is easy to magnetise, and it ________ its magnetism easily.",
+   "answer_hint": "One word",
+   "accept": [
+    "loses",
+    "lose",
+    "looses",
+    "it loses"
+   ],
+   "reject": [
+    "keeps",
+    "keep",
+    "retains",
+    "holds",
+    "gains",
+    "stores",
+    "increases"
+   ],
+   "tests": {
+    "right": [
+     "loses",
+     "Loses.",
+     "looses",
+     "lose",
+     "loeses"
+    ],
+    "wrong": [
+     "keeps",
+     "retains",
+     "gains"
+    ]
+   },
+   "feedback": "A magnetically soft material, such as iron, is easy to magnetise and easy to demagnetise: it loses its magnetism as soon as the magnetising field is taken away. That makes it right for the core of an electromagnet.",
+   "key_terms": [
+    "magnetically soft",
+    "demagnetise"
+   ],
+   "reject_why": {
+    "keeps": "Keeping its magnetism is what a magnetically hard material, such as steel, does. A soft material loses its magnetism easily.",
+    "keep": "Keeping its magnetism is what a magnetically hard material, such as steel, does. A soft material loses its magnetism easily.",
+    "retains": "Keeping its magnetism is what a magnetically hard material, such as steel, does. A soft material loses its magnetism easily.",
+    "holds": "Keeping its magnetism is what a magnetically hard material, such as steel, does. A soft material loses its magnetism easily.",
+    "gains": "It gains magnetism easily, as the sentence says, but it also loses it easily: it is easy to demagnetise.",
+    "stores": "Keeping its magnetism is what a magnetically hard material does. A soft material loses its magnetism easily.",
+    "increases": "A soft material is easy to demagnetise: it loses its magnetism easily."
+   },
+   "model": "loses",
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S45-12",
+    "S45-14",
+    "S45-18",
+    "S45-19",
+    "S45-63",
+    "S45-81"
+   ]
+  },
+  {
+   "id": "S45-83",
+   "star": "S45",
+   "spec": "P6.3",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student explains why steel, not iron, is used to make permanent magnets.",
+   "lines": [
+    "Steel is used for permanent magnets because it is magnetically hard.",
+    "Magnetically hard means that it is difficult to scratch or dent.",
+    "So the hardest magnetic material makes the best permanent magnet."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Magnetically hard doesn't mean hard to scratch: it means hard to magnetise and to demagnetise.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Magnetically hard doesn't mean hard to scratch: it means easy to magnetise and to demagnetise.",
+      "ok": false,
+      "why": "That is what magnetically soft means. A magnetically hard material is difficult to magnetise and difficult to demagnetise, so it keeps its magnetism."
+     },
+     {
+      "t": "Magnetically hard doesn't mean hard to scratch: it means easy to magnetise but hard to demagnetise.",
+      "ok": false,
+      "why": "It does keep its magnetism, but it is also difficult to magnetise in the first place."
+     },
+     {
+      "t": "Magnetically hard doesn't mean hard to scratch: it means it is strongly attracted to magnets.",
+      "ok": false,
+      "why": "Soft iron is attracted just as strongly. Magnetically hard means difficult to magnetise and difficult to demagnetise."
+     }
+    ]
+   },
+   "feedback": "'Magnetically hard' is about magnetism, not about how tough the material is. A magnetically hard material such as steel is difficult to magnetise and difficult to demagnetise, so once it is magnetised it keeps its magnetism. That is what makes a good permanent magnet.",
+   "key_terms": [
+    "magnetically hard",
+    "permanent magnet"
+   ],
+   "carried": [
+    2
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S45-11",
+    "S45-13",
+    "S45-14",
+    "S45-15",
+    "S45-16",
+    "S45-17",
+    "S45-19",
+    "S45-28",
+    "S45-81",
+    "S45-82"
+   ]
   },
   {
    "id": "S45-20",
@@ -2768,10 +2972,71 @@
    "not_with": [
     "S45-17",
     "S45-21",
+    "S45-22",
     "S45-23",
-    "S45-24"
+    "S45-24",
+    "S45-25",
+    "S45-26"
    ],
    "source": "original"
+  },
+  {
+   "id": "S45-84",
+   "star": "S45",
+   "spec": "P6.5",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A magnet is held just above a pile of steel pins. Some pins jump up and stick to the magnet, and more pins hang from those. A student explains why. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Each pin becomes a magnet while it is in the magnet's field.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The end of each pin nearest the magnet becomes the opposite pole to the magnet's pole.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The pins become charged by the magnet, so they are attracted.",
+     "ok": false,
+     "why": "A magnet doesn't charge the pins. Magnetism is induced in them: each one becomes a magnet itself."
+    },
+    {
+     "t": "Only the pins touching the magnet become magnetised.",
+     "ok": false,
+     "why": "The pins jump up before they touch it, and the lower pins hang from the upper ones. Magnetism is induced in every pin in the field."
+    },
+    {
+     "t": "Steel conducts electricity, so a magnet attracts it.",
+     "ok": false,
+     "why": "Copper conducts well but isn't attracted. Steel is attracted because it is a magnetic material, and magnetism is induced in it."
+    }
+   ],
+   "feedback": "Steel is a magnetic material, so magnetism is induced in each pin in the magnet's field: each pin becomes a magnet. The end nearest the magnet becomes the opposite pole, so the pin is attracted. Each magnetised pin then induces magnetism in the next, so a chain hangs down.",
+   "key_terms": [
+    "induced magnetism",
+    "magnetic material"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S45-20",
+    "S45-21",
+    "S45-22",
+    "S45-23",
+    "S45-25",
+    "S45-26",
+    "S45-27",
+    "S45-62",
+    "S45-64"
+   ]
   },
   {
    "id": "S46-01",
@@ -2810,7 +3075,9 @@
    ],
    "not_with": [
     "S46-10",
-    "S46-61"
+    "S46-61",
+    "S48-61",
+    "S48-64"
    ],
    "use": [
     "check",
@@ -3512,7 +3779,9 @@
    },
    "not_with": [
     "S46-01",
-    "S46-61"
+    "S46-61",
+    "S48-61",
+    "S48-64"
    ],
    "accept_if": [
     [
@@ -3681,7 +3950,9 @@
    "not_with": [
     "S46-01",
     "S46-02",
-    "S46-10"
+    "S46-10",
+    "S48-61",
+    "S48-64"
    ],
    "source": "original"
   },
@@ -3736,9 +4007,114 @@
    ],
    "not_with": [
     "S46-03",
+    "S46-04",
     "S46-05"
    ],
    "source": "original"
+  },
+  {
+   "id": "S46-82",
+   "star": "S46",
+   "spec": "P6.4",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which description of a magnetic field line is correct?",
+   "options": [
+    {
+     "t": "A line showing the direction of the force on a north pole",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A line showing which way a south pole is pushed",
+     "ok": false,
+     "why": "A south pole is pushed the opposite way to the field line. The line shows the direction of the force on a north pole."
+    },
+    {
+     "t": "A line showing the path of the current around a magnet",
+     "ok": false,
+     "why": "No current flows around a magnet. The line shows the direction of the force on a north pole."
+    },
+    {
+     "t": "A line showing where the magnet's field is strongest",
+     "ok": false,
+     "why": "Strength is shown by how close together the lines are. The line itself shows the direction of the force on a north pole."
+    }
+   ],
+   "feedback": "A magnetic field line shows the direction of the force on a north pole placed on it. That is why the arrows point away from a north pole and towards a south pole, and why the north end of a plotting compass lines up along it.",
+   "key_terms": [
+    "magnetic field line",
+    "north pole",
+    "force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S46-02",
+    "S46-32",
+    "S46-61"
+   ]
+  },
+  {
+   "id": "S46-83",
+   "star": "S46",
+   "spec": "P6.4",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student looks at a field diagram of a bar magnet and writes about it.",
+   "lines": [
+    "The diagram shows curved field lines around the magnet.",
+    "Each line has arrows to show the direction of the field.",
+    "In the spaces between the lines, there is no magnetic field.",
+    "So a plotting compass placed between two lines would feel no force from the magnet."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "There is a field between the lines too: the lines show its pattern, but the field fills all the space round it.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "There is a field between the lines too: the field there points the opposite way to the field along the nearest lines.",
+      "ok": false,
+      "why": "Field lines never cross, so the field between two lines points roughly the same way as they do. The lines show only some of the field, which fills all the space."
+     },
+     {
+      "t": "There is a field between the lines too: the field there is stronger than the field along the lines that are drawn.",
+      "ok": false,
+      "why": "The field between two lines is about as strong as along them. The lines show only some of the field, which fills all the space round the magnet."
+     },
+     {
+      "t": "There is a field between the lines too: the Earth's field fills the gaps, so a compass feels the same force there.",
+      "ok": false,
+      "why": "Near the magnet, the magnet's own field is there between the lines. The lines show only some of the field, which fills all the space round the magnet."
+     }
+    ]
+   },
+   "feedback": "A field diagram shows only a few of the field lines. The magnetic field fills all the space around the magnet, including the gaps between the lines drawn, so a compass anywhere near the magnet feels a force. The spacing of the lines shows the strength: closer together means stronger.",
+   "key_terms": [
+    "magnetic field",
+    "field line"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S46-12"
+   ]
   },
   {
    "id": "S46-11",
@@ -4363,7 +4739,9 @@
     "unlike poles"
    ],
    "not_with": [
-    "S46-28"
+    "S46-28",
+    "S48-61",
+    "S48-64"
    ],
    "use": [
     "check",
@@ -4665,6 +5043,109 @@
    "source": "original"
   },
   {
+   "id": "S46-81",
+   "star": "S46",
+   "spec": "P6.6",
+   "type": "order",
+   "level": 1,
+   "stem": "A student uses a plotting compass to draw one field line of a bar magnet on a sheet of paper. Put the steps in order.",
+   "statements": [
+    {
+     "t": "Place the plotting compass next to the north pole of the magnet.",
+     "why": "Field lines start at the north pole."
+    },
+    {
+     "t": "Mark a dot on the paper at the north end of the needle.",
+     "why": "The north end points along the field."
+    },
+    {
+     "t": "Move the compass on, so the tail of its needle is over that mark.",
+     "why": "This moves the compass along the field line."
+    },
+    {
+     "t": "Repeat until the compass reaches the south pole.",
+     "why": "The field line ends at the south pole."
+    },
+    {
+     "t": "Join the marks with a smooth curve, with an arrow from N to S.",
+     "why": "The arrow shows the field's direction."
+    }
+   ],
+   "feedback": "Start with the compass next to the north pole and mark the paper at the north end of the needle. Move the compass so the tail of the needle is on that mark, mark again, and repeat until you reach the south pole. Join the marks with a smooth curve and add an arrow pointing from north to south.",
+   "key_terms": [
+    "plotting compass",
+    "field line"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S46-02",
+    "S46-14",
+    "S46-15",
+    "S46-16",
+    "S46-18",
+    "S46-23",
+    "S46-34"
+   ]
+  },
+  {
+   "id": "S46-84",
+   "star": "S46",
+   "spec": "P6.6",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Two bar magnets lie in a line with their north poles facing, a short gap apart. A student describes the field pattern in the gap. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Field lines from each north pole curve away to the sides.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "No field lines cross the gap from one magnet to the other.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Field lines run straight across the gap from pole to pole.",
+     "ok": false,
+     "why": "That happens when a north pole faces a south pole. Like poles repel, and the lines from each north pole curve away."
+    },
+    {
+     "t": "The field lines cross each other in the middle of the gap.",
+     "ok": false,
+     "why": "Field lines never cross: the field can point only one way at each point. The lines from each pole curve away instead."
+    },
+    {
+     "t": "The field is strongest at the point midway between the poles.",
+     "ok": false,
+     "why": "At the midway point the two fields are equal and opposite, so they cancel: the field there is zero."
+    }
+   ],
+   "feedback": "With like poles facing, the field lines from each north pole curve away to the sides, and none cross the gap from one magnet to the other. Field lines never cross.",
+   "key_terms": [
+    "field pattern",
+    "like poles"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S46-06",
+    "S46-08",
+    "S46-09",
+    "S46-51"
+   ]
+  },
+  {
    "id": "S46-24",
    "star": "S46",
    "spec": "P6.7",
@@ -4938,7 +5419,9 @@
     "field line"
    ],
    "not_with": [
-    "S46-21"
+    "S46-21",
+    "S48-61",
+    "S48-64"
    ],
    "variants": [
     {
@@ -5370,7 +5853,12 @@
    "not_with": [
     "S46-24",
     "S46-25",
-    "S46-29"
+    "S46-26",
+    "S46-27",
+    "S46-29",
+    "S46-31",
+    "S46-35",
+    "S46-36"
    ],
    "source": "original"
   },
@@ -5413,7 +5901,19 @@
     "S47-15",
     "S47-20",
     "S47-24",
-    "S47-25"
+    "S47-25",
+    "S48-02",
+    "S48-11",
+    "S48-81",
+    "S78-10",
+    "S78-11",
+    "S78-12",
+    "S78-13",
+    "S78-15",
+    "S78-62",
+    "S78-64",
+    "S78-82",
+    "S78-85"
    ],
    "variants": [
     {
@@ -5521,7 +6021,19 @@
    "not_with": [
     "S47-01",
     "S47-03",
-    "S47-15"
+    "S47-15",
+    "S48-02",
+    "S48-11",
+    "S48-81",
+    "S78-10",
+    "S78-11",
+    "S78-12",
+    "S78-13",
+    "S78-15",
+    "S78-62",
+    "S78-64",
+    "S78-82",
+    "S78-85"
    ],
    "accept_if": [
     [
@@ -5721,7 +6233,10 @@
     "S47-03",
     "S47-06",
     "S47-18",
-    "S47-61"
+    "S47-61",
+    "S78-05",
+    "S78-15",
+    "S78-61"
    ],
    "use": [
     "check",
@@ -5809,7 +6324,10 @@
     "S47-07",
     "S47-18",
     "S47-19",
-    "S47-20"
+    "S47-20",
+    "S78-05",
+    "S78-15",
+    "S78-61"
    ],
    "use": [
     "check",
@@ -5912,7 +6430,8 @@
    "not_with": [
     "S47-07",
     "S47-09",
-    "S47-62"
+    "S47-62",
+    "S78-11"
    ],
    "use": [
     "check",
@@ -6575,7 +7094,19 @@
     "S47-03",
     "S47-13",
     "S47-63",
-    "S47-64"
+    "S47-64",
+    "S48-02",
+    "S48-11",
+    "S48-81",
+    "S78-10",
+    "S78-11",
+    "S78-12",
+    "S78-13",
+    "S78-15",
+    "S78-62",
+    "S78-64",
+    "S78-82",
+    "S78-85"
    ],
    "use": [
     "check",
@@ -6683,7 +7214,10 @@
    "not_with": [
     "S47-05",
     "S47-06",
-    "S47-61"
+    "S47-61",
+    "S78-05",
+    "S78-15",
+    "S78-61"
    ],
    "accept_if": [
     [
@@ -7117,7 +7651,19 @@
    },
    "not_with": [
     "S47-01",
-    "S47-25"
+    "S47-25",
+    "S48-02",
+    "S48-11",
+    "S48-81",
+    "S78-10",
+    "S78-11",
+    "S78-12",
+    "S78-13",
+    "S78-15",
+    "S78-62",
+    "S78-64",
+    "S78-82",
+    "S78-85"
    ],
    "accept_if": [
     [
@@ -7197,7 +7743,19 @@
    ],
    "not_with": [
     "S47-01",
-    "S47-24"
+    "S47-24",
+    "S48-02",
+    "S48-11",
+    "S48-81",
+    "S78-10",
+    "S78-11",
+    "S78-12",
+    "S78-13",
+    "S78-15",
+    "S78-62",
+    "S78-64",
+    "S78-82",
+    "S78-85"
    ],
    "use": [
     "check",
@@ -7992,6 +8550,7 @@
    ],
    "not_with": [
     "S47-05",
+    "S47-06",
     "S47-18"
    ],
    "source": "original"
@@ -8049,7 +8608,8 @@
     3
    ],
    "not_with": [
-    "S47-08"
+    "S47-08",
+    "S78-11"
    ],
    "source": "original"
   },
@@ -8103,8 +8663,14 @@
     "practice"
    ],
    "not_with": [
+    "S47-01",
+    "S47-02",
+    "S47-13",
     "S47-15",
-    "S47-17"
+    "S47-17",
+    "S47-24",
+    "S47-25",
+    "S47-29"
    ],
    "source": "original"
   },
@@ -8158,11 +8724,279 @@
     "practice"
    ],
    "not_with": [
+    "S47-01",
+    "S47-02",
     "S47-04",
+    "S47-13",
     "S47-17",
-    "S47-20"
+    "S47-20",
+    "S47-25",
+    "S47-26",
+    "S47-30"
    ],
    "source": "original"
+  },
+  {
+   "id": "S47-81",
+   "star": "S47",
+   "spec": "P6.8",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A plotting compass sits just below a long copper wire. When a current is switched on, the needle turns. A student explains why. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "The current produces a magnetic field around the wire.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The wire's magnetic field exerts a force on the needle.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The current turns the copper wire into a magnet.",
+     "ok": false,
+     "why": "Copper isn't a magnetic material, so it can't be magnetised. The field comes from the current itself."
+    },
+    {
+     "t": "Charge flows from the wire into the compass needle.",
+     "ok": false,
+     "why": "The current stays in the wire: the circuit is complete without the compass. The current produces a magnetic field around the wire."
+    },
+    {
+     "t": "The current heats the wire, and heat turns the needle.",
+     "ok": false,
+     "why": "Heat doesn't turn a compass needle. The current produces a magnetic field around the wire, and that turns the needle."
+    },
+    {
+     "t": "The wire's electric charge attracts one end of the needle.",
+     "ok": false,
+     "why": "A wire carrying a current has no overall charge. The current produces a magnetic field around the wire."
+    }
+   ],
+   "feedback": "An electric current in a wire produces a magnetic field around it. This field exerts a force on the compass needle, so it turns away from north. The copper doesn't become a magnet: the field comes from the current, and it disappears when the current stops.",
+   "key_terms": [
+    "magnetic field",
+    "current"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S47-01",
+    "S47-02",
+    "S47-03",
+    "S47-13",
+    "S47-17",
+    "S47-24",
+    "S47-25",
+    "S47-30",
+    "S47-63",
+    "S47-64",
+    "S48-02",
+    "S48-11",
+    "S48-81",
+    "S78-10",
+    "S78-11",
+    "S78-12",
+    "S78-13",
+    "S78-15",
+    "S78-62",
+    "S78-64",
+    "S78-82",
+    "S78-85"
+   ]
+  },
+  {
+   "id": "S47-82",
+   "star": "S47",
+   "spec": "P6.8",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student predicts what a plotting compass beside a plastic-covered wire will show.",
+   "lines": [
+    "A long copper wire covered in plastic is connected to a cell and a switch.",
+    "Plastic insulation stops a magnetic field getting out of a wire.",
+    "When the switch is closed, a current flows in the copper.",
+    "So a compass beside the wire will not move, as the field can't reach it."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Plastic doesn't stop a magnetic field: the field passes through it, so it still surrounds the wire.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Plastic doesn't stop a magnetic field: the field is made by the copper, which is a magnetic material.",
+      "ok": false,
+      "why": "Copper isn't a magnetic material. The field comes from the current, and it passes through the plastic."
+     },
+     {
+      "t": "Plastic doesn't stop a magnetic field: the current flows out through the plastic and makes the field there.",
+      "ok": false,
+      "why": "Plastic is an insulator, so the current stays in the copper. Its field passes through the plastic."
+     },
+     {
+      "t": "Plastic doesn't stop a magnetic field: the plastic is magnetised by the current, so it carries the field out.",
+      "ok": false,
+      "why": "Plastic isn't a magnetic material, so it can't be magnetised. The field simply passes through it."
+     }
+    ]
+   },
+   "feedback": "Plastic insulation stops the current leaving the wire, but it doesn't stop a magnetic field. The current produces a field all around the wire, which passes straight through the plastic, so a compass beside the wire turns when the current flows.",
+   "key_terms": [
+    "magnetic field",
+    "current",
+    "insulation"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S47-13",
+    "S47-36"
+   ]
+  },
+  {
+   "id": "S47-83",
+   "star": "S47",
+   "spec": "P6.8",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A plotting compass sits just below a long copper wire. When a current is switched on, the needle turns. The copper wire is replaced by an aluminium wire of the same size, in the same place, and the current is set to the same value.",
+   "tier1": {
+    "q": "When the current is switched on now, what does the needle do?",
+    "options": [
+     {
+      "t": "Turns by the same amount",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Turns, but by much less",
+      "ok": false,
+      "why": "The field comes from the current, which is the same, so the needle turns by the same amount."
+     },
+     {
+      "t": "Stays pointing north",
+      "ok": false,
+      "why": "Any wire carrying a current has a magnetic field around it, whatever metal it is made of."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The field comes from the current, not from the metal.",
+      "ok": true,
+      "why": "",
+      "sup": "Turns by the same amount"
+     },
+     {
+      "t": "Aluminium is a weaker magnetic material than copper.",
+      "ok": false,
+      "why": "Neither aluminium nor copper is a magnetic material. The field comes from the current, which is the same.",
+      "sup": "Turns, but by much less"
+     },
+     {
+      "t": "Only copper wires have a magnetic field around them.",
+      "ok": false,
+      "why": "Any wire carrying a current has a field around it. The field comes from the current, not the metal.",
+      "sup": "Stays pointing north"
+     },
+     {
+      "t": "Aluminium isn't a magnetic material, so it makes no field.",
+      "ok": false,
+      "why": "Copper isn't a magnetic material either. The field comes from the current, which is the same.",
+      "sup": "Stays pointing north"
+     }
+    ]
+   },
+   "feedback": "The magnetic field around a wire is produced by the current in it, not by the metal. Copper and aluminium are both non-magnetic, and the current is the same, so the field and the turn of the needle are the same.",
+   "key_terms": [
+    "magnetic field",
+    "current"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S47-13",
+    "S47-15",
+    "S47-20",
+    "S47-26",
+    "S47-28",
+    "S47-63"
+   ]
+  },
+  {
+   "id": "S47-84",
+   "star": "S47",
+   "spec": "P6.8",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A long wire carries a current. Where is its magnetic field?",
+   "options": [
+    {
+     "t": "Around the wire, along its whole length",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Around the wire, but just near the cell",
+     "ok": false,
+     "why": "The current flows all along the wire, so it produces a field all along the wire, not just near the cell."
+    },
+    {
+     "t": "Inside the wire, but not outside it",
+     "ok": false,
+     "why": "The field is produced around the wire, outside it: that is why a compass beside the wire turns."
+    },
+    {
+     "t": "Around the wire, but just at its two ends",
+     "ok": false,
+     "why": "The current flows all along the wire, so the field is all along it, not just at the ends."
+    }
+   ],
+   "feedback": "A current produces a magnetic field around the wire, all along its length. A compass anywhere beside the wire turns when the current flows, and the field is the same strength all along a long straight wire at the same distance from it.",
+   "key_terms": [
+    "magnetic field",
+    "current"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S47-01",
+    "S47-27",
+    "S47-31",
+    "S47-81",
+    "S78-10",
+    "S78-11",
+    "S78-15",
+    "S78-82",
+    "S78-85"
+   ]
   },
   {
    "id": "S48-01",
@@ -8242,7 +9076,8 @@
     "attraction": "The force comes from the current's field and the magnet's field interacting. The effect is called the motor effect."
    },
    "not_with": [
-    "S48-09"
+    "S48-09",
+    "S49-17"
    ],
    "accept_if": [
     [
@@ -8308,7 +9143,11 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S49-18",
+    "S50-15"
+   ]
   },
   {
    "id": "S48-03",
@@ -9007,7 +9846,200 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S48-04",
+    "S48-06"
+   ]
+  },
+  {
+   "id": "S48-81",
+   "star": "S48",
+   "spec": "P6.12",
+   "type": "order",
+   "level": 2,
+   "stem": "Put the statements in order to explain how a simple d.c. motor keeps turning.",
+   "statements": [
+    {
+     "t": "A current flows along one long side of the coil and back along the other.",
+     "why": "The current goes round the coil."
+    },
+    {
+     "t": "The coil's field interacts with the magnet's field, giving a force on each long side.",
+     "why": "This is the motor effect."
+    },
+    {
+     "t": "The forces on the two sides act in opposite directions, so the coil turns.",
+     "why": "The currents in the two sides are opposite."
+    },
+    {
+     "t": "As the coil passes upright, the split-ring commutator reverses the current in it.",
+     "why": "This happens every half turn."
+    },
+    {
+     "t": "So the forces keep the coil turning the same way.",
+     "why": "Without the reversal, the coil would stop upright."
+    }
+   ],
+   "feedback": "The current flows along one long side of the coil and back along the other. The field of the current interacts with the magnet's field, so there is a force on each long side, in opposite directions, and the coil turns. Every half turn, as the coil passes upright, the split-ring commutator reverses the current, so the forces keep turning the coil the same way.",
+   "key_terms": [
+    "d.c. motor",
+    "commutator",
+    "motor effect"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S48-02",
+    "S48-03",
+    "S48-04",
+    "S48-05",
+    "S48-06",
+    "S48-11",
+    "S48-12",
+    "S48-63"
+   ]
+  },
+  {
+   "id": "S48-82",
+   "star": "S48",
+   "spec": "P6.12",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student explains how a loudspeaker makes a sound.",
+   "lines": [
+    "The coil is fixed to the paper cone and sits in the field of a permanent magnet.",
+    "A current flows in the coil.",
+    "The coil's magnetic field interacts with the magnet's field, so there is a force on the coil.",
+    "A steady direct current (d.c.) makes this force keep reversing, so the cone vibrates."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "A steady d.c. wouldn't make it vibrate: the current must alternate, so that the force changes direction again and again.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A steady d.c. wouldn't make it vibrate: the magnet must alternate, so that its north and south poles keep swapping over.",
+      "ok": false,
+      "why": "The magnet is a permanent magnet, so its poles stay put. It is the current that must alternate."
+     },
+     {
+      "t": "A steady d.c. wouldn't make it vibrate: the coil must have more turns, so that the force on the coil is much bigger.",
+      "ok": false,
+      "why": "A bigger steady force still pushes only one way. The current must alternate, so that the force changes direction again and again."
+     },
+     {
+      "t": "A steady d.c. wouldn't make it vibrate: the cone must be made of iron, so that the magnet can attract the cone itself.",
+      "ok": false,
+      "why": "The force is on the coil, not the cone. The current must alternate, so that the force changes direction again and again."
+     }
+    ]
+   },
+   "feedback": "A steady direct current gives a steady force on the coil, so the cone moves once and stays there. A loudspeaker needs an alternating current: each time the current reverses, the force on the coil reverses, so the coil and cone vibrate back and forth and make a sound wave.",
+   "key_terms": [
+    "loudspeaker",
+    "alternating current",
+    "motor effect"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S48-02",
+    "S48-07",
+    "S48-08",
+    "S48-10",
+    "S48-12"
+   ]
+  },
+  {
+   "id": "S48-86",
+   "star": "S48",
+   "spec": "P6.12",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A loudspeaker plays a steady note. The size of the alternating current in its coil is increased. Its frequency stays the same.",
+   "tier1": {
+    "q": "What happens to the movement of the cone?",
+    "options": [
+     {
+      "t": "It moves further each way",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It vibrates more times each second",
+      "ok": false,
+      "why": "The frequency of the current is the same, so the cone vibrates the same number of times each second."
+     },
+     {
+      "t": "It stays the same",
+      "ok": false,
+      "why": "A bigger current gives a bigger force on the coil, so the cone moves further."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "A bigger current gives a bigger force on the coil.",
+      "ok": true,
+      "why": "",
+      "sup": "It moves further each way"
+     },
+     {
+      "t": "A bigger current makes the force reverse more often.",
+      "ok": false,
+      "why": "How often the force reverses depends on the frequency, which is the same.",
+      "sup": "It vibrates more times each second"
+     },
+     {
+      "t": "The force on the coil depends only on the magnet.",
+      "ok": false,
+      "why": "The force depends on the current as well as the field: a bigger current gives a bigger force.",
+      "sup": "It stays the same"
+     },
+     {
+      "t": "A bigger current makes the magnet's field stronger.",
+      "ok": false,
+      "why": "The permanent magnet's field doesn't change. A bigger current gives a bigger force on the coil.",
+      "sup": "It moves further each way"
+     }
+    ]
+   },
+   "feedback": "The force on the coil depends on the size of the current. A bigger alternating current gives a bigger force, so the coil and cone move further each way and the sound is louder. The frequency is the same, so the cone vibrates the same number of times each second and the pitch is the same.",
+   "key_terms": [
+    "loudspeaker",
+    "force",
+    "current"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S48-07",
+    "S48-08",
+    "S48-10",
+    "S48-19",
+    "S48-22",
+    "S48-82",
+    "S48-83"
+   ]
   },
   {
    "id": "S48-13a",
@@ -9933,7 +10965,10 @@
    "carried": [
     3
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S48-16"
+   ]
   },
   {
    "id": "S48-64",
@@ -9984,7 +11019,78 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S48-03"
+   ]
+  },
+  {
+   "id": "S48-85",
+   "star": "S48",
+   "spec": "P6.13",
+   "type": "typed",
+   "level": 1,
+   "stem": "Name the rule used to predict the direction of the force on a wire carrying a current in a magnetic field.",
+   "answer_hint": "The rule's name",
+   "accept": [
+    "Fleming's left-hand rule",
+    "Flemings left hand rule",
+    "Fleming's left hand rule",
+    "Fleming left hand rule",
+    "left-hand rule",
+    "left hand rule",
+    "the left-hand rule",
+    "Fleming's left hand"
+   ],
+   "reject": [
+    "right-hand grip rule",
+    "right hand grip rule",
+    "right-hand rule",
+    "right hand rule",
+    "Fleming's right-hand rule",
+    "Flemings right hand rule",
+    "grip rule",
+    "corkscrew rule"
+   ],
+   "tests": {
+    "right": [
+     "Fleming's left-hand rule",
+     "left hand rule",
+     "Flemmings left hand rule",
+     "Left-hand rule."
+    ],
+    "wrong": [
+     "right hand grip rule",
+     "right hand rule",
+     "Fleming's right-hand rule"
+    ]
+   },
+   "feedback": "Fleming's left-hand rule: first finger along the field, second finger along the current, and the thumb gives the force (motion). The right-hand grip rule is for the direction of the field around a current, not the force.",
+   "key_terms": [
+    "Fleming's left-hand rule",
+    "force"
+   ],
+   "reject_why": {
+    "right-hand grip rule": "The right-hand grip rule gives the direction of the field around a current. For the force on a wire, use Fleming's left-hand rule.",
+    "right hand grip rule": "The right-hand grip rule gives the direction of the field around a current. For the force on a wire, use Fleming's left-hand rule.",
+    "right-hand rule": "For the force on a current in a field (the motor effect), use your left hand: Fleming's left-hand rule.",
+    "right hand rule": "For the force on a current in a field (the motor effect), use your left hand: Fleming's left-hand rule.",
+    "Fleming's right-hand rule": "For the force on a current in a field (the motor effect), use your left hand: Fleming's left-hand rule.",
+    "Flemings right hand rule": "For the force on a current in a field (the motor effect), use your left hand: Fleming's left-hand rule.",
+    "grip rule": "The grip rule gives the direction of the field around a current. For the force on a wire, use Fleming's left-hand rule.",
+    "corkscrew rule": "That gives the direction of the field around a current. For the force on a wire, use Fleming's left-hand rule."
+   },
+   "model": "Fleming's left-hand rule",
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S48-16",
+    "S48-61",
+    "S78-63"
+   ]
   },
   {
    "id": "S48-19",
@@ -10748,7 +11854,11 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S78-20",
+    "S78-25"
+   ]
   },
   {
    "id": "S48-26",
@@ -10863,6 +11973,156 @@
     "check",
     "fix",
     "practice"
+   ],
+   "source": "original",
+   "not_with": [
+    "S48-23"
+   ]
+  },
+  {
+   "id": "S48-83",
+   "star": "S48",
+   "spec": "P6.14",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A wire carrying a current lies at right angles to a magnetic field, and there is a force on it. Which change would make the force bigger?",
+   "options": [
+    {
+     "t": "Increasing the current in the wire",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Reversing the current in the wire",
+     "ok": false,
+     "why": "Reversing the current reverses the force, but its size stays the same."
+    },
+    {
+     "t": "Turning the wire to lie along the field",
+     "ok": false,
+     "why": "A wire lying along the field lines has no force on it at all."
+    },
+    {
+     "t": "Swapping the poles of the magnet round",
+     "ok": false,
+     "why": "Swapping the poles reverses the field, so it reverses the force, but its size stays the same."
+    }
+   ],
+   "feedback": "The force on the wire gets bigger with a bigger current or a stronger field. Reversing the current or the field reverses the force without changing its size, and a wire lying along the field has no force on it.",
+   "key_terms": [
+    "motor effect",
+    "current",
+    "force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S48-19",
+    "S48-21",
+    "S48-22",
+    "S48-62"
+   ]
+  },
+  {
+   "id": "S48-84",
+   "star": "S48",
+   "spec": "P6.14",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A wire carrying a current lies at right angles to the field between the poles of a magnet, and there is a force on it. Which of these changes would reverse the direction of the force? Choose all that apply.",
+   "options": [
+    {
+     "t": "Making the current flow the other way",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Turning the magnet round so its poles swap",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Reversing both the current and the field",
+     "ok": false,
+     "why": "Each change reverses the force, so doing both leaves the force the same way."
+    },
+    {
+     "t": "Doubling the size of the current",
+     "ok": false,
+     "why": "A bigger current makes the force bigger, in the same direction."
+    },
+    {
+     "t": "Using a weaker magnet in the same place",
+     "ok": false,
+     "why": "A weaker field makes the force smaller, in the same direction."
+    },
+    {
+     "t": "Moving the wire closer to the north pole",
+     "ok": false,
+     "why": "The field still points the same way, so the force does too."
+    }
+   ],
+   "feedback": "The direction of the force depends on the directions of the current and the field. Reversing either one reverses the force. Reversing both leaves it the same way. Changing the size of the current or field changes only the size of the force.",
+   "key_terms": [
+    "motor effect",
+    "left-hand rule",
+    "force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S48-19",
+    "S48-20",
+    "S48-26",
+    "S48-62"
+   ]
+  },
+  {
+   "id": "S48-87",
+   "star": "S48",
+   "spec": "P6.14",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A wire carrying a current lies at right angles to the field of a magnet, and there is a force on it. The current is then switched off. What happens to the force?",
+   "options": [
+    {
+     "t": "It disappears",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It stays the same",
+     "ok": false,
+     "why": "The force comes from the current's own magnetic field interacting with the magnet's field. With no current, there is no force."
+    },
+    {
+     "t": "It reverses",
+     "ok": false,
+     "why": "Reversing the current would reverse the force. Switching it off leaves no current, so there is no force."
+    },
+    {
+     "t": "It gets bigger",
+     "ok": false,
+     "why": "The force gets bigger with a bigger current. With no current at all, there is no force."
+    }
+   ],
+   "feedback": "The force on the wire comes from the interaction between the field of the current and the field of the magnet. With no current, there is no field around the wire, so the force disappears.",
+   "key_terms": [
+    "motor effect",
+    "current",
+    "force"
+   ],
+   "use": [
+    "check",
+    "fix"
    ],
    "source": "original"
   },
@@ -11542,7 +12802,8 @@
     "relative movement"
    ],
    "not_with": [
-    "S49-61"
+    "S49-61",
+    "S79-09"
    ],
    "use": [
     "check",
@@ -12215,7 +13476,10 @@
     "changing magnetic field"
    ],
    "not_with": [
-    "S49-64"
+    "S49-64",
+    "S79-04",
+    "S79-09",
+    "S79-81"
    ],
    "use": [
     "check",
@@ -12653,7 +13917,14 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S79-02",
+    "S79-03",
+    "S79-04",
+    "S79-09",
+    "S79-81"
+   ]
   },
   {
    "id": "S49-20",
@@ -13417,7 +14688,12 @@
     "S49-02",
     "S49-06",
     "S49-12",
-    "S49-19"
+    "S49-19",
+    "S79-02",
+    "S79-03",
+    "S79-04",
+    "S79-09",
+    "S79-81"
    ],
    "use": [
     "check",
@@ -13527,7 +14803,10 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S49-14"
+   ]
   },
   {
    "id": "S49-63",
@@ -13578,7 +14857,12 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S49-17",
+    "S49-18",
+    "S49-20"
+   ]
   },
   {
    "id": "S49-64",
@@ -13629,7 +14913,315 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S79-04",
+    "S79-09"
+   ]
+  },
+  {
+   "id": "S49-81",
+   "star": "S49",
+   "spec": "P6.15",
+   "type": "typed",
+   "level": 1,
+   "stem": "A bar magnet is pushed into a coil connected to a voltmeter, then held still inside it. What does the voltmeter read while the magnet is held still?",
+   "answer_hint": "A number or a word",
+   "accept": [
+    "0",
+    "zero",
+    "0 V",
+    "0 volts",
+    "zero volts",
+    "nothing",
+    "no reading",
+    "none",
+    "no voltage",
+    "zero voltage",
+    "0.0",
+    "0.0 V",
+    "back to zero",
+    "goes back to zero",
+    "returns to zero",
+    "zero reading"
+   ],
+   "reject": [
+    "the same",
+    "same reading",
+    "stays the same",
+    "maximum",
+    "max",
+    "a small reading",
+    "it keeps going up"
+   ],
+   "tests": {
+    "right": [
+     "0",
+     "zero",
+     "0 V",
+     "nothing",
+     "Zero."
+    ],
+    "wrong": [
+     "the same",
+     "maximum",
+     "a small reading"
+    ]
+   },
+   "feedback": "A voltage is induced only while the field through the coil is changing, which needs the magnet or the coil to move. While the magnet is held still, the field through the coil doesn't change, so the reading is zero.",
+   "key_terms": [
+    "induced voltage",
+    "electromagnetic induction"
+   ],
+   "reject_why": {
+    "the same": "The voltage is induced only while the magnet moves. Once it is still, the reading falls to zero.",
+    "same reading": "The voltage is induced only while the magnet moves. Once it is still, the reading falls to zero.",
+    "stays the same": "The voltage is induced only while the magnet moves. Once it is still, the reading falls to zero.",
+    "maximum": "The magnet isn't moving, so no field lines are cut and the reading is zero.",
+    "max": "The magnet isn't moving, so no field lines are cut and the reading is zero.",
+    "a small reading": "With the magnet still, nothing is changing, so the reading is zero, not just small.",
+    "it keeps going up": "With the magnet still, nothing is changing, so the reading is zero."
+   },
+   "model": "zero",
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S49-03",
+    "S49-06",
+    "S49-64"
+   ]
+  },
+  {
+   "id": "S49-82",
+   "star": "S49",
+   "spec": "P6.15",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A magnet is pushed into a coil connected to a voltmeter. Which of these does **not** affect the size of the induced voltage?",
+   "options": [
+    {
+     "t": "Which pole goes in first",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "How fast it is pushed in",
+     "ok": false,
+     "why": "Pushing it in faster cuts field lines faster, so the induced voltage is bigger."
+    },
+    {
+     "t": "How strong the magnet is",
+     "ok": false,
+     "why": "A stronger magnet has more field lines to cut, so the induced voltage is bigger."
+    },
+    {
+     "t": "How many turns the coil has",
+     "ok": false,
+     "why": "Each turn adds its own voltage, so more turns give a bigger induced voltage."
+    }
+   ],
+   "feedback": "The size of the induced voltage depends on how fast the magnet moves, how strong it is, and how many turns the coil has. Pushing the other pole in first reverses the direction of the voltage but doesn't change its size.",
+   "key_terms": [
+    "induced voltage",
+    "electromagnetic induction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S49-07",
+    "S49-08",
+    "S49-09",
+    "S49-10",
+    "S49-11",
+    "S49-14",
+    "S49-23",
+    "S49-61",
+    "S49-62"
+   ]
+  },
+  {
+   "id": "S49-83",
+   "star": "S49",
+   "spec": "P6.15",
+   "type": "spot",
+   "level": 2,
+   "stem": "A wire is moved down between the poles of a magnet. Its two ends are not connected to anything. A student explains what happens.",
+   "lines": [
+    "The wire moves down through the magnet's field.",
+    "As it moves, it cuts across the field lines.",
+    "A voltage is induced only when the wire is part of a complete circuit.",
+    "So there is no voltage across the ends of this wire."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "A voltage is induced even with no circuit: cutting field lines induces it; a circuit is only needed for a current.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A voltage is induced even with no circuit: the wire stores up charge as it moves, ready for when it is connected.",
+      "ok": false,
+      "why": "The wire doesn't store up charge to use later: the voltage is there only while it moves. Cutting field lines induces it."
+     },
+     {
+      "t": "A voltage is induced even with no circuit: the air around the wire completes a circuit between the two ends.",
+      "ok": false,
+      "why": "Air is an insulator, so it doesn't complete a circuit. Cutting the field lines induces a voltage with no circuit at all."
+     },
+     {
+      "t": "A voltage is induced even with no circuit: the magnet acts as the rest of the circuit while the wire moves.",
+      "ok": false,
+      "why": "The magnet isn't connected to the wire. Cutting the field lines induces a voltage with no circuit at all."
+     }
+    ]
+   },
+   "feedback": "A voltage is induced across a wire whenever it cuts field lines, whether or not its ends are connected. With no complete circuit, no current flows. Join the ends through a lamp or a meter and a current flows while the wire moves.",
+   "key_terms": [
+    "induced voltage",
+    "complete circuit"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S49-04",
+    "S49-05"
+   ]
+  },
+  {
+   "id": "S49-84",
+   "star": "S49",
+   "spec": "P6.15",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A straight wire runs into the page, between a north pole on the left and a south pole on the right. It is connected to a sensitive voltmeter. The wire is moved quickly to the right, towards the south pole.",
+   "tier1": {
+    "q": "Is a voltage induced across the wire?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes, as long as it keeps moving",
+      "ok": false,
+      "why": "Moving isn't enough: the wire must cut field lines, and here it moves along them."
+     },
+     {
+      "t": "Yes, and it grows near the pole",
+      "ok": false,
+      "why": "The wire moves along the field lines, so it cuts none, however strong the field."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Its motion is parallel to the lines, so none are cut.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "It moves through the field, so it cuts the field lines.",
+      "ok": false,
+      "why": "The field points from left to right, and so does the motion, so the wire slides along the lines without cutting them.",
+      "sup": "Yes, as long as it keeps moving"
+     },
+     {
+      "t": "The field is stronger near the pole, so more lines are cut.",
+      "ok": false,
+      "why": "However strong the field, a wire moving along the lines cuts none of them.",
+      "sup": "Yes, and it grows near the pole"
+     },
+     {
+      "t": "A single wire can't have a voltage induced, only a coil.",
+      "ok": false,
+      "why": "A single wire moved across a field does have a voltage induced. This one moves along the field lines, so it cuts none.",
+      "sup": "No"
+     }
+    ]
+   },
+   "feedback": "The field between the poles points from north to south: to the right. The wire moves to the right too, along the field lines, so it doesn't cut any and no voltage is induced. Moving it up or down the page, across the lines, would induce a voltage.",
+   "key_terms": [
+    "induced voltage",
+    "field lines"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S49-15",
+    "S49-63"
+   ]
+  },
+  {
+   "id": "S49-85",
+   "star": "S49",
+   "spec": "P6.15",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A magnet is pushed into a coil connected to a centre-zero voltmeter, and the needle moves to the right. The magnet is then pulled out at the same speed. What does the needle do?",
+   "options": [
+    {
+     "t": "It moves to the left",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It moves to the right again",
+     "ok": false,
+     "why": "Pulling the magnet out moves it the opposite way, so the induced voltage is in the opposite direction."
+    },
+    {
+     "t": "It stays at zero",
+     "ok": false,
+     "why": "The magnet is moving, so field lines are cut and a voltage is induced, in the opposite direction to before."
+    },
+    {
+     "t": "It moves further to the right",
+     "ok": false,
+     "why": "The speed is the same, so the size is the same. Pulling out reverses the direction, so the needle moves to the left."
+    }
+   ],
+   "feedback": "Reversing the movement reverses the induced voltage. Pulling the magnet out at the same speed gives a voltage of the same size in the opposite direction, so the needle moves the other way, to the left.",
+   "key_terms": [
+    "induced voltage",
+    "direction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S49-10",
+    "S49-11",
+    "S49-13",
+    "S49-22",
+    "S49-29",
+    "S49-61"
+   ]
   },
   {
    "id": "S50-01",
@@ -16071,7 +17663,10 @@
     1,
     3
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S50-27"
+   ]
   },
   {
    "id": "S50-62",
@@ -16127,7 +17722,12 @@
     3,
     4
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S50-03",
+    "S50-13",
+    "S50-16"
+   ]
   },
   {
    "id": "S50-63",
@@ -16178,7 +17778,13 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S50-04",
+    "S50-07",
+    "S50-08",
+    "S50-29"
+   ]
   },
   {
    "id": "S50-64",
@@ -16229,7 +17835,291 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S50-02",
+    "S50-08",
+    "S50-26"
+   ]
+  },
+  {
+   "id": "S50-81",
+   "star": "S50",
+   "spec": "P6.16",
+   "type": "order",
+   "level": 1,
+   "stem": "A simple generator has a coil between the poles of a magnet, with a lamp connected to the coil. Put the statements in order to explain how the lamp lights.",
+   "statements": [
+    {
+     "t": "A turbine or a handle turns the coil between the poles.",
+     "why": "The generator has to be turned by something outside it."
+    },
+    {
+     "t": "The sides of the coil cut the magnet's field lines.",
+     "why": "They move across the field as the coil turns."
+    },
+    {
+     "t": "A voltage is induced across the coil.",
+     "why": "Cutting field lines induces a voltage."
+    },
+    {
+     "t": "A current flows round the circuit, so the lamp lights.",
+     "why": "The lamp completes the circuit."
+    }
+   ],
+   "feedback": "Something outside, such as a turbine or a handle, turns the coil. As it turns, its sides cut the magnet's field lines, which induces a voltage across the coil. The lamp completes the circuit, so a current flows and the lamp lights.",
+   "key_terms": [
+    "generator",
+    "induced voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S50-01",
+    "S50-02",
+    "S50-15",
+    "S50-64"
+   ]
+  },
+  {
+   "id": "S50-82",
+   "star": "S50",
+   "spec": "P6.16",
+   "type": "spot",
+   "level": 2,
+   "stem": "In a power station generator, a large magnet turns inside fixed coils. A student explains where the voltage is induced.",
+   "lines": [
+    "The turbine turns the magnet inside the fixed coils.",
+    "A voltage can only be induced in a wire that moves through a field.",
+    "The coils don't move, so no voltage is induced in them.",
+    "So the voltage must be induced in the turning magnet instead."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "A coil doesn't have to move: a changing field through a fixed coil also induces a voltage.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A coil doesn't have to move: the turning magnet drags the coils round a little with it.",
+      "ok": false,
+      "why": "The coils are fixed and don't turn. A changing field through a fixed coil induces a voltage."
+     },
+     {
+      "t": "A coil doesn't have to move: the coils carry a current from the grid that makes the voltage.",
+      "ok": false,
+      "why": "The generator supplies the grid, not the other way round. A changing field through a fixed coil induces a voltage."
+     },
+     {
+      "t": "A coil doesn't have to move: the fixed coils induce a voltage in the magnet, which passes it on.",
+      "ok": false,
+      "why": "The voltage is induced in the coils, not the magnet. A changing field through a fixed coil induces a voltage."
+     }
+    ]
+   },
+   "feedback": "A voltage is induced in a coil when the magnetic field through it changes, as well as when the coil moves through a field. As the magnet turns, its field through the fixed coils keeps changing, so the voltage is induced in the coils. Fixed coils are easier to connect to the cables.",
+   "key_terms": [
+    "generator",
+    "induced voltage",
+    "changing field"
+   ],
+   "carried": [
+    2,
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S49-12",
+    "S49-19",
+    "S49-30",
+    "S49-64",
+    "S50-01",
+    "S50-10",
+    "S50-17",
+    "S50-26"
+   ]
+  },
+  {
+   "id": "S50-83",
+   "star": "S50",
+   "spec": "P6.16",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A generator's coil makes 50 complete turns each second. What is the frequency of the alternating voltage it induces?",
+   "options": [
+    {
+     "t": "50 Hz",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "25 Hz",
+     "ok": false,
+     "why": "Each complete turn gives one complete cycle of the voltage, so 50 turns each second give 50 Hz."
+    },
+    {
+     "t": "100 Hz",
+     "ok": false,
+     "why": "The voltage reverses twice in each turn, but that makes one complete cycle. 50 turns each second give 50 Hz."
+    },
+    {
+     "t": "3000 Hz",
+     "ok": false,
+     "why": "3000 is the number of turns in a minute. Frequency is cycles each second: 50 Hz."
+    }
+   ],
+   "feedback": "Each complete turn of the coil gives one complete cycle of the alternating voltage. The coil makes 50 turns each second, so the frequency is 50 Hz.",
+   "key_terms": [
+    "generator",
+    "frequency"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S50-21",
+    "S50-23",
+    "S50-24",
+    "S50-27",
+    "S50-61"
+   ]
+  },
+  {
+   "id": "S50-84",
+   "star": "S50",
+   "spec": "P6.16",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A simple generator's coil turns 10 times each second. Its magnet is replaced by a stronger one, and the coil is turned at the same rate as before.",
+   "tier1": {
+    "q": "How does the frequency of its output change?",
+    "options": [
+     {
+      "t": "It stays the same",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It becomes higher",
+      "ok": false,
+      "why": "The frequency depends only on how many turns the coil makes each second, which hasn't changed."
+     },
+     {
+      "t": "It becomes lower",
+      "ok": false,
+      "why": "The coil turns at the same rate, so each cycle takes the same time."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The coil still makes the same number of turns each second.",
+      "ok": true,
+      "why": "",
+      "sup": "It stays the same"
+     },
+     {
+      "t": "A stronger field makes the voltage reverse more often.",
+      "ok": false,
+      "why": "The voltage reverses as the sides of the coil change direction, twice each turn, whatever the field.",
+      "sup": "It becomes higher"
+     },
+     {
+      "t": "The peak voltage rises, so the frequency rises with it.",
+      "ok": false,
+      "why": "The peak voltage does rise, but the frequency depends only on the rate of turning.",
+      "sup": "It becomes higher"
+     },
+     {
+      "t": "Each cycle takes longer to reach the bigger peak voltage.",
+      "ok": false,
+      "why": "Each cycle takes one turn of the coil, which takes the same time as before.",
+      "sup": "It becomes lower"
+     }
+    ]
+   },
+   "feedback": "A stronger magnet makes the peak voltage bigger, but the frequency depends only on how many turns the coil makes each second. One turn gives one cycle, so 10 turns each second still give 10 Hz.",
+   "key_terms": [
+    "generator",
+    "frequency",
+    "peak voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S50-04",
+    "S50-05",
+    "S50-19",
+    "S50-21",
+    "S50-23",
+    "S50-24",
+    "S50-61",
+    "S50-63",
+    "S50-83"
+   ]
+  },
+  {
+   "id": "S50-85",
+   "star": "S50",
+   "spec": "P6.16",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A simple generator is used to light a lamp. Which of these does the generator **not** need?",
+   "options": [
+    {
+     "t": "A cell or battery",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A magnet",
+     "ok": false,
+     "why": "The voltage is induced as the coil and the magnet's field move past each other, so a magnet is needed."
+    },
+    {
+     "t": "A coil of wire",
+     "ok": false,
+     "why": "The voltage is induced in the coil of wire as it cuts the field lines, so a coil is needed."
+    },
+    {
+     "t": "Something to turn it",
+     "ok": false,
+     "why": "A voltage is induced only while one part moves past the other, so something must turn it."
+    }
+   ],
+   "feedback": "A generator needs a magnet, a coil of wire and something to turn one past the other, such as a turbine or a handle. It needs no cell: the voltage is induced by the movement.",
+   "key_terms": [
+    "generator",
+    "induced voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S50-28"
+   ]
   },
   {
    "id": "S78-01",
@@ -17022,6 +18912,110 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S78-01",
+    "S78-02",
+    "S78-04",
+    "S78-05"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S78-81",
+   "star": "S78",
+   "spec": "P6.9",
+   "type": "order",
+   "level": 2,
+   "stem": "A crane in a scrapyard uses an electromagnet to lift a car and drop it on another pile. Put the statements in order to explain how it works.",
+   "statements": [
+    {
+     "t": "The operator switches on the current in the coil.",
+     "why": "Nothing happens until the current flows."
+    },
+    {
+     "t": "The current in the coil produces a magnetic field.",
+     "why": "Any current produces a magnetic field."
+    },
+    {
+     "t": "The field magnetises the soft iron core, making the field much stronger.",
+     "why": "Iron is easy to magnetise."
+    },
+    {
+     "t": "The electromagnet attracts the steel car and lifts it.",
+     "why": "Steel is a magnetic material."
+    },
+    {
+     "t": "The current is switched off, the core loses its magnetism, and the car drops.",
+     "why": "Soft iron is easy to demagnetise."
+    }
+   ],
+   "feedback": "When the current is switched on, the current in the coil produces a magnetic field. This magnetises the soft iron core, which makes the field much stronger, so the electromagnet attracts and lifts the steel car. When the current is switched off, the soft iron loses its magnetism at once and the car drops.",
+   "key_terms": [
+    "electromagnet",
+    "soft iron core"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S45-12",
+    "S45-18",
+    "S45-19",
+    "S45-63",
+    "S78-01",
+    "S78-04",
+    "S78-08",
+    "S78-28",
+    "S78-61"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S78-86",
+   "star": "S78",
+   "spec": "P6.9",
+   "type": "mcq",
+   "level": 1,
+   "stem": "The coil of an electromagnet is wound from insulated wire. Why must the wire be insulated?",
+   "options": [
+    {
+     "t": "So the current flows round every turn of the coil",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "So the wire isn't magnetised by the iron core",
+     "ok": false,
+     "why": "Copper isn't a magnetic material, so it can't be magnetised. Without insulation, the current would cross between touching turns instead of flowing round them."
+    },
+    {
+     "t": "So the magnetic field can't escape from the coil",
+     "ok": false,
+     "why": "Insulation doesn't block a magnetic field. It stops the current crossing between touching turns, so it flows round every turn."
+    },
+    {
+     "t": "So the coil doesn't heat up while it is on",
+     "ok": false,
+     "why": "Insulation doesn't stop the wire heating. It stops the current crossing between touching turns, so it flows round every turn."
+    }
+   ],
+   "feedback": "The turns of the coil touch each other and the core. Insulation stops the current crossing straight from one turn to the next, so it flows round every turn and each turn adds to the magnetic field.",
+   "key_terms": [
+    "electromagnet",
+    "coil",
+    "insulated wire"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S47-82"
+   ],
    "route": "4PH1"
   },
   {
@@ -17877,6 +19871,9 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S78-13"
+   ],
    "route": "4PH1"
   },
   {
@@ -17933,6 +19930,131 @@
     3
    ],
    "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S78-82",
+   "star": "S78",
+   "spec": "P6.10",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A long straight wire carries a current. What shape are the magnetic field lines around it?",
+   "options": [
+    {
+     "t": "Circles centred on the wire",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Straight lines along the wire",
+     "ok": false,
+     "why": "The field lines go round the wire, not along it. They are circles centred on the wire."
+    },
+    {
+     "t": "Straight lines pointing away from the wire",
+     "ok": false,
+     "why": "The field lines go round the wire, not out from it. They are circles centred on the wire."
+    },
+    {
+     "t": "Loops from one end of the wire to the other",
+     "ok": false,
+     "why": "That is more like a bar magnet's field. Around a straight wire, the field lines are circles centred on the wire."
+    }
+   ],
+   "feedback": "The magnetic field lines around a long straight wire are circles centred on the wire. They get further apart further from the wire, as the field gets weaker. The right-hand grip rule gives their direction.",
+   "key_terms": [
+    "magnetic field",
+    "straight wire"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S78-10",
+    "S78-11",
+    "S78-12",
+    "S78-15",
+    "S78-64"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S78-85",
+   "star": "S78",
+   "spec": "P6.10",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A long straight wire runs north to south. A plotting compass sits just below the wire. When a large current is switched on, the north end of the needle turns towards the east. The compass is then moved to just above the wire.",
+   "tier1": {
+    "q": "Which way does the north end of the needle turn now?",
+    "options": [
+     {
+      "t": "Towards the west",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Towards the east",
+      "ok": false,
+      "why": "Above the wire, the field points the opposite way to below it, so the needle turns the other way."
+     },
+     {
+      "t": "It doesn't turn",
+      "ok": false,
+      "why": "The field is all round the wire, above it as well as below it, so the needle still turns."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The field lines are circles, so above the wire they point the other way.",
+      "ok": true,
+      "why": "",
+      "sup": "Towards the west"
+     },
+     {
+      "t": "The current flows the same way, so the field points the same way.",
+      "ok": false,
+      "why": "The current is the same, but the field lines are circles round the wire, so above it they point the opposite way to below it.",
+      "sup": "Towards the east"
+     },
+     {
+      "t": "The field is the same on every side of the wire, as the current is the same.",
+      "ok": false,
+      "why": "The strength is the same at the same distance, but the direction isn't: the field lines are circles, so above the wire they point the other way.",
+      "sup": "Towards the east"
+     },
+     {
+      "t": "The wire's field is all below it, on the side the compass started.",
+      "ok": false,
+      "why": "The field lines are circles all round the wire, above it as well as below it.",
+      "sup": "It doesn't turn"
+     }
+    ]
+   },
+   "feedback": "The magnetic field lines around a straight wire are circles centred on the wire. Below the wire they point one way; above the wire they point the opposite way. So if the needle turns east below the wire, it turns west above it.",
+   "key_terms": [
+    "magnetic field",
+    "straight wire"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S78-10",
+    "S78-11",
+    "S78-12",
+    "S78-17",
+    "S78-64",
+    "S78-82"
+   ],
    "route": "4PH1"
   },
   {
@@ -18705,6 +20827,120 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S48-16",
+    "S78-21"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S78-83",
+   "star": "S78",
+   "spec": "P6.11",
+   "type": "spot",
+   "level": 2,
+   "stem": "In a uniform magnetic field, an electron moves along the field lines and a proton moves at right angles to them. A student explains the forces on them.",
+   "lines": [
+    "A magnetic field exerts a force on any charged particle that moves through it.",
+    "The electron and the proton are both charged, and both are moving.",
+    "So the field exerts a force on both of them.",
+    "The force on the proton is at right angles to its motion."
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Not every moving charge feels a force: there is none if it moves parallel to the field lines.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Not every moving charge feels a force: there is none if it moves at right angles to the field lines.",
+      "ok": false,
+      "why": "Moving at right angles to the field gives the biggest force, as the proton shows. There is no force on a charge moving parallel to the field."
+     },
+     {
+      "t": "Not every moving charge feels a force: there is none if it has a negative charge, like an electron.",
+      "ok": false,
+      "why": "Negative charges feel a force too, the opposite way to a positive charge. The electron feels none because it moves parallel to the field."
+     },
+     {
+      "t": "Not every moving charge feels a force: there is none if it moves slowly through the field lines.",
+      "ok": false,
+      "why": "A slow charge moving across the field still feels a force, just a smaller one. The electron feels none because it moves parallel to the field."
+     }
+    ]
+   },
+   "feedback": "A magnetic field exerts a force on a charged particle that moves through it, as long as its motion is not parallel to the field. The electron moves along the field lines, so it feels no force and carries straight on. The proton moves at right angles to the field, so it feels a force at right angles to its motion.",
+   "key_terms": [
+    "charged particle",
+    "magnetic field",
+    "parallel"
+   ],
+   "carried": [
+    2
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S48-25",
+    "S78-20",
+    "S78-23",
+    "S78-25",
+    "S78-27"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S78-84",
+   "star": "S78",
+   "spec": "P6.11",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A proton moves through a uniform magnetic field, at right angles to the field lines. What does the field do?",
+   "options": [
+    {
+     "t": "It exerts a force on the proton at right angles to its motion",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It exerts a force on the proton along its motion, speeding it up",
+     "ok": false,
+     "why": "The force is at right angles to the motion, so it changes the proton's direction, not its speed."
+    },
+    {
+     "t": "It exerts a force on the proton along the field lines",
+     "ok": false,
+     "why": "The force is at right angles to the field lines, and at right angles to the motion too."
+    },
+    {
+     "t": "It exerts no force, as a proton is not a magnetic material",
+     "ok": false,
+     "why": "A charged particle moving across a magnetic field feels a force, whether or not it is magnetic."
+    }
+   ],
+   "feedback": "A charged particle moving through a magnetic field feels a force, as long as it isn't moving parallel to the field. The force is at right angles to both the field and the motion, so it changes the proton's direction but not its speed.",
+   "key_terms": [
+    "charged particle",
+    "magnetic field",
+    "force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S78-23",
+    "S78-27",
+    "S78-83"
+   ],
    "route": "4PH1"
   },
   {
@@ -19312,6 +21548,9 @@
     "transformer"
    ],
    "not_with": [
+    "S45-11",
+    "S45-14",
+    "S78-04",
     "S79-01",
     "S79-05",
     "S79-09"
@@ -19567,6 +21806,166 @@
     "fix"
    ],
    "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S79-81",
+   "star": "S79",
+   "spec": "P6.17",
+   "type": "order",
+   "level": 2,
+   "stem": "Put the statements in order to explain how a transformer produces a voltage across its secondary coil.",
+   "statements": [
+    {
+     "t": "An alternating current flows in the primary coil.",
+     "why": "A transformer needs a.c."
+    },
+    {
+     "t": "This sets up a magnetic field in the iron core that keeps changing.",
+     "why": "The field reverses each time the current does."
+    },
+    {
+     "t": "The core carries this field through the secondary coil.",
+     "why": "No wire joins the two coils."
+    },
+    {
+     "t": "So an alternating voltage is induced across the secondary coil.",
+     "why": "A changing field induces a voltage."
+    }
+   ],
+   "feedback": "The alternating current in the primary coil sets up a magnetic field in the iron core that keeps changing. The core carries this changing field through the secondary coil, and a changing field through a coil induces a voltage across it. So an alternating voltage appears across the secondary coil.",
+   "key_terms": [
+    "transformer",
+    "primary coil",
+    "secondary coil"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S49-12",
+    "S49-19",
+    "S49-30",
+    "S79-01",
+    "S79-02",
+    "S79-03",
+    "S79-04",
+    "S79-05",
+    "S79-09"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S79-83",
+   "star": "S79",
+   "spec": "P6.17",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student describes the structure of a transformer. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Two coils of insulated wire are wound on an iron core.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The primary and secondary coils are not joined by any wire.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "One coil is the primary and the other is the secondary.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The core is copper, so current can pass between the coils.",
+     "ok": false,
+     "why": "No current passes between the coils. The core is iron, which carries the changing magnetic field from one coil to the other."
+    },
+    {
+     "t": "The core is steel, so that it stays magnetised.",
+     "ok": false,
+     "why": "The field in the core must keep changing, so the core is soft iron, which is easy to magnetise and demagnetise."
+    },
+    {
+     "t": "The primary coil is connected to a steady d.c. supply.",
+     "ok": false,
+     "why": "A steady d.c. gives a steady field, which induces no voltage. The primary coil needs an alternating supply."
+    }
+   ],
+   "feedback": "A transformer has two coils of insulated wire, the primary and the secondary, wound on a soft iron core. No wire joins them: the core links them by its changing magnetic field. A step-up or step-down transformer has different numbers of turns on its two coils.",
+   "key_terms": [
+    "transformer",
+    "iron core",
+    "turns"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S79-01",
+    "S79-02",
+    "S79-03",
+    "S79-04",
+    "S79-05",
+    "S79-08",
+    "S79-81"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S79-85",
+   "star": "S79",
+   "spec": "P6.17",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A transformer has more turns on its secondary coil than on its primary coil. What does it do to an alternating voltage?",
+   "options": [
+    {
+     "t": "It increases it",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It decreases it",
+     "ok": false,
+     "why": "Fewer turns on the secondary coil would decrease it. More turns on the secondary coil give a bigger output voltage."
+    },
+    {
+     "t": "It keeps it the same",
+     "ok": false,
+     "why": "The voltage stays the same only when both coils have the same number of turns."
+    },
+    {
+     "t": "It changes it to a direct voltage",
+     "ok": false,
+     "why": "A transformer's output is alternating, just like its input."
+    }
+   ],
+   "feedback": "A transformer with more turns on its secondary coil than its primary coil is a step-up transformer: the output voltage is bigger than the input voltage, in the same ratio as the turns.",
+   "key_terms": [
+    "step-up transformer",
+    "turns"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S79-06",
+    "S79-07",
+    "S79-24",
+    "S79-82"
+   ],
    "route": "4PH1"
   },
   {
@@ -20625,6 +23024,60 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S79-10",
+    "S79-14",
+    "S79-24"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S79-84",
+   "star": "S79",
+   "spec": "P6.18",
+   "type": "mcq",
+   "level": 1,
+   "stem": "In the National Grid, where are step-down transformers used?",
+   "options": [
+    {
+     "t": "Between the transmission cables and homes",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Between the power station and the cables",
+     "ok": false,
+     "why": "That is where a step-up transformer raises the voltage. Step-down transformers lower it before it reaches homes."
+    },
+    {
+     "t": "Inside the power station's generators",
+     "ok": false,
+     "why": "The generators induce the voltage. Step-down transformers lower it between the cables and homes."
+    },
+    {
+     "t": "Halfway along the cables, to cut losses",
+     "ok": false,
+     "why": "A lower voltage along the cables would mean a bigger current and more energy wasted. The voltage is lowered only near homes."
+    }
+   ],
+   "feedback": "A step-up transformer at the power station raises the voltage for the transmission cables, so the current is small and little energy is wasted. Step-down transformers between the cables and homes lower the voltage to a safer level.",
+   "key_terms": [
+    "step-down transformer",
+    "National Grid"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S79-10",
+    "S79-11",
+    "S79-12",
+    "S79-14",
+    "S79-15",
+    "S79-64"
+   ],
    "route": "4PH1"
   },
   {
@@ -22751,6 +25204,67 @@
     "practice"
    ],
    "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S79-82",
+   "star": "S79",
+   "spec": "P6.20",
+   "type": "spot",
+   "level": 3,
+   "stem": "A 100% efficient transformer has 100 turns on its primary coil and 1000 turns on its secondary coil. A student explains what it does.",
+   "lines": [
+    "The secondary coil has 10 times as many turns as the primary coil.",
+    "So the output voltage is 10 times the input voltage.",
+    "The transformer wastes no energy as heat.",
+    "So the output current is 10 times the input current too."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The output current is a tenth of the input: power out equals power in, so a higher voltage means a smaller current.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The output current is a tenth of the input: the secondary coil has more turns, so its wire has more resistance.",
+      "ok": false,
+      "why": "Even with no resistance at all, the current would fall. Power out equals power in, so 10 times the voltage means a tenth of the current."
+     },
+     {
+      "t": "The output current is a tenth of the input: the iron core takes in some of the current before it reaches the secondary.",
+      "ok": false,
+      "why": "No current flows through the core: it carries only the magnetic field. Power out equals power in, so the current falls as the voltage rises."
+     },
+     {
+      "t": "The output current is a tenth of the input: a higher voltage always makes a smaller current flow, in any circuit.",
+      "ok": false,
+      "why": "In a resistor, a higher voltage makes a bigger current. Here the current falls because power out equals power in."
+     }
+    ]
+   },
+   "feedback": "A 100% efficient transformer gives out the same power as it takes in: Vp × Ip = Vs × Is. The output voltage is 10 times the input voltage, so the output current must be a tenth of the input current. A transformer can't give out more energy than it takes in.",
+   "key_terms": [
+    "transformer",
+    "power",
+    "current"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S79-06",
+    "S79-11",
+    "S79-14",
+    "S79-34",
+    "S79-35",
+    "S79-64"
+   ],
    "route": "4PH1"
   }
  ],
