@@ -113,7 +113,7 @@ table.map{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 .after{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
 .eq{display:inline-block;white-space:nowrap;max-width:100%;overflow-x:auto;vertical-align:middle}
 .nuc{display:inline-flex;align-items:center;vertical-align:middle;margin:0 1px}
-.nuc .nst{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:max(14px,.68em);line-height:1.05;margin-right:2px}
+.nuc .nst{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:max(14px,.68em);line-height:1.05;margin-right:1px}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:18px}
 .lcard .lhead{display:flex;gap:10px;align-items:baseline}
 .lcard .pid{font:700 var(--fs-cap) var(--font-head);color:var(--dim)}
@@ -501,3 +501,4 @@ section.box.paused h2{display:block;text-align:center}
 @media (max-width:1320px){.timer [data-pause] .w,.timer [data-toff] .w{display:none}.timer [data-pause],.timer [data-toff]{padding:0 14px}}
 .box .saved{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:700;color:var(--done)}
 .box .saved svg{width:20px;height:20px}
+.stat .gflags{display:flex;flex-direction:column;font-size:var(--fs-cap);color:var(--mut)}

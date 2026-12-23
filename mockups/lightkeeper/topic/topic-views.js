@@ -41,7 +41,7 @@ function delatex(t){
 }
 function rich(t){
   t = esc(delatex(t)).replace(/\u0001([^\u0002]*)\u0002/g, "<sup>$1</sup>").replace(/\u0003([^\u0004]*)\u0004/g, "<sub>$1</sub>");
-  var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:\\d+ )?(?:" + NUC + "|\\?)";
+  var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:(?:\\d+|[a-z]) )?(?:" + NUC + "|\\?)";
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   // a number never parts from its unit at a line end; "m / s" printed as "m/s"
@@ -57,7 +57,7 @@ function noFigs(t){ return String(t || "").replace(/\[\[fig:[^\]]*\]\]/g, "").re
 function para(t){ var ps = String(t || "").split(/\n{2,}/); return ps.map(function(p, i){ var m = FIGRE.exec(p); return m ? figHTML(m) : isTable(p) ? tableHTML(p) : isEq(p, ps[i - 1]) ? '<p><span class="eq weq">' + rich(p) + '</span></p>' : lines(p); }).join(""); }
 // a word or symbol equation printed as a paragraph of its own ("Use the formula" then the formula) stays on one line
 function isEq(p, before){ var t = delatex(p).replace(/[\u0001-\u0004]/g, "").trim(); if (/\n|_{2,}/.test(t) || !/ = /.test(t)) return false;
-  return /use the (formula|equation)s?:?\s*$/i.test(String(before || "").trim()) && t.length <= 90 || t.length <= 48 && /^[A-Za-zΔ]+(?: [a-z]+){0,2} = [^=.?;:,]*[×÷\/][^=.?;:,]*$/.test(t); }
+  return /use the (formula|equation)s?:?\s*$/i.test(String(before || "").trim()) && t.length <= 90 || t.length <= 48 && /^[A-Za-zΔ][A-Za-z0-9 ×÷\/]{0,40} = [^=.?;:,]{1,40}$/.test(t) && /[×÷\/]/.test(t); }
 // a paragraph's lines; a run of "- " lines (a method, a list of steps) becomes a list
 function lines(p){
   var out = "", txt = [], items = [];
@@ -390,10 +390,11 @@ function renderPart(s, pid){
 }
 var PART_KEY = "", RENDERS = 0;
 // a formula on its own line shrinks to fit a narrow column rather than break (never below 14px; then it may scroll)
-function fitEqs(){ document.querySelectorAll(".eq.weq").forEach(function(e){ e.style.fontSize = ""; e.classList.remove("split"); var room = e.parentElement.clientWidth, w = e.scrollWidth;
-  if (w > room + 1){ var f = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = Math.max(14.5, Math.floor(f * room / w * 9.9) / 10) + "px"; }
+function fitEqs(){ document.querySelectorAll(".eq").forEach(function(e){ e.style.fontSize = ""; e.classList.remove("split"); var room = e.parentElement.clientWidth, w = e.scrollWidth;
+  var lo = e.classList.contains("weq") ? 14.5 : 13;
+  for (var n = 0; n < 6 && e.scrollWidth > room + 1; n++){ var f = parseFloat(getComputedStyle(e).fontSize); if (f <= lo) break; e.style.fontSize = Math.max(lo, Math.floor(f * room / e.scrollWidth * 9.9) / 10) + "px"; }
   // too long for the column even then (long word formulas in a narrow column): full size, wrapping between words
-  if (e.scrollWidth > room + 1){ e.style.fontSize = ""; e.classList.add("split"); } }); }
+  if (e.scrollWidth > room + 1 && e.classList.contains("weq")){ e.style.fontSize = ""; e.classList.add("split"); } }); }   // a nuclear equation never splits
 // pinned bars sit just under the page heading, whose height changes when it wraps on a phone
 function fitTop(){ var t = document.querySelector(".top"); if (t) document.documentElement.style.setProperty("--toph", t.offsetHeight + "px"); }
 // the timer bar keeps to one row: on a narrow window its title gives way before anything is cut
@@ -568,14 +569,14 @@ function testBody(){
 }
 function renderReviewTest(){
   $("#main").innerHTML = timerBar() + (RV.paused ? '<section class="box paused"><h2>Paused</h2><p>The questions are hidden until you resume. The clock has stopped.</p></section>' : testBody());
-  tick();
+  tick(); keepPaper();
 }
 // seconds left, allowing for time spent paused; below zero once time is up
 function leftSecs(){ var now = RV.paused ? RV.pausedAt : Date.now(); return (RV.endAt + RV.pauseMs - now) / 1000; }
 function tick(){
   if (!RV || RV.submitted) return;
   var left = leftSecs(), c = $("#clock");
-  if (left <= 0 && !RV.over){ readReview(); RV.over = true; RV.inTime = answeredNow(); }
+  if (left <= 0 && !RV.over){ readReview(); RV.over = true; RV.inTime = answeredNow(); keepPaper(); }
   if (c){ c.innerHTML = left > 0 ? fmt(left) + '<span class="w"> left</span>' : '<span class="w">Time\'s up </span>+' + fmt(-left) + '<span class="ph"> over</span>'; c.classList.toggle("up", left <= 0); }
   fitTimer();
   clearTimeout(RV.timer); if (!RV.paused) RV.timer = setTimeout(tick, 500);
@@ -585,7 +586,7 @@ function answeredNow(){
   return {a: RV.A.map(function(a){ return !!(a.resp != null && a.resp !== "" && !(a.resp.value === "")); }),
           b: RV.B.map(function(b){ return !!(b.pick || String(b.ans || "").trim() || String(b.fin || "").trim()); })};
 }
-function afterTime(kind, k){ if (!RV.inTime) return false; var now = answeredNow(); return now[kind][k] && !RV.inTime[kind][k]; }
+function afterTime(kind, k){ if (!RV.inTime || RV.everOff) return false; var now = answeredNow(); return now[kind][k] && !RV.inTime[kind][k]; }
 function afterTag(kind, k){ return afterTime(kind, k) ? '<span class="late">' + ic("clock") + 'Answered after time</span>' : ''; }
 function readReview(){
   document.querySelectorAll("[data-a]").forEach(function(el){ var a = RV.A[+el.dataset.a], t;
@@ -598,7 +599,7 @@ function submitReview(){
   if (!RV.paused) readReview(); clearTimeout(RV.timer); RV.submitted = true; RV.took = Math.round((Date.now() - RV.started - RV.pauseMs) / 1000);
   RV.A.forEach(function(a){ a.res = a.resp == null || a.resp === "" ? {ok: false, why: ""} : M.markItem(a.item, a.vi, a.resp); });
   RV.B.forEach(function(b){ var p = b.part; if (p.ans && finalRight(p, b.fin)){ b.auto = b.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) b.ticks[i] = true; }); } });
-  renderReviewResults(); window.scrollTo(0, 0);
+  keepPaper(); renderReviewResults(); window.scrollTo(0, 0);
 }
 function reviewScore(){
   var by = {}; S.forEach(function(s){ by[s.id] = {got: 0, of: 0, open: 0}; });
@@ -645,7 +646,7 @@ function reviewClick(e){
   }
   if (!RV.submitted){
     if ((t = e.target.closest("[data-aopt]"))){ readReview(); var a = RV.A[+t.closest("[data-a]").dataset.a]; a.resp = +t.dataset.aopt; t.closest(".opts").querySelectorAll(".opt").forEach(function(b){ b.classList.toggle("on", b === t); }); return; }
-    if ((t = e.target.closest("[data-bopt]"))){ var b = RV.B[+t.closest("[data-b]").dataset.b]; b.pick = t.dataset.bopt; t.closest(".opts").querySelectorAll(".opt").forEach(function(x){ x.classList.toggle("on", x === t); }); return; }
+    if ((t = e.target.closest("[data-bopt]"))){ var b = RV.B[+t.closest("[data-b]").dataset.b]; b.pick = t.dataset.bopt; keepPaper(); t.closest(".opts").querySelectorAll(".opt").forEach(function(x){ x.classList.toggle("on", x === t); }); return; }
     return;
   }
   if ((t = e.target.closest("[data-btick]"))){ var kv = t.dataset.btick.split(":"), bb = RV.B[+kv[0]]; bb.ticks[kv[1]] = !bb.ticks[kv[1]]; bb.sure = false; keepScroll(renderReviewResults); return; }
@@ -718,7 +719,7 @@ function renderPaperResults(got, of, open){
   if (RV.over && !RV.everOff) flags.push("Over time");
   var gr = open ? '' : gradeFor(got, of);
   var gbox = open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
-    : '<div class="stat grade"><b>' + esc(gr) + '</b><span>estimated grade' + (flags.length ? ' · ' + flags.join(" · ") : '') + (sm ? ' · you marked ' + sm + ' of ' + RV.B.length + ' parts yourself' : '') + '</span></div>';
+    : '<div class="stat grade"><b>' + esc(gr) + '</b><span>estimated grade</span>' + (flags.length || sm ? '<span class="gflags">' + flags.concat(sm ? ['you marked ' + sm + ' of ' + RV.B.length + ' parts yourself'] : []).map(function(f){ return '<span>' + esc(f) + '</span>'; }).join("") + '</span>' : '') + '</div>';
   var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + ': your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
     '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div><div class="stat"><b>' + pc + '%</b><span>' + (open ? 'so far' : 'of the marks') + '</span></div>' + gbox + '</div>' +
     (open ? '<p>Mark your written answers below: ' + open + ' to go. The clock has stopped.</p>'
@@ -742,6 +743,15 @@ function savePaper(){
   // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
   try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: gradeFor(got, of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
 }
+document.addEventListener("input", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a],[data-b]")){ readReview(); keepPaper(); } });
+var PKEY = "lk-paper-now-" + SLUG;
+function keepPaper(){ if (!RV || RV.kind !== "paper") return; try {
+  if (!RV.started || RV.submitted){ sessionStorage.removeItem(PKEY); return; }
+  sessionStorage.setItem(PKEY, JSON.stringify({id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime,
+    b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick]; })})); } catch (e) {} }
+function resumePaper(){ try { var k = JSON.parse(sessionStorage.getItem(PKEY)); if (!k || !paperDef() || k.id !== paperDef().id) return null;
+  var r = buildPaper(); ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime"].forEach(function(f){ r[f] = k[f]; });
+  r.B.forEach(function(b, i){ var v = k.b[i] || []; b.ans = v[0] || ""; b.fin = v[1] || ""; b.pick = v[2] || null; }); return r; } catch (e) { return null; } }
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); }
 window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.matches && e.target.matches("[data-atext],[data-anum]")) e.preventDefault(); });
@@ -750,7 +760,7 @@ window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.targe
 window.COSMOS_VIEWS = {
   route: function(h){
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
-    if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
+    if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
     if (h === "review"){ RV = RVS.review || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted) renderReviewResults(); else renderReviewIntro(); return true; }
     if (!m || !STAR[m[1]]) return false;
     var s = STAR[m[1]];
