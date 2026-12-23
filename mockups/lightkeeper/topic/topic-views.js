@@ -44,6 +44,9 @@ function rich(t){
   var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:(?:\\d+|[a-z]) )?(?:" + NUC + "|\\?)";
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  // an equation never breaks across lines (John): a formula or value given in square brackets stays whole, and so do the sides of "="
+  t = t.replace(/(^|[^\[])\[([^\[\]]{2,120} = [^\[\]]{1,120})\](?!\])/g, function(m, a, f){ var v = /^.*? = (?:assume )?[\d−\-]/.test(f) || /^assume /.test(f) && /= [\d−\-]/.test(f);
+    return a + (v ? "[" + f.replace(/ (\S+) = (.*)$/, function(_, w, r){ return ' <span class="nobr">' + w + " = " + r + "]</span>"; }).replace(/^(?!.*nobr)/, "") : '<span class="eq weq">[' + f + "]</span>"); }).replace(/(\S) = (?=[^\s_])/g, "$1&nbsp;=&nbsp;");
   // a number never parts from its unit at a line end; "m / s" printed as "m/s"
   t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\S) ([×÷]) (?=\S)/g, "$1&nbsp;$2&nbsp;").replace(/([\d)²³⁰-⁹]) \/ (?=\S)/g, "$1&nbsp;/&nbsp;").replace(/(\d) (?=\d{3}\b)/g, "$1&nbsp;").replace(/(\S) (?=\([a-zA-Zµ]{1,3}\))/g, "$1&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
   return t.replace(/\[\[([^\]|]+)\|([^\]|]+)\|([^\]|]+)\]\]/g, function(_, a, z, x){
@@ -307,7 +310,7 @@ function markingHTML(p, st, after){
   }).join("") + '</ol>';
   if (g && (p.accepted.length || p.rejected.length)) h += '<div class="acc">' + (p.accepted.length ? '<p><b>Also accepted:</b> ' + p.accepted.map(rich).join("; ") + '</p>' : '') + (p.rejected.length ? '<p><b>Not accepted:</b> ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div>';
   if (g && p.er.errors.length) h += '<div class="didyou"><div class="k">Did you…?</div><ul>' + p.er.errors.map(function(e){ return '<li>' + rich(e) + '</li>'; }).join("") + '</ul><p class="small">Common slips from the examiners\' report.</p></div>';
-  h += '<div class="mfoot' + (st.sure && !st.done ? ' asking' : '') + '"><span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + (p.ms.filter(function(m, i){ return isPoint(p, i); }).reduce(function(t, m){ return t + weight(m); }, 0) > p.marks ? ' (up to ' + p.marks + ')' : '') + '</span>' +
+  h += '<div class="mfoot' + (st.sure && !st.done ? ' asking' : '') + '"><span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</span>' +
     (st.done ? (after || '') : st.sure ? '' : '<button class="btn done" data-done>Done</button>') +
     // Full marks claimed on a calculation whose final answer didn't match: ask once (John, 21 Dec), inside the pinned bar so it's in view
     (st.sure && !st.done ? '<div class="sure"><p>Give yourself full marks anyway?</p>' +
@@ -390,11 +393,19 @@ function renderPart(s, pid){
 }
 var PART_KEY = "", RENDERS = 0;
 // a formula on its own line shrinks to fit a narrow column rather than break (never below 14px; then it may scroll)
-function fitEqs(){ document.querySelectorAll(".eq").forEach(function(e){ e.style.fontSize = ""; e.classList.remove("split"); var room = e.parentElement.clientWidth, w = e.scrollWidth;
-  var lo = e.classList.contains("weq") ? 14.5 : 13;
-  for (var n = 0; n < 6 && e.scrollWidth > room + 1; n++){ var f = parseFloat(getComputedStyle(e).fontSize); if (f <= lo) break; e.style.fontSize = Math.max(lo, Math.floor(f * room / e.scrollWidth * 9.9) / 10) + "px"; }
-  // too long for the column even then (long word formulas in a narrow column): full size, wrapping between words
-  if (e.scrollWidth > room + 1 && e.classList.contains("weq")){ e.style.fontSize = ""; e.classList.add("split"); } }); }   // a nuclear equation never splits
+function fitEqs(){ document.querySelectorAll(".eq").forEach(function(e){ var weq = e.classList.contains("weq"), p = e.closest("p");
+  if (p) p.classList.remove("weqp");
+  fitEq(e, weq ? (window.innerWidth < 600 ? 13 : 14.5) : 13);
+  // too long for its column even then: on laptops the formula (with its "Use the formula" line) moves to a row of its own
+  // across both columns; elsewhere it takes the card's whole width
+  if (e.scrollWidth > e.parentElement.clientWidth + 1 && weq){ if (e.closest(".qsplit")) liftEq(e); else if (p) p.classList.add("weqp"); fitEq(e, window.innerWidth < 600 ? 13 : 14.5); } }); }
+// shrinks an equation a little at a time until it fits its line, never below lo pixels; a nuclear equation never splits
+function fitEq(e, lo){ e.style.fontSize = ""; var room = e.parentElement.clientWidth;
+  for (var n = 0; n < 6 && e.scrollWidth > room + 1; n++){ var f = parseFloat(getComputedStyle(e).fontSize); if (f <= lo) break; e.style.fontSize = Math.max(lo, Math.floor(f * room / e.scrollWidth * 9.9) / 10) + "px"; } }
+function liftEq(e){ var p = e.closest("p"), q = e.closest(".qsplit"); if (!p || !q || p.parentElement.classList.contains("eqrow")) return;
+  var row = document.createElement("div"); row.className = "eqrow"; var b = p.previousElementSibling;
+  if (b && b.tagName === "P" && /use the (formula|equation)s?:?\s*$/i.test(b.textContent.trim())) row.appendChild(b);
+  row.appendChild(p); q.parentElement.insertBefore(row, q); }
 // pinned bars sit just under the page heading, whose height changes when it wraps on a phone
 function fitTop(){ var t = document.querySelector(".top"); if (t) document.documentElement.style.setProperty("--toph", t.offsetHeight + "px"); }
 // the timer bar keeps to one row: on a narrow window its title gives way before anything is cut
@@ -629,7 +640,8 @@ function renderReviewResults(){
     '<table class="rtab"><thead><tr><th>Star</th><th>Marks</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     (open ? '' : '<div class="acts"><button class="btn done" data-rsave' + (RV.saved ? " disabled" : "") + '>' + (RV.saved ? "Saved to your stars" : "Save to your stars") + '</button></div>') + '</section>' +
     '<h2 class="sec">Section A: quick questions</h2>' + RV.A.map(function(a, k){ return aItemHTML(a, k, true); }).join("") +
-    '<h2 class="sec">Section B: exam questions</h2>' + RV.B.map(function(b, k){ return bItemHTML(b, k, true); }).join("");
+    '<h2 class="sec">Section B: exam questions</h2>' + RV.B.map(function(b, k){ return bItemHTML(b, k, true); }).join("") +
+    endBox(open, '<b>' + got + ' / ' + of + '</b> marks');
   $("#main").innerHTML = h;
 }
 // how the clock went, in one line: "Took 31:20 of 45:00", plus "paused", "timer off" or "4:10 over time"
@@ -660,7 +672,12 @@ function reviewClick(e){
   if ((t = e.target.closest("[data-brecheck]"))){ RV.B[+t.dataset.brecheck].sure = false; keepScroll(renderReviewResults); return; }
   if ((t = e.target.closest("[data-bdone]"))){ var bd = RV.B[+t.dataset.bdone];
     if (!t.hasAttribute("data-sure") && bd.part.ans && marksFor(bd.part, bd.ticks) === bd.part.marks){ bd.sure = true; keepScroll(renderReviewResults); return; }
-    bd.done = true; keepScroll(renderReviewResults); return; }
+    bd.done = true; keepScroll(renderReviewResults);
+    // the last part marked: the result at the top comes into view
+    if (!RV.B.some(function(b){ return !b.done && !b.auto && !b.part.opts.length; })) window.scrollTo(0, 0);
+    return; }
+  if ((t = e.target.closest("[data-goto-b]"))){ e.preventDefault(); var it = document.querySelector('.ritem[data-b="' + t.dataset.gotoB + '"]'); if (it) it.scrollIntoView({behavior: "smooth", block: "start"}); return; }
+  if (e.target.closest("[data-totop]")){ window.scrollTo({top: 0, behavior: "smooth"}); return; }
   if (e.target.closest("[data-guided-r]")){ setGuided(!getGuided()); keepScroll(renderReviewResults); return; }
   if (e.target.closest("[data-rsave]") && !RV.saved){
     if (RV.kind === "paper") savePaper();
@@ -721,6 +738,12 @@ function gradeWhy(){
     ' Questions picked from different papers are not one real paper, so treat the grade as a guide.</p>' +
     '<ul class="gtab" aria-label="Lowest mark for each grade on this paper">' + g.grades.map(function(x, i){ return '<li><b>' + esc(x) + '</b><span>from ' + m[i] + ' marks</span></li>'; }).join("") + '</ul></div>';
 }
+// the foot of a marked paper or topic review: the parts still to mark, each a link, or the result with the way on
+function endBox(open, line){
+  if (open){ var left = RV.B.map(function(b, k){ return b.done || b.auto || b.part.opts.length ? null : '<a href="#" data-goto-b="' + k + '">' + esc(RV.kind === "paper" ? "Question " + (b.q + 1) + b.part.label.replace(/^\d+/, "") : "Question " + (RV.A.length + k + 1)) + '</a>'; }).filter(Boolean);
+    return '<section class="box endbox"><h2>' + open + ' still to mark</h2><p class="left">' + left.join("") + '</p></section>'; }
+  return '<section class="box endbox"><h2>Marking finished</h2><p>' + line + '</p><div class="acts"><button class="btn" data-totop>See your result</button><a class="btn main" href="#map">Back to ' + esc(TOPIC) + '</a></div></section>';
+}
 function renderPaperResults(got, of, open){
   var pc = of ? Math.round(100 * got / of) : 0, sm = selfMarked(), flags = [];
   if (RV.everOff) flags.push("Untimed"); else if (RV.everPaused) flags.push("Paused");
@@ -733,7 +756,7 @@ function renderPaperResults(got, of, open){
     (open ? '<p>Mark your written answers below: ' + open + ' to go. The clock has stopped.</p>'
           : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. Your real grade depends on whole papers. <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
             '<p class="saved">' + ic("tick") + 'Saved</p>') +
-    '</section>' + paperBody(true);
+    '</section>' + paperBody(true) + endBox(open, '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
   if (!open && !RV.saved){ savePaper(); RV.saved = true; keepPaper(); }
   $("#main").innerHTML = h;
 }

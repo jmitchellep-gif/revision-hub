@@ -193,7 +193,10 @@ ol.ms .pt{display:block;color:var(--ink);padding-top:9px}
 .rintro .xt input{width:22px;height:22px}
 .timer{position:sticky;top:var(--toph,64px);z-index:4;display:flex;align-items:center;gap:16px;padding:12px 18px;margin-bottom:18px;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:var(--r)}
 .timer .lab{flex:1;font-weight:700}
-.eq.weq.split{white-space:normal;overflow:visible}
+.nobr{white-space:nowrap}
+@media (max-width:760px){.box p.weqp{margin-left:-14px;margin-right:-14px;text-align:center}}
+.eqrow{padding:12px 20px;margin:0 0 12px;border:1px solid var(--edge);border-radius:14px;background:var(--panel)}.eqrow p{margin:0}.eqrow p+p{margin-top:6px}
+
 @media (max-width:600px){.timer .lab{display:none}.timer .clock{flex:1;min-width:0;line-height:1.15}}
 .timer .clock{font:800 26px var(--font-head);font-variant-numeric:tabular-nums}
 h2.sec{font:800 22px var(--font-head);margin:22px 0 10px}
@@ -509,3 +512,6 @@ section.box.paused h2{display:block;text-align:center}
 .inrow.fin>b{min-width:0;overflow-wrap:anywhere}
 /* a paper being sat: no specification until it is submitted */
 body.paper-on .toolrail [data-lt-open="2"],body.paper-on #ltDrawer [data-tool="2"]{display:none}
+
+/* foot of a marked paper or topic review */
+.endbox{margin-top:18px}.endbox h2{margin:0}.endbox .left{display:flex;flex-wrap:wrap;gap:8px 18px}.endbox .left a{color:var(--link,inherit);min-height:var(--tap);display:inline-flex;align-items:center}
