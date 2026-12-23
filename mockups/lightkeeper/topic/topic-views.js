@@ -396,7 +396,9 @@ function fitEqs(){ document.querySelectorAll(".eq.weq").forEach(function(e){ e.s
   if (e.scrollWidth > room + 1){ e.style.fontSize = ""; e.classList.add("split"); } }); }
 // pinned bars sit just under the page heading, whose height changes when it wraps on a phone
 function fitTop(){ var t = document.querySelector(".top"); if (t) document.documentElement.style.setProperty("--toph", t.offsetHeight + "px"); }
-function fitPage(){ fitTop(); fitEqs(); }
+// the timer bar keeps to one row: on a narrow window its title gives way before anything is cut
+function fitTimer(){ var l = document.querySelector(".timer .lab"); if (!l) return; l.style.display = ""; if (l.scrollWidth > l.clientWidth + 1) l.style.display = "none"; }
+function fitPage(){ fitTop(); fitEqs(); fitTimer(); }
 window.addEventListener("resize", fitPage);
 (function(){ var m = document.getElementById("main"); if (m && window.MutationObserver) new MutationObserver(function(){ requestAnimationFrame(fitPage); }).observe(m, {childList: true}); })();
 // laptops: a long question moves left when the set-up leaves room; a long answer box gives up height if the question is cut;
@@ -574,7 +576,8 @@ function tick(){
   if (!RV || RV.submitted) return;
   var left = leftSecs(), c = $("#clock");
   if (left <= 0 && !RV.over){ readReview(); RV.over = true; RV.inTime = answeredNow(); }
-  if (c){ c.textContent = left > 0 ? fmt(left) + " left" : "Time's up +" + fmt(-left); c.classList.toggle("up", left <= 0); }
+  if (c){ c.innerHTML = left > 0 ? fmt(left) + '<span class="w"> left</span>' : '<span class="w">Time\'s up </span>+' + fmt(-left) + '<span class="ph"> over</span>'; c.classList.toggle("up", left <= 0); }
+  fitTimer();
   clearTimeout(RV.timer); if (!RV.paused) RV.timer = setTimeout(tick, 500);
 }
 // which answers have something in them: at time-up this marks the later ones as given after time
@@ -698,20 +701,22 @@ function paperBody(lock){
 }
 // the estimated grade: the student's percentage against Pearson's boundaries averaged as percentages (grade-boundaries.js)
 function gradeTable(){ var G = window.COSMOS_GRADES || {}; return route() === "4SD0" ? G["4SD0"] : G["4PH1"]; }
-function gradeFor(pc){ var g = gradeTable(); if (!g) return null; for (var i = 0; i < g.grades.length; i++) if (pc >= g.pct[i]) return g.grades[i]; return "U"; }
+// each grade's lowest mark on this paper: the averaged percentage of its total, rounded up
+function gradeMarks(of){ var g = gradeTable(); return g ? g.pct.map(function(x){ return Math.ceil(x * of / 100 - 1e-9); }) : []; }
+function gradeFor(got, of){ var g = gradeTable(), m = gradeMarks(of); if (!g) return null; for (var i = 0; i < g.grades.length; i++) if (got >= m[i]) return g.grades[i]; return "U"; }
 function selfMarked(){ return RV.B.filter(function(b){ return !b.part.opts.length && !b.auto; }).length; }
 function gradeWhy(){
-  var g = gradeTable(), dsa = route() === "4SD0";
-  return '<div class="gwhy"><p>Your percentage is compared with the lowest percentage for each grade in Pearson\'s published grade boundaries, averaged over ' + g.series.length + ' exam series (' + esc(g.series[0]) + ' to ' + esc(g.series[g.series.length - 1]) + ').' +
+  var g = gradeTable(), dsa = route() === "4SD0", m = gradeMarks(RV.total);
+  return '<div class="gwhy"><p>Each grade starts at the percentage where it started in Pearson\'s published grade boundaries, averaged over the ' + g.series.length + ' exam series we use from ' + esc(g.series[0]) + ' to ' + esc(g.series[g.series.length - 1]) + '. Series from November 2021 to January 2023 are left out: their boundaries were much lower while grading returned to normal after the pandemic. On this paper of ' + RV.total + ' marks, that gives these lowest marks for each grade.' +
     (dsa ? ' Double Award grades come from the biology, chemistry and physics papers together, so this is the grade you would get if your other two sciences went the same way.' : ' A real grade comes from both papers, 1P and 2P, and from where Pearson sets the boundaries that year.') +
     ' Questions picked from different papers are not one real paper, so treat the grade as a guide.</p>' +
-    '<ul class="gtab" aria-label="Lowest percentage for each grade">' + g.grades.map(function(x, i){ return '<li><b>' + esc(x) + '</b><span>from ' + Math.round(g.pct[i]) + '%</span></li>'; }).join("") + '</ul></div>';
+    '<ul class="gtab" aria-label="Lowest mark for each grade on this paper">' + g.grades.map(function(x, i){ return '<li><b>' + esc(x) + '</b><span>from ' + m[i] + ' marks</span></li>'; }).join("") + '</ul></div>';
 }
 function renderPaperResults(got, of, open){
   var pc = of ? Math.round(100 * got / of) : 0, sm = selfMarked(), flags = [];
   if (RV.everOff) flags.push("Untimed"); else if (RV.everPaused) flags.push("Paused");
   if (RV.over && !RV.everOff) flags.push("Over time");
-  var gr = open ? '' : gradeFor(100 * got / of);
+  var gr = open ? '' : gradeFor(got, of);
   var gbox = open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
     : '<div class="stat grade"><b>' + esc(gr) + '</b><span>estimated grade' + (flags.length ? ' · ' + flags.join(" · ") : '') + (sm ? ' · you marked ' + sm + ' of ' + RV.B.length + ' parts yourself' : '') + '</span></div>';
   var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + ': your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
@@ -734,7 +739,7 @@ function savePaper(){
   Object.keys(by).forEach(function(star){ [["a", true], ["s", false]].forEach(function(k){ var x = by[star][k[0]]; if (!x[1]) return;
     saveResult({id: "pp-" + t.toString(36) + "-" + star + (k[1] ? "a" : "s"), t: t, star: star, kind: "Topic review", part: part, auto: k[1], got: x[0], of: x[1], date: today()}); }); });
   // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
-  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, t: t, date: today(), got: got, of: of, grade: gradeFor(100 * got / of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
+  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, t: t, date: today(), got: got, of: of, grade: gradeFor(got, of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
 }
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); }

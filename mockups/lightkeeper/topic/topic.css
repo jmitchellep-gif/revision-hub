@@ -493,7 +493,9 @@ h2.sec .qfrom{margin-left:12px;font:600 var(--fs-small) var(--font-body);color:v
 .timer .clock{white-space:nowrap}
 .timer .btn{flex:none;white-space:nowrap}
 .timer .btn.main{min-height:var(--tap);font-size:inherit;padding:0 20px}
-.box.paused h2{text-align:center}
+section.box.paused h2{display:block;text-align:center}
+.timer .clock .ph{display:none}
 @media (max-width:600px){h2.sec .qfrom{display:block;margin:4px 0 0}
  .timer{gap:8px;padding:10px 12px}.timer .btn{padding:0 12px}.timer [data-pause] .w,.timer [data-toff] .w{display:none}.timer .clock{font-size:20px}.timer .clock.up{font-size:17px}.timer .clock.off{font-size:16px}}
+@media (max-width:600px){.timer .clock .w{display:none}.timer .clock .ph{display:inline}}
 @media (max-width:1320px){.timer [data-pause] .w,.timer [data-toff] .w{display:none}.timer [data-pause],.timer [data-toff]{padding:0 14px}}

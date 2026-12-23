@@ -3,6 +3,6 @@
    every part must be ready on the website (pictures checked, nothing drawn on paper); never an embargoed series; no question may answer or repeat another on the same paper.
    Small on purpose: other pages load it to list papers. marks is checked against the parts by the paper page. */
 window.COSMOS_PAPERS = [
-  {id: "RAD-1", topic: 7, slug: "radioactivity", name: "Radioactivity paper", marks: 35, url: "topic/radioactivity.html#paper", route: "both",
-   qs: ["IG-PH-1P-1906-R-Q3", "IG-PH-1P-2506-Q4", "IG-PH-1P-2506-R-Q5", "IG-PH-1P-2301-R-Q5"]}
+  {id: "RAD-1", topic: 7, slug: "radioactivity", name: "Radioactivity paper", marks: 34, url: "topic/radioactivity.html#paper", route: "both",
+   qs: ["IG-PH-1P-2506-R-Q5", "IG-PH-1P-2411-Q4", "IG-PH-1P-2101-R-Q10"]}
 ];
