@@ -38,7 +38,7 @@ def _star(id):
 
 
 def _extra(d, k):
-    for key in ("not_with", "use", "band", "graph", "tol", "sf", "soundalike"):
+    for key in ("not_with", "use", "band", "graph", "tol", "sf", "soundalike", "scale"):
         if key in k:
             d[key] = k.pop(key)
     d.update(k)

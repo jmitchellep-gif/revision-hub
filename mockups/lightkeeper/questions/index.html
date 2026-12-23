@@ -507,7 +507,8 @@ function tryCard(it, key, opts){
   if (it.graph) h += '<div class="figcol">' + graph(it, v) + '</div><div class="anscol">';
   function pickOf(field, ck){ return r == null ? null : field === "multi" ? null : ck >= 0 ? r[ck] : field === "t1" ? r[0] : field === "t2" ? r[1] : field === "fix" ? r.fix : r; }
   function choices(list, k, multi, field){
-    var ord = shuffled(key + field, list.length), ck = /^c\d$/.test(field) ? +field[1] : -1, pick = pickOf(field, ck);
+    // it.scale: options are a scale (Smaller, The same, Larger) and stay in the order written, the same in every column
+    var ord = it.scale ? list.map(function(_, i){ return i; }) : shuffled(key + field, list.length), ck = /^c\d$/.test(field) ? +field[1] : -1, pick = pickOf(field, ck);
     // after Check: a tick or cross on each pick, and any right answer that was missed shown as "Answer" (never colour alone)
     var missed = res && (multi ? !res.ok : !(list[pick] && list[pick].ok));
     return ord.map(function(i){

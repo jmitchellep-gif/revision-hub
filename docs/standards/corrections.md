@@ -59,6 +59,7 @@
 | Q13 | Every step practises something 4PH1 really asks. Check it against the question bank before John sees it ("is this aligned with the exam?") | 22 Dec |
 | Q14 | The front of a flashcard is a question, not one word ("even if Q is what does x mean?") | 22 Dec |
 | Q15 | A time for writing from memory is a limit, never a wait: "up to 3 minutes", with a button to finish sooner | 22 Dec |
+| Q16 | A student knows what to do after one read: a short set-up, the ask in plain words, no "passenger A" and "passenger B" when the options are lettered A, B, C. Name things by what they are ("really unclear... way too wordy, and talking about passenger A, passenger B, la di da") | 23 Dec |
 
 ## Pages and controls
 

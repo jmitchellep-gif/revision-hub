@@ -41872,11 +41872,16 @@
    "spec": "P1.26",
    "type": "columns",
    "level": 2,
-   "stem": "Two passengers of equal mass are in a car that crashes. Passenger A is stopped by a stretching seat belt. Passenger B is stopped by hitting the hard dashboard. Both come to rest. How does each of these for passenger A compare with passenger B? Choose one answer in each column.",
+   "stem": "In a crash, a seat belt stretches as it stops you. Compared with hitting the hard dashboard, what happens to each of these?",
    "columns": [
     {
-     "q": "The passenger's change in momentum",
+     "q": "Change in momentum",
      "options": [
+      {
+       "t": "Smaller",
+       "ok": false,
+       "why": "You go from the car's speed to rest either way. A seat belt can't change that, only the time it takes."
+      },
       {
        "t": "The same",
        "ok": true,
@@ -41885,57 +41890,52 @@
       {
        "t": "Larger",
        "ok": false,
-       "why": "Both passengers go from the car's speed to rest, so their change in momentum is the same."
-      },
-      {
-       "t": "Smaller",
-       "ok": false,
-       "why": "Both passengers go from the car's speed to rest. A seat belt can't change that, only the time it takes."
+       "why": "You go from the car's speed to rest either way, so the change in momentum is the same."
       }
      ]
     },
     {
-     "q": "The time taken for the passenger to stop",
+     "q": "Time to stop",
      "options": [
+      {
+       "t": "Shorter",
+       "ok": false,
+       "why": "The belt stretches, so you stop over a longer time than on the hard dashboard."
+      },
+      {
+       "t": "The same",
+       "ok": false,
+       "why": "The belt stretches, so it takes longer to stop you than the hard dashboard does."
+      },
       {
        "t": "Longer",
        "ok": true,
        "why": ""
-      },
-      {
-       "t": "Shorter",
-       "ok": false,
-       "why": "The seat belt stretches a little, so the passenger stops over a longer time than hitting the hard dashboard."
-      },
-      {
-       "t": "The same",
-       "ok": false,
-       "why": "The belt stretches a little, so it takes longer to stop the passenger than the hard dashboard does."
       }
      ]
     },
     {
-     "q": "The average force on the passenger",
+     "q": "Average force on you",
      "options": [
       {
        "t": "Smaller",
        "ok": true,
        "why": ""
-      },
-      {
-       "t": "Larger",
-       "ok": false,
-       "why": "The same change in momentum over a longer time needs a smaller force: F = change in momentum ÷ time."
       },
       {
        "t": "The same",
        "ok": false,
        "why": "The change in momentum is the same but the time is longer, so the force is smaller."
+      },
+      {
+       "t": "Larger",
+       "ok": false,
+       "why": "The same change in momentum over a longer time needs a smaller force: F = change in momentum ÷ time."
       }
      ]
     }
    ],
-   "feedback": "The seat belt doesn't change the passenger's change in momentum. It makes the stop take longer, so the rate of change of momentum, and the force, are smaller.",
+   "feedback": "The seat belt doesn't change your change in momentum. It makes the stop take longer, so the rate of change of momentum, and the force, are smaller.",
    "key_terms": [
     "seat belt",
     "change in momentum",
@@ -41947,6 +41947,7 @@
     "S67-17",
     "S67-20"
    ],
+   "scale": true,
    "use": [
     "check",
     "fix"
