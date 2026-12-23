@@ -97,6 +97,16 @@ All use the Physics course. Each link opens Home with story mode off.
 - No instruction text. Hover detail goes beside its label. "Website", never "app".
 - Tools (calculator, equations, specification) are to hand everywhere.
 
+**Fewer things, and three steps for each key idea (John, 23 Dec).** "I don't want to overpopulate this website with too many things, and there is a danger of doing that." On the steps for each key idea: "I actually feel like we could probably bring it down to 3."
+
+| Step | What it holds |
+| --- | --- |
+| Learn | Notes, then recall or worked examples. John: learn and practise are "going to be somewhat similar". Exactly how the exercises fit in here is a **working choice** he hasn't confirmed |
+| Check | The Star check |
+| Exam questions | Past-paper questions |
+
+So Home doesn't need a way in to a separate practice or activities section. John also worries that a useful exercise, such as writing down all you remember ("blurt"), could end up "quite well hidden". The current pages still show four steps, with Practise separate.
+
 The full lists are in [`docs/decisions.md`](../../docs/decisions.md) and [`docs/standards/corrections.md`](../../docs/standards/corrections.md).
 
 ## 5. What John has already turned down
