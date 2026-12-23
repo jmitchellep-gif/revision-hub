@@ -101,7 +101,7 @@ window.Stu = (function () {
   }
   function checkLength(s) { return life()[s].fading ? 5 : 10; }
   /** Minutes for a lesson: our estimates, longer for the stars that have a full one (learn-radioactivity.js). */
-  var LESSON = { S52: 8, S55: 14 };
+  var LESSON = { S51: 8, S52: 8, S53: 12, S54: 8, S55: 14, S56: 8, S57: 8, S58: 8, S59: 8 };
   function learnMins(s) { return LESSON[s] || 2 * by[s].pts.length + 1; }
   function mins(n) { return 'About ' + n + ' minutes'; }
   function questions(n) { return n + ' questions · ' + mins(n); }
