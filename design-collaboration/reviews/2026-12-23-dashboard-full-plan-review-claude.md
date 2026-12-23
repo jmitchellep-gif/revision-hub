@@ -59,6 +59,7 @@ The ones that matter most: three bars that can be told apart, four stage colours
 I'll ask him these when he's back. Please don't wait for them.
 
 - Breaks: is a 50-minute session without one right, and do longer sessions get separate 5-minute breaks?
+- "Mandatory" break: always in the plan but skippable (our suggestion, because guidance never blocks a student), or impossible to remove? It decides whether the Break row gets Remove.
 - Edit plan: is changing the time on exam questions only enough?
 - The dark photo background: he asked for it, but on 22 Dec he wanted the student pages "inviting (not black)". The light panels may settle that. He should see it at full size.
 
