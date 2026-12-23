@@ -233,6 +233,7 @@ function same(a, b){ return Math.abs(a - b) <= Math.abs(b) * 1e-9; }
 // precision the student wrote (0.91111 for 0.911; 0.91 is listed already), never below 2 figures
 function finalRight(p, t){
   var v = parseNum(t); if (v == null || !p.ans || !unitOk(p, t)) return false;
+  if (p.ans.pos && /^\s*\(?\s*[-−–]/.test(String(t))) return false;   // a minus sign only counts against where the scheme says so
   if (p.ans.r && v >= parseFloat(p.ans.r[0]) - 1e-12 && v <= parseFloat(p.ans.r[1]) + 1e-12) return true;
   var sv = sigFigs(numText(t));
   return p.ans.v.some(function(a){ var av = parseFloat(a), sa = sigFigs(a);

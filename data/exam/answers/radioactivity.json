@@ -4,7 +4,9 @@
   "v": [
    "4"
   ],
-  "u": ""
+  "u": "",
+  "pos": true,
+  "note": "the scheme does not allow a minus sign here"
  },
  "IG-PH-1P-2001-R-Q9bii": {
   "v": [
@@ -29,7 +31,9 @@
   "v": [
    "15"
   ],
-  "u": "g"
+  "u": "g",
+  "pos": true,
+  "note": "the scheme does not allow a minus sign here"
  },
  "IG-PH-2P-2101-Q2a": {
   "v": [
