@@ -68,7 +68,7 @@
         if (r.id && had[r.id]) return;
         r.id = r.id || uid(); r.t = r.t > 0 ? Math.min(t, r.t + skew) : t;
         if (!onRoute(r.star)) return;
-        ev.push({ id: r.id, t: r.t, type: 'result', star: r.star, kind: r.kind, part: r.part || '', got: r.got, of: r.of, auto: r.auto, miss: r.miss, stop: r.stop, pass: r.pass, asked: r.asked });
+        ev.push({ id: r.id, t: r.t, type: 'result', star: r.star, kind: r.kind, part: r.part || '', got: r.got, of: r.of, auto: r.auto, miss: r.miss, stop: r.stop, pass: r.pass, asked: r.asked, parts: r.parts });
       });
       v = JSON.stringify(list);
     } else if (k === 'lk-profile') {
@@ -100,6 +100,10 @@
       });
       Object.keys(before).forEach(function (i) { if (!still[i] && before[i].date >= dayName(t)) ev.push({ id: uid(), t: t, type: 'test', test: i, topic: before[i].topic, date: before[i].date, gone: true }); });
       v = JSON.stringify(now.filter(function (x) { return !x.gone; }));
+    } else if (k === 'lk-feedback') {
+      // from the Feedback box (feedback.js). Only the queue keeps it, until the Sheet has it
+      parse(v, []).forEach(function (x) { ev.push({ id: uid(), t: t, type: 'feedback', about: x.about, item: x.item, name: x.name, why: x.why, text: x.text, page: x.page, screen: x.screen }); });
+      v = '[]';
     } else if (k === 'lk-game' && old !== null && old !== v) {
       ev.push({ id: uid(), t: t, type: 'profile', story: v !== 'off' });
     } else if (k === 'lk-route') {
@@ -191,6 +195,7 @@
       if (r.part) o.part = txt(r.part); if (r.name) o.name = txt(r.name); if (r.stop === true) o.stop = true; if (typeof r.pass === 'boolean') o.pass = r.pass;
       if (Array.isArray(r.miss)) o.miss = r.miss.map(txt);
       if (Array.isArray(r.asked)) o.asked = r.asked.filter(Array.isArray).map(function (a) { return [txt(a[0]), a[1] ? 1 : 0]; });
+      if (Array.isArray(r.parts)) o.parts = r.parts.filter(Array.isArray).map(function (a) { return [txt(a[0]), Number(a[1]) || 0, Number(a[2]) || 0]; });
       return o;
     }, rows = function (l) { return (Array.isArray(l) ? l : []).map(row).filter(function (r) { return /^S[0-9.]+$/.test(r.star) && r.t > 0 && r.of > 0 && r.got >= 0; }); };
     Object.keys(d.ratings || {}).forEach(function (p) { var l = Number(d.ratings[p]); if (/^P\d+\.\d+$/.test(p) && l >= 1 && l <= 5) rate[p] = l; });

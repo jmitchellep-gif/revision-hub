@@ -32,9 +32,22 @@ One row per event in `CosmosLog`, never changed or deleted: confidence ratings (
 
 **Test dates:** a page keeps them in `lk-tests`, as `[{id, topic, date}]`: topic 1 to 8, or 0 for the whole course, and a date like `2027-01-12`. Each needs its own fixed `id`. Adding, changing or removing one saves a row with **What** = `Test date` and the date and topic under **Details**. Past ones stay, even if a page drops them from its list; to delete one the student really doesn't want, write it once with `gone: true`.
 
+**Exam parts inside a paper:** a `Paper ...` row may carry `parts: [[part id, marks, out of], ...]`, up to 40, so those marks can count towards the core skills each part tests (`part-skills.js`). Ids and marks only. **Not on the test Sheet's script yet.**
+
 To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to its topic's results list in localStorage, as the Star check page does. `kind` must be in `KINDS` in `Code.js`; the labs use `Lab check`, through `sims/lab-results.js`.
 
 **Core skills are kept apart from the stars.** `skills/skills.js` saves `Skill learn` and `Skill test` rows for skill points (S2.6 is a skill point, S26 is a star). In CosmosLog the Star column stays empty and the skill point goes under Spec points. They come back as a separate list, `skills`, so they never count towards a star. The teacher view doesn't show them yet.
+
+## Feedback
+
+One small box for the whole website (John, 23 Dec: "general feedback or feedback specific to whatever they're looking at the time. So if they are on a question, then we should link it to that question"). On the student pages now, as a mock-up. **Its saving is not on the test Sheet's script yet.**
+
+- **Files:** `mockups/lightkeeper/feedback.js` and `feedback.css`. `mockups/student/feedback-here.js` puts it on the student pages.
+- **To add it to a page:** load both files, put `data-feedback` on a button, and say what is on screen with `CosmosFeedback.here(...)`. The top of `feedback.js` has an example. A page with a dark background also puts `data-feedback-theme="dark"` on `<html>`. Give the exact question or part id, `#n` for the version of its numbers, and a plain name the student will recognise.
+- **What it saves:** the question or page, the reasons ticked, what the student typed (600 characters at most), the page address without anything after `?`, the screen size and who sent it. Never what the student answered.
+- **Where it goes:** the `Feedback` tab of the school Sheet, made by the first comment. Never GitHub, because students may type names. Outside the hub nothing is sent, and the box says so.
+- **Reading it:** teacher view, **Feedback**. One block for each question or page, most comments first, with a link that opens the question. **Done** fills the Done column and moves the block out of the way; **Show done** brings it back. Try it with made-up comments: `hub/demo.html?reset=1`.
+- **Ours, not John's:** the three quick reasons, "Goes to your teacher with your name", and Done.
 
 ## Star rules used
 
@@ -98,6 +111,7 @@ A result may carry `asked`: a list of `[question id, 1 or 0 for right]`, with `#
 - Page changes: `live.js` fetches what the next pages need while the student reads, so a suggested page opens in about 0.2 s instead of 0.75 s (150 ms connection). The star chart's glow is blurred once at quarter size: 1.4 s instead of 11.9 s on a machine with no graphics card.
 - Opening the link: the website starts loading while Google looks the student up, and a teacher's first page comes with the first answer, not a second one.
 - Ready work: reading the Sheet takes about 3 s, so each student's work is kept ready in Google's own cache (never on the laptop) and sent inside the page. `keepReady` makes everyone's copies each hour, and every save updates the student's own. A copy that is missing or may have missed a row isn't used; the Sheet is read instead. The rules are at the top of the cache section in `Code.js`.
+- Saving: only one save can write to the Sheet at a time, about 0.9 s each, so with 30 at once the last waited 27 s (John's test, 24 Dec). Saves that arrive together are now written as one group (`together_` in `Code.js`). **Built and tested on the pretend Sheet; not on Google yet.** Google also allows only 30 calls at once under the owner's account, so a long queue would have kept other students out.
 - New students, class changes and exam marks reach students within an hour. A student taken off the list can still open their own work for that hour. To send changes at once, run **forgetCopies**. The teacher view always reads the Sheet.
 - Google's own time is in the Apps Script tab, under **Executions**.
 
@@ -105,8 +119,11 @@ A result may carry `asked`: a list of `[question id, 1 or 0 for right]`, with `#
 
 Tue 22 Dec 2026, by John with made-up students: set-up, teacher view, opening a student's website, and saving (Test Student 04 went from 16 rated to 17, and last worked moved to that day).
 
+Thu 24 Dec 2026, by John: 30 made-up students at once, on the version now live (version 7). Least, middle and longest waits: opening with work ready 1.1, 1.4 and 2.3 s; opening from the Sheet 2.1, 2.7 and 4.0 s; saving 1.8, 14.1 and 27.1 s. No errors, and all 30 rows were in the Sheet, each once.
+
 ## Not done yet
 
-- Real student sign-in and 30 students saving at once still have to be tried on Google.
+- Real student sign-in still has to be tried on Google, and the 30-at-once test run again once group saving is on.
+- **Load together, then John deploys at the same sitting:** group saving, Feedback, finished lessons and exam parts in papers. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
 - The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the hub's Home.
 - Teachers can't yet read or change marks on students' written answers.

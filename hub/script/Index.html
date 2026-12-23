@@ -49,6 +49,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
 .stack i{font-style:normal;padding:0 3px;font-size:16px;font-weight:800;display:grid;place-items:center;color:#03050d;min-width:max-content}
 .s0{background:transparent;color:var(--mut)!important}.s1{background:#7f8bb5}.s2{background:#56B4E9}.s3{background:#fff3c4}
 .key{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 10px;color:var(--mut);font-size:16px}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid var(--edge2)}
+.fb ul{list-style:none;margin:0;padding:0}.fb li{border-top:1px solid var(--edge);padding:8px 0}.fb li p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:75ch}.fb h2{flex:1;margin:0;min-width:200px}.fb .head{margin-bottom:8px}.to{color:var(--sel-edge);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
 .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:14px;align-items:start}
 .stage{white-space:nowrap}
 .two th.tp{padding-top:14px;color:var(--ink);font-size:16px}
@@ -63,7 +64,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
    and the Sheet. A teacher gets the teacher view, which never leaves this page, so names stay inside school Google. */
 (function () {
   'use strict';
-  var app = document.getElementById('app'), START = null, AS = null, C = null, S = null, CLS = '', TAB = 'class', TOPIC = 0, ALL = false, GROUP = true, ORD = { grid: ['name', 1], stars: ['spec', 1], one: ['spec', 1] };     // ORD: the column each table is sorted by, and which way
+  var app = document.getElementById('app'), START = null, AS = null, C = null, S = null, CLS = '', TAB = 'class', TOPIC = 0, FB = null, GROUPS = [], DONE = false, ALL = false, GROUP = true, ORD = { grid: ['name', 1], stars: ['spec', 1], one: ['spec', 1] };     // ORD: the column each table is sorted by, and which way
   var ORIGIN = '*', SENT = false, SAVING = 0, AGAIN = null;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function call(name, args, ok, bad) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(bad || oops); r[name].apply(r, args); }
@@ -136,7 +137,7 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     function failed(e) { AGAIN = loadClass; if (!C) return oops(e); CLS = was; back(e); var s = document.getElementById('cls'); if (s) s.value = CLS; focus(); }
     function got(r) {
       if (CLS && r.classes.indexOf(CLS) < 0) { CLS = ''; call('api_class', [''], got, failed); return; }     // that class was renamed or emptied in the Sheet
-      C = r; teacher(); focus();
+      C = r; if (TAB === 'feedback') { FB = null; loadFeedback(); } teacher(); focus();
     }
     busy('Reading the class…'); S = null;
     call('api_class', [CLS], got, failed);
@@ -157,9 +158,33 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
   function teacher(top) {
     draw( '<div class="t"><div class="in"><header class="head"><h1>Cosmos · Teacher view</h1>' +
       '<span class="cap">' + plural(C.students.length, 'student') + ' · read at ' + new Date(C.now).toTimeString().slice(0, 5) + '</span>' +
-      '<select id="cls" aria-label="Class"><option value="">All classes</option>' + C.classes.map(function (c) { return '<option' + (c === CLS ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>' +
-      '<span class="seg">' + [['class', 'Students'], ['stars', 'Key ideas']].map(function (x) { return '<button data-tab="' + x[0] + '" aria-pressed="' + (TAB === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</span>' +
-      '<button data-act="refresh">Refresh</button></header>' + (TAB === 'class' ? needs() + grid() : stars()) + '</div></div>', top);
+      (TAB === 'feedback' ? '' : '<select id="cls" aria-label="Class"><option value="">All classes</option>' + C.classes.map(function (c) { return '<option' + (c === CLS ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>') +
+      '<span class="seg">' + [['class', 'Students'], ['stars', 'Key ideas'], ['feedback', 'Feedback']].map(function (x) { return '<button data-tab="' + x[0] + '" aria-pressed="' + (TAB === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</span>' +
+      '<button data-act="refresh">Refresh</button></header>' + (TAB === 'class' ? needs() + grid() : TAB === 'stars' ? stars() : feedback()) + '</div></div>', top);
+  }
+
+  /* ---- what students sent from the Feedback box, one block for each question or page, most reported first ---- */
+  function loadFeedback() { call('api_feedback', [], function (l) { FB = l; if (C && !S && TAB === 'feedback') teacher(); }, function (e) { if (C && !S && TAB === 'feedback') here()(e); }); }
+  /** The question on John's review page, or the page itself. Only ever an address on the Cosmos website. */
+  function place(r) {
+    var q = /^(S\d+)-[\w-]+$/.exec(r.item.split('#')[0]), s = q && C.stars.filter(function (x) { return x.id === q[1]; })[0], o = new URL(SITE);
+    if (r.about === 'question' && s) return new URL('../mockups/lightkeeper/questions/index.html?topic=' + SHORT[s.t - 1].toLowerCase() + '#' + q[1] + '/try/' + r.item.split('#')[0], SITE).href;
+    return r.about !== 'general' && /^\/[\w-][\w\-.\/#]*$/.test(r.page) && !/#run$/.test(r.page) ? o.origin + r.page : '';
+  }
+  function feedback() {
+    if (!FB) return '<section class="box">Reading the feedback…</section>';
+    var by = {}, l = [], n = FB.filter(function (r) { return r.done; }).length;
+    FB.filter(function (r) { return r.done === DONE; }).forEach(function (r) {
+      var k = r.about === 'general' ? 'general' : r.about + ' ' + (r.item.split('#')[0] || r.page); if (!by[k]) l.push(by[k] = { r: r, all: [], i: l.length }); by[k].all.push(r);
+    });
+    l.sort(function (a, b) { return b.all.length - a.all.length || a.i - b.i; }); GROUPS = l;
+    return '<div class="head">' + '<span class="cap" style="flex:1">' + (DONE ? 'Done' : 'To look at') + ': ' + plural(FB.filter(function (r) { return r.done === DONE; }).length, 'comment') + '</span>' + (n || DONE ? '<button data-act="done" aria-pressed="' + DONE + '">Show done</button>' : '') + '</div>' +
+      (l.length ? l.map(function (g, i) {
+        var r = g.r, url = place(r), id = r.item.split('#')[0], s = C.stars.filter(function (x) { return x.id === id.split(/[-\/]/)[0]; })[0];
+        var title = r.about === 'general' ? 'General' : r.about === 'question' ? 'Question ' + id + (s ? ': ' + s.n : '') : r.name;
+        return '<section class="box fb"><div class="head"><h2>' + nm(title) + '</h2><span class="cap">' + plural(g.all.length, 'comment') + '</span>' + (url ? '<a class="to" href="' + esc(url) + '" target="_blank" rel="noopener">Open the ' + (r.about === 'question' ? 'question' : 'page') + '</a>' : '') + '<button data-fb="' + i + '">' + (DONE ? 'Not done' : 'Done') + '</button></div><ul>' +
+          g.all.map(function (x) { var v = x.item.split('#')[1]; return '<li>' + (x.why ? '<b>' + esc(x.why) + '</b>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '<div class="cap">' + esc(x.who) + ' · ' + date(x.t) + (x.about === 'question' && /^\d+$/.test(v) ? ' · version ' + (Number(v) + 1) + ' of its numbers' : '') + ' · screen ' + esc(x.screen) + '</div></li>'; }).join('') + '</ul></section>';
+      }).join('') : '<section class="box">' + (DONE ? 'Nothing marked as done.' : 'No feedback to look at.') + '</section>');
   }
 
   function needs() {
@@ -239,7 +264,12 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     var b = e.target.closest('button'); if (!b) return;
     var d = b.dataset;
     if (d.student) { PLACE = document.querySelector('.t').scrollTop; OPENED = d.student; openStudent(d.student); }
-    else if (d.tab) { TAB = d.tab; teacher(0); }
+    else if (d.tab) { TAB = d.tab; if (TAB === 'feedback') { FB = null; loadFeedback(); } teacher(0); }
+    else if (d.act === 'done') { DONE = !DONE; teacher(0); }
+    else if (d.fb) {
+      var set = !DONE, some = GROUPS[+d.fb].all, wrong = here(); b.disabled = true;
+      call('api_feedbackDone', [some.map(function (r) { return r.id; }), set], function () { some.forEach(function (r) { r.done = set; }); if (C && !S && TAB === 'feedback') { teacher(); var next = document.querySelector('[data-fb="' + Math.min(+d.fb, GROUPS.length - 1) + '"]') || document.querySelector('[data-act=done]'); if (next) next.focus({ preventScroll: true }); } }, wrong);
+    }
     else if (d.by) {
       var q = d.by.split(' '), o = ORD[q[0]];
       ORD[q[0]] = [q[1], o[0] === q[1] ? -o[1] : 1];

@@ -12,12 +12,20 @@
 <script src="script/Stars.js"></script><script src="script/StarList.js"></script><script src="script/Code.js"></script><script src="script/TestData.js"></script>
 <script>
 (function () {
-  var Q = new URLSearchParams(location.search), KEY = 'cosmos-hub-demo-1';
+  var Q = new URLSearchParams(location.search), KEY = 'cosmos-hub-demo-2';
   if (Q.has('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} Q.delete('reset'); history.replaceState(null, '', location.pathname + (Q.toString() ? '?' + Q : '')); }
   var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
   window.COSMOS_SITE = new URL('start.html', location.href).href;
   FakeGoogle.install(window, { teacher: 'teacher@example.test', me: Q.get('as') || 'teacher@example.test', sheet: saved ? FakeGoogle.unpack(saved) : FakeGoogle.sampleSheet(new URL('start.html', location.href).href) });
-  if (!saved) { FakeGoogle.as('teacher@example.test'); setupCosmos(); addTestData(); FakeGoogle.as(Q.get('as') || 'teacher@example.test'); }
+  if (!saved) { FakeGoogle.as('teacher@example.test'); setupCosmos(); addTestData(); madeUpFeedback(); FakeGoogle.as(Q.get('as') || 'teacher@example.test'); }
+  /** A few made-up comments, so the Feedback part of the teacher view has something to show. */
+  function madeUpFeedback() {
+    var page = '/revision-hub/mockups/student/', q = function (item, name, why, text, screen) { return { about: 'question', item: item, name: name, why: why, text: text, screen: screen, page: page + '#run' }; };
+    [['aisha', q('S55-19#2', 'Question 4 of 10, Activity and half-life', ['confusing'], 'I can\'t tell if it wants the time or the activity.', '1280 × 700')], ['ben', q('S55-19#0', 'Question 7 of 10, Activity and half-life', ['confusing', 'wrong'], '', '1470 × 840')],
+      ['mei', q('S1-03#1', 'Question 2 of 10, Scalars and vectors', ['display'], 'The bottom of the graph is cut off on my phone', '390 × 844')],
+      ['noah', { about: 'page', item: 'plan', name: 'Plan', why: [], text: 'Can I move a session to a different day?', screen: '1280 × 700', page: page + '#plan' }], ['priya', { about: 'general', item: '', name: '', why: [], text: 'I like that it says when to review things.', screen: '1470 × 840', page: page + '#home' }]
+    ].forEach(function (x, i) { var e = x[1]; e.id = 'made-up-comment-' + i; e.t = Date.now() - (9 - i) * 7200000; e.type = 'feedback'; saveFeedback_([e], x[0] + '.test@example.test', Date.now()); });
+  }
   var keep = function () { try { localStorage.setItem(KEY, FakeGoogle.pack()); } catch (e) {} };
   keep(); FakeGoogle.onWrite = keep;
   FakeGoogle.beforeCall = function () { var s = null; try { s = localStorage.getItem(KEY); } catch (e) {} if (s) FakeGoogle.reload(FakeGoogle.unpack(s)); };

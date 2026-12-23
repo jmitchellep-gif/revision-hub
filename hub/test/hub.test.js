@@ -269,6 +269,51 @@ test('a Star check keeps which questions were right or wrong, and nothing the st
   F.as(A); assert.deepEqual(J(save([x], null)).refused, []);
   assert.deepEqual(J(g.api_start(null)).results.find(r => r.id === x.id).asked, [['S1-01', 1], ['S1-03#2', 0]]);
   assert.ok(!JSON.stringify(F.sheet('CosmosLog').rows).includes('own words'));
+  const y = { id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Topic review', part: 'Paper RAD-1 timed', got: 3, of: 5, auto: true, parts: [['2020-Jan-2P-7ai', 1, 2, 'own words'], ['2021-Jun-1P-3b', 2, 3], ['x', 3, 2], ['<b>', 1, 1]] };
+  save([y], null); for (const quick of [true, false]) { if (!quick) F.dropCache(); assert.deepEqual(J(g.api_start(null)).results.find(r => r.id === y.id).parts, [['2020-Jan-2P-7ai', 1, 2], ['2021-Jun-1P-3b', 2, 3]]); }
+});
+test('saves that arrive together are written as one group, each once, and every copy stays right', () => {
+  const rows = () => F.sheet('CosmosLog').rows, mk = (star, got) => ({ id: id(), t: Date.now(), type: 'result', star, kind: 'Star check', got, of: 10, auto: true }), people = J(g.students_()).map(s => s.email).slice(0, 12);
+  people.forEach(e => { F.as(e); g.api_start(null); });
+  // everyone but the last finds the lock taken; the last one writes them all
+  const work = people.map((e, i) => [e, mk('S' + (i + 1), 5), mk('S1', 7)]), was = rows().length, seen = []; let writes = 0; const w0 = g.write_; g.write_ = l => { writes++; return w0(l); }; let n = 0; const rnd = Math.random; Math.random = () => (n++ % 200) / 200;
+  const go = i => { if (i === work.length) return; const [e, ...ev] = work[i]; F.as(e); let first = true; const key = g.key_(e);
+    F.lock = () => { if (first && i < work.length - 1) { first = false; go(i + 1); F.lock = () => { throw new Error('should have seen its note'); }; return false; } F.lock = null; return true; };
+    F.as(e); seen.push(J(g.api_save(ev, null, key))); };
+  go(0); F.lock = null; Math.random = rnd; g.write_ = w0;
+  assert.equal(writes, 1); assert.equal(rows().length, was + 24); assert.ok(seen.every(r => r.saved.length === 2 && !r.refused.length)); assert.equal(new Set(rows().slice(was).map(r => r[1])).size, 24);
+  assert.ok(rows().slice(was).every(r => r[0] instanceof Date && r[3] instanceof Date));
+  const pick = d => { d = J(d); delete d.now; return d; };
+  const quick = work.map(([e]) => { F.as(e); return J(g.ready_(e)); }); F.dropCache();
+  work.forEach(([e, a, b], i) => { assert.ok([a, b].every(x => quick[i].results.some(r => r.id === x.id))); F.as(e); assert.deepEqual(pick(quick[i]).results, pick(g.api_start(null)).results); });
+});
+test('a save whose slot was lost, taken or never written still gets saved, and one group that fails does not stop a save', () => {
+  const mk = () => ({ id: id(), t: Date.now(), type: 'result', star: 'S2', kind: 'Star check', got: 5, of: 10, auto: true }), has = x => F.sheet('CosmosLog').rows.filter(r => r[1] === x.id).length;
+  F.as(A); let a = mk(), n = 0; F.lock = () => { if (n++ < 3) { F.dropCache(); return false; } return true; }; assert.deepEqual(J(save([a], null)).saved, [a.id]); assert.equal(has(a), 1);
+  F.lock = null; const w = g.write_, b = mk(), c = mk(); g.CacheService.getScriptCache().put(g.SLOT + '7', JSON.stringify({ id: 'other', rows: [[{ ms: 1 }, c.id, B, { ms: 1 }, 'Star check', 'S2', '', '', 5, 10, 'site', '', '']] }));
+  g.write_ = l => { if (l.length > 1) throw new Error('no'); return w(l); }; assert.deepEqual(J(save([b], null)).saved, [b.id]); g.write_ = w; assert.deepEqual([has(b), has(c)], [1, 0]);
+  // the lock never comes free: nothing is said to be saved
+  const now = g.Date.now; let t = now(); const d = mk(); F.lock = () => { t += 5000; return false; }; g.Date.now = () => t; assert.throws(() => save([d], null), /busy/); g.Date.now = now; F.lock = null; assert.equal(has(d), 0);
+  assert.deepEqual(J(save([d], null)).saved, [d.id]); assert.equal(has(d), 1);
+});
+test('rows that go in just before Google fails: no copy without them is trusted, and trying again adds nothing twice', () => {
+  F.as(A); g.api_start(null); const x = { id: id(), t: Date.now(), type: 'result', star: 'S3', kind: 'Star check', got: 5, of: 10, auto: true }, k = g.key_(A), real = g.SpreadsheetApp.flush;
+  g.SpreadsheetApp.flush = () => { throw new Error('Service error'); }; assert.throws(() => g.api_save([x], null, k)); g.SpreadsheetApp.flush = real;
+  g.CacheService.getScriptCache().removeAll([g.FORMAT + 'last:' + A]); assert.equal(g.ready_(A), null); let n = 0; F.lock = () => { if (!n++) throw new Error('Too many lock operations'); return true; };
+  assert.deepEqual(J(g.api_save([x], null, k)).saved, [x.id]); F.lock = null; assert.equal(F.sheet('CosmosLog').rows.filter(r => r[1] === x.id).length, 1); assert.ok(J(g.api_start(null)).results.some(r => r.id === x.id));
+});
+test('feedback: its own tab, once each, never a formula, never holding work up, and for teachers to read', () => {
+  const f = o => Object.assign({ id: id(), t: Date.now(), type: 'feedback', about: 'question', item: 'S51-03#2', name: 'Question 3 of 10, Atoms and isotopes', why: ['confusing', 'constructor'], text: '=HYPERLINK("x")', page: '/revision-hub/mockups/student/#run', screen: '1280 × 700' }, o);
+  const a = f(), b = f({ about: 'general', why: [], text: 'more\nlabs', item: '' }), r = { id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 1, of: 5, auto: true }, log = F.sheet('CosmosLog').rows.length;
+  F.as(A); assert.deepEqual(J(save([a, r, b], null)), { saved: [r.id, a.id, b.id], refused: [] }); assert.deepEqual(J(save([a], null)).saved, [a.id]);
+  assert.equal(F.sheet('CosmosLog').rows.length, log + 1); assert.equal(F.sheet('Feedback').rows.length, 3);
+  for (const bad of [f({ why: [], text: ' ' }), f({ about: 'x' }), f({ id: '<b>' }), f({ t: 'x' })]) assert.equal(J(save([bad], null)).refused.length, 1);
+  assert.equal(F.sheet('Feedback').rows.length, 3); assert.throws(() => g.api_feedback(), /teachers/); assert.throws(() => g.api_feedbackDone([a.id], true), /teachers/);
+  F.as('teacher@example.test'); assert.throws(() => g.api_save([a], 'nobody@example.test'));
+  let l = J(g.api_feedback()); assert.deepEqual(l.map(x => [x.id, x.why, x.done]), [[b.id, '', false], [a.id, 'Confusing', false]]); assert.equal(l[0].text, 'more\nlabs'); assert.ok(l[1].text[0] !== '=');
+  g.api_feedbackDone([a.id], true); assert.deepEqual(J(g.api_feedback()).map(x => x.done), [false, true]); g.api_feedbackDone([a.id], false); assert.deepEqual(J(g.api_feedback()).map(x => x.done), [false, false]);
+  // the tab can't be written: the work is still saved, and the note is kept by the website
+  const s = g.saveFeedback_, real = g.FEEDBACK_HEAD; g.FEEDBACK_HEAD = null; F.as(A); const r2 = { ...r, id: id() }, c = f(); assert.deepEqual(J(save([c, r2], null)), { saved: [r2.id], refused: [c.id] }); g.FEEDBACK_HEAD = real;
 });
 test('the website and the Sheet agree on the star list', () => {
   const w = { location: { search: '' }, localStorage: { getItem: () => null } }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../mockups/lightkeeper/stars.js'), 'utf8'), w);

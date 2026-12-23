@@ -295,3 +295,10 @@ ul.big .d2{display:block}
 .card.tight .fit1 .wrap1.wrap1,.card.tight .fit1.stem .wrap1.wrap1,.card.tight .fit1 .fbw.wrap1>*{white-space:normal}.card.tight .fit1 .fbw.wrap1{grid-template-columns:fit-content(42%) auto minmax(0,1fr)}
 .card.tight .fit1 .wrap1.wrap1{white-space:normal}
 @media(max-width:760px){.card.tight .ln{padding-top:8px;padding-bottom:8px}.card.tight .ans{padding-top:10px;padding-bottom:10px}}
+
+/* Feedback: in the top bar on laptops; on phones and narrow windows, in the Menu and as the last line of the page */
+.fbtop .ic{width:22px;height:22px}.fbtop.tight span{display:none}.fbend{display:none;text-align:center;padding:0 16px 20px}
+.l-quietbar #bar .me .fbtop{display:flex!important}     /* a guided lesson clears the bar, but a lesson can need reporting too */
+.nav .fbnav{display:none}
+@media(min-width:1101px){.menu .fbnav{display:none}}
+@media(max-width:1100px){#bar .me .fbtop,.l-quietbar #bar .me .fbtop{display:none!important}body:not(.p-galaxy) .fbend{display:block}}

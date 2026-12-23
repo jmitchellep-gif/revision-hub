@@ -12,6 +12,7 @@
  *   Timing.js    times 30 made-up students at once (with TimingPage.html), for the Sheet's owner only
  *
  * Every save is one or more rows added to the CosmosLog tab. Rows are never changed or removed.
+ * Feedback goes to a tab of its own, where the only thing that changes is the Done column.
  */
 
 var LOG = 'CosmosLog';
@@ -19,6 +20,9 @@ var LOG_HEAD = ['Saved at', 'Event ID', 'Student email', 'Done at', 'What', 'Sta
 var KINDS = ['Star check', 'Exam question', 'Topic review', 'Lab check', 'Diagnostic test', 'Mixed practice'];
 var SKILL_KINDS = ['Skill learn', 'Skill test'];   // core skills: kept apart from the stars, so they never light one
 var SKILL_ID = /^S[1-4]\.[1-9][0-9]?$/;            // S2.6 is a skill point; S26 is a star
+var FEEDBACK = 'Feedback';      // what students send from the Feedback box, one row each. Made by the first one that arrives
+var FEEDBACK_HEAD = ['Saved at', 'Event ID', 'Student email', 'Sent at', 'About', 'Question or page ID', 'Where, in words', 'Reasons', 'What they said', 'Page', 'Screen', 'Done'];
+var FEEDBACK_WHY = { confusing: 'Confusing', wrong: 'Looks wrong', display: 'Not displaying properly' };
 var MAX_EVENTS = 100;
 var LOOK_BACK = 2000;     // rows checked for an event sent twice
 var TEST_DOMAIN = '@example.test';
@@ -149,6 +153,7 @@ function apply_(u, r) {
     if (extra.miss) res.miss = extra.miss;
     if (extra.stop) res.stop = true;
     if (extra.asked) res.asked = extra.asked;
+    if (extra.parts) res.parts = extra.parts;
     u.results.push(res);
   }
 }
@@ -195,23 +200,33 @@ function who_(viewAs) {
      me:<email>     who they are, the settings and their teacher-marked exams, trusted for ME_TIME only.
      last:<email>   the last row saved for them, noted BEFORE the row is written. A copy of the work that doesn't end with it missed something and isn't used.
    The Sheet is always the truth: a missing or doubtful copy means reading it again. keepReady() makes everyone's copies, run by a timer. */
-var FORMAT = '5:';      // put a new number here whenever apply_, empty_ or me_ changes: the hourly timer and the live version can be running different code
+var FORMAT = '6:';      // put a new number here whenever apply_, empty_ or me_ changes: the hourly timer and the live version can be running different code
 var CACHE_TIME = 21600, ME_TIME = 2 * 3600000, CHUNK = 30000;     // characters; Google counts bytes, up to 100 KB each
 
-function cacheGet_(name) {
+function cacheGet_(name) { return cacheGetAll_([name])[name] || null; }
+
+/** Several copies at once: Google answers one long question much faster than many short ones. A missing or damaged copy is left out. */
+function cacheGetAll_(names) {
+  var out = {};
   try {
-    var c = CacheService.getScriptCache(), first = String(c.get(name) || ''), head = first.split(' '), n = Number(head[1]), s = '', keys = [];
-    if (first[0] === '{') return JSON.parse(first);
-    if (!n) return null;
-    for (var i = 0; i < n; i++) keys.push(name + ':' + i);
-    var got = c.getAll(keys);
-    for (i = 0; i < n; i++) {
-      var part = got[keys[i]];
-      if (part == null || part.indexOf(head[0] + ' ') !== 0) return null;      // dropped, or from another copy written at the same moment
-      s += part.slice(head[0].length + 1);
-    }
-    return JSON.parse(s);
-  } catch (e) { return null; }
+    var c = CacheService.getScriptCache(), first = c.getAll(names), keys = [], got;
+    names.forEach(function (n) { var h = String(first[n] || '').split(' '); if (h[0][0] !== '{') for (var i = 0; i < Number(h[1]); i++) keys.push(n + ':' + i); });
+    got = keys.length ? c.getAll(keys) : {};
+    names.forEach(function (n) {
+      var f = String(first[n] || ''), h = f.split(' '), s = '';
+      try {
+        if (f[0] === '{') { out[n] = JSON.parse(f); return; }
+        if (!Number(h[1])) return;
+        for (var i = 0; i < Number(h[1]); i++) {
+          var part = got[n + ':' + i];
+          if (part == null || part.indexOf(h[0] + ' ') !== 0) return;      // dropped, or from another copy written at the same moment
+          s += part.slice(h[0].length + 1);
+        }
+        out[n] = JSON.parse(s);
+      } catch (x) { delete out[n]; }
+    });
+  } catch (e) { Logger.log('Cache not read: ' + e); }
+  return out;
 }
 
 /** The cache entries that hold one copy: one if it fits, or pieces and a list of them (Google keeps about 1,000 entries, so not more than needed). */
@@ -237,8 +252,9 @@ function meCopy_(email) {
 }
 
 /** The copy of a student's work, or null if there isn't one with everything in it. */
-function workCopy_(email) {
-  var kept = cacheGet_(FORMAT + 'work:' + email), like = empty_();
+function workCopy_(email) { return whole_(cacheGet_(FORMAT + 'work:' + email)); }
+function whole_(kept) {
+  var like = empty_();
   return kept && kept.u && Object.keys(like).every(function (k) { return typeof kept.u[k] === typeof like[k]; }) ? kept : null;
 }
 
@@ -289,7 +305,7 @@ function studentLog_(email) {
   if (kept && kept.rows === last) return kept.u;
   if (kept) try {
     u = kept.u;
-    u.results.concat(u.skills).forEach(function (r) { had[r.id] = 1; });
+    u.results.concat(u.skills, u.learned).forEach(function (r) { had[r.id] = 1; });
     sh.getRange(kept.rows + 1, 1, last - kept.rows, LOG_HEAD.length).getValues().forEach(function (r) {
       if (low_(r[2]) !== email) return;
       u.end = String(r[1]);
@@ -374,50 +390,124 @@ function api_save(events, viewAs, key) {
 function save_(events, w) {
   if (w.readOnly) throw new Error('You are looking at a real student, so nothing is saved.');
   if (!Array.isArray(events) || events.length > MAX_EVENTS) throw new Error('Too much to save at once.');
-  var now = Date.now(), rows = [], refused = [];
+  var now = Date.now(), rows = [], refused = [], notes = [];
   events.forEach(function (e) {
+    if (e && e.type === 'feedback') { notes.push(e); return; }
     var row = row_(e, w.student, now);
     if (row) rows.push(row); else refused.push(String(e && e.id));
   });
-  if (rows.length) {
-    var lock = LockService.getScriptLock();
+  if (rows.length) together_(rows);
+  var saved = rows.map(function (r) { return r[1]; });
+  if (notes.length) { var f = saveFeedback_(notes, w.student.email, now); saved = saved.concat(f.saved); refused = refused.concat(f.refused); }
+  return { saved: saved, refused: refused };
+}
+
+/** Text typed by a student: never a formula, and no hidden characters. */
+function typed_(s, max) { s = String(s == null ? '' : s).replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max); return /^[=+\-@']/.test(s) ? "'" + s : s; }
+
+/** Feedback goes in after the student's work, and a fault here never holds that work up: the website keeps the note and tries again at the next sign-in. */
+function saveFeedback_(notes, email, now) {
+  var rows = [], refused = [], ids = function (l) { return l.map(function (r) { return r[1]; }); };
+  notes.forEach(function (e) {
+    var why = (Array.isArray(e.why) ? e.why : []).filter(function (x) { return FEEDBACK_WHY.hasOwnProperty(x); }), text = typed_(e.text, 600), general = e.about === 'general';
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{7,39}$/.test(String(e.id)) || !(Number(e.t) > 0) || !general && e.about !== 'question' && e.about !== 'page' || !text && !why.length) { refused.push(String(e.id)); return; }
+    rows.push([new Date(now), String(e.id), email, new Date(Math.min(Number(e.t), now)), e.about, typed_(e.item, 60), typed_(e.name, 120), why.map(function (x) { return FEEDBACK_WHY[x]; }).join(', '), text, typed_(e.page, 160), typed_(e.screen, 20), '']);
+  });
+  if (!rows.length) return { saved: [], refused: refused };
+  var lock = LockService.getScriptLock();
+  try {
     lock.waitLock(25000);
     try {
-      // nothing in this tab is read before the lock: Google may answer a second read from the first, and two saves would then land on one row
-      var sh = ss_().getSheetByName(LOG), last = sh.getLastRow(), from = Math.max(2, last - LOOK_BACK + 1), have = Object.create(null);
-      var ids = last > 1 && from <= last ? sh.getRange(from, 2, last - from + 1, 2).getValues() : [];
-      // a repeat older than this is still harmless: reading the log skips it
-      ids.forEach(function (r) { have[r[1] + ' ' + r[0]] = 1; });
+      var sh = ss_().getSheetByName(FEEDBACK), all = FEEDBACK_HEAD.length;
+      if (!sh) { sh = ss_().insertSheet(FEEDBACK); sh.getRange(1, 1, 1, all).setValues([FEEDBACK_HEAD]); sh.setFrozenRows(1); }
+      var last = sh.getLastRow(), have = Object.create(null);
+      (last > 1 ? sh.getRange(2, 2, last - 1, 2).getValues() : []).forEach(function (r) { have[r[1] + ' ' + r[0]] = 1; });
       var add = rows.filter(function (r) { var k = r[2] + ' ' + r[1]; if (have[k]) return false; have[k] = 1; return true; });
       if (add.length) {
-        room_(sh, last + add.length);
-        var end = add[add.length - 1][1], noted = noteLast_(w.student.email, end);      // first, so a copy that misses these rows is never trusted
-        sh.getRange(last + 1, 1, add.length, LOG_HEAD.length).setValues(add);
+        var max = sh.getMaxRows(); if (last + add.length > max) sh.insertRowsAfter(max, last + add.length - max + 200);
+        sh.getRange(last + 1, 5, add.length, 7).setNumberFormat('@');
+        sh.getRange(last + 1, 1, add.length, all).setValues(add);
         SpreadsheetApp.flush();
-        if (!noted) noteLast_(w.student.email, end);
-        try { addToCopy_(w.student.email, add, last, from, ids); } catch (x) { Logger.log('Copy not updated: ' + x); }      // the rows are in the Sheet: that is what counts
       }
-    } finally {
-      lock.releaseLock();
-    }
+    } finally { lock.releaseLock(); }
+  } catch (x) { Logger.log('Feedback not saved: ' + x); return { saved: [], refused: refused.concat(ids(rows)) }; }
+  return { saved: ids(rows), refused: refused };
+}
+
+/* Only one save can write to the Sheet at a time, and each takes most of a second. When a class finishes together, saves are
+   therefore written in groups: each leaves its rows in a slot in the cache, and whoever gets the lock writes everything it finds there and
+   notes which saves are done. The others see their note and stop waiting. The cache is only a shortcut: a save says "saved" only
+   after its rows are in the Sheet, and one whose slot was lost or taken writes its own rows when its turn comes. */
+var SLOTS = 200, SLOT = FORMAT + 'slot:', DONE = FORMAT + 'done:';
+
+function together_(rows) {
+  var lock = LockService.getScriptLock(), me = Utilities.getUuid(), until = Date.now() + 25000;
+  var mine = { id: me, rows: rows }, note = JSON.stringify({ id: me, rows: rows.map(function (r) { return r.map(function (x) { return x instanceof Date ? { ms: x.getTime() } : x; }); }) });
+  try { if (note.length < CHUNK) CacheService.getScriptCache().put(SLOT + Math.floor(Math.random() * SLOTS), note, 60); } catch (e) { Logger.log('No slot: ' + e); }
+  function done() { try { return !!CacheService.getScriptCache().get(DONE + me); } catch (e) { return false; } }
+  function turn() { try { return lock.tryLock(1500); } catch (e) { Logger.log('Lock not answered: ' + e); Utilities.sleep(300); return false; } }
+  while (!turn()) {
+    if (done()) return;
+    if (Date.now() > until) throw new Error('Google is busy. Your work will be saved in a moment.');
   }
-  return { saved: rows.map(function (r) { return r[1]; }), refused: refused };
+  try {
+    if (done()) return;
+    var n = rows.length, others = waiting_(me).filter(function (s) { n += s.rows.length; return n <= LOOK_BACK / 2; });      // a repeat must stay within the look back
+    try { write_([mine].concat(others)); } catch (e) { if (!others.length) throw e; Logger.log('Group not written: ' + e); write_([mine]); }      // someone else's rows never stop this save
+  } finally { lock.releaseLock(); }
 }
 
-function noteLast_(email, id) {
-  try { CacheService.getScriptCache().put(FORMAT + 'last:' + email, id, CACHE_TIME); return true; } catch (e) { Logger.log('Last row not noted: ' + e); return false; }      // saving comes first
+/** The other saves waiting in the slots, taken out of them. One that is taken out but not written still has its own turn. */
+function waiting_(me) {
+  try {
+    var c = CacheService.getScriptCache(), keys = [], out = [], got;
+    for (var i = 0; i < SLOTS; i++) keys.push(SLOT + i);
+    got = c.getAll(keys); keys = Object.keys(got); if (!keys.length) return out;
+    c.removeAll(keys);
+    keys.forEach(function (k) { var x = JSON.parse(got[k]); if (x.id !== me) out.push({ id: x.id, rows: x.rows.map(function (r) { return r.map(function (v) { return v && v.ms ? new Date(v.ms) : v; }); }) }); });
+    return out;
+  } catch (e) { Logger.log('Slots not read: ' + e); return []; }
 }
 
-/** Add the rows just saved to the student's copy, or drop a copy that isn't complete: the next sign-in makes it again. ids: the log's [event id, email] from row `from` to row `last`, before these rows. */
-function addToCopy_(email, add, last, from, ids) {
-  var kept = workCopy_(email), had = Object.create(null);
-  CacheService.getScriptCache().remove(FORMAT + 'work:' + email);      // if anything below stops, no old copy is left
-  if (!kept || ids.some(function (r, i) { return from + i > kept.rows && low_(r[1]) === email; })) return;      // it missed a row
-  if (kept.rows < from - 1 && kept.rows < last || kept.rows > last || kept.rows >= from && String(ids[kept.rows - from][0]) !== kept.end) return;      // too old to tell, or the log was changed by hand
-  kept.u.results.concat(kept.u.skills).forEach(function (r) { had[r.id] = 1; });
-  add.forEach(function (r) { if (!had[r[1]]) apply_(kept.u, r); });
-  kept.u.end = kept.end = add[add.length - 1][1]; kept.rows = last + add.length;
-  cachePut_(FORMAT + 'work:' + email, kept);
+/** Write the rows of some saves in one go. Only with the lock: nothing in this tab is read before it, because Google may answer a second read from the first, and two saves would then land on one row. */
+function write_(saves) {
+  var sh = ss_().getSheetByName(LOG), last = sh.getLastRow(), from = Math.max(2, last - LOOK_BACK + 1), have = Object.create(null), add = [], by = {}, notes = {}, ends = {};
+  var ids = last > 1 && from <= last ? sh.getRange(from, 2, last - from + 1, 2).getValues() : [];
+  ids.forEach(function (r) { have[r[1] + ' ' + r[0]] = 1; });      // a repeat older than this is still harmless: reading the log skips it
+  saves.forEach(function (s) {
+    notes[DONE + s.id] = '1';
+    s.rows.forEach(function (r) { var k = r[2] + ' ' + r[1]; if (have[k]) return; have[k] = 1; add.push(r); (by[r[2]] = by[r[2]] || []).push(r); ends[FORMAT + 'last:' + r[2]] = r[1]; });
+  });
+  if (add.length) {
+    room_(sh, last + add.length);
+    var noted = noteLast_(ends), names = Object.keys(by).map(function (e) { return FORMAT + 'work:' + e; }), had = cacheGetAll_(names);
+    try { CacheService.getScriptCache().removeAll(names); } catch (x) { Logger.log('Copies not removed: ' + x); }      // both before the rows go in, so a copy that misses them is never trusted, whatever stops after that
+    sh.getRange(last + 1, 1, add.length, LOG_HEAD.length).setValues(add);
+    SpreadsheetApp.flush();
+    if (!noted) noteLast_(ends);
+    try { addToCopies_(by, had, last, from, ids, add); } catch (x) { Logger.log('Copies not updated: ' + x); }      // the rows are in the Sheet: that is what counts
+  }
+  if (saves.length > 1) try { CacheService.getScriptCache().putAll(notes, 120); } catch (x) { Logger.log('Notes not left: ' + x); }      // they then write again, and the look back above skips the repeats
+}
+
+function noteLast_(ends) {
+  try { CacheService.getScriptCache().putAll(ends, CACHE_TIME); return true; } catch (e) { Logger.log('Last rows not noted: ' + e); return false; }      // saving comes first
+}
+
+/** Put back each student's copy with the rows just written, or leave it out if it isn't complete: the next sign-in makes it again. by: email -> new rows; had: the copies as they were; ids: the log's [event id, email] from row `from` to row `last`, before these rows; add: every new row. */
+function addToCopies_(by, had, last, from, ids, add) {
+  var who = Object.keys(by), all = {}, latest = {};
+  ids.forEach(function (r, i) { latest[low_(r[1])] = from + i; });
+  who.forEach(function (email) {
+    var kept = whole_(had[FORMAT + 'work:' + email]), seen = Object.create(null);
+    if (!kept || latest[email] > kept.rows) return;      // it missed a row
+    if (kept.rows < from - 1 && kept.rows < last || kept.rows > last || kept.rows >= from && String(ids[kept.rows - from][0]) !== kept.end) return;      // too old to tell, or the log was changed by hand
+    kept.u.results.concat(kept.u.skills, kept.u.learned).forEach(function (r) { seen[r.id] = 1; });
+    by[email].forEach(function (r) { if (!seen[r[1]]) apply_(kept.u, r); });
+    kept.u.end = by[email][by[email].length - 1][1]; kept.end = add[add.length - 1][1]; kept.rows = last + add.length;
+    pieces_(FORMAT + 'work:' + email, kept, all);
+  });
+  if (Object.keys(all).length) CacheService.getScriptCache().putAll(all, CACHE_TIME);
 }
 
 /** A new tab has 1,000 rows: add more before they run out. */
@@ -436,6 +526,12 @@ function plainText_(sh) {
 function asked_(l) {
   return (Array.isArray(l) ? l : []).slice(0, 40).filter(function (a) { return Array.isArray(a) && /^[A-Za-z0-9][A-Za-z0-9 ._()#-]{0,39}$/.test(String(a[0])); })
     .map(function (a) { return [String(a[0]), a[1] ? 1 : 0]; });
+}
+
+/** The exam parts inside a paper's row: [part id, marks, out of], so its marks can count towards the core skills each part tests. */
+function parts_(l) {
+  return (Array.isArray(l) ? l : []).slice(0, 40).filter(function (a) { return Array.isArray(a) && /^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(String(a[0])) && a[2] > 0 && a[2] <= 30 && a[1] >= 0 && a[1] <= a[2]; })
+    .map(function (a) { return [String(a[0]), Number(a[1]), Number(a[2])]; });
 }
 
 /** Check one event and turn it into a log row, or null if it isn't something the website could have sent. */
@@ -499,6 +595,8 @@ function row_(e, student, now) {
     if (e.stop === true) more.stop = true;
     var asked = asked_(e.asked);
     if (asked.length) more.asked = asked;
+    var parts = parts_(e.parts);
+    if (parts.length) more.parts = parts;
     row[4] = e.kind; row[5] = star.id; row[7] = part; row[8] = got; row[9] = of;
     row[10] = e.auto === false || e.kind === 'Topic review' && e.auto !== true ? 'student' : 'site';
     row[12] = Object.keys(more).length ? JSON.stringify(more) : '';
@@ -520,6 +618,30 @@ function api_class(cls) {
   var w = who_(null);
   if (!w.teacher) throw new Error('This page is for teachers.');
   return classView_(w, cls);
+}
+
+/** What students have sent from the Feedback box, newest first. Rows for a student who has left still show, by their address. */
+function api_feedback() {
+  var w = who_(null);
+  if (!w.teacher) throw new Error('This page is for teachers.');
+  var names = {}; students_(w.cfg).forEach(function (s) { names[s.email] = s.name; });
+  return readTab_(FEEDBACK).filter(function (r) { return r['Event ID']; }).map(function (r) {
+    var mail = low_(r['Student email']);
+    return { id: String(r['Event ID']), who: names[mail] || mail, t: ms_(r['Sent at']) || 0, about: String(r.About), item: String(r['Question or page ID']), name: String(r['Where, in words']), why: String(r.Reasons), text: String(r['What they said']), page: String(r.Page), screen: String(r.Screen), done: !!r.Done };
+  }).reverse();
+}
+
+/** Mark some feedback as done, or not done after all. Nothing is removed. */
+function api_feedbackDone(ids, done) {
+  if (!who_(null).teacher) throw new Error('This page is for teachers.');
+  var want = Object.create(null); (Array.isArray(ids) ? ids : []).forEach(function (i) { want[i] = 1; });
+  var lock = LockService.getScriptLock(); lock.waitLock(25000);
+  try {
+    var sh = ss_().getSheetByName(FEEDBACK), last = sh ? sh.getLastRow() : 0; if (last < 2) return;
+    var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0], at = head.indexOf('Event ID') + 1, col = head.indexOf('Done') + 1;      // the teacher may have moved or added columns
+    if (!at || !col) throw new Error('The Feedback tab needs its Event ID and Done headings.');
+    sh.getRange(2, at, last - 1, 1).getValues().forEach(function (r, i) { if (want[r[0]]) sh.getRange(i + 2, col).setValues([[done ? new Date() : '']]); });
+  } finally { lock.releaseLock(); }
 }
 
 function classView_(w, cls) {

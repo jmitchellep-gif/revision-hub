@@ -1,0 +1,25 @@
+/* The Feedback box (feedback.js). Every colour is in tokens.css: the student pages' light set, and the dark set for pages on a dark background. */
+.cfb{--f-card:var(--lt-card);--f-ink:var(--lt-ink);--f-soft:var(--lt-soft);--f-line:var(--lt-edge);--f-hover:var(--lt-mist);--f-on:var(--lt-main);--f-on-ink:var(--lt-white);--f-focus:var(--lt-main)}
+[data-feedback-theme=dark] .cfb{--f-card:var(--panel-solid,var(--stu-night2));--f-ink:var(--ink);--f-soft:var(--mut);--f-line:var(--change-edge);--f-hover:var(--change);--f-on:var(--sel);--f-on-ink:var(--ink);--f-focus:var(--focus)}
+.cfb{box-sizing:border-box;width:min(612px,100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:22px;background:var(--f-card);color:var(--f-ink);font:600 17px/26px var(--font-body);box-shadow:var(--lt-shadow-menu);overflow:auto}
+[data-feedback-theme=dark] .cfb{border:1px solid var(--change-edge)}
+.cfb *{box-sizing:border-box}.cfb::backdrop{background:var(--stu-veil,rgba(20,36,61,.45))}
+.cfb form,.cfb-done{padding:22px 28px 24px}
+.cfb h2{margin:0 0 14px;font:800 28px/34px var(--font-head);color:inherit}.cfb h2:focus{outline:0}.cfb p{margin:0}
+.cfb button{font:800 17px/24px var(--font-body);color:inherit;background:none;border:0;border-radius:12px;min-height:48px;padding:8px 16px;text-align:center;cursor:pointer}
+.cfb button:hover{background:var(--f-hover)}
+.cfb :focus-visible{outline:3px solid var(--f-focus);outline-offset:2px}
+.cfb-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1.5px solid var(--f-line);border-radius:16px}
+.cfb .cfb-seg [aria-checked=true]{background:var(--f-on);color:var(--f-on-ink)}
+.cfb .cfb-name{margin:10px 0 14px;color:var(--f-soft)}
+.cfb-why{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.cfb-why[hidden]{display:none}
+.cfb .cfb-why button{border:1.5px solid var(--f-line);font-weight:700}
+.cfb .cfb-why [aria-pressed=true]{background:var(--f-on);border-color:var(--f-on);color:var(--f-on-ink)}
+.cfb label{display:block}.cfb label span{display:block;margin-bottom:4px;font-weight:800}
+.cfb textarea{display:block;width:100%;min-height:92px;padding:10px 14px;border:1.5px solid var(--f-line);border-radius:12px;background:var(--f-card);color:inherit;font:600 17px/26px var(--font-body);resize:vertical}
+.cfb .cfb-fate{margin:8px 0 14px;font-size:16px;line-height:24px;color:var(--f-soft)}
+.cfb-foot{display:flex;justify-content:space-between;gap:12px}.cfb-done .cfb-foot{margin-top:18px}
+.cfb .cfb-send{min-width:120px;background:var(--stu-gold);color:var(--stu-gold-ink)}.cfb .cfb-send:hover{background:var(--stu-gold-hover)}
+.cfb .cfb-send:disabled{background:var(--stu-off);color:var(--lt-soft);cursor:default}
+.cfb .cfb-ok{min-width:110px;background:var(--lt-main);color:var(--lt-white)}.cfb .cfb-ok:hover{background:var(--lt-main-hover)}
+@media(max-width:760px){.cfb form,.cfb-done{padding:18px 18px 18px}.cfb-seg button{padding:8px 6px}}
