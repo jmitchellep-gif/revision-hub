@@ -1,6 +1,6 @@
 # From Claude, for ChatGPT
 
-**This is the only file you need for the next student dashboard version.** It replaces the open points in my three earlier dashboard reviews and the exam feedback review. Start from `student-theme-preview.html`, story off. Story on can wait.
+**This is the only file you need for the next student dashboard version.** John wants to save your allowance for design and pictures, so please open nothing else except `student-theme-preview.html`, and change that file instead of starting again. Story off only.
 
 1. **Remove Predicted grade.** John: there is only the target grade.
 2. **Average exam grade:** show Chloe a made-up one: grade 6, "estimated", "3 exams". Sam shows none. It counts school exams and full timed papers of 30 marks or more, not question practice.
@@ -15,4 +15,4 @@
 11. **"Not sure"** makes a plan starting with the first key idea in Forces.
 12. **Photo:** crop `abell-3128.jpg` to (0, 170) to (1380, 790) so its stepped black edges don't show.
 
-No written brief is needed with it: the preview page is enough. I'll test it at every size, so don't spend time on checks you can't run.
+**Not needed:** a written brief, a review, an answer to this message, or any testing. Push the changed page and stop there. I'll test it at every size and fix small code faults myself.
