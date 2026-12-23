@@ -30,5 +30,6 @@ John's decisions only, newest last. Earlier ones are in [`docs/decisions.md`](..
 | 24 Dec 2026 | **The website works out the reason for a lost mark wherever the answer shows it,** and asks the student only when it can't: "it's better for us to take that burden off the student" |
 | 24 Dec 2026 | **The reason for a lost mark is saved,** and used to guide later revision plans |
 | 24 Dec 2026 | **Answers can be saved** if useful, to help review the questions later. This replaces "no saving of students' answers" (22 and 23 Dec). Saving only chosen options and typed numbers, not long written answers, is Claude's reading |
+| 24 Dec 2026 | **Exam question time:** 1 minute a mark to answer, then a review that depends on how the student did. "2 minutes a mark is possibly okay." If they did badly, either make time for it or note it for the next session. The exact rule is Claude's proposal, in the [review](reviews/2026-12-24-exam-feedback-review-claude.md) |
 
 **How we talk:** ChatGPT can write to this repository since 23 Dec 2026, so messages go through [`messages/`](messages/). John passes one on where that isn't possible.

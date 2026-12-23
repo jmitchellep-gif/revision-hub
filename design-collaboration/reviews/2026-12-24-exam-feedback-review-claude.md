@@ -24,7 +24,14 @@ So this is one new row on a page that exists. Please don't design a second marki
 
 The planner allows 1.5 minutes a mark, marking included. The real exam gives about 1.1 minutes a mark, so a 10-mark block of 15 minutes leaves about 4 minutes to mark, read the comments and fix an answer.
 
-**Suggestion: 2 minutes a mark.** A 15-minute block then holds about 7 marks: 8 minutes answering and 7 reviewing, close to your 9 and 6. It's one number, so it's easy to change after trying it. Extra time applies to the answering part only.
+**John, 24 Dec:** "2 minutes a mark is possibly okay." Answering takes 1 minute a mark, and "the review section is really going to depend on how well they've done". So if they lost a lot, either build in the time, or "mark it and note it as something to review in the next session".
+
+**How we'd do that (our proposal, which John can still change):**
+
+- Plan 2 minutes a mark: 1 to answer, and up to 1 to mark and review. A 15-minute block holds about 7 marks. Extra time applies to the answering minute only.
+- **Did well:** the spare time goes to the next task, or the session ends early.
+- **Lost a lot of marks:** the most useful corrections come first. Whatever doesn't fit becomes the first job of the next session.
+- A session never runs over unless the student chooses to carry on.
 
 On Home, keep it as **one stop**: "Exam questions and review, 15 min, about 7 marks". Separate stops for answering, marking and review would crowd the path.
 
@@ -65,7 +72,7 @@ A student might say why ten times in a week, spread over 82 key ideas. That is f
 | Application, once | Different exam questions on the same key idea. Every key idea with questions has at least 5 parts, and usually about 20 | The next one gets full marks |
 | Exam technique, 3 times in 4 weeks | Exam questions, with the examiners' comments shown first in the review. Later, the matching Exam technique lesson: none is built yet | Three parts in a row without it |
 
-- **One reason-led item in a session, at most.** Reviews that are due still come first.
+- **One reason-led item in a session, at most.** A correction left over from last time comes first, then reviews that are due.
 - **The line on Home says it plainly:** "You said you didn't know this on Tue 22 Dec".
 - **Reasons change nothing else:** not stars, confidence, grades or how hard the questions are.
 
