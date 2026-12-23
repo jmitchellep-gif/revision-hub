@@ -554,7 +554,7 @@ function bItemHTML(b, k, lock){
 }
 function timerBar(){
   var b = RV.paused ? '<button class="btn main" data-resume>Resume</button>' : '<button class="btn" data-pause title="Pause the timer" aria-label="Pause">' + ic("pause") + '<span class="w">Pause</span></button>';
-  return '<div class="timer" id="timer"><span class="lab">' + esc(RV.kind === "paper" ? RV.title : "Topic review: " + TOPIC) + '</span>' +
+  return '<div class="timer" id="timer"><span class="lab">' + esc(RV.kind === "paper" ? RV.title : "Topic review") + '</span>' +
     (RV.off ? '<span class="clock off">Timer off</span><button class="btn" data-toff>Timer on</button>'
             : '<span class="clock" id="clock"></span>' + b + '<button class="btn" data-toff title="Turn the timer off" aria-label="Timer off">' + ic("clock") + '<span class="w">Timer off</span></button>') +
     '<button class="btn done" data-submit>Submit</button></div>';
@@ -574,7 +574,7 @@ function tick(){
   if (!RV || RV.submitted) return;
   var left = leftSecs(), c = $("#clock");
   if (left <= 0 && !RV.over){ readReview(); RV.over = true; RV.inTime = answeredNow(); }
-  if (c){ c.textContent = left > 0 ? fmt(left) + " left" : "Time's up · " + fmt(-left) + "\u00a0over"; c.classList.toggle("up", left <= 0); }
+  if (c){ c.textContent = left > 0 ? fmt(left) + " left" : "Time's up +" + fmt(-left); c.classList.toggle("up", left <= 0); }
   clearTimeout(RV.timer); if (!RV.paused) RV.timer = setTimeout(tick, 500);
 }
 // which answers have something in them: at time-up this marks the later ones as given after time
@@ -625,7 +625,7 @@ function renderReviewResults(){
 function timeLine(){
   var t = "Took " + fmt(RV.took) + " of " + fmt(reviewSecs()), x = [];
   if (RV.everOff) x.push("timer off for part of it"); else if (RV.everPaused) x.push("paused");
-  if (RV.over) x.push(RV.took > reviewSecs() ? fmt(RV.took - reviewSecs()) + " over time" : "over time");
+  if (RV.over && !RV.everOff) x.push(RV.took > reviewSecs() ? fmt(RV.took - reviewSecs()) + " over time" : "over time");
   return t + (x.length ? " · " + x.join(" · ") : "");
 }
 function reviewClick(e){
@@ -685,7 +685,7 @@ function renderPaperIntro(){
   if (!RV || RV.submitted) RV = RVS.paper = buildPaper();
   var x = extraTime();
   $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + RV.qs.length + ' whole questions from past papers · timed</div></div></div>' +
-    '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.qs.length + '</b><span>exam questions</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div><div class="stat"><b>' + fmt(reviewSecs()) + '</b><span>minutes' + (x ? ', with your extra time' : '') + '</span></div></div>' +
+    '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.qs.length + '</b><span>exam questions</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div><div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes' + (x ? ', with your extra time' : '') + '</span></div></div>' +
     '<p>One minute per mark, like the real exam. The timer is what exam conditions mean; you can pause it or turn it off. You mark the written answers yourself afterwards, with no clock.</p>' +
     '<p>A paper of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>' +
     xtLabel(x) + '<div class="acts"><button class="btn main" data-start>Start the paper</button></div></section>';
@@ -705,12 +705,12 @@ function gradeWhy(){
   return '<div class="gwhy"><p>Your percentage is compared with the lowest percentage for each grade in Pearson\'s published grade boundaries, averaged over ' + g.series.length + ' exam series (' + esc(g.series[0]) + ' to ' + esc(g.series[g.series.length - 1]) + ').' +
     (dsa ? ' Double Award grades come from the biology, chemistry and physics papers together, so this is the grade you would get if your other two sciences went the same way.' : ' A real grade comes from both papers, 1P and 2P, and from where Pearson sets the boundaries that year.') +
     ' Questions picked from different papers are not one real paper, so treat the grade as a guide.</p>' +
-    '<table class="gtab"><thead><tr><th>Grade</th>' + g.grades.map(function(x){ return '<th>' + esc(x) + '</th>'; }).join("") + '</tr></thead><tbody><tr><th>From</th>' + g.pct.map(function(x){ return '<td>' + Math.round(x) + '%</td>'; }).join("") + '</tr></tbody></table></div>';
+    '<ul class="gtab" aria-label="Lowest percentage for each grade">' + g.grades.map(function(x, i){ return '<li><b>' + esc(x) + '</b><span>from ' + Math.round(g.pct[i]) + '%</span></li>'; }).join("") + '</ul></div>';
 }
 function renderPaperResults(got, of, open){
   var pc = of ? Math.round(100 * got / of) : 0, sm = selfMarked(), flags = [];
   if (RV.everOff) flags.push("Untimed"); else if (RV.everPaused) flags.push("Paused");
-  if (RV.over) flags.push("Over time");
+  if (RV.over && !RV.everOff) flags.push("Over time");
   var gr = open ? '' : gradeFor(100 * got / of);
   var gbox = open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
     : '<div class="stat grade"><b>' + esc(gr) + '</b><span>estimated grade' + (flags.length ? ' · ' + flags.join(" · ") : '') + (sm ? ' · you marked ' + sm + ' of ' + RV.B.length + ' parts yourself' : '') + '</span></div>';
