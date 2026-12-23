@@ -3,9 +3,11 @@
    whole questions, leaving out only a part listed in skip; every part must be ready on the website (pictures checked, nothing drawn on paper); never an embargoed series; no question may answer or repeat another on the same paper.
    Small on purpose: other pages load it to list papers. marks is checked against the parts by the paper page. */
 window.COSMOS_PAPERS = [
-  {id: "RAD-1", topic: 7, slug: "radioactivity", name: "Radioactivity paper", marks: 33, url: "topic/radioactivity.html#paper", route: "both",
-   qs: ["IG-PH-1P-2206-Q2", "IG-PH-1P-1906-Q3", "IG-PH-1P-2506-Q9", "IG-PH-1P-2411-Q4", "IG-PH-1P-2101-R-Q10"],
-   // left out, because each would answer another part or can't be marked fairly by typing: 2206 Q2(f) and 2506 Q9(c)(ii) ask for
-   // or print the unit of activity, which 2411 Q4(a) asks for; 2101-R Q10(c) prints "72 kBq"; 2411 Q4(c)(ii) gives a mark for lines drawn on the graph
-   skip: ["IG-PH-1P-2206-Q2f", "IG-PH-1P-2506-Q9cii", "IG-PH-1P-2101-R-Q10c", "IG-PH-1P-2411-Q4cii"]}
+  {id: "RAD-1", topic: 7, slug: "radioactivity", name: "Radioactivity paper", marks: 34, url: "topic/radioactivity.html#paper", route: "both",
+   qs: ["IG-PH-1P-2406-Q2", "IG-PH-1P-2206-Q5", "IG-PH-1P-2001-R-Q9", "IG-PH-1P-2411-Q4", "IG-PH-1P-2301-R-Q5"],
+   // mix of marks matched to the topic's released questions (node tools/topic/paper-mix.js prints both)
+   // left out, because each would repeat or answer another part or can't be marked fairly by typing: 2406 Q2(e) and 2301-R Q5(c)
+   // repeat 2001-R Q9(b)(ii)'s half-life calculation; 2001-R Q9(b)(i) asks the half-life definition 2411 Q4(c)(i) asks;
+   // 2411 Q4(c)(ii) gives a mark for lines drawn on the graph
+   skip: ["IG-PH-1P-2406-Q2e", "IG-PH-1P-2301-R-Q5c", "IG-PH-1P-2001-R-Q9bi", "IG-PH-1P-2411-Q4cii"]}
 ];
