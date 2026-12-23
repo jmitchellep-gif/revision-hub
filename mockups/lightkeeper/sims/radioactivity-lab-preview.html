@@ -7100,7 +7100,7 @@ SIMS.push({
   overlay(){ if(this.wk) return null; const g = this.G(), fis = this.view === 'fis', dis = this.wk ? ' disabled' : '';
     const top = fis
       ? `<div class="fsrow fsn"><span class="oh">Neutrons</span><span class="fstiles">${tilesHTML('nf', [{v:'slow', label:'Slow'}, {v:'fast', label:'Fast'}], this.fast ? 'fast' : 'slow')}</span><span></span></div>`
-      : `<div class="fsrow"><span class="oh">Temperature <b id="val-sp">${this.spLabel()}</b></span><input type="range" class="big" data-k="sp" min="0" max="100" step="1" value="${this.sp}" style="--p:${this.sp}%;--fill:${C.orange}" aria-label="Temperature"><span class="oh" id="fvT">${fmt(fvT(this.sp))} million °C</span></div>`;
+      : `<div class="fsrow"><span class="oh">Temperature</span><input type="range" class="big" data-k="sp" min="0" max="100" step="1" value="${this.sp}" style="--p:${this.sp}%;--fill:${C.orange}" aria-label="Temperature"><span class="oh" id="fvT">${fmt(fvT(this.sp))} million °C</span></div>`;
     const zoom = fis && app.mode !== 'check' && !(app.mode === 'learn' && lrnBusy() && !(curStep() && curStep().walk)) ? `<button class="btn sm" data-act="walk">${ic('zoom')}Zoom</button>` : '';
     const press = fis ? '' : `<span class="oh">Pressure</span><span class="fstiles">${tilesHTML('beam', [{v:'thin', label:'Low'}, {v:'dense', label:'High'}], this.dense ? 'dense' : 'thin')}</span>`;
     return {boxes:[
@@ -7148,7 +7148,6 @@ SIMS.push({
     ctx.save(); rr(wx, wy, ww, wh, 28); ctx.clip();
     ctx.strokeStyle = rgba(C.sky, .07); ctx.lineWidth = 1; for(let k = 1; k < 7; k++){ const yy = wy + wh*k/7; ctx.beginPath(); ctx.moveTo(wx, yy); ctx.bezierCurveTo(wx + ww*.3, yy + (yy - cy)*.25, wx + ww*.7, yy + (yy - cy)*.25, wx + ww, yy); ctx.stroke(); }
     ctx.strokeStyle = rgba(C.sky, .28); ctx.setLineDash([8, 10]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(wx, cy); ctx.lineTo(wx + ww, cy); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = 'rgba(255,255,255,.035)'; for(const [a, b] of [[.08, .2], [.26, .31], [.62, .72]]){ ctx.beginPath(); ctx.moveTo(wx + ww*a, wy); ctx.lineTo(wx + ww*b, wy); ctx.lineTo(wx + ww*b - wh*.5, wy + wh); ctx.lineTo(wx + ww*a - wh*.5, wy + wh); ctx.closePath(); ctx.fill(); }
     ctx.restore();
     // the steel rim of the porthole, with bolts
     ctx.save(); ctx.lineWidth = 12; const rg = ctx.createLinearGradient(0, wy, 0, wy + wh); rg.addColorStop(0, '#d6e0e4'); rg.addColorStop(.5, '#7d9099'); rg.addColorStop(1, '#4e5d63'); ctx.strokeStyle = rg; rr(wx, wy, ww, wh, 28); ctx.stroke();
@@ -8580,6 +8579,7 @@ for(const sim in COMIC){ const d = BEY[sim]; if(!d) continue; const old = d.page
 <script src="radioactivity/v41/questions.js"></script>
 <script src="radioactivity/v40/eight.js"></script>
 <script src="radioactivity/v41/pictures.js"></script>
+<script src="radioactivity/v41/question-pictures.js"></script>
 <script>
 "use strict";
 /* ----- start ----- */
