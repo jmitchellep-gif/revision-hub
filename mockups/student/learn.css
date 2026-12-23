@@ -547,3 +547,14 @@ dialog.lrn:has(.l-body:not(.l-eq)){width:min(860px,calc(100vw - 24px))}
  .lt-open .lrn .l-nf{padding:14px}.lt-open .lrn .l-eqs{font-size:17px;gap:6px 10px}.lt-open .lrn .l-eqs .l-nu{font-size:22px!important}
  .lt-open .lrn .l-cmp label.l-pt{padding-block:5px}
 }
+/* a star with a lot to say (l-lots): two columns, so nothing scrolls on a laptop */
+@media(min-width:1081px){
+ .lrn .l-txt.l-lots{max-width:none}.lrn .l-txt.l-lots>div,.lrn .l-nbox .l-lots>div,.lrn .l-nts.l-lots>div{columns:2;column-gap:36px}
+ .lrn .l-lots p{break-inside:avoid}dialog.lrn:has(.l-body.l-lots){width:min(1040px,calc(100vw - 24px))}
+ .lrn .l-cmp.l-lots{grid-template-columns:minmax(0,1fr) minmax(0,3.8fr)}.lrn .l-cmp.l-lots.l-solo{max-width:none}
+ .lrn .l-cmp.l-lots .l-three{columns:2;column-gap:28px}.lrn .l-cmp.l-lots .l-three>div{break-inside:avoid}
+ .lrn .l-cmp.l-lots .l-three>div{grid-template-columns:112px minmax(0,1fr);padding-block:0}.lrn .l-cmp.l-lots .l-grp{font-size:18px}
+}
+@media(min-width:1081px) and (max-height:695px){.lrn .l-cmp.l-lots label.l-pt{min-height:27px;padding-block:0;line-height:1.25}}
+@media(min-width:1081px) and (max-height:770px){.lrn .l-cmp.l-lots label.l-pt{font-size:16px;gap:8px}}
+.lrn .l-nts.l-lots{display:block}.lrn .l-nts .l-ms1{margin:0 0 12px}

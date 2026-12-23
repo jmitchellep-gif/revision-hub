@@ -12,11 +12,11 @@ const NOTES=[
  '<b>Isotopes</b> of an element have the same number of protons but a different number of neutrons. Carbon-12 has 6 neutrons and carbon-14 has 8, because 14 − 6 = 8.',
  `A <b>symbol</b> has the mass number at the top and the atomic number at the bottom.<span class="l-line">${nu(14,6,'C')}</span>`],
 ['Unstable nuclei give out ionising radiation: it removes electrons from atoms, turning them into ions. Some nuclei give out neutrons.',
+ 'Decay is <b>random</b>: it is not possible to know when a nucleus will decay.',
  '<b>Alpha</b> is 2 protons and 2 neutrons, the same as a helium nucleus. It is the most ionising of the three, so it loses its energy quickly. A sheet of paper, skin or a few cm of air stops it.',
  '<b>Beta</b> is a fast-moving electron from the nucleus. It is moderately ionising. A few mm of aluminium stops it.',
  '<b>Gamma</b> is a high-frequency electromagnetic wave. It is the least ionising and very penetrating. Thick lead or concrete reduces it, but does not stop it all.',
  '<b>To find the type</b>, measure the count rate with no absorber, then with paper, aluminium and lead in turn.',
- 'Decay is <b>random</b>: it is not possible to know when a nucleus will decay.',
  'A <b>Geiger-Müller tube</b> or <b>photographic film</b> detects ionising radiation. Film goes darker.',
  '<b>Background radiation</b> is around us all the time. It comes from radon gas, rocks and buildings, food and drink, cosmic rays from space, and medical uses such as X-rays.',
  'To <b>correct</b> for it, measure the count rate with no source there, then subtract it from every reading.'],
@@ -122,5 +122,5 @@ const DECAYS=[
  [['Strontium','Sr',90,38,'Y'],['Iodine','I',131,53,'Xe'],['Caesium','Cs',137,55,'Ba'],['Cobalt','Co',60,27,'Ni'],['Sodium','Na',24,11,'Mg'],['Phosphorus','P',32,15,'S']],
  [['Uranium','U',238,92,'Rn',222,86],['Thorium','Th',232,90,'Pb',208,82],['Uranium','U',235,92,'Ac',227,89],['Radium','Ra',226,88,'Bi',210,83],['Radium','Ra',226,88,'Pb',206,82],['Thorium','Th',232,90,'Bi',212,83]]];
 const FIRST=[['Radium','Ra',226,88,'Rn'],['Carbon','C',14,6,'N'],['Uranium','U',238,92,'Ra',226,88]];
-(window.COSMOS_NOTES=window.COSMOS_NOTES||{})[7]={art:'img/nucleus.webp',ready:['S51','S52','S53','S55','S56','S57','S58','S59'],calc:{S53:'equations',S55:'halflife'},notes:NOTES,map:MAP,points:PTS,cards:CARDS,long:LONG,beside:{2:`<div class="l-nf">${EQS}</div>`},sums:{halflife:{examples:EXS,pool:POOL},equations:{examples:FIRST,pool:DECAYS}}};
+(window.COSMOS_NOTES=window.COSMOS_NOTES||{})[7]={art:'img/nucleus.webp',left:4,thirds:[0,2,5],ready:['S51','S52','S53','S55','S56','S57','S58','S59'],calc:{S53:'equations',S55:'halflife'},notes:NOTES,map:MAP,points:PTS,cards:CARDS,long:LONG,beside:{2:`<div class="l-nf">${EQS}</div>`},sums:{halflife:{examples:EXS,pool:POOL},equations:{examples:FIRST,pool:DECAYS}}};
 }

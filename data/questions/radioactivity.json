@@ -3269,7 +3269,10 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S54-08"
+   ]
   },
   {
    "id": "S52-63",
@@ -5038,7 +5041,11 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S54-15",
+    "S54-22"
+   ]
   },
   {
    "id": "S52-16",
@@ -5109,7 +5116,13 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S54-06",
+    "S54-10",
+    "S54-21",
+    "S54-62"
+   ]
   },
   {
    "id": "S52-17",
@@ -5377,7 +5390,10 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S54-16"
+   ]
   },
   {
    "id": "S52-41",
@@ -5603,7 +5619,11 @@
    "carried": [
     3
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S54-10",
+    "S54-62"
+   ]
   },
   {
    "id": "S52-83",
@@ -7313,7 +7333,12 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S54-06",
+    "S54-10",
+    "S54-62"
+   ]
   },
   {
    "id": "S54-24",
