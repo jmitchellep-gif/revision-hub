@@ -223,7 +223,7 @@ test('an old event sent again after many rows is not doubled, and a cache that f
   save([x], null); assert.equal(n(), 1); g.LOOK_BACK = 0; save([x], null); g.LOOK_BACK = 3000; assert.equal(n(), 1); F.dropCache(); assert.equal(n(), 1);
   const real = g.CacheService, y = { ...x, id: id() }; g.CacheService = { getScriptCache() { throw new Error('Service error'); } };
   assert.equal(save([y], null).saved.length, 1); g.CacheService = real;
-  assert.ok(F.sheet('CosmosLog').rows.some(r => r[1] === y.id)); save([{ ...x, id: id() }], null); assert.ok(J(g.api_start(null)).results.some(r => r.id === y.id));      // a copy that missed it is not used after the next save
+  assert.ok(F.sheet('CosmosLog').rows.some(r => r[1] === y.id)); save([{ ...x, id: id() }], null); assert.ok(J(g.api_start(null)).results.some(r => r.text === y.text));      // a copy that missed it is not used after the next save
 });
 test('rows changed by hand in the log reach the student', () => {
   F.as(A); const ev = () => ({ id: id(), t: Date.now(), type: 'result', star: 'S2', kind: 'Star check', got: 6, of: 10, auto: true }), x = ev(), y = ev(), got = i => J(g.api_start(null)).results.filter(r => r.id === i.id).map(r => r.got);
@@ -254,7 +254,7 @@ g.keepReady(); assert.equal(g.ready_(A), null);      // a student can't set it o
   // a save while the copies are being made: that student's older copy is not written, even if Google has dropped the note of their last row
   const y = { ...x, id: id() }; const readLog = g.readLog_;
   g.readLog_ = function () { const r = readLog.apply(null, arguments); g.readLog_ = readLog; F.as(A); save([y], null); F.as(''); return r; };
-  F.as(''); g.keepReady(); g.CacheService.getScriptCache().removeAll([g.FORMAT + 'last:' + A]); assert.ok(J(g.ready_(A)).results.some(r => r.id === y.id));
+  F.as(''); g.keepReady(); g.CacheService.getScriptCache().removeAll([g.FORMAT + 'last:' + A]); assert.ok(J(g.ready_(A)).results.some(r => r.text === y.text));
   // a copy from other code never stops a save or a sign-in
   g.cachePut_(g.FORMAT + 'work:' + A, { rows: F.sheet('CosmosLog').rows.length, end: y.id, u: { end: y.id } }); const z = { ...x, id: id() };
   F.as(A); assert.deepEqual(J(save([z], null)).saved, [z.id]); F.dropCache(); assert.ok(J(g.api_start(null)).results.some(r => r.id === z.id));
@@ -333,19 +333,20 @@ test('feedback: its own tab, once each, never a formula, never holding work up, 
   const s = g.saveFeedback_, real = g.FEEDBACK_HEAD; g.FEEDBACK_HEAD = null; F.as(A); const r2 = { ...r, id: id() }, c = f(); assert.deepEqual(J(save([c, r2], null)), { saved: [r2.id], refused: [c.id] }); g.FEEDBACK_HEAD = real;
 });
 test('answers: numbers with their units stay, anything with words in it goes', () => {
-  for (const x of ['2', '0,3', '-,1', 'L2 F1', '4/2', '0.25 m/s', '1.6 × 10⁻¹⁹ C', '4200 J/kg °C', '7800 kg m⁻³']) assert.equal(g.answer_(x), x);
+  for (const x of ['2', '0,3', '-,1', 'L2 F1', '4/2', '0.25 m/s', '1.6 × 10⁻¹⁹ C', '4200 J/kg °C', '7800 kg m⁻³', '2.4 × 10⁴ kg m/s', '4.2 × 10⁴ J/kg °C', '6.0 × 10⁻⁴ kg/m³', '5 Ω']) assert.equal(g.answer_(x), x);
   for (const x of ['my mum is 40 Jo Smith', 'call me 07700 900123', 'alpha', '', null, { a: 1 }, '1'.repeat(25)]) assert.equal(g.answer_(x), '');
 });
 test('feedback without a name: nothing in the Sheet, the cache or the store says who, when, or which numbers they saw', () => {
   F.as(A); const key = g.api_start(null).student.key, name = F.sheet('Students').rows.find(r => r.includes(A))[1], tab = F.sheet('Feedback').rows.length, log = F.sheet('CosmosLog').rows.length;
   const e = { id: id(), t: Date.now(), type: 'feedback', anon: true, about: 'question', item: 'S51-03#2', name: 'Question 3 of 10, Atoms and isotopes', why: ['wrong'], text: 'Is B right?', page: '/revision-hub/mockups/student/#run', screen: '1283 × 701', tab: 'x' };
   assert.deepEqual(J(save([e, e], null)).saved, [e.id, e.id]); assert.deepEqual([F.sheet('Feedback').rows.length, F.sheet('CosmosLog').rows.length], [tab, log]);      // waits, so the Sheet's history can't time it
-  const waiting = JSON.stringify(F.props); F.as('teacher@example.test'); const x = J(g.api_feedback()).find(r => r.id === e.id), row = JSON.stringify(F.sheet('Feedback').rows.find(r => r[1] === e.id));
+  const waiting = JSON.stringify(F.props); F.as('teacher@example.test'); const x = J(g.api_feedback()).find(r => r.text === e.text), row = JSON.stringify(F.sheet('Feedback').rows.find(r => r[1] === x.id));
   assert.deepEqual([x.who, x.named, x.item, x.name, x.why, x.text, x.screen, new Date(x.t).getUTCDate()], ['', false, 'S51-03', 'Atoms and isotopes', 'Looks wrong', 'Is B right?', 'Laptop', 1]);
-  for (const s of [waiting, row]) for (const no of [A, key, name, String(e.t).slice(0, 7), '#2', '3 of 10', '1283']) assert.ok(!s.includes(no), no);
-  assert.equal(Object.keys(F.props).length, 0); F.as(A); save([e], null); F.as('teacher@example.test'); assert.equal(J(g.api_feedback()).filter(r => r.id === e.id).length, 1);
+  for (const s of [waiting, row]) for (const no of [A, key, name, String(e.t).slice(0, 7), '#2', '3 of 10', '1283', e.id]) assert.ok(!s.includes(no), no);
+  assert.equal(Object.keys(F.props).length, 0); F.as(A); save([e], null); F.as('teacher@example.test'); assert.equal(J(g.api_feedback()).filter(r => r.text === e.text).length, 1);
+  F.as(A); save([{ ...e, id: id(), name: 'Question 7, Atoms', text: 'seven' }, { ...e, id: id(), about: 'page', item: 'S51/check/3', name: 'Check: Atoms', text: 'step' }], null); F.as('teacher@example.test'); assert.equal(J(g.api_feedback()).find(r => r.text === 'seven').name, 'Atoms'); assert.equal(J(g.api_feedback()).find(r => r.text === 'step').item, 'S51/check');
   // the Sheet can't be written: it waits, and the rest still shows
-  F.as(A); const y = { ...e, id: id() }; save([y], null); F.as('teacher@example.test'); const real = g.addFeedback_; g.addFeedback_ = () => { throw new Error('busy'); }; assert.ok(!J(g.api_feedback()).some(r => r.id === y.id)); g.addFeedback_ = real; assert.ok(J(g.api_feedback()).some(r => r.id === y.id));
+  F.as(A); const y = { ...e, id: id(), text: 'waiting' }; save([y], null); F.as('teacher@example.test'); const real = g.addFeedback_; g.addFeedback_ = () => { throw new Error('busy'); }; assert.ok(!J(g.api_feedback()).some(r => r.text === y.text)); g.addFeedback_ = real; assert.ok(J(g.api_feedback()).some(r => r.text === y.text));
 });
 test('the website and the Sheet agree on the star list', () => {
   const w = { location: { search: '' }, localStorage: { getItem: () => null } }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../mockups/lightkeeper/stars.js'), 'utf8'), w);

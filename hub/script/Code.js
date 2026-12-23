@@ -417,7 +417,7 @@ function saveFeedback_(notes, email, now) {
     if (!/^[A-Za-z0-9][A-Za-z0-9-]{7,39}$/.test(String(e.id)) || !(Number(e.t) > 0) || !general && e.about !== 'question' && e.about !== 'page' || !text && !why.length) { refused.push(String(e.id)); return; }
     var row = [new Date(now), String(e.id), email, new Date(Math.min(Number(e.t), now)), e.about, typed_(e.item, 120), typed_(e.name, 160), why.map(function (x) { return FEEDBACK_WHY[x]; }).join(', '), text, typed_(e.page, 160), typed_(e.screen, 20), ''];
     if (e.anon !== true) { rows.push(row); return; }
-    try { keepUnnamed_(row, now); unnamed.push(row[1]); } catch (x) { Logger.log('Feedback not kept: ' + x); refused.push(row[1]); }
+    try { keepUnnamed_(row, now); unnamed.push(String(e.id)); } catch (x) { Logger.log('Feedback not kept: ' + x); refused.push(row[1]); }
   });
   if (rows.length) try { addFeedback_(rows); } catch (x) { Logger.log('Feedback not saved: ' + x); return { saved: unnamed, refused: refused.concat(ids(rows)) }; }
   return { saved: unnamed.concat(ids(rows)), refused: refused };
@@ -430,9 +430,11 @@ function saveFeedback_(notes, email, now) {
 var UNNAMED = 'feedback without a name ';
 
 function keepUnnamed_(row, now) {
+  var store = PropertiesService.getScriptProperties(), id = 'n' + key_('note ' + row[1]);      // an id of its own, the same each time it's sent: some browsers make ids from the time
+  if (Object.keys(store.getProperties()).length > 300) throw new Error('Too many waiting for a teacher to open Feedback.');      // the website keeps it and tries again
   var d = new Date(now + 8 * 3600000), wide = parseInt(row[10], 10);      // Malaysia
-  row = ['', row[1], '', Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1, 4), row[4], row[5].split('#')[0], row[6].replace(/^Question \d+ of \d+,? ?/, ''), row[7], row[8], row[9], wide ? wide < 760 ? 'Phone' : 'Laptop' : '', ''];
-  PropertiesService.getScriptProperties().setProperty(UNNAMED + row[1], JSON.stringify(row));      // sent twice: the same one
+  row = ['', id, '', Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1, 4), row[4], row[4] === 'page' ? row[5].split('#')[0].replace(/^((?:S\d+|run)\/\w+)\/\d+$/, '$1') : row[5].split('#')[0], row[6].replace(/^(Question|Step) \d+( of \d+)?,? ?/, ''), row[7], row[8], row[9], wide ? wide < 760 ? 'Phone' : 'Laptop' : '', ''];
+  store.setProperty(UNNAMED + id, JSON.stringify(row));      // sent twice: the same one
 }
 
 /** Move the waiting ones into the Sheet. If that fails they wait for next time. */
@@ -553,7 +555,7 @@ function plainText_(sh) {
 }
 
 /** The option a student chose or the number they typed, kept so questions can be reviewed later (John, 24 Dec). Nothing written in words: it must hold a digit, be short and have no more letters than a unit needs, or it is left out. */
-function answer_(x) { var s = typeof x === 'string' || typeof x === 'number' ? String(x).replace(/[\u0000-\u001f\u007f<>]/g, ' ').trim() : ''; return /\d/.test(s) && s.length <= 24 && s.replace(/[^A-Za-z\u00c0-\u024f\u0370-\uffff]/g, '').length <= 5 ? s : ''; }
+function answer_(x) { var s = typeof x === 'string' || typeof x === 'number' ? String(x).replace(/[\u0000-\u001f\u007f<>]/g, ' ').trim() : ''; return /\d/.test(s) && s.length <= 24 && s.replace(/[^A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f\u0370-\u1fff\u2100-\uffff]/g, '').length <= 5 ? s : ''; }
 
 /** Which questions a result was made of: [question id, 1 or 0 for right, answer], so a missed one can come back with new numbers. */
 function asked_(l) {

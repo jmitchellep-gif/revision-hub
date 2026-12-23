@@ -61,7 +61,7 @@ The script keeps an answer only if it holds a digit, is 24 characters or fewer a
 - `by`: `site` where the website worked it out from the answer (John, 24 Dec: "if we're able to do it, we should"), or `student`.
 - `fix`: `to do` for a correction there was no time for, `done` once it's finished, or left out. It needs no reason.
 - To take a reason off, set `why` to empty with `by: "student"`. It comes back that way, so the website knows not to set it again. Empty with `by: "site"` means no reason yet.
-- Set a whole paper's entries in **one** write to `lk-lost`: that saves one `Lost marks` row, with all of them under Details. A later change adds a row, and the newest counts for each part. It changes no marks, stages or "last worked".
+- Set a whole paper's entries in **one** write to `lk-lost`, keeping every other entry in the list (one left out is cleared): that saves one `Lost marks` row, with all of them under Details. A later change adds a row, and the newest counts for each part. It changes no marks, stages or "last worked".
 
 **Switched off until the script that accepts it is live:** then set `KEEP_REASONS` to true in `live.js`. Until then entries last for the session only.
 
