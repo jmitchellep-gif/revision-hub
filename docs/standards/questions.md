@@ -21,7 +21,8 @@
 - [ ] Every wrong option is believable, is actually wrong, and has feedback for that mistake
 
 **Multi-part and Spot the error**
-- [ ] Part 2 appears only after part 1 is answered, and doesn't give part 1 away. In a two-part question part 1 can still be changed until it is checked (John, 24 Dec); in Spot the error it is locked
+- [ ] Part 2 appears only after part 1 is answered, and doesn't give part 1 away. In a two-part question part 1 can still be changed until it is checked (John, 24 Dec)
+- [ ] Spot the error marks the line first, shows the line that is really wrong, and then asks everyone for the correction, whether or not they found it. Right means both are right. The diagnostic test asks for the line only, because it marks nothing until the end (24 Dec, a proposal John is trying)
 - [ ] Spot the error asks "In which line was the error made?", with working set out as a student should write it, aligned on =, in the order formula, substitute, rearrange, answer with its unit
 - [ ] Later lines that are wrong only because of the first are marked as carried
 

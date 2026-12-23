@@ -284,3 +284,14 @@ ul.big .d2{display:block}
 #ltDrawer .lttopics button[aria-pressed=true]{color:var(--lt-white)}#ltDrawer .lvt{color:var(--lt-ink)}
 @media(max-height:799px) and (min-width:1101px){.p-run #ltDrawer .fx-pad{height:46px!important}}
 @media(max-width:760px){.cols.n2>div:last-child{scroll-margin:72px 0 20px}}
+.cols.solo{grid-template-columns:minmax(0,1fr)}.cols.solo>div{max-width:760px}
+/* narrow columns (a phone, or the tools open beside the question): equations stay on one line, and the tick or cross sits on the corner so the words have the full width */
+.card.tight .bd{padding-left:12px;padding-right:12px}
+.card.tight .lines{grid-template-columns:auto auto auto minmax(0,1fr) 0}.card.tight .ln{padding-left:8px;padding-right:8px}.card.tight .ln>i,.card.tight .ans>i{width:24px;height:24px;font-size:14px;margin-right:8px}.card.tight .ans{padding-left:8px;padding-right:8px;gap:0}.card.tight .ln .weq{padding:0 6px}
+.card.tight .lines.fit1 .ln,.card.tight .answers.fit1 .ans,.card.tight .ord.fit1 .ans,.card.tight .pile.fit1 .ans{font-size:inherit}
+.card.tight .fit1 .ln .lhs{max-width:none}.card.tight .fit1 .ln .lhs,.card.tight .fit1 .ln .lhs *,.card.tight .fit1 .ln .rhs,.card.tight .fit1 .ln .eq,.card.tight .fit1 .t.nw,.card.tight .fit1 .t.nw *,.card.tight .fit1 .eqn,.card.tight .fit1 .eq,.card.tight .stem.fit1 .eq,.card.tight .fit1 .fbw>*{white-space:nowrap}.card.tight .fit1 .fbw{grid-template-columns:max-content auto minmax(0,1fr)}
+.card.tight .ln .mk>.ic,.card.tight .ans .mk>.ic{position:absolute;right:-7px;top:-9px;width:24px;height:24px;padding:4px;border-radius:50%;color:var(--lt-white);background:var(--stu-wrong);stroke-width:3.6;box-sizing:border-box}.card.tight :is(.ln,.ans).right .mk>.ic{background:var(--stu-right)}.card.tight .ans .mk{width:0}.card.tight .ans{position:relative}
+.card.tight .say.on{padding-left:12px;padding-right:12px}
+.card.tight .fit1 .wrap1.wrap1,.card.tight .fit1.stem .wrap1.wrap1,.card.tight .fit1 .fbw.wrap1>*{white-space:normal}.card.tight .fit1 .fbw.wrap1{grid-template-columns:fit-content(42%) auto minmax(0,1fr)}
+.card.tight .fit1 .wrap1.wrap1{white-space:normal}
+@media(max-width:760px){.card.tight .ln{padding-top:8px;padding-bottom:8px}.card.tight .ans{padding-top:10px;padding-bottom:10px}}

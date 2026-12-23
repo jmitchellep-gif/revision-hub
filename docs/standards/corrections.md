@@ -68,7 +68,7 @@
 | Q15 | A time for writing from memory is a limit, never a wait: "up to 3 minutes", with a button to finish sooner | 22 Dec |
 | Q16 | A student knows what to do after one read: a short set-up, the ask in plain words, no "passenger A" and "passenger B" when the options are lettered A, B, C. Name things by what they are ("really unclear... way too wordy, and talking about passenger A, passenger B, la di da") | 23 Dec |
 | Q17 | Definitions use the mark schemes' own words, one taught wording per term, from the shared bank data/definitions.json (isotopes: "same number of protons, different number of neutrons"; half-life: the activity version only, "point students in one direction"). Other wordings the schemes credit still mark right | 23 Dec |
-| Q18 | In a two-part question the reasons appear as soon as the first part is answered, with no "Next part" button, and the first answer can be changed until the question is checked; its reason is then chosen again ("It should just populate after clicking the first part"). Spot the error stays locked, because its corrections show which line is wrong | 24 Dec |
+| Q18 | In a two-part question the reasons appear as soon as the first part is answered, with no "Next part" button, and the first answer can be changed until the question is checked; its reason is then chosen again ("It should just populate after clicking the first part"). Spot the error has no locked step either: the line is marked first, then corrected ("Maybe we just need to rethink how the spot the error question works then") | 24 Dec |
 
 ## Pages and controls
 
