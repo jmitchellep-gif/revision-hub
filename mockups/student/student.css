@@ -273,3 +273,4 @@ ul.big .d2{display:block}
 @media(max-width:820px) and (min-width:761px){.bar{gap:6px;padding:0 10px}.nav a{padding:0 6px}}
 #ltDrawer .lttopics button[aria-pressed=true]{color:var(--lt-white)}#ltDrawer .lvt{color:var(--lt-ink)}
 @media(max-height:799px) and (min-width:1101px){.p-run #ltDrawer .fx-pad{height:46px!important}}
+@media(max-width:760px){.cols.n2>div:last-child{scroll-margin:72px 0 20px}}

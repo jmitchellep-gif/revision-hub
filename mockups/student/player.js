@@ -97,7 +97,7 @@ window.Run = (function () {
   function answered(it, r, part) {
     if (r == null) return false;
     if (it.type === 'mcq') return true; if (it.type === 'multi') return r.length > 0;
-    if (it.type === 'twotier') return part === 2 ? r[1] != null : r[0] != null;
+    if (it.type === 'twotier') return r[0] != null && r[1] != null;
     if (it.type === 'columns') return it.columns.every(function (c, k) { return r[k] != null; });
     if (it.type === 'order') return it.statements.every(function (_, k) { return r[k] != null; });
     if (it.type === 'spot') return part === 2 ? r.fix != null : r.line != null;
@@ -193,8 +193,8 @@ window.Run = (function () {
     if (it.type === 'order') return stem + ordering(i, it, r, res, v);
     if (it.type === 'columns') return beside(fig, stem) + '<div class="cols n' + it.columns.length + '">' + it.columns.map(function (c, k) { return '<div><h3>' + eq(c.q, v) + '</h3>' + choices(i, c.options, 'c' + k, r && r[k], res, v) + '</div>'; }).join('') + '</div>' + (fig ? '</div>' : '');
     if (it.type === 'twotier') {
-      var two = p === 2 || res;
-      return beside(fig, stem) + '<div class="cols n2"><div><h3>' + eq(it.tier1.q, v) + '</h3>' + choices(i, it.tier1.options, 't1', r && r[0], res, v, false, two) + '</div><div' + (two ? '' : ' class="later" inert') + '><h3>' + eq(it.tier2.q, v) + '</h3>' + choices(i, it.tier2.options, 't2', r && r[1], res, v, false, !two) + '</div></div>' + (fig ? '</div>' : '');
+      var two = p === 2 || res || r && r[0] != null;     // the reasons show as soon as the first part is answered, in space kept for them (John, 24 Dec)
+      return beside(fig, stem) + '<div class="cols n2"><div><h3>' + eq(it.tier1.q, v) + '</h3>' + choices(i, it.tier1.options, 't1', r && r[0], res, v, false) + '</div><div' + (two ? '' : ' class="later" inert') + '><h3>' + eq(it.tier2.q, v) + '</h3>' + choices(i, it.tier2.options, 't2', r && r[1], res, v, false, !two) + '</div></div>' + (fig ? '</div>' : '');
     }
     if (it.type === 'spot') {
       var lock = p === 2 || res, wrongIdea = it.kind === 'Spot the misconception';
@@ -223,7 +223,7 @@ window.Run = (function () {
       btn = '<button class="gold" data-act="next">' + (end ? 'Finish' : nx.k === 'ex' ? 'See worked example' : nx.k === 'q' ? 'Practise' : 'Next idea') + Art.icon('arrow') + '</button>';
       return '<div class="say">' + (i ? '<button class="quiet" data-act="prev">' + Art.icon('back') + 'Back</button>' : '') + '</div><div class="act">' + btn + '</div>';
     }
-    var it = find(s), v = M.variantOf(it, s.v), d = run.done[i], half = (it.type === 'twotier' || it.type === 'spot') && run.part[i] !== 2;
+    var it = find(s), v = M.variantOf(it, s.v), d = run.done[i], half = it.type === 'spot' && run.part[i] !== 2;
     if (d && d.suggest) return '<div class="say"><p class="mean">Did you mean <b>' + esc(d.suggest) + '</b>?</p></div><div class="act"><button class="line" data-act="no">No</button><button class="gold" data-act="yes">Yes</button></div>';
     if (d) return (it.type === 'spot' ? '<div class="say"></div>' : '<div class="say on" role="status">' + reason(it, v, d, run.resp[i]) + '</div>') + '<div class="act">' + verdict(d) + '<button class="gold" data-act="next">' + (end ? 'See your result' : 'Next question') + Art.icon('arrow') + '</button></div>';
     return '<div class="say">' + (isDiag(run) ? '<button class="quiet" data-act="later">Stop for now</button>' + (run.last == null ? '' : '<button class="quiet" data-act="undo">' + Art.icon('back') + 'Previous question</button>') : '') + '</div><div class="act"><button class="quiet" data-act="skip">I don\'t know</button><button class="gold" data-act="' + (half ? 'part' : 'check') + '"' + (answered(it, run.resp[i], run.part[i]) ? '' : ' disabled') + '>' + (half ? 'Next part' : isDiag(run) ? (Diagnostic.coming(run).length > 1 ? 'Next question' : 'See your result') : 'Check') + '</button></div>';
@@ -310,15 +310,17 @@ window.Run = (function () {
     var i = run.pos, s = run.steps[i], f = b.dataset.f, n = +b.dataset.i, r = run.resp[i], a = b.dataset.act;
     if (f && run.done[i]) return;
     if (f) {
-      var it = find(s);
+      var it = find(s), first = f === 't1' && !(r && r[0] != null);
       if (f === 'one') r = n;
       if (f === 'multi') { r = (r || []).slice(); var at = r.indexOf(n); if (at >= 0) r.splice(at, 1); else if (it.pick === 'all' || r.length < it.pick) r.push(n); }
-      if (f === 't1' || f === 't2') { r = (r || [null, null]).slice(); r[f === 't1' ? 0 : 1] = n; }
+      if (f === 't1' && !(r && r[0] === n)) r = [n, null];     // the first answer can change until the question is checked; its reason is then chosen again (John, 24 Dec)
+      if (f === 't2') r = [r[0], n];
       if (/^c\d$/.test(f)) { r = (r || it.columns.map(function () { return null; })).slice(); r[+f[1]] = n; }
       if (f === 'line') r = { line: n }; if (f === 'fix') r = { line: r.line, fix: n };
       if (f === 'put') { if (e.isTrusted && innerWidth <= 760 && Date.now() - put < 350) return; put = Date.now(); place(it, i, n, null); }     // on a phone the list moves up under the finger
       if (f === 'take') { r = r.slice(); r[r.indexOf(n)] = null; }
       if (f !== 'put') run.resp[i] = r; paint(true);
+      if (first && innerWidth <= 760) document.querySelector('.cols>div:last-child').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
       if (f === 'put' || f === 'take') { var on = f === 'take' ? document.querySelector('.card [data-f=put][data-i="' + n + '"]') : document.querySelector('.card [data-f=put]') || document.querySelector('.act .gold'); if (on) on.focus({ preventScroll: true }); }
       return;
     }

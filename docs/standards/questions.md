@@ -21,7 +21,7 @@
 - [ ] Every wrong option is believable, is actually wrong, and has feedback for that mistake
 
 **Multi-part and Spot the error**
-- [ ] Part 2 appears only after part 1 is locked, and doesn't give part 1 away
+- [ ] Part 2 appears only after part 1 is answered, and doesn't give part 1 away. In a two-part question part 1 can still be changed until it is checked (John, 24 Dec); in Spot the error it is locked
 - [ ] Spot the error asks "In which line was the error made?", with working set out as a student should write it, aligned on =, in the order formula, substitute, rearrange, answer with its unit
 - [ ] Later lines that are wrong only because of the first are marked as carried
 
