@@ -139,11 +139,15 @@ test('finished lessons: star and date only, each time kept, never a result or a 
   F.as(B); assert.deepEqual(d().learned, []); assert.equal(put('S66', t), 0);
 });
 test('why marks were lost: part, star, one of three reasons and the date; the newest counts, and marks and stages stay as they were', () => {
-  F.as(A); const t = Date.now(), put = o => save([{ id: id(), t, type: 'lost', star: 'S51', part: 'IG-PH-1P-2506-Q7a', why: 'knowledge', ...o }], null).saved.length, d = () => J(g.api_start(null)), was = d().results;
+  F.as(A); const t = Date.now(), put = o => save([{ id: id(), t: o.t || t, type: 'lost', list: [{ star: 'S51', part: 'IG-PH-1P-2506-Q7a', why: 'knowledge', ...o }] }], null).saved.length, d = () => J(g.api_start(null)), was = d().results;
   assert.equal(put({ answer: 'their words' }), 1); assert.equal(put({ t: t - 5000, why: 'application' }), 1); assert.deepEqual(d().lost.map(x => x.why), ['knowledge']); assert.equal(put({ why: 'technique', by: 'site' }), 1); assert.equal(d().lost[0].by, 'site'); assert.equal(put({ why: 'technique', by: '<b>' }), 1);
   for (const bad of [{ why: 'lazy' }, { part: '<b>' }, { star: 'S999' }]) assert.equal(put(bad), 0);
-  for (const quick of [true, false]) { if (!quick) F.dropCache(); assert.deepEqual(d().lost, [{ part: 'IG-PH-1P-2506-Q7a', star: 'S51', why: 'technique', by: 'student', t }]); }
+  for (const quick of [true, false]) { if (!quick) F.dropCache(); assert.deepEqual(d().lost, [{ part: 'IG-PH-1P-2506-Q7a', star: 'S51', why: 'technique', by: 'student', fix: '', t }]); }
   assert.equal(put({ t: t + 1, why: '' }), 1); assert.equal(put({ t: t - 1 }), 1); assert.equal(d().lost[0].why, '');
+  // a whole paper is one row; a correction still to do needs no reason; one bad entry doesn't stop the rest
+  const n = F.sheet('CosmosLog').rows.length, many = [{ part: 'Q1', star: 'S51', why: 'technique', by: 'site', fix: 'to do' }, { part: 'Q2', star: 'S52', why: '', by: 'site', fix: 'to do' }, { part: 'Q3', star: 'S51', why: '', fix: 'my words' }, null];
+  assert.equal(save([{ id: id(), t: t + 2, type: 'lost', list: many }], null).saved.length, 1); assert.equal(F.sheet('CosmosLog').rows.length, n + 1); assert.deepEqual(d().lost.slice(1).map(x => [x.part, x.why, x.by, x.fix]), [['Q1', 'technique', 'site', 'to do'], ['Q2', '', 'site', 'to do']]);
+  assert.equal(put({ t: t + 3, part: 'Q2', star: 'S52', why: '', by: 'site', fix: 'done' }), 1); assert.equal(d().lost[2].fix, 'done');
   assert.deepEqual(d().results, was); assert.ok(!JSON.stringify(F.sheet('CosmosLog').rows).includes('their words'));
 });
 test('history: every rating, target and result stays in the log with its own date', () => {
@@ -327,6 +331,21 @@ test('feedback: its own tab, once each, never a formula, never holding work up, 
   g.api_feedbackDone([a.id], true); assert.deepEqual(J(g.api_feedback()).map(x => x.done), [false, true]); g.api_feedbackDone([a.id], false); assert.deepEqual(J(g.api_feedback()).map(x => x.done), [false, false]);
   // the tab can't be written: the work is still saved, and the note is kept by the website
   const s = g.saveFeedback_, real = g.FEEDBACK_HEAD; g.FEEDBACK_HEAD = null; F.as(A); const r2 = { ...r, id: id() }, c = f(); assert.deepEqual(J(save([c, r2], null)), { saved: [r2.id], refused: [c.id] }); g.FEEDBACK_HEAD = real;
+});
+test('answers: numbers with their units stay, anything with words in it goes', () => {
+  for (const x of ['2', '0,3', '-,1', 'L2 F1', '4/2', '0.25 m/s', '1.6 × 10⁻¹⁹ C', '4200 J/kg °C', '7800 kg m⁻³']) assert.equal(g.answer_(x), x);
+  for (const x of ['my mum is 40 Jo Smith', 'call me 07700 900123', 'alpha', '', null, { a: 1 }, '1'.repeat(25)]) assert.equal(g.answer_(x), '');
+});
+test('feedback without a name: nothing in the Sheet, the cache or the store says who, when, or which numbers they saw', () => {
+  F.as(A); const key = g.api_start(null).student.key, name = F.sheet('Students').rows.find(r => r.includes(A))[1], tab = F.sheet('Feedback').rows.length, log = F.sheet('CosmosLog').rows.length;
+  const e = { id: id(), t: Date.now(), type: 'feedback', anon: true, about: 'question', item: 'S51-03#2', name: 'Question 3 of 10, Atoms and isotopes', why: ['wrong'], text: 'Is B right?', page: '/revision-hub/mockups/student/#run', screen: '1283 × 701', tab: 'x' };
+  assert.deepEqual(J(save([e, e], null)).saved, [e.id, e.id]); assert.deepEqual([F.sheet('Feedback').rows.length, F.sheet('CosmosLog').rows.length], [tab, log]);      // waits, so the Sheet's history can't time it
+  const waiting = JSON.stringify(F.props); F.as('teacher@example.test'); const x = J(g.api_feedback()).find(r => r.id === e.id), row = JSON.stringify(F.sheet('Feedback').rows.find(r => r[1] === e.id));
+  assert.deepEqual([x.who, x.named, x.item, x.name, x.why, x.text, x.screen, new Date(x.t).getUTCDate()], ['', false, 'S51-03', 'Atoms and isotopes', 'Looks wrong', 'Is B right?', 'Laptop', 1]);
+  for (const s of [waiting, row]) for (const no of [A, key, name, String(e.t).slice(0, 7), '#2', '3 of 10', '1283']) assert.ok(!s.includes(no), no);
+  assert.equal(Object.keys(F.props).length, 0); F.as(A); save([e], null); F.as('teacher@example.test'); assert.equal(J(g.api_feedback()).filter(r => r.id === e.id).length, 1);
+  // the Sheet can't be written: it waits, and the rest still shows
+  F.as(A); const y = { ...e, id: id() }; save([y], null); F.as('teacher@example.test'); const real = g.addFeedback_; g.addFeedback_ = () => { throw new Error('busy'); }; assert.ok(!J(g.api_feedback()).some(r => r.id === y.id)); g.addFeedback_ = real; assert.ok(J(g.api_feedback()).some(r => r.id === y.id));
 });
 test('the website and the Sheet agree on the star list', () => {
   const w = { location: { search: '' }, localStorage: { getItem: () => null } }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../mockups/lightkeeper/stars.js'), 'utf8'), w);

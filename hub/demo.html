@@ -23,7 +23,8 @@
     var page = '/revision-hub/mockups/student/', q = function (item, name, why, text, screen) { return { about: 'question', item: item, name: name, why: why, text: text, screen: screen, page: page + '#run' }; };
     [['aisha', q('S55-19#2', 'Question 4 of 10, Activity and half-life', ['confusing'], 'I can\'t tell if it wants the time or the activity.', '1280 × 700')], ['ben', q('S55-19#0', 'Question 7 of 10, Activity and half-life', ['confusing', 'wrong'], '', '1470 × 840')],
       ['mei', q('S1-03#1', 'Question 2 of 10, Scalars and vectors', ['display'], 'The bottom of the graph is cut off on my phone', '390 × 844')],
-      ['noah', { about: 'page', item: 'plan', name: 'Plan', why: [], text: 'Can I move a session to a different day?', screen: '1280 × 700', page: page + '#plan' }], ['priya', { about: 'general', item: '', name: '', why: [], text: 'I like that it says when to review things.', screen: '1470 × 840', page: page + '#home' }]
+      ['noah', { about: 'page', item: 'plan', name: 'Plan', why: [], text: 'Can I move a session to a different day?', screen: '1280 × 700', page: page + '#plan' }], ['priya', { about: 'general', item: '', name: '', why: [], text: 'I like that it says when to review things.', screen: '1470 × 840', page: page + '#home' }],
+      ['aisha', { about: 'general', item: '', name: '', why: [], text: 'The timer makes me nervous. Can it be hidden?', screen: '1280 × 700', page: page + '#home', anon: true }]
     ].forEach(function (x, i) { var e = x[1]; e.id = 'made-up-comment-' + i; e.t = Date.now() - (9 - i) * 7200000; e.type = 'feedback'; saveFeedback_([e], x[0] + '.test@example.test', Date.now()); });
   }
   var keep = function () { try { localStorage.setItem(KEY, FakeGoogle.pack()); } catch (e) {} };

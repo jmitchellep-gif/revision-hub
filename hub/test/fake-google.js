@@ -23,7 +23,7 @@
   }
   F.install = function (g, o) {
     book = o.sheet; me = o.me; owner = o.teacher;
-    var cache = {};
+    var cache = {}, props = F.props = {};
     F.cacheSize = function () { return Object.keys(cache).length; };
     F.dropCache = function () { cache = {}; };
     F.as = function (email) { me = email; };
@@ -40,7 +40,7 @@
       computeHmacSha256Signature: function (s, k) { return g.Utilities.computeDigest(1, k + s); },
       base64EncodeWebSafe: function (s) { return s; } };
     // the real one is only in Google; the pretend one gives the same student the same code every time
-    g.PropertiesService = { getScriptProperties: function () { return { getProperty: function () { return 'made-up secret'; }, setProperty: function () {} }; } };
+    g.PropertiesService = { getScriptProperties: function () { return { getProperty: function (k) { return k in props ? props[k] : 'made-up secret'; }, setProperty: function (k, v) { props[k] = String(v); }, deleteProperty: function (k) { delete props[k]; }, getProperties: function () { return Object.assign({}, props); } }; } };
     g.ScriptApp = { getService: function () { return { getUrl: function () { return g.location ? g.location.href : ''; } }; } };
     g.Logger = { log: function (m) { F.logged = m; } };
     g.HtmlService = { createHtmlOutputFromFile: function (n) { return { getContent: function () { return F.files ? F.files[n] : ''; } }; }, createHtmlOutput: function (h) { var o = { html: h, setTitle: function () { return o; }, addMetaTag: function () { return o; } }; return o; } };

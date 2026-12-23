@@ -125,7 +125,7 @@ function starNow_(id) { return COSMOS_JOINED[id] || id; }
 function apply_(u, r) {
   var t = ms_(r[3]), what = String(r[4]), extra = {};
   if (r[12]) try { extra = JSON.parse(r[12]); } catch (e) { extra = {}; }
-  if (t > u.last && what !== 'Test date') u.last = t;     // noting a test isn't work
+  if (t > u.last && what !== 'Test date' && what !== 'Lost marks') u.last = t;     // noting a test or a reason isn't work
   if (what === 'Rating') {
     list_(r[6]).forEach(function (p) {
       if (u.rated[p] > t) return;
@@ -144,8 +144,7 @@ function apply_(u, r) {
   } else if (what === 'Lesson') {
     u.learned.push({ id: String(r[1]), t: t, star: starNow_(String(r[5])) });
   } else if (what === 'Lost marks') {
-    var said = u.lost[r[7]];
-    if (!said || !(said.t > t)) u.lost[r[7]] = { t: t, star: starNow_(String(r[5])), why: extra.why, by: r[10] === 'site' ? 'site' : 'student' };
+    (extra.lost || []).forEach(function (a) { var said = u.lost[a[0]]; if (!said || !(said.t > t)) u.lost[a[0]] = { t: t, star: starNow_(a[1]), why: a[2], by: a[3], fix: a[4] || '' }; });
   } else if (SKILL_KINDS.indexOf(what) >= 0) {
     var sk = { id: String(r[1]), t: t, star: String(r[6]), kind: what, part: String(r[7]), got: Number(r[8]), of: Number(r[9]), auto: true };
     if (extra.pass !== undefined) sk.pass = extra.pass;
@@ -374,7 +373,7 @@ function start_(s, u, exams, site, readOnly) {
   out.results = u.results;
   out.skills = u.skills || [];
   out.learned = u.learned;
-  out.lost = Object.keys(u.lost).map(function (k) { var x = u.lost[k]; return { part: k, star: x.star, why: x.why, by: x.by, t: x.t }; });
+  out.lost = Object.keys(u.lost).map(function (k) { var x = u.lost[k]; return { part: k, star: x.star, why: x.why, by: x.by, fix: x.fix, t: x.t }; });
   out.tests = Object.keys(u.tests).map(function (k) { var x = u.tests[k]; return { id: k, topic: x.topic, date: x.date, t: x.t, gone: x.gone }; });     // past ones too
   out.exams = exams;
   return out;
@@ -412,31 +411,57 @@ function typed_(s, max) { s = String(s == null ? '' : s).replace(/[\u0000-\u0009
 
 /** Feedback goes in after the student's work, and a fault here never holds that work up: the website keeps the note and tries again at the next sign-in. */
 function saveFeedback_(notes, email, now) {
-  var rows = [], refused = [], ids = function (l) { return l.map(function (r) { return r[1]; }); };
+  var rows = [], unnamed = [], refused = [], ids = function (l) { return l.map(function (r) { return r[1]; }); };
   notes.forEach(function (e) {
     var why = (Array.isArray(e.why) ? e.why : []).filter(function (x) { return FEEDBACK_WHY.hasOwnProperty(x); }), text = typed_(e.text, 600), general = e.about === 'general';
     if (!/^[A-Za-z0-9][A-Za-z0-9-]{7,39}$/.test(String(e.id)) || !(Number(e.t) > 0) || !general && e.about !== 'question' && e.about !== 'page' || !text && !why.length) { refused.push(String(e.id)); return; }
-    rows.push([new Date(now), String(e.id), email, new Date(Math.min(Number(e.t), now)), e.about, typed_(e.item, 120), typed_(e.name, 160), why.map(function (x) { return FEEDBACK_WHY[x]; }).join(', '), text, typed_(e.page, 160), typed_(e.screen, 20), '']);
+    var row = [new Date(now), String(e.id), email, new Date(Math.min(Number(e.t), now)), e.about, typed_(e.item, 120), typed_(e.name, 160), why.map(function (x) { return FEEDBACK_WHY[x]; }).join(', '), text, typed_(e.page, 160), typed_(e.screen, 20), ''];
+    if (e.anon !== true) { rows.push(row); return; }
+    try { keepUnnamed_(row, now); unnamed.push(row[1]); } catch (x) { Logger.log('Feedback not kept: ' + x); refused.push(row[1]); }
   });
-  if (!rows.length) return { saved: [], refused: refused };
+  if (rows.length) try { addFeedback_(rows); } catch (x) { Logger.log('Feedback not saved: ' + x); return { saved: unnamed, refused: refused.concat(ids(rows)) }; }
+  return { saved: unnamed.concat(ids(rows)), refused: refused };
+}
+
+/* Feedback sent without a name (John, 24 Dec: "give them the option to be anonymous"). No name, address or student id is kept anywhere, and nothing
+   that points to one by another road: no day or time, no version of the question's numbers, no "Question 3 of 10", no exact screen size.
+   It waits in the script's own store and goes into the Sheet, shuffled, when a teacher next opens Feedback: the Sheet's version history shows when each
+   row was added, and that could be set beside the time of a student's saved work. */
+var UNNAMED = 'feedback without a name ';
+
+function keepUnnamed_(row, now) {
+  var d = new Date(now + 8 * 3600000), wide = parseInt(row[10], 10);      // Malaysia
+  row = ['', row[1], '', Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1, 4), row[4], row[5].split('#')[0], row[6].replace(/^Question \d+ of \d+,? ?/, ''), row[7], row[8], row[9], wide ? wide < 760 ? 'Phone' : 'Laptop' : '', ''];
+  PropertiesService.getScriptProperties().setProperty(UNNAMED + row[1], JSON.stringify(row));      // sent twice: the same one
+}
+
+/** Move the waiting ones into the Sheet. If that fails they wait for next time. */
+function writeUnnamed_() {
+  var store = PropertiesService.getScriptProperties(), all = store.getProperties(), keys = Object.keys(all).filter(function (k) { return k.indexOf(UNNAMED) === 0; });
+  if (!keys.length) return;
+  for (var i = keys.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), k = keys[i]; keys[i] = keys[j]; keys[j] = k; }
+  addFeedback_(keys.map(function (k) { var r = JSON.parse(all[k]); r[3] = new Date(r[3]); return r; }));
+  keys.forEach(function (k) { store.deleteProperty(k); });
+}
+
+/** Add rows to the Feedback tab, made if it isn't there, leaving out any already in it. */
+function addFeedback_(rows) {
   var lock = LockService.getScriptLock();
+  lock.waitLock(25000);
   try {
-    lock.waitLock(25000);
-    try {
-      var sh = ss_().getSheetByName(FEEDBACK), all = FEEDBACK_HEAD.length;
-      if (!sh) { sh = ss_().insertSheet(FEEDBACK); sh.getRange(1, 1, 1, all).setValues([FEEDBACK_HEAD]); sh.setFrozenRows(1); }
-      var last = sh.getLastRow(), have = Object.create(null);
-      (last > 1 ? sh.getRange(2, 2, last - 1, 2).getValues() : []).forEach(function (r) { have[r[1] + ' ' + r[0]] = 1; });
-      var add = rows.filter(function (r) { var k = r[2] + ' ' + r[1]; if (have[k]) return false; have[k] = 1; return true; });
-      if (add.length) {
-        var max = sh.getMaxRows(); if (last + add.length > max) sh.insertRowsAfter(max, last + add.length - max + 200);
-        sh.getRange(last + 1, 5, add.length, 7).setNumberFormat('@');
-        sh.getRange(last + 1, 1, add.length, all).setValues(add);
-        SpreadsheetApp.flush();
-      }
-    } finally { lock.releaseLock(); }
-  } catch (x) { Logger.log('Feedback not saved: ' + x); return { saved: [], refused: refused.concat(ids(rows)) }; }
-  return { saved: ids(rows), refused: refused };
+    var sh = ss_().getSheetByName(FEEDBACK), all = FEEDBACK_HEAD.length;
+    if (!sh) { sh = ss_().insertSheet(FEEDBACK); sh.getRange(1, 1, 1, all).setValues([FEEDBACK_HEAD]); sh.setFrozenRows(1); }
+    var last = sh.getLastRow(), have = Object.create(null);
+    (last > 1 ? sh.getRange(2, 2, last - 1, 2).getValues() : []).forEach(function (r) { have[r[1] + ' ' + r[0]] = 1; });
+    var add = rows.filter(function (r) { var k = r[2] + ' ' + r[1]; if (have[k]) return false; have[k] = 1; return true; });
+    if (add.length) {
+      var max = sh.getMaxRows(); if (last + add.length > max) sh.insertRowsAfter(max, last + add.length - max + 200);
+      sh.getRange(last + 1, 5, add.length, 7).setNumberFormat('@');
+      if (!add[0][2]) sh.getRange(last + 1, 4, add.length, 1).setNumberFormat('mmm yyyy');      // without names: only the month is known, and they always come on their own
+      sh.getRange(last + 1, 1, add.length, all).setValues(add);
+      SpreadsheetApp.flush();
+    }
+  } finally { lock.releaseLock(); }
 }
 
 /* Only one save can write to the Sheet at a time, and each takes most of a second. When a class finishes together, saves are
@@ -527,8 +552,8 @@ function plainText_(sh) {
   sh.getRange(1, 6, sh.getMaxRows(), 3).setNumberFormat('@');
 }
 
-/** The option a student chose or the number they typed, kept so questions can be reviewed later (John, 24 Dec). Nothing written in words: it must hold a digit and be short, or it is left out. */
-function answer_(x) { var s = typeof x === 'string' || typeof x === 'number' ? String(x).replace(/[\u0000-\u001f\u007f<>]/g, ' ').trim() : ''; return /\d/.test(s) && s.length <= 24 ? s : ''; }
+/** The option a student chose or the number they typed, kept so questions can be reviewed later (John, 24 Dec). Nothing written in words: it must hold a digit, be short and have no more letters than a unit needs, or it is left out. */
+function answer_(x) { var s = typeof x === 'string' || typeof x === 'number' ? String(x).replace(/[\u0000-\u001f\u007f<>]/g, ' ').trim() : ''; return /\d/.test(s) && s.length <= 24 && s.replace(/[^A-Za-z\u00c0-\u024f\u0370-\uffff]/g, '').length <= 5 ? s : ''; }
 
 /** Which questions a result was made of: [question id, 1 or 0 for right, answer], so a missed one can come back with new numbers. */
 function asked_(l) {
@@ -574,11 +599,18 @@ function row_(e, student, now) {
     row[4] = 'Lesson'; row[5] = on.id;
     return row;
   }
-  // why marks were lost on an exam part: worked out by the website where the answer shows it (John, 24 Dec), or chosen by the student. Its own row, because the mark is already saved; a changed mind adds another. The website sends these once KEEP_REASONS is on (live.js)
+  // why marks were lost on exam parts: worked out by the website where the answer shows it (John, 24 Dec), or chosen by the student; and whether a correction is still to do.
+  // One row for everything set together, such as a whole paper, because the marks are already saved; a changed mind adds another. The website sends these once KEEP_REASONS is on (live.js)
   if (e.type === 'lost') {
-    var at = COSMOS_STARS.filter(function (s) { return s.id === starNow_(String(e.star)) && (!s.route || s.route === student.route); })[0];
-    if (!at || !/^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(String(e.part)) || ['knowledge', 'application', 'technique', ''].indexOf(e.why) < 0) return null;      // '' = the student took it off
-    row[4] = 'Lost marks'; row[5] = at.id; row[7] = String(e.part); row[10] = e.by === 'site' ? 'site' : 'student'; row[12] = JSON.stringify({ why: e.why });
+    var ok = {}, lost = [];
+    COSMOS_STARS.forEach(function (s) { if (!s.route || s.route === student.route) ok[s.id] = 1; });
+    (Array.isArray(e.list) ? e.list : []).slice(0, 60).forEach(function (x) {
+      var on = x && starNow_(String(x.star)), fix = x && x.fix || '';
+      if (!x || ok[on] !== 1 || !/^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(String(x.part)) || ['knowledge', 'application', 'technique', ''].indexOf(x.why) < 0 || ['', 'to do', 'done'].indexOf(fix) < 0) return;      // no reason: none yet, or the student took it off
+      lost.push([String(x.part), on, x.why, x.by === 'site' ? 'site' : 'student'].concat(fix || []));
+    });
+    if (!lost.length) return null;
+    row[4] = 'Lost marks'; row[12] = JSON.stringify({ lost: lost });
     return row;
   }
   // a test or exam the student has coming up: its date and topic (0 = the whole course). Changing or removing one adds a row, so the old date stays in the log
@@ -641,10 +673,11 @@ function api_class(cls) {
 function api_feedback() {
   var w = who_(null);
   if (!w.teacher) throw new Error('This page is for teachers.');
+  try { writeUnnamed_(); } catch (e) { Logger.log('Feedback without names is still waiting: ' + e); }
   var names = {}; students_(w.cfg).forEach(function (s) { names[s.email] = s.name; });
   return readTab_(FEEDBACK).filter(function (r) { return r['Event ID']; }).map(function (r) {
     var mail = low_(r['Student email']);
-    return { id: String(r['Event ID']), who: names[mail] || mail, t: ms_(r['Sent at']) || 0, about: String(r.About), item: String(r['Question or page ID']), name: String(r['Where, in words']), why: String(r.Reasons), text: String(r['What they said']), page: String(r.Page), screen: String(r.Screen), done: !!r.Done };
+    return { id: String(r['Event ID']), who: names[mail] || mail, named: !!mail, t: ms_(r['Sent at']) || 0, about: String(r.About), item: String(r['Question or page ID']), name: String(r['Where, in words']), why: String(r.Reasons), text: String(r['What they said']), page: String(r.Page), screen: String(r.Screen), done: !!r.Done };
   }).reverse();
 }
 

@@ -52,7 +52,7 @@
   /** Extra time as a whole percentage, 25 unless the student set another amount. */
   function extraPct(v) { v = Number(v); return v >= 1 && v <= 100 && v % 1 === 0 ? v : 25; }
 
-  /** Why marks were lost on an exam part: John said yes to keeping it, 24 Dec. Turn on once the script that takes it is live: the one before would turn it down. */
+  /** Why marks were lost on exam parts, and corrections still to do: John said yes to keeping it, 24 Dec. Turn on once the script that takes it is live: the one before would turn it down. */
   var KEEP_REASONS = false;
 
   /** Work out what a page just changed, queue it, and return the value to store. */
@@ -91,11 +91,14 @@
       });
       v = JSON.stringify(done);
     } else if (k === 'lk-lost') {
-      // [{part, star, why: 'knowledge', 'application', 'technique' or '' for taken off, by: 'site' or 'student'}], one for each exam part; a changed one is sent again, and one left out is taken off
-      var told = {}, says = {}, by = function (x) { return x.by === 'site' ? 'site' : 'student'; };
-      parse(v, []).forEach(function (x) { says[x.part] = 1; });
-      parse(old, []).forEach(function (x) { told[x.part] = x.why + ' ' + by(x); if (KEEP_REASONS && x.why && !says[x.part] && onRoute(x.star)) ev.push({ id: uid(), t: t, type: 'lost', part: x.part, star: x.star, why: '', by: 'student' }); });
-      if (KEEP_REASONS) parse(v, []).forEach(function (x) { if ((x.why || told[x.part]) && told[x.part] !== (x.why || '') + ' ' + by(x) && onRoute(x.star)) ev.push({ id: uid(), t: t, type: 'lost', part: x.part, star: x.star, why: x.why || '', by: by(x) }); });
+      // one entry for each exam part: [{part, star, why: 'knowledge', 'application', 'technique' or '' for none, by: 'site' or 'student', fix: 'to do', 'done' or left out}].
+      // Everything set in one go is one event. A changed entry is sent again, and one left out is cleared
+      var told = {}, says = {}, news = [], entry = function (x) { return { part: x.part, star: x.star, why: x.why || '', by: x.by === 'site' ? 'site' : 'student', fix: x.fix || '' }; };
+      parse(old, []).forEach(function (x) { told[x.part] = JSON.stringify(entry(x)); });
+      parse(v, []).forEach(function (x) { says[x.part] = 1; if ((x.why || x.fix || told[x.part]) && told[x.part] !== JSON.stringify(entry(x))) news.push(entry(x)); });
+      parse(old, []).forEach(function (x) { if ((x.why || x.fix) && !says[x.part]) news.push({ part: x.part, star: x.star, why: '', by: 'student', fix: '' }); });
+      news = news.filter(function (x) { return onRoute(x.star); });
+      if (KEEP_REASONS) for (var i = 0; i < news.length; i += 60) ev.push({ id: uid(), t: t, type: 'lost', list: news.slice(i, i + 60) });
     } else if (k === 'lk-tests') {
       // [{id, topic: 1 to 8 or 0 for the whole course, date: "2027-01-12"}]. A test the student deletes: leave it out,
       // or for a past one mark it gone: true, because past ones a page drops from its list are kept
@@ -111,7 +114,7 @@
       v = JSON.stringify(now.filter(function (x) { return !x.gone; }));
     } else if (k === 'lk-feedback') {
       // from the Feedback box (feedback.js). Only the queue keeps it, until the Sheet has it
-      parse(v, []).forEach(function (x) { ev.push({ id: uid(), t: t, type: 'feedback', about: x.about, item: x.item, name: x.name, why: x.why, text: x.text, page: x.page, screen: x.screen }); });
+      parse(v, []).forEach(function (x) { ev.push({ id: uid(), t: t, type: 'feedback', about: x.about, item: x.item, name: x.name, why: x.why, text: x.text, page: x.page, screen: x.screen, anon: x.anon === true || undefined }); });
       v = '[]';
     } else if (k === 'lk-game' && old !== null && old !== v) {
       ev.push({ id: uid(), t: t, type: 'profile', story: v !== 'off' });
@@ -146,8 +149,8 @@
   }
   function tab() { TAB = TAB || raw.get('hub:tab'); if (!TAB) { TAB = uid(); try { raw.set('hub:tab', TAB); } catch (e) {} } return TAB; }
 
-  /** refused = what the Sheet turned down (say, a new kind of result it doesn't know yet). Kept, shown as not saved, and tried again at the next sign-in. */
-  function status() { var n = list('queue').length; return { waiting: n, problem: n ? problem : '', refused: list('refused').length, readOnly: !!(meta() || { student: {} }).student.readOnly }; }
+  /** refused = what the Sheet turned down (say, a new kind of result it doesn't know yet). Kept, shown as not saved, and tried again at the next sign-in. Feedback isn't counted: it isn't the student's work. */
+  function status() { var n = list('queue').length; return { waiting: n, problem: n ? problem : '', refused: list('refused').filter(function (e) { return e.type !== 'feedback'; }).length, readOnly: !!(meta() || { student: {} }).student.readOnly }; }
   function show() { var s = status(); watchers.forEach(function (f) { f(s); }); }
 
   /** One save at a time: whatever is added meanwhile goes together in the next. Another tab's work is left to that tab unless it's been waiting a minute. */
@@ -213,7 +216,7 @@
     var times = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { r[txt(k)] = Number(o[k]) || 0; }); return r; };
     return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), exams: rows(d.exams), tests: tests(d.tests),
       learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^S\d+$/.test(x.star) && x.t > 0; }),
-      lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
+      lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false } };
   }
 
@@ -237,7 +240,7 @@
       if (e.type === 'rating') e.pts.forEach(function (p) { if (d.rated[p] > e.t) return; if (e.level) rate[p] = e.level; else delete rate[p]; });
       else if (e.type === 'result' && !have[e.id]) { e.star = starNow(e.star); (/^Skill /.test(e.kind) ? skills : res).push(e); }
       else if (e.type === 'lesson') { if (!have[e.id]) learned.push({ id: e.id, star: starNow(e.star), t: e.t }); }
-      else if (e.type === 'lost') { if (!lost[e.part] || !(lost[e.part].t > e.t)) lost[e.part] = { part: e.part, star: starNow(e.star), why: e.why, by: e.by, t: e.t }; }
+      else if (e.type === 'lost') (e.list || []).forEach(function (x) { if (!lost[x.part] || !(lost[x.part].t > e.t)) lost[x.part] = { part: x.part, star: starNow(x.star), why: x.why, by: x.by, fix: x.fix, t: e.t }; });
       else if (e.type === 'test') { if (!tests[e.test] || !(tests[e.test].t > e.t)) tests[e.test] = { id: e.test, topic: e.topic, date: e.date, t: e.t, gone: e.gone === true }; }
       else if (e.type === 'profile') ['target', 'extra', 'extraPct', 'story'].forEach(function (k) { if (e[k] !== undefined && !(d.set[k] > e.t)) st[k] = e[k]; });
     });

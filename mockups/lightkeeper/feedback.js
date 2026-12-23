@@ -22,7 +22,7 @@ window.CosmosFeedback = (function () {
   /** Who it goes to, said honestly for each place the website can be open. */
   function fate() {
     var h = window.COSMOS_HUB; if (!h) return 'Demo: nothing is sent';
-    return h.status().readOnly ? 'Looking only: nothing is sent' : 'Goes to your teacher with your name';
+    return h.status().readOnly ? 'Looking only: nothing is sent' : 'Goes to your teacher ' + (draft && draft.anon ? 'without' : 'with') + ' your name';
   }
   function reasons() {
     el('.cfb-why').innerHTML = WHY[draft.about].map(function (r) { return '<button type="button" data-why="' + r[0] + '" aria-pressed="' + (draft.why.indexOf(r[0]) >= 0) + '">' + r[1] + '</button>'; }).join('');
@@ -42,7 +42,8 @@ window.CosmosFeedback = (function () {
       '<div class="cfb-seg" role="radiogroup" aria-labelledby="cfbTitle"><button type="button" role="radio" data-about="' + at.about + '">This ' + at.about + '</button><button type="button" role="radio" data-about="general">General</button></div>' +
       '<p class="cfb-name"></p><div class="cfb-why" role="group" aria-label="What is wrong"></div>' +
       '<label><span>Details</span><textarea rows="3" maxlength="600">' + esc(draft.text) + '</textarea></label>' +
-      '<p class="cfb-fate">' + fate() + '</p><div class="cfb-foot"><button type="button" class="cfb-cancel">Cancel</button><button type="submit" class="cfb-send">Send</button></div></form>';
+      '<label class="cfb-anon"><input type="checkbox"' + (draft.anon ? ' checked' : '') + '>Send without my name</label>' +
+      '<p class="cfb-fate" role="status">' + fate() + '</p><div class="cfb-foot"><button type="button" class="cfb-cancel">Cancel</button><button type="submit" class="cfb-send">Send</button></div></form>';
     // the page underneath listens for keys and clicks of its own
     ['click', 'keydown', 'keyup', 'input', 'pointerdown', 'pointerup', 'pointermove'].forEach(function (n) { box.addEventListener(n, function (e) { e.stopPropagation(); }); });
     var pressed = null;
@@ -58,6 +59,7 @@ window.CosmosFeedback = (function () {
       if (/^Arrow/.test(e.key) && e.target.dataset.about) { e.preventDefault(); draft.about = draft.about === 'general' ? draft.at.about : 'general'; reasons(); el('[aria-checked=true]').focus(); }
     });
     el('textarea').addEventListener('input', function () { draft.text = this.value; ready(); });
+    el('.cfb-anon input').addEventListener('change', function () { draft.anon = this.checked; el('.cfb-fate').textContent = fate(); });
     el('form').addEventListener('submit', function (e) { e.preventDefault(); send(); });
     document.body.appendChild(box); reasons(); box.showModal(); el('[aria-checked=true]').focus();
   }
@@ -65,9 +67,9 @@ window.CosmosFeedback = (function () {
   function send() {
     if (el('.cfb-send').disabled) return;
     var h = window.COSMOS_HUB, live = h && !h.status().readOnly, general = draft.about === 'general';
-    if (live) localStorage.setItem('lk-feedback', JSON.stringify([{ about: draft.about, item: draft.at.item, name: draft.at.name, why: general ? [] : draft.why, text: draft.text.trim(), page: address(), screen: innerWidth + ' × ' + innerHeight }]));
-    draft = null;
-    box.innerHTML = '<div class="cfb-done" role="status"><h2 tabindex="-1">Thank you</h2><p>' + (live ? 'Your feedback is on its way to your teacher.' : fate() + '.') + '</p><div class="cfb-foot"><span></span><button type="button" class="cfb-ok">Done</button></div></div>';
+    if (live) localStorage.setItem('lk-feedback', JSON.stringify([{ about: draft.about, item: draft.at.item, name: draft.at.name, why: general ? [] : draft.why, text: draft.text.trim(), page: address(), screen: innerWidth + ' × ' + innerHeight, anon: !!draft.anon }]));
+    var unnamed = draft.anon; draft = null;
+    box.innerHTML = '<div class="cfb-done" role="status"><h2 tabindex="-1">Thank you</h2><p>' + (live ? 'Your feedback is on its way to your teacher' + (unnamed ? ', without your name.' : '.') : fate() + '.') + '</p><div class="cfb-foot"><span></span><button type="button" class="cfb-ok">Done</button></div></div>';
     el('.cfb-ok').onclick = function () { box.close(); }; el('.cfb-ok').focus();
   }
 

@@ -53,9 +53,17 @@ Options are numbered from 0 **in the order they have in the data file, not the s
 | Nuclide symbol | mass number, then proton number | `"4/2"` |
 | Skipped, or typed words | leave it out | |
 
-The script keeps an answer only if it holds a digit and is 24 characters or fewer. Answers stay in the Sheet: they never come back to the website or show in the teacher view. If a question's options are later reordered, use the row's date and Git history to see what the numbers meant. **Size:** about 130 more characters for a 10-question check, no extra rows or cells, and nothing extra to open or keep ready. **Not on the test Sheet's script yet;** the live version ignores the extra part, so pages can start sending it at any time.
+The script keeps an answer only if it holds a digit, is 24 characters or fewer and has at most 5 letters, which is enough for a unit but not for a sentence. Answers stay in the Sheet: they never come back to the website or show in the teacher view. If a question's options are later reordered, use the row's date and Git history to see what the numbers meant. **Size:** about 130 more characters for a 10-question check, no extra rows or cells, and nothing extra to open or keep ready. **Not on the test Sheet's script yet;** the live version ignores the extra part, so pages can start sending it at any time.
 
-**Why marks were lost** (John said yes, 24 Dec: "we can use that data to help us kind of create better revision strategies and revision plans for them"): a page keeps `lk-lost`, as `[{part, star, why, by}]`, with `why` one of `knowledge`, `application` or `technique`. `by` is `site` where the website worked it out from the answer (John, 24 Dec: "if we're able to do it, we should"), or `student`; it goes under **Marked by**. It saves a `Lost marks` row of its own, because the mark is already saved when the student says why. A changed mind adds a row and the newest counts. To take a reason off, set `why` to an empty string: it saves a row with no reason and comes back that way, so the website knows not to set it again. Never the answer. **Switched off until the script that accepts it is live:** then set `KEEP_REASONS` to true in `live.js`. **Not on the test Sheet's script yet.**
+**Why marks were lost, and corrections still to do** (John said yes to reasons, 24 Dec: "we can use that data to help us kind of create better revision strategies and revision plans for them"): a page keeps `lk-lost`, one entry for each exam part: `[{part, star, why, by, fix}]`.
+
+- `why`: `knowledge`, `application`, `technique`, or empty for none.
+- `by`: `site` where the website worked it out from the answer (John, 24 Dec: "if we're able to do it, we should"), or `student`.
+- `fix`: `to do` for a correction there was no time for, `done` once it's finished, or left out. It needs no reason.
+- To take a reason off, set `why` to empty with `by: "student"`. It comes back that way, so the website knows not to set it again. Empty with `by: "site"` means no reason yet.
+- Set a whole paper's entries in **one** write to `lk-lost`: that saves one `Lost marks` row, with all of them under Details. A later change adds a row, and the newest counts for each part. It changes no marks, stages or "last worked".
+
+**Switched off until the script that accepts it is live:** then set `KEEP_REASONS` to true in `live.js`. Until then entries last for the session only.
 
 **Exam parts inside a paper:** a `Paper ...` row may carry `parts: [[part id, marks, out of], ...]`, up to 40, so those marks can count towards the core skills each part tests (`part-skills.js`). Ids and marks only. **Not on the test Sheet's script yet.**
 
@@ -70,9 +78,11 @@ One small box for the whole website (John, 23 Dec: "general feedback or feedback
 - **Files:** `mockups/lightkeeper/feedback.js` and `feedback.css`. `mockups/student/feedback-here.js` puts it on the student pages.
 - **To add it to a page:** load both files, put `data-feedback` on a button, and say what is on screen with `CosmosFeedback.here(...)`. The top of `feedback.js` has an example. A page with a dark background also puts `data-feedback-theme="dark"` on `<html>`. Give the exact question or part id, `#n` for the version of its numbers, and a plain name the student will recognise.
 - **What it saves:** the question or page, the reasons ticked, what the student typed (600 characters at most), the page address without anything after `?`, the screen size and who sent it. Never what the student answered.
+- **Send without my name** (John, 24 Dec: "give them the option to be anonymous"): off unless ticked, each time. The row then has no name, email or student id, only the month, no version of the question's numbers, no "Question 3 of 10", and Phone or Laptop in place of the screen size. It waits in the script's own store and goes into the Sheet, shuffled with any others, when a teacher next opens **Feedback**, because the Sheet's version history would otherwise show the minute it arrived. So look in the teacher view, not the tab, for new ones.
+- **Not a promise that nobody could ever guess.** The question's id is kept, because that is what makes the comment useful, and results list the questions each student had. If only one student has had that question, it can be worked out. What they write can give them away too. So the box says "without my name", never "anonymous"
 - **Where it goes:** the `Feedback` tab of the school Sheet, made by the first comment. Never GitHub, because students may type names. Outside the hub nothing is sent, and the box says so.
-- **Reading it:** teacher view, **Feedback**. One block for each question or page, most comments first, with a link that opens the question. **Done** fills the Done column and moves the block out of the way; **Show done** brings it back. Try it with made-up comments: `hub/demo.html?reset=1`.
-- **Ours, not John's:** the three quick reasons, "Goes to your teacher with your name", and Done.
+- **Reading it:** teacher view, **Feedback**. One block for each question or page, most comments first, with a link that opens the question. **Done** fills the Done column and moves the block out of the way; **Show done** brings it back. Try it with made-up comments: `hub/demo.html?reset=1`. Leave the tab's columns where they are; new ones go on the right.
+- **Ours, not John's:** the three quick reasons, the line saying who it goes to, keeping only the month for comments without a name, and Done.
 
 ## Star rules used
 
@@ -149,6 +159,7 @@ Thu 24 Dec 2026, by John: 30 made-up students at once, on the version now live (
 ## Not done yet
 
 - Real student sign-in still has to be tried on Google, and the 30-at-once test run again once group saving is on.
-- **Load together, then John deploys at the same sitting:** group saving, Feedback, finished lessons, exam parts in papers, answers and the reason for lost marks. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
+- **Load together, then John deploys at the same sitting:** group saving, Feedback, finished lessons, exam parts in papers, answers, reasons for lost marks and corrections still to do. **Straight after deploying, run `forgetCopies` once** (script editor, choose it in the list at the top, Run): copies made between loading and deploying can miss work saved in between. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
+- **Going back to version 7 after that deploy** is safe for marks and stages, but not tidy: it would show lessons and lost-marks rows as empty results, and send students' own saved answers to their page and the teacher view. Better to fix and deploy again.
 - The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the hub's Home.
 - Teachers can't yet read or change marks on students' written answers.
