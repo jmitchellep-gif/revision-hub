@@ -945,8 +945,8 @@ _SEE = ("Balanced, so the clockwise moment equals the anticlockwise moment.\nW(B
         "W(B) × {dBs} = {MA}\nW(B) = {MA} ÷ {dBs}\nW(B) = {xA} N")
 _wk("S69-13", {"a": _SEE, "b": "First child A's weight.\nW = m × g\nW(A) = {mAs} × 10\nW(A) = {WAs} N\n" + _SEE,
                "c": "Children A and C both turn the seesaw the same way, so B's moment equals their two moments added together.\n"
-                    "W(B) × {dBs} = ({WAs} × {dAs}) + ({W2s} × {d2s})\n"
-                    "W(B) × {dBs} = {MA} + {MC}\nW(B) × {dBs} = {Mt}\nW(B) = {Mt} ÷ {dBs}\nW(B) = {xA} N"},
+                    "Moments of A and C:\nM = ({WAs} × {dAs}) + ({W2s} × {d2s})\n"
+                    "M = {MA} + {MC}\nM = {Mt} N m\nW(B) × {dBs} = {Mt}\nW(B) = {Mt} ÷ {dBs}\nW(B) = {xA} N"},
     lambda v: (lambda WA: {"dAs": _nf(v["dA"]), "dBs": _nf(v["dB"]), "WAs": _nf(WA), "mAs": _nf(v.get("mA", 0)),
                            "MA": _wn(WA * v["dA"]), "W2s": _nf(v.get("W2", 0)), "d2s": _nf(v.get("d2", 0)),
                            "MC": _wn(v.get("W2", 0) * v.get("d2", 0)), "Mt": _wn(WA * v["dA"] + v.get("W2", 0) * v.get("d2", 0))})

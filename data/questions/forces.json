@@ -5791,7 +5791,7 @@
      "ans": "0.5"
     }
    ],
-   "feedback": "Mean time = ({t1} + {t2} + {t3}) ÷ 3\nMean time = {mt} s\nAverage speed = distance ÷ time\nAverage speed = {d} ÷ {mt}\nAverage speed = {ans} m/s",
+   "feedback": "Mean = ({t1} + {t2} + {t3}) ÷ 3\nMean = {mt} s\nAverage speed = distance ÷ time\nAverage speed = {d} ÷ {mt}\nAverage speed = {ans} m/s",
    "key_terms": [
     "average speed",
     "mean",
@@ -21159,7 +21159,7 @@
      "ans": "15 000"
     }
    ],
-   "feedback": "Thrust acts upwards. Weight acts downwards, and so does air resistance on a rising rocket.\nDownward forces = {Ws} + {Ds}\nDownward forces = {WD} N\nResultant force = {Ts} − {WD}\nResultant force = {ans} N",
+   "feedback": "Thrust acts upwards. Weight acts downwards, and so does air resistance on a rising rocket.\nDownward forces = {Ws} + {Ds}\nDownward forces = {WD} N\nResultant force:\nF = {Ts} − {WD}\nF = {ans} N",
    "key_terms": [
     "resultant force",
     "thrust",
@@ -43639,7 +43639,7 @@
      "ans": "0.6"
     }
    ],
-   "feedback": "Total momentum before = total momentum after. Both objects move the same way before, so add their momenta.\np = m × v\np before = ({mAs} × {uA}) + ({mBs} × {uB})\np before = {pA} + {pB}\np before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s",
+   "feedback": "Total momentum before = total momentum after. Both objects move the same way before, so add their momenta.\np = m × v\nMomentum before:\np = ({mAs} × {uA}) + ({mBs} × {uB})\np = {pA} + {pB}\np = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -43762,7 +43762,7 @@
      "ans": "−2"
     }
    ],
-   "feedback": "Total momentum before = total momentum after. Right is positive, so the object moving left has a velocity of −{uB} m/s.\np = m × v\np before = ({mAs} × {uA}) + ({mBs} × −{uB})\np before = {pA} − {pB}\np before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s\nA negative answer means they move to the left.",
+   "feedback": "Total momentum before = total momentum after. Right is positive, so the object moving left has a velocity of −{uB} m/s.\np = m × v\nMomentum before:\np = ({mAs} × {uA}) + ({mBs} × −{uB})\np = {pA} − {pB}\np = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s\nA negative answer means they move to the left.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -54091,7 +54091,7 @@
      "xA": "530"
     }
    ],
-   "feedback": "Children A and C both turn the seesaw the same way, so B's moment equals their two moments added together.\nW(B) × {dBs} = ({WAs} × {dAs}) + ({W2s} × {d2s})\nW(B) × {dBs} = {MA} + {MC}\nW(B) × {dBs} = {Mt}\nW(B) = {Mt} ÷ {dBs}\nW(B) = {xA} N",
+   "feedback": "Children A and C both turn the seesaw the same way, so B's moment equals their two moments added together.\nMoments of A and C:\nM = ({WAs} × {dAs}) + ({W2s} × {d2s})\nM = {MA} + {MC}\nM = {Mt} N m\nW(B) × {dBs} = {Mt}\nW(B) = {Mt} ÷ {dBs}\nW(B) = {xA} N",
    "key_terms": [
     "principle of moments",
     "moment"

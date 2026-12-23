@@ -60,12 +60,13 @@ def main(topics):
     for f in files:
         d = json.load(open(f, encoding="utf-8")); items = d["items"] if isinstance(d, dict) else d
         for it in items:
-            v0 = (it.get("variants") or [{}])[0]
-            for where, s in texts(it):
-                s = re.sub(r"\{(\w+)\}", lambda m: str(v0.get(m.group(1), "000")), str(s))
-                for r in runs(s):
-                    if len(r) > LIMIT:
-                        bad += 1; print("%s  %s  %d  %s" % (it["id"], where, len(r), r))
+            seen = set()
+            for n, v in enumerate(it.get("variants") or [{}]):   # every version of the numbers, not just the first
+                for where, s in texts(it):
+                    s = re.sub(r"\{(\w+)\}", lambda m: str(v.get(m.group(1), "000")), str(s))
+                    for r in runs(s):
+                        if len(r) > LIMIT and (where, r) not in seen:
+                            seen.add((where, r)); bad += 1; print("%s#%d  %s  %d  %s" % (it["id"], n, where, len(r), r))
     print("%d equations too long for a phone (over %d characters)" % (bad, LIMIT))
     return 1 if bad else 0
 

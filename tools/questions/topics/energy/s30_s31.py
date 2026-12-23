@@ -410,13 +410,13 @@ for b, desc, E, outs, kj in [
     v.append(d)
 numeric("S30-22", "P4.3", 1, "{desc}", "J", v,
         "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied. "
-        "Use the same unit for every value: {conv}.\nEnergy = {sub}\nEnergy = {ans} J",
+        "Use the same unit for every value: {conv}.\nE = {sub}\nE = {ans} J",
         ["conservation of energy", "dissipated"], wrong_from=["wa", "wb", "wc", "wd"])
 _split_by("S30-22", notes=("one output to take away", "two or more outputs to take away", "kJ and J mixed"), levels=(1, 2, 3))
 _item("S30-22a")["tests"]["wrong_from"] = ["wa"]
 _item("S30-22b")["tests"]["wrong_from"] = ["wa", "wb", "wc"]
-_item("S30-22a")["feedback"] = "Energy is conserved: the energy supplied equals the total energy transferred out. So take the energy that went to the named store away from the energy supplied.\nEnergy = {sub}\nEnergy = {ans} J"
-_item("S30-22b")["feedback"] = "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied.\nEnergy = {sub}\nEnergy = {ans} J"
+_item("S30-22a")["feedback"] = "Energy is conserved: the energy supplied equals the total energy transferred out. So take the energy that went to the named store away from the energy supplied.\nE = {sub}\nE = {ans} J"
+_item("S30-22b")["feedback"] = "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied.\nE = {sub}\nE = {ans} J"
 
 v = []
 for obj, G, T in [("A ball", 12, 1.5), ("A stone", 45, 3), ("A parcel dropped from a drone", 600, 140), ("An apple", 6.0, 0.4),
@@ -622,15 +622,15 @@ for b, desc, U, E, raw in [
     v.append(d)
 numeric("S31-01", "P4.4", 1, "{desc} What is its efficiency?", "%", v,
         "Both energies must be in the same unit: {conv}. The units cancel, so efficiency has no unit except %.\n"
-        "Efficiency = useful ÷ total × 100%\nEfficiency = {U} ÷ {E} × 100%\nEfficiency = {ans}%",
+        "Efficiency = useful ÷ total × 100%\n= {U} ÷ {E} × 100%\n= {ans}%",
         ["efficiency", "useful energy", "wasted energy"], wrong_from=["wa", "wb", "wc", "wd"])
 _split_by("S31-01", notes=("useful and total given", "kJ or MJ to convert", "wasted energy given"), levels=(1, 2, 3))
 _item("S31-01a")["tests"]["wrong_from"] = ["wa", "wb"]
 _item("S31-01b")["tests"]["wrong_from"] = ["wa", "wb", "wc"]
 _item("S31-01c")["tests"]["wrong_from"] = ["wa", "wb", "wd"]
-_item("S31-01a")["feedback"] = "Efficiency = useful ÷ total × 100%\nEfficiency = {U} ÷ {E} × 100%\nEfficiency = {ans}%\nThe useful energy is always the smaller one, so the answer can't be more than 100%."
+_item("S31-01a")["feedback"] = "Efficiency = useful ÷ total × 100%\n= {U} ÷ {E} × 100%\n= {ans}%\nThe useful energy is always the smaller one, so the answer can't be more than 100%."
 _item("S31-01c")["feedback"] = "First find the useful energy: energy supplied − energy wasted. Using the wasted energy on top gives the fraction wasted instead.\n" \
-    "Useful energy = {E} − {W}\nUseful energy = {U} {un}\nEfficiency = useful ÷ total × 100%\nEfficiency = {U} ÷ {E} × 100%\nEfficiency = {ans}%"
+    "Useful energy = {E} − {W}\nUseful energy = {U} {un}\nEfficiency = useful ÷ total × 100%\n= {U} ÷ {E} × 100%\n= {ans}%"
 
 v = []
 for dev, E, U, uform, W in [("an electric motor", 250, 175, "to the kinetic store of its load", 75), ("a kettle", 3000, 2700, "to the thermal store of the water", 300),

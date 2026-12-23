@@ -165,7 +165,7 @@ for T, W, D in [(60000, 40000, 5000), (9000, 6000, 1200), (150000, 120000, 8000)
 numeric("S7-07", "P1.15", 2,
         "A rocket is rising during its launch. Its engine gives an upward thrust of {Ts} N. Its weight is {Ws} N and air resistance on it is {Ds} N. What is the size of the resultant force on the rocket?",
         "N", v,
-        "Thrust acts upwards. Weight acts downwards, and so does air resistance on a rising rocket.\nDownward forces = {Ws} + {Ds}\nDownward forces = {WD} N\nResultant force = {Ts} − {WD}\nResultant force = {ans} N",
+        "Thrust acts upwards. Weight acts downwards, and so does air resistance on a rising rocket.\nDownward forces = {Ws} + {Ds}\nDownward forces = {WD} N\nResultant force:\nF = {Ts} − {WD}\nF = {ans} N",
         ["resultant force", "thrust", "weight"], wrong_from=["T+W+D", "T-W", "T-D", "T-W+D"])
 
 v = []

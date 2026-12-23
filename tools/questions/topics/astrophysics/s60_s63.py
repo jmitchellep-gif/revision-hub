@@ -1734,9 +1734,10 @@ import re as _wre
 
 
 def _wt(x):
-    """A time or length in working: in full below 10 million, otherwise standard form to 3 s.f."""
+    """A time or length in working: in full below 10 million, otherwise standard form to 4 s.f., one more than the
+    answer, so working from the numbers shown gives the same 3 s.f. answer."""
     x = float("%.12g" % x)
-    return _n(int(x) if x == int(x) else x) if abs(x) < 1e7 else _wn(x)
+    return _n(int(x) if x == int(x) else x) if abs(x) < 1e7 else _sfig(x, 4)
 
 
 def _bk(s):
@@ -1796,21 +1797,23 @@ def _f6301(v):
 
 _wk("S63-01", "{cv}" + _V + "\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s", lambda v: dict(_f6301(v), C=_sfig(2 * PI * v["R"], 4)))
 
-_T02 = "{cv}" + _V + "\n{vu} = 2 × π × {Rm} ÷ T\nT = 2 × π × {Rm} ÷ {vb}\nT = {Tx} s"
-_wk("S63-02", {"a": _T02, "b": _T02, "c": _T02 + "\nThere are 86 400 s in 1 day.\nT = {Tb} ÷ 86 400\nT = {xA} days"},
+_T02 = "{cv}" + _V + "\nDistance = 2 × π × {Rm}\nDistance = {C} m\n{vu} = {C} ÷ T\nT = {C} ÷ {vb}\nT = {Tx} s"
+_wk("S63-02", {"a": _T02, "b": _T02, "c": _T02.replace("{Tx}", "{T4}") + "\nThere are 86 400 s in 1 day.\nT = {T4b} ÷ 86 400\nT = {xA} days"},
     lambda v: {"cv": ("Use r in m: %s is %s m.\n" % (v["r"], _wn(v["R"]))) if v["r"].endswith("km") else "",
                "Rm": _wn(v["R"]) if v["r"].endswith("km") else v["r"][:-2], "vb": _bk(v["vs"][:-4]), "vu": v["vs"][:-4],
-               "Tx": _wt(float("%.3g" % (2 * PI * v["R"] / v["v"]))), "Tb": _bk(_wt(float("%.3g" % (2 * PI * v["R"] / v["v"]))))})
+               "Tx": _wn(float("%.3g" % (2 * PI * v["R"] / v["v"]))), "C": _sfig(2 * PI * v["R"], 4 if "%.3g" % (float("%.4g" % (2 * PI * v["R"])) / v["v"]) == "%.3g" % (2 * PI * v["R"] / v["v"]) else 5), "Tb": _bk(_wn(float("%.3g" % (2 * PI * v["R"] / v["v"])))),
+               # part c goes on to days, so it keeps a 4th figure in seconds
+               "T4": _wt(float("%.4g" % (2 * PI * v["R"] / v["v"]))), "T4b": _bk(_wt(float("%.4g" % (2 * PI * v["R"] / v["v"]))))})
 
-_wk("S63-03", "{cv}" + _V + "\n{vs} = 2 × π × r ÷ {Tb}\nr = {vs} × {Tb} ÷ (2 × π)\nr = {xA} m",
-    lambda v: {"Tb": _bk(_wt(v["T"])),
+_wk("S63-03", "{cv}" + _V + "\n{vs} = 2 × π × r ÷ {Tb}\n2 × π × r = {vs} × {Tb}\n2 × π × r = {D} m\nr = {D} ÷ (2 × π)\nr = {xA} m",
+    lambda v: {"Tb": _bk(_wt(v["T"])), "D": _sfig(v["v"] * v["T"], 4),
                "cv": "" if v["Ts"].endswith(" s") else "Use T in s: %s is %s × %s, which is %s s.\n" % (v["Ts"], v["Ts"].rsplit(" ", 1)[0], _TF[v["Ts"].rsplit(" ", 1)[1]], _wt(v["T"]))})
 
 _wk("S63-04", "One orbit is once round the circle: its circumference.\nDistance = 2 × π × r\nDistance = 2 × π × {Rm}\nDistance = {xA} m",
     lambda v: {"Rm": v["r"][:-2]})
 
-_wk("S63-05", "The orbital radius is half the diameter.\nr = {dn} ÷ 2\nr = {rk} km\nThat is {rm} m (km × 1000).\n" + _V + "\nv = 2 × π × {rm} ÷ {Tb}\nv = {xA} m/s",
-    lambda v: {"dn": v["d"][:-3], "rk": _wt(v["dk"] / 2), "rm": _wn(v["dk"] * 500), "Tb": _bk(v["Ts"])})
+_wk("S63-05", "The orbital radius is half the diameter.\nr = {dn} ÷ 2\nr = {rk} km\nThat is {rm} m (km × 1000).\n" + _V + "\nDistance = 2 × π × {rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
+    lambda v: {"dn": v["d"][:-3], "rk": _wt(v["dk"] / 2), "rm": _wre.sub(r"\.?0+(?= ×)", "", _sfig(v["dk"] * 500, 4)), "Tb": _bk(v["Ts"]), "C": _sfig(2 * PI * v["dk"] * 500, 4)})
 
 _wk("S63-06", "{tw}\nT = {Tg_} × {f}\nT = {xA} s",
     lambda v: (lambda tg, tu: {"tw": _TW[tu], "Tg_": tg, "f": _TF[tu], "xA": _wt(v["answer"])})(

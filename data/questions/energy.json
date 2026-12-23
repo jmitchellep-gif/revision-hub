@@ -1854,7 +1854,7 @@
      "ans": "51"
     }
    ],
-   "feedback": "Energy is conserved: the energy supplied equals the total energy transferred out. So take the energy that went to the named store away from the energy supplied.\nEnergy = {sub}\nEnergy = {ans} J",
+   "feedback": "Energy is conserved: the energy supplied equals the total energy transferred out. So take the energy that went to the named store away from the energy supplied.\nE = {sub}\nE = {ans} J",
    "key_terms": [
     "conservation of energy",
     "dissipated"
@@ -1923,7 +1923,7 @@
      "wc": 900
     }
    ],
-   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied.\nEnergy = {sub}\nEnergy = {ans} J",
+   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied.\nE = {sub}\nE = {ans} J",
    "key_terms": [
     "conservation of energy",
     "dissipated"
@@ -1998,7 +1998,7 @@
      "wd": 4.2
     }
    ],
-   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied. Use the same unit for every value: {conv}.\nEnergy = {sub}\nEnergy = {ans} J",
+   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied. Use the same unit for every value: {conv}.\nE = {sub}\nE = {ans} J",
    "key_terms": [
     "conservation of energy",
     "dissipated"
@@ -2990,7 +2990,7 @@
      "conv": ""
     }
    ],
-   "feedback": "Efficiency = useful ÷ total × 100%\nEfficiency = {U} ÷ {E} × 100%\nEfficiency = {ans}%\nThe useful energy is always the smaller one, so the answer can't be more than 100%.",
+   "feedback": "Efficiency = useful ÷ total × 100%\n= {U} ÷ {E} × 100%\n= {ans}%\nThe useful energy is always the smaller one, so the answer can't be more than 100%.",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -3073,7 +3073,7 @@
      "wc": 35000.0
     }
    ],
-   "feedback": "Both energies must be in the same unit: {conv}. The units cancel, so efficiency has no unit except %.\nEfficiency = useful ÷ total × 100%\nEfficiency = {U} ÷ {E} × 100%\nEfficiency = {ans}%",
+   "feedback": "Both energies must be in the same unit: {conv}. The units cancel, so efficiency has no unit except %.\nEfficiency = useful ÷ total × 100%\n= {U} ÷ {E} × 100%\n= {ans}%",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -3157,7 +3157,7 @@
      "wd": 30.0
     }
    ],
-   "feedback": "First find the useful energy: energy supplied − energy wasted. Using the wasted energy on top gives the fraction wasted instead.\nUseful energy = {E} − {W}\nUseful energy = {U} {un}\nEfficiency = useful ÷ total × 100%\nEfficiency = {U} ÷ {E} × 100%\nEfficiency = {ans}%",
+   "feedback": "First find the useful energy: energy supplied − energy wasted. Using the wasted energy on top gives the fraction wasted instead.\nUseful energy = {E} − {W}\nUseful energy = {U} {un}\nEfficiency = useful ÷ total × 100%\n= {U} ÷ {E} × 100%\n= {ans}%",
    "key_terms": [
     "efficiency",
     "useful energy",

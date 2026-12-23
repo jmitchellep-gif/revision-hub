@@ -520,7 +520,7 @@ for rs, anomaly in [(("2.68", "2.71", "2.69", "3.10", "2.72"), 3), (("7.86", "7.
 numeric("S38-05", "P5.4", 2, "A student finds the density of a metal five times. Her results, in g/cm³, are {r1}, {r2}, {r3}, {r4} and {r5}. "
         "Calculate the mean density, leaving out the anomalous result.", "g/cm³", v,
         "An anomalous result doesn't fit the pattern of the others. Leave it out, add the other four and divide by 4. Give the mean to the same number of decimal places as the data.\n"
-        "Total = {sum4}\nTotal = {tot}\nMean = {tot} ÷ 4\nMean = {mean} g/cm³",
+        "Add them: {sum4}\nTotal = {tot}\nMean = {tot} ÷ 4\nMean = {mean} g/cm³",
         ["anomalous result", "mean", "density"],
         wrong_from=["(r1+r2+r3+r4+r5)/5", "(r1+r2+r3+r4+r5)/4", "s4/5", "s4"])
 

@@ -4850,7 +4850,7 @@
      "mean": "11.32"
     }
    ],
-   "feedback": "An anomalous result doesn't fit the pattern of the others. Leave it out, add the other four and divide by 4. Give the mean to the same number of decimal places as the data.\nTotal = {sum4}\nTotal = {tot}\nMean = {tot} ÷ 4\nMean = {mean} g/cm³",
+   "feedback": "An anomalous result doesn't fit the pattern of the others. Leave it out, add the other four and divide by 4. Give the mean to the same number of decimal places as the data.\nAdd them: {sum4}\nTotal = {tot}\nMean = {tot} ÷ 4\nMean = {mean} g/cm³",
    "key_terms": [
     "anomalous result",
     "mean",

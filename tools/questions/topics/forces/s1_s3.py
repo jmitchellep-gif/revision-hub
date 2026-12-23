@@ -642,7 +642,7 @@ for th, d, ts in [("a toy car", "1.20", (2.2, 2.5, 2.5)), ("a toy car", "0.90", 
     v.append({"th": th, "d": d, "t1": f % t1, "t2": f % t2, "t3": f % t3, "mt": f % ((t1 + t2 + t3) / 3), "answer": r6(float(d) / ((t1 + t2 + t3) / 3))})
     v[-1]["ans"] = nf(v[-1]["answer"])
 numeric("S2-25", "P1.5", 2, "A student times {th} as it rolls {d} m along a flat floor. She carries out three runs in total. Her times are {t1} s, {t2} s and {t3} s. Calculate the average speed, using the mean time.", "m/s", v,
-        "Mean time = ({t1} + {t2} + {t3}) ÷ 3\nMean time = {mt} s\nAverage speed = distance ÷ time\nAverage speed = {d} ÷ {mt}\nAverage speed = {ans} m/s",
+        "Mean = ({t1} + {t2} + {t3}) ÷ 3\nMean = {mt} s\nAverage speed = distance ÷ time\nAverage speed = {d} ÷ {mt}\nAverage speed = {ans} m/s",
         ["average speed", "mean", "practical"], wrong_from=["d/t1", "d/t3", "d/(t1+t2+t3)", "(t1+t2+t3)/3/d"], not_with=["S2-20"])
 
 v = []
