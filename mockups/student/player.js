@@ -358,7 +358,7 @@ window.Run = (function () {
     var b = document.querySelector('[data-act=check]'); if (b) b.disabled = !answered(find(run.steps[i]), run.resp[i], run.part[i]); keep();
   }
   function onKey(e) {
-    if (!run || run.over || !document.querySelector('.card') || document.body.classList.contains('lt-open') || document.querySelector('.menu,.veil') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!run || run.over || !document.querySelector('.card') || (document.body.classList.contains('lt-open') && !e.target.matches('.card input')) || document.querySelector('.menu,.veil') || e.ctrlKey || e.metaKey || e.altKey) return;
     if (isDiag(run) && e.repeat) return;
     if (e.key === 'Enter' && (!e.target.closest('button,a') || e.target.closest('.on[data-f]'))) { var g = document.querySelector('.act .gold:not([disabled])'); if (g) { e.preventDefault(); g.click(); } }
     var k = A.indexOf(e.key.toUpperCase()); if (e.key.length === 1 && k >= 0 && !e.target.matches('input') && !run.done[run.pos] && run.steps[run.pos].k === 'q' && find(run.steps[run.pos]).type === 'mcq') { var o = document.querySelectorAll('.card .answers .ans')[k]; if (o) o.click(); }

@@ -219,7 +219,7 @@ window.Pages = (function () {
       if (p === 'topics') out = topics(); else if (p === 'topic' && S.TOPICS[+a]) out = topic(+a); else if (p === 'star' && S.by[a]) out = star(a); else if (/^(notes|cards)$/.test(p) && COSMOS_NOTES[a]) out = Learn.page(p, a); else if (p === 'rate' && S.TOPICS[+a]) out = rating(+a); else if (p === 'result') out = result();
       else if (p === 'diagnostic' && S.TOPICS[+a]) { out = Diagnostic.draw(+a, { head: head, gold: gold, other: other }); if (!out) { location.replace('#topic/' + a); return; } } else if (p === 'exams') { out = examsPage(+a); on = 'exams'; } else if (p === 'labs') { out = labs(); on = 'labs'; } else if (p === 'skills') { out = skills(); on = 'skills'; } else if (p === 'plan') { out = Plan.draw(a); on = 'plan'; } else if (p === 'galaxy' && S.story()) { Galaxy.before(); out = Galaxy.draw(+a); on = 'galaxy'; } else { out = home(); on = 'home'; } }
     if (Plan.live() && (p === 'run' || p === 'result' || p === 'rate')) on = 'plan';
-    bar(on); document.body.className = 'p-' + p + (S.story() ? '' : ' plain'); $('#page').innerHTML = out;
+    bar(on); document.body.className = 'p-' + p + (S.story() ? '' : ' plain') + (document.body.classList.contains('lt-open') ? ' lt-open' : ''); $('#page').innerHTML = out;
     if (p === 'run') { Run.fit(); var box = document.querySelector('.card input'); if (box && innerWidth > 760) box.focus({ preventScroll: true }); }
     if (shown !== location.hash) { scrollTo(0, 0); shown = location.hash; }
     if (p === 'home' || p === '') { var t = S.tasks()[0]; if (t.run) (t.run.stars || [t.run.star]).forEach(function (s) { S.load(S.by[s].t).catch(function () {}); }); }

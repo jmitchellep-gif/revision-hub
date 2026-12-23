@@ -182,11 +182,13 @@ function render(){const d=$("#ltDrawer");if(d){d.innerHTML=html();if(TOOL===0)cS
 function open(i){if(i!=null)TOOL=i;save();let d=$("#ltDrawer");if(!d){d=document.createElement("aside");d.id="ltDrawer";d.className="drawer lt";d.setAttribute("aria-label","Tools");document.body.appendChild(d)}
  if(!d.classList.contains("open"))BACK=document.activeElement;render();requestAnimationFrame(()=>{d.classList.add("open");document.body.classList.add("lt-open");const f=d.querySelector("[data-tool][aria-selected=true]")||d.querySelector("button");if(f)f.focus()})}
 let BACK=null;
+/* beside the page, not over it: laptops, on pages with the tool rail and on the student view's question pages */
+const beside=()=>{const c=document.body.classList;return c.contains("has-toolrail")&&innerWidth>600||c.contains("p-run")&&innerWidth>1100};
 function close(){const d=$("#ltDrawer");if(d)d.classList.remove("open");document.body.classList.remove("lt-open");if(BACK&&BACK.focus&&document.contains(BACK))BACK.focus();BACK=null}
 document.addEventListener("click",e=>{const o=e.target.closest("[data-lt-open]");if(o){e.preventDefault();e.stopPropagation();const i=+o.dataset.ltOpen;const d=$("#ltDrawer");if(d&&d.classList.contains("open")&&TOOL===i)close();else open(i);return}
  const d=$("#ltDrawer");if(!d||!d.classList.contains("open"))return;
- /* on pages with the tool rail the drawer sits beside the page on laptops, so reading or clicking the question keeps it open */
- if(!e.target.closest("#ltDrawer")){if(!e.target.closest(".toolrail,.toast")&&!(document.body.classList.contains("has-toolrail")&&innerWidth>600))close();return}
+ /* where the drawer sits beside the page, reading or clicking the question keeps it open */
+ if(!e.target.closest("#ltDrawer")){if(!e.target.closest(".toolrail,.toast")&&!beside())close();return}
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.lt==="close")return close();if(b.dataset.lt==="undo")return undo();
  if(b.dataset.tool){TOOL=+b.dataset.tool;save();return render()}
@@ -199,7 +201,7 @@ document.addEventListener("click",e=>{const o=e.target.closest("[data-lt-open]")
  if(b.dataset.rate){const key=b.dataset.key,s=HK.S.find(x=>x.id===key),ids=s?s.pts:[key],n=+b.dataset.rate;setR(ids,n);if(s&&n===3)OPENST=s.id;render()}},true);
 document.addEventListener("keydown",e=>{const d=$("#ltDrawer");if(!d||!d.classList.contains("open"))return;
  if(e.key==="Escape"){close();return}
- if(e.key==="Tab"){const f=[...d.querySelectorAll("button:not([disabled]),input,[tabindex]:not([tabindex='-1'])")];if(!f.length)return;const i=f.indexOf(document.activeElement);
+ if(e.key==="Tab"){if(beside()&&!d.contains(document.activeElement))return;const f=[...d.querySelectorAll("button:not([disabled]),input,[tabindex]:not([tabindex='-1'])")];if(!f.length)return;const i=f.indexOf(document.activeElement);
   if(i<0||(!e.shiftKey&&i===f.length-1)||(e.shiftKey&&i===0)){e.preventDefault();f[i<0||!e.shiftKey?0:f.length-1].focus()}return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&TOOL===2){e.preventDefault();undo();return}
  if(TOOL!==0||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;

@@ -100,6 +100,9 @@ window.Stu = (function () {
     return L.stage < 2 ? need(n) + (story ? ' lights it' : ' moves it on') : L.stage === 2 ? Math.ceil(n * RULES.strong / 100) + '/' + n + (story ? ' makes it main-sequence' : ' makes it strong') : '';
   }
   function checkLength(s) { return life()[s].fading ? 5 : 10; }
+  /** Minutes for a lesson: our estimates, longer for the stars that have a full one (learn-radioactivity.js). */
+  var LESSON = { S52: 8, S55: 14 };
+  function learnMins(s) { return LESSON[s] || 2 * by[s].pts.length + 1; }
   function mins(n) { return 'About ' + n + ' minutes'; }
   function questions(n) { return n + ' questions · ' + mins(n); }
 
@@ -108,7 +111,7 @@ window.Stu = (function () {
     var L = life()[s], c = lastCheck(s), n = name(s), T = TOPICS[by[s].t], lv = L.level;
     var said = c ? 'Your last check was ' + c.got + '/' + c.of + ' ' + when(c.t) : '';
     if (kind === 'review') return { kind: kind, star: s, title: 'Review ' + n, why: why === 'missed' || !c ? said : (story ? 'This star is fading. ' : 'Due for review. ') + 'You last passed it ' + when(c.t), len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or review ' + n };
-    if (kind === 'learn') return { kind: kind, star: s, title: 'Learn ' + n, why: said || (lv ? 'You rated this ' + lv : ''), len: mins(2 * by[s].pts.length + 1), btn: 'Start learning', run: { type: 'learn', star: s }, or: 'Or learn ' + n };
+    if (kind === 'learn') return { kind: kind, star: s, title: 'Learn ' + n, why: said || (lv ? 'You rated this ' + lv : ''), len: mins(learnMins(s)), m: learnMins(s), btn: 'Start learning', run: { type: 'learn', star: s }, or: 'Or learn ' + n };
     if (kind === 'exam') return { kind: kind, star: s, title: 'Exam questions on ' + n, why: CosmosStars.word(L, story) + ' in ' + T, len: '', btn: 'Open the questions', href: examUrl(s), or: 'Or try exam questions on ' + n };
     var y = kind === 'confirm' && lv ? 'You rated this ' + lv + (L.tries && latest(s).state === 'judged' ? '. Your latest result is ' + latest(s).pct + '%' : L.tries && latest(s).answers ? '. ' + latest(s).answers + (latest(s).answers === 1 ? ' answer' : ' answers') + ' so far' : L.stage ? '' : ', with no results yet')
       : c ? said : 'Next in ' + T;
