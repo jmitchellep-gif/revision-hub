@@ -548,7 +548,7 @@ function bItemHTML(b, k, lock){
   } else if (!lock){
     h += '<textarea class="ans" data-bans rows="' + Math.min(8, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '">' + esc(b.ans) + '</textarea>' + finalHTML(p, b, false).replace("data-fin", "data-bfin").replace('id="fin"', 'id="fin' + k + '"').replace('for="fin"', 'for="fin' + k + '"');
   } else {
-    h += '<div class="ans locked">' + highlight(b.ans, p) + '</div>' + finalHTML(p, b, true) +
+    h += (String(b.ans || "").trim() || !String(b.fin || "").trim() ? '<div class="ans locked">' + highlight(b.ans, p) + '</div>' : '') + finalHTML(p, b, true) +
       (b.auto ? '<p class="fb ok">' + ic("tick") + 'Right: full marks</p>' : '') +
       '<div class="marking">' + markingHTML(p, b).replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-guided/g, "data-guided-r") + '</div>';
   }
@@ -669,7 +669,7 @@ function labelKey(l){ return (String(l).match(/\(([a-z]+)\)/g) || []).map(functi
 function buildPaper(){
   var d = paperDef(), all = [].concat.apply([], S.map(function(s){ return partsOf(s.id); })), B = [], qs = [];
   d.qs.forEach(function(q, n){
-    var ps = all.filter(function(p){ return p.id.replace(/(Q\d+).*/, "$1") === q; }).sort(function(a, b){ return labelKey(a.label) < labelKey(b.label) ? -1 : 1; });
+    var ps = all.filter(function(p){ return p.id.replace(/(Q\d+).*/, "$1") === q && (d.skip || []).indexOf(p.id) < 0; }).sort(function(a, b){ return labelKey(a.label) < labelKey(b.label) ? -1 : 1; });
     var seen = [], first = B.length;
     ps.forEach(function(p){
       // each part shows only the set-up it adds; earlier parts are above it on the paper (and their answers are not given)
@@ -707,7 +707,7 @@ function gradeFor(got, of){ var g = gradeTable(), m = gradeMarks(of); if (!g) re
 function selfMarked(){ return RV.B.filter(function(b){ return !b.part.opts.length && !b.auto; }).length; }
 function gradeWhy(){
   var g = gradeTable(), dsa = route() === "4SD0", m = gradeMarks(RV.total);
-  return '<div class="gwhy"><p>Each grade starts at the percentage where it started in Pearson\'s published grade boundaries, averaged over the ' + g.series.length + ' exam series we use from ' + esc(g.series[0]) + ' to ' + esc(g.series[g.series.length - 1]) + '. Series from November 2021 to January 2023 are left out: their boundaries were much lower while grading returned to normal after the pandemic. On this paper of ' + RV.total + ' marks, that gives these lowest marks for each grade.' +
+  return '<div class="gwhy"><p>Each grade starts at the percentage where it started in Pearson\'s published grade boundaries, averaged over the ' + g.series.length + ' exam series we use from ' + esc(g.series[0]) + ' to ' + esc(g.series[g.series.length - 1]) + '. ' + (dsa ? '' : 'Series from November 2021 to January 2023 are left out: their boundaries were much lower while grading returned to normal after the pandemic. ') + ' On this paper of ' + RV.total + ' marks, that gives these lowest marks for each grade.' +
     (dsa ? ' Double Award grades come from the biology, chemistry and physics papers together, so this is the grade you would get if your other two sciences went the same way.' : ' A real grade comes from both papers, 1P and 2P, and from where Pearson sets the boundaries that year.') +
     ' Questions picked from different papers are not one real paper, so treat the grade as a guide.</p>' +
     '<ul class="gtab" aria-label="Lowest mark for each grade on this paper">' + g.grades.map(function(x, i){ return '<li><b>' + esc(x) + '</b><span>from ' + m[i] + ' marks</span></li>'; }).join("") + '</ul></div>';
@@ -723,8 +723,9 @@ function renderPaperResults(got, of, open){
     '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div><div class="stat"><b>' + pc + '%</b><span>' + (open ? 'so far' : 'of the marks') + '</span></div>' + gbox + '</div>' +
     (open ? '<p>Mark your written answers below: ' + open + ' to go. The clock has stopped.</p>'
           : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. Your real grade depends on whole papers. <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
-            '<div class="acts"><button class="btn done" data-rsave' + (RV.saved ? " disabled" : "") + '>' + (RV.saved ? "Saved to your stars" : "Save to your stars") + '</button></div>') +
+            '<p class="saved">' + ic("tick") + 'Saved</p>') +
     '</section>' + paperBody(true);
+  if (!open && !RV.saved){ savePaper(); RV.saved = true; }
   $("#main").innerHTML = h;
 }
 // a finished paper, saved as the hub reads it (agreed with the hub thread, 23 Dec): ordinary "Topic review" rows, one
