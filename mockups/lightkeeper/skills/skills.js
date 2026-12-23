@@ -54,11 +54,12 @@
     return { v: Number(m[1]), typed, unitOk: !bare || same.indexOf(low(bare)) >= 0 };
   }
   function right(it, a) {
+    if (it.type === 'place') { const R = RUNGS['8.4'], p = R.parse(a); return !!p && R.near(p, it.key); }
     if (it.type === 'num') { const r = readAns(a, it.unit); return !!r && r.unitOk && Math.abs(r.v - it.answer) <= 1e-9 * Math.max(1, Math.abs(it.answer)); }   // every key is an exact count of squares
     return String(a) === String(it.answer);
   }
   /** the student's answer as shown back to them, with the unit once */
-  function shown(it, a) { const r = readAns(a, it.unit); return !r ? String(a) : num(r.v) + ' ' + (r.typed || it.unit); }
+  function shown(it, a) { if (it.type === 'place') return it.shown(a); const r = readAns(a, it.unit); return !r ? String(a) : num(r.v) + ' ' + (r.typed || it.unit); }
   function wrongUnit(it, a) { const r = readAns(a, it.unit); return !!r && !r.unitOk; }
 
   /* ---- icons (stroke only, coloured by CSS) ---- */
@@ -114,7 +115,7 @@
   function render() {
     const m = document.getElementById('main'), rung = S.rung;
     m.innerHTML = head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
-    fitFigs();
+    fitFigs(); capFigs();
     const f = m.querySelector('input.tx'); if (f && !f.disabled) f.focus();
   }
   /* A figure shrunk to fit a narrow screen keeps its text readable: --gs is how much it was shrunk, and the CSS sizes its text to make up for it. */
@@ -166,7 +167,20 @@
       svg.setAttribute('viewBox', [x0, y0, x1 - x0, y1 - y0].map(v => v.toFixed(1)).join(' ')); svg.setAttribute('height', (y1 - y0).toFixed(1)); svg.setAttribute('width', (x1 - x0).toFixed(1));
     });
   }
-  window.addEventListener('resize', fitFigs);
+  /* On a laptop a question's figure ends inside the first screen (P15): a figure taller than the room left is drawn narrower.
+     Then fitted again, so its text sizes go with the width it ended at. */
+  function capFigs() {
+    if (innerWidth <= 760) return;
+    let changed = false;
+    document.querySelectorAll('#main .qitem:not(.stack) .qfig svg.gfig').forEach(svg => {
+      svg.style.width = '';
+      const r = svg.getBoundingClientRect(), below = svg.closest('.qfig').getBoundingClientRect().bottom - r.bottom;
+      const room = innerHeight - (r.top + scrollY) - below - 24;
+      if (r.height > room && room > 200) { svg.style.width = (r.width * room / r.height).toFixed(0) + 'px'; changed = true; }
+    });
+    if (changed) fitFigs();
+  }
+  window.addEventListener('resize', () => { fitFigs(); capFigs(); });
   document.addEventListener('toggle', fitFigs, true);
 
   /* ---- Learn ---- */
@@ -192,13 +206,16 @@
   /* One question per screen: the figure on the left, the question, answer and button beside it (no scrolling on a
      laptop, correction P15). After an answer the figure shows the reading taught on it, with one short sentence. */
   function qitem(it, j, inner, foot, taught, after) {
-    return '<div class="qitem' + (S.review ? ' stack' : '') + '"><div class="qfig"><div class="figw">' + (taught && it.figT ? it.figT : it.fig) + '</div>' + (after || '') + '</div><div class="qside">' +
+    const f = taught && it.figT ? it.figT : it.fig, svg = typeof f === 'function' ? f(S.ans[j], !!S.done[j] || !!S.review) : f;
+    // a square plotting grid takes the column's full height, so its feedback goes beside it, under the answer
+    const side = !!it.P && !S.review;
+    return '<div class="qitem' + (S.review ? ' stack' : '') + (it.P ? ' sq' : '') + '"><div class="qfig"><div class="figw">' + svg + '</div>' + (side ? '' : after || '') + '</div><div class="qside">' +
       (S.items && S.items.length > 1 && !S.review ? '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' : '') +
-      '<p class="q" data-check="question">' + esc(it.stem) + '</p>' + inner + (foot || '') + '</div></div>';
+      '<p class="q" data-check="question">' + esc(it.stem) + '</p>' + inner + (side ? after || '' : '') + (foot || '') + '</div></div>';
   }
   function choiceBody(it, j, feedback) {
     const a = S.ans[j], done = S.done[j];
-    return '<div class="copts' + (it.spot ? ' texts' : ' vals') + '">' + it.opts.map(o => {
+    return '<div class="copts' + (it.spot ? ' texts' : it.P ? ' vals row' : ' vals') + '">' + it.opts.map(o => {
       // marking (correction Q10): a tick only on the student's right choice, a cross only on their wrong one
       const cls = done && feedback ? (o.k === it.answer ? (o.k === a ? ' right' : ' key') : o.k === a ? ' wrong' : '') : (o.k === a ? ' on' : '');
       const mark = done && feedback && o.k === a ? '<span class="cmk">' + (o.k === it.answer ? I.ok : I.x) + '</span>' : '';
@@ -219,7 +236,9 @@
       (it.type === 'choice' && !ok && !it.spot ? '<p class="say">' + nb(it.opts.find(o => o.k === a).why) + '.</p>' : '') +
       (!ok && it.type === 'choice' && !it.spot ? '' : '<p class="say">' + nb(say) + '</p>');   // a wrong pick gets one sentence, its slip; the figure shows the right reading
   }
-  function itemBody(it, j, feedback) { return it.type === 'num' ? numBody(it, j, feedback) : choiceBody(it, j, feedback); }
+  function itemBody(it, j, feedback) { return it.type === 'num' ? numBody(it, j, feedback) : it.type === 'place' ? '' : choiceBody(it, j, feedback); }
+  /** an answer is ready to mark: a valid number and unit, a choice made or a cross placed */
+  function ready(it, a) { return it.type === 'num' ? !!readAns(a, it.unit) : !!a; }
 
   /** a number never parts from its unit at the end of a line */
   function nb(t) {
@@ -237,7 +256,7 @@
     }
     const it = S.items[S.i], j = S.i, done = S.done[j], last = j + 1 >= S.items.length;
     const foot = '<div class="after">' + (done ? '<button class="btn main" data-act="nextq">' + (!last ? 'Next' : S.step === 4 ? 'See your score' : 'Next') + '</button>'
-      : it.type === 'num' ? '<button class="btn main" data-act="check" data-j="' + j + '"' + (readAns(S.ans[j], it.unit) ? '' : ' disabled') + '>Check</button>' : '') + '</div>';
+      : it.type !== 'choice' ? '<button class="btn main" data-act="check" data-j="' + j + '"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>Check</button>' : '') + '</div>';
     return qitem(it, j, itemBody(it, j, true), foot, done, done ? '<div class="fbw">' + fbOf(it, S.ans[j]) + '</div>' : '');
   }
 
@@ -254,7 +273,7 @@
     }
     if (S.i >= S.items.length) return testResult(rung);
     const it = S.items[S.i], j = S.i, last = j + 1 >= S.items.length;
-    const foot = '<div class="after"><button class="btn ' + (last ? 'done' : 'main') + '" data-act="tnext"' + ((it.type === 'num' ? readAns(S.ans[j], it.unit) : S.ans[j]) ? '' : ' disabled') + '>' + (last ? 'Finish' : 'Next') + '</button></div>';
+    const foot = '<div class="after"><button class="btn ' + (last ? 'done' : 'main') + '" data-act="tnext"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>' + (last ? 'Finish' : 'Next') + '</button></div>';
     return '<section class="box tbox">' + qitem(it, j, itemBody(it, j, false), foot, false) + '</section>';
   }
 
@@ -266,7 +285,7 @@
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
         const yours = 'You: ' + (a ? (it.type === 'choice' ? a : shown(it, a)) : 'no answer');
-        const key = it.type === 'choice' ? it.answer : num(it.answer) + ' ' + it.unit;
+        const key = it.type === 'choice' ? it.answer : it.type === 'place' ? it.keyText : num(it.answer) + ' ' + it.unit;
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +
           '<span class="rq">' + esc(it.stem) + '</span><span class="ry"><span>' + esc(yours) + '</span>' + (g ? '' : '<span>Answer: ' + esc(key) + '</span>') + '</span>' + I.more + '</summary>' +
           '<div class="rb">' + qitem(it, j, itemBody(it, j, true), '', true, '<div class="fbw">' + fbOf(it, a) + '</div>').replace(/<p class="q" data-check="question">.*?<\/p>/, '') + '</div></details>';
@@ -302,7 +321,7 @@
     if (act === 'next') startStep(Math.min(S.step + 1, 4));
     else if (act === 'check') {
       const j = +b.dataset.j; if (S.items[j].type === 'num') grab();
-      if (S.items[j].type === 'num' ? !readAns(S.ans[j], S.items[j].unit) : !S.ans[j]) return;
+      if (!ready(S.items[j], S.ans[j])) return;
       S.done[j] = true; render();
     } else if (act === 'nextq') {
       S.i++;
@@ -322,7 +341,7 @@
     }
     else if (act === 'tnext') {
       if (S.items[S.i].type === 'num') grab();
-      if (S.items[S.i].type === 'num' ? !readAns(S.ans[S.i], S.items[S.i].unit) : !S.ans[S.i]) return;
+      if (!ready(S.items[S.i], S.ans[S.i])) return;
       S.done[S.i] = true; S.i++;
       setProg(S.rung.id, p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; });
       if (S.i >= S.items.length) {
@@ -333,6 +352,27 @@
       }
       render(); window.scrollTo(0, 0);
     }
+  });
+  /* 8.4: a click on the grid places the cross at the nearest half small square; a second click moves it.
+     Arrow keys move it by half a small square, Esc takes it away, Ctrl+Z (Cmd+Z on a Mac) puts back the one before, Enter checks. */
+  function placeAt(k, keys) { const j = S.i; (S.hist = S.hist || {})[j] = (S.hist[j] || []).concat([S.ans[j] || '']); S.ans[j] = k; render();
+    const g = document.querySelector('#main .figw .gfig'); if (g && keys) g.focus({ preventScroll: true }); }   // keys go on moving the cross; a click leaves no focus ring
+  document.addEventListener('click', e => {
+    const h = e.target.closest('#main [data-place]'); if (!h || !S || !S.items) return;
+    const it = S.items[S.i]; if (!it || it.type !== 'place' || S.done[S.i]) return;
+    const svg = h.ownerSVGElement, pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const q = pt.matrixTransform(svg.getScreenCTM().inverse()), d = h.dataset;
+    const kx = Math.min(+d.nx, Math.max(0, Math.round((q.x - d.l) / d.sx * 2) / 2)), ky = Math.min(+d.ny, Math.max(0, Math.round((d.b - q.y) / d.sy * 2) / 2));
+    placeAt(kx + ',' + ky);
+  });
+  document.addEventListener('keydown', e => {
+    if (!S || !S.items || e.target.matches('input, textarea')) return;
+    const it = S.items[S.i]; if (!it || it.type !== 'place' || S.done[S.i]) return;
+    const R = RUNGS['8.4'], p = R.parse(S.ans[S.i]), mv = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (mv) { e.preventDefault(); const c = p || [10, 10]; placeAt(Math.max(0, c[0] + mv[0]) + ',' + Math.max(0, c[1] + mv[1]), true); }
+    else if (e.key === 'Escape' && p) placeAt('', true);
+    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && S.hist && (S.hist[S.i] || []).length) { e.preventDefault(); S.ans[S.i] = S.hist[S.i].pop(); render(); }
+    else if (e.key === 'Enter' && p) { e.preventDefault(); const b = document.querySelector('#main [data-act="check"], #main [data-act="tnext"]'); if (b) b.click(); }
   });
   // an empty answer box keeps Check, Next and Finish greyed out, so a question can't be skipped by accident
   document.addEventListener('input', e => {

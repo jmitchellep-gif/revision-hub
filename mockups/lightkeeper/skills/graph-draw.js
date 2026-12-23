@@ -106,6 +106,51 @@
     return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(ay.label + ' against ' + ax.label) }, s);
   }
 
+  /** Plotting grid for 8.4: both axes from 0, n small squares to a big square on each, crosses at whole or half small squares.
+      o: {x:{big,n,nBig,label}, y:{...}, pts:[{kx, ky, letter?, cls?}], guide:{kx, ky, bx, by, staged?}, place:true}
+      guide: the squares counted along each axis (from big line bx or by to the point) shaded in a band beside the axis,
+      with a dashed line from the axis to the point. With staged, How to shows across (1), then up (2), then the cross (3).
+      place: the grid takes a click (skills.js turns it into small squares from data-*). */
+  function plot(o) {
+    const px = 125, L = 130, T = 14, W = o.x.nBig, H = o.y.nBig, ax = o.x, ay = o.y, nx = ax.n, ny = ay.n;
+    const sx = px / nx, sy = px / ny, bot = T + H * px, X = k => L + k * sx, Y = k => bot - k * sy;
+    let s = '';
+    for (let i = 0; i <= W * nx; i++) s += el('line', { x1: X(i), y1: T, x2: X(i), y2: bot, class: i % nx ? 'g-s' : 'g-b' });
+    for (let j = 0; j <= H * ny; j++) s += el('line', { x1: L, y1: Y(j), x2: L + W * px, y2: Y(j), class: j % ny ? 'g-s' : 'g-b' });
+    s += el('line', { x1: L, y1: T, x2: L, y2: bot, class: 'g-ax' }) + el('line', { x1: L, y1: bot, x2: L + W * px, y2: bot, class: 'g-ax' });
+    for (let i = 0; i <= W; i++) s += el('text', { x: L + i * px, y: bot + 10, class: 'g-num', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, lab(i * ax.big, ax.big));
+    for (let j = 0; j <= H; j++) s += el('text', { x: L - 12, y: bot - j * px, class: 'g-num', 'text-anchor': 'end', 'dominant-baseline': 'central' }, lab(j * ay.big, ay.big));
+    s += el('text', { x: L + W * px / 2, y: bot + 50, class: 'g-title', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, esc(ax.label));
+    s += el('text', { x: 24, y: T + H * px / 2, class: 'g-title', 'text-anchor': 'middle', transform: `rotate(-90 24 ${T + H * px / 2})` }, esc(ay.label));
+    const g = o.guide, st = n => (g && g.staged ? { 'data-st': n } : {});
+    if (g) {
+      const cx = X(g.kx), cy = Y(g.ky);
+      s += el('rect', Object.assign({ x: X(g.bx), y: bot - sy, width: cx - X(g.bx), height: sy, class: 'g-one g-band' }, st(1))) +
+        (g.lines === false ? '' : el('line', Object.assign({ x1: cx, y1: bot, x2: cx, y2: g.staged ? T : cy + 9, class: 'g-guide' }, st(1))));   // How to: across first, so the line runs the full height
+      s += el('rect', Object.assign({ x: L, y: cy, width: sx, height: Y(g.by) - cy, class: 'g-one g-band' }, st(2))) +
+        (g.lines === false ? '' : el('line', Object.assign({ x1: L, y1: cy, x2: g.staged ? L + W * px : cx - 9, y2: cy, class: 'g-guide' }, st(2))));   // no lines where other crosses share the row or column
+      if (g.staged) s += cross(cx, cy, 'g-pt', { 'data-st': 3 });
+    }
+    // each letter goes on the corner of its cross furthest from the other crosses, so it can only belong to one
+    const tagAt = q => { let best = [30, -30], bd = -1;
+      for (const d of [[30, -30], [-30, -30], [30, 30], [-30, 30]]) {
+        const tx = X(q.kx) + d[0], ty = Y(q.ky) + d[1];
+        if (tx < L + 10 || tx > L + W * px - 10 || ty < T + 10 || ty > bot - 10) continue;
+        const dist = Math.min(...(o.pts || []).filter(w => w !== q).map(w => Math.hypot(X(w.kx) - tx, Y(w.ky) - ty)), 1e9);
+        if (dist > bd) { bd = dist; best = d; } }
+      return best; };
+    (o.pts || []).forEach(q => {
+      const cx = X(q.kx), cy = Y(q.ky);
+      s += cross(cx, cy, q.cls || 'g-pt');
+      if (q.ring) s += el('circle', { cx, cy, r: 13, class: 'g-ring' });   // the right point is ringed, so it differs by shape as well as colour
+      if (q.letter) { const d = tagAt(q); s += el('text', { x: cx + d[0], y: cy + d[1], class: 'g-let g-letp', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, esc(q.letter)); }
+    });
+    if (o.place) s += el('rect', { x: L, y: T, width: W * px, height: H * px, class: 'g-hit', 'data-place': '1', 'data-l': L, 'data-b': bot, 'data-sx': sx, 'data-sy': sy, 'data-nx': W * nx, 'data-ny': H * ny });
+    const w = L + W * px + 44, h = bot + 92;
+    return el('svg', Object.assign({ viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig' + (g && g.staged ? ' cum' : ''), role: 'img', 'aria-label': esc(ay.label + ' against ' + ax.label) }, g && g.staged ? { 'data-show': 3 } : {}, o.place ? { tabindex: 0 } : {}), s);
+  }
+  function cross(cx, cy, cls, extra) { const d = 7; return el('path', Object.assign({ d: `M${cx - d} ${cy - d}L${cx + d} ${cy + d}M${cx - d} ${cy + d}L${cx + d} ${cy - d}`, class: cls }, extra || {})); }
+
   /** Oscilloscope screen, 6 x 6 divisions on every screen (so the minor ticks stay far enough apart to count and
       every student gets the same question), 5 minor ticks per division on the centre lines.
       o: {periodTicks} the time for one wave in minor ticks (0.2 division each). */
@@ -130,5 +175,5 @@
     return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': 'Oscilloscope trace' }, s);
   }
 
-  window.COSMOS_GRAPH = { num, lab, strip, graph, scope, esc };
+  window.COSMOS_GRAPH = { num, lab, strip, graph, plot, scope, esc };
 })();

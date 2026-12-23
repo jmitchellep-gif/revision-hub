@@ -120,3 +120,20 @@ details.ritem[open] summary .rq{white-space:normal}
   .rule{font-size:21px}
 }
 .copts.texts .copt,.copts.vals .copt{padding-right:42px}   /* room for the tick or cross, so answering never rewraps a choice */
+
+/* 8.4 plotting: the grid takes a click; the student's own cross is drawn plain, the right one in the info colour with its guides */
+.gfig .g-hit{fill:transparent;cursor:crosshair}
+.gfig .g-mine{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;transform-box:fill-box;transform-origin:center;transform:scale(min(1.8,calc(1/var(--gs,1))))}
+.gfig.cum[data-show="2"] [data-st="1"],.gfig.cum[data-show="3"] [data-st="1"],.gfig.cum[data-show="3"] [data-st="2"]{display:inline}
+.gfig.cum[data-show="2"] .g-band[data-st="1"],.gfig.cum[data-show="3"] .g-band{display:none}
+.figw:has(.g-hit){touch-action:manipulation}
+.figw .gfig:focus-visible{outline:3px solid var(--info);outline-offset:4px;border-radius:6px}
+/* 8.4: the square grid needs less width than a scale strip, so the answers beside it get more; letter-only choices sit in a row */
+@media (min-width:761px){ .qitem.sq{grid-template-columns:minmax(0,1.1fr) minmax(320px,1fr)} }
+.copts.vals.row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.copts.vals.row .copt{justify-content:center;padding:8px 12px;padding-right:12px}
+.copts.vals.row .copt .cmk{position:static;transform:none}
+.qitem.sq .copts.texts .copt{padding-top:4px;padding-bottom:4px}
+.gfig .g-band{fill-opacity:.38}
+.qitem.sq .copts{gap:6px}
+.gfig .g-ring{fill:none;stroke:var(--info);stroke-width:2.2;transform-box:fill-box;transform-origin:center;transform:scale(min(1.8,calc(1/var(--gs,1))))}
