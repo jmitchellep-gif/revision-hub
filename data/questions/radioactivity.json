@@ -1675,6 +1675,10 @@
     "fix"
    ],
    "source": "original",
+   "not_with": [
+    "S53-82",
+    "S53-83"
+   ],
    "reject_why": {
     "mass number": "Mass number counts protons and neutrons together.",
     "nucleon number": "Nucleon number counts protons and neutrons together.",
@@ -1722,6 +1726,10 @@
     "fix"
    ],
    "source": "original",
+   "not_with": [
+    "S53-64",
+    "S53-83"
+   ],
    "reject_why": {
     "atomic number": "Atomic number counts only the protons.",
     "proton number": "Proton number counts only the protons.",
@@ -4268,7 +4276,10 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S56-63"
+   ]
   },
   {
    "id": "S52-30",
@@ -4317,7 +4328,12 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S53-06",
+    "S53-62",
+    "S53-83"
+   ]
   },
   {
    "id": "S52-31",
@@ -4366,7 +4382,11 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S58-05",
+    "S58-06"
+   ]
   },
   {
    "id": "S52-32",
@@ -9165,7 +9185,26 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S52-15",
+    "S52-16",
+    "S52-17",
+    "S52-34",
+    "S52-35",
+    "S52-40",
+    "S52-43",
+    "S52-82",
+    "S52-83",
+    "S55-04",
+    "S55-16",
+    "S55-23",
+    "S55-81",
+    "S55-85",
+    "S56-05",
+    "S56-24",
+    "S56-63"
+   ]
   },
   {
    "id": "S54-30",
@@ -17788,7 +17827,18 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S53-09",
+    "S53-26",
+    "S58-04",
+    "S58-24",
+    "S58-63",
+    "S58-71",
+    "S58-84",
+    "S59-03",
+    "S59-84"
+   ]
   },
   {
    "id": "S57-13",
@@ -19128,7 +19178,23 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S53-09",
+    "S53-26",
+    "S58-02",
+    "S58-03",
+    "S58-04",
+    "S58-21",
+    "S58-22",
+    "S58-23",
+    "S58-24",
+    "S58-25",
+    "S58-63",
+    "S58-71",
+    "S58-81",
+    "S58-83"
+   ]
   },
   {
    "id": "S57-30",

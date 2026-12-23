@@ -626,6 +626,20 @@ GIVEAWAY = {
     "S59-64": ["S59-08", "S59-09", "S59-16", "S59-19"],
 }
 GIVEAWAY["S51-63"] = GIVEAWAY["S51-63"] + ["S51-01", "S51-02"]
+# Second whole-pool scan (23 Dec, with the Electricity kinds): more items on other stars that state the answer
+for _f, _nw in {
+    "S51-14": ["S53-82", "S53-83"],                                   # a neutron turns into a proton, so the atomic number goes up
+    "S51-15": ["S53-64", "S53-83"],                                   # the mass number counts protons and neutrons
+    "S52-29": ["S56-63"],                                             # alpha is partly absorbed by paper
+    "S52-30": ["S53-06", "S53-62", "S53-83"],                         # beta decay emits an electron
+    "S52-31": ["S58-05", "S58-06"],                                   # concrete blocks gamma rays
+    "S54-23": ["S52-15", "S52-16", "S52-17", "S52-34", "S52-35", "S52-40", "S52-43", "S52-82", "S52-83",
+               "S55-04", "S55-16", "S55-23", "S55-81", "S55-85", "S56-05", "S56-24", "S56-63"],   # "count rate" from a detector
+    "S57-06": ["S53-09", "S53-26", "S58-04", "S58-24", "S58-63", "S58-71", "S58-84", "S59-03", "S59-84"],   # U-235 absorbs a neutron
+    "S57-19": ["S53-09", "S53-26", "S58-02", "S58-03", "S58-04", "S58-21", "S58-22", "S58-23", "S58-24", "S58-25",
+               "S58-63", "S58-71", "S58-81", "S58-83"],               # fission releases neutrons
+}.items():
+    GIVEAWAY[_f] = GIVEAWAY.get(_f, []) + _nw
 _fams = {i["id"][:-1] if i["id"][-1] in "abc" else i["id"] for i in items}
 for _it in items:
     _f = _it["id"][:-1] if _it["id"][-1] in "abc" else _it["id"]

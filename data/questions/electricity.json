@@ -681,6 +681,118 @@
    "source": "original"
   },
   {
+   "id": "S13-81",
+   "star": "S13",
+   "spec": "P2.6",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which definition of direct current (d.c.) is correct?",
+   "options": [
+    {
+     "t": "A current that passes in one direction only",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A current that always has one constant value",
+     "ok": false,
+     "why": "Examiners give no mark for this: a d.c. can change size. What makes it direct is that it passes in one direction only."
+    },
+    {
+     "t": "A current that keeps changing its direction",
+     "ok": false,
+     "why": "That describes alternating current (a.c.), like the mains. Direct current passes in one direction only."
+    },
+    {
+     "t": "A current that is supplied by the mains",
+     "ok": false,
+     "why": "The mains supplies alternating current. Direct current, from a cell or battery, passes in one direction only."
+    }
+   ],
+   "feedback": "Direct current passes in one direction only. Cells and batteries supply d.c.; the mains supplies a.c., which keeps changing direction.",
+   "key_terms": [
+    "direct current",
+    "alternating current"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S13-18",
+    "S13-19",
+    "S13-20",
+    "S13-21",
+    "S13-22",
+    "S13-23",
+    "S13-64"
+   ]
+  },
+  {
+   "id": "S13-84",
+   "star": "S13",
+   "spec": "P2.6",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student explains how the current from a cell differs from the current from the mains. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "The current from a cell flows in one direction only.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The current from the mains keeps changing direction.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The mains voltage is far higher than a cell's voltage.",
+     "ok": false,
+     "why": "True, but it is about voltage, not about how the currents differ. The marks are for the direction of each current."
+    },
+    {
+     "t": "Both currents are a flow of electrons along the wires.",
+     "ok": false,
+     "why": "True, but it is the same for both, so it isn't a difference. The marks are for the direction of each current."
+    },
+    {
+     "t": "The current from a cell always has one constant value.",
+     "ok": false,
+     "why": "Examiners give no mark for this: a cell's current can change size. What matters is that it flows one way only."
+    },
+    {
+     "t": "The mains current changes size but always flows one way.",
+     "ok": false,
+     "why": "The mains is a.c.: its current keeps changing direction, not just size."
+    }
+   ],
+   "feedback": "A cell gives direct current (d.c.), which flows in one direction only. The mains gives alternating current (a.c.), which keeps changing direction, many times each second.",
+   "key_terms": [
+    "direct current",
+    "alternating current"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S13-18",
+    "S13-19",
+    "S13-20",
+    "S13-21",
+    "S13-22",
+    "S13-23",
+    "S13-64",
+    "S13-81"
+   ]
+  },
+  {
    "id": "S13-01",
    "star": "S13",
    "spec": "P2.14",
@@ -1003,6 +1115,70 @@
     "S13-04"
    ],
    "source": "original"
+  },
+  {
+   "id": "S13-82",
+   "star": "S13",
+   "spec": "P2.14",
+   "type": "spot",
+   "level": 2,
+   "stem": "The current in a lamp is 2 A. A student explains what this means.",
+   "lines": [
+    "Current is the rate of flow of charge through the lamp.",
+    "A current of 1 A means that one electron passes a point each second.",
+    "So 2 electrons pass through the lamp each second.",
+    "So 120 electrons pass through the lamp each minute."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Not one electron: 1 A means 1 coulomb passes each second.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Not one electron: 1 A means 1 joule of energy passes each second.",
+      "ok": false,
+      "why": "1 joule each second is a power of 1 watt. A current of 1 A means 1 coulomb of charge passes each second."
+     },
+     {
+      "t": "Not one electron: 1 A means 1 coulomb of charge is used up each second.",
+      "ok": false,
+      "why": "Charge is never used up: it flows on round the circuit. 1 A means 1 coulomb passes a point each second."
+     },
+     {
+      "t": "Not one electron: 1 A means 1 coulomb of protons passes each second.",
+      "ok": false,
+      "why": "Protons don't move in a wire: they are held in the nuclei. 1 A means 1 coulomb of charge, carried by electrons, passes each second."
+     }
+    ]
+   },
+   "feedback": "Current is the rate of flow of charge: 1 A is 1 coulomb each second. One electron carries only a tiny charge, so 2 A is about 12 million million million electrons passing each second.",
+   "key_terms": [
+    "current",
+    "charge",
+    "coulomb"
+   ],
+   "carried": [
+    2,
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S13-01",
+    "S13-02",
+    "S13-03",
+    "S13-04",
+    "S13-05",
+    "S13-62"
+   ]
   },
   {
    "id": "S13-06a",
@@ -2192,7 +2368,83 @@
    "carried": [
     2
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S13-10"
+   ]
+  },
+  {
+   "id": "S13-83",
+   "star": "S13",
+   "spec": "P2.15",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Charger X gives a current of 2 A for 1 hour. Charger Y gives a current of 1 A for 2 hours.",
+   "tier1": {
+    "q": "Which charger moves more charge?",
+    "options": [
+     {
+      "t": "The same",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Charger X",
+      "ok": false,
+      "why": "X's current is twice as big, but it runs for half the time, so it moves the same charge."
+     },
+     {
+      "t": "Charger Y",
+      "ok": false,
+      "why": "Y runs for twice as long, but with half the current, so it moves the same charge."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Charge = current × time, and 2 × 1 is the same as 1 × 2.",
+      "ok": true,
+      "why": "",
+      "sup": "The same"
+     },
+     {
+      "t": "A bigger current always moves more charge, however long it runs.",
+      "ok": false,
+      "why": "The time counts too. Charge = current × time.",
+      "sup": "Charger X"
+     },
+     {
+      "t": "A longer time always moves more charge, whatever the current.",
+      "ok": false,
+      "why": "The current counts too. Charge = current × time.",
+      "sup": "Charger Y"
+     },
+     {
+      "t": "Charge = current ÷ time, so the shorter time gives more charge.",
+      "ok": false,
+      "why": "Charge = current × time, not current ÷ time. Both chargers give 2 × 3600 = 7200 C.",
+      "sup": "Charger X"
+     }
+    ]
+   },
+   "feedback": "Q = I × t. Charger X: 2 × 3600 = 7200 C. Charger Y: 1 × 7200 = 7200 C. Half the current for twice as long moves the same charge.",
+   "key_terms": [
+    "charge",
+    "current",
+    "time"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S13-05",
+    "S13-12"
+   ]
   },
   {
    "id": "S13-13",
@@ -2280,7 +2532,12 @@
     "S13-14",
     "S13-15",
     "S13-16",
-    "S13-17"
+    "S13-17",
+    "S20-01",
+    "S20-02",
+    "S20-04",
+    "S20-05",
+    "S20-63"
    ],
    "use": [
     "check",
@@ -2349,7 +2606,9 @@
    ],
    "not_with": [
     "S13-15",
-    "S13-16"
+    "S13-16",
+    "S20-01",
+    "S20-02"
    ],
    "use": [
     "check",
@@ -2516,7 +2775,10 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S20-02"
+   ]
   },
   {
    "id": "S13-63",
@@ -3218,7 +3480,14 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S13-62",
+    "S18-01",
+    "S19-01",
+    "S19-05",
+    "S19-63"
+   ]
   },
   {
    "id": "S14-22",
@@ -3410,6 +3679,124 @@
     "S14-09"
    ],
    "source": "original"
+  },
+  {
+   "id": "S14-81",
+   "star": "S14",
+   "spec": "P2.20",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which definition of voltage would score the mark?",
+   "options": [
+    {
+     "t": "The energy transferred per unit charge passed",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The number of joules for every coulomb",
+     "ok": false,
+     "why": "Joules per coulomb is the unit of voltage, so examiners give no mark for it. Say what voltage is: energy transferred per unit charge."
+    },
+    {
+     "t": "The current multiplied by the resistance",
+     "ok": false,
+     "why": "V = I × R is a way to work voltage out, not what it is. Examiners give no mark for it. Say energy transferred per unit charge."
+    },
+    {
+     "t": "The potential difference across a component",
+     "ok": false,
+     "why": "That is just another name for voltage, so it defines nothing. Say energy transferred per unit charge passed."
+    }
+   ],
+   "feedback": "Voltage is the energy transferred per unit charge passed. In one recent paper, fewer than a quarter of students knew this. In another, some gave potential difference or defined it using V = I × R.",
+   "key_terms": [
+    "voltage",
+    "energy",
+    "charge"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S14-01",
+    "S14-02",
+    "S14-03",
+    "S14-04",
+    "S14-05",
+    "S14-07",
+    "S14-09",
+    "S14-62"
+   ]
+  },
+  {
+   "id": "S14-82",
+   "star": "S14",
+   "spec": "P2.20",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student explains what the label 1.5 V on an AA cell means.",
+   "lines": [
+    "The label means that the cell stores 1.5 J of energy in total.",
+    "So the cell can keep a lamp lit for only a moment.",
+    "A bigger D cell, also labelled 1.5 V, stores 1.5 J as well.",
+    "So the AA and D cells would light the same lamp for the same time."
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Not 1.5 J in total: the cell gives 1.5 J to each coulomb of charge.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Not 1.5 J in total: the cell gives 1.5 J out in each second.",
+      "ok": false,
+      "why": "1.5 J each second would be a power of 1.5 W. A volt is a joule per coulomb, so each coulomb gets 1.5 J."
+     },
+     {
+      "t": "Not 1.5 J in total: the cell gives 1.5 J to each electron.",
+      "ok": false,
+      "why": "A volt is a joule per coulomb, not per electron. Each coulomb, a huge number of electrons, gets 1.5 J."
+     },
+     {
+      "t": "Not 1.5 J in total: the cell gives 1.5 J to each amp of current.",
+      "ok": false,
+      "why": "A volt is a joule per coulomb. Each coulomb of charge that passes through the cell gets 1.5 J."
+     }
+    ]
+   },
+   "feedback": "Voltage is the energy transferred per unit charge: 1.5 V means 1.5 J for each coulomb. The total energy depends on how much charge the cell can move, so a D cell lasts much longer than an AA cell.",
+   "key_terms": [
+    "voltage",
+    "joule per coulomb"
+   ],
+   "carried": [
+    1,
+    2,
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S14-02",
+    "S14-04",
+    "S14-05",
+    "S14-07",
+    "S14-22",
+    "S14-29",
+    "S14-62",
+    "S14-81"
+   ]
   },
   {
    "id": "S14-11a",
@@ -5541,7 +5928,148 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S14-14"
+   ]
+  },
+  {
+   "id": "S14-83",
+   "star": "S14",
+   "spec": "P2.21",
+   "type": "twotier",
+   "level": 2,
+   "stem": "10 C of charge passes through a lamp with 12 V across it. 20 C of charge passes through a motor with 6 V across it.",
+   "tier1": {
+    "q": "Which transfers more energy?",
+    "options": [
+     {
+      "t": "The same",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The lamp",
+      "ok": false,
+      "why": "Each coulomb transfers more in the lamp, but only half as much charge passes through it."
+     },
+     {
+      "t": "The motor",
+      "ok": false,
+      "why": "Twice the charge passes through the motor, but each coulomb transfers only half as much."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Energy = charge × voltage, and both give 120 J.",
+      "ok": true,
+      "why": "",
+      "sup": "The same"
+     },
+     {
+      "t": "A bigger voltage always transfers more energy, whatever the charge.",
+      "ok": false,
+      "why": "The charge counts too: energy = charge × voltage.",
+      "sup": "The lamp"
+     },
+     {
+      "t": "More charge always transfers more energy, whatever the voltage.",
+      "ok": false,
+      "why": "The voltage counts too: energy = charge × voltage.",
+      "sup": "The motor"
+     },
+     {
+      "t": "Energy = charge ÷ voltage, so the motor transfers more.",
+      "ok": false,
+      "why": "Energy = charge × voltage, not charge ÷ voltage. Both work out at 120 J.",
+      "sup": "The motor"
+     }
+    ]
+   },
+   "feedback": "E = Q × V. Lamp: 10 × 12 = 120 J. Motor: 20 × 6 = 120 J. Half the charge at twice the voltage transfers the same energy.",
+   "key_terms": [
+    "energy",
+    "charge",
+    "voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S14-20",
+    "S14-21",
+    "S14-26",
+    "S14-27",
+    "S14-29"
+   ]
+  },
+  {
+   "id": "S14-84",
+   "star": "S14",
+   "spec": "P2.21",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "The same charge flows from a 6 V battery and from a 12 V battery. A student explains why the 12 V battery transfers more energy. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Each coulomb gets twice as much energy from the 12 V battery.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Energy transferred = charge × voltage, and the charge is the same.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The 12 V battery pushes more charge round the circuit.",
+     "ok": false,
+     "why": "The question says the same charge flows. The extra energy comes from the bigger energy per coulomb."
+    },
+    {
+     "t": "Its charge gets used up twice as fast as the 6 V battery's.",
+     "ok": false,
+     "why": "Charge is never used up: it flows on round the circuit. Each coulomb just carries more energy."
+    },
+    {
+     "t": "Each electron moves twice as fast round the 12 V circuit.",
+     "ok": false,
+     "why": "Voltage is energy per unit charge, not the speed of the electrons. Each coulomb gets twice the energy."
+    },
+    {
+     "t": "A 12 V battery is usually bigger than a 6 V battery.",
+     "ok": false,
+     "why": "Size is not voltage, and it doesn't explain the energy. The marks are for energy = charge × voltage."
+    }
+   ],
+   "feedback": "E = Q × V. With the same charge, twice the voltage means each coulomb transfers twice the energy, so the total is twice as big.",
+   "key_terms": [
+    "energy",
+    "charge",
+    "voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S14-04",
+    "S14-06",
+    "S14-20",
+    "S14-27",
+    "S14-29",
+    "S14-82",
+    "S14-83"
+   ]
   },
   {
    "id": "S15-01",
@@ -5726,7 +6254,15 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S16-06",
+    "S16-07",
+    "S16-08",
+    "S16-09",
+    "S16-10",
+    "S16-63"
+   ]
   },
   {
    "id": "S15-04",
@@ -6177,6 +6713,132 @@
     "S15-08"
    ],
    "source": "original"
+  },
+  {
+   "id": "S15-81",
+   "star": "S15",
+   "spec": "P2.10",
+   "type": "spot",
+   "level": 2,
+   "stem": "A lamp is in series with a battery. A resistor is then added in series, after the lamp. A student predicts what happens.",
+   "lines": [
+    "The resistor adds to the total resistance of the circuit.",
+    "The battery voltage stays the same.",
+    "The current reaches the lamp before the resistor, so the current in the lamp doesn't change.",
+    "So the lamp is just as bright as before."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The current in the lamp falls too: the current is the same all round a series loop.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The current in the lamp falls too: the resistor pushes some current back through it.",
+      "ok": false,
+      "why": "Current doesn't flow backwards. The current is the same at every point of a series loop, so it falls everywhere."
+     },
+     {
+      "t": "The current in the lamp falls too: the lamp now shares its current with the resistor.",
+      "ok": false,
+      "why": "Nothing is shared out in series: the same current passes through each component, and it falls everywhere."
+     },
+     {
+      "t": "The current in the lamp falls too: the resistor uses up current on its way back.",
+      "ok": false,
+      "why": "Current is never used up. The current is the same at every point of a series loop, so it falls everywhere."
+     }
+    ]
+   },
+   "feedback": "In a series circuit the current is the same at every point, whatever order the components are in. A bigger total resistance with the same battery voltage gives a smaller current everywhere, so the lamp gets dimmer.",
+   "key_terms": [
+    "series circuit",
+    "resistance",
+    "current"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S15-02",
+    "S15-05",
+    "S15-07",
+    "S15-20",
+    "S18-01",
+    "S18-02",
+    "S18-08"
+   ]
+  },
+  {
+   "id": "S15-83",
+   "star": "S15",
+   "spec": "P2.10",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A lamp, a variable resistor and a battery are in series. Turning the knob up makes the lamp dimmer. A student explains why. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "The total resistance of the circuit goes up.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The same battery voltage drives a smaller current.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The variable resistor uses up some of the current.",
+     "ok": false,
+     "why": "Current is never used up. The current falls because the total resistance goes up."
+    },
+    {
+     "t": "The current is smaller after the variable resistor than before it.",
+     "ok": false,
+     "why": "In series the current is the same everywhere. It falls at every point, not just after the variable resistor."
+    },
+    {
+     "t": "The battery voltage falls as the resistance goes up.",
+     "ok": false,
+     "why": "The battery voltage stays the same. A bigger resistance means it drives a smaller current."
+    },
+    {
+     "t": "The current is smaller at every point in the circuit.",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "feedback": "Turning the knob up increases the total resistance. The battery voltage is the same, so the current is smaller at every point in the circuit, and the lamp is dimmer.",
+   "key_terms": [
+    "variable resistor",
+    "resistance",
+    "current"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S15-03",
+    "S15-07",
+    "S15-08",
+    "S15-63",
+    "S15-81",
+    "S16-07",
+    "S16-09"
+   ]
   },
   {
    "id": "S15-10a",
@@ -7629,6 +8291,81 @@
    "source": "original"
   },
   {
+   "id": "S15-82",
+   "star": "S15",
+   "spec": "P2.13",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Resistor P has a current of 2.0 A when the voltage across it is 6.0 V. Resistor Q has a current of 3.0 A when the voltage across it is 12 V.",
+   "tier1": {
+    "q": "Which has the bigger resistance?",
+    "options": [
+     {
+      "t": "Resistor Q",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Resistor P",
+      "ok": false,
+      "why": "P has 3.0 Ω and Q has 4.0 Ω. Q's current is bigger, but so is its voltage, by more."
+     },
+     {
+      "t": "Both the same",
+      "ok": false,
+      "why": "P has 3.0 Ω and Q has 4.0 Ω. Work out voltage ÷ current for each."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Voltage ÷ current is bigger for Q than for P.",
+      "ok": true,
+      "why": "",
+      "sup": "Resistor Q"
+     },
+     {
+      "t": "Q has the bigger current, so it must have less resistance.",
+      "ok": false,
+      "why": "Q also has a bigger voltage across it. Compare voltage ÷ current: 3.0 Ω for P, 4.0 Ω for Q.",
+      "sup": "Resistor P"
+     },
+     {
+      "t": "Resistance = voltage × current, which is bigger for Q.",
+      "ok": false,
+      "why": "V = I × R, so resistance is voltage ÷ current, not voltage × current.",
+      "sup": "Resistor Q"
+     },
+     {
+      "t": "A smaller current always means a bigger resistance.",
+      "ok": false,
+      "why": "Only for the same voltage. Here the voltages differ, so compare voltage ÷ current.",
+      "sup": "Resistor P"
+     }
+    ]
+   },
+   "feedback": "V = I × R for each resistor.\nP: 6.0 = 2.0 × R\nR = 6.0 ÷ 2.0\nR = 3.0 Ω\nQ: 12 = 3.0 × R\nR = 12 ÷ 3.0\nR = 4.0 Ω",
+   "key_terms": [
+    "resistance",
+    "voltage",
+    "current"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S15-06",
+    "S15-12",
+    "S15-19",
+    "S16-13"
+   ]
+  },
+  {
    "id": "S16-01",
    "star": "S16",
    "spec": "P2.9",
@@ -7837,10 +8574,12 @@
    "not_with": [
     "S16-02",
     "S16-12",
+    "S16-17",
     "S16-20",
     "S16-25",
-    "S16-17",
-    "S16-62"
+    "S16-62",
+    "S18-06",
+    "S18-15"
    ],
    "use": [
     "check",
@@ -9436,10 +10175,13 @@
     "a voltmeter in series": "Right meter, but it goes across the component, in parallel. In series its very high resistance would make the current extremely small."
    },
    "not_with": [
+    "S14-08",
     "S16-06",
     "S16-08",
     "S16-10",
-    "S16-63"
+    "S16-63",
+    "S17-05",
+    "S19-13"
    ],
    "use": [
     "check",
@@ -10147,6 +10889,268 @@
     "S16-22"
    ],
    "source": "original"
+  },
+  {
+   "id": "S16-81",
+   "star": "S16",
+   "spec": "P2.9",
+   "type": "order",
+   "level": 2,
+   "stem": "The voltage across a filament lamp is turned up. Put the statements in order to explain why its I-V graph curves.",
+   "statements": [
+    {
+     "t": "A bigger current passes through the lamp.",
+     "why": "A bigger voltage drives a bigger current."
+    },
+    {
+     "t": "The temperature of the filament rises.",
+     "why": "The current heats the thin wire."
+    },
+    {
+     "t": "The metal ions vibrate more, so electrons collide with them more.",
+     "why": "Hotter ions get in the way of the electrons more."
+    },
+    {
+     "t": "The resistance rises, so each extra volt adds less current.",
+     "why": "So the graph gets less steep as the voltage rises."
+    }
+   ],
+   "feedback": "More voltage gives more current, which heats the filament. The hotter ions vibrate more and get in the way of the electrons, so the resistance rises and the current goes up by less for each extra volt.",
+   "key_terms": [
+    "filament lamp",
+    "resistance",
+    "temperature"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S13-13",
+    "S16-02",
+    "S16-04",
+    "S16-05",
+    "S16-21",
+    "S16-24",
+    "S16-26",
+    "S20-01",
+    "S20-02",
+    "S20-04",
+    "S20-05",
+    "S20-63"
+   ]
+  },
+  {
+   "id": "S16-82",
+   "star": "S16",
+   "spec": "P2.9",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student plans an investigation of how the current through a fixed resistor depends on the voltage across it.",
+   "lines": [
+    "Connect the resistor in series with an ammeter, a variable resistor and the supply.",
+    "Connect a voltmeter in parallel with the resistor.",
+    "For a fair test, keep the current the same for every reading.",
+    "So leave the variable resistor at one setting all the way through."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Don't keep the current the same: it is what changes with the voltage, and is measured.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Don't keep the current the same: the ammeter can't show the same reading twice.",
+      "ok": false,
+      "why": "An ammeter can show the same reading as often as it likes. The current must change, because it is what you are measuring."
+     },
+     {
+      "t": "Don't keep the current the same: the temperature of the resistor is what should be changed each time.",
+      "ok": false,
+      "why": "The temperature should stay the same, so the resistance stays the same. The voltage is changed, and the current is measured."
+     },
+     {
+      "t": "Don't keep the current the same: a steady current would melt the resistor.",
+      "ok": false,
+      "why": "A small steady current is safe. The current must change, because it is what you are measuring."
+     }
+    ]
+   },
+   "feedback": "The voltage is the independent variable and the current is the dependent variable. Use the variable resistor to change the voltage, and measure the current each time. The temperature is kept the same.",
+   "key_terms": [
+    "variable resistor",
+    "dependent variable",
+    "I-V graph"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S15-03",
+    "S16-06",
+    "S16-07",
+    "S16-08",
+    "S16-09",
+    "S16-10",
+    "S16-19",
+    "S16-27",
+    "S16-63",
+    "S19-13"
+   ]
+  },
+  {
+   "id": "S16-83",
+   "star": "S16",
+   "spec": "P2.9",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A fixed resistor is kept at a constant temperature. The voltage across it is doubled.",
+   "tier1": {
+    "q": "What happens to the current through it?",
+    "options": [
+     {
+      "t": "It doubles",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It more than doubles",
+      "ok": false,
+      "why": "At a constant temperature the resistance stays the same, so the current goes up by the same factor as the voltage."
+     },
+     {
+      "t": "It less than doubles",
+      "ok": false,
+      "why": "That happens in a filament lamp, which gets hotter. This resistor stays at the same temperature, so its resistance is fixed."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Its resistance stays the same, so the current is proportional to the voltage.",
+      "ok": true,
+      "why": "",
+      "sup": "It doubles"
+     },
+     {
+      "t": "A bigger voltage lowers its resistance, so the current rises faster.",
+      "ok": false,
+      "why": "The resistance of a fixed resistor at a constant temperature doesn't change with the voltage.",
+      "sup": "It more than doubles"
+     },
+     {
+      "t": "The current goes up with the square of the voltage across the fixed resistor.",
+      "ok": false,
+      "why": "For a fixed resistor at a constant temperature, the current is directly proportional to the voltage.",
+      "sup": "It more than doubles"
+     },
+     {
+      "t": "A bigger current always makes its resistance rise.",
+      "ok": false,
+      "why": "Only if it gets hotter. Here the temperature stays the same, so the resistance stays the same.",
+      "sup": "It less than doubles"
+     }
+    ]
+   },
+   "feedback": "V = I × R. With R fixed, doubling V doubles I. Its I-V graph is a straight line through the origin.",
+   "key_terms": [
+    "fixed resistor",
+    "I-V graph",
+    "directly proportional"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S15-16",
+    "S16-01",
+    "S16-02",
+    "S16-16",
+    "S16-18",
+    "S16-22",
+    "S16-31",
+    "S16-64"
+   ]
+  },
+  {
+   "id": "S16-84",
+   "star": "S16",
+   "spec": "P2.9",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student explains how an I-V graph shows that a component is a diode. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "There is almost no current for any reverse voltage.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The current rises steeply once a small forward voltage is passed.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The line is straight and passes through the origin.",
+     "ok": false,
+     "why": "That is the graph of a fixed resistor. A diode's graph is flat in reverse, then rises steeply."
+    },
+    {
+     "t": "The line curves over, getting less steep as the voltage rises.",
+     "ok": false,
+     "why": "That is the graph of a filament lamp. A diode's graph is flat in reverse, then rises steeply."
+    },
+    {
+     "t": "The graph is the same shape for both directions of voltage.",
+     "ok": false,
+     "why": "That is true of a resistor or a lamp. A diode lets current through in one direction only."
+    },
+    {
+     "t": "So the diode lets current through in one direction only.",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "feedback": "A diode's I-V graph lies along the voltage axis for reverse voltages, then rises steeply once a small forward voltage is passed: it lets current through in one direction only.",
+   "key_terms": [
+    "diode",
+    "I-V graph"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S16-02",
+    "S16-03",
+    "S16-12",
+    "S16-17",
+    "S16-20",
+    "S16-25",
+    "S16-62",
+    "S18-06",
+    "S18-14",
+    "S18-15"
+   ]
   },
   {
    "id": "S17-01",
@@ -12289,7 +13293,15 @@
    "carried": [
     2
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S17-01",
+    "S17-12",
+    "S17-14",
+    "S17-18",
+    "S17-19",
+    "S17-25"
+   ]
   },
   {
    "id": "S17-62",
@@ -12340,7 +13352,15 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S17-03",
+    "S17-06",
+    "S17-07",
+    "S17-13",
+    "S17-22",
+    "S17-26"
+   ]
   },
   {
    "id": "S17-63",
@@ -12457,6 +13477,279 @@
     "S17-09"
    ],
    "source": "original"
+  },
+  {
+   "id": "S17-81",
+   "star": "S17",
+   "spec": "P2.11",
+   "type": "order",
+   "level": 2,
+   "stem": "A thermistor is in series with a battery and an alarm. The alarm sounds when the current rises above a set value. A fire starts nearby. Put the statements in order to explain what happens.",
+   "statements": [
+    {
+     "t": "The air around the thermistor gets hotter.",
+     "why": "The fire heats its surroundings."
+    },
+    {
+     "t": "The resistance of the thermistor falls.",
+     "why": "A thermistor's resistance decreases as its temperature rises."
+    },
+    {
+     "t": "The total resistance of the circuit falls.",
+     "why": "The thermistor is part of the series circuit."
+    },
+    {
+     "t": "A bigger current flows through the alarm.",
+     "why": "The same battery voltage drives a bigger current through less resistance."
+    },
+    {
+     "t": "The current passes the set value, so the alarm sounds.",
+     "why": "This is the job the thermistor does."
+    }
+   ],
+   "feedback": "Heat lowers the thermistor's resistance. With less total resistance, the same battery voltage drives a bigger current, and once it passes the set value the alarm sounds.",
+   "key_terms": [
+    "thermistor",
+    "resistance",
+    "current"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S17-01",
+    "S17-03",
+    "S17-06",
+    "S17-09",
+    "S17-13",
+    "S17-16",
+    "S17-20",
+    "S17-22",
+    "S17-23",
+    "S17-26",
+    "S17-62",
+    "S17-64"
+   ]
+  },
+  {
+   "id": "S17-82",
+   "star": "S17",
+   "spec": "P2.11",
+   "type": "spot",
+   "level": 2,
+   "stem": "An LDR is connected in series with a lamp and a battery. A student explains why the lamp gets brighter when a torch shines on the LDR.",
+   "lines": [
+    "An LDR works like a solar cell: light falling on it makes it give out a voltage.",
+    "The torch is bright, so the LDR adds a big voltage to the circuit.",
+    "So the total voltage driving the current goes up.",
+    "So a bigger current flows, and the lamp gets brighter."
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "An LDR gives out no voltage: light lowers its resistance.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "An LDR gives out no voltage: light makes its resistance rise.",
+      "ok": false,
+      "why": "Light lowers an LDR's resistance. A higher resistance would make the lamp dimmer, not brighter."
+     },
+     {
+      "t": "An LDR gives out no voltage: light makes it a thermistor.",
+      "ok": false,
+      "why": "An LDR stays an LDR. Light falling on it lowers its resistance, so the battery drives a bigger current."
+     },
+     {
+      "t": "An LDR gives out no voltage: light lets it store more charge.",
+      "ok": false,
+      "why": "An LDR doesn't store charge. Light lowers its resistance, so the battery drives a bigger current."
+     }
+    ]
+   },
+   "feedback": "An LDR is a resistor, not a source of voltage. Brighter light lowers its resistance, so the same battery voltage drives a bigger current, and the lamp gets brighter.",
+   "key_terms": [
+    "LDR",
+    "resistance",
+    "light"
+   ],
+   "carried": [
+    1,
+    2
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S17-01",
+    "S17-02",
+    "S17-10",
+    "S17-12",
+    "S17-14",
+    "S17-18",
+    "S17-19",
+    "S17-25",
+    "S17-61"
+   ]
+  },
+  {
+   "id": "S17-83",
+   "star": "S17",
+   "spec": "P2.11",
+   "type": "twotier",
+   "level": 2,
+   "stem": "An LDR and a thermistor sit side by side in a dark, cold room. The heating is switched on, but the lights stay off.",
+   "tier1": {
+    "q": "Whose resistance changes?",
+    "options": [
+     {
+      "t": "The thermistor only",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The LDR only",
+      "ok": false,
+      "why": "The light level hasn't changed, so the LDR's resistance stays the same. The temperature has changed."
+     },
+     {
+      "t": "Both of the two",
+      "ok": false,
+      "why": "The LDR responds to light, and the light level hasn't changed. Only the thermistor responds to the warmth."
+     },
+     {
+      "t": "Neither of the two",
+      "ok": false,
+      "why": "The room warms up, and a thermistor's resistance falls as its temperature rises."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "A thermistor responds to temperature, and an LDR to light.",
+      "ok": true,
+      "why": "",
+      "sup": "The thermistor only"
+     },
+     {
+      "t": "The LDR is the one that changes when the room warms.",
+      "ok": false,
+      "why": "An LDR responds to light, and the light hasn't changed. A thermistor responds to temperature.",
+      "sup": "The LDR only"
+     },
+     {
+      "t": "Both are resistors, so warmth changes both in the same way.",
+      "ok": false,
+      "why": "Only the thermistor's resistance changes with temperature. The LDR's changes with light.",
+      "sup": "Both of the two"
+     },
+     {
+      "t": "With no light falling on them, neither can change.",
+      "ok": false,
+      "why": "A thermistor responds to temperature, light or no light. Its resistance falls as the room warms.",
+      "sup": "Neither of the two"
+     }
+    ]
+   },
+   "feedback": "A thermistor's resistance falls as its temperature rises; an LDR's resistance falls as the light gets brighter. Here only the temperature changes.",
+   "key_terms": [
+    "thermistor",
+    "LDR"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S17-01",
+    "S17-02",
+    "S17-03",
+    "S17-04",
+    "S17-07",
+    "S17-15",
+    "S17-23",
+    "S17-24",
+    "S17-26"
+   ]
+  },
+  {
+   "id": "S17-84",
+   "star": "S17",
+   "spec": "P2.11",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student explains why a thermistor can be used in a thermometer that shows the temperature as a current. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Its resistance falls when its temperature rises.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A change in its resistance changes the current through it.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Its resistance changes when the light on it changes.",
+     "ok": false,
+     "why": "That describes an LDR. A thermistor's resistance changes with temperature."
+    },
+    {
+     "t": "So each temperature gives its own size of current.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It makes its own voltage when it gets warm.",
+     "ok": false,
+     "why": "A thermistor is a resistor, not a source of voltage. The battery drives the current; the thermistor's resistance sets its size."
+    },
+    {
+     "t": "A thermistor is small and cheap to make.",
+     "ok": false,
+     "why": "That may be true, but it doesn't explain how it shows the temperature. The marks are for resistance changing with temperature."
+    }
+   ],
+   "feedback": "A thermistor's resistance falls as its temperature rises. In series with a battery, that changes the current, so the current shows the temperature.",
+   "key_terms": [
+    "thermistor",
+    "resistance",
+    "temperature"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S17-01",
+    "S17-03",
+    "S17-06",
+    "S17-07",
+    "S17-13",
+    "S17-20",
+    "S17-22",
+    "S17-26",
+    "S17-62",
+    "S17-81",
+    "S17-83"
+   ]
   },
   {
    "id": "S18-01",
@@ -12792,6 +14085,10 @@
     "series"
    ],
    "not_with": [
+    "S16-17",
+    "S16-20",
+    "S16-25",
+    "S16-62",
     "S18-15"
    ],
    "use": [
@@ -13030,6 +14327,68 @@
     "S18-04"
    ],
    "source": "original"
+  },
+  {
+   "id": "S18-81",
+   "star": "S18",
+   "spec": "P2.8",
+   "type": "spot",
+   "level": 2,
+   "stem": "A battery, ammeter P, a lamp and ammeter Q are connected in series, in that order. A student predicts the two readings.",
+   "lines": [
+    "Ammeter P reads 0.30 A.",
+    "The lamp transfers energy to its surroundings.",
+    "So each coulomb has less energy after the lamp than before it.",
+    "So ammeter Q reads less than 0.30 A, as the lamp uses up some current."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Ammeter Q reads 0.30 A too: no charge is used up, so the current is the same all round.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Ammeter Q reads 0.30 A too: the lamp gives back the current it took as light.",
+      "ok": false,
+      "why": "Light is energy, not current. The lamp never takes any current: no charge is used up, so the current is the same everywhere."
+     },
+     {
+      "t": "Ammeter Q reads 0.30 A too: the lamp is far too dim to use up much of the current in the loop.",
+      "ok": false,
+      "why": "Even a bright lamp uses up no current. Charge is never used up, so the current is the same all round a series loop."
+     },
+     {
+      "t": "Ammeter Q reads 0.30 A too: the energy is used up, so the current can't change.",
+      "ok": false,
+      "why": "Energy isn't used up either: it is transferred to the surroundings. The current is the same because no charge is used up."
+     }
+    ]
+   },
+   "feedback": "Charge flows on round the circuit and is never used up, so the current is the same at every point of a series loop. What the lamp takes is energy, which it transfers to the surroundings.",
+   "key_terms": [
+    "series circuit",
+    "current",
+    "charge"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S13-62",
+    "S14-08",
+    "S14-10",
+    "S15-07",
+    "S15-81",
+    "S18-01",
+    "S18-03",
+    "S19-05"
+   ]
   },
   {
    "id": "S18-11",
@@ -13288,6 +14647,74 @@
     "fix"
    ],
    "source": "original"
+  },
+  {
+   "id": "S18-82",
+   "star": "S18",
+   "spec": "P2.12",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A lamp is connected in series with a very large resistor and a battery. The lamp does not light.",
+   "tier1": {
+    "q": "Does this show there is no current?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "A current can still flow: it may just be too small to heat the filament until it glows."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "A small current may not heat the filament enough to glow.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "A lamp lights whenever there is any current at all.",
+      "ok": false,
+      "why": "A filament glows only once the current heats it enough. A small current can flow without any glow.",
+      "sup": "Yes"
+     },
+     {
+      "t": "A large resistor stops all of the current in a circuit.",
+      "ok": false,
+      "why": "A large resistor makes the current small, not zero. The circuit is complete, so some current flows.",
+      "sup": "Yes"
+     },
+     {
+      "t": "The resistor takes most of the current, leaving too little for the lamp.",
+      "ok": false,
+      "why": "Current isn't shared out in series: it is the same all round the loop, just too small to make the filament glow.",
+      "sup": "No"
+     }
+    ]
+   },
+   "feedback": "A lit lamp shows there is a current, but an unlit lamp doesn't prove there is none. To be sure, use an ammeter, which measures even a small current.",
+   "key_terms": [
+    "lamp",
+    "current",
+    "ammeter"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S18-11",
+    "S18-13"
+   ]
   },
   {
    "id": "S18-20a",
@@ -14679,6 +16106,134 @@
    "source": "original"
   },
   {
+   "id": "S18-83",
+   "star": "S18",
+   "spec": "P2.19",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A 6.0 V battery is in series with a 2.0 Ω resistor and a 4.0 Ω resistor. A student works out the current. Which steps would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Add the two resistances together: 2.0 + 4.0 = 6.0 Ω.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Use V = I × R with the total resistance.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Put the voltage and the bigger resistance into V = I × R.",
+     "ok": false,
+     "why": "Both resistors are in the loop, so use the total resistance: 2.0 + 4.0 = 6.0 Ω."
+    },
+    {
+     "t": "Find the current in each resistor, then add the two together.",
+     "ok": false,
+     "why": "In series the same current passes through both, so it can't be added up. Use the total resistance."
+    },
+    {
+     "t": "Use the mean of the two resistances, as the current is shared.",
+     "ok": false,
+     "why": "The current isn't shared: it is the same in both. Add the resistances to get the total."
+    },
+    {
+     "t": "Subtract the smaller resistance from the bigger one to find the total resistance.",
+     "ok": false,
+     "why": "In series, resistances add: 2.0 + 4.0 = 6.0 Ω."
+    },
+    {
+     "t": "Give the current as 1.0 A.",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "feedback": "Total resistance = 2.0 + 4.0\n= 6.0 Ω\nV = I × R\n6.0 = I × 6.0\nI = 6.0 ÷ 6.0\nI = 1.0 A",
+   "key_terms": [
+    "series circuit",
+    "total resistance"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S18-20",
+    "S18-21",
+    "S18-27",
+    "S18-29",
+    "S18-61"
+   ]
+  },
+  {
+   "id": "S18-84",
+   "star": "S18",
+   "spec": "P2.19",
+   "type": "spot",
+   "level": 2,
+   "stem": "A 9.0 V battery is in series with a 2.0 Ω resistor and a 4.0 Ω resistor. A student works out the voltage across the 4.0 Ω resistor.",
+   "lines": [
+    "The two resistors are in series with the battery.",
+    "Resistors in series always share the battery voltage equally.",
+    "Voltage across the 4.0 Ω resistor = 9.0 ÷ 2",
+    "= 4.5 V"
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The voltage isn't shared equally: the bigger resistance has the bigger share.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The voltage isn't shared equally: the smaller resistance has the bigger share.",
+      "ok": false,
+      "why": "The same current passes through both, so V = I × R gives the bigger voltage to the bigger resistance."
+     },
+     {
+      "t": "The voltage isn't shared equally: the first resistor along has the bigger share.",
+      "ok": false,
+      "why": "The order doesn't matter. The same current passes through both, so the bigger resistance has the bigger voltage."
+     },
+     {
+      "t": "The voltage isn't shared equally: the full 9.0 V is across each resistor.",
+      "ok": false,
+      "why": "That is true of components in parallel. In series the two voltages add up to 9.0 V, with the bigger share across the bigger resistance."
+     }
+    ]
+   },
+   "feedback": "Total resistance = 2.0 + 4.0\n= 6.0 Ω\nV = I × R\n9.0 = I × 6.0\nI = 9.0 ÷ 6.0\nI = 1.5 A\nVoltage across the 4.0 Ω resistor = 1.5 × 4.0\n= 6.0 V",
+   "key_terms": [
+    "series circuit",
+    "voltage"
+   ],
+   "carried": [
+    2,
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S18-28",
+    "S18-29",
+    "S18-61",
+    "S18-62",
+    "S18-83",
+    "S19-16",
+    "S19-62"
+   ]
+  },
+  {
    "id": "S19-20",
    "star": "S19",
    "spec": "P2.7",
@@ -15122,6 +16677,78 @@
     "S19-24"
    ],
    "source": "original"
+  },
+  {
+   "id": "S19-82",
+   "star": "S19",
+   "spec": "P2.7",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A car has two headlamps, each made to work at 12 V, run from its 12 V battery.",
+   "tier1": {
+    "q": "How should the headlamps be connected?",
+    "options": [
+     {
+      "t": "In parallel",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "In series",
+      "ok": false,
+      "why": "In series each lamp would get only part of the 12 V, and if one failed the other would go out too."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Each gets the full 12 V, and one still works if the other fails.",
+      "ok": true,
+      "why": "",
+      "sup": "In parallel"
+     },
+     {
+      "t": "In series each lamp gets the full 12 V from the battery.",
+      "ok": false,
+      "why": "In series the 12 V is shared between the two lamps, so each gets only part of it.",
+      "sup": "In series"
+     },
+     {
+      "t": "In parallel the battery has to supply a smaller current to the lamps.",
+      "ok": false,
+      "why": "It is the other way round: each branch takes its own current, so the battery supplies more.",
+      "sup": "In parallel"
+     },
+     {
+      "t": "In series the lamps would each be brighter.",
+      "ok": false,
+      "why": "In series each lamp gets less voltage and a smaller current, so each is dimmer.",
+      "sup": "In series"
+     }
+    ]
+   },
+   "feedback": "In parallel, each headlamp is on its own branch across the battery, so it gets the full 12 V, and it keeps working if the other one fails.",
+   "key_terms": [
+    "parallel circuit",
+    "series circuit"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S19-20",
+    "S19-21",
+    "S19-22",
+    "S19-23",
+    "S19-24",
+    "S19-26",
+    "S19-64"
+   ]
   },
   {
    "id": "S19-01",
@@ -15850,7 +17477,11 @@
    "carried": [
     4
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S19-06",
+    "S19-08"
+   ]
   },
   {
    "id": "S19-63",
@@ -15910,6 +17541,66 @@
    "source": "original"
   },
   {
+   "id": "S19-81",
+   "star": "S19",
+   "spec": "P2.17",
+   "type": "spot",
+   "level": 2,
+   "stem": "A 3.0 Ω lamp and a 6.0 Ω lamp are connected in parallel to a battery. The current from the battery is 1.5 A. A student works out the current in each lamp.",
+   "lines": [
+    "The current from the battery is 1.5 A.",
+    "The current splits at the junction, and none of it is lost.",
+    "Both lamps have the same voltage across them.",
+    "So each lamp carries half of the current: 0.75 A."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "They don't carry 0.75 A each: the 3.0 Ω lamp has less resistance, so it carries more.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "They don't carry 0.75 A each: the bigger resistance takes the bigger current.",
+      "ok": false,
+      "why": "With the same voltage across each, a bigger resistance means a smaller current. The 3.0 Ω lamp carries more."
+     },
+     {
+      "t": "They don't carry 0.75 A each: the lamp nearer the battery takes its share first.",
+      "ok": false,
+      "why": "Where the lamps are makes no difference. With the same voltage, the lamp with less resistance carries more current."
+     },
+     {
+      "t": "They don't carry 0.75 A each: some current is used up in the first branch.",
+      "ok": false,
+      "why": "No current is used up. The branch currents add up to 1.5 A, and the lamp with less resistance carries more."
+     }
+    ]
+   },
+   "feedback": "Each lamp has the same voltage across it, so the 3.0 Ω lamp carries twice the current of the 6.0 Ω lamp: 1.0 A and 0.5 A. These add up to the 1.5 A from the battery.",
+   "key_terms": [
+    "parallel circuit",
+    "junction",
+    "current"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S19-01",
+    "S19-06",
+    "S19-08",
+    "S19-14",
+    "S19-61",
+    "S19-63"
+   ]
+  },
+  {
    "id": "S19-10",
    "star": "S19",
    "spec": "P2.18",
@@ -15944,7 +17635,8 @@
     "voltage"
    ],
    "not_with": [
-    "S19-16"
+    "S19-16",
+    "S20-13"
    ],
    "variants": [
     {
@@ -16277,7 +17969,12 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S16-06",
+    "S16-10",
+    "S16-63"
+   ]
   },
   {
    "id": "S19-14",
@@ -16612,7 +18309,8 @@
     "S19-13",
     "S19-14",
     "S19-16",
-    "S19-62"
+    "S19-62",
+    "S20-13"
    ],
    "accept_if": [
     [
@@ -16737,6 +18435,68 @@
     "S19-17"
    ],
    "source": "original"
+  },
+  {
+   "id": "S19-83",
+   "star": "S19",
+   "spec": "P2.18",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student explains why every lamp in a house gets the full mains voltage. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Each lamp is on its own branch, connected across the supply.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Components connected in parallel have the same voltage across them.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The current is the same through every lamp in the house.",
+     "ok": false,
+     "why": "That is true of series, not parallel. In parallel each lamp takes its own current, which depends on its resistance."
+    },
+    {
+     "t": "The mains voltage is shared out between all the lamps.",
+     "ok": false,
+     "why": "That happens in series. In parallel each lamp gets the full mains voltage."
+    },
+    {
+     "t": "Each lamp has its own switch.",
+     "ok": false,
+     "why": "True, but it explains why each can be switched on its own, not the voltage."
+    },
+    {
+     "t": "The lamps are connected in parallel with each other.",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "feedback": "The lamps in a house are connected in parallel. Each is on its own branch across the supply, and components in parallel have the same voltage across them, so each gets the full mains voltage.",
+   "key_terms": [
+    "parallel circuit",
+    "voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S19-12",
+    "S19-14",
+    "S19-17",
+    "S19-20",
+    "S19-24",
+    "S19-62",
+    "S19-64",
+    "S19-82"
+   ]
   },
   {
    "id": "S20-01",
@@ -16879,10 +18639,9 @@
     "the lattice": "A lattice is how the particles are arranged. Which particles make it up? The metal ions."
    },
    "not_with": [
-    "S20-01",
-    "S20-04",
-    "S20-05",
-    "S20-63",
+    "S13-16",
+    "S13-17",
+    "S13-63",
     "S20-01",
     "S20-04",
     "S20-05",
@@ -17143,7 +18902,12 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S21-03",
+    "S21-19",
+    "S21-29"
+   ]
   },
   {
    "id": "S20-07",
@@ -17323,6 +19087,55 @@
     "S20-05"
    ],
    "source": "original"
+  },
+  {
+   "id": "S20-81",
+   "star": "S20",
+   "spec": "P2.3",
+   "type": "order",
+   "level": 1,
+   "stem": "A heater is switched on and a current flows in its metal element. Put the statements in order to explain why the element gets hot.",
+   "statements": [
+    {
+     "t": "Free electrons are pushed through the element.",
+     "why": "The supply voltage drives the current."
+    },
+    {
+     "t": "Electrons collide with the metal ions in their path.",
+     "why": "The ions are in fixed places in the metal."
+    },
+    {
+     "t": "Energy is transferred from the electrons to the ions.",
+     "why": "The collisions pass on energy."
+    },
+    {
+     "t": "The ions vibrate more, so the temperature of the element rises.",
+     "why": "Faster vibrations mean a bigger thermal store."
+    }
+   ],
+   "feedback": "A current is a flow of electrons. They collide with the metal ions and transfer energy to them, so the ions vibrate more and the element gets hotter: energy is transferred electrically to its thermal store.",
+   "key_terms": [
+    "heating effect",
+    "electrons",
+    "ions"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S13-13",
+    "S13-17",
+    "S16-81",
+    "S20-01",
+    "S20-02",
+    "S20-04",
+    "S20-05",
+    "S20-27",
+    "S20-63"
+   ]
   },
   {
    "id": "S20-10a",
@@ -18014,7 +19827,12 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S21-03",
+    "S21-19",
+    "S21-23"
+   ]
   },
   {
    "id": "S20-17",
@@ -18373,6 +20191,144 @@
     3
    ],
    "source": "original"
+  },
+  {
+   "id": "S20-82",
+   "star": "S20",
+   "spec": "P2.4",
+   "type": "spot",
+   "level": 2,
+   "stem": "A food mixer takes a current of 3.3 A from the mains. Fuses of 3 A, 5 A and 13 A are available. A student chooses a fuse.",
+   "lines": [
+    "The mixer normally takes 3.3 A.",
+    "The best fuse is the one with the rating closest to 3.3 A.",
+    "3 A is closer to 3.3 A than 5 A is.",
+    "So the 3 A fuse is the best choice."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Choose the lowest rating above 3.3 A, so the normal current doesn't melt it.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Choose the lowest rating above 3.3 A, so the mixer gets more power.",
+      "ok": false,
+      "why": "The fuse doesn't change the mixer's power. It must be above 3.3 A so that the normal current doesn't melt it."
+     },
+     {
+      "t": "Choose the lowest rating above 3.3 A, so the fuse sends the extra to earth.",
+      "ok": false,
+      "why": "A fuse never sends current to earth: it melts and breaks the circuit. It must be above 3.3 A so the normal current doesn't melt it."
+     },
+     {
+      "t": "Choose the lowest rating above 3.3 A, so the voltage stays at 230 V.",
+      "ok": false,
+      "why": "The fuse doesn't set the voltage. It must be above 3.3 A so that the normal current doesn't melt it."
+     }
+    ]
+   },
+   "feedback": "A 3 A fuse would melt with the normal 3.3 A current. Choose the lowest rating above the normal current: 5 A. That still melts quickly if a fault makes the current much bigger.",
+   "key_terms": [
+    "fuse",
+    "rating",
+    "current"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S20-12",
+    "S20-15",
+    "S20-16",
+    "S20-17",
+    "S20-61",
+    "S21-10",
+    "S21-23",
+    "S21-64"
+   ]
+  },
+  {
+   "id": "S20-83",
+   "star": "S20",
+   "spec": "P2.4",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A 12 V car lamp and a 230 V mains lamp each take a current of 0.5 A.",
+   "tier1": {
+    "q": "Which has the greater power?",
+    "options": [
+     {
+      "t": "The mains lamp",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The car lamp",
+      "ok": false,
+      "why": "Both take the same current, and the mains lamp has the far bigger voltage, so its power is bigger."
+     },
+     {
+      "t": "Both the same",
+      "ok": false,
+      "why": "The same current doesn't mean the same power. Power = current × voltage, and the voltages differ."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Power = current × voltage, and its voltage is bigger.",
+      "ok": true,
+      "why": "",
+      "sup": "The mains lamp"
+     },
+     {
+      "t": "The same current always means the same power.",
+      "ok": false,
+      "why": "Power = current × voltage, so the voltage counts too.",
+      "sup": "Both the same"
+     },
+     {
+      "t": "A smaller voltage gives each coulomb more energy.",
+      "ok": false,
+      "why": "It is the other way round: a bigger voltage gives each coulomb more energy.",
+      "sup": "The car lamp"
+     },
+     {
+      "t": "Power = current ÷ voltage, so the smaller voltage wins.",
+      "ok": false,
+      "why": "Power = current × voltage, not current ÷ voltage.",
+      "sup": "The car lamp"
+     }
+    ]
+   },
+   "feedback": "P = I × V. Car lamp: 0.5 × 12 = 6 W. Mains lamp: 0.5 × 230 = 115 W.",
+   "key_terms": [
+    "power",
+    "current",
+    "voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S20-13",
+    "S20-29"
+   ]
   },
   {
    "id": "S20-20a",
@@ -19261,6 +21217,66 @@
    "source": "original"
   },
   {
+   "id": "S20-84",
+   "star": "S20",
+   "spec": "P2.5",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A heater takes 2.0 A from the 230 V mains for 3 minutes. A student works out the energy transferred. Which steps would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Change the 3 minutes into 180 s.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Work out 2.0 × 230 × 180 for the energy.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Give the energy in joules, J.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Use E = I × V × t, with the time as 3.",
+     "ok": false,
+     "why": "The time must be in seconds: 3 minutes is 3 × 60, which is 180 s."
+    },
+    {
+     "t": "Change the time by working out 3 ÷ 60.",
+     "ok": false,
+     "why": "That gives hours, not seconds. Multiply: 3 × 60 = 180 s."
+    },
+    {
+     "t": "Give the energy in watts, W.",
+     "ok": false,
+     "why": "The watt is the unit of power. Energy is in joules."
+    }
+   ],
+   "feedback": "E = I × V × t, with the time in seconds.\n3 minutes = 3 × 60\n= 180 s\nE = 2.0 × 230 × 180\n= 82 800 J",
+   "key_terms": [
+    "energy transferred",
+    "time"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S13-10",
+    "S20-23",
+    "S20-24",
+    "S20-25",
+    "S20-33",
+    "S20-62"
+   ]
+  },
+  {
    "id": "S21-01",
    "star": "S21",
    "spec": "P2.2",
@@ -19920,7 +21936,10 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S20-12"
+   ]
   },
   {
    "id": "S21-11",
@@ -21182,7 +23201,11 @@
     "S21-15",
     "S21-26",
     "S21-32",
-    "S21-62"
+    "S21-62",
+    "S70-01",
+    "S70-03",
+    "S70-04",
+    "S70-51"
    ],
    "accept_if": [
     [
@@ -21600,9 +23623,266 @@
     "practice"
    ],
    "not_with": [
+    "S20-12",
+    "S20-15",
+    "S20-16",
+    "S20-17",
+    "S20-61",
     "S21-01"
    ],
    "source": "original"
+  },
+  {
+   "id": "S21-81",
+   "star": "S21",
+   "spec": "P2.2",
+   "type": "order",
+   "level": 2,
+   "stem": "A kettle has an earthed metal case and a fuse in its plug. Inside, a fault develops. Put the statements in order to explain how the user is kept safe.",
+   "statements": [
+    {
+     "t": "A loose live wire touches the metal case.",
+     "why": "This is the fault."
+    },
+    {
+     "t": "A large current flows through the case to earth.",
+     "why": "The earth wire has a very low resistance."
+    },
+    {
+     "t": "The fuse wire heats up quickly and melts.",
+     "why": "The current is far bigger than the fuse rating."
+    },
+    {
+     "t": "The live wire's connection to the supply is broken.",
+     "why": "The fuse is in the live wire."
+    },
+    {
+     "t": "The case is no longer at a high voltage.",
+     "why": "So touching it is safe."
+    }
+   ],
+   "feedback": "The earth wire gives the fault current an easy, low-resistance path, so a large current flows. That melts the fuse in the live wire, which cuts the kettle off from the supply, so its case can't stay live.",
+   "key_terms": [
+    "earth wire",
+    "fuse",
+    "live wire"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S21-01",
+    "S21-02",
+    "S21-03",
+    "S21-04",
+    "S21-05",
+    "S21-12",
+    "S21-13",
+    "S21-17",
+    "S21-19",
+    "S21-22",
+    "S21-29",
+    "S21-31",
+    "S21-61"
+   ]
+  },
+  {
+   "id": "S21-82",
+   "star": "S21",
+   "spec": "P2.2",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student explains why a toaster with a metal case has an earth wire.",
+   "lines": [
+    "The toaster needs the earth wire to complete its circuit in normal use.",
+    "So the earth wire carries a current all the time the toaster is on.",
+    "So if the earth wire breaks, the toaster stops working.",
+    "The earth wire is joined to the toaster's metal case."
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The earth wire isn't part of the normal circuit: it carries current only if a fault makes the case live.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The earth wire isn't part of the normal circuit: it carries current only when switched off.",
+      "ok": false,
+      "why": "Switched off, nothing flows at all. The earth wire carries current only if a fault makes the case live."
+     },
+     {
+      "t": "The earth wire isn't part of the normal circuit: it carries current only once the fuse melts.",
+      "ok": false,
+      "why": "Once the fuse melts, no current flows at all. The earth wire carries the fault current that melts the fuse."
+     },
+     {
+      "t": "The earth wire isn't part of the normal circuit: it carries current only when the voltage rises.",
+      "ok": false,
+      "why": "The mains voltage doesn't rise in a fault. The earth wire carries current only if a fault makes the case live."
+     }
+    ]
+   },
+   "feedback": "In normal use the current flows in the live and neutral wires; the earth wire carries none. It is joined to the metal case, so if a fault makes the case live, a large current flows to earth and melts the fuse. A toaster with a broken earth wire still works, which is why that fault is dangerous.",
+   "key_terms": [
+    "earth wire",
+    "fault"
+   ],
+   "carried": [
+    1,
+    2
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S21-05",
+    "S21-14",
+    "S21-16",
+    "S21-17",
+    "S21-22",
+    "S21-24",
+    "S21-25"
+   ]
+  },
+  {
+   "id": "S21-83",
+   "star": "S21",
+   "spec": "P2.2",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A lamp's switch has been wired into the neutral wire by mistake. The lamp is switched off.",
+   "tier1": {
+    "q": "Is it safe to touch the wires inside the lamp?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "The switch is in the neutral wire, so the lamp is still joined to the live wire, at a high voltage."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Switching off the neutral leaves the lamp joined to the live.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "No current flows, so nothing in the lamp is at a high voltage.",
+      "ok": false,
+      "why": "A wire can be at a high voltage with no current in it. The lamp is still joined to the live wire.",
+      "sup": "Yes"
+     },
+     {
+      "t": "The neutral wire is the one that is at a high voltage.",
+      "ok": false,
+      "why": "The neutral wire is at about 0 V. It is the live wire that is at a high voltage.",
+      "sup": "No"
+     },
+     {
+      "t": "The fuse cuts off the live wire whenever the lamp is off.",
+      "ok": false,
+      "why": "A fuse melts only when the current is too high. It doesn't act as a switch.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "Switches go in the live wire, so that switching off cuts the appliance off from the high voltage. A switch in the neutral wire stops the current, but leaves the lamp joined to the live wire.",
+   "key_terms": [
+    "live wire",
+    "neutral wire",
+    "switch"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S21-21",
+    "S21-24"
+   ]
+  },
+  {
+   "id": "S21-84",
+   "star": "S21",
+   "spec": "P2.2",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student explains why a double-insulated hair dryer with a plastic case needs no earth wire. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Its case is made of an electrical insulator.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Its case can't become live, even if a wire comes loose.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Its fuse sends any fault current safely to earth.",
+     "ok": false,
+     "why": "A fuse never sends current to earth: it melts and breaks the circuit. The case can't become live because it is an insulator."
+    },
+    {
+     "t": "It takes too small a current to be dangerous.",
+     "ok": false,
+     "why": "A mains hair dryer takes a large current. It needs no earth wire because its case can't become live."
+    },
+    {
+     "t": "The socket it is plugged into is already earthed.",
+     "ok": false,
+     "why": "The socket's earth connects only to an earth wire, and this dryer has none. Its case is an insulator, so it can't become live."
+    },
+    {
+     "t": "A plastic case is lighter than a metal one.",
+     "ok": false,
+     "why": "True, but weight has nothing to do with safety. The marks are for an insulating case that can't become live."
+    }
+   ],
+   "feedback": "Double insulation: the live parts are insulated, and so is the plastic case. The case can't become live, so there is nothing for an earth wire to protect.",
+   "key_terms": [
+    "double insulation",
+    "insulator",
+    "earth wire"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S21-06",
+    "S21-07",
+    "S21-15",
+    "S21-26",
+    "S21-30",
+    "S21-32",
+    "S21-62",
+    "S70-02"
+   ]
   },
   {
    "id": "S70-01",
@@ -21818,10 +24098,13 @@
     "conductor not insulator": "It is the other way round: a material that doesn't let charge flow is an insulator."
    },
    "not_with": [
+    "S21-26",
+    "S21-30",
+    "S21-62",
     "S70-01",
+    "S70-03",
     "S70-04",
-    "S70-62",
-    "S70-03"
+    "S70-62"
    ],
    "accept_if": [
     [
@@ -22166,6 +24449,14 @@
     "water": "Pure water conducts very poorly. Name a metal, such as copper."
    },
    "not_with": [
+    "S13-14",
+    "S13-16",
+    "S13-17",
+    "S13-63",
+    "S14-08",
+    "S20-26",
+    "S21-11",
+    "S21-28",
     "S70-01",
     "S70-03",
     "S70-04"
@@ -22312,6 +24603,69 @@
    "route": "4PH1"
   },
   {
+   "id": "S70-83",
+   "star": "S70",
+   "spec": "P2.22",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A plastic rod held in the hand can be charged by rubbing, but a metal rod held in the hand can't. A student explains why. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Metal is a conductor, so charge flows away through the hand.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Plastic is an insulator, so the charge stays where it is.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Metal has no electrons that are free to move.",
+     "ok": false,
+     "why": "It is the other way round: metals have free electrons, so charge flows away through them."
+    },
+    {
+     "t": "Plastic makes new electrons when it is rubbed.",
+     "ok": false,
+     "why": "Rubbing never makes charge: it moves electrons from one material to the other."
+    },
+    {
+     "t": "Metal rods are heavier than plastic rods.",
+     "ok": false,
+     "why": "Mass has nothing to do with it. The metal conducts the charge away; the plastic holds on to it."
+    },
+    {
+     "t": "Rubbing makes the plastic rod feel warm.",
+     "ok": false,
+     "why": "That may happen, but it doesn't explain the charge. The marks are for conductor and insulator."
+    }
+   ],
+   "feedback": "In an insulator such as plastic, the electrons can't move freely, so the charge stays where it was rubbed. A metal is a conductor, so any charge flows away through it and the person holding it.",
+   "key_terms": [
+    "conductor",
+    "insulator"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S13-17",
+    "S21-26",
+    "S21-30",
+    "S70-02",
+    "S70-03",
+    "S70-05",
+    "S70-06",
+    "S70-51"
+   ],
+   "route": "4PH1"
+  },
+  {
    "id": "S70-07",
    "star": "S70",
    "spec": "P2.23",
@@ -22408,7 +24762,10 @@
    ],
    "not_with": [
     "S70-18",
-    "S70-62"
+    "S70-62",
+    "S71-01",
+    "S71-02",
+    "S71-14"
    ],
    "variants": [
     {
@@ -23112,7 +25469,11 @@
     "friction"
    ],
    "not_with": [
-    "S70-08"
+    "S70-08",
+    "S71-01",
+    "S71-02",
+    "S71-05",
+    "S71-14"
    ],
    "use": [
     "check",
@@ -23591,7 +25952,15 @@
     "S70-27",
     "S70-28",
     "S70-29",
-    "S70-30"
+    "S70-30",
+    "S71-14",
+    "S71-20",
+    "S71-27",
+    "S71-61",
+    "S71-63",
+    "S72-02",
+    "S72-07",
+    "S72-61"
    ],
    "accept_if": [
     [
@@ -23945,7 +26314,13 @@
     "proton"
    ],
    "not_with": [
-    "S70-23"
+    "S70-23",
+    "S71-14",
+    "S71-20",
+    "S71-61",
+    "S71-63",
+    "S72-02",
+    "S72-07"
    ],
    "use": [
     "check",
@@ -24186,7 +26561,8 @@
     "S70-22",
     "S70-24",
     "S70-26",
-    "S70-28"
+    "S70-28",
+    "S71-61"
    ],
    "accept_if": [
     [
@@ -24331,6 +26707,206 @@
    "route": "4PH1"
   },
   {
+   "id": "S70-81",
+   "star": "S70",
+   "spec": "P2.24",
+   "type": "order",
+   "level": 1,
+   "stem": "A polythene rod is rubbed with a woollen cloth. Put the statements in order to explain how the rod becomes negatively charged.",
+   "statements": [
+    {
+     "t": "The rod and the cloth start with equal numbers of protons and electrons.",
+     "why": "Both are uncharged."
+    },
+    {
+     "t": "Friction moves electrons from the cloth onto the rod.",
+     "why": "Only electrons can move; protons are held in the nuclei."
+    },
+    {
+     "t": "The rod now has more electrons than protons.",
+     "why": "It has gained extra negative charges."
+    },
+    {
+     "t": "So the rod has an overall negative charge.",
+     "why": "The cloth, which lost electrons, is left positive."
+    }
+   ],
+   "feedback": "Rubbing moves electrons from one material to the other. The polythene rod gains electrons, so it has more electrons than protons and is negatively charged. The cloth loses the same number and is left positively charged.",
+   "key_terms": [
+    "charging by friction",
+    "electrons"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S70-20",
+    "S70-22",
+    "S70-23",
+    "S70-24",
+    "S70-26",
+    "S70-27",
+    "S70-28",
+    "S70-30",
+    "S70-61",
+    "S71-14",
+    "S71-61",
+    "S72-02"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S70-82",
+   "star": "S70",
+   "spec": "P2.24",
+   "type": "spot",
+   "level": 2,
+   "stem": "A balloon is rubbed on a woollen jumper and becomes negatively charged. A student explains why.",
+   "lines": [
+    "The balloon and the jumper start uncharged.",
+    "After the rubbing, the balloon has a negative charge.",
+    "The rubbing has made new electrons on the balloon's surface.",
+    "So the jumper stays uncharged, as it has given nothing away."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "No new electrons are made: they move from the jumper onto the balloon.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "No new electrons are made: they move from the balloon onto the jumper.",
+      "ok": false,
+      "why": "Losing electrons would make the balloon positive. It is negative, so it gained electrons from the jumper."
+     },
+     {
+      "t": "No new electrons are made: protons move from the balloon onto the jumper.",
+      "ok": false,
+      "why": "Protons are held in the nuclei and can't move. Electrons move from the jumper onto the balloon."
+     },
+     {
+      "t": "No new electrons are made: the balloon's own electrons move to its surface.",
+      "ok": false,
+      "why": "That wouldn't give the balloon an overall charge. It is negative because it gained electrons from the jumper."
+     }
+    ]
+   },
+   "feedback": "Charge is never made by rubbing: electrons move from one material to the other. The balloon gains electrons and becomes negative; the jumper loses the same number and is left positive.",
+   "key_terms": [
+    "charging by friction",
+    "electrons"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S70-20",
+    "S70-22",
+    "S70-23",
+    "S70-24",
+    "S70-28",
+    "S70-30",
+    "S70-61",
+    "S70-81",
+    "S71-20",
+    "S71-61",
+    "S71-63",
+    "S72-02"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S70-84",
+   "star": "S70",
+   "spec": "P2.24",
+   "type": "twotier",
+   "level": 2,
+   "stem": "An uncharged acetate rod is rubbed with a cloth and becomes positively charged.",
+   "tier1": {
+    "q": "What has happened to the rod?",
+    "options": [
+     {
+      "t": "It has lost electrons",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It has gained electrons",
+      "ok": false,
+      "why": "Gaining electrons would make the rod negative. It is positive, so it has lost electrons."
+     },
+     {
+      "t": "It has gained protons",
+      "ok": false,
+      "why": "Protons are held in the nuclei and can't move. The rod has lost electrons."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Only electrons move, and losing them leaves more protons than electrons.",
+      "ok": true,
+      "why": "",
+      "sup": "It has lost electrons"
+     },
+     {
+      "t": "Gaining electrons gives an object a positive charge.",
+      "ok": false,
+      "why": "Electrons are negative, so gaining them gives a negative charge.",
+      "sup": "It has gained electrons"
+     },
+     {
+      "t": "Protons move from the cloth onto the rod, so it has more protons than electrons.",
+      "ok": false,
+      "why": "Protons are held in the nuclei and can't move. Only electrons move when things are rubbed.",
+      "sup": "It has gained protons"
+     },
+     {
+      "t": "Rubbing destroys some of the rod's electrons, so it has more protons than electrons.",
+      "ok": false,
+      "why": "Charge is never destroyed by rubbing: electrons move from the rod onto the cloth.",
+      "sup": "It has lost electrons"
+     }
+    ]
+   },
+   "feedback": "The rod loses electrons to the cloth, so it has more protons than electrons and is positive. The cloth gains the same number and is negative.",
+   "key_terms": [
+    "electrons",
+    "charging by friction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S70-20",
+    "S70-22",
+    "S70-24",
+    "S70-26",
+    "S70-27",
+    "S70-28",
+    "S70-29",
+    "S70-64"
+   ],
+   "route": "4PH1"
+  },
+  {
    "id": "S71-01",
    "star": "S71",
    "spec": "P2.25",
@@ -24411,7 +26987,9 @@
     "S71-03",
     "S71-04",
     "S71-12",
-    "S71-14"
+    "S71-14",
+    "S72-20",
+    "S72-45"
    ],
    "use": [
     "check",
@@ -24723,8 +27301,12 @@
     "S71-01",
     "S71-04",
     "S71-12",
+    "S71-14",
     "S71-18",
-    "S71-14"
+    "S72-20",
+    "S72-24",
+    "S72-32",
+    "S72-45"
    ],
    "accept_if": [
     [
@@ -25455,6 +28037,15 @@
     "fix"
    ],
    "source": "original",
+   "not_with": [
+    "S72-26",
+    "S72-32",
+    "S72-33",
+    "S72-35",
+    "S72-37",
+    "S72-63",
+    "S72-64"
+   ],
    "route": "4PH1"
   },
   {
@@ -25706,6 +28297,139 @@
     "S71-14"
    ],
    "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S71-82",
+   "star": "S71",
+   "spec": "P2.25",
+   "type": "spot",
+   "level": 2,
+   "stem": "A negatively charged rod is brought near a small ball hanging on a thread. The ball swings towards the rod. A student explains what this shows.",
+   "lines": [
+    "The ball moves, so there is a force on it.",
+    "The force pulls the ball towards the rod, so it is an attraction.",
+    "Only opposite charges attract, so the ball must be positively charged.",
+    "So the ball must have lost electrons before the test."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The ball need not be positive: a charged rod also attracts uncharged objects.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The ball need not be positive: like charges attract as well.",
+      "ok": false,
+      "why": "Like charges repel, so a negative ball would swing away. But a charged rod attracts uncharged objects as well as opposite charges."
+     },
+     {
+      "t": "The ball need not be positive: the thread's charge pulls the ball too.",
+      "ok": false,
+      "why": "The thread plays no part. A charged rod attracts uncharged objects as well as opposite charges."
+     },
+     {
+      "t": "The ball need not be positive: gravity pulls the ball towards the rod.",
+      "ok": false,
+      "why": "Gravity pulls the ball down, not sideways to the rod. A charged rod attracts uncharged objects as well as opposite charges."
+     }
+    ]
+   },
+   "feedback": "Attraction shows the ball is either positive or uncharged: a charged rod attracts uncharged objects too. Only repulsion proves the ball has a charge, and that it has the same charge as the rod.",
+   "key_terms": [
+    "attraction",
+    "repulsion",
+    "charge"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S70-08",
+    "S70-17",
+    "S70-62",
+    "S71-05",
+    "S71-06",
+    "S71-07",
+    "S71-11",
+    "S71-24",
+    "S71-29"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S71-84",
+   "star": "S71",
+   "spec": "P2.25",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Two balloons are rubbed on the same woollen jumper and hung side by side. They push apart. A student explains why. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Both balloons gain electrons from the jumper.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Both balloons have the same type of charge.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Like charges repel each other.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Both balloons gain protons from the jumper.",
+     "ok": false,
+     "why": "Protons can't move: they are held in the nuclei. The balloons gain electrons."
+    },
+    {
+     "t": "The balloons have opposite charges, which repel.",
+     "ok": false,
+     "why": "Opposite charges attract. Both balloons were rubbed on the same jumper, so they have the same charge."
+    },
+    {
+     "t": "Rubbing makes each of the balloons warmer.",
+     "ok": false,
+     "why": "That doesn't explain the force. The marks are for the same charge, and like charges repelling."
+    }
+   ],
+   "feedback": "Both balloons gain electrons from the jumper, so both are negatively charged. Like charges repel, so they push apart.",
+   "key_terms": [
+    "like charges",
+    "repulsion",
+    "electrons"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S70-24",
+    "S70-61",
+    "S71-01",
+    "S71-02",
+    "S71-04",
+    "S71-09",
+    "S71-10",
+    "S71-12",
+    "S71-14",
+    "S71-61"
+   ],
    "route": "4PH1"
   },
   {
@@ -26552,6 +29276,128 @@
    "route": "4PH1"
   },
   {
+   "id": "S71-81",
+   "star": "S71",
+   "spec": "P2.26",
+   "type": "order",
+   "level": 2,
+   "stem": "A passenger slides across a car seat, then touches the metal door and feels a small shock. Put the statements in order to explain why.",
+   "statements": [
+    {
+     "t": "Friction between her clothes and the seat moves electrons.",
+     "why": "Rubbing transfers electrons between two materials."
+    },
+    {
+     "t": "Charge builds up on her, as her shoes and the seat are insulators.",
+     "why": "The charge can't flow away."
+    },
+    {
+     "t": "Her hand comes very close to the metal door.",
+     "why": "The metal of the car is a conductor."
+    },
+    {
+     "t": "Electrons flow suddenly between her and the door.",
+     "why": "This sudden flow of charge is the shock."
+    }
+   ],
+   "feedback": "Friction moves electrons, so the passenger becomes charged. Insulators stop the charge flowing away. When she nearly touches the metal door, electrons flow suddenly between her and the car, and she feels a shock.",
+   "key_terms": [
+    "static electricity",
+    "electrons",
+    "discharge"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S70-23",
+    "S70-28",
+    "S71-20",
+    "S71-26",
+    "S71-63",
+    "S72-02"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S71-83",
+   "star": "S71",
+   "spec": "P2.26",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A positively charged metal sphere on an insulating stand touches an identical, uncharged metal sphere, also on an insulating stand.",
+   "tier1": {
+    "q": "What charge does the second sphere get?",
+    "options": [
+     {
+      "t": "Positive",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Negative",
+      "ok": false,
+      "why": "Electrons leave the second sphere for the first, so it is left with more protons than electrons: positive."
+     },
+     {
+      "t": "None",
+      "ok": false,
+      "why": "Metal conducts, so charge moves between the spheres when they touch."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Electrons move off it, onto the positive sphere.",
+      "ok": true,
+      "why": "",
+      "sup": "Positive"
+     },
+     {
+      "t": "Two touching objects always get opposite charges.",
+      "ok": false,
+      "why": "That is true of rubbing two insulators. Touching metals share the charge, so both end up with the same sign.",
+      "sup": "Negative"
+     },
+     {
+      "t": "Metal spheres can't pass charge to each other.",
+      "ok": false,
+      "why": "Metals are conductors: electrons move freely between the spheres when they touch.",
+      "sup": "None"
+     },
+     {
+      "t": "Protons move across to share the positive charge.",
+      "ok": false,
+      "why": "Protons can't move; they are held in the nuclei. Electrons move from the second sphere to the first.",
+      "sup": "Positive"
+     }
+    ]
+   },
+   "feedback": "The positive sphere attracts electrons, so some move onto it from the uncharged sphere. The second sphere is left short of electrons, so it is positive too: the charge is shared between them.",
+   "key_terms": [
+    "electrons",
+    "conductor",
+    "charge"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S71-21",
+    "S71-28",
+    "S71-29"
+   ],
+   "route": "4PH1"
+  },
+  {
    "id": "S72-01",
    "star": "S72",
    "spec": "P2.27",
@@ -26761,6 +29607,13 @@
     "static": "Static is the charge itself. Connecting the lorry to the ground is earthing."
    },
    "not_with": [
+    "S21-04",
+    "S21-12",
+    "S21-22",
+    "S21-32",
+    "S71-21",
+    "S71-22",
+    "S71-62",
     "S72-04",
     "S72-05",
     "S72-07",
@@ -27450,6 +30303,72 @@
     "S72-11"
    ],
    "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S72-82",
+   "star": "S72",
+   "spec": "P2.27",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student explains how to make refuelling an aircraft safe from static charge.",
+   "lines": [
+    "Fuel rubbing on the hose moves electrons, so charge builds up.",
+    "A spark could then ignite the fuel vapour.",
+    "So an earth wire is joined to the aircraft before the fuel flows.",
+    "And the hose is made of a material that doesn't conduct, so that charge can't flow along it."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The hose should conduct, not insulate: then electrons can move between it and earth.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The hose should conduct, not insulate: then the fuel flows faster and rubs less.",
+      "ok": false,
+      "why": "A conducting hose doesn't change how fast the fuel flows. It lets charge flow to earth instead of building up."
+     },
+     {
+      "t": "The hose should conduct, not insulate: then charge stays on the hose, away from the fuel.",
+      "ok": false,
+      "why": "Charge staying anywhere is the danger. A conducting hose lets it flow to earth instead of building up."
+     },
+     {
+      "t": "The hose should conduct, not insulate: then the hose can't get warm.",
+      "ok": false,
+      "why": "Warmth isn't the danger. A conducting hose lets charge flow to earth instead of building up into a spark."
+     }
+    ]
+   },
+   "feedback": "An insulating hose would let charge build up on it until a spark jumped. The hose conducts and is earthed, like the aircraft, so charge flows away to earth as it is made.",
+   "key_terms": [
+    "earthing",
+    "conductor",
+    "spark"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S70-23",
+    "S72-01",
+    "S72-03",
+    "S72-04",
+    "S72-05",
+    "S72-07",
+    "S72-10",
+    "S72-11",
+    "S72-43",
+    "S72-44",
+    "S72-61"
+   ],
    "route": "4PH1"
   },
   {
@@ -28700,6 +31619,122 @@
     "S72-37"
    ],
    "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S72-81",
+   "star": "S72",
+   "spec": "P2.28",
+   "type": "order",
+   "level": 2,
+   "stem": "Put the statements in order to show how a photocopier makes a copy.",
+   "statements": [
+    {
+     "t": "The drum is given an electric charge all over.",
+     "why": "It is charged before any light reaches it."
+    },
+    {
+     "t": "Light reflected from the white parts of the page falls on the drum.",
+     "why": "The dark parts of the page reflect no light."
+    },
+    {
+     "t": "Where light falls, the drum loses its charge.",
+     "why": "A charged pattern of the dark parts is left."
+    },
+    {
+     "t": "Oppositely charged toner sticks to the parts still charged.",
+     "why": "Unlike charges attract."
+    },
+    {
+     "t": "The toner is passed onto paper and heated, so it sticks.",
+     "why": "The copy is fixed."
+    }
+   ],
+   "feedback": "The drum is charged, then lit by light from the white parts of the page, which discharges it there. Oppositely charged toner is attracted to the charged parts, then moved onto paper and fixed by heating.",
+   "key_terms": [
+    "photocopier",
+    "toner",
+    "charge"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S71-03",
+    "S72-20",
+    "S72-21",
+    "S72-23",
+    "S72-24",
+    "S72-34",
+    "S72-62"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S72-83",
+   "star": "S72",
+   "spec": "P2.28",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student explains why spraying a car body with charged paint wastes less paint. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Every paint drop is given the same charge.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The car body is given the opposite charge.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The drops are attracted to the car, even round the back.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The drops attract each other and join up.",
+     "ok": false,
+     "why": "Drops with the same charge repel each other, so they spread out into a fine spray."
+    },
+    {
+     "t": "The car body is given the same charge as the paint.",
+     "ok": false,
+     "why": "Then it would repel the paint. The car is given the opposite charge, so it attracts the drops."
+    },
+    {
+     "t": "The paint is sprayed out faster than by hand.",
+     "ok": false,
+     "why": "Speed isn't what saves paint. The drops are attracted to the oppositely charged car, so few miss it."
+    }
+   ],
+   "feedback": "Every drop gets the same charge, so they repel each other into a fine, even spray. The car body has the opposite charge, so it attracts the drops, even onto hidden parts, and little paint misses.",
+   "key_terms": [
+    "electrostatic spray painting",
+    "attraction",
+    "repulsion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S71-03",
+    "S72-31",
+    "S72-32",
+    "S72-33",
+    "S72-37",
+    "S72-38",
+    "S72-46",
+    "S72-64"
+   ],
    "route": "4PH1"
   }
  ],
