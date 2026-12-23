@@ -1,7 +1,8 @@
 /* Skill pages read at a larger size than the rest of the site (John, 22 Dec: text too small). */
 body{--fs:19px;--fs-small:18px;--fs-cap:18px;font-size:var(--fs)}
-.work{font-size:20px}
 /* Core skills pages (skills/index.html). Builds on topic/topic.css; colours only from tokens.css. */
+.headrow{margin:0 0 14px;align-items:center}
+.headrow .title .mkp{margin-left:14px;font:600 var(--fs-small) var(--font-body);color:var(--mut);vertical-align:middle;white-space:nowrap}
 .headrow .title .rid{font:700 22px var(--font-head);color:var(--dim);margin-right:12px}
 .headrow .chip.passed{align-self:center;color:var(--ink);border-color:var(--done)}
 .chip svg{width:16px;height:16px;color:var(--done)}
@@ -25,7 +26,17 @@ ol.steps{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0;flex-wra
 .hook{margin:0;font-size:22px;color:var(--ink)}
 .box p.q,.q{margin:0;font-size:22px;font-weight:700;color:var(--ink)}
 .qitem{display:flex;flex-direction:column;gap:12px}
-.qitem+.qitem{padding-top:18px;border-top:1px solid var(--edge)}
+/* laptops: the figure beside the question, so figure, question, answer and button are all in view (P15) */
+@media (min-width:761px){
+  .qitem{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:24px;align-items:start}
+  .qitem.stack{display:flex}
+}
+.qfig{min-width:0;display:flex;flex-direction:column;gap:10px}
+.fbw{display:flex;flex-direction:column;gap:6px}
+.qside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.qside .q{margin:0}
+.say{margin:0;color:var(--ink)}
+.say .eqn{white-space:nowrap}
 .count{font:700 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .figw{max-width:100%;overflow-x:auto}
 .figw .axl,.axl{margin:-4px 0 0;color:var(--mut)!important;font-size:var(--fs-small)}
@@ -37,7 +48,14 @@ ol.steps{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0;flex-wra
 .gfig .g-title{fill:var(--ink);font-weight:600;font-family:var(--font-body);font-size:calc(max(16px, 19px * var(--gs, 1)) / var(--gs, 1))}
 .gfig .g-mark{fill:var(--info);transform-box:fill-box;transform-origin:50% 100%;transform:scale(min(1.8,calc(1/var(--gs,1))))}   /* the tip keeps its size on a shrunk figure */
 .gfig .g-arrow{stroke:var(--info);stroke-width:2.5}
-.gfig .g-let{fill:var(--info);paint-order:stroke;stroke:var(--panel-solid);stroke-width:5px;stroke-linejoin:round;font-weight:800;font-family:var(--font-head);font-size:calc(max(17px, 18px * var(--gs, 1)) / var(--gs, 1))}
+.gfig .g-let{fill:var(--info);paint-order:stroke;stroke:var(--panel-solid);stroke-width:9px;stroke-linejoin:round;font-weight:800;font-family:var(--font-head);font-size:calc(max(17px, 18px * var(--gs, 1)) / var(--gs, 1))}
+.gfig .g-one{fill:var(--info);fill-opacity:.22;stroke:none}
+.gfig .g-letp{stroke:none}.gfig .g-tag{fill:var(--panel-solid);stroke:var(--info);stroke-width:1.5px}
+.gfig .g-lab{fill:var(--info);font-weight:700;font-family:var(--font-body);font-size:calc(max(16px, 18px * var(--gs, 1)) / var(--gs, 1))}
+/* one stage at a time: How to steps through them; a feedback figure shows the count to P */
+.gfig[data-show="1"] [data-st]:not([data-st="1"]),.gfig[data-show="2"] [data-st]:not([data-st="2"]),.gfig[data-show="3"] [data-st]:not([data-st="3"]){display:none}
+.gfig .g-brk{fill:none;stroke:var(--info);stroke-width:2.5;stroke-linejoin:round}
+.gfig .g-guide{stroke:var(--info);stroke-width:2;stroke-dasharray:6 5}
 .gfig .g-pt{stroke:var(--info);stroke-width:2.6;stroke-linecap:round;transform-box:fill-box;transform-origin:center;transform:scale(min(1.8,calc(1/var(--gs,1))))}
 .gfig .sc-bg{fill:var(--panel-solid);stroke:var(--edge2);stroke-width:2}
 .gfig .sc-g{stroke:var(--edge2);stroke-width:1}
@@ -56,43 +74,20 @@ input.tx[disabled]{opacity:.85;border-style:dashed}
 .copt.on{background:var(--sel);border-color:var(--sel-edge)}
 .copt.right{border-color:var(--done);box-shadow:inset 0 0 0 1px var(--done)}
 .copt.wrong{border-color:var(--notyet);border-style:dashed}
+.copt.key{border-color:var(--ink)}
+.copt{position:relative}.copt .cmk{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:inline-flex}
+.copts.texts .copt,.copts.vals .copt{padding-right:42px}.copt .cmk svg{width:22px;height:22px}
+.copt.right .cmk{color:var(--done)} .copt.wrong .cmk{color:var(--notyet)}
 .copt[disabled]{cursor:default}
 /* Spot the error: working set out as a student writes it, aligned on = */
 /* Each line is its own grid with fixed columns, so the = signs line up exactly whatever the line holds. */
-ol.lines{list-style:none;margin:0;padding:0;display:grid;row-gap:6px}
-.lbtn{width:100%;display:grid;grid-template-columns:28px 10em 26px max-content minmax(0,1fr);align-items:center;min-height:var(--tap);padding:6px 12px;text-align:left;background:var(--panel2);border:1px solid var(--edge);border-radius:10px}
-.lbtn:hover:not([disabled]){border-color:var(--sel-edge)}
-.lbtn .ln{font:700 var(--fs-cap) var(--font-head);color:var(--dim)}
-.lbtn .lhs{text-align:right;color:var(--mut)}
-.lbtn .eqs{text-align:center;color:var(--mut)}
-.lbtn .rhs{color:var(--ink)}
-.lbtn .tag{justify-self:end;padding-left:14px;font-size:var(--fs-cap);font-weight:800;color:var(--notyet)}
-.lbtn .tag.dim{font-weight:600;color:var(--mut)}
-.lbtn.on{background:var(--sel);border-color:var(--sel-edge)}
-.lbtn.on .tag,.lbtn.on .tag.dim{color:var(--ink)}
-.lbtn.good{border-color:var(--done);box-shadow:inset 3px 0 0 var(--done)}
-.lbtn.key{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
-.lbtn .tag{display:inline-flex;align-items:center;gap:6px}
-.lbtn .tag svg{width:20px;height:20px;flex:none}
-.lbtn .tag.tk svg{color:var(--done)} .lbtn.on .tag.tk svg{color:var(--ink)}
-.lbtn .xm{display:inline-flex;color:var(--notyet)} .lbtn.on .xm{color:var(--ink)}
-.lbtn.key .tag{color:var(--ink)}   /* orange on the selected blue is too faint */
-.lbtn .tag{grid-column:5;grid-row:1}
-.lbtn .ln{grid-column:1}.lbtn .lhs{grid-column:2}.lbtn .eqs{grid-column:3}.lbtn .rhs{grid-column:4}
-.copts.vals{grid-template-columns:repeat(3,minmax(0,200px))}
-.copts.vals .copt{flex-direction:row;align-items:flex-start;align-content:flex-start;gap:14px;padding:12px 16px;flex-wrap:wrap}
+.copts.vals,.copts.texts{grid-template-columns:minmax(0,1fr);gap:8px}
+.copts.texts .copt{flex-direction:row;align-items:center;gap:12px;padding:6px 12px;line-height:1.3}
+.ctext{font-size:18px;color:var(--ink)}
+.copts.vals .copt{flex-direction:row;align-items:flex-start;align-content:flex-start;gap:14px;padding:8px 16px;flex-wrap:wrap}
 .cval{font-size:20px;font-weight:700;color:var(--ink)}
 .copts.vals .copt .why{flex-basis:100%}
-.lbtn[disabled]{cursor:default}
-.whyline{margin:0;color:var(--ink)!important}
-.work .wtxt{color:var(--mut)}
 /* working under a Spot the error card: same columns as its lines, so the = signs line up */
-.lbtn,.work.al{font-size:var(--fs)}
-.work.al{grid-template-columns:28px 10em 26px max-content;gap:4px 0;padding:0 13px}
-.work.al .wlhs{grid-column:2}.work.al .weq{grid-column:3;text-align:center}.work.al .wr{grid-column:4}
-.work .wr{color:var(--ink)}
-.work .wf{white-space:nowrap}
-.work .wfl .ft{white-space:nowrap}   /* on a phone a formula breaks only before an operator (T10) */
 /* results */
 .result h2{display:flex;align-items:center;gap:10px;margin:0;font:800 26px var(--font-head)}
 .result .small{margin:6px 0 0}
@@ -111,21 +106,17 @@ details.ritem[open] summary .rq{white-space:normal}
 .tbox .stats{max-width:420px}
 .btn svg{width:20px;height:20px}
 @media (max-width:760px){
-.work{grid-template-columns:max-content max-content minmax(0,1fr);font-size:18px}
+  /* phones: one column in reading order, figure, question, answer, feedback, then the button */
+  .qfig,.qside{display:contents}
+  .qitem .count{order:0}.qitem .figw{order:1}.qitem .q{order:2}.qitem .copts,.qitem .ansrow{order:3}.qitem .fbw{order:4}.qitem .after{order:5}
 
   .headrow .seg{align-self:flex-start}
   .copts{grid-template-columns:minmax(0,1fr)}
-  .lbtn{grid-template-columns:18px 8.4em 16px minmax(0,1fr);padding:6px 8px;font-size:16px}
-  .lbtn .lhs,.work .wlhs{white-space:nowrap}
-  .work.al{grid-template-columns:18px 8.4em 16px minmax(0,1fr);padding:0 9px;font-size:16px}
-  .lbtn .lhs{line-height:1.2}
-  .lbtn .tag{grid-column:2/-1;grid-row:auto;justify-self:start;padding-left:0;order:9}
   .copts.vals{grid-template-columns:minmax(0,1fr)}
   details.ritem summary{grid-template-columns:24px 22px minmax(0,1fr) 24px}
   details.ritem .more{grid-column:4;grid-row:1}
   details.ritem .ry{grid-column:3;flex-wrap:wrap}
   details.ritem .rb{padding:4px 6px 16px}
-  .work.al .eq{white-space:normal}
-  .work .wfl{padding-top:6px;color:var(--mut)}
   .rule{font-size:21px}
 }
+.copts.texts .copt,.copts.vals .copt{padding-right:42px}   /* room for the tick or cross, so answering never rewraps a choice */

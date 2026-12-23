@@ -49,7 +49,30 @@
     }
     if (o.title !== false) s += el('text', { x: L + W * px / 2, y: T + H * px + 50, class: 'g-title', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, esc(o.label));
     (o.marks || []).forEach(m => { s += arrowDown(L + m.k * px / o.n, T - 2, T + H * px, m.letter); });
-    return { svg: el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(o.label + ' scale') }, s), label: o.label };
+    // drawn last, so its words sit over the arrow; without teaching an empty row keeps the same room, so the grid doesn't jump on answering
+    s += o.teach ? teachStrip(o, L, T, H, px) : '<g class="g-above" data-top="' + T + '"><text class="g-lab" x="' + (L + px / 2) + '" visibility="hidden">0</text></g>';
+    const show = o.teach ? { 'data-show': o.teach.m ? 3 : 1 } : {};   // a feedback figure shows one stage: the count to P, or the big square
+    return { svg: el('svg', Object.assign({ viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(o.label + ' scale') }, show), s), label: o.label };
+  }
+
+  /* ---- Teaching marks drawn on the figure itself (John: reading a scale is done by eye, not written out).
+     Each stage is a bracket above the grid with its words above it, and the squares it means lightly shaded:
+     1 one big square and its value; 2 one small square and its value; 3 the small squares counted from the label to P.
+     How to shows one stage at a time (data-show on the svg); a feedback figure shows stage 3, or stage 1 with no point. Words sit above the grid and skills.js lifts the brackets clear of P's letter, so nothing crosses P's arrow. ---- */
+  /** o.teach = {b, m, labels:[stage 1, stage 2, stage 3]}: big square b, its first small square, m small squares on to P */
+  function teachStrip(o, L, T, H, px) {
+    const t = o.teach, sp = px / o.n, x0 = L + t.b * px, h = H * px;
+    let s = el('rect', { x: x0, y: T, width: px, height: h, class: 'g-one', 'data-st': 1 }) + el('rect', { x: x0, y: T, width: sp, height: h, class: 'g-one', 'data-st': 2 });
+    if (t.m) s += el('rect', { x: x0, y: T, width: t.m * sp, height: h, class: 'g-one g-span', 'data-st': 3 });
+    const spans = [[x0, x0 + px], [x0, x0 + sp], [x0, x0 + t.m * sp]];
+    let up = '';
+    t.labels.forEach((ln, i) => {
+      if (i === 2 && !t.m) return;
+      const [a, c] = spans[i];
+      up += el('path', { d: `M${a} 9V0H${c}V9`, class: 'g-brk', 'data-st': i + 1 }) +
+        el('text', { x: (a + c) / 2, y: -8, class: 'g-lab', 'text-anchor': 'middle', 'data-st': i + 1 }, esc(ln));
+    });
+    return s + '<g class="g-above" data-top="' + T + '" transform="translate(0 ' + (T - 40) + ')">' + up + '</g>';
   }
 
   /** A graph with both axes and one plotted point.
@@ -68,16 +91,26 @@
     s += el('text', { x: 24, y: T + H * px / 2, class: 'g-title', 'text-anchor': 'middle', transform: `rotate(-90 24 ${T + H * px / 2})` }, esc(ay.label));
     const cx = L + o.p.kx * px / nx, cy = T + H * px - o.p.ky * px / ny, d = 7;
     s += el('path', { d: `M${cx - d} ${cy - d}L${cx + d} ${cy + d}M${cx - d} ${cy + d}L${cx + d} ${cy - d}`, class: 'g-pt' });
-    s += el('text', { x: cx + 10, y: cy - 10, class: 'g-let' }, esc(o.p.letter));
+    s += el('text', { x: cx + 16, y: cy - 16, class: 'g-let g-letp' }, esc(o.p.letter));   // on a tag (skills.js), so no grid line runs through it
+    if (o.teach) {   // o.teach = {axis:'x'|'y', b, m}: a guide from P to the axis, and the small squares counted from big line b to P shaded
+      const t = o.teach, bot = T + H * px;
+      if (t.axis === 'x') {
+        const sp = px / nx, x0 = L + t.b * px;
+        s = el('rect', { x: x0, y: T, width: t.m * sp, height: H * px, class: 'g-one' }) + s + el('line', { x1: cx, y1: cy + 10, x2: cx, y2: bot, class: 'g-guide' });
+      } else {
+        const sp = px / ny, y0 = bot - t.b * px;
+        s = el('rect', { x: L, y: y0 - t.m * sp, width: W * px, height: t.m * sp, class: 'g-one' }) + s + el('line', { x1: cx - 10, y1: cy, x2: L, y2: cy, class: 'g-guide' });
+      }
+    }
     const w = L + W * px + 44, h = T + H * px + 92;
     return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(ay.label + ' against ' + ax.label) }, s);
   }
 
-  /** Oscilloscope screen, 10 x 8 divisions (6 x 6 on a phone, so the minor ticks stay far enough apart to count),
-      5 minor ticks per division on the centre lines.
+  /** Oscilloscope screen, 6 x 6 divisions on every screen (so the minor ticks stay far enough apart to count and
+      every student gets the same question), 5 minor ticks per division on the centre lines.
       o: {periodTicks} the time for one wave in minor ticks (0.2 division each). */
   function scope(o) {
-    const d = 52, W = narrow() ? 6 : 10, H = narrow() ? 6 : 8, L = 10, T = 10, w = L * 2 + W * d, h = T * 2 + H * d;
+    const d = 80, W = 6, H = 6, L = 10, T = o.teach ? 70 : 10, w = L * 2 + W * d, h = T + 10 + H * d;
     let s = el('rect', { x: L, y: T, width: W * d, height: H * d, rx: 10, class: 'sc-bg' });
     for (let i = 0; i <= W; i++) s += el('line', { x1: L + i * d, y1: T, x2: L + i * d, y2: T + H * d, class: 'sc-g' });
     for (let j = 0; j <= H; j++) s += el('line', { x1: L, y1: T + j * d, x2: L + W * d, y2: T + j * d, class: 'sc-g' });
@@ -88,11 +121,14 @@
     let p = '';
     for (let x = 0; x <= W * d; x += 2) p += (x ? 'L' : 'M') + (L + x).toFixed(1) + ' ' + (cy - amp * Math.sin(2 * Math.PI * x / per)).toFixed(1);
     s += el('path', { d: p, class: 'sc-tr' });
+    if (o.teach) {   // one wave marked from start to end above the screen, with its length in small divisions
+      const y = T - 14;
+      s += el('line', { x1: L + per, y1: y - 8, x2: L + per, y2: T, class: 'g-guide' }) + el('line', { x1: L, y1: y - 8, x2: L, y2: T, class: 'g-guide' });
+      s += el('path', { d: `M${L + 2} ${y}H${L + per - 2}M${L + 12} ${y - 7}L${L + 2} ${y}L${L + 12} ${y + 7}M${L + per - 12} ${y - 7}L${L + per - 2} ${y}L${L + per - 12} ${y + 7}`, class: 'g-brk' });
+      s += el('text', { x: L + per / 2, y: y - 12, class: 'g-lab', 'text-anchor': 'middle' }, esc(o.teach));
+    }
     return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': 'Oscilloscope trace' }, s);
   }
 
-  /** True on a phone-width screen: the oscilloscope then draws fewer divisions so its ticks stay countable. */
-  function narrow() { return typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches; }
-
-  window.COSMOS_GRAPH = { narrow, num, lab, strip, graph, scope, esc };
+  window.COSMOS_GRAPH = { num, lab, strip, graph, scope, esc };
 })();

@@ -71,24 +71,6 @@
     back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6L8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
-  /* Working set out one step per line, every = in one column: "a = b = c" becomes "a = b" then "  = c".
-     A formula in words comes first. On a phone it is too long for the column, so it gets a full line of its own
-     above the numbers ("one small square = one big square ÷ small squares"), and the numbers keep the = column. */
-  function work(lines, al) {
-    const narrow = window.COSMOS_GRAPH && window.COSMOS_GRAPH.narrow(), isF = p => /[a-z]{3,}/.test(p);
-    const row = (lhs, part) => '<div class="wl"><span class="wlhs">' + esc(lhs) + '</span><span class="weq">=</span><span class="wr ' + (isF(part) ? 'wf' : 'eq') + '">' + esc(part) + '</span></div>';
-    return '<div class="work' + (al ? ' al' : '') + '">' + lines.map(l => {
-      if (!Array.isArray(l)) return '<div class="wl"><span class="wr wtxt">' + esc(l) + '</span></div>';
-      let parts = String(l[1]).split(' = '), pre;
-      if (narrow && parts.length > 1 && isF(parts[0])) {
-        const terms = (l[0] + ' = ' + parts[0]).split(/ (?=[=+−×÷] )/);
-        pre = '<div class="wl"><span class="wr wtxt wfl">' + terms.map(t => '<span class="ft">' + esc(t) + '</span>').join(' ') + '</span></div>'; parts = parts.slice(1);
-        return pre + parts.map(part => row('', part)).join('');
-      }
-      return parts.map((part, i) => row(i ? '' : l[0], part)).join('');
-    }).join('') + '</div>';
-  }
-  function figure(it) { return it.fig ? '<div class="figw">' + it.fig + '</div>' : ''; }
 
   /* ---- the "Under construction" card (same as the topic pages: no ×, closes on Done, Esc or a click outside) ---- */
   function uc(name) {
@@ -121,8 +103,9 @@
 
   function head(rung) {
     const p = prog(rung.id);
-    return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + rung.id + '</span>' + esc(rung.name) + '</h1>' +
-      '<div class="pts">Mk ' + rung.mk + ' · ' + esc(rung.point) + ' Read scales and plot points accurately</div></div>' +
+    // one line, so the question below has the height it needs on a laptop (P15); the skill point's words are its hover name
+    return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + rung.id + '</span>' + esc(rung.name) +
+      '<span class="mkp" title="' + esc(rung.point) + ' Read scales and plot points accurately">Mk ' + rung.mk + ' · ' + esc(rung.point) + '</span></h1></div>' +
       (p.pass ? '<span class="chip passed">' + I.ok + 'Passed ' + esc(fmtDay(p.pass)) + '</span>' : '') +
       '<div class="seg" role="tablist"><a role="tab" href="#' + rung.id + '" class="' + (S.mode === 'learn' ? 'on' : '') + '">Learn</a>' +
       '<a role="tab" href="#' + rung.id + '/test" class="' + (S.mode === 'test' ? 'on' : '') + '">Test</a></div></div>';
@@ -139,17 +122,34 @@
     document.querySelectorAll('#main svg.gfig').forEach(svg => {
       const w = svg.getBoundingClientRect().width; if (!w) return;
       svg.style.setProperty('--gs', Math.min(1, w / svg.viewBox.baseVal.width).toFixed(3));
+      // the big square's bracket sits just above P's letter and its words just above the bracket, so neither touches the arrow
+      const k0 = w / svg.viewBox.baseVal.width, kk = Math.min(1, k0), ab = svg.querySelector('.g-above');
+      if (ab) {
+        const let_ = svg.querySelector('.g-let'), top0 = svg.getBoundingClientRect().top, vb0 = svg.viewBox.baseVal;
+        const lt = let_ ? vb0.y + (let_.getBoundingClientRect().top - top0) / k0 : +ab.dataset.top;
+        ab.setAttribute('transform', 'translate(0 ' + (Math.min(lt, +ab.dataset.top) - (let_ ? 6 : 10) / kk - 9).toFixed(1) + ')');
+        const gb = [...svg.querySelectorAll('line.g-b')].map(l => l.getBoundingClientRect()), gl = Math.min(...gb.map(b => b.left)), gr = Math.max(...gb.map(b => b.right));
+        ab.querySelectorAll('.g-lab').forEach(t => { t.setAttribute('y', (-10 / kk).toFixed(1)); t.setAttribute('x', t.dataset.x || (t.dataset.x = t.getAttribute('x')));
+          const d = t.style.display; t.style.display = 'inline';   // measure even the stages not on show
+          const b = t.getBoundingClientRect(), dx = b.left < gl ? gl - b.left : b.right > gr ? gr - b.right : 0;
+          if (dx) t.setAttribute('x', (+t.dataset.x + dx / k0).toFixed(1)); t.style.display = d; });
+      }
+      // a point's letter on a two-axis graph sits on a small tag, so grid lines stop at its edge rather than running through it
+      svg.querySelectorAll('.g-letp').forEach(t => { const pv = t.previousElementSibling; if (pv && pv.classList.contains('g-tag')) pv.remove();
+        const bb = t.getBBox(), pd = 4 / kk, r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        r.setAttribute('class', 'g-tag'); [['x', bb.x - pd], ['y', bb.y - pd / 2], ['width', bb.width + 2 * pd], ['height', bb.height + pd], ['rx', pd]].forEach(([a, v]) => r.setAttribute(a, v.toFixed(1)));
+        t.parentNode.insertBefore(r, t); });
       // numbers that would touch on a narrow screen: show every other one
       const xs = [...svg.querySelectorAll('.g-num')].filter(n => n.getAttribute('text-anchor') === 'middle');
       xs.forEach(n => { n.style.display = ''; });
       const crowd = xs.some((n, i) => i && n.getBoundingClientRect().left < xs[i - 1].getBoundingClientRect().right + 6);
       if (crowd) xs.forEach((n, i) => { if (i % 2) n.style.display = 'none'; });
       // the axis title goes just under the numbers, however big they had to be made
-      const t = svg.querySelector('.g-title:not([transform])'); if (!t) return;
+      const t = svg.querySelector('.g-title:not([transform])');
       const vb = svg.viewBox.baseVal, k = w / vb.width, top = svg.getBoundingClientRect().top;
       const nums = [...svg.querySelectorAll('.g-num')].filter(n => n.getAttribute('text-anchor') === 'middle');
-      const below = Math.max(...nums.map(n => vb.y + (n.getBoundingClientRect().bottom - top) / k));
-      t.setAttribute('y', (below + 6 / k).toFixed(1));   // 6 px on screen, however much the figure shrank
+      if (t) { const below = Math.max(...nums.map(n => vb.y + (n.getBoundingClientRect().bottom - top) / k));
+        t.setAttribute('y', (below + 6 / k).toFixed(1)); }   // 6 px on screen, however much the figure shrank
       // a y-axis title goes just left of its numbers
       const yt = svg.querySelector('.g-title[transform]'), left = svg.getBoundingClientRect().left;
       if (yt) {
@@ -160,9 +160,9 @@
       }
       // grow the drawing area to take in any text that would be cut off at its edges
       let x0 = vb.x, x1 = vb.x + vb.width, y0 = vb.y;
-      svg.querySelectorAll('text').forEach(n => { if (n.style.display === 'none') return; const b = n.getBoundingClientRect();
+      svg.querySelectorAll('text').forEach(n => { if (n.style.display === 'none') return; const was = n.style.display; n.style.display = 'inline'; const b = n.getBoundingClientRect(); n.style.display = was;
         x0 = Math.min(x0, vb.x + (b.left - left) / k - 2); x1 = Math.max(x1, vb.x + (b.right - left) / k + 2); y0 = Math.min(y0, vb.y + (b.top - top) / k - 2); });
-      const y1 = vb.y + (t.getBoundingClientRect().bottom - top) / k + 8;
+      const y1 = t ? vb.y + (t.getBoundingClientRect().bottom - top) / k + 8 : vb.y + vb.height;
       svg.setAttribute('viewBox', [x0, y0, x1 - x0, y1 - y0].map(v => v.toFixed(1)).join(' ')); svg.setAttribute('height', (y1 - y0).toFixed(1)); svg.setAttribute('width', (x1 - x0).toFixed(1));
     });
   }
@@ -179,60 +179,66 @@
   function learn(rung) {
     let b = '';
     if (S.step === 0) b = '<p class="rule">' + esc(rung.rule) + '</p><p class="hook">' + esc(rung.hook) + '</p>' + nextBtn();
-    else if (S.step === 1) b = '<p class="q" data-check="question">' + esc(rung.how.q) + '</p><div class="figw">' + rung.how.fig() + '</div>' + work(typeof rung.how.steps === 'function' ? rung.how.steps() : rung.how.steps) + nextBtn();
-    else if (S.step === 2) b = S.items.map((it, j) => choiceItem(it, j, true)).join('') + (S.items.every((_, j) => S.done[j]) ? nextBtn() : '');
-    else if (S.step === 3) b = spotItem(S.items[0], 0, true) + (S.done[0] ? nextBtn() : '');
-    else b = doit();
+    else if (S.step === 1) {   // one thing at a time: the big square, then one small square, then the count to P
+      const st = S.hs || 1, says = rung.how.says;
+      b = '<div class="qitem"><div class="qfig"><div class="figw">' + rung.how.fig().replace(/data-show="\d"/, 'data-show="' + st + '"') + '</div></div><div class="qside">' +
+        '<p class="q" data-check="question">' + esc(rung.how.q) + '</p><div class="fbw"><p class="say">' + nb(says[st - 1]) + '</p></div>' +
+        '<div class="after"><button class="btn main" data-act="' + (st < says.length ? 'hnext' : 'next') + '">Next</button></div></div></div>';
+    }
+    else b = practice();
     return stepbar() + '<section class="box lbox">' + b + '</section>';
   }
 
-  function choiceItem(it, j, feedback) {
+  /* One question per screen: the figure on the left, the question, answer and button beside it (no scrolling on a
+     laptop, correction P15). After an answer the figure shows the reading taught on it, with one short sentence. */
+  function qitem(it, j, inner, foot, taught, after) {
+    return '<div class="qitem' + (S.review ? ' stack' : '') + '"><div class="qfig"><div class="figw">' + (taught && it.figT ? it.figT : it.fig) + '</div>' + (after || '') + '</div><div class="qside">' +
+      (S.items && S.items.length > 1 && !S.review ? '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' : '') +
+      '<p class="q" data-check="question">' + esc(it.stem) + '</p>' + inner + (foot || '') + '</div></div>';
+  }
+  function choiceBody(it, j, feedback) {
     const a = S.ans[j], done = S.done[j];
-    return '<div class="qitem"><p class="q" data-check="question">' + esc(it.stem) + '</p>' + figure(it) + '<div class="copts' + (it.fig ? ' vals' : '') + '">' + it.opts.map(o => {
-      const cls = done ? (o.k === it.answer ? ' right' : o.k === a ? ' wrong' : '') : (o.k === a ? ' on' : '');
-      return '<button class="copt' + cls + '" data-pick="' + j + ':' + o.k + '"' + (done ? ' disabled' : '') + '><b>' + o.k + '</b>' + o.fig +
-        (done && feedback && (o.k === a || o.k === it.answer) ? '<span class="why">' + esc(o.why) + '</span>' : '') + '</button>';
-    }).join('') + '</div>' + (done && feedback ? fb(right(it, a), right(it, a) ? 'Right' : 'Not yet: ' + it.answer) : '') + '</div>';
+    return '<div class="copts' + (it.spot ? ' texts' : ' vals') + '">' + it.opts.map(o => {
+      // marking (correction Q10): a tick only on the student's right choice, a cross only on their wrong one
+      const cls = done && feedback ? (o.k === it.answer ? (o.k === a ? ' right' : ' key') : o.k === a ? ' wrong' : '') : (o.k === a ? ' on' : '');
+      const mark = done && feedback && o.k === a ? '<span class="cmk">' + (o.k === it.answer ? I.ok : I.x) + '</span>' : '';
+      return '<button class="copt' + cls + '" data-pick="' + j + ':' + o.k + '"' + (done ? ' disabled' : '') + '><b>' + o.k + '</b>' + o.fig + mark +
+'</button>';
+    }).join('') + '</div>';
   }
-
-  function spotItem(it, j, feedback) {
-    const a = S.ans[j], done = S.done[j] && feedback;
-    return '<div class="qitem"><p class="q" data-check="question">' + esc(it.stem) + '</p>' + figure(it) +
-      '<ol class="lines">' + it.lines.map((l, i) => {
-        // marking (correction Q10): the line the student rightly found gets a tick; a wrong pick gets a cross, and the true line is named without one
-        const n = i + 1, mine = String(n) === String(a), key = n === it.bad, ok = String(a) === String(it.bad);
-        const cls = (mine ? ' on' : '') + (done && key ? (ok ? ' good' : ' key') : '');
-        const cross = done && mine && !key ? '<span class="xm" aria-label="Wrong line">' + I.x + '</span>' : '';
-        return '<li><button class="lbtn' + cls + '" data-pick="' + j + ':' + n + '"' + (S.done[j] ? ' disabled' : '') + '><span class="ln">' + n + '</span>' +
-          (done && key ? '<span class="tag' + (ok ? ' tk' : '') + '">' + (ok ? I.ok : '') + 'The error was made here</span>'
-            : done && it.carried[i] ? '<span class="tag dim">' + cross + 'Follows from line ' + it.bad + '</span>' : cross ? '<span class="tag">' + cross + '</span>' : '') +
-          String(l[1]).split(' = ').map((part, k) => (k ? '' : '<span class="lhs">' + esc(l[0]) + '</span>') +
-            '<span class="eqs">=</span><span class="rhs eq">' + esc(part) + '</span>').join('') + '</button></li>';
-      }).join('') + '</ol>' +
-      (feedback && !S.done[j] ? '<div class="after"><button class="btn main" data-act="check" data-j="' + j + '"' + (a ? '' : ' disabled') + '>Check</button></div>' : '') +
-      (done ? fb(right(it, a), right(it, a) ? 'Right' : 'Not yet: line ' + it.bad) + '<p class="whyline">' + esc(it.why) + '</p>' : '') + '</div>';
+  function numBody(it, j, feedback) {
+    const a = S.ans[j], done = S.done[j];
+    return '<div class="ansrow"><input class="tx num" inputmode="decimal" autocomplete="off" aria-label="Answer" value="' + esc(a || '') + '"' + (done ? ' disabled' : '') + '><span class="unit">' + esc(it.unit) + '</span></div>';
   }
+  /** the result in one line, then the reading in one spoken sentence (the figure shows it too) */
+  function fbOf(it, a) {
+    if (!a && a !== 0) return '';
+    const ok = right(it, a), say = it.type === 'choice' && !it.spot ? it.opts.find(o => o.k === it.answer).why : it.say;
+    return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + num(it.answer) + ' ' + it.unit : '')) +
+      (it.type === 'num' && wrongUnit(it, a) ? '<p class="say">The unit is ' + esc(it.unit) + ', not ' + esc(readAns(a, it.unit).typed) + '.</p>' : '') +
+      (it.type === 'choice' && !ok && !it.spot ? '<p class="say">' + nb(it.opts.find(o => o.k === a).why) + '.</p>' : '') +
+      '<p class="say">' + nb(say) + '</p>';
+  }
+  function itemBody(it, j, feedback) { return it.type === 'num' ? numBody(it, j, feedback) : choiceBody(it, j, feedback); }
 
+  /** a number never parts from its unit at the end of a line */
+  function nb(t) {
+    return esc(t).replace(/\(?\d[\d.]*\)?(?: [+−×÷=] \(?\d[\d.]*\)?)+(?: [A-Za-zΩ°/]+(?=[.,]|$))?/g, m => '<span class="eqn">' + m + '</span>')   // a sum never breaks (T4)
+      .replace(/(\d) (?=[A-Za-zΩ°])/g, '$1\u00a0');
+  }
   function fb(ok, word) { return '<p class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? I.ok : I.no) + '<span>' + esc(word) + '</span></p>'; }
 
-  function numItem(it, j, showWorking) {
-    const a = S.ans[j], done = S.done[j];
-    return '<div class="qitem"><p class="q" data-check="question">' + esc(it.stem) + '</p>' + figure(it) +
-      '<div class="ansrow"><input class="tx num" inputmode="decimal" autocomplete="off" aria-label="Answer" value="' + esc(a || '') + '"' + (done ? ' disabled' : '') + '><span class="unit">' + esc(it.unit) + '</span></div>' +
-      (done && showWorking ? fb(right(it, a), right(it, a) ? 'Right' : 'Not yet: ' + num(it.answer) + ' ' + it.unit) +
-        (wrongUnit(it, a) ? '<p class="whyline">The unit is ' + esc(it.unit) + ', not ' + esc(readAns(a, it.unit).typed) + '.</p>' : '') + work(it.steps) : '') + '</div>';
-  }
-
-  function doit() {
-    if (S.i >= S.items.length) {
+  /* Learn steps 3 to 5: Recognise, Spot the error and Do it, one question at a time with feedback after each */
+  function practice() {
+    if (S.step === 4 && S.i >= S.items.length) {
       const got = S.items.filter((it, j) => right(it, S.ans[j])).length, ok = got >= PASS_DOIT;
       return '<div class="result ' + (ok ? 'ok' : 'no') + '"><h2>' + (ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': passed' : '') + '</h2></div>' +
         '<div class="after">' + (ok ? '<a class="btn main" href="#' + S.rung.id + '/test">Test</a>' : '<button class="btn main" data-act="again">Do it again</button>') + '</div>';
     }
-    const it = S.items[S.i], j = S.i, done = S.done[j];
-    return '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' + numItem(it, j, true) +
-      '<div class="after">' + (done ? '<button class="btn main" data-act="nextq">' + (j + 1 < S.items.length ? 'Next' : 'See your score') + '</button>'
-        : '<button class="btn main" data-act="check" data-j="' + j + '"' + (readAns(S.ans[j], it.unit) ? '' : ' disabled') + '>Check</button>') + '</div>';
+    const it = S.items[S.i], j = S.i, done = S.done[j], last = j + 1 >= S.items.length;
+    const foot = '<div class="after">' + (done ? '<button class="btn main" data-act="nextq">' + (!last ? 'Next' : S.step === 4 ? 'See your score' : 'Next') + '</button>'
+      : it.type === 'num' ? '<button class="btn main" data-act="check" data-j="' + j + '"' + (readAns(S.ans[j], it.unit) ? '' : ' disabled') + '>Check</button>' : '') + '</div>';
+    return qitem(it, j, itemBody(it, j, true), foot, done, done ? '<div class="fbw">' + fbOf(it, S.ans[j]) + '</div>' : '');
   }
 
   /* ---- Test ---- */
@@ -247,31 +253,33 @@
           : '<button class="btn main" data-act="start">Start the Test</button>') + '</div></section>';
     }
     if (S.i >= S.items.length) return testResult(rung);
-    const it = S.items[S.i], j = S.i;
-    const body = it.type === 'spot' ? spotItem(it, j, false) : numItem(it, j, false);
-    return '<section class="box tbox"><div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' + body +
-      '<div class="after"><button class="btn ' + (j + 1 < S.items.length ? 'main' : 'done') + '" data-act="tnext"' + ((it.type === 'num' ? readAns(S.ans[j], it.unit) : S.ans[j]) ? '' : ' disabled') + '>' + (j + 1 < S.items.length ? 'Next' : 'Finish') + '</button></div></section>';
+    const it = S.items[S.i], j = S.i, last = j + 1 >= S.items.length;
+    const foot = '<div class="after"><button class="btn ' + (last ? 'done' : 'main') + '" data-act="tnext"' + ((it.type === 'num' ? readAns(S.ans[j], it.unit) : S.ans[j]) ? '' : ' disabled') + '>' + (last ? 'Finish' : 'Next') + '</button></div>';
+    return '<section class="box tbox">' + qitem(it, j, itemBody(it, j, false), foot, false) + '</section>';
   }
 
   function testResult(rung) {
     const got = S.items.filter((it, j) => right(it, S.ans[j])).length, ok = got >= PASS_TEST;
-    return '<section class="box tbox"><div class="result ' + (ok ? 'ok' : 'no') + '"><h2>' + (ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': passed' : '') + '</h2>' +
+    S.review = true;
+    const out = '<section class="box tbox"><div class="result ' + (ok ? 'ok' : 'no') + '"><h2>' + (ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': passed' : '') + '</h2>' +
       (ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
-        const yours = 'You: ' + (it.type === 'spot' ? 'line ' + a : shown(it, a));
-        const key = it.type === 'spot' ? 'line ' + it.bad : num(it.answer) + ' ' + it.unit;
+        const yours = 'You: ' + (a ? (it.type === 'choice' ? a : shown(it, a)) : 'no answer');
+        const key = it.type === 'choice' ? it.answer : num(it.answer) + ' ' + it.unit;
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +
           '<span class="rq">' + esc(it.stem) + '</span><span class="ry"><span>' + esc(yours) + '</span>' + (g ? '' : '<span>Answer: ' + esc(key) + '</span>') + '</span>' + I.more + '</summary>' +
-          '<div class="rb">' + (it.type === 'spot' ? spotItem(it, j, true).replace(/^<div class="qitem"><p[^>]*>.*?<\/p>/, '<div class="qitem">') : figure(it)) + work(it.steps, it.type === 'spot') + '</div></details>';
+          '<div class="rb">' + qitem(it, j, itemBody(it, j, true), '', true, '<div class="fbw">' + fbOf(it, a) + '</div>').replace(/<p class="q" data-check="question">.*?<\/p>/, '') + '</div></details>';
       }).join('') +
       '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>';
+    S.review = false;
+    return out;
   }
 
   /* ---- actions ---- */
   function startStep(k) {
     const r = rng(), rung = S.rung;
-    S.step = k; S.reached = Math.max(S.reached, k); S.ans = {}; S.done = {}; S.i = 0;
+    S.step = k; S.reached = Math.max(S.reached, k); S.ans = {}; S.done = {}; S.i = 0; S.hs = 1;
     S.items = k === 2 ? rung.recognise(r) : k === 3 ? rung.spot(r) : k === 4 ? rung.doit(r) : null;
     render(); window.scrollTo(0, 0);
   }
@@ -285,11 +293,12 @@
     if (pk && !pk.disabled) {
       const [j, k] = pk.dataset.pick.split(':'), it = S.items[+j];
       S.ans[+j] = k;
-      if (S.mode === 'learn' && it.type === 'choice') S.done[+j] = true;   // Recognise: instant feedback
+      if (S.mode === 'learn' && it.type === 'choice') S.done[+j] = true;   // a choice in Learn is marked as soon as it is made
       render(); return;
     }
     const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
     const act = b.dataset.act;
+    if (act === 'hnext') { S.hs = (S.hs || 1) + 1; render(); return; }
     if (act === 'next') startStep(Math.min(S.step + 1, 4));
     else if (act === 'check') {
       const j = +b.dataset.j; if (S.items[j].type === 'num') grab();
@@ -297,6 +306,7 @@
       S.done[j] = true; render();
     } else if (act === 'nextq') {
       S.i++;
+      if (S.i >= S.items.length && S.step < 4) { startStep(S.step + 1); return; }
       if (S.i >= S.items.length) {
         const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
         record(S.rung, 'Skill learn', got, S.items.length);
