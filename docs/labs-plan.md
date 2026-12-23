@@ -114,3 +114,17 @@ After a fresh review (23 Dec): the quiz always asks at least one question on whe
 ## Radioactivity Lab preview (24 Dec 2026)
 
 `sims/radioactivity-lab-preview.html` with `sims/radioactivity/v40/` holds the changes John agreed on 24 Dec. The live lab is untouched until he says yes. Eight simulations, one for each star; "Chain" is now "Reactor"; "increases" and "decreases" for quantities; every equation on one line (`core/equations.js`, now in the Motion, Forces and Electricity labs too); the stories are switched off and listed in `labs-stories-saved.md`. ChatGPT is reviewing the pictures: `design-collaboration/briefs/2026-12-24-radioactivity-lab-pictures-claude.md`.
+
+## Radioactivity Lab: version 40 is live (24 Dec 2026)
+
+John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the preview: eight simulations, one per star, stories left out, equations on one line. Fission and Fusion stay separate (John, 24 Dec).
+
+- **To put the old lab back:** `git revert` the commit named "Radioactivity Lab: version 40 goes live". Nothing else is in that commit, and the old lab's own files (`nine.js`, `nine-questions.js`, `detect.js`) are still here.
+- New changes go on `radioactivity-lab-preview.html` first, for John's yes. The two pages share `radioactivity/v40/` and `core/`, so a change there reaches the live lab straight away.
+- Old links and results for Detection open and count for Penetration (S52).
+
+## Motion graphs: the booster and its fuel (24 Dec 2026)
+
+- The engines hold the booster up as well as slow it, so the fuel burns at a rate set by g + a, with the mass taken as fixed and g = 10 N/kg. The load is a tenth more than the right catch needs. Stop too high and it hovers until the fuel is gone, then falls. This is our own simple model and is never tested, because it is not in the specification.
+- Learn: work out the deceleration, then test it. Check: find the value and type it.
+

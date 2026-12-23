@@ -1031,9 +1031,10 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 .bigsym{font-size:1.5em;line-height:1}
 .ddsent .ddnw{white-space:nowrap}.ddsent .ddz.gap{width:var(--gw,auto);min-width:var(--gw,150px);justify-content:center;white-space:normal}
 </style>
-<link rel="stylesheet" href="core/text.css">
+<link rel="stylesheet" href="core/text.css" media="(max-width:760px)">
 <link rel="stylesheet" href="core/phone.css">
-<link rel="stylesheet" href="radioactivity/fit.css">
+<link rel="stylesheet" href="radioactivity/fit.css" media="(max-width:760px)">
+<link rel="stylesheet" href="radioactivity/v40/sizes.css" media="(min-width:761px)">
 </head>
 <body>
 <div class="app">
@@ -1233,10 +1234,10 @@ function resize(){ if(!app.sim) return;
   if(typeof renderDDov === 'function') renderDDov();
 }
 function rr(x,y,w,h,r){ r = Math.max(0, Math.min(r, w/2, h/2)); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
-let figMin = 15, figMute = false;
+const SCENEMIN = () => narrow() ? 15 : 13; let figMin = SCENEMIN(), figMute = false; /* smallest words in a scene; a question's board uses 15 */
 function txt(s, x, y, o={}){
   if(figMute) return 0;
-  ctx.save(); ctx.font = `${o.w||600} ${Math.max(figMin, o.size||14)}px ${FONT}`; ctx.fillStyle = o.color||C.text; ctx.textAlign = o.align||'left'; ctx.textBaseline = o.base||'middle';
+  ctx.save(); ctx.font = `${o.w||600} ${Math.max(o.min || (s === '+' || s === '−' ? 0 : figMin), o.size||14)}px ${FONT}`; ctx.fillStyle = o.color||C.text; ctx.textAlign = o.align||'left'; ctx.textBaseline = o.base||'middle';
   if(o.alpha!=null) ctx.globalAlpha = o.alpha; ctx.fillText(s, x, y); const w = ctx.measureText(s).width; ctx.restore(); return w;
 }
 function tw(s, size=14, w=600){ ctx.save(); ctx.font = `${w} ${Math.max(figMin, size)}px ${FONT}`; const m = ctx.measureText(s).width; ctx.restore(); return m; }
@@ -1738,7 +1739,7 @@ document.addEventListener('keydown', e => {
 /* ----- main loop ----- */
 let last = 0, roT = 0;
 /* v20 (item 211): a board figure draws inside a scaled frame, so it fills the board */
-function drawFig(q){ ctx.save(); try{ q.fig(); } finally { ctx.restore(); figMin = 15; } }
+function drawFig(q){ ctx.save(); try{ q.fig(); } finally { ctx.restore(); figMin = SCENEMIN(); } }
 function frame(t){
   const dt = Math.min(.05, (t - last)/1000 || 0); last = t;
   const s = app.sim;
@@ -1910,7 +1911,7 @@ function renderCheck(){
   if(a.type === 'mc') ans = `<div class="cb-opts">${a.o.map((o,i) => `<button class="tile${c.solved && i===a.c ? ' right' : c.wrong.includes(i) ? ' wrong' : i === c.elim ? ' elim' : ''}" data-cact="mc" data-i="${i}"${c.solved || c.wrong.includes(i) || i === c.elim ? ' disabled' : ''}>${o}</button>`).join('')}</div>`;
   else if(a.type === 'num' || a.type === 'own') ans = `<div class="cb-num"><label for="cbIn">${a.label||'Answer'}</label><input id="cbIn" inputmode="decimal" autocomplete="off"${c.solved?' disabled':''}><span class="unit">${a.unit||''}</span><button class="btn primary" data-cact="num"${c.solved?' disabled':''}>Submit</button></div>`;
   else if(a.type === 'dd') ans = (q.kind === 'board' && !a.side ? '' : (ddState('chk', a).done = !!c.solved, ddHTML('chk', a))) + `<button class="btn primary" data-cact="dd"${c.solved?' disabled':''}>Submit</button>`;
-  else if(a.type === 'nums' && a.frac) ans = `<div class="cb-frac"><div class="fh">Answer as a <b>fraction</b>: a number on top, a number below.</div><div class="feq"><span class="fl">${a.flabel || 'Fraction'} =</span><span class="fs"><input id="cbIn0" inputmode="numeric" autocomplete="off" aria-label="Top of the fraction"${c.solved?' disabled':''}><i></i><input id="cbIn1" inputmode="numeric" autocomplete="off" aria-label="Bottom of the fraction"${c.solved?' disabled':''}></span></div><button class="btn primary" data-cact="nums"${c.solved?' disabled':''}>Submit</button></div>`;
+  else if(a.type === 'nums' && a.frac) ans = `<div class="cb-frac"><div class="fh">Answer as a <b>fraction</b>: a number on top, a number below.</div><div class="feq"><span class="fl">${a.flabel || 'Fraction'} =</span><span class="fs"><input id="cbIn0" inputmode="numeric" autocomplete="off" aria-label="Top of the fraction"${c.solved?' disabled':''}><i></i><input id="cbIn1" inputmode="numeric" autocomplete="off" aria-label="Bottom of the fraction"${c.solved?' disabled':''}></span><span class="fex">like <span class="fs sm"><b>3</b><i></i><b>5</b></span></span></div><button class="btn primary" data-cact="nums"${c.solved?' disabled':''}>Submit</button></div>`;
   else if(a.type === 'nums') ans = `<div class="cb-num${a.ratio ? '' : ' stk'}">${a.f.map((f,i) => `<label for="cbIn${i}">${f.label}</label><input id="cbIn${i}" inputmode="decimal" autocomplete="off"${c.solved?' disabled':''}>`).join('')}<button class="btn primary" data-cact="nums"${c.solved?' disabled':''}>Submit</button></div>`;
   const H = hintsOf(q), used = H.slice(0, c.stuck);
   const hintHTML = !c.solved && used.length ? `<div class="cb-hints">${used.map((h,k) => `<div class="cb-fb hint"><span><b>Hint${H.length > 1 ? ' ' + (k+1) : ''}:</b> ${h}</span></div>`).join('')}</div>` : '';
@@ -2064,7 +2065,7 @@ document.addEventListener('click', e => {
   if(e.target.closest('#walkClose')) endWalk();
 });
 /* nuclear notation in HTML */
-const nh = (A, Z, s) => `<span style="display:inline-flex;align-items:center;gap:1px;vertical-align:middle"><span style="display:inline-flex;flex-direction:column;align-items:flex-end;font-size:max(.62em,15px);line-height:1.05;font-weight:700"><span>${A}</span><span>${Z}</span></span><span>${s}</span></span>`;
+const nh = (A, Z, s) => `<span class="nu" style="display:inline-flex;align-items:center;gap:1px;vertical-align:middle"><span style="display:inline-flex;flex-direction:column;align-items:flex-end;font-size:max(.62em,15px);line-height:1.05;font-weight:700"><span>${A}</span><span>${Z}</span></span><span>${s}</span></span>`;
 
 /* ---- pointer events on the stage, for dragging things ---- */
 const BRD = {h:null, p:null, g:null};
@@ -2117,12 +2118,13 @@ function finishRound(c, ended){ if(c.logged) return; c.logged = true; toStars(c)
     measurements:[{name:'Right first time', value:f1, unit:'out of ' + n}, {name:'Right on a retry', value:f2}, {name:'Not yet', value:Math.max(0, n - f1 - f2)}, {name:'Ended early', value:ended ? 'yes' : 'no'}]
       .concat(c.set.map((q, k) => ({name:q.code || 'Q' + (k + 1), value:how(k), spec:specFor(app.sim.id, q)})))}); }catch(e){ console.error(e); }
   delete PROG.check[app.sim.id]; delete SAVED.check[app.sim.id]; saveProg(); }
-const labName = id => (SIMS.find(s => s.id === id) || {name:id}).name;
+const simNow = id => id === 'detect' ? 'geiger' : id; /* Cosmos: Detection is part of Penetration again */
+const labName = id => (SIMS.find(s => s.id === simNow(id)) || {name:id}).name;
 Storage.partName = labName;
 function scoreDate(t){ const d = new Date(t); return d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}).replace(',', '') + ', ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', hour12:false}); }
 /* v36: My scores reads the saved results records (this lab's Check rounds) */
 function roundsFor(id){ const v = (r, n) => { const m = r.measurements.find(x => x.name === n); return m ? m.value : null; };
-  return Storage.results({lab:LAB.id, part:id, activity:'check'}).map(r => { const n = +(String((r.measurements.find(x => x.name === 'Right first time') || {}).unit || '').match(/\d+/) || [10])[0];
+  return Storage.results({lab:LAB.id, activity:'check'}).filter(r => simNow(r.part) === id).map(r => { const n = +(String((r.measurements.find(x => x.name === 'Right first time') || {}).unit || '').match(/\d+/) || [10])[0];
     return {t:Date.parse(r.date) || 0, f1:+v(r, 'Right first time') || 0, f2:+v(r, 'Right on a retry') || 0, f0:+v(r, 'Not yet') || 0, n, ended:v(r, 'Ended early') === 'yes', lvl:r.settings && r.settings.level === 'Easier' ? 'easy' : 'std'}; }); }
 function showScores(id){ const all = Storage.results(), mine = roundsFor(id);
   const W0 = 560, H0 = 200, L0 = 40, T0 = 14, Wd = W0 - L0 - 16, Ht = H0 - T0 - 30, n = mine.length, X = i => L0 + (n > 1 ? i/(n - 1)*Wd : Wd/2), Y = v => T0 + Ht - v/10*Ht;
@@ -2158,7 +2160,7 @@ document.addEventListener('click', e => { if(e.target.closest('#scCsv')) exportS
 
 /* ---- v18 (item 174): Learn and Check progress are saved, so a lab opens where you left off ---- */
 /* v33: a part-done Learn or Check saved by an older version of the file is dropped, because its steps may have changed. Bump PROGV with every delivered version. */
-const PROGV = 39.1; /* Cosmos: nine simulations, one per star */
+const PROGV = 40; /* Cosmos: eight simulations, one per star */
 const SAVED = (() => { const p = store('prog') || {}; return p.v === PROGV ? {learn:p.learn || {}, check:p.check || {}} : {learn:{}, check:{}}; })();
 const PROG = {learn:{}, check:{}, used:(store('prog') || {}).used || {}};
 let progStr = '';
@@ -2442,14 +2444,15 @@ function ddHTML(ctx, a){ const s = ddState(ctx, a), lock = s.done, inZ = id => a
     const gap = () => { const i = k++, z = a.zones[i], m = s.marks ? s.marks['w' + i] : null;
       if(a.typed) return `<span class="ddgap${m === true ? ' ok' : m === false ? ' no' : ''}"><input data-ddw="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word ${i + 1}"${lock ? ' disabled' : ''}>${m === false ? '<i class="mk">✗</i>' : m === true ? '<i class="mk">✓</i>' : ''}</span>`;
       return zone(z, 'gap'); };
-    const P = a.parts.map(p => typeof p === 'string' ? p : null), out = [];
+    const P = a.parts.map(p => typeof p === 'string' ? p : null), out = []; /* the equation in it is marked ⟦ to ⟧ and never breaks */
+    { const J = P.map(p => p == null ? '\u0001' : p).join('\u0002').replace(/[^.:\u0002][^.:]* = (?:[^.]|\.(?=\d))*\.?/g, m => { const l = m.match(/^\s*/)[0]; return l + '⟦' + m.slice(l.length) + '⟧'; }).split('\u0002'); J.forEach((p, i) => { if(P[i] != null) P[i] = p; }); }
     for(let j = 0; j < P.length; j++){ let t = P[j];
       if(t == null){ let pre = '', post = ''; const prev = out.length && typeof out[out.length - 1] === 'string' ? out.pop() : '';
         const m1 = prev.match(/^([\s\S]*?)([^\s<>]*\s*)$/); out.push(m1[1]); pre = m1[2];
-        const nx = P[j + 1]; if(typeof nx === 'string'){ const m2 = nx.match(/^(\S*)([\s\S]*)$/); post = m2[1]; P[j + 1] = m2[2]; }
+        const nx = P[j + 1]; if(typeof nx === 'string'){ const m2 = nx.match(/^(\S*)([\s\S]*)$/); post = m2[1]; P[j + 1] = m2[2]; if(post.includes('⟧')){ post = post.replace('⟧', ''); P[j + 1] = '⟧' + P[j + 1]; } }
         out.push({h:`<span class="ddnw">${pre ? `<span>${pre}</span>` : ''}${gap()}${post ? `<span>${post}</span>` : ''}</span>`}); }
       else out.push(t); }
-    body = `<div class="ddsent"${gw ? ` style="--gw:${gw}px"` : ''}>${out.map(x => typeof x === 'string' ? (x ? `<span>${x}</span>` : '') : x.h).join('')}</div>`; }
+    body = `<div class="ddsent"${gw ? ` style="--gw:${gw}px"` : ''}>${out.map(x => typeof x === 'string' ? x.split(/([⟦⟧])/).map(y => y === '⟦' ? '<span class="eqln">' : y === '⟧' ? '</span>' : y ? `<span>${y}</span>` : '').join('') : x.h).join('')}</div>`; }
   const top = a.mode === 'label' || a.mode === 'match' || a.mode === 'word' ? body + poolH : poolH + body;
   return `<div class="ddw m-${a.mode}" data-ddx="${ctx}">${top}${s.spell && s.spell.length ? `<div class="ddsp">Spelling: ${s.spell.map(w => `<b>${w}</b>`).join(', ')}</div>` : ''}</div>`; }
 
@@ -3024,22 +3027,73 @@ function figThree216(r){ const pw = (r.w - 40)/3, py = r.y + 36, ph = r.h - 70, 
     if(i === 2){ fNucFit(cx - pw*.18, cy, 14, 6, pw*.2); fArrow(cx + pw*.04, cy, cx + pw*.28, cy, C.beta, {lw:2.5, h:7, dash:[6, 4]}); dot(cx + pw*.34, cy, 5, C.beta); }
     txt('Energy out?', cx, py + ph - 22, {size:15, w:700, color:C.yellow, align:'center'}); }); }
 /* ---- v20 (item 216): info card pictures, drawn with the lab's own parts ---- */
-/* a picture on an info card is drawn at the size it is shown, so its words are never under 15 px */
-const cardImg = (key, fn, h) => figImg('card-' + key, r => { figMin = 16; try{ fn(r); } finally { figMin = 15; } }, 300, h || 170);
-function cardBg(r){ const rows = [['Radon gas', 42], ['Medical', 20], ['Rocks and buildings', 16], ['Cosmic rays', 13], ['Food and drink', 10], ['Nuclear and other', .4]];
+/* a picture on an info card is drawn at the size it is shown. On a phone its words are never under 15 px */
+const cardImg = (key, fn, h) => figImg('card-' + (narrow() ? 'phone-' : '') + key, r => { figMin = narrow() ? 16 : key === 'rt' ? 13 : 0; try{ fn(r); } finally { figMin = SCENEMIN(); } }, 300, h || 170);
+function cardBgPhone(r){ const rows = [['Radon gas', 42], ['Medical', 20], ['Rocks and buildings', 16], ['Cosmic rays', 13], ['Food and drink', 10], ['Nuclear and other', .4]];
   const rh = (r.h - 8)/rows.length, bx = r.x + 168, bw = r.w - 168 - 40;
+  rows.forEach(([l, v], i) => { const y = r.y + 4 + i*rh + rh/2, w = Math.max(3, bw*v/50); txt(l, r.x + 2, y, {size:12.5, w:700}); rr(bx, y - rh*.3, w, rh*.6, 3); ctx.fillStyle = C.sky; ctx.fill(); txt((v < 1 ? '<1' : v) + '%', bx + w + 6, y, {size:12.5, w:800, color:C.yellow}); }); }
+function cardPenPhone(r, hl, sum){ const ys = [r.y + 30, r.y + 70, r.y + 110], xs = sum ? [r.x + 96, r.x + 166, r.x + 232] : [r.x + 118, r.x + 190, r.x + 258], x0 = r.x + 40, cy = r.y + 70;
+  ['paper', 'al', 'lead'].forEach((k, i) => fSlab(xs[i], cy, 116, k));
+  const a = t => { ctx.globalAlpha = !hl || hl === t ? 1 : .2; };
+  ctx.save(); a('alpha'); fRay(x0, xs[0] - 5, ys[0], 'alpha', {stop:true}); a('beta'); fRay(x0, xs[1] - 10, ys[1], 'beta', {stop:true});
+  a('gamma'); txt('γ', x0 - 16, ys[2], {size:20, w:800, color:C.gamma, align:'center'}); fArrow(x0, ys[2], xs[2] - 12, ys[2], C.gamma, {wave:true, noHead:true}); ctx.globalAlpha *= .5; fArrow(xs[2] + 20, ys[2], r.x + r.w - 4, ys[2], C.gamma, {wave:true, lw:2}); ctx.restore();
+}
+function cardDistPhone(r){ const row = (y, d, lbl, note) => { const sx = r.x + 26; ctx.save(); ctx.beginPath(); ctx.rect(r.x, y - 32, r.w, 60); ctx.clip(); rr(sx - 22, y - 14, 26, 28, 5); ctx.fillStyle = '#5f6b73'; ctx.fill(); dot(sx, y, 6, C.yellow, '#1b2328', 1.5);
+    for(let k = -3; k <= 3; k++){ const an = k*8*Math.PI/180, hit = Math.abs(Math.tan(an)*d) < 14, L = hit ? d/Math.cos(an) - 4 : 262; ctx.strokeStyle = hit ? C.sky : 'rgba(86,180,233,.3)'; ctx.lineWidth = hit ? 2.2 : 1.4; ctx.beginPath(); ctx.moveTo(sx + 8*Math.cos(an), y + 8*Math.sin(an)); ctx.lineTo(Math.min(r.x + r.w - 4, sx + L*Math.cos(an)), y + L*Math.sin(an)); ctx.stroke(); }
+    fTube(sx + d, y, 76, ''); ctx.restore(); ctx.strokeStyle = '#9fb8c2'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(sx, y + 30); ctx.lineTo(sx + d, y + 30); ctx.moveTo(sx, y + 25); ctx.lineTo(sx, y + 35); ctx.moveTo(sx + d, y + 25); ctx.lineTo(sx + d, y + 35); ctx.stroke(); txt(lbl, sx + d/2, y + 41, {size:12, w:800, align:'center'});
+    txt(note, r.x + r.w - 4, y + 41, {size:12, w:700, color:C.yellow, align:'right'}); };
+  row(r.y + 34, 66, '3 cm', 'high count rate'); row(r.y + 126, 170, '7 cm', 'low count rate'); }
+function cardCorrPhone(r){ const box = (x, lbl, v) => { rr(x - 5, r.y + 3, 124, 82, 10); ctx.fillStyle = '#d9cfa8'; ctx.fill(); rr(x, r.y + 8, 114, 72, 7); ctx.fillStyle = '#10221a'; ctx.fill(); txt(String(v), x + 57, r.y + 38, {size:32, w:800, color:C.yellow, align:'center'}); txt('counts/min', x + 57, r.y + 66, {size:11.5, w:700, color:'#8fb39d', align:'center'}); txt(lbl, x + 57, r.y + 100, {size:13.5, w:800, align:'center'}); };
+  box(r.x + 12, 'With the source', 520); box(r.x + 174, 'No source', 20); txt('−', r.x + 150, r.y + 42, {size:26, w:800, align:'center'});
+  txt('Corrected: 520 − 20 = 500 counts/min', r.x + r.w/2, r.y + 128, {size:14, w:800, color:C.yellow, align:'center'}); }
+function cardIonPhone(r){ const rows = [['alpha', 150, 11, 'most ions'], ['beta', 290, 6, 'fewer ions'], ['gamma', 290, 2, 'fewest ions']];
+  rows.forEach(([t, x2, n, lbl], i) => { const y = r.y + 24 + i*46, x0 = r.x + 40; fRay(x0, r.x + x2, y, t, {stop:t === 'alpha'}); for(let k = 0; k < n; k++){ const x = x0 + 8 + (r.x + x2 - x0 - 22)*(k + .5)/n; fIon(x, y + (k % 2 ? 11 : -11), true, 5); } txt(lbl, r.x + r.w - 4, y + 24, {size:12, w:700, color:C.muted, align:'right'}); }); }
+function cardCellPhone(r){ const cx = r.x + r.w*.66, cy = r.y + r.h/2 - 8, R = Math.min(70, r.h*.42); uCell(cx, cy, R, .6, null);
+  fArrow(r.x + 30, cy, cx - R*.2, cy, C.alpha, {lw:3}); txt('α', r.x + 14, cy, {size:20, w:800, color:C.alpha, align:'center'}); for(let k = 0; k < 4; k++) fIon(cx - R*.85 + k*R*.2, cy + (k % 2 ? 10 : -10), true, 5);
+  txt('Cell', cx + R*.2, r.y + r.h - 10, {size:12.5, w:700, color:C.muted, align:'center'}); txt('DNA', cx - R*.05, cy - R*.05 + R*.56, {size:12, w:800, color:'#2a1c24', align:'center'}); }
+function cardTwoCurvesPhone(r){ const g = (x, ttl, col) => { const w = 128, y0 = r.y + 24, h = r.h - 54; txt(ttl, x + w/2 + 6, r.y + 10, {size:13, w:800, color:col, align:'center'}); ctx.strokeStyle = '#9fb7c1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + 12, y0); ctx.lineTo(x + 12, y0 + h); ctx.lineTo(x + w, y0 + h); ctx.stroke();
+    ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); for(let i = 0; i <= 50; i++){ const X = x + 14 + i*(w - 18)/50, Y = y0 + h - 2 - (h - 8)*Math.pow(.5, i/14); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.stroke(); txt('Time', x + w/2 + 6, y0 + h + 14, {size:12, w:700, color:C.muted, align:'center'}); };
+  g(r.x + 6, 'Nuclei left', C.orange); g(r.x + 160, 'Activity (Bq)', C.sky); }
+function cardModPhone(r){ const y = r.y + 52, bx = r.x + 108; ball(r.x + 14, y, 6, C.neutron); for(let k = 0; k < 3; k++){ ctx.strokeStyle = `rgba(234,242,245,${.25 + k*.2})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(r.x + 26 + k*4, y - 9 + k*9); ctx.lineTo(r.x + 60 + k*4, y - 9 + k*9); ctx.stroke(); } fArrow(r.x + 26, y, bx - 6, y, '#eaf2f5', {lw:3});
+  for(let j = 0; j < 3; j++){ rr(bx, y - 44 + j*30, 52, 28, 3); ctx.fillStyle = '#4a5157'; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 1; ctx.stroke(); }
+  ball(bx + 66, y, 6, C.neutron); fArrow(bx + 76, y, bx + 100, y, '#eaf2f5', {lw:3, h:9}); fNucFit(r.x + 256, y, 235, 92, 34);
+  txt('Fast', r.x + 50, y - 20, {size:12.5, w:800, align:'center'}); txt('Graphite', bx + 26, y + 62, {size:12.5, w:800, align:'center'}); txt('Slow', bx + 84, y - 20, {size:12.5, w:800, align:'center'}); txt('Uranium-235', r.x + 248, y + 62, {size:12.5, w:800, align:'center'}); txt('moderator', bx + 26, y + 80, {size:12, w:700, color:C.muted, align:'center'}); }
+function cardEnergyPhone(r, o={}){ const y = r.y + 44, xs = [38, 113, 188, 262].map(v => r.x + v), lab = ['Fission', 'Steam', 'Turbine', 'Generator'], sub = ['', '', '', ''];
+  for(let i = 0; i < 3; i++) fArrow(xs[i] + 30, y, xs[i + 1] - 30, y, '#eaf2f5', {lw:2.5, h:8});
+  const g = ctx.createRadialGradient(xs[0], y, 2, xs[0], y, 30); g.addColorStop(0, 'rgba(240,228,66,.5)'); g.addColorStop(1, 'rgba(240,228,66,0)'); dot(xs[0], y, 30, g); drawNucleus(xs[0] - 11, y, 12, 5, 3.2, {}); drawNucleus(xs[0] + 11, y, 12, 5, 3.2, {});
+  rr(xs[1] - 22, y - 16, 44, 40, 6); ctx.fillStyle = '#33424a'; ctx.fill(); ctx.strokeStyle = '#8fabb6'; ctx.lineWidth = 2; ctx.stroke(); rr(xs[1] - 20, y + 2, 40, 20, 4); ctx.fillStyle = C.sky; ctx.fill(); for(const [dx, dy] of [[-10, 10], [2, 14], [11, 8]]) dot(xs[1] + dx, y + dy, 2.5, 'rgba(255,255,255,.75)');
+  ctx.strokeStyle = 'rgba(234,242,245,.8)'; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; for(const dx of [-10, 0, 10]){ ctx.beginPath(); ctx.moveTo(xs[1] + dx, y - 20); ctx.bezierCurveTo(xs[1] + dx - 5, y - 26, xs[1] + dx + 5, y - 30, xs[1] + dx, y - 36); ctx.stroke(); } ctx.lineCap = 'butt';
+  if(!bJ('j63b', xs[2] - 29, y - 29, 58, 58, {pad:0})){ dot(xs[2], y, 25, '#26333a', '#8fabb6', 2); for(let k = 0; k < 6; k++){ const an = k*Math.PI/3 + .3; ctx.beginPath(); ctx.moveTo(xs[2], y); ctx.quadraticCurveTo(xs[2] + 16*Math.cos(an + .5), y + 16*Math.sin(an + .5), xs[2] + 22*Math.cos(an), y + 22*Math.sin(an)); ctx.quadraticCurveTo(xs[2] + 12*Math.cos(an - .3), y + 12*Math.sin(an - .3), xs[2], y); ctx.fillStyle = '#c3ccd1'; ctx.fill(); } dot(xs[2], y, 5, '#5f6b73', '#1b2328', 1.5); }
+  if(!bJ('j63c', xs[3] - 29, y - 29, 58, 58, {pad:0})){ rr(xs[3] - 24, y - 20, 48, 40, 7); ctx.fillStyle = '#5f6b73'; ctx.fill(); ctx.strokeStyle = '#2b353b'; ctx.lineWidth = 2; ctx.stroke(); ctx.beginPath(); ctx.moveTo(xs[3] + 4, y - 15); ctx.lineTo(xs[3] - 9, y + 2); ctx.lineTo(xs[3] - 1, y + 2); ctx.lineTo(xs[3] - 5, y + 15); ctx.lineTo(xs[3] + 9, y - 3); ctx.lineTo(xs[3] + 1, y - 3); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); }
+  if(o.hide != null){ const hx = xs[o.hide]; ctx.fillStyle = o.bg || '#0a1319'; ctx.fillRect(hx - 31, y - 40, 62, 74); ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.6; rr(hx - 24, y - 22, 48, 44, 6); ctx.stroke(); ctx.restore(); txt('?', hx, y, {size:22, w:800, color:C.muted, align:'center'}); }
+  lab.forEach((s, i) => { if(i === o.hide) return; txt(s, xs[i] - (i === 3 ? 5 : i === 2 ? 3 : 0), y + 46, {size:12, w:800, align:'center'}); if(sub[i] && !o.noSub) txt(sub[i], xs[i], y + 61, {size:11.5, w:700, color:C.muted, align:'center'}); }); }
+/* v20 (item 218): the same strip, drawn big on the Check display */
+function figStation(r, o={}){ const k = Math.min((r.w - 30)/300, (r.h - 40)/120); ctx.save(); ctx.translate(r.x + (r.w - 300*k)/2, r.y + (r.h - 116*k)/2 - 6); ctx.scale(k, k); const fm0 = figMin; figMin /= k; cardEnergyPhone({x:0, y:0, w:300, h:116}, o); figMin = fm0; ctx.restore(); }
+function cardShieldPhone(r){ const x = r.x + 8, y = r.y + 8, w = 200, h = r.h - 34, t = 30; rr(x, y, w, h, 8); ctx.fillStyle = '#8d918c'; ctx.fill(); let sd = 9; const rnd = () => (sd = (sd*16807) % 2147483647)/2147483647; for(let i = 0; i < 90; i++){ const px = x + 3 + rnd()*(w - 6), py = y + 3 + rnd()*(h - 6); dot(px, py, 1.2, 'rgba(0,0,0,.22)'); }
+  rr(x + t, y + t, w - 2*t, h - 2*t, 4); ctx.fillStyle = '#1b2125'; ctx.fill(); const cx = x + w/2, cy = y + h/2; for(const dx of [-36, -12, 12, 36]){ rr(cx + dx - 4, cy - (h - 2*t)/2 + 6, 8, h - 2*t - 12, 4); ctx.fillStyle = 'rgba(0,158,115,.3)'; ctx.fill(); ball(cx + dx, cy - 10, 4.5, C.green); ball(cx + dx, cy + 10, 4.5, C.green); }
+  fArrow(cx + 40, cy - 4, x + w - t*.45, cy - 22, '#eaf2f5', {lw:2.2, noHead:true, dash:[5, 4]}); ball(x + w - t*.45, cy - 22, 4.5, C.neutron); fArrow(cx - 6, cy - 14, cx + 22, y + t*.5, C.gamma, {wave:true, lw:2, noHead:true}); dot(cx + 22, y + t*.5, 3.5, C.gamma);
+  fPerson(r.x + 258, y + h*.5 + 4, 62, '#8fabb6'); txt('Thick concrete', x + w/2, y + h + 14, {size:12.5, w:800, align:'center'}); txt('Safe', r.x + 258, y + h + 14, {size:12.5, w:800, color:C.yellow, align:'center'}); txt('Core', cx, y + h - t - 9, {size:11.5, w:800, color:C.muted, align:'center'}); }
+function cardPressPhone(r){ const box = (x, n, l1, l2, seed) => { const w = 132, h = 92, y = r.y + 6; rr(x, y, w, h, 8); ctx.fillStyle = 'rgba(86,180,233,.07)'; ctx.fill(); ctx.strokeStyle = '#8fabb6'; ctx.lineWidth = 2; ctx.stroke(); let sd = seed; const rnd = () => (sd = (sd*16807) % 2147483647)/2147483647; const P = [];
+    for(let i = 0, g = 0; i < n && g < 900; g++){ const px = x + 12 + rnd()*(w - 24), py = y + 12 + rnd()*(h - 24); if(P.some(q => Math.hypot(q[0] - px, q[1] - py) < 15)) continue; P.push([px, py]); i++; } P.forEach(([px, py]) => ball(px, py, 5.5, C.proton));
+    txt(l1, x + w/2, y + h + 16, {size:13, w:800, align:'center'}); txt(l2, x + w/2, y + h + 32, {size:12, w:700, color:C.muted, align:'center'}); };
+  box(r.x + 8, 4, 'Low pressure', 'few collisions', 7); box(r.x + 160, 22, 'High pressure', 'many collisions', 13); }
+const TXT39 = txt, TW39 = tw; /* before core/phone.js makes small words larger */
+/* the lab's own info card pictures (version 39), used on a laptop. A phone uses the ones with larger words */
+const CARD39 = (() => { const txt = TXT39, tw = TW39;
+function cardBg(r){ const rows = [['Radon gas', 42], ['Medical', 20], ['Rocks and buildings', 16], ['Cosmic rays', 13], ['Food and drink', 10], ['Nuclear and other', .4]];
+  const rh = (r.h - 8)/rows.length, bx = r.x + 130, bw = r.w - 130 - 44;
   rows.forEach(([l, v], i) => { const y = r.y + 4 + i*rh + rh/2, w = Math.max(3, bw*v/50); txt(l, r.x + 2, y, {size:12.5, w:700}); rr(bx, y - rh*.3, w, rh*.6, 3); ctx.fillStyle = C.sky; ctx.fill(); txt((v < 1 ? '<1' : v) + '%', bx + w + 6, y, {size:12.5, w:800, color:C.yellow}); }); }
 function cardPen(r, hl, sum){ const ys = [r.y + 30, r.y + 70, r.y + 110], xs = sum ? [r.x + 96, r.x + 166, r.x + 232] : [r.x + 118, r.x + 190, r.x + 258], x0 = r.x + 40, cy = r.y + 70;
   ['paper', 'al', 'lead'].forEach((k, i) => fSlab(xs[i], cy, 116, k));
   const a = t => { ctx.globalAlpha = !hl || hl === t ? 1 : .2; };
   ctx.save(); a('alpha'); fRay(x0, xs[0] - 5, ys[0], 'alpha', {stop:true}); a('beta'); fRay(x0, xs[1] - 10, ys[1], 'beta', {stop:true});
   a('gamma'); txt('γ', x0 - 16, ys[2], {size:20, w:800, color:C.gamma, align:'center'}); fArrow(x0, ys[2], xs[2] - 12, ys[2], C.gamma, {wave:true, noHead:true}); ctx.globalAlpha *= .5; fArrow(xs[2] + 20, ys[2], r.x + r.w - 4, ys[2], C.gamma, {wave:true, lw:2}); ctx.restore();
-}
+  if(sum){ txt('less gets', r.x + r.w - 2, r.y + 80, {size:11, w:700, color:C.muted, align:'right'}); txt('through', r.x + r.w - 2, r.y + 93, {size:11, w:700, color:C.muted, align:'right'}); } }
 function cardDist(r){ const row = (y, d, lbl, note) => { const sx = r.x + 26; ctx.save(); ctx.beginPath(); ctx.rect(r.x, y - 32, r.w, 60); ctx.clip(); rr(sx - 22, y - 14, 26, 28, 5); ctx.fillStyle = '#5f6b73'; ctx.fill(); dot(sx, y, 6, C.yellow, '#1b2328', 1.5);
     for(let k = -3; k <= 3; k++){ const an = k*8*Math.PI/180, hit = Math.abs(Math.tan(an)*d) < 14, L = hit ? d/Math.cos(an) - 4 : 262; ctx.strokeStyle = hit ? C.sky : 'rgba(86,180,233,.3)'; ctx.lineWidth = hit ? 2.2 : 1.4; ctx.beginPath(); ctx.moveTo(sx + 8*Math.cos(an), y + 8*Math.sin(an)); ctx.lineTo(Math.min(r.x + r.w - 4, sx + L*Math.cos(an)), y + L*Math.sin(an)); ctx.stroke(); }
     fTube(sx + d, y, 76, ''); ctx.restore(); ctx.strokeStyle = '#9fb8c2'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(sx, y + 30); ctx.lineTo(sx + d, y + 30); ctx.moveTo(sx, y + 25); ctx.lineTo(sx, y + 35); ctx.moveTo(sx + d, y + 25); ctx.lineTo(sx + d, y + 35); ctx.stroke(); txt(lbl, sx + d/2, y + 41, {size:12, w:800, align:'center'});
     txt(note, r.x + r.w - 4, y + 41, {size:12, w:700, color:C.yellow, align:'right'}); };
-  row(r.y + 34, 66, '3 cm', 'high count rate'); row(r.y + 126, 170, '7 cm', 'low count rate'); }
+  row(r.y + 34, 66, '3 cm', 'more reaches the tube'); row(r.y + 126, 170, '7 cm', 'less reaches the tube'); }
 function cardCorr(r){ const box = (x, lbl, v) => { rr(x - 5, r.y + 3, 124, 82, 10); ctx.fillStyle = '#d9cfa8'; ctx.fill(); rr(x, r.y + 8, 114, 72, 7); ctx.fillStyle = '#10221a'; ctx.fill(); txt(String(v), x + 57, r.y + 38, {size:32, w:800, color:C.yellow, align:'center'}); txt('counts/min', x + 57, r.y + 66, {size:11.5, w:700, color:'#8fb39d', align:'center'}); txt(lbl, x + 57, r.y + 100, {size:13.5, w:800, align:'center'}); };
   box(r.x + 12, 'With the source', 520); box(r.x + 174, 'No source', 20); txt('−', r.x + 150, r.y + 42, {size:26, w:800, align:'center'});
   txt('Corrected: 520 − 20 = 500 counts/min', r.x + r.w/2, r.y + 128, {size:14, w:800, color:C.yellow, align:'center'}); }
@@ -3054,8 +3108,8 @@ function cardTwoCurves(r){ const g = (x, ttl, col) => { const w = 128, y0 = r.y 
 function cardMod(r){ const y = r.y + 52, bx = r.x + 108; ball(r.x + 14, y, 6, C.neutron); for(let k = 0; k < 3; k++){ ctx.strokeStyle = `rgba(234,242,245,${.25 + k*.2})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(r.x + 26 + k*4, y - 9 + k*9); ctx.lineTo(r.x + 60 + k*4, y - 9 + k*9); ctx.stroke(); } fArrow(r.x + 26, y, bx - 6, y, '#eaf2f5', {lw:3});
   for(let j = 0; j < 3; j++){ rr(bx, y - 44 + j*30, 52, 28, 3); ctx.fillStyle = '#4a5157'; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 1; ctx.stroke(); }
   ball(bx + 66, y, 6, C.neutron); fArrow(bx + 76, y, bx + 100, y, '#eaf2f5', {lw:3, h:9}); fNucFit(r.x + 256, y, 235, 92, 34);
-  txt('Fast', r.x + 50, y - 20, {size:12.5, w:800, align:'center'}); txt('Graphite', bx + 26, y + 62, {size:12.5, w:800, align:'center'}); txt('Slow', bx + 84, y - 20, {size:12.5, w:800, align:'center'}); txt('Uranium-235', r.x + 248, y + 62, {size:12.5, w:800, align:'center'}); txt('moderator', bx + 26, y + 80, {size:12, w:700, color:C.muted, align:'center'}); }
-function cardEnergy(r, o={}){ const y = r.y + 44, xs = [38, 113, 188, 262].map(v => r.x + v), lab = ['Fission', 'Steam', 'Turbine', 'Generator'], sub = ['', '', '', ''];
+  txt('Fast neutron', r.x + 50, y + 62, {size:12.5, w:800, align:'center'}); txt('Graphite', bx + 26, y + 62, {size:12.5, w:800, align:'center'}); txt('Slow', bx + 84, y - 20, {size:12.5, w:800, align:'center'}); txt('Uranium-235', r.x + 252, y + 62, {size:12.5, w:800, align:'center'}); txt('moderator', bx + 26, y + 77, {size:12, w:700, color:C.muted, align:'center'}); }
+function cardEnergy(r, o={}){ const y = r.y + 44, xs = [38, 113, 188, 262].map(v => r.x + v), lab = ['Fission', 'Steam', 'Turbine', 'Generator'], sub = ['heat', '', '', 'electricity'];
   for(let i = 0; i < 3; i++) fArrow(xs[i] + 30, y, xs[i + 1] - 30, y, '#eaf2f5', {lw:2.5, h:8});
   const g = ctx.createRadialGradient(xs[0], y, 2, xs[0], y, 30); g.addColorStop(0, 'rgba(240,228,66,.5)'); g.addColorStop(1, 'rgba(240,228,66,0)'); dot(xs[0], y, 30, g); drawNucleus(xs[0] - 11, y, 12, 5, 3.2, {}); drawNucleus(xs[0] + 11, y, 12, 5, 3.2, {});
   rr(xs[1] - 22, y - 16, 44, 40, 6); ctx.fillStyle = '#33424a'; ctx.fill(); ctx.strokeStyle = '#8fabb6'; ctx.lineWidth = 2; ctx.stroke(); rr(xs[1] - 20, y + 2, 40, 20, 4); ctx.fillStyle = C.sky; ctx.fill(); for(const [dx, dy] of [[-10, 10], [2, 14], [11, 8]]) dot(xs[1] + dx, y + dy, 2.5, 'rgba(255,255,255,.75)');
@@ -3063,17 +3117,27 @@ function cardEnergy(r, o={}){ const y = r.y + 44, xs = [38, 113, 188, 262].map(v
   if(!bJ('j63b', xs[2] - 29, y - 29, 58, 58, {pad:0})){ dot(xs[2], y, 25, '#26333a', '#8fabb6', 2); for(let k = 0; k < 6; k++){ const an = k*Math.PI/3 + .3; ctx.beginPath(); ctx.moveTo(xs[2], y); ctx.quadraticCurveTo(xs[2] + 16*Math.cos(an + .5), y + 16*Math.sin(an + .5), xs[2] + 22*Math.cos(an), y + 22*Math.sin(an)); ctx.quadraticCurveTo(xs[2] + 12*Math.cos(an - .3), y + 12*Math.sin(an - .3), xs[2], y); ctx.fillStyle = '#c3ccd1'; ctx.fill(); } dot(xs[2], y, 5, '#5f6b73', '#1b2328', 1.5); }
   if(!bJ('j63c', xs[3] - 29, y - 29, 58, 58, {pad:0})){ rr(xs[3] - 24, y - 20, 48, 40, 7); ctx.fillStyle = '#5f6b73'; ctx.fill(); ctx.strokeStyle = '#2b353b'; ctx.lineWidth = 2; ctx.stroke(); ctx.beginPath(); ctx.moveTo(xs[3] + 4, y - 15); ctx.lineTo(xs[3] - 9, y + 2); ctx.lineTo(xs[3] - 1, y + 2); ctx.lineTo(xs[3] - 5, y + 15); ctx.lineTo(xs[3] + 9, y - 3); ctx.lineTo(xs[3] + 1, y - 3); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); }
   if(o.hide != null){ const hx = xs[o.hide]; ctx.fillStyle = o.bg || '#0a1319'; ctx.fillRect(hx - 31, y - 40, 62, 74); ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.6; rr(hx - 24, y - 22, 48, 44, 6); ctx.stroke(); ctx.restore(); txt('?', hx, y, {size:22, w:800, color:C.muted, align:'center'}); }
-  lab.forEach((s, i) => { if(i === o.hide) return; txt(s, xs[i] - (i === 3 ? 5 : i === 2 ? 3 : 0), y + 46, {size:12, w:800, align:'center'}); if(sub[i] && !o.noSub) txt(sub[i], xs[i], y + 61, {size:11.5, w:700, color:C.muted, align:'center'}); }); }
-/* v20 (item 218): the same strip, drawn big on the Check display */
-function figStation(r, o={}){ const k = Math.min((r.w - 30)/300, (r.h - 40)/120); ctx.save(); ctx.translate(r.x + (r.w - 300*k)/2, r.y + (r.h - 116*k)/2 - 6); ctx.scale(k, k); const fm0 = figMin; figMin /= k; cardEnergy({x:0, y:0, w:300, h:116}, o); figMin = fm0; ctx.restore(); }
+  lab.forEach((s, i) => { if(i === o.hide) return; txt(s, xs[i], y + 46, {size:12, w:800, align:'center'}); if(sub[i] && !o.noSub) txt(sub[i], xs[i], y + 61, {size:11.5, w:700, color:C.muted, align:'center'}); }); }
 function cardShield(r){ const x = r.x + 8, y = r.y + 8, w = 200, h = r.h - 34, t = 30; rr(x, y, w, h, 8); ctx.fillStyle = '#8d918c'; ctx.fill(); let sd = 9; const rnd = () => (sd = (sd*16807) % 2147483647)/2147483647; for(let i = 0; i < 90; i++){ const px = x + 3 + rnd()*(w - 6), py = y + 3 + rnd()*(h - 6); dot(px, py, 1.2, 'rgba(0,0,0,.22)'); }
   rr(x + t, y + t, w - 2*t, h - 2*t, 4); ctx.fillStyle = '#1b2125'; ctx.fill(); const cx = x + w/2, cy = y + h/2; for(const dx of [-36, -12, 12, 36]){ rr(cx + dx - 4, cy - (h - 2*t)/2 + 6, 8, h - 2*t - 12, 4); ctx.fillStyle = 'rgba(0,158,115,.3)'; ctx.fill(); ball(cx + dx, cy - 10, 4.5, C.green); ball(cx + dx, cy + 10, 4.5, C.green); }
   fArrow(cx + 40, cy - 4, x + w - t*.45, cy - 22, '#eaf2f5', {lw:2.2, noHead:true, dash:[5, 4]}); ball(x + w - t*.45, cy - 22, 4.5, C.neutron); fArrow(cx - 6, cy - 14, cx + 22, y + t*.5, C.gamma, {wave:true, lw:2, noHead:true}); dot(cx + 22, y + t*.5, 3.5, C.gamma);
-  fPerson(r.x + 258, y + h*.5 + 4, 62, '#8fabb6'); txt('Thick concrete', x + w/2, y + h + 14, {size:12.5, w:800, align:'center'}); txt('Safe', r.x + 258, y + h + 14, {size:12.5, w:800, color:C.yellow, align:'center'}); txt('Core', cx, y + h - t - 9, {size:11.5, w:800, color:C.muted, align:'center'}); }
+  fPerson(r.x + 258, y + h*.5 + 4, 62, '#8fabb6'); txt('Thick concrete', x + w/2, y + h + 14, {size:12.5, w:800, align:'center'}); txt('Safe outside', r.x + 258, y + h + 14, {size:12.5, w:800, color:C.yellow, align:'center'}); txt('Core', cx, y + h - t - 9, {size:11.5, w:800, color:C.muted, align:'center'}); }
 function cardPress(r){ const box = (x, n, l1, l2, seed) => { const w = 132, h = 92, y = r.y + 6; rr(x, y, w, h, 8); ctx.fillStyle = 'rgba(86,180,233,.07)'; ctx.fill(); ctx.strokeStyle = '#8fabb6'; ctx.lineWidth = 2; ctx.stroke(); let sd = seed; const rnd = () => (sd = (sd*16807) % 2147483647)/2147483647; const P = [];
     for(let i = 0, g = 0; i < n && g < 900; g++){ const px = x + 12 + rnd()*(w - 24), py = y + 12 + rnd()*(h - 24); if(P.some(q => Math.hypot(q[0] - px, q[1] - py) < 15)) continue; P.push([px, py]); i++; } P.forEach(([px, py]) => ball(px, py, 5.5, C.proton));
     txt(l1, x + w/2, y + h + 16, {size:13, w:800, align:'center'}); txt(l2, x + w/2, y + h + 32, {size:12, w:700, color:C.muted, align:'center'}); };
   box(r.x + 8, 4, 'Low pressure', 'few collisions', 7); box(r.x + 160, 22, 'High pressure', 'many collisions', 13); }
+return {cardBg, cardPen, cardDist, cardCorr, cardIon, cardCell, cardTwoCurves, cardMod, cardEnergy, cardShield, cardPress}; })();
+const cardBg = (...a) => (narrow() ? cardBgPhone : CARD39.cardBg)(...a);
+const cardPen = (...a) => (narrow() ? cardPenPhone : CARD39.cardPen)(...a);
+const cardDist = (...a) => (narrow() ? cardDistPhone : CARD39.cardDist)(...a);
+const cardCorr = (...a) => (narrow() ? cardCorrPhone : CARD39.cardCorr)(...a);
+const cardIon = (...a) => (narrow() ? cardIonPhone : CARD39.cardIon)(...a);
+const cardCell = (...a) => (narrow() ? cardCellPhone : CARD39.cardCell)(...a);
+const cardTwoCurves = (...a) => (narrow() ? cardTwoCurvesPhone : CARD39.cardTwoCurves)(...a);
+const cardMod = (...a) => (narrow() ? cardModPhone : CARD39.cardMod)(...a);
+const cardEnergy = (...a) => (narrow() ? cardEnergyPhone : CARD39.cardEnergy)(...a);
+const cardShield = (...a) => (narrow() ? cardShieldPhone : CARD39.cardShield)(...a);
+const cardPress = (...a) => (narrow() ? cardPressPhone : CARD39.cardPress)(...a);
 /* ---- v18 (item 166): small diagrams under Learn questions. They set the scene, not the answer. ---- */
 /* v29 (item 414): spread k protons through n places evenly: each ring of the spiral gets its share, in a fixed shuffled order */
 function nucMix(n, k){ const t = Array(n).fill(0); let a = 12345; const r = () => (a = (a*16807) % 2147483647)/2147483647; for(let s = 0; s < n; s += 10){ const e = Math.min(n, s + 10), m = Math.round(k*e/n) - Math.round(k*s/n), idx = []; for(let i = s; i < e; i++) idx.push(i); for(let i = idx.length - 1; i > 0; i--){ const j = Math.floor(r()*(i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } idx.slice(0, m).forEach(i => t[i] = 1); } return t; }
@@ -3169,12 +3233,12 @@ const TEACH = [
   ['atom', 'Which pair are isotopes', '<b>Isotopes</b> are atoms of the same element. They have the same bottom number (protons) but a different top number (a different number of neutrons). A sign such as ⁻ by the symbol shows an ion.'],
   ['atom', 'Compare each one with', 'Look at the bottom number first. A different bottom number means a <b>different element</b>, even if the top number is the same. The same bottom number with a different top number is an <b>isotope</b>. The same numbers with a charge is an <b>ion</b>.'],
 
-  ['equation', 'Radium-226 gives out an alpha', 'Look at the top numbers. Radium-226 became radon-222. The alpha particle took away <b>2 protons and 2 neutrons</b>, so the mass number (top) fell by 4 and the atomic number (bottom) by 2.'],
+  ['equation', 'Radium-226 gives out an alpha', 'Look at the top numbers. Radium-226 became radon-222. The alpha particle took away <b>2 protons and 2 neutrons</b>, so the mass number (top) decreased by 4 and the atomic number (bottom) by 2.'],
   ['equation', 'Is an alpha particle a helium atom', 'An alpha particle is <b>2 protons and 2 neutrons</b>: the same as the nucleus of a helium atom. A whole helium atom also has 2 electrons. An alpha particle has none, so its charge is +2.'],
   ['equation', 'Carbon-14 gives out a beta', 'Look at the bottom numbers. Carbon (6) became nitrogen (7), and the top number stayed 14. In beta decay a <b>neutron</b> in the nucleus turns into a <b>proton</b>, and a fast electron shoots out.'],
   ['equation', 'Where did the beta particle come from', 'In beta decay, a <b>neutron</b> inside the nucleus turns into a proton and an electron. The electron shoots out: that is the beta particle. The electron shells around the atom do not change.'],
   ['equation', 'gives out a gamma ray', 'Look at the numbers: neither changed. A gamma ray is an electromagnetic wave with no mass and no charge. The nucleus keeps all its protons and neutrons. It only loses <b>energy</b>.'],
-  ['equation', 'Helium-5 gives out a neutron', 'Look at the numbers. A neutron has mass number 1 and no charge. The top number fell by 1, and the bottom number stayed the same, so it is still helium.'],
+  ['equation', 'Helium-5 gives out a neutron', 'Look at the numbers. A neutron has mass number 1 and no charge. The top number decreased by 1, and the bottom number stayed the same, so it is still helium.'],
   ['equation', 'makes the most ions', 'Look at the trails. Each yellow + is an <b>ion</b>. Alpha’s trail is short and packed with ions. Gamma’s is long, with very few.'],
   ['equation', 'living cell is in the way', 'Look at the cell. The ions made inside it can break molecules, including <b>DNA</b>. A change to DNA is a <b>mutation</b>, which can lead to cancer.'],
   ['equation', 'Drag the right word into the gap', 'To <b>ionise</b> an atom, radiation knocks an <b>electron</b> out of it. The atom is left with a charge: it is an ion. The nucleus does not change.'],
@@ -3208,7 +3272,7 @@ const TEACH = [
   ['geiger', 'Label the apparatus', 'Look at the bench. The <b>GM tube</b> detects the radiation and the <b>counter</b> counts it. The <b>ruler</b> measures the distance. An <b>absorber</b> goes between the source and the tube.'],
   ['geiger', 'Work out the mean', 'To find a <b>mean</b>: add up the readings, then divide by how many readings there are.'],
   ['geiger', 'One is an anomaly', 'An <b>anomaly</b> is a reading that does not fit the pattern of the others. Leave it out before you work out the mean.'],
-  ['geiger', 'corrected count rate', '<b>Corrected count rate</b> = count rate − mean background. It is the count from the source alone.'],
+  ['geiger', 'corrected count rate', '<span class="eqln"><b>Corrected</b> = count rate − mean background</span>. It is the count from the source alone.'],
   ['geiger', 'Next you test which absorber', 'In a <b>fair test</b> you change one thing and measure one thing. Everything else stays the same. Here you change the absorber and measure the count rate.'],
   ['geiger', 'A sheet of paper goes in front', 'Look at the count rate with paper. It fell to about the background count rate. <b>Paper stops alpha.</b>'],
   ['geiger', 'Now the beta source', 'Look at your two counts. Paper hardly changed the beta count. Aluminium brought it down to about background. <b>A few mm of aluminium stops beta.</b>'],
@@ -3241,7 +3305,7 @@ const TEACH = [
 
   ['chain', 'What splits in fission', 'Look at the nucleus. The slow neutron was absorbed, and the <b>nucleus</b> split into two smaller nuclei and 2 or 3 neutrons. This is <b>fission</b>. Only the nucleus splits, not the whole atom.'],
   ['chain', 'steps of a chain reaction', 'Each fission gives out 2 or 3 neutrons. The <b>moderator</b> slows them down, and slow neutrons split more uranium-235 nuclei. This is a <b>chain reaction</b>.'],
-  ['chain', 'The control rods are pulled right out. What will', 'Look at the fission rate. With the control rods out, each fission causes more than one more fission, so the rate goes up and up.'],
+  ['chain', 'The control rods are pulled right out. What will', 'Look at the fission rate. With the control rods out, each fission causes more than one more fission, so the rate keeps increasing.'],
   ['chain', 'What makes fission useful', 'Look at the fission rate as the rods go in. <b>Control rods</b> absorb neutrons, so fewer fissions happen. Each fission releases <b>energy</b>: that is what makes it useful.'],
   ['chain', 'How does a power station get electricity', 'Look at Electricity out. More fission makes more heat. The heat boils water, the steam turns a <b>turbine</b>, and the turbine turns a <b>generator</b>.'],
   ['chain', 'take the moderator out', 'Look at the neutrons with no moderator. They stay fast and fly past the uranium nuclei. The <b>moderator</b> slows neutrons down, and uranium-235 absorbs slow neutrons much more easily.'],
@@ -3254,7 +3318,7 @@ const TEACH = [
   ['fusion', 'Now the neutrons are fast', 'Look at the fast neutrons. Most fly straight past the nucleus. Uranium-235 absorbs slow neutrons much more easily.'],
   ['fusion', 'What splits in fission', 'Look at each step. The neutron joins the <b>nucleus</b>, and the nucleus splits. The electrons around it play no part.'],
   ['fusion', 'Two hydrogen nuclei are fired slowly', 'Look at the two nuclei. Both are positive, so they push each other away. Slow nuclei never get close enough to join.'],
-  ['fusion', 'How could you make them join', 'Look at what happened as the temperature went up. Hotter means faster nuclei. Fast enough, they get close enough to join: <b>fusion</b>.'],
+  ['fusion', 'How could you make them join', 'Look at what happened as the temperature increased. Hotter means faster nuclei. Fast enough, they get close enough to join: <b>fusion</b>.'],
   ['fusion', 'A high pressure packs more nuclei', 'Look at the number of fusions. High pressure packs the nuclei closer together, so there are more collisions and more fusions.'],
   ['fusion', 'Look at the Mass box', 'Look at the Mass box: the mass after fusing is a little less than the mass before. The missing mass is released as <b>energy</b>.'],
 ];
@@ -3448,22 +3512,33 @@ SIMS.push({
   info(){
     const n = this.cardNow(), el = ELEM[this.Z][1].toLowerCase(), A = this.A, Z = this.Z;
     const P = '#D55E00', NN = '#c9d3d8', E = '#56B4E9';
-    const atomSvg = `<svg class="dg" viewBox="0 0 300 112" aria-hidden="true"><circle cx="80" cy="56" r="50" fill="none" stroke="rgba(86,180,233,.4)" stroke-width="1.5"/><circle cx="80" cy="56" r="30" fill="none" stroke="rgba(86,180,233,.4)" stroke-width="1.5"/>
+    const atomSvg = narrow() ? `<svg class="dg" viewBox="0 0 300 112" aria-hidden="true"><circle cx="80" cy="56" r="50" fill="none" stroke="rgba(86,180,233,.4)" stroke-width="1.5"/><circle cx="80" cy="56" r="30" fill="none" stroke="rgba(86,180,233,.4)" stroke-width="1.5"/>
       ${[[-5,-4,P],[5,-4,NN],[-5,5,NN],[5,5,P],[0,0,P]].map(([dx,dy,c]) => `<circle cx="${80+dx}" cy="${56+dy}" r="5.5" fill="${c}"/>`).join('')}
       ${[[80,26],[80,86],[30,56],[130,56],[45,21],[115,91]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${E}"/>`).join('')}
       <text x="160" y="30" fill="${P}" font-size="13" font-weight="800">Proton (+)</text><text x="160" y="52" fill="${NN}" font-size="13" font-weight="800">Neutron (0)</text><text x="160" y="74" fill="${E}" font-size="13" font-weight="800">Electron (−)</text>
+      <text x="160" y="98" fill="#9fb8c2" font-size="12" font-weight="700">Nucleus: p + n</text></svg>`
+      : `<svg class="dg" viewBox="0 0 300 112" aria-hidden="true"><circle cx="80" cy="56" r="50" fill="none" stroke="rgba(86,180,233,.4)" stroke-width="1.5"/><circle cx="80" cy="56" r="30" fill="none" stroke="rgba(86,180,233,.4)" stroke-width="1.5"/>
+      ${[[-5,-4,P],[5,-4,NN],[-5,5,NN],[5,5,P],[0,0,P]].map(([dx,dy,c]) => `<circle cx="${80+dx}" cy="${56+dy}" r="5.5" fill="${c}"/>`).join('')}
+      ${[[80,26],[80,86],[30,56],[130,56],[45,21],[115,91]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${E}"/>`).join('')}
+      <text x="160" y="30" fill="${P}" font-size="13" font-weight="800">Proton (+)</text><text x="160" y="52" fill="${NN}" font-size="13" font-weight="800">Neutron (no charge)</text><text x="160" y="74" fill="${E}" font-size="13" font-weight="800">Electron (−)</text>
       <text x="160" y="98" fill="#9fb8c2" font-size="12" font-weight="700">Nucleus: p + n</text></svg>`;
     const sym = (a, z, x, q = '', col = '#eaf2f5') => `<text x="${x}" y="42" fill="#56B4E9" font-size="20" font-weight="800" text-anchor="end">${a}</text><text x="${x}" y="72" fill="#E69F00" font-size="20" font-weight="800" text-anchor="end">${z}</text><text x="${x + 4}" y="66" fill="${col}" font-size="42" font-weight="800">${q}</text>`;
     const readSvg = `<svg class="dg" viewBox="0 0 300 100" aria-hidden="true">${sym(14, 6, 70, 'C')}<text x="130" y="36" fill="#56B4E9" font-size="13" font-weight="800">← mass number</text><text x="130" y="52" fill="#9fb8c2" font-size="12" font-weight="700">protons + neutrons = 14</text><text x="130" y="74" fill="#E69F00" font-size="13" font-weight="800">← atomic number</text><text x="130" y="90" fill="#9fb8c2" font-size="12" font-weight="700">protons = 6, so neutrons = 8</text></svg>`;
     /* v20 (item 216): a small nucleus as a cluster of protons and neutrons */
     const clus = (cx, cy, np, nn, r = 5) => { const n = np + nn, out = []; let p = 0; for(let i = 0; i < n; i++){ const a = i*2.39996, d = r*Math.sqrt(i*1.2 + .1), isP = (p < np) && ((i*np) % n < np || n - i <= np - p); if(isP) p++; out.push(`<circle cx="${(cx + Math.cos(a)*d).toFixed(1)}" cy="${(cy + Math.sin(a)*d).toFixed(1)}" r="${r}" fill="${isP ? P : NN}" stroke="rgba(0,0,0,.45)" stroke-width="1"/>`); } return out.join(''); };
     const massSvg = `<svg class="dg" viewBox="0 0 300 100" aria-hidden="true">${clus(60, 48, 6, 8, 10)}<text x="128" y="26" fill="${P}" font-size="14" font-weight="800">6 protons</text><text x="128" y="48" fill="${NN}" font-size="14" font-weight="800">+ 8 neutrons</text><path d="M128 58 H250" stroke="#9fb8c2" stroke-width="1.5"/><text x="128" y="78" fill="#56B4E9" font-size="14" font-weight="800">= mass number 14</text><text x="150" y="97" fill="#9fb8c2" font-size="12" font-weight="700" text-anchor="middle">carbon-14</text></svg>`;
-    const nowSvg = `<svg class="dg" viewBox="0 0 300 100" aria-hidden="true">${sym(A, Z, 46, ELEM[Z][0])}<text x="112" y="36" fill="#56B4E9" font-size="13" font-weight="800">← mass number ${A}</text><text x="112" y="74" fill="#E69F00" font-size="13" font-weight="800">← atomic number ${Z}</text><text x="112" y="94" fill="#c9d3d8" font-size="13" font-weight="800">${A} − ${Z} = ${A - Z} neutrons</text></svg>`;
-    const isoSvg = `<svg class="dg" viewBox="0 0 300 110" aria-hidden="true">${sym(12, 6, 38, 'C')}${sym(13, 6, 138, 'C')}${sym(14, 6, 238, 'C')}${[[6, 50], [7, 150], [8, 250]].map(([k, x]) => `<text x="${x}" y="88" fill="${k === 8 ? '#E69F00' : '#c9d3d8'}" font-size="12" font-weight="700" text-anchor="middle">${k} neutrons</text>`).join('')}<text x="250" y="106" fill="#E69F00" font-size="12" font-weight="800" text-anchor="middle">unstable</text></svg>`;
-    const ionSvg = `<svg class="dg" viewBox="0 0 300 92" aria-hidden="true">${sym(23, 11, 60, 'Na')}<text x="118" y="38" fill="#CC79A7" font-size="20" font-weight="800">+</text>${sym(16, 8, 210, 'O')}<text x="250" y="38" fill="#CC79A7" font-size="20" font-weight="800">2−</text><text x="66" y="88" fill="#9fb8c2" font-size="12" font-weight="700" text-anchor="middle">lost 1 electron</text><text x="220" y="88" fill="#9fb8c2" font-size="12" font-weight="700" text-anchor="middle">gained 2 electrons</text></svg>`;
-    const elSvg = `<svg class="dg" viewBox="0 0 300 80" aria-hidden="true">${[[5,'B'],[6,'C'],[7,'N'],[8,'O']].map(([z, sy], i) => `<rect x="${8 + i*74}" y="6" width="62" height="62" rx="8" fill="${z === 6 ? 'rgba(86,180,233,.18)' : 'rgba(255,255,255,.05)'}" stroke="${z === 6 ? '#56B4E9' : 'rgba(159,195,208,.35)'}" stroke-width="1.5"/><text x="${39 + i*74}" y="40" fill="#eaf2f5" font-size="24" font-weight="800" text-anchor="middle">${sy}</text><text x="${39 + i*74}" y="60" fill="#E69F00" font-size="12" font-weight="800" text-anchor="middle">${z}</text>`).join('')}</svg>`;
-    const stabSvg = `<svg class="dg" viewBox="0 0 300 100" aria-hidden="true">${clus(66, 34, 6, 6, 7)}<text x="66" y="80" fill="#eaf2f5" font-size="11.5" font-weight="700" text-anchor="middle">Carbon-12</text><text x="66" y="96" fill="#56B4E9" font-size="13" font-weight="800" text-anchor="middle">stable</text>
-      ${clus(206, 34, 6, 8, 7)}<path d="M240 30 L276 16" stroke="#56B4E9" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="281" cy="14" r="4.5" fill="#56B4E9"/><text x="286" y="34" fill="#56B4E9" font-size="14" font-weight="800" text-anchor="middle">β</text><text x="206" y="80" fill="#eaf2f5" font-size="11.5" font-weight="700" text-anchor="middle">Carbon-14</text><text x="206" y="96" fill="#E69F00" font-size="13" font-weight="800" text-anchor="middle">unstable</text></svg>`;
+    const nowSvg = narrow() ? `<svg class="dg" viewBox="0 0 300 100" aria-hidden="true">${sym(A, Z, 46, ELEM[Z][0])}<text x="112" y="36" fill="#56B4E9" font-size="13" font-weight="800">← mass number ${A}</text><text x="112" y="74" fill="#E69F00" font-size="13" font-weight="800">← atomic number ${Z}</text><text x="112" y="94" fill="#c9d3d8" font-size="13" font-weight="800">${A} − ${Z} = ${A - Z} neutrons</text></svg>`
+      : `<svg class="dg" viewBox="0 0 300 100" aria-hidden="true">${sym(A, Z, 74, ELEM[Z][0])}<text x="150" y="36" fill="#56B4E9" font-size="13" font-weight="800">← mass number ${A}</text><text x="150" y="74" fill="#E69F00" font-size="13" font-weight="800">← atomic number ${Z}</text><text x="150" y="94" fill="#c9d3d8" font-size="13" font-weight="800">${A} − ${Z} = ${A - Z} neutrons</text></svg>`;
+    const isoSvg = narrow() ? `<svg class="dg" viewBox="0 0 300 110" aria-hidden="true">${sym(12, 6, 38, 'C')}${sym(13, 6, 138, 'C')}${sym(14, 6, 238, 'C')}${[[6, 50], [7, 150], [8, 250]].map(([k, x]) => `<text x="${x}" y="88" fill="${k === 8 ? '#E69F00' : '#c9d3d8'}" font-size="12" font-weight="700" text-anchor="middle">${k} neutrons</text>`).join('')}<text x="250" y="106" fill="#E69F00" font-size="12" font-weight="800" text-anchor="middle">unstable</text></svg>`
+      : `<svg class="dg" viewBox="0 0 300 92" aria-hidden="true">${sym(12, 6, 50, 'C')}${sym(13, 6, 150, 'C')}${sym(14, 6, 250, 'C')}<text x="66" y="88" fill="#9fb8c2" font-size="12" font-weight="700" text-anchor="middle">6 neutrons</text><text x="166" y="88" fill="#9fb8c2" font-size="12" font-weight="700" text-anchor="middle">7 neutrons</text><text x="266" y="88" fill="#E69F00" font-size="12" font-weight="800" text-anchor="middle">8: unstable</text></svg>`;
+    const ionSvg = narrow() ? `<svg class="dg" viewBox="0 0 300 92" aria-hidden="true">${sym(23, 11, 60, 'Na')}<text x="118" y="38" fill="#CC79A7" font-size="20" font-weight="800">+</text>${sym(16, 8, 210, 'O')}<text x="250" y="38" fill="#CC79A7" font-size="20" font-weight="800">2−</text><text x="66" y="88" fill="#9fb8c2" font-size="12" font-weight="700" text-anchor="middle">lost 1 electron</text><text x="220" y="88" fill="#9fb8c2" font-size="12" font-weight="700" text-anchor="middle">gained 2 electrons</text></svg>`
+      : `<svg class="dg" viewBox="0 0 300 92" aria-hidden="true">${sym(23, 11, 60, 'Na')}<text x="118" y="38" fill="#CC79A7" font-size="20" font-weight="800">+</text>${sym(16, 8, 210, 'O')}<text x="250" y="38" fill="#CC79A7" font-size="20" font-weight="800">2−</text><text x="80" y="88" fill="#9fb8c2" font-size="12" font-weight="700" text-anchor="middle">lost 1 electron</text><text x="232" y="88" fill="#9fb8c2" font-size="12" font-weight="700" text-anchor="middle">gained 2 electrons</text></svg>`;
+    const elSvg = narrow() ? `<svg class="dg" viewBox="0 0 300 80" aria-hidden="true">${[[5,'B'],[6,'C'],[7,'N'],[8,'O']].map(([z, sy], i) => `<rect x="${8 + i*74}" y="6" width="62" height="62" rx="8" fill="${z === 6 ? 'rgba(86,180,233,.18)' : 'rgba(255,255,255,.05)'}" stroke="${z === 6 ? '#56B4E9' : 'rgba(159,195,208,.35)'}" stroke-width="1.5"/><text x="${39 + i*74}" y="40" fill="#eaf2f5" font-size="24" font-weight="800" text-anchor="middle">${sy}</text><text x="${39 + i*74}" y="60" fill="#E69F00" font-size="12" font-weight="800" text-anchor="middle">${z}</text>`).join('')}</svg>`
+      : `<svg class="dg" viewBox="0 0 300 80" aria-hidden="true">${[[5,'B'],[6,'C'],[7,'N'],[8,'O']].map(([z, sy], i) => `<rect x="${8 + i*74}" y="6" width="62" height="62" rx="8" fill="${z === 6 ? 'rgba(86,180,233,.18)' : 'rgba(255,255,255,.05)'}" stroke="${z === 6 ? '#56B4E9' : 'rgba(159,195,208,.35)'}" stroke-width="1.5"/><text x="${39 + i*74}" y="40" fill="#eaf2f5" font-size="24" font-weight="800" text-anchor="middle">${sy}</text><text x="${39 + i*74}" y="60" fill="#E69F00" font-size="12" font-weight="800" text-anchor="middle">${z} protons</text>`).join('')}</svg>`;
+    const stabSvg = narrow() ? `<svg class="dg" viewBox="0 0 300 100" aria-hidden="true">${clus(66, 34, 6, 6, 7)}<text x="66" y="80" fill="#eaf2f5" font-size="11.5" font-weight="700" text-anchor="middle">Carbon-12</text><text x="66" y="96" fill="#56B4E9" font-size="13" font-weight="800" text-anchor="middle">stable</text>
+      ${clus(206, 34, 6, 8, 7)}<path d="M240 30 L276 16" stroke="#56B4E9" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="281" cy="14" r="4.5" fill="#56B4E9"/><text x="286" y="34" fill="#56B4E9" font-size="14" font-weight="800" text-anchor="middle">β</text><text x="206" y="80" fill="#eaf2f5" font-size="11.5" font-weight="700" text-anchor="middle">Carbon-14</text><text x="206" y="96" fill="#E69F00" font-size="13" font-weight="800" text-anchor="middle">unstable</text></svg>`
+      : `<svg class="dg" viewBox="0 0 300 100" aria-hidden="true">${clus(66, 34, 6, 6, 7)}<text x="66" y="80" fill="#eaf2f5" font-size="11.5" font-weight="700" text-anchor="middle">Carbon-12: 6 p, 6 n</text><text x="66" y="96" fill="#56B4E9" font-size="13" font-weight="800" text-anchor="middle">stable</text>
+      ${clus(206, 34, 6, 8, 7)}<path d="M240 30 L276 16" stroke="#56B4E9" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="281" cy="14" r="4.5" fill="#56B4E9"/><text x="286" y="34" fill="#56B4E9" font-size="14" font-weight="800" text-anchor="middle">β</text><text x="206" y="80" fill="#eaf2f5" font-size="11.5" font-weight="700" text-anchor="middle">Carbon-14: 6 p, 8 n</text><text x="206" y="96" fill="#E69F00" font-size="13" font-weight="800" text-anchor="middle">unstable: decays</text></svg>`;
     const C7 = [
       [atomSvg, '<p>The <b>nucleus</b> is in the middle. It holds the <b>protons</b> (positive) and <b>neutrons</b> (no charge). Protons and neutrons are both called <b>nucleons</b>.</p><p><b>Electrons</b> (negative) move around outside the nucleus. They are very light.</p>', 'Add a proton, a neutron and an electron. Where does each one go?'],
       [elSvg, `<p>The number of <b>protons</b> is the <b>atomic number</b> (or proton number). It is the bottom number on the card.</p><p>It decides the <b>element</b>. Every carbon atom has 6 protons. Change the protons and you make a different element.</p>`, `This is <b>${el}</b>. Press <b>+</b> next to Protons. What is it now?`],
@@ -3653,7 +3728,7 @@ S.checkGenEasy = function(){
     [8, 3, 'An isotope keeps its protons. Change the neutrons until the card says unstable.'], [9, 1, 'The element depends only on the protons.'],
     [10, 3, 'Keep the protons. Mass number = protons + neutrons.'], [11, 1, 'A neutral atom has as many electrons as protons.'], [12, 1, 'Mass number = protons + neutrons.'],
     [13, 1, ''], [14, 1, ''], [15, 2, 'Which particles are in the nucleus, and which are outside it?'], [16, 1, ''], [18, 2, 'Charge = protons − electrons.'],
-    [21, 2, 'More neutrons, same protons: the top number goes up by the extra neutrons.'], [22, 2, 'Top = protons + neutrons. Bottom = protons.'], [23, 2, 'Isotope: same bottom number. Ion: has a charge.'],
+    [21, 2, 'More neutrons, same protons: the top number increases by the extra neutrons.'], [22, 2, 'Top = protons + neutrons. Bottom = protons.'], [23, 2, 'Isotope: same bottom number. Ion: has a charge.'],
     [25, 1, ''], [26, 2, 'Nucleons are protons and neutrons: the top number.'], [27, 2, 'Each + means one fewer electron than protons. Each − means one more.'],
     [28, 3, 'Keep the protons. Neutrons = mass number − protons.'], [29, 2, 'Make the electrons equal to the protons.'], [30, 1, 'Atomic number = number of protons.'],
     [31, 3, 'Same number of protons and neutrons: each is half the mass number.'], [32, 3, 'Bottom number: protons. Top number: protons + neutrons. Neutral: electrons = protons.']]);
@@ -3758,7 +3833,7 @@ SIMS.push({
   tool(id){ if(id.startsWith('sp')) this.speed = +id.slice(2); },
   whyRandom(){ openModal(`${modalHead('Why is decay random?')}
     <p>Think of a bag of popcorn in the microwave. You can’t say which kernel will pop next, but you can say that after a certain time about half of them will have popped.</p>
-    <p>Radioactive nuclei are the same. Each one has the same chance of decaying in the next second. It doesn’t matter how long it has already waited: the chance never goes up.</p>
+    <p>Radioactive nuclei are the same. Each one has the same chance of decaying in the next second. It doesn’t matter how long it has already waited: the chance never increases.</p>
     <p>So in every half-life, each nucleus that is left has the same chance of decaying, and about half of them go each time.</p>`); },
   controls(){ return ''; },
   /* v12 (item 121): the isotope menu and the nuclei keys sit at the top of the sample box; v13: coins and dice under a dotted line */
@@ -3833,23 +3908,34 @@ SIMS.push({
   info(){
     const nuc = (cx, cols) => [[0,0],[12,-6],[6,10],[18,6],[-6,12],[22,18],[10,22],[0,-10],[-12,0],[24,-2]].slice(0, cols.length).map(([dx,dy],i) => `<circle cx="${cx+dx}" cy="${50+dy}" r="8" fill="${cols[i]}"/>`).join('');
     /* v13 (John): the diagram matches the sample, one dot for each whole nucleus: orange before, grey after */
-    const diag = `<svg class="dg" viewBox="0 0 300 108" aria-hidden="true"><defs><marker id="dkar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#eaf2f5"/></marker></defs>
+    const diag = narrow() ? `<svg class="dg" viewBox="0 0 300 108" aria-hidden="true"><defs><marker id="dkar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#eaf2f5"/></marker></defs>
       <circle cx="72" cy="50" r="16" fill="#E69F00"/><text x="72" y="96" fill="#eaf2f5" font-size="13" font-weight="700" text-anchor="middle">Unstable nucleus</text>
       <path d="M102 50 H176" stroke="#eaf2f5" stroke-width="3" marker-end="url(#dkar)"/><text x="138" y="38" fill="#9fb8c2" font-size="12" font-weight="700" text-anchor="middle">decays</text>
       <circle cx="222" cy="50" r="11" fill="#2f4c58" stroke="#5b7d8a" stroke-width="1.5"/><text x="222" y="96" fill="#eaf2f5" font-size="13" font-weight="700" text-anchor="middle">New nucleus</text>
-      <path d="M238 42 L278 24" stroke="#CC79A7" stroke-width="3"/><circle cx="286" cy="21" r="6" fill="#CC79A7"/><text x="266" y="17" fill="#CC79A7" font-size="13" font-weight="800" text-anchor="end">radiation</text></svg>`;
+      <path d="M238 42 L278 24" stroke="#CC79A7" stroke-width="3"/><circle cx="286" cy="21" r="6" fill="#CC79A7"/><text x="266" y="17" fill="#CC79A7" font-size="13" font-weight="800" text-anchor="end">radiation</text></svg>`
+      : `<svg class="dg" viewBox="0 0 300 108" aria-hidden="true"><defs><marker id="dkar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#eaf2f5"/></marker></defs>
+      <circle cx="62" cy="46" r="16" fill="#E69F00"/><text x="62" y="90" fill="#eaf2f5" font-size="13" font-weight="700" text-anchor="middle">Unstable nucleus</text>
+      <path d="M94 46 H144" stroke="#eaf2f5" stroke-width="3" marker-end="url(#dkar)"/><text x="119" y="34" fill="#9fb8c2" font-size="12" font-weight="700" text-anchor="middle">decays</text>
+      <circle cx="184" cy="46" r="11" fill="#2f4c58" stroke="#5b7d8a" stroke-width="1.5"/><text x="184" y="90" fill="#eaf2f5" font-size="13" font-weight="700" text-anchor="middle">New nucleus</text>
+      <path d="M200 38 L252 16" stroke="#CC79A7" stroke-width="3"/><circle cx="260" cy="13" r="6" fill="#CC79A7"/><text x="256" y="48" fill="#CC79A7" font-size="13" font-weight="800" text-anchor="middle">radiation</text></svg>`;
     const dots = `<svg class="dg" viewBox="0 0 300 96" aria-hidden="true">${Array.from({length:40}, (_, i) => `<circle cx="${22 + (i%10)*28}" cy="${14 + Math.floor(i/10)*22}" r="8" fill="${[3,11,17,26,34].includes(i) ? '#2f4c58' : '#E69F00'}"/>`).join('')}</svg>`;
     const halves = `<svg class="dg" viewBox="0 0 300 104" aria-hidden="true">${[0,1,2,3].map(i => { const x = 8 + i*76, hgt = 64/Math.pow(2,i); return `<rect x="${x}" y="8" width="52" height="64" rx="6" fill="#122a34"/><rect x="${x}" y="${8+64-hgt}" width="52" height="${hgt}" rx="${i ? 2 : 6}" fill="#E69F00"/><text x="${x+26}" y="92" fill="#eaf2f5" font-size="12" font-weight="700" text-anchor="middle">${['Start','1 half-life','2','3'][i]}</text>${i < 3 ? `<text x="${x+64}" y="44" fill="#9fb8c2" font-size="16" text-anchor="middle">→</text>` : ''}`; }).join('')}</svg>`;
     const bars = cardImg('curves', cardTwoCurves, 132);
     const crv = (k, col, wob = 0, sw = 3) => { let d = ''; for(let i = 0; i <= 40; i++){ const t = i/40*240, v = 80*Math.pow(.5, t/60) + (i && i < 40 ? Math.sin(i*1.7 + wob)*wob*.9 : 0); d += (i ? 'L' : 'M') + (30 + t).toFixed(1) + ' ' + (92 - v).toFixed(1); } return `<path d="${d}" stroke="${col}" stroke-width="${sw}" fill="none"/>`; };
     const axes = '<path d="M30 6 V92 H292" stroke="#9fb7c1" stroke-width="2" fill="none"/>';
-    const readG = `<svg class="dg" viewBox="-16 0 312 112" aria-hidden="true">${axes}${crv(1, '#E69F00')}<path d="M30 52 H90 V92" stroke="#56B4E9" stroke-width="2" stroke-dasharray="5 4" fill="none"/><text x="24" y="16" fill="#eaf2f5" font-size="12" font-weight="700" text-anchor="end">N</text><text x="24" y="56" fill="#56B4E9" font-size="12" font-weight="800" text-anchor="end">N/2</text><text x="90" y="105" fill="#56B4E9" font-size="12" font-weight="800" text-anchor="middle">half-life</text></svg>`;
+    const readG = narrow() ? `<svg class="dg" viewBox="-16 0 312 112" aria-hidden="true">${axes}${crv(1, '#E69F00')}<path d="M30 52 H90 V92" stroke="#56B4E9" stroke-width="2" stroke-dasharray="5 4" fill="none"/><text x="24" y="16" fill="#eaf2f5" font-size="12" font-weight="700" text-anchor="end">N</text><text x="24" y="56" fill="#56B4E9" font-size="12" font-weight="800" text-anchor="end">N/2</text><text x="90" y="105" fill="#56B4E9" font-size="12" font-weight="800" text-anchor="middle">half-life</text></svg>`
+      : `<svg class="dg" viewBox="0 0 300 108" aria-hidden="true">${axes}${crv(1, '#E69F00')}<path d="M30 52 H90 V92" stroke="#56B4E9" stroke-width="2" stroke-dasharray="5 4" fill="none"/><text x="24" y="16" fill="#eaf2f5" font-size="12" font-weight="700" text-anchor="end">N</text><text x="24" y="56" fill="#56B4E9" font-size="12" font-weight="800" text-anchor="end">N/2</text><text x="90" y="105" fill="#56B4E9" font-size="12" font-weight="800" text-anchor="middle">half-life</text></svg>`;
     const randG = `<svg class="dg" viewBox="0 0 300 100" aria-hidden="true">${axes}${crv(1, '#56B4E9', 2.2, 2)}${crv(1, '#CC79A7', 4.1, 2)}${crv(1, '#E69F00', 0, 3)}</svg>`;
-    const scale = `<svg class="dg" viewBox="0 -20 300 122" aria-hidden="true">
+    const scale = narrow() ? `<svg class="dg" viewBox="0 -20 300 122" aria-hidden="true">
       <circle cx="50" cy="48" r="22" fill="#122a34" stroke="#c9d3d8" stroke-width="3"/><rect x="45" y="18" width="10" height="8" rx="2" fill="#c9d3d8"/><path d="M50 48 V32" stroke="#E69F00" stroke-width="3" stroke-linecap="round"/><path d="M50 48 L62 54" stroke="#eaf2f5" stroke-width="2" stroke-linecap="round"/>
       <circle cx="150" cy="48" r="24" fill="#e6f0f3" stroke="#6d7d86" stroke-width="3"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i => `<circle cx="${(150 + Math.sin(i*Math.PI/6)*19).toFixed(1)}" cy="${(48 - Math.cos(i*Math.PI/6)*19).toFixed(1)}" r="1.4" fill="#1d3a47"/>`).join('')}<path d="M150 48 V32" stroke="#1d3a47" stroke-width="3" stroke-linecap="round"/><path d="M150 48 V60" stroke="#1d3a47" stroke-width="4" stroke-linecap="round"/><path d="M150 29 A19 19 0 0 1 150 67" fill="none" stroke="#E69F00" stroke-width="4"/>
       <rect x="224" y="28" width="52" height="46" rx="6" fill="#e6f0f3" stroke="#6d7d86" stroke-width="2.5"/><rect x="224" y="28" width="52" height="13" rx="6" fill="#E69F00"/><path d="M236 22 V33 M264 22 V33" stroke="#c9d3d8" stroke-width="3.5" stroke-linecap="round"/><text x="250" y="65" fill="#1d3a47" font-size="15" font-weight="800" text-anchor="middle">years</text>
-      ${[['Radon-220', '56 seconds', 50], ['Technetium-99m', '6 hours', 150], ['Carbon-14', '5730 years', 250]].map(([n, h, x]) => `<text x="${x}" y="${x === 150 ? -6 : 11}" fill="#eaf2f5" font-size="11.5" font-weight="700" text-anchor="middle">${n}</text><text x="${x}" y="94" fill="#E69F00" font-size="14" font-weight="800" text-anchor="middle">${h}</text>`).join('')}</svg>`;
+      ${[['Radon-220', '56 seconds', 50], ['Technetium-99m', '6 hours', 150], ['Carbon-14', '5730 years', 250]].map(([n, h, x]) => `<text x="${x}" y="${x === 150 ? -6 : 11}" fill="#eaf2f5" font-size="11.5" font-weight="700" text-anchor="middle">${n}</text><text x="${x}" y="94" fill="#E69F00" font-size="14" font-weight="800" text-anchor="middle">${h}</text>`).join('')}</svg>`
+      : `<svg class="dg" viewBox="0 0 300 112" aria-hidden="true">
+      <circle cx="50" cy="48" r="22" fill="#122a34" stroke="#c9d3d8" stroke-width="3"/><rect x="45" y="18" width="10" height="8" rx="2" fill="#c9d3d8"/><path d="M50 48 V32" stroke="#E69F00" stroke-width="3" stroke-linecap="round"/><path d="M50 48 L62 54" stroke="#eaf2f5" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="150" cy="48" r="24" fill="#e6f0f3" stroke="#6d7d86" stroke-width="3"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i => `<circle cx="${(150 + Math.sin(i*Math.PI/6)*19).toFixed(1)}" cy="${(48 - Math.cos(i*Math.PI/6)*19).toFixed(1)}" r="1.4" fill="#1d3a47"/>`).join('')}<path d="M150 48 V32" stroke="#1d3a47" stroke-width="3" stroke-linecap="round"/><path d="M150 48 V60" stroke="#1d3a47" stroke-width="4" stroke-linecap="round"/><path d="M150 29 A19 19 0 0 1 150 67" fill="none" stroke="#E69F00" stroke-width="4"/>
+      <rect x="224" y="28" width="52" height="46" rx="6" fill="#e6f0f3" stroke="#6d7d86" stroke-width="2.5"/><rect x="224" y="28" width="52" height="13" rx="6" fill="#E69F00"/><path d="M236 22 V33 M264 22 V33" stroke="#c9d3d8" stroke-width="3.5" stroke-linecap="round"/><text x="250" y="65" fill="#1d3a47" font-size="15" font-weight="800" text-anchor="middle">years</text>
+      ${[['Radon-220', '56 seconds', 50], ['Technetium-99m', '6 hours', 150], ['Carbon-14', '5730 years', 250]].map(([n, h, x]) => `<text x="${x}" y="11" fill="#eaf2f5" font-size="11.5" font-weight="700" text-anchor="middle">${n}</text><text x="${x}" y="94" fill="#E69F00" font-size="14" font-weight="800" text-anchor="middle">${h}</text>`).join('')}</svg>`;
     const pips = (x, y) => [[-9,-9],[9,-9],[-9,0],[9,0],[-9,9],[9,9]].map(([dx,dy]) => `<circle cx="${x+dx}" cy="${y+dy}" r="2.8" fill="#1d3a47"/>`).join('');
     const model = `<svg class="dg" viewBox="0 0 300 96" aria-hidden="true"><circle cx="60" cy="40" r="26" fill="#E69F00" stroke="#b87d00" stroke-width="3"/><text x="60" y="46" fill="#1d3a47" font-size="18" font-weight="800" text-anchor="middle">H</text><text x="60" y="88" fill="#eaf2f5" font-size="12" font-weight="700" text-anchor="middle">1 in 2 chance</text>
       <rect x="214" y="14" width="52" height="52" rx="10" fill="#e6f0f3"/>${pips(240, 40)}<text x="240" y="88" fill="#eaf2f5" font-size="12" font-weight="700" text-anchor="middle">1 in 6 chance</text><text x="150" y="46" fill="#9fb8c2" font-size="13" font-weight="700" text-anchor="middle">or</text></svg>`;
@@ -4035,7 +4121,7 @@ SIMS.push({
       {pred:{q:'After another half-life, how many will be left?', o:['About a quarter', 'None of them', 'About half of the start'], c:0, w:{1:"Not none: in each half-life only half of what is <b>left</b> decays, so it never runs out in one go.", 2:"Half of the start was after the first half-life. In the second, half of what is left decays again."}},
         setup:stop(2), allow:SP, hint:'In the next half-life, half of what is <b>left</b> decays.', do:'Press <b>Carry on</b> to two half-lives.', glow:run, test:atMark(2), show:true,
         skipOk:'About a quarter are left, so <b>three quarters have decayed</b>. Each half-life, half of what is <b>left</b> decays. It never runs out in one go.', ok:s => `${s.n} left, about a quarter of ${s.N}, so <b>three quarters have decayed</b>. Each half-life, half of what is <b>left</b> decays. It never runs out in one go.`},
-      {pred:{q:'The activity is how many nuclei decay each second. What happens to it as time goes on?', o:['It falls: it halves each half-life', 'It stays the same: the source is still there', 'It goes up: the daughter nuclei add to it'], c:0, w:{1:"It can’t stay the same: fewer nuclei are left, so fewer can decay each second.", 2:"It can’t go up: there are fewer and fewer undecayed nuclei left to decay."}},
+      {pred:{q:'The activity is how many nuclei decay each second. What happens to it as time goes on?', o:['It decreases: it halves each half-life', 'It stays the same: the source is still there', 'It increases: the daughter nuclei add to it'], c:0, w:{1:"It can’t stay the same: fewer nuclei are left, so fewer can decay each second.", 2:"It can’t increase: there are fewer and fewer undecayed nuclei left to decay."}},
         setup:stop(3), allow:SP, hint:'Activity depends on how many undecayed nuclei there are to decay.', do:s => s.graph !== 'a' ? 'Click the <b>Activity</b> tab on the graph.' : 'Press <b>Carry on</b> to three half-lives.', glow:s => s.graph === 'a' ? run : null, cglow:s => s.graph !== 'a' ? 'a' : null, test:s => s.graph === 'a' && s.t >= 3*s.hlSim - 1e-6,
         ok:'Fewer nuclei are left, so fewer decay each second. The activity halves every half-life too. It is measured in <b>becquerels</b>: 1 Bq is 1 decay per second.'},
       /* v21 (items 296, 308) */
@@ -4277,7 +4363,7 @@ D.learnStepsEasy = function(){
       skipOk:'About 100 are left: a quarter. So three quarters have decayed.', ok:s => `${s.n} left: about <b>a quarter</b> of ${s.N}. So <b>three quarters</b> have decayed.`},
     {setup:s => {}, tag:'Your turn', q:'Fill the gaps. Drag a number into each box.', dd:ddWord(['Start: 800 nuclei. After one half-life: ', {ans:['400'], show:'400'}, '. After two half-lives: ', {ans:['200'], show:'200'}, '.'], ['0', '100', '600']), title:'Two half-lives',
       ok:'800 → 400 → <b>200</b>. Each half-life halves what is <b>left</b>. Two halves do not make a whole: they are never all gone in two half-lives.'},
-    {pred:{q:'<b>Activity</b> is how many nuclei decay each second. What happens to it over time?', o:['It falls: it halves each half-life', 'It stays the same: the source is still there', 'It goes up: the daughter nuclei add to it', 'It drops to zero after one half-life'],
+    {pred:{q:'<b>Activity</b> is how many nuclei decay each second. What happens to it over time?', o:['It decreases: it halves each half-life', 'It stays the same: the source is still there', 'It increases: the daughter nuclei add to it', 'It drops to zero after one half-life'],
         c:0, w:{1:'Fewer nuclei are left, so fewer can decay each second.', 2:'There are fewer and fewer undecayed nuclei left to decay.', 3:'After one half-life, half are still there to decay.'}},
       setup:stop(3), allow:SP, dg:meterSv('800 Bq', '? Bq'), hint:'Activity depends on how many undecayed nuclei are left.',
       do:s => s.graph !== 'a' ? 'Click the <b>Activity</b> tab on the graph.' : 'Press <b>Carry on</b> to three half-lives.', glow:s => s.graph === 'a' ? run : null, cglow:s => s.graph !== 'a' ? 'a' : null, test:s => s.graph === 'a' && s.t >= 3*s.hlSim - 1e-6,
@@ -4758,10 +4844,10 @@ SIMS.push({
     const n = this.cardNow(), E = (...t) => `<div class="eqd">${t.join(' ')}</div>`, ar = '<span class="ar">→</span>';
     const nsym = (A, Z, sy, c) => `<span${c ? ` style="color:${c}"` : ''}>${nh(A, Z, sy)}</span>`;
     const C8 = [
-      [E(nsym(226, 88, 'Ra'), ar, nsym(222, 86, 'Rn'), '+', nsym(4, 2, 'α', C.alpha)), '<p>An <b>alpha particle</b> is <b>2 protons and 2 neutrons</b>, the same as a helium nucleus.</p><p>The nucleus loses them, so the mass number goes <b>down by 4</b> and the atomic number goes <b>down by 2</b>. It becomes a new element.</p>', 'Press <b>α Alpha</b>. Which numbers change on the board?'],
-      [E(nsym(14, 6, 'C'), ar, nsym(14, 7, 'N'), '+', nsym(0, '−1', 'β', C.beta)), '<p>In the nucleus, a <b>neutron turns into a proton</b> and a fast electron. The electron shoots out: that is the <b>beta particle (β⁻)</b>.</p><p>Neutrons 8 → 7, protons 6 → 7. Mass number <b>stays 14</b>. Atomic number <b>up 1</b>: nitrogen.</p><p>β⁻: <b>0</b> on top (an electron is very light), <b>−1</b> below (its charge). So 6 = 7 + (−1).</p>', 'Pick <b>carbon-14</b> from the menu and press <b>β Beta</b>.'],
+      [E(nsym(226, 88, 'Ra'), ar, nsym(222, 86, 'Rn'), '+', nsym(4, 2, 'α', C.alpha)), '<p>An <b>alpha particle</b> is <b>2 protons and 2 neutrons</b>, the same as a helium nucleus.</p><p>The nucleus loses them, so the mass number <b>decreases by 4</b> and the atomic number <b>decreases by 2</b>. It becomes a new element.</p>', 'Press <b>α Alpha</b>. Which numbers change on the board?'],
+      [E(nsym(14, 6, 'C'), ar, nsym(14, 7, 'N'), '+', nsym(0, '−1', 'β', C.beta)), '<p>In the nucleus, a <b>neutron turns into a proton</b> and a fast electron. The electron shoots out: that is the <b>beta particle (β⁻)</b>.</p><p>Neutrons 8 → 7, protons 6 → 7. Mass number <b>stays 14</b>. Atomic number <b>increases by 1</b>: nitrogen.</p><p>β⁻: <b>0</b> on top (an electron is very light), <b>−1</b> below (its charge). So 6 = 7 + (−1).</p>', 'Pick <b>carbon-14</b> from the menu and press <b>β Beta</b>.'],
       [E(nsym('99m', 43, 'Tc'), ar, nsym(99, 43, 'Tc'), '+', nsym(0, 0, 'γ', C.gamma)), '<p>A <b>gamma ray</b> is an <b>electromagnetic wave</b>. It carries away extra energy from the nucleus.</p><p>No protons or neutrons leave, so <b>both numbers stay the same</b>. It is still the same element.</p>', 'Pick <b>technetium-99m</b> and press <b>γ Gamma</b>.'],
-      [E(nsym(5, 2, 'He'), ar, nsym(4, 2, 'He'), '+', nsym(1, 0, 'n', '#9fb8c2')), '<p>Some nuclei give out a <b>neutron</b>. It has mass number <b>1</b> and no charge.</p><p>The mass number goes <b>down by 1</b>. The protons stay the same, so it is the <b>same element</b>: a new isotope.</p>', 'Pick <b>helium-5</b> and press <b>n Neutron</b>.'],
+      [E(nsym(5, 2, 'He'), ar, nsym(4, 2, 'He'), '+', nsym(1, 0, 'n', '#9fb8c2')), '<p>Some nuclei give out a <b>neutron</b>. It has mass number <b>1</b> and no charge.</p><p>The mass number <b>decreases by 1</b>. The protons stay the same, so it is the <b>same element</b>: a new isotope.</p>', 'Pick <b>helium-5</b> and press <b>n Neutron</b>.'],
       [E(nsym(226, 88, 'Ra'), ar, nsym(222, 86, 'Rn'), '+', nsym(4, 2, 'α', C.alpha)) + '<div class="eqsum"><span>Top: <b>226 = 222 + 4</b></span><span>Bottom: <b>88 = 86 + 2</b></span></div>', '<p>In every decay equation the <b>top numbers balance</b>: the mass number before equals the total after. The <b>bottom numbers balance</b> too.</p><p>So you can always work out a missing number.</p>', this.sub === 'game' ? 'Type the new top and bottom numbers, then press <b>Check answer</b>.' : 'Make a decay, then check that the top numbers and the bottom numbers both balance.'],
       [E(nsym(238, 92, 'U'), ar, nsym(234, 90, 'Th'), ar, nsym(234, 91, 'Pa'), ar, '…', ar, nsym(206, 82, 'Pb')), '<p>The new nucleus can be <b>unstable too</b>, so it decays again. Uranium-238 decays again and again until it becomes stable <b>lead-206</b>.</p><p>Each alpha or beta decay makes a <b>new element</b>.</p>', 'Pick <b>uranium-238</b>. Press <b>α</b>, then <b>β</b>. What is it now?'],
       [cardImg('ion', cardIon, 150), '<p><b>Ionising</b> radiation knocks electrons off the atoms it passes, making <b>ions</b> (shown as yellow +).</p><p><b>Alpha</b> makes the most ions, so it uses up its energy quickly and travels only a few cm in air. <b>Gamma</b> makes the fewest.</p>', 'Press <b>α</b>, then <b>Reset</b> and press <b>γ</b>. Compare the trails.'],
@@ -4841,22 +4927,22 @@ SIMS.push({
     const lab = (start, cell=false) => s => s.cfg({sub:'lab', start, cell}), did = type => s => s.last && s.last.type === type && s.la >= 1 && s.ft > 1.7;
     const key = t => `.decay-btns [data-act="d:${t}"]`;
     return [
-      {pred:{q:'Radium-226 gives out an alpha particle. What happens to its mass number?', o:['It goes down by 4', 'It goes down by 2', 'It stays the same'], c:0, w:{1:"An alpha particle is 2 protons and 2 neutrons: 4 particles, so the mass number falls by 4, not 2. It is the atomic number that falls by 2.", 2:"The nucleus loses an alpha particle (2 protons and 2 neutrons), so the mass number must fall."}}, setup:lab(2), hint:'An alpha particle is 2 protons and 2 neutrons. What does losing those do to the top number?', do:'Press <b>α Alpha</b>.', glow:key('alpha'), test:did('alpha'),
-        ok:'An alpha particle is 2 protons and 2 neutrons, so the mass number falls by 4 and the atomic number by 2. Radium (88) becomes radon (86): a new element.'},
+      {pred:{q:'Radium-226 gives out an alpha particle. What happens to its mass number?', o:['It decreases by 4', 'It decreases by 2', 'It stays the same'], c:0, w:{1:"An alpha particle is 2 protons and 2 neutrons: 4 particles, so the mass number decreases by 4, not 2. It is the atomic number that falls by 2.", 2:"The nucleus loses an alpha particle (2 protons and 2 neutrons), so the mass number must decrease."}}, setup:lab(2), hint:'An alpha particle is 2 protons and 2 neutrons. What does losing those do to the top number?', do:'Press <b>α Alpha</b>.', glow:key('alpha'), test:did('alpha'),
+        ok:'An alpha particle is 2 protons and 2 neutrons, so the mass number decreases by 4 and the atomic number by 2. Radium (88) becomes radon (86): a new element.'},
       /* v21 (items 293, 278) */
       {setup:lab(2), pred:{tag:'Question', q:'Is an alpha particle a helium <b>atom</b>?', o:['No: it is a helium nucleus, with no electrons', 'Yes: it is a helium atom, with two electrons', 'No: it is a helium ion, with one electron'], c:0, w:{1:"A common mistake. A helium atom has 2 electrons around its nucleus. An alpha particle has no electrons: it is just the nucleus.", 2:"An alpha particle has no electrons at all. Its charge is +2."}},
         hint:'An alpha particle has a charge of +2. Would a whole atom have a charge?', title:'A helium nucleus',
         ok:'An alpha particle is a <b>helium nucleus</b>: 2 protons and 2 neutrons, with no electrons. That is why it has a charge of +2.'},
-      {pred:{q:'Carbon-14 gives out a beta particle. What happens to its atomic number?', o:['It goes up by 1', 'It goes down by 1', 'It stays the same'], c:0, w:{1:"In beta decay a neutron turns into a proton, so there is one more proton, not one fewer.", 2:"A neutron turns into a proton, so the atomic number changes, even though the mass number stays the same."}}, setup:lab(5), hint:'In beta decay a neutron changes into a proton. Which number counts protons?', do:'Press <b>β Beta</b>.', glow:key('beta'), test:did('beta'),
+      {pred:{q:'Carbon-14 gives out a beta particle. What happens to its atomic number?', o:['It increases by 1', 'It decreases by 1', 'It stays the same'], c:0, w:{1:"In beta decay a neutron turns into a proton, so there is one more proton, not one fewer.", 2:"A neutron turns into a proton, so the atomic number changes, even though the mass number stays the same."}}, setup:lab(5), hint:'In beta decay a neutron changes into a proton. Which number counts protons?', do:'Press <b>β Beta</b>.', glow:key('beta'), test:did('beta'),
         ok:'A neutron turns into a proton and a fast electron, which shoots out. Neutrons 8 → 7, protons 6 → 7: carbon becomes <b>nitrogen</b>. The mass number stays 14 (7 + 7). The beta particle is ⁰₋₁β: 0 because an electron is very light, −1 for its charge. Bottom numbers: 6 = 7 + (−1).'},
       /* v21 (items 294, 277) */
-      {setup:lab(5), pred:{tag:'Question', q:'Where did the beta particle come from?', o:['A neutron in the nucleus turned into a proton and an electron', 'An electron from the outer shell was thrown out', 'A proton in the nucleus turned into a neutron and an electron'], c:0, w:{1:"A common mistake. The electron shells did not change: look at them in the lab. The beta electron is made in the nucleus, when a neutron turns into a proton.", 2:"The number of protons went up by 1, not down. It is a neutron that turns into a proton."}},
+      {setup:lab(5), pred:{tag:'Question', q:'Where did the beta particle come from?', o:['A neutron in the nucleus turned into a proton and an electron', 'An electron from the outer shell was thrown out', 'A proton in the nucleus turned into a neutron and an electron'], c:0, w:{1:"A common mistake. The electron shells did not change: look at them in the lab. The beta electron is made in the nucleus, when a neutron turns into a proton.", 2:"The number of protons increased by 1. It is a neutron that turns into a proton."}},
         hint:'Look at the electron shells. Did they change?', do:'Press <b>β Beta</b> and watch the electron shells.', glow:key('beta'), test:did('beta'), title:'Beta comes from the nucleus',
         ok:'The beta particle comes from the <b>nucleus</b>: a neutron turns into a proton and an electron, and the electron shoots out. The electron shells do not change.'},
-      {pred:{q:'Technetium-99m gives out a gamma ray. What changes in the nucleus?', o:['Only its energy', 'Its mass number goes down', 'Its atomic number goes up'], c:0, w:{1:"Gamma is a wave, with no protons or neutrons, so the mass number can’t change.", 2:"Gamma has no charge and no particles, so the atomic number doesn’t change."}}, setup:lab(10), hint:'A gamma ray is a wave, not a particle with mass. Does anything leave the nucleus?', do:'Press <b>γ Gamma</b>.', glow:key('gamma'), test:did('gamma'),
+      {pred:{q:'Technetium-99m gives out a gamma ray. What changes in the nucleus?', o:['Only its energy', 'Its mass number decreases', 'Its atomic number increases'], c:0, w:{1:"Gamma is a wave, with no protons or neutrons, so the mass number can’t change.", 2:"Gamma has no charge and no particles, so the atomic number doesn’t change."}}, setup:lab(10), hint:'A gamma ray is a wave, not a particle with mass. Does anything leave the nucleus?', do:'Press <b>γ Gamma</b>.', glow:key('gamma'), test:did('gamma'),
         ok:'A gamma ray is an electromagnetic wave with no mass and no charge. The nucleus keeps all its protons and neutrons. It just loses some energy.'},
-      {pred:{q:'Helium-5 gives out a neutron. What happens to the numbers?', o:['Mass −1, atomic the same', 'Mass the same, atomic −1', 'Both go down by 1'], c:0, w:{1:"A neutron has no charge, so the atomic number (protons) stays the same. Only the mass number falls.", 2:"Losing a neutron doesn’t change the number of protons, so the atomic number stays the same."}}, setup:lab(11), hint:'A neutron has mass number 1 and no charge.', do:'Press <b>n Neutron</b>.', glow:key('neutron'), test:did('neutron'),
-        ok:'A neutron has mass number 1 and no charge. So the mass number falls by 1 and the element stays the same.'},
+      {pred:{q:'Helium-5 gives out a neutron. What happens to the numbers?', o:['Mass −1, atomic the same', 'Mass the same, atomic −1', 'Both decrease by 1'], c:0, w:{1:"A neutron has no charge, so the atomic number (protons) stays the same. Only the mass number decreases.", 2:"Losing a neutron doesn’t change the number of protons, so the atomic number stays the same."}}, setup:lab(11), hint:'A neutron has mass number 1 and no charge.', do:'Press <b>n Neutron</b>.', glow:key('neutron'), test:did('neutron'),
+        ok:'A neutron has mass number 1 and no charge. So the mass number decreases by 1 and the element stays the same.'},
       /* v21 (item 272): practice matching */
       {setup:lab(2), tag:'Your turn', q:'Match each decay to what happens to the nucleus.', dd:ddMatch([['Alpha', 'Mass number −4, atomic number −2'], ['Beta', 'Mass number the same, atomic number +1'], ['Gamma', 'No change to either number'], ['Neutron', 'Mass number −1, atomic number the same']], ['Mass number −4, atomic number +2'], ['Decay', 'What happens']),
         ok:'Alpha takes away 2 protons and 2 neutrons. In beta, a neutron becomes a proton. Gamma is only energy. A neutron takes one neutron away.'},
@@ -4874,7 +4960,7 @@ SIMS.push({
         ok:`${nh(238, 92, 'U')} → ${nh(234, 90, 'Th')} → ${nh(234, 91, 'Pa')}. ${workHTML('After alpha = 92 − 2 = 90|After beta = 90 + 1 = 91')}Each decay makes a new element, and the new nucleus can be unstable too.`},
       {setup:lab(0), glow:null, do:`Uranium-238 keeps decaying until it becomes stable lead-206: ${nh(238, 92, 'U')} → … → ${nh(206, 82, 'Pb')}. How many <b>alpha</b> decays are there?`, title:'8 alpha decays',
         hint:'Only alpha decay changes the mass number. Each alpha takes away 4. How much does the mass number fall?',
-        num:{label:'Alpha decays', unit:'', check:v => v === 8 ? true : v === 32 ? 'That is how much the mass number falls. Each alpha takes away 4.' : 'Not quite. (238 − 206) ÷ 4.'},
+        num:{label:'Alpha decays', unit:'', check:v => v === 8 ? true : v === 32 ? 'That is how much the mass number decreases. Each alpha takes away 4.' : 'Not quite. (238 − 206) ÷ 4.'},
         ok:`Each alpha takes 4 from the mass number.${workHTML('Fall in mass number = 238 − 206 = 32|Alpha decays = 32 ÷ 4 = 8')}Beta and gamma do not change the mass number.`},
       {setup:lab(0), glow:null, do:`Same chain: ${nh(238, 92, 'U')} → … → ${nh(206, 82, 'Pb')}, with 8 alpha decays. How many <b>beta</b> decays are there?`, title:'6 beta decays',
         hint:'8 alphas take away 8 × 2 = 16 protons. 92 − 16 = 76. Lead has 82. Each beta adds 1 proton.',
@@ -4914,7 +5000,7 @@ SIMS.push({
       () => ({kind:'board', q:'An alpha particle leaves a nucleus. How many neutrons does the nucleus lose?', a:{type:'num', v:2, tol:0, label:'Neutrons lost'},
         fig:() => { const r = boardBg('Thinking question'); decayScene(r.x + r.w*(narrow() ? .3 : .38), r.y + r.h/2 - 10, r.h*(narrow() ? .24 : .36), [226,88], 'alpha', 1, {short:true, ex:r.x + r.w*.78, right:r.x + r.w - 10, maxY:r.y + r.h - 14}); }, why:'An alpha particle is 2 protons and 2 neutrons, so the nucleus loses 2 neutrons.', hint:'What is an alpha particle made of?'}),
       () => ({kind:'board', q:'What happens inside the nucleus in beta decay?', a:mcq(['A neutron turns into a proton and an electron', 'A proton turns into a neutron and an electron', 'Two protons and two neutrons leave together', 'An electron from the outer shell is thrown out']),
-        fig:() => { const r = boardBg('Thinking question'); decayScene(r.x + r.w*.38, r.y + r.h/2 - 10, r.h*.36, [14,6], 'beta', .5, {ex:r.x + r.w*.78, maxY:r.y + r.h - 14}); }, why:'A neutron turns into a proton (which stays) and an electron (which leaves as the beta particle). The beta particle comes from the nucleus, not from the electron shells.', hint:'The atomic number goes up by 1 in beta decay.'}),
+        fig:() => { const r = boardBg('Thinking question'); decayScene(r.x + r.w*.38, r.y + r.h/2 - 10, r.h*.36, [14,6], 'beta', .5, {ex:r.x + r.w*.78, maxY:r.y + r.h - 14}); }, why:'A neutron turns into a proton (which stays) and an electron (which leaves as the beta particle). The beta particle comes from the nucleus, not from the electron shells.', hint:'The atomic number increases by 1 in beta decay.'}),
       () => { /* v26 (item 368, review R10): only decays that really happen (the uranium-238 and thorium-232 series) */
         const [A, Z, steps] = pick([[238, 92, ['alpha','beta']], [238, 92, ['alpha','beta','beta']], [232, 90, ['alpha','beta']], [232, 90, ['alpha','beta','beta']], [226, 88, ['alpha','alpha']], [226, 88, ['alpha','alpha','alpha']], [234, 90, ['beta','beta']], [234, 90, ['beta','beta','alpha']]]); let a = A, z = Z; for(const s of steps) [a, z] = daughter(s, a, z);
         const said = steps.map(s => RAD[s].name.toLowerCase()).join(', then ');
@@ -4923,7 +5009,7 @@ SIMS.push({
           why:`${steps.reduce((o,s) => { const [pa,pz] = o.cur, [na,nz] = daughter(s, pa, pz); o.txt.push(`${RAD[s].sym}: ${na}, ${nz}`); o.cur = [na,nz]; return o; }, {cur:[A,Z], txt:[]}).txt.join(' → ')}. It is ${nname(a,z)}.`, hint:'Work it out one decay at a time.'}; },
       () => { const v = pick([{A:238, Z:92, a:206, z:82, na:8, nb:6}, {A:232, Z:90, a:208, z:82, na:6, nb:4}, {A:235, Z:92, a:207, z:82, na:7, nb:4}]);
         return {kind:'board', q:`${nname(v.A, v.Z)} decays in a chain of alpha and beta decays until it becomes ${nname(v.a, v.z)}. How many alpha and how many beta decays?`, sub:'Hint: only alpha changes the mass number.',
-          a:{type:'nums', f:[{label:'Alpha', v:v.na}, {label:'Beta', v:v.nb}]}, fig:Q('A decay chain', [nTerm(v.A, v.Z), '→ → →', nTerm(v.a, v.z)], [`Mass number falls by ${v.A} − ${v.a} = ${v.A - v.a}`, ...(narrow() ? ['Each alpha: mass −4, atomic −2', 'Each beta: atomic +1'] : ['Each alpha: mass −4, atomic −2. Each beta: atomic +1'])]),
+          a:{type:'nums', f:[{label:'Alpha', v:v.na}, {label:'Beta', v:v.nb}]}, fig:Q('A decay chain', [nTerm(v.A, v.Z), '→ → →', nTerm(v.a, v.z)], [`Mass number decreases by ${v.A} − ${v.a} = ${v.A - v.a}`, ...(narrow() ? ['Each alpha: mass −4, atomic −2', 'Each beta: atomic +1'] : ['Each alpha: mass −4, atomic −2. Each beta: atomic +1'])]),
           why:`${v.A - v.a} ÷ 4 = ${v.na} alpha decays. They lower the atomic number by ${v.na*2} to ${v.Z - v.na*2}. Lead is ${v.z}, so ${v.nb} beta decays each add 1.`, hint:'Find the alpha decays first from the mass number.'}; },
       () => { const type = pick(['alpha','beta']), [A,Z] = pickParent(type), [dA,dZ] = daughter(type, A, Z), names = [dZ, Z, type === 'alpha' ? Z + 2 : Z - 1, type === 'alpha' ? Z - 1 : Z + 2].map(z => ELEM[z][1]);
         return {kind:'board', q:`${nname(A,Z)} decays by ${RAD[type].name.toLowerCase()} emission. Which element does it become?`, sub:'Use the atomic numbers on the board.', a:mcq(names),
@@ -4970,7 +5056,7 @@ SIMS.push({
         return {kind:'board', q:`${nname(A, Z)} gives out ${nm(o[0])}, then the new nucleus gives out ${nm(o[1])}. What are the mass number and atomic number at the end?`, a:{type:'nums', f:[{label:'Mass number', v:a2}, {label:'Atomic number', v:z2}]},
           fig:() => { const r = boardBg('Two decays in a row'); figChain(r, A, Z, o); }, why:`After ${o[0]}: ${a1}, ${z1}. After ${o[1]}: ${a2}, ${z2}.`, hint:'Do one decay at a time. Alpha: −4, −2. Beta: same, +1.'}; },
       () => { const [A, Z, A2, Z2, na, nb] = pick([[238, 92, 206, 82, 8, 6], [232, 90, 208, 82, 6, 4], [235, 92, 207, 82, 7, 4], [226, 88, 206, 82, 5, 4]]);
-        return {kind:'board', q:`${nname(A, Z)} decays in a chain to ${nname(A2, Z2)}. How many <b>alpha</b> decays are there?`, a:{type:'num', v:na, tol:0, label:'Alpha decays'}, fig:Q('A decay chain', [nTerm(A, Z), '→ … →', nTerm(A2, Z2)], [`Mass number falls by ${A - A2}`]), why:`(${A} − ${A2}) ÷ 4 = ${na}. Only alpha changes the mass number.`, hint:'Each alpha takes 4 off the mass number.'}; },
+        return {kind:'board', q:`${nname(A, Z)} decays in a chain to ${nname(A2, Z2)}. How many <b>alpha</b> decays are there?`, a:{type:'num', v:na, tol:0, label:'Alpha decays'}, fig:Q('A decay chain', [nTerm(A, Z), '→ … →', nTerm(A2, Z2)], [`Mass number decreases by ${A - A2}`]), why:`(${A} − ${A2}) ÷ 4 = ${na}. Only alpha changes the mass number.`, hint:'Each alpha takes 4 off the mass number.'}; },
       () => { const [A, Z, A2, Z2, na, nb] = pick([[238, 92, 206, 82, 8, 6], [232, 90, 208, 82, 6, 4], [235, 92, 207, 82, 7, 4], [226, 88, 206, 82, 5, 4]]);
         return {kind:'board', q:`${nname(A, Z)} decays in a chain to ${nname(A2, Z2)}, with ${na} alpha decays. How many <b>beta</b> decays are there?`, a:{type:'num', v:nb, tol:0, label:'Beta decays'}, fig:Q('A decay chain', [nTerm(A, Z), '→ … →', nTerm(A2, Z2)], [`${na} alpha decays take away ${na*2} protons`]), why:`${Z} − ${na*2} = ${Z - na*2}. To reach ${Z2} you need ${nb} beta decays.`, hint:'Work out the protons after the alphas, then count up to the end.'}; },
       /* v21: items 272, 278, 308 */
@@ -5004,9 +5090,9 @@ S.learnStepsEasy = function(){
           'Beta: top <b>the same</b>, bottom <b>+1</b>. 90 stays 90, and 38 → 39: yttrium-90.')],
       11:[exStep('A decay chain', 'Thorium-232 (90 protons) decays in a chain to lead-208 (82 protons).<br><b>Alphas:</b> only alpha changes the top number. 232 − 208 = 24. Each alpha takes 4, so 24 ÷ 4 = <b>6 alphas</b>.<br><b>Betas:</b> 6 alphas take away 6 × 2 = 12 protons: 90 − 12 = 78. Lead has 82, so 82 − 78 = <b>4 betas</b>.')]},
     add:{
-      0:[['It goes down by 1', 'An alpha particle is 4 nucleons (2 protons + 2 neutrons), not 1.']],
+      0:[['It decreases by 1', 'An alpha particle is 4 nucleons (2 protons + 2 neutrons), not 1.']],
       1:[['No: it is two protons, with no neutrons', 'It has 2 neutrons as well as the 2 protons: 4 particles, so its mass number is 4.']],
-      2:[['It goes down by 4', 'That is what alpha does to the top number. Beta adds 1 proton.']],
+      2:[['It decreases by 4', 'That is what alpha does to the top number. Beta adds 1 proton.']],
       3:[['The nucleus had an electron stored inside it', 'A nucleus has no electrons in it. The electron is made when a neutron changes.']],
       4:[['It becomes a new element', 'Only energy leaves, so the protons stay the same: the same element.']],
       5:[['Mass −4, atomic −2', 'That is alpha. A neutron has a mass number of 1 and no charge.']],
@@ -5019,7 +5105,7 @@ S.checkGenEasy = function(){
   const AL = 'Alpha: top −4, bottom −2.', BE = 'Beta: top the same, bottom +1.', std = stdTemplates(this), T = easyUse(std, [
     [0, 1, AL], [1, 1, AL], [2, 2, BE], [3, 2, BE], [4, 1, 'Gamma: no change to either number. A neutron: top −1, bottom the same.'],
     [6, 2, 'The top numbers add up to the same on both sides.'], [7, 2, 'The bottom numbers add up to the same on both sides.'], [8, 2, 'Balance the top numbers, then the bottom numbers.'],
-    [10, 1, 'What is an alpha particle made of?'], [12, 3, 'Do one decay at a time. Alpha: top −4, bottom −2. Beta: top the same, bottom +1.'], [13, 3, 'Alphas first: the top number falls by 4 each time. Then betas fix the protons.'],
+    [10, 1, 'What is an alpha particle made of?'], [12, 3, 'Do one decay at a time. Alpha: top −4, bottom −2. Beta: top the same, bottom +1.'], [13, 3, 'Alphas first: the top number decreases by 4 each time. Then betas fix the protons.'],
     [16, 3, 'Each alpha takes 4 off the top number. Then use beta to add protons back.'], [17, 2, 'In beta decay a neutron turns into a proton. Neutrons = top − bottom.'],
     [18, 1, ''], [19, 1, ''], [26, 1, 'The heaviest, most charged one makes the most ions.'],
     [30, 3, 'Find how much the top number falls. Each alpha takes 4 off it.'], [31, 3, 'Each alpha takes 2 off the bottom number. Each beta adds 1 back.'],
@@ -5032,10 +5118,10 @@ S.checkGenEasy = function(){
     PL(2, () => { const [nm, A, Z] = pick([['Uranium-238', 238, 92], ['Radon-222', 222, 86], ['Americium-241', 241, 95]]);
       /* v30 (item 471): drag the change, not the answer to a written-out sum */
       return gqE('Drag the change into each box.', null, ddWord([`${nm} gives out an alpha particle. The top number changes by `, {ans:['−4'], show:'−4'}, ` and the bottom number changes by `, {ans:['−2'], show:'−2'}, '.'], ['−1', '0', '+1']),
-        `An alpha particle is 2 protons + 2 neutrons, so the top number goes down by 4 and the bottom number by 2: ${nm} becomes ${A - 4} over ${Z - 2}.`, AL, null, () => boardBg('Alpha decay')); }),
+        `An alpha particle is 2 protons + 2 neutrons, so the top number decreases by 4 and the bottom number decreases by 2: ${nm} becomes ${A - 4} over ${Z - 2}.`, AL, null, () => boardBg('Alpha decay')); }),
     PL(2, () => { const [nm, A, Z] = pick([['Carbon-14', 14, 6], ['Cobalt-60', 60, 27], ['Iodine-131', 131, 53]]);
       return gqE('Drag the change into each box.', null, ddWord([`${nm} gives out a beta particle. The top number changes by `, {ans:['0'], show:'0'}, ` and the bottom number changes by `, {ans:['+1'], show:'+1'}, '.'], ['−4', '−2', '−1']),
-        `A neutron turns into a proton, so the top number stays the same and the bottom number goes up by 1: ${nm} becomes ${A} over ${Z + 1}.`, BE, null, () => boardBg('Beta decay')); }),
+        `A neutron turns into a proton, so the top number stays the same and the bottom number increases by 1: ${nm} becomes ${A} over ${Z + 1}.`, BE, null, () => boardBg('Beta decay')); }),
     PL(1, () => { const i = pick([0, 2, 3]), [A, Z] = LAB_START[i];
       return {kind:'sim', q:`Start with ${nname(A, Z)}. Make it decay by <b>alpha</b> emission. What is the new mass number?`, sub:'Watch the top number on the card.', setup:s => s.cfg({sub:'lab', start:i}),
         a:{type:'num', v:A - 4, tol:0, label:'Mass number', wv:{[A - 2]:'That is 2 less. An alpha takes away 4 nucleons.', [A]:'The mass number does change in alpha decay.'}}, why:` ${A} − 4 = ${A - 4}.`, hint:AL}; }),
@@ -5047,8 +5133,8 @@ S.checkGenEasy = function(){
       ['No: it is a helium ion, with one electron', 'An alpha particle has no electrons at all. Its charge is +2.'], ['No: it is two protons, with no neutrons', 'It has 2 neutrons as well as 2 protons.']]),
       'An alpha particle is a helium nucleus: 2 protons and 2 neutrons, with no electrons.', 'What is its charge?', null, () => { const r = boardBg('An alpha particle'); figEmit(r, 'alpha'); })),
     PL(3, () => gqE('Where does the electron in beta decay come from?', null, mcqW([['A neutron in the nucleus changes into a proton and an electron'], ['An electron from the outer shell is thrown out', 'The shells don’t change. It comes from the nucleus.'],
-      ['A proton in the nucleus changes into a neutron and an electron', 'The bottom number goes up by 1, so it is a neutron that changes into a proton.'], ['It was stored inside the nucleus', 'A nucleus has no electrons in it. The electron is made when a neutron changes.']]),
-      'A neutron changes into a proton and an electron. The electron leaves the nucleus fast: the beta particle.', 'Which number goes up by 1?', null, () => { const r = boardBg('Beta decay'); decayScene(r.x + r.w*.38, r.y + r.h/2 - 10, r.h*.36, [14,6], 'beta', .5, {ex:r.x + r.w*.78, maxY:r.y + r.h - 14}); })));
+      ['A proton in the nucleus changes into a neutron and an electron', 'The bottom number increases by 1, so it is a neutron that changes into a proton.'], ['It was stored inside the nucleus', 'A nucleus has no electrons in it. The electron is made when a neutron changes.']]),
+      'A neutron changes into a proton and an electron. The electron leaves the nucleus fast: the beta particle.', 'Which number increases by 1?', null, () => { const r = boardBg('Beta decay'); decayScene(r.x + r.w*.38, r.y + r.h/2 - 10, r.h*.36, [14,6], 'beta', .5, {ex:r.x + r.w*.78, maxY:r.y + r.h - 14}); })));
   return easySet(T, 3); };
 }
 /* ===================== 4. Penetration and background (v3): spray, movable GM tube, measuring tasks ===================== */
@@ -5136,8 +5222,8 @@ SIMS.push({
     let tiles = tilesHTML('src', this.srcKeys().map(so), this.src, this.srcKeys().length >= 5 ? 'five' : '');
     if(false) tiles = tiles.replace(/<\/div>$/, `<button class="tile" data-act="mys" aria-pressed="${this.src === 'X'}" title="Mystery sources">?</button></div>`);
     /* v22 (items 312, 315, John): one box: Source, Absorber, then Detector. The mystery controls are a card in the lab; every count is 1 minute */
-    let a = `<div class="oh">Source <b class="srcname">${sname}</b></div>${tiles}${this.noAbs ? '' : '<div class="oh">Absorber</div>'}${this.noAbs ? '' : tilesHTML('abs', Object.keys(ABS).map(k => ({v:k, label:k === 'al' && W < 1100 ? 'Al' : ABS[k].short||ABS[k].label, title:ABS[k].label})), this.abs, 'four')}`;
-    if(app.mode !== 'check' && this.noAbs) a += `<div class="oh">Detector</div><div class="tiles"><button class="tile" data-act="det:gm" aria-pressed="${!this.film}">GM tube</button><button class="tile" data-act="det:film" aria-pressed="${this.film}">Film</button></div>`;
+    let a = `<div class="oh">Source <b class="srcname">${sname}</b></div>${tiles}${this.noAbs ? '' : '<div class="oh">Absorber</div>'}${this.noAbs ? '' : tilesHTML('abs', Object.keys(ABS).map(k => ({v:k, label:k === 'al' && W < 760 ? 'Al' : ABS[k].short||ABS[k].label, title:ABS[k].label})), this.abs, 'four')}`;
+    if(app.mode !== 'check') a += `<div class="oh">Detector</div><div class="tiles"><button class="tile" data-act="det:gm" aria-pressed="${!this.film}">GM tube</button><button class="tile" data-act="det:film" aria-pressed="${this.film}">Film</button></div>`;
     const b = '';
     return {a, b}; },
   /* v18 (item 178): a console of three boxes under the bench: source and absorber | count time and detector | results */
@@ -5244,7 +5330,7 @@ SIMS.push({
       renderPlay(); renderTools(); renderControls(); blip(880,.18,.05);
       learnPop(this.src === 'none' ? 'bgdone' : 'srcdone', 'Count finished', this.src === 'none' ? 'That was the background count' : 'Take away the background',
         this.src === 'none' ? `With no source, the counter still counted ${this.count} in ${this.dur} s. This is background radiation. It is all around us, all the time. Measure it a few times and take the mean.`
-          : `The counter also picks up background radiation. Corrected count rate = count rate − background count rate. Open Results to see the corrected rate.`); }
+          : `The counter also picks up background radiation. Corrected = count rate − background. Open Results to see the corrected rate.`); }
   },
   /* v22 (items 317, 319): John's bench drawing (72) sets where the source clamp and absorber holder are; the counter (70) is smaller */
   geo(){ if(narrow()){ const bench = H - 34, s = Math.max(.27, W/2170), sx = 390*s + 10, face = sx + 14, ppc = (W - 148 - face)/DMAX; return {bench, y:bench - 10 - Math.round(226*s), sx, face, ppc, tx:face + this.d*ppc, ax:513*s, cx:W/2, cw:150, s, cb:bench - 164}; }
@@ -5287,7 +5373,7 @@ SIMS.push({
     ctx.fillStyle = '#e9dfb8'; rr(rx0 - 6, G.bench + 6, rx1 - rx0 + 36, 22, 3); ctx.fill();
     ctx.strokeStyle = '#3a3a3a'; ctx.lineWidth = 1; ctx.beginPath(); for(let c=0;c<=DMAX;c++){ const xx = rx0 + c*G.ppc; ctx.moveTo(xx+.5, G.bench + 6); ctx.lineTo(xx+.5, G.bench + 6 + (c%5 ? 6 : 10)); } ctx.stroke();
     for(let c=0;c<=DMAX;c+=(G.ppc < 22 ? 5 : 1)) txt(String(c), rx0 + c*G.ppc, G.bench + 22, {size:9.5, w:700, color:'#3a3a3a', align:'center'});
-    txt('cm', rx1 + 18, G.bench + 22, {size:10, w:700, color:'#3a3a3a', align:'center'});
+    txt('cm', rx1 + 20, G.bench + 17, {size:10, min:12, w:700, color:'#3a3a3a', align:'center'});
     ctx.fillStyle = C.yellow; ctx.beginPath(); ctx.moveTo(G.tx, G.bench + 6); ctx.lineTo(G.tx - 6, G.bench - 2); ctx.lineTo(G.tx + 6, G.bench - 2); ctx.fill();
     // absorber (v22: drawn behind the source, so a sheet close to it sits just in front of its mouth)
     const ax = G.ax;
@@ -5327,9 +5413,9 @@ SIMS.push({
     ctx.strokeStyle = C.verm; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(dx, dy); ctx.lineTo(dx+Math.cos(an)*(dr-6), dy+Math.sin(an)*(dr-6)); ctx.stroke(); dot(dx, dy, 3.5, '#333');
     /* v17: the count rate shows above the counter when the count ends (it used to be in the side panel) */
     /* v18 (item 178): no distance slider: the distance sits over the tube, which you drag */
-    const lx = Math.max(G.tx + 48, !narrow() && this.chartHTML() ? 16 + Math.max(284, Math.min(330, Math.round(W*.36))) + 46 : 0); /* beside the chart, never under it */ pill(`↔  ${this.d} cm`, lx, G.y - 40, {align:'center', size:13, w:800, border:C.sky});
+    const chB = document.querySelector('#ovctl [data-box="chart"]'), chLow = !narrow() && !!this.chartHTML() && (!chB || 12 + chB.offsetHeight > G.y - 84), lx = Math.max(G.tx + 48, chLow ? 16 + Math.max(284, Math.min(330, Math.round(W*.36))) + 46 : 0); /* beside the chart, never under it */ pill(`↔  ${this.d} cm`, lx, G.y - 40, {align:'center', size:13, w:800, border:C.sky});
     /* v21 (item 298): when absorbers are compared, the distance and the thickness stay the same */
-    if(this.abs !== 'none' && app.mode !== 'check'){ padlock(lx + tw(`↔  ${this.d} cm`, 13, 800)/2 + 22, G.y - 40); if(narrow() || !this.chartHTML()){ pill('Thickness fixed', G.ax, G.y - 68, {align:'center', size:12, w:800}); padlock(G.ax + tw('Thickness fixed', 12, 800)/2 + 20, G.y - 68); } }
+    if(this.abs !== 'none' && app.mode !== 'check'){ padlock(lx + tw(`↔  ${this.d} cm`, 13, 800)/2 + 22, G.y - 40); if(!chLow){ pill('Thickness fixed', G.ax, G.y - 68, {align:'center', size:12, w:800}); padlock(G.ax + tw('Thickness fixed', 12, 800)/2 + 20, G.y - 68); } }
     /* v21 (item 303): the parts are named once, then the names fade */
     if(this.tagWant && app.mode === 'learn' && lrn() && lrn().ph === 'do'){ this.tagWant = false; this.tagT = performance.now(); }
     if(this.tagT != null){ const a = clamp(1 - (performance.now() - this.tagT - 5000)/1500, 0, 1); if(a <= 0) this.tagT = null; else { ctx.save(); ctx.globalAlpha = a;
@@ -5438,7 +5524,7 @@ SIMS.push({
     else p = {alpha:'Alpha is stopped by a sheet of paper, or about 5 cm of air. It is the most ionising, so it gives up its energy quickly.', beta:'Beta goes through paper but is stopped by a few mm of aluminium.', gamma:'Gamma goes through paper and aluminium. Thick lead cuts it down a lot, but never to zero. It is the least ionising.'}[mix[0]];
     return `<h3>Penetration and background</h3><p>${p}</p>
       <div class="def"><b>Ionising radiation</b> knocks electrons off atoms. Alpha is the most ionising and least penetrating. Gamma is the opposite.</div>
-      <div class="def"><b>Corrected count rate</b> = count rate − background count rate.</div>`; },
+      <div class="def"><span class="eqln"><b>Corrected count rate</b> = count rate − background</span>.</div>`; },
   /* v11 (item 98): rows the lab measures for the student, shown filling a results table in the middle */
   autoRow(src, abs){ const o = [this.src, this.abs, this.d, this.tong]; this.src = src; this.abs = abs; this.d = 3; this.tong = null;
     const r = this.rateNow(); let n = src === 'none' ? Math.max(0, Math.round(r + Math.sqrt(r)*rand(-1.2, 1.2))) : Math.round(r);
@@ -5504,7 +5590,7 @@ SIMS.push({
         ok:'58 does not fit the others, so it is an <b>anomaly</b> and is left out.' + workHTML('Mean = (21 + 23 + 22) ÷ 3 = 22 counts/min') + 'Always look for an anomaly before you take a mean.'},
       {setup:s => s.cfg({src:'none', d:3}), hint:'Choose Source P, absorber None, then start a count.', do:'Choose <b>Source P</b> with <b>no absorber</b>. Start a count.', ...count('P', 'none'), title:'Source P counted',
         ok:(s, L) => `Source P gave ${fmt(last(s, L, 'P', 'none').rate)} counts/min. Some of those counts are background.`},
-      {setup:s => { s.hiNums = true; s.corrDone = false; }, glow:'[data-box="res"]', look:'res', hint:'Corrected count rate = count rate − mean background.', do:'Work out the <b>corrected count rate</b> for Source P. The two numbers you need are marked in Results.', num:{label:'Corrected', unit:'counts/min', check:(v, s, L) => { const r = last(s, L, 'P', 'none').rate, b = bgm(s, L), ok = r - b; if(Math.abs(v - ok) <= .051){ s.corrDone = true; store('corr', 1); return true; } return Math.abs(v - ok) <= Math.max(3, ok*.03) ? `Nearly. Use the mean background: ${fmt(r)} − ${fmtM(b)}.` : Math.abs(v - r) < 2 ? 'That is the count rate. Now take away the background.' : Math.abs(v + ok) < 3 ? 'Take the background away from the count rate, not the other way round.' : `Use the numbers: ${fmt(r)} − ${fmtM(b)}.`; }},
+      {setup:s => { s.hiNums = true; s.corrDone = false; }, glow:'[data-box="res"]', look:'res', hint:'Corrected = count rate − mean background.', do:'Work out the <b>corrected count rate</b> for Source P. The two numbers you need are marked in Results.', num:{label:'Corrected', unit:'counts/min', check:(v, s, L) => { const r = last(s, L, 'P', 'none').rate, b = bgm(s, L), ok = r - b; if(Math.abs(v - ok) <= .051){ s.corrDone = true; store('corr', 1); return true; } return Math.abs(v - ok) <= Math.max(3, ok*.03) ? `Nearly. Use the mean background: ${fmt(r)} − ${fmtM(b)}.` : Math.abs(v - r) < 2 ? 'That is the count rate. Now take away the background.' : Math.abs(v + ok) < 3 ? 'Take the background away from the count rate, not the other way round.' : `Use the numbers: ${fmt(r)} − ${fmtM(b)}.`; }},
         title:'Corrected count rate', ok:'The corrected count rate is the radiation from the source alone. From now on, Results shows it for you, in blue.'},
       /* v19 (item 185): the lab only counts the known sources with no absorber; you test the absorbers */
       {setup:(s, L) => { L.filled = false; s.chartOn = true; s.fillTable([['alpha','none'], ['beta','none'], ['gamma','none']], L.base, () => { L.filled = true; }, r => !!RAD[r.src]); },
@@ -5581,7 +5667,7 @@ SIMS.push({
             const m = b.reduce((a, r) => a + r.rate, 0)/b.length; if(Math.abs(v - m) <= .51){ s.bgChk = true; return true; } return false ? '' : `Add up the ${b.length} background count rates, then divide by ${b.length}.`; }}, why:' Decay is random, so one count is not enough. The mean of 3 counts is a better value.'},
         {kind:'sim', keep:true, q:`Task 2 of 3: measure the count rate of Source X with no absorber, ${dist} cm away.`, setup:s => { s.qBase = s.results.length; },
           a:{type:'goal', test:s => sinceRows(s, r => r.src === src && r.abs === 'none' && r.d === dist).length > 0, prog:s => `Set: Source X, absorber None, distance ${dist} cm. Then do a count.`}, why:' This count includes the background as well as the source.'},
-        {kind:'sim', keep:true, onlyCounts:s => { const R = s.results.slice(s.group); return R.some(r => r.src === 'none') && R.some(r => r.src === src && r.abs === 'none' && r.d === dist); }, hi:['bg', 'none'], q:'Task 3 of 3: work out the corrected count rate of Source X.', sub:'Corrected count rate = count rate − background count rate. Use your own results.', setup:s => {},
+        {kind:'sim', keep:true, onlyCounts:s => { const R = s.results.slice(s.group); return R.some(r => r.src === 'none') && R.some(r => r.src === src && r.abs === 'none' && r.d === dist); }, hi:['bg', 'none'], q:'Task 3 of 3: work out the corrected count rate of Source X.', sub:'Corrected = count rate − background. Use your own results.', setup:s => {},
           a:{type:'own', label:'Corrected', unit:'counts/min', check:(v, s) => { const rows = s.results.slice(s.group).filter(r => r.src === src && r.abs === 'none' && r.d === dist), bgr = s.results.slice(s.group).filter(r => r.src === 'none');
             /* v26 (item 374, review R16): say exactly what is missing */ if(!bgr.length) return {first:'You need a background first: choose Source: None and do 3 counts.'}; if(!rows.length) return {first:`You need a count for Source X first: absorber None, ${dist} cm.`}; const bg = bgr.reduce((a,r) => a + r.rate, 0)/bgr.length, rate = rows[rows.length-1].rate, ok = rate - bg;
             return Math.abs(v - ok) <= .051 ? true : Math.abs(v - ok) <= Math.max(3, Math.abs(ok)*.03) ? `Nearly. Use the mean background: ${fmt(rate)} − ${fmtM(bg)}.` : Math.abs(v - rate) < 2 ? 'That is the count rate. Now take away the background.' : `Use your numbers: ${fmt(rate)} − ${fmtM(bg)}.`; }},
@@ -5606,7 +5692,7 @@ SIMS.push({
         {kind:'board', q:'Which absorber first brings <b>Source S</b> down to the background count rate?', a:mcq([st ? stopName[st] : 'None of them', ...['Paper', 'Aluminium', 'Lead', 'None of them'].filter(o => o !== (st ? stopName[st] : 'None of them'))]), fig,
           why:st ? `With ${stopName[st].toLowerCase()} the count rate is about the same as with no source.` : 'Gamma gets through all of them. Lead only cuts it down.', hint:'Compare each count rate with the "No source" row.'},
         {kind:'board', q:'What is the corrected count rate of <b>Source T</b> with no absorber?', a:{type:'num', v:d2.r[0] - b, tol:0, unit:'counts/min', label:'Corrected'}, fig,
-          why:`${d2.r[0]} − ${b} = ${d2.r[0] - b} counts/min.`, hint:'Corrected count rate = count rate − background.'}]; };
+          why:`${d2.r[0]} − ${b} = ${d2.r[0] - b} counts/min.`, hint:'Corrected = count rate − background.'}]; };
     /* v11 (item 104): use the data to rule radiations out, and pick the best absorber */
     const ruleOut = () => { const k = pick(['alpha','beta','gamma']), b = ri(20, 30), rows = ABSN.map(ab => [ABS[ab].label, rateOf([k], ab, b)]);
       const ans = {alpha:'Beta and gamma', beta:'Alpha and gamma', gamma:'Alpha and beta'}[k];
@@ -5640,9 +5726,9 @@ SIMS.push({
       [2, () => ({kind:'sim', q:'Use the alpha source with no absorber. Move the GM tube away until the count rate falls to background. How far does alpha travel in air?', setup:s => s.cfg({src:'alpha', d:3}),
         a:{type:'num', lo:3, hi:7, v:5, unit:'cm', label:'Range in air'}, why:' Alpha particles travel only about 5 cm in air.', hint:'Drag the tube and watch the ratemeter.'})],
       [2, () => ({kind:'sim', q:'Count the gamma source at 3 cm, then move the tube further away and count again. What happens to the count rate?', setup:s => { s.cfg({src:'gamma', d:3}); s.qBase = s.results.length; },
-        a:{type:'mc', o:['It goes down', 'It goes up', 'It stays the same'], c:0, gate:s => new Set(sinceRows(s, r => r.src === 'gamma').map(r => r.d)).size >= 2, gateMsg:'Do two counts at different distances first.'}, why:' The radiation spreads out, so less reaches the tube further away.'})],
+        a:{type:'mc', o:['It decreases', 'It increases', 'It stays the same'], c:0, gate:s => new Set(sinceRows(s, r => r.src === 'gamma').map(r => r.d)).size >= 2, gateMsg:'Do two counts at different distances first.'}, why:' The radiation spreads out, so less reaches the tube further away.'})],
       [1, () => { const bg = ri(18, 34), r = ri(280, 620); return {kind:'board', q:`The background count rate is ${bg} counts/min. With a source it is ${r} counts/min. What is the corrected count rate?`, a:{type:'num', v:r - bg, tol:0, unit:'counts/min', label:'Corrected'},
-        why:`${r} − ${bg} = ${r - bg} counts/min.`, hint:'Corrected count rate = count rate − background.', fig:() => { const R = boardBg('Calculation'); figCounts(R, bg, r, 'No source: background', 'With the source'); }}; }],
+        why:`${r} − ${bg} = ${r - bg} counts/min.`, hint:'Corrected = count rate − background.', fig:() => { const R = boardBg('Calculation'); figCounts(R, bg, r, 'No source: background', 'With the source'); }}; }],
       [2, () => { const v = ri3(19, 26), an = ri(52, 78), at = ri(0, 3), all = v.slice(); all.splice(at, 0, an); const m = (v[0]+v[1]+v[2])/3; return {kind:'board', q:'One of these background readings is an anomaly. Leave it out. What is the mean of the others?', a:{type:'num', v:m, tol:0, unit:'counts/min', label:'Mean'},
         why:`${an} does not fit the others, so it is left out. (${v.join(' + ')}) ÷ 3 = ${fmt(m)} counts/min.`, hint:'Three readings are close together. Use only those.', fig:() => { const R = boardBg('Results table'); figTable(R, ['Reading', 'Background (counts/min)'], all.map((x,i) => [i+1, x])); }}; }],
       [1, () => { const v = ri3(20, 30); const m = (v[0]+v[1]+v[2])/3; return {kind:'board', q:'A student measured the background three times. What is the mean background count rate?', a:{type:'num', v:m, tol:0, unit:'counts/min', label:'Mean'},
@@ -5720,9 +5806,9 @@ S.learnStepsEasy = function(){
   return easyLearnFrom(std, {
     before:{
       4:[exStep('Finding a mean', 'Add the readings, then divide by how many there are.<br>Example: 18, 22 and 20 counts/min.' + workHTML('Total = 18 + 22 + 20 = 60|Mean = 60 ÷ 3 = 20 counts/min'), readDg(['18', '22', '20'], '(18 + 22 + 20) ÷ 3 = 20')),
-        turn('Fill the gaps. Drag a number into each box.', ddWord(['Readings: 25, 21 and 23 counts/min. Total = ', {ans:['69'], show:'69'}, '. Mean = 69 ÷ 3 = ', {ans:['23'], show:'23'}, ' counts/min.'], ['3', '22', '63']),
+        turn('Fill the gaps. Drag a number into each box.', ddWord(['Readings: 25, 21 and 23 counts/min. Total = ', {ans:['69'], show:'69'}, '. Mean = total ÷ 3 = ', {ans:['23'], show:'23'}, ' counts/min.'], ['3', '22', '63']),
           workHTML('Total = 25 + 21 + 23 = 69|Mean = 69 ÷ 3 = 23 counts/min') + 'Now find the mean of your own readings.', {dg:readDg(['25', '21', '23'])})],
-      7:[exStep('Corrected count rate', 'The counter picks up <b>background</b> as well as the source.<br>Corrected count rate = count rate − background.<br>Example: 450 counts/min with the source, background 20 counts/min.' + workHTML('Corrected count rate = 450 − 20 = 430 counts/min'), readDg(['450', '20', '430'], 'source − background = corrected')),
+      7:[exStep('Corrected count rate', 'The counter picks up <b>background</b> as well as the source.<br>Corrected = count rate − background.<br>Example: 450 counts/min with the source, background 20 counts/min.' + workHTML('Corrected count rate = 450 − 20 = 430 counts/min'), readDg(['450', '20', '430'], 'source − background = corrected')),
         turn('Fill the gaps. Drag a number into each box.', ddWord(['With the source: 300 counts/min. Background: 24 counts/min. Corrected = 300 − ', {ans:['24'], show:'24'}, ' = ', {ans:['276'], show:'276'}, ' counts/min.'], ['324', '300']),
           '300 − 24 = <b>276 counts/min</b>. Now work out your own.')],
       10:[exStep('Testing absorbers', 'Next you put an <b>absorber</b> between the source and the GM tube: paper, aluminium or lead.<br>If the count rate falls to about <b>background</b>, that absorber stopped the radiation.<br>If it stays the same, the radiation went straight through.')]},
@@ -5730,7 +5816,7 @@ S.learnStepsEasy = function(){
       0:[['Turn the counter off and on again', 'That does not take the source away. Background is measured with no source near.']],
       1:[['Only if a source is in the room', 'Background is there even with no source in the room.'], ['Yes, the same number every minute', 'Background is random: it goes up and down.']],
       10:[ZERO], 11:[['Only lead', 'Lead would stop it, but a few mm of aluminium is enough for beta.']],
-      12:[['Go up: lead gives out radiation', 'Lead is not radioactive. It absorbs some of the gamma.']],
+      12:[['Increase: lead gives out radiation', 'Lead is not radioactive. It absorbs some of the gamma.']],
       13:[['Alpha moves the slowest, so it runs out of time', 'Each ion it makes uses up some of its energy, so it soon has none left.']],
       16:[['Alpha and gamma together', 'Paper changed nothing, so there is no alpha.']],
       17:[['Lead took it to background, so not alpha. Paper took it to background, so not gamma.', 'Paper made no difference to the count.']],
@@ -5752,7 +5838,7 @@ S.checkGenEasy = function(){
     PL(1, () => gqE('Match each absorber to what it stops.', null, ddMatch([['Paper', 'Stops alpha'], ['A few mm of aluminium', 'Stops beta'], ['Thick lead', 'Cuts gamma down']], ['Stops everything'], ['Absorber', 'What it does']),
       'Paper stops alpha. Aluminium stops beta. Lead cuts gamma down, but never stops all of it.', 'Lead does not stop all the gamma.', null, () => boardBg('Absorbers'))),
     PL(1, () => { const [a, b, c] = pick([[18, 22, 20], [25, 21, 23], [30, 26, 28]]), m = (a + b + c)/3;
-      return gqE('Fill the gaps. Drag a number into each box.', null, ddWord([`Background readings: ${a}, ${b} and ${c} counts/min. Total = `, {ans:[String(a + b + c)], show:String(a + b + c)}, `. Mean = ${a + b + c} ÷ 3 = `, {ans:[String(m)], show:String(m)}, ' counts/min.'], ['3', String(m + 2), String(a + b)]),
+      return gqE('Fill the gaps. Drag a number into each box.', null, ddWord([`Background readings: ${a}, ${b} and ${c} counts/min. Total = `, {ans:[String(a + b + c)], show:String(a + b + c)}, `. Mean = total ÷ 3 = `, {ans:[String(m)], show:String(m)}, ' counts/min.'], ['3', String(m + 2), String(a + b)]),
         workHTML(`Total = ${a} + ${b} + ${c} = ${a + b + c}|Mean = ${a + b + c} ÷ 3 = ${m} counts/min`), 'Add, then divide by 3.', null, () => boardBg('Background')); }),
     PL(2, () => { const [src, bg] = pick([[300, 24], [520, 20], [180, 26]]);
       return gqE(`With a source the count rate is ${src} counts/min. The background is ${bg} counts/min. Fill in the boxes.`, 'Corrected = count rate − background.', {type:'nums', f:[{label:'Count rate', v:src}, {label:'Background', v:bg}, {label:'Corrected count rate', v:src - bg}]} /* v26 (item 376, review R18): the "background doubled" box was wrong physics */,
@@ -5960,7 +6046,7 @@ SIMS.push({
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 8; dot(mx, my, 34, '#f6f2e2', '#3a3a3a', 2); ctx.restore();
     ctx.strokeStyle = '#555'; ctx.lineWidth = 1.5; for(let i = 0; i <= 6; i++){ const a = Math.PI*(1.15 + i*.7/6); ctx.beginPath(); ctx.moveTo(mx + Math.cos(a)*24, my + 8 + Math.sin(a)*24); ctx.lineTo(mx + Math.cos(a)*29, my + 8 + Math.sin(a)*29); ctx.stroke(); }
     const an = Math.PI*(1.15 + f*.7); ctx.strokeStyle = C.verm; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(mx, my + 8); ctx.lineTo(mx + Math.cos(an)*26, my + 8 + Math.sin(an)*26); ctx.stroke(); dot(mx, my + 8, 3, '#333');
-    txt('Current', mx, my + 22, {size:10.5, w:800, color:'#333', align:'center'});
+    txt('Current', mx, my + 19, {size:10.5, min:10.5, w:800, color:'#333', align:'center'});
     // labels outside the case
     const lab = (s, x1, y1, x2, y2, al) => { ctx.strokeStyle = 'rgba(234,242,245,.5)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); txt(s, x2 + (al === 'right' ? -4 : 4), y2, {size:12, w:700, color:'#dfe9ee', align:al || 'left'}); };
     const smk = this.smoke > .08 && (this.puffs || []).some(s => s.x < c.x + c.w - 30); if(!narrow()) lab(RAD[this.rad].name + ' source', c.x + 14, c.y + c.h/2 - 18, c.x - 20, c.y - 40, 'right'); else if(!smk) lab(RAD[this.rad].name + ' source', c.x + 18, c.y + c.h/2 - 18, c.x + 18, c.y - 36); lab('Metal plates', px0 + 70, bpy + 10, px0 + 100, c.y + c.h + 38);
@@ -6535,7 +6621,7 @@ I.shield = '<path d="M10 2.5l6 2.5v4.5c0 4-2.6 6.8-6 8-3.4-1.2-6-4-6-8V5z"/><pat
 const MELTTXT = 'With the safety system off and the rods out, the chain reaction ran away. The core got so hot that it melted and burst its casing. A reactor cannot explode like a nuclear bomb, but a meltdown can release radioactive material. Real reactors have several safety systems so this cannot happen. Press <b>Reset</b> to rebuild it.';
 SIMS.push({
   physOnly:true, /* v20 (item 218): this lab has Physics-only content, so the Double Award switch shows here */
-  id:'chain', name:'Chain', grp:'Nuclear energy', icon:'split',
+  id:'chain', name:'Reactor', grp:'Nuclear energy', icon:'split',
   pass: .25,
   init(){ this.rods = 50; this.mod = true; this.slow = false; this.safety = true; this.wk = null; this.fresh(); },
   fresh(){ this.ns = []; this.frags = []; this.flashes = []; this.t = 0; this.fiss = 0; this.bins = []; this.hist = []; this.g = 0; this.lnN = 0; this.started = false; this.capped = false;
@@ -6651,7 +6737,7 @@ SIMS.push({
       /* v21 (item 257): practice putting cards in order */
       {tag:'Your turn', q:'Put the steps of a chain reaction in order. One card is not needed.', dd:ddOrder(['A slow neutron is absorbed by a U-235 nucleus', 'The nucleus splits', 'Two daughter nuclei and 2 or 3 neutrons fly out, with energy', 'The moderator slows the neutrons down', 'The neutrons are absorbed by more U-235 nuclei'], ['The nucleus gives out an alpha particle']),
         ok:'Each fission gives out neutrons. The moderator slows them, and they split more U-235 nuclei: a <b>chain reaction</b>. Fission does not give out an alpha particle.'},
-      {pred:{q:'The control rods are pulled right out. What will the fission rate do?', o:['Go up and up', 'Stay the same', 'Fall to zero'], c:0, w:{1:"Control rods absorb neutrons. With them out, more neutrons cause fission, so it keeps rising.", 2:"With the rods out, fewer neutrons are absorbed, so fission goes up, not down."}},
+      {pred:{q:'The control rods are pulled right out. What will the fission rate do?', o:['Keep increasing', 'Stay the same', 'Decrease to zero'], c:0, w:{1:"Control rods absorb neutrons. With them out, more neutrons cause fission, so it keeps rising.", 2:"With the rods out, fewer neutrons are absorbed, so the fission rate increases."}},
         setup:s => s.cfg({set:{rods:5}}), hint:'Each fission gives out 2 or 3 neutrons. What could each of those do?', do:'Fire a neutron and watch the fission rate.', glow:s => s.started ? null : fire, test:s => s.rate() >= 25 || s.capped,
         ok:'Each fission makes 2 or 3 neutrons. If more than one of them causes another fission, the reaction speeds up: a <b>chain reaction</b> that runs away.'},
       {pred:{q:'How can you slow the reaction down?', o:['Push the control rods in', 'Pull the control rods out', 'Fire more neutrons'], c:0, w:{1:"Pulling the rods out lets more neutrons through, so it speeds up.", 2:"More neutrons would cause more fission, not less."}},
@@ -6721,13 +6807,13 @@ SIMS.push({
         return {kind:'board', q:'How many neutrons are given out in this fission?', a:{type:'num', v:n, tol:0, label:'Neutrons'}, why:`Neutrons = 236 − ${d1[0]} − ${d2[0]} = ${n}.`, hint:'The mass numbers on both sides must add up to the same total.',
           fig:() => { const r = boardBg('Balance the equation'); const bx = r.x + 20, bw = r.w - 40, bh = Math.min(170, r.h*.5); whiteboard(bx, r.y + 20, bw, bh); eqLine(bx, r.y + 20 + bh*.48, bw, [{A:1,Z:0,s:'n'}, '+', nTerm(235,92), '→', {A:d1[0], Z:d1[1], s:d1[2]}, '+', {A:d2[0], Z:d2[1], s:d2[2]}, '+', {A:'', Z:'', s:'? n', c:'#0072B2'}], 44);
             figText({x:r.x, y:r.y + bh + 40, w:r.w, h:60}, [{t:'Add up the top numbers on each side', size:17, c:C.muted}]); }}; },
-      () => ({kind:'board', q:'The fission rate is going up and up. What should the operator do?', a:mcq(['Lower the control rods further in', 'Raise the control rods further out', 'Fire fewer neutrons into the core', 'Fire more neutrons into the core']), why:'Lowering the rods absorbs more neutrons, so the reaction slows.', hint:'Which way makes the rods absorb more?', fig:figReactor}),
+      () => ({kind:'board', q:'The fission rate keeps increasing. What should the operator do?', a:mcq(['Lower the control rods further in', 'Raise the control rods further out', 'Fire fewer neutrons into the core', 'Fire more neutrons into the core']), why:'Lowering the rods absorbs more neutrons, so the reaction slows.', hint:'Which way makes the rods absorb more?', fig:figReactor}),
       /* v21 (item 257) */
       () => ({kind:'board', q:'Put the steps of a chain reaction in order. One card is not needed.', a:ddOrder(['A slow neutron is absorbed by a U-235 nucleus', 'The nucleus splits', 'Two daughter nuclei and 2 or 3 neutrons fly out, with energy', 'The moderator slows the neutrons down', 'The neutrons are absorbed by more U-235 nuclei'], [pick(['The nucleus gives out an alpha particle', 'The neutrons are absorbed by the concrete'])]), fig:() => boardBg('A chain reaction'),
         why:'Each fission gives out 2 or 3 neutrons. Slowed by the moderator, they are absorbed by more U-235 nuclei and cause more fissions.', hint:'It starts with a neutron being absorbed.'}),
       () => ({kind:'board', q:'With the control rods pulled out, why does the reaction speed up?', a:mcq(['Each fission causes more than one more fission', 'The moderator stops working', 'The uranium gets hotter and splits by itself', 'Fewer neutrons are made']), why:'More neutrons survive, so each fission leads to more than one more.', hint:'Count the neutrons from each fission.', fig:figReactor}),
       () => ({kind:'board', q:'A reactor is running at a steady rate. On average, how many new fissions does each fission cause?', a:{type:'num', v:1, tol:0, label:'New fissions'}, why:'Steady means each fission causes about one more, so the rate stays the same.', hint:'More than one: speeds up. Less than one: dies away.', fig:figReactor}),
-      () => ({kind:'board', q:'The control rods are pulled further out. What happens to the fission rate?', a:mcq(['It goes up', 'It goes down', 'It stays the same']), why:'Fewer neutrons are absorbed, so more cause fission.', hint:'Control rods absorb neutrons.', fig:figReactor}),
+      () => ({kind:'board', q:'The control rods are pulled further out. What happens to the fission rate?', a:mcq(['It increases', 'It decreases', 'It stays the same']), why:'Fewer neutrons are absorbed, so more cause fission.', hint:'Control rods absorb neutrons.', fig:figReactor}),
       () => ({kind:'board', q:'Which of these can be used as a moderator?', a:mcq(['Graphite or water', 'Boron or lead', 'Uranium', 'Concrete']), why:'Graphite and water slow neutrons down without absorbing too many.', hint:'It slows neutrons down but absorbs very few. Pencil leads are made of one.', fig:() => { const r = boardBg('Inside a reactor'); figCore(r, {mod:'Moderator'}); }}),
       () => ({kind:'board', q:'Can a nuclear reactor explode like a nuclear bomb?', a:mcq(['No, but the core can overheat', 'Yes, if all the control rods are pulled out', 'Yes, if the moderator is taken out quickly']), why:'A reactor cannot explode like a nuclear bomb. The danger is the core overheating, which is why it has control rods and a safety system.', hint:'Think about what happened when the rods were left out.', fig:() => { const r = boardBg('A reactor'); figPlant(r); }}),
       () => ({kind:'board', q:'What does the safety system in the reactor do?', a:mcq(['Drops the control rods in if the core gets too hot', 'Pulls the control rods out if the core gets too hot', 'Fires more neutrons in if the core gets too cold', 'Adds fresh fuel if the core gets too cold']), why:'An automatic shutdown pushes the rods in, so the chain reaction stops.', hint:'What stops the reaction quickly?', fig:() => { const r = boardBg('Safety system'); figSafety(r); }}),
@@ -6861,7 +6947,8 @@ SIMS.push({
   info(){ const n = this.cardNow();
     const fis = `<div class="eqd eqfis">${nh(1, 0, 'n')} + ${nh(235, 92, 'U')} <span class="ar">→</span> 2 nuclei + 2 or 3 ${nh(1, 0, 'n')}</div>`;
     const tree = `<svg class="dg" viewBox="0 0 300 96" aria-hidden="true">${[[30,48]].concat([[110,22],[110,74]], [[190,10],[190,36],[190,62],[190,86]], [[270,10],[270,30],[270,50],[270,70],[270,90]]).map(([x,y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#009E73"/>`).join('')}<path d="M38 48 L102 22 M38 48 L102 74 M118 22 L182 10 M118 22 L182 36 M118 74 L182 62 M118 74 L182 86 M198 10 L262 10 M198 36 L262 30 M198 62 L262 50 M198 62 L262 70 M198 86 L262 90" stroke="#eaf2f5" stroke-width="1.6" opacity=".7"/></svg>`;
-    const rods = `<svg class="dg" viewBox="0 0 300 104" aria-hidden="true"><rect x="10" y="4" width="280" height="74" rx="6" fill="#262b2f"/>${[60,120,180,240].map(x => `<rect x="${x-6}" y="8" width="12" height="46" fill="#9aa5ab"/>`).join('')}${[[30,30],[90,62],[150,30],[210,62],[270,30]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#009E73"/>`).join('')}<circle cx="100" cy="40" r="3.5" fill="#f4f8fa"/><path d="M76 40 H96" stroke="#f4f8fa" stroke-width="2"/><text x="150" y="98" fill="#eaf2f5" font-size="12" font-weight="700" text-anchor="middle">rods absorb neutrons</text></svg>`;
+    const rods = narrow() ? `<svg class="dg" viewBox="0 0 300 104" aria-hidden="true"><rect x="10" y="4" width="280" height="74" rx="6" fill="#262b2f"/>${[60,120,180,240].map(x => `<rect x="${x-6}" y="8" width="12" height="46" fill="#9aa5ab"/>`).join('')}${[[30,30],[90,62],[150,30],[210,62],[270,30]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#009E73"/>`).join('')}<circle cx="100" cy="40" r="3.5" fill="#f4f8fa"/><path d="M76 40 H96" stroke="#f4f8fa" stroke-width="2"/><text x="150" y="98" fill="#eaf2f5" font-size="12" font-weight="700" text-anchor="middle">rods absorb neutrons</text></svg>`
+      : `<svg class="dg" viewBox="0 0 300 90" aria-hidden="true"><rect x="10" y="8" width="280" height="74" rx="6" fill="#262b2f"/>${[60,120,180,240].map(x => `<rect x="${x-6}" y="8" width="12" height="46" fill="#9aa5ab"/>`).join('')}${[[30,30],[90,62],[150,30],[210,62],[270,30]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#009E73"/>`).join('')}<circle cx="100" cy="40" r="3.5" fill="#f4f8fa"/><path d="M76 40 H96" stroke="#f4f8fa" stroke-width="2"/><text x="150" y="78" fill="#eaf2f5" font-size="12" font-weight="700" text-anchor="middle">rods absorb neutrons</text></svg>`;
     const mod = cardImg('mod', cardMod, 140);
     const C7 = [
       [fis, '<p>A <b>uranium-235</b> nucleus absorbs a <b>slow neutron</b>. It becomes unstable and <b>splits</b> into two smaller <b>daughter nuclei</b>.</p><p>It also gives out <b>2 or 3 neutrons</b> and a lot of <b>energy</b>.</p>', 'Press <b>Fire a neutron</b> and watch one uranium nucleus split.'],
@@ -6924,7 +7011,7 @@ S.learnStepsEasy = function(){
           '236 − 233 = <b>3 neutrons</b>. Now try one on your own.')]},
     add:{
       0:[['It sticks to the nucleus, which glows', 'The neutron is absorbed, and then the nucleus splits.']],
-      3:[['Go up for a moment, then stop by itself', 'With the rods out, nothing absorbs the extra neutrons, so it keeps rising.']],
+      3:[['Increase for a moment, then stop by itself', 'With the rods out, nothing absorbs the extra neutrons, so it keeps rising.']],
       4:[['Add more uranium-235 fuel', 'More fuel gives more fissions, not fewer.']],
       5:[['The uranium burns, like coal', 'Nothing burns. Fission heats the core, the heat boils water, and the steam turns a turbine.'] /* v26 (item 381, review R23) */],
       6:[['It explodes like a bomb', 'Without a moderator, fast neutrons fly past, so it hardly starts.']],
@@ -7221,7 +7308,7 @@ SIMS.push({
     const SP = s => ({sp:s.sp, dense:!!s.dense, fast:!!s.fast}), FF = (ok, msg) => ({snap:SP, ok, msg});
     /* v18 (item 181): questions beyond the spec were taken out or rewritten to match it (see the review page) */
     const T = [
-      [3, () => ({kind:'sim', q:'Find the lowest temperature that makes the hydrogen nuclei fuse.', sub:'Start low and go up a little at a time. 15 million °C or less counts.', setup:s => s.cfg({view:'fus', sp:0}),
+      [3, () => ({kind:'sim', q:'Find the lowest temperature that makes the hydrogen nuclei fuse.', sub:'Start low and increase it a little at a time. 15 million °C or less counts.', setup:s => s.cfg({view:'fus', sp:0}),
         a:{type:'goal', test:s => s.best != null && s.best <= 30, prog:s => s.best == null ? `Temperature now: ${fmt(fvT(s.sp))} million °C. No fusion yet.` : `Lowest temperature that fused so far: <b>${fmt(fvT(s.best))} million °C</b>. Can you go lower?`}, why:' Below a certain temperature the nuclei never get close enough. Above it, some fuse.'})],
       [1, () => ({kind:'sim', q:'Make 3 uranium-235 nuclei split.', sub:'Watch what happens to fast neutrons.', setup:s => s.cfg({view:'fis', fast:true}),
         a:{type:'goal', first:FF((s, o) => !s.fast && o.fast, 'U-235 absorbs slow neutrons much more easily. Pick slow neutrons.'), test:s => s.fisHit >= 3, prog:s => `Fissions so far: <b>${s.fisHit}</b> of 3.`}, why:' Slow neutrons are absorbed much more easily, so slowing them down made fission happen.'})],
@@ -7252,7 +7339,7 @@ SIMS.push({
       [3, () => ({kind:'sim', q:'Use <b>low</b> pressure and make the hydrogen nuclei fuse.', sub:'Make up for the low pressure.', setup:s => s.cfg({view:'fus', sp:10}),
         a:{type:'goal', first:FF((s, o) => s.sp > o.sp && !s.dense, 'The pressure must stay low. Make up for it with a higher temperature.'), test:s => !s.dense && s.fusHit > 0, prog:s => `Pressure: ${s.dense ? 'high (change it to low)' : 'low'}. Temperature: ${s.sp}. Fusions: ${s.fusHit}.`}, why:' With a low pressure you need a high temperature to get fusion.'})],
       [2, () => ({kind:'sim', q:'Fire a slow neutron at the uranium. How many neutrons come out?', setup:s => s.cfg({view:'fis', fast:false}), a:{type:'num', any:[2, 3], v:3, label:'Neutrons', gate:s => s.fisHit > 0, gateMsg:'Make a fission happen first.'}, why:' Fission gives out 2 or 3 neutrons, which can go on to split more nuclei.'})],
-      [1, () => ({kind:'sim', q:'Fire the hydrogen nuclei at a low temperature (below 15 million °C). What happens?', setup:s => s.cfg({view:'fus', sp:10}), a:mcq(['They repel and bounce apart', 'They attract and fuse every time', 'They pass through each other', 'They split into smaller nuclei']), why:' Slow nuclei never get close enough to fuse, because of electrostatic repulsion.'})],
+      [1, () => ({kind:'sim', q:'Fire the hydrogen nuclei at a temperature below 15 million °C. What happens?', setup:s => s.cfg({view:'fus', sp:10}), a:mcq(['They repel and bounce apart', 'They attract and fuse every time', 'They pass through each other', 'They split into smaller nuclei']), why:' Slow nuclei never get close enough to fuse, because of electrostatic repulsion.'})],
       /* spec 7.17 */
       /* v20 (item 221): two versions, so decay as an energy source (7.17) comes up either way */
       [2, () => pick([{kind:'board', q:'Which nuclear reactions can be a source of energy?', a:mcq(['Fission, fusion and radioactive decay', 'Fission and fusion, but not decay', 'Fission only, in power stations', 'Radioactive decay only, in stars']), why:'All three release energy. In radioactive decay the particles fly out fast, carrying energy away.', hint:'Think about what comes out of a decaying nucleus.', fig:() => { const r = boardBg('Energy from nuclei'); figThree216(r); }},
@@ -7325,7 +7412,7 @@ S.learnStepsEasy = function(){
       3:[['They pass straight through each other', 'Both are positive, so they repel and push apart.']],
       4:[['Cool them down so they stick together', 'Slow nuclei are pushed apart before they touch.']],
       5:[['They all join into one giant nucleus', 'More nuclei means more collisions, so more fusions: not one giant nucleus.']],
-      6:[['It doubles: two nuclei become one', 'The mass goes down a little. It doesn’t go up.']],
+      6:[['It doubles: two nuclei become one', 'The mass decreases a little. It doesn’t increase.']],
       2:[['An electron in a uranium-235 atom', 'Fission is about the nucleus, not the electrons.']]}});
 };
 S.checkGenEasy = function(){
@@ -7409,7 +7496,8 @@ let beyS = null;
   $('#beyCtl').addEventListener('click', e => { const t = e.target.closest('[data-bk]'); if(!t || !beyS) return; let v = t.dataset.bv; if(v !== '' && !isNaN(+v)) v = +v; beyS.S[t.dataset.bk] = v; beyS.S.tSet = beyS.T; blip(700, .05, .04); beyRender(true); });
   $('#beyCtl').addEventListener('input', e => { const t = e.target.closest('[data-bs]'); if(!t || !beyS) return; beyS.S[t.dataset.bs] = +t.value; beyRender(false); });
   document.addEventListener('keydown', e => { if(!beyS) return; if(e.key === 'Escape'){ beyClose(); } else if(e.key === 'ArrowRight'){ beyGo(1); } else if(e.key === 'ArrowLeft'){ beyGo(-1); } if(e.code === 'Space' || e.key === 'r' || e.key === 'R'){ e.stopImmediatePropagation(); if(e.code === 'Space' && !e.target.closest('button')) e.preventDefault(); } }, true);
-  const rt = renderTop; renderTop = function(){ rt(); const on = !!(app.sim && BEY[app.sim.id] && app.mode === 'explore'); b.classList.toggle('hidden', !on); if(on && b.dataset.k !== app.sim.id){ b.dataset.k = app.sim.id; const nm = BEYPICK[app.sim.id] ? BEYPICK[app.sim.id].name : BEY[app.sim.id].title, nS = beyList(app.sim.id).length; b.innerHTML = `<span class="bk">★ Beyond the spec${nS > 1 ? ' · ' + nS + ' stories' : ''}</span><b>${nm}</b>`; b.title = 'Beyond the spec: ' + nm; } };
+  const STORIES = false; /* John, 24 Dec: the eight stories are kept but left out of the lab for now, see docs/labs-stories-saved.md */
+  const rt = renderTop; renderTop = function(){ rt(); const on = STORIES && !!(app.sim && BEY[app.sim.id] && app.mode === 'explore'); b.classList.toggle('hidden', !on); if(on && b.dataset.k !== app.sim.id){ b.dataset.k = app.sim.id; const nm = BEYPICK[app.sim.id] ? BEYPICK[app.sim.id].name : BEY[app.sim.id].title, nS = beyList(app.sim.id).length; b.innerHTML = `<span class="bk">★ Beyond the spec${nS > 1 ? ' · ' + nS + ' stories' : ''}</span><b>${nm}</b>`; b.title = 'Beyond the spec: ' + nm; } };
 }
 function beyPage(){ return beyS.d.pages[beyS.i]; }
 /* v38 (item 510): a lab can have two stories. BEYPICK[lab] = {opts:[{label, story, pic}, ...]} makes the button open a pick of boxes first;
@@ -8492,16 +8580,15 @@ for(const sim in COMIC){ const d = BEY[sim]; if(!d) continue; const old = d.page
   if(document.fonts) Promise.all([document.fonts.load('700 14px "Comic Neue Lab"'), document.fonts.load('20px "Bangers Lab"')]).catch(() => {});
   const br = beyRender; beyRender = function(full){ br(full); const p = beyPage(); if(!p.h) $('#beyH').textContent = beyS.d.title; $('#beyH').classList.add('comic'); $('#beyT').style.display = p.comic ? 'none' : ''; }; }
 </script>
-<script src="radioactivity/nine-questions.js"></script>
-<script src="radioactivity/detect.js"></script>
-<script src="radioactivity/nine.js"></script>
+<script src="radioactivity/v40/eight-questions.js"></script>
+<script src="radioactivity/v40/eight.js"></script>
 <script>
 "use strict";
 /* ----- start ----- */
-const ORDER = ['atom','geiger','equation','detect','decay','uses','fission','chain','fusion']; SIMS.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+const ORDER = ['atom','geiger','equation','decay','uses','fission','chain','fusion']; SIMS.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 function boot(){
   const snd = store('sound'); app.sound = snd == null ? true : !!snd; app.dbl = !!store('dbl'); renderTop();
-  const id = store('sim'), list = visibleSims();
+  const id = simNow(store('sim')), list = visibleSims();
   new ResizeObserver(() => resize()).observe($('#wrap'));
   selectSim(list.find(s => s.id === id) || list[0]);
   requestAnimationFrame(frame);
@@ -8509,7 +8596,7 @@ function boot(){
 Promise.race([jPreload(), new Promise(r => setTimeout(r, 4000))]).then(boot, boot).then(cosmosLinks);
 /* Cosmos: open at a section and mode from a star page, e.g. radioactivity-lab.html#sim=geiger&mode=learn&from=S52 */
 function cosmosLinks(){
-  const go = () => { const h = new URLSearchParams(location.hash.slice(1)), sim = visibleSims().find(x => x.id === h.get('sim')), mode = h.get('mode'), from = h.get('from');
+  const go = () => { const h = new URLSearchParams(location.hash.slice(1)), sim = visibleSims().find(x => x.id === simNow(h.get('sim'))), mode = h.get('mode'), from = h.get('from');
     if(sim && sim !== app.sim) selectSim(sim);
     if(sim && mode && mode !== app.mode){ const b = document.querySelector('#modeSeg [data-mode="' + mode + '"]'); if(b) b.click(); }
     const st = (window.LK_STARS_ALL || window.LK_STARS || []).find(x => x.id === from), bk = $('#backStar');
@@ -8519,6 +8606,7 @@ function cosmosLinks(){
 <script>var miniGraph = window.miniGraph || function(){}, roBox = window.roBox || function(){ return 0; };</script>
 <script src="radioactivity/phone.js"></script>
 <script src="core/phone.js"></script>
+<script src="core/equations.js"></script>
 <script src="core/back.js" data-topic="radioactivity" data-name="Radioactivity"></script>
 </body>
 </html>
