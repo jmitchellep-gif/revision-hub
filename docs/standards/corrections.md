@@ -85,6 +85,7 @@
 | P15 | A question page fits a laptop with no scrolling: graph, question, answer box and button in view together, also after feedback, at 1470, 1280 and 1180 wide with the height a real browser leaves (about 700 px, less at 1180). Put the graph beside the question rather than shrink text ("need to scroll to do the scale Q") | 22 Dec | Yes |
 | P16 | Nothing moves when something is revealed or marked. Keep the space for hidden text, feedback and buttons from the start ("text moves when revealed") | 22 Dec | |
 | P17 | A box inside a sentence has clear space on every side, including when it is selected and its outline shows ("box covers text") | 22 Dec | |
+| P18 | Teacher pages state facts and never advise: no next steps, "teach next", "needs help" or "work on". ("It kind of feels like we're telling the teacher what to do, and I don't want that") | 23 Dec | |
 
 ## Galaxy, ship and rewards
 

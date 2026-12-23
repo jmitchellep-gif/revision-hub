@@ -5,7 +5,7 @@ var TeacherRules = (function () {
   'use strict';
   var DAY = 86400000, J = CosmosStars.RULES.judge;
   var BANDS = [40, 60, 80];              // red under 40, dark blue, light blue, green from 80 (starting guesses)
-  var QUIET = 14, TRIES = 3, SLIP = 10, SURE = 4, SURE_UNDER = 50, OLD = 28;
+  var QUIET = 14, WEEK = 7, SURE = 4, SURE_UNDER = 50, OLD = 28;
 
   function sum(list) { var g = 0, o = 0; list.forEach(function (r) { g += r.got; o += r.of; }); return { got: g, of: o, pct: o ? Math.round(100 * g / o) : null }; }
   function band(pct) { return pct == null ? -1 : BANDS.filter(function (b) { return pct >= b; }).length; }
@@ -47,10 +47,14 @@ var TeacherRules = (function () {
     var by = {}, out = { id: s.id, name: s.name, cls: s.cls, topics: {}, stars: {}, last: null, any: s.results.length > 0 };
     s.results.forEach(function (r) { (by[r.star] = by[r.star] || []).push(r); if (r.kind !== 'Teacher exam' && (!out.last || r.t > out.last)) out.last = r.t; });
     var life = CosmosStars.all(stars, s.results, s.ratings, s.target, now, null);
+    // Did they work in the last 7 days, and in the 7 before? Every topic counts, ticked as taught or not
+    out.weeks = [0, 1].map(function (i) {
+      var end = now - i * WEEK * DAY;
+      return s.results.some(function (r) { return r.kind !== 'Teacher exam' && r.t > end - WEEK * DAY && r.t <= end; });
+    });
     stars.forEach(function (st) {
       var b = box(by[st.id] || [], false);
       b.lit = life[st.id].lit; b.stage = life[st.id].stage; b.level = life[st.id].level;
-      b.tries = (by[st.id] || []).filter(function (r) { return r.auto && r.kind === 'Star check'; }).length;
       out.stars[st.id] = b;
     });
     taught.forEach(function (t) {
@@ -64,55 +68,41 @@ var TeacherRules = (function () {
     });
     out.weak = stars.filter(function (x) { return taught.indexOf(x.t) >= 0 && out.stars[x.id].state === 'judged' && out.stars[x.id].pct < BANDS[1]; })
       .sort(function (a, b) { return out.stars[a.id].pct - out.stars[b.id].pct; });
-    out.reason = reason(out, stars, taught, now);
+    out.quiet = !out.last || now - out.last >= QUIET * DAY;
     return out;
   }
 
-  /** The one reason to check in with a student: the first that fits, worst first within it. */
-  function reason(o, stars, taught, now) {
-    if (!o.last) return { rank: 0, size: 999, kind: 'never', any: o.any };
-    var days = Math.floor((now - o.last) / DAY);
-    if (days >= QUIET) return { rank: 0, size: days, kind: 'quiet', t: o.last };
-    var judged = taught.filter(function (t) { return o.topics[t].state === 'judged'; }), red = judged.filter(function (t) { return o.topics[t].pct < BANDS[0]; });
-    if (red.length > 1 && red.length * 2 >= judged.length) return { rank: 1, size: red.length / judged.length, kind: 'red', n: red.length, of: judged.length };
-    var stuck = stars.filter(function (x) { var b = o.stars[x.id]; return taught.indexOf(x.t) >= 0 && b.state === 'judged' && b.tries >= TRIES && b.pct < BANDS[0]; })
-      .sort(function (a, b) { return o.stars[b.id].tries - o.stars[a.id].tries; })[0];
-    if (stuck) return { rank: 2, size: o.stars[stuck.id].tries, kind: 'stuck', star: stuck, tries: o.stars[stuck.id].tries, topic: stuck.t };
-    var slip = taught.filter(function (t) { var b = o.topics[t]; return b.state === 'judged' && b.from === 'website' && b.teacher && b.teacher.of >= J.teacher && b.teacher.pct - b.pct >= SLIP; })
-      .sort(function (a, b) { return (o.topics[b].teacher.pct - o.topics[b].pct) - (o.topics[a].teacher.pct - o.topics[a].pct); })[0];
-    if (slip) return { rank: 3, size: o.topics[slip].teacher.pct - o.topics[slip].pct, kind: 'slip', topic: slip, from: o.topics[slip].teacher.pct, to: o.topics[slip].pct };
-    var sure = taught.filter(function (t) { var b = o.topics[t]; return b.state === 'judged' && b.conf >= SURE && b.pct < SURE_UNDER; })
-      .sort(function (a, b) { return o.topics[a].pct - o.topics[b].pct; })[0];
-    if (sure) return { rank: 4, size: 100 - o.topics[sure].pct, kind: 'sure', topic: sure, pct: o.topics[sure].pct };
-    return null;
+  /** The class as a whole. A topic's score is the average of its students' scores, early results left out;
+      enough = at least half the class has a score to average. */
+  function overview(list, taught) {
+    function mean(v) { return v.length ? v.reduce(function (a, x) { return a + x; }, 0) / v.length : null; }
+    return {
+      size: list.length,
+worked: [0, 1].map(function (i) { return list.filter(function (s) { return s.weeks[i]; }).length; }),   // this week, last week
+      quiet: list.filter(function (s) { return s.quiet; }).sort(function (a, b) { return (a.last || 0) - (b.last || 0); }),
+      topics: taught.map(function (t) {
+        var b = list.map(function (s) { return s.topics[t]; }), judged = b.filter(function (x) { return x.state === 'judged'; }), m = mean(judged.map(function (x) { return x.pct; }));
+        return { t: t, pct: m === null ? null : Math.round(m), seen: judged.length, enough: judged.length * 2 >= list.length, conf: mean(b.map(function (x) { return x.conf; }).filter(Boolean)) };
+      })
+    };
   }
 
-  /** Students with a reason, most urgent first. One of each kind leads, so one kind of problem can't hide the rest. */
-  function checkIn(list) {
-    var used = {};
-    return list.filter(function (s) { return s.reason; })
-      .sort(function (a, b) { return a.reason.rank - b.reason.rank || b.reason.size - a.reason.size; })
-      .map(function (s) { var k = s.reason.kind; used[k] = (used[k] || 0) + 1; return { s: s, turn: used[k] > 1 ? 1 : 0 }; })
-      .sort(function (a, b) { return a.turn - b.turn; }).map(function (x) { return x.s; });
-  }
-
-  /** How many students are in the red on each key idea, out of those with enough answers. Worst first.
-      common = at least half the class has enough answers, so it's fair to say what the class needs. */
+  /** How many students are in the red on each key idea, out of those with enough answers. Lowest first. */
   function ideas(list, stars) {
     return stars.map(function (x) {
       var seen = list.filter(function (s) { return s.stars[x.id].state === 'judged'; });
-      return { star: x, red: seen.filter(function (s) { return s.stars[x.id].pct < BANDS[0]; }).length, seen: seen.length, common: seen.length * 2 >= list.length, avg: seen.length ? seen.reduce(function (a, s) { return a + s.stars[x.id].pct; }, 0) / seen.length : null };
+      return { star: x, red: seen.filter(function (s) { return s.stars[x.id].pct < BANDS[0]; }).length, seen: seen.length, avg: seen.length ? seen.reduce(function (a, s) { return a + s.stars[x.id].pct; }, 0) / seen.length : null };
     }).sort(function (a, b) { return b.red - a.red || (a.avg == null ? 999 : a.avg) - (b.avg == null ? 999 : b.avg); });
   }
 
-  /** Lower = needs more help: how many topics are red, then the average of the judged ones. */
-  function need(s, taught) {
+  /** For sorting lowest first: how many topics are red, then the average of the judged ones. */
+  function low(s, taught) {
     var b = taught.map(function (t) { return s.topics[t]; }).filter(function (x) { return x && x.state === 'judged'; });
     if (!b.length) return -1000;
     return b.reduce(function (a, x) { return a + x.pct; }, 0) / b.length - 100 * b.filter(function (x) { return x.pct < BANDS[0]; }).length;
   }
   /** Rated 4 or 5, scoring under 50%. */
   function sure(level, b) { return level >= SURE && b.state === 'judged' && b.pct < SURE_UNDER; }
-  return { BANDS: BANDS, sure: sure, band: band, box: box, student: student, checkIn: checkIn, ideas: ideas, need: need };
+  return { BANDS: BANDS, sure: sure, band: band, box: box, student: student, overview: overview, ideas: ideas, low: low };
 })();
 if (typeof module !== 'undefined') module.exports = TeacherRules;

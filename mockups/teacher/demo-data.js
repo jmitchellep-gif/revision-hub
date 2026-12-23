@@ -21,6 +21,8 @@ var TeacherDemo = (function () {
     { id: '10A', taught: [1, 2, 3, 4], people: B, starts: { 1: d(9, 3), 4: d(10, 5), 2: d(11, 2), 3: d(12, 1) },
       exams: [{ name: 'Forces test', t: d(10, 16), topics: [1], per: 3 }, { name: 'Electricity test', t: d(12, 8), topics: [2], per: 3 }] }];
 
+  // How sure these classes feel about each topic, whatever their scores: Forces to Astrophysics
+  var FEEL = [0, .5, -.7, .6, .1, -.2, -.6, .3, .7];
   function build(stars) {
     var out = [];
     CLASSES.forEach(function (c) {
@@ -37,7 +39,7 @@ var TeacherDemo = (function () {
         if (p[2]) stars.forEach(function (x) {
           if (c.taught.indexOf(x.t) < 0) return;
           var from = c.starts[x.t], room = NOW - DAY - from;
-          if (rnd() < .3 + p[2] * .75) x.pts.forEach(function (q) { s.ratings[q] = Math.max(1, Math.min(5, Math.round(1 + chance[x.id] * 3.6 + bias + (rnd() - .5)))); });
+          if (rnd() < .3 + p[2] * .75) x.pts.forEach(function (q) { s.ratings[q] = Math.max(1, Math.min(5, Math.round(1 + chance[x.id] * 3.6 + bias + FEEL[x.t] + (rnd() - .5)))); });
           var n = Math.floor(rnd() * p[2] * 4.2 * (x.t === 8 ? .5 : 1));
           for (var i = 0; i < n; i++) {
             var check = rnd() < .55, of = check ? 5 + Math.floor(rnd() * 4) : 1 + Math.floor(rnd() * 4), grow = i * .05;

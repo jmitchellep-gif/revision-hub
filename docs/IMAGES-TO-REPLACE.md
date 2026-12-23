@@ -306,3 +306,11 @@ Both pictures are cut out of ChatGPT's small page designs, so they are soft on a
 |---|---|---|
 | `sims/trial/img/car.webp` | Blue hatchback, side view, 415 px wide | The same car on its own, clear background, wheels level, about 1200 px wide |
 | `sims/trial/img/road-view.webp` | Mountains, pines and the observatory at sunset, patched where the car and road were | The same view with no car or road, wide enough to slide past (about 3200 × 680) |
+
+## Teacher view: topic icons (23 Dec 2026)
+
+John: "I don't love these icons that we've got, but as a placeholder for now, yeah, I think it's fine."
+
+| Image | Used for | What it is now | What the final art should show |
+| --- | --- | --- | --- |
+| `mockups/teacher/art/forces.webp`, `electricity.webp`, `waves.webp`, `energy.webp`, `matter.webp`, `magnetism.webp`, `radioactivity.webp`, `astrophysics.webp` | One icon per topic: above the columns on the class page, on the topic heading and on a student's topic cards | ChatGPT's small engraved instruments: scales, circuit, prism, pendulum, particle boxes, magnet, nucleus, telescope | A new set of 8 in one style, clear at 36 px and good at 60 px, on a transparent background. The style is open: John hasn't said what he dislikes about these |
