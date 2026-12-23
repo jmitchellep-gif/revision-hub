@@ -40,7 +40,7 @@ One row per event in `CosmosLog`, never changed or deleted: confidence ratings (
 | One exam part | `ans` on the row: `{part, got, of, ..., ans: "4.2 m/s"}` |
 | A paper | fourth in each `parts` entry: `["part id", 1, 2, "4.2 m/s"]` |
 
-Options are numbered from 0 **in the order they have in the data file, not the shuffled order on screen**, so the same number always means the same option:
+`LKMark.savedAnswer(item, resp)` in `mark.js` makes these for every question from the bank. Options are numbered from 0 **in the order they have in the data file, not the shuffled order on screen**, so the same number always means the same option:
 
 | Question type | Saved as | Example |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ Options are numbered from 0 **in the order they have in the data file, not the s
 | Several options | numbers with commas | `"0,3"` |
 | Two tiers, or columns | one number each, `-` for none | `"1,0"` |
 | Put in order | statement numbers in the order given | `"2,0,1"` |
-| Spot the error | line, then fix | `"L2 F1"` |
+| Spot the error | line, then fix, both counted from 0 (`L2` is the third line). The diagnostic test asks for the line only: `"L2"` | `"L2 F1"` |
 | Typed number | as typed, with its unit if they typed one | `"0.25 m/s"` |
 | Nuclide symbol | mass number, then proton number | `"4/2"` |
 | Skipped, or typed words | leave it out | |
