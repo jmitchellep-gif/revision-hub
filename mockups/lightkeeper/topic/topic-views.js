@@ -154,7 +154,15 @@ function kwUsed(ans, forms){
     if (/=/.test(f)) return eqVariants(f).some(function(v){ var i = E.indexOf(v); return i >= 0 && !/[a-z0-9]/.test(E.charAt(i - 1)) && !/[a-z0-9]/.test(E.charAt(i + v.length)); });
     var F = toks(f); return F.length && F.every(function(w){ return A.indexOf(w) >= 0; }); });
 }
-function cleanPoint(t){ return String(t).replace(/\s*(?:^|(?<=[^\d.]))\(\d\)\s*$/, "").replace(/^MP\d+[.:)]?\s*/i, ""); }
+// keeps each equation in a scheme line on one line: the spaces round = + − × ÷ / don't break. In a chain of working
+// ("Δf = 54.8 × 2 / 3.00 = 10.59") a line may break only before a later =, so each step stays whole
+function glueOps(h){ var n = 0; return String(h).replace(/&nbsp;=&nbsp;/g, " = ").replace(/…(?=[×x])/g, "…\u2060").replace(/([\w.]+)<sup>([^<]*)<\/sup>/g, '<span class="nobr">$1<sup>$2</sup></span>')
+    .replace(/([A-Za-z]{3,}|\S?) ([=+×÷\/−-]) (?=(\S))/g, function(m, w, op, nx){ if (op === "/" && w.length >= 3) return m;   // "rearrangement / evaluation"
+      return w + (op === "=" && n++ ? " =&nbsp;" : "&nbsp;" + op + "&nbsp;"); })
+    // then each glued run (operands joined by &nbsp;op&nbsp;) is held in one unbreakable span, powers of ten included
+    .replace(/(?:<span class="nobr">[^<]*<sup>[^<]*<\/sup><\/span>|[^\s<>;,&])+(?:&nbsp;[=+×÷\/−-]&nbsp;(?:<span class="nobr">[^<]*<sup>[^<]*<\/sup><\/span>|[^\s<>;,&])+)+/g, '<span class="nobr">$&</span>'); }
+function msName(p, i){ var f = (window.COSMOS_ONFIG || {})[p.id]; return f && f.ms ? f.ms[i] || "" : ""; }
+function cleanPoint(t){ return String(t).replace(/(^|[\s(:,])-(?=\d)/g, "$1−").replace(/\s*(?:^|(?<=[^\d.]))\(\d\)\s*$/, "").replace(/^MP\d+[.:)]?\s*/i, ""); }
 function maxMarks(p){ return p.marks; }
 // A scheme line ending "(1)" is a mark point. Other lines ("any two from:", "ignore ...", "e.g. ...") are the
 // examiners' notes: shown, never ticked. A part with no "(1)" lines at all keeps every line tickable.
@@ -311,7 +319,7 @@ function markingHTML(p, st, after){
     if (!isPoint(p, i)) return '<li class="note"><span class="pt">' + rich(m) + '</span></li>';
     var on = !!st.ticks[i], kw = g && !onPaper(p) ? kwFor(p, i) : [];
     return '<li class="' + (on ? "on" : "") + '"><button class="tick" data-tick="' + i + '" aria-pressed="' + on + '" aria-label="I made this point"' + (st.done ? " disabled" : "") + '>' + (on ? ic("tick") : "") + '</button>' +
-      '<div><span class="pt">' + rich(cleanPoint(m)) + '</span>' +
+      '<div><span class="pt">' + (msName(p, i) ? '<span class="mut">' + esc(msName(p, i)) + ':</span> ' : '') + glueOps(rich(cleanPoint(m))) + '</span>' +
       (kw.length ? '<span class="kw">' + kw.map(function(forms){ var y = kwUsed(st.ans, forms); return '<span class="chipw' + (y ? " y" : "") + '">' + rich(forms[0]) + '</span>'; }).join("") + '</span>' : '') + '</div></li>';
   }).join("") + '</ol>';
   if (g && (p.accepted.length || p.rejected.length)) h += '<div class="acc">' + (p.accepted.length ? '<p><b>Also accepted:</b> ' + p.accepted.map(rich).join("; ") + '</p>' : '') + (p.rejected.length ? '<p><b>Not accepted:</b> ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div>';
@@ -361,11 +369,11 @@ function renderPart(s, pid){
   var left = ctx, right = "";
   if (mcq){
     var ok = st.pick === p.key;
-    right = '<section class="box qbox abox fitbox">' + ask + answerHTML(p, st, st.committed);
+    right = '<section class="box qbox abox fitbox" data-cmd="' + esc(String(p.cmd || "").split(" ")[0]) + '">' + ask + answerHTML(p, st, st.committed);
     right += '<div class="acts">' + (st.committed ? afterBtns(s, nx) : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
     if (st.committed){ var ex = examinerHTML(p); left = '<div class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time") + '</div>' + progressHTML(s, st) + left + (ex ? '<div class="mine">' + ex + '</div>' : ''); }
   } else if (!st.committed){
-    right = '<section class="box qbox abox fitbox">' + ask + answerHTML(p, st, false) + '<div class="acts"><button class="btn main" data-commit>' + (onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' +
+    right = '<section class="box qbox abox fitbox" data-cmd="' + esc(String(p.cmd || "").split(" ")[0]) + '">' + ask + answerHTML(p, st, false) + '<div class="acts"><button class="btn main" data-commit>' + (onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' +
       (onPaper(p) ? '' : '<span class="small">You can\'t change your answer after this.</span>') + '</div></section>';
   } else {
     left += ask + '<div class="mine"><div class="plab">Your answer</div>' + answerHTML(p, st, true) + '</div>';
@@ -407,20 +415,26 @@ function slotKind(p){ var t = String(p.text || "").replace(/\[\[fig:[^\]]*\]\]/g
   return { gaps: /complete the (sentences?|passage)|blank spaces?|in each (space|gap)|fill in/i.test(t),
            table: /complete the table/i.test(t) && !/tick|✓|\\checkmark|circle|cross/i.test(t),
            boxes: /complete the (nuclear )?equation|in the boxes/i.test(t) }; }
+// the picture itself, inside its padding
+function contentRect(el){ var b = el.getBoundingClientRect(), c = getComputedStyle(el), l = parseFloat(c.paddingLeft) + parseFloat(c.borderLeftWidth), t = parseFloat(c.paddingTop) + parseFloat(c.borderTopWidth);
+  return {left: b.left + l, top: b.top + t, width: b.width - l - parseFloat(c.paddingRight) - parseFloat(c.borderRightWidth), height: b.height - t - parseFloat(c.paddingBottom) - parseFloat(c.borderBottomWidth)}; }
 function slotsFor(root, p){ var k = slotKind(p), out = [];
   var fig = (window.COSMOS_ONFIG || {})[p.id];
   if (fig){ var im = [].filter.call(document.querySelectorAll(".qfig img"), function(i){ return i.getAttribute("src").indexOf(fig.fig + ".webp") >= 0 && (root === document || root.contains(i)); })[0];
     if (im && !im.complete) im.addEventListener("load", function(){ requestAnimationFrame(fitPage); }, {once: true});
     if (im){ var f = im.closest(".qfig"); f.classList.add("slotfig");
-      // on laptops a picture to write on is shown at its own size, in a row across both columns, so its boxes are readable
-      var qs = f.closest(".qsplit"); if (qs && window.innerWidth >= 1000 && im.getBoundingClientRect().width < parseFloat(im.style.width) * 0.9){ var row = document.createElement("div"); row.className = "eqrow figrow"; row.appendChild(f); qs.parentElement.insertBefore(row, qs); }
+      // on laptops the column holding a picture to write on is widened, so its boxes are readable
+      var qs = f.closest(".qsplit"), aq = qs && qs.querySelector(".aside .qtext");
+      // a wide, short picture (an equation to complete) goes with the question asked, where the answer is written
+      if (aq && !aq.contains(f) && im.naturalHeight && im.naturalHeight < im.naturalWidth * 0.5){ var cue = aq.querySelector(".morecue"); aq.insertBefore(f, cue); }
+      else if (qs && !(aq && aq.contains(f)) && window.innerWidth >= 1000 && im.getBoundingClientRect().width < parseFloat(im.style.width) * 0.9) qs.classList.add("figwide");
       fig.at.forEach(function(a, j){ var x = f.querySelector('input[data-slot-at="' + j + '"]');
         if (!x){ x = document.createElement("input"); x.className = "slot onfig"; x.dataset.slotAt = j; x.setAttribute("aria-label", a[4] || "Your answer"); x.addEventListener("input", function(){ requestAnimationFrame(fitPage); }); f.appendChild(x); }
-        var r = im.getBoundingClientRect(), fr = f.getBoundingClientRect(), bw = a[2] * r.width / 100, bh = a[3] * r.height / 100;
-        // fills the printed box; never under 16 px text in a 30 px box, and wide enough for three digits or the answer typed
-        var w = Math.max(bw - 4, 46, Math.min(r.width * 0.3, x.value.length * 9 + 16)), h = Math.max(30, Math.min(bh - 4, 40));
+        var r = contentRect(im), fr = f.getBoundingClientRect(), bw = a[2] * r.width / 100, bh = a[3] * r.height / 100;
+        // covers the printed box and its outline (16 px text); grows with the answer typed, up to a[5] % of the picture
+        var w = Math.max(bw + 4, 34, Math.min(r.width * (a[5] || 30) / 100, x.value.length * 9 + 16)), h = Math.max(24, bh + 4);
         x.style.width = w + "px"; x.style.height = h + "px";
-        x.style.left = (r.left - fr.left + a[0] * r.width / 100 + (bw - w) / 2) + "px"; x.style.top = (r.top - fr.top + a[1] * r.height / 100 + (bh - h) / 2) + "px";
+        x.style.left = Math.max(0, r.left - fr.left + a[0] * r.width / 100 + (bw - w) / 2) + "px"; x.style.top = (r.top - fr.top + a[1] * r.height / 100 + (bh - h) / 2) + "px";
         x.dataset.name = a[4] || "";
         out.push(x); }); } }
   if (k.gaps || k.boxes || k.table) [].forEach.call(root.querySelectorAll(".qtext"), function(q){
@@ -431,8 +445,15 @@ function slotsFor(root, p){ var k = slotKind(p), out = [];
         else if (t) fr.appendChild(document.createTextNode(t)); });
       n.parentNode.replaceChild(fr, n); });
     if (k.table) q.querySelectorAll(".qtab td.blank").forEach(function(c){ var x = document.createElement("input"); x.className = "slot cell"; x.setAttribute("aria-label", "Missing entry"); c.appendChild(x); });
-    out = out.concat([].slice.call(q.querySelectorAll("input.slot"))); });
+    out = out.concat([].slice.call(q.querySelectorAll("input.slot:not(.onfig)")).map(function(x){ x.dataset.name = x.dataset.name || boxName(x); return x; })); });
   return out; }
+// a box inside a nuclide is named by its particle and place, as the scheme says it: "Np, bottom number"
+var PARTICLE = {"α": "Alpha particle", "β": "Beta particle", "γ": "Gamma ray", "n": "Neutron", "p": "Proton", "e": "Electron",
+  H: "Hydrogen", He: "Helium", C: "Carbon", N: "Nitrogen", Co: "Cobalt", Kr: "Krypton", Sr: "Strontium", I: "Iodine", Cs: "Caesium", Ba: "Barium", Pb: "Lead", Bi: "Bismuth", Po: "Polonium", Rn: "Radon", Ra: "Radium", Th: "Thorium", Pa: "Protactinium", U: "Uranium", Np: "Neptunium", Pu: "Plutonium", Am: "Americium"};
+function boxName(x){ var st = x.closest(".nst"), nu = x.closest(".nuc"); if (!st || !nu) return "";
+  var top = st.firstElementChild && st.firstElementChild.contains(x), sym = "";
+  for (var n = st.nextSibling; n && !sym; n = n.nextSibling) sym = (n.textContent || "").trim().replace(/[⁺⁻+\-−]+$/, "");
+  return (PARTICLE[sym] || sym || "Nucleus") + ", " + (top ? "top" : "bottom") + " number"; }
 // root: the part's own box (or the whole page for a single question); ans: its stored answer; lock: once committed
 function slotify(root, p, ans, lock, ta){ if (!root || p.opts.length || onPaper(p)) return;
   var xs = slotsFor(root, p); if (!xs.length) return;
@@ -449,12 +470,18 @@ function slotify(root, p, ans, lock, ta){ if (!root || p.opts.length || onPaper(
 function slotAll(){
   if (RV && (RV.started || RV.submitted) && document.querySelector("[data-b]")) document.querySelectorAll(".ritem[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b]; if (b) slotify(el, b.part, b.ans, RV.submitted, el.querySelector("[data-bans]")); });
 }
-function fitEqs(){ document.querySelectorAll(".eq").forEach(function(e){ var weq = e.classList.contains("weq"), p = e.closest("p");
+function fitEqs(){
+  // an equation in a scheme line wider than its box (on a phone) is set smaller, to 14 px; past that it scrolls sideways
+  document.querySelectorAll(".ms .pt > .nobr").forEach(function(e){ e.style.fontSize = ""; if (e.scrollWidth > e.clientWidth + 1) fitEq(e, 14);
+    e.classList.toggle("eqscroll", e.scrollWidth > e.clientWidth + 1); });
+  document.querySelectorAll(".eq").forEach(function(e){ var weq = e.classList.contains("weq"), p = e.closest("p");
   if (p) p.classList.remove("weqp");
   fitEq(e, weq ? 14 : 13);
   // too long for its column even then: on laptops the formula (with its "Use the formula" line) moves to a row of its own
   // across both columns; elsewhere it takes the card's whole width
-  if (e.scrollWidth > e.parentElement.clientWidth + 1 && weq){ if (e.closest(".qsplit")) liftEq(e); else if (p) p.classList.add("weqp"); fitEq(e, 14); } }); }
+  if (e.scrollWidth > e.parentElement.clientWidth + 1 && weq){ if (e.closest(".qsplit")) liftEq(e); else if (p) p.classList.add("weqp"); fitEq(e, 14); }
+  // still too long (one formula, on a phone): it scrolls sideways in its own line, faded at the edge to show there is more
+  e.classList.toggle("eqscroll", e.scrollWidth > e.clientWidth + 1); e.onscroll = function(){ e.classList.toggle("eqend", e.scrollLeft + e.clientWidth >= e.scrollWidth - 2); }; }); }
 // shrinks an equation a little at a time until it fits its line, never below lo pixels; a nuclear equation never splits
 function fitEq(e, lo){ e.style.fontSize = ""; var room = e.parentElement.clientWidth;
   for (var n = 0; n < 6 && e.scrollWidth > room + 1; n++){ var f = parseFloat(getComputedStyle(e).fontSize); if (f <= lo) break; e.style.fontSize = Math.max(lo, Math.floor(f * room / e.scrollWidth * 9.9) / 10) + "px"; } }
@@ -488,6 +515,22 @@ function arrange(toMark, ready){
       if (spare >= Math.min(220, f.offsetHeight)){ qs.appendChild(f); if (im){ im.style.maxHeight = (spare - 60) + "px"; im.style.width = "auto"; } } });
     var lt = $(".fitbox>textarea[data-long]");
     if (ready && aq && lt && aq.scrollHeight > aq.clientHeight + 2) lt.removeAttribute("data-long");
+    // then the empty answer box gives up rows (to 3), so the question and its given values are never hidden behind it
+    var ta = $(".fitbox>textarea.ans:not(.slotted)"); if (ta && !ta.dataset.rows0) ta.dataset.rows0 = ta.rows;
+    while (ready && aq && ta && +ta.rows > 3 && aq.scrollHeight > aq.clientHeight + 2) ta.rows = +ta.rows - 1;
+    // still cut, beside a formula row: the given values in square brackets join the formula there
+    var er = $(".eqrow:not(.figrow)");
+    if (ready && aq && er && aq.scrollHeight > aq.clientHeight + 2) [].slice.call(aq.querySelectorAll(":scope > p")).forEach(function(x){ if (/^\s*\[[^\]]+\]\s*$/.test(x.textContent)) er.appendChild(x); });
+    // then set-up lines before the command word ("Each trapped atom has a mass...") move out of the question box
+    var cw = aq && aq.parentElement.dataset.cmd || "";
+    if (ready && aq && qs && cw && aq.scrollHeight > aq.clientHeight + 2){ var ps = [].slice.call(aq.querySelectorAll(":scope > p")), ci = -1;
+      ps.forEach(function(x, i){ if (ci < 0 && x.textContent.trim().toLowerCase().indexOf(cw.toLowerCase()) === 0) ci = i; });
+      // above a formula row they lead into it, as on the paper; otherwise they end the set-up
+      ps.slice(0, Math.max(0, ci)).forEach(function(x){ if (er) er.insertBefore(x, er.firstChild); else (qs.querySelector(".qtext:last-of-type") || qs).appendChild(x); }); }
+    // and an answer line ("temperature = ____ K") goes under the answer box, where the answer is written
+    if (ready && aq && ta && aq.scrollHeight > aq.clientHeight + 2) [].slice.call(aq.querySelectorAll(":scope > p")).forEach(function(x){ if (/=\s*(_{2,}|…{2,}|\.{4,})/.test(x.textContent) && !x.querySelector("input")){ x.classList.add("ansline"); ta.parentElement.insertBefore(x, ta.nextSibling); } });
+    fitSplit();
+    if (ta && ta.dataset.rows0) while (+ta.rows < +ta.dataset.rows0 && aq.scrollHeight <= aq.clientHeight){ ta.rows = +ta.rows + 1; if (aq.scrollHeight > aq.clientHeight + 2){ ta.rows = +ta.rows - 1; break; } }
     var q = $(".qside [data-check=question]"), mine = $(".qside .mine");
     if (toMark && qs && q){ var top0 = qs.getBoundingClientRect().top - qs.scrollTop, t = q.getBoundingClientRect().top - top0 - 24;
       if (mine) t = Math.max(t, mine.getBoundingClientRect().bottom - top0 + 24 - qs.clientHeight); qs.scrollTop = Math.max(0, t); }
@@ -610,7 +653,7 @@ function bItemHTML(b, k, lock){
   var h = '<div class="ritem' + (paper ? " ppart" : "") + '" data-b="' + k + '"><div class="rn">' + (paper ? esc(p.label.replace(/^\d+/, "")) : RV.A.length + k + 1) + '</div><div class="rb">' + (lock ? afterTag("b", k) : '') +
     (paper ? '<div class="src">' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div>' + (b.stem ? '<div class="stem">' + para(b.stem) + '</div>' : '')
            : '<div class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div>' + contextHTML(p)) +
-    '<div class="qtext" data-check="question">' + para(p.text) + '</div>';
+    '<div class="qtext" data-check="question">' + para(p.ans ? p.text.replace(/\n+[^\n]*=\s*_{2,}[^\n]*$/, "") : p.text) + '</div>';
   if (p.opts.length){
     h += '<div class="opts">' + p.opts.map(function(o){ var on = b.pick === o[0], cls = on ? " on" : "", mk = "";
       if (lock){ if (o[0] === p.key){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }
@@ -692,7 +735,7 @@ function renderReviewResults(){
     return '<tr><td><a href="#' + s.id + '">' + esc(s.name) + '</a></td><td><b>' + r.got + '</b> of ' + r.of + '</td><td><span class="bar"><i style="width:' + pc + '%"></i></span>' + pc + '%' + (r.open ? ' <span class="small">(' + r.open + ' to mark)</span>' : '') + '</td></tr>'; }).join("");
   if (RV.kind === "paper"){ renderPaperResults(got, of, open); return; }
   var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">Topic review: your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
-    '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks so far</span></div><div class="stat"><b>' + open + '</b><span>written answers to mark</span></div></div>' +
+    '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div>' + (open ? '<div class="stat"><b>' + open + '</b><span>written answers to mark</span></div>' : '<div class="stat"><b>' + (of ? Math.round(100 * got / of) : 0) + '%</b><span>of the marks</span></div>') + '</div>' +
     (open ? '<p>Mark your written answers in Section B below. The clock has stopped.</p>' : '') +
     '<table class="rtab"><thead><tr><th>Star</th><th>Marks</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     (open ? '' : '<div class="acts"><button class="btn done" data-rsave' + (RV.saved ? " disabled" : "") + '>' + (RV.saved ? "Saved to your stars" : "Save to your stars") + '</button></div>') + '</section>' +
@@ -721,7 +764,7 @@ function reviewClick(e){
     if (e.target.closest("[data-toff]")){ if (RV.paused){ RV.pauseMs += Date.now() - RV.pausedAt; RV.paused = false; } readReview(); RV.off = !RV.off; if (RV.off) RV.everOff = true; keepScroll(renderReviewTest); return; }
   }
   if (!RV.submitted){
-    if ((t = e.target.closest("[data-aopt]"))){ readReview(); var a = RV.A[+t.closest("[data-a]").dataset.a]; a.resp = +t.dataset.aopt; t.closest(".opts").querySelectorAll(".opt").forEach(function(b){ b.classList.toggle("on", b === t); }); return; }
+    if ((t = e.target.closest("[data-aopt]"))){ readReview(); var a = RV.A[+t.closest("[data-a]").dataset.a]; a.resp = +t.dataset.aopt; keepPaper(); t.closest(".opts").querySelectorAll(".opt").forEach(function(b){ b.classList.toggle("on", b === t); }); return; }
     if ((t = e.target.closest("[data-bopt]"))){ var b = RV.B[+t.closest("[data-b]").dataset.b]; b.pick = t.dataset.bopt; keepPaper(); t.closest(".opts").querySelectorAll(".opt").forEach(function(x){ x.classList.toggle("on", x === t); }); return; }
     return;
   }
@@ -824,7 +867,8 @@ function renderPaperResults(got, of, open){
 // order, or the final number typed; written answers are never saved
 function ansOf(p, pick, fin){
   if (p.opts.length){ var i = p.opts.map(function(o){ return o[0]; }).indexOf(pick); return i < 0 ? undefined : i; }
-  var f = String(fin || "").trim(); return f ? f.slice(0, 40) : undefined;
+  var f = String(fin || "").trim();   // the hub keeps only short answers with a digit and at most 5 letters
+  return f && f.length <= 24 && /\d/.test(f) && (f.match(/[a-z]/gi) || []).length <= 5 ? f : undefined;
 }
 function paperPart(){ return "Paper " + RV.id + " " + (RV.everOff ? "untimed" : RV.everPaused ? "paused" : "timed") + (RV.over && !RV.everOff ? " late" : ""); }
 function savePaper(){
@@ -838,8 +882,23 @@ function savePaper(){
   try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: gradeFor(got, of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
 }
 document.addEventListener("input", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a],[data-b]")){ readReview(); keepPaper(); } });
+document.addEventListener("change", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a]")){ readReview(); keepPaper(); } });
 var PKEY = "lk-paper-now-" + SLUG;
-function keepPaper(){ if (!RV || RV.kind !== "paper") return; try {
+// a topic review in progress (or marked but not yet saved) lasts through a reload, with the same questions drawn
+var RKEY = "lk-review-now-" + SLUG, RVF = ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took"];
+function keepReview(){ try {
+  if (!RV.started || RV.saved){ sessionStorage.removeItem(RKEY); return; }
+  var k = {total: RV.total, mins: RV.mins, A: RV.A.map(function(a){ return [a.item.id, a.vi, a.order, a.resp, a.star]; }),
+    B: RV.B.map(function(b){ return [b.part.id, b.ans, b.fin, b.pick, b.ticks, b.done, b.auto]; })};
+  RVF.forEach(function(f){ k[f] = RV[f]; }); sessionStorage.setItem(RKEY, JSON.stringify(k)); } catch (e) {} }
+function resumeReview(){ try { var k = JSON.parse(sessionStorage.getItem(RKEY)); if (!k) return null;
+  var items = {}, parts = {}; Q.items.forEach(function(it){ items[it.id] = it; }); S.forEach(function(st){ partsOf(st.id).forEach(function(p){ parts[p.id] = p; }); });
+  var r = {A: [], B: [], total: k.total, mins: k.mins, timer: null};
+  k.A.forEach(function(a){ if (items[a[0]]) r.A.push({item: items[a[0]], vi: a[1], order: a[2], resp: a[3], star: a[4]}); });
+  k.B.forEach(function(b){ if (parts[b[0]]) r.B.push({part: parts[b[0]], ans: b[1] || "", fin: b[2] || "", pick: b[3] || null, ticks: b[4] || {}, done: !!b[5], auto: !!b[6]}); });
+  if (r.A.length !== k.A.length || r.B.length !== k.B.length) return null;
+  RVF.forEach(function(f){ r[f] = k[f]; }); return r; } catch (e) { return null; } }
+function keepPaper(){ if (!RV) return; if (RV.kind !== "paper"){ keepReview(); return; } try {
   if (!RV.started || RV.saved){ sessionStorage.removeItem(PKEY); return; }
   sessionStorage.setItem(PKEY, JSON.stringify({id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took,
     b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick, b.ticks, b.done, b.auto]; })})); } catch (e) {} }
@@ -856,7 +915,7 @@ window.COSMOS_VIEWS = {
     examMode(false);
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
     if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
-    if (h === "review"){ RV = RVS.review || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted) renderReviewResults(); else renderReviewIntro(); return true; }
+    if (h === "review"){ RV = RVS.review || (RVS.review = resumeReview()) || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted) renderReviewResults(); else renderReviewIntro(); return true; }
     if (!m || !STAR[m[1]]) return false;
     var s = STAR[m[1]];
     if (m[2] === "spot"){ location.replace(checkUrl(s.id, "spot")); return true; }

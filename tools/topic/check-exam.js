@@ -32,11 +32,17 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
     const d = await p.evaluate(() => ({ exam: window.COSMOS_EXAM, stars: S.map(s => s.id) }));
     await p.close(); return d;
   })();
-  const star = data.stars.find(s => data.exam.some(p => p.star === s && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper));
-  const written = data.exam.find(p => p.star === star && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper);
+  // a written answer in the answer box (not one typed in boxes on the question: gaps, equations, tables)
+  const inPlace = p => /complete the (sentences?|passage|table|(nuclear )?equation)|blank spaces?|in each (space|gap)|fill in|in the boxes/i.test(String(p.text).replace(/\[\[fig:[^\]]*\]\]/g, ""));
+  const star = data.stars.find(s => data.exam.some(p => p.star === s && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper && !inPlace(p)));
+  const written = data.exam.find(p => p.star === star && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper && !inPlace(p));
   const mcq = data.exam.find(p => p.opts.length);
   for (const [w, h] of SIZES) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
+    // single questions keep their answers through a reload (sessionStorage, written as the page goes), so a check that
+    // needs a fresh question reloads with a flag that clears the store before the page's own scripts run
+    await page.addInitScript(() => { if (sessionStorage.getItem("cosmos-test-fresh")) sessionStorage.clear(); });
+    const fresh = async () => { await page.evaluate(() => sessionStorage.setItem("cosmos-test-fresh", "1")); await page.reload(); };
     const errs = []; page.on("pageerror", e => errs.push(e.message)); page.on("console", m => { if (m.type() === "error") errs.push(m.text()); });
     await page.goto(BASE + "#map"); await page.evaluate(() => { localStorage.removeItem("lk-route"); localStorage.setItem("lk-guided", "on"); });
     const over = async (where) => {
@@ -70,7 +76,7 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
     const calc = data.exam.find(p => p.ans && p.ans.v.length);
     if (calc) {
       for (const [val, want] of [[calc.ans.v[0], "right"], ["123456", "wrong"]]) {
-        await page.goto(BASE + "#" + calc.star); await page.goto(BASE + "#" + calc.star + "/exam/" + encodeURIComponent(calc.id)); await page.reload(); await page.waitForSelector("[data-fin]");
+        await page.goto(BASE + "#" + calc.star); await page.goto(BASE + "#" + calc.star + "/exam/" + encodeURIComponent(calc.id)); await fresh(); await page.waitForSelector("[data-fin]");
         await page.fill("[data-ans]", "working"); await page.fill("[data-fin]", val); await page.click("[data-commit]"); await page.waitForTimeout(200);
         const r = await page.evaluate(() => ({ ok: !!document.querySelector(".result.ok"), done: !!document.querySelector("[data-done]") }));
         if (want === "right" && (!r.ok || r.done)) bad(`${w}px: right final answer ${val} not given full marks (${calc.id})`);
@@ -94,7 +100,7 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
     // route 4SD0: no Paper 2P parts
     await page.evaluate(() => localStorage.setItem("lk-route", "4SD0"));
     for (const s of data.stars) {
-      await page.goto(BASE + "#" + s + "/exam"); await page.reload();
+      await page.goto(BASE + "#" + s + "/exam"); await fresh();
       const n = await page.evaluate(() => [...document.querySelectorAll(".prow .src")].filter(e => / Paper 2P/.test(e.textContent)).length);
       if (n) bad(`${w}px ${s}: 4SD0 sees ${n} Paper 2P parts`);
     }
