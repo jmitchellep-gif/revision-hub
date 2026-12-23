@@ -2649,6 +2649,8 @@ function fSource(x, y, col, lbl){ ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)
   ctx.fillStyle = '#3c454b'; rr(x + 18, y - 11, 12, 22, 3); ctx.fill(); trefoil(x - 6, y, 11, col); dot(x + 28, y, 5, col, '#1b2328', 1.5);
   ctx.fillStyle = '#6d7880'; ctx.fillRect(x - 7, y + 22, 6, 14); rr(x - 20, y + 34, 32, 6, 2); ctx.fill();
   if(lbl) fLab(lbl, x - 2, y + 58, {size:14, color:C.muted}); }
+/* a source or a GM tube turned to any direction; filled in by v41/pictures.js, which returns true once it has drawn one */
+let srcPic = () => false, tubePic = () => false, tubeLeft = () => false;
 function fTube(x, y, len, lbl){ len = len || 120; const tg = ctx.createLinearGradient(0, y - 15, 0, y + 15); tg.addColorStop(0, '#e2e8ec'); tg.addColorStop(.5, '#a3afb6'); tg.addColorStop(1, '#66727a');
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2; rr(x, y - 15, len, 30, 8); ctx.fillStyle = tg; ctx.fill(); ctx.restore();
   rr(x - 5, y - 17, 10, 34, 3); ctx.fillStyle = '#2b3338'; ctx.fill(); rr(x - 2, y - 11, 4, 22, 2); ctx.fillStyle = 'rgba(159,195,208,.7)'; ctx.fill();
@@ -2713,7 +2715,7 @@ function figTracer(r, detector){ const JP = bImg('j56'), bw = Math.min(r.w - 60,
   else if(detector){ const dy = Math.max(r.y + 26, bt - 190); ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 10; rr(kx - 100, dy, 200, 40, 10); ctx.fillStyle = '#66737b'; ctx.fill(); ctx.restore(); rr(kx - 92, dy + 34, 184, 8, 3); ctx.fillStyle = '#c9d3e6'; ctx.fill(); fLab('Detector', kx, dy + 18, {size:14, color:'#eef4f6'});
     for(const dx of [-22, 0, 22]) fArrow(kx - 6 + dx*.4, ky - 26, kx - 6 + dx, dy + 48, C.gamma, {wave:true, lw:2.5}); } }
 function figIrradiate(r){ const y = r.y + r.h*.6, x1 = r.x + r.w*.23, x2 = r.x + r.w*.65;
-  fApple(x1, y, 36); fSource(x1, y - 120, C.gamma, ''); fLab('Gamma source above', x1, y - 160, {size:14, color:C.muted}); for(const dx of [-18, 0, 18]) fArrow(x1 + dx, y - 92, x1 + dx, y - 50, C.gamma, {wave:true, lw:2, h:9});
+  fApple(x1, y, 36); srcPic(x1, y - 122, 50, Math.PI/2) || fSource(x1, y - 120, C.gamma, ''); fLab('Gamma source above', x1, y - 160, {size:14, color:C.muted}); for(const dx of [-18, 0, 18]) fArrow(x1 + dx, y - 92, x1 + dx, y - 50, C.gamma, {wave:true, lw:2, h:9});
   fLab(narrow() ? '1. Exposed' : '1. Exposed to gamma', x1, y + 70, {size:15});
   fArrow(r.x + r.w*.37, y, r.x + r.w*.51, y, C.muted, {lw:3}); fApple(x2, y, 36); fTube(x2 + 48, y, 84, ''); fLab('2. Source taken away,', x2 + 30, y + 70, {size:15}); fLab('then counted', x2 + 30, y + 90, {size:15}); }
 function figContam(r){ const y = r.y + r.h*.58, x = r.x + r.w*.38; fApple(x, y, 44); fDrops(x, y - 6, 40); fLab('Radioactive liquid spilt on it', x, y + 78, {size:15}); fTube(x + 80, y, 130, ''); fLab('GM tube', x + 145, y + 34, {size:14, color:C.muted}); }
@@ -2756,7 +2758,7 @@ function figChain(r, A, Z, steps){ const n = steps.length + 1, bw = Math.min(150
     if(i < n - 1){ const t = steps[i], ax = x + bw + 8, bx = x + bw + gap - 8; fArrow(ax, cy, bx, cy, RAD[t].c, {lw:4}); txt(RAD[t].sym, (ax + bx)/2, cy - 24, {size:26, w:800, color:RAD[t].c, align:'center'}); if(!narrow()) txt(RAD[t].name.toLowerCase(), (ax + bx)/2, cy + 20, {size:14, w:700, color:RAD[t].c, align:'center'}); } } }
 function figFoodTray(r){ const y = r.y + r.h*.62, cx = r.x + r.w/2; rr(cx - 150, y, 300, 20, 6); ctx.fillStyle = '#8b979e'; ctx.fill();
   for(let i = 0; i < 4; i++) fApple(cx - 105 + i*70, y - 30, 28);
-  fSource(cx, y - 170, C.gamma, ''); for(const dx of [-60, 0, 60]) fArrow(cx + dx*.3, y - 142, cx + dx, y - 70, C.gamma, {wave:true, lw:2, h:9}); fLab('Gamma source', cx + 80, y - 170, {size:14, color:C.muted, align:'left'}); }
+  srcPic(cx, y - 170, 54, Math.PI/2) || fSource(cx, y - 170, C.gamma, ''); for(const dx of [-60, 0, 60]) fArrow(cx + dx*.3, y - 142, cx + dx, y - 70, C.gamma, {wave:true, lw:2, h:9}); fLab('Gamma source', cx + 80, y - 170, {size:14, color:C.muted, align:'left'}); }
 function figBlobs(r, list){ const n = list.length, cy = r.y + r.h/2 - 14; list.forEach(([lbl, k], i) => { const x = r.x + r.w*(i + 1)/(n + 1), R = 46*k; const g = ctx.createRadialGradient(x - R*.3, cy - R*.3, 4, x, cy, R); g.addColorStop(0, '#ffd0a8'); g.addColorStop(.6, C.proton); g.addColorStop(1, '#5a3b2c'); dot(x, cy, R, g); fLab(lbl, x, cy + 80, {size:17}); }); }
 /* v20 (item 210): a plain bulleted list, not boxes, so it cannot be mistaken for answer buttons */
 function figTiles(r, list, foot){ ctx.save(); ctx.font = `600 18px ${FONT}`; const mw = Math.max(...list.map(s => ctx.measureText(s).width)) + 34; ctx.restore();
@@ -2781,7 +2783,7 @@ function figSmokeAlarm(r){ const w = Math.min(r.w*.5, 300), h = Math.min(r.h*.4,
   rr(x, y, w, h, 10); ctx.fillStyle = '#132229'; ctx.fill();
   const px0 = x + 44, px1 = x + w - 10, tpy = y + 8, bpy = y + h - 18;
   for(const py of [tpy, bpy]){ const gg = ctx.createLinearGradient(0, py, 0, py + 10); gg.addColorStop(0, '#dfe5e8'); gg.addColorStop(1, '#8e9aa1'); ctx.fillStyle = gg; rr(px0, py, px1 - px0, 10, 3); ctx.fill(); }
-  rr(x + 6, y + h/2 - 18, 30, 36, 5); ctx.fillStyle = '#5b6a72'; ctx.fill(); trefoil(x + 20, y + h/2, 8, C.yellow);
+  if(!srcPic(x + 22, y + h/2, 38, 0)){ rr(x + 6, y + h/2 - 18, 30, 36, 5); ctx.fillStyle = '#5b6a72'; ctx.fill(); trefoil(x + 20, y + h/2, 8, C.yellow); }
   for(const a of [-.32, -.1, .12, .34]) fArrow(x + 40, y + h/2 + a*30, x + 40 + (w - 80)*(.55 + Math.abs(a)), y + h/2 + a*(h - 60), rgba(C.alpha, .85), {lw:2, h:7});
   let sd = 7; const rnd = () => (sd = (sd*16807) % 2147483647)/2147483647; for(let i = 0; i < 9; i++) fIon(px0 + 30 + rnd()*(px1 - px0 - 50), tpy + 24 + rnd()*(bpy - tpy - 36), i % 2, 6.5);
   const mx = x + w + 74, my = y + h/2 - 6, yT = tpy + 5, yB = bpy + 5;
@@ -2796,10 +2798,10 @@ function figGauge(r, o={}){ const cy = r.y + r.h*.52, x0 = r.x + r.w*.1, x1 = r.
   ctx.fillStyle = '#f4f1e6'; ctx.fillRect(x0, cy - th/2, x1 + 30 - x0, th); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(x0, cy + th/2 - 1.5, x1 + 30 - x0, 1.5);
   for(const wx of [x0 + 96, x1 - 20]){ fWheel(wx, cy - th/2 - 15, 15); fWheel(wx, cy + th/2 + 15, 15); }
   fArrow(x1 + 38, cy, x1 + 76, cy, C.muted, {lw:2.5, h:9}); fLab('Paper', x1 + 56, cy + 22, {size:14, color:C.muted});
-  const sy = cy + 78; ctx.fillStyle = '#6d7880'; ctx.fillRect(cx - 4, sy + 12, 8, 22); rr(cx - 26, sy - 18, 52, 32, 6); ctx.fillStyle = '#5b6a72'; ctx.fill(); rr(cx - 8, sy - 24, 16, 8, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(cx, sy - 2, 9, C.yellow);
+  const sy = cy + 78; ctx.fillStyle = '#6d7880'; ctx.fillRect(cx - 4, sy + 12, 8, 22); if(!srcPic(cx, sy - 3, 48, -Math.PI/2)){ rr(cx - 26, sy - 18, 52, 32, 6); ctx.fillStyle = '#5b6a72'; ctx.fill(); rr(cx - 8, sy - 24, 16, 8, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(cx, sy - 2, 9, C.yellow); }
   fLab(o.src || 'Source', cx + 34, sy, {size:14, color:C.muted, align:'left'});
   const col = o.ray ? RAD[o.ray].c : C.muted; fArrow(cx, sy - 28, cx, cy + th/2 + 6, col, {lw:3, dash:[7, 5], h:8});
-  const tg = ctx.createLinearGradient(cx - 14, 0, cx + 14, 0); tg.addColorStop(0, '#e2e8ec'); tg.addColorStop(.5, '#a3afb6'); tg.addColorStop(1, '#66727a'); rr(cx - 14, cy - 96, 28, 78, 7); ctx.fillStyle = tg; ctx.fill(); rr(cx - 16, cy - 22, 32, 8, 3); ctx.fillStyle = '#2b3338'; ctx.fill();
+  if(!tubePic(cx, cy - 14, 84)){ const tg = ctx.createLinearGradient(cx - 14, 0, cx + 14, 0); tg.addColorStop(0, '#e2e8ec'); tg.addColorStop(.5, '#a3afb6'); tg.addColorStop(1, '#66727a'); rr(cx - 14, cy - 96, 28, 78, 7); ctx.fillStyle = tg; ctx.fill(); rr(cx - 16, cy - 22, 32, 8, 3); ctx.fillStyle = '#2b3338'; ctx.fill(); }
   fLab('Detector', cx - 24, cy - 60, {size:14, color:C.muted, align:'right'});
   const bx = cx + 70, by = r.y + 18, bw = 136; ctx.strokeStyle = '#222b30'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx, cy - 96); ctx.bezierCurveTo(cx, cy - 126, bx - 30, by + 60, bx - 8, by + 50); ctx.stroke();
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3; rr(bx - 8, by, bw + 16, 84, 10); ctx.fillStyle = '#d9cfa8'; ctx.fill(); ctx.restore(); rr(bx, by + 8, bw, 44, 6); ctx.fillStyle = '#10221a'; ctx.fill();
@@ -2829,7 +2831,7 @@ function figBody(r, kind){ const s = Math.min(170, r.h*.52), px = r.x + r.w*.3, 
 
 /* a syringe in a sealed packet under a source */
 function figSyringe(r, o={}){ const cx = r.x + r.w/2, top = r.y + 20, py = r.y + r.h*.66, pw = Math.min(330, r.w*.6), ph = 74, col = o.t ? RAD[o.t].c : '#c9d3d8';
-  rr(cx - 44, top, 88, 44, 8); ctx.fillStyle = '#5f6b73'; ctx.fill(); rr(cx - 14, top + 44, 28, 8, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(cx, top + 22, 12, C.yellow); fLab(o.src || 'Source', cx + 56, top + 22, {size:15, color:C.muted, align:'left'});
+  if(!srcPic(cx, top + 22, 66, Math.PI/2)){ rr(cx - 44, top, 88, 44, 8); ctx.fillStyle = '#5f6b73'; ctx.fill(); rr(cx - 14, top + 44, 28, 8, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(cx, top + 22, 12, C.yellow); } fLab(o.src || 'Source', cx + 56, top + 22, {size:15, color:C.muted, align:'left'});
   for(const dx of [-70, 0, 70]) fArrow(cx + dx*.25, top + 58, cx + dx, py - ph/2 - 8, col, {wave:o.t === 'gamma', lw:2.5, h:8}); if(o.q) fQ(cx + 108, py - ph/2 - 22, 28);
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3; rr(cx - pw/2, py - ph/2, pw, ph, 8); ctx.fillStyle = 'rgba(201,211,230,.2)'; ctx.fill(); ctx.restore(); ctx.strokeStyle = '#c9d3e6'; ctx.lineWidth = 2; rr(cx - pw/2, py - ph/2, pw, ph, 8); ctx.stroke();
   ctx.strokeStyle = 'rgba(201,211,230,.6)'; ctx.lineWidth = 1.5; for(const ex of [cx - pw/2 + 4, cx + pw/2 - 20]) for(let i = 0; i < 5; i++){ ctx.beginPath(); ctx.moveTo(ex + i*4, py - ph/2 + 4); ctx.lineTo(ex + i*4, py + ph/2 - 4); ctx.stroke(); }
@@ -3128,8 +3130,8 @@ function cardPress(r){ const box = (x, n, l1, l2, seed) => { const w = 132, h = 
   box(r.x + 8, 4, 'Low pressure', 'few collisions', 7); box(r.x + 160, 22, 'High pressure', 'many collisions', 13); }
 return {cardBg, cardPen, cardDist, cardCorr, cardIon, cardCell, cardTwoCurves, cardMod, cardEnergy, cardShield, cardPress}; })();
 const cardBg = (...a) => (narrow() ? cardBgPhone : CARD39.cardBg)(...a);
-const cardPen = (...a) => (narrow() ? cardPenPhone : CARD39.cardPen)(...a);
-const cardDist = (...a) => (narrow() ? cardDistPhone : CARD39.cardDist)(...a);
+let cardPen = (...a) => (narrow() ? cardPenPhone : CARD39.cardPen)(...a);
+let cardDist = (...a) => (narrow() ? cardDistPhone : CARD39.cardDist)(...a);
 const cardCorr = (...a) => (narrow() ? cardCorrPhone : CARD39.cardCorr)(...a);
 const cardIon = (...a) => (narrow() ? cardIonPhone : CARD39.cardIon)(...a);
 const cardCell = (...a) => (narrow() ? cardCellPhone : CARD39.cardCell)(...a);
@@ -6033,7 +6035,7 @@ SIMS.push({
     for(const o of this.ions){ const pos = o.s > 0; dot(o.x, o.y, 6, pos ? '#ffd27a' : '#9fd8f7'); txt(pos ? '+' : '−', o.x, o.y - .5, {size:11, w:900, color:pos ? '#3a2a00' : '#0b2a3a', align:'center'}); }
     for(const h of this.flash || []){ ctx.globalAlpha = Math.max(0, 1 - h.t/.35); dot(h.x, h.y, 4 + h.t*20, null, '#eaf2f5', 1.5); } ctx.globalAlpha = 1;
     // the alpha source, inside the case
-    rr(c.x + 6, c.y + c.h/2 - 18, 30, 36, 5); ctx.fillStyle = '#5b6a72'; ctx.fill(); rr(c.x + 32, c.y + c.h/2 - 8, 6, 16, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(c.x + 20, c.y + c.h/2, 8, C.yellow);
+    if(!srcPic(c.x + 21, c.y + c.h/2, 42, 0)){ rr(c.x + 6, c.y + c.h/2 - 18, 30, 36, 5); ctx.fillStyle = '#5b6a72'; ctx.fill(); rr(c.x + 32, c.y + c.h/2 - 8, 6, 16, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(c.x + 20, c.y + c.h/2, 8, C.yellow); }
     ctx.save(); ctx.beginPath(); rr(c.x, c.y, c.w, c.h, 10); ctx.clip(); this.rays(); ctx.restore();
     // the circuit: wires, battery and a current meter, with charge moving round
     const mx = Math.min(W - 60, c.x + c.w + 96), my = c.y + c.h/2 - 18, yT = tpy + 5, yB = bpy + 5, bx = mx, byy = c.y + c.h - 20;
@@ -6065,10 +6067,10 @@ SIMS.push({
     for(const wx of [x0 + 120, x0 + w - 30]){ wheel(wx, p.py - th/2 - 15, 15, roll/15); wheel(wx, p.py + th/2 + 15, 15, -roll/15); }
     fArrow(x0 + w + 6, p.py, x0 + w + 44, p.py, C.muted, {lw:2.5, h:9}); txt('Paper', x0 + w + 26, p.py + 20, {size:12, w:700, color:C.muted, align:'center'});
     // source below
-    ctx.fillStyle = '#6d7880'; ctx.fillRect(p.sx - 4, p.sy + 10, 8, g.bench - p.sy - 10); rr(p.sx - 24, p.sy - 18, 48, 30, 6); ctx.fillStyle = '#5b6a72'; ctx.fill(); rr(p.sx - 8, p.sy - 24, 16, 8, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(p.sx, p.sy - 3, 8, C.yellow);
+    ctx.fillStyle = '#6d7880'; ctx.fillRect(p.sx - 4, p.sy + 10, 8, g.bench - p.sy - 10); if(!srcPic(p.sx, p.sy - 3, 46, -Math.PI/2)){ rr(p.sx - 24, p.sy - 18, 48, 30, 6); ctx.fillStyle = '#5b6a72'; ctx.fill(); rr(p.sx - 8, p.sy - 24, 16, 8, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(p.sx, p.sy - 3, 8, C.yellow); }
     this.rays();
     // detector above: a GM tube pointing down, wired to a counter
-    const tg = ctx.createLinearGradient(p.dx - 14, 0, p.dx + 14, 0); tg.addColorStop(0, '#e2e8ec'); tg.addColorStop(.5, '#a3afb6'); tg.addColorStop(1, '#66727a'); rr(p.dx - 14, p.dy - 74, 28, 78, 7); ctx.fillStyle = tg; ctx.fill(); rr(p.dx - 16, p.dy, 32, 8, 3); ctx.fillStyle = '#2b3338'; ctx.fill();
+    if(!tubePic(p.dx, p.dy + 8, 84)){ const tg = ctx.createLinearGradient(p.dx - 14, 0, p.dx + 14, 0); tg.addColorStop(0, '#e2e8ec'); tg.addColorStop(.5, '#a3afb6'); tg.addColorStop(1, '#66727a'); rr(p.dx - 14, p.dy - 74, 28, 78, 7); ctx.fillStyle = tg; ctx.fill(); rr(p.dx - 16, p.dy, 32, 8, 3); ctx.fillStyle = '#2b3338'; ctx.fill(); }
     ctx.fillStyle = '#56616a'; ctx.fillRect(p.dx - 60, p.dy - 50, 46, 6); ctx.fillRect(p.dx - 64, p.dy - 50, 8, g.bench - p.dy + 50);
     const nar = narrow(), cw = nar ? 108 : 136, cx = nar ? W - cw - 8 : p.dx + 96, cy = p.dy - 112, ch = 84; ctx.strokeStyle = '#222b30'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(p.dx, p.dy - 74); ctx.bezierCurveTo(p.dx, p.dy - 100, cx - 30, cy + ch - 10, cx, cy + ch - 24); ctx.stroke();
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3; rr(cx, cy, cw, ch, 10); ctx.fillStyle = '#d9cfa8'; ctx.fill(); ctx.restore(); rr(cx + 9, cy + 9, cw - 18, 40, 6); ctx.fillStyle = '#10221a'; ctx.fill();
@@ -6107,7 +6109,7 @@ SIMS.push({
       txt(side ? {fresh:'Fresh apple', cont:'Contaminated', washed:'Washed'}[st] : {fresh:'Fresh apple', irr:'Irradiated'}[st], ax, ay - r*(JA ? 1.75 : 1) - (JA ? 12 : 22) - (narrow() ? 22 : 0), {size:14, w:800, color:'#eaf2f5', align:'center'});
       // GM tube on a stand, window facing the apple, cable up to the counter
       ctx.fillStyle = '#6d7880'; ctx.fillRect(tx + 40, ay + 12, 6, g.bench - ay - 20); rr(tx + 28, g.bench - 10, 30, 8, 3); ctx.fill();
-      const tg = ctx.createLinearGradient(0, ay - 13, 0, ay + 13); tg.addColorStop(0, '#e2e8ec'); tg.addColorStop(.5, '#a3afb6'); tg.addColorStop(1, '#66727a'); rr(tx, ay - 13, 86, 26, 7); ctx.fillStyle = tg; ctx.fill(); rr(tx - 4, ay - 15, 8, 30, 3); ctx.fillStyle = '#2b3338'; ctx.fill();
+      if(!tubeLeft(tx - 4, ay, 92)){ const tg = ctx.createLinearGradient(0, ay - 13, 0, ay + 13); tg.addColorStop(0, '#e2e8ec'); tg.addColorStop(.5, '#a3afb6'); tg.addColorStop(1, '#66727a'); rr(tx, ay - 13, 86, 26, 7); ctx.fillStyle = tg; ctx.fill(); rr(tx - 4, ay - 15, 8, 30, 3); ctx.fillStyle = '#2b3338'; ctx.fill(); }
       const cw = narrow() ? 86 : Math.min(140, S*.38), cx = Math.min(side*S + S - cw - (narrow() ? 3 : 12), tx + 86 - cw*.2), cy = g.top + 22, ch = 92;
       ctx.strokeStyle = '#222b30'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(tx + 86, ay); ctx.bezierCurveTo(tx + 120, ay, cx + cw*.6, ay - 10, cx + cw*.6, cy + ch); ctx.stroke();
       ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3; rr(cx, cy, cw, ch, 10); ctx.fillStyle = '#d9cfa8'; ctx.fill(); ctx.restore();
@@ -6115,7 +6117,7 @@ SIMS.push({
       txt(busy ? '…' : fmt(live), cx + cw - 18, cy + 32, {size:24, w:800, color:C.yellow, align:'right'}); txt('counts/min', cx + cw/2, cy + 72, {size:12, w:700, color:'#4a4330', align:'center'});
       // the gamma source (left) or the dust (right) while the demo runs
       if(!side && a && a.k === 'irr'){ const down = clamp(a.t/.6, 0, 1), up = clamp((a.t - 2.5)/.6, 0, 1), sy = g.top + 4 + (down - up)*30; ctx.globalAlpha = 1 - up*.9;
-        rr(ax - 30, sy, 60, 32, 6); ctx.fillStyle = '#56616a'; ctx.fill(); trefoil(ax, sy + 16, 8, C.yellow); txt('Gamma source', ax, sy + 44, {size:12, w:800, color:'#eaf2f5', align:'center'});
+        if(!srcPic(ax, sy + 14, 46, Math.PI/2)){ rr(ax - 30, sy, 60, 32, 6); ctx.fillStyle = '#56616a'; ctx.fill(); trefoil(ax, sy + 16, 8, C.yellow); } txt('Gamma source', ax, sy + 44, {size:12, w:800, color:'#eaf2f5', align:'center'});
         if(a.t > .6 && a.t < 2.5){ ctx.strokeStyle = C.gamma; ctx.lineWidth = 2.4; const ph = a.t*12; for(const ox of [-20, -7, 6, 19]){ ctx.beginPath(); for(let q = 0; q <= g.bench - 22 - sy - 40; q += 3){ const yy = sy + 36 + q, xx = ax + ox + Math.sin(q/5 + ph)*3; q ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); } this.bugs = Math.max(0, Math.round(12*(1 - (a.t - .8)/1.4))); }
         ctx.globalAlpha = 1; }
       if(side && a && a.k === 'cont'){ const tip = clamp(a.t/.4, 0, 1); ctx.save(); ctx.translate(ax - 8, g.top + 46); ctx.rotate(-.8*tip); rr(-24, -13, 48, 26, 6); ctx.fillStyle = '#56616a'; ctx.fill(); trefoil(0, 0, 7, C.yellow); ctx.restore(); txt('Radioactive dust', ax - 8, g.top + 74, {size:12, w:800, color:'#eaf2f5', align:'center'}); } } },
@@ -6132,7 +6134,7 @@ SIMS.push({
     if(nar){ lab('Cell membrane', p.cx + 10, p.cy - p.R*.82, p.cx - 46, p.cy - p.R - 22); lab('Nucleus (DNA)', p.cx, p.cy + p.R*.36, p.cx - 46, p.cy + p.R + 16); lab('Cytoplasm', p.cx - p.R*.62, p.cy + p.R*.2, p.cx - 46, p.cy + p.R + 36); }
     lab(narrow() ? 'Dead layer' : 'Dead outer layer', dx + 4, t1 - 30, dx - 22, t1 - 18, 'right'); lab('Living skin', p.skin + 9, t0 + 34, dx - 22, t0 + 22, 'right');
     // the source: outside the body, or swallowed and sitting in the tissue
-    const sx = p.sx, sy = p.sy; rr(sx - 24, sy - 18, 34, 36, 6); ctx.fillStyle = '#5b6a72'; ctx.fill(); rr(sx + 6, sy - 7, 6, 14, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(sx - 7, sy, 8, C.yellow);
+    const sx = p.sx, sy = p.sy; if(!srcPic(sx - 8, sy, 44, 0)){ rr(sx - 24, sy - 18, 34, 36, 6); ctx.fillStyle = '#5b6a72'; ctx.fill(); rr(sx + 6, sy - 7, 6, 14, 2); ctx.fillStyle = '#3c454b'; ctx.fill(); trefoil(sx - 7, sy, 8, C.yellow); }
     inside ? pill('Swallowed source', sx - 7, sy + 34, {size:12, align:'center'}) : txt('Source', sx - 7, sy + 32, {size:12, w:700, color:C.muted, align:'center'});
     ctx.save(); ctx.beginPath(); ctx.rect(0, t0, W, t1 - t0); ctx.clip(); this.rays(); ctx.restore();
     for(const o of this.ions){ ctx.globalAlpha = Math.max(0, 1 - o.t/1.6); txt('+', o.x, o.y, {size:12, w:900, color:'#ffe08a', align:'center'}); } ctx.globalAlpha = 1;
@@ -6454,7 +6456,7 @@ function rtSlice(cx, cy, s, n, rad, f, o={}){ const rx = 120*s, ry = 78*s, tx = 
     if(fi > 0 && rad !== 'alpha'){ ctx.save(); ctx.lineCap = 'butt'; ctx.strokeStyle = rgba(C.verm, .62*fi/n); ctx.lineWidth = 20*s; ctx.beginPath(); ctx.moveTo(h.hx + h.dx*h.t0, h.hy + h.dy*h.t0); ctx.lineTo(h.hx + h.dx*end, h.hy + h.dy*end); ctx.stroke(); ctx.restore(); }
     if(o.on && o.on[i]){ const col = RAD[rad].c, ph = o.ph || 0, e2 = gam ? h.t1 + 14*s : end; ctx.save(); ctx.translate(h.hx, h.hy); ctx.rotate(Math.atan2(h.dy, h.dx)); ctx.strokeStyle = col; ctx.lineWidth = 2.6; for(const off of [-6*s, 0, 6*s]){ ctx.beginPath(); for(let q = 14*s; q <= e2; q += 3){ const yy = off + (gam ? Math.sin((q - ph*260)/5)*3 : 0); q === 14*s ? ctx.moveTo(q, yy) : ctx.lineTo(q, yy); } if(!gam) ctx.setLineDash(rad === 'beta' ? [7, 5] : []); ctx.stroke(); } ctx.restore(); if(!gam) dot(h.hx + h.dx*end, h.hy + h.dy*end, 5, col); } });
   const tot = AN.reduce((a, _, i) => a + (f[i] || 0), 0)/n, tg = ctx.createRadialGradient(tx, ty, 1, tx, ty, 15*s); tg.addColorStop(0, '#4a2338'); tg.addColorStop(1, '#7c3f5e'); dot(tx, ty, 12*s, tg, '#3a1a2c', 1.5); if(rad === 'gamma' && tot > 0){ const g2 = ctx.createRadialGradient(tx, ty, 2, tx, ty, 22*s); g2.addColorStop(0, rgba(C.verm, .75*tot)); g2.addColorStop(1, rgba(C.verm, 0)); dot(tx, ty, 22*s, g2); }
-  (o.heads || AN).forEach(a => { const r = a*Math.PI/180, hx = cx + Math.cos(r)*Rg, hy = cy + Math.sin(r)*Rg; ctx.save(); ctx.translate(hx, hy); ctx.rotate(r + Math.PI/2); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 8; rr(-24*s, -17*s, 48*s, 34*s, 7*s); ctx.fillStyle = '#7d8a91'; ctx.fill(); ctx.shadowBlur = 0; ctx.fillStyle = '#3c454b'; ctx.fillRect(-9*s, 13*s, 18*s, 8*s); ctx.restore(); trefoil(hx, hy, 9*s, C.yellow); });
+  (o.heads || AN).forEach(a => { const r = a*Math.PI/180, hx = cx + Math.cos(r)*Rg, hy = cy + Math.sin(r)*Rg; if(srcPic(hx, hy, 60*s, r + Math.PI)) return; ctx.save(); ctx.translate(hx, hy); ctx.rotate(r + Math.PI/2); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 8; rr(-24*s, -17*s, 48*s, 34*s, 7*s); ctx.fillStyle = '#7d8a91'; ctx.fill(); ctx.shadowBlur = 0; ctx.fillStyle = '#3c454b'; ctx.fillRect(-9*s, 13*s, 18*s, 8*s); ctx.restore(); trefoil(hx, hy, 9*s, C.yellow); });
   return {tx, ty, rx, ry, Rg}; }
 function figRT(r, n, o={}){ const s = Math.min((r.h - 30)/330, (r.w - 40)/520), cx = r.x + r.w*(o.cx || .5), cy = r.y + r.h/2 - 4, rad = o.rad || 'gamma', P = rtSlice(cx, cy, s, n, rad, o.dose === false ? [] : RT_ANG(n).map(() => 1), {on:RT_ANG(n).map(() => !o.noBeam)});
   if(o.lbl !== false){ fLead('Tumour', P.tx + 8*s, P.ty + 6*s, cx + P.rx + 40*s, cy + P.ry*.55); fLead(o.src || 'Gamma source', cx + 20*s, cy - P.Rg - 4*s, cx + P.rx + 40*s, cy - P.Rg + 16*s); } }
@@ -6524,7 +6526,7 @@ function figPipe(r, o={}){ const x0 = r.x + 50, x1 = r.x + r.w - 50, road = r.y 
       const P = rtSlice(cx, cy, s, n, this.rad, this.rtF || [], {on:AN.map((_, i) => i === cur), ph:on ? a.t : 0, heads:on ? [AN[cur]] : n === 1 ? AN : AN});
       const lab = (t, x1, y1, x2, y2) => { ctx.strokeStyle = 'rgba(10,20,26,.85)'; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.strokeStyle = 'rgba(234,242,245,.9)'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); pill(t, x2 + 4, y2, {size:12}); };
       const lx = Math.min(W - 150, cx + P.Rg + 34); lab('Tumour', P.tx + 8, P.ty + 4, lx, cy + 30); lab(this.rad === 'gamma' ? 'Gamma source' : RAD[this.rad].name + ' source', cx + 18*s, cy - P.Rg, lx, cy - P.Rg + 24); lab('Healthy tissue', cx + P.rx*.72, cy - P.ry*.3, lx, cy - 24);
-      pill('A slice through the body', 30, g.top + 22, {size:12}); },
+      if(narrow()) pill('A slice through the body', W - 12, g.top + 14, {size:12, align:'right'}); else pill('A slice through the body', 30, g.top + 22, {size:12}); },
   }); }
 /* ===================== v25 (item 348): Uses and dangers, Easier Learn and Check ===================== */
 {
@@ -7110,7 +7112,7 @@ SIMS.push({
     <div class="def"><b>Fusion</b>: two small nuclei (hydrogen) join to make a larger nucleus (helium). A little mass is lost and released as energy.</div>
     <p>Nuclei are positive, so there is <b>electrostatic repulsion</b> between them. Fusion needs them to move very fast (a <b>very high temperature</b>) and to be packed close together (a <b>high pressure</b>). This is why fusion happens in stars.</p>`; },
   step(dt){ this.autoT -= dt; if(this.autoT <= 0 && !this.wk){ this.autoT = .4; if(!this.busy()) this.fire(); } },
-  anim(dt){ if(this.wk){ this.wk.t += dt; return; } if(this.slow) dt *= .3;
+  anim(dt){ if(this.wk){ this.wk.t += dt; return; } if(this.slow) dt *= .3; this.at = (this.at || 0) + (this.streaming() ? dt : 0);
     const th = this.tHit();
     for(const s of this.shots){ s.t += dt;
       if(!s.hit && s.t >= th){ s.hit = true;
@@ -7119,6 +7121,26 @@ SIMS.push({
         renderControls(); }
       if(s.t > th + 2.2) s.done = true; }
     this.shots = this.shots.filter(s => !s.done); },
+  /* the slow neutrons in the fuel rod only drift while nothing is happening in the window */
+  streaming(){ return !this.shots.length && !app.playing && !this.slow; },
+  /* v20 (item 225): fission does not happen in a collider. Its view is the inside of a reactor fuel rod, next to the graphite moderator. */
+  frameFis(g, bench){ const {wx, wy, ww, wh, cy, cx} = g;
+    const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2d2823'); bg.addColorStop(1, '#171411'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const vg = ctx.createRadialGradient(cx, cy, 0, cx, cy, ww*.6); vg.addColorStop(0, '#143026'); vg.addColorStop(1, '#07130f'); rr(wx, wy, ww, wh, 10); ctx.fillStyle = vg; ctx.fill();
+    ctx.save(); rr(wx, wy, ww, wh, 10); ctx.clip();
+    const mw = Math.min(110, ww*.12), x0 = wx + (this.fast ? 0 : mw) + 26;
+    // other uranium nuclei in the fuel, faint and far behind
+    for(let j = 0, y = wy + 40; y < wy + wh - 20; y += 52, j++) for(let x = x0 + (j % 2)*30; x < wx + ww - 10; x += 60){ if(Math.abs(y - cy) < 44 || Math.hypot(x - cx, y - cy) < g.nR*3.2) continue; dot(x, y, 9, 'rgba(0,158,115,.16)', 'rgba(0,158,115,.24)', 1); }
+    // slow neutrons drifting about in the fuel
+    if(this.streaming()){ const tt = this.at || 0; for(let i = 0; i < 6; i++){ const a = i*2.4 + 1, px = x0 + ((i*197 + tt*22*Math.cos(a)) % (ww - mw - 60) + (ww - mw - 60)) % (ww - mw - 60), py = wy + 30 + ((i*131 + tt*22*Math.sin(a)) % (wh - 60) + (wh - 60)) % (wh - 60); if(Math.hypot(px - cx, py - cy) < g.nR*2.6) continue; dot(px, py, 3, 'rgba(234,242,245,.28)'); } }
+    // the fuel rod's metal casing, top and bottom
+    for(const y of [wy, wy + wh - 16]){ const cg = ctx.createLinearGradient(0, y, 0, y + 16); cg.addColorStop(0, '#9aa5ab'); cg.addColorStop(1, '#4a5257'); ctx.fillStyle = cg; ctx.fillRect(wx, y, ww, 16); }
+    // the graphite moderator the slow neutron has come through
+    if(!this.fast){ const n = 4, bh = (wh - 32)/n; for(let j = 0; j < n; j++){ rr(wx + 4, wy + 18 + j*bh, mw - 6, bh - 4, 4); ctx.fillStyle = '#3b4248'; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 1.5; ctx.stroke(); } ctx.fillStyle = '#9aa5ab'; ctx.fillRect(wx + mw, wy + 16, 5, wh - 32); }
+    ctx.restore();
+    ctx.save(); ctx.lineWidth = 8; ctx.strokeStyle = '#6b5f52'; rr(wx, wy, ww, wh, 10); ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(0,0,0,.5)'; rr(wx + 5, wy + 5, ww - 10, wh - 10, 7); ctx.stroke(); ctx.restore();
+    pill('Inside a fuel rod', wx + ww - 20, wy + 34, {align:'right', size:12}); if(!this.fast) pill('Moderator', wx + mw/2 + (narrow() ? 24 : 2), wy + wh - (narrow() ? 62 : 34), {align:'center', size:12});
+    ctx.fillStyle = '#1c1916'; ctx.fillRect(0, bench, W, H - bench); },
   frame(g, bench){ if(this.view === 'fis') return this.frameFis(g, bench); const {wx, wy, ww, wh, cy} = g;
     const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#26323a'); bg.addColorStop(1, '#151b1f'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     const vg = ctx.createRadialGradient(wx + ww/2, cy, 0, wx + ww/2, cy, ww*.6); vg.addColorStop(0, '#0c2230'); vg.addColorStop(1, '#040b11');
@@ -8555,7 +8577,9 @@ for(const sim in COMIC){ const d = BEY[sim]; if(!d) continue; const old = d.page
   const br = beyRender; beyRender = function(full){ br(full); const p = beyPage(); if(!p.h) $('#beyH').textContent = beyS.d.title; $('#beyH').classList.add('comic'); $('#beyT').style.display = p.comic ? 'none' : ''; }; }
 </script>
 <script src="radioactivity/v40/eight-questions.js"></script>
+<script src="radioactivity/v41/questions.js"></script>
 <script src="radioactivity/v40/eight.js"></script>
+<script src="radioactivity/v41/pictures.js"></script>
 <script>
 "use strict";
 /* ----- start ----- */

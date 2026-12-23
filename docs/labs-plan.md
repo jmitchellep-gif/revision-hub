@@ -131,3 +131,7 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 ## On the preview, waiting for John
 
 - Fusion: the fast particles streaming past are gone (John, 24 Dec). ChatGPT is asked for a calmer movement to replace the glass reflection.
+- ChatGPT's first new pictures (24 Dec), in `sims/radioactivity/v41/` (loaded by the preview only): particles on the alpha, beta and gamma cards; one source and one GM tube in every question and scene; the Fission icon; a blank dial on the counter.
+- Penetration has a short background step in Learn: at sea about 10, granite house about 40, plane about 700 counts/min (our estimates, sources above). Quiz questions GSN8, GSN9 and GEN6 need it, so they are on the preview only.
+- `radioactivity/img/j73` to `j78` are the saved story drawings. The new pictures have their own folder, `v41/img/`.
+- Still old: the grey box that tips out radioactive dust (two apples). A sealed source would be the wrong picture there.
