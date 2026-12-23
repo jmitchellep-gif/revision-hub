@@ -8,6 +8,32 @@ def r6(x):
     return round(x, 9)
 
 
+def g(x, n=3):
+    """A number as text for worked working: n significant figures, no float noise or trailing zeros, 10 000 and up in groups of three."""
+    import math
+    x = float(x)
+    if x == 0:
+        return "0"
+    d = n - 1 - math.floor(math.log10(abs(x)))
+    y = round(x, d)
+    s = "%.*f" % (max(d, 0), y)
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    i, _, f = s.partition(".")
+    if len(i.lstrip("-")) > 4:
+        i = "{:,}".format(int(i)).replace(",", " ")
+    return (i + ("." + f if f else "")).replace("-", "−")
+
+
+def work(ids, fb, f=None):
+    """Worked working after split(): fb sets the steps out one per line; f(v) adds the fields the steps use to each variant."""
+    for it in items:
+        if it["id"] in ids.split():
+            it["feedback"] = fb
+            for v in (it["variants"] if f else []):
+                v.update(f(v))
+
+
 # =====================================================================
 # S13 Charge, current, a.c. and d.c. (P2.14 current = rate of flow of charge, P2.15 Q = I t,
 # P2.16 electrons in metals, P2.6 a.c. and d.c.)
@@ -85,6 +111,18 @@ numeric("S13-06", "P2.15", 1, "A current of {I} {Iu} flows through {thing} for {
 split("S13-06", lambda v: 0 if v["tu"] == "s" and v["Iu"] == "A" else 1 if v["tu"] == "minutes" and v["Iu"] == "A" else 2,
       notes=("amperes and seconds", "time in minutes", "milliamperes or hours"))
 
+
+def _s13_06(v):
+    amps = v["I"] / 1000 if v["Iu"] == "mA" else v["I"]
+    secs = v["t"] * {"s": 1, "minutes": 60, "hours": 3600}[v["tu"]]
+    conv = ([f"{v['I']} mA is {g(amps)} A"] if v["Iu"] == "mA" else []) + ([f"{v['t']} {v['tu']} is {g(secs)} s"] if v["tu"] != "s" else [])
+    return {"Ia": g(amps), "ts": g(secs), "ans": g(v["answer"]), "conv": "Use amperes and seconds: " + " and ".join(conv) + "."}
+
+
+work("S13-06a", "Q = I × t\nQ = {I} × {t}\nQ = {ans} C", _s13_06)
+work("S13-06b", "The time must be in seconds.\nt = {t} × 60\nt = {ts} s\nQ = I × t\nQ = {I} × {ts}\nQ = {ans} C", _s13_06)
+work("S13-06c", "{conv}\nQ = I × t\nQ = {Ia} × {ts}\nQ = {ans} C", _s13_06)
+
 v = []
 for Q, t, tu, th, mA in [(60, 20, "s", "a heater", 0), (50, 25, "s", "a motor", 0), (240, 60, "s", "a kettle", 0), (45, 90, "s", "a lamp", 0), (300, 150, "s", "a fan heater", 0),
                          (360, 2, "minutes", "a motor", 0), (90, 5, "minutes", "a lamp", 0), (1200, 10, "minutes", "a heater", 0), (72, 4, "minutes", "a torch lamp", 0), (540, 3, "minutes", "a hairdryer", 0),
@@ -98,6 +136,17 @@ numeric("S13-07", "P2.15", 1, "{Q} C of charge flows through {thing} in {t} {tu}
         ["current", "charge"], wrong_from=["Q*t", "t/Q", "Q/t", "Q/t*1000", "Q/(t*60)"])
 split("S13-07", lambda v: 2 if v["u"] == "mA" else 0 if v["tu"] == "s" else 1,
       notes=("time in seconds", "time in minutes", "answer in milliamperes"))
+
+
+def _s13_07(v):
+    secs = v["t"] * (60 if v["tu"] == "minutes" else 1)
+    return {"Qn": v["Q"], "ts": g(secs), "Ia": g(v["Q"] / secs), "ans": g(v["answer"]),
+            "conv": f"The time must be in seconds: {v['t']} minutes is {g(secs)} s." if v["tu"] == "minutes" else ""}
+
+
+work("S13-07a", "Q = I × t\n{Q} = I × {t}\nI = {Qn} ÷ {ts}\nI = {ans} A", _s13_07)
+work("S13-07b", "The time must be in seconds.\nt = {t} × 60\nt = {ts} s\nQ = I × t\n{Q} = I × {ts}\nI = {Q} ÷ {ts}\nI = {ans} A", _s13_07)
+work("S13-07c", "{conv}\nQ = I × t\n{Q} = I × {ts}\nI = {Q} ÷ {ts}\nI = {Ia} A\nThere are 1000 mA in 1 A.\nI = {Ia} × 1000\nI = {ans} mA", _s13_07)
 
 v = []
 for I, Iu, Q, th, mins in [(4, "A", 120, "a heater", 0), (0.5, "A", 60, "a lamp", 0), (2, "A", 90, "a motor", 0), (5, "A", 200, "a toaster", 0), (0.4, "A", 36, "a lamp", 0),
@@ -113,10 +162,20 @@ numeric("S13-08", "P2.15", 2, "A current of {I} {Iu} flows through {thing}. How 
 split("S13-08", lambda v: 2 if v["u"] == "minutes" else 1 if v["Iu"] == "mA" else 0,
       notes=("amperes", "milliamperes", "answer in minutes"), levels=(2, 2, 3))
 
+
+def _s13_08(v):
+    amps = v["I"] / 1000 if v["Iu"] == "mA" else v["I"]
+    return {"Ia": g(amps), "Qn": v["Q"], "In": v["I"], "ts": g(v["Q"] / amps), "ans": g(v["answer"])}
+
+
+work("S13-08a", "Q = I × t\n{Q} = {I} × t\nt = {Qn} ÷ {In}\nt = {ans} s", _s13_08)
+work("S13-08b", "Change mA to A first.\nI = {I} ÷ 1000\nI = {Ia} A\nQ = I × t\n{Q} = {Ia} × t\nt = {Q} ÷ {Ia}\nt = {ans} s", _s13_08)
+work("S13-08c", "Q = I × t\n{Q} = {I} × t\nt = {Qn} ÷ {In}\nt = {ts} s\nThere are 60 s in 1 minute.\nt = {ts} ÷ 60\nt = {ans} minutes", _s13_08)
+
 numeric("S13-09", "P2.15", 2, "A car's starter motor takes a current of {I} A for {t} s while the engine starts. Calculate the charge that flows through it. Give your answer in coulombs, with the unit.",
         {"ask": True, "accept": ["C", "coulomb", "coulombs"]},
-        [{"I": I, "t": t, "answer": r6(I * t)} for I, t in [(150, 2), (120, 1.5), (200, 3), (180, 2.5), (160, 4), (250, 1.2)]],
-        "Charge = current × time. Charge is measured in coulombs (C), not amperes.",
+        [{"I": I, "t": t, "answer": r6(I * t), "ans": g(I * t)} for I, t in [(150, 2), (120, 1.5), (200, 3), (180, 2.5), (160, 4), (250, 1.2)]],
+        "Q = I × t\nQ = {I} × {t}\nQ = {ans} C\nCharge is measured in coulombs (C), not amperes.",
         ["charge", "coulomb"], wrong_from=["I/t", "t/I"])
 
 spot("S13-10", "P2.15", 2, "A current of 0.4 A flows through a lamp for 5 minutes. A student calculates the charge that flows.",
@@ -416,11 +475,18 @@ numeric("S14-11", "P2.21", 1, "A charge of {Q} {Qu} passes through {thing}. The 
         ["energy", "charge", "voltage"], wrong_from=["Q/V", "V/Q", "Q*V", "Q*V*1000", "Q*V/1000"])
 split("S14-11", lambda v: 2 if v["Qu"] == "mC" or v["Vu"] == "kV" else 1 if v["u"] == "kJ" else 0,
       notes=("charge in C, voltage in V", "answer in kJ", "kV or mC"))
-for _it in items:   # the kV/mC version needs the input reminder, the kJ version the output one
-    if _it["id"] == "S14-11a":
-        _it["feedback"] = "Energy transferred = charge × voltage, with charge in coulombs and voltage in volts."
-    if _it["id"] == "S14-11b":
-        _it["feedback"] = "Energy transferred = charge × voltage gives joules. There are 1000 J in 1 kJ, so divide by 1000."
+
+
+def _s14_11(v):
+    q = v["Q"] / 1000 if v["Qu"] == "mC" else v["Q"]
+    vv = v["V"] * 1000 if v["Vu"] == "kV" else v["V"]
+    conv = ([f"{v['Q']} mC is {g(q)} C"] if v["Qu"] == "mC" else []) + ([f"{v['V']} kV is {g(vv)} V"] if v["Vu"] == "kV" else [])
+    return {"Qc": g(q), "Vv": g(vv), "EJ": g(q * vv), "ans": g(v["answer"]), "conv": "Use coulombs and volts: " + " and ".join(conv) + "."}
+
+
+work("S14-11a", "E = Q × V\nE = {Q} × {V}\nE = {ans} J", _s14_11)
+work("S14-11b", "E = Q × V\nE = {Q} × {V}\nE = {EJ} J\nThere are 1000 J in 1 kJ.\nE = {EJ} ÷ 1000\nE = {ans} kJ", _s14_11)
+work("S14-11c", "{conv}\nE = Q × V\nE = {Qc} × {Vv}\nE = {ans} J", _s14_11)
 
 v = []
 for E, Eu, V, Vu, th in [(60, "J", 12, "V", "a car lamp"), (90, "J", 6, "V", "a motor"), (36, "J", 9, "V", "a buzzer"), (150, "J", 3, "V", "a torch"), (4600, "J", 230, "V", "a mains lamp"),
@@ -435,6 +501,17 @@ numeric("S14-12", "P2.21", 2, "When {E} {Eu} of energy is transferred in {thing}
 split("S14-12", lambda v: 2 if v["Eu"] == "kJ" or v["Vu"] == "kV" else 0 if float(v["E"]).is_integer() and float(v["V"]).is_integer() else 1,
       notes=("whole numbers", "decimals", "kJ or kV"))
 
+
+def _s14_12(v):
+    e = v["E"] * 1000 if v["Eu"] == "kJ" else v["E"]
+    vv = v["V"] * 1000 if v["Vu"] == "kV" else v["V"]
+    conv = ([f"{v['E']} kJ is {g(e)} J"] if v["Eu"] == "kJ" else []) + ([f"{v['V']} kV is {g(vv)} V"] if v["Vu"] == "kV" else [])
+    return {"En": v["E"], "Vn": v["V"], "Ej": g(e), "Vv": g(vv), "ans": g(v["answer"]), "conv": "Use joules and volts: " + " and ".join(conv) + "."}
+
+
+work("S14-12a S14-12b", "E = Q × V\n{E} = Q × {V}\nQ = {En} ÷ {Vn}\nQ = {ans} C", _s14_12)
+work("S14-12c", "{conv}\nE = Q × V\n{Ej} = Q × {Vv}\nQ = {Ej} ÷ {Vv}\nQ = {ans} C", _s14_12)
+
 v = []
 for E, Eu, Q, th in [(24, "J", 2, "a car lamp"), (90, "J", 10, "a motor"), (60, "J", 20, "a toy"), (460, "J", 2, "a mains lamp"), (15, "J", 10, "a torch lamp"),
                      (13.5, "J", 1.5, "a radio"), (3, "J", 0.25, "a car lamp"), (0.72, "J", 0.6, "a bicycle lamp"), (18.5, "J", 5, "a phone speaker"), (1.8, "J", 0.4, "a toy motor"),
@@ -447,10 +524,19 @@ numeric("S14-13", "P2.21", 2, "When {Q} C of charge passes through {thing}, {E} 
 split("S14-13", lambda v: 2 if v["Eu"] != "J" else 0 if float(v["E"]).is_integer() and float(v["Q"]).is_integer() else 1,
       notes=("whole numbers", "decimals", "kJ or mJ"))
 
+
+def _s14_13(v):
+    e = v["E"] * 1000 if v["Eu"] == "kJ" else v["E"] / 1000 if v["Eu"] == "mJ" else v["E"]
+    return {"En": v["E"], "Qn": v["Q"], "Ej": g(e), "ans": g(v["answer"])}
+
+
+work("S14-13a S14-13b", "E = Q × V\n{E} = {Q} × V\nV = {En} ÷ {Qn}\nV = {ans} V", _s14_13)
+work("S14-13c", "Change the energy to joules first: {E} {Eu} is {Ej} J.\nE = Q × V\n{Ej} = {Q} × V\nV = {Ej} ÷ {Q}\nV = {ans} V", _s14_13)
+
 numeric("S14-14", "P2.21", 2, "A {V} V battery moves {Q} C of charge round a circuit. Calculate the energy it transfers. Give your answer in joules, with the unit.",
         {"ask": True, "accept": ["J", "joule", "joules"]},
-        [{"V": V, "Q": Q, "answer": r6(V * Q)} for V, Q in [(9, 30), (12, 45), (6, 150), (1.5, 20), (3.7, 100), (4.5, 8)]],
-        "Energy transferred = charge × voltage. Energy is measured in joules (J).",
+        [{"V": V, "Q": Q, "answer": r6(V * Q), "ans": g(V * Q)} for V, Q in [(9, 30), (12, 45), (6, 150), (1.5, 20), (3.7, 100), (4.5, 8)]],
+        "E = Q × V\nE = {Q} × {V}\nE = {ans} J\nEnergy is measured in joules (J).",
         ["energy", "joule"], wrong_from=["Q/V", "V/Q"])
 
 spot("S14-15", "P2.21", 2, "Each pulse from an electric fence moves 0.0005 C of charge at a voltage of 8 kV. A student calculates the energy in each pulse.",
@@ -471,16 +557,16 @@ spot("S14-16", "P2.21", 2, "A motor transfers 360 J of energy when 30 C of charg
 
 v = []
 for V, I, m in [(12, 2, 5), (6, 0.5, 4), (9, 0.3, 10), (3, 1.5, 2), (4.5, 0.4, 3), (12, 0.25, 8)]:
-    v.append({"V": V, "I": I, "m": m, "answer": r6(I * m * 60 * V)})
+    v.append({"V": V, "I": I, "m": m, "answer": r6(I * m * 60 * V), "ts": g(m * 60), "Qc": g(I * m * 60), "ans": g(I * m * 60 * V)})
 numeric("S14-17", "P2.21", 3, "A {V} V battery drives a current of {I} A through a motor for {m} minutes. Calculate the energy transferred. You can find the charge that flows first.", "J", v,
-        "Charge = current × time, with the time in seconds.\nThen energy = charge × voltage.",
+        "Find the charge first, with the time in seconds.\nt = {m} × 60\nt = {ts} s\nQ = I × t\nQ = {I} × {ts}\nQ = {Qc} C\nE = Q × V\nE = {Qc} × {V}\nE = {ans} J",
         ["energy", "charge"], wrong_from=["V*I*m", "I*m*60", "V*I", "I*m*60/V"])
 
 v = []
 for Q, E, Q2 in [(5, 60, 15), (2, 460, 5), (10, 90, 4), (4, 48, 6), (20, 180, 50), (3, 36, 8)]:
-    v.append({"Q": Q, "E": E, "Q2": Q2, "answer": r6(E * Q2 / Q)})
+    v.append({"Q": Q, "E": E, "Q2": Q2, "answer": r6(E * Q2 / Q), "En": E, "Qn": Q, "Vc": g(E / Q), "ans": g(E * Q2 / Q)})
 numeric("S14-18", "P2.21", 2, "When {Q} C of charge passes through a heater, {E} J of energy is transferred. How much energy is transferred when {Q2} C passes through it at the same voltage?", "J", v,
-        "Find the voltage first, in joules per coulomb (energy ÷ charge), then use energy = charge × voltage. At the same voltage, the energy is proportional to the charge.",
+        "Find the voltage first.\nE = Q × V\n{E} = {Q} × V\nV = {En} ÷ {Qn}\nV = {Vc} V\nThe voltage stays the same, so put it in with the new charge.\nE = Q × V\nE = {Q2} × {Vc}\nE = {ans} J",
         ["energy", "charge", "voltage"], wrong_from=["E*Q2", "E/Q", "E+Q2", "E*Q/Q2"])
 
 mcq("S14-19", "P2.21", 1, "A 12 V battery transfers 60 J of energy. A student works out the charge that flows. She writes E = Q × V, then 60 = Q × 12. What should the next line be?",
@@ -637,6 +723,17 @@ numeric("S15-10", "P2.13", 1, "A current of {I} {Iu} flows through a {R} {Ru} re
 split("S15-10", lambda v: 1 if v["Iu"] == "mA" else 2 if v["Ru"] == "kΩ" else 0,
       notes=("amperes and ohms", "current in mA", "resistance in kΩ"))
 
+
+def _s15_10(v):
+    a = v["I"] / 1000 if v["Iu"] == "mA" else v["I"]
+    r = v["R"] * 1000 if v["Ru"] == "kΩ" else v["R"]
+    return {"Ia": g(a), "Ro": g(r), "ans": g(v["answer"])}
+
+
+work("S15-10a", "V = I × R\nV = {I} × {R}\nV = {ans} V", _s15_10)
+work("S15-10b", "Change mA to A first.\nI = {I} ÷ 1000\nI = {Ia} A\nV = I × R\nV = {Ia} × {R}\nV = {ans} V", _s15_10)
+work("S15-10c", "Change kΩ to Ω first.\nR = {R} × 1000\nR = {Ro} Ω\nV = I × R\nV = {I} × {Ro}\nV = {ans} V", _s15_10)
+
 v = []
 for V, R, Ru, mA in [(12, 4, "Ω", 0), (6, 12, "Ω", 0), (9, 36, "Ω", 0), (230, 46, "Ω", 0), (1.5, 5, "Ω", 0),
                      (12, 2, "kΩ", 0), (9, 4.5, "kΩ", 0), (6, 1.2, "kΩ", 0), (230, 23, "kΩ", 0), (4.5, 1.5, "kΩ", 0),
@@ -650,6 +747,16 @@ numeric("S15-11", "P2.13", 1, "There is a voltage of {V} V across a {R} {Ru} res
 split("S15-11", lambda v: 2 if v["u"] == "mA" else 1 if v["Ru"] == "kΩ" else 0,
       notes=("ohms", "resistance in kΩ", "answer in mA"))
 
+
+def _s15_11(v):
+    r = v["R"] * 1000 if v["Ru"] == "kΩ" else v["R"]
+    return {"Vn": v["V"], "Rn": v["R"], "Ro": g(r), "Ia": g(v["V"] / r), "ans": g(v["answer"])}
+
+
+work("S15-11a", "V = I × R\n{V} = I × {R}\nI = {Vn} ÷ {Rn}\nI = {ans} A", _s15_11)
+work("S15-11b", "Change kΩ to Ω first.\nR = {R} × 1000\nR = {Ro} Ω\nV = I × R\n{V} = I × {Ro}\nI = {V} ÷ {Ro}\nI = {ans} A", _s15_11)
+work("S15-11c", "V = I × R\n{V} = I × {R}\nI = {Vn} ÷ {Rn}\nI = {Ia} A\nThere are 1000 mA in 1 A.\nI = {Ia} × 1000\nI = {ans} mA", _s15_11)
+
 v = []
 for V, I, Iu, k in [(12, 3, "A", 0), (6, 0.5, "A", 0), (230, 10, "A", 0), (9, 0.3, "A", 0), (1.5, 0.25, "A", 0),
                     (6, 20, "mA", 0), (12, 24, "mA", 0), (9, 15, "mA", 0), (3, 250, "mA", 0), (4.5, 30, "mA", 0),
@@ -662,18 +769,24 @@ numeric("S15-12", "P2.13", 2, "The voltage across a resistor is {V} V and the cu
         ["resistance", "voltage", "current"], wrong_from=["I/V", "V*I", "V/I", "V/I/1000", "V/I*1000"])
 split("S15-12", lambda v: 2 if v["u"] == "kΩ" else 1 if v["Iu"] == "mA" else 0,
       notes=("amperes", "current in mA", "answer in kΩ"), levels=(1, 2, 3))
-for _it in items:   # unit reminders only where the version uses those units
-    if _it["id"] == "S15-12a":
-        _it["feedback"] = "V = I × R: substitute, then divide the voltage by the current."
-    elif _it["id"] == "S15-12b":
-        _it["feedback"] = "V = I × R, with the current in amperes: change mA to A first (1 mA is 0.001 A), substitute, then divide the voltage by the current."
+
+
+def _s15_12(v):
+    a = v["I"] / 1000 if v["Iu"] == "mA" else v["I"]
+    return {"Vn": v["V"], "In": v["I"], "Ia": g(a), "Ro": g(v["V"] / a), "ans": g(v["answer"])}
+
+
+work("S15-12a", "V = I × R\n{V} = {I} × R\nR = {Vn} ÷ {In}\nR = {ans} Ω", _s15_12)
+work("S15-12b", "Change mA to A first.\nI = {I} ÷ 1000\nI = {Ia} A\nV = I × R\n{V} = {Ia} × R\nR = {V} ÷ {Ia}\nR = {ans} Ω", _s15_12)
+work("S15-12c", "V = I × R\n{V} = {I} × R\nR = {Vn} ÷ {In}\nR = {Ro} Ω\nThere are 1000 Ω in 1 kΩ.\nR = {Ro} ÷ 1000\nR = {ans} kΩ", _s15_12)
 
 numeric("S15-13", "P2.13", 2, "The current through {thing} is {I} A when the voltage across it is {V} V. Calculate its resistance. Give the unit.",
         {"ask": True, "accept": ["Ω", "ohm", "ohms", "ohm (Ω)"]},
         [{"thing": th, "I": I, "V": V, "answer": r6(V / I)} for th, I, V in [("a filament lamp", 0.4, 6), ("a heater", 2, 230), ("a car headlamp", 0.25, 12),
                                                                             ("a torch lamp", 0.15, 4.5), ("a kettle element", 10, 230), ("a heating element", 0.8, 12)]],
-        "V = I × R: substitute, then divide the voltage by the current. Resistance is measured in ohms (Ω).",
+        "V = I × R\n{V} = {I} × R\nR = {Vn} ÷ {In}\nR = {ans} Ω\nResistance is measured in ohms (Ω).",
         ["resistance", "ohm"], wrong_from=["I/V", "V*I"])
+work("S15-13", items[-1]["feedback"], lambda v: {"Vn": v["V"], "In": v["I"], "ans": g(v["answer"])})
 
 spot("S15-14", "P2.13", 2, "The current through a resistor is 40 mA when the voltage across it is 6 V. A student calculates its resistance.",
      ["V = I × R", "6 = 40 × R", "R = 6 ÷ 40", "R = 0.15 Ω"], 1,
@@ -693,9 +806,9 @@ spot("S15-15", "P2.13", 2, "A filament lamp has a current of 0.25 A through it w
 
 v = []
 for V1, I1, V2 in [(6, 0.3, 9), (4, 0.2, 10), (12, 0.6, 3), (3, 0.15, 7.5), (2, 0.5, 5), (9, 0.45, 6)]:
-    v.append({"V1": V1, "I1": I1, "V2": V2, "answer": r6(V2 / (V1 / I1))})
+    v.append({"V1": V1, "I1": I1, "V2": V2, "answer": r6(V2 / (V1 / I1)), "Rc": g(V1 / I1), "ans": g(V2 / (V1 / I1))})
 numeric("S15-16", "P2.13", 3, "The current through a resistor is {I1} A when the voltage across it is {V1} V. Its resistance does not change. What is the current when the voltage is {V2} V?", "A", v,
-        "Find the resistance first: put the first voltage and current into V = I × R.\nThen put the new voltage and that resistance into V = I × R to find the current.\nFor a fixed resistance, the current is proportional to the voltage.",
+        "Find the resistance first.\nV = I × R\n{V1} = {I1} × R\nR = {V1} ÷ {I1}\nR = {Rc} Ω\nThen put the new voltage and that resistance into the same equation.\nV = I × R\n{V2} = I × {Rc}\nI = {V2} ÷ {Rc}\nI = {ans} A\nFor a fixed resistance, the current is proportional to the voltage.",
         ["resistance", "current", "voltage"], wrong_from=["I1*V1/V2", "I1", "V2*I1", "V2/(V1*I1)"])
 
 mcq("S15-17", "P2.13", 1, "There is a voltage of 6.0 V across a 30 Ω resistor. A student works out the current. He writes V = I × R, then 6.0 = I × 30. What should the next line be?",
@@ -707,9 +820,9 @@ mcq("S15-17", "P2.13", 1, "There is a voltage of 6.0 V across a 30 Ω resistor. 
 
 v = []
 for T, R, V in [(50, 80, 9.6), (20, 150, 6), (30, 120, 3), (60, 40, 2), (80, 25, 1.5), (10, 300, 12)]:
-    v.append({"T": T, "R": R, "V": V, "answer": r6(V / R)})
+    v.append({"T": T, "R": R, "V": V, "answer": r6(V / R), "Vn": V, "Rn": R, "ans": g(V / R)})
 numeric("S15-18", "P2.13", 2, "At {T} °C, a thermistor has a resistance of {R} Ω. The voltage across it is {V} V. What is the current through it?", "A", v,
-        "Put the voltage and resistance into V = I × R, then divide the voltage by the resistance. The temperature tells you which resistance to use; it doesn't go into the equation.",
+        "The temperature tells you which resistance to use; it doesn't go into the equation.\nV = I × R\n{V} = I × {R}\nI = {Vn} ÷ {Rn}\nI = {ans} A",
         ["current", "resistance"], wrong_from=["V/T", "V*R", "R/V", "T/V"], not_with=["S15-62"])
 
 mcq("S15-19", "P2.13", 2, "A student measures a voltage of 3.0 V and a current of 0.15 A for a resistor. Which calculation gives its resistance?",

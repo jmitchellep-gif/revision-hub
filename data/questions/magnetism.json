@@ -1344,6 +1344,7 @@
     "hard",
     "magnet"
    ],
+   "model": "magnetically soft",
    "use": [
     "check",
     "fix"
@@ -1611,6 +1612,7 @@
     "magnetise",
     "magnetize"
    ],
+   "model": "It keeps its magnetism",
    "use": [
     "check",
     "fix"
@@ -2309,6 +2311,7 @@
      "obj": "iron rod"
     }
    ],
+   "model": "north pole",
    "use": [
     "check",
     "fix"
@@ -3015,6 +3018,7 @@
     "uniform",
     "smaller"
    ],
+   "model": "The field is stronger there",
    "use": [
     "check",
     "fix"
@@ -3516,6 +3520,7 @@
     "neither",
     "to"
    ],
+   "model": "north pole",
    "use": [
     "check",
     "fix"
@@ -6708,6 +6713,7 @@
     "disappears",
     "no"
    ],
+   "model": "It reverses",
    "use": [
     "check",
     "fix"
@@ -7605,6 +7611,7 @@
      "Mat": "Aluminium"
     }
    ],
+   "model": "It turns",
    "use": [
     "check",
     "fix"
@@ -8525,6 +8532,7 @@
     "brush",
     "brushes"
    ],
+   "model": "split-ring commutator",
    "use": [
     "check",
     "fix"
@@ -10482,6 +10490,7 @@
     "not",
     "reverse"
    ],
+   "model": "More turns on the coil",
    "use": [
     "check",
     "fix"
@@ -10558,7 +10567,10 @@
      "I2": "3.0",
      "F1": 12.0,
      "F2": 36.0,
-     "answer": 24
+     "answer": 24,
+     "F1s": "12",
+     "F2s": "36",
+     "ans": "24"
     },
     {
      "F5": 80,
@@ -10567,7 +10579,10 @@
      "I2": "4.5",
      "F1": 24.0,
      "F2": 72.0,
-     "answer": 48
+     "answer": 48,
+     "F1s": "24",
+     "F2s": "72",
+     "ans": "48"
     },
     {
      "F5": 50,
@@ -10576,7 +10591,10 @@
      "I2": "4.0",
      "F1": 10.0,
      "F2": 40.0,
-     "answer": 30
+     "answer": 30,
+     "F1s": "10",
+     "F2s": "40",
+     "ans": "30"
     },
     {
      "F5": 40,
@@ -10585,7 +10603,10 @@
      "I2": "5.0",
      "F1": 16.0,
      "F2": 40.0,
-     "answer": 24
+     "answer": 24,
+     "F1s": "16",
+     "F2s": "40",
+     "ans": "24"
     },
     {
      "F5": 70,
@@ -10594,7 +10615,10 @@
      "I2": "3.5",
      "F1": 7.0,
      "F2": 49.0,
-     "answer": 42
+     "answer": 42,
+     "F1s": "7",
+     "F2s": "49",
+     "ans": "42"
     },
     {
      "F5": 60,
@@ -10603,10 +10627,13 @@
      "I2": "4.5",
      "F1": 30.0,
      "F2": 54.0,
-     "answer": 24
+     "answer": 24,
+     "F1s": "30",
+     "F2s": "54",
+     "ans": "24"
     }
    ],
-   "feedback": "Read the force at each current and subtract: {F2} mN − {F1} mN = {answer} mN. The straight line through the origin shows that the force is proportional to the current.",
+   "feedback": "Read the force at each current: {F1s} mN at {I1} A and {F2s} mN at {I2} A. Then subtract.\nIncrease = {F2s} − {F1s}\nIncrease = {ans} mN\nThe straight line through the origin shows that the force is proportional to the current.",
    "key_terms": [
     "motor effect",
     "current",
@@ -11215,6 +11242,7 @@
     "together",
     "nothing"
    ],
+   "model": "The magnet or the coil must move",
    "use": [
     "check",
     "fix"
@@ -11412,6 +11440,7 @@
     "incomplete",
     "isnt"
    ],
+   "model": "There is a complete circuit",
    "use": [
     "check",
     "fix"
@@ -11812,6 +11841,7 @@
     "cell",
     "not"
    ],
+   "model": "Move the magnet faster",
    "use": [
     "check",
     "fix"
@@ -13139,6 +13169,7 @@
     "charge",
     "stronger"
    ],
+   "model": "The magnet is moving faster",
    "use": [
     "check",
     "fix"
@@ -13200,46 +13231,53 @@
      "n1": 50,
      "v1": 6,
      "n2": 150,
-     "answer": 18
+     "answer": 18,
+     "ans": "18"
     },
     {
      "n1": 100,
      "v1": 4,
      "n2": 250,
-     "answer": 10
+     "answer": 10,
+     "ans": "10"
     },
     {
      "n1": 200,
      "v1": 15,
      "n2": 120,
-     "answer": 9
+     "answer": 9,
+     "ans": "9"
     },
     {
      "n1": 80,
      "v1": 3.2,
      "n2": 200,
-     "answer": 8
+     "answer": 8,
+     "ans": "8"
     },
     {
      "n1": 300,
      "v1": 12,
      "n2": 100,
-     "answer": 4
+     "answer": 4,
+     "ans": "4"
     },
     {
      "n1": 120,
      "v1": 9,
      "n2": 40,
-     "answer": 3
+     "answer": 3,
+     "ans": "3"
     },
     {
      "n1": 40,
      "v1": 2.4,
      "n2": 100,
-     "answer": 6
+     "answer": 6,
+     "ans": "6"
     }
    ],
-   "feedback": "Each turn adds the same voltage, so the voltage is proportional to the number of turns: {v1} mV × {n2} ÷ {n1} = {answer} mV.",
+   "feedback": "Each turn adds the same voltage, so the voltage is proportional to the number of turns.\nV = {v1} × ({n2} ÷ {n1})\nV = {ans} mV",
    "key_terms": [
     "induced voltage",
     "turns",
@@ -14421,6 +14459,7 @@
     "not",
     "dont"
    ],
+   "model": "Turn the handle more slowly",
    "use": [
     "check",
     "fix"
@@ -14719,7 +14758,7 @@
      "answer": 50
     }
    ],
-   "feedback": "One rotation gives one complete cycle, so the frequency is the number of rotations each second. Divide the rotations each minute by 60.",
+   "feedback": "One rotation gives one complete cycle, so the frequency is the number of rotations each second. There are 60 s in 1 minute.\nf = {n} ÷ 60\nf = {answer} Hz",
    "key_terms": [
     "generator",
     "frequency",
@@ -14781,7 +14820,7 @@
      "answer": 80
     }
    ],
-   "feedback": "One rotation of the coil gives one complete cycle of voltage: one way for half a rotation, the other way for the next half. So the frequency equals the rotations each second, and the voltage reverses twice in each rotation.",
+   "feedback": "One rotation of the coil gives one complete cycle of voltage: one way for half a rotation, the other way for the next half. So the voltage reverses twice in each rotation.\nReversals each second = 2 × {n}\n= {answer}",
    "key_terms": [
     "generator",
     "frequency",
@@ -15929,6 +15968,7 @@
     "fewer",
     "decelerate"
    ],
+   "model": "Ride faster",
    "use": [
     "check",
     "fix"
@@ -17680,6 +17720,7 @@
      "s": "which way the circular field lines go round a wire that carries a current"
     }
    ],
+   "model": "right-hand grip rule",
    "use": [
     "check",
     "fix"
@@ -18493,6 +18534,7 @@
      "p": "alpha particle"
     }
    ],
+   "model": "It has no charge",
    "use": [
     "check",
     "fix"
@@ -19879,6 +19921,7 @@
     "resistance",
     "dc"
    ],
+   "model": "To make it safer",
    "use": [
     "check",
     "fix"
@@ -19904,7 +19947,11 @@
      "V": 20000,
      "Pg": 600000,
      "Vg": 20000,
-     "answer": 30
+     "answer": 30,
+     "Pd": "600 000",
+     "Vd": "20 000",
+     "ans": "30",
+     "conv": "Use watts and volts: ."
     },
     {
      "Ps": "1 000 000 W",
@@ -19913,7 +19960,11 @@
      "V": 25000,
      "Pg": 1000000,
      "Vg": 25000,
-     "answer": 40
+     "answer": 40,
+     "Pd": "1 000 000",
+     "Vd": "25 000",
+     "ans": "40",
+     "conv": "Use watts and volts: ."
     },
     {
      "Ps": "6 600 000 W",
@@ -19922,7 +19973,11 @@
      "V": 132000,
      "Pg": 6600000,
      "Vg": 132000,
-     "answer": 50
+     "answer": 50,
+     "Pd": "6 600 000",
+     "Vd": "132 000",
+     "ans": "50",
+     "conv": "Use watts and volts: ."
     },
     {
      "Ps": "4 400 000 W",
@@ -19931,7 +19986,11 @@
      "V": 11000,
      "Pg": 4400000,
      "Vg": 11000,
-     "answer": 400
+     "answer": 400,
+     "Pd": "4 400 000",
+     "Vd": "11 000",
+     "ans": "400",
+     "conv": "Use watts and volts: ."
     },
     {
      "Ps": "2 000 000 W",
@@ -19940,7 +19999,11 @@
      "V": 400000,
      "Pg": 2000000,
      "Vg": 400000,
-     "answer": 5
+     "answer": 5,
+     "Pd": "2 000 000",
+     "Vd": "400 000",
+     "ans": "5",
+     "conv": "Use watts and volts: ."
     },
     {
      "Ps": "900 000 W",
@@ -19949,10 +20012,14 @@
      "V": 25000,
      "Pg": 900000,
      "Vg": 25000,
-     "answer": 36
+     "answer": 36,
+     "Pd": "900 000",
+     "Vd": "25 000",
+     "ans": "36",
+     "conv": "Use watts and volts: ."
     }
    ],
-   "feedback": "P = I × V: substitute, then divide the power by the voltage. The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
+   "feedback": "P = I × V\n{Pd} = I × {Vd}\nI = {Pd} ÷ {Vd}\nI = {ans} A\nThe higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
    "key_terms": [
     "transmission",
     "current",
@@ -19998,7 +20065,11 @@
      "V": 400000,
      "Pg": 60,
      "Vg": 400000,
-     "answer": 150
+     "answer": 150,
+     "Pd": "60 000 000",
+     "Vd": "400 000",
+     "ans": "150",
+     "conv": "Use watts and volts: 60 MW is 60 000 000 W."
     },
     {
      "Ps": "2 000 000 W",
@@ -20007,7 +20078,11 @@
      "V": 25000.0,
      "Pg": 2000000,
      "Vg": 25,
-     "answer": 80
+     "answer": 80,
+     "Pd": "2 000 000",
+     "Vd": "25 000",
+     "ans": "80",
+     "conv": "Use watts and volts: 25 kV is 25 000 V."
     },
     {
      "Ps": "13.2 MW",
@@ -20016,7 +20091,11 @@
      "V": 132000,
      "Pg": 13.2,
      "Vg": 132000,
-     "answer": 100
+     "answer": 100,
+     "Pd": "13 200 000",
+     "Vd": "132 000",
+     "ans": "100",
+     "conv": "Use watts and volts: 13.2 MW is 13 200 000 W."
     },
     {
      "Ps": "3 300 000 W",
@@ -20025,7 +20104,11 @@
      "V": 11000.0,
      "Pg": 3300000,
      "Vg": 11,
-     "answer": 300
+     "answer": 300,
+     "Pd": "3 300 000",
+     "Vd": "11 000",
+     "ans": "300",
+     "conv": "Use watts and volts: 11 kV is 11 000 V."
     },
     {
      "Ps": "1.5 MW",
@@ -20034,7 +20117,11 @@
      "V": 25000,
      "Pg": 1.5,
      "Vg": 25000,
-     "answer": 60
+     "answer": 60,
+     "Pd": "1 500 000",
+     "Vd": "25 000",
+     "ans": "60",
+     "conv": "Use watts and volts: 1.5 MW is 1 500 000 W."
     },
     {
      "Ps": "800 MW",
@@ -20043,10 +20130,14 @@
      "V": 400000,
      "Pg": 800,
      "Vg": 400000,
-     "answer": 2000
+     "answer": 2000,
+     "Pd": "800 000 000",
+     "Vd": "400 000",
+     "ans": "2000",
+     "conv": "Use watts and volts: 800 MW is 800 000 000 W."
     }
    ],
-   "feedback": "P = I × V, with power in W (MW × 1 000 000) and voltage in V (kV × 1000): substitute, then divide the power by the voltage. The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
+   "feedback": "{conv}\nP = I × V\n{Pd} = I × {Vd}\nI = {Pd} ÷ {Vd}\nI = {ans} A\nThe higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
    "key_terms": [
     "transmission",
     "current",
@@ -20092,7 +20183,11 @@
      "V": 400000.0,
      "Pg": 50,
      "Vg": 400,
-     "answer": 125
+     "answer": 125,
+     "Pd": "50 000 000",
+     "Vd": "400 000",
+     "ans": "125",
+     "conv": "Use watts and volts: 50 MW is 50 000 000 W and 400 kV is 400 000 V."
     },
     {
      "Ps": "66 MW",
@@ -20101,7 +20196,11 @@
      "V": 132000.0,
      "Pg": 66,
      "Vg": 132,
-     "answer": 500
+     "answer": 500,
+     "Pd": "66 000 000",
+     "Vd": "132 000",
+     "ans": "500",
+     "conv": "Use watts and volts: 66 MW is 66 000 000 W and 132 kV is 132 000 V."
     },
     {
      "Ps": "22 MW",
@@ -20110,7 +20209,11 @@
      "V": 11000.0,
      "Pg": 22,
      "Vg": 11,
-     "answer": 2000
+     "answer": 2000,
+     "Pd": "22 000 000",
+     "Vd": "11 000",
+     "ans": "2000",
+     "conv": "Use watts and volts: 22 MW is 22 000 000 W and 11 kV is 11 000 V."
     },
     {
      "Ps": "100 MW",
@@ -20119,7 +20222,11 @@
      "V": 400000.0,
      "Pg": 100,
      "Vg": 400,
-     "answer": 250
+     "answer": 250,
+     "Pd": "100 000 000",
+     "Vd": "400 000",
+     "ans": "250",
+     "conv": "Use watts and volts: 100 MW is 100 000 000 W and 400 kV is 400 000 V."
     },
     {
      "Ps": "30 MW",
@@ -20128,7 +20235,11 @@
      "V": 25000.0,
      "Pg": 30,
      "Vg": 25,
-     "answer": 1200
+     "answer": 1200,
+     "Pd": "30 000 000",
+     "Vd": "25 000",
+     "ans": "1200",
+     "conv": "Use watts and volts: 30 MW is 30 000 000 W and 25 kV is 25 000 V."
     },
     {
      "Ps": "275 MW",
@@ -20137,10 +20248,14 @@
      "V": 275000.0,
      "Pg": 275,
      "Vg": 275,
-     "answer": 1000
+     "answer": 1000,
+     "Pd": "275 000 000",
+     "Vd": "275 000",
+     "ans": "1000",
+     "conv": "Use watts and volts: 275 MW is 275 000 000 W and 275 kV is 275 000 V."
     }
    ],
-   "feedback": "P = I × V, with power in W (MW × 1 000 000) and voltage in V (kV × 1000): substitute, then divide the power by the voltage. The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
+   "feedback": "{conv}\nP = I × V\n{Pd} = I × {Vd}\nI = {Pd} ÷ {Vd}\nI = {ans} A\nThe higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.",
    "key_terms": [
     "transmission",
     "current",
@@ -20390,6 +20505,7 @@
      "s": "A transformer has an output voltage greater than its input voltage."
     }
    ],
+   "model": "step-up transformer",
    "use": [
     "check",
     "fix"
@@ -20465,7 +20581,12 @@
      "Vkg": 240,
      "Nk": 1200,
      "Nu": 60,
-     "answer": 12
+     "answer": 12,
+     "Vd": "240",
+     "Nkd": "1200",
+     "Nud": "60",
+     "ans": "12",
+     "conv": ""
     },
     {
      "txt": "A transformer has 100 turns on its primary coil and 500 turns on its secondary coil. The input voltage is 12 V. Calculate the output voltage.",
@@ -20473,7 +20594,12 @@
      "Vkg": 12,
      "Nk": 100,
      "Nu": 500,
-     "answer": 60
+     "answer": 60,
+     "Vd": "12",
+     "Nkd": "100",
+     "Nud": "500",
+     "ans": "60",
+     "conv": ""
     },
     {
      "txt": "A transformer has 2300 turns on its primary coil and 90 turns on its secondary coil. The input voltage is 230 V. Calculate the output voltage.",
@@ -20481,7 +20607,12 @@
      "Vkg": 230,
      "Nk": 2300,
      "Nu": 90,
-     "answer": 9
+     "answer": 9,
+     "Vd": "230",
+     "Nkd": "2300",
+     "Nud": "90",
+     "ans": "9",
+     "conv": ""
     },
     {
      "txt": "A transformer has 50 turns on its primary coil and 400 turns on its secondary coil. The input voltage is 6 V. Calculate the output voltage.",
@@ -20489,7 +20620,12 @@
      "Vkg": 6,
      "Nk": 50,
      "Nu": 400,
-     "answer": 48
+     "answer": 48,
+     "Vd": "6",
+     "Nkd": "50",
+     "Nud": "400",
+     "ans": "48",
+     "conv": ""
     },
     {
      "txt": "A transformer has 600 turns on its primary coil and 30 turns on its secondary coil. The input voltage is 120 V. Calculate the output voltage.",
@@ -20497,7 +20633,12 @@
      "Vkg": 120,
      "Nk": 600,
      "Nu": 30,
-     "answer": 6
+     "answer": 6,
+     "Vd": "120",
+     "Nkd": "600",
+     "Nud": "30",
+     "ans": "6",
+     "conv": ""
     },
     {
      "txt": "A transformer has 200 turns on its primary coil and 1000 turns on its secondary coil. The input voltage is 400 V. Calculate the output voltage.",
@@ -20505,10 +20646,15 @@
      "Vkg": 400,
      "Nk": 200,
      "Nu": 1000,
-     "answer": 2000
+     "answer": 2000,
+     "Vd": "400",
+     "Nkd": "200",
+     "Nud": "1000",
+     "ans": "2000",
+     "conv": ""
     }
    ],
-   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns:\nVp ÷ Vs = Np ÷ Ns\nPut in the three values you know, then rearrange to find Vs.",
+   "feedback": "Vp ÷ Vs = Np ÷ Ns\n{Vd} ÷ Vs = {Nkd} ÷ {Nud}\nVs = {Vd} × {Nud} ÷ {Nkd}\nVs = {ans} V",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20551,7 +20697,12 @@
      "Vkg": 11.5,
      "Nk": 100,
      "Nu": 2000,
-     "answer": 230
+     "answer": 230,
+     "Vd": "11.5",
+     "Nkd": "100",
+     "Nud": "2000",
+     "ans": "230",
+     "conv": ""
     },
     {
      "txt": "A transformer has 300 turns on its primary coil and 1500 turns on its secondary coil. The output voltage is 60 V. Calculate the input voltage.",
@@ -20559,7 +20710,12 @@
      "Vkg": 60.0,
      "Nk": 1500,
      "Nu": 300,
-     "answer": 12
+     "answer": 12,
+     "Vd": "60",
+     "Nkd": "1500",
+     "Nud": "300",
+     "ans": "12",
+     "conv": ""
     },
     {
      "txt": "A transformer has 4600 turns on its primary coil and 240 turns on its secondary coil. The output voltage is 12 V. Calculate the input voltage.",
@@ -20567,7 +20723,12 @@
      "Vkg": 12.0,
      "Nk": 240,
      "Nu": 4600,
-     "answer": 230
+     "answer": 230,
+     "Vd": "12",
+     "Nkd": "240",
+     "Nud": "4600",
+     "ans": "230",
+     "conv": ""
     },
     {
      "txt": "A transformer has 500 turns on its primary coil and 2000 turns on its secondary coil. The output voltage is 24 V. Calculate the input voltage.",
@@ -20575,7 +20736,12 @@
      "Vkg": 24.0,
      "Nk": 2000,
      "Nu": 500,
-     "answer": 6
+     "answer": 6,
+     "Vd": "24",
+     "Nkd": "2000",
+     "Nud": "500",
+     "ans": "6",
+     "conv": ""
     },
     {
      "txt": "A transformer has 1600 turns on its primary coil and 80 turns on its secondary coil. The output voltage is 6 V. Calculate the input voltage.",
@@ -20583,7 +20749,12 @@
      "Vkg": 6.0,
      "Nk": 80,
      "Nu": 1600,
-     "answer": 120
+     "answer": 120,
+     "Vd": "6",
+     "Nkd": "80",
+     "Nud": "1600",
+     "ans": "120",
+     "conv": ""
     },
     {
      "txt": "A transformer has 250 turns on its primary coil and 5000 turns on its secondary coil. The output voltage is 400 V. Calculate the input voltage.",
@@ -20591,10 +20762,15 @@
      "Vkg": 400.0,
      "Nk": 5000,
      "Nu": 250,
-     "answer": 20
+     "answer": 20,
+     "Vd": "400",
+     "Nkd": "5000",
+     "Nud": "250",
+     "ans": "20",
+     "conv": ""
     }
    ],
-   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns:\nVp ÷ Vs = Np ÷ Ns\nPut in the three values you know, then rearrange to find Vp.",
+   "feedback": "Vp ÷ Vs = Np ÷ Ns\nVp ÷ {Vd} = {Nud} ÷ {Nkd}\nVp = {Vd} × {Nud} ÷ {Nkd}\nVp = {ans} V",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20637,7 +20813,12 @@
      "Vkg": 11.0,
      "Nk": 2750,
      "Nu": 60,
-     "answer": 240
+     "answer": 240,
+     "Vd": "11 000",
+     "Nkd": "2750",
+     "Nud": "60",
+     "ans": "240",
+     "conv": "Use volts: 11 kV is 11 000 V."
     },
     {
      "txt": "A transformer has 500 turns on its primary coil and 8000 turns on its secondary coil. The input voltage is 25 kV. Calculate the output voltage.",
@@ -20645,7 +20826,12 @@
      "Vkg": 25.0,
      "Nk": 500,
      "Nu": 8000,
-     "answer": 400000
+     "answer": 400000,
+     "Vd": "25 000",
+     "Nkd": "500",
+     "Nud": "8000",
+     "ans": "400 000",
+     "conv": "Use volts: 25 kV is 25 000 V."
     },
     {
      "txt": "A transformer has 3300 turns on its primary coil and 40 turns on its secondary coil. The input voltage is 33 kV. Calculate the output voltage.",
@@ -20653,7 +20839,12 @@
      "Vkg": 33.0,
      "Nk": 3300,
      "Nu": 40,
-     "answer": 400
+     "answer": 400,
+     "Vd": "33 000",
+     "Nkd": "3300",
+     "Nud": "40",
+     "ans": "400",
+     "conv": "Use volts: 33 kV is 33 000 V."
     },
     {
      "txt": "A transformer has 6000 turns on its primary coil and 1500 turns on its secondary coil. The input voltage is 132 kV. Calculate the output voltage.",
@@ -20661,7 +20852,12 @@
      "Vkg": 132.0,
      "Nk": 6000,
      "Nu": 1500,
-     "answer": 33000
+     "answer": 33000,
+     "Vd": "132 000",
+     "Nkd": "6000",
+     "Nud": "1500",
+     "ans": "33 000",
+     "conv": "Use volts: 132 kV is 132 000 V."
     },
     {
      "txt": "A transformer has 1100 turns on its primary coil and 23 turns on its secondary coil. The input voltage is 11 kV. Calculate the output voltage.",
@@ -20669,7 +20865,12 @@
      "Vkg": 11.0,
      "Nk": 1100,
      "Nu": 23,
-     "answer": 230
+     "answer": 230,
+     "Vd": "11 000",
+     "Nkd": "1100",
+     "Nud": "23",
+     "ans": "230",
+     "conv": "Use volts: 11 kV is 11 000 V."
     },
     {
      "txt": "A transformer has 12 000 turns on its primary coil and 3960 turns on its secondary coil. The input voltage is 400 kV. Calculate the output voltage.",
@@ -20677,10 +20878,15 @@
      "Vkg": 400.0,
      "Nk": 12000,
      "Nu": 3960,
-     "answer": 132000
+     "answer": 132000,
+     "Vd": "400 000",
+     "Nkd": "12 000",
+     "Nud": "3960",
+     "ans": "132 000",
+     "conv": "Use volts: 400 kV is 400 000 V."
     }
    ],
-   "feedback": "Change kV to V first (× 1000). Then put the values into Vp ÷ Vs = Np ÷ Ns and rearrange to find Vs. Check the size: fewer secondary turns must give a smaller voltage.",
+   "feedback": "{conv}\nVp ÷ Vs = Np ÷ Ns\n{Vd} ÷ Vs = {Nkd} ÷ {Nud}\nVs = {Vd} × {Nud} ÷ {Nkd}\nVs = {ans} V\nCheck: the coil with more turns has the higher voltage.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20724,7 +20930,17 @@
      "Vu": 23,
      "Vkg": 230,
      "Vug": 23,
-     "answer": 100
+     "answer": 100,
+     "X": "Ns",
+     "Vpd": "230",
+     "Vsd": "23",
+     "Npd": "1000",
+     "Nsd": "Ns",
+     "Nkd": "1000",
+     "Vud": "23",
+     "Vkd": "230",
+     "ans": "100",
+     "conv": ""
     },
     {
      "txt": "A transformer has 50 turns on its primary coil. The input voltage is 12 V and the output voltage is 48 V. Calculate the number of turns on the secondary coil.",
@@ -20733,7 +20949,17 @@
      "Vu": 48,
      "Vkg": 12,
      "Vug": 48,
-     "answer": 200
+     "answer": 200,
+     "X": "Ns",
+     "Vpd": "12",
+     "Vsd": "48",
+     "Npd": "50",
+     "Nsd": "Ns",
+     "Nkd": "50",
+     "Vud": "48",
+     "Vkd": "12",
+     "ans": "200",
+     "conv": ""
     },
     {
      "txt": "A transformer has 2000 turns on its primary coil. The input voltage is 240 V and the output voltage is 6 V. Calculate the number of turns on the secondary coil.",
@@ -20742,7 +20968,17 @@
      "Vu": 6,
      "Vkg": 240,
      "Vug": 6,
-     "answer": 50
+     "answer": 50,
+     "X": "Ns",
+     "Vpd": "240",
+     "Vsd": "6",
+     "Npd": "2000",
+     "Nsd": "Ns",
+     "Nkd": "2000",
+     "Vud": "6",
+     "Vkd": "240",
+     "ans": "50",
+     "conv": ""
     },
     {
      "txt": "A transformer has 600 turns on its primary coil. The input voltage is 120 V and the output voltage is 12 V. Calculate the number of turns on the secondary coil.",
@@ -20751,7 +20987,17 @@
      "Vu": 12,
      "Vkg": 120,
      "Vug": 12,
-     "answer": 60
+     "answer": 60,
+     "X": "Ns",
+     "Vpd": "120",
+     "Vsd": "12",
+     "Npd": "600",
+     "Nsd": "Ns",
+     "Nkd": "600",
+     "Vud": "12",
+     "Vkd": "120",
+     "ans": "60",
+     "conv": ""
     },
     {
      "txt": "A transformer has 150 turns on its primary coil. The input voltage is 20 V and the output voltage is 100 V. Calculate the number of turns on the secondary coil.",
@@ -20760,7 +21006,17 @@
      "Vu": 100,
      "Vkg": 20,
      "Vug": 100,
-     "answer": 750
+     "answer": 750,
+     "X": "Ns",
+     "Vpd": "20",
+     "Vsd": "100",
+     "Npd": "150",
+     "Nsd": "Ns",
+     "Nkd": "150",
+     "Vud": "100",
+     "Vkd": "20",
+     "ans": "750",
+     "conv": ""
     },
     {
      "txt": "A transformer has 1500 turns on its primary coil. The input voltage is 230 V and the output voltage is 9.2 V. Calculate the number of turns on the secondary coil.",
@@ -20769,10 +21025,20 @@
      "Vu": 9.2,
      "Vkg": 230,
      "Vug": 9.2,
-     "answer": 60
+     "answer": 60,
+     "X": "Ns",
+     "Vpd": "230",
+     "Vsd": "9.2",
+     "Npd": "1500",
+     "Nsd": "Ns",
+     "Nkd": "1500",
+     "Vud": "9.2",
+     "Vkd": "230",
+     "ans": "60",
+     "conv": ""
     }
    ],
-   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns:\nVp ÷ Vs = Np ÷ Ns\nPut in the three values you know, then rearrange to find Ns.",
+   "feedback": "Vp ÷ Vs = Np ÷ Ns\n{Vpd} ÷ {Vsd} = {Npd} ÷ {Nsd}\n{X} = {Nkd} × {Vud} ÷ {Vkd}\n{X} = {ans} turns",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20815,7 +21081,17 @@
      "Vu": 230,
      "Vkg": 11.5,
      "Vug": 230,
-     "answer": 800
+     "answer": 800,
+     "X": "Np",
+     "Vpd": "230",
+     "Vsd": "11.5",
+     "Npd": "Np",
+     "Nsd": "40",
+     "Nkd": "40",
+     "Vud": "230",
+     "Vkd": "11.5",
+     "ans": "800",
+     "conv": ""
     },
     {
      "txt": "A transformer has 1000 turns on its secondary coil. The input voltage is 6 V and the output voltage is 30 V. Calculate the number of turns on the primary coil.",
@@ -20824,7 +21100,17 @@
      "Vu": 6,
      "Vkg": 30,
      "Vug": 6,
-     "answer": 200
+     "answer": 200,
+     "X": "Np",
+     "Vpd": "6",
+     "Vsd": "30",
+     "Npd": "Np",
+     "Nsd": "1000",
+     "Nkd": "1000",
+     "Vud": "6",
+     "Vkd": "30",
+     "ans": "200",
+     "conv": ""
     },
     {
      "txt": "A transformer has 25 turns on its secondary coil. The input voltage is 240 V and the output voltage is 4.8 V. Calculate the number of turns on the primary coil.",
@@ -20833,7 +21119,17 @@
      "Vu": 240,
      "Vkg": 4.8,
      "Vug": 240,
-     "answer": 1250
+     "answer": 1250,
+     "X": "Np",
+     "Vpd": "240",
+     "Vsd": "4.8",
+     "Npd": "Np",
+     "Nsd": "25",
+     "Nkd": "25",
+     "Vud": "240",
+     "Vkd": "4.8",
+     "ans": "1250",
+     "conv": ""
     },
     {
      "txt": "A transformer has 90 turns on its secondary coil. The input voltage is 230 V and the output voltage is 46 V. Calculate the number of turns on the primary coil.",
@@ -20842,7 +21138,17 @@
      "Vu": 230,
      "Vkg": 46,
      "Vug": 230,
-     "answer": 450
+     "answer": 450,
+     "X": "Np",
+     "Vpd": "230",
+     "Vsd": "46",
+     "Npd": "Np",
+     "Nsd": "90",
+     "Nkd": "90",
+     "Vud": "230",
+     "Vkd": "46",
+     "ans": "450",
+     "conv": ""
     },
     {
      "txt": "A transformer has 300 turns on its secondary coil. The input voltage is 12 V and the output voltage is 9 V. Calculate the number of turns on the primary coil.",
@@ -20851,7 +21157,17 @@
      "Vu": 12,
      "Vkg": 9,
      "Vug": 12,
-     "answer": 400
+     "answer": 400,
+     "X": "Np",
+     "Vpd": "12",
+     "Vsd": "9",
+     "Npd": "Np",
+     "Nsd": "300",
+     "Nkd": "300",
+     "Vud": "12",
+     "Vkd": "9",
+     "ans": "400",
+     "conv": ""
     },
     {
      "txt": "A transformer has 2400 turns on its secondary coil. The input voltage is 400 V and the output voltage is 1600 V. Calculate the number of turns on the primary coil.",
@@ -20860,10 +21176,20 @@
      "Vu": 400,
      "Vkg": 1600,
      "Vug": 400,
-     "answer": 600
+     "answer": 600,
+     "X": "Np",
+     "Vpd": "400",
+     "Vsd": "1600",
+     "Npd": "Np",
+     "Nsd": "2400",
+     "Nkd": "2400",
+     "Vud": "400",
+     "Vkd": "1600",
+     "ans": "600",
+     "conv": ""
     }
    ],
-   "feedback": "Input voltage ÷ output voltage = primary turns ÷ secondary turns:\nVp ÷ Vs = Np ÷ Ns\nPut in the three values you know, then rearrange to find Np.",
+   "feedback": "Vp ÷ Vs = Np ÷ Ns\n{Vpd} ÷ {Vsd} = {Npd} ÷ {Nsd}\n{X} = {Nkd} × {Vud} ÷ {Vkd}\n{X} = {ans} turns",
    "key_terms": [
     "turns",
     "primary coil",
@@ -20906,7 +21232,17 @@
      "Vu": 11000,
      "Vkg": 400,
      "Vug": 11.0,
-     "answer": 2200
+     "answer": 2200,
+     "X": "Ns",
+     "Vpd": "400",
+     "Vsd": "11 000",
+     "Npd": "80",
+     "Nsd": "Ns",
+     "Nkd": "80",
+     "Vud": "11 000",
+     "Vkd": "400",
+     "ans": "2200",
+     "conv": "Use volts: 11 kV is 11 000 V."
     },
     {
      "txt": "A transformer has 2200 turns on its primary coil. The input voltage is 11 kV and the output voltage is 230 V. Calculate the number of turns on the secondary coil.",
@@ -20915,7 +21251,17 @@
      "Vu": 230,
      "Vkg": 11.0,
      "Vug": 230,
-     "answer": 46
+     "answer": 46,
+     "X": "Ns",
+     "Vpd": "11 000",
+     "Vsd": "230",
+     "Npd": "2200",
+     "Nsd": "Ns",
+     "Nkd": "2200",
+     "Vud": "230",
+     "Vkd": "11 000",
+     "ans": "46",
+     "conv": "Use volts: 11 kV is 11 000 V."
     },
     {
      "txt": "A transformer has 120 turns on its secondary coil. The input voltage is 33 kV and the output voltage is 400 V. Calculate the number of turns on the primary coil.",
@@ -20924,7 +21270,17 @@
      "Vu": 33000,
      "Vkg": 400,
      "Vug": 33.0,
-     "answer": 9900
+     "answer": 9900,
+     "X": "Np",
+     "Vpd": "33 000",
+     "Vsd": "400",
+     "Npd": "Np",
+     "Nsd": "120",
+     "Nkd": "120",
+     "Vud": "33 000",
+     "Vkd": "400",
+     "ans": "9900",
+     "conv": "Use volts: 33 kV is 33 000 V."
     },
     {
      "txt": "A transformer has 150 turns on its primary coil. The input voltage is 230 V and the output voltage is 2.3 kV. Calculate the number of turns on the secondary coil.",
@@ -20933,7 +21289,17 @@
      "Vu": 2300,
      "Vkg": 230,
      "Vug": 2.3,
-     "answer": 1500
+     "answer": 1500,
+     "X": "Ns",
+     "Vpd": "230",
+     "Vsd": "2300",
+     "Npd": "150",
+     "Nsd": "Ns",
+     "Nkd": "150",
+     "Vud": "2300",
+     "Vkd": "230",
+     "ans": "1500",
+     "conv": "Use volts: 2.3 kV is 2300 V."
     },
     {
      "txt": "A transformer has 60 turns on its secondary coil. The input voltage is 11 kV and the output voltage is 440 V. Calculate the number of turns on the primary coil.",
@@ -20942,7 +21308,17 @@
      "Vu": 11000,
      "Vkg": 440,
      "Vug": 11.0,
-     "answer": 1500
+     "answer": 1500,
+     "X": "Np",
+     "Vpd": "11 000",
+     "Vsd": "440",
+     "Npd": "Np",
+     "Nsd": "60",
+     "Nkd": "60",
+     "Vud": "11 000",
+     "Vkd": "440",
+     "ans": "1500",
+     "conv": "Use volts: 11 kV is 11 000 V."
     },
     {
      "txt": "A transformer has 1000 turns on its primary coil. The input voltage is 5 kV and the output voltage is 250 V. Calculate the number of turns on the secondary coil.",
@@ -20951,10 +21327,20 @@
      "Vu": 250,
      "Vkg": 5.0,
      "Vug": 250,
-     "answer": 50
+     "answer": 50,
+     "X": "Ns",
+     "Vpd": "5000",
+     "Vsd": "250",
+     "Npd": "1000",
+     "Nsd": "Ns",
+     "Nkd": "1000",
+     "Vud": "250",
+     "Vkd": "5000",
+     "ans": "50",
+     "conv": "Use volts: 5 kV is 5000 V."
     }
    ],
-   "feedback": "Put both voltages in the same unit first (multiply kV by 1000 to get V). Then put the values into Vp ÷ Vs = Np ÷ Ns and rearrange to find the turns you need. Check: the coil with more turns has the higher voltage.",
+   "feedback": "{conv}\nVp ÷ Vs = Np ÷ Ns\n{Vpd} ÷ {Vsd} = {Npd} ÷ {Nsd}\n{X} = {Nkd} × {Vud} ÷ {Vkd}\n{X} = {ans} turns\nCheck: the coil with more turns has the higher voltage.",
    "key_terms": [
     "turns",
     "primary coil",
@@ -21037,35 +21423,41 @@
     {
      "Vp": 12,
      "ye": 60,
-     "answer": 100
+     "answer": 100,
+     "ans": "100"
     },
     {
      "Vp": 12,
      "ye": 40,
-     "answer": 150
+     "answer": 150,
+     "ans": "150"
     },
     {
      "Vp": 24,
      "ye": 60,
-     "answer": 200
+     "answer": 200,
+     "ans": "200"
     },
     {
      "Vp": 20,
      "ye": 50,
-     "answer": 200
+     "answer": 200,
+     "ans": "200"
     },
     {
      "Vp": 9,
      "ye": 30,
-     "answer": 150
+     "answer": 150,
+     "ans": "150"
     },
     {
      "Vp": 16,
      "ye": 40,
-     "answer": 200
+     "answer": 200,
+     "ans": "200"
     }
    ],
-   "feedback": "Read any point on the line, e.g. the end: 500 turns gives the output voltage shown. Then put the values into Vp ÷ Vs = Np ÷ Ns, using the input voltage given, and rearrange to find Np.",
+   "feedback": "Read a point on the line, such as the end: 500 turns on the secondary coil gives {ye} V.\nVp ÷ Vs = Np ÷ Ns\n{Vp} ÷ {ye} = Np ÷ 500\nNp = 500 × {Vp} ÷ {ye}\nNp = {ans} turns",
    "key_terms": [
     "turns",
     "primary coil",
@@ -21300,7 +21692,17 @@
      "Vkg": 240,
      "Vug": 12,
      "Ik": 2,
-     "answer": 40
+     "answer": 40,
+     "X": "Is",
+     "Vpd": "240",
+     "Vsd": "12",
+     "Ipd": "2",
+     "Isd": "Is",
+     "x1": "240",
+     "x2": "2",
+     "x3": "12",
+     "ans": "40",
+     "conv": ""
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 230 V and the input current is 1 A. The output voltage is 23 V. Calculate the output current.",
@@ -21309,7 +21711,17 @@
      "Vkg": 230,
      "Vug": 23,
      "Ik": 1,
-     "answer": 10
+     "answer": 10,
+     "X": "Is",
+     "Vpd": "230",
+     "Vsd": "23",
+     "Ipd": "1",
+     "Isd": "Is",
+     "x1": "230",
+     "x2": "1",
+     "x3": "23",
+     "ans": "10",
+     "conv": ""
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 12 V and the input current is 5 A. The output voltage is 60 V. Calculate the output current.",
@@ -21318,7 +21730,17 @@
      "Vkg": 12,
      "Vug": 60,
      "Ik": 5,
-     "answer": 1
+     "answer": 1,
+     "X": "Is",
+     "Vpd": "12",
+     "Vsd": "60",
+     "Ipd": "5",
+     "Isd": "Is",
+     "x1": "12",
+     "x2": "5",
+     "x3": "60",
+     "ans": "1",
+     "conv": ""
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 120 V and the input current is 3 A. The output voltage is 6 V. Calculate the output current.",
@@ -21327,7 +21749,17 @@
      "Vkg": 120,
      "Vug": 6,
      "Ik": 3,
-     "answer": 60
+     "answer": 60,
+     "X": "Is",
+     "Vpd": "120",
+     "Vsd": "6",
+     "Ipd": "3",
+     "Isd": "Is",
+     "x1": "120",
+     "x2": "3",
+     "x3": "6",
+     "ans": "60",
+     "conv": ""
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 400 V and the input current is 10 A. The output voltage is 2000 V. Calculate the output current.",
@@ -21336,7 +21768,17 @@
      "Vkg": 400,
      "Vug": 2000,
      "Ik": 10,
-     "answer": 2
+     "answer": 2,
+     "X": "Is",
+     "Vpd": "400",
+     "Vsd": "2000",
+     "Ipd": "10",
+     "Isd": "Is",
+     "x1": "400",
+     "x2": "10",
+     "x3": "2000",
+     "ans": "2",
+     "conv": ""
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 200 V and the input current is 6 A. The output voltage is 40 V. Calculate the output current.",
@@ -21345,10 +21787,20 @@
      "Vkg": 200,
      "Vug": 40,
      "Ik": 6,
-     "answer": 30
+     "answer": 30,
+     "X": "Is",
+     "Vpd": "200",
+     "Vsd": "40",
+     "Ipd": "6",
+     "Isd": "Is",
+     "x1": "200",
+     "x2": "6",
+     "x3": "40",
+     "ans": "30",
+     "conv": ""
     }
    ],
-   "feedback": "Input power = output power.\nVp × Ip = Vs × Is\nPut in the three values you know, then divide both sides by Vs to find Is.",
+   "feedback": "Input power = output power.\nVp × Ip = Vs × Is\n{Vpd} × {Ipd} = {Vsd} × {Isd}\n{X} = {x1} × {x2} ÷ {x3}\n{X} = {ans} A",
    "key_terms": [
     "input power",
     "output power",
@@ -21392,7 +21844,17 @@
      "Vkg": 12,
      "Vug": 230,
      "Ik": 5.75,
-     "answer": 0.3
+     "answer": 0.3,
+     "X": "Ip",
+     "Vpd": "230",
+     "Vsd": "12",
+     "Ipd": "Ip",
+     "Isd": "5.75",
+     "x1": "12",
+     "x2": "5.75",
+     "x3": "230",
+     "ans": "0.3",
+     "conv": ""
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 240 V. The output voltage is 6 V and the output current is 2 A. Calculate the input current.",
@@ -21401,7 +21863,17 @@
      "Vkg": 6,
      "Vug": 240,
      "Ik": 2,
-     "answer": 0.05
+     "answer": 0.05,
+     "X": "Ip",
+     "Vpd": "240",
+     "Vsd": "6",
+     "Ipd": "Ip",
+     "Isd": "2",
+     "x1": "6",
+     "x2": "2",
+     "x3": "240",
+     "ans": "0.05",
+     "conv": ""
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 230 V. The output voltage is 9.2 V and the output current is 1.5 A. Calculate the input current.",
@@ -21410,7 +21882,17 @@
      "Vkg": 9.2,
      "Vug": 230,
      "Ik": 1.5,
-     "answer": 0.06
+     "answer": 0.06,
+     "X": "Ip",
+     "Vpd": "230",
+     "Vsd": "9.2",
+     "Ipd": "Ip",
+     "Isd": "1.5",
+     "x1": "9.2",
+     "x2": "1.5",
+     "x3": "230",
+     "ans": "0.06",
+     "conv": ""
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 12 V. The output voltage is 48 V and the output current is 0.5 A. Calculate the input current.",
@@ -21419,7 +21901,17 @@
      "Vkg": 48,
      "Vug": 12,
      "Ik": 0.5,
-     "answer": 2
+     "answer": 2,
+     "X": "Ip",
+     "Vpd": "12",
+     "Vsd": "48",
+     "Ipd": "Ip",
+     "Isd": "0.5",
+     "x1": "48",
+     "x2": "0.5",
+     "x3": "12",
+     "ans": "2",
+     "conv": ""
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 120 V. The output voltage is 24 V and the output current is 2.5 A. Calculate the input current.",
@@ -21428,7 +21920,17 @@
      "Vkg": 24,
      "Vug": 120,
      "Ik": 2.5,
-     "answer": 0.5
+     "answer": 0.5,
+     "X": "Ip",
+     "Vpd": "120",
+     "Vsd": "24",
+     "Ipd": "Ip",
+     "Isd": "2.5",
+     "x1": "24",
+     "x2": "2.5",
+     "x3": "120",
+     "ans": "0.5",
+     "conv": ""
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 400 V. The output voltage is 10 000 V and the output current is 0.8 A. Calculate the input current.",
@@ -21437,10 +21939,20 @@
      "Vkg": 10000,
      "Vug": 400,
      "Ik": 0.8,
-     "answer": 20
+     "answer": 20,
+     "X": "Ip",
+     "Vpd": "400",
+     "Vsd": "10 000",
+     "Ipd": "Ip",
+     "Isd": "0.8",
+     "x1": "10 000",
+     "x2": "0.8",
+     "x3": "400",
+     "ans": "20",
+     "conv": ""
     }
    ],
-   "feedback": "Input power = output power.\nVp × Ip = Vs × Is\nPut in the three values you know, then divide both sides by Vp to find Ip.",
+   "feedback": "Input power = output power.\nVp × Ip = Vs × Is\n{Vpd} × {Ipd} = {Vsd} × {Isd}\n{X} = {x1} × {x2} ÷ {x3}\n{X} = {ans} A",
    "key_terms": [
     "input power",
     "output power",
@@ -21484,7 +21996,17 @@
      "Vkg": 11.5,
      "Vug": 230,
      "Ik": 20,
-     "answer": 1000
+     "answer": 1000,
+     "X": "Is",
+     "Vpd": "11 500",
+     "Vsd": "230",
+     "Ipd": "20",
+     "Isd": "Is",
+     "x1": "11 500",
+     "x2": "20",
+     "x3": "230",
+     "ans": "1000",
+     "conv": "Use volts: 11.5 kV is 11 500 V."
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 132 kV and the input current is 50 A. The output voltage is 33 000 V. Calculate the output current.",
@@ -21493,7 +22015,17 @@
      "Vkg": 132.0,
      "Vug": 33000,
      "Ik": 50,
-     "answer": 200
+     "answer": 200,
+     "X": "Is",
+     "Vpd": "132 000",
+     "Vsd": "33 000",
+     "Ipd": "50",
+     "Isd": "Is",
+     "x1": "132 000",
+     "x2": "50",
+     "x3": "33 000",
+     "ans": "200",
+     "conv": "Use volts: 132 kV is 132 000 V."
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 230 V and the input current is 0.4 A. The output voltage is 4.6 kV. Calculate the output current.",
@@ -21502,7 +22034,17 @@
      "Vkg": 230,
      "Vug": 4.6,
      "Ik": 0.4,
-     "answer": 0.02
+     "answer": 0.02,
+     "X": "Is",
+     "Vpd": "230",
+     "Vsd": "4600",
+     "Ipd": "0.4",
+     "Isd": "Is",
+     "x1": "230",
+     "x2": "0.4",
+     "x3": "4600",
+     "ans": "0.02",
+     "conv": "Use volts: 4.6 kV is 4600 V."
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 33 kV and the input current is 2 A. The output voltage is 440 V. Calculate the output current.",
@@ -21511,7 +22053,17 @@
      "Vkg": 33.0,
      "Vug": 440,
      "Ik": 2,
-     "answer": 150
+     "answer": 150,
+     "X": "Is",
+     "Vpd": "33 000",
+     "Vsd": "440",
+     "Ipd": "2",
+     "Isd": "Is",
+     "x1": "33 000",
+     "x2": "2",
+     "x3": "440",
+     "ans": "150",
+     "conv": "Use volts: 33 kV is 33 000 V."
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 11 kV and the input current is 2.3 A. The output voltage is 230 V. Calculate the output current.",
@@ -21520,7 +22072,17 @@
      "Vkg": 11.0,
      "Vug": 230,
      "Ik": 2.3,
-     "answer": 110
+     "answer": 110,
+     "X": "Is",
+     "Vpd": "11 000",
+     "Vsd": "230",
+     "Ipd": "2.3",
+     "Isd": "Is",
+     "x1": "11 000",
+     "x2": "2.3",
+     "x3": "230",
+     "ans": "110",
+     "conv": "Use volts: 11 kV is 11 000 V."
     },
     {
      "txt": "A transformer is 100% efficient. Its input voltage is 400 V and the input current is 30 A. The output voltage is 2.4 kV. Calculate the output current.",
@@ -21529,10 +22091,20 @@
      "Vkg": 400,
      "Vug": 2.4,
      "Ik": 30,
-     "answer": 5
+     "answer": 5,
+     "X": "Is",
+     "Vpd": "400",
+     "Vsd": "2400",
+     "Ipd": "30",
+     "Isd": "Is",
+     "x1": "400",
+     "x2": "30",
+     "x3": "2400",
+     "ans": "5",
+     "conv": "Use volts: 2.4 kV is 2400 V."
     }
    ],
-   "feedback": "Change kV to V first (× 1000). Then put the values into Vp × Ip = Vs × Is and divide both sides by Vs to find Is. Check: stepping the voltage down makes the current bigger.",
+   "feedback": "{conv}\nInput power = output power.\nVp × Ip = Vs × Is\n{Vpd} × {Ipd} = {Vsd} × {Isd}\n{X} = {x1} × {x2} ÷ {x3}\n{X} = {ans} A\nCheck: stepping the voltage down makes the current bigger.",
    "key_terms": [
     "input power",
     "output power",
@@ -21575,7 +22147,11 @@
      "Is": "4.0",
      "ip": 0.2,
      "is_": 4.0,
-     "answer": 11.5
+     "answer": 11.5,
+     "x1": 230,
+     "x2": "0.20",
+     "x3": "4.0",
+     "ans": "11.5"
     },
     {
      "Vp": 240,
@@ -21583,7 +22159,11 @@
      "Is": "3.0",
      "ip": 0.15,
      "is_": 3.0,
-     "answer": 12
+     "answer": 12,
+     "x1": 240,
+     "x2": "0.15",
+     "x3": "3.0",
+     "ans": "12"
     },
     {
      "Vp": 12,
@@ -21591,7 +22171,11 @@
      "Is": "0.40",
      "ip": 4.0,
      "is_": 0.4,
-     "answer": 120
+     "answer": 120,
+     "x1": 12,
+     "x2": "4.0",
+     "x3": "0.40",
+     "ans": "120"
     },
     {
      "Vp": 230,
@@ -21599,7 +22183,11 @@
      "Is": "25",
      "ip": 0.5,
      "is_": 25.0,
-     "answer": 4.6
+     "answer": 4.6,
+     "x1": 230,
+     "x2": "0.50",
+     "x3": "25",
+     "ans": "4.6"
     },
     {
      "Vp": 120,
@@ -21607,7 +22195,11 @@
      "Is": "50",
      "ip": 2.5,
      "is_": 50.0,
-     "answer": 6
+     "answer": 6,
+     "x1": 120,
+     "x2": "2.5",
+     "x3": "50",
+     "ans": "6"
     },
     {
      "Vp": 6,
@@ -21615,10 +22207,14 @@
      "Is": "0.25",
      "ip": 10.0,
      "is_": 0.25,
-     "answer": 240
+     "answer": 240,
+     "x1": 6,
+     "x2": "10",
+     "x3": "0.25",
+     "ans": "240"
     }
    ],
-   "feedback": "Input power = output power.\nVp × Ip = Vs × Is\nPut in the three values you know, then divide both sides by Is to find Vs. The turns aren't given, so use the power equation.",
+   "feedback": "The turns aren't given, so use the power equation: input power = output power.\nVp × Ip = Vs × Is\n{Vp} × {Ip} = Vs × {Is}\nVs = {x1} × {x2} ÷ {x3}\nVs = {ans} V",
    "key_terms": [
     "input power",
     "output power",
@@ -21660,7 +22256,12 @@
      "Ip": "0.40",
      "ip": 0.4,
      "Vs": 11.5,
-     "answer": 8
+     "answer": 8,
+     "x1": 230,
+     "x2": "50",
+     "x3": "1000",
+     "Vsd": "11.5",
+     "ans": "8"
     },
     {
      "Np": "600",
@@ -21671,7 +22272,12 @@
      "Ip": "0.25",
      "ip": 0.25,
      "Vs": 12.0,
-     "answer": 5
+     "answer": 5,
+     "x1": 240,
+     "x2": "30",
+     "x3": "600",
+     "Vsd": "12",
+     "ans": "5"
     },
     {
      "Np": "200",
@@ -21682,7 +22288,12 @@
      "Ip": "2.5",
      "ip": 2.5,
      "Vs": 60.0,
-     "answer": 0.5
+     "answer": 0.5,
+     "x1": 12,
+     "x2": "1000",
+     "x3": "200",
+     "Vsd": "60",
+     "ans": "0.5"
     },
     {
      "Np": "2300",
@@ -21693,7 +22304,12 @@
      "Ip": "0.60",
      "ip": 0.6,
      "Vs": 12.0,
-     "answer": 11.5
+     "answer": 11.5,
+     "x1": 230,
+     "x2": "120",
+     "x3": "2300",
+     "Vsd": "12",
+     "ans": "11.5"
     },
     {
      "Np": "500",
@@ -21704,7 +22320,12 @@
      "Ip": "8.0",
      "ip": 8.0,
      "Vs": 24.0,
-     "answer": 2
+     "answer": 2,
+     "x1": 6,
+     "x2": "2000",
+     "x3": "500",
+     "Vsd": "24",
+     "ans": "2"
     },
     {
      "Np": "1200",
@@ -21715,10 +22336,15 @@
      "Ip": "0.30",
      "ip": 0.3,
      "Vs": 18.0,
-     "answer": 4
+     "answer": 4,
+     "x1": 240,
+     "x2": "90",
+     "x3": "1200",
+     "Vsd": "18",
+     "ans": "4"
     }
    ],
-   "feedback": "Two steps. First use Vp ÷ Vs = Np ÷ Ns to find the output voltage, Vs.\nThen input power equals output power: put the values into Vp × Ip = Vs × Is and divide both sides by Vs to find Is. (The current changes by the turns ratio, the other way round from the voltage.)",
+   "feedback": "Two steps. First find the output voltage.\nVp ÷ Vs = Np ÷ Ns\n{x1} ÷ Vs = {Np} ÷ {Ns}\nVs = {x1} × {x2} ÷ {x3}\nVs = {Vsd} V\nThen input power = output power.\nVp × Ip = Vs × Is\n{Vp} × {Ip} = {Vsd} × Is\nIs = {x1} × {Ip} ÷ {Vsd}\nIs = {ans} A\nThe current changes by the turns ratio, the other way round from the voltage.",
    "key_terms": [
     "turns",
     "input power",

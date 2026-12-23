@@ -24,6 +24,45 @@ def dec(x):
     return ("%.10f" % x).rstrip("0").rstrip(".")
 
 
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def wn(x, p=3):
+    """A number for worked working, shown the way the page shows answers: 3 significant figures,
+    standard form for very big or very small numbers, a space in numbers of 10 000 and over."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = math.floor(math.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else "%g" % float("%.*g" % (p, x))
+    if "." not in s and len(s.lstrip("-")) > 4:
+        s = s[:-3] + " " + s[-3:]
+    return s.replace("-", "−")
+
+
+def wb(x):
+    """wn(x), in brackets when it is in standard form, so 1 ÷ (1.25 × 10⁶) reads one way only."""
+    s = wn(x)
+    return "(" + s + ")" if "×" in s else s
+
+
+def work(item_id, fb, fields=None):
+    """Worked working in a numeric item's feedback. fb: one text, or {"a": .., "b": .., "c": ..} after split().
+    fields(v) returns the extra variant fields the working uses (converted units, steps); xA is the answer as shown."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.pop("_", None)   # "_": a check run inside fields(), not data
+            v["xA"] = wn(v["answer"])
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+
+
 def tmcq(id, spec, level, stem, rows, fb, kt, **k):
     """Multiple choice whose options change with the variant. rows: dicts of stem fills plus "opts": [(key, ""), (wrong, why), ...]."""
     vs = []
@@ -248,6 +287,11 @@ numeric("S73-10", "P3.25", 1, "{q}", "m/s", v,
         "Speed = distance ÷ time, with the distance in metres and the time in seconds: 1 km is 1000 m and 1 ms is 0.001 s. Sound in air travels at about 330–340 m/s, so check your answer is close to that.",
         ["speed of sound", "distance", "time"], wrong_from=["T/D", "D*T", "dd/tt", "2*D/T", "D/(2*T)", "dd*tt", "D/tt", "dd/T"])
 split("S73-10", lambda v: v["band"], notes=("distance in m", "distance in km", "two microphones, time in ms"), levels=(1, 2, 2))
+_CHK = "\nSound in air travels at about 330–340 m/s, so check your answer is close to that."
+work("S73-10", {"a": "speed = distance ÷ time\nspeed = {D} ÷ {xt}\nspeed = {xA} m/s" + _CHK,
+                "b": "Change km to m first: 1 km is 1000 m.\ndistance = {dd} × 1000\ndistance = {xD} m\nspeed = distance ÷ time\nspeed = {xD} ÷ {xt}\nspeed = {xA} m/s" + _CHK,
+                "c": "Change ms to s first: 1 ms is 0.001 s, so divide by 1000.\ntime = {tt} ÷ 1000\ntime = {xT} s\nspeed = distance ÷ time\nspeed = {xd} ÷ {xT}\nspeed = {xA} m/s" + _CHK},
+     lambda v: {"xt": "%.1f" % v["T"], "xT": wn(v["T"]), "xD": wn(v["D"]), "xd": num(v["dd"])})
 
 v = []
 for d, ti in [(51, 0.30), (66, 0.40), (85, 0.50), (70, 0.40), (48, 0.30), (99, 0.60)]:
@@ -258,12 +302,19 @@ for d, n, tt in [(51, 20, 6.0), (66, 20, 8.0), (85, 10, 5.0), (70, 20, 8.0), (48
               "q": "A student stands %d m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times %d intervals between claps: %s s. Calculate the speed of sound." % (d, n, "%.1f" % tt)})
 for d, a, b, c in [(52, 6.2, 6.0, 6.1), (61, 7.3, 7.1, 7.2), (75, 8.9, 8.7, 8.8), (81, 9.6, 9.4, 9.5), (50, 6.0, 5.8, 5.9)]:   # close repeats, no anomaly to leave out
     tt = r6((a + b + c) / 3)
-    v.append({"band": 2, "D": d, "TI": r6(tt / 20), "TT": tt, "N": 20, "answer": r6(2 * d * 20 / tt),
+    v.append({"band": 2, "D": d, "TI": r6(tt / 20), "TT": tt, "N": 20, "answer": r6(2 * d * 20 / tt), "ra": "%.1f" % a, "rb": "%.1f" % b, "rc": "%.1f" % c, "rs": "%.1f" % (a + b + c),
               "q": "A student stands %d m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: %s s, %s s and %s s. Calculate the speed of sound." % (d, "%.1f" % a, "%.1f" % b, "%.1f" % c)})
 numeric("S73-11", "P3.25", 2, "{q}", "m/s", v,
         "Between claps, the sound goes to the wall and back: 2 × the distance. Find the time for one interval (total time ÷ number of intervals, using the mean of any repeats), then speed = 2 × distance ÷ time for one interval.",
         ["speed of sound", "echo", "mean"], wrong_from=["D/TI", "2*D/TT", "D/TT", "D*N/TT", "TI/(2*D)", "2*D*TI"])
 split("S73-11", lambda v: v["band"], notes=("time between claps given", "time for several intervals", "mean of repeats first"), levels=(2, 2, 3))
+_ECHO = "distance = 2 × {D}\ndistance = {x2D} m\nspeed = distance ÷ time\nspeed = {x2D} ÷ {xTI}\nspeed = {xA} m/s"
+work("S73-11", {"a": "Between claps, the sound goes to the wall and back, so it travels 2 × the distance to the wall.\n" + _ECHO,
+                "b": "Between claps, the sound goes to the wall and back: 2 × the distance. First find the time for one interval.\n"
+                     "time for one interval = {xTT} ÷ {N}\ntime for one interval = {xTI} s\n" + _ECHO,
+                "c": "Between claps, the sound goes to the wall and back: 2 × the distance. First find the mean of the repeats, then the time for one interval.\n"
+                     "mean = ({ra} + {rb} + {rc}) ÷ 3\nmean = {rs} ÷ 3\nmean = {xTT} s\ntime for one interval = {xTT} ÷ {N}\ntime for one interval = {xTI} s\n" + _ECHO},
+     lambda v: {"x2D": wn(2 * v["D"]), "xTI": "%.2f" % v["TI"] if v["band"] == 0 else wn(v["TI"]), "xTT": "%.1f" % v["TT"]})
 
 mcq("S73-12", "P3.25", 2, "Two students measure the speed of sound. One bangs two blocks together. The other, some distance away, uses a stopwatch, started on seeing the blocks hit and stopped on hearing the bang. Why should they stand at least 100 m apart, not 10 m apart?",
     [o("So the time taken is long enough to measure", True),
@@ -350,10 +401,14 @@ for d, rs in [(510, [1.52, 1.48, 1.95, 1.50, 1.50]), (660, [2.02, 1.98, 2.00, 1.
     good = [x for x in rs if abs(x - med) < 0.2]
     assert len(good) == 4
     m4 = r6(sum(good) / 4)
-    v.append({"D": d, "r": ", ".join("%.2f s" % x for x in rs), "M5": m5, "M4": m4, "answer": r6(d / m4)})
+    v.append({"D": d, "r": ", ".join("%.2f s" % x for x in rs), "M5": m5, "M4": m4, "answer": r6(d / m4),
+              "xbad": "%.2f" % [x for x in rs if x not in good][0], "g1": "%.2f" % good[0], "g2": "%.2f" % good[1], "g3": "%.2f" % good[2], "g4": "%.2f" % good[3],
+              "xS": "%.2f" % sum(good), "xM": "%.2f" % m4})
 numeric("S73-17", "P3.25", 3, "Two students stand {D} m apart. One bangs two blocks together; the other times from seeing the blocks hit to hearing the bang. Her five readings are {r}. Calculate the speed of sound, using a suitable mean time.", "m/s", v,
         "One reading is far from the others: it is anomalous, so leave it out. Take the mean of the other four, then speed = distance ÷ mean time.",
         ["anomalous result", "mean", "speed of sound"], wrong_from=["D/M5", "M4/D", "2*D/M4", "D/(2*M4)", "D*M4"])
+work("S73-17", "One reading, {xbad} s, is far from the others: it is anomalous, so leave it out and take the mean of the other four.\n"
+     "mean = ({g1} + {g2} + {g3} + {g4}) ÷ 4\nmean = {xS} ÷ 4\nmean = {xM} s\nspeed = distance ÷ time\nspeed = {D} ÷ {xM}\nspeed = {xA} m/s")
 
 mcq("S73-18", "P3.25", 2, "In a speed of sound experiment, the student with the stopwatch stands 300 m from a friend who bangs two blocks together. Why does she start the stopwatch when she sees the blocks hit, not when she hears the bang?",
     [o("Light arrives almost at once, so it shows when the bang is made.", True),
@@ -551,6 +606,9 @@ numeric("S74-05", "P3.26", 2, "A microphone picks up a steady note. The graph sh
         ["amplitude", "oscilloscope", "voltage"], wrong_from=["2*A*g", "(4+A)*g", "A", "g", "A*g/2"],
         graph=screen([dict(pts=pts)]), tol={"abs_from_tmax": 1})
 
+work("S74-05", "Amplitude is measured from the middle line (where the trace sits with no sound) to the top of a wave. Top to bottom is twice the amplitude. Here the top of a wave is {A} squares above the middle line.\n"
+     "amplitude = {A} × {g}\namplitude = {xA} mV")
+
 # ---------------- P3.27 practical: frequency from an oscilloscope trace ----------------
 mcq("S74-06", "P3.27", 1, "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen, which is 10 squares wide. The time base is 2 ms per square. What does 4 × 2 ms = 8 ms give?",
     [o("The time period of the wave", True),
@@ -580,6 +638,14 @@ numeric("S74-10", "P3.27", 1, "{q}", "Hz", v,
         ["time period", "time base", "frequency"],
         wrong_from=["1/(N*tb)", "N*tb*S", "1/(NT*tb*S)", "1/(10*tb*S)", "1/(tb*S)", "1/(N*tb*0.001)", "N*tb", "2/(N*tb*S)", "1/(2*N*tb*S)"])
 split("S74-10", lambda v: v["band"], notes=("one wave, ms", "several waves, ms", "time base in µs"), levels=(1, 2, 3))
+_MS = "T = {xTms} ÷ 1000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ {xTb}\nf = {xA} Hz"
+work("S74-10", {"a": "The time period is squares for one complete wave × time base. Change ms to s (÷ 1000) before using f = 1 ÷ T.\n"
+                     "T = {N} × {tb} ms\nT = {xTms} ms\n" + _MS,
+                "b": "Measuring across several waves and dividing by the number of waves is more accurate. Then time period = squares for one wave × time base; change ms to s (÷ 1000).\n"
+                     "squares for one wave = {NT} ÷ {K}\nsquares for one wave = {xN}\nT = {xN} × {tb} ms\nT = {xTms} ms\n" + _MS,
+                "c": "The time period is squares for one complete wave × time base. Change µs to s (÷ 1 000 000) before using f = 1 ÷ T.\n"
+                     "T = {N} × {tb} µs\nT = {xTms} µs\nT = {xTms} ÷ 1 000 000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ {xTb}\nf = {xA} Hz"},
+     lambda v: {"xN": wn(v["N"]), "xTms": wn(v["N"] * v["tb"]), "xT": wn(v["N"] * v["tb"] * v["S"]), "xTb": wb(v["N"] * v["tb"] * v["S"])})
 
 v = []
 for P, tb, A in [(4, 0.5, 2.5), (5, 0.2, 2), (2.5, 2, 3), (4, 1, 1.5), (2, 0.1, 2.5)]:
@@ -595,6 +661,9 @@ numeric("S74-11", "P3.27", 2, "A microphone picks up a steady note. The graph sh
         "Count the squares across for one complete wave (crest to next crest, or across several waves and divide). Multiply by the time base to get the period T, change ms to s, then f = 1 ÷ T.",
         ["time period", "time base", "frequency"], wrong_from=["1/(P*tb)", "P*tb/1000", "1000/(10*tb)", "1000/tb", "500/(P*tb)", "2000/(P*tb)"],
         graph=screen([dict(pts=pts)]), tol={"abs_from_tmax": 1}, not_with=["S74-05", "S74-10", "S74-12"])
+work("S74-11", "Count the squares across for one complete wave (crest to next crest, or across several waves and divide): here {P} squares. Multiply by the time base to get the period, and change ms to s (÷ 1000).\n"
+     "T = {P} × {tb} ms\nT = {xTms} ms\nT = {xTms} ÷ 1000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ {xTb}\nf = {xA} Hz",
+     lambda v: {"xTms": wn(v["P"] * v["tb"]), "xT": wn(v["P"] * v["tb"] / 1000), "xTb": wb(v["P"] * v["tb"] / 1000)})
 
 v = []
 for n, tb in [(4, 0.5), (5, 2), (2.5, 2), (4, 5), (5, 0.2), (2, 2.5)]:
@@ -603,6 +672,8 @@ numeric("S74-12", "P3.27", 2, "On an oscilloscope trace of a sound, one complete
         "Time period = squares for one complete wave × time base, in ms. Then change to seconds: 1 ms is 0.001 s, so divide by 1000.",
         ["time period", "time base", "millisecond"], wrong_from=["N*tb", "N*tb/100", "N*tb/10000", "1000/(N*tb)", "tb/1000", "10*tb/1000", "N/tb/1000"],
         not_with=["S74-10", "S74-06"])
+work("S74-12", "The time period is squares for one complete wave × time base. Then change ms to s: 1 ms is 0.001 s, so divide by 1000.\n"
+     "T = {ns} × {tbs} ms\nT = {xTms} ms\nT = {xTms} ÷ 1000\nT = {xA} s", lambda v: {"xTms": wn(v["N"] * v["tb"])})
 
 mcq("S74-13", "P3.27", 1, "A student has a steady trace of a sound on an oscilloscope. How does she find the time period of the sound from the trace?",
     [o("Count the squares across one complete wave and multiply by the time base", True),
@@ -646,6 +717,9 @@ for F, tb in [(500, 0.5), (250, 1), (1000, 0.2), (2000, 0.1), (200, 2), (400, 0.
 numeric("S74-17", "P3.27", 3, "A tuning fork gives a note of {Fs} Hz. A microphone picks it up and an oscilloscope displays the trace, with the time base at {tbs} ms per square. How many squares across the screen does one complete wave span?", "squares", v,
         "f = 1 ÷ T gives the period in seconds; change it to ms (× 1000).\nSquares for one wave = period ÷ time base.\nFor 500 Hz the period is 0.002 s, which is 2 ms, and 2 ms ÷ 0.5 ms per square gives 4 squares.",
         ["time period", "time base", "frequency"], wrong_from=["F*tb/1000", "1/(F*tb)", "F*tb", "1000*tb/F", "10/(F*tb)", "2000/(F*tb)"])
+work("S74-17", "f = 1 ÷ T gives the period in seconds; change it to ms (× 1000). Then the number of squares for one wave is the period ÷ the time base.\n"
+     "f = 1 ÷ T\n{Fs} = 1 ÷ T\nT = 1 ÷ {Fs}\nT = {xT} s\nT = {xT} × 1000\nT = {xTms} ms\nsquares for one wave = {xTms} ÷ {tbs}\nsquares for one wave = {xA}",
+     lambda v: {"xT": wn(1 / v["F"]), "xTms": wn(1000 / v["F"])})
 
 v = []
 for F, tb in [(500, 1), (1000, 0.5), (250, 2), (400, 0.5), (2000, 0.2), (200, 5)]:
@@ -654,6 +728,10 @@ numeric("S74-18", "P3.27", 3, "A steady note of {Fs} Hz is displayed on an oscil
         "The whole screen shows 10 × time base of time. Each wave lasts T, from f = 1 ÷ T.\nWaves on screen = screen time ÷ T.\nFor 500 Hz at 1 ms per square: 10 ms ÷ 2 ms = 5 waves.",
         ["time period", "time base", "frequency"], wrong_from=["F*tb/1000", "F*tb", "1000/(F*tb)", "10000/(F*tb)", "F*10*tb", "F*tb/100"],
         not_with=["S74-17"])
+work("S74-18", "The whole screen shows 10 × time base of time. Each wave lasts T, from f = 1 ÷ T. Waves on screen = screen time ÷ T.\n"
+     "screen time = 10 × {tbs} ms\nscreen time = {xS} ms\nf = 1 ÷ T\n{Fs} = 1 ÷ T\nT = 1 ÷ {Fs}\nT = {xT} s\nT = {xT} × 1000\nT = {xTms} ms\n"
+     "waves on screen = {xS} ÷ {xTms}\nwaves on screen = {xA}",
+     lambda v: {"xS": wn(10 * v["tb"]), "xT": wn(1 / v["F"]), "xTms": wn(1000 / v["F"])})
 
 rows = []
 WV = {1: "One complete wave spans {n} squares across the screen", 2: "Two complete waves fill the screen, which is 10 squares across"}

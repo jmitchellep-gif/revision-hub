@@ -14,6 +14,23 @@ def r6(x):
     return round(x, 6)
 
 
+def g(x, n=3):
+    """A number as text for worked working: n significant figures, no float noise or trailing zeros, 10 000 and up in groups of three."""
+    import math
+    x = float(x)
+    if x == 0:
+        return "0"
+    d = n - 1 - math.floor(math.log10(abs(x)))
+    y = round(x, d)
+    s = "%.*f" % (max(d, 0), y)
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    i, _, f = s.partition(".")
+    if len(i.lstrip("-")) > 4:
+        i = "{:,}".format(int(i)).replace(",", " ")
+    return (i + ("." + f if f else "")).replace("-", "−")
+
+
 def _split_by(item_id, notes, levels=(1, 2, 3)):
     """Split on the _b band index stored in each variant, then drop _b."""
     split(item_id, lambda v: v["_b"], notes=notes, levels=levels)
@@ -195,7 +212,7 @@ typed("S48-05", "P6.12", 1, "In a simple d.c. motor, which part reverses the cur
           "diode": "A diode lets current through one way only. In a motor, the split-ring commutator reverses the current."},
       accept_if=[["commutator"], ["split", "ring"], ["splitring"]],
       reject_words=["slip", "not", "brush", "brushes"],
-      not_with=["S48-04", "S48-63"])
+      not_with=["S48-04", "S48-63"], model="split-ring commutator")
 
 twotier("S48-06", "P6.12", 3,
         "A student builds a d.c. motor, but joins each end of the coil to its own complete metal ring instead of a split-ring commutator. "
@@ -495,7 +512,7 @@ typed("S48-22", "P6.14", 2,
                  ["higher", "pd"], ["greater", "pd"], ["more", "pd"], ["more", "windings"], ["number", "windings"], ["increase", "windings"],
                  ["extra", "windings"], ["stronger", "current"], ["more", "loops"], ["increase", "loops"], ["number", "loops"], ["extra", "loops"]],
       reject_words=["fewer", "less", "smaller", "lower", "decrease", "reduce", "magnet", "core", "iron", "not", "reverse"],
-      not_with=["S48-21", "S48-62"])
+      not_with=["S48-21", "S48-62"], model="More turns on the coil")
 
 multi("S48-23", "P6.14", 3, "A moving-coil ammeter has a coil between the poles of a magnet. A current in the coil makes it turn against a spring, which moves a pointer. "
       "Which changes would make the pointer move further for the same current? Choose all that apply.",
@@ -511,10 +528,11 @@ multi("S48-23", "P6.14", 3, "A moving-coil ammeter has a coil between the poles 
 rows = []
 for F5, I1, I2 in [(60, 1.0, 3.0), (80, 1.5, 4.5), (50, 1.0, 4.0), (40, 2.0, 5.0), (70, 0.5, 3.5), (60, 2.5, 4.5)]:
     s = F5 / 5
-    rows.append({"F5": F5, "s": s, "I1": "%.1f" % I1, "I2": "%.1f" % I2, "F1": r6(s * I1), "F2": r6(s * I2), "answer": r6(s * (I2 - I1))})
+    rows.append({"F5": F5, "s": s, "I1": "%.1f" % I1, "I2": "%.1f" % I2, "F1": r6(s * I1), "F2": r6(s * I2), "answer": r6(s * (I2 - I1)),
+                 "F1s": g(s * I1), "F2s": g(s * I2), "ans": g(s * (I2 - I1))})
 numeric("S48-24", "P6.14", 2, "A wire is held at right angles to a magnetic field. The graph shows the force on the wire against the current in it. "
         "The current is increased from {I1} A to {I2} A. Use the graph to find how much the force increases.", "mN", rows,
-        "Read the force at each current and subtract: {F2} mN − {F1} mN = {answer} mN. The straight line through the origin shows that the force is proportional to the current.",
+        "Read the force at each current: {F1s} mN at {I1} A and {F2s} mN at {I2} A. Then subtract.\nIncrease = {F2s} − {F1s}\nIncrease = {ans} mN\nThe straight line through the origin shows that the force is proportional to the current.",
         ["motor effect", "current", "proportional"], wrong_from=["s*I2", "s*I1", "s*(I2+I1)", "F5"], tol=dict(abs=2),
         graph=dict(kind="line", xlabel="current in A", ylabel="force in mN", xmax=5, ymax=80, xstep=0.5, ystep=10,
                    lines=[dict(pts=[[0, 0], [5, "{F5}"]])]))
@@ -696,7 +714,7 @@ typed("S49-03", "P6.15", 1, "A coil is connected to a voltmeter, and a bar magne
       accept_if=[["move"], ["moves"], ["moving"], ["moved"], ["movement"], ["motion"], ["relative"], ["push"], ["pull"], ["pushed"], ["pulled"],
                  ["spin"], ["rotate"], ["shake"], ["changing", "field"], ["change", "field"], ["towards"], ["into", "coil"], ["cut", "field"], ["cuts", "field"]],
       reject_words=["still", "stationary", "not", "dont", "doesnt", "current", "cell", "battery", "together", "nothing"],
-      not_with=["S49-21"])
+      not_with=["S49-21"], model="The magnet or the coil must move")
 
 mcq("S49-04", "P6.15", 2, "A wire is moved down through a magnetic field, cutting the field lines. Its two ends are not connected to anything. What happens?",
     [o("A voltage is induced across it, but no current flows", True),
@@ -738,7 +756,7 @@ typed("S49-05", "P6.15", 2, "A wire is moved through a magnetic field, and a vol
       accept_if=[["complete", "circuit"], ["closed", "circuit"], ["completes", "circuit"], ["completed", "circuit"], ["closes", "circuit"],
                  ["full", "circuit"], ["circuit", "made"], ["complete", "loop"], ["closed", "loop"], ["complete", "path"], ["closed", "path"]],
       reject_words=["not", "no", "open", "incomplete", "isnt"],
-      not_with=["S49-04", "S49-63"])
+      not_with=["S49-04", "S49-63"], model="There is a complete circuit")
 
 twotier("S49-06", "P6.15", 2, "A bar magnet is pushed into a coil connected to a sensitive voltmeter. It is then held still inside the coil.",
         "What does the voltmeter read while the magnet is held still?",
@@ -810,7 +828,7 @@ typed("S49-09", "P6.15", 2, "A student pushes a magnet into a coil, and the volt
       accept_if=[["faster"], ["quicker"], ["quickly"], ["higher", "speed"], ["greater", "speed"], ["increase", "speed"], ["more", "speed"],
                  ["speed", "up"], ["stronger"], ["more", "turns"], ["increase", "turns"], ["extra", "turns"], ["more", "loops"], ["more", "windings"]],
       reject_words=["slower", "slowly", "weaker", "fewer", "less", "current", "battery", "cell", "not"],
-      not_with=["S49-07", "S49-08", "S49-23", "S49-62"])
+      not_with=["S49-07", "S49-08", "S49-23", "S49-62"], model="Move the magnet faster")
 
 _RS = _EF
 
@@ -1188,7 +1206,7 @@ typed("S50-08", "P6.16", 2, "A hand-turned generator lights a lamp too brightly.
                  ["less", "powerful"], ["less", "strong"], ["decrease", "area"], ["reduce", "area"], ["less", "rotations"], ["fewer", "rotations"],
                  ["reduce", "frequency"], ["fewer", "coils"], ["reduce", "coils"], ["less", "coils"], ["decrease", "coils"]],
       reject_words=["faster", "quicker", "stronger", "transformer", "not", "dont"],
-      not_with=["S50-04", "S50-19"])
+      not_with=["S50-04", "S50-19"], model="Turn the handle more slowly")
 
 rows = []
 for how, key, a, b in [
@@ -1235,7 +1253,8 @@ numeric("S50-12", "P6.16", 2, "{q}", "{u}", rows,
         ["generator", "frequency", "alternating current"], wrong_from=["2*n", "n/2", "n*60", "n/60", "n/120", "n"],
         not_with=["S50-62"])
 _split_by("S50-12", notes=("rotations each second", "rotations each minute", "reversals each second"), levels=(2, 2, 3))
-_set("S50-12b", feedback="One rotation gives one complete cycle, so the frequency is the number of rotations each second. Divide the rotations each minute by 60.")
+_set("S50-12b", feedback="One rotation gives one complete cycle, so the frequency is the number of rotations each second. There are 60 s in 1 minute.\nf = {n} ÷ 60\nf = {answer} Hz")
+_set("S50-12c", feedback="One rotation of the coil gives one complete cycle of voltage: one way for half a rotation, the other way for the next half. So the voltage reverses twice in each rotation.\nReversals each second = 2 × {n}\n= {answer}")
 
 typed("S50-13", "P6.16", 1, "A coil is turned steadily between the poles of a magnet, and its ends are connected to a lamp. What type of current flows in the lamp?",
       "Two words",

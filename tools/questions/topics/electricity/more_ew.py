@@ -9,6 +9,23 @@ def r6(x):
     return float("%.12g" % x)
 
 
+def g(x, n=3):
+    """A number as text for worked working: n significant figures, no float noise or trailing zeros, 10 000 and up in groups of three."""
+    import math
+    x = float(x)
+    if x == 0:
+        return "0"
+    d = n - 1 - math.floor(math.log10(abs(x)))
+    y = round(x, d)
+    s = "%.*f" % (max(d, 0), y)
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    i, _, f = s.partition(".")
+    if len(i.lstrip("-")) > 4:
+        i = "{:,}".format(int(i)).replace(",", " ")
+    return (i + ("." + f if f else "")).replace("-", "−")
+
+
 # =====================================================================
 # S14 Voltage and energy
 # =====================================================================
@@ -29,18 +46,18 @@ cols("S14-22", "P2.20", 2, "An AA cell and a D cell each supply a steady 1.5 V. 
 # ---------------- P2.21 energy = charge × voltage ----------------
 v = []
 for Vb, Vl, Q in [(12, 4, 20), (9, 3, 15), (6, 2.5, 40), (12, 7.5, 30), (24, 9, 10), (6, 1.5, 50)]:
-    v.append({"Vb": Vb, "Vl": Vl, "Q": Q, "answer": r6(Q * (Vb - Vl))})
+    v.append({"Vb": Vb, "Vl": Vl, "Q": Q, "Vm": g(Vb - Vl), "answer": r6(Q * (Vb - Vl)), "ans": g(Q * (Vb - Vl))})
 numeric("S14-23", "P2.21", 3, "A {Vb} V battery, a lamp and a motor are connected in series. The voltage across the lamp is {Vl} V. {Q} C of charge flows round the circuit. How much energy is transferred in the motor?", "J", v,
-        "In series the battery's voltage is shared, so the voltage across the motor is the battery voltage minus the lamp's. Then energy transferred = charge × voltage.",
+        "In series the battery's voltage is shared, so the motor has the battery voltage minus the lamp's.\nV = {Vb} − {Vl}\nV = {Vm} V\nE = Q × V\nE = {Q} × {Vm}\nE = {ans} J",
         ["energy", "charge", "voltage", "series"], wrong_from=["Q*Vb", "Q*Vl", "Q*(Vb+Vl)", "(Vb-Vl)/Q"])
 
 v = []
 for X, Y in [(6, 2), (5, 3), (4.8, 1.2), (5.6, 2.4)]:
     for c in ("X", "Y"):
-        g = X if c == "X" else Y
-        v.append({"c": c, "ex": r6(10 * X), "ey": r6(10 * Y), "oth": Y if c == "X" else X, "answer": g})
+        vc = X if c == "X" else Y
+        v.append({"c": c, "ex": r6(10 * X), "ey": r6(10 * Y), "oth": Y if c == "X" else X, "answer": vc, "Er": g(10 * vc), "ans": g(vc)})
 numeric("S14-24", "P2.21", 3, "The graph shows the energy transferred in two components, X and Y, against the charge that passes through each. What is the voltage across component {c}?", "V", v,
-        "E = Q × V. Read the energy at a point on the line where the charge is more than zero, for example 10 C. Substitute both, then divide the energy by 10. The steeper line has the bigger voltage.",
+        "Read a point on line {c} away from the origin: at 10 C the energy is {Er} J.\nE = Q × V\n{Er} = 10 × V\nV = {Er} ÷ 10\nV = {ans} V\nThe steeper line has the bigger voltage.",
         ["voltage", "energy", "charge"], wrong_from=["oth", "1/answer", "answer*10"],
         graph=dict(kind="line", xlabel="charge in C", ylabel="energy transferred in J", xmax=10, xstep=1, ymax=60, ystep=10,
                    lines=[dict(pts=[[0, 0], [10, "{ex}"]], label="X"), dict(pts=[[0, 0], [10, "{ey}"]], label="Y")]),
@@ -119,9 +136,9 @@ mcq("S20-27", "P2.3", 2, "An electric heater is switched on and its heating elem
 # ---------------- P2.4 power = current × voltage ----------------
 v = []
 for a, b in [(2.07, 0.92), (2.07, 0.69), (1.15, 0.69), (1.61, 0.92), (1.84, 0.46), (1.38, 1.38)]:
-    v.append({"a": a, "b": b, "answer": r6((a + b) * 1000 / 230)})
+    v.append({"a": a, "b": b, "Pk": g(a + b), "Pw": g((a + b) * 1000), "answer": r6((a + b) * 1000 / 230), "ans": g((a + b) * 1000 / 230)})
 numeric("S20-28", "P2.4", 3, "A {a} kW kettle and a {b} kW toaster are both plugged into one extension lead on the 230 V mains and switched on. What is the total current in the extension lead's cable?", "A", v,
-        "Both appliances take current through the lead, so add their powers (or their currents). P = I × V, so divide the total power, in watts (1 kW is 1000 W), by the voltage. If the total is above the lead's current rating, for example 14 A on a 13 A lead, the lead is overloaded and the two must not be used together on it.",
+        "Both appliances take current through the lead, so add their powers and change kW to W.\nP = {a} + {b}\nP = {Pk} kW\n= {Pw} W\nP = I × V\n{Pw} = I × 230\nI = {Pw} ÷ 230\nI = {ans} A\nIf the total is above the lead's current rating, for example 14 A on a 13 A lead, the lead is overloaded and the two must not be used together on it.",
         ["power", "current", "kilowatt"], wrong_from=["(a+b)/230", "a*1000/230", "b*1000/230", "(a+b)*230"])
 
 mcq("S20-29", "P2.4", 2, "Which of these has the greatest power?",
@@ -144,17 +161,17 @@ spot("S20-30", "P2.4", 2, "A hair dryer takes a current of 7 A from the 230 V ma
 # ---------------- P2.5 energy = current × voltage × time ----------------
 v = []
 for n, cv, I, m in [(3, 1.5, 0.3, 10), (2, 1.5, 0.5, 5), (4, 1.5, 0.25, 8), (3, 1.5, 0.4, 5), (4, 1.2, 0.5, 6), (2, 1.5, 0.2, 15)]:
-    v.append({"n": n, "cv": cv, "I": I, "m": m, "answer": r6(n * cv * I * m * 60)})
+    v.append({"n": n, "cv": cv, "I": I, "m": m, "Vt": g(n * cv), "ts": g(m * 60), "answer": r6(n * cv * I * m * 60), "ans": g(n * cv * I * m * 60, 6)})
 numeric("S20-31", "P2.5", 3, "A torch has {n} cells in series, each of {cv} V. Its lamp takes a current of {I} A. How much energy is transferred in the lamp in {m} minutes?", "J", v,
-        "Cells in series add up, so the voltage is the number of cells × the voltage of each. Then energy transferred = current × voltage × time, with the time in seconds (minutes × 60).",
+        "Cells in series add up, so the voltage is the number of cells × the voltage of each.\nV = {n} × {cv}\nV = {Vt} V\nChange minutes to seconds.\nt = {m} × 60\nt = {ts} s\nE = I × V × t\nE = {I} × {Vt} × {ts}\nE = {ans} J",
         ["energy", "current", "voltage", "time"], wrong_from=["cv*I*m*60", "n*cv*I*m", "n*cv*I*m*3600", "cv*I*m"])
 
 v = []
 # tmax holds the tolerance: one small square (1 kJ) read at 10 minutes, i.e. 1000 ÷ (V × 600) A.
 for V, I, dev in [(12, 5, "car seat heater"), (12, 2.5, "car seat heater"), (6, 5, "heated jacket"), (24, 2.5, "lorry seat heater"), (24, 1.25, "lorry mirror heater")]:
-    v.append({"V": V, "dev": dev, "E": r6(V * I * 600 / 1000), "tmax": {6: 0.28, 12: 0.14, 24: 0.07}[V], "answer": I})
+    v.append({"V": V, "dev": dev, "E": r6(V * I * 600 / 1000), "tmax": {6: 0.28, 12: 0.14, 24: 0.07}[V], "answer": I, "Ek": g(V * I * 0.6), "EJ": g(V * I * 600, 6), "ans": g(I)})
 numeric("S20-32", "P2.5", 3, "The graph shows the energy transferred by a {dev} against time. It works on a {V} V supply. What current does it take?", "A", v,
-        "Read a point on the line. Use E = I × V × t, with the energy in joules (1 kJ is 1000 J) and the time in seconds (minutes × 60): substitute, then divide.",
+        "Read a point on the line: at 10 minutes the energy is {Ek} kJ. Use joules and seconds.\nE = {Ek} × 1000\nE = {EJ} J\nt = 10 × 60\nt = 600 s\nE = I × V × t\n{EJ} = I × {V} × 600\nI = {EJ} ÷ ({V} × 600)\nI = {ans} A",
         ["energy", "current", "time", "kilojoule"], wrong_from=["E*1000/(V*10)", "E/(V*600)", "E*1000/600", "E/(V*10)"],
         graph=dict(kind="line", xlabel="time in minutes", ylabel="energy transferred in kJ", xmax=10, xstep=1, ymax=40, ystep=5,
                    lines=[dict(pts=[[0, 0], [10, "{E}"]])]),

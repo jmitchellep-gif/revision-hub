@@ -28,6 +28,32 @@ def _split_by(item_id, notes, levels):
                 v.pop("_b", None)
 
 
+def nf(x, sf=3):
+    """A worked-working number: whole numbers in full, others to sf significant figures; 10 000 and over with a space; − for minus."""
+    x = round(float(x), 9)
+    if x == int(x) and abs(x) < 1e6:
+        t = str(int(x))
+    else:
+        t = "%.*g" % (sf, x)
+        if "e" in t:
+            t = ("%f" % float(t)).rstrip("0").rstrip(".")
+    neg, t = t.startswith("-"), t.lstrip("-")
+    ip, _, fp = t.partition(".")
+    if len(ip) > 4:
+        ip = ip[:-3] + " " + ip[-3:]
+    return ("−" if neg else "") + ip + ("." + fp if fp else "")
+
+
+def setfb(item_id, fb):
+    _item(item_id)["feedback"] = fb
+
+
+def _work(v, steps):
+    """Worked lines that differ between variants: steps = [(left, right), ...], the same number for every variant."""
+    for k, (l, r) in enumerate(steps, 1):
+        v["L%d" % k], v["R%d" % k] = l, r
+
+
 def _item(item_id):
     return next(it for it in items if it["id"] == item_id)
 
@@ -58,15 +84,20 @@ for b, desc, forces, raw in [
         (2, "A van has a driving force of 4.2 kN. Resistive forces of 2.7 kN act backwards. The wind pushes it forwards with 300 N.", [4200, -2700, 300], [4.2, -2.7, 300]),
         (2, "A rocket sled has a thrust of 25 kN. Air resistance of 8.5 kN and friction of 1500 N act backwards.", [25000, -8500, -1500], [25, -8.5, -1500])]:
     ans = abs(sum(forces))
+    fw, bw = [f for f in forces if f > 0], [-f for f in forces if f < 0]
+    term = lambda fs: nf(fs[0]) if len(fs) == 1 else "(" + " + ".join(nf(f) for f in fs) + ")"
+    cv = " and ".join(dict.fromkeys("%g kN is %s N" % (abs(r), nf(abs(f))) for r, f in zip(raw, forces) if r != f)) if raw else ""
     v.append({"_b": b, "desc": desc, "answer": _r(ans), "S": _r(sum(abs(f) for f in forces)),
               "P": _r(abs(forces[0] + forces[1])) if len(forces) > 2 else _r(ans),
-              "K": _r(abs(sum(raw))) if raw else _r(ans)})
+              "K": _r(abs(sum(raw))) if raw else _r(ans),
+              "ex": term(fw) + " − " + term(bw), "mid": nf(sum(fw)) + " − " + nf(sum(bw)), "ans": nf(ans), "cv": cv + "."})
 numeric("S7-01", "P1.15", 1, "{desc} What is the size of the resultant force?", "N", v,
         "Add the forces acting in the same direction. Take away the forces acting in the opposite direction. Change kN to N first (1 kN = 1000 N).",
         ["resultant force"], wrong_from=["S", "P", "K"])
 _split_by("S7-01", notes=("two forces", "three forces", "some forces in kN"), levels=(1, 2, 3))
-for _s in "ab":
-    _item("S7-01" + _s)["feedback"] = "Add the forces acting in the same direction. Take away the forces acting in the opposite direction."
+setfb("S7-01a", "The forces act in opposite directions, so take the smaller from the larger.\nResultant force = {ex}\nResultant force = {ans} N")
+setfb("S7-01b", "Add the forces acting in the same direction. Take away the forces acting in the opposite direction.\nResultant force = {ex}\nResultant force = {mid}\nResultant force = {ans} N")
+setfb("S7-01c", "Change kN to N first: {cv} Then add the forces acting in the same direction and take away the forces acting in the opposite direction.\nResultant force = {ex}\nResultant force = {mid}\nResultant force = {ans} N")
 _item("S7-01a")["tests"]["wrong_from"] = ["S"]
 _item("S7-01b")["tests"]["wrong_from"] = ["S", "P"]
 
@@ -130,11 +161,11 @@ mcq("S7-06", "P1.15", 1, "{thing} is pulled upwards by a {rope} with a force of 
 
 v = []
 for T, W, D in [(60000, 40000, 5000), (9000, 6000, 1200), (150000, 120000, 8000), (24, 15, 3), (4800, 3500, 700), (75000, 50000, 10000)]:
-    v.append({"Ts": _nf(T), "Ws": _nf(W), "Ds": _nf(D), "T": T, "W": W, "D": D, "answer": _r(T - W - D)})
+    v.append({"Ts": _nf(T), "Ws": _nf(W), "Ds": _nf(D), "T": T, "W": W, "D": D, "answer": _r(T - W - D), "WD": nf(W + D), "ans": nf(T - W - D)})
 numeric("S7-07", "P1.15", 2,
         "A rocket is rising during its launch. Its engine gives an upward thrust of {Ts} N. Its weight is {Ws} N and air resistance on it is {Ds} N. What is the size of the resultant force on the rocket?",
         "N", v,
-        "Thrust acts upwards. Weight acts downwards, and so does air resistance on a rising rocket. Resultant = thrust − (weight + air resistance).",
+        "Thrust acts upwards. Weight acts downwards, and so does air resistance on a rising rocket.\nResultant force = {Ts} − ({Ws} + {Ds})\nResultant force = {Ts} − {WD}\nResultant force = {ans} N",
         ["resultant force", "thrust", "weight"], wrong_from=["T+W+D", "T-W", "T-D", "T-W+D"])
 
 v = []
@@ -143,7 +174,7 @@ for th, F, R in [("box", 85, 30), ("sledge", 120, 45), ("trolley", 40, 16), ("cr
 numeric("S7-08", "P1.15", 2,
         "A {thing} is pushed with a force of {F} N to the right. Friction acts to the left. The resultant force is {R} N to the right. What is the size of the friction force?",
         "N", v,
-        "Resultant = push − friction. Put the numbers in, then rearrange to find the friction.",
+        "Push and friction act in opposite directions.\nResultant force = push − friction\n{R} = {F} − friction\nFriction = {F} − {R}\nFriction = {answer} N",
         ["resultant force", "friction"], wrong_from=["F+R", "R"])
 
 spot("S7-09", "P1.15", 2,
@@ -333,7 +364,7 @@ for th, A, B in [("van", 1200, 300), ("car", 450, 150), ("lorry", 2500, 800), ("
 numeric("S7-21", "P1.15", 2,
         "A {thing} moves along a straight, flat road at a constant speed. Air resistance of {A} N and friction of {B} N act backwards on it. What is the driving force?",
         "N", v,
-        "Constant speed means the resultant force is zero, so the driving force equals the total backward force.",
+        "Constant speed means the resultant force is zero, so the driving force equals the total backward force.\nDriving force = {A} + {B}\nDriving force = {answer} N",
         ["resultant force", "balanced forces"], wrong_from=["A-B", "A", "B"], not_with=["S7-17", "S7-03", "S7-19"])
 
 # =====================================================================
@@ -353,18 +384,23 @@ for b, th, m, mu, a, ans_u in [
     kg = m / 1000 if mu == "g" else m
     F = kg * a
     v.append({"_b": b, "lead": "A %s of mass %s %s" % (th, _nf(m), mu), "m": m, "W": _r(kg * 10), "a": a, "u": ans_u,
-              "pr": "them" if th in _PEOPLE else "it",
+              "pr": "them" if th in _PEOPLE else "it", "ms": nf(kg),
               "gw": " Give your answer in kN." if ans_u == "kN" else "", "answer": _r(F / 1000 if ans_u == "kN" else F)})
+    v[-1]["ans"] = nf(v[-1]["answer"])
+    if mu == "g":
+        _work(v[-1], [("Mass", "%s ÷ 1000" % _nf(m)), ("Mass", "%s kg" % nf(kg)), ("F", "m × a"), ("F", "%s × %s" % (nf(kg), a)), ("F", "%s N" % nf(F))])
+    elif ans_u == "kN":
+        _work(v[-1], [("F", "m × a"), ("F", "%s × %s" % (nf(kg), a)), ("F", "%s N" % nf(F)), ("Force in kN", "%s ÷ 1000" % nf(F)), ("Force in kN", "%s kN" % nf(F / 1000))])
 for th, W, a in [("box", 50, 4), ("trolley", 15, 2), ("skateboarder", 600, 1.5), ("car", 12000, 2.5), ("motorbike", 2500, 4), ("sledge", 300, 0.8)]:
     v.append({"_b": 2, "lead": "A %s weighs %s N on Earth, where g = 10 N/kg. The %s" % (th, _nf(W), th), "m": _r(W / 10), "W": W, "a": a,
-              "u": "N", "pr": "them" if th in _PEOPLE else "it", "gw": "", "answer": _r(W / 10 * a)})
+              "u": "N", "pr": "them" if th in _PEOPLE else "it", "gw": "", "answer": _r(W / 10 * a), "Ws": _nf(W), "ms": nf(W / 10), "ans": nf(W / 10 * a)})
 numeric("S8-01", "P1.17", 1, "{lead} accelerates at {a} m/s². What is the resultant force on {pr}?{gw}", "{u}", v,
-        "Resultant force = mass × acceleration, with the mass in kg.",
+        "F = m × a\nF = {ms} × {a}\nF = {ans} N",
         ["resultant force", "mass", "acceleration"], wrong_from=["m/a", "a/m"])
 _split_by("S8-01", notes=("mass in kg, force in N", "mass in g or answer in kN", "weight given: find the mass first"), levels=(1, 2, 3))
-_item("S8-01b").update(feedback="Resultant force = mass × acceleration, with the mass in kg (g ÷ 1000). For an answer in kN, divide the force in N by 1000.")
+_item("S8-01b").update(feedback="Work with the mass in kg and the force in N: 1 kg is 1000 g, and 1 kN is 1000 N.\n{L1} = {R1}\n{L2} = {R2}\n{L3} = {R3}\n{L4} = {R4}\n{L5} = {R5}")
 _item("S8-01b")["tests"]["wrong_from"] = ["m/a", "a/m", "m*a"]
-_item("S8-01c").update(feedback="Find the mass first: put the weight into weight = mass × g, with g as 10 N/kg, then divide the weight by 10.\nThen use resultant force = mass × acceleration.")
+_item("S8-01c").update(feedback="Find the mass first, with g = 10 N/kg.\nW = m × g\n{Ws} = m × 10\nm = {Ws} ÷ 10\nm = {ms} kg\nThen the force:\nF = m × a\nF = {ms} × {a}\nF = {ans} N")
 _item("S8-01c")["tests"]["wrong_from"] = ["m/a", "a/m", "W*a", "W/a"]
 
 # ---- S8-02 a = F ÷ m: numbers in N and kg / a unit to change (kN, mN, g) / weight given, so find the mass first ----
@@ -379,17 +415,18 @@ for b, F, Fu, th, m, mu in [
     N = F * 1000 if Fu == "kN" else F / 1000 if Fu == "mN" else F
     kg = m / 1000 if mu == "g" else m
     v.append({"_b": b, "F": F, "Fu": Fu, "obj": "a %s of mass %s %s" % (th, _nf(m), mu), "m": m, "W": _r(kg * 10),
-              "pos": "their" if th in _PEOPLE else "its", "answer": _r(N / kg)})
+              "pos": "their" if th in _PEOPLE else "its", "answer": _r(N / kg), "FN": nf(N), "ms": nf(kg), "ans": nf(N / kg),
+              "cv": "%s %s is %s N." % (_nf(F), Fu, nf(N)) if Fu != "N" else "%s g is %s kg." % (_nf(m), nf(kg)) if mu == "g" else ""})
 for th, W, F in [("cart", 240, 60), ("car", 12000, 3000), ("boat", 4000, 1200), ("trolley", 40, 6), ("motorbike", 2500, 1500), ("skater", 500, 40)]:
     v.append({"_b": 2, "F": F, "Fu": "N", "obj": "a %s that weighs %s N on Earth, where g = 10 N/kg" % (th, _nf(W)), "m": _r(W / 10), "W": W,
-              "pos": "their" if th in _PEOPLE else "its", "answer": _r(F / (W / 10))})
+              "pos": "their" if th in _PEOPLE else "its", "answer": _r(F / (W / 10)), "FN": nf(F), "Ws": _nf(W), "ms": nf(W / 10), "ans": nf(F / (W / 10))})
 numeric("S8-02", "P1.17", 1, "A resultant force of {F} {Fu} acts on {obj}. What is {pos} acceleration?", "m/s²", v,
-        "Resultant force = mass × acceleration. Put the numbers in, then divide the force by the mass.",
+        "F = m × a\n{FN} = {ms} × a\na = {FN} ÷ {ms}\na = {ans} m/s²",
         ["acceleration", "resultant force", "mass"], wrong_from=["F*m", "m/F"], not_with=["S8-14"])
 _split_by("S8-02", notes=("force in N, mass in kg", "kN, mN or g to change", "weight given: find the mass first"), levels=(1, 2, 3))
-_item("S8-02b").update(feedback="Resultant force = mass × acceleration, with the force in N (kN × 1000, mN ÷ 1000) and the mass in kg (g ÷ 1000). Put the numbers in, then divide the force by the mass.")
+_item("S8-02b").update(feedback="Work with the force in N and the mass in kg. {cv}\nF = m × a\n{FN} = {ms} × a\na = {FN} ÷ {ms}\na = {ans} m/s²")
 _item("S8-02b")["tests"]["wrong_from"] = ["F*m", "m/F", "F/m"]
-_item("S8-02c").update(feedback="Find the mass first: weight = mass × g, so divide the weight by 10.\nThen resultant force = mass × acceleration: put the numbers in, then divide the force by the mass.")
+_item("S8-02c").update(feedback="Find the mass first, with g = 10 N/kg.\nW = m × g\n{Ws} = m × 10\nm = {Ws} ÷ 10\nm = {ms} kg\nThen the acceleration:\nF = m × a\n{FN} = {ms} × a\na = {FN} ÷ {ms}\na = {ans} m/s²")
 _item("S8-02c")["tests"]["wrong_from"] = ["F*m", "m/F", "F/W", "W/F"]
 
 # ---- S8-03 m = F ÷ a: resultant force in N / a unit to change (kN, answer in g) / find the resultant force first ----
@@ -402,18 +439,22 @@ for b, F, Fu, a, ans_u in [
     kg = N / a
     v.append({"_b": b, "q": "A resultant force of %s %s gives an object an acceleration of %s m/s². What is the mass of the object?%s"
               % (_nf(F), Fu, a, " Give your answer in g." if ans_u == "g" else ""),
-              "F": F, "R": 0, "a": a, "u": ans_u, "answer": _r(kg * 1000 if ans_u == "g" else kg)})
+              "F": F, "R": 0, "a": a, "u": ans_u, "answer": _r(kg * 1000 if ans_u == "g" else kg), "FN": nf(N), "ans": nf(kg * 1000 if ans_u == "g" else kg)})
+    if Fu == "kN":
+        _work(v[-1], [("F", "%s × 1000" % _nf(F)), ("F", "%s N" % nf(N)), ("F", "m × a"), (nf(N), "m × %s" % a), ("m", "%s ÷ %s" % (nf(N), a)), ("m", "%s kg" % nf(kg))])
+    elif ans_u == "g":
+        _work(v[-1], [("F", "m × a"), (nf(N), "m × %s" % a), ("m", "%s ÷ %s" % (nf(N), a)), ("m", "%s kg" % nf(kg)), ("m", "%s × 1000" % nf(kg)), ("m", "%s g" % nf(kg * 1000))])
 for th, F, R, a in [("go-kart", 900, 300, 2), ("car", 3000, 600, 2), ("motor scooter", 250, 70, 1.5), ("boat", 1600, 400, 3),
                     ("trolley", 85, 25, 2.4), ("bus", 6000, 1500, 0.5)]:
     v.append({"_b": 2, "q": "A forward force of %s N acts on a %s. Resistive forces of %s N act backwards. The %s accelerates at %s m/s². What is its mass?"
-              % (_nf(F), th, _nf(R), th, a), "F": F, "R": R, "a": a, "u": "kg", "answer": _r((F - R) / a)})
+              % (_nf(F), th, _nf(R), th, a), "F": F, "R": R, "a": a, "u": "kg", "answer": _r((F - R) / a), "Fs": _nf(F), "Rs": _nf(R), "FR": nf(F - R), "ans": nf((F - R) / a)})
 numeric("S8-03", "P1.17", 1, "{q}", "{u}", v,
-        "Resultant force = mass × acceleration. Put the numbers in, then divide the force by the acceleration.",
+        "F = m × a\n{FN} = m × {a}\nm = {FN} ÷ {a}\nm = {ans} kg",
         ["mass", "resultant force", "acceleration"], wrong_from=["F*a", "a/F"])
 _split_by("S8-03", notes=("force in N", "kN or answer in g", "find the resultant force first"), levels=(1, 2, 3))
-_item("S8-03b").update(feedback="Resultant force = mass × acceleration, with the force in N (1 kN is 1000 N). Put the numbers in, then divide the force by the acceleration. The answer is in kg; × 1000 for g.")
+_item("S8-03b").update(feedback="Work with the force in N and the mass in kg: 1 kN is 1000 N, and 1 kg is 1000 g.\n{L1} = {R1}\n{L2} = {R2}\n{L3} = {R3}\n{L4} = {R4}\n{L5} = {R5}\n{L6} = {R6}")
 _item("S8-03b")["tests"]["wrong_from"] = ["F*a", "a/F", "F/a"]
-_item("S8-03c").update(feedback="Find the resultant force first: forward force − resistive forces. Then resultant force = mass × acceleration: put the numbers in, then divide the force by the acceleration.")
+_item("S8-03c").update(feedback="Find the resultant force first: the forward force take away the resistive forces.\nResultant force = {Fs} − {Rs}\nResultant force = {FR} N\nThen the mass:\nF = m × a\n{FR} = m × {a}\nm = {FR} ÷ {a}\nm = {ans} kg")
 _item("S8-03c")["tests"]["wrong_from"] = ["F/a", "(F+R)/a", "R/a", "(F-R)*a"]
 
 # ---- S8-04 find the resultant force first: horizontal in N / horizontal in kN / vertical with weight ----
@@ -439,22 +480,27 @@ for b, desc, F, R, m, Fraw, Rraw in [
         (2, "A helicopter of mass 1500 kg has an upward force of 18 000 N from its rotor. Take g = 10 N/kg and ignore air resistance.", 18000, 15000, 1500, None, None)]:
     ans = (F - R) / m
     v.append({"_b": b, "desc": desc, "answer": _r(ans), "w1": _r(F / m), "w2": _r((F + R) / m),
+              "Fs": nf(F), "Rs": nf(R), "FR": nf(F - R), "ms": nf(m), "ans": nf(ans),
+              "cv": "%g kN is %s N and %g kN is %s N." % (Fraw, nf(F), Rraw, nf(R)) if Fraw is not None else "",
               "w3": _r((Fraw - Rraw) / m) if Fraw is not None else _r(ans), "pos": "their" if "cyclist" in desc else "its"})
 numeric("S8-04", "P1.17", 2, "{desc} What is {pos} acceleration?", "m/s²", v,
         "Find the resultant force first: take away the forces acting the other way (resistive forces, or the weight, W = m × g, when the motion is upwards).\nThen F = m × a, with F in N: put the numbers in, then divide the force by the mass.",
         ["resultant force", "acceleration", "weight"], wrong_from=["w1", "w2", "w3"], not_with=["S8-16"])
 _split_by("S8-04", notes=("forces in N", "forces in kN", "upwards: include the weight"), levels=(2, 3, 3))
+setfb("S8-04a", "Find the resultant force first: the forward force take away the resistive forces.\nResultant force = {Fs} − {Rs}\nResultant force = {FR} N\nThen the acceleration:\nF = m × a\n{FR} = {ms} × a\na = {FR} ÷ {ms}\na = {ans} m/s²")
+setfb("S8-04b", "Change kN to N first: {cv} Then find the resultant force: the forward force take away the resistive forces.\nResultant force = {Fs} − {Rs}\nResultant force = {FR} N\nThen the acceleration:\nF = m × a\n{FR} = {ms} × a\na = {FR} ÷ {ms}\na = {ans} m/s²")
+setfb("S8-04c", "The weight acts downwards, against the upward force, so find it first.\nW = m × g\nW = {ms} × 10\nW = {Rs} N\nResultant force = {Fs} − {Rs}\nResultant force = {FR} N\nThen the acceleration:\nF = m × a\n{FR} = {ms} × a\na = {FR} ÷ {ms}\na = {ans} m/s²")
 _item("S8-04a")["tests"]["wrong_from"] = ["w1", "w2"]
 _item("S8-04c")["tests"]["wrong_from"] = ["w1", "w2"]
 
 v = []
 for th, m, a, R in [("car", 1200, 2, 800), ("lorry", 10000, 0.5, 3000), ("cyclist (with bike)", 80, 1.5, 60),
                     ("boat", 600, 1.2, 450), ("motorbike", 220, 3, 340), ("van", 1800, 2.5, 1100)]:
-    v.append({"thing": th, "m": m, "ms": _nf(m), "a": a, "R": R, "pr": "them" if th in _PEOPLE else "it", "answer": _r(m * a + R)})
+    v.append({"thing": th, "m": m, "ms": _nf(m), "a": a, "R": R, "pr": "them" if th in _PEOPLE else "it", "answer": _r(m * a + R), "ma": nf(m * a), "ans": nf(m * a + R)})
 numeric("S8-05", "P1.17", 3,
         "A {thing} of mass {ms} kg needs to accelerate at {a} m/s². Resistive forces of {R} N act on {pr}. What driving force is needed?",
         "N", v,
-        "m × a gives the resultant force needed. The driving force must also balance the resistive forces: driving force = m × a + resistive forces.",
+        "First the resultant force needed for this acceleration:\nF = m × a\nF = {ms} × {a}\nF = {ma} N\nThe driving force must give this resultant force and also balance the resistive forces.\nDriving force = {ma} + {R}\nDriving force = {ans} N",
         ["resultant force", "driving force", "acceleration"], wrong_from=["m*a", "m*a-R", "R"])
 
 # ---- S8-06 force from a change of speed: from rest / speeding up / slowing down ----
@@ -467,23 +513,27 @@ for b, th, m, u, vv, t in [
         (2, "car", 1200, 20, 4, 4), (2, "cyclist (with bike)", 90, 8, 2, 3), (2, "lorry", 12000, 25, 10, 6), (2, "train", 50000, 30, 6, 60),
         (2, "bus", 9000, 15, 5, 5), (2, "runner", 65, 6, 1.5, 1.5)]:
     v.append({"_b": b, "thing": th, "m": m, "ms": _nf(m), "u": u, "v": vv, "t": t, "change": "speeds up" if vv > u else "slows down",
-              "pr": "them" if th in _PEOPLE else "it", "answer": _r(m * abs(vv - u) / t)})
+              "pr": "them" if th in _PEOPLE else "it", "answer": _r(m * abs(vv - u) / t),
+              "dv": nf(abs(vv - u)), "acc": nf(abs(vv - u) / t), "ans": nf(m * abs(vv - u) / t)})
 numeric("S8-06", "P1.17", 2,
         "A {thing} of mass {ms} kg {change} from {u} m/s to {v} m/s in {t} s. What is the size of the resultant force on {pr}?",
         "N", v,
         "First the acceleration: a = (v − u) ÷ t, using the change in velocity.\nThen F = m × a.",
         ["resultant force", "acceleration", "change in velocity"], wrong_from=["m*v/t", "m*(v+u)/t", "m*(v-u)*t", "(v-u)/t", "m*u/t", "m*(v-u)"])
 _split_by("S8-06", notes=("from rest", "speeding up", "slowing down"), levels=(2, 3, 3))
+setfb("S8-06a", "First the acceleration. Starting from rest, u = 0.\na = (v − u) ÷ t\na = ({v} − 0) ÷ {t}\na = {acc} m/s²\nThen the force:\nF = m × a\nF = {ms} × {acc}\nF = {ans} N")
+setfb("S8-06b", "First the acceleration.\na = (v − u) ÷ t\na = ({v} − {u}) ÷ {t}\na = {dv} ÷ {t}\na = {acc} m/s²\nThen the force:\nF = m × a\nF = {ms} × {acc}\nF = {ans} N")
+setfb("S8-06c", "First the acceleration. It is negative because the speed falls.\na = (v − u) ÷ t\na = ({v} − {u}) ÷ {t}\na = −{dv} ÷ {t}\na = −{acc} m/s²\nThen the force:\nF = m × a\nF = {ms} × −{acc}\nF = −{ans} N\nThe minus sign shows the force acts backwards. The question asks for its size.\nSize of the force = {ans} N")
 for _s in "abc":
     _item("S8-06" + _s)["either_sign"] = True   # "size of": a = (4 − 20) ÷ 4 = −4 gives −4800 N, which Edexcel condones
 
 v = []
 for th, m, v1, t1 in [("car", 1000, 12, 4), ("cyclist (with bike)", 80, 6, 5), ("motorbike", 200, 16, 4), ("van", 2500, 10, 5), ("bus", 8000, 6, 4), ("sprinter", 60, 10, 2)]:
-    v.append({"thing": th, "m": m, "ms": _nf(m), "v1": v1, "t1": t1, "pr": "them" if th in _PEOPLE else "it", "answer": _r(m * v1 / t1)})
+    v.append({"thing": th, "m": m, "ms": _nf(m), "v1": v1, "t1": t1, "pr": "them" if th in _PEOPLE else "it", "answer": _r(m * v1 / t1), "acc": nf(v1 / t1), "ans": nf(m * v1 / t1)})
 numeric("S8-07", "P1.17", 3,
         "The graph shows how the velocity of a {thing} of mass {ms} kg changes with time. What is the resultant force on {pr} during the first {t1} s?",
         "N", v,
-        "The gradient of a velocity-time graph is the acceleration: a = change in velocity ÷ time.\nThen F = m × a.",
+        "The acceleration is the gradient of the sloping line: it rises from 0 to {v1} m/s in {t1} s.\na = (v − u) ÷ t\na = ({v1} − 0) ÷ {t1}\na = {acc} m/s²\nThen the force:\nF = m × a\nF = {ms} × {acc}\nF = {ans} N",
         ["resultant force", "acceleration", "gradient"], wrong_from=["m*v1", "v1/t1", "m*v1*t1", "m*t1/v1"],
         graph=dict(kind="line", xlabel="time in s", ylabel="velocity in m/s", xmax=10, ymax=20, xstep=1, ystep=2,
                    lines=[dict(pts=[[0, 0], ["{t1}", "{v1}"], [10, "{v1}"]])]))
@@ -562,9 +612,9 @@ _ACC = ["m/s²", "m/s2", "m/s^2", "m s⁻²", "m s-2", "m s^-2", "ms⁻²", "ms-
         "metres/second/second", "meters/second/second", "metre/second²", "metre/second squared"]
 numeric("S8-14", "P1.17", 2, "A resultant force of {F} N acts on a {thing} of mass {m} kg. Calculate {pos} acceleration. Give the unit.",
         {"ask": True, "accept": _ACC},
-        [{"thing": th, "F": F, "m": m, "pos": "their" if th in _PEOPLE else "its", "answer": _r(F / m)} for th, F, m in [("cyclist (with bike)", 120, 80), ("car", 3000, 1250), ("sledge", 75, 30),
+        [{"thing": th, "F": F, "m": m, "ms": nf(m), "pos": "their" if th in _PEOPLE else "its", "answer": _r(F / m), "ans": nf(F / m)} for th, F, m in [("cyclist (with bike)", 120, 80), ("car", 3000, 1250), ("sledge", 75, 30),
                                                                             ("trolley", 7, 2), ("boat", 900, 600), ("skateboarder", 40, 50)]],
-        "F = m × a: put the numbers in, then divide the force by the mass. Acceleration is measured in m/s² (metres per second squared).",
+        "F = m × a\n{F} = {ms} × a\na = {F} ÷ {ms}\na = {ans} m/s²\nAcceleration is measured in m/s² (metres per second squared).",
         ["acceleration", "m/s²"], wrong_from=["F*m", "m/F"], not_with=["S8-02"])
 
 spot("S8-15", "P1.17", 2, "A car of mass 1200 kg has a resultant force of 3.6 kN on it. A student calculates its acceleration.",
@@ -683,11 +733,14 @@ for b, q, m, g, ans in [
         (2, "A tennis ball has a mass of 58 g. On Earth, g = 10 N/kg. What is the weight of the ball?", 58, 10, 0.58),
         (2, "A football has a mass of 430 g. On Earth, g = 10 N/kg. What is the weight of the football?", 430, 10, 4.3)]:
     assert abs((m / 1000 if b == 2 else m) * g - ans) < 1e-9, q
-    v.append({"_b": b, "q": q, "m": m, "g": g, "E": 10, "answer": _r(ans)})
+    v.append({"_b": b, "q": q, "m": m, "g": g, "E": 10, "answer": _r(ans), "ms": nf(m), "kg": nf(m / 1000), "ans": nf(ans)})
 numeric("S9-01", "P1.18", 1, "{q}", "N", v,
         "Weight = mass × gravitational field strength, with the mass in kg (g ÷ 1000) and the g for the place the object is.",
         ["weight", "mass", "gravitational field strength"], wrong_from=["m/g", "g/m", "m*g", "m*E", "m"])
 _split_by("S9-01", notes=("on Earth", "on another world", "mass in g"), levels=(1, 2, 2))
+setfb("S9-01a", "W = m × g\nW = {ms} × 10\nW = {ans} N")
+setfb("S9-01b", "Use the g for the place where the object is.\nW = m × g\nW = {ms} × {g}\nW = {ans} N")
+setfb("S9-01c", "Change the mass to kg first: {ms} g is {kg} kg.\nW = m × g\nW = {kg} × 10\nW = {ans} N")
 
 # ---- S9-02 m = W ÷ g: Earth / another world / answer in g ----
 v = []
@@ -711,21 +764,24 @@ for b, q, W, g, ans in [
         (2, "A tin of beans weighs 4.5 N on Earth, where g = 10 N/kg. What is its mass? Give your answer in g.", 4.5, 10, 450),
         (2, "A coin weighs 0.06 N on Earth, where g = 10 N/kg. What is its mass? Give your answer in g.", 0.06, 10, 6)]:
     assert abs((W / g) * (1000 if b == 2 else 1) - ans) < 1e-9, q
-    v.append({"_b": b, "q": q, "W": W, "g": g, "E": 10, "u": "g" if b == 2 else "kg", "answer": _r(ans)})
+    v.append({"_b": b, "q": q, "W": W, "g": g, "E": 10, "u": "g" if b == 2 else "kg", "answer": _r(ans), "Ws": nf(W), "kg": nf(W / g), "ans": nf(ans)})
 numeric("S9-02", "P1.18", 2, "{q}", "{u}", v,
         "W = m × g. Put in the weight and the g where the object was weighed, then divide the weight by g. The answer is in kg; × 1000 for g.",
         ["mass", "weight", "gravitational field strength"], wrong_from=["W*g", "g/W", "W/g", "W/E"])
 _split_by("S9-02", notes=("on Earth", "on another world", "answer in g"), levels=(2, 2, 3))
+setfb("S9-02a", "W = m × g\n{Ws} = m × 10\nm = {Ws} ÷ 10\nm = {ans} kg")
+setfb("S9-02b", "Use the g for the place where the object was weighed. Its mass is the same everywhere.\nW = m × g\n{Ws} = m × {g}\nm = {Ws} ÷ {g}\nm = {ans} kg")
+setfb("S9-02c", "W = m × g\n{Ws} = m × 10\nm = {Ws} ÷ 10\nm = {kg} kg\n= {ans} g\n1 kg is 1000 g.")
 
 v = []
 for place, m, W, g in [("Pluto", 5, 3, 0.6), ("Triton, one of Neptune's moons", 4, 3.2, 0.8), ("Europa, one of Jupiter's moons", 5, 6.5, 1.3),
                        ("Callisto, one of Jupiter's moons", 5, 6, 1.2), ("Titan, one of Saturn's moons", 3, 4.2, 1.4), ("Io, one of Jupiter's moons", 2.5, 4.5, 1.8)]:
     assert abs(W / m - g) < 1e-9, place
-    v.append({"place": place, "m": m, "W": W, "answer": g})
+    v.append({"place": place, "m": m, "W": W, "answer": g, "Ws": nf(W), "ms": nf(m), "ans": nf(g)})
 numeric("S9-03", "P1.18", 2,
         "On {place}, a probe hangs a {m} kg mass from a newton meter. The newton meter reads {W} N. What is the gravitational field strength there?",
         "N/kg", v,
-        "W = m × g. Put the numbers in, then divide the weight by the mass: g is the weight in N on each kilogram of mass.",
+        "W = m × g\n{Ws} = {ms} × g\ng = {Ws} ÷ {ms}\ng = {ans} N/kg\ng is the weight in N on each kilogram of mass.",
         ["gravitational field strength", "weight", "newton meter"], wrong_from=["W*m", "m/W", "W"],
         not_with=["S9-04"])
 
@@ -733,11 +789,11 @@ v = []
 for place, mend, Wend, ymax, ystep in [("Pluto", 10, 6, 10, 1), ("Triton, one of Neptune's moons", 10, 8, 10, 1),
                                       ("Callisto, one of Jupiter's moons", 10, 12, 20, 2), ("Titan, one of Saturn's moons", 10, 14, 20, 2),
                                       ("Io, one of Jupiter's moons", 10, 18, 20, 2), ("Ganymede, one of Jupiter's moons", 5, 7, 10, 1)]:
-    v.append({"place": place, "mend": mend, "Wend": Wend, "ymax": ymax, "ystep": ystep, "answer": _r(Wend / mend)})
+    v.append({"place": place, "mend": mend, "Wend": Wend, "ymax": ymax, "ystep": ystep, "answer": _r(Wend / mend), "ans": nf(Wend / mend)})
 numeric("S9-04", "P1.18", 3,
         "The graph shows how the weight of an object depends on its mass on {place}. Use the graph to find the gravitational field strength there.",
         "N/kg", v,
-        "W = m × g. Read a point on the line, such as its end, put the numbers in and divide the weight by the mass. This is the gradient of the line.",
+        "Read a point on the line, such as its end: {Wend} N at {mend} kg.\nW = m × g\n{Wend} = {mend} × g\ng = {Wend} ÷ {mend}\ng = {ans} N/kg\nThis is the gradient of the line.",
         ["gravitational field strength", "gradient"], wrong_from=["mend/Wend", "Wend", "Wend*mend"],
         not_with=["S9-03"], tol=dict(abs=0.04),   # one small square on the weight axis ÷ the mass read (0.02 to 0.04 N/kg)
         graph=dict(kind="line", xlabel="mass in kg", ylabel="weight in N", xmax=10, ymax="{ymax}", xstep=1, ystep="{ystep}",
@@ -882,10 +938,10 @@ typed("S9-13", "P1.18", 1, "What name is given to the downward force on an objec
 v = []
 for th, pron, We, place, g in [("An astronaut", "she", 650, "the Moon", 1.6), ("A rover", "it", 1500, "Mars", 3.7), ("A toolbox", "it", 300, "Mars", 3.7),
                                ("A rock sample", "it", 40, "the Moon", 1.6), ("A lander", "it", 1200, "Mars", 3.7), ("A camera", "it", 15, "the Moon", 1.6)]:
-    v.append({"thing": th, "pron": pron, "We": _nf(We), "W": We, "place": place, "g": g, "answer": _r(We / 10 * g)})
+    v.append({"thing": th, "pron": pron, "We": _nf(We), "W": We, "place": place, "g": g, "answer": _r(We / 10 * g), "ms": nf(We / 10), "ans": nf(We / 10 * g)})
 numeric("S9-14", "P1.18", 3,
         "{thing} weighs {We} N on Earth, where g = 10 N/kg. What does {pron} weigh on {place}, where g = {g} N/kg?", "N", v,
-        "Find the mass first: put the weight on Earth into W = m × g, with g as 10 N/kg, and divide the weight by 10.\nThen weight there = m × g there.",
+        "Find the mass first, from the weight on Earth. The mass is the same everywhere.\nW = m × g\n{We} = m × 10\nm = {We} ÷ 10\nm = {ms} kg\nThen the weight on {place}:\nW = m × g\nW = {ms} × {g}\nW = {ans} N",
         ["weight", "mass", "gravitational field strength"], wrong_from=["W*g", "W/g", "W", "W/10"])
 
 mcq("S9-15", "P1.18", 2, "Which is the best estimate of the weight of an adult on Earth?",
@@ -906,11 +962,11 @@ mcq("S9-16", "P1.18", 1, "A box has a mass of 6 kg. A bag has a mass of 3 kg. Bo
 
 v = []
 for T in [12000, 4500, 25000, 8400, 650, 30000]:
-    v.append({"T": T, "Ts": _nf(T), "answer": _r(T / 10)})
+    v.append({"T": T, "Ts": _nf(T), "answer": _r(T / 10), "ans": nf(T / 10)})
 numeric("S9-17", "P1.18", 3,
         "A crane lifts a load at a constant speed. The tension in the cable is {Ts} N. Take g = 10 N/kg and ignore air resistance. What is the mass of the load?",
         "kg", v,
-        "At a constant speed the forces balance, so the weight equals the tension. Then W = m × g: put the numbers in and divide the weight by 10.",
+        "At a constant speed the forces balance, so the weight equals the tension, {Ts} N.\nW = m × g\n{Ts} = m × 10\nm = {Ts} ÷ 10\nm = {ans} kg",
         ["weight", "mass", "balanced forces"], wrong_from=["T*10", "T"])
 
 mcq("S9-18", "P1.18", 2, "On Earth, g = 10 N/kg. What does this mean?",

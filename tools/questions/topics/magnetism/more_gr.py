@@ -111,7 +111,7 @@ typed("S49-26", "P6.15", 2, "A student drops a bar magnet through a coil connect
                  ["larger", "speed"], ["speed", "increases"], ["higher", "velocity"], ["greater", "velocity"], ["more", "velocity"],
                  ["more", "field", "lines", "second"], ["rate", "cutting"], ["rate", "field", "lines"], ["accelerated", "more"]],
       reject_words=["slower", "slowly", "not", "lower", "less", "fewer", "current", "electrons", "charge", "stronger"],
-      not_with=["S49-13", "S49-14"])
+      not_with=["S49-13", "S49-14"], model="The magnet is moving faster")
 
 mcq("S49-27", "P6.15", 3, "Two students swing a long wire like a skipping rope. Its ends are connected to a sensitive voltmeter, which shows a small voltage that keeps changing direction. There is no magnet nearby. What induces the voltage?",
     [o("The wire cuts the Earth's magnetic field lines.", True),
@@ -123,8 +123,8 @@ mcq("S49-27", "P6.15", 3, "Two students swing a long wire like a skipping rope. 
 
 numeric("S49-28", "P6.15", 3, "A magnet is pushed into a coil of {n1} turns, and the peak induced voltage is {v1} mV. The same magnet is pushed at the same speed into a coil of {n2} turns, the same size and shape. "
         "Each turn adds the same voltage. What is the peak induced voltage now?", "mV",
-        [{"n1": a, "v1": v, "n2": b, "answer": round(v * b / a, 3)} for a, v, b in [(50, 6, 150), (100, 4, 250), (200, 15, 120), (80, 3.2, 200), (300, 12, 100), (120, 9, 40), (40, 2.4, 100)]],
-        "Each turn adds the same voltage, so the voltage is proportional to the number of turns: {v1} mV × {n2} ÷ {n1} = {answer} mV.",
+        [{"n1": a, "v1": v, "n2": b, "answer": round(v * b / a, 3), "ans": "%g" % round(v * b / a, 3)} for a, v, b in [(50, 6, 150), (100, 4, 250), (200, 15, 120), (80, 3.2, 200), (300, 12, 100), (120, 9, 40), (40, 2.4, 100)]],
+        "Each turn adds the same voltage, so the voltage is proportional to the number of turns.\nV = {v1} × ({n2} ÷ {n1})\nV = {ans} mV",
         ["induced voltage", "turns", "proportional"], wrong_from=["v1*n1/n2", "v1", "v1+n2-n1", "v1*n2"], not_with=["S49-16"])
 
 mcq("S49-29", "P6.15", 2, "To study induction, a student connects a coil to a centre-zero voltmeter, whose needle can move either side of zero. Why is it better here than an ordinary voltmeter?",
@@ -247,4 +247,4 @@ typed("S50-29", "P6.16", 2, "A bicycle dynamo lights the bicycle's lamp. Without
       accept_if=[["faster"], ["quicker"], ["quickly"], ["speed", "up"], ["higher", "speed"], ["greater", "speed"], ["increase", "speed"], ["more", "speed"],
                  ["rate", "rotation"], ["rotations", "second"], ["accelerate"], ["higher", "velocity"], ["go", "fast"], ["ride", "fast"]],
       reject_words=["slower", "slowly", "not", "dont", "less", "lower", "stronger", "battery", "current", "fewer", "decelerate"],
-      not_with=["S50-07", "S50-08", "S50-64"])
+      not_with=["S50-07", "S50-08", "S50-64"], model="Ride faster")

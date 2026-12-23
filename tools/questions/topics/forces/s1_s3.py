@@ -16,6 +16,27 @@ def gap(n):
     return s
 
 
+def nf(x, sf=3):
+    """A worked-working number: whole numbers in full, others to sf significant figures; 10 000 and over with a space; − for minus."""
+    x = round(float(x), 9)
+    if x == int(x) and abs(x) < 1e6:
+        t = str(int(x))
+    else:
+        t = "%.*g" % (sf, x)
+        if "e" in t:
+            t = ("%f" % float(t)).rstrip("0").rstrip(".")
+    neg, t = t.startswith("-"), t.lstrip("-")
+    ip, _, fp = t.partition(".")
+    if len(ip) > 4:
+        ip = ip[:-3] + " " + ip[-3:]
+    return ("−" if neg else "") + ip + ("." + fp if fp else "")
+
+
+def setfb(item_id, fb):
+    """Give one split question (a, b or c) its own worked working."""
+    next(i for i in items if i["id"] == item_id)["feedback"] = fb
+
+
 # =====================================================================
 # S1 Scalars and vectors (P1.13 vectors and scalars, P1.14 force is a vector)
 # =====================================================================
@@ -428,12 +449,15 @@ for w, d, du, t, tu in [("A cyclist rides", 240, "m", 40, "s"), ("A sprinter run
                         ("A car travels", 9, "km", 6, "minutes"), ("A cyclist rides", 4.5, "km", 15, "minutes"), ("A train travels", 108, "km", 1, "hour"),
                         ("A plane flies", 540, "km", 30, "minutes"), ("A runner runs", 12, "km", 50, "minutes"), ("A coach travels", 72, "km", 1, "hour")]:
     D, T = d * KM[du], t * SECS[tu]
-    v.append({"w": w, "d": d, "du": du, "t": t, "tu": tu, "D": D, "T": T, "answer": r6(D / T)})
+    cv = " and ".join(x for x in ["%g km is %s m" % (d, nf(D)) if du == "km" else "", "%g %s is %s s" % (t, tu, nf(T)) if tu != "s" else ""] if x)
+    v.append({"w": w, "d": d, "du": du, "t": t, "tu": tu, "D": D, "T": T, "Ds": nf(D), "Ts": nf(T), "cv": cv[:1].upper() + cv[1:] + ".", "answer": r6(D / T)})
+    v[-1]["ans"] = nf(v[-1]["answer"])
 numeric("S2-01", "P1.4", 1, "{w} {d} {du} in {t} {tu}. Calculate the average speed in m/s.", "m/s", v,
-        "Average speed = distance moved ÷ time taken. For m/s the distance must be in metres (km × 1000) and the time in seconds (minutes × 60, hours × 3600).",
+        "For m/s, the distance must be in metres and the time in seconds. {cv}\nAverage speed = distance moved ÷ time taken\nAverage speed = {Ds} ÷ {Ts}\nAverage speed = {ans} m/s",
         ["average speed", "distance", "time"], wrong_from=["d/t", "t/d", "d*t", "D/t", "d/T", "T/D"])
 split("S2-01", lambda v: (v["du"] != "m") + (v["tu"] != "s"),
       notes=("metres and seconds", "one unit to convert", "km and minutes or hours"))
+setfb("S2-01a", "Average speed = distance moved ÷ time taken\nAverage speed = {d} ÷ {t}\nAverage speed = {ans} m/s")
 
 v = []
 for w, sp, t, tu, km in [("A cyclist rides", 6, 50, "s", 0), ("A walker walks", 1.5, 120, "s", 0), ("A car travels", 25, 40, "s", 0), ("A sprinter runs", 8, 12.5, "s", 0),
@@ -444,12 +468,15 @@ for w, sp, t, tu, km in [("A cyclist rides", 6, 50, "s", 0), ("A walker walks", 
                          ("A bus travels", 15, 20, "minutes", 1), ("A plane flies", 250, 2, "hours", 1), ("A runner runs", 5, 40, "minutes", 1)]:
     T = t * SECS[tu]
     v.append({"w": w, "v": sp, "t": t, "tu": tu, "T": T, "gw": " Give your answer in km." if km else "", "u": "km" if km else "m",
-              "answer": r6(sp * T / 1000 if km else sp * T)})
+              "Ts": nf(T), "Dm": nf(sp * T), "answer": r6(sp * T / 1000 if km else sp * T)})
+    v[-1]["ans"] = nf(v[-1]["answer"])
 numeric("S2-02", "P1.4", 1, "{w} at an average speed of {v} m/s for {t} {tu}. Calculate the distance travelled.{gw}", "{u}", v,
-        "Speed = distance ÷ time, with the time in seconds when the speed is in m/s: substitute, then multiply both sides by the time. The answer is in metres; divide by 1000 for km.",
+        "The speed is in m/s, so the time must be in seconds: {t} {tu} is {Ts} s.\nAverage speed = distance moved ÷ time taken\n{v} = distance ÷ {Ts}\nDistance = {v} × {Ts}\nDistance = {Dm} m\n= {ans} km\nThere are 1000 m in 1 km.",
         ["average speed", "distance", "rearranging"], wrong_from=["v*t", "v/t", "t/v", "v*T", "v*t*60", "v*T/1000", "v*t*60/1000", "T/v"])
 split("S2-02", lambda v: 2 if v["u"] == "km" else 1 if v["tu"] != "s" else 0,
       notes=("seconds", "time in minutes", "answer in km"))
+setfb("S2-02a", "Average speed = distance moved ÷ time taken\n{v} = distance ÷ {t}\nDistance = {v} × {t}\nDistance = {ans} m")
+setfb("S2-02b", "The speed is in m/s, so the time must be in seconds: {t} {tu} is {Ts} s.\nAverage speed = distance moved ÷ time taken\n{v} = distance ÷ {Ts}\nDistance = {v} × {Ts}\nDistance = {ans} m")
 
 v = []
 for who, d, du, sp, mins in [("a cyclist", 200, "m", 5, 0), ("a train", 1500, "m", 30, 0), ("a walker", 90, "m", 1.5, 0), ("a car", 3000, "m", 12, 0),
@@ -460,17 +487,20 @@ for who, d, du, sp, mins in [("a cyclist", 200, "m", 5, 0), ("a train", 1500, "m
                              ("a cyclist", 12, "km", 8, 1), ("a plane", 900, "km", 250, 1)]:
     D = d * KM[du]
     v.append({"who": who, "d": d, "du": du, "v": sp, "D": D, "gw": " Give your answer in minutes." if mins else "", "u": "minutes" if mins else "s",
-              "answer": r6(D / sp / 60 if mins else D / sp)})
+              "Ds": nf(D), "Ts": nf(D / sp), "answer": r6(D / sp / 60 if mins else D / sp)})
+    v[-1]["ans"] = nf(v[-1]["answer"])
 numeric("S2-03", "P1.4", 2, "How long does it take {who} to travel {d} {du} at an average speed of {v} m/s?{gw}", "{u}", v,
-        "Speed = distance ÷ time, with the distance in metres when the speed is in m/s: substitute, then rearrange to find the time. The answer is in seconds; divide by 60 for minutes.",
+        "The speed is in m/s, so the distance must be in metres: {d} km is {Ds} m.\nAverage speed = distance moved ÷ time taken\n{v} = {Ds} ÷ time\nTime = {Ds} ÷ {v}\nTime = {Ts} s\n= {ans} minutes\nThere are 60 s in 1 minute.",
         ["average speed", "time", "rearranging"], wrong_from=["d/v", "v/d", "d*v", "D/v", "D*v", "D/v*60", "d/v*60", "v/D"])
 split("S2-03", lambda v: 2 if v["u"] == "minutes" else 1 if v["du"] == "km" else 0,
       notes=("metres", "distance in km", "answer in minutes"), levels=(1, 2, 3))
+setfb("S2-03a", "Average speed = distance moved ÷ time taken\n{v} = {d} ÷ time\nTime = {d} ÷ {v}\nTime = {ans} s")
+setfb("S2-03b", "The speed is in m/s, so the distance must be in metres: {d} km is {Ds} m.\nAverage speed = distance moved ÷ time taken\n{v} = {Ds} ÷ time\nTime = {Ds} ÷ {v}\nTime = {ans} s")
 
 numeric("S2-04", "P1.4", 2, "{thing} travels at {k} km/h. What is this speed in m/s?", "m/s",
-        [{"thing": th, "k": k, "answer": r6(k * 1000 / 3600)} for th, k in
+        [{"thing": th, "k": k, "km": nf(k * 1000), "ans": nf(k / 3.6), "answer": r6(k * 1000 / 3600)} for th, k in
          [("A car", 36), ("A car", 54), ("A car", 72), ("A lorry", 90), ("A train", 108), ("A cyclist", 18), ("A bus", 45), ("A train", 126)]],
-        "1 km is 1000 m and 1 hour is 3600 s, so multiply by 1000 and divide by 3600 (the same as dividing by 3.6). For example, for 72 km/h:\nSpeed = 72 000 ÷ 3600\nSpeed = 20 m/s",
+        "1 km is 1000 m and 1 hour is 3600 s, so {k} km/h is {km} m in 3600 s.\nSpeed = {km} ÷ 3600\nSpeed = {ans} m/s\nDividing by 3.6 does the same in one step.",
         ["speed", "units"], wrong_from=["k*3.6", "k*1000/60", "k/60", "k*1000", "k*60/1000", "k/1000"])
 
 v = []
@@ -480,9 +510,11 @@ for desc, d1, t1, d2, t2, ts in [("A student walks 300 m in 200 s, then runs 600
                                  ("A runner jogs 600 m in 250 s, then sprints 300 m in 50 s.", 600, 250, 300, 50, 0),
                                  ("A bus travels 2000 m in 200 s, waits at a bus stop for 60 s, then travels 1200 m in 140 s.", 2000, 200, 1200, 140, 60),
                                  ("A train travels 9 km in 300 s, waits at a station for 120 s, then travels 6 km in 180 s.", 9000, 300, 6000, 180, 120)]:
-    v.append({"desc": desc, "d1": d1, "t1": t1, "d2": d2, "t2": t2, "ts": ts, "answer": r6((d1 + d2) / (t1 + t2 + ts))})
+    v.append({"desc": desc, "d1": d1, "t1": t1, "d2": d2, "t2": t2, "ts": ts, "answer": r6((d1 + d2) / (t1 + t2 + ts)),
+              "D1": nf(d1), "D2": nf(d2), "tx": " + %d" % ts if ts else "", "Dt": nf(d1 + d2), "Tt": nf(t1 + t2 + ts)})
+    v[-1]["ans"] = nf(v[-1]["answer"])
 numeric("S2-05", "P1.4", 3, "{desc} Calculate the average speed for the whole journey.", "m/s", v,
-        "Average speed = total distance ÷ total time, including any time spent stopped. A simple mean of two speeds gives the average speed only if the two stages take equal times and there are no stops.",
+        "The total time includes any time spent stopped.\nAverage speed = distance moved ÷ time taken\nAverage speed = ({D1} + {D2}) ÷ ({t1} + {t2}{tx})\nAverage speed = {Dt} ÷ {Tt}\nAverage speed = {ans} m/s\nA simple mean of two speeds gives the average speed only if the two stages take equal times and there are no stops.",
         ["average speed", "distance", "time"],
         wrong_from=["(d1/t1+d2/t2)/2", "(d1+d2)/(t1+t2)", "d1/t1", "d2/t2", "(d1+d2)/1000/(t1+t2+ts)"])
 
@@ -491,8 +523,8 @@ numeric("S2-06", "P1.4", 2, "An athlete runs {d} m in {t} s. Calculate her avera
                                  "metres per second", "meters per second", "metre per second", "meter per second", "metres per sec", "meters per sec", "metre per sec",
                                  "m per s", "m per sec", "m per second", "metres per s", "meters per s", "metres/second", "meters/second", "metre/second", "meter/second",
                                  "metres/s", "meters/s", "metre/s", "meter/s", "metres / second", "metres / s", "metres/sec", "meters/sec"]},
-        [{"d": d, "t": t, "answer": r6(d / t)} for d, t in [(200, 25), (1500, 300), (50, 20), (100, 10), (800, 125), (5000, 1250)]],
-        "Average speed = distance ÷ time, so with metres ÷ seconds the unit is metres per second (m/s).",
+        [{"d": d, "t": t, "ans": nf(d / t), "answer": r6(d / t)} for d, t in [(200, 25), (1500, 300), (50, 20), (100, 10), (800, 125), (5000, 1250)]],
+        "Average speed = distance moved ÷ time taken\nAverage speed = {d} ÷ {t}\nAverage speed = {ans} m/s\nMetres ÷ seconds gives metres per second (m/s).",
         ["average speed", "metres per second"], wrong_from=["t/d", "d*t"], not_with=["S2-01"])
 
 mcq("S2-07", "P1.4", 3, "Which of these is moving fastest?",
@@ -607,9 +639,10 @@ for th, d, ts in [("a toy car", "1.20", (2.2, 2.5, 2.5)), ("a toy car", "0.90", 
                   ("a tennis ball", "1.60", (0.78, 0.78, 0.84)), ("a toy car", "2.40", (1.9, 1.9, 2.2)), ("a marble", "1.50", (2.8, 3.1, 3.1))]:
     t1, t2, t3 = ts
     f = "%.1f" if all(round(x, 1) == x for x in ts) else "%.2f"
-    v.append({"th": th, "d": d, "t1": f % t1, "t2": f % t2, "t3": f % t3, "answer": r6(float(d) / ((t1 + t2 + t3) / 3))})
+    v.append({"th": th, "d": d, "t1": f % t1, "t2": f % t2, "t3": f % t3, "mt": f % ((t1 + t2 + t3) / 3), "answer": r6(float(d) / ((t1 + t2 + t3) / 3))})
+    v[-1]["ans"] = nf(v[-1]["answer"])
 numeric("S2-25", "P1.5", 2, "A student times {th} as it rolls {d} m along a flat floor. She carries out three runs in total. Her times are {t1} s, {t2} s and {t3} s. Calculate the average speed, using the mean time.", "m/s", v,
-        "Mean time = (t₁ + t₂ + t₃) ÷ 3.\nThen average speed = distance ÷ mean time.",
+        "Mean time = ({t1} + {t2} + {t3}) ÷ 3\nMean time = {mt} s\nAverage speed = distance moved ÷ time taken\nAverage speed = {d} ÷ {mt}\nAverage speed = {ans} m/s",
         ["average speed", "mean", "practical"], wrong_from=["d/t1", "d/t3", "d/(t1+t2+t3)", "(t1+t2+t3)/3/d"], not_with=["S2-20"])
 
 v = []
@@ -619,9 +652,11 @@ for th, ts, bad in [("a tennis ball falling from a fixed height", (0.62, 0.64, 0
     a, b, c, d, e = ts
     good = [x for i, x in enumerate(ts) if i != bad]
     f = "%.1f" if all(round(x, 1) == x for x in ts) else "%.2f"
-    v.append({"th": th, "a": f % a, "b": f % b, "c": f % c, "d": f % d, "e": f % e, "answer": r6(sum(good) / 4)})
+    v.append({"th": th, "a": f % a, "b": f % b, "c": f % c, "d": f % d, "e": f % e, "answer": r6(sum(good) / 4),
+              "odd": f % ts[bad], "g1": f % good[0], "g2": f % good[1], "g3": f % good[2], "g4": f % good[3], "sm": f % sum(good)})
+    v[-1]["ans"] = nf(v[-1]["answer"])
 numeric("S2-26", "P1.5", 2, "A student times {th} five times. Her times, in seconds, are {a}, {b}, {c}, {d} and {e}. One of them is anomalous. Calculate the mean time, leaving out the anomalous result.", "s", v,
-        "An anomalous result doesn't fit the pattern of the others. Leave it out and take the mean of the rest: add them and divide by how many there are (4).",
+        "{odd} s doesn't fit the pattern of the others, so it is the anomalous result. Leave it out and take the mean of the other four.\nMean time = ({g1} + {g2} + {g3} + {g4}) ÷ 4\nMean time = {sm} ÷ 4\nMean time = {ans} s",
         ["mean", "anomalous", "practical"], wrong_from=["(a+b+c+d+e)/5", "(a+b+c+d+e)/4"])
 
 spot("S2-27", "P1.5", 2, "A student plans how to find the average speed of a toy car rolling down a ramp.",
@@ -652,9 +687,9 @@ mcq("S2-29", "P1.5", 2, "A trolley rolls down a ramp. A card fixed to the trolle
 
 v = []
 for L, Lc, t in [("10 cm", 10, 0.050), ("5.0 cm", 5, 0.020), ("8.0 cm", 8, 0.040), ("12 cm", 12, 0.080), ("4.0 cm", 4, 0.025), ("6.0 cm", 6, 0.015)]:
-    v.append({"L": L, "Lc": Lc, "t": "%g" % t if t >= 0.1 else "%.3f" % t, "answer": r6(Lc / 100 / t)})
+    v.append({"L": L, "Lc": Lc, "t": "%g" % t if t >= 0.1 else "%.3f" % t, "Lm": nf(Lc / 100), "ans": nf(Lc / 100 / t), "answer": r6(Lc / 100 / t)})
 numeric("S2-30", "P1.5", 2, "A card {L} long is fixed to a trolley. The card blocks the beam of a light gate for {t} s. Calculate the speed of the trolley.", "m/s", v,
-        "Speed = length of card ÷ time the beam is blocked. For m/s, change the length to metres first: cm ÷ 100.",
+        "While the beam is blocked, the trolley moves the length of the card. For m/s, change the length to metres: {L} is {Lm} m.\nAverage speed = distance moved ÷ time taken\nAverage speed = {Lm} ÷ {t}\nAverage speed = {ans} m/s",
         ["light gate", "speed", "practical"], wrong_from=["Lc/t", "t/Lc", "Lc*t", "Lc/100*t", "t/(Lc/100)", "Lc/1000/t"], not_with=["S2-29"])
 
 
@@ -702,12 +737,17 @@ for band, xm, xs, ym, ys, x1, y1, x2, y2, who in [
     ask = "Calculate {} speed between {} s and {} s.".format(whose, x1, x2) if band == 1 else "Calculate {} speed in m/s.".format(whose) if band == 2 else "Calculate {} speed.".format(whose)
     v.append({"band": band, "xm": xm, "xs": xs, "ym": ym, "ys": ys, "x1": x1, "y1": y1, "x2": x2, "y2": y2, "who": who, "ask": ask,
               "xl": "time in minutes" if band == 2 else "time in s", "yl": "distance in km" if band == 2 else "distance in m",
-              "answer": r6((y2 - y1) / (x2 - x1) * k) if band == 1 else r6(y2 / x2 * k)})
+              "answer": r6((y2 - y1) / (x2 - x1) * k) if band == 1 else r6(y2 / x2 * k),
+              "dy": nf(y2 - y1), "dx": nf(x2 - x1), "Dm": nf(y2 * 1000), "Ts": nf(x2 * 60)})
+    v[-1]["ans"] = nf(v[-1]["answer"])
 numeric("S3-03", "P1.3", 1, "The graph shows the journey of {who}. {ask}", "m/s", v,
         "The speed is the gradient: change in distance ÷ change in time. For one section, use the distance and time at each end of it. For m/s, the distance must be in metres and the time in seconds (km × 1000, minutes × 60).",
         ["gradient", "speed", "distance-time graph"], wrong_from=["y2/x2", "(y2-y1)/x2", "y2/(x2-x1)", "x2/y2", "y2*1000/x2", "y2/(x2*60)", "y2/x2*60", "y1/x1"],
         graph=G([[0, 0], ["{x1}", "{y1}"], ["{x2}", "{y2}"]], "{xm}", "{xs}", "{ym}", "{ys}", xl="{xl}", yl="{yl}"))
 split("S3-03", lambda v: v["band"], notes=("line from the origin", "one section of the journey", "km and minutes to m/s"))
+setfb("S3-03a", "The speed is the gradient of the line. Read any point on it, such as its end.\nSpeed = change in distance ÷ change in time\nSpeed = {y2} ÷ {x2}\nSpeed = {ans} m/s")
+setfb("S3-03b", "The speed is the gradient of that section. Read the distance and the time at each end of it.\nSpeed = change in distance ÷ change in time\nSpeed = ({y2} − {y1}) ÷ ({x2} − {x1})\nSpeed = {dy} ÷ {dx}\nSpeed = {ans} m/s")
+setfb("S3-03c", "The speed is the gradient of the line. For m/s, the distance must be in metres and the time in seconds: {y2} km is {Dm} m and {x2} minutes is {Ts} s.\nSpeed = change in distance ÷ change in time\nSpeed = {Dm} ÷ {Ts}\nSpeed = {ans} m/s")
 
 v = []
 for pts, T in [([[0, 0], [30, 150], [50, 150], [60, 250]], 20), ([[0, 0], [20, 60], [40, 60], [60, 300]], 50), ([[0, 0], [20, 100], [40, 200], [60, 260]], 30),
@@ -763,13 +803,13 @@ for who, xm, xs, ym, ys, pts in [("a cyclist", 50, 10, 200, 50, [[0, 0], [10, 50
                                  ("a skateboarder", 25, 5, 100, 20, [[0, 0], [5, 40], [15, 40], [20, 70], [25, 100]]), ("a bus", 100, 20, 300, 50, [[0, 0], [20, 200], [40, 200], [60, 300], [100, 300]])]:
     D, T = pts[-1][1], pts[-1][0]
     Tm = sum(x1 - x0 for (x0, y0), (x1, y1) in zip(pts, pts[1:]) if y1 != y0)
-    d = {"who": who, "xm": xm, "xs": xs, "ym": ym, "ys": ys, "D": D, "T": T, "Tm": Tm, "answer": r6(D / T)}
+    d = {"who": who, "xm": xm, "xs": xs, "ym": ym, "ys": ys, "D": D, "T": T, "Tm": Tm, "answer": r6(D / T), "ans": nf(D / T)}
     assert len(pts) == 5   # every variant draws 5 points (a point part-way along a straight section adds no new segment)
     for i, (x, y) in enumerate(pts):
         d["x%d" % i], d["y%d" % i] = x, y
     v.append(d)
 numeric("S3-08", "P1.3", 2, "The graph shows the motion of {who}. Calculate the average speed over the whole time shown, including any time stationary.", "m/s", v,
-        "Average speed = total distance ÷ total time, and the total time includes the time spent stationary.",
+        "Read the total distance and the total time at the end of the line. The total time includes the time spent stationary.\nAverage speed = distance moved ÷ time taken\nAverage speed = {D} ÷ {T}\nAverage speed = {ans} m/s",
         ["average speed", "distance-time graph"], wrong_from=["D/Tm", "T/D"],
         graph=G([["{x%d}" % i, "{y%d}" % i] for i in range(5)], "{xm}", "{xs}", "{ym}", "{ys}"))
 
@@ -938,12 +978,12 @@ v = []
 for pts, T1, T2 in [([[0, 0], [20, 100], [30, 100], [60, 250]], 30, 60), ([[0, 0], [10, 30], [40, 270], [60, 300]], 10, 40),
                     ([[0, 0], [20, 160], [40, 160], [60, 220]], 20, 60), ([[0, 0], [30, 90], [50, 290], [60, 290]], 30, 50)]:
     at = lambda T: next(y0 + (y1 - y0) * (T - x0) / (x1 - x0) for (x0, y0), (x1, y1) in zip(pts, pts[1:]) if x0 <= T <= x1)
-    d = {"T1": T1, "T2": T2, "d1": at(T1), "d2": at(T2), "answer": r6(at(T2) - at(T1))}
+    d = {"T1": T1, "T2": T2, "d1": at(T1), "d2": at(T2), "answer": r6(at(T2) - at(T1)), "r1": nf(at(T1)), "r2": nf(at(T2)), "ans": nf(at(T2) - at(T1))}
     for i, (x, y) in enumerate(pts):
         d["x%d" % i], d["y%d" % i] = x, y
     v.append(d)
 numeric("S3-19", "P1.3", 2, "The graph shows a cyclist's journey. How far did the cyclist travel between {T1} s and {T2} s?", "m", v,
-        "Read the distance at each time and subtract: distance travelled = later reading − earlier reading.",
+        "Read the distance at each time: {r1} m at {T1} s and {r2} m at {T2} s.\nDistance travelled = {r2} − {r1}\nDistance travelled = {ans} m",
         ["distance-time graph", "distance"], tol=dict(abs=10), wrong_from=["d2", "d1", "d1+d2"],
         graph=G([["{x%d}" % i, "{y%d}" % i] for i in range(4)], 60, 10, 300, 50))
 

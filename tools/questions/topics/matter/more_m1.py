@@ -49,17 +49,42 @@ def sp(n):
     return whole + ("." + dec if dec else "")
 
 
+def fa(x, sf=None):
+    """A number as the page shows a numeric answer: whole numbers as they are, otherwise 3 s.f. (or sf), standard form from 1 000 000 or below 0.001."""
+    import math
+    x = float(x)
+    sups = dict(zip("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"))
+    def group(t):
+        w = t.split(".")[0].lstrip("-")
+        return t if len(w) < 5 else t.replace(w, "{:,}".format(int(w)).replace(",", " "), 1)
+    if not sf and x.is_integer() and abs(x) < 1e6:
+        return group(str(int(x))).replace("-", "−")
+    p = sf or 3
+    if x and (abs(x) >= 1e6 or abs(x) < 1e-3):
+        e = math.floor(math.log10(abs(x))); m = x / 10 ** e
+        if abs(float("%.*e" % (p - 1, m))) >= 10:
+            m /= 10; e += 1
+        ms = "%.*f" % (p - 1, m)
+        if not sf:
+            ms = ms.rstrip("0").rstrip(".") if "." in ms else ms
+        return ms.replace("-", "−") + " × 10" + "".join(sups[c] for c in str(e))
+    t = "%.*g" % (p, x)
+    if not sf:
+        f = float(t); t = str(int(f)) if f.is_integer() else repr(f)
+    return group(t).replace("-", "−")
+
+
 # =====================================================================
 # S37 Density (P5.3)
 # =====================================================================
 
 v = []
 for x, y, ymax, ystep in [(50, 100, 120, 20), (50, 40, 50, 10), (40, 120, 140, 20), (50, 60, 80, 20), (50, 90, 100, 10), (40, 100, 100, 20)]:
-    v.append({"x": x, "y": y, "ymax": ymax, "ystep": ystep, "answer": r6(y / x)})
+    v.append({"x": x, "y": y, "ymax": ymax, "ystep": ystep, "answer": r6(y / x), "ans": fa(y / x)})
 numeric("S37-22", "P5.3", 2, "A student measures the mass and the volume of several different-sized pieces of one material. "
         "The graph shows her results. Calculate the density of the material.", "g/cm³", v,
-        "Density = mass ÷ volume. Read any point on the line exactly, for example where it crosses a grid line, and divide its mass by its volume. "
-        "This is the gradient of the line, and it is the same for every piece of the material.",
+        "Read any point on the line exactly, for example its end: {y} g at {x} cm³. Mass ÷ volume is the gradient of the line, and it is the same for every piece of the material.\n"
+        "ρ = m ÷ V\nρ = {y} ÷ {x}\nρ = {ans} g/cm³",
         ["density", "gradient"], wrong_from=["x/y", "y", "x*y", "y/x*1000", "y/x/1000"],
         graph=dict(kind="line", xlabel="volume in cm³", ylabel="mass in g", xmax=50, xstep=10, ymax="{ymax}", ystep="{ystep}",
                    lines=[dict(pts=[[0, 0], ["{x}", "{y}"]])]))
@@ -80,19 +105,22 @@ cols("S37-23", "P5.3", 2,
 
 v = []
 for mat, a, m, b in [("aluminium", 2, "21.6", 4), ("copper", 2, "71.2", 3), ("oak", 5, "87.5", 10), ("iron", 2, "63.2", 6), ("glass", 2, "20", 3), ("wax", 4, "57.6", 2)]:
-    v.append({"mat": mat, "a": a, "m": m, "mn": float(m), "b": b, "answer": r6(float(m) * (b / a) ** 3)})
+    v.append({"mat": mat, "a": a, "m": m, "mn": float(m), "b": b, "answer": r6(float(m) * (b / a) ** 3),
+              "va": str(a ** 3), "vb": str(b ** 3), "rho": fa(float(m) / a ** 3), "ans": fa(float(m) * (b / a) ** 3)})
 numeric("S37-24", "P5.3", 3, "A solid cube of {mat} with sides {a} cm long has a mass of {m} g. A second solid cube of {mat} has sides {b} cm long. Calculate the mass of the second cube.", "g", v,
-        "Both cubes have the same density. Find it from the first cube: mass ÷ (side × side × side). Then use density = mass ÷ volume for the second cube, with its volume (side × side × side), to find its mass. "
-        "The second cube's sides are {b} ÷ {a} times as long, so its volume, and so its mass, is ({b} ÷ {a}) × ({b} ÷ {a}) × ({b} ÷ {a}) times as big.",
+        "Both cubes are made of {mat}, so they have the same density. Find it from the first cube.\n"
+        "V = {a} × {a} × {a}\nV = {va} cm³\nρ = m ÷ V\nρ = {m} ÷ {va}\nρ = {rho} g/cm³\n"
+        "Then use it for the second cube.\nV = {b} × {b} × {b}\nV = {vb} cm³\nρ = m ÷ V\n{rho} = m ÷ {vb}\nm = {rho} × {vb}\nm = {ans} g",
         ["density", "volume"], wrong_from=["mn*b/a", "mn*(b/a)**2", "mn", "mn*(a/b)**3", "mn/a**3", "mn*b**3"])
 
 v = []
 for l, w, m in [(30, 20, "3.24"), (40, 30, "4.86"), (25, 20, "2.70"), (60, 30, "7.29"), (20, 15, "2.43"), (50, 20, "4.05")]:
-    v.append({"l": l, "w": w, "m": m, "mn": float(m), "answer": r6(float(m) / 2.7 / (l * w))})
+    v.append({"l": l, "w": w, "m": m, "mn": float(m), "answer": r6(float(m) / 2.7 / (l * w)),
+              "vol": fa(float(m) / 2.7), "lw": str(l * w), "ans": fa(float(m) / 2.7 / (l * w))})
 numeric("S37-25", "P5.3", 3, "A rectangle of aluminium foil measures {l} cm × {w} cm. Its mass is {m} g. The density of aluminium is 2.7 g/cm³. "
         "Calculate the thickness of the foil in cm.", "cm", v,
-        "First find the volume from density = mass ÷ volume: substitute, then rearrange, to get cm³.\nThe foil is a very thin box, so volume = length × width × thickness. "
-        "Substitute the volume, length and width, then divide to find the thickness.",
+        "First find the volume of the foil.\nρ = m ÷ V\n2.7 = {m} ÷ V\nV = {m} ÷ 2.7\nV = {vol} cm³\n"
+        "The foil is a very thin box, so its volume = length × width × thickness.\n{vol} = {l} × {w} × t\n{vol} = {lw} × t\nt = {vol} ÷ {lw}\nt = {ans} cm",
         ["density", "volume"], wrong_from=["mn/2.7", "mn*2.7/(l*w)", "mn/2.7/(l+w)", "(l*w)/(mn/2.7)", "mn/2.7/(l*w)*10", "mn/(l*w)"])
 
 spot("S37-26", "P5.3", 2, "A metal block has a mass of 540 g and a volume of 200 cm³. It is cut into two equal halves. A student calculates the density of one half.",
@@ -118,9 +146,13 @@ for m1, d1, v1, m2, d2, v2 in [("aluminium", "2.7", 150, "copper", "8.9", 50), (
                                ("aluminium", "2.7", 200, "copper", "8.9", 50), ("aluminium", "2.7", 350, "copper", "8.9", 150),
                                ("aluminium", "2.7", 180, "lead", "11.3", 20), ("aluminium", "2.7", 150, "iron", "7.9", 50)]:
     a, b = float(d1), float(d2)
-    v.append({"m1": m1, "d1": d1, "v1": v1, "m2": m2, "d2": d2, "v2": v2, "a": a, "b": b, "answer": r6((a * v1 + b * v2) / (v1 + v2))})
+    v.append({"m1": m1, "d1": d1, "v1": v1, "m2": m2, "d2": d2, "v2": v2, "a": a, "b": b, "answer": r6((a * v1 + b * v2) / (v1 + v2)),
+              "ma": sp(round(a * v1, 6)), "mb": sp(round(b * v2, 6)), "mt": sp(round(a * v1 + b * v2, 6)), "vt": str(v1 + v2),
+              "ans": fa((a * v1 + b * v2) / (v1 + v2))})
 numeric("S37-28", "P5.3", 3, "A block is made of {v1} cm³ of {m1} (density {d1} g/cm³) fixed to {v2} cm³ of {m2} (density {d2} g/cm³). Calculate the density of the whole block.", "g/cm³", v,
-        "Find the mass of each part from density = mass ÷ volume, and add them.\nThen density = total mass ÷ total volume. Averaging the two densities only works when the volumes are equal.",
+        "Find the mass of each part and add them, then divide by the total volume. Averaging the two densities only works when the volumes are equal.\n"
+        "ρ = m ÷ V\nThe {m1}:\n{d1} = m ÷ {v1}\nm = {d1} × {v1}\nm = {ma} g\nThe {m2}:\n{d2} = m ÷ {v2}\nm = {d2} × {v2}\nm = {mb} g\n"
+        "The whole block:\nm = {ma} + {mb}\nm = {mt} g\nV = {v1} + {v2}\nV = {vt} cm³\nρ = {mt} ÷ {vt}\nρ = {ans} g/cm³",
         ["density", "mass", "volume"],
         wrong_from=["(a+b)/2", "a+b", "(a*v1+b*v2)/v1", "(a*v1+b*v2)/v2", "a*v1+b*v2", "(a*v1+b*v2)/(v1*v2)", "(v1+v2)/(a*v1+b*v2)"])
 
@@ -140,11 +172,11 @@ mcq("S37-29", "P5.3", 2, "Which of these blocks has the greatest mass?",
 v = []
 for c, r in [(60, 0.8), (80, 1.2), (40, 1.6), (100, 0.9), (60, 1.4), (40, 0.8)]:
     top = r6(c + 100 * r)
-    v.append({"c": c, "r": r, "top": top, "answer": r})
+    v.append({"c": c, "r": r, "top": top, "answer": r, "tops": sp(top), "ml": sp(round(top - c, 6)), "ans": fa(r)})
 numeric("S38-24", "P5.4", 3, "A measuring cylinder stands on a balance. A student pours in a liquid, a little at a time. After each pour she records the volume of liquid "
         "and the balance reading (cylinder and liquid together). The graph shows her results. Calculate the density of the liquid.", "g/cm³", v,
-        "Where the line meets the axis (no liquid) is the mass of the empty cylinder. The mass of liquid is the reading minus this. "
-        "Density = mass of liquid ÷ volume, which is the gradient of the line: (reading at 100 cm³ − reading at 0) ÷ 100.",
+        "Where the line meets the axis (no liquid) is the mass of the empty cylinder, {c} g. At 100 cm³ the reading is {tops} g, so the mass of liquid is the reading minus the cylinder. "
+        "This is the gradient of the line.\nm = {tops} − {c}\nm = {ml} g\nρ = m ÷ V\nρ = {ml} ÷ 100\nρ = {ans} g/cm³",
         ["density", "gradient", "mass"], wrong_from=["top/100", "c/100", "100/top", "100/(top-c)", "(top+c)/100", "top"],
         graph=dict(kind="line", xlabel="volume of liquid in cm³", ylabel="balance reading in g", xmax=100, xstep=20, ymax=200, ystep=20,
                    lines=[dict(pts=[[0, "{c}"], [100, "{top}"]])]))
@@ -217,9 +249,10 @@ twotier("S38-29", "P5.4", 2, "A student measures the mass of a dry stone. She th
 
 v = []
 for x, P in [(5, 40), (5, 60), (4, 50), (4, 30), (4, 36)]:
-    v.append({"x": x, "P": P, "answer": r6(P * 1000 / (x * 10))})
+    v.append({"x": x, "P": P, "answer": r6(P * 1000 / (x * 10)), "Pp": sp(P * 1000), "ans": fa(P * 1000 / (x * 10))})
 numeric("S40-23", "P5.7", 3, "The graph shows how the pressure difference from the surface changes with depth in a liquid. Calculate the density of the liquid. Take g = 10 N/kg.", "kg/m³", v,
-        "Read a point on the line, such as its end. Change the pressure difference to Pa (× 1000). Then put the numbers into p = h × ρ × g and divide the pressure by h × g to find ρ.",
+        "Read a point on the line, such as its end: {P} kPa at {x} m. Change the pressure difference to Pa (× 1000).\n"
+        "p = {P} kPa\np = {Pp} Pa\np = h × ρ × g\n{Pp} = {x} × ρ × 10\nρ = {Pp} ÷ ({x} × 10)\nρ = {ans} kg/m³",
         ["pressure difference", "density", "rearranging"], wrong_from=["P/(x*10)", "P*1000/x", "P/x", "P*1000*x*10", "x*10/P", "P*100/x"],
         graph=dict(kind="line", xlabel="depth in m", ylabel="pressure difference in kPa", xmax=5, xstep=1, ymax=80, ystep=10,
                    lines=[dict(pts=[[0, 0], ["{x}", "{P}"]])]))
@@ -227,19 +260,22 @@ numeric("S40-23", "P5.7", 3, "The graph shows how the pressure difference from t
 v = []
 for pt, rho, liq in [(250, 1000, "lake"), (160, 1000, "lake"), (306, 1030, "sea"), (203, 1030, "sea"), (130, 1000, "lake"), (357.5, 1030, "sea")]:
     v.append({"pt": pt, "pts": sp(pt), "rho": rho, "rhos": sp(rho), "liq": liq, "water": "water" if liq == "lake" else "sea water",
-              "answer": r6((pt - 100) * 1000 / (rho * 10))})
+              "answer": r6((pt - 100) * 1000 / (rho * 10)), "dk": sp(pt - 100), "dp": sp((pt - 100) * 1000), "ans": fa((pt - 100) * 1000 / (rho * 10))})
 numeric("S40-24", "P5.7", 3, "A diver's gauge shows that the total pressure on her is {pts} kPa. Atmospheric pressure at the surface of the {liq} is 100 kPa. "
         "The density of the {water} is {rhos} kg/m³. How far below the surface is the diver? Take g = 10 N/kg.", "m", v,
-        "The gauge shows atmospheric pressure plus the pressure difference due to the water. Take away the 100 kPa and change to Pa (× 1000). Then put the numbers into p = h × ρ × g and divide the pressure by ρ × g to find h.",
+        "The gauge shows atmospheric pressure plus the pressure difference due to the water. Take away the 100 kPa and change to Pa (× 1000).\n"
+        "p = {pts} − 100\np = {dk} kPa\np = {dp} Pa\np = h × ρ × g\n{dp} = h × {rhos} × 10\nh = {dp} ÷ ({rhos} × 10)\nh = {ans} m",
         ["pressure difference", "atmospheric pressure", "rearranging"],
         wrong_from=["pt*1000/(rho*10)", "(pt+100)*1000/(rho*10)", "(pt-100)/(rho*10)", "(pt-100)*1000/rho", "(pt-100)*1000*rho*10", "pt/(rho*10)"])
 
 v = []
 for h, A in [(2.0, 1.5), (3.0, 2.0), (1.5, 0.80), (4.0, 2.5), (2.5, 1.6), (3.5, 2.0)]:
-    v.append({"h": h, "hs": "%.1f" % h, "A": A, "As": "%.2f" % A if A < 1 else "%.1f" % A, "answer": r6(h * 1000 * 10 * A)})
+    v.append({"h": h, "hs": "%.1f" % h, "A": A, "As": "%.2f" % A if A < 1 else "%.1f" % A, "answer": r6(h * 1000 * 10 * A),
+              "pp": sp(h * 1000 * 10), "ans": fa(h * 1000 * 10 * A)})
 numeric("S40-25", "P5.7", 3, "A large aquarium has a glass viewing window of area {As} m². The centre of the window is {hs} m below the surface of the water. "
         "The density of the water is 1000 kg/m³. Use the pressure difference at the centre of the window to calculate the force of the water on the window. Take g = 10 N/kg.", "N", v,
-        "First the pressure difference: p = h × ρ × g, in Pa.\nThen put the pressure and area into p = F ÷ A and multiply the pressure by the area to find F.",
+        "First the pressure difference, in Pa.\np = h × ρ × g\np = {hs} × 1000 × 10\np = {pp} Pa\n"
+        "Then use the pressure and the area.\np = F ÷ A\n{pp} = F ÷ {As}\nF = {pp} × {As}\nF = {ans} N",
         ["pressure difference", "force", "area"],
         wrong_from=["h*1000*10/A", "h*1000*10", "h*1000*A", "A/(h*1000*10)", "h*1000*10*A/1000", "h*10*A"])
 
@@ -253,10 +289,11 @@ mcq("S40-26", "P5.7", 2, "Four open tanks each hold a different liquid. In which
 
 v = []
 for place, g, h in [("the Moon", "1.6", 2.0), ("the Moon", "1.6", 1.5), ("Mars", "3.7", 2.0), ("Mars", "3.7", 0.80), ("Mars", "3.7", 1.2), ("the Moon", "1.6", 0.75)]:
-    v.append({"place": place, "g": g, "gn": float(g), "h": h, "hs": "%.2f" % h if h < 1 else "%.1f" % h, "answer": r6(h * 1000 * float(g))})
+    v.append({"place": place, "g": g, "gn": float(g), "h": h, "hs": "%.2f" % h if h < 1 else "%.1f" % h, "answer": r6(h * 1000 * float(g)),
+              "ans": fa(h * 1000 * float(g))})
 numeric("S40-27", "P5.7", 2, "Astronauts on {place} store water in a tank inside their base. The water is {hs} m deep and its density is 1000 kg/m³. "
         "The gravitational field strength on {place} is {g} N/kg. Calculate the pressure difference between the surface and the bottom of the water.", "Pa", v,
-        "p = h × ρ × g, using the gravitational field strength where the tank is, not the 10 N/kg on Earth.",
+        "Use the gravitational field strength where the tank is, not the 10 N/kg on Earth.\np = h × ρ × g\np = {hs} × 1000 × {g}\np = {ans} Pa",
         ["pressure difference", "gravitational field strength"], wrong_from=["h*1000*10", "h*1000", "h*1000/gn", "h*gn", "h*1000*9.8"])
 
 spot("S40-28", "P5.7", 2, "A pressure sensor on the floor of the deep end of a swimming pool reads 130 kPa. Atmospheric pressure = 100 kPa. "
@@ -293,10 +330,11 @@ mcq("S40-30", "P5.6", 3, "A plastic bottle nearly full of water has a small hole
 
 v = []
 for H, t, d in [(25, 5, 300), (30, 2, 500), (18, 3, 200), (22, 4, 400), (40, 10, 800), (28, 6, 350)]:
-    v.append({"H": H, "t": t, "d": d, "answer": r6((H - t) * 1000 * 10)})
+    v.append({"H": H, "t": t, "d": d, "answer": r6((H - t) * 1000 * 10), "dh": str(H - t), "ans": fa((H - t) * 1000 * 10)})
 numeric("S40-31", "P5.7", 2, "The water surface in a tank on a tower is {H} m above the ground. A pipe {d} m long carries the water to a closed tap {t} m above the ground. "
         "The density of water is 1000 kg/m³. Calculate the pressure difference between the water surface in the tank and the closed tap. Take g = 10 N/kg.", "Pa", v,
-        "In p = h × ρ × g, h is the vertical height of the water surface above the tap: the surface height minus the tap height. The length of the pipe doesn't matter.",
+        "In p = h × ρ × g, h is the vertical height of the water surface above the tap. The length of the pipe doesn't matter.\n"
+        "h = {H} − {t}\nh = {dh} m\np = h × ρ × g\np = {dh} × 1000 × 10\np = {ans} Pa",
         ["pressure difference", "depth"],
         wrong_from=["H*1000*10", "t*1000*10", "d*1000*10", "(H+t)*1000*10", "(H-t)*1000", "(d-t)*1000*10", "(H-t)*10"])
 
@@ -326,7 +364,9 @@ for pis, pin, pos, pout, As, A, b in [("60 000 Pa", 60000, "100 000 Pa", 100000,
                                 ("85 kPa", 85000, "100 kPa", 100000, "80 cm²", 0.008, 2),
                                 ("65 kPa", 65000, "100 kPa", 100000, "20 cm²", 0.002, 2)]:
     d = abs(pout - pin)
-    v.append({"pis": pis, "pin": pin, "pos": pos, "pout": pout, "As": As, "A": A, "d": d, "answer": r6(d * A), "_b": b})
+    hi, lo = (pis, pos) if pin > pout else (pos, pis)
+    v.append({"pis": pis, "pin": pin, "pos": pos, "pout": pout, "As": As, "A": A, "d": d, "answer": r6(d * A), "_b": b,
+              "hi": hi.rsplit(" ", 1)[0], "lo": lo.rsplit(" ", 1)[0], "dk": sp(d / 1000), "dP": sp(d), "A0": As.rsplit(" ", 1)[0], "Am": sp(A), "ans": fa(d * A)})
 numeric("S41-25", "P5.15", 2, "Gas molecules hit both sides of the lid of a sealed container. The gas inside is at a pressure of {pis}; the air outside is at {pos}. "
         "The lid has an area of {As}. Calculate the size of the resultant force of the gases on the lid.", "N", v,
         "Molecules hit the lid from inside and from outside, so each side gets a force of pressure × area, in opposite directions.\n"
@@ -334,7 +374,12 @@ numeric("S41-25", "P5.15", 2, "Gas molecules hit both sides of the lid of a seal
         ["pressure", "force", "collisions"],
         wrong_from=["pin*A", "pout*A", "(pin+pout)*A", "d/A", "d*A/1000", "d*A*100", "d*A/100"])
 _split_by("S41-25", notes=("Pa and m²", "kPa and m²", "kPa and cm²"))
-_set("S41-25a", feedback="Molecules hit the lid from inside and from outside, so the two forces act in opposite directions. Resultant force = (difference in pressure) × area. Pa × m² gives N.")
+_set("S41-25a", feedback="Molecules hit the lid from inside and from outside, so the two forces act in opposite directions. The resultant force comes from the difference in pressure.\n"
+                         "p = {hi} − {lo}\np = {dP} Pa\np = F ÷ A\n{dP} = F ÷ {A0}\nF = {dP} × {A0}\nF = {ans} N")
+_set("S41-25b", feedback="Molecules hit the lid from inside and from outside, so the two forces act in opposite directions. The resultant force comes from the difference in pressure, in Pa (1 kPa = 1000 Pa).\n"
+                         "p = {hi} − {lo}\np = {dk} kPa\np = {dP} Pa\np = F ÷ A\n{dP} = F ÷ {A0}\nF = {dP} × {A0}\nF = {ans} N")
+_set("S41-25c", feedback="Molecules hit the lid from inside and from outside, so the two forces act in opposite directions. The resultant force comes from the difference in pressure, in Pa, with the area in m² (1 m² = 10 000 cm²).\n"
+                         "p = {hi} − {lo}\np = {dk} kPa\np = {dP} Pa\nA = {A0} ÷ 10 000\nA = {Am} m²\np = F ÷ A\n{dP} = F ÷ {Am}\nF = {dP} × {Am}\nF = {ans} N")
 
 spot("S41-26", "P5.15", 3, "A sealed box of gas has a small end of area 0.020 m² and a large side of area 0.060 m². The gas exerts a force of 3000 N on the small end. "
      "A student calculates the force of the gas on the large side.",

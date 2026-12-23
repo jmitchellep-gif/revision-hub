@@ -42,6 +42,31 @@ def sp(n):
     return whole + ("." + dec if dec else "")
 
 
+def fa(x, sf=None):
+    """A number as the page shows a numeric answer: whole numbers as they are, otherwise 3 s.f. (or sf), standard form from 1 000 000 or below 0.001."""
+    import math
+    x = float(x)
+    sups = dict(zip("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"))
+    def group(t):
+        w = t.split(".")[0].lstrip("-")
+        return t if len(w) < 5 else t.replace(w, "{:,}".format(int(w)).replace(",", " "), 1)
+    if not sf and x.is_integer() and abs(x) < 1e6:
+        return group(str(int(x))).replace("-", "−")
+    p = sf or 3
+    if x and (abs(x) >= 1e6 or abs(x) < 1e-3):
+        e = math.floor(math.log10(abs(x))); m = x / 10 ** e
+        if abs(float("%.*e" % (p - 1, m))) >= 10:
+            m /= 10; e += 1
+        ms = "%.*f" % (p - 1, m)
+        if not sf:
+            ms = ms.rstrip("0").rstrip(".") if "." in ms else ms
+        return ms.replace("-", "−") + " × 10" + "".join(sups[c] for c in str(e))
+    t = "%.*g" % (p, x)
+    if not sf:
+        f = float(t); t = str(int(f)) if f.is_integer() else repr(f)
+    return group(t).replace("-", "−")
+
+
 # =====================================================================
 # S37 Density (P5.3: know and use density = mass / volume)
 # =====================================================================
@@ -96,13 +121,19 @@ for th, mg, mu, vg, vu, b in [("A block of aluminium", "54", "kg", "0.020", "m³
                               ("A block of wax", "0.18", "kg", "200", "cm³", 2), ("A titanium bar", "0.90", "kg", "200", "cm³", 2)]:
     m = num(mg) / (1000 if mu == "g" else 1)
     vol = num(vg) / (1e6 if vu == "cm³" else 1)
-    v.append({"th": th, "M": "%s %s" % (mg, mu), "Vs": "%s %s" % (vg, vu), "mg": num(mg), "Vg": num(vg), "answer": r6(m / vol), "_b": b})
+    gr = num(mg) * (1000 if mu == "kg" else 1)
+    v.append({"th": th, "M": "%s %s" % (mg, mu), "Vs": "%s %s" % (vg, vu), "mg": num(mg), "Vg": num(vg), "answer": r6(m / vol), "_b": b,
+              "m0": mg, "v0": vg, "mgr": sp(gr), "dg": fa(gr / num(vg)), "ans": fa(m / vol)})
 numeric("S37-04", "P5.3", 1, "{th} has a mass of {M} and a volume of {Vs}. Calculate its density in kg/m³.", "kg/m³", v,
         "Density = mass ÷ volume. For kg/m³, use the mass in kg and the volume in m³.\n1 cm³ = 0.000 001 m³\nOr work in g/cm³ and multiply by 1000.\n1 g/cm³ = 1000 kg/m³",
         ["density", "unit conversion"],
         wrong_from=["Vg/mg", "mg*Vg", "mg/Vg", "mg/Vg/1000", "mg/Vg*100", "mg/Vg*1000", "mg/Vg*10000", "mg/Vg*1000000", "Vg/mg*1000"])
 _split_by("S37-04", notes=("kg and m³", "g and cm³, answer in kg/m³", "kg and cm³"))
-_set("S37-04a", feedback="Density = mass ÷ volume. With the mass in kg and the volume in m³, the density is in kg/m³.")
+_set("S37-04a", feedback="ρ = m ÷ V\nρ = {m0} ÷ {v0}\nρ = {ans} kg/m³\nWith the mass in kg and the volume in m³, the density is in kg/m³.")
+_set("S37-04b", feedback="Grams ÷ cm³ gives the density in g/cm³. Then multiply by 1000 for kg/m³: 1 g/cm³ = 1000 kg/m³.\n"
+                         "ρ = m ÷ V\nρ = {m0} ÷ {v0}\nρ = {dg} g/cm³\nρ = {dg} × 1000\nρ = {ans} kg/m³")
+_set("S37-04c", feedback="Change the mass to grams (1 kg = 1000 g), so grams ÷ cm³ gives g/cm³. Then multiply by 1000 for kg/m³.\n"
+                         "m = {mgr} g\nρ = m ÷ V\nρ = {mgr} ÷ {v0}\nρ = {dg} g/cm³\nρ = {dg} × 1000\nρ = {ans} kg/m³")
 
 # ---- m = rho x V ----
 v = []
@@ -119,13 +150,19 @@ for th, rg, ru, vg, vu, b in [("The water in a tank", "1000", "kg/m³", "0.60", 
         ans = num(rg) * num(vg) / 1000
     else:
         ans = num(rg) * num(vg) / (1e6 if vu == "cm³" else 1)
-    v.append({"th": th, "D": "%s %s" % (rg, ru), "Vs": "%s %s" % (vg, vu), "rho": num(rg), "Vg": num(vg), "answer": r6(ans), "_b": b})
+    dgc = num(rg) if ru == "g/cm³" else num(rg) / 1000
+    v.append({"th": th, "D": "%s %s" % (rg, ru), "Vs": "%s %s" % (vg, vu), "rho": num(rg), "Vg": num(vg), "answer": r6(ans), "_b": b,
+              "r0": rg, "v0": vg, "dgc": fa(dgc), "grams": fa(dgc * num(vg)), "ans": fa(ans)})
 numeric("S37-05", "P5.3", 1, "{th} has a volume of {Vs}. Its density is {D}. Calculate its mass in kg.", "kg", v,
         "Put the numbers into ρ = m ÷ V, then rearrange: multiply the density by the volume to find the mass.\nDensity in g/cm³ with volume in cm³ gives grams (÷ 1000 for kg). Density in kg/m³ needs the volume in m³: 1 cm³ = 0.000 001 m³.",
         ["density", "mass", "rearranging"],
         wrong_from=["rho/Vg", "Vg/rho", "rho*Vg", "rho*Vg/1000", "rho*Vg/1000000", "rho*Vg/100", "rho*Vg*1000", "rho*Vg/10000"])
 _split_by("S37-05", notes=("kg/m³ and m³", "g/cm³ and cm³, answer in kg", "kg/m³ and cm³"))
-_set("S37-05a", feedback="Put the numbers into ρ = m ÷ V, then rearrange: multiply the density by the volume to find the mass. Density in kg/m³ with volume in m³ gives the mass in kg.")
+_set("S37-05a", feedback="ρ = m ÷ V\n{r0} = m ÷ {v0}\nm = {r0} × {v0}\nm = {ans} kg\nDensity in kg/m³ with volume in m³ gives the mass in kg.")
+_set("S37-05b", feedback="Density in g/cm³ with volume in cm³ gives the mass in grams. Divide by 1000 for kg.\n"
+                         "ρ = m ÷ V\n{r0} = m ÷ {v0}\nm = {r0} × {v0}\nm = {grams} g\nm = {ans} kg")
+_set("S37-05c", feedback="The volume is in cm³, so change the density to g/cm³ first (÷ 1000, since 1 g/cm³ = 1000 kg/m³). The mass then comes out in grams: ÷ 1000 for kg.\n"
+                         "ρ = {dgc} g/cm³\nρ = m ÷ V\n{dgc} = m ÷ {v0}\nm = {dgc} × {v0}\nm = {grams} g\nm = {ans} kg")
 
 # ---- V = m / rho ----
 v = []
@@ -145,30 +182,32 @@ for th, mg, mu, rg, ru, b in [("A tank holds", "500", "kg", "1000", "kg/m³", 0)
         ans = num(mg) * 1000 / num(rg)
     v.append({"th": th, "M": ("%s %s %s" % (mg, mu, what)).strip(), "D": "%s %s" % (rg, ru), "mg": num(mg), "rho": num(rg),
               "mass_word": "a mass of " if what == "" else "", "its": "Its density" if what == "" else "The density" + what.replace("of", " of the", 1),
-              "answer": r6(ans), "_b": b})
+              "answer": r6(ans), "_b": b, "m0": mg, "r0": rg, "mgr": sp(num(mg) * 1000), "dgc": fa(num(rg) / 1000), "ans": fa(ans)})
 numeric("S37-06", "P5.3", 2, "{th} {mass_word}{M}. {its} is {D}. Calculate the volume in m³.", "m³", v,
         "Put the numbers into ρ = m ÷ V, then rearrange: divide the mass by the density to find the volume.",
         ["density", "volume", "rearranging"],
         wrong_from=["rho/mg", "mg*rho", "mg/rho", "mg*1000/rho", "mg/rho/1000", "mg*1000000/rho", "mg*100/rho", "mg*10000/rho"])
 _split_by("S37-06", notes=("kg and kg/m³", "kg and g/cm³, answer in cm³", "g and kg/m³, answer in cm³"), levels=(2, 2, 3))
-_set("S37-06a", level=1, feedback="Put the numbers into ρ = m ÷ V, then rearrange: divide the mass by the density to find the volume. Mass in kg with density in kg/m³ gives the volume in m³.")
+_set("S37-06a", level=1, feedback="ρ = m ÷ V\n{r0} = {m0} ÷ V\nV = {m0} ÷ {r0}\nV = {ans} m³\nMass in kg with density in kg/m³ gives the volume in m³.")
 _set("S37-06b", unit={"show": "cm³"}, stem="{th} {mass_word}{M}. {its} is {D}. Calculate the volume in cm³.",
-     feedback="Density = mass ÷ volume: substitute, then rearrange to find the volume. With the density in g/cm³, use the mass in grams (kg × 1000): grams ÷ g/cm³ gives cm³.")
+     feedback="With the density in g/cm³, use the mass in grams (kg × 1000): grams ÷ g/cm³ gives cm³.\n"
+              "m = {mgr} g\nρ = m ÷ V\n{r0} = {mgr} ÷ V\nV = {mgr} ÷ {r0}\nV = {ans} cm³")
 _set("S37-06c", unit={"show": "cm³"}, stem="{th} {mass_word}{M}. {its} is {D}. Calculate the volume in cm³.",
-     feedback="Change the density to g/cm³ first: ÷ 1000, since 1 g/cm³ = 1000 kg/m³.\nThen density = mass ÷ volume: substitute, and rearrange to find the volume. Grams ÷ g/cm³ gives cm³.")
+     feedback="Change the density to g/cm³ first: ÷ 1000, since 1 g/cm³ = 1000 kg/m³. Grams ÷ g/cm³ gives cm³.\n"
+              "ρ = {dgc} g/cm³\nρ = m ÷ V\n{dgc} = {m0} ÷ V\nV = {m0} ÷ {dgc}\nV = {ans} cm³")
 
 v = []
 for mat, d in [("Aluminium", "2.7"), ("Copper", "8.9"), ("Ethanol", "0.79"), ("Mercury", "13.6"), ("Seawater", "1.03"), ("Cork", "0.24")]:
-    v.append({"mat": mat, "d": d, "answer": r6(num(d) * 1000)})
+    v.append({"mat": mat, "d": d, "answer": r6(num(d) * 1000), "ans": fa(num(d) * 1000)})
 numeric("S37-07", "P5.3", 2, "{mat} has a density of {d} g/cm³. What is its density in kg/m³?", "kg/m³", v,
-        "1 g/cm³ = 1000 kg/m³, so multiply by 1000. A cubic metre holds 1 000 000 cm³, and 1 000 000 g is 1000 kg.",
+        "1 g/cm³ = 1000 kg/m³, so multiply by 1000. A cubic metre holds 1 000 000 cm³, and 1 000 000 g is 1000 kg.\nρ = {d} × 1000\nρ = {ans} kg/m³",
         ["density", "unit conversion"], wrong_from=["d/1000", "d*100", "d*1000000", "d*10000", "d"])
 
 v = []
 for mat, d in [("Iron", "7900"), ("Seawater", "1030"), ("Ice", "920"), ("Gold", "19 300"), ("Glass", "2500"), ("Air", "1.2")]:
-    v.append({"mat": mat, "d": d, "dn": num(d), "answer": r6(num(d) / 1000)})
+    v.append({"mat": mat, "d": d, "dn": num(d), "answer": r6(num(d) / 1000), "ans": fa(num(d) / 1000)})
 numeric("S37-08", "P5.3", 2, "{mat} has a density of {d} kg/m³. What is its density in g/cm³?", "g/cm³", v,
-        "1 g/cm³ = 1000 kg/m³, so divide by 1000 to go from kg/m³ to g/cm³.",
+        "1 g/cm³ = 1000 kg/m³, so divide by 1000 to go from kg/m³ to g/cm³.\nρ = {d} ÷ 1000\nρ = {ans} g/cm³",
         ["density", "unit conversion"], wrong_from=["dn*1000", "dn/100", "dn/1000000", "dn/10000", "dn"])
 
 multi("S37-09", "P5.3", 2, "A metal has a density of 2700 kg/m³. Which of these are true? Choose all that apply.",
@@ -216,10 +255,10 @@ mcq("S37-12", "P5.3", 2,
 
 v = []
 for e, vol, f in [("150", "500", "550"), ("120", "250", "435"), ("95", "200", "253"), ("210", "1000", "1130"), ("180", "100", "1540"), ("64", "50", "124")]:
-    v.append({"e": e, "V": vol, "f": f, "answer": r6((num(f) - num(e)) / num(vol))})
+    v.append({"e": e, "V": vol, "f": f, "answer": r6((num(f) - num(e)) / num(vol)), "ml": sp(num(f) - num(e)), "ans": fa((num(f) - num(e)) / num(vol))})
 numeric("S37-13", "P5.3", 2, "An empty bottle has a mass of {e} g. It is filled with {V} cm³ of a liquid. The mass of the bottle and liquid is now {f} g. "
         "Calculate the density of the liquid.", "g/cm³", v,
-        "First find the mass of the liquid alone: full mass − empty mass. Then density = mass of liquid ÷ volume.",
+        "First find the mass of the liquid alone: full mass − empty mass.\nm = {f} − {e}\nm = {ml} g\nρ = m ÷ V\nρ = {ml} ÷ {V}\nρ = {ans} g/cm³",
         ["density", "mass"], wrong_from=["f/V", "e/V", "V/(f-e)", "(f+e)/V", "(f-e)*V"])
 
 # ---- two stages: volume of a box shape, then mass ----
@@ -245,7 +284,10 @@ for txt, l, w, h, rho, b in [
         ("A tank measures 50 cm × 25 cm × 40 cm. It is full of olive oil of density 0.92 g/cm³.", 50, 25, 40, 0.92, 2)]:
     vol = l * w * h
     ans = vol * rho if b == 0 else vol * rho / 1e6 if b == 1 else vol * rho / 1000
-    v.append({"txt": txt, "l": l, "w": w, "h": h, "rho": rho, "answer": r6(ans), "_b": b})
+    v.append({"txt": txt, "l": l, "w": w, "h": h, "rho": rho, "answer": r6(ans), "_b": b,
+              "ls": ("%.1f" if b == 0 else "%d") % l, "ws": ("%.1f" if b == 0 else "%d") % w, "hs": ("%.1f" if b == 0 else "%d") % h,
+              "rs": "%.2f" % rho if b == 2 and rho in (0.92, 1.03) else "%.1f" % rho if b == 0 or rho == 1.0 else "%.2f" % rho if b == 2 else sp(rho),
+              "vol": sp(vol), "vm": sp(round(vol / 1e6, 10)), "gr": sp(round(vol * rho, 6)), "ans": fa(ans)})
 numeric("S37-14", "P5.3", 2, "{txt} Calculate the mass of the {what} in kg.", "kg", v,
         "Volume of a box shape = length × width × height.\nThen put the numbers into ρ = m ÷ V and multiply the density by the volume to find the mass, with matching units.\nkg/m³ needs m³: 1 m³ = 1 000 000 cm³. g/cm³ × cm³ gives grams (÷ 1000 for kg).",
         ["density", "mass", "volume"],
@@ -255,7 +297,11 @@ for it in items:
         for vv in it["variants"]:
             vv["what"] = next(w for w in ("seawater", "air", "olive oil", "paraffin", "water") if w in vv["txt"])
 _split_by("S37-14", notes=("room in metres", "tank in cm, density in kg/m³", "tank in cm, density in g/cm³"), levels=(2, 3, 3))
-_set("S37-14a", feedback="Volume = length × width × height, in m³.\nThen density = mass ÷ volume: substitute, and multiply both sides by the volume to find the mass in kg.")
+_set("S37-14a", feedback="V = length × width × height\nV = {ls} × {ws} × {hs}\nV = {vol} m³\nρ = m ÷ V\n{rs} = m ÷ {vol}\nm = {rs} × {vol}\nm = {ans} kg")
+_set("S37-14b", feedback="The density is in kg/m³, so change the volume to m³: 1 m³ = 1 000 000 cm³.\n"
+                         "V = length × width × height\nV = {ls} × {ws} × {hs}\nV = {vol} cm³\nV = {vm} m³\nρ = m ÷ V\n{rs} = m ÷ {vm}\nm = {rs} × {vm}\nm = {ans} kg")
+_set("S37-14c", feedback="g/cm³ × cm³ gives the mass in grams: ÷ 1000 for kg.\n"
+                         "V = length × width × height\nV = {ls} × {ws} × {hs}\nV = {vol} cm³\nρ = m ÷ V\n{rs} = m ÷ {vol}\nm = {rs} × {vol}\nm = {gr} g\nm = {ans} kg")
 
 mcq("S37-15", "P5.3", 3, "Four liquids have these densities. Which liquid has the greatest density?",
     [o("1.3 g/cm³", True),
@@ -420,17 +466,21 @@ for th, d, unit, m, b in [("block of aluminium", ("2.0", "3.0", "5.0"), "cm", "8
     a1, a2, a3 = (num(x) for x in d)
     vol_cm3 = a1 * a2 * a3 / (1000 if unit == "mm" else 1)
     g_cm3 = num(m) / vol_cm3
+    cs = list(d) if unit == "cm" else ["%.1f" % (num(x) / 10) for x in d]
     v.append({"th": th, "dims": " × ".join("%s %s" % (x, unit) for x in d), "m": m, "a1": a1, "a2": a2, "a3": a3,
-              "answer": r6(g_cm3 * 1000 if b == 1 else g_cm3), "_b": b})
+              "answer": r6(g_cm3 * 1000 if b == 1 else g_cm3), "_b": b,
+              "c1": cs[0], "c2": cs[1], "c3": cs[2], "vol": sp(round(vol_cm3, 6)), "dg": fa(g_cm3), "ans": fa(g_cm3 * 1000 if b == 1 else g_cm3)})
 numeric("S38-03", "P5.4", 1, "A student measures a {th} with a ruler: {dims}. Its mass is {m} g. Calculate its density in g/cm³.", "g/cm³", v,
-        "Volume = length × width × height (in cm³ when the sides are in cm).\nThen density = mass ÷ volume.",
+        "V = length × width × height\nV = {c1} × {c2} × {c3}\nV = {vol} cm³\nρ = m ÷ V\nρ = {m} ÷ {vol}\nρ = {ans} g/cm³",
         ["density", "volume", "regular solid"],
         wrong_from=["(a1*a2*a3)/m", "m*a1*a2*a3", "m/(a1+a2+a3)", "m/(a1*a2)", "m/(a1*a2*a3)", "m/(a1*a2*a3)*1000",
                     "m/(a1*a2*a3)*100", "m/(a1*a2*a3)*1000000", "m/(a1*a2*a3)/1000"])
 _split_by("S38-03", notes=("sides in cm, answer in g/cm³", "sides in cm, answer in kg/m³", "sides in mm, answer in g/cm³"))
 _set("S38-03b", unit={"show": "kg/m³"}, stem="A student measures a {th} with a ruler: {dims}. Its mass is {m} g. Calculate its density in kg/m³.",
-     feedback="Volume = length × width × height, in cm³.\nDensity = mass ÷ volume gives g/cm³; multiply by 1000 for kg/m³.\n1 g/cm³ = 1000 kg/m³")
-_set("S38-03c", feedback="Change the sides to cm first: 10 mm is 1 cm.\nVolume = length × width × height, in cm³.\nDensity = mass ÷ volume, in g/cm³.\n1 cm³ = 1000 mm³")
+     feedback="Grams ÷ cm³ gives g/cm³; multiply by 1000 for kg/m³, since 1 g/cm³ = 1000 kg/m³.\n"
+              "V = length × width × height\nV = {c1} × {c2} × {c3}\nV = {vol} cm³\nρ = m ÷ V\nρ = {m} ÷ {vol}\nρ = {dg} g/cm³\nρ = {dg} × 1000\nρ = {ans} kg/m³")
+_set("S38-03c", feedback="Change the sides to cm first (10 mm = 1 cm), so the volume comes out in cm³.\n"
+                         "V = length × width × height\nV = {c1} × {c2} × {c3}\nV = {vol} cm³\nρ = m ÷ V\nρ = {m} ÷ {vol}\nρ = {ans} g/cm³")
 
 # ---- irregular solid by displacement ----
 v = []
@@ -446,27 +496,31 @@ for m, v1, v2, b in [("36", 0, 15, 0), ("81", 0, 30, 0), ("26", 0, 10, 0), ("135
     else:
         txt = "A stone of mass %s kg is lowered on a thread into water in a measuring cylinder. The water level rises from %d cm³ to %d cm³." % (m, v1, v2)
         ans = num(m) / ((v2 - v1) / 1e6)
-    v.append({"txt": txt, "m": num(m), "v1": v1, "v2": v2, "answer": r6(ans), "_b": b})
+    gr = num(m) * (1000 if b == 2 else 1)
+    v.append({"txt": txt, "m": num(m), "v1": v1, "v2": v2, "answer": r6(ans), "_b": b,
+              "m0": m, "mgr": sp(gr), "s1": str(v1), "s2": str(v2), "dv": str(v2 - v1), "dg": fa(gr / (v2 - v1)), "ans": fa(ans)})
 numeric("S38-04", "P5.4", 1, "{txt} Calculate the density of the stone.", "g/cm³", v,
         "The volume of the stone is the volume of water it pushes aside (the rise in level, or the overflow). Density = mass ÷ volume.",
         ["density", "displacement", "measuring cylinder"],
         wrong_from=["m/v2", "m/(v1+v2)", "(v2-v1)/m", "m*(v2-v1)", "m/(v2-v1)", "m/(v2-v1)*1000", "m/(v2-v1)*1000000", "m/(v2-v1)*100"])
 _split_by("S38-04", notes=("overflow volume given", "measuring cylinder readings", "readings, mass in kg, answer in kg/m³"), levels=(1, 2, 3))
-_set("S38-04a", feedback="The water that overflows has the same volume as the stone. Density = mass ÷ volume: grams ÷ cm³ gives g/cm³.")
-_set("S38-04b", feedback="Volume of the stone = new level − starting level.\nDensity = mass ÷ volume: grams ÷ cm³ gives g/cm³.")
+_set("S38-04a", feedback="The water that overflows has the same volume as the stone.\nρ = m ÷ V\nρ = {m0} ÷ {s2}\nρ = {ans} g/cm³")
+_set("S38-04b", feedback="The volume of the stone is the rise in the water level.\nV = {s2} − {s1}\nV = {dv} cm³\nρ = m ÷ V\nρ = {m0} ÷ {dv}\nρ = {ans} g/cm³")
 _set("S38-04c", unit={"show": "kg/m³"}, stem="{txt} Calculate the density of the stone in kg/m³.",
-     feedback="Volume = new level − starting level, in cm³; change it to m³ (÷ 1 000 000).\nDensity = mass in kg ÷ volume in m³. Or: grams ÷ cm³ gives g/cm³, × 1000 for kg/m³.")
+     feedback="The volume of the stone is the rise in the water level. Change the mass to grams (× 1000): grams ÷ cm³ gives g/cm³, then × 1000 for kg/m³.\n"
+              "V = {s2} − {s1}\nV = {dv} cm³\nm = {mgr} g\nρ = m ÷ V\nρ = {mgr} ÷ {dv}\nρ = {dg} g/cm³\nρ = {dg} × 1000\nρ = {ans} kg/m³")
 
 v = []
 for rs, anomaly in [(("2.68", "2.71", "2.69", "3.10", "2.72"), 3), (("7.86", "7.92", "7.24", "7.90", "7.88"), 2), (("8.93", "8.87", "8.91", "8.89", "9.65"), 4),
                     (("1.02", "1.05", "1.31", "1.04", "1.01"), 2), (("0.92", "0.79", "0.94", "0.91", "0.95"), 1), (("11.28", "11.34", "11.31", "11.35", "10.62"), 4)]:
     s4 = sum(num(x) for i, x in enumerate(rs) if i != anomaly)
     d = {"r%d" % (i + 1): x for i, x in enumerate(rs)}
-    d.update({"s4": r6(s4), "answer": r6(s4 / 4)})
+    d.update({"s4": r6(s4), "answer": r6(s4 / 4), "sum4": " + ".join(x for i, x in enumerate(rs) if i != anomaly), "tot": "%.2f" % s4, "mean": "%.2f" % (s4 / 4)})
     v.append(d)
 numeric("S38-05", "P5.4", 2, "A student finds the density of a metal five times. Her results, in g/cm³, are {r1}, {r2}, {r3}, {r4} and {r5}. "
         "Calculate the mean density, leaving out the anomalous result.", "g/cm³", v,
-        "An anomalous result doesn't fit the pattern of the others. Leave it out, add the other four and divide by 4. Give the mean to the same number of decimal places as the data.",
+        "An anomalous result doesn't fit the pattern of the others. Leave it out, add the other four and divide by 4. Give the mean to the same number of decimal places as the data.\n"
+        "Total = {sum4}\nTotal = {tot}\nMean = {tot} ÷ 4\nMean = {mean} g/cm³",
         ["anomalous result", "mean", "density"],
         wrong_from=["(r1+r2+r3+r4+r5)/5", "(r1+r2+r3+r4+r5)/4", "s4/5", "s4"])
 
@@ -818,13 +872,20 @@ for txt, Fg, Ag, unitA, b in [
         ("A washing machine of mass 72 kg stands on feet with a total area of 160 cm². Take g = 10 N/kg.", 72, 160, "cm²", 2)]:
     F = Fg * 10 if b == 2 else Fg
     A = Ag / 10000 if unitA == "cm²" else Ag
-    v.append({"txt": txt, "Fg": Fg, "Ag": Ag, "answer": r6(F / A), "_b": b})
+    import re as _re
+    f0 = _re.search(r"(?:weight|mass) ([\d .]+?) (?:N|kg)", txt).group(1)
+    a0 = _re.search(r"area (?:of )?([\d.]+) ", txt).group(1)
+    v.append({"txt": txt, "Fg": Fg, "Ag": Ag, "answer": r6(F / A), "_b": b,
+              "f0": f0, "a0": a0, "F": sp(F), "Am": sp(round(A, 10)), "ans": fa(F / A)})
 numeric("S39-05", "P5.5", 1, "{txt} Calculate the pressure exerted.", "Pa", v,
         "Pressure = force ÷ area, with the force in N and the area in m².\n1 cm² = 0.0001 m², so divide cm² by 10 000.\nThe force from a mass is its weight: W = m × g.",
         ["pressure", "unit conversion"],
         wrong_from=["Fg/Ag", "Ag/Fg", "Fg*Ag", "Fg/(Ag/100)", "Fg/(Ag/10000)", "Fg*10/Ag", "Fg*10/(Ag/100)", "Fg*10/(Ag/10000)", "Fg/Ag/10000", "Fg/(Ag/1000)"])
 _split_by("S39-05", notes=("newtons and m²", "area in cm²", "mass and cm²"))
-_set("S39-05a", feedback="Pressure = force ÷ area. With the force in N and the area in m², the pressure is in Pa (N/m²).")
+_set("S39-05a", feedback="p = F ÷ A\np = {f0} ÷ {a0}\np = {ans} Pa\nWith the force in N and the area in m², the pressure is in Pa (N/m²).")
+_set("S39-05b", feedback="Change the area to m² first: 1 m² = 10 000 cm².\nA = {a0} ÷ 10 000\nA = {Am} m²\np = F ÷ A\np = {f0} ÷ {Am}\np = {ans} Pa")
+_set("S39-05c", feedback="The force is the weight, and the area must be in m² (1 m² = 10 000 cm²).\nW = m × g\nW = {f0} × 10\nW = {F} N\nA = {a0} ÷ 10 000\nA = {Am} m²\n"
+                         "p = F ÷ A\np = {F} ÷ {Am}\np = {ans} Pa")
 
 # ---- F = p x A ----
 v = []
@@ -837,13 +898,16 @@ for ps, pu, As, au, b in [("2500", "Pa", "0.40", "m²", 0), ("20 000", "Pa", "0.
     pg, Ag = num(ps), num(As)
     p = pg * (1000 if pu == "kPa" else 1)
     A = Ag / (10000 if au == "cm²" else 1)
-    v.append({"p": "%s %s" % (ps, pu), "A": "%s %s" % (As, au), "pg": pg, "Ag": Ag, "answer": r6(p * A), "_b": b})
+    v.append({"p": "%s %s" % (ps, pu), "A": "%s %s" % (As, au), "pg": pg, "Ag": Ag, "answer": r6(p * A), "_b": b,
+              "p0": ps, "a0": As, "pP": sp(p), "Am": sp(round(A, 10)), "ans": fa(p * A)})
 numeric("S39-06", "P5.5", 1, "A pressure of {p} acts on an area of {A}. Calculate the force on this area.", "N", v,
         "Change to Pa and m² first.\n1 kPa = 1000 Pa\n1 cm² = 0.0001 m²\nPut the numbers into p = F ÷ A, then rearrange: multiply the pressure by the area to find the force.",
         ["pressure", "force", "rearranging"],
         wrong_from=["pg*Ag", "pg/Ag", "Ag/pg", "pg*1000*Ag", "pg*Ag/10000", "pg*Ag/100", "pg*100*Ag", "pg*Ag*10000", "pg/(Ag/10000)", "pg*1000/Ag"])
 _split_by("S39-06", notes=("Pa and m²", "kPa to convert", "area in cm²"))
-_set("S39-06a", feedback="Put the numbers into p = F ÷ A, then rearrange: multiply the pressure by the area to find the force. Pa × m² gives N.")
+_set("S39-06a", feedback="p = F ÷ A\n{p0} = F ÷ {a0}\nF = {p0} × {a0}\nF = {ans} N\nPa × m² gives N.")
+_set("S39-06b", feedback="Change the pressure to Pa first: 1 kPa = 1000 Pa.\np = {pP} Pa\np = F ÷ A\n{pP} = F ÷ {a0}\nF = {pP} × {a0}\nF = {ans} N")
+_set("S39-06c", feedback="Change the area to m² first: 1 m² = 10 000 cm².\nA = {a0} ÷ 10 000\nA = {Am} m²\np = F ÷ A\n{p0} = F ÷ {Am}\nF = {p0} × {Am}\nF = {ans} N")
 
 # ---- A = F / p ----
 v = []
@@ -853,29 +917,33 @@ for Fg, pg, pu, b in [(600, 20000, "Pa", 0), (900, 3000, "Pa", 0), (75, 2500, "P
     p = pg * (1000 if pu == "kPa" else 1)
     A = Fg / p * (10000 if b == 2 else 1)
     ps = ("%g" % pg) if isinstance(pg, float) else sp(pg)
-    v.append({"F": sp(Fg), "p": "%s %s" % (ps, pu), "Fg": Fg, "pg": pg, "answer": r6(A), "_b": b})
+    v.append({"F": sp(Fg), "p": "%s %s" % (ps, pu), "Fg": Fg, "pg": pg, "answer": r6(A), "_b": b,
+              "p0": ps, "pP": sp(p), "Am": fa(Fg / p), "ans": fa(A)})
 numeric("S39-07", "P5.5", 2, "A force of {F} N produces a pressure of {p}. Calculate the area the force acts on, in m².", "m²", v,
         "Change the pressure to Pa first: 1 kPa = 1000 Pa.\nPut the numbers into p = F ÷ A, with the force in N, then rearrange: divide the force by the pressure to find the area.",
         ["pressure", "area", "rearranging"],
         wrong_from=["Fg/pg", "pg/Fg", "Fg*pg", "Fg/(pg*1000)", "Fg/pg*10000", "Fg/pg*100", "Fg/pg/10000", "Fg/pg*1000", "Fg/(pg*1000)*10000"])
 _split_by("S39-07", notes=("N and Pa", "kPa to convert", "answer in cm²"), levels=(2, 2, 3))
-_set("S39-07a", level=1)
+_set("S39-07a", level=1, feedback="p = F ÷ A\n{p0} = {F} ÷ A\nA = {F} ÷ {p0}\nA = {ans} m²")
+_set("S39-07b", feedback="Change the pressure to Pa first: 1 kPa = 1000 Pa.\np = {pP} Pa\np = F ÷ A\n{pP} = {F} ÷ A\nA = {F} ÷ {pP}\nA = {ans} m²")
 _set("S39-07c", unit={"show": "cm²"}, stem="A force of {F} N produces a pressure of {p}. Calculate the area the force acts on, in cm².",
-     feedback="Pressure = force ÷ area: substitute, then rearrange to find the area in m².\nThen 1 m² = 10 000 cm², so multiply by 10 000 for cm².")
+     feedback="Newtons ÷ pascals gives the area in m². Then 1 m² = 10 000 cm², so multiply by 10 000 for cm².\n"
+              "p = F ÷ A\n{p0} = {F} ÷ A\nA = {F} ÷ {p0}\nA = {Am} m²\nA = {Am} × 10 000\nA = {ans} cm²")
 
 v = []
 for A in ["250", "40", "1500", "6.0", "80 000", "0.50"]:
-    v.append({"A": A, "Ag": num(A), "answer": r6(num(A) / 10000)})
+    v.append({"A": A, "Ag": num(A), "answer": r6(num(A) / 10000), "ans": fa(num(A) / 10000)})
 numeric("S39-08", "P5.5", 2, "An area is {A} cm². What is this area in m²?", "m²", v,
-        "There are 100 cm in 1 m, so:\n1 m² = 100 cm × 100 cm\n= 10 000 cm²\nDivide cm² by 10 000 to get m².\n1 cm² = 0.0001 m²",
+        "There are 100 cm in 1 m, so:\n1 m² = 100 cm × 100 cm\n= 10 000 cm²\nDivide cm² by 10 000 to get m².\nA = {A} ÷ 10 000\nA = {ans} m²",
         ["area", "unit conversion"], wrong_from=["Ag/100", "Ag/1000", "Ag*10000", "Ag/1000000", "Ag*100"])
 
 v = []
 for m, a in [(66, 150), (60, 200), (80, 250), (75, 150), (56, 140), (63, 175)]:
-    v.append({"m": m, "a": a, "answer": r6(m * 10 / (2 * a / 10000))})
+    v.append({"m": m, "a": a, "answer": r6(m * 10 / (2 * a / 10000)), "W": str(m * 10), "a2": str(2 * a), "Am": sp(2 * a / 10000), "ans": fa(m * 10 / (2 * a / 10000))})
 numeric("S39-09", "P5.5", 3, "A student of mass {m} kg stands still on both feet. Each foot has an area of {a} cm² in contact with the floor. Take g = 10 N/kg. "
         "Calculate the pressure on the floor.", "Pa", v,
-        "The force is the weight: W = m × g.\nThe area is both feet: 2 × the area of one foot, changed to m² (÷ 10 000).\nPressure = force ÷ area",
+        "The force is the weight. The area is both feet, changed to m² (÷ 10 000).\nW = m × g\nW = {m} × 10\nW = {W} N\nA = 2 × {a}\nA = {a2} cm²\nA = {a2} ÷ 10 000\nA = {Am} m²\n"
+        "p = F ÷ A\np = {W} ÷ {Am}\np = {ans} Pa",
         ["pressure", "weight", "unit conversion"],
         wrong_from=["m*10/(a/10000)", "m/(2*a/10000)", "m*10/(2*a)", "m*10/(2*a/100)", "m/(a/10000)", "m*10/a", "(2*a/10000)/(m*10)"])
 
@@ -886,9 +954,9 @@ for th, Fg, Ag in [("An elephant of weight 48 000 N stands on four feet with a t
                    ("A car of weight 14 000 N rests on four tyres with a total area of 700 cm² in contact with the road.", 14000, 700),
                    ("A table of weight 900 N stands on legs with a total area of 450 cm².", 900, 450),
                    ("A camel of weight 6000 N stands on four feet with a total area of 1200 cm².", 6000, 1200)]:
-    v.append({"txt": th, "Fg": Fg, "Ag": Ag, "answer": r6(Fg / Ag)})
+    v.append({"txt": th, "Fg": Fg, "Ag": Ag, "answer": r6(Fg / Ag), "F": sp(Fg), "ans": fa(Fg / Ag)})
 numeric("S39-10", "P5.5", 2, "{txt} Calculate the pressure on the ground in N/cm².", "N/cm²", v,
-        "Pressure = force ÷ area. Newtons ÷ cm² gives N/cm²: no conversion is needed.\n(In Pa it would be 10 000 times bigger, since 1 N/cm² = 10 000 Pa.)",
+        "Newtons ÷ cm² gives N/cm²: no conversion is needed.\np = F ÷ A\np = {F} ÷ {Ag}\np = {ans} N/cm²\n(In Pa it would be 10 000 times bigger, since 1 N/cm² = 10 000 Pa.)",
         ["pressure", "unit conversion"], wrong_from=["Ag/Fg", "Fg*Ag", "Fg/(Ag/10000)", "Fg/Ag/10000", "Fg/Ag/4", "Fg/(Ag/100)"])
 
 twotier("S39-11", "P5.5", 2, "A walker sinks into deep snow. She puts on snowshoes, which are much wider than her boots.",
@@ -949,10 +1017,12 @@ for W, d1, d2, d3 in [(24, 20, 10, 6), (30, 25, 10, 5), (36, 24, 12, 6), (45, 30
     small = sorted([d1, d2, d3])
     a_small = small[0] * small[1]
     a_big = small[1] * small[2]
-    v.append({"W": W, "d1": d1, "d2": d2, "d3": d3, "asm": a_small, "ab": a_big, "answer": r6(W / (a_small / 10000))})
+    v.append({"W": W, "d1": d1, "d2": d2, "d3": d3, "asm": a_small, "ab": a_big, "answer": r6(W / (a_small / 10000)),
+              "s0": small[0], "s1": small[1], "Am": sp(a_small / 10000), "ans": fa(W / (a_small / 10000))})
 numeric("S39-16", "P5.5", 3, "A brick of weight {W} N measures {d1} cm × {d2} cm × {d3} cm. It rests on the table on its smallest face. "
         "Calculate the pressure it exerts on the table.", "Pa", v,
-        "Smallest face area = the two shortest sides multiplied, in cm²; ÷ 10 000 for m².\nPressure = weight ÷ area.",
+        "The smallest face has the two shortest sides. Change its area to m² (÷ 10 000).\nA = {s0} × {s1}\nA = {asm} cm²\nA = {asm} ÷ 10 000\nA = {Am} m²\n"
+        "p = F ÷ A\np = {W} ÷ {Am}\np = {ans} Pa",
         ["pressure", "area", "unit conversion"],
         wrong_from=["W/(ab/10000)", "W/asm", "W/(asm/100)", "W/(d1*d2*d3/10000)", "W*(asm/10000)", "W/(asm/1000)"])
 

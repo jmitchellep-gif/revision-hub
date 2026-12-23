@@ -3974,45 +3974,57 @@
      "d": 12,
      "u": "cm",
      "where": "ripples in a tank",
-     "answer": 3
+     "answer": 3,
+     "g": 4,
+     "xA": "3"
     },
     {
      "n": 6,
      "d": 10,
      "u": "cm",
      "where": "ripples in a tank",
-     "answer": 2
+     "answer": 2,
+     "g": 5,
+     "xA": "2"
     },
     {
      "n": 4,
      "d": 9,
      "u": "cm",
      "where": "ripples in a tank",
-     "answer": 3
+     "answer": 3,
+     "g": 3,
+     "xA": "3"
     },
     {
      "n": 8,
      "d": 14,
      "u": "cm",
      "where": "ripples in a tank",
-     "answer": 2
+     "answer": 2,
+     "g": 7,
+     "xA": "2"
     },
     {
      "n": 5,
      "d": 24,
      "u": "m",
      "where": "waves on the sea",
-     "answer": 6
+     "answer": 6,
+     "g": 4,
+     "xA": "6"
     },
     {
      "n": 11,
      "d": 25,
      "u": "cm",
      "where": "ripples in a tank",
-     "answer": 2.5
+     "answer": 2.5,
+     "g": 10,
+     "xA": "2.5"
     }
    ],
-   "feedback": "Neighbouring wavefronts are one wavelength apart. Count the gaps, not the lines: 5 wavefronts have 4 gaps between them, so divide the distance by the number of gaps.",
+   "feedback": "Neighbouring wavefronts are one wavelength apart. Count the gaps, not the lines: {n} wavefronts have {g} gaps between them.\nwavelength = distance ÷ number of gaps\nwavelength = {d} ÷ {g}\nwavelength = {xA} {u}",
    "key_terms": [
     "wavefront",
     "wavelength"
@@ -4049,35 +4061,41 @@
     {
      "h": "1.2",
      "H": 1.2,
-     "answer": 0.6
+     "answer": 0.6,
+     "xA": "0.6"
     },
     {
      "h": "3",
      "H": 3.0,
-     "answer": 1.5
+     "answer": 1.5,
+     "xA": "1.5"
     },
     {
      "h": "0.8",
      "H": 0.8,
-     "answer": 0.4
+     "answer": 0.4,
+     "xA": "0.4"
     },
     {
      "h": "2.4",
      "H": 2.4,
-     "answer": 1.2
+     "answer": 1.2,
+     "xA": "1.2"
     },
     {
      "h": "5",
      "H": 5,
-     "answer": 2.5
+     "answer": 2.5,
+     "xA": "2.5"
     },
     {
      "h": "0.5",
      "H": 0.5,
-     "answer": 0.25
+     "answer": 0.25,
+     "xA": "0.25"
     }
    ],
-   "feedback": "Amplitude is measured from the rest position to the top of a crest. The rest position is halfway between crest and trough, so the amplitude is half the crest-to-trough height.",
+   "feedback": "Amplitude is measured from the rest position to the top of a crest. The rest position is halfway between crest and trough, so the amplitude is half the crest-to-trough height.\namplitude = {h} ÷ 2\namplitude = {xA} m",
    "key_terms": [
     "amplitude",
     "crest",
@@ -4812,7 +4830,10 @@
      "lu": "m",
      "F": 0.25,
      "Lm": 12.0,
-     "answer": 3
+     "answer": 3,
+     "xF": "0.25",
+     "xL": "12",
+     "xA": "3"
     },
     {
      "band": 0,
@@ -4825,7 +4846,10 @@
      "lu": "m",
      "F": 3,
      "Lm": 0.6,
-     "answer": 1.8
+     "answer": 1.8,
+     "xF": "3",
+     "xL": "0.6",
+     "xA": "1.8"
     },
     {
      "band": 0,
@@ -4838,7 +4862,10 @@
      "lu": "m",
      "F": 2.5,
      "Lm": 0.8,
-     "answer": 2
+     "answer": 2,
+     "xF": "2.5",
+     "xL": "0.8",
+     "xA": "2"
     },
     {
      "band": 0,
@@ -4851,7 +4878,10 @@
      "lu": "m",
      "F": 50,
      "Lm": 1.2,
-     "answer": 60
+     "answer": 60,
+     "xF": "50",
+     "xL": "1.2",
+     "xA": "60"
     },
     {
      "band": 0,
@@ -4864,7 +4894,10 @@
      "lu": "m",
      "F": 0.5,
      "Lm": 5.0,
-     "answer": 2.5
+     "answer": 2.5,
+     "xF": "0.5",
+     "xL": "5",
+     "xA": "2.5"
     },
     {
      "band": 0,
@@ -4877,10 +4910,13 @@
      "lu": "m",
      "F": 0.1,
      "Lm": 24.0,
-     "answer": 2.4
+     "answer": 2.4,
+     "xF": "0.1",
+     "xL": "24",
+     "xA": "2.4"
     }
    ],
-   "feedback": "Wave speed = frequency × wavelength.\nv = f × λ\nFor m/s, the frequency must be in Hz (multiply kHz by 1000) and the wavelength in metres (divide cm by 100).",
+   "feedback": "v = f × λ\nv = {fs} × {ls}\nv = {xA} m/s",
    "key_terms": [
     "wave speed",
     "frequency",
@@ -4926,7 +4962,10 @@
      "lu": "cm",
      "F": 8,
      "Lm": 0.025,
-     "answer": 0.2
+     "answer": 0.2,
+     "xF": "8",
+     "xL": "0.025",
+     "xA": "0.2"
     },
     {
      "band": 1,
@@ -4939,7 +4978,10 @@
      "lu": "cm",
      "F": 12,
      "Lm": 0.015,
-     "answer": 0.18
+     "answer": 0.18,
+     "xF": "12",
+     "xL": "0.015",
+     "xA": "0.18"
     },
     {
      "band": 1,
@@ -4952,7 +4994,10 @@
      "lu": "cm",
      "F": 6,
      "Lm": 0.04,
-     "answer": 0.24
+     "answer": 0.24,
+     "xF": "6",
+     "xL": "0.04",
+     "xA": "0.24"
     },
     {
      "band": 1,
@@ -4965,7 +5010,10 @@
      "lu": "cm",
      "F": 10,
      "Lm": 0.032,
-     "answer": 0.32
+     "answer": 0.32,
+     "xF": "10",
+     "xL": "0.032",
+     "xA": "0.32"
     },
     {
      "band": 1,
@@ -4978,7 +5026,10 @@
      "lu": "cm",
      "F": 15,
      "Lm": 0.02,
-     "answer": 0.3
+     "answer": 0.3,
+     "xF": "15",
+     "xL": "0.02",
+     "xA": "0.3"
     },
     {
      "band": 1,
@@ -4991,10 +5042,13 @@
      "lu": "cm",
      "F": 20,
      "Lm": 0.013999999999999999,
-     "answer": 0.28
+     "answer": 0.28,
+     "xF": "20",
+     "xL": "0.014",
+     "xA": "0.28"
     }
    ],
-   "feedback": "Wave speed = frequency × wavelength.\nv = f × λ\nFor m/s, the frequency must be in Hz (multiply kHz by 1000) and the wavelength in metres (divide cm by 100).",
+   "feedback": "For m/s, the wavelength must be in metres: divide cm by 100.\nλ = {ls} ÷ 100\nλ = {xL} m\nv = f × λ\nv = {fs} × {xL}\nv = {xA} m/s",
    "key_terms": [
     "wave speed",
     "frequency",
@@ -5040,7 +5094,10 @@
      "lu": "cm",
      "F": 1200.0,
      "Lm": 0.25,
-     "answer": 300
+     "answer": 300,
+     "xF": "1200",
+     "xL": "0.25",
+     "xA": "300"
     },
     {
      "band": 2,
@@ -5053,7 +5110,10 @@
      "lu": "cm",
      "F": 2500.0,
      "Lm": 0.08,
-     "answer": 200
+     "answer": 200,
+     "xF": "2500",
+     "xL": "0.08",
+     "xA": "200"
     },
     {
      "band": 2,
@@ -5066,7 +5126,10 @@
      "lu": "cm",
      "F": 1500.0,
      "Lm": 0.12,
-     "answer": 180
+     "answer": 180,
+     "xF": "1500",
+     "xL": "0.12",
+     "xA": "180"
     },
     {
      "band": 2,
@@ -5079,7 +5142,10 @@
      "lu": "cm",
      "F": 2000,
      "Lm": 0.065,
-     "answer": 130
+     "answer": 130,
+     "xF": "2000",
+     "xL": "0.065",
+     "xA": "130"
     },
     {
      "band": 2,
@@ -5092,7 +5158,10 @@
      "lu": "cm",
      "F": 1800.0,
      "Lm": 0.15,
-     "answer": 270
+     "answer": 270,
+     "xF": "1800",
+     "xL": "0.15",
+     "xA": "270"
     },
     {
      "band": 2,
@@ -5105,10 +5174,13 @@
      "lu": "cm",
      "F": 3500.0,
      "Lm": 0.08,
-     "answer": 280
+     "answer": 280,
+     "xF": "3500",
+     "xL": "0.08",
+     "xA": "280"
     }
    ],
-   "feedback": "Wave speed = frequency × wavelength.\nv = f × λ\nFor m/s, the frequency must be in Hz (multiply kHz by 1000) and the wavelength in metres (divide cm by 100).",
+   "feedback": "For m/s, the frequency must be in Hz (multiply kHz by 1000) and the wavelength in metres (divide cm by 100).\nf = {fs} × 1000\nf = {xF} Hz\nλ = {ls} ÷ 100\nλ = {xL} m\nv = f × λ\nv = {xF} × {xL}\nv = {xA} m/s",
    "key_terms": [
     "wave speed",
     "frequency",
@@ -5154,7 +5226,10 @@
      "F": 0.5,
      "u": "m",
      "gw": "",
-     "answer": 6
+     "answer": 6,
+     "xF": "0.5",
+     "xL": "6",
+     "xA": "6"
     },
     {
      "band": 0,
@@ -5167,7 +5242,10 @@
      "F": 0.8,
      "u": "m",
      "gw": "",
-     "answer": 3
+     "answer": 3,
+     "xF": "0.8",
+     "xL": "3",
+     "xA": "3"
     },
     {
      "band": 0,
@@ -5180,7 +5258,10 @@
      "F": 80,
      "u": "m",
      "gw": "",
-     "answer": 1.5
+     "answer": 1.5,
+     "xF": "80",
+     "xL": "1.5",
+     "xA": "1.5"
     },
     {
      "band": 0,
@@ -5193,7 +5274,10 @@
      "F": 2.5,
      "u": "m",
      "gw": "",
-     "answer": 0.6
+     "answer": 0.6,
+     "xF": "2.5",
+     "xL": "0.6",
+     "xA": "0.6"
     },
     {
      "band": 0,
@@ -5206,7 +5290,10 @@
      "F": 4.5,
      "u": "m",
      "gw": "",
-     "answer": 0.08
+     "answer": 0.08,
+     "xF": "4.5",
+     "xL": "0.08",
+     "xA": "0.08"
     },
     {
      "band": 0,
@@ -5219,10 +5306,13 @@
      "F": 0.2,
      "u": "m",
      "gw": "",
-     "answer": 25
+     "answer": 25,
+     "xF": "0.2",
+     "xL": "25",
+     "xA": "25"
     }
    ],
-   "feedback": "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. With v in m/s and f in Hz, the wavelength comes out in metres; multiply by 100 for cm.",
+   "feedback": "v = f × λ\n{vs} = {fs} × λ\nλ = {vs} ÷ {fs}\nλ = {xA} m",
    "key_terms": [
     "wavelength",
     "wave speed",
@@ -5268,7 +5358,10 @@
      "F": 8,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 3
+     "answer": 3,
+     "xF": "8",
+     "xL": "0.03",
+     "xA": "3"
     },
     {
      "band": 1,
@@ -5281,7 +5374,10 @@
      "F": 6,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 2.5
+     "answer": 2.5,
+     "xF": "6",
+     "xL": "0.025",
+     "xA": "2.5"
     },
     {
      "band": 1,
@@ -5294,7 +5390,10 @@
      "F": 10,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 3.5
+     "answer": 3.5,
+     "xF": "10",
+     "xL": "0.035",
+     "xA": "3.5"
     },
     {
      "band": 1,
@@ -5307,7 +5406,10 @@
      "F": 4,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 4.5
+     "answer": 4.5,
+     "xF": "4",
+     "xL": "0.045",
+     "xA": "4.5"
     },
     {
      "band": 1,
@@ -5320,7 +5422,10 @@
      "F": 8,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 2
+     "answer": 2,
+     "xF": "8",
+     "xL": "0.02",
+     "xA": "2"
     },
     {
      "band": 1,
@@ -5333,10 +5438,13 @@
      "F": 10,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 3.2
+     "answer": 3.2,
+     "xF": "10",
+     "xL": "0.032",
+     "xA": "3.2"
     }
    ],
-   "feedback": "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. With v in m/s and f in Hz, the wavelength comes out in metres; multiply by 100 for cm.",
+   "feedback": "With v in m/s and f in Hz, the wavelength comes out in metres; multiply by 100 for cm.\nv = f × λ\n{vs} = {fs} × λ\nλ = {vs} ÷ {fs}\nλ = {xL} m\nλ = {xL} × 100\nλ = {xA} cm",
    "key_terms": [
     "wavelength",
     "wave speed",
@@ -5382,7 +5490,10 @@
      "F": 1500.0,
      "u": "m",
      "gw": "",
-     "answer": 0.2
+     "answer": 0.2,
+     "xF": "1500",
+     "xL": "0.2",
+     "xA": "0.2"
     },
     {
      "band": 2,
@@ -5395,7 +5506,10 @@
      "F": 800.0,
      "u": "m",
      "gw": "",
-     "answer": 0.3
+     "answer": 0.3,
+     "xF": "800",
+     "xL": "0.3",
+     "xA": "0.3"
     },
     {
      "band": 2,
@@ -5408,7 +5522,10 @@
      "F": 2500.0,
      "u": "m",
      "gw": "",
-     "answer": 0.18
+     "answer": 0.18,
+     "xF": "2500",
+     "xL": "0.18",
+     "xA": "0.18"
     },
     {
      "band": 2,
@@ -5421,7 +5538,10 @@
      "F": 1200.0,
      "u": "m",
      "gw": "",
-     "answer": 0.15
+     "answer": 0.15,
+     "xF": "1200",
+     "xL": "0.15",
+     "xA": "0.15"
     },
     {
      "band": 2,
@@ -5434,7 +5554,10 @@
      "F": 2000,
      "u": "m",
      "gw": "",
-     "answer": 0.28
+     "answer": 0.28,
+     "xF": "2000",
+     "xL": "0.28",
+     "xA": "0.28"
     },
     {
      "band": 2,
@@ -5447,10 +5570,13 @@
      "F": 900.0,
      "u": "m",
      "gw": "",
-     "answer": 0.4
+     "answer": 0.4,
+     "xF": "900",
+     "xL": "0.4",
+     "xA": "0.4"
     }
    ],
-   "feedback": "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. With v in m/s and f in Hz, the wavelength comes out in metres; multiply by 100 for cm.",
+   "feedback": "Change kHz to Hz first: 1 kHz is 1000 Hz.\nf = {fs} × 1000\nf = {xF} Hz\nv = f × λ\n{vs} = {xF} × λ\nλ = {vs} ÷ {xF}\nλ = {xA} m",
    "key_terms": [
     "wavelength",
     "wave speed",
@@ -5496,7 +5622,10 @@
      "Lm": 4.0,
      "u": "Hz",
      "gw": "",
-     "answer": 0.5
+     "answer": 0.5,
+     "xL": "4",
+     "xF": "0.5",
+     "xA": "0.5"
     },
     {
      "band": 0,
@@ -5509,7 +5638,10 @@
      "Lm": 1.5,
      "u": "Hz",
      "gw": "",
-     "answer": 4
+     "answer": 4,
+     "xL": "1.5",
+     "xF": "4",
+     "xA": "4"
     },
     {
      "band": 0,
@@ -5522,7 +5654,10 @@
      "Lm": 0.4,
      "u": "Hz",
      "gw": "",
-     "answer": 3
+     "answer": 3,
+     "xL": "0.4",
+     "xF": "3",
+     "xA": "3"
     },
     {
      "band": 0,
@@ -5535,7 +5670,10 @@
      "Lm": 1.5,
      "u": "Hz",
      "gw": "",
-     "answer": 60
+     "answer": 60,
+     "xL": "1.5",
+     "xF": "60",
+     "xA": "60"
     },
     {
      "band": 0,
@@ -5548,7 +5686,10 @@
      "Lm": 6.0,
      "u": "Hz",
      "gw": "",
-     "answer": 0.25
+     "answer": 0.25,
+     "xL": "6",
+     "xF": "0.25",
+     "xA": "0.25"
     },
     {
      "band": 0,
@@ -5561,10 +5702,13 @@
      "Lm": 0.5,
      "u": "Hz",
      "gw": "",
-     "answer": 1.6
+     "answer": 1.6,
+     "xL": "0.5",
+     "xF": "1.6",
+     "xA": "1.6"
     }
    ],
-   "feedback": "Change cm to m first (÷ 100). Then substitute into v = f × λ and divide the speed by the wavelength. With v in m/s and λ in metres, the frequency comes out in Hz; divide by 1000 for kHz.",
+   "feedback": "v = f × λ\n{vs} = f × {ls}\nf = {vs} ÷ {ls}\nf = {xA} Hz",
    "key_terms": [
     "frequency",
     "wave speed",
@@ -5610,7 +5754,10 @@
      "Lm": 0.02,
      "u": "Hz",
      "gw": "",
-     "answer": 15
+     "answer": 15,
+     "xL": "0.02",
+     "xF": "15",
+     "xA": "15"
     },
     {
      "band": 1,
@@ -5623,7 +5770,10 @@
      "Lm": 0.015,
      "u": "Hz",
      "gw": "",
-     "answer": 8
+     "answer": 8,
+     "xL": "0.015",
+     "xF": "8",
+     "xA": "8"
     },
     {
      "band": 1,
@@ -5636,7 +5786,10 @@
      "Lm": 0.03,
      "u": "Hz",
      "gw": "",
-     "answer": 12
+     "answer": 12,
+     "xL": "0.03",
+     "xF": "12",
+     "xA": "12"
     },
     {
      "band": 1,
@@ -5649,7 +5802,10 @@
      "Lm": 0.05,
      "u": "Hz",
      "gw": "",
-     "answer": 5
+     "answer": 5,
+     "xL": "0.05",
+     "xF": "5",
+     "xA": "5"
     },
     {
      "band": 1,
@@ -5662,7 +5818,10 @@
      "Lm": 0.03,
      "u": "Hz",
      "gw": "",
-     "answer": 7
+     "answer": 7,
+     "xL": "0.03",
+     "xF": "7",
+     "xA": "7"
     },
     {
      "band": 1,
@@ -5675,10 +5834,13 @@
      "Lm": 0.03,
      "u": "Hz",
      "gw": "",
-     "answer": 9
+     "answer": 9,
+     "xL": "0.03",
+     "xF": "9",
+     "xA": "9"
     }
    ],
-   "feedback": "Change cm to m first (÷ 100). Then substitute into v = f × λ and divide the speed by the wavelength. With v in m/s and λ in metres, the frequency comes out in Hz; divide by 1000 for kHz.",
+   "feedback": "Change cm to m first: divide by 100.\nλ = {ls} ÷ 100\nλ = {xL} m\nv = f × λ\n{vs} = f × {xL}\nf = {vs} ÷ {xL}\nf = {xA} Hz",
    "key_terms": [
     "frequency",
     "wave speed",
@@ -5724,7 +5886,10 @@
      "Lm": 0.25,
      "u": "kHz",
      "gw": " Give your answer in kHz.",
-     "answer": 1.2
+     "answer": 1.2,
+     "xL": "0.25",
+     "xF": "1200",
+     "xA": "1.2"
     },
     {
      "band": 2,
@@ -5737,7 +5902,10 @@
      "Lm": 0.4,
      "u": "kHz",
      "gw": " Give your answer in kHz.",
-     "answer": 0.6
+     "answer": 0.6,
+     "xL": "0.4",
+     "xF": "600",
+     "xA": "0.6"
     },
     {
      "band": 2,
@@ -5750,7 +5918,10 @@
      "Lm": 0.15,
      "u": "kHz",
      "gw": " Give your answer in kHz.",
-     "answer": 3
+     "answer": 3,
+     "xL": "0.15",
+     "xF": "3000",
+     "xA": "3"
     },
     {
      "band": 2,
@@ -5763,7 +5934,10 @@
      "Lm": 0.08,
      "u": "kHz",
      "gw": " Give your answer in kHz.",
-     "answer": 2.5
+     "answer": 2.5,
+     "xL": "0.08",
+     "xF": "2500",
+     "xA": "2.5"
     },
     {
      "band": 2,
@@ -5776,7 +5950,10 @@
      "Lm": 0.64,
      "u": "kHz",
      "gw": " Give your answer in kHz.",
-     "answer": 0.75
+     "answer": 0.75,
+     "xL": "0.64",
+     "xF": "750",
+     "xA": "0.75"
     },
     {
      "band": 2,
@@ -5789,10 +5966,13 @@
      "Lm": 0.2,
      "u": "kHz",
      "gw": " Give your answer in kHz.",
-     "answer": 1.8
+     "answer": 1.8,
+     "xL": "0.2",
+     "xF": "1800",
+     "xA": "1.8"
     }
    ],
-   "feedback": "Change cm to m first (÷ 100). Then substitute into v = f × λ and divide the speed by the wavelength. With v in m/s and λ in metres, the frequency comes out in Hz; divide by 1000 for kHz.",
+   "feedback": "Change cm to m first (÷ 100). The frequency comes out in Hz; divide by 1000 for kHz.\nλ = {ls} ÷ 100\nλ = {xL} m\nv = f × λ\n{vs} = f × {xL}\nf = {vs} ÷ {xL}\nf = {xF} Hz\nf = {xF} ÷ 1000\nf = {xA} kHz",
    "key_terms": [
     "frequency",
     "wave speed",
@@ -6198,7 +6378,9 @@
      "ts": "0.5",
      "tu": "s",
      "T": 0.5,
-     "answer": 2
+     "answer": 2,
+     "xT": "0.5",
+     "xA": "2"
     },
     {
      "band": 0,
@@ -6206,7 +6388,9 @@
      "ts": "0.25",
      "tu": "s",
      "T": 0.25,
-     "answer": 4
+     "answer": 4,
+     "xT": "0.25",
+     "xA": "4"
     },
     {
      "band": 0,
@@ -6214,7 +6398,9 @@
      "ts": "2",
      "tu": "s",
      "T": 2,
-     "answer": 0.5
+     "answer": 0.5,
+     "xT": "2",
+     "xA": "0.5"
     },
     {
      "band": 0,
@@ -6222,7 +6408,9 @@
      "ts": "4",
      "tu": "s",
      "T": 4,
-     "answer": 0.25
+     "answer": 0.25,
+     "xT": "4",
+     "xA": "0.25"
     },
     {
      "band": 0,
@@ -6230,7 +6418,9 @@
      "ts": "0.2",
      "tu": "s",
      "T": 0.2,
-     "answer": 5
+     "answer": 5,
+     "xT": "0.2",
+     "xA": "5"
     },
     {
      "band": 0,
@@ -6238,10 +6428,12 @@
      "ts": "2.5",
      "tu": "s",
      "T": 2.5,
-     "answer": 0.4
+     "answer": 0.4,
+     "xT": "2.5",
+     "xA": "0.4"
     }
    ],
-   "feedback": "f = 1 ÷ T, with T in seconds for f in Hz. 1 ms is 0.001 s and 1 µs is 0.000 001 s.",
+   "feedback": "f = 1 ÷ T\nf = 1 ÷ {ts}\nf = {xA} Hz",
    "key_terms": [
     "frequency",
     "time period"
@@ -6279,7 +6471,9 @@
      "ts": "5",
      "tu": "ms",
      "T": 0.005,
-     "answer": 200
+     "answer": 200,
+     "xT": "0.005",
+     "xA": "200"
     },
     {
      "band": 1,
@@ -6287,7 +6481,9 @@
      "ts": "2",
      "tu": "ms",
      "T": 0.002,
-     "answer": 500
+     "answer": 500,
+     "xT": "0.002",
+     "xA": "500"
     },
     {
      "band": 1,
@@ -6295,7 +6491,9 @@
      "ts": "20",
      "tu": "ms",
      "T": 0.02,
-     "answer": 50
+     "answer": 50,
+     "xT": "0.02",
+     "xA": "50"
     },
     {
      "band": 1,
@@ -6303,7 +6501,9 @@
      "ts": "2.5",
      "tu": "ms",
      "T": 0.0025,
-     "answer": 400
+     "answer": 400,
+     "xT": "0.0025",
+     "xA": "400"
     },
     {
      "band": 1,
@@ -6311,7 +6511,9 @@
      "ts": "0.5",
      "tu": "ms",
      "T": 0.0005,
-     "answer": 2000
+     "answer": 2000,
+     "xT": "5 × 10⁻⁴",
+     "xA": "2000"
     },
     {
      "band": 1,
@@ -6319,10 +6521,12 @@
      "ts": "40",
      "tu": "ms",
      "T": 0.04,
-     "answer": 25
+     "answer": 25,
+     "xT": "0.04",
+     "xA": "25"
     }
    ],
-   "feedback": "f = 1 ÷ T, with T in seconds for f in Hz. 1 ms is 0.001 s and 1 µs is 0.000 001 s.",
+   "feedback": "For f in Hz, T must be in seconds: 1 ms is 0.001 s, so divide by 1000.\nT = {ts} ÷ 1000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ {xT}\nf = {xA} Hz",
    "key_terms": [
     "frequency",
     "time period"
@@ -6360,7 +6564,9 @@
      "ts": "25",
      "tu": "µs",
      "T": 2.4999999999999998e-05,
-     "answer": 40000
+     "answer": 40000,
+     "xT": "2.5 × 10⁻⁵",
+     "xA": "40 000"
     },
     {
      "band": 2,
@@ -6368,7 +6574,9 @@
      "ts": "50",
      "tu": "µs",
      "T": 4.9999999999999996e-05,
-     "answer": 20000
+     "answer": 20000,
+     "xT": "5 × 10⁻⁵",
+     "xA": "20 000"
     },
     {
      "band": 2,
@@ -6376,7 +6584,9 @@
      "ts": "4",
      "tu": "µs",
      "T": 4e-06,
-     "answer": 250000
+     "answer": 250000,
+     "xT": "4 × 10⁻⁶",
+     "xA": "250 000"
     },
     {
      "band": 2,
@@ -6384,7 +6594,9 @@
      "ts": "200",
      "tu": "µs",
      "T": 0.00019999999999999998,
-     "answer": 5000
+     "answer": 5000,
+     "xT": "2 × 10⁻⁴",
+     "xA": "5000"
     },
     {
      "band": 2,
@@ -6392,7 +6604,9 @@
      "ts": "100",
      "tu": "µs",
      "T": 9.999999999999999e-05,
-     "answer": 10000
+     "answer": 10000,
+     "xT": "1 × 10⁻⁴",
+     "xA": "10 000"
     },
     {
      "band": 2,
@@ -6400,10 +6614,12 @@
      "ts": "2.5",
      "tu": "µs",
      "T": 2.4999999999999998e-06,
-     "answer": 400000
+     "answer": 400000,
+     "xT": "2.5 × 10⁻⁶",
+     "xA": "400 000"
     }
    ],
-   "feedback": "f = 1 ÷ T, with T in seconds for f in Hz. 1 ms is 0.001 s and 1 µs is 0.000 001 s.",
+   "feedback": "For f in Hz, T must be in seconds: 1 µs is 0.000 001 s, so divide by 1 000 000.\nT = {ts} ÷ 1 000 000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ ({xT})\nf = {xA} Hz",
    "key_terms": [
     "frequency",
     "time period"
@@ -6443,7 +6659,10 @@
      "F": 4,
      "u": "s",
      "gw": "",
-     "answer": 0.25
+     "answer": 0.25,
+     "xF": "4",
+     "xT": "0.25",
+     "xA": "0.25"
     },
     {
      "band": 0,
@@ -6453,7 +6672,10 @@
      "F": 0.5,
      "u": "s",
      "gw": "",
-     "answer": 2
+     "answer": 2,
+     "xF": "0.5",
+     "xT": "2",
+     "xA": "2"
     },
     {
      "band": 0,
@@ -6463,7 +6685,10 @@
      "F": 20,
      "u": "s",
      "gw": "",
-     "answer": 0.05
+     "answer": 0.05,
+     "xF": "20",
+     "xT": "0.05",
+     "xA": "0.05"
     },
     {
      "band": 0,
@@ -6473,7 +6698,10 @@
      "F": 2.5,
      "u": "s",
      "gw": "",
-     "answer": 0.4
+     "answer": 0.4,
+     "xF": "2.5",
+     "xT": "0.4",
+     "xA": "0.4"
     },
     {
      "band": 0,
@@ -6483,7 +6711,10 @@
      "F": 0.2,
      "u": "s",
      "gw": "",
-     "answer": 5
+     "answer": 5,
+     "xF": "0.2",
+     "xT": "5",
+     "xA": "5"
     },
     {
      "band": 0,
@@ -6493,10 +6724,13 @@
      "F": 0.4,
      "u": "s",
      "gw": "",
-     "answer": 2.5
+     "answer": 2.5,
+     "xF": "0.4",
+     "xT": "2.5",
+     "xA": "2.5"
     }
    ],
-   "feedback": "Change kHz to Hz first (× 1000). Then put the frequency into f = 1 ÷ T and rearrange to find T, in seconds; multiply by 1000 for ms.",
+   "feedback": "f = 1 ÷ T\n{fs} = 1 ÷ T\nT = 1 ÷ {fs}\nT = {xA} s",
    "key_terms": [
     "time period",
     "frequency",
@@ -6538,7 +6772,10 @@
      "F": 200,
      "u": "ms",
      "gw": " Give your answer in ms.",
-     "answer": 5
+     "answer": 5,
+     "xF": "200",
+     "xT": "0.005",
+     "xA": "5"
     },
     {
      "band": 1,
@@ -6548,7 +6785,10 @@
      "F": 50,
      "u": "ms",
      "gw": " Give your answer in ms.",
-     "answer": 20
+     "answer": 20,
+     "xF": "50",
+     "xT": "0.02",
+     "xA": "20"
     },
     {
      "band": 1,
@@ -6558,7 +6798,10 @@
      "F": 400,
      "u": "ms",
      "gw": " Give your answer in ms.",
-     "answer": 2.5
+     "answer": 2.5,
+     "xF": "400",
+     "xT": "0.0025",
+     "xA": "2.5"
     },
     {
      "band": 1,
@@ -6568,7 +6811,10 @@
      "F": 250,
      "u": "ms",
      "gw": " Give your answer in ms.",
-     "answer": 4
+     "answer": 4,
+     "xF": "250",
+     "xT": "0.004",
+     "xA": "4"
     },
     {
      "band": 1,
@@ -6578,7 +6824,10 @@
      "F": 125,
      "u": "ms",
      "gw": " Give your answer in ms.",
-     "answer": 8
+     "answer": 8,
+     "xF": "125",
+     "xT": "0.008",
+     "xA": "8"
     },
     {
      "band": 1,
@@ -6588,10 +6837,13 @@
      "F": 1000,
      "u": "ms",
      "gw": " Give your answer in ms.",
-     "answer": 1
+     "answer": 1,
+     "xF": "1000",
+     "xT": "0.001",
+     "xA": "1"
     }
    ],
-   "feedback": "Change kHz to Hz first (× 1000). Then put the frequency into f = 1 ÷ T and rearrange to find T, in seconds; multiply by 1000 for ms.",
+   "feedback": "The time period comes out in seconds; multiply by 1000 for ms.\nf = 1 ÷ T\n{fs} = 1 ÷ T\nT = 1 ÷ {fs}\nT = {xT} s\nT = {xT} × 1000\nT = {xA} ms",
    "key_terms": [
     "time period",
     "frequency",
@@ -6633,7 +6885,10 @@
      "F": 2500.0,
      "u": "s",
      "gw": "",
-     "answer": 0.0004
+     "answer": 0.0004,
+     "xF": "2500",
+     "xT": "4 × 10⁻⁴",
+     "xA": "4 × 10⁻⁴"
     },
     {
      "band": 2,
@@ -6643,7 +6898,10 @@
      "F": 4000,
      "u": "s",
      "gw": "",
-     "answer": 0.00025
+     "answer": 0.00025,
+     "xF": "4000",
+     "xT": "2.5 × 10⁻⁴",
+     "xA": "2.5 × 10⁻⁴"
     },
     {
      "band": 2,
@@ -6653,7 +6911,10 @@
      "F": 500.0,
      "u": "s",
      "gw": "",
-     "answer": 0.002
+     "answer": 0.002,
+     "xF": "500",
+     "xT": "0.002",
+     "xA": "0.002"
     },
     {
      "band": 2,
@@ -6663,7 +6924,10 @@
      "F": 20000,
      "u": "s",
      "gw": "",
-     "answer": 5e-05
+     "answer": 5e-05,
+     "xF": "20 000",
+     "xT": "5 × 10⁻⁵",
+     "xA": "5 × 10⁻⁵"
     },
     {
      "band": 2,
@@ -6673,7 +6937,10 @@
      "F": 10000,
      "u": "s",
      "gw": "",
-     "answer": 0.0001
+     "answer": 0.0001,
+     "xF": "10 000",
+     "xT": "1 × 10⁻⁴",
+     "xA": "1 × 10⁻⁴"
     },
     {
      "band": 2,
@@ -6683,10 +6950,13 @@
      "F": 1250.0,
      "u": "s",
      "gw": "",
-     "answer": 0.0008
+     "answer": 0.0008,
+     "xF": "1250",
+     "xT": "8 × 10⁻⁴",
+     "xA": "8 × 10⁻⁴"
     }
    ],
-   "feedback": "Change kHz to Hz first (× 1000). Then put the frequency into f = 1 ÷ T and rearrange to find T, in seconds; multiply by 1000 for ms.",
+   "feedback": "Change kHz to Hz first: 1 kHz is 1000 Hz.\nf = {fs} × 1000\nf = {xF} Hz\nf = 1 ÷ T\n{xF} = 1 ÷ T\nT = 1 ÷ {xF}\nT = {xA} s",
    "key_terms": [
     "time period",
     "frequency",
@@ -6723,35 +6993,41 @@
     {
      "n": 10,
      "t": 25,
-     "answer": 2.5
+     "answer": 2.5,
+     "xA": "2.5"
     },
     {
      "n": 20,
      "t": 8,
-     "answer": 0.4
+     "answer": 0.4,
+     "xA": "0.4"
     },
     {
      "n": 24,
      "t": 6,
-     "answer": 0.25
+     "answer": 0.25,
+     "xA": "0.25"
     },
     {
      "n": 30,
      "t": 45,
-     "answer": 1.5
+     "answer": 1.5,
+     "xA": "1.5"
     },
     {
      "n": 9,
      "t": 27,
-     "answer": 3
+     "answer": 3,
+     "xA": "3"
     },
     {
      "n": 25,
      "t": 20,
-     "answer": 0.8
+     "answer": 0.8,
+     "xA": "0.8"
     }
    ],
-   "feedback": "Each bob is one complete wave, so the time period is the total time ÷ the number of waves. Number of waves ÷ time gives the frequency instead; f = 1 ÷ T.",
+   "feedback": "Each bob is one complete wave, so the time period is the total time ÷ the number of waves. Number of waves ÷ time gives the frequency instead.\ntime period = {t} ÷ {n}\ntime period = {xA} s",
    "key_terms": [
     "time period",
     "frequency"
@@ -6892,7 +7168,8 @@
      "x47": 1.175,
      "y47": 1.8087,
      "x48": 1.2,
-     "y48": 2.0
+     "y48": 2.0,
+     "xA": "2.5"
     },
     {
      "who": "A cork floats on ripples in a tank.",
@@ -7002,7 +7279,8 @@
      "x47": 2.35,
      "y47": 2.6173,
      "x48": 2.4,
-     "y48": 3.0
+     "y48": 3.0,
+     "xA": "1.25"
     },
     {
      "who": "A cork floats on ripples in a tank.",
@@ -7112,7 +7390,8 @@
      "x47": 0.5875,
      "y47": 1.3469,
      "x48": 0.6,
-     "y48": 1.5
+     "y48": 1.5,
+     "xA": "5"
     },
     {
      "who": "A buoy floats on the sea.",
@@ -7222,7 +7501,8 @@
      "x47": 5.875,
      "y47": 1.8087,
      "x48": 6.0,
-     "y48": 2.0
+     "y48": 2.0,
+     "xA": "0.5"
     },
     {
      "who": "A buoy floats on the sea.",
@@ -7332,7 +7612,8 @@
      "x47": 11.75,
      "y47": 2.6173,
      "x48": 12.0,
-     "y48": 3.0
+     "y48": 3.0,
+     "xA": "0.25"
     },
     {
      "who": "A buoy floats on the sea.",
@@ -7442,10 +7723,11 @@
      "x47": 4.7,
      "y47": 1.7704,
      "x48": 4.8,
-     "y48": 2.0
+     "y48": 2.0,
+     "xA": "0.625"
     }
    ],
-   "feedback": "Read the time period from crest to next crest (or across several waves and divide), then f = 1 ÷ T. Reading the time of one crest on its own does not give the period.",
+   "feedback": "Read the time period from crest to next crest (or across several waves and divide): here one complete wave takes {T} s. Reading the time of one crest on its own does not give the period.\nf = 1 ÷ T\nf = 1 ÷ {T}\nf = {xA} Hz",
    "key_terms": [
     "frequency",
     "time period"
@@ -7934,7 +8216,10 @@
      "F": 500000,
      "u": "m",
      "gw": "",
-     "answer": 600
+     "answer": 600,
+     "xF": "500 000",
+     "xL": "600",
+     "xA": "600"
     },
     {
      "band": 0,
@@ -7945,7 +8230,10 @@
      "F": 200000,
      "u": "m",
      "gw": "",
-     "answer": 1500
+     "answer": 1500,
+     "xF": "200 000",
+     "xL": "1500",
+     "xA": "1500"
     },
     {
      "band": 0,
@@ -7956,7 +8244,10 @@
      "F": 600000,
      "u": "m",
      "gw": "",
-     "answer": 500
+     "answer": 500,
+     "xF": "600 000",
+     "xL": "500",
+     "xA": "500"
     },
     {
      "band": 0,
@@ -7967,7 +8258,10 @@
      "F": 1500000,
      "u": "m",
      "gw": "",
-     "answer": 200
+     "answer": 200,
+     "xF": "1.5 × 10⁶",
+     "xL": "200",
+     "xA": "200"
     },
     {
      "band": 0,
@@ -7978,7 +8272,10 @@
      "F": 300000,
      "u": "m",
      "gw": "",
-     "answer": 1000
+     "answer": 1000,
+     "xF": "300 000",
+     "xL": "1000",
+     "xA": "1000"
     },
     {
      "band": 0,
@@ -7989,10 +8286,13 @@
      "F": 250000,
      "u": "m",
      "gw": "",
-     "answer": 1200
+     "answer": 1200,
+     "xF": "250 000",
+     "xL": "1200",
+     "xA": "1200"
     }
    ],
-   "feedback": "Change the frequency to Hz first: 1 MHz is 1 000 000 Hz and 1 GHz is 1 000 000 000 Hz. Then substitute into v = f × λ, with a speed of 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
+   "feedback": "Every electromagnetic wave travels at 3.0 × 10⁸ m/s.\nv = f × λ\n3.0 × 10⁸ = {fs} × λ\nλ = 3.0 × 10⁸ ÷ {fs}\nλ = {xA} m",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8036,7 +8336,10 @@
      "F": 100000000.0,
      "u": "m",
      "gw": "",
-     "answer": 3
+     "answer": 3,
+     "xF": "1 × 10⁸",
+     "xL": "3",
+     "xA": "3"
     },
     {
      "band": 1,
@@ -8047,7 +8350,10 @@
      "F": 120000000.0,
      "u": "m",
      "gw": "",
-     "answer": 2.5
+     "answer": 2.5,
+     "xF": "1.2 × 10⁸",
+     "xL": "2.5",
+     "xA": "2.5"
     },
     {
      "band": 1,
@@ -8058,7 +8364,10 @@
      "F": 75000000.0,
      "u": "m",
      "gw": "",
-     "answer": 4
+     "answer": 4,
+     "xF": "7.5 × 10⁷",
+     "xL": "4",
+     "xA": "4"
     },
     {
      "band": 1,
@@ -8069,7 +8378,10 @@
      "F": 60000000.0,
      "u": "m",
      "gw": "",
-     "answer": 5
+     "answer": 5,
+     "xF": "6 × 10⁷",
+     "xL": "5",
+     "xA": "5"
     },
     {
      "band": 1,
@@ -8080,7 +8392,10 @@
      "F": 150000000.0,
      "u": "m",
      "gw": "",
-     "answer": 2
+     "answer": 2,
+     "xF": "1.5 × 10⁸",
+     "xL": "2",
+     "xA": "2"
     },
     {
      "band": 1,
@@ -8091,10 +8406,13 @@
      "F": 50000000.0,
      "u": "m",
      "gw": "",
-     "answer": 6
+     "answer": 6,
+     "xF": "5 × 10⁷",
+     "xL": "6",
+     "xA": "6"
     }
    ],
-   "feedback": "Change the frequency to Hz first: 1 MHz is 1 000 000 Hz and 1 GHz is 1 000 000 000 Hz. Then substitute into v = f × λ, with a speed of 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
+   "feedback": "Change the frequency to Hz first: 1 MHz is 1 000 000 Hz.\nf = {fs} × 1 000 000\nf = {xF} Hz\nv = f × λ\n3.0 × 10⁸ = {xF} × λ\nλ = 3.0 × 10⁸ ÷ ({xF})\nλ = {xA} m",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8138,7 +8456,10 @@
      "F": 2500000000.0,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 12
+     "answer": 12,
+     "xF": "2.5 × 10⁹",
+     "xL": "0.12",
+     "xA": "12"
     },
     {
      "band": 2,
@@ -8149,7 +8470,10 @@
      "F": 10000000000.0,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 3
+     "answer": 3,
+     "xF": "1 × 10¹⁰",
+     "xL": "0.03",
+     "xA": "3"
     },
     {
      "band": 2,
@@ -8160,7 +8484,10 @@
      "F": 6000000000.0,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 5
+     "answer": 5,
+     "xF": "6 × 10⁹",
+     "xL": "0.05",
+     "xA": "5"
     },
     {
      "band": 2,
@@ -8171,7 +8498,10 @@
      "F": 1500000000.0,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 20
+     "answer": 20,
+     "xF": "1.5 × 10⁹",
+     "xL": "0.2",
+     "xA": "20"
     },
     {
      "band": 2,
@@ -8182,7 +8512,10 @@
      "F": 12000000000.0,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 2.5
+     "answer": 2.5,
+     "xF": "1.2 × 10¹⁰",
+     "xL": "0.025",
+     "xA": "2.5"
     },
     {
      "band": 2,
@@ -8193,10 +8526,13 @@
      "F": 5000000000.0,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 6
+     "answer": 6,
+     "xF": "5 × 10⁹",
+     "xL": "0.06",
+     "xA": "6"
     }
    ],
-   "feedback": "Change the frequency to Hz first: 1 MHz is 1 000 000 Hz and 1 GHz is 1 000 000 000 Hz. Then substitute into v = f × λ, with a speed of 3.0 × 10⁸ m/s for every electromagnetic wave, and divide 3.0 × 10⁸ by the frequency. The answer is in metres; multiply by 100 for cm.",
+   "feedback": "Change the frequency to Hz first: 1 GHz is 1 000 000 000 Hz. The answer comes out in metres; multiply by 100 for cm.\nf = {fs} × 1 000 000 000\nf = {xF} Hz\nv = f × λ\n3.0 × 10⁸ = {xF} × λ\nλ = 3.0 × 10⁸ ÷ ({xF})\nλ = {xL} m\nλ = {xL} × 100\nλ = {xA} cm",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8241,7 +8577,8 @@
      "answer": 600000000000000,
      "q": "Green light has a wavelength of 5.0 × 10⁻⁷ m. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
+     "xL": "5.0 × 10⁻⁷",
+     "xA": "6 × 10¹⁴"
     },
     {
      "band": 0,
@@ -8253,7 +8590,8 @@
      "answer": 3000000000000000000,
      "q": "X-rays have a wavelength of 1.0 × 10⁻¹⁰ m. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
+     "xL": "1.0 × 10⁻¹⁰",
+     "xA": "3 × 10¹⁸"
     },
     {
      "band": 0,
@@ -8265,7 +8603,8 @@
      "answer": 2000000000000000,
      "q": "Ultraviolet radiation has a wavelength of 1.5 × 10⁻⁷ m. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
+     "xL": "1.5 × 10⁻⁷",
+     "xA": "2 × 10¹⁵"
     },
     {
      "band": 0,
@@ -8277,7 +8616,8 @@
      "answer": 400000000000000,
      "q": "Red light has a wavelength of 7.5 × 10⁻⁷ m. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
+     "xL": "7.5 × 10⁻⁷",
+     "xA": "4 × 10¹⁴"
     },
     {
      "band": 0,
@@ -8289,7 +8629,8 @@
      "answer": 25000000000000,
      "q": "Infrared radiation has a wavelength of 1.2 × 10⁻⁵ m. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
+     "xL": "1.2 × 10⁻⁵",
+     "xA": "2.5 × 10¹³"
     },
     {
      "band": 0,
@@ -8301,10 +8642,11 @@
      "answer": 100000000000000000000,
      "q": "Gamma rays have a wavelength of 3.0 × 10⁻¹² m. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies."
+     "xL": "3.0 × 10⁻¹²",
+     "xA": "1 × 10²⁰"
     }
    ],
-   "feedback": "{fb}",
+   "feedback": "v = f × λ\n3.0 × 10⁸ = f × {xL}\nf = 3.0 × 10⁸ ÷ ({xL})\nf = {xA} Hz\nCheck the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies.",
    "key_terms": [
     "frequency",
     "wavelength",
@@ -8351,7 +8693,8 @@
      "answer": 500000000000000,
      "q": "Orange light has a wavelength of 600 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz."
+     "xL": "6 × 10⁻⁷",
+     "xA": "5 × 10¹⁴"
     },
     {
      "band": 1,
@@ -8363,7 +8706,8 @@
      "answer": 750000000000000,
      "q": "Violet light has a wavelength of 400 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz."
+     "xL": "4 × 10⁻⁷",
+     "xA": "7.5 × 10¹⁴"
     },
     {
      "band": 1,
@@ -8375,7 +8719,8 @@
      "answer": 600000000000000,
      "q": "Green light has a wavelength of 500 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz."
+     "xL": "5 × 10⁻⁷",
+     "xA": "6 × 10¹⁴"
     },
     {
      "band": 1,
@@ -8387,7 +8732,8 @@
      "answer": 400000000000000,
      "q": "Red light has a wavelength of 750 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz."
+     "xL": "7.5 × 10⁻⁷",
+     "xA": "4 × 10¹⁴"
     },
     {
      "band": 1,
@@ -8399,7 +8745,8 @@
      "answer": 1000000000000000,
      "q": "Ultraviolet radiation has a wavelength of 300 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz."
+     "xL": "3 × 10⁻⁷",
+     "xA": "1 × 10¹⁵"
     },
     {
      "band": 1,
@@ -8411,10 +8758,11 @@
      "answer": 1200000000000000,
      "q": "Ultraviolet radiation has a wavelength of 250 nm (1 nm = 10⁻⁹ m). Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the frequency.",
      "u": "Hz",
-     "fb": "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz."
+     "xL": "2.5 × 10⁻⁷",
+     "xA": "1.2 × 10¹⁵"
     }
    ],
-   "feedback": "{fb}",
+   "feedback": "Change nm to m first: 1 nm = 10⁻⁹ m.\nλ = {x} × 10⁻⁹\nλ = {xL} m\nv = f × λ\n3.0 × 10⁸ = f × {xL}\nf = 3.0 × 10⁸ ÷ ({xL})\nf = {xA} Hz\nCheck the power of ten: visible light is about 10¹⁴ Hz.",
    "key_terms": [
     "frequency",
     "wavelength",
@@ -8461,7 +8809,8 @@
      "answer": 600,
      "q": "Orange light has a frequency of 5.0 × 10¹⁴ Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m).",
      "u": "nm",
-     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
+     "xL": "6 × 10⁻⁷",
+     "xA": "600"
     },
     {
      "band": 2,
@@ -8473,7 +8822,8 @@
      "answer": 400,
      "q": "Violet light has a frequency of 7.5 × 10¹⁴ Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m).",
      "u": "nm",
-     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
+     "xL": "4 × 10⁻⁷",
+     "xA": "400"
     },
     {
      "band": 2,
@@ -8485,7 +8835,8 @@
      "answer": 500,
      "q": "Green light has a frequency of 6.0 × 10¹⁴ Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m).",
      "u": "nm",
-     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
+     "xL": "5 × 10⁻⁷",
+     "xA": "500"
     },
     {
      "band": 2,
@@ -8497,7 +8848,8 @@
      "answer": 750,
      "q": "Red light has a frequency of 4.0 × 10¹⁴ Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m).",
      "u": "nm",
-     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
+     "xL": "7.5 × 10⁻⁷",
+     "xA": "750"
     },
     {
      "band": 2,
@@ -8509,7 +8861,8 @@
      "answer": 300,
      "q": "Ultraviolet radiation has a frequency of 1.0 × 10¹⁵ Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m).",
      "u": "nm",
-     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
+     "xL": "3 × 10⁻⁷",
+     "xA": "300"
     },
     {
      "band": 2,
@@ -8521,10 +8874,11 @@
      "answer": 250,
      "q": "Ultraviolet radiation has a frequency of 1.2 × 10¹⁵ Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m).",
      "u": "nm",
-     "fb": "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."
+     "xL": "2.5 × 10⁻⁷",
+     "xA": "250"
     }
    ],
-   "feedback": "{fb}",
+   "feedback": "The wavelength comes out in metres. Then change m to nm: multiply by 10⁹.\nv = f × λ\n3.0 × 10⁸ = {fs} × λ\nλ = 3.0 × 10⁸ ÷ ({fs})\nλ = {xL} m\nλ = {xL} × 10⁹\nλ = {xA} nm\nLight has a wavelength of a few hundred nm.",
    "key_terms": [
     "frequency",
     "wavelength",
@@ -8570,7 +8924,10 @@
      "F": 170,
      "u": "m",
      "gw": "",
-     "answer": 2
+     "answer": 2,
+     "xF": "170",
+     "xL": "2",
+     "xA": "2"
     },
     {
      "band": 0,
@@ -8581,7 +8938,10 @@
      "F": 680,
      "u": "m",
      "gw": "",
-     "answer": 0.5
+     "answer": 0.5,
+     "xF": "680",
+     "xL": "0.5",
+     "xA": "0.5"
     },
     {
      "band": 0,
@@ -8592,7 +8952,10 @@
      "F": 110,
      "u": "m",
      "gw": "",
-     "answer": 3
+     "answer": 3,
+     "xF": "110",
+     "xL": "3",
+     "xA": "3"
     },
     {
      "band": 0,
@@ -8603,7 +8966,10 @@
      "F": 85,
      "u": "m",
      "gw": "",
-     "answer": 4
+     "answer": 4,
+     "xF": "85",
+     "xL": "4",
+     "xA": "4"
     },
     {
      "band": 0,
@@ -8614,7 +8980,10 @@
      "F": 1320,
      "u": "m",
      "gw": "",
-     "answer": 0.25
+     "answer": 0.25,
+     "xF": "1320",
+     "xL": "0.25",
+     "xA": "0.25"
     },
     {
      "band": 0,
@@ -8625,10 +8994,13 @@
      "F": 500,
      "u": "m",
      "gw": "",
-     "answer": 0.68
+     "answer": 0.68,
+     "xF": "500",
+     "xL": "0.68",
+     "xA": "0.68"
     }
    ],
-   "feedback": "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. The answer is in metres (× 100 for cm).",
+   "feedback": "v = f × λ\n{v} = {fs} × λ\nλ = {v} ÷ {fs}\nλ = {xA} m",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8672,7 +9044,10 @@
      "F": 1700.0,
      "u": "m",
      "gw": "",
-     "answer": 0.2
+     "answer": 0.2,
+     "xF": "1700",
+     "xL": "0.2",
+     "xA": "0.2"
     },
     {
      "band": 1,
@@ -8683,7 +9058,10 @@
      "F": 3300.0,
      "u": "m",
      "gw": "",
-     "answer": 0.1
+     "answer": 0.1,
+     "xF": "3300",
+     "xL": "0.1",
+     "xA": "0.1"
     },
     {
      "band": 1,
@@ -8694,7 +9072,10 @@
      "F": 2000,
      "u": "m",
      "gw": "",
-     "answer": 0.17
+     "answer": 0.17,
+     "xF": "2000",
+     "xL": "0.17",
+     "xA": "0.17"
     },
     {
      "band": 1,
@@ -8705,7 +9086,10 @@
      "F": 1500.0,
      "u": "m",
      "gw": "",
-     "answer": 0.22
+     "answer": 0.22,
+     "xF": "1500",
+     "xL": "0.22",
+     "xA": "0.22"
     },
     {
      "band": 1,
@@ -8716,7 +9100,10 @@
      "F": 3400.0,
      "u": "m",
      "gw": "",
-     "answer": 0.1
+     "answer": 0.1,
+     "xF": "3400",
+     "xL": "0.1",
+     "xA": "0.1"
     },
     {
      "band": 1,
@@ -8727,10 +9114,13 @@
      "F": 2200.0,
      "u": "m",
      "gw": "",
-     "answer": 0.15
+     "answer": 0.15,
+     "xF": "2200",
+     "xL": "0.15",
+     "xA": "0.15"
     }
    ],
-   "feedback": "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. The answer is in metres (× 100 for cm).",
+   "feedback": "Change kHz to Hz first: 1 kHz is 1000 Hz.\nf = {fs} × 1000\nf = {xF} Hz\nv = f × λ\n{v} = {xF} × λ\nλ = {v} ÷ {xF}\nλ = {xA} m",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8774,7 +9164,10 @@
      "F": 8500.0,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 4
+     "answer": 4,
+     "xF": "8500",
+     "xL": "0.04",
+     "xA": "4"
     },
     {
      "band": 2,
@@ -8785,7 +9178,10 @@
      "F": 5500.0,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 6
+     "answer": 6,
+     "xF": "5500",
+     "xL": "0.06",
+     "xA": "6"
     },
     {
      "band": 2,
@@ -8796,7 +9192,10 @@
      "F": 6800.0,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 5
+     "answer": 5,
+     "xF": "6800",
+     "xL": "0.05",
+     "xA": "5"
     },
     {
      "band": 2,
@@ -8807,7 +9206,10 @@
      "F": 11000,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 3
+     "answer": 3,
+     "xF": "11 000",
+     "xL": "0.03",
+     "xA": "3"
     },
     {
      "band": 2,
@@ -8818,7 +9220,10 @@
      "F": 17000,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 2
+     "answer": 2,
+     "xF": "17 000",
+     "xL": "0.02",
+     "xA": "2"
     },
     {
      "band": 2,
@@ -8829,10 +9234,13 @@
      "F": 2750.0,
      "u": "cm",
      "gw": " Give your answer in cm.",
-     "answer": 12
+     "answer": 12,
+     "xF": "2750",
+     "xL": "0.12",
+     "xA": "12"
     }
    ],
-   "feedback": "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. The answer is in metres (× 100 for cm).",
+   "feedback": "Change kHz to Hz first (× 1000). The answer comes out in metres; multiply by 100 for cm.\nf = {fs} × 1000\nf = {xF} Hz\nv = f × λ\n{v} = {xF} × λ\nλ = {v} ÷ {xF}\nλ = {xL} m\nλ = {xL} × 100\nλ = {xA} cm",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -8875,7 +9283,10 @@
      "d": 0,
      "u": "m",
      "answer": 255,
-     "q": "A student stands in front of a cliff and claps once. The echo returns 1.5 s later. The speed of sound in air is 340 m/s. How far is the student from the cliff?"
+     "q": "A student stands in front of a cliff and claps once. The echo returns 1.5 s later. The speed of sound in air is 340 m/s. How far is the student from the cliff?",
+     "xT": "0.0015",
+     "xD": "510",
+     "xA": "255"
     },
     {
      "band": 0,
@@ -8885,7 +9296,10 @@
      "d": 0,
      "u": "m",
      "answer": 132,
-     "q": "A student stands in front of a cliff and claps once. The echo returns 0.8 s later. The speed of sound in air is 330 m/s. How far is the student from the cliff?"
+     "q": "A student stands in front of a cliff and claps once. The echo returns 0.8 s later. The speed of sound in air is 330 m/s. How far is the student from the cliff?",
+     "xT": "8 × 10⁻⁴",
+     "xD": "264",
+     "xA": "132"
     },
     {
      "band": 0,
@@ -8895,7 +9309,10 @@
      "d": 0,
      "u": "m",
      "answer": 340,
-     "q": "A student stands in front of a cliff and claps once. The echo returns 2 s later. The speed of sound in air is 340 m/s. How far is the student from the cliff?"
+     "q": "A student stands in front of a cliff and claps once. The echo returns 2 s later. The speed of sound in air is 340 m/s. How far is the student from the cliff?",
+     "xT": "0.002",
+     "xD": "680",
+     "xA": "340"
     },
     {
      "band": 0,
@@ -8905,7 +9322,10 @@
      "d": 0,
      "u": "m",
      "answer": 198,
-     "q": "A student stands in front of a cliff and claps once. The echo returns 1.2 s later. The speed of sound in air is 330 m/s. How far is the student from the cliff?"
+     "q": "A student stands in front of a cliff and claps once. The echo returns 1.2 s later. The speed of sound in air is 330 m/s. How far is the student from the cliff?",
+     "xT": "0.0012",
+     "xD": "396",
+     "xA": "198"
     },
     {
      "band": 0,
@@ -8915,7 +9335,10 @@
      "d": 0,
      "u": "m",
      "answer": 85,
-     "q": "A student stands in front of a cliff and claps once. The echo returns 0.5 s later. The speed of sound in air is 340 m/s. How far is the student from the cliff?"
+     "q": "A student stands in front of a cliff and claps once. The echo returns 0.5 s later. The speed of sound in air is 340 m/s. How far is the student from the cliff?",
+     "xT": "5 × 10⁻⁴",
+     "xD": "170",
+     "xA": "85"
     },
     {
      "band": 0,
@@ -8925,10 +9348,13 @@
      "d": 0,
      "u": "m",
      "answer": 495,
-     "q": "A student stands in front of a cliff and claps once. The echo returns 3 s later. The speed of sound in air is 330 m/s. How far is the student from the cliff?"
+     "q": "A student stands in front of a cliff and claps once. The echo returns 3 s later. The speed of sound in air is 330 m/s. How far is the student from the cliff?",
+     "xT": "0.003",
+     "xD": "990",
+     "xA": "495"
     }
    ],
-   "feedback": "An echo travels to the surface and back, so the sound covers twice the distance to it. Change ms to s first. Then speed = distance ÷ time: substitute the speed and the time (or the doubled distance), and rearrange.",
+   "feedback": "An echo travels to the cliff and back, so the sound covers twice the distance to it.\nspeed = distance ÷ time\n{v} = distance ÷ {ts}\ndistance = {v} × {ts}\ndistance = {xD} m\nto the cliff = {xD} ÷ 2\nto the cliff = {xA} m",
    "key_terms": [
     "echo",
     "speed of sound",
@@ -8971,7 +9397,10 @@
      "d": 85,
      "u": "s",
      "answer": 0.5,
-     "q": "A student stands 85 m from a large wall and claps once. The speed of sound in air is 340 m/s. How long does the echo take to return?"
+     "q": "A student stands 85 m from a large wall and claps once. The speed of sound in air is 340 m/s. How long does the echo take to return?",
+     "xT": "0",
+     "xD": "170",
+     "xA": "0.5"
     },
     {
      "band": 1,
@@ -8980,7 +9409,10 @@
      "d": 165,
      "u": "s",
      "answer": 1,
-     "q": "A student stands 165 m from a large wall and claps once. The speed of sound in air is 330 m/s. How long does the echo take to return?"
+     "q": "A student stands 165 m from a large wall and claps once. The speed of sound in air is 330 m/s. How long does the echo take to return?",
+     "xT": "0",
+     "xD": "330",
+     "xA": "1"
     },
     {
      "band": 1,
@@ -8989,7 +9421,10 @@
      "d": 255,
      "u": "s",
      "answer": 1.5,
-     "q": "A student stands 255 m from a large wall and claps once. The speed of sound in air is 340 m/s. How long does the echo take to return?"
+     "q": "A student stands 255 m from a large wall and claps once. The speed of sound in air is 340 m/s. How long does the echo take to return?",
+     "xT": "0",
+     "xD": "510",
+     "xA": "1.5"
     },
     {
      "band": 1,
@@ -8998,7 +9433,10 @@
      "d": 99,
      "u": "s",
      "answer": 0.6,
-     "q": "A student stands 99 m from a large wall and claps once. The speed of sound in air is 330 m/s. How long does the echo take to return?"
+     "q": "A student stands 99 m from a large wall and claps once. The speed of sound in air is 330 m/s. How long does the echo take to return?",
+     "xT": "0",
+     "xD": "198",
+     "xA": "0.6"
     },
     {
      "band": 1,
@@ -9007,7 +9445,10 @@
      "d": 51,
      "u": "s",
      "answer": 0.3,
-     "q": "A student stands 51 m from a large wall and claps once. The speed of sound in air is 340 m/s. How long does the echo take to return?"
+     "q": "A student stands 51 m from a large wall and claps once. The speed of sound in air is 340 m/s. How long does the echo take to return?",
+     "xT": "0",
+     "xD": "102",
+     "xA": "0.3"
     },
     {
      "band": 1,
@@ -9016,10 +9457,13 @@
      "d": 198,
      "u": "s",
      "answer": 1.2,
-     "q": "A student stands 198 m from a large wall and claps once. The speed of sound in air is 330 m/s. How long does the echo take to return?"
+     "q": "A student stands 198 m from a large wall and claps once. The speed of sound in air is 330 m/s. How long does the echo take to return?",
+     "xT": "0",
+     "xD": "396",
+     "xA": "1.2"
     }
    ],
-   "feedback": "An echo travels to the surface and back, so the sound covers twice the distance to it. Change ms to s first. Then speed = distance ÷ time: substitute the speed and the time (or the doubled distance), and rearrange.",
+   "feedback": "An echo travels to the wall and back, so the sound covers twice the distance to it.\ndistance = 2 × {d}\ndistance = {xD} m\nspeed = distance ÷ time\n{v} = {xD} ÷ time\ntime = {xD} ÷ {v}\ntime = {xA} s",
    "key_terms": [
     "echo",
     "speed of sound",
@@ -9062,7 +9506,10 @@
      "d": 0,
      "u": "m",
      "answer": 60,
-     "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 80 ms later. The speed of sound in sea water is 1500 m/s. How deep is the sea bed below the ship?"
+     "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 80 ms later. The speed of sound in sea water is 1500 m/s. How deep is the sea bed below the ship?",
+     "xT": "0.08",
+     "xD": "120",
+     "xA": "60"
     },
     {
      "band": 2,
@@ -9071,7 +9518,10 @@
      "d": 0,
      "u": "m",
      "answer": 90,
-     "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 120 ms later. The speed of sound in sea water is 1500 m/s. How deep is the sea bed below the ship?"
+     "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 120 ms later. The speed of sound in sea water is 1500 m/s. How deep is the sea bed below the ship?",
+     "xT": "0.12",
+     "xD": "180",
+     "xA": "90"
     },
     {
      "band": 2,
@@ -9080,7 +9530,10 @@
      "d": 0,
      "u": "m",
      "answer": 300,
-     "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 400 ms later. The speed of sound in sea water is 1500 m/s. How deep is the sea bed below the ship?"
+     "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 400 ms later. The speed of sound in sea water is 1500 m/s. How deep is the sea bed below the ship?",
+     "xT": "0.4",
+     "xD": "600",
+     "xA": "300"
     },
     {
      "band": 2,
@@ -9089,7 +9542,10 @@
      "d": 0,
      "u": "m",
      "answer": 37,
-     "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 50 ms later. The speed of sound in sea water is 1480 m/s. How deep is the sea bed below the ship?"
+     "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 50 ms later. The speed of sound in sea water is 1480 m/s. How deep is the sea bed below the ship?",
+     "xT": "0.05",
+     "xD": "74",
+     "xA": "37"
     },
     {
      "band": 2,
@@ -9098,7 +9554,10 @@
      "d": 0,
      "u": "m",
      "answer": 180,
-     "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 240 ms later. The speed of sound in sea water is 1500 m/s. How deep is the sea bed below the ship?"
+     "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 240 ms later. The speed of sound in sea water is 1500 m/s. How deep is the sea bed below the ship?",
+     "xT": "0.24",
+     "xD": "360",
+     "xA": "180"
     },
     {
      "band": 2,
@@ -9107,10 +9566,13 @@
      "d": 0,
      "u": "m",
      "answer": 30,
-     "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 40 ms later. The speed of sound in sea water is 1500 m/s. How deep is the sea bed below the ship?"
+     "q": "A ship sends a pulse of sound straight down to the sea bed. The echo returns 40 ms later. The speed of sound in sea water is 1500 m/s. How deep is the sea bed below the ship?",
+     "xT": "0.04",
+     "xD": "60",
+     "xA": "30"
     }
    ],
-   "feedback": "An echo travels to the surface and back, so the sound covers twice the distance to it. Change ms to s first. Then speed = distance ÷ time: substitute the speed and the time (or the doubled distance), and rearrange.",
+   "feedback": "Change ms to s first: divide by 1000. The echo travels down and back up, so the sound covers twice the depth.\ntime = {t} ÷ 1000\ntime = {xT} s\nspeed = distance ÷ time\n{v} = distance ÷ {xT}\ndistance = {v} × {xT}\ndistance = {xD} m\ndepth = {xD} ÷ 2\ndepth = {xA} m",
    "key_terms": [
     "echo",
     "speed of sound",
@@ -9245,40 +9707,64 @@
      "f": 200,
      "fu": "kHz",
      "F": 200000.0,
-     "answer": 5e-06
+     "answer": 5e-06,
+     "mul": "1000",
+     "xF": "200 000",
+     "xFb": "200 000",
+     "xA": "5 × 10⁻⁶"
     },
     {
      "f": 250,
      "fu": "kHz",
      "F": 250000.0,
-     "answer": 4e-06
+     "answer": 4e-06,
+     "mul": "1000",
+     "xF": "250 000",
+     "xFb": "250 000",
+     "xA": "4 × 10⁻⁶"
     },
     {
      "f": 625,
      "fu": "kHz",
      "F": 625000.0,
-     "answer": 1.6e-06
+     "answer": 1.6e-06,
+     "mul": "1000",
+     "xF": "625 000",
+     "xFb": "625 000",
+     "xA": "1.6 × 10⁻⁶"
     },
     {
      "f": 500,
      "fu": "kHz",
      "F": 500000.0,
-     "answer": 2e-06
+     "answer": 2e-06,
+     "mul": "1000",
+     "xF": "500 000",
+     "xFb": "500 000",
+     "xA": "2 × 10⁻⁶"
     },
     {
      "f": 1,
      "fu": "MHz",
      "F": 1000000.0,
-     "answer": 1e-06
+     "answer": 1e-06,
+     "mul": "1 000 000",
+     "xF": "1 × 10⁶",
+     "xFb": "(1 × 10⁶)",
+     "xA": "1 × 10⁻⁶"
     },
     {
      "f": 1.25,
      "fu": "MHz",
      "F": 1250000.0,
-     "answer": 8e-07
+     "answer": 8e-07,
+     "mul": "1 000 000",
+     "xF": "1.25 × 10⁶",
+     "xFb": "(1.25 × 10⁶)",
+     "xA": "8 × 10⁻⁷"
     }
    ],
-   "feedback": "Change the frequency to Hz first: 1 kHz is 1000 Hz and 1 MHz is 1 000 000 Hz. For 200 kHz:\nf = 1 ÷ T\n200 000 = 1 ÷ T\nT = 1 ÷ 200 000\nT = 5 × 10⁻⁶ s\nA tiny time is right for radio waves.",
+   "feedback": "Change the frequency to Hz first: 1 kHz is 1000 Hz and 1 MHz is 1 000 000 Hz.\nf = {f} × {mul}\nf = {xF} Hz\nf = 1 ÷ T\n{xF} = 1 ÷ T\nT = 1 ÷ {xFb}\nT = {xA} s\nA tiny time is right for radio waves.",
    "key_terms": [
     "time period",
     "frequency",
@@ -10680,59 +11166,67 @@
      "f": 500,
      "dir": "towards",
      "lam": 0.64,
-     "answer": 531.25
+     "answer": 531.25,
+     "xA": "531"
     },
     {
      "thing": "motorbike horn",
      "f": 530,
      "dir": "away from",
      "lam": 0.68,
-     "answer": 500
+     "answer": 500,
+     "xA": "500"
     },
     {
      "thing": "car horn",
      "f": 800,
      "dir": "towards",
      "lam": 0.4,
-     "answer": 850
+     "answer": 850,
+     "xA": "850"
     },
     {
      "thing": "car horn",
      "f": 850,
      "dir": "away from",
      "lam": 0.42,
-     "answer": 809.523809524
+     "answer": 809.523809524,
+     "xA": "810"
     },
     {
      "thing": "siren",
      "f": 400,
      "dir": "towards",
      "lam": 0.775,
-     "answer": 438.709677419
+     "answer": 438.709677419,
+     "xA": "439"
     },
     {
      "thing": "siren",
      "f": 425,
      "dir": "away from",
      "lam": 0.85,
-     "answer": 400
+     "answer": 400,
+     "xA": "400"
     },
     {
      "thing": "train horn",
      "f": 640,
      "dir": "towards",
      "lam": 0.5,
-     "answer": 680
+     "answer": 680,
+     "xA": "680"
     },
     {
      "thing": "train horn",
      "f": 680,
      "dir": "away from",
      "lam": 0.55,
-     "answer": 618.181818182
+     "answer": 618.181818182,
+     "xA": "618"
     }
    ],
-   "feedback": "Use v = f × λ with the wavelength that reaches you: substitute, then divide the wave speed by the wavelength. The wave speed is still 340 m/s: the movement changes only the wavelength, and so the frequency. Towards you gives more than the frequency given out; away gives less.",
+   "feedback": "Use v = f × λ with the wavelength that reaches you. The wave speed is still 340 m/s: the movement changes only the wavelength, and so the frequency.\nv = f × λ\n340 = f × {lam}\nf = 340 ÷ {lam}\nf = {xA} Hz\nTowards you gives more than the frequency given out; away gives less.",
    "key_terms": [
     "Doppler effect",
     "frequency",
@@ -11923,7 +12417,8 @@
      "F1": 600000000000000.0,
      "L1": 5e-07,
      "F2": 150000000.0,
-     "answer": 2
+     "answer": 2,
+     "xA": "2"
     },
     {
      "a": "x-rays",
@@ -11934,7 +12429,8 @@
      "F1": 3e+18,
      "L1": 1e-10,
      "F2": 12000000000.0,
-     "answer": 0.025
+     "answer": 0.025,
+     "xA": "0.025"
     },
     {
      "a": "infrared radiation",
@@ -11945,7 +12441,8 @@
      "F1": 150000000000000.0,
      "L1": 2e-06,
      "F2": 60000000.0,
-     "answer": 5
+     "answer": 5,
+     "xA": "5"
     },
     {
      "a": "gamma rays",
@@ -11956,7 +12453,8 @@
      "F1": 3e+20,
      "L1": 1e-12,
      "F2": 100000000.0,
-     "answer": 3
+     "answer": 3,
+     "xA": "3"
     },
     {
      "a": "radio waves",
@@ -11967,7 +12465,8 @@
      "F1": 100000000.0,
      "L1": 3.0,
      "F2": 500000000000000.0,
-     "answer": 6e-07
+     "answer": 6e-07,
+     "xA": "6 × 10⁻⁷"
     },
     {
      "a": "microwaves",
@@ -11978,10 +12477,11 @@
      "F1": 15000000000.0,
      "L1": 0.02,
      "F2": 1200000000000000.0,
-     "answer": 2.5e-07
+     "answer": 2.5e-07,
+     "xA": "2.5 × 10⁻⁷"
     }
    ],
-   "feedback": "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave: f × λ gives 3.0 × 10⁸ m/s. Then for the second wave, substitute v and f into v = f × λ and divide v by f.",
+   "feedback": "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave.\nv = f × λ\nv = {fs1} × {ls1}\nv = 3.0 × 10⁸ m/s\nThen use the same speed for the second wave.\nv = f × λ\n3.0 × 10⁸ = {fs2} × λ\nλ = 3.0 × 10⁸ ÷ ({fs2})\nλ = {xA} m",
    "key_terms": [
     "electromagnetic spectrum",
     "speed",
@@ -17036,6 +17536,7 @@
     "longer",
     "lead"
    ],
+   "model": "Wear sunscreen",
    "use": [
     "check",
     "fix"
@@ -17692,30 +18193,36 @@
    "variants": [
     {
      "i": 20,
-     "answer": 20
+     "answer": 20,
+     "xA": "20"
     },
     {
      "i": 35,
-     "answer": 35
+     "answer": 35,
+     "xA": "35"
     },
     {
      "i": 50,
-     "answer": 50
+     "answer": 50,
+     "xA": "50"
     },
     {
      "i": 65,
-     "answer": 65
+     "answer": 65,
+     "xA": "65"
     },
     {
      "i": 15,
-     "answer": 15
+     "answer": 15,
+     "xA": "15"
     },
     {
      "i": 70,
-     "answer": 70
+     "answer": 70,
+     "xA": "70"
     }
    ],
-   "feedback": "The law of reflection: the angle of incidence equals the angle of reflection, both measured from the normal (the line at 90° to the mirror).",
+   "feedback": "The law of reflection: the angle of incidence equals the angle of reflection, both measured from the normal (the line at 90° to the mirror).\nangle of reflection = angle of incidence\nangle of reflection = {i}°",
    "key_terms": [
     "law of reflection",
     "angle of incidence",
@@ -17748,30 +18255,36 @@
    "variants": [
     {
      "g": 20,
-     "answer": 70
+     "answer": 70,
+     "xA": "70"
     },
     {
      "g": 25,
-     "answer": 65
+     "answer": 65,
+     "xA": "65"
     },
     {
      "g": 35,
-     "answer": 55
+     "answer": 55,
+     "xA": "55"
     },
     {
      "g": 40,
-     "answer": 50
+     "answer": 50,
+     "xA": "50"
     },
     {
      "g": 55,
-     "answer": 35
+     "answer": 35,
+     "xA": "35"
     },
     {
      "g": 70,
-     "answer": 20
+     "answer": 20,
+     "xA": "20"
     }
    ],
-   "feedback": "The law of reflection: the angle of incidence equals the angle of reflection, both measured from the normal (the line at 90° to the mirror). The angle given is to the mirror, so the angle of incidence is 90° minus it. Examiners report students quoting the angle to the surface instead.",
+   "feedback": "The law of reflection: the angle of incidence equals the angle of reflection, both measured from the normal (the line at 90° to the mirror). The angle given is to the mirror, so take it away from 90°. Examiners report students quoting the angle to the surface instead.\nangle of incidence = 90° − {g}°\nangle of incidence = {xA}°\nangle of reflection = {xA}°",
    "key_terms": [
     "law of reflection",
     "normal",
@@ -17804,30 +18317,36 @@
    "variants": [
     {
      "x": 50,
-     "answer": 25
+     "answer": 25,
+     "xA": "25"
     },
     {
      "x": 70,
-     "answer": 35
+     "answer": 35,
+     "xA": "35"
     },
     {
      "x": 84,
-     "answer": 42
+     "answer": 42,
+     "xA": "42"
     },
     {
      "x": 110,
-     "answer": 55
+     "answer": 55,
+     "xA": "55"
     },
     {
      "x": 130,
-     "answer": 65
+     "answer": 65,
+     "xA": "65"
     },
     {
      "x": 36,
-     "answer": 18
+     "answer": 18,
+     "xA": "18"
     }
    ],
-   "feedback": "The law of reflection: the angle of incidence equals the angle of reflection, both measured from the normal (the line at 90° to the mirror). The angle between the two rays is the angle of incidence plus the angle of reflection, which are equal, so halve it.",
+   "feedback": "The law of reflection: the angle of incidence equals the angle of reflection, both measured from the normal (the line at 90° to the mirror). The angle between the two rays is the angle of incidence plus the angle of reflection, which are equal, so halve it.\nangle of reflection = {x}° ÷ 2\nangle of reflection = {xA}°",
    "key_terms": [
     "law of reflection",
     "angle of incidence",
@@ -18085,38 +18604,46 @@
    "variants": [
     {
      "i": 20,
-     "answer": 70
+     "answer": 70,
+     "xA": "70"
     },
     {
      "i": 25,
-     "answer": 65
+     "answer": 65,
+     "xA": "65"
     },
     {
      "i": 35,
-     "answer": 55
+     "answer": 55,
+     "xA": "55"
     },
     {
      "i": 40,
-     "answer": 50
+     "answer": 50,
+     "xA": "50"
     },
     {
      "i": 50,
-     "answer": 40
+     "answer": 40,
+     "xA": "40"
     },
     {
      "i": 55,
-     "answer": 35
+     "answer": 35,
+     "xA": "35"
     },
     {
      "i": 65,
-     "answer": 25
+     "answer": 25,
+     "xA": "25"
     },
     {
      "i": 70,
-     "answer": 20
+     "answer": 20,
+     "xA": "20"
     }
    ],
-   "feedback": "The ray leaves the first mirror at the same angle to its normal as it arrived. The second mirror is at 90° to the first, so its normal is parallel to the first mirror's surface: the angle of incidence at the second mirror is 90° minus the angle of incidence at the first. Sketch it with both normals drawn.",
+   "feedback": "The ray leaves the first mirror at the same angle to its normal as it arrived. The second mirror is at 90° to the first, so its normal is parallel to the first mirror's surface. Sketch it with both normals drawn. At the second mirror:\nangle of incidence = 90° − {i}°\nangle of incidence = {xA}°",
    "key_terms": [
     "law of reflection",
     "normal",
@@ -18467,35 +18994,41 @@
     {
      "i": 30,
      "r": "19.5",
-     "answer": 30
+     "answer": 30,
+     "xA": "30"
     },
     {
      "i": 40,
      "r": "25.4",
-     "answer": 40
+     "answer": 40,
+     "xA": "40"
     },
     {
      "i": 50,
      "r": "30.7",
-     "answer": 50
+     "answer": 50,
+     "xA": "50"
     },
     {
      "i": 60,
      "r": "35.3",
-     "answer": 60
+     "answer": 60,
+     "xA": "60"
     },
     {
      "i": 25,
      "r": "16.4",
-     "answer": 25
+     "answer": 25,
+     "xA": "25"
     },
     {
      "i": 55,
      "r": "33.1",
-     "answer": 55
+     "answer": 55,
+     "xA": "55"
     }
    ],
-   "feedback": "The faces are parallel, so the ray meets the second face at the angle of refraction and bends away from the normal by the same amount it bent towards it going in. It leaves at the original angle of incidence, parallel to the ray that went in.",
+   "feedback": "The faces are parallel, so the ray meets the second face at the angle of refraction, {r}°, and bends away from the normal by the same amount it bent towards it going in. It leaves parallel to the ray that went in.\nangle leaving = angle of incidence\nangle leaving = {i}°",
    "key_terms": [
     "refraction",
     "normal",
@@ -20401,40 +20934,46 @@
      "s": 50,
      "answer": 40,
      "w1": 50,
-     "w2": 130
+     "w2": 130,
+     "xA": "40"
     },
     {
      "s": 62,
      "answer": 28,
      "w1": 62,
-     "w2": 118
+     "w2": 118,
+     "xA": "28"
     },
     {
      "s": 35,
      "answer": 55,
      "w1": 35,
-     "w2": 145
+     "w2": 145,
+     "xA": "55"
     },
     {
      "s": 71,
      "answer": 19,
      "w1": 71,
-     "w2": 109
+     "w2": 109,
+     "xA": "19"
     },
     {
      "s": 48,
      "answer": 42,
      "w1": 48,
-     "w2": 132
+     "w2": 132,
+     "xA": "42"
     },
     {
      "s": 25,
      "answer": 65,
      "w1": 25,
-     "w2": 155
+     "w2": 155,
+     "xA": "65"
     }
    ],
-   "feedback": "Angles are measured from the normal, which is at 90° to the side. Angle of incidence = 90° − the angle to the side.",
+   "feedback": "Angles are measured from the normal, which is at 90° to the side.\nangle of incidence = 90° − {s}°\nangle of incidence = {xA}°",
    "key_terms": [
     "angle of incidence",
     "normal"
@@ -20572,7 +21111,12 @@
      "w1": 1.6,
      "w2": 0.6574772994563364,
      "w3": 0.8452365234813989,
-     "dir": "from air into a glass block"
+     "dir": "from air into a glass block",
+     "gi": 50,
+     "gr": 65,
+     "xsi": "0.6428",
+     "xsr": "0.4226",
+     "xA": "1.52"
     },
     {
      "i": 50,
@@ -20585,7 +21129,12 @@
      "w1": 1.6666666666666667,
      "w2": 0.6527036446661393,
      "w3": 0.7422271989685592,
-     "dir": "from air into a glass block"
+     "dir": "from air into a glass block",
+     "gi": 40,
+     "gr": 60,
+     "xsi": "0.7660",
+     "xsr": "0.5000",
+     "xA": "1.53"
     },
     {
      "i": 60,
@@ -20598,7 +21147,12 @@
      "w1": 1.7142857142857142,
      "w2": 0.6623090198562054,
      "w3": 0.6103872943807279,
-     "dir": "from air into a glass block"
+     "dir": "from air into a glass block",
+     "gi": 30,
+     "gr": 55,
+     "xsi": "0.8660",
+     "xsr": "0.5736",
+     "xA": "1.51"
     },
     {
      "i": 50,
@@ -20611,7 +21165,12 @@
      "w1": 1.4285714285714286,
      "w2": 0.7487508610018873,
      "w3": 0.7846987798760443,
-     "dir": "from air into a tank of water"
+     "dir": "from air into a tank of water",
+     "gi": 40,
+     "gr": 55,
+     "xsi": "0.7660",
+     "xsr": "0.5736",
+     "xA": "1.34"
     },
     {
      "i": 40,
@@ -20624,7 +21183,12 @@
      "w1": 1.5384615384615385,
      "w2": 0.6819844380678911,
      "w3": 0.8523025339044104,
-     "dir": "from air into a Perspex block"
+     "dir": "from air into a Perspex block",
+     "gi": 50,
+     "gr": 64,
+     "xsi": "0.6428",
+     "xsr": "0.4384",
+     "xA": "1.47"
     },
     {
      "i": 30,
@@ -20637,10 +21201,15 @@
      "w1": 1.5789473684210527,
      "w2": 0.6511363089143135,
      "w3": 0.9159263774754596,
-     "dir": "from air into a glass block"
+     "dir": "from air into a glass block",
+     "gi": 60,
+     "gr": 71,
+     "xsi": "0.5000",
+     "xsr": "0.3256",
+     "xA": "1.54"
     }
    ],
-   "feedback": "n = sin i ÷ sin r, where i is the angle in air and r is the angle in the {m}, both measured from the normal. Use the sines of the angles, not the angles themselves.",
+   "feedback": "i is the angle in air and r is the angle in the {m}, both measured from the normal. Use the sines of the angles, not the angles themselves.\nn = sin i ÷ sin r\nn = sin {i}° ÷ sin {r}°\nn = {xsi} ÷ {xsr}\nn = {xA}",
    "key_terms": [
     "refractive index",
     "angle of incidence",
@@ -20682,7 +21251,12 @@
      "w1": 0.8452365234813989,
      "w2": 0.7692307692307693,
      "w3": 1.6,
-     "dir": "from air into a glass block"
+     "dir": "from air into a glass block",
+     "gi": 50,
+     "gr": 65,
+     "xsi": "0.6428",
+     "xsr": "0.4226",
+     "xA": "1.52"
     },
     {
      "i": 35,
@@ -20695,7 +21269,12 @@
      "w1": 0.8834839393010442,
      "w2": 0.8088235294117647,
      "w3": 1.5909090909090908,
-     "dir": "from air into a glass block"
+     "dir": "from air into a glass block",
+     "gi": 55,
+     "gr": 68,
+     "xsi": "0.5736",
+     "xsr": "0.3746",
+     "xA": "1.53"
     },
     {
      "i": 60,
@@ -20708,7 +21287,12 @@
      "w1": 0.6103872943807279,
      "w2": 0.5454545454545454,
      "w3": 1.7142857142857142,
-     "dir": "from air into a glass block"
+     "dir": "from air into a glass block",
+     "gi": 30,
+     "gr": 55,
+     "xsi": "0.8660",
+     "xsr": "0.5736",
+     "xA": "1.51"
     },
     {
      "i": 45,
@@ -20721,7 +21305,12 @@
      "w1": 0.8008479630110115,
      "w2": 0.7258064516129032,
      "w3": 1.6071428571428572,
-     "dir": "from air into a glass block"
+     "dir": "from air into a glass block",
+     "gi": 45,
+     "gr": 62,
+     "xsi": "0.7071",
+     "xsr": "0.4695",
+     "xA": "1.51"
     },
     {
      "i": 50,
@@ -20734,10 +21323,15 @@
      "w1": 0.7846987798760443,
      "w2": 0.7272727272727273,
      "w3": 1.4285714285714286,
-     "dir": "from air into a tank of water"
+     "dir": "from air into a tank of water",
+     "gi": 40,
+     "gr": 55,
+     "xsi": "0.7660",
+     "xsr": "0.5736",
+     "xA": "1.34"
     }
    ],
-   "feedback": "n = sin i ÷ sin r, where i is the angle in air and r is the angle in the {m}, both measured from the normal. Use the sines of the angles, not the angles themselves.",
+   "feedback": "Angles are measured from the normal, which is at 90° to the surface. Then use the sines of the angles, not the angles themselves.\ni = 90° − {gi}°\ni = {i}°\nr = 90° − {gr}°\nr = {r}°\nn = sin i ÷ sin r\nn = sin {i}° ÷ sin {r}°\nn = {xsi} ÷ {xsr}\nn = {xA}",
    "key_terms": [
     "refractive index",
     "angle of incidence",
@@ -20779,7 +21373,12 @@
      "w1": 0.6574772994563364,
      "w2": 1.6,
      "w3": 0.625,
-     "dir": "from a glass block into air"
+     "dir": "from a glass block into air",
+     "gi": 50,
+     "gr": 65,
+     "xsi": "0.6428",
+     "xsr": "0.4226",
+     "xA": "1.52"
     },
     {
      "i": 52,
@@ -20792,7 +21391,12 @@
      "w1": 0.653592698516774,
      "w2": 1.6774193548387097,
      "w3": 0.5961538461538461,
-     "dir": "from a glass block into air"
+     "dir": "from a glass block into air",
+     "gi": 38,
+     "gr": 59,
+     "xsi": "0.7880",
+     "xsr": "0.5150",
+     "xA": "1.53"
     },
     {
      "i": 30,
@@ -20805,7 +21409,12 @@
      "w1": 0.6511363089143135,
      "w2": 1.5789473684210527,
      "w3": 0.6333333333333333,
-     "dir": "from a glass block into air"
+     "dir": "from a glass block into air",
+     "gi": 60,
+     "gr": 71,
+     "xsi": "0.5000",
+     "xsr": "0.3256",
+     "xA": "1.54"
     },
     {
      "i": 45,
@@ -20818,7 +21427,12 @@
      "w1": 0.6639330512402989,
      "w2": 1.6071428571428572,
      "w3": 0.6222222222222222,
-     "dir": "from a glass block into air"
+     "dir": "from a glass block into air",
+     "gi": 45,
+     "gr": 62,
+     "xsi": "0.7071",
+     "xsr": "0.4695",
+     "xA": "1.51"
     },
     {
      "i": 45,
@@ -20831,10 +21445,15 @@
      "w1": 0.7494190104413703,
      "w2": 1.40625,
      "w3": 0.7111111111111111,
-     "dir": "from a tank of water into air"
+     "dir": "from a tank of water into air",
+     "gi": 45,
+     "gr": 58,
+     "xsi": "0.7071",
+     "xsr": "0.5299",
+     "xA": "1.33"
     }
    ],
-   "feedback": "n = sin i ÷ sin r, where i is the angle in air and r is the angle in the {m}, both measured from the normal. Use the sines of the angles, not the angles themselves.",
+   "feedback": "i is always the angle in air and r the angle in the {m}, even when the ray is leaving the {m}. Use the sines of the angles, not the angles themselves.\nn = sin i ÷ sin r\nn = sin {i}° ÷ sin {r}°\nn = {xsi} ÷ {xsr}\nn = {xA}",
    "key_terms": [
     "refractive index",
     "angle of incidence",
@@ -20875,7 +21494,11 @@
      "answer": 25.373994,
      "w1": 26.666666666666668,
      "w2": 0.4285250731243595,
-     "w3": 60.0
+     "w3": 60.0,
+     "gi": 50,
+     "xsi": "0.6428",
+     "xsr": "0.4285",
+     "xA": "25.4"
     },
     {
      "n": "1.50",
@@ -20887,7 +21510,11 @@
      "answer": 35.26439,
      "w1": 40.0,
      "w2": 0.5773502691896257,
-     "w3": 90.0
+     "w3": 90.0,
+     "gi": 30,
+     "xsi": "0.8660",
+     "xsr": "0.5773",
+     "xA": "35.3"
     },
     {
      "n": "1.52",
@@ -20899,7 +21526,11 @@
      "answer": 19.204897,
      "w1": 19.736842105263158,
      "w2": 0.3289473684210526,
-     "w3": 45.6
+     "w3": 45.6,
+     "gi": 60,
+     "xsi": "0.5000",
+     "xsr": "0.3289",
+     "xA": "19.2"
     },
     {
      "n": "1.33",
@@ -20911,7 +21542,11 @@
      "answer": 32.117631,
      "w1": 33.83458646616541,
      "w2": 0.5316592339748477,
-     "w3": 59.85
+     "w3": 59.85,
+     "gi": 45,
+     "xsi": "0.7071",
+     "xsr": "0.5317",
+     "xA": "32.1"
     },
     {
      "n": "1.49",
@@ -20923,7 +21558,11 @@
      "answer": 30.938906,
      "w1": 33.557046979865774,
      "w2": 0.5141237873281732,
-     "w3": 74.5
+     "w3": 74.5,
+     "gi": 40,
+     "xsi": "0.7660",
+     "xsr": "0.5141",
+     "xA": "30.9"
     },
     {
      "n": "1.50",
@@ -20935,10 +21574,14 @@
      "answer": 38.789556,
      "w1": 46.666666666666664,
      "w2": 0.6264617471906055,
-     "w3": 105.0
+     "w3": 105.0,
+     "gi": 20,
+     "xsi": "0.9397",
+     "xsr": "0.6265",
+     "xA": "38.8"
     }
    ],
-   "feedback": "n = sin i ÷ sin r, with i the angle in air and r the angle in the material. Rearrange for the sine you need, then use sin⁻¹ (shift sin) to get the angle. The angle in air is always the bigger one.",
+   "feedback": "i is the angle in air and r the angle in the {m}. Substitute, rearrange for sin r, then use sin⁻¹ (shift sin) to get the angle.\nn = sin i ÷ sin r\n{n} = sin {i}° ÷ sin r\nsin r = sin {i}° ÷ {n}\nsin r = {xsi} ÷ {n}\nsin r = {xsr}\nr = sin⁻¹ {xsr}\nr = {xA}°",
    "key_terms": [
     "refractive index",
     "angle of refraction",
@@ -20979,7 +21622,11 @@
      "answer": 22.48145,
      "w1": 33.099959089185745,
      "w2": 23.333333333333332,
-     "w3": 36.666666666666664
+     "w3": 36.666666666666664,
+     "gi": 55,
+     "xsi": "0.5736",
+     "xsr": "0.3824",
+     "xA": "22.5"
     },
     {
      "n": "1.50",
@@ -20991,7 +21638,11 @@
      "answer": 33.099959,
      "w1": 22.481449535485147,
      "w2": 36.666666666666664,
-     "w3": 23.333333333333332
+     "w3": 23.333333333333332,
+     "gi": 35,
+     "xsi": "0.8192",
+     "xsr": "0.5461",
+     "xA": "33.1"
     },
     {
      "n": "1.33",
@@ -21003,7 +21654,11 @@
      "answer": 35.167819,
      "w1": 28.90108453970811,
      "w2": 37.59398496240601,
-     "w3": 30.075187969924812
+     "w3": 30.075187969924812,
+     "gi": 40,
+     "xsi": "0.7660",
+     "xsr": "0.5759",
+     "xA": "35.2"
     },
     {
      "n": "1.52",
@@ -21015,7 +21670,11 @@
      "answer": 36.602159,
      "w1": 16.143160946759306,
      "w2": 42.76315789473684,
-     "w3": 16.44736842105263
+     "w3": 16.44736842105263,
+     "gi": 25,
+     "xsi": "0.9063",
+     "xsr": "0.5962",
+     "xA": "36.6"
     },
     {
      "n": "1.49",
@@ -21027,10 +21686,14 @@
      "answer": 35.536756,
      "w1": 19.607231643937293,
      "w2": 40.26845637583892,
-     "w3": 20.13422818791946
+     "w3": 20.13422818791946,
+     "gi": 30,
+     "xsi": "0.8660",
+     "xsr": "0.5812",
+     "xA": "35.5"
     }
    ],
-   "feedback": "n = sin i ÷ sin r, with i the angle in air and r the angle in the material. Rearrange for the sine you need, then use sin⁻¹ (shift sin) to get the angle. The angle in air is always the bigger one.",
+   "feedback": "Angles are measured from the normal, which is at 90° to the surface. Then substitute, rearrange for sin r, and use sin⁻¹ (shift sin).\ni = 90° − {gi}°\ni = {i}°\nn = sin i ÷ sin r\n{n} = sin {i}° ÷ sin r\nsin r = sin {i}° ÷ {n}\nsin r = {xsi} ÷ {n}\nsin r = {xsr}\nr = sin⁻¹ {xsr}\nr = {xA}°",
    "key_terms": [
     "refractive index",
     "angle of refraction",
@@ -21071,7 +21734,11 @@
      "answer": 30.865882,
      "w1": 13.180142161400392,
      "w2": 30.0,
-     "w3": 0.5130302149885031
+     "w3": 0.5130302149885031,
+     "gi": 70,
+     "xsi": "0.3420",
+     "xsr": "0.5130",
+     "xA": "30.9"
     },
     {
      "n": "1.50",
@@ -21083,7 +21750,11 @@
      "answer": 39.340477,
      "w1": 16.36440972864499,
      "w2": 37.5,
-     "w3": 0.6339273926110491
+     "w3": 0.6339273926110491,
+     "gi": 65,
+     "xsi": "0.4226",
+     "xsr": "0.6339",
+     "xA": "39.3"
     },
     {
      "n": "1.50",
@@ -21095,7 +21766,11 @@
      "answer": 59.357551,
      "w1": 22.481449535485147,
      "w2": 52.5,
-     "w3": 0.8603646545265691
+     "w3": 0.8603646545265691,
+     "gi": 55,
+     "xsi": "0.5736",
+     "xsr": "0.8604",
+     "xA": "59.4"
     },
     {
      "n": "1.33",
@@ -21107,7 +21782,11 @@
      "answer": 41.682325,
      "w1": 22.082413194472252,
      "w2": 39.900000000000006,
-     "w3": 0.6649999999999999
+     "w3": 0.6649999999999999,
+     "gi": 60,
+     "xsi": "0.5000",
+     "xsr": "0.6650",
+     "xA": "41.7"
     },
     {
      "n": "1.52",
@@ -21119,10 +21798,14 @@
      "answer": 69.358662,
      "w1": 23.893661612778672,
      "w2": 57.76,
-     "w3": 0.9358054424950006
+     "w3": 0.9358054424950006,
+     "gi": 52,
+     "xsi": "0.6157",
+     "xsr": "0.9359",
+     "xA": "69.4"
     }
    ],
-   "feedback": "n = sin i ÷ sin r, with i the angle in air and r the angle in the material. Rearrange for the sine you need, then use sin⁻¹ (shift sin) to get the angle. The angle in air is always the bigger one.",
+   "feedback": "i is always the angle in air, here the unknown, and r the angle in the {m}. Substitute, rearrange for sin i, then use sin⁻¹ (shift sin). The angle in air is always the bigger one.\nn = sin i ÷ sin r\n{n} = sin i ÷ sin {i}°\nsin i = {n} × sin {i}°\nsin i = {n} × {xsi}\nsin i = {xsr}\ni = sin⁻¹ {xsr}\ni = {xA}°",
    "key_terms": [
     "refractive index",
     "angle of refraction",
@@ -21530,7 +22213,8 @@
      "hy": 0.45,
      "answer": 1.5,
      "w1": 0.6666666666666666,
-     "w2": 0.9
+     "w2": 0.9,
+     "xA": "1.5"
     },
     {
      "x": 0.5,
@@ -21539,7 +22223,8 @@
      "hy": 0.4,
      "answer": 1.6,
      "w1": 0.625,
-     "w2": 0.8
+     "w2": 0.8,
+     "xA": "1.6"
     },
     {
      "x": 0.5,
@@ -21548,7 +22233,8 @@
      "hy": 0.35,
      "answer": 1.4,
      "w1": 0.7142857142857143,
-     "w2": 0.7
+     "w2": 0.7,
+     "xA": "1.4"
     },
     {
      "x": 0.54,
@@ -21557,7 +22243,8 @@
      "hy": 0.45,
      "answer": 1.666667,
      "w1": 0.6,
-     "w2": 0.9
+     "w2": 0.9,
+     "xA": "1.67"
     },
     {
      "x": 0.4,
@@ -21566,10 +22253,11 @@
      "hy": 0.35,
      "answer": 1.75,
      "w1": 0.5714285714285715,
-     "w2": 0.7
+     "w2": 0.7,
+     "xA": "1.75"
     }
    ],
-   "feedback": "n = sin i ÷ sin r, so on a graph of sin i (up) against sin r (across) the gradient is n.\nUse a big triangle: gradient = change in sin i ÷ change in sin r.",
+   "feedback": "n = sin i ÷ sin r, so on a graph of sin i (up) against sin r (across) the gradient is n. Use a big triangle, from the origin to a point far along the line such as ({x}, {y}).\ngradient = change in sin i ÷ change in sin r\ngradient = {y} ÷ {x}\ngradient = {xA}\nn = {xA}",
    "key_terms": [
     "refractive index",
     "gradient"
@@ -21638,7 +22326,9 @@
      "hy": 0.3,
      "answer": 1.5,
      "w1": 0.6666666666666666,
-     "w2": 0.9
+     "w2": 0.9,
+     "xg": "0.667",
+     "xA": "1.5"
     },
     {
      "x": 0.8,
@@ -21647,7 +22337,9 @@
      "hy": 0.25,
      "answer": 1.6,
      "w1": 0.625,
-     "w2": 0.8
+     "w2": 0.8,
+     "xg": "0.625",
+     "xA": "1.6"
     },
     {
      "x": 0.9,
@@ -21656,7 +22348,9 @@
      "hy": 0.27,
      "answer": 1.666667,
      "w1": 0.6,
-     "w2": 0.9
+     "w2": 0.9,
+     "xg": "0.6",
+     "xA": "1.67"
     },
     {
      "x": 0.7,
@@ -21665,7 +22359,9 @@
      "hy": 0.25,
      "answer": 1.4,
      "w1": 0.7142857142857143,
-     "w2": 0.7
+     "w2": 0.7,
+     "xg": "0.714",
+     "xA": "1.4"
     },
     {
      "x": 0.7,
@@ -21674,10 +22370,12 @@
      "hy": 0.22,
      "answer": 1.590909,
      "w1": 0.6285714285714287,
-     "w2": 0.7
+     "w2": 0.7,
+     "xg": "0.629",
+     "xA": "1.59"
     }
    ],
-   "feedback": "With sin r up and sin i across, the gradient is sin r ÷ sin i, which is 1 ÷ n. So n = 1 ÷ gradient. A refractive index is always more than 1.",
+   "feedback": "With sin r up and sin i across, the gradient is sin r ÷ sin i, which is 1 ÷ n. Use a big triangle, from the origin to a point far along the line such as ({x}, {y}). A refractive index is always more than 1.\ngradient = change in sin r ÷ change in sin i\ngradient = {y} ÷ {x}\ngradient = {xg}\ngradient = 1 ÷ n\n{xg} = 1 ÷ n\nn = 1 ÷ {xg}\nn = {xA}",
    "key_terms": [
     "refractive index",
     "gradient"
@@ -22010,7 +22708,14 @@
      "d": "1.50",
      "answer": 1.5,
      "w1": 1.5525,
-     "w2": 1.71
+     "w2": 1.71,
+     "g1": "1.48",
+     "g2": "1.52",
+     "g3": "1.50",
+     "xbad": "1.71",
+     "xS": "4.50",
+     "xM": "1.50",
+     "xA": "1.5"
     },
     {
      "a": "1.55",
@@ -22019,7 +22724,14 @@
      "d": "1.53",
      "answer": 1.55,
      "w1": 1.5025,
-     "w2": 1.36
+     "w2": 1.36,
+     "g1": "1.55",
+     "g2": "1.57",
+     "g3": "1.53",
+     "xbad": "1.36",
+     "xS": "4.65",
+     "xM": "1.55",
+     "xA": "1.55"
     },
     {
      "a": "1.47",
@@ -22028,7 +22740,14 @@
      "d": "1.29",
      "answer": 1.47,
      "w1": 1.425,
-     "w2": 1.29
+     "w2": 1.29,
+     "g1": "1.47",
+     "g2": "1.45",
+     "g3": "1.49",
+     "xbad": "1.29",
+     "xS": "4.41",
+     "xM": "1.47",
+     "xA": "1.47"
     },
     {
      "a": "1.62",
@@ -22037,7 +22756,14 @@
      "d": "1.42",
      "answer": 1.62,
      "w1": 1.57,
-     "w2": 1.42
+     "w2": 1.42,
+     "g1": "1.62",
+     "g2": "1.60",
+     "g3": "1.64",
+     "xbad": "1.42",
+     "xS": "4.86",
+     "xM": "1.62",
+     "xA": "1.62"
     },
     {
      "a": "1.68",
@@ -22046,10 +22772,17 @@
      "d": "1.53",
      "answer": 1.51,
      "w1": 1.5525,
-     "w2": 1.68
+     "w2": 1.68,
+     "g1": "1.49",
+     "g2": "1.51",
+     "g3": "1.53",
+     "xbad": "1.68",
+     "xS": "4.53",
+     "xM": "1.51",
+     "xA": "1.51"
     }
    ],
-   "feedback": "One value is anomalous: it is far from the others. Leave it out, then find the mean of the other three.",
+   "feedback": "One value, {xbad}, is anomalous: it is far from the others. Leave it out, then find the mean of the other three.\nmean = ({g1} + {g2} + {g3}) ÷ 3\nmean = {xS} ÷ 3\nmean = {xM}",
    "key_terms": [
     "refractive index",
     "anomalous",
@@ -22313,6 +23046,7 @@
     "partial",
     "partly"
    ],
+   "model": "total internal reflection",
    "use": [
     "check",
     "fix"
@@ -23589,40 +24323,46 @@
      "f": 48,
      "answer": 42,
      "w1": 48,
-     "w2": 132
+     "w2": 132,
+     "xA": "42"
     },
     {
      "f": 49,
      "answer": 41,
      "w1": 49,
-     "w2": 131
+     "w2": 131,
+     "xA": "41"
     },
     {
      "f": 46,
      "answer": 44,
      "w1": 46,
-     "w2": 134
+     "w2": 134,
+     "xA": "44"
     },
     {
      "f": 51,
      "answer": 39,
      "w1": 51,
-     "w2": 129
+     "w2": 129,
+     "xA": "39"
     },
     {
      "f": 50,
      "answer": 40,
      "w1": 50,
-     "w2": 130
+     "w2": 130,
+     "xA": "40"
     },
     {
      "f": 52,
      "answer": 38,
      "w1": 52,
-     "w2": 128
+     "w2": 128,
+     "xA": "38"
     }
    ],
-   "feedback": "The critical angle is an angle of incidence, so it is measured from the normal, not from the flat side. Critical angle = 90° − the angle to the flat side.",
+   "feedback": "The critical angle is an angle of incidence, so it is measured from the normal, not from the flat side. The normal is at 90° to the flat side.\ncritical angle = 90° − {f}°\ncritical angle = {xA}°",
    "key_terms": [
     "critical angle",
     "normal",
@@ -23752,7 +24492,9 @@
      "answer": 41.810315,
      "w1": 0.6666666666666666,
      "w2": 48.189685104221404,
-     "w3": 1.5
+     "w3": 1.5,
+     "xs": "0.6667",
+     "xA": "41.8"
     },
     {
      "n": "1.33",
@@ -23763,7 +24505,9 @@
      "answer": 48.753467,
      "w1": 0.7518796992481203,
      "w2": 41.246533368672765,
-     "w3": 1.33
+     "w3": 1.33,
+     "xs": "0.7519",
+     "xA": "48.8"
     },
     {
      "n": "2.42",
@@ -23774,7 +24518,9 @@
      "answer": 24.407469,
      "w1": 0.4132231404958678,
      "w2": 65.59253108201341,
-     "w3": 2.42
+     "w3": 2.42,
+     "xs": "0.4132",
+     "xA": "24.4"
     },
     {
      "n": "1.60",
@@ -23785,7 +24531,9 @@
      "answer": 38.682187,
      "w1": 0.625,
      "w2": 51.31781254651056,
-     "w3": 1.6
+     "w3": 1.6,
+     "xs": "0.6250",
+     "xA": "38.7"
     },
     {
      "n": "1.49",
@@ -23796,7 +24544,9 @@
      "answer": 42.155184,
      "w1": 0.6711409395973155,
      "w2": 47.844815749190296,
-     "w3": 1.49
+     "w3": 1.49,
+     "xs": "0.6711",
+     "xA": "42.2"
     },
     {
      "n": "1.46",
@@ -23807,10 +24557,12 @@
      "answer": 43.230221,
      "w1": 0.684931506849315,
      "w2": 46.76977921074494,
-     "w3": 1.46
+     "w3": 1.46,
+     "xs": "0.6849",
+     "xA": "43.2"
     }
    ],
-   "feedback": "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, substitute sin c first, then rearrange. A refractive index is always more than 1.",
+   "feedback": "Substitute n, work out 1 ÷ n, then use sin⁻¹ (shift sin) to get the angle.\nsin c = 1 ÷ n\nsin c = 1 ÷ {n}\nsin c = {xs}\nc = sin⁻¹ {xs}\nc = {xA}°",
    "key_terms": [
     "critical angle",
     "refractive index"
@@ -23847,7 +24599,10 @@
      "answer": 1.494477,
      "w1": 0.6691306063588582,
      "w2": 0.023809523809523808,
-     "w3": 1.3456327296063761
+     "w3": 1.3456327296063761,
+     "c": "42",
+     "xs": "0.6691",
+     "xA": "1.49"
     },
     {
      "band": 1,
@@ -23856,7 +24611,10 @@
      "answer": 1.325013,
      "w1": 0.754709580222772,
      "w2": 0.02040816326530612,
-     "w3": 1.5242530867058142
+     "w3": 1.5242530867058142,
+     "c": "49",
+     "xs": "0.7547",
+     "xA": "1.33"
     },
     {
      "band": 1,
@@ -23865,7 +24623,10 @@
      "answer": 2.420695,
      "w1": 0.41310442982454176,
      "w2": 0.04098360655737705,
-     "w3": 1.0980761410770852
+     "w3": 1.0980761410770852,
+     "c": "24.4",
+     "xs": "0.4131",
+     "xA": "2.42"
     },
     {
      "band": 1,
@@ -23874,7 +24635,10 @@
      "answer": 1.589016,
      "w1": 0.6293203910498374,
      "w2": 0.02564102564102564,
-     "w3": 1.2867595658931672
+     "w3": 1.2867595658931672,
+     "c": "39",
+     "xs": "0.6293",
+     "xA": "1.59"
     },
     {
      "band": 1,
@@ -23883,7 +24647,10 @@
      "answer": 1.66164,
      "w1": 0.6018150231520483,
      "w2": 0.02702702702702703,
-     "w3": 1.2521356581562257
+     "w3": 1.2521356581562257,
+     "c": "37",
+     "xs": "0.6018",
+     "xA": "1.66"
     },
     {
      "band": 1,
@@ -23892,10 +24659,13 @@
      "answer": 1.466279,
      "w1": 0.6819983600624985,
      "w2": 0.023255813953488372,
-     "w3": 1.3673274610985953
+     "w3": 1.3673274610985953,
+     "c": "43",
+     "xs": "0.6820",
+     "xA": "1.47"
     }
    ],
-   "feedback": "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, substitute sin c first, then rearrange. A refractive index is always more than 1.",
+   "feedback": "Substitute the critical angle first, then rearrange. A refractive index is always more than 1.\nsin c = 1 ÷ n\nsin {c}° = 1 ÷ n\n{xs} = 1 ÷ n\nn = 1 ÷ {xs}\nn = {xA}",
    "key_terms": [
     "critical angle",
     "refractive index"
@@ -23927,51 +24697,86 @@
    "variants": [
     {
      "band": 2,
+     "i": 50,
+     "r": 29,
      "q": "A ray of light passes from air into a block of a clear material. The angle of incidence is 50° and the angle of refraction is 29°. Calculate the critical angle for the material. Give your answer to 3 significant figures.",
      "u": "°",
      "answer": 39.262482,
      "w1": 35.45054263917541,
      "w2": 50.737518319938175,
-     "w3": 0.6328740122079822
+     "w3": 0.6328740122079822,
+     "xsi": "0.7660",
+     "xsr": "0.4848",
+     "xn": "1.580",
+     "xs": "0.6329",
+     "xA": "39.3"
     },
     {
      "band": 2,
+     "i": 44,
+     "r": 28,
      "q": "A ray of light passes from air into a block of a clear material. The angle of incidence is 44° and the angle of refraction is 28°. Calculate the critical angle for the material. Give your answer to 3 significant figures.",
      "u": "°",
      "answer": 42.518704,
      "w1": 39.52119635864218,
      "w2": 47.48129559241818,
-     "w3": 0.675830858376739
+     "w3": 0.675830858376739,
+     "xsi": "0.6947",
+     "xsr": "0.4695",
+     "xn": "1.480",
+     "xs": "0.6757",
+     "xA": "42.5"
     },
     {
      "band": 2,
+     "i": 60,
+     "r": 33,
      "q": "A ray of light passes from air into a block of a clear material. The angle of incidence is 60° and the angle of refraction is 33°. Calculate the critical angle for the material. Give your answer to 3 significant figures.",
      "u": "°",
      "answer": 38.968644,
      "w1": 33.36701296923175,
      "w2": 51.03135635001071,
-     "w3": 0.6288949869542079
+     "w3": 0.6288949869542079,
+     "xsi": "0.8660",
+     "xsr": "0.5446",
+     "xn": "1.590",
+     "xs": "0.6289",
+     "xA": "39"
     },
     {
      "band": 2,
+     "i": 33,
+     "r": 21,
      "q": "A ray of light passes from air into a block of a clear material. The angle of incidence is 33° and the angle of refraction is 21°. Calculate the critical angle for the material. Give your answer to 3 significant figures.",
      "u": "°",
      "answer": 41.146886,
      "w1": 39.52119635864218,
      "w2": 48.85311441311022,
-     "w3": 0.6579916724760878
+     "w3": 0.6579916724760878,
+     "xsi": "0.5446",
+     "xsr": "0.3584",
+     "xn": "1.520",
+     "xs": "0.6579",
+     "xA": "41.1"
     },
     {
      "band": 2,
+     "i": 50,
+     "r": 34,
      "q": "A ray of light passes from air into a block of a clear material. The angle of incidence is 50° and the angle of refraction is 34°. Calculate the critical angle for the material. Give your answer to 3 significant figures.",
      "u": "°",
      "answer": 46.884256,
      "w1": 42.843643043596344,
      "w2": 43.115744300725474,
-     "w3": 0.7299744923335942
+     "w3": 0.7299744923335942,
+     "xsi": "0.7660",
+     "xsr": "0.5592",
+     "xn": "1.370",
+     "xs": "0.7299",
+     "xA": "46.9"
     }
    ],
-   "feedback": "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, substitute sin c first, then rearrange. A refractive index is always more than 1.",
+   "feedback": "First find n from the angles in air and in the material, then use sin c = 1 ÷ n.\nn = sin i ÷ sin r\nn = sin {i}° ÷ sin {r}°\nn = {xsi} ÷ {xsr}\nn = {xn}\nsin c = 1 ÷ n\nsin c = 1 ÷ {xn}\nsin c = {xs}\nc = sin⁻¹ {xs}\nc = {xA}°",
    "key_terms": [
     "critical angle",
     "refractive index"
@@ -26530,7 +27335,12 @@
      "dd": 680,
      "tt": 2.0,
      "answer": 340,
-     "q": "Two students stand 680 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 2.0 s. Calculate the speed of sound."
+     "q": "Two students stand 680 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 2.0 s. Calculate the speed of sound.",
+     "xt": "2.0",
+     "xT": "2",
+     "xD": "680",
+     "xd": "680",
+     "xA": "340"
     },
     {
      "band": 0,
@@ -26539,7 +27349,12 @@
      "dd": 495,
      "tt": 1.5,
      "answer": 330,
-     "q": "Two students stand 495 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 1.5 s. Calculate the speed of sound."
+     "q": "Two students stand 495 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 1.5 s. Calculate the speed of sound.",
+     "xt": "1.5",
+     "xT": "1.5",
+     "xD": "495",
+     "xd": "495",
+     "xA": "330"
     },
     {
      "band": 0,
@@ -26548,7 +27363,12 @@
      "dd": 510,
      "tt": 1.5,
      "answer": 340,
-     "q": "Two students stand 510 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 1.5 s. Calculate the speed of sound."
+     "q": "Two students stand 510 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 1.5 s. Calculate the speed of sound.",
+     "xt": "1.5",
+     "xT": "1.5",
+     "xD": "510",
+     "xd": "510",
+     "xA": "340"
     },
     {
      "band": 0,
@@ -26557,7 +27377,12 @@
      "dd": 640,
      "tt": 2.0,
      "answer": 320,
-     "q": "Two students stand 640 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 2.0 s. Calculate the speed of sound."
+     "q": "Two students stand 640 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 2.0 s. Calculate the speed of sound.",
+     "xt": "2.0",
+     "xT": "2",
+     "xD": "640",
+     "xd": "640",
+     "xA": "320"
     },
     {
      "band": 0,
@@ -26566,7 +27391,12 @@
      "dd": 700,
      "tt": 2.0,
      "answer": 350,
-     "q": "Two students stand 700 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 2.0 s. Calculate the speed of sound."
+     "q": "Two students stand 700 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 2.0 s. Calculate the speed of sound.",
+     "xt": "2.0",
+     "xT": "2",
+     "xD": "700",
+     "xd": "700",
+     "xA": "350"
     },
     {
      "band": 0,
@@ -26575,10 +27405,15 @@
      "dd": 660,
      "tt": 2.0,
      "answer": 330,
-     "q": "Two students stand 660 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 2.0 s. Calculate the speed of sound."
+     "q": "Two students stand 660 m apart on a playing field. One bangs two wooden blocks together. The other starts a stopwatch when she sees the blocks hit and stops it when she hears the bang. Her mean time is 2.0 s. Calculate the speed of sound.",
+     "xt": "2.0",
+     "xT": "2",
+     "xD": "660",
+     "xd": "660",
+     "xA": "330"
     }
    ],
-   "feedback": "Speed = distance ÷ time, with the distance in metres and the time in seconds: 1 km is 1000 m and 1 ms is 0.001 s. Sound in air travels at about 330–340 m/s, so check your answer is close to that.",
+   "feedback": "speed = distance ÷ time\nspeed = {D} ÷ {xt}\nspeed = {xA} m/s\nSound in air travels at about 330–340 m/s, so check your answer is close to that.",
    "key_terms": [
     "speed of sound",
     "distance",
@@ -26622,7 +27457,12 @@
      "dd": 0.68,
      "tt": 2.0,
      "answer": 340,
-     "q": "Two students stand 0.68 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 2.0 s. Calculate the speed of sound in m/s."
+     "q": "Two students stand 0.68 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 2.0 s. Calculate the speed of sound in m/s.",
+     "xt": "2.0",
+     "xT": "2",
+     "xD": "680",
+     "xd": "0.68",
+     "xA": "340"
     },
     {
      "band": 1,
@@ -26631,7 +27471,12 @@
      "dd": 0.99,
      "tt": 3.0,
      "answer": 330,
-     "q": "Two students stand 0.99 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 3.0 s. Calculate the speed of sound in m/s."
+     "q": "Two students stand 0.99 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 3.0 s. Calculate the speed of sound in m/s.",
+     "xt": "3.0",
+     "xT": "3",
+     "xD": "990",
+     "xd": "0.99",
+     "xA": "330"
     },
     {
      "band": 1,
@@ -26640,7 +27485,12 @@
      "dd": 1.02,
      "tt": 3.0,
      "answer": 340,
-     "q": "Two students stand 1.02 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 3.0 s. Calculate the speed of sound in m/s."
+     "q": "Two students stand 1.02 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 3.0 s. Calculate the speed of sound in m/s.",
+     "xt": "3.0",
+     "xT": "3",
+     "xD": "1020",
+     "xd": "1.02",
+     "xA": "340"
     },
     {
      "band": 1,
@@ -26649,7 +27499,12 @@
      "dd": 0.85,
      "tt": 2.5,
      "answer": 340,
-     "q": "Two students stand 0.85 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 2.5 s. Calculate the speed of sound in m/s."
+     "q": "Two students stand 0.85 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 2.5 s. Calculate the speed of sound in m/s.",
+     "xt": "2.5",
+     "xT": "2.5",
+     "xD": "850",
+     "xd": "0.85",
+     "xA": "340"
     },
     {
      "band": 1,
@@ -26658,7 +27513,12 @@
      "dd": 0.96,
      "tt": 3.0,
      "answer": 320,
-     "q": "Two students stand 0.96 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 3.0 s. Calculate the speed of sound in m/s."
+     "q": "Two students stand 0.96 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 3.0 s. Calculate the speed of sound in m/s.",
+     "xt": "3.0",
+     "xT": "3",
+     "xD": "960",
+     "xd": "0.96",
+     "xA": "320"
     },
     {
      "band": 1,
@@ -26667,10 +27527,15 @@
      "dd": 1.4,
      "tt": 4.0,
      "answer": 350,
-     "q": "Two students stand 1.4 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 4.0 s. Calculate the speed of sound in m/s."
+     "q": "Two students stand 1.4 km apart, measured on a map. One fires a starting pistol. The other starts a stopwatch when she sees the smoke and stops it when she hears the bang. Her mean time is 4.0 s. Calculate the speed of sound in m/s.",
+     "xt": "4.0",
+     "xT": "4",
+     "xD": "1400",
+     "xd": "1.4",
+     "xA": "350"
     }
    ],
-   "feedback": "Speed = distance ÷ time, with the distance in metres and the time in seconds: 1 km is 1000 m and 1 ms is 0.001 s. Sound in air travels at about 330–340 m/s, so check your answer is close to that.",
+   "feedback": "Change km to m first: 1 km is 1000 m.\ndistance = {dd} × 1000\ndistance = {xD} m\nspeed = distance ÷ time\nspeed = {xD} ÷ {xt}\nspeed = {xA} m/s\nSound in air travels at about 330–340 m/s, so check your answer is close to that.",
    "key_terms": [
     "speed of sound",
     "distance",
@@ -26714,7 +27579,12 @@
      "dd": 5.1,
      "tt": 15,
      "answer": 340,
-     "q": "Two microphones are placed 5.1 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 15 ms. Calculate the speed of sound."
+     "q": "Two microphones are placed 5.1 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 15 ms. Calculate the speed of sound.",
+     "xt": "0.0",
+     "xT": "0.015",
+     "xD": "5.1",
+     "xd": "5.1",
+     "xA": "340"
     },
     {
      "band": 2,
@@ -26723,7 +27593,12 @@
      "dd": 3.3,
      "tt": 10,
      "answer": 330,
-     "q": "Two microphones are placed 3.3 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 10 ms. Calculate the speed of sound."
+     "q": "Two microphones are placed 3.3 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 10 ms. Calculate the speed of sound.",
+     "xt": "0.0",
+     "xT": "0.01",
+     "xD": "3.3",
+     "xd": "3.3",
+     "xA": "330"
     },
     {
      "band": 2,
@@ -26732,7 +27607,12 @@
      "dd": 6.8,
      "tt": 20,
      "answer": 340,
-     "q": "Two microphones are placed 6.8 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 20 ms. Calculate the speed of sound."
+     "q": "Two microphones are placed 6.8 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 20 ms. Calculate the speed of sound.",
+     "xt": "0.0",
+     "xT": "0.02",
+     "xD": "6.8",
+     "xd": "6.8",
+     "xA": "340"
     },
     {
      "band": 2,
@@ -26741,7 +27621,12 @@
      "dd": 1.7,
      "tt": 5,
      "answer": 340,
-     "q": "Two microphones are placed 1.7 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 5 ms. Calculate the speed of sound."
+     "q": "Two microphones are placed 1.7 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 5 ms. Calculate the speed of sound.",
+     "xt": "0.0",
+     "xT": "0.005",
+     "xD": "1.7",
+     "xd": "1.7",
+     "xA": "340"
     },
     {
      "band": 2,
@@ -26750,7 +27635,12 @@
      "dd": 4.0,
      "tt": 12.5,
      "answer": 320,
-     "q": "Two microphones are placed 4 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 12.5 ms. Calculate the speed of sound."
+     "q": "Two microphones are placed 4 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 12.5 ms. Calculate the speed of sound.",
+     "xt": "0.0",
+     "xT": "0.0125",
+     "xD": "4",
+     "xd": "4",
+     "xA": "320"
     },
     {
      "band": 2,
@@ -26759,10 +27649,15 @@
      "dd": 7.0,
      "tt": 20,
      "answer": 350,
-     "q": "Two microphones are placed 7 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 20 ms. Calculate the speed of sound."
+     "q": "Two microphones are placed 7 m apart, in line with a loudspeaker that makes a sharp click. An electronic timer starts when the click reaches the first microphone and stops when it reaches the second. The timer reads 20 ms. Calculate the speed of sound.",
+     "xt": "0.0",
+     "xT": "0.02",
+     "xD": "7",
+     "xd": "7",
+     "xA": "350"
     }
    ],
-   "feedback": "Speed = distance ÷ time, with the distance in metres and the time in seconds: 1 km is 1000 m and 1 ms is 0.001 s. Sound in air travels at about 330–340 m/s, so check your answer is close to that.",
+   "feedback": "Change ms to s first: 1 ms is 0.001 s, so divide by 1000.\ntime = {tt} ÷ 1000\ntime = {xT} s\nspeed = distance ÷ time\nspeed = {xd} ÷ {xT}\nspeed = {xA} m/s\nSound in air travels at about 330–340 m/s, so check your answer is close to that.",
    "key_terms": [
     "speed of sound",
     "distance",
@@ -26806,7 +27701,11 @@
      "TT": 0.3,
      "N": 1,
      "answer": 340,
-     "q": "A student stands 51 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.30 s. Calculate the speed of sound."
+     "q": "A student stands 51 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.30 s. Calculate the speed of sound.",
+     "x2D": "102",
+     "xTI": "0.30",
+     "xTT": "0.3",
+     "xA": "340"
     },
     {
      "band": 0,
@@ -26815,7 +27714,11 @@
      "TT": 0.4,
      "N": 1,
      "answer": 330,
-     "q": "A student stands 66 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.40 s. Calculate the speed of sound."
+     "q": "A student stands 66 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.40 s. Calculate the speed of sound.",
+     "x2D": "132",
+     "xTI": "0.40",
+     "xTT": "0.4",
+     "xA": "330"
     },
     {
      "band": 0,
@@ -26824,7 +27727,11 @@
      "TT": 0.5,
      "N": 1,
      "answer": 340,
-     "q": "A student stands 85 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.50 s. Calculate the speed of sound."
+     "q": "A student stands 85 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.50 s. Calculate the speed of sound.",
+     "x2D": "170",
+     "xTI": "0.50",
+     "xTT": "0.5",
+     "xA": "340"
     },
     {
      "band": 0,
@@ -26833,7 +27740,11 @@
      "TT": 0.4,
      "N": 1,
      "answer": 350,
-     "q": "A student stands 70 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.40 s. Calculate the speed of sound."
+     "q": "A student stands 70 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.40 s. Calculate the speed of sound.",
+     "x2D": "140",
+     "xTI": "0.40",
+     "xTT": "0.4",
+     "xA": "350"
     },
     {
      "band": 0,
@@ -26842,7 +27753,11 @@
      "TT": 0.3,
      "N": 1,
      "answer": 320,
-     "q": "A student stands 48 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.30 s. Calculate the speed of sound."
+     "q": "A student stands 48 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.30 s. Calculate the speed of sound.",
+     "x2D": "96",
+     "xTI": "0.30",
+     "xTT": "0.3",
+     "xA": "320"
     },
     {
      "band": 0,
@@ -26851,10 +27766,14 @@
      "TT": 0.6,
      "N": 1,
      "answer": 330,
-     "q": "A student stands 99 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.60 s. Calculate the speed of sound."
+     "q": "A student stands 99 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. The time between one clap and the next is 0.60 s. Calculate the speed of sound.",
+     "x2D": "198",
+     "xTI": "0.60",
+     "xTT": "0.6",
+     "xA": "330"
     }
    ],
-   "feedback": "Between claps, the sound goes to the wall and back: 2 × the distance. Find the time for one interval (total time ÷ number of intervals, using the mean of any repeats), then speed = 2 × distance ÷ time for one interval.",
+   "feedback": "Between claps, the sound goes to the wall and back, so it travels 2 × the distance to the wall.\ndistance = 2 × {D}\ndistance = {x2D} m\nspeed = distance ÷ time\nspeed = {x2D} ÷ {xTI}\nspeed = {xA} m/s",
    "key_terms": [
     "speed of sound",
     "echo",
@@ -26896,7 +27815,11 @@
      "TT": 6.0,
      "N": 20,
      "answer": 340,
-     "q": "A student stands 51 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps: 6.0 s. Calculate the speed of sound."
+     "q": "A student stands 51 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps: 6.0 s. Calculate the speed of sound.",
+     "x2D": "102",
+     "xTI": "0.3",
+     "xTT": "6.0",
+     "xA": "340"
     },
     {
      "band": 1,
@@ -26905,7 +27828,11 @@
      "TT": 8.0,
      "N": 20,
      "answer": 330,
-     "q": "A student stands 66 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps: 8.0 s. Calculate the speed of sound."
+     "q": "A student stands 66 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps: 8.0 s. Calculate the speed of sound.",
+     "x2D": "132",
+     "xTI": "0.4",
+     "xTT": "8.0",
+     "xA": "330"
     },
     {
      "band": 1,
@@ -26914,7 +27841,11 @@
      "TT": 5.0,
      "N": 10,
      "answer": 340,
-     "q": "A student stands 85 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 10 intervals between claps: 5.0 s. Calculate the speed of sound."
+     "q": "A student stands 85 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 10 intervals between claps: 5.0 s. Calculate the speed of sound.",
+     "x2D": "170",
+     "xTI": "0.5",
+     "xTT": "5.0",
+     "xA": "340"
     },
     {
      "band": 1,
@@ -26923,7 +27854,11 @@
      "TT": 8.0,
      "N": 20,
      "answer": 350,
-     "q": "A student stands 70 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps: 8.0 s. Calculate the speed of sound."
+     "q": "A student stands 70 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps: 8.0 s. Calculate the speed of sound.",
+     "x2D": "140",
+     "xTI": "0.4",
+     "xTT": "8.0",
+     "xA": "350"
     },
     {
      "band": 1,
@@ -26932,7 +27867,11 @@
      "TT": 6.0,
      "N": 20,
      "answer": 320,
-     "q": "A student stands 48 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps: 6.0 s. Calculate the speed of sound."
+     "q": "A student stands 48 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps: 6.0 s. Calculate the speed of sound.",
+     "x2D": "96",
+     "xTI": "0.3",
+     "xTT": "6.0",
+     "xA": "320"
     },
     {
      "band": 1,
@@ -26941,10 +27880,14 @@
      "TT": 6.0,
      "N": 10,
      "answer": 330,
-     "q": "A student stands 99 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 10 intervals between claps: 6.0 s. Calculate the speed of sound."
+     "q": "A student stands 99 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 10 intervals between claps: 6.0 s. Calculate the speed of sound.",
+     "x2D": "198",
+     "xTI": "0.6",
+     "xTT": "6.0",
+     "xA": "330"
     }
    ],
-   "feedback": "Between claps, the sound goes to the wall and back: 2 × the distance. Find the time for one interval (total time ÷ number of intervals, using the mean of any repeats), then speed = 2 × distance ÷ time for one interval.",
+   "feedback": "Between claps, the sound goes to the wall and back: 2 × the distance. First find the time for one interval.\ntime for one interval = {xTT} ÷ {N}\ntime for one interval = {xTI} s\ndistance = 2 × {D}\ndistance = {x2D} m\nspeed = distance ÷ time\nspeed = {x2D} ÷ {xTI}\nspeed = {xA} m/s",
    "key_terms": [
     "speed of sound",
     "echo",
@@ -26986,7 +27929,15 @@
      "TT": 6.1,
      "N": 20,
      "answer": 340.983606557,
-     "q": "A student stands 52 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 6.2 s, 6.0 s and 6.1 s. Calculate the speed of sound."
+     "ra": "6.2",
+     "rb": "6.0",
+     "rc": "6.1",
+     "rs": "18.3",
+     "q": "A student stands 52 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 6.2 s, 6.0 s and 6.1 s. Calculate the speed of sound.",
+     "x2D": "104",
+     "xTI": "0.305",
+     "xTT": "6.1",
+     "xA": "341"
     },
     {
      "band": 2,
@@ -26995,7 +27946,15 @@
      "TT": 7.2,
      "N": 20,
      "answer": 338.888888889,
-     "q": "A student stands 61 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 7.3 s, 7.1 s and 7.2 s. Calculate the speed of sound."
+     "ra": "7.3",
+     "rb": "7.1",
+     "rc": "7.2",
+     "rs": "21.6",
+     "q": "A student stands 61 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 7.3 s, 7.1 s and 7.2 s. Calculate the speed of sound.",
+     "x2D": "122",
+     "xTI": "0.36",
+     "xTT": "7.2",
+     "xA": "339"
     },
     {
      "band": 2,
@@ -27004,7 +27963,15 @@
      "TT": 8.8,
      "N": 20,
      "answer": 340.909090909,
-     "q": "A student stands 75 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 8.9 s, 8.7 s and 8.8 s. Calculate the speed of sound."
+     "ra": "8.9",
+     "rb": "8.7",
+     "rc": "8.8",
+     "rs": "26.4",
+     "q": "A student stands 75 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 8.9 s, 8.7 s and 8.8 s. Calculate the speed of sound.",
+     "x2D": "150",
+     "xTI": "0.44",
+     "xTT": "8.8",
+     "xA": "341"
     },
     {
      "band": 2,
@@ -27013,7 +27980,15 @@
      "TT": 9.5,
      "N": 20,
      "answer": 341.052631579,
-     "q": "A student stands 81 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 9.6 s, 9.4 s and 9.5 s. Calculate the speed of sound."
+     "ra": "9.6",
+     "rb": "9.4",
+     "rc": "9.5",
+     "rs": "28.5",
+     "q": "A student stands 81 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 9.6 s, 9.4 s and 9.5 s. Calculate the speed of sound.",
+     "x2D": "162",
+     "xTI": "0.475",
+     "xTT": "9.5",
+     "xA": "341"
     },
     {
      "band": 2,
@@ -27022,10 +27997,18 @@
      "TT": 5.9,
      "N": 20,
      "answer": 338.983050847,
-     "q": "A student stands 50 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 6.0 s, 5.8 s and 5.9 s. Calculate the speed of sound."
+     "ra": "6.0",
+     "rb": "5.8",
+     "rc": "5.9",
+     "rs": "17.7",
+     "q": "A student stands 50 m from a tall wall and claps. She claps again each time she hears the echo of the clap before, so the time between claps is the time for the sound to reach the wall and come back. She times 20 intervals between claps three times: 6.0 s, 5.8 s and 5.9 s. Calculate the speed of sound.",
+     "x2D": "100",
+     "xTI": "0.295",
+     "xTT": "5.9",
+     "xA": "339"
     }
    ],
-   "feedback": "Between claps, the sound goes to the wall and back: 2 × the distance. Find the time for one interval (total time ÷ number of intervals, using the mean of any repeats), then speed = 2 × distance ÷ time for one interval.",
+   "feedback": "Between claps, the sound goes to the wall and back: 2 × the distance. First find the mean of the repeats, then the time for one interval.\nmean = ({ra} + {rb} + {rc}) ÷ 3\nmean = {rs} ÷ 3\nmean = {xTT} s\ntime for one interval = {xTT} ÷ {N}\ntime for one interval = {xTI} s\ndistance = 2 × {D}\ndistance = {x2D} m\nspeed = distance ÷ time\nspeed = {x2D} ÷ {xTI}\nspeed = {xA} m/s",
    "key_terms": [
     "speed of sound",
     "echo",
@@ -27501,38 +28484,78 @@
      "r": "1.52 s, 1.48 s, 1.95 s, 1.50 s, 1.50 s",
      "M5": 1.59,
      "M4": 1.5,
-     "answer": 340
+     "answer": 340,
+     "xbad": "1.95",
+     "g1": "1.52",
+     "g2": "1.48",
+     "g3": "1.50",
+     "g4": "1.50",
+     "xS": "6.00",
+     "xM": "1.50",
+     "xA": "340"
     },
     {
      "D": 660,
      "r": "2.02 s, 1.98 s, 2.00 s, 1.55 s, 2.00 s",
      "M5": 1.91,
      "M4": 2.0,
-     "answer": 330
+     "answer": 330,
+     "xbad": "1.55",
+     "g1": "2.02",
+     "g2": "1.98",
+     "g3": "2.00",
+     "g4": "2.00",
+     "xS": "8.00",
+     "xM": "2.00",
+     "xA": "330"
     },
     {
      "D": 680,
      "r": "1.98 s, 2.40 s, 2.02 s, 2.01 s, 1.99 s",
      "M5": 2.08,
      "M4": 2.0,
-     "answer": 340
+     "answer": 340,
+     "xbad": "2.40",
+     "g1": "1.98",
+     "g2": "2.02",
+     "g3": "2.01",
+     "g4": "1.99",
+     "xS": "8.00",
+     "xM": "2.00",
+     "xA": "340"
     },
     {
      "D": 480,
      "r": "1.49 s, 1.51 s, 1.50 s, 1.12 s, 1.50 s",
      "M5": 1.424,
      "M4": 1.5,
-     "answer": 320
+     "answer": 320,
+     "xbad": "1.12",
+     "g1": "1.49",
+     "g2": "1.51",
+     "g3": "1.50",
+     "g4": "1.50",
+     "xS": "6.00",
+     "xM": "1.50",
+     "xA": "320"
     },
     {
      "D": 700,
      "r": "2.00 s, 2.02 s, 1.98 s, 2.60 s, 2.00 s",
      "M5": 2.12,
      "M4": 2.0,
-     "answer": 350
+     "answer": 350,
+     "xbad": "2.60",
+     "g1": "2.00",
+     "g2": "2.02",
+     "g3": "1.98",
+     "g4": "2.00",
+     "xS": "8.00",
+     "xM": "2.00",
+     "xA": "350"
     }
    ],
-   "feedback": "One reading is far from the others: it is anomalous, so leave it out. Take the mean of the other four, then speed = distance ÷ mean time.",
+   "feedback": "One reading, {xbad} s, is far from the others: it is anomalous, so leave it out and take the mean of the other four.\nmean = ({g1} + {g2} + {g3} + {g4}) ÷ 4\nmean = {xS} ÷ 4\nmean = {xM} s\nspeed = distance ÷ time\nspeed = {D} ÷ {xM}\nspeed = {xA} m/s",
    "key_terms": [
     "anomalous result",
     "mean",
@@ -28150,35 +29173,47 @@
     {
      "f": 1500,
      "cm": 22.4,
-     "answer": 336
+     "answer": 336,
+     "xL": "0.224",
+     "xA": "336"
     },
     {
      "f": 1200,
      "cm": 28.8,
-     "answer": 345.6
+     "answer": 345.6,
+     "xL": "0.288",
+     "xA": "346"
     },
     {
      "f": 2000,
      "cm": 16.6,
-     "answer": 332
+     "answer": 332,
+     "xL": "0.166",
+     "xA": "332"
     },
     {
      "f": 800,
      "cm": 41.5,
-     "answer": 332
+     "answer": 332,
+     "xL": "0.415",
+     "xA": "332"
     },
     {
      "f": 2500,
      "cm": 13.4,
-     "answer": 335
+     "answer": 335,
+     "xL": "0.134",
+     "xA": "335"
     },
     {
      "f": 1000,
      "cm": 34.6,
-     "answer": 346
+     "answer": 346,
+     "xL": "0.346",
+     "xA": "346"
     }
    ],
-   "feedback": "When the traces first line up again, peak above peak, the microphones are one wavelength apart. Change cm to m (÷ 100), then wave speed = frequency × wavelength.",
+   "feedback": "When the traces first line up again, peak above peak, the microphones are one wavelength apart. Change cm to m first: divide by 100.\nλ = {cm} ÷ 100\nλ = {xL} m\nv = f × λ\nv = {f} × {xL}\nv = {xA} m/s",
    "key_terms": [
     "speed of sound",
     "wavelength",
@@ -28215,45 +29250,63 @@
      "t2": 2.1,
      "d2": 680.0,
      "single": 323.80952381,
-     "answer": 340
+     "answer": 340,
+     "xd2": "680",
+     "xdt": "2.0",
+     "xA": "340"
     },
     {
      "off": 0.2,
      "t2": 2.2,
      "d2": 680.0,
      "single": 309.090909091,
-     "answer": 340
+     "answer": 340,
+     "xd2": "680",
+     "xdt": "2.0",
+     "xA": "340"
     },
     {
      "off": 0.1,
      "t2": 2.1,
      "d2": 700.0,
      "single": 333.333333333,
-     "answer": 350
+     "answer": 350,
+     "xd2": "700",
+     "xdt": "2.0",
+     "xA": "350"
     },
     {
      "off": 0.2,
      "t2": 2.2,
      "d2": 700.0,
      "single": 318.181818182,
-     "answer": 350
+     "answer": 350,
+     "xd2": "700",
+     "xdt": "2.0",
+     "xA": "350"
     },
     {
      "off": 0.1,
      "t2": 2.1,
      "d2": 640.0,
      "single": 304.761904762,
-     "answer": 320
+     "answer": 320,
+     "xd2": "640",
+     "xdt": "2.0",
+     "xA": "320"
     },
     {
      "off": 0.2,
      "t2": 2.2,
      "d2": 640.0,
      "single": 290.909090909,
-     "answer": 320
+     "answer": 320,
+     "xd2": "640",
+     "xdt": "2.0",
+     "xA": "320"
     }
    ],
-   "feedback": "Speed is the gradient: change in distance ÷ change in time, using two points on the line far apart. The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.",
+   "feedback": "Speed is the gradient of a distance-time graph: change in distance ÷ change in time, using two points on the line far apart, such as ({off} s, 0 m) and ({t2} s, {xd2} m). The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.\ngradient = change in distance ÷ change in time\ngradient = {xd2} ÷ ({t2} − {off})\ngradient = {xd2} ÷ {xdt}\ngradient = {xA} m/s",
    "key_terms": [
     "speed of sound",
     "gradient",
@@ -28912,7 +29965,8 @@
      "ay77": 5.1111,
      "ay78": 4.7654,
      "ay79": 4.3902,
-     "ay80": 4.0
+     "ay80": 4.0,
+     "xA": "10"
     },
     {
      "g": 10,
@@ -28999,7 +30053,8 @@
      "ay77": 2.638,
      "ay78": 3.0729,
      "ay79": 3.5307,
-     "ay80": 4.0
+     "ay80": 4.0,
+     "xA": "30"
     },
     {
      "g": 2,
@@ -29086,7 +30141,8 @@
      "ay77": 1.9775,
      "ay78": 2.5305,
      "ay79": 3.2275,
-     "ay80": 4.0
+     "ay80": 4.0,
+     "xA": "5"
     },
     {
      "g": 20,
@@ -29173,7 +30229,8 @@
      "ay77": 4.8334,
      "ay78": 4.574,
      "ay79": 4.2926,
-     "ay80": 4.0
+     "ay80": 4.0,
+     "xA": "30"
     },
     {
      "g": 4,
@@ -29260,10 +30317,11 @@
      "ay77": 2.411,
      "ay78": 2.9184,
      "ay79": 3.4525,
-     "ay80": 4.0
+     "ay80": 4.0,
+     "xA": "14"
     }
    ],
-   "feedback": "Amplitude is measured from the middle line (where the trace sits with no sound) to the top of a wave: count those squares and multiply by the mV per square. Top to bottom is twice the amplitude.",
+   "feedback": "Amplitude is measured from the middle line (where the trace sits with no sound) to the top of a wave. Top to bottom is twice the amplitude. Here the top of a wave is {A} squares above the middle line.\namplitude = {A} × {g}\namplitude = {xA} mV",
    "key_terms": [
     "amplitude",
     "oscilloscope",
@@ -29742,7 +30800,12 @@
      "tu": "ms",
      "S": 0.001,
      "answer": 500,
-     "q": "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen. The time base is 0.5 ms per square. Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen. The time base is 0.5 ms per square. Calculate the frequency of the sound.",
+     "xN": "4",
+     "xTms": "2",
+     "xT": "0.002",
+     "xTb": "0.002",
+     "xA": "500"
     },
     {
      "band": 0,
@@ -29753,7 +30816,12 @@
      "tu": "ms",
      "S": 0.001,
      "answer": 1000,
-     "q": "On an oscilloscope trace of a sound, one complete wave spans 5 squares across the screen. The time base is 0.2 ms per square. Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, one complete wave spans 5 squares across the screen. The time base is 0.2 ms per square. Calculate the frequency of the sound.",
+     "xN": "5",
+     "xTms": "1",
+     "xT": "0.001",
+     "xTb": "0.001",
+     "xA": "1000"
     },
     {
      "band": 0,
@@ -29764,7 +30832,12 @@
      "tu": "ms",
      "S": 0.001,
      "answer": 250,
-     "q": "On an oscilloscope trace of a sound, one complete wave spans 2 squares across the screen. The time base is 2 ms per square. Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, one complete wave spans 2 squares across the screen. The time base is 2 ms per square. Calculate the frequency of the sound.",
+     "xN": "2",
+     "xTms": "4",
+     "xT": "0.004",
+     "xTb": "0.004",
+     "xA": "250"
     },
     {
      "band": 0,
@@ -29775,7 +30848,12 @@
      "tu": "ms",
      "S": 0.001,
      "answer": 250,
-     "q": "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen. The time base is 1 ms per square. Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen. The time base is 1 ms per square. Calculate the frequency of the sound.",
+     "xN": "4",
+     "xTms": "4",
+     "xT": "0.004",
+     "xTb": "0.004",
+     "xA": "250"
     },
     {
      "band": 0,
@@ -29786,7 +30864,12 @@
      "tu": "ms",
      "S": 0.001,
      "answer": 200,
-     "q": "On an oscilloscope trace of a sound, one complete wave spans 5 squares across the screen. The time base is 1 ms per square. Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, one complete wave spans 5 squares across the screen. The time base is 1 ms per square. Calculate the frequency of the sound.",
+     "xN": "5",
+     "xTms": "5",
+     "xT": "0.005",
+     "xTb": "0.005",
+     "xA": "200"
     },
     {
      "band": 0,
@@ -29797,10 +30880,15 @@
      "tu": "ms",
      "S": 0.001,
      "answer": 1000,
-     "q": "On an oscilloscope trace of a sound, one complete wave spans 2 squares across the screen. The time base is 0.5 ms per square. Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, one complete wave spans 2 squares across the screen. The time base is 0.5 ms per square. Calculate the frequency of the sound.",
+     "xN": "2",
+     "xTms": "1",
+     "xT": "0.001",
+     "xTb": "0.001",
+     "xA": "1000"
     }
    ],
-   "feedback": "The time period, T, is squares for one complete wave × time base. Change ms or µs to seconds, then f = 1 ÷ T. Reading across several waves and dividing by the number of waves is more accurate.",
+   "feedback": "The time period is squares for one complete wave × time base. Change ms to s (÷ 1000) before using f = 1 ÷ T.\nT = {N} × {tb} ms\nT = {xTms} ms\nT = {xTms} ÷ 1000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ {xTb}\nf = {xA} Hz",
    "key_terms": [
     "time period",
     "time base",
@@ -29847,7 +30935,12 @@
      "tu": "ms",
      "S": 0.001,
      "answer": 500,
-     "q": "On an oscilloscope trace of a sound, 2 complete waves span 8 squares across the screen. The time base is 0.5 ms per square. Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, 2 complete waves span 8 squares across the screen. The time base is 0.5 ms per square. Calculate the frequency of the sound.",
+     "xN": "4",
+     "xTms": "2",
+     "xT": "0.002",
+     "xTb": "0.002",
+     "xA": "500"
     },
     {
      "band": 1,
@@ -29858,7 +30951,12 @@
      "tu": "ms",
      "S": 0.001,
      "answer": 2000,
-     "q": "On an oscilloscope trace of a sound, 4 complete waves span 10 squares across the screen. The time base is 0.2 ms per square. Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, 4 complete waves span 10 squares across the screen. The time base is 0.2 ms per square. Calculate the frequency of the sound.",
+     "xN": "2.5",
+     "xTms": "0.5",
+     "xT": "5 × 10⁻⁴",
+     "xTb": "(5 × 10⁻⁴)",
+     "xA": "2000"
     },
     {
      "band": 1,
@@ -29869,7 +30967,12 @@
      "tu": "ms",
      "S": 0.001,
      "answer": 200,
-     "q": "On an oscilloscope trace of a sound, 2 complete waves span 10 squares across the screen. The time base is 1 ms per square. Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, 2 complete waves span 10 squares across the screen. The time base is 1 ms per square. Calculate the frequency of the sound.",
+     "xN": "5",
+     "xTms": "5",
+     "xT": "0.005",
+     "xTb": "0.005",
+     "xA": "200"
     },
     {
      "band": 1,
@@ -29880,7 +30983,12 @@
      "tu": "ms",
      "S": 0.001,
      "answer": 5000,
-     "q": "On an oscilloscope trace of a sound, 5 complete waves span 10 squares across the screen. The time base is 0.1 ms per square. Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, 5 complete waves span 10 squares across the screen. The time base is 0.1 ms per square. Calculate the frequency of the sound.",
+     "xN": "2",
+     "xTms": "0.2",
+     "xT": "2 × 10⁻⁴",
+     "xTb": "(2 × 10⁻⁴)",
+     "xA": "5000"
     },
     {
      "band": 1,
@@ -29891,7 +30999,12 @@
      "tu": "ms",
      "S": 0.001,
      "answer": 1000,
-     "q": "On an oscilloscope trace of a sound, 3 complete waves span 6 squares across the screen. The time base is 0.5 ms per square. Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, 3 complete waves span 6 squares across the screen. The time base is 0.5 ms per square. Calculate the frequency of the sound.",
+     "xN": "2",
+     "xTms": "1",
+     "xT": "0.001",
+     "xTb": "0.001",
+     "xA": "1000"
     },
     {
      "band": 1,
@@ -29902,10 +31015,15 @@
      "tu": "ms",
      "S": 0.001,
      "answer": 1000,
-     "q": "On an oscilloscope trace of a sound, 4 complete waves span 10 squares across the screen. The time base is 0.4 ms per square. Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, 4 complete waves span 10 squares across the screen. The time base is 0.4 ms per square. Calculate the frequency of the sound.",
+     "xN": "2.5",
+     "xTms": "1",
+     "xT": "0.001",
+     "xTb": "0.001",
+     "xA": "1000"
     }
    ],
-   "feedback": "The time period, T, is squares for one complete wave × time base. Change ms or µs to seconds, then f = 1 ÷ T. Reading across several waves and dividing by the number of waves is more accurate.",
+   "feedback": "Measuring across several waves and dividing by the number of waves is more accurate. Then time period = squares for one wave × time base; change ms to s (÷ 1000).\nsquares for one wave = {NT} ÷ {K}\nsquares for one wave = {xN}\nT = {xN} × {tb} ms\nT = {xTms} ms\nT = {xTms} ÷ 1000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ {xTb}\nf = {xA} Hz",
    "key_terms": [
     "time period",
     "time base",
@@ -29952,7 +31070,12 @@
      "tu": "µs",
      "S": 1e-06,
      "answer": 5000,
-     "q": "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen. The time base is 50 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen. The time base is 50 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound.",
+     "xN": "4",
+     "xTms": "200",
+     "xT": "2 × 10⁻⁴",
+     "xTb": "(2 × 10⁻⁴)",
+     "xA": "5000"
     },
     {
      "band": 2,
@@ -29963,7 +31086,12 @@
      "tu": "µs",
      "S": 1e-06,
      "answer": 10000,
-     "q": "On an oscilloscope trace of a sound, one complete wave spans 5 squares across the screen. The time base is 20 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, one complete wave spans 5 squares across the screen. The time base is 20 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound.",
+     "xN": "5",
+     "xTms": "100",
+     "xT": "1 × 10⁻⁴",
+     "xTb": "(1 × 10⁻⁴)",
+     "xA": "10 000"
     },
     {
      "band": 2,
@@ -29974,7 +31102,12 @@
      "tu": "µs",
      "S": 1e-06,
      "answer": 5000,
-     "q": "On an oscilloscope trace of a sound, one complete wave spans 2 squares across the screen. The time base is 100 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, one complete wave spans 2 squares across the screen. The time base is 100 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound.",
+     "xN": "2",
+     "xTms": "200",
+     "xT": "2 × 10⁻⁴",
+     "xTb": "(2 × 10⁻⁴)",
+     "xA": "5000"
     },
     {
      "band": 2,
@@ -29985,7 +31118,12 @@
      "tu": "µs",
      "S": 1e-06,
      "answer": 25000,
-     "q": "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen. The time base is 10 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen. The time base is 10 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound.",
+     "xN": "4",
+     "xTms": "40",
+     "xT": "4 × 10⁻⁵",
+     "xTb": "(4 × 10⁻⁵)",
+     "xA": "25 000"
     },
     {
      "band": 2,
@@ -29996,7 +31134,12 @@
      "tu": "µs",
      "S": 1e-06,
      "answer": 20000,
-     "q": "On an oscilloscope trace of a sound, one complete wave spans 2.5 squares across the screen. The time base is 20 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, one complete wave spans 2.5 squares across the screen. The time base is 20 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound.",
+     "xN": "2.5",
+     "xTms": "50",
+     "xT": "5 × 10⁻⁵",
+     "xTb": "(5 × 10⁻⁵)",
+     "xA": "20 000"
     },
     {
      "band": 2,
@@ -30007,10 +31150,15 @@
      "tu": "µs",
      "S": 1e-06,
      "answer": 10000,
-     "q": "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen. The time base is 25 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound."
+     "q": "On an oscilloscope trace of a sound, one complete wave spans 4 squares across the screen. The time base is 25 µs per square (1 µs = 0.000 001 s). Calculate the frequency of the sound.",
+     "xN": "4",
+     "xTms": "100",
+     "xT": "1 × 10⁻⁴",
+     "xTb": "(1 × 10⁻⁴)",
+     "xA": "10 000"
     }
    ],
-   "feedback": "The time period, T, is squares for one complete wave × time base. Change ms or µs to seconds, then f = 1 ÷ T. Reading across several waves and dividing by the number of waves is more accurate.",
+   "feedback": "The time period is squares for one complete wave × time base. Change µs to s (÷ 1 000 000) before using f = 1 ÷ T.\nT = {N} × {tb} µs\nT = {xTms} µs\nT = {xTms} ÷ 1 000 000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ {xTb}\nf = {xA} Hz",
    "key_terms": [
     "time period",
     "time base",
@@ -30133,7 +31281,11 @@
      "ay77": 5.3889,
      "ay78": 4.9567,
      "ay79": 4.4877,
-     "ay80": 4.0
+     "ay80": 4.0,
+     "xTms": "2",
+     "xT": "0.002",
+     "xTb": "0.002",
+     "xA": "500"
     },
     {
      "tb": 0.2,
@@ -30220,7 +31372,11 @@
      "ay77": 3.092,
      "ay78": 3.382,
      "ay79": 3.6871,
-     "ay80": 4.0
+     "ay80": 4.0,
+     "xTms": "1",
+     "xT": "0.001",
+     "xTb": "0.001",
+     "xA": "1000"
     },
     {
      "tb": 2,
@@ -30307,7 +31463,11 @@
      "ay77": 1.5729,
      "ay78": 2.2366,
      "ay79": 3.0729,
-     "ay80": 4.0
+     "ay80": 4.0,
+     "xTms": "5",
+     "xT": "0.005",
+     "xTb": "0.005",
+     "xA": "200"
     },
     {
      "tb": 1,
@@ -30394,7 +31554,11 @@
      "ay77": 4.8334,
      "ay78": 4.574,
      "ay79": 4.2926,
-     "ay80": 4.0
+     "ay80": 4.0,
+     "xTms": "4",
+     "xT": "0.004",
+     "xTb": "0.004",
+     "xA": "250"
     },
     {
      "tb": 0.1,
@@ -30481,10 +31645,14 @@
      "ay77": 1.6903,
      "ay78": 2.2322,
      "ay79": 3.0433,
-     "ay80": 4.0
+     "ay80": 4.0,
+     "xTms": "0.2",
+     "xT": "2 × 10⁻⁴",
+     "xTb": "(2 × 10⁻⁴)",
+     "xA": "5000"
     }
    ],
-   "feedback": "Count the squares across for one complete wave (crest to next crest, or across several waves and divide). Multiply by the time base to get the period T, change ms to s, then f = 1 ÷ T.",
+   "feedback": "Count the squares across for one complete wave (crest to next crest, or across several waves and divide): here {P} squares. Multiply by the time base to get the period, and change ms to s (÷ 1000).\nT = {P} × {tb} ms\nT = {xTms} ms\nT = {xTms} ÷ 1000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ {xTb}\nf = {xA} Hz",
    "key_terms": [
     "time period",
     "time base",
@@ -30870,45 +32038,57 @@
      "tb": 0.5,
      "ns": "4",
      "tbs": "0.5",
-     "answer": 0.002
+     "answer": 0.002,
+     "xTms": "2",
+     "xA": "0.002"
     },
     {
      "N": 5,
      "tb": 2,
      "ns": "5",
      "tbs": "2",
-     "answer": 0.01
+     "answer": 0.01,
+     "xTms": "10",
+     "xA": "0.01"
     },
     {
      "N": 2.5,
      "tb": 2,
      "ns": "2.5",
      "tbs": "2",
-     "answer": 0.005
+     "answer": 0.005,
+     "xTms": "5",
+     "xA": "0.005"
     },
     {
      "N": 4,
      "tb": 5,
      "ns": "4",
      "tbs": "5",
-     "answer": 0.02
+     "answer": 0.02,
+     "xTms": "20",
+     "xA": "0.02"
     },
     {
      "N": 5,
      "tb": 0.2,
      "ns": "5",
      "tbs": "0.2",
-     "answer": 0.001
+     "answer": 0.001,
+     "xTms": "1",
+     "xA": "0.001"
     },
     {
      "N": 2,
      "tb": 2.5,
      "ns": "2",
      "tbs": "2.5",
-     "answer": 0.005
+     "answer": 0.005,
+     "xTms": "5",
+     "xA": "0.005"
     }
    ],
-   "feedback": "Time period = squares for one complete wave × time base, in ms. Then change to seconds: 1 ms is 0.001 s, so divide by 1000.",
+   "feedback": "The time period is squares for one complete wave × time base. Then change ms to s: 1 ms is 0.001 s, so divide by 1000.\nT = {ns} × {tbs} ms\nT = {xTms} ms\nT = {xTms} ÷ 1000\nT = {xA} s",
    "key_terms": [
     "time period",
     "time base",
@@ -31180,45 +32360,63 @@
      "tb": 0.5,
      "Fs": "500",
      "tbs": "0.5",
-     "answer": 4
+     "answer": 4,
+     "xT": "0.002",
+     "xTms": "2",
+     "xA": "4"
     },
     {
      "F": 250,
      "tb": 1,
      "Fs": "250",
      "tbs": "1",
-     "answer": 4
+     "answer": 4,
+     "xT": "0.004",
+     "xTms": "4",
+     "xA": "4"
     },
     {
      "F": 1000,
      "tb": 0.2,
      "Fs": "1000",
      "tbs": "0.2",
-     "answer": 5
+     "answer": 5,
+     "xT": "0.001",
+     "xTms": "1",
+     "xA": "5"
     },
     {
      "F": 2000,
      "tb": 0.1,
      "Fs": "2000",
      "tbs": "0.1",
-     "answer": 5
+     "answer": 5,
+     "xT": "5 × 10⁻⁴",
+     "xTms": "0.5",
+     "xA": "5"
     },
     {
      "F": 200,
      "tb": 2,
      "Fs": "200",
      "tbs": "2",
-     "answer": 2.5
+     "answer": 2.5,
+     "xT": "0.005",
+     "xTms": "5",
+     "xA": "2.5"
     },
     {
      "F": 400,
      "tb": 0.5,
      "Fs": "400",
      "tbs": "0.5",
-     "answer": 5
+     "answer": 5,
+     "xT": "0.0025",
+     "xTms": "2.5",
+     "xA": "5"
     }
    ],
-   "feedback": "f = 1 ÷ T gives the period in seconds; change it to ms (× 1000).\nSquares for one wave = period ÷ time base.\nFor 500 Hz the period is 0.002 s, which is 2 ms, and 2 ms ÷ 0.5 ms per square gives 4 squares.",
+   "feedback": "f = 1 ÷ T gives the period in seconds; change it to ms (× 1000). Then the number of squares for one wave is the period ÷ the time base.\nf = 1 ÷ T\n{Fs} = 1 ÷ T\nT = 1 ÷ {Fs}\nT = {xT} s\nT = {xT} × 1000\nT = {xTms} ms\nsquares for one wave = {xTms} ÷ {tbs}\nsquares for one wave = {xA}",
    "key_terms": [
     "time period",
     "time base",
@@ -31257,45 +32455,69 @@
      "tb": 1,
      "Fs": "500",
      "tbs": "1",
-     "answer": 5
+     "answer": 5,
+     "xS": "10",
+     "xT": "0.002",
+     "xTms": "2",
+     "xA": "5"
     },
     {
      "F": 1000,
      "tb": 0.5,
      "Fs": "1000",
      "tbs": "0.5",
-     "answer": 5
+     "answer": 5,
+     "xS": "5",
+     "xT": "0.001",
+     "xTms": "1",
+     "xA": "5"
     },
     {
      "F": 250,
      "tb": 2,
      "Fs": "250",
      "tbs": "2",
-     "answer": 5
+     "answer": 5,
+     "xS": "20",
+     "xT": "0.004",
+     "xTms": "4",
+     "xA": "5"
     },
     {
      "F": 400,
      "tb": 0.5,
      "Fs": "400",
      "tbs": "0.5",
-     "answer": 2
+     "answer": 2,
+     "xS": "5",
+     "xT": "0.0025",
+     "xTms": "2.5",
+     "xA": "2"
     },
     {
      "F": 2000,
      "tb": 0.2,
      "Fs": "2000",
      "tbs": "0.2",
-     "answer": 4
+     "answer": 4,
+     "xS": "2",
+     "xT": "5 × 10⁻⁴",
+     "xTms": "0.5",
+     "xA": "4"
     },
     {
      "F": 200,
      "tb": 5,
      "Fs": "200",
      "tbs": "5",
-     "answer": 10
+     "answer": 10,
+     "xS": "50",
+     "xT": "0.005",
+     "xTms": "5",
+     "xA": "10"
     }
    ],
-   "feedback": "The whole screen shows 10 × time base of time. Each wave lasts T, from f = 1 ÷ T.\nWaves on screen = screen time ÷ T.\nFor 500 Hz at 1 ms per square: 10 ms ÷ 2 ms = 5 waves.",
+   "feedback": "The whole screen shows 10 × time base of time. Each wave lasts T, from f = 1 ÷ T. Waves on screen = screen time ÷ T.\nscreen time = 10 × {tbs} ms\nscreen time = {xS} ms\nf = 1 ÷ T\n{Fs} = 1 ÷ T\nT = 1 ÷ {Fs}\nT = {xT} s\nT = {xT} × 1000\nT = {xTms} ms\nwaves on screen = {xS} ÷ {xTms}\nwaves on screen = {xA}",
    "key_terms": [
     "time period",
     "time base",

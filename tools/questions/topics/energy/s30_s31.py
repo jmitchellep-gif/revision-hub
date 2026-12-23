@@ -19,6 +19,31 @@ def _nf(x):
     return i + ("." + d if d else "")
 
 
+def fa(x, sf=None):
+    """A number as the page shows a numeric answer: whole numbers as they are, otherwise 3 s.f. (or sf), standard form from 1 000 000 or below 0.001."""
+    import math
+    x = float(x)
+    sups = dict(zip("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"))
+    def group(t):
+        w = t.split(".")[0].lstrip("-")
+        return t if len(w) < 5 else t.replace(w, "{:,}".format(int(w)).replace(",", " "), 1)
+    if not sf and x.is_integer() and abs(x) < 1e6:
+        return group(str(int(x))).replace("-", "−")
+    p = sf or 3
+    if x and (abs(x) >= 1e6 or abs(x) < 1e-3):
+        e = math.floor(math.log10(abs(x))); m = x / 10 ** e
+        if abs(float("%.*e" % (p - 1, m))) >= 10:
+            m /= 10; e += 1
+        ms = "%.*f" % (p - 1, m)
+        if not sf:
+            ms = ms.rstrip("0").rstrip(".") if "." in ms else ms
+        return ms.replace("-", "−") + " × 10" + "".join(sups[c] for c in str(e))
+    t = "%.*g" % (p, x)
+    if not sf:
+        f = float(t); t = str(int(f)) if f.is_integer() else repr(f)
+    return group(t).replace("-", "−")
+
+
 def _split_by(item_id, notes, levels):
     """Split on the _b band index stored in each variant, then drop _b."""
     split(item_id, lambda v: v["_b"], notes=notes, levels=levels)
@@ -374,39 +399,44 @@ for b, desc, E, outs, kj in [
         (2, "A lift motor is supplied with 120 kJ of energy. The gravitational store of the lift increases by 84 kJ and 2.5 kJ is transferred by sound. The rest heats the motor and the cables. How much energy, in joules, heats the motor and the cables?", 120000, [84000, 2500], True),
         (2, "A hairdryer is supplied with 24 kJ of energy. 18 kJ heats the air it blows out, 1.5 kJ goes to the kinetic store of that air, and 300 J is transferred by sound. The rest heats the hairdryer itself. How much energy, in joules, heats the hairdryer?", 24000, [18000, 1500, 300], True)]:
     ans = E - sum(outs)
-    d = {"_b": b, "desc": desc, "answer": _r(ans), "wa": _r(E + sum(outs)), "wb": _r(E - outs[0])}
+    import re as _re
+    kjs = _re.findall(r"([\d.]+) kJ", desc)
+    d = {"_b": b, "desc": desc, "answer": _r(ans), "wa": _r(E + sum(outs)), "wb": _r(E - outs[0]),
+         "sub": " − ".join(_nf(x) for x in [E] + outs), "conv": ", ".join("%s kJ = %s J" % (k, _nf(float(k) * 1000)) for k in kjs), "ans": fa(ans)}
     if b >= 1:
         d["wc"] = _r(sum(outs))
     if kj:
         d["wd"] = _r(ans / 1000)
     v.append(d)
 numeric("S30-22", "P4.3", 1, "{desc}", "J", v,
-        "Energy is conserved: the energy supplied equals the total of all the energy transferred out.\nSo the missing amount = energy supplied − all the other outputs. Use the same unit for every value: 1 kJ is 1000 J.",
+        "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied. "
+        "Use the same unit for every value: {conv}.\nEnergy = {sub}\nEnergy = {ans} J",
         ["conservation of energy", "dissipated"], wrong_from=["wa", "wb", "wc", "wd"])
 _split_by("S30-22", notes=("one output to take away", "two or more outputs to take away", "kJ and J mixed"), levels=(1, 2, 3))
 _item("S30-22a")["tests"]["wrong_from"] = ["wa"]
 _item("S30-22b")["tests"]["wrong_from"] = ["wa", "wb", "wc"]
-_item("S30-22a")["feedback"] = "Energy is conserved: the energy supplied equals the total energy transferred out. So the rest = energy supplied − the energy that went to the named store."
-_item("S30-22b")["feedback"] = "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So the missing amount = energy supplied − all the other outputs."
+_item("S30-22a")["feedback"] = "Energy is conserved: the energy supplied equals the total energy transferred out. So take the energy that went to the named store away from the energy supplied.\nEnergy = {sub}\nEnergy = {ans} J"
+_item("S30-22b")["feedback"] = "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied.\nEnergy = {sub}\nEnergy = {ans} J"
 
 v = []
 for obj, G, T in [("A ball", 12, 1.5), ("A stone", 45, 3), ("A parcel dropped from a drone", 600, 140), ("An apple", 6.0, 0.4),
                   ("A tennis ball", 3.2, 0.7), ("A bag of sand", 900, 25), ("A book", 18, 0.5), ("A coconut", 240, 16)]:
-    v.append({"obj": obj, "G": _nf(G), "T": _nf(T), "g": G, "t": T, "answer": _r(G - T)})
+    v.append({"obj": obj, "G": _nf(G), "T": _nf(T), "g": G, "t": T, "answer": _r(G - T), "ans": fa(G - T)})
 numeric("S30-23", "P4.3", 2,
         "{obj} falls from rest. As it falls, its gravitational store decreases by {G} J. Air resistance transfers {T} J to the thermal store of the air. How much energy is in its kinetic store just before it lands?",
         "J", v,
-        "Energy is conserved. The energy from the gravitational store goes partly to the kinetic store and partly to the thermal store of the air, so kinetic = gravitational energy lost − energy transferred to the air.",
+        "Energy is conserved. The energy from the gravitational store goes partly to the kinetic store and partly to the thermal store of the air.\nKinetic energy = {G} − {T}\nKinetic energy = {ans} J",
         ["conservation of energy", "gravitational store", "kinetic store"], wrong_from=["g+t", "g"])
 
 v = []
 for K0, G, K1 in [(2000, 48000, 41000), (5000, 60000, 58000), (1200, 30000, 27500), (8000, 72000, 71000),
                   (3500, 40000, 38000), (900, 25000, 21400), (6000, 90000, 84500), (2500, 36000, 33300)]:
-    v.append({"K0": _nf(K0), "G": _nf(G), "K1": _nf(K1), "a": K0, "g": G, "b": K1, "answer": _r(K0 + G - K1)})
+    v.append({"K0": _nf(K0), "G": _nf(G), "K1": _nf(K1), "a": K0, "g": G, "b": K1, "answer": _r(K0 + G - K1), "ans": fa(K0 + G - K1)})
 numeric("S30-24", "P4.3", 3,
         "A roller-coaster car is moving at the top of a slope, with {K0} J in its kinetic store. As it goes down the slope, its gravitational store decreases by {G} J. At the bottom, its kinetic store is {K1} J. How much energy has been dissipated by friction and air resistance on the way down?",
         "J", v,
-        "Energy is conserved. The energy at the start (kinetic + the gravitational energy lost) equals the energy at the end (kinetic) + energy dissipated.\nSo energy dissipated = starting kinetic + gravitational energy lost − final kinetic.",
+        "Energy is conserved. The energy at the start (kinetic + the gravitational energy lost) equals the energy at the end (kinetic) + energy dissipated.\n"
+        "Energy dissipated = {K0} + {G} − {K1}\nEnergy dissipated = {ans} J",
         ["conservation of energy", "dissipated", "kinetic store"], wrong_from=["g-b", "b-a", "a+g"])
 
 twotier("S30-25", "P4.3", 2,
@@ -579,31 +609,39 @@ for b, desc, U, E, raw in [
         (2, "A kettle is supplied with 240 kJ of energy. 36 kJ heats the kettle and the air instead of the water. The rest is useful.", 204, 240, None),
         (2, "A television is supplied with 500 J of energy. 420 J is wasted by heating. The rest is useful.", 80, 500, None),
         (2, "An electric drill is supplied with 1500 J of energy. 450 J is wasted by heating and sound. The rest is useful.", 1050, 1500, None)]:
-    d = {"_b": b, "desc": desc, "answer": _r(U / E * 100), "wa": _r(E / U * 100), "wb": _r(U / E)}
+    import re as _re
+    km = _re.search(r"([\d.]+) (kJ|MJ)", desc)
+    un = "kJ" if (km and km.group(2) == "MJ") or (b == 2 and "kJ" in desc) else "J"
+    d = {"_b": b, "desc": desc, "answer": _r(U / E * 100), "wa": _r(E / U * 100), "wb": _r(U / E),
+         "U": _nf(U), "E": _nf(E), "W": _nf(E - U), "un": un, "ans": fa(U / E * 100),
+         "conv": ("%s %s = %s %s" % (km.group(1), km.group(2), _nf(E), un)) if km else ""}
     if raw:
         d["wc"] = _r(raw[0] / raw[1] * 100)
     if b == 2:
         d["wd"] = _r((E - U) / E * 100)
     v.append(d)
 numeric("S31-01", "P4.4", 1, "{desc} What is its efficiency?", "%", v,
-        "Efficiency = useful energy output ÷ total energy supplied × 100%. Both energies must be in the same unit; the units cancel, so efficiency has no unit except %.",
+        "Both energies must be in the same unit: {conv}. The units cancel, so efficiency has no unit except %.\n"
+        "Efficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({U} ÷ {E}) × 100%\nEfficiency = {ans}%",
         ["efficiency", "useful energy", "wasted energy"], wrong_from=["wa", "wb", "wc", "wd"])
 _split_by("S31-01", notes=("useful and total given", "kJ or MJ to convert", "wasted energy given"), levels=(1, 2, 3))
 _item("S31-01a")["tests"]["wrong_from"] = ["wa", "wb"]
 _item("S31-01b")["tests"]["wrong_from"] = ["wa", "wb", "wc"]
 _item("S31-01c")["tests"]["wrong_from"] = ["wa", "wb", "wd"]
-_item("S31-01a")["feedback"] = "Efficiency = useful energy output ÷ total energy supplied × 100%. The useful energy is always the smaller one, so the answer can't be more than 100%."
-_item("S31-01c")["feedback"] = "First find the useful energy: energy supplied − energy wasted. Then efficiency = useful energy ÷ total energy supplied × 100%. Using the wasted energy on top gives the fraction wasted instead."
+_item("S31-01a")["feedback"] = "Efficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({U} ÷ {E}) × 100%\nEfficiency = {ans}%\nThe useful energy is always the smaller one, so the answer can't be more than 100%."
+_item("S31-01c")["feedback"] = "First find the useful energy: energy supplied − energy wasted. Using the wasted energy on top gives the fraction wasted instead.\n" \
+    "Useful energy = {E} − {W}\nUseful energy = {U} {un}\nEfficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({U} ÷ {E}) × 100%\nEfficiency = {ans}%"
 
 v = []
 for dev, E, U, uform, W in [("an electric motor", 250, 175, "to the kinetic store of its load", 75), ("a kettle", 3000, 2700, "to the thermal store of the water", 300),
                             ("a lamp", 80, 12, "by light", 68), ("a fan", 400, 260, "to the kinetic store of the air", 140),
                             ("a phone charger", 200, 170, "to the chemical store of the phone's battery", 30), ("a crane motor", 5000, 2000, "to the gravitational store of the load", 3000)]:
-    v.append({"dev": dev, "E": _nf(E), "U": _nf(U), "uform": uform, "W": _nf(W), "e": E, "u": U, "w": W, "answer": _r(U / E)})
+    v.append({"dev": dev, "E": _nf(E), "U": _nf(U), "uform": uform, "W": _nf(W), "e": E, "u": U, "w": W, "answer": _r(U / E), "ans": fa(U / E)})
 numeric("S31-02", "P4.4", 2,
         "A Sankey diagram for {dev} shows these values. Input: {E} J supplied electrically. Useful output: {U} J {uform}. Wasted output: {W} J by heating. What is its efficiency? Give your answer as a decimal.",
         "", v,
-        "Efficiency = useful energy output ÷ total energy supplied. As a decimal it is between 0 and 1; multiply by 100 only when a percentage is asked for.",
+        "As a decimal, efficiency is between 0 and 1; multiply by 100 only when a percentage is asked for.\n"
+        "Efficiency = useful energy output ÷ total energy output\nEfficiency = {U} ÷ {E}\nEfficiency = {ans}",
         ["efficiency", "Sankey diagram"], wrong_from=["u/e*100", "e/u", "w/e", "u/w"])
 
 # ---- S31-03 useful energy from efficiency: decimal given; percentage given; then the wasted energy ----
@@ -624,7 +662,8 @@ for b, desc, E, eff, ask in [
     q = " How much energy does it transfer usefully?" if ask == "useful" else " How much energy does it waste?"
     use = E * eff
     ans = use if ask == "useful" else E - use
-    d = {"_b": b, "desc": desc + q, "answer": _r(ans), "wa": _r(E / eff), "wb": _r(E * eff * 100)}
+    d = {"_b": b, "desc": desc + q, "answer": _r(ans), "wa": _r(E / eff), "wb": _r(E * eff * 100),
+         "E": _nf(E), "eff": "%g" % eff, "pc": "%g" % (eff * 100), "use": fa(use), "ans": fa(ans)}
     if ask == "useful":
         d["wc"] = _r(E - use)
     else:
@@ -632,24 +671,29 @@ for b, desc, E, eff, ask in [
         d["wd"] = _r(E + use)
     v.append(d)
 numeric("S31-03", "P4.4", 1, "{desc}", "J", v,
-        "Efficiency = useful energy output ÷ total energy supplied, with the efficiency as a decimal (40% = 0.40). Put the numbers in, then multiply both sides by the energy supplied. Wasted energy = energy supplied − useful energy.",
+        "Use the efficiency as a decimal.\nEfficiency = useful energy output ÷ total energy output\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {ans} J",
         ["efficiency", "useful energy", "wasted energy"], wrong_from=["wa", "wb", "wc", "wd"])
 _split_by("S31-03", notes=("efficiency as a decimal", "efficiency as a percentage", "find the wasted energy"), levels=(1, 2, 3))
 _item("S31-03a")["tests"]["wrong_from"] = ["wa", "wc"]
 _item("S31-03b")["tests"]["wrong_from"] = ["wa", "wb", "wc"]
-_item("S31-03a")["feedback"] = "Efficiency = useful energy output ÷ total energy supplied. Put the numbers in, then multiply both sides by the energy supplied. The useful energy must be less than the energy supplied."
-_item("S31-03b")["feedback"] = "Change the percentage to a decimal first: 40% is 0.40. Then efficiency = useful energy output ÷ total energy supplied: put the numbers in, then multiply both sides by the energy supplied."
-_item("S31-03c")["feedback"] = "First the useful energy: put the numbers into efficiency = useful energy output ÷ total energy supplied (efficiency as a decimal), then rearrange.\nThen wasted energy = energy supplied − useful energy. Don't stop at the useful energy."
+_item("S31-03a")["feedback"] = "Efficiency = useful energy output ÷ total energy output\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {ans} J\n" \
+    "The useful energy must be less than the energy supplied."
+_item("S31-03b")["feedback"] = "Change the percentage to a decimal first: {pc}% is {eff}.\n" \
+    "Efficiency = useful energy output ÷ total energy output\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {ans} J"
+_item("S31-03c")["feedback"] = "First find the useful energy, with the efficiency as a decimal ({pc}% is {eff}). Then take it away from the energy supplied: don't stop at the useful energy.\n" \
+    "Efficiency = useful energy output ÷ total energy output\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {use} J\n" \
+    "Wasted energy = {E} − {use}\nWasted energy = {ans} J"
 
 v = []
 for dev, p, U, form in [("A lamp", 20, 36, "by light"), ("An electric motor", 75, 1200, "to the kinetic store of its load"),
                         ("A kettle", 90, 2700, "to the thermal store of the water"), ("A car engine", 30, 4500, "to the car's kinetic store"),
                         ("An LED lamp", 40, 18, "by light"), ("A crane motor", 60, 540, "to the gravitational store of the load"),
                         ("A fan", 80, 320, "to the kinetic store of the air"), ("A loudspeaker", 4, 2, "by sound")]:
-    v.append({"dev": dev, "p": p, "U": _nf(U), "form": form, "u": U, "answer": _r(U / (p / 100))})
+    v.append({"dev": dev, "p": p, "U": _nf(U), "form": form, "u": U, "answer": _r(U / (p / 100)), "eff": "%g" % (p / 100), "ans": fa(U / (p / 100))})
 numeric("S31-04", "P4.4", 3,
         "{dev} is {p}% efficient. It transfers {U} J of energy usefully {form}. How much energy must be supplied to it?", "J", v,
-        "Efficiency = useful energy output ÷ total energy supplied, with the efficiency as a decimal. Put the numbers in, then rearrange to find the energy supplied. The energy supplied must be more than the useful output.",
+        "Use the efficiency as a decimal: {p}% is {eff}. The total energy output is the same as the energy supplied, and it must be more than the useful output.\n"
+        "Efficiency = useful energy output ÷ total energy output\n{eff} = {U} ÷ total energy output\nTotal energy output = {U} ÷ {eff}\nTotal energy output = {ans} J",
         ["efficiency", "useful energy"], wrong_from=["u*p/100", "u*p", "u/p", "u*(100-p)/100"])
 
 v = []
@@ -657,20 +701,22 @@ for dev, U, uform, W in [("a lamp", 12, "by light", 48), ("an electric motor", 9
                          ("a kettle", 450, "to the thermal store of the water", 50), ("a radio", 6, "by sound", 34),
                          ("a fan", 140, "to the kinetic store of the air", 60), ("an electric drill", 330, "to the kinetic store of the drill bit", 220),
                          ("a phone charger", 85, "to the chemical store of the battery", 15)]:
-    v.append({"dev": dev, "U": _nf(U), "uform": uform, "W": _nf(W), "u": U, "w": W, "answer": _r(U / (U + W) * 100)})
+    v.append({"dev": dev, "U": _nf(U), "uform": uform, "W": _nf(W), "u": U, "w": W, "answer": _r(U / (U + W) * 100), "T": _nf(U + W), "ans": fa(U / (U + W) * 100)})
 numeric("S31-05", "P4.4", 2,
         "A Sankey diagram for {dev} shows two output arrows: {U} J usefully {uform}, and {W} J wasted by heating. The input arrow has no value marked. What is the efficiency?",
         "%", v,
-        "The energy supplied is the useful output + the wasted output (energy is conserved). Then efficiency = useful ÷ total supplied × 100%. Useful ÷ wasted is not the efficiency.",
+        "Energy is conserved, so the total energy is the useful output + the wasted output. Useful ÷ wasted is not the efficiency.\n"
+        "Total energy output = {U} + {W}\nTotal energy output = {T} J\nEfficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({U} ÷ {T}) × 100%\nEfficiency = {ans}%",
         ["efficiency", "Sankey diagram", "conservation of energy"], wrong_from=["u/w*100", "w/(u+w)*100", "u/(u+w)"])
 
 v = []
 for y in [200, 280, 300, 350, 400, 450]:
-    v.append({"y": y, "answer": _r(y / 500 * 100)})
+    v.append({"y": y, "answer": _r(y / 500 * 100), "ans": fa(y / 500 * 100)})
 numeric("S31-06", "P4.4", 2,
         "The graph shows the useful energy output of an electric motor for different amounts of energy supplied to it. Use the graph to find the efficiency of the motor.",
         "%", v,
-        "Read any point on the line, for example at 500 J supplied. Efficiency = useful energy output ÷ energy supplied × 100%. The line is straight through the origin, so the efficiency is the same at every point.",
+        "Read any point on the line, for example at 500 J supplied: {y} J useful. The line is straight through the origin, so the efficiency is the same at every point.\n"
+        "Efficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({y} ÷ 500) × 100%\nEfficiency = {ans}%",
         ["efficiency", "useful energy"], wrong_from=["500/y*100", "y/500", "(500-y)/500*100"],
         graph=dict(kind="line", xlabel="energy supplied in J", ylabel="useful energy output in J", xmax=500, ymax=500, xstep=100, ystep=50,
                    lines=[dict(pts=[[0, 0], [500, "{y}"]])]),
@@ -748,21 +794,22 @@ mcq("S31-20", "P4.5", 1, "In a Sankey diagram, what does the width of each arrow
 v = []
 for s, dev, E, U in [(5, "a lamp", 100, 40), (10, "an electric motor", 200, 60), (20, "a kettle", 500, 360), (2, "a radio", 50, 14),
                      (50, "a car engine", 1000, 250), (4, "a fan", 80, 36), (25, "a crane motor", 600, 175)]:
-    v.append({"s": s, "dev": dev, "E": _nf(E), "U": _nf(U), "e": E, "u": U, "answer": _r(U / s)})
+    v.append({"s": s, "dev": dev, "E": _nf(E), "U": _nf(U), "e": E, "u": U, "answer": _r(U / s), "ans": fa(U / s)})
 numeric("S31-21", "P4.5", 2,
         "A Sankey diagram is drawn on squared paper with a scale of 1 small square = {s} J. It is for {dev} that is supplied with {E} J and transfers {U} J usefully. How many small squares wide should the useful energy arrow be?",
         "small squares", v,
-        "Width = energy ÷ energy per square. The useful arrow is drawn for the useful energy only; the input arrow is wider, and the useful and wasted widths add up to it.",
+        "The useful arrow is drawn for the useful energy only; the input arrow is wider, and the useful and wasted widths add up to it.\n"
+        "Width = energy ÷ energy per square\nWidth = {U} ÷ {s}\nWidth = {ans} small squares",
         ["Sankey diagram"], wrong_from=["e/s", "(e-u)/s", "u*s"])
 
 v = []
 for dev, wi, E, wu in [("an electric motor", 50, 2000, 15), ("a lamp", 40, 800, 6), ("a kettle", 60, 3000, 51), ("a television", 25, 500, 4),
                        ("a fan", 30, 1200, 21), ("an electric drill", 45, 900, 27)]:
-    v.append({"dev": dev, "wi": wi, "E": _nf(E), "wu": wu, "e": E, "answer": _r(E * wu / wi)})
+    v.append({"dev": dev, "wi": wi, "E": _nf(E), "wu": wu, "e": E, "answer": _r(E * wu / wi), "epm": fa(E / wi), "ans": fa(E * wu / wi)})
 numeric("S31-22", "P4.5", 3,
         "In a Sankey diagram for {dev}, the input arrow is {wi} mm wide and stands for {E} J. The useful energy arrow is {wu} mm wide. How much energy does the useful arrow stand for?",
         "J", v,
-        "The diagram is drawn to scale.\nEnergy per mm = input energy ÷ input width\nUseful energy = useful width × energy per mm",
+        "The diagram is drawn to scale, so find the energy each millimetre stands for.\nEnergy per mm = {E} ÷ {wi}\nEnergy per mm = {epm} J\nUseful energy = {wu} × {epm}\nUseful energy = {ans} J",
         ["Sankey diagram", "useful energy"], wrong_from=["e-e*wu/wi", "e*wi/wu", "e/wi", "wu"])
 
 twotier("S31-23", "P4.5", 2,

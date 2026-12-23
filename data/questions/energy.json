@@ -1675,28 +1675,40 @@
      "desc": "An electric motor is supplied with 500 J of energy. 320 J goes to the kinetic store of the load it moves. The rest heats the motor and the air around it. How much energy heats the motor and the air?",
      "answer": 180,
      "wa": 820,
-     "wb": 180
+     "wb": 180,
+     "sub": "500 − 320",
+     "conv": "",
+     "ans": "180"
     },
     {
      "desc": "A kettle is supplied with 2400 J of energy. The thermal store of the water increases by 2050 J. The rest heats the kettle itself and the air. How much energy heats the kettle and the air?",
      "answer": 350,
      "wa": 4450,
-     "wb": 350
+     "wb": 350,
+     "sub": "2400 − 2050",
+     "conv": "",
+     "ans": "350"
     },
     {
      "desc": "A battery transfers 90 J of energy to the motor of a toy car. The car's kinetic store gains 36 J. The rest is dissipated to the surroundings. How much energy is dissipated?",
      "answer": 54,
      "wa": 126,
-     "wb": 54
+     "wb": 54,
+     "sub": "90 − 36",
+     "conv": "",
+     "ans": "54"
     },
     {
      "desc": "A lamp is supplied with 60 J of energy. It transfers 9 J by light. The rest is transferred by heating. How much energy is transferred by heating?",
      "answer": 51,
      "wa": 69,
-     "wb": 51
+     "wb": 51,
+     "sub": "60 − 9",
+     "conv": "",
+     "ans": "51"
     }
    ],
-   "feedback": "Energy is conserved: the energy supplied equals the total energy transferred out. So the rest = energy supplied − the energy that went to the named store.",
+   "feedback": "Energy is conserved: the energy supplied equals the total energy transferred out. So take the energy that went to the named store away from the energy supplied.\nEnergy = {sub}\nEnergy = {ans} J",
    "key_terms": [
     "conservation of energy",
     "dissipated"
@@ -1729,6 +1741,9 @@
      "answer": 316,
      "wa": 484,
      "wb": 340,
+     "sub": "400 − 60 − 24",
+     "conv": "",
+     "ans": "316",
      "wc": 84
     },
     {
@@ -1736,6 +1751,9 @@
      "answer": 260,
      "wa": 1240,
      "wb": 300,
+     "sub": "750 − 450 − 40",
+     "conv": "",
+     "ans": "260",
      "wc": 490
     },
     {
@@ -1743,6 +1761,9 @@
      "answer": 3450,
      "wa": 14550,
      "wb": 3600,
+     "sub": "9000 − 5400 − 150",
+     "conv": "",
+     "ans": "3450",
      "wc": 5550
     },
     {
@@ -1750,10 +1771,13 @@
      "answer": 300,
      "wa": 2100,
      "wb": 350,
+     "sub": "1200 − 850 − 50",
+     "conv": "",
+     "ans": "300",
      "wc": 900
     }
    ],
-   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So the missing amount = energy supplied − all the other outputs.",
+   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied.\nEnergy = {sub}\nEnergy = {ans} J",
    "key_terms": [
     "conservation of energy",
     "dissipated"
@@ -1788,6 +1812,9 @@
      "answer": 37200,
      "wa": 62800,
      "wb": 38000,
+     "sub": "50 000 − 12 000 − 800",
+     "conv": "50 kJ = 50 000 J, 12 kJ = 12 000 J",
+     "ans": "37 200",
      "wc": 12800,
      "wd": 37.2
     },
@@ -1796,6 +1823,9 @@
      "answer": 1350,
      "wa": 5850,
      "wb": 1500,
+     "sub": "3600 − 2100 − 150",
+     "conv": "3.6 kJ = 3600 J, 2.1 kJ = 2100 J",
+     "ans": "1350",
      "wc": 2250,
      "wd": 1.35
     },
@@ -1804,6 +1834,9 @@
      "answer": 33500,
      "wa": 206500,
      "wb": 36000,
+     "sub": "120 000 − 84 000 − 2500",
+     "conv": "120 kJ = 120 000 J, 84 kJ = 84 000 J, 2.5 kJ = 2500 J",
+     "ans": "33 500",
      "wc": 86500,
      "wd": 33.5
     },
@@ -1812,11 +1845,14 @@
      "answer": 4200,
      "wa": 43800,
      "wb": 6000,
+     "sub": "24 000 − 18 000 − 1500 − 300",
+     "conv": "24 kJ = 24 000 J, 18 kJ = 18 000 J, 1.5 kJ = 1500 J",
+     "ans": "4200",
      "wc": 19800,
      "wd": 4.2
     }
    ],
-   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out.\nSo the missing amount = energy supplied − all the other outputs. Use the same unit for every value: 1 kJ is 1000 J.",
+   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied. Use the same unit for every value: {conv}.\nEnergy = {sub}\nEnergy = {ans} J",
    "key_terms": [
     "conservation of energy",
     "dissipated"
@@ -1853,7 +1889,8 @@
      "T": "1.5",
      "g": 12,
      "t": 1.5,
-     "answer": 10.5
+     "answer": 10.5,
+     "ans": "10.5"
     },
     {
      "obj": "A stone",
@@ -1861,7 +1898,8 @@
      "T": "3",
      "g": 45,
      "t": 3,
-     "answer": 42
+     "answer": 42,
+     "ans": "42"
     },
     {
      "obj": "A parcel dropped from a drone",
@@ -1869,7 +1907,8 @@
      "T": "140",
      "g": 600,
      "t": 140,
-     "answer": 460
+     "answer": 460,
+     "ans": "460"
     },
     {
      "obj": "An apple",
@@ -1877,7 +1916,8 @@
      "T": "0.4",
      "g": 6.0,
      "t": 0.4,
-     "answer": 5.6
+     "answer": 5.6,
+     "ans": "5.6"
     },
     {
      "obj": "A tennis ball",
@@ -1885,7 +1925,8 @@
      "T": "0.7",
      "g": 3.2,
      "t": 0.7,
-     "answer": 2.5
+     "answer": 2.5,
+     "ans": "2.5"
     },
     {
      "obj": "A bag of sand",
@@ -1893,7 +1934,8 @@
      "T": "25",
      "g": 900,
      "t": 25,
-     "answer": 875
+     "answer": 875,
+     "ans": "875"
     },
     {
      "obj": "A book",
@@ -1901,7 +1943,8 @@
      "T": "0.5",
      "g": 18,
      "t": 0.5,
-     "answer": 17.5
+     "answer": 17.5,
+     "ans": "17.5"
     },
     {
      "obj": "A coconut",
@@ -1909,10 +1952,11 @@
      "T": "16",
      "g": 240,
      "t": 16,
-     "answer": 224
+     "answer": 224,
+     "ans": "224"
     }
    ],
-   "feedback": "Energy is conserved. The energy from the gravitational store goes partly to the kinetic store and partly to the thermal store of the air, so kinetic = gravitational energy lost − energy transferred to the air.",
+   "feedback": "Energy is conserved. The energy from the gravitational store goes partly to the kinetic store and partly to the thermal store of the air.\nKinetic energy = {G} − {T}\nKinetic energy = {ans} J",
    "key_terms": [
     "conservation of energy",
     "gravitational store",
@@ -1948,7 +1992,8 @@
      "a": 2000,
      "g": 48000,
      "b": 41000,
-     "answer": 9000
+     "answer": 9000,
+     "ans": "9000"
     },
     {
      "K0": "5000",
@@ -1957,7 +2002,8 @@
      "a": 5000,
      "g": 60000,
      "b": 58000,
-     "answer": 7000
+     "answer": 7000,
+     "ans": "7000"
     },
     {
      "K0": "1200",
@@ -1966,7 +2012,8 @@
      "a": 1200,
      "g": 30000,
      "b": 27500,
-     "answer": 3700
+     "answer": 3700,
+     "ans": "3700"
     },
     {
      "K0": "8000",
@@ -1975,7 +2022,8 @@
      "a": 8000,
      "g": 72000,
      "b": 71000,
-     "answer": 9000
+     "answer": 9000,
+     "ans": "9000"
     },
     {
      "K0": "3500",
@@ -1984,7 +2032,8 @@
      "a": 3500,
      "g": 40000,
      "b": 38000,
-     "answer": 5500
+     "answer": 5500,
+     "ans": "5500"
     },
     {
      "K0": "900",
@@ -1993,7 +2042,8 @@
      "a": 900,
      "g": 25000,
      "b": 21400,
-     "answer": 4500
+     "answer": 4500,
+     "ans": "4500"
     },
     {
      "K0": "6000",
@@ -2002,7 +2052,8 @@
      "a": 6000,
      "g": 90000,
      "b": 84500,
-     "answer": 11500
+     "answer": 11500,
+     "ans": "11 500"
     },
     {
      "K0": "2500",
@@ -2011,10 +2062,11 @@
      "a": 2500,
      "g": 36000,
      "b": 33300,
-     "answer": 5200
+     "answer": 5200,
+     "ans": "5200"
     }
    ],
-   "feedback": "Energy is conserved. The energy at the start (kinetic + the gravitational energy lost) equals the energy at the end (kinetic) + energy dissipated.\nSo energy dissipated = starting kinetic + gravitational energy lost − final kinetic.",
+   "feedback": "Energy is conserved. The energy at the start (kinetic + the gravitational energy lost) equals the energy at the end (kinetic) + energy dissipated.\nEnergy dissipated = {K0} + {G} − {K1}\nEnergy dissipated = {ans} J",
    "key_terms": [
     "conservation of energy",
     "dissipated",
@@ -2605,34 +2657,64 @@
      "desc": "A lamp is supplied with 200 J of energy. It transfers 30 J usefully by light.",
      "answer": 15,
      "wa": 666.666667,
-     "wb": 0.15
+     "wb": 0.15,
+     "U": "30",
+     "E": "200",
+     "W": "170",
+     "un": "J",
+     "ans": "15",
+     "conv": ""
     },
     {
      "desc": "An electric motor is supplied with 400 J of energy. It transfers 260 J usefully to the kinetic store of its load.",
      "answer": 65,
      "wa": 153.846154,
-     "wb": 0.65
+     "wb": 0.65,
+     "U": "260",
+     "E": "400",
+     "W": "140",
+     "un": "J",
+     "ans": "65",
+     "conv": ""
     },
     {
      "desc": "A kettle is supplied with 5000 J of energy. The thermal store of the water increases by 4600 J.",
      "answer": 92,
      "wa": 108.695652,
-     "wb": 0.92
+     "wb": 0.92,
+     "U": "4600",
+     "E": "5000",
+     "W": "400",
+     "un": "J",
+     "ans": "92",
+     "conv": ""
     },
     {
      "desc": "A fan is supplied with 120 J of energy. It transfers 84 J usefully to the kinetic store of the air.",
      "answer": 70,
      "wa": 142.857143,
-     "wb": 0.7
+     "wb": 0.7,
+     "U": "84",
+     "E": "120",
+     "W": "36",
+     "un": "J",
+     "ans": "70",
+     "conv": ""
     },
     {
      "desc": "A radio is supplied with 50 J of energy. It transfers 4 J usefully by sound.",
      "answer": 8,
      "wa": 1250.0,
-     "wb": 0.08
+     "wb": 0.08,
+     "U": "4",
+     "E": "50",
+     "W": "46",
+     "un": "J",
+     "ans": "8",
+     "conv": ""
     }
    ],
-   "feedback": "Efficiency = useful energy output ÷ total energy supplied × 100%. The useful energy is always the smaller one, so the answer can't be more than 100%.",
+   "feedback": "Efficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({U} ÷ {E}) × 100%\nEfficiency = {ans}%\nThe useful energy is always the smaller one, so the answer can't be more than 100%.",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -2667,6 +2749,12 @@
      "answer": 60,
      "wa": 166.666667,
      "wb": 0.6,
+     "U": "1500",
+     "E": "2500",
+     "W": "1000",
+     "un": "J",
+     "ans": "60",
+     "conv": "2.5 kJ = 2500 J",
      "wc": 60000.0
     },
     {
@@ -2674,6 +2762,12 @@
      "answer": 30,
      "wa": 333.333333,
      "wb": 0.3,
+     "U": "24 000",
+     "E": "80 000",
+     "W": "56 000",
+     "un": "J",
+     "ans": "30",
+     "conv": "80 kJ = 80 000 J",
      "wc": 30000.0
     },
     {
@@ -2681,6 +2775,12 @@
      "answer": 25,
      "wa": 400.0,
      "wb": 0.25,
+     "U": "300",
+     "E": "1200",
+     "W": "900",
+     "un": "J",
+     "ans": "25",
+     "conv": "1.2 kJ = 1200 J",
      "wc": 25000.0
     },
     {
@@ -2688,10 +2788,16 @@
      "answer": 35,
      "wa": 285.714286,
      "wb": 0.35,
+     "U": "1400",
+     "E": "4000",
+     "W": "2600",
+     "un": "kJ",
+     "ans": "35",
+     "conv": "4.0 MJ = 4000 kJ",
      "wc": 35000.0
     }
    ],
-   "feedback": "Efficiency = useful energy output ÷ total energy supplied × 100%. Both energies must be in the same unit; the units cancel, so efficiency has no unit except %.",
+   "feedback": "Both energies must be in the same unit: {conv}. The units cancel, so efficiency has no unit except %.\nEfficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({U} ÷ {E}) × 100%\nEfficiency = {ans}%",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -2727,6 +2833,12 @@
      "answer": 75,
      "wa": 133.333333,
      "wb": 0.75,
+     "U": "600",
+     "E": "800",
+     "W": "200",
+     "un": "J",
+     "ans": "75",
+     "conv": "",
      "wd": 25.0
     },
     {
@@ -2734,6 +2846,12 @@
      "answer": 85,
      "wa": 117.647059,
      "wb": 0.85,
+     "U": "204",
+     "E": "240",
+     "W": "36",
+     "un": "kJ",
+     "ans": "85",
+     "conv": "240 kJ = 240 kJ",
      "wd": 15.0
     },
     {
@@ -2741,6 +2859,12 @@
      "answer": 16,
      "wa": 625.0,
      "wb": 0.16,
+     "U": "80",
+     "E": "500",
+     "W": "420",
+     "un": "J",
+     "ans": "16",
+     "conv": "",
      "wd": 84.0
     },
     {
@@ -2748,10 +2872,16 @@
      "answer": 70,
      "wa": 142.857143,
      "wb": 0.7,
+     "U": "1050",
+     "E": "1500",
+     "W": "450",
+     "un": "J",
+     "ans": "70",
+     "conv": "",
      "wd": 30.0
     }
    ],
-   "feedback": "First find the useful energy: energy supplied − energy wasted. Then efficiency = useful energy ÷ total energy supplied × 100%. Using the wasted energy on top gives the fraction wasted instead.",
+   "feedback": "First find the useful energy: energy supplied − energy wasted. Using the wasted energy on top gives the fraction wasted instead.\nUseful energy = {E} − {W}\nUseful energy = {U} {un}\nEfficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({U} ÷ {E}) × 100%\nEfficiency = {ans}%",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -2791,7 +2921,8 @@
      "e": 250,
      "u": 175,
      "w": 75,
-     "answer": 0.7
+     "answer": 0.7,
+     "ans": "0.7"
     },
     {
      "dev": "a kettle",
@@ -2802,7 +2933,8 @@
      "e": 3000,
      "u": 2700,
      "w": 300,
-     "answer": 0.9
+     "answer": 0.9,
+     "ans": "0.9"
     },
     {
      "dev": "a lamp",
@@ -2813,7 +2945,8 @@
      "e": 80,
      "u": 12,
      "w": 68,
-     "answer": 0.15
+     "answer": 0.15,
+     "ans": "0.15"
     },
     {
      "dev": "a fan",
@@ -2824,7 +2957,8 @@
      "e": 400,
      "u": 260,
      "w": 140,
-     "answer": 0.65
+     "answer": 0.65,
+     "ans": "0.65"
     },
     {
      "dev": "a phone charger",
@@ -2835,7 +2969,8 @@
      "e": 200,
      "u": 170,
      "w": 30,
-     "answer": 0.85
+     "answer": 0.85,
+     "ans": "0.85"
     },
     {
      "dev": "a crane motor",
@@ -2846,10 +2981,11 @@
      "e": 5000,
      "u": 2000,
      "w": 3000,
-     "answer": 0.4
+     "answer": 0.4,
+     "ans": "0.4"
     }
    ],
-   "feedback": "Efficiency = useful energy output ÷ total energy supplied. As a decimal it is between 0 and 1; multiply by 100 only when a percentage is asked for.",
+   "feedback": "As a decimal, efficiency is between 0 and 1; multiply by 100 only when a percentage is asked for.\nEfficiency = useful energy output ÷ total energy output\nEfficiency = {U} ÷ {E}\nEfficiency = {ans}",
    "key_terms": [
     "efficiency",
     "Sankey diagram"
@@ -2884,6 +3020,11 @@
      "answer": 300,
      "wa": 833.333333,
      "wb": 30000.0,
+     "E": "500",
+     "eff": "0.6",
+     "pc": "60",
+     "use": "300",
+     "ans": "300",
      "wc": 200.0
     },
     {
@@ -2891,6 +3032,11 @@
      "answer": 90,
      "wa": 1440.0,
      "wb": 9000.0,
+     "E": "360",
+     "eff": "0.25",
+     "pc": "25",
+     "use": "90",
+     "ans": "90",
      "wc": 270.0
     },
     {
@@ -2898,6 +3044,11 @@
      "answer": 3600,
      "wa": 4444.444444,
      "wb": 360000.0,
+     "E": "4000",
+     "eff": "0.9",
+     "pc": "90",
+     "use": "3600",
+     "ans": "3600",
      "wc": 400.0
     },
     {
@@ -2905,10 +3056,15 @@
      "answer": 1050,
      "wa": 2142.857143,
      "wb": 105000.0,
+     "E": "1500",
+     "eff": "0.7",
+     "pc": "70",
+     "use": "1050",
+     "ans": "1050",
      "wc": 450.0
     }
    ],
-   "feedback": "Efficiency = useful energy output ÷ total energy supplied. Put the numbers in, then multiply both sides by the energy supplied. The useful energy must be less than the energy supplied.",
+   "feedback": "Efficiency = useful energy output ÷ total energy output\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {ans} J\nThe useful energy must be less than the energy supplied.",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -2943,6 +3099,11 @@
      "answer": 240,
      "wa": 1500.0,
      "wb": 24000.0,
+     "E": "600",
+     "eff": "0.4",
+     "pc": "40",
+     "use": "240",
+     "ans": "240",
      "wc": 360.0
     },
     {
@@ -2950,6 +3111,11 @@
      "answer": 2700,
      "wa": 30000.0,
      "wb": 270000.0,
+     "E": "9000",
+     "eff": "0.3",
+     "pc": "30",
+     "use": "2700",
+     "ans": "2700",
      "wc": 6300.0
     },
     {
@@ -2957,6 +3123,11 @@
      "answer": 4,
      "wa": 1600.0,
      "wb": 400.0,
+     "E": "80",
+     "eff": "0.05",
+     "pc": "5",
+     "use": "4",
+     "ans": "4",
      "wc": 76.0
     },
     {
@@ -2964,10 +3135,15 @@
      "answer": 1300,
      "wa": 3076.923077,
      "wb": 130000.0,
+     "E": "2000",
+     "eff": "0.65",
+     "pc": "65",
+     "use": "1300",
+     "ans": "1300",
      "wc": 700.0
     }
    ],
-   "feedback": "Change the percentage to a decimal first: 40% is 0.40. Then efficiency = useful energy output ÷ total energy supplied: put the numbers in, then multiply both sides by the energy supplied.",
+   "feedback": "Change the percentage to a decimal first: {pc}% is {eff}.\nEfficiency = useful energy output ÷ total energy output\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {ans} J",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -3003,6 +3179,11 @@
      "answer": 1400,
      "wa": 6666.666667,
      "wb": 60000.0,
+     "E": "2000",
+     "eff": "0.3",
+     "pc": "30",
+     "use": "600",
+     "ans": "1400",
      "wc": 600.0,
      "wd": 2600.0
     },
@@ -3011,6 +3192,11 @@
      "answer": 136,
      "wa": 1066.666667,
      "wb": 2400.0,
+     "E": "160",
+     "eff": "0.15",
+     "pc": "15",
+     "use": "24",
+     "ans": "136",
      "wc": 24.0,
      "wd": 184.0
     },
@@ -3019,6 +3205,11 @@
      "answer": 480,
      "wa": 3764.705882,
      "wb": 272000.0,
+     "E": "3200",
+     "eff": "0.85",
+     "pc": "85",
+     "use": "2720",
+     "ans": "480",
      "wc": 2720.0,
      "wd": 5920.0
     },
@@ -3027,11 +3218,16 @@
      "answer": 180,
      "wa": 750.0,
      "wb": 27000.0,
+     "E": "450",
+     "eff": "0.6",
+     "pc": "60",
+     "use": "270",
+     "ans": "180",
      "wc": 270.0,
      "wd": 720.0
     }
    ],
-   "feedback": "First the useful energy: put the numbers into efficiency = useful energy output ÷ total energy supplied (efficiency as a decimal), then rearrange.\nThen wasted energy = energy supplied − useful energy. Don't stop at the useful energy.",
+   "feedback": "First find the useful energy, with the efficiency as a decimal ({pc}% is {eff}). Then take it away from the energy supplied: don't stop at the useful energy.\nEfficiency = useful energy output ÷ total energy output\n{eff} = useful energy output ÷ {E}\nUseful energy output = {eff} × {E}\nUseful energy output = {use} J\nWasted energy = {E} − {use}\nWasted energy = {ans} J",
    "key_terms": [
     "efficiency",
     "useful energy",
@@ -3069,7 +3265,9 @@
      "U": "36",
      "form": "by light",
      "u": 36,
-     "answer": 180
+     "answer": 180,
+     "eff": "0.2",
+     "ans": "180"
     },
     {
      "dev": "An electric motor",
@@ -3077,7 +3275,9 @@
      "U": "1200",
      "form": "to the kinetic store of its load",
      "u": 1200,
-     "answer": 1600
+     "answer": 1600,
+     "eff": "0.75",
+     "ans": "1600"
     },
     {
      "dev": "A kettle",
@@ -3085,7 +3285,9 @@
      "U": "2700",
      "form": "to the thermal store of the water",
      "u": 2700,
-     "answer": 3000
+     "answer": 3000,
+     "eff": "0.9",
+     "ans": "3000"
     },
     {
      "dev": "A car engine",
@@ -3093,7 +3295,9 @@
      "U": "4500",
      "form": "to the car's kinetic store",
      "u": 4500,
-     "answer": 15000
+     "answer": 15000,
+     "eff": "0.3",
+     "ans": "15 000"
     },
     {
      "dev": "An LED lamp",
@@ -3101,7 +3305,9 @@
      "U": "18",
      "form": "by light",
      "u": 18,
-     "answer": 45
+     "answer": 45,
+     "eff": "0.4",
+     "ans": "45"
     },
     {
      "dev": "A crane motor",
@@ -3109,7 +3315,9 @@
      "U": "540",
      "form": "to the gravitational store of the load",
      "u": 540,
-     "answer": 900
+     "answer": 900,
+     "eff": "0.6",
+     "ans": "900"
     },
     {
      "dev": "A fan",
@@ -3117,7 +3325,9 @@
      "U": "320",
      "form": "to the kinetic store of the air",
      "u": 320,
-     "answer": 400
+     "answer": 400,
+     "eff": "0.8",
+     "ans": "400"
     },
     {
      "dev": "A loudspeaker",
@@ -3125,10 +3335,12 @@
      "U": "2",
      "form": "by sound",
      "u": 2,
-     "answer": 50
+     "answer": 50,
+     "eff": "0.04",
+     "ans": "50"
     }
    ],
-   "feedback": "Efficiency = useful energy output ÷ total energy supplied, with the efficiency as a decimal. Put the numbers in, then rearrange to find the energy supplied. The energy supplied must be more than the useful output.",
+   "feedback": "Use the efficiency as a decimal: {p}% is {eff}. The total energy output is the same as the energy supplied, and it must be more than the useful output.\nEfficiency = useful energy output ÷ total energy output\n{eff} = {U} ÷ total energy output\nTotal energy output = {U} ÷ {eff}\nTotal energy output = {ans} J",
    "key_terms": [
     "efficiency",
     "useful energy"
@@ -3165,7 +3377,9 @@
      "W": "48",
      "u": 12,
      "w": 48,
-     "answer": 20
+     "answer": 20,
+     "T": "60",
+     "ans": "20"
     },
     {
      "dev": "an electric motor",
@@ -3174,7 +3388,9 @@
      "W": "60",
      "u": 90,
      "w": 60,
-     "answer": 60
+     "answer": 60,
+     "T": "150",
+     "ans": "60"
     },
     {
      "dev": "a kettle",
@@ -3183,7 +3399,9 @@
      "W": "50",
      "u": 450,
      "w": 50,
-     "answer": 90
+     "answer": 90,
+     "T": "500",
+     "ans": "90"
     },
     {
      "dev": "a radio",
@@ -3192,7 +3410,9 @@
      "W": "34",
      "u": 6,
      "w": 34,
-     "answer": 15
+     "answer": 15,
+     "T": "40",
+     "ans": "15"
     },
     {
      "dev": "a fan",
@@ -3201,7 +3421,9 @@
      "W": "60",
      "u": 140,
      "w": 60,
-     "answer": 70
+     "answer": 70,
+     "T": "200",
+     "ans": "70"
     },
     {
      "dev": "an electric drill",
@@ -3210,7 +3432,9 @@
      "W": "220",
      "u": 330,
      "w": 220,
-     "answer": 60
+     "answer": 60,
+     "T": "550",
+     "ans": "60"
     },
     {
      "dev": "a phone charger",
@@ -3219,10 +3443,12 @@
      "W": "15",
      "u": 85,
      "w": 15,
-     "answer": 85
+     "answer": 85,
+     "T": "100",
+     "ans": "85"
     }
    ],
-   "feedback": "The energy supplied is the useful output + the wasted output (energy is conserved). Then efficiency = useful ÷ total supplied × 100%. Useful ÷ wasted is not the efficiency.",
+   "feedback": "Energy is conserved, so the total energy is the useful output + the wasted output. Useful ÷ wasted is not the efficiency.\nTotal energy output = {U} + {W}\nTotal energy output = {T} J\nEfficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({U} ÷ {T}) × 100%\nEfficiency = {ans}%",
    "key_terms": [
     "efficiency",
     "Sankey diagram",
@@ -3254,30 +3480,36 @@
    "variants": [
     {
      "y": 200,
-     "answer": 40
+     "answer": 40,
+     "ans": "40"
     },
     {
      "y": 280,
-     "answer": 56
+     "answer": 56,
+     "ans": "56"
     },
     {
      "y": 300,
-     "answer": 60
+     "answer": 60,
+     "ans": "60"
     },
     {
      "y": 350,
-     "answer": 70
+     "answer": 70,
+     "ans": "70"
     },
     {
      "y": 400,
-     "answer": 80
+     "answer": 80,
+     "ans": "80"
     },
     {
      "y": 450,
-     "answer": 90
+     "answer": 90,
+     "ans": "90"
     }
    ],
-   "feedback": "Read any point on the line, for example at 500 J supplied. Efficiency = useful energy output ÷ energy supplied × 100%. The line is straight through the origin, so the efficiency is the same at every point.",
+   "feedback": "Read any point on the line, for example at 500 J supplied: {y} J useful. The line is straight through the origin, so the efficiency is the same at every point.\nEfficiency = (useful energy output ÷ total energy output) × 100%\nEfficiency = ({y} ÷ 500) × 100%\nEfficiency = {ans}%",
    "key_terms": [
     "efficiency",
     "useful energy"
@@ -3760,7 +3992,8 @@
      "U": "40",
      "e": 100,
      "u": 40,
-     "answer": 8
+     "answer": 8,
+     "ans": "8"
     },
     {
      "s": 10,
@@ -3769,7 +4002,8 @@
      "U": "60",
      "e": 200,
      "u": 60,
-     "answer": 6
+     "answer": 6,
+     "ans": "6"
     },
     {
      "s": 20,
@@ -3778,7 +4012,8 @@
      "U": "360",
      "e": 500,
      "u": 360,
-     "answer": 18
+     "answer": 18,
+     "ans": "18"
     },
     {
      "s": 2,
@@ -3787,7 +4022,8 @@
      "U": "14",
      "e": 50,
      "u": 14,
-     "answer": 7
+     "answer": 7,
+     "ans": "7"
     },
     {
      "s": 50,
@@ -3796,7 +4032,8 @@
      "U": "250",
      "e": 1000,
      "u": 250,
-     "answer": 5
+     "answer": 5,
+     "ans": "5"
     },
     {
      "s": 4,
@@ -3805,7 +4042,8 @@
      "U": "36",
      "e": 80,
      "u": 36,
-     "answer": 9
+     "answer": 9,
+     "ans": "9"
     },
     {
      "s": 25,
@@ -3814,10 +4052,11 @@
      "U": "175",
      "e": 600,
      "u": 175,
-     "answer": 7
+     "answer": 7,
+     "ans": "7"
     }
    ],
-   "feedback": "Width = energy ÷ energy per square. The useful arrow is drawn for the useful energy only; the input arrow is wider, and the useful and wasted widths add up to it.",
+   "feedback": "The useful arrow is drawn for the useful energy only; the input arrow is wider, and the useful and wasted widths add up to it.\nWidth = energy ÷ energy per square\nWidth = {U} ÷ {s}\nWidth = {ans} small squares",
    "key_terms": [
     "Sankey diagram"
    ],
@@ -3851,7 +4090,9 @@
      "E": "2000",
      "wu": 15,
      "e": 2000,
-     "answer": 600
+     "answer": 600,
+     "epm": "40",
+     "ans": "600"
     },
     {
      "dev": "a lamp",
@@ -3859,7 +4100,9 @@
      "E": "800",
      "wu": 6,
      "e": 800,
-     "answer": 120
+     "answer": 120,
+     "epm": "20",
+     "ans": "120"
     },
     {
      "dev": "a kettle",
@@ -3867,7 +4110,9 @@
      "E": "3000",
      "wu": 51,
      "e": 3000,
-     "answer": 2550
+     "answer": 2550,
+     "epm": "50",
+     "ans": "2550"
     },
     {
      "dev": "a television",
@@ -3875,7 +4120,9 @@
      "E": "500",
      "wu": 4,
      "e": 500,
-     "answer": 80
+     "answer": 80,
+     "epm": "20",
+     "ans": "80"
     },
     {
      "dev": "a fan",
@@ -3883,7 +4130,9 @@
      "E": "1200",
      "wu": 21,
      "e": 1200,
-     "answer": 840
+     "answer": 840,
+     "epm": "40",
+     "ans": "840"
     },
     {
      "dev": "an electric drill",
@@ -3891,10 +4140,12 @@
      "E": "900",
      "wu": 27,
      "e": 900,
-     "answer": 540
+     "answer": 540,
+     "epm": "20",
+     "ans": "540"
     }
    ],
-   "feedback": "The diagram is drawn to scale.\nEnergy per mm = input energy ÷ input width\nUseful energy = useful width × energy per mm",
+   "feedback": "The diagram is drawn to scale, so find the energy each millimetre stands for.\nEnergy per mm = {E} ÷ {wi}\nEnergy per mm = {epm} J\nUseful energy = {wu} × {epm}\nUseful energy = {ans} J",
    "key_terms": [
     "Sankey diagram",
     "useful energy"
@@ -6633,7 +6884,10 @@
      "t3": 63,
      "t4": 43,
      "s3": 129,
-     "answer": 43
+     "answer": 43,
+     "sum3": "41 + 45 + 43",
+     "bad": 63,
+     "ans": "43"
     },
     {
      "metal": "aluminium",
@@ -6642,7 +6896,10 @@
      "t3": 85,
      "t4": 60,
      "s3": 180,
-     "answer": 60
+     "answer": 60,
+     "sum3": "58 + 62 + 60",
+     "bad": 85,
+     "ans": "60"
     },
     {
      "metal": "brass",
@@ -6651,7 +6908,10 @@
      "t3": 95,
      "t4": 89,
      "s3": 276,
-     "answer": 92
+     "answer": 92,
+     "sum3": "92 + 95 + 89",
+     "bad": 70,
+     "ans": "92"
     },
     {
      "metal": "iron",
@@ -6660,7 +6920,10 @@
      "t3": 118,
      "t4": 152,
      "s3": 450,
-     "answer": 150
+     "answer": 150,
+     "sum3": "151 + 147 + 152",
+     "bad": 118,
+     "ans": "150"
     },
     {
      "metal": "steel",
@@ -6669,7 +6932,10 @@
      "t3": 260,
      "t4": 204,
      "s3": 600,
-     "answer": 200
+     "answer": 200,
+     "sum3": "200 + 196 + 204",
+     "bad": 260,
+     "ans": "200"
     },
     {
      "metal": "zinc",
@@ -6678,10 +6944,13 @@
      "t3": 69,
      "t4": 72,
      "s3": 207,
-     "answer": 69
+     "answer": 69,
+     "sum3": "66 + 69 + 72",
+     "bad": 52,
+     "ans": "69"
     }
    ],
-   "feedback": "Spot the result that doesn't fit the others, leave it out, then add the other three and divide by 3.",
+   "feedback": "Spot the result that doesn't fit the others ({bad} s), leave it out, then add the other three and divide by 3.\nTotal = {sum3}\nTotal = {s3} s\nMean = {s3} ÷ 3\nMean = {ans} s",
    "key_terms": [
     "mean",
     "anomalous result"
@@ -9568,7 +9837,13 @@
      "Fk": 1,
      "d": 15,
      "dk": 1,
-     "answer": 600
+     "answer": 600,
+     "f0": "40",
+     "d0": "15",
+     "dv": "1000",
+     "dm": "15",
+     "FN": "40",
+     "ans": "600"
     },
     {
      "txt": "A dog pulls a sledge with a steady force of 120 N. The sledge moves 25 m in the direction of the pull.",
@@ -9576,7 +9851,13 @@
      "Fk": 1,
      "d": 25,
      "dk": 1,
-     "answer": 3000
+     "answer": 3000,
+     "f0": "120",
+     "d0": "25",
+     "dv": "1000",
+     "dm": "25",
+     "FN": "120",
+     "ans": "3000"
     },
     {
      "txt": "A winch pulls a boat up a beach with a steady force of 750 N. The boat moves 12 m in the direction of the pull.",
@@ -9584,7 +9865,13 @@
      "Fk": 1,
      "d": 12,
      "dk": 1,
-     "answer": 9000
+     "answer": 9000,
+     "f0": "750",
+     "d0": "12",
+     "dv": "1000",
+     "dm": "12",
+     "FN": "750",
+     "ans": "9000"
     },
     {
      "txt": "A shopper pushes a loaded trolley with a steady force of 35 N. It moves 8.0 m in the direction of the push.",
@@ -9592,7 +9879,13 @@
      "Fk": 1,
      "d": 8,
      "dk": 1,
-     "answer": 280
+     "answer": 280,
+     "f0": "35",
+     "d0": "8.0",
+     "dv": "1000",
+     "dm": "8",
+     "FN": "35",
+     "ans": "280"
     },
     {
      "txt": "A rope pulls a crate across a floor with a steady force of 64 N. The crate moves 2.5 m in the direction of the pull.",
@@ -9600,7 +9893,13 @@
      "Fk": 1,
      "d": 2.5,
      "dk": 1,
-     "answer": 160
+     "answer": 160,
+     "f0": "64",
+     "d0": "2.5",
+     "dv": "1000",
+     "dm": "2.5",
+     "FN": "64",
+     "ans": "160"
     },
     {
      "txt": "The driving force on a bicycle is a steady 40 N. The bike moves 300 m forwards.",
@@ -9608,10 +9907,16 @@
      "Fk": 1,
      "d": 300,
      "dk": 1,
-     "answer": 12000
+     "answer": 12000,
+     "f0": "40",
+     "d0": "300",
+     "dv": "1000",
+     "dm": "300",
+     "FN": "40",
+     "ans": "12 000"
     }
    ],
-   "feedback": "Work done = force × distance moved in the direction of the force: newtons × metres gives joules.",
+   "feedback": "Work done = force × distance moved in the direction of the force: newtons × metres gives joules.\nW = F × d\nW = {f0} × {d0}\nW = {ans} J",
    "key_terms": [
     "work done",
     "force",
@@ -9654,7 +9959,13 @@
      "Fk": 1,
      "d": 60,
      "dk": 0.01,
-     "answer": 30
+     "answer": 30,
+     "f0": "50",
+     "d0": "60",
+     "dv": "100",
+     "dm": "0.6",
+     "FN": "50",
+     "ans": "30"
     },
     {
      "txt": "A spring balance pulls a block along a bench with a steady force of 12 N. The block moves 45 cm in the direction of the pull.",
@@ -9662,7 +9973,13 @@
      "Fk": 1,
      "d": 45,
      "dk": 0.01,
-     "answer": 5.4
+     "answer": 5.4,
+     "f0": "12",
+     "d0": "45",
+     "dv": "100",
+     "dm": "0.45",
+     "FN": "12",
+     "ans": "5.4"
     },
     {
      "txt": "A hammer pushes a nail into wood with an average force of 800 N. The nail moves 25 mm into the wood.",
@@ -9670,7 +9987,13 @@
      "Fk": 1,
      "d": 25,
      "dk": 0.001,
-     "answer": 20
+     "answer": 20,
+     "f0": "800",
+     "d0": "25",
+     "dv": "1000",
+     "dm": "0.025",
+     "FN": "800",
+     "ans": "20"
     },
     {
      "txt": "A door closer pushes a door with a steady force of 200 N. The edge of the door moves 35 cm in the direction of the push.",
@@ -9678,7 +10001,13 @@
      "Fk": 1,
      "d": 35,
      "dk": 0.01,
-     "answer": 70
+     "answer": 70,
+     "f0": "200",
+     "d0": "35",
+     "dv": "100",
+     "dm": "0.35",
+     "FN": "200",
+     "ans": "70"
     },
     {
      "txt": "A press pushes down on a metal sheet with an average force of 6000 N. The sheet is squashed by 12 mm in the direction of the force.",
@@ -9686,7 +10015,13 @@
      "Fk": 1,
      "d": 12,
      "dk": 0.001,
-     "answer": 72
+     "answer": 72,
+     "f0": "6000",
+     "d0": "12",
+     "dv": "1000",
+     "dm": "0.012",
+     "FN": "6000",
+     "ans": "72"
     },
     {
      "txt": "A toy's motor pulls it with a steady force of 1.5 N. The toy moves 80 cm in the direction of the pull.",
@@ -9694,10 +10029,16 @@
      "Fk": 1,
      "d": 80,
      "dk": 0.01,
-     "answer": 1.2
+     "answer": 1.2,
+     "f0": "1.5",
+     "d0": "80",
+     "dv": "100",
+     "dm": "0.8",
+     "FN": "1.5",
+     "ans": "1.2"
     }
    ],
-   "feedback": "Work done = force × distance moved in the direction of the force, with the force in newtons and the distance in metres.\n1 cm = 0.01 m\n1 mm = 0.001 m\n1 kN = 1000 N",
+   "feedback": "Use the distance in metres: 1 m is 100 cm, or 1000 mm.\nd = {d0} ÷ {dv}\nd = {dm} m\nW = F × d\nW = {f0} × {dm}\nW = {ans} J",
    "key_terms": [
     "work done",
     "force",
@@ -9740,7 +10081,13 @@
      "Fk": 1000,
      "d": 40,
      "dk": 1,
-     "answer": 100000
+     "answer": 100000,
+     "f0": "2.5",
+     "d0": "40",
+     "dv": "1000",
+     "dm": "40",
+     "FN": "2500",
+     "ans": "100 000"
     },
     {
      "txt": "A crane lifts a steel beam with a steady upward force of 1.2 kN. The beam rises 15 m.",
@@ -9748,7 +10095,13 @@
      "Fk": 1000,
      "d": 15,
      "dk": 1,
-     "answer": 18000
+     "answer": 18000,
+     "f0": "1.2",
+     "d0": "15",
+     "dv": "1000",
+     "dm": "15",
+     "FN": "1200",
+     "ans": "18 000"
     },
     {
      "txt": "A tug boat pulls a ship with a steady force of 0.80 kN. The ship moves 250 m in the direction of the pull.",
@@ -9756,7 +10109,13 @@
      "Fk": 1000,
      "d": 250,
      "dk": 1,
-     "answer": 200000
+     "answer": 200000,
+     "f0": "0.80",
+     "d0": "250",
+     "dv": "1000",
+     "dm": "250",
+     "FN": "800",
+     "ans": "200 000"
     },
     {
      "txt": "A lift motor raises a lift with a steady upward force of 4.0 kN. The lift rises 3.5 m.",
@@ -9764,7 +10123,13 @@
      "Fk": 1000,
      "d": 3.5,
      "dk": 1,
-     "answer": 14000
+     "answer": 14000,
+     "f0": "4.0",
+     "d0": "3.5",
+     "dv": "1000",
+     "dm": "3.5",
+     "FN": "4000",
+     "ans": "14 000"
     },
     {
      "txt": "A car's brakes give a steady backward force of 15 kN. The car moves 12 m while braking.",
@@ -9772,7 +10137,13 @@
      "Fk": 1000,
      "d": 12,
      "dk": 1,
-     "answer": 180000
+     "answer": 180000,
+     "f0": "15",
+     "d0": "12",
+     "dv": "1000",
+     "dm": "12",
+     "FN": "15 000",
+     "ans": "180 000"
     },
     {
      "txt": "A horse pulls a cart with a steady force of 3.6 kN. The cart moves 25 m in the direction of the pull.",
@@ -9780,10 +10151,16 @@
      "Fk": 1000,
      "d": 25,
      "dk": 1,
-     "answer": 90000
+     "answer": 90000,
+     "f0": "3.6",
+     "d0": "25",
+     "dv": "1000",
+     "dm": "25",
+     "FN": "3600",
+     "ans": "90 000"
     }
    ],
-   "feedback": "Work done = force × distance moved in the direction of the force, with the force in newtons and the distance in metres.\n1 cm = 0.01 m\n1 mm = 0.001 m\n1 kN = 1000 N",
+   "feedback": "Use the force in newtons: 1 kN = 1000 N.\nF = {f0} × 1000\nF = {FN} N\nW = F × d\nW = {FN} × {d0}\nW = {ans} J",
    "key_terms": [
     "work done",
     "force",
@@ -9826,7 +10203,12 @@
      "Wk": 1,
      "d": 12,
      "dk": 1,
-     "answer": 50
+     "answer": 50,
+     "w0": "600",
+     "d0": "12",
+     "WJ": "600",
+     "dm": "12",
+     "ans": "50"
     },
     {
      "txt": "A steady pull does 900 J of work dragging a sledge 30 m.",
@@ -9834,7 +10216,12 @@
      "Wk": 1,
      "d": 30,
      "dk": 1,
-     "answer": 30
+     "answer": 30,
+     "w0": "900",
+     "d0": "30",
+     "WJ": "900",
+     "dm": "30",
+     "ans": "30"
     },
     {
      "txt": "A winch does 2400 J of work pulling a boat 16 m up a ramp.",
@@ -9842,7 +10229,12 @@
      "Wk": 1,
      "d": 16,
      "dk": 1,
-     "answer": 150
+     "answer": 150,
+     "w0": "2400",
+     "d0": "16",
+     "WJ": "2400",
+     "dm": "16",
+     "ans": "150"
     },
     {
      "txt": "A steady push does 360 J of work moving a wheelbarrow 4.5 m.",
@@ -9850,7 +10242,12 @@
      "Wk": 1,
      "d": 4.5,
      "dk": 1,
-     "answer": 80
+     "answer": 80,
+     "w0": "360",
+     "d0": "4.5",
+     "WJ": "360",
+     "dm": "4.5",
+     "ans": "80"
     },
     {
      "txt": "A steady pull does 1500 J of work moving a cart 60 m.",
@@ -9858,7 +10255,12 @@
      "Wk": 1,
      "d": 60,
      "dk": 1,
-     "answer": 25
+     "answer": 25,
+     "w0": "1500",
+     "d0": "60",
+     "WJ": "1500",
+     "dm": "60",
+     "ans": "25"
     },
     {
      "txt": "A steady push does 84 J of work sliding a chair 3.5 m.",
@@ -9866,10 +10268,15 @@
      "Wk": 1,
      "d": 3.5,
      "dk": 1,
-     "answer": 24
+     "answer": 24,
+     "w0": "84",
+     "d0": "3.5",
+     "WJ": "84",
+     "dm": "3.5",
+     "ans": "24"
     }
    ],
-   "feedback": "Work done = force × distance. Put the numbers in, then divide the work done by the distance moved.",
+   "feedback": "W = F × d\n{w0} = F × {d0}\nF = {w0} ÷ {d0}\nF = {ans} N",
    "key_terms": [
     "work done",
     "force",
@@ -9911,7 +10318,12 @@
      "Wk": 1000,
      "d": 35,
      "dk": 1,
-     "answer": 120
+     "answer": 120,
+     "w0": "4.2",
+     "d0": "35",
+     "WJ": "4200",
+     "dm": "35",
+     "ans": "120"
     },
     {
      "txt": "A winch does 18 kJ of work pulling a car 120 m onto a trailer.",
@@ -9919,7 +10331,12 @@
      "Wk": 1000,
      "d": 120,
      "dk": 1,
-     "answer": 150
+     "answer": 150,
+     "w0": "18",
+     "d0": "120",
+     "WJ": "18 000",
+     "dm": "120",
+     "ans": "150"
     },
     {
      "txt": "A crane's cable does 2.4 kJ of work raising a load 8.0 m at a steady speed.",
@@ -9927,7 +10344,12 @@
      "Wk": 1000,
      "d": 8,
      "dk": 1,
-     "answer": 300
+     "answer": 300,
+     "w0": "2.4",
+     "d0": "8.0",
+     "WJ": "2400",
+     "dm": "8",
+     "ans": "300"
     },
     {
      "txt": "A horse does 7.5 kJ of work pulling a plough 30 m.",
@@ -9935,7 +10357,12 @@
      "Wk": 1000,
      "d": 30,
      "dk": 1,
-     "answer": 250
+     "answer": 250,
+     "w0": "7.5",
+     "d0": "30",
+     "WJ": "7500",
+     "dm": "30",
+     "ans": "250"
     },
     {
      "txt": "A motor does 36 kJ of work pulling a cable car 400 m.",
@@ -9943,7 +10370,12 @@
      "Wk": 1000,
      "d": 400,
      "dk": 1,
-     "answer": 90
+     "answer": 90,
+     "w0": "36",
+     "d0": "400",
+     "WJ": "36 000",
+     "dm": "400",
+     "ans": "90"
     },
     {
      "txt": "A steady pull does 1.6 kJ of work dragging a crate 64 m.",
@@ -9951,10 +10383,15 @@
      "Wk": 1000,
      "d": 64,
      "dk": 1,
-     "answer": 25
+     "answer": 25,
+     "w0": "1.6",
+     "d0": "64",
+     "WJ": "1600",
+     "dm": "64",
+     "ans": "25"
     }
    ],
-   "feedback": "Work done = force × distance. Change the work to joules and the distance to metres first.\n1 kJ = 1000 J\n1 MJ = 1 000 000 J\n1 km = 1000 m\nPut the numbers in, then divide the work done by the distance.",
+   "feedback": "Change the work to joules first: 1 kJ = 1000 J.\nW = {w0} × 1000\nW = {WJ} J\nW = F × d\n{WJ} = F × {d0}\nF = {WJ} ÷ {d0}\nF = {ans} N",
    "key_terms": [
     "work done",
     "force",
@@ -9996,7 +10433,12 @@
      "Wk": 1000000.0,
      "d": 1.5,
      "dk": 1000,
-     "answer": 8000
+     "answer": 8000,
+     "w0": "12",
+     "d0": "1.5",
+     "WJ": "12 000 000",
+     "dm": "1500",
+     "ans": "8000"
     },
     {
      "txt": "A tug boat's pull does 4.5 MJ of work towing a barge 3.0 km.",
@@ -10004,7 +10446,12 @@
      "Wk": 1000000.0,
      "d": 3,
      "dk": 1000,
-     "answer": 1500
+     "answer": 1500,
+     "w0": "4.5",
+     "d0": "3.0",
+     "WJ": "4 500 000",
+     "dm": "3000",
+     "ans": "1500"
     },
     {
      "txt": "A lorry's driving force does 36 MJ of work moving it 2.4 km.",
@@ -10012,7 +10459,12 @@
      "Wk": 1000000.0,
      "d": 2.4,
      "dk": 1000,
-     "answer": 15000
+     "answer": 15000,
+     "w0": "36",
+     "d0": "2.4",
+     "WJ": "36 000 000",
+     "dm": "2400",
+     "ans": "15 000"
     },
     {
      "txt": "A car's driving force does 0.90 MJ of work moving it 0.75 km.",
@@ -10020,7 +10472,12 @@
      "Wk": 1000000.0,
      "d": 0.75,
      "dk": 1000,
-     "answer": 1200
+     "answer": 1200,
+     "w0": "0.90",
+     "d0": "0.75",
+     "WJ": "900 000",
+     "dm": "750",
+     "ans": "1200"
     },
     {
      "txt": "A tractor's pull does 2.0 MJ of work moving a trailer 0.50 km.",
@@ -10028,7 +10485,12 @@
      "Wk": 1000000.0,
      "d": 0.5,
      "dk": 1000,
-     "answer": 4000
+     "answer": 4000,
+     "w0": "2.0",
+     "d0": "0.50",
+     "WJ": "2 000 000",
+     "dm": "500",
+     "ans": "4000"
     },
     {
      "txt": "A ship's engines do 60 MJ of work moving it 12 km.",
@@ -10036,10 +10498,15 @@
      "Wk": 1000000.0,
      "d": 12,
      "dk": 1000,
-     "answer": 5000
+     "answer": 5000,
+     "w0": "60",
+     "d0": "12",
+     "WJ": "60 000 000",
+     "dm": "12 000",
+     "ans": "5000"
     }
    ],
-   "feedback": "Work done = force × distance. Change the work to joules and the distance to metres first.\n1 kJ = 1000 J\n1 MJ = 1 000 000 J\n1 km = 1000 m\nPut the numbers in, then divide the work done by the distance.",
+   "feedback": "Change the work to joules (1 MJ = 1 000 000 J) and the distance to metres (1 km = 1000 m) first.\nW = {w0} × 1 000 000\nW = {WJ} J\nd = {d0} × 1000\nd = {dm} m\nW = F × d\n{WJ} = F × {dm}\nF = {WJ} ÷ {dm}\nF = {ans} N",
    "key_terms": [
     "work done",
     "force",
@@ -10081,7 +10548,10 @@
      "Wk": 1000,
      "F": 800,
      "obj": "boat",
-     "answer": 12
+     "answer": 12,
+     "WJ": "9600",
+     "Fs": "800",
+     "ans": "12"
     },
     {
      "txt": "A student does 450 J of work pushing a box with a steady force of 75 N.",
@@ -10089,7 +10559,10 @@
      "Wk": 1,
      "F": 75,
      "obj": "box",
-     "answer": 6
+     "answer": 6,
+     "WJ": "450",
+     "Fs": "75",
+     "ans": "6"
     },
     {
      "txt": "A horse does 36 kJ of work pulling a cart with a steady force of 450 N.",
@@ -10097,7 +10570,10 @@
      "Wk": 1000,
      "F": 450,
      "obj": "cart",
-     "answer": 80
+     "answer": 80,
+     "WJ": "36 000",
+     "Fs": "450",
+     "ans": "80"
     },
     {
      "txt": "A lift motor does 54 kJ of work raising a lift with a steady upward force of 6000 N.",
@@ -10105,7 +10581,10 @@
      "Wk": 1000,
      "F": 6000,
      "obj": "lift",
-     "answer": 9
+     "answer": 9,
+     "WJ": "54 000",
+     "Fs": "6000",
+     "ans": "9"
     },
     {
      "txt": "A boy does 84 J of work pulling a toy with a steady force of 12 N.",
@@ -10113,7 +10592,10 @@
      "Wk": 1,
      "F": 12,
      "obj": "toy",
-     "answer": 7
+     "answer": 7,
+     "WJ": "84",
+     "Fs": "12",
+     "ans": "7"
     },
     {
      "txt": "A car's brakes do 300 kJ of work stopping it with a steady force of 7500 N.",
@@ -10121,10 +10603,13 @@
      "Wk": 1000,
      "F": 7500,
      "obj": "car",
-     "answer": 40
+     "answer": 40,
+     "WJ": "300 000",
+     "Fs": "7500",
+     "ans": "40"
     }
    ],
-   "feedback": "Work done = force × distance. Change the work to joules first: 1 kJ is 1000 J. Put the numbers in, then divide the work done by the force.",
+   "feedback": "Use the work done in joules: 1 kJ is 1000 J.\nW = {WJ} J\nW = F × d\n{WJ} = {Fs} × d\nd = {WJ} ÷ {Fs}\nd = {ans} m",
    "key_terms": [
     "work done",
     "distance moved"
@@ -10484,7 +10969,11 @@
      "xmax": 25,
      "xstep": 5,
      "tmax": 30,
-     "answer": 700
+     "answer": 700,
+     "d2": 15,
+     "w1": 400,
+     "w2": 300,
+     "ans": "700"
     },
     {
      "F1": 60,
@@ -10495,7 +10984,11 @@
      "xmax": 20,
      "xstep": 5,
      "tmax": 30,
-     "answer": 750
+     "answer": 750,
+     "d2": 15,
+     "w1": 300,
+     "w2": 450,
+     "ans": "750"
     },
     {
      "F1": 50,
@@ -10506,7 +10999,11 @@
      "xmax": 20,
      "xstep": 2,
      "tmax": 24,
-     "answer": 640
+     "answer": 640,
+     "d2": 12,
+     "w1": 400,
+     "w2": 240,
+     "ans": "640"
     },
     {
      "F1": 30,
@@ -10517,7 +11014,11 @@
      "xmax": 20,
      "xstep": 2,
      "tmax": 24,
-     "answer": 712
+     "answer": 712,
+     "d2": 8,
+     "w1": 360,
+     "w2": 352,
+     "ans": "712"
     },
     {
      "F1": 80,
@@ -10528,10 +11029,14 @@
      "xmax": 10,
      "xstep": 1,
      "tmax": 12,
-     "answer": 560
+     "answer": 560,
+     "d2": 6,
+     "w1": 320,
+     "w2": 240,
+     "ans": "560"
     }
    ],
-   "feedback": "Find the work for each part, force × distance, and add them. For example, with 40 N for the first 10 m and 20 N for the next 15 m: 400 J + 300 J = 700 J. This is the area under the force-distance graph.",
+   "feedback": "The force is {F1} N for the first {d1} m, then {F2} N for the next {d2} m. Find the work for each part and add them: this is the area under the force-distance graph.\nW = F × d\nW₁ = {F1} × {d1}\nW₁ = {w1} J\nW₂ = {F2} × {d2}\nW₂ = {w2} J\nW = {w1} + {w2}\nW = {ans} J",
    "key_terms": [
     "work done",
     "force",
@@ -10896,35 +11401,41 @@
     {
      "F": 80,
      "d": 25,
-     "answer": 2000
+     "answer": 2000,
+     "ans": "2000"
     },
     {
      "F": 65,
      "d": 40,
-     "answer": 2600
+     "answer": 2600,
+     "ans": "2600"
     },
     {
      "F": 120,
      "d": 15,
-     "answer": 1800
+     "answer": 1800,
+     "ans": "1800"
     },
     {
      "F": 48,
      "d": 25,
-     "answer": 1200
+     "answer": 1200,
+     "ans": "1200"
     },
     {
      "F": 60,
      "d": 7.5,
-     "answer": 450
+     "answer": 450,
+     "ans": "450"
     },
     {
      "F": 150,
      "d": 12,
-     "answer": 1800
+     "answer": 1800,
+     "ans": "1800"
     }
    ],
-   "feedback": "Work done = energy transferred. The push does force × distance of work, so it transfers that much energy, in joules: 1 J is 1 N m.",
+   "feedback": "Work done = energy transferred, so the energy transferred is the work done by the push, in joules (1 J is 1 N m).\nW = F × d\nW = {F} × {d}\nW = {ans} J",
    "key_terms": [
     "work done",
     "energy transferred"
@@ -11354,45 +11865,63 @@
      "E": 1200,
      "Ek": 1,
      "d": 30,
-     "answer": 40
+     "answer": 40,
+     "EJ": "1200",
+     "d0": "30",
+     "ans": "40"
     },
     {
      "txt": "A loaded trolley has 2.4 kJ in its kinetic store. A steady friction force stops it in 16 m.",
      "E": 2.4,
      "Ek": 1000,
      "d": 16,
-     "answer": 150
+     "answer": 150,
+     "EJ": "2400",
+     "d0": "16",
+     "ans": "150"
     },
     {
      "txt": "A skater has 450 J in her kinetic store. A steady friction force stops her in 9.0 m.",
      "E": 450,
      "Ek": 1,
      "d": 9,
-     "answer": 50
+     "answer": 50,
+     "EJ": "450",
+     "d0": "9.0",
+     "ans": "50"
     },
     {
      "txt": "A car has 90 kJ in its kinetic store. Its brakes give a steady force that stops it in 45 m.",
      "E": 90,
      "Ek": 1000,
      "d": 45,
-     "answer": 2000
+     "answer": 2000,
+     "EJ": "90 000",
+     "d0": "45",
+     "ans": "2000"
     },
     {
      "txt": "A puck has 36 J in its kinetic store. A steady friction force stops it in 1.2 m.",
      "E": 36,
      "Ek": 1,
      "d": 1.2,
-     "answer": 30
+     "answer": 30,
+     "EJ": "36",
+     "d0": "1.2",
+     "ans": "30"
     },
     {
      "txt": "A cyclist and bike have 6.4 kJ in their kinetic store. The brakes give a steady force that stops them in 80 m.",
      "E": 6.4,
      "Ek": 1000,
      "d": 80,
-     "answer": 80
+     "answer": 80,
+     "EJ": "6400",
+     "d0": "80",
+     "ans": "80"
     }
    ],
-   "feedback": "The friction force does work equal to the energy it transfers: all the kinetic energy. Put that energy (in joules) and the distance into W = F × d, then divide the work done by the distance.",
+   "feedback": "The friction force does work equal to the energy it transfers: all the kinetic energy, in joules (1 kJ = 1000 J).\nW = {EJ} J\nW = F × d\n{EJ} = F × {d0}\nF = {EJ} ÷ {d0}\nF = {ans} N",
    "key_terms": [
     "work done",
     "energy transferred",
@@ -11527,45 +12056,51 @@
      "Ek": 1000,
      "Es": "3.6 kJ",
      "obj": "load",
-     "answer": 3600
+     "answer": 3600,
+     "ans": "3600"
     },
     {
      "E": 750,
      "Ek": 1,
      "Es": "750 J",
      "obj": "bucket of water",
-     "answer": 750
+     "answer": 750,
+     "ans": "750"
     },
     {
      "E": 48,
      "Ek": 1000,
      "Es": "48 kJ",
      "obj": "lift",
-     "answer": 48000
+     "answer": 48000,
+     "ans": "48 000"
     },
     {
      "E": 1.5,
      "Ek": 1000,
      "Es": "1.5 kJ",
      "obj": "crate",
-     "answer": 1500
+     "answer": 1500,
+     "ans": "1500"
     },
     {
      "E": 240,
      "Ek": 1,
      "Es": "240 J",
      "obj": "box of books",
-     "answer": 240
+     "answer": 240,
+     "ans": "240"
     },
     {
      "E": 12,
      "Ek": 1000,
      "Es": "12 kJ",
      "obj": "steel beam",
-     "answer": 12000
+     "answer": 12000,
+     "ans": "12 000"
     }
    ],
-   "feedback": "Work done = energy transferred. At a steady speed, the lifting force's work all goes into the gravitational store, so the work done equals the increase in gravitational potential energy. Give it in joules: 1 kJ is 1000 J.",
+   "feedback": "Work done = energy transferred. At a steady speed, the lifting force's work all goes into the gravitational store, so the work done equals the increase in gravitational potential energy. Give it in joules: 1 kJ is 1000 J.\nW = {ans} J",
    "key_terms": [
     "work done",
     "energy transferred",

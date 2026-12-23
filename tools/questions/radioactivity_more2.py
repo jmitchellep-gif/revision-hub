@@ -14,6 +14,9 @@ numeric("S53-21", "P7.8", 3, "[[{A}|{Z}|{X}]] decays to [[{B}|{W}|{Y}]] through 
         [{"A": a, "Z": z, "X": x, "B": b, "W": w, "Y": y, "answer": w - (z - (a - b) // 2)} for a, z, x, b, w, y in ABCHAIN],
         "Only the alphas change the mass number: ({A} − {B}) ÷ 4 alpha particles. Each takes 2 off the atomic number. Each beta adds 1, so the number of betas is {W} minus the atomic number left after the alphas.",
         ["nuclear equation", "alpha decay", "beta decay"], wrong_from=["(A-B)/4", "Z-W", "(Z-W)/2"])
+work("S53-21", "Only the alphas change the mass number, and each takes 2 off the atomic number. Each beta adds 1 to the atomic number.\n"
+     "alpha particles = ({A} − {B}) ÷ 4\nalpha particles = {xa}\nZ after the alphas = {Z} − (2 × {xa})\nZ after the alphas = {xz}\nbeta particles = {W} − {xz}\nbeta particles = {xA}",
+     lambda v: {"xa": (v["A"] - v["B"]) // 4, "xz": v["Z"] - (v["A"] - v["B"]) // 2})
 
 # Parents chosen so no stem here shows another S53 item's answer (none are in S53-08's lists).
 PARENT = [("alpha", 222, 86, "Rn", 218, 84, "Po"), ("alpha", 228, 90, "Th", 224, 88, "Ra"), ("alpha", 212, 83, "Bi", 208, 81, "Tl"),
@@ -111,6 +114,9 @@ numeric("S53-29", "P7.7", 2, "[[{A}|{Z}|{X}]] emits an alpha particle. How many 
         [{"A": a, "Z": z, "X": x, "answer": a - z - 2} for a, z, x in NALPHA],
         "The new nucleus has mass number {A} − 4 and atomic number {Z} − 2. Neutrons = mass number − atomic number: 2 fewer than the {X} nucleus had.",
         ["alpha decay", "neutron"], wrong_from=["A-Z", "A-Z-4", "A-4", "Z-2", "A-Z+2"])
+work("S53-29", "An alpha particle takes 4 off the mass number and 2 off the atomic number. Neutrons = mass number − atomic number.\n"
+     "new mass number = {A} − 4\nnew mass number = {xm}\nnew atomic number = {Z} − 2\nnew atomic number = {xz}\nneutrons = {xm} − {xz}\nneutrons = {xA}",
+     lambda v: {"xm": v["A"] - 4, "xz": v["Z"] - 2})
 
 multi("S53-30", "P7.7", 1, "Which emissions turn a nucleus into a nucleus of a different element? Choose all that apply.",
       [o("Alpha emission", True), o("Beta emission", True),

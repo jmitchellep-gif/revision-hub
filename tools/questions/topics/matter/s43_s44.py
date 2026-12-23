@@ -49,6 +49,31 @@ def _sf(m, e):
     return "%s × 10%s" % (m, str(e).translate(_SUP))
 
 
+def fa(x, sf=None):
+    """A number as the page shows a numeric answer: whole numbers as they are, otherwise 3 s.f. (or sf), standard form from 1 000 000 or below 0.001."""
+    import math
+    x = float(x)
+    sups = dict(zip("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"))
+    def group(t):
+        w = t.split(".")[0].lstrip("-")
+        return t if len(w) < 5 else t.replace(w, "{:,}".format(int(w)).replace(",", " "), 1)
+    if not sf and x.is_integer() and abs(x) < 1e6:
+        return group(str(int(x))).replace("-", "−")
+    p = sf or 3
+    if x and (abs(x) >= 1e6 or abs(x) < 1e-3):
+        e = math.floor(math.log10(abs(x))); m = x / 10 ** e
+        if abs(float("%.*e" % (p - 1, m))) >= 10:
+            m /= 10; e += 1
+        ms = "%.*f" % (p - 1, m)
+        if not sf:
+            ms = ms.rstrip("0").rstrip(".") if "." in ms else ms
+        return ms.replace("-", "−") + " × 10" + "".join(sups[c] for c in str(e))
+    t = "%.*g" % (p, x)
+    if not sf:
+        f = float(t); t = str(int(f)) if f.is_integer() else repr(f)
+    return group(t).replace("-", "−")
+
+
 # =====================================================================
 # S43 Temperature and molecular speed
 # =====================================================================
@@ -207,15 +232,19 @@ for t1, t2, b in [(150, 300, 0), (200, 600, 0), (250, 500, 0), (100, 400, 0), (3
     T1, T2 = (t1, t2) if b == 0 else (t1 + 273, t2 + 273)
     u = "K" if b == 0 else "°C"
     v.append({"s1": _n(t1) + " " + u, "s2": _n(t2) + " " + u, "hc": "cooled" if b == 2 else "heated", "T1": T1, "T2": T2,
-              "t1": T1 - 273, "t2": T2 - 273, "dec": " Give your answer as a decimal." if b == 2 else "", "answer": r6(T2 / T1), "_b": b})
+              "t1": T1 - 273, "t2": T2 - 273, "dec": " Give your answer as a decimal." if b == 2 else "", "answer": r6(T2 / T1), "_b": b,
+              "c1": _n(t1), "c2": _n(t2), "ans": fa(T2 / T1)})
 numeric("S43-10", "P5.19", 1, "A gas is {hc} from {s1} to {s2}. The average kinetic energy of its molecules at the end is how many times its value at the start?{dec}", "times", v,
         "The average kinetic energy of the molecules is proportional to the kelvin temperature, so the ratio of the energies equals the ratio of the kelvin temperatures: T₂ ÷ T₁.",
         ["kinetic energy", "kelvin", "proportional"],
         wrong_from=["t2/t1", "T1/T2", "t1/t2", "(T2-T1)/T1", "T2-T1", "(T2/T1)**2"])
 _split_by("S43-10", notes=("kelvin", "Celsius", "cooling, Celsius"))
-_set("S43-10a", feedback="The average kinetic energy is proportional to the kelvin temperature, so it changes by the same factor: T₂ ÷ T₁.")
-_set("S43-10b", feedback="Change both temperatures to kelvin first (+ 273), then divide: T₂ ÷ T₁. The average kinetic energy is proportional to the kelvin temperature, not the Celsius temperature.")
-_set("S43-10c", feedback="Change both temperatures to kelvin (+ 273), then divide: T₂ ÷ T₁. Cooling gives a value less than 1. Dividing the Celsius values gives a wrong, and sometimes negative, answer.")
+_set("S43-10a", feedback="The average kinetic energy is proportional to the kelvin temperature, so it changes by the same factor as the temperature.\n"
+                         "E₂ ÷ E₁ = T₂ ÷ T₁\nE₂ ÷ E₁ = {T2} ÷ {T1}\nE₂ ÷ E₁ = {ans}")
+_set("S43-10b", feedback="Change both temperatures to kelvin first (+ 273). The average kinetic energy is proportional to the kelvin temperature, not the Celsius temperature.\n"
+                         "T₁ = {c1} + 273\nT₁ = {T1} K\nT₂ = {c2} + 273\nT₂ = {T2} K\nE₂ ÷ E₁ = T₂ ÷ T₁\nE₂ ÷ E₁ = {T2} ÷ {T1}\nE₂ ÷ E₁ = {ans}")
+_set("S43-10c", feedback="Change both temperatures to kelvin (+ 273). Cooling gives a value less than 1. Dividing the Celsius values gives a wrong, and sometimes negative, answer.\n"
+                         "T₁ = {c1} + 273\nT₁ = {T1} K\nT₂ = {c2} + 273\nT₂ = {T2} K\nE₂ ÷ E₁ = T₂ ÷ T₁\nE₂ ÷ E₁ = {T2} ÷ {T1}\nE₂ ÷ E₁ = {ans}")
 
 v = []
 for b, t1, E1, t2, E2 in [
@@ -241,15 +270,21 @@ for b, t1, E1, t2, E2 in [
         txt = ("The average kinetic energy of the molecules in a gas is %s J at %s °C. The gas is %s until the average kinetic energy is %s J. Calculate the new temperature of the gas in °C."
                % (_sf(E1, -21), _n(t1), "heated" if e2 > e1 else "cooled", _sf(E2, -21)))
         ans, unit = T2 - 273, "°C"
-    v.append({"txt": txt, "u": unit, "E1": e1, "E2": e2, "T1": T1, "T2": T2, "t1": T1 - 273, "t2": T2 - 273, "answer": r6(ans), "_b": b})
+    v.append({"txt": txt, "u": unit, "E1": e1, "E2": e2, "T1": T1, "T2": T2, "t1": T1 - 273, "t2": T2 - 273, "answer": r6(ans), "_b": b,
+              "c1": _n(t1), "c2": _n(t2) if t2 is not None else "", "E1s": "(%s)" % _sf(E1, -21), "E1m": E1, "E2m": E2 or "",
+              "rat": fa(float(E2) / float(E1)) if E2 else "", "T1s": _n(T1), "T2s": _n(round(T2, 6)), "ans": fa(ans)})
 numeric("S43-11", "P5.19", 2, "{txt}", "{u}", v,
         "The average kinetic energy is proportional to the kelvin temperature, so E₂ ÷ E₁ = T₂ ÷ T₁. Use kelvin temperatures (°C + 273).",
         ["kinetic energy", "kelvin", "proportional"],
         wrong_from=["E1*t2/t1", "E1*T1/T2", "E1*(T2-T1)/T1", "T2", "t1*E2/E1", "T1*E1/E2-273", "E1*T2/T1/1000"])
 _split_by("S43-11", notes=("kelvin", "Celsius", "find the temperature"), levels=(2, 2, 3))
-_set("S43-11a", feedback="The average kinetic energy is proportional to the kelvin temperature: put the numbers into E₂ ÷ E₁ = T₂ ÷ T₁, then multiply both sides by E₁ to find the new energy.")
-_set("S43-11b", feedback="Change both temperatures to kelvin (+ 273) first. Then put the numbers into E₂ ÷ E₁ = T₂ ÷ T₁ and multiply both sides by E₁ to find the new energy. Using the Celsius values gives the wrong answer.")
-_set("S43-11c", feedback="Change the starting temperature to kelvin (+ 273). The kelvin temperature changes by the same factor as the energy: put the numbers into E₂ ÷ E₁ = T₂ ÷ T₁ and multiply both sides by T₁ to find T₂. Then subtract 273 to give the answer in °C.")
+_set("S43-11a", feedback="The average kinetic energy is proportional to the kelvin temperature.\n"
+                         "E₂ ÷ E₁ = T₂ ÷ T₁\nE₂ ÷ {E1s} = {T2s} ÷ {T1s}\nE₂ = {E1s} × {T2s} ÷ {T1s}\nE₂ = {ans} J")
+_set("S43-11b", feedback="Change both temperatures to kelvin (+ 273) first. Using the Celsius values gives the wrong answer.\n"
+                         "T₁ = {c1} + 273\nT₁ = {T1s} K\nT₂ = {c2} + 273\nT₂ = {T2s} K\nE₂ ÷ E₁ = T₂ ÷ T₁\nE₂ ÷ {E1s} = {T2s} ÷ {T1s}\nE₂ = {E1s} × {T2s} ÷ {T1s}\nE₂ = {ans} J")
+_set("S43-11c", feedback="Change the starting temperature to kelvin (+ 273). The kelvin temperature changes by the same factor as the energy; the 10⁻²¹ cancels when you divide the energies. Then subtract 273 to give the answer in °C.\n"
+                         "T₁ = {c1} + 273\nT₁ = {T1s} K\nE₂ ÷ E₁ = T₂ ÷ T₁\n{E2m} ÷ {E1m} = T₂ ÷ {T1s}\n{rat} = T₂ ÷ {T1s}\nT₂ = {rat} × {T1s}\nT₂ = {T2s} K\n"
+                         "Temperature = {T2s} − 273\nTemperature = {ans} °C")
 
 typed("S43-12", "P5.19", 1, "Complete the sentence. The kelvin temperature of a gas is ______ to the average kinetic energy of its molecules.", "One or two words",
       ["proportional", "in direct proportion", "proportionate", "linked proportionally"],
@@ -350,9 +385,10 @@ spot("S43-18", "P5.19", 2, "A gas is heated from 27 °C to 87 °C. A student wor
 v = []
 for E in [2, 4, 6, 8, 10, 12]:
     T = E / 0.0207
-    v.append({"E": E, "Es": "%.1f" % E, "T": T, "answer": round(T - 273)})
+    v.append({"E": E, "Es": "%.1f" % E, "T": T, "answer": round(T - 273), "Tr": "%d" % round(T), "ans": _n(round(T) - 273)})
 numeric("S43-19", "P5.19", 2, "The graph shows how the average kinetic energy of the molecules of a gas depends on its temperature in kelvin. Use the graph to find the temperature, in °C, at which the average kinetic energy is {Es} × 10⁻²¹ J.", "°C", v,
-        "Read across from the energy to the line, then down to the temperature axis: this gives the temperature in kelvin. Subtract 273 to change it to °C.",
+        "Read across from the energy to the line, then down to the temperature axis: this gives the temperature in kelvin, about {Tr} K. Subtract 273 to change it to °C.\n"
+        "T = {Tr} − 273\nT = {ans} °C",
         ["kinetic energy", "kelvin"], wrong_from=["T", "T+273"], tol=dict(abs=20),
         graph=dict(kind="line", xlabel="temperature in K", ylabel="average kinetic energy in 10⁻²¹ J", xmax=600, ymax=14, xstep=100, ystep=2,
                    lines=[dict(pts=[[0, 0], [600, 12.42]])]))
@@ -574,15 +610,19 @@ for i, (b, t1, t2, p1, p2) in enumerate([
     else:
         txt = "%s holds gas at a pressure of %s kPa and a temperature of %s °C. The gas is %s at constant volume until its pressure is %s kPa. Calculate the new temperature of the gas in °C." % (thing, p1, _n(t1), hc, p2)
         ans, unit, P2 = T2 - 273, "°C", p2
-    v.append({"txt": txt, "u": unit, "p1": p1, "P2": P2, "T1": T1, "T2": T2, "t1": T1 - 273, "t2": T2 - 273, "answer": r6(ans), "_b": b})
+    v.append({"txt": txt, "u": unit, "p1": p1, "P2": P2, "T1": T1, "T2": T2, "t1": T1 - 273, "t2": T2 - 273, "answer": r6(ans), "_b": b,
+              "c1": _n(t1), "c2": _n(t2) if t2 is not None else "", "q2": str(p2), "T2s": _n(round(T2, 6)), "ans": fa(ans)})
 numeric("S44-11", "P5.21", 1, "{txt}", "{u}", v,
         "Put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂, with the temperatures in kelvin (°C + 273), then rearrange to find the unknown.",
         ["pressure", "kelvin"],
         wrong_from=["p1*t2/t1", "p1*T1/T2", "T2", "t1*P2/p1", "T1*p1/P2-273", "p1*(T2-T1)", "p1+T2-T1"])
 _split_by("S44-11", notes=("kelvin", "Celsius", "find the temperature"))
-_set("S44-11a", feedback="Put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂, then multiply both sides by T₂ to find p₂. A hotter gas has a higher pressure, a cooler one a lower pressure.")
-_set("S44-11b", feedback="Change both temperatures to kelvin first (°C + 273). Then put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂ and multiply both sides by T₂ to find p₂. Not converting to kelvin is the most common way marks are lost on this calculation.")
-_set("S44-11c", feedback="Change the starting temperature to kelvin (°C + 273). Put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂ and rearrange to find T₂, then subtract 273 to give the answer in °C.")
+_set("S44-11a", feedback="p₁ ÷ T₁ = p₂ ÷ T₂\n{p1} ÷ {T1} = p₂ ÷ {T2}\np₂ = {p1} × {T2} ÷ {T1}\np₂ = {ans} kPa\nA hotter gas has a higher pressure, a cooler one a lower pressure.")
+_set("S44-11b", feedback="Change both temperatures to kelvin first (°C + 273). Not converting to kelvin is the most common way marks are lost on this calculation.\n"
+                         "T₁ = {c1} + 273\nT₁ = {T1} K\nT₂ = {c2} + 273\nT₂ = {T2} K\np₁ ÷ T₁ = p₂ ÷ T₂\n{p1} ÷ {T1} = p₂ ÷ {T2}\np₂ = {p1} × {T2} ÷ {T1}\np₂ = {ans} kPa")
+_set("S44-11c", feedback="Change the starting temperature to kelvin (°C + 273). Then subtract 273 at the end to give the answer in °C.\n"
+                         "T₁ = {c1} + 273\nT₁ = {T1} K\np₁ ÷ T₁ = p₂ ÷ T₂\n{p1} ÷ {T1} = {q2} ÷ T₂\nT₂ = {q2} × {T1} ÷ {p1}\nT₂ = {T2s} K\n"
+                         "Temperature = {T2s} − 273\nTemperature = {ans} °C")
 
 cols("S44-12", "P5.21", 1, "Which equation should be used for each situation? Choose one answer in each column.",
      [("A sealed, rigid can of gas is heated",
@@ -656,9 +696,9 @@ spot("S44-16", "P5.21", 3, "A sealed, rigid can holds gas at 100 kPa and 17 °C.
 
 v = []
 for t in [27, -73, 77, -23, 7, 107]:
-    v.append({"t": t, "ts": _n(t), "T": t + 273, "answer": r6(0.4 * (t + 273))})
+    v.append({"t": t, "ts": _n(t), "T": t + 273, "answer": r6(0.4 * (t + 273)), "ans": fa(0.4 * (t + 273))})
 numeric("S44-17", "P5.21", 2, "The graph shows how the pressure of a fixed mass of gas at constant volume depends on its temperature in kelvin. Use the graph to find the pressure of the gas at {ts} °C.", "kPa", v,
-        "The graph uses kelvin, so change the temperature first: K = °C + 273. Then read up to the line and across to the pressure axis.",
+        "The graph uses kelvin, so change the temperature first.\nT = {ts} + 273\nT = {T} K\nRead up from {T} K to the line, then across to the pressure axis.\np = {ans} kPa",
         ["pressure", "kelvin"], wrong_from=["0.4*t", "T"], tol=dict(abs=4),
         graph=dict(kind="line", xlabel="temperature in K", ylabel="pressure in kPa", xmax=400, ymax=180, xstep=50, ystep=20,
                    lines=[dict(pts=[[0, 0], [400, 160]])]))
@@ -684,40 +724,51 @@ for b, gas, p1, V1, p2, V2, vu in [
         txt = "%s has a volume of %s %s at a pressure of %s kPa. Its pressure is changed to %s kPa at constant temperature. Calculate its new volume." % (gas, V1, vu, p1, p2)
         unit, P2, VV1, VV2 = vu, p2, float(V1), ans
     else:
+        v_p1 = p1
         P1, VV1 = float(p1[0]) * 10 ** p1[1], float(V1[0]) * 10 ** V1[1]
         ans = P1 * VV1 / (p2 * 1000)
         txt = "%s has a volume of %s m³ at a pressure of %s Pa. Its pressure is changed to %s kPa at constant temperature. Calculate its new volume in m³." % (gas, _sf(*V1), _sf(*p1), p2)
         p1, unit, P2, VV2 = P1, "m³", p2, ans
-    v.append({"txt": txt, "u": unit, "p1": p1, "V1": VV1, "p2": P2, "V2": VV2, "answer": r6(ans), "_b": b})
+    ex = {}
+    if b < 2:
+        ex = {"P1s": str(p1), "V1s": V1, "P2s": _n(P2) if b == 1 else "", "V2s": V2 or ""}
+    else:
+        ex = {"P1s": "(%s)" % _sf(*v_p1), "V1s": "(%s)" % _sf(*V1), "P2s": str(P2), "p2P": _n(P2 * 1000), "pv": fa(P1 * VV1)}
+    v.append({"txt": txt, "u": unit, "p1": p1, "V1": VV1, "p2": P2, "V2": VV2, "answer": r6(ans), "_b": b, "ans": fa(ans), **ex})
 numeric("S44-18", "P5.22", 1, "{txt}", "{u}", v,
         "Put the numbers into p₁V₁ = p₂V₂, then divide both sides to find the unknown. Both pressures must be in the same unit, and both volumes in the same unit.",
         ["pressure", "volume"],
         wrong_from=["p1*V2/V1", "p2*V1/p1", "p1*V1/p2", "V1*V2/p1", "p1*V1*p2", "p1*V1/(p2*1000000)"])
 _split_by("S44-18", notes=("find the pressure", "find the volume", "standard form, Pa and kPa"))
-_set("S44-18a", feedback="Put the numbers into p₁V₁ = p₂V₂, then divide both sides by V₂ to find p₂. A smaller volume gives a larger pressure.")
-_set("S44-18b", feedback="Put the numbers into p₁V₁ = p₂V₂, then divide both sides by p₂ to find V₂. A larger pressure gives a smaller volume; check your answer does that.")
-_set("S44-18c", feedback="Put both pressures in the same unit first: 1 kPa is 1000 Pa. Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by p₂ to find V₂. Mixing Pa and kPa gives an answer 1000 times too big.")
+_set("S44-18a", feedback="p₁V₁ = p₂V₂\n{P1s} × {V1s} = p₂ × {V2s}\np₂ = {P1s} × {V1s} ÷ {V2s}\np₂ = {ans} kPa\nA smaller volume gives a larger pressure.")
+_set("S44-18b", feedback="p₁V₁ = p₂V₂\n{P1s} × {V1s} = {P2s} × V₂\nV₂ = {P1s} × {V1s} ÷ {P2s}\nV₂ = {ans} {u}\nA larger pressure gives a smaller volume; check your answer does that.")
+_set("S44-18c", feedback="Put both pressures in the same unit first: 1 kPa is 1000 Pa. Mixing Pa and kPa gives an answer 1000 times too big. Work out p₁V₁ first.\n"
+                         "p₂ = {P2s} kPa\np₂ = {p2P} Pa\np₁V₁ = {P1s} × {V1s}\np₁V₁ = {pv}\np₁V₁ = p₂V₂\n{pv} = {p2P} × V₂\nV₂ = {pv} ÷ {p2P}\nV₂ = {ans} m³")
 
 v = []
 for L1, p1, L2 in [(20, 100, 8), (24, 100, 16), (15, 120, 9), (40, 90, 30), (30, 110, 22), (28, 100, 35)]:
-    v.append({"L1": L1, "p1": p1, "L2": L2, "act": "squeezed" if L2 < L1 else "allowed to expand", "answer": r6(p1 * L1 / L2)})
+    v.append({"L1": L1, "p1": p1, "L2": L2, "act": "squeezed" if L2 < L1 else "allowed to expand", "answer": r6(p1 * L1 / L2), "ans": fa(p1 * L1 / L2)})
 numeric("S44-19", "P5.22", 3, "A narrow glass tube of the same width all the way along is sealed at one end. A column of air {L1} cm long is trapped in it at a pressure of {p1} kPa. The air is {act} at constant temperature until the column is {L2} cm long. Calculate the new pressure of the air.", "kPa", v,
-        "The tube is the same width all along, so the volume of air is proportional to the length of the column. So p₁ × L₁ = p₂ × L₂: put the numbers in, then divide both sides by the new length to find p₂.",
+        "The tube is the same width all along, so the volume of air is proportional to the length of the column. So the lengths can stand in for the volumes in p₁V₁ = p₂V₂.\n"
+        "p₁ × L₁ = p₂ × L₂\n{p1} × {L1} = p₂ × {L2}\np₂ = {p1} × {L1} ÷ {L2}\np₂ = {ans} kPa",
         ["pressure", "volume"], wrong_from=["p1*L2/L1", "p1*(L1/L2)**3", "p1*(L1/L2)**2", "p1*(L1-L2)"])
 
 v = []
 for h, V1 in [(10, 2.0), (20, 1.5), (30, 0.80), (15, 4.0), (5.0, 6.0), (40, 0.50)]:
     p1 = 100 + h * 1000 * 10 / 1000
-    v.append({"h": h, "hs": "%d" % h if h >= 10 else "%.1f" % h, "V1": V1, "V1s": "%.2f" % V1 if V1 < 1 else "%.1f" % V1, "p1": p1, "answer": r6(V1 * p1 / 100)})
+    v.append({"h": h, "hs": "%d" % h if h >= 10 else "%.1f" % h, "V1": V1, "V1s": "%.2f" % V1 if V1 < 1 else "%.1f" % V1, "p1": p1, "answer": r6(V1 * p1 / 100),
+              "pP": _n(round(h * 1000 * 10)), "pk": _n(round(h * 10)), "P1": _n(round(p1)), "ans": fa(V1 * p1 / 100)})
 numeric("S44-20", "P5.22", 3, "A diver {hs} m below the surface of a lake breathes out a bubble of air with a volume of {V1s} cm³. Atmospheric pressure is 100 kPa, the density of the water is 1000 kg/m³ and g = 10 N/kg. The water is at the same temperature at every depth. Calculate the volume of the bubble as it reaches the surface.", "cm³", v,
-        "First find the total pressure on the bubble at the depth: 100 kPa + h × ρ × g. At the surface the pressure is 100 kPa. Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by 100 kPa to find V₂.",
+        "First find the total pressure on the bubble at the depth: atmospheric pressure plus the pressure difference due to the water. At the surface the pressure is 100 kPa.\n"
+        "p = h × ρ × g\np = {hs} × 1000 × 10\np = {pP} Pa\np = {pk} kPa\np₁ = 100 + {pk}\np₁ = {P1} kPa\np₁V₁ = p₂V₂\n{P1} × {V1s} = 100 × V₂\nV₂ = {P1} × {V1s} ÷ 100\nV₂ = {ans} cm³",
         ["pressure", "volume", "atmospheric pressure"], wrong_from=["V1*h*10/100", "V1*100/p1", "V1*h*10000/100", "V1*p1", "V1*h*10"])
 
 v = []
 for p, act in [(400, "squeezed"), (500, "squeezed"), (600, "squeezed"), (750, "squeezed"), (40, "allowed to expand"), (30, "allowed to expand")]:
-    v.append({"p": p, "act": act, "answer": r6(6000 / p)})
+    v.append({"p": p, "act": act, "answer": r6(6000 / p), "ans": fa(6000 / p)})
 numeric("S44-21", "P5.22", 3, "The graph shows how the pressure of a fixed mass of gas changes with its volume at constant temperature. The gas is then {act} at the same temperature until its pressure is {p} kPa. Use the graph to calculate its new volume.", "cm³", v,
-        "Read any pair of values from the graph, for example 200 kPa at 30 cm³. p × V is the same for every point (6000 here). Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by the new pressure to find V₂.",
+        "Read any pair of values from the graph, for example 200 kPa at 30 cm³: p × V is the same for every point.\n"
+        "p₁V₁ = p₂V₂\n200 × 30 = {p} × V₂\nV₂ = 200 × 30 ÷ {p}\nV₂ = {ans} cm³",
         ["pressure", "volume"], wrong_from=["p*20/300", "p*30/200", "p/6000", "300*120/p", "6000*p/1000"],
         graph=dict(kind="line", xlabel="volume in cm³", ylabel="pressure in kPa", xmax=120, ymax=300, xstep=20, ystep=50,
                    lines=[dict(pts=[[20, 300], [24, 250], [30, 200], [40, 150], [50, 120], [60, 100], [75, 80], [100, 60], [120, 50]])]))

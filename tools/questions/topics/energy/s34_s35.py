@@ -12,6 +12,40 @@ def r6(x):
     return round(x, 6)
 
 
+def fa(x, sf=None):
+    """A number as the page shows a numeric answer: whole numbers as they are, otherwise 3 s.f. (or sf), standard form from 1 000 000 or below 0.001."""
+    import math
+    x = float(x)
+    sups = dict(zip("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"))
+    def group(t):
+        w = t.split(".")[0].lstrip("-")
+        return t if len(w) < 5 else t.replace(w, "{:,}".format(int(w)).replace(",", " "), 1)
+    if not sf and x.is_integer() and abs(x) < 1e6:
+        return group(str(int(x))).replace("-", "−")
+    p = sf or 3
+    if x and (abs(x) >= 1e6 or abs(x) < 1e-3):
+        e = math.floor(math.log10(abs(x))); m = x / 10 ** e
+        if abs(float("%.*e" % (p - 1, m))) >= 10:
+            m /= 10; e += 1
+        ms = "%.*f" % (p - 1, m)
+        if not sf:
+            ms = ms.rstrip("0").rstrip(".") if "." in ms else ms
+        return ms.replace("-", "−") + " × 10" + "".join(sups[c] for c in str(e))
+    t = "%.*g" % (p, x)
+    if not sf:
+        f = float(t); t = str(int(f)) if f.is_integer() else repr(f)
+    return group(t).replace("-", "−")
+
+
+def gp(x):
+    """A number in full, digits grouped in threes from 10 000 up: 12000000 -> '12 000 000'."""
+    s = ("%.6f" % x).rstrip("0").rstrip(".")
+    w, _, d = s.partition(".")
+    if len(w.lstrip("-")) > 4:
+        w = "{:,}".format(int(w)).replace(",", " ")
+    return w.replace("-", "−") + ("." + d if d else "")
+
+
 def _split_by(item_id, notes, levels=(1, 2, 3)):
     """Split on the _b band index stored in each variant, then drop _b."""
     split(item_id, lambda v: v["_b"], notes=notes, levels=levels)
@@ -52,13 +86,19 @@ for txt, F, Fk, d, dk, b in [
         ("A lift motor raises a lift with a steady upward force of 4.0 kN. The lift rises 3.5 m.", 4, 1000, 3.5, 1, 2),
         ("A car's brakes give a steady backward force of 15 kN. The car moves 12 m while braking.", 15, 1000, 12, 1, 2),
         ("A horse pulls a cart with a steady force of 3.6 kN. The cart moves 25 m in the direction of the pull.", 3.6, 1000, 25, 1, 2)]:
-    v.append({"txt": txt, "F": F, "Fk": Fk, "d": d, "dk": dk, "answer": r6(F * Fk * d * dk), "_b": b})
+    import re as _re
+    f0 = _re.search(r"([\d.]+) k?N\b", txt).group(1)
+    d0 = _re.search(r"(?:moves|rises|by) ([\d.]+) (?:cm|mm|m)\b", txt).group(1)
+    v.append({"txt": txt, "F": F, "Fk": Fk, "d": d, "dk": dk, "answer": r6(F * Fk * d * dk), "_b": b,
+              "f0": f0, "d0": d0, "dv": "100" if dk == 0.01 else "1000", "dm": gp(d * dk), "FN": gp(F * Fk), "ans": fa(F * Fk * d * dk)})
 numeric("S34-01", "P4.11", 1, "{txt} How much work is done by the force?", "J", v,
         "Work done = force × distance moved in the direction of the force, with the force in newtons and the distance in metres.\n1 cm = 0.01 m\n1 mm = 0.001 m\n1 kN = 1000 N",
         ["work done", "force", "distance moved"],
         wrong_from=["F*d", "F/d", "d/F", "F*Fk*d*dk/1000", "F*Fk*d*dk*1000", "F*Fk*d", "F*d*dk", "F*Fk*d*dk*10", "F*Fk*d*dk/10"])
 _split_by("S34-01", notes=("newtons and metres", "distance in cm or mm", "force in kN"))
-_set("S34-01a", feedback="Work done = force × distance moved in the direction of the force: newtons × metres gives joules.")
+_set("S34-01a", feedback="Work done = force × distance moved in the direction of the force: newtons × metres gives joules.\nW = F × d\nW = {f0} × {d0}\nW = {ans} J")
+_set("S34-01b", feedback="Use the distance in metres: 1 m is 100 cm, or 1000 mm.\nd = {d0} ÷ {dv}\nd = {dm} m\nW = F × d\nW = {f0} × {dm}\nW = {ans} J")
+_set("S34-01c", feedback="Use the force in newtons: 1 kN = 1000 N.\nF = {f0} × 1000\nF = {FN} N\nW = F × d\nW = {FN} × {d0}\nW = {ans} J")
 
 v = []
 for txt, W, Wk, d, dk, b in [
@@ -80,13 +120,20 @@ for txt, W, Wk, d, dk, b in [
         ("A car's driving force does 0.90 MJ of work moving it 0.75 km.", 0.9, 1e6, 0.75, 1000, 2),
         ("A tractor's pull does 2.0 MJ of work moving a trailer 0.50 km.", 2, 1e6, 0.5, 1000, 2),
         ("A ship's engines do 60 MJ of work moving it 12 km.", 60, 1e6, 12, 1000, 2)]:
-    v.append({"txt": txt, "W": W, "Wk": Wk, "d": d, "dk": dk, "answer": r6(W * Wk / (d * dk)), "_b": b})
+    import re as _re
+    w0 = _re.search(r"do(?:es)? ([\d.]+) (?:kJ|MJ|J)", txt).group(1)
+    d0 = _re.search(r"([\d.]+) (?:km|m)\b", txt).group(1)
+    v.append({"txt": txt, "W": W, "Wk": Wk, "d": d, "dk": dk, "answer": r6(W * Wk / (d * dk)), "_b": b,
+              "w0": w0, "d0": d0, "WJ": gp(W * Wk), "dm": gp(d * dk), "ans": fa(W * Wk / (d * dk))})
 numeric("S34-02", "P4.11", 2, "{txt} Calculate the size of the force.", "N", v,
         "Work done = force × distance. Change the work to joules and the distance to metres first.\n1 kJ = 1000 J\n1 MJ = 1 000 000 J\n1 km = 1000 m\nPut the numbers in, then divide the work done by the distance.",
         ["work done", "force", "distance moved"],
         wrong_from=["W/d", "W*d", "d/W", "W*Wk*d*dk", "W*Wk/d", "W/(d*dk)", "d*dk/(W*Wk)", "W*Wk/(d*dk)/1000"])
 _split_by("S34-02", notes=("joules and metres", "work in kJ", "work in MJ, distance in km"), levels=(2, 2, 3))
-_set("S34-02a", feedback="Work done = force × distance. Put the numbers in, then divide the work done by the distance moved.")
+_set("S34-02a", feedback="W = F × d\n{w0} = F × {d0}\nF = {w0} ÷ {d0}\nF = {ans} N")
+_set("S34-02b", feedback="Change the work to joules first: 1 kJ = 1000 J.\nW = {w0} × 1000\nW = {WJ} J\nW = F × d\n{WJ} = F × {d0}\nF = {WJ} ÷ {d0}\nF = {ans} N")
+_set("S34-02c", feedback="Change the work to joules (1 MJ = 1 000 000 J) and the distance to metres (1 km = 1000 m) first.\n"
+                         "W = {w0} × 1 000 000\nW = {WJ} J\nd = {d0} × 1000\nd = {dm} m\nW = F × d\n{WJ} = F × {dm}\nF = {WJ} ÷ {dm}\nF = {ans} N")
 
 v = []
 for txt, W, Wk, F, obj in [("A winch does 9.6 kJ of work pulling a boat with a steady force of 800 N.", 9.6, 1000, 800, "boat"),
@@ -95,9 +142,9 @@ for txt, W, Wk, F, obj in [("A winch does 9.6 kJ of work pulling a boat with a s
                            ("A lift motor does 54 kJ of work raising a lift with a steady upward force of 6000 N.", 54, 1000, 6000, "lift"),
                            ("A boy does 84 J of work pulling a toy with a steady force of 12 N.", 84, 1, 12, "toy"),
                            ("A car's brakes do 300 kJ of work stopping it with a steady force of 7500 N.", 300, 1000, 7500, "car")]:
-    v.append({"txt": txt, "W": W, "Wk": Wk, "F": F, "obj": obj, "answer": r6(W * Wk / F)})
+    v.append({"txt": txt, "W": W, "Wk": Wk, "F": F, "obj": obj, "answer": r6(W * Wk / F), "WJ": gp(W * Wk), "Fs": gp(F), "ans": fa(W * Wk / F)})
 numeric("S34-03", "P4.11", 2, "{txt} How far does the {obj} move while the force acts on it?", "m", v,
-        "Work done = force × distance. Change the work to joules first: 1 kJ is 1000 J. Put the numbers in, then divide the work done by the force.",
+        "Use the work done in joules: 1 kJ is 1000 J.\nW = {WJ} J\nW = F × d\n{WJ} = {Fs} × d\nd = {WJ} ÷ {Fs}\nd = {ans} m",
         ["work done", "distance moved"], wrong_from=["W/F", "W*F", "F/W", "W*Wk*F", "F/(W*Wk)", "W*Wk/F/1000"])
 
 mcq("S34-04", "P4.11", 3,
@@ -164,11 +211,12 @@ for F1, d1, F2, D, ymax, xmax, xstep in [(40, 10, 20, 25, 50, 25, 5), (60, 5, 30
                                          (30, 12, 44, 20, 50, 20, 2), (80, 4, 40, 10, 90, 10, 1)]:
     # tmax: one small square of force (2 N) over the longer of the two distances, the graph-reading tolerance
     v.append({"F1": F1, "d1": d1, "F2": F2, "D": D, "ymax": ymax, "xmax": xmax, "xstep": xstep, "tmax": 2 * max(d1, D - d1),
-              "answer": F1 * d1 + F2 * (D - d1)})
+              "answer": F1 * d1 + F2 * (D - d1), "d2": D - d1, "w1": F1 * d1, "w2": F2 * (D - d1), "ans": fa(F1 * d1 + F2 * (D - d1))})
 numeric("S34-11", "P4.11", 3,
         "A student pulls a sledge across snow. The graph shows the force she pulls with, in the direction the sledge moves, against the distance it moves. How much work does she do on the sledge altogether?",
         "J", v,
-        "Find the work for each part, force × distance, and add them. For example, with 40 N for the first 10 m and 20 N for the next 15 m: 400 J + 300 J = 700 J. This is the area under the force-distance graph.",
+        "The force is {F1} N for the first {d1} m, then {F2} N for the next {d2} m. Find the work for each part and add them: this is the area under the force-distance graph.\n"
+        "W = F × d\nW₁ = {F1} × {d1}\nW₁ = {w1} J\nW₂ = {F2} × {d2}\nW₂ = {w2} J\nW = {w1} + {w2}\nW = {ans} J",
         ["work done", "force", "distance moved"],
         wrong_from=["F1*D", "F2*D", "(F1+F2)*D", "F1*d1", "F2*(D-d1)", "F1*d1+F2*D", "(F1+F2)/2*D", "F1*d1*F2*(D-d1)"],
         tol={"abs_from_tmax": 1},
@@ -206,10 +254,10 @@ cols("S34-21", "P4.11", 2, "A force pushes a box across a floor. What happens to
 # ---------------- P4.12 work done = energy transferred ----------------
 v = []
 for F, d in [(80, 25), (65, 40), (120, 15), (48, 25), (60, 7.5), (150, 12)]:
-    v.append({"F": F, "d": d, "answer": r6(F * d)})
+    v.append({"F": F, "d": d, "answer": r6(F * d), "ans": fa(F * d)})
 numeric("S34-05", "P4.12", 2, "A gardener pushes a wheelbarrow with a steady force of {F} N. It moves {d} m in the direction of the push. How much energy does the push transfer?",
         "J", v,
-        "Work done = energy transferred. The push does force × distance of work, so it transfers that much energy, in joules: 1 J is 1 N m.",
+        "Work done = energy transferred, so the energy transferred is the work done by the push, in joules (1 J is 1 N m).\nW = F × d\nW = {F} × {d}\nW = {ans} J",
         ["work done", "energy transferred"], wrong_from=["F/d", "d/F", "F*d/1000", "F+d", "F*d/2"])
 
 cols("S34-12", "P4.12", 1,
@@ -318,9 +366,10 @@ for txt, E, Ek, d in [("A sledge has 1200 J in its kinetic store. A steady frict
                       ("A car has 90 kJ in its kinetic store. Its brakes give a steady force that stops it in 45 m.", 90, 1000, 45),
                       ("A puck has 36 J in its kinetic store. A steady friction force stops it in 1.2 m.", 36, 1, 1.2),
                       ("A cyclist and bike have 6.4 kJ in their kinetic store. The brakes give a steady force that stops them in 80 m.", 6.4, 1000, 80)]:
-    v.append({"txt": txt, "E": E, "Ek": Ek, "d": d, "answer": r6(E * Ek / d)})
+    import re as _re
+    v.append({"txt": txt, "E": E, "Ek": Ek, "d": d, "answer": r6(E * Ek / d), "EJ": gp(E * Ek), "d0": _re.search(r"in ([\d.]+) m", txt).group(1), "ans": fa(E * Ek / d)})
 numeric("S34-16", "P4.12", 3, "{txt} Calculate the size of the friction force.", "N", v,
-        "The friction force does work equal to the energy it transfers: all the kinetic energy. Put that energy (in joules) and the distance into W = F × d, then divide the work done by the distance.",
+        "The friction force does work equal to the energy it transfers: all the kinetic energy, in joules (1 kJ = 1000 J).\nW = {EJ} J\nW = F × d\n{EJ} = F × {d0}\nF = {EJ} ÷ {d0}\nF = {ans} N",
         ["work done", "energy transferred", "friction"], wrong_from=["E/d", "E*Ek*d", "d/(E*Ek)", "E*d", "E*Ek/d/2", "2*E*Ek/d"],
         not_with=["S34-64"])
 
@@ -346,7 +395,7 @@ mcq("S34-19", "P4.12", 2,
 v = []
 for E, Ek, Es, obj in [(3.6, 1000, "3.6 kJ", "load"), (750, 1, "750 J", "bucket of water"), (48, 1000, "48 kJ", "lift"), (1.5, 1000, "1.5 kJ", "crate"),
                        (240, 1, "240 J", "box of books"), (12, 1000, "12 kJ", "steel beam")]:
-    v.append({"E": E, "Ek": Ek, "Es": Es, "obj": obj, "answer": r6(E * Ek)})
+    v.append({"E": E, "Ek": Ek, "Es": Es, "obj": obj, "answer": r6(E * Ek), "ans": fa(E * Ek)})
 numeric("S34-20", "P4.12", 2,
         "A motor raises a {obj} at a steady speed. The {obj}'s gravitational potential energy increases by {Es}. How much work does the motor's lifting force do on the {obj}?",
         "J", v,
@@ -354,7 +403,7 @@ numeric("S34-20", "P4.12", 2,
         ["work done", "energy transferred", "gravitational potential energy"], wrong_from=["E", "E*Ek/2", "E*Ek*10", "E*Ek*2", "E*Ek/10"])
 for it in items:
     if it["id"] == "S34-20":
-        it["feedback"] = "Work done = energy transferred. At a steady speed, the lifting force's work all goes into the gravitational store, so the work done equals the increase in gravitational potential energy. Give it in joules: 1 kJ is 1000 J."
+        it["feedback"] = "Work done = energy transferred. At a steady speed, the lifting force's work all goes into the gravitational store, so the work done equals the increase in gravitational potential energy. Give it in joules: 1 kJ is 1000 J.\nW = {ans} J"
 
 # ---- S34 Spot the error practice ----
 spot("S34-61", "P4.11", 2, "A hammer pushes a nail 24 mm into wood with an average force of 1500 N. A student calculates the work done.",

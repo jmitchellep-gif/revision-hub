@@ -8,6 +8,23 @@ def r6(x):
     return round(x, 6)
 
 
+def g(x, n=3):
+    """A number as text for worked working: n significant figures, no float noise or trailing zeros, 10 000 and up in groups of three."""
+    import math
+    x = float(x)
+    if x == 0:
+        return "0"
+    d = n - 1 - math.floor(math.log10(abs(x)))
+    y = round(x, d)
+    s = "%.*f" % (max(d, 0), y)
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    i, _, f = s.partition(".")
+    if len(i.lstrip("-")) > 4:
+        i = "{:,}".format(int(i)).replace(",", " ")
+    return (i + ("." + f if f else "")).replace("-", "−")
+
+
 # =====================================================================
 # S19 Parallel circuits and junctions
 # =====================================================================
@@ -21,26 +38,26 @@ mcq("S19-01", "P2.17", 1, "Why is the total current flowing into a junction equa
     "Current is the rate of flow of charge. Charge is not lost or gained at a junction, so the charge flowing in each second equals the charge flowing out each second.",
     ["junction", "charge", "current"], not_with=["S19-63", "S19-07"])
 
-FB_J = "Current is conserved at a junction: current in = total current out.\nSo the other branch carries the rest: supply current − known branch current."
+FB_J = "Current is conserved at a junction: current in = total current out.\n{I} = {I1} + other branch\nOther branch = {I} − {I1}\nOther branch = {ans} A"
 numeric("S19-02a", "P2.17", 1, "A current of {I} A flows into a junction and splits between two branches. One branch carries {I1} A. What is the current in the other branch?",
-        "A", [{"I": i, "I1": a, "answer": i - a} for i, a in [(5, 2), (6, 4), (8, 3), (10, 7)]],
+        "A", [{"I": i, "I1": a, "answer": i - a, "ans": g(i - a)} for i, a in [(5, 2), (6, 4), (8, 3), (10, 7)]],
         FB_J, ["junction", "current"], wrong_from=["I+I1", "I/2"], band="whole numbers")
 numeric("S19-02b", "P2.17", 2, "A current of {I} A flows into a junction and splits between two branches. One branch carries {I1} A. What is the current in the other branch?",
-        "A", [{"I": i, "I1": a, "answer": r6(float(i) - float(a))} for i, a in [("0.8", "0.3"), ("1.5", "0.6"), ("2.4", "0.9"), ("0.65", "0.25")]],
+        "A", [{"I": i, "I1": a, "answer": r6(float(i) - float(a)), "ans": g(float(i) - float(a))} for i, a in [("0.8", "0.3"), ("1.5", "0.6"), ("2.4", "0.9"), ("0.65", "0.25")]],
         FB_J, ["junction", "current"], wrong_from=["I+I1", "I/2"], band="decimals")
 numeric("S19-02c", "P2.17", 3, "A current of {I} A flows into a junction and splits between two branches. One branch carries {I1} mA. What is the current in the other branch, in mA?",
-        "mA", [{"I": i, "I1": a, "answer": r6(float(i) * 1000 - a)} for i, a in [("0.5", 200), ("1.2", 450), ("0.25", 80), ("2.0", 650)]],
-        FB_J + " Change A to mA first: 1 A = 1000 mA.", ["junction", "current", "milliamp"], wrong_from=["I*1000+I1", "I1-I", "I*100-I1"], band="mA and A")
+        "mA", [{"I": i, "I1": a, "Im": g(float(i) * 1000), "answer": r6(float(i) * 1000 - a), "ans": g(float(i) * 1000 - a)} for i, a in [("0.5", 200), ("1.2", 450), ("0.25", 80), ("2.0", 650)]],
+        "Current is conserved at a junction: current in = total current out.\nChange A to mA first: {I} A is {Im} mA.\n{Im} = {I1} + other branch\nOther branch = {Im} − {I1}\nOther branch = {ans} mA", ["junction", "current", "milliamp"], wrong_from=["I*1000+I1", "I1-I", "I*100-I1"], band="mA and A")
 
 numeric("S19-03", "P2.17", 1, "Three lamps are connected in parallel to a battery. The currents in the lamps are {a} A, {b} A and {c} A. What is the current from the battery?",
-        "A", [{"a": a, "b": b, "c": c, "answer": r6(float(a) + float(b) + float(c))} for a, b, c in
+        "A", [{"a": a, "b": b, "c": c, "answer": r6(float(a) + float(b) + float(c)), "ans": g(float(a) + float(b) + float(c))} for a, b, c in
               [("0.2", "0.3", "0.5"), ("0.15", "0.25", "0.4"), ("1.2", "0.8", "0.5"), ("0.6", "0.6", "0.3"), ("2", "1.5", "0.5"), ("0.35", "0.2", "0.25")]],
-        "The branch currents join up again on the way back to the battery, so the battery current is the sum of the branch currents.",
+        "The branch currents join up again on the way back to the battery, so the battery current is the sum of the branch currents.\nI = {a} + {b} + {c}\nI = {ans} A",
         ["junction", "parallel", "current"], wrong_from=["(a+b+c)/3", "a*b*c"])
 
 numeric("S19-04", "P2.17", 2, "An electric heater has {n} identical heating wires connected in parallel. The current from the mains supply is {I} A. What is the current in each heating wire?",
-        "A", [{"n": n, "I": i, "answer": r6(float(i) / n)} for n, i in [(2, "8"), (4, "10"), (5, "12"), (3, "7.5"), (6, "13.2"), (4, "9")]],
-        "The supply current splits at the junctions. Identical branches carry equal currents, and together they add up to the supply current, so each carries supply current ÷ number of wires.",
+        "A", [{"n": n, "I": i, "answer": r6(float(i) / n), "ans": g(float(i) / n)} for n, i in [(2, "8"), (4, "10"), (5, "12"), (3, "7.5"), (6, "13.2"), (4, "9")]],
+        "The supply current splits at the junctions. Identical branches carry equal currents, and together they add up to the supply current.\nI = {I} ÷ {n}\nI = {ans} A",
         ["junction", "parallel", "current"], wrong_from=["I*n", "I"])
 
 twotier("S19-05", "P2.17", 2, "Two lamps are connected in parallel to a battery. Ammeter P is in the wire leaving the battery, before the junction. Ammeter Q is in the wire returning to the battery, after the branches join again.",
@@ -84,8 +101,8 @@ spot("S19-08", "P2.17", 2, "Two lamps, P and Q, are connected in parallel to a b
      ["junction", "current"], carried=[3])
 
 numeric("S19-09", "P2.17", 3, "A {V} V battery is connected across two resistors in parallel: one of {R1} Ω and one of {R2} Ω. What is the current from the battery?",
-        "A", [{"V": v, "R1": a, "R2": b, "answer": r6(v / a + v / b)} for v, a, b in [(6, 3, 6), (12, 4, 6), (9, 3, 9), (230, 115, 46), (12, 24, 8), (6, 12, 4)]],
-        "Each resistor has the full battery voltage across it, so find each branch current from V = I × R: substitute the voltage and that resistance, then divide. The battery current is the sum of the two branch currents.",
+        "A", [{"V": v, "R1": a, "R2": b, "answer": r6(v / a + v / b), "Ia": g(v / a), "Ib": g(v / b), "ans": g(v / a + v / b)} for v, a, b in [(6, 3, 6), (12, 4, 6), (9, 3, 9), (230, 115, 46), (12, 24, 8), (6, 12, 4)]],
+        "Each resistor has the full battery voltage across it.\nCurrent in the {R1} Ω resistor:\nV = I × R\n{V} = I × {R1}\nI = {V} ÷ {R1}\nI = {Ia} A\nCurrent in the {R2} Ω resistor:\nV = I × R\n{V} = I × {R2}\nI = {V} ÷ {R2}\nI = {Ib} A\nThe battery current is the sum of the two branch currents.\nI = {Ia} + {Ib}\nI = {ans} A",
         ["parallel", "junction", "current"], wrong_from=["V/(R1+R2)", "V/R1", "V/R2", "V/2/R1+V/2/R2"])
 
 # ---------- P2.18 voltage in parallel ----------
@@ -98,16 +115,17 @@ mcq("S19-10", "P2.18", 1, "A {V} V battery is connected across two resistors in 
     variants=[{"V": 6, "R1": 4, "R2": 8, "s": 4, "h": 3}, {"V": 12, "R1": 10, "R2": 30, "s": 9, "h": 6},
               {"V": 9, "R1": 12, "R2": 6, "s": 3, "h": "4.5"}, {"V": 10, "R1": 20, "R2": 30, "s": 6, "h": 5}])
 
-FB_PV = "Each branch has the full battery voltage across it. Use V = I × R with that branch's resistance: substitute, then divide the voltage by the resistance. The other branch makes no difference."
+FB_PV = "Each branch has the full battery voltage across it, so the other branch makes no difference.\nV = I × R\n{V} = I × {R2}\nI = {V} ÷ {R2}\nI = {ans} A"
 numeric("S19-11a", "P2.18", 1, "A {V} V battery is connected across two resistors in parallel: one of {R1} Ω and one of {R2} Ω. What is the current in the {R2} Ω resistor?",
-        "A", [{"V": v, "R1": a, "R2": b, "answer": r6(v / b)} for v, a, b in [(12, 6, 4), (6, 2, 3), (24, 8, 12), (10, 5, 2)]],
+        "A", [{"V": v, "R1": a, "R2": b, "answer": r6(v / b), "ans": g(v / b)} for v, a, b in [(12, 6, 4), (6, 2, 3), (24, 8, 12), (10, 5, 2)]],
         FB_PV, ["parallel", "voltage"], wrong_from=["V/(R1+R2)", "V/2/R2", "V/R1"], band="whole numbers")
 numeric("S19-11b", "P2.18", 2, "A {V} V battery is connected across two resistors in parallel: one of {R1} Ω and one of {R2} Ω. What is the current in the {R2} Ω resistor?",
-        "A", [{"V": v, "R1": a, "R2": b, "answer": r6(float(v) / b)} for v, a, b in [(9, 6, 20), ("4.5", 10, 15), (12, 30, 8), ("1.5", 4, 5)]],
+        "A", [{"V": v, "R1": a, "R2": b, "answer": r6(float(v) / b), "ans": g(float(v) / b)} for v, a, b in [(9, 6, 20), ("4.5", 10, 15), (12, 30, 8), ("1.5", 4, 5)]],
         FB_PV, ["parallel", "voltage"], wrong_from=["V/(R1+R2)", "V/2/R2", "V/R1"], band="decimals")
 numeric("S19-11c", "P2.18", 3, "A {V} V battery is connected across two resistors in parallel: one of {R1} kΩ and one of {R2} kΩ. What is the current in the {R2} kΩ resistor, in mA?",
-        "mA", [{"V": v, "R1": a, "R2": b, "answer": r6(v / float(b))} for v, a, b in [(6, 2, "1.5"), (9, "4.5", 3), (12, "2.4", 6), (5, 1, "2.5")]],
-        FB_PV + " Volts ÷ kilohms gives milliamps (1 kΩ is 1000 Ω).", ["parallel", "voltage", "milliamp"],
+        "mA", [{"V": v, "R1": a, "R2": b, "answer": r6(v / float(b)), "Ro": g(float(b) * 1000), "Ia": g(v / float(b) / 1000), "ans": g(v / float(b))}
+               for v, a, b in [(6, 2, "1.5"), (9, "4.5", 3), (12, "2.4", 6), (5, 1, "2.5")]],
+        "Each branch has the full battery voltage across it, so the other branch makes no difference.\nChange kΩ to Ω first: {R2} kΩ is {Ro} Ω.\nV = I × R\n{V} = I × {Ro}\nI = {V} ÷ {Ro}\nI = {Ia} A\nThere are 1000 mA in 1 A.\nI = {Ia} × 1000\nI = {ans} mA", ["parallel", "voltage", "milliamp"],
         wrong_from=["V/(R2*1000)", "V/(R1+R2)", "V/2/R2"], band="kΩ and mA")
 
 twotier("S19-12", "P2.18", 2, "Two identical lamps are connected in parallel to a battery. One lamp is unscrewed, so its branch is broken. The battery voltage stays the same.",
@@ -190,7 +208,7 @@ typed("S19-17", "P2.18", 1, "Two components are connected in parallel. How do th
       accept_if=[["same"], ["equal"], ["identical"], ["full"], ["both", "supply"], ["both", "battery"], ["each", "supply"], ["each", "battery"]],
       reject_words=["not", "arent", "isnt", "dont", "never", "different", "differ", "shared", "share", "split", "half", "add", "current", "more", "less", "bigger", "smaller",
                     "if", "only", "unless", "depends", "depend", "resistance", "resistances", "power", "quarter", "third"],
-      not_with=['S19-10', 'S19-12', 'S19-13', 'S19-14', 'S19-16', 'S19-62'])
+      not_with=['S19-10', 'S19-12', 'S19-13', 'S19-14', 'S19-16', 'S19-62'], model="They are the same")
 
 # ---------- P2.7 series or parallel for an application ----------
 multi("S19-20", "P2.7", 1, "Why are the lamps in a house connected in parallel? Choose all that apply.",
@@ -337,25 +355,24 @@ mcq("S20-07", "P2.3", 2, "An electric heater and an electric fan are both plugge
     ["heating effect", "resistance"])
 
 # ---------- P2.4 power = current × voltage, and fuses ----------
-FB_P = "Power = current × voltage: P in W, I in A, V in V."
 numeric("S20-10a", "P2.4", 1, "A {dev} takes a current of {I} A from a {V} V supply. What is its power?",
-        "W", [{"dev": d, "I": i, "V": v, "answer": i * v} for d, i, v in
+        "W", [{"dev": d, "I": i, "V": v, "answer": i * v, "ans": g(i * v, 6)} for d, i, v in
               [("car headlamp", 5, 12), ("electric heater", 8, 230), ("kettle", 10, 230), ("laptop", 3, 19), ("food mixer", 2, 230)]],
-        FB_P, ["power", "current", "voltage"], wrong_from=["V/I", "I/V", "I+V"], band="whole numbers")
+        "P = I × V\nP = {I} × {V}\nP = {ans} W", ["power", "current", "voltage"], wrong_from=["V/I", "I/V", "I+V"], band="whole numbers")
 numeric("S20-10b", "P2.4", 2, "A {P} W {dev} is connected to the {V} V mains. What current does it take?",
-        "A", [{"P": p, "dev": d, "V": v, "answer": r6(p / v)} for p, d, v in
+        "A", [{"P": p, "dev": d, "V": v, "Pn": p, "Vn": v, "answer": r6(p / v), "ans": g(p / v, 2)} for p, d, v in
               [(2300, "kettle", 230), (460, "food mixer", 230), (1150, "toaster", 230), (115, "television", 230), (60, "lamp", 230)]],
-        FB_P + " Substitute, then divide the power by the voltage.", ["power", "current", "voltage"], wrong_from=["P*V", "V/P"], band="rearranging")
+        "P = I × V\n{P} = I × {V}\nI = {Pn} ÷ {Vn}\nI = {ans} A", ["power", "current", "voltage"], wrong_from=["P*V", "V/P"], band="rearranging")
 numeric("S20-10c", "P2.4", 3, "A {kW} kW {dev} is connected to the 230 V mains. What current does it take?",
-        "A", [{"kW": k, "dev": d, "answer": r6(float(k) * 1000 / 230)} for k, d in
+        "A", [{"kW": k, "dev": d, "Pw": g(float(k) * 1000), "answer": r6(float(k) * 1000 / 230), "ans": g(float(k) * 1000 / 230, 2)} for k, d in
               [("2.2", "kettle"), ("2.0", "fan heater"), ("1.5", "hairdryer"), ("0.9", "vacuum cleaner"), ("9.0", "electric shower")]],
-        FB_P + " Substitute, then divide the power by the voltage, with the power in watts (1 kW is 1000 W).", ["power", "current", "kilowatt"],
+        "Change kW to W first.\nP = {kW} × 1000\nP = {Pw} W\nP = I × V\n{Pw} = I × 230\nI = {Pw} ÷ 230\nI = {ans} A", ["power", "current", "kilowatt"],
         wrong_from=["kW/230", "kW*230", "230/kW"], band="kW", not_with=["S20-12", "S20-15", "S20-61"])
 
 numeric("S20-11", "P2.4", 3, "A small lamp takes a current of {mA} mA and has a power of {P} W. What is the voltage across it?",
-        "V", [{"mA": m, "P": p, "answer": r6(float(p) / (m / 1000))} for m, p in
+        "V", [{"mA": m, "P": p, "Ia": g(m / 1000), "answer": r6(float(p) / (m / 1000)), "ans": g(float(p) / (m / 1000))} for m, p in
               [(20, "0.06"), (250, "1.5"), (200, "2.4"), (300, "1.35"), (500, "1.2"), (150, "0.45")]],
-        FB_P + " Substitute, then divide the power by the current, with the current in amps (1 mA is 0.001 A).", ["power", "voltage", "milliamp"],
+        "Change mA to A first.\nI = {mA} ÷ 1000\nI = {Ia} A\nP = I × V\n{P} = {Ia} × V\nV = {P} ÷ {Ia}\nV = {ans} V", ["power", "voltage", "milliamp"],
         wrong_from=["P/mA", "P*mA", "mA/P", "P*mA/1000"])
 
 FUSES = "Fuses of 3 A, 5 A and 13 A are available."
@@ -392,8 +409,8 @@ twotier("S20-13", "P2.4", 3, "Lamps X, Y and Z are connected in parallel to a 12
         ["power", "parallel", "current"])
 
 numeric("S20-14", "P2.4", 2, "An electric heater takes a current of {I} A from the 230 V mains. What is its power in kilowatts?",
-        "kW", [{"I": i, "answer": r6(float(i) * 230 / 1000)} for i in ["8.7", "10", "6.5", "4", "13", "12"]],
-        FB_P + " Then divide by 1000 to change W to kW.", ["power", "kilowatt"], wrong_from=["I*230", "I/230", "230/I"])
+        "kW", [{"I": i, "Pw": g(float(i) * 230, 6), "answer": r6(float(i) * 230 / 1000), "ans": g(float(i) * 230 / 1000, 4)} for i in ["8.7", "10", "6.5", "4", "13", "12"]],
+        "P = I × V\nP = {I} × 230\nP = {Pw} W\nThere are 1000 W in 1 kW.\nP = {Pw} ÷ 1000\nP = {ans} kW", ["power", "kilowatt"], wrong_from=["I*230", "I/230", "230/I"])
 
 spot("S20-15", "P2.4", 2, "A 2.2 kW kettle works on the 230 V mains. Fuses of 3 A, 5 A and 13 A are available. A student chooses a fuse.",
      ["Power = 2.2 × 1000", "= 2200 W", "P = I × V", "2200 = I × 230", "I = 2200 ÷ 230", "I = 9.6 A", "So the 5 A fuse is the best choice."], 6,
@@ -422,31 +439,31 @@ cols("S20-17", "P2.4", 3, "A microwave oven takes an electrical input power of 1
      ["power", "fuse", "kilowatt"], not_with=['S20-12'])
 
 # ---------- P2.5 energy = current × voltage × time ----------
-FB_E = "Energy transferred = current × voltage × time: E in J, I in A, V in V, t in s."
 numeric("S20-20a", "P2.5", 1, "A {dev} takes a current of {I} A from a {V} V supply for {t} s. How much energy is transferred?",
-        "J", [{"dev": d, "I": i, "V": v, "t": t, "answer": i * v * t} for d, i, v, t in
+        "J", [{"dev": d, "I": i, "V": v, "t": t, "answer": i * v * t, "ans": g(i * v * t, 6)} for d, i, v, t in
               [("car heater", 2, 12, 30), ("motor", 3, 6, 50), ("headlamp", 5, 12, 60), ("kettle", 10, 230, 20), ("bike light", 2, 6, 45)]],
-        FB_E, ["energy", "current", "voltage", "time"], wrong_from=["I*V", "I*V/t", "I*t"], band="time in seconds")
+        "E = I × V × t\nE = {I} × {V} × {t}\nE = {ans} J", ["energy", "current", "voltage", "time"], wrong_from=["I*V", "I*V/t", "I*t"], band="time in seconds")
 numeric("S20-20b", "P2.5", 2, "A {dev} takes a current of {I} A from a {V} V supply for {m} minutes. How much energy is transferred?",
-        "J", [{"dev": d, "I": i, "V": v, "m": m, "answer": r6(float(i) * v * m * 60)} for d, i, v, m in
+        "J", [{"dev": d, "I": i, "V": v, "m": m, "ts": g(m * 60), "answer": r6(float(i) * v * m * 60), "ans": g(float(i) * v * m * 60, 6)} for d, i, v, m in
               [("kettle", "10", 230, 3), ("toaster", "4", 230, 3), ("television", "0.25", 230, 10), ("car heater", "2", 12, 5), ("hair dryer", "6", 230, 4)]],
-        FB_E + " Change minutes to seconds first: × 60.", ["energy", "time"], wrong_from=["I*V*m", "I*V*m*3600", "I*V*m/60"], band="time in minutes")
+        "Change minutes to seconds first.\nt = {m} × 60\nt = {ts} s\nE = I × V × t\nE = {I} × {V} × {ts}\nE = {ans} J", ["energy", "time"], wrong_from=["I*V*m", "I*V*m*3600", "I*V*m/60"], band="time in minutes")
 numeric("S20-20c", "P2.5", 3, "A {dev} transfers {EkJ} kJ of energy. It takes a current of {I} A from a {V} V supply. For how many seconds was it on?",
-        "s", [{"dev": d, "EkJ": e, "I": i, "V": v, "answer": r6(e * 1000 / (float(i) * v))} for d, e, i, v in
+        "s", [{"dev": d, "EkJ": e, "I": i, "V": v, "EJ": g(e * 1000, 6), "answer": r6(e * 1000 / (float(i) * v)), "ans": g(e * 1000 / (float(i) * v))} for d, e, i, v in
               [("lamp", 69, "1.5", 230), ("motor", 36, "5", 12), ("heater", 920, "8", 230), ("motor", 27, "2", 9), ("kettle", 414, "10", 230)]],
-        FB_E + " Substitute, then divide the energy by current × voltage, with energy in J (1 kJ is 1000 J).", ["energy", "time", "kilojoule"],
+        "Change kJ to J first.\nE = {EkJ} × 1000\nE = {EJ} J\nE = I × V × t\n{EJ} = {I} × {V} × t\nt = {EJ} ÷ ({I} × {V})\nt = {ans} s", ["energy", "time", "kilojoule"],
         wrong_from=["EkJ/(I*V)", "EkJ*1000*I*V", "I*V/(EkJ*1000)", "EkJ*1000/I*V"], band="rearranging, kJ")
 
 numeric("S20-21", "P2.5", 3, "A kettle on the {V} V mains transfers {Es} J of energy in {m} minutes. What current does it take?",
-        "A", [{"V": 230, "E": e, "Es": f"{e:,}".replace(",", " "), "m": m, "answer": r6(e / (230 * float(m) * 60))} for e, m in
+        "A", [{"V": 230, "E": e, "Es": f"{e:,}".replace(",", " "), "m": m, "ts": g(float(m) * 60), "answer": r6(e / (230 * float(m) * 60)), "ans": g(e / (230 * float(m) * 60))} for e, m in
               [(331200, 3), (414000, "2.5"), (524400, 4), (227700, "1.5"), (496800, 6)]],
-        FB_E + " Substitute, then divide the energy by voltage × time, with time in seconds.", ["energy", "current", "time"],
+        "Change minutes to seconds first.\nt = {m} × 60\nt = {ts} s\nE = I × V × t\n{Es} = I × 230 × {ts}\nI = {Es} ÷ (230 × {ts})\nI = {ans} A", ["energy", "current", "time"],
         wrong_from=["E/(V*m)", "E*V*m", "E/V"])
 
 numeric("S20-22", "P2.5", 3, "A room has {n} identical lamps connected in parallel to the 230 V mains. Each lamp takes a current of {I} A. How much energy do the lamps transfer altogether in {h} hours?",
-        "J", [{"n": n, "I": i, "h": h, "answer": r6(n * float(i) * 230 * float(h) * 3600)} for n, i, h in
+        "J", [{"n": n, "I": i, "h": h, "It": g(n * float(i)), "ts": g(float(h) * 3600, 6), "answer": r6(n * float(i) * 230 * float(h) * 3600),
+               "ans": g(n * float(i) * 230 * float(h) * 3600, 8)} for n, i, h in
               [(4, "0.25", 2), (6, "0.05", 3), (3, "0.4", "1.5"), (5, "0.2", 4), (8, "0.04", 6)]],
-        FB_E + " Add the lamp currents (they are in parallel), and change hours to seconds: × 3600.", ["energy", "parallel", "time"],
+        "The lamps are in parallel, so add their currents.\nI = {n} × {I}\nI = {It} A\nChange hours to seconds.\nt = {h} × 3600\nt = {ts} s\nE = I × V × t\nE = {It} × 230 × {ts}\nE = {ans} J", ["energy", "parallel", "time"],
         wrong_from=["I*230*h*3600", "n*I*230*h", "n*I*230*h*60", "I*230*h"])
 
 spot("S20-23", "P2.5", 2, "A toaster takes 5 A from the 230 V mains for 2 minutes. A student works out the energy transferred.",
@@ -501,7 +518,7 @@ typed("S21-01", S, 1, "A modern UK plug contains a live wire, a neutral wire and
           "blue wire": "Blue is the neutral wire. The fuse is in the live (brown) wire.",
           "green and yellow": "Green and yellow is the earth wire. The fuse is in the live (brown) wire."},
       accept_if=[["live"], ["brown"]], reject_words=["not", "neutral", "earth", "blue", "green", "yellow", "half"],
-      not_with=["S21-02", "S21-12", "S21-61"])
+      not_with=["S21-02", "S21-12", "S21-61"], model="live wire")
 
 twotier("S21-02", S, 2, "A plug has a live wire, a neutral wire and an earth wire.",
         "Which wire should the fuse be in?",
@@ -685,7 +702,7 @@ typed("S21-19", S, 1, "A very large current flows through a fuse for long enough
           "it breaks the circuit": "Say what happens to the wire first: it melts, and that breaks the circuit.",
           "it burns": "Say what happens to the wire: it melts.", "it gets hot": "True, but not enough: it gets hot enough to melt."},
       accept_if=[["melt"], ["melted"], ["melting"]], reject_words=["not", "doesnt", "dont", "wont", "never", "cant"],
-      not_with=["S21-03", "S21-04", "S21-12", "S21-13", "S21-16", "S21-18", "S21-23", "S21-27", "S21-28", "S21-61"])
+      not_with=["S21-03", "S21-04", "S21-12", "S21-13", "S21-16", "S21-18", "S21-23", "S21-27", "S21-28", "S21-61"], model="It melts")
 
 spot("S21-20", S, 2, "A student compares a circuit breaker with a fuse.",
      ["A circuit breaker opens a switch when the current is too high.", "It breaks the circuit automatically.", "After each trip, its fuse wire must be replaced.", "So many homes now use circuit breakers."], 2,
@@ -746,7 +763,7 @@ typed("S21-25", S, 1, "Which wire in a plug is connected to the metal case of an
           "neutral wire": "The neutral wire completes the circuit back to the supply. The earth wire is connected to the case.",
           "fuse": "The fuse is in the live wire. The case is connected to the earth wire."},
       accept_if=[["earth"], ["earthed"], ["earthing"], ["green", "yellow"]], reject_words=["not", "live", "neutral", "brown", "blue", "fuse"],
-      not_with=["S21-04", "S21-05", "S21-06", "S21-12", "S21-13", "S21-15", "S21-16", "S21-22", "S21-31"])
+      not_with=["S21-04", "S21-05", "S21-06", "S21-12", "S21-13", "S21-15", "S21-16", "S21-22", "S21-31"], model="earth wire")
 
 spot("S21-26", S, 2, "A student explains why a hair dryer with a plastic case needs no earth wire.",
      ["The hair dryer has insulated wires inside a plastic case.", "Plastic is a good conductor of electricity.", "So the case cannot become live.", "So the hair dryer does not need an earth wire."], 1,

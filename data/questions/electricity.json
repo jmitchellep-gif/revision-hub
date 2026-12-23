@@ -1017,7 +1017,11 @@
      "t": 45,
      "tu": "s",
      "thing": "a motor",
-     "answer": 90
+     "answer": 90,
+     "Ia": "2",
+     "ts": "45",
+     "ans": "90",
+     "conv": "Use amperes and seconds: ."
     },
     {
      "I": 5,
@@ -1025,7 +1029,11 @@
      "t": 12,
      "tu": "s",
      "thing": "an electric drill",
-     "answer": 60
+     "answer": 60,
+     "Ia": "5",
+     "ts": "12",
+     "ans": "60",
+     "conv": "Use amperes and seconds: ."
     },
     {
      "I": 4,
@@ -1033,7 +1041,11 @@
      "t": 25,
      "tu": "s",
      "thing": "a hairdryer",
-     "answer": 100
+     "answer": 100,
+     "Ia": "4",
+     "ts": "25",
+     "ans": "100",
+     "conv": "Use amperes and seconds: ."
     },
     {
      "I": 0.5,
@@ -1041,7 +1053,11 @@
      "t": 40,
      "tu": "s",
      "thing": "a lamp",
-     "answer": 20
+     "answer": 20,
+     "Ia": "0.5",
+     "ts": "40",
+     "ans": "20",
+     "conv": "Use amperes and seconds: ."
     },
     {
      "I": 3,
@@ -1049,10 +1065,14 @@
      "t": 40,
      "tu": "s",
      "thing": "a heater",
-     "answer": 120
+     "answer": 120,
+     "Ia": "3",
+     "ts": "40",
+     "ans": "120",
+     "conv": "Use amperes and seconds: ."
     }
    ],
-   "feedback": "Charge = current × time, with the current in amperes and the time in seconds (minutes × 60, hours × 3600, mA ÷ 1000).",
+   "feedback": "Q = I × t\nQ = {I} × {t}\nQ = {ans} C",
    "key_terms": [
     "charge",
     "coulomb"
@@ -1089,7 +1109,11 @@
      "t": 2,
      "tu": "minutes",
      "thing": "a lamp",
-     "answer": 60
+     "answer": 60,
+     "Ia": "0.5",
+     "ts": "120",
+     "ans": "60",
+     "conv": "Use amperes and seconds: 2 minutes is 120 s."
     },
     {
      "I": 1.5,
@@ -1097,7 +1121,11 @@
      "t": 4,
      "tu": "minutes",
      "thing": "a fan",
-     "answer": 360
+     "answer": 360,
+     "Ia": "1.5",
+     "ts": "240",
+     "ans": "360",
+     "conv": "Use amperes and seconds: 4 minutes is 240 s."
     },
     {
      "I": 2.4,
@@ -1105,7 +1133,11 @@
      "t": 5,
      "tu": "minutes",
      "thing": "a motor",
-     "answer": 720
+     "answer": 720,
+     "Ia": "2.4",
+     "ts": "300",
+     "ans": "720",
+     "conv": "Use amperes and seconds: 5 minutes is 300 s."
     },
     {
      "I": 0.8,
@@ -1113,7 +1145,11 @@
      "t": 10,
      "tu": "minutes",
      "thing": "a lamp",
-     "answer": 480
+     "answer": 480,
+     "Ia": "0.8",
+     "ts": "600",
+     "ans": "480",
+     "conv": "Use amperes and seconds: 10 minutes is 600 s."
     },
     {
      "I": 10,
@@ -1121,10 +1157,14 @@
      "t": 3,
      "tu": "minutes",
      "thing": "a kettle",
-     "answer": 1800
+     "answer": 1800,
+     "Ia": "10",
+     "ts": "180",
+     "ans": "1800",
+     "conv": "Use amperes and seconds: 3 minutes is 180 s."
     }
    ],
-   "feedback": "Charge = current × time, with the current in amperes and the time in seconds (minutes × 60, hours × 3600, mA ÷ 1000).",
+   "feedback": "The time must be in seconds.\nt = {t} × 60\nt = {ts} s\nQ = I × t\nQ = {I} × {ts}\nQ = {ans} C",
    "key_terms": [
     "charge",
     "coulomb"
@@ -1161,7 +1201,11 @@
      "t": 40,
      "tu": "s",
      "thing": "a torch lamp",
-     "answer": 10
+     "answer": 10,
+     "Ia": "0.25",
+     "ts": "40",
+     "ans": "10",
+     "conv": "Use amperes and seconds: 250 mA is 0.25 A."
     },
     {
      "I": 150,
@@ -1169,7 +1213,11 @@
      "t": 2,
      "tu": "minutes",
      "thing": "a small motor",
-     "answer": 18
+     "answer": 18,
+     "Ia": "0.15",
+     "ts": "120",
+     "ans": "18",
+     "conv": "Use amperes and seconds: 150 mA is 0.15 A and 2 minutes is 120 s."
     },
     {
      "I": 20,
@@ -1177,7 +1225,11 @@
      "t": 5,
      "tu": "minutes",
      "thing": "an LED",
-     "answer": 6
+     "answer": 6,
+     "Ia": "0.02",
+     "ts": "300",
+     "ans": "6",
+     "conv": "Use amperes and seconds: 20 mA is 0.02 A and 5 minutes is 300 s."
     },
     {
      "I": 2,
@@ -1185,7 +1237,11 @@
      "t": 1.5,
      "tu": "hours",
      "thing": "a heater",
-     "answer": 10800
+     "answer": 10800,
+     "Ia": "2",
+     "ts": "5400",
+     "ans": "10 800",
+     "conv": "Use amperes and seconds: 1.5 hours is 5400 s."
     },
     {
      "I": 0.5,
@@ -1193,10 +1249,14 @@
      "t": 2,
      "tu": "hours",
      "thing": "a laptop",
-     "answer": 3600
+     "answer": 3600,
+     "Ia": "0.5",
+     "ts": "7200",
+     "ans": "3600",
+     "conv": "Use amperes and seconds: 2 hours is 7200 s."
     }
    ],
-   "feedback": "Charge = current × time, with the current in amperes and the time in seconds (minutes × 60, hours × 3600, mA ÷ 1000).",
+   "feedback": "{conv}\nQ = I × t\nQ = {Ia} × {ts}\nQ = {ans} C",
    "key_terms": [
     "charge",
     "coulomb"
@@ -1234,7 +1294,12 @@
      "thing": "a heater",
      "gw": "",
      "u": "A",
-     "answer": 3
+     "answer": 3,
+     "Qn": 60,
+     "ts": "20",
+     "Ia": "3",
+     "ans": "3",
+     "conv": ""
     },
     {
      "Q": 50,
@@ -1243,7 +1308,12 @@
      "thing": "a motor",
      "gw": "",
      "u": "A",
-     "answer": 2
+     "answer": 2,
+     "Qn": 50,
+     "ts": "25",
+     "Ia": "2",
+     "ans": "2",
+     "conv": ""
     },
     {
      "Q": 240,
@@ -1252,7 +1322,12 @@
      "thing": "a kettle",
      "gw": "",
      "u": "A",
-     "answer": 4
+     "answer": 4,
+     "Qn": 240,
+     "ts": "60",
+     "Ia": "4",
+     "ans": "4",
+     "conv": ""
     },
     {
      "Q": 45,
@@ -1261,7 +1336,12 @@
      "thing": "a lamp",
      "gw": "",
      "u": "A",
-     "answer": 0.5
+     "answer": 0.5,
+     "Qn": 45,
+     "ts": "90",
+     "Ia": "0.5",
+     "ans": "0.5",
+     "conv": ""
     },
     {
      "Q": 300,
@@ -1270,10 +1350,15 @@
      "thing": "a fan heater",
      "gw": "",
      "u": "A",
-     "answer": 2
+     "answer": 2,
+     "Qn": 300,
+     "ts": "150",
+     "Ia": "2",
+     "ans": "2",
+     "conv": ""
     }
    ],
-   "feedback": "Q = I × t, with the time in seconds: substitute, then divide the charge by the time. There are 1000 mA in 1 A.",
+   "feedback": "Q = I × t\n{Q} = I × {t}\nI = {Qn} ÷ {ts}\nI = {ans} A",
    "key_terms": [
     "current",
     "charge"
@@ -1312,7 +1397,12 @@
      "thing": "a motor",
      "gw": "",
      "u": "A",
-     "answer": 3
+     "answer": 3,
+     "Qn": 360,
+     "ts": "120",
+     "Ia": "3",
+     "ans": "3",
+     "conv": "The time must be in seconds: 2 minutes is 120 s."
     },
     {
      "Q": 90,
@@ -1321,7 +1411,12 @@
      "thing": "a lamp",
      "gw": "",
      "u": "A",
-     "answer": 0.3
+     "answer": 0.3,
+     "Qn": 90,
+     "ts": "300",
+     "Ia": "0.3",
+     "ans": "0.3",
+     "conv": "The time must be in seconds: 5 minutes is 300 s."
     },
     {
      "Q": 1200,
@@ -1330,7 +1425,12 @@
      "thing": "a heater",
      "gw": "",
      "u": "A",
-     "answer": 2
+     "answer": 2,
+     "Qn": 1200,
+     "ts": "600",
+     "Ia": "2",
+     "ans": "2",
+     "conv": "The time must be in seconds: 10 minutes is 600 s."
     },
     {
      "Q": 72,
@@ -1339,7 +1439,12 @@
      "thing": "a torch lamp",
      "gw": "",
      "u": "A",
-     "answer": 0.3
+     "answer": 0.3,
+     "Qn": 72,
+     "ts": "240",
+     "Ia": "0.3",
+     "ans": "0.3",
+     "conv": "The time must be in seconds: 4 minutes is 240 s."
     },
     {
      "Q": 540,
@@ -1348,10 +1453,15 @@
      "thing": "a hairdryer",
      "gw": "",
      "u": "A",
-     "answer": 3
+     "answer": 3,
+     "Qn": 540,
+     "ts": "180",
+     "Ia": "3",
+     "ans": "3",
+     "conv": "The time must be in seconds: 3 minutes is 180 s."
     }
    ],
-   "feedback": "Q = I × t, with the time in seconds: substitute, then divide the charge by the time. There are 1000 mA in 1 A.",
+   "feedback": "The time must be in seconds.\nt = {t} × 60\nt = {ts} s\nQ = I × t\n{Q} = I × {ts}\nI = {Q} ÷ {ts}\nI = {ans} A",
    "key_terms": [
     "current",
     "charge"
@@ -1390,7 +1500,12 @@
      "thing": "an LED",
      "gw": " Give your answer in mA.",
      "u": "mA",
-     "answer": 150
+     "answer": 150,
+     "Qn": 0.6,
+     "ts": "4",
+     "Ia": "0.15",
+     "ans": "150",
+     "conv": ""
     },
     {
      "Q": 6,
@@ -1399,7 +1514,12 @@
      "thing": "a buzzer",
      "gw": " Give your answer in mA.",
      "u": "mA",
-     "answer": 50
+     "answer": 50,
+     "Qn": 6,
+     "ts": "120",
+     "Ia": "0.05",
+     "ans": "50",
+     "conv": "The time must be in seconds: 2 minutes is 120 s."
     },
     {
      "Q": 12,
@@ -1408,7 +1528,12 @@
      "thing": "a small motor",
      "gw": " Give your answer in mA.",
      "u": "mA",
-     "answer": 40
+     "answer": 40,
+     "Qn": 12,
+     "ts": "300",
+     "Ia": "0.04",
+     "ans": "40",
+     "conv": "The time must be in seconds: 5 minutes is 300 s."
     },
     {
      "Q": 0.09,
@@ -1417,7 +1542,12 @@
      "thing": "an LED",
      "gw": " Give your answer in mA.",
      "u": "mA",
-     "answer": 30
+     "answer": 30,
+     "Qn": 0.09,
+     "ts": "3",
+     "Ia": "0.03",
+     "ans": "30",
+     "conv": ""
     },
     {
      "Q": 1.8,
@@ -1426,10 +1556,15 @@
      "thing": "a radio",
      "gw": " Give your answer in mA.",
      "u": "mA",
-     "answer": 20
+     "answer": 20,
+     "Qn": 1.8,
+     "ts": "90",
+     "Ia": "0.02",
+     "ans": "20",
+     "conv": ""
     }
    ],
-   "feedback": "Q = I × t, with the time in seconds: substitute, then divide the charge by the time. There are 1000 mA in 1 A.",
+   "feedback": "{conv}\nQ = I × t\n{Q} = I × {ts}\nI = {Q} ÷ {ts}\nI = {Ia} A\nThere are 1000 mA in 1 A.\nI = {Ia} × 1000\nI = {ans} mA",
    "key_terms": [
     "current",
     "charge"
@@ -1468,7 +1603,12 @@
      "thing": "a heater",
      "gw": "",
      "u": "s",
-     "answer": 30
+     "answer": 30,
+     "Ia": "4",
+     "Qn": 120,
+     "In": 4,
+     "ts": "30",
+     "ans": "30"
     },
     {
      "I": 0.5,
@@ -1477,7 +1617,12 @@
      "thing": "a lamp",
      "gw": "",
      "u": "s",
-     "answer": 120
+     "answer": 120,
+     "Ia": "0.5",
+     "Qn": 60,
+     "In": 0.5,
+     "ts": "120",
+     "ans": "120"
     },
     {
      "I": 2,
@@ -1486,7 +1631,12 @@
      "thing": "a motor",
      "gw": "",
      "u": "s",
-     "answer": 45
+     "answer": 45,
+     "Ia": "2",
+     "Qn": 90,
+     "In": 2,
+     "ts": "45",
+     "ans": "45"
     },
     {
      "I": 5,
@@ -1495,7 +1645,12 @@
      "thing": "a toaster",
      "gw": "",
      "u": "s",
-     "answer": 40
+     "answer": 40,
+     "Ia": "5",
+     "Qn": 200,
+     "In": 5,
+     "ts": "40",
+     "ans": "40"
     },
     {
      "I": 0.4,
@@ -1504,10 +1659,15 @@
      "thing": "a lamp",
      "gw": "",
      "u": "s",
-     "answer": 90
+     "answer": 90,
+     "Ia": "0.4",
+     "Qn": 36,
+     "In": 0.4,
+     "ts": "90",
+     "ans": "90"
     }
    ],
-   "feedback": "Q = I × t, with the current in amperes: substitute, then divide the charge by the current. The answer is in seconds; divide by 60 for minutes.",
+   "feedback": "Q = I × t\n{Q} = {I} × t\nt = {Qn} ÷ {In}\nt = {ans} s",
    "key_terms": [
     "charge",
     "current"
@@ -1546,7 +1706,12 @@
      "thing": "a torch lamp",
      "gw": "",
      "u": "s",
-     "answer": 30
+     "answer": 30,
+     "Ia": "0.2",
+     "Qn": 6,
+     "In": 200,
+     "ts": "30",
+     "ans": "30"
     },
     {
      "I": 250,
@@ -1555,7 +1720,12 @@
      "thing": "a small motor",
      "gw": "",
      "u": "s",
-     "answer": 60
+     "answer": 60,
+     "Ia": "0.25",
+     "Qn": 15,
+     "In": 250,
+     "ts": "60",
+     "ans": "60"
     },
     {
      "I": 30,
@@ -1564,7 +1734,12 @@
      "thing": "an LED",
      "gw": "",
      "u": "s",
-     "answer": 30
+     "answer": 30,
+     "Ia": "0.03",
+     "Qn": 0.9,
+     "In": 30,
+     "ts": "30",
+     "ans": "30"
     },
     {
      "I": 80,
@@ -1573,7 +1748,12 @@
      "thing": "a radio",
      "gw": "",
      "u": "s",
-     "answer": 150
+     "answer": 150,
+     "Ia": "0.08",
+     "Qn": 12,
+     "In": 80,
+     "ts": "150",
+     "ans": "150"
     },
     {
      "I": 150,
@@ -1582,10 +1762,15 @@
      "thing": "a buzzer",
      "gw": "",
      "u": "s",
-     "answer": 30
+     "answer": 30,
+     "Ia": "0.15",
+     "Qn": 4.5,
+     "In": 150,
+     "ts": "30",
+     "ans": "30"
     }
    ],
-   "feedback": "Q = I × t, with the current in amperes: substitute, then divide the charge by the current. The answer is in seconds; divide by 60 for minutes.",
+   "feedback": "Change mA to A first.\nI = {I} ÷ 1000\nI = {Ia} A\nQ = I × t\n{Q} = {Ia} × t\nt = {Q} ÷ {Ia}\nt = {ans} s",
    "key_terms": [
     "charge",
     "current"
@@ -1624,7 +1809,12 @@
      "thing": "a fan",
      "gw": " Give your answer in minutes.",
      "u": "minutes",
-     "answer": 6
+     "answer": 6,
+     "Ia": "2",
+     "Qn": 720,
+     "In": 2,
+     "ts": "360",
+     "ans": "6"
     },
     {
      "I": 1.5,
@@ -1633,7 +1823,12 @@
      "thing": "a lamp",
      "gw": " Give your answer in minutes.",
      "u": "minutes",
-     "answer": 20
+     "answer": 20,
+     "Ia": "1.5",
+     "Qn": 1800,
+     "In": 1.5,
+     "ts": "1200",
+     "ans": "20"
     },
     {
      "I": 0.5,
@@ -1642,7 +1837,12 @@
      "thing": "a laptop charger",
      "gw": " Give your answer in minutes.",
      "u": "minutes",
-     "answer": 30
+     "answer": 30,
+     "Ia": "0.5",
+     "Qn": 900,
+     "In": 0.5,
+     "ts": "1800",
+     "ans": "30"
     },
     {
      "I": 4,
@@ -1651,7 +1851,12 @@
      "thing": "a heater",
      "gw": " Give your answer in minutes.",
      "u": "minutes",
-     "answer": 15
+     "answer": 15,
+     "Ia": "4",
+     "Qn": 3600,
+     "In": 4,
+     "ts": "900",
+     "ans": "15"
     },
     {
      "I": 0.8,
@@ -1660,10 +1865,15 @@
      "thing": "a television",
      "gw": " Give your answer in minutes.",
      "u": "minutes",
-     "answer": 50
+     "answer": 50,
+     "Ia": "0.8",
+     "Qn": 2400,
+     "In": 0.8,
+     "ts": "3000",
+     "ans": "50"
     }
    ],
-   "feedback": "Q = I × t, with the current in amperes: substitute, then divide the charge by the current. The answer is in seconds; divide by 60 for minutes.",
+   "feedback": "Q = I × t\n{Q} = {I} × t\nt = {Qn} ÷ {In}\nt = {ts} s\nThere are 60 s in 1 minute.\nt = {ts} ÷ 60\nt = {ans} minutes",
    "key_terms": [
     "charge",
     "current"
@@ -1703,35 +1913,41 @@
     {
      "I": 150,
      "t": 2,
-     "answer": 300
+     "answer": 300,
+     "ans": "300"
     },
     {
      "I": 120,
      "t": 1.5,
-     "answer": 180
+     "answer": 180,
+     "ans": "180"
     },
     {
      "I": 200,
      "t": 3,
-     "answer": 600
+     "answer": 600,
+     "ans": "600"
     },
     {
      "I": 180,
      "t": 2.5,
-     "answer": 450
+     "answer": 450,
+     "ans": "450"
     },
     {
      "I": 160,
      "t": 4,
-     "answer": 640
+     "answer": 640,
+     "ans": "640"
     },
     {
      "I": 250,
      "t": 1.2,
-     "answer": 300
+     "answer": 300,
+     "ans": "300"
     }
    ],
-   "feedback": "Charge = current × time. Charge is measured in coulombs (C), not amperes.",
+   "feedback": "Q = I × t\nQ = {I} × {t}\nQ = {ans} C\nCharge is measured in coulombs (C), not amperes.",
    "key_terms": [
     "charge",
     "coulomb"
@@ -3204,7 +3420,12 @@
      "thing": "a car lamp",
      "gw": "",
      "u": "J",
-     "answer": 60
+     "answer": 60,
+     "Qc": "5",
+     "Vv": "12",
+     "EJ": "60",
+     "ans": "60",
+     "conv": "Use coulombs and volts: ."
     },
     {
      "Q": 20,
@@ -3214,7 +3435,12 @@
      "thing": "a motor",
      "gw": "",
      "u": "J",
-     "answer": 120
+     "answer": 120,
+     "Qc": "20",
+     "Vv": "6",
+     "EJ": "120",
+     "ans": "120",
+     "conv": "Use coulombs and volts: ."
     },
     {
      "Q": 15,
@@ -3224,7 +3450,12 @@
      "thing": "a buzzer",
      "gw": "",
      "u": "J",
-     "answer": 135
+     "answer": 135,
+     "Qc": "15",
+     "Vv": "9",
+     "EJ": "135",
+     "ans": "135",
+     "conv": "Use coulombs and volts: ."
     },
     {
      "Q": 40,
@@ -3234,7 +3465,12 @@
      "thing": "a torch lamp",
      "gw": "",
      "u": "J",
-     "answer": 120
+     "answer": 120,
+     "Qc": "40",
+     "Vv": "3",
+     "EJ": "120",
+     "ans": "120",
+     "conv": "Use coulombs and volts: ."
     },
     {
      "Q": 8,
@@ -3244,7 +3480,12 @@
      "thing": "a mains lamp",
      "gw": "",
      "u": "J",
-     "answer": 1840
+     "answer": 1840,
+     "Qc": "8",
+     "Vv": "230",
+     "EJ": "1840",
+     "ans": "1840",
+     "conv": "Use coulombs and volts: ."
     },
     {
      "Q": 0.6,
@@ -3254,7 +3495,12 @@
      "thing": "a radio",
      "gw": "",
      "u": "J",
-     "answer": 5.4
+     "answer": 5.4,
+     "Qc": "0.6",
+     "Vv": "9",
+     "EJ": "5.4",
+     "ans": "5.4",
+     "conv": "Use coulombs and volts: ."
     },
     {
      "Q": 0.5,
@@ -3264,7 +3510,12 @@
      "thing": "a mains lamp",
      "gw": "",
      "u": "J",
-     "answer": 115
+     "answer": 115,
+     "Qc": "0.5",
+     "Vv": "230",
+     "EJ": "115",
+     "ans": "115",
+     "conv": "Use coulombs and volts: ."
     },
     {
      "Q": 1.8,
@@ -3274,10 +3525,15 @@
      "thing": "a toy motor",
      "gw": "",
      "u": "J",
-     "answer": 8.1
+     "answer": 8.1,
+     "Qc": "1.8",
+     "Vv": "4.5",
+     "EJ": "8.1",
+     "ans": "8.1",
+     "conv": "Use coulombs and volts: ."
     }
    ],
-   "feedback": "Energy transferred = charge × voltage, with charge in coulombs and voltage in volts.",
+   "feedback": "E = Q × V\nE = {Q} × {V}\nE = {ans} J",
    "key_terms": [
     "energy",
     "charge",
@@ -3318,7 +3574,12 @@
      "thing": "a kettle",
      "gw": " Give your answer in kJ.",
      "u": "kJ",
-     "answer": 4.6
+     "answer": 4.6,
+     "Qc": "20",
+     "Vv": "230",
+     "EJ": "4600",
+     "ans": "4.6",
+     "conv": "Use coulombs and volts: ."
     },
     {
      "Q": 150,
@@ -3328,7 +3589,12 @@
      "thing": "a car headlamp",
      "gw": " Give your answer in kJ.",
      "u": "kJ",
-     "answer": 1.8
+     "answer": 1.8,
+     "Qc": "150",
+     "Vv": "12",
+     "EJ": "1800",
+     "ans": "1.8",
+     "conv": "Use coulombs and volts: ."
     },
     {
      "Q": 600,
@@ -3338,7 +3604,12 @@
      "thing": "a car heater",
      "gw": " Give your answer in kJ.",
      "u": "kJ",
-     "answer": 7.2
+     "answer": 7.2,
+     "Qc": "600",
+     "Vv": "12",
+     "EJ": "7200",
+     "ans": "7.2",
+     "conv": "Use coulombs and volts: ."
     },
     {
      "Q": 40,
@@ -3348,7 +3619,12 @@
      "thing": "a hairdryer",
      "gw": " Give your answer in kJ.",
      "u": "kJ",
-     "answer": 9.2
+     "answer": 9.2,
+     "Qc": "40",
+     "Vv": "230",
+     "EJ": "9200",
+     "ans": "9.2",
+     "conv": "Use coulombs and volts: ."
     },
     {
      "Q": 250,
@@ -3358,10 +3634,15 @@
      "thing": "a motor",
      "gw": " Give your answer in kJ.",
      "u": "kJ",
-     "answer": 1.5
+     "answer": 1.5,
+     "Qc": "250",
+     "Vv": "6",
+     "EJ": "1500",
+     "ans": "1.5",
+     "conv": "Use coulombs and volts: ."
     }
    ],
-   "feedback": "Energy transferred = charge × voltage gives joules. There are 1000 J in 1 kJ, so divide by 1000.",
+   "feedback": "E = Q × V\nE = {Q} × {V}\nE = {EJ} J\nThere are 1000 J in 1 kJ.\nE = {EJ} ÷ 1000\nE = {ans} kJ",
    "key_terms": [
     "energy",
     "charge",
@@ -3402,7 +3683,12 @@
      "thing": "a car headlamp",
      "gw": "",
      "u": "J",
-     "answer": 3.6
+     "answer": 3.6,
+     "Qc": "0.3",
+     "Vv": "12",
+     "EJ": "3.6",
+     "ans": "3.6",
+     "conv": "Use coulombs and volts: 300 mC is 0.3 C."
     },
     {
      "Q": 250,
@@ -3412,7 +3698,12 @@
      "thing": "a mains lamp",
      "gw": "",
      "u": "J",
-     "answer": 57.5
+     "answer": 57.5,
+     "Qc": "0.25",
+     "Vv": "230",
+     "EJ": "57.5",
+     "ans": "57.5",
+     "conv": "Use coulombs and volts: 250 mC is 0.25 C."
     },
     {
      "Q": 0.02,
@@ -3422,7 +3713,12 @@
      "thing": "a neon sign",
      "gw": "",
      "u": "J",
-     "answer": 40
+     "answer": 40,
+     "Qc": "0.02",
+     "Vv": "2000",
+     "EJ": "40",
+     "ans": "40",
+     "conv": "Use coulombs and volts: 2 kV is 2000 V."
     },
     {
      "Q": 0.004,
@@ -3432,7 +3728,12 @@
      "thing": "an electric fence",
      "gw": "",
      "u": "J",
-     "answer": 20
+     "answer": 20,
+     "Qc": "0.004",
+     "Vv": "5000",
+     "EJ": "20",
+     "ans": "20",
+     "conv": "Use coulombs and volts: 5 kV is 5000 V."
     },
     {
      "Q": 40,
@@ -3442,10 +3743,15 @@
      "thing": "a buzzer",
      "gw": "",
      "u": "J",
-     "answer": 0.36
+     "answer": 0.36,
+     "Qc": "0.04",
+     "Vv": "9",
+     "EJ": "0.36",
+     "ans": "0.36",
+     "conv": "Use coulombs and volts: 40 mC is 0.04 C."
     }
    ],
-   "feedback": "Energy transferred = charge × voltage, with charge in coulombs and voltage in volts (1 kV is 1000 V, 1 mC is 0.001 C).",
+   "feedback": "{conv}\nE = Q × V\nE = {Qc} × {Vv}\nE = {ans} J",
    "key_terms": [
     "energy",
     "charge",
@@ -3484,7 +3790,13 @@
      "V": 12,
      "Vu": "V",
      "thing": "a car lamp",
-     "answer": 5
+     "answer": 5,
+     "En": 60,
+     "Vn": 12,
+     "Ej": "60",
+     "Vv": "12",
+     "ans": "5",
+     "conv": "Use joules and volts: ."
     },
     {
      "E": 90,
@@ -3492,7 +3804,13 @@
      "V": 6,
      "Vu": "V",
      "thing": "a motor",
-     "answer": 15
+     "answer": 15,
+     "En": 90,
+     "Vn": 6,
+     "Ej": "90",
+     "Vv": "6",
+     "ans": "15",
+     "conv": "Use joules and volts: ."
     },
     {
      "E": 36,
@@ -3500,7 +3818,13 @@
      "V": 9,
      "Vu": "V",
      "thing": "a buzzer",
-     "answer": 4
+     "answer": 4,
+     "En": 36,
+     "Vn": 9,
+     "Ej": "36",
+     "Vv": "9",
+     "ans": "4",
+     "conv": "Use joules and volts: ."
     },
     {
      "E": 150,
@@ -3508,7 +3832,13 @@
      "V": 3,
      "Vu": "V",
      "thing": "a torch",
-     "answer": 50
+     "answer": 50,
+     "En": 150,
+     "Vn": 3,
+     "Ej": "150",
+     "Vv": "3",
+     "ans": "50",
+     "conv": "Use joules and volts: ."
     },
     {
      "E": 4600,
@@ -3516,10 +3846,16 @@
      "V": 230,
      "Vu": "V",
      "thing": "a mains lamp",
-     "answer": 20
+     "answer": 20,
+     "En": 4600,
+     "Vn": 230,
+     "Ej": "4600",
+     "Vv": "230",
+     "ans": "20",
+     "conv": "Use joules and volts: ."
     }
    ],
-   "feedback": "E = Q × V, with energy in joules and voltage in volts: substitute, then divide the energy by the voltage.",
+   "feedback": "E = Q × V\n{E} = Q × {V}\nQ = {En} ÷ {Vn}\nQ = {ans} C",
    "key_terms": [
     "charge",
     "energy",
@@ -3558,7 +3894,13 @@
      "V": 1.5,
      "Vu": "V",
      "thing": "a torch lamp",
-     "answer": 16
+     "answer": 16,
+     "En": 24,
+     "Vn": 1.5,
+     "Ej": "24",
+     "Vv": "1.5",
+     "ans": "16",
+     "conv": "Use joules and volts: ."
     },
     {
      "E": 9,
@@ -3566,7 +3908,13 @@
      "V": 4.5,
      "Vu": "V",
      "thing": "a toy motor",
-     "answer": 2
+     "answer": 2,
+     "En": 9,
+     "Vn": 4.5,
+     "Ej": "9",
+     "Vv": "4.5",
+     "ans": "2",
+     "conv": "Use joules and volts: ."
     },
     {
      "E": 11.1,
@@ -3574,7 +3922,13 @@
      "V": 3.7,
      "Vu": "V",
      "thing": "a phone speaker",
-     "answer": 3
+     "answer": 3,
+     "En": 11.1,
+     "Vn": 3.7,
+     "Ej": "11.1",
+     "Vv": "3.7",
+     "ans": "3",
+     "conv": "Use joules and volts: ."
     },
     {
      "E": 18,
@@ -3582,7 +3936,13 @@
      "V": 1.2,
      "Vu": "V",
      "thing": "a bicycle lamp",
-     "answer": 15
+     "answer": 15,
+     "En": 18,
+     "Vn": 1.2,
+     "Ej": "18",
+     "Vv": "1.2",
+     "ans": "15",
+     "conv": "Use joules and volts: ."
     },
     {
      "E": 0.9,
@@ -3590,10 +3950,16 @@
      "V": 1.5,
      "Vu": "V",
      "thing": "an LED",
-     "answer": 0.6
+     "answer": 0.6,
+     "En": 0.9,
+     "Vn": 1.5,
+     "Ej": "0.9",
+     "Vv": "1.5",
+     "ans": "0.6",
+     "conv": "Use joules and volts: ."
     }
    ],
-   "feedback": "E = Q × V, with energy in joules and voltage in volts: substitute, then divide the energy by the voltage.",
+   "feedback": "E = Q × V\n{E} = Q × {V}\nQ = {En} ÷ {Vn}\nQ = {ans} C",
    "key_terms": [
     "charge",
     "energy",
@@ -3632,7 +3998,13 @@
      "V": 12,
      "Vu": "V",
      "thing": "a car heater",
-     "answer": 200
+     "answer": 200,
+     "En": 2.4,
+     "Vn": 12,
+     "Ej": "2400",
+     "Vv": "12",
+     "ans": "200",
+     "conv": "Use joules and volts: 2.4 kJ is 2400 J."
     },
     {
      "E": 69,
@@ -3640,7 +4012,13 @@
      "V": 230,
      "Vu": "V",
      "thing": "a kettle",
-     "answer": 300
+     "answer": 300,
+     "En": 69,
+     "Vn": 230,
+     "Ej": "69 000",
+     "Vv": "230",
+     "ans": "300",
+     "conv": "Use joules and volts: 69 kJ is 69 000 J."
     },
     {
      "E": 15,
@@ -3648,7 +4026,13 @@
      "V": 3,
      "Vu": "kV",
      "thing": "a neon sign",
-     "answer": 0.005
+     "answer": 0.005,
+     "En": 15,
+     "Vn": 3,
+     "Ej": "15",
+     "Vv": "3000",
+     "ans": "0.005",
+     "conv": "Use joules and volts: 3 kV is 3000 V."
     },
     {
      "E": 1.5,
@@ -3656,7 +4040,13 @@
      "V": 6,
      "Vu": "V",
      "thing": "a motor",
-     "answer": 250
+     "answer": 250,
+     "En": 1.5,
+     "Vn": 6,
+     "Ej": "1500",
+     "Vv": "6",
+     "ans": "250",
+     "conv": "Use joules and volts: 1.5 kJ is 1500 J."
     },
     {
      "E": 0.36,
@@ -3664,10 +4054,16 @@
      "V": 9,
      "Vu": "V",
      "thing": "a radio",
-     "answer": 40
+     "answer": 40,
+     "En": 0.36,
+     "Vn": 9,
+     "Ej": "360",
+     "Vv": "9",
+     "ans": "40",
+     "conv": "Use joules and volts: 0.36 kJ is 360 J."
     }
    ],
-   "feedback": "E = Q × V, with energy in joules and voltage in volts: substitute, then divide the energy by the voltage.",
+   "feedback": "{conv}\nE = Q × V\n{Ej} = Q × {Vv}\nQ = {Ej} ÷ {Vv}\nQ = {ans} C",
    "key_terms": [
     "charge",
     "energy",
@@ -3705,38 +4101,58 @@
      "Eu": "J",
      "Q": 2,
      "thing": "a car lamp",
-     "answer": 12
+     "answer": 12,
+     "En": 24,
+     "Qn": 2,
+     "Ej": "24",
+     "ans": "12"
     },
     {
      "E": 90,
      "Eu": "J",
      "Q": 10,
      "thing": "a motor",
-     "answer": 9
+     "answer": 9,
+     "En": 90,
+     "Qn": 10,
+     "Ej": "90",
+     "ans": "9"
     },
     {
      "E": 60,
      "Eu": "J",
      "Q": 20,
      "thing": "a toy",
-     "answer": 3
+     "answer": 3,
+     "En": 60,
+     "Qn": 20,
+     "Ej": "60",
+     "ans": "3"
     },
     {
      "E": 460,
      "Eu": "J",
      "Q": 2,
      "thing": "a mains lamp",
-     "answer": 230
+     "answer": 230,
+     "En": 460,
+     "Qn": 2,
+     "Ej": "460",
+     "ans": "230"
     },
     {
      "E": 15,
      "Eu": "J",
      "Q": 10,
      "thing": "a torch lamp",
-     "answer": 1.5
+     "answer": 1.5,
+     "En": 15,
+     "Qn": 10,
+     "Ej": "15",
+     "ans": "1.5"
     }
    ],
-   "feedback": "Change the energy to joules first (1 kJ is 1000 J, 1 mJ is 0.001 J). Then E = Q × V: substitute the energy and the charge, and divide the energy by the charge.",
+   "feedback": "E = Q × V\n{E} = {Q} × V\nV = {En} ÷ {Qn}\nV = {ans} V",
    "key_terms": [
     "voltage",
     "energy",
@@ -3774,38 +4190,58 @@
      "Eu": "J",
      "Q": 1.5,
      "thing": "a radio",
-     "answer": 9
+     "answer": 9,
+     "En": 13.5,
+     "Qn": 1.5,
+     "Ej": "13.5",
+     "ans": "9"
     },
     {
      "E": 3,
      "Eu": "J",
      "Q": 0.25,
      "thing": "a car lamp",
-     "answer": 12
+     "answer": 12,
+     "En": 3,
+     "Qn": 0.25,
+     "Ej": "3",
+     "ans": "12"
     },
     {
      "E": 0.72,
      "Eu": "J",
      "Q": 0.6,
      "thing": "a bicycle lamp",
-     "answer": 1.2
+     "answer": 1.2,
+     "En": 0.72,
+     "Qn": 0.6,
+     "Ej": "0.72",
+     "ans": "1.2"
     },
     {
      "E": 18.5,
      "Eu": "J",
      "Q": 5,
      "thing": "a phone speaker",
-     "answer": 3.7
+     "answer": 3.7,
+     "En": 18.5,
+     "Qn": 5,
+     "Ej": "18.5",
+     "ans": "3.7"
     },
     {
      "E": 1.8,
      "Eu": "J",
      "Q": 0.4,
      "thing": "a toy motor",
-     "answer": 4.5
+     "answer": 4.5,
+     "En": 1.8,
+     "Qn": 0.4,
+     "Ej": "1.8",
+     "ans": "4.5"
     }
    ],
-   "feedback": "Change the energy to joules first (1 kJ is 1000 J, 1 mJ is 0.001 J). Then E = Q × V: substitute the energy and the charge, and divide the energy by the charge.",
+   "feedback": "E = Q × V\n{E} = {Q} × V\nV = {En} ÷ {Qn}\nV = {ans} V",
    "key_terms": [
     "voltage",
     "energy",
@@ -3843,38 +4279,58 @@
      "Eu": "mJ",
      "Q": 0.01,
      "thing": "a buzzer",
-     "answer": 9
+     "answer": 9,
+     "En": 90,
+     "Qn": 0.01,
+     "Ej": "0.09",
+     "ans": "9"
     },
     {
      "E": 2.3,
      "Eu": "kJ",
      "Q": 10,
      "thing": "a mains heater",
-     "answer": 230
+     "answer": 230,
+     "En": 2.3,
+     "Qn": 10,
+     "Ej": "2300",
+     "ans": "230"
     },
     {
      "E": 36,
      "Eu": "mJ",
      "Q": 0.003,
      "thing": "a car warning lamp",
-     "answer": 12
+     "answer": 12,
+     "En": 36,
+     "Qn": 0.003,
+     "Ej": "0.036",
+     "ans": "12"
     },
     {
      "E": 4.5,
      "Eu": "mJ",
      "Q": 0.003,
      "thing": "a calculator",
-     "answer": 1.5
+     "answer": 1.5,
+     "En": 4.5,
+     "Qn": 0.003,
+     "Ej": "0.0045",
+     "ans": "1.5"
     },
     {
      "E": 2.4,
      "Eu": "kJ",
      "Q": 200,
      "thing": "a car heater",
-     "answer": 12
+     "answer": 12,
+     "En": 2.4,
+     "Qn": 200,
+     "Ej": "2400",
+     "ans": "12"
     }
    ],
-   "feedback": "Change the energy to joules first (1 kJ is 1000 J, 1 mJ is 0.001 J). Then E = Q × V: substitute the energy and the charge, and divide the energy by the charge.",
+   "feedback": "Change the energy to joules first: {E} {Eu} is {Ej} J.\nE = Q × V\n{Ej} = {Q} × V\nV = {Ej} ÷ {Q}\nV = {ans} V",
    "key_terms": [
     "voltage",
     "energy",
@@ -3915,35 +4371,41 @@
     {
      "V": 9,
      "Q": 30,
-     "answer": 270
+     "answer": 270,
+     "ans": "270"
     },
     {
      "V": 12,
      "Q": 45,
-     "answer": 540
+     "answer": 540,
+     "ans": "540"
     },
     {
      "V": 6,
      "Q": 150,
-     "answer": 900
+     "answer": 900,
+     "ans": "900"
     },
     {
      "V": 1.5,
      "Q": 20,
-     "answer": 30
+     "answer": 30,
+     "ans": "30"
     },
     {
      "V": 3.7,
      "Q": 100,
-     "answer": 370
+     "answer": 370,
+     "ans": "370"
     },
     {
      "V": 4.5,
      "Q": 8,
-     "answer": 36
+     "answer": 36,
+     "ans": "36"
     }
    ],
-   "feedback": "Energy transferred = charge × voltage. Energy is measured in joules (J).",
+   "feedback": "E = Q × V\nE = {Q} × {V}\nE = {ans} J\nEnergy is measured in joules (J).",
    "key_terms": [
     "energy",
     "joule"
@@ -4080,40 +4542,58 @@
      "V": 12,
      "I": 2,
      "m": 5,
-     "answer": 7200
+     "answer": 7200,
+     "ts": "300",
+     "Qc": "600",
+     "ans": "7200"
     },
     {
      "V": 6,
      "I": 0.5,
      "m": 4,
-     "answer": 720
+     "answer": 720,
+     "ts": "240",
+     "Qc": "120",
+     "ans": "720"
     },
     {
      "V": 9,
      "I": 0.3,
      "m": 10,
-     "answer": 1620
+     "answer": 1620,
+     "ts": "600",
+     "Qc": "180",
+     "ans": "1620"
     },
     {
      "V": 3,
      "I": 1.5,
      "m": 2,
-     "answer": 540
+     "answer": 540,
+     "ts": "120",
+     "Qc": "180",
+     "ans": "540"
     },
     {
      "V": 4.5,
      "I": 0.4,
      "m": 3,
-     "answer": 324
+     "answer": 324,
+     "ts": "180",
+     "Qc": "72",
+     "ans": "324"
     },
     {
      "V": 12,
      "I": 0.25,
      "m": 8,
-     "answer": 1440
+     "answer": 1440,
+     "ts": "480",
+     "Qc": "120",
+     "ans": "1440"
     }
    ],
-   "feedback": "Charge = current × time, with the time in seconds.\nThen energy = charge × voltage.",
+   "feedback": "Find the charge first, with the time in seconds.\nt = {m} × 60\nt = {ts} s\nQ = I × t\nQ = {I} × {ts}\nQ = {Qc} C\nE = Q × V\nE = {Qc} × {V}\nE = {ans} J",
    "key_terms": [
     "energy",
     "charge"
@@ -4147,40 +4627,64 @@
      "Q": 5,
      "E": 60,
      "Q2": 15,
-     "answer": 180
+     "answer": 180,
+     "En": 60,
+     "Qn": 5,
+     "Vc": "12",
+     "ans": "180"
     },
     {
      "Q": 2,
      "E": 460,
      "Q2": 5,
-     "answer": 1150
+     "answer": 1150,
+     "En": 460,
+     "Qn": 2,
+     "Vc": "230",
+     "ans": "1150"
     },
     {
      "Q": 10,
      "E": 90,
      "Q2": 4,
-     "answer": 36
+     "answer": 36,
+     "En": 90,
+     "Qn": 10,
+     "Vc": "9",
+     "ans": "36"
     },
     {
      "Q": 4,
      "E": 48,
      "Q2": 6,
-     "answer": 72
+     "answer": 72,
+     "En": 48,
+     "Qn": 4,
+     "Vc": "12",
+     "ans": "72"
     },
     {
      "Q": 20,
      "E": 180,
      "Q2": 50,
-     "answer": 450
+     "answer": 450,
+     "En": 180,
+     "Qn": 20,
+     "Vc": "9",
+     "ans": "450"
     },
     {
      "Q": 3,
      "E": 36,
      "Q2": 8,
-     "answer": 96
+     "answer": 96,
+     "En": 36,
+     "Qn": 3,
+     "Vc": "12",
+     "ans": "96"
     }
    ],
-   "feedback": "Find the voltage first, in joules per coulomb (energy ÷ charge), then use energy = charge × voltage. At the same voltage, the energy is proportional to the charge.",
+   "feedback": "Find the voltage first.\nE = Q × V\n{E} = {Q} × V\nV = {En} ÷ {Qn}\nV = {Vc} V\nThe voltage stays the same, so put it in with the new charge.\nE = Q × V\nE = {Q2} × {Vc}\nE = {ans} J",
    "key_terms": [
     "energy",
     "charge",
@@ -4380,40 +4884,52 @@
      "Vb": 12,
      "Vl": 4,
      "Q": 20,
-     "answer": 160
+     "Vm": "8",
+     "answer": 160,
+     "ans": "160"
     },
     {
      "Vb": 9,
      "Vl": 3,
      "Q": 15,
-     "answer": 90
+     "Vm": "6",
+     "answer": 90,
+     "ans": "90"
     },
     {
      "Vb": 6,
      "Vl": 2.5,
      "Q": 40,
-     "answer": 140
+     "Vm": "3.5",
+     "answer": 140,
+     "ans": "140"
     },
     {
      "Vb": 12,
      "Vl": 7.5,
      "Q": 30,
-     "answer": 135
+     "Vm": "4.5",
+     "answer": 135,
+     "ans": "135"
     },
     {
      "Vb": 24,
      "Vl": 9,
      "Q": 10,
-     "answer": 150
+     "Vm": "15",
+     "answer": 150,
+     "ans": "150"
     },
     {
      "Vb": 6,
      "Vl": 1.5,
      "Q": 50,
-     "answer": 225
+     "Vm": "4.5",
+     "answer": 225,
+     "ans": "225"
     }
    ],
-   "feedback": "In series the battery's voltage is shared, so the voltage across the motor is the battery voltage minus the lamp's. Then energy transferred = charge × voltage.",
+   "feedback": "In series the battery's voltage is shared, so the motor has the battery voltage minus the lamp's.\nV = {Vb} − {Vl}\nV = {Vm} V\nE = Q × V\nE = {Q} × {Vm}\nE = {ans} J",
    "key_terms": [
     "energy",
     "charge",
@@ -4450,59 +4966,75 @@
      "ex": 60.0,
      "ey": 20.0,
      "oth": 2,
-     "answer": 6
+     "answer": 6,
+     "Er": "60",
+     "ans": "6"
     },
     {
      "c": "Y",
      "ex": 60.0,
      "ey": 20.0,
      "oth": 6,
-     "answer": 2
+     "answer": 2,
+     "Er": "20",
+     "ans": "2"
     },
     {
      "c": "X",
      "ex": 50.0,
      "ey": 30.0,
      "oth": 3,
-     "answer": 5
+     "answer": 5,
+     "Er": "50",
+     "ans": "5"
     },
     {
      "c": "Y",
      "ex": 50.0,
      "ey": 30.0,
      "oth": 5,
-     "answer": 3
+     "answer": 3,
+     "Er": "30",
+     "ans": "3"
     },
     {
      "c": "X",
      "ex": 48.0,
      "ey": 12.0,
      "oth": 1.2,
-     "answer": 4.8
+     "answer": 4.8,
+     "Er": "48",
+     "ans": "4.8"
     },
     {
      "c": "Y",
      "ex": 48.0,
      "ey": 12.0,
      "oth": 4.8,
-     "answer": 1.2
+     "answer": 1.2,
+     "Er": "12",
+     "ans": "1.2"
     },
     {
      "c": "X",
      "ex": 56.0,
      "ey": 24.0,
      "oth": 2.4,
-     "answer": 5.6
+     "answer": 5.6,
+     "Er": "56",
+     "ans": "5.6"
     },
     {
      "c": "Y",
      "ex": 56.0,
      "ey": 24.0,
      "oth": 5.6,
-     "answer": 2.4
+     "answer": 2.4,
+     "Er": "24",
+     "ans": "2.4"
     }
    ],
-   "feedback": "E = Q × V. Read the energy at a point on the line where the charge is more than zero, for example 10 C. Substitute both, then divide the energy by 10. The steeper line has the bigger voltage.",
+   "feedback": "Read a point on line {c} away from the origin: at 10 C the energy is {Er} J.\nE = Q × V\n{Er} = 10 × V\nV = {Er} ÷ 10\nV = {ans} V\nThe steeper line has the bigger voltage.",
    "key_terms": [
     "voltage",
     "energy",
@@ -5644,38 +6176,53 @@
      "Iu": "A",
      "R": 6,
      "Ru": "Ω",
-     "answer": 12
+     "answer": 12,
+     "Ia": "2",
+     "Ro": "6",
+     "ans": "12"
     },
     {
      "I": 0.5,
      "Iu": "A",
      "R": 16,
      "Ru": "Ω",
-     "answer": 8
+     "answer": 8,
+     "Ia": "0.5",
+     "Ro": "16",
+     "ans": "8"
     },
     {
      "I": 0.25,
      "Iu": "A",
      "R": 24,
      "Ru": "Ω",
-     "answer": 6
+     "answer": 6,
+     "Ia": "0.25",
+     "Ro": "24",
+     "ans": "6"
     },
     {
      "I": 1.5,
      "Iu": "A",
      "R": 3,
      "Ru": "Ω",
-     "answer": 4.5
+     "answer": 4.5,
+     "Ia": "1.5",
+     "Ro": "3",
+     "ans": "4.5"
     },
     {
      "I": 0.4,
      "Iu": "A",
      "R": 15,
      "Ru": "Ω",
-     "answer": 6
+     "answer": 6,
+     "Ia": "0.4",
+     "Ro": "15",
+     "ans": "6"
     }
    ],
-   "feedback": "Voltage = current × resistance, with current in amperes and resistance in ohms (1 mA is 0.001 A, 1 kΩ is 1000 Ω).",
+   "feedback": "V = I × R\nV = {I} × {R}\nV = {ans} V",
    "key_terms": [
     "voltage",
     "current",
@@ -5712,38 +6259,53 @@
      "Iu": "mA",
      "R": 150,
      "Ru": "Ω",
-     "answer": 3
+     "answer": 3,
+     "Ia": "0.02",
+     "Ro": "150",
+     "ans": "3"
     },
     {
      "I": 250,
      "Iu": "mA",
      "R": 24,
      "Ru": "Ω",
-     "answer": 6
+     "answer": 6,
+     "Ia": "0.25",
+     "Ro": "24",
+     "ans": "6"
     },
     {
      "I": 15,
      "Iu": "mA",
      "R": 400,
      "Ru": "Ω",
-     "answer": 6
+     "answer": 6,
+     "Ia": "0.015",
+     "Ro": "400",
+     "ans": "6"
     },
     {
      "I": 60,
      "Iu": "mA",
      "R": 50,
      "Ru": "Ω",
-     "answer": 3
+     "answer": 3,
+     "Ia": "0.06",
+     "Ro": "50",
+     "ans": "3"
     },
     {
      "I": 75,
      "Iu": "mA",
      "R": 120,
      "Ru": "Ω",
-     "answer": 9
+     "answer": 9,
+     "Ia": "0.075",
+     "Ro": "120",
+     "ans": "9"
     }
    ],
-   "feedback": "Voltage = current × resistance, with current in amperes and resistance in ohms (1 mA is 0.001 A, 1 kΩ is 1000 Ω).",
+   "feedback": "Change mA to A first.\nI = {I} ÷ 1000\nI = {Ia} A\nV = I × R\nV = {Ia} × {R}\nV = {ans} V",
    "key_terms": [
     "voltage",
     "current",
@@ -5780,38 +6342,53 @@
      "Iu": "A",
      "R": 4.7,
      "Ru": "kΩ",
-     "answer": 9.4
+     "answer": 9.4,
+     "Ia": "0.002",
+     "Ro": "4700",
+     "ans": "9.4"
     },
     {
      "I": 0.0005,
      "Iu": "A",
      "R": 10,
      "Ru": "kΩ",
-     "answer": 5
+     "answer": 5,
+     "Ia": "0.0005",
+     "Ro": "10 000",
+     "ans": "5"
     },
     {
      "I": 0.0012,
      "Iu": "A",
      "R": 2.5,
      "Ru": "kΩ",
-     "answer": 3
+     "answer": 3,
+     "Ia": "0.0012",
+     "Ro": "2500",
+     "ans": "3"
     },
     {
      "I": 0.003,
      "Iu": "A",
      "R": 1.5,
      "Ru": "kΩ",
-     "answer": 4.5
+     "answer": 4.5,
+     "Ia": "0.003",
+     "Ro": "1500",
+     "ans": "4.5"
     },
     {
      "I": 0.004,
      "Iu": "A",
      "R": 2.2,
      "Ru": "kΩ",
-     "answer": 8.8
+     "answer": 8.8,
+     "Ia": "0.004",
+     "Ro": "2200",
+     "ans": "8.8"
     }
    ],
-   "feedback": "Voltage = current × resistance, with current in amperes and resistance in ohms (1 mA is 0.001 A, 1 kΩ is 1000 Ω).",
+   "feedback": "Change kΩ to Ω first.\nR = {R} × 1000\nR = {Ro} Ω\nV = I × R\nV = {I} × {Ro}\nV = {ans} V",
    "key_terms": [
     "voltage",
     "current",
@@ -5849,7 +6426,12 @@
      "Ru": "Ω",
      "gw": "",
      "u": "A",
-     "answer": 3
+     "answer": 3,
+     "Vn": 12,
+     "Rn": 4,
+     "Ro": "4",
+     "Ia": "3",
+     "ans": "3"
     },
     {
      "V": 6,
@@ -5857,7 +6439,12 @@
      "Ru": "Ω",
      "gw": "",
      "u": "A",
-     "answer": 0.5
+     "answer": 0.5,
+     "Vn": 6,
+     "Rn": 12,
+     "Ro": "12",
+     "Ia": "0.5",
+     "ans": "0.5"
     },
     {
      "V": 9,
@@ -5865,7 +6452,12 @@
      "Ru": "Ω",
      "gw": "",
      "u": "A",
-     "answer": 0.25
+     "answer": 0.25,
+     "Vn": 9,
+     "Rn": 36,
+     "Ro": "36",
+     "Ia": "0.25",
+     "ans": "0.25"
     },
     {
      "V": 230,
@@ -5873,7 +6465,12 @@
      "Ru": "Ω",
      "gw": "",
      "u": "A",
-     "answer": 5
+     "answer": 5,
+     "Vn": 230,
+     "Rn": 46,
+     "Ro": "46",
+     "Ia": "5",
+     "ans": "5"
     },
     {
      "V": 1.5,
@@ -5881,10 +6478,15 @@
      "Ru": "Ω",
      "gw": "",
      "u": "A",
-     "answer": 0.3
+     "answer": 0.3,
+     "Vn": 1.5,
+     "Rn": 5,
+     "Ro": "5",
+     "Ia": "0.3",
+     "ans": "0.3"
     }
    ],
-   "feedback": "V = I × R, with resistance in ohms: substitute, then divide the voltage by the resistance. There are 1000 mA in 1 A.",
+   "feedback": "V = I × R\n{V} = I × {R}\nI = {Vn} ÷ {Rn}\nI = {ans} A",
    "key_terms": [
     "current",
     "voltage",
@@ -5922,7 +6524,12 @@
      "Ru": "kΩ",
      "gw": "",
      "u": "A",
-     "answer": 0.006
+     "answer": 0.006,
+     "Vn": 12,
+     "Rn": 2,
+     "Ro": "2000",
+     "Ia": "0.006",
+     "ans": "0.006"
     },
     {
      "V": 9,
@@ -5930,7 +6537,12 @@
      "Ru": "kΩ",
      "gw": "",
      "u": "A",
-     "answer": 0.002
+     "answer": 0.002,
+     "Vn": 9,
+     "Rn": 4.5,
+     "Ro": "4500",
+     "Ia": "0.002",
+     "ans": "0.002"
     },
     {
      "V": 6,
@@ -5938,7 +6550,12 @@
      "Ru": "kΩ",
      "gw": "",
      "u": "A",
-     "answer": 0.005
+     "answer": 0.005,
+     "Vn": 6,
+     "Rn": 1.2,
+     "Ro": "1200",
+     "Ia": "0.005",
+     "ans": "0.005"
     },
     {
      "V": 230,
@@ -5946,7 +6563,12 @@
      "Ru": "kΩ",
      "gw": "",
      "u": "A",
-     "answer": 0.01
+     "answer": 0.01,
+     "Vn": 230,
+     "Rn": 23,
+     "Ro": "23 000",
+     "Ia": "0.01",
+     "ans": "0.01"
     },
     {
      "V": 4.5,
@@ -5954,10 +6576,15 @@
      "Ru": "kΩ",
      "gw": "",
      "u": "A",
-     "answer": 0.003
+     "answer": 0.003,
+     "Vn": 4.5,
+     "Rn": 1.5,
+     "Ro": "1500",
+     "Ia": "0.003",
+     "ans": "0.003"
     }
    ],
-   "feedback": "V = I × R, with resistance in ohms: substitute, then divide the voltage by the resistance. There are 1000 mA in 1 A.",
+   "feedback": "Change kΩ to Ω first.\nR = {R} × 1000\nR = {Ro} Ω\nV = I × R\n{V} = I × {Ro}\nI = {V} ÷ {Ro}\nI = {ans} A",
    "key_terms": [
     "current",
     "voltage",
@@ -5995,7 +6622,12 @@
      "Ru": "Ω",
      "gw": " Give your answer in mA.",
      "u": "mA",
-     "answer": 20
+     "answer": 20,
+     "Vn": 6,
+     "Rn": 300,
+     "Ro": "300",
+     "Ia": "0.02",
+     "ans": "20"
     },
     {
      "V": 9,
@@ -6003,7 +6635,12 @@
      "Ru": "Ω",
      "gw": " Give your answer in mA.",
      "u": "mA",
-     "answer": 25
+     "answer": 25,
+     "Vn": 9,
+     "Rn": 360,
+     "Ro": "360",
+     "Ia": "0.025",
+     "ans": "25"
     },
     {
      "V": 4.5,
@@ -6011,7 +6648,12 @@
      "Ru": "Ω",
      "gw": " Give your answer in mA.",
      "u": "mA",
-     "answer": 50
+     "answer": 50,
+     "Vn": 4.5,
+     "Rn": 90,
+     "Ro": "90",
+     "Ia": "0.05",
+     "ans": "50"
     },
     {
      "V": 12,
@@ -6019,7 +6661,12 @@
      "Ru": "Ω",
      "gw": " Give your answer in mA.",
      "u": "mA",
-     "answer": 30
+     "answer": 30,
+     "Vn": 12,
+     "Rn": 400,
+     "Ro": "400",
+     "Ia": "0.03",
+     "ans": "30"
     },
     {
      "V": 1.5,
@@ -6027,10 +6674,15 @@
      "Ru": "Ω",
      "gw": " Give your answer in mA.",
      "u": "mA",
-     "answer": 15
+     "answer": 15,
+     "Vn": 1.5,
+     "Rn": 100,
+     "Ro": "100",
+     "Ia": "0.015",
+     "ans": "15"
     }
    ],
-   "feedback": "V = I × R, with resistance in ohms: substitute, then divide the voltage by the resistance. There are 1000 mA in 1 A.",
+   "feedback": "V = I × R\n{V} = I × {R}\nI = {Vn} ÷ {Rn}\nI = {Ia} A\nThere are 1000 mA in 1 A.\nI = {Ia} × 1000\nI = {ans} mA",
    "key_terms": [
     "current",
     "voltage",
@@ -6068,7 +6720,12 @@
      "Iu": "A",
      "gw": "",
      "u": "Ω",
-     "answer": 4
+     "answer": 4,
+     "Vn": 12,
+     "In": 3,
+     "Ia": "3",
+     "Ro": "4",
+     "ans": "4"
     },
     {
      "V": 6,
@@ -6076,7 +6733,12 @@
      "Iu": "A",
      "gw": "",
      "u": "Ω",
-     "answer": 12
+     "answer": 12,
+     "Vn": 6,
+     "In": 0.5,
+     "Ia": "0.5",
+     "Ro": "12",
+     "ans": "12"
     },
     {
      "V": 230,
@@ -6084,7 +6746,12 @@
      "Iu": "A",
      "gw": "",
      "u": "Ω",
-     "answer": 23
+     "answer": 23,
+     "Vn": 230,
+     "In": 10,
+     "Ia": "10",
+     "Ro": "23",
+     "ans": "23"
     },
     {
      "V": 9,
@@ -6092,7 +6759,12 @@
      "Iu": "A",
      "gw": "",
      "u": "Ω",
-     "answer": 30
+     "answer": 30,
+     "Vn": 9,
+     "In": 0.3,
+     "Ia": "0.3",
+     "Ro": "30",
+     "ans": "30"
     },
     {
      "V": 1.5,
@@ -6100,10 +6772,15 @@
      "Iu": "A",
      "gw": "",
      "u": "Ω",
-     "answer": 6
+     "answer": 6,
+     "Vn": 1.5,
+     "In": 0.25,
+     "Ia": "0.25",
+     "Ro": "6",
+     "ans": "6"
     }
    ],
-   "feedback": "V = I × R: substitute, then divide the voltage by the current.",
+   "feedback": "V = I × R\n{V} = {I} × R\nR = {Vn} ÷ {In}\nR = {ans} Ω",
    "key_terms": [
     "resistance",
     "voltage",
@@ -6142,7 +6819,12 @@
      "Iu": "mA",
      "gw": "",
      "u": "Ω",
-     "answer": 300
+     "answer": 300,
+     "Vn": 6,
+     "In": 20,
+     "Ia": "0.02",
+     "Ro": "300",
+     "ans": "300"
     },
     {
      "V": 12,
@@ -6150,7 +6832,12 @@
      "Iu": "mA",
      "gw": "",
      "u": "Ω",
-     "answer": 500
+     "answer": 500,
+     "Vn": 12,
+     "In": 24,
+     "Ia": "0.024",
+     "Ro": "500",
+     "ans": "500"
     },
     {
      "V": 9,
@@ -6158,7 +6845,12 @@
      "Iu": "mA",
      "gw": "",
      "u": "Ω",
-     "answer": 600
+     "answer": 600,
+     "Vn": 9,
+     "In": 15,
+     "Ia": "0.015",
+     "Ro": "600",
+     "ans": "600"
     },
     {
      "V": 3,
@@ -6166,7 +6858,12 @@
      "Iu": "mA",
      "gw": "",
      "u": "Ω",
-     "answer": 12
+     "answer": 12,
+     "Vn": 3,
+     "In": 250,
+     "Ia": "0.25",
+     "Ro": "12",
+     "ans": "12"
     },
     {
      "V": 4.5,
@@ -6174,10 +6871,15 @@
      "Iu": "mA",
      "gw": "",
      "u": "Ω",
-     "answer": 150
+     "answer": 150,
+     "Vn": 4.5,
+     "In": 30,
+     "Ia": "0.03",
+     "Ro": "150",
+     "ans": "150"
     }
    ],
-   "feedback": "V = I × R, with the current in amperes: change mA to A first (1 mA is 0.001 A), substitute, then divide the voltage by the current.",
+   "feedback": "Change mA to A first.\nI = {I} ÷ 1000\nI = {Ia} A\nV = I × R\n{V} = {Ia} × R\nR = {V} ÷ {Ia}\nR = {ans} Ω",
    "key_terms": [
     "resistance",
     "voltage",
@@ -6216,7 +6918,12 @@
      "Iu": "A",
      "gw": " Give your answer in kΩ.",
      "u": "kΩ",
-     "answer": 4.5
+     "answer": 4.5,
+     "Vn": 9,
+     "In": 0.002,
+     "Ia": "0.002",
+     "Ro": "4500",
+     "ans": "4.5"
     },
     {
      "V": 6,
@@ -6224,7 +6931,12 @@
      "Iu": "A",
      "gw": " Give your answer in kΩ.",
      "u": "kΩ",
-     "answer": 12
+     "answer": 12,
+     "Vn": 6,
+     "In": 0.0005,
+     "Ia": "0.0005",
+     "Ro": "12 000",
+     "ans": "12"
     },
     {
      "V": 12,
@@ -6232,7 +6944,12 @@
      "Iu": "A",
      "gw": " Give your answer in kΩ.",
      "u": "kΩ",
-     "answer": 3
+     "answer": 3,
+     "Vn": 12,
+     "In": 0.004,
+     "Ia": "0.004",
+     "Ro": "3000",
+     "ans": "3"
     },
     {
      "V": 3,
@@ -6240,7 +6957,12 @@
      "Iu": "A",
      "gw": " Give your answer in kΩ.",
      "u": "kΩ",
-     "answer": 15
+     "answer": 15,
+     "Vn": 3,
+     "In": 0.0002,
+     "Ia": "0.0002",
+     "Ro": "15 000",
+     "ans": "15"
     },
     {
      "V": 230,
@@ -6248,10 +6970,15 @@
      "Iu": "A",
      "gw": " Give your answer in kΩ.",
      "u": "kΩ",
-     "answer": 5
+     "answer": 5,
+     "Vn": 230,
+     "In": 0.046,
+     "Ia": "0.046",
+     "Ro": "5000",
+     "ans": "5"
     }
    ],
-   "feedback": "V = I × R, with current in amperes: substitute, then divide the voltage by the current. There are 1000 Ω in 1 kΩ.",
+   "feedback": "V = I × R\n{V} = {I} × R\nR = {Vn} ÷ {In}\nR = {Ro} Ω\nThere are 1000 Ω in 1 kΩ.\nR = {Ro} ÷ 1000\nR = {ans} kΩ",
    "key_terms": [
     "resistance",
     "voltage",
@@ -6294,40 +7021,58 @@
      "thing": "a filament lamp",
      "I": 0.4,
      "V": 6,
-     "answer": 15
+     "answer": 15,
+     "Vn": 6,
+     "In": 0.4,
+     "ans": "15"
     },
     {
      "thing": "a heater",
      "I": 2,
      "V": 230,
-     "answer": 115
+     "answer": 115,
+     "Vn": 230,
+     "In": 2,
+     "ans": "115"
     },
     {
      "thing": "a car headlamp",
      "I": 0.25,
      "V": 12,
-     "answer": 48
+     "answer": 48,
+     "Vn": 12,
+     "In": 0.25,
+     "ans": "48"
     },
     {
      "thing": "a torch lamp",
      "I": 0.15,
      "V": 4.5,
-     "answer": 30
+     "answer": 30,
+     "Vn": 4.5,
+     "In": 0.15,
+     "ans": "30"
     },
     {
      "thing": "a kettle element",
      "I": 10,
      "V": 230,
-     "answer": 23
+     "answer": 23,
+     "Vn": 230,
+     "In": 10,
+     "ans": "23"
     },
     {
      "thing": "a heating element",
      "I": 0.8,
      "V": 12,
-     "answer": 15
+     "answer": 15,
+     "Vn": 12,
+     "In": 0.8,
+     "ans": "15"
     }
    ],
-   "feedback": "V = I × R: substitute, then divide the voltage by the current. Resistance is measured in ohms (Ω).",
+   "feedback": "V = I × R\n{V} = {I} × R\nR = {Vn} ÷ {In}\nR = {ans} Ω\nResistance is measured in ohms (Ω).",
    "key_terms": [
     "resistance",
     "ohm"
@@ -6466,40 +7211,52 @@
      "V1": 6,
      "I1": 0.3,
      "V2": 9,
-     "answer": 0.45
+     "answer": 0.45,
+     "Rc": "20",
+     "ans": "0.45"
     },
     {
      "V1": 4,
      "I1": 0.2,
      "V2": 10,
-     "answer": 0.5
+     "answer": 0.5,
+     "Rc": "20",
+     "ans": "0.5"
     },
     {
      "V1": 12,
      "I1": 0.6,
      "V2": 3,
-     "answer": 0.15
+     "answer": 0.15,
+     "Rc": "20",
+     "ans": "0.15"
     },
     {
      "V1": 3,
      "I1": 0.15,
      "V2": 7.5,
-     "answer": 0.375
+     "answer": 0.375,
+     "Rc": "20",
+     "ans": "0.375"
     },
     {
      "V1": 2,
      "I1": 0.5,
      "V2": 5,
-     "answer": 1.25
+     "answer": 1.25,
+     "Rc": "4",
+     "ans": "1.25"
     },
     {
      "V1": 9,
      "I1": 0.45,
      "V2": 6,
-     "answer": 0.3
+     "answer": 0.3,
+     "Rc": "20",
+     "ans": "0.3"
     }
    ],
-   "feedback": "Find the resistance first: put the first voltage and current into V = I × R.\nThen put the new voltage and that resistance into V = I × R to find the current.\nFor a fixed resistance, the current is proportional to the voltage.",
+   "feedback": "Find the resistance first.\nV = I × R\n{V1} = {I1} × R\nR = {V1} ÷ {I1}\nR = {Rc} Ω\nThen put the new voltage and that resistance into the same equation.\nV = I × R\n{V2} = I × {Rc}\nI = {V2} ÷ {Rc}\nI = {ans} A\nFor a fixed resistance, the current is proportional to the voltage.",
    "key_terms": [
     "resistance",
     "current",
@@ -6574,40 +7331,58 @@
      "T": 50,
      "R": 80,
      "V": 9.6,
-     "answer": 0.12
+     "answer": 0.12,
+     "Vn": 9.6,
+     "Rn": 80,
+     "ans": "0.12"
     },
     {
      "T": 20,
      "R": 150,
      "V": 6,
-     "answer": 0.04
+     "answer": 0.04,
+     "Vn": 6,
+     "Rn": 150,
+     "ans": "0.04"
     },
     {
      "T": 30,
      "R": 120,
      "V": 3,
-     "answer": 0.025
+     "answer": 0.025,
+     "Vn": 3,
+     "Rn": 120,
+     "ans": "0.025"
     },
     {
      "T": 60,
      "R": 40,
      "V": 2,
-     "answer": 0.05
+     "answer": 0.05,
+     "Vn": 2,
+     "Rn": 40,
+     "ans": "0.05"
     },
     {
      "T": 80,
      "R": 25,
      "V": 1.5,
-     "answer": 0.06
+     "answer": 0.06,
+     "Vn": 1.5,
+     "Rn": 25,
+     "ans": "0.06"
     },
     {
      "T": 10,
      "R": 300,
      "V": 12,
-     "answer": 0.04
+     "answer": 0.04,
+     "Vn": 12,
+     "Rn": 300,
+     "ans": "0.04"
     }
    ],
-   "feedback": "Put the voltage and resistance into V = I × R, then divide the voltage by the resistance. The temperature tells you which resistance to use; it doesn't go into the equation.",
+   "feedback": "The temperature tells you which resistance to use; it doesn't go into the equation.\nV = I × R\n{V} = I × {R}\nI = {Vn} ÷ {Rn}\nI = {ans} A",
    "key_terms": [
     "current",
     "resistance"
@@ -8665,7 +9440,10 @@
      "I": 2,
      "u": "A",
      "Ia": 2,
-     "answer": 5
+     "answer": 5,
+     "Vn": 10,
+     "In": 2,
+     "ans": "5"
     },
     {
      "comp": "filament lamp",
@@ -8673,7 +9451,10 @@
      "I": 3,
      "u": "A",
      "Ia": 3,
-     "answer": 4
+     "answer": 4,
+     "Vn": 12,
+     "In": 3,
+     "ans": "4"
     },
     {
      "comp": "fixed resistor",
@@ -8681,10 +9462,13 @@
      "I": 4,
      "u": "A",
      "Ia": 4,
-     "answer": 2
+     "answer": 2,
+     "Vn": 8,
+     "In": 4,
+     "ans": "2"
     }
    ],
-   "feedback": "V = I × R, using the current in amps (1 mA is 0.001 A): substitute, then divide the voltage by the current. For a lamp this gives its resistance at that voltage only.",
+   "feedback": "V = I × R\n{V} = {I} × R\nR = {Vn} ÷ {In}\nR = {ans} Ω\nFor a filament lamp this is its resistance at this voltage only.",
    "key_terms": [
     "resistance",
     "milliamp"
@@ -8720,7 +9504,10 @@
      "I": "0.25",
      "u": "A",
      "Ia": "0.25",
-     "answer": 24
+     "answer": 24,
+     "Vn": "6.0",
+     "In": "0.25",
+     "ans": "24"
     },
     {
      "comp": "fixed resistor",
@@ -8728,7 +9515,10 @@
      "I": "0.30",
      "u": "A",
      "Ia": "0.30",
-     "answer": 15
+     "answer": 15,
+     "Vn": "4.5",
+     "In": "0.30",
+     "ans": "15"
     },
     {
      "comp": "fixed resistor",
@@ -8736,10 +9526,13 @@
      "I": "0.12",
      "u": "A",
      "Ia": "0.12",
-     "answer": 30
+     "answer": 30,
+     "Vn": "3.6",
+     "In": "0.12",
+     "ans": "30"
     }
    ],
-   "feedback": "V = I × R, using the current in amps (1 mA is 0.001 A): substitute, then divide the voltage by the current. For a lamp this gives its resistance at that voltage only.",
+   "feedback": "V = I × R\n{V} = {I} × R\nR = {Vn} ÷ {In}\nR = {ans} Ω\nFor a filament lamp this is its resistance at this voltage only.",
    "key_terms": [
     "resistance",
     "milliamp"
@@ -8775,7 +9568,10 @@
      "I": 150,
      "u": "mA",
      "Ia": "0.150",
-     "answer": 16
+     "answer": 16,
+     "Vn": "2.4",
+     "In": 150,
+     "ans": "16"
     },
     {
      "comp": "filament lamp",
@@ -8783,7 +9579,10 @@
      "I": 60,
      "u": "mA",
      "Ia": "0.060",
-     "answer": 25
+     "answer": 25,
+     "Vn": "1.5",
+     "In": 60,
+     "ans": "25"
     },
     {
      "comp": "fixed resistor",
@@ -8791,10 +9590,13 @@
      "I": 20,
      "u": "mA",
      "Ia": "0.020",
-     "answer": 250
+     "answer": 250,
+     "Vn": "5.0",
+     "In": 20,
+     "ans": "250"
     }
    ],
-   "feedback": "V = I × R, using the current in amps (1 mA is 0.001 A): substitute, then divide the voltage by the current. For a lamp this gives its resistance at that voltage only.",
+   "feedback": "Change mA to A first.\nI = {I} ÷ 1000\nI = {Ia} A\nV = I × R\n{V} = {Ia} × R\nR = {V} ÷ {Ia}\nR = {ans} Ω\nFor a filament lamp this is its resistance at this voltage only.",
    "key_terms": [
     "resistance",
     "milliamp"
@@ -8829,24 +9631,27 @@
      "I1": "0.20",
      "u": "A",
      "V2": "3.0",
-     "answer": 0.4
+     "answer": 0.4,
+     "ans": "0.4"
     },
     {
      "V1": "2.0",
      "I1": "0.30",
      "u": "A",
      "V2": "6.0",
-     "answer": 0.9
+     "answer": 0.9,
+     "ans": "0.9"
     },
     {
      "V1": "4.0",
      "I1": "0.50",
      "u": "A",
      "V2": "2.0",
-     "answer": 0.25
+     "answer": 0.25,
+     "ans": "0.25"
     }
    ],
-   "feedback": "At constant temperature the current is directly proportional to the voltage: multiply the current by the same factor as the voltage.",
+   "feedback": "At constant temperature the current is directly proportional to the voltage, so it goes up by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
    "key_terms": [
     "directly proportional",
     "fixed resistor"
@@ -8882,24 +9687,27 @@
      "I1": "0.40",
      "u": "A",
      "V2": "5.0",
-     "answer": 1
+     "answer": 1,
+     "ans": "1"
     },
     {
      "V1": "3.0",
      "I1": "0.24",
      "u": "A",
      "V2": "4.5",
-     "answer": 0.36
+     "answer": 0.36,
+     "ans": "0.36"
     },
     {
      "V1": "5.0",
      "I1": "0.60",
      "u": "A",
      "V2": "8.0",
-     "answer": 0.96
+     "answer": 0.96,
+     "ans": "0.96"
     }
    ],
-   "feedback": "At constant temperature the current is directly proportional to the voltage: multiply the current by the same factor as the voltage.",
+   "feedback": "At constant temperature the current is directly proportional to the voltage, so it goes up by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
    "key_terms": [
     "directly proportional",
     "fixed resistor"
@@ -8935,24 +9743,27 @@
      "I1": 30,
      "u": "mA",
      "V2": "4.0",
-     "answer": 100
+     "answer": 100,
+     "ans": "100"
     },
     {
      "V1": "2.5",
      "I1": 50,
      "u": "mA",
      "V2": "6.0",
-     "answer": 120
+     "answer": 120,
+     "ans": "120"
     },
     {
      "V1": "4.0",
      "I1": 16,
      "u": "mA",
      "V2": "9.0",
-     "answer": 36
+     "answer": 36,
+     "ans": "36"
     }
    ],
-   "feedback": "At constant temperature the current is directly proportional to the voltage: multiply the current by the same factor as the voltage.",
+   "feedback": "At constant temperature the current is directly proportional to the voltage, so it goes up by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
    "key_terms": [
     "directly proportional",
     "fixed resistor"
@@ -8988,59 +9799,83 @@
      "I1": "0.50",
      "V2": "6.0",
      "I2": "1.5",
-     "answer": 2
+     "answer": 2,
+     "Ra": "2",
+     "Rb": "4",
+     "ans": "2"
     },
     {
      "V1": "2.0",
      "I1": "0.40",
      "V2": "12.0",
      "I2": "1.2",
-     "answer": 5
+     "answer": 5,
+     "Ra": "5",
+     "Rb": "10",
+     "ans": "5"
     },
     {
      "V1": "0.5",
      "I1": "0.10",
      "V2": "6.0",
      "I2": "0.30",
-     "answer": 15
+     "answer": 15,
+     "Ra": "5",
+     "Rb": "20",
+     "ans": "15"
     },
     {
      "V1": "1.5",
      "I1": "0.30",
      "V2": "4.5",
      "I2": "0.50",
-     "answer": 4
+     "answer": 4,
+     "Ra": "5",
+     "Rb": "9",
+     "ans": "4"
     },
     {
      "V1": "2.0",
      "I1": "0.25",
      "V2": "6.0",
      "I2": "0.40",
-     "answer": 7
+     "answer": 7,
+     "Ra": "8",
+     "Rb": "15",
+     "ans": "7"
     },
     {
      "V1": "1.0",
      "I1": "0.20",
      "V2": "3.0",
      "I2": "0.30",
-     "answer": 5
+     "answer": 5,
+     "Ra": "5",
+     "Rb": "10",
+     "ans": "5"
     },
     {
      "V1": "3.0",
      "I1": "0.60",
      "V2": "12.0",
      "I2": "1.5",
-     "answer": 3
+     "answer": 3,
+     "Ra": "5",
+     "Rb": "8",
+     "ans": "3"
     },
     {
      "V1": "0.6",
      "I1": "0.15",
      "V2": "2.4",
      "I2": "0.30",
-     "answer": 4
+     "answer": 4,
+     "Ra": "4",
+     "Rb": "8",
+     "ans": "4"
     }
    ],
-   "feedback": "Work out the resistance at each point using V = I × R, then subtract. Don't use the change in voltage ÷ the change in current: for a curve that isn't the resistance.",
+   "feedback": "Work out the resistance at each voltage, then subtract.\nAt {V1} V:\nV = I × R\n{V1} = {I1} × R\nR = {V1} ÷ {I1}\nR = {Ra} Ω\nAt {V2} V:\nV = I × R\n{V2} = {I2} × R\nR = {V2} ÷ {I2}\nR = {Rb} Ω\nIncrease = {Rb} − {Ra}\nIncrease = {ans} Ω\nDon't use the change in voltage ÷ the change in current: for a curve that isn't the resistance.",
    "key_terms": [
     "resistance",
     "filament lamp"
@@ -10154,6 +10989,7 @@
     "S17-01",
     "S17-19"
    ],
+   "model": "higher",
    "use": [
     "check",
     "fix"
@@ -10940,7 +11776,10 @@
      "Rk": "1.2",
      "R": 1200.0,
      "u": "mA",
-     "answer": 5
+     "answer": 5,
+     "Ro": "1200",
+     "ans": "5",
+     "Ia": "0.005"
     },
     {
      "q": "It is connected on its own to a 6.0 V supply at 80 °C. What is the current through it?",
@@ -10949,7 +11788,10 @@
      "Rk": "0.60",
      "R": 600.0,
      "u": "mA",
-     "answer": 10
+     "answer": 10,
+     "Ro": "600",
+     "ans": "10",
+     "Ia": "0.01"
     },
     {
      "q": "It is connected on its own to a 4.8 V supply at 40 °C. What is the current through it?",
@@ -10958,10 +11800,13 @@
      "Rk": "2.4",
      "R": 2400.0,
      "u": "mA",
-     "answer": 2
+     "answer": 2,
+     "Ro": "2400",
+     "ans": "2",
+     "Ia": "0.002"
     }
    ],
-   "feedback": "Read the resistance at that temperature. Then V = I × R: substitute, and divide the voltage by the resistance. Volts ÷ kilohms gives milliamps.",
+   "feedback": "At {T} °C the resistance is {Rk} kΩ, which is {Ro} Ω.\nV = I × R\n{V} = I × {Ro}\nI = {V} ÷ {Ro}\nI = {Ia} A\nThere are 1000 mA in 1 A.\nI = {Ia} × 1000\nI = {ans} mA",
    "key_terms": [
     "thermistor",
     "resistance",
@@ -11006,7 +11851,10 @@
      "R": 5000.0,
      "I": "1.2",
      "u": "V",
-     "answer": 6
+     "answer": 6,
+     "Ro": "5000",
+     "ans": "6",
+     "Ia": "0.0012"
     },
     {
      "q": "It is connected on its own to a supply at 40 °C. The current through it is 2.5 mA. What is the voltage of the supply?",
@@ -11015,7 +11863,10 @@
      "R": 2400.0,
      "I": "2.5",
      "u": "V",
-     "answer": 6
+     "answer": 6,
+     "Ro": "2400",
+     "ans": "6",
+     "Ia": "0.0025"
     },
     {
      "q": "It is connected on its own to a supply at 60 °C. The current through it is 7.5 mA. What is the voltage of the supply?",
@@ -11024,7 +11875,10 @@
      "R": 1200.0,
      "I": "7.5",
      "u": "V",
-     "answer": 9
+     "answer": 9,
+     "Ro": "1200",
+     "ans": "9",
+     "Ia": "0.0075"
     },
     {
      "q": "It is connected on its own to a supply at 40 °C. The current through it is 5.0 mA. What is the voltage of the supply?",
@@ -11033,10 +11887,13 @@
      "R": 2400.0,
      "I": "5.0",
      "u": "V",
-     "answer": 12
+     "answer": 12,
+     "Ro": "2400",
+     "ans": "12",
+     "Ia": "0.005"
     }
    ],
-   "feedback": "Read the resistance at that temperature, then voltage = current × resistance. Milliamps × kilohms gives volts.",
+   "feedback": "At {T} °C the resistance is {Rk} kΩ, which is {Ro} Ω.\nChange mA to A: {I} mA is {Ia} A.\nV = I × R\nV = {Ia} × {Ro}\nV = {ans} V",
    "key_terms": [
     "thermistor",
     "resistance",
@@ -11083,7 +11940,10 @@
      "Rk": "0.60",
      "R": 600.0,
      "u": "A",
-     "answer": 0.003
+     "answer": 0.003,
+     "Ro": "600",
+     "ans": "0.003",
+     "Ia": "0.003"
     },
     {
      "q": "It is connected on its own to a 4.5 V supply at 20 °C. What is the current through it?",
@@ -11092,7 +11952,10 @@
      "Rk": "5.0",
      "R": 5000.0,
      "u": "A",
-     "answer": 0.0009
+     "answer": 0.0009,
+     "Ro": "5000",
+     "ans": "0.0009",
+     "Ia": "0.0009"
     },
     {
      "q": "It is connected on its own to a 4.2 V supply at 60 °C. What is the current through it?",
@@ -11101,10 +11964,13 @@
      "Rk": "1.2",
      "R": 1200.0,
      "u": "A",
-     "answer": 0.0035
+     "answer": 0.0035,
+     "Ro": "1200",
+     "ans": "0.0035",
+     "Ia": "0.0035"
     }
    ],
-   "feedback": "Read the resistance at that temperature and change it to ohms (1 kΩ is 1000 Ω). Then V = I × R: substitute, and divide the voltage by the resistance to get the current in amps.",
+   "feedback": "At {T} °C the resistance is {Rk} kΩ, which is {Ro} Ω.\nV = I × R\n{V} = I × {Ro}\nI = {V} ÷ {Ro}\nI = {ans} A",
    "key_terms": [
     "thermistor",
     "resistance",
@@ -11147,52 +12013,84 @@
      "V": "6.0",
      "R1": 3000,
      "R2": 600,
-     "answer": 8
+     "answer": 8,
+     "I1": "0.002",
+     "I2": "0.01",
+     "dA": "0.008",
+     "ans": "8"
     },
     {
      "V": "6.0",
      "R1": 2000,
      "R2": 500,
-     "answer": 9
+     "answer": 9,
+     "I1": "0.003",
+     "I2": "0.012",
+     "dA": "0.009",
+     "ans": "9"
     },
     {
      "V": "9.0",
      "R1": 4500,
      "R2": 900,
-     "answer": 8
+     "answer": 8,
+     "I1": "0.002",
+     "I2": "0.01",
+     "dA": "0.008",
+     "ans": "8"
     },
     {
      "V": 12,
      "R1": 6000,
      "R2": 1500,
-     "answer": 6
+     "answer": 6,
+     "I1": "0.002",
+     "I2": "0.008",
+     "dA": "0.006",
+     "ans": "6"
     },
     {
      "V": "4.5",
      "R1": 1500,
      "R2": 300,
-     "answer": 12
+     "answer": 12,
+     "I1": "0.003",
+     "I2": "0.015",
+     "dA": "0.012",
+     "ans": "12"
     },
     {
      "V": "3.0",
      "R1": 1000,
      "R2": 250,
-     "answer": 9
+     "answer": 9,
+     "I1": "0.003",
+     "I2": "0.012",
+     "dA": "0.009",
+     "ans": "9"
     },
     {
      "V": "9.0",
      "R1": 3000,
      "R2": 450,
-     "answer": 17
+     "answer": 17,
+     "I1": "0.003",
+     "I2": "0.02",
+     "dA": "0.017",
+     "ans": "17"
     },
     {
      "V": "6.0",
      "R1": 1200,
      "R2": 400,
-     "answer": 10
+     "answer": 10,
+     "I1": "0.005",
+     "I2": "0.015",
+     "dA": "0.01",
+     "ans": "10"
     }
    ],
-   "feedback": "Work out each current using V = I × R, then subtract. Don't divide the voltage by the change in resistance.",
+   "feedback": "Work out each current, then subtract.\nIn dim light:\nV = I × R\n{V} = I × {R1}\nI = {V} ÷ {R1}\nI = {I1} A\nIn bright light:\nV = I × R\n{V} = I × {R2}\nI = {V} ÷ {R2}\nI = {I2} A\nIncrease = {I2} − {I1}\nIncrease = {dA} A\n= {ans} mA\nDon't divide the voltage by the change in resistance.",
    "key_terms": [
     "LDR",
     "current",
@@ -11230,45 +12128,61 @@
     {
      "Rk": 10,
      "Rl": 400,
-     "answer": 25
+     "answer": 25,
+     "Ro": "10 000",
+     "ans": "25"
     },
     {
      "Rk": 20,
      "Rl": 500,
-     "answer": 40
+     "answer": 40,
+     "Ro": "20 000",
+     "ans": "40"
     },
     {
      "Rk": "5.0",
      "Rl": 250,
-     "answer": 20
+     "answer": 20,
+     "Ro": "5000",
+     "ans": "20"
     },
     {
      "Rk": 50,
      "Rl": 1000,
-     "answer": 50
+     "answer": 50,
+     "Ro": "50 000",
+     "ans": "50"
     },
     {
      "Rk": 12,
      "Rl": 300,
-     "answer": 40
+     "answer": 40,
+     "Ro": "12 000",
+     "ans": "40"
     },
     {
      "Rk": "8.0",
      "Rl": 200,
-     "answer": 40
+     "answer": 40,
+     "Ro": "8000",
+     "ans": "40"
     },
     {
      "Rk": 30,
      "Rl": 600,
-     "answer": 50
+     "answer": 50,
+     "Ro": "30 000",
+     "ans": "50"
     },
     {
      "Rk": "4.5",
      "Rl": 150,
-     "answer": 30
+     "answer": 30,
+     "Ro": "4500",
+     "ans": "30"
     }
    ],
-   "feedback": "Change kΩ to Ω first (× 1000), then divide the dark resistance by the daylight resistance.",
+   "feedback": "Change kΩ to Ω first.\nR = {Rk} × 1000\nR = {Ro} Ω\nThen divide the dark resistance by the daylight resistance.\nDark ÷ daylight = {Ro} ÷ {Rl}\n= {ans}",
    "key_terms": [
     "LDR",
     "resistance",
@@ -12348,24 +13262,27 @@
      "r2": "4 Ω",
      "R1": 2,
      "R2": 4,
-     "answer": 6
+     "answer": 6,
+     "ans": "6"
     },
     {
      "r1": "5 Ω",
      "r2": "10 Ω",
      "R1": 5,
      "R2": 10,
-     "answer": 15
+     "answer": 15,
+     "ans": "15"
     },
     {
      "r1": "12 Ω",
      "r2": "8 Ω",
      "R1": 12,
      "R2": 8,
-     "answer": 20
+     "answer": 20,
+     "ans": "20"
     }
    ],
-   "feedback": "In series, add the resistances: R = R₁ + R₂. Put both in ohms first (1 kΩ is 1000 Ω).",
+   "feedback": "R = R₁ + R₂\nR = {R1} + {R2}\nR = {ans} Ω",
    "key_terms": [
     "series",
     "total resistance",
@@ -12401,24 +13318,27 @@
      "r2": "2.2 Ω",
      "R1": "4.7",
      "R2": "2.2",
-     "answer": 6.9
+     "answer": 6.9,
+     "ans": "6.9"
     },
     {
      "r1": "6.8 Ω",
      "r2": "3.3 Ω",
      "R1": "6.8",
      "R2": "3.3",
-     "answer": 10.1
+     "answer": 10.1,
+     "ans": "10.1"
     },
     {
      "r1": "1.5 Ω",
      "r2": "12 Ω",
      "R1": "1.5",
      "R2": 12,
-     "answer": 13.5
+     "answer": 13.5,
+     "ans": "13.5"
     }
    ],
-   "feedback": "In series, add the resistances: R = R₁ + R₂. Put both in ohms first (1 kΩ is 1000 Ω).",
+   "feedback": "R = R₁ + R₂\nR = {R1} + {R2}\nR = {ans} Ω",
    "key_terms": [
     "series",
     "total resistance",
@@ -12454,24 +13374,30 @@
      "r2": "470 Ω",
      "R1": 2200,
      "R2": 470,
-     "answer": 2670
+     "answer": 2670,
+     "ans": "2670",
+     "kc": "Use ohms: 2.2 kΩ is 2200 Ω."
     },
     {
      "r1": "1.5 kΩ",
      "r2": "330 Ω",
      "R1": 1500,
      "R2": 330,
-     "answer": 1830
+     "answer": 1830,
+     "ans": "1830",
+     "kc": "Use ohms: 1.5 kΩ is 1500 Ω."
     },
     {
      "r1": "680 Ω",
      "r2": "4.7 kΩ",
      "R1": 680,
      "R2": 4700,
-     "answer": 5380
+     "answer": 5380,
+     "ans": "5380",
+     "kc": "Use ohms: 4.7 kΩ is 4700 Ω."
     }
    ],
-   "feedback": "In series, add the resistances: R = R₁ + R₂. Put both in ohms first (1 kΩ is 1000 Ω).",
+   "feedback": "{kc}\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {ans} Ω",
    "key_terms": [
     "series",
     "total resistance",
@@ -12509,7 +13435,11 @@
      "R1": 2,
      "R2": 4,
      "u": "A",
-     "answer": 2
+     "answer": 2,
+     "Rt": "6",
+     "Ia": "2",
+     "ans": "2",
+     "kc": ""
     },
     {
      "V": 6,
@@ -12518,7 +13448,11 @@
      "R1": 1,
      "R2": 2,
      "u": "A",
-     "answer": 2
+     "answer": 2,
+     "Rt": "3",
+     "Ia": "2",
+     "ans": "2",
+     "kc": ""
     },
     {
      "V": 9,
@@ -12527,10 +13461,14 @@
      "R1": 1,
      "R2": 2,
      "u": "A",
-     "answer": 3
+     "answer": 3,
+     "Rt": "3",
+     "Ia": "3",
+     "ans": "3",
+     "kc": ""
     }
    ],
-   "feedback": "Add the resistances first. Then V = I × R with the total resistance: substitute, and divide the voltage by the total resistance.",
+   "feedback": "Add the resistances first.\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {ans} A",
    "key_terms": [
     "series",
     "total resistance",
@@ -12574,7 +13512,11 @@
      "R1": 10,
      "R2": 20,
      "u": "A",
-     "answer": 0.15
+     "answer": 0.15,
+     "Rt": "30",
+     "Ia": "0.15",
+     "ans": "0.15",
+     "kc": ""
     },
     {
      "V": "6.0",
@@ -12583,7 +13525,11 @@
      "R1": 15,
      "R2": 25,
      "u": "A",
-     "answer": 0.15
+     "answer": 0.15,
+     "Rt": "40",
+     "Ia": "0.15",
+     "ans": "0.15",
+     "kc": ""
     },
     {
      "V": "6.0",
@@ -12592,10 +13538,14 @@
      "R1": 12,
      "R2": "8.0",
      "u": "A",
-     "answer": 0.3
+     "answer": 0.3,
+     "Rt": "20",
+     "Ia": "0.3",
+     "ans": "0.3",
+     "kc": ""
     }
    ],
-   "feedback": "Add the resistances first. Then V = I × R with the total resistance: substitute, and divide the voltage by the total resistance.",
+   "feedback": "Add the resistances first.\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {ans} A",
    "key_terms": [
     "series",
     "total resistance",
@@ -12639,7 +13589,11 @@
      "R1": 1000,
      "R2": 2000,
      "u": "mA",
-     "answer": 3
+     "answer": 3,
+     "Rt": "3000",
+     "Ia": "0.003",
+     "ans": "3",
+     "kc": "Use ohms: 1.0 kΩ is 1000 Ω and 2.0 kΩ is 2000 Ω."
     },
     {
      "V": "6.0",
@@ -12648,7 +13602,11 @@
      "R1": 1500,
      "R2": 2500,
      "u": "mA",
-     "answer": 1.5
+     "answer": 1.5,
+     "Rt": "4000",
+     "Ia": "0.0015",
+     "ans": "1.5",
+     "kc": "Use ohms: 1.5 kΩ is 1500 Ω and 2.5 kΩ is 2500 Ω."
     },
     {
      "V": 12,
@@ -12657,10 +13615,14 @@
      "R1": 2200,
      "R2": 1800,
      "u": "mA",
-     "answer": 3
+     "answer": 3,
+     "Rt": "4000",
+     "Ia": "0.003",
+     "ans": "3",
+     "kc": "Use ohms: 2.2 kΩ is 2200 Ω and 1.8 kΩ is 1800 Ω."
     }
    ],
-   "feedback": "Add the resistances first. Then V = I × R with the total resistance: substitute, and divide the voltage by the total resistance. Volts ÷ kilohms gives milliamps.",
+   "feedback": "{kc}\nAdd the resistances first.\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nThere are 1000 mA in 1 A.\nI = {Ia} × 1000\nI = {ans} mA",
    "key_terms": [
     "series",
     "total resistance",
@@ -12703,7 +13665,11 @@
      "r2": "4 Ω",
      "R1": 2,
      "R2": 4,
-     "answer": 4
+     "answer": 4,
+     "Rt": "6",
+     "Ia": "2",
+     "ans": "4",
+     "kc": ""
     },
     {
      "V": 9,
@@ -12711,7 +13677,11 @@
      "r2": "2 Ω",
      "R1": 1,
      "R2": 2,
-     "answer": 3
+     "answer": 3,
+     "Rt": "3",
+     "Ia": "3",
+     "ans": "3",
+     "kc": ""
     },
     {
      "V": 6,
@@ -12719,10 +13689,14 @@
      "r2": "2 Ω",
      "R1": 4,
      "R2": 2,
-     "answer": 4
+     "answer": 4,
+     "Rt": "6",
+     "Ia": "1",
+     "ans": "4",
+     "kc": ""
     }
    ],
-   "feedback": "Find the current from V = I × R with the total resistance.\nThen find the voltage across A from V = I × R with A's resistance.\nCheck: the two voltages add up to the supply.",
+   "feedback": "Find the current first, using the total resistance.\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nNow use the current with A's resistance.\nV = I × R\nV = {Ia} × {R1}\nV = {ans} V\nCheck: the voltages across A and B add up to the supply.",
    "key_terms": [
     "series",
     "voltage",
@@ -12761,7 +13735,11 @@
      "r2": "68 Ω",
      "R1": 22,
      "R2": 68,
-     "answer": 2.2
+     "answer": 2.2,
+     "Rt": "90",
+     "Ia": "0.1",
+     "ans": "2.2",
+     "kc": ""
     },
     {
      "V": "6.0",
@@ -12769,7 +13747,11 @@
      "r2": "15 Ω",
      "R1": 10,
      "R2": 15,
-     "answer": 2.4
+     "answer": 2.4,
+     "Rt": "25",
+     "Ia": "0.24",
+     "ans": "2.4",
+     "kc": ""
     },
     {
      "V": "4.5",
@@ -12777,10 +13759,14 @@
      "r2": "12 Ω",
      "R1": 33,
      "R2": 12,
-     "answer": 3.3
+     "answer": 3.3,
+     "Rt": "45",
+     "Ia": "0.1",
+     "ans": "3.3",
+     "kc": ""
     }
    ],
-   "feedback": "Find the current from V = I × R with the total resistance.\nThen find the voltage across A from V = I × R with A's resistance.\nCheck: the two voltages add up to the supply.",
+   "feedback": "Find the current first, using the total resistance.\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nNow use the current with A's resistance.\nV = I × R\nV = {Ia} × {R1}\nV = {ans} V\nCheck: the voltages across A and B add up to the supply.",
    "key_terms": [
     "series",
     "voltage",
@@ -12819,7 +13805,11 @@
      "r2": "1.2 kΩ",
      "R1": 1800,
      "R2": 1200,
-     "answer": 7.2
+     "answer": 7.2,
+     "Rt": "3000",
+     "Ia": "0.004",
+     "ans": "7.2",
+     "kc": "Use ohms: 1.8 kΩ is 1800 Ω and 1.2 kΩ is 1200 Ω."
     },
     {
      "V": "9.0",
@@ -12827,7 +13817,11 @@
      "r2": "3.3 kΩ",
      "R1": 2200,
      "R2": 3300,
-     "answer": 3.6
+     "answer": 3.6,
+     "Rt": "5500",
+     "Ia": "0.001636",
+     "ans": "3.6",
+     "kc": "Use ohms: 2.2 kΩ is 2200 Ω and 3.3 kΩ is 3300 Ω."
     },
     {
      "V": "6.0",
@@ -12835,10 +13829,14 @@
      "r2": "1.8 kΩ",
      "R1": 1200,
      "R2": 1800,
-     "answer": 2.4
+     "answer": 2.4,
+     "Rt": "3000",
+     "Ia": "0.002",
+     "ans": "2.4",
+     "kc": "Use ohms: 1.2 kΩ is 1200 Ω and 1.8 kΩ is 1800 Ω."
     }
    ],
-   "feedback": "Find the current from V = I × R with the total resistance.\nThen find the voltage across A from V = I × R with A's resistance.\nCheck: the two voltages add up to the supply.",
+   "feedback": "{kc}\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nNow use the current with A's resistance.\nV = I × R\nV = {Ia} × {R1}\nV = {ans} V\nCheck: the voltages across A and B add up to the supply.",
    "key_terms": [
     "series",
     "voltage",
@@ -12874,45 +13872,53 @@
     {
      "V": "6.0",
      "VL": "3.6",
-     "answer": 2.4
+     "answer": 2.4,
+     "ans": "2.4"
     },
     {
      "V": 12,
      "VL": "7.5",
-     "answer": 4.5
+     "answer": 4.5,
+     "ans": "4.5"
     },
     {
      "V": "9.0",
      "VL": "2.4",
-     "answer": 6.6
+     "answer": 6.6,
+     "ans": "6.6"
     },
     {
      "V": "4.5",
      "VL": "1.8",
-     "answer": 2.7
+     "answer": 2.7,
+     "ans": "2.7"
     },
     {
      "V": "3.0",
      "VL": "0.7",
-     "answer": 2.3
+     "answer": 2.3,
+     "ans": "2.3"
     },
     {
      "V": "6.0",
      "VL": "2.2",
-     "answer": 3.8
+     "answer": 3.8,
+     "ans": "3.8"
     },
     {
      "V": "9.0",
      "VL": "6.3",
-     "answer": 2.7
+     "answer": 2.7,
+     "ans": "2.7"
     },
     {
      "V": 12,
      "VL": "4.6",
-     "answer": 7.4
+     "answer": 7.4,
+     "ans": "7.4"
     }
    ],
-   "feedback": "In series the voltages across the components add up to the supply voltage, so subtract.",
+   "feedback": "In series the voltages across the components add up to the supply voltage.\n{V} = {VL} + V\nV = {V} − {VL}\nV = {ans} V",
    "key_terms": [
     "series",
     "voltage"
@@ -12950,7 +13956,9 @@
      "I": 2,
      "u": "A",
      "Ia": 2,
-     "answer": 4
+     "answer": 4,
+     "Rt": "6",
+     "ans": "4"
     },
     {
      "V": 9,
@@ -12958,7 +13966,9 @@
      "I": 1,
      "u": "A",
      "Ia": 1,
-     "answer": 8
+     "answer": 8,
+     "Rt": "9",
+     "ans": "8"
     },
     {
      "V": 6,
@@ -12966,10 +13976,12 @@
      "I": 1,
      "u": "A",
      "Ia": 1,
-     "answer": 4
+     "answer": 4,
+     "Rt": "6",
+     "ans": "4"
     }
    ],
-   "feedback": "Use V = I × R with the supply voltage and the current in amps: substitute, then divide to find the total resistance.\nThen subtract the known resistor: R_X = R_total − R₁.",
+   "feedback": "Find the total resistance first.\nV = I × R\n{V} = {Ia} × R\nR = {V} ÷ {Ia}\nR = {Rt} Ω\nThat is the total resistance. Take away the known resistor.\nR = R₁ + Rₓ\n{Rt} = {R1} + Rₓ\nRₓ = {Rt} − {R1}\nRₓ = {ans} Ω",
    "key_terms": [
     "series",
     "total resistance",
@@ -13007,7 +14019,9 @@
      "I": "0.25",
      "u": "A",
      "Ia": "0.25",
-     "answer": 14
+     "answer": 14,
+     "Rt": "24",
+     "ans": "14"
     },
     {
      "V": "4.5",
@@ -13015,7 +14029,9 @@
      "I": "0.15",
      "u": "A",
      "Ia": "0.15",
-     "answer": 10
+     "answer": 10,
+     "Rt": "30",
+     "ans": "10"
     },
     {
      "V": "9.0",
@@ -13023,10 +14039,12 @@
      "I": "0.20",
      "u": "A",
      "Ia": "0.20",
-     "answer": 30
+     "answer": 30,
+     "Rt": "45",
+     "ans": "30"
     }
    ],
-   "feedback": "Use V = I × R with the supply voltage and the current in amps: substitute, then divide to find the total resistance.\nThen subtract the known resistor: R_X = R_total − R₁.",
+   "feedback": "Find the total resistance first.\nV = I × R\n{V} = {Ia} × R\nR = {V} ÷ {Ia}\nR = {Rt} Ω\nThat is the total resistance. Take away the known resistor.\nR = R₁ + Rₓ\n{Rt} = {R1} + Rₓ\nRₓ = {Rt} − {R1}\nRₓ = {ans} Ω",
    "key_terms": [
     "series",
     "total resistance",
@@ -13064,7 +14082,9 @@
      "I": 12,
      "u": "mA",
      "Ia": "0.012",
-     "answer": 530
+     "answer": 530,
+     "Rt": "750",
+     "ans": "530"
     },
     {
      "V": "6.0",
@@ -13072,7 +14092,9 @@
      "I": 40,
      "u": "mA",
      "Ia": "0.040",
-     "answer": 50
+     "answer": 50,
+     "Rt": "150",
+     "ans": "50"
     },
     {
      "V": 12,
@@ -13080,10 +14102,12 @@
      "I": 15,
      "u": "mA",
      "Ia": "0.015",
-     "answer": 330
+     "answer": 330,
+     "Rt": "800",
+     "ans": "330"
     }
    ],
-   "feedback": "Use V = I × R with the supply voltage and the current in amps: substitute, then divide to find the total resistance.\nThen subtract the known resistor: R_X = R_total − R₁.",
+   "feedback": "Change mA to A first.\nI = {I} ÷ 1000\nI = {Ia} A\nV = I × R\n{V} = {Ia} × R\nR = {V} ÷ {Ia}\nR = {Rt} Ω\nThat is the total resistance. Take away the known resistor.\nR = R₁ + Rₓ\n{Rt} = {R1} + Rₓ\nRₓ = {Rt} − {R1}\nRₓ = {ans} Ω",
    "key_terms": [
     "series",
     "total resistance",
@@ -13120,59 +14144,83 @@
      "R": 220,
      "I": 15,
      "Ia": 0.015,
-     "answer": 2.7
+     "answer": 2.7,
+     "Iw": "0.015",
+     "VR": "3.3",
+     "ans": "2.7"
     },
     {
      "V": "9.0",
      "R": 150,
      "I": 40,
      "Ia": 0.04,
-     "answer": 3
+     "answer": 3,
+     "Iw": "0.04",
+     "VR": "6",
+     "ans": "3"
     },
     {
      "V": "3.0",
      "R": 20,
      "I": 40,
      "Ia": 0.04,
-     "answer": 2.2
+     "answer": 2.2,
+     "Iw": "0.04",
+     "VR": "0.8",
+     "ans": "2.2"
     },
     {
      "V": "4.5",
      "R": 100,
      "I": 25,
      "Ia": 0.025,
-     "answer": 2
+     "answer": 2,
+     "Iw": "0.025",
+     "VR": "2.5",
+     "ans": "2"
     },
     {
      "V": 12,
      "R": 330,
      "I": 20,
      "Ia": 0.02,
-     "answer": 5.4
+     "answer": 5.4,
+     "Iw": "0.02",
+     "VR": "6.6",
+     "ans": "5.4"
     },
     {
      "V": "5.0",
      "R": 68,
      "I": 50,
      "Ia": 0.05,
-     "answer": 1.6
+     "answer": 1.6,
+     "Iw": "0.05",
+     "VR": "3.4",
+     "ans": "1.6"
     },
     {
      "V": "6.0",
      "R": 120,
      "I": 35,
      "Ia": 0.035,
-     "answer": 1.8
+     "answer": 1.8,
+     "Iw": "0.035",
+     "VR": "4.2",
+     "ans": "1.8"
     },
     {
      "V": "9.0",
      "R": 270,
      "I": 20,
      "Ia": 0.02,
-     "answer": 3.6
+     "answer": 3.6,
+     "Iw": "0.02",
+     "VR": "5.4",
+     "ans": "3.6"
     }
    ],
-   "feedback": "Voltage across the resistor = I × R (current in amps).\nThe LDR has the rest of the supply voltage: V_LDR = V − V_resistor.\nDon't use V = I × R for the LDR without its resistance.",
+   "feedback": "Change mA to A first: {I} mA is {Iw} A.\nFind the voltage across the resistor.\nV = I × R\nV = {Iw} × {R}\nV = {VR} V\nThe LDR has the rest of the supply voltage.\nV = {V} − {VR}\nV = {ans} V\nDon't use V = I × R for the LDR: you don't know its resistance.",
    "key_terms": [
     "series",
     "voltage",
@@ -14083,25 +15131,29 @@
     {
      "I": 5,
      "I1": 2,
-     "answer": 3
+     "answer": 3,
+     "ans": "3"
     },
     {
      "I": 6,
      "I1": 4,
-     "answer": 2
+     "answer": 2,
+     "ans": "2"
     },
     {
      "I": 8,
      "I1": 3,
-     "answer": 5
+     "answer": 5,
+     "ans": "5"
     },
     {
      "I": 10,
      "I1": 7,
-     "answer": 3
+     "answer": 3,
+     "ans": "3"
     }
    ],
-   "feedback": "Current is conserved at a junction: current in = total current out.\nSo the other branch carries the rest: supply current − known branch current.",
+   "feedback": "Current is conserved at a junction: current in = total current out.\n{I} = {I1} + other branch\nOther branch = {I} − {I1}\nOther branch = {ans} A",
    "key_terms": [
     "junction",
     "current"
@@ -14133,25 +15185,29 @@
     {
      "I": "0.8",
      "I1": "0.3",
-     "answer": 0.5
+     "answer": 0.5,
+     "ans": "0.5"
     },
     {
      "I": "1.5",
      "I1": "0.6",
-     "answer": 0.9
+     "answer": 0.9,
+     "ans": "0.9"
     },
     {
      "I": "2.4",
      "I1": "0.9",
-     "answer": 1.5
+     "answer": 1.5,
+     "ans": "1.5"
     },
     {
      "I": "0.65",
      "I1": "0.25",
-     "answer": 0.4
+     "answer": 0.4,
+     "ans": "0.4"
     }
    ],
-   "feedback": "Current is conserved at a junction: current in = total current out.\nSo the other branch carries the rest: supply current − known branch current.",
+   "feedback": "Current is conserved at a junction: current in = total current out.\n{I} = {I1} + other branch\nOther branch = {I} − {I1}\nOther branch = {ans} A",
    "key_terms": [
     "junction",
     "current"
@@ -14183,25 +15239,33 @@
     {
      "I": "0.5",
      "I1": 200,
-     "answer": 300
+     "Im": "500",
+     "answer": 300,
+     "ans": "300"
     },
     {
      "I": "1.2",
      "I1": 450,
-     "answer": 750
+     "Im": "1200",
+     "answer": 750,
+     "ans": "750"
     },
     {
      "I": "0.25",
      "I1": 80,
-     "answer": 170
+     "Im": "250",
+     "answer": 170,
+     "ans": "170"
     },
     {
      "I": "2.0",
      "I1": 650,
-     "answer": 1350
+     "Im": "2000",
+     "answer": 1350,
+     "ans": "1350"
     }
    ],
-   "feedback": "Current is conserved at a junction: current in = total current out.\nSo the other branch carries the rest: supply current − known branch current. Change A to mA first: 1 A = 1000 mA.",
+   "feedback": "Current is conserved at a junction: current in = total current out.\nChange A to mA first: {I} A is {Im} mA.\n{Im} = {I1} + other branch\nOther branch = {Im} − {I1}\nOther branch = {ans} mA",
    "key_terms": [
     "junction",
     "current",
@@ -14236,40 +15300,46 @@
      "a": "0.2",
      "b": "0.3",
      "c": "0.5",
-     "answer": 1
+     "answer": 1,
+     "ans": "1"
     },
     {
      "a": "0.15",
      "b": "0.25",
      "c": "0.4",
-     "answer": 0.8
+     "answer": 0.8,
+     "ans": "0.8"
     },
     {
      "a": "1.2",
      "b": "0.8",
      "c": "0.5",
-     "answer": 2.5
+     "answer": 2.5,
+     "ans": "2.5"
     },
     {
      "a": "0.6",
      "b": "0.6",
      "c": "0.3",
-     "answer": 1.5
+     "answer": 1.5,
+     "ans": "1.5"
     },
     {
      "a": "2",
      "b": "1.5",
      "c": "0.5",
-     "answer": 4
+     "answer": 4,
+     "ans": "4"
     },
     {
      "a": "0.35",
      "b": "0.2",
      "c": "0.25",
-     "answer": 0.8
+     "answer": 0.8,
+     "ans": "0.8"
     }
    ],
-   "feedback": "The branch currents join up again on the way back to the battery, so the battery current is the sum of the branch currents.",
+   "feedback": "The branch currents join up again on the way back to the battery, so the battery current is the sum of the branch currents.\nI = {a} + {b} + {c}\nI = {ans} A",
    "key_terms": [
     "junction",
     "parallel",
@@ -14301,35 +15371,41 @@
     {
      "n": 2,
      "I": "8",
-     "answer": 4
+     "answer": 4,
+     "ans": "4"
     },
     {
      "n": 4,
      "I": "10",
-     "answer": 2.5
+     "answer": 2.5,
+     "ans": "2.5"
     },
     {
      "n": 5,
      "I": "12",
-     "answer": 2.4
+     "answer": 2.4,
+     "ans": "2.4"
     },
     {
      "n": 3,
      "I": "7.5",
-     "answer": 2.5
+     "answer": 2.5,
+     "ans": "2.5"
     },
     {
      "n": 6,
      "I": "13.2",
-     "answer": 2.2
+     "answer": 2.2,
+     "ans": "2.2"
     },
     {
      "n": 4,
      "I": "9",
-     "answer": 2.25
+     "answer": 2.25,
+     "ans": "2.25"
     }
    ],
-   "feedback": "The supply current splits at the junctions. Identical branches carry equal currents, and together they add up to the supply current, so each carries supply current ÷ number of wires.",
+   "feedback": "The supply current splits at the junctions. Identical branches carry equal currents, and together they add up to the supply current.\nI = {I} ÷ {n}\nI = {ans} A",
    "key_terms": [
     "junction",
     "parallel",
@@ -14599,40 +15675,58 @@
      "V": 6,
      "R1": 3,
      "R2": 6,
-     "answer": 3
+     "answer": 3,
+     "Ia": "2",
+     "Ib": "1",
+     "ans": "3"
     },
     {
      "V": 12,
      "R1": 4,
      "R2": 6,
-     "answer": 5
+     "answer": 5,
+     "Ia": "3",
+     "Ib": "2",
+     "ans": "5"
     },
     {
      "V": 9,
      "R1": 3,
      "R2": 9,
-     "answer": 4
+     "answer": 4,
+     "Ia": "3",
+     "Ib": "1",
+     "ans": "4"
     },
     {
      "V": 230,
      "R1": 115,
      "R2": 46,
-     "answer": 7
+     "answer": 7,
+     "Ia": "2",
+     "Ib": "5",
+     "ans": "7"
     },
     {
      "V": 12,
      "R1": 24,
      "R2": 8,
-     "answer": 2
+     "answer": 2,
+     "Ia": "0.5",
+     "Ib": "1.5",
+     "ans": "2"
     },
     {
      "V": 6,
      "R1": 12,
      "R2": 4,
-     "answer": 2
+     "answer": 2,
+     "Ia": "0.5",
+     "Ib": "1.5",
+     "ans": "2"
     }
    ],
-   "feedback": "Each resistor has the full battery voltage across it, so find each branch current from V = I × R: substitute the voltage and that resistance, then divide. The battery current is the sum of the two branch currents.",
+   "feedback": "Each resistor has the full battery voltage across it.\nCurrent in the {R1} Ω resistor:\nV = I × R\n{V} = I × {R1}\nI = {V} ÷ {R1}\nI = {Ia} A\nCurrent in the {R2} Ω resistor:\nV = I × R\n{V} = I × {R2}\nI = {V} ÷ {R2}\nI = {Ib} A\nThe battery current is the sum of the two branch currents.\nI = {Ia} + {Ib}\nI = {ans} A",
    "key_terms": [
     "parallel",
     "junction",
@@ -14848,28 +15942,32 @@
      "V": 12,
      "R1": 6,
      "R2": 4,
-     "answer": 3
+     "answer": 3,
+     "ans": "3"
     },
     {
      "V": 6,
      "R1": 2,
      "R2": 3,
-     "answer": 2
+     "answer": 2,
+     "ans": "2"
     },
     {
      "V": 24,
      "R1": 8,
      "R2": 12,
-     "answer": 2
+     "answer": 2,
+     "ans": "2"
     },
     {
      "V": 10,
      "R1": 5,
      "R2": 2,
-     "answer": 5
+     "answer": 5,
+     "ans": "5"
     }
    ],
-   "feedback": "Each branch has the full battery voltage across it. Use V = I × R with that branch's resistance: substitute, then divide the voltage by the resistance. The other branch makes no difference.",
+   "feedback": "Each branch has the full battery voltage across it, so the other branch makes no difference.\nV = I × R\n{V} = I × {R2}\nI = {V} ÷ {R2}\nI = {ans} A",
    "key_terms": [
     "parallel",
     "voltage"
@@ -14903,28 +16001,32 @@
      "V": 9,
      "R1": 6,
      "R2": 20,
-     "answer": 0.45
+     "answer": 0.45,
+     "ans": "0.45"
     },
     {
      "V": "4.5",
      "R1": 10,
      "R2": 15,
-     "answer": 0.3
+     "answer": 0.3,
+     "ans": "0.3"
     },
     {
      "V": 12,
      "R1": 30,
      "R2": 8,
-     "answer": 1.5
+     "answer": 1.5,
+     "ans": "1.5"
     },
     {
      "V": "1.5",
      "R1": 4,
      "R2": 5,
-     "answer": 0.3
+     "answer": 0.3,
+     "ans": "0.3"
     }
    ],
-   "feedback": "Each branch has the full battery voltage across it. Use V = I × R with that branch's resistance: substitute, then divide the voltage by the resistance. The other branch makes no difference.",
+   "feedback": "Each branch has the full battery voltage across it, so the other branch makes no difference.\nV = I × R\n{V} = I × {R2}\nI = {V} ÷ {R2}\nI = {ans} A",
    "key_terms": [
     "parallel",
     "voltage"
@@ -14958,28 +16060,40 @@
      "V": 6,
      "R1": 2,
      "R2": "1.5",
-     "answer": 4
+     "answer": 4,
+     "Ro": "1500",
+     "Ia": "0.004",
+     "ans": "4"
     },
     {
      "V": 9,
      "R1": "4.5",
      "R2": 3,
-     "answer": 3
+     "answer": 3,
+     "Ro": "3000",
+     "Ia": "0.003",
+     "ans": "3"
     },
     {
      "V": 12,
      "R1": "2.4",
      "R2": 6,
-     "answer": 2
+     "answer": 2,
+     "Ro": "6000",
+     "Ia": "0.002",
+     "ans": "2"
     },
     {
      "V": 5,
      "R1": 1,
      "R2": "2.5",
-     "answer": 2
+     "answer": 2,
+     "Ro": "2500",
+     "Ia": "0.002",
+     "ans": "2"
     }
    ],
-   "feedback": "Each branch has the full battery voltage across it. Use V = I × R with that branch's resistance: substitute, then divide the voltage by the resistance. The other branch makes no difference. Volts ÷ kilohms gives milliamps (1 kΩ is 1000 Ω).",
+   "feedback": "Each branch has the full battery voltage across it, so the other branch makes no difference.\nChange kΩ to Ω first: {R2} kΩ is {Ro} Ω.\nV = I × R\n{V} = I × {Ro}\nI = {V} ÷ {Ro}\nI = {Ia} A\nThere are 1000 mA in 1 A.\nI = {Ia} × 1000\nI = {ans} mA",
    "key_terms": [
     "parallel",
     "voltage",
@@ -15504,6 +16618,7 @@
     "quarter",
     "third"
    ],
+   "model": "They are the same",
    "use": [
     "check",
     "fix"
@@ -16165,34 +17280,39 @@
      "dev": "car headlamp",
      "I": 5,
      "V": 12,
-     "answer": 60
+     "answer": 60,
+     "ans": "60"
     },
     {
      "dev": "electric heater",
      "I": 8,
      "V": 230,
-     "answer": 1840
+     "answer": 1840,
+     "ans": "1840"
     },
     {
      "dev": "kettle",
      "I": 10,
      "V": 230,
-     "answer": 2300
+     "answer": 2300,
+     "ans": "2300"
     },
     {
      "dev": "laptop",
      "I": 3,
      "V": 19,
-     "answer": 57
+     "answer": 57,
+     "ans": "57"
     },
     {
      "dev": "food mixer",
      "I": 2,
      "V": 230,
-     "answer": 460
+     "answer": 460,
+     "ans": "460"
     }
    ],
-   "feedback": "Power = current × voltage: P in W, I in A, V in V.",
+   "feedback": "P = I × V\nP = {I} × {V}\nP = {ans} W",
    "key_terms": [
     "power",
     "current",
@@ -16227,34 +17347,49 @@
      "P": 2300,
      "dev": "kettle",
      "V": 230,
-     "answer": 10
+     "Pn": 2300,
+     "Vn": 230,
+     "answer": 10,
+     "ans": "10"
     },
     {
      "P": 460,
      "dev": "food mixer",
      "V": 230,
-     "answer": 2
+     "Pn": 460,
+     "Vn": 230,
+     "answer": 2,
+     "ans": "2"
     },
     {
      "P": 1150,
      "dev": "toaster",
      "V": 230,
-     "answer": 5
+     "Pn": 1150,
+     "Vn": 230,
+     "answer": 5,
+     "ans": "5"
     },
     {
      "P": 115,
      "dev": "television",
      "V": 230,
-     "answer": 0.5
+     "Pn": 115,
+     "Vn": 230,
+     "answer": 0.5,
+     "ans": "0.5"
     },
     {
      "P": 60,
      "dev": "lamp",
      "V": 230,
-     "answer": 0.26087
+     "Pn": 60,
+     "Vn": 230,
+     "answer": 0.26087,
+     "ans": "0.26"
     }
    ],
-   "feedback": "Power = current × voltage: P in W, I in A, V in V. Substitute, then divide the power by the voltage.",
+   "feedback": "P = I × V\n{P} = I × {V}\nI = {Pn} ÷ {Vn}\nI = {ans} A",
    "key_terms": [
     "power",
     "current",
@@ -16287,30 +17422,40 @@
     {
      "kW": "2.2",
      "dev": "kettle",
-     "answer": 9.565217
+     "Pw": "2200",
+     "answer": 9.565217,
+     "ans": "9.6"
     },
     {
      "kW": "2.0",
      "dev": "fan heater",
-     "answer": 8.695652
+     "Pw": "2000",
+     "answer": 8.695652,
+     "ans": "8.7"
     },
     {
      "kW": "1.5",
      "dev": "hairdryer",
-     "answer": 6.521739
+     "Pw": "1500",
+     "answer": 6.521739,
+     "ans": "6.5"
     },
     {
      "kW": "0.9",
      "dev": "vacuum cleaner",
-     "answer": 3.913043
+     "Pw": "900",
+     "answer": 3.913043,
+     "ans": "3.9"
     },
     {
      "kW": "9.0",
      "dev": "electric shower",
-     "answer": 39.130435
+     "Pw": "9000",
+     "answer": 39.130435,
+     "ans": "39"
     }
    ],
-   "feedback": "Power = current × voltage: P in W, I in A, V in V. Substitute, then divide the power by the voltage, with the power in watts (1 kW is 1000 W).",
+   "feedback": "Change kW to W first.\nP = {kW} × 1000\nP = {Pw} W\nP = I × V\n{Pw} = I × 230\nI = {Pw} ÷ 230\nI = {ans} A",
    "key_terms": [
     "power",
     "current",
@@ -16349,35 +17494,47 @@
     {
      "mA": 20,
      "P": "0.06",
-     "answer": 3
+     "Ia": "0.02",
+     "answer": 3,
+     "ans": "3"
     },
     {
      "mA": 250,
      "P": "1.5",
-     "answer": 6
+     "Ia": "0.25",
+     "answer": 6,
+     "ans": "6"
     },
     {
      "mA": 200,
      "P": "2.4",
-     "answer": 12
+     "Ia": "0.2",
+     "answer": 12,
+     "ans": "12"
     },
     {
      "mA": 300,
      "P": "1.35",
-     "answer": 4.5
+     "Ia": "0.3",
+     "answer": 4.5,
+     "ans": "4.5"
     },
     {
      "mA": 500,
      "P": "1.2",
-     "answer": 2.4
+     "Ia": "0.5",
+     "answer": 2.4,
+     "ans": "2.4"
     },
     {
      "mA": 150,
      "P": "0.45",
-     "answer": 3
+     "Ia": "0.15",
+     "answer": 3,
+     "ans": "3"
     }
    ],
-   "feedback": "Power = current × voltage: P in W, I in A, V in V. Substitute, then divide the power by the current, with the current in amps (1 mA is 0.001 A).",
+   "feedback": "Change mA to A first.\nI = {mA} ÷ 1000\nI = {Ia} A\nP = I × V\n{P} = {Ia} × V\nV = {P} ÷ {Ia}\nV = {ans} V",
    "key_terms": [
     "power",
     "voltage",
@@ -16651,30 +17808,42 @@
    "variants": [
     {
      "I": "8.7",
-     "answer": 2.001
+     "Pw": "2001",
+     "answer": 2.001,
+     "ans": "2.001"
     },
     {
      "I": "10",
-     "answer": 2.3
+     "Pw": "2300",
+     "answer": 2.3,
+     "ans": "2.3"
     },
     {
      "I": "6.5",
-     "answer": 1.495
+     "Pw": "1495",
+     "answer": 1.495,
+     "ans": "1.495"
     },
     {
      "I": "4",
-     "answer": 0.92
+     "Pw": "920",
+     "answer": 0.92,
+     "ans": "0.92"
     },
     {
      "I": "13",
-     "answer": 2.99
+     "Pw": "2990",
+     "answer": 2.99,
+     "ans": "2.99"
     },
     {
      "I": "12",
-     "answer": 2.76
+     "Pw": "2760",
+     "answer": 2.76,
+     "ans": "2.76"
     }
    ],
-   "feedback": "Power = current × voltage: P in W, I in A, V in V. Then divide by 1000 to change W to kW.",
+   "feedback": "P = I × V\nP = {I} × 230\nP = {Pw} W\nThere are 1000 W in 1 kW.\nP = {Pw} ÷ 1000\nP = {ans} kW",
    "key_terms": [
     "power",
     "kilowatt"
@@ -16871,35 +18040,53 @@
     {
      "a": 2.07,
      "b": 0.92,
-     "answer": 13
+     "Pk": "2.99",
+     "Pw": "2990",
+     "answer": 13,
+     "ans": "13"
     },
     {
      "a": 2.07,
      "b": 0.69,
-     "answer": 12
+     "Pk": "2.76",
+     "Pw": "2760",
+     "answer": 12,
+     "ans": "12"
     },
     {
      "a": 1.15,
      "b": 0.69,
-     "answer": 8
+     "Pk": "1.84",
+     "Pw": "1840",
+     "answer": 8,
+     "ans": "8"
     },
     {
      "a": 1.61,
      "b": 0.92,
-     "answer": 11
+     "Pk": "2.53",
+     "Pw": "2530",
+     "answer": 11,
+     "ans": "11"
     },
     {
      "a": 1.84,
      "b": 0.46,
-     "answer": 10
+     "Pk": "2.3",
+     "Pw": "2300",
+     "answer": 10,
+     "ans": "10"
     },
     {
      "a": 1.38,
      "b": 1.38,
-     "answer": 12
+     "Pk": "2.76",
+     "Pw": "2760",
+     "answer": 12,
+     "ans": "12"
     }
    ],
-   "feedback": "Both appliances take current through the lead, so add their powers (or their currents). P = I × V, so divide the total power, in watts (1 kW is 1000 W), by the voltage. If the total is above the lead's current rating, for example 14 A on a 13 A lead, the lead is overloaded and the two must not be used together on it.",
+   "feedback": "Both appliances take current through the lead, so add their powers and change kW to W.\nP = {a} + {b}\nP = {Pk} kW\n= {Pw} W\nP = I × V\n{Pw} = I × 230\nI = {Pw} ÷ 230\nI = {ans} A\nIf the total is above the lead's current rating, for example 14 A on a 13 A lead, the lead is overloaded and the two must not be used together on it.",
    "key_terms": [
     "power",
     "current",
@@ -17140,38 +18327,43 @@
      "I": 2,
      "V": 12,
      "t": 30,
-     "answer": 720
+     "answer": 720,
+     "ans": "720"
     },
     {
      "dev": "motor",
      "I": 3,
      "V": 6,
      "t": 50,
-     "answer": 900
+     "answer": 900,
+     "ans": "900"
     },
     {
      "dev": "headlamp",
      "I": 5,
      "V": 12,
      "t": 60,
-     "answer": 3600
+     "answer": 3600,
+     "ans": "3600"
     },
     {
      "dev": "kettle",
      "I": 10,
      "V": 230,
      "t": 20,
-     "answer": 46000
+     "answer": 46000,
+     "ans": "46 000"
     },
     {
      "dev": "bike light",
      "I": 2,
      "V": 6,
      "t": 45,
-     "answer": 540
+     "answer": 540,
+     "ans": "540"
     }
    ],
-   "feedback": "Energy transferred = current × voltage × time: E in J, I in A, V in V, t in s.",
+   "feedback": "E = I × V × t\nE = {I} × {V} × {t}\nE = {ans} J",
    "key_terms": [
     "energy",
     "current",
@@ -17208,38 +18400,48 @@
      "I": "10",
      "V": 230,
      "m": 3,
-     "answer": 414000
+     "ts": "180",
+     "answer": 414000,
+     "ans": "414 000"
     },
     {
      "dev": "toaster",
      "I": "4",
      "V": 230,
      "m": 3,
-     "answer": 165600
+     "ts": "180",
+     "answer": 165600,
+     "ans": "165 600"
     },
     {
      "dev": "television",
      "I": "0.25",
      "V": 230,
      "m": 10,
-     "answer": 34500
+     "ts": "600",
+     "answer": 34500,
+     "ans": "34 500"
     },
     {
      "dev": "car heater",
      "I": "2",
      "V": 12,
      "m": 5,
-     "answer": 7200
+     "ts": "300",
+     "answer": 7200,
+     "ans": "7200"
     },
     {
      "dev": "hair dryer",
      "I": "6",
      "V": 230,
      "m": 4,
-     "answer": 331200
+     "ts": "240",
+     "answer": 331200,
+     "ans": "331 200"
     }
    ],
-   "feedback": "Energy transferred = current × voltage × time: E in J, I in A, V in V, t in s. Change minutes to seconds first: × 60.",
+   "feedback": "Change minutes to seconds first.\nt = {m} × 60\nt = {ts} s\nE = I × V × t\nE = {I} × {V} × {ts}\nE = {ans} J",
    "key_terms": [
     "energy",
     "time"
@@ -17274,38 +18476,48 @@
      "EkJ": 69,
      "I": "1.5",
      "V": 230,
-     "answer": 200
+     "EJ": "69 000",
+     "answer": 200,
+     "ans": "200"
     },
     {
      "dev": "motor",
      "EkJ": 36,
      "I": "5",
      "V": 12,
-     "answer": 600
+     "EJ": "36 000",
+     "answer": 600,
+     "ans": "600"
     },
     {
      "dev": "heater",
      "EkJ": 920,
      "I": "8",
      "V": 230,
-     "answer": 500
+     "EJ": "920 000",
+     "answer": 500,
+     "ans": "500"
     },
     {
      "dev": "motor",
      "EkJ": 27,
      "I": "2",
      "V": 9,
-     "answer": 1500
+     "EJ": "27 000",
+     "answer": 1500,
+     "ans": "1500"
     },
     {
      "dev": "kettle",
      "EkJ": 414,
      "I": "10",
      "V": 230,
-     "answer": 180
+     "EJ": "414 000",
+     "answer": 180,
+     "ans": "180"
     }
    ],
-   "feedback": "Energy transferred = current × voltage × time: E in J, I in A, V in V, t in s. Substitute, then divide the energy by current × voltage, with energy in J (1 kJ is 1000 J).",
+   "feedback": "Change kJ to J first.\nE = {EkJ} × 1000\nE = {EJ} J\nE = I × V × t\n{EJ} = {I} × {V} × t\nt = {EJ} ÷ ({I} × {V})\nt = {ans} s",
    "key_terms": [
     "energy",
     "time",
@@ -17342,38 +18554,48 @@
      "E": 331200,
      "Es": "331 200",
      "m": 3,
-     "answer": 8
+     "ts": "180",
+     "answer": 8,
+     "ans": "8"
     },
     {
      "V": 230,
      "E": 414000,
      "Es": "414 000",
      "m": "2.5",
-     "answer": 12
+     "ts": "150",
+     "answer": 12,
+     "ans": "12"
     },
     {
      "V": 230,
      "E": 524400,
      "Es": "524 400",
      "m": 4,
-     "answer": 9.5
+     "ts": "240",
+     "answer": 9.5,
+     "ans": "9.5"
     },
     {
      "V": 230,
      "E": 227700,
      "Es": "227 700",
      "m": "1.5",
-     "answer": 11
+     "ts": "90",
+     "answer": 11,
+     "ans": "11"
     },
     {
      "V": 230,
      "E": 496800,
      "Es": "496 800",
      "m": 6,
-     "answer": 6
+     "ts": "360",
+     "answer": 6,
+     "ans": "6"
     }
    ],
-   "feedback": "Energy transferred = current × voltage × time: E in J, I in A, V in V, t in s. Substitute, then divide the energy by voltage × time, with time in seconds.",
+   "feedback": "Change minutes to seconds first.\nt = {m} × 60\nt = {ts} s\nE = I × V × t\n{Es} = I × 230 × {ts}\nI = {Es} ÷ (230 × {ts})\nI = {ans} A",
    "key_terms": [
     "energy",
     "current",
@@ -17407,34 +18629,49 @@
      "n": 4,
      "I": "0.25",
      "h": 2,
-     "answer": 1656000
+     "It": "1",
+     "ts": "7200",
+     "answer": 1656000,
+     "ans": "1 656 000"
     },
     {
      "n": 6,
      "I": "0.05",
      "h": 3,
-     "answer": 745200
+     "It": "0.3",
+     "ts": "10 800",
+     "answer": 745200,
+     "ans": "745 200"
     },
     {
      "n": 3,
      "I": "0.4",
      "h": "1.5",
-     "answer": 1490400
+     "It": "1.2",
+     "ts": "5400",
+     "answer": 1490400,
+     "ans": "1 490 400"
     },
     {
      "n": 5,
      "I": "0.2",
      "h": 4,
-     "answer": 3312000
+     "It": "1",
+     "ts": "14 400",
+     "answer": 3312000,
+     "ans": "3 312 000"
     },
     {
      "n": 8,
      "I": "0.04",
      "h": 6,
-     "answer": 1589760
+     "It": "0.32",
+     "ts": "21 600",
+     "answer": 1589760,
+     "ans": "1 589 760"
     }
    ],
-   "feedback": "Energy transferred = current × voltage × time: E in J, I in A, V in V, t in s. Add the lamp currents (they are in parallel), and change hours to seconds: × 3600.",
+   "feedback": "The lamps are in parallel, so add their currents.\nI = {n} × {I}\nI = {It} A\nChange hours to seconds.\nt = {h} × 3600\nt = {ts} s\nE = I × V × t\nE = {It} × 230 × {ts}\nE = {ans} J",
    "key_terms": [
     "energy",
     "parallel",
@@ -17663,45 +18900,63 @@
      "cv": 1.5,
      "I": 0.3,
      "m": 10,
-     "answer": 810
+     "Vt": "4.5",
+     "ts": "600",
+     "answer": 810,
+     "ans": "810"
     },
     {
      "n": 2,
      "cv": 1.5,
      "I": 0.5,
      "m": 5,
-     "answer": 450
+     "Vt": "3",
+     "ts": "300",
+     "answer": 450,
+     "ans": "450"
     },
     {
      "n": 4,
      "cv": 1.5,
      "I": 0.25,
      "m": 8,
-     "answer": 720
+     "Vt": "6",
+     "ts": "480",
+     "answer": 720,
+     "ans": "720"
     },
     {
      "n": 3,
      "cv": 1.5,
      "I": 0.4,
      "m": 5,
-     "answer": 540
+     "Vt": "4.5",
+     "ts": "300",
+     "answer": 540,
+     "ans": "540"
     },
     {
      "n": 4,
      "cv": 1.2,
      "I": 0.5,
      "m": 6,
-     "answer": 864
+     "Vt": "4.8",
+     "ts": "360",
+     "answer": 864,
+     "ans": "864"
     },
     {
      "n": 2,
      "cv": 1.5,
      "I": 0.2,
      "m": 15,
-     "answer": 540
+     "Vt": "3",
+     "ts": "900",
+     "answer": 540,
+     "ans": "540"
     }
    ],
-   "feedback": "Cells in series add up, so the voltage is the number of cells × the voltage of each. Then energy transferred = current × voltage × time, with the time in seconds (minutes × 60).",
+   "feedback": "Cells in series add up, so the voltage is the number of cells × the voltage of each.\nV = {n} × {cv}\nV = {Vt} V\nChange minutes to seconds.\nt = {m} × 60\nt = {ts} s\nE = I × V × t\nE = {I} × {Vt} × {ts}\nE = {ans} J",
    "key_terms": [
     "energy",
     "current",
@@ -17738,38 +18993,53 @@
      "dev": "car seat heater",
      "E": 36.0,
      "tmax": 0.14,
-     "answer": 5
+     "answer": 5,
+     "Ek": "36",
+     "EJ": "36 000",
+     "ans": "5"
     },
     {
      "V": 12,
      "dev": "car seat heater",
      "E": 18.0,
      "tmax": 0.14,
-     "answer": 2.5
+     "answer": 2.5,
+     "Ek": "18",
+     "EJ": "18 000",
+     "ans": "2.5"
     },
     {
      "V": 6,
      "dev": "heated jacket",
      "E": 18.0,
      "tmax": 0.28,
-     "answer": 5
+     "answer": 5,
+     "Ek": "18",
+     "EJ": "18 000",
+     "ans": "5"
     },
     {
      "V": 24,
      "dev": "lorry seat heater",
      "E": 36.0,
      "tmax": 0.07,
-     "answer": 2.5
+     "answer": 2.5,
+     "Ek": "36",
+     "EJ": "36 000",
+     "ans": "2.5"
     },
     {
      "V": 24,
      "dev": "lorry mirror heater",
      "E": 18.0,
      "tmax": 0.07,
-     "answer": 1.25
+     "answer": 1.25,
+     "Ek": "18",
+     "EJ": "18 000",
+     "ans": "1.25"
     }
    ],
-   "feedback": "Read a point on the line. Use E = I × V × t, with the energy in joules (1 kJ is 1000 J) and the time in seconds (minutes × 60): substitute, then divide.",
+   "feedback": "Read a point on the line: at 10 minutes the energy is {Ek} kJ. Use joules and seconds.\nE = {Ek} × 1000\nE = {EJ} J\nt = 10 × 60\nt = 600 s\nE = I × V × t\n{EJ} = I × {V} × 600\nI = {EJ} ÷ ({V} × 600)\nI = {ans} A",
    "key_terms": [
     "energy",
     "current",
@@ -18024,6 +19294,7 @@
     "yellow",
     "half"
    ],
+   "model": "live wire",
    "use": [
     "check",
     "fix"
@@ -19153,6 +20424,7 @@
     "never",
     "cant"
    ],
+   "model": "It melts",
    "use": [
     "check",
     "fix"
@@ -19551,6 +20823,7 @@
     "blue",
     "fuse"
    ],
+   "model": "earth wire",
    "use": [
     "check",
     "fix"
@@ -20891,6 +22164,7 @@
     "coated",
     "covered"
    ],
+   "model": "copper",
    "use": [
     "check",
     "fix"
@@ -21351,34 +22625,64 @@
      "r1": 2.4,
      "r2": 2.6,
      "r3": 2.5,
-     "answer": 2.5
+     "answer": 2.5,
+     "k1": "2.4",
+     "k2": "2.6",
+     "k3": "2.5",
+     "sum": "7.5",
+     "mmv": "2.5",
+     "mf": "2.5"
     },
     {
      "r1": 3.1,
      "r2": 3.3,
      "r3": 3.2,
-     "answer": 3.2
+     "answer": 3.2,
+     "k1": "3.1",
+     "k2": "3.3",
+     "k3": "3.2",
+     "sum": "9.6",
+     "mmv": "3.2",
+     "mf": "3.2"
     },
     {
      "r1": 4.0,
      "r2": 4.4,
      "r3": 4.2,
-     "answer": 4.2
+     "answer": 4.2,
+     "k1": "4.0",
+     "k2": "4.4",
+     "k3": "4.2",
+     "sum": "12.6",
+     "mmv": "4.2",
+     "mf": "4.2"
     },
     {
      "r1": 1.8,
      "r2": 2.0,
      "r3": 2.2,
-     "answer": 2
+     "answer": 2,
+     "k1": "1.8",
+     "k2": "2.0",
+     "k3": "2.2",
+     "sum": "6.0",
+     "mmv": "2",
+     "mf": "2.0"
     },
     {
      "r1": 3.5,
      "r2": 3.9,
      "r3": 3.7,
-     "answer": 3.7
+     "answer": 3.7,
+     "k1": "3.5",
+     "k2": "3.9",
+     "k3": "3.7",
+     "sum": "11.1",
+     "mmv": "3.7",
+     "mf": "3.7"
     }
    ],
-   "feedback": "Add the readings and divide by how many there are.",
+   "feedback": "Add the readings and divide by how many there are.\nMean = ({k1} + {k2} + {k3}) ÷ 3\nMean = {sum} ÷ 3\nMean = {mf} cm",
    "key_terms": [
     "mean"
    ],
@@ -21412,38 +22716,78 @@
      "r2": 4.4,
      "r3": 4.3,
      "r4": 2.1,
-     "answer": 4.3
+     "answer": 4.3,
+     "u": "cm",
+     "anom": 2.1,
+     "k1": "4.2",
+     "k2": "4.4",
+     "k3": "4.3",
+     "sum": "12.9",
+     "mmv": "4.3",
+     "mf": "4.3"
     },
     {
      "r1": 2.9,
      "r2": 5.6,
      "r3": 3.1,
      "r4": 3.0,
-     "answer": 3
+     "answer": 3,
+     "u": "cm",
+     "anom": 5.6,
+     "k1": "2.9",
+     "k2": "3.1",
+     "k3": "3.0",
+     "sum": "9.0",
+     "mmv": "3",
+     "mf": "3.0"
     },
     {
      "r1": 6.0,
      "r2": 5.8,
      "r3": 5.9,
      "r4": 8.4,
-     "answer": 5.9
+     "answer": 5.9,
+     "u": "cm",
+     "anom": 8.4,
+     "k1": "6.0",
+     "k2": "5.8",
+     "k3": "5.9",
+     "sum": "17.7",
+     "mmv": "5.9",
+     "mf": "5.9"
     },
     {
      "r1": 1.6,
      "r2": 1.4,
      "r3": 3.5,
      "r4": 1.5,
-     "answer": 1.5
+     "answer": 1.5,
+     "u": "cm",
+     "anom": 3.5,
+     "k1": "1.6",
+     "k2": "1.4",
+     "k3": "1.5",
+     "sum": "4.5",
+     "mmv": "1.5",
+     "mf": "1.5"
     },
     {
      "r1": 3.8,
      "r2": 3.6,
      "r3": 3.7,
      "r4": 1.2,
-     "answer": 3.7
+     "answer": 3.7,
+     "u": "cm",
+     "anom": 1.2,
+     "k1": "3.8",
+     "k2": "3.6",
+     "k3": "3.7",
+     "sum": "11.1",
+     "mmv": "3.7",
+     "mf": "3.7"
     }
    ],
-   "feedback": "Add the readings and divide by how many there are. Leave out the anomalous result (the one that doesn't fit the pattern) before you work out the mean.",
+   "feedback": "{anom} {u} doesn't fit the pattern, so leave it out. Add the other three and divide by 3.\nMean = ({k1} + {k2} + {k3}) ÷ 3\nMean = {sum} ÷ 3\nMean = {mf} cm",
    "key_terms": [
     "mean",
     "anomalous result"
@@ -21479,7 +22823,15 @@
      "r3": 35,
      "r4": 61,
      "mm": 35.0,
-     "answer": 3.5
+     "answer": 3.5,
+     "u": "mm",
+     "anom": 61,
+     "k1": "34",
+     "k2": "36",
+     "k3": "35",
+     "sum": "105",
+     "mmv": "35",
+     "mf": "35.0"
     },
     {
      "r1": 52,
@@ -21487,7 +22839,15 @@
      "r3": 50,
      "r4": 51,
      "mm": 51.0,
-     "answer": 5.1
+     "answer": 5.1,
+     "u": "mm",
+     "anom": 28,
+     "k1": "52",
+     "k2": "50",
+     "k3": "51",
+     "sum": "153",
+     "mmv": "51",
+     "mf": "51.0"
     },
     {
      "r1": 18,
@@ -21495,7 +22855,15 @@
      "r3": 17,
      "r4": 40,
      "mm": 17.0,
-     "answer": 1.7
+     "answer": 1.7,
+     "u": "mm",
+     "anom": 40,
+     "k1": "18",
+     "k2": "16",
+     "k3": "17",
+     "sum": "51",
+     "mmv": "17",
+     "mf": "17.0"
     },
     {
      "r1": 63,
@@ -21503,10 +22871,18 @@
      "r3": 64,
      "r4": 39,
      "mm": 63.0,
-     "answer": 6.3
+     "answer": 6.3,
+     "u": "mm",
+     "anom": 39,
+     "k1": "63",
+     "k2": "62",
+     "k3": "64",
+     "sum": "189",
+     "mmv": "63",
+     "mf": "63.0"
     }
    ],
-   "feedback": "Add the readings and divide by how many there are. Leave out the anomalous result (the one that doesn't fit the pattern) before you work out the mean. Then change mm to cm: 10 mm = 1 cm.",
+   "feedback": "{anom} {u} doesn't fit the pattern, so leave it out. Add the other three and divide by 3.\nMean = ({k1} + {k2} + {k3}) ÷ 3\nMean = {sum} ÷ 3\nMean = {mmv} mm\nThere are 10 mm in 1 cm.\nMean = {mmv} ÷ 10\nMean = {answer} cm",
    "key_terms": [
     "mean",
     "anomalous result"
@@ -22652,6 +24028,7 @@
     "silk",
     "cloth"
    ],
+   "model": "It lost electrons",
    "use": [
     "check",
     "fix"
@@ -23129,6 +24506,7 @@
     "never",
     "opposite"
    ],
+   "model": "They repel each other",
    "use": [
     "check",
     "fix"
@@ -23990,6 +25368,7 @@
     "field",
     "friction"
    ],
+   "model": "electrostatic force",
    "use": [
     "check",
     "fix"
@@ -25814,6 +27193,7 @@
     "S72-04",
     "S72-61"
    ],
+   "model": "fuel vapour",
    "use": [
     "check",
     "fix"

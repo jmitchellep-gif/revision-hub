@@ -29,6 +29,42 @@ def sf(mant, exp, dp=1):
     return ("%." + str(dp) + "f × 10%s") % (mant, str(exp).translate(SUPS))
 
 
+def wn(x, p=3):
+    """A number for worked working, shown the way the page shows answers: 3 significant figures,
+    standard form for very big or very small numbers, a space in numbers of 10 000 and over."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = math.floor(math.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(SUPS)
+    s = str(int(x)) if x == int(x) else "%g" % float("%.*g" % (p, x))
+    if "." not in s and len(s.lstrip("-")) > 4:
+        s = s[:-3] + " " + s[-3:]
+    return s.replace("-", "−")
+
+
+def wb(x):
+    """wn(x), in brackets when it is in standard form, so 1 ÷ (1.25 × 10⁶) reads one way only."""
+    s = wn(x)
+    return "(" + s + ")" if "×" in s else s
+
+
+def work(item_id, fb, fields=None):
+    """Worked working in a numeric item's feedback. fb: one text, or {"a": .., "b": .., "c": ..} after split().
+    fields(v) returns the extra variant fields the working uses (converted units, steps); xA is the answer as shown."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.pop("_", None)   # "_": a check run inside fields(), not data
+            v["xA"] = wn(v["answer"])
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+
+
 def G(pts, xm, xs, ym, ys, xl, yl):
     return dict(kind="line", xlabel=xl, ylabel=yl, xmax=xm, xstep=xs, ymax=ym, ystep=ys, lines=[dict(pts=pts)])
 
@@ -371,6 +407,8 @@ for n, d, u in [(5, 12, "cm"), (6, 10, "cm"), (4, 9, "cm"), (8, 14, "cm"), (5, 2
 numeric("S22-19", "P3.3", 2, "Seen from above, {where} show {n} straight wavefronts, evenly spaced. The first wavefront is {d} {u} from the last one. What is the wavelength?", "{u}", v,
         "Neighbouring wavefronts are one wavelength apart. Count the gaps, not the lines: 5 wavefronts have 4 gaps between them, so divide the distance by the number of gaps.",
         ["wavefront", "wavelength"], wrong_from=["d/n", "d/(n+1)", "d", "d*n"], not_with=["S22-64", "S22-15"])
+work("S22-19", "Neighbouring wavefronts are one wavelength apart. Count the gaps, not the lines: {n} wavefronts have {g} gaps between them.\n"
+     "wavelength = distance ÷ number of gaps\nwavelength = {d} ÷ {g}\nwavelength = {xA} {u}", lambda v: {"g": v["n"] - 1})
 
 v = []
 for h in [1.2, 3.0, 0.8, 2.4, 5, 0.5]:
@@ -378,6 +416,8 @@ for h in [1.2, 3.0, 0.8, 2.4, 5, 0.5]:
 numeric("S22-20", "P3.3", 2, "A sea wave measures {h} m from the top of a crest down to the bottom of a trough. What is the amplitude of the wave?", "m", v,
         "Amplitude is measured from the rest position to the top of a crest. The rest position is halfway between crest and trough, so the amplitude is half the crest-to-trough height.",
         ["amplitude", "crest", "trough", "rest position"], wrong_from=["H", "2*H", "H/4"], not_with=["S22-61", "S22-23"])
+work("S22-20", "Amplitude is measured from the rest position to the top of a crest. The rest position is halfway between crest and trough, so the amplitude is half the crest-to-trough height.\n"
+     "amplitude = {h} ÷ 2\namplitude = {xA} m")
 
 v = []
 for k in [40, 25, 2, 15]:
@@ -537,6 +577,11 @@ numeric("S23-01", "P3.5", 1, "{ctx} have a frequency of {fs} {fu} and a waveleng
         "Wave speed = frequency × wavelength.\nv = f × λ\nFor m/s, the frequency must be in Hz (multiply kHz by 1000) and the wavelength in metres (divide cm by 100).",
         ["wave speed", "frequency", "wavelength"], wrong_from=["f/l", "l/f", "F/Lm", "Lm/F", "F*l", "f*Lm", "f*l"])
 split("S23-01", lambda v: v["band"], notes=("Hz and metres", "wavelength in cm", "kHz and cm"))
+work("S23-01", {"a": "v = f × λ\nv = {fs} × {ls}\nv = {xA} m/s",
+                "b": "For m/s, the wavelength must be in metres: divide cm by 100.\nλ = {ls} ÷ 100\nλ = {xL} m\nv = f × λ\nv = {fs} × {xL}\nv = {xA} m/s",
+                "c": "For m/s, the frequency must be in Hz (multiply kHz by 1000) and the wavelength in metres (divide cm by 100).\n"
+                     "f = {fs} × 1000\nf = {xF} Hz\nλ = {ls} ÷ 100\nλ = {xL} m\nv = f × λ\nv = {xF} × {xL}\nv = {xA} m/s"},
+     lambda v: {"xF": wn(v["F"]), "xL": wn(v["Lm"])})
 
 v = []
 for band, ctx, sp, f, fu in [(0, "Waves on the sea", 3, 0.5, "Hz"), (0, "Waves on a rope", 2.4, 0.8, "Hz"), (0, "Waves on a stretched string", 120, 80, "Hz"),
@@ -553,6 +598,11 @@ numeric("S23-02", "P3.5", 1, "{ctx} travel at {vs} m/s. Their frequency is {fs} 
         "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. With v in m/s and f in Hz, the wavelength comes out in metres; multiply by 100 for cm.",
         ["wavelength", "wave speed", "frequency", "rearranging"], wrong_from=["f/v", "v*f", "v/f", "F/v", "v/F", "v*F"])
 split("S23-02", lambda v: v["band"], notes=("Hz, answer in m", "answer in cm", "frequency in kHz"))
+work("S23-02", {"a": "v = f × λ\n{vs} = {fs} × λ\nλ = {vs} ÷ {fs}\nλ = {xA} m",
+                "b": "With v in m/s and f in Hz, the wavelength comes out in metres; multiply by 100 for cm.\n"
+                     "v = f × λ\n{vs} = {fs} × λ\nλ = {vs} ÷ {fs}\nλ = {xL} m\nλ = {xL} × 100\nλ = {xA} cm",
+                "c": "Change kHz to Hz first: 1 kHz is 1000 Hz.\nf = {fs} × 1000\nf = {xF} Hz\nv = f × λ\n{vs} = {xF} × λ\nλ = {vs} ÷ {xF}\nλ = {xA} m"},
+     lambda v: {"xF": wn(v["F"]), "xL": wn(v["v"] / v["F"])})
 
 v = []
 for band, ctx, sp, l, lu in [(0, "Waves on the sea", 2, 4, "m"), (0, "Waves on a rope", 6, 1.5, "m"), (0, "Waves on a slinky", 1.2, 0.4, "m"),
@@ -569,6 +619,11 @@ numeric("S23-03", "P3.5", 2, "{ctx} travel at {vs} m/s. Their wavelength is {ls}
         "Change cm to m first (÷ 100). Then substitute into v = f × λ and divide the speed by the wavelength. With v in m/s and λ in metres, the frequency comes out in Hz; divide by 1000 for kHz.",
         ["frequency", "wave speed", "wavelength", "rearranging"], wrong_from=["l/v", "v*l", "v/l", "v/Lm", "Lm/v", "v*Lm"])
 split("S23-03", lambda v: v["band"], notes=("metres", "wavelength in cm", "cm, answer in kHz"))
+work("S23-03", {"a": "v = f × λ\n{vs} = f × {ls}\nf = {vs} ÷ {ls}\nf = {xA} Hz",
+                "b": "Change cm to m first: divide by 100.\nλ = {ls} ÷ 100\nλ = {xL} m\nv = f × λ\n{vs} = f × {xL}\nf = {vs} ÷ {xL}\nf = {xA} Hz",
+                "c": "Change cm to m first (÷ 100). The frequency comes out in Hz; divide by 1000 for kHz.\n"
+                     "λ = {ls} ÷ 100\nλ = {xL} m\nv = f × λ\n{vs} = f × {xL}\nf = {vs} ÷ {xL}\nf = {xF} Hz\nf = {xF} ÷ 1000\nf = {xA} kHz"},
+     lambda v: {"xL": wn(v["Lm"]), "xF": wn(v["v"] / v["Lm"])})
 
 v = []   # 2 x 2 grid: right or wrong way x same factor or its square, so no option is the odd one out
 for chg, k, up in [("doubled", 2, True), ("halved", 2, False), ("made 3 times bigger", 3, True), ("made 4 times bigger", 4, True)]:
@@ -627,6 +682,10 @@ numeric("S23-09", "P3.6", 1, "A wave has a time period of {ts} {tu}. Calculate i
         "f = 1 ÷ T, with T in seconds for f in Hz. 1 ms is 0.001 s and 1 µs is 0.000 001 s.",
         ["frequency", "time period"], wrong_from=["1/t", "t", "T", "1/(T*1000)", "1000/T"])
 split("S23-09", lambda v: v["band"], notes=("time period in s", "time period in ms", "time period in µs"))
+work("S23-09", {"a": "f = 1 ÷ T\nf = 1 ÷ {ts}\nf = {xA} Hz",
+                "b": "For f in Hz, T must be in seconds: 1 ms is 0.001 s, so divide by 1000.\nT = {ts} ÷ 1000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ {xT}\nf = {xA} Hz",
+                "c": "For f in Hz, T must be in seconds: 1 µs is 0.000 001 s, so divide by 1 000 000.\nT = {ts} ÷ 1 000 000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ ({xT})\nf = {xA} Hz"},
+     lambda v: {"xT": wn(v["T"])})
 
 v = []
 for band, f, fu, u in [(0, 4, "Hz", "s"), (0, 0.5, "Hz", "s"), (0, 20, "Hz", "s"), (0, 2.5, "Hz", "s"), (0, 0.2, "Hz", "s"), (0, 0.4, "Hz", "s"),
@@ -639,6 +698,10 @@ numeric("S23-10", "P3.6", 2, "A wave has a frequency of {fs} {fu}. Calculate its
         "Change kHz to Hz first (× 1000). Then put the frequency into f = 1 ÷ T and rearrange to find T, in seconds; multiply by 1000 for ms.",
         ["time period", "frequency", "rearranging"], wrong_from=["f", "F", "1/f", "1/F", "1000/F", "F/1000"])
 split("S23-10", lambda v: v["band"], notes=("answer in s", "answer in ms", "frequency in kHz"))
+work("S23-10", {"a": "f = 1 ÷ T\n{fs} = 1 ÷ T\nT = 1 ÷ {fs}\nT = {xA} s",
+                "b": "The time period comes out in seconds; multiply by 1000 for ms.\nf = 1 ÷ T\n{fs} = 1 ÷ T\nT = 1 ÷ {fs}\nT = {xT} s\nT = {xT} × 1000\nT = {xA} ms",
+                "c": "Change kHz to Hz first: 1 kHz is 1000 Hz.\nf = {fs} × 1000\nf = {xF} Hz\nf = 1 ÷ T\n{xF} = 1 ÷ T\nT = 1 ÷ {xF}\nT = {xA} s"},
+     lambda v: {"xF": wn(v["F"]), "xT": wn(1 / v["F"])})
 
 v = []
 for n, t in [(10, 25), (20, 8), (24, 6), (30, 45), (9, 27), (25, 20)]:
@@ -646,6 +709,8 @@ for n, t in [(10, 25), (20, 8), (24, 6), (30, 45), (9, 27), (25, 20)]:
 numeric("S23-11", "P3.6", 2, "A cork floats on a pond. Waves make it bob up and down {n} times in {t} s. Calculate the time period of the waves.", "s", v,
         "Each bob is one complete wave, so the time period is the total time ÷ the number of waves. Number of waves ÷ time gives the frequency instead; f = 1 ÷ T.",
         ["time period", "frequency"], wrong_from=["n/t", "n*t", "t/(n-1)", "t/(n+1)"], not_with=["S23-15"])
+work("S23-11", "Each bob is one complete wave, so the time period is the total time ÷ the number of waves. Number of waves ÷ time gives the frequency instead.\n"
+     "time period = {t} ÷ {n}\ntime period = {xA} s")
 
 # A cork bobbing on ripples (or a buoy at sea): height against time, read the period, then f = 1 / T.
 v = []
@@ -664,6 +729,8 @@ numeric("S23-12", "P3.6", 2, "{who} The graph shows how its height changes as wa
         "Read the time period from crest to next crest (or across several waves and divide), then f = 1 ÷ T. Reading the time of one crest on its own does not give the period.",
         ["frequency", "time period"], wrong_from=["T", "1/(T*1.25)", "2/T", "4/T", "1/(T/2)"],
         graph=sine_graph(48, "{xl}", "{yl}"), tol={"abs_from_tmax": 20})
+work("S23-12", "Read the time period from crest to next crest (or across several waves and divide): here one complete wave takes {T} s. Reading the time of one crest on its own does not give the period.\n"
+     "f = 1 ÷ T\nf = 1 ÷ {T}\nf = {xA} Hz")
 
 twotier("S23-13", "P3.6", 2, "Wave A has a frequency of 5 Hz. Wave B has a frequency of 10 Hz.",
         "Which wave has the longer time period?",
@@ -713,6 +780,11 @@ numeric("S23-16", "P3.7", 1, "A {what} has a frequency of {fs} {fu}. Electromagn
         ["wavelength", "frequency", "electromagnetic wave", "megahertz"],
         wrong_from=["300000000/x", "x/300000000", "F/300000000", "300000000*F", "300000000/F", "300000/x"])
 split("S23-16", lambda v: v["band"], notes=("frequency in Hz", "frequency in MHz", "GHz, answer in cm"))
+work("S23-16", {"a": "Every electromagnetic wave travels at 3.0 × 10⁸ m/s.\nv = f × λ\n3.0 × 10⁸ = {fs} × λ\nλ = 3.0 × 10⁸ ÷ {fs}\nλ = {xA} m",
+                "b": "Change the frequency to Hz first: 1 MHz is 1 000 000 Hz.\nf = {fs} × 1 000 000\nf = {xF} Hz\nv = f × λ\n3.0 × 10⁸ = {xF} × λ\nλ = 3.0 × 10⁸ ÷ ({xF})\nλ = {xA} m",
+                "c": "Change the frequency to Hz first: 1 GHz is 1 000 000 000 Hz. The answer comes out in metres; multiply by 100 for cm.\n"
+                     "f = {fs} × 1 000 000 000\nf = {xF} Hz\nv = f × λ\n3.0 × 10⁸ = {xF} × λ\nλ = 3.0 × 10⁸ ÷ ({xF})\nλ = {xL} m\nλ = {xL} × 100\nλ = {xA} cm"},
+     lambda v: {"xF": wn(v["F"]), "xL": wn(3e8 / v["F"])})
 
 v = []
 for band, what, l, e, nm in [(0, "green light", 5.0, -7, 0), (0, "x-rays", 1.0, -10, 0), (0, "ultraviolet radiation", 1.5, -7, 0),
@@ -733,15 +805,15 @@ for vv in v:
     else:
         vv["q"] = "%s a frequency of %s Hz. Electromagnetic waves travel at 3.0 × 10⁸ m/s. Calculate the wavelength in nm (1 nm = 10⁻⁹ m)." % (w, vv["fs"])
         vv["u"] = "nm"
-for vv in v:
-    vv["fb"] = ["v = f × λ, so 3.0 × 10⁸ = f × λ, with λ in metres. Divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies.",
-                "Change nm to m first: 1 nm = 10⁻⁹ m. Then v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the wavelength. Check the power of ten: visible light is about 10¹⁴ Hz.",
-                "v = f × λ, so 3.0 × 10⁸ = f × λ: divide 3.0 × 10⁸ by the frequency to get the wavelength in metres. Then change m to nm: multiply by 10⁹. Light has a wavelength of a few hundred nm."][vv["band"]]
 numeric("S23-17", "P3.7", 2, "{q}", "{u}", v,
-        "{fb}",
+        "",   # worked working for each band: work() below
         ["frequency", "wavelength", "electromagnetic wave", "standard form"],
         wrong_from=["L/300000000", "300000000*L", "300000000/x", "300000000/(x*0.000001)", "300000000/(x*0.001)", "300000000/F", "F/300000000", "300000000/F*1000000"])
 split("S23-17", lambda v: v["band"], notes=("wavelength in m", "wavelength in nm", "answer in nm"), levels=(1, 2, 3))
+work("S23-17", {"a": "v = f × λ\n3.0 × 10⁸ = f × {xL}\nf = 3.0 × 10⁸ ÷ ({xL})\nf = {xA} Hz\nCheck the power of ten: visible light is about 10¹⁴ Hz, and shorter wavelengths give higher frequencies.",
+                "b": "Change nm to m first: 1 nm = 10⁻⁹ m.\nλ = {x} × 10⁻⁹\nλ = {xL} m\nv = f × λ\n3.0 × 10⁸ = f × {xL}\nf = 3.0 × 10⁸ ÷ ({xL})\nf = {xA} Hz\nCheck the power of ten: visible light is about 10¹⁴ Hz.",
+                "c": "The wavelength comes out in metres. Then change m to nm: multiply by 10⁹.\nv = f × λ\n3.0 × 10⁸ = {fs} × λ\nλ = 3.0 × 10⁸ ÷ ({fs})\nλ = {xL} m\nλ = {xL} × 10⁹\nλ = {xA} nm\nLight has a wavelength of a few hundred nm."},
+     lambda v: {"xL": v["ls"][:-2] if v["band"] == 0 else wn(v["L"])})
 
 v = []
 for band, sp, f, fu in [(0, 340, 170, "Hz"), (0, 340, 680, "Hz"), (0, 330, 110, "Hz"), (0, 340, 85, "Hz"), (0, 330, 1320, "Hz"), (0, 340, 500, "Hz"),
@@ -755,6 +827,11 @@ numeric("S23-18", "P3.7", 1, "A sound wave in air has a frequency of {fs} {fu}. 
         "Change kHz to Hz first (× 1000). Then substitute into v = f × λ and divide the speed by the frequency. The answer is in metres (× 100 for cm).",
         ["wavelength", "frequency", "sound", "wave speed"], wrong_from=["f/v", "v*f", "v/f", "F/v", "v/F", "v/f*100"])
 split("S23-18", lambda v: v["band"], notes=("frequency in Hz", "frequency in kHz", "kHz, answer in cm"))
+work("S23-18", {"a": "v = f × λ\n{v} = {fs} × λ\nλ = {v} ÷ {fs}\nλ = {xA} m",
+                "b": "Change kHz to Hz first: 1 kHz is 1000 Hz.\nf = {fs} × 1000\nf = {xF} Hz\nv = f × λ\n{v} = {xF} × λ\nλ = {v} ÷ {xF}\nλ = {xA} m",
+                "c": "Change kHz to Hz first (× 1000). The answer comes out in metres; multiply by 100 for cm.\n"
+                     "f = {fs} × 1000\nf = {xF} Hz\nv = f × λ\n{v} = {xF} × λ\nλ = {v} ÷ {xF}\nλ = {xL} m\nλ = {xL} × 100\nλ = {xA} cm"},
+     lambda v: {"xF": wn(v["F"]), "xL": wn(v["v"] / v["F"])})
 
 v = []
 for sp, t in [(340, 1.5), (330, 0.8), (340, 2), (330, 1.2), (340, 0.5), (330, 3)]:
@@ -770,6 +847,13 @@ numeric("S23-19", "P3.7", 2, "{q}", "{u}", v,
         "An echo travels to the surface and back, so the sound covers twice the distance to it. Change ms to s first. Then speed = distance ÷ time: substitute the speed and the time (or the doubled distance), and rearrange.",
         ["echo", "speed of sound", "reflection"], wrong_from=["v*t", "v/t", "2*v*t", "d/v", "v/d", "d*v", "v*t/2", "v*t/1000"])
 split("S23-19", lambda v: v["band"], notes=("distance to a cliff", "time for an echo", "sonar time in ms"), levels=(2, 2, 3))
+work("S23-19", {"a": "An echo travels to the cliff and back, so the sound covers twice the distance to it.\n"
+                     "speed = distance ÷ time\n{v} = distance ÷ {ts}\ndistance = {v} × {ts}\ndistance = {xD} m\nto the cliff = {xD} ÷ 2\nto the cliff = {xA} m",
+                "b": "An echo travels to the wall and back, so the sound covers twice the distance to it.\n"
+                     "distance = 2 × {d}\ndistance = {xD} m\nspeed = distance ÷ time\n{v} = {xD} ÷ time\ntime = {xD} ÷ {v}\ntime = {xA} s",
+                "c": "Change ms to s first: divide by 1000. The echo travels down and back up, so the sound covers twice the depth.\n"
+                     "time = {t} ÷ 1000\ntime = {xT} s\nspeed = distance ÷ time\n{v} = distance ÷ {xT}\ndistance = {v} × {xT}\ndistance = {xD} m\ndepth = {xD} ÷ 2\ndepth = {xA} m"},
+     lambda v: {"xT": wn(v["t"] / 1000), "xD": wn(2 * v["d"] if v["band"] == 1 else 2 * v["answer"])})
 
 cols("S23-20", "P3.7", 2, "A student sees a firework explode and hears the bang 2.0 s later. Choose one answer in each column.",
      [("The speed of light in air is about", [
@@ -795,8 +879,9 @@ for f, fu in [(200, "kHz"), (250, "kHz"), (625, "kHz"), (500, "kHz"), (1, "MHz")
     F = f * (1e6 if fu == "MHz" else 1e3)
     v.append({"f": f, "fu": fu, "F": F, "answer": r6(1 / F)})
 numeric("S23-22", "P3.7", 3, "A radio station broadcasts at a frequency of {f} {fu}. Calculate the time period of its radio waves.", "s", v,
-        "Change the frequency to Hz first: 1 kHz is 1000 Hz and 1 MHz is 1 000 000 Hz. For 200 kHz:\nf = 1 ÷ T\n200 000 = 1 ÷ T\nT = 1 ÷ 200 000\nT = 5 × 10⁻⁶ s\nA tiny time is right for radio waves.",
+        "Change the frequency to Hz first: 1 kHz is 1000 Hz and 1 MHz is 1 000 000 Hz.\nf = {f} × {mul}\nf = {xF} Hz\nf = 1 ÷ T\n{xF} = 1 ÷ T\nT = 1 ÷ {xFb}\nT = {xA} s\nA tiny time is right for radio waves.",
         ["time period", "frequency", "megahertz", "standard form"], wrong_from=["1/f", "F", "1/(f*1000)", "1/(f*1000000)", "f*1000000", "300000000/F"])
+work("S23-22", items[-1]["feedback"], lambda v: {"mul": "1 000 000" if v["fu"] == "MHz" else "1000", "xF": wn(v["F"]), "xFb": wb(v["F"])})
 
 twotier("S23-23", "P3.7", 3, "A sound wave passes from air into water. Its speed rises from 340 m/s to 1500 m/s. Its frequency stays the same.",
         "What happens to its wavelength?",

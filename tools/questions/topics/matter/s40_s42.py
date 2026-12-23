@@ -40,6 +40,31 @@ def _n(x):
     return ("−" if neg else "") + s
 
 
+def fa(x, sf=None):
+    """A number as the page shows a numeric answer: whole numbers as they are, otherwise 3 s.f. (or sf), standard form from 1 000 000 or below 0.001."""
+    import math
+    x = float(x)
+    sups = dict(zip("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"))
+    def group(t):
+        w = t.split(".")[0].lstrip("-")
+        return t if len(w) < 5 else t.replace(w, "{:,}".format(int(w)).replace(",", " "), 1)
+    if not sf and x.is_integer() and abs(x) < 1e6:
+        return group(str(int(x))).replace("-", "−")
+    p = sf or 3
+    if x and (abs(x) >= 1e6 or abs(x) < 1e-3):
+        e = math.floor(math.log10(abs(x))); m = x / 10 ** e
+        if abs(float("%.*e" % (p - 1, m))) >= 10:
+            m /= 10; e += 1
+        ms = "%.*f" % (p - 1, m)
+        if not sf:
+            ms = ms.rstrip("0").rstrip(".") if "." in ms else ms
+        return ms.replace("-", "−") + " × 10" + "".join(sups[c] for c in str(e))
+    t = "%.*g" % (p, x)
+    if not sf:
+        f = float(t); t = str(int(f)) if f.is_integer() else repr(f)
+    return group(t).replace("-", "−")
+
+
 # =====================================================================
 # S40 Pressure in liquids and gases
 # =====================================================================
@@ -173,16 +198,22 @@ for txt, h, hm, rho, b in [
         ("An oil tank is 6.0 m deep. The density of the oil is 850 kg/m³. Calculate the pressure difference between the surface and the bottom of the tank. Give your answer in kPa.", 6.0, 6.0, 850, 2),
         ("A diver is 14 m below the surface of a lake. The density of the water is 1000 kg/m³. Calculate the pressure difference between the surface and the diver. Give your answer in kPa.", 14, 14, 1000, 2)]:
     k = 1000 if b == 2 else 1
-    v.append({"txt": txt, "h": h, "hm": hm, "rho": rho, "k": k, "u": "kPa" if b == 2 else "Pa", "answer": r6(hm * rho * 10 / k), "_b": b})
+    import re as _re
+    v.append({"txt": txt, "h": h, "hm": hm, "rho": rho, "k": k, "u": "kPa" if b == 2 else "Pa", "answer": r6(hm * rho * 10 / k), "_b": b,
+              "h0": _re.search(r"([\d.]+) c?m (?:deep|below)", txt).group(1), "hms": "%.2f" % hm, "rhos": _n(rho),
+              "pP": _n(r6(hm * rho * 10)), "ans": fa(hm * rho * 10 / k)})
 numeric("S40-09", "P5.7", 1, "{txt} Take g = 10 N/kg.", "{u}", v,
         "Pressure difference = height × density × gravitational field strength, p = h × ρ × g. The height is the depth below the surface in metres (100 cm = 1 m). The answer comes out in pascals (1 kPa = 1000 Pa).",
         ["pressure difference", "density", "gravitational field strength"],
         wrong_from=["hm*rho/k", "h*rho*10/k", "hm*rho*10", "hm*rho/10/k", "h/10*rho*10/k", "h/1000*rho*10/k", "hm*rho*10/k/100"],
         not_with=["S40-21"])
 _split_by("S40-09", notes=("depth in m", "depth in cm", "answer in kPa"))
-_set("S40-09a", feedback="Pressure difference = height × density × gravitational field strength\np = h × ρ × g\nUse the depth in metres. The answer comes out in pascals (Pa).")
-_set("S40-09b", feedback="p = h × ρ × g, with the depth in metres: divide centimetres by 100, so 45 cm is 0.45 m. Leaving the depth in cm is the most common way marks are lost here.")
-_set("S40-09c", feedback="p = h × ρ × g gives the answer in pascals. There are 1000 Pa in 1 kPa, so divide by 1000 to give the answer in kPa.")
+_set("S40-09a", feedback="Pressure difference = height × density × gravitational field strength. Use the depth in metres. The answer comes out in pascals (Pa).\n"
+                         "p = h × ρ × g\np = {h0} × {rhos} × 10\np = {ans} Pa")
+_set("S40-09b", feedback="Use the depth in metres: divide centimetres by 100. Leaving the depth in cm is the most common way marks are lost here.\n"
+                         "h = {h0} ÷ 100\nh = {hms} m\np = h × ρ × g\np = {hms} × {rhos} × 10\np = {ans} Pa")
+_set("S40-09c", feedback="p = h × ρ × g gives the answer in pascals. There are 1000 Pa in 1 kPa, so divide by 1000 to give the answer in kPa.\n"
+                         "p = h × ρ × g\np = {h0} × {rhos} × 10\np = {pP} Pa\np = {pP} ÷ 1000\np = {ans} kPa")
 
 v = []
 for txt, who, h, rho in [("A diver is 8.0 m below the surface of a lake. The density of the water is 1000 kg/m³.", "the diver", 8.0, 1000),
@@ -191,9 +222,13 @@ for txt, who, h, rho in [("A diver is 8.0 m below the surface of a lake. The den
                          ("A sensor is 40 m below the surface of a reservoir. The density of the water is 1000 kg/m³.", "the sensor", 40, 1000),
                          ("A diver is 30 m below the surface of the sea. The density of sea water is 1030 kg/m³.", "the diver", 30, 1030),
                          ("A valve is at the bottom of an open oil tank 5.0 m deep. The density of the oil is 800 kg/m³.", "the valve", 5.0, 800)]:
-    v.append({"txt": txt, "who": who, "h": h, "rho": rho, "answer": r6(100 + h * rho * 10 / 1000)})
+    import re as _re
+    v.append({"txt": txt, "who": who, "h": h, "rho": rho, "answer": r6(100 + h * rho * 10 / 1000),
+              "h0": _re.search(r"([\d.]+) m (?:deep|below)", txt).group(1), "rhos": _n(rho), "pP": _n(r6(h * rho * 10)), "pk": fa(h * rho * 10 / 1000),
+              "ans": fa(100 + h * rho * 10 / 1000)})
 numeric("S40-10", "P5.7", 3, "{txt} Atmospheric pressure at the surface is 100 kPa. Calculate the total pressure on {who}. Take g = 10 N/kg.", "kPa", v,
-        "First find the pressure difference due to the liquid: p = h × ρ × g, in Pa. Change it to kPa (÷ 1000), then add the 100 kPa of atmospheric pressure pushing on the surface.",
+        "First find the pressure difference due to the liquid, in Pa. Change it to kPa (÷ 1000), then add the 100 kPa of atmospheric pressure pushing on the surface.\n"
+        "p = h × ρ × g\np = {h0} × {rhos} × 10\np = {pP} Pa\np = {pk} kPa\nTotal pressure = 100 + {pk}\nTotal pressure = {ans} kPa",
         ["pressure difference", "atmospheric pressure"],
         wrong_from=["h*rho*10/1000", "h*rho*10+100", "100+h*rho/1000", "h*rho*10/1000-100", "100+h*rho*10/100", "100+h*rho*10"])
 
@@ -206,21 +241,26 @@ for liq, rho, p, pu, P, b in [("water", 1000, "30 000", "Pa", 30000, 0), ("sea w
                               ("glycerol", 1260, "3150", "Pa", 3150, 2), ("sea water", 1030, "4120", "Pa", 4120, 2), ("water", 1000, "900", "Pa", 900, 2)]:
     k = 0.01 if b == 2 else 1
     v.append({"liq": liq, "rho": rho, "rhos": _n(rho), "ps": p, "pu": pu, "p": float(p.replace(" ", "")), "P": P, "k": k,
-              "inx": ", in centimetres" if b == 2 else "", "u": "cm" if b == 2 else "m", "answer": r6(P / (rho * 10) / k), "_b": b})
+              "inx": ", in centimetres" if b == 2 else "", "u": "cm" if b == 2 else "m", "answer": r6(P / (rho * 10) / k), "_b": b,
+              "pP": _n(P), "hm": fa(P / (rho * 10)), "ans": fa(P / (rho * 10) / k)})
 numeric("S40-11", "P5.7", 2, "A pressure sensor is lowered into {liq} of density {rhos} kg/m³. It measures a pressure difference of {ps} {pu} between the surface and the sensor. How far below the surface is the sensor{inx}? Take g = 10 N/kg.", "{u}", v,
         "Put the numbers into p = h × ρ × g, with the pressure in pascals (1 kPa = 1000 Pa), then rearrange: divide the pressure by ρ × g to find h. The answer is in metres; × 100 for centimetres.",
         ["pressure difference", "depth"],
         wrong_from=["P*rho*10", "P/rho", "p/(rho*10)", "P*10/rho", "rho*10/P", "P/(rho*10)", "P/(rho*10)*1000", "P/(rho*10)/k/10"])
 _split_by("S40-11", notes=("pressure in Pa", "pressure in kPa", "answer in cm"), levels=(2, 2, 3))
-_set("S40-11a", feedback="Put the numbers into p = h × ρ × g, then rearrange: divide the pressure by ρ × g to find h.")
-_set("S40-11b", feedback="Change kPa to Pa first (× 1000). Then put the numbers into p = h × ρ × g and divide the pressure by ρ × g to find h. Not converting kPa to Pa is a common exam mistake.")
-_set("S40-11c", feedback="Put the numbers into p = h × ρ × g, then divide the pressure by ρ × g: that gives the depth in metres. There are 100 cm in 1 m, so multiply by 100 to give it in centimetres.")
+_set("S40-11a", feedback="p = h × ρ × g\n{ps} = h × {rhos} × 10\nh = {ps} ÷ ({rhos} × 10)\nh = {ans} m")
+_set("S40-11b", feedback="Change kPa to Pa first (× 1000). Not converting kPa to Pa is a common exam mistake.\n"
+                         "p = {pP} Pa\np = h × ρ × g\n{pP} = h × {rhos} × 10\nh = {pP} ÷ ({rhos} × 10)\nh = {ans} m")
+_set("S40-11c", feedback="The equation gives the depth in metres. There are 100 cm in 1 m, so multiply by 100 to give it in centimetres.\n"
+                         "p = h × ρ × g\n{ps} = h × {rhos} × 10\nh = {ps} ÷ ({rhos} × 10)\nh = {hm} m\nh = {hm} × 100\nh = {ans} cm")
 
 v = []
 for h, hu, hm, p in [(2.0, "m", 2.0, 16), (1.5, "m", 1.5, 18.9), (0.40, "m", 0.40, 54.4), (3.0, "m", 3.0, 30.9), (50, "cm", 0.50, 4.5), (25, "cm", 0.25, 2.0)]:
-    v.append({"h": h, "hs": ("%.2f" % h) if h < 1 else ("%.1f" % h if hu == "m" else "%d" % h), "hu": hu, "hm": hm, "p": p, "P": p * 1000, "answer": r6(p * 1000 / (hm * 10))})
+    v.append({"h": h, "hs": ("%.2f" % h) if h < 1 else ("%.1f" % h if hu == "m" else "%d" % h), "hu": hu, "hm": hm, "p": p, "P": p * 1000, "answer": r6(p * 1000 / (hm * 10)),
+              "pP": _n(r6(p * 1000)), "hms": ("%.2f" % hm) if hm < 1 else "%.1f" % hm, "ans": fa(p * 1000 / (hm * 10))})
 numeric("S40-12", "P5.7", 3, "A tank is filled with a liquid. A sensor {hs} {hu} below the surface measures a pressure difference of {p} kPa between the surface and the sensor. Calculate the density of the liquid. Take g = 10 N/kg.", "kg/m³", v,
-        "Change the pressure to pascals and the depth to metres first.\n1 kPa = 1000 Pa\n100 cm = 1 m\nPut the numbers into p = h × ρ × g, then rearrange: divide the pressure by h × g to find ρ.",
+        "Change the pressure to pascals (1 kPa = 1000 Pa) and the depth to metres (100 cm = 1 m) first.\n"
+        "p = {pP} Pa\nh = {hms} m\np = h × ρ × g\n{pP} = {hms} × ρ × 10\nρ = {pP} ÷ ({hms} × 10)\nρ = {ans} kg/m³",
         ["pressure difference", "density"],
         wrong_from=["p/(hm*10)", "P/hm", "P/(h*10)", "P*hm*10", "P*10/hm", "hm*10/P", "P/(hm*10)/1000"])
 
@@ -228,9 +268,11 @@ v = []
 for liq, rho, h1, h2 in [("water in a lake", 1000, 2.0, 5.0), ("water in a swimming pool", 1000, 1.5, 4.0), ("sea water in a harbour", 1030, 3.0, 8.0), ("oil in a tank", 800, 0.50, 2.5),
                          ("water in a reservoir", 1000, 10, 25), ("water in a tank", 1000, 1.2, 3.2)]:
     v.append({"liq": liq, "rho": rho, "h1": h1, "h2": h2, "h1s": ("%.2f" % h1) if h1 < 1 else ("%d" % h1 if h1 >= 10 else "%.1f" % h1),
-              "h2s": "%d" % h2 if h2 >= 10 else "%.1f" % h2, "answer": r6((h2 - h1) * rho * 10)})
+              "h2s": "%d" % h2 if h2 >= 10 else "%.1f" % h2, "answer": r6((h2 - h1) * rho * 10),
+              "dh": ("%d" % (h2 - h1)) if h2 >= 10 else "%.1f" % (h2 - h1), "ans": fa((h2 - h1) * rho * 10)})
 numeric("S40-13", "P5.7", 2, "The {liq} has a density of {rho} kg/m³. Point A is {h1s} m below the surface and point B is {h2s} m below the surface. Calculate the pressure difference between A and B. Take g = 10 N/kg.", "Pa", v,
-        "The pressure difference between two points depends on the difference in their depths: (h₂ − h₁) × ρ × g. Subtract the depths first, then multiply by density and g.",
+        "The pressure difference between two points depends on the difference in their depths. Subtract the depths first.\n"
+        "h = {h2s} − {h1s}\nh = {dh} m\np = h × ρ × g\np = {dh} × {rho} × 10\np = {ans} Pa",
         ["pressure difference", "depth"],
         wrong_from=["h2*rho*10", "h1*rho*10", "(h1+h2)*rho*10", "(h2-h1)*rho", "(h2-h1)*rho/10", "h2/h1*rho*10"])
 
@@ -614,9 +656,9 @@ twotier("S41-11", "P5.15", 2,
 
 v = []
 for F, A in [(1500, "0.015"), (2400, "0.12"), (450, "0.0030"), (6000, "0.050"), (36, "0.00040"), (840, "0.0060"), (180, "0.0012"), (25000, "0.25")]:
-    v.append({"F": F, "Fs": _n(F), "A": float(A), "As": A, "answer": r6(F / float(A))})
+    v.append({"F": F, "Fs": _n(F), "A": float(A), "As": A, "answer": r6(F / float(A)), "ans": fa(F / float(A))})
 numeric("S41-12", "P5.15", 2, "Gas molecules collide with one face of a sealed box. The area of the face is {As} m². The total force on the face from all the collisions is {Fs} N. Calculate the pressure of the gas on this face.", "Pa", v,
-        "The collisions add up to a total force on the face.\nPressure is force ÷ area, p = F ÷ A, in pascals (N/m²).",
+        "The collisions add up to a total force on the face. Newtons ÷ m² gives pascals (N/m²).\np = F ÷ A\np = {Fs} ÷ {As}\np = {ans} Pa",
         ["gas pressure", "force", "area"], wrong_from=["F*A", "A/F", "F/A/1000", "F/A*1000"],
         not_with=["S41-02", "S41-07", "S41-18", "S41-13"])
 
@@ -951,27 +993,32 @@ for txt, x, b in [("Room temperature is 20 °C.", 20, 0), ("Normal body temperat
                   ("Liquid oxygen boils at about 90 K.", 90, 2), ("Liquid helium boils at about 4 K.", 4, 2), ("A gas is cooled to 200 K.", 200, 2)]:
     toK = txt.rstrip(".").endswith("°C") or "°C at" in txt
     v.append({"txt": txt, "x": x, "q": "What is this temperature in kelvin?" if toK else "What is this temperature in °C?", "u": "K" if toK else "°C",
-              "answer": x + 273 if toK else x - 273, "_b": b})
+              "answer": x + 273 if toK else x - 273, "_b": b, "xs": _n(x), "op": "+" if toK else "−", "ans": _n(x + 273 if toK else x - 273)})
 numeric("S42-10", "P5.17", 1, "{txt} {q}", "{u}", v,
         "Temperature in K = temperature in °C + 273\nTemperature in °C = temperature in K − 273\nA kelvin temperature is never negative.",
         ["kelvin", "Celsius"], wrong_from=["x-273", "x+273", "x", "273-x", "-(x+273)"], tol=dict(abs=0.5), not_with=["S42-13", "S42-21"])
 _split_by("S42-10", notes=("°C to K", "K to °C", "below 0 °C"), levels=(1, 1, 2))
-_set("S42-10a", feedback="Temperature in K = temperature in °C + 273. Subtracting 273 instead of adding is the most common mistake: a kelvin temperature is never negative.")
-_set("S42-10b", feedback="Temperature in °C = temperature in K − 273.")
+_set("S42-10a", feedback="Temperature in K = temperature in °C + 273. Subtracting 273 instead of adding is the most common mistake: a kelvin temperature is never negative.\n"
+                         "T = {xs} + 273\nT = {ans} K")
+_set("S42-10b", feedback="Temperature in °C = temperature in K − 273.\nT = {xs} − 273\nT = {ans} °C")
+_set("S42-10c", feedback="Temperature in K = temperature in °C + 273, and temperature in °C = temperature in K − 273. A kelvin temperature is never negative.\n"
+                         "T = {xs} {op} 273\nT = {ans} {u}")
 
 v = []
 for th, t1, t2 in [("Water in a kettle", 20, 80), ("A block of metal", 15, 45), ("A gas", -10, 30), ("A pan of water", 25, 100), ("The air in a greenhouse", -20, 5), ("A cup of milk", 18, 62)]:
-    v.append({"th": th, "t1": t1, "t2": t2, "s1": _n(t1), "s2": _n(t2), "answer": t2 - t1})
+    v.append({"th": th, "t1": t1, "t2": t2, "s1": _n(t1), "s2": _n(t2), "answer": t2 - t1, "s1b": _n(t1) if t1 >= 0 else "(%s)" % _n(t1), "ans": _n(t2 - t1)})
 numeric("S42-11", "P5.17", 3, "{th} warms from {s1} °C to {s2} °C. By how many kelvin does its temperature rise?", "K", v,
-        "One kelvin is the same size as one degree Celsius, so a rise in °C is the same number of kelvin. Converting both temperatures to kelvin and subtracting gives the same answer.",
+        "One kelvin is the same size as one degree Celsius, so a rise in °C is the same number of kelvin. Converting both temperatures to kelvin and subtracting gives the same answer.\n"
+        "ΔT = {s2} − {s1b}\nΔT = {ans} K",
         ["kelvin", "temperature change"], wrong_from=["t2-t1+273", "t2+273", "t2-t1-273", "t2+t1", "t2", "(t2+273)/(t1+273)"],
         not_with=["S42-13", "S42-15"])
 
 v = []
 for x in [27, -73, 127, 77, -123, 7]:
-    v.append({"x": x, "xs": _n(x), "answer": 2 * x + 273})
+    v.append({"x": x, "xs": _n(x), "answer": 2 * x + 273, "k1": _n(x + 273), "k2": _n(2 * (x + 273)), "ans": _n(2 * x + 273)})
 numeric("S42-12", "P5.17", 3, "A gas is at {xs} °C. It is heated until its temperature in kelvin has doubled. What is its new temperature in °C?", "°C", v,
-        "Change to kelvin first (+ 273), double that, then change back to °C (− 273). Doubling the Celsius value is a different, wrong answer.",
+        "Change to kelvin first (+ 273), double that, then change back to °C (− 273). Doubling the Celsius value is a different, wrong answer.\n"
+        "T = {xs} + 273\nT = {k1} K\nT = 2 × {k1}\nT = {k2} K\nT = {k2} − 273\nT = {ans} °C",
         ["kelvin", "Celsius"], wrong_from=["2*x", "2*(x+273)", "x+273", "2*x+546", "2*x-273"], tol=dict(abs=0.5), not_with=["S42-15"])
 
 cols("S42-13", "P5.17", 1, "Write each temperature in kelvin. Choose one answer in each column.",

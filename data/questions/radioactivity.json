@@ -325,40 +325,46 @@
      "p": 11,
      "n": 12,
      "e": 11,
-     "answer": 11
+     "answer": 11,
+     "xA": "11"
     },
     {
      "p": 6,
      "n": 8,
      "e": 6,
-     "answer": 6
+     "answer": 6,
+     "xA": "6"
     },
     {
      "p": 17,
      "n": 18,
      "e": 18,
-     "answer": 17
+     "answer": 17,
+     "xA": "17"
     },
     {
      "p": 8,
      "n": 8,
      "e": 10,
-     "answer": 8
+     "answer": 8,
+     "xA": "8"
     },
     {
      "p": 26,
      "n": 30,
      "e": 23,
-     "answer": 26
+     "answer": 26,
+     "xA": "26"
     },
     {
      "p": 3,
      "n": 4,
      "e": 2,
-     "answer": 3
+     "answer": 3,
+     "xA": "3"
     }
    ],
-   "feedback": "Only the protons in the nucleus carry charge: +1 each. Neutrons add nothing, and electrons are outside the nucleus.",
+   "feedback": "Only the protons in the nucleus carry charge: +1 each. Neutrons add nothing, and electrons are outside the nucleus.\nrelative charge = {p} × (+1)\nrelative charge = +{xA}",
    "tests": {
     "wrong_from": [
      "p-e",
@@ -439,52 +445,60 @@
      "A": 7,
      "Z": 3,
      "X": "Li",
-     "answer": 4
+     "answer": 4,
+     "xA": "4"
     },
     {
      "A": 17,
      "Z": 8,
      "X": "O",
-     "answer": 9
+     "answer": 9,
+     "xA": "9"
     },
     {
      "A": 19,
      "Z": 9,
      "X": "F",
-     "answer": 10
+     "answer": 10,
+     "xA": "10"
     },
     {
      "A": 27,
      "Z": 13,
      "X": "Al",
-     "answer": 14
+     "answer": 14,
+     "xA": "14"
     },
     {
      "A": 32,
      "Z": 15,
      "X": "P",
-     "answer": 17
+     "answer": 17,
+     "xA": "17"
     },
     {
      "A": 14,
      "Z": 6,
      "X": "C",
-     "answer": 8
+     "answer": 8,
+     "xA": "8"
     },
     {
      "A": 23,
      "Z": 11,
      "X": "Na",
-     "answer": 12
+     "answer": 12,
+     "xA": "12"
     },
     {
      "A": 40,
      "Z": 19,
      "X": "K",
-     "answer": 21
+     "answer": 21,
+     "xA": "21"
     }
    ],
-   "feedback": "Neutrons = mass number − atomic number.",
+   "feedback": "Neutrons = mass number − atomic number.\nneutrons = {A} − {Z}\nneutrons = {xA}",
    "tests": {
     "wrong_from": [
      "A+Z",
@@ -518,28 +532,32 @@
      "A": 56,
      "Z": 26,
      "X": "Fe",
-     "answer": 30
+     "answer": 30,
+     "xA": "30"
     },
     {
      "A": 60,
      "Z": 27,
      "X": "Co",
-     "answer": 33
+     "answer": 33,
+     "xA": "33"
     },
     {
      "A": 90,
      "Z": 38,
      "X": "Sr",
-     "answer": 52
+     "answer": 52,
+     "xA": "52"
     },
     {
      "A": 99,
      "Z": 43,
      "X": "Tc",
-     "answer": 56
+     "answer": 56,
+     "xA": "56"
     }
    ],
-   "feedback": "Neutrons = mass number − atomic number.",
+   "feedback": "Neutrons = mass number − atomic number.\nneutrons = {A} − {Z}\nneutrons = {xA}",
    "tests": {
     "wrong_from": [
      "A+Z",
@@ -573,40 +591,46 @@
      "A": 131,
      "Z": 53,
      "X": "I",
-     "answer": 78
+     "answer": 78,
+     "xA": "78"
     },
     {
      "A": 137,
      "Z": 55,
      "X": "Cs",
-     "answer": 82
+     "answer": 82,
+     "xA": "82"
     },
     {
      "A": 226,
      "Z": 88,
      "X": "Ra",
-     "answer": 138
+     "answer": 138,
+     "xA": "138"
     },
     {
      "A": 235,
      "Z": 92,
      "X": "U",
-     "answer": 143
+     "answer": 143,
+     "xA": "143"
     },
     {
      "A": 241,
      "Z": 95,
      "X": "Am",
-     "answer": 146
+     "answer": 146,
+     "xA": "146"
     },
     {
      "A": 239,
      "Z": 94,
      "X": "Pu",
-     "answer": 145
+     "answer": 145,
+     "xA": "145"
     }
    ],
-   "feedback": "Neutrons = mass number − atomic number.",
+   "feedback": "Neutrons = mass number − atomic number.\nneutrons = {A} − {Z}\nneutrons = {xA}",
    "tests": {
     "wrong_from": [
      "A+Z",
@@ -640,112 +664,130 @@
      "A": 7,
      "Z": 3,
      "X": "Li",
-     "answer": 3
+     "answer": 3,
+     "xA": "3"
     },
     {
      "A": 17,
      "Z": 8,
      "X": "O",
-     "answer": 8
+     "answer": 8,
+     "xA": "8"
     },
     {
      "A": 19,
      "Z": 9,
      "X": "F",
-     "answer": 9
+     "answer": 9,
+     "xA": "9"
     },
     {
      "A": 27,
      "Z": 13,
      "X": "Al",
-     "answer": 13
+     "answer": 13,
+     "xA": "13"
     },
     {
      "A": 32,
      "Z": 15,
      "X": "P",
-     "answer": 15
+     "answer": 15,
+     "xA": "15"
     },
     {
      "A": 56,
      "Z": 26,
      "X": "Fe",
-     "answer": 26
+     "answer": 26,
+     "xA": "26"
     },
     {
      "A": 14,
      "Z": 6,
      "X": "C",
-     "answer": 6
+     "answer": 6,
+     "xA": "6"
     },
     {
      "A": 23,
      "Z": 11,
      "X": "Na",
-     "answer": 11
+     "answer": 11,
+     "xA": "11"
     },
     {
      "A": 40,
      "Z": 19,
      "X": "K",
-     "answer": 19
+     "answer": 19,
+     "xA": "19"
     },
     {
      "A": 60,
      "Z": 27,
      "X": "Co",
-     "answer": 27
+     "answer": 27,
+     "xA": "27"
     },
     {
      "A": 90,
      "Z": 38,
      "X": "Sr",
-     "answer": 38
+     "answer": 38,
+     "xA": "38"
     },
     {
      "A": 99,
      "Z": 43,
      "X": "Tc",
-     "answer": 43
+     "answer": 43,
+     "xA": "43"
     },
     {
      "A": 131,
      "Z": 53,
      "X": "I",
-     "answer": 53
+     "answer": 53,
+     "xA": "53"
     },
     {
      "A": 137,
      "Z": 55,
      "X": "Cs",
-     "answer": 55
+     "answer": 55,
+     "xA": "55"
     },
     {
      "A": 226,
      "Z": 88,
      "X": "Ra",
-     "answer": 88
+     "answer": 88,
+     "xA": "88"
     },
     {
      "A": 235,
      "Z": 92,
      "X": "U",
-     "answer": 92
+     "answer": 92,
+     "xA": "92"
     },
     {
      "A": 241,
      "Z": 95,
      "X": "Am",
-     "answer": 95
+     "answer": 95,
+     "xA": "95"
     },
     {
      "A": 239,
      "Z": 94,
      "X": "Pu",
-     "answer": 94
+     "answer": 94,
+     "xA": "94"
     }
    ],
-   "feedback": "A neutral atom has the same number of electrons as protons, and the number of protons is the atomic number.",
+   "feedback": "A neutral atom has the same number of electrons as protons, and the number of protons is the atomic number.\nelectrons = atomic number\nelectrons = {xA}",
    "tests": {
     "wrong_from": [
      "A",
@@ -1606,45 +1648,53 @@
     {
      "Z": 3,
      "N": 4,
-     "answer": 7
+     "answer": 7,
+     "xA": "7"
     },
     {
      "Z": 8,
      "N": 9,
-     "answer": 17
+     "answer": 17,
+     "xA": "17"
     },
     {
      "Z": 9,
      "N": 10,
-     "answer": 19
+     "answer": 19,
+     "xA": "19"
     },
     {
      "Z": 13,
      "N": 14,
-     "answer": 27
+     "answer": 27,
+     "xA": "27"
     },
     {
      "Z": 15,
      "N": 17,
-     "answer": 32
+     "answer": 32,
+     "xA": "32"
     },
     {
      "Z": 6,
      "N": 8,
-     "answer": 14
+     "answer": 14,
+     "xA": "14"
     },
     {
      "Z": 11,
      "N": 12,
-     "answer": 23
+     "answer": 23,
+     "xA": "23"
     },
     {
      "Z": 19,
      "N": 21,
-     "answer": 40
+     "answer": 40,
+     "xA": "40"
     }
    ],
-   "feedback": "Mass number = protons + neutrons.",
+   "feedback": "Mass number = protons + neutrons.\nmass number = {Z} + {N}\nmass number = {xA}",
    "tests": {
     "wrong_from": [
      "Z",
@@ -1676,25 +1726,29 @@
     {
      "Z": 26,
      "N": 30,
-     "answer": 56
+     "answer": 56,
+     "xA": "56"
     },
     {
      "Z": 27,
      "N": 33,
-     "answer": 60
+     "answer": 60,
+     "xA": "60"
     },
     {
      "Z": 38,
      "N": 52,
-     "answer": 90
+     "answer": 90,
+     "xA": "90"
     },
     {
      "Z": 43,
      "N": 56,
-     "answer": 99
+     "answer": 99,
+     "xA": "99"
     }
    ],
-   "feedback": "Mass number = protons + neutrons.",
+   "feedback": "Mass number = protons + neutrons.\nmass number = {Z} + {N}\nmass number = {xA}",
    "tests": {
     "wrong_from": [
      "Z",
@@ -1726,35 +1780,41 @@
     {
      "Z": 53,
      "N": 78,
-     "answer": 131
+     "answer": 131,
+     "xA": "131"
     },
     {
      "Z": 55,
      "N": 82,
-     "answer": 137
+     "answer": 137,
+     "xA": "137"
     },
     {
      "Z": 88,
      "N": 138,
-     "answer": 226
+     "answer": 226,
+     "xA": "226"
     },
     {
      "Z": 92,
      "N": 143,
-     "answer": 235
+     "answer": 235,
+     "xA": "235"
     },
     {
      "Z": 95,
      "N": 146,
-     "answer": 241
+     "answer": 241,
+     "xA": "241"
     },
     {
      "Z": 94,
      "N": 145,
-     "answer": 239
+     "answer": 239,
+     "xA": "239"
     }
    ],
-   "feedback": "Mass number = protons + neutrons.",
+   "feedback": "Mass number = protons + neutrons.\nmass number = {Z} + {N}\nmass number = {xA}",
    "tests": {
     "wrong_from": [
      "Z",
@@ -1833,6 +1893,7 @@
     "isotope",
     "neutron"
    ],
+   "model": "neutrons",
    "use": [
     "check",
     "fix"
@@ -1861,66 +1922,75 @@
      "A2": 238,
      "Z": 92,
      "X": "U",
-     "answer": 3
+     "answer": 3,
+     "xA": "3"
     },
     {
      "A1": 12,
      "A2": 14,
      "Z": 6,
      "X": "C",
-     "answer": 2
+     "answer": 2,
+     "xA": "2"
     },
     {
      "A1": 35,
      "A2": 37,
      "Z": 17,
      "X": "Cl",
-     "answer": 2
+     "answer": 2,
+     "xA": "2"
     },
     {
      "A1": 127,
      "A2": 131,
      "Z": 53,
      "X": "I",
-     "answer": 4
+     "answer": 4,
+     "xA": "4"
     },
     {
      "A1": 59,
      "A2": 60,
      "Z": 27,
      "X": "Co",
-     "answer": 1
+     "answer": 1,
+     "xA": "1"
     },
     {
      "A1": 39,
      "A2": 40,
      "Z": 19,
      "X": "K",
-     "answer": 1
+     "answer": 1,
+     "xA": "1"
     },
     {
      "A1": 133,
      "A2": 137,
      "Z": 55,
      "X": "Cs",
-     "answer": 4
+     "answer": 4,
+     "xA": "4"
     },
     {
      "A1": 88,
      "A2": 90,
      "Z": 38,
      "X": "Sr",
-     "answer": 2
+     "answer": 2,
+     "xA": "2"
     },
     {
      "A1": 16,
      "A2": 18,
      "Z": 8,
      "X": "O",
-     "answer": 2
+     "answer": 2,
+     "xA": "2"
     }
    ],
-   "feedback": "Same element, so same number of protons. The difference in mass number is all neutrons.",
+   "feedback": "Same element, so same number of protons. The difference in mass number is all neutrons.\nextra neutrons = {A2} − {A1}\nextra neutrons = {xA}",
    "tests": {
     "wrong_from": [
      "A2-Z"
@@ -4462,40 +4532,46 @@
      "mat": "a sheet of paper",
      "R": 180,
      "B": 20,
-     "answer": 160
+     "answer": 160,
+     "xA": "160"
     },
     {
      "mat": "3 mm of aluminium",
      "R": 95,
      "B": 25,
-     "answer": 70
+     "answer": 70,
+     "xA": "70"
     },
     {
      "mat": "a sheet of paper",
      "R": 312,
      "B": 18,
-     "answer": 294
+     "answer": 294,
+     "xA": "294"
     },
     {
      "mat": "2 cm of lead",
      "R": 41,
      "B": 23,
-     "answer": 18
+     "answer": 18,
+     "xA": "18"
     },
     {
      "mat": "1 mm of aluminium",
      "R": 260,
      "B": 30,
-     "answer": 230
+     "answer": 230,
+     "xA": "230"
     },
     {
      "mat": "a sheet of paper",
      "R": 150,
      "B": 22,
-     "answer": 128
+     "answer": 128,
+     "xA": "128"
     }
    ],
-   "feedback": "Corrected count rate = reading − background.",
+   "feedback": "Take the background away from the reading.\ncorrected count rate = {R} − {B}\ncorrected count rate = {xA} counts per minute",
    "key_terms": [
     "background radiation",
     "count rate"
@@ -4737,30 +4813,35 @@
     {
      "n": 600,
      "t": 5,
-     "answer": 120
+     "answer": 120,
+     "xA": "120"
     },
     {
      "n": 450,
      "t": 3,
-     "answer": 150
+     "answer": 150,
+     "xA": "150"
     },
     {
      "n": 1000,
      "t": 4,
-     "answer": 250
+     "answer": 250,
+     "xA": "250"
     },
     {
      "n": 84,
      "t": 2,
-     "answer": 42
+     "answer": 42,
+     "xA": "42"
     },
     {
      "n": 330,
      "t": 6,
-     "answer": 55
+     "answer": 55,
+     "xA": "55"
     }
    ],
-   "feedback": "Count rate = counts ÷ time.",
+   "feedback": "Count rate = counts ÷ time.\ncount rate = {n} ÷ {t}\ncount rate = {xA} counts per minute",
    "key_terms": [
     "count rate"
    ],
@@ -5469,6 +5550,7 @@
     "neutron": "A neutron would lower the mass number by 1 only.",
     "gamma": "Gamma changes neither number."
    },
+   "model": "alpha particle",
    "use": [
     "check",
     "fix"
@@ -5594,40 +5676,58 @@
      "A": 224,
      "Z": 88,
      "X": "Ra",
-     "answer": 134
+     "answer": 134,
+     "xm": 220,
+     "xz": 86,
+     "xA": "134"
     },
     {
      "A": 244,
      "Z": 96,
      "X": "Cm",
-     "answer": 146
+     "answer": 146,
+     "xm": 240,
+     "xz": 94,
+     "xA": "146"
     },
     {
      "A": 243,
      "Z": 95,
      "X": "Am",
-     "answer": 146
+     "answer": 146,
+     "xm": 239,
+     "xz": 93,
+     "xA": "146"
     },
     {
      "A": 234,
      "Z": 92,
      "X": "U",
-     "answer": 140
+     "answer": 140,
+     "xm": 230,
+     "xz": 90,
+     "xA": "140"
     },
     {
      "A": 232,
      "Z": 90,
      "X": "Th",
-     "answer": 140
+     "answer": 140,
+     "xm": 228,
+     "xz": 88,
+     "xA": "140"
     },
     {
      "A": 220,
      "Z": 86,
      "X": "Rn",
-     "answer": 132
+     "answer": 132,
+     "xm": 216,
+     "xz": 84,
+     "xA": "132"
     }
    ],
-   "feedback": "The new nucleus has mass number {A} − 4 and atomic number {Z} − 2. Neutrons = mass number − atomic number: 2 fewer than the {X} nucleus had.",
+   "feedback": "An alpha particle takes 4 off the mass number and 2 off the atomic number. Neutrons = mass number − atomic number.\nnew mass number = {A} − 4\nnew mass number = {xm}\nnew atomic number = {Z} − 2\nnew atomic number = {xz}\nneutrons = {xm} − {xz}\nneutrons = {xA}",
    "key_terms": [
     "alpha decay",
     "neutron"
@@ -6320,7 +6420,8 @@
      "A2": 92,
      "Z2": 36,
      "X2": "Kr",
-     "answer": 3
+     "answer": 3,
+     "xA": "3"
     },
     {
      "A1": 140,
@@ -6329,7 +6430,8 @@
      "A2": 94,
      "Z2": 38,
      "X2": "Sr",
-     "answer": 2
+     "answer": 2,
+     "xA": "2"
     },
     {
      "A1": 137,
@@ -6338,7 +6440,8 @@
      "A2": 96,
      "Z2": 37,
      "X2": "Rb",
-     "answer": 3
+     "answer": 3,
+     "xA": "3"
     },
     {
      "A1": 144,
@@ -6347,10 +6450,11 @@
      "A2": 89,
      "Z2": 36,
      "X2": "Kr",
-     "answer": 3
+     "answer": 3,
+     "xA": "3"
     }
    ],
-   "feedback": "Mass numbers on the left: 235 + 1 = 236. Take off the two nuclei; what's left is the number of neutrons. Don't forget the neutron on the left.",
+   "feedback": "Mass numbers balance. Don't forget the neutron on the left; what's left after the two nuclei is the number of neutrons.\nmass number on left = 235 + 1\nmass number on left = 236\nneutrons = 236 − {A1} − {A2}\nneutrons = {xA}",
    "key_terms": [
     "nuclear equation",
     "fission"
@@ -6384,7 +6488,9 @@
      "B": 222,
      "W": 86,
      "Y": "Rn",
-     "answer": 2
+     "answer": 2,
+     "xd": 8,
+     "xA": "2"
     },
     {
      "A": 226,
@@ -6393,7 +6499,9 @@
      "B": 218,
      "W": 84,
      "Y": "Po",
-     "answer": 2
+     "answer": 2,
+     "xd": 8,
+     "xA": "2"
     },
     {
      "A": 234,
@@ -6402,7 +6510,9 @@
      "B": 226,
      "W": 88,
      "Y": "Ra",
-     "answer": 2
+     "answer": 2,
+     "xd": 8,
+     "xA": "2"
     },
     {
      "A": 234,
@@ -6411,10 +6521,12 @@
      "B": 222,
      "W": 86,
      "Y": "Rn",
-     "answer": 3
+     "answer": 3,
+     "xd": 12,
+     "xA": "3"
     }
    ],
-   "feedback": "Each alpha takes 4 off the mass number: (difference in mass number) ÷ 4. Check: the atomic number falls by 2 each time.",
+   "feedback": "Each alpha takes 4 off the mass number. Check: the atomic number falls by 2 each time.\nalpha particles = ({A} − {B}) ÷ 4\nalpha particles = {xd} ÷ 4\nalpha particles = {xA}",
    "key_terms": [
     "alpha decay",
     "nuclear equation"
@@ -6807,35 +6919,41 @@
     {
      "A": 5,
      "Z": 2,
-     "answer": 4
+     "answer": 4,
+     "xA": "4"
     },
     {
      "A": 7,
      "Z": 2,
-     "answer": 6
+     "answer": 6,
+     "xA": "6"
     },
     {
      "A": 10,
      "Z": 3,
-     "answer": 9
+     "answer": 9,
+     "xA": "9"
     },
     {
      "A": 13,
      "Z": 4,
-     "answer": 12
+     "answer": 12,
+     "xA": "12"
     },
     {
      "A": 25,
      "Z": 8,
-     "answer": 24
+     "answer": 24,
+     "xA": "24"
     },
     {
      "A": 28,
      "Z": 9,
-     "answer": 27
+     "answer": 27,
+     "xA": "27"
     }
    ],
-   "feedback": "Mass numbers balance: {A} = ? + 1, so the mass number goes down by 1.",
+   "feedback": "Mass numbers balance: the neutron has mass number 1, so the mass number goes down by 1.\n{A} = ? + 1\n? = {A} − 1\n? = {xA}",
    "key_terms": [
     "nuclear equation",
     "neutron"
@@ -6870,7 +6988,10 @@
      "B": 222,
      "W": 86,
      "Y": "Rn",
-     "answer": 2
+     "answer": 2,
+     "xa": 4,
+     "xz": 84,
+     "xA": "2"
     },
     {
      "A": 238,
@@ -6879,7 +7000,10 @@
      "B": 206,
      "W": 82,
      "Y": "Pb",
-     "answer": 6
+     "answer": 6,
+     "xa": 8,
+     "xz": 76,
+     "xA": "6"
     },
     {
      "A": 235,
@@ -6888,7 +7012,10 @@
      "B": 207,
      "W": 82,
      "Y": "Pb",
-     "answer": 4
+     "answer": 4,
+     "xa": 7,
+     "xz": 78,
+     "xA": "4"
     },
     {
      "A": 237,
@@ -6897,7 +7024,10 @@
      "B": 209,
      "W": 83,
      "Y": "Bi",
-     "answer": 4
+     "answer": 4,
+     "xa": 7,
+     "xz": 79,
+     "xA": "4"
     },
     {
      "A": 226,
@@ -6906,10 +7036,13 @@
      "B": 210,
      "W": 82,
      "Y": "Pb",
-     "answer": 2
+     "answer": 2,
+     "xa": 4,
+     "xz": 80,
+     "xA": "2"
     }
    ],
-   "feedback": "Only the alphas change the mass number: ({A} − {B}) ÷ 4 alpha particles. Each takes 2 off the atomic number. Each beta adds 1, so the number of betas is {W} minus the atomic number left after the alphas.",
+   "feedback": "Only the alphas change the mass number, and each takes 2 off the atomic number. Each beta adds 1 to the atomic number.\nalpha particles = ({A} − {B}) ÷ 4\nalpha particles = {xa}\nZ after the alphas = {Z} − (2 × {xa})\nZ after the alphas = {xz}\nbeta particles = {W} − {xz}\nbeta particles = {xA}",
    "key_terms": [
     "nuclear equation",
     "alpha decay",
@@ -7669,6 +7802,7 @@
     "photographic film": "Film detects radiation but doesn't give a count rate.",
     "film": "Film detects radiation but doesn't give a count rate."
    },
+   "model": "Geiger-Müller tube",
    "use": [
     "check",
     "fix"
@@ -8386,25 +8520,29 @@
     {
      "R": 150,
      "B": 20,
-     "answer": 130
+     "answer": 130,
+     "xA": "130"
     },
     {
      "R": 96,
      "B": 24,
-     "answer": 72
+     "answer": 72,
+     "xA": "72"
     },
     {
      "R": 230,
      "B": 30,
-     "answer": 200
+     "answer": 200,
+     "xA": "200"
     },
     {
      "R": 184,
      "B": 17,
-     "answer": 167
+     "answer": 167,
+     "xA": "167"
     }
    ],
-   "feedback": "Corrected count rate = reading − background, with both in counts per minute.",
+   "feedback": "Corrected count rate = reading − background, with both in counts per minute.\ncorrected count rate = {R} − {B}\ncorrected count rate = {xA} counts per minute",
    "key_terms": [
     "background radiation",
     "count rate"
@@ -8434,25 +8572,33 @@
     {
      "R": 150,
      "Bn": 120,
-     "answer": 126
+     "answer": 126,
+     "xB": "24",
+     "xA": "126"
     },
     {
      "R": 86,
      "Bn": 100,
-     "answer": 66
+     "answer": 66,
+     "xB": "20",
+     "xA": "66"
     },
     {
      "R": 310,
      "Bn": 150,
-     "answer": 280
+     "answer": 280,
+     "xB": "30",
+     "xA": "280"
     },
     {
      "R": 212,
      "Bn": 110,
-     "answer": 190
+     "answer": 190,
+     "xB": "22",
+     "xA": "190"
     }
    ],
-   "feedback": "Corrected count rate = reading − background, with both in counts per minute.\nBackground rate = counts ÷ time in minutes.",
+   "feedback": "Corrected count rate = reading − background, with both in counts per minute. First find the background rate: counts ÷ time in minutes.\nbackground = {Bn} ÷ 5\nbackground = {xB} counts per minute\ncorrected count rate = {R} − {xB}\ncorrected count rate = {xA} counts per minute",
    "key_terms": [
     "background radiation",
     "count rate"
@@ -8482,25 +8628,33 @@
     {
      "R": 600,
      "Bs": "0.5",
-     "answer": 570
+     "answer": 570,
+     "xB": "30",
+     "xA": "570"
     },
     {
      "R": 275,
      "Bs": "0.4",
-     "answer": 251
+     "answer": 251,
+     "xB": "24",
+     "xA": "251"
     },
     {
      "R": 420,
      "Bs": "0.6",
-     "answer": 384
+     "answer": 384,
+     "xB": "36",
+     "xA": "384"
     },
     {
      "R": 350,
      "Bs": "0.25",
-     "answer": 335
+     "answer": 335,
+     "xB": "15",
+     "xA": "335"
     }
    ],
-   "feedback": "Corrected count rate = reading − background, with both in counts per minute. Counts per second × 60 gives counts per minute.",
+   "feedback": "Corrected count rate = reading − background, with both in counts per minute. Counts per second × 60 gives counts per minute.\nbackground = {Bs} × 60\nbackground = {xB} counts per minute\ncorrected count rate = {R} − {xB}\ncorrected count rate = {xA} counts per minute",
    "key_terms": [
     "background radiation",
     "count rate"
@@ -8854,35 +9008,41 @@
     {
      "n": 100,
      "m": 5,
-     "answer": 20
+     "answer": 20,
+     "xA": "20"
     },
     {
      "n": 180,
      "m": 10,
-     "answer": 18
+     "answer": 18,
+     "xA": "18"
     },
     {
      "n": 66,
      "m": 3,
-     "answer": 22
+     "answer": 22,
+     "xA": "22"
     },
     {
      "n": 250,
      "m": 10,
-     "answer": 25
+     "answer": 25,
+     "xA": "25"
     },
     {
      "n": 84,
      "m": 4,
-     "answer": 21
+     "answer": 21,
+     "xA": "21"
     },
     {
      "n": 135,
      "m": 5,
-     "answer": 27
+     "answer": 27,
+     "xA": "27"
     }
    ],
-   "feedback": "Count rate = counts ÷ time.",
+   "feedback": "Count rate = counts ÷ time.\ncount rate = {n} ÷ {m}\ncount rate = {xA} counts per minute",
    "key_terms": [
     "background radiation",
     "count rate"
@@ -8992,28 +9152,36 @@
      "N": 1500,
      "t": 5,
      "B": 20,
-     "answer": 280
+     "answer": 280,
+     "xR": "300",
+     "xA": "280"
     },
     {
      "N": 960,
      "t": 4,
      "B": 15,
-     "answer": 225
+     "answer": 225,
+     "xR": "240",
+     "xA": "225"
     },
     {
      "N": 2400,
      "t": 10,
      "B": 25,
-     "answer": 215
+     "answer": 215,
+     "xR": "240",
+     "xA": "215"
     },
     {
      "N": 630,
      "t": 3,
      "B": 30,
-     "answer": 180
+     "answer": 180,
+     "xR": "210",
+     "xA": "180"
     }
    ],
-   "feedback": "First find the count rate: counts ÷ time. Then take away background.",
+   "feedback": "First find the count rate: counts ÷ time. Then take away background.\ncount rate = {N} ÷ {t}\ncount rate = {xR} counts per minute\ncorrected count rate = {xR} − {B}\ncorrected count rate = {xA} counts per minute",
    "key_terms": [
     "count rate",
     "background radiation"
@@ -9839,22 +10007,26 @@
    "variants": [
     {
      "k": "2",
-     "answer": 2000
+     "answer": 2000,
+     "xA": "2000"
     },
     {
      "k": "5",
-     "answer": 5000
+     "answer": 5000,
+     "xA": "5000"
     },
     {
      "k": "12",
-     "answer": 12000
+     "answer": 12000,
+     "xA": "12 000"
     },
     {
      "k": "40",
-     "answer": 40000
+     "answer": 40000,
+     "xA": "40 000"
     }
    ],
-   "feedback": "1 kBq = 1000 Bq, so multiply by 1000.",
+   "feedback": "1 kBq = 1000 Bq, so multiply by 1000.\nactivity = {k} × 1000\nactivity = {xA} Bq",
    "tests": {
     "wrong_from": [
      "k/1000",
@@ -9884,18 +10056,21 @@
    "variants": [
     {
      "k": "3.2",
-     "answer": 3200
+     "answer": 3200,
+     "xA": "3200"
     },
     {
      "k": "1.5",
-     "answer": 1500
+     "answer": 1500,
+     "xA": "1500"
     },
     {
      "k": "0.8",
-     "answer": 800
+     "answer": 800,
+     "xA": "800"
     }
    ],
-   "feedback": "1 kBq = 1000 Bq, so multiply by 1000.",
+   "feedback": "1 kBq = 1000 Bq, so multiply by 1000.\nactivity = {k} × 1000\nactivity = {xA} Bq",
    "tests": {
     "wrong_from": [
      "k/1000",
@@ -9925,22 +10100,30 @@
    "variants": [
     {
      "b": 450,
-     "answer": 0.45
+     "answer": 0.45,
+     "xb": "450",
+     "xA": "0.45"
     },
     {
      "b": 7250,
-     "answer": 7.25
+     "answer": 7.25,
+     "xb": "7250",
+     "xA": "7.25"
     },
     {
      "b": 60,
-     "answer": 0.06
+     "answer": 0.06,
+     "xb": "60",
+     "xA": "0.06"
     },
     {
      "b": 12500,
-     "answer": 12.5
+     "answer": 12.5,
+     "xb": "12 500",
+     "xA": "12.5"
     }
    ],
-   "feedback": "1 kBq = 1000 Bq, so divide by 1000.",
+   "feedback": "1 kBq = 1000 Bq, so divide by 1000.\nactivity = {xb} ÷ 1000\nactivity = {xA} kBq",
    "tests": {
     "wrong_from": [
      "b*1000",
@@ -10296,6 +10479,7 @@
    "key_terms": [
     "half-life"
    ],
+   "model": "half-life",
    "use": [
     "check",
     "fix"
@@ -10549,38 +10733,53 @@
      "T": 10,
      "u": "minutes",
      "t": 20,
-     "answer": 200
+     "answer": 200,
+     "xn": 2,
+     "chain": "800 → 400 → 200 Bq",
+     "xA": "200"
     },
     {
      "A0": 1200,
      "T": 6,
      "u": "hours",
      "t": 12,
-     "answer": 300
+     "answer": 300,
+     "xn": 2,
+     "chain": "1200 → 600 → 300 Bq",
+     "xA": "300"
     },
     {
      "A0": 2400,
      "T": 8,
      "u": "days",
      "t": 16,
-     "answer": 600
+     "answer": 600,
+     "xn": 2,
+     "chain": "2400 → 1200 → 600 Bq",
+     "xA": "600"
     },
     {
      "A0": 4800,
      "T": 12,
      "u": "years",
      "t": 24,
-     "answer": 1200
+     "answer": 1200,
+     "xn": 2,
+     "chain": "4800 → 2400 → 1200 Bq",
+     "xA": "1200"
     },
     {
      "A0": 2000,
      "T": 4,
      "u": "days",
      "t": 8,
-     "answer": 500
+     "answer": 500,
+     "xn": 2,
+     "chain": "2000 → 1000 → 500 Bq",
+     "xA": "500"
     }
    ],
-   "feedback": "Number of half-lives = time ÷ half-life. Then halve the activity that many times.",
+   "feedback": "Find the number of half-lives, then halve the activity that many times.\nnumber of half-lives = {t} ÷ {T}\nnumber of half-lives = {xn}\nHalve once for each half-life: {chain}.\nactivity = {xA} Bq",
    "tests": {
     "wrong_from": [
      "A0/(t/T)",
@@ -10614,31 +10813,43 @@
      "T": 5,
      "u": "days",
      "t": 15,
-     "answer": 100
+     "answer": 100,
+     "xn": 3,
+     "chain": "800 → 400 → 200 → 100 Bq",
+     "xA": "100"
     },
     {
      "A0": 3200,
      "T": 6,
      "u": "hours",
      "t": 18,
-     "answer": 400
+     "answer": 400,
+     "xn": 3,
+     "chain": "3200 → 1600 → 800 → 400 Bq",
+     "xA": "400"
     },
     {
      "A0": 9600,
      "T": 15,
      "u": "minutes",
      "t": 45,
-     "answer": 1200
+     "answer": 1200,
+     "xn": 3,
+     "chain": "9600 → 4800 → 2400 → 1200 Bq",
+     "xA": "1200"
     },
     {
      "A0": 640,
      "T": 30,
      "u": "seconds",
      "t": 90,
-     "answer": 80
+     "answer": 80,
+     "xn": 3,
+     "chain": "640 → 320 → 160 → 80 Bq",
+     "xA": "80"
     }
    ],
-   "feedback": "Number of half-lives = time ÷ half-life. Then halve the activity that many times.",
+   "feedback": "Find the number of half-lives, then halve the activity that many times.\nnumber of half-lives = {t} ÷ {T}\nnumber of half-lives = {xn}\nHalve once for each half-life: {chain}.\nactivity = {xA} Bq",
    "tests": {
     "wrong_from": [
      "A0/(t/T)",
@@ -10672,24 +10883,33 @@
      "T": 3,
      "u": "hours",
      "t": 12,
-     "answer": 100
+     "answer": 100,
+     "xn": 4,
+     "chain": "1600 → 800 → 400 → 200 → 100 Bq",
+     "xA": "100"
     },
     {
      "A0": 6400,
      "T": 20,
      "u": "minutes",
      "t": 80,
-     "answer": 400
+     "answer": 400,
+     "xn": 4,
+     "chain": "6400 → 3200 → 1600 → 800 → 400 Bq",
+     "xA": "400"
     },
     {
      "A0": 1200,
      "T": 2,
      "u": "hours",
      "t": 8,
-     "answer": 75
+     "answer": 75,
+     "xn": 4,
+     "chain": "1200 → 600 → 300 → 150 → 75 Bq",
+     "xA": "75"
     }
    ],
-   "feedback": "Number of half-lives = time ÷ half-life. Then halve the activity that many times.",
+   "feedback": "Find the number of half-lives, then halve the activity that many times.\nnumber of half-lives = {t} ÷ {T}\nnumber of half-lives = {xn}\nHalve once for each half-life: {chain}.\nactivity = {xA} Bq",
    "tests": {
     "wrong_from": [
      "A0/(t/T)",
@@ -10759,7 +10979,10 @@
      "t": 10,
      "u": "hours",
      "ukey": "h",
-     "answer": 5
+     "answer": 5,
+     "xn": 2,
+     "chain": "800 → 400 → 200 Bq",
+     "xA": "5"
     },
     {
      "A0": 1200,
@@ -10767,7 +10990,10 @@
      "t": 20,
      "u": "minutes",
      "ukey": "min",
-     "answer": 10
+     "answer": 10,
+     "xn": 2,
+     "chain": "1200 → 600 → 300 Bq",
+     "xA": "10"
     },
     {
      "A0": 5000,
@@ -10775,7 +11001,10 @@
      "t": 14,
      "u": "days",
      "ukey": "d",
-     "answer": 7
+     "answer": 7,
+     "xn": 2,
+     "chain": "5000 → 2500 → 1250 Bq",
+     "xA": "7"
     },
     {
      "A0": 3600,
@@ -10783,10 +11012,13 @@
      "t": 90,
      "u": "minutes",
      "ukey": "min",
-     "answer": 45
+     "answer": 45,
+     "xn": 2,
+     "chain": "3600 → 1800 → 900 Bq",
+     "xA": "45"
     }
    ],
-   "feedback": "Count the halvings to get the number of half-lives, then half-life = time ÷ number of half-lives.",
+   "feedback": "Count the halvings: {chain} is {xn} halvings, so {xn} half-lives in {t} {u}.\nhalf-life = {t} ÷ {xn}\nhalf-life = {xA} {u}",
    "tests": {
     "wrong_from": [
      "t",
@@ -10855,7 +11087,10 @@
      "t": 12,
      "u": "hours",
      "ukey": "h",
-     "answer": 4
+     "answer": 4,
+     "xn": 3,
+     "chain": "800 → 400 → 200 → 100 Bq",
+     "xA": "4"
     },
     {
      "A0": 2400,
@@ -10863,7 +11098,10 @@
      "t": 75,
      "u": "years",
      "ukey": "y",
-     "answer": 25
+     "answer": 25,
+     "xn": 3,
+     "chain": "2400 → 1200 → 600 → 300 Bq",
+     "xA": "25"
     },
     {
      "A0": 4000,
@@ -10871,10 +11109,13 @@
      "t": 24,
      "u": "hours",
      "ukey": "h",
-     "answer": 8
+     "answer": 8,
+     "xn": 3,
+     "chain": "4000 → 2000 → 1000 → 500 Bq",
+     "xA": "8"
     }
    ],
-   "feedback": "Count the halvings to get the number of half-lives, then half-life = time ÷ number of half-lives.",
+   "feedback": "Count the halvings: {chain} is {xn} halvings, so {xn} half-lives in {t} {u}.\nhalf-life = {t} ÷ {xn}\nhalf-life = {xA} {u}",
    "tests": {
     "wrong_from": [
      "t",
@@ -10943,7 +11184,10 @@
      "t": 60,
      "u": "minutes",
      "ukey": "min",
-     "answer": 15
+     "answer": 15,
+     "xn": 4,
+     "chain": "4800 → 2400 → 1200 → 600 → 300 Bq",
+     "xA": "15"
     },
     {
      "A0": 6400,
@@ -10951,7 +11195,10 @@
      "t": 12,
      "u": "days",
      "ukey": "d",
-     "answer": 3
+     "answer": 3,
+     "xn": 4,
+     "chain": "6400 → 3200 → 1600 → 800 → 400 Bq",
+     "xA": "3"
     },
     {
      "A0": 960,
@@ -10959,10 +11206,13 @@
      "t": 24,
      "u": "seconds",
      "ukey": "s",
-     "answer": 6
+     "answer": 6,
+     "xn": 4,
+     "chain": "960 → 480 → 240 → 120 → 60 Bq",
+     "xA": "6"
     }
    ],
-   "feedback": "Count the halvings to get the number of half-lives, then half-life = time ÷ number of half-lives.",
+   "feedback": "Count the halvings: {chain} is {xn} halvings, so {xn} half-lives in {t} {u}.\nhalf-life = {t} ÷ {xn}\nhalf-life = {xA} {u}",
    "tests": {
     "wrong_from": [
      "t",
@@ -10994,22 +11244,25 @@
      "T": 10,
      "u": "minutes",
      "frac": "one-quarter",
-     "answer": 20
+     "answer": 20,
+     "xA": "20"
     },
     {
      "T": 6,
      "u": "hours",
      "frac": "one-quarter",
-     "answer": 12
+     "answer": 12,
+     "xA": "12"
     },
     {
      "T": 12,
      "u": "seconds",
      "frac": "one-quarter",
-     "answer": 24
+     "answer": 24,
+     "xA": "24"
     }
    ],
-   "feedback": "Count the halvings: 1 → 1/2 → 1/4. So 1/4 takes 2 half-lives, not 4: time = 2 × half-life.",
+   "feedback": "Count the halvings: 1 → 1/2 → 1/4. So 1/4 takes 2 half-lives, not 4.\ntime = 2 × {T}\ntime = {xA} {u}",
    "tests": {
     "wrong_from": [
      "T*4",
@@ -11041,22 +11294,25 @@
      "T": 4,
      "u": "hours",
      "frac": "one-eighth",
-     "answer": 12
+     "answer": 12,
+     "xA": "12"
     },
     {
      "T": 8,
      "u": "days",
      "frac": "one-eighth",
-     "answer": 24
+     "answer": 24,
+     "xA": "24"
     },
     {
      "T": 30,
      "u": "years",
      "frac": "one-eighth",
-     "answer": 90
+     "answer": 90,
+     "xA": "90"
     }
    ],
-   "feedback": "Count the halvings: 1 → 1/2 → 1/4 → 1/8. So 1/8 takes 3 half-lives, not 8: time = 3 × half-life.",
+   "feedback": "Count the halvings: 1 → 1/2 → 1/4 → 1/8. So 1/8 takes 3 half-lives, not 8.\ntime = 3 × {T}\ntime = {xA} {u}",
    "tests": {
     "wrong_from": [
      "T*8",
@@ -11088,22 +11344,25 @@
      "T": 20,
      "u": "seconds",
      "frac": "one-sixteenth",
-     "answer": 80
+     "answer": 80,
+     "xA": "80"
     },
     {
      "T": 5,
      "u": "minutes",
      "frac": "one-sixteenth",
-     "answer": 20
+     "answer": 20,
+     "xA": "20"
     },
     {
      "T": 2,
      "u": "days",
      "frac": "one-sixteenth",
-     "answer": 8
+     "answer": 8,
+     "xA": "8"
     }
    ],
-   "feedback": "Count the halvings: 1 → 1/2 → 1/4 → 1/8 → 1/16. So 1/16 takes 4 half-lives, not 16: time = 4 × half-life.",
+   "feedback": "Count the halvings: 1 → 1/2 → 1/4 → 1/8 → 1/16. So 1/16 takes 4 half-lives, not 16.\ntime = 4 × {T}\ntime = {xA} {u}",
    "tests": {
     "wrong_from": [
      "T*16",
@@ -11136,45 +11395,75 @@
      "B": 20,
      "T": 2,
      "t": 2,
-     "answer": 180
+     "answer": 180,
+     "xC": "320",
+     "xn": 1,
+     "chain": "320 → 160 counts per minute",
+     "xCn": "160",
+     "xA": "180"
     },
     {
      "R0": 500,
      "B": 20,
      "T": 3,
      "t": 6,
-     "answer": 140
+     "answer": 140,
+     "xC": "480",
+     "xn": 2,
+     "chain": "480 → 240 → 120 counts per minute",
+     "xCn": "120",
+     "xA": "140"
     },
     {
      "R0": 980,
      "B": 20,
      "T": 5,
      "t": 15,
-     "answer": 140
+     "answer": 140,
+     "xC": "960",
+     "xn": 3,
+     "chain": "960 → 480 → 240 → 120 counts per minute",
+     "xCn": "120",
+     "xA": "140"
     },
     {
      "R0": 430,
      "B": 30,
      "T": 4,
      "t": 8,
-     "answer": 130
+     "answer": 130,
+     "xC": "400",
+     "xn": 2,
+     "chain": "400 → 200 → 100 counts per minute",
+     "xCn": "100",
+     "xA": "130"
     },
     {
      "R0": 1625,
      "B": 25,
      "T": 1,
      "t": 4,
-     "answer": 125
+     "answer": 125,
+     "xC": "1600",
+     "xn": 4,
+     "chain": "1600 → 800 → 400 → 200 → 100 counts per minute",
+     "xCn": "100",
+     "xA": "125"
     },
     {
      "R0": 680,
      "B": 40,
      "T": 6,
      "t": 18,
-     "answer": 120
+     "answer": 120,
+     "xC": "640",
+     "xn": 3,
+     "chain": "640 → 320 → 160 → 80 counts per minute",
+     "xCn": "80",
+     "xA": "120"
     }
    ],
-   "feedback": "Take off the background first, halve what is left once for each half-life, then add the background back on: the counter still picks up background.",
+   "feedback": "Take off the background first, halve what is left once for each half-life, then add the background back on: the counter still picks up background.\nfrom the source = {R0} − {B}\nfrom the source = {xC} counts per minute\nnumber of half-lives = {t} ÷ {T}\nnumber of half-lives = {xn}\nHalve once for each half-life: {chain}.\nreading = {xCn} + {B}\nreading = {xA} counts per minute",
    "tests": {
     "wrong_from": [
      "R0/2**(t/T)",
@@ -11206,30 +11495,45 @@
     {
      "A0": 900,
      "t": 276,
-     "answer": 225
+     "answer": 225,
+     "xn": 2,
+     "chain": "900 → 450 → 225 Bq",
+     "xA": "225"
     },
     {
      "A0": 1600,
      "t": 414,
-     "answer": 200
+     "answer": 200,
+     "xn": 3,
+     "chain": "1600 → 800 → 400 → 200 Bq",
+     "xA": "200"
     },
     {
      "A0": 4000,
      "t": 276,
-     "answer": 1000
+     "answer": 1000,
+     "xn": 2,
+     "chain": "4000 → 2000 → 1000 Bq",
+     "xA": "1000"
     },
     {
      "A0": 3200,
      "t": 552,
-     "answer": 200
+     "answer": 200,
+     "xn": 4,
+     "chain": "3200 → 1600 → 800 → 400 → 200 Bq",
+     "xA": "200"
     },
     {
      "A0": 720,
      "t": 414,
-     "answer": 90
+     "answer": 90,
+     "xn": 3,
+     "chain": "720 → 360 → 180 → 90 Bq",
+     "xA": "90"
     }
    ],
-   "feedback": "The 210 in polonium-210 is its mass number. It plays no part in a half-life calculation.",
+   "feedback": "The 210 in polonium-210 is its mass number. It plays no part in a half-life calculation.\nnumber of half-lives = {t} ÷ 138\nnumber of half-lives = {xn}\nHalve once for each half-life: {chain}.\nactivity = {xA} Bq",
    "tests": {
     "wrong_from": [
      "A0/2**(t/210)"
@@ -11259,20 +11563,26 @@
     {
      "A0": 2000,
      "A1": 500,
-     "answer": 2
+     "answer": 2,
+     "chain": "2000 → 1000 → 500 Bq",
+     "xA": "2"
     },
     {
      "A0": 800,
      "A1": 200,
-     "answer": 2
+     "answer": 2,
+     "chain": "800 → 400 → 200 Bq",
+     "xA": "2"
     },
     {
      "A0": 1200,
      "A1": 300,
-     "answer": 2
+     "answer": 2,
+     "chain": "1200 → 600 → 300 Bq",
+     "xA": "2"
     }
    ],
-   "feedback": "Start at {A0} Bq and keep halving until you reach {A1} Bq. Each halving is one half-life.",
+   "feedback": "Start at {A0} Bq and keep halving until you reach {A1} Bq. Each halving is one half-life.\nHalve: {chain}.\nnumber of half-lives = {xA}",
    "tests": {
     "wrong_from": [
      "A0/A1",
@@ -11303,20 +11613,26 @@
     {
      "A0": 600,
      "A1": 75,
-     "answer": 3
+     "answer": 3,
+     "chain": "600 → 300 → 150 → 75 Bq",
+     "xA": "3"
     },
     {
      "A0": 3200,
      "A1": 400,
-     "answer": 3
+     "answer": 3,
+     "chain": "3200 → 1600 → 800 → 400 Bq",
+     "xA": "3"
     },
     {
      "A0": 2000,
      "A1": 250,
-     "answer": 3
+     "answer": 3,
+     "chain": "2000 → 1000 → 500 → 250 Bq",
+     "xA": "3"
     }
    ],
-   "feedback": "Start at {A0} Bq and keep halving until you reach {A1} Bq. Each halving is one half-life.",
+   "feedback": "Start at {A0} Bq and keep halving until you reach {A1} Bq. Each halving is one half-life.\nHalve: {chain}.\nnumber of half-lives = {xA}",
    "tests": {
     "wrong_from": [
      "A0/A1",
@@ -11347,30 +11663,40 @@
     {
      "A0": 9600,
      "A1": 300,
-     "answer": 5
+     "answer": 5,
+     "chain": "9600 → 4800 → 2400 → 1200 → 600 → 300 Bq",
+     "xA": "5"
     },
     {
      "A0": 6400,
      "A1": 400,
-     "answer": 4
+     "answer": 4,
+     "chain": "6400 → 3200 → 1600 → 800 → 400 Bq",
+     "xA": "4"
     },
     {
      "A0": 4800,
      "A1": 300,
-     "answer": 4
+     "answer": 4,
+     "chain": "4800 → 2400 → 1200 → 600 → 300 Bq",
+     "xA": "4"
     },
     {
      "A0": 1600,
      "A1": 100,
-     "answer": 4
+     "answer": 4,
+     "chain": "1600 → 800 → 400 → 200 → 100 Bq",
+     "xA": "4"
     },
     {
      "A0": 9600,
      "A1": 600,
-     "answer": 4
+     "answer": 4,
+     "chain": "9600 → 4800 → 2400 → 1200 → 600 Bq",
+     "xA": "4"
     }
    ],
-   "feedback": "Start at {A0} Bq and keep halving until you reach {A1} Bq. Each halving is one half-life.",
+   "feedback": "Start at {A0} Bq and keep halving until you reach {A1} Bq. Each halving is one half-life.\nHalve: {chain}.\nnumber of half-lives = {xA}",
    "tests": {
     "wrong_from": [
      "A0/A1",
@@ -12533,6 +12859,7 @@
     "c": "Give the mass number too: which isotope of carbon?",
     "carbon dioxide": "Carbon dioxide is a compound. Name the isotope: carbon and its mass number."
    },
+   "model": "carbon-14",
    "use": [
     "check",
     "fix"
@@ -12552,22 +12879,30 @@
    "variants": [
     {
      "frac": "half",
-     "answer": 5730
+     "answer": 5730,
+     "xn": 1,
+     "xA": "5730"
     },
     {
      "frac": "a quarter",
-     "answer": 11460
+     "answer": 11460,
+     "xn": 2,
+     "xA": "11 460"
     },
     {
      "frac": "an eighth",
-     "answer": 17190
+     "answer": 17190,
+     "xn": 3,
+     "xA": "17 190"
     },
     {
      "frac": "a sixteenth",
-     "answer": 22920
+     "answer": 22920,
+     "xn": 4,
+     "xA": "22 920"
     }
    ],
-   "feedback": "Count the half-lives: half is 1, a quarter is 2, an eighth is 3, a sixteenth is 4. Age = number of half-lives × 5730 years.",
+   "feedback": "Count the half-lives: half is 1, a quarter is 2, an eighth is 3, a sixteenth is 4. Here {frac} is {xn}.\nage = {xn} × 5730\nage = {xA} years",
    "key_terms": [
     "carbon dating",
     "half-life"
@@ -15610,6 +15945,7 @@
     "u": "Give the mass number too: uranium-235.",
     "235": "Give the name too: uranium-235."
    },
+   "model": "uranium-235",
    "use": [
     "check",
     "fix"
@@ -16300,35 +16636,41 @@
     {
      "k": 2,
      "n": 5,
-     "answer": 10
+     "answer": 10,
+     "xA": "10"
     },
     {
      "k": 3,
      "n": 4,
-     "answer": 12
+     "answer": 12,
+     "xA": "12"
     },
     {
      "k": 3,
      "n": 7,
-     "answer": 21
+     "answer": 21,
+     "xA": "21"
     },
     {
      "k": 2,
      "n": 12,
-     "answer": 24
+     "answer": 24,
+     "xA": "24"
     },
     {
      "k": 3,
      "n": 20,
-     "answer": 60
+     "answer": 60,
+     "xA": "60"
     },
     {
      "k": 2,
      "n": 25,
-     "answer": 50
+     "answer": 50,
+     "xA": "50"
     }
    ],
-   "feedback": "Neutrons released = neutrons per fission × number of fissions.",
+   "feedback": "Neutrons released = neutrons per fission × number of fissions.\nneutrons = {k} × {n}\nneutrons = {xA}",
    "key_terms": [
     "fission",
     "neutron"
@@ -16360,31 +16702,35 @@
      "Z1": 38,
      "X1": "Sr",
      "k": 3,
-     "answer": 143
+     "answer": 143,
+     "xA": "143"
     },
     {
      "A1": 146,
      "Z1": 57,
      "X1": "La",
      "k": 3,
-     "answer": 87
+     "answer": 87,
+     "xA": "87"
     },
     {
      "A1": 100,
      "Z1": 40,
      "X1": "Zr",
      "k": 2,
-     "answer": 134
+     "answer": 134,
+     "xA": "134"
     },
     {
      "A1": 95,
      "Z1": 39,
      "X1": "Y",
      "k": 2,
-     "answer": 139
+     "answer": 139,
+     "xA": "139"
     }
    ],
-   "feedback": "Mass numbers: 235 + 1 = 236. Take off the first nucleus and the neutrons: what's left is the other nucleus.",
+   "feedback": "Mass numbers balance. Take off the first nucleus and the neutrons: what's left is the other nucleus.\nmass number on left = 235 + 1\nmass number on left = 236\nother nucleus = 236 − {A1} − {k}\nother nucleus = {xA}",
    "key_terms": [
     "fission",
     "daughter nuclei"
@@ -16502,7 +16848,8 @@
      "A2": 92,
      "X2": "Kr",
      "k": 3,
-     "answer": 36
+     "answer": 36,
+     "xA": "36"
     },
     {
      "A1": 140,
@@ -16511,7 +16858,8 @@
      "A2": 94,
      "X2": "Sr",
      "k": 2,
-     "answer": 38
+     "answer": 38,
+     "xA": "38"
     },
     {
      "A1": 137,
@@ -16520,7 +16868,8 @@
      "A2": 96,
      "X2": "Rb",
      "k": 3,
-     "answer": 37
+     "answer": 37,
+     "xA": "37"
     },
     {
      "A1": 144,
@@ -16529,10 +16878,11 @@
      "A2": 89,
      "X2": "Kr",
      "k": 3,
-     "answer": 36
+     "answer": 36,
+     "xA": "36"
     }
    ],
-   "feedback": "Atomic numbers balance: 92 + 0 = {Z1} + ? + 0. Neutrons have atomic number 0.",
+   "feedback": "Atomic numbers balance. Neutrons have atomic number 0.\n92 + 0 = {Z1} + ? + 0\n? = 92 − {Z1}\n? = {xA}",
    "key_terms": [
     "fission",
     "nuclear equation"
@@ -16941,50 +17291,77 @@
     {
      "k": 2,
      "g": 3,
-     "answer": 4
+     "answer": 4,
+     "xg": 2,
+     "xp": "²",
+     "xA": "4"
     },
     {
      "k": 2,
      "g": 7,
-     "answer": 64
+     "answer": 64,
+     "xg": 6,
+     "xp": "⁶",
+     "xA": "64"
     },
     {
      "k": 3,
      "g": 7,
-     "answer": 729
+     "answer": 729,
+     "xg": 6,
+     "xp": "⁶",
+     "xA": "729"
     },
     {
      "k": 2,
      "g": 6,
-     "answer": 32
+     "answer": 32,
+     "xg": 5,
+     "xp": "⁵",
+     "xA": "32"
     },
     {
      "k": 3,
      "g": 4,
-     "answer": 27
+     "answer": 27,
+     "xg": 3,
+     "xp": "³",
+     "xA": "27"
     },
     {
      "k": 2,
      "g": 5,
-     "answer": 16
+     "answer": 16,
+     "xg": 4,
+     "xp": "⁴",
+     "xA": "16"
     },
     {
      "k": 3,
      "g": 5,
-     "answer": 81
+     "answer": 81,
+     "xg": 4,
+     "xp": "⁴",
+     "xA": "81"
     },
     {
      "k": 2,
      "g": 8,
-     "answer": 128
+     "answer": 128,
+     "xg": 7,
+     "xp": "⁷",
+     "xA": "128"
     },
     {
      "k": 3,
      "g": 6,
-     "answer": 243
+     "answer": 243,
+     "xg": 5,
+     "xp": "⁵",
+     "xA": "243"
     }
    ],
-   "feedback": "Each generation multiplies by the number of neutrons: generation g has k^(g−1) fissions.",
+   "feedback": "Generation 1 has 1 fission, and each generation multiplies by the number of neutrons, {k}. Generation {g} is {xg} multiplications after generation 1.\nfissions = {k}{xp}\nfissions = {xA}",
    "key_terms": [
     "chain reaction"
    ],
@@ -17315,30 +17692,45 @@
     {
      "n": 500,
      "k": 3,
-     "answer": 1000
+     "answer": 1000,
+     "xn": "500",
+     "xR": "1500",
+     "xA": "1000"
     },
     {
      "n": 1200,
      "k": 3,
-     "answer": 2400
+     "answer": 2400,
+     "xn": "1200",
+     "xR": "3600",
+     "xA": "2400"
     },
     {
      "n": 4000,
      "k": 3,
-     "answer": 8000
+     "answer": 8000,
+     "xn": "4000",
+     "xR": "12 000",
+     "xA": "8000"
     },
     {
      "n": 25000,
      "k": 3,
-     "answer": 50000
+     "answer": 50000,
+     "xn": "25 000",
+     "xR": "75 000",
+     "xA": "50 000"
     },
     {
      "n": 800,
      "k": 3,
-     "answer": 1600
+     "answer": 1600,
+     "xn": "800",
+     "xR": "2400",
+     "xA": "1600"
     }
    ],
-   "feedback": "At a steady rate, on average one neutron from each fission causes another fission. Neutrons released = fissions × neutrons each, and the rest escape or are absorbed without causing fission.",
+   "feedback": "At a steady rate, on average one neutron from each fission causes another fission. The rest escape or are absorbed without causing fission.\nneutrons released = {xn} × {k}\nneutrons released = {xR}\nnot causing fission = {xR} − {xn}\nnot causing fission = {xA}",
    "key_terms": [
     "chain reaction",
     "control rods"
@@ -17430,6 +17822,7 @@
     "u 235 atom": "Say nuclei: it is the nucleus that absorbs the neutron.",
     "uranium atoms": "Say uranium-235 nuclei: it is the nucleus that absorbs the neutron."
    },
+   "model": "uranium-235",
    "use": [
     "check",
     "fix"
@@ -20373,7 +20766,11 @@
      "zb": 1,
      "Xb": "H",
      "rest": " + [[1|0|n]]",
-     "answer": 3
+     "answer": 3,
+     "xm": 1,
+     "xab": 4,
+     "xr": "a neutron",
+     "xA": "3"
     },
     {
      "a": 2,
@@ -20381,7 +20778,11 @@
      "zb": 1,
      "Xb": "H",
      "rest": " + [[1|0|n]]",
-     "answer": 4
+     "answer": 4,
+     "xm": 1,
+     "xab": 5,
+     "xr": "a neutron",
+     "xA": "4"
     },
     {
      "a": 1,
@@ -20389,7 +20790,11 @@
      "zb": 1,
      "Xb": "H",
      "rest": " + γ",
-     "answer": 3
+     "answer": 3,
+     "xm": 0,
+     "xab": 3,
+     "xr": "a gamma ray",
+     "xA": "3"
     },
     {
      "a": 2,
@@ -20397,10 +20802,14 @@
      "zb": 2,
      "Xb": "He",
      "rest": " + [[1|1|H]]",
-     "answer": 4
+     "answer": 4,
+     "xm": 1,
+     "xab": 5,
+     "xr": "a proton",
+     "xA": "4"
     }
    ],
-   "feedback": "Mass numbers balance: add the two mass numbers on the left, then take off anything else on the right.",
+   "feedback": "Mass numbers balance: add the two mass numbers on the left, then take off anything else on the right ({xr} has mass number {xm}).\n{a} + {b} = ? + {xm}\n? = {xab} − {xm}\n? = {xA}",
    "key_terms": [
     "fusion",
     "nuclear equation"

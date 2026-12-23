@@ -7,6 +7,46 @@
 # (examiners credited x-rays for sterilising), and night vision / heaters never offer "damage to surface cells" as wrong for infrared.
 
 
+import math as _wm
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def wn(x, p=3):
+    """A number for worked working, shown the way the page shows answers: 3 significant figures,
+    standard form for very big or very small numbers, a space in numbers of 10 000 and over."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wm.floor(_wm.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else "%g" % float("%.*g" % (p, x))
+    if "." not in s and len(s.lstrip("-")) > 4:
+        s = s[:-3] + " " + s[-3:]
+    return s.replace("-", "−")
+
+
+def wb(x):
+    """wn(x), in brackets when it is in standard form, so 1 ÷ (1.25 × 10⁶) reads one way only."""
+    s = wn(x)
+    return "(" + s + ")" if "×" in s else s
+
+
+def work(item_id, fb, fields=None):
+    """Worked working in a numeric item's feedback. fb: one text, or {"a": .., "b": .., "c": ..} after split().
+    fields(v) returns the extra variant fields the working uses (converted units, steps); xA is the answer as shown."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.pop("_", None)   # "_": a check run inside fields(), not data
+            v["xA"] = wn(v["answer"])
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+
+
 # =====================================================================
 # S26 Uses and dangers of EM waves
 # =====================================================================
@@ -397,7 +437,7 @@ typed("S26-31", "P3.13", 1, "Give one way a person can reduce the risk of harm f
                         ["limit", "exposure"], ["minimise", "exposure"], ["minimize", "exposure"], ["lower", "exposure"],
                         ["avoid", "sunbathing"], ["avoid", "sunbathe"], ["stop", "sunbathing"]],
       reject_words=["never", "no", "nothing", "without", "off", "remove", "sunbed", "sunbeds", "longer", "lead"],
-      not_with=["S26-25", "S26-27"])
+      not_with=["S26-25", "S26-27"], model="Wear sunscreen")
 
 mcq("S26-32", "P3.13", 1, "What harm can too much exposure to gamma rays do to the human body?",
     [o("Mutations in cells, which can lead to cancer", True),
@@ -517,6 +557,11 @@ numeric("S27-10c", "P3.15", 3, "A ray of light hits a flat mirror. The angle bet
         "°", [{"x": x, "answer": x / 2} for x in (50, 70, 84, 110, 130, 36)],
         FB_R + " The angle between the two rays is the angle of incidence plus the angle of reflection, which are equal, so halve it.",
         ["law of reflection", "angle of incidence", "angle of reflection"], wrong_from=["x", "90-x/2", "180-x", "90-x"], band="angle between the rays given")
+work("S27-10a", FB_R + "\nangle of reflection = angle of incidence\nangle of reflection = {i}°")
+work("S27-10b", FB_R + " The angle given is to the mirror, so take it away from 90°. Examiners report students quoting the angle to the surface instead.\n"
+     "angle of incidence = 90° − {g}°\nangle of incidence = {xA}°\nangle of reflection = {xA}°")
+work("S27-10c", FB_R + " The angle between the two rays is the angle of incidence plus the angle of reflection, which are equal, so halve it.\n"
+     "angle of reflection = {x}° ÷ 2\nangle of reflection = {xA}°")
 
 mcq("S27-11", "P3.15", 1, "Which of these is the law of reflection?",
     [o("The angle of incidence equals the angle of reflection.", True),
@@ -560,6 +605,8 @@ numeric("S27-15", "P3.15", 3, "Two flat mirrors are joined at a right angle (90�
         "°", [{"i": i, "answer": 90 - i} for i in (20, 25, 35, 40, 50, 55, 65, 70)],
         "The ray leaves the first mirror at the same angle to its normal as it arrived. The second mirror is at 90° to the first, so its normal is parallel to the first mirror's surface: the angle of incidence at the second mirror is 90° minus the angle of incidence at the first. Sketch it with both normals drawn.",
         ["law of reflection", "normal", "angle of incidence"], wrong_from=["i", "2*i", "180-2*i", "90-2*i"])
+work("S27-15", "The ray leaves the first mirror at the same angle to its normal as it arrived. The second mirror is at 90° to the first, so its normal is parallel to the first mirror's surface. Sketch it with both normals drawn. At the second mirror:\n"
+     "angle of incidence = 90° − {i}°\nangle of incidence = {xA}°")
 
 # ---------- P3.16 ray diagrams ----------
 mcq("S27-20", "P3.16", 1, "What is the normal in a ray diagram?",
@@ -606,6 +653,8 @@ numeric("S27-25", "P3.16", 3, "A ray of light in air enters a rectangular glass 
         "°", [{"i": i, "r": r, "answer": i} for i, r in ((30, "19.5"), (40, "25.4"), (50, "30.7"), (60, "35.3"), (25, "16.4"), (55, "33.1"))],
         "The faces are parallel, so the ray meets the second face at the angle of refraction and bends away from the normal by the same amount it bent towards it going in. It leaves at the original angle of incidence, parallel to the ray that went in.",
         ["refraction", "normal", "ray diagram"], wrong_from=["r", "90-i", "90-r", "i-r", "i+r"], not_with=["S27-24"])
+work("S27-25", "The faces are parallel, so the ray meets the second face at the angle of refraction, {r}°, and bends away from the normal by the same amount it bent towards it going in. It leaves parallel to the ray that went in.\n"
+     "angle leaving = angle of incidence\nangle leaving = {i}°")
 
 mcq("S27-26", "P3.16", 3, "A ray diagram shows light passing from air into glass, with wavefronts drawn on the ray in both materials. How should the wavefronts in the glass be drawn, compared with those in the air?",
     [o("Closer together, because light is slower in glass", True),

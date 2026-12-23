@@ -19,6 +19,61 @@ def r6(x):
     return round(x, 6)
 
 
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def wn(x, p=3):
+    """A number for worked working, shown the way the page shows answers: 3 significant figures,
+    standard form for very big or very small numbers, a space in numbers of 10 000 and over."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _m.floor(_m.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else "%g" % float("%.*g" % (p, x))
+    if "." not in s and len(s.lstrip("-")) > 4:
+        s = s[:-3] + " " + s[-3:]
+    return s.replace("-", "−")
+
+
+def wb(x):
+    """wn(x), in brackets when it is in standard form, so 1 ÷ (1.25 × 10⁶) reads one way only."""
+    s = wn(x)
+    return "(" + s + ")" if "×" in s else s
+
+
+def work(item_id, fb, fields=None):
+    """Worked working in a numeric item's feedback. fb: one text, or {"a": .., "b": .., "c": ..} after split().
+    fields(v) returns the extra variant fields the working uses (converted units, steps); xA is the answer as shown."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.pop("_", None)   # "_": a check run inside fields(), not data
+            v["xA"] = wn(v["answer"])
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+
+
+def _s4(d):
+    """sin d to 4 significant figures, as a student writes it down (3 can shift the last figure of the answer)."""
+    return float("%.4g" % _sin(d))
+
+
+def wn4(x):
+    """A sine or a step to 4 significant figures, trailing zeros kept (0.7660)."""
+    return "%#.4g" % x
+
+
+def _same(x, v):
+    """A step worked from rounded values must still give the answer as shown."""
+    assert wn(x) == wn(v["answer"]), (wn(x), v)
+    return x
+
+
 def _far(v, keys):
     """Every common wrong method must land well away from the answer (more than 2%), or the variant is not used."""
     a = v["answer"]
@@ -149,6 +204,7 @@ for s in [50, 62, 35, 71, 48, 25]:
 numeric("S28-11", "P3.17", 1, "On a student's tracing, the incident ray makes an angle of {s}° with the side of the glass block. What is the angle of incidence?", "°", v,
         "Angles are measured from the normal, which is at 90° to the side. Angle of incidence = 90° − the angle to the side.",
         ["angle of incidence", "normal"], wrong_from=["w1", "w2"])
+work("S28-11", "Angles are measured from the normal, which is at 90° to the side.\nangle of incidence = 90° − {s}°\nangle of incidence = {xA}°")
 
 # ---------------- P3.18 n = sin i / sin r ----------------
 v = []
@@ -176,6 +232,12 @@ numeric("S28-12", "P3.18", 1, "A ray of light passes {dir}. {how} Calculate the 
         "n = sin i ÷ sin r, where i is the angle in air and r is the angle in the {m}, both measured from the normal. Use the sines of the angles, not the angles themselves.",
         ["refractive index", "angle of incidence", "angle of refraction"], wrong_from=["w1", "w2", "w3"])
 split("S28-12", lambda x: x["band"], notes=("angles from the normal", "angles given to the surface", "ray leaving the material"))
+_N = "n = sin i ÷ sin r\nn = sin {i}° ÷ sin {r}°\nn = {xsi} ÷ {xsr}\nn = {xA}"
+work("S28-12", {"a": "i is the angle in air and r is the angle in the {m}, both measured from the normal. Use the sines of the angles, not the angles themselves.\n" + _N,
+                "b": "Angles are measured from the normal, which is at 90° to the surface. Then use the sines of the angles, not the angles themselves.\n"
+                     "i = 90° − {gi}°\ni = {i}°\nr = 90° − {gr}°\nr = {r}°\n" + _N,
+                "c": "i is always the angle in air and r the angle in the {m}, even when the ray is leaving the {m}. Use the sines of the angles, not the angles themselves.\n" + _N},
+     lambda v: {"gi": 90 - v["i"], "gr": 90 - v["r"], "xsi": wn4(_s4(v["i"])), "xsr": wn4(_s4(v["r"])), "_": _same(_s4(v["i"]) / _s4(v["r"]), v)})
 
 v = []
 for n, i, mat, m in [(1.50, 40, "a glass block", "glass"), (1.50, 60, "a glass block", "glass"), (1.52, 30, "a glass block", "glass"),
@@ -201,6 +263,15 @@ numeric("S28-13", "P3.18", 2, "A ray of light {q} Give your answer to 3 signific
         "n = sin i ÷ sin r, with i the angle in air and r the angle in the material. Rearrange for the sine you need, then use sin⁻¹ (shift sin) to get the angle. The angle in air is always the bigger one.",
         ["refractive index", "angle of refraction", "angle of incidence"], wrong_from=["w1", "w2", "w3"])
 split("S28-13", lambda x: x["band"], notes=("angle of incidence given", "angle to the surface given", "ray leaving the material"), levels=(2, 2, 3))
+_R = "n = sin i ÷ sin r\n{n} = sin {i}° ÷ sin r\nsin r = sin {i}° ÷ {n}\nsin r = {xsi} ÷ {n}\nsin r = {xsr}\nr = sin⁻¹ {xsr}\nr = {xA}°"
+work("S28-13", {"a": "i is the angle in air and r the angle in the {m}. Substitute, rearrange for sin r, then use sin⁻¹ (shift sin) to get the angle.\n" + _R,
+                "b": "Angles are measured from the normal, which is at 90° to the surface. Then substitute, rearrange for sin r, and use sin⁻¹ (shift sin).\n"
+                     "i = 90° − {gi}°\ni = {i}°\n" + _R,
+                "c": "i is always the angle in air, here the unknown, and r the angle in the {m}. Substitute, rearrange for sin i, then use sin⁻¹ (shift sin). The angle in air is always the bigger one.\n"
+                     "n = sin i ÷ sin r\n{n} = sin i ÷ sin {i}°\nsin i = {n} × sin {i}°\nsin i = {n} × {xsi}\nsin i = {xsr}\ni = sin⁻¹ {xsr}\ni = {xA}°"},
+     lambda v: {"gi": 90 - v["i"], "xsi": wn4(_s4(v["i"])),
+                "xsr": wn4(_s4(v["i"]) * float(v["n"]) if v["band"] == 2 else _s4(v["i"]) / float(v["n"])),
+                "_": _same(_asin(float(wn4(_s4(v["i"]) * float(v["n"]) if v["band"] == 2 else _s4(v["i"]) / float(v["n"])))), v)})
 
 mcq("S28-14", "P3.18", 1, "A ray of light passes from air into a glass block. The angle of incidence is 55° and the angle of refraction is 33°. Which calculation gives the refractive index of the glass?",
     [o("sin 55° ÷ sin 33°", True),
@@ -267,6 +338,8 @@ for x, y in [(0.6, 0.9), (0.5, 0.8), (0.5, 0.7), (0.54, 0.9), (0.4, 0.7)]:
 numeric("S28-20", "P3.19", 3, "A student measures the angle of refraction for several angles of incidence. The graph shows her line of best fit for sin i against sin r. Use the graph to find the refractive index of the glass.", "", v,
         "n = sin i ÷ sin r, so on a graph of sin i (up) against sin r (across) the gradient is n.\nUse a big triangle: gradient = change in sin i ÷ change in sin r.",
         ["refractive index", "gradient"], wrong_from=["w1", "w2"], tol=dict(abs=0.04), graph=GR(0, 0), not_with=["S28-22", "S28-21"])
+work("S28-20", "n = sin i ÷ sin r, so on a graph of sin i (up) against sin r (across) the gradient is n. Use a big triangle, from the origin to a point far along the line such as ({x}, {y}).\n"
+     "gradient = change in sin i ÷ change in sin r\ngradient = {y} ÷ {x}\ngradient = {xA}\nn = {xA}")
 
 v = []
 for x, y in [(0.9, 0.6), (0.8, 0.5), (0.9, 0.54), (0.7, 0.5), (0.7, 0.44)]:
@@ -276,6 +349,9 @@ numeric("S28-21", "P3.19", 3, "A student measures the angle of refraction for se
         ["refractive index", "gradient"], wrong_from=["w1", "w2"], tol=dict(abs=0.05),
         graph=dict(kind="line", xlabel="sin i", ylabel="sin r", xmax=1.0, xstep=0.1, ymax=0.8, ystep=0.1, lines=[dict(pts=[[0, 0], ["{hx}", "{hy}"], ["{x}", "{y}"]])]),
         not_with=["S28-22", "S28-20"])
+work("S28-21", "With sin r up and sin i across, the gradient is sin r ÷ sin i, which is 1 ÷ n. Use a big triangle, from the origin to a point far along the line such as ({x}, {y}). A refractive index is always more than 1.\n"
+     "gradient = change in sin r ÷ change in sin i\ngradient = {y} ÷ {x}\ngradient = {xg}\ngradient = 1 ÷ n\n{xg} = 1 ÷ n\nn = 1 ÷ {xg}\nn = {xA}",
+     lambda v: {"xg": wn(v["y"] / v["x"]), "_": _same(1 / float(wn(v["y"] / v["x"])), v)})
 
 typed("S28-22", "P3.19", 2, "A student plots sin i on the y-axis against sin r on the x-axis. The points lie on a straight line through the origin. Which feature of the line gives the refractive index of the glass?", "One word",
       ["gradient", "slope", "the gradient of the line", "gradient of the graph", "slope of the line", "steepness", "the gradient of the line of best fit", "gradient of line of best fit",
@@ -331,6 +407,10 @@ for vals, bad in [((1.48, 1.52, 1.71, 1.50), 2), ((1.55, 1.36, 1.57, 1.53), 1), 
 numeric("S28-25", "P3.19", 2, "A student calculates the refractive index of a glass block at four different angles of incidence. Her values are {a}, {b}, {c} and {d}. What is the best value for the refractive index from her results?", "", v,
         "One value is anomalous: it is far from the others. Leave it out, then find the mean of the other three.",
         ["refractive index", "anomalous", "mean"], wrong_from=["w1", "w2"])
+work("S28-25", "One value, {xbad}, is anomalous: it is far from the others. Leave it out, then find the mean of the other three.\n"
+     "mean = ({g1} + {g2} + {g3}) ÷ 3\nmean = {xS} ÷ 3\nmean = {xM}",
+     lambda v: (lambda g, b: {"g1": g[0], "g2": g[1], "g3": g[2], "xbad": b, "xS": "%.2f" % sum(float(x) for x in g), "xM": "%.2f" % v["answer"]})(
+         [x for x in (v["a"], v["b"], v["c"], v["d"]) if x != "%.2f" % v["w2"]], "%.2f" % v["w2"]))
 
 spot("S28-26", "P3.19", 2, "A student writes a method for measuring the refractive index of a glass block.",
      ["Place the block on paper and draw round it.", "Shine a narrow ray from a ray box at one side of the block.", "Mark the rays with crosses, then remove the block and join them.",
@@ -373,7 +453,7 @@ typed("S29-02", "P3.20", 1, "Light can travel along a bent glass fibre without e
           "dispersion": "Dispersion splits light into colours. The light stays in the fibre by total internal reflection.",
           "partial reflection": "If only part of the light reflected, the rest would escape. It is total internal reflection."},
       accept_if=[["total", "internal", "reflection"], ["totally", "internally", "reflected"], ["total", "internal", "reflected"], ["totally", "internal", "reflection"]],
-      reject_words=["refraction", "refracted", "refracts", "refract", "not", "partial", "partly"])
+      reject_words=["refraction", "refracted", "refracts", "refract", "not", "partial", "partly"], model="total internal reflection")
 
 mcq("S29-03", "P3.20", 2, "An optical fibre has a glass core, surrounded by a layer of a different glass. Why must the core have a higher refractive index than the layer around it?",
     [o("So light can be totally internally reflected at the side of the core.", True),
@@ -578,6 +658,8 @@ for f in [48, 49, 46, 51, 50, 52]:
 numeric("S29-18", "P3.21", 2, "A student shines a ray into a semicircular glass block through its curved side, aimed at the centre of the flat side. She turns the block until the ray leaving the flat side just travels along it. Inside the block, the ray now makes an angle of {f}° with the flat side. What is the critical angle for the glass?", "°", v,
         "The critical angle is an angle of incidence, so it is measured from the normal, not from the flat side. Critical angle = 90° − the angle to the flat side.",
         ["critical angle", "normal", "semicircular block"], wrong_from=["w1", "w2"], not_with=["S29-63"])
+work("S29-18", "The critical angle is an angle of incidence, so it is measured from the normal, not from the flat side. The normal is at 90° to the flat side.\n"
+     "critical angle = 90° − {f}°\ncritical angle = {xA}°")
 
 mcq("S29-19", "P3.21", 3, "Why is there no critical angle for light going from air into glass?",
     [o("The ray bends towards the normal, so its angle of refraction never reaches 90°.", True),
@@ -600,12 +682,30 @@ for c, mat in [(42, "a glass block"), (49, "water"), (24.4, "diamond"), (39, "a 
 for i, r in [(50, 29), (44, 28), (60, 33), (33, 21), (50, 34)]:
     n = _sin(i) / _sin(r)
     c = _asin(1 / n)
-    v.append(_far({"band": 2, "q": "A ray of light passes from air into a block of a clear material. The angle of incidence is {}° and the angle of refraction is {}°. Calculate the critical angle for the material. Give your answer to 3 significant figures.".format(i, r),
+    v.append(_far({"band": 2, "i": i, "r": r, "q": "A ray of light passes from air into a block of a clear material. The angle of incidence is {}° and the angle of refraction is {}°. Calculate the critical angle for the material. Give your answer to 3 significant figures.".format(i, r),
                    "u": "°", "answer": r6(c), "w1": _asin(r / i), "w2": 90 - c, "w3": 1 / n}, ["w1", "w2", "w3"]))
 numeric("S29-20", "P3.22", 1, "{q}", "{u}", v,
         "sin c = 1 ÷ n. To find c, work out 1 ÷ n, then use sin⁻¹ (shift sin). To find n, substitute sin c first, then rearrange. A refractive index is always more than 1.",
         ["critical angle", "refractive index"], wrong_from=["w1", "w2", "w3"])
 split("S29-20", lambda x: x["band"], notes=("critical angle from n", "n from the critical angle", "n from i and r first"))
+def _crit(v):
+    if v["band"] == 0:
+        s1 = float(wn4(1 / float(v["n"])))
+        return {"xs": wn4(s1), "_": _same(_asin(s1), v)}
+    if v["band"] == 1:
+        c = _asin(1 / v["answer"])
+        s1 = _s4(c)
+        return {"c": wn(c), "xs": wn4(s1), "_": _same(1 / s1, v)}
+    n = float(wn4(_s4(v["i"]) / _s4(v["r"])))
+    s1 = float(wn4(1 / n))
+    return {"xsi": wn4(_s4(v["i"])), "xsr": wn4(_s4(v["r"])), "xn": wn4(n), "xs": wn4(s1), "_": _same(_asin(s1), v)}
+
+
+work("S29-20", {"a": "Substitute n, work out 1 ÷ n, then use sin⁻¹ (shift sin) to get the angle.\nsin c = 1 ÷ n\nsin c = 1 ÷ {n}\nsin c = {xs}\nc = sin⁻¹ {xs}\nc = {xA}°",
+                "b": "Substitute the critical angle first, then rearrange. A refractive index is always more than 1.\nsin c = 1 ÷ n\nsin {c}° = 1 ÷ n\n{xs} = 1 ÷ n\nn = 1 ÷ {xs}\nn = {xA}",
+                "c": "First find n from the angles in air and in the material, then use sin c = 1 ÷ n.\n"
+                     "n = sin i ÷ sin r\nn = sin {i}° ÷ sin {r}°\nn = {xsi} ÷ {xsr}\nn = {xn}\nsin c = 1 ÷ n\nsin c = 1 ÷ {xn}\nsin c = {xs}\nc = sin⁻¹ {xs}\nc = {xA}°"},
+     _crit)
 
 twotier("S29-21", "P3.22", 3, "Light travels inside a block of {m} with a refractive index of {n}. It meets the boundary with air at an angle of incidence of {i}°.",
         "Is the light totally internally reflected?",

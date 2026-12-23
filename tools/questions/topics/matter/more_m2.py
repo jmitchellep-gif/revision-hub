@@ -23,12 +23,15 @@ def _m(x):
 # ---------------- P5.16 absolute zero ----------------
 v = []
 for p1, p2 in [(100, 138), (95, 131), (110, 152), (104, 144), (120, 165), (105, 144)]:
-    v.append({"p1": p1, "p2": p2, "answer": round(-p1 * 100 / (p2 - p1), 6)})
+    r = (p2 - p1) / 100
+    n = p1 / r
+    v.append({"p1": p1, "p2": p2, "answer": round(-p1 * 100 / (p2 - p1), 6), "r": "%g" % r, "n": "%d" % round(n), "ans": _m(-round(n))})
 numeric("S42-22", "P5.16", 3,
         "A student heats a sealed flask of air and measures its pressure. The volume stays the same. At 0 °C the pressure is {p1} kPa; at 100 °C it is {p2} kPa. "
         "Her graph of pressure against temperature in °C is a straight line. Use her results to estimate the temperature, in °C, at which the pressure of the air would fall to zero.",
         "°C", v,
-        "The pressure changes by ({p2} − {p1}) ÷ 100 kPa for each degree. Dividing {p1} kPa by this gives how many degrees below 0 °C the pressure reaches zero. "
+        "Find how much the pressure changes for each degree. Dividing {p1} kPa by this gives how many degrees below 0 °C the pressure reaches zero.\n"
+        "Change per °C = ({p2} − {p1}) ÷ 100\nChange per °C = {r} kPa\nDegrees below 0 °C = {p1} ÷ {r}\nDegrees below 0 °C = {n}\nT = 0 − {n}\nT = {ans} °C\n"
         "The estimate must come from the data: writing −273 °C without using the results earns no marks. Real results have errors, so the estimate is close to −273 °C, not exact.",
         ["absolute zero", "extrapolate", "pressure"],
         wrong_from=["-273", "-p1", "-p2", "-(p2-p1)", "-100*p2/(p2-p1)", "100*p1/(p2-p1)", "-p1*(p2-p1)/100"], tol=dict(abs=1),
@@ -52,7 +55,7 @@ numeric("S42-24", "P5.17", 2,
         "A sealed flask of gas is cooled in a bath of liquid nitrogen. A temperature probe records the temperature of the gas. The graph shows its temperature, in kelvin, against time. "
         "Use the graph to find the temperature of the gas, in °C, {when}.",
         "°C", v,
-        "Read the temperature in kelvin from the graph ({T} K), then subtract 273 to change it to °C: {T} − 273 = {as} °C.",
+        "Read the temperature in kelvin from the graph, then subtract 273 to change it to °C.\nT = {T} − 273\nT = {as} °C",
         ["kelvin", "Celsius"], wrong_from=["T", "T+273", "273-T"], tol=dict(abs=5),
         graph=dict(kind="line", xlabel="time in minutes", ylabel="temperature in K", xmax=30, ymax=400, xstep=5, ystep=50,
                    lines=[dict(pts=[[0, 360], [5, 280], [10, 220], [15, 170], [20, 130], [25, 110], [30, 90]])]))

@@ -41,6 +41,51 @@ def add(**k):
     k.setdefault("source", "original")
     items.append(k)
 
+
+import math as _wm
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def wn(x, p=3):
+    """A number for worked working, shown the way the page shows answers: 3 significant figures,
+    standard form for very big or very small numbers, a space in numbers of 10 000 and over."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wm.floor(_wm.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else "%g" % float("%.*g" % (p, x))
+    if "." not in s and len(s.lstrip("-")) > 4:
+        s = s[:-3] + " " + s[-3:]
+    return s.replace("-", "−")
+
+
+def wb(x):
+    """wn(x), in brackets when it is in standard form, so 1 ÷ (1.25 × 10⁶) reads one way only."""
+    s = wn(x)
+    return "(" + s + ")" if "×" in s else s
+
+
+def work(item_id, fb, fields=None):
+    """Worked working in a numeric item's feedback. fb: one text, or {"a": .., "b": .., "c": ..} after split().
+    fields(v) returns the extra variant fields the working uses (converted units, steps); xA is the answer as shown."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.pop("_", None)   # "_": a check run inside fields(), not data
+            v["xA"] = wn(v["answer"])
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+
+
+def halving(a0, n, unit=""):
+    """The halvings written out: 800 → 400 → 200 Bq."""
+    return " → ".join(wn(a0 / 2 ** k) for k in range(n + 1)) + (" " + unit if unit else "")
+
 # Real nuclides used in templates (A, Z, symbol, name)
 NUC = [(7, 3, "Li", "lithium-7"), (17, 8, "O", "oxygen-17"), (19, 9, "F", "fluorine-19"), (27, 13, "Al", "aluminium-27"),
        (32, 15, "P", "phosphorus-32"), (56, 26, "Fe", "iron-56"), (14, 6, "C", "carbon-14"), (23, 11, "Na", "sodium-23"), (40, 19, "K", "potassium-40"),
@@ -70,6 +115,8 @@ add(id="S51-01c", star=S, spec="P7.2", type="numeric", level=3, band="use it wit
     feedback="Only the protons in the nucleus carry charge: +1 each. Neutrons add nothing, and electrons are outside the nucleus.",
     tests={"wrong_from": ["p-e", "p+n", "-e", "p+n-e"]},
     key_terms=["nucleus", "relative charge", "proton"])
+work("S51-01c", "Only the protons in the nucleus carry charge: +1 each. Neutrons add nothing, and electrons are outside the nucleus.\n"
+     "relative charge = {p} × (+1)\nrelative charge = +{xA}")
 
 add(id="S51-01b", star=S, spec="P7.2", type="columns", level=2, band="contains + charge",
     stem="Describe the nucleus of an atom. Choose one answer in each column.",
@@ -110,6 +157,8 @@ add(id="S51-04", star=S, spec="P7.2", type="numeric", level=1,
     feedback="A neutral atom has the same number of electrons as protons, and the number of protons is the atomic number.",
     tests={"wrong_from": ["A", "A-Z"]},
     key_terms=["atomic number", "electron"])
+work("S51-04", "A neutral atom has the same number of electrons as protons, and the number of protons is the atomic number.\n"
+     "electrons = atomic number\nelectrons = {xA}")
 
 add(id="S51-05", star=S, spec="P7.2", type="typed", level=1,
     stem="Name the particle in the nucleus that has no electric charge.",
@@ -251,7 +300,7 @@ add(id="S51-17", star=S, spec="P7.3", type="typed", level=2,
                      "it has more neutrons", "has more neutrons", "it has 2 more neutrons", "carbon-14 has more neutrons"],
            "wrong": ["protons", "electrons", "nucleons", "mass", "neutrinos"]},
     feedback="Both are carbon, so both have 6 protons. Carbon-14 has 8 neutrons; carbon-12 has 6.",
-    key_terms=["isotope", "neutron"])
+    key_terms=["isotope", "neutron"], model="neutrons")
 
 PAIRS = [(235, 238, 92, "U"), (12, 14, 6, "C"), (35, 37, 17, "Cl"), (127, 131, 53, "I"), (59, 60, 27, "Co"),
          (39, 40, 19, "K"), (133, 137, 55, "Cs"), (88, 90, 38, "Sr"), (16, 18, 8, "O")]
@@ -262,6 +311,8 @@ add(id="S51-18", star=S, spec="P7.3", type="numeric", level=2,
     feedback="Same element, so same number of protons. The difference in mass number is all neutrons.",
     tests={"wrong_from": ["A2-Z"]},
     key_terms=["isotope", "mass number"])
+work("S51-18", "Same element, so same number of protons. The difference in mass number is all neutrons.\n"
+     "extra neutrons = {A2} − {A1}\nextra neutrons = {xA}")
 
 add(id="S51-19", star=S, spec="P7.3", type="twotier", level=2,
     stem="Look at [[235|92|X]] and [[238|92|X]]. Each nucleus is shown as X instead of its element symbol.",
@@ -443,7 +494,7 @@ add(id="S55-11", star=S, spec="P7.12", type="typed", level=1,
     reject=["half time", "decay time", "activity"],
     tests={"right": ["Half-life", "half life", "halflife", "half lfe"], "wrong": ["half time", "decay", "activity", "lifetime"]},
     feedback="Half-life.",
-    key_terms=["half-life"])
+    key_terms=["half-life"], model="half-life")
 
 add(id="S55-12", star=S, spec="P7.12", type="mcq", level=2,
     stem="Technetium-99m has a half-life of 6 hours. Hospitals make it on site or nearby rather than shipping it from a supplier a day away. Why?",
@@ -506,6 +557,11 @@ add(id="S55-16", star=S, spec="P7.13", type="numeric", level=3,
     feedback="Take off the background first, halve what is left once for each half-life, then add the background back on: the counter still picks up background.",
     tests={"wrong_from": ["R0/2**(t/T)", "(R0-B)/2**(t/T)"]},
     key_terms=["background radiation", "count rate", "half-life"])
+work("S55-16", "Take off the background first, halve what is left once for each half-life, then add the background back on: the counter still picks up background.\n"
+     "from the source = {R0} − {B}\nfrom the source = {xC} counts per minute\nnumber of half-lives = {t} ÷ {T}\nnumber of half-lives = {xn}\n"
+     "Halve once for each half-life: {chain}.\nreading = {xCn} + {B}\nreading = {xA} counts per minute",
+     lambda v: (lambda n: {"xC": wn(v["R0"] - v["B"]), "xn": n, "chain": halving(v["R0"] - v["B"], n, "counts per minute"),
+                           "xCn": wn((v["R0"] - v["B"]) / 2 ** n)})(v["t"] // v["T"]))
 
 v = []
 for A0, n in [(900, 2), (1600, 3), (4000, 2), (3200, 4), (720, 3)]:
@@ -516,6 +572,9 @@ add(id="S55-17", star=S, spec="P7.13", type="numeric", level=2,
     feedback="The 210 in polonium-210 is its mass number. It plays no part in a half-life calculation.",
     tests={"wrong_from": ["A0/2**(t/210)"]},
     key_terms=["half-life", "mass number"])
+work("S55-17", "The 210 in polonium-210 is its mass number. It plays no part in a half-life calculation.\n"
+     "number of half-lives = {t} ÷ 138\nnumber of half-lives = {xn}\nHalve once for each half-life: {chain}.\nactivity = {xA} Bq",
+     lambda v: {"xn": v["t"] // 138, "chain": halving(v["A0"], v["t"] // 138, "Bq")})
 
 v = []
 for A0, A1 in [(2000, 500), (800, 200), (1200, 300), (600, 75), (9600, 300), (6400, 400), (3200, 400), (4800, 300), (1600, 100), (2000, 250), (9600, 600)]:
@@ -704,8 +763,27 @@ c.update(band="Bq to kBq", stem="A source has an activity of {b} Bq. What is its
 for sfx, n, d in (("a", 2, 4), ("b", 3, 8), ("c", 4, 16)):
     it = byid["S55-15" + sfx]
     steps = " → ".join(["1"] + ["1/%d" % 2 ** k for k in range(1, n + 1)])
-    it["feedback"] = "Count the halvings: %s. So 1/%d takes %d half-lives, not %d: time = %d × half-life." % (steps, d, n, d, n)
+    it["feedback"] = "Count the halvings: %s. So 1/%d takes %d half-lives, not %d.\ntime = %d × {T}\ntime = {xA} {u}" % (steps, d, n, d, n)
     it["tests"] = {"wrong_from": ["T*%d" % d, "T/%d" % d]}
+    for vv in it["variants"]:
+        vv["xA"] = wn(vv["answer"])
+
+# Worked working for the split items (the numbers come from each variant)
+work("S51-03", "Neutrons = mass number − atomic number.\nneutrons = {A} − {Z}\nneutrons = {xA}")
+work("S51-16", "Mass number = protons + neutrons.\nmass number = {Z} + {N}\nmass number = {xA}")
+work("S55-06", {"a": "1 kBq = 1000 Bq, so multiply by 1000.\nactivity = {k} × 1000\nactivity = {xA} Bq",
+                "b": "1 kBq = 1000 Bq, so multiply by 1000.\nactivity = {k} × 1000\nactivity = {xA} Bq",
+                "c": "1 kBq = 1000 Bq, so divide by 1000.\nactivity = {xb} ÷ 1000\nactivity = {xA} kBq"},
+     lambda v: {"xb": wn(v["b"])} if "b" in v else {})
+work("S55-13", "Find the number of half-lives, then halve the activity that many times.\n"
+     "number of half-lives = {t} ÷ {T}\nnumber of half-lives = {xn}\nHalve once for each half-life: {chain}.\nactivity = {xA} Bq",
+     lambda v: {"xn": v["t"] // v["T"], "chain": halving(v["A0"], v["t"] // v["T"], "Bq")})
+work("S55-14", "Count the halvings: {chain} is {xn} halvings, so {xn} half-lives in {t} {u}.\n"
+     "half-life = {t} ÷ {xn}\nhalf-life = {xA} {u}",
+     lambda v: (lambda n: {"xn": n, "chain": halving(v["A0"], n, "Bq")})(v["t"] // v["answer"]))
+work("S55-18", "Start at {A0} Bq and keep halving until you reach {A1} Bq. Each halving is one half-life.\n"
+     "Halve: {chain}.\nnumber of half-lives = {xA}",
+     lambda v: {"chain": halving(v["A0"], v["answer"], "Bq")})
 
 # ---------------------------------------------------------------------
 # Small sanity checks

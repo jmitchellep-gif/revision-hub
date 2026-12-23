@@ -408,7 +408,12 @@
      "Vs": "0.020 m³",
      "mg": 54.0,
      "Vg": 0.02,
-     "answer": 2700
+     "answer": 2700,
+     "m0": "54",
+     "v0": "0.020",
+     "mgr": "54 000",
+     "dg": "2.7 × 10⁶",
+     "ans": "2700"
     },
     {
      "th": "A concrete slab",
@@ -416,7 +421,12 @@
      "Vs": "0.50 m³",
      "mg": 1200.0,
      "Vg": 0.5,
-     "answer": 2400
+     "answer": 2400,
+     "m0": "1200",
+     "v0": "0.50",
+     "mgr": "1 200 000",
+     "dg": "2.4 × 10⁶",
+     "ans": "2400"
     },
     {
      "th": "A block of ice",
@@ -424,7 +434,12 @@
      "Vs": "0.050 m³",
      "mg": 46.0,
      "Vg": 0.05,
-     "answer": 920
+     "answer": 920,
+     "m0": "46",
+     "v0": "0.050",
+     "mgr": "46 000",
+     "dg": "920 000",
+     "ans": "920"
     },
     {
      "th": "An oak beam",
@@ -432,7 +447,12 @@
      "Vs": "0.050 m³",
      "mg": 36.0,
      "Vg": 0.05,
-     "answer": 720
+     "answer": 720,
+     "m0": "36",
+     "v0": "0.050",
+     "mgr": "36 000",
+     "dg": "720 000",
+     "ans": "720"
     },
     {
      "th": "A steel girder",
@@ -440,7 +460,12 @@
      "Vs": "0.50 m³",
      "mg": 3900.0,
      "Vg": 0.5,
-     "answer": 7800
+     "answer": 7800,
+     "m0": "3900",
+     "v0": "0.50",
+     "mgr": "3 900 000",
+     "dg": "7.8 × 10⁶",
+     "ans": "7800"
     },
     {
      "th": "The seawater in a tank",
@@ -448,10 +473,15 @@
      "Vs": "2.00 m³",
      "mg": 2060.0,
      "Vg": 2.0,
-     "answer": 1030
+     "answer": 1030,
+     "m0": "2060",
+     "v0": "2.00",
+     "mgr": "2 060 000",
+     "dg": "1.03 × 10⁶",
+     "ans": "1030"
     }
    ],
-   "feedback": "Density = mass ÷ volume. With the mass in kg and the volume in m³, the density is in kg/m³.",
+   "feedback": "ρ = m ÷ V\nρ = {m0} ÷ {v0}\nρ = {ans} kg/m³\nWith the mass in kg and the volume in m³, the density is in kg/m³.",
    "key_terms": [
     "density",
     "unit conversion"
@@ -493,7 +523,12 @@
      "Vs": "4.0 cm³",
      "mg": 34.0,
      "Vg": 4.0,
-     "answer": 8500
+     "answer": 8500,
+     "m0": "34",
+     "v0": "4.0",
+     "mgr": "34",
+     "dg": "8.5",
+     "ans": "8500"
     },
     {
      "th": "A glass marble",
@@ -501,7 +536,12 @@
      "Vs": "2.0 cm³",
      "mg": 5.0,
      "Vg": 2.0,
-     "answer": 2500
+     "answer": 2500,
+     "m0": "5.0",
+     "v0": "2.0",
+     "mgr": "5",
+     "dg": "2.5",
+     "ans": "2500"
     },
     {
      "th": "A cork",
@@ -509,7 +549,12 @@
      "Vs": "15 cm³",
      "mg": 3.6,
      "Vg": 15.0,
-     "answer": 240
+     "answer": 240,
+     "m0": "3.6",
+     "v0": "15",
+     "mgr": "3.6",
+     "dg": "0.24",
+     "ans": "240"
     },
     {
      "th": "A lead weight",
@@ -517,7 +562,12 @@
      "Vs": "10.0 cm³",
      "mg": 113.0,
      "Vg": 10.0,
-     "answer": 11300
+     "answer": 11300,
+     "m0": "113",
+     "v0": "10.0",
+     "mgr": "113",
+     "dg": "11.3",
+     "ans": "11 300"
     },
     {
      "th": "A gold ring",
@@ -525,7 +575,12 @@
      "Vs": "0.200 cm³",
      "mg": 3.86,
      "Vg": 0.2,
-     "answer": 19300
+     "answer": 19300,
+     "m0": "3.86",
+     "v0": "0.200",
+     "mgr": "3.86",
+     "dg": "19.3",
+     "ans": "19 300"
     },
     {
      "th": "A piece of granite",
@@ -533,10 +588,15 @@
      "Vs": "30 cm³",
      "mg": 81.0,
      "Vg": 30.0,
-     "answer": 2700
+     "answer": 2700,
+     "m0": "81",
+     "v0": "30",
+     "mgr": "81",
+     "dg": "2.7",
+     "ans": "2700"
     }
    ],
-   "feedback": "Density = mass ÷ volume. For kg/m³, use the mass in kg and the volume in m³.\n1 cm³ = 0.000 001 m³\nOr work in g/cm³ and multiply by 1000.\n1 g/cm³ = 1000 kg/m³",
+   "feedback": "Grams ÷ cm³ gives the density in g/cm³. Then multiply by 1000 for kg/m³: 1 g/cm³ = 1000 kg/m³.\nρ = m ÷ V\nρ = {m0} ÷ {v0}\nρ = {dg} g/cm³\nρ = {dg} × 1000\nρ = {ans} kg/m³",
    "key_terms": [
     "density",
     "unit conversion"
@@ -578,7 +638,12 @@
      "Vs": "100 cm³",
      "mg": 0.89,
      "Vg": 100.0,
-     "answer": 8900
+     "answer": 8900,
+     "m0": "0.89",
+     "v0": "100",
+     "mgr": "890",
+     "dg": "8.9",
+     "ans": "8900"
     },
     {
      "th": "An aluminium block",
@@ -586,7 +651,12 @@
      "Vs": "100 cm³",
      "mg": 0.27,
      "Vg": 100.0,
-     "answer": 2700
+     "answer": 2700,
+     "m0": "0.27",
+     "v0": "100",
+     "mgr": "270",
+     "dg": "2.7",
+     "ans": "2700"
     },
     {
      "th": "A steel bolt",
@@ -594,7 +664,12 @@
      "Vs": "50 cm³",
      "mg": 0.39,
      "Vg": 50.0,
-     "answer": 7800
+     "answer": 7800,
+     "m0": "0.39",
+     "v0": "50",
+     "mgr": "390",
+     "dg": "7.8",
+     "ans": "7800"
     },
     {
      "th": "Some olive oil in a jug",
@@ -602,7 +677,12 @@
      "Vs": "500 cm³",
      "mg": 0.46,
      "Vg": 500.0,
-     "answer": 920
+     "answer": 920,
+     "m0": "0.46",
+     "v0": "500",
+     "mgr": "460",
+     "dg": "0.92",
+     "ans": "920"
     },
     {
      "th": "A block of wax",
@@ -610,7 +690,12 @@
      "Vs": "200 cm³",
      "mg": 0.18,
      "Vg": 200.0,
-     "answer": 900
+     "answer": 900,
+     "m0": "0.18",
+     "v0": "200",
+     "mgr": "180",
+     "dg": "0.9",
+     "ans": "900"
     },
     {
      "th": "A titanium bar",
@@ -618,10 +703,15 @@
      "Vs": "200 cm³",
      "mg": 0.9,
      "Vg": 200.0,
-     "answer": 4500
+     "answer": 4500,
+     "m0": "0.90",
+     "v0": "200",
+     "mgr": "900",
+     "dg": "4.5",
+     "ans": "4500"
     }
    ],
-   "feedback": "Density = mass ÷ volume. For kg/m³, use the mass in kg and the volume in m³.\n1 cm³ = 0.000 001 m³\nOr work in g/cm³ and multiply by 1000.\n1 g/cm³ = 1000 kg/m³",
+   "feedback": "Change the mass to grams (1 kg = 1000 g), so grams ÷ cm³ gives g/cm³. Then multiply by 1000 for kg/m³.\nm = {mgr} g\nρ = m ÷ V\nρ = {mgr} ÷ {v0}\nρ = {dg} g/cm³\nρ = {dg} × 1000\nρ = {ans} kg/m³",
    "key_terms": [
     "density",
     "unit conversion"
@@ -663,7 +753,12 @@
      "Vs": "0.60 m³",
      "rho": 1000.0,
      "Vg": 0.6,
-     "answer": 600
+     "answer": 600,
+     "r0": "1000",
+     "v0": "0.60",
+     "dgc": "1",
+     "grams": "0.6",
+     "ans": "600"
     },
     {
      "th": "A concrete slab",
@@ -671,7 +766,12 @@
      "Vs": "0.30 m³",
      "rho": 2400.0,
      "Vg": 0.3,
-     "answer": 720
+     "answer": 720,
+     "r0": "2400",
+     "v0": "0.30",
+     "dgc": "2.4",
+     "grams": "0.72",
+     "ans": "720"
     },
     {
      "th": "The air in a room",
@@ -679,7 +779,12 @@
      "Vs": "50 m³",
      "rho": 1.2,
      "Vg": 50.0,
-     "answer": 60
+     "answer": 60,
+     "r0": "1.2",
+     "v0": "50",
+     "dgc": "0.0012",
+     "grams": "0.06",
+     "ans": "60"
     },
     {
      "th": "A block of ice",
@@ -687,7 +792,12 @@
      "Vs": "0.50 m³",
      "rho": 920.0,
      "Vg": 0.5,
-     "answer": 460
+     "answer": 460,
+     "r0": "920",
+     "v0": "0.50",
+     "dgc": "0.92",
+     "grams": "0.46",
+     "ans": "460"
     },
     {
      "th": "A steel beam",
@@ -695,7 +805,12 @@
      "Vs": "0.050 m³",
      "rho": 7800.0,
      "Vg": 0.05,
-     "answer": 390
+     "answer": 390,
+     "r0": "7800",
+     "v0": "0.050",
+     "dgc": "7.8",
+     "grams": "0.39",
+     "ans": "390"
     },
     {
      "th": "An aluminium sheet",
@@ -703,10 +818,15 @@
      "Vs": "0.030 m³",
      "rho": 2700.0,
      "Vg": 0.03,
-     "answer": 81
+     "answer": 81,
+     "r0": "2700",
+     "v0": "0.030",
+     "dgc": "2.7",
+     "grams": "0.081",
+     "ans": "81"
     }
    ],
-   "feedback": "Put the numbers into ρ = m ÷ V, then rearrange: multiply the density by the volume to find the mass. Density in kg/m³ with volume in m³ gives the mass in kg.",
+   "feedback": "ρ = m ÷ V\n{r0} = m ÷ {v0}\nm = {r0} × {v0}\nm = {ans} kg\nDensity in kg/m³ with volume in m³ gives the mass in kg.",
    "key_terms": [
     "density",
     "mass",
@@ -748,7 +868,12 @@
      "Vs": "400 cm³",
      "rho": 2.7,
      "Vg": 400.0,
-     "answer": 1.08
+     "answer": 1.08,
+     "r0": "2.70",
+     "v0": "400",
+     "dgc": "2.7",
+     "grams": "1080",
+     "ans": "1.08"
     },
     {
      "th": "The water in a jug",
@@ -756,7 +881,12 @@
      "Vs": "750 cm³",
      "rho": 1.0,
      "Vg": 750.0,
-     "answer": 0.75
+     "answer": 0.75,
+     "r0": "1.00",
+     "v0": "750",
+     "dgc": "1",
+     "grams": "750",
+     "ans": "0.75"
     },
     {
      "th": "A glass paperweight",
@@ -764,7 +894,12 @@
      "Vs": "600 cm³",
      "rho": 2.5,
      "Vg": 600.0,
-     "answer": 1.5
+     "answer": 1.5,
+     "r0": "2.50",
+     "v0": "600",
+     "dgc": "2.5",
+     "grams": "1500",
+     "ans": "1.5"
     },
     {
      "th": "A lead block",
@@ -772,7 +907,12 @@
      "Vs": "100 cm³",
      "rho": 11.3,
      "Vg": 100.0,
-     "answer": 1.13
+     "answer": 1.13,
+     "r0": "11.3",
+     "v0": "100",
+     "dgc": "11.3",
+     "grams": "1130",
+     "ans": "1.13"
     },
     {
      "th": "The olive oil in a bottle",
@@ -780,7 +920,12 @@
      "Vs": "500 cm³",
      "rho": 0.92,
      "Vg": 500.0,
-     "answer": 0.46
+     "answer": 0.46,
+     "r0": "0.920",
+     "v0": "500",
+     "dgc": "0.92",
+     "grams": "460",
+     "ans": "0.46"
     },
     {
      "th": "A copper pipe",
@@ -788,10 +933,15 @@
      "Vs": "200 cm³",
      "rho": 8.9,
      "Vg": 200.0,
-     "answer": 1.78
+     "answer": 1.78,
+     "r0": "8.90",
+     "v0": "200",
+     "dgc": "8.9",
+     "grams": "1780",
+     "ans": "1.78"
     }
    ],
-   "feedback": "Put the numbers into ρ = m ÷ V, then rearrange: multiply the density by the volume to find the mass.\nDensity in g/cm³ with volume in cm³ gives grams (÷ 1000 for kg). Density in kg/m³ needs the volume in m³: 1 cm³ = 0.000 001 m³.",
+   "feedback": "Density in g/cm³ with volume in cm³ gives the mass in grams. Divide by 1000 for kg.\nρ = m ÷ V\n{r0} = m ÷ {v0}\nm = {r0} × {v0}\nm = {grams} g\nm = {ans} kg",
    "key_terms": [
     "density",
     "mass",
@@ -833,7 +983,12 @@
      "Vs": "250 cm³",
      "rho": 1000.0,
      "Vg": 250.0,
-     "answer": 0.25
+     "answer": 0.25,
+     "r0": "1000",
+     "v0": "250",
+     "dgc": "1",
+     "grams": "250",
+     "ans": "0.25"
     },
     {
      "th": "A silver tray",
@@ -841,7 +996,12 @@
      "Vs": "200 cm³",
      "rho": 10500.0,
      "Vg": 200.0,
-     "answer": 2.1
+     "answer": 2.1,
+     "r0": "10 500",
+     "v0": "200",
+     "dgc": "10.5",
+     "grams": "2100",
+     "ans": "2.1"
     },
     {
      "th": "An iron weight",
@@ -849,7 +1009,12 @@
      "Vs": "100 cm³",
      "rho": 7900.0,
      "Vg": 100.0,
-     "answer": 0.79
+     "answer": 0.79,
+     "r0": "7900",
+     "v0": "100",
+     "dgc": "7.9",
+     "grams": "790",
+     "ans": "0.79"
     },
     {
      "th": "The olive oil in a jug",
@@ -857,7 +1022,12 @@
      "Vs": "500 cm³",
      "rho": 920.0,
      "Vg": 500.0,
-     "answer": 0.46
+     "answer": 0.46,
+     "r0": "920",
+     "v0": "500",
+     "dgc": "0.92",
+     "grams": "460",
+     "ans": "0.46"
     },
     {
      "th": "A sample of mercury",
@@ -865,7 +1035,12 @@
      "Vs": "50 cm³",
      "rho": 13600.0,
      "Vg": 50.0,
-     "answer": 0.68
+     "answer": 0.68,
+     "r0": "13 600",
+     "v0": "50",
+     "dgc": "13.6",
+     "grams": "680",
+     "ans": "0.68"
     },
     {
      "th": "An aluminium block",
@@ -873,10 +1048,15 @@
      "Vs": "300 cm³",
      "rho": 2700.0,
      "Vg": 300.0,
-     "answer": 0.81
+     "answer": 0.81,
+     "r0": "2700",
+     "v0": "300",
+     "dgc": "2.7",
+     "grams": "810",
+     "ans": "0.81"
     }
    ],
-   "feedback": "Put the numbers into ρ = m ÷ V, then rearrange: multiply the density by the volume to find the mass.\nDensity in g/cm³ with volume in cm³ gives grams (÷ 1000 for kg). Density in kg/m³ needs the volume in m³: 1 cm³ = 0.000 001 m³.",
+   "feedback": "The volume is in cm³, so change the density to g/cm³ first (÷ 1000, since 1 g/cm³ = 1000 kg/m³). The mass then comes out in grams: ÷ 1000 for kg.\nρ = {dgc} g/cm³\nρ = m ÷ V\n{dgc} = m ÷ {v0}\nm = {dgc} × {v0}\nm = {grams} g\nm = {ans} kg",
    "key_terms": [
     "density",
     "mass",
@@ -920,7 +1100,12 @@
      "rho": 1000.0,
      "mass_word": "",
      "its": "The density of the water",
-     "answer": 0.5
+     "answer": 0.5,
+     "m0": "500",
+     "r0": "1000",
+     "mgr": "500 000",
+     "dgc": "1",
+     "ans": "0.5"
     },
     {
      "th": "A concrete slab has",
@@ -930,7 +1115,12 @@
      "rho": 2400.0,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 2
+     "answer": 2,
+     "m0": "4800",
+     "r0": "2400",
+     "mgr": "4 800 000",
+     "dgc": "2.4",
+     "ans": "2"
     },
     {
      "th": "A block of ice has",
@@ -940,7 +1130,12 @@
      "rho": 920.0,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 2
+     "answer": 2,
+     "m0": "1840",
+     "r0": "920",
+     "mgr": "1 840 000",
+     "dgc": "0.92",
+     "ans": "2"
     },
     {
      "th": "A steel beam has",
@@ -950,7 +1145,12 @@
      "rho": 7800.0,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 0.05
+     "answer": 0.05,
+     "m0": "390",
+     "r0": "7800",
+     "mgr": "390 000",
+     "dgc": "7.8",
+     "ans": "0.05"
     },
     {
      "th": "The air in a room has",
@@ -960,7 +1160,12 @@
      "rho": 1.2,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 50
+     "answer": 50,
+     "m0": "60",
+     "r0": "1.2",
+     "mgr": "60 000",
+     "dgc": "0.0012",
+     "ans": "50"
     },
     {
      "th": "An aluminium sheet has",
@@ -970,10 +1175,15 @@
      "rho": 2700.0,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 0.03
+     "answer": 0.03,
+     "m0": "81",
+     "r0": "2700",
+     "mgr": "81 000",
+     "dgc": "2.7",
+     "ans": "0.03"
     }
    ],
-   "feedback": "Put the numbers into ρ = m ÷ V, then rearrange: divide the mass by the density to find the volume. Mass in kg with density in kg/m³ gives the volume in m³.",
+   "feedback": "ρ = m ÷ V\n{r0} = {m0} ÷ V\nV = {m0} ÷ {r0}\nV = {ans} m³\nMass in kg with density in kg/m³ gives the volume in m³.",
    "key_terms": [
     "density",
     "volume",
@@ -1017,7 +1227,12 @@
      "rho": 2.7,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 200
+     "answer": 200,
+     "m0": "0.54",
+     "r0": "2.7",
+     "mgr": "540",
+     "dgc": "0.0027",
+     "ans": "200"
     },
     {
      "th": "A copper block has",
@@ -1027,7 +1242,12 @@
      "rho": 8.9,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 100
+     "answer": 100,
+     "m0": "0.89",
+     "r0": "8.9",
+     "mgr": "890",
+     "dgc": "0.0089",
+     "ans": "100"
     },
     {
      "th": "A glass vase has",
@@ -1037,7 +1257,12 @@
      "rho": 2.5,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 300
+     "answer": 300,
+     "m0": "0.75",
+     "r0": "2.5",
+     "mgr": "750",
+     "dgc": "0.0025",
+     "ans": "300"
     },
     {
      "th": "A silver spoon has",
@@ -1047,7 +1272,12 @@
      "rho": 10.5,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 20
+     "answer": 20,
+     "m0": "0.21",
+     "r0": "10.5",
+     "mgr": "210",
+     "dgc": "0.0105",
+     "ans": "20"
     },
     {
      "th": "A cork mat has",
@@ -1057,7 +1287,12 @@
      "rho": 0.24,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 200
+     "answer": 200,
+     "m0": "0.048",
+     "r0": "0.24",
+     "mgr": "48",
+     "dgc": "2.4 × 10⁻⁴",
+     "ans": "200"
     },
     {
      "th": "A bottle holds",
@@ -1067,10 +1302,15 @@
      "rho": 0.92,
      "mass_word": "",
      "its": "The density of the olive oil",
-     "answer": 500
+     "answer": 500,
+     "m0": "0.46",
+     "r0": "0.92",
+     "mgr": "460",
+     "dgc": "9.2 × 10⁻⁴",
+     "ans": "500"
     }
    ],
-   "feedback": "Density = mass ÷ volume: substitute, then rearrange to find the volume. With the density in g/cm³, use the mass in grams (kg × 1000): grams ÷ g/cm³ gives cm³.",
+   "feedback": "With the density in g/cm³, use the mass in grams (kg × 1000): grams ÷ g/cm³ gives cm³.\nm = {mgr} g\nρ = m ÷ V\n{r0} = {mgr} ÷ V\nV = {mgr} ÷ {r0}\nV = {ans} cm³",
    "key_terms": [
     "density",
     "volume",
@@ -1114,7 +1354,12 @@
      "rho": 19300.0,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 10
+     "answer": 10,
+     "m0": "193",
+     "r0": "19 300",
+     "mgr": "193 000",
+     "dgc": "19.3",
+     "ans": "10"
     },
     {
      "th": "An iron bolt has",
@@ -1124,7 +1369,12 @@
      "rho": 7900.0,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 10
+     "answer": 10,
+     "m0": "79",
+     "r0": "7900",
+     "mgr": "79 000",
+     "dgc": "7.9",
+     "ans": "10"
     },
     {
      "th": "A lead fishing weight has",
@@ -1134,7 +1384,12 @@
      "rho": 11300.0,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 50
+     "answer": 50,
+     "m0": "565",
+     "r0": "11 300",
+     "mgr": "565 000",
+     "dgc": "11.3",
+     "ans": "50"
     },
     {
      "th": "A glass holds",
@@ -1144,7 +1399,12 @@
      "rho": 790.0,
      "mass_word": "",
      "its": "The density of the ethanol",
-     "answer": 200
+     "answer": 200,
+     "m0": "158",
+     "r0": "790",
+     "mgr": "158 000",
+     "dgc": "0.79",
+     "ans": "200"
     },
     {
      "th": "An aluminium bracket has",
@@ -1154,7 +1414,12 @@
      "rho": 2700.0,
      "mass_word": "a mass of ",
      "its": "Its density",
-     "answer": 50
+     "answer": 50,
+     "m0": "135",
+     "r0": "2700",
+     "mgr": "135 000",
+     "dgc": "2.7",
+     "ans": "50"
     },
     {
      "th": "A small flask holds",
@@ -1164,10 +1429,15 @@
      "rho": 13600.0,
      "mass_word": "",
      "its": "The density of the mercury",
-     "answer": 5
+     "answer": 5,
+     "m0": "68",
+     "r0": "13 600",
+     "mgr": "68 000",
+     "dgc": "13.6",
+     "ans": "5"
     }
    ],
-   "feedback": "Change the density to g/cm³ first: ÷ 1000, since 1 g/cm³ = 1000 kg/m³.\nThen density = mass ÷ volume: substitute, and rearrange to find the volume. Grams ÷ g/cm³ gives cm³.",
+   "feedback": "Change the density to g/cm³ first: ÷ 1000, since 1 g/cm³ = 1000 kg/m³. Grams ÷ g/cm³ gives cm³.\nρ = {dgc} g/cm³\nρ = m ÷ V\n{dgc} = {m0} ÷ V\nV = {m0} ÷ {dgc}\nV = {ans} cm³",
    "key_terms": [
     "density",
     "volume",
@@ -1206,35 +1476,41 @@
     {
      "mat": "Aluminium",
      "d": "2.7",
-     "answer": 2700
+     "answer": 2700,
+     "ans": "2700"
     },
     {
      "mat": "Copper",
      "d": "8.9",
-     "answer": 8900
+     "answer": 8900,
+     "ans": "8900"
     },
     {
      "mat": "Ethanol",
      "d": "0.79",
-     "answer": 790
+     "answer": 790,
+     "ans": "790"
     },
     {
      "mat": "Mercury",
      "d": "13.6",
-     "answer": 13600
+     "answer": 13600,
+     "ans": "13 600"
     },
     {
      "mat": "Seawater",
      "d": "1.03",
-     "answer": 1030
+     "answer": 1030,
+     "ans": "1030"
     },
     {
      "mat": "Cork",
      "d": "0.24",
-     "answer": 240
+     "answer": 240,
+     "ans": "240"
     }
    ],
-   "feedback": "1 g/cm³ = 1000 kg/m³, so multiply by 1000. A cubic metre holds 1 000 000 cm³, and 1 000 000 g is 1000 kg.",
+   "feedback": "1 g/cm³ = 1000 kg/m³, so multiply by 1000. A cubic metre holds 1 000 000 cm³, and 1 000 000 g is 1000 kg.\nρ = {d} × 1000\nρ = {ans} kg/m³",
    "key_terms": [
     "density",
     "unit conversion"
@@ -1269,40 +1545,46 @@
      "mat": "Iron",
      "d": "7900",
      "dn": 7900.0,
-     "answer": 7.9
+     "answer": 7.9,
+     "ans": "7.9"
     },
     {
      "mat": "Seawater",
      "d": "1030",
      "dn": 1030.0,
-     "answer": 1.03
+     "answer": 1.03,
+     "ans": "1.03"
     },
     {
      "mat": "Ice",
      "d": "920",
      "dn": 920.0,
-     "answer": 0.92
+     "answer": 0.92,
+     "ans": "0.92"
     },
     {
      "mat": "Gold",
      "d": "19 300",
      "dn": 19300.0,
-     "answer": 19.3
+     "answer": 19.3,
+     "ans": "19.3"
     },
     {
      "mat": "Glass",
      "d": "2500",
      "dn": 2500.0,
-     "answer": 2.5
+     "answer": 2.5,
+     "ans": "2.5"
     },
     {
      "mat": "Air",
      "d": "1.2",
      "dn": 1.2,
-     "answer": 0.0012
+     "answer": 0.0012,
+     "ans": "0.0012"
     }
    ],
-   "feedback": "1 g/cm³ = 1000 kg/m³, so divide by 1000 to go from kg/m³ to g/cm³.",
+   "feedback": "1 g/cm³ = 1000 kg/m³, so divide by 1000 to go from kg/m³ to g/cm³.\nρ = {d} ÷ 1000\nρ = {ans} g/cm³",
    "key_terms": [
     "density",
     "unit conversion"
@@ -1539,40 +1821,52 @@
      "e": "150",
      "V": "500",
      "f": "550",
-     "answer": 0.8
+     "answer": 0.8,
+     "ml": "400",
+     "ans": "0.8"
     },
     {
      "e": "120",
      "V": "250",
      "f": "435",
-     "answer": 1.26
+     "answer": 1.26,
+     "ml": "315",
+     "ans": "1.26"
     },
     {
      "e": "95",
      "V": "200",
      "f": "253",
-     "answer": 0.79
+     "answer": 0.79,
+     "ml": "158",
+     "ans": "0.79"
     },
     {
      "e": "210",
      "V": "1000",
      "f": "1130",
-     "answer": 0.92
+     "answer": 0.92,
+     "ml": "920",
+     "ans": "0.92"
     },
     {
      "e": "180",
      "V": "100",
      "f": "1540",
-     "answer": 13.6
+     "answer": 13.6,
+     "ml": "1360",
+     "ans": "13.6"
     },
     {
      "e": "64",
      "V": "50",
      "f": "124",
-     "answer": 1.2
+     "answer": 1.2,
+     "ml": "60",
+     "ans": "1.2"
     }
    ],
-   "feedback": "First find the mass of the liquid alone: full mass − empty mass. Then density = mass of liquid ÷ volume.",
+   "feedback": "First find the mass of the liquid alone: full mass − empty mass.\nm = {f} − {e}\nm = {ml} g\nρ = m ÷ V\nρ = {ml} ÷ {V}\nρ = {ans} g/cm³",
    "key_terms": [
     "density",
     "mass"
@@ -1610,6 +1904,14 @@
      "h": 2.5,
      "rho": 1.2,
      "answer": 60,
+     "ls": "5.0",
+     "ws": "4.0",
+     "hs": "2.5",
+     "rs": "1.2",
+     "vol": "50",
+     "vm": "0.00005",
+     "gr": "60",
+     "ans": "60",
      "what": "air"
     },
     {
@@ -1619,6 +1921,14 @@
      "h": 2.5,
      "rho": 1.2,
      "answer": 30,
+     "ls": "4.0",
+     "ws": "2.5",
+     "hs": "2.5",
+     "rs": "1.2",
+     "vol": "25",
+     "vm": "0.000025",
+     "gr": "30",
+     "ans": "30",
      "what": "air"
     },
     {
@@ -1628,6 +1938,14 @@
      "h": 2.5,
      "rho": 1.2,
      "answer": 90,
+     "ls": "5.0",
+     "ws": "6.0",
+     "hs": "2.5",
+     "rs": "1.2",
+     "vol": "75",
+     "vm": "0.000075",
+     "gr": "90",
+     "ans": "90",
      "what": "air"
     },
     {
@@ -1637,6 +1955,14 @@
      "h": 2.5,
      "rho": 1.2,
      "answer": 48,
+     "ls": "4.0",
+     "ws": "4.0",
+     "hs": "2.5",
+     "rs": "1.2",
+     "vol": "40",
+     "vm": "0.00004",
+     "gr": "48",
+     "ans": "48",
      "what": "air"
     },
     {
@@ -1646,6 +1972,14 @@
      "h": 2.5,
      "rho": 1.2,
      "answer": 72,
+     "ls": "4.0",
+     "ws": "6.0",
+     "hs": "2.5",
+     "rs": "1.2",
+     "vol": "60",
+     "vm": "0.00006",
+     "gr": "72",
+     "ans": "72",
      "what": "air"
     },
     {
@@ -1655,10 +1989,18 @@
      "h": 2.5,
      "rho": 1.2,
      "answer": 120,
+     "ls": "8.0",
+     "ws": "5.0",
+     "hs": "2.5",
+     "rs": "1.2",
+     "vol": "100",
+     "vm": "0.0001",
+     "gr": "120",
+     "ans": "120",
      "what": "air"
     }
    ],
-   "feedback": "Volume = length × width × height, in m³.\nThen density = mass ÷ volume: substitute, and multiply both sides by the volume to find the mass in kg.",
+   "feedback": "V = length × width × height\nV = {ls} × {ws} × {hs}\nV = {vol} m³\nρ = m ÷ V\n{rs} = m ÷ {vol}\nm = {rs} × {vol}\nm = {ans} kg",
    "key_terms": [
     "density",
     "mass",
@@ -1701,6 +2043,14 @@
      "h": 40,
      "rho": 1000,
      "answer": 60,
+     "ls": "50",
+     "ws": "30",
+     "hs": "40",
+     "rs": "1000",
+     "vol": "60 000",
+     "vm": "0.06",
+     "gr": "60 000 000",
+     "ans": "60",
      "what": "water"
     },
     {
@@ -1710,6 +2060,14 @@
      "h": 40,
      "rho": 1000,
      "answer": 72,
+     "ls": "60",
+     "ws": "30",
+     "hs": "40",
+     "rs": "1000",
+     "vol": "72 000",
+     "vm": "0.072",
+     "gr": "72 000 000",
+     "ans": "72",
      "what": "water"
     },
     {
@@ -1719,6 +2077,14 @@
      "h": 50,
      "rho": 1000,
      "answer": 160,
+     "ls": "80",
+     "ws": "40",
+     "hs": "50",
+     "rs": "1000",
+     "vol": "160 000",
+     "vm": "0.16",
+     "gr": "160 000 000",
+     "ans": "160",
      "what": "water"
     },
     {
@@ -1728,6 +2094,14 @@
      "h": 30,
      "rho": 1000,
      "answer": 30,
+     "ls": "40",
+     "ws": "25",
+     "hs": "30",
+     "rs": "1000",
+     "vol": "30 000",
+     "vm": "0.03",
+     "gr": "30 000 000",
+     "ans": "30",
      "what": "water"
     },
     {
@@ -1737,6 +2111,14 @@
      "h": 50,
      "rho": 1000,
      "answer": 200,
+     "ls": "100",
+     "ws": "40",
+     "hs": "50",
+     "rs": "1000",
+     "vol": "200 000",
+     "vm": "0.2",
+     "gr": "200 000 000",
+     "ans": "200",
      "what": "water"
     },
     {
@@ -1746,10 +2128,18 @@
      "h": 40,
      "rho": 1000,
      "answer": 120,
+     "ls": "60",
+     "ws": "50",
+     "hs": "40",
+     "rs": "1000",
+     "vol": "120 000",
+     "vm": "0.12",
+     "gr": "120 000 000",
+     "ans": "120",
      "what": "water"
     }
    ],
-   "feedback": "Volume of a box shape = length × width × height.\nThen put the numbers into ρ = m ÷ V and multiply the density by the volume to find the mass, with matching units.\nkg/m³ needs m³: 1 m³ = 1 000 000 cm³. g/cm³ × cm³ gives grams (÷ 1000 for kg).",
+   "feedback": "The density is in kg/m³, so change the volume to m³: 1 m³ = 1 000 000 cm³.\nV = length × width × height\nV = {ls} × {ws} × {hs}\nV = {vol} cm³\nV = {vm} m³\nρ = m ÷ V\n{rs} = m ÷ {vm}\nm = {rs} × {vm}\nm = {ans} kg",
    "key_terms": [
     "density",
     "mass",
@@ -1792,6 +2182,14 @@
      "h": 20,
      "rho": 0.92,
      "answer": 23,
+     "ls": "50",
+     "ws": "25",
+     "hs": "20",
+     "rs": "0.92",
+     "vol": "25 000",
+     "vm": "0.025",
+     "gr": "23 000",
+     "ans": "23",
      "what": "olive oil"
     },
     {
@@ -1801,6 +2199,14 @@
      "h": 30,
      "rho": 0.8,
      "answer": 24,
+     "ls": "40",
+     "ws": "25",
+     "hs": "30",
+     "rs": "0.80",
+     "vol": "30 000",
+     "vm": "0.03",
+     "gr": "24 000",
+     "ans": "24",
      "what": "paraffin"
     },
     {
@@ -1810,6 +2216,14 @@
      "h": 30,
      "rho": 1.0,
      "answer": 60,
+     "ls": "50",
+     "ws": "40",
+     "hs": "30",
+     "rs": "1.0",
+     "vol": "60 000",
+     "vm": "0.06",
+     "gr": "60 000",
+     "ans": "60",
      "what": "water"
     },
     {
@@ -1819,6 +2233,14 @@
      "h": 40,
      "rho": 1.03,
      "answer": 206,
+     "ls": "100",
+     "ws": "50",
+     "hs": "40",
+     "rs": "1.03",
+     "vol": "200 000",
+     "vm": "0.2",
+     "gr": "206 000",
+     "ans": "206",
      "what": "seawater"
     },
     {
@@ -1828,6 +2250,14 @@
      "h": 25,
      "rho": 0.8,
      "answer": 48,
+     "ls": "60",
+     "ws": "40",
+     "hs": "25",
+     "rs": "0.80",
+     "vol": "60 000",
+     "vm": "0.06",
+     "gr": "48 000",
+     "ans": "48",
      "what": "paraffin"
     },
     {
@@ -1837,10 +2267,18 @@
      "h": 40,
      "rho": 0.92,
      "answer": 46,
+     "ls": "50",
+     "ws": "25",
+     "hs": "40",
+     "rs": "0.92",
+     "vol": "50 000",
+     "vm": "0.05",
+     "gr": "46 000",
+     "ans": "46",
      "what": "olive oil"
     }
    ],
-   "feedback": "Volume of a box shape = length × width × height.\nThen put the numbers into ρ = m ÷ V and multiply the density by the volume to find the mass, with matching units.\nkg/m³ needs m³: 1 m³ = 1 000 000 cm³. g/cm³ × cm³ gives grams (÷ 1000 for kg).",
+   "feedback": "g/cm³ × cm³ gives the mass in grams: ÷ 1000 for kg.\nV = length × width × height\nV = {ls} × {ws} × {hs}\nV = {vol} cm³\nρ = m ÷ V\n{rs} = m ÷ {vol}\nm = {rs} × {vol}\nm = {gr} g\nm = {ans} kg",
    "key_terms": [
     "density",
     "mass",
@@ -2238,45 +2676,51 @@
      "y": 100,
      "ymax": 120,
      "ystep": 20,
-     "answer": 2
+     "answer": 2,
+     "ans": "2"
     },
     {
      "x": 50,
      "y": 40,
      "ymax": 50,
      "ystep": 10,
-     "answer": 0.8
+     "answer": 0.8,
+     "ans": "0.8"
     },
     {
      "x": 40,
      "y": 120,
      "ymax": 140,
      "ystep": 20,
-     "answer": 3
+     "answer": 3,
+     "ans": "3"
     },
     {
      "x": 50,
      "y": 60,
      "ymax": 80,
      "ystep": 20,
-     "answer": 1.2
+     "answer": 1.2,
+     "ans": "1.2"
     },
     {
      "x": 50,
      "y": 90,
      "ymax": 100,
      "ystep": 10,
-     "answer": 1.8
+     "answer": 1.8,
+     "ans": "1.8"
     },
     {
      "x": 40,
      "y": 100,
      "ymax": 100,
      "ystep": 20,
-     "answer": 2.5
+     "answer": 2.5,
+     "ans": "2.5"
     }
    ],
-   "feedback": "Density = mass ÷ volume. Read any point on the line exactly, for example where it crosses a grid line, and divide its mass by its volume. This is the gradient of the line, and it is the same for every piece of the material.",
+   "feedback": "Read any point on the line exactly, for example its end: {y} g at {x} cm³. Mass ÷ volume is the gradient of the line, and it is the same for every piece of the material.\nρ = m ÷ V\nρ = {y} ÷ {x}\nρ = {ans} g/cm³",
    "key_terms": [
     "density",
     "gradient"
@@ -2397,7 +2841,11 @@
      "m": "21.6",
      "mn": 21.6,
      "b": 4,
-     "answer": 172.8
+     "answer": 172.8,
+     "va": "8",
+     "vb": "64",
+     "rho": "2.7",
+     "ans": "173"
     },
     {
      "mat": "copper",
@@ -2405,7 +2853,11 @@
      "m": "71.2",
      "mn": 71.2,
      "b": 3,
-     "answer": 240.3
+     "answer": 240.3,
+     "va": "8",
+     "vb": "27",
+     "rho": "8.9",
+     "ans": "240"
     },
     {
      "mat": "oak",
@@ -2413,7 +2865,11 @@
      "m": "87.5",
      "mn": 87.5,
      "b": 10,
-     "answer": 700
+     "answer": 700,
+     "va": "125",
+     "vb": "1000",
+     "rho": "0.7",
+     "ans": "700"
     },
     {
      "mat": "iron",
@@ -2421,7 +2877,11 @@
      "m": "63.2",
      "mn": 63.2,
      "b": 6,
-     "answer": 1706.4
+     "answer": 1706.4,
+     "va": "8",
+     "vb": "216",
+     "rho": "7.9",
+     "ans": "1710"
     },
     {
      "mat": "glass",
@@ -2429,7 +2889,11 @@
      "m": "20",
      "mn": 20.0,
      "b": 3,
-     "answer": 67.5
+     "answer": 67.5,
+     "va": "8",
+     "vb": "27",
+     "rho": "2.5",
+     "ans": "67.5"
     },
     {
      "mat": "wax",
@@ -2437,10 +2901,14 @@
      "m": "57.6",
      "mn": 57.6,
      "b": 2,
-     "answer": 7.2
+     "answer": 7.2,
+     "va": "64",
+     "vb": "8",
+     "rho": "0.9",
+     "ans": "7.2"
     }
    ],
-   "feedback": "Both cubes have the same density. Find it from the first cube: mass ÷ (side × side × side). Then use density = mass ÷ volume for the second cube, with its volume (side × side × side), to find its mass. The second cube's sides are {b} ÷ {a} times as long, so its volume, and so its mass, is ({b} ÷ {a}) × ({b} ÷ {a}) × ({b} ÷ {a}) times as big.",
+   "feedback": "Both cubes are made of {mat}, so they have the same density. Find it from the first cube.\nV = {a} × {a} × {a}\nV = {va} cm³\nρ = m ÷ V\nρ = {m} ÷ {va}\nρ = {rho} g/cm³\nThen use it for the second cube.\nV = {b} × {b} × {b}\nV = {vb} cm³\nρ = m ÷ V\n{rho} = m ÷ {vb}\nm = {rho} × {vb}\nm = {ans} g",
    "key_terms": [
     "density",
     "volume"
@@ -2477,45 +2945,63 @@
      "w": 20,
      "m": "3.24",
      "mn": 3.24,
-     "answer": 0.002
+     "answer": 0.002,
+     "vol": "1.2",
+     "lw": "600",
+     "ans": "0.002"
     },
     {
      "l": 40,
      "w": 30,
      "m": "4.86",
      "mn": 4.86,
-     "answer": 0.0015
+     "answer": 0.0015,
+     "vol": "1.8",
+     "lw": "1200",
+     "ans": "0.0015"
     },
     {
      "l": 25,
      "w": 20,
      "m": "2.70",
      "mn": 2.7,
-     "answer": 0.002
+     "answer": 0.002,
+     "vol": "1",
+     "lw": "500",
+     "ans": "0.002"
     },
     {
      "l": 60,
      "w": 30,
      "m": "7.29",
      "mn": 7.29,
-     "answer": 0.0015
+     "answer": 0.0015,
+     "vol": "2.7",
+     "lw": "1800",
+     "ans": "0.0015"
     },
     {
      "l": 20,
      "w": 15,
      "m": "2.43",
      "mn": 2.43,
-     "answer": 0.003
+     "answer": 0.003,
+     "vol": "0.9",
+     "lw": "300",
+     "ans": "0.003"
     },
     {
      "l": 50,
      "w": 20,
      "m": "4.05",
      "mn": 4.05,
-     "answer": 0.0015
+     "answer": 0.0015,
+     "vol": "1.5",
+     "lw": "1000",
+     "ans": "0.0015"
     }
    ],
-   "feedback": "First find the volume from density = mass ÷ volume: substitute, then rearrange, to get cm³.\nThe foil is a very thin box, so volume = length × width × thickness. Substitute the volume, length and width, then divide to find the thickness.",
+   "feedback": "First find the volume of the foil.\nρ = m ÷ V\n2.7 = {m} ÷ V\nV = {m} ÷ 2.7\nV = {vol} cm³\nThe foil is a very thin box, so its volume = length × width × thickness.\n{vol} = {l} × {w} × t\n{vol} = {lw} × t\nt = {vol} ÷ {lw}\nt = {ans} cm",
    "key_terms": [
     "density",
     "volume"
@@ -2654,7 +3140,12 @@
      "v2": 50,
      "a": 2.7,
      "b": 8.9,
-     "answer": 4.25
+     "answer": 4.25,
+     "ma": "405",
+     "mb": "445",
+     "mt": "850",
+     "vt": "200",
+     "ans": "4.25"
     },
     {
      "m1": "aluminium",
@@ -2665,7 +3156,12 @@
      "v2": 150,
      "a": 2.7,
      "b": 8.9,
-     "answer": 7.35
+     "answer": 7.35,
+     "ma": "135",
+     "mb": "1335",
+     "mt": "1470",
+     "vt": "200",
+     "ans": "7.35"
     },
     {
      "m1": "aluminium",
@@ -2676,7 +3172,12 @@
      "v2": 50,
      "a": 2.7,
      "b": 8.9,
-     "answer": 3.94
+     "answer": 3.94,
+     "ma": "540",
+     "mb": "445",
+     "mt": "985",
+     "vt": "250",
+     "ans": "3.94"
     },
     {
      "m1": "aluminium",
@@ -2687,7 +3188,12 @@
      "v2": 150,
      "a": 2.7,
      "b": 8.9,
-     "answer": 4.56
+     "answer": 4.56,
+     "ma": "945",
+     "mb": "1335",
+     "mt": "2280",
+     "vt": "500",
+     "ans": "4.56"
     },
     {
      "m1": "aluminium",
@@ -2698,7 +3204,12 @@
      "v2": 20,
      "a": 2.7,
      "b": 11.3,
-     "answer": 3.56
+     "answer": 3.56,
+     "ma": "486",
+     "mb": "226",
+     "mt": "712",
+     "vt": "200",
+     "ans": "3.56"
     },
     {
      "m1": "aluminium",
@@ -2709,10 +3220,15 @@
      "v2": 50,
      "a": 2.7,
      "b": 7.9,
-     "answer": 4
+     "answer": 4,
+     "ma": "405",
+     "mb": "395",
+     "mt": "800",
+     "vt": "200",
+     "ans": "4"
     }
    ],
-   "feedback": "Find the mass of each part from density = mass ÷ volume, and add them.\nThen density = total mass ÷ total volume. Averaging the two densities only works when the volumes are equal.",
+   "feedback": "Find the mass of each part and add them, then divide by the total volume. Averaging the two densities only works when the volumes are equal.\nρ = m ÷ V\nThe {m1}:\n{d1} = m ÷ {v1}\nm = {d1} × {v1}\nm = {ma} g\nThe {m2}:\n{d2} = m ÷ {v2}\nm = {d2} × {v2}\nm = {mb} g\nThe whole block:\nm = {ma} + {mb}\nm = {mt} g\nV = {v1} + {v2}\nV = {vt} cm³\nρ = {mt} ÷ {vt}\nρ = {ans} g/cm³",
    "key_terms": [
     "density",
     "mass",
@@ -3232,7 +3748,13 @@
      "a1": 2.0,
      "a2": 3.0,
      "a3": 5.0,
-     "answer": 2.7
+     "answer": 2.7,
+     "c1": "2.0",
+     "c2": "3.0",
+     "c3": "5.0",
+     "vol": "30",
+     "dg": "2.7",
+     "ans": "2.7"
     },
     {
      "th": "block of copper",
@@ -3241,7 +3763,13 @@
      "a1": 4.0,
      "a2": 2.5,
      "a3": 2.0,
-     "answer": 8.9
+     "answer": 8.9,
+     "c1": "4.0",
+     "c2": "2.5",
+     "c3": "2.0",
+     "vol": "20",
+     "dg": "8.9",
+     "ans": "8.9"
     },
     {
      "th": "block of iron",
@@ -3250,7 +3778,13 @@
      "a1": 5.0,
      "a2": 5.0,
      "a3": 2.0,
-     "answer": 7.9
+     "answer": 7.9,
+     "c1": "5.0",
+     "c2": "5.0",
+     "c3": "2.0",
+     "vol": "50",
+     "dg": "7.9",
+     "ans": "7.9"
     },
     {
      "th": "block of wax",
@@ -3259,7 +3793,13 @@
      "a1": 10.0,
      "a2": 4.0,
      "a3": 2.0,
-     "answer": 0.9
+     "answer": 0.9,
+     "c1": "10",
+     "c2": "4.0",
+     "c3": "2.0",
+     "vol": "80",
+     "dg": "0.9",
+     "ans": "0.9"
     },
     {
      "th": "cube of aluminium",
@@ -3268,7 +3808,13 @@
      "a1": 3.0,
      "a2": 3.0,
      "a3": 3.0,
-     "answer": 2.7
+     "answer": 2.7,
+     "c1": "3.0",
+     "c2": "3.0",
+     "c3": "3.0",
+     "vol": "27",
+     "dg": "2.7",
+     "ans": "2.7"
     },
     {
      "th": "block of glass",
@@ -3277,10 +3823,16 @@
      "a1": 6.0,
      "a2": 5.0,
      "a3": 2.0,
-     "answer": 2.5
+     "answer": 2.5,
+     "c1": "6.0",
+     "c2": "5.0",
+     "c3": "2.0",
+     "vol": "60",
+     "dg": "2.5",
+     "ans": "2.5"
     }
    ],
-   "feedback": "Volume = length × width × height (in cm³ when the sides are in cm).\nThen density = mass ÷ volume.",
+   "feedback": "V = length × width × height\nV = {c1} × {c2} × {c3}\nV = {vol} cm³\nρ = m ÷ V\nρ = {m} ÷ {vol}\nρ = {ans} g/cm³",
    "key_terms": [
     "density",
     "volume",
@@ -3324,7 +3876,13 @@
      "a1": 2.0,
      "a2": 4.0,
      "a3": 5.0,
-     "answer": 2700
+     "answer": 2700,
+     "c1": "2.0",
+     "c2": "4.0",
+     "c3": "5.0",
+     "vol": "40",
+     "dg": "2.7",
+     "ans": "2700"
     },
     {
      "th": "block of copper",
@@ -3333,7 +3891,13 @@
      "a1": 5.0,
      "a2": 4.0,
      "a3": 2.0,
-     "answer": 8900
+     "answer": 8900,
+     "c1": "5.0",
+     "c2": "4.0",
+     "c3": "2.0",
+     "vol": "40",
+     "dg": "8.9",
+     "ans": "8900"
     },
     {
      "th": "block of iron",
@@ -3342,7 +3906,13 @@
      "a1": 10.0,
      "a2": 5.0,
      "a3": 2.0,
-     "answer": 7900
+     "answer": 7900,
+     "c1": "10",
+     "c2": "5.0",
+     "c3": "2.0",
+     "vol": "100",
+     "dg": "7.9",
+     "ans": "7900"
     },
     {
      "th": "cube of glass",
@@ -3351,7 +3921,13 @@
      "a1": 4.0,
      "a2": 4.0,
      "a3": 4.0,
-     "answer": 2500
+     "answer": 2500,
+     "c1": "4.0",
+     "c2": "4.0",
+     "c3": "4.0",
+     "vol": "64",
+     "dg": "2.5",
+     "ans": "2500"
     },
     {
      "th": "block of ice",
@@ -3360,7 +3936,13 @@
      "a1": 8.0,
      "a2": 5.0,
      "a3": 2.5,
-     "answer": 920
+     "answer": 920,
+     "c1": "8.0",
+     "c2": "5.0",
+     "c3": "2.5",
+     "vol": "100",
+     "dg": "0.92",
+     "ans": "920"
     },
     {
      "th": "block of lead",
@@ -3369,10 +3951,16 @@
      "a1": 5.0,
      "a2": 2.0,
      "a3": 1.0,
-     "answer": 11300
+     "answer": 11300,
+     "c1": "5.0",
+     "c2": "2.0",
+     "c3": "1.0",
+     "vol": "10",
+     "dg": "11.3",
+     "ans": "11 300"
     }
    ],
-   "feedback": "Volume = length × width × height, in cm³.\nDensity = mass ÷ volume gives g/cm³; multiply by 1000 for kg/m³.\n1 g/cm³ = 1000 kg/m³",
+   "feedback": "Grams ÷ cm³ gives g/cm³; multiply by 1000 for kg/m³, since 1 g/cm³ = 1000 kg/m³.\nV = length × width × height\nV = {c1} × {c2} × {c3}\nV = {vol} cm³\nρ = m ÷ V\nρ = {m} ÷ {vol}\nρ = {dg} g/cm³\nρ = {dg} × 1000\nρ = {ans} kg/m³",
    "key_terms": [
     "density",
     "volume",
@@ -3416,7 +4004,13 @@
      "a1": 20.0,
      "a2": 10.0,
      "a3": 10.0,
-     "answer": 8.9
+     "answer": 8.9,
+     "c1": "2.0",
+     "c2": "1.0",
+     "c3": "1.0",
+     "vol": "2",
+     "dg": "8.9",
+     "ans": "8.9"
     },
     {
      "th": "block of aluminium",
@@ -3425,7 +4019,13 @@
      "a1": 30.0,
      "a2": 20.0,
      "a3": 10.0,
-     "answer": 2.7
+     "answer": 2.7,
+     "c1": "3.0",
+     "c2": "2.0",
+     "c3": "1.0",
+     "vol": "6",
+     "dg": "2.7",
+     "ans": "2.7"
     },
     {
      "th": "block of iron",
@@ -3434,7 +4034,13 @@
      "a1": 50.0,
      "a2": 20.0,
      "a3": 10.0,
-     "answer": 7.9
+     "answer": 7.9,
+     "c1": "5.0",
+     "c2": "2.0",
+     "c3": "1.0",
+     "vol": "10",
+     "dg": "7.9",
+     "ans": "7.9"
     },
     {
      "th": "block of lead",
@@ -3443,7 +4049,13 @@
      "a1": 25.0,
      "a2": 20.0,
      "a3": 10.0,
-     "answer": 11.3
+     "answer": 11.3,
+     "c1": "2.5",
+     "c2": "2.0",
+     "c3": "1.0",
+     "vol": "5",
+     "dg": "11.3",
+     "ans": "11.3"
     },
     {
      "th": "block of glass",
@@ -3452,7 +4064,13 @@
      "a1": 40.0,
      "a2": 20.0,
      "a3": 10.0,
-     "answer": 2.5
+     "answer": 2.5,
+     "c1": "4.0",
+     "c2": "2.0",
+     "c3": "1.0",
+     "vol": "8",
+     "dg": "2.5",
+     "ans": "2.5"
     },
     {
      "th": "cube of copper",
@@ -3461,10 +4079,16 @@
      "a1": 20.0,
      "a2": 20.0,
      "a3": 20.0,
-     "answer": 8.9
+     "answer": 8.9,
+     "c1": "2.0",
+     "c2": "2.0",
+     "c3": "2.0",
+     "vol": "8",
+     "dg": "8.9",
+     "ans": "8.9"
     }
    ],
-   "feedback": "Change the sides to cm first: 10 mm is 1 cm.\nVolume = length × width × height, in cm³.\nDensity = mass ÷ volume, in g/cm³.\n1 cm³ = 1000 mm³",
+   "feedback": "Change the sides to cm first (10 mm = 1 cm), so the volume comes out in cm³.\nV = length × width × height\nV = {c1} × {c2} × {c3}\nV = {vol} cm³\nρ = m ÷ V\nρ = {m} ÷ {vol}\nρ = {ans} g/cm³",
    "key_terms": [
     "density",
     "volume",
@@ -3506,45 +4130,87 @@
      "m": 36.0,
      "v1": 0,
      "v2": 15,
-     "answer": 2.4
+     "answer": 2.4,
+     "m0": "36",
+     "mgr": "36",
+     "s1": "0",
+     "s2": "15",
+     "dv": "15",
+     "dg": "2.4",
+     "ans": "2.4"
     },
     {
      "txt": "A stone of mass 81 g is lowered on a thread into a full displacement can. The water that overflows is collected in a measuring cylinder: its volume is 30 cm³.",
      "m": 81.0,
      "v1": 0,
      "v2": 30,
-     "answer": 2.7
+     "answer": 2.7,
+     "m0": "81",
+     "mgr": "81",
+     "s1": "0",
+     "s2": "30",
+     "dv": "30",
+     "dg": "2.7",
+     "ans": "2.7"
     },
     {
      "txt": "A stone of mass 26 g is lowered on a thread into a full displacement can. The water that overflows is collected in a measuring cylinder: its volume is 10 cm³.",
      "m": 26.0,
      "v1": 0,
      "v2": 10,
-     "answer": 2.6
+     "answer": 2.6,
+     "m0": "26",
+     "mgr": "26",
+     "s1": "0",
+     "s2": "10",
+     "dv": "10",
+     "dg": "2.6",
+     "ans": "2.6"
     },
     {
      "txt": "A stone of mass 135 g is lowered on a thread into a full displacement can. The water that overflows is collected in a measuring cylinder: its volume is 50 cm³.",
      "m": 135.0,
      "v1": 0,
      "v2": 50,
-     "answer": 2.7
+     "answer": 2.7,
+     "m0": "135",
+     "mgr": "135",
+     "s1": "0",
+     "s2": "50",
+     "dv": "50",
+     "dg": "2.7",
+     "ans": "2.7"
     },
     {
      "txt": "A stone of mass 56 g is lowered on a thread into a full displacement can. The water that overflows is collected in a measuring cylinder: its volume is 20 cm³.",
      "m": 56.0,
      "v1": 0,
      "v2": 20,
-     "answer": 2.8
+     "answer": 2.8,
+     "m0": "56",
+     "mgr": "56",
+     "s1": "0",
+     "s2": "20",
+     "dv": "20",
+     "dg": "2.8",
+     "ans": "2.8"
     },
     {
      "txt": "A stone of mass 75 g is lowered on a thread into a full displacement can. The water that overflows is collected in a measuring cylinder: its volume is 25 cm³.",
      "m": 75.0,
      "v1": 0,
      "v2": 25,
-     "answer": 3
+     "answer": 3,
+     "m0": "75",
+     "mgr": "75",
+     "s1": "0",
+     "s2": "25",
+     "dv": "25",
+     "dg": "3",
+     "ans": "3"
     }
    ],
-   "feedback": "The water that overflows has the same volume as the stone. Density = mass ÷ volume: grams ÷ cm³ gives g/cm³.",
+   "feedback": "The water that overflows has the same volume as the stone.\nρ = m ÷ V\nρ = {m0} ÷ {s2}\nρ = {ans} g/cm³",
    "key_terms": [
     "density",
     "displacement",
@@ -3585,45 +4251,87 @@
      "m": 30.0,
      "v1": 50,
      "v2": 62,
-     "answer": 2.5
+     "answer": 2.5,
+     "m0": "30",
+     "mgr": "30",
+     "s1": "50",
+     "s2": "62",
+     "dv": "12",
+     "dg": "2.5",
+     "ans": "2.5"
     },
     {
      "txt": "A stone of mass 54 g is lowered on a thread into water in a measuring cylinder. The water level rises from 40 cm³ to 60 cm³.",
      "m": 54.0,
      "v1": 40,
      "v2": 60,
-     "answer": 2.7
+     "answer": 2.7,
+     "m0": "54",
+     "mgr": "54",
+     "s1": "40",
+     "s2": "60",
+     "dv": "20",
+     "dg": "2.7",
+     "ans": "2.7"
     },
     {
      "txt": "A stone of mass 81 g is lowered on a thread into water in a measuring cylinder. The water level rises from 60 cm³ to 90 cm³.",
      "m": 81.0,
      "v1": 60,
      "v2": 90,
-     "answer": 2.7
+     "answer": 2.7,
+     "m0": "81",
+     "mgr": "81",
+     "s1": "60",
+     "s2": "90",
+     "dv": "30",
+     "dg": "2.7",
+     "ans": "2.7"
     },
     {
      "txt": "A stone of mass 26 g is lowered on a thread into water in a measuring cylinder. The water level rises from 35 cm³ to 45 cm³.",
      "m": 26.0,
      "v1": 35,
      "v2": 45,
-     "answer": 2.6
+     "answer": 2.6,
+     "m0": "26",
+     "mgr": "26",
+     "s1": "35",
+     "s2": "45",
+     "dv": "10",
+     "dg": "2.6",
+     "ans": "2.6"
     },
     {
      "txt": "A stone of mass 56 g is lowered on a thread into water in a measuring cylinder. The water level rises from 70 cm³ to 90 cm³.",
      "m": 56.0,
      "v1": 70,
      "v2": 90,
-     "answer": 2.8
+     "answer": 2.8,
+     "m0": "56",
+     "mgr": "56",
+     "s1": "70",
+     "s2": "90",
+     "dv": "20",
+     "dg": "2.8",
+     "ans": "2.8"
     },
     {
      "txt": "A stone of mass 39 g is lowered on a thread into water in a measuring cylinder. The water level rises from 25 cm³ to 40 cm³.",
      "m": 39.0,
      "v1": 25,
      "v2": 40,
-     "answer": 2.6
+     "answer": 2.6,
+     "m0": "39",
+     "mgr": "39",
+     "s1": "25",
+     "s2": "40",
+     "dv": "15",
+     "dg": "2.6",
+     "ans": "2.6"
     }
    ],
-   "feedback": "Volume of the stone = new level − starting level.\nDensity = mass ÷ volume: grams ÷ cm³ gives g/cm³.",
+   "feedback": "The volume of the stone is the rise in the water level.\nV = {s2} − {s1}\nV = {dv} cm³\nρ = m ÷ V\nρ = {m0} ÷ {dv}\nρ = {ans} g/cm³",
    "key_terms": [
     "density",
     "displacement",
@@ -3664,45 +4372,87 @@
      "m": 0.135,
      "v1": 50,
      "v2": 100,
-     "answer": 2700
+     "answer": 2700,
+     "m0": "0.135",
+     "mgr": "135",
+     "s1": "50",
+     "s2": "100",
+     "dv": "50",
+     "dg": "2.7",
+     "ans": "2700"
     },
     {
      "txt": "A stone of mass 0.078 kg is lowered on a thread into water in a measuring cylinder. The water level rises from 40 cm³ to 70 cm³.",
      "m": 0.078,
      "v1": 40,
      "v2": 70,
-     "answer": 2600
+     "answer": 2600,
+     "m0": "0.078",
+     "mgr": "78",
+     "s1": "40",
+     "s2": "70",
+     "dv": "30",
+     "dg": "2.6",
+     "ans": "2600"
     },
     {
      "txt": "A stone of mass 0.112 kg is lowered on a thread into water in a measuring cylinder. The water level rises from 60 cm³ to 100 cm³.",
      "m": 0.112,
      "v1": 60,
      "v2": 100,
-     "answer": 2800
+     "answer": 2800,
+     "m0": "0.112",
+     "mgr": "112",
+     "s1": "60",
+     "s2": "100",
+     "dv": "40",
+     "dg": "2.8",
+     "ans": "2800"
     },
     {
      "txt": "A stone of mass 0.050 kg is lowered on a thread into water in a measuring cylinder. The water level rises from 30 cm³ to 50 cm³.",
      "m": 0.05,
      "v1": 30,
      "v2": 50,
-     "answer": 2500
+     "answer": 2500,
+     "m0": "0.050",
+     "mgr": "50",
+     "s1": "30",
+     "s2": "50",
+     "dv": "20",
+     "dg": "2.5",
+     "ans": "2500"
     },
     {
      "txt": "A stone of mass 0.24 kg is lowered on a thread into water in a measuring cylinder. The water level rises from 100 cm³ to 180 cm³.",
      "m": 0.24,
      "v1": 100,
      "v2": 180,
-     "answer": 3000
+     "answer": 3000,
+     "m0": "0.24",
+     "mgr": "240",
+     "s1": "100",
+     "s2": "180",
+     "dv": "80",
+     "dg": "3",
+     "ans": "3000"
     },
     {
      "txt": "A stone of mass 0.162 kg is lowered on a thread into water in a measuring cylinder. The water level rises from 40 cm³ to 100 cm³.",
      "m": 0.162,
      "v1": 40,
      "v2": 100,
-     "answer": 2700
+     "answer": 2700,
+     "m0": "0.162",
+     "mgr": "162",
+     "s1": "40",
+     "s2": "100",
+     "dv": "60",
+     "dg": "2.7",
+     "ans": "2700"
     }
    ],
-   "feedback": "Volume = new level − starting level, in cm³; change it to m³ (÷ 1 000 000).\nDensity = mass in kg ÷ volume in m³. Or: grams ÷ cm³ gives g/cm³, × 1000 for kg/m³.",
+   "feedback": "The volume of the stone is the rise in the water level. Change the mass to grams (× 1000): grams ÷ cm³ gives g/cm³, then × 1000 for kg/m³.\nV = {s2} − {s1}\nV = {dv} cm³\nm = {mgr} g\nρ = m ÷ V\nρ = {mgr} ÷ {dv}\nρ = {dg} g/cm³\nρ = {dg} × 1000\nρ = {ans} kg/m³",
    "key_terms": [
     "density",
     "displacement",
@@ -3745,7 +4495,10 @@
      "r4": "3.10",
      "r5": "2.72",
      "s4": 10.8,
-     "answer": 2.7
+     "answer": 2.7,
+     "sum4": "2.68 + 2.71 + 2.69 + 2.72",
+     "tot": "10.80",
+     "mean": "2.70"
     },
     {
      "r1": "7.86",
@@ -3754,7 +4507,10 @@
      "r4": "7.90",
      "r5": "7.88",
      "s4": 31.56,
-     "answer": 7.89
+     "answer": 7.89,
+     "sum4": "7.86 + 7.92 + 7.90 + 7.88",
+     "tot": "31.56",
+     "mean": "7.89"
     },
     {
      "r1": "8.93",
@@ -3763,7 +4519,10 @@
      "r4": "8.89",
      "r5": "9.65",
      "s4": 35.6,
-     "answer": 8.9
+     "answer": 8.9,
+     "sum4": "8.93 + 8.87 + 8.91 + 8.89",
+     "tot": "35.60",
+     "mean": "8.90"
     },
     {
      "r1": "1.02",
@@ -3772,7 +4531,10 @@
      "r4": "1.04",
      "r5": "1.01",
      "s4": 4.12,
-     "answer": 1.03
+     "answer": 1.03,
+     "sum4": "1.02 + 1.05 + 1.04 + 1.01",
+     "tot": "4.12",
+     "mean": "1.03"
     },
     {
      "r1": "0.92",
@@ -3781,7 +4543,10 @@
      "r4": "0.91",
      "r5": "0.95",
      "s4": 3.72,
-     "answer": 0.93
+     "answer": 0.93,
+     "sum4": "0.92 + 0.94 + 0.91 + 0.95",
+     "tot": "3.72",
+     "mean": "0.93"
     },
     {
      "r1": "11.28",
@@ -3790,10 +4555,13 @@
      "r4": "11.35",
      "r5": "10.62",
      "s4": 45.28,
-     "answer": 11.32
+     "answer": 11.32,
+     "sum4": "11.28 + 11.34 + 11.31 + 11.35",
+     "tot": "45.28",
+     "mean": "11.32"
     }
    ],
-   "feedback": "An anomalous result doesn't fit the pattern of the others. Leave it out, add the other four and divide by 4. Give the mean to the same number of decimal places as the data.",
+   "feedback": "An anomalous result doesn't fit the pattern of the others. Leave it out, add the other four and divide by 4. Give the mean to the same number of decimal places as the data.\nTotal = {sum4}\nTotal = {tot}\nMean = {tot} ÷ 4\nMean = {mean} g/cm³",
    "key_terms": [
     "anomalous result",
     "mean",
@@ -4815,40 +5583,58 @@
      "c": 60,
      "r": 0.8,
      "top": 140.0,
-     "answer": 0.8
+     "answer": 0.8,
+     "tops": "140",
+     "ml": "80",
+     "ans": "0.8"
     },
     {
      "c": 80,
      "r": 1.2,
      "top": 200.0,
-     "answer": 1.2
+     "answer": 1.2,
+     "tops": "200",
+     "ml": "120",
+     "ans": "1.2"
     },
     {
      "c": 40,
      "r": 1.6,
      "top": 200.0,
-     "answer": 1.6
+     "answer": 1.6,
+     "tops": "200",
+     "ml": "160",
+     "ans": "1.6"
     },
     {
      "c": 100,
      "r": 0.9,
      "top": 190.0,
-     "answer": 0.9
+     "answer": 0.9,
+     "tops": "190",
+     "ml": "90",
+     "ans": "0.9"
     },
     {
      "c": 60,
      "r": 1.4,
      "top": 200.0,
-     "answer": 1.4
+     "answer": 1.4,
+     "tops": "200",
+     "ml": "140",
+     "ans": "1.4"
     },
     {
      "c": 40,
      "r": 0.8,
      "top": 120.0,
-     "answer": 0.8
+     "answer": 0.8,
+     "tops": "120",
+     "ml": "80",
+     "ans": "0.8"
     }
    ],
-   "feedback": "Where the line meets the axis (no liquid) is the mass of the empty cylinder. The mass of liquid is the reading minus this. Density = mass of liquid ÷ volume, which is the gradient of the line: (reading at 100 cm³ − reading at 0) ÷ 100.",
+   "feedback": "Where the line meets the axis (no liquid) is the mass of the empty cylinder, {c} g. At 100 cm³ the reading is {tops} g, so the mass of liquid is the reading minus the cylinder. This is the gradient of the line.\nm = {tops} − {c}\nm = {ml} g\nρ = m ÷ V\nρ = {ml} ÷ 100\nρ = {ans} g/cm³",
    "key_terms": [
     "density",
     "gradient",
@@ -5757,40 +6543,70 @@
      "txt": "A crate of weight 600 N rests on an area of 0.30 m².",
      "Fg": 600,
      "Ag": 0.3,
-     "answer": 2000
+     "answer": 2000,
+     "f0": "600",
+     "a0": "0.30",
+     "F": "600",
+     "Am": "0.3",
+     "ans": "2000"
     },
     {
      "txt": "A wardrobe of weight 1200 N stands on legs with a total area of 0.040 m².",
      "Fg": 1200,
      "Ag": 0.04,
-     "answer": 30000
+     "answer": 30000,
+     "f0": "1200",
+     "a0": "0.040",
+     "F": "1200",
+     "Am": "0.04",
+     "ans": "30 000"
     },
     {
      "txt": "A box of weight 50 N rests on an area of 0.020 m².",
      "Fg": 50,
      "Ag": 0.02,
-     "answer": 2500
+     "answer": 2500,
+     "f0": "50",
+     "a0": "0.020",
+     "F": "50",
+     "Am": "0.02",
+     "ans": "2500"
     },
     {
      "txt": "A car of weight 12 000 N rests on tyres with a total area of 0.060 m² in contact with the road.",
      "Fg": 12000,
      "Ag": 0.06,
-     "answer": 200000
+     "answer": 200000,
+     "f0": "12 000",
+     "a0": "0.060",
+     "F": "12 000",
+     "Am": "0.06",
+     "ans": "200 000"
     },
     {
      "txt": "A student of weight 540 N stands on an area of 0.036 m².",
      "Fg": 540,
      "Ag": 0.036,
-     "answer": 15000
+     "answer": 15000,
+     "f0": "540",
+     "a0": "0.036",
+     "F": "540",
+     "Am": "0.036",
+     "ans": "15 000"
     },
     {
      "txt": "A table of weight 240 N stands on legs with a total area of 0.0060 m².",
      "Fg": 240,
      "Ag": 0.006,
-     "answer": 40000
+     "answer": 40000,
+     "f0": "240",
+     "a0": "0.0060",
+     "F": "240",
+     "Am": "0.006",
+     "ans": "40 000"
     }
    ],
-   "feedback": "Pressure = force ÷ area. With the force in N and the area in m², the pressure is in Pa (N/m²).",
+   "feedback": "p = F ÷ A\np = {f0} ÷ {a0}\np = {ans} Pa\nWith the force in N and the area in m², the pressure is in Pa (N/m²).",
    "key_terms": [
     "pressure",
     "unit conversion"
@@ -5831,40 +6647,70 @@
      "txt": "A box of weight 60 N rests on an area of 300 cm².",
      "Fg": 60,
      "Ag": 300,
-     "answer": 2000
+     "answer": 2000,
+     "f0": "60",
+     "a0": "300",
+     "F": "60",
+     "Am": "0.03",
+     "ans": "2000"
     },
     {
      "txt": "A book of weight 12 N lies on an area of 400 cm².",
      "Fg": 12,
      "Ag": 400,
-     "answer": 300
+     "answer": 300,
+     "f0": "12",
+     "a0": "400",
+     "F": "12",
+     "Am": "0.04",
+     "ans": "300"
     },
     {
      "txt": "A suitcase of weight 150 N rests on an area of 500 cm².",
      "Fg": 150,
      "Ag": 500,
-     "answer": 3000
+     "answer": 3000,
+     "f0": "150",
+     "a0": "500",
+     "F": "150",
+     "Am": "0.05",
+     "ans": "3000"
     },
     {
      "txt": "A chair of weight 80 N stands on legs with a total area of 16 cm².",
      "Fg": 80,
      "Ag": 16,
-     "answer": 50000
+     "answer": 50000,
+     "f0": "80",
+     "a0": "16",
+     "F": "80",
+     "Am": "0.0016",
+     "ans": "50 000"
     },
     {
      "txt": "A student of weight 600 N stands on an area of 400 cm².",
      "Fg": 600,
      "Ag": 400,
-     "answer": 15000
+     "answer": 15000,
+     "f0": "600",
+     "a0": "400",
+     "F": "600",
+     "Am": "0.04",
+     "ans": "15 000"
     },
     {
      "txt": "A can of drink of weight 4.0 N stands on an area of 40 cm².",
      "Fg": 4.0,
      "Ag": 40,
-     "answer": 1000
+     "answer": 1000,
+     "f0": "4.0",
+     "a0": "40",
+     "F": "4",
+     "Am": "0.004",
+     "ans": "1000"
     }
    ],
-   "feedback": "Pressure = force ÷ area, with the force in N and the area in m².\n1 cm² = 0.0001 m², so divide cm² by 10 000.\nThe force from a mass is its weight: W = m × g.",
+   "feedback": "Change the area to m² first: 1 m² = 10 000 cm².\nA = {a0} ÷ 10 000\nA = {Am} m²\np = F ÷ A\np = {f0} ÷ {Am}\np = {ans} Pa",
    "key_terms": [
     "pressure",
     "unit conversion"
@@ -5905,40 +6751,70 @@
      "txt": "A crate of mass 50 kg rests on an area of 250 cm². Take g = 10 N/kg.",
      "Fg": 50,
      "Ag": 250,
-     "answer": 20000
+     "answer": 20000,
+     "f0": "50",
+     "a0": "250",
+     "F": "500",
+     "Am": "0.025",
+     "ans": "20 000"
     },
     {
      "txt": "A box of mass 12 kg rests on an area of 400 cm². Take g = 10 N/kg.",
      "Fg": 12,
      "Ag": 400,
-     "answer": 3000
+     "answer": 3000,
+     "f0": "12",
+     "a0": "400",
+     "F": "120",
+     "Am": "0.04",
+     "ans": "3000"
     },
     {
      "txt": "A piano of mass 270 kg stands on wheels with a total area of 36 cm². Take g = 10 N/kg.",
      "Fg": 270,
      "Ag": 36,
-     "answer": 750000
+     "answer": 750000,
+     "f0": "270",
+     "a0": "36",
+     "F": "2700",
+     "Am": "0.0036",
+     "ans": "750 000"
     },
     {
      "txt": "A suitcase of mass 18 kg rests on an area of 720 cm². Take g = 10 N/kg.",
      "Fg": 18,
      "Ag": 720,
-     "answer": 2500
+     "answer": 2500,
+     "f0": "18",
+     "a0": "720",
+     "F": "180",
+     "Am": "0.072",
+     "ans": "2500"
     },
     {
      "txt": "A statue of mass 450 kg stands on a base of area 1500 cm². Take g = 10 N/kg.",
      "Fg": 450,
      "Ag": 1500,
-     "answer": 30000
+     "answer": 30000,
+     "f0": "450",
+     "a0": "1500",
+     "F": "4500",
+     "Am": "0.15",
+     "ans": "30 000"
     },
     {
      "txt": "A washing machine of mass 72 kg stands on feet with a total area of 160 cm². Take g = 10 N/kg.",
      "Fg": 72,
      "Ag": 160,
-     "answer": 45000
+     "answer": 45000,
+     "f0": "72",
+     "a0": "160",
+     "F": "720",
+     "Am": "0.016",
+     "ans": "45 000"
     }
    ],
-   "feedback": "Pressure = force ÷ area, with the force in N and the area in m².\n1 cm² = 0.0001 m², so divide cm² by 10 000.\nThe force from a mass is its weight: W = m × g.",
+   "feedback": "The force is the weight, and the area must be in m² (1 m² = 10 000 cm²).\nW = m × g\nW = {f0} × 10\nW = {F} N\nA = {a0} ÷ 10 000\nA = {Am} m²\np = F ÷ A\np = {F} ÷ {Am}\np = {ans} Pa",
    "key_terms": [
     "pressure",
     "unit conversion"
@@ -5980,45 +6856,75 @@
      "A": "0.40 m²",
      "pg": 2500.0,
      "Ag": 0.4,
-     "answer": 1000
+     "answer": 1000,
+     "p0": "2500",
+     "a0": "0.40",
+     "pP": "2500",
+     "Am": "0.4",
+     "ans": "1000"
     },
     {
      "p": "20 000 Pa",
      "A": "0.040 m²",
      "pg": 20000.0,
      "Ag": 0.04,
-     "answer": 800
+     "answer": 800,
+     "p0": "20 000",
+     "a0": "0.040",
+     "pP": "20 000",
+     "Am": "0.04",
+     "ans": "800"
     },
     {
      "p": "100 000 Pa",
      "A": "0.0020 m²",
      "pg": 100000.0,
      "Ag": 0.002,
-     "answer": 200
+     "answer": 200,
+     "p0": "100 000",
+     "a0": "0.0020",
+     "pP": "100 000",
+     "Am": "0.002",
+     "ans": "200"
     },
     {
      "p": "800 Pa",
      "A": "1.5 m²",
      "pg": 800.0,
      "Ag": 1.5,
-     "answer": 1200
+     "answer": 1200,
+     "p0": "800",
+     "a0": "1.5",
+     "pP": "800",
+     "Am": "1.5",
+     "ans": "1200"
     },
     {
      "p": "15 000 Pa",
      "A": "0.020 m²",
      "pg": 15000.0,
      "Ag": 0.02,
-     "answer": 300
+     "answer": 300,
+     "p0": "15 000",
+     "a0": "0.020",
+     "pP": "15 000",
+     "Am": "0.02",
+     "ans": "300"
     },
     {
      "p": "40 000 Pa",
      "A": "0.0050 m²",
      "pg": 40000.0,
      "Ag": 0.005,
-     "answer": 200
+     "answer": 200,
+     "p0": "40 000",
+     "a0": "0.0050",
+     "pP": "40 000",
+     "Am": "0.005",
+     "ans": "200"
     }
    ],
-   "feedback": "Put the numbers into p = F ÷ A, then rearrange: multiply the pressure by the area to find the force. Pa × m² gives N.",
+   "feedback": "p = F ÷ A\n{p0} = F ÷ {a0}\nF = {p0} × {a0}\nF = {ans} N\nPa × m² gives N.",
    "key_terms": [
     "pressure",
     "force",
@@ -6061,45 +6967,75 @@
      "A": "0.050 m²",
      "pg": 12.0,
      "Ag": 0.05,
-     "answer": 600
+     "answer": 600,
+     "p0": "12",
+     "a0": "0.050",
+     "pP": "12 000",
+     "Am": "0.05",
+     "ans": "600"
     },
     {
      "p": "250 kPa",
      "A": "0.0040 m²",
      "pg": 250.0,
      "Ag": 0.004,
-     "answer": 1000
+     "answer": 1000,
+     "p0": "250",
+     "a0": "0.0040",
+     "pP": "250 000",
+     "Am": "0.004",
+     "ans": "1000"
     },
     {
      "p": "3.5 kPa",
      "A": "2.0 m²",
      "pg": 3.5,
      "Ag": 2.0,
-     "answer": 7000
+     "answer": 7000,
+     "p0": "3.5",
+     "a0": "2.0",
+     "pP": "3500",
+     "Am": "2",
+     "ans": "7000"
     },
     {
      "p": "100 kPa",
      "A": "0.25 m²",
      "pg": 100.0,
      "Ag": 0.25,
-     "answer": 25000
+     "answer": 25000,
+     "p0": "100",
+     "a0": "0.25",
+     "pP": "100 000",
+     "Am": "0.25",
+     "ans": "25 000"
     },
     {
      "p": "40 kPa",
      "A": "0.015 m²",
      "pg": 40.0,
      "Ag": 0.015,
-     "answer": 600
+     "answer": 600,
+     "p0": "40",
+     "a0": "0.015",
+     "pP": "40 000",
+     "Am": "0.015",
+     "ans": "600"
     },
     {
      "p": "8.0 kPa",
      "A": "0.60 m²",
      "pg": 8.0,
      "Ag": 0.6,
-     "answer": 4800
+     "answer": 4800,
+     "p0": "8.0",
+     "a0": "0.60",
+     "pP": "8000",
+     "Am": "0.6",
+     "ans": "4800"
     }
    ],
-   "feedback": "Change to Pa and m² first.\n1 kPa = 1000 Pa\n1 cm² = 0.0001 m²\nPut the numbers into p = F ÷ A, then rearrange: multiply the pressure by the area to find the force.",
+   "feedback": "Change the pressure to Pa first: 1 kPa = 1000 Pa.\np = {pP} Pa\np = F ÷ A\n{pP} = F ÷ {a0}\nF = {pP} × {a0}\nF = {ans} N",
    "key_terms": [
     "pressure",
     "force",
@@ -6142,45 +7078,75 @@
      "A": "150 cm²",
      "pg": 20000.0,
      "Ag": 150.0,
-     "answer": 300
+     "answer": 300,
+     "p0": "20 000",
+     "a0": "150",
+     "pP": "20 000",
+     "Am": "0.015",
+     "ans": "300"
     },
     {
      "p": "100 000 Pa",
      "A": "2.0 cm²",
      "pg": 100000.0,
      "Ag": 2.0,
-     "answer": 20
+     "answer": 20,
+     "p0": "100 000",
+     "a0": "2.0",
+     "pP": "100 000",
+     "Am": "0.0002",
+     "ans": "20"
     },
     {
      "p": "50 000 Pa",
      "A": "40 cm²",
      "pg": 50000.0,
      "Ag": 40.0,
-     "answer": 200
+     "answer": 200,
+     "p0": "50 000",
+     "a0": "40",
+     "pP": "50 000",
+     "Am": "0.004",
+     "ans": "200"
     },
     {
      "p": "300 000 Pa",
      "A": "5.0 cm²",
      "pg": 300000.0,
      "Ag": 5.0,
-     "answer": 150
+     "answer": 150,
+     "p0": "300 000",
+     "a0": "5.0",
+     "pP": "300 000",
+     "Am": "0.0005",
+     "ans": "150"
     },
     {
      "p": "15 000 Pa",
      "A": "200 cm²",
      "pg": 15000.0,
      "Ag": 200.0,
-     "answer": 300
+     "answer": 300,
+     "p0": "15 000",
+     "a0": "200",
+     "pP": "15 000",
+     "Am": "0.02",
+     "ans": "300"
     },
     {
      "p": "250 000 Pa",
      "A": "8.0 cm²",
      "pg": 250000.0,
      "Ag": 8.0,
-     "answer": 200
+     "answer": 200,
+     "p0": "250 000",
+     "a0": "8.0",
+     "pP": "250 000",
+     "Am": "0.0008",
+     "ans": "200"
     }
    ],
-   "feedback": "Change to Pa and m² first.\n1 kPa = 1000 Pa\n1 cm² = 0.0001 m²\nPut the numbers into p = F ÷ A, then rearrange: multiply the pressure by the area to find the force.",
+   "feedback": "Change the area to m² first: 1 m² = 10 000 cm².\nA = {a0} ÷ 10 000\nA = {Am} m²\np = F ÷ A\n{p0} = F ÷ {Am}\nF = {p0} × {Am}\nF = {ans} N",
    "key_terms": [
     "pressure",
     "force",
@@ -6223,45 +7189,69 @@
      "p": "20 000 Pa",
      "Fg": 600,
      "pg": 20000,
-     "answer": 0.03
+     "answer": 0.03,
+     "p0": "20 000",
+     "pP": "20 000",
+     "Am": "0.03",
+     "ans": "0.03"
     },
     {
      "F": "900",
      "p": "3000 Pa",
      "Fg": 900,
      "pg": 3000,
-     "answer": 0.3
+     "answer": 0.3,
+     "p0": "3000",
+     "pP": "3000",
+     "Am": "0.3",
+     "ans": "0.3"
     },
     {
      "F": "75",
      "p": "2500 Pa",
      "Fg": 75,
      "pg": 2500,
-     "answer": 0.03
+     "answer": 0.03,
+     "p0": "2500",
+     "pP": "2500",
+     "Am": "0.03",
+     "ans": "0.03"
     },
     {
      "F": "1200",
      "p": "400 Pa",
      "Fg": 1200,
      "pg": 400,
-     "answer": 3
+     "answer": 3,
+     "p0": "400",
+     "pP": "400",
+     "Am": "3",
+     "ans": "3"
     },
     {
      "F": "4500",
      "p": "15 000 Pa",
      "Fg": 4500,
      "pg": 15000,
-     "answer": 0.3
+     "answer": 0.3,
+     "p0": "15 000",
+     "pP": "15 000",
+     "Am": "0.3",
+     "ans": "0.3"
     },
     {
      "F": "80",
      "p": "40 000 Pa",
      "Fg": 80,
      "pg": 40000,
-     "answer": 0.002
+     "answer": 0.002,
+     "p0": "40 000",
+     "pP": "40 000",
+     "Am": "0.002",
+     "ans": "0.002"
     }
    ],
-   "feedback": "Change the pressure to Pa first: 1 kPa = 1000 Pa.\nPut the numbers into p = F ÷ A, with the force in N, then rearrange: divide the force by the pressure to find the area.",
+   "feedback": "p = F ÷ A\n{p0} = {F} ÷ A\nA = {F} ÷ {p0}\nA = {ans} m²",
    "key_terms": [
     "pressure",
     "area",
@@ -6303,45 +7293,69 @@
      "p": "30 kPa",
      "Fg": 600,
      "pg": 30,
-     "answer": 0.02
+     "answer": 0.02,
+     "p0": "30",
+     "pP": "30 000",
+     "Am": "0.02",
+     "ans": "0.02"
     },
     {
      "F": "2400",
      "p": "1.2 kPa",
      "Fg": 2400,
      "pg": 1.2,
-     "answer": 2
+     "answer": 2,
+     "p0": "1.2",
+     "pP": "1200",
+     "Am": "2",
+     "ans": "2"
     },
     {
      "F": "500",
      "p": "250 kPa",
      "Fg": 500,
      "pg": 250,
-     "answer": 0.002
+     "answer": 0.002,
+     "p0": "250",
+     "pP": "250 000",
+     "Am": "0.002",
+     "ans": "0.002"
     },
     {
      "F": "7200",
      "p": "24 kPa",
      "Fg": 7200,
      "pg": 24,
-     "answer": 0.3
+     "answer": 0.3,
+     "p0": "24",
+     "pP": "24 000",
+     "Am": "0.3",
+     "ans": "0.3"
     },
     {
      "F": "18 000",
      "p": "150 kPa",
      "Fg": 18000,
      "pg": 150,
-     "answer": 0.12
+     "answer": 0.12,
+     "p0": "150",
+     "pP": "150 000",
+     "Am": "0.12",
+     "ans": "0.12"
     },
     {
      "F": "90",
      "p": "4.5 kPa",
      "Fg": 90,
      "pg": 4.5,
-     "answer": 0.02
+     "answer": 0.02,
+     "p0": "4.5",
+     "pP": "4500",
+     "Am": "0.02",
+     "ans": "0.02"
     }
    ],
-   "feedback": "Change the pressure to Pa first: 1 kPa = 1000 Pa.\nPut the numbers into p = F ÷ A, with the force in N, then rearrange: divide the force by the pressure to find the area.",
+   "feedback": "Change the pressure to Pa first: 1 kPa = 1000 Pa.\np = {pP} Pa\np = F ÷ A\n{pP} = {F} ÷ A\nA = {F} ÷ {pP}\nA = {ans} m²",
    "key_terms": [
     "pressure",
     "area",
@@ -6383,45 +7397,69 @@
      "p": "40 000 Pa",
      "Fg": 600,
      "pg": 40000,
-     "answer": 150
+     "answer": 150,
+     "p0": "40 000",
+     "pP": "40 000",
+     "Am": "0.015",
+     "ans": "150"
     },
     {
      "F": "50",
      "p": "100 000 Pa",
      "Fg": 50,
      "pg": 100000,
-     "answer": 5
+     "answer": 5,
+     "p0": "100 000",
+     "pP": "100 000",
+     "Am": "5 × 10⁻⁴",
+     "ans": "5"
     },
     {
      "F": "240",
      "p": "30 000 Pa",
      "Fg": 240,
      "pg": 30000,
-     "answer": 80
+     "answer": 80,
+     "p0": "30 000",
+     "pP": "30 000",
+     "Am": "0.008",
+     "ans": "80"
     },
     {
      "F": "2000",
      "p": "250 000 Pa",
      "Fg": 2000,
      "pg": 250000,
-     "answer": 80
+     "answer": 80,
+     "p0": "250 000",
+     "pP": "250 000",
+     "Am": "0.008",
+     "ans": "80"
     },
     {
      "F": "45",
      "p": "15 000 Pa",
      "Fg": 45,
      "pg": 15000,
-     "answer": 30
+     "answer": 30,
+     "p0": "15 000",
+     "pP": "15 000",
+     "Am": "0.003",
+     "ans": "30"
     },
     {
      "F": "700",
      "p": "35 000 Pa",
      "Fg": 700,
      "pg": 35000,
-     "answer": 200
+     "answer": 200,
+     "p0": "35 000",
+     "pP": "35 000",
+     "Am": "0.02",
+     "ans": "200"
     }
    ],
-   "feedback": "Pressure = force ÷ area: substitute, then rearrange to find the area in m².\nThen 1 m² = 10 000 cm², so multiply by 10 000 for cm².",
+   "feedback": "Newtons ÷ pascals gives the area in m². Then 1 m² = 10 000 cm², so multiply by 10 000 for cm².\np = F ÷ A\n{p0} = {F} ÷ A\nA = {F} ÷ {p0}\nA = {Am} m²\nA = {Am} × 10 000\nA = {ans} cm²",
    "key_terms": [
     "pressure",
     "area",
@@ -6461,35 +7499,41 @@
     {
      "A": "250",
      "Ag": 250.0,
-     "answer": 0.025
+     "answer": 0.025,
+     "ans": "0.025"
     },
     {
      "A": "40",
      "Ag": 40.0,
-     "answer": 0.004
+     "answer": 0.004,
+     "ans": "0.004"
     },
     {
      "A": "1500",
      "Ag": 1500.0,
-     "answer": 0.15
+     "answer": 0.15,
+     "ans": "0.15"
     },
     {
      "A": "6.0",
      "Ag": 6.0,
-     "answer": 0.0006
+     "answer": 0.0006,
+     "ans": "6 × 10⁻⁴"
     },
     {
      "A": "80 000",
      "Ag": 80000.0,
-     "answer": 8
+     "answer": 8,
+     "ans": "8"
     },
     {
      "A": "0.50",
      "Ag": 0.5,
-     "answer": 5e-05
+     "answer": 5e-05,
+     "ans": "5 × 10⁻⁵"
     }
    ],
-   "feedback": "There are 100 cm in 1 m, so:\n1 m² = 100 cm × 100 cm\n= 10 000 cm²\nDivide cm² by 10 000 to get m².\n1 cm² = 0.0001 m²",
+   "feedback": "There are 100 cm in 1 m, so:\n1 m² = 100 cm × 100 cm\n= 10 000 cm²\nDivide cm² by 10 000 to get m².\nA = {A} ÷ 10 000\nA = {ans} m²",
    "key_terms": [
     "area",
     "unit conversion"
@@ -6523,35 +7567,59 @@
     {
      "m": 66,
      "a": 150,
-     "answer": 22000
+     "answer": 22000,
+     "W": "660",
+     "a2": "300",
+     "Am": "0.03",
+     "ans": "22 000"
     },
     {
      "m": 60,
      "a": 200,
-     "answer": 15000
+     "answer": 15000,
+     "W": "600",
+     "a2": "400",
+     "Am": "0.04",
+     "ans": "15 000"
     },
     {
      "m": 80,
      "a": 250,
-     "answer": 16000
+     "answer": 16000,
+     "W": "800",
+     "a2": "500",
+     "Am": "0.05",
+     "ans": "16 000"
     },
     {
      "m": 75,
      "a": 150,
-     "answer": 25000
+     "answer": 25000,
+     "W": "750",
+     "a2": "300",
+     "Am": "0.03",
+     "ans": "25 000"
     },
     {
      "m": 56,
      "a": 140,
-     "answer": 20000
+     "answer": 20000,
+     "W": "560",
+     "a2": "280",
+     "Am": "0.028",
+     "ans": "20 000"
     },
     {
      "m": 63,
      "a": 175,
-     "answer": 18000
+     "answer": 18000,
+     "W": "630",
+     "a2": "350",
+     "Am": "0.035",
+     "ans": "18 000"
     }
    ],
-   "feedback": "The force is the weight: W = m × g.\nThe area is both feet: 2 × the area of one foot, changed to m² (÷ 10 000).\nPressure = force ÷ area",
+   "feedback": "The force is the weight. The area is both feet, changed to m² (÷ 10 000).\nW = m × g\nW = {m} × 10\nW = {W} N\nA = 2 × {a}\nA = {a2} cm²\nA = {a2} ÷ 10 000\nA = {Am} m²\np = F ÷ A\np = {W} ÷ {Am}\np = {ans} Pa",
    "key_terms": [
     "pressure",
     "weight",
@@ -6589,40 +7657,52 @@
      "txt": "An elephant of weight 48 000 N stands on four feet with a total area of 4800 cm².",
      "Fg": 48000,
      "Ag": 4800,
-     "answer": 10
+     "answer": 10,
+     "F": "48 000",
+     "ans": "10"
     },
     {
      "txt": "A horse of weight 6000 N stands on four hooves with a total area of 500 cm².",
      "Fg": 6000,
      "Ag": 500,
-     "answer": 12
+     "answer": 12,
+     "F": "6000",
+     "ans": "12"
     },
     {
      "txt": "A student of weight 540 N stands on shoes with a total area of 270 cm².",
      "Fg": 540,
      "Ag": 270,
-     "answer": 2
+     "answer": 2,
+     "F": "540",
+     "ans": "2"
     },
     {
      "txt": "A car of weight 14 000 N rests on four tyres with a total area of 700 cm² in contact with the road.",
      "Fg": 14000,
      "Ag": 700,
-     "answer": 20
+     "answer": 20,
+     "F": "14 000",
+     "ans": "20"
     },
     {
      "txt": "A table of weight 900 N stands on legs with a total area of 450 cm².",
      "Fg": 900,
      "Ag": 450,
-     "answer": 2
+     "answer": 2,
+     "F": "900",
+     "ans": "2"
     },
     {
      "txt": "A camel of weight 6000 N stands on four feet with a total area of 1200 cm².",
      "Fg": 6000,
      "Ag": 1200,
-     "answer": 5
+     "answer": 5,
+     "F": "6000",
+     "ans": "5"
     }
    ],
-   "feedback": "Pressure = force ÷ area. Newtons ÷ cm² gives N/cm²: no conversion is needed.\n(In Pa it would be 10 000 times bigger, since 1 N/cm² = 10 000 Pa.)",
+   "feedback": "Newtons ÷ cm² gives N/cm²: no conversion is needed.\np = F ÷ A\np = {F} ÷ {Ag}\np = {ans} N/cm²\n(In Pa it would be 10 000 times bigger, since 1 N/cm² = 10 000 Pa.)",
    "key_terms": [
     "pressure",
     "unit conversion"
@@ -6940,7 +8020,11 @@
      "d3": 6,
      "asm": 60,
      "ab": 200,
-     "answer": 4000
+     "answer": 4000,
+     "s0": 6,
+     "s1": 10,
+     "Am": "0.006",
+     "ans": "4000"
     },
     {
      "W": 30,
@@ -6949,7 +8033,11 @@
      "d3": 5,
      "asm": 50,
      "ab": 250,
-     "answer": 6000
+     "answer": 6000,
+     "s0": 5,
+     "s1": 10,
+     "Am": "0.005",
+     "ans": "6000"
     },
     {
      "W": 36,
@@ -6958,7 +8046,11 @@
      "d3": 6,
      "asm": 72,
      "ab": 288,
-     "answer": 5000
+     "answer": 5000,
+     "s0": 6,
+     "s1": 12,
+     "Am": "0.0072",
+     "ans": "5000"
     },
     {
      "W": 45,
@@ -6967,7 +8059,11 @@
      "d3": 5,
      "asm": 75,
      "ab": 450,
-     "answer": 6000
+     "answer": 6000,
+     "s0": 5,
+     "s1": 15,
+     "Am": "0.0075",
+     "ans": "6000"
     },
     {
      "W": 15,
@@ -6976,7 +8072,11 @@
      "d3": 5,
      "asm": 50,
      "ab": 200,
-     "answer": 3000
+     "answer": 3000,
+     "s0": 5,
+     "s1": 10,
+     "Am": "0.005",
+     "ans": "3000"
     },
     {
      "W": 32,
@@ -6985,10 +8085,14 @@
      "d3": 8,
      "asm": 80,
      "ab": 200,
-     "answer": 4000
+     "answer": 4000,
+     "s0": 8,
+     "s1": 10,
+     "Am": "0.008",
+     "ans": "4000"
     }
    ],
-   "feedback": "Smallest face area = the two shortest sides multiplied, in cm²; ÷ 10 000 for m².\nPressure = weight ÷ area.",
+   "feedback": "The smallest face has the two shortest sides. Change its area to m² (÷ 10 000).\nA = {s0} × {s1}\nA = {asm} cm²\nA = {asm} ÷ 10 000\nA = {Am} m²\np = F ÷ A\np = {W} ÷ {Am}\np = {ans} Pa",
    "key_terms": [
     "pressure",
     "area",
@@ -8270,7 +9374,12 @@
      "rho": 1000,
      "k": 1,
      "u": "Pa",
-     "answer": 40000
+     "answer": 40000,
+     "h0": "4.0",
+     "hms": "4.00",
+     "rhos": "1000",
+     "pP": "40 000",
+     "ans": "40 000"
     },
     {
      "txt": "A tank of oil is 2.5 m deep. The density of the oil is 800 kg/m³. Calculate the pressure difference between the surface of the oil and the bottom of the tank.",
@@ -8279,7 +9388,12 @@
      "rho": 800,
      "k": 1,
      "u": "Pa",
-     "answer": 20000
+     "answer": 20000,
+     "h0": "2.5",
+     "hms": "2.50",
+     "rhos": "800",
+     "pP": "20 000",
+     "ans": "20 000"
     },
     {
      "txt": "A swimming pool is 1.8 m deep. The density of the water is 1000 kg/m³. Calculate the pressure difference between the surface and the bottom of the pool.",
@@ -8288,7 +9402,12 @@
      "rho": 1000,
      "k": 1,
      "u": "Pa",
-     "answer": 18000
+     "answer": 18000,
+     "h0": "1.8",
+     "hms": "1.80",
+     "rhos": "1000",
+     "pP": "18 000",
+     "ans": "18 000"
     },
     {
      "txt": "A crab is on the sea bed, 6.0 m below the surface. The density of sea water is 1030 kg/m³. Calculate the pressure difference between the surface and the crab.",
@@ -8297,7 +9416,12 @@
      "rho": 1030,
      "k": 1,
      "u": "Pa",
-     "answer": 61800
+     "answer": 61800,
+     "h0": "6.0",
+     "hms": "6.00",
+     "rhos": "1030",
+     "pP": "61 800",
+     "ans": "61 800"
     },
     {
      "txt": "A water tower holds water 12 m deep. The density of the water is 1000 kg/m³. Calculate the pressure difference between the surface of the water and the bottom of the tower.",
@@ -8306,7 +9430,12 @@
      "rho": 1000,
      "k": 1,
      "u": "Pa",
-     "answer": 120000
+     "answer": 120000,
+     "h0": "12",
+     "hms": "12.00",
+     "rhos": "1000",
+     "pP": "120 000",
+     "ans": "120 000"
     },
     {
      "txt": "A barrel holds glycerol 0.50 m deep. The density of glycerol is 1260 kg/m³. Calculate the pressure difference between the surface and the bottom of the barrel.",
@@ -8315,10 +9444,15 @@
      "rho": 1260,
      "k": 1,
      "u": "Pa",
-     "answer": 6300
+     "answer": 6300,
+     "h0": "0.50",
+     "hms": "0.50",
+     "rhos": "1260",
+     "pP": "6300",
+     "ans": "6300"
     }
    ],
-   "feedback": "Pressure difference = height × density × gravitational field strength\np = h × ρ × g\nUse the depth in metres. The answer comes out in pascals (Pa).",
+   "feedback": "Pressure difference = height × density × gravitational field strength. Use the depth in metres. The answer comes out in pascals (Pa).\np = h × ρ × g\np = {h0} × {rhos} × 10\np = {ans} Pa",
    "key_terms": [
     "pressure difference",
     "density",
@@ -8363,7 +9497,12 @@
      "rho": 1000,
      "k": 1,
      "u": "Pa",
-     "answer": 4500
+     "answer": 4500,
+     "h0": "45",
+     "hms": "0.45",
+     "rhos": "1000",
+     "pP": "4500",
+     "ans": "4500"
     },
     {
      "txt": "A measuring cylinder holds oil 30 cm deep. The density of the oil is 900 kg/m³. Calculate the pressure difference between the surface and the bottom of the oil.",
@@ -8372,7 +9511,12 @@
      "rho": 900,
      "k": 1,
      "u": "Pa",
-     "answer": 2700
+     "answer": 2700,
+     "h0": "30",
+     "hms": "0.30",
+     "rhos": "900",
+     "pP": "2700",
+     "ans": "2700"
     },
     {
      "txt": "A glass holds water 12 cm deep. The density of the water is 1000 kg/m³. Calculate the pressure difference between the surface and the bottom of the glass.",
@@ -8381,7 +9525,12 @@
      "rho": 1000,
      "k": 1,
      "u": "Pa",
-     "answer": 1200
+     "answer": 1200,
+     "h0": "12",
+     "hms": "0.12",
+     "rhos": "1000",
+     "pP": "1200",
+     "ans": "1200"
     },
     {
      "txt": "A bucket holds sea water 35 cm deep. The density of sea water is 1030 kg/m³. Calculate the pressure difference between the surface and the bottom of the bucket.",
@@ -8390,7 +9539,12 @@
      "rho": 1030,
      "k": 1,
      "u": "Pa",
-     "answer": 3605
+     "answer": 3605,
+     "h0": "35",
+     "hms": "0.35",
+     "rhos": "1030",
+     "pP": "3605",
+     "ans": "3605"
     },
     {
      "txt": "A tube holds mercury 50 cm deep. The density of mercury is 13 600 kg/m³. Calculate the pressure difference between the surface and the bottom of the mercury.",
@@ -8399,7 +9553,12 @@
      "rho": 13600,
      "k": 1,
      "u": "Pa",
-     "answer": 68000
+     "answer": 68000,
+     "h0": "50",
+     "hms": "0.50",
+     "rhos": "13 600",
+     "pP": "68 000",
+     "ans": "68 000"
     },
     {
      "txt": "A bath holds water 40 cm deep. The density of the water is 1000 kg/m³. Calculate the pressure difference between the surface and the bottom of the bath.",
@@ -8408,10 +9567,15 @@
      "rho": 1000,
      "k": 1,
      "u": "Pa",
-     "answer": 4000
+     "answer": 4000,
+     "h0": "40",
+     "hms": "0.40",
+     "rhos": "1000",
+     "pP": "4000",
+     "ans": "4000"
     }
    ],
-   "feedback": "p = h × ρ × g, with the depth in metres: divide centimetres by 100, so 45 cm is 0.45 m. Leaving the depth in cm is the most common way marks are lost here.",
+   "feedback": "Use the depth in metres: divide centimetres by 100. Leaving the depth in cm is the most common way marks are lost here.\nh = {h0} ÷ 100\nh = {hms} m\np = h × ρ × g\np = {hms} × {rhos} × 10\np = {ans} Pa",
    "key_terms": [
     "pressure difference",
     "density",
@@ -8456,7 +9620,12 @@
      "rho": 1030,
      "k": 1000,
      "u": "kPa",
-     "answer": 1236
+     "answer": 1236,
+     "h0": "120",
+     "hms": "120.00",
+     "rhos": "1030",
+     "pP": "1 236 000",
+     "ans": "1236"
     },
     {
      "txt": "A diver is 25 m below the surface of a lake. The density of the water is 1000 kg/m³. Calculate the pressure difference between the surface and the diver. Give your answer in kPa.",
@@ -8465,7 +9634,12 @@
      "rho": 1000,
      "k": 1000,
      "u": "kPa",
-     "answer": 250
+     "answer": 250,
+     "h0": "25",
+     "hms": "25.00",
+     "rhos": "1000",
+     "pP": "250 000",
+     "ans": "250"
     },
     {
      "txt": "A storage tank holds petrol 4.0 m deep. The density of petrol is 750 kg/m³. Calculate the pressure difference between the surface and the bottom of the tank. Give your answer in kPa.",
@@ -8474,7 +9648,12 @@
      "rho": 750,
      "k": 1000,
      "u": "kPa",
-     "answer": 30
+     "answer": 30,
+     "h0": "4.0",
+     "hms": "4.00",
+     "rhos": "750",
+     "pP": "30 000",
+     "ans": "30"
     },
     {
      "txt": "Water in a reservoir is 32 m deep. The density of the water is 1000 kg/m³. Calculate the pressure difference between the surface and the bottom of the reservoir. Give your answer in kPa.",
@@ -8483,7 +9662,12 @@
      "rho": 1000,
      "k": 1000,
      "u": "kPa",
-     "answer": 320
+     "answer": 320,
+     "h0": "32",
+     "hms": "32.00",
+     "rhos": "1000",
+     "pP": "320 000",
+     "ans": "320"
     },
     {
      "txt": "An oil tank is 6.0 m deep. The density of the oil is 850 kg/m³. Calculate the pressure difference between the surface and the bottom of the tank. Give your answer in kPa.",
@@ -8492,7 +9676,12 @@
      "rho": 850,
      "k": 1000,
      "u": "kPa",
-     "answer": 51
+     "answer": 51,
+     "h0": "6.0",
+     "hms": "6.00",
+     "rhos": "850",
+     "pP": "51 000",
+     "ans": "51"
     },
     {
      "txt": "A diver is 14 m below the surface of a lake. The density of the water is 1000 kg/m³. Calculate the pressure difference between the surface and the diver. Give your answer in kPa.",
@@ -8501,10 +9690,15 @@
      "rho": 1000,
      "k": 1000,
      "u": "kPa",
-     "answer": 140
+     "answer": 140,
+     "h0": "14",
+     "hms": "14.00",
+     "rhos": "1000",
+     "pP": "140 000",
+     "ans": "140"
     }
    ],
-   "feedback": "p = h × ρ × g gives the answer in pascals. There are 1000 Pa in 1 kPa, so divide by 1000 to give the answer in kPa.",
+   "feedback": "p = h × ρ × g gives the answer in pascals. There are 1000 Pa in 1 kPa, so divide by 1000 to give the answer in kPa.\np = h × ρ × g\np = {h0} × {rhos} × 10\np = {pP} Pa\np = {pP} ÷ 1000\np = {ans} kPa",
    "key_terms": [
     "pressure difference",
     "density",
@@ -8547,45 +9741,75 @@
      "who": "the diver",
      "h": 8.0,
      "rho": 1000,
-     "answer": 180
+     "answer": 180,
+     "h0": "8.0",
+     "rhos": "1000",
+     "pP": "80 000",
+     "pk": "80",
+     "ans": "180"
     },
     {
      "txt": "A diver is 20 m below the surface of a lake. The density of the water is 1000 kg/m³.",
      "who": "the diver",
      "h": 20,
      "rho": 1000,
-     "answer": 300
+     "answer": 300,
+     "h0": "20",
+     "rhos": "1000",
+     "pP": "200 000",
+     "pk": "200",
+     "ans": "300"
     },
     {
      "txt": "A swimmer is at the bottom of a pool 3.0 m deep. The density of the water is 1000 kg/m³.",
      "who": "the swimmer",
      "h": 3.0,
      "rho": 1000,
-     "answer": 130
+     "answer": 130,
+     "h0": "3.0",
+     "rhos": "1000",
+     "pP": "30 000",
+     "pk": "30",
+     "ans": "130"
     },
     {
      "txt": "A sensor is 40 m below the surface of a reservoir. The density of the water is 1000 kg/m³.",
      "who": "the sensor",
      "h": 40,
      "rho": 1000,
-     "answer": 500
+     "answer": 500,
+     "h0": "40",
+     "rhos": "1000",
+     "pP": "400 000",
+     "pk": "400",
+     "ans": "500"
     },
     {
      "txt": "A diver is 30 m below the surface of the sea. The density of sea water is 1030 kg/m³.",
      "who": "the diver",
      "h": 30,
      "rho": 1030,
-     "answer": 409
+     "answer": 409,
+     "h0": "30",
+     "rhos": "1030",
+     "pP": "309 000",
+     "pk": "309",
+     "ans": "409"
     },
     {
      "txt": "A valve is at the bottom of an open oil tank 5.0 m deep. The density of the oil is 800 kg/m³.",
      "who": "the valve",
      "h": 5.0,
      "rho": 800,
-     "answer": 140
+     "answer": 140,
+     "h0": "5.0",
+     "rhos": "800",
+     "pP": "40 000",
+     "pk": "40",
+     "ans": "140"
     }
    ],
-   "feedback": "First find the pressure difference due to the liquid: p = h × ρ × g, in Pa. Change it to kPa (÷ 1000), then add the 100 kPa of atmospheric pressure pushing on the surface.",
+   "feedback": "First find the pressure difference due to the liquid, in Pa. Change it to kPa (÷ 1000), then add the 100 kPa of atmospheric pressure pushing on the surface.\np = h × ρ × g\np = {h0} × {rhos} × 10\np = {pP} Pa\np = {pk} kPa\nTotal pressure = 100 + {pk}\nTotal pressure = {ans} kPa",
    "key_terms": [
     "pressure difference",
     "atmospheric pressure"
@@ -8628,7 +9852,10 @@
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 3
+     "answer": 3,
+     "pP": "30 000",
+     "hm": "3",
+     "ans": "3"
     },
     {
      "liq": "sea water",
@@ -8641,7 +9868,10 @@
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 5
+     "answer": 5,
+     "pP": "51 500",
+     "hm": "5",
+     "ans": "5"
     },
     {
      "liq": "oil",
@@ -8654,7 +9884,10 @@
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 1.5
+     "answer": 1.5,
+     "pP": "12 000",
+     "hm": "1.5",
+     "ans": "1.5"
     },
     {
      "liq": "water",
@@ -8667,7 +9900,10 @@
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 9
+     "answer": 9,
+     "pP": "90 000",
+     "hm": "9",
+     "ans": "9"
     },
     {
      "liq": "glycerol",
@@ -8680,7 +9916,10 @@
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 0.3
+     "answer": 0.3,
+     "pP": "3780",
+     "hm": "0.3",
+     "ans": "0.3"
     },
     {
      "liq": "oil",
@@ -8693,10 +9932,13 @@
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 3
+     "answer": 3,
+     "pP": "24 000",
+     "hm": "3",
+     "ans": "3"
     }
    ],
-   "feedback": "Put the numbers into p = h × ρ × g, then rearrange: divide the pressure by ρ × g to find h.",
+   "feedback": "p = h × ρ × g\n{ps} = h × {rhos} × 10\nh = {ps} ÷ ({rhos} × 10)\nh = {ans} m",
    "key_terms": [
     "pressure difference",
     "depth"
@@ -8742,7 +9984,10 @@
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 4.5
+     "answer": 4.5,
+     "pP": "45 000",
+     "hm": "4.5",
+     "ans": "4.5"
     },
     {
      "liq": "sea water",
@@ -8755,7 +10000,10 @@
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 20
+     "answer": 20,
+     "pP": "206 000",
+     "hm": "20",
+     "ans": "20"
     },
     {
      "liq": "oil",
@@ -8768,7 +10016,10 @@
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 1.5
+     "answer": 1.5,
+     "pP": "12 000",
+     "hm": "1.5",
+     "ans": "1.5"
     },
     {
      "liq": "mercury",
@@ -8781,7 +10032,10 @@
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 0.75
+     "answer": 0.75,
+     "pP": "102 000",
+     "hm": "0.75",
+     "ans": "0.75"
     },
     {
      "liq": "water",
@@ -8794,7 +10048,10 @@
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 35
+     "answer": 35,
+     "pP": "350 000",
+     "hm": "35",
+     "ans": "35"
     },
     {
      "liq": "paraffin",
@@ -8807,10 +10064,13 @@
      "k": 1,
      "inx": "",
      "u": "m",
-     "answer": 2
+     "answer": 2,
+     "pP": "17 000",
+     "hm": "2",
+     "ans": "2"
     }
    ],
-   "feedback": "Change kPa to Pa first (× 1000). Then put the numbers into p = h × ρ × g and divide the pressure by ρ × g to find h. Not converting kPa to Pa is a common exam mistake.",
+   "feedback": "Change kPa to Pa first (× 1000). Not converting kPa to Pa is a common exam mistake.\np = {pP} Pa\np = h × ρ × g\n{pP} = h × {rhos} × 10\nh = {pP} ÷ ({rhos} × 10)\nh = {ans} m",
    "key_terms": [
     "pressure difference",
     "depth"
@@ -8856,7 +10116,10 @@
      "k": 0.01,
      "inx": ", in centimetres",
      "u": "cm",
-     "answer": 24
+     "answer": 24,
+     "pP": "2400",
+     "hm": "0.24",
+     "ans": "24"
     },
     {
      "liq": "oil",
@@ -8869,7 +10132,10 @@
      "k": 0.01,
      "inx": ", in centimetres",
      "u": "cm",
-     "answer": 20
+     "answer": 20,
+     "pP": "1600",
+     "hm": "0.2",
+     "ans": "20"
     },
     {
      "liq": "mercury",
@@ -8882,7 +10148,10 @@
      "k": 0.01,
      "inx": ", in centimetres",
      "u": "cm",
-     "answer": 5
+     "answer": 5,
+     "pP": "6800",
+     "hm": "0.05",
+     "ans": "5"
     },
     {
      "liq": "glycerol",
@@ -8895,7 +10164,10 @@
      "k": 0.01,
      "inx": ", in centimetres",
      "u": "cm",
-     "answer": 25
+     "answer": 25,
+     "pP": "3150",
+     "hm": "0.25",
+     "ans": "25"
     },
     {
      "liq": "sea water",
@@ -8908,7 +10180,10 @@
      "k": 0.01,
      "inx": ", in centimetres",
      "u": "cm",
-     "answer": 40
+     "answer": 40,
+     "pP": "4120",
+     "hm": "0.4",
+     "ans": "40"
     },
     {
      "liq": "water",
@@ -8921,10 +10196,13 @@
      "k": 0.01,
      "inx": ", in centimetres",
      "u": "cm",
-     "answer": 9
+     "answer": 9,
+     "pP": "900",
+     "hm": "0.09",
+     "ans": "9"
     }
    ],
-   "feedback": "Put the numbers into p = h × ρ × g, then divide the pressure by ρ × g: that gives the depth in metres. There are 100 cm in 1 m, so multiply by 100 to give it in centimetres.",
+   "feedback": "The equation gives the depth in metres. There are 100 cm in 1 m, so multiply by 100 to give it in centimetres.\np = h × ρ × g\n{ps} = h × {rhos} × 10\nh = {ps} ÷ ({rhos} × 10)\nh = {hm} m\nh = {hm} × 100\nh = {ans} cm",
    "key_terms": [
     "pressure difference",
     "depth"
@@ -8966,7 +10244,10 @@
      "hm": 2.0,
      "p": 16,
      "P": 16000,
-     "answer": 800
+     "answer": 800,
+     "pP": "16 000",
+     "hms": "2.0",
+     "ans": "800"
     },
     {
      "h": 1.5,
@@ -8975,7 +10256,10 @@
      "hm": 1.5,
      "p": 18.9,
      "P": 18900.0,
-     "answer": 1260
+     "answer": 1260,
+     "pP": "18 900",
+     "hms": "1.5",
+     "ans": "1260"
     },
     {
      "h": 0.4,
@@ -8984,7 +10268,10 @@
      "hm": 0.4,
      "p": 54.4,
      "P": 54400.0,
-     "answer": 13600
+     "answer": 13600,
+     "pP": "54 400",
+     "hms": "0.40",
+     "ans": "13 600"
     },
     {
      "h": 3.0,
@@ -8993,7 +10280,10 @@
      "hm": 3.0,
      "p": 30.9,
      "P": 30900.0,
-     "answer": 1030
+     "answer": 1030,
+     "pP": "30 900",
+     "hms": "3.0",
+     "ans": "1030"
     },
     {
      "h": 50,
@@ -9002,7 +10292,10 @@
      "hm": 0.5,
      "p": 4.5,
      "P": 4500.0,
-     "answer": 900
+     "answer": 900,
+     "pP": "4500",
+     "hms": "0.50",
+     "ans": "900"
     },
     {
      "h": 25,
@@ -9011,10 +10304,13 @@
      "hm": 0.25,
      "p": 2.0,
      "P": 2000.0,
-     "answer": 800
+     "answer": 800,
+     "pP": "2000",
+     "hms": "0.25",
+     "ans": "800"
     }
    ],
-   "feedback": "Change the pressure to pascals and the depth to metres first.\n1 kPa = 1000 Pa\n100 cm = 1 m\nPut the numbers into p = h × ρ × g, then rearrange: divide the pressure by h × g to find ρ.",
+   "feedback": "Change the pressure to pascals (1 kPa = 1000 Pa) and the depth to metres (100 cm = 1 m) first.\np = {pP} Pa\nh = {hms} m\np = h × ρ × g\n{pP} = {hms} × ρ × 10\nρ = {pP} ÷ ({hms} × 10)\nρ = {ans} kg/m³",
    "key_terms": [
     "pressure difference",
     "density"
@@ -9054,7 +10350,9 @@
      "h2": 5.0,
      "h1s": "2.0",
      "h2s": "5.0",
-     "answer": 30000
+     "answer": 30000,
+     "dh": "3.0",
+     "ans": "30 000"
     },
     {
      "liq": "water in a swimming pool",
@@ -9063,7 +10361,9 @@
      "h2": 4.0,
      "h1s": "1.5",
      "h2s": "4.0",
-     "answer": 25000
+     "answer": 25000,
+     "dh": "2.5",
+     "ans": "25 000"
     },
     {
      "liq": "sea water in a harbour",
@@ -9072,7 +10372,9 @@
      "h2": 8.0,
      "h1s": "3.0",
      "h2s": "8.0",
-     "answer": 51500
+     "answer": 51500,
+     "dh": "5.0",
+     "ans": "51 500"
     },
     {
      "liq": "oil in a tank",
@@ -9081,7 +10383,9 @@
      "h2": 2.5,
      "h1s": "0.50",
      "h2s": "2.5",
-     "answer": 16000
+     "answer": 16000,
+     "dh": "2.0",
+     "ans": "16 000"
     },
     {
      "liq": "water in a reservoir",
@@ -9090,7 +10394,9 @@
      "h2": 25,
      "h1s": "10",
      "h2s": "25",
-     "answer": 150000
+     "answer": 150000,
+     "dh": "15",
+     "ans": "150 000"
     },
     {
      "liq": "water in a tank",
@@ -9099,10 +10405,12 @@
      "h2": 3.2,
      "h1s": "1.2",
      "h2s": "3.2",
-     "answer": 20000
+     "answer": 20000,
+     "dh": "2.0",
+     "ans": "20 000"
     }
    ],
-   "feedback": "The pressure difference between two points depends on the difference in their depths: (h₂ − h₁) × ρ × g. Subtract the depths first, then multiply by density and g.",
+   "feedback": "The pressure difference between two points depends on the difference in their depths. Subtract the depths first.\nh = {h2s} − {h1s}\nh = {dh} m\np = h × ρ × g\np = {dh} × {rho} × 10\np = {ans} Pa",
    "key_terms": [
     "pressure difference",
     "depth"
@@ -9748,30 +11056,40 @@
     {
      "x": 5,
      "P": 40,
-     "answer": 800
+     "answer": 800,
+     "Pp": "40 000",
+     "ans": "800"
     },
     {
      "x": 5,
      "P": 60,
-     "answer": 1200
+     "answer": 1200,
+     "Pp": "60 000",
+     "ans": "1200"
     },
     {
      "x": 4,
      "P": 50,
-     "answer": 1250
+     "answer": 1250,
+     "Pp": "50 000",
+     "ans": "1250"
     },
     {
      "x": 4,
      "P": 30,
-     "answer": 750
+     "answer": 750,
+     "Pp": "30 000",
+     "ans": "750"
     },
     {
      "x": 4,
      "P": 36,
-     "answer": 900
+     "answer": 900,
+     "Pp": "36 000",
+     "ans": "900"
     }
    ],
-   "feedback": "Read a point on the line, such as its end. Change the pressure difference to Pa (× 1000). Then put the numbers into p = h × ρ × g and divide the pressure by h × g to find ρ.",
+   "feedback": "Read a point on the line, such as its end: {P} kPa at {x} m. Change the pressure difference to Pa (× 1000).\np = {P} kPa\np = {Pp} Pa\np = h × ρ × g\n{Pp} = {x} × ρ × 10\nρ = {Pp} ÷ ({x} × 10)\nρ = {ans} kg/m³",
    "key_terms": [
     "pressure difference",
     "density",
@@ -9834,7 +11152,10 @@
      "rhos": "1000",
      "liq": "lake",
      "water": "water",
-     "answer": 15
+     "answer": 15,
+     "dk": "150",
+     "dp": "150 000",
+     "ans": "15"
     },
     {
      "pt": 160,
@@ -9843,7 +11164,10 @@
      "rhos": "1000",
      "liq": "lake",
      "water": "water",
-     "answer": 6
+     "answer": 6,
+     "dk": "60",
+     "dp": "60 000",
+     "ans": "6"
     },
     {
      "pt": 306,
@@ -9852,7 +11176,10 @@
      "rhos": "1030",
      "liq": "sea",
      "water": "sea water",
-     "answer": 20
+     "answer": 20,
+     "dk": "206",
+     "dp": "206 000",
+     "ans": "20"
     },
     {
      "pt": 203,
@@ -9861,7 +11188,10 @@
      "rhos": "1030",
      "liq": "sea",
      "water": "sea water",
-     "answer": 10
+     "answer": 10,
+     "dk": "103",
+     "dp": "103 000",
+     "ans": "10"
     },
     {
      "pt": 130,
@@ -9870,7 +11200,10 @@
      "rhos": "1000",
      "liq": "lake",
      "water": "water",
-     "answer": 3
+     "answer": 3,
+     "dk": "30",
+     "dp": "30 000",
+     "ans": "3"
     },
     {
      "pt": 357.5,
@@ -9879,10 +11212,13 @@
      "rhos": "1030",
      "liq": "sea",
      "water": "sea water",
-     "answer": 25
+     "answer": 25,
+     "dk": "257.5",
+     "dp": "257 500",
+     "ans": "25"
     }
    ],
-   "feedback": "The gauge shows atmospheric pressure plus the pressure difference due to the water. Take away the 100 kPa and change to Pa (× 1000). Then put the numbers into p = h × ρ × g and divide the pressure by ρ × g to find h.",
+   "feedback": "The gauge shows atmospheric pressure plus the pressure difference due to the water. Take away the 100 kPa and change to Pa (× 1000).\np = {pts} − 100\np = {dk} kPa\np = {dp} Pa\np = h × ρ × g\n{dp} = h × {rhos} × 10\nh = {dp} ÷ ({rhos} × 10)\nh = {ans} m",
    "key_terms": [
     "pressure difference",
     "atmospheric pressure",
@@ -9920,45 +11256,57 @@
      "hs": "2.0",
      "A": 1.5,
      "As": "1.5",
-     "answer": 30000
+     "answer": 30000,
+     "pp": "20 000",
+     "ans": "30 000"
     },
     {
      "h": 3.0,
      "hs": "3.0",
      "A": 2.0,
      "As": "2.0",
-     "answer": 60000
+     "answer": 60000,
+     "pp": "30 000",
+     "ans": "60 000"
     },
     {
      "h": 1.5,
      "hs": "1.5",
      "A": 0.8,
      "As": "0.80",
-     "answer": 12000
+     "answer": 12000,
+     "pp": "15 000",
+     "ans": "12 000"
     },
     {
      "h": 4.0,
      "hs": "4.0",
      "A": 2.5,
      "As": "2.5",
-     "answer": 100000
+     "answer": 100000,
+     "pp": "40 000",
+     "ans": "100 000"
     },
     {
      "h": 2.5,
      "hs": "2.5",
      "A": 1.6,
      "As": "1.6",
-     "answer": 40000
+     "answer": 40000,
+     "pp": "25 000",
+     "ans": "40 000"
     },
     {
      "h": 3.5,
      "hs": "3.5",
      "A": 2.0,
      "As": "2.0",
-     "answer": 70000
+     "answer": 70000,
+     "pp": "35 000",
+     "ans": "70 000"
     }
    ],
-   "feedback": "First the pressure difference: p = h × ρ × g, in Pa.\nThen put the pressure and area into p = F ÷ A and multiply the pressure by the area to find F.",
+   "feedback": "First the pressure difference, in Pa.\np = h × ρ × g\np = {hs} × 1000 × 10\np = {pp} Pa\nThen use the pressure and the area.\np = F ÷ A\n{pp} = F ÷ {As}\nF = {pp} × {As}\nF = {ans} N",
    "key_terms": [
     "pressure difference",
     "force",
@@ -10038,7 +11386,8 @@
      "gn": 1.6,
      "h": 2.0,
      "hs": "2.0",
-     "answer": 3200
+     "answer": 3200,
+     "ans": "3200"
     },
     {
      "place": "the Moon",
@@ -10046,7 +11395,8 @@
      "gn": 1.6,
      "h": 1.5,
      "hs": "1.5",
-     "answer": 2400
+     "answer": 2400,
+     "ans": "2400"
     },
     {
      "place": "Mars",
@@ -10054,7 +11404,8 @@
      "gn": 3.7,
      "h": 2.0,
      "hs": "2.0",
-     "answer": 7400
+     "answer": 7400,
+     "ans": "7400"
     },
     {
      "place": "Mars",
@@ -10062,7 +11413,8 @@
      "gn": 3.7,
      "h": 0.8,
      "hs": "0.80",
-     "answer": 2960
+     "answer": 2960,
+     "ans": "2960"
     },
     {
      "place": "Mars",
@@ -10070,7 +11422,8 @@
      "gn": 3.7,
      "h": 1.2,
      "hs": "1.2",
-     "answer": 4440
+     "answer": 4440,
+     "ans": "4440"
     },
     {
      "place": "the Moon",
@@ -10078,10 +11431,11 @@
      "gn": 1.6,
      "h": 0.75,
      "hs": "0.75",
-     "answer": 1200
+     "answer": 1200,
+     "ans": "1200"
     }
    ],
-   "feedback": "p = h × ρ × g, using the gravitational field strength where the tank is, not the 10 N/kg on Earth.",
+   "feedback": "Use the gravitational field strength where the tank is, not the 10 N/kg on Earth.\np = h × ρ × g\np = {hs} × 1000 × {g}\np = {ans} Pa",
    "key_terms": [
     "pressure difference",
     "gravitational field strength"
@@ -10178,40 +11532,52 @@
      "H": 25,
      "t": 5,
      "d": 300,
-     "answer": 200000
+     "answer": 200000,
+     "dh": "20",
+     "ans": "200 000"
     },
     {
      "H": 30,
      "t": 2,
      "d": 500,
-     "answer": 280000
+     "answer": 280000,
+     "dh": "28",
+     "ans": "280 000"
     },
     {
      "H": 18,
      "t": 3,
      "d": 200,
-     "answer": 150000
+     "answer": 150000,
+     "dh": "15",
+     "ans": "150 000"
     },
     {
      "H": 22,
      "t": 4,
      "d": 400,
-     "answer": 180000
+     "answer": 180000,
+     "dh": "18",
+     "ans": "180 000"
     },
     {
      "H": 40,
      "t": 10,
      "d": 800,
-     "answer": 300000
+     "answer": 300000,
+     "dh": "30",
+     "ans": "300 000"
     },
     {
      "H": 28,
      "t": 6,
      "d": 350,
-     "answer": 220000
+     "answer": 220000,
+     "dh": "22",
+     "ans": "220 000"
     }
    ],
-   "feedback": "In p = h × ρ × g, h is the vertical height of the water surface above the tap: the surface height minus the tap height. The length of the pipe doesn't matter.",
+   "feedback": "In p = h × ρ × g, h is the vertical height of the water surface above the tap. The length of the pipe doesn't matter.\nh = {H} − {t}\nh = {dh} m\np = h × ρ × g\np = {dh} × 1000 × 10\np = {ans} Pa",
    "key_terms": [
     "pressure difference",
     "depth"
@@ -11473,59 +12839,67 @@
      "Fs": "1500",
      "A": 0.015,
      "As": "0.015",
-     "answer": 100000
+     "answer": 100000,
+     "ans": "100 000"
     },
     {
      "F": 2400,
      "Fs": "2400",
      "A": 0.12,
      "As": "0.12",
-     "answer": 20000
+     "answer": 20000,
+     "ans": "20 000"
     },
     {
      "F": 450,
      "Fs": "450",
      "A": 0.003,
      "As": "0.0030",
-     "answer": 150000
+     "answer": 150000,
+     "ans": "150 000"
     },
     {
      "F": 6000,
      "Fs": "6000",
      "A": 0.05,
      "As": "0.050",
-     "answer": 120000
+     "answer": 120000,
+     "ans": "120 000"
     },
     {
      "F": 36,
      "Fs": "36",
      "A": 0.0004,
      "As": "0.00040",
-     "answer": 90000
+     "answer": 90000,
+     "ans": "90 000"
     },
     {
      "F": 840,
      "Fs": "840",
      "A": 0.006,
      "As": "0.0060",
-     "answer": 140000
+     "answer": 140000,
+     "ans": "140 000"
     },
     {
      "F": 180,
      "Fs": "180",
      "A": 0.0012,
      "As": "0.0012",
-     "answer": 150000
+     "answer": 150000,
+     "ans": "150 000"
     },
     {
      "F": 25000,
      "Fs": "25 000",
      "A": 0.25,
      "As": "0.25",
-     "answer": 100000
+     "answer": 100000,
+     "ans": "100 000"
     }
    ],
-   "feedback": "The collisions add up to a total force on the face.\nPressure is force ÷ area, p = F ÷ A, in pascals (N/m²).",
+   "feedback": "The collisions add up to a total force on the face. Newtons ÷ m² gives pascals (N/m²).\np = F ÷ A\np = {Fs} ÷ {As}\np = {ans} Pa",
    "key_terms": [
     "gas pressure",
     "force",
@@ -12382,7 +13756,14 @@
      "As": "0.0050 m²",
      "A": 0.005,
      "d": 40000,
-     "answer": 200
+     "answer": 200,
+     "hi": "100 000",
+     "lo": "60 000",
+     "dk": "40",
+     "dP": "40 000",
+     "A0": "0.0050",
+     "Am": "0.005",
+     "ans": "200"
     },
     {
      "pis": "70 000 Pa",
@@ -12392,7 +13773,14 @@
      "As": "0.0040 m²",
      "A": 0.004,
      "d": 30000,
-     "answer": 120
+     "answer": 120,
+     "hi": "100 000",
+     "lo": "70 000",
+     "dk": "30",
+     "dP": "30 000",
+     "A0": "0.0040",
+     "Am": "0.004",
+     "ans": "120"
     },
     {
      "pis": "80 000 Pa",
@@ -12402,7 +13790,14 @@
      "As": "0.0060 m²",
      "A": 0.006,
      "d": 20000,
-     "answer": 120
+     "answer": 120,
+     "hi": "100 000",
+     "lo": "80 000",
+     "dk": "20",
+     "dP": "20 000",
+     "A0": "0.0060",
+     "Am": "0.006",
+     "ans": "120"
     },
     {
      "pis": "65 000 Pa",
@@ -12412,7 +13807,14 @@
      "As": "0.0080 m²",
      "A": 0.008,
      "d": 35000,
-     "answer": 280
+     "answer": 280,
+     "hi": "100 000",
+     "lo": "65 000",
+     "dk": "35",
+     "dP": "35 000",
+     "A0": "0.0080",
+     "Am": "0.008",
+     "ans": "280"
     },
     {
      "pis": "75 000 Pa",
@@ -12422,7 +13824,14 @@
      "As": "0.0020 m²",
      "A": 0.002,
      "d": 25000,
-     "answer": 50
+     "answer": 50,
+     "hi": "100 000",
+     "lo": "75 000",
+     "dk": "25",
+     "dP": "25 000",
+     "A0": "0.0020",
+     "Am": "0.002",
+     "ans": "50"
     },
     {
      "pis": "90 000 Pa",
@@ -12432,10 +13841,17 @@
      "As": "0.010 m²",
      "A": 0.01,
      "d": 10000,
-     "answer": 100
+     "answer": 100,
+     "hi": "100 000",
+     "lo": "90 000",
+     "dk": "10",
+     "dP": "10 000",
+     "A0": "0.010",
+     "Am": "0.01",
+     "ans": "100"
     }
    ],
-   "feedback": "Molecules hit the lid from inside and from outside, so the two forces act in opposite directions. Resultant force = (difference in pressure) × area. Pa × m² gives N.",
+   "feedback": "Molecules hit the lid from inside and from outside, so the two forces act in opposite directions. The resultant force comes from the difference in pressure.\np = {hi} − {lo}\np = {dP} Pa\np = F ÷ A\n{dP} = F ÷ {A0}\nF = {dP} × {A0}\nF = {ans} N",
    "key_terms": [
     "pressure",
     "force",
@@ -12478,7 +13894,14 @@
      "As": "0.0050 m²",
      "A": 0.005,
      "d": 60000,
-     "answer": 300
+     "answer": 300,
+     "hi": "160",
+     "lo": "100",
+     "dk": "60",
+     "dP": "60 000",
+     "A0": "0.0050",
+     "Am": "0.005",
+     "ans": "300"
     },
     {
      "pis": "250 kPa",
@@ -12488,7 +13911,14 @@
      "As": "0.0020 m²",
      "A": 0.002,
      "d": 150000,
-     "answer": 300
+     "answer": 300,
+     "hi": "250",
+     "lo": "100",
+     "dk": "150",
+     "dP": "150 000",
+     "A0": "0.0020",
+     "Am": "0.002",
+     "ans": "300"
     },
     {
      "pis": "180 kPa",
@@ -12498,7 +13928,14 @@
      "As": "0.0040 m²",
      "A": 0.004,
      "d": 80000,
-     "answer": 320
+     "answer": 320,
+     "hi": "180",
+     "lo": "100",
+     "dk": "80",
+     "dP": "80 000",
+     "A0": "0.0040",
+     "Am": "0.004",
+     "ans": "320"
     },
     {
      "pis": "140 kPa",
@@ -12508,7 +13945,14 @@
      "As": "0.010 m²",
      "A": 0.01,
      "d": 40000,
-     "answer": 400
+     "answer": 400,
+     "hi": "140",
+     "lo": "100",
+     "dk": "40",
+     "dP": "40 000",
+     "A0": "0.010",
+     "Am": "0.01",
+     "ans": "400"
     },
     {
      "pis": "300 kPa",
@@ -12518,7 +13962,14 @@
      "As": "0.0030 m²",
      "A": 0.003,
      "d": 200000,
-     "answer": 600
+     "answer": 600,
+     "hi": "300",
+     "lo": "100",
+     "dk": "200",
+     "dP": "200 000",
+     "A0": "0.0030",
+     "Am": "0.003",
+     "ans": "600"
     },
     {
      "pis": "220 kPa",
@@ -12528,10 +13979,17 @@
      "As": "0.0080 m²",
      "A": 0.008,
      "d": 120000,
-     "answer": 960
+     "answer": 960,
+     "hi": "220",
+     "lo": "100",
+     "dk": "120",
+     "dP": "120 000",
+     "A0": "0.0080",
+     "Am": "0.008",
+     "ans": "960"
     }
    ],
-   "feedback": "Molecules hit the lid from inside and from outside, so each side gets a force of pressure × area, in opposite directions.\nThe resultant force = (difference in pressure) × area, with the pressure in Pa and the area in m².\n1 kPa = 1000 Pa\n1 m² = 10 000 cm²",
+   "feedback": "Molecules hit the lid from inside and from outside, so the two forces act in opposite directions. The resultant force comes from the difference in pressure, in Pa (1 kPa = 1000 Pa).\np = {hi} − {lo}\np = {dk} kPa\np = {dP} Pa\np = F ÷ A\n{dP} = F ÷ {A0}\nF = {dP} × {A0}\nF = {ans} N",
    "key_terms": [
     "pressure",
     "force",
@@ -12574,7 +14032,14 @@
      "As": "50 cm²",
      "A": 0.005,
      "d": 30000,
-     "answer": 150
+     "answer": 150,
+     "hi": "100",
+     "lo": "70",
+     "dk": "30",
+     "dP": "30 000",
+     "A0": "50",
+     "Am": "0.005",
+     "ans": "150"
     },
     {
      "pis": "80 kPa",
@@ -12584,7 +14049,14 @@
      "As": "40 cm²",
      "A": 0.004,
      "d": 20000,
-     "answer": 80
+     "answer": 80,
+     "hi": "100",
+     "lo": "80",
+     "dk": "20",
+     "dP": "20 000",
+     "A0": "40",
+     "Am": "0.004",
+     "ans": "80"
     },
     {
      "pis": "60 kPa",
@@ -12594,7 +14066,14 @@
      "As": "30 cm²",
      "A": 0.003,
      "d": 40000,
-     "answer": 120
+     "answer": 120,
+     "hi": "100",
+     "lo": "60",
+     "dk": "40",
+     "dP": "40 000",
+     "A0": "30",
+     "Am": "0.003",
+     "ans": "120"
     },
     {
      "pis": "75 kPa",
@@ -12604,7 +14083,14 @@
      "As": "60 cm²",
      "A": 0.006,
      "d": 25000,
-     "answer": 150
+     "answer": 150,
+     "hi": "100",
+     "lo": "75",
+     "dk": "25",
+     "dP": "25 000",
+     "A0": "60",
+     "Am": "0.006",
+     "ans": "150"
     },
     {
      "pis": "85 kPa",
@@ -12614,7 +14100,14 @@
      "As": "80 cm²",
      "A": 0.008,
      "d": 15000,
-     "answer": 120
+     "answer": 120,
+     "hi": "100",
+     "lo": "85",
+     "dk": "15",
+     "dP": "15 000",
+     "A0": "80",
+     "Am": "0.008",
+     "ans": "120"
     },
     {
      "pis": "65 kPa",
@@ -12624,10 +14117,17 @@
      "As": "20 cm²",
      "A": 0.002,
      "d": 35000,
-     "answer": 70
+     "answer": 70,
+     "hi": "100",
+     "lo": "65",
+     "dk": "35",
+     "dP": "35 000",
+     "A0": "20",
+     "Am": "0.002",
+     "ans": "70"
     }
    ],
-   "feedback": "Molecules hit the lid from inside and from outside, so each side gets a force of pressure × area, in opposite directions.\nThe resultant force = (difference in pressure) × area, with the pressure in Pa and the area in m².\n1 kPa = 1000 Pa\n1 m² = 10 000 cm²",
+   "feedback": "Molecules hit the lid from inside and from outside, so the two forces act in opposite directions. The resultant force comes from the difference in pressure, in Pa, with the area in m² (1 m² = 10 000 cm²).\np = {hi} − {lo}\np = {dk} kPa\np = {dP} Pa\nA = {A0} ÷ 10 000\nA = {Am} m²\np = F ÷ A\n{dP} = F ÷ {Am}\nF = {dP} × {Am}\nF = {ans} N",
    "key_terms": [
     "pressure",
     "force",
@@ -13974,35 +15474,53 @@
     {
      "p1": 100,
      "p2": 138,
-     "answer": -263.157895
+     "answer": -263.157895,
+     "r": "0.38",
+     "n": "263",
+     "ans": "−263"
     },
     {
      "p1": 95,
      "p2": 131,
-     "answer": -263.888889
+     "answer": -263.888889,
+     "r": "0.36",
+     "n": "264",
+     "ans": "−264"
     },
     {
      "p1": 110,
      "p2": 152,
-     "answer": -261.904762
+     "answer": -261.904762,
+     "r": "0.42",
+     "n": "262",
+     "ans": "−262"
     },
     {
      "p1": 104,
      "p2": 144,
-     "answer": -260
+     "answer": -260,
+     "r": "0.4",
+     "n": "260",
+     "ans": "−260"
     },
     {
      "p1": 120,
      "p2": 165,
-     "answer": -266.666667
+     "answer": -266.666667,
+     "r": "0.45",
+     "n": "267",
+     "ans": "−267"
     },
     {
      "p1": 105,
      "p2": 144,
-     "answer": -269.230769
+     "answer": -269.230769,
+     "r": "0.39",
+     "n": "269",
+     "ans": "−269"
     }
    ],
-   "feedback": "The pressure changes by ({p2} − {p1}) ÷ 100 kPa for each degree. Dividing {p1} kPa by this gives how many degrees below 0 °C the pressure reaches zero. The estimate must come from the data: writing −273 °C without using the results earns no marks. Real results have errors, so the estimate is close to −273 °C, not exact.",
+   "feedback": "Find how much the pressure changes for each degree. Dividing {p1} kPa by this gives how many degrees below 0 °C the pressure reaches zero.\nChange per °C = ({p2} − {p1}) ÷ 100\nChange per °C = {r} kPa\nDegrees below 0 °C = {p1} ÷ {r}\nDegrees below 0 °C = {n}\nT = 0 − {n}\nT = {ans} °C\nThe estimate must come from the data: writing −273 °C without using the results earns no marks. Real results have errors, so the estimate is close to −273 °C, not exact.",
    "key_terms": [
     "absolute zero",
     "extrapolate",
@@ -14141,45 +15659,63 @@
      "x": 20,
      "q": "What is this temperature in kelvin?",
      "u": "K",
-     "answer": 293
+     "answer": 293,
+     "xs": "20",
+     "op": "+",
+     "ans": "293"
     },
     {
      "txt": "Normal body temperature is 37 °C.",
      "x": 37,
      "q": "What is this temperature in kelvin?",
      "u": "K",
-     "answer": 310
+     "answer": 310,
+     "xs": "37",
+     "op": "+",
+     "ans": "310"
     },
     {
      "txt": "Water boils at 100 °C at normal atmospheric pressure.",
      "x": 100,
      "q": "What is this temperature in kelvin?",
      "u": "K",
-     "answer": 373
+     "answer": 373,
+     "xs": "100",
+     "op": "+",
+     "ans": "373"
     },
     {
      "txt": "A cup of tea is at 80 °C.",
      "x": 80,
      "q": "What is this temperature in kelvin?",
      "u": "K",
-     "answer": 353
+     "answer": 353,
+     "xs": "80",
+     "op": "+",
+     "ans": "353"
     },
     {
      "txt": "An oven is set to 220 °C.",
      "x": 220,
      "q": "What is this temperature in kelvin?",
      "u": "K",
-     "answer": 493
+     "answer": 493,
+     "xs": "220",
+     "op": "+",
+     "ans": "493"
     },
     {
      "txt": "The sand on a hot beach is at 45 °C.",
      "x": 45,
      "q": "What is this temperature in kelvin?",
      "u": "K",
-     "answer": 318
+     "answer": 318,
+     "xs": "45",
+     "op": "+",
+     "ans": "318"
     }
    ],
-   "feedback": "Temperature in K = temperature in °C + 273. Subtracting 273 instead of adding is the most common mistake: a kelvin temperature is never negative.",
+   "feedback": "Temperature in K = temperature in °C + 273. Subtracting 273 instead of adding is the most common mistake: a kelvin temperature is never negative.\nT = {xs} + 273\nT = {ans} K",
    "key_terms": [
     "kelvin",
     "Celsius"
@@ -14223,45 +15759,63 @@
      "x": 300,
      "q": "What is this temperature in °C?",
      "u": "°C",
-     "answer": 27
+     "answer": 27,
+     "xs": "300",
+     "op": "−",
+     "ans": "27"
     },
     {
      "txt": "The air in a room is at 295 K.",
      "x": 295,
      "q": "What is this temperature in °C?",
      "u": "°C",
-     "answer": 22
+     "answer": 22,
+     "xs": "295",
+     "op": "−",
+     "ans": "22"
     },
     {
      "txt": "Cooking oil in a pan is at 450 K.",
      "x": 450,
      "q": "What is this temperature in °C?",
      "u": "°C",
-     "answer": 177
+     "answer": 177,
+     "xs": "450",
+     "op": "−",
+     "ans": "177"
     },
     {
      "txt": "Water in a kettle is at 360 K.",
      "x": 360,
      "q": "What is this temperature in °C?",
      "u": "°C",
-     "answer": 87
+     "answer": 87,
+     "xs": "360",
+     "op": "−",
+     "ans": "87"
     },
     {
      "txt": "A gas in a cylinder is at 400 K.",
      "x": 400,
      "q": "What is this temperature in °C?",
      "u": "°C",
-     "answer": 127
+     "answer": 127,
+     "xs": "400",
+     "op": "−",
+     "ans": "127"
     },
     {
      "txt": "The water in a bath is at 313 K.",
      "x": 313,
      "q": "What is this temperature in °C?",
      "u": "°C",
-     "answer": 40
+     "answer": 40,
+     "xs": "313",
+     "op": "−",
+     "ans": "40"
     }
    ],
-   "feedback": "Temperature in °C = temperature in K − 273.",
+   "feedback": "Temperature in °C = temperature in K − 273.\nT = {xs} − 273\nT = {ans} °C",
    "key_terms": [
     "kelvin",
     "Celsius"
@@ -14305,45 +15859,63 @@
      "x": -196,
      "q": "What is this temperature in kelvin?",
      "u": "K",
-     "answer": 77
+     "answer": 77,
+     "xs": "−196",
+     "op": "+",
+     "ans": "77"
     },
     {
      "txt": "A freezer is kept at −18 °C.",
      "x": -18,
      "q": "What is this temperature in kelvin?",
      "u": "K",
-     "answer": 255
+     "answer": 255,
+     "xs": "−18",
+     "op": "+",
+     "ans": "255"
     },
     {
      "txt": "Solid carbon dioxide turns into a gas at about −78 °C.",
      "x": -78,
      "q": "What is this temperature in kelvin?",
      "u": "K",
-     "answer": 195
+     "answer": 195,
+     "xs": "−78",
+     "op": "+",
+     "ans": "195"
     },
     {
      "txt": "Liquid oxygen boils at about 90 K.",
      "x": 90,
      "q": "What is this temperature in °C?",
      "u": "°C",
-     "answer": -183
+     "answer": -183,
+     "xs": "90",
+     "op": "−",
+     "ans": "−183"
     },
     {
      "txt": "Liquid helium boils at about 4 K.",
      "x": 4,
      "q": "What is this temperature in °C?",
      "u": "°C",
-     "answer": -269
+     "answer": -269,
+     "xs": "4",
+     "op": "−",
+     "ans": "−269"
     },
     {
      "txt": "A gas is cooled to 200 K.",
      "x": 200,
      "q": "What is this temperature in °C?",
      "u": "°C",
-     "answer": -73
+     "answer": -73,
+     "xs": "200",
+     "op": "−",
+     "ans": "−73"
     }
    ],
-   "feedback": "Temperature in K = temperature in °C + 273\nTemperature in °C = temperature in K − 273\nA kelvin temperature is never negative.",
+   "feedback": "Temperature in K = temperature in °C + 273, and temperature in °C = temperature in K − 273. A kelvin temperature is never negative.\nT = {xs} {op} 273\nT = {ans} {u}",
    "key_terms": [
     "kelvin",
     "Celsius"
@@ -14388,7 +15960,9 @@
      "t2": 80,
      "s1": "20",
      "s2": "80",
-     "answer": 60
+     "answer": 60,
+     "s1b": "20",
+     "ans": "60"
     },
     {
      "th": "A block of metal",
@@ -14396,7 +15970,9 @@
      "t2": 45,
      "s1": "15",
      "s2": "45",
-     "answer": 30
+     "answer": 30,
+     "s1b": "15",
+     "ans": "30"
     },
     {
      "th": "A gas",
@@ -14404,7 +15980,9 @@
      "t2": 30,
      "s1": "−10",
      "s2": "30",
-     "answer": 40
+     "answer": 40,
+     "s1b": "(−10)",
+     "ans": "40"
     },
     {
      "th": "A pan of water",
@@ -14412,7 +15990,9 @@
      "t2": 100,
      "s1": "25",
      "s2": "100",
-     "answer": 75
+     "answer": 75,
+     "s1b": "25",
+     "ans": "75"
     },
     {
      "th": "The air in a greenhouse",
@@ -14420,7 +16000,9 @@
      "t2": 5,
      "s1": "−20",
      "s2": "5",
-     "answer": 25
+     "answer": 25,
+     "s1b": "(−20)",
+     "ans": "25"
     },
     {
      "th": "A cup of milk",
@@ -14428,10 +16010,12 @@
      "t2": 62,
      "s1": "18",
      "s2": "62",
-     "answer": 44
+     "answer": 44,
+     "s1b": "18",
+     "ans": "44"
     }
    ],
-   "feedback": "One kelvin is the same size as one degree Celsius, so a rise in °C is the same number of kelvin. Converting both temperatures to kelvin and subtracting gives the same answer.",
+   "feedback": "One kelvin is the same size as one degree Celsius, so a rise in °C is the same number of kelvin. Converting both temperatures to kelvin and subtracting gives the same answer.\nΔT = {s2} − {s1b}\nΔT = {ans} K",
    "key_terms": [
     "kelvin",
     "temperature change"
@@ -14470,35 +16054,53 @@
     {
      "x": 27,
      "xs": "27",
-     "answer": 327
+     "answer": 327,
+     "k1": "300",
+     "k2": "600",
+     "ans": "327"
     },
     {
      "x": -73,
      "xs": "−73",
-     "answer": 127
+     "answer": 127,
+     "k1": "200",
+     "k2": "400",
+     "ans": "127"
     },
     {
      "x": 127,
      "xs": "127",
-     "answer": 527
+     "answer": 527,
+     "k1": "400",
+     "k2": "800",
+     "ans": "527"
     },
     {
      "x": 77,
      "xs": "77",
-     "answer": 427
+     "answer": 427,
+     "k1": "350",
+     "k2": "700",
+     "ans": "427"
     },
     {
      "x": -123,
      "xs": "−123",
-     "answer": 27
+     "answer": 27,
+     "k1": "150",
+     "k2": "300",
+     "ans": "27"
     },
     {
      "x": 7,
      "xs": "7",
-     "answer": 287
+     "answer": 287,
+     "k1": "280",
+     "k2": "560",
+     "ans": "287"
     }
    ],
-   "feedback": "Change to kelvin first (+ 273), double that, then change back to °C (− 273). Doubling the Celsius value is a different, wrong answer.",
+   "feedback": "Change to kelvin first (+ 273), double that, then change back to °C (− 273). Doubling the Celsius value is a different, wrong answer.\nT = {xs} + 273\nT = {k1} K\nT = 2 × {k1}\nT = {k2} K\nT = {k2} − 273\nT = {ans} °C",
    "key_terms": [
     "kelvin",
     "Celsius"
@@ -15134,7 +16736,7 @@
      "answer": -183
     }
    ],
-   "feedback": "Read the temperature in kelvin from the graph ({T} K), then subtract 273 to change it to °C: {T} − 273 = {as} °C.",
+   "feedback": "Read the temperature in kelvin from the graph, then subtract 273 to change it to °C.\nT = {T} − 273\nT = {as} °C",
    "key_terms": [
     "kelvin",
     "Celsius"
@@ -17142,7 +18744,10 @@
      "t1": -123,
      "t2": 27,
      "dec": "",
-     "answer": 2
+     "answer": 2,
+     "c1": "150",
+     "c2": "300",
+     "ans": "2"
     },
     {
      "s1": "200 K",
@@ -17153,7 +18758,10 @@
      "t1": -73,
      "t2": 327,
      "dec": "",
-     "answer": 3
+     "answer": 3,
+     "c1": "200",
+     "c2": "600",
+     "ans": "3"
     },
     {
      "s1": "250 K",
@@ -17164,7 +18772,10 @@
      "t1": -23,
      "t2": 227,
      "dec": "",
-     "answer": 2
+     "answer": 2,
+     "c1": "250",
+     "c2": "500",
+     "ans": "2"
     },
     {
      "s1": "100 K",
@@ -17175,7 +18786,10 @@
      "t1": -173,
      "t2": 127,
      "dec": "",
-     "answer": 4
+     "answer": 4,
+     "c1": "100",
+     "c2": "400",
+     "ans": "4"
     },
     {
      "s1": "300 K",
@@ -17186,7 +18800,10 @@
      "t1": 27,
      "t2": 177,
      "dec": "",
-     "answer": 1.5
+     "answer": 1.5,
+     "c1": "300",
+     "c2": "450",
+     "ans": "1.5"
     },
     {
      "s1": "240 K",
@@ -17197,10 +18814,13 @@
      "t1": -33,
      "t2": 327,
      "dec": "",
-     "answer": 2.5
+     "answer": 2.5,
+     "c1": "240",
+     "c2": "600",
+     "ans": "2.5"
     }
    ],
-   "feedback": "The average kinetic energy is proportional to the kelvin temperature, so it changes by the same factor: T₂ ÷ T₁.",
+   "feedback": "The average kinetic energy is proportional to the kelvin temperature, so it changes by the same factor as the temperature.\nE₂ ÷ E₁ = T₂ ÷ T₁\nE₂ ÷ E₁ = {T2} ÷ {T1}\nE₂ ÷ E₁ = {ans}",
    "key_terms": [
     "kinetic energy",
     "kelvin",
@@ -17243,7 +18863,10 @@
      "t1": 27,
      "t2": 327,
      "dec": "",
-     "answer": 2
+     "answer": 2,
+     "c1": "27",
+     "c2": "327",
+     "ans": "2"
     },
     {
      "s1": "−73 °C",
@@ -17254,7 +18877,10 @@
      "t1": -73,
      "t2": 327,
      "dec": "",
-     "answer": 3
+     "answer": 3,
+     "c1": "−73",
+     "c2": "327",
+     "ans": "3"
     },
     {
      "s1": "−23 °C",
@@ -17265,7 +18891,10 @@
      "t1": -23,
      "t2": 227,
      "dec": "",
-     "answer": 2
+     "answer": 2,
+     "c1": "−23",
+     "c2": "227",
+     "ans": "2"
     },
     {
      "s1": "−173 °C",
@@ -17276,7 +18905,10 @@
      "t1": -173,
      "t2": 127,
      "dec": "",
-     "answer": 4
+     "answer": 4,
+     "c1": "−173",
+     "c2": "127",
+     "ans": "4"
     },
     {
      "s1": "127 °C",
@@ -17287,7 +18919,10 @@
      "t1": 127,
      "t2": 327,
      "dec": "",
-     "answer": 1.5
+     "answer": 1.5,
+     "c1": "127",
+     "c2": "327",
+     "ans": "1.5"
     },
     {
      "s1": "−33 °C",
@@ -17298,10 +18933,13 @@
      "t1": -33,
      "t2": 327,
      "dec": "",
-     "answer": 2.5
+     "answer": 2.5,
+     "c1": "−33",
+     "c2": "327",
+     "ans": "2.5"
     }
    ],
-   "feedback": "Change both temperatures to kelvin first (+ 273), then divide: T₂ ÷ T₁. The average kinetic energy is proportional to the kelvin temperature, not the Celsius temperature.",
+   "feedback": "Change both temperatures to kelvin first (+ 273). The average kinetic energy is proportional to the kelvin temperature, not the Celsius temperature.\nT₁ = {c1} + 273\nT₁ = {T1} K\nT₂ = {c2} + 273\nT₂ = {T2} K\nE₂ ÷ E₁ = T₂ ÷ T₁\nE₂ ÷ E₁ = {T2} ÷ {T1}\nE₂ ÷ E₁ = {ans}",
    "key_terms": [
     "kinetic energy",
     "kelvin",
@@ -17344,7 +18982,10 @@
      "t1": 127,
      "t2": 27,
      "dec": " Give your answer as a decimal.",
-     "answer": 0.75
+     "answer": 0.75,
+     "c1": "127",
+     "c2": "27",
+     "ans": "0.75"
     },
     {
      "s1": "227 °C",
@@ -17355,7 +18996,10 @@
      "t1": 227,
      "t2": 27,
      "dec": " Give your answer as a decimal.",
-     "answer": 0.6
+     "answer": 0.6,
+     "c1": "227",
+     "c2": "27",
+     "ans": "0.6"
     },
     {
      "s1": "327 °C",
@@ -17366,7 +19010,10 @@
      "t1": 327,
      "t2": -123,
      "dec": " Give your answer as a decimal.",
-     "answer": 0.25
+     "answer": 0.25,
+     "c1": "327",
+     "c2": "−123",
+     "ans": "0.25"
     },
     {
      "s1": "227 °C",
@@ -17377,7 +19024,10 @@
      "t1": 227,
      "t2": 127,
      "dec": " Give your answer as a decimal.",
-     "answer": 0.8
+     "answer": 0.8,
+     "c1": "227",
+     "c2": "127",
+     "ans": "0.8"
     },
     {
      "s1": "227 °C",
@@ -17388,7 +19038,10 @@
      "t1": 227,
      "t2": -73,
      "dec": " Give your answer as a decimal.",
-     "answer": 0.4
+     "answer": 0.4,
+     "c1": "227",
+     "c2": "−73",
+     "ans": "0.4"
     },
     {
      "s1": "27 °C",
@@ -17399,10 +19052,13 @@
      "t1": 27,
      "t2": -123,
      "dec": " Give your answer as a decimal.",
-     "answer": 0.5
+     "answer": 0.5,
+     "c1": "27",
+     "c2": "−123",
+     "ans": "0.5"
     }
    ],
-   "feedback": "Change both temperatures to kelvin (+ 273), then divide: T₂ ÷ T₁. Cooling gives a value less than 1. Dividing the Celsius values gives a wrong, and sometimes negative, answer.",
+   "feedback": "Change both temperatures to kelvin (+ 273). Cooling gives a value less than 1. Dividing the Celsius values gives a wrong, and sometimes negative, answer.\nT₁ = {c1} + 273\nT₁ = {T1} K\nT₂ = {c2} + 273\nT₂ = {T2} K\nE₂ ÷ E₁ = T₂ ÷ T₁\nE₂ ÷ E₁ = {T2} ÷ {T1}\nE₂ ÷ E₁ = {ans}",
    "key_terms": [
     "kinetic energy",
     "kelvin",
@@ -17445,7 +19101,16 @@
      "T2": 435,
      "t1": 17,
      "t2": 162,
-     "answer": 9e-21
+     "answer": 9e-21,
+     "c1": "290",
+     "c2": "435",
+     "E1s": "(6.0 × 10⁻²¹)",
+     "E1m": "6.0",
+     "E2m": "",
+     "rat": "",
+     "T1s": "290",
+     "T2s": "435",
+     "ans": "9 × 10⁻²¹"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 8.28 × 10⁻²¹ J at 400 K. The gas is cooled to 200 K. Calculate the new average kinetic energy of the molecules.",
@@ -17456,7 +19121,16 @@
      "T2": 200,
      "t1": 127,
      "t2": -73,
-     "answer": 4.14e-21
+     "answer": 4.14e-21,
+     "c1": "400",
+     "c2": "200",
+     "E1s": "(8.28 × 10⁻²¹)",
+     "E1m": "8.28",
+     "E2m": "",
+     "rat": "",
+     "T1s": "400",
+     "T2s": "200",
+     "ans": "4.14 × 10⁻²¹"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.0 × 10⁻²¹ J at 290 K. The gas is cooled to 145 K. Calculate the new average kinetic energy of the molecules.",
@@ -17467,7 +19141,16 @@
      "T2": 145,
      "t1": 17,
      "t2": -128,
-     "answer": 3e-21
+     "answer": 3e-21,
+     "c1": "290",
+     "c2": "145",
+     "E1s": "(6.0 × 10⁻²¹)",
+     "E1m": "6.0",
+     "E2m": "",
+     "rat": "",
+     "T1s": "290",
+     "T2s": "145",
+     "ans": "3 × 10⁻²¹"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 300 K. The gas is heated to 450 K. Calculate the new average kinetic energy of the molecules.",
@@ -17478,7 +19161,16 @@
      "T2": 450,
      "t1": 27,
      "t2": 177,
-     "answer": 9.3e-21
+     "answer": 9.3e-21,
+     "c1": "300",
+     "c2": "450",
+     "E1s": "(6.2 × 10⁻²¹)",
+     "E1m": "6.2",
+     "E2m": "",
+     "rat": "",
+     "T1s": "300",
+     "T2s": "450",
+     "ans": "9.3 × 10⁻²¹"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 9.3 × 10⁻²¹ J at 450 K. The gas is cooled to 150 K. Calculate the new average kinetic energy of the molecules.",
@@ -17489,7 +19181,16 @@
      "T2": 150,
      "t1": 177,
      "t2": -123,
-     "answer": 3.1e-21
+     "answer": 3.1e-21,
+     "c1": "450",
+     "c2": "150",
+     "E1s": "(9.3 × 10⁻²¹)",
+     "E1m": "9.3",
+     "E2m": "",
+     "rat": "",
+     "T1s": "450",
+     "T2s": "150",
+     "ans": "3.1 × 10⁻²¹"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 4.14 × 10⁻²¹ J at 200 K. The gas is heated to 400 K. Calculate the new average kinetic energy of the molecules.",
@@ -17500,10 +19201,19 @@
      "T2": 400,
      "t1": -73,
      "t2": 127,
-     "answer": 8.28e-21
+     "answer": 8.28e-21,
+     "c1": "200",
+     "c2": "400",
+     "E1s": "(4.14 × 10⁻²¹)",
+     "E1m": "4.14",
+     "E2m": "",
+     "rat": "",
+     "T1s": "200",
+     "T2s": "400",
+     "ans": "8.28 × 10⁻²¹"
     }
    ],
-   "feedback": "The average kinetic energy is proportional to the kelvin temperature: put the numbers into E₂ ÷ E₁ = T₂ ÷ T₁, then multiply both sides by E₁ to find the new energy.",
+   "feedback": "The average kinetic energy is proportional to the kelvin temperature.\nE₂ ÷ E₁ = T₂ ÷ T₁\nE₂ ÷ {E1s} = {T2s} ÷ {T1s}\nE₂ = {E1s} × {T2s} ÷ {T1s}\nE₂ = {ans} J",
    "key_terms": [
     "kinetic energy",
     "kelvin",
@@ -17547,7 +19257,16 @@
      "T2": 420,
      "t1": 7,
      "t2": 147,
-     "answer": 8.7e-21
+     "answer": 8.7e-21,
+     "c1": "7",
+     "c2": "147",
+     "E1s": "(5.8 × 10⁻²¹)",
+     "E1m": "5.8",
+     "E2m": "",
+     "rat": "",
+     "T1s": "280",
+     "T2s": "420",
+     "ans": "8.7 × 10⁻²¹"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 27 °C. The gas is heated to 177 °C. Calculate the new average kinetic energy of the molecules.",
@@ -17558,7 +19277,16 @@
      "T2": 450,
      "t1": 27,
      "t2": 177,
-     "answer": 9.3e-21
+     "answer": 9.3e-21,
+     "c1": "27",
+     "c2": "177",
+     "E1s": "(6.2 × 10⁻²¹)",
+     "E1m": "6.2",
+     "E2m": "",
+     "rat": "",
+     "T1s": "300",
+     "T2s": "450",
+     "ans": "9.3 × 10⁻²¹"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 8.28 × 10⁻²¹ J at 127 °C. The gas is cooled to −73 °C. Calculate the new average kinetic energy of the molecules.",
@@ -17569,7 +19297,16 @@
      "T2": 200,
      "t1": 127,
      "t2": -73,
-     "answer": 4.14e-21
+     "answer": 4.14e-21,
+     "c1": "127",
+     "c2": "−73",
+     "E1s": "(8.28 × 10⁻²¹)",
+     "E1m": "8.28",
+     "E2m": "",
+     "rat": "",
+     "T1s": "400",
+     "T2s": "200",
+     "ans": "4.14 × 10⁻²¹"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 3.0 × 10⁻²¹ J at −128 °C. The gas is heated to 162 °C. Calculate the new average kinetic energy of the molecules.",
@@ -17580,7 +19317,16 @@
      "T2": 435,
      "t1": -128,
      "t2": 162,
-     "answer": 9e-21
+     "answer": 9e-21,
+     "c1": "−128",
+     "c2": "162",
+     "E1s": "(3.0 × 10⁻²¹)",
+     "E1m": "3.0",
+     "E2m": "",
+     "rat": "",
+     "T1s": "145",
+     "T2s": "435",
+     "ans": "9 × 10⁻²¹"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 27 °C. The gas is cooled to −123 °C. Calculate the new average kinetic energy of the molecules.",
@@ -17591,7 +19337,16 @@
      "T2": 150,
      "t1": 27,
      "t2": -123,
-     "answer": 3.1e-21
+     "answer": 3.1e-21,
+     "c1": "27",
+     "c2": "−123",
+     "E1s": "(6.2 × 10⁻²¹)",
+     "E1m": "6.2",
+     "E2m": "",
+     "rat": "",
+     "T1s": "300",
+     "T2s": "150",
+     "ans": "3.1 × 10⁻²¹"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 9.0 × 10⁻²¹ J at 162 °C. The gas is cooled to −128 °C. Calculate the new average kinetic energy of the molecules.",
@@ -17602,10 +19357,19 @@
      "T2": 145,
      "t1": 162,
      "t2": -128,
-     "answer": 3e-21
+     "answer": 3e-21,
+     "c1": "162",
+     "c2": "−128",
+     "E1s": "(9.0 × 10⁻²¹)",
+     "E1m": "9.0",
+     "E2m": "",
+     "rat": "",
+     "T1s": "435",
+     "T2s": "145",
+     "ans": "3 × 10⁻²¹"
     }
    ],
-   "feedback": "Change both temperatures to kelvin (+ 273) first. Then put the numbers into E₂ ÷ E₁ = T₂ ÷ T₁ and multiply both sides by E₁ to find the new energy. Using the Celsius values gives the wrong answer.",
+   "feedback": "Change both temperatures to kelvin (+ 273) first. Using the Celsius values gives the wrong answer.\nT₁ = {c1} + 273\nT₁ = {T1s} K\nT₂ = {c2} + 273\nT₂ = {T2s} K\nE₂ ÷ E₁ = T₂ ÷ T₁\nE₂ ÷ {E1s} = {T2s} ÷ {T1s}\nE₂ = {E1s} × {T2s} ÷ {T1s}\nE₂ = {ans} J",
    "key_terms": [
     "kinetic energy",
     "kelvin",
@@ -17649,7 +19413,16 @@
      "T2": 300.0,
      "t1": 127,
      "t2": 27.0,
-     "answer": 27
+     "answer": 27,
+     "c1": "127",
+     "c2": "",
+     "E1s": "(8.28 × 10⁻²¹)",
+     "E1m": "8.28",
+     "E2m": "6.21",
+     "rat": "0.75",
+     "T1s": "400",
+     "T2s": "300",
+     "ans": "27"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 27 °C. The gas is cooled until the average kinetic energy is 3.1 × 10⁻²¹ J. Calculate the new temperature of the gas in °C.",
@@ -17660,7 +19433,16 @@
      "T2": 150.0,
      "t1": 27,
      "t2": -123.0,
-     "answer": -123
+     "answer": -123,
+     "c1": "27",
+     "c2": "",
+     "E1s": "(6.2 × 10⁻²¹)",
+     "E1m": "6.2",
+     "E2m": "3.1",
+     "rat": "0.5",
+     "T1s": "300",
+     "T2s": "150",
+     "ans": "−123"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.2 × 10⁻²¹ J at 27 °C. The gas is heated until the average kinetic energy is 9.3 × 10⁻²¹ J. Calculate the new temperature of the gas in °C.",
@@ -17671,7 +19453,16 @@
      "T2": 450.00000000000006,
      "t1": 27,
      "t2": 177.00000000000006,
-     "answer": 177
+     "answer": 177,
+     "c1": "27",
+     "c2": "",
+     "E1s": "(6.2 × 10⁻²¹)",
+     "E1m": "6.2",
+     "E2m": "9.3",
+     "rat": "1.5",
+     "T1s": "300",
+     "T2s": "450",
+     "ans": "177"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 6.0 × 10⁻²¹ J at 17 °C. The gas is cooled until the average kinetic energy is 3.0 × 10⁻²¹ J. Calculate the new temperature of the gas in °C.",
@@ -17682,7 +19473,16 @@
      "T2": 145.0,
      "t1": 17,
      "t2": -128.0,
-     "answer": -128
+     "answer": -128,
+     "c1": "17",
+     "c2": "",
+     "E1s": "(6.0 × 10⁻²¹)",
+     "E1m": "6.0",
+     "E2m": "3.0",
+     "rat": "0.5",
+     "T1s": "290",
+     "T2s": "145",
+     "ans": "−128"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 9.0 × 10⁻²¹ J at 162 °C. The gas is cooled until the average kinetic energy is 6.0 × 10⁻²¹ J. Calculate the new temperature of the gas in °C.",
@@ -17693,7 +19493,16 @@
      "T2": 290.0,
      "t1": 162,
      "t2": 17.0,
-     "answer": 17
+     "answer": 17,
+     "c1": "162",
+     "c2": "",
+     "E1s": "(9.0 × 10⁻²¹)",
+     "E1m": "9.0",
+     "E2m": "6.0",
+     "rat": "0.667",
+     "T1s": "435",
+     "T2s": "290",
+     "ans": "17"
     },
     {
      "txt": "The average kinetic energy of the molecules in a gas is 4.14 × 10⁻²¹ J at −73 °C. The gas is heated until the average kinetic energy is 8.28 × 10⁻²¹ J. Calculate the new temperature of the gas in °C.",
@@ -17704,10 +19513,19 @@
      "T2": 400.0,
      "t1": -73,
      "t2": 127.0,
-     "answer": 127
+     "answer": 127,
+     "c1": "−73",
+     "c2": "",
+     "E1s": "(4.14 × 10⁻²¹)",
+     "E1m": "4.14",
+     "E2m": "8.28",
+     "rat": "2",
+     "T1s": "200",
+     "T2s": "400",
+     "ans": "127"
     }
    ],
-   "feedback": "Change the starting temperature to kelvin (+ 273). The kelvin temperature changes by the same factor as the energy: put the numbers into E₂ ÷ E₁ = T₂ ÷ T₁ and multiply both sides by T₁ to find T₂. Then subtract 273 to give the answer in °C.",
+   "feedback": "Change the starting temperature to kelvin (+ 273). The kelvin temperature changes by the same factor as the energy; the 10⁻²¹ cancels when you divide the energies. Then subtract 273 to give the answer in °C.\nT₁ = {c1} + 273\nT₁ = {T1s} K\nE₂ ÷ E₁ = T₂ ÷ T₁\n{E2m} ÷ {E1m} = T₂ ÷ {T1s}\n{rat} = T₂ ÷ {T1s}\nT₂ = {rat} × {T1s}\nT₂ = {T2s} K\nTemperature = {T2s} − 273\nTemperature = {ans} °C",
    "key_terms": [
     "kinetic energy",
     "kelvin",
@@ -18250,40 +20068,52 @@
      "E": 2,
      "Es": "2.0",
      "T": 96.61835748792271,
-     "answer": -176
+     "answer": -176,
+     "Tr": "97",
+     "ans": "−176"
     },
     {
      "E": 4,
      "Es": "4.0",
      "T": 193.23671497584542,
-     "answer": -80
+     "answer": -80,
+     "Tr": "193",
+     "ans": "−80"
     },
     {
      "E": 6,
      "Es": "6.0",
      "T": 289.8550724637681,
-     "answer": 17
+     "answer": 17,
+     "Tr": "290",
+     "ans": "17"
     },
     {
      "E": 8,
      "Es": "8.0",
      "T": 386.47342995169083,
-     "answer": 113
+     "answer": 113,
+     "Tr": "386",
+     "ans": "113"
     },
     {
      "E": 10,
      "Es": "10.0",
      "T": 483.09178743961354,
-     "answer": 210
+     "answer": 210,
+     "Tr": "483",
+     "ans": "210"
     },
     {
      "E": 12,
      "Es": "12.0",
      "T": 579.7101449275362,
-     "answer": 307
+     "answer": 307,
+     "Tr": "580",
+     "ans": "307"
     }
    ],
-   "feedback": "Read across from the energy to the line, then down to the temperature axis: this gives the temperature in kelvin. Subtract 273 to change it to °C.",
+   "feedback": "Read across from the energy to the line, then down to the temperature axis: this gives the temperature in kelvin, about {Tr} K. Subtract 273 to change it to °C.\nT = {Tr} − 273\nT = {ans} °C",
    "key_terms": [
     "kinetic energy",
     "kelvin"
@@ -19508,7 +21338,12 @@
      "T2": 450,
      "t1": 27,
      "t2": 177,
-     "answer": 150
+     "answer": 150,
+     "c1": "300",
+     "c2": "450",
+     "q2": "None",
+     "T2s": "450",
+     "ans": "150"
     },
     {
      "txt": "A sealed glass flask holds gas at a pressure of 120 kPa and a temperature of 250 K. The gas is heated to 400 K. Its volume doesn't change. Calculate the new pressure of the gas.",
@@ -19519,7 +21354,12 @@
      "T2": 400,
      "t1": -23,
      "t2": 127,
-     "answer": 192
+     "answer": 192,
+     "c1": "250",
+     "c2": "400",
+     "q2": "None",
+     "T2s": "400",
+     "ans": "192"
     },
     {
      "txt": "A gas cylinder holds gas at a pressure of 200 kPa and a temperature of 280 K. The gas is heated to 350 K. Its volume doesn't change. Calculate the new pressure of the gas.",
@@ -19530,7 +21370,12 @@
      "T2": 350,
      "t1": 7,
      "t2": 77,
-     "answer": 250
+     "answer": 250,
+     "c1": "280",
+     "c2": "350",
+     "q2": "None",
+     "T2s": "350",
+     "ans": "250"
     },
     {
      "txt": "A sealed steel tank holds gas at a pressure of 96 kPa and a temperature of 320 K. The gas is heated to 400 K. Its volume doesn't change. Calculate the new pressure of the gas.",
@@ -19541,7 +21386,12 @@
      "T2": 400,
      "t1": 47,
      "t2": 127,
-     "answer": 120
+     "answer": 120,
+     "c1": "320",
+     "c2": "400",
+     "q2": "None",
+     "T2s": "400",
+     "ans": "120"
     },
     {
      "txt": "A sealed metal box holds gas at a pressure of 160 kPa and a temperature of 400 K. The gas is cooled to 300 K. Its volume doesn't change. Calculate the new pressure of the gas.",
@@ -19552,7 +21402,12 @@
      "T2": 300,
      "t1": 127,
      "t2": 27,
-     "answer": 120
+     "answer": 120,
+     "c1": "400",
+     "c2": "300",
+     "q2": "None",
+     "T2s": "300",
+     "ans": "120"
     },
     {
      "txt": "A sealed glass jar holds gas at a pressure of 150 kPa and a temperature of 360 K. The gas is cooled to 240 K. Its volume doesn't change. Calculate the new pressure of the gas.",
@@ -19563,10 +21418,15 @@
      "T2": 240,
      "t1": 87,
      "t2": -33,
-     "answer": 100
+     "answer": 100,
+     "c1": "360",
+     "c2": "240",
+     "q2": "None",
+     "T2s": "240",
+     "ans": "100"
     }
    ],
-   "feedback": "Put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂, then multiply both sides by T₂ to find p₂. A hotter gas has a higher pressure, a cooler one a lower pressure.",
+   "feedback": "p₁ ÷ T₁ = p₂ ÷ T₂\n{p1} ÷ {T1} = p₂ ÷ {T2}\np₂ = {p1} × {T2} ÷ {T1}\np₂ = {ans} kPa\nA hotter gas has a higher pressure, a cooler one a lower pressure.",
    "key_terms": [
     "pressure",
     "kelvin"
@@ -19609,7 +21469,12 @@
      "T2": 300,
      "t1": 7,
      "t2": 27,
-     "answer": 225
+     "answer": 225,
+     "c1": "7",
+     "c2": "27",
+     "q2": "None",
+     "T2s": "300",
+     "ans": "225"
     },
     {
      "txt": "A sealed glass flask holds gas at a pressure of 150 kPa and a temperature of 27 °C. The gas is heated to 87 °C. Its volume doesn't change. Calculate the new pressure of the gas.",
@@ -19620,7 +21485,12 @@
      "T2": 360,
      "t1": 27,
      "t2": 87,
-     "answer": 180
+     "answer": 180,
+     "c1": "27",
+     "c2": "87",
+     "q2": "None",
+     "T2s": "360",
+     "ans": "180"
     },
     {
      "txt": "A gas cylinder holds gas at a pressure of 240 kPa and a temperature of 27 °C. The gas is heated to 127 °C. Its volume doesn't change. Calculate the new pressure of the gas.",
@@ -19631,7 +21501,12 @@
      "T2": 400,
      "t1": 27,
      "t2": 127,
-     "answer": 320
+     "answer": 320,
+     "c1": "27",
+     "c2": "127",
+     "q2": "None",
+     "T2s": "400",
+     "ans": "320"
     },
     {
      "txt": "A sealed steel tank holds gas at a pressure of 160 kPa and a temperature of 47 °C. The gas is cooled to −33 °C. Its volume doesn't change. Calculate the new pressure of the gas.",
@@ -19642,7 +21517,12 @@
      "T2": 240,
      "t1": 47,
      "t2": -33,
-     "answer": 120
+     "answer": 120,
+     "c1": "47",
+     "c2": "−33",
+     "q2": "None",
+     "T2s": "240",
+     "ans": "120"
     },
     {
      "txt": "A sealed metal box holds gas at a pressure of 100 kPa and a temperature of −23 °C. The gas is heated to 27 °C. Its volume doesn't change. Calculate the new pressure of the gas.",
@@ -19653,7 +21533,12 @@
      "T2": 300,
      "t1": -23,
      "t2": 27,
-     "answer": 120
+     "answer": 120,
+     "c1": "−23",
+     "c2": "27",
+     "q2": "None",
+     "T2s": "300",
+     "ans": "120"
     },
     {
      "txt": "A sealed glass jar holds gas at a pressure of 300 kPa and a temperature of 127 °C. The gas is cooled to −73 °C. Its volume doesn't change. Calculate the new pressure of the gas.",
@@ -19664,10 +21549,15 @@
      "T2": 200,
      "t1": 127,
      "t2": -73,
-     "answer": 150
+     "answer": 150,
+     "c1": "127",
+     "c2": "−73",
+     "q2": "None",
+     "T2s": "200",
+     "ans": "150"
     }
    ],
-   "feedback": "Change both temperatures to kelvin first (°C + 273). Then put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂ and multiply both sides by T₂ to find p₂. Not converting to kelvin is the most common way marks are lost on this calculation.",
+   "feedback": "Change both temperatures to kelvin first (°C + 273). Not converting to kelvin is the most common way marks are lost on this calculation.\nT₁ = {c1} + 273\nT₁ = {T1} K\nT₂ = {c2} + 273\nT₂ = {T2} K\np₁ ÷ T₁ = p₂ ÷ T₂\n{p1} ÷ {T1} = p₂ ÷ {T2}\np₂ = {p1} × {T2} ÷ {T1}\np₂ = {ans} kPa",
    "key_terms": [
     "pressure",
     "kelvin"
@@ -19710,7 +21600,12 @@
      "T2": 360.0,
      "t1": 27,
      "t2": 87.0,
-     "answer": 87
+     "answer": 87,
+     "c1": "27",
+     "c2": "",
+     "q2": "120",
+     "T2s": "360",
+     "ans": "87"
     },
     {
      "txt": "A sealed glass flask holds gas at a pressure of 200 kPa and a temperature of 27 °C. The gas is heated at constant volume until its pressure is 250 kPa. Calculate the new temperature of the gas in °C.",
@@ -19721,7 +21616,12 @@
      "T2": 375.0,
      "t1": 27,
      "t2": 102.0,
-     "answer": 102
+     "answer": 102,
+     "c1": "27",
+     "c2": "",
+     "q2": "250",
+     "T2s": "375",
+     "ans": "102"
     },
     {
      "txt": "A gas cylinder holds gas at a pressure of 150 kPa and a temperature of −23 °C. The gas is heated at constant volume until its pressure is 180 kPa. Calculate the new temperature of the gas in °C.",
@@ -19732,7 +21632,12 @@
      "T2": 300.0,
      "t1": -23,
      "t2": 27.0,
-     "answer": 27
+     "answer": 27,
+     "c1": "−23",
+     "c2": "",
+     "q2": "180",
+     "T2s": "300",
+     "ans": "27"
     },
     {
      "txt": "A sealed steel tank holds gas at a pressure of 240 kPa and a temperature of 127 °C. The gas is cooled at constant volume until its pressure is 150 kPa. Calculate the new temperature of the gas in °C.",
@@ -19743,7 +21648,12 @@
      "T2": 250.0,
      "t1": 127,
      "t2": -23.0,
-     "answer": -23
+     "answer": -23,
+     "c1": "127",
+     "c2": "",
+     "q2": "150",
+     "T2s": "250",
+     "ans": "−23"
     },
     {
      "txt": "A sealed metal box holds gas at a pressure of 90 kPa and a temperature of 7 °C. The gas is heated at constant volume until its pressure is 135 kPa. Calculate the new temperature of the gas in °C.",
@@ -19754,7 +21664,12 @@
      "T2": 420.0,
      "t1": 7,
      "t2": 147.0,
-     "answer": 147
+     "answer": 147,
+     "c1": "7",
+     "c2": "",
+     "q2": "135",
+     "T2s": "420",
+     "ans": "147"
     },
     {
      "txt": "A sealed glass jar holds gas at a pressure of 300 kPa and a temperature of 77 °C. The gas is cooled at constant volume until its pressure is 240 kPa. Calculate the new temperature of the gas in °C.",
@@ -19765,10 +21680,15 @@
      "T2": 280.0,
      "t1": 77,
      "t2": 7.0,
-     "answer": 7
+     "answer": 7,
+     "c1": "77",
+     "c2": "",
+     "q2": "240",
+     "T2s": "280",
+     "ans": "7"
     }
    ],
-   "feedback": "Change the starting temperature to kelvin (°C + 273). Put the numbers into p₁ ÷ T₁ = p₂ ÷ T₂ and rearrange to find T₂, then subtract 273 to give the answer in °C.",
+   "feedback": "Change the starting temperature to kelvin (°C + 273). Then subtract 273 at the end to give the answer in °C.\nT₁ = {c1} + 273\nT₁ = {T1} K\np₁ ÷ T₁ = p₂ ÷ T₂\n{p1} ÷ {T1} = {q2} ÷ T₂\nT₂ = {q2} × {T1} ÷ {p1}\nT₂ = {T2s} K\nTemperature = {T2s} − 273\nTemperature = {ans} °C",
    "key_terms": [
     "pressure",
     "kelvin"
@@ -20173,40 +22093,46 @@
      "t": 27,
      "ts": "27",
      "T": 300,
-     "answer": 120
+     "answer": 120,
+     "ans": "120"
     },
     {
      "t": -73,
      "ts": "−73",
      "T": 200,
-     "answer": 80
+     "answer": 80,
+     "ans": "80"
     },
     {
      "t": 77,
      "ts": "77",
      "T": 350,
-     "answer": 140
+     "answer": 140,
+     "ans": "140"
     },
     {
      "t": -23,
      "ts": "−23",
      "T": 250,
-     "answer": 100
+     "answer": 100,
+     "ans": "100"
     },
     {
      "t": 7,
      "ts": "7",
      "T": 280,
-     "answer": 112
+     "answer": 112,
+     "ans": "112"
     },
     {
      "t": 107,
      "ts": "107",
      "T": 380,
-     "answer": 152
+     "answer": 152,
+     "ans": "152"
     }
    ],
-   "feedback": "The graph uses kelvin, so change the temperature first: K = °C + 273. Then read up to the line and across to the pressure axis.",
+   "feedback": "The graph uses kelvin, so change the temperature first.\nT = {ts} + 273\nT = {T} K\nRead up from {T} K to the line, then across to the pressure axis.\np = {ans} kPa",
    "key_terms": [
     "pressure",
     "kelvin"
@@ -20320,7 +22246,12 @@
      "V1": 30.0,
      "p2": 300.0,
      "V2": 10.0,
-     "answer": 300
+     "answer": 300,
+     "ans": "300",
+     "P1s": "100",
+     "V1s": "30",
+     "P2s": "",
+     "V2s": "10"
     },
     {
      "txt": "Air trapped in a sealed bicycle pump has a volume of 50 cm³ at a pressure of 120 kPa. Its volume is changed to 20 cm³ at constant temperature. Calculate its new pressure.",
@@ -20329,7 +22260,12 @@
      "V1": 50.0,
      "p2": 300.0,
      "V2": 20.0,
-     "answer": 300
+     "answer": 300,
+     "ans": "300",
+     "P1s": "120",
+     "V1s": "50",
+     "P2s": "",
+     "V2s": "20"
     },
     {
      "txt": "Gas in a large cylinder fitted with a piston has a volume of 0.60 m³ at a pressure of 200 kPa. Its volume is changed to 1.5 m³ at constant temperature. Calculate its new pressure.",
@@ -20338,7 +22274,12 @@
      "V1": 0.6,
      "p2": 80.0,
      "V2": 1.5,
-     "answer": 80
+     "answer": 80,
+     "ans": "80",
+     "P1s": "200",
+     "V1s": "0.60",
+     "P2s": "",
+     "V2s": "1.5"
     },
     {
      "txt": "A fixed mass of gas has a volume of 40 cm³ at a pressure of 150 kPa. Its volume is changed to 60 cm³ at constant temperature. Calculate its new pressure.",
@@ -20347,7 +22288,12 @@
      "V1": 40.0,
      "p2": 100.0,
      "V2": 60.0,
-     "answer": 100
+     "answer": 100,
+     "ans": "100",
+     "P1s": "150",
+     "V1s": "40",
+     "P2s": "",
+     "V2s": "60"
     },
     {
      "txt": "Air trapped in a sealed plastic bottle has a volume of 200 cm³ at a pressure of 90 kPa. Its volume is changed to 150 cm³ at constant temperature. Calculate its new pressure.",
@@ -20356,7 +22302,12 @@
      "V1": 200.0,
      "p2": 120.0,
      "V2": 150.0,
-     "answer": 120
+     "answer": 120,
+     "ans": "120",
+     "P1s": "90",
+     "V1s": "200",
+     "P2s": "",
+     "V2s": "150"
     },
     {
      "txt": "Gas in a steel cylinder fitted with a piston has a volume of 0.020 m³ at a pressure of 250 kPa. Its volume is changed to 0.050 m³ at constant temperature. Calculate its new pressure.",
@@ -20365,10 +22316,15 @@
      "V1": 0.02,
      "p2": 100.0,
      "V2": 0.05,
-     "answer": 100
+     "answer": 100,
+     "ans": "100",
+     "P1s": "250",
+     "V1s": "0.020",
+     "P2s": "",
+     "V2s": "0.050"
     }
    ],
-   "feedback": "Put the numbers into p₁V₁ = p₂V₂, then divide both sides by V₂ to find p₂. A smaller volume gives a larger pressure.",
+   "feedback": "p₁V₁ = p₂V₂\n{P1s} × {V1s} = p₂ × {V2s}\np₂ = {P1s} × {V1s} ÷ {V2s}\np₂ = {ans} kPa\nA smaller volume gives a larger pressure.",
    "key_terms": [
     "pressure",
     "volume"
@@ -20408,7 +22364,12 @@
      "V1": 60.0,
      "p2": 150,
      "V2": 40.0,
-     "answer": 40
+     "answer": 40,
+     "ans": "40",
+     "P1s": "100",
+     "V1s": "60",
+     "P2s": "150",
+     "V2s": ""
     },
     {
      "txt": "Gas in a sealed cylinder with a sliding piston has a volume of 0.30 m³ at a pressure of 200 kPa. Its pressure is changed to 50 kPa at constant temperature. Calculate its new volume.",
@@ -20417,7 +22378,12 @@
      "V1": 0.3,
      "p2": 50,
      "V2": 1.2,
-     "answer": 1.2
+     "answer": 1.2,
+     "ans": "1.2",
+     "P1s": "200",
+     "V1s": "0.30",
+     "P2s": "50",
+     "V2s": ""
     },
     {
      "txt": "Air trapped in a sealed bicycle pump has a volume of 25 cm³ at a pressure of 120 kPa. Its pressure is changed to 300 kPa at constant temperature. Calculate its new volume.",
@@ -20426,7 +22392,12 @@
      "V1": 25.0,
      "p2": 300,
      "V2": 10.0,
-     "answer": 10
+     "answer": 10,
+     "ans": "10",
+     "P1s": "120",
+     "V1s": "25",
+     "P2s": "300",
+     "V2s": ""
     },
     {
      "txt": "A fixed mass of gas has a volume of 4.5 m³ at a pressure of 100 kPa. Its pressure is changed to 90 kPa at constant temperature. Calculate its new volume.",
@@ -20435,7 +22406,12 @@
      "V1": 4.5,
      "p2": 90,
      "V2": 5.0,
-     "answer": 5
+     "answer": 5,
+     "ans": "5",
+     "P1s": "100",
+     "V1s": "4.5",
+     "P2s": "90",
+     "V2s": ""
     },
     {
      "txt": "Air trapped under a sliding piston has a volume of 150 cm³ at a pressure of 80 kPa. Its pressure is changed to 240 kPa at constant temperature. Calculate its new volume.",
@@ -20444,7 +22420,12 @@
      "V1": 150.0,
      "p2": 240,
      "V2": 50.0,
-     "answer": 50
+     "answer": 50,
+     "ans": "50",
+     "P1s": "80",
+     "V1s": "150",
+     "P2s": "240",
+     "V2s": ""
     },
     {
      "txt": "Gas in a cylinder fitted with a piston has a volume of 0.012 m³ at a pressure of 300 kPa. Its pressure is changed to 100 kPa at constant temperature. Calculate its new volume.",
@@ -20453,10 +22434,15 @@
      "V1": 0.012,
      "p2": 100,
      "V2": 0.036000000000000004,
-     "answer": 0.036
+     "answer": 0.036,
+     "ans": "0.036",
+     "P1s": "300",
+     "V1s": "0.012",
+     "P2s": "100",
+     "V2s": ""
     }
    ],
-   "feedback": "Put the numbers into p₁V₁ = p₂V₂, then divide both sides by p₂ to find V₂. A larger pressure gives a smaller volume; check your answer does that.",
+   "feedback": "p₁V₁ = p₂V₂\n{P1s} × {V1s} = {P2s} × V₂\nV₂ = {P1s} × {V1s} ÷ {P2s}\nV₂ = {ans} {u}\nA larger pressure gives a smaller volume; check your answer does that.",
    "key_terms": [
     "pressure",
     "volume"
@@ -20496,7 +22482,13 @@
      "V1": 0.006,
      "p2": 400,
      "V2": 0.0015,
-     "answer": 0.0015
+     "answer": 0.0015,
+     "ans": "0.0015",
+     "P1s": "(1.0 × 10⁵)",
+     "V1s": "(6.0 × 10⁻³)",
+     "P2s": "400",
+     "p2P": "400 000",
+     "pv": "600"
     },
     {
      "txt": "Air in a large syringe has a volume of 2.0 × 10⁻³ m³ at a pressure of 1.2 × 10⁵ Pa. Its pressure is changed to 480 kPa at constant temperature. Calculate its new volume in m³.",
@@ -20505,7 +22497,13 @@
      "V1": 0.002,
      "p2": 480,
      "V2": 0.0005,
-     "answer": 0.0005
+     "answer": 0.0005,
+     "ans": "5 × 10⁻⁴",
+     "P1s": "(1.2 × 10⁵)",
+     "V1s": "(2.0 × 10⁻³)",
+     "P2s": "480",
+     "p2P": "480 000",
+     "pv": "240"
     },
     {
      "txt": "A fixed mass of gas has a volume of 4.0 × 10⁻³ m³ at a pressure of 2.5 × 10⁵ Pa. Its pressure is changed to 100 kPa at constant temperature. Calculate its new volume in m³.",
@@ -20514,7 +22512,13 @@
      "V1": 0.004,
      "p2": 100,
      "V2": 0.01,
-     "answer": 0.01
+     "answer": 0.01,
+     "ans": "0.01",
+     "P1s": "(2.5 × 10⁵)",
+     "V1s": "(4.0 × 10⁻³)",
+     "P2s": "100",
+     "p2P": "100 000",
+     "pv": "1000"
     },
     {
      "txt": "Gas in a cylinder fitted with a piston has a volume of 2.4 × 10⁻³ m³ at a pressure of 1.5 × 10⁵ Pa. Its pressure is changed to 400 kPa at constant temperature. Calculate its new volume in m³.",
@@ -20523,7 +22527,13 @@
      "V1": 0.0024,
      "p2": 400,
      "V2": 0.0008999999999999999,
-     "answer": 0.0009
+     "answer": 0.0009,
+     "ans": "9 × 10⁻⁴",
+     "P1s": "(1.5 × 10⁵)",
+     "V1s": "(2.4 × 10⁻³)",
+     "P2s": "400",
+     "p2P": "400 000",
+     "pv": "360"
     },
     {
      "txt": "A fixed mass of gas has a volume of 1.2 × 10⁻³ m³ at a pressure of 3.0 × 10⁵ Pa. Its pressure is changed to 80 kPa at constant temperature. Calculate its new volume in m³.",
@@ -20532,7 +22542,13 @@
      "V1": 0.0012,
      "p2": 80,
      "V2": 0.0045,
-     "answer": 0.0045
+     "answer": 0.0045,
+     "ans": "0.0045",
+     "P1s": "(3.0 × 10⁵)",
+     "V1s": "(1.2 × 10⁻³)",
+     "P2s": "80",
+     "p2P": "80 000",
+     "pv": "360"
     },
     {
      "txt": "Air trapped in a sealed container with a piston has a volume of 2.0 × 10⁻³ m³ at a pressure of 1.0 × 10⁵ Pa. Its pressure is changed to 800 kPa at constant temperature. Calculate its new volume in m³.",
@@ -20541,10 +22557,16 @@
      "V1": 0.002,
      "p2": 800,
      "V2": 0.00025,
-     "answer": 0.00025
+     "answer": 0.00025,
+     "ans": "2.5 × 10⁻⁴",
+     "P1s": "(1.0 × 10⁵)",
+     "V1s": "(2.0 × 10⁻³)",
+     "P2s": "800",
+     "p2P": "800 000",
+     "pv": "200"
     }
    ],
-   "feedback": "Put both pressures in the same unit first: 1 kPa is 1000 Pa. Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by p₂ to find V₂. Mixing Pa and kPa gives an answer 1000 times too big.",
+   "feedback": "Put both pressures in the same unit first: 1 kPa is 1000 Pa. Mixing Pa and kPa gives an answer 1000 times too big. Work out p₁V₁ first.\np₂ = {P2s} kPa\np₂ = {p2P} Pa\np₁V₁ = {P1s} × {V1s}\np₁V₁ = {pv}\np₁V₁ = p₂V₂\n{pv} = {p2P} × V₂\nV₂ = {pv} ÷ {p2P}\nV₂ = {ans} m³",
    "key_terms": [
     "pressure",
     "volume"
@@ -20582,45 +22604,51 @@
      "p1": 100,
      "L2": 8,
      "act": "squeezed",
-     "answer": 250
+     "answer": 250,
+     "ans": "250"
     },
     {
      "L1": 24,
      "p1": 100,
      "L2": 16,
      "act": "squeezed",
-     "answer": 150
+     "answer": 150,
+     "ans": "150"
     },
     {
      "L1": 15,
      "p1": 120,
      "L2": 9,
      "act": "squeezed",
-     "answer": 200
+     "answer": 200,
+     "ans": "200"
     },
     {
      "L1": 40,
      "p1": 90,
      "L2": 30,
      "act": "squeezed",
-     "answer": 120
+     "answer": 120,
+     "ans": "120"
     },
     {
      "L1": 30,
      "p1": 110,
      "L2": 22,
      "act": "squeezed",
-     "answer": 150
+     "answer": 150,
+     "ans": "150"
     },
     {
      "L1": 28,
      "p1": 100,
      "L2": 35,
      "act": "allowed to expand",
-     "answer": 80
+     "answer": 80,
+     "ans": "80"
     }
    ],
-   "feedback": "The tube is the same width all along, so the volume of air is proportional to the length of the column. So p₁ × L₁ = p₂ × L₂: put the numbers in, then divide both sides by the new length to find p₂.",
+   "feedback": "The tube is the same width all along, so the volume of air is proportional to the length of the column. So the lengths can stand in for the volumes in p₁V₁ = p₂V₂.\np₁ × L₁ = p₂ × L₂\n{p1} × {L1} = p₂ × {L2}\np₂ = {p1} × {L1} ÷ {L2}\np₂ = {ans} kPa",
    "key_terms": [
     "pressure",
     "volume"
@@ -20656,7 +22684,11 @@
      "V1": 2.0,
      "V1s": "2.0",
      "p1": 200.0,
-     "answer": 4
+     "answer": 4,
+     "pP": "100 000",
+     "pk": "100",
+     "P1": "200",
+     "ans": "4"
     },
     {
      "h": 20,
@@ -20664,7 +22696,11 @@
      "V1": 1.5,
      "V1s": "1.5",
      "p1": 300.0,
-     "answer": 4.5
+     "answer": 4.5,
+     "pP": "200 000",
+     "pk": "200",
+     "P1": "300",
+     "ans": "4.5"
     },
     {
      "h": 30,
@@ -20672,7 +22708,11 @@
      "V1": 0.8,
      "V1s": "0.80",
      "p1": 400.0,
-     "answer": 3.2
+     "answer": 3.2,
+     "pP": "300 000",
+     "pk": "300",
+     "P1": "400",
+     "ans": "3.2"
     },
     {
      "h": 15,
@@ -20680,7 +22720,11 @@
      "V1": 4.0,
      "V1s": "4.0",
      "p1": 250.0,
-     "answer": 10
+     "answer": 10,
+     "pP": "150 000",
+     "pk": "150",
+     "P1": "250",
+     "ans": "10"
     },
     {
      "h": 5.0,
@@ -20688,7 +22732,11 @@
      "V1": 6.0,
      "V1s": "6.0",
      "p1": 150.0,
-     "answer": 9
+     "answer": 9,
+     "pP": "50 000",
+     "pk": "50",
+     "P1": "150",
+     "ans": "9"
     },
     {
      "h": 40,
@@ -20696,10 +22744,14 @@
      "V1": 0.5,
      "V1s": "0.50",
      "p1": 500.0,
-     "answer": 2.5
+     "answer": 2.5,
+     "pP": "400 000",
+     "pk": "400",
+     "P1": "500",
+     "ans": "2.5"
     }
    ],
-   "feedback": "First find the total pressure on the bubble at the depth: 100 kPa + h × ρ × g. At the surface the pressure is 100 kPa. Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by 100 kPa to find V₂.",
+   "feedback": "First find the total pressure on the bubble at the depth: atmospheric pressure plus the pressure difference due to the water. At the surface the pressure is 100 kPa.\np = h × ρ × g\np = {hs} × 1000 × 10\np = {pP} Pa\np = {pk} kPa\np₁ = 100 + {pk}\np₁ = {P1} kPa\np₁V₁ = p₂V₂\n{P1} × {V1s} = 100 × V₂\nV₂ = {P1} × {V1s} ÷ 100\nV₂ = {ans} cm³",
    "key_terms": [
     "pressure",
     "volume",
@@ -20734,35 +22786,41 @@
     {
      "p": 400,
      "act": "squeezed",
-     "answer": 15
+     "answer": 15,
+     "ans": "15"
     },
     {
      "p": 500,
      "act": "squeezed",
-     "answer": 12
+     "answer": 12,
+     "ans": "12"
     },
     {
      "p": 600,
      "act": "squeezed",
-     "answer": 10
+     "answer": 10,
+     "ans": "10"
     },
     {
      "p": 750,
      "act": "squeezed",
-     "answer": 8
+     "answer": 8,
+     "ans": "8"
     },
     {
      "p": 40,
      "act": "allowed to expand",
-     "answer": 150
+     "answer": 150,
+     "ans": "150"
     },
     {
      "p": 30,
      "act": "allowed to expand",
-     "answer": 200
+     "answer": 200,
+     "ans": "200"
     }
    ],
-   "feedback": "Read any pair of values from the graph, for example 200 kPa at 30 cm³. p × V is the same for every point (6000 here). Then put the numbers into p₁V₁ = p₂V₂ and divide both sides by the new pressure to find V₂.",
+   "feedback": "Read any pair of values from the graph, for example 200 kPa at 30 cm³: p × V is the same for every point.\np₁V₁ = p₂V₂\n200 × 30 = {p} × V₂\nV₂ = 200 × 30 ÷ {p}\nV₂ = {ans} cm³",
    "key_terms": [
     "pressure",
     "volume"
@@ -23592,7 +25650,7 @@
      "answer": 9
     }
    ],
-   "feedback": "The substance melts during the flat section. Read the times where it starts and ends, and subtract: {t2} − {t1} = {answer} minutes.",
+   "feedback": "The substance melts during the flat section. Read the times where it starts and ends, and subtract.\nt = {t2} − {t1}\nt = {answer} minutes",
    "key_terms": [
     "heating curve",
     "melting",
@@ -24759,7 +26817,13 @@
      "T1": 0,
      "T2": 80,
      "dT": 80,
-     "answer": 504000
+     "answer": 504000,
+     "ms": "1.5",
+     "kgs": "1.5",
+     "dTs": "80",
+     "T1s": "0",
+     "T2s": "80",
+     "ans": "504 000"
     },
     {
      "lead": "The temperature of an aluminium block of mass 2 kg rises by 15 °C.",
@@ -24770,7 +26834,13 @@
      "T1": 0,
      "T2": 15,
      "dT": 15,
-     "answer": 27000
+     "answer": 27000,
+     "ms": "2",
+     "kgs": "2",
+     "dTs": "15",
+     "T1s": "0",
+     "T2s": "15",
+     "ans": "27 000"
     },
     {
      "lead": "The temperature of a copper block of mass 0.4 kg rises by 50 °C.",
@@ -24781,7 +26851,13 @@
      "T1": 0,
      "T2": 50,
      "dT": 50,
-     "answer": 7700
+     "answer": 7700,
+     "ms": "0.4",
+     "kgs": "0.4",
+     "dTs": "50",
+     "T1s": "0",
+     "T2s": "50",
+     "ans": "7700"
     },
     {
      "lead": "The temperature of an iron pan of mass 3 kg rises by 12 °C.",
@@ -24792,7 +26868,13 @@
      "T1": 0,
      "T2": 12,
      "dT": 12,
-     "answer": 16200
+     "answer": 16200,
+     "ms": "3",
+     "kgs": "3",
+     "dTs": "12",
+     "T1s": "0",
+     "T2s": "12",
+     "ans": "16 200"
     },
     {
      "lead": "The temperature of a brick of mass 2.5 kg rises by 30 °C.",
@@ -24803,7 +26885,13 @@
      "T1": 0,
      "T2": 30,
      "dT": 30,
-     "answer": 63000
+     "answer": 63000,
+     "ms": "2.5",
+     "kgs": "2.5",
+     "dTs": "30",
+     "T1s": "0",
+     "T2s": "30",
+     "ans": "63 000"
     },
     {
      "lead": "The temperature of 0.8 kg of cooking oil in a pan rises by 150 °C.",
@@ -24814,10 +26902,16 @@
      "T1": 0,
      "T2": 150,
      "dT": 150,
-     "answer": 240000
+     "answer": 240000,
+     "ms": "0.8",
+     "kgs": "0.8",
+     "dTs": "150",
+     "T1s": "0",
+     "T2s": "150",
+     "ans": "240 000"
     }
    ],
-   "feedback": "Change in thermal energy = mass × specific heat capacity × change in temperature\nΔQ = m × c × ΔT\nUse m in kg.",
+   "feedback": "Change in thermal energy = mass × specific heat capacity × change in temperature, with m in kg.\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J",
    "key_terms": [
     "specific heat capacity",
     "change in thermal energy"
@@ -24857,7 +26951,13 @@
      "T1": 0,
      "T2": 60,
      "dT": 60,
-     "answer": 63000
+     "answer": 63000,
+     "ms": "250",
+     "kgs": "0.25",
+     "dTs": "60",
+     "T1s": "0",
+     "T2s": "60",
+     "ans": "63 000"
     },
     {
      "lead": "The temperature of an aluminium block of mass 750 g rises by 40 °C.",
@@ -24868,7 +26968,13 @@
      "T1": 0,
      "T2": 40,
      "dT": 40,
-     "answer": 27000
+     "answer": 27000,
+     "ms": "750",
+     "kgs": "0.75",
+     "dTs": "40",
+     "T1s": "0",
+     "T2s": "40",
+     "ans": "27 000"
     },
     {
      "lead": "The temperature of a copper pipe of mass 400 g rises by 25 °C.",
@@ -24879,7 +26985,13 @@
      "T1": 0,
      "T2": 25,
      "dT": 25,
-     "answer": 3850
+     "answer": 3850,
+     "ms": "400",
+     "kgs": "0.4",
+     "dTs": "25",
+     "T1s": "0",
+     "T2s": "25",
+     "ans": "3850"
     },
     {
      "lead": "The temperature of 150 g of cooking oil in a pan rises by 70 °C.",
@@ -24890,7 +27002,13 @@
      "T1": 0,
      "T2": 70,
      "dT": 70,
-     "answer": 21000
+     "answer": 21000,
+     "ms": "150",
+     "kgs": "0.15",
+     "dTs": "70",
+     "T1s": "0",
+     "T2s": "70",
+     "ans": "21 000"
     },
     {
      "lead": "The temperature of a brass weight of mass 200 g rises by 50 °C.",
@@ -24901,7 +27019,13 @@
      "T1": 0,
      "T2": 50,
      "dT": 50,
-     "answer": 3800
+     "answer": 3800,
+     "ms": "200",
+     "kgs": "0.2",
+     "dTs": "50",
+     "T1s": "0",
+     "T2s": "50",
+     "ans": "3800"
     },
     {
      "lead": "The temperature of 600 g of water in a beaker rises by 35 °C.",
@@ -24912,10 +27036,16 @@
      "T1": 0,
      "T2": 35,
      "dT": 35,
-     "answer": 88200
+     "answer": 88200,
+     "ms": "600",
+     "kgs": "0.6",
+     "dTs": "35",
+     "T1s": "0",
+     "T2s": "35",
+     "ans": "88 200"
     }
    ],
-   "feedback": "ΔQ = m × c × ΔT with the mass in kg: divide grams by 1000 first.",
+   "feedback": "Use the mass in kg: divide grams by 1000 first.\nm = {ms} ÷ 1000\nm = {kgs} kg\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J",
    "key_terms": [
     "specific heat capacity",
     "change in thermal energy"
@@ -24955,7 +27085,13 @@
      "T1": 20,
      "T2": 80,
      "dT": 60,
-     "answer": 63000
+     "answer": 63000,
+     "ms": "250",
+     "kgs": "0.25",
+     "dTs": "60",
+     "T1s": "20",
+     "T2s": "80",
+     "ans": "63 000"
     },
     {
      "lead": "An aluminium pan of mass 600 g is heated from 20 °C to 180 °C.",
@@ -24966,7 +27102,13 @@
      "T1": 20,
      "T2": 180,
      "dT": 160,
-     "answer": 86400
+     "answer": 86400,
+     "ms": "600",
+     "kgs": "0.6",
+     "dTs": "160",
+     "T1s": "20",
+     "T2s": "180",
+     "ans": "86 400"
     },
     {
      "lead": "A copper block of mass 200 g is heated from 15 °C to 95 °C.",
@@ -24977,7 +27119,13 @@
      "T1": 15,
      "T2": 95,
      "dT": 80,
-     "answer": 6160
+     "answer": 6160,
+     "ms": "200",
+     "kgs": "0.2",
+     "dTs": "80",
+     "T1s": "15",
+     "T2s": "95",
+     "ans": "6160"
     },
     {
      "lead": "An iron nail of mass 50 g is heated from 20 °C to 820 °C.",
@@ -24988,7 +27136,13 @@
      "T1": 20,
      "T2": 820,
      "dT": 800,
-     "answer": 18000
+     "answer": 18000,
+     "ms": "50",
+     "kgs": "0.05",
+     "dTs": "800",
+     "T1s": "20",
+     "T2s": "820",
+     "ans": "18 000"
     },
     {
      "lead": "A student heats 400 g of water in a mug from 12 °C to 37 °C.",
@@ -24999,7 +27153,13 @@
      "T1": 12,
      "T2": 37,
      "dT": 25,
-     "answer": 42000
+     "answer": 42000,
+     "ms": "400",
+     "kgs": "0.4",
+     "dTs": "25",
+     "T1s": "12",
+     "T2s": "37",
+     "ans": "42 000"
     },
     {
      "lead": "A student heats 500 g of cooking oil in a pan from 25 °C to 185 °C.",
@@ -25010,10 +27170,16 @@
      "T1": 25,
      "T2": 185,
      "dT": 160,
-     "answer": 160000
+     "answer": 160000,
+     "ms": "500",
+     "kgs": "0.5",
+     "dTs": "160",
+     "T1s": "25",
+     "T2s": "185",
+     "ans": "160 000"
     }
    ],
-   "feedback": "ΔQ = m × c × ΔT. Mass in kg (g ÷ 1000), and ΔT is the change: final temperature − starting temperature.",
+   "feedback": "Mass in kg (g ÷ 1000), and ΔT is the change: final temperature − starting temperature.\nm = {ms} ÷ 1000\nm = {kgs} kg\nΔT = {T2s} − {T1s}\nΔT = {dTs} °C\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J",
    "key_terms": [
     "specific heat capacity",
     "change in thermal energy"
@@ -25054,7 +27220,13 @@
      "Qj": 168000,
      "dT": 20.0,
      "T1": 0,
-     "answer": 20
+     "answer": 20,
+     "ms": "2",
+     "Qs": "168 000",
+     "Qjs": "168 000",
+     "dTs": "20",
+     "T1s": "0",
+     "ans": "20"
     },
     {
      "st": "An aluminium block of mass 0.5 kg is given 9000 J of energy. Its specific heat capacity is 900 J/kg °C. By how much does its temperature rise?",
@@ -25064,7 +27236,13 @@
      "Qj": 9000,
      "dT": 20.0,
      "T1": 0,
-     "answer": 20
+     "answer": 20,
+     "ms": "0.5",
+     "Qs": "9000",
+     "Qjs": "9000",
+     "dTs": "20",
+     "T1s": "0",
+     "ans": "20"
     },
     {
      "st": "An iron block of mass 4 kg is given 54 000 J of energy. Its specific heat capacity is 450 J/kg °C. By how much does its temperature rise?",
@@ -25074,7 +27252,13 @@
      "Qj": 54000,
      "dT": 30.0,
      "T1": 0,
-     "answer": 30
+     "answer": 30,
+     "ms": "4",
+     "Qs": "54 000",
+     "Qjs": "54 000",
+     "dTs": "30",
+     "T1s": "0",
+     "ans": "30"
     },
     {
      "st": "A beaker holds 0.3 kg of cooking oil. The oil is given 27 000 J of energy. The cooking oil's specific heat capacity is 2000 J/kg °C. By how much does its temperature rise?",
@@ -25084,7 +27268,13 @@
      "Qj": 27000,
      "dT": 45.0,
      "T1": 0,
-     "answer": 45
+     "answer": 45,
+     "ms": "0.3",
+     "Qs": "27 000",
+     "Qjs": "27 000",
+     "dTs": "45",
+     "T1s": "0",
+     "ans": "45"
     },
     {
      "st": "A brick of mass 1.5 kg is given 37 800 J of energy. Its specific heat capacity is 840 J/kg °C. By how much does its temperature rise?",
@@ -25094,7 +27284,13 @@
      "Qj": 37800,
      "dT": 30.0,
      "T1": 0,
-     "answer": 30
+     "answer": 30,
+     "ms": "1.5",
+     "Qs": "37 800",
+     "Qjs": "37 800",
+     "dTs": "30",
+     "T1s": "0",
+     "ans": "30"
     },
     {
      "st": "A copper block of mass 1.2 kg is given 23 100 J of energy. Its specific heat capacity is 385 J/kg °C. By how much does its temperature rise?",
@@ -25104,10 +27300,16 @@
      "Qj": 23100,
      "dT": 50.0,
      "T1": 0,
-     "answer": 50
+     "answer": 50,
+     "ms": "1.2",
+     "Qs": "23 100",
+     "Qjs": "23 100",
+     "dTs": "50",
+     "T1s": "0",
+     "ans": "50"
     }
    ],
-   "feedback": "Put the numbers into ΔQ = m × c × ΔT, with the energy in J, then rearrange: divide the energy by m × c to find ΔT.",
+   "feedback": "ΔQ = m × c × ΔT\n{Qjs} = {ms} × {c} × ΔT\nΔT = {Qjs} ÷ ({ms} × {c})\nΔT = {ans} °C",
    "key_terms": [
     "specific heat capacity",
     "temperature change",
@@ -25148,7 +27350,13 @@
      "Qj": 21000,
      "dT": 20.0,
      "T1": 0,
-     "answer": 20
+     "answer": 20,
+     "ms": "0.25",
+     "Qs": "21",
+     "Qjs": "21 000",
+     "dTs": "20",
+     "T1s": "0",
+     "ans": "20"
     },
     {
      "st": "A beaker holds 1.5 kg of water. The water is given 315 kJ of energy. The water's specific heat capacity is 4200 J/kg °C. By how much does its temperature rise?",
@@ -25158,7 +27366,13 @@
      "Qj": 315000,
      "dT": 50.0,
      "T1": 0,
-     "answer": 50
+     "answer": 50,
+     "ms": "1.5",
+     "Qs": "315",
+     "Qjs": "315 000",
+     "dTs": "50",
+     "T1s": "0",
+     "ans": "50"
     },
     {
      "st": "An aluminium block of mass 2 kg is given 45 kJ of energy. Its specific heat capacity is 900 J/kg °C. By how much does its temperature rise?",
@@ -25168,7 +27382,13 @@
      "Qj": 45000,
      "dT": 25.0,
      "T1": 0,
-     "answer": 25
+     "answer": 25,
+     "ms": "2",
+     "Qs": "45",
+     "Qjs": "45 000",
+     "dTs": "25",
+     "T1s": "0",
+     "ans": "25"
     },
     {
      "st": "An iron block of mass 0.6 kg is given 8.1 kJ of energy. Its specific heat capacity is 450 J/kg °C. By how much does its temperature rise?",
@@ -25178,7 +27398,13 @@
      "Qj": 8100.0,
      "dT": 30.0,
      "T1": 0,
-     "answer": 30
+     "answer": 30,
+     "ms": "0.6",
+     "Qs": "8.1",
+     "Qjs": "8100",
+     "dTs": "30",
+     "T1s": "0",
+     "ans": "30"
     },
     {
      "st": "A beaker holds 0.4 kg of cooking oil. The oil is given 64 kJ of energy. The cooking oil's specific heat capacity is 2000 J/kg °C. By how much does its temperature rise?",
@@ -25188,7 +27414,13 @@
      "Qj": 64000,
      "dT": 80.0,
      "T1": 0,
-     "answer": 80
+     "answer": 80,
+     "ms": "0.4",
+     "Qs": "64",
+     "Qjs": "64 000",
+     "dTs": "80",
+     "T1s": "0",
+     "ans": "80"
     },
     {
      "st": "A copper block of mass 0.2 kg is given 3.08 kJ of energy. Its specific heat capacity is 385 J/kg °C. By how much does its temperature rise?",
@@ -25198,10 +27430,16 @@
      "Qj": 3080.0,
      "dT": 40.0,
      "T1": 0,
-     "answer": 40
+     "answer": 40,
+     "ms": "0.2",
+     "Qs": "3.08",
+     "Qjs": "3080",
+     "dTs": "40",
+     "T1s": "0",
+     "ans": "40"
     }
    ],
-   "feedback": "Change the energy to J first (kJ × 1000). Then put the numbers into ΔQ = m × c × ΔT and divide the energy by m × c to find ΔT.",
+   "feedback": "Change the energy to J first (kJ × 1000).\nΔQ = {Qs} × 1000\nΔQ = {Qjs} J\nΔQ = m × c × ΔT\n{Qjs} = {ms} × {c} × ΔT\nΔT = {Qjs} ÷ ({ms} × {c})\nΔT = {ans} °C",
    "key_terms": [
     "specific heat capacity",
     "temperature change",
@@ -25242,7 +27480,13 @@
      "Qj": 63000,
      "dT": 30.0,
      "T1": 15,
-     "answer": 45
+     "answer": 45,
+     "ms": "0.5",
+     "Qs": "63",
+     "Qjs": "63 000",
+     "dTs": "30",
+     "T1s": "15",
+     "ans": "45"
     },
     {
      "st": "A beaker holds 0.2 kg of water at 22 °C. The water is given 42 kJ of energy. The water's specific heat capacity is 4200 J/kg °C. What is its final temperature?",
@@ -25252,7 +27496,13 @@
      "Qj": 42000,
      "dT": 50.0,
      "T1": 22,
-     "answer": 72
+     "answer": 72,
+     "ms": "0.2",
+     "Qs": "42",
+     "Qjs": "42 000",
+     "dTs": "50",
+     "T1s": "22",
+     "ans": "72"
     },
     {
      "st": "An aluminium block of mass 0.4 kg, at 20 °C, is given 18 kJ of energy. Its specific heat capacity is 900 J/kg °C. What is its final temperature?",
@@ -25262,7 +27512,13 @@
      "Qj": 18000,
      "dT": 50.0,
      "T1": 20,
-     "answer": 70
+     "answer": 70,
+     "ms": "0.4",
+     "Qs": "18",
+     "Qjs": "18 000",
+     "dTs": "50",
+     "T1s": "20",
+     "ans": "70"
     },
     {
      "st": "An iron block of mass 0.25 kg, at 18 °C, is given 4.5 kJ of energy. Its specific heat capacity is 450 J/kg °C. What is its final temperature?",
@@ -25272,7 +27528,13 @@
      "Qj": 4500.0,
      "dT": 40.0,
      "T1": 18,
-     "answer": 58
+     "answer": 58,
+     "ms": "0.25",
+     "Qs": "4.5",
+     "Qjs": "4500",
+     "dTs": "40",
+     "T1s": "18",
+     "ans": "58"
     },
     {
      "st": "A beaker holds 0.3 kg of cooking oil at 25 °C. The oil is given 48 kJ of energy. The cooking oil's specific heat capacity is 2000 J/kg °C. What is its final temperature?",
@@ -25282,7 +27544,13 @@
      "Qj": 48000,
      "dT": 80.0,
      "T1": 25,
-     "answer": 105
+     "answer": 105,
+     "ms": "0.3",
+     "Qs": "48",
+     "Qjs": "48 000",
+     "dTs": "80",
+     "T1s": "25",
+     "ans": "105"
     },
     {
      "st": "A brass block of mass 0.5 kg, at 16 °C, is given 9.5 kJ of energy. Its specific heat capacity is 380 J/kg °C. What is its final temperature?",
@@ -25292,10 +27560,16 @@
      "Qj": 9500.0,
      "dT": 50.0,
      "T1": 16,
-     "answer": 66
+     "answer": 66,
+     "ms": "0.5",
+     "Qs": "9.5",
+     "Qjs": "9500",
+     "dTs": "50",
+     "T1s": "16",
+     "ans": "66"
     }
    ],
-   "feedback": "Change the energy to J (kJ × 1000), put the numbers into ΔQ = m × c × ΔT, then divide the energy by m × c to find ΔT. That is the rise: add it to the starting temperature to get the final temperature.",
+   "feedback": "Change the energy to J (kJ × 1000). ΔT is the rise: add it to the starting temperature to get the final temperature.\nΔQ = {Qs} × 1000\nΔQ = {Qjs} J\nΔQ = m × c × ΔT\n{Qjs} = {ms} × {c} × ΔT\nΔT = {Qjs} ÷ ({ms} × {c})\nΔT = {dTs} °C\nFinal temperature = {T1s} + {dTs}\nFinal temperature = {ans} °C",
    "key_terms": [
     "specific heat capacity",
     "temperature change",
@@ -25339,7 +27613,14 @@
      "T1": 0,
      "T2": 20,
      "mg": 2,
-     "answer": 900
+     "answer": 900,
+     "Qs": "36 000",
+     "ms": "2",
+     "dTs": "20",
+     "ans": "900",
+     "cl": "m",
+     "cf": " ÷ 1000",
+     "ct": "2 kg"
     },
     {
      "desc": "A metal block of mass 0.5 kg is given 9000 J of energy. Its temperature rises by 40 °C.",
@@ -25351,7 +27632,14 @@
      "T1": 0,
      "T2": 40,
      "mg": 0.5,
-     "answer": 450
+     "answer": 450,
+     "Qs": "9000",
+     "ms": "0.5",
+     "dTs": "40",
+     "ans": "450",
+     "cl": "m",
+     "cf": " ÷ 1000",
+     "ct": "0.5 kg"
     },
     {
      "desc": "A liquid of mass 1.2 kg is given 30 240 J of energy. Its temperature rises by 6 °C.",
@@ -25363,7 +27651,14 @@
      "T1": 0,
      "T2": 6,
      "mg": 1.2,
-     "answer": 4200
+     "answer": 4200,
+     "Qs": "30 240",
+     "ms": "1.2",
+     "dTs": "6",
+     "ans": "4200",
+     "cl": "m",
+     "cf": " ÷ 1000",
+     "ct": "1.2 kg"
     },
     {
      "desc": "A block of mass 4 kg is given 67 200 J of energy. Its temperature rises by 20 °C.",
@@ -25375,7 +27670,14 @@
      "T1": 0,
      "T2": 20,
      "mg": 4,
-     "answer": 840
+     "answer": 840,
+     "Qs": "67 200",
+     "ms": "4",
+     "dTs": "20",
+     "ans": "840",
+     "cl": "m",
+     "cf": " ÷ 1000",
+     "ct": "4 kg"
     },
     {
      "desc": "A metal block of mass 0.25 kg is given 2500 J of energy. Its temperature rises by 25 °C.",
@@ -25387,7 +27689,14 @@
      "T1": 0,
      "T2": 25,
      "mg": 0.25,
-     "answer": 400
+     "answer": 400,
+     "Qs": "2500",
+     "ms": "0.25",
+     "dTs": "25",
+     "ans": "400",
+     "cl": "m",
+     "cf": " ÷ 1000",
+     "ct": "0.25 kg"
     },
     {
      "desc": "A liquid of mass 0.6 kg is given 25 200 J of energy. Its temperature rises by 20 °C.",
@@ -25399,10 +27708,17 @@
      "T1": 0,
      "T2": 20,
      "mg": 0.6,
-     "answer": 2100
+     "answer": 2100,
+     "Qs": "25 200",
+     "ms": "0.6",
+     "dTs": "20",
+     "ans": "2100",
+     "cl": "m",
+     "cf": " ÷ 1000",
+     "ct": "0.6 kg"
     }
    ],
-   "feedback": "Put the numbers into ΔQ = m × c × ΔT, then rearrange: divide the energy by m × ΔT to find c.",
+   "feedback": "ΔQ = m × c × ΔT\n{Qs} = {ms} × c × {dTs}\nc = {Qs} ÷ ({ms} × {dTs})\nc = {ans} J/kg °C",
    "key_terms": [
     "specific heat capacity",
     "rearranging"
@@ -25444,7 +27760,14 @@
      "T1": 0,
      "T2": 40,
      "mg": 800,
-     "answer": 450
+     "answer": 450,
+     "Qs": "14 400",
+     "ms": "0.8",
+     "dTs": "40",
+     "ans": "450",
+     "cl": "m",
+     "cf": "800 ÷ 1000",
+     "ct": "0.8 kg"
     },
     {
      "desc": "A liquid of mass 250 g is given 42 000 J of energy. Its temperature rises by 40 °C.",
@@ -25456,7 +27779,14 @@
      "T1": 0,
      "T2": 40,
      "mg": 250,
-     "answer": 4200
+     "answer": 4200,
+     "Qs": "42 000",
+     "ms": "0.25",
+     "dTs": "40",
+     "ans": "4200",
+     "cl": "m",
+     "cf": "250 ÷ 1000",
+     "ct": "0.25 kg"
     },
     {
      "desc": "A metal block of mass 200 g is given 2400 J of energy. Its temperature rises by 30 °C.",
@@ -25468,7 +27798,14 @@
      "T1": 0,
      "T2": 30,
      "mg": 200,
-     "answer": 400
+     "answer": 400,
+     "Qs": "2400",
+     "ms": "0.2",
+     "dTs": "30",
+     "ans": "400",
+     "cl": "m",
+     "cf": "200 ÷ 1000",
+     "ct": "0.2 kg"
     },
     {
      "desc": "A block of mass 1.5 kg is given 54 kJ of energy. Its temperature rises by 40 °C.",
@@ -25480,7 +27817,14 @@
      "T1": 0,
      "T2": 40,
      "mg": 1.5,
-     "answer": 900
+     "answer": 900,
+     "Qs": "54 000",
+     "ms": "1.5",
+     "dTs": "40",
+     "ans": "900",
+     "cl": "ΔQ",
+     "cf": "54 × 1000",
+     "ct": "54 000 J"
     },
     {
      "desc": "A liquid of mass 0.6 kg is given 25.2 kJ of energy. Its temperature rises by 20 °C.",
@@ -25492,7 +27836,14 @@
      "T1": 0,
      "T2": 20,
      "mg": 0.6,
-     "answer": 2100
+     "answer": 2100,
+     "Qs": "25 200",
+     "ms": "0.6",
+     "dTs": "20",
+     "ans": "2100",
+     "cl": "ΔQ",
+     "cf": "25.2 × 1000",
+     "ct": "25 200 J"
     },
     {
      "desc": "A block of mass 0.5 kg is given 19.5 kJ of energy. Its temperature rises by 30 °C.",
@@ -25504,10 +27855,17 @@
      "T1": 0,
      "T2": 30,
      "mg": 0.5,
-     "answer": 1300
+     "answer": 1300,
+     "Qs": "19 500",
+     "ms": "0.5",
+     "dTs": "30",
+     "ans": "1300",
+     "cl": "ΔQ",
+     "cf": "19.5 × 1000",
+     "ct": "19 500 J"
     }
    ],
-   "feedback": "Change the energy to J (kJ × 1000) and the mass to kg (g ÷ 1000) first. Then put the numbers into ΔQ = m × c × ΔT and divide the energy by m × ΔT to find c.",
+   "feedback": "Change kJ to J (× 1000), or g to kg (÷ 1000), first.\n{cl} = {cf}\n{cl} = {ct}\nΔQ = m × c × ΔT\n{Qs} = {ms} × c × {dTs}\nc = {Qs} ÷ ({ms} × {dTs})\nc = {ans} J/kg °C",
    "key_terms": [
     "specific heat capacity",
     "rearranging"
@@ -25549,7 +27907,14 @@
      "T1": 18,
      "T2": 48,
      "mg": 1,
-     "answer": 900
+     "answer": 900,
+     "Qs": "27 000",
+     "ms": "1",
+     "dTs": "30",
+     "Pw": "50",
+     "tm": "9",
+     "tsec": "540",
+     "ans": "900"
     },
     {
      "desc": "A beaker holds 0.5 kg of water. A 100 W heater heats it for 7 minutes. Its temperature rises from 15 °C to 35 °C.",
@@ -25561,7 +27926,14 @@
      "T1": 15,
      "T2": 35,
      "mg": 0.5,
-     "answer": 4200
+     "answer": 4200,
+     "Qs": "42 000",
+     "ms": "0.5",
+     "dTs": "20",
+     "Pw": "100",
+     "tm": "7",
+     "tsec": "420",
+     "ans": "4200"
     },
     {
      "desc": "An iron block of mass 1 kg is heated by a 36 W heater for 5 minutes. Its temperature rises from 21 °C to 45 °C.",
@@ -25573,7 +27945,14 @@
      "T1": 21,
      "T2": 45,
      "mg": 1,
-     "answer": 450
+     "answer": 450,
+     "Qs": "10 800",
+     "ms": "1",
+     "dTs": "24",
+     "Pw": "36",
+     "tm": "5",
+     "tsec": "300",
+     "ans": "450"
     },
     {
      "desc": "A metal block of mass 2 kg is heated by a 40 W heater for 5 minutes. Its temperature rises from 19 °C to 34 °C.",
@@ -25585,7 +27964,14 @@
      "T1": 19,
      "T2": 34,
      "mg": 2,
-     "answer": 400
+     "answer": 400,
+     "Qs": "12 000",
+     "ms": "2",
+     "dTs": "15",
+     "Pw": "40",
+     "tm": "5",
+     "tsec": "300",
+     "ans": "400"
     },
     {
      "desc": "A beaker holds 0.8 kg of cooking oil. An 80 W heater heats it for 10 minutes. Its temperature rises from 20 °C to 50 °C.",
@@ -25597,7 +27983,14 @@
      "T1": 20,
      "T2": 50,
      "mg": 0.8,
-     "answer": 2000
+     "answer": 2000,
+     "Qs": "48 000",
+     "ms": "0.8",
+     "dTs": "30",
+     "Pw": "80",
+     "tm": "10",
+     "tsec": "600",
+     "ans": "2000"
     },
     {
      "desc": "A brick of mass 1.2 kg is heated by a 60 W heater for 7 minutes. Its temperature rises from 17 °C to 42 °C.",
@@ -25609,10 +28002,17 @@
      "T1": 17,
      "T2": 42,
      "mg": 1.2,
-     "answer": 840
+     "answer": 840,
+     "Qs": "25 200",
+     "ms": "1.2",
+     "dTs": "25",
+     "Pw": "60",
+     "tm": "7",
+     "tsec": "420",
+     "ans": "840"
     }
    ],
-   "feedback": "Energy supplied: P = W ÷ t with the time in seconds (minutes × 60), so multiply the power by the time.\nTemperature rise = final − start\nThen put the numbers into ΔQ = m × c × ΔT and divide the energy by m × ΔT to find c.",
+   "feedback": "The energy supplied comes from the heater's power and the time, in seconds (minutes × 60).\nt = {tm} × 60\nt = {tsec} s\nP = W ÷ t\n{Pw} = W ÷ {tsec}\nW = {Pw} × {tsec}\nW = {Qs} J\nΔT = {T2} − {T1}\nΔT = {dTs} °C\nΔQ = m × c × ΔT\n{Qs} = {ms} × c × {dTs}\nc = {Qs} ÷ ({ms} × {dTs})\nc = {ans} J/kg °C",
    "key_terms": [
     "specific heat capacity",
     "rearranging"
@@ -25650,45 +28050,57 @@
      "Q": 126000,
      "c": 4200,
      "dT": 15,
-     "answer": 2
+     "answer": 2,
+     "Qn": "126 000",
+     "ans": "2"
     },
     {
      "st": "An aluminium block is given 72 000 J of energy. Its temperature rises by 40 °C. Its specific heat capacity is 900 J/kg °C. What is its mass?",
      "Q": 72000,
      "c": 900,
      "dT": 40,
-     "answer": 2
+     "answer": 2,
+     "Qn": "72 000",
+     "ans": "2"
     },
     {
      "st": "An iron block is given 27 000 J of energy. Its temperature rises by 20 °C. Its specific heat capacity is 450 J/kg °C. What is its mass?",
      "Q": 27000,
      "c": 450,
      "dT": 20,
-     "answer": 3
+     "answer": 3,
+     "Qn": "27 000",
+     "ans": "3"
     },
     {
      "st": "Some cooking oil is given 96 000 J of energy. Its temperature rises by 32 °C. Its specific heat capacity is 2000 J/kg °C. What is its mass?",
      "Q": 96000,
      "c": 2000,
      "dT": 32,
-     "answer": 1.5
+     "answer": 1.5,
+     "Qn": "96 000",
+     "ans": "1.5"
     },
     {
      "st": "A brick is given 50 400 J of energy. Its temperature rises by 30 °C. Its specific heat capacity is 840 J/kg °C. What is its mass?",
      "Q": 50400,
      "c": 840,
      "dT": 30,
-     "answer": 2
+     "answer": 2,
+     "Qn": "50 400",
+     "ans": "2"
     },
     {
      "st": "Water is given 50 400 J of energy. Its temperature rises by 8 °C. Its specific heat capacity is 4200 J/kg °C. What is its mass?",
      "Q": 50400,
      "c": 4200,
      "dT": 8,
-     "answer": 1.5
+     "answer": 1.5,
+     "Qn": "50 400",
+     "ans": "1.5"
     }
    ],
-   "feedback": "Put the numbers into ΔQ = m × c × ΔT, then rearrange: divide the energy by c × ΔT to find m.",
+   "feedback": "ΔQ = m × c × ΔT\n{Qn} = m × {c} × {dT}\nm = {Qn} ÷ ({c} × {dT})\nm = {ans} kg",
    "key_terms": [
     "specific heat capacity",
     "mass",
@@ -25727,7 +28139,11 @@
      "T1": 180,
      "T2": 30,
      "Qj": 135000,
-     "answer": 135
+     "answer": 135,
+     "ms": "2",
+     "dT": "150",
+     "Qs": "135 000",
+     "ans": "135"
     },
     {
      "st": "A mug holds 0.3 kg of tea. The tea cools from 80 °C to 30 °C. Its specific heat capacity is 4200 J/kg °C. How much energy does it transfer to the surroundings?",
@@ -25736,7 +28152,11 @@
      "T1": 80,
      "T2": 30,
      "Qj": 63000.0,
-     "answer": 63
+     "answer": 63,
+     "ms": "0.3",
+     "dT": "50",
+     "Qs": "63 000",
+     "ans": "63"
     },
     {
      "st": "A hot brick of mass 2 kg cools from 90 °C to 40 °C. Its specific heat capacity is 840 J/kg °C. How much energy does it transfer to the surroundings?",
@@ -25745,7 +28165,11 @@
      "T1": 90,
      "T2": 40,
      "Qj": 84000,
-     "answer": 84
+     "answer": 84,
+     "ms": "2",
+     "dT": "50",
+     "Qs": "84 000",
+     "ans": "84"
     },
     {
      "st": "A bath holds 150 kg of water. The water cools from 41 °C to 35 °C. Its specific heat capacity is 4200 J/kg °C. How much energy does it transfer to the surroundings?",
@@ -25754,7 +28178,11 @@
      "T1": 41,
      "T2": 35,
      "Qj": 3780000,
-     "answer": 3780
+     "answer": 3780,
+     "ms": "150",
+     "dT": "6",
+     "Qs": "3 780 000",
+     "ans": "3780"
     },
     {
      "st": "An aluminium tray of mass 0.5 kg cools from 220 °C to 20 °C. Its specific heat capacity is 900 J/kg °C. How much energy does it transfer to the surroundings?",
@@ -25763,7 +28191,11 @@
      "T1": 220,
      "T2": 20,
      "Qj": 90000.0,
-     "answer": 90
+     "answer": 90,
+     "ms": "0.5",
+     "dT": "200",
+     "Qs": "90 000",
+     "ans": "90"
     },
     {
      "st": "A pan holds 1.5 kg of cooking oil. The oil cools from 170 °C to 20 °C. Its specific heat capacity is 2000 J/kg °C. How much energy does it transfer to the surroundings?",
@@ -25772,10 +28204,14 @@
      "T1": 170,
      "T2": 20,
      "Qj": 450000.0,
-     "answer": 450
+     "answer": 450,
+     "ms": "1.5",
+     "dT": "150",
+     "Qs": "450 000",
+     "ans": "450"
     }
    ],
-   "feedback": "ΔQ = m × c × ΔT, where ΔT is the fall in temperature ({T1} − {T2} °C). The answer comes out in J: divide by 1000 for kJ.",
+   "feedback": "ΔT is the fall in temperature. The answer comes out in J: divide by 1000 for kJ.\nΔT = {T1} − {T2}\nΔT = {dT} °C\nΔQ = m × c × ΔT\nΔQ = {ms} × {c} × {dT}\nΔQ = {Qs} J\nΔQ = {ans} kJ",
    "key_terms": [
     "specific heat capacity",
     "change in thermal energy"
@@ -26201,45 +28637,63 @@
      "Q": 13500,
      "m": 1.5,
      "dT": 10,
-     "answer": 900
+     "answer": 900,
+     "Qn": "13 500",
+     "ms": "1.5",
+     "ans": "900"
     },
     {
      "st": "A liquid of mass 0.8 kg is given 33 600 J of energy. Its temperature rises by 20 °C. Calculate its specific heat capacity. Give the unit.",
      "Q": 33600,
      "m": 0.8,
      "dT": 20,
-     "answer": 2100
+     "answer": 2100,
+     "Qn": "33 600",
+     "ms": "0.8",
+     "ans": "2100"
     },
     {
      "st": "A metal cylinder of mass 0.5 kg is given 7800 J of energy. Its temperature rises by 40 °C. Calculate its specific heat capacity. Give the unit.",
      "Q": 7800,
      "m": 0.5,
      "dT": 40,
-     "answer": 390
+     "answer": 390,
+     "Qn": "7800",
+     "ms": "0.5",
+     "ans": "390"
     },
     {
      "st": "A stone of mass 2 kg is given 25 200 J of energy. Its temperature rises by 15 °C. Calculate its specific heat capacity. Give the unit.",
      "Q": 25200,
      "m": 2,
      "dT": 15,
-     "answer": 840
+     "answer": 840,
+     "Qn": "25 200",
+     "ms": "2",
+     "ans": "840"
     },
     {
      "st": "A metal block of mass 0.25 kg is given 4500 J of energy. Its temperature rises by 40 °C. Calculate its specific heat capacity. Give the unit.",
      "Q": 4500,
      "m": 0.25,
      "dT": 40,
-     "answer": 450
+     "answer": 450,
+     "Qn": "4500",
+     "ms": "0.25",
+     "ans": "450"
     },
     {
      "st": "A liquid of mass 0.6 kg is given 48 000 J of energy. Its temperature rises by 40 °C. Calculate its specific heat capacity. Give the unit.",
      "Q": 48000,
      "m": 0.6,
      "dT": 40,
-     "answer": 2000
+     "answer": 2000,
+     "Qn": "48 000",
+     "ms": "0.6",
+     "ans": "2000"
     }
    ],
-   "feedback": "Put the numbers into ΔQ = m × c × ΔT, then rearrange: divide the energy by m × ΔT to find c.\nThe unit follows from the calculation: J ÷ (kg × °C) = J/kg °C.",
+   "feedback": "ΔQ = m × c × ΔT\n{Qn} = {ms} × c × {dT}\nc = {Qn} ÷ ({ms} × {dT})\nc = {ans} J/kg °C\nThe unit follows from the calculation: J ÷ (kg × °C) gives J/kg °C.",
    "key_terms": [
     "specific heat capacity",
     "J/kg °C"
@@ -26748,7 +29202,12 @@
      "T2": 60,
      "t": 600,
      "answer": 900,
-     "tmax": 47.4
+     "tmax": 47.4,
+     "Pw": "30",
+     "tsec": "600",
+     "Qs": "18 000",
+     "dTs": "40",
+     "ans": "900"
     },
     {
      "th": "A beaker of water",
@@ -26759,7 +29218,12 @@
      "T2": 58,
      "t": 600,
      "answer": 4200,
-     "tmax": 221.1
+     "tmax": 221.1,
+     "Pw": "140",
+     "tsec": "600",
+     "Qs": "84 000",
+     "dTs": "40",
+     "ans": "4200"
     },
     {
      "th": "An iron block",
@@ -26770,7 +29234,12 @@
      "T2": 62,
      "t": 600,
      "answer": 450,
-     "tmax": 23.7
+     "tmax": 23.7,
+     "Pw": "60",
+     "tsec": "600",
+     "Qs": "36 000",
+     "dTs": "40",
+     "ans": "450"
     },
     {
      "th": "A brick",
@@ -26781,7 +29250,12 @@
      "T2": 56,
      "t": 600,
      "answer": 840,
-     "tmax": 44.3
+     "tmax": 44.3,
+     "Pw": "28",
+     "tsec": "600",
+     "Qs": "16 800",
+     "dTs": "40",
+     "ans": "840"
     },
     {
      "th": "A beaker of cooking oil",
@@ -26792,7 +29266,12 @@
      "T2": 64,
      "t": 600,
      "answer": 2000,
-     "tmax": 105.3
+     "tmax": 105.3,
+     "Pw": "40",
+     "tsec": "600",
+     "Qs": "24 000",
+     "dTs": "40",
+     "ans": "2000"
     },
     {
      "th": "An aluminium block",
@@ -26803,10 +29282,15 @@
      "T2": 58,
      "t": 600,
      "answer": 900,
-     "tmax": 47.4
+     "tmax": 47.4,
+     "Pw": "120",
+     "tsec": "600",
+     "Qs": "72 000",
+     "dTs": "40",
+     "ans": "900"
     }
    ],
-   "feedback": "Energy supplied: {P} W for {t} s gives {P} × {t} J.\nTemperature rise from the graph: {T2} − {T1} °C.\nPut these and the mass into ΔQ = m × c × ΔT, then divide the energy by m × ΔT to find c.",
+   "feedback": "Find the energy supplied from the power and the time, and the temperature rise from the graph.\nP = W ÷ t\n{Pw} = W ÷ {tsec}\nW = {Pw} × {tsec}\nW = {Qs} J\nΔT = {T2} − {T1}\nΔT = {dTs} °C\nΔQ = m × c × ΔT\n{Qs} = {m} × c × {dTs}\nc = {Qs} ÷ ({m} × {dTs})\nc = {ans} J/kg °C",
    "key_terms": [
     "specific heat capacity",
     "practical",

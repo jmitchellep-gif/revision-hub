@@ -9,6 +9,46 @@ def r9(x):
     return round(x, 9)
 
 
+import math as _wm
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def wn(x, p=3):
+    """A number for worked working, shown the way the page shows answers: 3 significant figures,
+    standard form for very big or very small numbers, a space in numbers of 10 000 and over."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wm.floor(_wm.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else "%g" % float("%.*g" % (p, x))
+    if "." not in s and len(s.lstrip("-")) > 4:
+        s = s[:-3] + " " + s[-3:]
+    return s.replace("-", "−")
+
+
+def wb(x):
+    """wn(x), in brackets when it is in standard form, so 1 ÷ (1.25 × 10⁶) reads one way only."""
+    s = wn(x)
+    return "(" + s + ")" if "×" in s else s
+
+
+def work(item_id, fb, fields=None):
+    """Worked working in a numeric item's feedback. fb: one text, or {"a": .., "b": .., "c": ..} after split().
+    fields(v) returns the extra variant fields the working uses (converted units, steps); xA is the answer as shown."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.pop("_", None)   # "_": a check run inside fields(), not data
+            v["xA"] = wn(v["answer"])
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+
+
 # =====================================================================
 # S24 Doppler, reflection and refraction
 # =====================================================================
@@ -212,6 +252,8 @@ numeric("S24-15", "P3.8", 2, "A {thing} gives out sound of frequency {f} Hz. It 
         "Hz", v,
         "Use v = f × λ with the wavelength that reaches you: substitute, then divide the wave speed by the wavelength. The wave speed is still 340 m/s: the movement changes only the wavelength, and so the frequency. Towards you gives more than the frequency given out; away gives less.",
         ["Doppler effect", "frequency", "wavelength"], wrong_from=["340*lam", "lam/340", "f", "f*lam", "340/f"])
+work("S24-15", "Use v = f × λ with the wavelength that reaches you. The wave speed is still 340 m/s: the movement changes only the wavelength, and so the frequency.\n"
+     "v = f × λ\n340 = f × {lam}\nf = 340 ÷ {lam}\nf = {xA} Hz\nTowards you gives more than the frequency given out; away gives less.")
 
 spot("S24-16", "P3.8", 2, "A car sounding its horn drives away from you. A student explains what you hear.",
      ["The car moves away from me, so the wavefronts reaching me are squashed closer together.",
@@ -417,6 +459,9 @@ numeric("S25-02", "P3.10", 2, "In a vacuum, the wavelength of {a} of frequency {
         "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave: f × λ gives 3.0 × 10⁸ m/s. Then for the second wave, substitute v and f into v = f × λ and divide v by f.",
         ["electromagnetic spectrum", "speed", "wavelength"], wrong_from=["L1", "L1*F2/F1", "F2/(F1*L1)", "F1*L1*F2"],
         not_with=["S25-01", "S25-03", "S25-04", "S25-05", "S25-10", "S25-14"])
+
+work("S25-02", "All electromagnetic waves travel at the same speed in a vacuum. Find it from the first wave.\n"
+     "v = f × λ\nv = {fs1} × {ls1}\nv = 3.0 × 10⁸ m/s\nThen use the same speed for the second wave.\nv = f × λ\n3.0 × 10⁸ = {fs2} × λ\nλ = 3.0 × 10⁸ ÷ ({fs2})\nλ = {xA} m")
 
 twotier("S25-03", "P3.10", 2, "Gamma rays have a much higher frequency than radio waves.",
         "How does the speed of gamma rays in a vacuum compare with the speed of radio waves?",

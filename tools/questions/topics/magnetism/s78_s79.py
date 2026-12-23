@@ -30,6 +30,34 @@ def _sp(n):
     return whole + ("." + dec if dec else "")
 
 
+def g(x, n=3):
+    """A number as text for worked working: n significant figures, no float noise or trailing zeros, 10 000 and up in groups of three."""
+    import math
+    x = float(x)
+    if x == 0:
+        return "0"
+    d = n - 1 - math.floor(math.log10(abs(x)))
+    y = round(x, d)
+    s = "%.*f" % (max(d, 0), y)
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    i, _, f = s.partition(".")
+    if len(i.lstrip("-")) > 4:
+        i = "{:,}".format(int(i)).replace(",", " ")
+    return (i + ("." + f if f else "")).replace("-", "−")
+
+
+def _kv(*pairs):
+    """'Use volts: 11 kV is 11 000 V.' for each voltage the stem gives in kV (pairs of value in V, value as shown)."""
+    ks = ["%s kV is %s V" % (_sp(shown), _sp(volts)) for volts, shown in pairs if volts != shown]
+    return "Use volts: " + " and ".join(ks) + "." if ks else ""
+
+
+def _fields(it, f):
+    for v in it["variants"]:
+        v.update(f(v))
+
+
 def _split_by(item_id, notes, levels):
     """Split on the _b band index stored in each variant, then drop _b."""
     split(item_id, lambda v: v["_b"], notes=notes, levels=levels)
@@ -338,7 +366,7 @@ typed("S78-17", "P6.10", 1, "Name the rule used to find {s}.", "A short phrase",
       reject_words=["left", "fleming", "flemings", "not"],
       variants=[{"s": "the direction of the magnetic field around a straight wire carrying a current"},
                 {"s": "which way the circular field lines go round a wire that carries a current"}],
-      not_with=["S78-12", "S78-64"])
+      not_with=["S78-12", "S78-64"], model="right-hand grip rule")
 
 mcq("S78-19", "P6.10", 2, "A long solenoid carries a current. Where is its magnetic field strongest?",
     [o("Inside the solenoid", True),
@@ -480,7 +508,7 @@ typed("S78-26", "P6.11", 1,
                  ["no", "electric", "charge"], ["doesnt", "charge"], ["dont", "charge"], ["without", "charge"]],
       reject_words=["positive", "negative", "heavy", "heavier", "mass", "parallel", "fast", "slow"],
       variants=[{"A": "A", "p": "proton"}, {"A": "An", "p": "electron"}, {"A": "An", "p": "alpha particle"}],
-      not_with=["S78-20"])
+      not_with=["S78-20"], model="It has no charge")
 
 spot("S78-27", "P6.11", 3, "A student describes what happens to a proton that enters a uniform magnetic field at right angles.",
      ["The proton is charged and moving, so the field exerts a force on it.",
@@ -804,7 +832,7 @@ typed("S79-12", "P6.18", 2,
                  ["appliances", "rated"], ["appliances", "damage"], ["appliances", "damaged"], ["appliances", "break"], ["appliances", "blow"],
                  ["appliances", "too", "high"], ["appliances", "match"], ["appliances", "cant"], ["appliances", "such", "high"]],
       reject_words=["increase", "increases", "loss", "losses", "lost", "waste", "wasted", "efficient", "efficiency", "current", "cheaper", "resistance", "dc"],
-      not_with=["S79-14", "S79-15"])
+      not_with=["S79-14", "S79-15"], model="To make it safer")
 
 v = []
 for b, Pg, pu, Vg, vu in [(0, 600000, "W", 20000, "V"), (0, 1000000, "W", 25000, "V"), (0, 6600000, "W", 132000, "V"),
@@ -823,7 +851,12 @@ numeric("S79-13", "P6.18", 2,
         ["transmission", "current", "power"],
         wrong_from=["P*V", "V/P", "Pg/Vg", "Pg/V", "P/Vg", "P/V/1000", "P/V*1000"], not_with=["S79-14"])
 _split_by("S79-13", notes=("watts and volts", "MW or kV to convert", "MW and kV to convert"), levels=(1, 2, 3))
-_item("S79-13a").update(feedback="P = I × V: substitute, then divide the power by the voltage. The higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables.")
+_W13 = "P = I × V\n{Pd} = I × {Vd}\nI = {Pd} ÷ {Vd}\nI = {ans} A\nThe higher the voltage, the smaller the current for the same power, so less energy is wasted heating the cables."
+for _id in ("S79-13a", "S79-13b", "S79-13c"):
+    _item(_id).update(feedback=("" if _id == "S79-13a" else "{conv}\n") + _W13)
+    _fields(_item(_id), lambda v: {"Pd": _sp(v["P"]), "Vd": _sp(v["V"]), "ans": g(v["answer"]),
+                                   "conv": "Use watts and volts: " + " and ".join(
+                                       ["%s is %s W" % (v["Ps"], _sp(v["P"]))] * (v["P"] != v["Pg"]) + ["%s is %s V" % (v["Vs"], _sp(v["V"]))] * (v["V"] != v["Vg"])) + "."})
 
 multi("S79-14", "P6.18", 2, "Why are transformers used in the National Grid? Choose all that apply.",
       [o("Step-up transformers make the current in the cables smaller.", True),
@@ -871,7 +904,7 @@ typed("S79-24", "P6.18", 1, "{s} What type of transformer is it?", "Two words",
       accept_if=[["step", "up"], ["stepup"]], reject_words=["down", "not", "stepdown"],
       variants=[{"s": "A transformer has more turns on its secondary coil than on its primary coil."},
                 {"s": "A transformer has an output voltage greater than its input voltage."}],
-      not_with=["S79-06", "S79-10", "S79-11", "S79-14", "S79-15"])
+      not_with=["S79-06", "S79-10", "S79-11", "S79-14", "S79-15"], model="step-up transformer")
 
 # =====================================================================
 # P6.19 input voltage ÷ output voltage = primary turns ÷ secondary turns
@@ -901,9 +934,12 @@ numeric("S79-20", "P6.19", 2, "{txt}", "V", v,
         ["turns", "primary coil", "secondary coil", "rearranging"],
         wrong_from=["Vk*Nk/Nu", "Vkg*Nu/Nk", "Nu*Nk/Vk", "Vk*Nu*Nk", "Vk*Nu/Nk/1000", "Nk/Nu/Vk", "Vkg*Nk/Nu"])
 _split_by("S79-20", notes=("find the output voltage", "find the input voltage", "kV to convert"), levels=(1, 2, 3))
-_item("S79-20a").update(feedback="Input voltage ÷ output voltage = primary turns ÷ secondary turns:\nVp ÷ Vs = Np ÷ Ns\nPut in the three values you know, then rearrange to find Vs.")
-_item("S79-20b").update(feedback="Input voltage ÷ output voltage = primary turns ÷ secondary turns:\nVp ÷ Vs = Np ÷ Ns\nPut in the three values you know, then rearrange to find Vp.")
-_item("S79-20c").update(feedback="Change kV to V first (× 1000). Then put the values into Vp ÷ Vs = Np ÷ Ns and rearrange to find Vs. Check the size: fewer secondary turns must give a smaller voltage.")
+_f20 = lambda v: {"Vd": _sp(v["Vk"]), "Nkd": _sp(v["Nk"]), "Nud": _sp(v["Nu"]), "ans": g(v["answer"], 6), "conv": _kv((v["Vk"], v["Vkg"]))}
+_item("S79-20a").update(feedback="Vp ÷ Vs = Np ÷ Ns\n{Vd} ÷ Vs = {Nkd} ÷ {Nud}\nVs = {Vd} × {Nud} ÷ {Nkd}\nVs = {ans} V")
+_item("S79-20b").update(feedback="Vp ÷ Vs = Np ÷ Ns\nVp ÷ {Vd} = {Nud} ÷ {Nkd}\nVp = {Vd} × {Nud} ÷ {Nkd}\nVp = {ans} V")
+_item("S79-20c").update(feedback="{conv}\nVp ÷ Vs = Np ÷ Ns\n{Vd} ÷ Vs = {Nkd} ÷ {Nud}\nVs = {Vd} × {Nud} ÷ {Nkd}\nVs = {ans} V\nCheck: the coil with more turns has the higher voltage.")
+for _id in ("S79-20a", "S79-20b", "S79-20c"):
+    _fields(_item(_id), _f20)
 
 # ---- S79-21 find a number of turns: Ns (easier), Np (medium), kV with V to convert (harder) ----
 v = []
@@ -931,9 +967,22 @@ numeric("S79-21", "P6.19", 2, "{txt}", "turns", v,
         ["turns", "primary coil", "secondary coil", "rearranging"],
         wrong_from=["Nk*Vk/Vu", "Nk*Vug/Vkg", "Nk*Vkg/Vug", "Vk*Vu/Nk", "Nk*Vu*Vk", "Vu/Vk/Nk"])
 _split_by("S79-21", notes=("find the secondary turns", "find the primary turns", "kV and V to convert"), levels=(2, 2, 3))
-_item("S79-21a").update(level=1, feedback="Input voltage ÷ output voltage = primary turns ÷ secondary turns:\nVp ÷ Vs = Np ÷ Ns\nPut in the three values you know, then rearrange to find Ns.")
-_item("S79-21b").update(feedback="Input voltage ÷ output voltage = primary turns ÷ secondary turns:\nVp ÷ Vs = Np ÷ Ns\nPut in the three values you know, then rearrange to find Np.")
-_item("S79-21c").update(feedback="Put both voltages in the same unit first (multiply kV by 1000 to get V). Then put the values into Vp ÷ Vs = Np ÷ Ns and rearrange to find the turns you need. Check: the coil with more turns has the higher voltage.")
+def _f21(v):
+    """Np or Ns is the unknown: the stem's txt says which coil's turns are given."""
+    find_s = "on its primary coil." in v["txt"].split(". ")[0] + "."
+    vp, vs = (v["Vk"], v["Vu"]) if find_s else (v["Vu"], v["Vk"])
+    nk, x = _sp(v["Nk"]), ("Ns" if find_s else "Np")
+    return {"X": x, "Vpd": _sp(vp), "Vsd": _sp(vs), "Npd": "Np" if not find_s else nk, "Nsd": "Ns" if find_s else nk,
+            "Nkd": nk, "Vud": _sp(v["Vu"]), "Vkd": _sp(v["Vk"]), "ans": g(v["answer"], 6),
+            "conv": _kv((v["Vk"], v["Vkg"]), (v["Vu"], v["Vug"]))}
+
+
+_W21 = "Vp ÷ Vs = Np ÷ Ns\n{Vpd} ÷ {Vsd} = {Npd} ÷ {Nsd}\n{X} = {Nkd} × {Vud} ÷ {Vkd}\n{X} = {ans} turns"
+_item("S79-21a").update(level=1, feedback=_W21)
+_item("S79-21b").update(feedback=_W21)
+_item("S79-21c").update(feedback="{conv}\n" + _W21 + "\nCheck: the coil with more turns has the higher voltage.")
+for _id in ("S79-21a", "S79-21b", "S79-21c"):
+    _fields(_item(_id), _f21)
 
 mcq("S79-23", "P6.19", 2, "A transformer steps 200 V down to 50 V. Its primary coil has 800 turns. A student works out the number of turns on the secondary coil. She writes Vp ÷ Vs = Np ÷ Ns, then 200 ÷ 50 = 800 ÷ Ns. What should the next line be?",
     [o("Ns = 800 × 50 ÷ 200", True),
@@ -945,11 +994,11 @@ mcq("S79-23", "P6.19", 2, "A transformer steps 200 V down to 50 V. Its primary c
 
 v = []
 for Vp, ye in [(12, 60), (12, 40), (24, 60), (20, 50), (9, 30), (16, 40)]:
-    v.append({"Vp": Vp, "ye": ye, "answer": _r(Vp * 500 / ye)})
+    v.append({"Vp": Vp, "ye": ye, "answer": _r(Vp * 500 / ye), "ans": g(Vp * 500 / ye)})
 numeric("S79-26", "P6.19", 3,
         "A student keeps the primary coil and the input voltage of {Vp} V the same. She changes the number of turns on the secondary coil and measures the output voltage. "
         "The graph shows her results. Use the graph to find the number of turns on the primary coil.", "turns", v,
-        "Read any point on the line, e.g. the end: 500 turns gives the output voltage shown. Then put the values into Vp ÷ Vs = Np ÷ Ns, using the input voltage given, and rearrange to find Np.",
+        "Read a point on the line, such as the end: 500 turns on the secondary coil gives {ye} V.\nVp ÷ Vs = Np ÷ Ns\n{Vp} ÷ {ye} = Np ÷ 500\nNp = 500 × {Vp} ÷ {ye}\nNp = {ans} turns",
         ["turns", "primary coil", "graph"], wrong_from=["Vp*ye/500", "ye*500/Vp", "500/ye", "ye/Vp", "500"],
         graph=dict(kind="line", xlabel="number of turns on secondary coil", ylabel="output voltage in V", xmax=500, ymax=60, xstep=100, ystep=10,
                    lines=[dict(pts=[[0, 0], [500, "{ye}"]])]), tol=dict(abs=20))
@@ -992,17 +1041,28 @@ numeric("S79-30", "P6.20", 2, "{txt}", "A", v,
         ["input power", "output power", "current", "rearranging"],
         wrong_from=["Vu*Ik/Vk", "Vkg*Ik/Vug", "Vk*Vu/Ik", "Vk*Ik*Vu", "Ik", "Vk/Ik/Vu", "Vug*Ik/Vkg"])
 _split_by("S79-30", notes=("find the output current", "find the input current", "kV to convert"), levels=(1, 2, 3))
-_item("S79-30a").update(feedback="Input power = output power.\nVp × Ip = Vs × Is\nPut in the three values you know, then divide both sides by Vs to find Is.")
-_item("S79-30b").update(feedback="Input power = output power.\nVp × Ip = Vs × Is\nPut in the three values you know, then divide both sides by Vp to find Ip.")
-_item("S79-30c").update(feedback="Change kV to V first (× 1000). Then put the values into Vp × Ip = Vs × Is and divide both sides by Vs to find Is. Check: stepping the voltage down makes the current bigger.")
+def _f30(v):
+    find_s = v["txt"].endswith("output current.")
+    vp, vs = (v["Vk"], v["Vu"]) if find_s else (v["Vu"], v["Vk"])
+    ik, x = _sp(v["Ik"]), ("Is" if find_s else "Ip")
+    return {"X": x, "Vpd": _sp(vp), "Vsd": _sp(vs), "Ipd": ik if find_s else "Ip", "Isd": "Is" if find_s else ik,
+            "x1": _sp(v["Vk"]), "x2": ik, "x3": _sp(v["Vu"]), "ans": g(v["answer"]), "conv": _kv((v["Vk"], v["Vkg"]), (v["Vu"], v["Vug"]))}
+
+
+_W30 = "Input power = output power.\nVp × Ip = Vs × Is\n{Vpd} × {Ipd} = {Vsd} × {Isd}\n{X} = {x1} × {x2} ÷ {x3}\n{X} = {ans} A"
+_item("S79-30a").update(feedback=_W30)
+_item("S79-30b").update(feedback=_W30)
+_item("S79-30c").update(feedback="{conv}\n" + _W30 + "\nCheck: stepping the voltage down makes the current bigger.")
+for _id in ("S79-30a", "S79-30b", "S79-30c"):
+    _fields(_item(_id), _f30)
 
 v = []
 for Vp, Ip, Is in [(230, "0.20", "4.0"), (240, "0.15", "3.0"), (12, "4.0", "0.40"), (230, "0.50", "25"), (120, "2.5", "50"), (6, "10", "0.25")]:
     ip, is_ = float(Ip), float(Is)
-    v.append({"Vp": Vp, "Ip": Ip, "Is": Is, "ip": ip, "is_": is_, "answer": _r(Vp * ip / is_)})
+    v.append({"Vp": Vp, "Ip": Ip, "Is": Is, "ip": ip, "is_": is_, "answer": _r(Vp * ip / is_), "x1": Vp, "x2": Ip, "x3": Is, "ans": g(Vp * ip / is_)})
 numeric("S79-31", "P6.20", 2,
         "A 100% efficient transformer has an input voltage of {Vp} V and an input current of {Ip} A. The output current is {Is} A. Calculate the output voltage.", "V", v,
-        "Input power = output power.\nVp × Ip = Vs × Is\nPut in the three values you know, then divide both sides by Is to find Vs. The turns aren't given, so use the power equation.",
+        "The turns aren't given, so use the power equation: input power = output power.\nVp × Ip = Vs × Is\n{Vp} × {Ip} = Vs × {Is}\nVs = {x1} × {x2} ÷ {x3}\nVs = {ans} V",
         ["input power", "output power", "rearranging"], wrong_from=["Vp*is_/ip", "ip*is_/Vp", "Vp*ip*is_", "Vp*ip", "Vp/ip/is_"])
 
 v = []
@@ -1010,11 +1070,12 @@ for Np, Ns, Vp, Ip in [(1000, 50, 230, "0.40"), (600, 30, 240, "0.25"), (200, 10
                        (500, 2000, 6, "8.0"), (1200, 90, 240, "0.30")]:
     ip = float(Ip)
     Vs = Vp * Ns / Np
-    v.append({"Np": _sp(Np), "Ns": _sp(Ns), "np_": Np, "ns_": Ns, "Vp": Vp, "Ip": Ip, "ip": ip, "Vs": _r(Vs), "answer": _r(Vp * ip / Vs)})
+    v.append({"Np": _sp(Np), "Ns": _sp(Ns), "np_": Np, "ns_": Ns, "Vp": Vp, "Ip": Ip, "ip": ip, "Vs": _r(Vs), "answer": _r(Vp * ip / Vs),
+              "x1": Vp, "x2": _sp(Ns), "x3": _sp(Np), "Vsd": g(Vs), "ans": g(Vp * ip / Vs)})
 numeric("S79-33", "P6.20", 3,
         "A 100% efficient transformer has {Np} turns on its primary coil and {Ns} turns on its secondary coil. The input voltage is {Vp} V and the input current is {Ip} A. "
         "Calculate the output current.", "A", v,
-        "Two steps. First use Vp ÷ Vs = Np ÷ Ns to find the output voltage, Vs.\nThen input power equals output power: put the values into Vp × Ip = Vs × Is and divide both sides by Vs to find Is. (The current changes by the turns ratio, the other way round from the voltage.)",
+        "Two steps. First find the output voltage.\nVp ÷ Vs = Np ÷ Ns\n{x1} ÷ Vs = {Np} ÷ {Ns}\nVs = {x1} × {x2} ÷ {x3}\nVs = {Vsd} V\nThen input power = output power.\nVp × Ip = Vs × Is\n{Vp} × {Ip} = {Vsd} × Is\nIs = {x1} × {Ip} ÷ {Vsd}\nIs = {ans} A\nThe current changes by the turns ratio, the other way round from the voltage.",
         ["turns", "input power", "output power", "current"],
         wrong_from=["ip*ns_/np_", "ip", "Vp*ip", "Vs*ip/Vp", "Vp*ip/(Vp*np_/ns_)", "Vp*ip*ns_/np_"])
 

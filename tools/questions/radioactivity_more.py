@@ -55,6 +55,10 @@ FUSE = [(2, 2, 1, "H", " + [[1|0|n]]", 3), (2, 3, 1, "H", " + [[1|0|n]]", 4), (1
 numeric("S59-29", "P7.24", 2, "Complete the fusion equation: [[{a}|1|H]] + [[{b}|{zb}|{Xb}]] → [[?|2|He]]{rest}. What is the missing mass number?", "",
         [{"a": a, "b": b, "zb": zb, "Xb": xb, "rest": r, "answer": ans} for a, b, zb, xb, r, ans in FUSE],
         "Mass numbers balance: add the two mass numbers on the left, then take off anything else on the right.", ["fusion", "nuclear equation"], wrong_from=["a+b"])
+work("S59-29", "Mass numbers balance: add the two mass numbers on the left, then take off anything else on the right ({xr} has mass number {xm}).\n"
+     "{a} + {b} = ? + {xm}\n? = {xab} − {xm}\n? = {xA}",
+     lambda v: {"xm": v["a"] + v["b"] - v["answer"], "xab": v["a"] + v["b"],
+                "xr": {" + [[1|0|n]]": "a neutron", " + γ": "a gamma ray", " + [[1|1|H]]": "a proton"}[v["rest"]]})
 
 cols("S59-30", "P7.24", 2, "Two small nuclei fuse. Choose one answer in each column.",
      [("The new nucleus is", [o("Larger", True), o("Smaller", why="Fusion joins nuclei, so the new one is larger."), o("The same size", why="Two nuclei join into one larger nucleus.")]),
@@ -204,12 +208,14 @@ typed("S56-25", "P7.14", 1, "Which isotope is used to date things that were once
       "Carbon dating uses carbon-14, which living things take in until they die.", ["carbon dating"],
       rw={"carbon 12": "Carbon-12 is stable, so it doesn't decay. Carbon-14 is used.", "c 12": "Carbon-12 is stable, so it doesn't decay. Carbon-14 is used.",
           "carbon": "Give the mass number too: which isotope of carbon?", "c": "Give the mass number too: which isotope of carbon?",
-          "carbon dioxide": "Carbon dioxide is a compound. Name the isotope: carbon and its mass number."})
+          "carbon dioxide": "Carbon dioxide is a compound. Name the isotope: carbon and its mass number."}, model="carbon-14")
 
 CDATE = [("half", 5730), ("a quarter", 11460), ("an eighth", 17190), ("a sixteenth", 22920)]
 numeric("S56-26", "P7.14", 2, "The carbon-14 activity per gram of carbon in an ancient bone is {frac} of that in living bone. The half-life of carbon-14 is 5730 years. How old is the bone?", "years",
         [{"frac": f, "answer": a} for f, a in CDATE],
         "Count the half-lives: half is 1, a quarter is 2, an eighth is 3, a sixteenth is 4. Age = number of half-lives × 5730 years.", ["carbon dating", "half-life"])
+work("S56-26", "Count the half-lives: half is 1, a quarter is 2, an eighth is 3, a sixteenth is 4. Here {frac} is {xn}.\n"
+     "age = {xn} × 5730\nage = {xA} years", lambda v: {"xn": v["answer"] // 5730})
 
 mcq("S56-27", "P7.14", 2, "Why can carbon dating only date things that were once alive?",
     [o("They stop taking in carbon-14 at death.", True), o("Carbon-14 only starts to decay at death.", why="Carbon-14 decays all the time. While alive, new carbon-14 replaces it; after death none is taken in."),
@@ -381,7 +387,7 @@ typed("S57-24", "P7.18", 1, "Which isotope of uranium splits when it absorbs a s
       ["uranium-235", "U-235", "U235", "uranium 235"], ["uranium-238", "U-238", "plutonium", "uranium", "235"],
       "Reactors split uranium-235.", ["uranium-235", "fission"],
       rw={"uranium 238": "Uranium-238 is the common isotope, but it is uranium-235 that splits with slow neutrons.", "u 238": "Uranium-238 is the common isotope, but it is uranium-235 that splits with slow neutrons.",
-          "uranium": "Give the mass number too: uranium-235.", "u": "Give the mass number too: uranium-235.", "235": "Give the name too: uranium-235."})
+          "uranium": "Give the mass number too: uranium-235.", "u": "Give the mass number too: uranium-235.", "235": "Give the name too: uranium-235."}, model="uranium-235")
 
 mcq("S57-25", "P7.18", 3, "Why can a slow neutron get into a nucleus easily, when a slow proton cannot?",
     [o("It has no charge, so it isn't repelled.", True), o("It is much smaller, so it fits through.", why="Neutrons and protons are about the same size. A proton is repelled by the positive nucleus."),
@@ -415,6 +421,7 @@ typed("S57-29", "P7.18", 1, "The products of fission fly apart very fast. Which 
 numeric("S57-30", "P7.19", 2, "A uranium-235 nucleus absorbs a neutron and splits: [[235|92|U]] + [[1|0|n]] → [[{A1}|{Z1}|{X1}]] + [[{A2}|?|{X2}]] + {k} [[1|0|n]]. What is the missing atomic number?", "",
         [{"A1": a1, "Z1": z1, "X1": x1, "A2": a2, "X2": x2, "k": 236 - a1 - a2, "answer": 92 - z1} for a1, z1, x1, a2, z2, x2 in FISS],
         "Atomic numbers balance: 92 + 0 = {Z1} + ? + 0. Neutrons have atomic number 0.", ["fission", "nuclear equation"], wrong_from=["93-Z1", "236-A1"])
+work("S57-30", "Atomic numbers balance. Neutrons have atomic number 0.\n92 + 0 = {Z1} + ? + 0\n? = 92 − {Z1}\n? = {xA}")
 
 mcq("S57-31", "P7.19", 3, "[[235|92|U]] absorbs a neutron and splits, releasing two neutrons. Which could be the two daughter nuclei?",
     [o("[[140|54|Xe]] and [[94|38|Sr]]", True), o("[[141|56|Ba]] and [[92|37|Rb]]", why="The atomic numbers must add up to 92: 56 + 37 = 93."),
@@ -492,6 +499,9 @@ numeric("S58-23", "P7.20", 3, "A reactor runs at a steady rate with {n} fissions
         [{"n": n, "k": k, "answer": n * (k - 1)} for n, k in [(500, 3), (1200, 3), (4000, 3), (25000, 3), (800, 3)]],
         "At a steady rate, on average one neutron from each fission causes another fission. Neutrons released = fissions × neutrons each, and the rest escape or are absorbed without causing fission.", ["chain reaction", "control rods"],
         wrong_from=["n*k", "n", "n*k+n"])
+work("S58-23", "At a steady rate, on average one neutron from each fission causes another fission. The rest escape or are absorbed without causing fission.\n"
+     "neutrons released = {xn} × {k}\nneutrons released = {xR}\nnot causing fission = {xR} − {xn}\nnot causing fission = {xA}",
+     lambda v: {"xn": wn(v["n"]), "xR": wn(v["n"] * v["k"])})
 
 typed("S58-24", "P7.20", 1, "In a reactor fuelled by uranium, which nuclei must absorb the neutrons released by fission for another fission to happen?", "Name and mass number",
       ["uranium 235", "plutonium 239", "pu 239", "pu239", "u 235", "u235", "uranium 235 nuclei", "uranium 235 nucleus", "u 235 nuclei", "u 235 nucleus", "nuclei of uranium 235", "another uranium 235 nucleus", "other uranium 235 nuclei"],
@@ -504,7 +514,7 @@ typed("S58-24", "P7.20", 1, "In a reactor fuelled by uranium, which nuclei must 
           "uranium 238": "Uranium-238 nuclei rarely split. It is uranium-235 that absorbs a slow neutron and splits.", "u 238": "Uranium-238 nuclei rarely split. It is uranium-235 that absorbs a slow neutron and splits.",
           "uranium 235 atoms": "Say nuclei: it is the nucleus that absorbs the neutron.", "uranium 235 atom": "Say nuclei: it is the nucleus that absorbs the neutron.",
           "u 235 atoms": "Say nuclei: it is the nucleus that absorbs the neutron.", "u 235 atom": "Say nuclei: it is the nucleus that absorbs the neutron.",
-          "uranium atoms": "Say uranium-235 nuclei: it is the nucleus that absorbs the neutron."})
+          "uranium atoms": "Say uranium-235 nuclei: it is the nucleus that absorbs the neutron."}, model="uranium-235")
 
 spot("S58-25", "P7.20", 2, "A student counts fissions in a chain reaction where each fission releases 3 neutrons and every neutron causes a fission.",
      ["Generation 1: 1 fission releases 3 neutrons", "Generation 2: 3 fissions release 6 neutrons", "Generation 3: 6 fissions"], 1,
@@ -722,6 +732,7 @@ mcq("S52-39", "P7.6", 2, "In the penetration practical, why is the distance from
 numeric("S52-40", "P7.6", 1, "With 2 cm of lead in place, the detector records {n} counts in {t} minutes. What is the count rate in counts per minute?", "counts per minute",
         [{"n": n, "t": t, "answer": n // t} for n, t in [(600, 5), (450, 3), (1000, 4), (84, 2), (330, 6)]],
         "Count rate = counts ÷ time.", ["count rate"], wrong_from=["n*t"])
+work("S52-40", "Count rate = counts ÷ time.\ncount rate = {n} ÷ {t}\ncount rate = {xA} counts per minute")
 
 spot("S52-41", "P7.6", 3, "A student interprets absorber results.",
      ["No absorber: 410 counts per minute", "Paper: 215 counts per minute", "5 mm aluminium: 20 counts per minute", "Background: 20 counts per minute", "So the source gives out alpha only."], 4,
@@ -750,6 +761,8 @@ mcq("S52-44", "P7.6", 2, "Why is the count measured several times for each absor
 numeric("S54-21", "P7.10", 3, "Near a source, a detector records {N} counts in {t} minutes. The background count rate is {B} counts per minute. What is the corrected count rate?", "counts per minute",
         [{"N": n, "t": t, "B": b, "answer": n / t - b} for n, t, b in [(1500, 5, 20), (960, 4, 15), (2400, 10, 25), (630, 3, 30)]],
         "First find the count rate: counts ÷ time. Then take away background.", ["count rate", "background radiation"], wrong_from=["N/t", "(N-B)/t"])
+work("S54-21", "First find the count rate: counts ÷ time. Then take away background.\ncount rate = {N} ÷ {t}\ncount rate = {xR} counts per minute\n"
+     "corrected count rate = {xR} − {B}\ncorrected count rate = {xA} counts per minute", lambda v: {"xR": wn(v["N"] / v["t"])})
 
 mcq("S54-22", "P7.9", 2, "A Geiger-Müller detector is switched on with no radioactive source nearby. It still records counts. Why?",
     [o("It detects background radiation all around.", True), o("The tube stays radioactive from earlier use.", why="Radiation reaching the tube doesn't make it radioactive. The counts come from background radiation, which is everywhere."),

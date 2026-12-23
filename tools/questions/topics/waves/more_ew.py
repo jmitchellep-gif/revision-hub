@@ -8,6 +8,46 @@ def r6(x):
     return float("%.12g" % x)
 
 
+import math as _wm
+_WSUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def wn(x, p=3):
+    """A number for worked working, shown the way the page shows answers: 3 significant figures,
+    standard form for very big or very small numbers, a space in numbers of 10 000 and over."""
+    x = float("%.12g" % x)
+    a = abs(x)
+    if a and (a >= 1e6 or a < 1e-3):
+        e = _wm.floor(_wm.log10(a))
+        m = float("%.*g" % (p, x / 10 ** e))
+        if abs(m) >= 10:
+            m, e = m / 10, e + 1
+        return ("%g" % m).replace("-", "−") + " × 10" + str(e).translate(_WSUP)
+    s = str(int(x)) if x == int(x) else "%g" % float("%.*g" % (p, x))
+    if "." not in s and len(s.lstrip("-")) > 4:
+        s = s[:-3] + " " + s[-3:]
+    return s.replace("-", "−")
+
+
+def wb(x):
+    """wn(x), in brackets when it is in standard form, so 1 ÷ (1.25 × 10⁶) reads one way only."""
+    s = wn(x)
+    return "(" + s + ")" if "×" in s else s
+
+
+def work(item_id, fb, fields=None):
+    """Worked working in a numeric item's feedback. fb: one text, or {"a": .., "b": .., "c": ..} after split().
+    fields(v) returns the extra variant fields the working uses (converted units, steps); xA is the answer as shown."""
+    its = [i for i in items if i["id"] == item_id or (i["id"][:-1] == item_id and i["id"][-1] in "abc")]
+    assert its, item_id
+    for it in its:
+        for v in it["variants"]:
+            v.update(fields(v) if fields else {})
+            v.pop("_", None)   # "_": a check run inside fields(), not data
+            v["xA"] = wn(v["answer"])
+        it["feedback"] = fb[it["id"][-1]] if isinstance(fb, dict) else fb
+
+
 # =====================================================================
 # S73 Sound and hearing
 # =====================================================================
@@ -55,6 +95,8 @@ for f, cm in [(1500, 22.4), (1200, 28.8), (2000, 16.6), (800, 41.5), (2500, 13.4
 numeric("S73-27", "P3.25", 3, "A loudspeaker plays a steady {f} Hz note. Two microphones in line with it are connected to an oscilloscope, which shows a trace from each. Microphone 2 starts beside microphone 1 and is moved slowly away from it, until the two traces line up again, peak above peak, for the first time. The microphones are now one wavelength apart. It has moved {cm} cm. Calculate the speed of sound.", "m/s", v,
         "When the traces first line up again, peak above peak, the microphones are one wavelength apart. Change cm to m (÷ 100), then wave speed = frequency × wavelength.",
         ["speed of sound", "wavelength", "oscilloscope"], wrong_from=["f*cm", "f/(cm/100)", "f*cm/200", "f*cm/50"])
+work("S73-27", "When the traces first line up again, peak above peak, the microphones are one wavelength apart. Change cm to m first: divide by 100.\n"
+     "λ = {cm} ÷ 100\nλ = {xL} m\nv = f × λ\nv = {f} × {xL}\nv = {xA} m/s", lambda v: {"xL": wn(v["cm"] / 100, 4)})
 
 v = []
 for sp, off in [(340, 0.1), (340, 0.2), (350, 0.1), (350, 0.2), (320, 0.1), (320, 0.2)]:
@@ -67,6 +109,10 @@ numeric("S73-28", "P3.25", 3, "Students time a bang over several different dista
         graph=dict(kind="line", xlabel="time in s", ylabel="distance in m", xmax=2.5, xstep=0.5, ymax=800, ystep=100,
                    lines=[dict(pts=[["{off}", 0], ["{t2}", "{d2}"]])]),
         tol=dict(abs=10))
+work("S73-28", "Speed is the gradient of a distance-time graph: change in distance ÷ change in time, using two points on the line far apart, such as ({off} s, 0 m) and ({t2} s, {xd2} m). "
+     "The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.\n"
+     "gradient = change in distance ÷ change in time\ngradient = {xd2} ÷ ({t2} − {off})\ngradient = {xd2} ÷ {xdt}\ngradient = {xA} m/s",
+     lambda v: {"xd2": wn(v["d2"]), "xdt": "%.1f" % (v["t2"] - v["off"])})
 
 multi("S73-29", "P3.25", 2, "A student measures the speed of sound by clapping in time with the echoes from a tall wall, and timing the claps with a stopwatch. Which of these does she measure or count directly? Choose all that apply.",
       [o("Her distance from the wall", True),

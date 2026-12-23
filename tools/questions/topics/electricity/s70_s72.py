@@ -114,7 +114,7 @@ typed("S70-06", "P2.22", 1, "Name one material that is a good electrical conduct
       accept_if=[[m] for m in ["metal", "copper", "aluminium", "aluminum", "iron", "steel", "gold", "silver", "brass", "zinc", "nickel", "graphite", "mercury",
                                "titanium", "platinum", "bronze", "magnesium", "tungsten"]],
       reject_words=["not", "non", "plastic", "rubber", "glass", "wood", "insulator", "coated", "covered"],
-      not_with=["S70-01", "S70-03", "S70-04"])
+      not_with=["S70-01", "S70-03", "S70-04"], model="copper")
 
 # ---------- P2.23 practical: charging insulators by friction ----------
 mcq("S70-07", "P2.23", 1, "A student wants to charge {rod} rod by friction. What should she do?",
@@ -179,20 +179,35 @@ mcq("S70-12", "P2.23", 2, "A student measures the charge on {what}. Which graph 
     variants=[{"what": "an acetate rod after rubbing it with each of five different cloths", "x": "the type of cloth", "X": "The type of cloth", "y": "cloth"},
               {"what": "five rods made of different materials, each rubbed with the same cloth", "x": "the rod material", "X": "The rod material", "y": "material"}])
 
-FB_MEAN = "Add the readings and divide by how many there are."
-FB_ANOM = " Leave out the anomalous result (the one that doesn't fit the pattern) before you work out the mean."
+def _mean(rs, mm=False):
+    """Fields for the worked mean: the anomalous reading (furthest from the middle value) left out of four."""
+    keep = list(rs)
+    d = {}
+    if len(rs) == 4:
+        mid = sorted(rs)[1:3]
+        out = max(rs, key=lambda r: min(abs(r - mid[0]), abs(r - mid[1])))
+        keep.remove(out)
+        d["anom"] = out
+    tot = sum(keep)
+    fmt = (lambda x: "%g" % x) if mm else (lambda x: "%.1f" % x)
+    d.update({"k1": fmt(keep[0]), "k2": fmt(keep[1]), "k3": fmt(keep[2]), "sum": fmt(tot), "mmv": "%g" % (tot / 3), "mf": "%.1f" % (tot / 3)})
+    return d
+
+
+FB_MEAN = "Add the readings and divide by how many there are.\nMean = ({k1} + {k2} + {k3}) ÷ 3\nMean = {sum} ÷ 3\nMean = {mf} cm"
+FB_ANOM = "{anom} {u} doesn't fit the pattern, so leave it out. Add the other three and divide by 3.\nMean = ({k1} + {k2} + {k3}) ÷ 3\nMean = {sum} ÷ 3\n"
 numeric("S70-13a", "P2.23", 1, "A student measures how far a charged rod pushes a hanging charged ball. She does the test three times and gets {r1} cm, {r2} cm and {r3} cm. What is the mean distance?",
-        "cm", [{"r1": a, "r2": b, "r3": c, "answer": round((a + b + c) / 3, 6)} for a, b, c in
+        "cm", [dict(r1=a, r2=b, r3=c, answer=round((a + b + c) / 3, 6), **_mean((a, b, c))) for a, b, c in
                [(2.4, 2.6, 2.5), (3.1, 3.3, 3.2), (4.0, 4.4, 4.2), (1.8, 2.0, 2.2), (3.5, 3.9, 3.7)]],
         FB_MEAN, ["mean"], wrong_from=["r1+r2+r3", "(r1+r2+r3)/2"], band="three readings")
 numeric("S70-13b", "P2.23", 2, "A student measures how far a charged rod pushes a hanging charged ball. She does the test four times and gets {r1} cm, {r2} cm, {r3} cm and {r4} cm. One result is anomalous. What mean distance should she record?",
-        "cm", [{"r1": a, "r2": b, "r3": c, "r4": d, "answer": m} for a, b, c, d, m in
+        "cm", [dict(r1=a, r2=b, r3=c, r4=d, answer=m, u="cm", **_mean((a, b, c, d))) for a, b, c, d, m in
                [(4.2, 4.4, 4.3, 2.1, 4.3), (2.9, 5.6, 3.1, 3.0, 3.0), (6.0, 5.8, 5.9, 8.4, 5.9), (1.6, 1.4, 3.5, 1.5, 1.5), (3.8, 3.6, 3.7, 1.2, 3.7)]],
-        FB_MEAN + FB_ANOM, ["mean", "anomalous result"], wrong_from=["(r1+r2+r3+r4)/4", "(r1+r2+r3+r4)/3"], band="leave out an anomaly")
+        FB_ANOM + "Mean = {mf} cm", ["mean", "anomalous result"], wrong_from=["(r1+r2+r3+r4)/4", "(r1+r2+r3+r4)/3"], band="leave out an anomaly")
 numeric("S70-13c", "P2.23", 3, "A student measures how far a charged rod pushes a hanging charged ball. She does the test four times and gets {r1} mm, {r2} mm, {r3} mm and {r4} mm. One result is anomalous. What mean distance should she record, in cm?",
-        "cm", [{"r1": a, "r2": b, "r3": c, "r4": d, "mm": m * 10, "answer": m} for a, b, c, d, m in
+        "cm", [dict(r1=a, r2=b, r3=c, r4=d, mm=m * 10, answer=m, u="mm", **_mean((a, b, c, d), mm=True)) for a, b, c, d, m in
                [(34, 36, 35, 61, 3.5), (52, 28, 50, 51, 5.1), (18, 16, 17, 40, 1.7), (63, 62, 64, 39, 6.3)]],
-        FB_MEAN + FB_ANOM + " Then change mm to cm: 10 mm = 1 cm.", ["mean", "anomalous result"],
+        FB_ANOM + "Mean = {mmv} mm\nThere are 10 mm in 1 cm.\nMean = {mmv} ÷ 10\nMean = {answer} cm", ["mean", "anomalous result"],
         wrong_from=["(r1+r2+r3+r4)/40", "(r1+r2+r3+r4)/4", "mm", "(r1+r2+r3+r4)/30"], band="anomaly and mm to cm")
 
 mcq("S70-14", "P2.23", 2, "A student repeats a measurement four times. One reading is much bigger than the other three. What should she do with it?",
@@ -360,7 +375,7 @@ typed("S70-29", "P2.24", 2, "A glass rod is rubbed with a silk cloth and becomes
           "lost positive charge": "The protons stay bound in their nuclei. The rod lost electrons, which are negative."},
       accept_if=[["lost"], ["lose"], ["loses"], ["loss"], ["losing"]],
       reject_words=["gain", "gained", "gains", "gaining", "proton", "protons", "not", "didnt", "neither", "both", "neutron", "neutrons", "positive", "silk", "cloth"],
-      not_with=["S70-20", "S70-22", "S70-23", "S70-24", "S70-27"])
+      not_with=["S70-20", "S70-22", "S70-23", "S70-24", "S70-27"], model="It lost electrons")
 
 typed("S70-30", "P2.24", 1, "After it has been rubbed, a balloon has more electrons than protons. What type of charge does it have?", "One word",
       ["negative", "negatively charged", "negative charge", "a negative charge", "it is negative", "its negative", "negatively", "neg", "minus",
@@ -456,7 +471,7 @@ typed("S71-02", "P2.25", 1, "Two balloons both carry negative charge. They hang 
       accept_if=[["repel"], ["repels"], ["repelled"], ["repelling"], ["repulsion"], ["repulse"], ["push", "apart"], ["push", "away"], ["pushes", "away"],
                  ["move", "apart"], ["move", "away"], ["swing", "apart"], ["swing", "away"]],
       reject_words=["attract", "attracts", "attraction", "together", "not", "dont", "don't", "pull", "towards", "closer", "never", "opposite"],
-      not_with=["S71-01", "S71-04", "S71-12", "S71-14", "S71-09"])
+      not_with=["S71-01", "S71-04", "S71-12", "S71-14", "S71-09"], model="They repel each other")
 
 typed("S71-03", "P2.25", 1, "A positively charged rod is held near a negatively charged ball hanging on a thread. Is the force between them an attraction or a repulsion?", "One word",
       ["attraction", "attract", "attractive", "attractive force", "an attractive force", "they attract", "attract each other", "they attract each other",
@@ -608,7 +623,7 @@ typed("S71-13", "P2.25", 1, "Charged objects attract or repel each other. What i
           "reaction force": "Between charged objects the force is the electrostatic force.",
           "static": "That's the charge. Name the force: the electrostatic force.",
           "static electricity": "That's the charge. Name the force: the electrostatic force."},
-      accept_if=[["electrostatic"], ["electric"], ["electrical"]], reject_words=["magnetic", "magnetism", "electromagnetic", "gravity", "gravitational", "not", "current", "field", "friction"])
+      accept_if=[["electrostatic"], ["electric"], ["electrical"]], reject_words=["magnetic", "magnetism", "electromagnetic", "gravity", "gravitational", "not", "current", "field", "friction"], model="electrostatic force")
 
 spot("S71-14", "P2.25", 2, "Two polythene rods are rubbed with the same woollen cloth. One rod hangs from a thread, and the other is brought near it. A student explains what happens.",
      ["Both rods gain electrons from the cloth.", "So both rods are negatively charged.", "The rods have like magnetic poles, so they repel each other.", "So the hanging rod swings away."], 2,
@@ -948,7 +963,7 @@ typed("S72-11", "P2.27", 2, "While an aircraft is being refuelled, charge builds
           "oxygen": "Oxygen helps things burn, but what the spark would ignite is the fuel vapour.",
           "the wire": "The danger is a spark igniting the fuel vapour.", "the engine": "The danger is a spark igniting the fuel vapour.",
           "the tyres": "The danger is a spark igniting the fuel vapour.", "nothing": "A spark near fuel vapour could ignite it."},
-      not_with=["S72-01", "S72-07", "S72-10", "S72-04", "S72-61"])
+      not_with=["S72-01", "S72-07", "S72-10", "S72-04", "S72-61"], model="fuel vapour")
 
 mcq("S72-43", "P2.27", 2, "Why is the earth wire connected to an aircraft before any fuel starts to flow, not afterwards?",
     [o("Charge starts building up as soon as fuel flows.", True),

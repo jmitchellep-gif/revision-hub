@@ -27,6 +27,31 @@ def _n(x):
     return i + ("." + d if d else "")
 
 
+def fa(x, sf=None):
+    """A number as the page shows a numeric answer: whole numbers as they are, otherwise 3 s.f. (or sf), standard form from 1 000 000 or below 0.001."""
+    import math
+    x = float(x)
+    sups = dict(zip("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"))
+    def group(t):
+        w = t.split(".")[0].lstrip("-")
+        return t if len(w) < 5 else t.replace(w, "{:,}".format(int(w)).replace(",", " "), 1)
+    if not sf and x.is_integer() and abs(x) < 1e6:
+        return group(str(int(x))).replace("-", "−")
+    p = sf or 3
+    if x and (abs(x) >= 1e6 or abs(x) < 1e-3):
+        e = math.floor(math.log10(abs(x))); m = x / 10 ** e
+        if abs(float("%.*e" % (p - 1, m))) >= 10:
+            m /= 10; e += 1
+        ms = "%.*f" % (p - 1, m)
+        if not sf:
+            ms = ms.rstrip("0").rstrip(".") if "." in ms else ms
+        return ms.replace("-", "−") + " × 10" + "".join(sups[c] for c in str(e))
+    t = "%.*g" % (p, x)
+    if not sf:
+        f = float(t); t = str(int(f)) if f.is_integer() else repr(f)
+    return group(t).replace("-", "−")
+
+
 def _sf3(x):
     """Answers must be exact to 3 significant figures (README lesson 12)."""
     from decimal import Decimal
@@ -378,7 +403,7 @@ for t1, t2, mp, y0, y3, ph in [(4, 10, 40, 20, 70, "melting"), (3, 11, 50, 20, 8
     v.append({"t1": t1, "t2": t2, "mp": mp, "y0": y0, "y3": y3, "answer": t2 - t1})
 numeric("S76-21", "P5.11", 2, "A solid is heated steadily from room temperature. The graph shows its temperature against time. For how many minutes was the substance melting?",
         "minutes", v,
-        "The substance melts during the flat section. Read the times where it starts and ends, and subtract: {t2} − {t1} = {answer} minutes.",
+        "The substance melts during the flat section. Read the times where it starts and ends, and subtract.\nt = {t2} − {t1}\nt = {answer} minutes",
         ["heating curve", "melting", "change of state"], wrong_from=["t1", "t2", "t2+t1"], tol=dict(abs=1),
         graph=dict(kind="line", xlabel="time in minutes", ylabel="temperature in °C", xmax=20, ymax=100, xstep=5, ystep=10,
                    lines=[dict(pts=[[0, "{y0}"], ["{t1}", "{mp}"], ["{t2}", "{mp}"], [20, "{y3}"]])]),
@@ -640,14 +665,16 @@ for b, th, m, mu, c, T1, T2 in [
     else:
         lead = "%s is heated from %s °C to %s °C." % (who[0].upper() + who[1:], T1, T2)
     sub = th.split(" in ")[0]
-    v.append({"_b": b, "lead": lead, "sub": sub, "c": c, "m": m, "kg": kg, "T1": T1 or 0, "T2": T2, "dT": dT, "answer": _sf3(r6(kg * c * dT))})
+    v.append({"_b": b, "lead": lead, "sub": sub, "c": c, "m": m, "kg": kg, "T1": T1 or 0, "T2": T2, "dT": dT, "answer": _sf3(r6(kg * c * dT)),
+              "ms": _n(m), "kgs": _n(kg), "dTs": _n(dT), "T1s": _n(T1 or 0), "T2s": _n(T2), "ans": fa(kg * c * dT)})
 numeric("S77-05", "P5.13", 1, "{lead} The specific heat capacity of the {sub} is {c} J/kg °C. How much energy is transferred to the {sub}?", "J", v,
-        "Change in thermal energy = mass × specific heat capacity × change in temperature\nΔQ = m × c × ΔT\nUse m in kg.",
+        "Change in thermal energy = mass × specific heat capacity × change in temperature, with m in kg.\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J",
         ["specific heat capacity", "change in thermal energy"], wrong_from=["m*c/dT", "kg*c", "c*dT"])
 _split_by("S77-05", notes=("mass in kg, temperature rise given", "mass in g", "mass in g, start and end temperatures given"))
-_item("S77-05b").update(feedback="ΔQ = m × c × ΔT with the mass in kg: divide grams by 1000 first.")
+_item("S77-05b").update(feedback="Use the mass in kg: divide grams by 1000 first.\nm = {ms} ÷ 1000\nm = {kgs} kg\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J")
 _item("S77-05b")["tests"]["wrong_from"] = ["m*c*dT", "kg*c", "m*c/dT"]
-_item("S77-05c").update(feedback="ΔQ = m × c × ΔT. Mass in kg (g ÷ 1000), and ΔT is the change: final temperature − starting temperature.")
+_item("S77-05c").update(feedback="Mass in kg (g ÷ 1000), and ΔT is the change: final temperature − starting temperature.\n"
+                                "m = {ms} ÷ 1000\nm = {kgs} kg\nΔT = {T2s} − {T1s}\nΔT = {dTs} °C\nΔQ = m × c × ΔT\nΔQ = {kgs} × {c} × {dTs}\nΔQ = {ans} J")
 _item("S77-05c")["tests"]["wrong_from"] = ["m*c*dT", "kg*c*T2", "kg*c*T1", "kg*c*(T1+T2)", "m*c*T2"]
 
 v = []
@@ -668,14 +695,17 @@ for b, th, m, mu, c, Q, Qu, T1 in [
         intro = "%s of mass %s kg%s is given" % (th[0].upper() + th[1:], _n(m), "" if T1 is None else ", at %s °C," % T1)
     q = "By how much does its temperature rise?" if T1 is None else "What is its final temperature?"
     st = "%s %s %s of energy. %s specific heat capacity is %s J/kg °C. %s" % (intro, _n(Q), Qu, "Its" if not liq else "The " + th.replace("some ", "") + "'s", c, q)
-    v.append({"_b": b, "st": st, "m": m, "c": c, "Q": Q, "Qj": Qj, "dT": dT, "T1": T1 or 0, "answer": _sf3(r6(dT + (T1 or 0)))})
+    v.append({"_b": b, "st": st, "m": m, "c": c, "Q": Q, "Qj": Qj, "dT": dT, "T1": T1 or 0, "answer": _sf3(r6(dT + (T1 or 0))),
+              "ms": _n(m), "Qs": _n(Q), "Qjs": _n(Qj), "dTs": fa(dT), "T1s": _n(T1 or 0), "ans": fa(dT + (T1 or 0))})
 numeric("S77-06", "P5.13", 2, "{st}", "°C", v,
-        "Put the numbers into ΔQ = m × c × ΔT, with the energy in J, then rearrange: divide the energy by m × c to find ΔT.",
+        "ΔQ = m × c × ΔT\n{Qjs} = {ms} × {c} × ΔT\nΔT = {Qjs} ÷ ({ms} × {c})\nΔT = {ans} °C",
         ["specific heat capacity", "temperature change", "rearranging"], wrong_from=["Q*m*c", "Q*m/c", "m*c/Q", "Q/c"])
 _split_by("S77-06", notes=("energy in J", "energy in kJ", "energy in kJ, find the final temperature"), levels=(1, 2, 3))
-_item("S77-06b").update(feedback="Change the energy to J first (kJ × 1000). Then put the numbers into ΔQ = m × c × ΔT and divide the energy by m × c to find ΔT.")
+_item("S77-06b").update(feedback="Change the energy to J first (kJ × 1000).\nΔQ = {Qs} × 1000\nΔQ = {Qjs} J\nΔQ = m × c × ΔT\n{Qjs} = {ms} × {c} × ΔT\nΔT = {Qjs} ÷ ({ms} × {c})\nΔT = {ans} °C")
 _item("S77-06b")["tests"]["wrong_from"] = ["Q/(m*c)", "Qj*m*c", "Qj*m/c", "Qj/c"]
-_item("S77-06c").update(feedback="Change the energy to J (kJ × 1000), put the numbers into ΔQ = m × c × ΔT, then divide the energy by m × c to find ΔT. That is the rise: add it to the starting temperature to get the final temperature.")
+_item("S77-06c").update(feedback="Change the energy to J (kJ × 1000). ΔT is the rise: add it to the starting temperature to get the final temperature.\n"
+                                "ΔQ = {Qs} × 1000\nΔQ = {Qjs} J\nΔQ = m × c × ΔT\n{Qjs} = {ms} × {c} × ΔT\nΔT = {Qjs} ÷ ({ms} × {c})\nΔT = {dTs} °C\n"
+                                "Final temperature = {T1s} + {dTs}\nFinal temperature = {ans} °C")
 _item("S77-06c")["tests"]["wrong_from"] = ["dT", "T1-dT", "Q/(m*c)+T1", "Q/(m*c)", "Qj/c+T1"]
 
 v = []
@@ -692,7 +722,10 @@ for b, desc, Qj, m, dT, extra in [
         (1, "A block of mass 1.5 kg is given 54 kJ of energy. Its temperature rises by 40 °C.", 54000, 1.5, 40, {"mg": 1.5}),
         (1, "A liquid of mass 0.6 kg is given 25.2 kJ of energy. Its temperature rises by 20 °C.", 25200, 0.6, 20, {"mg": 0.6}),
         (1, "A block of mass 0.5 kg is given 19.5 kJ of energy. Its temperature rises by 30 °C.", 19500, 0.5, 30, {"mg": 0.5})]:
-    v.append(dict({"_b": b, "desc": desc, "Q": Qj, "m": m, "dT": dT, "P": 0, "tmin": 0, "T1": 0, "T2": dT, "mg": m, "answer": _sf3(r6(Qj / (m * dT)))}, **extra))
+    kj = "kJ" in desc
+    cv = {"cl": "ΔQ", "cf": "%s × 1000" % _n(Qj / 1000), "ct": "%s J" % _n(Qj)} if kj else {"cl": "m", "cf": "%s ÷ 1000" % extra.get("mg", ""), "ct": "%s kg" % _n(m)}
+    v.append(dict({"_b": b, "desc": desc, "Q": Qj, "m": m, "dT": dT, "P": 0, "tmin": 0, "T1": 0, "T2": dT, "mg": m, "answer": _sf3(r6(Qj / (m * dT))),
+                   "Qs": _n(Qj), "ms": _n(m), "dTs": _n(dT), "ans": fa(Qj / (m * dT))}, **extra, **cv))
 for desc, m, P, tmin, T1, T2 in [
         ("An aluminium block of mass 1 kg is heated by a 50 W heater for 9 minutes. Its temperature rises from 18 °C to 48 °C.", 1, 50, 9, 18, 48),
         ("A beaker holds 0.5 kg of water. A 100 W heater heats it for 7 minutes. Its temperature rises from 15 °C to 35 °C.", 0.5, 100, 7, 15, 35),
@@ -701,24 +734,27 @@ for desc, m, P, tmin, T1, T2 in [
         ("A beaker holds 0.8 kg of cooking oil. An 80 W heater heats it for 10 minutes. Its temperature rises from 20 °C to 50 °C.", 0.8, 80, 10, 20, 50),
         ("A brick of mass 1.2 kg is heated by a 60 W heater for 7 minutes. Its temperature rises from 17 °C to 42 °C.", 1.2, 60, 7, 17, 42)]:
     Qj = P * tmin * 60
-    v.append({"_b": 2, "desc": desc, "Q": Qj, "m": m, "dT": T2 - T1, "P": P, "tmin": tmin, "T1": T1, "T2": T2, "mg": m, "answer": _sf3(r6(Qj / (m * (T2 - T1))))})
+    v.append({"_b": 2, "desc": desc, "Q": Qj, "m": m, "dT": T2 - T1, "P": P, "tmin": tmin, "T1": T1, "T2": T2, "mg": m, "answer": _sf3(r6(Qj / (m * (T2 - T1)))),
+              "Qs": _n(Qj), "ms": _n(m), "dTs": _n(T2 - T1), "Pw": str(P), "tm": str(tmin), "tsec": str(tmin * 60), "ans": fa(Qj / (m * (T2 - T1)))})
 numeric("S77-07", "P5.13", 2, "{desc} Calculate its specific heat capacity.", "J/kg °C", v,
-        "Put the numbers into ΔQ = m × c × ΔT, then rearrange: divide the energy by m × ΔT to find c.",
+        "ΔQ = m × c × ΔT\n{Qs} = {ms} × c × {dTs}\nc = {Qs} ÷ ({ms} × {dTs})\nc = {ans} J/kg °C",
         ["specific heat capacity", "rearranging"], wrong_from=["Q*m*dT", "Q*dT/m", "m*dT/Q", "Q/dT"])
 _split_by("S77-07", notes=("joules, kg and the temperature rise given", "one unit to convert (g or kJ)", "energy from a heater's power and time, start and end temperatures"),
           levels=(1, 2, 3))
-_item("S77-07b").update(feedback="Change the energy to J (kJ × 1000) and the mass to kg (g ÷ 1000) first. Then put the numbers into ΔQ = m × c × ΔT and divide the energy by m × ΔT to find c.")
+_item("S77-07b").update(feedback="Change kJ to J (× 1000), or g to kg (÷ 1000), first.\n{cl} = {cf}\n{cl} = {ct}\nΔQ = m × c × ΔT\n{Qs} = {ms} × c × {dTs}\nc = {Qs} ÷ ({ms} × {dTs})\nc = {ans} J/kg °C")
 _item("S77-07b")["tests"]["wrong_from"] = ["Q/(mg*dT)", "Q/1000/(m*dT)", "Q*m*dT", "Q/dT"]
-_item("S77-07c").update(feedback="Energy supplied: P = W ÷ t with the time in seconds (minutes × 60), so multiply the power by the time.\nTemperature rise = final − start\nThen put the numbers into ΔQ = m × c × ΔT and divide the energy by m × ΔT to find c.")
+_item("S77-07c").update(feedback="The energy supplied comes from the heater's power and the time, in seconds (minutes × 60).\n"
+                                "t = {tm} × 60\nt = {tsec} s\nP = W ÷ t\n{Pw} = W ÷ {tsec}\nW = {Pw} × {tsec}\nW = {Qs} J\nΔT = {T2} − {T1}\nΔT = {dTs} °C\n"
+                                "ΔQ = m × c × ΔT\n{Qs} = {ms} × c × {dTs}\nc = {Qs} ÷ ({ms} × {dTs})\nc = {ans} J/kg °C")
 _item("S77-07c")["tests"]["wrong_from"] = ["P*tmin/(m*dT)", "P/(m*dT)", "Q/(m*T2)", "Q/(m*(T1+T2))", "P*tmin*60*m*dT"]
 
 v = []
 for th, Q, Qs, c, dT in [("water", 126000, "126 000 J", 4200, 15), ("an aluminium block", 72000, "72 000 J", 900, 40), ("an iron block", 27000, "27 000 J", 450, 20),
                          ("some cooking oil", 96000, "96 000 J", 2000, 32), ("a brick", 50400, "50 400 J", 840, 30), ("water", 50400, "50 400 J", 4200, 8)]:
     v.append({"st": "%s is given %s of energy. Its temperature rises by %s °C. Its specific heat capacity is %s J/kg °C. What is its mass?" % (th[0].upper() + th[1:], Qs, dT, c),
-              "Q": Q, "c": c, "dT": dT, "answer": _sf3(r6(Q / (c * dT)))})
+              "Q": Q, "c": c, "dT": dT, "answer": _sf3(r6(Q / (c * dT))), "Qn": Qs.replace(" J", ""), "ans": fa(Q / (c * dT))})
 numeric("S77-08", "P5.13", 2, "{st}", "kg", v,
-        "Put the numbers into ΔQ = m × c × ΔT, then rearrange: divide the energy by c × ΔT to find m.",
+        "ΔQ = m × c × ΔT\n{Qn} = m × {c} × {dT}\nm = {Qn} ÷ ({c} × {dT})\nm = {ans} kg",
         ["specific heat capacity", "mass", "rearranging"], wrong_from=["Q*c*dT", "Q/c", "c*dT/Q", "Q*dT/c"])
 
 v = []
@@ -727,9 +763,10 @@ for th, m, c, T1, T2 in [("An iron pan of mass %s kg", 2, 450, 180, 30), ("A mug
                          ("A pan holds %s kg of cooking oil. The oil", 1.5, 2000, 170, 20)]:
     Qj = m * c * (T1 - T2)
     v.append({"st": "%s cools from %s °C to %s °C. Its specific heat capacity is %s J/kg °C. How much energy does it transfer to the surroundings?" % (th % _n(m), T1, T2, c),
-              "m": m, "c": c, "T1": T1, "T2": T2, "Qj": Qj, "answer": _sf3(r6(Qj / 1000))})
+              "m": m, "c": c, "T1": T1, "T2": T2, "Qj": Qj, "answer": _sf3(r6(Qj / 1000)),
+              "ms": _n(m), "dT": str(T1 - T2), "Qs": _n(Qj), "ans": fa(Qj / 1000)})
 numeric("S77-09", "P5.13", 2, "{st}", "kJ", v,
-        "ΔQ = m × c × ΔT, where ΔT is the fall in temperature ({T1} − {T2} °C). The answer comes out in J: divide by 1000 for kJ.",
+        "ΔT is the fall in temperature. The answer comes out in J: divide by 1000 for kJ.\nΔT = {T1} − {T2}\nΔT = {dT} °C\nΔQ = m × c × ΔT\nΔQ = {ms} × {c} × {dT}\nΔQ = {Qs} J\nΔQ = {ans} kJ",
         ["specific heat capacity", "change in thermal energy"], wrong_from=["Qj", "m*c*T2/1000", "m*c*T1/1000", "m*c*(T1+T2)/1000"])
 
 mcq("S77-10", "P5.13", 2,
@@ -794,9 +831,9 @@ v = []
 for th, Q, Qs, m, dT in [("A metal block", 13500, "13 500 J", 1.5, 10), ("A liquid", 33600, "33 600 J", 0.8, 20), ("A metal cylinder", 7800, "7800 J", 0.5, 40),
                          ("A stone", 25200, "25 200 J", 2, 15), ("A metal block", 4500, "4500 J", 0.25, 40), ("A liquid", 48000, "48 000 J", 0.6, 40)]:
     v.append({"st": "%s of mass %s kg is given %s of energy. Its temperature rises by %s °C. Calculate its specific heat capacity. Give the unit." % (th, _n(m), Qs, dT),
-              "Q": Q, "m": m, "dT": dT, "answer": _sf3(r6(Q / (m * dT)))})
+              "Q": Q, "m": m, "dT": dT, "answer": _sf3(r6(Q / (m * dT))), "Qn": Qs.replace(" J", ""), "ms": _n(m), "ans": fa(Q / (m * dT))})
 numeric("S77-15", "P5.13", 2, "{st}", {"ask": True, "accept": _SHC}, v,
-        "Put the numbers into ΔQ = m × c × ΔT, then rearrange: divide the energy by m × ΔT to find c.\nThe unit follows from the calculation: J ÷ (kg × °C) = J/kg °C.",
+        "ΔQ = m × c × ΔT\n{Qn} = {ms} × c × {dT}\nc = {Qn} ÷ ({ms} × {dT})\nc = {ans} J/kg °C\nThe unit follows from the calculation: J ÷ (kg × °C) gives J/kg °C.",
         ["specific heat capacity", "J/kg °C"], wrong_from=["Q*m*dT", "Q/m", "Q/dT", "Q*dT/m"], not_with=["S77-03"])
 
 mcq("S77-16", "P5.13", 2, "Some water is heated. Which needs the most energy?",
@@ -871,10 +908,13 @@ v = []
 for th, m, P, T1, T2, ts in [("An aluminium block", 0.5, 30, 20, 60, 600), ("A beaker of water", 0.5, 140, 18, 58, 600), ("An iron block", 2, 60, 22, 62, 600),
                              ("A brick", 0.5, 28, 16, 56, 600), ("A beaker of cooking oil", 0.3, 40, 24, 64, 600), ("An aluminium block", 2, 120, 18, 58, 600)]:
     c = _sf3(r6(P * ts / (m * (T2 - T1))))
-    v.append({"th": th, "m": _n(m), "mk": m, "P": P, "T1": T1, "T2": T2, "t": ts, "answer": c, "tmax": round(c * 2 / (T2 - T1 - 2) + 0.05, 1)})
+    v.append({"th": th, "m": _n(m), "mk": m, "P": P, "T1": T1, "T2": T2, "t": ts, "answer": c, "tmax": round(c * 2 / (T2 - T1 - 2) + 0.05, 1),
+              "Pw": str(P), "tsec": str(ts), "Qs": _n(P * ts), "dTs": str(T2 - T1), "ans": fa(c)})
 numeric("S77-21", "P5.14", 3, "{th} of mass {m} kg is heated by a {P} W heater. The graph shows its temperature against time. Use the graph to calculate its specific heat capacity.",
         "J/kg °C", v,
-        "Energy supplied: {P} W for {t} s gives {P} × {t} J.\nTemperature rise from the graph: {T2} − {T1} °C.\nPut these and the mass into ΔQ = m × c × ΔT, then divide the energy by m × ΔT to find c.",
+        "Find the energy supplied from the power and the time, and the temperature rise from the graph.\n"
+        "P = W ÷ t\n{Pw} = W ÷ {tsec}\nW = {Pw} × {tsec}\nW = {Qs} J\nΔT = {T2} − {T1}\nΔT = {dTs} °C\n"
+        "ΔQ = m × c × ΔT\n{Qs} = {m} × c × {dTs}\nc = {Qs} ÷ ({m} × {dTs})\nc = {ans} J/kg °C",
         ["specific heat capacity", "practical", "temperature-time graph"], wrong_from=["P/(mk*(T2-T1))", "P*t/(mk*T2)", "P*t/(T2-T1)", "P*t*mk*(T2-T1)"], tol=dict(abs_from_tmax=1),
         graph=dict(kind="line", xlabel="time in s", ylabel="temperature in °C", xmax=600, ymax=70, xstep=100, ystep=10,
                    lines=[dict(pts=[[0, "{T1}"], [600, "{T2}"]])]), not_with=["S77-22"])

@@ -207,7 +207,7 @@ typed("S45-12", "P6.3", 2, "In an electric bell, an electromagnet pulls an iron 
           "ferromagnetic": "Steel is ferromagnetic too. Say whether iron is magnetically hard or soft: it is soft.",
           "metal": "Say which type of magnetic material: iron is magnetically soft."},
       accept_if=[["soft", "magnetic"], ["soft", "magnetically"]], reject_words=["not", "hard", "magnet"],
-      not_with=["S45-14", "S45-18", "S45-19", "S45-63"])
+      not_with=["S45-14", "S45-18", "S45-19", "S45-63"], model="magnetically soft")
 
 typed("S45-13", "P6.3", 2, "Why is steel used to make permanent magnets?", "A short phrase",
       ["it keeps its magnetism", "keeps its magnetism", "it retains its magnetism", "it stays magnetised", "it stays magnetic", "it is magnetically hard",
@@ -264,7 +264,7 @@ typed("S45-13", "P6.3", 2, "Why is steel used to make permanent magnets?", "A sh
                  ["holds", "magnetism"], ["holds", "magnetic"], ["magnetism", "lasts"], ["magnetism", "last"],
                  ["doesnt", "lose"], ["does", "not", "lose"], ["dont", "lose"]],
       reject_words=["soft", "iron", "easy", "loses", "magnetise", "magnetize"],
-      not_with=["S45-15", "S45-16", "S45-28"])
+      not_with=["S45-15", "S45-16", "S45-28"], model="It keeps its magnetism")
 
 mcq("S45-14", "P6.3", 1, "Iron is a magnetically soft material. What does 'magnetically soft' mean?",
     [o("Easy to magnetise, and it loses its magnetism easily", True),
@@ -369,7 +369,7 @@ typed("S45-21", "P6.5", 2, "The south pole of a magnet is brought near one end o
           "opposite pole": "Right idea, but name the pole: the opposite of south is north.",
           "both": "Each end has one pole. The near end is north and the far end is south."},
       not_with=["S45-20", "S45-27", "S45-64"],
-      variants=[{"obj": "iron nail"}, {"obj": "steel paperclip"}, {"obj": "iron rod"}])
+      variants=[{"obj": "iron nail"}, {"obj": "steel paperclip"}, {"obj": "iron rod"}], model="north pole")
 
 twotier("S45-22", "P6.5", 3, "Either pole of a bar magnet will attract an unmagnetised iron bar.",
         "What happens to the iron bar when a pole of the magnet is brought near it?",
@@ -548,7 +548,7 @@ typed("S46-03", "P6.4", 1, "On a magnetic field diagram, the field lines are clo
       accept_if=[["stronger"], ["strong"], ["strongest"], ["greater"], ["higher", "strength"], ["bigger", "strength"], ["more", "strength"],
                  ["concentrated"], ["intense"], ["intensity"], ["denser"], ["dense"], ["force", "bigger"], ["force", "larger"], ["force", "greater"]],
       reject_words=["weaker", "weak", "weakest", "not", "less", "lower", "uniform", "smaller"],
-      not_with=["S46-04", "S46-05", "S46-62"])
+      not_with=["S46-04", "S46-05", "S46-62"], model="The field is stronger there")
 
 mcq("S46-04", "P6.4", 1, "{q}",
     [o("Close to each of the poles", True),
@@ -643,7 +643,7 @@ typed("S46-10", "P6.4", 1, "Magnetic field lines are drawn with arrows. Outside 
           "towards south": "That is where they point to. The question asks which pole they point away from: north.",
           "towards the south pole": "That is where they point to. The question asks which pole they point away from: north."},
       accept_if=[["north"]], reject_words=["south", "towards", "toward", "into", "not", "both", "neither", "to"],
-      not_with=["S46-01", "S46-61"])
+      not_with=["S46-01", "S46-61"], model="north pole")
 
 mcq("S46-11", "P6.6", 3, "A student plots a bar magnet's field with a plotting compass. Far from the magnet, the compass needle points the same way wherever it is placed. Why?",
     [o("The Earth's field is stronger there than the magnet's.", True),
@@ -1188,7 +1188,7 @@ typed("S47-18", "P6.8", 2, "The current in a wire is reversed. What happens to t
       accept_if=[["reverse"], ["reverses"], ["reversed"], ["opposite"], ["other", "way"], ["changes", "direction"], ["change", "direction"], ["flips"],
                  ["swaps"], ["switches", "direction"]],
       reject_words=["not", "doesnt", "same", "stronger", "weaker", "disappears", "no"],
-      not_with=["S47-05", "S47-06", "S47-61"])
+      not_with=["S47-05", "S47-06", "S47-61"], model="It reverses")
 
 mcq("S47-19", "P6.8", 2, "Which arrangement makes a plotting compass needle near a wire turn the most when the current is switched on?",
     [o("A large current, with the compass close to the wire", True),
@@ -1346,7 +1346,7 @@ typed("S47-30", "P6.8", 1, "A plotting compass sits close to a {mat} wire. Its n
                  ["right", "angles"], ["perpendicular"]],
       reject_words=["not", "doesnt", "nothing", "no", "stays", "attracted", "spins", "vibrates"],
       not_with=["S47-02", "S47-03", "S47-04", "S47-13", "S47-16", "S47-21", "S47-26", "S47-29"],
-      variants=[{"mat": "copper", "Mat": "Copper"}, {"mat": "aluminium", "Mat": "Aluminium"}])
+      variants=[{"mat": "copper", "Mat": "Copper"}, {"mat": "aluminium", "Mat": "Aluminium"}], model="It turns")
 
 spot("S47-31", "P6.8", 2, "A student explains an experiment with a long wire.",
      ["A long wire is connected to a cell and a switch.", "When the switch is closed, a current flows.", "A magnetic field is produced only near the cell.",

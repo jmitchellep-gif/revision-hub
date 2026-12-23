@@ -381,10 +381,11 @@ v = []
 for metal, ts, bad in [("copper", (41, 45, 63, 43), 63), ("aluminium", (58, 62, 85, 60), 85), ("brass", (92, 70, 95, 89), 70),
                        ("iron", (151, 147, 118, 152), 118), ("steel", (200, 196, 260, 204), 260), ("zinc", (66, 52, 69, 72), 52)]:
     good = [t for t in ts if t != bad]
-    v.append({"metal": metal, "t1": ts[0], "t2": ts[1], "t3": ts[2], "t4": ts[3], "s3": sum(good), "answer": round(sum(good) / 3, 9)})
+    v.append({"metal": metal, "t1": ts[0], "t2": ts[1], "t3": ts[2], "t4": ts[3], "s3": sum(good), "answer": round(sum(good) / 3, 9),
+              "sum3": " + ".join(str(t) for t in good), "bad": bad, "ans": "%g" % round(sum(good) / 3, 3)})
 numeric("S32-29", "P4.9", 2, "A student repeats the conduction test four times with a {metal} rod. The pin falls after {t1} s, {t2} s, {t3} s and {t4} s. One result is anomalous. Calculate the mean time, leaving out the anomalous result.",
         "s", v,
-        "Spot the result that doesn't fit the others, leave it out, then add the other three and divide by 3.",
+        "Spot the result that doesn't fit the others ({bad} s), leave it out, then add the other three and divide by 3.\nTotal = {sum3}\nTotal = {s3} s\nMean = {s3} ÷ 3\nMean = {ans} s",
         ["mean", "anomalous result"], wrong_from=["(t1+t2+t3+t4)/4", "s3/4", "(t1+t2+t3+t4)/3"], not_with=["S32-26"])
 
 spot("S32-30", "P4.6", 2, "A student explains why the handle of a metal pan gets hot when the pan is on a gas flame.",

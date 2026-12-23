@@ -10,6 +10,27 @@ def r6(x):
     return round(x, 9)
 
 
+def nf(x, sf=3):
+    """A worked-working number: whole numbers in full, others to sf significant figures; 10 000 and over with a space; − for minus."""
+    x = round(float(x), 9)
+    if x == int(x) and abs(x) < 1e6:
+        t = str(int(x))
+    else:
+        t = "%.*g" % (sf, x)
+        if "e" in t:
+            t = ("%f" % float(t)).rstrip("0").rstrip(".")
+    neg, t = t.startswith("-"), t.lstrip("-")
+    ip, _, fp = t.partition(".")
+    if len(ip) > 4:
+        ip = ip[:-3] + " " + ip[-3:]
+    return ("−" if neg else "") + ip + ("." + fp if fp else "")
+
+
+def setfb(item_id, fb):
+    """Give one split question (a, b or c) its own worked working."""
+    next(i for i in items if i["id"] == item_id)["feedback"] = fb
+
+
 # =====================================================================
 # S10 Falling objects and terminal velocity (P1.21)
 # =====================================================================
@@ -179,33 +200,32 @@ numeric("S10-09", "P1.21", 1, "{intro} At one moment the air resistance on him i
         ["resultant force", "weight", "air resistance"], wrong_from=["W+D", "W", "D", "m+D", "D-m"])
 split("S10-09", lambda v: 0 if "weight" in v["intro"] and "parachute" not in v["intro"] else 1 if "parachute" in v["intro"] else 2,
       notes=("weight given, speeding up", "parachute just opened", "mass given"), levels=(1, 2, 2))
+setfb("S10-09a", "The weight acts down and the air resistance acts up, so take the smaller force from the bigger one.\nResultant force = {W} − {D}\nResultant force = {answer} N")
+setfb("S10-09b", "The weight acts down and the air resistance acts up. With the parachute just open, the air resistance is the bigger force.\nResultant force = {D} − {W}\nResultant force = {answer} N")
+setfb("S10-09c", "Find his weight first, with g = 10 N/kg.\nW = m × g\nW = {m} × 10\nW = {W} N\nThe weight acts down and the air resistance acts up.\nResultant force = {W} − {D}\nResultant force = {answer} N")
 
 v = []
 for m in [60, 72, 85, 90, 55]:
     v.append({"desc": "A skydiver of mass %d kg falls" % m, "x": m, "m": m, "answer": m * 10})
 for name, g in [("hailstone", 2), ("shuttlecock", 5), ("table-tennis ball", 2.7), ("paper cone", 3), ("sycamore seed", 0.4)]:
-    v.append({"desc": "A %s of mass %s g falls" % (name, g), "x": g, "m": r6(g / 1000), "answer": r6(g / 100)})
+    v.append({"desc": "A %s of mass %s g falls" % (name, g), "x": g, "m": r6(g / 1000), "answer": r6(g / 100), "ms": nf(g / 1000), "ans": nf(g / 100)})
 for m, e, what in [(68, 12, "equipment"), (75, 15, "a parachute"), (62, 10, "a suit and pack"), (80, 14, "a parachute")]:
     v.append({"desc": "A parachutist of mass %d kg, carrying %s of mass %d kg, falls with the parachute open" % (m, what, e) if what == "a parachute"
-              else "A skydiver of mass %d kg, wearing %s of mass %d kg, falls" % (m, what, e), "x": m, "m": m + e, "answer": (m + e) * 10})
+              else "A skydiver of mass %d kg, wearing %s of mass %d kg, falls" % (m, what, e), "x": m, "e": e, "m": m + e, "answer": (m + e) * 10})
 numeric("S10-10", "P1.21", 2, "{desc} at terminal velocity. g = 10 N/kg. What is the size of the air resistance at this moment?", "N", v,
         "At terminal velocity the air resistance equals the weight. Weight = mass × g, with the mass in kg (grams ÷ 1000) and every mass that is falling added together.",
         ["terminal velocity", "weight", "air resistance"], wrong_from=["m", "x*10", "m/10", "x"])
 split("S10-10", lambda v: 0 if v["desc"].startswith("A skydiver of mass") and "wearing" not in v["desc"] else 1 if " g falls" in v["desc"] else 2,
       notes=("mass in kg", "mass in grams", "two masses to add"), levels=(2, 2, 3))
-for _it in items:
-    if _it["id"] == "S10-10a":
-        _it["feedback"] = "At terminal velocity the air resistance equals the weight. Weight = mass × g, with g as 10 N/kg."
-    elif _it["id"] == "S10-10b":
-        _it["feedback"] = "At terminal velocity the air resistance equals the weight. Change the mass to kg first (grams ÷ 1000), then weight = mass × 10 N/kg."
-    elif _it["id"] == "S10-10c":
-        _it["feedback"] = "At terminal velocity the air resistance equals the weight of everything that is falling. Add the two masses, then weight = total mass × 10 N/kg."
+setfb("S10-10a", "At terminal velocity the air resistance equals the weight.\nW = m × g\nW = {m} × 10\nW = {answer} N")
+setfb("S10-10b", "At terminal velocity the air resistance equals the weight. Change the mass to kg first: {x} g is {ms} kg.\nW = m × g\nW = {ms} × 10\nW = {ans} N")
+setfb("S10-10c", "At terminal velocity the air resistance equals the weight of everything that is falling.\nTotal mass = {x} + {e}\nTotal mass = {m} kg\nW = m × g\nW = {m} × 10\nW = {answer} N")
 
 v = []
 for m, D in [(80, 400), (60, 420), (75, 600), (50, 200), (90, 540), (70, 210), (100, 250), (64, 320)]:
-    v.append({"m": m, "D": D, "answer": r6((m * 10 - D) / m)})
+    v.append({"m": m, "D": D, "answer": r6((m * 10 - D) / m), "W": m * 10, "FR": m * 10 - D, "ans": nf((m * 10 - D) / m)})
 numeric("S10-11", "P1.21", 3, "A skydiver of mass {m} kg is falling. At one moment the air resistance on her is {D} N. g = 10 N/kg. What is the size of her downward acceleration at this moment?", "m/s²", v,
-        "Weight = mass × g.\nResultant force = weight − air resistance.\nThen resultant force = mass × acceleration: put the numbers in and divide the force by the mass. Using the weight alone (an acceleration of 10 m/s²) ignores the air resistance.",
+        "First her weight:\nW = m × g\nW = {m} × 10\nW = {W} N\nThe air resistance acts against the weight.\nResultant force = {W} − {D}\nResultant force = {FR} N\nThen the acceleration:\nF = m × a\n{FR} = {m} × a\na = {FR} ÷ {m}\na = {ans} m/s²\nUsing the weight alone (an acceleration of 10 m/s²) ignores the air resistance.",
         ["acceleration", "resultant force", "weight"], wrong_from=["D/m", "(m*10+D)/m", "m*10/m", "m*10-D", "(m-D)/m"])
 
 # ---------- reading the terminal velocity from a velocity-time graph ----------
@@ -382,8 +402,8 @@ mcq("S11-03", "P1.19", 1, "What is the stopping distance of a car?",
     ["stopping distance", "thinking distance", "braking distance"])
 
 numeric("S11-04", "P1.19", 1, "A car's thinking distance is {t} m and its braking distance is {b} m. What is its stopping distance?", "m",
-        [{"t": t, "b": b, "answer": r6(t + b)} for t, b in [(12, 24), (9, 14), (15, 38), (18, 55), (6, 6), (21, 75), (10.5, 13.5)]],
-        "Stopping distance = thinking distance + braking distance.",
+        [{"t": t, "b": b, "answer": r6(t + b), "ans": nf(t + b)} for t, b in [(12, 24), (9, 14), (15, 38), (18, 55), (6, 6), (21, 75), (10.5, 13.5)]],
+        "Stopping distance = thinking distance + braking distance\nStopping distance = {t} + {b}\nStopping distance = {ans} m",
         ["stopping distance", "thinking distance", "braking distance"], wrong_from=["b-t", "t*b", "b", "t"], not_with=["S11-01"])
 
 v = []
@@ -396,35 +416,40 @@ for vv, rt in [(72, 0.5), (54, 0.8), (90, 0.6), (108, 0.7), (36, 0.9)]:
 numeric("S11-05", "P1.20", 1, "A car travels at a steady {v} {vu}. The driver's reaction time is {rt} {ru}. What is the thinking distance?", "m", v,
         "Thinking distance = speed × reaction time, with the speed in m/s and the time in s (ms ÷ 1000; km/h ÷ 3.6).",
         ["thinking distance", "reaction time", "speed"], wrong_from=["v*rt", "vs/rs", "rs/vs", "vs+rs", "v*3.6*rs"])
+for _v in v:
+    _v.update(vS=nf(_v["vs"]), rS=nf(_v["rs"]), ans=nf(_v["answer"]))
 split("S11-05", lambda v: 1 if v["ru"] == "ms" else 2 if v["vu"] == "km/h" else 0,
       notes=("m/s and seconds", "reaction time in ms", "speed in km/h"))
+setfb("S11-05a", "Thinking distance = speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {ans} m")
+setfb("S11-05b", "Change the reaction time to seconds first: {rt} ms is {rS} s.\nThinking distance = speed × reaction time\nThinking distance = {v} × {rS}\nThinking distance = {ans} m")
+setfb("S11-05c", "Change the speed to m/s first: {v} km/h is {vS} m/s (divide by 3.6).\nThinking distance = speed × reaction time\nThinking distance = {vS} × {rt}\nThinking distance = {ans} m")
 
 numeric("S11-06", "P1.20", 2, "A car travels at {v} m/s. Its thinking distance is {d} m. What is the driver's reaction time?", "s",
-        [{"v": vv, "d": d, "answer": r6(d / vv)} for vv, d in [(20, 14), (15, 9), (25, 20), (30, 18), (12, 6), (18, 12.6), (22, 17.6)]],
-        "Thinking distance = speed × reaction time: substitute, then divide the thinking distance by the speed to find the reaction time.",
+        [{"v": vv, "d": d, "answer": r6(d / vv), "ans": nf(d / vv)} for vv, d in [(20, 14), (15, 9), (25, 20), (30, 18), (12, 6), (18, 12.6), (22, 17.6)]],
+        "Thinking distance = speed × reaction time\n{d} = {v} × reaction time\nReaction time = {d} ÷ {v}\nReaction time = {ans} s",
         ["reaction time", "thinking distance"], wrong_from=["d*v", "v/d", "d-v"])
 
 numeric("S11-07", "P1.19", 2, "A car travels at {v} m/s. The driver's reaction time is {rt} s and the braking distance is {b} m. What is the stopping distance?", "m",
-        [{"v": vv, "rt": rt, "b": b, "answer": r6(vv * rt + b)} for vv, rt, b in [(20, 0.7, 24), (15, 0.6, 14), (25, 0.8, 38), (30, 0.7, 54), (12, 0.5, 9), (18, 0.9, 20)]],
-        "First thinking distance = speed × reaction time.\nThen stopping distance = thinking distance + braking distance.",
+        [{"v": vv, "rt": rt, "b": b, "answer": r6(vv * rt + b), "td": nf(vv * rt), "ans": nf(vv * rt + b)} for vv, rt, b in [(20, 0.7, 24), (15, 0.6, 14), (25, 0.8, 38), (30, 0.7, 54), (12, 0.5, 9), (18, 0.9, 20)]],
+        "First the thinking distance:\nThinking distance = speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {td} m\nThen the stopping distance:\nStopping distance = thinking distance + braking distance\nStopping distance = {td} + {b}\nStopping distance = {ans} m",
         ["stopping distance", "thinking distance", "braking distance"], wrong_from=["v*rt", "b", "v*rt*b", "v+rt+b", "v/rt+b", "b-v*rt"])
 
 numeric("S11-08", "P1.20", 3, "A driver's reaction time is normally {r1} s. While she uses a phone it is {r2} s. How much longer is her stopping distance at {v} m/s when she uses the phone?", "m",
-        [{"v": vv, "r1": a, "r2": b, "answer": r6(vv * (b - a))} for vv, a, b in [(20, 0.7, 1.5), (25, 0.6, 1.4), (15, 0.8, 2.0), (30, 0.7, 1.2), (18, 0.5, 1.5), (22, 0.6, 1.1)]],
-        "Only the thinking distance changes: the braking distance doesn't depend on the driver. Extra distance = speed × extra reaction time.",
+        [{"v": vv, "r1": a, "r2": b, "answer": r6(vv * (b - a)), "dr": nf(b - a), "ans": nf(vv * (b - a))} for vv, a, b in [(20, 0.7, 1.5), (25, 0.6, 1.4), (15, 0.8, 2.0), (30, 0.7, 1.2), (18, 0.5, 1.5), (22, 0.6, 1.1)]],
+        "Only the thinking distance changes: the braking distance doesn't depend on the driver.\nExtra reaction time = {r2} − {r1}\nExtra reaction time = {dr} s\nExtra distance = speed × extra reaction time\nExtra distance = {v} × {dr}\nExtra distance = {ans} m",
         ["thinking distance", "reaction time", "stopping distance"], wrong_from=["v*r2", "v*r1", "v*(r2+r1)", "r2-r1"])
 
 SV = [(20, 0.6, 4.6), (15, 0.8, 3.8), (25, 0.6, 5.6), (30, 0.8, 5.8), (10, 1.0, 4.0), (18, 0.6, 4.2)]
 SG = dict(kind="line", xlabel="time in s", ylabel="velocity in m/s", xmax=6, ymax=30, xstep=0.2, ystep=5, lines=[dict(pts=[[0, "{v}"], ["{tr}", "{v}"], ["{ts}", 0]])])
 numeric("S11-09", "P1.19", 2, "A driver sees a hazard at time 0 and brakes. The graph shows the car's velocity until it stops. What is the thinking distance?", "m",
-        [{"v": a, "tr": b, "ts": c, "answer": r6(a * b)} for a, b, c in SV],
-        "The thinking distance is travelled at constant speed before the brakes come on: the area of the rectangle under the flat part, speed × reaction time.",
+        [{"v": a, "tr": b, "ts": c, "answer": r6(a * b), "ans": nf(a * b)} for a, b, c in SV],
+        "The thinking distance is travelled at a constant {v} m/s until the brakes come on at {tr} s: the area of the rectangle under the flat part.\nThinking distance = speed × reaction time\nThinking distance = {v} × {tr}\nThinking distance = {ans} m",
         ["thinking distance", "velocity-time graph", "reaction time"], wrong_from=["v*ts", "0.5*v*tr", "0.5*v*(ts-tr)", "v*(ts-tr)"],
         graph=SG, tol=dict(abs=0.6), not_with=["S11-10"])
 
 numeric("S11-10", "P1.19", 3, "A driver sees a hazard at time 0 and brakes. The graph shows the car's velocity until it stops. What is the braking distance?", "m",
-        [{"v": a, "tr": b, "ts": c, "answer": r6(0.5 * a * (c - b))} for a, b, c in SV],
-        "Braking distance is the area under the sloping part: a triangle, ½ × base (braking time) × height (speed). Multiplying the initial speed by the braking time gives twice the braking distance, because the speed falls steadily to zero.",
+        [{"v": a, "tr": b, "ts": c, "answer": r6(0.5 * a * (c - b)), "bt": nf(c - b), "ans": nf(0.5 * a * (c - b))} for a, b, c in SV],
+        "The braking distance is the area under the sloping part, from {tr} s to {ts} s: a triangle.\nBraking time = {ts} − {tr}\nBraking time = {bt} s\nBraking distance = ½ × base × height\nBraking distance = ½ × {bt} × {v}\nBraking distance = {ans} m\nMultiplying the initial speed by the braking time gives twice the braking distance, because the speed falls steadily to zero.",
         ["braking distance", "velocity-time graph"], wrong_from=["v*(ts-tr)", "0.5*v*ts", "v*ts", "v*tr", "0.5*v*ts+v*tr"],
         graph=SG, tol=dict(abs=1))
 
@@ -570,14 +595,14 @@ BG = [[0, 0], [5, 1.5], [10, 6], [15, 13.5], [20, 24], [25, 37.5], [30, 54]]
 DG = dict(kind="line", xlabel="speed in m/s", ylabel="distance in m", xmax=30, ymax=60, xstep=5, ystep=10,
           lines=[dict(pts=[[0, 0], [30, "{d}"]], label="T"), dict(pts=BG, label="B")])
 numeric("S11-19", "P1.19", 2, "The graph shows a car's thinking distance (line T) and braking distance (line B) at different speeds. Use it to find the car's stopping distance at {s} m/s.", "m",
-        [{"s": s, "d": d, "answer": r6(s * d / 30 + 0.06 * s * s)} for s in (10, 20, 30) for d in (18, 24, 30)],
-        "Read both distances at that speed and add them: stopping distance = thinking distance + braking distance.",
+        [{"s": s, "d": d, "answer": r6(s * d / 30 + 0.06 * s * s), "td": nf(s * d / 30), "bd": nf(0.06 * s * s), "ans": nf(s * d / 30 + 0.06 * s * s)} for s in (10, 20, 30) for d in (18, 24, 30)],
+        "Read both lines at {s} m/s: the thinking distance is {td} m and the braking distance is {bd} m.\nStopping distance = thinking distance + braking distance\nStopping distance = {td} + {bd}\nStopping distance = {ans} m",
         ["stopping distance", "thinking distance", "braking distance"], wrong_from=["s*d/30", "0.06*s*s", "0.06*s*s-s*d/30"],
         graph=DG, tol=dict(abs=2), not_with=["S11-20"])
 
 numeric("S11-20", "P1.20", 3, "The graph shows a car's thinking distance (line T) and braking distance (line B) at different speeds. What is the driver's reaction time?", "s",
-        [{"d": d, "answer": r6(d / 30)} for d in (18, 24, 27, 36, 42)],
-        "Thinking distance = speed × reaction time. Choose a point on line T where the speed is greater than zero, substitute, and divide the thinking distance by the speed.",
+        [{"d": d, "answer": r6(d / 30), "ans": nf(d / 30)} for d in (18, 24, 27, 36, 42)],
+        "Choose a point on line T where the speed is greater than zero, such as its end: {d} m at 30 m/s.\nThinking distance = speed × reaction time\n{d} = 30 × reaction time\nReaction time = {d} ÷ 30\nReaction time = {ans} s",
         ["reaction time", "thinking distance"], wrong_from=["30/d", "d", "d/60"],
         graph=DG, tol=dict(abs=0.07))
 
@@ -627,20 +652,22 @@ numeric("S12-01", "P1.22", 1, "{intro} {L0} {u} long. {mid} {L1} {u} long. {ask}
         ["extension", "length"], wrong_from=["L1+L0", "L1", "L1-L0", "L0"])
 split("S12-01", lambda v: 1 if v["u"] == "mm" else 2 if "2 N" in v["intro"] else 0,
       notes=("lengths in cm", "lengths in mm", "between two loads"), levels=(1, 2, 2))
+for _v in (x for it in items if it["id"].startswith("S12-01") for x in it["variants"]):
+    _v.update(mm=nf(_v["L1"] - _v["L0"]), ans=nf(_v["answer"]))
 for _it in items:
     if _it["id"] == "S12-01a":
-        _it["feedback"] = "Extension = stretched length − original length."
+        _it["feedback"] = "Extension = stretched length − original length\nExtension = {L1} − {L0}\nExtension = {ans} cm"
         _it["tests"]["wrong_from"] = ["L1+L0", "L1", "L0"]
     elif _it["id"] == "S12-01b":
-        _it["feedback"] = "Extension = stretched length − original length. The lengths are in mm, so divide by 10 to give the extension in cm."
+        _it["feedback"] = "Extension = stretched length − original length\nExtension = {L1} − {L0}\nExtension = {mm} mm\n= {ans} cm\nThere are 10 mm in 1 cm, so divide by 10."
         _it["tests"]["wrong_from"] = ["L1+L0", "L1", "L1-L0", "L0", "(L1-L0)/100"]
     elif _it["id"] == "S12-01c":
-        _it["feedback"] = "The extra stretch is the change in length: length with 5 N − length with 2 N."
+        _it["feedback"] = "The extra stretch is the change in length between the two loads.\nExtra stretch = {L1} − {L0}\nExtra stretch = {ans} cm"
         _it["tests"]["wrong_from"] = ["L1+L0", "L1", "L0"]
 
 numeric("S12-02", "P1.22", 2, "A student hangs a load on a spring. The spring's length is now {L1} cm and its extension is {e} cm. What was its original length?", "cm",
-        [{"L1": a, "e": b, "answer": r6(a - b)} for a, b in [(12.5, 4.5), (9.6, 3.2), (15.0, 6.5), (7.3, 2.8), (20.4, 11.4), (10.0, 2.5)]],
-        "Extension = stretched length − original length. Put the numbers in, then rearrange to find the original length.",
+        [{"L1": a, "e": b, "answer": r6(a - b), "ans": nf(a - b)} for a, b in [(12.5, 4.5), (9.6, 3.2), (15.0, 6.5), (7.3, 2.8), (20.4, 11.4), (10.0, 2.5)]],
+        "Extension = stretched length − original length\n{e} = {L1} − original length\nOriginal length = {L1} − {e}\nOriginal length = {ans} cm",
         ["extension", "original length"], wrong_from=["L1+e", "L1/e", "e"])
 
 v = []
@@ -660,8 +687,14 @@ numeric("S12-03", "P1.22", 1, "{desc} g = 10 N/kg. {ask}", "{u}", v,
         "The downward force on the spring is the weight of everything hanging from it: add the masses, convert grams to kilograms (÷ 1000) and multiply by 10 N/kg. "
         "Each 100 g adds 1 N and each 50 g adds 0.5 N.",
         ["weight", "force", "mass"], wrong_from=["(hanger+n*each)*10", "(hanger+n*each)/1000", "n*each/100", "n*10", "F*2", "F", "F*10", "F-1"])
+for _v in v:
+    _g = _v["hanger"] + _v["n"] * _v["each"]
+    _v.update(tg=nf(_g), tkg=nf(_g / 1000), sg=nf(_g - _v["hanger"]), ans=nf(_v["answer"]))
 split("S12-03", lambda v: 2 if v.get("count") else 1 if v["hanger"] else 0,
       notes=("masses only", "hanger and masses", "how many masses"), levels=(1, 2, 3))
+setfb("S12-03a", "The downward force on the spring is the weight of the masses hanging from it.\nTotal mass = {n} × {each}\nTotal mass = {tg} g\n= {tkg} kg\nW = m × g\nW = {tkg} × 10\nW = {ans} N")
+setfb("S12-03b", "The downward force on the spring is the weight of everything hanging from it, hanger included.\nTotal mass = {hanger} + ({n} × {each})\nTotal mass = {tg} g\n= {tkg} kg\nW = m × g\nW = {tkg} × 10\nW = {ans} N")
+setfb("S12-03c", "The downward force is the weight of the hanger and the slotted masses together.\nW = m × g\n{F} = m × 10\nm = {F} ÷ 10\nm = {tkg} kg\n= {tg} g\nTake away the 100 g hanger:\nSlotted masses = {tg} − 100\nSlotted masses = {sg} g\nNumber of masses = {sg} ÷ 50\nNumber of masses = {answer}")
 
 cols("S12-04", "P1.22", 1, "A student measures the length of a spring as she adds masses to it. A pointer is fixed to the bottom of the spring. Choose one answer in each column.",
      [("What she should measure the length with", [o("Metre rule", True),
@@ -803,13 +836,13 @@ numeric("S12-13", "P1.23", 2, "The graph shows how the extension of a spring cha
                    lines=[dict(pts=[[0, 0]] + [["{x%d}" % j, "{y%d}" % j] for j in range(len(CX) + 1)])]))
 
 numeric("S12-14", "P1.23", 2, "A spring obeys Hooke's law. A force of {F1} N stretches it by {e1} cm. What is its extension when the force is {F2} N? Neither force takes it past its limit of proportionality.", "cm",
-        [{"F1": a, "e1": b, "F2": c, "answer": r6(b * c / a)} for a, b, c in [(2, 3.0, 6), (4, 5.0, 6), (3, 4.5, 5), (5, 8.0, 2), (1.5, 2.4, 4.5), (4, 6.4, 7), (2.5, 4.0, 6)]],
-        "Extension is directly proportional to force. Find the extension for 1 N (e ÷ F), then multiply by the new force.",
+        [{"F1": a, "e1": b, "F2": c, "answer": r6(b * c / a), "per": nf(b / a), "ans": nf(b * c / a)} for a, b, c in [(2, 3.0, 6), (4, 5.0, 6), (3, 4.5, 5), (5, 8.0, 2), (1.5, 2.4, 4.5), (4, 6.4, 7), (2.5, 4.0, 6)]],
+        "Extension is directly proportional to force. Find the extension for 1 N, then multiply by the new force.\nExtension for 1 N = {e1} ÷ {F1}\nExtension for 1 N = {per} cm\nExtension at {F2} N = {per} × {F2}\nExtension at {F2} N = {ans} cm",
         ["Hooke's law", "directly proportional", "extension"], wrong_from=["e1+F2-F1", "e1*F1/F2", "F2", "e1*F2", "F2/e1"])
 
 numeric("S12-15", "P1.23", 3, "A spring obeys Hooke's law. A force of {F1} N stretches it by {e1} cm. What force stretches it by {e2} cm? This is below its limit of proportionality.", "N",
-        [{"F1": a, "e1": b, "e2": c, "answer": r6(a * c / b)} for a, b, c in [(2, 4.0, 10), (3, 4.5, 7.5), (4, 2.0, 3.5), (5, 6.0, 4.8), (6, 9.0, 12), (2.5, 3.0, 7.2)]],
-        "Force is proportional to extension. Find the force per cm (F ÷ e), then multiply by the new extension.",
+        [{"F1": a, "e1": b, "e2": c, "answer": r6(a * c / b), "pr": nf(a * c), "ans": nf(a * c / b)} for a, b, c in [(2, 4.0, 10), (3, 4.5, 7.5), (4, 2.0, 3.5), (5, 6.0, 4.8), (6, 9.0, 12), (2.5, 3.0, 7.2)]],
+        "Force is directly proportional to extension, so force ÷ extension stays the same.\n{F1} ÷ {e1} = force ÷ {e2}\nForce = ({F1} × {e2}) ÷ {e1}\nForce = {pr} ÷ {e1}\nForce = {ans} N",
         ["Hooke's law", "directly proportional"], wrong_from=["F1*e1/e2", "F1+e2-e1", "e2", "F1*e2"], not_with=["S12-14"])
 
 RB = [[F / 4, round(23 * (3 * (F / 28) ** 2 - 2 * (F / 28) ** 3), 2)] for F in range(29)]   # smooth S-shaped curve to 7 N, 23 cm
@@ -905,8 +938,8 @@ typed("S12-21", "P1.24", 2, "Complete the sentence. Elastic behaviour is the abi
       not_with=["S12-20", "S12-10", "S12-23", "S12-25", "S12-63"])
 
 numeric("S12-22", "P1.24", 2, "A spring is {L0} cm long. With a large load on it, it is {L1} cm long. When the load is removed, it is {L2} cm long. By how much is it now longer than its original length?", "cm",
-        [{"L0": a, "L1": b, "L2": c, "answer": r6(c - a)} for a, b, c in [(4.0, 9.5, 4.6), (5.0, 12.2, 5.8), (3.0, 8.4, 3.5), (6.0, 14.0, 7.2), (4.5, 10.0, 4.9), (5.5, 13.1, 6.4)]],
-        "Compare the unloaded length with the original length. A spring that stays longer has been stretched beyond its elastic limit: it hasn't behaved elastically.",
+        [{"L0": a, "L1": b, "L2": c, "answer": r6(c - a), "ans": nf(c - a)} for a, b, c in [(4.0, 9.5, 4.6), (5.0, 12.2, 5.8), (3.0, 8.4, 3.5), (6.0, 14.0, 7.2), (4.5, 10.0, 4.9), (5.5, 13.1, 6.4)]],
+        "Compare the unloaded length with the original length.\nExtra length = {L2} − {L0}\nExtra length = {ans} cm\nA spring that stays longer has been stretched beyond its elastic limit: it hasn't behaved elastically.",
         ["elastic behaviour", "extension"], wrong_from=["L1-L0", "L1-L2", "L2", "L1"])
 
 twotier("S12-23", "P1.24", 2, "Two springs, A and B, are each 5.0 cm long. Both are stretched with a heavy load. When the load is removed, spring A is 5.0 cm long and spring B is 5.8 cm long.",

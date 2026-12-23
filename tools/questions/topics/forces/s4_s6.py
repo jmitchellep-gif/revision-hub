@@ -11,6 +11,27 @@ def r6(x):
     return round(x, 6)
 
 
+def nf(x, sf=3):
+    """A worked-working number: whole numbers in full, others to sf significant figures; 10 000 and over with a space; − for minus."""
+    x = round(float(x), 9)
+    if x == int(x) and abs(x) < 1e6:
+        t = str(int(x))
+    else:
+        t = "%.*g" % (sf, x)
+        if "e" in t:
+            t = ("%f" % float(t)).rstrip("0").rstrip(".")
+    neg, t = t.startswith("-"), t.lstrip("-")
+    ip, _, fp = t.partition(".")
+    if len(ip) > 4:
+        ip = ip[:-3] + " " + ip[-3:]
+    return ("−" if neg else "") + ip + ("." + fp if fp else "")
+
+
+def setfb(item_id, fb):
+    """Give one split question (a, b or c) its own worked working."""
+    next(i for i in items if i["id"] == item_id)["feedback"] = fb
+
+
 def _split_by(item_id, notes, levels=(1, 2, 3)):
     """Split on the _b band index stored in each variant, then drop _b."""
     split(item_id, lambda v: v["_b"], notes=notes, levels=levels)
@@ -38,12 +59,12 @@ mcq("S4-01", "P1.6", 1, "Which of these describes the acceleration of an object?
 v = []
 for th, u, vv, t in [("runner", "2.0", "8.0", "3.0"), ("cyclist", "3.0", "9.0", "4.0"), ("car", "5.0", "20.0", "6.0"),
                      ("lift", "0", "2.4", "1.5"), ("train", "8.0", "20.0", "15"), ("skier", "4.0", "13.0", "5.0")]:
-    v.append({"th": th, "u": u, "v": vv, "t": t, "answer": r6((float(vv) - float(u)) / float(t))})
+    v.append({"th": th, "u": u, "v": vv, "t": t, "answer": r6((float(vv) - float(u)) / float(t)), "dv": nf(float(vv) - float(u)), "ans": nf((float(vv) - float(u)) / float(t))})
 numeric("S4-02", "P1.6", 2, "A {th} speeds up from {u} m/s to {v} m/s in {t} s. Calculate the acceleration. Give the unit.",
         {"ask": True, "accept": ["m/s²", "m/s2", "m/s^2", "ms-2", "m s-2", "ms^-2", "m s^-2", "ms⁻²", "m s⁻²", "m/s/s", "m/s per s", "metres per second squared",
                                  "metres per second per second", "meters per second squared", "meters per second per second", "m/s per second", "m per s squared", "m/s squared",
                                  "metre per second squared", "meter per second squared", "metre per second per second", "meter per second per second", "m/(s^2)", "m/(s²)"]},
-        v, "Acceleration is the change in velocity ÷ time: a = (v − u) ÷ t. Its unit is metres per second squared, m/s²: the velocity changes by that many m/s every second.",
+        v, "a = (v − u) ÷ t\na = ({v} − {u}) ÷ {t}\na = {dv} ÷ {t}\na = {ans} m/s²\nThe velocity changes by {ans} m/s every second, so the unit is metres per second squared, m/s².",
         ["acceleration", "m/s²"], wrong_from=["v/t", "(v-u)*t", "t/(v-u)", "(v+u)/t"])
 
 v = []
@@ -53,20 +74,21 @@ for th, u, vv, t, b in [("car", 0, 24, 8, 0), ("cyclist", 0, 6, 4, 0), ("train",
     su = "km/h" if b == 2 else "m/s"
     us, vs = (KMH[u] if u else 0, KMH[vv]) if b == 2 else (u, vv)
     verb = ("starts from rest and accelerates steadily until it reaches %s %s" % (vv, su)) if u == 0 else ("speeds up from %s %s to %s %s" % (u, su, vv, su))
-    v.append({"th": th, "verb": verb, "u": u, "v": vv, "t": t, "answer": r6((vs - us) / t), "_b": b})
+    v.append({"th": th, "verb": verb, "u": u, "v": vv, "t": t, "answer": r6((vs - us) / t), "_b": b, "us": nf(us), "vs": nf(vs), "dv": nf(vs - us), "ans": nf((vs - us) / t),
+              "cv": ("%s km/h is %s m/s and %s km/h is %s m/s." % (u, nf(us), vv, nf(vs))) if u else ("%s km/h is %s m/s." % (vv, nf(vs)))})
 numeric("S4-03", "P1.6", 1, "A {th} {verb} in {t} s. What is its acceleration?", "m/s²", v,
         "Acceleration is the change in velocity ÷ time: a = (v − u) ÷ t, with velocities in m/s and time in s.\nTo change km/h to m/s, divide by 3.6 (36 km/h = 10 m/s).",
         ["acceleration", "change in velocity"], wrong_from=["v/t", "(v-u)*t", "t/(v-u)", "(v-u)/t", "(v+u)/t"])
 _split_by("S4-03", notes=("from rest", "from a moving start", "speeds in km/h"))
-for _it in items:
-    if _it["id"] in ("S4-03a", "S4-03b"):
-        _it["feedback"] = "Acceleration is the change in velocity ÷ time: a = (v − u) ÷ t, with velocities in m/s and time in s."
+setfb("S4-03a", "Starting from rest, u = 0.\na = (v − u) ÷ t\na = ({v} − 0) ÷ {t}\na = {ans} m/s²")
+setfb("S4-03b", "a = (v − u) ÷ t\na = ({v} − {u}) ÷ {t}\na = {dv} ÷ {t}\na = {ans} m/s²")
+setfb("S4-03c", "Change the speeds to m/s first: divide km/h by 3.6. {cv}\na = (v − u) ÷ t\na = ({vs} − {us}) ÷ {t}\na = {dv} ÷ {t}\na = {ans} m/s²")
 
 v = []
 for th, u, vv, t in [("car", 20, 0, 4), ("car", 24, 0, 5), ("cyclist", 12, 4, 4), ("train", 30, 10, 8), ("bus", 15, 0, 6), ("lorry", 25, 5, 5), ("runner", 9, 3, 2.5)]:
-    v.append({"th": th, "u": u, "v": vv, "to": "rest" if vv == 0 else "%s m/s" % vv, "t": t, "answer": r6((vv - u) / t)})
+    v.append({"th": th, "u": u, "v": vv, "to": "rest" if vv == 0 else "%s m/s" % vv, "t": t, "answer": r6((vv - u) / t), "dv": nf(vv - u), "ans": nf((vv - u) / t)})
 numeric("S4-04", "P1.6", 2, "A {th} slows down from {u} m/s to {to} in {t} s. Calculate its acceleration.", "m/s²", v,
-        "a = (v − u) ÷ t, where u is the starting velocity and v the final one. Taking the direction of travel as positive, slowing down makes v − u negative, so the acceleration is negative. Give the signed acceleration.",
+        "u is the starting velocity and v the final one. Taking the direction of travel as positive, slowing down makes v − u negative, so the acceleration is negative.\na = (v − u) ÷ t\na = ({v} − {u}) ÷ {t}\na = {dv} ÷ {t}\na = {ans} m/s²",
         ["acceleration", "deceleration"], wrong_from=["(u-v)/t", "u/t", "(v-u)*t", "(u+v)/t"], not_with=["S4-10"])
 
 v = []
@@ -82,11 +104,14 @@ for th, u, a, t, b in [("car", 0, 2.5, 4, 0), ("motorbike", 0, 3, 5, 0), ("train
     else:
         txt = "A %s moving at %s m/s slows down with a deceleration of %s m/s² for %s s." % (th, u, a, t)
         ans = u - a * t
-    v.append({"txt": txt, "u": u, "a": a, "t": t, "answer": r6(ans), "_b": b})
+    v.append({"txt": txt, "u": u, "a": a, "t": t, "answer": r6(ans), "_b": b, "at": nf(a * t), "ans": nf(ans)})
 numeric("S4-05", "P1.6", 2, "{txt} What is its velocity at the end of this time?", "m/s", v,
         "Use v = u + at, taking forwards as positive. When the object speeds up, a is positive. When it slows down, a is minus the stated deceleration.",
         ["acceleration", "change in velocity"], wrong_from=["a/t", "t/a", "a*t", "u+a*t", "u-a*t", "u*a*t"])
 _split_by("S4-05", notes=("from rest", "speeding up from a moving start", "slowing down"))
+setfb("S4-05a", "Starting from rest, u = 0.\na = (v − u) ÷ t\n{a} = (v − 0) ÷ {t}\nv = {a} × {t}\nv = {ans} m/s")
+setfb("S4-05b", "a = (v − u) ÷ t\n{a} = (v − {u}) ÷ {t}\nv − {u} = {a} × {t}\nv − {u} = {at}\nv = {ans} m/s")
+setfb("S4-05c", "Taking forwards as positive, slowing down makes the acceleration negative: a is −{a} m/s².\na = (v − u) ÷ t\n−{a} = (v − {u}) ÷ {t}\nv − {u} = −{a} × {t}\nv − {u} = −{at}\nv = {ans} m/s")
 
 v = []
 for th, u, vv, a, b in [("car", 0, 20, 4, 0), ("cyclist", 0, 12, 1.5, 0), ("train", 0, 9, 0.5, 0), ("motorbike", 0, 30, 2.5, 0), ("bus", 0, 6, 0.4, 0),
@@ -95,20 +120,21 @@ for th, u, vv, a, b in [("car", 0, 20, 4, 0), ("cyclist", 0, 12, 1.5, 0), ("trai
     su = "km/h" if b == 2 else "m/s"
     us, vs = (KMH[u] if u else 0, KMH[vv]) if b == 2 else (u, vv)
     verb = ("from rest to %s %s" % (vv, su)) if u == 0 else ("from %s %s to %s %s" % (u, su, vv, su))
-    v.append({"th": th, "verb": verb, "u": u, "v": vv, "a": a, "answer": r6((vs - us) / a), "_b": b})
+    v.append({"th": th, "verb": verb, "u": u, "v": vv, "a": a, "answer": r6((vs - us) / a), "_b": b, "us": nf(us), "vs": nf(vs), "dv": nf(vs - us), "ans": nf((vs - us) / a),
+              "cv": ("%s km/h is %s m/s and %s km/h is %s m/s." % (u, nf(us), vv, nf(vs))) if u else ("%s km/h is %s m/s." % (vv, nf(vs)))})
 numeric("S4-06", "P1.6", 2, "A {th} accelerates steadily at {a} m/s² {verb}. How long does this take?", "s", v,
         "a = (v − u) ÷ t, with the velocities in m/s (km/h ÷ 3.6). Put the numbers in, then rearrange to find t.",
         ["acceleration", "time"], wrong_from=["(v-u)*a", "a/(v-u)", "v/a", "(v-u)/a", "(v+u)/a"])
 _split_by("S4-06", notes=("from rest", "from a moving start", "speeds in km/h"), levels=(1, 2, 3))
-for _it in items:
-    if _it["id"] in ("S4-06a", "S4-06b"):
-        _it["feedback"] = "a = (v − u) ÷ t. Put the numbers in, then rearrange to find t."
+setfb("S4-06a", "Starting from rest, u = 0.\na = (v − u) ÷ t\n{a} = ({v} − 0) ÷ t\nt = {v} ÷ {a}\nt = {ans} s")
+setfb("S4-06b", "a = (v − u) ÷ t\n{a} = ({v} − {u}) ÷ t\n{a} = {dv} ÷ t\nt = {dv} ÷ {a}\nt = {ans} s")
+setfb("S4-06c", "Change the speeds to m/s first: divide km/h by 3.6. {cv}\na = (v − u) ÷ t\n{a} = ({vs} − {us}) ÷ t\n{a} = {dv} ÷ t\nt = {dv} ÷ {a}\nt = {ans} s")
 
 v = []
 for th, vv, a, t in [("car", 25, 2, 5), ("motorbike", 30, 1.5, 8), ("cyclist", 16, 0.5, 12), ("train", 20, 0.8, 15), ("bus", 12, 0.4, 20), ("van", 27, 3, 4)]:
-    v.append({"th": th, "v": vv, "a": a, "t": t, "answer": r6(vv - a * t)})
+    v.append({"th": th, "v": vv, "a": a, "t": t, "answer": r6(vv - a * t), "at": nf(a * t), "ans": nf(vv - a * t)})
 numeric("S4-07", "P1.6", 3, "A {th} accelerates steadily at {a} m/s² for {t} s. At the end of this time its velocity is {v} m/s. What was its velocity at the start?", "m/s", v,
-        "a = (v − u) ÷ t. Put the numbers in, then rearrange to find u: the change in velocity is taken away from the final velocity.",
+        "a = (v − u) ÷ t\n{a} = ({v} − u) ÷ {t}\n{a} × {t} = {v} − u\n{at} = {v} − u\nu = {v} − {at}\nu = {ans} m/s",
         ["acceleration", "change in velocity"], wrong_from=["v+a*t", "a*t", "v-a/t", "v/(a*t)", "v-a"])
 
 twotier("S4-08", "P1.6", 2,
@@ -202,7 +228,12 @@ numeric("S4-13", "P1.10", 2, "{txt} What is its speed {q}?", "m/s", v,
 for _it in items:
     if _it["id"] == "S4-13":
         _it["not_with"] = ["S4-18", "S4-21"]
+for _v in v:
+    _v.update(uu=nf(_v["u"] ** 2), tas=nf(2 * _v["a"] * _v["s"]), v2=nf(_v["u"] ** 2 + 2 * _v["a"] * _v["s"]), ans=nf(_v["answer"]))
 _split_by("S4-13", notes=("from rest, acceleration given", "dropped: a = g", "moving start"), levels=(2, 2, 3))
+setfb("S4-13a", "No time is given, so use v² = u² + (2 × a × s). Starting from rest, u = 0.\nv² = u² + (2 × a × s)\nv² = 0 + (2 × {a} × {s})\nv² = {v2}\nv = √{v2}\nv = {ans} m/s")
+setfb("S4-13b", "No time is given, so use v² = u² + (2 × a × s). Dropped from rest, u = 0. With no air resistance, a falling object accelerates at g, 10 m/s².\nv² = u² + (2 × a × s)\nv² = 0 + (2 × 10 × {s})\nv² = {v2}\nv = √{v2}\nv = {ans} m/s")
+setfb("S4-13c", "No time is given, so use v² = u² + (2 × a × s).\nv² = u² + (2 × a × s)\nv² = {u}² + (2 × {a} × {s})\nv² = {uu} + {tas}\nv² = {v2}\nv = √{v2}\nv = {ans} m/s")
 
 v = []
 for u, a, b in [(20, 5, 0), (18, 6, 0), (30, 7.5, 0), (12, 4, 0), (24, 8, 0), (15, 5, 0)]:
@@ -215,7 +246,13 @@ numeric("S4-14", "P1.10", 2, "A car travelling at {u} {su} brakes with a steady 
         "Use v² = u² + (2 × a × s), with a negative for slowing down. Put the numbers in, then rearrange to find s.\nThe speeds must be in m/s (km/h ÷ 3.6); v = 0 when the car stops.",
         ["v² = u² + 2as", "braking distance"],
         wrong_from=["u**2/a", "u/(2*a)", "(u-v)**2/(2*a)", "u/a", "(u**2+v**2)/(2*a)", "u**2/(2*a)", "(u**2-v**2)/a"])
+for _v in v:
+    _u = KMH[_v["u"]] if _v["su"] == "km/h" else _v["u"]
+    _v.update(us=nf(_u), uu=nf(_u ** 2), vv=nf(_v["v"] ** 2), dd=nf(_u ** 2 - _v["v"] ** 2), a2=nf(2 * _v["a"]), ans=nf(_v["answer"]))
 _split_by("S4-14", notes=("stops, m/s", "stops, speed in km/h", "slows but doesn't stop"))
+setfb("S4-14a", "Taking forwards as positive, a is −{a} m/s² because the car slows down, and v = 0 when it stops.\nv² = u² + (2 × a × s)\n0 = {u}² + (2 × −{a} × s)\n0 = {uu} − ({a2} × s)\n{a2} × s = {uu}\ns = {uu} ÷ {a2}\ns = {ans} m")
+setfb("S4-14b", "The speed must be in m/s: {u} km/h is {us} m/s (divide by 3.6). Taking forwards as positive, a is −{a} m/s², and v = 0 when the car stops.\nv² = u² + (2 × a × s)\n0 = {us}² + (2 × −{a} × s)\n0 = {uu} − ({a2} × s)\n{a2} × s = {uu}\ns = {uu} ÷ {a2}\ns = {ans} m")
+setfb("S4-14c", "Taking forwards as positive, a is −{a} m/s² because the car slows down.\nv² = u² + (2 × a × s)\n{v}² = {u}² + (2 × −{a} × s)\n{vv} = {uu} − ({a2} × s)\n{a2} × s = {uu} − {vv}\n{a2} × s = {dd}\ns = {dd} ÷ {a2}\ns = {ans} m")
 
 v = []
 for th, vv, s in [("car", 20, 50), ("cyclist", 6, 9), ("train", 30, 450), ("sprinter", 10, 25), ("plane", 70, 1400)]:
@@ -231,14 +268,18 @@ numeric("S4-15", "P1.10", 2, "{txt}", "m/s²", v,
         "v² = u² + (2 × a × s). Put the numbers in, then rearrange to find a. Square each speed before you subtract.",
         ["v² = u² + 2as", "acceleration"],
         wrong_from=["(v-u)**2/(2*s)", "(v**2-u**2)/s", "(v-u)/(2*s)", "(v**2+u**2)/(2*s)", "(v-u)/s", "v/s", "u/s", "u**2/s", "v**2/s"])
+for _v in v:
+    _v.update(uu=nf(_v["u"] ** 2), vv=nf(_v["v"] ** 2), dd=nf(_v["v"] ** 2 - _v["u"] ** 2), s2=nf(2 * _v["s"]), ans=nf(_v["answer"]))
 _split_by("S4-15", notes=("from rest", "stops: deceleration", "between two speeds"), levels=(2, 2, 3))
+setfb("S4-15a", "Starting from rest, u = 0.\nv² = u² + (2 × a × s)\n{v}² = 0 + (2 × a × {s})\n{vv} = {s2} × a\na = {vv} ÷ {s2}\na = {ans} m/s²")
+setfb("S4-15c", "Square each speed before you subtract.\nv² = u² + (2 × a × s)\n{v}² = {u}² + (2 × a × {s})\n{vv} = {uu} + ({s2} × a)\n{s2} × a = {vv} − {uu}\n{s2} × a = {dd}\na = {dd} ÷ {s2}\na = {ans} m/s²")
 for _it in items:
     if _it["id"] == "S4-15b":
         # Edexcel allows a negative answer from v² = u² + 2as when a deceleration is asked for. Needs engine support
         # (mark.js) to accept −answer as well; until then the feedback explains the sign.
         _it["either_sign"] = True
-        _it["feedback"] = ("Put the numbers into v² = u² + (2 × a × s), with a final speed of 0, then rearrange to find a. It is negative because the car slows down. "
-                           "The deceleration is the size of that answer. Square the speed before you divide.")
+        _it["feedback"] = ("The car stops, so v = 0.\nv² = u² + (2 × a × s)\n0 = {u}² + (2 × a × {s})\n0 = {uu} + ({s2} × a)\n{s2} × a = −{uu}\na = −{uu} ÷ {s2}\na = −{ans} m/s²\n"
+                           "a is negative because the car slows down. The deceleration is the size of that answer.\nDeceleration = {ans} m/s²")
 
 v = [{"s": s, "answer": r6((20 * s) ** 0.5)} for s in (7.2, 1.8, 3.2, 0.8, 11.25, 2.45)]
 numeric("S4-16", "P1.10", 3, "A ball is thrown straight up. It rises {s} m before it stops for an instant. Air resistance can be ignored. Take g = 10 N/kg. At what speed was the ball thrown?", "m/s", v,
@@ -306,9 +347,10 @@ cols("S4-21", "P1.10", 2,
 
 v = []
 for km, a in [("1.2", 1.5), ("1.6", 2), ("1.0", 3.2), ("0.625", 2), ("1.6", 0.5), ("2.45", 1)]:
-    v.append({"km": km, "a": a, "answer": r6((2 * a * float(km) * 1000) ** 0.5)})
+    v.append({"km": km, "a": a, "answer": r6((2 * a * float(km) * 1000) ** 0.5), "sm": nf(float(km) * 1000), "v2": nf(2 * a * float(km) * 1000)})
+    v[-1]["ans"] = nf(v[-1]["answer"])
 numeric("S4-22", "P1.10", 3, "A plane starts from rest and accelerates steadily at {a} m/s² along a runway. It takes off after travelling {km} km. What is its take-off speed?", "m/s", v,
-        "Change km to m first (× 1000).\nThen use v² = u² + (2 × a × s), starting from rest, and take the square root.",
+        "Change km to m first: {km} km is {sm} m. Starting from rest, u = 0.\nv² = u² + (2 × a × s)\nv² = 0 + (2 × {a} × {sm})\nv² = {v2}\nv = √{v2}\nv = {ans} m/s",
         ["v² = u² + 2as", "unit conversion"], wrong_from=["Math.sqrt(2*a*km)", "2*a*km*1000", "Math.sqrt(a*km*1000)", "2*a*km", "Math.sqrt(2*a*km*100)"])
 
 # ---- S4 Spot the error practice ----
@@ -492,19 +534,22 @@ v = []
 for u, t0, v1, t1, b in [(0, 0, 20, 4, 0), (0, 0, 15, 5, 0), (0, 0, 20, 8, 0), (0, 0, 15, 10, 0), (0, 0, 30, 6, 0),
                          (5, 0, 25, 10, 1), (10, 0, 30, 8, 1), (5, 0, 20, 4, 1), (10, 0, 25, 10, 1), (20, 0, 30, 8, 1), (15, 0, 30, 6, 1),
                          (10, 4, 30, 14, 2), (5, 6, 20, 10, 2), (15, 2, 30, 12, 2), (10, 4, 25, 10, 2), (5, 4, 25, 8, 2)]:
-    v.append({"u": u, "t0": t0, "v1": v1, "t1": t1, "answer": r6((v1 - u) / (t1 - t0)), "_b": b})
+    v.append({"u": u, "t0": t0, "v1": v1, "t1": t1, "answer": r6((v1 - u) / (t1 - t0)), "_b": b, "dv": nf(v1 - u), "dt": nf(t1 - t0), "ans": nf((v1 - u) / (t1 - t0))})
 numeric("S5-11", "P1.8", 1, "The graph shows how the velocity of a car changes. What is its acceleration between {t0} s and {t1} s?", "m/s²", v,
         "The acceleration is the gradient: change in velocity ÷ change in time. Read the velocity and the time at both ends of the sloping section and subtract.",
         ["gradient", "acceleration", "velocity-time graph"], wrong_from=["v1/t1", "(v1-u)/t1", "(v1-u)*(t1-t0)", "(t1-t0)/(v1-u)", "v1/(t1-t0)"],
         graph=dict(VT, xmax=20, xstep=2, ymax=35, ystep=5, lines=[dict(pts=[[0, "{u}"], ["{t0}", "{u}"], ["{t1}", "{v1}"], [20, "{v1}"]])]))
 _split_by("S5-11", notes=("from rest at 0 s", "from a moving start", "a later section"))
+setfb("S5-11a", "The acceleration is the gradient of the line. Read the velocity at the end of the sloping section; the car starts from rest at 0 s.\na = (v − u) ÷ t\na = ({v1} − 0) ÷ {t1}\na = {ans} m/s²")
+setfb("S5-11b", "The acceleration is the gradient of the line. Read the velocity at both ends of the sloping section.\na = (v − u) ÷ t\na = ({v1} − {u}) ÷ {t1}\na = {dv} ÷ {t1}\na = {ans} m/s²")
+setfb("S5-11c", "The acceleration is the gradient of the sloping section. Read the velocity and the time at both ends of it.\na = (v − u) ÷ t\na = ({v1} − {u}) ÷ ({t1} − {t0})\na = {dv} ÷ {dt}\na = {ans} m/s²")
 for _it in items:
     if _it["id"] in ("S5-11a", "S5-11b"):   # t0 = 0: no zero-length first segment
         _it["graph"] = dict(VT, xmax=20, xstep=2, ymax=35, ystep=5, lines=[dict(pts=[[0, "{u}"], ["{t1}", "{v1}"], [20, "{v1}"]])])
 
-v = [{"v1": v1, "t1": t1, "t2": t2, "answer": r6(-v1 / (t2 - t1))} for v1, t1, t2 in [(30, 4, 10), (30, 10, 20), (15, 8, 18), (20, 6, 14), (10, 12, 20)]]
+v = [{"v1": v1, "t1": t1, "t2": t2, "answer": r6(-v1 / (t2 - t1)), "dt": nf(t2 - t1), "ans": nf(-v1 / (t2 - t1))} for v1, t1, t2 in [(30, 4, 10), (30, 10, 20), (15, 8, 18), (20, 6, 14), (10, 12, 20)]]
 numeric("S5-12", "P1.8", 2, "The graph shows a car slowing down to a stop. Calculate its acceleration between {t1} s and {t2} s.", "m/s²", v,
-        "Gradient = change in velocity ÷ change in time, here (0 − starting velocity) ÷ time taken. The velocity falls, so the acceleration is negative. Examiners do not accept a positive value here.",
+        "The acceleration is the gradient of the sloping section. The car slows from {v1} m/s to 0.\na = (v − u) ÷ t\na = (0 − {v1}) ÷ ({t2} − {t1})\na = −{v1} ÷ {dt}\na = {ans} m/s²\nThe velocity falls, so the acceleration is negative. Examiners do not accept a positive value here.",
         ["gradient", "acceleration", "deceleration"], wrong_from=["v1/(t2-t1)", "v1/t2", "-v1/t2", "(t2-t1)/v1", "-v1*(t2-t1)"],
         graph=dict(VT, xmax=20, xstep=2, ymax=35, ystep=5, lines=[dict(pts=[[0, "{v1}"], ["{t1}", "{v1}"], ["{t2}", 0], [20, 0]])]))
 
@@ -582,11 +627,17 @@ numeric("S5-18", "P1.9", 1, "The graph shows how the velocity of a car changes. 
         "Distance = area between the line and the time axis. Split it into rectangles (base × height) and triangles (½ × base × height), and add them.",
         ["area", "distance", "velocity-time graph"], wrong_from=["v1*te", "u*te", "v1*(t2-t1)", "(u+v1)*t1", "v1/te", "0.5*v1*te", "0.5*v1*t1"],
         graph=dict(VT, xmax=20, xstep=2, ymax=35, ystep=5, lines=[dict(pts=[[0, "{u}"], ["{t1}", "{v1}"], ["{t2}", "{v1}"], ["{t3}", "{v3}"]])]))
+for _v in v:
+    _v.update(dv=nf(_v["v1"] - _v["u"]), d2=nf(_v["t2"] - _v["t1"]), d3=nf(_v["t3"] - _v["t2"]), R=nf(_v["t1"] * _v["u"]), T=nf(0.5 * _v["t1"] * (_v["v1"] - _v["u"])),
+              A1=nf(0.5 * _v["t1"] * _v["v1"]), A2=nf((_v["t2"] - _v["t1"]) * _v["v1"]), A3=nf(0.5 * (_v["t3"] - _v["t2"]) * _v["v1"]), ans=nf(_v["answer"]))
 _split_by("S5-18", notes=("triangle", "trapezium (moving start)", "whole journey"))
+setfb("S5-18a", "The distance travelled is the area under the line: here a triangle.\nDistance = ½ × base × height\nDistance = ½ × {t1} × {v1}\nDistance = {ans} m")
+setfb("S5-18b", "The distance travelled is the area under the line: a rectangle {u} m/s high, with a triangle on top of it.\nDistance = ({t1} × {u}) + (½ × {t1} × {dv})\nDistance = {R} + {T}\nDistance = {ans} m")
+setfb("S5-18c", "The distance travelled is the area under the line: a triangle, a rectangle, then another triangle.\nDistance = (½ × {t1} × {v1}) + ({d2} × {v1}) + (½ × {d3} × {v1})\nDistance = {A1} + {A2} + {A3}\nDistance = {ans} m")
 
-v = [{"n": n, "dv": dv, "dt": dt, "answer": r6(n * dv * dt)} for n, dv, dt in [(9, 2, 5), (12, 5, 2), (14, 2, 10), (8, 0.5, 4), (11, 2, 2), (10, 4, 5)]]
+v = [{"n": n, "dv": dv, "dt": dt, "answer": r6(n * dv * dt), "sq": nf(dv * dt), "ans": nf(n * dv * dt)} for n, dv, dt in [(9, 2, 5), (12, 5, 2), (14, 2, 10), (8, 0.5, 4), (11, 2, 2), (10, 4, 5)]]
 numeric("S5-19", "P1.9", 2, "The area under a curved velocity-time graph is about {n} large squares. On this graph, each large square is {dv} m/s high and {dt} s wide. Estimate the distance travelled.", "m", v,
-        "One large square stands for (velocity) × (time), which is a distance. Distance = number of squares × the distance one square stands for.",
+        "One large square stands for a velocity × a time, which is a distance.\nOne square = {dv} × {dt}\nOne square = {sq} m\nDistance = {n} × {sq}\nDistance = {ans} m",
         ["area", "distance"], wrong_from=["n*dv", "n*dt", "n*dv/dt", "n*dt/dv", "dv*dt", "n+dv*dt"])
 
 twotier("S5-20", "P1.9", 2,

@@ -20,6 +20,32 @@ def f(x):
     return float(x)
 
 
+def g(x, n=3):
+    """A number as text for worked working: n significant figures, no float noise or trailing zeros, 10 000 and up in groups of three."""
+    import math
+    x = float(x)
+    if x == 0:
+        return "0"
+    d = n - 1 - math.floor(math.log10(abs(x)))
+    y = round(x, d)
+    s = "%.*f" % (max(d, 0), y)
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    i, _, f = s.partition(".")
+    if len(i.lstrip("-")) > 4:
+        i = "{:,}".format(int(i)).replace(",", " ")
+    return (i + ("." + f if f else "")).replace("-", "−")
+
+
+def work(ids, fb, f=None):
+    """Worked working after split(): fb sets the steps out one per line; f(v) adds the fields the steps use to each variant."""
+    for it in items:
+        if it["id"] in ids.split():
+            it["feedback"] = fb
+            for v in (it["variants"] if f else []):
+                v.update(f(v))
+
+
 def _split_by(item_id, notes=("easier numbers", "medium numbers", "harder numbers"), levels=(1, 2, 3)):
     """Split on the _b band index stored in each variant, then drop _b."""
     split(item_id, lambda v: v["_b"], notes=notes, levels=levels)
@@ -399,6 +425,9 @@ numeric("S16-30", "P2.9", 2,
         "V = I × R, using the current in amps (1 mA is 0.001 A): substitute, then divide the voltage by the current. For a lamp this gives its resistance at that voltage only.",
         ["resistance", "milliamp"], wrong_from=["Ia/V", "V*Ia", "V/I"])
 _split_by("S16-30", notes=("whole numbers", "decimals", "current in mA"))
+_f30 = lambda v: {"Vn": v["V"], "In": v["I"], "ans": g(v["answer"])}
+work("S16-30a S16-30b", "V = I × R\n{V} = {I} × R\nR = {Vn} ÷ {In}\nR = {ans} Ω\nFor a filament lamp this is its resistance at this voltage only.", _f30)
+work("S16-30c", "Change mA to A first.\nI = {I} ÷ 1000\nI = {Ia} A\nV = I × R\n{V} = {Ia} × R\nR = {V} ÷ {Ia}\nR = {ans} Ω\nFor a filament lamp this is its resistance at this voltage only.", _f30)
 
 S16P = ([("1.5", "0.20", "A", "3.0", 0), ("2.0", "0.30", "A", "6.0", 0), ("4.0", "0.50", "A", "2.0", 0)]
         + [("2.0", "0.40", "A", "5.0", 1), ("3.0", "0.24", "A", "4.5", 1), ("5.0", "0.60", "A", "8.0", 1)]
@@ -409,13 +438,16 @@ numeric("S16-31", "P2.9", 2,
         "At constant temperature the current is directly proportional to the voltage: multiply the current by the same factor as the voltage.",
         ["directly proportional", "fixed resistor"], wrong_from=["I1*V1/V2", "I1*V2", "I1+V2-V1", "V2/I1"])
 _split_by("S16-31", notes=("simple factor", "harder factor", "current in mA"))
+work("S16-31a S16-31b S16-31c", "At constant temperature the current is directly proportional to the voltage, so it goes up by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
+     lambda v: {"ans": g(v["answer"])})
 
 S16L = [("1.0", "0.50", "6.0", "1.5"), ("2.0", "0.40", "12.0", "1.2"), ("0.5", "0.10", "6.0", "0.30"), ("1.5", "0.30", "4.5", "0.50"),
         ("2.0", "0.25", "6.0", "0.40"), ("1.0", "0.20", "3.0", "0.30"), ("3.0", "0.60", "12.0", "1.5"), ("0.6", "0.15", "2.4", "0.30")]
 numeric("S16-32", "P2.9", 3,
         "A filament lamp carries a current of {I1} A when the voltage across it is {V1} V, and {I2} A when the voltage is {V2} V. By how much does its resistance increase between these two voltages?", "Ω",
-        [{"V1": v1, "I1": i1, "V2": v2, "I2": i2, "answer": _r(f(v2) / f(i2) - f(v1) / f(i1))} for v1, i1, v2, i2 in S16L],
-        "Work out the resistance at each point using V = I × R, then subtract. Don't use the change in voltage ÷ the change in current: for a curve that isn't the resistance.",
+        [{"V1": v1, "I1": i1, "V2": v2, "I2": i2, "answer": _r(f(v2) / f(i2) - f(v1) / f(i1)),
+          "Ra": g(f(v1) / f(i1)), "Rb": g(f(v2) / f(i2)), "ans": g(f(v2) / f(i2) - f(v1) / f(i1))} for v1, i1, v2, i2 in S16L],
+        "Work out the resistance at each voltage, then subtract.\nAt {V1} V:\nV = I × R\n{V1} = {I1} × R\nR = {V1} ÷ {I1}\nR = {Ra} Ω\nAt {V2} V:\nV = I × R\n{V2} = {I2} × R\nR = {V2} ÷ {I2}\nR = {Rb} Ω\nIncrease = {Rb} − {Ra}\nIncrease = {ans} Ω\nDon't use the change in voltage ÷ the change in current: for a curve that isn't the resistance.",
         ["resistance", "filament lamp"], wrong_from=["(V2-V1)/(I2-I1)", "V2/I2", "(I2-I1)/(V2-V1)", "V1/I1+V2/I2"])
 
 # ---- S16 Spot the error practice ----
@@ -641,7 +673,7 @@ typed("S17-14", "P2.11", 2, "An LDR is moved from a brightly lit room into darkn
           "same": "An LDR's resistance depends on the light, so it changes.", "the same": "An LDR's resistance depends on the light, so it changes.",
           "constant": "An LDR's resistance depends on the light, so it changes.",
           "infinite": "It is high, but not infinite: a small current still flows in the dark."},
-      not_with=["S17-02", "S17-01", "S17-19"])
+      not_with=["S17-02", "S17-01", "S17-19"], model="higher")
 
 cols("S17-15", "P2.11", 2,
      "A thermistor and an LDR are connected in series with a battery. The LDR is inside a closed box, so no light reaches it. The temperature of the room falls. Assume that only changes in light level affect the LDR's resistance. Choose one answer in each column.",
@@ -802,26 +834,40 @@ numeric("S17-30", "P2.11", 2,
 _split_by("S17-30", notes=("current in mA", "supply voltage from a current in mA", "answer in amps"))
 for _it in items:
     if _it["id"] == "S17-30b":
-        _it["feedback"] = "Read the resistance at that temperature, then voltage = current × resistance. Milliamps × kilohms gives volts."
         _it["tests"] = {"wrong_from": ["I/Rk", "Rk/I", "I*R", "I*Rk/1000", "I/R"]}   # new dict: the split versions share one tests dict
     if _it["id"] == "S17-30c":
-        _it["feedback"] = "Read the resistance at that temperature and change it to ohms (1 kΩ is 1000 Ω). Then V = I × R: substitute, and divide the voltage by the resistance to get the current in amps."
         _it["tests"] = {"wrong_from": ["V/Rk", "V*Rk", "Rk/V", "V*R"]}
         _it["key_terms"] = ["thermistor", "resistance", "kilohm"]
+
+
+def _s17_30(v):
+    d = {"Ro": g(v["R"]), "ans": g(v["answer"])}
+    if "I" in v:
+        d["Ia"] = g(f(v["I"]) / 1000)
+    else:
+        d["Ia"] = g(f(v["V"]) / v["R"])
+    return d
+
+
+_R30 = "At {T} °C the resistance is {Rk} kΩ, which is {Ro} Ω.\n"
+work("S17-30a", _R30 + "V = I × R\n{V} = I × {Ro}\nI = {V} ÷ {Ro}\nI = {Ia} A\nThere are 1000 mA in 1 A.\nI = {Ia} × 1000\nI = {ans} mA", _s17_30)
+work("S17-30b", _R30 + "Change mA to A: {I} mA is {Ia} A.\nV = I × R\nV = {Ia} × {Ro}\nV = {ans} V", _s17_30)
+work("S17-30c", _R30 + "V = I × R\n{V} = I × {Ro}\nI = {V} ÷ {Ro}\nI = {ans} A", _s17_30)
 
 S17L = [("6.0", 3000, 600), ("6.0", 2000, 500), ("9.0", 4500, 900), (12, 6000, 1500),
         ("4.5", 1500, 300), ("3.0", 1000, 250), ("9.0", 3000, 450), ("6.0", 1200, 400)]
 numeric("S17-31", "P2.11", 3,
         "An LDR is connected in series with an ammeter and a {V} V battery. In dim light its resistance is {R1} Ω. In bright light it is {R2} Ω. By how much does the current increase when the light gets brighter?", "mA",
-        [{"V": v, "R1": r1, "R2": r2, "answer": _r(1000 * (f(v) / r2 - f(v) / r1))} for v, r1, r2 in S17L],
-        "Work out each current using V = I × R, then subtract. Don't divide the voltage by the change in resistance.",
+        [{"V": v, "R1": r1, "R2": r2, "answer": _r(1000 * (f(v) / r2 - f(v) / r1)),
+          "I1": g(f(v) / r1), "I2": g(f(v) / r2), "dA": g(f(v) / r2 - f(v) / r1), "ans": g(1000 * (f(v) / r2 - f(v) / r1))} for v, r1, r2 in S17L],
+        "Work out each current, then subtract.\nIn dim light:\nV = I × R\n{V} = I × {R1}\nI = {V} ÷ {R1}\nI = {I1} A\nIn bright light:\nV = I × R\n{V} = I × {R2}\nI = {V} ÷ {R2}\nI = {I2} A\nIncrease = {I2} − {I1}\nIncrease = {dA} A\n= {ans} mA\nDon't divide the voltage by the change in resistance.",
         ["LDR", "current", "milliamp"], wrong_from=["1000*V/(R1-R2)", "1000*V/R2", "V/R2-V/R1", "1000*V/R1"], not_with=["S17-01", "S17-19"])
 
 S17D = [(10, 400), (20, 500), ("5.0", 250), (50, 1000), (12, 300), ("8.0", 200), (30, 600), ("4.5", 150)]
 numeric("S17-32", "P2.11", 2,
         "An LDR has a resistance of {Rk} kΩ in the dark and {Rl} Ω in daylight. How many times as large is its resistance in the dark as it is in daylight?", "times",
-        [{"Rk": rk, "Rl": rl, "answer": _r(f(rk) * 1000 / rl)} for rk, rl in S17D],
-        "Change kΩ to Ω first (× 1000), then divide the dark resistance by the daylight resistance.",
+        [{"Rk": rk, "Rl": rl, "answer": _r(f(rk) * 1000 / rl), "Ro": g(f(rk) * 1000), "ans": g(f(rk) * 1000 / rl)} for rk, rl in S17D],
+        "Change kΩ to Ω first.\nR = {Rk} × 1000\nR = {Ro} Ω\nThen divide the dark resistance by the daylight resistance.\nDark ÷ daylight = {Ro} ÷ {Rl}\n= {ans}",
         ["LDR", "resistance", "kilohm"], wrong_from=["Rk/Rl", "Rl/(Rk*1000)", "Rk*1000-Rl"], not_with=["S17-01", "S17-19"])
 
 # ---- S17 Spot the error practice ----
@@ -1072,6 +1118,16 @@ numeric("S18-20", "P2.19", 1, "A {r1} resistor and a {r2} resistor are connected
         ["series", "total resistance", "kilohm"], wrong_from=["R1*R2/(R1+R2)", "R1*R2", "(R1+R2)/2"])
 _split_by("S18-20", notes=("whole numbers", "decimals", "kΩ and Ω mixed"), levels=(1, 1, 2))
 
+
+def _kconv(v):
+    """'Put both in ohms first: 2.2 kΩ is 2200 Ω.' for the resistances shown in kΩ."""
+    ks = [f"{r} is {g(R)} Ω" for r, R in ((v["r1"], v["R1"]), (v["r2"], v["R2"])) if "k" in str(r)]
+    return "Use ohms: " + " and ".join(ks) + "." if ks else ""
+
+
+work("S18-20a S18-20b", "R = R₁ + R₂\nR = {R1} + {R2}\nR = {ans} Ω", lambda v: {"ans": g(v["answer"])})
+work("S18-20c", "{kc}\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {ans} Ω", lambda v: {"ans": g(v["answer"]), "kc": _kconv(v)})
+
 S18I = ([(12, 2, 4, "A", 1, 0), (6, 1, 2, "A", 1, 0), (9, 1, 2, "A", 1, 0)]
         + [("4.5", 10, 20, "A", 1, 1), ("6.0", 15, 25, "A", 1, 1), ("6.0", 12, "8.0", "A", 1, 1)]
         + [("9.0", 1000, 2000, "mA", 1000, 2), ("6.0", 1500, 2500, "mA", 1000, 2), (12, 2200, 1800, "mA", 1000, 2)])
@@ -1082,10 +1138,12 @@ numeric("S18-21", "P2.19", 2, "A {V} V battery is connected in series with a {r1
         ["series", "total resistance", "current"], wrong_from=["V/R1", "V/R2", "V/(R1+R2)", "(R1+R2)/V", "V/R1+V/R2"])
 _split_by("S18-21", notes=("whole numbers", "decimals", "kΩ, answer in mA"))
 for _it in items:
-    if _it["id"] in ("S18-21a", "S18-21b"):
-        _it["feedback"] = "Add the resistances first. Then V = I × R with the total resistance: substitute, and divide the voltage by the total resistance."
     if _it["id"] in ("S18-21a", "S18-21b", "S18-21c"):
         _it["not_with"] = ["S18-22", "S18-24"]
+_f21 = lambda v: {"Rt": g(f(v["R1"]) + f(v["R2"])), "Ia": g(f(v["V"]) / (f(v["R1"]) + f(v["R2"])), 4), "ans": g(v["answer"]), "kc": _kconv(v)}
+_W21 = "Add the resistances first.\nR = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\n"
+work("S18-21a S18-21b", _W21 + "I = {ans} A", _f21)
+work("S18-21c", "{kc}\n" + _W21 + "I = {Ia} A\nThere are 1000 mA in 1 A.\nI = {Ia} × 1000\nI = {ans} mA", _f21)
 
 S18V = ([(12, 2, 4, 0), (9, 1, 2, 0), (6, 4, 2, 0)]
         + [("9.0", 22, 68, 1), ("6.0", 10, 15, 1), ("4.5", 33, 12, 1)]
@@ -1097,12 +1155,15 @@ numeric("S18-22", "P2.19", 2,
         "Find the current from V = I × R with the total resistance.\nThen find the voltage across A from V = I × R with A's resistance.\nCheck: the two voltages add up to the supply.",
         ["series", "voltage", "total resistance"], wrong_from=["V", "V/2", "V*R2/(R1+R2)", "V/(R1+R2)", "V*R1/R2"])
 _split_by("S18-22", levels=(2, 2, 3))
+_W22 = "R = R₁ + R₂\nR = {R1} + {R2}\nR = {Rt} Ω\nV = I × R\n{V} = I × {Rt}\nI = {V} ÷ {Rt}\nI = {Ia} A\nNow use the current with A's resistance.\nV = I × R\nV = {Ia} × {R1}\nV = {ans} V\nCheck: the voltages across A and B add up to the supply."
+work("S18-22a S18-22b", "Find the current first, using the total resistance.\n" + _W22, _f21)
+work("S18-22c", "{kc}\n" + _W22, _f21)
 
 S18M = [("6.0", "3.6"), (12, "7.5"), ("9.0", "2.4"), ("4.5", "1.8"), ("3.0", "0.7"), ("6.0", "2.2"), ("9.0", "6.3"), (12, "4.6")]
 numeric("S18-23", "P2.19", 1,
         "A {V} V battery is connected in series with a lamp and a resistor. The voltage across the lamp is {VL} V. What is the voltage across the resistor?", "V",
-        [{"V": v, "VL": vl, "answer": _r(f(v) - f(vl))} for v, vl in S18M],
-        "In series the voltages across the components add up to the supply voltage, so subtract.",
+        [{"V": v, "VL": vl, "answer": _r(f(v) - f(vl)), "ans": g(f(v) - f(vl))} for v, vl in S18M],
+        "In series the voltages across the components add up to the supply voltage.\n{V} = {VL} + V\nV = {V} − {VL}\nV = {ans} V",
         ["series", "voltage"], wrong_from=["V+VL", "V/2", "VL-V"], not_with=["S18-62"])
 
 S18X = ([(12, 2, 2, "A", 2, 0), (9, 1, 1, "A", 1, 0), (6, 2, 1, "A", 1, 0)]
@@ -1114,12 +1175,16 @@ numeric("S18-24", "P2.19", 2,
         "Use V = I × R with the supply voltage and the current in amps: substitute, then divide to find the total resistance.\nThen subtract the known resistor: R_X = R_total − R₁.",
         ["series", "total resistance", "milliamp"], wrong_from=["V/Ia", "V/Ia+R1", "V/I-R1", "V*Ia-R1"])
 _split_by("S18-24", levels=(2, 2, 3))
+_f24 = lambda v: {"Rt": g(f(v["V"]) / f(v["Ia"])), "ans": g(v["answer"])}
+_W24 = "V = I × R\n{V} = {Ia} × R\nR = {V} ÷ {Ia}\nR = {Rt} Ω\nThat is the total resistance. Take away the known resistor.\nR = R₁ + Rₓ\n{Rt} = {R1} + Rₓ\nRₓ = {Rt} − {R1}\nRₓ = {ans} Ω"
+work("S18-24a S18-24b", "Find the total resistance first.\n" + _W24, _f24)
+work("S18-24c", "Change mA to A first.\nI = {I} ÷ 1000\nI = {Ia} A\n" + _W24, _f24)
 
 S18D = [("6.0", 220, 15), ("9.0", 150, 40), ("3.0", 20, 40), ("4.5", 100, 25), (12, 330, 20), ("5.0", 68, 50), ("6.0", 120, 35), ("9.0", 270, 20)]
 numeric("S18-25", "P2.19", 3,
         "An LDR is connected in series with a {R} Ω resistor and a {V} V battery. The current is {I} mA. What is the voltage across the LDR?", "V",
-        [{"V": v, "R": r, "I": i, "Ia": i / 1000, "answer": _r(f(v) - i / 1000 * r)} for v, r, i in S18D],
-        "Voltage across the resistor = I × R (current in amps).\nThe LDR has the rest of the supply voltage: V_LDR = V − V_resistor.\nDon't use V = I × R for the LDR without its resistance.",
+        [{"V": v, "R": r, "I": i, "Ia": i / 1000, "answer": _r(f(v) - i / 1000 * r), "Iw": g(i / 1000), "VR": g(i / 1000 * r), "ans": g(f(v) - i / 1000 * r)} for v, r, i in S18D],
+        "Change mA to A first: {I} mA is {Iw} A.\nFind the voltage across the resistor.\nV = I × R\nV = {Iw} × {R}\nV = {VR} V\nThe LDR has the rest of the supply voltage.\nV = {V} − {VR}\nV = {ans} V\nDon't use V = I × R for the LDR: you don't know its resistance.",
         ["series", "voltage", "milliamp"], wrong_from=["Ia*R", "V/2", "V-I*R", "I*R"])
 
 # ---- S18 Spot the error practice ----

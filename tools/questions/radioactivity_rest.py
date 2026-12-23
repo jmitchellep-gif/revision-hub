@@ -11,7 +11,8 @@ def cols(id, spec, level, stem, columns, fb, kt):
     add(id=id, star=id[:3], spec=spec, type="columns", level=level, stem=stem,
         columns=[{"q": q, "options": opts} for q, opts in columns], feedback=fb, key_terms=kt)
 
-def typed(id, spec, level, stem, hint, accept, reject, right, wrong, fb, kt, rw=None, suggest=None):
+def typed(id, spec, level, stem, hint, accept, reject, right, wrong, fb, kt, rw=None, suggest=None, model=None):
+    """model: the answer shown to students after marking, when accept[0] is not the clean, usual wording (it must mark right)."""
     t = {"right": right, "wrong": wrong}
     if suggest:
         t["suggest"] = suggest
@@ -19,6 +20,8 @@ def typed(id, spec, level, stem, hint, accept, reject, right, wrong, fb, kt, rw=
              reject=reject, tests=t, feedback=fb, key_terms=kt)
     if rw:
         d["reject_why"] = rw
+    if model:
+        d["model"] = model
     add(**d)
 
 def twotier(id, spec, level, stem, q1, opts1, q2, opts2, fb, kt):
@@ -155,6 +158,7 @@ numeric("S52-16", "P7.6", 1, "With {mat} between a source and the detector, the 
         "counts per minute",
         [{"mat": m, "R": r, "B": b, "answer": r - b} for m, r, b in [("a sheet of paper", 180, 20), ("3 mm of aluminium", 95, 25), ("a sheet of paper", 312, 18), ("2 cm of lead", 41, 23), ("1 mm of aluminium", 260, 30), ("a sheet of paper", 150, 22)]],
         "Corrected count rate = reading − background.", ["background radiation", "count rate"], wrong_from=["R+B", "B-R"])
+work("S52-16", "Take the background away from the reading.\ncorrected count rate = {R} − {B}\ncorrected count rate = {xA} counts per minute")
 
 cols("S52-17", "P7.6", 2, "A student puts sheets of different materials, all the same thickness, between a source and a detector and records the count rate each time. Choose one answer in each column.",
      [("Independent variable", [o("Absorber material", True), o("Count rate", why="The count rate is measured: it is the dependent variable."),
@@ -270,12 +274,16 @@ numeric("S53-09", "P7.8", 3, "A uranium-235 nucleus absorbs a neutron and splits
         [{"A1": a1, "Z1": z1, "X1": x1, "A2": a2, "Z2": z2, "X2": x2, "answer": 236 - a1 - a2} for a1, z1, x1, a2, z2, x2 in FISS],
         "Mass numbers on the left: 235 + 1 = 236. Take off the two nuclei; what's left is the number of neutrons. Don't forget the neutron on the left.",
         ["nuclear equation", "fission"], wrong_from=["235-A1-A2"])
+work("S53-09", "Mass numbers balance. Don't forget the neutron on the left; what's left after the two nuclei is the number of neutrons.\n"
+     "mass number on left = 235 + 1\nmass number on left = 236\nneutrons = 236 − {A1} − {A2}\nneutrons = {xA}")
 
 CHAIN = [(230, 90, "Th", 222, 86, "Rn"), (226, 88, "Ra", 218, 84, "Po"), (234, 92, "U", 226, 88, "Ra"), (234, 92, "U", 222, 86, "Rn")]
 numeric("S53-10", "P7.8", 3, "[[{A}|{Z}|{X}]] decays to [[{B}|{W}|{Y}]] by emitting alpha particles only. How many alpha particles are emitted?", "alpha particles",
         [{"A": a, "Z": z, "X": x, "B": b, "W": w, "Y": y, "answer": (a - b) // 4} for a, z, x, b, w, y in CHAIN],
         "Each alpha takes 4 off the mass number: (difference in mass number) ÷ 4. Check: the atomic number falls by 2 each time.",
         ["alpha decay", "nuclear equation"], wrong_from=["A-B", "(Z-W)"])
+work("S53-10", "Each alpha takes 4 off the mass number. Check: the atomic number falls by 2 each time.\n"
+     "alpha particles = ({A} − {B}) ÷ 4\nalpha particles = {xd} ÷ 4\nalpha particles = {xA}", lambda v: {"xd": v["A"] - v["B"]})
 
 mcq("S53-11", "P7.8", 2, "[[{A}|{Z}|{X}]] → [[{A}|{Z1}|{Y}]] + particle P. What are the mass number and atomic number of particle P?",
     [o("Mass number 0, atomic number −1", True),
@@ -326,7 +334,7 @@ typed("S53-18", "P7.7", 2, "A nucleus emits a particle. Its mass number goes dow
       ["alpha", "alpha particle", "alpha particles", "α", "helium nucleus", "alfa", "alfa particle", "helium 4 nucleus", "helium four nucleus", "4he nucleus"], ["beta", "beta particle", "neutron", "gamma"],
       ["alpha", "Alpha particle", "alfa", "helium-4 nucleus"], ["beta", "gamma", "neutron", "proton", "helium-3 nucleus"],
       "Losing 4 nucleons and 2 protons: an alpha particle.", ["alpha decay"],
-      rw={"beta": "Beta leaves the mass number the same.", "beta particle": "Beta leaves the mass number the same.", "neutron": "A neutron would lower the mass number by 1 only.", "gamma": "Gamma changes neither number."})
+      rw={"beta": "Beta leaves the mass number the same.", "beta particle": "Beta leaves the mass number the same.", "neutron": "A neutron would lower the mass number by 1 only.", "gamma": "Gamma changes neither number."}, model="alpha particle")
 
 # =====================================================================
 # S54 Detection and background radiation (P7.9 detectors, P7.10 background sources)
@@ -342,7 +350,7 @@ typed("S54-01", "P7.9", 1, "Name a detector that measures the count rate from a 
       ["Geiger-Müller tube", "GM tube", "geiger counter", "giger counter", "Geiger Muller tube", "Geiger-Müller tube and counter", "GM detector", "Geiger-Müller detector",
        "Geiger muller", "Geiger-Müller", "GM", "Geiger-Muller tube with a ratemeter", "GM tube and ratemeter", "Geiger-Müller tube with a counter"], ["radiation detector", "film", "thermometer", "ammeter"],
       "A Geiger-Müller (GM) tube connected to a counter gives a count rate.", ["Geiger-Müller tube", "count rate"],
-      rw={"radiation detector": "Name the detector: a Geiger-Müller tube.", "photographic film": "Film detects radiation but doesn't give a count rate.", "film": "Film detects radiation but doesn't give a count rate."})
+      rw={"radiation detector": "Name the detector: a Geiger-Müller tube.", "photographic film": "Film detects radiation but doesn't give a count rate.", "film": "Film detects radiation but doesn't give a count rate."}, model="Geiger-Müller tube")
 
 typed("S54-02", "P7.9", 1, "Apart from a Geiger-Müller tube, name one other way of detecting ionising radiation.", "One or two words",
       ["photographic film", "film", "photographic plate", "photographic plates", "photographic paper", "x-ray film", "film badge", "film badges",
@@ -382,6 +390,11 @@ numeric("S54-06b", "P7.10", 2, "A detector reads {R} counts per minute near a so
 numeric("S54-06c", "P7.10", 3, "A detector reads {R} counts per minute near a source. The background count rate is {Bs} counts per second. What is the corrected count rate in counts per minute?",
         "counts per minute", [{"R": r, "Bs": bs, "answer": round(r - float(bs) * 60, 6)} for r, bs in [(600, "0.5"), (275, "0.4"), (420, "0.6"), (350, "0.25")]],
         FB54 + " Counts per second × 60 gives counts per minute.", ["background radiation", "count rate"], wrong_from=["R - Bs"])
+work("S54-06a", FB54 + "\ncorrected count rate = {R} − {B}\ncorrected count rate = {xA} counts per minute")
+work("S54-06b", FB54 + " First find the background rate: counts ÷ time in minutes.\nbackground = {Bn} ÷ 5\nbackground = {xB} counts per minute\n" + "corrected count rate = {R} − {xB}\ncorrected count rate = {xA} counts per minute",
+     lambda v: {"xB": wn(v["Bn"] / 5)})
+work("S54-06c", FB54 + " Counts per second × 60 gives counts per minute.\nbackground = {Bs} × 60\nbackground = {xB} counts per minute\n" + "corrected count rate = {R} − {xB}\ncorrected count rate = {xA} counts per minute",
+     lambda v: {"xB": wn(float(v["Bs"]) * 60)})
 
 mcq("S54-07", "P7.10", 2, "Why does a worker in a deep underground mine receive more background radiation than most people?",
     [o("Radon gas from the rocks builds up in the air.", True),
@@ -449,6 +462,7 @@ spot("S54-15", "P7.9", 2, "A student plans how to measure background.",
 numeric("S54-16", "P7.10", 2, "A detector records {n} counts in {m} minutes with no source present. What is the background count rate?", "counts per minute",
         [{"n": n, "m": m, "answer": n / m} for n, m in [(100, 5), (180, 10), (66, 3), (250, 10), (84, 4), (135, 5)]],
         "Count rate = counts ÷ time.", ["background radiation", "count rate"], wrong_from=["n*m"])
+work("S54-16", "Count rate = counts ÷ time.\ncount rate = {n} ÷ {m}\ncount rate = {xA} counts per minute")
 
 # =====================================================================
 # S56 Uses and dangers (P7.14 uses, P7.15 contamination/irradiation, P7.16 dangers + waste)
@@ -646,6 +660,7 @@ mcq("S57-11", "P7.17", 1, "Which of these releases energy from a nuclear store?"
 numeric("S57-12", "P7.19", 2, "Suppose each fission of uranium-235 releases {k} neutrons. How many neutrons are released by {n} fissions?", "neutrons",
         [{"k": k, "n": n, "answer": k * n} for k, n in [(2, 5), (3, 4), (3, 7), (2, 12), (3, 20), (2, 25)]],
         "Neutrons released = neutrons per fission × number of fissions.", ["fission", "neutron"], wrong_from=["k+n"])
+work("S57-12", "Neutrons released = neutrons per fission × number of fissions.\nneutrons = {k} × {n}\nneutrons = {xA}")
 
 mcq("S57-13", "P7.18", 2, "What makes a U-235 nucleus split after it absorbs a neutron?",
     [o("It becomes unstable.", True), o("It becomes too hot.", why="It splits because the extra neutron makes it unstable."),
@@ -668,6 +683,9 @@ add(id="S58-02", star="S58", spec="P7.20", type="numeric", level=2,
     unit={"show": "fissions"}, variants=v,
     feedback="Each generation multiplies by the number of neutrons: generation g has k^(g−1) fissions.", key_terms=["chain reaction"],
     tests={"wrong_from": ["k*g", "k**g"]})
+work("S58-02", "Generation 1 has 1 fission, and each generation multiplies by the number of neutrons, {k}. Generation {g} is {xg} multiplications after generation 1.\n"
+     "fissions = {k}{xp}\nfissions = {xA}",
+     lambda v: {"xg": v["g"] - 1, "xp": str(v["g"] - 1).translate(_WSUP)})
 
 twotier("S58-03", "P7.20", 2, "In a small lump of uranium-235, each fission releases 3 neutrons. On average, 80% of them escape without hitting another nucleus.",
         "Will a chain reaction keep going?",
@@ -891,6 +909,7 @@ mcq("S53-19", "P7.7", 2, "A nucleus emits a gamma ray. Which statement is true?"
 numeric("S53-20", "P7.8", 1, "A nucleus emits a neutron: [[{A}|{Z}|X]] → [[?|{Z}|X]] + [[1|0|n]]. What is the missing mass number?", "",
         [{"A": a, "Z": z, "answer": a - 1} for a, z in [(5, 2), (7, 2), (10, 3), (13, 4), (25, 8), (28, 9)]],
         "Mass numbers balance: {A} = ? + 1, so the mass number goes down by 1.", ["nuclear equation", "neutron"], wrong_from=["A", "A-4"])
+work("S53-20", "Mass numbers balance: the neutron has mass number 1, so the mass number goes down by 1.\n{A} = ? + 1\n? = {A} − 1\n? = {xA}")
 
 twotier("S54-17", "P7.9", 1, "A Geiger-Müller tube is moved closer to a radioactive source.",
         "What happens to the count rate?",
@@ -966,6 +985,8 @@ numeric("S57-18", "P7.19", 3, "[[235|92|U]] absorbs a neutron and splits into [[
         [{"A1": a1, "Z1": z1, "X1": x1, "k": 236 - a1 - a2, "answer": a2} for a1, z1, x1, a2, z2, x2 in FISS2],
         "Mass numbers: 235 + 1 = 236. Take off the first nucleus and the neutrons: what's left is the other nucleus.", ["fission", "daughter nuclei"],
         wrong_from=["235-A1-k", "236-A1"])
+work("S57-18", "Mass numbers balance. Take off the first nucleus and the neutrons: what's left is the other nucleus.\n"
+     "mass number on left = 235 + 1\nmass number on left = 236\nother nucleus = 236 − {A1} − {k}\nother nucleus = {xA}")
 
 typed("S57-19", "P7.19", 1, "When uranium-235 splits, two daughter nuclei are made. Which particles are also released that can cause more fissions?", "One word",
       ["neutrons", "neutron", "2 or 3 neutrons", "two or three neutrons", "free neutrons", "2 neutrons", "3 neutrons", "two neutrons", "three neutrons",
