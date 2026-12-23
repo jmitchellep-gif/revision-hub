@@ -73,6 +73,12 @@ def clean(t, owner=None):
 
 def load():
     rows = {r["part_id"]: r for r in csv.DictReader(open(P("data/exam/parts_index.csv"), encoding="utf-8"))}
+    # second look at the unsure spec tags (data/exam/tag-checks.json): corrections replace the tag, the rest are confirmed
+    tc = json.load(open(P("data/exam/tag-checks.json"), encoding="utf-8"))
+    for i, c in tc["changed"].items():
+        rows[i]["spec_primary"], rows[i]["unsure"] = c["spec"], "False"
+    for i in tc["confirmed"]:
+        rows[i]["unsure"] = "False"
     blocks, parts = {}, {}
     for f in sorted(os.listdir(P("data/exam/bank"))):
         if not f.endswith(".json"):
