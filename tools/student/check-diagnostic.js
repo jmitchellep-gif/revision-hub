@@ -59,7 +59,9 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
   assert.deepEqual(await p.evaluate(() => { const r = Run.now(); return [r.pos, r.steps[r.pos].id]; }), at); await p.reload(); await p.waitForSelector('.card .act');
   assert.deepEqual(await p.evaluate(() => { const r = Run.now(); return [r.pos, r.steps[r.pos].id, Object.keys(r.resp).length, Object.values(r.done)]; }), [...at, 0, [{ ok: true }, { ok: false }]]); ok('carries on at the same question after the browser is shut, keeping only right or wrong'); await p.context().close();
 
-  p = await open('?as=sam#topic/7', SIZES[1]); await p.evaluate(() => { Run.start({ type: 'check', star: 'S51' }); }); await p.waitForSelector('.card .act'); await p.click('[data-act=skip]'); await p.click('[data-act=next]');
+  p = await open('?as=sam#topic/7', SIZES[1]); await p.evaluate(() => { Run.start({ type: 'check', star: 'S51' }); }); await p.waitForSelector('.card .act'); await p.click('[data-act=skip]');
+  if (!await p.$('[data-act=next]')) { await p.waitForTimeout(500); await p.click('.card [data-f=fix]'); await p.click('[data-act=check]'); }     // Spot the error asks for the correction even after "I don't know"
+  await p.waitForTimeout(500); await p.click('[data-act=next]');
   await p.evaluate(() => { location.hash = '#topic/7'; }); await p.waitForSelector('[data-act=diagnostic]'); await start(p);
   await p.waitForTimeout(500); await p.dblclick('[data-act=skip]'); const state2 = () => p.evaluate(() => [Object.keys(Run.now().done).length, Run.now().pos]); assert.deepEqual(await state2(), [1, 1]); await p.waitForTimeout(600); await p.click('[data-act=undo]'); assert.deepEqual(await state2(), [0, 0]); await answer(p, true); await p.waitForTimeout(600);
   await p.click('[data-act=later]'); await p.evaluate(() => { location.hash = '#home'; }); await p.click('[data-act=resume]'); await p.waitForSelector('.card .act'); assert.equal(await p.evaluate(() => Run.now().type), 'check');
