@@ -187,7 +187,8 @@ async function audit() {
   // an equation never breaks across lines, at any width (John, 15, 16 and 23 Dec: "any equations always must be on one
   // line"). A line break is in an equation when an operator sits next to it, or one word away (the number or name it
   // joins), or it parts a number from its unit.
-  const OPS = /^[=+−×÷→≈<>≤≥-]$/, NUMB = /^\(?[−-]?\d[\d.,]*\)?[.,]?$/, UNIT = /^(?:[a-zA-Zµμ°Ω%]{1,4}(?:\/[a-zA-Z]{1,3})?|°C|m\/s²?|kg|kPa)[.,;:)]?$/;
+  const OPS = /^[=+−×÷→≈<>≤≥-]$/, NUMB = /^\(?[−-]?\d[\d.,]*\)?[.,]?$/, UNIT = new RegExp('^(?:' + ['[kMGmcµμn]?(?:m|g|s|A|V|W|J|N|Hz|Pa|Ω|C|K|eV|Bq|Wh)', 'kWh', 'h', 'min', 'mol', 'Sv', 'dB', 'ly', 'pc', 'AU',
+    '°C?', '%', 'm\\/s²?', 'm\\/s\\/s', 'km\\/h', 'mph', 'kg\\/m³', 'g\\/cm³', 'N\\/kg', 'N\\/m²?', 'J\\/kg(?: ?°C)?', 'J\\/s', 'm²', 'm³', 'cm²', 'cm³', 'mm²'].join('|') + ')[.,;:)]?$');
   const wk2 = document.createTreeWalker(main, NodeFilter.SHOW_TEXT); let tn;
   while ((tn = wk2.nextNode())) {
     const tx = tn.data; if (!/[=+−×÷→]|\d \S/.test(tx) || tn.parentElement.closest('svg, script, style, textarea') || !vis(tn.parentElement)) continue;
@@ -199,7 +200,8 @@ async function audit() {
       const t = top(i); if (t == null || prev == null) { prev = t; continue; }
       if (t > prev + 4) {   // the line breaks between token i-1 and token i
         const w = k => (toks[k] ? toks[k].w : ''), op = k => OPS.test(w(k).replace(/[(),.]/g, ''));
-        if (op(i - 1) || op(i) || op(i - 2) || op(i + 1) || (NUMB.test(w(i - 1)) && UNIT.test(w(i)))) {
+        const ends = k => /[.:;!?]$/.test(w(k));   // a sentence ends here, so the equation starts on the new line
+        if (op(i - 1) || op(i) || (op(i - 2) && !ends(i - 1)) || (op(i + 1) && !ends(i - 1)) || (NUMB.test(w(i - 1)) && UNIT.test(w(i)))) {
           bad.push('equation: breaks across lines at "' + toks.slice(Math.max(0, i - 3), i).map(o => o.w).join(' ') + ' | ' + toks.slice(i, i + 3).map(o => o.w).join(' ') + '"'); break; }
       }
       prev = t;
