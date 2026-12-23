@@ -18,6 +18,7 @@
 | F2 | An axis title is centred under its scale (or beside it), as part of the graph | 22 Dec | Yes |
 | F3 | Axis titles are written "Height (cm)", never "Height in cm" | 22 Dec | |
 | F4 | A figure is big enough to read easily and uses the space it has. No small graph in a wide empty panel | 22 Dec | |
+| F5 | A diagram is really good, or it is left out ("If we're going to include them, they need to be really good ones"). ChatGPT designs them; the notes must stand on their own without them | 23 Dec | |
 
 ## Text and working
 
@@ -39,6 +40,8 @@
 | T9 | Don't add a second label for one switch: "Guided" is on or off, with no "Quick" | 16 Dec | |
 | T10 | Equation sheet: every symbol equation starts at one left edge, in every section, with the = signs lined up. Word equations stay on one line (T4): on laptops the drawer widens to fit them beside the symbols. Only on phones may a long word equation wrap, and only at an operator | 22 Dec | |
 | T11 | Calculator: only what 4PH1 Physics needs: numbers, + − × ÷, brackets, (−), fraction, x², power, √, ×10ˣ, π, sin, sin⁻¹, Ans, S⇔D, DEL, AC, ◀ ▶. No log, ln, ENG, cos, tan, Shift or history | 22 Dec | |
+| T12 | Teacher talk never shows to students. The three stages are "Example", "With help", "Your turn", never "I do, we do, you do" ("a teacher talk version. It's not one that the student should see"). The three names are Claude's | 23 Dec | |
+| T13 | Definitions use the mark scheme's own words. Isotopes: "the same number of protons, a different number of neutrons" ("let's use that language in our revision as well") | 23 Dec | |
 
 ## Questions
 
