@@ -193,7 +193,8 @@ function renderLearn(s){
 // Double Award (4SD0) students sit Paper 1P only and have no Physics-only stars, so they never see those parts
 function route(){ var q = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1]; if (q) return q; try { return localStorage.getItem("lk-route") === "4SD0" ? "4SD0" : "4PH1"; } catch (e) { return "4PH1"; } }
 function partsOf(id){ var da = route() === "4SD0"; return EXAM.filter(function(p){ return p.star === id && !(da && (p.pp === "2P" || p.po)); }); }
-function onPaper(p){ return p.onpaper != null ? !!p.onpaper : p.type === "sketch or draw"; }
+function onPaper(p){ if ((window.COSMOS_ONFIG || {})[p.id]) return false;   // typed in place instead (on-figure.js)
+  return p.onpaper != null ? !!p.onpaper : p.type === "sketch or draw"; }
 function lastFor(pid){ var r = results().filter(function(x){ return x.part === pid; }); return r[r.length - 1]; }
 function renderExamList(s){
   var ps = partsOf(s.id);
@@ -424,13 +425,13 @@ function contentRect(el){ var b = el.getBoundingClientRect(), c = getComputedSty
   return {left: b.left + l, top: b.top + t, width: b.width - l - parseFloat(c.paddingRight) - parseFloat(c.borderRightWidth), height: b.height - t - parseFloat(c.paddingBottom) - parseFloat(c.borderBottomWidth)}; }
 function slotsFor(root, p){ var k = slotKind(p), out = [];
   var fig = (window.COSMOS_ONFIG || {})[p.id];
-  if (fig){ var im = [].filter.call(document.querySelectorAll(".qfig img"), function(i){ return i.getAttribute("src").indexOf(fig.fig + ".webp") >= 0 && (root === document || root.contains(i)); })[0];
+  if (fig && fig.at){ var im = [].filter.call(document.querySelectorAll(".qfig img"), function(i){ return i.getAttribute("src").indexOf(fig.fig + ".webp") >= 0 && (root === document || root.contains(i)); })[0];
     if (im && !im.complete) im.addEventListener("load", function(){ requestAnimationFrame(fitPage); }, {once: true});
     if (im){ var f = im.closest(".qfig"); f.classList.add("slotfig");
       // on laptops the column holding a picture to write on is widened, so its boxes are readable
       var qs = f.closest(".qsplit"), aq = qs && qs.querySelector(".aside .qtext");
-      // a wide, short picture (an equation to complete) goes with the question asked, where the answer is written
-      if (aq && !aq.contains(f) && im.naturalHeight && im.naturalHeight < im.naturalWidth * 0.5){ var cue = aq.querySelector(".morecue"); aq.insertBefore(f, cue);
+      // an equation to complete (a wide, short picture) goes with the question asked, where the answer is written
+      if (aq && !aq.contains(f) && /equation/i.test(im.alt) && im.naturalHeight && im.naturalHeight < im.naturalWidth * 0.5){ var cue = aq.querySelector(".morecue"); aq.insertBefore(f, cue);
         // if the question box is then full, its set-up lines before the command word join the set-up on the left
         var cw = (aq.parentElement.dataset.cmd || "").toLowerCase(), left = qs.querySelector(".qside .qtext:last-of-type") || qs.querySelector(".qside");
         if (cw && left && aq.scrollHeight > aq.clientHeight + 2){ var ps = [].slice.call(aq.querySelectorAll(":scope > p")), ci = -1;
@@ -453,7 +454,8 @@ function slotsFor(root, p){ var k = slotKind(p), out = [];
       parts.forEach(function(t){ if (/^(_{2,}|…{2,}|\.{4,}|□)$/.test(t) && (t === "□" ? k.boxes : k.gaps)){ var x = document.createElement("input"); x.className = "slot " + (t === "□" ? "box" : "gap"); x.setAttribute("aria-label", t === "□" ? "Number" : "Missing word"); if (t === "□") x.inputMode = "numeric"; fr.appendChild(x); }
         else if (t) fr.appendChild(document.createTextNode(t)); });
       n.parentNode.replaceChild(fr, n); });
-    if (k.table) q.querySelectorAll(".qtab td.blank").forEach(function(c){ var x = document.createElement("input"); x.className = "slot cell"; x.setAttribute("aria-label", "Missing entry"); c.appendChild(x); });
+    if (k.table) q.querySelectorAll(".qtab td.blank").forEach(function(c){ if (c.querySelector("input.slot")) return; var x = document.createElement("input"); x.className = "slot cell"; x.setAttribute("aria-label", "Missing entry");
+      var r0 = c.parentElement.cells[0]; x.dataset.name = r0 && r0 !== c ? r0.textContent.trim() : "Row " + (c.parentElement.rowIndex); c.appendChild(x); });
     out = out.concat([].slice.call(q.querySelectorAll("input.slot:not(.onfig)")).map(function(x){ x.dataset.name = x.dataset.name || boxName(x); return x; })); });
   return out; }
 // a box inside a nuclide is named by its particle and place, as the scheme says it: "Np, bottom number"
