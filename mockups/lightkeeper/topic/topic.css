@@ -507,3 +507,5 @@ section.box.paused h2{display:block;text-align:center}
 .ritem .ans.locked,.ritem .marking .pt,.ritem .marking li,.ritem .marking p{overflow-wrap:anywhere}
 .inrow.fin{flex-wrap:wrap;min-width:0}
 .inrow.fin>b{min-width:0;overflow-wrap:anywhere}
+/* a paper being sat: no specification until it is submitted */
+body.paper-on .toolrail [data-lt-open="2"],body.paper-on #ltDrawer [data-tool="2"]{display:none}

@@ -568,7 +568,12 @@ function testBody(){
   return '<h2 class="sec">Section A: quick questions</h2>' + RV.A.map(function(a, k){ return aItemHTML(a, k, false); }).join("") +
     '<h2 class="sec">Section B: exam questions</h2>' + RV.B.map(function(b, k){ return bItemHTML(b, k, false); }).join("");
 }
+// exam conditions while a paper is sat: calculator and equation sheet only; no specification, no star pages in the nav
+function examMode(on){ document.body.classList.toggle("paper-on", !!on);
+  var d = document.getElementById("ltDrawer"), t = d && d.querySelector('[data-tool="2"][aria-selected=true]');
+  if (on && t && window.LKT) LKT.close(); }
 function renderReviewTest(){
+  examMode(RV.kind === "paper");
   $("#main").innerHTML = timerBar() + (RV.paused ? '<section class="box paused"><h2>Paused</h2><p>The questions are hidden until you resume. The clock has stopped.</p></section>' : testBody());
   tick(); keepPaper();
 }
@@ -612,6 +617,7 @@ function reviewScore(){
   return by;
 }
 function renderReviewResults(){
+  examMode(false);
   var by = reviewScore(), got = 0, of = 0, open = 0;
   S.forEach(function(s){ got += by[s.id].got; of += by[s.id].of; open += by[s.id].open; });
   var rows = S.map(function(s){ var r = by[s.id], pc = r.of ? Math.round(100 * r.got / r.of) : 0;
@@ -687,6 +693,7 @@ function buildPaper(){
 }
 function xtLabel(x){ return '<label class="xt"><input type="checkbox" data-extra' + (x ? " checked" : "") + '> I get extra time (' + (extraPct() || 25) + '% more)</label>'; }
 function renderPaperIntro(){
+  examMode(false);
   if (!RV || RV.submitted) RV = RVS.paper = buildPaper();
   var x = extraTime();
   $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + RV.qs.length + ' whole questions from past papers · timed</div></div></div>' +
@@ -760,6 +767,7 @@ window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.targe
 /* ---------- routing hook for the page ---------- */
 window.COSMOS_VIEWS = {
   route: function(h){
+    examMode(false);
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
     if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
     if (h === "review"){ RV = RVS.review || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted) renderReviewResults(); else renderReviewIntro(); return true; }
