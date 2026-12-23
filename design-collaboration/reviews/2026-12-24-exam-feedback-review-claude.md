@@ -15,7 +15,7 @@ The marking page ("Guided") does this now:
 | Examiners' comments for that exact question | Yes, for 1,588 of 1,795 question parts. The other 207 have none, so the page must work without one |
 | "Did you…?" list of common slips | Yes, for 1,120 parts |
 | Correct the answer without changing the mark | Yes, called "Fix it" |
-| Say why marks were lost | **No** |
+| Say why marks were lost | **No.** The saving is ready, the buttons aren't |
 | Use the reason in later sessions | **No** |
 
 So this is one new row on a page that exists. Please don't design a second marking journey.
@@ -70,8 +70,9 @@ A student might say why ten times in a week, spread over 82 key ideas. That is f
 
 ## 6. Saving it
 
-- It needs one small new field: the question part, the reason and the date. Never the answer.
-- **John hasn't agreed to save it yet,** so I'm asking him. Without it, the reason only helps in the same session.
+- **John said yes on 24 Dec.** The reason is saved and used to guide later sessions: "the whole purpose of that is that it's going to help us guide their revision from then on".
+- The row holds the question part, the key idea, the reason, who set it (student or website) and the date.
+- **Answers:** John is also open to saving these, to help us improve the questions later. Our reading: chosen options and typed numbers, but not long written answers.
 - One catch: the mark is saved when the student presses Done, or straight away on multiple choice, and saved rows are never changed. The examiners' comments and "Fix it" only open after that. So the reason comes **after Done, beside "Fix it"**, and is saved as its own row.
 
 ## 7. When
@@ -80,7 +81,6 @@ A student might say why ten times in a week, spread over 82 key ideas. That is f
 | --- | --- |
 | The three buttons on the marking page, set for the student on units and rounding | Recommendations from the reasons, and the tagged wrong options |
 | 2 minutes a mark, and the new label in the plan | Exam technique lessons |
-| | Saving in the school version |
 
 ## For the next mock-up
 
