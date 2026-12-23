@@ -31,17 +31,17 @@ The three working sets (16 Dec) become one set of 8 that tells a story: looking 
 | # | Unlocked by | Quote | Status |
 | --- | --- | --- | --- |
 | 1 | Your first star reaches main sequence | Oscar Wilde, "…some of us are looking at the stars" (1892) | Checked |
-| 2 | Your first topic review passed | Vincent van Gogh, "…to look at the stars always makes me dream" (1888) | Checked |
+| 2 | Your first topic review passed | Vincent van Gogh, "…the sight of the stars always makes me dream" (letter 638, 1888, Van Gogh Museum translation) | Checked 23 Dec ([vangoghletters.org](https://vangoghletters.org/en/let638)) |
 | 3 | A star lit on every arm (all 8 artefacts found) | Richard Feynman, "Nothing is 'mere'…" (1963) | Wording to check by eye |
 | 4 | A quarter of all stars at main sequence | Marie Curie, "…a preoccupation as complete as that of a dream" (1923) | Checked |
-| 5 | Four topic reviews passed | Jocelyn Bell Burnell, "There is stardust in your veins…" (2012) | Checked |
-| 6 | Half of all stars at main sequence | Konstantin Tsiolkovsky, "Earth is the cradle of humanity…" (1911) | Translation to check |
+| 5 | Four topic reviews passed | Jocelyn Bell Burnell, "There is stardust in your veins…" (Euroscience Open Forum, 2012) | Checked 23 Dec ([Irish Times, 16 Jul 2012](https://www.irishtimes.com/news/the-secret-is-in-the-stars-1.725642)) |
+| 6 | Half of all stars at main sequence | Konstantin Tsiolkovsky, "Earth is the cradle of humanity…" (1911) | Not yet usable: the Russian is in his 1911 article, not a letter, and says "planet" and "mind", so the English is a loose version |
 | 7 | All eight topic reviews passed | Neil Armstrong, "That's one small step…" (1969) | NASA transcript |
-| 8 | Every star at main sequence | Isaac Asimov, "Humanity has the stars in its future…" (1982) | Checked |
+| 8 | Every star at main sequence | Isaac Asimov, "Humanity has the stars in its future…" (1982) | Not yet usable: located (introduction to *Flim-Flam!*), original page not seen |
 
 ## Rocketry (8): how you work
 
-**Opening line for the path (John's suggestion, 22 Dec):** "For all but a brief moment near the dawn of history, the word 'ship' will mean simply – 'spaceship.'" Arthur C. Clarke, "Ships for the Stars", in *Voices from the Sky* (1965). This wording is from a reader's quotation of the book, and the book itself is still to be checked by eye. The popular version ("vanishingly brief instant") looks like a later rewording. It goes above the 8 rocketry slots, so the quote set stays at 8.
+**Opening line for the path (John's suggestion, 22 Dec):** "For all but a brief moment near the dawn of history, the word 'ship' will mean simply – 'spaceship.'" Arthur C. Clarke, "Ships for the Stars", in *Voices from the Sky* (1965). Wording unverified: neither version has been checked against the book, so it stays off the site until someone reads the essay. It goes above the 8 rocketry slots, so the quote set stays at 8.
 
 Built from John's own timeline (the "History of Space Exploration" cards at the end of his KS3 Space lesson), checked and brought up to date. Each card is told his way: **what happened, in plain words · the year · who or what.** Each card belongs to one milestone, so the timeline can fill with gaps.
 
@@ -54,9 +54,9 @@ Built from John's own timeline (the "History of Space Exploration" cards at the 
 | 5 | Full marks on a 6-mark exam question | People walk on the Moon · 1969 · Armstrong and Aldrin, with Collins | Standard date (20 Jul), to link |
 | 6 | Your first full past paper | A probe reaches interstellar space · launched 1977, crossed over 2012 · Voyager 1 | [NASA/JPL](https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space) |
 | 7 | Beating your own mark on a past paper | A used rocket flies again · 2017 · Falcon 9 | [Guinness World Records](https://www.guinnessworldrecords.com/world-records/468195-first-re-use-of-an-orbital-class-rocket-stage) (30 Mar 2017) |
-| 8 | The core ignites (every core skill at Mk III) | People fly around the Moon again, the first time in over 50 years · 2026 · Artemis II | [NASA](https://www.nasa.gov/mission/artemis-ii/) (1 Apr 2026) |
+| 8 | The core ignites (every core skill at Mk III) | People fly around the Moon again, the first time in over 50 years · 2026 · Artemis II | [NASA](https://www.nasa.gov/mission/artemis-ii/) (launched 1 Apr 2026, round the Moon 6 Apr) |
 
-The V-2 is kept because John's own timeline includes it. Its card back must say honestly that it was a weapon, and that thousands of prisoners died building it: [Astronomy](https://www.astronomy.com/space-exploration/devils-bargain-remembering-mw-18014-80-years-later/) gives about 20,000.
+The V-2 is kept because John's own timeline includes it. Its card back must say honestly that it was a weapon, and that it was built by forced labour: [Astronomy](https://www.astronomy.com/space-exploration/devils-bargain-remembering-mw-18014-80-years-later/) gives about 20,000 deaths, across the whole Mittelbau-Dora camp system where V-2s were built, not only among the workers who built them.
 
 **What changed from John's slides**
 - **Corrected:**
@@ -77,7 +77,7 @@ The V-2 is kept because John's own timeline includes it. Its card back must say 
 
 ## Space images (8): what you keep
 
-The most famous space photos mixed with the newest (John, 22 Dec), none repeated from the rocketry cards. They come in order, each taken further from home, so remembering what you've learnt carries you outward.
+The most famous space photos mixed with the newest (John, 22 Dec), none repeated from the rocketry cards. They come in order, each showing something further from home, so remembering what you've learnt carries you outward.
 
 | # | Unlocked by | Photo | Credit / licence |
 | --- | --- | --- | --- |
@@ -92,7 +92,7 @@ The most famous space photos mixed with the newest (John, 22 Dec), none repeated
 
 - **Timing check (22 Dec).** The real exams are Paper 1P on Tue 25 May 2027 and Paper 2P (4PH1 only) on Fri 18 June 2027 ([Pearson timetable, summer 2027 final](https://qualifications.pearson.com/content/dam/pdf/Support/Examination-timetables-for-Edexcel-International-GCSE/int-gcse-summer-2027-final.pdf)). With John's gaps, a star's reviews come 11 days (1 week), 41 days (1 month) and 131 days (3 months) after its first pass.
   - A student who starts in mid-February could pass the 1-month review by late March, so card 3 is fine.
-  - The 3-month review would land after both papers, even for a mid-January start. The exam rule pulls late reviews forward to 21 days before the exam, so it would no longer be a 3-month review. Replaced by "10 stars kept lit through their 1-month review", which is reachable for stars first passed by mid-April.
+  - The 3-month review is too late. A star first passed on 15 January is due on 26 May, the day after Paper 1P (25 May), though before Paper 2P (18 June). For a mid-February start it lands after both papers. The exam rule pulls late reviews forward to 21 days before the exam, so it would no longer be a 3-month review. Replaced by "10 stars kept lit through their 1-month review", which Paper 1P students can reach for stars first passed by 13 April.
   - "An arm still fully lit a month after its book" was replaced too. Fading stars still count as lit, so it only measured time, not memory. The new card is "50 fading stars brought back".
 - The Pale Blue Dot is not a reward card: it's part of the launch sequence, with the image, Sagan's audio and the written quote (John, 22 Dec).
 - The Artemis II rocketry card uses a launch or crew photo, so it doesn't repeat Earthset.

@@ -24,7 +24,7 @@ window.LK_ARTEFACTS=[
    ["NASA Moon fact sheet: surface gravity 1.62 m/s²","https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"]]},
  {id:"tesla-coil",t:2,name:"Tesla coil",
   made:"Nikola Tesla's high-frequency coil, 1890s",
-  line:"Tesla's coil made voltages of hundreds of thousands of volts that alternated at about a million cycles a second.",
+  line:"Tesla's coil made voltages of hundreds of thousands of volts that alternated at up to about a million cycles a second.",
   quote:{text:"I can make these streams of light visible to all, by touching with the metallic object one of the terminals as before, and approaching my free hand to the brass sphere, which is connected to the second terminal of the coil… you see streams of light now break forth from my finger tips and from the whole hand.",
    who:"Nikola Tesla",where:"\"On Light and Other High Frequency Phenomena\", lecture, Franklin Institute, Philadelphia, February 1893"},
   facts:[
@@ -46,10 +46,10 @@ window.LK_ARTEFACTS=[
   facts:[
    ["The instrument","A paper-covered tube 1.27 m long with two lenses. It magnifies 14 times, and its view of the sky is only a quarter of a degree wide, about half the width of the full Moon."],
    ["Four new worlds","Galileo first noticed three of them on 7 January 1610, and soon found a fourth. Today they are called the Galilean moons: Io, Europa, Ganymede and Callisto."]],
-  calc:{title:"How old is the light Galileo saw?",rows:[
+  calc:{title:"How long does sunlight take to reach Jupiter?",rows:[
    ["Sun to Jupiter","7.78 × 10¹¹ m"],
    ["speed of light","3.0 × 10⁸ m/s"],
-   ["time","7.78 × 10¹¹ ÷ 3.0 × 10⁸"],
+   ["time","(7.78 × 10¹¹) ÷ (3.0 × 10⁸)"],
    ["","2,600 s"]],
    end:"Sunlight takes about 43 minutes to reach Jupiter's moons, then more time to come back to us."},
   src:[
@@ -61,7 +61,7 @@ window.LK_ARTEFACTS=[
   line:"The Sun-facing side heats to about 1,400 °C. Just 115 mm behind it, the spacecraft sits at about 30 °C.",
   facts:[
    ["How it's built","Two plates of carbon-carbon composite with a carbon foam core between them, 2.4 m across and 115 mm thick. It was tested to 1,650 °C."],
-   ["Why it's white","The Sun-facing side is painted with white ceramic paint. White surfaces are poor absorbers of thermal radiation, so as much of the Sun's energy as possible is reflected away."],
+   ["Why it's white","The Sun-facing side is painted with white ceramic paint. White surfaces reflect most of the Sun's light, so the shield absorbs less energy."],
    ["Hot but not heated","The space the probe flies through is at millions of degrees, but it is so nearly empty that few particles hit the shield. Temperature and the energy transferred are not the same thing."]],
   src:[
    ["NASA: Traveling to the Sun: Why won't Parker Solar Probe melt?","https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"]]},
@@ -77,9 +77,9 @@ window.LK_ARTEFACTS=[
    ["density of sea water","about 1,030 kg/m³"],
    ["pressure","1,030 × 10 × 10,900"],
    ["","1.1 × 10⁸ Pa"],
-   ["compared with the air","1.1 × 10⁸ ÷ 1.0 × 10⁵"],
+   ["compared with the air","(1.1 × 10⁸) ÷ (1.0 × 10⁵)"],
    ["","about 1,100 times"]],
-   end:"Every square centimetre of the hull held up the weight of about 1.1 tonnes."},
+   end:"The water pushed on every square centimetre of the hull with a force of about 11,000 N, the weight of about 1.1 tonnes."},
   src:[
    ["Naval History and Heritage Command: H-041-6, Trieste and the first dive to the deepest part of the oceans","https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-041/h-041-6.html"]]},
  {id:"lodestone-compass",t:6,name:"Lodestone compass",
@@ -107,7 +107,7 @@ window.LK_ARTEFACTS=[
    ["","0.08"],
    ["fraction left","(½)<sup>0.08</sup>"],
    ["","0.95"]],
-   end:"About 95% of the radium on the pages is still there."},
+   end:"If none was removed, about 95% of the radium-226 from 1898 would still be there."},
   src:[
    ["Marie Curie, Pierre Curie (1923), ch. V, Kellogg translation: Project Gutenberg eBook 69617","https://www.gutenberg.org/ebooks/69617"],
    ["BnF: Les cahiers de Marie Curie conservés à la BnF sont-ils radioactifs ?","https://www.bnf.fr/fr/les-cahiers-de-marie-curie-conserves-la-bnf-sont-ils-radioactifs"],
@@ -124,7 +124,7 @@ window.LK_ARTEFACTS=[
   calc:{title:"How long does a message take?",rows:[
    ["distance","2.59 × 10¹³ m"],
    ["speed of light","3.0 × 10⁸ m/s"],
-   ["time","2.59 × 10¹³ ÷ 3.0 × 10⁸"],
+   ["time","(2.59 × 10¹³) ÷ (3.0 × 10⁸)"],
    ["","86,000 s"]],
    end:"86,000 s is 24 hours: a signal sent today arrives tomorrow."},
   src:[

@@ -142,7 +142,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 <div class="notes">
 <h2>How sets work</h2>
 <ul>
-<li>Each topic has one set of five quote cards that tell a small story when read in order. This one follows your montage: we look up (Wilde), we dream (Van Gogh), knowing more makes us see more (Feynman), we are made of the stars (Sagan), and through us the universe understands itself (Cox).</li>
+<li>Each topic has one set of five quote cards that tell a small story when read in order. This one: we look up (Wilde), we dream (Van Gogh), knowing more makes us see more (Feynman), we are made of the stars (Bell Burnell), and so we keep looking (Hopkins). Sagan and Cox are held back until their exact wording is checked against the original book and programme.</li>
 <li>The set takes its topic's colour from the galaxy map (Radioactivity's arm), always shown with the topic and set name. Cards are numbered 1 to 5 so they line up in the album.</li>
 <li>Each card is earned at a step through the topic (the line under each card; a suggestion). Each back gives one real Radioactivity fact, so the set also revises fusion, fission and half-life.</li>
 <li>Sarah Williams is the opening of the whole site, so she sits outside the sets: "Demo: the opening" shows her card.</li>
@@ -151,10 +151,10 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,va
 <h2>Sources and photo credits</h2>
 <ul>
 <li>Oscar Wilde, <i>Lady Windermere's Fan</i> (1892), Act III. Photo: Napoleon Sarony, 1882, public domain.</li>
-<li>Vincent van Gogh, letter to Theo, July 1888 (1914 English translation; the popular online version is a rewording). Painting: <i>Starry Night Over the Rhône</i>, 1888, Musée d'Orsay, public domain.</li>
+<li>Vincent van Gogh, letter 638 to Theo, Arles, 9 or 10 July 1888, in the Van Gogh Museum translation (<a href="https://vangoghletters.org/en/let638">vangoghletters.org</a>). Painting: <i>Starry Night Over the Rhône</i>, 1888, Musée d'Orsay, public domain.</li>
 <li>Richard Feynman, <i>The Feynman Lectures on Physics</i>, Vol. I, ch. 3, footnote (1963). Photo: Los Alamos ID badge, public domain.</li>
-<li>Carl Sagan, <i>Cosmos</i> (1980), ch. 9. Photo: Cassiopeia A, NASA/JPL-Caltech, public domain.</li>
-<li>Brian Cox, <i>Wonders of the Universe</i> (BBC, 2011): which episode is not yet pinned down. Photo: Pillars of Creation, NASA, ESA, CSA, STScI, public domain.</li>
+<li>Jocelyn Bell Burnell, keynote at the Euroscience Open Forum 2012, reported in <i>The Irish Times</i>, 16 July 2012 (<a href="https://www.irishtimes.com/news/the-secret-is-in-the-stars-1.725642">article</a>). Photo: Cassiopeia A, NASA/JPL-Caltech, public domain.</li>
+<li>Gerard Manley Hopkins, "The Starlight Night" (1877), lines 1 and 2 (Project Gutenberg eBook 22403). Photo: Pillars of Creation, NASA, ESA, CSA, STScI, public domain.</li>
 <li>Sarah Williams, "The Old Astronomer" (1867). Photo: Steve Jurvetson, CC BY 2.0.</li>
 </ul>
 </div>
@@ -190,8 +190,8 @@ const CARDS=[
  ph:"Starlight comes from nuclear fusion: in a star's core, hydrogen nuclei join to make helium and release energy.",
  earn:"Earned by lighting your first Radioactivity star",when:"Earned: first Radioactivity star lit",credit:"Photo: Napoleon Sarony, 1882, public domain"},
 {id:"vangogh",fin:"silver",set:"Looking up",no:"2 of 5",img:"img/quotes/qc-vangogh.jpg",pos:"50% 50%",
- q:"For my own part, I declare I know nothing whatever about it. But to look at the stars always makes me dream\u2026",
- who:"Vincent van Gogh",src:"Letter to his brother Theo, July 1888",alt:"Painting: Starry Night Over the Rh\u00f4ne, 1888",
+ q:"For myself, I declare I don\u2019t know anything about it. But the sight of the stars always makes me dream\u2026",
+ who:"Vincent van Gogh",src:"Letter to his brother Theo, Arles, July 1888",alt:"Painting: Starry Night Over the Rh\u00f4ne, 1888",
  back:["Van Gogh wrote this from Arles in the south of France. Two months later he painted the stars over the river Rh\u00f4ne: the picture on the front."],
  ph:"Every second, the Sun turns about 4 million tonnes of its mass into energy by fusion.",
  earn:"Earned by passing your first Radioactivity Star check",when:"Earned: first Radioactivity Star check passed",credit:"Painting: Vincent van Gogh, 1888, Mus\u00e9e d'Orsay, public domain"},
@@ -201,17 +201,17 @@ const CARDS=[
  back:["From a footnote in Feynman's famous physics lectures. Twenty years earlier, at Los Alamos (his ID badge is on the front), he worked on the first nuclear bombs."],
  ph:"In fission a uranium-235 nucleus absorbs a neutron and splits into two smaller nuclei and two or three neutrons, which can split more nuclei: a chain reaction.",
  earn:"Earned by getting your first fission question right",when:"Earned: first fission question right",credit:"Photo: Los Alamos National Laboratory, public domain"},
-{id:"sagan",fin:"silver",set:"Looking up",no:"4 of 5",long:1,img:"img/quotes/qc-sagan-casa.jpg",pos:"50% 50%",
- q:"The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of starstuff.",
- who:"Carl Sagan",src:"Cosmos (book), 1980",alt:"Photo: Cassiopeia A",
- back:["The photo shows Cassiopeia A, the remains of an exploded star. Its light reached Earth about 340 years ago, and telescopes have found radioactive titanium-44 made in the blast."],
- ph:"Its half-life is about 60 years. 340 years is nearly six half-lives, so only about 2% is left.",
+{id:"bellburnell",fin:"silver",set:"Looking up",no:"4 of 5",img:"img/quotes/qc-sagan-casa.jpg",pos:"50% 50%",
+ q:"There is stardust in your veins, we are literally, ultimately children of the stars.",
+ who:"Jocelyn Bell Burnell",src:"Euroscience Open Forum, Dublin, 2012",alt:"Photo: Cassiopeia A",
+ back:["Bell Burnell found the first pulsars as a PhD student. The photo: Cassiopeia A, an exploded star."],
+ ph:"Its blast made titanium-44, half-life about 60 years. Its light is about 340 years old: nearly six half-lives, so about 2% is left.",
  earn:"Earned by finishing the half-life sim lab",when:"Earned: half-life sim lab finished",credit:"Photo: NASA/JPL-Caltech, false colour, public domain"},
-{id:"cox",fin:"silver",set:"Looking up",no:"5 of 5",img:"img/quotes/qc-cox-pillars.jpg",pos:"50% 50%",
- q:"We are the cosmos made conscious and life is the means by which the universe understands itself.",
- who:"Brian Cox",src:"Wonders of the Universe, BBC, 2011",alt:"Photo: the Pillars of Creation, Webb telescope",
- back:["Physicist Brian Cox, in his BBC series. The photo shows the Pillars of Creation, clouds of gas and dust where new stars are forming, seen by the Webb telescope."],
- ph:"Living things contain a little radioactive carbon-14. After death it decays with a half-life of 5,730 years, which is how we date things that were once alive.",
+{id:"hopkins",fin:"silver",set:"Looking up",no:"5 of 5",img:"img/quotes/qc-cox-pillars.jpg",pos:"50% 50%",
+ q:"Look at the stars! look, look up at the skies! / O look at all the fire-folk sitting in the air!",
+ who:"Gerard Manley Hopkins",src:"The Starlight Night, 1877",alt:"Photo: the Pillars of Creation, Webb telescope",
+ back:["From Hopkins\u2019s sonnet \u201cThe Starlight Night\u201d (1877). The photo: the Pillars of Creation, where new stars form."],
+ ph:"Living things contain a little radioactive carbon-14. Its half-life of 5,730 years lets us date things that were once alive.",
  earn:"Earned by passing the Radioactivity topic review",when:"Earned: Radioactivity topic review passed",credit:"Photo: NASA, ESA, CSA, STScI, public domain"}
 ];
 const FLIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0115.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 01-15.5 6.2L3 16M3 21v-5h5"/></svg>';
