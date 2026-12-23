@@ -72,6 +72,15 @@ Settled (John, 24 Dec): predicted grade and target grade are the same thing, so 
 
 For the design to allow for (ours, from the scoring change of 23 Dec): the target grade now sets how hard a student's first questions are, so the same website percentage can mean different things for two students. Suggested, as facts only: the target grade beside the name, and stretch questions right, such as "4 of 6" (`CosmosStars.stretch` counts them).
 
+## Our version of ChatGPT's class page (24 Dec, waiting for John)
+`mockups/teacher/class.html`, from [ChatGPT's draft](../design-collaboration/briefs/teacher-dashboard-chatgpt-draft.html), because John asked us to mock it up. The page above is unchanged. The look is the student dashboard's: it loads `student.css` and `dashboard.css`.
+- Kept from ChatGPT: topics and core skills in one row for each student, target and average exam grade beside the name, class averages directly above their columns in place of the right-hand panel, no overall ranking.
+- Changed (ours): "how much has been done" is key ideas tried, not how many students have worked; text is 14 px or more; no advice, notes or footnotes on the page.
+- "Tried" counts website work only, because one test would mark a whole topic as tried.
+- Core skill scores come from website exam questions: each saves its part id and marks, and `part-skills.js` says which skill points it tests. The same thresholds as topics (ours). The mock-up's skill scores are made up, and the hub doesn't add them up yet.
+- An exam counts towards the average grade from 30 marks. The mock-up adds up the marks on each key idea; the hub needs the paper's real total.
+- 10A is shown as Double Award, to try grades such as 7-6.
+
 ## Needs building before it is real
 - A tick for each topic taught, per class.
 - A star that is already lit stays lit after a bad teacher mark, so stars never set a box's colour.
