@@ -57,4 +57,4 @@ Done: Radioactivity Lab Check scores count as evidence on each star.
 2. Match its sections to the 16 Forces stars, link the star pages and send Check scores.
 3. Rank the other six labs by topic and star. Electricity is the coordinator's suggestion for the next one.
 4. Build the next lab section by section, showing John the first working section before the rest.
-5. Done 23 Dec: the Radioactivity Lab is nine simulations, one for each star (see `docs/labs-plan.md`).
+5. The Radioactivity Lab is on hold (John, 23 Dec): no changes to it unless he asks. It should end up as eight simulations, one for each star (see `docs/labs-plan.md`).

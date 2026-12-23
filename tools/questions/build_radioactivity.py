@@ -846,15 +846,18 @@ for it in items:
             if isinstance(a, float) and a.is_integer():
                 vv["answer"] = int(a)
 
+# S54 (Detection and background radiation) joined S52 (John, 23 Dec). Its questions keep their S54- ids, because students' saved results use them.
+for it in items:
+    if it["star"] == "S54":
+        it["star"] = "S52"
 items.sort(key=lambda i: (i["star"], int(i["spec"].split(".")[1]), i["id"]))
 ids = [i["id"] for i in items]
 assert len(ids) == len(set(ids))
 
 STARS = {
     "S51": {"name": "Atoms and isotopes", "spec": ["P7.2", "P7.3"]},
-    "S52": {"name": "Alpha, beta and gamma", "spec": ["P7.4", "P7.5", "P7.6"]},
+    "S52": {"name": "Alpha, beta, gamma and detection", "spec": ["P7.4", "P7.5", "P7.6", "P7.9", "P7.10"]},
     "S53": {"name": "Nuclear equations", "spec": ["P7.7", "P7.8"]},
-    "S54": {"name": "Detection and background radiation", "spec": ["P7.9", "P7.10"]},
     "S55": {"name": "Activity and half-life", "spec": ["P7.11", "P7.12", "P7.13"]},
     "S56": {"name": "Uses and dangers", "spec": ["P7.14", "P7.15", "P7.16"]},
     "S57": {"name": "Fission", "spec": ["P7.17", "P7.18", "P7.19"]},

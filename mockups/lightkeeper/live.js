@@ -37,6 +37,9 @@
   var meta = function () { return raw.json('hub:meta', null); };
   var RES = /^lk-(.+)-results$/;
 
+  /** The star an old id belongs to now (stars.js). */
+  function starNow(id) { return window.LK_STAR ? LK_STAR(id) : id; }
+
   /** A lab can cover a star that isn't on a Double Award student's course: that result is not for the Sheet. */
   function onRoute(id) {
     var s = (window.LK_STARS_ALL || []).filter(function (x) { return x.id === id; })[0], m = meta();
@@ -158,7 +161,7 @@
   function tidy(d) {
     var txt = function (s) { return String(s == null ? '' : s).replace(/[<>"'`]/g, '').slice(0, 80); }, s = d.student || {}, rate = {};
     var row = function (r) {
-      var o = { id: txt(r.id), t: Number(r.t), star: txt(r.star), kind: txt(r.kind), got: Number(r.got), of: Number(r.of), auto: r.auto === true };
+      var o = { id: txt(r.id), t: Number(r.t), star: starNow(txt(r.star)), kind: txt(r.kind), got: Number(r.got), of: Number(r.of), auto: r.auto === true };
       if (r.part) o.part = txt(r.part); if (r.name) o.name = txt(r.name); if (r.stop === true) o.stop = true; if (typeof r.pass === 'boolean') o.pass = r.pass;
       if (Array.isArray(r.miss)) o.miss = r.miss.map(txt);
       if (Array.isArray(r.asked)) o.asked = r.asked.filter(Array.isArray).map(function (a) { return [txt(a[0]), a[1] ? 1 : 0]; });
@@ -185,7 +188,7 @@
     res.concat(skills).forEach(function (r) { have[r.id] = 1; });
     list('queue').forEach(function (e) {           // work not yet in the Sheet still counts on this screen, unless the Sheet has newer
       if (e.type === 'rating') e.pts.forEach(function (p) { if (d.rated[p] > e.t) return; if (e.level) rate[p] = e.level; else delete rate[p]; });
-      else if (e.type === 'result' && !have[e.id]) (/^Skill /.test(e.kind) ? skills : res).push(e);
+      else if (e.type === 'result' && !have[e.id]) { e.star = starNow(e.star); (/^Skill /.test(e.kind) ? skills : res).push(e); }
       else if (e.type === 'profile') ['target', 'extra', 'extraPct', 'story'].forEach(function (k) { if (e[k] !== undefined && !(d.set[k] > e.t)) st[k] = e[k]; });
     });
     var by = {}, D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -224,6 +227,7 @@
   function results() {
     var out = [];
     for (var i = 0; i < SS.length; i++) if (/^hub:lk-.+-results$/.test(SS.key(i))) out = out.concat(raw.json(SS.key(i), []));
+    out.forEach(function (r) { r.star = starNow(r.star); });
     return out.filter(function (r) { return r.id && r.star && !/^Skill /.test(r.kind); });    // skill points (S2.6) are not stars (S26)
   }
   function read() {

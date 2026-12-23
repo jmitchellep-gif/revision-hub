@@ -7,7 +7,7 @@
  *   Index.html   the page Google serves. Teachers see the teacher view. Students see the Cosmos website in a frame.
  *   Code.js      sign-in, saving and reading (this file)
  *   Stars.js     the star rules, shared with the website
- *   StarList.js  the 82 stars
+ *   StarList.js  the 81 stars
  *   TestData.js  made-up students and results, for testing only
  *   Timing.js    times 30 made-up students at once (with TimingPage.html), for the Sheet's owner only
  *
@@ -114,6 +114,9 @@ function examResults_() {
 
 function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], profile: {}, set: {}, targets: [], last: 0, end: '' }; }
 
+/** The star an old id belongs to now: S54 became part of S52. */
+function starNow_(id) { return COSMOS_JOINED[id] || id; }
+
 /** Add one log row to what is known about its student. Rows can arrive late from another laptop, so the newest "Done at" wins, not the last row. */
 function apply_(u, r) {
   var t = ms_(r[3]), what = String(r[4]), extra = {};
@@ -136,7 +139,7 @@ function apply_(u, r) {
     if (extra.pass !== undefined) sk.pass = extra.pass;
     u.skills.push(sk);
   } else {
-    var res = { id: String(r[1]), t: t, star: String(r[5]), kind: what, got: Number(r[8]), of: Number(r[9]), auto: r[10] === 'site' };
+    var res = { id: String(r[1]), t: t, star: starNow_(String(r[5])), kind: what, got: Number(r[8]), of: Number(r[9]), auto: r[10] === 'site' };
     if (r[7]) res.part = String(r[7]);
     if (extra.miss) res.miss = extra.miss;
     if (extra.stop) res.stop = true;
@@ -187,7 +190,7 @@ function who_(viewAs) {
      me:<email>     who they are, the settings and their teacher-marked exams, trusted for ME_TIME only.
      last:<email>   the last row saved for them, noted BEFORE the row is written. A copy of the work that doesn't end with it missed something and isn't used.
    The Sheet is always the truth: a missing or doubtful copy means reading it again. keepReady() makes everyone's copies, run by a timer. */
-var FORMAT = '2:';      // put a new number here whenever apply_, empty_ or me_ changes: the hourly timer and the live version can be running different code
+var FORMAT = '3:';      // put a new number here whenever apply_, empty_ or me_ changes: the hourly timer and the live version can be running different code
 var CACHE_TIME = 21600, ME_TIME = 2 * 3600000, CHUNK = 30000;     // characters; Google counts bytes, up to 100 KB each
 
 function cacheGet_(name) {
@@ -462,7 +465,7 @@ function row_(e, student, now) {
     return row;
   }
   if (e.type === 'result') {
-    var star = COSMOS_STARS.filter(function (s) { return s.id === e.star && (!s.route || s.route === student.route); })[0];
+    var star = COSMOS_STARS.filter(function (s) { return s.id === starNow_(String(e.star)) && (!s.route || s.route === student.route); })[0];
     var got = Number(e.got), of = Number(e.of);
     if (!star || KINDS.indexOf(e.kind) < 0 || !(of > 0 && of <= 200) || !(got >= 0 && got <= of)) return null;
     var part = String(e.part || '');

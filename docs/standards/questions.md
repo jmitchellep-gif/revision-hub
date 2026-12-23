@@ -1,6 +1,6 @@
 # Strand 3: Question bank
 
-**Purpose.** Star check questions for all 82 stars, Spot the error practice and Learn cards, at a standard John would put his name to. The questions must be truly excellent.
+**Purpose.** Star check questions for all 81 stars, Spot the error practice and Learn cards, at a standard John would put his name to. The questions must be truly excellent.
 
 **Files.** `data/questions/**`, `tools/questions/**`, `mockups/lightkeeper/questions/**`, `topic/*-learn.js`, `topic/*-stars.js`.
 
@@ -74,7 +74,7 @@ Exam practice (topic reviews and topic pages) · Simulations (lab questions foll
 
 ## Tasks
 
-State on Tue 22 Dec. Goal: every one of the 82 stars finished and reviewed.
+State on Tue 22 Dec. Goal: every one of the 81 stars finished and reviewed.
 
 | Topic | Stars | Blind review |
 | --- | --- | --- |

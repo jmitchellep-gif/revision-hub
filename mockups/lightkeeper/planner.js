@@ -64,7 +64,7 @@ function redo(){if(!REDO.length)return;UNDO.push(JSON.stringify(ST));ST=JSON.par
 const POOL=[
  {id:"a",r:1,t:3,star:"S28",k:"check",act:"Delayed check",n:"Refraction and refractive index",m:4,why:"You fixed it on Sun 13 Dec. A check a day or more later shows it has stuck.",res:"4 of 4"},
  {id:"b",r:1,t:2,star:"S19",k:"check",act:"Delayed check",n:"Parallel circuits and junctions",m:4,why:"You fixed it on Sat 12 Dec.",res:"3 of 4"},
- {id:"c",r:2,t:7,star:"S52",k:"review",act:"Fading check",n:"Alpha, beta and gamma",m:6,why:"Due since Fri 11 Dec.",res:"5 of 6",book:1},
+ {id:"c",r:2,t:7,star:"S52",k:"review",act:"Fading check",n:"Alpha, beta, gamma and detection",m:6,why:"Due since Fri 11 Dec.",res:"5 of 6",book:1},
  {id:"d",r:2,t:1,star:"S9",k:"review",act:"Fading check",n:"Weight and gravitational field strength",m:5,why:"Due since Sun 13 Dec.",res:"4 of 5",book:1},
  {id:"e",r:2,t:3,star:"S23",k:"review",act:"Fading check",n:"Wave equations",m:6,why:"Due today.",res:"6 of 6",book:1},
  {id:"f",r:3,t:2,star:"S16",k:"rate",act:"Rating check",n:"I-V graphs",m:3,why:"Your rating is ahead of your results.",res:"2 of 3"},

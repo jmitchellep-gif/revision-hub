@@ -17,12 +17,12 @@ data_js = open(P("mockups/lightkeeper/data.js"), encoding="utf-8").read()
 POINTS = {m.group(1): {"k": m.group(2), "m": m.group(3)}
           for m in re.finditer(r'"id":"(P7\.\d+)","t":7,"s":"[^"]*","k":"([^"]*)","m":"([^"]*)"', data_js)}
 
-# Radioactivity Lab: one simulation per star (John, 23 Dec). Ids inside the lab.
+# Radioactivity Lab: one simulation per star (John, 23 Dec); S52 has two until its two are joined. Ids inside the lab.
 LAB = {
     "S51": ("atom", "Atom", "Build nuclei and isotopes; read the nuclear symbol.", ""),
-    "S52": ("geiger", "Penetration", "Fire alpha, beta and gamma at paper, aluminium and lead.", ""),
+    "S52": [("geiger", "Penetration", "Fire alpha, beta and gamma at paper, aluminium and lead.", ""),
+            ("detect", "Detection", "Take a Geiger-Müller tube to different places to compare background radiation, then test a source and film.", "")],
     "S53": ("equation", "Decay", "Watch a nucleus decay and balance its equation.", ""),
-    "S54": ("detect", "Detection", "Take a Geiger-Müller tube to different places to compare background radiation, then test a source and film.", ""),
     "S55": ("decay", "Half-life", "Watch a sample decay, plot the curve and read off the half-life.", ""),
     "S56": ("uses", "Uses and dangers", "Smoke alarm, thickness gauge, tracers; irradiation versus contamination.", ""),
     "S57": ("fission", "Fission", "Fire a neutron at uranium-235 and watch it split.", ""),

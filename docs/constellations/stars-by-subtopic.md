@@ -1,6 +1,6 @@
 # Stars by topic and sub-topic
 
-Source: mockups/lightkeeper/stars.js (65 stars, from star-groups.csv). Each star = a group of 4PH1 spec points.
+Source: mockups/lightkeeper/stars.js (64 stars, from star-groups.csv). Each star = a group of 4PH1 spec points.
 
 ## 1. Forces and motion
 
@@ -96,9 +96,8 @@ Source: mockups/lightkeeper/stars.js (65 stars, from star-groups.csv). Each star
 
 ### Radioactivity (6 stars)
 - S51 Atoms and isotopes (P7.2, P7.3)
-- S52 Alpha, beta and gamma (P7.4, P7.5, P7.6)
+- S52 Alpha, beta, gamma and detection (P7.4, P7.5, P7.6, P7.9, P7.10)
 - S53 Nuclear equations (P7.7, P7.8)
-- S54 Detection and background radiation (P7.9, P7.10)
 - S55 Activity and half-life (P7.11, P7.12, P7.13)
 - S56 Uses and dangers (P7.14, P7.15, P7.16)
 

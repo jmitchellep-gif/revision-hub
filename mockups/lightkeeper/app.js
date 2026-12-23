@@ -211,7 +211,7 @@ function nearlyThere(){const c=[],L=lit();
   else if(!armFull(t)){const b=ss.filter(isBright).length,nb=ss.find(s=>!isBright(s));c.push({left:ss.length-b,n:ARTE[i][0],what:`${ss.length-b} more main-sequence stars in ${r.short} for its plinth`,mini:`<span class="mini gold ico"><span>${ic("gem",26)}</span></span>`,href:`#star-${nb.id}`,v:b,of:ss.length})}});
  const m=MILE.find(x=>L<x[0]);if(m)c.push({left:m[0]-L,n:m[1],what:`${m[0]-L} more stars lit`,mini:`<span class="mini rare ico"><span>${ic("obs",26)}</span></span>`,href:"#chart",v:L,of:m[0]});
  return c.sort((a,b)=>a.left-b.left||b.v/b.of-a.v/a.of).slice(0,3)}
-function skyline(){return `<div class="skyline" role="img" aria-label="${lit()} of 65 stars lit">${S.map(s=>`<a href="#star-${s.id}" title="${esc(s.n)}: ${stageName(s)}" tabindex="-1">${stIcon(stageOf(s),18,fading(s))}</a>`).join("")}</div>`}
+function skyline(){return `<div class="skyline" role="img" aria-label="${lit()} of ${S.length} stars lit">${S.map(s=>`<a href="#star-${s.id}" title="${esc(s.n)}: ${stageName(s)}" tabindex="-1">${stIcon(stageOf(s),18,fading(s))}</a>`).join("")}</div>`}
 const WEEKS=()=>[["W7",1],["W8",1],["W9",1],["W10",1],["W11",1],["W12",DS.wk3?1:0]];
 V.bridge=()=>{const L=lit(),f=S.filter(fading),ex=expeditions(),nt=nearlyThere(),mm=S.filter(s=>mismatch(s)==="over").slice(0,2).concat(S.filter(s=>mismatch(s)==="under").slice(0,1));
  const weak=[...SK].sort((a,b)=>a.v-b.v)[0];const main=f.length?{h:"#quest",t:GAME?`Review ${f.length} fading ${f.length>1?"stars":"star"}`:"Start your review"}:{h:ex[0]?ex[0].href:"#chart",t:"Next quick quiz"};
@@ -219,7 +219,7 @@ V.bridge=()=>{const L=lit(),f=S.filter(fading),ex=expeditions(),nt=nearlyThere()
  <section class="panel hero s8"><div class="art" aria-hidden="true">${GAME?'<iframe src="map.html?bg=1" tabindex="-1" title="" aria-hidden="true"></iframe>':""}</div>
   <div class="kick">Week 12 of term · exams in 23 weeks</div>
   <h1>Welcome back, Alex.</h1>
-  <div class="row" style="align-items:baseline;gap:10px"><span class="big">${L}</span><span class="mut" style="font-size:1.1rem">of 65 ${w("stars")} ${w("lit")} · ${pctLit()}%</span></div>
+  <div class="row" style="align-items:baseline;gap:10px"><span class="big">${L}</span><span class="mut" style="font-size:1.1rem">of ${S.length} ${w("stars")} ${w("lit")} · ${pctLit()}%</span></div>
   ${skyline()}
   <div class="go"><a class="btn main" href="${main.h}">${main.t}</a>${f.length?`<span class="small mut">${GAME?"Dust is settling on":"Due for review:"} ${f.map(s=>esc(s.n)).join(" and ")}.</span>`:""}</div></section>
  <section class="panel s4 game-only ntp" aria-labelledby="ntH"><div class="phead"><h2 id="ntH">Nearly there</h2><a class="small" href="#observatory">Observatory</a></div>

@@ -77,7 +77,7 @@ Go through these for every changed page, **on every step**: each question, each 
 - [ ] Click outside, Esc and Enter work on pop-ups; every control works from the keyboard; Undo undoes
 - [ ] Story off shows no game anywhere
 - [ ] 4SD0 never sees Physics-only stars, points, questions or Paper 2P
-- [ ] Star counts follow the route: 82 on 4PH1, 65 on 4SD0
+- [ ] Star counts follow the route: 81 on 4PH1, 64 on 4SD0
 - [ ] Reduced motion is respected
 - [ ] No console errors
 

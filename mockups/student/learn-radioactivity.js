@@ -1,5 +1,5 @@
 /* Radioactivity: the words of the topic notes, the flashcards, "Write what you remember" and the half-life calculations, for learn.js.
-   Section n of the notes belongs to star number 51 + n. Definitions use the wording in data/definitions.json. */
+   Section n of the notes belongs to star number n of `ready`, counting from 0. Definitions use the wording in data/definitions.json. */
 {
 const nu=(a,z,x)=>`<span class="l-nu"><span><i>${a}</i><i>${z}</i></span>${x}</span>`;
 const sums=(a,b)=>`<div class="l-tot">${[a,b].map(t=>{const[l,r]=t.split(' = ');return`<span>${l}</span><span>= ${r}</span>`}).join('')}</div>`;
@@ -16,14 +16,14 @@ const NOTES=[
  '<b>Beta</b> is a fast-moving electron from the nucleus. It is moderately ionising. A few mm of aluminium stops it.',
  '<b>Gamma</b> is a high-frequency electromagnetic wave. It is the least ionising and very penetrating. Thick lead or concrete reduces it, but does not stop it all.',
  '<b>To find the type</b>, measure the count rate with no absorber, then with paper, aluminium and lead in turn.',
- 'Decay is <b>random</b>: it is not possible to know when a nucleus will decay.'],
+ 'Decay is <b>random</b>: it is not possible to know when a nucleus will decay.',
+ 'A <b>Geiger-Müller tube</b> or <b>photographic film</b> detects ionising radiation. Film goes darker.',
+ '<b>Background radiation</b> is around us all the time. It comes from radon gas, rocks and buildings, food and drink, cosmic rays from space, and medical uses such as X-rays.',
+ 'To <b>correct</b> for it, measure the count rate with no source there, then subtract it from every reading.'],
 ['In a <b>balanced</b> equation, the mass numbers (top) add up to the same total on each side. So do the atomic numbers (bottom).',
  '<b>Alpha decay:</b> the nucleus loses 2 protons and 2 neutrons. Mass number goes down by 4 and atomic number down by 2.',
  '<b>Beta decay:</b> a neutron turns into a proton. Mass number stays the same and atomic number goes up by 1.',
  '<b>Gamma</b> changes neither number. Giving out a <b>neutron</b> takes 1 off the mass number.'],
-['A <b>Geiger-Müller tube</b> or <b>photographic film</b> detects ionising radiation. Film goes darker.',
- '<b>Background radiation</b> is around us all the time. It comes from radon gas, rocks and buildings, food and drink, cosmic rays from space, and medical uses such as X-rays.',
- 'To <b>correct</b> for it, measure the count rate with no source there, then subtract it from every reading.'],
 ['<b>Activity</b> is the number of nuclei that decay each second, in becquerels (Bq). It falls as time goes on.',
  '<b>Half-life</b> is the time taken for the activity of a sample to halve. Each isotope has its own half-life, and it stays the same. If it is 5 minutes, the activity falls from 640 Bq to 320 Bq in 5 minutes.',
  'Decay is <b>random</b>: it is not possible to know when a nucleus will decay.'],
@@ -46,9 +46,8 @@ const NOTES=[
  'A very <b>high temperature</b> makes them move fast enough to get close and fuse. A very <b>high pressure</b> makes them collide more often.']];
 /* the map: each section's name, then its facts */
 const MAP=[['Atoms and isotopes',['atomic number','protons in the nucleus'],['mass number','protons + neutrons'],['isotopes','same number of protons, different number of neutrons']],
-['Alpha, beta and gamma',['alpha','2 protons, 2 neutrons; stopped by paper'],['beta','fast electron; stopped by aluminium'],['gamma','electromagnetic wave; reduced by lead']],
+['Alpha, beta, gamma and detection',['alpha','2 protons, 2 neutrons; stopped by paper'],['beta','fast electron; stopped by aluminium'],['gamma','electromagnetic wave; reduced by lead'],['detectors','Geiger-Müller tube, film'],['background','radon, rocks, food, cosmic rays'],['corrected count','reading − background']],
 ['Nuclear equations',['alpha','mass number&nbsp;−4, atomic&nbsp;number&nbsp;−2'],['beta','mass number same, atomic&nbsp;number&nbsp;+1'],['balanced','both totals match on each side']],
-['Detection and background',['detectors','Geiger-Müller tube, film'],['background','radon, rocks, food, cosmic rays'],['corrected count','reading − background']],
 ['Activity and half-life',['activity','decays per second, in Bq'],['half-life','time for the activity to halve'],['random','can’t know when a nucleus will decay']],
 ['Uses and dangers',['uses','tracers, sterilising, thickness gauges'],['irradiation','from outside; stops if you leave'],['contamination','source is on or in something'],['dangers','damaged cells, mutations, cancer']],
 ['Fission',['start','uranium-235 absorbs a neutron'],['splits into','two nuclei, and 2 or 3 neutrons'],['releases','energy, as the products move fast']],
@@ -63,14 +62,14 @@ const PTS=[
 [['Alpha','2 protons and 2 neutrons (a helium nucleus)','2 protons and 2 neutrons, the same as a helium nucleus'],['Alpha','The most ionising of the three','the most ionising of the three'],['Alpha','Stopped by paper, skin or a few cm of air','A sheet of paper, skin or a few cm of air stops it'],
  ['Beta','A fast-moving electron from the nucleus','a fast-moving electron from the nucleus'],['Beta','Moderately ionising','moderately ionising'],['Beta','Stopped by a few mm of aluminium','A few mm of aluminium stops it'],
  ['Gamma','A high-frequency electromagnetic wave','a high-frequency electromagnetic wave'],['Gamma','The least ionising of the three','the least ionising'],['Gamma','Very penetrating: thick lead or concrete reduces it','very penetrating. Thick lead or concrete reduces it'],
- ['Practical','Count with nothing, then paper, aluminium and lead','measure the count rate with no absorber, then with paper, aluminium and lead in turn'],['Decay','Random: you can’t know when a nucleus will decay','it is not possible to know when a nucleus will decay']],
+ ['Practical','Count with nothing, then paper, aluminium and lead','measure the count rate with no absorber, then with paper, aluminium and lead in turn'],['Decay','Random: you can’t know when a nucleus will decay','it is not possible to know when a nucleus will decay'],
+ ['Detectors','Geiger-Müller tube','<b>Geiger-Müller tube</b>'],['Detectors','Photographic film','<b>photographic film</b>'],
+ ['Background','It is around us all the time','is around us all the time'],['Background','From radon gas, rocks and buildings','radon gas, rocks and buildings'],['Background','From cosmic rays from space','cosmic rays from space'],
+ ['Correcting','Measure the count rate with no source','measure the count rate with no source there'],['Correcting','Subtract it from every reading','subtract it from every reading']],
 [['Balanced','Mass numbers have the same total on each side','the mass numbers (top) add up to the same total on each side'],['Balanced','Atomic numbers do too','So do the atomic numbers (bottom)'],
  ['Alpha','Mass number goes down by 4','Mass number goes down by 4'],['Alpha','Atomic number goes down by 2','atomic number down by 2'],
  ['Beta','Mass number stays the same','Mass number stays the same'],['Beta','Atomic number goes up by 1','atomic number goes up by 1'],
  ['Others','Gamma changes neither number','changes neither number'],['Others','Giving out a neutron: mass number goes down by 1','takes 1 off the mass number']],
-[['Detectors','Geiger-Müller tube','<b>Geiger-Müller tube</b>'],['Detectors','Photographic film','<b>photographic film</b>'],
- ['Background','It is around us all the time','is around us all the time'],['Background','From radon gas, rocks and buildings','radon gas, rocks and buildings'],['Background','From cosmic rays from space','cosmic rays from space'],
- ['Correcting','Measure the count rate with no source','measure the count rate with no source there'],['Correcting','Subtract it from every reading','subtract it from every reading']],
 [['Activity','The number of nuclei that decay each second','the number of nuclei that decay each second'],['Activity','Measured in becquerels (Bq)','in becquerels (Bq)'],['Activity','Falls as time goes on','It falls as time goes on'],
  ['Half-life','The time taken for the activity to halve','the time taken for the activity of a sample to halve'],['Half-life','Each isotope has its own, and it stays the same','Each isotope has its own half-life, and it stays the same'],
  ['Decay','Random: you can’t know when a nucleus will decay','it is not possible to know when a nucleus will decay']],
@@ -95,20 +94,20 @@ const CARDS=[
  [1,'What stops beta particles?','A few mm of aluminium.'],
  [1,'Which is the most ionising: alpha, beta or gamma?','Alpha is the most ionising, then beta, then gamma.'],
  [1,'What is ionising radiation?','Radiation that removes electrons from atoms (or molecules), turning them into ions.','Saying that it adds electrons'],
- [3,'What is background radiation? Give one source.','Ionising radiation that is around us all the time, from sources in the environment such as rocks, radon gas and cosmic rays.','Giving “cosmic microwave background radiation” as a source'],
- [4,'What does half-life mean?','The time taken for the activity of a sample to halve.','“Half the time”, or “the time for the mass of the sample to halve”'],
- [4,'What is the unit of activity, and what does it count?','The becquerel (Bq). It counts the nuclei that decay each second.','Giving the unit as hertz (Hz)'],
- [4,'What fraction of the activity is left after two half-lives?','A quarter. It halves, then halves again.'],
- [4,'Radioactive decay is random. What does that mean?','It is not possible to know when a nucleus will decay.','“It decays at different speeds”'],
- [5,'What is the difference between irradiation and contamination?','Irradiation is being exposed to radiation from a source. Contamination is getting radioactive material on or in something.','Saying that an irradiated object becomes radioactive'],
- [6,'What is nuclear fission?','A large nucleus splitting into two smaller (daughter) nuclei, releasing neutrons and energy.'],
- [7,'What do the moderator and the control rods do?','The moderator slows neutrons down. The control rods absorb neutrons.','“The control rods slow the neutrons down”'],
- [8,'What is the difference between fission and fusion?','Fission is a large nucleus splitting into two smaller (daughter) nuclei. Fusion is two small nuclei joining to make a larger one.','Writing “atom” instead of “nucleus”']];
+ [1,'What is background radiation? Give one source.','Ionising radiation that is around us all the time, from sources in the environment such as rocks, radon gas and cosmic rays.','Giving “cosmic microwave background radiation” as a source'],
+ [3,'What does half-life mean?','The time taken for the activity of a sample to halve.','“Half the time”, or “the time for the mass of the sample to halve”'],
+ [3,'What is the unit of activity, and what does it count?','The becquerel (Bq). It counts the nuclei that decay each second.','Giving the unit as hertz (Hz)'],
+ [3,'What fraction of the activity is left after two half-lives?','A quarter. It halves, then halves again.'],
+ [3,'Radioactive decay is random. What does that mean?','It is not possible to know when a nucleus will decay.','“It decays at different speeds”'],
+ [4,'What is the difference between irradiation and contamination?','Irradiation is being exposed to radiation from a source. Contamination is getting radioactive material on or in something.','Saying that an irradiated object becomes radioactive'],
+ [5,'What is nuclear fission?','A large nucleus splitting into two smaller (daughter) nuclei, releasing neutrons and energy.'],
+ [6,'What do the moderator and the control rods do?','The moderator slows neutrons down. The control rods absorb neutrons.','“The control rods slow the neutrons down”'],
+ [7,'What is the difference between fission and fusion?','Fission is a large nucleus splitting into two smaller (daughter) nuclei. Fusion is two small nuclei joining to make a larger one.','Writing “atom” instead of “nucleus”']];
 /* section, name, question, marking points */
 const LONG=[
  [1,'Showing a source is gamma','A source gives out only gamma radiation. Describe an experiment to show this, with one safety precaution. (5 marks)',['Measure the background count rate with no source, and subtract it','Measure the count rate with the source, using a Geiger-Müller tube and counter','Paper and then aluminium make almost no difference to the count rate','Thick lead reduces the count rate a lot','Safety: hold the source with tongs, or keep it in a lead-lined box']],
- [5,'Storing nuclear waste','Some nuclear waste has a very long half-life. Discuss how it should be disposed of safely. (5 marks)',['Seal it in strong containers','The containers must not rust or corrode, because the waste stays radioactive for thousands of years','Store it deep underground, where rock absorbs the radiation','Keep it away from water, so it can’t leak into the water supply','Keep the site secure, so people stay away']],
- [7,'Chain reaction','Describe how a chain reaction happens in a nuclear reactor. (3 marks)',['A uranium-235 nucleus absorbs a neutron','The nucleus splits and releases more neutrons','Those neutrons are absorbed by other uranium-235 nuclei, which split too']]];
+ [4,'Storing nuclear waste','Some nuclear waste has a very long half-life. Discuss how it should be disposed of safely. (5 marks)',['Seal it in strong containers','The containers must not rust or corrode, because the waste stays radioactive for thousands of years','Store it deep underground, where rock absorbs the radiation','Keep it away from water, so it can’t leak into the water supply','Keep the site secure, so people stay away']],
+ [6,'Chain reaction','Describe how a chain reaction happens in a nuclear reactor. (3 marks)',['A uranium-235 nucleus absorbs a neutron','The nucleus splits and releases more neutrons','Those neutrons are absorbed by other uranium-235 nuclei, which split too']]];
 /* half-life calculations: activity at the start, half-life (or the lower activity), time, unit. First each skill's worked example, then the rest */
 const EXS=[[800,6,18,'hours'],[800,6,18,'hours'],[800,100,18,'hours'],[80,3,12,'minutes']];
 const POOL=[
@@ -123,5 +122,5 @@ const DECAYS=[
  [['Strontium','Sr',90,38,'Y'],['Iodine','I',131,53,'Xe'],['Caesium','Cs',137,55,'Ba'],['Cobalt','Co',60,27,'Ni'],['Sodium','Na',24,11,'Mg'],['Phosphorus','P',32,15,'S']],
  [['Uranium','U',238,92,'Rn',222,86],['Thorium','Th',232,90,'Pb',208,82],['Uranium','U',235,92,'Ac',227,89],['Radium','Ra',226,88,'Bi',210,83],['Radium','Ra',226,88,'Pb',206,82],['Thorium','Th',232,90,'Bi',212,83]]];
 const FIRST=[['Radium','Ra',226,88,'Rn'],['Carbon','C',14,6,'N'],['Uranium','U',238,92,'Ra',226,88]];
-(window.COSMOS_NOTES=window.COSMOS_NOTES||{})[7]={first:51,art:'img/nucleus.webp',ready:['S51','S52','S53','S54','S55','S56','S57','S58','S59'],calc:{S53:'equations',S55:'halflife'},notes:NOTES,map:MAP,points:PTS,cards:CARDS,long:LONG,beside:{2:`<div class="l-nf">${EQS}</div>`},sums:{halflife:{examples:EXS,pool:POOL},equations:{examples:FIRST,pool:DECAYS}}};
+(window.COSMOS_NOTES=window.COSMOS_NOTES||{})[7]={art:'img/nucleus.webp',ready:['S51','S52','S53','S55','S56','S57','S58','S59'],calc:{S53:'equations',S55:'halflife'},notes:NOTES,map:MAP,points:PTS,cards:CARDS,long:LONG,beside:{2:`<div class="l-nf">${EQS}</div>`},sums:{halflife:{examples:EXS,pool:POOL},equations:{examples:FIRST,pool:DECAYS}}};
 }

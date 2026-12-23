@@ -117,7 +117,7 @@ The full set of quiz questions, the full set of exam questions, the new simulati
 - Key terms appear in feedback after an answer, never as a lookup during a question. Command-word hints appear in Learn only.
 
 **Route**
-- 4PH1 has 82 stars. 4SD0 (Double Award) has 65 and never sees anything Physics-only, including Paper 2P.
+- 4PH1 has 81 stars. 4SD0 (Double Award) has 64 and never sees anything Physics-only, including Paper 2P.
 - `mockups/lightkeeper/stars.js` is the only source of star ids. Use `LK_STARS` (this route), never a fixed number.
 
 **Progress**

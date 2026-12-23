@@ -66,9 +66,8 @@ var COSMOS_STARS = [
   {"id":"S50","t":6,"n":"Generators","pts":["P6.16"]},
   {"id":"S79","t":6,"n":"Transformers","pts":["P6.17","P6.18","P6.19","P6.20"],"route":"4PH1"},
   {"id":"S51","t":7,"n":"Atoms and isotopes","pts":["P7.2","P7.3"]},
-  {"id":"S52","t":7,"n":"Alpha, beta and gamma","pts":["P7.4","P7.5","P7.6"]},
+  {"id":"S52","t":7,"n":"Alpha, beta, gamma and detection","pts":["P7.4","P7.5","P7.6","P7.9","P7.10"]},
   {"id":"S53","t":7,"n":"Nuclear equations","pts":["P7.7","P7.8"]},
-  {"id":"S54","t":7,"n":"Detection and background radiation","pts":["P7.9","P7.10"]},
   {"id":"S55","t":7,"n":"Activity and half-life","pts":["P7.11","P7.12","P7.13"]},
   {"id":"S56","t":7,"n":"Uses and dangers","pts":["P7.14","P7.15","P7.16"]},
   {"id":"S57","t":7,"n":"Fission","pts":["P7.17","P7.18","P7.19"]},
@@ -84,3 +83,5 @@ var COSMOS_STARS = [
   {"id":"S81","t":8,"n":"Red-shift","pts":["P8.15","P8.16","P8.17"],"route":"4PH1"},
   {"id":"S82","t":8,"n":"The Big Bang","pts":["P8.13","P8.14","P8.18"],"route":"4PH1"}
 ];
+/* Stars joined to another: rows already saved for the first count for the second. */
+var COSMOS_JOINED = {"S54":"S52"};

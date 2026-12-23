@@ -299,7 +299,8 @@ window.addEventListener("resize", function(){ var m = /^S\d+$/.exec(location.has
 
 function route(){
   var w = document.getElementById("who"); if (w) w.innerHTML = '<span>' + esc(WHO.name) + '</span>' + (WHO.target ? '<span>Target ' + WHO.target + '</span>' : '');
-  var h = location.hash.slice(1) || "map";
+  var h = location.hash.slice(1) || "map", old = /^S\d+/.exec(h);
+  if (old && LK_STAR(old[0]) !== old[0]){ h = h.replace(old[0], LK_STAR(old[0])); history.replaceState(null, "", "#" + h); }   // the star has joined another (stars.js)
   var un = /^(S\d+)\/(lab|learn)$/.exec(h), us = un && S.filter(function(x){ return x.id === un[1]; })[0];   // not built for this topic yet
   if (us && (un[2] === "lab" ? !hasLab(us) : !hasLearn(us))){ history.replaceState(null, "", "#" + us.id); h = us.id;
     setTimeout(function(){ uc((un[2] === "lab" ? PAGE.name + " lab" : "Learn: " + us.name)); }, 0); }

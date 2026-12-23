@@ -1,6 +1,7 @@
 // Tests every question: run  node tools/questions/test-questions.js
 // Checks that each item's right answers mark right and its likely wrong answers mark wrong.
 const path = require("path"), fs = require("fs");
+global.LK_JOINED = { S54: "S52" };   // as in stars.js
 const M = require(path.join(__dirname, "../../mockups/lightkeeper/questions/mark.js"));
 // node test-questions.js            tests every pool in data/questions
 // node test-questions.js FILE.json  tests just that file (e.g. a part-built pool from build_topic.py --only)

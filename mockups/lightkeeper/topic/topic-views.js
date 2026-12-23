@@ -101,7 +101,7 @@ function contextHTML(p){
 }
 function cap(t){ t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1); }
 function today(){ var d = new Date(); return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; }
-function results(){ try { return JSON.parse(localStorage.getItem(RKEY)) || []; } catch (e) { return []; } }
+function results(){ try { return JSON.parse(LK_JOIN(localStorage.getItem(RKEY))) || []; } catch (e) { return []; } }
 function saveResult(r){ var a = results(); r.t = r.t || Date.now(); r.id = r.id || r.t + "-" + Math.random().toString(36).slice(2, 7); a.push(r); try { localStorage.setItem(RKEY, JSON.stringify(a)); } catch (e) {} }
 window.COSMOS_RESULTS = results;
 function getGuided(){ try { return localStorage.getItem("lk-guided") !== "off"; } catch (e) { return true; } }

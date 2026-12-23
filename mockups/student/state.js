@@ -7,7 +7,8 @@ window.Stu = (function () {
   var TOPICS = ['', 'Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'], SLUGS = LK_TOPIC_PAGES;
   var LABS = [{ t: 1, n: 'Forces Lab', f: 'forces-lab.html' }, { t: 2, n: 'Electricity Lab', f: 'electricity-lab.html' }, { t: 7, n: 'Radioactivity Lab', f: 'radioactivity-lab.html' }];
   var SKILLS = ['Calculations', 'Data and graphs', 'Practical', 'Exam technique'];
-  function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  /* LK_JOIN: work saved for a star that has since joined another (stars.js) counts for the star it is part of now */
+  function get(k, d) { try { var v = JSON.parse(LK_JOIN(localStorage.getItem(k))); return v == null ? d : v; } catch (e) { return d; } }
   function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   var asked = (/[?&]as=(\w+)/.exec(location.search) || [])[1];
@@ -101,7 +102,7 @@ window.Stu = (function () {
   }
   function checkLength(s) { return life()[s].fading ? 5 : 10; }
   /** Minutes for a lesson: our estimates, longer for the stars that have a full one (learn-radioactivity.js). */
-  var LESSON = { S51: 8, S52: 8, S53: 12, S54: 8, S55: 14, S56: 8, S57: 8, S58: 8, S59: 8 };
+  var LESSON = { S51: 8, S52: 14, S53: 12, S55: 14, S56: 8, S57: 8, S58: 8, S59: 8 };
   function learnMins(s) { return LESSON[s] || 2 * by[s].pts.length + 1; }
   function mins(n) { return 'About ' + n + ' minutes'; }
   function questions(n) { return n + ' questions · ' + mins(n); }

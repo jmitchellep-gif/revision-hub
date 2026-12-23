@@ -27,11 +27,11 @@ window.Run = (function () {
   function key(o) { return isDiag(o) ? 'diagnostic/' + o.t : [o.type, o.star || '', (o.stars || []).join('+'), o.pt || ''].join('/'); }
   function begun(r) { return r && !r.over && (r.pos > 0 || Object.keys(r.done).length > 0); }
   /* other sets left half way, newest first: starting something else never loses them */
-  function kept() { try { return JSON.parse(sessionStorage.getItem(KEY() + '-kept')) || []; } catch (e) { return []; } }
+  function kept() { try { return JSON.parse(LK_JOIN(sessionStorage.getItem(KEY() + '-kept'))) || []; } catch (e) { return []; } }
   function setKept(l) { try { sessionStorage.setItem(KEY() + '-kept', JSON.stringify(l.slice(0, 5))); } catch (e) {} }
   function current() {
     if (run) return run.over ? null : run;
-    try { var r = JSON.parse(sessionStorage.getItem(KEY())); if (isDiag(r)) return Diagnostic.open(r.t); return r && !r.over ? r : null; } catch (e) { return null; }
+    try { var r = JSON.parse(LK_JOIN(sessionStorage.getItem(KEY()))); if (isDiag(r)) return Diagnostic.open(r.t); return r && !r.over ? r : null; } catch (e) { return null; }
   }
   function held(notTest) { var c = current(); return (notTest && isDiag(c) ? null : c) || kept()[0] || null; }
   function keep() {

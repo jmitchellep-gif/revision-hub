@@ -14,7 +14,7 @@ Strand 8. First build Tue 22 Dec 2026. Try it with a made-up class: https://jmit
 | `hub/script/Code.js` | Sign-in, saving, reading, teacher view data (Apps Script) |
 | `hub/script/Index.html` | The page Google serves: the website's frame, or the teacher view |
 | `mockups/lightkeeper/star-rules.js` | The star rules, used by the website and the teacher view. `hub/script/Stars.js` is a copy for Google |
-| `hub/script/StarList.js` | The 82 stars, made from `stars.js` by `node hub/tools/make-star-list.js`. Run that after changing `stars.js` or `star-rules.js`; it copies both |
+| `hub/script/StarList.js` | The 81 stars, made from `stars.js` by `node hub/tools/make-star-list.js`. Run that after changing `stars.js` or `star-rules.js`; it copies both |
 | `hub/script/TestData.js` | Made-up results for students whose address ends `@example.test` |
 | `hub/start.html`, `hub/home.html` | The website's first page and a signed-in student's Home |
 | `mockups/lightkeeper/live.js` | Inside the hub, swaps the demo student for the signed-in one and queues saves. Does nothing on the public site |

@@ -253,7 +253,8 @@ function onRoute(id){ return !ROUTE_IDS || ROUTE_IDS.indexOf(id) >= 0; }
 var STARS = Object.keys(D.stars).filter(onRoute);
 var ITEMS = D.items, state = {star: STARS[0], mode: "review", vi: {}, resp: {}, done: {}, part: {}};
 // Students arrive from a topic page at #<star>/check or #<star>/spot: they get that one star only, with no builder tools.
-var HM = location.hash.slice(1).split('/'), STUDENT = HM[1] === "check" || HM[1] === "spot" || HM[0] === "samples";
+var HM = location.hash.slice(1).split('/'); HM[0] = LK_STAR(HM[0]);
+var STUDENT = HM[1] === "check" || HM[1] === "spot" || HM[0] === "samples";
 if (STUDENT) document.body.classList.add("stu");
 document.title = STUDENT ? "Cosmos" : "Star check questions: " + D.topic;
 var KIND = {mcq: "Multiple choice", multi: "Choose several", twotier: "Two-part", columns: "Columns", nuclide: "Complete the symbol", typed: "Typed answer", numeric: "Calculation", spot: "Spot the error", order: "Put in order"};
@@ -679,7 +680,7 @@ function paint(card, key, it){
 function startCheck(len){
   var star = D.stars[state.star];
   // missed questions on this star come back after a wait, with changed numbers (or a sister question)
-  var rows = []; try { rows = JSON.parse(localStorage.getItem(SAVE)) || []; } catch (e) {}
+  var rows = []; try { rows = JSON.parse(LK_JOIN(localStorage.getItem(SAVE))) || []; } catch (e) {}
   var cb = M.comebacks(ITEMS, rows, state.star, Date.now(), RULES.missWait);
   // the target grade (profile) and this star's past scores set how many recall, apply and stretch questions it starts with
   var target = null; try { target = (JSON.parse(localStorage.getItem("lk-profile")) || {}).target; } catch (e) {}
@@ -719,7 +720,7 @@ function renderCheck(){
     var missed = star.spec.filter(function(s){ return !pts[s]; });
     var hub = function(){ return window.COSMOS_HUB ? COSMOS_HUB.read().state[state.star] : null; }, was = c.saved ? null : hub();
     if (!c.saved){ c.saved = true; // the star page lists it under "Your evidence" (this browser only, demo data)
-      try { var d = new Date(), all = JSON.parse(localStorage.getItem(SAVE)) || [];
+      try { var d = new Date(), all = JSON.parse(LK_JOIN(localStorage.getItem(SAVE))) || [];
         all.push({star: state.star, kind: "Star check", got: right, of: n, miss: missed, stop: stop, t: d.getTime(), asked: c.results.slice(0, 40).map(function(ok, i){ var q = c.list[i]; return [q.item.id + (q.item.variants && q.item.variants.length > 1 ? '#' + (q.variant || 0) : ''), ok ? 1 : 0]; }), date: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]});
         localStorage.setItem(SAVE, JSON.stringify(all)); } catch (e) {} }
     if (!c.head) c.head = resultHead(was, hub(), right, n, stop);

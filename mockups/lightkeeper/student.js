@@ -19,23 +19,23 @@ const SRC=document.currentScript&&document.currentScript.src.replace(/[?#].*$/,"
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const getJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 
-/* Each topic's stars (all 82, Physics-only included, in LK_STARS_ALL order), in order out from the core: 0 not started, 1 Protostar (tried), 2 Young (lit), 3 Bright,
+/* Each topic's stars (all 81, Physics-only included, in LK_STARS_ALL order), in order out from the core: 0 not started, 1 Protostar (tried), 2 Young (lit), 3 Bright,
    f = Young but fading, F = Bright but fading. Topics: 1 Forces, 2 Electricity, 3 Waves, 4 Energy, 5 Solids liquids gases,
-   6 Magnetism, 7 Radioactivity, 8 Astrophysics (16, 12, 10, 8, 10, 8, 9, 9 stars; 12, 9, 8, 7, 8, 6, 9, 6 on Double Award). */
+   6 Magnetism, 7 Radioactivity, 8 Astrophysics (16, 12, 10, 8, 10, 8, 8, 9 stars; 12, 9, 8, 7, 8, 6, 8, 6 on Double Award). */
 const ALLPARTS=["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15"];
 const STUDENTS={
  new:{name:"Sam",cls:"10B",target:null,label:"Brand new",when:"First visit",
   blurb:"Opening quote, welcome, choose a target grade. Empty star chart, bare launch pad.",
-  stars:["0000000000000000","000000000000","0000000000","00000000","0000000000","00000000","000000000","000000000"],parts:[],days:[0,0],rated:false,mk:[0,0,0,0]},
+  stars:["0000000000000000","000000000000","0000000000","00000000","0000000000","00000000","00000000","000000000"],parts:[],days:[0,0],rated:false,mk:[0,0,0,0]},
  discovering:{name:"Priya",cls:"10B",target:6,label:"Discovering",when:"3 weeks in",
   blurb:"A few stars lit and two fading. Rocket over half built. Still on Earth.",
-  stars:["2211000000000000","2F1000000000","1000000000","00000000","0000000000","00000000","332F21000","000000000"],parts:["1","2","3","4","5","6","7","9","11"],days:[60,80],rated:true,mk:[1,0,0,0]},
+  stars:["2211000000000000","2F1000000000","1000000000","00000000","0000000000","00000000","332F2100","000000000"],parts:["1","2","3","4","5","6","7","9","11"],days:[60,80],rated:true,mk:[1,0,0,0]},
  halfway:{name:"Leo",cls:"10B",target:7,label:"Halfway",when:"Launched",
   blurb:"On board the ship. Radioactivity finished, so the shutters have opened on the colour galaxy.",
-  stars:["3333222211001000","332F22100000","2221100000","32210000","2100000000","21000000","333333333","000000000"],parts:ALLPARTS,launched:true,shutters:true,drive:0,days:[20,80],rated:true,mk:[2,1,1,1]},
+  stars:["3333222211001000","332F22100000","2221100000","32210000","2100000000","21000000","33333333","000000000"],parts:ALLPARTS,launched:true,shutters:true,drive:0,days:[20,80],rated:true,mk:[2,1,1,1]},
  ready:{name:"Maya",cls:"10B",target:8,label:"Exam-ready",when:"Spring term",
   blurb:"Nearly every star main-sequence, seven topics finished, drives taking the ship deeper.",
-  stars:["3333333333333333","333333333333","33333F3232","33333333","3333322F22","33333333","333333333","333221100"],parts:ALLPARTS,launched:true,shutters:true,drive:3,days:[3,80],rated:true,mk:[3,3,2,3]}};
+  stars:["3333333333333333","333333333333","33333F3232","33333333","3333322F22","33333333","33333333","333221100"],parts:ALLPARTS,launched:true,shutters:true,drive:3,days:[3,80],rated:true,mk:[3,3,2,3]}};
 const ORDER=["new","discovering","halfway","ready"];
 
 /* ---- which student ---- */
@@ -52,7 +52,7 @@ const saveMod=()=>set("lk-student-mod",JSON.stringify(MOD));
 const moment=(Q.match(/[?&]moment=(\w+)/)||[])[1]||null;
 
 /* ---- star stages for this student (+ anything changed by a moment) ---- */
-/* choosing a student sets route 4PH1: show all 82 stars even if this browser was on Double Award before */
+/* choosing a student sets route 4PH1: show all 81 stars even if this browser was on Double Award before */
 if(window.LK_STARS_ALL&&window.LK_ROUTE!==(get("lk-route")||"4PH1")&&!/[?&]route=/.test(Q)){window.LK_ROUTE=get("lk-route")||"4PH1";window.LK_STARS=window.LK_STARS_ALL.filter(s=>!s.route||s.route===window.LK_ROUTE);if(window.LK&&LK.pointsAll)LK.points=window.LK_ROUTE==="4SD0"?LK.pointsAll.filter(p=>!p.route):LK.pointsAll}
 const STARS=window.LK_STARS||null;
 /* each star's place in its topic's string, counted over every star (LK_STARS_ALL), so the strings work on both routes; HID = positions this route doesn't show */
@@ -127,7 +127,7 @@ if(S&&window.LK&&STARS){
  const mk=(rule,o)=>Object.assign({rule,mins:5,kind:"Star check",btn:"Start the check",res:"Done"},o);
  let steps;
  if(ID==="new")steps=[
-  mk(1,{t:7,art:"img/disc/protostar-disc.png",mins:2,kind:"Confidence rating",story:["Rate your Radioactivity stars","How sure are you about each key idea?"],plain:["Rate your Radioactivity key ideas","How sure are you about each one?"],why:"Rating every star is the first step: it shows you and your teacher where to start.",btn:"Rate them",res:"9 rated",resS:"9 stars rated",resP:"9 key ideas rated"}),
+  mk(1,{t:7,art:"img/disc/protostar-disc.png",mins:2,kind:"Confidence rating",story:["Rate your Radioactivity stars","How sure are you about each key idea?"],plain:["Rate your Radioactivity key ideas","How sure are you about each one?"],why:"Rating every star is the first step: it shows you and your teacher where to start.",btn:"Rate them",res:"8 rated",resS:"8 stars rated",resP:"8 key ideas rated"}),
   mk(2,{t:7,star:"S51",art:"img/disc/sun-like-star.png",story:["Try your first Star check","Atoms and isotopes · 4 questions"],plain:["Try your first check","Atoms and isotopes · 4 questions"],why:"A first try, not a test. Get it right and your first star lights.",res:"3 of 4 correct",resS:"First star lit",resP:"First key idea getting there"}),
   mk(3,{t:0,skill:"calc",art:"img/disc/comet.png",mins:3,kind:"Set-up",story:["Find your equation sheet","The same list you get in the exam"],plain:["Find your equation sheet","The same list you get in the exam"],why:"Every equation you need is on Pearson's list, so you never have to memorise one.",btn:"Open it",res:"Opened",resS:"Rocket part built",resP:"Setup step done"})];
  else{steps=[];

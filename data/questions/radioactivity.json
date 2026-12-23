@@ -128,11 +128,13 @@
    ]
   },
   "S52": {
-   "name": "Alpha, beta and gamma",
+   "name": "Alpha, beta, gamma and detection",
    "spec": [
     "P7.4",
     "P7.5",
-    "P7.6"
+    "P7.6",
+    "P7.9",
+    "P7.10"
    ]
   },
   "S53": {
@@ -140,13 +142,6 @@
    "spec": [
     "P7.7",
     "P7.8"
-   ]
-  },
-  "S54": {
-   "name": "Detection and background radiation",
-   "spec": [
-    "P7.9",
-    "P7.10"
    ]
   },
   "S55": {
@@ -5670,6 +5665,2403 @@
    ]
   },
   {
+   "id": "S54-01",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "typed",
+   "level": 1,
+   "stem": "Name a detector that measures the count rate from a radioactive source.",
+   "answer_hint": "Up to five words",
+   "accept": [
+    "geiger muller tube",
+    "geiger-muller tube",
+    "geiger-müller tube",
+    "gm tube",
+    "geiger counter",
+    "geiger tube",
+    "geiger muller counter",
+    "gm counter",
+    "geiger",
+    "geiger muller tube and counter",
+    "gm tube and counter",
+    "geiger muller counter and tube",
+    "geiger muller detector",
+    "gm detector",
+    "geiger tube and counter",
+    "geiger muller",
+    "gm",
+    "geiger muller tube with a counter",
+    "geiger muller tube and a counter",
+    "gm tube with a counter",
+    "gm tube and a counter",
+    "geiger muller tube and ratemeter",
+    "geiger muller tube and a ratemeter",
+    "geiger muller tube with a ratemeter",
+    "geiger muller tube with ratemeter",
+    "gm tube and ratemeter",
+    "gm tube and a ratemeter",
+    "gm tube with a ratemeter",
+    "gm tube with ratemeter",
+    "geiger muller tube and rate meter",
+    "geiger muller tube with a rate meter",
+    "gm tube and rate meter",
+    "gm tube with a rate meter",
+    "geiger counter and tube",
+    "scintillation counter",
+    "scintillation detector",
+    "scintillator"
+   ],
+   "reject": [
+    "radiation detector",
+    "photographic film",
+    "film"
+   ],
+   "tests": {
+    "right": [
+     "Geiger-Müller tube",
+     "GM tube",
+     "geiger counter",
+     "giger counter",
+     "Geiger Muller tube",
+     "Geiger-Müller tube and counter",
+     "GM detector",
+     "Geiger-Müller detector",
+     "Geiger muller",
+     "Geiger-Müller",
+     "GM",
+     "Geiger-Muller tube with a ratemeter",
+     "GM tube and ratemeter",
+     "Geiger-Müller tube with a counter"
+    ],
+    "wrong": [
+     "radiation detector",
+     "film",
+     "thermometer",
+     "ammeter"
+    ]
+   },
+   "feedback": "A Geiger-Müller (GM) tube connected to a counter gives a count rate.",
+   "key_terms": [
+    "Geiger-Müller tube",
+    "count rate"
+   ],
+   "reject_why": {
+    "radiation detector": "Name the detector: a Geiger-Müller tube.",
+    "photographic film": "Film detects radiation but doesn't give a count rate.",
+    "film": "Film detects radiation but doesn't give a count rate."
+   },
+   "model": "Geiger-Müller tube",
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S52-15",
+    "S52-27",
+    "S54-02",
+    "S54-23",
+    "S55-16",
+    "S55-81"
+   ]
+  },
+  {
+   "id": "S54-02",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "typed",
+   "level": 1,
+   "stem": "Apart from a Geiger-Müller tube, name one other way of detecting ionising radiation.",
+   "answer_hint": "One or two words",
+   "accept": [
+    "photographic film",
+    "film",
+    "photographic plate",
+    "photographic plates",
+    "photographic paper",
+    "x-ray film",
+    "film badge",
+    "film badges",
+    "cloud chamber",
+    "spark counter",
+    "spark chamber",
+    "scintillator",
+    "scintillation counter",
+    "scintillation detector",
+    "ionisation chamber",
+    "ionization chamber",
+    "bubble chamber",
+    "electroscope",
+    "gold leaf electroscope"
+   ],
+   "reject": [
+    "geiger counter",
+    "gm tube",
+    "geiger muller tube",
+    "thermometer"
+   ],
+   "tests": {
+    "right": [
+     "photographic film",
+     "Film",
+     "photographic flim",
+     "film badge",
+     "cloud chamber",
+     "spark counter",
+     "scintillator",
+     "scintillation counter",
+     "photographic paper",
+     "photographic plates"
+    ],
+    "wrong": [
+     "geiger counter",
+     "Geiger-Müller tube",
+     "thermometer",
+     "camera",
+     "microscope"
+    ]
+   },
+   "feedback": "Photographic film darkens when ionising radiation hits it. This is the one the course names; a cloud chamber, spark counter, scintillator or ionisation chamber also detects it.",
+   "key_terms": [
+    "photographic film"
+   ],
+   "reject_why": {
+    "geiger counter": "That is a Geiger-Müller tube. The other detector in the course is photographic film.",
+    "gm tube": "That is a Geiger-Müller tube. The other detector in the course is photographic film.",
+    "geiger muller tube": "The question asks for a way other than a Geiger-Müller tube. The other detector in the course is photographic film."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-03",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "mcq",
+   "level": 1,
+   "stem": "How does photographic film show that it has been exposed to ionising radiation?",
+   "options": [
+    {
+     "t": "It goes darker.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It goes lighter.",
+     "ok": false,
+     "why": "Exposed film goes darker, not lighter, once it is developed."
+    },
+    {
+     "t": "It starts to glow.",
+     "ok": false,
+     "why": "Film darkens; it doesn't glow."
+    },
+    {
+     "t": "It goes see-through.",
+     "ok": false,
+     "why": "Exposed film goes darker once it is developed."
+    }
+   ],
+   "feedback": "The more radiation reaches photographic film, the darker it gets once developed.",
+   "key_terms": [
+    "photographic film"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-04",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "mcq",
+   "level": 2,
+   "stem": "People who work with radiation wear a film badge. What is it for?",
+   "options": [
+    {
+     "t": "To record the dose each worker receives",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "To block radiation before it can reach the body",
+     "ok": false,
+     "why": "The badge detects radiation; it doesn't block it."
+    },
+    {
+     "t": "To measure the activity of the sources they use",
+     "ok": false,
+     "why": "It records the dose reaching the worker, not the activity of a source."
+    },
+    {
+     "t": "To show the dose rate at each moment",
+     "ok": false,
+     "why": "A film badge records the total dose built up over time. It cannot show when it was received."
+    }
+   ],
+   "feedback": "The film darkens with exposure, so it records the dose each worker has received over time.",
+   "key_terms": [
+    "photographic film",
+    "dose"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-13",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A Geiger-Müller tube is placed near a source.",
+   "tier1": {
+    "q": "Does the count rate equal the activity of the source?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "The tube only catches some of the radiation, so the count rate is lower than the activity."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Only some of the radiation enters the tube.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "The tube counts each decay twice, so it reads high.",
+      "ok": false,
+      "why": "The tube does not count anything twice. The count rate is lower because most of the radiation misses the tube.",
+      "sup": "No"
+     },
+     {
+      "t": "Every decay produces one count in the tube.",
+      "ok": false,
+      "why": "Most of the radiation never reaches the tube.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Count rate and activity are both measured in Bq.",
+      "ok": false,
+      "why": "Count rate is counts per second, not Bq. They are different things.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "Activity is decays per second (Bq). A detector only records the radiation that reaches it, so its count rate is lower.",
+   "key_terms": [
+    "activity",
+    "count rate"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-15",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "spot",
+   "level": 2,
+   "stem": "Spot the error. A student plans how to measure background.",
+   "lines": [
+    "Set up the Geiger-Müller tube and counter.",
+    "Put the source 5 cm from the tube.",
+    "Count for 5 minutes.",
+    "Divide by 5 to get the background count rate in counts per minute."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Remove the source from the room.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Put the source 50 cm from the tube.",
+      "ok": false,
+      "why": "It still adds counts. Background is measured with the source removed."
+     },
+     {
+      "t": "Put a sheet of paper over the source.",
+      "ok": false,
+      "why": "Paper stops only alpha. Any beta or gamma from the source still gets through. Remove the source."
+     },
+     {
+      "t": "Put the tube and source in a lead box.",
+      "ok": false,
+      "why": "Lead would block the background as well. Remove the source and leave the tube in the open."
+     }
+    ]
+   },
+   "feedback": "Background must be measured with the source removed, not just moved.",
+   "key_terms": [
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-17",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "twotier",
+   "level": 1,
+   "stem": "A Geiger-Müller tube is moved closer to a radioactive source.",
+   "tier1": {
+    "q": "What happens to the count rate?",
+    "options": [
+     {
+      "t": "It goes up",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It goes down",
+      "ok": false,
+      "why": "Closer to the source, more of the radiation enters the tube."
+     },
+     {
+      "t": "It stays the same",
+      "ok": false,
+      "why": "The source gives out the same radiation, but more of it reaches the tube when it is closer."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "More of the radiation spreading out from the source enters the tube.",
+      "ok": true,
+      "why": "",
+      "sup": "It goes up"
+     },
+     {
+      "t": "The source's activity rises when the tube is near it.",
+      "ok": false,
+      "why": "Activity depends only on the source. The tube just catches more of the radiation.",
+      "sup": "It goes up"
+     },
+     {
+      "t": "The tube shields the source, so less radiation is given out.",
+      "ok": false,
+      "why": "The tube doesn't change what the source gives out. Closer, more radiation enters it.",
+      "sup": "It goes down"
+     },
+     {
+      "t": "The source gives out the same radiation, so the count rate can't change.",
+      "ok": false,
+      "why": "The activity is the same, but more of the radiation reaches the tube when it is closer.",
+      "sup": "It stays the same"
+     }
+    ]
+   },
+   "feedback": "Radiation spreads out from the source. Closer to it, more of the radiation enters the tube, so the count rate rises. The activity doesn't change.",
+   "key_terms": [
+    "count rate",
+    "Geiger-Müller tube"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-18",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "columns",
+   "level": 2,
+   "stem": "How do these detectors show ionising radiation? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Photographic film",
+     "options": [
+      {
+       "t": "It darkens more with more exposure",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "It shows a count rate at each moment",
+       "ok": false,
+       "why": "Film builds up a record over time; it gives no live count."
+      },
+      {
+       "t": "It glows while radiation hits it",
+       "ok": false,
+       "why": "Film doesn't glow. It darkens where radiation has hit it."
+      }
+     ]
+    },
+    {
+     "q": "Geiger-Müller tube and counter",
+     "options": [
+      {
+       "t": "It shows a count rate at each moment",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "It darkens more with more exposure",
+       "ok": false,
+       "why": "That is photographic film. The tube and counter give a count rate."
+      },
+      {
+       "t": "It glows while radiation hits it",
+       "ok": false,
+       "why": "The tube doesn't glow. Radiation detected by the tube makes a pulse, which the counter counts."
+      }
+     ]
+    }
+   ],
+   "feedback": "Film darkens to record total exposure. A Geiger-Müller tube with a counter gives the count rate now.",
+   "key_terms": [
+    "photographic film",
+    "Geiger-Müller tube"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S54-03",
+    "S54-23"
+   ]
+  },
+  {
+   "id": "S54-22",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A Geiger-Müller detector is switched on with no radioactive source nearby. It still records counts. Why?",
+   "options": [
+    {
+     "t": "It detects background radiation all around.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The tube stays radioactive from earlier use.",
+     "ok": false,
+     "why": "Radiation reaching the tube doesn't make it radioactive. The counts come from background radiation, which is everywhere."
+    },
+    {
+     "t": "It picks up radio waves from phones nearby.",
+     "ok": false,
+     "why": "Radio waves aren't ionising, so the detector doesn't count them. The counts come from background radiation."
+    },
+    {
+     "t": "The counter is faulty and needs mending.",
+     "ok": false,
+     "why": "A working detector records counts with no source nearby: background radiation is everywhere."
+    }
+   ],
+   "feedback": "Background radiation (radon from rocks, cosmic rays, food, buildings) is everywhere, so a Geiger-Müller detector records counts even with no source nearby.",
+   "key_terms": [
+    "Geiger-Müller tube",
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-23",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "typed",
+   "level": 2,
+   "stem": "A Geiger-Müller tube is connected to a counter. What quantity does the counter show?",
+   "answer_hint": "Two words",
+   "accept": [
+    "count rate",
+    "counts",
+    "count",
+    "counts per second",
+    "counts per minute",
+    "the count rate",
+    "number of counts",
+    "rate of counts",
+    "counts per unit time",
+    "count rates",
+    "counts per min",
+    "counts per s",
+    "total count",
+    "total counts"
+   ],
+   "reject": [
+    "activity",
+    "half life",
+    "dose",
+    "ionising radiation",
+    "radiation",
+    "amount of radiation",
+    "ionizing radiation"
+   ],
+   "tests": {
+    "right": [
+     "count rate",
+     "Count rate",
+     "counts per minute",
+     "cont rate",
+     "rate of counts",
+     "counts per unit time"
+    ],
+    "wrong": [
+     "activity",
+     "half-life",
+     "dose",
+     "energy",
+     "ionising radiation",
+     "radiation",
+     "amount of radiation"
+    ]
+   },
+   "feedback": "The counter records the counts from radiation reaching the tube. Counts per second or per minute is the count rate.",
+   "key_terms": [
+    "count rate",
+    "Geiger-Müller tube"
+   ],
+   "reject_why": {
+    "activity": "Activity is decays per second in the source. The tube only counts what reaches it: the count rate.",
+    "half life": "Half-life is worked out from count rates over time.",
+    "dose": "A film badge records dose. The tube gives a count rate.",
+    "ionising radiation": "It detects ionising radiation. The quantity the counter gives is the count rate.",
+    "ionizing radiation": "It detects ionising radiation. The quantity the counter gives is the count rate.",
+    "radiation": "It detects radiation. The quantity the counter gives is the count rate.",
+    "amount of radiation": "Too vague for the mark. The quantity the counter gives is the count rate."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S52-15",
+    "S52-16",
+    "S52-17",
+    "S52-34",
+    "S52-35",
+    "S52-40",
+    "S52-43",
+    "S52-82",
+    "S52-83",
+    "S55-04",
+    "S55-16",
+    "S55-23",
+    "S55-81",
+    "S55-85",
+    "S56-05",
+    "S56-24",
+    "S56-63"
+   ]
+  },
+  {
+   "id": "S54-30",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A worker's film badge does not show their dose straight away. Why not?",
+   "options": [
+    {
+     "t": "The film has to be developed first.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The radiation takes days to darken it.",
+     "ok": false,
+     "why": "Radiation affects the film at once, but the darkening only shows when the film is developed."
+    },
+    {
+     "t": "The wrapper slows the radiation down.",
+     "ok": false,
+     "why": "The wrapper keeps out light. The darkening only shows when the film is developed."
+    },
+    {
+     "t": "It only reacts to large doses of radiation.",
+     "ok": false,
+     "why": "Film records small doses too. The darkening shows when the film is developed."
+    }
+   ],
+   "feedback": "Photographic film darkens where ionising radiation hits it, but this only shows when the film is developed. A Geiger-Müller tube and counter give a reading straight away.",
+   "key_terms": [
+    "photographic film",
+    "Geiger-Müller tube"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-31",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "mcq",
+   "level": 2,
+   "stem": "In a film badge, why is the film kept inside a light-proof wrapper?",
+   "options": [
+    {
+     "t": "So only ionising radiation darkens it",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "So radiation cannot reach the film",
+     "ok": false,
+     "why": "Beta and gamma pass through the wrapper. Light can't."
+    },
+    {
+     "t": "So the film does not get wet",
+     "ok": false,
+     "why": "The wrapper keeps out light, so only radiation darkens the film."
+    },
+    {
+     "t": "So the film darkens faster in radiation",
+     "ok": false,
+     "why": "The wrapper doesn't speed anything up. It keeps out light, which would also darken the film."
+    }
+   ],
+   "feedback": "Light would darken the film too. The wrapper keeps light out, so only ionising radiation darkens it.",
+   "key_terms": [
+    "photographic film"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-63",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "spot",
+   "level": 1,
+   "use": [
+    "check",
+    "fix",
+    "practice"
+   ],
+   "stem": "Spot the error. A student describes how ionising radiation is detected.",
+   "lines": [
+    "Exposed photographic film is darker once developed.",
+    "So workers wear film badges to check their dose.",
+    "A Geiger-Müller detector can only detect gamma rays.",
+    "It is joined to a counter."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "A Geiger-Müller detector can detect alpha, beta and gamma.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A Geiger-Müller detector can only detect alpha and beta.",
+      "ok": false,
+      "why": "Gamma is ionising too, so the detector counts it as well: alpha, beta and gamma."
+     },
+     {
+      "t": "A Geiger-Müller detector can only detect alpha particles.",
+      "ok": false,
+      "why": "Beta and gamma also ionise the gas in the tube, so it detects all three: alpha, beta and gamma."
+     },
+     {
+      "t": "A Geiger-Müller detector can detect all electromagnetic waves.",
+      "ok": false,
+      "why": "Only ionising radiation is counted. Radio waves, microwaves and light are not ionising. It detects alpha, beta and gamma."
+     }
+    ]
+   },
+   "feedback": "A Geiger-Müller detector detects all three ionising radiations: alpha, beta and gamma.",
+   "key_terms": [
+    "Geiger-Müller detector",
+    "ionising"
+   ],
+   "source": "original",
+   "not_with": [
+    "S54-02",
+    "S54-03",
+    "S54-04"
+   ]
+  },
+  {
+   "id": "S54-83",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Photographic film is sealed in a light-proof paper packet and left next to a beta source overnight. Then the film is developed.",
+   "tier1": {
+    "q": "How does the film look, compared with film kept away from the source?",
+    "options": [
+     {
+      "t": "Darker",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The same",
+      "ok": false,
+      "why": "Beta passes through the paper packet, and ionising radiation darkens film."
+     },
+     {
+      "t": "Lighter",
+      "ok": false,
+      "why": "Radiation makes developed film darker, not lighter. The more radiation, the darker it is."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Beta gets through the packet and darkens the film.",
+      "ok": true,
+      "why": "",
+      "sup": "Darker"
+     },
+     {
+      "t": "The paper packet absorbs all of the ionising radiation.",
+      "ok": false,
+      "why": "Paper stops alpha, but beta passes through it.",
+      "sup": "The same"
+     },
+     {
+      "t": "Only visible light can change photographic film.",
+      "ok": false,
+      "why": "Ionising radiation also darkens film. That is how film badges work.",
+      "sup": "The same"
+     },
+     {
+      "t": "Like sunlight on paper, radiation fades the film.",
+      "ok": false,
+      "why": "Radiation darkens developed film; it doesn't fade it.",
+      "sup": "Lighter"
+     }
+    ]
+   },
+   "feedback": "Ionising radiation darkens photographic film. The packet keeps light out, so only the radiation can darken it.",
+   "key_terms": [
+    "photographic film",
+    "detector",
+    "beta"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S54-02",
+    "S54-03",
+    "S54-18",
+    "S54-30",
+    "S54-31",
+    "S54-63"
+   ]
+  },
+  {
+   "id": "S54-84",
+   "star": "S52",
+   "spec": "P7.9",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student predicts what a Geiger-Müller tube will read near a source.",
+   "lines": [
+    "A source has an activity of 500 Bq.",
+    "So 500 of its nuclei decay each second.",
+    "A Geiger-Müller tube that works properly is placed right next to it.",
+    "So the tube should read 500 counts each second."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "It will read fewer, as only some of the radiation enters the tube.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It will read fewer, as the tube detects only gamma rays.",
+      "ok": false,
+      "why": "A Geiger-Müller tube detects alpha, beta and gamma. It reads fewer because the radiation goes off in all directions and only some enters it."
+     },
+     {
+      "t": "It will read fewer, as the activity drops while it is being counted.",
+      "ok": false,
+      "why": "Over a few seconds the activity hardly changes. It reads fewer because only some of the radiation enters the tube."
+     },
+     {
+      "t": "It will read fewer, as the tube takes away the background first.",
+      "ok": false,
+      "why": "The counter shows everything it detects, background included. It reads fewer because only some of the radiation enters the tube."
+     }
+    ]
+   },
+   "feedback": "Radiation goes off in every direction, and some is absorbed on the way, so a detector counts only a fraction of the decays. Count rate is not the same as activity.",
+   "key_terms": [
+    "count rate",
+    "activity",
+    "Geiger-Müller tube"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S54-13",
+    "S54-17",
+    "S54-23",
+    "S55-02"
+   ]
+  },
+  {
+   "id": "S54-05",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "multi",
+   "pick": "all",
+   "level": 1,
+   "stem": "Which of these are sources of background radiation? Choose all that apply.",
+   "options": [
+    {
+     "t": "Radon gas from rocks",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Cosmic rays",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Food and drink",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Medical X-rays",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Mobile phone signals from masts",
+     "ok": false,
+     "why": "Radio waves are not ionising radiation."
+    },
+    {
+     "t": "The cosmic microwave background",
+     "ok": false,
+     "why": "Microwaves aren't ionising. Cosmic rays are the space source."
+    },
+    {
+     "t": "Visible light from the Sun",
+     "ok": false,
+     "why": "Visible light is not ionising."
+    }
+   ],
+   "feedback": "Background radiation: radon from rocks, cosmic rays, food and drink, buildings and medical uses.",
+   "key_terms": [
+    "background radiation",
+    "radon",
+    "cosmic rays"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S54-09",
+    "S54-28"
+   ]
+  },
+  {
+   "id": "S54-06a",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "numeric",
+   "level": 1,
+   "stem": "A detector reads {R} counts per minute near a source. The background count rate is {B} counts per minute. What is the corrected count rate?",
+   "unit": {
+    "show": "counts per minute"
+   },
+   "variants": [
+    {
+     "R": 150,
+     "B": 20,
+     "answer": 130,
+     "xA": "130"
+    },
+    {
+     "R": 96,
+     "B": 24,
+     "answer": 72,
+     "xA": "72"
+    },
+    {
+     "R": 230,
+     "B": 30,
+     "answer": 200,
+     "xA": "200"
+    },
+    {
+     "R": 184,
+     "B": 17,
+     "answer": 167,
+     "xA": "167"
+    }
+   ],
+   "feedback": "Corrected count rate = reading − background, with both in counts per minute.\ncorrected count rate = {R} − {B}\ncorrected count rate = {xA} counts per minute",
+   "key_terms": [
+    "background radiation",
+    "count rate"
+   ],
+   "tests": {
+    "wrong_from": [
+     "R + B"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-06b",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A detector reads {R} counts per minute near a source. With the source removed, it records {Bn} counts in 5 minutes. What is the corrected count rate?",
+   "unit": {
+    "show": "counts per minute"
+   },
+   "variants": [
+    {
+     "R": 150,
+     "Bn": 120,
+     "answer": 126,
+     "xB": "24",
+     "xA": "126"
+    },
+    {
+     "R": 86,
+     "Bn": 100,
+     "answer": 66,
+     "xB": "20",
+     "xA": "66"
+    },
+    {
+     "R": 310,
+     "Bn": 150,
+     "answer": 280,
+     "xB": "30",
+     "xA": "280"
+    },
+    {
+     "R": 212,
+     "Bn": 110,
+     "answer": 190,
+     "xB": "22",
+     "xA": "190"
+    }
+   ],
+   "feedback": "Corrected count rate = reading − background, with both in counts per minute. First find the background rate: counts ÷ time in minutes.\nbackground = {Bn} ÷ 5\nbackground = {xB} counts per minute\ncorrected count rate = {R} − {xB}\ncorrected count rate = {xA} counts per minute",
+   "key_terms": [
+    "background radiation",
+    "count rate"
+   ],
+   "tests": {
+    "wrong_from": [
+     "R - Bn"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-06c",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A detector reads {R} counts per minute near a source. The background count rate is {Bs} counts per second. What is the corrected count rate in counts per minute?",
+   "unit": {
+    "show": "counts per minute"
+   },
+   "variants": [
+    {
+     "R": 600,
+     "Bs": "0.5",
+     "answer": 570,
+     "xB": "30",
+     "xA": "570"
+    },
+    {
+     "R": 275,
+     "Bs": "0.4",
+     "answer": 251,
+     "xB": "24",
+     "xA": "251"
+    },
+    {
+     "R": 420,
+     "Bs": "0.6",
+     "answer": 384,
+     "xB": "36",
+     "xA": "384"
+    },
+    {
+     "R": 350,
+     "Bs": "0.25",
+     "answer": 335,
+     "xB": "15",
+     "xA": "335"
+    }
+   ],
+   "feedback": "Corrected count rate = reading − background, with both in counts per minute. Counts per second × 60 gives counts per minute.\nbackground = {Bs} × 60\nbackground = {xB} counts per minute\ncorrected count rate = {R} − {xB}\ncorrected count rate = {xA} counts per minute",
+   "key_terms": [
+    "background radiation",
+    "count rate"
+   ],
+   "tests": {
+    "wrong_from": [
+     "R - Bs"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-07",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why does a worker in a deep underground mine receive more background radiation than most people?",
+   "options": [
+    {
+     "t": "Radon gas from the rocks builds up in the air.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Cosmic rays get stronger the deeper you go.",
+     "ok": false,
+     "why": "The rock above blocks most cosmic rays. The extra dose is from radon gas seeping out of the rocks."
+    },
+    {
+     "t": "The digging machines give out ionising radiation.",
+     "ok": false,
+     "why": "The machines aren't radioactive. Radon gas from the rocks collects in the mine."
+    },
+    {
+     "t": "Heat from the deep rock is a kind of ionising radiation.",
+     "ok": false,
+     "why": "Heat (infrared) isn't ionising. The extra dose is from radon gas seeping out of the rocks."
+    }
+   ],
+   "feedback": "Rocks contain uranium, and its decay produces radon gas. Underground the radon collects in the air, so miners breathe in more of it. The rock above actually blocks most cosmic rays.",
+   "key_terms": [
+    "radon",
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-08",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A student uses a counter with an automatic timer to measure background in the lab on two days: 22 and 27 counts per minute.",
+   "tier1": {
+    "q": "Do these readings show that the detector is faulty?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "Background varies, so a small difference is expected."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Background varies because decay is random.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "The difference is due to the student's reaction time.",
+      "ok": false,
+      "why": "The timer starts and stops automatically; the variation is from random decay.",
+      "sup": "No"
+     },
+     {
+      "t": "Background should be exactly the same every time.",
+      "ok": false,
+      "why": "Decay is random, so background varies.",
+      "sup": "Yes"
+     },
+     {
+      "t": "A difference of 5 counts means the tube is broken.",
+      "ok": false,
+      "why": "Small differences are normal: background is random.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "Background radiation is random, so repeated readings differ. Take an average over a longer time.",
+   "key_terms": [
+    "background radiation",
+    "random"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-09",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "typed",
+   "level": 1,
+   "stem": "Name the radioactive gas from rocks that is a major source of background radiation.",
+   "answer_hint": "One word",
+   "accept": [
+    "radon",
+    "radon gas",
+    "radon 222",
+    "rn"
+   ],
+   "reject": [
+    "radium",
+    "uranium",
+    "helium"
+   ],
+   "tests": {
+    "right": [
+     "Radon",
+     "radon gas",
+     "raydon",
+     "radn"
+    ],
+    "wrong": [
+     "radium",
+     "uranium",
+     "helium",
+     "carbon dioxide"
+    ]
+   },
+   "feedback": "Radon gas seeps out of rocks such as granite.",
+   "key_terms": [
+    "radon",
+    "background radiation"
+   ],
+   "reject_why": {
+    "radium": "Radium is in rocks, but the gas it produces is radon.",
+    "uranium": "Uranium is in rocks, but the gas that escapes is radon."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S56-34",
+    "S56-40"
+   ]
+  },
+  {
+   "id": "S54-10",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "spot",
+   "level": 1,
+   "stem": "Spot the error. A student corrects a reading for background.",
+   "lines": [
+    "Count rate with source = 85 counts per minute",
+    "Background = 15 counts per minute",
+    "Corrected count rate = 15 − 85",
+    "= −70 counts per minute"
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Corrected count rate = 85 − 15",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Corrected count rate = 85 + 15",
+      "ok": false,
+      "why": "Background is removed, so subtract it."
+     },
+     {
+      "t": "Corrected count rate = 85 ÷ 15",
+      "ok": false,
+      "why": "Subtract the background; don't divide."
+     },
+     {
+      "t": "Corrected count rate = 15 ÷ 85",
+      "ok": false,
+      "why": "Subtract the background from the reading."
+     }
+    ]
+   },
+   "feedback": "Corrected = reading − background. A negative count rate is a sign something has gone wrong.",
+   "key_terms": [
+    "background radiation"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-11",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Where does most of the background radiation that people receive come from?",
+   "options": [
+    {
+     "t": "Natural sources, mainly radon gas",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Natural sources, mainly cosmic rays",
+     "ok": false,
+     "why": "Cosmic rays are natural, but radon gas from rocks gives a bigger share."
+    },
+    {
+     "t": "Natural sources, mainly food and drink",
+     "ok": false,
+     "why": "Food and drink add a little. Radon gas from rocks gives a bigger share."
+    },
+    {
+     "t": "Man-made sources, mainly nuclear power",
+     "ok": false,
+     "why": "Nuclear power adds only a tiny amount. Most background is natural."
+    }
+   ],
+   "feedback": "Most background radiation is natural, mainly radon gas from rocks.",
+   "key_terms": [
+    "background radiation",
+    "radon"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S54-27"
+   ]
+  },
+  {
+   "id": "S54-12",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Why should background be measured over several minutes rather than for 10 seconds?",
+   "options": [
+    {
+     "t": "Decay is random, so a longer count gives a better average.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The detector needs several minutes to warm up before counting.",
+     "ok": false,
+     "why": "A longer count averages out random variation."
+    },
+    {
+     "t": "Radon gathers round the detector over a few minutes.",
+     "ok": false,
+     "why": "Radon does not collect round the detector. Counting for longer averages out random variation."
+    },
+    {
+     "t": "A longer count raises the background, so it is easier to measure.",
+     "ok": false,
+     "why": "Background stays the same on average. Counting for longer averages out the random variation."
+    }
+   ],
+   "feedback": "Because decay is random, counting for longer smooths out the variation.",
+   "key_terms": [
+    "random",
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-14",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "mcq",
+   "level": 1,
+   "stem": "What is background radiation?",
+   "options": [
+    {
+     "t": "Ionising radiation that is around us all the time",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Ionising radiation from the source being tested",
+     "ok": false,
+     "why": "That's the reading you correct; background is everything else."
+    },
+    {
+     "t": "Ionising radiation given off only by man-made sources",
+     "ok": false,
+     "why": "Most background is natural: radon from rocks, cosmic rays, food."
+    },
+    {
+     "t": "Ionising radiation that reaches us from space",
+     "ok": false,
+     "why": "Cosmic rays are only one part. Background also comes from rocks, food and medical uses."
+    }
+   ],
+   "feedback": "Background radiation is ionising radiation that is around us all the time, from sources in the environment such as rocks, radon gas and cosmic rays, and from man-made sources.",
+   "key_terms": [
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-16",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A detector records {n} counts in {m} minutes with no source present. What is the background count rate?",
+   "unit": {
+    "show": "counts per minute"
+   },
+   "variants": [
+    {
+     "n": 100,
+     "m": 5,
+     "answer": 20,
+     "xA": "20"
+    },
+    {
+     "n": 180,
+     "m": 10,
+     "answer": 18,
+     "xA": "18"
+    },
+    {
+     "n": 66,
+     "m": 3,
+     "answer": 22,
+     "xA": "22"
+    },
+    {
+     "n": 250,
+     "m": 10,
+     "answer": 25,
+     "xA": "25"
+    },
+    {
+     "n": 84,
+     "m": 4,
+     "answer": 21,
+     "xA": "21"
+    },
+    {
+     "n": 135,
+     "m": 5,
+     "answer": 27,
+     "xA": "27"
+    }
+   ],
+   "feedback": "Count rate = counts ÷ time.\ncount rate = {n} ÷ {m}\ncount rate = {xA} counts per minute",
+   "key_terms": [
+    "background radiation",
+    "count rate"
+   ],
+   "tests": {
+    "wrong_from": [
+     "n*m"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-19",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Which of these is a man-made source of background radiation?",
+   "options": [
+    {
+     "t": "Medical X-rays",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Radon gas",
+     "ok": false,
+     "why": "Radon comes naturally from rocks."
+    },
+    {
+     "t": "Cosmic rays",
+     "ok": false,
+     "why": "Cosmic rays come naturally from space."
+    },
+    {
+     "t": "Carbon-14 in food",
+     "ok": false,
+     "why": "Carbon-14 is made naturally in the atmosphere."
+    }
+   ],
+   "feedback": "Most background is natural. Man-made sources include medical uses, nuclear waste and fallout.",
+   "key_terms": [
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-20",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Background radiation is higher in some areas built on granite. Why?",
+   "options": [
+    {
+     "t": "Granite gives off more radon gas.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Granite contains more carbon-14.",
+     "ok": false,
+     "why": "Carbon-14 is not what makes granite areas higher. Granite contains uranium, and its decay produces radon gas."
+    },
+    {
+     "t": "Granite blocks cosmic rays less well.",
+     "ok": false,
+     "why": "Rock under your feet doesn't shield you from cosmic rays coming from above. Granite gives off radon."
+    },
+    {
+     "t": "Granite stores up the Sun's radiation.",
+     "ok": false,
+     "why": "Rock doesn't store radiation from the Sun. Granite contains uranium, and its decay produces radon gas."
+    }
+   ],
+   "feedback": "Granite contains uranium, and its decay produces radon gas. Radon is the biggest natural source.",
+   "key_terms": [
+    "radon",
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-21",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "numeric",
+   "level": 3,
+   "stem": "Near a source, a detector records {N} counts in {t} minutes. The background count rate is {B} counts per minute. What is the corrected count rate?",
+   "unit": {
+    "show": "counts per minute"
+   },
+   "variants": [
+    {
+     "N": 1500,
+     "t": 5,
+     "B": 20,
+     "answer": 280,
+     "xR": "300",
+     "xA": "280"
+    },
+    {
+     "N": 960,
+     "t": 4,
+     "B": 15,
+     "answer": 225,
+     "xR": "240",
+     "xA": "225"
+    },
+    {
+     "N": 2400,
+     "t": 10,
+     "B": 25,
+     "answer": 215,
+     "xR": "240",
+     "xA": "215"
+    },
+    {
+     "N": 630,
+     "t": 3,
+     "B": 30,
+     "answer": 180,
+     "xR": "210",
+     "xA": "180"
+    }
+   ],
+   "feedback": "First find the count rate: counts ÷ time. Then take away background.\ncount rate = {N} ÷ {t}\ncount rate = {xR} counts per minute\ncorrected count rate = {xR} − {B}\ncorrected count rate = {xA} counts per minute",
+   "key_terms": [
+    "count rate",
+    "background radiation"
+   ],
+   "tests": {
+    "wrong_from": [
+     "N/t",
+     "(N-B)/t"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-24",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "mcq",
+   "level": 2,
+   "stem": "An airline pilot spends many hours a year flying high above the ground. Which source of background radiation gives them a bigger dose than most people?",
+   "options": [
+    {
+     "t": "Cosmic rays",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Radon gas",
+     "ok": false,
+     "why": "Radon comes from rocks and builds up in buildings on the ground. High up, cosmic rays are stronger."
+    },
+    {
+     "t": "Medical X-rays",
+     "ok": false,
+     "why": "X-rays depend on medical treatment, not on the job."
+    },
+    {
+     "t": "Nuclear waste",
+     "ok": false,
+     "why": "Waste is stored on the ground, far from aircraft. High up, cosmic rays are stronger."
+    }
+   ],
+   "feedback": "Cosmic rays come from space. Less air is above you high up to absorb them, so pilots and aircrew get a bigger dose.",
+   "key_terms": [
+    "cosmic rays",
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-25",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "columns",
+   "level": 1,
+   "stem": "Where does each source of background radiation come from? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Radon",
+     "options": [
+      {
+       "t": "Rocks and soil",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Space",
+       "ok": false,
+       "why": "Radon gas seeps out of rocks."
+      },
+      {
+       "t": "Hospitals",
+       "ok": false,
+       "why": "Radon is natural, from rocks."
+      }
+     ]
+    },
+    {
+     "q": "Cosmic rays",
+     "options": [
+      {
+       "t": "Space",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Rocks and soil",
+       "ok": false,
+       "why": "Cosmic rays come from space."
+      },
+      {
+       "t": "Hospitals",
+       "ok": false,
+       "why": "Cosmic rays come from space."
+      }
+     ]
+    },
+    {
+     "q": "Medical X-rays",
+     "options": [
+      {
+       "t": "Hospitals",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Rocks and soil",
+       "ok": false,
+       "why": "X-rays are made by machines in hospitals."
+      },
+      {
+       "t": "Space",
+       "ok": false,
+       "why": "Medical X-rays are man-made."
+      }
+     ]
+    }
+   ],
+   "feedback": "Radon: rocks and soil. Cosmic rays: space. Medical X-rays: hospitals (man-made).",
+   "key_terms": [
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S54-09",
+    "S54-28"
+   ]
+  },
+  {
+   "id": "S54-26",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Two students measure background radiation, one in Aberdeen and one in London.",
+   "tier1": {
+    "q": "Is the average background count rate likely to be the same in both places?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "It depends on the local rocks and height above sea level."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Each area's rocks give off different amounts of radon.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "London gets more cosmic rays than Scotland.",
+      "ok": false,
+      "why": "Cosmic rays are much the same in both. The difference is the rocks: Aberdeen is built on granite, which gives off radon.",
+      "sup": "No"
+     },
+     {
+      "t": "Cosmic rays reach every place equally.",
+      "ok": false,
+      "why": "Cosmic rays are only part of it. Rocks (radon) vary a lot.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Background is spread evenly through the air everywhere.",
+      "ok": false,
+      "why": "Most comes from rocks, radon, food and buildings, and these differ from place to place.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "Background varies from place to place: it is higher where rocks such as granite (as in Aberdeen) give off radon, and higher up.",
+   "key_terms": [
+    "background radiation",
+    "radon"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-27",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "spot",
+   "level": 1,
+   "stem": "Spot the error. A student writes about background radiation.",
+   "lines": [
+    "Background radiation comes from natural and man-made sources.",
+    "Most of it comes from nuclear power stations.",
+    "It is present everywhere, all the time."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The largest part comes from radon gas.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The largest part comes from medical X-rays.",
+      "ok": false,
+      "why": "Medical X-rays are the largest man-made part, but radon gas from rocks gives us more."
+     },
+     {
+      "t": "The largest part comes from cosmic rays.",
+      "ok": false,
+      "why": "Cosmic rays are only part of it. The largest part is radon gas from rocks."
+     },
+     {
+      "t": "The largest part comes from weapons tests.",
+      "ok": false,
+      "why": "Fallout from old weapons tests adds only a tiny amount. The largest part is radon gas from rocks."
+     }
+    ]
+   },
+   "feedback": "Most background radiation is natural, and the largest part is radon gas from rocks. Nuclear power adds very little.",
+   "key_terms": [
+    "background radiation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-28",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "typed",
+   "level": 1,
+   "stem": "Name **one** natural source of background radiation.",
+   "answer_hint": "One or two words",
+   "accept": [
+    "radon",
+    "radon gas",
+    "cosmic rays",
+    "cosmic radiation",
+    "rocks",
+    "rock",
+    "soil",
+    "food",
+    "food and drink",
+    "the ground",
+    "granite",
+    "building materials",
+    "buildings",
+    "our bodies",
+    "rocks and soil",
+    "drink",
+    "water",
+    "carbon 14",
+    "potassium 40",
+    "radioactive rocks",
+    "radioactive rock",
+    "granite rocks",
+    "granite rock",
+    "radon from rocks",
+    "radon from the ground",
+    "radon from soil",
+    "radon gas from rocks",
+    "radon gas from the ground",
+    "radon gas from soil",
+    "uranium",
+    "uranium in rocks",
+    "earth",
+    "the earth",
+    "space",
+    "outer space",
+    "sun",
+    "the sun",
+    "stars",
+    "thorium",
+    "radium",
+    "potassium",
+    "uranium 238",
+    "thorium 232",
+    "banana",
+    "bananas",
+    "human body",
+    "the human body",
+    "radioactive minerals",
+    "cosmic particles"
+   ],
+   "reject": [
+    "mobile phones",
+    "wifi",
+    "microwaves",
+    "medical x rays",
+    "x rays",
+    "nuclear power",
+    "nuclear power stations",
+    "nuclear waste",
+    "nuclear weapons",
+    "radio waves"
+   ],
+   "tests": {
+    "right": [
+     "radon",
+     "Cosmic rays",
+     "rocks",
+     "food and drink",
+     "radioactive rocks",
+     "granite rocks",
+     "radon from rocks",
+     "radon gas from rocks",
+     "radon gas from the ground",
+     "uranium",
+     "the Earth",
+     "space",
+     "outer space",
+     "Sun",
+     "the Sun",
+     "stars"
+    ],
+    "wrong": [
+     "mobile phones",
+     "wifi",
+     "X-rays",
+     "nuclear power",
+     "nuclear waste"
+    ]
+   },
+   "feedback": "Natural background comes from the Earth and from space: radon gas from rocks, cosmic rays from space (including the Sun), food and drink, and buildings.",
+   "key_terms": [
+    "background radiation"
+   ],
+   "reject_why": {
+    "x rays": "Medical X-rays are man-made.",
+    "medical x rays": "Medical X-rays are man-made.",
+    "nuclear power": "Nuclear power is man-made.",
+    "nuclear power stations": "Nuclear power is man-made.",
+    "nuclear waste": "Nuclear waste is man-made.",
+    "nuclear weapons": "Fallout from weapons tests is man-made.",
+    "mobile phones": "Mobile phones don't give out ionising radiation.",
+    "wifi": "Wi-Fi doesn't give out ionising radiation.",
+    "microwaves": "Microwaves aren't ionising.",
+    "radio waves": "Radio waves aren't ionising."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S56-34",
+    "S56-40"
+   ]
+  },
+  {
+   "id": "S54-29",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Background is 25 counts per minute. A detector is placed near a source and reads 27 counts per minute. What can you conclude?",
+   "options": [
+    {
+     "t": "The detector picks up little from the source.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The source itself gives 27 counts per minute.",
+     "ok": false,
+     "why": "Take off background: only about 2 counts per minute are from the source."
+    },
+    {
+     "t": "The source is much more active than background.",
+     "ok": false,
+     "why": "The reading is almost all background."
+    },
+    {
+     "t": "The detector must not be working properly.",
+     "ok": false,
+     "why": "A reading near background is normal when little radiation reaches the tube."
+    }
+   ],
+   "feedback": "Corrected count rate = 27 − 25\n= 2 counts per minute\nSuch a small difference could be just random variation, so little or none of the source's radiation reaches the detector.",
+   "key_terms": [
+    "background radiation",
+    "count rate"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S54-61",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "spot",
+   "level": 1,
+   "use": [
+    "check",
+    "fix",
+    "practice"
+   ],
+   "stem": "Spot the error. A student lists sources of background radiation.",
+   "lines": [
+    "Radon gas from rocks",
+    "Cosmic rays from space",
+    "Radio waves from mobile phones",
+    "Food and drink"
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "X-rays from hospitals",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Microwaves from space",
+      "ok": false,
+      "why": "The microwave background is not ionising. The ionising radiation from space is cosmic rays."
+     },
+     {
+      "t": "Visible light from the Sun",
+      "ok": false,
+      "why": "Visible light is not ionising."
+     },
+     {
+      "t": "Infrared from radiators",
+      "ok": false,
+      "why": "Infrared is not ionising."
+     }
+    ]
+   },
+   "feedback": "Background radiation is ionising radiation. Mobile phone radio waves are not ionising, so they are not part of it. Medical X-rays from hospitals are a man-made part of background.",
+   "key_terms": [
+    "background radiation",
+    "ionising"
+   ],
+   "source": "original",
+   "not_with": [
+    "S54-05",
+    "S54-09",
+    "S54-25",
+    "S54-28"
+   ]
+  },
+  {
+   "id": "S54-62",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "spot",
+   "level": 2,
+   "use": [
+    "check",
+    "fix",
+    "practice"
+   ],
+   "stem": "Spot the error. A student corrects a reading for background. The background count is 54 counts in 3 minutes.",
+   "lines": [
+    "Background count rate = 54 ÷ 3",
+    "= 18 counts per minute",
+    "Reading with the source = 150 counts per minute",
+    "Corrected count rate = 150 + 18",
+    "= 168 counts per minute"
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Corrected count rate = 150 − 18",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Corrected count rate = 150 − 54",
+      "ok": false,
+      "why": "54 is the count in 3 minutes. Take off the background count rate, 18 counts per minute."
+     },
+     {
+      "t": "Corrected count rate = (150 − 18) ÷ 3",
+      "ok": false,
+      "why": "150 and 18 are both already per minute, so don't divide by the 3 minutes again."
+     },
+     {
+      "t": "Corrected count rate = 150 ÷ 18",
+      "ok": false,
+      "why": "The background adds counts to the reading, so take it away. Dividing gives a ratio, not a count rate."
+     }
+    ]
+   },
+   "feedback": "The reading includes the background, so take it away: 150 − 18 = 132 counts per minute.",
+   "key_terms": [
+    "background",
+    "count rate"
+   ],
+   "carried": [
+    4
+   ],
+   "source": "original",
+   "not_with": [
+    "S54-06",
+    "S54-10"
+   ]
+  },
+  {
+   "id": "S54-64",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "spot",
+   "level": 2,
+   "use": [
+    "check",
+    "fix",
+    "practice"
+   ],
+   "stem": "Spot the error. A student measures the background count rate in counts per minute.",
+   "lines": [
+    "Count in 5 minutes = 95",
+    "Background count rate = 95 × 5",
+    "= 475 counts per minute"
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Background count rate = 95 ÷ 5",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Background count rate = 95 ÷ 300",
+      "ok": false,
+      "why": "Dividing by 300 seconds gives counts per second. For counts per minute, divide by 5 minutes."
+     },
+     {
+      "t": "Background count rate = 95 ÷ 60",
+      "ok": false,
+      "why": "The count took 5 minutes, not 60 seconds. Divide by the 5 minutes."
+     },
+     {
+      "t": "Background count rate = 5 ÷ 95",
+      "ok": false,
+      "why": "That is upside down. Count rate = count ÷ time: 95 ÷ 5."
+     }
+    ]
+   },
+   "feedback": "Count rate = count ÷ time\n= 95 ÷ 5\n= 19 counts per minute",
+   "key_terms": [
+    "background",
+    "count rate"
+   ],
+   "carried": [
+    2
+   ],
+   "source": "original",
+   "not_with": [
+    "S54-16"
+   ]
+  },
+  {
+   "id": "S54-81",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which definition of background radiation would score both marks?",
+   "options": [
+    {
+     "t": "Ionising radiation that is always around us, from sources such as rocks and cosmic rays",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Ionising radiation that is always around us, from sources such as phone masts and radio",
+     "ok": false,
+     "why": "Phone and radio signals are not ionising radiation. Background comes from sources such as radon from rocks, cosmic rays and food."
+    },
+    {
+     "t": "Ionising radiation that is only found near sources such as power stations and hospitals",
+     "ok": false,
+     "why": "Background is everywhere, all the time, and most of it is natural: radon from rocks, cosmic rays, food."
+    },
+    {
+     "t": "Microwave radiation that is always around us, left over from the Big Bang",
+     "ok": false,
+     "why": "That is the cosmic microwave background. It is not ionising, and mark schemes reject it as background radiation."
+    }
+   ],
+   "feedback": "Two ideas score: it is always around us, and it comes from sources in the environment, such as radon gas from rocks, cosmic rays and food.",
+   "key_terms": [
+    "background radiation",
+    "ionising",
+    "cosmic rays"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S54-05",
+    "S54-14",
+    "S54-24",
+    "S54-28",
+    "S54-61"
+   ]
+  },
+  {
+   "id": "S54-82",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "order",
+   "level": 2,
+   "stem": "A student finds the corrected count rate from a source with a Geiger-Müller tube. Put the steps in order.",
+   "statements": [
+    {
+     "t": "Count for 5 minutes with every source far away.",
+     "why": "This count is the background on its own."
+    },
+    {
+     "t": "Divide the 5-minute count by 5 to get the background count rate.",
+     "why": "Counts per minute, ready to compare with the reading."
+    },
+    {
+     "t": "Measure the count rate with the source near the detector.",
+     "why": "This reading is the source plus background."
+    },
+    {
+     "t": "Subtract the background count rate from the reading with the source.",
+     "why": "What is left comes from the source alone."
+    }
+   ],
+   "feedback": "Background is always there, so a reading near a source is source + background. Measure the background on its own and subtract it.",
+   "key_terms": [
+    "background",
+    "corrected count rate"
+   ],
+   "accept": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     2,
+     1,
+     3
+    ],
+    [
+     2,
+     0,
+     1,
+     3
+    ]
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S52-16",
+    "S54-06",
+    "S54-10",
+    "S54-15",
+    "S54-16",
+    "S54-21",
+    "S54-62",
+    "S54-64",
+    "S55-81",
+    "S55-85"
+   ]
+  },
+  {
+   "id": "S54-85",
+   "star": "S52",
+   "spec": "P7.10",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student describes how to measure the background count rate in a lab accurately. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Take all radioactive sources out of the room.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Count for several minutes, not a few seconds.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Repeat the count and find the mean.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Put the detector inside a thick lead box.",
+     "ok": false,
+     "why": "That would block much of the background you are trying to measure."
+    },
+    {
+     "t": "Count for 10 seconds and multiply by 6.",
+     "ok": false,
+     "why": "A short count varies a lot, because decay is random. Count for longer."
+    },
+    {
+     "t": "Switch off mobile phones and the lights first.",
+     "ok": false,
+     "why": "Phone signals and light are not ionising radiation, so they make no difference to the count."
+    }
+   ],
+   "feedback": "Background varies because decay is random, so count for a long time, repeat and take the mean, with no sources nearby.",
+   "key_terms": [
+    "background",
+    "count rate",
+    "random"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S52-44",
+    "S54-12",
+    "S54-15",
+    "S54-82"
+   ]
+  },
+  {
    "id": "S53-01",
    "star": "S53",
    "spec": "P7.7",
@@ -8580,2403 +10972,6 @@
     "S53-14",
     "S53-17",
     "S53-24"
-   ]
-  },
-  {
-   "id": "S54-01",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "typed",
-   "level": 1,
-   "stem": "Name a detector that measures the count rate from a radioactive source.",
-   "answer_hint": "Up to five words",
-   "accept": [
-    "geiger muller tube",
-    "geiger-muller tube",
-    "geiger-müller tube",
-    "gm tube",
-    "geiger counter",
-    "geiger tube",
-    "geiger muller counter",
-    "gm counter",
-    "geiger",
-    "geiger muller tube and counter",
-    "gm tube and counter",
-    "geiger muller counter and tube",
-    "geiger muller detector",
-    "gm detector",
-    "geiger tube and counter",
-    "geiger muller",
-    "gm",
-    "geiger muller tube with a counter",
-    "geiger muller tube and a counter",
-    "gm tube with a counter",
-    "gm tube and a counter",
-    "geiger muller tube and ratemeter",
-    "geiger muller tube and a ratemeter",
-    "geiger muller tube with a ratemeter",
-    "geiger muller tube with ratemeter",
-    "gm tube and ratemeter",
-    "gm tube and a ratemeter",
-    "gm tube with a ratemeter",
-    "gm tube with ratemeter",
-    "geiger muller tube and rate meter",
-    "geiger muller tube with a rate meter",
-    "gm tube and rate meter",
-    "gm tube with a rate meter",
-    "geiger counter and tube",
-    "scintillation counter",
-    "scintillation detector",
-    "scintillator"
-   ],
-   "reject": [
-    "radiation detector",
-    "photographic film",
-    "film"
-   ],
-   "tests": {
-    "right": [
-     "Geiger-Müller tube",
-     "GM tube",
-     "geiger counter",
-     "giger counter",
-     "Geiger Muller tube",
-     "Geiger-Müller tube and counter",
-     "GM detector",
-     "Geiger-Müller detector",
-     "Geiger muller",
-     "Geiger-Müller",
-     "GM",
-     "Geiger-Muller tube with a ratemeter",
-     "GM tube and ratemeter",
-     "Geiger-Müller tube with a counter"
-    ],
-    "wrong": [
-     "radiation detector",
-     "film",
-     "thermometer",
-     "ammeter"
-    ]
-   },
-   "feedback": "A Geiger-Müller (GM) tube connected to a counter gives a count rate.",
-   "key_terms": [
-    "Geiger-Müller tube",
-    "count rate"
-   ],
-   "reject_why": {
-    "radiation detector": "Name the detector: a Geiger-Müller tube.",
-    "photographic film": "Film detects radiation but doesn't give a count rate.",
-    "film": "Film detects radiation but doesn't give a count rate."
-   },
-   "model": "Geiger-Müller tube",
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "not_with": [
-    "S52-15",
-    "S52-27",
-    "S54-02",
-    "S54-23",
-    "S55-16",
-    "S55-81"
-   ]
-  },
-  {
-   "id": "S54-02",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "typed",
-   "level": 1,
-   "stem": "Apart from a Geiger-Müller tube, name one other way of detecting ionising radiation.",
-   "answer_hint": "One or two words",
-   "accept": [
-    "photographic film",
-    "film",
-    "photographic plate",
-    "photographic plates",
-    "photographic paper",
-    "x-ray film",
-    "film badge",
-    "film badges",
-    "cloud chamber",
-    "spark counter",
-    "spark chamber",
-    "scintillator",
-    "scintillation counter",
-    "scintillation detector",
-    "ionisation chamber",
-    "ionization chamber",
-    "bubble chamber",
-    "electroscope",
-    "gold leaf electroscope"
-   ],
-   "reject": [
-    "geiger counter",
-    "gm tube",
-    "geiger muller tube",
-    "thermometer"
-   ],
-   "tests": {
-    "right": [
-     "photographic film",
-     "Film",
-     "photographic flim",
-     "film badge",
-     "cloud chamber",
-     "spark counter",
-     "scintillator",
-     "scintillation counter",
-     "photographic paper",
-     "photographic plates"
-    ],
-    "wrong": [
-     "geiger counter",
-     "Geiger-Müller tube",
-     "thermometer",
-     "camera",
-     "microscope"
-    ]
-   },
-   "feedback": "Photographic film darkens when ionising radiation hits it. This is the one the course names; a cloud chamber, spark counter, scintillator or ionisation chamber also detects it.",
-   "key_terms": [
-    "photographic film"
-   ],
-   "reject_why": {
-    "geiger counter": "That is a Geiger-Müller tube. The other detector in the course is photographic film.",
-    "gm tube": "That is a Geiger-Müller tube. The other detector in the course is photographic film.",
-    "geiger muller tube": "The question asks for a way other than a Geiger-Müller tube. The other detector in the course is photographic film."
-   },
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-03",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "mcq",
-   "level": 1,
-   "stem": "How does photographic film show that it has been exposed to ionising radiation?",
-   "options": [
-    {
-     "t": "It goes darker.",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "It goes lighter.",
-     "ok": false,
-     "why": "Exposed film goes darker, not lighter, once it is developed."
-    },
-    {
-     "t": "It starts to glow.",
-     "ok": false,
-     "why": "Film darkens; it doesn't glow."
-    },
-    {
-     "t": "It goes see-through.",
-     "ok": false,
-     "why": "Exposed film goes darker once it is developed."
-    }
-   ],
-   "feedback": "The more radiation reaches photographic film, the darker it gets once developed.",
-   "key_terms": [
-    "photographic film"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-04",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "mcq",
-   "level": 2,
-   "stem": "People who work with radiation wear a film badge. What is it for?",
-   "options": [
-    {
-     "t": "To record the dose each worker receives",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "To block radiation before it can reach the body",
-     "ok": false,
-     "why": "The badge detects radiation; it doesn't block it."
-    },
-    {
-     "t": "To measure the activity of the sources they use",
-     "ok": false,
-     "why": "It records the dose reaching the worker, not the activity of a source."
-    },
-    {
-     "t": "To show the dose rate at each moment",
-     "ok": false,
-     "why": "A film badge records the total dose built up over time. It cannot show when it was received."
-    }
-   ],
-   "feedback": "The film darkens with exposure, so it records the dose each worker has received over time.",
-   "key_terms": [
-    "photographic film",
-    "dose"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-13",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "twotier",
-   "level": 2,
-   "stem": "A Geiger-Müller tube is placed near a source.",
-   "tier1": {
-    "q": "Does the count rate equal the activity of the source?",
-    "options": [
-     {
-      "t": "No",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "Yes",
-      "ok": false,
-      "why": "The tube only catches some of the radiation, so the count rate is lower than the activity."
-     }
-    ]
-   },
-   "tier2": {
-    "q": "Why?",
-    "options": [
-     {
-      "t": "Only some of the radiation enters the tube.",
-      "ok": true,
-      "why": "",
-      "sup": "No"
-     },
-     {
-      "t": "The tube counts each decay twice, so it reads high.",
-      "ok": false,
-      "why": "The tube does not count anything twice. The count rate is lower because most of the radiation misses the tube.",
-      "sup": "No"
-     },
-     {
-      "t": "Every decay produces one count in the tube.",
-      "ok": false,
-      "why": "Most of the radiation never reaches the tube.",
-      "sup": "Yes"
-     },
-     {
-      "t": "Count rate and activity are both measured in Bq.",
-      "ok": false,
-      "why": "Count rate is counts per second, not Bq. They are different things.",
-      "sup": "Yes"
-     }
-    ]
-   },
-   "feedback": "Activity is decays per second (Bq). A detector only records the radiation that reaches it, so its count rate is lower.",
-   "key_terms": [
-    "activity",
-    "count rate"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-15",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "spot",
-   "level": 2,
-   "stem": "Spot the error. A student plans how to measure background.",
-   "lines": [
-    "Set up the Geiger-Müller tube and counter.",
-    "Put the source 5 cm from the tube.",
-    "Count for 5 minutes.",
-    "Divide by 5 to get the background count rate in counts per minute."
-   ],
-   "wrong": 1,
-   "fix": {
-    "q": "What should that line say?",
-    "options": [
-     {
-      "t": "Remove the source from the room.",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "Put the source 50 cm from the tube.",
-      "ok": false,
-      "why": "It still adds counts. Background is measured with the source removed."
-     },
-     {
-      "t": "Put a sheet of paper over the source.",
-      "ok": false,
-      "why": "Paper stops only alpha. Any beta or gamma from the source still gets through. Remove the source."
-     },
-     {
-      "t": "Put the tube and source in a lead box.",
-      "ok": false,
-      "why": "Lead would block the background as well. Remove the source and leave the tube in the open."
-     }
-    ]
-   },
-   "feedback": "Background must be measured with the source removed, not just moved.",
-   "key_terms": [
-    "background radiation"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-17",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "twotier",
-   "level": 1,
-   "stem": "A Geiger-Müller tube is moved closer to a radioactive source.",
-   "tier1": {
-    "q": "What happens to the count rate?",
-    "options": [
-     {
-      "t": "It goes up",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "It goes down",
-      "ok": false,
-      "why": "Closer to the source, more of the radiation enters the tube."
-     },
-     {
-      "t": "It stays the same",
-      "ok": false,
-      "why": "The source gives out the same radiation, but more of it reaches the tube when it is closer."
-     }
-    ]
-   },
-   "tier2": {
-    "q": "Why?",
-    "options": [
-     {
-      "t": "More of the radiation spreading out from the source enters the tube.",
-      "ok": true,
-      "why": "",
-      "sup": "It goes up"
-     },
-     {
-      "t": "The source's activity rises when the tube is near it.",
-      "ok": false,
-      "why": "Activity depends only on the source. The tube just catches more of the radiation.",
-      "sup": "It goes up"
-     },
-     {
-      "t": "The tube shields the source, so less radiation is given out.",
-      "ok": false,
-      "why": "The tube doesn't change what the source gives out. Closer, more radiation enters it.",
-      "sup": "It goes down"
-     },
-     {
-      "t": "The source gives out the same radiation, so the count rate can't change.",
-      "ok": false,
-      "why": "The activity is the same, but more of the radiation reaches the tube when it is closer.",
-      "sup": "It stays the same"
-     }
-    ]
-   },
-   "feedback": "Radiation spreads out from the source. Closer to it, more of the radiation enters the tube, so the count rate rises. The activity doesn't change.",
-   "key_terms": [
-    "count rate",
-    "Geiger-Müller tube"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-18",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "columns",
-   "level": 2,
-   "stem": "How do these detectors show ionising radiation? Choose one answer in each column.",
-   "columns": [
-    {
-     "q": "Photographic film",
-     "options": [
-      {
-       "t": "It darkens more with more exposure",
-       "ok": true,
-       "why": ""
-      },
-      {
-       "t": "It shows a count rate at each moment",
-       "ok": false,
-       "why": "Film builds up a record over time; it gives no live count."
-      },
-      {
-       "t": "It glows while radiation hits it",
-       "ok": false,
-       "why": "Film doesn't glow. It darkens where radiation has hit it."
-      }
-     ]
-    },
-    {
-     "q": "Geiger-Müller tube and counter",
-     "options": [
-      {
-       "t": "It shows a count rate at each moment",
-       "ok": true,
-       "why": ""
-      },
-      {
-       "t": "It darkens more with more exposure",
-       "ok": false,
-       "why": "That is photographic film. The tube and counter give a count rate."
-      },
-      {
-       "t": "It glows while radiation hits it",
-       "ok": false,
-       "why": "The tube doesn't glow. Radiation detected by the tube makes a pulse, which the counter counts."
-      }
-     ]
-    }
-   ],
-   "feedback": "Film darkens to record total exposure. A Geiger-Müller tube with a counter gives the count rate now.",
-   "key_terms": [
-    "photographic film",
-    "Geiger-Müller tube"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "not_with": [
-    "S54-03",
-    "S54-23"
-   ]
-  },
-  {
-   "id": "S54-22",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "mcq",
-   "level": 2,
-   "stem": "A Geiger-Müller detector is switched on with no radioactive source nearby. It still records counts. Why?",
-   "options": [
-    {
-     "t": "It detects background radiation all around.",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "The tube stays radioactive from earlier use.",
-     "ok": false,
-     "why": "Radiation reaching the tube doesn't make it radioactive. The counts come from background radiation, which is everywhere."
-    },
-    {
-     "t": "It picks up radio waves from phones nearby.",
-     "ok": false,
-     "why": "Radio waves aren't ionising, so the detector doesn't count them. The counts come from background radiation."
-    },
-    {
-     "t": "The counter is faulty and needs mending.",
-     "ok": false,
-     "why": "A working detector records counts with no source nearby: background radiation is everywhere."
-    }
-   ],
-   "feedback": "Background radiation (radon from rocks, cosmic rays, food, buildings) is everywhere, so a Geiger-Müller detector records counts even with no source nearby.",
-   "key_terms": [
-    "Geiger-Müller tube",
-    "background radiation"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-23",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "typed",
-   "level": 2,
-   "stem": "A Geiger-Müller tube is connected to a counter. What quantity does the counter show?",
-   "answer_hint": "Two words",
-   "accept": [
-    "count rate",
-    "counts",
-    "count",
-    "counts per second",
-    "counts per minute",
-    "the count rate",
-    "number of counts",
-    "rate of counts",
-    "counts per unit time",
-    "count rates",
-    "counts per min",
-    "counts per s",
-    "total count",
-    "total counts"
-   ],
-   "reject": [
-    "activity",
-    "half life",
-    "dose",
-    "ionising radiation",
-    "radiation",
-    "amount of radiation",
-    "ionizing radiation"
-   ],
-   "tests": {
-    "right": [
-     "count rate",
-     "Count rate",
-     "counts per minute",
-     "cont rate",
-     "rate of counts",
-     "counts per unit time"
-    ],
-    "wrong": [
-     "activity",
-     "half-life",
-     "dose",
-     "energy",
-     "ionising radiation",
-     "radiation",
-     "amount of radiation"
-    ]
-   },
-   "feedback": "The counter records the counts from radiation reaching the tube. Counts per second or per minute is the count rate.",
-   "key_terms": [
-    "count rate",
-    "Geiger-Müller tube"
-   ],
-   "reject_why": {
-    "activity": "Activity is decays per second in the source. The tube only counts what reaches it: the count rate.",
-    "half life": "Half-life is worked out from count rates over time.",
-    "dose": "A film badge records dose. The tube gives a count rate.",
-    "ionising radiation": "It detects ionising radiation. The quantity the counter gives is the count rate.",
-    "ionizing radiation": "It detects ionising radiation. The quantity the counter gives is the count rate.",
-    "radiation": "It detects radiation. The quantity the counter gives is the count rate.",
-    "amount of radiation": "Too vague for the mark. The quantity the counter gives is the count rate."
-   },
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "not_with": [
-    "S52-15",
-    "S52-16",
-    "S52-17",
-    "S52-34",
-    "S52-35",
-    "S52-40",
-    "S52-43",
-    "S52-82",
-    "S52-83",
-    "S55-04",
-    "S55-16",
-    "S55-23",
-    "S55-81",
-    "S55-85",
-    "S56-05",
-    "S56-24",
-    "S56-63"
-   ]
-  },
-  {
-   "id": "S54-30",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "mcq",
-   "level": 2,
-   "stem": "A worker's film badge does not show their dose straight away. Why not?",
-   "options": [
-    {
-     "t": "The film has to be developed first.",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "The radiation takes days to darken it.",
-     "ok": false,
-     "why": "Radiation affects the film at once, but the darkening only shows when the film is developed."
-    },
-    {
-     "t": "The wrapper slows the radiation down.",
-     "ok": false,
-     "why": "The wrapper keeps out light. The darkening only shows when the film is developed."
-    },
-    {
-     "t": "It only reacts to large doses of radiation.",
-     "ok": false,
-     "why": "Film records small doses too. The darkening shows when the film is developed."
-    }
-   ],
-   "feedback": "Photographic film darkens where ionising radiation hits it, but this only shows when the film is developed. A Geiger-Müller tube and counter give a reading straight away.",
-   "key_terms": [
-    "photographic film",
-    "Geiger-Müller tube"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-31",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "mcq",
-   "level": 2,
-   "stem": "In a film badge, why is the film kept inside a light-proof wrapper?",
-   "options": [
-    {
-     "t": "So only ionising radiation darkens it",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "So radiation cannot reach the film",
-     "ok": false,
-     "why": "Beta and gamma pass through the wrapper. Light can't."
-    },
-    {
-     "t": "So the film does not get wet",
-     "ok": false,
-     "why": "The wrapper keeps out light, so only radiation darkens the film."
-    },
-    {
-     "t": "So the film darkens faster in radiation",
-     "ok": false,
-     "why": "The wrapper doesn't speed anything up. It keeps out light, which would also darken the film."
-    }
-   ],
-   "feedback": "Light would darken the film too. The wrapper keeps light out, so only ionising radiation darkens it.",
-   "key_terms": [
-    "photographic film"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-63",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "spot",
-   "level": 1,
-   "use": [
-    "check",
-    "fix",
-    "practice"
-   ],
-   "stem": "Spot the error. A student describes how ionising radiation is detected.",
-   "lines": [
-    "Exposed photographic film is darker once developed.",
-    "So workers wear film badges to check their dose.",
-    "A Geiger-Müller detector can only detect gamma rays.",
-    "It is joined to a counter."
-   ],
-   "wrong": 2,
-   "fix": {
-    "q": "What should that line say?",
-    "options": [
-     {
-      "t": "A Geiger-Müller detector can detect alpha, beta and gamma.",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "A Geiger-Müller detector can only detect alpha and beta.",
-      "ok": false,
-      "why": "Gamma is ionising too, so the detector counts it as well: alpha, beta and gamma."
-     },
-     {
-      "t": "A Geiger-Müller detector can only detect alpha particles.",
-      "ok": false,
-      "why": "Beta and gamma also ionise the gas in the tube, so it detects all three: alpha, beta and gamma."
-     },
-     {
-      "t": "A Geiger-Müller detector can detect all electromagnetic waves.",
-      "ok": false,
-      "why": "Only ionising radiation is counted. Radio waves, microwaves and light are not ionising. It detects alpha, beta and gamma."
-     }
-    ]
-   },
-   "feedback": "A Geiger-Müller detector detects all three ionising radiations: alpha, beta and gamma.",
-   "key_terms": [
-    "Geiger-Müller detector",
-    "ionising"
-   ],
-   "source": "original",
-   "not_with": [
-    "S54-02",
-    "S54-03",
-    "S54-04"
-   ]
-  },
-  {
-   "id": "S54-83",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "twotier",
-   "level": 2,
-   "stem": "Photographic film is sealed in a light-proof paper packet and left next to a beta source overnight. Then the film is developed.",
-   "tier1": {
-    "q": "How does the film look, compared with film kept away from the source?",
-    "options": [
-     {
-      "t": "Darker",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "The same",
-      "ok": false,
-      "why": "Beta passes through the paper packet, and ionising radiation darkens film."
-     },
-     {
-      "t": "Lighter",
-      "ok": false,
-      "why": "Radiation makes developed film darker, not lighter. The more radiation, the darker it is."
-     }
-    ]
-   },
-   "tier2": {
-    "q": "Why?",
-    "options": [
-     {
-      "t": "Beta gets through the packet and darkens the film.",
-      "ok": true,
-      "why": "",
-      "sup": "Darker"
-     },
-     {
-      "t": "The paper packet absorbs all of the ionising radiation.",
-      "ok": false,
-      "why": "Paper stops alpha, but beta passes through it.",
-      "sup": "The same"
-     },
-     {
-      "t": "Only visible light can change photographic film.",
-      "ok": false,
-      "why": "Ionising radiation also darkens film. That is how film badges work.",
-      "sup": "The same"
-     },
-     {
-      "t": "Like sunlight on paper, radiation fades the film.",
-      "ok": false,
-      "why": "Radiation darkens developed film; it doesn't fade it.",
-      "sup": "Lighter"
-     }
-    ]
-   },
-   "feedback": "Ionising radiation darkens photographic film. The packet keeps light out, so only the radiation can darken it.",
-   "key_terms": [
-    "photographic film",
-    "detector",
-    "beta"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "kind": "Explain, in two steps",
-   "not_with": [
-    "S54-02",
-    "S54-03",
-    "S54-18",
-    "S54-30",
-    "S54-31",
-    "S54-63"
-   ]
-  },
-  {
-   "id": "S54-84",
-   "star": "S54",
-   "spec": "P7.9",
-   "type": "spot",
-   "level": 2,
-   "stem": "A student predicts what a Geiger-Müller tube will read near a source.",
-   "lines": [
-    "A source has an activity of 500 Bq.",
-    "So 500 of its nuclei decay each second.",
-    "A Geiger-Müller tube that works properly is placed right next to it.",
-    "So the tube should read 500 counts each second."
-   ],
-   "wrong": 3,
-   "fix": {
-    "q": "What should that line say?",
-    "options": [
-     {
-      "t": "It will read fewer, as only some of the radiation enters the tube.",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "It will read fewer, as the tube detects only gamma rays.",
-      "ok": false,
-      "why": "A Geiger-Müller tube detects alpha, beta and gamma. It reads fewer because the radiation goes off in all directions and only some enters it."
-     },
-     {
-      "t": "It will read fewer, as the activity drops while it is being counted.",
-      "ok": false,
-      "why": "Over a few seconds the activity hardly changes. It reads fewer because only some of the radiation enters the tube."
-     },
-     {
-      "t": "It will read fewer, as the tube takes away the background first.",
-      "ok": false,
-      "why": "The counter shows everything it detects, background included. It reads fewer because only some of the radiation enters the tube."
-     }
-    ]
-   },
-   "feedback": "Radiation goes off in every direction, and some is absorbed on the way, so a detector counts only a fraction of the decays. Count rate is not the same as activity.",
-   "key_terms": [
-    "count rate",
-    "activity",
-    "Geiger-Müller tube"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "kind": "Spot the misconception",
-   "not_with": [
-    "S54-13",
-    "S54-17",
-    "S54-23",
-    "S55-02"
-   ]
-  },
-  {
-   "id": "S54-05",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "multi",
-   "pick": "all",
-   "level": 1,
-   "stem": "Which of these are sources of background radiation? Choose all that apply.",
-   "options": [
-    {
-     "t": "Radon gas from rocks",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Cosmic rays",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Food and drink",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Medical X-rays",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Mobile phone signals from masts",
-     "ok": false,
-     "why": "Radio waves are not ionising radiation."
-    },
-    {
-     "t": "The cosmic microwave background",
-     "ok": false,
-     "why": "Microwaves aren't ionising. Cosmic rays are the space source."
-    },
-    {
-     "t": "Visible light from the Sun",
-     "ok": false,
-     "why": "Visible light is not ionising."
-    }
-   ],
-   "feedback": "Background radiation: radon from rocks, cosmic rays, food and drink, buildings and medical uses.",
-   "key_terms": [
-    "background radiation",
-    "radon",
-    "cosmic rays"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "not_with": [
-    "S54-09",
-    "S54-28"
-   ]
-  },
-  {
-   "id": "S54-06a",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "numeric",
-   "level": 1,
-   "stem": "A detector reads {R} counts per minute near a source. The background count rate is {B} counts per minute. What is the corrected count rate?",
-   "unit": {
-    "show": "counts per minute"
-   },
-   "variants": [
-    {
-     "R": 150,
-     "B": 20,
-     "answer": 130,
-     "xA": "130"
-    },
-    {
-     "R": 96,
-     "B": 24,
-     "answer": 72,
-     "xA": "72"
-    },
-    {
-     "R": 230,
-     "B": 30,
-     "answer": 200,
-     "xA": "200"
-    },
-    {
-     "R": 184,
-     "B": 17,
-     "answer": 167,
-     "xA": "167"
-    }
-   ],
-   "feedback": "Corrected count rate = reading − background, with both in counts per minute.\ncorrected count rate = {R} − {B}\ncorrected count rate = {xA} counts per minute",
-   "key_terms": [
-    "background radiation",
-    "count rate"
-   ],
-   "tests": {
-    "wrong_from": [
-     "R + B"
-    ]
-   },
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-06b",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "numeric",
-   "level": 2,
-   "stem": "A detector reads {R} counts per minute near a source. With the source removed, it records {Bn} counts in 5 minutes. What is the corrected count rate?",
-   "unit": {
-    "show": "counts per minute"
-   },
-   "variants": [
-    {
-     "R": 150,
-     "Bn": 120,
-     "answer": 126,
-     "xB": "24",
-     "xA": "126"
-    },
-    {
-     "R": 86,
-     "Bn": 100,
-     "answer": 66,
-     "xB": "20",
-     "xA": "66"
-    },
-    {
-     "R": 310,
-     "Bn": 150,
-     "answer": 280,
-     "xB": "30",
-     "xA": "280"
-    },
-    {
-     "R": 212,
-     "Bn": 110,
-     "answer": 190,
-     "xB": "22",
-     "xA": "190"
-    }
-   ],
-   "feedback": "Corrected count rate = reading − background, with both in counts per minute. First find the background rate: counts ÷ time in minutes.\nbackground = {Bn} ÷ 5\nbackground = {xB} counts per minute\ncorrected count rate = {R} − {xB}\ncorrected count rate = {xA} counts per minute",
-   "key_terms": [
-    "background radiation",
-    "count rate"
-   ],
-   "tests": {
-    "wrong_from": [
-     "R - Bn"
-    ]
-   },
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-06c",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "numeric",
-   "level": 3,
-   "stem": "A detector reads {R} counts per minute near a source. The background count rate is {Bs} counts per second. What is the corrected count rate in counts per minute?",
-   "unit": {
-    "show": "counts per minute"
-   },
-   "variants": [
-    {
-     "R": 600,
-     "Bs": "0.5",
-     "answer": 570,
-     "xB": "30",
-     "xA": "570"
-    },
-    {
-     "R": 275,
-     "Bs": "0.4",
-     "answer": 251,
-     "xB": "24",
-     "xA": "251"
-    },
-    {
-     "R": 420,
-     "Bs": "0.6",
-     "answer": 384,
-     "xB": "36",
-     "xA": "384"
-    },
-    {
-     "R": 350,
-     "Bs": "0.25",
-     "answer": 335,
-     "xB": "15",
-     "xA": "335"
-    }
-   ],
-   "feedback": "Corrected count rate = reading − background, with both in counts per minute. Counts per second × 60 gives counts per minute.\nbackground = {Bs} × 60\nbackground = {xB} counts per minute\ncorrected count rate = {R} − {xB}\ncorrected count rate = {xA} counts per minute",
-   "key_terms": [
-    "background radiation",
-    "count rate"
-   ],
-   "tests": {
-    "wrong_from": [
-     "R - Bs"
-    ]
-   },
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-07",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "mcq",
-   "level": 2,
-   "stem": "Why does a worker in a deep underground mine receive more background radiation than most people?",
-   "options": [
-    {
-     "t": "Radon gas from the rocks builds up in the air.",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Cosmic rays get stronger the deeper you go.",
-     "ok": false,
-     "why": "The rock above blocks most cosmic rays. The extra dose is from radon gas seeping out of the rocks."
-    },
-    {
-     "t": "The digging machines give out ionising radiation.",
-     "ok": false,
-     "why": "The machines aren't radioactive. Radon gas from the rocks collects in the mine."
-    },
-    {
-     "t": "Heat from the deep rock is a kind of ionising radiation.",
-     "ok": false,
-     "why": "Heat (infrared) isn't ionising. The extra dose is from radon gas seeping out of the rocks."
-    }
-   ],
-   "feedback": "Rocks contain uranium, and its decay produces radon gas. Underground the radon collects in the air, so miners breathe in more of it. The rock above actually blocks most cosmic rays.",
-   "key_terms": [
-    "radon",
-    "background radiation"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-08",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "twotier",
-   "level": 2,
-   "stem": "A student uses a counter with an automatic timer to measure background in the lab on two days: 22 and 27 counts per minute.",
-   "tier1": {
-    "q": "Do these readings show that the detector is faulty?",
-    "options": [
-     {
-      "t": "No",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "Yes",
-      "ok": false,
-      "why": "Background varies, so a small difference is expected."
-     }
-    ]
-   },
-   "tier2": {
-    "q": "Why?",
-    "options": [
-     {
-      "t": "Background varies because decay is random.",
-      "ok": true,
-      "why": "",
-      "sup": "No"
-     },
-     {
-      "t": "The difference is due to the student's reaction time.",
-      "ok": false,
-      "why": "The timer starts and stops automatically; the variation is from random decay.",
-      "sup": "No"
-     },
-     {
-      "t": "Background should be exactly the same every time.",
-      "ok": false,
-      "why": "Decay is random, so background varies.",
-      "sup": "Yes"
-     },
-     {
-      "t": "A difference of 5 counts means the tube is broken.",
-      "ok": false,
-      "why": "Small differences are normal: background is random.",
-      "sup": "Yes"
-     }
-    ]
-   },
-   "feedback": "Background radiation is random, so repeated readings differ. Take an average over a longer time.",
-   "key_terms": [
-    "background radiation",
-    "random"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-09",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "typed",
-   "level": 1,
-   "stem": "Name the radioactive gas from rocks that is a major source of background radiation.",
-   "answer_hint": "One word",
-   "accept": [
-    "radon",
-    "radon gas",
-    "radon 222",
-    "rn"
-   ],
-   "reject": [
-    "radium",
-    "uranium",
-    "helium"
-   ],
-   "tests": {
-    "right": [
-     "Radon",
-     "radon gas",
-     "raydon",
-     "radn"
-    ],
-    "wrong": [
-     "radium",
-     "uranium",
-     "helium",
-     "carbon dioxide"
-    ]
-   },
-   "feedback": "Radon gas seeps out of rocks such as granite.",
-   "key_terms": [
-    "radon",
-    "background radiation"
-   ],
-   "reject_why": {
-    "radium": "Radium is in rocks, but the gas it produces is radon.",
-    "uranium": "Uranium is in rocks, but the gas that escapes is radon."
-   },
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "not_with": [
-    "S56-34",
-    "S56-40"
-   ]
-  },
-  {
-   "id": "S54-10",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "spot",
-   "level": 1,
-   "stem": "Spot the error. A student corrects a reading for background.",
-   "lines": [
-    "Count rate with source = 85 counts per minute",
-    "Background = 15 counts per minute",
-    "Corrected count rate = 15 − 85",
-    "= −70 counts per minute"
-   ],
-   "wrong": 2,
-   "fix": {
-    "q": "What should that line say?",
-    "options": [
-     {
-      "t": "Corrected count rate = 85 − 15",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "Corrected count rate = 85 + 15",
-      "ok": false,
-      "why": "Background is removed, so subtract it."
-     },
-     {
-      "t": "Corrected count rate = 85 ÷ 15",
-      "ok": false,
-      "why": "Subtract the background; don't divide."
-     },
-     {
-      "t": "Corrected count rate = 15 ÷ 85",
-      "ok": false,
-      "why": "Subtract the background from the reading."
-     }
-    ]
-   },
-   "feedback": "Corrected = reading − background. A negative count rate is a sign something has gone wrong.",
-   "key_terms": [
-    "background radiation"
-   ],
-   "carried": [
-    3
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-11",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "mcq",
-   "level": 2,
-   "stem": "Where does most of the background radiation that people receive come from?",
-   "options": [
-    {
-     "t": "Natural sources, mainly radon gas",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Natural sources, mainly cosmic rays",
-     "ok": false,
-     "why": "Cosmic rays are natural, but radon gas from rocks gives a bigger share."
-    },
-    {
-     "t": "Natural sources, mainly food and drink",
-     "ok": false,
-     "why": "Food and drink add a little. Radon gas from rocks gives a bigger share."
-    },
-    {
-     "t": "Man-made sources, mainly nuclear power",
-     "ok": false,
-     "why": "Nuclear power adds only a tiny amount. Most background is natural."
-    }
-   ],
-   "feedback": "Most background radiation is natural, mainly radon gas from rocks.",
-   "key_terms": [
-    "background radiation",
-    "radon"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "not_with": [
-    "S54-27"
-   ]
-  },
-  {
-   "id": "S54-12",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "mcq",
-   "level": 2,
-   "stem": "Why should background be measured over several minutes rather than for 10 seconds?",
-   "options": [
-    {
-     "t": "Decay is random, so a longer count gives a better average.",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "The detector needs several minutes to warm up before counting.",
-     "ok": false,
-     "why": "A longer count averages out random variation."
-    },
-    {
-     "t": "Radon gathers round the detector over a few minutes.",
-     "ok": false,
-     "why": "Radon does not collect round the detector. Counting for longer averages out random variation."
-    },
-    {
-     "t": "A longer count raises the background, so it is easier to measure.",
-     "ok": false,
-     "why": "Background stays the same on average. Counting for longer averages out the random variation."
-    }
-   ],
-   "feedback": "Because decay is random, counting for longer smooths out the variation.",
-   "key_terms": [
-    "random",
-    "background radiation"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-14",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "mcq",
-   "level": 1,
-   "stem": "What is background radiation?",
-   "options": [
-    {
-     "t": "Ionising radiation that is around us all the time",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Ionising radiation from the source being tested",
-     "ok": false,
-     "why": "That's the reading you correct; background is everything else."
-    },
-    {
-     "t": "Ionising radiation given off only by man-made sources",
-     "ok": false,
-     "why": "Most background is natural: radon from rocks, cosmic rays, food."
-    },
-    {
-     "t": "Ionising radiation that reaches us from space",
-     "ok": false,
-     "why": "Cosmic rays are only one part. Background also comes from rocks, food and medical uses."
-    }
-   ],
-   "feedback": "Background radiation is ionising radiation that is around us all the time, from sources in the environment such as rocks, radon gas and cosmic rays, and from man-made sources.",
-   "key_terms": [
-    "background radiation"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-16",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "numeric",
-   "level": 2,
-   "stem": "A detector records {n} counts in {m} minutes with no source present. What is the background count rate?",
-   "unit": {
-    "show": "counts per minute"
-   },
-   "variants": [
-    {
-     "n": 100,
-     "m": 5,
-     "answer": 20,
-     "xA": "20"
-    },
-    {
-     "n": 180,
-     "m": 10,
-     "answer": 18,
-     "xA": "18"
-    },
-    {
-     "n": 66,
-     "m": 3,
-     "answer": 22,
-     "xA": "22"
-    },
-    {
-     "n": 250,
-     "m": 10,
-     "answer": 25,
-     "xA": "25"
-    },
-    {
-     "n": 84,
-     "m": 4,
-     "answer": 21,
-     "xA": "21"
-    },
-    {
-     "n": 135,
-     "m": 5,
-     "answer": 27,
-     "xA": "27"
-    }
-   ],
-   "feedback": "Count rate = counts ÷ time.\ncount rate = {n} ÷ {m}\ncount rate = {xA} counts per minute",
-   "key_terms": [
-    "background radiation",
-    "count rate"
-   ],
-   "tests": {
-    "wrong_from": [
-     "n*m"
-    ]
-   },
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-19",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "mcq",
-   "level": 2,
-   "stem": "Which of these is a man-made source of background radiation?",
-   "options": [
-    {
-     "t": "Medical X-rays",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Radon gas",
-     "ok": false,
-     "why": "Radon comes naturally from rocks."
-    },
-    {
-     "t": "Cosmic rays",
-     "ok": false,
-     "why": "Cosmic rays come naturally from space."
-    },
-    {
-     "t": "Carbon-14 in food",
-     "ok": false,
-     "why": "Carbon-14 is made naturally in the atmosphere."
-    }
-   ],
-   "feedback": "Most background is natural. Man-made sources include medical uses, nuclear waste and fallout.",
-   "key_terms": [
-    "background radiation"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-20",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "mcq",
-   "level": 2,
-   "stem": "Background radiation is higher in some areas built on granite. Why?",
-   "options": [
-    {
-     "t": "Granite gives off more radon gas.",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Granite contains more carbon-14.",
-     "ok": false,
-     "why": "Carbon-14 is not what makes granite areas higher. Granite contains uranium, and its decay produces radon gas."
-    },
-    {
-     "t": "Granite blocks cosmic rays less well.",
-     "ok": false,
-     "why": "Rock under your feet doesn't shield you from cosmic rays coming from above. Granite gives off radon."
-    },
-    {
-     "t": "Granite stores up the Sun's radiation.",
-     "ok": false,
-     "why": "Rock doesn't store radiation from the Sun. Granite contains uranium, and its decay produces radon gas."
-    }
-   ],
-   "feedback": "Granite contains uranium, and its decay produces radon gas. Radon is the biggest natural source.",
-   "key_terms": [
-    "radon",
-    "background radiation"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-21",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "numeric",
-   "level": 3,
-   "stem": "Near a source, a detector records {N} counts in {t} minutes. The background count rate is {B} counts per minute. What is the corrected count rate?",
-   "unit": {
-    "show": "counts per minute"
-   },
-   "variants": [
-    {
-     "N": 1500,
-     "t": 5,
-     "B": 20,
-     "answer": 280,
-     "xR": "300",
-     "xA": "280"
-    },
-    {
-     "N": 960,
-     "t": 4,
-     "B": 15,
-     "answer": 225,
-     "xR": "240",
-     "xA": "225"
-    },
-    {
-     "N": 2400,
-     "t": 10,
-     "B": 25,
-     "answer": 215,
-     "xR": "240",
-     "xA": "215"
-    },
-    {
-     "N": 630,
-     "t": 3,
-     "B": 30,
-     "answer": 180,
-     "xR": "210",
-     "xA": "180"
-    }
-   ],
-   "feedback": "First find the count rate: counts ÷ time. Then take away background.\ncount rate = {N} ÷ {t}\ncount rate = {xR} counts per minute\ncorrected count rate = {xR} − {B}\ncorrected count rate = {xA} counts per minute",
-   "key_terms": [
-    "count rate",
-    "background radiation"
-   ],
-   "tests": {
-    "wrong_from": [
-     "N/t",
-     "(N-B)/t"
-    ]
-   },
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-24",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "mcq",
-   "level": 2,
-   "stem": "An airline pilot spends many hours a year flying high above the ground. Which source of background radiation gives them a bigger dose than most people?",
-   "options": [
-    {
-     "t": "Cosmic rays",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Radon gas",
-     "ok": false,
-     "why": "Radon comes from rocks and builds up in buildings on the ground. High up, cosmic rays are stronger."
-    },
-    {
-     "t": "Medical X-rays",
-     "ok": false,
-     "why": "X-rays depend on medical treatment, not on the job."
-    },
-    {
-     "t": "Nuclear waste",
-     "ok": false,
-     "why": "Waste is stored on the ground, far from aircraft. High up, cosmic rays are stronger."
-    }
-   ],
-   "feedback": "Cosmic rays come from space. Less air is above you high up to absorb them, so pilots and aircrew get a bigger dose.",
-   "key_terms": [
-    "cosmic rays",
-    "background radiation"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-25",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "columns",
-   "level": 1,
-   "stem": "Where does each source of background radiation come from? Choose one answer in each column.",
-   "columns": [
-    {
-     "q": "Radon",
-     "options": [
-      {
-       "t": "Rocks and soil",
-       "ok": true,
-       "why": ""
-      },
-      {
-       "t": "Space",
-       "ok": false,
-       "why": "Radon gas seeps out of rocks."
-      },
-      {
-       "t": "Hospitals",
-       "ok": false,
-       "why": "Radon is natural, from rocks."
-      }
-     ]
-    },
-    {
-     "q": "Cosmic rays",
-     "options": [
-      {
-       "t": "Space",
-       "ok": true,
-       "why": ""
-      },
-      {
-       "t": "Rocks and soil",
-       "ok": false,
-       "why": "Cosmic rays come from space."
-      },
-      {
-       "t": "Hospitals",
-       "ok": false,
-       "why": "Cosmic rays come from space."
-      }
-     ]
-    },
-    {
-     "q": "Medical X-rays",
-     "options": [
-      {
-       "t": "Hospitals",
-       "ok": true,
-       "why": ""
-      },
-      {
-       "t": "Rocks and soil",
-       "ok": false,
-       "why": "X-rays are made by machines in hospitals."
-      },
-      {
-       "t": "Space",
-       "ok": false,
-       "why": "Medical X-rays are man-made."
-      }
-     ]
-    }
-   ],
-   "feedback": "Radon: rocks and soil. Cosmic rays: space. Medical X-rays: hospitals (man-made).",
-   "key_terms": [
-    "background radiation"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "not_with": [
-    "S54-09",
-    "S54-28"
-   ]
-  },
-  {
-   "id": "S54-26",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "twotier",
-   "level": 2,
-   "stem": "Two students measure background radiation, one in Aberdeen and one in London.",
-   "tier1": {
-    "q": "Is the average background count rate likely to be the same in both places?",
-    "options": [
-     {
-      "t": "No",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "Yes",
-      "ok": false,
-      "why": "It depends on the local rocks and height above sea level."
-     }
-    ]
-   },
-   "tier2": {
-    "q": "Why?",
-    "options": [
-     {
-      "t": "Each area's rocks give off different amounts of radon.",
-      "ok": true,
-      "why": "",
-      "sup": "No"
-     },
-     {
-      "t": "London gets more cosmic rays than Scotland.",
-      "ok": false,
-      "why": "Cosmic rays are much the same in both. The difference is the rocks: Aberdeen is built on granite, which gives off radon.",
-      "sup": "No"
-     },
-     {
-      "t": "Cosmic rays reach every place equally.",
-      "ok": false,
-      "why": "Cosmic rays are only part of it. Rocks (radon) vary a lot.",
-      "sup": "Yes"
-     },
-     {
-      "t": "Background is spread evenly through the air everywhere.",
-      "ok": false,
-      "why": "Most comes from rocks, radon, food and buildings, and these differ from place to place.",
-      "sup": "Yes"
-     }
-    ]
-   },
-   "feedback": "Background varies from place to place: it is higher where rocks such as granite (as in Aberdeen) give off radon, and higher up.",
-   "key_terms": [
-    "background radiation",
-    "radon"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-27",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "spot",
-   "level": 1,
-   "stem": "Spot the error. A student writes about background radiation.",
-   "lines": [
-    "Background radiation comes from natural and man-made sources.",
-    "Most of it comes from nuclear power stations.",
-    "It is present everywhere, all the time."
-   ],
-   "wrong": 1,
-   "fix": {
-    "q": "What should that line say?",
-    "options": [
-     {
-      "t": "The largest part comes from radon gas.",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "The largest part comes from medical X-rays.",
-      "ok": false,
-      "why": "Medical X-rays are the largest man-made part, but radon gas from rocks gives us more."
-     },
-     {
-      "t": "The largest part comes from cosmic rays.",
-      "ok": false,
-      "why": "Cosmic rays are only part of it. The largest part is radon gas from rocks."
-     },
-     {
-      "t": "The largest part comes from weapons tests.",
-      "ok": false,
-      "why": "Fallout from old weapons tests adds only a tiny amount. The largest part is radon gas from rocks."
-     }
-    ]
-   },
-   "feedback": "Most background radiation is natural, and the largest part is radon gas from rocks. Nuclear power adds very little.",
-   "key_terms": [
-    "background radiation"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-28",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "typed",
-   "level": 1,
-   "stem": "Name **one** natural source of background radiation.",
-   "answer_hint": "One or two words",
-   "accept": [
-    "radon",
-    "radon gas",
-    "cosmic rays",
-    "cosmic radiation",
-    "rocks",
-    "rock",
-    "soil",
-    "food",
-    "food and drink",
-    "the ground",
-    "granite",
-    "building materials",
-    "buildings",
-    "our bodies",
-    "rocks and soil",
-    "drink",
-    "water",
-    "carbon 14",
-    "potassium 40",
-    "radioactive rocks",
-    "radioactive rock",
-    "granite rocks",
-    "granite rock",
-    "radon from rocks",
-    "radon from the ground",
-    "radon from soil",
-    "radon gas from rocks",
-    "radon gas from the ground",
-    "radon gas from soil",
-    "uranium",
-    "uranium in rocks",
-    "earth",
-    "the earth",
-    "space",
-    "outer space",
-    "sun",
-    "the sun",
-    "stars",
-    "thorium",
-    "radium",
-    "potassium",
-    "uranium 238",
-    "thorium 232",
-    "banana",
-    "bananas",
-    "human body",
-    "the human body",
-    "radioactive minerals",
-    "cosmic particles"
-   ],
-   "reject": [
-    "mobile phones",
-    "wifi",
-    "microwaves",
-    "medical x rays",
-    "x rays",
-    "nuclear power",
-    "nuclear power stations",
-    "nuclear waste",
-    "nuclear weapons",
-    "radio waves"
-   ],
-   "tests": {
-    "right": [
-     "radon",
-     "Cosmic rays",
-     "rocks",
-     "food and drink",
-     "radioactive rocks",
-     "granite rocks",
-     "radon from rocks",
-     "radon gas from rocks",
-     "radon gas from the ground",
-     "uranium",
-     "the Earth",
-     "space",
-     "outer space",
-     "Sun",
-     "the Sun",
-     "stars"
-    ],
-    "wrong": [
-     "mobile phones",
-     "wifi",
-     "X-rays",
-     "nuclear power",
-     "nuclear waste"
-    ]
-   },
-   "feedback": "Natural background comes from the Earth and from space: radon gas from rocks, cosmic rays from space (including the Sun), food and drink, and buildings.",
-   "key_terms": [
-    "background radiation"
-   ],
-   "reject_why": {
-    "x rays": "Medical X-rays are man-made.",
-    "medical x rays": "Medical X-rays are man-made.",
-    "nuclear power": "Nuclear power is man-made.",
-    "nuclear power stations": "Nuclear power is man-made.",
-    "nuclear waste": "Nuclear waste is man-made.",
-    "nuclear weapons": "Fallout from weapons tests is man-made.",
-    "mobile phones": "Mobile phones don't give out ionising radiation.",
-    "wifi": "Wi-Fi doesn't give out ionising radiation.",
-    "microwaves": "Microwaves aren't ionising.",
-    "radio waves": "Radio waves aren't ionising."
-   },
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "not_with": [
-    "S56-34",
-    "S56-40"
-   ]
-  },
-  {
-   "id": "S54-29",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "mcq",
-   "level": 3,
-   "stem": "Background is 25 counts per minute. A detector is placed near a source and reads 27 counts per minute. What can you conclude?",
-   "options": [
-    {
-     "t": "The detector picks up little from the source.",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "The source itself gives 27 counts per minute.",
-     "ok": false,
-     "why": "Take off background: only about 2 counts per minute are from the source."
-    },
-    {
-     "t": "The source is much more active than background.",
-     "ok": false,
-     "why": "The reading is almost all background."
-    },
-    {
-     "t": "The detector must not be working properly.",
-     "ok": false,
-     "why": "A reading near background is normal when little radiation reaches the tube."
-    }
-   ],
-   "feedback": "Corrected count rate = 27 − 25\n= 2 counts per minute\nSuch a small difference could be just random variation, so little or none of the source's radiation reaches the detector.",
-   "key_terms": [
-    "background radiation",
-    "count rate"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S54-61",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "spot",
-   "level": 1,
-   "use": [
-    "check",
-    "fix",
-    "practice"
-   ],
-   "stem": "Spot the error. A student lists sources of background radiation.",
-   "lines": [
-    "Radon gas from rocks",
-    "Cosmic rays from space",
-    "Radio waves from mobile phones",
-    "Food and drink"
-   ],
-   "wrong": 2,
-   "fix": {
-    "q": "What should that line say?",
-    "options": [
-     {
-      "t": "X-rays from hospitals",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "Microwaves from space",
-      "ok": false,
-      "why": "The microwave background is not ionising. The ionising radiation from space is cosmic rays."
-     },
-     {
-      "t": "Visible light from the Sun",
-      "ok": false,
-      "why": "Visible light is not ionising."
-     },
-     {
-      "t": "Infrared from radiators",
-      "ok": false,
-      "why": "Infrared is not ionising."
-     }
-    ]
-   },
-   "feedback": "Background radiation is ionising radiation. Mobile phone radio waves are not ionising, so they are not part of it. Medical X-rays from hospitals are a man-made part of background.",
-   "key_terms": [
-    "background radiation",
-    "ionising"
-   ],
-   "source": "original",
-   "not_with": [
-    "S54-05",
-    "S54-09",
-    "S54-25",
-    "S54-28"
-   ]
-  },
-  {
-   "id": "S54-62",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "spot",
-   "level": 2,
-   "use": [
-    "check",
-    "fix",
-    "practice"
-   ],
-   "stem": "Spot the error. A student corrects a reading for background. The background count is 54 counts in 3 minutes.",
-   "lines": [
-    "Background count rate = 54 ÷ 3",
-    "= 18 counts per minute",
-    "Reading with the source = 150 counts per minute",
-    "Corrected count rate = 150 + 18",
-    "= 168 counts per minute"
-   ],
-   "wrong": 3,
-   "fix": {
-    "q": "What should that line say?",
-    "options": [
-     {
-      "t": "Corrected count rate = 150 − 18",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "Corrected count rate = 150 − 54",
-      "ok": false,
-      "why": "54 is the count in 3 minutes. Take off the background count rate, 18 counts per minute."
-     },
-     {
-      "t": "Corrected count rate = (150 − 18) ÷ 3",
-      "ok": false,
-      "why": "150 and 18 are both already per minute, so don't divide by the 3 minutes again."
-     },
-     {
-      "t": "Corrected count rate = 150 ÷ 18",
-      "ok": false,
-      "why": "The background adds counts to the reading, so take it away. Dividing gives a ratio, not a count rate."
-     }
-    ]
-   },
-   "feedback": "The reading includes the background, so take it away: 150 − 18 = 132 counts per minute.",
-   "key_terms": [
-    "background",
-    "count rate"
-   ],
-   "carried": [
-    4
-   ],
-   "source": "original",
-   "not_with": [
-    "S54-06",
-    "S54-10"
-   ]
-  },
-  {
-   "id": "S54-64",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "spot",
-   "level": 2,
-   "use": [
-    "check",
-    "fix",
-    "practice"
-   ],
-   "stem": "Spot the error. A student measures the background count rate in counts per minute.",
-   "lines": [
-    "Count in 5 minutes = 95",
-    "Background count rate = 95 × 5",
-    "= 475 counts per minute"
-   ],
-   "wrong": 1,
-   "fix": {
-    "q": "What should that line say?",
-    "options": [
-     {
-      "t": "Background count rate = 95 ÷ 5",
-      "ok": true,
-      "why": ""
-     },
-     {
-      "t": "Background count rate = 95 ÷ 300",
-      "ok": false,
-      "why": "Dividing by 300 seconds gives counts per second. For counts per minute, divide by 5 minutes."
-     },
-     {
-      "t": "Background count rate = 95 ÷ 60",
-      "ok": false,
-      "why": "The count took 5 minutes, not 60 seconds. Divide by the 5 minutes."
-     },
-     {
-      "t": "Background count rate = 5 ÷ 95",
-      "ok": false,
-      "why": "That is upside down. Count rate = count ÷ time: 95 ÷ 5."
-     }
-    ]
-   },
-   "feedback": "Count rate = count ÷ time\n= 95 ÷ 5\n= 19 counts per minute",
-   "key_terms": [
-    "background",
-    "count rate"
-   ],
-   "carried": [
-    2
-   ],
-   "source": "original",
-   "not_with": [
-    "S54-16"
-   ]
-  },
-  {
-   "id": "S54-81",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "mcq",
-   "level": 1,
-   "stem": "Which definition of background radiation would score both marks?",
-   "options": [
-    {
-     "t": "Ionising radiation that is always around us, from sources such as rocks and cosmic rays",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Ionising radiation that is always around us, from sources such as phone masts and radio",
-     "ok": false,
-     "why": "Phone and radio signals are not ionising radiation. Background comes from sources such as radon from rocks, cosmic rays and food."
-    },
-    {
-     "t": "Ionising radiation that is only found near sources such as power stations and hospitals",
-     "ok": false,
-     "why": "Background is everywhere, all the time, and most of it is natural: radon from rocks, cosmic rays, food."
-    },
-    {
-     "t": "Microwave radiation that is always around us, left over from the Big Bang",
-     "ok": false,
-     "why": "That is the cosmic microwave background. It is not ionising, and mark schemes reject it as background radiation."
-    }
-   ],
-   "feedback": "Two ideas score: it is always around us, and it comes from sources in the environment, such as radon gas from rocks, cosmic rays and food.",
-   "key_terms": [
-    "background radiation",
-    "ionising",
-    "cosmic rays"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "kind": "Definition",
-   "not_with": [
-    "S54-05",
-    "S54-14",
-    "S54-24",
-    "S54-28",
-    "S54-61"
-   ]
-  },
-  {
-   "id": "S54-82",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "order",
-   "level": 2,
-   "stem": "A student finds the corrected count rate from a source with a Geiger-Müller tube. Put the steps in order.",
-   "statements": [
-    {
-     "t": "Count for 5 minutes with every source far away.",
-     "why": "This count is the background on its own."
-    },
-    {
-     "t": "Divide the 5-minute count by 5 to get the background count rate.",
-     "why": "Counts per minute, ready to compare with the reading."
-    },
-    {
-     "t": "Measure the count rate with the source near the detector.",
-     "why": "This reading is the source plus background."
-    },
-    {
-     "t": "Subtract the background count rate from the reading with the source.",
-     "why": "What is left comes from the source alone."
-    }
-   ],
-   "feedback": "Background is always there, so a reading near a source is source + background. Measure the background on its own and subtract it.",
-   "key_terms": [
-    "background",
-    "corrected count rate"
-   ],
-   "accept": [
-    [
-     0,
-     1,
-     2,
-     3
-    ],
-    [
-     0,
-     2,
-     1,
-     3
-    ],
-    [
-     2,
-     0,
-     1,
-     3
-    ]
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "kind": "Put in order",
-   "not_with": [
-    "S52-16",
-    "S54-06",
-    "S54-10",
-    "S54-15",
-    "S54-16",
-    "S54-21",
-    "S54-62",
-    "S54-64",
-    "S55-81",
-    "S55-85"
-   ]
-  },
-  {
-   "id": "S54-85",
-   "star": "S54",
-   "spec": "P7.10",
-   "type": "multi",
-   "pick": "all",
-   "level": 2,
-   "stem": "A student describes how to measure the background count rate in a lab accurately. Which statements would score marks? Choose all that apply.",
-   "options": [
-    {
-     "t": "Take all radioactive sources out of the room.",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Count for several minutes, not a few seconds.",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Repeat the count and find the mean.",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Put the detector inside a thick lead box.",
-     "ok": false,
-     "why": "That would block much of the background you are trying to measure."
-    },
-    {
-     "t": "Count for 10 seconds and multiply by 6.",
-     "ok": false,
-     "why": "A short count varies a lot, because decay is random. Count for longer."
-    },
-    {
-     "t": "Switch off mobile phones and the lights first.",
-     "ok": false,
-     "why": "Phone signals and light are not ionising radiation, so they make no difference to the count."
-    }
-   ],
-   "feedback": "Background varies because decay is random, so count for a long time, repeat and take the mean, with no sources nearby.",
-   "key_terms": [
-    "background",
-    "count rate",
-    "random"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original",
-   "kind": "Choose the statements that score",
-   "not_with": [
-    "S52-44",
-    "S54-12",
-    "S54-15",
-    "S54-82"
    ]
   },
   {

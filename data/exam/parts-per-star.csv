@@ -64,9 +64,8 @@ magnetism,S49,Induced voltage,23,20,0,0,1,1,1,0,0,19,4,1,0,4,50
 magnetism,S50,Generators,7,5,2,0,0,0,0,0,0,7,0,0,0,2,16
 magnetism,S79,Transformers,53,48,0,0,3,0,0,1,1,0,53,0,14,5,125
 radioactivity,S51,Atoms and isotopes,21,21,0,0,0,0,0,0,0,15,6,11,1,4,30
-radioactivity,S52,"Alpha, beta and gamma",37,32,0,0,3,0,0,0,2,33,4,8,1,6,67
+radioactivity,S52,"Alpha, beta, gamma and detection",52,47,0,0,3,0,0,0,2,45,7,8,1,10,91
 radioactivity,S53,Nuclear equations,21,18,0,0,0,1,0,1,1,15,6,2,10,2,40
-radioactivity,S54,Detection and background radiation,15,15,0,0,0,0,0,0,0,12,3,0,0,4,24
 radioactivity,S55,Activity and half-life,45,42,0,0,3,0,0,0,0,42,3,6,9,7,90
 radioactivity,S56,Uses and dangers,16,16,0,0,0,0,0,0,0,14,2,0,0,5,39
 radioactivity,S57,Fission,12,10,0,0,0,0,0,2,0,8,4,0,2,2,25

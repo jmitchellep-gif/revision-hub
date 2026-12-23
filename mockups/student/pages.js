@@ -212,7 +212,7 @@ window.Pages = (function () {
   var shown = null;
   function draw() {
     var sent = Galaxy.address(location.hash); if (sent) { location.replace(sent); return; }
-    var h = location.hash.slice(1).split('/'), p = h[0] || 'home', a = h[1], out, on = 'topics'; runs = [];
+    var h = location.hash.slice(1).split('/'), p = h[0] || 'home', a = LK_STAR(h[1]), out, on = 'topics'; runs = [];
     if (Stu.starting) { bar('topics'); $('#page').innerHTML = '<main class="wrap run" id="main"><section class="panel card load" aria-busy="true" aria-label="Loading"><i></i><i></i><i></i></section></main>'; return; }
     if (p === 'run') { if (!Run.now() && !Run.resume()) { location.replace('#home'); return; } if (Stu.starting) return draw(); out = Run.draw(); }
     else { if (Run.now()) Run.leave();

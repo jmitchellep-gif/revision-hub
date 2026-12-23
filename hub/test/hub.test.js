@@ -146,7 +146,7 @@ test('a teacher can try out made-up students but never saves as a real one', () 
   assert.equal(save([{ id: id(), t: Date.now(), type: 'profile', target: 5 }], B).saved.length, 1);
   F.sheet('Students').rows.pop();
 });
-test('Double Award students have 65 stars, Physics 82', () => { const c = J(g.api_class('')); assert.equal(c.students.find(s => s.name.startsWith('Ben')).total, 65); assert.equal(c.students.find(s => s.name.startsWith('Aisha')).total, 82); });
+test('Double Award students have 64 stars, Physics 81', () => { const c = J(g.api_class('')); assert.equal(c.students.find(s => s.name.startsWith('Ben')).total, 64); assert.equal(c.students.find(s => s.name.startsWith('Aisha')).total, 81); });
 test('teacher marks from ExamMarks count towards stars', () => { F.as('teacher@example.test'); assert.ok(J(g.api_student(A)).results.some(r => r.kind === 'Teacher exam')); });
 test('made-up class: builds once, and every flag turns up', () => {
   g.addTestData(); const rows = F.sheet('CosmosLog').rows.length; assert.ok(rows > 500); g.addTestData(); assert.equal(F.sheet('CosmosLog').rows.length, rows);

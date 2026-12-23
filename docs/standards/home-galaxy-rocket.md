@@ -23,7 +23,7 @@
 - [ ] No arm is ever locked
 
 **Right for each student**
-- [ ] 82 stars on 4PH1, 65 on 4SD0, with counts to match everywhere
+- [ ] 81 stars on 4PH1, 64 on 4SD0, with counts to match everywhere
 - [ ] Story off shows no game anywhere, and earned rewards are still tracked
 - [ ] Core skills brighten the galaxy core; they don't build the rocket
 - [ ] The target grade never changes a real score

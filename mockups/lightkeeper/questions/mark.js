@@ -295,12 +295,14 @@
     return h;
   }
   // Questions on this star last answered wrong at least waitDays ago (John, 22 Dec: they come back with changed numbers).
+  // A question's star is in its id, unless that star has since joined another (LK_JOINED in stars.js).
+  function starOf(id) { var s = id.slice(0, id.indexOf("-")); return ((typeof LK_JOINED !== "undefined" && LK_JOINED) || {})[s] || s; }
   function missedDue(rows, star, now, waitDays) {
     var h = history(rows), out = [];
     if (waitDays == null) waitDays = MISS_WAIT_DAYS;
     Object.keys(h).forEach(function (id) {
       var e = h[id];
-      if (id.slice(0, id.indexOf("-")) === star && !e.ok && now - e.t >= waitDays * 864e5) out.push({ id: id, v: e.v, t: e.t });
+      if (starOf(id) === star && !e.ok && now - e.t >= waitDays * 864e5) out.push({ id: id, v: e.v, t: e.t });
     });
     return out.sort(function (a, b) { return a.t - b.t; });
   }

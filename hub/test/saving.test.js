@@ -45,9 +45,9 @@ const { chromium } = require('playwright'), assert = require('assert');
   const p2 = await p.context().newPage(); p2.on('pageerror', e => errs.push(e.message)); await p2.goto(S + 'hub/demo.html?as=isla.test@example.test'); await p2.waitForTimeout(2500);
   const f2 = () => p2.frame({ name: 'cosmos-frame' }), put = (fr, star) => fr.evaluate(x => { const k = 'lk-rad-results', a = JSON.parse(localStorage.getItem(k) || '[]'); a.push({ star: x, kind: 'Star check', got: 3, of: 4, auto: true }); localStorage.setItem(k, JSON.stringify(a)); }, star);
   await f().goto(S + 'hub/home.html'); await W(800); for (const t of [p, p2]) await t.evaluate(() => { FakeGoogle.offline = true; });
-  for (let i = 0; i < 8; i++) { await Promise.all([put(f(), 'S54'), put(f2(), 'S56')]); }
+  for (let i = 0; i < 8; i++) { await Promise.all([put(f(), 'S58'), put(f2(), 'S56')]); }
   assert.equal((await saved()).waiting, 16); await p.evaluate(() => { FakeGoogle.offline = false; }); await W(20000); await p2.evaluate(() => { FakeGoogle.offline = false; }); await W(30000);
-  r = await rows(); assert.deepEqual([r.filter(x => x.star === 'S54').length, r.filter(x => x.star === 'S56').length, (await saved()).waiting], [8, 8, 0]); await p2.close(); ok('two tabs offline: all 16 results saved, none lost or doubled');
+  r = await rows(); assert.deepEqual([r.filter(x => x.star === 'S58').length, r.filter(x => x.star === 'S56').length, (await saved()).waiting], [8, 8, 0]); await p2.close(); ok('two tabs offline: all 16 results saved, none lost or doubled');
 
   // no room left in the browser
   const calls = await p.evaluate(() => { window.N = 0; const s = window.api_save; window.api_save = function () { window.N++; return s.apply(this, arguments); }; return 0; });

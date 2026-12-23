@@ -74,6 +74,7 @@ All by John, 7 to 16 Dec 2026.
 | Decision | Why |
 | --- | --- |
 | Spec points are grouped into **65 stars** (2 to 5 points each, within sub-topics); stars are the main unit for the map, checks, exam questions and sims, with per-point data kept underneath. | 147 single points is too many to show or test one by one; groups match how content is taught. |
+| 23 Dec: *Detection and background radiation* (S54) joined *Alpha, beta and gamma* (S52), so there are now **64 shared stars plus 17 Physics-only, 81 in all**. | John: combine them, because the two simulations looked the same. |
 | Master spec list comes from the **current Pearson specs** (Issue 4, Sept 2024) for physics, chemistry and biology (`data/master-spec-points.csv`, 553 statements, IDs unique across subjects such as P7.13). Physics is built first; other subjects stay switched off. | The old tracker was out of date; unique IDs let all three sciences share one system later. |
 | Each point has **official wording** and **student wording** ("Key idea" + "What this means", without giving the answer). | Students need plain wording; full answer notes would just get copied as revision notes, so those are teacher-only. |
 | **Star stages:** Nebula → Protostar → Igniting star → Main-sequence star. **Fading** is the review flag. | Exam-safe, physically real sequence. "Young star" was dropped in case students wrote it in an exam. Igniting star must look clearly different from main-sequence (small, soft, warm, no spikes). |

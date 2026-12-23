@@ -41,7 +41,7 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
     await Stu.load(7); const d = LK_QUESTIONS.radioactivity, pool = d.items.filter(i => String(i.use) !== 'sample'), fam = x => x.replace(/[abc]$/, ''), out = { bad: [], again: 0, easy: 0, runs: 0 };
     for (let k = 0; k < 60; k++) {
       const l = Diagnostic.build(7, pool, () => ({})), ids = Stu.starsOf(7);
-      if (l.length !== 45 || new Set(l.map(x => fam(x.item.id))).size !== 45) out.bad.push('length or repeat');
+      if (l.length !== 40 || new Set(l.map(x => fam(x.item.id))).size !== 40) out.bad.push('length or repeat');
       l.forEach((x, i) => { if (i && l[i - 1].item.star === x.item.star) out.bad.push('same star twice running'); if (x.item.use.indexOf('check') < 0) out.bad.push('practice question'); });
       l.forEach((x, i) => l.slice(i + 1).forEach(y => { if ((x.item.not_with || []).includes(fam(y.item.id)) || (y.item.not_with || []).includes(fam(x.item.id))) out.bad.push('giveaway ' + x.item.id + ' ' + y.item.id); }));
       ids.forEach(s => { const m = l.filter(x => x.item.star === s.id); if (new Set(m.map(x => x.item.spec)).size !== s.pts.length) out.bad.push(s.id + ' spec points'); if (m.filter(x => x.item.level > 1).length < 2) out.easy++; out.runs++;
@@ -49,7 +49,7 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
     }
     return out;
   });
-  console.log(sim); assert.deepEqual(sim.bad, []); assert.equal(sim.again, 0); ok('45 questions, five a star, every spec point, none repeated or giving another away, and none back in the reviews after one day and three');
+  console.log(sim); assert.deepEqual(sim.bad, []); assert.equal(sim.again, 0); ok('40 questions, five a star, every spec point, none repeated or giving another away, and none back in the reviews after one day and three');
 
   await start(p); await answer(p, true); await answer(p, false);
   await p.waitForTimeout(600); const at = await p.evaluate(() => { const r = Run.now(); return [r.pos, r.steps[r.pos].id]; });
@@ -66,9 +66,9 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
   await p.evaluate(() => { location.hash = '#topic/7'; }); await p.click('[data-act=diagnostic-go]'); await p.waitForSelector('.card .act'); assert.deepEqual(await state2(), [1, 1]); ok('a double-click marks one question, the last question can be redone, and a check left half way stays apart from the test'); await p.context().close();
 
   p = await open('?as=sam#topic/7', SIZES[0]); await start(p); await p.evaluate(() => { Run.now().steps[3].id = 'S51-gone'; }); await answer(p, true); await p.waitForTimeout(600); await p.click('[data-act=later]'); await p.waitForSelector('[data-act=diagnostic-go]'); await p.click('[data-act=diagnostic-go]'); await p.waitForSelector('.card .act');
-  assert.equal(await take(p, {}), 44); assert.ok(await p.evaluate(() => Stu.starsOf(7).every(s => Stu.life()[s.id].stage === 3))); ok('all right: nine main-sequence stars, even when a question has left the bank'); await p.context().close();
+  assert.equal(await take(p, {}), 39); assert.ok(await p.evaluate(() => Stu.starsOf(7).every(s => Stu.life()[s.id].stage === 3))); ok('all right: eight main-sequence stars, even when a question has left the bank'); await p.context().close();
 
-  const CASES = [['none', 'sam', { S51: 5, S52: 5, S53: 5, S54: 5, S55: 5, S56: 5, S57: 5, S58: 5, S59: 5 }], ['some', 'sam', { S52: 1, S53: 2, S55: 3, S56: 4, S59: 5 }], ['all', 'sam', { S54: 1 }], ['chloe', 'chloe', { S54: 2, S55: 1 }]];
+  const CASES = [['none', 'sam', { S51: 5, S52: 5, S53: 5, S55: 5, S56: 5, S57: 5, S58: 5, S59: 5 }], ['some', 'sam', { S52: 1, S53: 2, S55: 3, S56: 4, S59: 5 }], ['all', 'sam', { S52: 1 }], ['chloe', 'chloe', { S59: 2, S55: 1 }]];
   CASES.push(['leo', 'leo', { S52: 2, S53: 1, S55: 3 }]);
   const jobs = CASES.flatMap(c => SIZES.flatMap(z => (z === SIZES[1] ? ['on', 'off'] : ['on']).map(story => [...c, z, story])));
   const ending = async ([name, who, wrong, z, story]) => {

@@ -57,8 +57,8 @@ const STEPS=[
   story:["Relight Refraction","Your fix lit it up. One Star check today keeps it lit."],plain:["Check Refraction and refractive index","Your fix worked. One check today keeps it there."],
   why:"You fixed it on Sun 13 Dec and it lit up, then faded overnight, as fresh fixes do. A Star check today keeps it lit.",btn:"Start the check",res:"4 of 4 correct",resS:"Refraction relit",resP:"Refraction getting there again"},
  {rule:2,t:7,star:"S52",art:"img/disc/supernova-remnant.png",mins:6,kind:"Star check",
-  story:["Review Alpha, beta and gamma","This star is fading."],plain:["Review Alpha, beta and gamma","Due for review."],
-  why:"Last checked Mon 2 Nov. It was due on Fri 11 Dec, so it's starting to slip.",btn:"Start the check",res:"5 of 6 correct",resS:"Alpha, beta and gamma reviewed",resP:"Alpha, beta and gamma reviewed"},
+  story:["Review Alpha, beta, gamma and detection","This star is fading."],plain:["Review Alpha, beta, gamma and detection","Due for review."],
+  why:"Last checked Mon 2 Nov. It was due on Fri 11 Dec, so it's starting to slip.",btn:"Start the check",res:"5 of 6 correct",resS:"Alpha, beta, gamma and detection reviewed",resP:"Alpha, beta, gamma and detection reviewed"},
  {rule:3,t:2,star:"S16",art:"img/disc/storm-planet.png",mins:3,kind:"Rating check",
   story:["Check your rating: I-V graphs","3 questions."],plain:["Check your rating: I-V graphs","3 questions."],
   why:"You rated it 4 on Mon 30 Nov, but your last quiz was 36%.",btn:"Check it",res:"2 of 3 correct",resS:"Rating updated to 3",resP:"Rating updated to 3"},
@@ -103,7 +103,7 @@ const RATINGS=[{n:"I-V graphs",said:4,ev:36,k:"over",star:"S16"},{n:"Parallel ci
 const LV={1:"r",2:"r",3:"a",4:"g",5:"g"};
 const lit=S.filter(s=>s.stage>=2).length,bright=S.filter(s=>s.stage===3).length,fadingN=S.filter(s=>s.fading).length;
 const NEAR=[
- {n:"The Hitchhiker's Guide to the Galaxy",kind:"Reward book",img:"img/books/hitchhikers-guide.png",what:"1 more lit star in Radioactivity",v:8,of:9,fin:"gold"},
+ {n:"The Hitchhiker's Guide to the Galaxy",kind:"Reward book",img:"img/books/hitchhikers-guide.png",what:"1 more lit star in Radioactivity",v:7,of:8,fin:"gold"},
  {n:"White dwarf",kind:"Discovery card",img:"img/disc/white-dwarf.png",what:"1 more lit in Mains electricity",v:2,of:3,fin:"silver"},
  {n:"Pillars of Creation",kind:"Rare card · 25%",img:"img/orion-nebula.jpg",what:`${Math.max(0,49-lit)} more ${"stars"} lit`,v:lit,of:49,fin:"rare"}];
 const SIMS=LK.sims.map(s=>({n:s.n,best:s.best}));
@@ -165,7 +165,7 @@ document.body.classList.toggle("plain",!STORY);
 
 /* ---- small shared renderers ---- */
 const bar=(v,n,col)=>`<div class="bar" role="img" aria-label="${v} of ${n}"><i style="width:${n?Math.min(100,100*v/n):0}%;${col?"background:"+col:""}"></i></div>`;
-const skyline=(sz=16,cols=13)=>`<div class="hk-sky" style="grid-template-columns:repeat(${cols},1fr)" role="img" aria-label="${lit} of 65 ${W("stars")} ${W("lit")}">${S.map(s=>`<a href="#" data-hk="star" data-s="${s.id}" title="${esc(s.n)}: ${SN()[s.stage]}${s.fading?(STORY?" · fading":" · needs review"):""}" tabindex="-1">${stIcon(s.stage,sz,s.fading)}</a>`).join("")}</div>`;
+const skyline=(sz=16,cols=13)=>`<div class="hk-sky" style="grid-template-columns:repeat(${cols},1fr)" role="img" aria-label="${lit} of ${S.length} ${W("stars")} ${W("lit")}">${S.map(s=>`<a href="#" data-hk="star" data-s="${s.id}" title="${esc(s.n)}: ${SN()[s.stage]}${s.fading?(STORY?" · fading":" · needs review"):""}" tabindex="-1">${stIcon(s.stage,sz,s.fading)}</a>`).join("")}</div>`;
 const confNum=k=>`<b class="conf-${LV[k]}">${k}</b>`;
 
 

@@ -22,7 +22,7 @@
 - [ ] Saved progress survives an update to the website
 
 **Rules**
-- [ ] Stars follow the student's route: 82 or 65
+- [ ] Stars follow the student's route: 81 or 64
 - [ ] Marks and gaps come from `star-rules.js`; a missed spec point is saved with the result
 - [ ] The target grade never changes a stored score. Lowering it flags the teacher
 - [ ] Made-up demo numbers never show to a signed-in student

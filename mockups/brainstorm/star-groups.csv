@@ -50,9 +50,8 @@ S48,Magnetism,Electromagnetism,The motor effect,"P6.12, P6.13, P6.14",3
 S49,Magnetism,Electromagnetic induction,Induced voltage,P6.15,1
 S50,Magnetism,Electromagnetic induction,Generators,P6.16,1
 S51,Radioactivity,Radioactivity,Atoms and isotopes,"P7.2, P7.3",2
-S52,Radioactivity,Radioactivity,"Alpha, beta and gamma","P7.4, P7.5, P7.6",3
+S52,Radioactivity,Radioactivity,"Alpha, beta, gamma and detection","P7.4, P7.5, P7.6, P7.9, P7.10",5
 S53,Radioactivity,Radioactivity,Nuclear equations,"P7.7, P7.8",2
-S54,Radioactivity,Radioactivity,Detection and background radiation,"P7.9, P7.10",2
 S55,Radioactivity,Radioactivity,Activity and half-life,"P7.11, P7.12, P7.13",3
 S56,Radioactivity,Radioactivity,Uses and dangers,"P7.14, P7.15, P7.16",3
 S57,Radioactivity,Fission and fusion,Fission,"P7.17, P7.18, P7.19",3

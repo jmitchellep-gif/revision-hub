@@ -18,7 +18,7 @@ const MK={ok:'<svg class="l-mk" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const save=()=>{if(here==='run')hook.keep()};      // what is typed or ticked is kept with the run, in this tab only
 
 /* ---------- a lesson ---------- */
-const topicOf=s=>COSMOS_NOTES[Stu.by[s].t], has=s=>{const t=topicOf(s);return!!t&&t.ready.includes(s)}, section=s=>+s.slice(1)-topicOf(s).first;
+const topicOf=s=>COSMOS_NOTES[Stu.by[s].t], has=s=>{const t=topicOf(s);return!!t&&t.ready.includes(s)}, section=s=>topicOf(s).ready.indexOf(s);
 const steps=s=>(topicOf(s).calc[s]?['notes',...KITS[topicOf(s).calc[s]].skills.map((_,i)=>'k'+i)]:['notes','write','look']).map(id=>({k:'learn',id,star:s}));
 const begin=s=>({v:1,notes:true,view:'notes',deck:{},blurt:newBlurt(),working:newWorking()});
 const frame=()=>'<main class="wrap l-page" id="main"><section class="panel lrn" id="lrn"></section><dialog class="lrn" id="note" aria-labelledby="nt"></dialog></main>';

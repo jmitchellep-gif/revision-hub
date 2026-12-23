@@ -8,7 +8,7 @@ function galaxyRing(){const W=150,c=W/2,R=60,r=44,tot=HK.S.length,gap=.025;let a
  const arc=(a,b,R1,R2)=>{const p=(rr,t)=>`${(c+rr*Math.cos(t)).toFixed(1)} ${(c+rr*Math.sin(t)).toFixed(1)}`,lg=b-a>Math.PI?1:0;return `M${p(R1,a)}A${R1} ${R1} 0 ${lg} 1 ${p(R1,b)}L${p(R2,b)}A${R2} ${R2} 0 ${lg} 0 ${p(R2,a)}Z`};
  HK.TOPICS.forEach(t=>{const span=2*Math.PI*t.total/tot,a=a0+gap,b=a0+span-gap,f=a+(b-a)*t.lit/t.total;
   out+=`<g data-hk="topic" data-t="${t.i}" style="cursor:pointer"><title>${esc(t.short)}: ${t.fog?"not started":t.lit+" of "+t.total+" "+HK.W("lit")}</title><path d="${arc(a,b,R,r)}" fill="rgba(255,255,255,.09)"/>${t.lit?`<path d="${arc(a,f,R,r)}" style="fill:${HK.story?t.hue:"var(--info)"}"/>`:""}</g>`;a0+=span});
- return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${HK.lit} of ${HK.S.length} ${HK.W("stars")} ${HK.W("lit")}">${out}<text x="${c}" y="${c+2}" text-anchor="middle" style="fill:var(--ink);font:800 30px var(--font-head)">${HK.lit}</text><text x="${c}" y="${c+20}" text-anchor="middle" style="fill:var(--dim);font-size:12px">of 65 ${HK.W("lit")}</text></svg>`}
+ return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${HK.lit} of ${HK.S.length} ${HK.W("stars")} ${HK.W("lit")}">${out}<text x="${c}" y="${c+2}" text-anchor="middle" style="fill:var(--ink);font:800 30px var(--font-head)">${HK.lit}</text><text x="${c}" y="${c+20}" text-anchor="middle" style="fill:var(--dim);font-size:12px">of ${HK.S.length} ${HK.W("lit")}</text></svg>`}
 /* week ring */
 function weekRing(){const v=HK.weekNow(),W=110,c=W/2,r=42,C=2*Math.PI*r;return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${v} of 3 reviews this week"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/><circle cx="${c}" cy="${c}" r="${r}" fill="none" style="stroke:var(--done)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,v/3)} ${C}" transform="rotate(-90 ${c} ${c})"/><text x="${c}" y="${c+8}" text-anchor="middle" style="fill:var(--ink);font:800 24px var(--font-head)">${v}/3</text></svg>`}
 /* review next: stars coming due over the next 14 days, overdue at the left */
@@ -52,7 +52,7 @@ HK.LK_SIMS=window.LK.sims;
 let GUIDE=true;try{GUIDE=localStorage.getItem("lk-guide")!=="off"}catch(e){}if(/[?&]guide=off/.test(location.search))GUIDE=false;
 const EMB=`<svg width="30" height="30" viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="13" ry="5" fill="none" stroke="var(--info)" stroke-width="1.2" opacity=".7" transform="rotate(-20 15 15)"/><circle cx="15" cy="15" r="5" style="fill:var(--st-bright)"/><circle cx="26" cy="11" r="1.8" style="fill:var(--info)"/></svg>`;
 const SAY={1:"Your fix lit Refraction up. It faded overnight, as new fixes do. One Star check keeps it lit.",
- 2:"Alpha, beta and gamma is starting to fade. It's been six weeks, so a Star check now will bring it back for another month.",
+ 2:"Alpha, beta, gamma and detection is starting to fade. It's been six weeks, so a Star check now will bring it back for another month.",
  3:"You rated I-V graphs a 4, but your last quiz said 36%. Three questions will show which one is right.",
  4:"Gradients keep catching you out on graphs. Let's work one through together, then you try the next on your own.",
  5:"Your class has just covered three Energy ideas. Rate them while they're fresh, so I know where to start.",
@@ -94,7 +94,7 @@ const G=()=>{const st=HK.story,w=weak(1)[0],s=strong(1)[0],sims=window.LK.sims;r
 function drawIn(root){root.querySelectorAll("[data-draw]").forEach(el=>{const k=el.dataset.draw;if(k==="timeline")reviewTimeline(el);else if(k==="exam")examSpark(el);else if(k==="ratings")ratingScatter(el)})}
 /* what's missing: at most three, each with its own action */
 const NEEDS=()=>{const st=HK.story,LKH=window.LK_STUDENT&&LK_STUDENT.home;if(LKH)return LKH.needs;return [
- {ic:"warn",col:"var(--fade)",t:`${HK.fadingN} ${st?"stars fading":"key ideas overdue"}`,d:"Alpha, beta and gamma · Activity and half-life",btn:"Review",or:1,go:{kind:"Star check",t:7,star:"S52"}},
+ {ic:"warn",col:"var(--fade)",t:`${HK.fadingN} ${st?"stars fading":"key ideas overdue"}`,d:"Alpha, beta, gamma and detection · Activity and half-life",btn:"Review",or:1,go:{kind:"Star check",t:7,star:"S52"}},
  {ic:"conf",col:"var(--fade)",t:"I-V graphs rated too high",d:"You said 4, results 36%",btn:"Check it",or:2,go:{kind:"Star check",t:2,star:"S16"}},
  {ic:"skills",col:"var(--notyet)",t:"Data and graphs is your weakest skill",d:"41%, mostly gradients",btn:"Practise",or:3,go:{kind:"Core skill builder"}}]};
 const needsHTML=()=>NEEDS().map(n=>`<div class="need"><span class="ni" style="color:${n.col}">${ic(n.ic,22)}</span><span class="grow"><b>${esc(n.t)}</b><span class="cap2">${esc(n.d)}</span></span><a class="btn" href="#" data-hk="need" data-or="${n.or}"${n.go?` data-task="${esc(JSON.stringify(n.go))}"`:""}>${n.btn}</a></div>`).join("");

@@ -2,7 +2,7 @@
 
 Strand 1. Proposed Thu 17 Dec 2026; **agreed by John Mon 21 Dec and built** (ids S66 to S82, `route: "4PH1"` in `mockups/lightkeeper/stars.js`). The 65 stars in `mockups/lightkeeper/stars.js` cover the points both routes share. 48 Physics-only points (4PH1, not in Double Award 4SD0) and 8 unit points have no star, so about 490 released exam parts have nowhere to live (counts from `data/exam/parts_index.csv`, primary tag only).
 
-**Proposal:** 17 extra stars, shown only on the 4PH1 route, each placed on its own topic arm in spec order (for example Momentum sits just after F = ma on Forces). A 4SD0 student's arm simply has fewer stars. 4PH1 total: 82 stars.
+**Proposal:** 17 extra stars, shown only on the 4PH1 route, each placed on its own topic arm in spec order (for example Momentum sits just after F = ma on Forces). A 4SD0 student's arm simply has fewer stars. 4PH1 total: 82 stars (81 since 23 Dec, when S54 joined S52).
 
 | Arm | Star | Spec points | Exam parts |
 | --- | --- | --- | --- |
