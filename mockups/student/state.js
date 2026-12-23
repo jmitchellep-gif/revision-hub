@@ -86,7 +86,7 @@ window.Stu = (function () {
     if (kind === 'review') return { kind: kind, star: s, title: 'Review ' + n, why: why === 'missed' || !c ? said : (story ? 'This star is fading. ' : 'Due for review. ') + 'You last passed it ' + when(c.t), len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or review ' + n };
     if (kind === 'learn') return { kind: kind, star: s, title: 'Learn ' + n, why: said || (lv ? 'You rated this ' + lv : ''), len: mins(2 * by[s].pts.length + 1), btn: 'Start learning', run: { type: 'learn', star: s }, or: 'Or learn ' + n };
     if (kind === 'exam') return { kind: kind, star: s, title: 'Exam questions on ' + n, why: (story ? CosmosStars.STAGES : CosmosStars.PLAIN)[L.stage] + ' in ' + T, len: '', btn: 'Open the questions', href: examUrl(s), or: 'Or try exam questions on ' + n };
-    var y = kind === 'confirm' && lv ? 'You rated this ' + lv + (L.tries && latest(s).pct != null ? '. Your latest result is ' + latest(s).pct + '%' : ', with no results yet')
+    var y = kind === 'confirm' && lv ? 'You rated this ' + lv + (L.tries && latest(s).state === 'judged' ? '. Your latest result is ' + latest(s).pct + '%' : L.tries && latest(s).answers ? '. ' + latest(s).answers + (latest(s).answers === 1 ? ' answer' : ' answers') + ' so far' : ', with no results yet')
       : c ? said : 'Next in ' + T;
     return { kind: 'check', star: s, title: 'Check ' + n, why: y, len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or check ' + n };
   }
@@ -100,7 +100,7 @@ window.Stu = (function () {
     if (!Object.keys(mine.ratings).length) out.push({ kind: 'rate', title: 'Rate your confidence in Forces', why: starsOf(1).length + ' ' + W.star(2) + ' · ' + mins(2), len: '', btn: 'Start rating', go: '#rate/1', or: 'Or rate Forces' });
     var test = mine.test || base.test, days = test ? CosmosStars.dayOf(test.t) - CosmosStars.dayOf(Date.now()) : 99;
     if (days >= 0 && days <= 2) {
-      var low = starsOf(test.topic).filter(function (s) { return !L[s.id].full && latest(s.id).pct != null; }).sort(function (a, b) { return latest(a.id).pct - latest(b.id).pct; });
+      var low = starsOf(test.topic).filter(function (s) { return !L[s.id].full && latest(s.id).state === 'judged'; }).sort(function (a, b) { return latest(a.id).pct - latest(b.id).pct; });
       low.slice(0, 2).forEach(function (s, i) { var x = task('check', s.id, 'low'); x.why = (i ? 'Low' : 'Your lowest result') + ' in ' + TOPICS[test.topic] + ': ' + latest(s.id).pct + '%'; x.label = TOPICS[test.topic] + ' test ' + ['today', 'tomorrow', 'on ' + date(test.t)][days]; out.push(x); });
       if (low[2]) { var e = task('exam', low[0].id); e.or = 'Or try exam questions on ' + TOPICS[test.topic]; out.push(e); }
     }
