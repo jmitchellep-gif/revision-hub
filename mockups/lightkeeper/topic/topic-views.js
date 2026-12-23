@@ -390,7 +390,7 @@ function renderPart(s, pid){
 var PART_KEY = "", RENDERS = 0;
 // a formula on its own line shrinks to fit a narrow column rather than break (never below 14px; then it may scroll)
 function fitEqs(){ document.querySelectorAll(".eq.weq").forEach(function(e){ e.style.fontSize = ""; e.classList.remove("split"); var room = e.parentElement.clientWidth, w = e.scrollWidth;
-  if (w > room + 1){ var f = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = Math.max(15, Math.floor(f * room / w * 9.9) / 10) + "px"; }
+  if (w > room + 1){ var f = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = Math.max(14.5, Math.floor(f * room / w * 9.9) / 10) + "px"; }
   // too long for the column even then (long word formulas in a narrow column): full size, wrapping between words
   if (e.scrollWidth > room + 1){ e.style.fontSize = ""; e.classList.add("split"); } }); }
 // pinned bars sit just under the page heading, whose height changes when it wraps on a phone
