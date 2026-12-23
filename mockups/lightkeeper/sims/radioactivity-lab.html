@@ -1514,6 +1514,9 @@ function infoCardsHTML(titles, n, pic, body, tr){
   const keys = `<div class="ik" role="group" aria-label="Info cards">${titles.map((t, i) => `<button class="ikb" data-act="card:${i + 1}" title="${t}" aria-pressed="${i + 1 === n}">${i + 1}</button>`).join('')}</div>`;
   return `${keys}<h3>${titles[n - 1]}</h3>${pic||''}${body}${tr ? `<div class="try"><b>Try:</b> ${tr}</div>` : ''}`; }
 function cardAct(s, a){ if(!a.startsWith('card:')) return false; s.card = +a.slice(5); s.focusOn = app.mode === 'explore'; s.autoCard = null; blip(760,.05,.04); renderInfo(); renderOv(); return true; }
+/* Cosmos: a simulation made from another one shows only some of its cards. CMAP = the card numbers it keeps, in order; CALT = which one to show instead of a card it left out */
+const cardRaw = (s, n) => s.CMAP ? s.CMAP[n - 1] : n;
+const cardPos = (s, c) => s.CMAP ? Math.max(1, s.CMAP.indexOf(s.CMAP.includes(c) ? c : (s.CALT || {})[c]) + 1) : c;
 /* a run event (Start, a decay, a fission...) can bring up a card, unless the student picked one */
 function autoCard(s, n){ if(app.mode !== 'explore' || s.card) return; s.autoCard = n; }
 /* the picked card lights up its part of the screen: everything else dims */
@@ -1851,7 +1854,9 @@ const LASTSET = {};
 let MKLV = '';
 /* v30: question codes as in the v29 question review: lab letter, S (Standard) or E (Easier), then the template number */
 const QLET = {atom:'A', equation:'D', decay:'H', geiger:'P', uses:'U', chain:'C', fusion:'F'};
-const qcode = ti => (QLET[app.sim && app.sim.id] || '?') + (MKLV ? 'E' : 'S') + (ti + 1);
+/* Cosmos: a template filed under a star keeps the code it was given in John's lab (see radioactivity/nine.js) */
+let QCODES = null;
+const qcode = ti => QCODES && QCODES[ti] || (QLET[app.sim && app.sim.id] || '?') + (MKLV ? 'E' : 'S') + (ti + 1);
 /* v30 (items 461, 464, 466, 467, 470, 477, 483, 484, John approved): question types taken out */
 const QOFF = new Set(['HE29', 'HS12', 'HE9', 'PE23', 'PS8', 'CE22', 'PS23', 'AS3', 'AS19', 'AE3', 'AE16', 'DS31', 'DS32', 'DE11', 'DE18']);
 /* v30 (item 479): near-copies; a round takes at most one from each set */
@@ -1860,7 +1865,7 @@ const QSET = [['AS2','AS12','AS27'], ['AS5','AS24'], ['AE2','AE10','AE21'], ['AE
 /* v30 (item 485): levels changed (1 easier, 2 medium, 3 harder) */
 const QLV = {CS34:1, US32:1, DS16:2};
 const qgroup = c => { const g = QSET.find(x => x.includes(c)); return g ? g[0] : c; };
-function makeSet(templates, n=10, minSim=4){ const all = [], key = ((app.sim && app.sim.id) || '?') + MKLV, last = LASTSET[key] || new Set(), LV = templates.lv || '';
+function makeSet(templates, n=10, minSim=4){ QCODES = templates.codes || null; const all = [], key = ((app.sim && app.sim.id) || '?') + MKLV, last = LASTSET[key] || new Set(), LV = templates.lv || '';
   for(const [ti, t] of shuffle(templates.map((t,i) => [i, t]).filter(x => x && typeof x[1] === 'function' && !QOFF.has(qcode(x[0]))))){ try{ let q = t(); if(!Array.isArray(q)) q = q ? [q] : null; if(q) q.forEach(x => { if(x && x.a && x.a.type === 'mc' && !x.a.sh) shuffleOpts(x.a), x.a.sh = true; }); if(q){ q.ti = ti; q.lv = QLV[qcode(ti)] || +LV[ti] || 2; q.forEach(x => { x.lv = q.lv; x.code = qcode(ti); if(x.q) x.q = String(x.q).replace(/^[a-z](?=[a-z]+-\d)/, l => l.toUpperCase()); }); all.push(q); } }catch(e){ console.error(e); } }
   all.sort((x, y) => (last.has(x.ti) ? 1 : 0) - (last.has(y.ti) ? 1 : 0));
   { const seen = new Set(); for(let k = 0; k < all.length; k++){ const g = qgroup(qcode(all[k].ti)); if(seen.has(g)){ all.splice(k, 1); k--; } else seen.add(g); } }
@@ -1893,7 +1898,7 @@ function renderCheck(){
     renderCard(c, null);
     /* v13 (item 142): right first time, right on another try, not yet, and a message by first-time score */
     const f1 = c.score, f2 = (c.res2 || []).filter(Boolean).length, f0 = Math.max(0, n - f1 - f2), hn = (c.hinted||[]).filter((h,k) => h && c.res && c.res[k]).length;
-    const band = f1 <= 4 ? 'This topic needs some more review. Go back over it, in Learn or with your notes and lessons.' : f1 <= 7 ? 'You have a good understanding of this. It’s worth coming back to make it really secure.' : 'Congratulations, you have an excellent understanding of this topic.';
+    const band = f1 <= 4 ? 'This topic needs some more review. Go back over it, in Learn or with your notes and lessons.' : f1 <= 8 ? 'You have a good understanding of this. It’s worth coming back to make it really secure.' : 'Congratulations, you have an excellent understanding of this topic.';
     bar.innerHTML = `<div class="cb-top"><span class="tagq">Finished</span><span class="cb-sc">Score ${c.score} of ${n}${newBtn}</span></div>
       <div class="cb-res"><div class="r1"><b>${f1}</b>Right first time${hn ? `<small>${hn} with a hint</small>` : ''}</div><div class="r2"><b>${f2}</b>Right on a retry</div><div class="r0"><b>${f0}</b>Not yet</div></div>
       <div class="cb-fb plain cb-band">${band}</div>${c.ended ? `<div class="cb-fb plain">You ended this round early, so unanswered questions count as not yet.</div>` : ''}
@@ -2152,7 +2157,7 @@ document.addEventListener('click', e => { if(e.target.closest('#scCsv')) exportS
 
 /* ---- v18 (item 174): Learn and Check progress are saved, so a lab opens where you left off ---- */
 /* v33: a part-done Learn or Check saved by an older version of the file is dropped, because its steps may have changed. Bump PROGV with every delivered version. */
-const PROGV = 39;
+const PROGV = 39.1; /* Cosmos: nine simulations, one per star */
 const SAVED = (() => { const p = store('prog') || {}; return p.v === PROGV ? {learn:p.learn || {}, check:p.check || {}} : {learn:{}, check:{}}; })();
 const PROG = {learn:{}, check:{}, used:(store('prog') || {}).used || {}};
 let progStr = '';
@@ -2602,7 +2607,7 @@ function easySet(T, minSim){ T.lv = T.map(f => f.lv).join(''); return makeSet(T,
 const FIT = {max:1.3, step:.05};
 function fitOver(bar){ const P = bar.closest('.panel') || bar.parentElement; if(!P) return false; const pr = P.getBoundingClientRect(), br = bar.getBoundingClientRect(), pb = pr.bottom - 4;
   if(P.scrollHeight > P.clientHeight + 1 || P.scrollWidth > P.clientWidth + 1 || bar.scrollWidth > bar.clientWidth + 1) return true;
-  for(const c of bar.querySelectorAll(':scope > *, :scope > * > *, :scope .btn, :scope .tile, :scope input')){ if(c.offsetParent === null) continue; const r = c.getBoundingClientRect(); if(r.bottom > pb || r.right > br.right + .5 || r.left < br.left - .5) return true; if(c.tagName !== 'INPUT' && c.scrollWidth > c.clientWidth + 2 && getComputedStyle(c).overflowX !== 'visible') return true; }
+  for(const c of bar.querySelectorAll(':scope > *, :scope > * > *, :scope .btn, :scope .tile, :scope input')){ if(c.offsetParent === null || !c.getClientRects().length) continue; const r = c.getBoundingClientRect(); if(r.bottom > pb || r.right > br.right + .5 || r.left < br.left - .5) return true; if(c.tagName !== 'INPUT' && c.scrollWidth > c.clientWidth + 2 && getComputedStyle(c).overflowX !== 'visible') return true; }
   return false; }
 function fitKey(bar){ const s = app.sim; if(!s) return ''; if(bar.id === 'checkbar'){ const c = CHK[s.id]; return c ? ['c', s.id, c.i, c.solved, !!c.fb, !!c.hint, c.wrong.length, !!c.card, W > 1150].join('|') : ''; }
   const L = LRN[s.id]; return L ? ['l', s.id, L.i, L.ph, L.view, L.pick, W > 1150].join('|') : ''; }
@@ -3241,7 +3246,7 @@ const TEACH = [
   ['chain', 'take the moderator out', 'Look at the neutrons with no moderator. They stay fast and fly past the uranium nuclei. The <b>moderator</b> slows neutrons down, and uranium-235 absorbs slow neutrons much more easily.'],
   ['chain', 'are the daughter nuclei safe', 'Look at the rings on the daughter nuclei: they show the nuclei are <b>radioactive</b>. Used fuel is nuclear waste.'],
   ['chain', 'escape from the edge of the core', 'Look at the neutrons that reach the edge. The thick <b>concrete shielding</b> built all around the core absorbs them.'],
-  ['chain', 'Balance the fission', 'In a nuclear equation the top numbers add up to the same on both sides. So do the bottom numbers. A neutron is ¹₀n: top number 1.'],
+  ['chain', 'Balance the fission', 'In a nuclear equation the top numbers add up to the same on both sides. So do the bottom numbers. A neutron is ' + nh(1, 0, 'n') + ': top number 1.'],
   ['chain', 'pulled right out and left out', 'Look at the fission rate and the core temperature. With the rods out, nothing absorbs the extra neutrons, so both climb until the safety system drops the rods in.'],
 
   ['fusion', 'A slow neutron is fired at a uranium-235', 'Look at the nucleus. The slow neutron was absorbed, and the nucleus split in two: <b>fission</b>.'],
@@ -5061,15 +5066,15 @@ const ION_GAP = {alpha:13, beta:70, gamma:260}; // px of air between ions
 const CPM = {alpha:1500, beta:1200, gamma:480}, BG = 24, DMIN = 2, DMAX = 15; // counts per minute at 3 cm, background
 /* v21 (item 263): the penetration apparatus, from John's drawings; returns false while a drawing is still loading */
 function padlock(x, y){ ctx.save(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y - 4, 4.5, Math.PI, 0); ctx.stroke(); rr(x - 7, y - 4, 14, 11, 2.5); ctx.fillStyle = C.yellow; ctx.fill(); dot(x, y + 1.5, 1.6, '#1d2a31'); ctx.restore(); }
-function figPenApp(r){ const ks = ['j52', 'j53b', 'j51b', 'j51a'], im = ks.map(bImg); if(im.some(x => !x)) return false;
+function figPenApp(r, noAbs){ const ks = ['j52', 'j53b', 'j51b', 'j51a'], im = ks.map(bImg); if(im.some(x => !x)) return false;
   const fit = (m, x, y, w, h) => { const k = Math.min(w/m.naturalWidth, h/m.naturalHeight), dw = m.naturalWidth*k, dh = m.naturalHeight*k; ctx.drawImage(m, x + (w - dw)/2, y + h - dh, dw, dh); return [x + w/2, y + h - dh/2]; };
   const by = 238; ctx.fillStyle = '#5b3b22'; ctx.fillRect(0, by, r.w, 12); ctx.fillStyle = '#3a2615'; ctx.fillRect(0, by + 12, r.w, 6);
-  const p0 = fit(im[0], 6, 150, 170, 88), p1 = fit(im[1], 186, 104, 44, 134), p2 = fit(im[2], 240, 118, 170, 120), p3 = fit(im[3], 418, 92, 136, 146);
+  const p0 = fit(im[0], 6, 150, 170, 88), p1 = noAbs ? null : fit(im[1], 186, 104, 44, 134), p2 = fit(im[2], 240, 118, 170, 120), p3 = fit(im[3], 418, 92, 136, 146);
   /* ruler under the bench edge */
   const rx = 60, rw = 300, ry = 254; ctx.fillStyle = '#E69F00'; rr(rx, ry, rw, 18, 3); ctx.fill(); ctx.strokeStyle = '#3a2615'; ctx.lineWidth = 1.2; for(let i = 0; i <= 30; i++){ const x = rx + 4 + i*(rw - 8)/30; ctx.beginPath(); ctx.moveTo(x, ry); ctx.lineTo(x, ry + (i % 5 ? 5 : 9)); ctx.stroke(); }
   /* leader lines from each label to its part */
   ctx.strokeStyle = 'rgba(230,242,246,.75)'; ctx.lineWidth = 2; const lead = (lx, ly, p) => { ctx.beginPath(); ctx.moveTo(lx*r.w, ly*r.h); ctx.lineTo(p[0], p[1]); ctx.stroke(); ctx.beginPath(); ctx.arc(p[0], p[1], 3.5, 0, 7); ctx.fillStyle = '#e6f2f6'; ctx.fill(); };
-  lead(.14, .2, p0); lead(.36, .2, p1); lead(.6, .2, p2); lead(.86, .2, p3); lead(.36, .84, [rx + rw*.5, ry + 9]); return true; }
+  lead(.14, .2, p0); if(p1) lead(.36, .2, p1); lead(.6, .2, p2); lead(.86, .2, p3); lead(.36, .84, [rx + rw*.5, ry + 9]); return true; }
 const MIXNAME = m => { if(!m.length) return 'Nothing'; if(m.length === 1) return RAD[m[0]].name + ' only'; const n = m.map((k, i) => i ? RAD[k].name.toLowerCase() : RAD[k].name); return n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; };
 /* v19 (item 189): what distance and each absorber do to alpha, beta and gamma */
 function penSum(){ return cardImg('pensum', r => cardPen(r, null, 1), 160); }
@@ -5087,7 +5092,7 @@ SIMS.push({
   leave(){ app.playing = false; },
   modeChanged(){ this.ionOn = false; this.ions = []; this.closeTable(); this.mystery = null; this.film = false; this.tong = null; this.reveal = false; this.chartOn = app.mode === 'explore'; this.chartBase = 0; if(!this.srcKeys().includes(this.src)) this.src = 'none'; this.fresh(); },
   cfg(o){ this.ionOn = false; this.mystery = null; this.hideP = false; this.film = false; this.tong = null; Object.assign(this, {abs:'none', d:3, src:'none'}, o); if(this.mystery) SOURCES.X.mix = this.mystery; SOURCES.X.label = 'Source ' + (o.mlabel || 'X'); this.fresh(); this.parts = []; },
-  srcKeys(){ return this.mystery ? ['none','X'] : app.mode === 'learn' ? ['none','P','alpha','beta','gamma'] : app.mode === 'explore' ? ['none','alpha','beta','gamma','ag'] : ['none','alpha','beta','gamma']; },
+  srcKeys(){ return this.mystery ? ['none','X'] : this.noAbs && app.mode === 'explore' ? ['none','alpha','beta','gamma'] : app.mode === 'learn' ? ['none','P','alpha','beta','gamma'] : app.mode === 'explore' ? ['none','alpha','beta','gamma','ag'] : ['none','alpha','beta','gamma']; },
   mys(){ return 'ABCXP'.includes(this.src) && !(this.reveal && app.mode === 'explore'); },
   /* v20 (item 241): radiation already in the air from a mystery source stays disguised after the source is taken away */
   hid(p){ return p.m && !(this.reveal && app.mode === 'explore'); },
@@ -5113,7 +5118,7 @@ SIMS.push({
     if(a === 'reveal'){ this.mysAnswer(); return; }
     if(a === 'd-') this.setD(this.d - 1); if(a === 'd+') this.setD(this.d + 1); if(a === 'res') this.openResults(); renderControls(); },
   /* v20 (item 202): keys ×1 ×10 ×60, no Skip to end. v18 (item 178): speed keys like Half-life; Results and the film badge moved onto the stage */
-  tools(){ return [...[1, 10, 60].map(v => ({id:'sp' + v, label:'×' + v, pressed:this.speed === v, title:v === 1 ? 'Real speed' : v + ' times faster'})), ...(app.mode === 'explore' ? [{sep:true}, {id:'ion', label:'Ionisation', pressed:!!this.ionOn, title:'Show the ions the radiation makes in the air'}] : [])]; },
+  tools(){ return [...[1, 10, 60].map(v => ({id:'sp' + v, label:'×' + v, pressed:this.speed === v, title:v === 1 ? 'Real speed' : v + ' times faster'})), ...(app.mode === 'explore' && !this.noAbs ? [{sep:true}, {id:'ion', label:'Ionisation', pressed:!!this.ionOn, title:'Show the ions the radiation makes in the air'}] : [])]; },
   tool(id){ if(id.startsWith('sp')){ this.speed = +id.slice(2); renderControls(); return; } /* v22 (item 310, John): ions only when asked for */ if(id === 'ion'){ this.ionOn = !this.ionOn; if(!this.ionOn) this.ions = []; renderTools(); renderControls(); return; } if(id === 'end'){ this.skipEnd(); return; }
     if(id === 'film'){ this.film = !this.film; this.fresh(); app.playing = false; renderPlay(); }
     if(id==='fast') this.speed = this.speed === 10 ? 1 : 10; if(id==='res') this.openResults(); if(id==='bg') this.openBg(); renderControls(); },
@@ -5130,8 +5135,8 @@ SIMS.push({
     let tiles = tilesHTML('src', this.srcKeys().map(so), this.src, this.srcKeys().length >= 5 ? 'five' : '');
     if(false) tiles = tiles.replace(/<\/div>$/, `<button class="tile" data-act="mys" aria-pressed="${this.src === 'X'}" title="Mystery sources">?</button></div>`);
     /* v22 (items 312, 315, John): one box: Source, Absorber, then Detector. The mystery controls are a card in the lab; every count is 1 minute */
-    let a = `<div class="oh">Source <b class="srcname">${sname}</b></div>${tiles}<div class="oh">Absorber</div>${tilesHTML('abs', Object.keys(ABS).map(k => ({v:k, label:k === 'al' && W < 760 ? 'Al' : ABS[k].short||ABS[k].label, title:ABS[k].label})), this.abs, 'four')}`;
-    if(app.mode !== 'check') a += `<div class="oh">Detector</div><div class="tiles"><button class="tile" data-act="det:gm" aria-pressed="${!this.film}">GM tube</button><button class="tile" data-act="det:film" aria-pressed="${this.film}">Film</button></div>`;
+    let a = `<div class="oh">Source <b class="srcname">${sname}</b></div>${tiles}${this.noAbs ? '' : '<div class="oh">Absorber</div>'}${this.noAbs ? '' : tilesHTML('abs', Object.keys(ABS).map(k => ({v:k, label:k === 'al' && W < 1100 ? 'Al' : ABS[k].short||ABS[k].label, title:ABS[k].label})), this.abs, 'four')}`;
+    if(app.mode !== 'check' && this.noAbs) a += `<div class="oh">Detector</div><div class="tiles"><button class="tile" data-act="det:gm" aria-pressed="${!this.film}">GM tube</button><button class="tile" data-act="det:film" aria-pressed="${this.film}">Film</button></div>`;
     const b = '';
     return {a, b}; },
   /* v18 (item 178): a console of three boxes under the bench: source and absorber | count time and detector | results */
@@ -5145,9 +5150,9 @@ SIMS.push({
     const cor = this.corrDone && bg != null && app.mode !== 'check'; /* item 245: never in Check, where it would give the answer */
     /* v20 (item 204): in the corrected-rate step, mark the two numbers to use */
     const hiP = hiN === true ? last.find(r => r.src === 'P' && r.abs === 'none') : null, isHi = r => r === hiP || (hiN === 'bg' && r.src === 'none');
-    const row = r => `<tr${isHi(r) ? ' class="hin"' : ''}><td>${srcT(r)}</td><td>${absT(r)}</td><td class="n">${r.d}</td><td class="n"><b>${fmt(r.rate)}</b></td>${cor ? `<td class="n cr">${r.src !== 'none' ? fmt(r.rate - bg) : ''}</td>` : ''}</tr>`;
-    const mean = bg != null && hiN !== 'bg' ? `<tr class="mbg${hiN ? ' hin' : ''}"><td colspan="3">Mean background</td><td class="n"><b>${fmtM(bg)}</b></td>${cor ? '<td></td>' : ''}</tr>` : '';
-    const tab = last.length || mean ? `<table class="rtab2${focus ? ' big' : nar ? ' nar' : ''}"><thead><tr><th>Source</th><th>Absorber</th><th class="n">cm</th><th class="n">Rate</th>${cor ? '<th class="n cr">Corr.</th>' : ''}</tr></thead><tbody>${mean}${last.map(row).join('')}</tbody></table>` : '<div class="hist">No counts yet.</div>';
+    const row = r => `<tr${isHi(r) ? ' class="hin"' : ''}><td>${srcT(r)}</td>${this.noAbs ? '' : `<td>${absT(r)}</td>`}<td class="n">${r.d}</td><td class="n"><b>${fmt(r.rate)}</b></td>${cor ? `<td class="n cr">${r.src !== 'none' ? fmt(r.rate - bg) : ''}</td>` : ''}</tr>`;
+    const mean = bg != null && hiN !== 'bg' ? `<tr class="mbg${hiN ? ' hin' : ''}"><td colspan="${this.noAbs ? 2 : 3}">Mean background</td><td class="n"><b>${fmtM(bg)}</b></td>${cor ? '<td></td>' : ''}</tr>` : '';
+    const tab = last.length || mean ? `<table class="rtab2${focus ? ' big' : nar ? ' nar' : ''}"><thead><tr><th>Source</th>${this.noAbs ? '' : '<th>Absorber</th>'}<th class="n">cm</th><th class="n">Rate</th>${cor ? '<th class="n cr">Corr.</th>' : ''}</tr></thead><tbody>${mean}${last.map(row).join('')}</tbody></table>` : '<div class="hist">No counts yet.</div>';
     const allB = `<button class="btn sm rvbtn" data-act="res">${ic('table')}All results</button>`;
     const res = `<div class="oh"><span>${focus ? 'Results <span class="u">counts/min' + (cor ? ' · <span class="cr">corrected</span>' : '') + '</span>' : this.resTitle()}</span>${allB}</div>${focus ? tab : this.srcTableHTML(bg, cor)}`;
     const wl = Math.round(w*(nar ? .5 : .47)), wr = w - wl - 10;
@@ -5188,8 +5193,8 @@ SIMS.push({
   srcTableHTML(bg, cor){ const B = this.results.filter(r => r.src === 'none'), HI = this.hiSet(), hc = k => HI.has(k) ? ' class="hin"' : '';
     if(this.src === 'none'){ if(!B.length) return '<div class="hist">No counts yet. Count with no source to measure the background.</div>';
       return `<table class="rtab2 srct"><thead><tr><th>Count</th><th class="n">Count rate</th></tr></thead><tbody>${B.slice(-4).map((r, i, a) => `<tr${hc('bg')}><td>${B.length - a.length + i + 1}</td><td class="n"><b>${fmt(r.rate)}</b></td></tr>`).join('')}${bg != null ? `<tr class="bgsep"><td>Mean background</td><td class="n"><b>${fmtM(bg)}</b></td></tr>` : ''}</tbody></table>`; }
-    const S = this.srcRows(), ab = ['none', 'paper', 'al', 'lead'], nm = {none:'None', paper:'Paper', al:'Aluminium', lead:'Lead'};
-    return `<table class="rtab2 srct"><thead><tr><th>Absorber</th><th class="n">Count rate</th>${cor ? '<th class="n cr">Corrected</th>' : ''}</tr></thead><tbody>${ab.map(k => S[k] ? `<tr${hc(k)}><td>${nm[k]}</td><td class="n"><b>${fmt(S[k].rate)}</b></td>${cor ? `<td class="n cr">${fmt(S[k].rate - bg)}</td>` : ''}</tr>` : `<tr class="dimr"><td>${nm[k]}</td><td class="n">–</td>${cor ? '<td></td>' : ''}</tr>`).join('')}<tr class="bgsep${HI.has('bg') ? ' hin' : ''}"><td>Background</td><td class="n">${bg != null ? `<b>${fmtM(bg)}</b>` : '–'}</td>${cor ? '<td></td>' : ''}</tr></tbody></table>`; },
+    const S = this.srcRows(), ab = this.noAbs ? ['none'] : ['none', 'paper', 'al', 'lead'], nm = {none:this.noAbs ? 'With the source' : 'None', paper:'Paper', al:'Aluminium', lead:'Lead'};
+    return `<table class="rtab2 srct"><thead><tr><th>${this.noAbs ? 'Count' : 'Absorber'}</th><th class="n">Count rate</th>${cor ? '<th class="n cr">Corrected</th>' : ''}</tr></thead><tbody>${ab.map(k => S[k] ? `<tr${hc(k)}><td>${nm[k]}</td><td class="n"><b>${fmt(S[k].rate)}</b></td>${cor ? `<td class="n cr">${fmt(S[k].rate - bg)}</td>` : ''}</tr>` : `<tr class="dimr"><td>${nm[k]}</td><td class="n">–</td>${cor ? '<td></td>' : ''}</tr>`).join('')}<tr class="bgsep${HI.has('bg') ? ' hin' : ''}"><td>Background</td><td class="n">${bg != null ? `<b>${fmtM(bg)}</b>` : '–'}</td>${cor ? '<td></td>' : ''}</tr></tbody></table>`; },
   /* v22 (item 312, John): Show answer explains the answer from the student's own counts */
   mysAnswer(){ const mix = SOURCES.X.mix, nm = mix.map(k => RAD[k].name.toLowerCase()), list = nm.length === 1 ? nm[0] : nm.slice(0, -1).join(', ') + ' and ' + nm[nm.length - 1];
     const S = this.srcRows(), bg = this.bgMean() != null ? this.bgMean() : null, f = v => fmt(Math.round(v)), col = k => `<b style="color:${RAD[k].c}">${RAD[k].name.toLowerCase()}</b>`;
@@ -5214,7 +5219,7 @@ SIMS.push({
       /* and if it gets through a thick one, it gets through a thinner one */
       let th = false; for(const ab of ['lead','al','paper']){ if(out[k][ab] === 'thru') th = true; else if(th && !out[k][ab]) out[k][ab] = 'thru~'; } }
     return out; },
-  chartHTML(){ if(app.mode === 'check' || (app.mode === 'learn' && !this.chartOn) || this.film) return ''; const c = this.chartCells();
+  chartHTML(){ if(this.noAbs || app.mode === 'check' || (app.mode === 'learn' && !this.chartOn) || this.film) return ''; const c = this.chartCells();
     if(app.mode === 'explore' && !['alpha','beta','gamma'].some(k => c[k].ref)) return '';
     const L = {stop:'Stopped', 'stop~':'Stopped', less:'Less', thru:'Through', 'thru~':'Through'}, cell = v => `<td class="pcc ${v ? 'c-' + v.replace('~', ' inf') : 'c-no'}">${v ? L[v] : ''}</td>`;
     return `<div class="oh">What stops each type?</div><table class="pchart"><thead><tr><th></th><th>Paper</th><th>Aluminium</th><th>Lead</th></tr></thead><tbody>${['alpha','beta','gamma'].map(k => `<tr><th><b class="sym" style="color:${RAD[k].c}">${RAD[k].sym}</b></th>${['paper','al','lead'].map(ab => cell(c[k][ab])).join('')}</tr>`).join('')}</tbody></table>${['alpha','beta','gamma'].some(k => ['paper','al','lead'].some(ab => /~/.test(c[k][ab] || ''))) ? '<div class="pc-note">Lighter: a thicker barrier stops it too.</div>' : ''}`; },
@@ -5278,10 +5283,10 @@ SIMS.push({
     // rail and ruler
     const rx0 = G.face, rx1 = G.face + DMAX*G.ppc;
     { const im = bImg('g72'); if(im) ctx.drawImage(im, 0, G.bench - 10 - 484*G.s, 2170*G.s, 725*G.s); else { ctx.fillStyle = '#5c6870'; rr(G.sx - 40, G.bench-10, rx1 - G.sx + 160, 10, 3); ctx.fill(); } }
-    ctx.fillStyle = '#e9dfb8'; rr(rx0 - 6, G.bench + 6, rx1 - rx0 + 12, 22, 3); ctx.fill();
+    ctx.fillStyle = '#e9dfb8'; rr(rx0 - 6, G.bench + 6, rx1 - rx0 + 36, 22, 3); ctx.fill();
     ctx.strokeStyle = '#3a3a3a'; ctx.lineWidth = 1; ctx.beginPath(); for(let c=0;c<=DMAX;c++){ const xx = rx0 + c*G.ppc; ctx.moveTo(xx+.5, G.bench + 6); ctx.lineTo(xx+.5, G.bench + 6 + (c%5 ? 6 : 10)); } ctx.stroke();
     for(let c=0;c<=DMAX;c+=(G.ppc < 22 ? 5 : 1)) txt(String(c), rx0 + c*G.ppc, G.bench + 22, {size:9.5, w:700, color:'#3a3a3a', align:'center'});
-    txt('cm', rx1 + 14, G.bench + 17, {size:10, w:700, color:'#3a3a3a', align:'center'});
+    txt('cm', rx1 + 18, G.bench + 22, {size:10, w:700, color:'#3a3a3a', align:'center'});
     ctx.fillStyle = C.yellow; ctx.beginPath(); ctx.moveTo(G.tx, G.bench + 6); ctx.lineTo(G.tx - 6, G.bench - 2); ctx.lineTo(G.tx + 6, G.bench - 2); ctx.fill();
     // absorber (v22: drawn behind the source, so a sheet close to it sits just in front of its mouth)
     const ax = G.ax;
@@ -5335,7 +5340,7 @@ SIMS.push({
   },
   /* v17: eight info cards, like Half-life */
   CARDS:['Counting radiation','Background radiation','Alpha','Beta (β⁻)','Gamma','Distance','Corrected count rate','Photographic film','What stops each type'],
-  cardNow(){ return this.card || this.autoCard || (this.film ? 8 : 1); },
+  cardNow(){ return this.card || cardPos(this, this.autoCard || (this.film ? 8 : 1)); },
   info(){
     const n = this.cardNow(), bg = this.bgMean();
     const C8 = [
@@ -5349,9 +5354,9 @@ SIMS.push({
       [`<svg class="dg" viewBox="0 0 300 80" aria-hidden="true">${[0, .25, .5, .8].map((d, i) => { const sh = Math.round(232 - d*215); return `<rect x="${14 + i*72}" y="8" width="56" height="44" rx="5" fill="rgb(${sh},${sh},${sh + 8})" stroke="#59646b"/><text x="${42 + i*72}" y="72" fill="#9fb8c2" font-size="11" font-weight="700" text-anchor="middle">${['none','a little','more','a lot'][i]}</text>`; }).join('')}</svg>`, '<p>Radiation darkens <b>photographic film</b>, just as light does. People who work with radiation wear a <b>film badge</b>.</p><p>A GM tube gives the count <b>right now</b>. The film shows the <b>total</b> over days or weeks.</p>', this.film ? 'Press <b>Expose film</b>. Then try an absorber in the way.' : 'Press <b>Film</b> in the console to swap the GM tube for a film badge.'],
       [penSum(), '<p><b>Paper</b> or about 5 cm of air stops <b>alpha</b>. A few mm of <b>aluminium</b> stops <b>beta</b>. Thick <b>lead</b> cuts <b>gamma</b> down, but never to zero.</p><p>Further away, the count rate falls for all three, because the radiation spreads out.</p>', 'Test each source with each absorber. Your chart fills in at the top left.'],
     ];
-    const [pic, body, tr] = C8[n - 1];
+    const [pic, body, tr] = (this.OWNCARDS || {})[cardRaw(this, n)] || C8[cardRaw(this, n) - 1];
     return infoCardsHTML(this.CARDS, n, pic, body, tr); },
-  drawFocus(G){ let fc = this.focusOn && this.card && app.mode === 'explore' ? this.card : 0;
+  drawFocus(G){ let fc = this.focusOn && this.card && app.mode === 'explore' ? cardRaw(this, this.card) : 0;
     /* v20 (item 209): in Learn, the room dims around the thing to watch or read */
     if(app.mode === 'learn' && !app.popOpen){ const L = lrn(), st = L && curStep(); if(st && L.ph === 'do' && st.look){ try{ fc = typeof st.look === 'function' ? st.look(this, L) : st.look; }catch(e){ fc = 0; } } }
     if(!fc){ focusBoxes(false); return; }
@@ -5380,7 +5385,7 @@ SIMS.push({
     txt('FILM', tx + 25, y + 18, {size:9, w:800, color: d > .5 ? '#d8dfe3' : '#3a3a3a', align:'center'});
     if(this.drag != null){ rr(tx - 8, y - 38, 66, 76, 9); ctx.strokeStyle = C.yellow; ctx.lineWidth = 2; ctx.stroke(); }
     // how dark: a strip to compare against
-    const kw = 168, kx = Math.min(G.cx - kw/2, W - kw - 8), ky = G.bench - 128;
+    const kw = 204, kx = Math.min(G.cx - kw/2, W - kw - 8), ky = G.bench - 128;
     rr(kx, ky, kw, 118, 10); ctx.fillStyle = 'rgba(19,35,44,.95)'; ctx.fill(); ctx.strokeStyle = 'rgba(159,195,208,.3)'; ctx.lineWidth = 1.5; ctx.stroke();
     txt('Developed film', kx + kw/2, ky + 18, {size:13, w:800, align:'center'});
     rr(kx + 18, ky + 32, kw - 36, 38, 5); ctx.fillStyle = `rgb(${sh},${sh},${Math.min(255, sh + 8)})`; ctx.fill();
@@ -5401,9 +5406,9 @@ SIMS.push({
     /* item 247: corrected values never in Check, and in Learn only after you have worked one out */
     const bg = this.bgShown() ? this.bgMean() : null, showC = bg != null && (app.mode === 'explore' || (app.mode === 'learn' && this.corrDone)), RR = this.resRows();
     const rateT = x => x.n > 1 ? `${fmtM(x.rate)} <span class="avgn">mean of ${x.n}</span>` : fmt(x.rate);
-    const rows = RR.map(x => `<tr><td>${x.name}</td><td>${x.abs}</td><td class="num">${x.d}</td><td class="num">${x.time}</td><td class="num">${x.count}</td><td class="num">${rateT(x)}</td>${showC ? `<td class="num">${x.src === 'none' ? '–' : fmt(x.rate - bg, x.n > 1 || bg % 1 ? 1 : 0)}</td>` : ''}</tr>`).join('');
+    const rows = RR.map(x => `<tr><td>${x.name}</td>${this.noAbs ? '' : `<td>${x.abs}</td>`}<td class="num">${x.d}</td><td class="num">${x.time}</td><td class="num">${x.count}</td><td class="num">${rateT(x)}</td>${showC ? `<td class="num">${x.src === 'none' ? '–' : fmt(x.rate - bg, x.n > 1 || bg % 1 ? 1 : 0)}</td>` : ''}</tr>`).join('');
     openModal(`${modalHead('Results')}
-      ${this.results.length ? `<table class="res"><thead><tr><th>Source</th><th>Absorber</th><th class="num">Distance (cm)</th><th class="num">Time (s)</th><th class="num">Count</th><th class="num">Rate (/min)</th>${showC ? '<th class="num">Corrected (/min)</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>
+      ${this.results.length ? `<table class="res"><thead><tr><th>Source</th>${this.noAbs ? '' : '<th>Absorber</th>'}<th class="num">Distance (cm)</th><th class="num">Time (s)</th><th class="num">Count</th><th class="num">Rate (/min)</th>${showC ? '<th class="num">Corrected (/min)</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>
       <p class="note" style="margin-top:10px">${bg == null ? (this.results.some(r => r.src === 'none') ? 'Each background count is shown on its own row.' : 'Measure the background (Source: None) to see corrected rates.') : showC ? `Mean background: ${fmt(bg,1)} counts/min. Corrected rate = rate − mean background.` : `Mean background: ${fmt(bg,1)} counts/min.`}${RR.some(x => x.n > 1) ? ' Repeated counts of the same set-up are shown as one mean.' : ''}</p>
       <div class="acts"><button class="btn danger" id="resClear">Clear results…</button><button class="btn" id="resCopy">${ic('table')}Copy table</button>${app.mode !== 'check' ? !this.results.some(r => !r.saved) ? `<button class="btn" id="resSave" disabled>Saved</button>` : `<button class="btn" id="resSave">${ic('download')}Save results</button>` : ''}</div>`
       : '<p class="empty">No counts yet. Finished counts are added here.</p>'}`);
@@ -5411,7 +5416,7 @@ SIMS.push({
       const done = () => { cp.textContent = 'Copied'; }; try{ navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t, done)); }catch(e){ fallbackCopy(t, done); } };
     /* v36: practical readings are saved only when the student presses Save (one results record, one row per reading); a second Save adds only the new readings */
     const sv = $('#resSave'); if(sv && !sv.disabled) sv.onclick = () => { const list = this.results.filter(r => !r.saved), lab = r => r.lab ? 'Mystery ' + r.lab.slice(1) : r.src === 'none' ? 'Background (no source)' : SOURCES[r.src].label;
-      whoAsk('Save my results', 'Save results', () => { try{ Storage.saveResultNow({part:'geiger', activity:'practical', settings:{detector:this.film ? 'Film' : 'GM tube'},
+      whoAsk('Save my results', 'Save results', () => { try{ Storage.saveResultNow({part:this.id, activity:'practical', settings:{detector:this.film ? 'Film' : 'GM tube'},
         measurements:list.map(r => ({name:`Count rate: ${lab(r)}, ${ABS[r.abs].label}, ${r.d} cm, count ${r.count} in ${r.time} s`, value:Math.round(r.rate*10)/10, unit:'counts per minute', spec:r.src === 'none' ? '7.10' : '7.6'}))});
         list.forEach(r => { r.saved = true; }); this.openResults(); const b = $('#resSave'); if(b){ b.textContent = `Saved ${list.length} reading${list.length === 1 ? '' : 's'}`; b.disabled = true; } }catch(e){ console.error(e); } }); };
     const cl = $('#resClear'); if(cl) cl.onclick = () => confirmBox('Clear all results?', this.results.length === 1 ? 'This removes the 1 row in the Results table.' : `This removes all ${this.results.length} rows from the Results table.`, 'Clear results', () => { this.results = []; renderTools(); renderControls(); });
@@ -5446,7 +5451,7 @@ SIMS.push({
     const draw = (fresh) => { const all = self.results.slice(base), b = all.filter(r => r.src === 'none'), bg = b.length ? b.reduce((a,r) => a + r.rate, 0)/b.length : null, cor = self.corrDone && bg != null && app.mode !== 'check';
       /* v19 (item 187): only the rows this step is about */
       const rows = only ? all.filter(only) : all, n0 = all.length - fresh;
-      body.innerHTML = `<h3>Results table</h3><div class="rt-scroll"><table class="res"><thead><tr><th>Source</th><th>Absorber</th><th class="num">Count rate (/min)</th>${cor ? '<th class="num">Corrected (/min)</th>' : ''}</tr></thead><tbody>${rows.map(r => `<tr class="${all.indexOf(r) >= n0 ? 'new' : ''}"><td>${SOURCES[r.src].label.replace('Source ', '')}</td><td>${ABS[r.abs].label}</td><td class="num">${fmt(r.rate)}</td>${cor ? `<td class="num">${r.src === 'none' ? '–' : fmt(r.rate - bg)}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+      body.innerHTML = `<h3>Results table</h3><div class="rt-scroll"><table class="res"><thead><tr><th>Source</th>${self.noAbs ? '' : '<th>Absorber</th>'}<th class="num">Count rate (/min)</th>${cor ? '<th class="num">Corrected (/min)</th>' : ''}</tr></thead><tbody>${rows.map(r => `<tr class="${all.indexOf(r) >= n0 ? 'new' : ''}"><td>${SOURCES[r.src].label.replace('Source ', '')}</td>${self.noAbs ? '' : `<td>${ABS[r.abs].label}</td>`}<td class="num">${fmt(r.rate)}</td>${cor ? `<td class="num">${r.src === 'none' ? '–' : fmt(r.rate - bg)}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
       const sc = box.querySelector('.rt-scroll'); sc.scrollTop = sc.scrollHeight; };
     draw(0);
     /* v19 (item 193): a Skip button fills the rest of the table at once */
@@ -7114,7 +7119,7 @@ SIMS.push({
   },
   /* v18: seven info cards; the last one is the fission and fusion table, which fills in as you find things out */
   CARDS:['Fission','Slow neutrons','Fusion','Why fusion is hard','Packed close together','Mass and energy','Fission and fusion compared'],
-  cardNow(){ return this.card || this.autoCard || (this.view === 'fus' ? 3 : 1); },
+  cardNow(){ return this.card || cardPos(this, this.autoCard || (this.view === 'fus' ? 3 : 1)); },
   info(){ const n = this.cardNow(), F = this.seenFis, U = this.seenFus, q = '<span style="color:var(--muted)">?</span>';
     const tab = `<table class="res fvtab"><thead><tr><th></th><th>Fission</th><th>Fusion</th></tr></thead><tbody>
       <tr><td>Goes in</td><td>${F ? 'Slow neutron + U-235' : q}</td><td>${U ? 'Two hydrogen nuclei' : q}</td></tr>
@@ -7133,13 +7138,13 @@ SIMS.push({
       [rep, '<p>Nuclei are <b>positive</b>, so they <b>repel</b> each other (electrostatic repulsion). Slow nuclei are pushed apart before they touch.</p><p>Very <b>fast</b> nuclei can get close enough to fuse. Fast nuclei means a <b>very high temperature</b>.</p>', 'Turn the temperature up until the hydrogen nuclei fuse.'],
       [cardImg('press', cardPress, 120), '<p>Fusion also needs a <b>high pressure</b>: nuclei packed close together collide more often.</p><p>In a star’s core, gravity squeezes hydrogen to a very high pressure and temperature, so huge numbers of nuclei fuse.</p><p>In a collider, speeding nuclei up takes <b>more energy</b> than the few fusions give back.</p>', 'Pick <b>High</b> pressure, then fire.'],
       [bars, '<p>When nuclei <b>fuse</b>, the <b>mass after</b> is a little <b>less</b> than the mass before.</p><p>The lost mass has been released as <b>energy</b>.</p><p><b>Radioactive decay</b> releases energy too. Space probes such as Voyager get their electricity from the heat of decaying plutonium-238.</p>', U ? 'Look at the <b>Mass</b> box in the corner.' : 'Make a fusion happen. Then look at the <b>Mass</b> box.'],
-      [tab, '', F && U ? 'Press <b>Zoom</b> to watch one fission step by step.' : 'Make a fission <b>and</b> a fusion happen to fill in the table.'],
+      [tab, '', F && U ? '' : 'Make a fusion happen to fill in the table.'],
     ];
-    const [pic, body, tr] = C7[n - 1];
+    const [pic, body, tr] = [...C7, ...(this.MORECARDS || [])][cardRaw(this, n) - 1];
     return infoCardsHTML(this.CARDS, n, pic, body, tr); },
-  drawFocus(g){ const fc = this.focusOn && this.card && app.mode === 'explore' && !this.wk ? this.card : 0; if(!fc){ focusBoxes(false); return; }
+  drawFocus(g){ const fc = this.focusOn && this.card && app.mode === 'explore' && !this.wk ? cardRaw(this, this.card) : 0; if(!fc){ focusBoxes(false); return; }
     const win = [g.wx, g.wy, g.ww, g.wh], sb = document.querySelector('#ovctl [data-box="sp"]'), sp = sb ? [sb.offsetLeft, sb.offsetTop, sb.offsetWidth, sb.offsetHeight] : null, bot = this.view;
-    const M = {1:[[win], [bot]], 2:[[win, sp], [bot, 'sp']], 3:[[win], [bot]], 4:[[win, sp], [bot, 'sp']], 5:[[win], [bot]], 6:[[this.view === 'fus' && this.massR ? this.massR : win], []], 7:[[win], [bot]]}[fc];
+    const M = {1:[[win], [bot]], 2:[[win, sp], [bot, 'sp']], 3:[[win], [bot]], 4:[[win, sp], [bot, 'sp']], 5:[[win], [bot]], 6:[[this.view === 'fus' && this.massR ? this.massR : win], []]}[fc] || [[win], [bot]];
     focusBoxes(true, M[1]); drawFocus(M[0].filter(Boolean)); },
   /* ---- Zoom: one fission, step by step (v18: trimmed to the spec) ---- */
   walk(){ if(this.view !== 'fis') this.setView('fis'); app.playing = false; this.wk = {step:0, t:0}; const map = [0, 2, 3, 4];
@@ -7302,7 +7307,7 @@ function figThree(){ const r = boardBg('Energy from nuclei'), cx = r.x + r.w/2, 
 const S = SIMS.find(s => s.id === 'fusion');
 const ffDg = SV.wrap(SV.t(80, 12, 'Fission', {s:13, c:'#E69F00'}) + SV.nuc(40, 50, 20) + SV.arrow(66, 50, 92, 50, '#8fabb6') + SV.nuc(116, 36, 12) + SV.nuc(116, 66, 12)
   + SV.t(240, 12, 'Fusion', {s:13, c:'#56B4E9'}) + SV.ball(196, 40, 9, '#D55E00') + SV.ball(196, 62, 9, '#D55E00') + SV.arrow(212, 50, 240, 50, '#8fabb6') + SV.nuc(270, 50, 18)
-  + SV.t(80, 96, 'One big nucleus splits', {s:11, c:'#cfe0e6'}) + SV.t(240, 96, 'Two small nuclei join', {s:11, c:'#cfe0e6'}), 104);
+  + SV.t(80, 96, 'One splits', {s:11, c:'#cfe0e6'}) + SV.t(240, 96, 'Two join', {s:11, c:'#cfe0e6'}), 104);
 S.learnStepsEasy = function(){
   const std = this.learnSteps();
   return easyLearnFrom(std, {
@@ -8485,8 +8490,13 @@ for(const sim in COMIC){ const d = BEY[sim]; if(!d) continue; const old = d.page
 #bey #beyH.comic{font-family:"Bangers Lab",Impact,sans-serif;font-weight:400;font-size:1.75rem;letter-spacing:.06em;color:#F0E442;text-shadow:2px 2px 0 #111}`; document.head.appendChild(st);
   if(document.fonts) Promise.all([document.fonts.load('700 14px "Comic Neue Lab"'), document.fonts.load('20px "Bangers Lab"')]).catch(() => {});
   const br = beyRender; beyRender = function(full){ br(full); const p = beyPage(); if(!p.h) $('#beyH').textContent = beyS.d.title; $('#beyH').classList.add('comic'); $('#beyT').style.display = p.comic ? 'none' : ''; }; }
+</script>
+<script src="radioactivity/nine-questions.js"></script>
+<script src="radioactivity/nine.js"></script>
+<script>
+"use strict";
 /* ----- start ----- */
-const ORDER = ['atom','equation','decay','geiger','uses','chain','fusion']; SIMS.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+const ORDER = ['atom','geiger','equation','detect','decay','uses','fission','chain','fusion']; SIMS.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 function boot(){
   const snd = store('sound'); app.sound = snd == null ? true : !!snd; app.dbl = !!store('dbl'); renderTop();
   const id = store('sim'), list = visibleSims();

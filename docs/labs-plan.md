@@ -55,7 +55,10 @@ First section built to it: Motion graphs, on its own page for now (`sims/motion-
 
 - Aim for one simulation for each star, where the star suits one, with its own quiz of 10 questions. The quiz counts exactly like a Star check: it raises the star or renews it (marks in `mockups/lightkeeper/star-rules.js`).
 - `sims/lab-results.js` splits a quiz by star. A star needs 3 questions to count and 5 to reach Main-sequence, so a quiz spread over several stars gives little or nothing. **All 10 questions are on one star** (ours, to match his decision).
-- Two stars may share a simulation, but each has its own quiz: opened from a star, the quiz asks only about that star.
+- **One simulation is one star** (John, 23 Dec: "ideally every individual simulation should be equivalent to 1 star"). Radioactivity is done; the other labs follow later, when John says.
+- Radioactivity's nine, in star order: Atom (S51), Penetration (S52), Decay (S53), Detection (S54), Half-life (S55), Uses and dangers (S56), Fission (S57), Chain (S58), Fusion (S59). Detection is new and Fission is split from Fusion.
+- The split is in two files loaded by the lab: `sims/radioactivity/nine.js` (the simulations and Learn steps) and `sims/radioactivity/nine-questions.js` (which question belongs to which star, the 27 new questions, and the ones left out of the quizzes with the reason). John's own copy of the lab is untouched.
+- Ions, coins and dice, and power stations are not in the spec points, so they are in Explore and Learn only, never in a quiz.
 - Each star needs at least 15 question types at each level, so that a repeated quiz is mostly fresh. New numbers each time; the last quiz's questions come last.
 - The end message follows the same scale: 9 or 10 is excellent, 5 to 8 good.
 - Motion graphs does not meet this yet: its 40 Standard questions cover four stars (Speed 12, Distance-time graphs 4, Acceleration 12, Velocity-time graphs 12), so a quiz of 10 has two or three on each. The other Forces and Electricity sections need the same count.
