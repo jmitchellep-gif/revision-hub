@@ -19,6 +19,10 @@
 | F3 | Axis titles are written "Height (cm)", never "Height in cm" | 22 Dec | |
 | F4 | A figure is big enough to read easily and uses the space it has. No small graph in a wide empty panel | 22 Dec | |
 | F5 | A diagram is really good, or it is left out ("If we're going to include them, they need to be really good ones"). ChatGPT designs them; the notes must stand on their own without them | 23 Dec | |
+| F6 | A real object is drawn as it really is: its size, where its parts are and how it moves are looked up first (the launch tower's catch arms are near the top, and the booster comes from high above them) | 23 Dec | |
+| F7 | All labs share one picture style, set by the Radioactivity Lab's apparatus: flat shapes, no near-photographic pictures | 23 Dec | |
+| F8 | The right answer to a challenge is not at the end of a slider; there is room to miss both ways | 23 Dec | |
+| F9 | If changing a setting restarts a run, that is obvious. In the labs the settings are put away during a run, with Reset in their place | 23 Dec | |
 
 ## Text and working
 
