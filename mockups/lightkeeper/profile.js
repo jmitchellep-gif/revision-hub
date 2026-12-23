@@ -10,12 +10,12 @@ const {esc,ic}=HK,$=s=>document.querySelector(s);
 const BOARDS={edexcel:"Pearson Edexcel International GCSE (IGCSE)"};
 const ROUTES={"4PH1":["IGCSE Physics","4PH1","International GCSE Physics: every topic, including Physics-only content.","Edexcel IGCSE Physics"],"4SD0":["IGCSE Double Award","4SD0","International GCSE Science (Double Award): Physics-only content is hidden.","Edexcel IGCSE Double Award"]};
 const DEF={name:"Alex",cls:"10B",board:"edexcel",target:6,extra:false};
-/* extra time (John 16 Dec): students set it themselves, no teacher gate. Timed topic reviews and exam-question timers use EXTRA (25% assumed, not confirmed). */
-const EXTRA=1.25;
+/* extra time (John 16 and 23 Dec): students set it themselves, no teacher gate. 25% unless the student has set another amount (extraPct), which the student view does. */
+const pct=()=>+P.extraPct||25;
 let P={...DEF};try{Object.assign(P,JSON.parse(localStorage.getItem("lk-profile")||"{}"))}catch(e){}
 const route=()=>{const q=(location.search.match(/[?&]route=(4PH1|4SD0)/)||[])[1];if(q)return q;try{const v=localStorage.getItem("lk-route");return ROUTES[v]?v:"4PH1"}catch(e){return "4PH1"}};
 let OPEN=false,VIEW="main",D=null,G=null,CONFIRM=false;   // D = draft profile, G = grade being picked
-const save=()=>{try{localStorage.setItem("lk-profile",JSON.stringify({name:P.name,cls:P.cls,board:P.board,target:P.target,extra:!!P.extra}));if(P.route)localStorage.setItem("lk-route",P.route)}catch(e){}};
+const save=()=>{try{localStorage.setItem("lk-profile",JSON.stringify({...JSON.parse(localStorage.getItem("lk-profile")||"{}"),name:P.name,cls:P.cls,board:P.board,target:P.target,extra:!!P.extra}));if(P.route)localStorage.setItem("lk-route",P.route)}catch(e){}};
 const log=(from,to)=>{try{const L=JSON.parse(localStorage.getItem("lk-target-log")||"[]");L.push({from,to,at:new Date().toISOString(),lowered:to<from});localStorage.setItem("lk-target-log",JSON.stringify(L))}catch(e){}};
 
 /* top-bar pill: name, then course and board on a second line, because students forget which they're on */
@@ -38,7 +38,7 @@ function mainHTML(){const r=D.route,st=HK.story;
  <div class="lkp-row"><span class="lkp-k">Course</span><span class="grow">${window.COSMOS_HUB?`<span class="lkp-v">${ROUTES[r][0]} <span class="mut">· ${ROUTES[r][1]}</span></span>`:`<span class="ltseg lkp-seg" role="radiogroup" aria-label="Course">${Object.entries(ROUTES).map(([k,v])=>`<button role="radio" data-lkp-r="${k}" aria-checked="${r===k}" aria-pressed="${r===k}">${v[0]} <small>${v[1]}</small></button>`).join("")}</span>`}<span class="cap lkp-cap">${ROUTES[r][2]}</span></span></div>
  <div class="lkp-row"><span class="lkp-k">Exam board</span><span class="lkp-v">${BOARDS[D.board]}</span></div>
  <div class="lkp-row"><span class="lkp-k">Target grade</span><button class="grow lkp-tg ed" data-lkp="grade" title="Change your target grade"><b class="lkp-big">${D.target??"–"}</b><span class="cap lkp-cap">The grade you're aiming for. It sets the challenge, never your scores.</span></button></div>
- <div class="lkp-row"><span class="lkp-k">Extra time</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${!!D.extra}" data-lkp="extra"><span class="tr"></span><span>${D.extra?"Yes: timed reviews give me 25% more time":"No"}</span></button></span></div>
+ <div class="lkp-row"><span class="lkp-k">Extra time</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${!!D.extra}" data-lkp="extra"><span class="tr"></span><span>${D.extra?`Yes: timed reviews give me ${pct()}% more time`:"No"}</span></button></span></div>
  <div class="lkp-row"><span class="lkp-k">Story mode</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${D.story}" data-lkp="story"><span class="tr"></span><span>${D.story?"On: galaxy, words and rewards":"Off: plain view"}</span></button></span></div>`}
 
 function html(){const g=VIEW==="grade",cur=P.target,dir=G==null||cur==null?0:Math.sign(G-cur);
@@ -89,4 +89,4 @@ document.addEventListener("keydown",e=>{if(!OPEN)return;if(e.key==="Escape"){e.p
 /* first visit with no target: ask once, with the full explanation */
 let asked=false;try{asked=!!localStorage.getItem("lk-target-asked")}catch(e){}
 if(P.target==null&&!asked)setTimeout(()=>{try{localStorage.setItem("lk-target-asked","1")}catch(e){}open("grade")},600);
-return {open,close,pill,route,timeFactor:()=>P.extra?EXTRA:1,get:()=>({...P,route:route()})}})();
+return {open,close,pill,route,timeFactor:()=>P.extra?1+pct()/100:1,get:()=>({...P,route:route()})}})();

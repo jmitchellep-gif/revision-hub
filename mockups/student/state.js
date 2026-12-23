@@ -23,6 +23,15 @@ window.Stu = (function () {
   /* the tools drawer keeps ratings under its own name: give it this student's before it loads */
   try { localStorage.setItem('lk-rate5', JSON.stringify(mine.ratings)); localStorage.setItem('lk-game', story ? 'on' : 'off'); } catch (e) {}
 
+  /* Extra time (John, 23 Dec): 25% unless the student changes it. The timed exam pages read it from lk-profile as extra and extraPct, and may change
+     it there, so what they left counts if it was this student's. mine.extra is the percentage, 0 for none. */
+  function profile() { try { return JSON.parse(localStorage.getItem('lk-profile')) || {}; } catch (e) { return {}; } }
+  function setExtra(pct) {
+    mine.extra = pct; var p = profile(); p.who = id; p.extra = pct > 0; if (pct) p.extraPct = pct; else delete p.extraPct;
+    try { localStorage.setItem('lk-profile', JSON.stringify(p)); } catch (e) {}
+  }
+  (function () { var p = profile(); setExtra(p.who === id ? (p.extra ? +p.extraPct || 25 : 0) : mine.extra || 0); })();
+
   var by = {}; STARS.forEach(function (s) { by[s.id] = s; });
   function save() { set('cs-' + id, mine); fresh = null; }
   function results() { return base.results.concat(mine.results); }
@@ -141,8 +150,8 @@ window.Stu = (function () {
   }
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
-    save: save, life: life, latest: latest, lastCheck: lastCheck, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target,
+    save: save, life: life, latest: latest, lastCheck: lastCheck, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
     tasks: tasks, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, load: load, LEARN: LEARN,
-    setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
+    setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };
 })();

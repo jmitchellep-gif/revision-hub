@@ -208,6 +208,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 16 Dec | Topic review: always available, much harder, can light stars; one own question per spec point plus about twice as many exam marks; no hints; about 40 minutes |
 | 16 Dec | One timer: compulsory in topic reviews, optional elsewhere; about 1 minute a mark; unanswered parts score zero |
 | 16 Dec | Students tick "I get extra time" themselves (25%) |
+| 23 Dec | Extra time is set in the student's profile: 25% as standard, with another amount for the exceptions, and it is added to a paper's timer by itself. The choices None, 25%, 50% and Other (1 to 100) are ours |
 | 16 Dec | At least 50 versions per star; not guessable; parts don't answer each other; equations never break across lines |
 | 16 Dec | Spelling: slips allowed, "Did you mean…?" for sound-alikes, never for another physics word |
 | 16 Dec | Radioactivity is the first complete topic |

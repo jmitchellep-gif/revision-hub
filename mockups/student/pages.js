@@ -176,13 +176,22 @@ window.Pages = (function () {
   function shut() { var v = $('.veil'), m = $('.menu'); if (v) v.remove(); if (m) { m.previousElementSibling.setAttribute('aria-expanded', 'false'); m.remove(); } if ((v || m) && back && document.contains(back)) back.focus(); return !!(v || m); }
   function pop(title, inner, foot) { shut(); back = document.activeElement; var d = document.createElement('div'); d.className = 'veil'; d.innerHTML = '<div class="pop" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2><div class="pb">' + inner + '</div><div class="pfoot">' + (foot || '<span></span><button class="blue" data-act="shut">Done</button>') + '</div></div>'; document.body.appendChild(d); (d.querySelector('[aria-checked=true]') || d.querySelector('button')).focus(); }
   function targetPop() { pop('Target grade', '<div class="grades" role="radiogroup" aria-label="Target grade">' + [4, 5, 6, 7, 8, 9].map(function (g) { return '<button role="radio" data-grade="' + g + '" aria-checked="' + (S.mine.target === g) + '"><b>' + g + '</b><span>' + { easier: 'Easier', middle: 'Middle', harder: 'Harder' }[CosmosStars.mix([], g)] + ' start</span></button>'; }).join('') + '</div>'); }
+  var EXTRA = [0, 25, 50];
+  function extraLine(pct) { return 'A 36-mark paper: ' + Math.ceil(36 * (1 + pct / 100)) + ' minutes'; }
+  function extraPop(other) {
+    var x = S.extra(), own = other || EXTRA.indexOf(x) < 0;
+    pop('Extra time', '<div class="grades xt4" role="radiogroup" aria-label="Extra time">' + EXTRA.map(function (p) { return '<button role="radio" data-extra="' + p + '" aria-checked="' + (!own && x === p) + '"><b>' + (p ? p + '%' : 'None') + '</b></button>'; }).join('') +
+      '<button role="radio" data-extra="other" aria-checked="' + own + '"><b>Other</b></button></div>' + (own ? '<label class="xtin"><input id="xtp" inputmode="numeric" maxlength="3" value="' + (EXTRA.indexOf(x) < 0 ? x : '') + '"><span>% extra</span></label>' : '') + '<p class="xtl" role="status">' + extraLine(x) + '</p>');
+    if (other) $('#xtp').focus();
+  }
+  function extraTyped(v) { var n = /^\s*\d{1,3}\s*%?\s*$/.test(v) ? parseInt(v, 10) : 0, ok = n >= 1 && n <= 100, l = $('.xtl'); if (ok) S.setExtra(n); l.classList.toggle('bad', !ok); l.textContent = ok ? extraLine(n) : 'Type a number from 1 to 100'; }
   function resultsPop(id) {
     var l = S.onStar(id).reverse(), L = S.life()[id];
     pop(S.name(id), (L.due && !L.fading ? '<p class="nr">Next review ' + S.date(L.due) + '</p>' : '') + (l.length ? '<ul class="hist">' + l.map(function (r) { return '<li><span>' + S.date(r.t) + '</span><b>' + (r.kind === 'Star check' ? S.W.check() : r.kind === 'Teacher exam' ? 'Teacher marks' : r.kind) + '</b><span class="n">' + r.got + '/' + r.of + '</span></li>'; }).join('') + '</ul>' : '<p>No results yet</p>'));
   }
   function menu(b, inner) { var was = b.getAttribute('aria-expanded') === 'true'; shut(); if (was) return; back = b; b.setAttribute('aria-expanded', 'true'); b.insertAdjacentHTML('afterend', '<div class="menu">' + inner + '</div>'); $('.menu a,.menu button').focus(); }
   function meMenu(b) {
-    menu(b, '<button data-act="target"><span>Target grade</span><b>' + (S.mine.target || '–') + '</b></button><button data-act="story" role="switch" aria-checked="' + S.story() + '"><span>Story</span><span class="sw"></span></button><p>Demo students</p>' +
+    menu(b, '<button data-act="target"><span>Target grade</span><b>' + (S.mine.target || '–') + '</b></button><button data-act="extra"><span>Extra time</span><b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button><button data-act="story" role="switch" aria-checked="' + S.story() + '"><span>Story</span><span class="sw"></span></button><p>Demo students</p>' +
       StudentDemo.ORDER.map(function (k) { var w = StudentDemo.WHO[k]; return '<button data-who="' + k + '"' + (k === S.id ? ' aria-current="true"' : '') + '><span>' + w.name + '</span><small>' + w.label + '</small></button>'; }).join('') + '<button data-act="reset"><span>Start ' + S.who + ' again</span></button>');
   }
 
@@ -221,6 +230,7 @@ window.Pages = (function () {
       b.closest('.rate').querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
     if (d.step) { S.mine.open = { star: d.star, step: b.getAttribute('aria-expanded') === 'true' ? '' : d.step }; S.save(); draw(); var f = document.querySelector('[data-step=' + d.step + ']'); if (f) f.focus({ preventScroll: true }); return; }
     if (d.grade) { S.mine.target = +d.grade; S.save(); document.querySelectorAll('[data-grade]').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
+    if (d.extra) { if (d.extra !== 'other') S.setExtra(+d.extra); extraPop(d.extra === 'other'); return; }
     if (d.who) { S.setWho(d.who); return again('#home'); }
     if (act === 'resume') { Run.resume(true); if (location.hash === '#run') draw(); else location.hash = '#run'; }
     if (act === 'reload') location.reload();
@@ -230,6 +240,7 @@ window.Pages = (function () {
     if (act === 'diagnostic-go') Run.start({ type: 'diagnostic', t: +d.t });
     if (act === 'nav') menu(b, $('.nav').innerHTML);
     if (act === 'target') targetPop();
+    if (act === 'extra') extraPop();
     if (act === 'results') resultsPop(d.star);
     if (act === 'story') { S.setStory(!S.story()); again(location.hash); }
     if (act === 'reset') { S.reset(); again('#home'); }
@@ -239,10 +250,12 @@ window.Pages = (function () {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !document.body.classList.contains('lt-open')) { var v = $('.veil'); if (v) shutDraw(); else shut(); return; }
     var box = $('.veil .pop,.menu'); if (!box) return;
+    if (e.target.id === 'xtp' && e.key === 'Enter' && !$('.xtl.bad')) { e.preventDefault(); return shutDraw(); }
     if (e.target.matches('input') && e.key !== 'Tab') return;
     var l = [].slice.call(box.querySelectorAll('button,a,input')), i = l.indexOf(document.activeElement);
     var step = e.key === 'Tab' ? (e.shiftKey ? -1 : 1) : /^Arrow(Down|Right)$/.test(e.key) ? 1 : /^Arrow(Up|Left)$/.test(e.key) ? -1 : 0; if (!step) return; e.preventDefault(); l[(i + step + l.length) % l.length].focus();
   });
+  document.addEventListener('input', function (e) { if (e.target.id === 'xtp') extraTyped(e.target.value); });
   addEventListener('hashchange', function () { shut(); draw(); var h = $('#page h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });
   document.addEventListener('DOMContentLoaded', draw);
   return { draw: draw, pop: pop, shut: shut, rate: rate, scene: scene };
