@@ -1,0 +1,31 @@
+/* The lab page for a star with no simulation yet: the labs' frame, with the website's own lesson and check where the simulation would be */
+.app{grid-template-columns:minmax(0,1fr)}
+.main{grid-template-columns:112px minmax(0,1fr)}
+.tools-open .main{grid-template-columns:minmax(0,1fr)}.tools-open .rail{display:none}      /* room for the calculator beside the question */
+.one .main{grid-template-columns:minmax(0,1fr)}.one .rail{display:none}
+.app .top :is(a,button):focus-visible{outline:3px solid var(--link);outline-offset:2px}
+@media(max-width:1300px){#feedBtn span{display:none}}
+@media(min-width:761px) and (max-width:1250px){.app .top #modeSeg button{min-width:0;width:170px;padding-left:12px;padding-right:12px}}
+.stage{padding:0}
+#work{visibility:hidden;flex:1;width:100%;min-height:0;border:0;border-radius:inherit;background:var(--card)}
+.app .top .tool{text-transform:none!important;letter-spacing:0!important;font-size:1rem;min-height:40px}
+.app .rail .tile{text-transform:none!important;letter-spacing:.02em!important;text-decoration:none;font-size:1.05rem!important;padding:20px 4px 8px!important;min-height:64px!important}
+@media(max-width:760px){
+ body{overflow:auto}
+ .app{height:100dvh}
+ .top{flex-wrap:wrap;gap:8px 6px;padding:8px 10px}
+ .brand{flex:1 1 90px;gap:6px;min-width:0}
+ .ways{gap:6px;padding:0}
+ .seg{order:5;width:100%}.seg button{flex:1;justify-content:center}
+ .tool span{max-width:34vw;overflow:hidden;text-overflow:ellipsis}
+ #homeLink span,#toolsBtn span,#feedBtn span{display:none}
+ .main{grid-template-columns:minmax(0,1fr);padding:8px}
+ .rail{display:none}
+}
+@media(min-width:761px) and (max-height:760px){      /* the tabs share the top line, so a question never needs scrolling on a short laptop screen */
+ .app .top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto;gap:0;padding:8px 16px 0;align-items:end}
+ .app .top .brand{grid-column:1;grid-row:1;align-self:center}
+ .app .top #modeSeg{grid-column:2;grid-row:1;position:static;margin:0;transform:none}
+ .app .top .ways{grid-column:3;grid-row:1}
+}
+.ways{display:flex;gap:10px;justify-content:flex-end;align-self:center;padding-bottom:6px}

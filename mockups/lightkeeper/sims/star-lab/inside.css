@@ -1,0 +1,33 @@
+/* Laid over the website's own pages while they are inside a lab: the lab's colours, and no main menu.
+   --lab-* are the lab's colours (core/labs.css), handed over by star-lab.js. The names on the left are the website's (tokens.css). */
+:root{
+ --lt-page:var(--lab-card);--lt-sky:var(--lab-card);--stu-warm:var(--lab-card);--lt-card:var(--lab-card);--lt-mist:var(--lab-card2);--lt-select:var(--lab-sel);--lt-track:var(--lab-line);
+ --lt-ink:var(--lab-text);--lt-soft:#B4C2CC;--lt-line:var(--lab-line2);--lt-edge:#7D93A1;--lt-link:var(--lab-link);
+ --lt-main:var(--lab-right);--lt-main-hover:var(--lab-link);--lt-main-press:var(--lab-right);--lt-white:var(--lab-bg);
+ --stu-right:#5FD0A5;--stu-right-fill:#0E2F27;--stu-wrong:#FFA366;--stu-wrong-fill:#38200F;--stu-off:var(--lab-line);
+ --stu-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FD0A5' stroke-width='5'%3E%3Cpath d='M4 13l5.5 5.5L20 6.5'/%3E%3C/svg%3E");
+ --stu-cross:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFA366' stroke-width='5'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E");
+ --lt-shadow:none
+}
+body{--bar:0px!important;--font-head:"Barlow Condensed Lab","Nunito Sans",sans-serif;--font-body:"Barlow Condensed Lab","Nunito Sans",sans-serif;font-family:var(--font-body);letter-spacing:.02em}
+.bar,body .fbend{display:none!important}      /* the lab's own bar has Feedback */
+sup.pw{font-size:.72em;line-height:0;vertical-align:.45em;font-weight:inherit}
+.p-run .wrap{padding:0;margin:0;width:100%;max-width:none}
+.p-run .card{min-height:100vh;border:0;border-radius:0}
+@media(min-width:761px){.p-run .card{height:100vh;min-height:0}.p-run .card .ph{min-height:52px}}
+@media(min-width:761px) and (max-height:560px){.p-run .card .ph{min-height:42px}.p-run .card .bd{padding-top:8px;padding-bottom:4px}.p-run .card .ft{padding-top:6px!important;padding-bottom:6px!important}.p-run .card.f6 .ft{min-height:0}.p-run .card[data-type=spot] .ft{min-height:66px!important}.p-run .card .spot .say.on{margin-top:5px;padding-top:4px;padding-bottom:4px}.p-run .card .bd li{font-size:17px;line-height:23px}}
+#ltDrawer{--lt-main:#2673A6;--lt-main-hover:#2F82B9;--lt-white:#FFFFFF}
+@media(min-width:1101px){.p-run #ltDrawer.drawer:not(:has(.pbk)){width:410px}.p-run.lt-open .wrap{margin:0!important;width:calc(100% - 410px)!important}.p-run.lt-open .ph{padding:0 26px 0 12px}}
+.panel.result .end a[href^="#star/"],.panel.result a.quiet[href^="#star/"]{display:none}      /* the lab's bar has this button already */
+.top{display:none!important}      /* the lab's own bar already names the star */
+.top+.wrap{padding:0;margin:0;width:100%;max-width:none}.top+.wrap .panel{margin:0;border:0;border-radius:0}
+@media(min-width:761px) and (max-height:680px){#ltDrawer .fx{zoom:.94}}      /* the whole calculator shows beside the question on a short laptop screen */
+@media(min-width:761px) and (max-height:600px){#ltDrawer .fx{zoom:.83}}
+.p-run .card .bd :is(.opt,li,button) :is(b,i,.l){font-size:max(16px,1em)}
+/* beside the calculator, the longest questions: a smaller space for the reason, in two columns where it needs them */
+@media(min-width:1101px) and (max-height:640px){
+ .p-run.lt-open .card[data-type=columns] .ft{min-height:0!important;height:142px;padding:5px 12px!important}
+ .p-run.lt-open .card[data-type=columns] .ft .say.on{display:block!important;columns:2;column-gap:16px;padding:5px 10px!important;margin:0;font-size:16px!important;line-height:20px!important}
+ .p-run.lt-open .card[data-type=columns] .ft .fbw{display:grid;break-inside:avoid}
+}
+@media(min-width:1101px) and (max-height:560px){.p-run.lt-open .card[data-type=twotier] .ft{min-height:0!important;height:136px}}
