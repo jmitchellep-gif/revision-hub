@@ -133,6 +133,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 18 | `HANDOVER.md` section 4 and the visual guide, section 8 | The rocket is the real Starship V3; the guide says "keep the approved exterior" | John, 22 Dec: the rocket will change to a predicted future Starship | Update both once John picks the design |
 | 19 | `docs/BUILD-STANDARDS.md` (John's master) and `CLAUDE.md`, Images lines | Gemini makes images, ChatGPT upscales | John, 22 Dec: ChatGPT makes them, and the visual guide says the same | John changes his master if he wants to. New wording for `CLAUDE.md` is with him |
 | 20 | `docs/visual-guide.md` sections 2 and 3; `CLAUDE.md`, theme | Study pages have a solid midnight background | John, 22 Dec: "inviting (not black)" | Update both once ChatGPT's light look is chosen |
+| 21 | `CLAUDE.md`, this project's own rules | Nothing about who leads on design | John, 23 Dec: new roles for John, Claude and ChatGPT | Add: "Roles (John, 23 Dec): John has final approval, ChatGPT leads on design, Claude leads on development. Design briefs, reviews and approved mock-ups go through `design-collaboration/`. Claude challenges a brief where it has concerns, and builds only what John has approved." |
 
 **Added while writing the checklists, for John's OK:** what counts as a Blocker, Must fix or Polish (`review.md`; the plan named the three but didn't define them), and the check that one signed-in student can't see another's data (`engine.md`); and which small fixes can skip the gate's reviewer (`common.md`).
 
