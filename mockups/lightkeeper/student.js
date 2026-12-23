@@ -201,9 +201,9 @@ const MOMENTS=[...(NEXT?[["jump","Jump ahead",`${STUDENTS[NEXT].name}, ${STUDENT
 const css=`.lkd-pill{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:900;display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;padding:12px 6px;min-width:30px;border-radius:10px 0 0 10px;border:1px solid var(--change-edge);border-right:0;background:var(--change);color:var(--ink);font:700 16px/1.2 "Nunito Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 .lkd-pill:hover,.lkd-pill:focus-visible,.lkd-pill[aria-expanded="true"]{border-color:var(--sel-edge);background:var(--sel);outline:none}
 .lkd-pill svg{transform:rotate(90deg)}
-@media (max-width:600px){.lkd-pill{top:auto;bottom:96px;transform:none;padding:8px 4px;min-width:0;opacity:.75}.lkd-pill svg{transform:none}.lkd-pill>:not(svg){display:none}}
+@media (max-width:600px){.lkd-pill{top:auto;bottom:96px;transform:none;padding:8px 4px;min-width:0;opacity:.75}.lkd-pill svg{transform:none}.lkd-pill:not(.lkd-flow)>:not(svg){display:none}.lkd-pill.lkd-flow{position:relative;z-index:5;right:auto;bottom:auto;opacity:1;transform:none;writing-mode:horizontal-tb;margin:0 auto;padding:10px 16px;min-height:48px;border-right:1px solid var(--change-edge);border-radius:10px;box-shadow:none}.lkd-foot.lkd-flow{display:block;position:relative;z-index:5;padding:24px 0 32px}}
 .lkd-pill .k{font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:800}
-.lkd-pan{position:fixed;right:40px;top:50%;transform:translateY(-50%);z-index:901;width:min(400px,calc(100vw - 56px));max-height:calc(100vh - 24px);overflow:auto;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.6);color:var(--ink);font:15px/1.45 "Nunito Sans",system-ui,sans-serif;padding:14px;display:none}
+.lkd-pan{box-sizing:border-box;position:fixed;right:40px;top:50%;transform:translateY(-50%);z-index:901;width:min(400px,calc(100vw - 56px));max-height:calc(100vh - 24px);overflow:auto;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.6);color:var(--ink);font:15px/1.45 "Nunito Sans",system-ui,sans-serif;padding:14px;display:none}
 .lkd-pan.open{display:block}
 .lkd-pan h3{margin:4px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:800}
 .lkd-pan h3+p{margin:-4px 0 8px;color:var(--dim);font-size:13px}
@@ -225,7 +225,9 @@ const css=`.lkd-pill{position:fixed;right:0;top:50%;transform:translateY(-50%);z
 .lkd-btn:hover,.lkd-btn:focus-visible,.lkd-seg button:hover{border-color:var(--sel-edge);outline:none}
 .lkd-lab{font-weight:700;font-size:14px;color:var(--mut)}
 .lkd-grow{flex:1}
-.lkd-note{margin:10px 0 0;color:var(--dim);font-size:12.5px}`;
+.lkd-note{margin:10px 0 0;color:var(--dim);font-size:12.5px}
+.lkd-foot{display:contents}
+@media (max-width:600px){.lkd-pan{left:16px;right:16px;width:auto}}`;
 const ICU='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const ICR='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 010 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function build(){
@@ -238,7 +240,9 @@ function build(){
  <h3>Show me</h3><div class="lkd-mo">${MOMENTS.map(([k,n,d,u])=>`<a href="${k==="jump"?"":HERE}${u()}" data-m="${k}">${esc(n)}<span>${esc(d)}</span></a>`).join("")}</div>
  <div class="lkd-row"><span class="lkd-lab">Story</span><span class="lkd-seg" role="group" aria-label="Story mode"><button type="button" data-story="on" aria-pressed="${story}">On</button><button type="button" data-story="off" aria-pressed="${!story}">Off</button></span><span class="lkd-grow"></span>${S?`<button type="button" class="lkd-btn" data-reset>${ICR}Reset ${esc(S.name)}</button>`:""}</div>
  <p class="lkd-note"><a href="${HERE}../../mockups.html" style="color:var(--info)">Every page</a></p>`;
- document.body.appendChild(pan);document.body.appendChild(pill);
+ const foot=document.createElement("div");foot.className="lkd-foot";foot.appendChild(pill);document.body.appendChild(pan);document.body.appendChild(foot);
+ // on phones a page that scrolls gets the button at its foot, so it never floats over the page (coordinator, 23 Dec); a page that fills the screen keeps it in the corner
+ const flow=()=>{const on=document.documentElement.scrollHeight-(pill.classList.contains("lkd-flow")?foot.offsetHeight:0)>innerHeight+8;pill.classList.toggle("lkd-flow",on);foot.classList.toggle("lkd-flow",on)};addEventListener("load",flow);addEventListener("resize",flow);addEventListener("hashchange",()=>setTimeout(flow,50));if(window.ResizeObserver)new ResizeObserver(flow).observe(document.body);flow();
  const open=v=>{pan.classList.toggle("open",v);pill.setAttribute("aria-expanded",v)};
  pill.addEventListener("click",e=>{e.stopPropagation();open(!pan.classList.contains("open"))});
  pan.addEventListener("click",e=>{e.stopPropagation();const sb=e.target.closest("[data-story]");if(sb){set("lk-game",sb.dataset.story);location.href=HERE+(sb.dataset.story==="off"?"home-plain.html":"home-7.html");return}
