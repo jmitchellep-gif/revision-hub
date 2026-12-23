@@ -282,7 +282,7 @@ window.Run = (function () {
   function paint(keepFocus) {
     var f = keepFocus && document.activeElement, sel = f && f.dataset && f.dataset.f ? '[data-f="' + f.dataset.f + '"]' + (f.dataset.i != null ? '[data-i="' + f.dataset.i + '"]' : '') : null;
     keep(); var c = document.querySelector('.card'), t = document.createElement('div'); t.innerHTML = draw();
-    if (!c) return;
+    if (!c || !c.querySelector('.ft') || !t.querySelector('.card')) return;
     var had = c.querySelector('.ft').style.minHeight, cls = c.className;
     c.replaceWith(t.querySelector('.card')); c = document.querySelector('.card'); c.className = cls; c.querySelector('.ft').style.minHeight = had; placeTags();
     if (sel) { var e = c.querySelector(sel); if (e) e.focus(); }
@@ -314,7 +314,7 @@ window.Run = (function () {
       if (f === 't1' || f === 't2') { r = (r || [null, null]).slice(); r[f === 't1' ? 0 : 1] = n; }
       if (/^c\d$/.test(f)) { r = (r || it.columns.map(function () { return null; })).slice(); r[+f[1]] = n; }
       if (f === 'line') r = { line: n }; if (f === 'fix') r = { line: r.line, fix: n };
-      if (f === 'put') place(it, i, n, null); if (f === 'take') { r = r.slice(); r[r.indexOf(n)] = null; }
+      if (f === 'put') { if (e.isTrusted && innerWidth <= 760 && Date.now() - put < 350) return; put = Date.now(); place(it, i, n, null); }     // on a phone the list moves up under the finger if (f === 'take') { r = r.slice(); r[r.indexOf(n)] = null; }
       if (f !== 'put') run.resp[i] = r; paint(true);
       if (f === 'put' || f === 'take') { var on = f === 'take' ? document.querySelector('.card [data-f=put][data-i="' + n + '"]') : document.querySelector('.card [data-f=put]') || document.querySelector('.act .gold'); if (on) on.focus({ preventScroll: true }); }
       return;
@@ -335,7 +335,7 @@ window.Run = (function () {
     if (k == null) k = r.indexOf(null); if (k < 0) return;
     if (from >= 0) r[from] = r[k]; r[k] = n; run.resp[i] = r;
   }
-  var lift = null, dropped = 0;
+  var lift = null, dropped = 0, put = 0;
   function onDown(e) { var b = run && e.target.closest('.card .mv1'); if (b && !e.button && e.pointerType !== 'touch') lift = { el: b, x: e.clientX, y: e.clientY, n: +b.dataset.i }; }
   function onMove(e) {
     if (!lift) return; var dx = e.clientX - lift.x, dy = e.clientY - lift.y; if (!lift.on && Math.abs(dx) + Math.abs(dy) < 8) return;
@@ -345,6 +345,7 @@ window.Run = (function () {
   function under(e) { return [].filter.call(document.querySelectorAll('.card [data-slot]'), function (l) { var q = l.getBoundingClientRect(); return e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top - 5 && e.clientY <= q.bottom + 5; })[0]; }
   function onUp(e) {
     var g = lift; lift = null; if (!g || !g.on || !run) return; dropped = Date.now(); var at = e.type === 'pointerup' && under(e), i = run.pos, it = find(run.steps[i]);
+    if (it.type !== 'order' || run.done[i]) return paint();
     if (at) place(it, i, g.n, +at.dataset.slot); else if (e.type === 'pointerup' && g.el.dataset.f === 'take') run.resp[i] = run.resp[i].map(function (x) { return x === g.n ? null : x; });
     paint();
   }
