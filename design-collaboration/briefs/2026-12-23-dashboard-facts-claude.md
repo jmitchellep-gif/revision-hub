@@ -93,7 +93,8 @@ All use the Physics course. Each link opens Home with story mode off.
 - Student led: teachers don't set work, and guidance never blocks a student.
 - It fits a laptop screen with no forced scroll. On phones, simplify by putting things behind buttons.
 - Result colours: red, two blues and green, obviously different at a glance. Confidence keeps red, amber and green.
-- One target grade that the student sets. The site never suggests a grade.
+- One target grade, entered by the student or imported (John, 24 Dec: it is the same thing as a predicted grade). The site never suggests a grade.
+- Average exam grade (John, 24 Dec): school exams and full timed papers count, including 30-mark topic papers. The threshold is 30 marks. Exam question practice does not count.
 - No instruction text. Hover detail goes beside its label. "Website", never "app".
 - Tools (calculator, equations, specification) are to hand everywhere.
 

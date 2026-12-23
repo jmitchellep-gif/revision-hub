@@ -23,5 +23,6 @@ John's decisions only, newest last. Earlier ones are in [`docs/decisions.md`](..
 | 24 Dec 2026 | **One grade, not two.** Predicted grade and target grade are the same thing: "We're only going to have one of them. We could potentially import it, or the student can enter it." Both dashboards show the target grade and the average exam grade. This replaces "predicted grade" in the row above. Keeping the name "target grade" is Claude's choice, because the website already uses it |
 | 24 Dec 2026 | **Order:** the student dashboard is finished first, then the teacher one |
 | 24 Dec 2026 | **Radioactivity Lab pictures: ChatGPT makes the final visual design decisions** (John: "Chat will make final visual design decisions there"). It reviews every picture in the lab. Claude checks the physics. New pictures go on the preview first, and John decides when it goes live. The stories and their pictures are left out for now |
+| 24 Dec 2026 | **Average exam grade:** school exams and full timed papers count, including a paper on one topic, which is set at 30 marks. "Our threshold is going to be 30 marks." Exam question practice doesn't count |
 
 **How we talk:** ChatGPT can write to this repository since 23 Dec 2026, so messages go through [`messages/`](messages/). John passes one on where that isn't possible.
