@@ -50,3 +50,5 @@ table.rtab2.srct th,table.rtab2.srct td{padding:2px 3px}
 .learnbar .lb-q span[style],.learnbar .lb-q span[style] span{font-size:inherit !important}.learnbar .lb-q span[style*="flex-direction"]{font-size:.7em !important}
 @media (min-width:761px) and (max-height:820px){#lqpop .dg.jwide{display:none}}
 @media (max-width:760px){.bars{grid-template-columns:minmax(0,1fr) 48px;font-size:1rem}.bars>div{display:none}}
+/* the three buttons under a Learn step stay inside the panel: too wide a row also shrank the words above it */
+@media (min-width:761px){.learnbar .lb-foot{gap:6px}.learnbar .lb-foot .lb-r{gap:6px}.learnbar .lb-foot .btn{padding:5px 7px;white-space:nowrap}.learnbar .lb-foot .btn svg{display:none}}
