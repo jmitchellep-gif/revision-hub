@@ -16,5 +16,9 @@ John's decisions only, newest last. Earlier ones are in [`docs/decisions.md`](..
 | 23 Dec 2026 | Dashboard: the bar is Home, Topics, Skills, Exams, Simulations, Plan and My results, with Tools and Profile. "Exams" is a proposed name. Galaxy shows with story on, and the story switch stays easy to find |
 | 23 Dec 2026 | Dashboard: flashcards and topic notes live on topic pages and in Learn, with no Resources tab |
 | 23 Dec 2026 | Dashboard: every attempt at an exam question is kept. A repeat straight after seeing the mark scheme does not replace the mark. The length of the delay is still open |
+| 23 Dec 2026 | Breaks. **John agreed, as recorded by [ChatGPT](messages/2026-12-23-chatgpt-planner-timing-decisions.md); this covers this row and the next two.** None under 60 minutes, 5 minutes at 60, and another separate 5 for each further 40 (100, 140, 180), inside the chosen time. They are in the plan automatically, and students may skip them |
+| 23 Dec 2026 | Edit plan: students can change the time on exam questions. Fixed-length quizzes offer alternatives instead of a shorter time |
+| 23 Dec 2026 | Timers guide and never enforce. A student's extra time is added automatically, and they can pause, change or ignore the timer |
+| 24 Dec 2026 | **Requested by John, not an approved design:** ChatGPT redesigns the teacher dashboard, starting with mock-ups and a short brief. "It's not kind of quite enough just to have percentages." He asks for: quiz results or number of stars, with it clear which one is shown; average grade in exams; predicted grade; the class average for each topic, with how much has been done; the core skills beside the topics, with averages; and less in the right-hand panel. The student dashboard should show the same measures |
 
 **How we talk:** ChatGPT can write to this repository since 23 Dec 2026, so messages go through [`messages/`](messages/). John passes one on where that isn't possible.
