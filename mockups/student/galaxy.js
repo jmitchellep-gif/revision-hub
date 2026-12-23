@@ -23,8 +23,8 @@ window.Galaxy = (function () {
   function ready() {
     var f = document.getElementById('sky'); if (!f) return;
     f.addEventListener('load', function () {
-      var w = f.contentWindow, mk = S.base.skills, root = w.document.documentElement, up = false, hit = w.hitTest, on = w.focusOn, home = w.home;
-      function here(t) { if (f.isConnected && /^#galaxy/.test(location.hash)) history.replaceState(null, '', '#galaxy' + (t ? '/' + t : '')); root.classList.toggle('arm', !!t); }
+      var w = f.contentWindow, mk = S.base.skills, up = false, hit = w.hitTest, on = w.focusOn, home = w.home;
+      function here(t) { if (f.isConnected && /^#galaxy/.test(location.hash)) history.replaceState(null, '', '#galaxy' + (t ? '/' + t : '')); }
       /* the glow at the centre is this student's core skills */
       w.LK_STUDENT = { core: { mk: mk, level: mk.reduce(function (a, b) { return a + b; }, 0) / 12 } }; w.refresh(true);
       /* stars open in this view, not on the older topic pages */
@@ -35,9 +35,6 @@ window.Galaxy = (function () {
       w.hitTest = function (x, y) { var h = hit(x, y); return up && h && h.disc ? { topic: { i: h.disc.t - 1 } } : h; };
       ['pointerup', 'click', 'keydown'].forEach(function (e) { w.addEventListener(e, function () { up = true; setTimeout(function () { up = false; }); }, true); });
       w.addEventListener('pointerdown', Pages.shut); w.addEventListener('keydown', function (e) { if (e.key === 'Escape' && Pages.shut()) e.stopImmediatePropagation(); }, true);
-      /* an arm's list of names runs down the right, so the key sits on the left; on a phone the names need the whole width and say each stage themselves */
-      var css = w.document.createElement('style'); css.textContent = '.mkey{right:auto;left:12px}@media(max-width:600px){.arm .mkey{display:none}}'; w.document.head.appendChild(css);
-      if (/\/\d$/.test(location.hash)) root.classList.add('arm');
       setTimeout(function () { if (!f.isConnected) return; held = {}; write(KEY, stages()); w.refresh(); }, WAIT);
     });
   }
