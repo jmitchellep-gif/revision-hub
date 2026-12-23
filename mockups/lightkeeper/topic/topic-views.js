@@ -45,7 +45,7 @@ function rich(t){
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   // an equation never breaks across lines (John): a formula or value given in square brackets stays whole, and so do the sides of "="
-  t = t.replace(/(^|[^\[])\[([^\[\]]{2,120} = [^\[\]]{1,120})\](?!\])/g, function(m, a, f){ var v = /^.*? = (?:assume )?[\d−\-]/.test(f) || /^assume /.test(f) && /= [\d−\-]/.test(f);
+  t = t.replace(/(^|[^\[])\[([^\[\]]{2,120} = [^\[\]]{1,120})\](?!\])/g, function(m, a, f){ var r = f.replace(/^.*? = /, ""), v = /^[\d−\-]/.test(r) && !r.split(/\s+/).some(function(w){ return /[a-z]{3,}/i.test(w); });
     return a + (v ? "[" + f.replace(/ (\S+) = (.*)$/, function(_, w, r){ return ' <span class="nobr">' + w + " = " + r + "]</span>"; }).replace(/^(?!.*nobr)/, "") : '<span class="eq weq">[' + f + "]</span>"); }).replace(/(\S) = (?=[^\s_])/g, "$1&nbsp;=&nbsp;");
   // a number never parts from its unit at a line end; "m / s" printed as "m/s"
   t = t.replace(/\b([mk]?m) \/ (s|h)\b/g, "$1/$2").replace(/(\d) ?x ?(?=\d)/g, "$1 × ").replace(/\b(mm|cm|km|m|s)([23])\b/g, "$1<sup>$2</sup>").replace(/ × (?=10)/g, "&nbsp;×&nbsp;").replace(/(\S) ([×÷]) (?=\S)/g, "$1&nbsp;$2&nbsp;").replace(/([\d)²³⁰-⁹]) \/ (?=\S)/g, "$1&nbsp;/&nbsp;").replace(/(\d) (?=\d{3}\b)/g, "$1&nbsp;").replace(/(\S) (?=\([a-zA-Zµ]{1,3}\))/g, "$1&nbsp;").replace(/(\d) (?=(?:[kMmµ]?(?:m\/s|m|s|A|V|W|J|N|g|Hz|Pa|C)|kg|Ω|°C?|K|h|cm|mm|km|N m|N cm|minutes|years|days)(?![A-Za-z]))/g, "$1&nbsp;");
