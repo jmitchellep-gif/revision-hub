@@ -3012,6 +3012,297 @@
    ]
   },
   {
+   "id": "S60-91",
+   "star": "S60",
+   "spec": "P8.2",
+   "type": "twotier",
+   "level": 2,
+   "stem": "On a dark night, the brightest star in the sky looks like a brilliant point of light. The Andromeda galaxy looks like a faint, fuzzy smudge.",
+   "tier1": {
+    "q": "Which of the two contains more stars?",
+    "options": [
+     {
+      "t": "The Andromeda galaxy",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The bright star",
+      "ok": false,
+      "why": "A star's brightness doesn't tell you how many stars there are. Andromeda is a galaxy of billions of stars; it looks faint because it is so far away."
+     },
+     {
+      "t": "They contain about the same",
+      "ok": false,
+      "why": "A galaxy is a collection of billions of stars, so Andromeda holds far more than the star does."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Andromeda holds billions of stars, but it is much further away.",
+      "ok": true,
+      "why": "",
+      "sup": "The Andromeda galaxy"
+     },
+     {
+      "t": "Brighter objects in the night sky must contain more stars.",
+      "ok": false,
+      "why": "How bright something looks depends on how far away it is, too. Andromeda is millions of light years away, so its billions of stars look faint.",
+      "sup": "The bright star"
+     },
+     {
+      "t": "Andromeda is a cloud of gas inside the Milky Way, lit by nearby stars.",
+      "ok": false,
+      "why": "Andromeda is a separate galaxy of billions of stars, far beyond the Milky Way.",
+      "sup": "The bright star"
+     },
+     {
+      "t": "Every point or smudge of light in the sky is a single star.",
+      "ok": false,
+      "why": "Some smudges are whole galaxies. Andromeda is a galaxy of billions of stars, so far away that they blur together.",
+      "sup": "They contain about the same"
+     }
+    ]
+   },
+   "feedback": "A galaxy is a large collection of billions of stars. Andromeda looks faint only because it is so far away; the bright star is much nearer, inside the Milky Way.",
+   "key_terms": [
+    "galaxy",
+    "star"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S60-08",
+    "S60-09",
+    "S60-11",
+    "S60-16",
+    "S60-17",
+    "S60-30",
+    "S60-64",
+    "S60-84"
+   ]
+  },
+  {
+   "id": "S60-92",
+   "star": "S60",
+   "spec": "P8.2",
+   "type": "spot",
+   "level": 3,
+   "stem": "On a clear night, a student can see thousands of stars. She writes about them.",
+   "lines": [
+    "All the stars I can see belong to our solar system.",
+    "So our solar system contains thousands of stars.",
+    "So our solar system is a galaxy, like the Milky Way.",
+    "Other galaxies lie far beyond the Milky Way."
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Our solar system has only one star: the others are in the Milky Way.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Our solar system has only one star: the others are in other galaxies.",
+      "ok": false,
+      "why": "Nearly every star you can see by eye is in the Milky Way. Other galaxies are so far away that their stars can't be seen one by one."
+     },
+     {
+      "t": "Our solar system has only one star: the others are planets lit by it.",
+      "ok": false,
+      "why": "Only a few planets can be seen, and they don't twinkle like stars. The stars are other suns, in the Milky Way."
+     },
+     {
+      "t": "Our solar system has only one star: the others belong to no galaxy.",
+      "ok": false,
+      "why": "The stars we see are part of a galaxy: the Milky Way, which has billions of stars, including the Sun."
+     }
+    ]
+   },
+   "feedback": "Our solar system has one star, the Sun. Nearly all the stars we see at night are other stars in the Milky Way, a galaxy of billions of stars. Our solar system is a tiny part of it.",
+   "key_terms": [
+    "solar system",
+    "Milky Way",
+    "galaxy"
+   ],
+   "carried": [
+    1,
+    2
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S60-06",
+    "S60-13",
+    "S60-15",
+    "S60-18",
+    "S60-20",
+    "S60-22",
+    "S60-61",
+    "S60-62",
+    "S60-81"
+   ]
+  },
+  {
+   "id": "S60-93",
+   "star": "S60",
+   "spec": "P8.2",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Suppose a typical galaxy holds about as many stars as the Milky Way. How does the number of stars in the whole universe compare with the number in the Milky Way?",
+   "options": [
+    {
+     "t": "There are billions of times as many.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "There are a few billion more stars.",
+     "ok": false,
+     "why": "That adds one galaxy's worth. The universe has billions of galaxies, each with billions of stars, so multiply: billions of times as many."
+    },
+    {
+     "t": "There are about twice as many stars.",
+     "ok": false,
+     "why": "That would mean only two galaxies. The universe holds billions of galaxies, so it has billions of times as many stars."
+    },
+    {
+     "t": "There are about the same number.",
+     "ok": false,
+     "why": "The Milky Way is just one of billions of galaxies, so the universe has billions of times as many stars."
+    }
+   ],
+   "feedback": "The universe is a collection of billions of galaxies, and each holds billions of stars. With billions of galaxies like the Milky Way, the universe holds billions of times as many stars as the Milky Way does.",
+   "key_terms": [
+    "universe",
+    "galaxy",
+    "star"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S60-05",
+    "S60-10",
+    "S60-12",
+    "S60-14",
+    "S60-19",
+    "S60-23",
+    "S60-26",
+    "S60-29",
+    "S60-31",
+    "S60-63",
+    "S60-82"
+   ]
+  },
+  {
+   "id": "S60-94",
+   "star": "S60",
+   "spec": "P8.2",
+   "type": "mcq",
+   "level": 3,
+   "stem": "The Milky Way galaxy is shaped like a flat disc of stars. On a dark night it looks like a faint band of light stretching across the sky. Why do we see it as a band?",
+   "options": [
+    {
+     "t": "We are inside the disc, looking along it.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It is a band of gas inside our solar system, lit by the Sun.",
+     "ok": false,
+     "why": "The band is the light of billions of distant stars. Our solar system has only one star, and it is inside the Milky Way."
+    },
+    {
+     "t": "It is another galaxy, seen edge-on from far beyond our solar system.",
+     "ok": false,
+     "why": "The Milky Way is our own galaxy, and our solar system is inside it. We see the band because we look along its disc from within."
+    },
+    {
+     "t": "Its stars are lined up in one row, all the same distance away.",
+     "ok": false,
+     "why": "The Milky Way's stars are spread through a huge flat disc. We are inside that disc, so looking along it we see a band."
+    }
+   ],
+   "feedback": "Our solar system is in the Milky Way, a galaxy of billions of stars spread out in a flat disc. Looking along the disc from inside it, we see so many distant stars that they merge into a faint band.",
+   "key_terms": [
+    "Milky Way",
+    "galaxy",
+    "solar system"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S60-33",
+    "S60-81"
+   ]
+  },
+  {
+   "id": "S60-95",
+   "star": "S60",
+   "spec": "P8.2",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A science-fiction story says: 'The spaceship left the Milky Way. Days later, it reached the edge of our solar system.' Why does this order not make sense?",
+   "options": [
+    {
+     "t": "The solar system is inside the Milky Way, so the ship leaves it first.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The Milky Way is inside the solar system, so it can't be left at all.",
+     "ok": false,
+     "why": "It is the other way round: our solar system is a tiny part of the Milky Way. The ship would leave the solar system first."
+    },
+    {
+     "t": "The Milky Way is the whole universe, so it has no edge to leave.",
+     "ok": false,
+     "why": "The Milky Way is one galaxy among billions. Our solar system is inside it, so the ship would leave the solar system first."
+    },
+    {
+     "t": "The solar system and the Milky Way are the same, so it can't leave one only.",
+     "ok": false,
+     "why": "Our solar system has one star; the Milky Way has billions. The solar system is inside the Milky Way, so it would be left first."
+    }
+   ],
+   "feedback": "Our solar system is in the Milky Way galaxy, and the Milky Way is one of billions of galaxies in the universe. A ship heading out would leave the solar system long before it left the Milky Way.",
+   "key_terms": [
+    "solar system",
+    "Milky Way",
+    "galaxy"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S60-18",
+    "S60-32",
+    "S60-61",
+    "S60-81"
+   ]
+  },
+  {
    "id": "S61-01",
    "star": "S61",
    "spec": "P8.3",
@@ -8150,6 +8441,143 @@
    ]
   },
   {
+   "id": "S62-91",
+   "star": "S62",
+   "spec": "P8.4",
+   "type": "spot",
+   "level": 3,
+   "stem": "A student explains why a comet keeps coming back to the Sun.",
+   "lines": [
+    "A comet moves in a very elliptical orbit around the Sun.",
+    "Close to the Sun, the Sun's gravitational force on it is strong.",
+    "Far from the Sun, the gravitational force on it is zero.",
+    "So far out, nothing pulls the comet back towards the Sun."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The force is never zero: gravity still acts far out, only weaker.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The force is never zero: far out, the comet's own speed pulls it back.",
+      "ok": false,
+      "why": "Speed isn't a force. The Sun's gravity, weaker but never zero, pulls the comet back."
+     },
+     {
+      "t": "The force is never zero: far out, the planets pull it back instead.",
+      "ok": false,
+      "why": "The planets' pulls are tiny and in many directions. It is the Sun's gravity, weaker but never zero, that turns the comet back."
+     },
+     {
+      "t": "The force is never zero: far out, the Sun's pull is at its strongest.",
+      "ok": false,
+      "why": "The Sun's pull is weakest when the comet is furthest away. It is weaker there, but it is never zero."
+     }
+    ]
+   },
+   "feedback": "The Sun's gravitational force on the comet gets weaker with distance, but it is never zero. Far out it is weak, but it still slows the comet and pulls it back towards the Sun.",
+   "key_terms": [
+    "gravitational force",
+    "comet",
+    "orbit"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S62-19",
+    "S62-23",
+    "S62-63",
+    "S62-64"
+   ]
+  },
+  {
+   "id": "S62-92",
+   "star": "S62",
+   "spec": "P8.4",
+   "type": "twotier",
+   "level": 3,
+   "stem": "Imagine that a satellite in orbit around the Earth suddenly stopped moving, while the Earth's gravity still pulled on it.",
+   "tier1": {
+    "q": "What would happen to the satellite?",
+    "options": [
+     {
+      "t": "Fall straight towards the Earth",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Stay still where it stopped",
+      "ok": false,
+      "why": "Gravity still pulls on it, and nothing balances that pull, so it would start to fall."
+     },
+     {
+      "t": "Keep moving in the same orbit",
+      "ok": false,
+      "why": "With no sideways motion, gravity can't bend its path into an orbit. It would fall straight down."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Gravity pulls it towards the Earth, and it no longer moves sideways.",
+      "ok": true,
+      "why": "",
+      "sup": "Fall straight towards the Earth"
+     },
+     {
+      "t": "Objects in orbit are weightless, so nothing pulls on them.",
+      "ok": false,
+      "why": "Gravity pulls on a satellite all the time; it is what keeps it in orbit. Without sideways motion, that pull makes it fall.",
+      "sup": "Stay still where it stopped"
+     },
+     {
+      "t": "Gravity acts only on objects that are already moving.",
+      "ok": false,
+      "why": "Gravity pulls on objects whether they are moving or not. A stopped satellite would fall straight towards the Earth.",
+      "sup": "Stay still where it stopped"
+     },
+     {
+      "t": "Gravity alone keeps it moving round, so its motion doesn't matter.",
+      "ok": false,
+      "why": "Gravity only bends a moving satellite's path. Without its sideways motion, gravity would pull it straight down.",
+      "sup": "Keep moving in the same orbit"
+     }
+    ]
+   },
+   "feedback": "An orbit needs two things: the satellite's sideways motion and the Earth's gravitational pull towards its centre. The pull bends the path into a circle. Take away the motion, and the pull makes it fall straight down.",
+   "key_terms": [
+    "gravitational force",
+    "orbit",
+    "artificial satellite"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S62-07",
+    "S62-31",
+    "S62-61",
+    "S62-82",
+    "S62-83"
+   ]
+  },
+  {
    "id": "S62-12",
    "star": "S62",
    "spec": "P8.5",
@@ -11388,6 +11816,78 @@
     "S62-24",
     "S62-62",
     "S62-84"
+   ]
+  },
+  {
+   "id": "S62-93",
+   "star": "S62",
+   "spec": "P8.5",
+   "type": "twotier",
+   "level": 3,
+   "stem": "Suppose astronomers find an object that orbits the Sun once every 76 years. Over each orbit, its distance from the Sun changes from about 1 to about 35 times the Earth's distance from the Sun.",
+   "tier1": {
+    "q": "Is the object more likely to be a planet or a comet?",
+    "options": [
+     {
+      "t": "A comet",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A planet",
+      "ok": false,
+      "why": "A planet's orbit is almost circular, so its distance from the Sun hardly changes. This distance changes hugely, so it is a comet."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Its distance changes hugely, so its orbit is very elliptical.",
+      "ok": true,
+      "why": "",
+      "sup": "A comet"
+     },
+     {
+      "t": "It takes more than a year to go round, which no planet does.",
+      "ok": false,
+      "why": "Many planets take longer than a year: Jupiter takes about 12 years. The clue is the hugely changing distance.",
+      "sup": "A comet"
+     },
+     {
+      "t": "Every orbit is an ellipse, so planets' distances change this much too.",
+      "ok": false,
+      "why": "Planets' orbits are almost circular, so their distances from the Sun change very little.",
+      "sup": "A planet"
+     },
+     {
+      "t": "It orbits the Sun, and only planets orbit the Sun.",
+      "ok": false,
+      "why": "Comets orbit the Sun too. Its very elliptical orbit is what marks it out as a comet.",
+      "sup": "A planet"
+     }
+    ]
+   },
+   "feedback": "Planets have almost circular orbits, so their distance from the Sun stays nearly the same. Comets have very elliptical orbits, coming close to the Sun and then going far out, so their distance changes hugely.",
+   "key_terms": [
+    "comet",
+    "planet",
+    "elliptical orbit"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S62-12",
+    "S62-15",
+    "S62-16",
+    "S62-17",
+    "S62-22",
+    "S62-62"
    ]
   },
   {

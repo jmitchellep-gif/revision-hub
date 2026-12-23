@@ -24666,6 +24666,97 @@
    "route": "4PH1"
   },
   {
+   "id": "S70-92",
+   "star": "S70",
+   "spec": "P2.22",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A metal rod is fixed into a plastic handle. A student holds only the handle and rubs the metal with a dry cloth. The metal rod stays charged. Why?",
+   "options": [
+    {
+     "t": "The handle insulates the rod, so charge can't flow away through her.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The handle turns the metal into an insulator, so its charge stays put.",
+     "ok": false,
+     "why": "The metal is still a conductor: its charge can spread over it. It just can't escape through the plastic handle."
+    },
+    {
+     "t": "The charge flows into the plastic handle and is stored there.",
+     "ok": false,
+     "why": "Plastic is an insulator, so charge doesn't flow into it. The charge stays on the metal, which the handle cuts off from her hand."
+    },
+    {
+     "t": "Rubbing moves protons onto the metal, and plastic stops them leaving.",
+     "ok": false,
+     "why": "Rubbing moves electrons, not protons. The plastic handle stops those electrons flowing to or from her hand."
+    }
+   ],
+   "feedback": "A metal held in the hand can't stay charged, because charge flows through the metal and the person to earth. An insulating handle breaks that path, so even a conductor can be charged by friction.",
+   "key_terms": [
+    "conductor",
+    "insulator",
+    "earth"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S70-05",
+    "S70-83"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S70-94",
+   "star": "S70",
+   "spec": "P2.22",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A charged polythene rod is hung up from a hook in the ceiling, so that it can be used again later. Which of these should it be hung from, so that it keeps its charge for longest?",
+   "options": [
+    {
+     "t": "A dry nylon thread",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A damp cotton thread",
+     "ok": false,
+     "why": "The water in a damp thread lets charge flow along it, so the charge leaks away to the ceiling. A dry nylon thread is an insulator."
+    },
+    {
+     "t": "A thin copper wire",
+     "ok": false,
+     "why": "Copper is a conductor, so charge flows along the wire and away through the building. A dry nylon thread insulates the rod."
+    },
+    {
+     "t": "A fine steel chain",
+     "ok": false,
+     "why": "Steel is a metal, so it conducts. Charge would flow up the chain and away. A dry nylon thread insulates the rod."
+    }
+   ],
+   "feedback": "Charge stays on the rod only if nothing it touches conducts the charge away. Metals conduct, and so does a damp thread. A dry plastic thread such as nylon is an insulator, so the charge stays put.",
+   "key_terms": [
+    "insulator",
+    "conductor"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S70-01",
+    "S70-06"
+   ],
+   "route": "4PH1"
+  },
+  {
    "id": "S70-07",
    "star": "S70",
    "spec": "P2.23",
@@ -25595,6 +25686,65 @@
     "S70-14"
    ],
    "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S70-93",
+   "star": "S70",
+   "spec": "P2.23",
+   "type": "spot",
+   "level": 3,
+   "stem": "A student writes up a test on a rod she has just rubbed.",
+   "lines": [
+    "I rubbed a polythene rod with a dry cloth.",
+    "I held it near a small charged ball hanging from a thread.",
+    "The ball swung towards the rod.",
+    "This proves the rod and the ball have opposite charges."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "That isn't proved: a charged ball is also attracted to an uncharged rod.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "That isn't proved: like charges attract, so they could have the same charge.",
+      "ok": false,
+      "why": "Like charges repel. The real problem is that a charged ball is pulled towards an uncharged object too."
+     },
+     {
+      "t": "That isn't proved: the rod's gravity could have pulled the ball towards it.",
+      "ok": false,
+      "why": "The gravitational pull between a rod and a small ball is far too small to see. The ball would also swing towards an uncharged rod."
+     },
+     {
+      "t": "That isn't proved: polythene can't be charged by rubbing with a cloth.",
+      "ok": false,
+      "why": "Polythene is an insulator and is easily charged by rubbing. The problem is that attraction happens with an uncharged rod too."
+     }
+    ]
+   },
+   "feedback": "Attraction doesn't prove two objects have opposite charges: a charged object also attracts an uncharged one. Only repulsion proves the two charges are the same type.",
+   "key_terms": [
+    "attract",
+    "repel",
+    "charge"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S70-08",
+    "S70-17",
+    "S70-18",
+    "S70-62"
+   ],
    "route": "4PH1"
   },
   {
@@ -26903,6 +27053,93 @@
     "S70-28",
     "S70-29",
     "S70-64"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S70-91",
+   "star": "S70",
+   "spec": "P2.24",
+   "type": "twotier",
+   "level": 3,
+   "stem": "In an experiment, a polythene rod rubbed with a dry cloth became negatively charged. A fresh piece of the same cloth was then used to rub an acetate rod, which became positively charged.",
+   "tier1": {
+    "q": "What charge does this second piece of cloth end up with?",
+    "options": [
+     {
+      "t": "Negative",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Positive",
+      "ok": false,
+      "why": "Rubbing doesn't always leave a cloth positive. The acetate became positive by losing electrons, and the cloth gained them."
+     },
+     {
+      "t": "None",
+      "ok": false,
+      "why": "The cloth is an insulator, so the electrons it gains stay on it. It ends up negatively charged."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "It gained the electrons that the acetate rod lost.",
+      "ok": true,
+      "why": "",
+      "sup": "Negative"
+     },
+     {
+      "t": "Rubbing made new negative charge in the cloth.",
+      "ok": false,
+      "why": "Rubbing never makes new charge: it only moves electrons. The acetate lost electrons, and the cloth gained them.",
+      "sup": "Negative"
+     },
+     {
+      "t": "A cloth always ends up positive when it is rubbed.",
+      "ok": false,
+      "why": "It depends on what it is rubbed with. With polythene the cloth loses electrons; with acetate it gains them.",
+      "sup": "Positive"
+     },
+     {
+      "t": "The cloth is an insulator, so it can't hold any charge.",
+      "ok": false,
+      "why": "Insulators hold charge well, because it can't flow away. The cloth keeps the electrons it gained.",
+      "sup": "None"
+     }
+    ]
+   },
+   "feedback": "Rubbing moves electrons from one material to the other. In this experiment, polythene took electrons from the cloth, but acetate gave electrons to it. So the acetate rod is left positive and its cloth negative, with equal and opposite charges.",
+   "key_terms": [
+    "electrons",
+    "positive",
+    "negative",
+    "friction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S70-20",
+    "S70-22",
+    "S70-23",
+    "S70-24",
+    "S70-26",
+    "S70-27",
+    "S70-28",
+    "S70-29",
+    "S70-30",
+    "S70-61",
+    "S70-64",
+    "S70-81",
+    "S70-82",
+    "S70-84"
    ],
    "route": "4PH1"
   },
@@ -30372,6 +30609,53 @@
    "route": "4PH1"
   },
   {
+   "id": "S72-91",
+   "star": "S72",
+   "spec": "P2.27",
+   "type": "multi",
+   "pick": "all",
+   "level": 1,
+   "stem": "Charge can build up when materials rub together. In which of these could a dangerous build-up of static charge happen? Choose all that apply.",
+   "options": [
+    {
+     "t": "Fuel flowing fast through a hose into an aircraft",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Flour dust blown along a pipe in a flour mill",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Water standing still in a closed metal tank",
+     "ok": false,
+     "why": "Nothing is rubbing, so no charge is moved. Charge builds up when materials rub, as fuel does against a hose."
+    },
+    {
+     "t": "A current in the copper wires of a lamp",
+     "ok": false,
+     "why": "A current flows round a complete circuit, so charge doesn't build up in one place. Static charge builds up when materials rub together."
+    }
+   ],
+   "feedback": "Static charge builds up when materials rub together, such as fuel flowing through a hose or dust blown through a pipe. A spark could then ignite the fuel or dust.",
+   "key_terms": [
+    "static charge",
+    "friction",
+    "spark"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S72-02",
+    "S72-08"
+   ],
+   "route": "4PH1"
+  },
+  {
    "id": "S72-20",
    "star": "S72",
    "spec": "P2.28",
@@ -31734,6 +32018,54 @@
     "S72-38",
     "S72-46",
     "S72-64"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S72-92",
+   "star": "S72",
+   "spec": "P2.28",
+   "type": "mcq",
+   "level": 1,
+   "stem": "In a photocopier, a drum is given an electric charge. Light reflected from the white parts of the page then falls on the drum. What does the light do to the parts of the drum it falls on?",
+   "options": [
+    {
+     "t": "It removes their charge.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It doubles their charge.",
+     "ok": false,
+     "why": "Light makes the drum conduct where it falls, so the charge there flows away. Those parts end up uncharged."
+    },
+    {
+     "t": "It makes them magnetic.",
+     "ok": false,
+     "why": "A photocopier uses static charge, not magnetism. The light removes the charge from the parts it falls on."
+    },
+    {
+     "t": "It makes them hot and sticky.",
+     "ok": false,
+     "why": "The drum isn't heated by the light. The light removes the charge from the parts it falls on."
+    }
+   ],
+   "feedback": "Where light falls on the drum, its charge is removed. The charge stays only where the dark parts of the page were, so the powder sticks there and the copy matches the page.",
+   "key_terms": [
+    "photocopier",
+    "charge"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S72-20",
+    "S72-21",
+    "S72-23",
+    "S72-62",
+    "S72-81"
    ],
    "route": "4PH1"
   }

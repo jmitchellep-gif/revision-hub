@@ -1232,6 +1232,77 @@
    ]
   },
   {
+   "id": "S22-91",
+   "star": "S22",
+   "spec": "P3.2",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A long slinky lies flat on a smooth table. A student moves one end quickly left and right across the table, again and again, without lifting it. A wave travels along the slinky, away from her hand.",
+   "tier1": {
+    "q": "What type of wave is this?",
+    "options": [
+     {
+      "t": "Transverse",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Longitudinal",
+      "ok": false,
+      "why": "The coils move left and right, at right angles to the slinky, and the wave travels along it. That makes it transverse."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The coils vibrate at right angles to the direction the wave travels.",
+      "ok": true,
+      "why": "",
+      "sup": "Transverse"
+     },
+     {
+      "t": "A transverse wave needs its coils to move up and down.",
+      "ok": false,
+      "why": "Transverse means the vibrations are at right angles to the direction of travel. Side to side counts, as long as it is across the slinky.",
+      "sup": "Longitudinal"
+     },
+     {
+      "t": "The coils stay flat on the table, which is the way the wave goes.",
+      "ok": false,
+      "why": "Staying flat on the table doesn't decide it. Compare the vibration with the direction of travel: left and right is at right angles to it.",
+      "sup": "Longitudinal"
+     },
+     {
+      "t": "The coils travel along the slinky, away from her hand.",
+      "ok": false,
+      "why": "The coils don't travel with the wave: each one moves left and right about its own place. Only the wave moves along.",
+      "sup": "Longitudinal"
+     }
+    ]
+   },
+   "feedback": "Transverse waves vibrate at right angles to the direction the wave travels; longitudinal waves vibrate parallel to it. The test is the angle to the direction of travel, not whether the motion is up and down.",
+   "key_terms": [
+    "transverse",
+    "longitudinal",
+    "vibration"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S22-01",
+    "S22-06",
+    "S22-07",
+    "S22-09",
+    "S22-81"
+   ]
+  },
+  {
    "id": "S22-11",
    "star": "S22",
    "spec": "P3.3",
@@ -4559,6 +4630,203 @@
    ]
   },
   {
+   "id": "S22-92",
+   "star": "S22",
+   "spec": "P3.3",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A buoy bobs up and down as waves pass it. It takes {t} s to rise {h} m from its lowest point to its highest point. What is the time period of the waves?",
+   "unit": {
+    "show": "s"
+   },
+   "variants": [
+    {
+     "t": 1.5,
+     "h": 1.2,
+     "answer": 3
+    },
+    {
+     "t": 2,
+     "h": 0.8,
+     "answer": 4
+    },
+    {
+     "t": 2.5,
+     "h": 1.6,
+     "answer": 5
+    },
+    {
+     "t": 3.5,
+     "h": 2.4,
+     "answer": 7
+    },
+    {
+     "t": 4,
+     "h": "1.0",
+     "answer": 8
+    },
+    {
+     "t": 1.2,
+     "h": 0.6,
+     "answer": 2.4
+    }
+   ],
+   "feedback": "Lowest point to highest point is only half of one complete wave. The buoy needs the same time again to get back down.\nTime period = 2 × {t}\n= {answer} s\nThe height it rises doesn't affect the time period.",
+   "key_terms": [
+    "time period",
+    "amplitude"
+   ],
+   "tests": {
+    "wrong_from": [
+     "t",
+     "t/2",
+     "4*t",
+     "h"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S22-18"
+   ]
+  },
+  {
+   "id": "S22-93",
+   "star": "S22",
+   "spec": "P3.3",
+   "type": "multi",
+   "pick": "all",
+   "level": 3,
+   "stem": "A wave has a time period of 0.02 s. Which of these are true? Choose all that apply.",
+   "options": [
+    {
+     "t": "50 waves pass a point each second.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A crest moves on by one wavelength during each period.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A point on the wave goes from crest to trough in 0.02 s.",
+     "ok": false,
+     "why": "Crest to trough is only half a complete wave, so it takes half the time period: 0.01 s."
+    },
+    {
+     "t": "Each particle is carried one wavelength along in 0.02 s.",
+     "ok": false,
+     "why": "The particles only vibrate about their own places. It is the wave pattern, such as a crest, that moves forward one wavelength each period."
+    },
+    {
+     "t": "Doubling the amplitude makes the time period 0.04 s.",
+     "ok": false,
+     "why": "The amplitude doesn't set the time period. The source sets the frequency, and so the time period, whatever the amplitude."
+    },
+    {
+     "t": "The wave travels a distance of 0.02 m each second.",
+     "ok": false,
+     "why": "The time period is a time, not a distance. It is the time for one complete wave to pass a point."
+    }
+   ],
+   "feedback": "The time period is the time for one complete wave to pass a point. In that time each crest moves on by one wavelength.\nFrequency = 1 ÷ time period\n= 1 ÷ 0.02\n= 50 Hz, so 50 waves pass each second.",
+   "key_terms": [
+    "time period",
+    "frequency",
+    "wavelength",
+    "amplitude"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S22-13",
+    "S22-14",
+    "S22-21",
+    "S22-25",
+    "S22-63",
+    "S22-82",
+    "S22-84"
+   ]
+  },
+  {
+   "id": "S22-95",
+   "star": "S22",
+   "spec": "P3.3",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A loudspeaker plays a steady note. Its sound wave travels through the air as compressions and rarefactions.",
+   "tier1": {
+    "q": "Does this sound wave have an amplitude?",
+    "options": [
+     {
+      "t": "Yes",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "No",
+      "ok": false,
+      "why": "Every wave has an amplitude. In sound, it is how far the air particles move from their rest positions as they vibrate."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Its air particles move away from their rest positions and back.",
+      "ok": true,
+      "why": "",
+      "sup": "Yes"
+     },
+     {
+      "t": "Its amplitude is the distance from one compression to the next.",
+      "ok": false,
+      "why": "That distance is the wavelength. The amplitude is how far each particle moves from its rest position.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Only transverse waves have crests, so only they have an amplitude.",
+      "ok": false,
+      "why": "Amplitude doesn't need crests. It is the greatest distance a particle moves from its rest position, along the wave or across it.",
+      "sup": "No"
+     },
+     {
+      "t": "Its air particles stay still, and only the pressure changes.",
+      "ok": false,
+      "why": "The air particles do move: they vibrate back and forth along the direction of travel. How far they move is the amplitude.",
+      "sup": "No"
+     }
+    ]
+   },
+   "feedback": "Amplitude is the greatest distance a point on the wave moves from its rest position. In a longitudinal sound wave the air particles vibrate back and forth about their rest positions, so the wave has an amplitude.",
+   "key_terms": [
+    "amplitude",
+    "longitudinal",
+    "compression",
+    "rarefaction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S22-04",
+    "S22-05",
+    "S22-11",
+    "S22-13"
+   ]
+  },
+  {
    "id": "S22-25",
    "star": "S22",
    "spec": "P3.4",
@@ -5070,6 +5338,80 @@
     "S22-27",
     "S22-51",
     "S22-63"
+   ]
+  },
+  {
+   "id": "S22-94",
+   "star": "S22",
+   "spec": "P3.4",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A student says: 'Waves transfer energy without transferring matter. So sound waves don't need any matter, and can travel through a vacuum.'",
+   "tier1": {
+    "q": "Is the student right?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "Sound can't travel through a vacuum. It carries no matter along, but it needs particles to pass its vibrations on."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Sound is passed on by vibrating particles, which don't travel with it.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "Sound carries air along with it, so it needs air to carry.",
+      "ok": false,
+      "why": "Sound carries no air along: each particle vibrates about its own place. It needs particles to pass the vibrations on.",
+      "sup": "No"
+     },
+     {
+      "t": "No matter is carried, so nothing is needed between the places.",
+      "ok": false,
+      "why": "Carrying no matter isn't the same as needing none. Sound needs particles to vibrate, though they stay in about the same place.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Sound carries only energy, so it can cross any gap.",
+      "ok": false,
+      "why": "Light can cross a vacuum, but sound can't. Sound passes energy from particle to particle, so it needs a material.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "Waves transfer energy and information without transferring matter. But sound is passed on by particles vibrating about their own places, so it needs a material: it can't cross a vacuum.",
+   "key_terms": [
+    "energy",
+    "matter",
+    "sound",
+    "vacuum"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S22-08",
+    "S22-28",
+    "S22-29",
+    "S25-62",
+    "S27-44",
+    "S27-45",
+    "S27-83"
    ]
   },
   {
@@ -14165,6 +14507,64 @@
    ]
   },
   {
+   "id": "S25-92",
+   "star": "S25",
+   "spec": "P3.10",
+   "type": "spot",
+   "level": 3,
+   "stem": "A student writes about the named parts of the electromagnetic spectrum.",
+   "lines": [
+    "Each named part covers a range of wavelengths.",
+    "Between one named part and the next, there is a gap with no waves.",
+    "So no wave has a wavelength between those of ultraviolet and x-rays.",
+    "All the parts travel at the same speed in a vacuum."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "There are no gaps: the spectrum is continuous, one part merging into the next.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "There are no gaps: radio waves fill the spaces between the other parts.",
+      "ok": false,
+      "why": "Radio waves are one part of the spectrum, at the long-wavelength end. There are no gaps because the spectrum is continuous."
+     },
+     {
+      "t": "There are no gaps: every named part covers the same range of wavelengths.",
+      "ok": false,
+      "why": "The parts cover very different ranges. There are no gaps because the spectrum is continuous."
+     },
+     {
+      "t": "There are no gaps: x-rays and ultraviolet have exactly the same wavelengths.",
+      "ok": false,
+      "why": "X-rays have shorter wavelengths than ultraviolet. There are no gaps because the spectrum is continuous, so one merges into the other."
+     }
+    ]
+   },
+   "feedback": "The electromagnetic spectrum is continuous: the wavelengths change smoothly, with no gaps. The names are labels for ranges, and neighbouring parts merge into each other.",
+   "key_terms": [
+    "electromagnetic spectrum",
+    "continuous"
+   ],
+   "carried": [
+    2
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S25-09",
+    "S25-61"
+   ]
+  },
+  {
    "id": "S25-20",
    "star": "S25",
    "spec": "P3.11",
@@ -15590,6 +15990,83 @@
    ]
   },
   {
+   "id": "S25-91",
+   "star": "S25",
+   "spec": "P3.11",
+   "type": "twotier",
+   "level": 3,
+   "stem": "White light from a lamp passes through a glass prism, which spreads it into a spectrum of colours on a screen. A thermometer placed just beyond the red end of the spectrum, where no light falls, gets warm.",
+   "tier1": {
+    "q": "Which radiation warms the thermometer?",
+    "options": [
+     {
+      "t": "Infrared",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Ultraviolet",
+      "ok": false,
+      "why": "Ultraviolet lies beyond the violet end. Just beyond the red end is infrared, with a longer wavelength than red light."
+     },
+     {
+      "t": "Microwaves",
+      "ok": false,
+      "why": "Microwaves have longer wavelengths still, beyond infrared. Next to red light comes infrared."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Infrared lies next to red light, with longer wavelengths.",
+      "ok": true,
+      "why": "",
+      "sup": "Infrared"
+     },
+     {
+      "t": "Infrared has a shorter wavelength than red light, so it comes next.",
+      "ok": false,
+      "why": "Infrared has a longer wavelength and a lower frequency than red light. That is why it sits just beyond the red end.",
+      "sup": "Infrared"
+     },
+     {
+      "t": "Ultraviolet has a longer wavelength than red light, so it comes next.",
+      "ok": false,
+      "why": "Ultraviolet has a shorter wavelength than violet light, so it lies beyond the other end of the spectrum.",
+      "sup": "Ultraviolet"
+     },
+     {
+      "t": "Microwaves have the next longest wavelength after red light.",
+      "ok": false,
+      "why": "Infrared lies between red light and microwaves. Microwaves have a lower frequency still.",
+      "sup": "Microwaves"
+     }
+    ]
+   },
+   "feedback": "In order of increasing wavelength: ultraviolet, violet … red, infrared. Infrared sits just beyond red light, with a longer wavelength and lower frequency, and warms what absorbs it.",
+   "key_terms": [
+    "infrared",
+    "wavelength",
+    "visible spectrum"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S25-21",
+    "S25-23",
+    "S25-24",
+    "S25-25",
+    "S25-30",
+    "S25-63"
+   ]
+  },
+  {
    "id": "S26-01",
    "star": "S26",
    "spec": "P3.12",
@@ -17001,6 +17478,152 @@
     "S26-15",
     "S26-28",
     "S26-64"
+   ]
+  },
+  {
+   "id": "S26-91",
+   "star": "S26",
+   "spec": "P3.12",
+   "type": "twotier",
+   "level": 3,
+   "stem": "Surgical gloves are sealed in packets, packed into thick cardboard boxes, then sterilised through the box. A student suggests shining a strong ultraviolet lamp on the boxes instead of using gamma rays.",
+   "tier1": {
+    "q": "Would ultraviolet sterilise the gloves as well?",
+    "options": [
+     {
+      "t": "No",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Yes",
+      "ok": false,
+      "why": "Ultraviolet would kill bacteria on the outside of the box, but it can't get through to the gloves inside."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Gamma rays pass through the box; ultraviolet is absorbed by it.",
+      "ok": true,
+      "why": "",
+      "sup": "No"
+     },
+     {
+      "t": "Ultraviolet can't kill bacteria, even on a bare surface.",
+      "ok": false,
+      "why": "Ultraviolet can kill bacteria on a bare surface. The problem is that it is absorbed by the box, so it never reaches the gloves.",
+      "sup": "No"
+     },
+     {
+      "t": "Both kill bacteria, and both pass through cardboard.",
+      "ok": false,
+      "why": "Gamma rays pass through the box, but ultraviolet is absorbed by it, so it can't reach the gloves inside.",
+      "sup": "Yes"
+     },
+     {
+      "t": "Ultraviolet has a higher frequency than gamma rays, so it can kill more bacteria.",
+      "ok": false,
+      "why": "Gamma rays have the highest frequency in the spectrum. They pass through the box, which ultraviolet can't.",
+      "sup": "Yes"
+     }
+    ]
+   },
+   "feedback": "Gamma rays are used to sterilise medical equipment because they pass through the box and sealed packets and kill bacteria on the equipment inside. Ultraviolet is absorbed at surfaces, so it can't reach inside.",
+   "key_terms": [
+    "gamma rays",
+    "ultraviolet",
+    "sterilising"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S26-11",
+    "S26-14",
+    "S26-15",
+    "S26-28",
+    "S26-33",
+    "S26-83"
+   ]
+  },
+  {
+   "id": "S26-94",
+   "star": "S26",
+   "spec": "P3.12",
+   "type": "twotier",
+   "level": 3,
+   "stem": "In complete darkness, a police officer points a night-vision camera at two parked cars. One has just been driven; the other has been parked all night.",
+   "tier1": {
+    "q": "Which car shows up more brightly?",
+    "options": [
+     {
+      "t": "The one just driven",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The one parked all night",
+      "ok": false,
+      "why": "A colder object gives out less infrared, not more. The car just driven has a hot engine, so it shows up more brightly."
+     },
+     {
+      "t": "Neither, as it is dark",
+      "ok": false,
+      "why": "A night-vision camera doesn't need visible light. It detects the infrared that every object gives out, and hotter objects give out more."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Its hot engine gives out more infrared.",
+      "ok": true,
+      "why": "",
+      "sup": "The one just driven"
+     },
+     {
+      "t": "It reflects more of the visible light around it.",
+      "ok": false,
+      "why": "There is no visible light: it is completely dark. The camera detects infrared, and the hot engine gives out more.",
+      "sup": "The one just driven"
+     },
+     {
+      "t": "Cold metal gives out more infrared than warm metal.",
+      "ok": false,
+      "why": "It is the other way round: the hotter an object, the more infrared it gives out.",
+      "sup": "The one parked all night"
+     },
+     {
+      "t": "Objects give out infrared only when lit by sunlight.",
+      "ok": false,
+      "why": "Every object gives out infrared, day or night. Hotter objects give out more, so the car just driven shows up more brightly.",
+      "sup": "Neither, as it is dark"
+     }
+    ]
+   },
+   "feedback": "Night-vision equipment detects infrared. Every object gives out infrared, and hotter objects give out more, so the car with the hot engine shows up most brightly.",
+   "key_terms": [
+    "infrared",
+    "night vision"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S26-07",
+    "S26-08",
+    "S26-09",
+    "S26-13"
    ]
   },
   {
@@ -19194,6 +19817,137 @@
     "S26-32",
     "S26-64",
     "S26-83"
+   ]
+  },
+  {
+   "id": "S26-92",
+   "star": "S26",
+   "spec": "P3.13",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Microwaves are used both to cook food and to send signals to and from satellites. Food in a microwave oven gets hot, but a person standing next to a satellite TV dish on a house is not harmed. Why?",
+   "options": [
+    {
+     "t": "The signal reaching the dish is far weaker than the microwaves in the oven.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Microwaves from a satellite travel too fast to heat up anything they reach.",
+     "ok": false,
+     "why": "All electromagnetic waves travel at the same speed. The difference is how much energy reaches you: the signal is far weaker."
+    },
+    {
+     "t": "Microwaves can heat the water in food, but never the tissue of a human body.",
+     "ok": false,
+     "why": "Too much exposure to microwaves does heat body tissue from the inside. A satellite signal is simply far too weak to do it."
+    },
+    {
+     "t": "Microwaves sent to a satellite dish can't pass through skin or through clothes.",
+     "ok": false,
+     "why": "Microwaves can pass into the body; that is why too much is harmful. A satellite signal is safe because it is so weak."
+    }
+   ],
+   "feedback": "The danger comes from excessive exposure. A microwave oven traps strong microwaves inside its metal case, enough to heat food. A satellite signal is very weak, far too weak to heat body tissue.",
+   "key_terms": [
+    "microwaves",
+    "excessive exposure",
+    "internal heating"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S26-01",
+    "S26-02",
+    "S26-03",
+    "S26-11",
+    "S26-13",
+    "S26-20",
+    "S26-21",
+    "S26-22",
+    "S26-29",
+    "S26-30"
+   ]
+  },
+  {
+   "id": "S26-93",
+   "star": "S26",
+   "spec": "P3.13",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Too much infrared and too much microwave radiation can both harm the body by heating it.",
+   "tier1": {
+    "q": "Which one heats tissue inside the body, below the skin?",
+    "options": [
+     {
+      "t": "Microwaves",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Infrared",
+      "ok": false,
+      "why": "Infrared is absorbed by the skin, so too much of it burns the skin. Microwaves get further in and heat tissue inside."
+     },
+     {
+      "t": "Both equally",
+      "ok": false,
+      "why": "They are absorbed at different depths. Infrared is absorbed by the skin; microwaves get further into the body."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Microwaves get further into the body before they are absorbed.",
+      "ok": true,
+      "why": "",
+      "sup": "Microwaves"
+     },
+     {
+      "t": "Infrared has a longer wavelength, so it gets further in.",
+      "ok": false,
+      "why": "Infrared has a shorter wavelength than microwaves, and it is absorbed by the skin. Microwaves get further in.",
+      "sup": "Infrared"
+     },
+     {
+      "t": "Infrared is hotter than microwaves, so it heats more deeply.",
+      "ok": false,
+      "why": "Radiation isn't hot or cold itself. Infrared is absorbed by the skin and burns it; microwaves get further in.",
+      "sup": "Infrared"
+     },
+     {
+      "t": "All electromagnetic waves are absorbed at the same depth.",
+      "ok": false,
+      "why": "Different parts of the spectrum get into the body to different depths. Infrared stops at the skin; microwaves get further in.",
+      "sup": "Both equally"
+     }
+    ]
+   },
+   "feedback": "Too much infrared causes skin burns, because the skin absorbs it. Too much microwave radiation causes internal heating of body tissue, because microwaves get further into the body before they are absorbed.",
+   "key_terms": [
+    "infrared",
+    "microwaves",
+    "skin burns",
+    "internal heating"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S26-20",
+    "S26-21",
+    "S26-22",
+    "S26-23",
+    "S26-30",
+    "S26-63"
    ]
   },
   {
@@ -25840,6 +26594,51 @@
    ]
   },
   {
+   "id": "S29-91",
+   "star": "S29",
+   "spec": "P3.20",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Optical fibres carry telephone calls and internet data under the sea. What travels along the fibre to carry the information?",
+   "options": [
+    {
+     "t": "Pulses of light",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Pulses of electric current",
+     "ok": false,
+     "why": "Copper wires carry electric currents. An optical fibre is made of glass, and it carries pulses of light."
+    },
+    {
+     "t": "Sound waves",
+     "ok": false,
+     "why": "Sound waves would fade out quickly. An optical fibre carries pulses of light, kept in by total internal reflection."
+    },
+    {
+     "t": "Radio waves",
+     "ok": false,
+     "why": "Radio waves travel through the air without a fibre. An optical fibre carries pulses of light."
+    }
+   ],
+   "feedback": "An optical fibre carries information as pulses of light. Total internal reflection at the sides keeps the light inside the fibre, even round bends.",
+   "key_terms": [
+    "optical fibre",
+    "total internal reflection"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S29-02",
+    "S29-09",
+    "S29-61"
+   ]
+  },
+  {
    "id": "S29-12",
    "star": "S29",
    "spec": "P3.21",
@@ -26634,6 +27433,54 @@
     "S29-62",
     "S29-63",
     "S29-81"
+   ]
+  },
+  {
+   "id": "S29-92",
+   "star": "S29",
+   "spec": "P3.21",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Light inside a glass block meets the boundary with air. The angle of incidence is smaller than the critical angle. What happens to most of the light?",
+   "options": [
+    {
+     "t": "It refracts out into the air.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It is totally internally reflected.",
+     "ok": false,
+     "why": "That happens only when the angle of incidence is bigger than the critical angle. Below it, most of the light refracts out."
+    },
+    {
+     "t": "It travels along the boundary.",
+     "ok": false,
+     "why": "That happens only at exactly the critical angle. Below it, most of the light refracts out into the air."
+    },
+    {
+     "t": "It is absorbed at the boundary.",
+     "ok": false,
+     "why": "Glass and air are both transparent. Below the critical angle, most of the light refracts out into the air."
+    }
+   ],
+   "feedback": "Below the critical angle, most of the light refracts out (a little is reflected). At the critical angle, the refracted ray travels along the boundary. Above it, all the light is totally internally reflected.",
+   "key_terms": [
+    "critical angle",
+    "refraction"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S29-04",
+    "S29-15",
+    "S29-16",
+    "S29-21",
+    "S29-22",
+    "S29-83"
    ]
   },
   {
