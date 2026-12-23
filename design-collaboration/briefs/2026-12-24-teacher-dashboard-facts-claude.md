@@ -36,7 +36,7 @@ Thu 24 Dec 2026. Facts for the redesign John handed to you. It proposes no layou
 
 ## 3. Open questions for John
 
-1. **Where does the predicted grade come from?** He has been asked and hasn't answered. **Suggested:** the teacher types it in. The website never works one out, because a guess would look official. Please keep it clearly different from the *target* grade, which the student sets, and from an *estimated* exam grade.
+1. **Settled by John, 24 Dec:** the predicted grade is the same thing as the target grade, so there is only one. The student enters it, or it is imported. Keep it clearly different from an *estimated* exam grade. Wherever this sheet says "predicted grade", leave it out.
 2. **Does "core topics" mean the four core skills?**
 
 ## 4. Rules John has already set
