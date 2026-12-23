@@ -128,7 +128,7 @@ window.Pages = (function () {
     var name = r.type === 'mixed' ? 'Mixed review' : r.type === 'improve' ? S.point(r.pt) : S.name(r.star);
     if (weak.length) {
       var w = weak[0], x = S.improve(w);
-      big = '<p class="lab">' + (lost.length > 1 && lost[1].lost === w.lost && lost[0].lost === w.lost ? 'Improve next' : 'Most marks lost') + '</p><h2>' + esc(S.point(w.pt)) + '</h2><p class="why">' + (w.of === 1 ? '1 mark lost' : w.lost + ' of ' + w.of + ' marks lost') + (r.type === 'mixed' ? ' · ' + esc(S.name(w.star)) : '') + '</p>' + gold(x) + (on ? '<button class="or" data-pl="go"><span>' + (on.k === 'end' ? 'Or finish your session' : 'Or carry on: ' + esc(on.title)) + '</span>' + I('go') + '</button>' : '');
+      big = '<p class="lab">' + (lost.length > 1 && lost[1].lost === w.lost && lost[0].lost === w.lost ? 'Improve next' : 'Most marks lost') + '</p><h2>' + esc(S.point(w.pt)) + '</h2><p class="why">' + (w.of === 1 ? '1 mark lost' : w.lost + ' of ' + w.of + ' marks lost') + (r.type === 'mixed' ? ' · ' + esc(S.name(w.star)) : '') + '</p>' + gold(x) + (on && on.pt === w.pt ? '<button class="or" data-pl="past"><span>' + (on.then.k === 'end' ? 'Or finish your session' : 'Or carry on: ' + esc(on.then.title)) + '</span>' + I('go') + '</button>' : on ? '<button class="or" data-pl="go"><span>' + (on.k === 'end' ? 'Or finish your session' : 'Or carry on: ' + esc(on.title)) + '</span>' + I('go') + '</button>' : '');
     } else if (on && on.k === 'end') {
       big = '<h2>That was the last step</h2>' + onGold;
     } else if (on) {

@@ -85,3 +85,6 @@ button.tl{cursor:pointer}.tl.lift{position:relative;z-index:5;background:var(--l
 @media(max-width:760px){.tpc{margin-top:12px}.tpc select{flex:1;max-width:none}.tps{grid-template-columns:1fr}.tps button{min-height:50px}.nm1 i{padding:0}}
 .fin1 .nm1{padding-left:40px}.tpc select{appearance:none;padding-right:38px;background:var(--lt-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
 @media(max-width:760px){.fin1 .nm1{padding-left:0}.lens{grid-template-columns:1fr 1fr}.tl:not(.fin1) .nm1 i{color:var(--lt-ink)}.tl .nm1 small{margin-top:2px}}
+.pwh .gold:has(~.quiet~.quiet){width:min(300px,100%)}
+.ask .err{order:9}
+@media(max-width:760px){.pwh .gold:has(~.quiet~.quiet){width:100%}}
