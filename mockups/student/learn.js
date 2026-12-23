@@ -1,6 +1,8 @@
 /* Learn: a star's notes, its flashcards, then the activity (write what you remember, or calculations with less help each time),
    and a topic's two pages, Topic notes and Flashcards. The words come from learn-<topic>.js.
-   A star's Learn is a run (player.js): the run is kept, carried on and finished there, and this file draws what is inside it. */
+   A star's Learn is a run (player.js): the run is kept, carried on and finished there, and this file draws what is inside it.
+   A calculation lesson (KITS) goes Example, With help, Your turn for each skill. With guided: true it shows one task at a time and no main menu.
+   After GOES wrong goes at Your turn on one skill it stops: the working is shown, and stopLesson() in player.js rests the star until tomorrow. */
 window.Learn=(function(){
 'use strict';
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), GO=()=>Art.icon('arrow');
