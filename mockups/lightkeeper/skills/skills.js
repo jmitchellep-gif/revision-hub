@@ -399,5 +399,19 @@
 
   const who = document.getElementById('who'), LS = window.LK_STUDENT;
   if (who && LS && LS.student) who.innerHTML = '<span>' + esc(LS.student.name) + '</span>' + (LS.student.target ? '<span>Target ' + LS.student.target + '</span>' : '');
+  /* Feedback (docs/hub.md, "Feedback"): the box says which rung, step and question is on screen, with the question's own
+     numbers, so a teacher can find it. Never what the student answered. */
+  if (window.CosmosFeedback) {
+    CosmosFeedback.here(() => {
+      const r = S.rung, part = S.mode === 'test' ? 'Test' : STEPS[S.step], at = r.id + '/' + (S.mode === 'test' ? 'test' : 'learn/' + (S.step + 1));
+      const it = S.items && S.items[S.i];
+      if (it && (S.mode === 'test' || S.step >= 2)) return { about: 'question', item: at + '/' + (S.i + 1) + '#' + it.stem.slice(0, 60), name: r.name + ', ' + part + ', question ' + (S.i + 1) + ': ' + it.stem };
+      return { about: 'page', item: at, name: r.name + ', ' + part };
+    });
+    const FB = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>Feedback</span>';
+    // laptops: in the top bar beside the name; phones have no room there, so it is the last line of the page, as on the student pages
+    if (who) who.insertAdjacentHTML('afterbegin', '<button type="button" class="fbtop" data-feedback>' + FB + '</button>');
+    document.querySelector('.wrap').insertAdjacentHTML('afterend', '<footer class="fbend"><button type="button" class="fbtop" data-feedback>' + FB + '</button></footer>');
+  }
   route();
 })();

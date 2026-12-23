@@ -137,3 +137,13 @@ details.ritem[open] summary .rq{white-space:normal}
 .gfig .g-band{fill-opacity:.38}
 .qitem.sq .copts{gap:6px}
 .gfig .g-ring{fill:none;stroke:var(--info);stroke-width:2.2;transform-box:fill-box;transform-origin:center;transform:scale(min(1.8,calc(1/var(--gs,1))))}
+/* Feedback, in the top bar beside the student's name (feedback.js does the rest) */
+.top .who .fbtop{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 12px;border:1px solid var(--edge2);border-radius:999px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.top .who .fbtop:hover,.top .who .fbtop:focus-visible{border-color:var(--sel-edge);background:var(--sel);outline:none}
+.top .who .fbtop .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.top .who>span{white-space:nowrap}
+.top .who .fbtop span{border:0;padding:0}
+.fbend{display:none}
+.fbend .fbtop{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:5px 16px;border:1px solid var(--edge2);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:var(--fs-body,16px);cursor:pointer}
+.fbend .fbtop .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+@media (max-width:600px){.top .who .fbtop{display:none}.fbend{display:block;text-align:center;padding:16px 0 0}}
