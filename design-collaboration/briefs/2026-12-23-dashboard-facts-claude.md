@@ -105,7 +105,11 @@ All use the Physics course. Each link opens Home with story mode off.
 | Check | The Star check |
 | Exam questions | Past-paper questions |
 
-So Home doesn't need a way in to a separate practice or activities section. John also worries that a useful exercise, such as writing down all you remember ("blurt"), could end up "quite well hidden". The current pages still show four steps, with Practise separate.
+**Flashcards and mind maps stay (John, 23 Dec, later the same day).** They are "two resources that students might want kind of easy access to". Flashcards "can probably be put into the learn step", but he wants to think about where they should live, so **their place is open**. Our suggestion, not his decision: two buttons at the top of each topic's page, plus each key idea's own part inside Learn. Students never see the name "mind map" (John); "Topic notes" is our working name.
+
+**"I do, we do, you do" is never shown to students (John, 23 Dec).** The method stays, but the label is "like a teacher talk version". It has no student name yet.
+
+There is still no separate practice or activities section. John also worries that a useful exercise, such as writing down all you remember ("blurt"), could end up "quite well hidden". The current pages still show four steps, with Practise separate.
 
 The full lists are in [`docs/decisions.md`](../../docs/decisions.md) and [`docs/standards/corrections.md`](../../docs/standards/corrections.md).
 
