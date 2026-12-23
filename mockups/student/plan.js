@@ -6,7 +6,7 @@ window.Plan = (function () {
   var S = Stu, I = Art.icon, esc = QText.esc, $ = function (q) { return document.querySelector(q); };
   var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var SUBJ = [['phys', 'Physics'], ['chem', 'Chemistry'], ['bio', 'Biology'], ['maths', 'Maths'], ['eng', 'English'], ['hist', 'History'], ['lang', 'French'], ['geog', 'Geography']];
-  var AHEAD = 40, LENS = [15, 30, 45, 60, 90], MIN = 10, MAX = 180, EXAMS = 6;
+  var AHEAD = 40, LENS = [20, 40, 60], MIN = 10, MAX = 180, EXAMS = 6;
   function subj(k) { return SUBJ.filter(function (s) { return s[0] === k; })[0][1]; }
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function hm(m) { m = (m + 1440) % 1440; return two(Math.floor(m / 60)) + ':' + two(m % 60); }
@@ -66,7 +66,7 @@ window.Plan = (function () {
   }
 
   /* ---- today's session ---- */
-  var KIND = { check: ['Check'], review: ['Review'], mixed: ['Review'], learn: ['Learn'], improve: ['Improve'], practise: ['Practise'], rate: ['Rate'], exam: ['Exam questions'], lab: ['Lab'], rest: ['Break'], end: ['Finish'] };
+  var KIND = { check: ['Check'], review: ['Review'], mixed: ['Review'], learn: ['Learn'], improve: ['Improve'], practise: ['Practise'], diagnostic: ['Topic test'], rate: ['Rate'], exam: ['Exam questions'], lab: ['Lab'], rest: ['Break'], end: ['Finish'] };
   function tested(k) { return k === 'check' || k === 'review' || k === 'mixed'; }
   function item(t) {
     var s = t.star, k = t.kind === 'confirm' ? 'check' : t.kind, n = t.name || (k === 'improve' ? S.point(t.run.pt) : s ? S.name(s) : S.TOPICS[t.t]);
@@ -74,47 +74,85 @@ window.Plan = (function () {
     return { k: k, star: s, t: s ? S.by[s].t : t.t || 0, m: m, title: k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : t.title, name: n, why: t.why, run: t.run, href: t.href, key: k + (k === 'improve' ? t.run.pt : s || t.t || '') };
   }
   function result(s) { var r = S.latest(s); return r.state === 'judged' ? 'Your latest result is ' + r.pct + '%' : r.state === 'early' ? r.answers + (r.answers === 1 ? ' answer' : ' answers') + ' so far' : 'No results yet'; }
-  /** The stars due for review, as one set of five questions a star: at most three stars, and no more than fit. */
-  function reviews(room) {
-    var due = CosmosStars.nextSteps(S.STARS, S.life(), Date.now()).filter(function (x) { return x.kind === 'review'; }).slice(0, Math.min(3, Math.floor((room || 15) / 5))), n = due.length, w = S.story() ? 'fading stars' : 'key ideas due';
-    if (n < 2) return n ? item(S.task('review', due[0].star, due[0].why)) : null;
-    return item({ kind: 'mixed', title: 'Review ' + n + ' ' + w, name: n + ' ' + w, m: 5 * n, why: due.map(function (x) { return S.name(x.star); }).join(', '), run: { type: 'mixed', stars: due.map(function (x) { return x.star; }) } });
+  /* How a session is made: ChatGPT's session guidance, 23 Dec (design-collaboration/briefs/2026-12-23-session-guidance-chatgpt.md).
+     Something due for review, one key idea learned and checked, the same idea in exam questions, then a look back. A shorter session
+     has fewer steps, not shorter ones, because a check needs its ten questions. Close to an exam, exam questions take most of the time. */
+  var MARK = 1.5, SOON = 28, REST = 3;     // minutes for an exam mark, with marking; days before an exam that count as close; minutes for a break
+  var EM = window.STUDENT_EXAM_MARKS;
+  function marksOn(s) { return (EM[s] || [0, 0])[LK_ROUTE === '4SD0' ? 1 : 0]; }
+  /** Exam questions on a star, for up to m minutes. */
+  function exam(s, m) { var x = item(S.task('exam', s)); x.name = S.name(s); return size(x, m); }
+  function size(x, m) { var n = Math.min(marksOn(x.star), Math.floor(m / MARK)); x.m = Math.min(m, Math.ceil(n * MARK)); x.why = 'About ' + n + ' marks, with time to mark them'; return x; }
+  function checked(s, why) { var x = item(S.task('check', s)); if (why) x.why = why; return x; }
+  /** The stars due for review, as one set of five questions a star: at most n of them. */
+  function reviews(n, t) {
+    var due = CosmosStars.nextSteps(S.STARS, S.life(), Date.now()).filter(function (x) { return x.kind === 'review' && (!t || S.by[x.star].t === t); }).slice(0, n || 3), w = S.story() ? 'fading stars' : 'key ideas due';
+    if (due.length < 2) return due.length ? item(S.task('review', due[0].star, due[0].why)) : null;
+    return item({ kind: 'mixed', title: 'Review ' + due.length + ' ' + w, name: due.length + ' ' + w, m: 5 * due.length, why: due.map(function (x) { return S.name(x.star); }).join(', '), run: { type: 'mixed', stars: due.map(function (x) { return x.star; }) } });
   }
-  /** Everything worth doing today, in one list for each kind of step, best first. */
-  function lists() {
-    var L = S.life(), T = S.tasks(), q = { test: [], improve: [], learn: [], exam: [], check: [], practise: [], rate: [], lab: [] }, t, n, s;
-    T.forEach(function (x) { if (x.run && (x.kind === 'check' || x.kind === 'confirm')) q[x.label ? 'test' : 'check'].push(item(x)); if (x.kind === 'learn') q.learn.push(item(x)); });
-    S.mine.weak.slice(0, 3).forEach(function (w) { q.improve.push(item(S.improve(w))); });
-    var low = S.STARS.filter(function (x) { return L[x.id].stage && L[x.id].stage < 3 && !L[x.id].full && !L[x.id].fading; }).sort(function (a, b) { return L[a.id].pct - L[b.id].pct; });
-    low.slice(0, 10).forEach(function (x, i) { if (i % 2) q.practise.push(item({ kind: 'practise', star: x.id, title: 'Practise ' + S.name(x.id), why: result(x.id), run: { type: 'practise', star: x.id } })); else q.learn.push(item(S.task('learn', x.id))); });
-    for (n = 0; n < 5; n++) for (t = 1; t <= 8; t++) { s = S.starsOf(t).filter(function (x) { return !L[x.id].stage; })[n]; if (s) q.learn.push(item(S.task('learn', s.id))); }
-    /* exam questions only on stars already lit, those with fewest exam marks first */
-    S.STARS.filter(function (x) { return L[x.id].stage >= 2 && !L[x.id].fading; }).map(function (x) { return { s: x.id, p: L[x.id].pct, n: S.onStar(x.id).reduce(function (a, r) { return a + (r.kind === 'Exam question' ? r.of : 0); }, 0) }; }).sort(function (a, b) { return a.n - b.n || a.p - b.p; }).slice(0, 12).forEach(function (x) { q.exam.push(item(S.task('exam', x.s))); });
-    for (t = 1; t <= 8; t++) if (!S.topic(t).rated) q.rate.push(item({ kind: 'rate', t: t, title: 'Rate ' + S.TOPICS[t], why: S.starsOf(t).length + ' ' + S.W.star(2) + ' to rate' }));
-    S.LABS.forEach(function (l) { q.lab.push(item({ kind: 'lab', t: l.t, title: l.n, name: l.n, why: S.TOPICS[l.t], href: '../lightkeeper/sims/' + l.f + '?route=' + LK_ROUTE })); });
-    return q;
+  /** The next physics exam or test close enough to change the plan: its name, date and topic (0 = the whole course), or null. */
+  function soon() {
+    var a = iso(midnight()), b = iso(plus(midnight(), SOON)), e = P().exams.filter(function (x) { return x.sj === 'phys' && x.d >= a && x.d <= b; }).sort(byDate)[0], t = S.mine.test || S.base.test, d = t && iso(new Date(t.t));
+    if (t && d >= a && d <= b && !(e && e.d < d)) return { name: S.TOPICS[t.topic] + ' test', d: d, t: t.topic };
+    return e ? { name: e.p, d: e.d, t: 0 } : null;
   }
-  /** Fill the time: reviews on one line, then something to improve, a lesson and its check, exam questions, and round again. A shorter
-      session has fewer steps, not shorter ones. A 5 minute break comes after about 25 minutes, never between a lesson and its check. */
+  /** Has this student answered anything yet? If not, the page asks what they are studying. */
+  function blank() { return !S.base.results.length && !S.mine.results.length; }
+  function topicNow() { return S.mine.topic || 0; }
+  function scored(s) { var x = S.latest(s); return x.state === 'judged' ? x.pct : null; }
+  /** Key ideas to work on, best first, each as the steps it needs: [improve or learn, check], or just a check. */
+  function blocksFor(t) {
+    var L = S.life(), out = [], seen = {}, here = function (s) { return !seen[s] && (!t || S.by[s].t === t) && !L[s].fading; };
+    function add(s, steps) { if (here(s)) { seen[s] = 1; out.push(steps); } }
+    function study(s) { return [item(S.task('learn', s)), checked(s, 'Straight after the lesson')]; }
+    S.mine.weak.forEach(function (w) { add(w.star, [item(S.improve(w)), checked(w.star, 'Straight after the improving page')]); });
+    S.tasks().sort(function (a, b) { return (a.kind === 'learn' ? 0 : 1) - (b.kind === 'learn' ? 0 : 1); }).forEach(function (x) { if (!x.star || !x.run || x.kind === 'review' || x.kind === 'improve' || x.kind === 'held') return; var l = L[x.star]; if (l.stage || l.level >= 4) add(x.star, x.kind === 'learn' || l.stage === 1 ? study(x.star) : [item(x)]); });
+    S.STARS.filter(function (x) { return L[x.id].stage && !L[x.id].full && scored(x.id) != null; }).sort(function (a, b) { return scored(a.id) - scored(b.id); }).forEach(function (x) { add(x.id, L[x.id].stage === 1 || scored(x.id) < 70 ? study(x.id) : [checked(x.id)]); });
+    var last = 0, at = 0; S.STARS.forEach(function (x) { if (L[x.id].last > at) { at = L[x.id].last; last = x.t; } });
+    var fresh = S.STARS.filter(function (x) { return !L[x.id].stage; }); fresh.filter(function (x) { return x.t === last; }).concat(fresh).forEach(function (x) { add(x.id, L[x.id].level >= 4 ? [checked(x.id)] : study(x.id)); });
+    return out;
+  }
+  /** Stars for exam questions: tried already, lowest results first, taking each topic in turn. */
+  function examStars(t) {
+    var L = S.life(), by = {}, out = [], l = S.STARS.filter(function (x) { return (!t || x.t === t) && L[x.id].stage && !L[x.id].fading && marksOn(x.id); }).sort(function (a, b) { return (scored(a.id) == null ? 101 : scored(a.id)) - (scored(b.id) == null ? 101 : scored(b.id)); });
+    l.forEach(function (x) { (by[x.t] = by[x.t] || []).push(x.id); }); var ts = Object.keys(by); while (ts.some(function (k) { return by[k].length; })) ts.forEach(function (k) { if (by[k].length) out.push(by[k].shift()); });
+    return out;
+  }
   function build(len) {
-    var end = len < 20 ? 1 : 2, room = len - end, q = lists(), seq = [], used = {}, since = 0, breaks = Math.floor(len / 40), last = null, lone = false, taught = false;
-    function put(x) { seq.push(x); room -= x.m; since += x.m; last = x; (x.k === 'mixed' ? x.run.stars : [x.star]).forEach(function (s) { if (s) used[s] = 1; }); }
-    function add(x, y) { if (breaks && since >= 20 && room >= x.m + 5) { seq.push({ k: 'rest', m: 5, name: '', title: 'Break' }); room -= 5; since = 0; breaks--; } put(x); if (y) put(y); return true; }
-    function take(k) {
-      var fit = q[k].filter(function (x) { return x.m <= room && !(x.star && used[x.star]) && !(k === 'learn' && taught && !lone && x.m + S.checkLength(x.star) > room); }), x = fit.filter(function (x) { return !last || !last.t || x.t !== last.t; })[0] || fit[0]; if (!x) return false; q[k].splice(q[k].indexOf(x), 1);
-      if (k === 'learn') taught = true;
-      var c = k === 'learn' && item(S.task('check', x.star)); if (c) c.why = 'Straight after the lesson'; return add(x, c && x.m + c.m <= room ? c : null);
+    var t = topicNow(), near = soon(), end = len < 30 ? 2 : len < 50 ? 3 : 4, room = len - end, seq = [], used = {}, since = 0, breaks = len < 50 ? 0 : Math.floor(len / 40);
+    if (near && near.t && !t) t = near.t; else if (near && near.t && near.t !== t) near = null;     // a test on another topic doesn't change a topic the student has picked
+    function put(x) { seq.push(x); room -= x.m; since += x.m; (x.run && x.run.stars || [x.star]).forEach(function (s) { if (s) used[s] = 1; }); }
+    function rest() { if (breaks && since >= 25 && room >= REST + 10) { seq.push({ k: 'rest', m: REST, name: '', title: 'Break' }); room -= REST; since = 0; breaks--; } }
+    function sum(b) { return b.reduce(function (n, x) { return n + x.m; }, 0); }
+    function study(most, tt) { var b = blocksFor(tt == null ? t : tt).filter(function (b) { return !used[b[0].star] && sum(b) <= Math.min(room, most); })[0]; if (!b) return null; rest(); if (sum(b) > room) return null; b.forEach(put); return b[0].star; }
+    function test(s, m) { if (!s || room < 5 || !marksOn(s)) return false; rest(); put(exam(s, Math.min(m, room))); return true; }
+    function other(tt) { return examStars(tt).filter(function (s) { return !used[s]; })[0]; }
+    var rev = room >= 13 && reviews(len < 30 || near && len < 50 ? 1 : len < 50 ? 2 : 3, len < 30 || near ? t : 0), star = null, i, two;
+    if (rev) put(rev);
+    if (near) {
+      /* close to an exam: go over the weakest idea, then exam questions on it and on others */
+      var b = blocksFor(t).filter(function (b) { return b.length > 1; })[0]; if (b && len >= 30 && b[0].m <= 9) { put(b[0]); test(b[0].star, 12); }
+      for (i = 0; i < 12 && room >= 8 && test(other(t), 15); i++);
+    } else {
+      if (len < 30 && rev) { var w = blocksFor(t)[0]; if (w && w[0].k === 'improve') { put(w[0]); star = w[0].star; } else star = rev.star; }     // too short for a review and a check: review, then exam questions
+      else star = study(99);
+      if (star && (len >= 30 || !blank())) test(star, len < 50 ? 25 : 15);
+      two = S.by[star] ? S.by[star].t : t;
+      var lab = S.LABS.filter(function (l) { return l.t === two && !(S.base.labs || {})[two]; })[0];
+      if (lab && len >= 50 && room >= 15 && !blank()) { rest(); put(item(labStep(lab))); }
+      for (i = 0; i < 8 && room >= 8; i++) if (!(i % 2 ? study(99, blank() ? two : t) || test(other(two) || other(t), 15) : test(other(two), 15) || study(99, two) || study(99, t))) break;
     }
-    if (!Object.keys(S.mine.ratings).length) take('rate'); while (take('test'));
-    var rev = room >= 5 && reviews(room); if (rev && !used[rev.star]) add(rev);
-    for (var more = true, i = 0; more && i < 12; i++) more = ['improve', 'learn', 'exam', 'check', 'practise'].map(take).some(Boolean);
-    seq.forEach(function (x) { if (x.k === 'exam') { var g = 5 * Math.floor(Math.min(10, room) / 5); x.m += g; room -= g; } });     // spare minutes go to exam questions, then to the finish
-    lone = true; if (room > 3) take('learn');     // a lesson with no check only fills a gap at the end
-    seq.push({ k: 'end', m: end + room, name: '', title: 'Finish' }); return seq;
+    seq.forEach(function (x) { if (x.k === 'exam' && room > 0) { var m = x.m; size(x, Math.min(25, x.m + room)); room -= x.m - m; } });     // spare minutes go to exam questions; if they can't, the session ends early instead of being padded
+    if (!seq.length) { var one = reviews(1, t), l = blocksFor(t).filter(function (b) { return b[0].m <= room; })[0]; if (one) put(one); else if (!test(other(t), room) && l) put(l[0]); }     // a very short session is one step
+    if (seq.length && seq[seq.length - 1].k === 'rest') seq.pop();
+    seq.push({ k: 'end', m: Math.min(5, end + room), name: '', title: 'Finish' }); return seq;
   }
+  function labStep(l) { var d = (S.base.labs || {})[l.t]; return { kind: 'lab', t: l.t, title: l.n, name: l.n, why: d ? 'Your last lab check was ' + d[0] + '/' + d[1] : 'Not tried yet', href: '../lightkeeper/sims/' + l.f + '?route=' + LK_ROUTE }; }
+  /** A test of the whole topic, where there is one and the topic has few answers so far. */
+  function diagnostic(t) { var d = t && window.Diagnostic && Diagnostic.info && S.topic(t).exam.state !== 'judged' && Diagnostic.info(t); return d ? item({ kind: 'diagnostic', t: t, m: d.m, title: 'Test yourself on ' + S.TOPICS[t], name: S.TOPICS[t], why: d.open ? 'You have started this' : 'Not enough answers yet to suggest what to work on', run: d.run }) : null; }
   /** Today's plan: the suggestion, or the student's own version of it until they pick a time again or finish more work. */
   function plan() {
-    var o = S.mine.own, len = length(); if (o && !(o.day === iso(midnight()) && o.len === len && o.n === S.mine.results.length)) o = null;
+    var o = S.mine.own, len = length(); if (o && !(o.day === iso(midnight()) && o.len === len && o.n === S.mine.results.length && (o.t || 0) === topicNow())) o = null;
     var seq = o ? JSON.parse(JSON.stringify(o.seq)) : build(len), at = 0; seq.forEach(function (s) { s.at = at; at += s.m; }); return seq;
   }
   /** A step in words, for the one line that says what changed. */
@@ -124,26 +162,32 @@ window.Plan = (function () {
   function edit(say, fn) {
     var seq = plan(); past1.push([JSON.stringify(S.mine.own || null), say]); ahead1 = []; fn(seq);
     seq = seq.filter(function (s, i) { return s.k !== 'rest' || i && seq[i - 1].k !== 'rest' && seq[i + 1].k !== 'end'; });
-    S.mine.own = { day: iso(midnight()), len: length(), n: S.mine.results.length, seq: seq }; S.save(); redraw(); toast(say, true);
+    S.mine.own = { day: iso(midnight()), len: length(), n: S.mine.results.length, t: topicNow(), seq: seq }; S.save(); redraw(); toast(say, true);
   }
   function move(i, to) { var s = plan()[i]; edit('Moved ' + said(s), function (q) { q.splice(to, 0, q.splice(i, 1)[0]); }); }
-  /** Up to five other things that could go in this line, one of each kind, none already in the plan. */
-  function others(seq) {
-    var q = lists(), rev = reviews(), have = {}, stars = {}; seq.forEach(function (s) { if (s.key) have[s.key] = 1; if (s.star) stars[s.star] = 1; }); if (seq.some(function (s) { return s.k === 'mixed' || s.k === 'review'; })) rev = null;
-    return (rev ? [rev] : []).concat(['improve', 'learn', 'check', 'exam', 'practise', 'lab'].map(function (k) { return q[k].filter(function (x) { return !have[x.key] && !stars[x.star]; })[0]; }).filter(Boolean)).slice(0, 6);
+  /** Other things that could go in this line, none already in the plan. */
+  function others(seq, s) {
+    var t = topicNow() || s.t, have = {}, had = seq.some(function (x) { return x.k === 'mixed' || x.k === 'review'; }), out = [], n = 0; seq.forEach(function (x) { if (x.star) have[x.star] = 1; });
+    function add(x) { if (x && !(x.star && have[x.star])) { out.push(x); if (x.star) have[x.star] = 1; return true; } }
+    if (!had) add(reviews(3)); if (!seq.some(function (x) { return x.k === 'diagnostic'; })) add(diagnostic(t));
+    var B = blocksFor(t).concat(topicNow() ? [] : blocksFor(0)); B.some(function (b) { return b.length > 1 && add(b[0]) && ++n === 2; }); B.some(function (b) { return b.length === 1 && add(b[0]); });
+    n = 0; examStars(t).concat(topicNow() ? [] : examStars(0)).some(function (x) { return !have[x] && add(exam(x, s.k === 'exam' ? s.m : 10)) && ++n === (s.k === 'exam' ? 2 : 1); });
+    var l = S.LABS.filter(function (l) { return l.t === t; })[0] || S.LABS[0]; if (!seq.some(function (x) { return x.k === 'lab'; })) add(item(labStep(l)));
+    return out.slice(0, 6);
   }
   /** Why this order, saying only what is true of this session. */
   function reasons(seq) {
-    var work = seq.filter(function (s) { return s.t; }), out = [];
-    if (seq.some(function (s) { return s.k === 'mixed' || s.k === 'review'; })) out.push('A review after a gap shows what you remember.');
-    if (seq.some(function (s, i) { return s.k === 'learn' && seq[i + 1].k === 'check' && seq[i + 1].star === s.star; })) out.push('A check straight after a lesson shows what you understood.');
-    if (seq.some(function (s) { return s.k === 'exam'; })) out.push('Exam questions are on ' + (S.story() ? 'stars you have lit.' : 'key ideas you already do well in.'));
-    if (work.length > 2 && work.every(function (s, i) { return !i || s.t !== work[i - 1].t || s.star === work[i - 1].star; })) out.push('Changing topic makes you choose which idea to use.');
+    var out = [], near = soon(), ex = seq.filter(function (s) { return s.k === 'exam'; }), T = topicNow();
+    function pair(k) { return seq.some(function (s, i) { return s.k === k && seq[i + 1].k === 'check' && seq[i + 1].star === s.star; }); }
+    if (near && ex.length && (!near.t || !T || T === near.t)) out.push('Your ' + near.name + ' is on ' + day(fromIso(near.d)) + ', so exam questions get the most time.');
+    if (/mixed|review/.test(seq[0].k)) out.push('Remembering something from before is a good way to start, and it keeps it in your memory.');
+    if (pair('learn')) out.push('A check straight after a lesson shows what you understood.');
+    if (ex.some(function (e) { return seq.slice(0, seq.indexOf(e)).some(function (s) { return s.star === e.star; }); })) out.push('Exam questions on the same idea show whether you can use it.');
     if (seq.some(function (s) { return s.k === 'rest'; })) out.push('A short break helps you concentrate.');
     return out.length ? out : ['The step that helps you most comes first.'];
   }
   function todays() { var w = '@' + iso(monday(0)), did = S.mine.done || {}; return blocks(0).filter(function (b) { return b.sj === 'phys' && b.d === dayNo() && b.s + b.len > nowMin() && !P().marks[series(b) + w] && !did[series(b) + w]; })[0]; }
-  function length() { var b = todays(); return S.mine.len || (b ? Math.max(MIN, b.len) : 30); }
+  function length() { var b = todays(); return S.mine.len || (b ? Math.max(MIN, b.len) : 20); }
   function begins() { return Math.ceil(nowMin() / 5) * 5; }
   function live() { var s = S.mine.session; return s && (s.day === iso(midnight()) || Date.now() - s.t0 < 4 * 3600000) ? s : null; }     // a session begun before midnight carries on after it
   function gold(act, word) { return '<button class="gold" data-pl="' + act + '"><span>' + word + '</span>' + I('arrow') + '</button>'; }
@@ -155,20 +199,26 @@ window.Plan = (function () {
     var g = live(); if (g) return going(g);
     var len = length(), seq = plan(), sum = total(seq), t0 = begins(), own = LENS.indexOf(len) < 0;
     var ask = '<div class="ask"><h1 id="howlong">How long have you got?</h1><div class="lens" role="radiogroup" aria-labelledby="howlong">' + LENS.map(function (m) { var on = m === len && !other; return '<button role="radio" aria-checked="' + on + '" data-pl="len" data-n="' + m + '">' + (on ? I('tick') : '') + dur(m) + '</button>'; }).join('') +
-      (other ? '<span class="oth"><input id="mins" inputmode="numeric" aria-label="Minutes" placeholder="Minutes" value="' + (own ? len : '') + '"><button class="blue" data-pl="mins">Done</button></span>' : '<button role="radio" aria-checked="' + own + '" data-pl="other">' + (own ? I('tick') + dur(len) : 'Other') + '</button>') + '</div>' + (other ? '<p class="err" role="alert"></p>' : '') + '</div>';
-    var none = seq[0].k === 'end', n = reviews(), due = n ? (n.run.stars || [1]).length : 0;
+      (other ? '<span class="oth"><input id="mins" inputmode="numeric" aria-label="Minutes" placeholder="Minutes" value="' + (own ? len : '') + '"><button class="blue" data-pl="mins">Done</button></span>' : '<button role="radio" aria-checked="' + own + '" data-pl="other">' + (own ? I('tick') + dur(len) : 'Other') + '</button>') + '</div>' + (other ? '<p class="err" role="alert"></p>' : '') + (blank() && S.mine.topic == null ? '' : '<label class="tpc"><span>Topic</span><select id="tpc">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (t) { return '<option value="' + t + '"' + (t === topicNow() ? ' selected' : '') + '>' + (t ? S.TOPICS[t] : 'Any topic') + '</option>'; }).join('') + '</select></label>') + '</div>';
+    if (blank() && S.mine.topic == null) return ask + '<div class="tt2"><div class="pln studying"><h2>What are you studying?</h2><div class="tps">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (t) { return '<button data-pl="topic" data-n="' + t + '">' + Art.topic(t) + '<span>' + S.TOPICS[t] + '</span></button>'; }).join('') + '</div><button class="quiet" data-pl="topic" data-n="0">Not sure</button></div>' + mine() + '</div>';
+    var none = seq[0].k === 'end';
     return ask + '<div class="tt2"><div class="go1">' + (none ? '' : '<b class="clk">' + hm(t0) + ' to ' + hm(t0 + sum) + '</b><p class="why">' + (sum === 60 ? '1 hour' : sum > 60 ? dur(sum) : sum + ' minutes') + '</p>' + gold('start', 'Start')) + '</div>' +
       '<div class="pln">' + (none ? '<div class="nowt"><p>Nothing in this session</p></div>' : '<div class="tbl" role="table"><div class="tl th" role="row"><span role="columnheader">Time</span><span role="columnheader">Activity</span><span role="columnheader">Topic</span><span role="columnheader">Length</span></div>' +
-      seq.map(function (s, i) { var c = '<span role="cell" class="t">' + hm(t0 + s.at) + '</span><b role="cell">' + KIND[s.k][0] + '</b><span role="cell" class="nm1">' + (s.k === 'rest' ? I('cup') : s.t ? Art.topic(s.t) : s.k === 'mixed' ? Art.stage({ fading: true }) : '') + '<i>' + esc(s.name) + '</i></span><span role="cell" class="m">' + s.m + ' min</span>';
+      seq.map(function (s, i) { var c = '<span role="cell" class="t">' + hm(t0 + s.at) + '</span><b role="cell">' + KIND[s.k][0] + '</b><span role="cell" class="nm1">' + (s.k === 'rest' ? I('cup') : s.t ? Art.topic(s.t) : s.k === 'mixed' ? Art.stage({ fading: true }) : '') + '<i>' + esc(s.k === 'end' ? (none ? '' : 'How confident are you now?') : s.name) + (s.why && s.k !== 'rest' ? '<small>' + esc(s.why) + '</small>' : '') + '</i></span><span role="cell" class="m">' + s.m + ' min</span>';
         return s.k !== 'end' ? '<button role="row" class="tl" data-pl="row" data-n="' + i + '">' + c + '</button>' : '<div role="row" class="tl fin1">' + c + '</div>'; }).join('') + '</div>') +
       '<div class="pf1">' + (none ? '' : '<button class="quiet" data-pl="why">Why this order?</button>') + (S.mine.own && seq.length && isOwn() ? '<button class="quiet" data-pl="again">Suggest again</button>' : '') + '<span class="gap"></span>' + backs() + '</div></div>' +
-      '<nav class="own1" aria-labelledby="own1"><h2 id="own1">Choose for myself</h2>' + (due ? '<button data-pl="reviews">' + Art.stage({ fading: true }) + '<span>' + (S.story() ? 'Star reviews' : 'Reviews') + '</span><b>' + due + '</b>' + I('go') + '</button>' : '') +
-      [['topics', 'book', 'Topics'], ['exams', 'paper', 'Exam questions'], ['labs', 'lab', 'Labs'], ['skills', 'skill', 'Skills']].map(function (x) { return '<a href="#' + x[0] + '">' + I(x[1]) + '<span>' + x[2] + '</span>' + I('go') + '</a>'; }).join('') + '</nav></div>';
+      mine() + '</div>';
   }
-  function isOwn() { var o = S.mine.own; return o && o.day === iso(midnight()) && o.len === length() && o.n === S.mine.results.length; }
+  /** The student's own choices, always there beside the plan. */
+  function mine() {
+    var n = reviews(), due = n ? (n.run.stars || [1]).length : 0;
+    return '<nav class="own1" aria-labelledby="own1"><h2 id="own1">Choose for myself</h2>' + (due ? '<button data-pl="reviews">' + Art.stage({ fading: true }) + '<span>' + (S.story() ? 'Star reviews' : 'Reviews') + '</span><b>' + due + '</b>' + I('go') + '</button>' : '') +
+      [['topics', 'book', 'Topics'], ['exams', 'paper', 'Exam questions'], ['labs', 'lab', 'Labs'], ['skills', 'skill', 'Skills']].map(function (x) { return '<a href="#' + x[0] + '">' + I(x[1]) + '<span>' + x[2] + '</span>' + I('go') + '</a>'; }).join('') + '</nav>';
+  }
+  function isOwn() { var o = S.mine.own; return o && o.day === iso(midnight()) && o.len === length() && o.n === S.mine.results.length && (o.t || 0) === topicNow(); }
   /** One line of the plan: what it is, what could go there instead, and where it goes. */
   function row(i) {
-    var seq = plan(), s = seq[i], last = seq.length - 2, o = s.k === 'rest' ? [] : others(seq); ed = { row: i, seq: o };
+    var seq = plan(), s = seq[i], last = seq.length - 2, o = s.k === 'rest' ? [] : others(seq, s); ed = { row: i, seq: o };
     Pages.pop(s.title, '<p class="why">' + (s.k === 'rest' ? '' : esc(s.why || KIND[s.k][0]) + ' · ') + s.m + ' minutes</p><div class="mv"><button class="line" data-pl="mv" data-n="-1"' + (i ? '' : ' disabled') + '>' + '<span class="flip">' + I('down') + '</span>' + 'Earlier</button><button class="line" data-pl="mv" data-n="1"' + (i < last ? '' : ' disabled') + '>' + I('down') + 'Later</button></div>' +
       (o.length ? '<h3>Swap for</h3><ul class="swp">' + o.map(function (x, n) { return '<li><button data-pl="swap" data-n="' + n + '"><b>' + KIND[x.k][0] + '</b><span>' + esc(x.name) + '</span><i>' + x.m + ' min</i></button></li>'; }).join('') + '</ul>' : ''),
       '<button class="quiet" data-pl="leave">Leave out</button><button class="blue" data-act="shut">Done</button>');
@@ -183,16 +233,21 @@ window.Plan = (function () {
   function go() {
     var g = live(), s = g && step(g); if (!s) return;
     if (s.run) return Run.start(s.run);
-    if (s.href) { s.opened = 1; S.save(); redraw(); window.open(s.href, '_blank'); return; }     // exam questions and labs are pages of their own: they open in a new tab, and Done here moves on
+    if (s.href) { s.opened = 1; S.save(); window.open(s.href, '_blank'); if (location.hash === '#plan') redraw(); else location.hash = '#plan'; return; }     // exam questions and labs are pages of their own: they open in a new tab, and Done here moves on
     if (s.k === 'rate') { location.hash = '#rate/' + s.t; return; }
     if (location.hash === '#plan') redraw(); else location.hash = '#plan';
   }
   /** The result page asks this once for each finished set: was it the session's step? */
   function after(r) {
     var g = live(), s = g && step(g); if (!s || g.seen === r.t || r.t < g.t0) return; g.seen = r.t;
-    if (s.run && r.type === s.run.type && (r.star || '') === (s.run.star || '') && (r.pt || '') === (s.run.pt || '')) { g.did.push({ k: s.k, star: s.star, name: s.name, got: r.got, of: r.of }); g.i++; }
+    if (s.run && r.type === s.run.type && (r.star || '') === (s.run.star || '') && (r.pt || '') === (s.run.pt || '') && (s.k !== 'diagnostic' || r.topic === s.run.t)) { g.did.push({ k: s.k, star: s.star, name: s.name, got: r.got, of: r.of }); g.i++; adapt(g, s, r); }
     else g.did.push({ k: r.type, star: r.star, name: r.type === 'improve' ? S.point(r.pt) : r.star ? S.name(r.star) : '', got: r.got, of: r.of });     // extra work, such as an improving page, is listed too
     S.save();
+  }
+  /** A check that went badly: the point that lost most marks comes before the exam questions on the same idea, inside the same time. */
+  function adapt(g, s, r) {
+    var n = step(g), w = s.k === 'check' && r.of && 100 * r.got / r.of < CosmosStars.lightMark(S.target()) && S.mine.weak.filter(function (w) { return w.star === s.star; })[0];
+    if (w && n.k === 'exam' && n.star === s.star) { if (n.m >= 11) size(n, n.m - 5); g.steps.splice(g.i, n.m >= 11 ? 0 : 1, item(S.improve(w))); }
   }
   /** Done on the rating page. The step is only finished if something was rated. */
   function rated(t) { var g = live(), s = g && step(g); if (s && s.k === 'rate' && s.t === t && S.topic(t).rated) { g.did.push({ k: 'rate', name: s.name }); g.i++; S.save(); } location.hash = '#plan'; }
@@ -354,12 +409,15 @@ window.Plan = (function () {
   document.addEventListener('pointerup', function () { dropped(); }); document.addEventListener('pointercancel', function () { dropped(true); });
 
   /* ---- clicks ---- */
+  function setTopic(t) { S.mine.topic = t; S.mine.own = null; past1 = []; ahead1 = []; S.save(); redraw(); }
+  document.addEventListener('change', function (e) { if (e.target.id === 'tpc') setTopic(+e.target.value); });
   function setLen(m) { var was = other; S.mine.len = m; S.mine.own = null; past1 = []; ahead1 = []; other = false; S.save(); redraw(); if (was) $('[data-pl=other]').focus(); }
   function minutes() { var m = parseInt($('#mins').value, 10); if (!(m >= MIN && m <= MAX)) return bad('Enter ' + MIN + ' to ' + MAX + ' minutes'); setLen(m); }
   function leave(key) { var d = iso(midnight()); if (!S.mine.off || S.mine.off.day !== d) S.mine.off = { day: d, keys: [] }; S.mine.off.keys.push(key); S.save(); }
   var kept; function back(act) { $('.toast').insertAdjacentHTML('beforeend', '<button data-pl="' + act + '">Undo</button>'); }
   var ACT = {
     len: function (d) { setLen(+d.n); }, other: function () { other = true; redraw(); $('#mins').focus(); }, mins: minutes,
+    topic: function (d) { setTopic(+d.n); },
     start: begin, go: go, rated: function (d) { rated(+d.t); },
     skip: function () { var g = live(), s = step(g); kept = JSON.stringify(g); g.i++; S.save(); redraw(); if (s.k !== 'rest') { toast('Skipped ' + s.title); back('unskip'); } }, stop: function () { var g = live(); kept = JSON.stringify(g); g.i = g.steps.length - 1; S.save(); redraw(); toast('Session ended'); back('unskip'); },
     unskip: function () { var g = S.mine.session; if (g && g.kept && S.mine.done) delete S.mine.done[g.kept]; S.mine.session = JSON.parse(kept); S.save(); redraw(); toast('Undone'); }, close: function () { S.mine.session = null; S.save(); location.hash = '#home'; },
@@ -369,7 +427,11 @@ window.Plan = (function () {
     mv: function (d) { var to = ed.row + +d.n; Pages.shut(); move(ed.row, to); document.querySelector('[data-pl=row][data-n="' + to + '"]').focus(); row(to); var b = document.querySelector('.pop [data-pl=mv][data-n="' + d.n + '"]'); if (!b.disabled) b.focus(); },
     swap: function (d) {
       var i = ed.row, x = ed.seq[+d.n]; Pages.shut();
-      edit('Swapped in ' + said(x), function (q) { var old = q[i], c = q[i + 1]; q[i] = x; if (old.k === 'learn' && c.k === 'check' && c.star === old.star) { if (x.k === 'learn') { q[i + 1] = item(S.task('check', x.star)); q[i + 1].why = 'Straight after the lesson'; } else q.splice(i + 1, 1); } });     // a lesson's own check goes with it
+      edit('Swapped in ' + said(x), function (q) {     // a lesson's own check, and the exam questions on the same idea, go with it
+        var old = q[i], c = q[i + 1], pair = old.k === 'learn' || old.k === 'improve', to = x.k === 'learn' || x.k === 'improve'; q[i] = x; if (!pair) return;
+        if (c.k === 'check' && c.star === old.star) { if (to) q[i + 1] = checked(x.star, x.k === 'learn' ? 'Straight after the lesson' : 'Straight after the improving page'); else q.splice(i + 1, 1); }
+        if (to) q.forEach(function (e, n) { if (n > i && e.k === 'exam' && e.star === old.star) q[n] = exam(x.star, e.m); });
+      });
     },
     again: function () { past1.push([JSON.stringify(S.mine.own), 'Suggested again']); ahead1 = []; S.mine.own = null; S.save(); redraw(); toast('Suggested again', true); }, reviews: function () { Run.start(reviews().run); },
     wk: function (d) { week = +d.n ? week + +d.n : 0; redraw(); }, day: function (d) { sel = +d.n; redraw(); }, fill: fill, undo: undo, redo: redo,
