@@ -225,7 +225,15 @@
     "S37-02",
     "S37-19",
     "S37-20",
-    "S37-21"
+    "S37-21",
+    "S37-26",
+    "S37-61",
+    "S37-62",
+    "S37-63",
+    "S37-64",
+    "S38-20",
+    "S38-61",
+    "S38-64"
    ],
    "use": [
     "check",
@@ -287,7 +295,18 @@
     "pressure": "Pressure is force per unit area. Density is the mass per unit volume."
    },
    "not_with": [
-    "S37-01"
+    "S37-01",
+    "S37-19",
+    "S37-20",
+    "S37-21",
+    "S37-26",
+    "S37-61",
+    "S37-62",
+    "S37-63",
+    "S37-64",
+    "S38-20",
+    "S38-61",
+    "S38-64"
    ],
    "use": [
     "check",
@@ -3345,7 +3364,10 @@
     2,
     3
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S37-07"
+   ]
   },
   {
    "id": "S37-62",
@@ -3458,7 +3480,10 @@
     4,
     5
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S38-20"
+   ]
   },
   {
    "id": "S37-64",
@@ -3515,6 +3540,261 @@
     5
    ],
    "source": "original"
+  },
+  {
+   "id": "S37-81",
+   "star": "S37",
+   "spec": "P5.3",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which definition of density is correct?",
+   "options": [
+    {
+     "t": "The mass of a material per unit volume",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The weight of a material per unit volume",
+     "ok": false,
+     "why": "Weight is a force, measured in newtons. Density is the mass per unit volume, in kg/m³ or g/cm³."
+    },
+    {
+     "t": "The volume of a material per unit mass",
+     "ok": false,
+     "why": "That is the wrong way up. Density is the mass per unit volume: density = mass ÷ volume."
+    },
+    {
+     "t": "The mass of a material times its volume",
+     "ok": false,
+     "why": "Density is mass ÷ volume, not mass × volume: it is the mass per unit volume."
+    }
+   ],
+   "feedback": "Density is the mass of a material per unit volume: density = mass ÷ volume. It is measured in kg/m³ or g/cm³. Weight is a force, so it doesn't belong in the definition.",
+   "key_terms": [
+    "density",
+    "mass",
+    "volume"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S37-01",
+    "S37-02",
+    "S37-19",
+    "S37-20",
+    "S37-21",
+    "S37-26",
+    "S37-61",
+    "S37-62",
+    "S37-63",
+    "S37-64",
+    "S38-20",
+    "S38-61",
+    "S38-64"
+   ]
+  },
+  {
+   "id": "S37-82",
+   "star": "S37",
+   "spec": "P5.3",
+   "type": "spot",
+   "level": 2,
+   "stem": "A bag of feathers and a small block of iron each have a mass of 1 kg. A student compares their densities.",
+   "lines": [
+    "The feathers and the iron each have a mass of 1 kg.",
+    "Objects with equal masses always have equal densities.",
+    "So the feathers are just as dense as the iron.",
+    "So 1 cm³ of feathers has the same mass as 1 cm³ of iron."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Equal masses can have different densities: density also depends on the volume.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Equal masses can have different densities: density also depends on the weight.",
+      "ok": false,
+      "why": "Equal masses have equal weights in the same place, so weight can't make the difference. Density = mass ÷ volume, and the feathers take up far more volume."
+     },
+     {
+      "t": "Equal masses can have different densities: density also depends on the shape.",
+      "ok": false,
+      "why": "Changing the shape of an object doesn't change its density. Density = mass ÷ volume, and the feathers take up far more volume."
+     },
+     {
+      "t": "Equal masses can have different densities: density also depends on the hardness.",
+      "ok": false,
+      "why": "Hardness isn't part of density. Density = mass ÷ volume, and the feathers take up far more volume than the iron."
+     }
+    ]
+   },
+   "feedback": "Density = mass ÷ volume, so it depends on the volume as well as the mass. 1 kg of feathers fills a large bag, while 1 kg of iron is a small block, so the iron is far denser: 1 cm³ of iron has a much greater mass than 1 cm³ of feathers.",
+   "key_terms": [
+    "density",
+    "mass",
+    "volume"
+   ],
+   "carried": [
+    2,
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S37-17",
+    "S37-81"
+   ]
+  },
+  {
+   "id": "S37-83",
+   "star": "S37",
+   "spec": "P5.3",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Air in a sealed syringe is squashed into a smaller volume. None of it escapes. A student explains what happens to the density of the air. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "The mass of the air stays the same.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The same mass now takes up a smaller volume.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "So the density of the air increases.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The mass of the air increases as it is squashed.",
+     "ok": false,
+     "why": "None of the air escapes and none is added, so its mass stays the same. The same mass in a smaller volume has a greater density."
+    },
+    {
+     "t": "The air particles get smaller as they are squashed.",
+     "ok": false,
+     "why": "The particles stay the same size: they just move closer together. The same mass takes up a smaller volume, so the density increases."
+    },
+    {
+     "t": "The density stays the same, as it is still air.",
+     "ok": false,
+     "why": "The density of a gas isn't fixed: squashing the same mass into a smaller volume increases it."
+    },
+    {
+     "t": "The density decreases, as the volume is smaller.",
+     "ok": false,
+     "why": "Density = mass ÷ volume, so a smaller volume with the same mass gives a greater density, not a smaller one."
+    }
+   ],
+   "feedback": "None of the air escapes, so its mass stays the same. The same mass now takes up a smaller volume, and density = mass ÷ volume, so the density of the air increases. The particles don't change size: they are pushed closer together.",
+   "key_terms": [
+    "density",
+    "mass",
+    "volume"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S37-16"
+   ]
+  },
+  {
+   "id": "S37-84",
+   "star": "S37",
+   "spec": "P5.3",
+   "type": "twotier",
+   "level": 3,
+   "stem": "Cubes P and Q are made of the same metal. Each side of cube Q is twice as long as each side of cube P.",
+   "tier1": {
+    "q": "How does the mass of cube Q compare with the mass of cube P?",
+    "options": [
+     {
+      "t": "8 times as much",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Twice as much",
+      "ok": false,
+      "why": "Q's sides are twice as long, but its volume is 2 × 2 × 2 = 8 times as big. The density is the same, so it has 8 times the mass."
+     },
+     {
+      "t": "4 times as much",
+      "ok": false,
+      "why": "Each face of Q has 4 times the area, but its volume is 2 × 2 × 2 = 8 times as big, so it has 8 times the mass."
+     },
+     {
+      "t": "The same",
+      "ok": false,
+      "why": "The same metal means the same density, not the same mass. Q has 8 times the volume, so 8 times the mass."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Q has 8 times the volume, and both have the same density.",
+      "ok": true,
+      "why": "",
+      "sup": "8 times as much"
+     },
+     {
+      "t": "Q's sides are twice as long, so its mass is twice as big.",
+      "ok": false,
+      "why": "The mass goes with the volume, not with the length of a side. Q's volume is 2 × 2 × 2 = 8 times as big.",
+      "sup": "Twice as much"
+     },
+     {
+      "t": "Each face of Q has 4 times the area, so it has 4 times the mass.",
+      "ok": false,
+      "why": "The mass goes with the volume, not with the area of a face. Q's volume is 2 × 2 × 2 = 8 times as big.",
+      "sup": "4 times as much"
+     },
+     {
+      "t": "Q has 8 times the volume, so its density is 8 times smaller.",
+      "ok": false,
+      "why": "Density doesn't change with size: both cubes are the same metal. Q has 8 times the volume, so 8 times the mass.",
+      "sup": "The same"
+     }
+    ]
+   },
+   "feedback": "Both cubes are the same metal, so they have the same density. Q's sides are twice as long, so its volume is 2 × 2 × 2 = 8 times as big. With the same density, each cm³ has the same mass, so Q has 8 times the mass of P.",
+   "key_terms": [
+    "density",
+    "mass",
+    "volume"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S37-24"
+   ]
   },
   {
    "id": "S38-01",
@@ -6038,7 +6318,13 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S38-10",
+    "S38-11",
+    "S38-12",
+    "S38-18"
+   ]
   },
   {
    "id": "S38-62",
@@ -6090,7 +6376,14 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S38-07",
+    "S38-09",
+    "S38-10",
+    "S38-11",
+    "S38-19"
+   ]
   },
   {
    "id": "S38-63",
@@ -6141,7 +6434,13 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S38-08",
+    "S38-09",
+    "S38-22",
+    "S38-23"
+   ]
   },
   {
    "id": "S38-64",
@@ -6196,7 +6495,247 @@
    "carried": [
     5
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S38-07"
+   ]
+  },
+  {
+   "id": "S38-81",
+   "star": "S38",
+   "spec": "P5.4",
+   "type": "order",
+   "level": 1,
+   "stem": "A student has measured the mass of a small, dry stone. Put the steps in order to find its volume, so that she can work out its density.",
+   "statements": [
+    {
+     "t": "Read the volume of the water in a measuring cylinder.",
+     "why": "This reading is needed before the stone goes in."
+    },
+    {
+     "t": "Lower the stone on a thread until it is fully under the water.",
+     "why": "Lowering it gently stops water splashing out."
+    },
+    {
+     "t": "Read the volume with the stone under the water.",
+     "why": "The water level has risen by the stone's volume."
+    },
+    {
+     "t": "Work out the rise in the water level: this is the stone's volume.",
+     "why": "The stone pushes aside its own volume of water."
+    }
+   ],
+   "feedback": "Read the water level first, then lower the stone in on a thread until it is fully under the water, and read the level again. The rise in the water level is the stone's volume. Then density = mass ÷ volume.",
+   "key_terms": [
+    "density",
+    "measuring cylinder",
+    "volume"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S38-07",
+    "S38-19",
+    "S38-62",
+    "S38-64"
+   ]
+  },
+  {
+   "id": "S38-82",
+   "star": "S38",
+   "spec": "P5.4",
+   "type": "spot",
+   "level": 3,
+   "stem": "With nothing on its pan, a student's balance reads 0.3 g. She doesn't zero it. She measures the mass of a stone five times, measures its volume correctly, and works out a mean density. Her partner explains what this does to the result.",
+   "lines": [
+    "Every mass reading includes an extra 0.3 g.",
+    "So each value of the density she works out is a little too high.",
+    "Taking a mean of five readings cancels out the extra 0.3 g.",
+    "So her mean value for the density is accurate."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "A mean doesn't cancel the extra 0.3 g: it is in every reading alike.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A mean doesn't cancel the extra 0.3 g: it needs at least ten readings to do that.",
+      "ok": false,
+      "why": "No number of readings would cancel it: every reading is 0.3 g too high, so the mean is too. She must zero the balance first."
+     },
+     {
+      "t": "A mean doesn't cancel the extra 0.3 g: the volume readings make it bigger still.",
+      "ok": false,
+      "why": "Her volume readings are correct, so they add no error. The mean is too high because every mass reading is 0.3 g too high."
+     },
+     {
+      "t": "A mean doesn't cancel the extra 0.3 g: the readings vary too much from each other.",
+      "ok": false,
+      "why": "The readings may agree well with each other. The problem is that every one is 0.3 g too high, so the mean is too."
+     }
+    ]
+   },
+   "feedback": "A zero error makes every reading too high by the same amount: here 0.3 g. Taking a mean reduces the effect of random errors, but it can't remove an error that is the same in every reading, so her mean density is still too high. She should zero the balance before she starts.",
+   "key_terms": [
+    "zero error",
+    "mean",
+    "accurate"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S38-16",
+    "S38-25",
+    "S38-26"
+   ]
+  },
+  {
+   "id": "S38-83",
+   "star": "S38",
+   "spec": "P5.4",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A student measures 50 cm³ of oil in a measuring cylinder and pours it into an empty beaker on a balance. She divides the increase in mass by 50 cm³ to find the density. A thin layer of oil is left on the inside of the measuring cylinder.",
+   "tier1": {
+    "q": "How does her value for the density compare with the true value?",
+    "options": [
+     {
+      "t": "Too low",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Too high",
+      "ok": false,
+      "why": "The oil left behind isn't on the balance, so the mass she measures is too small, not too large."
+     },
+     {
+      "t": "The same",
+      "ok": false,
+      "why": "Less than 50 cm³ reaches the beaker, so the mass she measures is for a smaller volume than 50 cm³."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Less than 50 cm³ reached the beaker, but she divided by 50 cm³.",
+      "ok": true,
+      "why": "",
+      "sup": "Too low"
+     },
+     {
+      "t": "The oil left behind still counts as part of the oil she measured.",
+      "ok": false,
+      "why": "It was measured, but it never reached the balance. Its mass is missing, so the mass she divides by 50 cm³ is too small.",
+      "sup": "The same"
+     },
+     {
+      "t": "The oil left in the cylinder adds to the mass on the balance.",
+      "ok": false,
+      "why": "The cylinder isn't on the balance: only the beaker is. The mass of the oil left behind is missing.",
+      "sup": "Too high"
+     },
+     {
+      "t": "A balance can't measure the mass of a liquid as well as a solid.",
+      "ok": false,
+      "why": "A balance measures a liquid's mass just as well. The value is too low because less than 50 cm³ reached the beaker.",
+      "sup": "Too low"
+     }
+    ]
+   },
+   "feedback": "Some of the 50 cm³ stays in the measuring cylinder, so less than 50 cm³ reaches the beaker. The increase in mass is for this smaller volume, but she divides it by 50 cm³, so her density is too low. Standing the measuring cylinder itself on the balance avoids this.",
+   "key_terms": [
+    "density",
+    "mass",
+    "volume"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S38-12",
+    "S38-18",
+    "S38-61"
+   ]
+  },
+  {
+   "id": "S38-84",
+   "star": "S38",
+   "spec": "P5.4",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student describes how to find the density of a wooden block shaped like a cuboid. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Measure the block's length, width and height with a ruler.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Measure the block's mass on a balance.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Measure the block's length, width and height, and add them for its volume.",
+     "ok": false,
+     "why": "Volume = length × width × height: multiply them, don't add them."
+    },
+    {
+     "t": "Measure the block's mass by lowering it into a displacement can.",
+     "ok": false,
+     "why": "A displacement can gives a volume, not a mass, and a wooden block floats. Measure its mass on a balance."
+    },
+    {
+     "t": "Divide the volume of the block by its mass.",
+     "ok": false,
+     "why": "That is the wrong way up. Density = mass ÷ volume."
+    },
+    {
+     "t": "Weigh the block on a newtonmeter and use that as its mass.",
+     "ok": false,
+     "why": "A newtonmeter measures weight, in newtons. Measure the mass in grams or kilograms on a balance."
+    }
+   ],
+   "feedback": "For a regular block, measure its length, width and height with a ruler and multiply them to find the volume. Measure its mass on a balance. Then density = mass ÷ volume.",
+   "key_terms": [
+    "density",
+    "balance",
+    "volume"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S37-63",
+    "S38-01",
+    "S38-02",
+    "S38-20"
+   ]
   },
   {
    "id": "S39-01",
@@ -6237,7 +6776,19 @@
     "S39-02",
     "S39-20",
     "S39-21",
-    "S39-22"
+    "S39-22",
+    "S39-61",
+    "S39-62",
+    "S39-63",
+    "S39-64",
+    "S41-04",
+    "S41-06",
+    "S41-18",
+    "S41-19",
+    "S41-22",
+    "S41-61",
+    "S41-63",
+    "S41-64"
    ],
    "use": [
     "check",
@@ -6339,7 +6890,22 @@
     "cm²": "That is a unit of area. The word that fits is the quantity: area."
    },
    "not_with": [
-    "S39-01"
+    "S39-01",
+    "S39-20",
+    "S39-21",
+    "S39-22",
+    "S39-61",
+    "S39-62",
+    "S39-63",
+    "S39-64",
+    "S41-04",
+    "S41-06",
+    "S41-18",
+    "S41-19",
+    "S41-22",
+    "S41-61",
+    "S41-63",
+    "S41-64"
    ],
    "use": [
     "check",
@@ -7568,7 +8134,11 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S39-20",
+    "S39-64"
+   ]
   },
   {
    "id": "S39-09",
@@ -8672,6 +9242,259 @@
     7
    ],
    "source": "original"
+  },
+  {
+   "id": "S39-81",
+   "star": "S39",
+   "spec": "P5.5",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which definition of pressure is correct?",
+   "options": [
+    {
+     "t": "The force acting per unit area",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The force acting per unit volume",
+     "ok": false,
+     "why": "Pressure is about the area a force acts on, not a volume. It is the force per unit area, in N/m² or Pa."
+    },
+    {
+     "t": "The force acting per unit time",
+     "ok": false,
+     "why": "Pressure has nothing to do with time. It is the force per unit area: pressure = force ÷ area."
+    },
+    {
+     "t": "The force acting per unit length",
+     "ok": false,
+     "why": "Pressure is spread over an area, not along a length. It is the force per unit area: pressure = force ÷ area."
+    }
+   ],
+   "feedback": "Pressure is the force acting per unit area: pressure = force ÷ area. It is measured in pascals: 1 Pa = 1 N/m². The same force on a smaller area gives a greater pressure.",
+   "key_terms": [
+    "pressure",
+    "force",
+    "area"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S39-01",
+    "S39-02",
+    "S39-20",
+    "S39-21",
+    "S39-22",
+    "S39-61",
+    "S39-62",
+    "S39-63",
+    "S39-64",
+    "S41-04",
+    "S41-06",
+    "S41-18",
+    "S41-19",
+    "S41-22",
+    "S41-61",
+    "S41-63",
+    "S41-64"
+   ]
+  },
+  {
+   "id": "S39-82",
+   "star": "S39",
+   "spec": "P5.5",
+   "type": "spot",
+   "level": 2,
+   "stem": "A crate is moved from resting on its large face to resting on its small face. A student compares the pressure it exerts on the floor.",
+   "lines": [
+    "The crate's mass doesn't change, so its weight stays the same.",
+    "So it pushes down on the floor with the same force either way.",
+    "The small face has a smaller area than the large face.",
+    "The force is the same, so the pressure on the floor is the same too."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The pressure is greater on the small face: the same force acts on less area.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The pressure is greater on the small face: the crate is heavier standing on it.",
+      "ok": false,
+      "why": "The crate's weight is the same whichever face it stands on. The pressure is greater because the same force acts on a smaller area."
+     },
+     {
+      "t": "The pressure is greater on the small face: a small face pushes with more force.",
+      "ok": false,
+      "why": "The force is the crate's weight, the same on either face. The pressure is greater because that force acts on a smaller area."
+     },
+     {
+      "t": "The pressure is greater on the small face: its centre of gravity is higher up.",
+      "ok": false,
+      "why": "Raising the centre of gravity doesn't change the force on the floor. The pressure is greater because the same force acts on a smaller area."
+     }
+    ]
+   },
+   "feedback": "Pressure = force ÷ area. The force on the floor is the crate's weight, which is the same on either face. On the small face, that force acts on a smaller area, so the pressure on the floor is greater. That is why a crate on its end sinks into soft ground more easily.",
+   "key_terms": [
+    "pressure",
+    "force",
+    "area"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S39-11",
+    "S39-12",
+    "S39-13",
+    "S39-15"
+   ]
+  },
+  {
+   "id": "S39-83",
+   "star": "S39",
+   "spec": "P5.5",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A drawing pin is pushed into a board. The thumb presses on the head of the pin, which has an area of 1.0 cm². The point of the pin has an area of 0.010 cm².",
+   "tier1": {
+    "q": "How does the pressure of the point on the board compare with the pressure of the thumb on the head?",
+    "options": [
+     {
+      "t": "100 times greater",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The same",
+      "ok": false,
+      "why": "The force is the same at both ends, but the point's area is 100 times smaller, so its pressure is 100 times greater."
+     },
+     {
+      "t": "100 times smaller",
+      "ok": false,
+      "why": "A smaller area gives a greater pressure for the same force, not a smaller one."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The same force acts on an area 100 times smaller.",
+      "ok": true,
+      "why": "",
+      "sup": "100 times greater"
+     },
+     {
+      "t": "The point pushes on the board harder than the thumb pushes on the head.",
+      "ok": false,
+      "why": "The pin passes on the same force from end to end. The point's area is 100 times smaller, so its pressure is 100 times greater.",
+      "sup": "100 times greater"
+     },
+     {
+      "t": "The force is the same at each end, so the pressure is the same too.",
+      "ok": false,
+      "why": "The force is the same, but pressure is force ÷ area, and the point's area is 100 times smaller.",
+      "sup": "The same"
+     },
+     {
+      "t": "The point's area is 100 times smaller, so it takes less of the same force.",
+      "ok": false,
+      "why": "The point doesn't take less of the force: the pin passes the same force from end to end. On a 100 times smaller area, it gives a 100 times greater pressure.",
+      "sup": "100 times smaller"
+     }
+    ]
+   },
+   "feedback": "Pressure = force ÷ area. The pin passes the same force from the thumb to the board, but the point's area is 100 times smaller than the head's, so the pressure on the board is 100 times greater. That is enough to push the point into the wood, while the head doesn't hurt the thumb.",
+   "key_terms": [
+    "pressure",
+    "force",
+    "area"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S39-12",
+    "S39-13",
+    "S39-82"
+   ]
+  },
+  {
+   "id": "S39-84",
+   "star": "S39",
+   "spec": "P5.5",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A tractor has very wide tyres, so that it doesn't sink into soft ground. A student explains how the wide tyres help. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "The force on the ground is the tractor's weight, which stays the same.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The wide tyres spread the tractor's weight over a larger area.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "So the pressure on the ground is smaller.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The wide tyres make the tractor's weight smaller.",
+     "ok": false,
+     "why": "The weight depends on the tractor's mass, which doesn't change. The same weight is spread over a larger area."
+    },
+    {
+     "t": "The wide tyres push on the ground with less force.",
+     "ok": false,
+     "why": "The force on the ground is still the tractor's weight. It is spread over a larger area, so the pressure is smaller."
+    },
+    {
+     "t": "A larger area gives a greater pressure, so the tyres grip.",
+     "ok": false,
+     "why": "A larger area gives a smaller pressure for the same force. That is why the tractor doesn't sink in."
+    }
+   ],
+   "feedback": "The force on the ground is the tractor's weight, which is the same whatever tyres it has. Wide tyres spread it over a larger area, and pressure = force ÷ area, so the pressure on the ground is smaller and the tractor doesn't sink in.",
+   "key_terms": [
+    "pressure",
+    "force",
+    "area"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S39-11",
+    "S39-15",
+    "S39-17",
+    "S39-82",
+    "S39-83"
+   ]
   },
   {
    "id": "S40-01",
@@ -11534,6 +12357,7 @@
     5
    ],
    "not_with": [
+    "S40-10",
     "S40-24"
    ],
    "use": [
@@ -11732,7 +12556,11 @@
    "carried": [
     4
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S40-10",
+    "S40-24"
+   ]
   },
   {
    "id": "S40-63",
@@ -11786,7 +12614,10 @@
    "carried": [
     3
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S40-11"
+   ]
   },
   {
    "id": "S40-64",
@@ -11843,7 +12674,287 @@
     3,
     4
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S40-13",
+    "S40-15"
+   ]
+  },
+  {
+   "id": "S40-81",
+   "star": "S40",
+   "spec": "P5.7",
+   "type": "typed",
+   "level": 1,
+   "stem": "Complete the sentence. The deeper a point is below the surface of a liquid, the ________ the pressure there.",
+   "answer_hint": "One word",
+   "accept": [
+    "greater",
+    "higher",
+    "bigger",
+    "larger",
+    "more",
+    "stronger",
+    "greater pressure",
+    "higher pressure"
+   ],
+   "reject": [
+    "smaller",
+    "lower",
+    "less",
+    "same",
+    "weaker",
+    "equal",
+    "constant"
+   ],
+   "tests": {
+    "right": [
+     "greater",
+     "Higher.",
+     "bigger",
+     "greatr"
+    ],
+    "wrong": [
+     "smaller",
+     "lower",
+     "less",
+     "same"
+    ]
+   },
+   "feedback": "Pressure in a liquid increases with depth: the deeper the point, the more liquid there is above it. The pressure difference from the surface is p = h × ρ × g, so twice the depth gives twice the pressure difference.",
+   "key_terms": [
+    "pressure",
+    "depth"
+   ],
+   "reject_why": {
+    "smaller": "It is the other way round: the deeper the point, the more liquid above it, so the greater the pressure.",
+    "lower": "It is the other way round: the deeper the point, the more liquid above it, so the higher the pressure.",
+    "less": "It is the other way round: the deeper the point, the more liquid above it, so the greater the pressure.",
+    "same": "The pressure changes with depth: the deeper the point, the greater the pressure.",
+    "weaker": "It is the other way round: the deeper the point, the greater the pressure.",
+    "equal": "The pressure changes with depth: the deeper the point, the greater the pressure.",
+    "constant": "The pressure changes with depth: the deeper the point, the greater the pressure."
+   },
+   "model": "greater",
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S40-07",
+    "S40-17",
+    "S40-19",
+    "S40-29"
+   ]
+  },
+  {
+   "id": "S40-82",
+   "star": "S40",
+   "spec": "P5.7",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Points X and Y are in a tank of still water, both 2.0 m below the surface. X is next to a wall of the tank and Y is in the middle. How does the pressure at X compare with the pressure at Y?",
+   "options": [
+    {
+     "t": "It is the same at X and Y",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It is greater at X than at Y",
+     "ok": false,
+     "why": "The wall doesn't add to the pressure. X and Y are at the same depth, so the pressure is the same at both."
+    },
+    {
+     "t": "It is greater at Y than at X",
+     "ok": false,
+     "why": "Being in the middle doesn't add to the pressure. X and Y are at the same depth, so the pressure is the same at both."
+    }
+   ],
+   "feedback": "The pressure in a liquid depends on the depth, the density of the liquid and g. X and Y are at the same depth in the same water, so the pressure is the same at both. Where they are across the tank makes no difference.",
+   "key_terms": [
+    "pressure",
+    "depth"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S40-02"
+   ]
+  },
+  {
+   "id": "S40-83",
+   "star": "S40",
+   "spec": "P5.7",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A tank holds water 1.0 m deep. It is emptied and filled to the same depth with oil, which is less dense than water. How does the pressure difference between the surface and the bottom change?",
+   "options": [
+    {
+     "t": "It decreases",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It increases",
+     "ok": false,
+     "why": "A less dense liquid gives a smaller pressure difference at the same depth, not a greater one."
+    },
+    {
+     "t": "It stays the same",
+     "ok": false,
+     "why": "The depth is the same, but the pressure difference also depends on the density of the liquid: p = h × ρ × g."
+    }
+   ],
+   "feedback": "Pressure difference = height × density × g. The depth and g are the same, but oil is less dense than water, so the pressure difference between the surface and the bottom is smaller.",
+   "key_terms": [
+    "pressure difference",
+    "density",
+    "depth"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S40-18",
+    "S40-20",
+    "S40-26"
+   ]
+  },
+  {
+   "id": "S40-84",
+   "star": "S40",
+   "spec": "P5.7",
+   "type": "spot",
+   "level": 2,
+   "stem": "A garden pond and a narrow water butt both hold water 1.2 m deep. The pond holds far more water. A student compares the pressure difference between the surface and the bottom of each.",
+   "lines": [
+    "The pond holds far more water, so more weight presses on each square metre of its bottom.",
+    "The water in both is 1.2 m deep, and it has the same density in both.",
+    "So the pressure difference is greater at the bottom of the pond."
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The same weight presses on each square metre of both: the water above each square metre is 1.2 m deep in both.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The same weight presses on each square metre of both: the pond's extra water pushes on its sides instead.",
+      "ok": false,
+      "why": "The extra water presses on the bottom too, but on a larger area. Above each square metre, the water is 1.2 m deep in both, so the pressure is the same."
+     },
+     {
+      "t": "The same weight presses on each square metre of both: the air above the pond holds up some of the extra water.",
+      "ok": false,
+      "why": "The air pushes down on the water, not up. Above each square metre, the water is 1.2 m deep in both, so the pressure is the same."
+     },
+     {
+      "t": "The same weight presses on each square metre of both: the pond's water is warmer, so it weighs less for its size.",
+      "ok": false,
+      "why": "Both hold water of the same density, as the second line says. Above each square metre, the water is 1.2 m deep in both."
+     }
+    ]
+   },
+   "feedback": "The pressure difference depends only on the depth, the density and g: p = h × ρ × g. Above each square metre of either bottom there is a column of water 1.2 m deep, so the pressure difference is the same in both. The pond's extra water is spread over a larger bottom.",
+   "key_terms": [
+    "pressure difference",
+    "depth",
+    "density"
+   ],
+   "carried": [
+    2
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S40-16",
+    "S40-82"
+   ]
+  },
+  {
+   "id": "S40-85",
+   "star": "S40",
+   "spec": "P5.7",
+   "type": "twotier",
+   "level": 2,
+   "stem": "Astronauts fill a tank on the Moon with water to the same depth as an identical tank on Earth. On the Moon, g is 1.6 N/kg; on Earth it is 10 N/kg.",
+   "tier1": {
+    "q": "How does the pressure difference between the surface and the bottom of the tank on the Moon compare with the one on Earth?",
+    "options": [
+     {
+      "t": "Smaller on the Moon",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Greater on the Moon",
+      "ok": false,
+      "why": "Weaker gravity gives the water less weight, so the pressure difference is smaller, not greater."
+     },
+     {
+      "t": "The same in both",
+      "ok": false,
+      "why": "The depth and density are the same, but g is smaller on the Moon, so p = h × ρ × g is smaller."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The water has less weight on the Moon, as g is smaller there.",
+      "ok": true,
+      "why": "",
+      "sup": "Smaller on the Moon"
+     },
+     {
+      "t": "Water is less dense on the Moon, as gravity pulls on it less.",
+      "ok": false,
+      "why": "Density is mass ÷ volume, and gravity doesn't change either. The water has less weight, as g is smaller.",
+      "sup": "Smaller on the Moon"
+     },
+     {
+      "t": "The depth and density are the same, so the pressure is too.",
+      "ok": false,
+      "why": "The pressure difference also depends on g, which is smaller on the Moon: p = h × ρ × g.",
+      "sup": "The same in both"
+     },
+     {
+      "t": "With weaker gravity, the water spreads out and pushes harder.",
+      "ok": false,
+      "why": "The water fills the tank to the same depth either way. Weaker gravity gives it less weight, so it pushes less hard.",
+      "sup": "Greater on the Moon"
+     }
+    ]
+   },
+   "feedback": "Pressure difference = height × density × g. The depth and the density of the water are the same in both tanks, but g on the Moon is 1.6 N/kg instead of 10 N/kg. The water has less weight, so the pressure difference on the Moon is less than a sixth of the one on Earth.",
+   "key_terms": [
+    "pressure difference",
+    "gravitational field strength"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S40-27"
+   ]
   },
   {
    "id": "S41-01",
@@ -12267,7 +13378,9 @@
    "not_with": [
     "S41-14",
     "S41-17",
-    "S41-20"
+    "S41-20",
+    "S76-02",
+    "S76-62"
    ],
    "use": [
     "check",
@@ -13113,7 +14226,11 @@
     "collisions"
    ],
    "not_with": [
-    "S41-11"
+    "S41-11",
+    "S44-03",
+    "S44-04",
+    "S44-07",
+    "S44-63"
    ],
    "use": [
     "check",
@@ -13282,11 +14399,12 @@
     "S41-04",
     "S41-05",
     "S41-06",
+    "S41-09",
     "S41-14",
     "S41-16",
     "S41-20",
     "S41-22",
-    "S41-09"
+    "S76-05"
    ],
    "accept_if": [
     [
@@ -13529,7 +14647,8 @@
    ],
    "not_with": [
     "S41-05",
-    "S41-17"
+    "S41-17",
+    "S76-05"
    ],
    "variants": [
     {
@@ -13748,10 +14867,12 @@
     "random motion"
    ],
    "not_with": [
-    "S41-09",
+    "S40-01",
+    "S40-04",
     "S41-03",
-    "S41-16",
-    "S41-13"
+    "S41-09",
+    "S41-13",
+    "S41-16"
    ],
    "variants": [
     {
@@ -14560,7 +15681,8 @@
    ],
    "not_with": [
     "S41-11",
-    "S41-15"
+    "S41-15",
+    "S44-03"
    ],
    "scale": true,
    "use": [
@@ -14702,7 +15824,14 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S41-01",
+    "S41-02",
+    "S41-07",
+    "S41-17",
+    "S41-19"
+   ]
   },
   {
    "id": "S41-62",
@@ -14753,7 +15882,13 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S41-01",
+    "S41-08",
+    "S41-10",
+    "S41-17"
+   ]
   },
   {
    "id": "S41-63",
@@ -14805,7 +15940,13 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S41-01",
+    "S41-02",
+    "S41-07",
+    "S41-17"
+   ]
   },
   {
    "id": "S41-64",
@@ -14856,7 +15997,277 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S41-01",
+    "S41-02",
+    "S41-07",
+    "S41-08",
+    "S41-17"
+   ]
+  },
+  {
+   "id": "S41-81",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A gas molecule moves across a sealed box. What makes it change direction?",
+   "options": [
+    {
+     "t": "Hitting another molecule or a wall",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Gravity pulling it down towards the base",
+     "ok": false,
+     "why": "Gravity has almost no effect on a gas molecule's path. It changes direction only when it hits another molecule or a wall."
+    },
+    {
+     "t": "Slowing down as it crosses the box",
+     "ok": false,
+     "why": "A gas molecule doesn't slow down between collisions: it moves in a straight line until it hits another molecule or a wall."
+    },
+    {
+     "t": "The pressure of the gas pushing it",
+     "ok": false,
+     "why": "Pressure is caused by the molecules' collisions, so it can't steer them. A molecule changes direction only when it hits another molecule or a wall."
+    }
+   ],
+   "feedback": "A gas molecule moves in a straight line until it hits another molecule or a wall of the box. Each collision changes its direction, so its path is a random zigzag.",
+   "key_terms": [
+    "random motion",
+    "collision"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S41-05",
+    "S41-29"
+   ]
+  },
+  {
+   "id": "S41-82",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A small amount of gas is let into an empty, sealed box. Where in the box does the gas go?",
+   "options": [
+    {
+     "t": "It spreads out to fill the whole box",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It stays near the place it was let in",
+     "ok": false,
+     "why": "Its molecules move quickly in random directions, so the gas spreads out and fills the whole box."
+    },
+    {
+     "t": "It sinks down to the bottom of the box",
+     "ok": false,
+     "why": "Gas molecules don't settle at the bottom: they move in all directions, so the gas fills the whole box."
+    },
+    {
+     "t": "It rises up to the top of the box",
+     "ok": false,
+     "why": "Gas molecules don't collect at the top: they move in all directions, so the gas fills the whole box."
+    }
+   ],
+   "feedback": "Gas molecules move quickly in random directions, so a gas spreads out until it fills the whole of any container it is in. Its molecules then hit every wall: the base, the sides and the lid.",
+   "key_terms": [
+    "gas",
+    "random motion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S41-20"
+   ]
+  },
+  {
+   "id": "S41-83",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "order",
+   "level": 2,
+   "stem": "Put the statements in order to explain how a gas exerts a pressure on the walls of its container.",
+   "statements": [
+    {
+     "t": "The gas molecules are always moving, in every direction.",
+     "why": "Gas molecules never stop moving."
+    },
+    {
+     "t": "Molecules hit a wall of the container and bounce off.",
+     "why": "Every wall is hit, because the molecules move in every direction."
+    },
+    {
+     "t": "Each collision exerts a small force on the wall.",
+     "why": "The molecule pushes on the wall as it bounces back."
+    },
+    {
+     "t": "Huge numbers of collisions each second add up to a steady force.",
+     "why": "There are so many that their pushes add up evenly."
+    },
+    {
+     "t": "The force on each square metre of wall is the pressure.",
+     "why": "Pressure is force per unit area."
+    }
+   ],
+   "feedback": "Gas molecules are always moving in random directions, so they keep hitting the walls and bouncing off. Each collision exerts a small force on the wall. Huge numbers of collisions each second add up to a steady total force, and the force on each square metre of wall is the pressure.",
+   "key_terms": [
+    "gas pressure",
+    "collision",
+    "force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S39-02",
+    "S39-81",
+    "S41-01",
+    "S41-02",
+    "S41-04",
+    "S41-06",
+    "S41-07",
+    "S41-10",
+    "S41-18",
+    "S41-19",
+    "S41-22",
+    "S41-23",
+    "S41-61",
+    "S41-63",
+    "S41-64"
+   ]
+  },
+  {
+   "id": "S41-84",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "spot",
+   "level": 3,
+   "stem": "A rubber sucker is pressed onto a smooth window, pushing out most of the air from under it. It stays stuck to the glass. A student explains why.",
+   "lines": [
+    "Air molecules move about randomly and hit any surface they reach.",
+    "Very few air molecules are left under the sucker to hit its inside.",
+    "So the sucker pulls itself onto the glass by suction.",
+    "The pull of the suction is what holds the sucker on."
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "It doesn't pull itself on: far more molecules hit its outside than its inside.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "It doesn't pull itself on: the glass attracts the rubber once the air has gone.",
+      "ok": false,
+      "why": "The glass doesn't pull on the rubber. The air outside pushes it on: far more molecules hit the outside of the sucker than the inside."
+     },
+     {
+      "t": "It doesn't pull itself on: the air outside is warmer than the air under it.",
+      "ok": false,
+      "why": "Temperature isn't the difference here. Far more molecules hit the outside of the sucker than its inside."
+     },
+     {
+      "t": "It doesn't pull itself on: the few molecules under it pull the rubber in.",
+      "ok": false,
+      "why": "Molecules can only push on a surface when they hit it, never pull. Far more molecules hit the outside of the sucker than its inside."
+     }
+    ]
+   },
+   "feedback": "There is no such force as suction. Air molecules hit the outside of the sucker far more often than the few molecules left underneath hit its inside, so the air outside pushes on it much harder than the air inside. That resultant push holds the sucker against the glass.",
+   "key_terms": [
+    "gas pressure",
+    "collision",
+    "force"
+   ],
+   "carried": [
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S41-25",
+    "S41-27",
+    "S41-32"
+   ]
+  },
+  {
+   "id": "S41-85",
+   "star": "S41",
+   "spec": "P5.15",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A sealed bag of crisps is carried from sea level up a high mountain, where the air is thinner. Its temperature stays the same, and the bag puffs up. A student explains why. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Fewer air molecules hit the outside of the bag each second.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The air inside now pushes out harder than the air outside pushes in.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The air molecules inside the bag grow bigger as they rise.",
+     "ok": false,
+     "why": "Molecules don't change size. The bag puffs up because fewer air molecules hit its outside each second."
+    },
+    {
+     "t": "The air molecules inside the bag move faster up there.",
+     "ok": false,
+     "why": "The temperature stays the same, so the molecules move at the same speed on average. Fewer molecules hit the outside of the bag each second."
+    },
+    {
+     "t": "More air gets into the bag through tiny holes in the plastic.",
+     "ok": false,
+     "why": "The bag is sealed, so no air gets in. It puffs up because fewer molecules hit its outside each second."
+    },
+    {
+     "t": "The thin air outside sucks the plastic of the bag outwards.",
+     "ok": false,
+     "why": "Air can't pull: molecules push only when they hit. Fewer of them hit the outside each second, so the air inside pushes the bag out."
+    }
+   ],
+   "feedback": "The bag is sealed, so the air inside it doesn't change, and nor does its temperature. Up the mountain, fewer air molecules hit the outside of the bag each second, so the air outside pushes in less hard than the air inside pushes out, and the bag puffs up.",
+   "key_terms": [
+    "gas pressure",
+    "collision"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S41-27",
+    "S41-32",
+    "S41-84"
+   ]
   },
   {
    "id": "S42-01",
@@ -15685,7 +17096,139 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S42-01",
+    "S42-02",
+    "S42-03",
+    "S42-06",
+    "S42-09",
+    "S42-19"
+   ]
+  },
+  {
+   "id": "S42-82",
+   "star": "S42",
+   "spec": "P5.16",
+   "type": "spot",
+   "level": 2,
+   "stem": "A student writes about absolute zero.",
+   "lines": [
+    "As a gas is cooled, its particles move more and more slowly.",
+    "So the particles' kinetic energy gets less and less.",
+    "Scientists have cooled gases to within a tiny fraction of a degree of absolute zero.",
+    "No one has cooled anything below absolute zero yet, but a better freezer could."
+   ],
+   "wrong": 3,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Nothing can ever be colder than absolute zero: the particles' kinetic energy is at its least.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Nothing can ever be colder than absolute zero: all substances turn into solids at −273 °C.",
+      "ok": false,
+      "why": "Most substances are solid long before then, and that isn't the reason. Nothing can be colder because the particles' kinetic energy can't get any lower."
+     },
+     {
+      "t": "Nothing can ever be colder: the particles move at their fastest at −273 °C.",
+      "ok": false,
+      "why": "Cooling slows the particles down. At absolute zero they have the least kinetic energy possible, so nothing can be colder."
+     },
+     {
+      "t": "Nothing can ever be colder than absolute zero: water can't be cooled below its freezing point.",
+      "ok": false,
+      "why": "Ice can be cooled far below 0 °C. Nothing can be colder than absolute zero because the particles' kinetic energy can't get any lower."
+     }
+    ]
+   },
+   "feedback": "At absolute zero, −273 °C or 0 K, the particles have the least kinetic energy they can have. They can't lose any more, so nothing can ever be colder than absolute zero, however good the freezer.",
+   "key_terms": [
+    "absolute zero",
+    "kinetic energy"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S42-02",
+    "S42-03",
+    "S42-06",
+    "S42-07",
+    "S42-08",
+    "S42-09",
+    "S42-19",
+    "S42-64"
+   ]
+  },
+  {
+   "id": "S42-84",
+   "star": "S42",
+   "spec": "P5.16",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student explains why there is a lowest possible temperature, absolute zero. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Cooling a substance lowers the kinetic energy of its particles.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "At absolute zero, the particles have the least kinetic energy possible.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Their kinetic energy can't get any lower, so nothing can be colder.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "At absolute zero, the particles have shrunk to their smallest possible size.",
+     "ok": false,
+     "why": "Particles don't change size as they cool. At absolute zero, their kinetic energy is the least it can be."
+    },
+    {
+     "t": "At absolute zero, the particles have the most kinetic energy possible.",
+     "ok": false,
+     "why": "Cooling slows particles down, so at absolute zero they have the least kinetic energy, not the most."
+    },
+    {
+     "t": "Absolute zero is the temperature at which water freezes.",
+     "ok": false,
+     "why": "Water freezes at 0 °C, which is 273 K. Absolute zero is −273 °C."
+    }
+   ],
+   "feedback": "Cooling a substance lowers the kinetic energy of its particles. At absolute zero, −273 °C or 0 K, they have the least kinetic energy possible. They can't lose any more, so nothing can be colder.",
+   "key_terms": [
+    "absolute zero",
+    "kinetic energy"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S42-02",
+    "S42-03",
+    "S42-06",
+    "S42-07",
+    "S42-08",
+    "S42-09",
+    "S42-19",
+    "S42-64",
+    "S42-82"
+   ]
   },
   {
    "id": "S42-10a",
@@ -15775,7 +17318,9 @@
    },
    "not_with": [
     "S42-13",
-    "S42-21"
+    "S42-21",
+    "S43-63",
+    "S44-16"
    ],
    "tol": {
     "abs": 0.5
@@ -15875,7 +17420,9 @@
    },
    "not_with": [
     "S42-13",
-    "S42-21"
+    "S42-21",
+    "S43-63",
+    "S44-16"
    ],
    "tol": {
     "abs": 0.5
@@ -15975,7 +17522,9 @@
    },
    "not_with": [
     "S42-13",
-    "S42-21"
+    "S42-21",
+    "S43-63",
+    "S44-16"
    ],
    "tol": {
     "abs": 0.5
@@ -16514,7 +18063,9 @@
    ],
    "not_with": [
     "S42-20",
-    "S42-63"
+    "S42-63",
+    "S43-63",
+    "S44-16"
    ],
    "use": [
     "check",
@@ -16674,7 +18225,10 @@
    ],
    "not_with": [
     "S42-17",
-    "S42-18"
+    "S42-18",
+    "S43-14",
+    "S43-63",
+    "S44-16"
    ],
    "use": [
     "check",
@@ -17227,7 +18781,11 @@
    "carried": [
     2
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S42-17",
+    "S42-20"
+   ]
   },
   {
    "id": "S42-62",
@@ -17283,7 +18841,11 @@
     3,
     4
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S42-11",
+    "S42-26"
+   ]
   },
   {
    "id": "S42-63",
@@ -17338,9 +18900,135 @@
     2
    ],
    "not_with": [
-    "S42-17"
+    "S42-17",
+    "S43-14"
    ],
    "source": "original"
+  },
+  {
+   "id": "S42-81",
+   "star": "S42",
+   "spec": "P5.17",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which description of the Kelvin scale is correct?",
+   "options": [
+    {
+     "t": "It starts at absolute zero, and 1 K is the same size as 1 °C.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It starts at 0 °C, and 1 K is the same size as 1 °C.",
+     "ok": false,
+     "why": "0 K is absolute zero, which is −273 °C. 0 °C is 273 K."
+    },
+    {
+     "t": "It starts at absolute zero, and 1 K is 273 times as big as 1 °C.",
+     "ok": false,
+     "why": "A change of 1 K is the same as a change of 1 °C. The two scales differ only in where they start."
+    },
+    {
+     "t": "It starts at 0 °C, and 1 K is 273 times as big as 1 °C.",
+     "ok": false,
+     "why": "0 K is absolute zero, −273 °C, not 0 °C. And a change of 1 K is the same as a change of 1 °C."
+    }
+   ],
+   "feedback": "The Kelvin scale starts at absolute zero, 0 K, which is −273 °C. Its steps are the same size as Celsius degrees, so a change of 1 K is a change of 1 °C. To convert a temperature in °C to kelvin, add 273. There are no negative kelvin temperatures.",
+   "key_terms": [
+    "Kelvin scale",
+    "absolute zero"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S42-06",
+    "S42-11",
+    "S42-13",
+    "S42-19",
+    "S42-26",
+    "S42-28",
+    "S42-62"
+   ]
+  },
+  {
+   "id": "S42-83",
+   "star": "S42",
+   "spec": "P5.17",
+   "type": "twotier",
+   "level": 2,
+   "stem": "A sealed flask of gas P is at 200 K. A sealed flask of gas Q is at −50 °C.",
+   "tier1": {
+    "q": "Which gas is at the higher temperature?",
+    "options": [
+     {
+      "t": "Gas Q",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Gas P",
+      "ok": false,
+      "why": "−50 °C is 223 K, which is higher than 200 K."
+     },
+     {
+      "t": "Both the same",
+      "ok": false,
+      "why": "200 K is −73 °C, not −50 °C, so the temperatures differ."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "−50 °C is 223 K, which is higher than 200 K.",
+      "ok": true,
+      "why": "",
+      "sup": "Gas Q"
+     },
+     {
+      "t": "200 is a bigger number than 50, so P is hotter.",
+      "ok": false,
+      "why": "The numbers are on different scales, so compare them on one scale: −50 °C is 223 K, higher than 200 K.",
+      "sup": "Gas P"
+     },
+     {
+      "t": "A temperature below 0 °C is colder than any temperature in kelvin.",
+      "ok": false,
+      "why": "Kelvin temperatures below 273 K are below 0 °C too: 200 K is −73 °C, colder than −50 °C.",
+      "sup": "Gas P"
+     },
+     {
+      "t": "200 K take away 273 gives −50 °C, so they are equal.",
+      "ok": false,
+      "why": "200 − 273 = −73, so 200 K is −73 °C, colder than −50 °C.",
+      "sup": "Both the same"
+     }
+    ]
+   },
+   "feedback": "Convert to one scale: add 273 to a temperature in °C to get kelvin.\nTemperature of Q = −50 + 273\n= 223 K\nSo Q, at 223 K, is at a higher temperature than P, at 200 K.",
+   "key_terms": [
+    "Kelvin scale",
+    "conversion"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S42-17",
+    "S42-20",
+    "S42-61",
+    "S43-63",
+    "S44-16"
+   ]
   },
   {
    "id": "S43-01",
@@ -17382,7 +19070,9 @@
     "S43-04",
     "S43-05",
     "S43-06",
-    "S43-09"
+    "S43-09",
+    "S44-01",
+    "S44-06"
    ],
    "variants": [
     {
@@ -17582,7 +19272,8 @@
     "they vibrate slower": "Vibrating about fixed positions describes a solid. The gas molecules still move freely, but more slowly."
    },
    "not_with": [
-    "S43-07"
+    "S43-07",
+    "S44-05"
    ],
    "accept_if": [
     [
@@ -17977,7 +19668,8 @@
     "kinetic energy"
    ],
    "not_with": [
-    "S43-02"
+    "S43-02",
+    "S44-05"
    ],
    "use": [
     "check",
@@ -18095,7 +19787,8 @@
    "not_with": [
     "S43-01",
     "S43-04",
-    "S43-15"
+    "S43-15",
+    "S44-05"
    ],
    "use": [
     "check",
@@ -18194,7 +19887,12 @@
    ],
    "not_with": [
     "S43-02",
-    "S43-07"
+    "S43-07",
+    "S44-01",
+    "S44-02",
+    "S44-05",
+    "S44-06",
+    "S44-08"
    ],
    "use": [
     "check",
@@ -18566,7 +20264,8 @@
     "kinetic energy"
    ],
    "not_with": [
-    "S43-09"
+    "S43-09",
+    "S44-06"
    ],
    "use": [
     "check",
@@ -18726,7 +20425,13 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S43-01",
+    "S43-03",
+    "S43-06",
+    "S43-24"
+   ]
   },
   {
    "id": "S43-64",
@@ -18777,7 +20482,168 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S43-02",
+    "S43-07",
+    "S43-09"
+   ]
+  },
+  {
+   "id": "S43-81",
+   "star": "S43",
+   "spec": "P5.18",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Two sealed cans hold the same gas at the same temperature. Can X is much larger than can Y. How does the average speed of the molecules in can X compare with can Y?",
+   "options": [
+    {
+     "t": "The same in both cans",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Faster in can X than in Y",
+     "ok": false,
+     "why": "A bigger can doesn't speed the molecules up. Their average speed depends on the temperature, and both cans are at the same temperature."
+    },
+    {
+     "t": "Faster in can Y than in X",
+     "ok": false,
+     "why": "A smaller can doesn't speed the molecules up. Their average speed depends on the temperature, the same in both cans."
+    },
+    {
+     "t": "It depends on the amount of gas",
+     "ok": false,
+     "why": "The amount of gas changes the pressure, not the average speed. That depends on the temperature, the same in both cans."
+    }
+   ],
+   "feedback": "The average speed of the molecules of a gas depends on its temperature. Both cans hold the same gas at the same temperature, so the molecules move at the same average speed, whatever the size of the can.",
+   "key_terms": [
+    "temperature",
+    "average speed"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S43-15",
+    "S43-16",
+    "S43-26",
+    "S44-03",
+    "S44-04",
+    "S44-07",
+    "S44-63"
+   ]
+  },
+  {
+   "id": "S43-82",
+   "star": "S43",
+   "spec": "P5.18",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A gas in a sealed, rigid can is heated. Which energy store of its molecules does the heating increase?",
+   "options": [
+    {
+     "t": "Their kinetic store",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Their gravitational store",
+     "ok": false,
+     "why": "The molecules aren't lifted up. They move faster, so it is their kinetic store that increases."
+    },
+    {
+     "t": "Their chemical store",
+     "ok": false,
+     "why": "Heating doesn't change the molecules chemically. They move faster, so their kinetic store increases."
+    },
+    {
+     "t": "Their elastic store",
+     "ok": false,
+     "why": "Nothing is stretched or squashed. The molecules move faster, so their kinetic store increases."
+    }
+   ],
+   "feedback": "Heating transfers energy to the kinetic stores of the gas molecules, so they move faster on average. That is why a higher temperature means a higher average speed.",
+   "key_terms": [
+    "kinetic energy",
+    "temperature"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S43-01",
+    "S43-03",
+    "S43-06",
+    "S43-61",
+    "S43-64"
+   ]
+  },
+  {
+   "id": "S43-83",
+   "star": "S43",
+   "spec": "P5.18",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A student explains why the molecules of a gas move faster on average when the gas is heated. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Energy is transferred to the molecules' kinetic energy stores.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The average kinetic energy of the molecules increases.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The molecules expand as they warm, so they push off the walls harder.",
+     "ok": false,
+     "why": "Molecules don't change size when they are heated. Energy goes to their kinetic energy stores, so they move faster."
+    },
+    {
+     "t": "The molecules get lighter as they warm, so the same pushes move them faster.",
+     "ok": false,
+     "why": "Heating doesn't change the mass of a molecule. Energy goes to their kinetic energy stores, so they move faster."
+    },
+    {
+     "t": "The heater pushes on each of the molecules, so they speed up.",
+     "ok": false,
+     "why": "The heater transfers energy by heating, not by pushing each molecule. The energy goes to their kinetic energy stores."
+    },
+    {
+     "t": "The molecules collide with each other less, so they lose less speed.",
+     "ok": false,
+     "why": "Collisions between gas molecules don't slow them down overall. Heating speeds them up by transferring energy to their kinetic energy stores."
+    }
+   ],
+   "feedback": "Heating transfers energy to the kinetic energy stores of the molecules, so their average kinetic energy increases and they move faster on average. The molecules themselves don't change: their size and mass stay the same.",
+   "key_terms": [
+    "kinetic energy",
+    "average speed",
+    "temperature"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S43-01",
+    "S43-03",
+    "S43-06",
+    "S43-61",
+    "S43-82"
+   ]
   },
   {
    "id": "S43-10a",
@@ -19900,8 +21766,12 @@
     "temperature"
    ],
    "not_with": [
+    "S43-09",
     "S43-16",
-    "S43-09"
+    "S44-03",
+    "S44-04",
+    "S44-07",
+    "S44-63"
    ],
    "use": [
     "check",
@@ -20335,7 +22205,11 @@
     "boiling"
    ],
    "not_with": [
-    "S43-15"
+    "S43-15",
+    "S76-13",
+    "S76-15",
+    "S76-18",
+    "S76-63"
    ],
    "use": [
     "check",
@@ -20399,6 +22273,8 @@
     "proportional"
    ],
    "not_with": [
+    "S42-01",
+    "S42-04",
     "S43-13",
     "S43-19"
    ],
@@ -20517,7 +22393,12 @@
     1,
     2
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S43-12",
+    "S43-13",
+    "S43-18"
+   ]
   },
   {
    "id": "S43-63",
@@ -20573,7 +22454,82 @@
    "carried": [
     5
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S43-10",
+    "S43-12",
+    "S43-13",
+    "S43-14",
+    "S43-20"
+   ]
+  },
+  {
+   "id": "S43-84",
+   "star": "S43",
+   "spec": "P5.19",
+   "type": "spot",
+   "level": 3,
+   "stem": "A gas is heated from 300 K to 1200 K. At 300 K, the average speed of its molecules is 500 m/s. A student works out their average speed at 1200 K.",
+   "lines": [
+    "The kelvin temperature rises from 300 K to 1200 K, so it is 4 times as high.",
+    "So the average kinetic energy of the molecules is 4 times as big.",
+    "So their average speed is 4 times as big too.",
+    "New average speed = 4 × 500",
+    "= 2000 m/s"
+   ],
+   "wrong": 2,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "Their average speed is only twice as big: kinetic energy depends on speed squared.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "Their average speed is only twice as big: the molecules gain mass as they are heated.",
+      "ok": false,
+      "why": "Heating doesn't change the mass of a molecule. Kinetic energy depends on speed squared, so 4 times the kinetic energy needs only twice the speed."
+     },
+     {
+      "t": "Their average speed is only twice as big: the molecules collide with each other more often.",
+      "ok": false,
+      "why": "Collisions don't take away kinetic energy overall. Kinetic energy depends on speed squared, so 4 times the kinetic energy needs only twice the speed."
+     },
+     {
+      "t": "Their average speed is only twice as big: some of the energy is wasted heating the container.",
+      "ok": false,
+      "why": "The second line already says the kinetic energy is 4 times as big. Kinetic energy depends on speed squared, so that needs only twice the speed."
+     }
+    ]
+   },
+   "feedback": "KE = ½ × m × v², so the kinetic energy goes with the speed squared. 4 times the average kinetic energy needs only √4 = 2 times the average speed.\nNew average speed = 2 × 500\n= 1000 m/s",
+   "key_terms": [
+    "kinetic energy",
+    "average speed",
+    "kelvin"
+   ],
+   "carried": [
+    3,
+    4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S43-08",
+    "S43-10",
+    "S43-12",
+    "S43-13",
+    "S43-14",
+    "S43-17",
+    "S43-20",
+    "S43-21",
+    "S43-29"
+   ]
   },
   {
    "id": "S44-01",
@@ -21009,6 +22965,7 @@
     "regularly": "'Less regularly' suggests the hits become uneven. Say less often (less frequently)."
    },
    "not_with": [
+    "S43-64",
     "S44-08"
    ],
    "accept_if": [
@@ -21377,7 +23334,173 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S44-03",
+    "S44-04",
+    "S44-07"
+   ]
+  },
+  {
+   "id": "S44-81",
+   "star": "S44",
+   "spec": "P5.20",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A fixed mass of gas is squashed slowly into a smaller volume. Its temperature stays the same. What happens to its pressure?",
+   "options": [
+    {
+     "t": "It increases",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It decreases",
+     "ok": false,
+     "why": "In the smaller volume, the molecules hit each square metre of wall more often, so the pressure increases."
+    },
+    {
+     "t": "It stays the same",
+     "ok": false,
+     "why": "The temperature stays the same, but the molecules hit each square metre of wall more often, so the pressure increases."
+    }
+   ],
+   "feedback": "In a smaller volume, the molecules hit each square metre of wall more often. They hit no harder, as the temperature is the same, but the more frequent hits increase the pressure. For a fixed mass of gas at constant temperature, p₁V₁ = p₂V₂.",
+   "key_terms": [
+    "pressure",
+    "volume",
+    "constant temperature"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S44-03",
+    "S44-04",
+    "S44-07",
+    "S44-09",
+    "S44-22",
+    "S44-62",
+    "S44-63"
+   ]
+  },
+  {
+   "id": "S44-83",
+   "star": "S44",
+   "spec": "P5.20",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A fixed mass of gas is heated in a sealed, rigid container. Which of these stays the same?",
+   "options": [
+    {
+     "t": "The number of molecules inside",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The average speed of the molecules",
+     "ok": false,
+     "why": "Heating gives the molecules more kinetic energy, so their average speed increases."
+    },
+    {
+     "t": "How often the molecules hit the walls",
+     "ok": false,
+     "why": "Faster molecules hit the walls more often, so this increases."
+    },
+    {
+     "t": "How hard each molecule hits the walls",
+     "ok": false,
+     "why": "Faster molecules hit the walls harder, so this increases."
+    }
+   ],
+   "feedback": "The container is sealed, so no molecules get in or out: the number inside stays the same. Heating makes the molecules move faster, so they hit the walls more often and harder, and the pressure increases.",
+   "key_terms": [
+    "pressure",
+    "temperature",
+    "constant volume"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S44-01",
+    "S44-02",
+    "S44-06"
+   ]
+  },
+  {
+   "id": "S44-84",
+   "star": "S44",
+   "spec": "P5.20",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "The plunger of a sealed syringe of air is pushed in slowly, so the temperature of the air stays the same. A student explains why the pressure of the air increases. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "The same number of molecules is in a smaller volume.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The molecules hit each square metre of wall more often.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Each hit is just as hard as before, as the temperature is the same.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The molecules move faster, as they are pushed closer together.",
+     "ok": false,
+     "why": "The temperature stays the same, so the molecules' average speed does too."
+    },
+    {
+     "t": "Each molecule hits the walls harder, as it is squashed.",
+     "ok": false,
+     "why": "The temperature stays the same, so each hit is just as hard. The pressure rises because the hits are more frequent."
+    },
+    {
+     "t": "The molecules get smaller, so more of them fit in.",
+     "ok": false,
+     "why": "Molecules don't change size. The same number of molecules is in a smaller volume, so they hit each square metre of wall more often."
+    },
+    {
+     "t": "The pressure rises because the molecules collide with each other more.",
+     "ok": false,
+     "why": "Collisions between molecules don't push on the walls. The pressure comes from hits on the walls, which happen more often."
+    }
+   ],
+   "feedback": "Pushing the plunger in puts the same number of molecules into a smaller volume, so they hit each square metre of wall more often. The temperature stays the same, so they move at the same average speed and each hit is just as hard. More frequent hits give a greater pressure.",
+   "key_terms": [
+    "pressure",
+    "volume",
+    "constant temperature"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S41-15",
+    "S41-31",
+    "S43-15",
+    "S43-81",
+    "S44-03",
+    "S44-04",
+    "S44-07",
+    "S44-09",
+    "S44-63",
+    "S44-81"
+   ]
   },
   {
    "id": "S44-11a",
@@ -22013,9 +24136,11 @@
     "proportional"
    ],
    "not_with": [
+    "S42-04",
+    "S42-05",
+    "S44-10",
     "S44-13",
-    "S44-16",
-    "S44-10"
+    "S44-16"
    ],
    "use": [
     "check",
@@ -22289,7 +24414,11 @@
     2,
     3
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S44-13",
+    "S44-14"
+   ]
   },
   {
    "id": "S44-18a",
@@ -23329,7 +25458,11 @@
     "fix",
     "practice"
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S44-12",
+    "S44-24"
+   ]
   },
   {
    "id": "S44-64",
@@ -23385,7 +25518,112 @@
     2,
     3
    ],
-   "source": "original"
+   "source": "original",
+   "not_with": [
+    "S44-12",
+    "S44-24"
+   ]
+  },
+  {
+   "id": "S44-82",
+   "star": "S44",
+   "spec": "P5.22",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A student uses p₁V₁ = p₂V₂ to find the new volume of a gas. Which units can she use for the volumes?",
+   "options": [
+    {
+     "t": "Any, if V₁ and V₂ use the same unit",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Only m³, as it is the SI unit",
+     "ok": false,
+     "why": "Any unit works, as long as V₁ and V₂ are in the same one: the units cancel out. m³ is fine, but so is cm³."
+    },
+    {
+     "t": "Any unit, even if V₁ and V₂ use different ones",
+     "ok": false,
+     "why": "V₁ and V₂ must be in the same unit as each other, or the two sides don't compare like with like."
+    },
+    {
+     "t": "Only m³, if the pressures are in Pa",
+     "ok": false,
+     "why": "The volume units needn't match the pressure units: V₁ and V₂ just need to be in the same unit as each other."
+    }
+   ],
+   "feedback": "p₁V₁ = p₂V₂ compares two volumes of the same gas, so any unit of volume works, as long as V₁ and V₂ are both in it. The new volume comes out in the same unit. The same goes for the two pressures.",
+   "key_terms": [
+    "pressure",
+    "volume"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S44-25"
+   ]
+  },
+  {
+   "id": "S44-85",
+   "star": "S44",
+   "spec": "P5.22",
+   "type": "spot",
+   "level": 3,
+   "stem": "A diver breathes out a bubble of air deep in a lake. The water is at the same temperature at every depth. The bubble gets bigger as it rises. A student explains why.",
+   "lines": [
+    "As the bubble rises, the air molecules inside it get bigger.",
+    "So the air in the bubble takes up more space.",
+    "The bubble holds a fixed mass of air, and its temperature stays the same.",
+    "So the volume of the bubble increases as it rises."
+   ],
+   "wrong": 0,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The molecules stay the same size: the water pressure on the bubble falls as it rises.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The molecules stay the same size: there is more water above the bubble as it rises.",
+      "ok": false,
+      "why": "It is the other way round: there is less water above the bubble as it rises, so the pressure on it falls."
+     },
+     {
+      "t": "The molecules stay the same size: the air molecules speed up as the bubble rises.",
+      "ok": false,
+      "why": "The temperature stays the same, so their average speed does too. The bubble grows because the water pressure on it falls."
+     },
+     {
+      "t": "The molecules stay the same size: more air molecules get into the bubble as it rises.",
+      "ok": false,
+      "why": "The bubble holds a fixed mass of air: no molecules join it. It grows because the water pressure on it falls."
+     }
+    ]
+   },
+   "feedback": "Molecules don't change size. As the bubble rises there is less water above it, so the pressure on it falls. For a fixed mass of air at constant temperature, p₁V₁ = p₂V₂, so a lower pressure means a larger volume.",
+   "key_terms": [
+    "pressure",
+    "volume",
+    "constant temperature"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S40-81",
+    "S44-03",
+    "S44-20",
+    "S44-22"
+   ]
   },
   {
    "id": "S76-16",
@@ -23865,6 +26103,156 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S76-11",
+    "S76-13",
+    "S76-15",
+    "S76-17",
+    "S76-18"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S76-84",
+   "star": "S76",
+   "spec": "P5.8",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A student compares 1 kg of water at 100 °C with 1 kg of steam at 100 °C.",
+   "tier1": {
+    "q": "Which stores more energy?",
+    "options": [
+     {
+      "t": "The steam",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The water",
+      "ok": false,
+      "why": "The water must be given extra energy to boil, so the steam stores more."
+     },
+     {
+      "t": "Both the same",
+      "ok": false,
+      "why": "They are at the same temperature, but energy was needed to turn the water into steam, so the steam stores more."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "Energy had to be supplied to boil the water into steam.",
+      "ok": true,
+      "why": "",
+      "sup": "The steam"
+     },
+     {
+      "t": "They are at the same temperature, so they store the same energy.",
+      "ok": false,
+      "why": "Temperature alone doesn't show the energy stored: boiling the water into steam needs energy, so the steam stores more.",
+      "sup": "Both the same"
+     },
+     {
+      "t": "The particles in water are closer, so they hold more energy.",
+      "ok": false,
+      "why": "Closer particles don't store more energy. Energy has to be supplied to pull them apart, so the steam stores more.",
+      "sup": "The water"
+     },
+     {
+      "t": "The steam particles move faster, as steam is hotter than water.",
+      "ok": false,
+      "why": "Both are at 100 °C, so their particles have the same average kinetic energy. The steam stores more because energy was supplied to boil the water.",
+      "sup": "The steam"
+     }
+    ]
+   },
+   "feedback": "Both are at 100 °C, but energy has to be supplied to boil the water: it pulls the particles apart without raising the temperature. So 1 kg of steam at 100 °C stores more energy than 1 kg of water at 100 °C. That is why a scald from steam is worse than one from boiling water.",
+   "key_terms": [
+    "boiling",
+    "energy stored",
+    "change of state"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S43-27",
+    "S76-13",
+    "S76-15",
+    "S76-17",
+    "S76-18",
+    "S76-28",
+    "S76-51",
+    "S76-63",
+    "S76-81"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S76-85",
+   "star": "S76",
+   "spec": "P5.8",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Crushed ice at 0 °C is heated, and its temperature stays at 0 °C until it has all melted. A student explains why. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "The energy breaks the particles free of their fixed positions.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The particles' average kinetic energy stays the same while it melts.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "No energy reaches the ice until all of it has melted.",
+     "ok": false,
+     "why": "The heater supplies energy the whole time. It breaks the particles free, so the temperature doesn't rise."
+    },
+    {
+     "t": "The energy makes the particles vibrate faster about fixed positions.",
+     "ok": false,
+     "why": "Faster vibration would raise the temperature. The energy breaks the particles free of their fixed positions instead."
+    },
+    {
+     "t": "The ice loses energy to the air as fast as the heater supplies it.",
+     "ok": false,
+     "why": "The ice gains energy as it melts. It breaks the particles free, so the temperature doesn't rise."
+    },
+    {
+     "t": "The particles get bigger as they take in energy from the heater.",
+     "ok": false,
+     "why": "Particles don't change size. The energy breaks them free of their fixed positions."
+    }
+   ],
+   "feedback": "While the ice melts, the energy supplied breaks the particles free of their fixed positions. It doesn't make them move faster on average, so the temperature stays at 0 °C until all the ice has melted. Then the temperature of the water starts to rise.",
+   "key_terms": [
+    "melting",
+    "change of state",
+    "energy stored"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S76-09",
+    "S76-14",
+    "S76-17",
+    "S76-19",
+    "S76-51",
+    "S76-61"
+   ],
    "route": "4PH1"
   },
   {
@@ -24548,6 +26936,60 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S76-03",
+    "S76-09",
+    "S76-14",
+    "S76-25",
+    "S76-29"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S76-82",
+   "star": "S76",
+   "spec": "P5.9",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which description of evaporation is correct?",
+   "options": [
+    {
+     "t": "Particles escape from the surface of a liquid, at any temperature.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Particles escape from all through a liquid, only at its boiling point.",
+     "ok": false,
+     "why": "That describes boiling. Evaporation happens only at the surface, at any temperature."
+    },
+    {
+     "t": "Particles escape from the surface of a liquid, only at its boiling point.",
+     "ok": false,
+     "why": "A liquid evaporates at any temperature, well below its boiling point, as a drying puddle does."
+    },
+    {
+     "t": "Particles of a gas cool and join together to form a liquid.",
+     "ok": false,
+     "why": "That is condensation, the reverse of evaporation."
+    }
+   ],
+   "feedback": "Evaporation is a change from liquid to gas that happens only at the surface of a liquid. The faster particles escape from the surface, at any temperature. Boiling happens throughout the liquid, at its boiling point.",
+   "key_terms": [
+    "evaporation",
+    "boiling"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S76-10",
+    "S76-11",
+    "S76-12"
+   ],
    "route": "4PH1"
   },
   {
@@ -25282,11 +27724,75 @@
     "practice"
    ],
    "not_with": [
+    "S76-01",
+    "S76-02",
+    "S76-04",
     "S76-05",
     "S76-06",
-    "S76-07"
+    "S76-07",
+    "S76-08",
+    "S76-29"
    ],
    "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S76-83",
+   "star": "S76",
+   "spec": "P5.10",
+   "type": "spot",
+   "level": 2,
+   "stem": "1 g of steam takes up far more space than 1 g of liquid water. A student explains why.",
+   "lines": [
+    "1 g of steam and 1 g of liquid water hold the same number of particles.",
+    "When water boils, each particle becomes much bigger.",
+    "So 1 g of steam has a much larger volume than 1 g of water."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "The particles stay the same size: in steam, they are much further apart from each other.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The particles stay the same size: in steam, they are much lighter.",
+      "ok": false,
+      "why": "The particles' mass doesn't change when water boils. Steam takes up more space because its particles are much further apart."
+     },
+     {
+      "t": "The particles stay the same size: in steam, they move more slowly, so they drift apart.",
+      "ok": false,
+      "why": "Steam particles move faster, not slower. Steam takes up more space because its particles are much further apart."
+     },
+     {
+      "t": "The particles stay the same size: in steam, each one splits up into several smaller ones.",
+      "ok": false,
+      "why": "Water particles don't split when water boils. Steam takes up more space because its particles are much further apart."
+     }
+    ]
+   },
+   "feedback": "Particles don't change size when a substance changes state. In liquid water they are close together; in steam they are far apart, moving quickly in all directions. So the same mass of steam takes up far more space.",
+   "key_terms": [
+    "particles",
+    "gas",
+    "liquid"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S76-01",
+    "S76-05",
+    "S76-07",
+    "S76-08",
+    "S76-62"
+   ],
    "route": "4PH1"
   },
   {
@@ -26500,6 +29006,68 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S76-26"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S76-81",
+   "star": "S76",
+   "spec": "P5.11",
+   "type": "order",
+   "level": 1,
+   "stem": "Ice at −10 °C is heated steadily until it has all turned to steam at 110 °C. Put the stages in order.",
+   "statements": [
+    {
+     "t": "The temperature of the ice rises.",
+     "why": "Below 0 °C the ice is still solid, so it warms up."
+    },
+    {
+     "t": "The ice melts, and the temperature stays the same.",
+     "why": "At 0 °C the energy goes into melting the ice."
+    },
+    {
+     "t": "The temperature of the water rises.",
+     "why": "Once all the ice has melted, the water warms up."
+    },
+    {
+     "t": "The water boils, and the temperature stays the same.",
+     "why": "At 100 °C the energy goes into boiling the water."
+    },
+    {
+     "t": "The temperature of the steam rises.",
+     "why": "Once all the water has boiled, the steam warms up."
+    }
+   ],
+   "feedback": "The temperature rises while the ice warms to 0 °C, stays at 0 °C while it melts, rises while the water warms to 100 °C, stays at 100 °C while it boils, then rises again as the steam warms up. The flat parts of the temperature–time graph are the changes of state.",
+   "key_terms": [
+    "change of state",
+    "melting",
+    "boiling"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S43-27",
+    "S76-13",
+    "S76-17",
+    "S76-18",
+    "S76-19",
+    "S76-22",
+    "S76-24",
+    "S76-25",
+    "S76-26",
+    "S76-27",
+    "S76-51",
+    "S76-61",
+    "S76-63",
+    "S76-64"
+   ],
    "route": "4PH1"
   },
   {
@@ -26871,6 +29439,133 @@
     "fix"
    ],
    "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S77-81",
+   "star": "S77",
+   "spec": "P5.12",
+   "type": "typed",
+   "level": 1,
+   "stem": "Complete the definition. Specific heat capacity is the ________ needed to change the temperature of 1 kg of a substance by 1 °C.",
+   "answer_hint": "One word",
+   "accept": [
+    "energy",
+    "the energy",
+    "thermal energy",
+    "heat energy",
+    "amount of energy",
+    "amount of heat energy",
+    "amount of thermal energy",
+    "quantity of energy",
+    "energy in joules"
+   ],
+   "reject": [
+    "heat",
+    "power",
+    "temperature",
+    "mass",
+    "force",
+    "joules",
+    "work"
+   ],
+   "tests": {
+    "right": [
+     "energy",
+     "Energy.",
+     "thermal energy",
+     "heat energy",
+     "enrgy"
+    ],
+    "wrong": [
+     "heat",
+     "power",
+     "temperature",
+     "joules"
+    ]
+   },
+   "feedback": "Specific heat capacity is the energy needed to change the temperature of 1 kg of a substance by 1 °C. Examiners ignore 'heat' in place of energy. Its unit is J/kg °C: joules of energy, per kilogram, per degree Celsius.",
+   "key_terms": [
+    "specific heat capacity",
+    "energy"
+   ],
+   "reject_why": {
+    "heat": "Examiners ignore 'heat': the word they want is energy.",
+    "power": "Power is the energy transferred per second. Specific heat capacity is the energy needed for each kg and each °C.",
+    "temperature": "The change in temperature is already in the sentence: by 1 °C. The missing word is energy.",
+    "mass": "The mass is already in the sentence: 1 kg. The missing word is energy.",
+    "force": "No force comes into it. Specific heat capacity is the energy needed for each kg and each °C.",
+    "joules": "Joules are the unit of energy. Use the word for the quantity itself: energy.",
+    "work": "Specific heat capacity is about the energy needed to warm a substance: the word is energy."
+   },
+   "model": "energy",
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Definition",
+   "not_with": [
+    "S77-01",
+    "S77-02",
+    "S77-03"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S77-85",
+   "star": "S77",
+   "spec": "P5.12",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Water carries energy from a boiler to the radiators in a house. A student explains why water is a good choice. Which statements would score marks? Choose all that apply.",
+   "options": [
+    {
+     "t": "Water has a high specific heat capacity.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Each kilogram of water gives out a lot of energy for each °C it cools.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Water heats up more quickly than most other liquids.",
+     "ok": false,
+     "why": "A high specific heat capacity means water heats up more slowly for the same energy. Each kg carries a lot of energy for each °C."
+    },
+    {
+     "t": "Water has a low specific heat capacity, so it gives out energy fast.",
+     "ok": false,
+     "why": "Water's specific heat capacity is high, 4200 J/kg °C. That means each kg gives out a lot of energy for each °C it cools."
+    },
+    {
+     "t": "Water is a good conductor, so it gives out all its energy at once.",
+     "ok": false,
+     "why": "Water is a poor conductor. It is a good choice because each kg carries a lot of energy for each °C."
+    },
+    {
+     "t": "Water keeps its energy and gives none of it out to the room.",
+     "ok": false,
+     "why": "The radiators must give out energy to warm the room. Water is a good choice because each kg gives out a lot of energy for each °C it cools."
+    }
+   ],
+   "feedback": "Water has a high specific heat capacity, 4200 J/kg °C. Each kilogram carries a lot of energy from the boiler and gives out 4200 J for each °C it cools in the radiators, so a small flow of water can keep a room warm.",
+   "key_terms": [
+    "specific heat capacity",
+    "energy"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Choose the statements that score",
+   "not_with": [
+    "S77-04"
+   ],
    "route": "4PH1"
   },
   {
@@ -29004,6 +31699,141 @@
    "route": "4PH1"
   },
   {
+   "id": "S77-83",
+   "star": "S77",
+   "spec": "P5.13",
+   "type": "spot",
+   "level": 2,
+   "stem": "A cup holds 0.25 kg of tea at 80 °C. A bath holds 100 kg of water at 40 °C. The room is at 20 °C. A student compares the energy in their thermal stores.",
+   "lines": [
+    "The tea is at a higher temperature than the bath water.",
+    "The hotter of two objects always has more energy in its thermal store.",
+    "So the tea's thermal store holds more energy than the bath water's.",
+    "So as they cool to 20 °C, the tea gives out more energy."
+   ],
+   "wrong": 1,
+   "fix": {
+    "q": "What should that line say?",
+    "options": [
+     {
+      "t": "A higher temperature needn't mean more energy: the mass matters too.",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "A higher temperature needn't mean more energy: the cooler bath stores more as it is cooler.",
+      "ok": false,
+      "why": "Being cooler doesn't make the bath store more. It stores more because its mass is 400 times as big."
+     },
+     {
+      "t": "A higher temperature needn't mean more energy: the cup takes most of the tea's energy.",
+      "ok": false,
+      "why": "The cup does warm a little, but that isn't the reason. The energy stored depends on the mass as well as the temperature, and the bath has 400 times the mass."
+     },
+     {
+      "t": "A higher temperature needn't mean more energy: the bath water's particles move faster.",
+      "ok": false,
+      "why": "The tea is hotter, so its particles move faster on average. The bath stores more because its mass is 400 times as big."
+     }
+    ]
+   },
+   "feedback": "The energy in a thermal store depends on the mass as well as the temperature. Taking both as water (4200 J/kg °C), the energy each gives out as it cools to 20 °C is ΔQ = m × c × ΔT:\nTea: ΔQ = 0.25 × 4200 × 60\n= 63 000 J\nBath: ΔQ = 100 × 4200 × 20\n= 8 400 000 J\nThe bath gives out over 100 times as much.",
+   "key_terms": [
+    "specific heat capacity",
+    "thermal store",
+    "mass"
+   ],
+   "carried": [
+    2,
+    3
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Spot the misconception",
+   "not_with": [
+    "S77-11",
+    "S77-16"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S77-84",
+   "star": "S77",
+   "spec": "P5.13",
+   "type": "twotier",
+   "level": 3,
+   "stem": "A 1.0 kg block of aluminium and a 2.0 kg block of copper are each given 9000 J of energy. The specific heat capacity of aluminium is 900 J/kg °C, and of copper 385 J/kg °C.",
+   "tier1": {
+    "q": "Which block has the bigger rise in temperature?",
+    "options": [
+     {
+      "t": "The copper block",
+      "ok": true,
+      "why": ""
+     },
+     {
+      "t": "The aluminium block",
+      "ok": false,
+      "why": "The aluminium rises by 10 °C; the copper by about 12 °C."
+     },
+     {
+      "t": "Both the same",
+      "ok": false,
+      "why": "They are given the same energy, but each needs a different amount of energy for each °C: 900 J for the aluminium, 770 J for the copper."
+     }
+    ]
+   },
+   "tier2": {
+    "q": "Why?",
+    "options": [
+     {
+      "t": "The copper needs less energy for each °C than the aluminium.",
+      "ok": true,
+      "why": "",
+      "sup": "The copper block"
+     },
+     {
+      "t": "Copper always warms more, as its specific heat capacity is smaller.",
+      "ok": false,
+      "why": "Not always: the mass counts too. Here the 2.0 kg of copper needs 770 J for each °C, less than the aluminium's 900 J.",
+      "sup": "The copper block"
+     },
+     {
+      "t": "The copper has more mass, so it warms up less than the aluminium.",
+      "ok": false,
+      "why": "More mass does need more energy for each °C, but copper's specific heat capacity is much smaller. Overall the copper needs 770 J for each °C, the aluminium 900 J.",
+      "sup": "The aluminium block"
+     },
+     {
+      "t": "Both are given 9000 J, so their temperatures rise by the same amount.",
+      "ok": false,
+      "why": "The same energy gives different rises when each block needs a different amount of energy for each °C.",
+      "sup": "Both the same"
+     }
+    ]
+   },
+   "feedback": "ΔQ = m × c × ΔT\nFor the aluminium:\n9000 = 1.0 × 900 × ΔT\nΔT = 9000 ÷ (1.0 × 900)\n= 10 °C\nFor the copper:\n9000 = 2.0 × 385 × ΔT\nΔT = 9000 ÷ (2.0 × 385)\n= 11.7 °C\nThe copper needs only 2.0 × 385 = 770 J for each °C, so it warms more.",
+   "key_terms": [
+    "specific heat capacity",
+    "mass",
+    "temperature rise"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Explain, in two steps",
+   "not_with": [
+    "S77-10",
+    "S77-11"
+   ],
+   "route": "4PH1"
+  },
+  {
    "id": "S77-17",
    "star": "S77",
    "spec": "P5.14",
@@ -29862,6 +32692,61 @@
     "practice"
    ],
    "source": "original",
+   "not_with": [
+    "S77-17",
+    "S77-20"
+   ],
+   "route": "4PH1"
+  },
+  {
+   "id": "S77-82",
+   "star": "S77",
+   "spec": "P5.14",
+   "type": "order",
+   "level": 2,
+   "stem": "A student has measured the mass of a metal block with a hole for a heater and a hole for a thermometer. Put the steps in order to find its specific heat capacity.",
+   "statements": [
+    {
+     "t": "Put the heater and the thermometer in the holes, and wrap the block in insulation.",
+     "why": "The insulation cuts down the energy lost to the surroundings."
+    },
+    {
+     "t": "Record the starting temperature and the joulemeter reading.",
+     "why": "These are needed for the temperature rise and the energy supplied."
+    },
+    {
+     "t": "Switch the heater on for 10 minutes, then switch it off.",
+     "why": "The heater supplies energy to the block."
+    },
+    {
+     "t": "Record the new joulemeter reading and the highest temperature the block reaches.",
+     "why": "The temperature keeps rising for a short while after the heater is switched off."
+    },
+    {
+     "t": "Use ΔQ = m × c × ΔT to work out the specific heat capacity.",
+     "why": "The energy supplied, the mass and the temperature rise are all known."
+    }
+   ],
+   "feedback": "Put the heater and thermometer in the block and insulate it. Record the starting temperature and the joulemeter reading, heat the block for a set time, then record the new joulemeter reading and the highest temperature reached. The energy supplied, the mass and the temperature rise give the specific heat capacity: ΔQ = m × c × ΔT.",
+   "key_terms": [
+    "specific heat capacity",
+    "joulemeter",
+    "insulation"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "kind": "Put in order",
+   "not_with": [
+    "S77-17",
+    "S77-19",
+    "S77-20",
+    "S77-23",
+    "S77-24",
+    "S77-64"
+   ],
    "route": "4PH1"
   }
  ],
