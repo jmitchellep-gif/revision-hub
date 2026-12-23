@@ -304,4 +304,4 @@ ul.big .d2{display:block}
 @media(max-width:1100px){#bar .me .fbtop,.l-quietbar #bar .me .fbtop{display:none!important}body:not(.p-galaxy) .fbend{display:block}}
 .one1>.lhs,.one1>.rhs{white-space:nowrap}
 @media(max-width:760px){.lead .eqn.eq,.keys .eqn.eq{display:inline-block}}
-.pair>div,.pair>div>div{min-width:0}.one1.words{grid-template-columns:fit-content(45%) auto minmax(0,1fr)}
+.pair>div,.pair>div>div{min-width:0}.one1.words{grid-template-columns:fit-content(36%) auto minmax(0,1fr)}

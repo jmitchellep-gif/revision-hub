@@ -236,7 +236,7 @@ window.Run = (function () {
       '<div class="bd">' + (s.k === 'q' ? body(i) : lesson(s)) + '</div><footer class="ft">' + foot(i) + '</footer></section></main>';
   }
   /** An equation inside a sentence moves to the next line whole. */
-  var TERM = '(?:\\d{1,3}(?:\\s\\d{3})+(?!\\w)|[(−]?[\\w.,²³()µΩλρΔπ½₀-₉⁰-⁹⁻\\/°]{1,14})';
+  var TERM = '(?:\\d{1,3}(?:\\s\\d{3})+(?!\\w)|[(−]?[\\w.,¹²³()µΩλρΔπ½₀-₉⁰-⁹⁻\\/°]{1,14})';
   var NEXT = '(?:\\s[=+−×÷≈→\\/]\\s' + TERM + ')', EQN = new RegExp('(?:\\([=+−×÷]\\s' + TERM + NEXT + '*|' + TERM + NEXT + '+)(?:(?<![,.;:])\\s(?:[kMGmcµ]?(?:g|m|s|A|V|W|J|N|C|K|Hz|Pa|Bq)(?:[\\/²³][\\w\\/²³]*)?|Ω|°C?|%)(?!\\w))?', 'g');
   function hold(l) {
     var w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT), t, all = []; while ((t = w.nextNode())) if (/[=+−×÷≈→]\s/.test(t.data) && !t.parentElement.closest('.eq,.eqn:not(.wrap1),.t.nw,.fbw,svg')) all.push(t);
