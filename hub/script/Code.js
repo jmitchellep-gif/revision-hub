@@ -155,8 +155,9 @@ function apply_(u, r) {
     if (r[7]) res.part = String(r[7]);
     if (extra.miss) res.miss = extra.miss;
     if (extra.stop) res.stop = true;
-    if (extra.asked) res.asked = extra.asked;
-    if (extra.parts) res.parts = extra.parts;
+    // answers stay in the Sheet: no page needs them, so they never slow an opening or reach the teacher view
+    if (extra.asked) res.asked = extra.asked.map(function (a) { return a.slice(0, 2); });
+    if (extra.parts) res.parts = extra.parts.map(function (a) { return a.slice(0, 3); });
     u.results.push(res);
   }
 }
@@ -526,16 +527,19 @@ function plainText_(sh) {
   sh.getRange(1, 6, sh.getMaxRows(), 3).setNumberFormat('@');
 }
 
-/** Which questions a result was made of: [question id, 1 or 0 for right], so a missed one can come back with new numbers. What the student answered is not kept (John, 23 Dec). */
+/** The option a student chose or the number they typed, kept so questions can be reviewed later (John, 24 Dec). Nothing written in words: it must hold a digit and be short, or it is left out. */
+function answer_(x) { var s = typeof x === 'string' || typeof x === 'number' ? String(x).replace(/[\u0000-\u001f\u007f<>]/g, ' ').trim() : ''; return /\d/.test(s) && s.length <= 24 ? s : ''; }
+
+/** Which questions a result was made of: [question id, 1 or 0 for right, answer], so a missed one can come back with new numbers. */
 function asked_(l) {
   return (Array.isArray(l) ? l : []).slice(0, 40).filter(function (a) { return Array.isArray(a) && /^[A-Za-z0-9][A-Za-z0-9 ._()#-]{0,39}$/.test(String(a[0])); })
-    .map(function (a) { return [String(a[0]), a[1] ? 1 : 0]; });
+    .map(function (a) { var x = answer_(a[2]), r = [String(a[0]), a[1] ? 1 : 0]; return x ? r.concat(x) : r; });
 }
 
-/** The exam parts inside a paper's row: [part id, marks, out of], so its marks can count towards the core skills each part tests. */
+/** The exam parts inside a paper's row: [part id, marks, out of, answer], so its marks can count towards the core skills each part tests. */
 function parts_(l) {
   return (Array.isArray(l) ? l : []).slice(0, 40).filter(function (a) { return Array.isArray(a) && /^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(String(a[0])) && a[2] > 0 && a[2] <= 30 && a[1] >= 0 && a[1] <= a[2]; })
-    .map(function (a) { return [String(a[0]), Number(a[1]), Number(a[2])]; });
+    .map(function (a) { var x = answer_(a[3]), r = [String(a[0]), Number(a[1]), Number(a[2])]; return x ? r.concat(x) : r; });
 }
 
 /** Check one event and turn it into a log row, or null if it isn't something the website could have sent. */
@@ -570,7 +574,7 @@ function row_(e, student, now) {
     row[4] = 'Lesson'; row[5] = on.id;
     return row;
   }
-  // why marks were lost on an exam part: worked out by the website where the answer shows it (John, 24 Dec), or chosen by the student. Its own row, because the mark is already saved; a changed mind adds another. The website doesn't send these until John says yes (live.js, KEEP_REASONS)
+  // why marks were lost on an exam part: worked out by the website where the answer shows it (John, 24 Dec), or chosen by the student. Its own row, because the mark is already saved; a changed mind adds another. The website sends these once KEEP_REASONS is on (live.js)
   if (e.type === 'lost') {
     var at = COSMOS_STARS.filter(function (s) { return s.id === starNow_(String(e.star)) && (!s.route || s.route === student.route); })[0];
     if (!at || !/^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(String(e.part)) || ['knowledge', 'application', 'technique', ''].indexOf(e.why) < 0) return null;      // '' = the student took it off
@@ -608,6 +612,8 @@ function row_(e, student, now) {
     if (asked.length) more.asked = asked;
     var parts = parts_(e.parts);
     if (parts.length) more.parts = parts;
+    var ans = answer_(e.ans);
+    if (ans) more.ans = ans;
     row[4] = e.kind; row[5] = star.id; row[7] = part; row[8] = got; row[9] = of;
     row[10] = e.auto === false || e.kind === 'Topic review' && e.auto !== true ? 'student' : 'site';
     row[12] = Object.keys(more).length ? JSON.stringify(more) : '';

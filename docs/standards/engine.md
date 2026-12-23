@@ -63,6 +63,6 @@ State on Tue 22 Dec, evening: both reviews' Must fixes are in, except what only 
 2. The four faults in the profile and tools drawers were fixed here (`profile.js`, `tools.js`, `home.css`); tell the Home strand. The tools drawer is now 700 px wide on laptops, so every exam equation fits on one line. On a phone the long ones scroll sideways.
 3. `questions/index.html` belongs to the question bank strand again, which is making a student-only Star check view. Then point Home's links at the address they give.
 4. On the test Sheet since 22 Dec. Waiting for John: 30-at-once test, one deploy (faster opening), hourly `keepReady` timer. Then real student sign-in, and a browser with two Google accounts.
-5. Mixed practice, once John has agreed the rule: `mixPerStar`, `mixStars` and the "Mixed practice" kind in `star-rules.js`, plus `KINDS` in `Code.js` (needs a deploy). Written answers are not saved (John, 23 Dec), so there is no moderation of them.
+5. Mixed practice, once John has agreed the rule: `mixPerStar`, `mixStars` and the "Mixed practice" kind in `star-rules.js`, plus `KINDS` in `Code.js` (needs a deploy). Answers in words are not saved (John, 24 Dec), so there is no moderation of them.
 6. Core skills in the teacher view.
 7. Pilot checklist: 1 class, 1 topic, 2 weeks.

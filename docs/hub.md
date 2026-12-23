@@ -26,13 +26,36 @@ The December test build's code is in the Git history (`hub/script/`, first commi
 
 One row per event in `CosmosLog`, never changed or deleted: confidence ratings (per spec point), Star checks, simulation quizzes, the diagnostic test, exam questions (mark and who marked it), topic reviews, target grade, extra time and Story mode. Written answers are not saved. Teacher-marked exams are read from the `Exams`, `ExamQuestions` and `ExamMarks` tabs.
 
-**Dated history** (John, 23 Dec: "we might at some point choose to look at progress over time"). Nothing is overwritten. Each result, confidence rating, target grade change and test date is its own row with **Done at**, so progress can be worked out later, though no page shows it yet. What a student actually answered is never saved.
+**Dated history** (John, 23 Dec: "we might at some point choose to look at progress over time"). Nothing is overwritten. Each result, confidence rating, target grade change and test date is its own row with **Done at**, so progress can be worked out later, though no page shows it yet. The option chosen or number typed is kept too (**Answers**, below).
 
 **Finished lessons:** a page adds `{id, star, t}` to the list in `lk-learned` each time a Learn lesson is finished (`id` 8 to 40 letters, numbers or hyphens). It saves a `Lesson` row with the star and the date, nothing else. It never changes a star's stage. **Not on the test Sheet's script yet:** load it after John's deploy, and before the student pages are connected to the hub.
 
 **Test dates:** a page keeps them in `lk-tests`, as `[{id, topic, date}]`: topic 1 to 8, or 0 for the whole course, and a date like `2027-01-12`. Each needs its own fixed `id`. Adding, changing or removing one saves a row with **What** = `Test date` and the date and topic under **Details**. Past ones stay, even if a page drops them from its list; to delete one the student really doesn't want, write it once with `gone: true`.
 
-**Why marks were lost** (waiting for John's yes, so nothing is sent yet): a page keeps `lk-lost`, as `[{part, star, why, by}]`, with `why` one of `knowledge`, `application` or `technique`. `by` is `site` where the website worked it out from the answer (John, 24 Dec: "if we're able to do it, we should"), or `student`; it goes under **Marked by**. It saves a `Lost marks` row of its own, because the mark is already saved when the student says why. A changed mind adds a row and the newest counts. To take a reason off, set `why` to an empty string: it saves a row with no reason and comes back that way, so the website knows not to set it again. Never the answer. To switch it on, set `KEEP_REASONS` to true in `live.js`, once the script that accepts it is deployed. **Not on the test Sheet's script yet.**
+**Answers** (John, 24 Dec, replacing his 23 Dec rule: "We can save the answers if we think it's going to be useful... it's going to help us actually review the questions at a later date"). The option chosen or the number typed, inside the result row that is saved anyway. Nothing written in words.
+
+| Row | Where the answer goes |
+| --- | --- |
+| Checks, mixed practice, diagnostic, simulation quizzes | third in each `asked` entry: `["S51-03#2", 0, "1"]` |
+| One exam part | `ans` on the row: `{part, got, of, ..., ans: "4.2 m/s"}` |
+| A paper | fourth in each `parts` entry: `["part id", 1, 2, "4.2 m/s"]` |
+
+Options are numbered from 0 **in the order they have in the data file, not the shuffled order on screen**, so the same number always means the same option:
+
+| Question type | Saved as | Example |
+| --- | --- | --- |
+| One option | its number | `"2"` |
+| Several options | numbers with commas | `"0,3"` |
+| Two tiers, or columns | one number each, `-` for none | `"1,0"` |
+| Put in order | statement numbers in the order given | `"2,0,1"` |
+| Spot the error | line, then fix | `"L2 F1"` |
+| Typed number | as typed, with its unit if they typed one | `"0.25 m/s"` |
+| Nuclide symbol | mass number, then proton number | `"4/2"` |
+| Skipped, or typed words | leave it out | |
+
+The script keeps an answer only if it holds a digit and is 24 characters or fewer. Answers stay in the Sheet: they never come back to the website or show in the teacher view. If a question's options are later reordered, use the row's date and Git history to see what the numbers meant. **Size:** about 130 more characters for a 10-question check, no extra rows or cells, and nothing extra to open or keep ready. **Not on the test Sheet's script yet;** the live version ignores the extra part, so pages can start sending it at any time.
+
+**Why marks were lost** (John said yes, 24 Dec: "we can use that data to help us kind of create better revision strategies and revision plans for them"): a page keeps `lk-lost`, as `[{part, star, why, by}]`, with `why` one of `knowledge`, `application` or `technique`. `by` is `site` where the website worked it out from the answer (John, 24 Dec: "if we're able to do it, we should"), or `student`; it goes under **Marked by**. It saves a `Lost marks` row of its own, because the mark is already saved when the student says why. A changed mind adds a row and the newest counts. To take a reason off, set `why` to an empty string: it saves a row with no reason and comes back that way, so the website knows not to set it again. Never the answer. **Switched off until the script that accepts it is live:** then set `KEEP_REASONS` to true in `live.js`. **Not on the test Sheet's script yet.**
 
 **Exam parts inside a paper:** a `Paper ...` row may carry `parts: [[part id, marks, out of], ...]`, up to 40, so those marks can count towards the core skills each part tests (`part-skills.js`). Ids and marks only. **Not on the test Sheet's script yet.**
 
@@ -106,7 +129,7 @@ It no longer asks for Drive access, because the labs now come from the website.
 
 ## Bringing back missed questions
 
-A result may carry `asked`: a list of `[question id, 1 or 0 for right]`, with `#n` after the id for the version of the numbers used (`S1-03#2`). It goes in Details and comes back in `lk-<topic>-results` when the student signs in, so the question bank can offer the same question with new numbers. Exam questions already save their own id and mark. What a student answered is not saved (John, 23 Dec 2026).
+A result may carry `asked`: a list of `[question id, 1 or 0 for right]`, with `#n` after the id for the version of the numbers used (`S1-03#2`). It goes in Details and comes back in `lk-<topic>-results` when the student signs in, so the question bank can offer the same question with new numbers. Exam questions already save their own id and mark. The answer itself may follow (**Answers**, above).
 
 ## Speed
 
@@ -126,6 +149,6 @@ Thu 24 Dec 2026, by John: 30 made-up students at once, on the version now live (
 ## Not done yet
 
 - Real student sign-in still has to be tried on Google, and the 30-at-once test run again once group saving is on.
-- **Load together, then John deploys at the same sitting:** group saving, Feedback, finished lessons, exam parts in papers and the reason for lost marks. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
+- **Load together, then John deploys at the same sitting:** group saving, Feedback, finished lessons, exam parts in papers, answers and the reason for lost marks. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
 - The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the hub's Home.
 - Teachers can't yet read or change marks on students' written answers.

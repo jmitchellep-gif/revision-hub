@@ -52,7 +52,7 @@
   /** Extra time as a whole percentage, 25 unless the student set another amount. */
   function extraPct(v) { v = Number(v); return v >= 1 && v <= 100 && v % 1 === 0 ? v : 25; }
 
-  /** Why marks were lost on an exam part: ready, but not sent until John says yes to keeping it. */
+  /** Why marks were lost on an exam part: John said yes to keeping it, 24 Dec. Turn on once the script that takes it is live: the one before would turn it down. */
   var KEEP_REASONS = false;
 
   /** Work out what a page just changed, queue it, and return the value to store. */
@@ -71,7 +71,7 @@
         if (r.id && had[r.id]) return;
         r.id = r.id || uid(); r.t = r.t > 0 ? Math.min(t, r.t + skew) : t;
         if (!onRoute(r.star)) return;
-        ev.push({ id: r.id, t: r.t, type: 'result', star: r.star, kind: r.kind, part: r.part || '', got: r.got, of: r.of, auto: r.auto, miss: r.miss, stop: r.stop, pass: r.pass, asked: r.asked, parts: r.parts });
+        ev.push({ id: r.id, t: r.t, type: 'result', star: r.star, kind: r.kind, part: r.part || '', got: r.got, of: r.of, auto: r.auto, miss: r.miss, stop: r.stop, pass: r.pass, asked: r.asked, parts: r.parts, ans: r.ans });
       });
       v = JSON.stringify(list);
     } else if (k === 'lk-profile') {
