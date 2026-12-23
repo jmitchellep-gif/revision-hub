@@ -506,7 +506,8 @@ function buildReview(){
   var total = aMarks + bMarks;
   return {A: A, B: B, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
 }
-function reviewSecs(){ return Math.round(RV.mins * 60 * (1 + extraPct() / 100)); }
+// whole minutes, rounded up (the student pages show the same: a 36-mark paper with 25% is 45 minutes)
+function reviewSecs(){ return Math.ceil(RV.mins * (1 + extraPct() / 100) - 1e-9) * 60; }
 function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
 function renderReviewIntro(){
   if (!RV || RV.submitted) RV = RVS.review = buildReview();
@@ -651,14 +652,14 @@ function reviewClick(e){
     bd.done = true; keepScroll(renderReviewResults); return; }
   if (e.target.closest("[data-guided-r]")){ setGuided(!getGuided()); keepScroll(renderReviewResults); return; }
   if (e.target.closest("[data-rsave]") && !RV.saved){
-    var by = reviewScore(); S.forEach(function(s){ if (by[s.id].of) saveResult({star: s.id, kind: RV.kind === "paper" ? "Paper" : "Topic review", got: by[s.id].got, of: by[s.id].of, date: today()}); });
     if (RV.kind === "paper") savePaper();
+    else { var by = reviewScore(); S.forEach(function(s){ if (by[s.id].of) saveResult({star: s.id, kind: "Topic review", got: by[s.id].got, of: by[s.id].of, date: today()}); }); }
     RV.saved = true; keepScroll(renderReviewResults); return;
   }
 }
 /* ---------- papers (John, 23 Dec): whole exam questions, 30+ marks, timed, with an estimated grade ---------- */
 var SLUG = (window.COSMOS_PAGE || {}).slug || "";
-function paperDef(){ var l = (window.COSMOS_PAPERS || {})[SLUG]; return l && l[0]; }
+function paperDef(){ return (window.COSMOS_PAPERS || []).filter(function(d){ return d.slug === SLUG; })[0]; }
 var ROMAN = {i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8};
 // "5(c)(ii)" sorts after "5(c)(i)" and before "5(d)"
 function labelKey(l){ return (String(l).match(/\(([a-z]+)\)/g) || []).map(function(x, i){ x = x.slice(1, -1); return i === 0 ? ("0" + (x.charCodeAt(0) - 96)).slice(-2) : ("0" + (ROMAN[x] || 0)).slice(-2); }).join("."); }
@@ -676,7 +677,8 @@ function buildPaper(){
     qs.push({n: n + 1, from: ps[0].paper, marks: ps.reduce(function(a, p){ return a + p.marks; }, 0), first: first});
   });
   var total = B.reduce(function(a, b){ return a + b.part.marks; }, 0);
-  return {kind: "paper", id: d.id, title: d.title, A: [], B: B, qs: qs, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
+  if (total !== d.marks) console.warn("papers.js says " + d.marks + " marks for " + d.id + "; its parts add up to " + total);
+  return {kind: "paper", id: d.id, title: d.name, A: [], B: B, qs: qs, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
 }
 function xtLabel(x){ return '<label class="xt"><input type="checkbox" data-extra' + (x ? " checked" : "") + '> I get extra time (' + (extraPct() || 25) + '% more)</label>'; }
 function renderPaperIntro(){
@@ -720,12 +722,19 @@ function renderPaperResults(got, of, open){
     '</section>' + paperBody(true);
   $("#main").innerHTML = h;
 }
-// a finished paper: kept on this device beside the star results (the hub saves results itself; see hub thread)
+// a finished paper, saved as the hub reads it (agreed with the hub thread, 23 Dec): ordinary "Topic review" rows, one
+// sitting = the same part and t; per star one row for the marks the website gave (auto) and one for those the student
+// gave, so self-marked marks never light a star. Marks, percentage and grade are worked out from these rows when shown.
+function paperPart(){ return "Paper " + RV.id + " " + (RV.everOff ? "untimed" : RV.everPaused ? "paused" : "timed") + (RV.over ? " late" : ""); }
 function savePaper(){
-  var by = reviewScore(), got = 0, of = 0; S.forEach(function(s){ got += by[s.id].got; of += by[s.id].of; });
-  var r = {paper: RV.id, t: Date.now(), date: today(), got: got, of: of, grade: gradeFor(100 * got / of), route: route(),
-    timer: RV.everOff ? "off" : RV.everPaused ? "paused" : "on", over: !!RV.over, self: selfMarked()};
-  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push(r); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
+  var t = Date.now(), part = paperPart(), by = {}, got = 0, of = 0;
+  RV.B.forEach(function(b){ var p = b.part, auto = !!(p.opts.length || b.auto), r = by[p.star] = by[p.star] || {a: [0, 0], s: [0, 0]}, x = auto ? r.a : r.s;
+    var g = p.opts.length ? (b.pick === p.key ? p.marks : 0) : marksFor(p, b.ticks);
+    x[0] += g; x[1] += p.marks; got += g; of += p.marks; });
+  Object.keys(by).forEach(function(star){ [["a", true], ["s", false]].forEach(function(k){ var x = by[star][k[0]]; if (!x[1]) return;
+    saveResult({id: "pp-" + t.toString(36) + "-" + star + (k[1] ? "a" : "s"), t: t, star: star, kind: "Topic review", part: part, auto: k[1], got: x[0], of: x[1], date: today()}); }); });
+  // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
+  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, t: t, date: today(), got: got, of: of, grade: gradeFor(100 * got / of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
 }
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); }

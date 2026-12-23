@@ -100,7 +100,7 @@ function renderNav(cur){
     h += '<a class="item' + (cur === s.id ? " on" : "") + '" href="#' + s.id + '"><span class="id">' + s.id + '</span><span class="nm">' + esc(s.name) + '</span>' + '<span class="st ' + DEMO[s.id].state + '" title="' + stateWord(s.id) + '">' + ic(stateIcon(s.id)) + '</span></a>';
   });
   h += '<a class="item rv' + (cur === "review" ? " on" : "") + '" href="#review">' + ic("check", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic review</span></a>';
-  if (((window.COSMOS_PAPERS || {})[PAGE.slug] || []).length) h += '<a class="item rv' + (cur === "paper" ? " on" : "") + '" href="#paper">' + ic("paper", "").replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Paper</span></a>';
+  if ((window.COSMOS_PAPERS || []).some(function(d){ return d.slug === PAGE.slug; })) h += '<a class="item rv' + (cur === "paper" ? " on" : "") + '" href="#paper">' + ic("paper", "").replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Paper</span></a>';
   document.getElementById("nav").innerHTML = '<h2>' + esc(PAGE.name) + '</h2>' + h;
   var nav = document.getElementById("nav"), on = nav.querySelector("a.item.on");   // phones: keep the current star in view in the strip
   if (on && window.innerWidth <= 760) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
