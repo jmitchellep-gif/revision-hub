@@ -60,10 +60,17 @@ John said no on 22 Dec to teachers setting work ("too much teacher led", the web
 
 One overall average across topics, total stars, share automarked, core skills and lab scores (too little yet), league tables, time logged in, rewards, predicted grades.
 
-## Waiting for John's reaction to the 23 Dec version
-Ours, from the scoring change of 23 Dec. The target grade now sets how hard a student's first questions are, so the same percentage can mean different things for two students. The teacher view doesn't show that yet. Suggested, as facts only:
-- the student's target grade beside their name;
-- stretch questions right, such as "4 of 6", for an opened topic. `CosmosStars.stretch` counts them. Nothing is shown when none were tried.
+## John's notes on the 23 Dec version: ChatGPT redesigns the page
+John handed the redesign to ChatGPT ("I suggest we actually hand this one over to chat along with the notes"). **The built page stays as it is until John approves a new design.** His notes cover the teacher and student dashboards:
+- Percentages alone aren't enough.
+- It isn't clear what the percentage stands for: "the quizzes" or "the number of stars. I don't know which one this is actually representing". A new design must make that plain. Today it is marks: the latest teacher-marked paper until there is enough newer website work (Star checks, simulation quizzes and automarked exam questions), then that work. It is not stars.
+- Show the average grade in exams and the predicted grade, on the teacher version too.
+- With those added, "we probably don't need too much in that right-hand panel". Keep the class average for each topic, which "is probably valuable", and "how much has actually been done", which is "a useful metric".
+- Averages for the "core topics" are missing and matter, "alongside our content topics". *Our reading:* the four core skills (Calculations, Data and graphs, Practical, Exam technique).
+
+Open: where the predicted grade comes from. John has been asked; the suggestion is that the teacher enters it. No answer yet.
+
+For the design to allow for (ours, from the scoring change of 23 Dec): the target grade now sets how hard a student's first questions are, so the same website percentage can mean different things for two students. Suggested, as facts only: the target grade beside the name, and stretch questions right, such as "4 of 6" (`CosmosStars.stretch` counts them).
 
 ## Needs building before it is real
 - A tick for each topic taught, per class.
