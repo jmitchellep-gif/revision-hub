@@ -116,7 +116,7 @@ function examResults_() {
   return out;
 }
 
-function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], profile: {}, set: {}, targets: [], tests: {}, learned: [], last: 0, end: '' }; }
+function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], profile: {}, set: {}, targets: [], tests: {}, learned: [], lost: {}, last: 0, end: '' }; }
 
 /** The star an old id belongs to now: S54 became part of S52. */
 function starNow_(id) { return COSMOS_JOINED[id] || id; }
@@ -143,6 +143,9 @@ function apply_(u, r) {
     if (!was || !(was.t > t)) u.tests[extra.test] = { t: t, topic: extra.topic, date: extra.date, gone: extra.gone === true };
   } else if (what === 'Lesson') {
     u.learned.push({ id: String(r[1]), t: t, star: starNow_(String(r[5])) });
+  } else if (what === 'Lost marks') {
+    var said = u.lost[r[7]];
+    if (!said || !(said.t > t)) u.lost[r[7]] = { t: t, star: starNow_(String(r[5])), why: extra.why };
   } else if (SKILL_KINDS.indexOf(what) >= 0) {
     var sk = { id: String(r[1]), t: t, star: String(r[6]), kind: what, part: String(r[7]), got: Number(r[8]), of: Number(r[9]), auto: true };
     if (extra.pass !== undefined) sk.pass = extra.pass;
@@ -370,6 +373,7 @@ function start_(s, u, exams, site, readOnly) {
   out.results = u.results;
   out.skills = u.skills || [];
   out.learned = u.learned;
+  out.lost = Object.keys(u.lost).map(function (k) { var x = u.lost[k]; return { part: k, star: x.star, why: x.why, t: x.t }; });
   out.tests = Object.keys(u.tests).map(function (k) { var x = u.tests[k]; return { id: k, topic: x.topic, date: x.date, t: x.t, gone: x.gone }; });     // past ones too
   out.exams = exams;
   return out;
@@ -564,6 +568,13 @@ function row_(e, student, now) {
     var on = COSMOS_STARS.filter(function (s) { return s.id === starNow_(String(e.star)) && (!s.route || s.route === student.route); })[0];
     if (!on) return null;
     row[4] = 'Lesson'; row[5] = on.id;
+    return row;
+  }
+  // why a student thinks they lost marks on an exam part. Its own row, because the mark is already saved; a changed mind adds another. The website doesn't send these until John says yes (live.js, KEEP_REASONS)
+  if (e.type === 'lost') {
+    var at = COSMOS_STARS.filter(function (s) { return s.id === starNow_(String(e.star)) && (!s.route || s.route === student.route); })[0];
+    if (!at || !/^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(String(e.part)) || ['knowledge', 'application', 'technique'].indexOf(e.why) < 0) return null;
+    row[4] = 'Lost marks'; row[5] = at.id; row[7] = String(e.part); row[12] = JSON.stringify({ why: e.why });
     return row;
   }
   // a test or exam the student has coming up: its date and topic (0 = the whole course). Changing or removing one adds a row, so the old date stays in the log

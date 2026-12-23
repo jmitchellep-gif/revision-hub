@@ -138,6 +138,13 @@ test('finished lessons: star and date only, each time kept, never a result or a 
   const want = [['S55', t - 9000], ['S55', t], ['S52', t]], got = () => d().learned.map(x => [x.star, x.t]); assert.deepEqual(got(), want); F.dropCache(); assert.deepEqual(got(), want); assert.equal(d().results.length, n);
   F.as(B); assert.deepEqual(d().learned, []); assert.equal(put('S66', t), 0);
 });
+test('why marks were lost: part, star, one of three reasons and the date; the newest counts, and marks and stages stay as they were', () => {
+  F.as(A); const t = Date.now(), put = o => save([{ id: id(), t, type: 'lost', star: 'S51', part: 'IG-PH-1P-2506-Q7a', why: 'knowledge', ...o }], null).saved.length, d = () => J(g.api_start(null)), was = d().results;
+  assert.equal(put({ answer: 'their words' }), 1); assert.equal(put({ t: t - 5000, why: 'application' }), 1); assert.deepEqual(d().lost.map(x => x.why), ['knowledge']); assert.equal(put({ why: 'technique' }), 1);
+  for (const bad of [{ why: 'lazy' }, { part: '<b>' }, { star: 'S999' }]) assert.equal(put(bad), 0);
+  for (const quick of [true, false]) { if (!quick) F.dropCache(); assert.deepEqual(d().lost, [{ part: 'IG-PH-1P-2506-Q7a', star: 'S51', why: 'technique', t }]); }
+  assert.deepEqual(d().results, was); assert.ok(!JSON.stringify(F.sheet('CosmosLog').rows).includes('their words'));
+});
 test('history: every rating, target and result stays in the log with its own date', () => {
   F.as(B); const L = F.sheet('CosmosLog').rows, n = L.length, t = Date.now();
   [1, 3, 5].forEach((l, i) => save([{ id: id(), t: t - 5000 + i * 1000, type: 'rating', pts: ['P1.14'], level: l }, { id: id(), t: t - 5000 + i * 1000, type: 'profile', target: 4 + i }, { id: id(), t: t - 5000 + i * 1000, type: 'result', kind: 'Star check', star: 'S2', got: i, of: 10, auto: true }], null));

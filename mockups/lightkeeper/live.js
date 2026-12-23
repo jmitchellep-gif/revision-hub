@@ -52,6 +52,9 @@
   /** Extra time as a whole percentage, 25 unless the student set another amount. */
   function extraPct(v) { v = Number(v); return v >= 1 && v <= 100 && v % 1 === 0 ? v : 25; }
 
+  /** Why a student thinks they lost marks on an exam part: ready, but not sent until John says yes to keeping it. */
+  var KEEP_REASONS = false;
+
   /** Work out what a page just changed, queue it, and return the value to store. */
   function notice(k, old, v) {
     var ev = [], skew = (meta() || {}).skew || 0, t = Date.now() + skew;
@@ -87,6 +90,11 @@
         if (onRoute(x.star)) ev.push({ id: x.id, t: x.t, type: 'lesson', star: x.star });
       });
       v = JSON.stringify(done);
+    } else if (k === 'lk-lost') {
+      // [{part, star, why: 'knowledge', 'application' or 'technique'}], one for each exam part; a changed one is sent again
+      var told = {};
+      parse(old, []).forEach(function (x) { told[x.part] = x.why; });
+      if (KEEP_REASONS) parse(v, []).forEach(function (x) { if (x.why && told[x.part] !== x.why && onRoute(x.star)) ev.push({ id: uid(), t: t, type: 'lost', part: x.part, star: x.star, why: x.why }); });
     } else if (k === 'lk-tests') {
       // [{id, topic: 1 to 8 or 0 for the whole course, date: "2027-01-12"}]. A test the student deletes: leave it out,
       // or for a past one mark it gone: true, because past ones a page drops from its list are kept
@@ -204,6 +212,7 @@
     var times = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { r[txt(k)] = Number(o[k]) || 0; }); return r; };
     return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), exams: rows(d.exams), tests: tests(d.tests),
       learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^S\d+$/.test(x.star) && x.t > 0; }),
+      lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part && x.why; }),
       student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false } };
   }
 
@@ -220,12 +229,14 @@
     list('refused').forEach(function (e) { e.tab = tab(); if (keep('queue', e)) drop('refused', e.id); });
     var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), st = d.student, have = {}, tests = {};
     d.tests.forEach(function (x) { tests[x.id] = x; });
+    var lost = {}; d.lost.forEach(function (x) { lost[x.part] = x; });
     var learned = d.learned.slice(); learned.forEach(function (x) { have[x.id] = 1; });
     res.concat(skills).forEach(function (r) { have[r.id] = 1; });
     list('queue').forEach(function (e) {           // work not yet in the Sheet still counts on this screen, unless the Sheet has newer
       if (e.type === 'rating') e.pts.forEach(function (p) { if (d.rated[p] > e.t) return; if (e.level) rate[p] = e.level; else delete rate[p]; });
       else if (e.type === 'result' && !have[e.id]) { e.star = starNow(e.star); (/^Skill /.test(e.kind) ? skills : res).push(e); }
       else if (e.type === 'lesson') { if (!have[e.id]) learned.push({ id: e.id, star: starNow(e.star), t: e.t }); }
+      else if (e.type === 'lost') { if (!lost[e.part] || !(lost[e.part].t > e.t)) lost[e.part] = { part: e.part, star: starNow(e.star), why: e.why, t: e.t }; }
       else if (e.type === 'test') { if (!tests[e.test] || !(tests[e.test].t > e.t)) tests[e.test] = { id: e.test, topic: e.topic, date: e.date, t: e.t, gone: e.gone === true }; }
       else if (e.type === 'profile') ['target', 'extra', 'extraPct', 'story'].forEach(function (k) { if (e[k] !== undefined && !(d.set[k] > e.t)) st[k] = e[k]; });
     });
@@ -238,6 +249,7 @@
     Object.keys(by).forEach(function (k) { raw.set('hub:lk-' + k + '-results', JSON.stringify(by[k])); });
     putSkills(skills);
     raw.set('hub:lk-learned', JSON.stringify(learned.sort(function (a, b) { return a.t - b.t; })));
+    raw.set('hub:lk-lost', JSON.stringify(Object.keys(lost).map(function (p) { return lost[p]; })));
     raw.set('hub:lk-tests', JSON.stringify(Object.keys(tests).filter(function (i) { return !tests[i].gone; }).map(function (i) { return { id: i, topic: tests[i].topic, date: tests[i].date }; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })));
     raw.set('hub:lk-rate5', JSON.stringify(rate));
     raw.set('hub:lk-profile', JSON.stringify({ name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra, extraPct: st.extraPct }));

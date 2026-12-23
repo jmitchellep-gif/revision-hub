@@ -32,6 +32,8 @@ One row per event in `CosmosLog`, never changed or deleted: confidence ratings (
 
 **Test dates:** a page keeps them in `lk-tests`, as `[{id, topic, date}]`: topic 1 to 8, or 0 for the whole course, and a date like `2027-01-12`. Each needs its own fixed `id`. Adding, changing or removing one saves a row with **What** = `Test date` and the date and topic under **Details**. Past ones stay, even if a page drops them from its list; to delete one the student really doesn't want, write it once with `gone: true`.
 
+**Why marks were lost** (waiting for John's yes, so nothing is sent yet): a page keeps `lk-lost`, as `[{part, star, why}]`, with `why` one of `knowledge`, `application` or `technique`. It saves a `Lost marks` row of its own, because the mark is already saved when the student says why. A changed mind adds a row and the newest counts. Never the answer. To switch it on, set `KEEP_REASONS` to true in `live.js`, once the script that accepts it is deployed. **Not on the test Sheet's script yet.**
+
 **Exam parts inside a paper:** a `Paper ...` row may carry `parts: [[part id, marks, out of], ...]`, up to 40, so those marks can count towards the core skills each part tests (`part-skills.js`). Ids and marks only. **Not on the test Sheet's script yet.**
 
 To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to its topic's results list in localStorage, as the Star check page does. `kind` must be in `KINDS` in `Code.js`; the labs use `Lab check`, through `sims/lab-results.js`.
@@ -124,6 +126,6 @@ Thu 24 Dec 2026, by John: 30 made-up students at once, on the version now live (
 ## Not done yet
 
 - Real student sign-in still has to be tried on Google, and the 30-at-once test run again once group saving is on.
-- **Load together, then John deploys at the same sitting:** group saving, Feedback, finished lessons and exam parts in papers. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
+- **Load together, then John deploys at the same sitting:** group saving, Feedback, finished lessons, exam parts in papers and the reason for lost marks. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
 - The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the hub's Home.
 - Teachers can't yet read or change marks on students' written answers.
