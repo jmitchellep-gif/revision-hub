@@ -492,7 +492,9 @@ function fitEqs(){
   // too long for its column even then: on laptops the formula (with its "Use the formula" line) moves to a row of its own
   // across both columns; elsewhere it takes the card's whole width
   if (e.scrollWidth > e.parentElement.clientWidth + 1 && weq){ if (e.closest(".qsplit")) liftEq(e); else if (p) p.classList.add("weqp"); fitEq(e, 14); }
-  // still too long (one formula, on a phone): it scrolls sideways in its own line, faded at the edge to show there is more
+  // still too long on a phone (one formula, Jan 2023 1P Q11(b)): 12 px for it alone, agreed 23 Dec, so it stays on one line
+  if (weq && window.innerWidth < 760 && e.scrollWidth > e.clientWidth + 1) fitEq(e, 12);
+  // past that it scrolls sideways in its own line, faded at the edge to show there is more
   e.classList.toggle("eqscroll", e.scrollWidth > e.clientWidth + 1); e.onscroll = function(){ e.classList.toggle("eqend", e.scrollLeft + e.clientWidth >= e.scrollWidth - 2); }; }); }
 // shrinks an equation a little at a time until it fits its line, never below lo pixels; a nuclear equation never splits
 function fitEq(e, lo){ e.style.fontSize = ""; var room = e.parentElement.clientWidth;
