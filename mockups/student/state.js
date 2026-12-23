@@ -40,6 +40,8 @@ window.Stu = (function () {
 
   var by = {}; STARS.forEach(function (s) { by[s.id] = s; });
   function save() { set('cs-' + id, mine); fresh = null; }
+  /** Another tab has saved this student's work: take it up here, or the next save from this tab would undo it. */
+  addEventListener('storage', function (e) { if (e.key !== 'cs-' + id || !e.newValue) return; var now = get('cs-' + id, null); if (!now) return; Object.keys(mine).forEach(function (k) { delete mine[k]; }); Object.assign(mine, now); fresh = null; });
   function results() { return base.results.concat(mine.results); }
   function target() { return mine.target || 6; }
   var fresh = null;
@@ -51,16 +53,16 @@ window.Stu = (function () {
   function date(t) { var x = new Date(t + 8 * 3600000); return WD[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MON[x.getUTCMonth()]; }
   function when(t) { var d = CosmosStars.dayOf(Date.now()) - CosmosStars.dayOf(t); return d === 0 ? 'today' : d === 1 ? 'yesterday' : 'on ' + date(t); }
 
-  /** A diagnostic test that fell short is left out: it says where to start, and isn't shown as a mark. A star's newest checked result: its last piece, or its last few if one piece has fewer than five answers. */
+  /** A star's newest checked result: its last piece, or its last few if one piece has fewer than five answers. */
   function latest(s) {
-    var l = onStar(s).filter(function (r) { return r.kind === CosmosStars.DIAGNOSTIC ? CosmosStars.passedDiagnostic(r) : r.auto || r.kind === 'Lab check' || r.kind === 'Teacher exam'; }), use = [], n = 0;
+    var l = onStar(s).filter(function (r) { return r.auto || r.kind === 'Lab check' || r.kind === 'Teacher exam'; }), use = [], n = 0;
     for (var i = l.length - 1; i >= 0 && n < J.star; i--) { use.push(l[i]); n += l[i].of; }
     if (!use.length) return { state: 'none' };
     var x = sum(use); return { state: x.of >= J.star ? 'judged' : 'early', pct: x.pct, answers: x.of, t: use[0].t };
   }
   /** Stretch questions right out of those answered, on one star or a whole topic, in words; nothing until one has been answered. A fact only: never a grade. */
   function stretch(of) { var x = CosmosStars.stretch(results().filter(function (r) { return typeof of === 'number' ? by[r.star] && by[r.star].t === of : r.star === of; }), window.COSMOS_STRETCH); return x.of ? 'Stretch questions: ' + x.got + ' of ' + x.of + ' right' : ''; }
-  function lastCheck(s) { return onStar(s).filter(function (r) { return r.kind === 'Star check' || r.kind === 'Lab check' || r.kind === CosmosStars.DIAGNOSTIC && CosmosStars.passedDiagnostic(r); }).pop(); }
+  function lastCheck(s) { return onStar(s).filter(function (r) { return r.kind === 'Star check' || r.kind === 'Lab check' || r.kind === CosmosStars.DIAGNOSTIC; }).pop(); }
   /** Stars whose newest result is a diagnostic test that fell short: unlit ones first, then in course order. start = the one to begin with. */
   function shorts(t) {
     var L = life(), l = starsOf(t).filter(function (s) { var r = onStar(s.id).pop(); return r && r.kind === CosmosStars.DIAGNOSTIC && !CosmosStars.passedDiagnostic(r); }).map(function (s) { return s.id; });

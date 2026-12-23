@@ -248,10 +248,20 @@ ul.big div{display:flex;align-items:center;gap:18px;min-height:76px;padding:8px 
 /* the diagnostic test: its start and its ending */
 .facts{font-size:19px;line-height:28px;display:grid;gap:10px;max-width:520px}.facts li{padding-left:22px;position:relative}.facts li:before{content:"";position:absolute;left:2px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--lt-main)}
 .ft .say .quiet{margin-left:-14px}.ft:has([data-act=later]){align-items:center}
-.diag .ors{margin-top:16px}.diag .dn{border-top:0}.diag .solo{grid-template-columns:minmax(0,560px) 1fr}.diag .solo .mn{padding-right:0}.diag .solo .pic{margin:20px auto;align-self:center}.tag:not(:has(svg)){padding-left:18px}.pfoot{gap:12px}
+.diag .ors{margin-top:16px}.diag .dn{border-top:0}.tag:not(:has(svg)){padding-left:18px}.pfoot{gap:12px}
 @media(min-width:761px){.ft:has([data-act=later]){min-height:88px!important;padding:12px 32px}.ft:has([data-act=later]) .gold{min-height:56px}}
-@media(min-width:1001px){.diag .dn:has(.two){grid-template-columns:36fr 64fr}.pts.two{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.pts.two li:nth-child(2){border-top:0}.pts.two li>*{height:100%}}
+.diag .dn{grid-template-columns:62fr 38fr}.diag .sd{padding:24px 32px 20px 0;border-left:0}.diag .mn{padding:24px 0 24px 32px;border-left:1px solid var(--lt-line)}.sd .hl{font-size:24px;line-height:32px;font-weight:800;margin-bottom:10px}
+/* the questions it asked on one star */
+.qs1{padding:0}.qh{display:flex;align-items:center;gap:12px;font-size:24px;line-height:32px;font-weight:800;padding:20px 32px 12px}.qh .ic{width:30px;height:30px;stroke-width:3}.qh.yes .ic{color:var(--stu-right)}.qh.no .ic{color:var(--stu-wrong)}.qa~.qh{border-top:1px solid var(--lt-line)}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;margin:0 32px;padding:20px 0 24px;border-top:1px solid var(--lt-line)}.qa .q{font:700 20px/29px var(--font-body);text-wrap:pretty}.qa .gfx{margin-top:14px}.qa>div{min-width:0}.an{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start}.an .ans{min-height:52px;font-size:19px;line-height:26px;padding:8px 18px}.an .ord .ans{padding-left:12px}.aq{font-size:17px;line-height:24px;font-weight:700}.qa .onl{display:inline-block;white-space:nowrap}.an .lines.tight :is(.lhs,.rhs,.weq){white-space:nowrap;font-size:var(--ln);max-width:none}.an .ans.truth{padding-top:12px}.an .ans+.ans{margin-top:4px}.an>.ans:first-child{margin-top:12px}.an li+li .ln.truth{margin-top:10px}.an .ln.truth{padding-top:12px}.an .ord .ans.truth{padding-top:8px}
+.an .ans+.aq,.an .lines+.aq{margin-top:6px}
+@media(min-width:761px){.qa.wide{grid-template-columns:1fr;gap:14px}}
+.an .say.on{background:var(--lt-mist);border-left:4px solid var(--lt-main);border-radius:4px 14px 14px 4px;padding:10px 18px;font-size:17px;line-height:25px}.qs1 .end .gold{min-height:48px}
+@media(max-width:1000px){.diag .dn{grid-template-columns:1fr}.diag .sd{padding-right:0;border-top:0}.diag .mn{padding-left:0;border-left:0;border-top:1px solid var(--lt-line)}}
+@media(max-width:760px){.an .lines{grid-template-columns:auto auto auto minmax(0,1fr) 0}.an .ln{padding-left:7px;padding-right:6px}.an .ln>i{width:24px;height:24px;font-size:15px;margin-right:8px}.an .ln .weq{padding:0 4px}.an .ln .mk{width:0}.qa{display:flex;flex-direction:column;gap:14px;margin:0 16px}.qh{padding:16px 16px 10px}.qs1 .end{flex-wrap:wrap}.qs1 .end>*{width:100%}}
+@media(min-width:1001px){.pts.two{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.pts.two li:nth-child(2){border-top:0}.pts.two li>*{height:100%}}
 @media(max-width:360px){.ft:has([data-act=later]) .act .quiet{white-space:nowrap;padding:8px 0}.ft:has([data-act=later]) .act .gold{min-width:0;padding:8px 14px;font-size:18px}}
+@media(max-width:360px){.qa{margin:0 12px}}
 @media(max-width:360px){.bar{padding:0 8px}.logo{display:none}.who,.tools{padding:0 5px}.tools .ic,.more .ic{display:none}}
 /* put in order: statements on the left, numbered places on the right */
 .ordr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:18px}.f2 .ordr{gap:24px;margin-top:12px}

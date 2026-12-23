@@ -25,7 +25,7 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
     const type = (f, t) => { const e = document.querySelector('.card [data-f=' + f + ']'); e.value = t; e.dispatchEvent(new Event('input', { bubbles: true })); };
     if (!r) { click('[data-act=skip]'); return; }
     if (it.type === 'mcq') pick('one', good(it.options)); if (it.type === 'multi') it.options.forEach((o, k) => { if (o.ok) pick('multi', k); });
-    if (it.type === 'twotier') { pick('t1', good(it.tier1.options)); click('[data-act=part]'); pick('t2', good(it.tier2.options)); }
+    if (it.type === 'twotier') { pick('t1', good(it.tier1.options)); pick('t2', good(it.tier2.options)); }
     if (it.type === 'columns') it.columns.forEach((c, k) => pick('c' + k, good(c.options)));
     if (it.type === 'spot') { pick('line', it.wrong); click('[data-act=part]'); pick('fix', good(it.fix.options)); }
     if (it.type === 'numeric') { type('value', it.sf ? QText.fmtNum(v.answer, it.sf) : String(v.answer)); if (it.unit && it.unit.ask) type('unit', it.unit.accept ? it.unit.accept[0] : it.unit.accept_map[v[it.unit.accept_from]][0]); }
@@ -77,11 +77,12 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
     if (name === 'none' || name === 'chloe') { await shot(p, id + '-topic'); await p.click('[data-act=diagnostic]'); await shot(p, id + '-ask'); await p.keyboard.press('Escape'); }
     const faded = await p.evaluate(() => Object.fromEntries(Stu.starsOf(7).map(s => [s.id, Stu.life()[s.id].fading]))); await start(p); assert.equal(await take(p, wrong, name === 'some' ? k => k < 14 && shot(p, id + '-q' + k) : null), 5 * Object.keys(before).filter(s => before[s] < 3 || faded[s]).length);
     await shot(p, id + '-end');
-    const r = await p.evaluate(() => ({ rows: Stu.mine.results.filter(x => x.kind === 'Diagnostic test'), L: Object.fromEntries(Stu.starsOf(7).map(s => [s.id, Stu.life()[s.id].stage])), start: Stu.start(7), text: document.querySelector('#page').innerText, known: [...document.querySelectorAll('.sd a')].map(a => a.hash.slice(6)), kept: Stu.mine.diagnostic, info: Diagnostic.info(7), light: Stu.RULES.light, fading: Object.fromEntries(Stu.starsOf(7).map(s => [s.id, Stu.life()[s.id].fading])) }));
+    const r = await p.evaluate(() => ({ rows: Stu.mine.results.filter(x => x.kind === 'Diagnostic test'), L: Object.fromEntries(Stu.starsOf(7).map(s => [s.id, Stu.life()[s.id].stage])), start: Stu.start(7), text: document.querySelector('#page').innerText, known: [...document.querySelectorAll('.sd a')].map(a => a.hash), scores: Object.fromEntries([...document.querySelectorAll('.sd a')].map(a => [a.hash.split('/')[2], a.querySelector('.sc').textContent])), kept: Stu.mine.diagnostic, info: Diagnostic.info(7), light: Stu.RULES.light, fading: Object.fromEntries(Stu.starsOf(7).map(s => [s.id, Stu.life()[s.id].fading])) }));
     r.rows.forEach(x => { const w = wrong[x.star] || 0; assert.equal(x.of, 5); assert.equal(5 - x.got, w, x.star); assert.equal(r.L[x.star], Math.max(before[x.star], w === 5 ? 0 : !w ? 3 : 20 * x.got >= r.light ? 2 : 1), x.star + ' ' + w + ' wrong'); if (faded[x.star]) assert.equal(r.fading[x.star], w > 1, x.star + ' fading'); assert.ok(x.asked.every(a => a.length === 2)); });
     Object.keys(before).forEach(s => assert.ok(r.L[s] >= before[s])); assert.deepEqual(r.kept, {}); assert.equal(r.info, null);
-    if (name === 'none') {  assert.equal(r.start, 'S51'); assert.ok(!/0\/|know/.test(r.text), r.text); }
-    else assert.ok(r.start ? !r.known.includes(r.start) : true);
+    if (name === 'none') {  assert.equal(r.start, 'S51'); }
+    r.rows.forEach(x => { assert.ok(r.known.includes('#diagnostic/7/' + x.star), x.star + ' is missing from the result'); assert.ok(r.scores[x.star] === x.got + '/5', x.star + ' score'); });
+    for (const h of [r.known[0], r.known[r.known.length - 1]]) { await p.click('.sd a[href="' + h + '"]'); await p.waitForSelector('.qa'); assert.equal(await p.locator('.qa').count(), 5); assert.equal(await p.locator('.qa .truth').evaluateAll(l => new Set(l.map(e => e.closest('.qa'))).size), 5); if (h === r.known[0]) await shot(p, id + '-questions'); await p.click('.end a[href="#diagnostic/7"]'); await p.waitForSelector('.diag'); }
     await p.click('.end .line'); await p.waitForSelector('.four'); await shot(p, id + '-after'); assert.ok(await p.$('a[href="#diagnostic/7"]'));
     if (r.start) assert.match(await p.innerText('.tr.first'), /Learn/);
     await p.goto(BASE + '#home'); await shot(p, id + '-home'); await p.context().close();

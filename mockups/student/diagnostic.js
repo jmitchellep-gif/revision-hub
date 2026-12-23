@@ -5,8 +5,14 @@ window.Diagnostic = (function () {
   'use strict';
   var S = Stu, D = S.RULES.diagnostic, KIND = CosmosStars.DIAGNOSTIC, TOPICS = [7];
 
-  /** This topic's saved rows, one for each star tested. */
-  function rows(t) { return [].concat.apply([], S.starsOf(t).map(function (s) { return S.onStar(s.id).filter(function (r) { return r.kind === KIND; }).slice(-1); })); }
+  /** This topic's saved rows, one for each star tested. A star that another has joined since then has two rows from the same test, which are added together. */
+  function rows(t) {
+    return [].concat.apply([], S.starsOf(t).map(function (s) {
+      var l = S.onStar(s.id).filter(function (r) { return r.kind === KIND; }), last = l[l.length - 1]; if (!last) return [];
+      l = l.filter(function (r) { return r.t === last.t; });
+      return [{ star: s.id, kind: KIND, t: last.t, got: l.reduce(function (n, r) { return n + r.got; }, 0), of: l.reduce(function (n, r) { return n + r.of; }, 0), asked: [].concat.apply([], l.map(function (r) { return r.asked || []; })) }];
+    }));
+  }
   function open(t) { return (S.mine.diagnostic || {})[t] || null; }
   /** Stars with something to gain: a main-sequence star is already as high as it goes, unless it is fading. */
   function stars(t) { var L = S.life(); return S.starsOf(t).filter(function (s) { return L[s.id].stage < 3 || L[s.id].fading; }).map(function (s) { return s.id; }); }
@@ -89,16 +95,76 @@ window.Diagnostic = (function () {
     var s = S.start(t); if (s) return [s].concat(S.shorts(t).filter(function (x) { return x !== s; }).slice(0, 2)).map(function (x) { return S.lesson(x); });
     var l = S.tasks().filter(function (x) { return x.star && S.by[x.star].t === t && !x.resume; }); return l.length ? l.slice(0, 1) : [S.task('exam', S.starsOf(t)[0].id)];
   }
-  /** What they already know and where to start. No overall score, and nothing about the stars that fell short. */
+  function crumbs(t, star) { return '<a href="#' + (star ? 'diagnostic/' : 'topic/') + t + '">' + Art.topic(t) + (star ? 'Diagnostic result' : S.TOPICS[t]) + '</a>'; }
+  /** Every star tested, best first, with its score and its stage, then where to start. No overall score. */
   function draw(t, parts) {
-    if (!rows(t).length) return null;
-    var L = S.life(), passed = rows(t).filter(CosmosStars.passedDiagnostic).map(function (r) { return r.star; }), short = S.shorts(t),
-      known = S.starsOf(t).filter(function (s) { return passed.indexOf(s.id) >= 0 || L[s.id].stage === 3 && !L[s.id].fading && short.indexOf(s.id) < 0; }), n = next(t), a = n[0], on = Plan.next();
+    var l = rows(t); if (!l.length) return null;
+    var one = LK_STAR(location.hash.split('/')[2]), row = l.filter(function (r) { return r.star === one; })[0]; if (row) return answers(t, row, parts);
+    var L = S.life(), n = next(t), a = n[0], on = Plan.next(), lit = l.some(function (r) { return L[r.star].stage > 1; });
+    l = l.map(function (r, i) { return { r: r, i: i }; }).sort(function (x, y) { return y.r.got / y.r.of - x.r.got / x.r.of || x.i - y.i; });
     var main = '<p class="lab">' + (S.start(t) ? 'Start here' : 'Next') + '</p><h2>' + esc(a.title) + '</h2><p class="why">' + [a.kind === 'learn' ? '' : a.why, a.len, a.pass].filter(Boolean).map(esc).join('<br>') + '</p>' + parts.gold(a) + '<div class="ors">' + n.slice(1).map(parts.other).join('') + '</div>';
-    var list = function (h, l) { return l.length ? '<h3>' + h + '</h3><ul class="pts' + (known.length > 4 ? ' two' : '') + '">' + l.map(function (s) { var l = L[s.id]; return '<li><a href="#star/' + s.id + '">' + Art.stage(l) + '<span><b>' + esc(S.name(s.id)) + '</b><span>' + S.W.stage(l) + '</span></span>' + I('go') + '</a></li>'; }).join('') + '</ul>' : ''; };
-    var side = list('What you already know', known.filter(function (s) { return L[s.id].stage === 3 && !L[s.id].fading; })) + list('What you partly know', known.filter(function (s) { return L[s.id].stage < 3 || L[s.id].fading; }));
-    return parts.head('Diagnostic test', '<a href="#topic/' + t + '">' + Art.topic(t) + S.TOPICS[t] + '</a>', '<span class="tag">Finished</span>') + '<main class="wrap" id="main"><section class="panel result diag"><div class="dn' + (side ? '' : ' solo') + '"><div class="mn">' + main + '</div>' + (side ? '<div class="sd">' + side + '</div>' : Art.picture(a.star, t)) + '</div>' +
-      '<div class="end">' + (S.story() && known.length ? '<a class="quiet" href="#galaxy/' + t + '">See it in your galaxy' + I('go') + '</a>' : '') + '<a class="line" href="' + (on ? '#plan">Your session' : '#topic/' + t + '">Back to ' + S.TOPICS[t]) + '</a></div></section></main>';
+    var side = '<h2 class="hl">Your ' + S.W.star(2) + '</h2><ul class="pts' + (l.length > 4 ? ' two' : '') + '">' + l.map(function (x) {
+      var s = x.r.star; return '<li><a href="#diagnostic/' + t + '/' + s + '">' + Art.stage(L[s]) + '<span><b>' + esc(S.name(s)) + '</b><span>' + S.W.stage(L[s]) + '</span></span><b class="sc">' + x.r.got + '/' + x.r.of + '</b>' + I('go') + '</a></li>'; }).join('') + '</ul>';
+    return parts.head('Diagnostic result', crumbs(t), '<span class="tag">Finished ' + S.when(l[0].r.t) + '</span>') + '<main class="wrap" id="main"><section class="panel result diag"><div class="dn"><div class="sd">' + side + '</div><div class="mn">' + main + '</div></div>' +
+      '<div class="end">' + (S.story() && lit ? '<a class="quiet" href="#galaxy/' + t + '">See it in your galaxy' + I('go') + '</a>' : '') + '<a class="line" href="' + (on ? '#plan">Your session' : '#topic/' + t + '">Back to ' + S.TOPICS[t]) + '</a></div></section></main>';
+  }
+
+  /* ---- one star's questions, with the right answers. What the student answered is never saved, so it can't be shown ---- */
+  function right(l) { return (l || []).filter(function (o) { return o.ok; }); }
+  function line(l, n, it, v) {
+    var k = l.indexOf('= '), e = function (x) { return QText.rich(x, v); };
+    return '<li><div class="ln ' + (n === it.wrong ? 'truth' : '') + '"><i>' + (n + 1) + '</i>' + (k < 0 ? '<span class="say">' + e(l) + '</span>' : '<span class="lhs">' + e(l.slice(0, k).trim()) + '</span><span class="weq">=</span><span class="rhs">' + e(l.slice(k + 2)) + '</span>') + '<span class="mk">' + (n === it.wrong ? '<em>' + (it.kind === 'Spot the misconception' ? 'The misconception is here' : 'The error was made here') + '</em>' : '') + '</span></div></li>';
+  }
+  /** An equation inside a sentence is kept together, so fit() can hold it on one line at any width (corrections T4). */
+  function whole(html) {
+    var d = document.createElement('div'), n, l = []; d.innerHTML = html; var w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT);
+    while ((n = w.nextNode())) if (/ [=÷×−+→<>] /.test(n.data) && !n.parentNode.closest('.fbw,.lhs,.rhs,.eq,svg')) l.push(n);
+    l.forEach(function (n) {
+      var x = document.createElement('span'); x.innerHTML = n.data.split(/(?<=[.:;,?])(?=\s)/).map(function (c) {
+        if (!/ [=÷×−+→<>] /.test(c)) return esc(c);
+        return c.length <= 45 ? c.replace(/^(\s*)(.*)$/, function (_, a, b) { return a + '<span class="onl">' + esc(b) + '</span>'; }) : esc(c).replace(/[^\s]+(?: (?:[=÷×−+→]|&lt;|&gt;) [^\s]+)+/g, '<span class="onl">$&</span>');
+      }).join(''); n.replaceWith.apply(n, [].slice.call(x.childNodes));
+    });
+    return d.innerHTML;
+  }
+  /** Anything that must stay on one line is made smaller until it fits, down to 12 px. */
+  function fit() {
+    [].forEach.call(document.querySelectorAll('.qa .onl,.qa .eq,.qa .fbw'), function (e) {
+      if (e.closest('.lhs,.rhs') || e.parentNode.closest('.onl')) return;
+      e.style.cssText = ''; var box = e.closest('.t,.say,.q,.aq'), c = getComputedStyle(box), room = box.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), size = parseFloat(getComputedStyle(e).fontSize);
+      while (e.getBoundingClientRect().width > room + .5 && size > 12) e.style.fontSize = (size -= .5) + 'px';
+      if (e.getBoundingClientRect().width > room + .5) { e.style.fontSize = ''; e.style.whiteSpace = 'normal'; }
+    });
+    [].forEach.call(document.querySelectorAll('.qa .lines'), function (l) {
+      var bad = function () { var end = l.parentNode.getBoundingClientRect().right - 5; return [].some.call(l.querySelectorAll('.lhs,.rhs'), function (e) { var g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().right > end; }); }, size = 19;
+      l.classList.add('tight'); do l.style.setProperty('--ln', size + 'px'); while (bad() && (size -= .5) >= 12); if (bad()) { l.classList.remove('tight'); l.style.removeProperty('--ln'); }
+    });
+  }
+  addEventListener('resize', function () { if (document.querySelector('.qa')) fit(); });
+  /** The right answer to any kind of question. */
+  function answer(it, v) {
+    var eq = Run.eq, box = function (h, q) { return (q ? '<p class="aq">' + eq(q, v) + '</p>' : '') + '<div class="ans truth"><span class="t">' + h + '</span><span class="missed">Answer</span></div>'; }, all = function (l, q) { return right(l).map(function (o, i) { return box(eq(o.t, v), i ? '' : q); }).join(''); };
+    if (it.type === 'columns') return it.columns.map(function (c) { return all(c.options, c.q); }).join('');
+    if (it.type === 'twotier') return all(it.tier1.options, it.tier1.q) + all(it.tier2.options, it.tier2.q);
+    if (it.type === 'spot') return '<p class="aq">' + (it.kind === 'Spot the misconception' ? 'In which line does the misconception first appear?' : 'In which line was the error made?') + '</p><ol class="lines">' + it.lines.map(function (l, n) { return line(l, n, it, v); }).join('') + '</ol>' + all(it.fix.options, it.fix.q);
+    if (it.type === 'order') return '<p class="aq">The right order</p><ol class="ord">' + it.statements.map(function (x, n) { return '<li class="ans truth"><i>' + (n + 1) + '</i><span class="t">' + eq(x.t, v) + '</span></li>'; }).join('') + '</ol>';
+    if (it.type === 'numeric') { var u = Run.unitOf(it, v), x = LKMark.markItem(it, it.variants ? it.variants.indexOf(v) : 0, {}).answer; return box(QText.fmtNum(x, it.sf) + (u ? '&nbsp;' + esc(u) : '')); }
+    if (it.type === 'nuclide') { var w = v.answer || it.answer; return box(QText.rich('[[' + (w.A + '|' + w.Z).replace(/-/g, '−') + '|' + LKMark.fill(it.symbol, v) + ']]')); }
+    if (it.type === 'typed') return box(esc(Run.model(it)));
+    return all(it.options);
+  }
+  function answers(t, row, parts) {
+    var bank = window.LK_QUESTIONS && LK_QUESTIONS[S.SLUGS[t]], s = row.star, h = '', L = S.life()[s], go = S.shorts(t).indexOf(s) >= 0 && S.lesson(s);
+    if (!bank) { S.load(t).then(function () { Pages.draw(); }).catch(function () {}); h = '<div class="load" aria-busy="true" aria-label="Loading"><i></i><i></i></div>'; }
+    else [['Wrong', 0], ['Right', 1]].forEach(function (g) {
+      var l = row.asked.filter(function (a) { return a[1] === g[1]; }).map(function (a) { var k = a[0].split('#'), it = bank.items.filter(function (i) { return i.id === k[0]; })[0]; return it && { it: it, v: LKMark.variantOf(it, +k[1]) }; }).filter(Boolean);     // a question the bank has dropped since is left out
+      if (l.length) h += '<h2 class="qh ' + (g[1] ? 'yes' : 'no') + '">' + I(g[1] ? 'tick' : 'cross') + g[0] + '</h2>' + l.map(function (x) {
+        var long = !x.it.graph && String(x.it.stem).split(/(?<=[.:?]) /).concat(x.it.lines || []).some(function (c) { return / → /.test(c) && LKMark.fill(c, x.v).length > 44; });     // a long equation gets the full width
+        return '<article class="qa' + (long ? ' wide' : '') + '"><div><h3 class="q">' + whole(Run.eq(String(x.it.stem).replace(/^Spot the error\.\s*/, '').replace(/\s*Choose (one answer in each column|all that apply|two|three)\.$/, ''), x.v)) + '</h3>' + (x.it.graph ? '<div class="gfx">' + QText.graph(x.it, x.v) + '</div>' : '') + '</div><div class="an">' + whole(answer(x.it, x.v)) + (x.it.feedback ? '<div class="say on">' + whole(QText.fbRich(x.it.feedback, x.v)) + '</div>' : '') + '</div></article>'; }).join('');
+    });
+    Promise.resolve().then(fit); if (document.fonts) document.fonts.ready.then(function () { if (document.querySelector('.qa')) fit(); });     // once the page is drawn, and again with its own font
+    return parts.head(esc(S.name(s)), crumbs(t, true), '<span class="tag">' + Art.stage(L) + row.got + '/' + row.of + '</span>') + '<main class="wrap" id="main"><section class="panel result qs1">' + h +
+      '<div class="end"><a class="line" href="#diagnostic/' + t + '">Back to your result</a>' + (go ? parts.gold(go) : '<a class="line" href="#star/' + s + '">Open ' + esc(S.name(s)) + '</a>') + '</div></section></main>';
   }
   return { sisters: sisters, info: info, open: open, build: build, coming: coming, save: save, button: button, ask: ask, draw: draw };
 })();
