@@ -8,7 +8,8 @@ window.Run = (function () {
   function esc(s) { return T.esc(s); }
   /** Text with an equation in it: the equation stays on one line wherever it fits. */
   function eq(s, v) {
-    return String(s).split(/(?<=[.:;,?])\s+/).map(function (c) {
+    s = String(s).replace(/(\d) × (10[⁰¹²³⁴-⁹⁻]+)(?: (?=(?:[kMGmcµn]?(?:g|m|s|A|V|W|J|N|C|K|Hz|Pa|Bq)|Ω|°C|km)(?![a-z])))?/g, function (m, a, b) { return a + '\u00a0×\u00a0' + b + (/ $/.test(m) ? '\u00a0' : ''); });     // a number in standard form, and its unit
+    return s.split(/(?<=[.:;,?])\s+/).map(function (c) {
       if (/ = /.test(c) && c.length <= 40) return '<span class="eqn">' + T.rich(c, v) + '</span>';
       return T.rich(/ = /.test(c) ? c.replace(/ ([=÷×−+]) /g, (innerWidth > 760 ? '\u00a0' : ' ') + '$1\u00a0') : c, v);
     }).join(' ');
@@ -237,7 +238,7 @@ window.Run = (function () {
   }
   /** An equation inside a sentence moves to the next line whole. */
   var TERM = '(?:\\d{1,3}(?:\\s\\d{3})+(?!\\w)|[(−]?[\\w.,¹²³()µΩλρΔπ½₀-₉⁰-⁹⁻\\/°]{1,14})';
-  var NEXT = '(?:\\s[=+−×÷≈→\\/]\\s' + TERM + ')', EQN = new RegExp('(?:\\([=+−×÷]\\s' + TERM + NEXT + '*|' + TERM + NEXT + '+)(?:(?<![,.;:])\\s(?:[kMGmcµ]?(?:g|m|s|A|V|W|J|N|C|K|Hz|Pa|Bq)(?:[\\/²³][\\w\\/²³]*)?|Ω|°C?|%)(?!\\w))?', 'g');
+  var NAME = '(?:(?<=^|[.:;]\\s)(?:[A-Z][a-z]+\\s)(?:[a-z]+\\s)?(?=[a-z]+\\s=))?', NEXT = '(?:\\s[=+−×÷≈→\\/]\\s' + TERM + ')', EQN = new RegExp(NAME + '(?:\\([=+−×÷]\\s' + TERM + NEXT + '*|' + TERM + NEXT + '+)(?:(?<![,.;:])\\s(?:[kMGmcµ]?(?:g|m|s|A|V|W|J|N|C|K|Hz|Pa|Bq)(?:[\\/²³][\\w\\/²³]*)?|Ω|°C?|%)(?!\\w))?', 'g');
   function hold(l) {
     var w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT), t, all = []; while ((t = w.nextNode())) if (/[=+−×÷≈→]\s/.test(t.data) && !t.parentElement.closest('.eq,.eqn:not(.wrap1),.t.nw,.fbw,svg')) all.push(t);
     all.forEach(function (t) { var b = document.createElement('span'); b.innerHTML = esc(t.data).replace(EQN, '<span class="eq">$&</span>'); t.replaceWith.apply(t, [].slice.call(b.childNodes)); });
@@ -292,7 +293,7 @@ window.Run = (function () {
       ft.style.minHeight = top + 'px';
     }
     /* a question is measured as it will be at its tallest: both parts showing, and marked wrong */
-    var i = run.pos, it = s.k === 'q' && find(s), was = bd.innerHTML, states = [was];
+    var at = document.activeElement && bd.contains(document.activeElement) && document.activeElement.matches('input') && document.activeElement.dataset.f, i = run.pos, it = s.k === 'q' && find(s), was = bd.innerHTML, states = [was];
     if (it && !run.done[i]) {
       var part = run.part[i], resp = run.resp[i]; run.part[i] = 2; states = [body(i)]; if (isDiag(run)) run.part[i] = part; else {
       run.resp[i] = wrongAnswer(it); run.done[i] = M.markItem(it, s.v, run.resp[i]); delete run.done[i].suggest; states.push(body(i));
@@ -302,7 +303,7 @@ window.Run = (function () {
     function over() { return states.some(function (h) { if (states.length > 1) bd.innerHTML = h; return bd.scrollHeight > bd.clientHeight + 1 || c.classList.contains('f4') && (!c.classList.contains('f6') || c.classList.contains('f7')) && [].some.call(bd.querySelectorAll('.say .fbw'), function (w) { return w.getClientRects()[0].width > (w.closest('.say').clientWidth - 52) / 2; }); }); }
     c.classList.add('f0'); measure(); if (over()) { c.classList.remove('f0'); measure(); }
     for (var k = 1; k <= 7 && over(); k++) { c.classList.add('f' + k); measure(); }
-    if (states.length > 1) bd.innerHTML = was;
+    if (states.length > 1) { bd.innerHTML = was; if (at) { var box = bd.querySelector('input[data-f="' + at + '"]'); if (box) { box.focus({ preventScroll: true }); box.setSelectionRange(box.value.length, box.value.length); } } }
     if (s.k !== 'q') holdLesson(bd);
     if (tight()) oneLine();
     placeTags();
@@ -412,6 +413,7 @@ window.Run = (function () {
   }
   function onInput(e) {
     if (!run || !e.target.matches('.card input[data-f]')) return;
+    e.target.setAttribute('value', e.target.value);     // so it is still there when fit() puts the card back
     var i = run.pos, f = e.target.dataset.f; run.resp[i] = f === 'text' ? e.target.value : Object.assign({}, run.resp[i], (function () { var o = {}; o[f] = e.target.value; return o; })());
     var b = document.querySelector('[data-act=check]'); if (b) b.disabled = !answered(find(run.steps[i]), run.resp[i], run.part[i]); keep();
   }
