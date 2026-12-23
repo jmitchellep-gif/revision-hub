@@ -27,6 +27,10 @@ John, 23 Dec 2026: his Radioactivity Lab (version 39, live at `sims/radioactivit
 
 **The experiment**
 - It is big, and it looks like the real thing. Settings sit on or beside what they change.
+- **One picture style in every lab (John, 23 Dec).** "I know I said they don't need to be identical, but there needs to be some consistency." Draw objects the way the Radioactivity Lab draws its apparatus: flat shapes, cream bodies, plum outlines, amber details, grey metal, on a quiet dark background, with clear labels. No near-photographic or painted pictures. The colours are `MOP` in `sims/forces/motion.js`.
+- Check a real object before drawing it: its size, where its parts are, how it moves (John's booster, 23 Dec).
+- The right answer to a challenge is never at the end of a slider. There is room to miss in both directions.
+- Settings are put away while a run is under way, with a Reset in their place, so nobody restarts a run by accident.
 - Every setting changes something a student can see. Numbers are real, with real randomness where the physics has it.
 - Graphs are large, draw live, have small squares and can be clicked to read a value. Earlier runs stay in grey, with a key and a way to clear them.
 - What happens in the picture and on the graph is linked: click one and the other shows the same moment.

@@ -317,12 +317,12 @@ John: "I don't love these icons that we've got, but as a placeholder for now, ye
 
 ## Motion graphs lab (`mockups/lightkeeper/sims/motion-lab.html`, 23 Dec 2026)
 
-Brief for ChatGPT: `design-collaboration/briefs/2026-12-23-lab-road-art-claude.md`. The car and road view are the trial page's cut-outs, listed above.
+Brief for ChatGPT: `design-collaboration/briefs/2026-12-23-lab-road-art-claude.md`. Everything is now drawn in code in the Radioactivity Lab's flat style (John, 23 Dec: no near-photographic pictures).
 
 | Where | Now | Wanted |
 |---|---|---|
-| Car | Trial cut-out, 415 px wide, wheels don't turn | Car side view, 1200 px, with separate wheels |
-| Scenery | One trial picture, repeated in a mirror, so the observatory shows twice | A far layer and a near layer with edges that join |
+| Car | Drawn in code, wheels turn | Car side view, 1200 px, with separate wheels |
+| Scenery | Two flat hill shapes drawn in code | A far layer and a near layer with edges that join |
 | Road, light gates | Drawn in code | Road surface and a light gate |
 | Booster scene | Booster, tower, arms and sky drawn in code | One picture each |
 | Check: trolley, ramp, falling ball | Drawn in code | One style with the rest, after the lab scenes |
