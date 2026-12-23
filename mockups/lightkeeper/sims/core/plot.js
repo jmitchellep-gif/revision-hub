@@ -47,7 +47,7 @@ function labPlot(o){
     if(on){ P.cur = row; blip(640, .04, .04); return true; }
     if(!inG(x, y)) return false; const h = hit(x, y);
     if(P.pickOdd != null){ if(h >= 0){ P.odd = h; P.msg = ''; blip(640, .04, .04); } return true; }
-    if(h >= 0) P.cur = h; else if(!P.left() && !P.bad.some(Boolean)){ return true; } else P.place(P.cur, val(x, y));
+    if(h >= 0 && h !== P.cur) P.cur = h; /* a click beside the chosen cross moves it there */ else if(h < 0 && !P.left() && !P.bad.some(Boolean)){ return true; } else P.place(P.cur, val(x, y));
     P.drag = true; blip(520, .05, .05); return true; };
   P.key = e => { if(P.done || P.pickOdd != null || !g()) return false; const d = {ArrowLeft:[-1, 0], ArrowRight:[1, 0], ArrowUp:[0, 1], ArrowDown:[0, -1]}[e.key], sx = P.x.big/P.x.n/2, sy = P.y.big/P.y.n/2;
     if(d){ const k = P.kb || (P.at[P.cur] || [Math.max(0, P.x.lo), Math.max(0, P.y.lo)]).slice(), q = (v, s) => Math.round(v/s)*s; P.kb = [Math.max(P.x.lo, Math.min(P.x.hi, q(k[0] + d[0]*sx, sx))), Math.max(P.y.lo, Math.min(P.y.hi, q(k[1] + d[1]*sy, sy)))]; P.hov = null; return true; }
