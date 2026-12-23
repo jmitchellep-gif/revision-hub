@@ -269,4 +269,4 @@ ul.big div{display:flex;align-items:center;gap:18px;min-height:76px;padding:8px 
 .gp{font-size:26px;line-height:34px;font-weight:800;padding-top:6px}ul.big+.gp{border-top:1px solid var(--lt-line);margin-top:4px;padding-top:20px}
 @media(max-width:760px){.top.small{height:auto}}
 ul.big .d2{display:block}
-@media(max-width:760px){ul.big a:has(.d2){gap:10px}ul.big a:has(.d2) .bx{width:60px}}
+@media(max-width:760px){ul.big a:has(.d2) .bx{width:60px}}

@@ -739,7 +739,7 @@ function savePaper(){
   Object.keys(by).forEach(function(star){ [["a", true], ["s", false]].forEach(function(k){ var x = by[star][k[0]]; if (!x[1]) return;
     saveResult({id: "pp-" + t.toString(36) + "-" + star + (k[1] ? "a" : "s"), t: t, star: star, kind: "Topic review", part: part, auto: k[1], got: x[0], of: x[1], date: today()}); }); });
   // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
-  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, t: t, date: today(), got: got, of: of, grade: gradeFor(got, of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
+  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: gradeFor(got, of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
 }
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); }

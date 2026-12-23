@@ -157,7 +157,7 @@ window.Pages = (function () {
   function list(title, items, above) { return head(title, '', '', true) + '<main class="wrap" id="main"><section class="panel pad">' + (above || '') + links(items) + '</section></main>'; }
   function links(items) { return '<ul class="big">' + items.map(function (x) { return '<li><' + (x.go ? 'a href="' + x.go + '"' : 'div') + '>' + x.ic + '<span><b>' + esc(x.n) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + (x.d2 ? '<span class="d2">' + esc(x.d2) + '</span>' : '') + '</span>' + (x.r || '') + (x.go ? I('go') + '</a>' : '</div>') + '</li>'; }).join('') + '</ul>'; }
   function paperRow(p) {     // the grade is an estimate, so it always says so, and says when the clock wasn't kept to
-    var l = p.last, how = l && (/ untimed/.test(l.part) ? ', untimed' : / paused/.test(l.part) ? ', paused' : '') + (/ late$/.test(l.part) ? ', over time' : '');
+    var l = p.last, how = l && (/ untimed/.test(l.part) ? ', untimed' : / paused/.test(l.part) ? ', paused' : '') + (/ late$/.test(l.part) && !/ untimed/.test(l.part) ? ', over time' : '');
     return { go: p.url, ic: I('paper'), n: p.name, d: p.marks + '\u00a0marks · ' + p.mins + '\u00a0minutes', d2: l ? (l.grade && l.route === LK_ROUTE ? 'Estimated grade ' + l.grade : 'Last tried ' + S.date(l.t)) + how : '', r: l ? box({ state: 'judged', pct: Math.round(100 * l.got / l.of) }, p.name) : '' };
   }
   function examsPage(t) {
@@ -187,7 +187,7 @@ window.Pages = (function () {
   function extraPop(other) {
     var x = S.extra(), own = other || EXTRA.indexOf(x) < 0;
     pop('Extra time', '<div class="grades xt4" role="radiogroup" aria-label="Extra time">' + EXTRA.map(function (p) { return '<button role="radio" data-extra="' + p + '" aria-checked="' + (!own && x === p) + '"><b>' + (p ? p + '%' : 'None') + '</b></button>'; }).join('') +
-      '<button role="radio" data-extra="other" aria-checked="' + own + '"><b>Other</b></button></div>' + (own ? '<label class="xtin"><input id="xtp" inputmode="numeric" maxlength="3" value="' + (EXTRA.indexOf(x) < 0 ? x : '') + '"><span>% extra</span></label>' : '') + '<p class="xtl" role="status">' + extraLine() + '</p>');
+      '<button role="radio" data-extra="other" aria-checked="' + own + '"><b>Other</b></button></div>' + (own ? '<label class="xtin"><input id="xtp" inputmode="numeric" maxlength="3" value="' + (EXTRA.indexOf(x) < 0 ? x : '') + '"><span>% extra</span></label>' : '') + '<p class="xtl" role="status">' + (own && EXTRA.indexOf(x) >= 0 ? '&nbsp;' : extraLine()) + '</p>');
     if (own) { $('#xtp').focus(); $('#xtp').select(); }
   }
   /** Read the box and say what it means. It is saved when the pop-up closes, which waits for a number it can use; Esc leaves things as they were. */
@@ -268,6 +268,7 @@ window.Pages = (function () {
   document.addEventListener('input', function (e) { if (e.target.id === 'xtp') extraTyped(); });
   /* back from an exam page: the browser may show this page as it was left, so read the saved results again */
   addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+  addEventListener('storage', function (e) { if (e.key === 'lk-papers' && /^#exams/.test(location.hash) && !$('.veil,.menu')) draw(); });     // a paper finished in another tab
   addEventListener('hashchange', function () { shut(); draw(); var h = $('#page h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });
   document.addEventListener('DOMContentLoaded', draw);
   return { draw: draw, pop: pop, shut: shut, rate: rate, scene: scene };

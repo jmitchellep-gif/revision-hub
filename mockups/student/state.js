@@ -27,7 +27,7 @@ window.Stu = (function () {
      it there, so what they left counts if it was this student's. mine.extra is the percentage, 0 for none. */
   function profile() { try { return JSON.parse(localStorage.getItem('lk-profile')) || {}; } catch (e) { return {}; } }
   function setExtra(pct) {
-    mine.extra = pct; var p = profile(); p.who = id; p.extra = pct > 0; if (pct) p.extraPct = pct; else delete p.extraPct;
+    mine.extra = pct; var p = profile(); p.extra = pct > 0; if (pct) p.extraPct = pct; else if (p.who !== id) delete p.extraPct; p.who = id;
     try { localStorage.setItem('lk-profile', JSON.stringify(p)); } catch (e) {}
   }
   var before = profile().who || id;     // whose work the exam pages were last doing
@@ -143,7 +143,8 @@ window.Stu = (function () {
     return [a].concat(pick);
   }
   function examUrl(s) { return '../lightkeeper/topic/' + SLUGS[by[s].t] + '.html?student=' + StudentDemo.WHO[id].old + '&route=' + LK_ROUTE + '#' + s + '/exam'; }
-  /* papers (John, 23 Dec): whole questions against a timer. The paper page saves results without saying whose they are, so a new one goes to the student whose extra time those pages were given. */
+  /* papers (John, 23 Dec): whole questions against a timer. The address names the student, and the paper page saves that with the result. One opened
+     another way has no name, so it goes to the student whose extra time those pages were given. */
   function sat() { try { return JSON.parse(localStorage.getItem('lk-papers')) || []; } catch (e) { return []; } }
   function putSat(l) { try { localStorage.setItem('lk-papers', JSON.stringify(l)); } catch (e) {} }
   if (sat().some(function (r) { return !r.who; })) putSat(sat().map(function (r) { r.who = r.who || before; return r; }));
@@ -151,7 +152,7 @@ window.Stu = (function () {
   function papers(t) {
     return (window.COSMOS_PAPERS || []).filter(function (p) { return p.topic === t && (p.route === 'both' || p.route === LK_ROUTE); }).map(function (p) {
       var u = p.url.split('#'), last = sat().filter(function (r) { return r.id === p.id && r.who === id; }).sort(function (a, b) { return b.t - a.t; })[0];
-      return { name: p.name, marks: p.marks, mins: minutes(p.marks), url: '../lightkeeper/' + u[0] + '?student=' + StudentDemo.WHO[id].old + '&route=' + LK_ROUTE + '#' + u[1], last: last };
+      return { name: p.name, marks: p.marks, mins: minutes(p.marks), url: '../lightkeeper/' + u[0] + '?student=' + StudentDemo.WHO[id].old + '&who=' + id + '&route=' + LK_ROUTE + '#' + u[1], last: last };
     });
   }
   function minutes(marks, pct) { return Math.ceil(marks * (100 + (pct == null ? mine.extra : pct)) / 100); }
