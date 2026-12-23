@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = path.join(__dirname, '../../mockups/lightkeeper/skills');
 const ctx = { window: {}, console, Math };
 vm.createContext(ctx);
-for (const f of ['graph-draw.js', 'rung-8-3.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
+for (const f of ['graph-draw.js', 'rung-8-3.js', 'rung-8-4.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
 const R = ctx.window.COSMOS_RUNG;
 let n = 0;
 const bad = [], ranks = [0, 0, 0], keys = {};
@@ -20,6 +20,26 @@ function check(it, where) {
     // the sentence ends on the key
     const m = /= ([\d.]+) [^ ]+\.$/.exec(it.say);
     if (!m || Math.abs(+m[1] - it.answer) > 1e-9) bad.push(where + ' sentence does not end on the answer: ' + it.say);
+  }
+  if (it.type === 'place') {   // 8.4: the point is on the grid, on a whole or half small square, and taught
+    const [kx, ky] = it.key;
+    if (!(kx > 0 && kx < 20 && ky > 0 && ky < 20) || (kx * 2) % 1 || (ky * 2) % 1) bad.push(where + ' point off the grid or between half squares ' + it.key);
+    if (typeof it.fig !== 'function' || typeof it.figT !== 'function' || !it.say) bad.push(where + ' no figure, teaching figure or sentence');
+    if (!/^Plot \d/.test(it.stem) || it.stem.length > 40) bad.push(where + ' stem not short: ' + it.stem);
+    if (!R['8.4'].near(it.key, it.key) || R['8.4'].near([kx + 1, ky], it.key)) bad.push(where + ' marking tolerance wrong');
+    if (it.fig('', false).indexOf('data-place') < 0 || it.fig(kx + ',' + ky, true).indexOf('data-place') >= 0) bad.push(where + ' grid takes clicks at the wrong time');
+    return;
+  }
+  if (it.type === 'choice' && it.P) {   // 8.4 crosses: Recognise crosses apart; Spot: only one slip puts the cross there
+    if (it.stem.length > 90) bad.push(where + ' stem long');
+    if (it.spot) {
+      keys[it.answer] = (keys[it.answer] || 0) + 1;
+      const at = it.opts.map((o) => o.at.join());
+      if (at.filter((a) => a === it.at.join()).length !== 1 || new Set(at).size !== 3) bad.push(where + ' more or less than one choice explains the cross');
+      if (at.indexOf(it.P.kx + ',' + it.P.ky) >= 0) bad.push(where + ' a choice gives the right point');
+      if (it.opts.some((o) => o.fig.replace(/<[^>]+>/g, '').length > 42)) bad.push(where + ' a choice is long');
+    } else if (new Set(it.opts.map((o) => o.why)).size !== 3) bad.push(where + ' two crosses explained the same way');
+    return;
   }
   if (it.type === 'choice') {
     const ks = it.opts.map((o) => o.k);
@@ -43,7 +63,7 @@ function check(it, where) {
 for (const id in R) for (let s = 1; s <= 400; s++) {
   const r = rng(s), L = R[id];
   const rec = L.recognise(r), tst = L.test(r);
-  if (new Set(rec.map((it) => it.value)).size < rec.length) bad.push(id + ' seed ' + s + ' Recognise repeats an answer');
+  if (new Set(rec.map((it) => it.value == null ? it.stem : it.value)).size < rec.length) bad.push(id + ' seed ' + s + ' Recognise repeats an answer');
   if (new Set(tst.map((it) => it.stem + it.answer)).size < tst.length) bad.push(id + ' seed ' + s + ' Test repeats a question');
   [].concat(rec, L.spot(r), L.doit(r), tst).forEach((it, i) => check(it, id + ' seed ' + s + ' item ' + i));
 }

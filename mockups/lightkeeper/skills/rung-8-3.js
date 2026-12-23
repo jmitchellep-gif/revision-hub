@@ -176,6 +176,6 @@
     doit: r => [T.small(r, 'whole'), T.small(r, 'dec'), T.axis(r, 'dec'), T.point(r, 'y', 'whole'), T.scope(r)],
     test: r => distinct(r, [r => T.small(r, 'whole'), r => T.small(r, 'dec'), r => T.axis(r, 'whole'), r => T.axis(r, 'dec'),
       r => T.point(r, 'x', 'whole'), r => T.point(r, 'y', 'dec'), T.scope, T.spot], it => [it.stem + ' ' + it.answer]),
-    templates: T
+    templates: T, pairs: PAIRS
   };
 })();
