@@ -338,7 +338,7 @@ function start_(s, u, exams, site, readOnly) {
     key: key_(s.email),
     name: firstName_(s.name),
     cls: s.cls, route: s.route, exam: s.exam, readOnly: readOnly,
-    target: u.profile.target || null, extra: !!u.profile.extra, story: u.profile.story !== false
+    target: u.profile.target || null, extra: !!u.profile.extra, extraPct: u.profile.extraPct || 25, story: u.profile.story !== false
   };
   out.ratings = u.ratings;
   out.rated = u.rated;      // when: a laptop with older unsent work must not show it over newer work
@@ -447,6 +447,7 @@ function row_(e, student, now) {
     var p = {};
     if ([1, 2, 3, 4, 5, 6, 7, 8, 9].indexOf(e.target) >= 0) p.target = e.target;
     if (typeof e.extra === 'boolean') p.extra = e.extra;
+    if (typeof e.extraPct === 'number' && e.extraPct % 1 === 0 && e.extraPct >= 1 && e.extraPct <= 100) p.extraPct = e.extraPct;     // how much extra time, 25% unless they set another amount
     if (typeof e.story === 'boolean') p.story = e.story;
     if (!Object.keys(p).length) return null;
     row[4] = 'Profile'; row[12] = JSON.stringify(p);

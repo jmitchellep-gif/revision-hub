@@ -119,6 +119,10 @@ test('saving: ratings, results and target come back; sending twice saves once', 
   const d = J(g.api_start(null)); assert.equal(d.ratings['P1.13'], 4); assert.equal(d.results[0].got, 8); assert.deepEqual(d.results[0].miss, ['P1.14']); assert.equal(d.student.target, 8);
   save([{ id: id(), t: now, type: 'rating', pts: ['P1.13'], level: 0 }], null); assert.equal(J(g.api_start(null)).ratings['P1.13'], undefined);
 });
+test('extra time: the amount is saved and given back, 25% unless set, and nonsense is ignored', () => {
+  F.as(A); const put = pct => save([{ id: id(), t: Date.now(), type: 'profile', extra: true, extraPct: pct }], null), now = () => J(g.api_start(null)).student.extraPct;
+  assert.equal(now(), 25); put(50); assert.equal(now(), 50); F.dropCache(); assert.equal(now(), 50); [0, 101, 12.5, '40', null].forEach(put); assert.equal(now(), 50); put(25); assert.equal(now(), 25);
+});
 test('saving: nonsense is refused and never reaches the Sheet', () => {
   F.as(B); const t = Date.now(), before = F.sheet('CosmosLog').rows.length, ok = { t, type: 'result', kind: 'Star check', star: 'S1', got: 1, of: 2 };
   const bad = [null, {}, { ...ok, id: 'x' }, { ...ok, id: id(), got: 5 }, { ...ok, id: id(), star: 'S999' }, { ...ok, id: id(), kind: 'Teacher exam' }, { ...ok, id: id(), part: '=IMPORTXML(1)' },

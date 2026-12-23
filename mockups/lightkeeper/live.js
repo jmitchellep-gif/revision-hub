@@ -43,6 +43,9 @@
     return !s || !s.route || !m || s.route === m.student.route;
   }
 
+  /** Extra time as a whole percentage, 25 unless the student set another amount. */
+  function extraPct(v) { v = Number(v); return v >= 1 && v <= 100 && v % 1 === 0 ? v : 25; }
+
   /** Work out what a page just changed, queue it, and return the value to store. */
   function notice(k, old, v) {
     var ev = [], skew = (meta() || {}).skew || 0, t = Date.now() + skew;
@@ -66,6 +69,7 @@
       var p = parse(old, {}), q = parse(v, {}), c = {};
       if (q.target !== p.target && q.target) c.target = q.target;
       if (!!q.extra !== !!p.extra) c.extra = !!q.extra;
+      if (extraPct(q.extraPct) !== extraPct(p.extraPct)) c.extraPct = extraPct(q.extraPct);
       if (Object.keys(c).length) { c.id = uid(); c.t = t; c.type = 'profile'; ev.push(c); }
     } else if (k === 'lk-game' && old !== null && old !== v) {
       ev.push({ id: uid(), t: t, type: 'profile', story: v !== 'off' });
@@ -163,7 +167,7 @@
     Object.keys(d.ratings || {}).forEach(function (p) { var l = Number(d.ratings[p]); if (/^P\d+\.\d+$/.test(p) && l >= 1 && l <= 5) rate[p] = l; });
     var times = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { r[txt(k)] = Number(o[k]) || 0; }); return r; };
     return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), exams: rows(d.exams),
-      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, story: s.story !== false } };
+      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false } };
   }
 
   function begin(d, origin) {
@@ -182,7 +186,7 @@
     list('queue').forEach(function (e) {           // work not yet in the Sheet still counts on this screen, unless the Sheet has newer
       if (e.type === 'rating') e.pts.forEach(function (p) { if (d.rated[p] > e.t) return; if (e.level) rate[p] = e.level; else delete rate[p]; });
       else if (e.type === 'result' && !have[e.id]) (/^Skill /.test(e.kind) ? skills : res).push(e);
-      else if (e.type === 'profile') ['target', 'extra', 'story'].forEach(function (k) { if (e[k] !== undefined && !(d.set[k] > e.t)) st[k] = e[k]; });
+      else if (e.type === 'profile') ['target', 'extra', 'extraPct', 'story'].forEach(function (k) { if (e[k] !== undefined && !(d.set[k] > e.t)) st[k] = e[k]; });
     });
     var by = {}, D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     res.sort(function (a, b) { return a.t - b.t; }).forEach(function (r) {
@@ -193,7 +197,7 @@
     Object.keys(by).forEach(function (k) { raw.set('hub:lk-' + k + '-results', JSON.stringify(by[k])); });
     putSkills(skills);
     raw.set('hub:lk-rate5', JSON.stringify(rate));
-    raw.set('hub:lk-profile', JSON.stringify({ name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra }));
+    raw.set('hub:lk-profile', JSON.stringify({ name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra, extraPct: st.extraPct }));
     raw.set('hub:lk-route', st.route);
     raw.set('hub:lk-student', st.key);     // the labs clear their own saved work when this changes
     raw.set('hub:lk-game', st.story ? 'on' : 'off');
