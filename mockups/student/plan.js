@@ -50,7 +50,8 @@ window.Plan = (function () {
   var past = [], ahead = [], week = 0, sel = dayNo(), page = 0, exPage = 0, open = false, other = false;
   /** Change the plan, keeping the old one for Undo. */
   function change(say, fn) { past.push([JSON.stringify(P()), say]); ahead = []; fn(P()); S.save(); redraw(); if (say) toast(say, true); }
-  function swap(from, to, word) { if (!from.length) return; var x = from.pop(); to.push([JSON.stringify(P()), x[1]]); S.mine.plan = JSON.parse(x[0]); S.save(); redraw(); toast(word + (x[1] ? ': ' + x[1].charAt(0).toLowerCase() + x[1].slice(1) : '')); }
+  function swap(from, to, word) { if (!from.length) return; var x = from.pop(); to.push([JSON.stringify(P()), x[1]]); var ids = P().next; S.mine.plan = JSON.parse(x[0]); P().next = Math.max(ids, P().next); S.save();     // a number is never used for two blocks
+    redraw(); toast(word + (x[1] ? ': ' + x[1].charAt(0).toLowerCase() + x[1].slice(1) : '')); }
   function undo() { swap(past, ahead, 'Undone'); } function redo() { swap(ahead, past, 'Redone'); }
   var gone;
   function toast(t, back) { var o = $('.toast'); if (o) o.remove(); clearTimeout(gone); document.body.insertAdjacentHTML('beforeend', '<div class="toast" role="status"><span>' + esc(t) + '</span>' + (back ? '<button data-pl="undo">Undo</button>' : '') + '</div>'); gone = setTimeout(function () { var x = $('.toast'); if (x) x.remove(); }, 7000); }
@@ -172,7 +173,7 @@ window.Plan = (function () {
   /** The physics block this session was for is done. Its week is the one the session began in. */
   function finished(g) {
     var d = new Date(g.t0), n = (d.getDay() + 6) % 7, m = d.getHours() * 60 + d.getMinutes(), w = Math.round((plus(new Date(d.getFullYear(), d.getMonth(), d.getDate()), -n) - monday(0)) / 604800000);
-    var b = blocks(w).filter(function (b) { return b.sj === 'phys' && b.d === n && m >= b.s - 30 && m < b.s + b.len; })[0]; if (b) { g.kept = series(b) + '@' + iso(monday(w)); S.mine.done = S.mine.done || {}; S.mine.done[g.kept] = 'done'; } S.save();
+    var b = blocks(w).filter(function (b) { return b.sj === 'phys' && b.d === n && m >= b.s - 30 && m < b.s + b.len; })[0]; S.mine.done = S.mine.done || {}; var k = b && series(b) + '@' + iso(monday(w)); if (b && !S.mine.done[k]) { g.kept = k; S.mine.done[k] = 'done'; } S.save();
   }
   function over(g) {
     if (!g.kept) { g.kept = 1; finished(g); }
