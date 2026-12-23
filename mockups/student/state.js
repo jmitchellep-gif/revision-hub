@@ -43,6 +43,8 @@ window.Stu = (function () {
     if (!use.length) return { state: 'none' };
     var x = sum(use); return { state: x.of >= J.star ? 'judged' : 'early', pct: x.pct, answers: x.of, t: use[0].t };
   }
+  /** Stretch questions right out of those answered, on one star or a whole topic, in words; nothing until one has been answered. A fact only: never a grade. */
+  function stretch(of) { var x = CosmosStars.stretch(results().filter(function (r) { return typeof of === 'number' ? by[r.star] && by[r.star].t === of : r.star === of; }), window.COSMOS_STRETCH); return x.of ? 'Stretch questions: ' + x.got + ' of ' + x.of + ' right' : ''; }
   function lastCheck(s) { return onStar(s).filter(function (r) { return r.kind === 'Star check' || r.kind === 'Lab check' || r.kind === CosmosStars.DIAGNOSTIC && CosmosStars.passedDiagnostic(r); }).pop(); }
   /** Stars whose newest result is a diagnostic test that fell short: unlit ones first, then in course order. start = the one to begin with. */
   function shorts(t) {
@@ -139,7 +141,7 @@ window.Stu = (function () {
   }
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
-    save: save, life: life, latest: latest, lastCheck: lastCheck, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target,
+    save: save, life: life, latest: latest, lastCheck: lastCheck, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target,
     tasks: tasks, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, load: load, LEARN: LEARN,
     setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };

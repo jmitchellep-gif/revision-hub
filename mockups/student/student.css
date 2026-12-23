@@ -261,3 +261,4 @@ ul.big div{display:flex;align-items:center;gap:18px;min-height:76px;padding:8px 
 @media(max-width:760px){.ordr{display:flex;flex-direction:column-reverse;gap:18px}.gone1{display:none}.pile,.ord{grid-auto-rows:auto;gap:8px}}
 .card .fin2.ord .ans .mk,.card .fin2 .mk{width:auto}.card .ord .slot1{padding-left:12px}.f2 .ord .slot1,.f3 .ord .slot1{padding-left:10px}
 @media(max-width:760px){.card .ord .slot1{min-height:46px;padding:4px 12px}.card .ord .slot1>i{width:30px;height:30px}.card .fin2.ord .ans{flex-wrap:wrap}.card .fin2.ord .ans .t{flex:1 1 calc(100% - 60px)}.card .fin2.ord .ans .mk{margin-left:46px}.card .fin2.ord .ans.right{flex-wrap:nowrap}.card .fin2.ord .ans.right .t{flex:1}.card .fin2.ord .ans.right .mk{margin-left:auto}}
+.hd h2 small{display:block;font:400 17px/24px var(--font-body);letter-spacing:0;color:var(--lt-soft)}
