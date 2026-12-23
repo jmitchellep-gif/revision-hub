@@ -40,8 +40,8 @@ window.Run = (function () {
   }
   function pool(s) {
     var d = LK_QUESTIONS[Stu.SLUGS[Stu.by[s].t]]; if (d !== items[Stu.by[s].t]) items[Stu.by[s].t] = d;
-    /* examples waiting for John's yes (use "sample") and kinds this page can't draw yet are left out */
-    return d.shown || (d.shown = d.items.filter(function (i) { return i.type !== 'order' && String(i.use) !== 'sample'; }));
+    /* examples waiting for John's yes (use "sample") are left out */
+    return d.shown || (d.shown = d.items.filter(function (i) { return String(i.use) !== 'sample'; }));
   }
   function find(q) { return pool(q.star).filter(function (i) { return i.id === q.id; })[0]; }
   function stars(o) { return isDiag(o) ? [Stu.starsOf(o.t)[0].id] : o.stars || [o.star]; }
@@ -98,6 +98,7 @@ window.Run = (function () {
     if (it.type === 'mcq') return true; if (it.type === 'multi') return r.length > 0;
     if (it.type === 'twotier') return part === 2 ? r[1] != null : r[0] != null;
     if (it.type === 'columns') return it.columns.every(function (c, k) { return r[k] != null; });
+    if (it.type === 'order') return it.statements.every(function (_, k) { return r[k] != null; });
     if (it.type === 'spot') return part === 2 ? r.fix != null : r.line != null;
     if (it.type === 'numeric') return !!String(r.value || '').trim(); if (it.type === 'nuclide') return !!(r.A && r.Z);
     return !!String(r).trim();
@@ -133,7 +134,7 @@ window.Run = (function () {
   function wrongAnswer(it) {
     var no = function (l) { return Math.max(0, l.findIndex(function (o) { return !o.ok; })); };
     return { mcq: function () { return no(it.options); }, multi: function () { return it.options.map(function (o, n) { return o.ok ? -1 : n; }).filter(function (n) { return n >= 0; }).slice(0, 2); }, twotier: function () { return [no(it.tier1.options), no(it.tier2.options)]; },
-      columns: function () { return it.columns.map(function (c) { return no(c.options); }); }, spot: function () { return { line: it.wrong ? 0 : 1, fix: no(it.fix.options) }; }, numeric: function () { return { value: '8.88', unit: 'm' }; }, nuclide: function () { return { A: '1', Z: '9' }; }, typed: function () { return 'xxxxxxxx'; } }[it.type]();
+      columns: function () { return it.columns.map(function (c) { return no(c.options); }); }, spot: function () { return { line: it.wrong ? 0 : 1, fix: no(it.fix.options) }; }, order: function () { return it.statements.map(function (_, n, l) { return l.length - 1 - n; }); }, numeric: function () { return { value: '8.88', unit: 'm' }; }, nuclide: function () { return { A: '1', Z: '9' }; }, typed: function () { return 'xxxxxxxx'; } }[it.type]();
   }
 
   /* ---- drawing one question ---- */
@@ -164,6 +165,17 @@ window.Run = (function () {
     var said = mine.replace(/&nbsp;|\s/g, '') && !res.skipped;
     return '<div class="answers">' + (res.ok ? row('right', mine, Art.icon('tick'), 'You were right') : (said ? row('wrong', mine, Art.icon('cross'), 'Not right') : '') + row('truth', right, '<span class="missed">Answer</span>', '')) + '</div>';
   }
+  /** Put in order: the statements on the left go into the numbered places on the right, by a click or by dragging. Once marked, one list in the right order. */
+  function ordering(i, it, r, res, v) {
+    r = r || [];
+    if (res) return '<ol class="ord fin2">' + res.order.map(function (n, k) {
+      var was = r.indexOf(n), ok = was === k, st = it.statements[n];
+      return '<li class="ans ' + (ok ? 'right' : 'truth') + '"><i>' + (k + 1) + '</i><span class="t">' + eq(st.t, v) + (st.why ? '<small>' + eq(st.why, v) + '</small>' : '') + '</span><span class="mk">' + (ok ? Art.icon('tick') + '<span class="sr">You were right</span>' : was < 0 ? '' : '<span class="put">You put it ' + ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'][was] + '</span>') + '</span></li>';
+    }).join('') + '</ol>';
+    var one = function (f, n, k) { return '<button class="ans mv1' + (f === 'take' ? ' on' : '') + '" data-f="' + f + '" data-i="' + n + '"' + (k == null ? '' : ' aria-label="' + (k + 1) + ': ' + esc(T.plain ? T.plain(it.statements[n].t) : it.statements[n].t.replace(/\[\[|\]\]/g, '').replace(/\|/g, ' ')) + '"') + '>' + (k == null ? '' : '<i>' + (k + 1) + '</i>') + '<span class="t">' + eq(it.statements[n].t, v) + '</span></button>'; };
+    return '<div class="ordr"><div class="pile">' + order(i + 'o', it.statements.length).map(function (n) { return r.indexOf(n) >= 0 ? '<div class="ans gone1" aria-hidden="true"><span class="t">' + eq(it.statements[n].t, v) + '</span></div>' : one('put', n); }).join('') + '</div><ol class="ord">' +
+      it.statements.map(function (_, k) { return '<li data-slot="' + k + '">' + (r[k] != null ? one('take', r[k], k) : '<div class="ans slot1"><i>' + (k + 1) + '</i></div>') + '</li>'; }).join('') + '</ol></div>';
+  }
   function beside(fig, stem) { return stem + (fig ? '<div class="beside">' + fig : ''); }
   function body(i) {
     var s = run.steps[i], it = find(s), v = M.variantOf(it, s.v), r = run.resp[i], res = run.done[i] && !run.done[i].suggest ? run.done[i] : null, p = run.part[i], h = '';
@@ -177,16 +189,17 @@ window.Run = (function () {
       else if (it.type === 'typed') h = '<div class="type"><input class="big wide" data-f="text" aria-label="Your answer" autocomplete="off" spellcheck="false" placeholder="' + esc(it.answer_hint || '') + '" value="' + esc(r || '') + '"' + (run.done[i] && run.done[i].suggest ? ' readonly' : '') + '></div>';
       else h = '<div class="type nucl"><span class="two"><input class="big" data-f="A" inputmode="numeric" aria-label="Top number" autocomplete="off" value="' + esc(r && r.A || '') + '"><input class="big" data-f="Z" inputmode="numeric" aria-label="Bottom number" autocomplete="off" value="' + esc(r && r.Z || '') + '"></span><b>' + esc(M.fill(it.symbol, v)) + '</b></div>';
     }
+    if (it.type === 'order') return stem + ordering(i, it, r, res, v);
     if (it.type === 'columns') return beside(fig, stem) + '<div class="cols n' + it.columns.length + '">' + it.columns.map(function (c, k) { return '<div><h3>' + eq(c.q, v) + '</h3>' + choices(i, c.options, 'c' + k, r && r[k], res, v) + '</div>'; }).join('') + '</div>' + (fig ? '</div>' : '');
     if (it.type === 'twotier') {
       var two = p === 2 || res;
       return beside(fig, stem) + '<div class="cols n2"><div><h3>' + eq(it.tier1.q, v) + '</h3>' + choices(i, it.tier1.options, 't1', r && r[0], res, v, false, two) + '</div><div' + (two ? '' : ' class="later" inert') + '><h3>' + eq(it.tier2.q, v) + '</h3>' + choices(i, it.tier2.options, 't2', r && r[1], res, v, false, !two) + '</div></div>' + (fig ? '</div>' : '');
     }
     if (it.type === 'spot') {
-      var lock = p === 2 || res;
-      return stem + '<div class="cols n2 spot"><div><h3>In which line was the error made?</h3><ol class="lines">' + it.lines.map(function (l, n) {
+      var lock = p === 2 || res, wrongIdea = it.kind === 'Spot the misconception';
+      return stem + '<div class="cols n2 spot"><div><h3>' + (wrongIdea ? 'In which line does the misconception first appear?' : 'In which line was the error made?') + '</h3><ol class="lines">' + it.lines.map(function (l, n) {
         var on = r && r.line === n, c = '', mk = '', say = '';
-        if (res) { if (n === it.wrong) { c = on ? 'right' : 'truth'; mk = on ? 'tick' : ''; say = 'The error was made here'; } else if (on) { c = 'wrong'; mk = 'cross'; } else c = 'faded'; } else if (on) c = 'on';
+        if (res) { if (n === it.wrong) { c = on ? 'right' : 'truth'; mk = on ? 'tick' : ''; say = wrongIdea ? 'The misconception is here' : 'The error was made here'; } else if (on) { c = 'wrong'; mk = 'cross'; } else c = 'faded'; } else if (on) c = 'on';
         var k = l.indexOf('= '), t = k < 0 ? '<span class="say">' + T.rich(l, v) + '</span>' : '<span class="lhs">' + T.rich(l.slice(0, k).trim(), v) + '</span><span class="weq">=</span><span class="rhs' + (M.fill(l.slice(k + 2), v).length > 24 ? '' : ' nw') + '">' + T.rich(l.slice(k + 2), v) + '</span>';
         return '<li><button class="ln ' + c + '" data-f="line" data-i="' + n + '" aria-pressed="' + !!on + '"' + (lock ? ' disabled' : '') + '><i>' + (n + 1) + '</i>' + t + '<span class="mk">' + (say ? '<em>' + say + '</em>' : '') + (mk ? Art.icon(mk) : '') + '</span></button></li>';
       }).join('') + '</ol></div><div>' + (lock ? '<h3>' + eq(it.fix.q, v) + '</h3>' + choices(i, it.fix.options, 'fix', r && r.fix, res, v) + (res ? '<div class="say on" role="status">' + reason(it, v, res, r) + '</div>' : '') : '') + '</div></div>';
@@ -276,7 +289,7 @@ window.Run = (function () {
   }
   function mark(skip) {
     var i = run.pos, s = run.steps[i], it = find(s), r = run.resp[i];
-    var res = skip ? Object.assign(M.markItem(it, s.v, it.type === 'multi' || it.type === 'twotier' || it.type === 'columns' ? [] : it.type === 'typed' ? '' : it.type === 'mcq' ? -1 : {}), { ok: false, skipped: true, why: [] }) : M.markItem(it, s.v, r);
+    var res = skip ? Object.assign(M.markItem(it, s.v, it.type === 'multi' || it.type === 'twotier' || it.type === 'columns' || it.type === 'order' ? [] : it.type === 'typed' ? '' : it.type === 'mcq' ? -1 : {}), { ok: false, skipped: true, why: [] }) : M.markItem(it, s.v, r);
     if (isDiag(run)) { if (res.suggest && !skip) { run.done[i] = res; paint(); } else settle(!!res.ok); return; }
     if (skip) { delete run.resp[i]; res.blank = res.unreadable = false; if (it.type === 'spot') res.lineOk = true; }
     run.done[i] = res; paint();
@@ -290,7 +303,7 @@ window.Run = (function () {
     var t = run.t; Diagnostic.save(run); run.over = true; keep(); run = null; location.replace('#diagnostic/' + t);
   }
   function onClick(e) {
-    if (!run || !e.target.closest('.card')) return;
+    if (!run || !e.target.closest('.card') || Date.now() - dropped < 60) return;
     var b = e.target.closest('[data-f],[data-act]'); if (!b || b.matches('input') || b.disabled) return;
     var i = run.pos, s = run.steps[i], f = b.dataset.f, n = +b.dataset.i, r = run.resp[i], a = b.dataset.act;
     if (f && run.done[i]) return;
@@ -301,7 +314,10 @@ window.Run = (function () {
       if (f === 't1' || f === 't2') { r = (r || [null, null]).slice(); r[f === 't1' ? 0 : 1] = n; }
       if (/^c\d$/.test(f)) { r = (r || it.columns.map(function () { return null; })).slice(); r[+f[1]] = n; }
       if (f === 'line') r = { line: n }; if (f === 'fix') r = { line: r.line, fix: n };
-      run.resp[i] = r; paint(true); return;
+      if (f === 'put') place(it, i, n, null); if (f === 'take') { r = r.slice(); r[r.indexOf(n)] = null; }
+      if (f !== 'put') run.resp[i] = r; paint(true);
+      if (f === 'put' || f === 'take') { var on = f === 'take' ? document.querySelector('.card [data-f=put][data-i="' + n + '"]') : document.querySelector('.card [data-f=put]') || document.querySelector('.act .gold'); if (on) on.focus({ preventScroll: true }); }
+      return;
     }
     if (isDiag(run) && a && e.isTrusted && Date.now() - moved < 500) return;     // a double-click never answers the next question too
     if (a === 'check') mark(); if (a === 'skip') mark(true);
@@ -312,6 +328,25 @@ window.Run = (function () {
     if (a === 'yes' || a === 'no') { run.done[i] = a === 'yes' ? { ok: true, spelled: run.done[i].suggest } : { ok: false }; paint(); document.querySelector('.act .gold').focus({ preventScroll: true }); }
     if (a === 'prev') { run.pos--; keep(); show(); }
     if (a === 'next') { if (ended()) finish(); else { run.pos++; keep(); show(); } }
+  }
+  /** Put statement n in place k, or in the first empty place. A statement already there changes places with it, or goes back. */
+  function place(it, i, n, k) {
+    var r = it.statements.map(function (_, x) { var c = (run.resp[i] || [])[x]; return c == null ? null : c; }), from = r.indexOf(n);
+    if (k == null) k = r.indexOf(null); if (k < 0) return;
+    if (from >= 0) r[from] = r[k]; r[k] = n; run.resp[i] = r;
+  }
+  var lift = null, dropped = 0;
+  function onDown(e) { var b = run && e.target.closest('.card .mv1'); if (b && !e.button && e.pointerType !== 'touch') lift = { el: b, x: e.clientX, y: e.clientY, n: +b.dataset.i }; }
+  function onMove(e) {
+    if (!lift) return; var dx = e.clientX - lift.x, dy = e.clientY - lift.y; if (!lift.on && Math.abs(dx) + Math.abs(dy) < 8) return;
+    lift.on = true; lift.el.classList.add('held1'); lift.el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; var at = under(e);
+    [].forEach.call(document.querySelectorAll('.card [data-slot]'), function (l) { l.classList.toggle('over1', l === at); });
+  }
+  function under(e) { return [].filter.call(document.querySelectorAll('.card [data-slot]'), function (l) { var q = l.getBoundingClientRect(); return e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top - 5 && e.clientY <= q.bottom + 5; })[0]; }
+  function onUp(e) {
+    var g = lift; lift = null; if (!g || !g.on || !run) return; dropped = Date.now(); var at = e.type === 'pointerup' && under(e), i = run.pos, it = find(run.steps[i]);
+    if (at) place(it, i, g.n, +at.dataset.slot); else if (e.type === 'pointerup' && g.el.dataset.f === 'take') run.resp[i] = run.resp[i].map(function (x) { return x === g.n ? null : x; });
+    paint();
   }
   function onInput(e) {
     if (!run || !e.target.matches('.card input[data-f]')) return;
@@ -349,6 +384,7 @@ window.Run = (function () {
     location.replace('#result'); show();
   }
   function show() { Pages.draw(); }
+  document.addEventListener('pointerdown', onDown); document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', onUp); document.addEventListener('pointercancel', onUp);
   document.addEventListener('click', onClick); document.addEventListener('input', onInput); document.addEventListener('keydown', onKey);
   addEventListener('resize', function () { if (run) fit(); });
   return { start: start, resume: resume, held: held, title: title, draw: draw, fit: fit, eq: eq, now: function () { return run; }, leave: function () { keep(); run = null; }, set: function (r) { run = r; }, make: make, ready: ready };

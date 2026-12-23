@@ -86,18 +86,18 @@ window.Pages = (function () {
     var s = S.by[id], L = S.life()[id], t = S.task(L.fading ? 'review' : 'check', id, L.fading ? (L.failed ? 'missed' : 'due') : L.stage === 2 ? 'raise' : ''), c = S.lastCheck(id), P = S.mine.open, lab = (COSMOS_LAB(s.t, id));
     var ex = S.onStar(id).filter(function (r) { return r.kind === 'Exam question'; }), g = 0, o = 0; ex.forEach(function (r) { g += r.got; o += r.of; });
     var weak = S.mine.weak.filter(function (w) { return w.star === id; })[0];
-    var open = P && P.star === id ? P.step : weak || (L.stage === 1 && L.pct < 50) || S.shorts(s.t).indexOf(id) >= 0 && S.lesson(id).kind === 'learn' ? 'learn' : L.stage === 3 && !L.fading ? 'exam' : 'check';
+    var open = P && P.star === id && P.step !== 'practise' ? P.step : weak || (L.stage === 1 && L.pct < 50) || S.shorts(s.t).indexOf(id) >= 0 && S.lesson(id).kind === 'learn' ? 'learn' : L.stage === 3 && !L.fading ? 'exam' : 'check';
     function step(k, name, inner) { var on = open === k; return '<section class="step' + (on ? ' on' : '') + '"><h2><button data-step="' + k + '" data-star="' + id + '" aria-expanded="' + on + '">' + I('go') + name + '</button></h2>' + (on ? k === 'check' ? '<div class="in">' + inner + '</div>' : '<div class="in art"><div>' + inner + '</div>' + Art.picture(id, s.t) + '</div>' : '') + '</section>'; }
     var facts = function (a) { return '<p class="why">' + a.filter(Boolean).map(esc).join('<br>') + '</p>'; };
     var learn = weak ? facts([S.point(weak.pt), S.improve(weak).why]) + gold(S.improve(weak)) + '<button class="quiet" data-run="' + put({ type: 'learn', star: id }) + '">All of ' + esc(S.name(id)) + '</button>' :
       '<ul class="plain">' + s.pts.map(function (p) { return '<li>' + esc(S.point(p)) + '</li>'; }).join('') + '</ul>' + gold({ btn: 'Start learning', run: { type: 'learn', star: id } });
-    var prac = facts(['5 questions · Spot the error']) + gold({ btn: 'Start practising', run: { type: 'practise', star: id } }) + (lab ? link(lab.url, esc(lab.name) + ' in the ' + S.TOPICS[s.t] + ' Lab' + I('go'), 'quiet') : '');
+    if (lab) learn += link(lab.url, esc(lab.name) + ' in the ' + S.TOPICS[s.t] + ' Lab' + I('go'), 'quiet');
     var due = L.stage === 3 && !L.fading ? 'Next review ' + S.date(L.due) : '';
     var chk = facts([c ? 'Your last check was ' + c.got + '/' + c.of + ' ' + S.when(c.t) : 'No checks yet', due, L.full ? 'Two checks done today, so another is practice' : '', S.questions(S.checkLength(id)), S.pass(id)]) + gold({ btn: 'Start the check', run: { type: 'check', star: id } });
     var exm = facts([o ? g + ' of ' + o + ' marks so far' : 'None tried yet']) + gold({ btn: 'Open the questions', href: S.examUrl(id) });
     return head(esc(S.name(id)), '<a href="#topic/' + s.t + '">' + Art.topic(s.t) + S.TOPICS[s.t] + '</a>', '<span class="tag">' + Art.stage(L) + S.W.stage(L) + '</span>') +
       '<main class="wrap" id="main"><section class="panel star"><div class="cf"><h2>Confidence</h2>' + rate(L.level, id) + '<button class="quiet res" data-act="results" data-star="' + id + '">Your results' + I('go') + '</button></div>' +
-      step('learn', 'Learn', learn) + step('practise', 'Practise', prac) + step('check', 'Check', '<div class="ck"><div>' + chk + '</div>' + path(L) + '</div>') + step('exam', 'Exam questions', exm) + '</section></main>';
+      step('learn', 'Learn', learn) + step('check', 'Check', '<div class="ck"><div>' + chk + '</div>' + path(L) + '</div>') + step('exam', 'Exam questions', exm) + '</section></main>';
   }
   function COSMOS_LAB(t, id) { var m = window.COSMOS_LAB_MAP && COSMOS_LAB_MAP[S.SLUGS[t]], l = m && m.stars && m.stars[id]; return l && l[0] ? { name: l[0].name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + l[0].sim + '&mode=explore&from=' + id } : null; }
   function rating(t) {

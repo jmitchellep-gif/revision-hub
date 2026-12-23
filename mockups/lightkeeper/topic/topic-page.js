@@ -129,20 +129,19 @@ function renderBuild(){
     return '<tr><td><a href="#' + s.id + '">' + esc(s.name) + '</a><span class="s">' + s.id + '</span>' + s.pts.map(function(p){ return '<span class="s pt"><b>' + p.id + '</b> ' + esc(p.k) + '</span>'; }).join('') + '</td>' +
       (hasLearn(s) ? '<td><a href="#' + s.id + '/learn"><span class="n">' + s.pts.length + '</span></a><span class="s">key idea cards</span>' + bs("ready", "Written") + '</td>' : '<td>' + ucLink("Learn: " + s.name) + '</td>') +
       (s.check.questions ? '<td><span class="n">' + s.check.questions + '</span><span class="s">questions, ' + s.check.versions + ' versions</span>' + bs("ready", "Written") + '</td>' : '<td>' + ucLink("Star check: " + s.name) + '</td>') +
-      (s.practice + s.spot ? '<td><span class="n">' + s.practice + '</span><span class="s">practice, plus ' + s.spot + ' in the Star check</span>' + bs("ready", "Written") + '</td>' : '<td>' + ucLink("Spot the error: " + s.name) + '</td>') +
       '<td><a href="#' + s.id + '/exam"><span class="n">' + VIEWS.parts(s.id).length + '</span></a><span class="s">ready to answer (no diagrams) of ' + s.exam.parts + ' released</span>' + (VIEWS.parts(s.id).length ? bs("ready", "Guided marking") : bs("part", "Needs diagrams")) + '</td>' +
       (hasLab(s) ? '<td>' + s.lab.map(function(l){ return '<span class="n" style="font-size:17px;display:block;margin-bottom:4px">' + esc(l.name) + '</span>'; }).join("") + '<span class="s">' + esc(PAGE.lab.name) + '</span>' + bs("ready", "Linked") + '</td>' : '<td>' + ucLink(PAGE.name + " lab") + '</td>') + '</tr>';
   }).join("");
   var tot = S.reduce(function(a, s){ a.q += s.check.questions; a.v += s.check.versions; a.sp += s.spot; a.p += s.exam.parts; a.m += s.exam.marks; return a; }, {q: 0, v: 0, sp: 0, p: 0, m: 0});
   rows += '<tr class="review"><td><a href="#review">Topic review</a><span class="s">Whole topic, timed</span></td><td></td>' +
-    '<td colspan="2"><span class="s">One quick question per spec point, no hints</span></td>' +
+    '<td><span class="s">One quick question per spec point, no hints</span></td>' +
     '<td><span class="s">About as many marks again from exam parts; 1 minute per mark</span></td><td>' + bs("ready", "Ready") + '</td></tr>';
   document.getElementById("main").innerHTML =
     '<div class="headrow"><div class="grow"><h1 class="title">' + esc(PAGE.name) + ', star by star</h1>' +
-    '<p class="intro">Each star has five parts: Learn, the lab, a Star check, Spot the error and real exam questions. Then a timed topic review covers the lot.</p></div>' +
+    '<p class="intro">Each star has four parts: Learn, the lab, a Star check and real exam questions. Then a timed topic review covers the lot.</p></div>' +
     '<a class="btn main" href="#review">Start the topic review</a></div>' +
     '<div class="legend">' + bs("ready", "Ready") + bs("part", "Content ready, screen or link to build") + bs("todo", "To write or build") + '</div>' +
-    '<table class="map"><thead><tr><th style="width:34%">Star and spec points</th><th>Learn</th><th>Star check</th><th>Spot the error</th><th>Exam questions</th><th>Lab</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    '<table class="map"><thead><tr><th style="width:34%">Star and spec points</th><th>Learn</th><th>Star check</th><th>Exam questions</th><th>Lab</th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
 
 var LEVELS = ["Not learnt yet", "Seen it but can't do it yet", "Can do it with notes or help", "Can do it from memory", "Exam-ready"];
@@ -150,10 +149,10 @@ function nextStep(s){
   var n = nextStep0(s);
   if (!hasLab(s)){   // no lab for this topic yet: point at what exists instead
     if (n.btn === "Fix it in the lab"){ n.btn = "Read the key idea card"; n.note = "Then a Star check."; }
-    n.or = n.or.map(function(o){ return o === "Open the lab" ? "Spot the error" : o; }).filter(function(o, i, a){ return a.indexOf(o) === i && o !== n.btn; });
+    n.or = n.or.filter(function(o){ return o !== "Open the lab" && o !== n.btn; });
   }
   if (!VIEWS.parts(s.id).length){
-    if (n.btn === "Try an exam question"){ n.btn = "Spot the error"; n.note = ""; }
+    if (n.btn === "Try an exam question"){ n.btn = "Start the check"; n.note = checkLen(DEMO[s.id]); }
     n.why = n.why.replace(" Push it further with a real exam question.", "");
     n.or = n.or.filter(function(o){ return o !== "Try an exam question" && o !== n.btn; });
   }
@@ -162,10 +161,10 @@ function nextStep(s){
 function checkLen(d){ return d.state === "fading" ? "5 questions" : "10 questions"; }   // as the Star check page sets it: a review of a fading star is 5, every other check 10
 function nextStep0(s){
   var d = DEMO[s.id], xn = VIEWS.parts(s.id).length;
-  if (d.state === "rescue") return {why: "Last Star check: 5 of 10. Most slips were on " + d.miss + ".", btn: "Fix it in the lab", note: hasLab(s) ? "Opens " + s.lab[0].name + " in Learn mode, then a Star check." : "", or: ["Read the key idea card", "Spot the error"]};
+  if (d.state === "rescue") return {why: "Last Star check: 5 of 10. Most slips were on " + d.miss + ".", btn: "Fix it in the lab", note: hasLab(s) ? "Opens " + s.lab[0].name + " in Learn mode, then a Star check." : "", or: ["Read the key idea card", "Start the check"]};
   if (d.state === "fading") return {why: STORY ? "This star is fading. A short Star check keeps it bright." : "Needs review. A short Star check keeps it strong.", btn: "Start the check", note: checkLen(d), or: ["Learn first", "Try an exam question"]};
   if (d.state === "lit" && !d.due) return {why: (STORY ? "Lit." : STAGE[2] + ".") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : STAGE[3].toLowerCase()) + ".", btn: "Start the check", note: checkLen(d), or: ["Try an exam question", "Learn first"]};
-  if (d.state === "lit") return {why: (d.due ? "Next review " + d.due + "." : (STORY ? "Lit." : STAGE[2] + ".") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : STAGE[3].toLowerCase()) + ".") + " Push it further with a real exam question.", btn: "Try an exam question", note: xn + " to choose from", or: ["Spot the error", "Open the lab"]};
+  if (d.state === "lit") return {why: (d.due ? "Next review " + d.due + "." : (STORY ? "Lit." : STAGE[2] + ".") + " A Star check at " + CosmosStars.RULES.strong + "% makes it " + (STORY ? "a main-sequence star" : STAGE[3].toLowerCase()) + ".") + " Push it further with a real exam question.", btn: "Try an exam question", note: xn + " to choose from", or: ["Start the check", "Open the lab"]};
   if (d.state === "tried") return {why: "Started. A Star check at " + CosmosStars.lightMark(targetOf()) + "% " + (STORY ? "lights it." : "moves it to " + STAGE[2] + "."), btn: "Start the check", note: checkLen(d), or: ["Learn first", "Open the lab"]};
   return {why: (STORY ? "Not lit yet." : "Not started.") + " A first Star check shows where you are.", btn: "Start the check", note: checkLen(d), or: ["Learn first", "Open the lab"]};
 }
@@ -179,7 +178,7 @@ function act(s, what){
     "Fix it in the lab": labUrl(s.lab[0], "learn", id), "Open the lab": labUrl(s.lab[0], "explore", id),
     "Start the check": checkUrl(id, "check"),
     "Learn first": "#" + id + "/learn", "Read the key idea card": "#" + id + "/learn",
-    "Spot the error": "#" + id + "/spot", "Try an exam question": "#" + id + "/exam"
+    "Try an exam question": "#" + id + "/exam"
   }[what] || "#" + id;
 }
 /* ---------- forgetting curve (John, 22 Dec) ----------
@@ -278,8 +277,6 @@ function renderStar(id){
       '<section class="box"><h2>' + ic("check") + 'Star check</h2>' +
         '<p>' + checkLen(d) + '.' + (d.stage < 2 ? ' ' + (STORY ? 'Lights' : STAGE[2]) + ' at ' + LIGHT + '%.' : '') + '</p>' +
         '<div class="acts">' + (n.btn === "Start the check" ? '' : s.check.questions ? '<a class="btn" href="' + checkUrl(s.id, "check") + '">Start the check</a>' : ucBtn("Start the check", "Star check: " + s.name)) + '</div></section>' +
-      '<section class="box wide"><h2>' + ic("spot") + 'Spot the error</h2><p>' + s.practice + ' worked answers, each with one mistake to find and fix.</p>' +
-        '<div class="acts">' + (s.practice ? '<a class="btn" href="' + checkUrl(s.id, "spot") + '">Spot the error</a>' : ucBtn("Spot the error", "Spot the error: " + s.name)) + '</div></section>' +
       '<section class="box wide"><h2>' + ic("paper") + 'Exam questions</h2>' +
         (xp.length ? '<p>' + xp.length + ' questions from past papers, ' + xm + ' marks.</p>' : '') +
         '<ul class="ex">' + ex + '</ul>' +
