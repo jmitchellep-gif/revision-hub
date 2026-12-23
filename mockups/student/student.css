@@ -248,7 +248,7 @@ ul.big div{display:flex;align-items:center;gap:18px;min-height:76px;padding:8px 
 /* the diagnostic test: its start and its ending */
 .facts{font-size:19px;line-height:28px;display:grid;gap:10px;max-width:520px}.facts li{padding-left:22px;position:relative}.facts li:before{content:"";position:absolute;left:2px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--lt-main)}
 .ft .say .quiet{margin-left:-14px}.ft:has([data-act=later]){align-items:center}
-.diag .ors{margin-top:16px}.diag .dn{border-top:0}.diag .solo{grid-template-columns:minmax(0,560px) 1fr}.diag .solo .mn{padding-right:0}.diag .solo .pic{margin:20px auto;align-self:center}.diag .tag{padding-left:18px}.pfoot{gap:12px}
+.diag .ors{margin-top:16px}.diag .dn{border-top:0}.diag .solo{grid-template-columns:minmax(0,560px) 1fr}.diag .solo .mn{padding-right:0}.diag .solo .pic{margin:20px auto;align-self:center}.tag:not(:has(svg)){padding-left:18px}.pfoot{gap:12px}
 @media(min-width:761px){.ft:has([data-act=later]){min-height:88px!important;padding:12px 32px}.ft:has([data-act=later]) .gold{min-height:56px}}
 @media(min-width:1001px){.diag .dn:has(.two){grid-template-columns:36fr 64fr}.pts.two{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.pts.two li:nth-child(2){border-top:0}.pts.two li>*{height:100%}}
 @media(max-width:360px){.ft:has([data-act=later]) .act .quiet{white-space:nowrap;padding:8px 0}.ft:has([data-act=later]) .act .gold{min-width:0;padding:8px 14px;font-size:18px}}
