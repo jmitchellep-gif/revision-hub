@@ -516,23 +516,39 @@ function pickify(root, p, ans, lock, ta, c){
     // the picture to mark must be in view: if the set-up column hides it, it goes with the question asked
     var qs = f.closest(".qside"), aq = root.querySelector(".aside .qtext");
     if (!lock && qs && aq && f.getBoundingClientRect().bottom > qs.getBoundingClientRect().bottom + 1){ aq.insertBefore(f, aq.querySelector(".morecue")); }
+    else if (qs && window.innerWidth >= 1000 && im.getBoundingClientRect().width < parseFloat(im.style.width) * 0.9 && f.closest(".qsplit")) f.closest(".qsplit").classList.add("figwide");
     var r = contentRect(im), fr = f.getBoundingClientRect(), X = function(x){ return r.left - fr.left + x * r.width / 100; }, Y = function(y){ return r.top - fr.top + y * r.height / 100; };
     if (c.pick === "grid") c.rows.forEach(function(rn, i){ c.cols.forEach(function(cn, j){ var name = rn + ": " + cn, b = f.querySelector('[data-pk="' + i + "-" + j + '"]');
       if (!b){ b = document.createElement("span"); b.dataset.pk = i + "-" + j; f.appendChild(b); }
       b.style.left = X(c.x[j]) + "px"; b.style.top = Y(c.y[i]) + "px"; b.style.width = (X(c.x[j + 1]) - X(c.x[j])) + "px"; b.style.height = (Y(c.y[i + 1]) - Y(c.y[i])) + "px";
       b.className = "pkbox"; bind(b, name, rn); }); });
     else { var m = f.querySelector(".pkmark"), at = /^@([\d.]+),([\d.]+)$/.exec(L[0] || "");
-      im.classList.toggle("pkplace", !lock); im.onclick = lock ? null : function(e){ var rr = contentRect(im);
-        L = ["@" + (100 * (e.clientX - rr.left) / rr.width).toFixed(1) + "," + (100 * (e.clientY - rr.top) / rr.height).toFixed(1)]; save(); };
-      if (at){ if (!m){ m = document.createElement("span"); f.appendChild(m); } m.className = "pkmark pk-" + mark; m.style.left = X(+at[1]) + "px"; m.style.top = Y(+at[2]) + "px"; }
+      im.classList.toggle("pkplace", !lock); im.onclick = lock ? null : function(e){ var rr = contentRect(im), px = 100 * (e.clientX - rr.left) / rr.width, py = 100 * (e.clientY - rr.top) / rr.height;
+        if (px < 0 || py < 0 || px > 100 || py > 100) return;   // the white margin round the picture is not part of it
+        L = ["@" + px.toFixed(1) + "," + py.toFixed(1)]; save(); };
+      // from the keyboard: Enter puts the mark in the middle, the arrow keys move it, Delete takes it away
+      if (lock){ im.removeAttribute("tabindex"); im.onkeydown = null; }
+      else { im.tabIndex = 0; im.setAttribute("role", "application"); im.setAttribute("aria-label", "Place your " + (mark === "cross" ? "cross" : "circle") + " on the " + (c.what || "picture"));
+        im.onkeydown = function(e){ var a0 = /^@([\d.]+),([\d.]+)$/.exec(L[0] || ""), x = a0 ? +a0[1] : 50, y = a0 ? +a0[2] : 50, d = e.shiftKey ? 0.5 : 2;
+          var k = {ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d]}[e.key];
+          if (k){ x = Math.max(0, Math.min(100, x + k[0])); y = Math.max(0, Math.min(100, y + k[1])); }
+          else if (e.key === "Delete" || e.key === "Backspace"){ e.preventDefault(); L = []; save(); im.focus(); return; }
+          else if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault(); L = ["@" + x.toFixed(1) + "," + y.toFixed(1)]; save(); im.focus(); }; }
+      if (at){ if (!m){ m = document.createElement("span"); f.appendChild(m); } m.className = "pkmark pk-" + mark; m.style.left = X(+at[1]) + "px"; m.style.top = Y(+at[2]) + "px";
+        var sz = c.size ? [Math.max(30, c.size[0] * r.width / 100), Math.max(30, c.size[1] * r.height / 100)] : [30, 30];
+        m.style.width = sz[0] + "px"; m.style.height = sz[1] + "px"; m.style.margin = (-sz[1] / 2) + "px 0 0 " + (-sz[0] / 2) + "px"; }
       else if (m) m.remove(); } }
-  else pickTargets(root, c).forEach(function(t){ bind(t.el, t.name); });
+  else { var tq = root.querySelector(".qside .qtab"), side = tq && tq.closest(".qside"), aq2 = root.querySelector(".aside .qtext");
+    if (!lock && c.pick !== "words" && tq && aq2 && tq.getBoundingClientRect().bottom > side.getBoundingClientRect().bottom - 40){ var wrap = tq.closest(".tabwrap") || tq; aq2.insertBefore(wrap, aq2.querySelector(".morecue")); }
+    pickTargets(root, c).forEach(function(t){ bind(t.el, t.name); }); }
   // once committed, the answer says what was chosen, to set against the scheme
   var al = lock && root.querySelector(".ans.locked");
   if (al && !al.dataset.slots){ al.dataset.slots = 1; var verb = mark === "tick" ? "Ticked" : mark === "cross" ? "Your cross" : "Circled";
     al.innerHTML = !L.length ? '<span class="none">Nothing ' + (mark === "tick" ? "ticked" : "marked") + '.</span>'
       : c.pick === "place" ? "Your " + (mark === "cross" ? "cross" : "circle") + " is on the " + esc(c.what || "picture") + " above."
-      : '<ol class="slotans">' + L.map(function(x){ return '<li><span class="mut">' + verb + '</span> ' + esc(x) + '</li>'; }).join("") + '</ol>'; } }
+      : '<ol class="slotans">' + (c.pick === "grid" ? c.rows.map(function(rn){ return L.filter(function(x){ return x.indexOf(rn + ": ") === 0; })[0]; }).filter(Boolean)
+          : pickTargets(root, c).map(function(t){ return t.name; }).filter(function(n){ return L.indexOf(n) >= 0; })).map(function(x){ return '<li><span class="mut">' + verb + '</span> ' + esc(x) + '</li>'; }).join("") + '</ol>'; } }
 function slotAll(){
   if (RV && (RV.started || RV.submitted) && document.querySelector("[data-b]")) document.querySelectorAll(".ritem[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b]; if (b) slotify(el, b.part, b.ans, RV.submitted, el.querySelector("[data-bans]")); });
 }
@@ -604,7 +620,10 @@ function arrange(toMark, ready){
     if (ta && ta.dataset.rows0) while (+ta.rows < +ta.dataset.rows0 && aq.scrollHeight <= aq.clientHeight){ ta.rows = +ta.rows + 1; if (aq.scrollHeight > aq.clientHeight + 2){ ta.rows = +ta.rows - 1; break; } }
     var q = $(".qside [data-check=question]"), mine = $(".qside .mine");
     if (toMark && qs && q){ var top0 = qs.getBoundingClientRect().top - qs.scrollTop, t = q.getBoundingClientRect().top - top0 - 24;
-      if (mine) t = Math.max(t, mine.getBoundingClientRect().bottom - top0 + 24 - qs.clientHeight); qs.scrollTop = Math.max(0, t); }
+      if (mine) t = Math.max(t, mine.getBoundingClientRect().bottom - top0 + 24 - qs.clientHeight);
+      // a picture marked on (a circle or cross placed) stays in view from its top
+      var sf = qs.querySelector(".slotfig"); if (sf && sf.querySelector(".pkmark")) t = Math.min(t, sf.getBoundingClientRect().top - top0 - 12);
+      qs.scrollTop = Math.max(0, t); }
   }
   if (window.SLOT_ONE) window.SLOT_ONE();   // typing boxes follow their picture if it moved or resized
   moreCue();
