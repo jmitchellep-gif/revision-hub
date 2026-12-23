@@ -32,6 +32,7 @@ On Home, keep it as **one stop**: "Exam questions and review, 15 min, about 7 ma
 
 - **Once for each question part that lost marks,** not for each mark. Many parts are worth 3 or 4 marks, and nobody will answer four times.
 - **Where:** after Done, beside "Fix it" and the examiners' comments, once the student has seen what they missed. Three buttons: Knowledge, Application, Exam technique. Leaving them alone is the skip, so it needs no "Not sure" button.
+- **On a full paper and in the topic review** there is no "Fix it" today: each part ends at Done. There the buttons sit with the marks, once marking is finished.
 - This replaces our earlier plan of one reason for each missed point.
 - **Slips need a home.** Misreading the question, a missed unit and a rounding error are among the commonest losses, and don't obviously fit. I suggest they all count as Exam technique.
 
