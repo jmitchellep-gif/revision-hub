@@ -137,6 +137,8 @@ function IMG(im){ctx.save();ctx.translate(W/2,H/2);ctx.rotate(cam.r);ctx.drawIma
 const HEADF=(getComputedStyle(document.documentElement).getPropertyValue("--font-head")||"sans-serif").trim();let PLACED=[];
 const overlaps=(a,b)=>a[0]<b[0]+b[2]+4&&b[0]<a[0]+a[2]+4&&a[1]<b[1]+b[3]+3&&b[1]<a[1]+a[3]+3;
 const xStar=n=>HOV===n?`  ·  ${STN[n.st]}${n.fd?(GAME?" · fading":" · needs review"):""}`:"";
+/* phones: a name too long for the list is shortened with an ellipsis (its full name shows on hover or tap) */
+function fitName(t,max){ctx.font=`700 14px ${HEADF}`;if(ctx.measureText(t).width<=max)return t;while(t.length>3&&ctx.measureText(t+"…").width>max)t=t.slice(0,-1);return t.trimEnd()+"…"}
 function pill(x,y,txt,c,size,align,opt){ctx.font=`700 ${size}px ${HEADF}`;const w=ctx.measureText(txt).width+20,h=size+12;let bx=align==="left"?x:align==="right"?x-w:x-w/2,by=y-h/2;
  if(opt==="star"){const r=[bx,by,w,h];if(bx<4||by<4||bx+w>W-70||by+h>H-4||PLACED.some(q=>overlaps(q,r)))return null}
  else{bx=Math.max(6,Math.min(W-w-40-(y<200?30:0),bx));by=Math.max(6,Math.min(H-h-6,by));const up=by>H/2?-1:1;for(let t=0;t<8&&PLACED.some(q=>overlaps(q,[bx,by,w,h]));t++)by+=up*(h+2)}
@@ -218,7 +220,7 @@ function draw(now){
  const F=focusArm(z);
  if(FOC>=0&&F===FOC&&FOCA>.3){const ns=NODES.filter(n=>n.vis&&n.s.t-1===F).sort((p,q)=>p.j-q.j);if(ns.length){
   /* a list beside the upright arm, in the arm's own order; each name is tied to its star by a fine line */
-  const gx=W<=600?Math.round(W*.4):Math.min(W-300,Math.max(...ns.map(n=>n.sx))+70),gap=44,top=104,bot=H-40,ys=[];ns.forEach((n,j)=>ys.push(Math.max(n.sy,j?ys[j-1]+gap:top)));
+  const KH=W<=600?((document.getElementById("mkey")||{}).offsetHeight||0):0,gx=W<=600?Math.round(W*.4):Math.min(W-300,Math.max(...ns.map(n=>n.sx))+70),gap=44,top=104,bot=H-40-(KH?KH+16:0),ys=[];ns.forEach((n,j)=>ys.push(Math.max(n.sy,j?ys[j-1]+gap:top)));
   /* long arms (16 stars on Forces for 4PH1): pull the list back up above the bottom edge, and close the gaps evenly if it still doesn't fit */
   if(ys[ys.length-1]>bot){ys[ys.length-1]=bot;for(let j=ys.length-2;j>=0;j--)ys[j]=Math.min(ys[j],ys[j+1]-gap);if(ys[0]<top){const g=(bot-top)/Math.max(1,ys.length-1);ys.forEach((y,j)=>ys[j]=top+g*j)}}
   ctx.globalAlpha=Math.min(1,(FOCA-.3)/.5);
@@ -227,7 +229,7 @@ function draw(now){
   ns.forEach((n,j)=>{ctx.strokeStyle="rgba(232,236,255,.32)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(n.sx+10*k,n.sy);ctx.lineTo(gx-30,ys[j]);ctx.lineTo(gx-6,ys[j]);ctx.stroke();
    const stg=STN[n.st]+(n.fd?(GAME?" · fading":" · needs review"):"");ctx.font=`italic 500 14px ${HEADF}`;ctx.fillStyle="rgba(200,208,235,.85)";ctx.textBaseline="middle";
    /* its stage, smaller and in italics, under the name (John chose this, 21 Dec) */
-   n.lab=pill(gx,ys[j]-8,n.s.n,"#e8ecff",W<=600?14:15,"left");ctx.font=`italic 500 14px ${HEADF}`;ctx.fillStyle="rgba(200,208,235,.85)";ctx.textAlign="left";ctx.fillText(stg,gx+10,ys[j]+14);n.lab=[n.lab[0],n.lab[1],n.lab[2],n.lab[3]+18]});ctx.globalAlpha=1}}
+   n.lab=pill(gx,ys[j]-8,W<=600?fitName(n.s.n,W-gx-34):n.s.n,"#e8ecff",W<=600?14:15,"left");ctx.font=`italic 500 14px ${HEADF}`;ctx.fillStyle="rgba(200,208,235,.85)";ctx.textAlign="left";ctx.fillText(stg,gx+10,ys[j]+14);n.lab=[n.lab[0],n.lab[1],n.lab[2],n.lab[3]+18]});ctx.globalAlpha=1}}
  else if(F>=0){const cx=W/2,cy=H/2;NODES.filter(n=>n.vis&&n.s.t-1===F&&n.sx>-50&&n.sx<W+50&&n.sy>-50&&n.sy<H+50).sort((a,b)=>Math.hypot(a.sx-cx,a.sy-cy)-Math.hypot(b.sx-cx,b.sy-cy)).forEach(n=>{
   const nx=-Math.sin(n.a),ny=Math.cos(n.a);for(const sd of[n.j%2?1:-1,n.j%2?-1:1]){const r=pill(n.sx+nx*18*sd,n.sy+ny*18*sd,n.s.n+xStar(n),"#e8ecff",14,nx*sd>0?"left":"right","star");if(r){n.lab=r;break}}})}
  for(let q=FX.length-1;q>=0;q--){const f=FX[q],u=Math.max(0,(now-f.t0)/1200);if(u>1){FX.splice(q,1);continue}const [x,y]=SC(f.x,f.y);ctx.strokeStyle="#fff";ctx.globalAlpha=(1-u)*.8;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,6+u*60*Math.min(1.5,z),0,7);ctx.stroke();ctx.globalAlpha=1}}
@@ -382,7 +384,7 @@ addEventListener("hashchange",focusHash);setTimeout(focusHash,50);
  cv.addEventListener("keydown",e=>{const N=TOP.length;
   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();const d=e.key==="ArrowRight"?1:-1;KT=KT<0?(FOC>=0?(FOC+d+N)%N:(d>0?0:N-1)):(KT+d+N)%N;KS=-1;focusOn(KT);clr();live.textContent=TOP[KT].n;return}
   if((e.key==="ArrowDown"||e.key==="ArrowUp")&&KT>=0){e.preventDefault();const ns=arm(KT);if(!ns.length)return;KS=(KS+(e.key==="ArrowDown"?1:-1)+ns.length)%ns.length;const n=ns[KS];
-   setTimeout(()=>{if(n.lab){HOV=n;dirty=1;tip.style.display="none"}else{tip.innerHTML=`${n.s.n}<small>${stn(n)}</small>`;tip.style.display="block";tip.style.left=Math.min(W-tip.offsetWidth-8,n.sx+14)+"px";tip.style.top=Math.max(8,n.sy-46)+"px"}},RM?0:450);live.textContent=n.s.n+", "+stn(n);return}
+   setTimeout(()=>{tip.innerHTML=`${n.s.n}<small>${stn(n)}</small>`;tip.style.display="block";tip.style.left=Math.max(8,Math.min(W-tip.offsetWidth-8,n.sx-tip.offsetWidth-14))+"px";tip.style.top=Math.max(8,n.sy-20)+"px"},RM?0:450);live.textContent=n.s.n+", "+stn(n);return}
   if(e.key==="Enter"&&KT>=0){e.preventDefault();const ns=arm(KT);if(KS>=0&&ns[KS])nav("#star-"+ns[KS].s.id);else nav("#realm-"+(KT+1));return}
   if(e.key==="Escape"){KT=-1;KS=-1;clr()}});
  cv.addEventListener("blur",clr)}
