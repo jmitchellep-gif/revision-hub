@@ -1,6 +1,10 @@
 /* ChatGPT's pictures of 24 Dec (numbers 51a and 73 to 79c), on the preview only until John says yes.
    The page still draws every ray, number, cable and label. A mystery source never shows what it gives out. */
 "use strict";
+/* change a simulation's Learn steps. Easier is made from the Standard steps by their number, so it must be given them unchanged */
+const learnChange = (sim, std, easy) => { const s0 = sim.learnSteps, e0 = sim.learnStepsEasy; let raw = false;
+  sim.learnSteps = function(){ const S = s0.call(this); return raw ? S : std(S); };
+  sim.learnStepsEasy = function(){ raw = true; let S; try{ S = e0.call(this); } finally { raw = false; } return easy(S); }; };
 {
 for(const k of ['n73', 'n74', 'n75', 'n77', 'n78', 'n79a', 'n79b', 'n79c']){ BEYIMG[k] = 'radioactivity/v41/img/' + k.slice(1) + '.webp'; JLAB.push(k); }
 BEYIMG.j51a = 'radioactivity/v41/img/51a.webp';
@@ -39,7 +43,8 @@ const step = () => ({pred:{q:'Why is the count rate so much higher on a <b>plane
     w:{1:'Being further from the rocks would make it lower.', 2:'Engines burn fuel. That is chemical, not nuclear.'}},
   teach:'<b>Cosmic rays</b> come from space, and the air absorbs most of them. Rocks give out radiation too, and some give out <b>radon gas</b>.' + places(), hint:'What does the plane have less of above it?',
   ok:'High up there is <b>less air</b> above, so more <b>cosmic rays</b> arrive. At sea the count rate is low, because deep water absorbs the radiation from the rocks below.'});
-for(const fn of ['learnSteps', 'learnStepsEasy']){ const was = pen[fn]; pen[fn] = function(){ const S = was.call(this), i = S.findIndex(x => /Radon gas/.test(String(x.ok)) || (x.pred && /most background/.test(x.pred.q))); if(i < 0) throw new Error('No radon step'); S.splice(i + 1, 0, step()); return S; }; }
+{ const put = S => { const i = S.findIndex(x => /Radon gas/.test(String(x.ok)) || (x.pred && /most background/.test(x.pred.q))); if(i < 0) throw new Error('No radon step'); S.splice(i + 1, 0, step()); return S; };
+  learnChange(pen, put, put); }
 I.fission = '<g transform="scale(.8333)"><path d="M9 3.8 A8.1 8.1 0 0 0 8 19.4 L10.5 15 L7.8 12.2 L10 8.9 Z"/><path d="M15 4.6 A8.1 8.1 0 0 1 14 20.3 L13 16.3 L16.2 12.1 L13.2 8.2 Z"/></g>';
 SIMS.find(s => s.id === 'fission').icon = 'fission';
 const css = document.createElement('style'); css.textContent = '.v41p{display:block;height:60px;margin:2px auto 8px}.v41p.beta{height:120px;margin:-46px auto -42px}.v41b{display:grid;gap:6px;margin-top:8px}.v41b figure{margin:0;display:flex;align-items:center;gap:10px}.v41b img{width:104px;flex:none}.v41b figcaption{line-height:1.3}.v41b b{display:block;white-space:nowrap}'; document.head.append(css);
