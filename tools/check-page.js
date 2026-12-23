@@ -251,8 +251,9 @@ async function checkPage(url, opts = {}) {
   const b = await chromium.launch(), found = [], notes = [];
   for (const [w, h] of sizes) {
     const p = await b.newPage({ viewport: { width: w, height: h } });
-    p.on('console', m => { if (m.type() === 'error') found.push(w + ' console: ' + m.text()); });
+    p.on('console', m => { if (m.type() === 'error') found.push(w + ' console: ' + m.text() + (m.location() && m.location().url ? ' (' + m.location().url.replace(/^https?:\/\/[^/]+/, '') + ')' : '')); });
     p.on('pageerror', e => found.push(w + ' console: ' + e.message));
+    p.on('response', r => { if (r.status() >= 400) found.push(w + ' missing file: ' + r.url().replace(/^https?:\/\/[^/]+/, '') + ' (' + r.status() + ')'); });
     const shot = async name => {
       await p.waitForTimeout(150);
       (await p.evaluate(noScroll)).forEach(x => found.push(w + ' ' + name + ': ' + x));
