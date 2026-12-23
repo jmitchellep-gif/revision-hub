@@ -18,11 +18,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 items = []
 
 
-def o(t, ok=False, why="", sup=None):
-    """One option. why = feedback shown when this wrong option is picked. sup (two-part reasons only) = which part-1 answer it supports."""
+CAUSES = ("knowledge", "application", "technique")
+def o(t, ok=False, why="", sup=None, cause=None):
+    """One option. why = feedback shown when this wrong option is picked. sup (two-part reasons only) = which part-1 answer it supports.
+    cause (wrong options only, John 24 Dec): why picking it loses the mark, so the website can say so instead of asking the student:
+    "knowledge" (didn't know the idea), "application" (knew it but couldn't use it here) or "technique" (exam technique: units,
+    rounding, misreading). Leave it out when it could come from two causes."""
     d = {"t": t, "ok": ok, "why": why}
     if sup is not None:
         d["sup"] = sup
+    if cause is not None:
+        assert cause in CAUSES and not ok, (t, cause)
+        d["cause"] = cause
     return d
 
 

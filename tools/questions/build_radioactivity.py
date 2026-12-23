@@ -28,10 +28,13 @@ def split(item_id, band, notes=("easier numbers", "medium numbers", "harder numb
         new.append(dict(it, id=item_id + suffix, level=levels[k], band=notes[k], variants=vs))
     items[i:i] = new
 
-def o(t, ok=False, why="", sup=None):
+def o(t, ok=False, why="", sup=None, cause=None):
     d = {"t": t, "ok": ok, "why": why}
     if sup is not None:
         d["sup"] = sup   # two-part items: which part-1 answer this reason points to (checked for balance)
+    if cause is not None:   # why a wrong option loses the mark: knowledge, application or technique (see qlib.o)
+        assert cause in ("knowledge", "application", "technique") and not ok, (t, cause)
+        d["cause"] = cause
     return d
 
 items = []
