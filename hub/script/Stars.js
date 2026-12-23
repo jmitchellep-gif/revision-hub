@@ -20,7 +20,7 @@ var CosmosStars = (function () {
                                          // Being late changes nothing (John): coming back after a month is still only the second time they've learnt it
     examLead: 21,                        // a star that would next fade after the exam fades this many days before it instead
     diagnostic: { each: 5 },             // a topic's diagnostic test: questions on each star. Same marks as a check, but it never sets a fading star back,
-                                         // and below the igniting mark (or with fewer answers) all it can do is turn a nebula into a protostar
+                                         // and below the igniting mark (or with fewer answers) all it can do to the star is turn a nebula into a protostar
     mix: {                               // how many of 10 questions are recall, apply and stretch (levels 1, 2 and 3), and the target grade each mix starts from
       easier: { from: 1, of10: [5, 4, 1] }, middle: { from: 5, of10: [3, 5, 2] }, harder: { from: 8, of10: [1, 5, 4] }
     },
@@ -39,6 +39,8 @@ var CosmosStars = (function () {
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function mark(m, target) { return clamp(m.at6 + m.perGrade * ((target || 6) - 6), m.min, m.max); }
+  /** The stage in words. With the story off, a star that has been tried with nothing right is Started, not Not started. */
+  function word(x, story) { return story ? STAGES[x.stage] : PLAIN[x.stage || (x.tries ? 1 : 0)]; }
   function lightMark() { return RULES.light; }     // Igniting star
   function goodMark(target) { return mark(RULES.good, target); }
   function reaches(got, of, pct) { return 100 * got >= pct * of; }
@@ -195,6 +197,6 @@ var CosmosStars = (function () {
     return steps;
   }
 
-  return { DAY: DAY, DIAGNOSTIC: DIAGNOSTIC, passedDiagnostic: passedDiagnostic, STAGES: STAGES, PLAIN: PLAIN, lightMark: lightMark, reaches: reaches, mix: mix, mixOf: mixOf, stretch: stretch, RULES: RULES, dayOf: dayOf, star: star, rating: rating, flag: flag, all: all, nextSteps: nextSteps };
+  return { DAY: DAY, DIAGNOSTIC: DIAGNOSTIC, passedDiagnostic: passedDiagnostic, STAGES: STAGES, PLAIN: PLAIN, word: word, lightMark: lightMark, reaches: reaches, mix: mix, mixOf: mixOf, stretch: stretch, RULES: RULES, dayOf: dayOf, star: star, rating: rating, flag: flag, all: all, nextSteps: nextSteps };
 })();
 if (typeof module !== 'undefined') module.exports = CosmosStars;

@@ -79,8 +79,8 @@ window.Pages = (function () {
     return '<div class="rate' + (small ? ' sm' : '') + '" role="radiogroup" aria-label="Confidence">' + LV.map(function (w, i) { return '<div><button role="radio" class="r' + (i < 2 ? 'low' : i === 2 ? 'mid' : 'high') + '" data-rate="' + (i + 1) + '" data-key="' + key + '" aria-checked="' + (level === i + 1) + '" aria-label="' + (i + 1) + ', ' + w + '">' + (i + 1) + '</button>' + (small ? '' : '<span>' + w + '</span>') + '</div>'; }).join('') + '</div>';
   }
   function path(L) {     // the four stages, with where this star is now
-    var words = S.story() ? CosmosStars.STAGES : CosmosStars.PLAIN;
-    return '<ol class="path' + (S.story() ? '' : ' flat') + '" aria-label="Stages">' + words.map(function (w, i) { var at = i === L.stage; return '<li class="' + (at ? 'at' : i < L.stage ? 'past' : '') + '"' + (at ? ' aria-current="step"' : '') + '>' + (S.story() ? Art.night : Art.stage)({ stage: i, fading: at && L.fading }) + '<span>' + w + '</span></li>'; }).join('') + '</ol>';
+    var words = S.story() ? CosmosStars.STAGES : CosmosStars.PLAIN, now = L.stage || (!S.story() && L.tries ? 1 : 0);
+    return '<ol class="path' + (S.story() ? '' : ' flat') + '" aria-label="Stages">' + words.map(function (w, i) { var at = i === now; return '<li class="' + (at ? 'at' : i < now ? 'past' : '') + '"' + (at ? ' aria-current="step"' : '') + '>' + (S.story() ? Art.night : Art.stage)({ stage: i, fading: at && L.fading }) + '<span>' + w + '</span></li>'; }).join('') + '</ol>';
   }
   function star(id) {
     var s = S.by[id], L = S.life()[id], t = S.task(L.fading ? 'review' : 'check', id, L.fading ? (L.failed ? 'missed' : 'due') : L.stage === 2 ? 'raise' : ''), c = S.lastCheck(id), P = S.mine.open, lab = (COSMOS_LAB(s.t, id));

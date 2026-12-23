@@ -80,7 +80,7 @@ body{--fs-cap:16px}
     var s = d.stars.filter(function (y) { return y.id === x.star; })[0], v = d.state[s.id], story = HK.story, word = 'Star check';
     var o = {
       review: ['Review ' + s.n, x.why === 'missed' ? 'Your last review was below ' + CosmosStars.RULES.review + '%.' : story ? 'This star is fading. Last checked ' + date(v.last) + '.' : 'Due for review. Last checked ' + date(v.last) + '.', 'Start ' + word, check(s)],
-      confirm: ['Check ' + s.n, x.why === 'over' ? 'You rated it ' + v.level + ', but your recent results are ' + v.pct + '%.' : 'You rated it ' + v.level + ' and haven\'t tried a question yet.', 'Start ' + word, check(s)],
+      confirm: ['Check ' + s.n, x.why === 'over' ? 'You rated it ' + v.level + ', but your recent results are ' + v.pct + '%.' : 'You rated it ' + v.level + (v.stage ? '.' : ' and haven\'t tried a question yet.'), 'Start ' + word, check(s)],
       learn: ['Go over ' + s.n, 'Your recent results are ' + v.pct + '%.', 'Open it', page(s)],
       check: [x.why === 'raise' ? (story ? 'Move ' + s.n + ' to the main sequence' : 'Make ' + s.n + ' strong') : (x.why === 'new' ? 'Try ' : story ? 'Light ' : 'Check ') + s.n, x.why === 'new' ? HK.TOPICS[s.t - 1].n : (v.pct >= CosmosStars.RULES[x.why === 'raise' ? 'strong' : 'review'] ? (x.why === 'raise' ? '' : 'Started, with too few questions to count yet.') : 'Your recent results are ' + v.pct + '%. ') + (x.why === 'raise' ? 'You need ' + CosmosStars.RULES.strong + '% in one Star check.' : ''), 'Start ' + word, check(s)],
       exam: ['Exam questions on ' + s.n, 'Real questions from past papers.', 'Start the questions', page(s) + '/exam']
@@ -137,7 +137,7 @@ body{--fs-cap:16px}
     var right = '<section class="panel"><div class="hd"><h2>Your topics</h2><p class="tot"><b>' + lit + '</b> of ' + d.stars.length + (story ? ' stars lit' : ' key ideas at ' + CosmosStars.RULES.light + '% or more') + '</p></div><p class="now" id="now" aria-hidden="true"></p>' + HK.TOPICS.map(function (T) {
       var ss = d.stars.filter(function (s) { return s.t === T.i; }), l = ss.filter(function (s) { return d.state[s.id].stage >= 2; }).length;
       return '<div class="tp"><a class="n" href="' + LKDIR + 'topic/' + LK_TOPIC_PAGES[T.i] + '.html">' + esc(T.short) + '</a><div class="st" style="--n:' + most + '">' + ss.map(function (s) {
-        var v = d.state[s.id], w = names[v.stage] + (v.fading ? (story ? ', fading' : ', due for review') : '') + (v.pct != null ? ' · recent results ' + v.pct + '%' : '');
+        var v = d.state[s.id], w = CosmosStars.word(v, story) + (v.fading ? (story ? ', fading' : ', due for review') : '') + (v.pct != null ? ' · recent results ' + v.pct + '%' : '');
         return '<a href="' + page(s) + '" data-now="' + esc(s.n) + '|' + esc(w) + '" aria-label="' + esc(s.n + ': ' + w) + '">' + HK.stIcon(v.stage, 24, v.fading) + '</a>'; }).join('') +
         '</div><span class="c">' + l + ' / ' + ss.length + '' + '</span></div>'; }).join('') +
       '<div class="tp"><a class="n" href="' + LKDIR + 'skills/index.html">Core skills</a><span class="skl">' + skills() + '</span></div><div class="key">' + names.map(function (n, i) { return '<span>' + HK.stIcon(i, 20, false) + n + '</span>'; }).join('') + '<span>' + HK.stIcon(3, 20, true) + (story ? 'Fading' : 'Due for review') + '</span></div></section>';

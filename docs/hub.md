@@ -24,7 +24,7 @@ The December test build's code is in the Git history (`hub/script/`, first commi
 
 ## What is saved
 
-One row per event in `CosmosLog`, never changed or deleted: confidence ratings (per spec point), Star checks, exam questions (mark and who marked it), topic reviews, target grade, extra time and Story mode. Written answers are not saved. Teacher-marked exams are read from the `Exams`, `ExamQuestions` and `ExamMarks` tabs.
+One row per event in `CosmosLog`, never changed or deleted: confidence ratings (per spec point), Star checks, simulation quizzes, the diagnostic test, exam questions (mark and who marked it), topic reviews, target grade, extra time and Story mode. Written answers are not saved. Teacher-marked exams are read from the `Exams`, `ExamQuestions` and `ExamMarks` tabs.
 
 To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to its topic's results list in localStorage, as the Star check page does. `kind` must be in `KINDS` in `Code.js`; the labs use `Lab check`, through `sims/lab-results.js`.
 
@@ -38,13 +38,13 @@ John, 22 and 23 Dec 2026 (`docs/decisions.md`, "Lighting a star"; it replaces th
 - **The marks are the same for every target grade.** The target grade sets how hard the first questions on a star are. `CosmosStars.mix(results, target)` gives easier, middle or harder for a star's next questions: a main-sequence score moves it one step harder, a score below half one step easier. It is worked out from the saved results, so nothing new is stored. `mixOf(name, n)` turns it into numbers of recall, apply and stretch questions.
 - **Stretch results:** `CosmosStars.stretch(results, COSMOS_STRETCH)` counts the level 3 questions a student has got right, from the saved question ids, each question once by its latest answer. The list, `mockups/lightkeeper/stretch-questions.js`, is made by the same `make-star-list.js` run, so run it after adding questions. It isn't on the Google side yet.
 - **A simulation quiz counts exactly like a Star check:** it raises, restores or sets back a star the same way, and the two share the two-a-day limit. The hub's one percentage for Star checks includes them.
-- **The diagnostic test** uses the same marks, but never sets a fading star back and doesn't use up the two a day. Below the igniting mark it can only turn a nebula into a protostar.
+- **The diagnostic test** uses the same marks, but never sets a fading star back and doesn't use up the two a day. Below the igniting mark it can only turn a nebula into a protostar. Like any check, its score does move the question mix.
 - **It fades after 1 day, then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year.** It fades at midnight, so work done on Monday evening is due from Tuesday morning. A review at 80% (4 out of 5) restores it and moves it to the next gap; a failed one takes it back a gap.
 - **Reviewing late changes nothing** (John): the next gap depends on how many reviews the student has passed, not how long they were away.
 - **Exam date:** a star that would next fade after the exam fades 3 weeks before it instead. Set it in `Config` as `Exam date`, or per student in an `Exam date` column in `Students`. Both are optional.
 - **Home** offers at most 3 fading stars a day and never counts them. The teacher view does.
 
-Every number is in `RULES` at the top of `mockups/lightkeeper/star-rules.js`. After changing it, run `node hub/tools/make-star-list.js`. Two checks a day count for one star, except reviews of a fading star, which always count; Home stops offering a star once its two are used, and a third check says it's practice. A check on a main-sequence star before it fades is practice too. Self-marked answers can restore a fading star but never light or raise one. Exam questions count once a star has 3 marks within 7 days.
+Every number is in `RULES` at the top of `mockups/lightkeeper/star-rules.js`. After changing it, run `node hub/tools/make-star-list.js`. Two checks a day count for one star, except reviews of a fading star, which always count; Home stops offering a star once its two are used, and a third check says it's practice. A check on a main-sequence star before it fades is practice too. Self-marked answers can restore a fading star but never light one or make it main-sequence (like any answer, one marked right can turn a nebula into a protostar). Exam questions count once a star has 3 marks within 7 days.
 
 **Guesses John hasn't agreed:** the exam and 3-a-day rules above; 80% to restore; at least 5 questions or marks for the 90%; igniting stars don't fade; "rated high, scored low" = rated 4 or 5 with results 10 points or more below 70% (at grade 6); "marks their own answers high" = 20 points above the site's marking, with at least 10 marks of each.
 

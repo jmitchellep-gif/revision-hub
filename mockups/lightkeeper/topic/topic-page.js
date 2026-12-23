@@ -85,7 +85,7 @@ var STORY = true; try { STORY = localStorage.getItem("lk-game") !== "off"; } cat
 /* stage names (John, 17 Dec): Nebula, Protostar, Igniting star, Main-sequence star; plain words when the story is off */
 var STAGE = STORY ? ["Nebula", "Protostar", "Igniting star", "Main-sequence star"] : CosmosStars.PLAIN.slice();
 var STATE = {lit: ["star", "Lit"], fading: ["warn", STORY ? "Fading" : "Needs review"], dark: ["starO", STAGE[0]], tried: ["starO", STAGE[1]], rescue: ["fix", "Fixing"]};
-function stateWord(id){ var d = DEMO[id]; return d.state === "lit" ? STAGE[d.stage || 2] : d.state === "tried" ? STAGE[d.stage] : STATE[d.state][1]; }
+function stateWord(id){ var d = DEMO[id]; return d.state === "lit" ? STAGE[d.stage || 2] : d.state === "tried" ? CosmosStars.word(d.st, STORY) : STATE[d.state][1]; }
 // one icon per stage everywhere: outline (not lit), half-filled (igniting star), filled (main-sequence star), warning (fading)
 function stateIcon(id){ var d = DEMO[id]; return d.state === "lit" ? ((d.stage || 2) >= 3 ? "star" : "starH") : STATE[d.state][0]; }
 function stateTag(id){ return '<span class="st ' + DEMO[id].state + '">' + ic(stateIcon(id)) + stateWord(id) + '</span>'; }
@@ -256,8 +256,7 @@ function renderStar(id){
   var xp = VIEWS.parts(id), xm = xp.reduce(function(a, p){ return a + p.marks; }, 0);
   var ex = xp.slice(0, 4).map(function(p){
     return '<li><a href="#' + id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(p.cmd || p.type) + (p.opts.length ? ' · marked for you' : '') + '</span><span class="txt">' + esc(p.text.split("\n")[0].replace(/\*\*/g, "")) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span></a></li>'; }).join("");
-  var target = targetOf();
-  var LIGHT = CosmosStars.lightMark(target);   // the mark that lights a star, set in ../star-rules.js
+  var LIGHT = CosmosStars.RULES.light;   // the mark that lights a star, set in ../star-rules.js
   var mine = (window.COSMOS_RESULTS ? window.COSMOS_RESULTS() : []).filter(function(r){ return r.star === id && !r.t; }).map(function(r){ return [r.date, r.kind, r.got, r.of, 100 * r.got / r.of >= LIGHT]; });
   var hall = d.hist.concat(mine);   // rows saved without a time (labs, older checks) are listed but can't count yet
   var hist = hall.length ? hall.map(function(h){ return '<span class="h">' + esc(h[0]) + ' · ' + esc(h[1]) + ' ' + h[2] + '/' + h[3] + '</span>'; }).join("") : '<p>Nothing yet.</p>';

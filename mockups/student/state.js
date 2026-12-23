@@ -68,7 +68,7 @@ window.Stu = (function () {
 
   /* ---- words: with the story off, a star is a key idea ---- */
   var W = {
-    stage: function (x) { return x.fading ? (story ? 'Fading' : 'Due for review') : (story ? CosmosStars.STAGES : CosmosStars.PLAIN)[x.stage]; },
+    stage: function (x) { return x.fading ? (story ? 'Fading' : 'Due for review') : CosmosStars.word(x, story); },
     lit: function () { return story ? 'Stars lit' : 'Key ideas at ' + RULES.light + '%'; },
     star: function (n) { return n === 1 ? (story ? 'star' : 'key idea') : (story ? 'stars' : 'key ideas'); },
     check: function () { return story ? 'Star check' : 'Check'; }
@@ -93,8 +93,8 @@ window.Stu = (function () {
     var said = c ? 'Your last check was ' + c.got + '/' + c.of + ' ' + when(c.t) : '';
     if (kind === 'review') return { kind: kind, star: s, title: 'Review ' + n, why: why === 'missed' || !c ? said : (story ? 'This star is fading. ' : 'Due for review. ') + 'You last passed it ' + when(c.t), len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or review ' + n };
     if (kind === 'learn') return { kind: kind, star: s, title: 'Learn ' + n, why: said || (lv ? 'You rated this ' + lv : ''), len: mins(2 * by[s].pts.length + 1), btn: 'Start learning', run: { type: 'learn', star: s }, or: 'Or learn ' + n };
-    if (kind === 'exam') return { kind: kind, star: s, title: 'Exam questions on ' + n, why: (story ? CosmosStars.STAGES : CosmosStars.PLAIN)[L.stage] + ' in ' + T, len: '', btn: 'Open the questions', href: examUrl(s), or: 'Or try exam questions on ' + n };
-    var y = kind === 'confirm' && lv ? 'You rated this ' + lv + (L.tries && latest(s).state === 'judged' ? '. Your latest result is ' + latest(s).pct + '%' : L.tries && latest(s).answers ? '. ' + latest(s).answers + (latest(s).answers === 1 ? ' answer' : ' answers') + ' so far' : ', with no results yet')
+    if (kind === 'exam') return { kind: kind, star: s, title: 'Exam questions on ' + n, why: CosmosStars.word(L, story) + ' in ' + T, len: '', btn: 'Open the questions', href: examUrl(s), or: 'Or try exam questions on ' + n };
+    var y = kind === 'confirm' && lv ? 'You rated this ' + lv + (L.tries && latest(s).state === 'judged' ? '. Your latest result is ' + latest(s).pct + '%' : L.tries && latest(s).answers ? '. ' + latest(s).answers + (latest(s).answers === 1 ? ' answer' : ' answers') + ' so far' : L.stage ? '' : ', with no results yet')
       : c ? said : 'Next in ' + T;
     return { kind: 'check', star: s, title: 'Check ' + n, why: y, len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or check ' + n };
   }
