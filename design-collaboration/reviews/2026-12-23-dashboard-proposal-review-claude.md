@@ -80,7 +80,7 @@ The second reviewer would go further: one segmented bar for each topic, with con
 
 | Measure | Supported today? | Why |
 | --- | --- | --- |
-| Progress: rungs passed out of rungs available | **Yes**, once rungs exist | Each Learn and Test result is saved with its rung and skill point. The total depends on John's open choice of 42 or 50 rungs |
+| Progress: rungs passed out of rungs available | **Yes**, once rungs exist | Each Learn and Test result is saved with its rung and skill point. The draft ladders have 106 rungs in all, and John hasn't signed them off (corrected: this first said 42 or 50, which is only the first level) |
 | Test marks | Yes | Better on the skill page. Each rung is a different test, so an average means little |
 | Confidence | **No** | The hub rejects a rating for anything except a physics specification point. It could be added |
 | Exam | **No** | The only skill tags are a draft under old codes. They were hand-checked on 70 Electricity parts, with about 90% right. A part's marks also cover the whole part, not the skill |
