@@ -745,9 +745,9 @@ numeric("S3-03", "P1.3", 1, "The graph shows the journey of {who}. {ask}", "m/s"
         ["gradient", "speed", "distance-time graph"], wrong_from=["y2/x2", "(y2-y1)/x2", "y2/(x2-x1)", "x2/y2", "y2*1000/x2", "y2/(x2*60)", "y2/x2*60", "y1/x1"],
         graph=G([[0, 0], ["{x1}", "{y1}"], ["{x2}", "{y2}"]], "{xm}", "{xs}", "{ym}", "{ys}", xl="{xl}", yl="{yl}"))
 split("S3-03", lambda v: v["band"], notes=("line from the origin", "one section of the journey", "km and minutes to m/s"))
-setfb("S3-03a", "The speed is the gradient of the line. Read any point on it, such as its end.\nSpeed\n= change in distance ÷ change in time\nSpeed = {y2} ÷ {x2}\nSpeed = {ans} m/s")
-setfb("S3-03b", "The speed is the gradient of that section. Read the distance and the time at each end of it.\nSpeed\n= change in distance ÷ change in time\nSpeed = ({y2} − {y1}) ÷ ({x2} − {x1})\nSpeed = {dy} ÷ {dx}\nSpeed = {ans} m/s")
-setfb("S3-03c", "The speed is the gradient of the line. For m/s, the distance must be in metres and the time in seconds: {y2} km is {Dm} m and {x2} minutes is {Ts} s.\nSpeed\n= change in distance ÷ change in time\nSpeed = {Dm} ÷ {Ts}\nSpeed = {ans} m/s")
+setfb("S3-03a", "The speed is the gradient of the line. Read any point on it, such as its end.\nSpeed = distance ÷ time\nSpeed = {y2} ÷ {x2}\nSpeed = {ans} m/s")
+setfb("S3-03b", "The speed is the gradient of that section. Read the distance and the time at each end of it.\nSpeed = distance ÷ time\nSpeed = ({y2} − {y1}) ÷ ({x2} − {x1})\nSpeed = {dy} ÷ {dx}\nSpeed = {ans} m/s")
+setfb("S3-03c", "The speed is the gradient of the line. For m/s, the distance must be in metres and the time in seconds: {y2} km is {Dm} m and {x2} minutes is {Ts} s.\nSpeed = distance ÷ time\nSpeed = {Dm} ÷ {Ts}\nSpeed = {ans} m/s")
 
 v = []
 for pts, T in [([[0, 0], [30, 150], [50, 150], [60, 250]], 20), ([[0, 0], [20, 60], [40, 60], [60, 300]], 50), ([[0, 0], [20, 100], [40, 200], [60, 260]], 30),

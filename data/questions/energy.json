@@ -1854,7 +1854,7 @@
      "ans": "51"
     }
    ],
-   "feedback": "Energy is conserved: the energy supplied equals the total energy transferred out. So take the energy that went to the named store away from the energy supplied.\nE = {sub}\nE = {ans} J",
+   "feedback": "Energy is conserved: the energy supplied equals the total energy transferred out. So take the energy that went to the named store away from the energy supplied. E is the energy you are finding.\nE = {sub}\nE = {ans} J",
    "key_terms": [
     "conservation of energy",
     "dissipated"
@@ -1923,7 +1923,7 @@
      "wc": 900
     }
    ],
-   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied.\nE = {sub}\nE = {ans} J",
+   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied. E is the energy you are finding.\nE = {sub}\nE = {ans} J",
    "key_terms": [
     "conservation of energy",
     "dissipated"
@@ -1998,7 +1998,7 @@
      "wd": 4.2
     }
    ],
-   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied. Use the same unit for every value: {conv}.\nE = {sub}\nE = {ans} J",
+   "feedback": "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied. E is the energy you are finding. Use the same unit for every value: {conv}.\nE = {sub}\nE = {ans} J",
    "key_terms": [
     "conservation of energy",
     "dissipated"

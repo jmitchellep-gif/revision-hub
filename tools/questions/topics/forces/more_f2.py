@@ -530,13 +530,13 @@ def _wk(item_id, fb, fields=None):
 
 _wk("S11-24",
     "Stopping distance is the thinking distance plus the braking distance.\n{s} = thinking distance + {b}\nThinking distance = {s} − {b}\nThinking distance = {th} m\n"
-    "Thinking distance\n= speed × reaction time\n{th} = {v} × reaction time\nReaction time = {th} ÷ {v}\nReaction time = {xA} s",
+    "Thinking distance is speed × reaction time.\n{th} = {v} × reaction time\nReaction time = {th} ÷ {v}\nReaction time = {xA} s",
     lambda v: {"th": _nf(_r(v["sn"] - v["b"]))})
 
 _wk("S11-32",
     "With the same reaction time, the thinking distance is proportional to the speed. Find the reaction time first.\n"
-    "Thinking distance\n= speed × reaction time\n{d1s} = {v1} × reaction time\nReaction time = {d1s} ÷ {v1}\nReaction time = {rt} s\n"
-    "At the new speed:\nThinking distance\n= speed × reaction time\nThinking distance = {v2} × {rt}\nThinking distance = {xA} m",
+    "Thinking distance is speed × reaction time.\n{d1s} = {v1} × reaction time\nReaction time = {d1s} ÷ {v1}\nReaction time = {rt} s\n"
+    "At the new speed:\nThinking distance is speed × reaction time.\nThinking distance = {v2} × {rt}\nThinking distance = {xA} m",
     lambda v: {"d1s": _nf(v["d1"]), "rt": _wn(v["d1"] / v["v1"])})
 
 _S67_22 = "F = (mv − mu) ÷ t\n{FN} = (mv − mu) ÷ {tsec}\nmv − mu = {FN} × {tsec}\nmv − mu = {xA} kg m/s"

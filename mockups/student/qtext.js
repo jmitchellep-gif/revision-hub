@@ -36,6 +36,7 @@ function rich(s, v){
 // Working lines: equals signs line up down the page, the way students should set out a calculation.
 /** Feedback text, with any chain like "a = 0.75 ÷ 0.25 = 3 m/s²" set out as working lined up on = (John's rule T3). */
 function fbRich(t, v){
+  if (v) t = M.fill(String(t), v);   // fill first: a filled-in value can carry its own line break
   // Feedback written with line breaks: each run of working lines ("12 = 2.0 × R") is set out one step per line, lined up on =
   if (/\n/.test(t)){
     var out = '', run = [];

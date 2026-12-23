@@ -420,30 +420,30 @@ for _v in v:
     _v.update(vS=nf(_v["vs"]), rS=nf(_v["rs"]), ans=nf(_v["answer"]))
 split("S11-05", lambda v: 1 if v["ru"] == "ms" else 2 if v["vu"] == "km/h" else 0,
       notes=("m/s and seconds", "reaction time in ms", "speed in km/h"))
-setfb("S11-05a", "Thinking distance\n= speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {ans} m")
-setfb("S11-05b", "Change the reaction time to seconds first: {rt} ms is {rS} s.\nThinking distance\n= speed × reaction time\nThinking distance = {v} × {rS}\nThinking distance = {ans} m")
-setfb("S11-05c", "Change the speed to m/s first: {v} km/h is {vS} m/s (divide by 3.6).\nThinking distance\n= speed × reaction time\nThinking distance = {vS} × {rt}\nThinking distance = {ans} m")
+setfb("S11-05a", "Thinking distance is speed × reaction time.\nThinking distance = {v} × {rt}\nThinking distance = {ans} m")
+setfb("S11-05b", "Change the reaction time to seconds first: {rt} ms is {rS} s.\nThinking distance is speed × reaction time.\nThinking distance = {v} × {rS}\nThinking distance = {ans} m")
+setfb("S11-05c", "Change the speed to m/s first: {v} km/h is {vS} m/s (divide by 3.6).\nThinking distance is speed × reaction time.\nThinking distance = {vS} × {rt}\nThinking distance = {ans} m")
 
 numeric("S11-06", "P1.20", 2, "A car travels at {v} m/s. Its thinking distance is {d} m. What is the driver's reaction time?", "s",
         [{"v": vv, "d": d, "answer": r6(d / vv), "ans": nf(d / vv)} for vv, d in [(20, 14), (15, 9), (25, 20), (30, 18), (12, 6), (18, 12.6), (22, 17.6)]],
-        "Thinking distance\n= speed × reaction time\n{d} = {v} × reaction time\nReaction time = {d} ÷ {v}\nReaction time = {ans} s",
+        "Thinking distance is speed × reaction time.\n{d} = {v} × reaction time\nReaction time = {d} ÷ {v}\nReaction time = {ans} s",
         ["reaction time", "thinking distance"], wrong_from=["d*v", "v/d", "d-v"])
 
 numeric("S11-07", "P1.19", 2, "A car travels at {v} m/s. The driver's reaction time is {rt} s and the braking distance is {b} m. What is the stopping distance?", "m",
         [{"v": vv, "rt": rt, "b": b, "answer": r6(vv * rt + b), "td": nf(vv * rt), "ans": nf(vv * rt + b)} for vv, rt, b in [(20, 0.7, 24), (15, 0.6, 14), (25, 0.8, 38), (30, 0.7, 54), (12, 0.5, 9), (18, 0.9, 20)]],
-        "First the thinking distance:\nThinking distance\n= speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {td} m\nThen the stopping distance:\nStopping distance is the thinking distance plus the braking distance.\nStopping distance = {td} + {b}\nStopping distance = {ans} m",
+        "First the thinking distance:\nThinking distance is speed × reaction time.\nThinking distance = {v} × {rt}\nThinking distance = {td} m\nThen the stopping distance:\nStopping distance is the thinking distance plus the braking distance.\nStopping distance = {td} + {b}\nStopping distance = {ans} m",
         ["stopping distance", "thinking distance", "braking distance"], wrong_from=["v*rt", "b", "v*rt*b", "v+rt+b", "v/rt+b", "b-v*rt"])
 
 numeric("S11-08", "P1.20", 3, "A driver's reaction time is normally {r1} s. While she uses a phone it is {r2} s. How much longer is her stopping distance at {v} m/s when she uses the phone?", "m",
         [{"v": vv, "r1": a, "r2": b, "answer": r6(vv * (b - a)), "dr": nf(b - a), "ans": nf(vv * (b - a))} for vv, a, b in [(20, 0.7, 1.5), (25, 0.6, 1.4), (15, 0.8, 2.0), (30, 0.7, 1.2), (18, 0.5, 1.5), (22, 0.6, 1.1)]],
-        "Only the thinking distance changes: the braking distance doesn't depend on the driver.\nExtra reaction time = {r2} − {r1}\nExtra reaction time = {dr} s\nExtra distance\n= speed × extra reaction time\nExtra distance = {v} × {dr}\nExtra distance = {ans} m",
+        "Only the thinking distance changes: the braking distance doesn't depend on the driver.\nExtra reaction time = {r2} − {r1}\nExtra reaction time = {dr} s\nExtra distance is speed × extra reaction time.\nExtra distance = {v} × {dr}\nExtra distance = {ans} m",
         ["thinking distance", "reaction time", "stopping distance"], wrong_from=["v*r2", "v*r1", "v*(r2+r1)", "r2-r1"])
 
 SV = [(20, 0.6, 4.6), (15, 0.8, 3.8), (25, 0.6, 5.6), (30, 0.8, 5.8), (10, 1.0, 4.0), (18, 0.6, 4.2)]
 SG = dict(kind="line", xlabel="time in s", ylabel="velocity in m/s", xmax=6, ymax=30, xstep=0.2, ystep=5, lines=[dict(pts=[[0, "{v}"], ["{tr}", "{v}"], ["{ts}", 0]])])
 numeric("S11-09", "P1.19", 2, "A driver sees a hazard at time 0 and brakes. The graph shows the car's velocity until it stops. What is the thinking distance?", "m",
         [{"v": a, "tr": b, "ts": c, "answer": r6(a * b), "ans": nf(a * b)} for a, b, c in SV],
-        "The thinking distance is travelled at a constant {v} m/s until the brakes come on at {tr} s: the area of the rectangle under the flat part.\nThinking distance\n= speed × reaction time\nThinking distance = {v} × {tr}\nThinking distance = {ans} m",
+        "The thinking distance is travelled at a constant {v} m/s until the brakes come on at {tr} s: the area of the rectangle under the flat part.\nThinking distance is speed × reaction time.\nThinking distance = {v} × {tr}\nThinking distance = {ans} m",
         ["thinking distance", "velocity-time graph", "reaction time"], wrong_from=["v*ts", "0.5*v*tr", "0.5*v*(ts-tr)", "v*(ts-tr)"],
         graph=SG, tol=dict(abs=0.6), not_with=["S11-10"])
 
@@ -602,7 +602,7 @@ numeric("S11-19", "P1.19", 2, "The graph shows a car's thinking distance (line T
 
 numeric("S11-20", "P1.20", 3, "The graph shows a car's thinking distance (line T) and braking distance (line B) at different speeds. What is the driver's reaction time?", "s",
         [{"d": d, "answer": r6(d / 30), "ans": nf(d / 30)} for d in (18, 24, 27, 36, 42)],
-        "Choose a point on line T where the speed is greater than zero, such as its end: {d} m at 30 m/s.\nThinking distance\n= speed × reaction time\n{d} = 30 × reaction time\nReaction time = {d} ÷ 30\nReaction time = {ans} s",
+        "Choose a point on line T where the speed is greater than zero, such as its end: {d} m at 30 m/s.\nThinking distance is speed × reaction time.\n{d} = 30 × reaction time\nReaction time = {d} ÷ 30\nReaction time = {ans} s",
         ["reaction time", "thinking distance"], wrong_from=["30/d", "d", "d/60"],
         graph=DG, tol=dict(abs=0.07))
 

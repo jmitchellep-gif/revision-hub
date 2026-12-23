@@ -1795,24 +1795,33 @@ def _f6301(v):
     return d
 
 
-_wk("S63-01", "{cv}" + _V + "\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s", lambda v: dict(_f6301(v), C=_sfig(2 * PI * v["R"], 4)))
+_wk("S63-01", "{cv}" + _V + "\n2 × π × r is the distance round one orbit.\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s", lambda v: dict(_f6301(v), C=_sfig(2 * PI * v["R"], 4)))
 
-_T02 = "{cv}" + _V + "\nDistance = 2 × π × {Rm}\nDistance = {C} m\n{vu} = {C} ÷ T\nT = {C} ÷ {vb}\nT = {Tx} s"
+
+def _f6302(v):
+    """S63-02 working, worked from the numbers as shown: the distance keeps a 5th figure only where 4 would change the answer."""
+    c, true_t = 2 * PI * v["R"], 2 * PI * v["R"] / v["v"]
+    n = 4 if "%.3g" % (float("%.4g" % c) / v["v"]) == "%.3g" % true_t else 5
+    t = float("%.*g" % (n, c)) / v["v"]          # T from the distance as shown
+    return {"cv": ("Use r in m: %s is %s m.\n" % (v["r"], _wn(v["R"]))) if v["r"].endswith("km") else "",
+            "Rm": _wn(v["R"]) if v["r"].endswith("km") else v["r"][:-2], "vb": _bk(v["vs"][:-4]), "vu": v["vs"][:-4],
+            "C": _sfig(c, n), "Tx": _wn(float("%.3g" % t)),
+            # part c goes on to days, so it keeps a 4th figure in seconds
+            "T4": _wt(float("%.4g" % t)), "T4b": _bk(_wt(float("%.4g" % t)))}
+
+_T02 = "{cv}" + _V + "\n2 × π × r is the distance round one orbit.\nDistance = 2 × π × {Rm}\nDistance = {C} m\n{vu} = {C} ÷ T\nT = {C} ÷ {vb}\nT = {Tx} s"
 _wk("S63-02", {"a": _T02, "b": _T02, "c": _T02.replace("{Tx}", "{T4}") + "\nThere are 86 400 s in 1 day.\nT = {T4b} ÷ 86 400\nT = {xA} days"},
-    lambda v: {"cv": ("Use r in m: %s is %s m.\n" % (v["r"], _wn(v["R"]))) if v["r"].endswith("km") else "",
-               "Rm": _wn(v["R"]) if v["r"].endswith("km") else v["r"][:-2], "vb": _bk(v["vs"][:-4]), "vu": v["vs"][:-4],
-               "Tx": _wn(float("%.3g" % (2 * PI * v["R"] / v["v"]))), "C": _sfig(2 * PI * v["R"], 4 if "%.3g" % (float("%.4g" % (2 * PI * v["R"])) / v["v"]) == "%.3g" % (2 * PI * v["R"] / v["v"]) else 5), "Tb": _bk(_wn(float("%.3g" % (2 * PI * v["R"] / v["v"])))),
-               # part c goes on to days, so it keeps a 4th figure in seconds
-               "T4": _wt(float("%.4g" % (2 * PI * v["R"] / v["v"]))), "T4b": _bk(_wt(float("%.4g" % (2 * PI * v["R"] / v["v"]))))})
+    lambda v: _f6302(v))
 
-_wk("S63-03", "{cv}" + _V + "\n{vs} = 2 × π × r ÷ {Tb}\n2 × π × r = {vs} × {Tb}\n2 × π × r = {D} m\nr = {D} ÷ (2 × π)\nr = {xA} m",
-    lambda v: {"Tb": _bk(_wt(v["T"])), "D": _sfig(v["v"] * v["T"], 4),
+
+_wk("S63-03", "{cv}" + _V + "\n{vs} = 2 × π × r ÷ {Tb}\n2 × π × r is the distance round one orbit.\nDistance = {vs} × {Tb}\nDistance = {D} m\n2 × π × r = {D}\nr = {D} ÷ (2 × π)\nr = {xA} m",
+    lambda v: {"Tb": _bk(_wt(v["T"])), "D": _sfig(v["v"] * float("%.4g" % v["T"]), 4),
                "cv": "" if v["Ts"].endswith(" s") else "Use T in s: %s is %s × %s, which is %s s.\n" % (v["Ts"], v["Ts"].rsplit(" ", 1)[0], _TF[v["Ts"].rsplit(" ", 1)[1]], _wt(v["T"]))})
 
 _wk("S63-04", "One orbit is once round the circle: its circumference.\nDistance = 2 × π × r\nDistance = 2 × π × {Rm}\nDistance = {xA} m",
     lambda v: {"Rm": v["r"][:-2]})
 
-_wk("S63-05", "The orbital radius is half the diameter.\nr = {dn} ÷ 2\nr = {rk} km\nThat is {rm} m (km × 1000).\n" + _V + "\nDistance = 2 × π × {rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
+_wk("S63-05", "The orbital radius is half the diameter.\nr = {dn} ÷ 2\nr = {rk} km\nThat is {rm} m (km × 1000).\n" + _V + "\n2 × π × r is the distance round one orbit.\nDistance = 2 × π × {rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
     lambda v: {"dn": v["d"][:-3], "rk": _wt(v["dk"] / 2), "rm": _wre.sub(r"\.?0+(?= ×)", "", _sfig(v["dk"] * 500, 4)), "Tb": _bk(v["Ts"]), "C": _sfig(2 * PI * v["dk"] * 500, 4)})
 
 _wk("S63-06", "{tw}\nT = {Tg_} × {f}\nT = {xA} s",

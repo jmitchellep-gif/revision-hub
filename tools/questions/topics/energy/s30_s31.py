@@ -409,14 +409,14 @@ for b, desc, E, outs, kj in [
         d["wd"] = _r(ans / 1000)
     v.append(d)
 numeric("S30-22", "P4.3", 1, "{desc}", "J", v,
-        "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied. "
+        "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied. E is the energy you are finding. "
         "Use the same unit for every value: {conv}.\nE = {sub}\nE = {ans} J",
         ["conservation of energy", "dissipated"], wrong_from=["wa", "wb", "wc", "wd"])
 _split_by("S30-22", notes=("one output to take away", "two or more outputs to take away", "kJ and J mixed"), levels=(1, 2, 3))
 _item("S30-22a")["tests"]["wrong_from"] = ["wa"]
 _item("S30-22b")["tests"]["wrong_from"] = ["wa", "wb", "wc"]
-_item("S30-22a")["feedback"] = "Energy is conserved: the energy supplied equals the total energy transferred out. So take the energy that went to the named store away from the energy supplied.\nE = {sub}\nE = {ans} J"
-_item("S30-22b")["feedback"] = "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied.\nE = {sub}\nE = {ans} J"
+_item("S30-22a")["feedback"] = "Energy is conserved: the energy supplied equals the total energy transferred out. So take the energy that went to the named store away from the energy supplied. E is the energy you are finding.\nE = {sub}\nE = {ans} J"
+_item("S30-22b")["feedback"] = "Energy is conserved: the energy supplied equals the total of all the energy transferred out. So take all the other outputs away from the energy supplied. E is the energy you are finding.\nE = {sub}\nE = {ans} J"
 
 v = []
 for obj, G, T in [("A ball", 12, 1.5), ("A stone", 45, 3), ("A parcel dropped from a drone", 600, 140), ("An apple", 6.0, 0.4),

@@ -67,6 +67,10 @@ def main(topics):
                     for r in runs(s):
                         if len(r) > LIMIT and (where, r) not in seen:
                             seen.add((where, r)); bad += 1; print("%s#%d  %s  %d  %s" % (it["id"], n, where, len(r), r))
+                    # an equation split by hand: a name alone on one line and "= ..." on the next
+                    for m in re.finditer(r"(?:^|\n)([^=\n.:;!?]{1,30})\n= ", s):
+                        if ("split", m.group(1)) not in seen:
+                            seen.add(("split", m.group(1))); bad += 1; print("%s#%d  %s  split  %s / = ..." % (it["id"], n, where, m.group(1)))
     print("%d equations too long for a phone (over %d characters)" % (bad, LIMIT))
     return 1 if bad else 0
 

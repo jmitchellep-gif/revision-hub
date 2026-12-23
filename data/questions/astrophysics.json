@@ -11986,7 +11986,7 @@
      "xA": "7590"
     }
    ],
-   "feedback": "{cv}v = 2 × π × r ÷ T\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n2 × π × r is the distance round one orbit.\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -12138,7 +12138,7 @@
      "xA": "7660"
     }
    ],
-   "feedback": "{cv}v = 2 × π × r ÷ T\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n2 × π × r is the distance round one orbit.\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -12276,7 +12276,7 @@
      "xA": "5430"
     }
    ],
-   "feedback": "{cv}v = 2 × π × r ÷ T\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n2 × π × r is the distance round one orbit.\nDistance = 2 × π × {Rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -12345,9 +12345,8 @@
      "Rm": "7.00 × 10⁶",
      "vb": "7550",
      "vu": "7550",
-     "Tx": "5830",
      "C": "4.398 × 10⁷",
-     "Tb": "5830",
+     "Tx": "5830",
      "T4": "5825",
      "T4b": "5825",
      "xA": "5820"
@@ -12365,11 +12364,10 @@
      "Rm": "3.84 × 10⁸",
      "vb": "1020",
      "vu": "1020",
-     "Tx": "2.37 × 10⁶",
      "C": "2.413 × 10⁹",
-     "Tb": "(2.37 × 10⁶)",
-     "T4": "2 365 000",
-     "T4b": "2 365 000",
+     "Tx": "2.37 × 10⁶",
+     "T4": "2 366 000",
+     "T4b": "2 366 000",
      "xA": "2.36 × 10⁶"
     },
     {
@@ -12385,11 +12383,10 @@
      "Rm": "2.66 × 10⁷",
      "vb": "3870",
      "vu": "3870",
-     "Tx": "43 200",
      "C": "1.671 × 10⁸",
-     "Tb": "43 200",
-     "T4": "43 190",
-     "T4b": "43 190",
+     "Tx": "43 200",
+     "T4": "43 180",
+     "T4b": "43 180",
      "xA": "43 200"
     },
     {
@@ -12405,9 +12402,8 @@
      "Rm": "6.92 × 10⁶",
      "vb": "7590",
      "vu": "7590",
-     "Tx": "5730",
      "C": "4.348 × 10⁷",
-     "Tb": "5730",
+     "Tx": "5730",
      "T4": "5729",
      "T4b": "5729",
      "xA": "5730"
@@ -12425,9 +12421,8 @@
      "Rm": "1.22 × 10⁹",
      "vb": "5570",
      "vu": "5570",
-     "Tx": "1.38 × 10⁶",
      "C": "7.665 × 10⁹",
-     "Tb": "(1.38 × 10⁶)",
+     "Tx": "1.38 × 10⁶",
      "T4": "1 376 000",
      "T4b": "1 376 000",
      "xA": "1.38 × 10⁶"
@@ -12445,15 +12440,14 @@
      "Rm": "4.22 × 10⁸",
      "vb": "17 300",
      "vu": "17 300",
-     "Tx": "153 000",
      "C": "2.652 × 10⁹",
-     "Tb": "153 000",
+     "Tx": "153 000",
      "T4": "153 300",
      "T4b": "153 300",
      "xA": "153 000"
     }
    ],
-   "feedback": "{cv}v = 2 × π × r ÷ T\nDistance = 2 × π × {Rm}\nDistance = {C} m\n{vu} = {C} ÷ T\nT = {C} ÷ {vb}\nT = {Tx} s",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n2 × π × r is the distance round one orbit.\nDistance = 2 × π × {Rm}\nDistance = {C} m\n{vu} = {C} ÷ T\nT = {C} ÷ {vb}\nT = {Tx} s",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -12507,11 +12501,10 @@
      "Rm": "4.22 × 10⁷",
      "vb": "3070",
      "vu": "3070",
-     "Tx": "86 400",
      "C": "2.652 × 10⁸",
-     "Tb": "86 400",
-     "T4": "86 370",
-     "T4b": "86 370",
+     "Tx": "86 400",
+     "T4": "86 380",
+     "T4b": "86 380",
      "xA": "86 400"
     },
     {
@@ -12527,11 +12520,10 @@
      "Rm": "3.84 × 10⁸",
      "vb": "1020",
      "vu": "1020",
-     "Tx": "2.37 × 10⁶",
      "C": "2.413 × 10⁹",
-     "Tb": "(2.37 × 10⁶)",
-     "T4": "2 365 000",
-     "T4b": "2 365 000",
+     "Tx": "2.37 × 10⁶",
+     "T4": "2 366 000",
+     "T4b": "2 366 000",
      "xA": "2.36 × 10⁶"
     },
     {
@@ -12547,9 +12539,8 @@
      "Rm": "1.50 × 10¹¹",
      "vb": "29 800",
      "vu": "29 800",
-     "Tx": "3.16 × 10⁷",
      "C": "9.425 × 10¹¹",
-     "Tb": "(3.16 × 10⁷)",
+     "Tx": "3.16 × 10⁷",
      "T4": "3.163 × 10⁷",
      "T4b": "(3.163 × 10⁷)",
      "xA": "3.16 × 10⁷"
@@ -12567,9 +12558,8 @@
      "Rm": "2.28 × 10¹¹",
      "vb": "24 100",
      "vu": "24 100",
-     "Tx": "5.94 × 10⁷",
      "C": "1.4326 × 10¹²",
-     "Tb": "(5.94 × 10⁷)",
+     "Tx": "5.94 × 10⁷",
      "T4": "5.944 × 10⁷",
      "T4b": "(5.944 × 10⁷)",
      "xA": "5.94 × 10⁷"
@@ -12587,9 +12577,8 @@
      "Rm": "6.71 × 10⁸",
      "vb": "13 700",
      "vu": "13 700",
-     "Tx": "308 000",
      "C": "4.216 × 10⁹",
-     "Tb": "308 000",
+     "Tx": "308 000",
      "T4": "307 700",
      "T4b": "307 700",
      "xA": "308 000"
@@ -12607,15 +12596,14 @@
      "Rm": "6.79 × 10⁶",
      "vb": "7660",
      "vu": "7660",
-     "Tx": "5570",
      "C": "4.266 × 10⁷",
-     "Tb": "5570",
-     "T4": "5570",
-     "T4b": "5570",
+     "Tx": "5570",
+     "T4": "5569",
+     "T4b": "5569",
      "xA": "5570"
     }
    ],
-   "feedback": "{cv}v = 2 × π × r ÷ T\nDistance = 2 × π × {Rm}\nDistance = {C} m\n{vu} = {C} ÷ T\nT = {C} ÷ {vb}\nT = {Tx} s",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n2 × π × r is the distance round one orbit.\nDistance = 2 × π × {Rm}\nDistance = {C} m\n{vu} = {C} ÷ T\nT = {C} ÷ {vb}\nT = {Tx} s",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -12671,11 +12659,10 @@
      "Rm": "3.84 × 10⁸",
      "vb": "1020",
      "vu": "1020",
-     "Tx": "2.37 × 10⁶",
      "C": "2.413 × 10⁹",
-     "Tb": "(2.37 × 10⁶)",
-     "T4": "2 365 000",
-     "T4b": "2 365 000",
+     "Tx": "2.37 × 10⁶",
+     "T4": "2 366 000",
+     "T4b": "2 366 000",
      "xA": "27.4"
     },
     {
@@ -12691,9 +12678,8 @@
      "Rm": "2.28 × 10¹¹",
      "vb": "(2.41 × 10⁴)",
      "vu": "2.41 × 10⁴",
-     "Tx": "5.94 × 10⁷",
      "C": "1.4326 × 10¹²",
-     "Tb": "(5.94 × 10⁷)",
+     "Tx": "5.94 × 10⁷",
      "T4": "5.944 × 10⁷",
      "T4b": "(5.944 × 10⁷)",
      "xA": "688"
@@ -12711,9 +12697,8 @@
      "Rm": "1.22 × 10⁹",
      "vb": "5570",
      "vu": "5570",
-     "Tx": "1.38 × 10⁶",
      "C": "7.665 × 10⁹",
-     "Tb": "(1.38 × 10⁶)",
+     "Tx": "1.38 × 10⁶",
      "T4": "1 376 000",
      "T4b": "1 376 000",
      "xA": "15.9"
@@ -12731,9 +12716,8 @@
      "Rm": "1.08 × 10¹¹",
      "vb": "(3.50 × 10⁴)",
      "vu": "3.50 × 10⁴",
-     "Tx": "1.94 × 10⁷",
      "C": "6.786 × 10¹¹",
-     "Tb": "(1.94 × 10⁷)",
+     "Tx": "1.94 × 10⁷",
      "T4": "1.939 × 10⁷",
      "T4b": "(1.939 × 10⁷)",
      "xA": "224"
@@ -12751,9 +12735,8 @@
      "Rm": "1.50 × 10¹¹",
      "vb": "(2.98 × 10⁴)",
      "vu": "2.98 × 10⁴",
-     "Tx": "3.16 × 10⁷",
      "C": "9.425 × 10¹¹",
-     "Tb": "(3.16 × 10⁷)",
+     "Tx": "3.16 × 10⁷",
      "T4": "3.163 × 10⁷",
      "T4b": "(3.163 × 10⁷)",
      "xA": "366"
@@ -12771,15 +12754,14 @@
      "Rm": "4.22 × 10⁸",
      "vb": "(1.73 × 10⁴)",
      "vu": "1.73 × 10⁴",
-     "Tx": "153 000",
      "C": "2.652 × 10⁹",
-     "Tb": "153 000",
+     "Tx": "153 000",
      "T4": "153 300",
      "T4b": "153 300",
      "xA": "1.77"
     }
    ],
-   "feedback": "{cv}v = 2 × π × r ÷ T\nDistance = 2 × π × {Rm}\nDistance = {C} m\n{vu} = {C} ÷ T\nT = {C} ÷ {vb}\nT = {T4} s\nThere are 86 400 s in 1 day.\nT = {T4b} ÷ 86 400\nT = {xA} days",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n2 × π × r is the distance round one orbit.\nDistance = 2 × π × {Rm}\nDistance = {C} m\n{vu} = {C} ÷ T\nT = {C} ÷ {vb}\nT = {T4} s\nThere are 86 400 s in 1 day.\nT = {T4b} ÷ 86 400\nT = {xA} days",
    "key_terms": [
     "time period",
     "orbital speed",
@@ -12864,7 +12846,7 @@
      "xA": "4.22 × 10⁷"
     }
    ],
-   "feedback": "{cv}v = 2 × π × r ÷ T\n{vs} = 2 × π × r ÷ {Tb}\n2 × π × r = {vs} × {Tb}\n2 × π × r = {D} m\nr = {D} ÷ (2 × π)\nr = {xA} m",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n{vs} = 2 × π × r ÷ {Tb}\n2 × π × r is the distance round one orbit.\nDistance = {vs} × {Tb}\nDistance = {D} m\n2 × π × r = {D}\nr = {D} ÷ (2 × π)\nr = {xA} m",
    "key_terms": [
     "orbital radius",
     "orbital speed",
@@ -12948,7 +12930,7 @@
      "xA": "9.38 × 10⁶"
     }
    ],
-   "feedback": "{cv}v = 2 × π × r ÷ T\n{vs} = 2 × π × r ÷ {Tb}\n2 × π × r = {vs} × {Tb}\n2 × π × r = {D} m\nr = {D} ÷ (2 × π)\nr = {xA} m",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n{vs} = 2 × π × r ÷ {Tb}\n2 × π × r is the distance round one orbit.\nDistance = {vs} × {Tb}\nDistance = {D} m\n2 × π × r = {D}\nr = {D} ÷ (2 × π)\nr = {xA} m",
    "key_terms": [
     "orbital radius",
     "orbital speed",
@@ -13015,7 +12997,7 @@
      "Tg": 365.0,
      "answer": 149600000000,
      "Tb": "(3.154 × 10⁷)",
-     "D": "9.398 × 10¹¹",
+     "D": "9.399 × 10¹¹",
      "cv": "Use T in s: 365 days is 365 × 86 400, which is 3.154 × 10⁷ s.\n",
      "xA": "1.50 × 10¹¹"
     },
@@ -13028,12 +13010,12 @@
      "Tg": 15.9,
      "answer": 1218000000,
      "Tb": "1 373 760",
-     "D": "7.652 × 10⁹",
+     "D": "7.653 × 10⁹",
      "cv": "Use T in s: 15.9 days is 15.9 × 86 400, which is 1 373 760 s.\n",
      "xA": "1.22 × 10⁹"
     }
    ],
-   "feedback": "{cv}v = 2 × π × r ÷ T\n{vs} = 2 × π × r ÷ {Tb}\n2 × π × r = {vs} × {Tb}\n2 × π × r = {D} m\nr = {D} ÷ (2 × π)\nr = {xA} m",
+   "feedback": "{cv}v = 2 × π × r ÷ T\n{vs} = 2 × π × r ÷ {Tb}\n2 × π × r is the distance round one orbit.\nDistance = {vs} × {Tb}\nDistance = {D} m\n2 × π × r = {D}\nr = {D} ÷ (2 × π)\nr = {xA} m",
    "key_terms": [
     "orbital radius",
     "orbital speed",
@@ -13249,7 +13231,7 @@
      "xA": "4390"
     }
    ],
-   "feedback": "The orbital radius is half the diameter.\nr = {dn} ÷ 2\nr = {rk} km\nThat is {rm} m (km × 1000).\nv = 2 × π × r ÷ T\nDistance = 2 × π × {rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
+   "feedback": "The orbital radius is half the diameter.\nr = {dn} ÷ 2\nr = {rk} km\nThat is {rm} m (km × 1000).\nv = 2 × π × r ÷ T\n2 × π × r is the distance round one orbit.\nDistance = 2 × π × {rm}\nDistance = {C} m\nv = {C} ÷ {Tb}\nv = {xA} m/s",
    "key_terms": [
     "orbital speed",
     "orbital radius",
@@ -16298,7 +16280,7 @@
      "why": "v = 2 × π × r ÷ T has no mass in it. The same r and a shorter T give X the greater speed."
     }
    ],
-   "feedback": "Orbital speed v = 2 × π × r ÷ T. The two orbits have the same radius r, so the satellites travel the same distance in one orbit. X does it in less time, so X has the greater orbital speed.",
+   "feedback": "Orbital speed v = 2 × π × r ÷ T, where T is the time period. The two orbits have the same radius r, so the satellites travel the same distance in one orbit. X does it in less time, so X has the greater orbital speed.",
    "key_terms": [
     "orbital speed",
     "time period"

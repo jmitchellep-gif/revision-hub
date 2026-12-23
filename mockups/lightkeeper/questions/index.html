@@ -119,7 +119,9 @@ table.vars th{color:var(--dim);font-weight:700}
 .choice.right{border-color:var(--right);box-shadow:inset 4px 0 0 var(--right)}
 .choice.wrong{border-color:var(--notyet);box-shadow:inset 4px 0 0 var(--notyet)}
 .choice.miss{border-color:var(--right);border-style:dashed}
-.choice .t{flex:1;min-width:0}
+.choice .t{flex:1;min-width:min-content}
+/* an equation option never shrinks under its mark: when both can't fit, the mark goes on the next line */
+.choice{flex-wrap:wrap}.choice .mkr{margin-left:auto}
 .mkr{display:inline-flex;align-items:center;gap:6px;flex:none;font-weight:800;font-size:var(--fs-small)}
 .mkr i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;color:var(--right-ink);background:var(--right)}
 .mkr.no i{background:var(--notyet)}
@@ -329,6 +331,7 @@ function rich(s, v){
 // Working lines: equals signs line up down the page, the way students should set out a calculation.
 /** Feedback text, with any chain like "a = 0.75 ÷ 0.25 = 3 m/s²" set out as working lined up on = (John's rule T3). */
 function fbRich(t, v){
+  if (v) t = M.fill(String(t), v);   // fill first: a filled-in value can carry its own line break
   // Feedback written with line breaks: each run of working lines ("12 = 2.0 × R") is set out one step per line, lined up on =
   if (/\n/.test(t)){
     var out = '', run = [];

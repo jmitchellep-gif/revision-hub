@@ -25534,7 +25534,7 @@
      }
     ]
    },
-   "feedback": "Gradient\n= change up ÷ change across\n= 0.90 ÷ 0.60\n= 1.5\nThat is the refractive index. A value below 1 should look wrong.",
+   "feedback": "Gradient = up ÷ across\n= 0.90 ÷ 0.60\n= 1.5\nThat is the refractive index. A value below 1 should look wrong.",
    "key_terms": [
     "gradient",
     "refractive index"
@@ -32473,7 +32473,7 @@
      "xA": "320"
     }
    ],
-   "feedback": "Speed is the gradient of a distance-time graph: change in distance ÷ change in time, using two points on the line far apart, such as ({off} s, 0 m) and ({t2} s, {xd2} m). The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.\ngradient\n= change in distance ÷ change in time\ngradient = {xd2} ÷ ({t2} − {off})\ngradient = {xd2} ÷ {xdt}\ngradient = {xA} m/s",
+   "feedback": "Speed is the gradient of a distance-time graph: change in distance ÷ change in time, using two points on the line far apart, such as ({off} s, 0 m) and ({t2} s, {xd2} m). The line doesn't pass through the origin, because every time includes the same small extra delay, so distance ÷ time at one point gives the wrong answer.\ngradient = distance ÷ time\ngradient = {xd2} ÷ ({t2} − {off})\ngradient = {xd2} ÷ {xdt}\ngradient = {xA} m/s",
    "key_terms": [
     "speed of sound",
     "gradient",

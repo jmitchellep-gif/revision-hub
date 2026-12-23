@@ -284,7 +284,7 @@ mcq("S63-83", "P8.6", 1,
      o("Satellite Y", why="Y travels the same distance in one orbit but takes longer, so it is slower."),
      o("They have the same speed", why="The distance round is the same, but X takes less time, so X is faster."),
      o("It depends on their masses", why="v = 2 × π × r ÷ T has no mass in it. The same r and a shorter T give X the greater speed.")],
-    "Orbital speed v = 2 × π × r ÷ T. The two orbits have the same radius r, so the satellites travel the same distance in one orbit. X does it in less time, so X has the greater orbital speed.",
+    "Orbital speed v = 2 × π × r ÷ T, where T is the time period. The two orbits have the same radius r, so the satellites travel the same distance in one orbit. X does it in less time, so X has the greater orbital speed.",
     ["orbital speed", "time period"])
 K(None, ["S63-20"])
 

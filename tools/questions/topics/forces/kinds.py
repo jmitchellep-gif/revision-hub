@@ -734,7 +734,7 @@ twotier("S66-83", "P1.27", 2,
          o("The first trolley passes all its speed to the second.", why="The two move off together, so the momentum is shared by both trolleys.", sup="4 m/s"),
          o("Joining two trolleys doubles their total momentum.", why="The total momentum stays the same when no external forces act.", sup="8 m/s"),
          o("Their speed must stay the same for energy to be conserved.", why="Use momentum here: total momentum before = total momentum after.", sup="4 m/s")],
-        "Total momentum before = total momentum after. With m for each trolley:\nm × 4 = 2m × v\nv = 4 ÷ 2\nv = 2 m/s",
+        "Momentum is conserved: the total before equals the total after. With m for each trolley:\nm × 4 = 2m × v\nv = 4 ÷ 2\nv = 2 m/s",
         ["conservation of momentum"])
 K(TWO, ["S66-12", "S66-13", "S66-21", "S66-63", "S66-81"])
 

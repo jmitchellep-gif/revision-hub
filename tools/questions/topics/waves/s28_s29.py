@@ -797,7 +797,7 @@ spot("S28-63", "P3.19", 2, "A student plots sin i on the y-axis against sin r on
       o("Gradient = 0.30 ÷ 0.45", why="That is still change across ÷ change up, just from the other point, so it gives 0.67 again. Gradient is change up ÷ change across: 0.90 ÷ 0.60."),
       o("Gradient = 0.45 ÷ 0.60", why="That takes the value up from one point and the value across from the other. Use one point on a line through the origin: 0.90 ÷ 0.60."),
       o("Gradient = 0.90 ÷ 0.30", why="That takes the value up from one point and the value across from the other, giving 3.0. Use one point on a line through the origin: 0.90 ÷ 0.60.")],
-     "Gradient\n= change up ÷ change across\n= 0.90 ÷ 0.60\n= 1.5\nThat is the refractive index. A value below 1 should look wrong.",
+     "Gradient = up ÷ across\n= 0.90 ÷ 0.60\n= 1.5\nThat is the refractive index. A value below 1 should look wrong.",
      ["gradient", "refractive index"], carried=[3, 4], practice=True)
 
 spot("S28-64", "P3.17", 2, "A student describes a ray of light passing through a triangular glass prism.",

@@ -6670,7 +6670,7 @@
      "ans": "10"
     }
    ],
-   "feedback": "The speed is the gradient of the line. Read any point on it, such as its end.\nSpeed\n= change in distance ÷ change in time\nSpeed = {y2} ÷ {x2}\nSpeed = {ans} m/s",
+   "feedback": "The speed is the gradient of the line. Read any point on it, such as its end.\nSpeed = distance ÷ time\nSpeed = {y2} ÷ {x2}\nSpeed = {ans} m/s",
    "key_terms": [
     "gradient",
     "speed",
@@ -6839,7 +6839,7 @@
      "ans": "8"
     }
    ],
-   "feedback": "The speed is the gradient of that section. Read the distance and the time at each end of it.\nSpeed\n= change in distance ÷ change in time\nSpeed = ({y2} − {y1}) ÷ ({x2} − {x1})\nSpeed = {dy} ÷ {dx}\nSpeed = {ans} m/s",
+   "feedback": "The speed is the gradient of that section. Read the distance and the time at each end of it.\nSpeed = distance ÷ time\nSpeed = ({y2} − {y1}) ÷ ({x2} − {x1})\nSpeed = {dy} ÷ {dx}\nSpeed = {ans} m/s",
    "key_terms": [
     "gradient",
     "speed",
@@ -7008,7 +7008,7 @@
      "ans": "12.5"
     }
    ],
-   "feedback": "The speed is the gradient of the line. For m/s, the distance must be in metres and the time in seconds: {y2} km is {Dm} m and {x2} minutes is {Ts} s.\nSpeed\n= change in distance ÷ change in time\nSpeed = {Dm} ÷ {Ts}\nSpeed = {ans} m/s",
+   "feedback": "The speed is the gradient of the line. For m/s, the distance must be in metres and the time in seconds: {y2} km is {Dm} m and {x2} minutes is {Ts} s.\nSpeed = distance ÷ time\nSpeed = {Dm} ÷ {Ts}\nSpeed = {ans} m/s",
    "key_terms": [
     "gradient",
     "speed",
@@ -28395,7 +28395,7 @@
      "why": "Speed isn't in F = m × a. If anything, more air resistance at a higher speed makes the resultant force, and so the acceleration, smaller."
     }
    ],
-   "feedback": "Resultant force = m × a. Less mass, or a bigger resultant force (less friction taken away from the driving force), gives a bigger acceleration.",
+   "feedback": "F = m × a, where F is the resultant force. Less mass, or a bigger resultant force (less friction taken away from the driving force), gives a bigger acceleration.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -34856,7 +34856,7 @@
      "ans": "36.2"
     }
    ],
-   "feedback": "First the thinking distance:\nThinking distance\n= speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {td} m\nThen the stopping distance:\nStopping distance is the thinking distance plus the braking distance.\nStopping distance = {td} + {b}\nStopping distance = {ans} m",
+   "feedback": "First the thinking distance:\nThinking distance is speed × reaction time.\nThinking distance = {v} × {rt}\nThinking distance = {td} m\nThen the stopping distance:\nStopping distance is the thinking distance plus the braking distance.\nStopping distance = {td} + {b}\nStopping distance = {ans} m",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -34932,7 +34932,7 @@
      "ans": "10.8"
     }
    ],
-   "feedback": "The thinking distance is travelled at a constant {v} m/s until the brakes come on at {tr} s: the area of the rectangle under the flat part.\nThinking distance\n= speed × reaction time\nThinking distance = {v} × {tr}\nThinking distance = {ans} m",
+   "feedback": "The thinking distance is travelled at a constant {v} m/s until the brakes come on at {tr} s: the area of the rectangle under the flat part.\nThinking distance is speed × reaction time.\nThinking distance = {v} × {tr}\nThinking distance = {ans} m",
    "key_terms": [
     "thinking distance",
     "velocity-time graph",
@@ -35336,7 +35336,7 @@
      "xA": "0.65"
     }
    ],
-   "feedback": "Stopping distance is the thinking distance plus the braking distance.\n{s} = thinking distance + {b}\nThinking distance = {s} − {b}\nThinking distance = {th} m\nThinking distance\n= speed × reaction time\n{th} = {v} × reaction time\nReaction time = {th} ÷ {v}\nReaction time = {xA} s",
+   "feedback": "Stopping distance is the thinking distance plus the braking distance.\n{s} = thinking distance + {b}\nThinking distance = {s} − {b}\nThinking distance = {th} m\nThinking distance is speed × reaction time.\n{th} = {v} × reaction time\nReaction time = {th} ÷ {v}\nReaction time = {xA} s",
    "key_terms": [
     "stopping distance",
     "thinking distance",
@@ -35955,7 +35955,7 @@
      "ans": "27"
     }
    ],
-   "feedback": "Thinking distance\n= speed × reaction time\nThinking distance = {v} × {rt}\nThinking distance = {ans} m",
+   "feedback": "Thinking distance is speed × reaction time.\nThinking distance = {v} × {rt}\nThinking distance = {ans} m",
    "key_terms": [
     "thinking distance",
     "reaction time",
@@ -36049,7 +36049,7 @@
      "ans": "18"
     }
    ],
-   "feedback": "Change the reaction time to seconds first: {rt} ms is {rS} s.\nThinking distance\n= speed × reaction time\nThinking distance = {v} × {rS}\nThinking distance = {ans} m",
+   "feedback": "Change the reaction time to seconds first: {rt} ms is {rS} s.\nThinking distance is speed × reaction time.\nThinking distance = {v} × {rS}\nThinking distance = {ans} m",
    "key_terms": [
     "thinking distance",
     "reaction time",
@@ -36143,7 +36143,7 @@
      "ans": "9"
     }
    ],
-   "feedback": "Change the speed to m/s first: {v} km/h is {vS} m/s (divide by 3.6).\nThinking distance\n= speed × reaction time\nThinking distance = {vS} × {rt}\nThinking distance = {ans} m",
+   "feedback": "Change the speed to m/s first: {v} km/h is {vS} m/s (divide by 3.6).\nThinking distance is speed × reaction time.\nThinking distance = {vS} × {rt}\nThinking distance = {ans} m",
    "key_terms": [
     "thinking distance",
     "reaction time",
@@ -36219,7 +36219,7 @@
      "ans": "0.8"
     }
    ],
-   "feedback": "Thinking distance\n= speed × reaction time\n{d} = {v} × reaction time\nReaction time = {d} ÷ {v}\nReaction time = {ans} s",
+   "feedback": "Thinking distance is speed × reaction time.\n{d} = {v} × reaction time\nReaction time = {d} ÷ {v}\nReaction time = {ans} s",
    "key_terms": [
     "reaction time",
     "thinking distance"
@@ -36297,7 +36297,7 @@
      "ans": "11"
     }
    ],
-   "feedback": "Only the thinking distance changes: the braking distance doesn't depend on the driver.\nExtra reaction time = {r2} − {r1}\nExtra reaction time = {dr} s\nExtra distance\n= speed × extra reaction time\nExtra distance = {v} × {dr}\nExtra distance = {ans} m",
+   "feedback": "Only the thinking distance changes: the braking distance doesn't depend on the driver.\nExtra reaction time = {r2} − {r1}\nExtra reaction time = {dr} s\nExtra distance is speed × extra reaction time.\nExtra distance = {v} × {dr}\nExtra distance = {ans} m",
    "key_terms": [
     "thinking distance",
     "reaction time",
@@ -37361,7 +37361,7 @@
      "ans": "1.4"
     }
    ],
-   "feedback": "Choose a point on line T where the speed is greater than zero, such as its end: {d} m at 30 m/s.\nThinking distance\n= speed × reaction time\n{d} = 30 × reaction time\nReaction time = {d} ÷ 30\nReaction time = {ans} s",
+   "feedback": "Choose a point on line T where the speed is greater than zero, such as its end: {d} m at 30 m/s.\nThinking distance is speed × reaction time.\n{d} = 30 × reaction time\nReaction time = {d} ÷ 30\nReaction time = {ans} s",
    "key_terms": [
     "reaction time",
     "thinking distance"
@@ -38174,7 +38174,7 @@
      "xA": "16.5"
     }
    ],
-   "feedback": "With the same reaction time, the thinking distance is proportional to the speed. Find the reaction time first.\nThinking distance\n= speed × reaction time\n{d1s} = {v1} × reaction time\nReaction time = {d1s} ÷ {v1}\nReaction time = {rt} s\nAt the new speed:\nThinking distance\n= speed × reaction time\nThinking distance = {v2} × {rt}\nThinking distance = {xA} m",
+   "feedback": "With the same reaction time, the thinking distance is proportional to the speed. Find the reaction time first.\nThinking distance is speed × reaction time.\n{d1s} = {v1} × reaction time\nReaction time = {d1s} ÷ {v1}\nReaction time = {rt} s\nAt the new speed:\nThinking distance is speed × reaction time.\nThinking distance = {v2} × {rt}\nThinking distance = {xA} m",
    "key_terms": [
     "thinking distance",
     "reaction time",
@@ -43518,7 +43518,7 @@
      "ans": "4.5"
     }
    ],
-   "feedback": "Total momentum before = total momentum after. Before, only the moving object has momentum.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s",
+   "feedback": "Momentum is conserved: the total before equals the total after. Before, only the moving object has momentum.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -43639,7 +43639,7 @@
      "ans": "0.6"
     }
    ],
-   "feedback": "Total momentum before = total momentum after. Both objects move the same way before, so add their momenta.\np = m × v\nMomentum before:\np = ({mAs} × {uA}) + ({mBs} × {uB})\np = {pA} + {pB}\np = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s",
+   "feedback": "Momentum is conserved: the total before equals the total after. Both objects move the same way before, so add their momenta.\np = m × v\nMomentum before:\np = ({mAs} × {uA}) + ({mBs} × {uB})\np = {pA} + {pB}\np = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -43762,7 +43762,7 @@
      "ans": "−2"
     }
    ],
-   "feedback": "Total momentum before = total momentum after. Right is positive, so the object moving left has a velocity of −{uB} m/s.\np = m × v\nMomentum before:\np = ({mAs} × {uA}) + ({mBs} × −{uB})\np = {pA} − {pB}\np = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s\nA negative answer means they move to the left.",
+   "feedback": "Momentum is conserved: the total before equals the total after. Right is positive, so the object moving left has a velocity of −{uB} m/s.\np = m × v\nMomentum before:\np = ({mAs} × {uA}) + ({mBs} × −{uB})\np = {pA} − {pB}\np = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s\nA negative answer means they move to the left.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -44282,7 +44282,7 @@
      "pAa": "40 000"
     }
    ],
-   "feedback": "Total momentum before = total momentum after. Before, only the first object moves. After, both do.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nFirst object after = {mAs} × {vA}\nFirst object after = {pa} kg m/s\nSecond object after = {pb} − {pa}\nSecond object after = {pBa} kg m/s\n{pBa} = {mBs} × v\nv = {pBa} ÷ {mBs}\nv = {ans} m/s",
+   "feedback": "Momentum is conserved: the total before equals the total after. Before, only the first object moves. After, both do.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nFirst object after = {mAs} × {vA}\nFirst object after = {pa} kg m/s\nSecond object after = {pb} − {pa}\nSecond object after = {pBa} kg m/s\n{pBa} = {mBs} × v\nv = {pBa} ÷ {mBs}\nv = {ans} m/s",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -44424,7 +44424,7 @@
      "pAa": "30 000"
     }
    ],
-   "feedback": "Total momentum before = total momentum after. Before, only the first object moves. After, both do.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nSecond object after = {mBs} × {vB}\nSecond object after = {pB} kg m/s\nFirst object after = {pb} − {pB}\nFirst object after = {pAa} kg m/s\n{pAa} = {mAs} × v\nv = {pAa} ÷ {mAs}\nv = {ans} m/s",
+   "feedback": "Momentum is conserved: the total before equals the total after. Before, only the first object moves. After, both do.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nSecond object after = {mBs} × {vB}\nSecond object after = {pB} kg m/s\nFirst object after = {pb} − {pB}\nFirst object after = {pAa} kg m/s\n{pAa} = {mAs} × v\nv = {pAa} ÷ {mAs}\nv = {ans} m/s",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -44567,7 +44567,7 @@
      "pAa": "2.4"
     }
    ],
-   "feedback": "Total momentum before = total momentum after. Right is positive, so A's velocity after is −{vA} m/s.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nA after = {mAs} × −{vA}\nA after = −{pa} kg m/s\nB after = {pb} − (−{pa})\nB after = {pBa} kg m/s\n{pBa} = {mBs} × v\nv = {pBa} ÷ {mBs}\nv = {ans} m/s\nB gains more momentum than A had, because A's momentum reverses.",
+   "feedback": "Momentum is conserved: the total before equals the total after. Right is positive, so A's velocity after is −{vA} m/s.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nA after = {mAs} × −{vA}\nA after = −{pa} kg m/s\nB after = {pb} − (−{pa})\nB after = {pBa} kg m/s\n{pBa} = {mBs} × v\nv = {pBa} ÷ {mBs}\nv = {ans} m/s\nB gains more momentum than A had, because A's momentum reverses.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -45044,7 +45044,7 @@
      "ans": "0.75"
     }
    ],
-   "feedback": "Total momentum before = total momentum after. Before, only the first object moves.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nAfter, both move together at {v} m/s.\n{pb} = total mass × {v}\nTotal mass = {pb} ÷ {v}\nTotal mass = {mt} kg\nTake away the first object's mass.\nMass = {mt} − {mAs}\nMass = {ans} kg",
+   "feedback": "Momentum is conserved: the total before equals the total after. Before, only the first object moves.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nAfter, both move together at {v} m/s.\n{pb} = total mass × {v}\nTotal mass = {pb} ÷ {v}\nTotal mass = {mt} kg\nTake away the first object's mass.\nMass = {mt} − {mAs}\nMass = {ans} kg",
    "key_terms": [
     "conservation of momentum",
     "mass"
@@ -45295,7 +45295,7 @@
      }
     ]
    },
-   "feedback": "Total momentum before = total momentum after. With m for each trolley:\nm × 4 = 2m × v\nv = 4 ÷ 2\nv = 2 m/s",
+   "feedback": "Momentum is conserved: the total before equals the total after. With m for each trolley:\nm × 4 = 2m × v\nv = 4 ÷ 2\nv = 2 m/s",
    "key_terms": [
     "conservation of momentum"
    ],
@@ -46651,7 +46651,7 @@
      "ans": "750"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {v}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {t}\nF = {ans} N",
+   "feedback": "Force = change in momentum ÷ time. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {v}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\nF = {dp} ÷ {t}\nF = {ans} N",
    "key_terms": [
     "force",
     "change in momentum",
@@ -46775,7 +46775,7 @@
      "ans": "6000"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time. The speed changes from {u} m/s to {v} m/s, by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {t}\nF = {ans} N",
+   "feedback": "Force = change in momentum ÷ time. The speed changes from {u} m/s to {v} m/s, by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\nF = {dp} ÷ {t}\nF = {ans} N",
    "key_terms": [
     "force",
     "change in momentum",
@@ -46901,7 +46901,7 @@
      "ans": "5400"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time. Change ms to s first: {tr} ms is {ts_} s. The speed changes by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\nF = {dp} ÷ {ts_}\nF = {ans} N",
+   "feedback": "Force = change in momentum ÷ time. Change ms to s first: {tr} ms is {ts_} s. The speed changes by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\nF = {dp} ÷ {ts_}\nF = {ans} N",
    "key_terms": [
     "force",
     "change in momentum",
@@ -47038,7 +47038,7 @@
      "cv": ""
     }
    ],
-   "feedback": "Force = change in momentum ÷ time. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
+   "feedback": "Force = change in momentum ÷ time. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
    "key_terms": [
     "force",
     "change in momentum",
@@ -47173,7 +47173,7 @@
      "cv": "2.5 kN is 2500 N. "
     }
    ],
-   "feedback": "Force = change in momentum ÷ time. Change kN to N first: {cv}It comes to rest, so the size of the change in momentum is m × u.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
+   "feedback": "Force = change in momentum ÷ time. Change kN to N first: {cv}It comes to rest, so the size of the change in momentum is m × u.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
    "key_terms": [
     "force",
     "change in momentum",
@@ -47309,7 +47309,7 @@
      "cv": "7 kN is 7000 N. "
     }
    ],
-   "feedback": "Force = change in momentum ÷ time. Use the force in N. {cv}The speed changes by {dv} m/s, so the size of the change in momentum is m × {dv}.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = change in momentum ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {tS} s\n= {ans} ms\n1 s is 1000 ms.",
+   "feedback": "Force = change in momentum ÷ time. Use the force in N. {cv}The speed changes by {dv} m/s, so the size of the change in momentum is m × {dv}.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {tS} s\n= {ans} ms\n1 s is 1000 ms.",
    "key_terms": [
     "force",
     "change in momentum",
@@ -47421,7 +47421,7 @@
      "ans": "300"
     }
    ],
-   "feedback": "The direction reverses, so the speeds add: the size of the change in velocity is {u} + {v}, not {u} − {v}.\nChange in velocity = {u} + {v}\nChange in velocity = {dvv} m/s\nChange in momentum = {m} × {dvv}\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. The time must be in s: {tms} ms is {tS} s.\nF = change in momentum ÷ t\nF = {dp} ÷ {tS}\nF = {ans} N",
+   "feedback": "The direction reverses, so the speeds add: the size of the change in velocity is {u} + {v}, not {u} − {v}.\nChange in velocity = {u} + {v}\nChange in velocity = {dvv} m/s\nChange in momentum = {m} × {dvv}\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. The time must be in s: {tms} ms is {tS} s.\nF = (mv − mu) ÷ t\nF = {dp} ÷ {tS}\nF = {ans} N",
    "key_terms": [
     "force",
     "change in momentum",
@@ -47539,7 +47539,7 @@
      "ans": "30"
     }
    ],
-   "feedback": "Work in kg and s: {mg} g is {Ms} kg and {tms} ms is {tS} s.\nF = change in momentum ÷ t\n{F} = change in momentum ÷ {tS}\nChange in momentum = {F} × {tS}\nChange in momentum = {dp} kg m/s\nThe ball started at rest, so this is its momentum just after it is hit.\np = m × v\n{dp} = {Ms} × v\nv = {dp} ÷ {Ms}\nv = {ans} m/s",
+   "feedback": "Work in kg and s: {mg} g is {Ms} kg and {tms} ms is {tS} s.\nF = (mv − mu) ÷ t\n{F} = change in momentum ÷ {tS}\nChange in momentum = {F} × {tS}\nChange in momentum = {dp} kg m/s\nThe ball started at rest, so this is its momentum just after it is hit.\np = m × v\n{dp} = {Ms} × v\nv = {dp} ÷ {Ms}\nv = {ans} m/s",
    "key_terms": [
     "force",
     "change in momentum",
@@ -52163,7 +52163,7 @@
      "xA": "42"
     }
    ],
-   "feedback": "Moment\n= force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
+   "feedback": "Use the perpendicular distance from the pivot.\nMoment = force × distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
    "key_terms": [
     "moment",
     "perpendicular distance"
@@ -52278,7 +52278,7 @@
      "xA": "68"
     }
    ],
-   "feedback": "{dcs} cm is {dm} m.\nMoment\n= force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
+   "feedback": "{dcs} cm is {dm} m.\nUse the perpendicular distance from the pivot.\nMoment = force × distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
    "key_terms": [
     "moment",
     "perpendicular distance"
@@ -52400,7 +52400,7 @@
      "xA": "200"
     }
    ],
-   "feedback": "First the weight.\nW = m × g\nW = {mks} × 10\nW = {Fs} N\n{dcs} cm is {dm} m.\nMoment\n= force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
+   "feedback": "First the weight.\nW = m × g\nW = {mks} × 10\nW = {Fs} N\n{dcs} cm is {dm} m.\nUse the perpendicular distance from the pivot.\nMoment = force × distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m",
    "key_terms": [
     "moment",
     "perpendicular distance"
@@ -52510,7 +52510,7 @@
      "xA": "80"
     }
    ],
-   "feedback": "Moment\n= force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
+   "feedback": "Use the perpendicular distance from the pivot.\nMoment = force × distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
    "key_terms": [
     "moment",
     "rearranging"
@@ -52619,7 +52619,7 @@
      "xA": "30"
     }
    ],
-   "feedback": "{xs} cm is {xm} m.\nMoment\n= force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
+   "feedback": "{xs} cm is {xm} m.\nUse the perpendicular distance from the pivot.\nMoment = force × distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
    "key_terms": [
     "moment",
     "rearranging"
@@ -52729,7 +52729,7 @@
      "xA": "55"
     }
    ],
-   "feedback": "Moment\n= force × perpendicular distance\n{Ms} = {xs} × distance\nDistance = {Ms} ÷ {xs}\nDistance = {dm} m\nThe moment is in N m, so this distance is in m. There are 100 cm in 1 m.\nDistance = {dm} × 100\nDistance = {xA} cm",
+   "feedback": "Use the perpendicular distance from the pivot.\nMoment = force × distance\n{Ms} = {xs} × distance\nDistance = {Ms} ÷ {xs}\nDistance = {dm} m\nThe moment is in N m, so this distance is in m. There are 100 cm in 1 m.\nDistance = {dm} × 100\nDistance = {xA} cm",
    "key_terms": [
     "moment",
     "rearranging"

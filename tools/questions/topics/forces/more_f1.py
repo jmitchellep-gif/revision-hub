@@ -416,7 +416,7 @@ multi("S8-28", "P1.17", 2,
        o("A heavier engine that gives the same driving force", why="More mass with the same force gives less acceleration: F = m × a."),
        o("A bigger fuel tank, filled right up", why="The extra fuel adds mass, so the same force gives less acceleration."),
        o("Starting from a higher speed", why="Speed isn't in F = m × a. If anything, more air resistance at a higher speed makes the resultant force, and so the acceleration, smaller.")],
-      "Resultant force = m × a. Less mass, or a bigger resultant force (less friction taken away from the driving force), gives a bigger acceleration.",
+      "F = m × a, where F is the resultant force. Less mass, or a bigger resultant force (less friction taken away from the driving force), gives a bigger acceleration.",
       ["acceleration", "resultant force", "mass"])
 
 twotier("S8-29", "P1.17", 3,

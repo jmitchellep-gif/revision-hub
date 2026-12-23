@@ -923,15 +923,15 @@ _wk("S68-10",
     lambda v: {"Fs": _num_before(v["desc"], "N"), "mAs": _num_before(v["desc"].split("pushes")[0], "kg"),
                "xA": ("%.1f" % v["answer"]) if "2.0 kg" in v["desc"] else _wn(v["answer"])})
 
-_MOM = "Moment\n= force × perpendicular distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m"
+_MOM = "Use the perpendicular distance from the pivot.\nMoment = force × distance\nMoment = {Fs} × {dm}\nMoment = {xA} N m"
 _wk("S69-01", {"a": _MOM, "b": "{dcs} cm is {dm} m.\n" + _MOM,
                "c": "First the weight.\nW = m × g\nW = {mks} × 10\nW = {Fs} N\n{dcs} cm is {dm} m.\n" + _MOM},
     lambda v: {"Fs": _nf(v["F"]), "dm": _num_before(v["desc"], "m") if "dc" not in v else _nf(v["d"]),
                "dcs": _num_before(v["desc"], "cm") if "dc" in v else "", "mks": _num_before(v["desc"], "kg") if "m" in v else ""})
 
-_wk("S69-02", {"a": "Moment\n= force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
-               "b": "{xs} cm is {xm} m.\nMoment\n= force × perpendicular distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
-               "c": "Moment\n= force × perpendicular distance\n{Ms} = {xs} × distance\nDistance = {Ms} ÷ {xs}\nDistance = {dm} m\n"
+_wk("S69-02", {"a": "Use the perpendicular distance from the pivot.\nMoment = force × distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
+               "b": "{xs} cm is {xm} m.\nUse the perpendicular distance from the pivot.\nMoment = force × distance\n{Ms} = force × {xm}\nForce = {Ms} ÷ {xm}\nForce = {xA} N",
+               "c": "Use the perpendicular distance from the pivot.\nMoment = force × distance\n{Ms} = {xs} × distance\nDistance = {Ms} ÷ {xs}\nDistance = {dm} m\n"
                     "The moment is in N m, so this distance is in m. There are 100 cm in 1 m.\nDistance = {dm} × 100\nDistance = {xA} cm"},
     lambda v: {"Ms": _nf(v["M"]), "xs": _nf(v["x"]), "xm": _nf(v["x"] / 100) if "cm from" in v["desc"] else _nf(v["x"]),
                "dm": _wn(v["M"] / v["x"])})
