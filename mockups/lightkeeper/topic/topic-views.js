@@ -480,9 +480,12 @@ function partClick(e, s, pid){
 /* ---------- Topic review (timed) ---------- */
 // Section A: one of our own questions per spec point (multiple choice, typed or calculation), auto-marked.
 // Section B: released exam parts, about as many marks again, one star after another. ~1 min per mark, 25% extra time.
-// Unanswered = 0 at time-out; the clock stops at Submit; marking is never timed (John, 16 Dec).
-var RV = null;
+// The clock stops at Submit; marking is never timed (John, 16 Dec). The timer can be paused (the questions hide) or
+// turned off (John, 23 Dec); time running out doesn't end the test: answers first given after it are marked so.
+var RV = null, RVS = {};   // the test on screen; the topic review and the paper keep their own, so leaving one never loses the other
 function extraTime(){ try { var p = JSON.parse(localStorage.getItem("lk-profile")) || {}; return !!p.extra; } catch (e) { return false; } }
+// extra time as a fraction: the profile's own amount when it has one (extraPct), else 25%
+function extraPct(){ try { var p = JSON.parse(localStorage.getItem("lk-profile")) || {}; return p.extra ? (+p.extraPct > 0 ? +p.extraPct : 25) : 0; } catch (e) { return 0; } }
 function setExtra(v){ try { var p = JSON.parse(localStorage.getItem("lk-profile")) || {}; p.extra = !!v; localStorage.setItem("lk-profile", JSON.stringify(p)); } catch (e) {} }
 function buildReview(){
   var A = [];
@@ -503,20 +506,19 @@ function buildReview(){
   var total = aMarks + bMarks;
   return {A: A, B: B, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
 }
-function reviewSecs(){ return Math.round(RV.mins * 60 * (extraTime() ? 1.25 : 1)); }
+function reviewSecs(){ return Math.round(RV.mins * 60 * (1 + extraPct() / 100)); }
 function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
 function renderReviewIntro(){
-  if (!RV || RV.submitted) RV = buildReview();
+  if (!RV || RV.submitted) RV = RVS.review = buildReview();
   var x = extraTime();
   $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">Topic review: ' + esc(TOPIC) + '</h1><div class="pts">All ' + S.length + ' stars · timed</div></div></div>' +
     '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.A.length + '</b><span>quick questions, one per spec point</span></div><div class="stat"><b>' + RV.B.length + '</b><span>real exam question parts</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div><div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes</span></div></div>' +
-    '<p>About one minute per mark, like the real exam. No hints. Anything unanswered when time runs out scores zero. You mark the written answers yourself afterwards, with no clock.</p>' +
-    '<label class="xt"><input type="checkbox" data-extra' + (x ? " checked" : "") + '> I get extra time (25% more)</label>' +
-    '<div class="acts"><button class="btn main" data-start>Start the review</button></div></section>';
+    '<p>One minute per mark, like the real exam. No hints. The timer is what exam conditions mean; you can pause it or turn it off. You mark the written answers yourself afterwards, with no clock.</p>' +
+    xtLabel(x) + '<div class="acts"><button class="btn main" data-start>Start the review</button></div></section>';
 }
 function aItemHTML(a, k, lock){
   var it = a.item, v = M.variantOf ? M.variantOf(it, a.vi) : (it.variants ? it.variants[a.vi] : {});
-  var h = '<div class="ritem" data-a="' + k + '"><div class="rn">' + (k + 1) + '</div><div class="rb"><p class="q">' + rich(M.fill(it.stem, v)) + '</p>';
+  var h = '<div class="ritem" data-a="' + k + '"><div class="rn">' + (k + 1) + '</div><div class="rb">' + (lock ? afterTag("a", k) : '') + '<p class="q">' + rich(M.fill(it.stem, v)) + '</p>';
   if (it.type === "mcq"){
     h += '<div class="opts">' + a.order.map(function(oi){ var o = it.options[oi], on = a.resp === oi, cls = on ? " on" : "", mk = "";
       if (lock){ if (o.ok){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }
@@ -531,9 +533,11 @@ function aItemHTML(a, k, lock){
   return h + '</div></div>';
 }
 function bItemHTML(b, k, lock){
-  var p = b.part;
-  var h = '<div class="ritem" data-b="' + k + '"><div class="rn">' + (RV.A.length + k + 1) + '</div><div class="rb"><div class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div>' +
-    contextHTML(p) + '<div class="qtext" data-check="question">' + para(p.text) + '</div>';
+  var p = b.part, paper = RV.kind === "paper";
+  var h = '<div class="ritem' + (paper ? " ppart" : "") + '" data-b="' + k + '"><div class="rn">' + (paper ? esc(p.label.replace(/^\d+/, "")) : RV.A.length + k + 1) + '</div><div class="rb">' + (lock ? afterTag("b", k) : '') +
+    (paper ? '<div class="src">' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div>' + (b.stem ? '<div class="stem">' + para(b.stem) + '</div>' : '')
+           : '<div class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div>' + contextHTML(p)) +
+    '<div class="qtext" data-check="question">' + para(p.text) + '</div>';
   if (p.opts.length){
     h += '<div class="opts">' + p.opts.map(function(o){ var on = b.pick === o[0], cls = on ? " on" : "", mk = "";
       if (lock){ if (o[0] === p.key){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }
@@ -547,20 +551,38 @@ function bItemHTML(b, k, lock){
   }
   return h + '</div></div>';
 }
-function renderReviewTest(){
-  var h = '<div class="timer" id="timer"><span class="lab">Topic review: ' + esc(TOPIC) + '</span><span class="clock" id="clock"></span><button class="btn done" data-submit>Submit</button></div>' +
-    '<h2 class="sec">Section A: quick questions</h2>' + RV.A.map(function(a, k){ return aItemHTML(a, k, false); }).join("") +
+function timerBar(){
+  var b = RV.paused ? '<button class="btn main" data-resume>Resume</button>' : '<button class="btn" data-pause title="Pause the timer" aria-label="Pause">' + ic("pause") + '<span class="w">Pause</span></button>';
+  return '<div class="timer" id="timer"><span class="lab">' + esc(RV.kind === "paper" ? RV.title : "Topic review: " + TOPIC) + '</span>' +
+    (RV.off ? '<span class="clock off">Timer off</span><button class="btn" data-toff>Timer on</button>'
+            : '<span class="clock" id="clock"></span>' + b + '<button class="btn" data-toff title="Turn the timer off" aria-label="Timer off">' + ic("clock") + '<span class="w">Timer off</span></button>') +
+    '<button class="btn done" data-submit>Submit</button></div>';
+}
+function testBody(){
+  if (RV.kind === "paper") return paperBody(false);
+  return '<h2 class="sec">Section A: quick questions</h2>' + RV.A.map(function(a, k){ return aItemHTML(a, k, false); }).join("") +
     '<h2 class="sec">Section B: exam questions</h2>' + RV.B.map(function(b, k){ return bItemHTML(b, k, false); }).join("");
-  $("#main").innerHTML = h;
+}
+function renderReviewTest(){
+  $("#main").innerHTML = timerBar() + (RV.paused ? '<section class="box paused"><h2>Paused</h2><p>The questions are hidden until you resume. The clock has stopped.</p></section>' : testBody());
   tick();
 }
+// seconds left, allowing for time spent paused; below zero once time is up
+function leftSecs(){ var now = RV.paused ? RV.pausedAt : Date.now(); return (RV.endAt + RV.pauseMs - now) / 1000; }
 function tick(){
   if (!RV || RV.submitted) return;
-  var left = (RV.endAt - Date.now()) / 1000, c = $("#clock");
-  if (c) c.textContent = fmt(left) + " left";
-  if (left <= 0){ submitReview(); return; }
-  clearTimeout(RV.timer); RV.timer = setTimeout(tick, 500);
+  var left = leftSecs(), c = $("#clock");
+  if (left <= 0 && !RV.over){ readReview(); RV.over = true; RV.inTime = answeredNow(); }
+  if (c){ c.textContent = left > 0 ? fmt(left) + " left" : "Time's up · " + fmt(-left) + "\u00a0over"; c.classList.toggle("up", left <= 0); }
+  clearTimeout(RV.timer); if (!RV.paused) RV.timer = setTimeout(tick, 500);
 }
+// which answers have something in them: at time-up this marks the later ones as given after time
+function answeredNow(){
+  return {a: RV.A.map(function(a){ return !!(a.resp != null && a.resp !== "" && !(a.resp.value === "")); }),
+          b: RV.B.map(function(b){ return !!(b.pick || String(b.ans || "").trim() || String(b.fin || "").trim()); })};
+}
+function afterTime(kind, k){ if (!RV.inTime) return false; var now = answeredNow(); return now[kind][k] && !RV.inTime[kind][k]; }
+function afterTag(kind, k){ return afterTime(kind, k) ? '<span class="late">' + ic("clock") + 'Answered after time</span>' : ''; }
 function readReview(){
   document.querySelectorAll("[data-a]").forEach(function(el){ var a = RV.A[+el.dataset.a], t;
     if ((t = el.querySelector("[data-atext]"))) a.resp = t.value;
@@ -568,7 +590,8 @@ function readReview(){
   document.querySelectorAll("[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b], t = el.querySelector("[data-bans]"), f = el.querySelector("[data-bfin]"); if (t) b.ans = t.value; if (f) b.fin = f.value; });
 }
 function submitReview(){
-  readReview(); clearTimeout(RV.timer); RV.submitted = true; RV.took = Math.round((Date.now() - RV.started) / 1000);
+  if (RV.paused){ RV.pauseMs += Date.now() - RV.pausedAt; RV.paused = false; }
+  if (!RV.paused) readReview(); clearTimeout(RV.timer); RV.submitted = true; RV.took = Math.round((Date.now() - RV.started - RV.pauseMs) / 1000);
   RV.A.forEach(function(a){ a.res = a.resp == null || a.resp === "" ? {ok: false, why: ""} : M.markItem(a.item, a.vi, a.resp); });
   RV.B.forEach(function(b){ var p = b.part; if (p.ans && finalRight(p, b.fin)){ b.auto = b.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) b.ticks[i] = true; }); } });
   renderReviewResults(); window.scrollTo(0, 0);
@@ -587,7 +610,8 @@ function renderReviewResults(){
   S.forEach(function(s){ got += by[s.id].got; of += by[s.id].of; open += by[s.id].open; });
   var rows = S.map(function(s){ var r = by[s.id], pc = r.of ? Math.round(100 * r.got / r.of) : 0;
     return '<tr><td><a href="#' + s.id + '">' + esc(s.name) + '</a></td><td><b>' + r.got + '</b> of ' + r.of + '</td><td><span class="bar"><i style="width:' + pc + '%"></i></span>' + pc + '%' + (r.open ? ' <span class="small">(' + r.open + ' to mark)</span>' : '') + '</td></tr>'; }).join("");
-  var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">Topic review: your results</h1><div class="pts">Took ' + fmt(RV.took) + ' of ' + fmt(reviewSecs()) + '</div></div></div>' +
+  if (RV.kind === "paper"){ renderPaperResults(got, of, open); return; }
+  var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">Topic review: your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
     '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks so far</span></div><div class="stat"><b>' + open + '</b><span>written answers to mark</span></div></div>' +
     (open ? '<p>Mark your written answers in Section B below. The clock has stopped.</p>' : '') +
     '<table class="rtab"><thead><tr><th>Star</th><th>Marks</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>' +
@@ -596,12 +620,25 @@ function renderReviewResults(){
     '<h2 class="sec">Section B: exam questions</h2>' + RV.B.map(function(b, k){ return bItemHTML(b, k, true); }).join("");
   $("#main").innerHTML = h;
 }
+// how the clock went, in one line: "Took 31:20 of 45:00", plus "paused", "timer off" or "4:10 over time"
+function timeLine(){
+  var t = "Took " + fmt(RV.took) + " of " + fmt(reviewSecs()), x = [];
+  if (RV.everOff) x.push("timer off for part of it"); else if (RV.everPaused) x.push("paused");
+  if (RV.over) x.push(RV.took > reviewSecs() ? fmt(RV.took - reviewSecs()) + " over time" : "over time");
+  return t + (x.length ? " · " + x.join(" · ") : "");
+}
 function reviewClick(e){
   var t;
-  if (e.target.closest("[data-extra]")){ setExtra(e.target.closest("[data-extra]").checked); renderReviewIntro(); return; }
-  if (e.target.closest("[data-start]")){ RV.started = Date.now(); RV.endAt = RV.started + reviewSecs() * 1000; renderReviewTest(); window.scrollTo(0, 0); return; }
+  if (e.target.closest("[data-extra]")){ setExtra(e.target.closest("[data-extra]").checked); if (RV && RV.kind === "paper") renderPaperIntro(); else renderReviewIntro(); return; }
+  if (e.target.closest("[data-start]")){ RV.started = Date.now(); RV.endAt = RV.started + reviewSecs() * 1000; RV.pauseMs = 0; renderReviewTest(); window.scrollTo(0, 0); return; }
+  if (e.target.closest("[data-gwhy]")){ RV.why = !RV.why; keepScroll(renderReviewResults); return; }
   if (e.target.closest("[data-submit]")){ submitReview(); return; }
   if (!RV) return;
+  if (!RV.submitted && RV.started){
+    if (e.target.closest("[data-pause]")){ readReview(); RV.paused = true; RV.everPaused = true; RV.pausedAt = Date.now(); clearTimeout(RV.timer); keepScroll(renderReviewTest); return; }
+    if (e.target.closest("[data-resume]")){ RV.pauseMs += Date.now() - RV.pausedAt; RV.paused = false; keepScroll(renderReviewTest); return; }
+    if (e.target.closest("[data-toff]")){ if (RV.paused){ RV.pauseMs += Date.now() - RV.pausedAt; RV.paused = false; } readReview(); RV.off = !RV.off; if (RV.off) RV.everOff = true; keepScroll(renderReviewTest); return; }
+  }
   if (!RV.submitted){
     if ((t = e.target.closest("[data-aopt]"))){ readReview(); var a = RV.A[+t.closest("[data-a]").dataset.a]; a.resp = +t.dataset.aopt; t.closest(".opts").querySelectorAll(".opt").forEach(function(b){ b.classList.toggle("on", b === t); }); return; }
     if ((t = e.target.closest("[data-bopt]"))){ var b = RV.B[+t.closest("[data-b]").dataset.b]; b.pick = t.dataset.bopt; t.closest(".opts").querySelectorAll(".opt").forEach(function(x){ x.classList.toggle("on", x === t); }); return; }
@@ -614,10 +651,83 @@ function reviewClick(e){
     bd.done = true; keepScroll(renderReviewResults); return; }
   if (e.target.closest("[data-guided-r]")){ setGuided(!getGuided()); keepScroll(renderReviewResults); return; }
   if (e.target.closest("[data-rsave]") && !RV.saved){
-    var by = reviewScore(); S.forEach(function(s){ if (by[s.id].of) saveResult({star: s.id, kind: "Topic review", got: by[s.id].got, of: by[s.id].of, date: today()}); });
+    var by = reviewScore(); S.forEach(function(s){ if (by[s.id].of) saveResult({star: s.id, kind: RV.kind === "paper" ? "Paper" : "Topic review", got: by[s.id].got, of: by[s.id].of, date: today()}); });
+    if (RV.kind === "paper") savePaper();
     RV.saved = true; keepScroll(renderReviewResults); return;
   }
 }
+/* ---------- papers (John, 23 Dec): whole exam questions, 30+ marks, timed, with an estimated grade ---------- */
+var SLUG = (window.COSMOS_PAGE || {}).slug || "";
+function paperDef(){ var l = (window.COSMOS_PAPERS || {})[SLUG]; return l && l[0]; }
+var ROMAN = {i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8};
+// "5(c)(ii)" sorts after "5(c)(i)" and before "5(d)"
+function labelKey(l){ return (String(l).match(/\(([a-z]+)\)/g) || []).map(function(x, i){ x = x.slice(1, -1); return i === 0 ? ("0" + (x.charCodeAt(0) - 96)).slice(-2) : ("0" + (ROMAN[x] || 0)).slice(-2); }).join("."); }
+function buildPaper(){
+  var d = paperDef(), all = [].concat.apply([], S.map(function(s){ return partsOf(s.id); })), B = [], qs = [];
+  d.qs.forEach(function(q, n){
+    var ps = all.filter(function(p){ return p.id.replace(/(Q\d+).*/, "$1") === q; }).sort(function(a, b){ return labelKey(a.label) < labelKey(b.label) ? -1 : 1; });
+    var seen = [], first = B.length;
+    ps.forEach(function(p){
+      // each part shows only the set-up it adds; earlier parts are above it on the paper (and their answers are not given)
+      var add = String(p.stem || "").split(/\n{2,}/).filter(function(x){ return x.trim() && seen.indexOf(x) < 0; });
+      seen = seen.concat(add);
+      B.push({part: p, ans: "", pick: null, ticks: {}, done: false, stem: add.join("\n\n"), q: n});
+    });
+    qs.push({n: n + 1, from: ps[0].paper, marks: ps.reduce(function(a, p){ return a + p.marks; }, 0), first: first});
+  });
+  var total = B.reduce(function(a, b){ return a + b.part.marks; }, 0);
+  return {kind: "paper", id: d.id, title: d.title, A: [], B: B, qs: qs, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
+}
+function xtLabel(x){ return '<label class="xt"><input type="checkbox" data-extra' + (x ? " checked" : "") + '> I get extra time (' + (extraPct() || 25) + '% more)</label>'; }
+function renderPaperIntro(){
+  if (!RV || RV.submitted) RV = RVS.paper = buildPaper();
+  var x = extraTime();
+  $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + RV.qs.length + ' whole questions from past papers · timed</div></div></div>' +
+    '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.qs.length + '</b><span>exam questions</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div><div class="stat"><b>' + fmt(reviewSecs()) + '</b><span>minutes' + (x ? ', with your extra time' : '') + '</span></div></div>' +
+    '<p>One minute per mark, like the real exam. The timer is what exam conditions mean; you can pause it or turn it off. You mark the written answers yourself afterwards, with no clock.</p>' +
+    '<p>A paper of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>' +
+    xtLabel(x) + '<div class="acts"><button class="btn main" data-start>Start the paper</button></div></section>';
+}
+function paperBody(lock){
+  return RV.qs.map(function(q){
+    var h = '<h2 class="sec">Question ' + q.n + '<span class="qfrom">' + esc(q.from) + ' · ' + q.marks + ' marks</span></h2>';
+    RV.B.forEach(function(b, k){ if (b.q === q.n - 1) h += bItemHTML(b, k, lock); });
+    return h; }).join("");
+}
+// the estimated grade: the student's percentage against Pearson's boundaries averaged as percentages (grade-boundaries.js)
+function gradeTable(){ var G = window.COSMOS_GRADES || {}; return route() === "4SD0" ? G["4SD0"] : G["4PH1"]; }
+function gradeFor(pc){ var g = gradeTable(); if (!g) return null; for (var i = 0; i < g.grades.length; i++) if (pc >= g.pct[i]) return g.grades[i]; return "U"; }
+function selfMarked(){ return RV.B.filter(function(b){ return !b.part.opts.length && !b.auto; }).length; }
+function gradeWhy(){
+  var g = gradeTable(), dsa = route() === "4SD0";
+  return '<div class="gwhy"><p>Your percentage is compared with the lowest percentage for each grade in Pearson\'s published grade boundaries, averaged over ' + g.series.length + ' exam series (' + esc(g.series[0]) + ' to ' + esc(g.series[g.series.length - 1]) + ').' +
+    (dsa ? ' Double Award grades come from the biology, chemistry and physics papers together, so this is the grade you would get if your other two sciences went the same way.' : ' A real grade comes from both papers, 1P and 2P, and from where Pearson sets the boundaries that year.') +
+    ' Questions picked from different papers are not one real paper, so treat the grade as a guide.</p>' +
+    '<table class="gtab"><thead><tr><th>Grade</th>' + g.grades.map(function(x){ return '<th>' + esc(x) + '</th>'; }).join("") + '</tr></thead><tbody><tr><th>From</th>' + g.pct.map(function(x){ return '<td>' + Math.round(x) + '%</td>'; }).join("") + '</tr></tbody></table></div>';
+}
+function renderPaperResults(got, of, open){
+  var pc = of ? Math.round(100 * got / of) : 0, sm = selfMarked(), flags = [];
+  if (RV.everOff) flags.push("Untimed"); else if (RV.everPaused) flags.push("Paused");
+  if (RV.over) flags.push("Over time");
+  var gr = open ? '' : gradeFor(100 * got / of);
+  var gbox = open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
+    : '<div class="stat grade"><b>' + esc(gr) + '</b><span>estimated grade' + (flags.length ? ' · ' + flags.join(" · ") : '') + (sm ? ' · you marked ' + sm + ' of ' + RV.B.length + ' parts yourself' : '') + '</span></div>';
+  var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + ': your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
+    '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div><div class="stat"><b>' + pc + '%</b><span>' + (open ? 'so far' : 'of the marks') + '</span></div>' + gbox + '</div>' +
+    (open ? '<p>Mark your written answers below: ' + open + ' to go. The clock has stopped.</p>'
+          : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. Your real grade depends on whole papers. <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
+            '<div class="acts"><button class="btn done" data-rsave' + (RV.saved ? " disabled" : "") + '>' + (RV.saved ? "Saved to your stars" : "Save to your stars") + '</button></div>') +
+    '</section>' + paperBody(true);
+  $("#main").innerHTML = h;
+}
+// a finished paper: kept on this device beside the star results (the hub saves results itself; see hub thread)
+function savePaper(){
+  var by = reviewScore(), got = 0, of = 0; S.forEach(function(s){ got += by[s.id].got; of += by[s.id].of; });
+  var r = {paper: RV.id, t: Date.now(), date: today(), got: got, of: of, grade: gradeFor(100 * got / of), route: route(),
+    timer: RV.everOff ? "off" : RV.everPaused ? "paused" : "on", over: !!RV.over, self: selfMarked()};
+  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push(r); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
+}
+window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); }
 window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.matches && e.target.matches("[data-atext],[data-anum]")) e.preventDefault(); });
 
@@ -625,7 +735,8 @@ window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.targe
 window.COSMOS_VIEWS = {
   route: function(h){
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
-    if (h === "review"){ renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted) renderReviewResults(); else renderReviewIntro(); return true; }
+    if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
+    if (h === "review"){ RV = RVS.review || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted) renderReviewResults(); else renderReviewIntro(); return true; }
     if (!m || !STAR[m[1]]) return false;
     var s = STAR[m[1]];
     if (m[2] === "spot"){ location.replace(checkUrl(s.id, "spot")); return true; }
@@ -638,7 +749,7 @@ window.COSMOS_VIEWS = {
   click: function(e){
     var h = location.hash.slice(1), m = h.match(/^(S\d+)\/exam\/(.+)$/);
     if (m && STAR[m[1]]) { partClick(e, STAR[m[1]], decodeURIComponent(m[2])); return; }
-    if (h === "review") reviewClick(e);
+    if (h === "review" || h === "paper") reviewClick(e);
   },
   parts: partsOf, results: results
 };

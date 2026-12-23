@@ -53,6 +53,8 @@ var I = {
   part: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor"/>',
   todo: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>',
   left: '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  pause: '<path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  clock: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.8"/>'
 };
 function ic(n, cls){ return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '>' + I[n] + '</svg>'; }
@@ -98,6 +100,7 @@ function renderNav(cur){
     h += '<a class="item' + (cur === s.id ? " on" : "") + '" href="#' + s.id + '"><span class="id">' + s.id + '</span><span class="nm">' + esc(s.name) + '</span>' + '<span class="st ' + DEMO[s.id].state + '" title="' + stateWord(s.id) + '">' + ic(stateIcon(s.id)) + '</span></a>';
   });
   h += '<a class="item rv' + (cur === "review" ? " on" : "") + '" href="#review">' + ic("check", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic review</span></a>';
+  if (((window.COSMOS_PAPERS || {})[PAGE.slug] || []).length) h += '<a class="item rv' + (cur === "paper" ? " on" : "") + '" href="#paper">' + ic("paper", "").replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Paper</span></a>';
   document.getElementById("nav").innerHTML = '<h2>' + esc(PAGE.name) + '</h2>' + h;
   var nav = document.getElementById("nav"), on = nav.querySelector("a.item.on");   // phones: keep the current star in view in the strip
   if (on && window.innerWidth <= 760) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;

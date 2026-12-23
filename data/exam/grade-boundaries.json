@@ -1,0 +1,36 @@
+{
+ "_about": "Pearson's published subject grade boundaries (raw marks) for the series below, copied from Pearson's own PDFs on 23 Dec 2026. The website turns each into a percentage of the maximum mark and averages the series marked \"use\": true (tools/topic/gen_boundaries.py writes mockups/lightkeeper/grade-boundaries.js). To update: add a series with its source, run the script. Papers 1P and 2P only; the R (alternative timezone) papers have their own, very similar, boundaries and are left out. Nov 2021 to Jan 2023 are kept but not used: boundaries in those series were far lower than before or since (grade 4 at 34 to 57 marks of 180, against 65 to 90 in the others), as grading returned to normal after the pandemic.",
+ "4PH1": {
+  "max": 180,
+  "grades": ["9", "8", "7", "6", "5", "4", "3", "2", "1"],
+  "series": [
+   {"series": "June 2019", "use": true, "b": [135, 115, 96, 85, 75, 65, 54, 43, 33], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/1906-igcse-9-1-subject-grade-boundaries.pdf"},
+   {"series": "November 2021", "use": false, "b": [125, 103, 81, 65, 49, 34, 27, 20, 13], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/2111_intGCSE_(9-1)_Subject_Grade_Boundaries_V2.pdf"},
+   {"series": "January 2022", "use": false, "b": [125, 103, 81, 65, 49, 34, 27, 20, 13], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/2201_intGCSE_(9-1)_Subject_Grade_Boundaries_V1.pdf"},
+   {"series": "June 2022", "use": false, "b": [137, 117, 97, 83, 70, 57, 47, 38, 29], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/2206-intgcse-9-1-subject-grade-boundaries.pdf"},
+   {"series": "January 2023", "use": false, "b": [137, 117, 97, 83, 70, 57, 47, 38, 29], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/2301-intgcse-9-1-subject-grade-boundaries-v1.pdf"},
+   {"series": "June 2023", "use": true, "b": [145, 128, 112, 102, 92, 82, 68, 55, 42], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/2306-intgcse-9-1-subject-grade-boundaries.pdf"},
+   {"series": "November 2023", "use": true, "b": [142, 125, 109, 99, 89, 79, 65, 51, 38], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/2311-intgcse-9-1-subject-grade-boundaries.pdf"},
+   {"series": "June 2024", "use": true, "b": [140, 124, 109, 99, 89, 79, 66, 53, 40], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/grade-boundaries-june-2024-int-gcse.pdf"},
+   {"series": "November 2024", "use": true, "b": [148, 133, 119, 109, 99, 90, 75, 60, 45], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/grade-boundaries-november-2024-int-gcse.pdf"},
+   {"series": "June 2025", "use": true, "b": [143, 126, 110, 98, 87, 76, 63, 50, 38], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/grade-boundaries-june-2025-int-gcse.pdf"},
+   {"series": "November 2025", "use": true, "b": [140, 125, 110, 100, 90, 80, 64, 49, 34], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/2511-international-gcse-subject-grade-boundaries.pdf"},
+   {"series": "June 2026", "use": true, "b": [138, 121, 105, 94, 83, 72, 60, 49, 38], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/grade-boundaries-june-2026-international-gcse.pdf"}
+  ]
+ },
+ "4SD0": {
+  "max": 330,
+  "_note": "Double Award is graded as a pair (9-9 down to 1-1) on all three papers together: Biology 1B, Chemistry 1C and Physics 1P.",
+  "grades": ["9-9", "9-8", "8-8", "8-7", "7-7", "7-6", "6-6", "6-5", "5-5", "5-4", "4-4", "4-3", "3-3", "3-2", "2-2", "2-1", "1-1"],
+  "series": [
+   {"series": "June 2019", "use": true, "b": [238, 226, 214, 202, 191, 180, 169, 158, 148, 138, 128, 117, 106, 95, 85, 75, 65], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/1906-igcse-9-1-subject-grade-boundaries.pdf"},
+   {"series": "June 2023", "use": true, "b": [259, 242, 226, 210, 194, 182, 170, 158, 146, 135, 124, 113, 102, 91, 80, 69, 58], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/2306-intgcse-9-1-subject-grade-boundaries.pdf"},
+   {"series": "November 2023", "use": true, "b": [258, 241, 225, 209, 193, 181, 169, 157, 145, 134, 123, 111, 99, 88, 77, 66, 55], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/2311-intgcse-9-1-subject-grade-boundaries.pdf"},
+   {"series": "June 2024", "use": true, "b": [256, 241, 226, 211, 197, 185, 173, 162, 151, 140, 129, 118, 107, 96, 85, 74, 63], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/grade-boundaries-june-2024-int-gcse.pdf"},
+   {"series": "November 2024", "use": true, "b": [277, 261, 245, 229, 214, 201, 188, 176, 164, 152, 140, 127, 114, 101, 88, 76, 64], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/grade-boundaries-november-2024-int-gcse.pdf"},
+   {"series": "June 2025", "use": true, "b": [257, 242, 227, 213, 199, 187, 176, 165, 154, 143, 132, 120, 108, 96, 84, 72, 61], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/grade-boundaries-june-2025-int-gcse.pdf"},
+   {"series": "November 2025", "use": true, "b": [247, 231, 215, 199, 183, 172, 161, 151, 141, 131, 121, 110, 99, 88, 77, 66, 55], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/2511-international-gcse-subject-grade-boundaries.pdf"},
+   {"series": "June 2026", "use": true, "b": [257, 242, 227, 212, 198, 186, 174, 163, 152, 141, 130, 118, 106, 94, 83, 72, 61], "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/International-GCSE/grade-boundaries-june-2026-international-gcse.pdf"}
+  ]
+ }
+}
