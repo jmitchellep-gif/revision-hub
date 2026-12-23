@@ -398,7 +398,8 @@ function fitEqs(){ document.querySelectorAll(".eq").forEach(function(e){ e.style
 // pinned bars sit just under the page heading, whose height changes when it wraps on a phone
 function fitTop(){ var t = document.querySelector(".top"); if (t) document.documentElement.style.setProperty("--toph", t.offsetHeight + "px"); }
 // the timer bar keeps to one row: on a narrow window its title gives way before anything is cut
-function fitTimer(){ var l = document.querySelector(".timer .lab"); if (!l) return; l.style.display = ""; if (l.scrollWidth > l.clientWidth + 1) l.style.display = "none"; }
+function fitTimer(){ var l = document.querySelector(".timer .lab"); if (!l) return; l.style.display = ""; l.parentElement.classList.remove("nolab");
+  if (l.scrollWidth > l.clientWidth + 1){ l.style.display = "none"; l.parentElement.classList.add("nolab"); } }
 function fitPage(){ fitTop(); fitEqs(); fitTimer(); }
 window.addEventListener("resize", fitPage);
 (function(){ var m = document.getElementById("main"); if (m && window.MutationObserver) new MutationObserver(function(){ requestAnimationFrame(fitPage); }).observe(m, {childList: true}); })();

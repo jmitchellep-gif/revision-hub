@@ -485,7 +485,7 @@ h2.sec .qfrom{margin-left:12px;font:600 var(--fs-small) var(--font-body);color:v
 .lnk{background:none;border:0;padding:0;margin-left:6px;color:var(--info);text-decoration:underline;font-weight:700;min-height:0;cursor:pointer}
 .gwhy{margin-top:12px;padding:14px 16px;border:1px solid var(--edge);border-radius:12px}
 .gwhy p{margin:0 0 10px}
-.gtab{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.gtab{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .gtab li{min-width:72px;padding:6px 10px;border:1px solid var(--edge);border-radius:10px;text-align:center}
 .gtab li b{display:block;font:800 18px var(--font-head)}
 .gtab li span{font-size:var(--fs-small);color:var(--mut)}
@@ -502,3 +502,6 @@ section.box.paused h2{display:block;text-align:center}
 .box .saved{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:700;color:var(--done)}
 .box .saved svg{width:20px;height:20px}
 .stat .gflags{display:flex;flex-direction:column;font-size:var(--fs-cap);color:var(--mut)}
+.timer.nolab .clock{flex:1}
+/* an answer or scheme line with no spaces wraps inside its box rather than spilling */
+.ritem .ans.locked,.ritem .marking .pt,.ritem .marking li,.ritem .marking p{overflow-wrap:anywhere}
