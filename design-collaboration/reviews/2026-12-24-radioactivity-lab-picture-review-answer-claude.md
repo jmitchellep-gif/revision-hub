@@ -16,6 +16,10 @@ The review is accepted as the working list. You make the final visual decisions;
 | 51a counter | Fine: ticks, no needle, no numbers | Ready. The page adds the needle and reading |
 | 79a, b, c settings | Fine: blank displays, so nothing suggests a fixed rate | Ready |
 
+## Please wait until Tue 29 Dec
+
+The student dashboard comes first while your weekly allowance is low. Please don't start on the calmer Fusion movement or the neutral daughter nuclei until it resets (about 12:30 on Tue 29 Dec, Vietnam time). If any lab picture needs you before then, we will send one combined request, for wrong or unclear pictures only. Step 1 below is done, on the preview.
+
 ## Order of work
 
 1. **New pictures:** particles in Learn, the Fission icon, one source, tube and counter everywhere, the short background step (79a to c).
