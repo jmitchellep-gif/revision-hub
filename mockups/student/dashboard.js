@@ -17,7 +17,7 @@ window.Dash = (function () {
     var L = [['home', 'Home'], ['map', 'Map'], ['exams', 'Exams'], ['resources', 'Resources'], ['plan', 'Plan'], ['results/conf', 'Confidence'], ['results', 'My results']];
     if (/^(topics|skills)$/.test(on)) on = 'map'; if (/^#results\/conf/.test(location.hash)) on = 'results/conf';
     return '<a class="brand" href="#home"><span class="gal" aria-hidden="true"></span>Cosmos</a><nav class="nav" aria-label="Main">' + L.map(function (x) { return '<a href="#' + x[0] + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '<button class="navtools" data-act="tools">Tools</button></nav>' +
-      '<div class="me"><button class="who tl2" data-act="tools">Tools</button><button class="sty" data-dash="story" aria-pressed="false">Story<i></i></button><button class="who" data-act="me" aria-expanded="false" aria-label="' + esc(S.who) + '"><span class="wn">' + esc(S.who) + '</span><span class="d-av" aria-hidden="true">' + esc(S.who.charAt(0)) + '</span></button><button class="who more" data-act="nav" aria-expanded="false">Menu</button></div>';
+      '<div class="me"><button class="who tl2" data-act="tools">Tools</button>' + (window.COSMOS_HUB ? '' : '<button class="sty" data-dash="story" aria-pressed="false">Story<i></i></button>') + '<button class="who" data-act="me" aria-expanded="false" aria-label="' + esc(S.who) + '"><span class="wn">' + esc(S.who) + '</span><span class="d-av" aria-hidden="true">' + esc(S.who.charAt(0)) + '</span></button><button class="who more" data-act="nav" aria-expanded="false">Menu</button></div>';
   }
 
   /* ---- today's session ---- */
@@ -104,7 +104,7 @@ window.Dash = (function () {
   /* The exam board and course. */
   var COURSES = { '4PH1': 'Edexcel IGCSE Physics', '4SD0': 'Edexcel IGCSE Double Award' };
   /** The course, in the student menu (John, 24 Dec). */
-  function course() { return '<button data-dash="course"><span>Course</span><b>' + COURSES[LK_ROUTE] + '</b></button>'; }
+  function course() { return window.COSMOS_HUB ? '<p>' + COURSES[LK_ROUTE] + '</p>' : '<button data-dash="course"><span>Course</span><b>' + COURSES[LK_ROUTE] + '</b></button>'; }
   function coursePop() { Pages.pop('Course', '<div class="d-cs" role="radiogroup" aria-label="Course">' + Object.keys(COURSES).map(function (k) { return '<button role="radio" data-dash="route" data-r="' + k + '" aria-checked="' + (k === LK_ROUTE) + '"><b>' + COURSES[k] + '</b><span>' + k + '</span></button>'; }).join('') + '</div>'); }
   function setRoute(r) { if (r === LK_ROUTE) return Pages.shut(); try { localStorage.setItem('lk-route', r); } catch (e) {} location.href = location.pathname + '#home'; if (!location.search) location.reload(); }
   function stats() {

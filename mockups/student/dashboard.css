@@ -11,6 +11,8 @@
 .dash .nav{gap:2px}.dash .nav a{padding:0 9px;font-size:16px;font-weight:700;border-radius:8px;height:48px}
 .dash .nav a:hover,.dash .bar .who:hover{background:color-mix(in srgb,var(--dash-bar-on) 50%,transparent)}.dash .nav [aria-current],.dash .nav [aria-current]:hover{background:var(--dash-bar-on)}
 .navtools{display:none}
+/* signed in to the hub: whether the work is saved, by the student's name (hub.js) */
+.h-sv{font-size:16px;opacity:.85;padding:0 6px;white-space:nowrap}.h-sv.no{opacity:1;font-weight:800;color:var(--dash-now-dot)}
 .dash .me{gap:4px}.dash .bar .who{font-size:16px;font-weight:700;padding:0 8px;gap:9px}
 .sty{display:flex;align-items:center;gap:7px;font-size:15px;opacity:.8;padding:0 6px;min-height:48px;color:inherit}.sty:hover{opacity:1}.sty i{width:34px;height:20px;border-radius:10px;background:var(--dash-switch);position:relative}.sty i:before{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--dash-bar-ink)}
 .d-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--dash-face);color:var(--dash-face-ink);font-weight:800}

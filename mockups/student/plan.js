@@ -34,6 +34,9 @@ window.Plan = (function () {
      https://qualifications.pearson.com/content/dam/pdf/Support/Examination-timetables-for-Edexcel-International-GCSE/int-gcse-summer-2027-final.pdf
      The free times, goals and blocks are made up, like the students. */
   function fresh() {
+    /* signed in to the hub: nothing made up, only Pearson's dates for this course and the tests in the Sheet */
+    if (window.COSMOS_HUB) return { exams: [['Paper 1P', '2027-05-25']].concat(LK_ROUTE === '4PH1' ? [['Paper 2P', '2027-06-18']] : []).filter(function () { return !S.base.exam || new Date(S.base.exam).getFullYear() === 2027; }).map(function (e, i) { return { id: i + 1, sj: 'phys', p: (LK_ROUTE === '4PH1' ? 'Physics ' : 'Science ') + e[0], d: e[1] }; }),
+      free: [[], [], [], [], [], [], []], goals: { phys: 0 }, blocks: [], marks: {}, next: 100, tests: S.base.tests };
     var none = S.id === 'sam';
     return {
       exams: [['bio', 'Science Paper 1B', '2027-05-11'], ['eng', 'English Literature Paper 1', '2027-05-12'], ['maths', 'Maths Paper 1H', '2027-05-14'], ['chem', 'Science Paper 1C', '2027-05-18'], ['hist', 'History Paper 1', '2027-05-20'],

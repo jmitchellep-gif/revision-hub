@@ -16,9 +16,10 @@ Strand 8. First build Tue 22 Dec 2026. Try it with a made-up class: https://jmit
 | `mockups/lightkeeper/star-rules.js` | The star rules, used by the website and the teacher view. `hub/script/Stars.js` is a copy for Google |
 | `hub/script/StarList.js` | The 81 stars, made from `stars.js` by `node hub/tools/make-star-list.js`. Run that after changing `stars.js` or `star-rules.js`; it copies both |
 | `hub/script/TestData.js` | Made-up results for students whose address ends `@example.test` |
-| `hub/start.html`, `hub/home.html` | The website's first page and a signed-in student's Home |
+| `hub/start.html` | The website's first page. It stores what the Sheet sent, then opens the student site |
+| `mockups/student/hub.js` | Puts the signed-in student in place of the made-up one on the student site, and hands on new work each time it is kept (**The student site**, below) |
 | `mockups/lightkeeper/live.js` | Inside the hub, swaps the demo student for the signed-in one and queues saves. Does nothing on the public site |
-| `hub/demo.html`, `hub/test/` | The try-it page, the pretend Sheet and the tests: `node hub/test/hub.test.js` (rules, saving, access) and `node hub/test/saving.test.js` (each kind of page saves its work, in a browser) |
+| `hub/demo.html`, `hub/test/` | The try-it page, the pretend Sheet and the tests: `node hub/test/hub.test.js` (rules, saving, access) `node hub/test/saving.test.js` (each kind of page saves its work, in a browser) and `node hub/test/student.test.js` (the student site: everything is saved once and comes back) |
 
 The December test build's code is in the Git history (`hub/script/`, first commit). Its Sheet tabs are used as they are; only `CosmosLog` is new.
 
@@ -144,6 +145,17 @@ If you change or delete rows in `CosmosLog` by hand, run **forgetCopies** (in **
 
 It no longer asks for Drive access, because the labs now come from the website.
 
+## The student site
+
+`mockups/student/dashboard.html` is a signed-in student's Home (24 Dec). Outside the hub it still runs on the five made-up students, and nothing about them has changed.
+
+- **Coming in:** `hub.js` runs just before `state.js`. It fills `Stu.mine` from the Sheet: results, ratings, core skill ratings, finished lessons, target grade, extra time and tests. `Stu.base` holds only the teacher's exams. Each part of a paper or topic review becomes its own exam question there, with `sat`, the time it was sat; `star-rules.js` puts those back together, so a star has the same stage on the student site, in the hub and in the teacher view.
+- **Going out:** each `Stu.save()` passes on what is new: results to `lk-<topic>-results`, ratings to `lk-rate5`, lessons to `lk-learned`, and so on. A new kind of work in `Stu.mine` isn't saved until `hub.js` knows about it, so tell the hub thread before adding or renaming a field.
+- **Papers** are rebuilt from their rows at sign-in: one sitting = the same `Paper ...` name and time. ` few` at the end of the name means under half the marks were answered, so it doesn't count towards the average grade.
+- **Planner and half-finished quizzes:** kept as one text for each student in a tab called `Planner`, at most once a minute and when the page is left; the newest replaces the last. The answer being typed, unfinished lessons and unfinished papers are not kept. **This needs the next deploy.** Until then they last while the tab is open. `keepReady` and `forgetCopies` cover it.
+- Everything the website opens stays in the same tab, because a new tab is outside the hub and can't save. Videos still open their own.
+- The course comes from the Sheet, so it can't be changed there. There is no Story switch, because the story pages are still made up.
+
 ## Bringing back missed questions
 
 A result may carry `asked`: a list of `[question id, 1 or 0 for right]`, with `#n` after the id for the version of the numbers used (`S1-03#2`). It goes in Details and comes back in `lk-<topic>-results` when the student signs in, so the question bank can offer the same question with new numbers. Exam questions already save their own id and mark. The answer itself may follow (**Answers**, above).
@@ -168,8 +180,10 @@ Fri 25 Dec 2026, by John: version 8 live, and the same test with group saving. L
 ## Not done yet
 
 - Real student sign-in still has to be tried on Google.
+- **Waiting for the next deploy:** the planner and half-finished quizzes (`saveKept_` in `Code.js`, and `kept` in `Index.html`). The website starts sending them by itself once that version is live, and `FORMAT` stays the same.
+- A paper left half way lasts only while the tab is open, because its written answers are never saved.
 - **Tried on Google only by the speed test so far:** Feedback, finished lessons, exam parts in papers, answers, reasons for lost marks, corrections still to do and core skill stars. Each needs one try as a made-up student on the live link.
 - **When `FORMAT` in `Code.js` changes, run `forgetCopies` straight after deploying** (script editor, choose it in the list at the top, Run): copies made between loading and deploying can miss work saved in between.
 - **Going back to version 7** is safe for marks and stages, but not tidy: it would show lessons and lost-marks rows as empty results, and send students' own saved answers to their page and the teacher view. Better to fix and deploy again.
-- The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the hub's Home.
+- The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the student site's Home.
 - Teachers can't yet read or change marks on students' written answers.

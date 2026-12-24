@@ -136,7 +136,7 @@ window.Stu = (function () {
   function isoDay(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   /** Every test, soonest first, each with t (midday on its date) and days (how many until it). A made-up student can come with one. */
   function tests() {
-    var l = mine.plan && mine.plan.tests || (base.test ? [{ id: 'demo-' + id, topic: base.test.topic, date: isoDay(new Date(base.test.t)) }] : []), now = isoDay(new Date());
+    var l = mine.plan && mine.plan.tests || base.tests || (base.test ? [{ id: 'demo-' + id, topic: base.test.topic, date: isoDay(new Date(base.test.t)) }] : []), now = isoDay(new Date());
     return l.map(function (x) { return Object.assign({}, x, { t: Date.parse(x.date + 'T04:00:00Z'), days: Math.round((Date.parse(x.date) - Date.parse(now)) / DAY) }); }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
   }
   /** The next one, or null. */

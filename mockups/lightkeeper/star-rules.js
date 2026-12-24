@@ -65,11 +65,22 @@ var CosmosStars = (function () {
   function quickOne(r) { return (r.kind === 'Star check' || r.kind === 'Mixed practice') && r.of < RULES.check; }
   function isCheck(r) { return labTest(r) || r.kind === 'Star check' && r.of >= RULES.check; }
 
+  /** The student site keeps each exam part of a paper or topic review as its own row, with the time it was sat (sat). For the stars they are one piece of
+      evidence again, as in the hub, which has one row for the marks the website gave (auto) and one for those the student gave. */
+  function sittings(rows) {
+    var by = {}, out = [];
+    rows.forEach(function (r) {
+      if (!r.sat || r.kind !== 'Exam question') { out.push(r); return; }
+      var k = r.sat + (r.auto ? 'a' : 's'), x = by[k];
+      if (x) { x.got += r.got; x.of += r.of; } else out.push(by[k] = { star: r.star, kind: 'Topic review', t: r.t, got: r.got, of: r.of, auto: r.auto });
+    });
+    return out;
+  }
   /** One star's history (any order) -> where it stands at time `now`. exam = the exam date in ms, if one is set. */
   function star(results, target, now, exam) {
     var s = { lit: false, checked: false, open: false, at: 0, main: false, gap: 0, due: null, passed: null, reviewed: null, failed: false, any: false, tries: 0, last: null, passes: [] };
     var recentExam = [], seenPart = {}, checksOn = {}, id = ((results || [])[0] || {}).star;
-    var list = (results || []).filter(function (r) { var on = r.of > 0 && (r.kind !== DIAGNOSTIC || passedDiagnostic(r)); if (on && r.got > 0) s.any = true; return on; }).sort(function (a, b) { return a.t - b.t; });
+    var list = sittings(results || []).filter(function (r) { var on = r.of > 0 && (r.kind !== DIAGNOSTIC || passedDiagnostic(r)); if (on && r.got > 0) s.any = true; return on; }).sort(function (a, b) { return a.t - b.t; });
 
     function fading(t) { return s.main && (s.failed || t >= s.due); }
     function setDue(t, days) {

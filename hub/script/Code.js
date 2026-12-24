@@ -13,6 +13,7 @@
  *
  * Every save is one or more rows added to the CosmosLog tab. Rows are never changed or removed.
  * Feedback goes to a tab of its own, where the only thing that changes is the Done column.
+ * The planner and half-finished quizzes have a tab too, with one row a student that is written over: only the newest matters.
  */
 
 var LOG = 'CosmosLog';
@@ -23,6 +24,9 @@ var SKILL_ID = /^S[1-4]\.[1-9][0-9]?$/;            // S2.6 is a skill point; S26
 var FEEDBACK = 'Feedback';      // what students send from the Feedback box, one row each. Made by the first one that arrives
 var FEEDBACK_HEAD = ['Saved at', 'Event ID', 'Student email', 'Sent at', 'About', 'Question or page ID', 'Where, in words', 'Reasons', 'What they said', 'Page', 'Screen', 'Done'];
 var FEEDBACK_WHY = { confusing: 'Confusing', wrong: 'Looks wrong', display: 'Not displaying properly' };
+var KEPT = 'Planner';           // each student's planner and half-finished quizzes, as the website keeps them. Made by the first one that arrives
+var KEPT_HEAD = ['Student email', 'Saved at', 'Kept by the website'];
+var KEPT_MOST = 30000;           // characters; a cell holds 50,000
 var MAX_EVENTS = 100;
 var LOOK_BACK = 2000;     // rows checked for an event sent twice
 var TEST_DOMAIN = '@example.test';
@@ -272,7 +276,9 @@ function ready_(email) {
   var me = meCopy_(email), kept = me && workCopy_(email);
   if (!kept) return null;
   var last = CacheService.getScriptCache().get(FORMAT + 'last:' + email);
-  return last && last !== kept.u.end ? null : start_(me.student, kept.u, me.exams, me.site, false);
+  if (last && last !== kept.u.end) return null;
+  var plan = cacheGet_(FORMAT + 'kept:' + email);
+  return plan ? start_(me.student, kept.u, me.exams, me.site, false, plan) : null;
 }
 
 /** Put copies in the cache, leaving out any student with rows after the ones the copies cover. The lock keeps a save from landing in between. */
@@ -296,11 +302,12 @@ function keepReady() {
 }
 
 function copies_() {
-  var cfg = config_(), exams = examResults_(), sh = ss_().getSheetByName(LOG), rows = sh ? sh.getLastRow() : 1;
+  var cfg = config_(), exams = examResults_(), plans = keptAll_(), sh = ss_().getSheetByName(LOG), rows = sh ? sh.getLastRow() : 1;
   var end = rows > 1 ? String(sh.getRange(rows, 2, 1, 1).getValues()[0][0]) : '', log = readLog_(null, rows), some = {}, n = 0;
   students_(cfg).forEach(function (s) {
     if (cfg.teachers.indexOf(s.email) >= 0) return;
     some[s.email] = [[FORMAT + 'me:' + s.email, me_(s, cfg, exams[s.email])], [FORMAT + 'work:' + s.email, { rows: rows, end: end, u: log[s.email] || empty_() }]];
+    if (!cacheGet_(FORMAT + 'kept:' + s.email)) some[s.email].push([FORMAT + 'kept:' + s.email, plans[s.email] || { t: 0, s: '' }]);     // one already there is as new as the Sheet or newer
     if (++n % 20 === 0) { putCopies_(some, rows, 20000); some = {}; }
   });
   putCopies_(some, rows, 20000);
@@ -334,7 +341,7 @@ function studentLog_(email) {
 function forgetCopies() {
   ownerOnly_();
   var gone = [];
-  readTab_('Students').forEach(function (s) { var e = low_(s['Student email']); gone.push(FORMAT + 'work:' + e, FORMAT + 'me:' + e, FORMAT + 'last:' + e); });      // those who left too
+  readTab_('Students').forEach(function (s) { var e = low_(s['Student email']); gone.push(FORMAT + 'work:' + e, FORMAT + 'me:' + e, FORMAT + 'last:' + e, FORMAT + 'kept:' + e); });      // those who left too
   CacheService.getScriptCache().removeAll(gone);
   Logger.log('Done. Everyone gets the Sheet\'s rows when they next open Cosmos.');
 }
@@ -359,13 +366,13 @@ function api_start(viewAs) {
   if (have) return have;
   var w = who_(viewAs);
   if (!w.student) return { teacher: true, site: w.cfg.site, now: Date.now(), url: link_(), first: classView_(w, '') };      // a teacher's first page, without a second call
-  var u = studentLog_(w.student.email), exams = examResults_()[w.student.email] || [], out = start_(w.student, u, exams, w.cfg.site, w.readOnly);
+  var u = studentLog_(w.student.email), exams = examResults_()[w.student.email] || [], out = start_(w.student, u, exams, w.cfg.site, w.readOnly, kept_(w.student.email));
   if (w.teacher) { out.teacher = true; out.email = w.student.email; }      // email: so a slow answer never opens under another student
   else cachePut_(FORMAT + 'me:' + w.student.email, me_(w.student, w.cfg, exams));
   return out;
 }
 
-function start_(s, u, exams, site, readOnly) {
+function start_(s, u, exams, site, readOnly, plan) {
   var out = { teacher: false, site: site, now: Date.now(), url: link_() };
   out.student = {
     key: key_(s.email),
@@ -383,6 +390,7 @@ function start_(s, u, exams, site, readOnly) {
   out.lost = Object.keys(u.lost).map(function (k) { var x = u.lost[k]; return { part: k, star: x.star, why: x.why, by: x.by, fix: x.fix, t: x.t }; });
   out.tests = Object.keys(u.tests).map(function (k) { var x = u.tests[k]; return { id: k, topic: x.topic, date: x.date, t: x.t, gone: x.gone }; });     // past ones too
   out.exams = exams;
+  out.kept = plan;     // {t, s}: when, and the website's own text. Its being here also tells the website this script can keep one
   return out;
 }
 
@@ -401,16 +409,62 @@ function api_save(events, viewAs, key) {
 function save_(events, w) {
   if (w.readOnly) throw new Error('You are looking at a real student, so nothing is saved.');
   if (!Array.isArray(events) || events.length > MAX_EVENTS) throw new Error('Too much to save at once.');
-  var now = Date.now(), rows = [], refused = [], notes = [];
+  var now = Date.now(), rows = [], refused = [], notes = [], plans = [];
   events.forEach(function (e) {
     if (e && e.type === 'feedback') { notes.push(e); return; }
+    if (e && e.type === 'kept') { plans.push(e); return; }
     var row = row_(e, w.student, now);
     if (row) rows.push(row); else refused.push(String(e && e.id));
   });
   if (rows.length) together_(rows);
   var saved = rows.map(function (r) { return r[1]; });
+  if (plans.length) { var k = saveKept_(plans, w.student.email, now); saved = saved.concat(k.saved); refused = refused.concat(k.refused); }
   if (notes.length) { var f = saveFeedback_(notes, w.student.email, now); saved = saved.concat(f.saved); refused = refused.concat(f.refused); }
   return { saved: saved, refused: refused };
+}
+
+/* ---- the planner and half-finished quizzes: one row a student, the newest written over the last ---- */
+
+function keptAll_() {
+  var out = Object.create(null), sh = ss_().getSheetByName(KEPT), last = sh ? sh.getLastRow() : 1;
+  if (last > 1) sh.getRange(2, 1, last - 1, 3).getValues().forEach(function (r) { if (r[0]) out[low_(r[0])] = { t: ms_(r[1]) || 0, s: String(r[2]) }; });
+  return out;
+}
+
+function kept_(email) {
+  var name = FORMAT + 'kept:' + email, have = cacheGet_(name);
+  if (!have) { have = keptAll_()[email] || { t: 0, s: '' }; cachePut_(name, have); }
+  return have;
+}
+
+/** The website's text, checked: an object, not too long, no text over 80 characters and nothing that could be part of a page. Null if it isn't. */
+function keptText_(s) {
+  if (typeof s !== 'string' || s.length > KEPT_MOST) return null;
+  try { var o = JSON.parse(s, function (k, v) { return typeof v === 'string' ? v.replace(/[<>\u0000-\u001f\u007f]/g, '').slice(0, 80) : v; }); return o && typeof o === 'object' && !Array.isArray(o) ? JSON.stringify(o) : null; } catch (e) { return null; }
+}
+
+/** A fault here never holds up the student's results, which are saved first. Each student has their own row, so only a new one needs the lock. */
+function saveKept_(plans, email, now) {
+  var ids = plans.map(function (e) { return String(e.id); }), e = plans.sort(function (a, b) { return b.t - a.t; })[0], s = keptText_(e.keep), t = Math.min(Number(e.t), now);
+  if (!s || !(t > 0)) return { saved: [], refused: ids };
+  if (kept_(email).t > t) return { saved: ids, refused: [] };      // another laptop has kept a newer one
+  try {
+    var row = [email, new Date(t), s], find = function (sh) { var n = sh ? sh.getLastRow() : 1, l = n > 1 ? sh.getRange(2, 1, n - 1, 1).getValues() : []; for (var i = 0; i < l.length; i++) if (low_(l[i][0]) === email) return i + 2; return 0; };
+    var sheet = ss_().getSheetByName(KEPT), at = find(sheet);
+    if (at) sheet.getRange(at, 1, 1, 3).setValues([row]);
+    else {
+      var lock = LockService.getScriptLock(); lock.waitLock(25000);
+      try {
+        sheet = ss_().getSheetByName(KEPT);
+        if (!sheet) { sheet = ss_().insertSheet(KEPT); sheet.getRange(1, 1, 1, 3).setValues([KEPT_HEAD]); sheet.setFrozenRows(1); }
+        at = find(sheet) || sheet.getLastRow() + 1;
+        var max = sheet.getMaxRows(); if (at > max) sheet.insertRowsAfter(max, 200);
+        sheet.getRange(at, 1, 1, 3).setValues([row]); SpreadsheetApp.flush();
+      } finally { lock.releaseLock(); }
+    }
+    cachePut_(FORMAT + 'kept:' + email, { t: t, s: s });
+  } catch (x) { Logger.log('Planner not saved: ' + x); return { saved: [], refused: ids }; }
+  return { saved: ids, refused: [] };
 }
 
 /** Text typed by a student: never a formula, and no hidden characters. */
