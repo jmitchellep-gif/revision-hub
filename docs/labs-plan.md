@@ -236,9 +236,10 @@ On a phone an answer choice must not contain bold words: each piece of text beco
 
 ## Feedback and saved questions (25 Dec 2026)
 
-- Every lab except Radioactivity opens the website's one Feedback box from the link on the answer card, the Learn answer card and the score page. It replaces "Suggest a change" (John, 24 Dec). `core/feedback-here.js` says what is on screen: a question's id is its bank id (`S22-08`) or the lab and its code (`waves-BS14`).
+- Every lab opens the website's one Feedback box from the link on the answer card, the Learn answer card and the score page. It replaces "Suggest a change" (John, 24 Dec). `core/feedback-here.js` says what is on screen: a question's id is its bank id (`S22-08`) or the lab and its code (`waves-BS14`).
 - A lab's test now saves which questions were asked and which were right (`asked`, docs/hub.md). The option chosen isn't saved yet.
-- The Radioactivity Lab still has its own "Suggest a change" until John says yes to changing it.
+- **Radioactivity Lab too** (John's yes, 24 Dec 20:18Z): only the link changed. Suggestions saved before can still be downloaded from its score page. Tried in `hub/demo.html`: a comment on a question reached the teacher view.
+- Teacher view: a lab question shows as "Question 1 of 10, Atom" with no **Open the question** link yet. Its id (such as `radioactivity-AS15`) is in the Sheet.
 
 ## Matter Lab (from 24 Dec 2026)
 
