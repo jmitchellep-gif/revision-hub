@@ -274,7 +274,7 @@ window.Pages = (function () {
   /* back from an exam page: the browser may show this page as it was left, so read the saved results again */
   addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
   addEventListener('storage', function (e) { if (e.key === 'lk-papers' && /^#exams/.test(location.hash) && !$('.veil,.menu')) draw(); });     // a paper finished in another tab
-  addEventListener('hashchange', function () { shut(); draw(); var h = $('#page h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });
+  addEventListener('hashchange', function () { shut(); draw(); var h = $('#page h1'); if (h && !/^#how\/./.test(location.hash)) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });
   document.addEventListener('DOMContentLoaded', draw);
   return { draw: draw, lab: lab, pop: pop, shut: shut, rate: rate, scene: scene, head: head, LEVELS: LV };
 })();
