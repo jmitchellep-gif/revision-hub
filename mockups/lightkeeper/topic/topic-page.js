@@ -382,7 +382,8 @@ document.addEventListener("click", function(e){
     d.querySelectorAll(".pbk td.pw, .pbk td[colspan]").forEach(function(td){ if (!/=/.test(td.textContent)) return;
       td.style.whiteSpace = "nowrap"; td.style.fontSize = "";
       var w = td.clientWidth - 12, full = td.scrollWidth - 12, fs = parseFloat(getComputedStyle(td).fontSize);
-      if (full > w && w > 0) td.style.fontSize = Math.max(14, Math.floor(fs * w / full * 10) / 10) + "px"; }); }
+      if (full > w && w > 0) td.style.fontSize = Math.max(14, Math.floor(fs * w / full * 10) / 10) + "px";
+      td.classList.toggle("eqscroll", td.scrollWidth > td.clientWidth + 1); }); }   // still too wide (phones): it scrolls, with a shadow at the cut edge
   var t = null, later = function(){ clearTimeout(t); t = setTimeout(fit, 30); };
   new MutationObserver(later).observe(document.documentElement, {childList: true, subtree: true});
   addEventListener("resize", later); })();

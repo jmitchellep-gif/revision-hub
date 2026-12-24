@@ -597,9 +597,16 @@ function pickify(root, p, ans, lock, ta, c){
       : '<ol class="slotans">' + (c.pick === "grid" ? c.rows.map(function(rn){ return L.filter(function(x){ return x.indexOf(rn + ": ") === 0; })[0]; }).filter(Boolean)
           : pickTargets(root, c).map(function(t){ return t.name; }).filter(function(n){ return L.indexOf(n) >= 0; })).map(function(x){ return '<li><span class="mut">' + verb + '</span> ' + esc(x) + '</li>'; }).join("") + '</ol>'; } }
 function slotAll(){
-  if (RV && (RV.started || RV.submitted) && document.querySelector("[data-b]")) document.querySelectorAll(".ritem[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b]; if (b){ slotify(el, b.part, b.ans, RV.submitted, el.querySelector("[data-bans]")); deadLines(el); } });
+  if (RV && (RV.started || RV.submitted) && document.querySelector("[data-b]")) document.querySelectorAll(".ritem[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b]; if (b){ slotify(el, b.part, b.ans, RV.submitted, el.querySelector("[data-bans]")); deadLines(el); blanks(el); } });
 }
 // the paper's answer line ("energy = ____ J") on a part answered in its own box: the box takes the answer, so the line goes
+// answer lines left in the words (beside a drawing, a list of labels, or a part done on paper) show as a neat line, never
+// as typed underscores (the review, 24 Dec)
+function blanks(el){ var w = document.createTreeWalker(el.querySelector(".qtext") || el, NodeFilter.SHOW_TEXT), n, l = [];
+  while ((n = w.nextNode())) if (/_{3,}/.test(n.nodeValue)) l.push(n);
+  l.forEach(function(n){ var f = document.createDocumentFragment(); n.nodeValue.split(/(_{3,}\.*)/).forEach(function(x){
+    if (/^_{3,}/.test(x)){ var sp = document.createElement("span"); sp.className = "blank"; f.appendChild(sp); } else if (x) f.appendChild(document.createTextNode(x)); });
+    n.parentNode.replaceChild(f, n); }); }
 function deadLines(el){ if (el.querySelector("input.slot") || el.querySelector(".drawbox") || !el.querySelector("[data-bans]")) return;   // beside a drawing the answer lines say what to type
   el.querySelectorAll(".qtext p").forEach(function(p){ if (p.querySelector("input")) return;
     // line by line (John's check, 24 Dec: a question and its answer line in one paragraph lost the question): only the answer line goes
@@ -942,6 +949,7 @@ function reviewClick(e){
     if ((t = e.target.closest("[data-bopt]"))){ var b = RV.B[+t.closest("[data-b]").dataset.b]; b.pick = t.dataset.bopt; keepPaper(); t.closest(".opts").querySelectorAll(".opt").forEach(function(x){ x.classList.toggle("on", x === t); }); return; }
     return;
   }
+  if (RV && RV.viewOnly && e.target.closest("[data-btick],[data-brecheck],[data-bdone]")) return;   // a marked paper opened again is to look at
   if ((t = e.target.closest("[data-btick]"))){ var kv = t.dataset.btick.split(":"), bb = RV.B[+kv[0]]; bb.ticks[kv[1]] = !bb.ticks[kv[1]]; bb.sure = false; keepScroll(renderReviewResults); return; }
   if ((t = e.target.closest("[data-brecheck]"))){ RV.B[+t.dataset.brecheck].sure = false; keepScroll(renderReviewResults); return; }
   if ((t = e.target.closest("[data-bdone]"))){ var bd = RV.B[+t.dataset.bdone];
@@ -1148,12 +1156,15 @@ function resumeReview(){ try { var k = JSON.parse(sessionStorage.getItem(VKEY));
   RVF.forEach(function(f){ r[f] = k[f]; });
   if (r.submitted) r.A.forEach(function(a){ a.res = a.resp == null || a.resp === "" ? {ok: false, why: ""} : M.markItem(a.item, a.vi, a.resp); });
   return r; } catch (e) { return null; } }
-function keepPaper(){ if (!RV) return; if (RV.kind !== "paper"){ keepReview(); return; } try {
+function keepPaper(){ if (!RV || RV.viewOnly) return; if (RV.kind !== "paper"){ keepReview(); return; } try {
+  // a marked paper stays, so Past papers can open it again (coordinator, 24 Dec); the next sitting replaces it
+  if (RV.saved && RV.submitted) localStorage.setItem(PKEY + "-done", JSON.stringify(paperRec()));
   if (!RV.started || RV.saved){ localStorage.removeItem(PKEY); sessionStorage.removeItem(PKEY); openList(function(l){ return l; }); return; }
   openList(function(l){ return [{key: PKEY, id: RV.id, name: RV.title, href: location.pathname + location.search + (location.hash || "#paper"), who: whoNow(), started: RV.started, paused: !!RV.paused, marking: !!RV.submitted}].concat(l); });
-  localStorage.setItem(PKEY, JSON.stringify({id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took, y: RV.y,
-    b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick, b.ticks, b.done, b.auto]; })})); } catch (e) {} }
-function resumePaper(){ try { var k = JSON.parse(localStorage.getItem(PKEY) || sessionStorage.getItem(PKEY)); if (!k || !paperDef() || k.id !== paperDef().id) return null;
+  localStorage.setItem(PKEY, JSON.stringify(paperRec())); } catch (e) {} }
+function paperRec(){ return {id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took, y: RV.y,
+    b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick, b.ticks, b.done, b.auto]; })}; }
+function resumePaper(key){ try { var k = JSON.parse(key ? localStorage.getItem(key) : localStorage.getItem(PKEY) || sessionStorage.getItem(PKEY)); if (!k || !paperDef() || k.id !== paperDef().id) return null;
   var r = buildPaper(); ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took", "y"].forEach(function(f){ r[f] = k[f]; });
   r.B.forEach(function(b, i){ var v = k.b[i] || []; b.ans = v[0] || ""; b.fin = v[1] || ""; b.pick = v[2] || null; b.ticks = v[3] || {}; b.done = !!v[4]; b.auto = !!v[5]; }); return r; } catch (e) { return null; } }
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
@@ -1446,6 +1457,8 @@ window.COSMOS_VIEWS = {
     if (h === "print" || h === "scheme" || h === "sheet"){ if (!printable() || h === "sheet" && !sheetParts().length){ location.replace("#paper"); return true; }
       renderNav(h); if (h === "sheet") renderSheet(); else renderPrint(h === "scheme"); return true; }
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
+    if (h === "marked"){ if (!paperDef()) return false; var done = resumePaper(PKEY + "-done");   // the last marked sitting
+      if (!done){ location.replace("#paper"); return true; } renderNav("paper"); done.saved = done.viewOnly = true; RV = done; renderReviewResults(); return true; }
     if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted){ renderReviewTest(); if (RV.y) setTimeout(function(){ window.scrollTo(0, RV.y); }, 60); } else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
     if (h === "review"){ RV = RVS.review || (RVS.review = resumeReview()) || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted && !RV.saved) renderReviewResults(); else renderReviewIntro(); return true; }
     if (!/^S\d+\/exam\/./.test(h)) try { sessionStorage.removeItem(RUNKEY); } catch (e) {}   // a run ends when the student leaves its questions

@@ -97,6 +97,8 @@ window.StudentExams = (function () {
   /** papers started and not yet finished, this student's, newest first (kept by topic/topic-views.js) */
   function openPapers(who) { var l = []; try { l = JSON.parse(localStorage.getItem('lk-papers-open')) || []; } catch (e) {}
     return l.filter(function (x) { return !who || !x.who || x.who === who; }).sort(function (a, b) { return b.started - a.started; }); }
+  /** a marked sitting kept by the paper page (lk-paper-now-paper-<id>-<who>-done), so it can be looked at again */
+  function marked(id, who) { try { return !!localStorage.getItem('lk-paper-now-paper-' + id + (who ? '-' + who : '') + '-done'); } catch (e) { return false; } }
   function papers() {
     // whole released past papers (topic/paper.html), newest first; Double Award sits Paper 1P only
     var sat = []; try { sat = JSON.parse(localStorage.getItem('lk-papers')) || []; } catch (e) {}
@@ -108,7 +110,7 @@ window.StudentExams = (function () {
         var u = base + '&id=' + d.id, pr = !(d.missing || []).length, o = open.filter(function (r) { return r.id === d.id; })[0];
         return '<li class="x-wp"><span class="r-nm"><b>' + esc(d.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January ')) + '</b><small>' + d.marks + '\u00a0marks · ' + realMins(d) + '\u00a0minutes' + '</small></span>' +
           '<span class="r-sc">' + (o ? 'Started<small>' + (o.marking ? 'Marking' : o.paused ? 'Paused' : S.date(o.started)) + '</small>' : x ? x.got + ' / ' + x.of + '<small>' + (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + '</small>' : '') + '</span>' +
-          '<span class="x-acts"><a class="line" href="' + u + '#paper">' + (o ? 'Carry on' : 'Sit it here') + '</a>' + (pr ? '<a class="line" href="' + u + '#print">Print</a><a class="line" href="' + u + '#scheme">Mark scheme</a>' : '') + '</span></li>'; });
+          '<span class="x-acts">' + (x && !o && marked(d.id, who) ? '<a class="line" href="' + u + '#marked">Your marking</a>' : '') + '<a class="line" href="' + u + '#paper">' + (o ? 'Carry on' : x ? 'Sit it again' : 'Sit it here') + '</a>' + (pr ? '<a class="line" href="' + u + '#print">Print</a><a class="line" href="' + u + '#scheme">Mark scheme</a>' : '') + '</span></li>'; });
     return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Past papers</h2></div></div>' +
       (whole.length ? '<ul class="r-ls">' + whole.join('') + '</ul>' : '<p class="r-no">No papers yet</p>') + '</section>';
   }
