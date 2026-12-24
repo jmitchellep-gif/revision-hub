@@ -218,13 +218,13 @@ The exact milestone for every card is in [`reward-paths.md`](reward-paths.md) (q
 | Part | State on 24 Dec 2026 |
 | --- | --- |
 | Home, My results, Confidence (story mode off) | [Working prototype](https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe). It hasn't replaced the page the front door leads to |
-| The Map's picture and topic page | Ours is a preview, and ChatGPT has drawn its own. John has decided on one galaxy map for both modes, taking the best of the two. The page is being planned |
+| The Map's picture and topic page | The side panel is live (24 Dec): whole course, topic, key idea and what to review. The new galaxy picture beside it, the same for story on and off, is being finished for John to see; the simpler drawing stays until then |
 | Exams, Resources, Revise for a test | Built in the prototype |
 | Star check in the simulation, then quick checks | In the prototype since 24 Dec, using the suggestion in question 2. 5 out of 5 on a quick check makes a star Main-sequence. Quick checks open at 5 out of 10. Where a simulation's test still covers several stars, the star has its own 10 questions for now |
 | Diagnostic test's new marks, three ways to leave a quiz, real exam timing | In the prototype since 24 Dec |
 | Simulations | Radioactivity complete; Forces a first draft; Electricity part built; five topics to do. Tests shared by several stars are being split |
 | Learn, topic notes, flashcards | Radioactivity only |
-| Core skills | The 15 stars are on the Map, My results, Confidence and How it works. Their lessons and checks aren't linked yet, so each opens its exam results. Two graph lessons are live as separate pages. The first checks were built for the 48 smaller points with 5 questions, so they need changing to 10 questions for each of the 15 stars |
+| Core skills | The 15 stars are on the Map, My results, Confidence and How it works. The six Calculations stars open their lessons and checks (24 Dec); the other nine are under construction. Two graph lessons are live as separate pages. The first checks were built for the 48 smaller points with 5 questions, so they need changing to 10 questions for each of the 15 stars |
 | Star chart, galaxy, rocket, launch | Built earlier as separate pages. The rocket's design is changing |
 | Artefacts, books | All 8 artefacts have a page; books open |
 | Quotes, rocketry, space images | Listed; the 40-slot collection isn't built |
