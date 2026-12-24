@@ -93,6 +93,7 @@
 | P16 | Nothing moves when something is revealed or marked. Keep the space for hidden text, feedback and buttons from the start ("text moves when revealed") | 22 Dec | |
 | P17 | A box inside a sentence has clear space on every side, including when it is selected and its outline shows ("box covers text") | 22 Dec | |
 | P18 | Teacher pages state facts and never advise: no next steps, "teach next", "needs help" or "work on". ("It kind of feels like we're telling the teacher what to do, and I don't want that") | 23 Dec | |
+| P19 | On the student dashboard, name each measure once in a key, not again beside every topic. Key ideas are one colour, bright or slightly faded (this page is an exception to P13), and confidence has no "early result" | 24 Dec | |
 
 ## Galaxy, ship and rewards
 

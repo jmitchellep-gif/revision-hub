@@ -98,18 +98,20 @@ window.Dash = (function () {
   }
 
   /* ---- physics knowledge and core skills ---- */
-  var NAMES = CosmosStars.PLAIN;
-  function track(v, kind, early) { return v == null ? '<span class="d-tk d-none">–</span>' : v === 0 ? '<span class="d-tk d-zero">0</span>' : '<span class="d-tk ' + kind + (early ? ' d-early' : '') + '"><i style="width:' + v + '%"></i></span>'; }
-  function facts(t) { var m = S.topic(t), n = [0, 0, 0, 0], all = S.starsOf(t).map(function (s) { var x = level(s.id); n[x]++; return x; }).sort(function (a, b) { return b - a; }); m.n = n; m.all = all; m.early = m.rated < m.of / 2; return m; }
+  /** What the blocks show, by stage: only strong, started or not started. The topic's own page has every stage. */
+  var LOOK = [0, 1, 1, 2], WORDS = ['Not started', 'Started', 'Strong'];
+  function pips(v) { return '<span class="d-pips">' + [0, 1, 2, 3, 4].map(function (i) { return '<i style="--v:' + 100 * Math.max(0, Math.min(1, Math.round(2 * (v || 0)) / 2 - i)) + '%"></i>'; }).join('') + '</span>'; }
+  function track(v) { return '<span class="d-tk d-ex' + (v == null ? ' d-none' : v === 0 ? ' d-zero' : '') + '">' + (v === 0 ? '0' : v ? '<i style="width:' + v + '%"></i>' : '') + '</span>'; }
+  function facts(t) { var m = S.topic(t), n = [0, 0, 0], all = S.starsOf(t).map(function (s) { var x = LOOK[level(s.id)]; n[x]++; return x; }).sort(function (a, b) { return b - a; }); m.n = n; m.all = all; return m; }
   function row(t) {
     var m = facts(t), ex = m.exam.pct == null ? null : m.exam.pct, test = S.mine.test || S.base.test, d = test && test.topic === t ? CosmosStars.dayOf(test.t) - CosmosStars.dayOf(Date.now()) : 9;
-    var say = S.TOPICS[t] + ': ' + NAMES.map(function (w, i) { return m.n[i] + ' ' + w.toLowerCase(); }).reverse().join(', ') + '. Confidence ' + (m.conf == null ? 'not rated' : m.conf.toFixed(1) + ' out of 5' + (m.early ? ', early result' : '')) + '. Exam practice ' + (ex == null ? 'none yet' : ex + '%' + (m.exam.state === 'early' ? ', early result' : '')) + (m.fading ? '. ' + m.fading + ' to review' : '');
-    return '<button class="d-tpw' + (d >= 0 && d <= 2 ? ' d-due' : '') + '" data-dash="topic" data-n="' + t + '" aria-label="' + esc(say) + '"><span class="d-tn"><b>' + S.TOPICS[t] + '</b><small>' + (m.n[0] === m.of ? 'Not started' : m.n[3] + ' of ' + m.of + ' strong') + '</small>' + (m.fading ? '<small class="d-rv">' + m.fading + ' to review</small>' : '') + '</span>' +
-      '<span class="d-brs"><span>Key ideas</span><span class="d-sgs">' + m.all.map(function (x) { return '<i class="d-g' + x + '"></i>'; }).join('') + '</span><span>Confidence</span>' + track(m.conf == null ? null : m.conf * 20, 'd-cf', m.early) + '<span>Exam practice</span>' + track(ex, 'd-ex', m.exam.state === 'early') + '</span></button>';
+    var say = S.TOPICS[t] + ': ' + WORDS.map(function (w, i) { return m.n[i] + ' ' + w.toLowerCase(); }).reverse().join(', ') + '. Confidence ' + (m.conf == null ? 'not rated' : m.conf.toFixed(1) + ' out of 5') + '. Exam practice ' + (ex == null ? 'none yet' : ex + '%') + (m.fading ? '. ' + m.fading + ' to review' : '');
+    return '<button class="d-tpw' + (d >= 0 && d <= 2 ? ' d-due' : '') + '" data-dash="topic" data-n="' + t + '" aria-label="' + esc(say) + '"><span class="d-tn"><b>' + S.TOPICS[t] + '</b><small>' + (m.n[0] === m.of ? 'Not started' : m.n[2] + ' of ' + m.of + ' strong') + '</small>' + (m.fading ? '<small class="d-rv">' + m.fading + ' to review</small>' : '') + '</span>' +
+      '<span class="d-brs"><span class="d-sgs">' + m.all.map(function (x) { return '<i class="d-g' + x + '"></i>'; }).join('') + '</span>' + pips(m.conf) + track(ex) + '</span></button>';
   }
+  /* An empty block needs no entry: topics with only those say Not started. */
   function legend() {
-    var early = [1, 2, 3, 4, 5, 6, 7, 8].some(function (t) { var m = facts(t); return m.conf != null && m.early || m.exam.state === 'early'; });
-    return '<ul class="d-lgd">' + NAMES.map(function (w, i) { return '<li><i class="d-g' + i + '"></i>' + w + '</li>'; }).join('') + (early ? '<li><i class="d-gx"></i>Early result</li>' : '') + '</ul>';
+    return '<ul class="d-lgd"><li>Key ideas</li>' + [2, 1].map(function (i) { return '<li><i class="d-g' + i + '"></i>' + WORDS[i] + '</li>'; }).join('') + '<li class="d-k2">' + pips(2) + 'Confidence</li><li class="d-k2"><span class="d-tk d-ex"><i style="width:65%"></i></span>Exam practice</li></ul>';
   }
   /* The skills pages keep one record for the browser (lk-skills). What was passed after this student opened a lesson from here is theirs. */
   function get(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
@@ -135,7 +137,7 @@ window.Dash = (function () {
   function topicPop(t) {
     var m = facts(t), e = m.exam, s = m.teacher, n = S.TOPICS[t];
     function line(a, b) { return '<li><span>' + a + '</span><b>' + b + '</b></li>'; }
-    Pages.pop(n, '<ul class="d-dtl">' + NAMES.map(function (w, i) { return line('<i class="d-g' + i + '"></i>' + w, m.n[i] + ' of ' + m.of); }).join('') + line('Confidence', m.conf == null ? 'Not rated' : m.conf.toFixed(1) + ' / 5 · ' + m.rated + ' of ' + m.of + ' rated') + line('Exam practice', e.pct == null ? 'No marks yet' : e.got + ' / ' + e.answers + ' marks · ' + e.pct + '%') +
+    Pages.pop(n, '<ul class="d-dtl">' + WORDS.map(function (w, i) { return line('<i class="d-g' + i + '"></i>' + w, m.n[i] + ' of ' + m.of); }).join('') + line('Confidence', m.conf == null ? 'Not rated' : m.conf.toFixed(1) + ' / 5 · ' + m.rated + ' of ' + m.of + ' rated') + line('Exam practice', e.pct == null ? 'No marks yet' : e.got + ' / ' + e.answers + ' marks · ' + e.pct + '%') +
       line('Latest school result', s.pct == null ? 'No result yet' : s.pct + '% · ' + S.date(s.t)) + '</ul>', '<button class="quiet" data-act="shut">Close</button><a class="blue" href="#topic/' + t + '">Open ' + n + '</a>');
   }
   function confidencePop() {

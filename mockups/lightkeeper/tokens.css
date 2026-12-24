@@ -169,8 +169,8 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --dash-seg:#EED9AC; --dash-seg-ink:#50391E; --dash-route:#B49A68; --dash-dot:#F2D8A6; --dash-dot-ink:#64471F; --dash-rest:#E8DFCD; --dash-rest-ink:#6A573B; --dash-pick:#F4DFB7; --dash-pick-line:#DFC18A; --dash-pick-hover:#EBCC8B;
  --dash-stats:#F9F7FC; --dash-stats-line:#E3DDEB; --dash-stats-soft:#58476F; --dash-stats-ink:#3F2F61; --dash-stats-hover:#EEE8F6;                                /* grades and totals, lilac */
  --dash-know:#E8F3FA; --dash-know-line:#C7DEED; --dash-know-rule:#C9DFE8; --dash-know-head:#274D6A; --dash-know-soft:#465D70; --dash-know-hover:#D7EBF6; --dash-track:#C3D7E6; --dash-none:#485F75;     /* physics, blue */
- --dash-strong:#168367; --dash-getting:#428BC3; --dash-started:#C6DBEB; --dash-started-line:#7BA2C1; --dash-empty:#FFFFFF; --dash-empty-line:#8FA6B8;             /* the four stages */
- --dash-conf:#297BA3; --dash-exam:#40517F; --dash-hatch:#FFFFFF7F; --dash-notch:#FFFFFF9C; --dash-due:#B78529; --dash-review:#795719;
+ --dash-strong:#168367; --dash-started-line:#7BA2C1; --dash-empty:#FFFFFF; --dash-empty-line:#8FA6B8;             /* the four stages */
+ --dash-idea:#0072B2; --dash-idea-soft:#9CCBEA; --dash-idea-edge:#5FA3CF; --dash-pip:#40517F; --dash-exam:#40517F; --dash-due:#B78529; --dash-review:#795719;
  --dash-skill:#CEE8DB; --dash-skill-line:#AFD3C1; --dash-skill-rule:#ADCCBA; --dash-skill-head:#315B4B; --dash-skill-soft:#40594C; --dash-skill-track:#B5D4C1; --dash-skill-link:#1F5A45; --dash-skill-hover:#BCDDCB;     /* core skills, green */
  --dash-step:#E3EDF3; --dash-over:#A23C27;
 }
