@@ -140,7 +140,7 @@ window.Dash = (function () {
     S.STARS.forEach(function (s) { S.onStar(s.id).forEach(function (r) {
       if (r.kind !== 'Exam question') return; var on = (tag[r.part] || []).filter(function (p) { return p.indexOf(pre) === 0; }); if (!on.length) return;
       got += r.got; of += r.of; n++; last = Math.max(last, r.t);
-      on.forEach(function (p) { var x = pts[p] = pts[p] || { got: 0, of: 0, n: 0, t: 0 }; x.got += r.got; x.of += r.of; x.n++; if (r.t >= x.t) { x.t = r.t; x.star = r.star; } if (r.got < r.of && r.t >= (x.lostAt || 0)) { x.lostAt = r.t; x.lost = r.star; } });
+      on.forEach(function (p) { var x = pts[p] = pts[p] || { got: 0, of: 0, n: 0, t: 0 }; x.got += r.got; x.of += r.of; x.n++; if (r.t >= x.t) { x.t = r.t; x.star = r.star; } if (r.got < r.of && r.t >= (x.lostAt || 0)) { x.lostAt = r.t; x.lost = r.star; x.part = r.part; } });
     }); });
     return { n: n, marks: { got: got, of: of }, points: pts, quiz: null, conf: null, mean: null, exam: of < NEED ? null : pc(got, of) };
   }

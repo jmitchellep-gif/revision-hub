@@ -150,7 +150,7 @@ window.Stu = (function () {
     rest.forEach(function (x) { if (pick.length < 2 && pick.indexOf(x) < 0) pick.push(x); });
     return [a].concat(pick);
   }
-  function examUrl(s) { return '../lightkeeper/topic/' + SLUGS[by[s].t] + '.html?student=' + StudentDemo.WHO[id].old + '&route=' + LK_ROUTE + '#' + s + '/exam'; }
+  function examUrl(s) { return '../lightkeeper/topic/' + SLUGS[by[s].t] + '.html?student=' + StudentDemo.WHO[id].old + '&who=' + id + '&route=' + LK_ROUTE + '#' + s + '/exam'; }
   /* papers (John, 23 Dec): whole questions against a timer. The address names the student, and the paper page saves that with the result. One opened
      another way has no name, so it goes to the student whose extra time those pages were given. */
   function sat() { try { return JSON.parse(localStorage.getItem('lk-papers')) || []; } catch (e) { return []; } }
@@ -164,7 +164,7 @@ window.Stu = (function () {
     });
   }
   function minutes(marks, pct) { return Math.ceil(marks * (100 + (pct == null ? mine.extra : pct)) / 100); }
-  function reviewUrl(t) { return '../lightkeeper/topic/' + SLUGS[t] + '.html?student=' + StudentDemo.WHO[id].old + '&route=' + LK_ROUTE + '#review'; }
+  function reviewUrl(t) { return '../lightkeeper/topic/' + SLUGS[t] + '.html?student=' + StudentDemo.WHO[id].old + '&who=' + id + '&route=' + LK_ROUTE + '#review'; }
 
   /* ---- a topic's questions and lesson cards, loaded when first needed ---- */
   var LEARN = {}, waiting = {};

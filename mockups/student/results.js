@@ -101,7 +101,7 @@ window.Results = (function () {
     exam: function (m, t) {
       var pre = 'S' + t.charAt(1) + '.', ids = Object.keys(SKILL_POINTS).filter(function (p) { return p.indexOf(pre) === 0; }), on = ids.filter(function (p) { return m.points[p]; }).sort(function (a, b) { return share(m.points[a]) - share(m.points[b]); });
       return head(S.SKILLS[t.charAt(1) - 1], m.n ? out(m.marks) + ' marks on ' + m.n + (m.n === 1 ? ' question' : ' questions') : 'No marks yet', t === 's2' ? LESSON : '') + '<ul class="r-ls">' +
-        on.map(function (p) { var x = m.points[p]; return result({ name: SKILL_POINTS[p], note: x.n + (x.n === 1 ? ' question' : ' questions') + (x.lost ? ' · lost marks on ' + esc(S.name(x.lost)) : ' · ' + S.date(x.t)), x: x, href: S.examUrl(x.lost || x.star), away: true }); }).concat(ids.filter(function (p) { return !m.points[p]; }).map(function (p) { return result({ name: SKILL_POINTS[p], note: 'Not tried' }); })).join('') + '</ul>';
+        on.map(function (p) { var x = m.points[p]; return result({ name: SKILL_POINTS[p], note: x.n + (x.n === 1 ? ' question' : ' questions') + (x.lost ? ' · lost marks on ' + esc(S.name(x.lost)) : ' · ' + S.date(x.t)), x: x, href: S.examUrl(x.lost || x.star) + (x.part ? '/' + x.part : ''), away: true }); }).concat(ids.filter(function (p) { return !m.points[p]; }).map(function (p) { return result({ name: SKILL_POINTS[p], note: 'Not tried' }); })).join('') + '</ul>';
     }
   };
 
