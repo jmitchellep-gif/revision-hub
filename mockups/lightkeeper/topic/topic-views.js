@@ -602,9 +602,9 @@ function slotAll(){
 // the paper's answer line ("energy = ____ J") on a part answered in its own box: the box takes the answer, so the line goes
 function deadLines(el){ if (el.querySelector("input.slot") || el.querySelector(".drawbox") || !el.querySelector("[data-bans]")) return;   // beside a drawing the answer lines say what to type
   el.querySelectorAll(".qtext p").forEach(function(p){ if (p.querySelector("input")) return;
-    if (/^[^=\n]{0,80}=\s*_{2,}[^\n]*$/.test(p.textContent.trim())) { p.remove(); return; }
-    // a paragraph with the question and its answer line: only the answer line goes
-    p.innerHTML = p.innerHTML.split(/<br\s*\/?>/i).filter(function(l){ return !/^[^=]{0,80}=\s*_{2,}[^<]*$/.test(l.replace(/<[^>]+>/g, "").trim()); }).join("<br>"); }); }
+    // line by line (John's check, 24 Dec: a question and its answer line in one paragraph lost the question): only the answer line goes
+    var L = p.innerHTML.split(/<br\s*\/?>/i), keep = L.filter(function(l){ return !/^[^=]{0,80}=\s*_{2,}[^<]*$/.test(l.replace(/<[^>]+>/g, "").trim()); });
+    if (!keep.length) p.remove(); else if (keep.length < L.length) p.innerHTML = keep.join("<br>"); }); }
 function fitEqs(){
   // an equation in a scheme line wider than its box (on a phone) is set smaller, to 14 px; past that it scrolls sideways
   document.querySelectorAll("ol.ms li.mswide").forEach(function(li){ li.classList.remove("mswide"); });
@@ -866,15 +866,25 @@ function readReview(){
     if ((t = el.querySelector("[data-anum]"))) a.resp = {value: t.value}; });
   document.querySelectorAll("[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b], t = el.querySelector("[data-bans]"), f = el.querySelector("[data-bfin]"); if (t) b.ans = t.value; if (f) b.fin = f.value; });
 }
+// a part with something in it: an option, typed words or numbers, or a drawing on its diagram
+function triedPart(b){ var p = b.part; if (p.opts.length) return !!b.pick; if (String(b.ans || "").trim() || String(b.fin || "").trim()) return true;
+  return drawFor(p) ? drawGet(drawId(p)).length > 0 : false; }
+// parts answered only on paper can't be seen, so they are left out (the check, 24 Dec: the count missed blank drawing parts)
 function unanswered(){ return RV.A.filter(function(a){ return a.resp == null || a.resp === "" || (a.resp && a.resp.value === ""); }).length +
-  RV.B.filter(function(b){ var p = b.part; return p.opts.length ? !b.pick : !onPaper(p) && !String(b.ans || "").trim() && !String(b.fin || "").trim(); }).length; }
+  RV.B.filter(function(b){ return !(onPaper(b.part) && !drawFor(b.part)) && !triedPart(b); }).length; }
+/* A paper with nothing answered is never graded and never saved; one with fewer than half its marks answered keeps its
+   marks for the key ideas but has no grade and doesn't count in the average exam grade (coordinator, 24 Dec; ours: the
+   half rule, easy to undo). Parts done on paper count as answered once a mark is ticked for them. */
+function triedMarks(){ return RV.B.reduce(function(n, b){ var p = b.part; return n + (triedPart(b) || (onPaper(p) && !drawFor(p) && marksFor(p, b.ticks) > 0) ? p.marks : 0); }, 0); }
+function tooFew(of){ return RV.kind === "paper" && triedMarks() * 2 < of; }
 function submitReview(){
   if (RV.paused){ RV.pauseMs += Date.now() - RV.pausedAt; RV.paused = false; }
   if (!RV.paused) readReview(); clearTimeout(RV.timer); RV.submitted = true; RV.took = Math.round((Date.now() - RV.started - RV.pauseMs) / 1000);
   RV.A.forEach(function(a){ a.res = a.resp == null || a.resp === "" ? {ok: false, why: ""} : M.markItem(a.item, a.vi, a.resp); });
   RV.B.forEach(function(b){ var p = b.part; if (p.ans && finalRight(p, b.fin)){ b.auto = b.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) b.ticks[i] = true; }); } });
   // nothing written: no marks, and nothing to mark
-  RV.B.forEach(function(b){ var p = b.part; if (!p.opts.length && !onPaper(p) && !b.done && !String(b.ans || "").trim() && !String(b.fin || "").trim()) b.auto = b.done = b.blank = true; });
+  // a diagram part answered on screen counts as blank when nothing was drawn (the check, 24 Dec: blank drawing parts counted in "to go")
+  RV.B.forEach(function(b){ var p = b.part; if (!p.opts.length && (!onPaper(p) || drawFor(p)) && !b.done && !triedPart(b)) b.auto = b.done = b.blank = true; });
   keepPaper(); renderReviewResults(); window.scrollTo(0, 0);
 }
 function reviewScore(){
@@ -895,7 +905,7 @@ function renderReviewResults(){
   if (RV.kind === "paper"){ renderPaperResults(got, of, open); return; }
   var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">Topic review: your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
     '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div>' + (open ? '<div class="stat"><b>' + open + '</b><span>written answers to mark</span></div>' : '<div class="stat"><b>' + (of ? Math.round(100 * got / of) : 0) + '%</b><span>of the marks</span></div>') + '</div>' +
-    (open ? '<p>Mark your written answers in Section B below. The clock has stopped.</p>' : '') +
+    (open ? '<p>The clock has stopped.</p><div class="acts"><button class="btn main" data-firstmark>Start marking</button></div>' : '') +
     '<table class="rtab"><thead><tr><th>Star</th><th>Marks</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     (open ? '' : '<div class="acts"><button class="btn done" data-rsave' + (RV.saved ? " disabled" : "") + '>' + (RV.saved ? "Saved to your stars" : "Save to your stars") + '</button></div>') + '</section>' +
     '<h2 class="sec">Section A: quick questions</h2>' + RV.A.map(function(a, k){ return aItemHTML(a, k, true); }).join("") +
@@ -936,9 +946,11 @@ function reviewClick(e){
   if ((t = e.target.closest("[data-bdone]"))){ var bd = RV.B[+t.dataset.bdone];
     if (!t.hasAttribute("data-sure") && bd.part.ans && marksFor(bd.part, bd.ticks) === bd.part.marks){ bd.sure = true; keepScroll(renderReviewResults); return; }
     bd.done = true; keepScroll(renderReviewResults);
-    // the last part marked: the result at the top comes into view
-    if (!RV.B.some(function(b){ return !b.done && !b.auto && !b.part.opts.length; })) window.scrollTo(0, 0);
+    // Done moves on to the next part to mark (the check, 24 Dec: marking was one long page); the last one brings the result into view
+    var nx = nextToMark(+t.dataset.bdone);
+    if (nx < 0) window.scrollTo(0, 0); else toMark(nx);
     return; }
+  if ((t = e.target.closest("[data-firstmark]"))){ toMark(nextToMark(-1)); return; }
   if ((t = e.target.closest("[data-goto-b]"))){ e.preventDefault(); var it = document.querySelector('.ritem[data-b="' + t.dataset.gotoB + '"]'); if (it) it.scrollIntoView({behavior: "smooth", block: "start"}); return; }
   if (e.target.closest("[data-totop]")){ window.scrollTo({top: 0, behavior: "smooth"}); return; }
   if (e.target.closest("[data-guided-r]")){ setGuided(!getGuided()); keepScroll(renderReviewResults); return; }
@@ -1032,6 +1044,17 @@ function renderPaperIntro(){
       : '<p>A paper of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.</p>') +
     (RV.test && TEST.untimed ? '' : xtLabel(x)) + '<div class="acts"><button class="btn main" data-ready>' + (RV.test ? 'Start the test' : 'Start the paper') + '</button></div></section>';
 }
+// the next part still to mark after part k, going round to the start
+function nextToMark(k){ var open = function(b){ return !b.done && !b.auto && !b.part.opts.length; };
+  for (var i = k + 1; i < RV.B.length; i++) if (open(RV.B[i])) return i;
+  for (i = 0; i < k; i++) if (open(RV.B[i])) return i; return -1; }
+function toMark(k){ var it = k < 0 ? null : document.querySelector('.ritem[data-b="' + k + '"]'); if (!it) return;
+  var go = function(){ var el = document.querySelector('.ritem[data-b="' + k + '"]'); if (!el) return; var bar = document.querySelector(".topbar, header"), off = bar && getComputedStyle(bar).position !== "static" ? bar.getBoundingClientRect().height + 12 : 12;
+    window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - off); };
+  // pictures above it can still be loading after the page is redrawn, so it is lined up again as they arrive
+  go(); var n = 0, iv = setInterval(function(){ go(); if (++n > 6) stop(); }, 120);
+  function stop(){ clearInterval(iv); ["wheel", "touchstart", "keydown"].forEach(function(ev){ removeEventListener(ev, stop); }); }
+  ["wheel", "touchstart", "keydown"].forEach(function(ev){ addEventListener(ev, stop, {passive: true}); }); }
 function paperBody(lock){
   return RV.qs.map(function(q){
     var h = '<h2 class="sec">Question ' + q.n + '<span class="qfrom">' + esc(q.from) + ' · ' + q.marks + (q.marks === 1 ? ' mark' : ' marks') + '</span></h2>';
@@ -1061,17 +1084,20 @@ function renderPaperResults(got, of, open){
   var pc = of ? Math.round(100 * got / of) : 0, sm = selfMarked(), flags = [];
   if (RV.everOff) flags.push("Untimed"); else if (RV.everPaused) flags.push("Paused");
   if (RV.over && !RV.everOff) flags.push("Over time");
-  var nog = RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < GRADED;   // a grade only from GRADED marks (John, 23 Dec)
+  var none = !triedMarks(), few = !none && tooFew(of);
+  var nog = RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < GRADED || (!open && (none || few));   // a grade only from GRADED marks (John, 23 Dec)
   var gr = open || nog ? '' : gradeFor(got, of);
   var gbox = nog ? '' : open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
     : '<div class="stat grade"><b>' + esc(gr) + '</b><span>estimated grade</span>' + (flags.length || sm ? '<span class="gflags">' + flags.concat(sm ? ['you marked ' + sm + ' of ' + RV.B.length + ' parts yourself'] : []).map(function(f){ return '<span>' + esc(f) + '</span>'; }).join("") + '</span>' : '') + '</div>';
   var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + ': your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
     '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div><div class="stat"><b>' + pc + '%</b><span>' + (open ? 'so far' : 'of the marks') + '</span></div>' + gbox + '</div>' +
-    (open ? '<p>Mark your written answers below: ' + open + ' to go. The clock has stopped.</p>'
+    (open ? '<p>' + open + (open === 1 ? ' answer' : ' answers') + ' to mark. The clock has stopped.</p><div class="acts"><button class="btn main" data-firstmark>Start marking</button></div>'
+          : none ? '<p>Nothing was answered, so this paper has no marks or grade and was not saved.</p>'
+          : few ? '<p>Fewer than half the marks were answered, so this paper has no grade and doesn\u2019t count in your average exam grade.</p><p class="saved">' + ic("tick") + 'Saved</p>'
           : nog ? '<p class="saved">' + ic("tick") + 'Saved</p>' : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
             '<p class="saved">' + ic("tick") + 'Saved</p>') +
     '</section>' + paperBody(true) + endBox(open, '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
-  if (!open && !RV.saved){ savePaper(); RV.saved = true; keepPaper(); }
+  if (!open && !RV.saved){ if (!none) savePaper(); RV.saved = true; keepPaper(); }
   $("#main").innerHTML = h;
 }
 // a finished paper, saved as the hub reads it (agreed with the hub thread, 23 Dec): ordinary "Topic review" rows, one
@@ -1093,7 +1119,7 @@ function savePaper(){
   Object.keys(by).forEach(function(star){ [["a", true], ["s", false]].forEach(function(k){ var x = by[star][k[0]]; if (!x[1]) return;
     saveResult({id: "pp-" + t.toString(36) + "-" + star + (k[1] ? "a" : "s"), t: t, star: star, kind: "Topic review", part: part, auto: k[1], got: x[0], of: x[1], parts: x[2].slice(0, 40), date: today()}); }); });   // parts: [id, got, of], for the core skills
   // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
-  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, name: RV.title, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < GRADED ? null : gradeFor(got, of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
+  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, name: RV.title, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < GRADED || tooFew(of) ? null : gradeFor(got, of), counts: !tooFew(of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
 }
 document.addEventListener("input", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a],[data-b]")){ readReview(); keepPaper(); } });
 document.addEventListener("change", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a]")){ readReview(); keepPaper(); } });
@@ -1361,7 +1387,10 @@ function instDraw(st){ var D = st.D, k = st.k, el = st.el;
 function instOff(t){ var st = PEN.inst[t]; if (st && st.el) st.el.remove(); delete PEN.inst[t]; }
 function instAll(){ Object.keys(PEN.inst).forEach(instPlace); }
 window.addEventListener("resize", function(){ document.querySelectorAll(".dfig").forEach(figDraw); instAll(); });
-if (window.ResizeObserver) new ResizeObserver(function(){ if (Object.keys(PEN.inst).length) instAll(); }).observe(document.body);   // a drawer opening reflows the page
+// a drawer opening reflows the page: drawings and instruments follow their pictures (the check, 24 Dec: lines sat off the diagram)
+if (window.ResizeObserver){ var RO = new ResizeObserver(function(){ document.querySelectorAll(".dfig").forEach(figDraw); if (Object.keys(PEN.inst).length) instAll(); });
+  RO.observe(document.body); var mainEl = document.getElementById("main"); if (mainEl) RO.observe(mainEl);
+  document.addEventListener("transitionend", function(e){ if (e.target && e.target.id === "ltDrawer"){ document.querySelectorAll(".dfig").forEach(figDraw); instAll(); } }); }
 
 function renderSheet(){
   examMode(false); pcase(false);
