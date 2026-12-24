@@ -33,6 +33,12 @@
     list.push({ star: rung.point, kind, part: rung.id, got, of, pass, auto: true, date: today(), t: Date.now(), who: WHO });
     save('lk-skills-results', list);
   }
+  /** a student who came from the student dashboard goes back to its Map, at this skill's group */
+  function backHome() {
+    if (!WHO || S.mode !== 'star') return;
+    const k = SKS.find(x => x.id === S.star.id), h = '../../student/dashboard.html?as=' + encodeURIComponent(WHO) + '#map/s' + (k ? k.skill : 1);
+    ['homeLink', 'homeCrumb'].forEach(id => { const a = document.getElementById(id); if (a) a.href = h; });
+  }
   /* ---- core skill stars (John, 24 Dec): the same rules as a physics star, worked out by star-rules.js from these rows ---- */
   const SKS = window.LK_SKILL_STARS || [], CS = window.CosmosStars, KSTARS = CHECKS.STARS || {};
   function starRows(id) { return load('lk-skills-results', []).filter(x => x.star === id && x.kind === 'Star check' && (x.who || null) === (WHO || null)); }
@@ -40,9 +46,10 @@
   function starNow(id) { return CS ? CS.star(starRows(id), target(), Date.now()) : { stage: 0 }; }
   const rowId = (k, t) => k + '-' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36);
   /** a Star check (10 questions) or quick check (5): asked = [question id, 1 or 0, the answer given] */
-  function recordStar(k, items, ans) {
+  function recordStar(k, items, ans, n) {   // n: the check's length, when it was submitted part-way with only the answered questions
+   
     const list = load('lk-skills-results', []), t = Date.now(), asked = items.map((it, j) => { const o = it.type === 'choice' && it.opts.find(x => x.k === ans[j]); return [it.id, right(it, ans[j]) ? 1 : 0, o ? o.t : ans[j] == null ? '' : String(ans[j])]; });   // a choice is saved as its words: the letters are shuffled
-    list.push({ id: rowId(k.id, t), star: k.id, kind: 'Star check', part: k.id, got: asked.filter(a => a[1]).length, of: items.length, auto: true, date: today(), t, who: WHO, asked });
+    list.push({ id: rowId(k.id, t), star: k.id, kind: 'Star check', part: k.id, got: asked.filter(a => a[1]).length, of: n || items.length, auto: true, date: CS ? myDay(CS.dayOf(t)) : today(), t, who: WHO, asked });
     save('lk-skills-results', list);
   }
   /** a finished Learn set: it never changes the star's stage */
@@ -81,6 +88,8 @@
     let u = String(t).trim().replace(/\s+/g, '').replace(/μ/g, 'µ');
     const w = /^(giga|mega|kilo|centi|milli|micro|nano)?([a-z]+)$/i.exec(u);
     if (w && U_NAME[w[2].toLowerCase()]) return (w[1] ? U_PRE[w[1].toLowerCase()] : '') + U_NAME[w[2].toLowerCase()];
+    if (/^(metres?|meters?)persecond(squared|persecond)$/i.test(u)) return 'm/s²';
+    if (/^(metres?|meters?)persecond$/i.test(u)) return 'm/s';
     if (/^kilohms?$/i.test(u)) return 'kΩ';
     if (/^megohms?$/i.test(u)) return 'MΩ';
     if (/^(k|M|G|m|µ|u|n|c)?ohms?$/i.test(u)) return (u[0].toLowerCase() === 'o' ? '' : u[0] === 'u' ? 'µ' : u[0]) + 'Ω';
@@ -164,6 +173,8 @@
     m.innerHTML = S.mode === 'star' ? starHead(S.star) + (S.sub === 'learn' ? starLearn(S.star) : starCheck(S.star)) : head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
     fitFigs(); capFigs();
     const f = m.querySelector('input.tx'); if (f && !f.disabled) f.focus();
+    else { const nx = m.querySelector('[data-act=nextq]'); if (nx) nx.focus({ preventScroll: true }); }   // Enter again goes to the next question
+    backHome();
   }
   /* A figure shrunk to fit a narrow screen keeps its text readable: --gs is how much it was shrunk, and the CSS sizes its text to make up for it. */
   function fitFigs() {
@@ -369,14 +380,52 @@
     if (!S.items) {
       const prev = starRows(k.id).slice(-3).reverse();
       return '<section class="box tbox"><div class="stats"><div class="stat"><b>' + kind.n + '</b><span>questions</span></div></div>' +
-        (prev.length ? '<div class="hist">' + prev.map(t => '<span class="h">' + esc(fmtDay(isoOf(t.t))) + ' · ' + t.got + ' out of ' + t.of + '</span>').join('') + '</div>' : '') +
+        (prev.length ? '<div class="hist">' + prev.map(t => '<span class="h">' + esc(fmtDay(CS ? myDay(CS.dayOf(t.t)) : isoOf(t.t))) + ' · ' + t.got + ' out of ' + t.of + '</span>').join('') + '</div>' : '') +
         '<div class="after">' + (kind.lock ? '<button class="btn main" disabled>' + I.lock + 'Next ' + name + ' ' + esc(fmtDay(kind.lock)) + '</button>'
           : '<button class="btn main" data-act="start">Start the ' + name + '</button>') + '</div></section>';
     }
     if (S.i >= S.items.length) return testResult(null);
     const it = S.items[S.i], j = S.i, last = j + 1 >= S.items.length;
     const foot = '<div class="after"><button class="btn ' + (last ? 'done' : 'main') + '" data-act="tnext"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>' + (last ? 'Finish' : 'Next') + '</button></div>';
-    return '<section class="box tbox">' + qitem(it, j, itemBody(it, j, false), foot, false) + '</section>';
+    return '<section class="box tbox"><button class="btn stop" data-act="stop">Stop</button>' + qitem(it, j, itemBody(it, j, false), foot, false) + '</section>';
+  }
+  /* leaving a check part-way (John, 24 Dec), with the student site's choices and words: pause and leave, submit now, or reset */
+  function answered() { if (S.items[S.i] && S.items[S.i].type === 'num') grab(); const a = []; S.items.forEach((it, j) => { if (j < S.i || j === S.i && ready(it, S.ans[j])) a.push(j); }); return a; }
+  function stopping(sure) {
+    const a = answered(), n = S.items.length, got = a.filter(j => right(S.items[j], S.ans[j])).length, left = n - a.length;
+    const row = (act, name, note, c) => '<button class="stw' + (c || '') + '" data-stop="' + act + '"><b>' + name + '</b><span>' + note + '</span></button>';
+    let m = document.getElementById('stopCard');
+    if (!m) { m = document.createElement('div'); m.id = 'stopCard'; m.className = 'modal'; document.body.appendChild(m);
+      m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-stop-cancel]')) m.classList.remove('open'); }); }
+    m.innerHTML = '<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="stopT"><div class="mbody"><h2 id="stopT">Stop here?</h2><div class="stws">' +
+      row('pause', 'Pause and leave', 'Carry on from question ' + Math.min(n, a.length + 1)) +
+      (a.length ? row('submit', 'Submit now', 'Score ' + got + ' / ' + n + (left ? ', ' + left + ' not answered' : '')) : '') +
+      (sure ? row('reset', 'Reset and lose ' + a.length + (a.length === 1 ? ' answer' : ' answers'), 'Nothing is saved', ' red') : row(a.length ? 'sure' : 'reset', 'Reset', 'Start again with new questions')) +
+      '</div></div><div class="mfoot"><button class="btn" data-stop-cancel>Cancel</button><span></span></div></div>';
+    m.classList.add('open'); m.querySelector(sure ? '[data-stop=reset]' : '[data-stop]').focus();
+  }
+  function onStop(act) {
+    const m = document.getElementById('stopCard'), k = S.star;
+    if (act === 'sure') return stopping(true);
+    m.classList.remove('open');
+    if (act === 'pause') {
+      const a = answered(); setProg(k.id, p => { p.open = { seed: S.seed, counts: S.counts, ans: S.ans, i: a.length, d: Date.now() }; return p; });
+      location.href = document.getElementById('homeLink').href; return;
+    }
+    setProg(k.id, p => { delete p.open; return p; });
+    if (act === 'submit') {
+      const a = answered(), n = S.items.length;
+      S.items = a.map(j => S.items[j]); S.ans = a.map(j => S.ans[j]); S.done = {}; S.i = S.items.length; S.of = n;
+      recordStar(k, S.items, S.ans, n); nav(k.id); render(); window.scrollTo(0, 0); return;
+    }
+    if (act === 'reset') startStar();
+  }
+  /** a new Star check or quick check, its questions fixed by the seed so a paused one comes back the same */
+  function startStar(open) {
+    const k = S.star, seed = open ? open.seed : newSeed(), c = open ? open.counts : counts(k, starKind(k).n);
+    S.seed = seed; S.counts = c; S.items = k.items(rng(seed), c); S.ans = open ? open.ans || {} : {}; S.done = {}; S.i = open ? open.i || 0 : 0; S.of = 0;
+    for (let j = 0; j < S.i; j++) S.done[j] = true;
+    render(); window.scrollTo(0, 0);
   }
 
   /** under a check's score: what the star is now */
@@ -384,7 +433,7 @@
   function testResult(rung) {
     const got = S.items.filter((it, j) => right(it, S.ans[j])).length, chk = S.mode === 'star', ok = !chk && got >= PASS_TEST;
     S.review = true;
-    const out = '<section class="box tbox"><div class="result ' + (chk ? 'sc' : ok ? 'ok' : 'no') + '"><h2>' + (chk ? '' : ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': passed' : '') + '</h2>' +
+    const out = '<section class="box tbox"><div class="result ' + (chk ? 'sc' : ok ? 'ok' : 'no') + '"><h2>' + (chk ? '' : ok ? I.ok : I.no) + got + ' out of ' + (S.of || S.items.length) + (ok ? ': passed' : '') + '</h2>' +
       (chk ? starAfter() : ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
@@ -410,6 +459,7 @@
   function grab() { const f = document.querySelector('#main input.tx:not([disabled])'); if (f) S.ans[S.i] = f.value; }
 
   document.addEventListener('click', e => {
+    const sp = e.target.closest('[data-stop]'); if (sp && S) { onStop(sp.dataset.stop); return; }
     const u = e.target.closest('[data-uc]'); if (u) { e.preventDefault(); uc(u.dataset.uc); return; }
     if (!S) return;
     const st = e.target.closest('[data-step]'); if (st && !st.disabled) { startStep(+st.dataset.step); return; }
@@ -444,7 +494,8 @@
     } else if (act === 'again') startStep(4);
     else if (act === 'back') { S.items = null; S.ans = {}; S.done = {}; S.i = 0; render(); window.scrollTo(0, 0); }
     else if (act === 'more') { S.items = null; render(); window.scrollTo(0, 0); }
-    else if (act === 'start' && S.mode === 'star') { const n = starKind(S.star).n; S.items = S.star.items(rng(), counts(S.star, n)); S.ans = {}; S.done = {}; S.i = 0; render(); }
+    else if (act === 'start' && S.mode === 'star') startStar();
+    else if (act === 'stop') stopping();
     else if (act === 'start') {
       // the Test in progress is kept, so leaving part-way and coming back today carries on with the same questions
       const seed = newSeed(); S.items = S.rung.test(rng(seed)); S.ans = {}; S.done = {}; S.i = 0;
@@ -454,7 +505,7 @@
       if (S.items[S.i].type === 'num') grab();
       if (!ready(S.items[S.i], S.ans[S.i])) return;
       S.done[S.i] = true; S.i++;
-      if (S.mode === 'star') { if (S.i >= S.items.length) { recordStar(S.star, S.items, S.ans); nav(S.star.id); } render(); window.scrollTo(0, 0); return; }
+      if (S.mode === 'star') { if (S.i >= S.items.length) { recordStar(S.star, S.items, S.ans); setProg(S.star.id, p => { delete p.open; return p; }); nav(S.star.id); } else setProg(S.star.id, p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; }); render(); window.scrollTo(0, 0); return; }
       setProg(S.rung.id, p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; });
       if (S.i >= S.items.length) {
         const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
@@ -503,6 +554,8 @@
     if (ks && KSTARS[ks[1]]) {   // #star/K3 its Learn, #star/K3/check its Star check or quick check
       const sub = ks[2] ? 'check' : 'learn';
       if (!S || S.mode !== 'star' || S.star.id !== ks[1] || S.sub !== sub || sub === 'check' && S.i >= (S.items || []).length) S = { mode: 'star', star: KSTARS[ks[1]], sub, rung: null, items: null, i: 0, ans: {}, done: {} };
+      const op = prog(ks[1]).open;
+      if (sub === 'check' && !S.items && op) { nav(ks[1]); startStar(op); navShow(); return; }
       nav(ks[1]); render(); navShow(); window.scrollTo(0, 0); return;
     }
     const id = m && RUNGS[m[1]] ? m[1] : '8.3', mode = m && m[2] ? 'test' : 'learn';
@@ -512,6 +565,7 @@
     }
     nav(id); render(); navShow(); window.scrollTo(0, 0);
   }
+  document.addEventListener('keydown', e => { const m = document.getElementById('stopCard'); if (e.key === 'Escape' && m && m.classList.contains('open')) m.classList.remove('open'); });
   window.addEventListener('hashchange', route);
 
   const who = document.getElementById('who'), LS = window.LK_STUDENT;

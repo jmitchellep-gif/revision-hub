@@ -219,3 +219,15 @@ details.ritem .ry>span{white-space:nowrap}
 details.ritem summary .more{grid-column:4;grid-row:1}
 @media (max-width:600px){details.ritem .ry>span{white-space:normal}}   /* phones: "Answer: D," and its equation may take two lines; the equation itself stays whole */
 @media (max-width:600px){details.ritem summary:has(.ry){grid-template-columns:18px 20px minmax(0,1fr) 20px;gap:6px 8px;padding:8px 10px}}   /* more room for the question on a phone */
+/* after a wrong choice the right one is shown, edged in dashed green, with no tick (correction Q10) */
+.copt.key:not(.right):not(.wrong){background:var(--ans-right-fill);border:1.5px dashed var(--ans-right);box-shadow:none}
+/* leaving a check part-way: Stop at the top of the question, and the student site's three choices */
+.tbox{position:relative}
+.btn.stop{position:absolute;top:14px;right:16px;min-height:40px;padding:0 16px}
+.stws{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.stw{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:var(--tap);padding:10px 16px;text-align:left;background:var(--lt-card);border:1px solid var(--lt-edge);border-radius:12px;color:var(--lt-ink)}
+.stw:hover{border-color:var(--dash-now);background:var(--lt-mist)}
+.stw b{font:800 18px var(--font-head)} .stw span{font-size:var(--fs-small);color:var(--lt-soft)}
+.stw.red{background:var(--del);border-color:var(--del);color:var(--done-ink)} .stw.red span{color:var(--done-ink)}
+.stw:focus-visible{outline:3px solid var(--dash-now);outline-offset:2px}
+#stopCard h2{margin:0;font:800 24px var(--font-head);color:var(--lt-ink)}
