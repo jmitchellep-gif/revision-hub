@@ -79,7 +79,7 @@ const BANK = {};
   /* the film badge question came from Uses and dangers, where the badge got darker with each job */
   { const f = BANK.US25.f; BANK.US25.f = () => { const q = f(); for(const x of [].concat(q)) x.hint = 'What does radiation do to photographic film?'; return q; }; } }
 QSET.push(...SAME);
-for(const [code, spec] of NEWQ){ const id = {'7.9':'geiger', '7.10':'geiger', '7.17':'fission', '7.18':'fission', '7.20':'chain', '7.22':'chain', '7.24':'fusion', '7.25':'fusion', '7.26':'fusion'}[spec], Q = QUIZ[id][/^.E/.test(code) ? 'easy' : 'std'];
+for(const [code, spec] of NEWQ){ const id = {'7.9':'geiger', '7.10':'geiger', '7.17':'fission', '7.18':'fission', '7.20':'chain', '7.21':'chain', '7.22':'chain', '7.24':'fusion', '7.25':'fusion', '7.26':'fusion'}[spec], Q = QUIZ[id][/^.E/.test(code) ? 'easy' : 'std'];
   Q[spec] = (Q[spec] ? Q[spec] + ' ' : '') + code; }
 QUIZ.fission.easy['7.17'] += ' NSN2'; /* the only harder question on 7.17 */
 function pool(id, level){ const T = [], codes = [], P = QUIZ[id][level]; let lv = '';
