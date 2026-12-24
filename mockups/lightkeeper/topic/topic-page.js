@@ -70,14 +70,20 @@ function dayNo(t){ return Math.floor((t + MYT) / DAYMS); }
    (student.js, LK_STUDENT.results) and any saved in this browser. The stage tag, Next step, evidence and forgetting curve all read it.
    Signed in, the hub's own state is used instead. With no results every star is dark. */
 var WHO = {name: "Demo student", target: 6}, DEMO = {};
+/* Opened from the student site: it passes who=<its own made-up student> beside the older demo student it maps to.
+   That site's names live in ../../student/demo.js, loaded only then; kept for the tab while the demo student stays the same. */
+var SITE_WHO = (function(){
+  var who = (location.search.match(/[?&]who=(\w+)/) || [])[1], old = null;
+  try { old = localStorage.getItem("lk-student"); } catch (e) {}
+  try { if (who) sessionStorage.setItem("lk-who", JSON.stringify({who: who, old: old})); else { var k = JSON.parse(sessionStorage.getItem("lk-who")); if (k && k.old === old) who = k.who; } } catch (e) {}
+  if (who && !window.StudentDemo && document.readyState === "loading") document.write('<script src="../../student/demo.js"><\/script>');
+  return who;
+})();
+function siteWho(){ var D = window.StudentDemo && StudentDemo.WHO; if (SITE_WHO && D && D[SITE_WHO]) WHO = {name: D[SITE_WHO].name, target: D[SITE_WHO].target}; }
 function buildState(){   // run on every view, so a result saved a moment ago shows at once
   var LS = window.LK_STUDENT, P = (window.LK && window.LK.points) || [];
   if (LS && LS.student) WHO = {name: LS.student.name, target: LS.student.target};
-  // opened from the student site: it passes who=<its own made-up student> beside the older demo student it maps to
-  var who = (location.search.match(/[?&]who=(\w+)/) || [])[1], old = null, D = window.StudentDemo && StudentDemo.WHO;
-  try { old = localStorage.getItem("lk-student"); } catch (e) {}
-  try { if (who) sessionStorage.setItem("lk-who", JSON.stringify({who: who, old: old})); else { var k = JSON.parse(sessionStorage.getItem("lk-who")); if (k && k.old === old) who = k.who; } } catch (e) {}
-  if (who && D && D[who]) WHO = {name: D[who].name, target: D[who].target};
+  siteWho();
   var byId = {}; P.forEach(function(p){ byId[p.id] = p; });
   S.forEach(function(s){
     var pts = s.pts.map(function(p){ return byId[p.id]; }).filter(Boolean);
@@ -305,6 +311,7 @@ function drawCurve(id){
 window.addEventListener("resize", function(){ var m = /^S\d+$/.exec(location.hash.slice(1)); if (m) drawCurve(m[0]); });
 
 function route(){
+  siteWho();
   var w = document.getElementById("who"); if (w) w.innerHTML = '<span>' + esc(WHO.name) + '</span>' + (WHO.target ? '<span>Target ' + WHO.target + '</span>' : '');
   var h = location.hash.slice(1) || "map", old = /^S\d+/.exec(h);
   if (old && LK_STAR(old[0]) !== old[0]){ h = h.replace(old[0], LK_STAR(old[0])); history.replaceState(null, "", "#" + h); }   // the star has joined another (stars.js)
