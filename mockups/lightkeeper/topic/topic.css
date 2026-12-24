@@ -600,3 +600,13 @@ img.pkplace{cursor:crosshair}
 .kit li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:62px;padding:6px 0;border-top:1px solid var(--edge)}
 .kit li:first-child{border-top:0}.kit b{font-weight:700}.kit span{color:var(--mut)}
 .kit .btn{margin-left:auto}
+/* drawing on an exam diagram: tools above a copy of the picture; selected tool = solid navy segment */
+.drawbox{margin:10px 0 6px}
+.dtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.dtools .seg{display:flex;gap:4px}.dtools .btn.on{background:var(--sel);border-color:var(--sel);color:var(--ink)}
+.dread{font-weight:700;font-size:16px;min-width:9ch}
+.dpic{position:relative;width:100%;background:var(--print-sheet);border-radius:8px;overflow:hidden;line-height:0}
+.dpic img{width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.dpic canvas{position:absolute;left:0;top:0;touch-action:none;cursor:crosshair}
+.drawbox.locked canvas{cursor:default;touch-action:auto}
+.drawbox .mnote{margin-top:8px}

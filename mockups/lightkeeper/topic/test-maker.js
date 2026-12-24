@@ -37,7 +37,8 @@ window.CosmosTest = (function () {
     var share = all ? gs.reduce(function (a, g) { return a + g.calc; }, 0) / all : 0;
     gs.forEach(function (g) { g.fresh = !g.parts.some(function (p) { return done(p.id); }); g.r = r(); g.rc = recall(g); });
     var pick = [], got = 0, calc = 0, seen = [];
-    while (got < (target >= 30 ? target : target - 1)) {   // from 30 marks never short, so the grade rule is kept
+    var G = ((window.CosmosStars || {}).RULES || {}).graded || 30;
+    while (got < (target >= G ? target : target - 1)) {   // from 30 marks never short, so the grade rule is kept
       var best = null, bs = 1e9;
       gs.forEach(function (g) {
         if (g.used || got + g.marks > target + 2) return;

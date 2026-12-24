@@ -624,7 +624,7 @@ function fitTop(){ var t = document.querySelector(".top"); if (t) document.docum
 // the timer bar keeps to one row: on a narrow window its title gives way before anything is cut
 function fitTimer(){ var l = document.querySelector(".timer .lab"); if (!l) return; l.style.display = ""; l.parentElement.classList.remove("nolab");
   if (l.scrollWidth > l.clientWidth + 1){ l.style.display = "none"; l.parentElement.classList.add("nolab"); } }
-function fitPage(){ fitTop(); fitEqs(); fitTimer(); slotAll(); if (window.SLOT_ONE) SLOT_ONE(); }
+function fitPage(){ fitTop(); fitEqs(); fitTimer(); slotAll(); drawAll(); if (window.SLOT_ONE) SLOT_ONE(); }
 window.addEventListener("resize", fitPage);
 (function(){ var m = document.getElementById("main"); if (m && window.MutationObserver) new MutationObserver(function(){ requestAnimationFrame(fitPage); }).observe(m, {childList: true}); })();
 // laptops: a long question moves left when the set-up leaves room; a long answer box gives up height if the question is cut;
@@ -792,7 +792,8 @@ function bItemHTML(b, k, lock){
       if (lock){ if (o[0] === p.key){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }
       return '<button class="opt' + cls + '" data-bopt="' + o[0] + '"' + (lock ? " disabled" : "") + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mk + '</button>'; }).join("") + '</div>';
   } else if (onPaper(p)){
-    h += '<div class="ans locked onpp"><span class="none">' + (lock ? 'Answered on paper' : 'Answer on paper') + '</span></div>' +
+    var dr = drawFor(p);
+    h += (dr ? drawHTML(p, dr, lock) : '<div class="ans locked onpp"><span class="none">' + (lock ? 'Answered on paper' : 'Answer on paper') + '</span></div>') +
       (lock ? '<div class="marking">' + markingHTML(p, b).replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-guided/g, "data-guided-r") + '</div>' : '');
   } else if (!lock){
     h += '<textarea class="ans" data-bans rows="' + Math.min(8, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '">' + esc(b.ans) + '</textarea>' + finalHTML(p, b, false).replace("data-fin", "data-bfin").replace('id="fin"', 'id="fin' + k + '"').replace('for="fin"', 'for="fin' + k + '"');
@@ -983,12 +984,11 @@ function readyCard(){
   if (window.LKT && LKT.close) LKT.close();
   var k = kitFor(), m = document.getElementById("readyCard"), L = [];
   if (k.paper) L.push('<li><b>Paper</b><span>for the ' + k.paper + ' part' + (k.paper === 1 ? '' : 's') + ' answered on paper</span></li>');
-  L.push('<li><b>A pen' + (k.draw ? ', a pencil and a ruler' : '') + '</b></li>');
+  L.push('<li><b>A pen or pencil' + (k.draw ? ', and a ruler' : '') + '</b></li>');
   if (k.prot) L.push('<li><b>A protractor</b><span>to measure an angle</span></li>');
   var sh = sheetParts().length;
-  if (sh) L.push('<li><b>The diagram sheet</b><span>' + sh + ' part' + (sh === 1 ? '' : 's') + ' to draw or measure on</span><a class="btn" href="' + location.pathname + location.search + '#sheet" target="_blank" rel="noopener">Print the diagram sheet</a></li>');
-  L.push('<li><b>A calculator</b><button class="btn" data-kit="0">Open the calculator</button></li>');
-  L.push('<li><b>The equation sheet</b><button class="btn" data-kit="1">Open the equation sheet</button></li>');
+  if (sh) L.push('<li><b>The diagrams, printed</b><span>optional: ' + sh + ' part' + (sh === 1 ? '' : 's') + ' to draw or measure on</span><a class="btn" href="' + location.pathname + location.search + '#sheet" target="_blank" rel="noopener">Print the diagrams</a></li>');
+  L.push('<li><b>The calculator and equation sheet</b><span>are on the page, beside every question</span></li>');
   if (!m){ m = document.createElement("div"); m.id = "readyCard"; m.className = "modal"; document.body.appendChild(m);
     m.addEventListener("click", function(e){ var t = e.target.closest("[data-kit]");
       if (t){ KITSEEN = true; closeKit(m, false); if (window.LKT) LKT.open(+t.dataset.kit); var b = document.querySelector("#main [data-ready]"); if (b) b.setAttribute("data-start", ""); return; }
@@ -1010,8 +1010,8 @@ function renderPaperIntro(){
     (RV.whole && WHOLE && WHOLE.onpaper ? '<div class="stat"><b>' + WHOLE.onpaper + '</b><span>parts answered on paper</span></div>' : '') + '</div>' +
     (RV.test && TEST.untimed ? '<p>No clock. You mark the written answers yourself afterwards.</p>'
       : '<p>One minute per mark. You can pause the timer or turn it off. Afterwards you mark your written answers, with no clock.</p>') +
-    (RV.test ? (CosmosTest.grade() && RV.total >= 30 ? '<p>A test of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>' : '<p>It ends with your marks and percentage.</p>')
-      : '<p>A paper of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>') +
+    (RV.test ? (CosmosTest.grade() && RV.total >= GRADED ? '<p>A test of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.</p>' : '<p>It ends with your marks and percentage.</p>')
+      : '<p>A paper of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.</p>') +
     (RV.test && TEST.untimed ? '' : xtLabel(x)) + '<div class="acts"><button class="btn main" data-ready>' + (RV.test ? 'Start the test' : 'Start the paper') + '</button></div></section>';
 }
 function paperBody(lock){
@@ -1043,7 +1043,7 @@ function renderPaperResults(got, of, open){
   var pc = of ? Math.round(100 * got / of) : 0, sm = selfMarked(), flags = [];
   if (RV.everOff) flags.push("Untimed"); else if (RV.everPaused) flags.push("Paused");
   if (RV.over && !RV.everOff) flags.push("Over time");
-  var nog = RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < 30;   // a grade only from 30 marks (John, 23 Dec)
+  var nog = RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < GRADED;   // a grade only from GRADED marks (John, 23 Dec)
   var gr = open || nog ? '' : gradeFor(got, of);
   var gbox = nog ? '' : open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
     : '<div class="stat grade"><b>' + esc(gr) + '</b><span>estimated grade</span>' + (flags.length || sm ? '<span class="gflags">' + flags.concat(sm ? ['you marked ' + sm + ' of ' + RV.B.length + ' parts yourself'] : []).map(function(f){ return '<span>' + esc(f) + '</span>'; }).join("") + '</span>' : '') + '</div>';
@@ -1075,7 +1075,7 @@ function savePaper(){
   Object.keys(by).forEach(function(star){ [["a", true], ["s", false]].forEach(function(k){ var x = by[star][k[0]]; if (!x[1]) return;
     saveResult({id: "pp-" + t.toString(36) + "-" + star + (k[1] ? "a" : "s"), t: t, star: star, kind: "Topic review", part: part, auto: k[1], got: x[0], of: x[1], parts: x[2].slice(0, 40), date: today()}); }); });   // parts: [id, got, of], for the core skills
   // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
-  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, name: RV.title, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < 30 ? null : gradeFor(got, of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
+  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, name: RV.title, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < GRADED ? null : gradeFor(got, of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
 }
 document.addEventListener("input", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a],[data-b]")){ readReview(); keepPaper(); } });
 document.addEventListener("change", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a]")){ readReview(); keepPaper(); } });
@@ -1113,6 +1113,7 @@ window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.targe
    Pictures print at the paper's own size (crops at 216 dpi shown at a 2.25 ratio), so a ruler on them reads true
    when printed at 100%. Offered only when we hold every picture of the paper (COSMOS_WHOLE.missing). */
 var SCHEMEWORD = /^\s*(allow|accept|condone|ignore|ecf|reject|do not|don't|credit|award|any|max|mark|if|no|not|penalise|e\.?g\.?|ie|i\.e\.)\b/i;
+var GRADED = ((window.CosmosStars || {}).RULES || {}).graded || 30;   // marks for an estimated grade (star-rules.js)
 function printable(){ return !!(WHOLE && !(WHOLE.missing || []).length && !TEST); }
 function printLines(n){ var h = ""; for (var i = 0; i < n; i++) h += '<div class="pl"></div>'; return h; }
 function printPart(p){
@@ -1149,6 +1150,69 @@ function sheetParts(){
     if ((act && pic) || meas){ var f = (own.match(FIGP) || [])[0] || lastFig[q]; if (f) out.push({p: p, q: q, fig: f, own: own}); } });
   return out;
 }
+/* Drawing on the diagram (John, 24 Dec: "give the option for them to draw directly on an image ... then when they come
+   to mark, show them their answer with the annotations"). For a whole paper's parts drawn or measured on a picture:
+   a copy of the picture with a pen, a straight line, Undo and Clear, for mouse, trackpad and touch. A straight line
+   shows its length at the paper's real size (crops are 216 dpi) and, where it meets another line, the angle between
+   them, so measuring on screen is fair. Kept in this browser (localStorage "lk-draw", one entry per sitting and part)
+   until the hub has a place for drawings; shown again beside the mark scheme. */
+var DPI = 216, DRAWKEY = "lk-draw";
+function drawFor(p){ var x = sheetParts().filter(function(y){ return y.p.id === p.id; })[0]; if (!x) return null;
+  var m = /\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]/.exec(x.fig); return m ? {src: "fig/" + m[1] + ".webp", w: +m[2], alt: m[3]} : null; }
+function measuresLength(p){ var t = String((p.print || {}).text || ""); return /\bmeasure (the |its )?(wavelength|diameter|length|width|height|radius|distance)\b/i.test(t) && !!drawFor(p); }
+function drawId(p){ return RV.id + "@" + (RV.started || 0) + "/" + p.id; }
+function drawGet(id){ try { return (JSON.parse(localStorage.getItem(DRAWKEY)) || {})[id] || []; } catch (e) { return []; } }
+function drawPut(id, l){ try { var a = JSON.parse(localStorage.getItem(DRAWKEY)) || {}; if (l.length) a[id] = l; else delete a[id]; localStorage.setItem(DRAWKEY, JSON.stringify(a)); } catch (e) {} }
+function drawHTML(p, d, lock){
+  var id = drawId(p), tools = lock ? '' : '<div class="dtools" role="toolbar" aria-label="Drawing">' +
+    '<div class="seg"><button class="btn on" data-dtool="pen" aria-pressed="true">Pen</button><button class="btn" data-dtool="line" aria-pressed="false">Straight line</button></div>' +
+    '<button class="btn" data-dundo>Undo</button><button class="btn" data-dclear>Clear</button><span class="dread" aria-live="polite"></span></div>';
+  return '<div class="drawbox' + (lock ? ' locked' : '') + '" data-draw="' + esc(id) + '">' + tools +
+    '<div class="dpic" style="max-width:' + d.w + 'px"><img src="' + d.src + '" alt="' + esc(d.alt) + '" draggable="false"><canvas></canvas></div>' +
+    (lock && !drawGet(id).length ? '<p class="mut">Nothing drawn on the diagram.</p>' : '') +
+    // John, 24 Dec: a length measured on screen can differ from the scheme's; the mark is theirs if the method was right
+    (lock && measuresLength(p) ? '<p class="mnote">If you measured with a ruler on your screen, your value may differ from the mark scheme\u2019s, because the diagram isn\u2019t the paper\u2019s size. The straight line shows lengths at the paper\u2019s size. If you measured it the right way, give yourself the mark, and use your own value for the marks after it.</p>' : '') + '</div>';
+}
+function drawAll(){ document.querySelectorAll(".drawbox").forEach(drawInit); }
+function drawInit(box){
+  var im = box.querySelector("img"), cv = box.querySelector("canvas"); if (!im || !cv) return;
+  if (!im.complete || !im.naturalWidth){ if (!box.dataset.wait){ box.dataset.wait = 1; im.addEventListener("load", function(){ drawInit(box); }, {once: true}); } return; }
+  var id = box.dataset.draw, L = drawGet(id), tool = "pen", cur = null, read = box.querySelector(".dread");
+  var W = im.naturalWidth, H = im.naturalHeight, cm = function(a, b){ return (Math.hypot((a[0] - b[0]) * W, (a[1] - b[1]) * H) / DPI * 2.54); };
+  function ang(l1, l2){   // the angle between two straight lines that share an end
+    var e = [[l1[0], l1[1]], [l1[1], l1[0]]], f = [[l2[0], l2[1]], [l2[1], l2[0]]], best = null;
+    e.forEach(function(a){ f.forEach(function(b){ var g = Math.hypot((a[0][0] - b[0][0]) * W, (a[0][1] - b[0][1]) * H); if (g < 14 && (!best || g < best.g)) best = {g: g, o: a[0], p: a[1], q: b[1]}; }); });
+    if (!best) return null;
+    var v = [(best.p[0] - best.o[0]) * W, (best.p[1] - best.o[1]) * H], u = [(best.q[0] - best.o[0]) * W, (best.q[1] - best.o[1]) * H];
+    var c = (v[0] * u[0] + v[1] * u[1]) / (Math.hypot(v[0], v[1]) * Math.hypot(u[0], u[1]) || 1);
+    return Math.round(Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI);
+  }
+  function label(s){ if (!read) return; var t = ""; if (s && s.t === "line"){ t = cm(s.p[0], s.p[1]).toFixed(1) + " cm";
+      var lines = L.filter(function(x){ return x !== s && x.t === "line"; }), a = null; for (var i = lines.length - 1; i >= 0 && a == null; i--) a = ang(lines[i].p, s.p);
+      if (a != null) t += " · angle " + a + "°"; } read.textContent = t; }
+  function draw(){ var r = im.getBoundingClientRect(), dp = window.devicePixelRatio || 1; cv.width = Math.round(r.width * dp); cv.height = Math.round(r.height * dp);
+    cv.style.width = r.width + "px"; cv.style.height = r.height + "px"; var g = cv.getContext("2d"); g.setTransform(dp, 0, 0, dp, 0, 0);
+    g.lineCap = g.lineJoin = "round"; g.lineWidth = 2.5; g.strokeStyle = getComputedStyle(box).getPropertyValue("--draw-ink").trim();
+    L.concat(cur ? [cur] : []).forEach(function(s){ g.beginPath(); s.p.forEach(function(q, i){ var x = q[0] * r.width, y = q[1] * r.height; if (i) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke(); }); }
+  box._draw = draw; draw();
+  var it = box.closest(".ritem"); if (it) it.querySelectorAll(".qfig img").forEach(function(x){ if (x.getAttribute("src") === im.getAttribute("src")) x.closest(".qfig").style.display = "none"; });
+  if (box.dataset.live || box.classList.contains("locked")) return; box.dataset.live = 1;
+  function at(e){ var r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; }
+  cv.addEventListener("pointerdown", function(e){ e.preventDefault(); cv.setPointerCapture(e.pointerId); var q = at(e);
+    // a straight line starting near the end of another snaps to it, so the two meet and their angle can be read
+    if (tool === "line") L.forEach(function(s){ if (s.t === "line") s.p.forEach(function(z){ if (Math.hypot((z[0] - q[0]) * W, (z[1] - q[1]) * H) < 14) q = z.slice(); }); });
+    cur = {t: tool, p: tool === "line" ? [q, q] : [q]}; draw(); });
+  cv.addEventListener("pointermove", function(e){ if (!cur) return; var q = at(e); if (cur.t === "line") cur.p[1] = q; else cur.p.push(q); draw(); if (cur.t === "line") label(cur); });
+  function end(){ if (!cur) return; if (cur.p.length > 1 && (cur.t === "pen" || cm(cur.p[0], cur.p[1]) > 0.1)){ L.push(cur); drawPut(id, L); label(cur); } cur = null; draw(); }
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  box.addEventListener("click", function(e){ var t = e.target.closest("[data-dtool]");
+    if (t){ tool = t.dataset.dtool; box.querySelectorAll("[data-dtool]").forEach(function(b){ var on = b === t; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); return; }
+    if (e.target.closest("[data-dundo]")){ L.pop(); drawPut(id, L); label(null); draw(); }
+    if (e.target.closest("[data-dclear]")){ box._undo = L.slice(); L = []; drawPut(id, L); label(null); draw(); } });
+  box.addEventListener("keydown", function(e){ if ((e.ctrlKey || e.metaKey) && e.key === "z"){ e.preventDefault(); L.pop(); drawPut(id, L); draw(); } });
+}
+window.addEventListener("resize", function(){ document.querySelectorAll(".drawbox").forEach(function(b){ if (b._draw) b._draw(); }); });
+
 function renderSheet(){
   examMode(false);
   var d = paperDef(), nm = d.name.replace(/^Jun /, "June ").replace(/^Nov /, "November ").replace(/^Jan /, "January "), L = sheetParts();

@@ -68,7 +68,7 @@ window.StudentExams = (function () {
     return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Make a test</h2></div>' +
       (url ? '<a class="gold" href="' + url + '">Start</a>' : '') + '</div>' +
       '<div class="x-mk"><h3>Topics</h3><div class="x-chs">' + chips + '<a class="x-ch x-all" href="' + testHash(all ? [] : [1, 2, 3, 4, 5, 6, 7, 8], m, un) + '"><span>' + (all ? 'Clear' : 'All topics') + '</span></a></div>' +
-      '<h3>Length<span>30 marks or more gives an estimated grade</span></h3><div class="r-ms x-sg">' + lens + '</div><h3>Timer<span>Only timed tests count in your average grade</span></h3><div class="r-ms x-sg x-sg2">' + tim + '</div>' +
+      '<h3>Length<a href="#how/grades">' + ((CosmosStars.RULES || {}).graded || 30) + ' marks or more gives an estimated grade</a></h3><div class="r-ms x-sg">' + lens + '</div><h3>Timer<span>Only timed tests count in your average grade</span></h3><div class="r-ms x-sg x-sg2">' + tim + '</div>' +
       (what ? '<p class="x-what">' + what + '</p>' : '') + '</div>' +
       (l.length ? '<div class="r-gp"><h3>Ready-made topic papers</h3></div><ul class="r-ls">' + l.join('') + '</ul>' : '') + '</section>';
   }
