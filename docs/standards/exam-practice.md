@@ -30,7 +30,7 @@
 
 **Topic review**
 - [ ] One of our own questions per spec point, plus about twice as many marks from exam parts; no hints
-- [ ] Timer compulsory, about 1 minute a mark, 25% more for students who ticked "I get extra time"; unanswered parts score zero at time up
+- [ ] Timer compulsory, at the real papers' ratio, about 1.1 minutes a mark (John, 24 Dec), 25% more for students who ticked "I get extra time"; unanswered parts score zero at time up
 - [ ] The timer is optional everywhere else
 
 **Topic pages**
