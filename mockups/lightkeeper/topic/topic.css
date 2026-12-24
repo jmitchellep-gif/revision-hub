@@ -659,3 +659,8 @@ nav h2{font-size:16px}
   body .toolrail button{width:112px;font-size:16px}
   body.has-toolrail:not(.lt-open) .toolrail{right:30px}   /* 16px nearer the edge, so the page keeps its width */
 }
+/* the reason for lost marks: three choices, one chosen at most (selected = solid navy, as everywhere) */
+.why{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:12px 0}
+.why .wl{font-weight:700}
+.why .whyseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1 1 300px;max-width:520px}
+.why .whyseg button{min-height:48px;padding:4px 6px;white-space:normal;line-height:1.15}
