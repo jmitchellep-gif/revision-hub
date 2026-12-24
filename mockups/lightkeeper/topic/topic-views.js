@@ -209,6 +209,30 @@ function renderExamList(s){
     '<div class="plist">' + rows + '</div>';
 }
 
+/* ---------- Going straight through (student site, 24 Dec): #go/all = the whole topic, #go/S51 = one key idea,
+   #go/S1.3 = one core skill point (part-skills tags). Next question follows the run; it starts at the first part not done. */
+var RUNKEY = "lk-run-" + SLUG;
+function runParts(what){
+  if (what === "all") return [].concat.apply([], S.map(function(s){ return partsOf(s.id); }));
+  if (STAR[what]) return partsOf(what);
+  if (/^S\d+\.\d+$/.test(what)) return [].concat.apply([], S.map(function(s){ return partsOf(s.id); })).filter(function(p){ return (p.sk || []).indexOf(what) >= 0; });
+  return [];
+}
+function startRun(what){
+  var ps = runParts(what); if (!ps.length) return false;
+  try { sessionStorage.setItem(RUNKEY, JSON.stringify({what: what, ids: ps.map(function(p){ return p.id; })})); } catch (e) {}
+  var p = ps.filter(function(q){ return !lastFor(q.id); })[0] || ps[0];
+  location.replace("#" + p.star + "/exam/" + encodeURIComponent(p.id)); return true;
+}
+function runFor(pid){
+  var r = null; try { r = JSON.parse(sessionStorage.getItem(RUNKEY)); } catch (e) {}
+  if (!r || !r.ids) return null;
+  var i = r.ids.indexOf(pid); if (i < 0) return null;
+  var byId = {}; EXAM.forEach(function(p){ byId[p.id] = p; });
+  var nx = null; for (var j = i + 1; j < r.ids.length && !nx; j++) nx = byId[r.ids[j]] || null;
+  return {what: r.what, at: i + 1, of: r.ids.length, next: nx};
+}
+
 /* ---------- Exam questions: answer and mark one part ---------- */
 var EX = {};   // state per part id: {ans, pick, committed, ticks:{}, done, fix}
 function exState(pid){ return EX[pid] || (EX[pid] = {ans: "", pick: null, committed: false, ticks: {}, done: false, fix: ""}); }
@@ -311,7 +335,7 @@ function highlight(ans, p){
   return esc(ans).split(/(\s+)/).map(function(tok){ var w = tok.toLowerCase().replace(/[^a-z0-9\-−]/g, ""); return w.length > 2 && keys.indexOf(stem(w)) >= 0 ? '<mark>' + tok + '</mark>' : tok; }).join("").replace(/\n/g, "<br>");
 }
 // one follow-up button where Check or Done was: Next question, or back to the star after the last one (the back link above stays)
-function afterBtns(s, nx){ return nx ? '<a class="btn main" href="#' + s.id + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : '<a class="btn main" href="#' + s.id + '">Back to ' + esc(s.name) + '</a>'; }
+function afterBtns(s, nx, run){ return nx ? '<a class="btn main" href="#' + nx.star + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : run ? '<a class="btn main" href="#map">Back to ' + esc(TOPIC) + '</a>' : '<a class="btn main" href="#' + s.id + '">Back to ' + esc(s.name) + '</a>'; }
 // after: the Next question / Back buttons, shown in the pinned bar where Done was once the part is finished
 function markingHTML(p, st, after){
   var g = getGuided(), got = marksFor(p, st.ticks);
@@ -349,9 +373,10 @@ function examinerHTML(p){
 function renderPart(s, pid){
   var ps = partsOf(s.id), i = ps.map(function(p){ return p.id; }).indexOf(pid), p = ps[i];
   if (!p){ location.replace("#" + s.id + "/exam"); return; }
-  var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1];
+  var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1], run = runFor(pid);
+  if (run) nx = run.next;
   var h = '<div class="headrow parthead"><div class="grow">' + '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>' +
-    '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + esc(p.spec) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
+    '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + (run ? run.at + ' of ' + run.of + ' · ' : '') + esc(p.spec) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
   // laptops (John, 22 Dec: no scrolling to answer): the set-up (stem, earlier parts, pictures, tables) on the left,
   // scrolling in its own column if it's long; the question being asked, the answer box and its button on the right.
   // Once the answer is in, the question and answer join the set-up on the left and the right is all marking;
@@ -375,7 +400,7 @@ function renderPart(s, pid){
   if (mcq){
     var ok = st.pick === p.key;
     right = '<section class="box qbox abox fitbox" data-cmd="' + esc(String(p.cmd || "").split(" ")[0]) + '">' + ask + answerHTML(p, st, st.committed);
-    right += '<div class="acts">' + (st.committed ? afterBtns(s, nx) : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
+    right += '<div class="acts">' + (st.committed ? afterBtns(s, nx, run) : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
     if (st.committed){ var ex = examinerHTML(p); left = '<div class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time") + '</div>' + progressHTML(s, st) + left + (ex ? '<div class="mine">' + ex + '</div>' : ''); }
   } else if (!st.committed){
     right = '<section class="box qbox abox fitbox" data-cmd="' + esc(String(p.cmd || "").split(" ")[0]) + '">' + ask + answerHTML(p, st, false) + '<div class="acts"><button class="btn main" data-commit>' + (onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' +
@@ -384,7 +409,7 @@ function renderPart(s, pid){
     left += ask + '<div class="mine"><div class="plab">Your answer</div>' + answerHTML(p, st, true) + '</div>';
     if (st.auto) right += '<section class="box result ok"><h2>' + ic("tick") + 'Right: full marks</h2>' + examinerHTML(p) + '</section>';
     if (fin) right += progressHTML(s, st);
-    right += '<section class="box marking">' + markingHTML(p, st, fin ? afterBtns(s, nx) : "") + '</section>';
+    right += '<section class="box marking">' + markingHTML(p, st, fin ? afterBtns(s, nx, run) : "") + '</section>';
     if (st.done && !st.auto) right += '<section class="box">' + examinerHTML(p) + '<h2 class="fixh">' + ic("fix") + 'Fix it</h2><p>Rewrite your answer using the points you missed. This doesn\'t change your mark.</p>' +
         '<textarea class="ans" data-fix rows="4" aria-label="Your improved answer">' + esc(st.fix) + '</textarea>' +
         '<div class="acts"><button class="btn" data-savefix>Save</button><span class="small" id="fixsaved">' + (st.fixSaved ? "Saved." : "") + '</span></div></section>';
@@ -1009,6 +1034,9 @@ window.COSMOS_VIEWS = {
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
     if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
     if (h === "review"){ RV = RVS.review || (RVS.review = resumeReview()) || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted && !RV.saved) renderReviewResults(); else renderReviewIntro(); return true; }
+    if (!/^S\d+\/exam\/./.test(h)) try { sessionStorage.removeItem(RUNKEY); } catch (e) {}   // a run ends when the student leaves its questions
+    var g = h.match(/^go\/(all|S\d+(?:\.\d+)?)$/);
+    if (g) { if (startRun(g[1])) return true; location.replace("#map"); return true; }
     if (!m || !STAR[m[1]]) return false;
     var s = STAR[m[1]];
     if (m[2] === "spot"){ location.replace(checkUrl(s.id, "spot")); return true; }
