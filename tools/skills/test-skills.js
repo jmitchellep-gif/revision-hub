@@ -70,7 +70,7 @@ for (const id in R) for (let s = 1; s <= 400; s++) {
 // Core skill stars (checks-s1.js, skill-stars.js): each built star's Star check and quick check have the right number of questions for
 // every mix, each with an id, nothing repeated, answers short enough to type, the right choice spread over the letters;
 // and every question template of every skill point passes the same checks on its own
-for (const f of ['checks-s1.js', 'checks-s2.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
+for (const f of ['checks-s1.js', 'checks-s2.js', 'checks-s4.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(path.join(dir, '..', 'skill-stars.js'), 'utf8').replace(/^var /mg, 'window.'), ctx);
 const window = ctx.window, CK = window.COSMOS_CHECK, ckKeys = {};
 for (const id of Object.keys(CK.STARS)) { const k = window.LK_SKILL_STARS.find((x) => x.id === id);
@@ -89,7 +89,7 @@ function itemOK(it, pt, w) { n++;
   if (it.stem.replace(/[⟦⟧]/g, '').length > 90) bad.push(w + ' question too long: ' + it.stem);
   if ((it.stem.match(/⟦/g) || []).length !== (it.stem.match(/⟧/g) || []).length) bad.push(w + ' unmatched ⟦ ⟧: ' + it.stem);
 }
-for (const pt of CK.S1.points.concat(CK.S2.points)) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 150; s++) itemOK(CK[pt].T[k](rng(s)), pt, pt + ' ' + k + ' seed ' + s);
+for (const pt of CK.S1.points.concat(CK.S2.points, CK.S4.points)) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 150; s++) itemOK(CK[pt].T[k](rng(s)), pt, pt + ' ' + k + ' seed ' + s);
 for (const id of builtQs) {
   const K = CK.STARS[id];
   for (const mix of [[3, 5, 2], [5, 4, 1], [1, 5, 4], [2, 2, 1], [1, 3, 1], [1, 2, 2]]) for (let s = 1; s <= 200; s++) {

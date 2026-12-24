@@ -5,7 +5,7 @@
 // SKILLS_BASE overrides the folder address (default http://localhost:8765/skills/).
 const { checkPage } = require('../check-page.js');
 const args = process.argv.slice(2), oi = args.indexOf('--out'), OUT = oi >= 0 ? args.splice(oi, 2)[1] : '/tmp/shots-checks';
-global.window = {}; for (const f of ['graph-draw.js', 'rung-8-3.js', 'rung-8-4.js', 'checks-s1.js', 'checks-s2.js']) require('../../mockups/lightkeeper/skills/' + f);
+global.window = {}; for (const f of ['graph-draw.js', 'rung-8-3.js', 'rung-8-4.js', 'checks-s1.js', 'checks-s2.js', 'checks-s4.js']) require('../../mockups/lightkeeper/skills/' + f);
 const STARS = args.length ? args : Object.keys(window.COSMOS_CHECK.STARS);
 const BASE = process.env.SKILLS_BASE || 'http://localhost:8765/skills/';
 const answer = async (p, j) => { if (await p.$('#main [data-place]')) { const b = await p.locator('#main [data-place]').boundingBox(); await p.mouse.click(b.x + b.width * 0.37, b.y + b.height * 0.52); }

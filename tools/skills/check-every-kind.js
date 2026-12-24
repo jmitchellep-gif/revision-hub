@@ -3,7 +3,7 @@
 //   node tools/skills/check-every-kind.js
 const { chromium } = require('playwright');
 const B = (process.env.SKILLS_BASE || 'http://localhost:8766/mockups/lightkeeper/skills/') + 'index.html';
-const STARS = { K7: ['S2.1', 'S2.2', 'S2.3', 'S2.4'], K8: ['S2.5', 'S2.6', 'S2.7', 'S2.8'], K9: ['S2.9', 'S2.10', 'S2.11'], K10: ['S2.12', 'S2.13', 'S2.14'] };
+const STARS = { K7: ['S2.1', 'S2.2', 'S2.3', 'S2.4'], K8: ['S2.5', 'S2.6', 'S2.7', 'S2.8'], K9: ['S2.9', 'S2.10', 'S2.11'], K10: ['S2.12', 'S2.13', 'S2.14'], K11: ['S4.1', 'S4.2', 'S4.3'], K12: ['S4.4', 'S4.5', 'S4.6'], K15: ['S4.7', 'S4.8', 'S4.9'] };
 (async () => {
   const b = await chromium.launch(); const bad = [];
   for (const [W, H] of [[1180, 640], [1280, 700], [1470, 720]]) {

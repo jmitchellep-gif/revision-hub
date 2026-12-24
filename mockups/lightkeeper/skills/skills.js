@@ -155,10 +155,15 @@
         '<span class="id">' + r.id + '</span><span class="nm">' + esc(r.name) + '</span>' +
         (p.pass ? '<span class="pz ok" title="Passed ' + esc(fmtDay(p.pass)) + '">' + I.ok + '</span>' : '') + '</a>';   // no Mk levels: the 15 core skill stars replaced them (John, 24 Dec)
     }).join(''), s1 = SKS.length ? '<h2>S1 Calculations</h2>' + SKS.filter(k => k.skill === 1).map(kItem).join('') : '';
-    const inS2 = /^K/.test(cur) ? (SKS.find(k => k.id === cur) || {}).skill === 2 : true;
+    // S3 Practical skills and S4 Exam technique: their built stars, in number order
+    const grp = (sk, title) => { const ks = SKS.filter(k => k.skill === sk && KSTARS[k.id]); return ks.length ? '<h2>' + title + '</h2>' + ks.map(kItem).join('') : ''; };
+    const groups = { 1: s1, 2: s2, 3: grp(3, 'S3 Practical skills'), 4: grp(4, 'S4 Exam technique') };
+    const curSk = /^K/.test(cur) ? (SKS.find(k => k.id === cur) || {}).skill || 2 : 2;
     // the group the student is in comes first, so on a phone its strip starts with it
-    n.innerHTML = (inS2 ? s2 + s1.replace('<h2>', '<h2 class="other">') : s1 + s2.replace('<h2>', '<h2 class="other">')) + '<h2 class="other">Other skills</h2>' + OTHER.filter(o => !(SKS.length && o[0] === 'S1') && !(k2.length && o[0] === 'S2')).map(o =>
-      '<a class="item" href="#" data-uc="' + esc(o[1]) + '"><span class="id">' + o[0] + '</span><span class="nm">' + esc(o[1]) + '</span></a>').join('');
+    const order = [curSk].concat([1, 2, 3, 4].filter(g => g !== curSk));
+    n.innerHTML = order.map((g, i) => i ? groups[g].replace('<h2>', '<h2 class="other">') : groups[g]).join('') + (groups[3] && groups[4] ? '' : '<h2 class="other">Other skills</h2>' +
+      OTHER.filter(o => o[0] === 'S3' && !groups[3] || o[0] === 'S4' && !groups[4]).map(o =>
+      '<a class="item" href="#" data-uc="' + esc(o[1]) + '"><span class="id">' + o[0] + '</span><span class="nm">' + esc(o[1]) + '</span></a>').join(''));
   }
 
   /** on a phone the nav is a strip that scrolls sideways: bring the current item into it */
