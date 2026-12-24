@@ -79,7 +79,7 @@ def tidy(s):
     s=re.sub(r'\bsin (?=[icr\d]\b)','sin\u00a0',s)
     s=re.sub(r'\bX-ray','X‑ray',s)
     s=re.sub(r'(arbon|ranium)-(\d)','\\1‑\\2',s)
-    return re.sub(r'(\d) (?=(?:A|V|Ω|mA|kV|C|J|kJ|W|kW|kN|mN|s|ms|minutes|hours|N|kg|m|cm|mm|Hz|kHz|Bq|cm³|m³|m²|m/s|m/s²|°C|K|Pa|kPa)(?![A-Za-z]))','\\1\u00a0',s)
+    return re.sub(r'(\d) (?=(?:A|V|Ω|mA|kV|C|J|kJ|W|kW|kN|mN|s|ms|minutes|hours|N|kg|g|m|cm|mm|Hz|kHz|Bq|cm³|m³|m²|m/s|m/s²|°C|K|Pa|kPa)(?![A-Za-z]))','\\1\u00a0',s)
 def write(topic,name,S,file,points):
     """checks: every specification point is covered, and every mistake comes from a released exam part"""
     idx={r['part_id']:r['in_student_bank'] for r in csv.DictReader(open(ROOT+'/data/exam/parts_index.csv'))}
