@@ -612,3 +612,6 @@ img.pkplace{cursor:crosshair}
 .drawbox .mnote{margin-top:8px}
 /* worked working too wide for a phone: each label on its own line, then "= value" under it, the = signs still aligned */
 .work.stack{grid-template-columns:max-content minmax(0,1fr)}.work.stack .wlhs{grid-column:1/-1;text-align:left}.work.stack .wlhs:empty{display:none}
+.dpic{max-width:100%}.dtools .btn svg{width:18px;height:18px;margin-right:6px;display:none}.dtools .btn.on svg{display:inline-block}
+.dtools .btn{display:inline-flex;align-items:center}.dtools .btn.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.dreads{font-weight:700;margin-top:6px}
