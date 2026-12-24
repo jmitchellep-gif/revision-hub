@@ -464,7 +464,7 @@
       const o = prog(id).open;   // a Test left part-way today carries on where it stopped
       if (mode === 'test' && o && o.d === today()) { S.items = RUNGS[id].test(rng(o.seed)); S.ans = o.ans || {}; S.i = o.i || 0; for (let j = 0; j < S.i; j++) S.done[j] = true; }
     }
-    nav(id); render(); window.scrollTo(0, 0);
+    nav(id); render(); navShow(); window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
 

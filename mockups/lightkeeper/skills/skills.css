@@ -207,3 +207,8 @@ details.ritem summary .no,.hist .h .no,.result.no h2 svg{color:var(--ans-wrong)}
 nav a.item.on .pz svg{color:var(--dash-now-ink)}
 input.tx.num.right{border:2px solid var(--ans-right)} input.tx.num.wrong{border:2px solid var(--ans-wrong)}
 @media (min-width:761px){.wrap{padding-right:56px}}   /* room for the demo-student tab at the right edge */
+/* review round 2 */
+.btn[disabled]:hover,.btn.main[disabled]:hover{background:var(--stu-off);border-color:var(--stu-off);color:var(--lt-soft)}
+.box .btn:focus-visible,.box .copt:focus-visible,nav a.item:focus-visible,.seg a:focus-visible,.modal .btn:focus-visible{outline-color:var(--dash-now)}   /* navy on white; the yellow ring stays on the sky */
+input.tx,.copt:not(.right):not(.wrong):not(.on){border-color:var(--lt-edge)}
+.step[disabled]{background:var(--dash-night)}
