@@ -116,7 +116,7 @@ window.Dash = (function () {
   function facts(t) {
     var L = S.life(), ideas = S.starsOf(t).map(function (s) { return { id: s.id, quiz: S.lastCheck(s.id), conf: L[s.id].level || 0, exam: marks(s.id), due: L[s.id].fading }; });
     var tried = ideas.filter(function (x) { return x.quiz; }), rated = ideas.filter(function (x) { return x.conf; }), papers = S.papers(t).filter(function (p) { return p.last; });
-    var e = ideas.map(function (x) { return x.exam; }).concat(papers.map(function (p) { return p.last; })).reduce(function (o, x) { return { got: o.got + x.got, of: o.of + x.of }; }, { got: 0, of: 0 });
+    var e = ideas.map(function (x) { return x.exam; }).concat(papers.filter(function (p) { return !S.mine.results.some(function (r) { return r.sat === p.last.t; }); }).map(function (p) { return p.last; })).reduce(function (o, x) { return { got: o.got + x.got, of: o.of + x.of }; }, { got: 0, of: 0 });
     var quiz = mean(tried, function (x) { return 100 * x.quiz.got / x.quiz.of; }), conf = mean(rated, function (x) { return x.conf; });
     return { ideas: ideas, of: ideas.length, tried: tried.length, rated: rated.length, due: ideas.filter(function (x) { return x.due; }).length, papers: papers, marks: e, mean: conf,
       quiz: quiz == null ? null : Math.round(quiz), conf: conf == null ? null : Math.round(conf * 20), exam: e.of < NEED ? null : pc(e.got, e.of) };
@@ -213,12 +213,16 @@ window.Dash = (function () {
   document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && /^z$/i.test(e.key) && document.querySelector('.edp')) { e.preventDefault(); if (past.length) { var was = JSON.parse(past.pop()); draft = was[0]; onT = was[1]; redo(); } } });
   /* The exam question pages keep their marks for the browser, not for each made-up student (lk-<topic>-results). Marks made while this student is
      the one signed in are added to their results, once each; what was there before they came is somebody else's. */
-  function marksNow() { var o = {}; Object.keys(S.SLUGS).map(function (t) { return S.SLUGS[t]; }).forEach(function (g) { var k = g === 'radioactivity' ? 'lk-rad-results' : 'lk-' + g + '-results', l; try { l = JSON.parse(LK_JOIN(localStorage.getItem(k))) || []; } catch (e) { l = []; } l.forEach(function (r) { if (r.kind === 'Exam question' && r.part) o[r.star + '/' + r.part + '/' + r.got + '/' + r.date] = r; }); }); return o; }
+  function marksNow() { var o = {}; Object.keys(S.SLUGS).map(function (t) { return S.SLUGS[t]; }).forEach(function (g) { var k = g === 'radioactivity' ? 'lk-rad-results' : 'lk-' + g + '-results', l; try { l = JSON.parse(LK_JOIN(localStorage.getItem(k))) || []; } catch (e) { l = []; } l.forEach(function (r) {
+    if (r.kind === 'Exam question' && r.part) o[r.star + '/' + r.part + '/' + r.got + '/' + r.date] = r;
+    else if (r.kind === 'Topic review' && r.parts) r.parts.forEach(function (x) { o[r.id + '/' + x[0]] = { star: r.star, kind: 'Exam question', part: x[0], got: x[1], of: x[2], auto: r.auto, sat: r.t }; });     // a paper or a test counts as the exam questions in it
+    else if (r.kind === 'Lab check' && r.id) o['lab/' + r.id] = { star: r.star, kind: r.kind, got: r.got, of: r.of, auto: true, sat: r.t };     // a simulation's quiz counts like any other
+    else if (r.kind === 'Topic review') o['review/' + r.star + '/' + r.got + '/' + r.of + '/' + r.date] = r; }); }); return o; }
   function takeMarks() {
     var o = get('cs-exam-who'), now = marksNow(), new1 = 0;
     if (o.who !== S.id) { try { localStorage.setItem('cs-exam-who', JSON.stringify({ who: S.id, had: Object.keys(now) })); } catch (e) {} return; }
     Object.keys(now).forEach(function (k) { var r = now[k], id = 'exam/' + k; if (o.had.indexOf(k) >= 0 || !S.by[r.star] || S.mine.results.some(function (x) { return x.id === id; })) return;
-      S.mine.results.push({ id: id, star: r.star, t: Date.now(), kind: 'Exam question', got: r.got, of: r.of, auto: !!r.auto, part: r.part }); new1 = 1; });
+      S.mine.results.push({ id: id, star: r.star, t: r.sat || Date.now(), kind: r.kind, got: r.got, of: r.of, auto: !!r.auto, part: r.part, sat: r.sat }); new1 = 1; });
     if (new1) S.save();
   }
   takeMarks();

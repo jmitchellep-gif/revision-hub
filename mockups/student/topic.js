@@ -10,6 +10,8 @@ window.TopicSpace = (function () {
   function item(name, note, go) {
     var in1 = '<b>' + name + '</b>' + (note ? '<small>' + note + '</small>' : ''), away = go && go.away ? ' target="_blank" rel="noopener"' : '';
     if (go && go.href) return '<a class="tp-i" href="' + go.href + '"' + away + '>' + in1 + '</a>';
+    if (go === 'none') return '<div class="tp-i tp-off">' + in1 + '</div>';
+    if (go && go.act) return '<button class="tp-i" data-act="' + go.act + '" data-t="' + go.t + '">' + in1 + '</button>';
     if (go && go.run) { runs.push(go.run); return '<button class="tp-i" data-tp="run" data-n="' + (runs.length - 1) + '">' + in1 + '</button>'; }
     return '<button class="tp-i" data-tp="' + (go || 'soon') + '" data-w="' + name + '">' + in1 + '</button>';
   }
@@ -22,10 +24,23 @@ window.TopicSpace = (function () {
   function exams(t, k) { var c = ((window.COSMOS_EXAM_INDEX || {})[t] || {})[k]; return c ? c[LK_ROUTE === '4SD0' ? 1 : 0] : 0; }
   function go(t, what) { return { href: S.examUrl(S.starsOf(t)[0].id).replace(/#.*$/, '#go/' + what), away: true }; }
 
+  /** The timed topic review: one question on each specification point, then about as many exam marks, at a minute a mark. */
+  function reviewMins(t) { return Math.round(S.minutes(2 * S.starsOf(t).reduce(function (n, s) { return n + s.pts.length; }, 0)) / 5) * 5; }
+
+  /** The quick quiz always moves key ideas on (John, 24 Dec: everything has an outcome): five questions on each of three, each judged by itself as in
+      any mixed review. Due ones first, then the lowest latest quiz, then new ones in order. On a topic not started it is the diagnostic test, where there is one. */
+  function quick(t) {
+    var L = S.life(), F = D.facts(t).ideas, share = function (x) { return x.quiz ? x.quiz.got / x.quiz.of : 2; }, l;
+    if (Diagnostic.info(t) && !F.some(function (x) { return L[x.id].stage || L[x.id].tries; })) return item('Diagnostic test', 'Finds where to start', { act: 'diagnostic', t: t });
+    l = F.filter(function (x) { return !S.resting(x.id) && (x.due || L[x.id].stage < 3 && !L[x.id].full); }).sort(function (a, b) { return !!b.due - !!a.due || share(a) - share(b); }).slice(0, 3);
+    if (!l.length) return item('Quick quiz', 'All strong, none to review', 'none');
+    return item('Quick quiz', (l.every(function (x) { return x.due; }) ? 'Reviews ' : l.some(function (x) { return x.quiz; }) ? 'Improves ' : 'Starts ') + count(l.length, 'key idea'), { run: l.length === 1 ? { type: 'check', star: l[0].id } : { type: 'mixed', stars: l.map(function (x) { return x.id; }) } });
+  }
+
   function whole(t) {
     var F = D.facts(t), n = S.starsOf(t).reduce(function (a, s) { return a + exams(t, s.id); }, 0), notes = window.COSMOS_NOTES && COSMOS_NOTES[t], lab = S.LABS.filter(function (l) { return l.t === t; })[0];
     return part('learn', 'Learn', '', [item('Topic notes', 'With a mind map', notes ? { href: '#notes/' + t } : 0), item('Flashcards', '', notes ? { href: '#cards/' + t } : 0)]) +
-      part('quiz', 'Quiz', F.quiz == null ? '' : 'Average <b>' + F.quiz + '%</b>', [item('Quick quiz', '10 questions'), item('Topic review', 'Timed · 55 min', { href: S.reviewUrl(t), away: true })]) +
+      part('quiz', 'Quiz', F.quiz == null ? '' : 'Average <b>' + F.quiz + '%</b>', [quick(t), item('Topic review', 'All ' + S.starsOf(t).length + ' key ideas · ' + reviewMins(t) + '\u00a0min', { href: S.reviewUrl(t), away: true })]) +
       part('exam', 'Exam questions', F.marks.of ? '<b>' + F.marks.got + ' / ' + F.marks.of + '</b> marks' : '', [item('All questions', count(n, 'question'), go(t, 'all')), item('Make a test', '15 to 60 marks', { href: '#exams/test/' + t })]) +
       part('lab', 'Simulation', '', [lab ? item('Simulation', lab.n, { href: '../lightkeeper/sims/' + lab.f + '?route=' + LK_ROUTE }) : item('Simulation', 'Under construction')]);
   }

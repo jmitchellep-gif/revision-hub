@@ -13,9 +13,10 @@
 .tp-p{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;border-radius:13px;padding:10px 14px 14px;background:var(--lt-mist);flex:1 1 auto;max-height:122px;align-content:center}
 .tp-p h2{display:flex;align-items:center;gap:9px;font-size:20px;line-height:26px}.tp-p h2 .ic{width:24px;height:24px;color:var(--lt-link)}.tp-p>p{font-size:16px;line-height:22px;color:var(--lt-soft)}.tp-p>p b{color:var(--lt-ink)}
 .tp-p>div{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tp-i{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-height:58px!important;padding:6px 14px;border-radius:10px;background:var(--lt-card);border:1px solid var(--lt-line);color:var(--lt-ink)}.tp-i:hover{border-color:var(--lt-link);background:var(--lt-select)}.tp-i b{font-size:17px;line-height:22px;color:var(--lt-link);font-weight:800}.tp-i small{font-size:16px;line-height:20px;color:var(--lt-soft)}
+.tp-i{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-height:58px!important;padding:6px 10px;border-radius:10px;background:var(--lt-card);border:1px solid var(--lt-line);color:var(--lt-ink)}.tp-i:hover{border-color:var(--lt-link);background:var(--lt-select)}.tp-i b{font-size:17px;line-height:22px;color:var(--lt-link);font-weight:800}.tp-i small{font-size:16px;line-height:20px;color:var(--lt-soft)}
 .tp-1.tp-1{width:100%;min-height:84px;text-align:left;color:var(--lt-ink);padding:12px 16px}.tp-1:hover{background:var(--lt-select)}.tp-1>span{grid-column:1/-1;padding-left:33px}.tp-1 small{font-size:16px;line-height:20px;color:var(--lt-soft)}
 .tp-1.tp-f{background:var(--stu-gold);color:var(--stu-gold-ink)}.tp-1.tp-f :is(p,small,b,.ic){color:inherit}
+.tp-off,.tp-off:hover{background:none;border-color:var(--lt-line)}.tp-off b{color:var(--lt-soft)}
 .tp-s{padding:8px 0 18px;font-size:18px}
 @media(min-width:1440px) and (min-height:820px){.m-pg.m-tp{grid-template-columns:minmax(0,1fr) 860px}.tp-l a{min-height:44px;font-size:17px;line-height:21px}.tp-c{gap:14px}.tp-p{flex:1 1 auto;max-height:150px;align-content:center}.tp-p{padding:14px 18px 18px;gap:12px}.tp-i{min-height:68px!important}}
 @media(max-width:1240px){.m-pg.m-tp{grid-template-columns:minmax(0,1fr) 740px}.tpg{grid-template-columns:270px minmax(0,1fr)}}
