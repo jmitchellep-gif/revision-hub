@@ -602,18 +602,33 @@ img.pkplace{cursor:crosshair}
 .kit li:first-child{border-top:0}.kit b{font-weight:700}.kit span{color:var(--mut)}
 .kit .btn{margin-left:auto}
 /* drawing on an exam diagram: tools above a copy of the picture; selected tool = solid navy segment */
-.drawbox{margin:10px 0 6px}
-.dtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
-.btn.dopen{margin:4px 0 12px}
-.dtools .seg{display:flex;gap:4px}.dtools .btn.on{background:var(--sel);border-color:var(--sel);color:var(--ink)}
-.dread{font-weight:700;font-size:16px;min-width:9ch}
-.dpic{position:relative;width:100%;background:var(--print-sheet);border-radius:8px;overflow:hidden;line-height:0}
-.dpic img{width:100%;height:auto;user-select:none;-webkit-user-select:none}
-.dpic canvas{position:absolute;left:0;top:0;touch-action:none;cursor:crosshair}
-.drawbox.locked canvas{cursor:default;touch-action:auto}
+.drawbox,.dcopyw{margin:10px 0 6px}
+/* drawing on exam pictures: a canvas over each picture takes presses only while a pencil-case tool is picked */
+.dfig{position:relative}.dfig img{user-select:none;-webkit-user-select:none}
+.dfig canvas.dcv{position:absolute;pointer-events:none;z-index:3}
+body.pen-on .dfig canvas.dcv{pointer-events:auto;cursor:crosshair;touch-action:none}
+body.pen-on .dfig img{outline:2px solid var(--draw-ink);outline-offset:3px}
+.dacts{display:flex;gap:8px;margin-top:8px}.dacts[hidden]{display:none}.dacts .btn{display:inline-flex;align-items:center;gap:6px}.dacts svg{width:18px;height:18px}
+/* the pencil case on the tool rail: two columns of icon buttons under Calculator and Equations */
+.toolrail .pcase{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;padding-top:8px;border-top:1px solid var(--edge2)}
+.toolrail .pcase button{width:auto;min-height:46px;padding:0;border-radius:12px}
+.toolrail .pcase svg{width:24px;height:24px}
+.toolrail .pcase button.on{background:var(--sel);border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.toolrail .pc-open{display:none}.toolrail .pc-open svg{width:22px;height:22px}
+@media (max-width:600px){ body.has-toolrail .toolrail .pc-open{display:flex}
+  .toolrail .pcase{display:none}
+  body.pc-show .toolrail .pcase{display:flex;position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom));margin:0;padding:6px;gap:6px;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:14px}
+  body.pc-show .toolrail .pcase button{flex:1;min-height:48px;border:1px solid var(--edge2)}
+  body.pc-show .toolrail .pc-open,body.pen-on .toolrail .pc-open{background:var(--sel)} }
+/* the ruler and protractor lie on the page: dragged to move, turned by the round grip */
+.instlayer{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:3}
+.inst{position:absolute;z-index:3;touch-action:none;pointer-events:none;cursor:grab;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.inst.held{cursor:grabbing}.inst svg{display:block;width:100%;height:100%;overflow:visible}
+.inst .ib,.inst .ig{pointer-events:auto}.inst .ib{fill:var(--tool-body);stroke:var(--tool-edge);stroke-width:.4}
+.inst line{stroke:var(--tool-ink);stroke-width:.22}
+.inst text{fill:var(--tool-ink);font:600 3.4px var(--font-body);text-anchor:middle}.inst text.in{font-size:2.7px;font-weight:500}.inst .iu{font-size:2.6px}
+.inst .ic{fill:var(--tool-ink)}.inst .ig{fill:var(--tool-edge);cursor:alias}.inst .igi{fill:none;stroke:var(--print-sheet);stroke-width:.6;stroke-linecap:round;pointer-events:none}
+.inst:focus-visible{outline:2px solid var(--tool-edge);outline-offset:2px}
 .drawbox .mnote{margin-top:8px}
 /* worked working too wide for a phone: each label on its own line, then "= value" under it, the = signs still aligned */
 .work.stack{grid-template-columns:max-content minmax(0,1fr)}.work.stack .wlhs{grid-column:1/-1;text-align:left}.work.stack .wlhs:empty{display:none}
-.dpic{max-width:100%}.dtools .btn svg{width:18px;height:18px;margin-right:6px;display:none}.dtools .btn.on svg{display:inline-block}
-.dtools .btn{display:inline-flex;align-items:center}.dtools .btn.on{box-shadow:inset 0 0 0 2px var(--ink)}
-.dreads{font-weight:700;margin-top:6px}

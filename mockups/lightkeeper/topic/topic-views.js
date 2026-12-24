@@ -59,7 +59,7 @@ var FIGRE = /^\s*\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]\s*$/;
 // a picture never links away (John, 24 Dec: a click on a graph to circle an answer opened a new tab). A picture students
 // answer or draw on takes only those clicks; any other picture shown smaller than its real size opens larger on this page
 function figHTML(m){ return '<figure class="qfig"><img src="fig/' + m[1] + '.webp" alt="' + esc(m[3]) + '" style="width:' + m[2] + 'px" loading="lazy" decoding="async"></figure>'; }
-function zoomable(im){ var f = im.closest(".qfig"); return !!f && !f.classList.contains("slotfig") && !im.closest(".drawbox, .pdoc, .figzoom") && im.naturalWidth > 0 && im.getBoundingClientRect().width < parseFloat(im.style.width || im.naturalWidth) * 0.92; }
+function zoomable(im){ var f = im.closest(".qfig"); return !!f && !document.body.classList.contains("pen-on") && !f.classList.contains("slotfig") && !im.closest(".drawbox, .pdoc, .figzoom") && im.naturalWidth > 0 && im.getBoundingClientRect().width < parseFloat(im.style.width || im.naturalWidth) * 0.92; }
 document.addEventListener("mouseover", function(e){ var im = e.target; if (im.tagName === "IMG" && im.closest(".qfig")) im.classList.toggle("zoomin", zoomable(im)); });
 document.addEventListener("click", function(e){ var im = e.target; if (im.tagName !== "IMG" || !im.closest(".qfig") || !zoomable(im)) return;
   var z = document.createElement("div"); z.className = "modal figzoom"; z.style.display = "flex";
@@ -839,7 +839,7 @@ function examMode(on){ document.body.classList.toggle("paper-on", !!on);
   var d = document.getElementById("ltDrawer"), t = d && d.querySelector('[data-tool="2"][aria-selected=true]');
   if (on && t && window.LKT) LKT.close(); }
 function renderReviewTest(){
-  examMode(RV.kind === "paper");
+  examMode(RV.kind === "paper"); pcase(true);
   $("#main").innerHTML = timerBar() + (RV.paused ? '<section class="box paused"><h2>Paused</h2><p>The questions are hidden until you resume. The clock has stopped.</p></section>' : testBody());
   tick(); keepPaper();
 }
@@ -887,7 +887,7 @@ function reviewScore(){
   return by;
 }
 function renderReviewResults(){
-  examMode(false);
+  examMode(false); pcase(false);
   var by = reviewScore(), got = 0, of = 0, open = 0;
   Object.keys(by).forEach(function(k){ got += by[k].got; of += by[k].of; open += by[k].open; });
   var rows = S.map(function(s){ var r = by[s.id], pc = r.of ? Math.round(100 * r.got / r.of) : 0;
@@ -1020,7 +1020,7 @@ function readyCard(){
   m.classList.add("open"); m.querySelector("[data-start]").focus();
 }
 function renderPaperIntro(){
-  examMode(false);
+  examMode(false); pcase(false);
   if (!RV || RV.submitted) RV = RVS.paper = buildPaper();
   var x = extraTime();
   $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + (RV.test ? RV.qs.length + ' exam questions · ' + (TEST.untimed ? 'untimed' : 'timed') : RV.whole ? 'The whole paper · timed' : RV.qs.length + ' questions from past papers · timed') + '</div></div></div>' +
@@ -1170,109 +1170,158 @@ function sheetParts(){
     if ((act && pic) || meas){ var f = (own.match(FIGP) || [])[0] || lastFig[q]; if (f) out.push({p: p, q: q, fig: f, own: own}); } });
   return out;
 }
-/* Drawing on the diagram (John, 24 Dec: "give the option for them to draw directly on an image ... then when they come
-   to mark, show them their answer with the annotations"). For a whole paper's parts drawn or measured on a picture:
-   a copy of the picture with a pen, a straight line, Undo and Clear, for mouse, trackpad and touch. A straight line
-   shows its length at the paper's real size (crops are 216 dpi) and, where it meets another line, the angle between
-   them, so measuring on screen is fair. Kept in this browser (localStorage "lk-draw", one entry per sitting and part)
-   until the hub has a place for drawings; shown again beside the mark scheme. */
-var DPI = 216, DRAWKEY = "lk-draw";
+/* Drawing on exam pictures (John, 24 Dec: draw directly on an image, and "show them their answer with the annotations"
+   when they mark; lines on a half-life graph; a neat cross for a data point; a ruler and a protractor). The tools sit
+   together in a pencil case on the tool rail, beside the calculator and equation sheet, while a paper or test is sat
+   (John: "have them like all together in like a pencil case"). With no tool picked, pictures behave as normal: a click
+   still answers on a picture that takes answers. With Pen, Straight line or Point picked, a press on any exam picture
+   draws on it; Undo and Clear appear under a picture once it has a drawing. The ruler and protractor lie on the page at
+   the paper's real size (crops are 216 dpi), are moved and turned by hand and read by the student: nothing is measured
+   for them. Drawings are kept in this browser (localStorage "lk-draw", one entry per sitting, question and picture) until
+   the hub has a place for them, and shown again on the same pictures beside the mark scheme. */
+var DPI = 216, DRAWKEY = "lk-draw", PEN = {tool: null, inst: {}, last: null}, HIST = {};
 function drawFor(p){ var x = sheetParts().filter(function(y){ return y.p.id === p.id; })[0]; if (!x) return null;
   var m = /\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]/.exec(x.fig); return m ? {src: "fig/" + m[1] + ".webp", w: +m[2], alt: m[3]} : null; }
 function measuresLength(p){ var t = String((p.print || {}).text || ""); return /\bmeasure (the |its )?(wavelength|diameter|length|width|height|radius|distance)\b/i.test(t) && !!drawFor(p); }
-function drawId(p, src){ var d = src ? {src: src} : drawFor(p); return RV.id + "@" + (RV.started || 0) + "/" + p.id.replace(/(Q\d+).*/, "$1") + "/" + (d ? d.src : ""); }   // parts on one picture share one drawing
+function drawId(p, src){ var d = src ? {src: src} : drawFor(p); return RV.id + "@" + (RV.started || 0) + "/" + p.id.replace(/(Q\d+).*/, "$1") + "/" + (d ? d.src : ""); }   // one drawing per question and picture
 function drawGet(id){ try { return (JSON.parse(localStorage.getItem(DRAWKEY)) || {})[id] || []; } catch (e) { return []; } }
 function drawPut(id, l){ try { var a = JSON.parse(localStorage.getItem(DRAWKEY)) || {}; if (l.length) a[id] = l; else delete a[id]; localStorage.setItem(DRAWKEY, JSON.stringify(a)); } catch (e) {}
-  document.querySelectorAll(".drawbox").forEach(function(b){ if (b.dataset.draw === id && b._draw) b._draw(true); }); }
+  document.querySelectorAll(".dfig").forEach(function(f){ if (f.dataset.draw === id) figDraw(f); }); }
+// a part drawn or measured on a picture shown in an earlier part gets a copy of it, so the answer box stays beside it
 function drawHTML(p, d, lock, opt){
-  var id = drawId(p, opt ? d.src : null), tools = lock ? '' : '<div class="dtools" role="toolbar" aria-label="Drawing">' +
-    '<div class="seg"><button class="btn on" data-dtool="pen" aria-pressed="true">' + ic("tick") + 'Pen</button><button class="btn" data-dtool="line" aria-pressed="false">' + ic("tick") + 'Straight line</button></div>' +
-    '<button class="btn" data-dundo>Undo</button><button class="btn" data-dclear>Clear</button><span class="dread" aria-live="polite"></span></div>';
-  return '<div class="drawbox' + (lock ? ' locked' : '') + '" data-draw="' + esc(id) + '" data-w="' + d.w + '">' + tools +
-    '<div class="dpic"><img src="' + d.src + '" alt="' + esc(d.alt) + '" draggable="false"><canvas></canvas></div>' + (lock ? '<p class="dreads"></p>' : '') +
-    (lock && !opt && !drawGet(id).length ? '<p class="mut">Nothing drawn on the diagram.</p>' : '') +
+  var id = drawId(p, opt ? d.src : null), none = lock && !drawGet(id).length;
+  if (opt && none) return "";
+  return '<div class="' + (opt ? "dcopyw" : "drawbox") + '"><figure class="qfig dcopy" data-draw="' + esc(id) + '" data-w="' + d.w + '"><img src="' + d.src + '" alt="' + esc(d.alt) + '" draggable="false"></figure>' +
+    (none ? '<p class="mut">Nothing drawn on the diagram.</p>' : '') +
     // John, 24 Dec: a length measured on screen can differ from the scheme's; the mark is theirs if the method was right
     (lock && measuresLength(p) ? '<p class="mnote">A length measured with a ruler on a screen can differ from the mark scheme\u2019s: if your method was right, give yourself the mark and use your own value after it.</p>' : '') + '</div>';
 }
-/* Drawing on any exam picture (John, 24 Dec, on a half-life graph: "it would be good for the student to be able to draw
-   lines on the graph"). A part that shows a picture (in its text or its set-up), or that works from its question's last picture
-   ("Use the graph..."), offers the same pen and straight line on a copy of that picture inside the part, so the answer box
-   stays beside it. Optional: it never counts as unanswered. A part answered by clicking on its picture (circle, tick,
-   place) keeps that picture for its answer. The lines show again beside the mark scheme, as working can earn marks. */
-var OPENKEY = "lk-draw-open";
+/* A part that works from its question's last picture without showing it ("Use the graph to determine the half-life")
+   gets a copy of that picture. A part answered by clicking on its picture keeps the picture for its answer. */
 function optFig(b, k){ var p = b.part, oc = (window.COSMOS_ONFIG || {})[p.id]; if (drawFor(p) || (oc && oc.pick)) return null;
   var re = /\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]/g, last = function(t){ var m, l = null; re.lastIndex = 0; while ((m = re.exec(String(t || "")))) l = m; return l; };
   var shown = RV.kind === "paper" ? [b.stem, p.text] : [p.stem].concat((p.prev || []).map(function(x){ return x.text; }), [p.text]), m = null, q = p.id.replace(/(Q\d+).*/, "$1");
-  shown.forEach(function(t){ var l = last(t); if (l) m = l; }); var own = !!m;   // a picture this part shows, its own or in its set-up
-  if (!m && /\b(the (diagram|graph|grid|figure|axes|chart)|(diagram|graph|figure) \d)\b/i.test(noFigs(p.text))){
-    var src = [p.stem].concat((p.prev || []).map(function(x){ return x.text; }), RV.B.slice(0, k).filter(function(x){ return x.part.id.replace(/(Q\d+).*/, "$1") === q; }).map(function(x){ return (x.stem || "") + "\n\n" + x.part.text; }), b.stem);
-    src.forEach(function(t){ var l = last(t); if (l) m = l; }); }
-  if (!m) return null;
-  return {src: "fig/" + m[1] + ".webp", w: +m[2], alt: m[3], own: own, word: /graph|plotted|axes|axis/i.test(m[3] + " " + noFigs(p.text)) ? "graph" : "diagram"}; }
-function opened(){ try { return JSON.parse(localStorage.getItem(OPENKEY)) || {}; } catch (e) { return {}; } }
-function optDrawHTML(b, k, lock){ var p = b.part, f = optFig(b, k); if (!f) return ""; var id = drawId(p, f.src), on = (opened()[id] || []).indexOf(p.id) >= 0;
-  if (on && (!lock || drawGet(id).length)) return drawHTML(p, f, lock, true);
-  return lock ? "" : '<button class="btn dopen" data-dopen="' + k + '">' + ic("pencil") + 'Draw on the ' + f.word + '</button>'; }
-document.addEventListener("click", function(e){ var t = e.target.closest("[data-dopen]"); if (!t || !RV) return;
-  var b = RV.B[+t.dataset.dopen], f = optFig(b, +t.dataset.dopen), id = drawId(b.part, f.src), o = opened();
-  o[id] = (o[id] || []).concat([b.part.id]); try { localStorage.setItem(OPENKEY, JSON.stringify(o)); } catch (x) {}
-  var d = document.createElement("div"); d.innerHTML = drawHTML(b.part, f, false, true); var box = d.firstChild; t.replaceWith(box); drawInit(box); });
-function drawAll(){ document.querySelectorAll(".drawbox").forEach(drawInit); }
-function drawInit(box){
-  var im = box.querySelector("img"), cv = box.querySelector("canvas"); if (!im || !cv) return;
-  if (!im.complete || !im.naturalWidth){ if (!box.dataset.wait){ box.dataset.wait = 1; im.addEventListener("load", function(){ drawInit(box); }, {once: true}); } return; }
-  var id = box.dataset.draw, L = drawGet(id), tool = box._tool || "pen", cur = null, read = box.querySelector(".dread"), pic = box.querySelector(".dpic");
-  var W = im.naturalWidth, H = im.naturalHeight, cm = function(a, b){ return Math.hypot((a[0] - b[0]) * W, (a[1] - b[1]) * H) / DPI * 2.54; };
-  // a tall picture (a graph) is kept within the window, so the tools and the reading stay in view; a tiny one is shown larger
-  var want = +box.dataset.w || W / 2.25; pic.style.width = Math.round(Math.min(Math.max(want, 320), (window.innerHeight * 0.62) * W / H)) + "px";
-  function scr(){ var r = im.getBoundingClientRect(); return [r.width, r.height]; }
-  function dir(l){ return [(l[1][0] - l[0][0]) * W, (l[1][1] - l[0][1]) * H]; }
-  function between(u, v){ var c = (u[0] * v[0] + u[1] * v[1]) / (Math.hypot(u[0], u[1]) * Math.hypot(v[0], v[1]) || 1); return Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI; }
-  function cross(a, b){   // where two straight lines cross (not at their ends), or null
-    var p = a[0], r = [a[1][0] - p[0], a[1][1] - p[1]], q = b[0], s2 = [b[1][0] - q[0], b[1][1] - q[1]], d = r[0] * s2[1] - r[1] * s2[0]; if (Math.abs(d) < 1e-9) return null;
-    var t = ((q[0] - p[0]) * s2[1] - (q[1] - p[1]) * s2[0]) / d, u = ((q[0] - p[0]) * r[1] - (q[1] - p[1]) * r[0]) / d; return t > 0 && t < 1 && u > 0 && u < 1; }
-  function angleOf(a, b){   // two lines that share an end: the angle between them there; two that cross: the smaller angle
-    var sz = scr(), near = function(x, y){ return Math.hypot((x[0] - y[0]) * sz[0], (x[1] - y[1]) * sz[1]) < 22; };
-    for (var i = 0; i < 2; i++) for (var j = 0; j < 2; j++) if (near(a[i], b[j])){
-      var o = a[i], u = [(a[1 - i][0] - o[0]) * W, (a[1 - i][1] - o[1]) * H], v = [(b[1 - j][0] - o[0]) * W, (b[1 - j][1] - o[1]) * H]; return Math.round(between(u, v)); }
-    if (cross(a, b)){ var g = between(dir(a), dir(b)); return Math.round(Math.min(g, 180 - g)); }
-    return null; }
-  function readOf(s){ var t = cm(s.p[0], s.p[1]).toFixed(1) + " cm", ls = L.filter(function(x){ return x !== s && x.t === "line"; }), a = null;
-    for (var i = ls.length - 1; i >= 0 && a == null; i--) a = angleOf(ls[i].p, s.p); return t + (a != null ? " · angle " + a + "°" : ""); }
-  function label(s){ if (read) read.textContent = s && s.t === "line" ? s.r || readOf(s) : ""; }
-  function draw(reload){ if (reload && !cur) L = drawGet(id); var r = im.getBoundingClientRect(), dp = window.devicePixelRatio || 1; cv.width = Math.round(r.width * dp); cv.height = Math.round(r.height * dp);
-    cv.style.width = r.width + "px"; cv.style.height = r.height + "px"; var g = cv.getContext("2d"); g.setTransform(dp, 0, 0, dp, 0, 0);
-    g.lineCap = g.lineJoin = "round"; g.lineWidth = 2.5; g.strokeStyle = getComputedStyle(box).getPropertyValue("--draw-ink").trim();
-    L.concat(cur ? [cur] : []).forEach(function(s){ g.beginPath();
-      if (s.p.length === 1){ var x = s.p[0][0] * r.width, y = s.p[0][1] * r.height; g.moveTo(x - 5, y - 5); g.lineTo(x + 5, y + 5); g.moveTo(x + 5, y - 5); g.lineTo(x - 5, y + 5); }   // a tap: a small cross, as when plotting
-      else s.p.forEach(function(q, i){ var x = q[0] * r.width, y = q[1] * r.height; if (i) g.lineTo(x, y); else g.moveTo(x, y); });
-      g.stroke(); });
-    var rl = box.querySelector(".dreads"); if (rl){ var ls = L.filter(function(x){ return x.t === "line" && x.r; }); rl.textContent = ls.length ? "Your lines: " + ls.map(function(x){ return x.r; }).join("; ") : ""; } }
-  box._draw = draw; draw();
-  var it = box.closest(".ritem"); if (it) it.querySelectorAll(".qfig img").forEach(function(x){ if (x.getAttribute("src") === im.getAttribute("src")) x.closest(".qfig").style.display = "none"; });
-  if (box.dataset.live || box.classList.contains("locked")) return; box.dataset.live = 1;
+  shown.forEach(function(t){ if (last(t)) m = true; }); if (m) return null;
+  if (!/\b(the (diagram|graph|grid|figure|axes|chart)|(diagram|graph|figure) \d)\b/i.test(noFigs(p.text))) return null;
+  var src = RV.B.slice(0, k).filter(function(x){ return x.part.id.replace(/(Q\d+).*/, "$1") === q; }).map(function(x){ return (x.stem || "") + "\n\n" + x.part.text; });
+  src.forEach(function(t){ var l = last(t); if (l) m = l; }); if (!m || m === true) return null;
+  return {src: "fig/" + m[1] + ".webp", w: +m[2], alt: m[3]}; }
+function optDrawHTML(b, k, lock){ var f = optFig(b, k); return f ? drawHTML(b.part, f, lock, true) : ""; }
+
+/* ---- every exam picture on the page can take a drawing ---- */
+function sitting(){ return !!(RV && !RV.submitted && document.querySelector(".pcase")); }
+function drawAll(){
+  document.querySelectorAll("#main .ritem[data-b] .qfig img").forEach(function(im){ var f = im.closest(".qfig"); if (im.closest(".pdoc")) return;
+    if (!f.dataset.draw){ var b = RV && RV.B[+f.closest(".ritem").dataset.b]; if (!b) return; f.dataset.draw = drawId(b.part, im.getAttribute("src")); }
+    if (f.classList.contains("dcopy") && im.naturalWidth){ var W = im.naturalWidth, H = im.naturalHeight, want = +f.dataset.w || W / 2.25;   // a tall graph stays within the window
+      im.style.width = Math.round(Math.min(Math.max(want, 320), (window.innerHeight * 0.62) * W / H)) + "px";
+      var it = f.closest(".ritem"); it.querySelectorAll(".qfig:not(.dcopy) img").forEach(function(x){ if (x.getAttribute("src") === im.getAttribute("src") && !x.closest(".slotfig")) x.closest(".qfig").style.display = "none"; }); }
+    if (!f.classList.contains("dfig")){ f.classList.add("dfig"); var cv = document.createElement("canvas"); cv.className = "dcv"; f.appendChild(cv);
+      var a = document.createElement("div"); a.className = "dacts"; a.hidden = true; a.innerHTML = '<button class="btn" data-dundo>' + ic("undo") + 'Undo</button><button class="btn" data-dclear>Clear</button>'; f.appendChild(a);
+      cvInit(f, cv); if (!im.complete) im.addEventListener("load", function(){ figDraw(f); }, {once: true}); }
+    figDraw(f); });
+  instAll(); }
+function figDraw(f){ var im = f.querySelector("img"), cv = f.querySelector("canvas.dcv"), da = f.querySelector(".dacts"); if (da) da.hidden = !(sitting() && drawGet(f.dataset.draw).length);
+  if (!im || !cv || !im.naturalWidth) return;
+  var r = contentRect(im), fr = f.getBoundingClientRect(), dp = window.devicePixelRatio || 1, L = (f._cur ? f._L : drawGet(f.dataset.draw)).concat(f._cur ? [f._cur] : []);
+  cv.style.left = (r.left - fr.left) + "px"; cv.style.top = (r.top - fr.top) + "px"; cv.style.width = r.width + "px"; cv.style.height = r.height + "px";
+  cv.width = Math.round(r.width * dp); cv.height = Math.round(r.height * dp);
+  var g = cv.getContext("2d"); g.setTransform(dp, 0, 0, dp, 0, 0); g.lineCap = g.lineJoin = "round"; g.lineWidth = 2.5; g.strokeStyle = getComputedStyle(f).getPropertyValue("--draw-ink").trim();
+  L.forEach(function(s){ g.beginPath(); var P = s.p.map(function(q){ return [q[0] * r.width, q[1] * r.height]; });
+    if (s.t === "pt" || P.length === 1){ var x = P[0][0], y = P[0][1], d = s.t === "pt" ? 6 : 5; g.moveTo(x - d, y - d); g.lineTo(x + d, y + d); g.moveTo(x + d, y - d); g.lineTo(x - d, y + d); }   // a neat cross, as when plotting
+    else P.forEach(function(q, i){ if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); });
+    g.stroke(); }); }
+function cvInit(f, cv){
+  var id = function(){ return f.dataset.draw; }, sz = function(){ return [cv.clientWidth, cv.clientHeight]; }, drag = null;
   function at(e){ var r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; }
-  function save(){ drawPut(id, L); }
-  cv.addEventListener("pointerdown", function(e){ e.preventDefault(); cv.setPointerCapture(e.pointerId); L = drawGet(id); var q = at(e), sz = scr();
-    // a straight line starting near the end of another starts exactly there, so the two meet and the angle can be read
-    if (tool === "line") L.forEach(function(s){ if (s.t === "line") s.p.forEach(function(z){ if (Math.hypot((z[0] - q[0]) * sz[0], (z[1] - q[1]) * sz[1]) < 22) q = z.slice(); }); });
-    cur = {t: tool, p: tool === "line" ? [q, q] : [q]}; draw(); });
-  cv.addEventListener("pointermove", function(e){ if (!cur) return; var q = at(e); if (cur.t === "line") cur.p[1] = q; else cur.p.push(q); draw(); if (cur.t === "line") label(cur); });
-  function end(){ if (!cur) return; var s = cur; cur = null;
-    if (s.t === "pen" || cm(s.p[0], s.p[1]) > 0.1){ if (s.t === "line") s.r = readOf(s); L.push(s); box._undo = null; save(); label(s); }
-    draw(); }
+  function near(a, b, px){ var s = sz(); return Math.hypot((a[0] - b[0]) * s[0], (a[1] - b[1]) * s[1]) < px; }
+  cv.addEventListener("pointerdown", function(e){ if (!PEN.tool || !sitting()) return; e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    var L = f._L = drawGet(id()), q = at(e); (HIST[id()] = HIST[id()] || []).push(JSON.stringify(L)); PEN.last = id();
+    if (PEN.tool === "pt"){ drag = L.filter(function(s){ return s.t === "pt" && near(s.p[0], q, 14); }).pop(); if (!drag){ drag = {t: "pt", p: [q]}; L.push(drag); } else drag.p[0] = q; f._cur = null; }
+    else { // a straight line starting near the end of another starts exactly there, so the two meet
+      if (PEN.tool === "line") L.forEach(function(s){ if (s.t === "line") s.p.forEach(function(z){ if (near(z, q, 22)) q = z.slice(); }); });
+      f._cur = {t: PEN.tool, p: PEN.tool === "line" ? [q, q] : [q]}; }
+    f._L = L; f._cur = f._cur || {t: "none", p: []}; figDraw(f); });
+  cv.addEventListener("pointermove", function(e){ if (!f._cur) return; var q = at(e);
+    if (drag) drag.p[0] = q; else if (f._cur.t === "line") f._cur.p[1] = q; else if (f._cur.t === "pen") f._cur.p.push(q); figDraw(f); });
+  function end(){ if (!f._cur) return; var s = f._cur, L = f._L; f._cur = null;
+    if (s.t === "pen" || (s.t === "line" && !near(s.p[0], s.p[1], 6))) L.push(s);
+    else if (s.t === "line") HIST[id()].pop();
+    drag = null; drawPut(id(), L); }
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
-  function undo(){ if (box._undo){ L = box._undo; box._undo = null; } else L.pop(); save(); label(null); draw(); }   // Undo after Clear brings the drawing back
-  box.addEventListener("click", function(e){ var t = e.target.closest("[data-dtool]");
-    if (t){ tool = box._tool = t.dataset.dtool; box.querySelectorAll("[data-dtool]").forEach(function(b){ var on = b === t; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); return; }
-    if (e.target.closest("[data-dundo]")) undo();
-    if (e.target.closest("[data-dclear]") && L.length){ box._undo = L.slice(); L = []; save(); label(null); draw(); } });
-  document.addEventListener("keydown", function(e){ if ((e.ctrlKey || e.metaKey) && e.key === "z" && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || "") && box.matches(":hover, :focus-within")){ e.preventDefault(); undo(); } });
 }
-window.addEventListener("resize", function(){ document.querySelectorAll(".drawbox").forEach(function(b){ if (b._draw) b._draw(); }); });
+function drawUndo(id){ var h = HIST[id]; var L = drawGet(id); if (h && h.length) L = JSON.parse(h.pop()); else L.pop(); drawPut(id, L); }   // Undo after Clear brings the drawing back
+document.addEventListener("click", function(e){ var f = e.target.closest(".dfig"); if (!f) return;
+  if (e.target.closest("[data-dundo]")) drawUndo(f.dataset.draw);
+  if (e.target.closest("[data-dclear]")){ var L = drawGet(f.dataset.draw); if (L.length){ (HIST[f.dataset.draw] = HIST[f.dataset.draw] || []).push(JSON.stringify(L)); drawPut(f.dataset.draw, []); } } });
+
+/* ---- the pencil case: on the tool rail while a paper or test is sat ---- */
+var PCASE = [["pen", "Pen"], ["line", "Straight line"], ["pt", "Point"], ["ruler", "Ruler"], ["prot", "Protractor"]];
+function pcase(on){ var rail = document.querySelector(".toolrail"), c = document.querySelector(".pcase");
+  if (!on){ if (c) c.remove(); var o = document.querySelector(".pc-open"); if (o) o.remove(); PEN.tool = null; Object.keys(PEN.inst).forEach(instOff);
+    document.body.classList.remove("pen-on", "pc-show"); document.querySelectorAll(".dfig").forEach(figDraw); return; }
+  if (!rail || c) return;
+  c = document.createElement("div"); c.className = "pcase"; c.setAttribute("role", "group"); c.setAttribute("aria-label", "Drawing tools");
+  c.innerHTML = PCASE.map(function(t){ return '<button data-pen="' + t[0] + '" title="' + t[1] + '" aria-label="' + t[1] + '" aria-pressed="false">' + ic("t-" + t[0]) + '</button>'; }).join("");
+  var o = document.createElement("button"); o.className = "pc-open"; o.setAttribute("data-pc-open", ""); o.setAttribute("aria-expanded", "false"); o.innerHTML = ic("t-pen") + '<span>Draw</span>';
+  rail.appendChild(o); rail.appendChild(c); }
+function penSet(t){ PEN.tool = PEN.tool === t ? null : t; document.body.classList.toggle("pen-on", !!PEN.tool);
+  document.querySelectorAll(".pcase [data-pen]").forEach(function(b){ var on = b.dataset.pen === PEN.tool || !!PEN.inst[b.dataset.pen]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
+document.addEventListener("click", function(e){ var b = e.target.closest("[data-pen]");
+  if (b){ var t = b.dataset.pen; if (t === "ruler" || t === "prot"){ if (PEN.inst[t]) instOff(t); else instOn(t); penSet(PEN.tool); penSet(PEN.tool); } else penSet(t); return; }
+  if (e.target.closest("[data-pc-open]")){ var s = document.body.classList.toggle("pc-show"); e.target.closest("[data-pc-open]").setAttribute("aria-expanded", s); } });
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && PEN.tool && !document.querySelector(".modal.open, .kitm")){ penSet(PEN.tool); return; }   // puts the tool away
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && PEN.last && sitting() && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || "")){ e.preventDefault(); drawUndo(PEN.last); } });
+
+/* ---- ruler and protractor: lie on the page at the real size of the picture under them ---- */
+var INST = {
+  ruler: {name: "Ruler", ox: 5, oy: 0, w: 172, h: 20, svg: function(){ var s = '<rect class="ib" x="0.5" y="0.5" width="171" height="19" rx="1.5"/>';
+      for (var i = 0; i <= 150; i++){ var x = 5 + i, l = i % 10 ? (i % 5 ? 2.5 : 4) : 6; s += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + l + '"/>'; if (!(i % 10)) s += '<text x="' + x + '" y="10.5">' + i / 10 + '</text>'; }
+      return s + '<text x="160" y="16.5" class="iu">cm</text><circle class="ig" data-turn cx="164" cy="10" r="5"/><path class="igi" d="M161.5 8.2a3 3 0 1 1 0 3.6"/>'; }},
+  prot: {name: "Protractor", ox: 53, oy: 53, w: 106, h: 61, svg: function(){ var s = '<path class="ib" d="M3 53A50 50 0 0 1 103 53L103 59L3 59Z"/>';
+      for (var t = 0; t <= 180; t++){ var r = t % 10 ? (t % 5 ? 2.5 : 4) : 6, c = Math.cos(t * Math.PI / 180), n = Math.sin(t * Math.PI / 180);
+        s += '<line x1="' + (53 + 50 * c).toFixed(2) + '" y1="' + (53 - 50 * n).toFixed(2) + '" x2="' + (53 + (50 - r) * c).toFixed(2) + '" y2="' + (53 - (50 - r) * n).toFixed(2) + '"/>';
+        if (!(t % 10)){ s += '<text x="' + (53 + 41 * c).toFixed(2) + '" y="' + (54 - 41 * n).toFixed(2) + '">' + t + '</text><text class="in" x="' + (53 + 34.5 * c).toFixed(2) + '" y="' + (54 - 34.5 * n).toFixed(2) + '">' + (180 - t) + '</text>'; } }
+      return s + '<line x1="3" y1="53" x2="103" y2="53"/><line x1="53" y1="48" x2="53" y2="53"/><circle class="ic" cx="53" cy="53" r="1.2"/><circle class="ig" data-turn cx="53" cy="30" r="5"/><path class="igi" d="M50.5 28.2a3 3 0 1 1 0 3.6"/>'; }}};
+function pics(){ return [].slice.call(document.querySelectorAll("#main .dfig img")).filter(function(im){ return im.offsetParent; }); }
+function scaleAt(x, y){ // screen px per mm of the picture under a page point, or the picture most in view
+  var best = null, area = 0; pics().forEach(function(im){ var r = contentRect(im), vx = x - scrollX, vy = y - scrollY;
+    if (vx >= r.left && vx <= r.left + r.width && vy >= r.top && vy <= r.top + r.height){ best = im; area = 1e9; }
+    var v = Math.max(0, Math.min(r.top + r.height, innerHeight) - Math.max(r.top, 0)) * r.width; if (v > area){ area = v; best = im; } });
+  return best ? {k: contentRect(best).width / best.naturalWidth * DPI / 25.4, im: best} : null; }
+function instOn(t){ var D = INST[t], top = (document.querySelector(".timer") || document.querySelector(".top") || {getBoundingClientRect: function(){ return {bottom: 0}; }}).getBoundingClientRect().bottom;
+  // it goes on the picture last drawn on if that is in view, otherwise the picture nearest the middle of the window, inside the part you can see
+  var vis = function(im){ var r = contentRect(im); return {l: r.left, r: r.left + r.width, t: Math.max(r.top, top), b: Math.min(r.top + r.height, innerHeight), w: r.width, im: im}; };
+  var mid = (top + innerHeight) / 2, L = pics().map(vis).filter(function(v){ return v.b - v.t > 60; }).sort(function(a, b){ return (b.b - b.t) * b.w - (a.b - a.t) * a.w; });
+  var v = L.filter(function(v){ return v.im.closest(".dfig").dataset.draw === PEN.last; })[0] || L[0] || {l: innerWidth / 3, r: innerWidth / 3 + 300, t: top + 40, b: innerHeight - 40, w: 300};
+  var s = v.im ? {k: contentRect(v.im).width / v.im.naturalWidth * DPI / 25.4} : scaleAt(scrollX + innerWidth / 2, scrollY + mid);
+  var k = s ? s.k : 3, ry = t === "ruler" ? Math.min(v.t + (v.b - v.t) * 0.5, v.b - D.h * k) : Math.min(v.b - 8 * k, Math.max(v.t + 53 * k, v.t + (v.b - v.t) * 0.8));
+  var st = PEN.inst[t] = {x: scrollX + (t === "ruler" ? v.l + Math.min(v.w * 0.06, 30) : (v.l + v.r) / 2), y: scrollY + Math.max(v.t, ry), a: 0, k: k};
+  var el = st.el = document.createElement("div"); el.className = "inst i-" + t; el.tabIndex = 0; el.setAttribute("role", "img"); el.setAttribute("aria-label", D.name);
+  el.innerHTML = '<svg viewBox="0 0 ' + D.w + ' ' + D.h + '" aria-hidden="true">' + D.svg() + '</svg>'; instLayer().appendChild(el); instPlace(t);
+  var mode = null, p0, s0;
+  el.addEventListener("pointerdown", function(e){ e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); el.focus({preventScroll: true});
+    mode = e.target.closest("[data-turn]") ? "turn" : "move"; p0 = [e.pageX, e.pageY]; s0 = {x: st.x, y: st.y, a: st.a - Math.atan2(e.pageY - st.y, e.pageX - st.x) * 180 / Math.PI}; el.classList.add("held"); });
+  el.addEventListener("pointermove", function(e){ if (!mode) return;
+    if (mode === "move"){ st.x = s0.x + e.pageX - p0[0]; st.y = s0.y + e.pageY - p0[1]; } else st.a = s0.a + Math.atan2(e.pageY - st.y, e.pageX - st.x) * 180 / Math.PI;
+    instPlace(t); });
+  var up = function(){ if (!mode) return; mode = null; el.classList.remove("held"); var s2 = scaleAt(st.x, st.y); if (s2) st.k = s2.k; instPlace(t); };
+  el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+  el.addEventListener("keydown", function(e){ var m = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key], f = e.shiftKey ? 10 : 1;
+    if (m){ e.preventDefault(); st.x += m[0] * f; st.y += m[1] * f; } else if (e.key === "[" || e.key === "]"){ e.preventDefault(); st.a += (e.key === "]" ? 1 : -1) * f; } else return; instPlace(t); }); }
+// the instruments lie in a layer the size of the page, so one pushed past the edge never makes the page scroll sideways
+function instLayer(){ var l = document.querySelector(".instlayer"); if (!l){ l = document.createElement("div"); l.className = "instlayer"; document.body.appendChild(l); }
+  l.style.height = document.documentElement.scrollHeight + "px"; return l; }
+function instPlace(t){ instLayer(); var D = INST[t], st = PEN.inst[t], el = st.el, k = st.k;
+  el.style.width = D.w * k + "px"; el.style.height = D.h * k + "px"; el.style.left = (st.x - D.ox * k) + "px"; el.style.top = (st.y - D.oy * k) + "px";
+  el.style.transformOrigin = D.ox * k + "px " + D.oy * k + "px"; el.style.transform = "rotate(" + st.a + "deg)"; }
+function instOff(t){ var st = PEN.inst[t]; if (st && st.el) st.el.remove(); delete PEN.inst[t]; }
+function instAll(){ Object.keys(PEN.inst).forEach(function(t){ var st = PEN.inst[t], s = scaleAt(st.x, st.y); if (s) st.k = s.k; instPlace(t); }); }
+window.addEventListener("resize", function(){ document.querySelectorAll(".dfig").forEach(figDraw); instAll(); });
 
 function renderSheet(){
-  examMode(false);
+  examMode(false); pcase(false);
   var d = paperDef(), nm = d.name.replace(/^Jun /, "June ").replace(/^Nov /, "November ").replace(/^Jan /, "January "), L = sheetParts();
   // a part drawn on the same picture as the part before it ("Draw a best fit curve" after "Plot the data") shares it
   var body = L.map(function(x, i){ var same = i && L[i - 1].q === x.q && L[i - 1].fig === x.fig, own = same ? x.own.replace(FIGP, "") : x.own;
@@ -1284,7 +1333,7 @@ function renderSheet(){
       '<p class="pname">Name<span class="pgap wide"></span></p></header>' + body + '<p class="pend">End of diagram sheet</p></article>';
 }
 function renderPrint(scheme){
-  examMode(false);
+  examMode(false); pcase(false);
   var d = paperDef(), qs = {}, order = [], nm = d.name.replace(/^Jun /, "June ").replace(/^Nov /, "November ").replace(/^Jan /, "January ");
   EXAM.forEach(function(p){ var q = p.id.replace(/.*-Q(\d+).*/, "$1"); if (!qs[q]){ qs[q] = []; order.push(q); } qs[q].push(p); });
   var pp = (WHOLE.id.match(/-(\dP)-/) || [])[1], mins = pp === "1P" ? "2 hours" : "1 hour 15 minutes";
@@ -1312,7 +1361,7 @@ document.addEventListener("click", function(e){ if (e.target.closest("[data-prin
 
 window.COSMOS_VIEWS = {
   route: function(h){
-    examMode(false);
+    examMode(false); pcase(false);
     if (h === "print" || h === "scheme" || h === "sheet"){ if (!printable() || h === "sheet" && !sheetParts().length){ location.replace("#paper"); return true; }
       renderNav(h); if (h === "sheet") renderSheet(); else renderPrint(h === "scheme"); return true; }
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
