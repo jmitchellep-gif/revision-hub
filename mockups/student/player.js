@@ -168,11 +168,7 @@ window.Run = (function () {
     }).join('') + '</div>';
   }
   /** The answer to show for a typed question: the usual wording, not the first of the unusual ones marking also accepts. */
-  function model(it) {
-    var w = (it.accept_if || [])[0]; if (it.model) return it.model; if (!w) return it.accept[0];
-    var all = it.accept.filter(function (a) { a = a.toLowerCase(); return w.every(function (x) { return a.indexOf(x) >= 0; }); }).sort(function (a, b) { return a.length - b.length; });
-    return all[0] || it.accept[0];
-  }
+  function model(it) { return it.model || it.accept[0]; }     // the bank lists its best wording first; later ones include spellings let through
   function given(it, v, r, res) {     // a typed answer after marking, and the right one under it
     var mine, right;
     if (it.type === 'numeric') { var u = unitOf(it, v); mine = esc(r && r.value || '') + ' ' + esc(it.unit && it.unit.ask ? r && r.unit || '' : /[a-zµΩ°%]/i.test(String(r && r.value || '').replace(/e[-+]?\d/i, '')) ? '' : u); right = (it.plus && res.answer > 0 ? '+' : '') + T.fmtNum(res.answer, it.sf) + (u ? '&nbsp;' + esc(u) : ''); }   // it.plus: a charge shown with its sign, +11

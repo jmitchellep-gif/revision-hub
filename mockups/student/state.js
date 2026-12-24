@@ -145,7 +145,7 @@ window.Stu = (function () {
   /* ---- what to do next, best first. go = an address on this page, or run = a set of questions to start ---- */
   function task(kind, s, why) {
     var L = life()[s], c = lastCheck(s), n = name(s), T = TOPICS[by[s].t], lv = L.level;
-    var said = c ? 'Your last check was ' + c.got + '/' + c.of + ' ' + when(c.t) : '';
+    var said = c ? (c.kind === CosmosStars.DIAGNOSTIC ? 'Your diagnostic test was ' : 'Your last check was ') + c.got + '/' + c.of + ' ' + when(c.t) : '';
     if (kind === 'review') return { kind: kind, star: s, title: 'Review ' + n, why: why === 'missed' || !c ? said : (story ? 'This star is fading. ' : 'Due for review. ') + 'You last passed it ' + when(c.t), len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or review ' + n };
     if (kind === 'learn') return { kind: kind, star: s, title: 'Learn ' + n, why: said || (lv ? 'You rated this ' + lv : ''), len: mins(learnMins(s)), m: learnMins(s), btn: 'Start learning', run: { type: 'learn', star: s }, or: 'Or learn ' + n };
     if (kind === 'lab') { var b = lab(s); return { kind: kind, star: s, title: b.name + ' simulation', why: 'For ' + n, len: 'With its check: ' + RULES.check + ' questions', pass: pass(s), m: 15, btn: 'Open the simulation', href: b.url, or: 'Or open the ' + b.name + ' simulation' }; }

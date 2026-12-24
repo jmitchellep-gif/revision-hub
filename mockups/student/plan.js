@@ -145,7 +145,9 @@ window.Plan = (function () {
   function examined(s) { return NEW && S.onStar(s).some(function (r) { return r.kind === 'Exam question' && r.t >= +midnight(); }); }
   /** Stars for exam questions: tried already, lowest results first, taking each topic in turn. */
   function examStars(t) {
-    var L = S.life(), by = {}, out = [], l = S.STARS.filter(function (x) { return (!t || x.t === t) && (L[x.id].stage || L[x.id].tries) && !L[x.id].fading && !S.resting(x.id) && marksOn(x.id) && !examined(x.id); }).sort(function (a, b) { return (scored(a.id) == null ? 101 : scored(a.id)) - (scored(b.id) == null ? 101 : scored(b.id)); });
+    var L = S.life(), by = {}, out = [], low = [];
+    Object.keys(S.TOPICS).forEach(function (n) { low = low.concat(S.shorts(+n)); });     // weak in the diagnostic: learn it before its exam questions
+    var l = S.STARS.filter(function (x) { return (!t || x.t === t) && low.indexOf(x.id) < 0 && (L[x.id].stage || L[x.id].tries) && !L[x.id].fading && !S.resting(x.id) && marksOn(x.id) && !examined(x.id); }).sort(function (a, b) { return (scored(a.id) == null ? 101 : scored(a.id)) - (scored(b.id) == null ? 101 : scored(b.id)); });
     l.forEach(function (x) { (by[x.t] = by[x.t] || []).push(x.id); }); var ts = Object.keys(by); while (ts.some(function (k) { return by[k].length; })) ts.forEach(function (k) { if (by[k].length) out.push(by[k].shift()); });
     return out;
   }

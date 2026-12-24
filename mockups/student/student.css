@@ -156,7 +156,7 @@ div.ans{min-height:64px;font-size:24px;padding-left:22px}
 .f6:not(.f7) .say.on .fbw{width:auto;grid-template-columns:auto auto max-content}
 .later{visibility:hidden}
 /* a roomier layout when a question is short */
-.f0 .one .stem{font-size:29px;line-height:40px}.f0 .one{width:min(960px,100%)}.f0 .one .ans{min-height:66px;font-size:22px;line-height:30px}.f0 .one .answers{gap:12px}.f0 .one .as{margin-top:28px}.f0 .big{height:72px;font-size:30px;width:300px}.f0 .type{font-size:28px}
+.f0 .one .stem{font-size:29px;line-height:40px}.f0 .one{width:min(960px,100%)}.f0 .one .ans{min-height:66px;font-size:22px;line-height:30px}.f0 .one .answers{gap:12px}.f0 .one .as{margin-top:28px}.f0 .big{height:72px;font-size:30px;width:300px}.f0 .big.wide{width:min(720px,100%);font-size:26px}.f0 .type{font-size:28px}
 /* a typed answer keeps room for the marked one, so the question doesn't move */
 [data-type=numeric] .as,[data-type=typed] .as,[data-type=nuclide] .as{min-height:148px}[data-type=nuclide] .as{min-height:170px!important}.f0[data-type=numeric] .as,.f0[data-type=typed] .as{min-height:150px}
 /* a shorter layout when a question is long */
