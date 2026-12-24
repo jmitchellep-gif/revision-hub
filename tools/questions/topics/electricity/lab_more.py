@@ -52,3 +52,29 @@ numeric("S19-31", "P2.18", 3, "A {V} V battery supplies a current of {I} A to tw
         "V = I × R\nEach branch has the full {V} V across it.\n{V} = I × {R1}\nI = {V} ÷ {R1}\nI = {I1} A\nOther branch = {I} − {I1}\nOther branch = {I2} A\n{V} = {I2} × R\nR = {V} ÷ {I2}\nR = {R2} Ω",
         ["parallel", "voltage", "junction", "resistance"],
         wrong_from=["Vn/In", "Vn/(In+Vn/R1n)", "Vn/In-R1n", "R1n*In", "Vn/(Vn/R1n)"])
+
+# ---------------- S13 Current and charge (24 Dec) ----------------
+mcq("S13-33", "P2.15", 2, "The same charge flows through lamp X in 10 s and through lamp Y in 20 s. How does the current in X compare with Y?",
+    [o("Twice the current in Y", True),
+     o("Half the current in Y", why="X takes less time for the same charge, so more charge passes each second: twice as much.", cause="application"),
+     o("The same as in Y", why="Q = I × t. With the same charge in half the time, X has twice the current.", cause="application"),
+     o("Four times the current in Y", why="Q = I × t, so for the same charge, half the time means only twice the current.", cause="application")],
+    "Q = I × t. The charge is the same and X takes half the time, so the current in X must be twice the current in Y.",
+    ["current", "charge", "time"], not_with=["S13-05", "S13-12", "S13-83"])
+
+mcq("S13-34", "P2.15", 2, "60 C flows through a lamp in 2 minutes. A student says the current is 30 A. What went wrong?",
+    [o("She used minutes, not seconds", True),
+     o("She multiplied instead of dividing", why="60 ÷ 2 gives 30, so she did divide. The time must be in seconds: 2 minutes is 120 s.", cause="technique"),
+     o("She should have multiplied 60 by 2", why="Q = I × t, so the current is the charge ÷ the time. Her mistake is the time: 2 minutes is 120 s.", cause="application"),
+     o("Nothing: 30 A is right", why="2 minutes is 120 s, so the current is 60 ÷ 120, which is 0.5 A.", cause="technique")],
+    "Q = I × t, with t in seconds.\nt = 2 × 60\nt = 120 s\n60 = I × 120\nI = 60 ÷ 120\nI = 0.5 A",
+    ["current", "charge", "seconds"], not_with=["S13-07", "S13-10", "S13-61"])
+
+v = []
+for I1, t1, I2, t2 in [(3, 20, 1, 40), (2, 30, 4, 15), (0.5, 60, 1.5, 20), (5, 10, 2, 35), (1.2, 50, 0.4, 80), (6, 15, 3, 20)]:
+    Q1, Q2 = I1 * t1, I2 * t2
+    v.append({"I1": _g(I1), "t1": t1, "I2": _g(I2), "t2": t2, "Q1": _g(round(Q1, 6)), "Q2": _g(round(Q2, 6)), "ans": _g(round(Q1 + Q2, 6)),
+              "I1n": I1, "I2n": I2, "answer": round(Q1 + Q2, 6)})
+numeric("S13-35", "P2.15", 3, "A current of {I1} A flows through a heater for {t1} s. Then a current of {I2} A flows for {t2} s. How much charge flows in total?", "C", v,
+        "Q = I × t\nFirst: Q = {I1} × {t1}\nFirst: Q = {Q1} C\nThen: Q = {I2} × {t2}\nThen: Q = {Q2} C\nTotal = {Q1} + {Q2}\nTotal = {ans} C",
+        ["charge", "current", "time"], wrong_from=["(I1n+I2n)*(t1+t2)", "I1n*t1", "I2n*t2", "(I1n+I2n)/2*(t1+t2)"], not_with=["S13-06", "S13-09"])

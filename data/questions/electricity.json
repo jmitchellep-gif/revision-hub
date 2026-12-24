@@ -2318,6 +2318,212 @@
    "source": "original"
   },
   {
+   "id": "S13-33",
+   "star": "S13",
+   "spec": "P2.15",
+   "type": "mcq",
+   "level": 2,
+   "stem": "The same charge flows through lamp X in 10 s and through lamp Y in 20 s. How does the current in X compare with Y?",
+   "options": [
+    {
+     "t": "Twice the current in Y",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Half the current in Y",
+     "ok": false,
+     "why": "X takes less time for the same charge, so more charge passes each second: twice as much.",
+     "cause": "application"
+    },
+    {
+     "t": "The same as in Y",
+     "ok": false,
+     "why": "Q = I × t. With the same charge in half the time, X has twice the current.",
+     "cause": "application"
+    },
+    {
+     "t": "Four times the current in Y",
+     "ok": false,
+     "why": "Q = I × t, so for the same charge, half the time means only twice the current.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "Q = I × t. The charge is the same and X takes half the time, so the current in X must be twice the current in Y.",
+   "key_terms": [
+    "current",
+    "charge",
+    "time"
+   ],
+   "not_with": [
+    "S13-05",
+    "S13-12",
+    "S13-83"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S13-34",
+   "star": "S13",
+   "spec": "P2.15",
+   "type": "mcq",
+   "level": 2,
+   "stem": "60 C flows through a lamp in 2 minutes. A student says the current is 30 A. What went wrong?",
+   "options": [
+    {
+     "t": "She used minutes, not seconds",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "She multiplied instead of dividing",
+     "ok": false,
+     "why": "60 ÷ 2 gives 30, so she did divide. The time must be in seconds: 2 minutes is 120 s.",
+     "cause": "technique"
+    },
+    {
+     "t": "She should have multiplied 60 by 2",
+     "ok": false,
+     "why": "Q = I × t, so the current is the charge ÷ the time. Her mistake is the time: 2 minutes is 120 s.",
+     "cause": "application"
+    },
+    {
+     "t": "Nothing: 30 A is right",
+     "ok": false,
+     "why": "2 minutes is 120 s, so the current is 60 ÷ 120, which is 0.5 A.",
+     "cause": "technique"
+    }
+   ],
+   "feedback": "Q = I × t, with t in seconds.\nt = 2 × 60\nt = 120 s\n60 = I × 120\nI = 60 ÷ 120\nI = 0.5 A",
+   "key_terms": [
+    "current",
+    "charge",
+    "seconds"
+   ],
+   "not_with": [
+    "S13-07",
+    "S13-10",
+    "S13-61"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S13-35",
+   "star": "S13",
+   "spec": "P2.15",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A current of {I1} A flows through a heater for {t1} s. Then a current of {I2} A flows for {t2} s. How much charge flows in total?",
+   "unit": {
+    "show": "C"
+   },
+   "variants": [
+    {
+     "I1": "3",
+     "t1": 20,
+     "I2": "1",
+     "t2": 40,
+     "Q1": "60",
+     "Q2": "40",
+     "ans": "100",
+     "I1n": 3,
+     "I2n": 1,
+     "answer": 100
+    },
+    {
+     "I1": "2",
+     "t1": 30,
+     "I2": "4",
+     "t2": 15,
+     "Q1": "60",
+     "Q2": "60",
+     "ans": "120",
+     "I1n": 2,
+     "I2n": 4,
+     "answer": 120
+    },
+    {
+     "I1": "0.5",
+     "t1": 60,
+     "I2": "1.5",
+     "t2": 20,
+     "Q1": "30",
+     "Q2": "30",
+     "ans": "60",
+     "I1n": 0.5,
+     "I2n": 1.5,
+     "answer": 60
+    },
+    {
+     "I1": "5",
+     "t1": 10,
+     "I2": "2",
+     "t2": 35,
+     "Q1": "50",
+     "Q2": "70",
+     "ans": "120",
+     "I1n": 5,
+     "I2n": 2,
+     "answer": 120
+    },
+    {
+     "I1": "1.2",
+     "t1": 50,
+     "I2": "0.4",
+     "t2": 80,
+     "Q1": "60",
+     "Q2": "32",
+     "ans": "92",
+     "I1n": 1.2,
+     "I2n": 0.4,
+     "answer": 92
+    },
+    {
+     "I1": "6",
+     "t1": 15,
+     "I2": "3",
+     "t2": 20,
+     "Q1": "90",
+     "Q2": "60",
+     "ans": "150",
+     "I1n": 6,
+     "I2n": 3,
+     "answer": 150
+    }
+   ],
+   "feedback": "Q = I × t\nFirst: Q = {I1} × {t1}\nFirst: Q = {Q1} C\nThen: Q = {I2} × {t2}\nThen: Q = {Q2} C\nTotal = {Q1} + {Q2}\nTotal = {ans} C",
+   "key_terms": [
+    "charge",
+    "current",
+    "time"
+   ],
+   "tests": {
+    "wrong_from": [
+     "(I1n+I2n)*(t1+t2)",
+     "I1n*t1",
+     "I2n*t2",
+     "(I1n+I2n)/2*(t1+t2)"
+    ]
+   },
+   "not_with": [
+    "S13-06",
+    "S13-09"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S13-61",
    "star": "S13",
    "spec": "P2.15",

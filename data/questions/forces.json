@@ -11065,6 +11065,247 @@
    "source": "original"
   },
   {
+   "id": "S3-37",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "mcq",
+   "level": 2,
+   "stem": "On a distance-time graph, two straight lines start at the origin. Line A reaches 100 m at 20 s. Line B reaches 60 m at 10 s. What is the difference between their speeds?",
+   "options": [
+    {
+     "t": "1 m/s",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "4 m/s",
+     "ok": false,
+     "why": "That divides 100 − 60 by 20 − 10. Work out each line's own gradient: 100 ÷ 20 = 5 m/s and 60 ÷ 10 = 6 m/s.",
+     "cause": "application"
+    },
+    {
+     "t": "40 m/s",
+     "ok": false,
+     "why": "That is the difference in distance, 100 − 60, not in speed. Work out each gradient first.",
+     "cause": "application"
+    },
+    {
+     "t": "11 m/s",
+     "ok": false,
+     "why": "That adds the two speeds. The difference is 6 − 5 = 1 m/s.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "Speed is the gradient of a distance-time graph.\nA: 100 ÷ 20 = 5 m/s\nB: 60 ÷ 10 = 6 m/s\nB is faster, by 1 m/s.",
+   "key_terms": [
+    "gradient",
+    "speed",
+    "distance-time graph"
+   ],
+   "not_with": [
+    "S3-21",
+    "S3-63"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-38",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Why can't a distance-time graph for a real object have a vertical section?",
+   "options": [
+    {
+     "t": "It would mean moving a distance in no time",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It would mean the object had stopped",
+     "ok": false,
+     "why": "Stopped is a flat (horizontal) line. A vertical line means distance changes with no time passing.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "It would mean the object went backwards",
+     "ok": false,
+     "why": "Going back towards the start makes the line slope down. A vertical line means distance changes with no time passing.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "It would show a speed that is too low",
+     "ok": false,
+     "why": "A steeper line means a faster speed. A vertical line would mean an impossibly fast one: distance with no time.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "The gradient is the speed. A vertical line has no change in time, so it would mean an infinite speed, which no real object can have.",
+   "key_terms": [
+    "gradient",
+    "speed",
+    "distance-time graph"
+   ],
+   "not_with": [
+    "S3-02",
+    "S3-23"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-39",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A train's distance-time graph is a straight line. It shows {d1} m at {t1} s and {d2} m at {t2} s. What is the train's speed?",
+   "unit": {
+    "show": "m/s"
+   },
+   "variants": [
+    {
+     "t1": 10,
+     "d1": 250,
+     "t2": 40,
+     "d2": 850,
+     "dd": 600,
+     "dt": 30,
+     "ans": "20",
+     "answer": 20
+    },
+    {
+     "t1": 5,
+     "d1": 60,
+     "t2": 25,
+     "d2": 220,
+     "dd": 160,
+     "dt": 20,
+     "ans": "8",
+     "answer": 8
+    },
+    {
+     "t1": 20,
+     "d1": 250,
+     "t2": 60,
+     "d2": 650,
+     "dd": 400,
+     "dt": 40,
+     "ans": "10",
+     "answer": 10
+    },
+    {
+     "t1": 4,
+     "d1": 30,
+     "t2": 12,
+     "d2": 70,
+     "dd": 40,
+     "dt": 8,
+     "ans": "5",
+     "answer": 5
+    },
+    {
+     "t1": 10,
+     "d1": 120,
+     "t2": 30,
+     "d2": 280,
+     "dd": 160,
+     "dt": 20,
+     "ans": "8",
+     "answer": 8
+    },
+    {
+     "t1": 15,
+     "d1": 150,
+     "t2": 45,
+     "d2": 390,
+     "dd": 240,
+     "dt": 30,
+     "ans": "8",
+     "answer": 8
+    }
+   ],
+   "feedback": "speed = gradient of the line\nspeed = ({d2} − {d1}) ÷ ({t2} − {t1})\nspeed = {dd} ÷ {dt}\nspeed = {ans} m/s",
+   "key_terms": [
+    "gradient",
+    "speed",
+    "distance-time graph"
+   ],
+   "tests": {
+    "wrong_from": [
+     "d2/t2",
+     "d1/t1",
+     "(d2+d1)/(t2+t1)",
+     "(t2-t1)/(d2-d1)"
+    ]
+   },
+   "not_with": [
+    "S3-03",
+    "S3-19",
+    "S3-36"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-40",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Cars P and Q have straight lines on a distance-time graph. P's line is twice as steep as Q's. Q travels 300 m in 1 minute. How far does P travel in 20 s?",
+   "options": [
+    {
+     "t": "200 m",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "100 m",
+     "ok": false,
+     "why": "That is how far Q goes in 20 s. P is twice as fast, so it goes twice as far: 200 m.",
+     "cause": "application"
+    },
+    {
+     "t": "600 m",
+     "ok": false,
+     "why": "That is how far P goes in a whole minute. 20 s is a third of that: 200 m.",
+     "cause": "application"
+    },
+    {
+     "t": "50 m",
+     "ok": false,
+     "why": "That halves Q's distance instead of doubling it. A steeper line means a faster car.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Twice as steep means twice the speed.\nQ: 300 ÷ 60 = 5 m/s\nP: 2 × 5 = 10 m/s\nIn 20 s, P goes 10 × 20 = 200 m.",
+   "key_terms": [
+    "gradient",
+    "speed",
+    "distance-time graph"
+   ],
+   "not_with": [
+    "S3-10",
+    "S3-37"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S3-61",
    "star": "S3",
    "spec": "P1.3",

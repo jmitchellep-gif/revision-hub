@@ -281,3 +281,36 @@ mcq("S5-34", "P1.9", 3, "Car A speeds up steadily from rest to 20 m/s in 10 s. C
      o("Car A, as it accelerates", why="Accelerating doesn't by itself mean going further. Compare the areas: 100 m each.", cause="application")],
     "Distance is the area under the velocity-time graph. Car A: a triangle, ½ × 10 × 20 = 100 m. Car B: a rectangle, 10 × 10 = 100 m. They go the same distance.",
     ["area", "distance", "velocity-time graph"], not_with=["S5-20"])
+
+# ---------------- S3 Distance-time graphs (level 3, 24 Dec) ----------------
+mcq("S3-37", "P1.3", 2, "On a distance-time graph, two straight lines start at the origin. Line A reaches 100 m at 20 s. Line B reaches 60 m at 10 s. What is the difference between their speeds?",
+    [o("1 m/s", True),
+     o("4 m/s", why="That divides 100 − 60 by 20 − 10. Work out each line's own gradient: 100 ÷ 20 = 5 m/s and 60 ÷ 10 = 6 m/s.", cause="application"),
+     o("40 m/s", why="That is the difference in distance, 100 − 60, not in speed. Work out each gradient first.", cause="application"),
+     o("11 m/s", why="That adds the two speeds. The difference is 6 − 5 = 1 m/s.", cause="application")],
+    "Speed is the gradient of a distance-time graph.\nA: 100 ÷ 20 = 5 m/s\nB: 60 ÷ 10 = 6 m/s\nB is faster, by 1 m/s.",
+    ["gradient", "speed", "distance-time graph"], not_with=["S3-21", "S3-63"])
+
+mcq("S3-38", "P1.3", 3, "Why can't a distance-time graph for a real object have a vertical section?",
+    [o("It would mean moving a distance in no time", True),
+     o("It would mean the object had stopped", why="Stopped is a flat (horizontal) line. A vertical line means distance changes with no time passing.", cause="knowledge"),
+     o("It would mean the object went backwards", why="Going back towards the start makes the line slope down. A vertical line means distance changes with no time passing.", cause="knowledge"),
+     o("It would show a speed that is too low", why="A steeper line means a faster speed. A vertical line would mean an impossibly fast one: distance with no time.", cause="application")],
+    "The gradient is the speed. A vertical line has no change in time, so it would mean an infinite speed, which no real object can have.",
+    ["gradient", "speed", "distance-time graph"], not_with=["S3-02", "S3-23"])
+
+v = []
+for t1, d1, t2, d2 in [(10, 250, 40, 850), (5, 60, 25, 220), (20, 250, 60, 650), (4, 30, 12, 70), (10, 120, 30, 280), (15, 150, 45, 390)]:
+    sp = (d2 - d1) / (t2 - t1)
+    v.append({"t1": t1, "d1": d1, "t2": t2, "d2": d2, "dd": d2 - d1, "dt": t2 - t1, "ans": "%g" % sp, "answer": sp})
+numeric("S3-39", "P1.3", 2, "A train's distance-time graph is a straight line. It shows {d1} m at {t1} s and {d2} m at {t2} s. What is the train's speed?", "m/s", v,
+        "speed = gradient of the line\nspeed = ({d2} − {d1}) ÷ ({t2} − {t1})\nspeed = {dd} ÷ {dt}\nspeed = {ans} m/s",
+        ["gradient", "speed", "distance-time graph"], wrong_from=["d2/t2", "d1/t1", "(d2+d1)/(t2+t1)", "(t2-t1)/(d2-d1)"], not_with=["S3-03", "S3-19", "S3-36"])
+
+mcq("S3-40", "P1.3", 3, "Cars P and Q have straight lines on a distance-time graph. P's line is twice as steep as Q's. Q travels 300 m in 1 minute. How far does P travel in 20 s?",
+    [o("200 m", True),
+     o("100 m", why="That is how far Q goes in 20 s. P is twice as fast, so it goes twice as far: 200 m.", cause="application"),
+     o("600 m", why="That is how far P goes in a whole minute. 20 s is a third of that: 200 m.", cause="application"),
+     o("50 m", why="That halves Q's distance instead of doubling it. A steeper line means a faster car.", cause="knowledge")],
+    "Twice as steep means twice the speed.\nQ: 300 ÷ 60 = 5 m/s\nP: 2 × 5 = 10 m/s\nIn 20 s, P goes 10 × 20 = 200 m.",
+    ["gradient", "speed", "distance-time graph"], not_with=["S3-10", "S3-37"])
