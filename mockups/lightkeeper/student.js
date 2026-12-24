@@ -181,7 +181,7 @@ const page=location.pathname.split("/").pop()||"index.html";
 if(S&&TOP){
  /* Home: a brand-new student sees the opening first (once); a launched student is on board the ship */
  if(page==="home-7.html"){
-  if(ID==="new"&&!MOD.opened&&!moment){location.replace("moment.html?m=opening");return}
+  if(ID==="new"&&!MOD.opened&&!moment&&!/^#(profile|tool-)/.test(location.hash)){location.replace("moment.html?m=opening");return}
   if(API.launched&&!/[?&](launched|scene)=/.test(Q)){const q=(Q?Q+"&":"?")+"launched=1"+(API.drive?"&drive="+API.drive:"");history.replaceState(null,"",location.pathname+q+location.hash)}}
  /* a moment runs once: take it out of the address so a reload doesn't repeat it */
  if(moment)history.replaceState(null,"",location.pathname+location.search.replace(/([?&])moment=\w+&?/,"$1").replace(/[?&]$/,"")+location.hash);
