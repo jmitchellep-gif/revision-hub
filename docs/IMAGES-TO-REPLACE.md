@@ -314,6 +314,10 @@ Waves Lab (24 Dec) needs these, in the same style. The page draws every wave, ar
 | Sun, Moon and Earth | The EM spectrum | Stand-in drawn in code (`emRace`) | Three round pictures for the ends of the race | For ChatGPT, after 29 Dec |
 | Eight jobs: radio mast, hill and house; satellite and dishes; oven and food; night camera and person; optical fibre; fluorescent lamp; arm with a broken bone and its X-ray picture; syringes in a sealed packet | Uses and dangers of EM waves | Stand-ins drawn in code (`euScene`) | One simple scene each, side view, source on the left; the page draws the waves and what changes | For ChatGPT, after 29 Dec |
 | Skin and body tissue, with four shields | Uses and dangers of EM waves | Stand-in drawn in code (`euBody`) | A cut through skin and tissue; clothes, metal mesh and thick lead as separate pieces; the page draws the waves and the damage | For ChatGPT, after 29 Dec |
+| Loudspeaker, and the heads of a person, a dog and an elephant | Sound and hearing | Stand-ins drawn in code (`haHead`) | Side view, all facing the loudspeaker on the left, ears easy to see; the page draws the sound | For ChatGPT, after 29 Dec |
+| Person hitting two blocks, and person with a stopwatch | Sound and hearing | Stand-ins drawn in code (`haMan`, `haField`) | Side view, facing each other, in a field; the blocks apart and together as two pictures | For ChatGPT, after 29 Dec |
+| Two microphones on stands and an electronic timer | Sound and hearing | Stand-ins drawn in code (`haMics`) | Side view, separate pieces; the page moves microphone 2 and writes the reading | For ChatGPT, after 29 Dec |
+| Oscilloscope case, tuning fork, microphone | Oscilloscope traces | Stand-ins drawn in code (`ocScreen`, `ocBench`) | The case is a frame round an empty screen of 10 by 8 squares; the page draws the squares and the trace | For ChatGPT, after 29 Dec |
 
 ## Reward paths: rocketry and space images (strand 5, 22 Dec 2026)
 

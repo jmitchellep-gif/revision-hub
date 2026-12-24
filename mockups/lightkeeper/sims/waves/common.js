@@ -9,6 +9,8 @@ function ltMeter(x, y, w, h, name, text, bar){ rr(x, y, w, h, 9); stShape(LT.cre
 const WC = {wave:C.orange, len:C.sky, amp:C.yellow, per:C.purple, water:'#2f6f93', deep:'#1d4d6b', crest:'#c9ecfa'};
 const WV = {xm:1.5, wide:3, v:1.2};
 const wvLine = (pts, c, w, dash) => { ctx.save(); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; if(dash) ctx.setLineDash(dash); ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.restore(); };
+/* a number written as in the exam: 5000, but 20 000 */
+const wvN = v => v >= 1e4 ? String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, '\u00a0') : String(v);
 const wvLam = o => (o.v || WV.v)/o.f;
 /* the displacement in cm of the particle that rests at x metres */
 const wvY = (o, x) => o.A*Math.sin(2*Math.PI*(o.f*o.t - (x - WV.xm)/wvLam(o)));
@@ -67,4 +69,4 @@ const wvFig = (title, o) => () => { const r = boardBg(title); wvScene({x:r.x + 6
 /* a section that runs by itself as soon as a step, question or mode opens. Pause stops it, so that students can measure */
 function wvSec(o){ const s = eSec(Object.assign({grp:'Waves', noPlay:false, run:true, step(dt){ this.t += dt; }}, o)), cf = s.cfg; s.cfg = function(x, quiet){ cf.call(this, x, quiet); if(!quiet && this.run && !(x && x.still)){ app.playing = true; renderPlay(); } }; return s; }
 /* ten sections: without icons their names all fit beside the picture on a 700 px tall screen */
-{ const st = document.createElement('style'); st.textContent = '@media (min-width:761px){#rail{gap:5px;padding:7px}#rail .tile{padding:5px 4px;line-height:1.14}#rail .tile svg{display:none}#rail .tile[aria-pressed]::before{display:none}}'; document.head.appendChild(st); }
+{ const st = document.createElement('style'); st.textContent = '@media (min-width:761px){#rail{gap:5px;padding:7px}#rail .tile{padding:5px 4px;line-height:1.14}#rail .tile svg{display:none}#rail .tile[aria-pressed]::before{display:none}}@media (min-width:761px) and (max-height:770px){#rail{gap:3px !important;padding:5px !important}#rail .tile{padding:1px 2px 2px !important;min-height:0 !important}#rail .tile span{line-height:1.02}}'; document.head.appendChild(st); }
