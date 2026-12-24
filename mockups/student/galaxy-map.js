@@ -95,9 +95,7 @@ window.GalaxyMap = (function () {
     });
     /* the core's 15 stars, in a small spiral */
     var RC = Math.max(4, R * .85), DC = 2 * RC + 7, cs = coreSpots(data.skills || [], DC, s), ext = 0; cs.forEach(function (c) { ext = Math.max(ext, Math.hypot(c.px - CORE[0], c.py - CORE[1]) * s); });
-    /* the core sits in a slightly darker pool of its own, inside the arms' first stars, so its small spiral reads clearly even where the painting is brightest */
-    var cc0 = P(CORE[0], CORE[1]), pr = ext + 3 * DC, pool = ctx.createRadialGradient(cc0[0], cc0[1], 0, cc0[0], cc0[1], pr);
-    pool.addColorStop(0, 'rgba(3,5,13,.8)'); pool.addColorStop(.8, 'rgba(3,5,13,.66)'); pool.addColorStop(1, 'rgba(3,5,13,0)'); ctx.fillStyle = pool; ctx.beginPath(); ctx.arc(cc0[0], cc0[1], pr, 0, 7); ctx.fill();
+    /* nothing is drawn behind the core's stars (John, 25 Dec): the spiral sits straight on the galaxy, groups told apart by small gaps */
     /* a soft band of light along the core's spiral, like a small galaxy of its own; each group is its own stretch of the band */
     (data.skills || []).forEach(function (g) { var m = cs.filter(function (c) { return c.g === g; }); if (!m.length) return;
       if (CORE_MODE === 'four') { ctx.fillStyle = 'rgba(232,236,255,.16)'; var q0 = P(m[0].cx, m[0].cy); ctx.beginPath(); ctx.arc(q0[0], q0[1], m[0].rr + RC + 5, 0, 7); ctx.fill(); return; }
