@@ -29,7 +29,8 @@
   }
   /** superscript digits drawn as <sup>, so every digit of a power has the same size (some fonts lack ⁻ and ⁴ to ⁹) */
   const SUPS = '⁻⁰¹²³⁴⁵⁶⁷⁸⁹', PLAIN = '−0123456789';
-  function supHTML(h) { return h.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, p => '<sup>' + [...p].map(c => PLAIN[SUPS.indexOf(c)]).join('') + '</sup>'); }   // every raised figure drawn one way: 10³, 20², m/s², sin⁻¹
+  function supHTML(h) { return h.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, p => '<sup>' + [...p].map(c => PLAIN[SUPS.indexOf(c)]).join('') + '</sup>')
+    .replace(/\b([xy])-(axis|axes)\b/g, '<span class="eqn">$1-$2</span>'); }   // "y-axis" never breaks at its hyphen   // every raised figure drawn one way: 10³, 20², m/s², sin⁻¹
   C.supHTML = supHTML;
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
   /* ---- S1.1 symbols and units from the equation sheet ---- */

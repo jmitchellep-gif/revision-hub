@@ -22,7 +22,10 @@ const STARS = { K7: ['S2.1', 'S2.2', 'S2.3', 'S2.4'], K8: ['S2.5', 'S2.6', 'S2.7
           if (await p.$('#main [data-place]')) { const bb = await p.locator('#main [data-place]').boundingBox(); await p.mouse.click(bb.x + bb.width * 0.37, bb.y + bb.height * 0.52); }
           else if (await p.$('#main input.tx:not([disabled])')) await p.fill('#main input.tx', '7');
           else { const opts = await p.$$('#main [data-pick]'); await opts[opts.length > 1 ? 1 : 0].click(); }
-          const c = await p.$('#main [data-act=check]'); if (c) await c.click(); await p.waitForTimeout(80);
+          const c = await p.$('#main [data-act=check]'); const y0 = c ? (await c.boundingBox()).y : null;
+          if (c) await c.click(); await p.waitForTimeout(80);
+          if (c && W > 760) { const n1 = await p.$('#main [data-act=nextq]'); const y1 = n1 ? (await n1.boundingBox()).y : y0;
+            if (Math.abs(y1 - y0) > 2) bad.push(`${W} ${chunk[j].join('-')}: the button moves ${Math.round(y1 - y0)} px when feedback opens`); }   // P16
           const m = await p.evaluate(() => { const n = document.querySelector('#main [data-act=nextq]'), bx = document.querySelector('#main .box'), q = document.querySelector('#main .q');
             const clip = [...document.querySelectorAll('#main .wl, #main .copt, #main .dtab')].some(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > bx.getBoundingClientRect().right + 1);
             return { next: n ? n.getBoundingClientRect().bottom : 0, box: bx.getBoundingClientRect().bottom, clip, stem: q ? q.textContent.slice(0, 50) : '' }; });

@@ -56,21 +56,19 @@
     T: {
       mean(r) {
         const D = repeats(r, 0);
-        return withFig(typed('S2.1-mean', 'Find the mean, ' + D.to + '.', D.u, +D.mean, D.work, { exact: D.mean }), D.fig, null, null, 'm' + D.key);
+        return withFig(typed('S2.1-mean', 'Find the mean, ' + D.to + '.', D.u, +D.mean, D.work, { exact: D.mean, group: 'rep' }), D.fig, null, null, 'm' + D.key);
       },
       anomaly(r) {
         const D = repeats(r, 1);
-        return withFig(typed('S2.1-anom', 'Find the mean without the anomaly, ' + D.to + '.', D.u, +D.mean, D.work, { exact: D.mean }), D.fig, D.figT,
-          'Trial ' + (D.at[0] + 1) + ' is far from the others, so it is left out.', 'a' + D.key);
+        return withFig(typed('S2.1-anom', 'Find the mean without the anomaly, ' + D.to + '.', D.u, +D.mean, D.work, { exact: D.mean, group: 'rep' }), D.fig, D.figT, '', 'a' + D.key);
       },
       two(r) {
         const D = repeats(r, 2);
-        return withFig(typed('S2.1-two', 'Find the mean without the anomalies, ' + D.to + '.', D.u, +D.mean, D.work, { exact: D.mean }), D.fig, D.figT,
-          'Trials ' + (D.at[0] + 1) + ' and ' + (D.at[1] + 1) + ' are far from the others, so both are left out.', 't' + D.key);
+        return withFig(typed('S2.1-two', 'Find the mean without the anomalies, ' + D.to + '.', D.u, +D.mean, D.work, { exact: D.mean, group: 'rep' }), D.fig, D.figT, '', 't' + D.key);   // the struck rows show what was left out
       },
       which(r) {
         const D = repeats(r, 1), at = D.at[0], opts = D.vals.map((x, i) => ['Trial ' + (i + 1), i === at ? '' : 'Trial ' + (i + 1) + ' is close to the other readings']);
-        return withFig(Object.assign(ordered('S2.1-which', 'Which reading is the anomaly?', opts, at, 'Trial ' + (at + 1) + ' is far from the other readings.', true), { two: true }), D.fig, D.figT, null, 'w' + D.key);
+        return withFig(Object.assign(ordered('S2.1-which', 'Which reading is the anomaly?', opts, at, 'Trial ' + (at + 1) + ' is far from the other readings.', true), { two: true, group: 'rep' }), D.fig, D.figT, null, 'w' + D.key);
       }
     }
   };
@@ -234,7 +232,7 @@
   }
   /* points on a straight line with one anomaly, four of them lettered */
   function anomSet(r) {
-    const m = pick(r, [1.2, 1.4, 1.6]), c = pick(r, [0.5, 1]), xs = [0.5, 1.5, 2.5, 3.5, 4.5], bad = rint(r, 1, 3), off = r() < 0.5 ? 2 : -2;
+    const m = pick(r, [1.2, 1.4, 1.6]), c = 0, xs = [0.5, 1.5, 2.5, 3.5, 4.5], bad = rint(r, 1, 3), off = r() < 0.5 && m * xs[bad] - 2 >= 0.6 ? -2 : 2;   // a spring: no force, no extension
     const pts = xs.map((x, i) => [x, +(m * x + c + (i === bad ? off : 0)).toFixed(1)]);
     return { m, c, pts, bad };
   }
@@ -373,8 +371,8 @@
       },
       levels(r) {
         const cool = r() < 0.5, ax = cool ? { x: { big: 100, n: 5, nBig: 5, label: 'Time (s)' }, y: { big: 20, n: 5, nBig: 5, label: 'Temperature (°C)' } }
-          : { x: { big: 2, n: 5, nBig: 5, label: 'Time (s)' }, y: { big: 10, n: 5, nBig: 5, label: 'Velocity (m/s)' } };
-        const f = cool ? t => 20 + 60 * Math.exp(-t / 150) : t => 45 * (1 - Math.exp(-t / 2.5)), to = cool ? 500 : 10;
+          : { x: { big: 2, n: 5, nBig: 5, label: 'Time (s)' }, y: { big: 10, n: 5, nBig: 4, label: 'Velocity (m/s)' } };
+        const f = cool ? t => 20 + 60 * Math.exp(-t / 150) : t => 30 * (1 - Math.exp(-t / 3)), to = cool ? 500 : 10;
         const pts = Array.from({ length: 41 }, (_, i) => [to * i / 40, f(to * i / 40)]);
         const opts = cool ? [['It decreases more and more slowly', ''], ['It decreases steadily', 'The curve gets less steep, so each fall is smaller'], ['It decreases faster and faster', 'The curve gets less steep, not steeper']]
           : [['It rises less and less, then levels off', ''], ['It increases steadily', 'The curve gets less steep, so each rise is smaller'], ['It is directly proportional to the time', 'Proportional needs a straight line']];
@@ -537,7 +535,7 @@
   const S = (id, name, points, o) => C.star(id, name, points, o, 'Data and graphs');
   Object.assign(C.STARS, {
     K7: S('K7', 'Reading data', ['S2.1', 'S2.2', 'S2.3', 'S2.4'], { choice: 0.5, idCap: 1 }),
-    K8: S('K8', 'Drawing graphs', ['S2.5', 'S2.6', 'S2.7', 'S2.8'], { choice: 0.6, idCap: 1, hardFirst: true }),
+    K8: S('K8', 'Drawing graphs', ['S2.5', 'S2.6', 'S2.7', 'S2.8'], { choice: 0.5, idCap: 1, hardFirst: true }),
     K9: S('K9', 'Describing and explaining graphs', ['S2.9', 'S2.10', 'S2.11'], { choice: 0.5, idCap: 1, groupCap: 1 }),
     K10: S('K10', 'Gradient and area', ['S2.12', 'S2.13', 'S2.14'], { choice: 0.4, idCap: 1 })
   });
