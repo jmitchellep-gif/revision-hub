@@ -1,0 +1,43 @@
+/* The light working look on the topic, exam, paper and test pages (John, 24 Dec: question pages are "all very dark";
+   correction P23: working pages are light). Loaded after topic.css: it points the dark page tokens at the approved
+   student look's light ones (tokens.css --lt-, --ans-), so only the look changes. */
+:root{ color-scheme:light;
+ --bg:var(--lt-page); --ink:var(--lt-ink); --mut:var(--lt-soft); --dim:var(--lt-soft);
+ --panel:var(--lt-card); --panel2:var(--lt-mist); --panel-solid:var(--lt-card); --shade:var(--stu-veil);
+ --edge:var(--lt-line); --edge2:var(--lt-edge);
+ --change:var(--lt-mist); --change-edge:var(--lt-edge); --sel:var(--lt-select); --sel-edge:var(--lt-main);
+ --calc-num:var(--lt-mist); --calc-num-edge:var(--lt-edge);
+ --info:var(--lt-link); --focus:var(--lt-main);
+ --right:var(--ans-right); --right-ink:var(--lt-white); --notyet:var(--ans-wrong);
+ --ed-bg:var(--lt-mist); --ed-edge:var(--lt-line); --ed-hover-bg:var(--lt-select);
+}
+body{background:var(--lt-page);color:var(--lt-ink)}
+.box,.ritem,.timer,.rintro{box-shadow:var(--lt-shadow)}
+.top{box-shadow:var(--lt-shadow)}
+:root{--field:var(--lt-white)}
+.modal{background:var(--stu-veil)}
+.mbox{box-shadow:var(--lt-shadow-menu)}
+.kicard,.worked,.ans.locked,.ex li a:hover{background:var(--lt-mist)}
+.map tr.review td{background:var(--lt-mist)}
+/* confidence keeps John's red, amber and green: the student site's rating fills, and darker shades where it is text */
+:root{--conf-r:var(--stu-rate-low); --conf-a:var(--stu-rate-mid); --conf-g:var(--stu-rate-high)}
+.conf .scale .r,.lvt.b-r{color:var(--conf-r-ink)} .conf .scale .a,.lvt.b-a{color:var(--conf-a-ink)} .conf .scale .g,.lvt.b-g{color:var(--conf-g-ink)}
+/* the student site's top bar (mockups/student/dashboard.css .dash .bar; img/dash-sky.webp is a copy of student/img/dash-sky.webp, so these pages also work served from lightkeeper/), so moving here feels like the same website */
+.top{background:var(--dash-bar),url(img/dash-sky.webp) center 50%/cover var(--dash-night);border-color:var(--dash-bar-line);color:var(--dash-bar-ink)}
+.top .crumb,.top .who{color:var(--dash-bar-ink)}.top .who span{border-color:var(--dash-bar-line)}
+/* the main button and marked answers as on the student site: gold, and the shared right and wrong colours (--ans-) */
+:root{--main:var(--stu-gold); --main-ink:var(--stu-gold-ink)}
+.btn.main:hover{background:var(--stu-gold-hover)}
+.opt.right{border-color:var(--ans-right);background:var(--ans-right-fill);box-shadow:inset 0 0 0 1px var(--ans-right)} .opt.right svg{color:var(--ans-right)}
+.opt.wrong{border-color:var(--ans-wrong);background:var(--ans-wrong-fill)} .opt.wrong svg{color:var(--ans-wrong)}
+.fb.ok svg{color:var(--ans-right)} .fb.no svg{color:var(--ans-wrong)}
+.opt{background:var(--lt-card)} .opt:not(:disabled):hover{background:var(--lt-mist)}
+.opt.on{background:var(--lt-select);border-color:var(--lt-main);box-shadow:inset 0 0 0 2px var(--lt-main)}
+.opt.on.right,.opt.right{border-color:var(--ans-right);background:var(--ans-right-fill);box-shadow:inset 0 0 0 1px var(--ans-right)}
+.opt.on.wrong,.opt.wrong{border-color:var(--ans-wrong);background:var(--ans-wrong-fill);box-shadow:inset 0 0 0 1px var(--ans-wrong)}
+/* the tools drawer: a selected tab is solid navy, as on the student site; no shadow left on the page once closed */
+.ltseg button[aria-selected=true],.ltseg button[aria-pressed=true]{background:var(--lt-main);color:var(--lt-white)}
+#ltDrawer.drawer{box-shadow:none}#ltDrawer.drawer.open{box-shadow:var(--lt-shadow-menu)}
+/* stars and verdicts that were pale for a dark page */
+.st.lit,.prog svg{color:var(--lt-star-ink)} .st.fading{color:var(--lt-fade-ink)}
+:root{--ok:var(--ans-right); --no:var(--ans-wrong)}

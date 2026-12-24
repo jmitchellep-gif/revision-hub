@@ -152,6 +152,8 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --stu-warm:#FFF8ED; --stu-gold:#F5B301; --stu-gold-hover:#FFC632; --stu-gold-press:#DFA200; --stu-gold-ink:#151107;
  --ans-right:#16A34A; --ans-right-fill:#E6F6EC; --ans-right-text:#0B7A3B; --ans-wrong:#D7261E; --ans-wrong-fill:#FDE7E5;     /* right and wrong answers on every page (John, 24 Dec: bright green, brighter red, always with a tick or a cross); -text for words */
  --stu-right:var(--ans-right); --stu-right-fill:var(--ans-right-fill); --stu-wrong:var(--ans-wrong); --stu-wrong-fill:var(--ans-wrong-fill);
+ --conf-r-ink:#B42318; --conf-a-ink:#8A5A00; --conf-g-ink:#0B7A3B;   /* confidence numbers and words as text on white (topic-light.css) */
+ --lt-star-ink:#9A6B00; --lt-fade-ink:#B3541E;   /* a lit star and a fading star as icons on white (topic-light.css); fading always has its warning icon */
  --stu-rate-low:#F49B96; --stu-rate-mid:#FFD47A; --stu-rate-high:#83D5B1;      /* the 1 to 5 rating buttons only: John's red, amber, green */
  --stu-push:#D9730B;                                                            /* arrows for velocity and momentum in figures */
  /* planner subjects: a dark edge and a light fill, always with the subject's name */

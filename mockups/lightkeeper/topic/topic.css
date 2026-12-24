@@ -636,3 +636,4 @@ body.rv-paused .toolrail .pcase,body.rv-paused .toolrail .pc-open,body.rv-paused
 .drawbox .mnote{margin-top:8px}
 /* worked working too wide for a phone: each label on its own line, then "= value" under it, the = signs still aligned */
 .work.stack{grid-template-columns:max-content minmax(0,1fr)}.work.stack .wlhs{grid-column:1/-1;text-align:left}.work.stack .wlhs:empty{display:none}
+@media (max-width:600px){.timer{flex-wrap:wrap}.timer .clock{flex:none}.timer [data-submit]{margin-left:auto}}   /* "Submit with 35 not answered" moves to its own line on a phone, the clock stays whole */

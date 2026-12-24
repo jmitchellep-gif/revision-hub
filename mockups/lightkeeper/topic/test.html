@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../tools.css">
 <link rel="stylesheet" href="topic.css">
+<link rel="stylesheet" href="topic-light.css">
 </head>
 <body>
 <header class="top">
@@ -41,6 +42,7 @@ ts.forEach(function(t){ document.write('<script src="' + TOPICS[t][0] + '-exam.j
 </script>
 <script>window.COSMOS_EXAM = ALL; document.title = "Cosmos · " + COSMOS_PAGE.name; document.getElementById("pname").textContent = COSMOS_PAGE.name;
 if (location.hash !== "#paper") history.replaceState(null, "", location.pathname + location.search + "#paper");</script>
+<script>try { if (/[?&]who=/.test(location.search) || sessionStorage.getItem("lk-who")) window.LK_DEMO_NOBAR = true; } catch (e) {}   // signed in on the student site: its own name shows, not a demo student</script>
 <script src="../data.js"></script><script src="../stars.js"></script><script src="../student.js"></script>
 <script src="../questions/mark.js"></script>
 <script src="../star-rules.js"></script><script src="topic-page.js"></script><script src="../eqglue.js"></script>
