@@ -47,6 +47,7 @@ var I = {
   book: '<path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="1.8"/>',
   check: '<rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  print: '<path d="M7 9V3h10v6M7 17H4.5a1.5 1.5 0 0 1-1.5-1.5V11a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4.5a1.5 1.5 0 0 1-1.5 1.5H17M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   paper: '<path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 7h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   spot: '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 10.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   tick: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -106,6 +107,12 @@ function stateIcon(id){ var d = DEMO[id]; return d.state === "lit" ? ((d.stage |
 function stateTag(id){ return '<span class="st ' + DEMO[id].state + '">' + ic(stateIcon(id)) + stateWord(id) + '</span>'; }
 
 function renderNav(cur){
+  if (PAGE.whole){   // a whole past paper (paper.html): the paper, and Pearson's printed copy for the parts answered on paper
+    var pdf = (window.COSMOS_PAST_PAPERS || []).filter(function(x){ return "IG-PH-" + x.id === PAGE.whole; })[0], ico = function(n){ return ic(n, "").replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"'); };
+    document.getElementById("nav").innerHTML = '<h2>' + esc(PAGE.name) + '</h2><a class="item rv on" href="#paper">' + ico("paper") + '<span class="nm">The paper</span></a>' +
+      (pdf && pdf.que ? '<a class="item rv" href="' + pdf.que + '" target="_blank" rel="noopener">' + ico("print") + '<span class="nm">Printed paper (Pearson)</span></a>' : '');
+    return;
+  }
   var h = '<a class="item' + (cur === "map" ? " on" : "") + '" href="#map">' + ic("map", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic map</span></a>';
   var sub = "";
   S.forEach(function(s){

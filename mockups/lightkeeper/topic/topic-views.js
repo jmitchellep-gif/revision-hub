@@ -107,12 +107,21 @@ function contextHTML(p){
 function cap(t){ t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1); }
 function today(){ var d = new Date(); return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; }
 function results(){ try { return JSON.parse(LK_JOIN(localStorage.getItem(RKEY))) || []; } catch (e) { return []; } }
-function saveResult(r){ var a = results(); r.t = r.t || Date.now(); r.id = r.id || r.t + "-" + Math.random().toString(36).slice(2, 7); a.push(r); try { localStorage.setItem(RKEY, JSON.stringify(a)); } catch (e) {} }
+function saveResult(r){ if (WHOLE_KEY(r)) return saveTo(WHOLE_KEY(r), r); var a = results(); r.t = r.t || Date.now(); r.id = r.id || r.t + "-" + Math.random().toString(36).slice(2, 7); a.push(r); try { localStorage.setItem(RKEY, JSON.stringify(a)); } catch (e) {} }
 window.COSMOS_RESULTS = results;
+// on a whole paper (topic/paper.html) each star's rows go to its own topic's results; a part with no star is not saved
+function WHOLE_KEY(r){ if (!(window.COSMOS_PAGE || {}).whole) return null;
+  var st = (window.LK_STARS_ALL || []).filter(function(x){ return x.id === r.star; })[0], slug = st && (window.LK_TOPIC_PAGES || {})[st.t];
+  return slug ? (slug === "radioactivity" ? "lk-rad-results" : "lk-" + slug + "-results") : "none"; }
+function saveTo(key, r){ if (key === "none") return; var a; try { a = JSON.parse(LK_JOIN(localStorage.getItem(key))) || []; } catch (e) { a = []; }
+  r.t = r.t || Date.now(); r.id = r.id || r.t + "-" + Math.random().toString(36).slice(2, 7); a.push(r); try { localStorage.setItem(key, JSON.stringify(a)); } catch (e) {} }
 function getGuided(){ try { return localStorage.getItem("lk-guided") !== "off"; } catch (e) { return true; } }
 function setGuided(v){ try { localStorage.setItem("lk-guided", v ? "on" : "off"); } catch (e) {} }
 function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-function back(id, word){ return '<a class="backlink" href="#' + id + '">' + ic("left") + esc(word) + '</a>'; }
+function back(id, word){ if ((window.COSMOS_PAGE || {}).whole && id === "map") return '<a class="backlink" href="' + homeHref() + '">' + ic("left") + 'Back</a>';
+  return '<a class="backlink" href="#' + id + '">' + ic("left") + esc(word) + '</a>'; }
+// where a whole paper's page goes back to: the page the student came from (the shell remembers it), else the student site's papers
+function homeHref(){ var h = document.getElementById("homeLink"); return h && !/home-plain\.html$/.test(h.getAttribute("href")) ? h.href : "../../student/dashboard.html#exams/papers"; }
 function head(s, word){
   return '<div class="headrow"><div class="grow">' + back(s.id, s.name) + '<h1 class="title">' + esc(word) + '</h1><div class="pts">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</div></div></div>';
 }
@@ -774,6 +783,9 @@ function bItemHTML(b, k, lock){
     h += '<div class="opts">' + p.opts.map(function(o){ var on = b.pick === o[0], cls = on ? " on" : "", mk = "";
       if (lock){ if (o[0] === p.key){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }
       return '<button class="opt' + cls + '" data-bopt="' + o[0] + '"' + (lock ? " disabled" : "") + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mk + '</button>'; }).join("") + '</div>';
+  } else if (onPaper(p)){
+    h += '<div class="ans locked onpp"><span class="none">' + (lock ? 'Answered on paper' : 'Answer on paper') + '</span></div>' +
+      (lock ? '<div class="marking">' + markingHTML(p, b).replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-guided/g, "data-guided-r") + '</div>' : '');
   } else if (!lock){
     h += '<textarea class="ans" data-bans rows="' + Math.min(8, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '">' + esc(b.ans) + '</textarea>' + finalHTML(p, b, false).replace("data-fin", "data-bfin").replace('id="fin"', 'id="fin' + k + '"').replace('for="fin"', 'for="fin' + k + '"');
   } else {
@@ -837,7 +849,7 @@ function submitReview(){
 function reviewScore(){
   var by = {}; S.forEach(function(s){ by[s.id] = {got: 0, of: 0, open: 0}; });
   RV.A.forEach(function(a){ by[a.star].of += 1; if (a.res.ok) by[a.star].got += 1; });
-  RV.B.forEach(function(b){ var p = b.part, r = by[p.star]; r.of += p.marks;
+  RV.B.forEach(function(b){ var p = b.part, r = by[p.star] || (by[p.star] = {got: 0, of: 0, open: 0}); r.of += p.marks;   // a whole paper's parts come from every topic
     if (p.opts.length){ if (b.pick === p.key) r.got += p.marks; }
     else if (b.done) r.got += marksFor(p, b.ticks);
     else r.open += 1; });
@@ -846,7 +858,7 @@ function reviewScore(){
 function renderReviewResults(){
   examMode(false);
   var by = reviewScore(), got = 0, of = 0, open = 0;
-  S.forEach(function(s){ got += by[s.id].got; of += by[s.id].of; open += by[s.id].open; });
+  Object.keys(by).forEach(function(k){ got += by[k].got; of += by[k].of; open += by[k].open; });
   var rows = S.map(function(s){ var r = by[s.id], pc = r.of ? Math.round(100 * r.got / r.of) : 0;
     return '<tr><td><a href="#' + s.id + '">' + esc(s.name) + '</a></td><td><b>' + r.got + '</b> of ' + r.of + '</td><td><span class="bar"><i style="width:' + pc + '%"></i></span>' + pc + '%' + (r.open ? ' <span class="small">(' + r.open + ' to mark)</span>' : '') + '</td></tr>'; }).join("");
   if (RV.kind === "paper"){ renderPaperResults(got, of, open); return; }
@@ -903,12 +915,14 @@ function reviewClick(e){
 }
 /* ---------- papers (John, 23 Dec): whole exam questions, 30+ marks, timed, with an estimated grade ---------- */
 var SLUG = (window.COSMOS_PAGE || {}).slug || "";
-function paperDef(){ return (window.COSMOS_PAPERS || []).filter(function(d){ return d.slug === SLUG; })[0]; }
+var WHOLE = PG.whole && window.COSMOS_WHOLE;   // topic/paper.html: one whole released paper (papers/<id>.js)
+function paperDef(){ if (WHOLE) return {id: WHOLE.id, name: WHOLE.name, qs: WHOLE.qs, skip: [], marks: WHOLE.marks, whole: true};
+  return (window.COSMOS_PAPERS || []).filter(function(d){ return d.slug === SLUG; })[0]; }
 var ROMAN = {i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8};
 // "5(c)(ii)" sorts after "5(c)(i)" and before "5(d)"
 function labelKey(l){ return (String(l).match(/\(([a-z]+)\)/g) || []).map(function(x, i){ x = x.slice(1, -1); return i === 0 ? ("0" + (x.charCodeAt(0) - 96)).slice(-2) : ("0" + (ROMAN[x] || 0)).slice(-2); }).join("."); }
 function buildPaper(){
-  var d = paperDef(), all = [].concat.apply([], S.map(function(s){ return partsOf(s.id); })), B = [], qs = [];
+  var d = paperDef(), all = d.whole ? EXAM : [].concat.apply([], S.map(function(s){ return partsOf(s.id); })), B = [], qs = [];
   d.qs.forEach(function(q, n){
     var ps = all.filter(function(p){ return p.id.replace(/(Q\d+).*/, "$1") === q && (d.skip || []).indexOf(p.id) < 0; }).sort(function(a, b){ return labelKey(a.label) < labelKey(b.label) ? -1 : 1; });
     var seen = [], first = B.length;
@@ -922,15 +936,16 @@ function buildPaper(){
   });
   var total = B.reduce(function(a, b){ return a + b.part.marks; }, 0);
   if (total !== d.marks) console.warn("papers.js says " + d.marks + " marks for " + d.id + "; its parts add up to " + total);
-  return {kind: "paper", id: d.id, title: d.name, A: [], B: B, qs: qs, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
+  return {kind: "paper", whole: !!d.whole, id: d.id, title: d.name, A: [], B: B, qs: qs, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
 }
 function xtLabel(x){ return '<label class="xt"><input type="checkbox" data-extra' + (x ? " checked" : "") + '> I get extra time (' + (extraPct() || 25) + '% more)</label>'; }
 function renderPaperIntro(){
   examMode(false);
   if (!RV || RV.submitted) RV = RVS.paper = buildPaper();
   var x = extraTime();
-  $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + RV.qs.length + ' questions from past papers · timed</div></div></div>' +
-    '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.qs.length + '</b><span>exam questions</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div><div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes' + (x ? ', with your extra time' : '') + '</span></div></div>' +
+  $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + (RV.whole ? 'The whole paper · timed' : RV.qs.length + ' questions from past papers · timed') + '</div></div></div>' +
+    '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.qs.length + '</b><span>exam questions</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div><div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes' + (x ? ', with your extra time' : '') + '</span></div>' +
+    (RV.whole && WHOLE.onpaper ? '<div class="stat"><b>' + WHOLE.onpaper + '</b><span>parts answered on paper</span></div>' : '') + '</div>' +
     '<p>One minute per mark, like the real exam. The timer is what exam conditions mean; you can pause it or turn it off. You mark the written answers yourself afterwards, with no clock.</p>' +
     '<p>A paper of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>' +
     xtLabel(x) + '<div class="acts"><button class="btn main" data-start>Start the paper</button></div></section>';
@@ -951,14 +966,14 @@ function gradeWhy(){
   var g = gradeTable(), dsa = route() === "4SD0", m = gradeMarks(RV.total);
   return '<div class="gwhy"><p>Each grade starts at the percentage where it started in Pearson\'s published grade boundaries, averaged over the ' + g.series.length + ' exam series we use from ' + esc(g.series[0]) + ' to ' + esc(g.series[g.series.length - 1]) + '. ' + (dsa ? 'The same series are used for Physics and for Double Award; Physics series from November 2021 to January 2023 are left out, as their boundaries were much lower while grading returned to normal after the pandemic. ' : 'Series from November 2021 to January 2023 are left out: their boundaries were much lower while grading returned to normal after the pandemic. ') + ' On this paper of ' + RV.total + ' marks, that gives these lowest marks for each grade.' +
     (dsa ? ' Double Award grades come from the biology, chemistry and physics papers together, so this is the grade you would get if your other two sciences went the same way.' : ' A real grade comes from both papers, 1P and 2P, and from where Pearson sets the boundaries that year.') +
-    ' Questions picked from different papers are not one real paper, so treat the grade as a guide.</p>' +
+    (RV.whole ? ' This is one real paper, so treat the grade as a guide to that paper only.' : ' Questions picked from different papers are not one real paper, so treat the grade as a guide.') + '</p>' +
     '<ul class="gtab" aria-label="Lowest mark for each grade on this paper">' + g.grades.map(function(x, i){ return '<li><b>' + esc(x) + '</b><span>from ' + m[i] + ' marks</span></li>'; }).join("") + '</ul></div>';
 }
 // the foot of a marked paper or topic review: the parts still to mark, each a link, or the result with the way on
 function endBox(open, line){
   if (open){ var left = RV.B.map(function(b, k){ return b.done || b.auto || b.part.opts.length ? null : '<a href="#" data-goto-b="' + k + '">' + esc(RV.kind === "paper" ? "Question " + (b.q + 1) + b.part.label.replace(/^\d+/, "") : "Question " + (RV.A.length + k + 1)) + '</a>'; }).filter(Boolean);
     return '<section class="box endbox"><h2>' + open + ' still to mark</h2><p class="left">' + left.join("") + '</p></section>'; }
-  return '<section class="box endbox"><h2>Marking finished</h2><p>' + line + '</p><div class="acts"><button class="btn" data-totop>See your result</button>' + (RV.kind !== "paper" && !RV.saved ? '<button class="btn done" data-rsave>Save to your stars</button>' : '<a class="btn main" href="#map">Back to ' + esc(TOPIC) + '</a>') + '</div></section>';
+  return '<section class="box endbox"><h2>Marking finished</h2><p>' + line + '</p><div class="acts"><button class="btn" data-totop>See your result</button>' + (RV.kind !== "paper" && !RV.saved ? '<button class="btn done" data-rsave>Save to your stars</button>' : '<a class="btn main" href="' + (RV.whole ? homeHref() : '#map') + '">' + (RV.whole ? 'Back' : 'Back to ' + esc(TOPIC)) + '</a>') + '</div></section>';
 }
 function renderPaperResults(got, of, open){
   var pc = of ? Math.round(100 * got / of) : 0, sm = selfMarked(), flags = [];
@@ -970,7 +985,7 @@ function renderPaperResults(got, of, open){
   var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + ': your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
     '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div><div class="stat"><b>' + pc + '%</b><span>' + (open ? 'so far' : 'of the marks') + '</span></div>' + gbox + '</div>' +
     (open ? '<p>Mark your written answers below: ' + open + ' to go. The clock has stopped.</p>'
-          : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. Your real grade depends on whole papers. <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
+          : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
             '<p class="saved">' + ic("tick") + 'Saved</p>') +
     '</section>' + paperBody(true) + endBox(open, '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
   if (!open && !RV.saved){ savePaper(); RV.saved = true; keepPaper(); }

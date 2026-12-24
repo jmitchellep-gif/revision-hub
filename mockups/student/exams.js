@@ -54,7 +54,16 @@ window.StudentExams = (function () {
       var x = p.last, how = x && (/ untimed/.test(x.part) ? ', untimed' : / paused/.test(x.part) ? ', paused' : '') + (/ late$/.test(x.part) && !/ untimed/.test(x.part) ? ', over time' : '');
       return row({ href: p.url, name: p.name, note: S.TOPICS[t] + ' · ' + p.marks + '\u00a0marks · ' + p.mins + '\u00a0minutes', score: x ? x.got + ' / ' + x.of : '', sub: x ? (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + how : '' });
     }));
-    return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Papers</h2><p>Sat against the clock, with an estimated grade at the end</p></div></div>' + (l.length ? '<ul class="r-ls">' + l.join('') + '</ul>' : '<p class="r-no">No papers yet</p>') + '</section>';
+    // whole released past papers (topic/paper.html), newest first; Double Award sits Paper 1P only
+    var sat = []; try { sat = JSON.parse(localStorage.getItem('lk-papers')) || []; } catch (e) {}
+    var base = S.examUrl(S.starsOf(1)[0].id).replace(/[^\/]+\.html\?/, 'paper.html?').replace(/#.*$/, '');
+    var who = (base.match(/[?&]who=(\w+)/) || [])[1];
+    var whole = (window.COSMOS_WHOLE_PAPERS || []).filter(function (d) { return !ROUTE || /-1P-/.test(d.id); }).slice().sort(function (a, b) { var x = a.id.split('-'), y = b.id.split('-'); return y[3] - x[3] || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0) || a.id.length - b.id.length; })
+      .map(function (d) { var x = sat.filter(function (r) { return r.id === d.id && (!who || r.who === who); }).sort(function (a, b) { return b.t - a.t; })[0];
+        return row({ href: base + '&id=' + d.id + '#paper', name: d.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January '), note: d.marks + '\u00a0marks · ' + S.minutes(d.marks) + '\u00a0minutes' + (d.onpaper ? ' · ' + count(d.onpaper, 'part') + ' on paper' : ''), score: x ? x.got + ' / ' + x.of : '', sub: x ? (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) : '' }); });
+    return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Papers</h2><p>Sat against the clock, with an estimated grade at the end</p></div></div>' +
+      (l.length ? '<div class="r-gp"><h3>Topic papers</h3></div><ul class="r-ls">' + l.join('') + '</ul>' : '') +
+      (whole.length ? '<div class="r-gp"><h3>Whole past papers</h3></div><ul class="r-ls">' + whole.join('') + '</ul>' : '') + (l.length || whole.length ? '' : '<p class="r-no">No papers yet</p>') + '</section>';
   }
 
   function print() {
