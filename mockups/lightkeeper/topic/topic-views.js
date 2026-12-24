@@ -1122,7 +1122,9 @@ function ansOf(p, pick, fin){
   var f = String(fin || "").trim();   // the hub keeps only short answers with a digit and at most 5 letters
   return f && f.length <= 24 && /\d/.test(f) && (f.match(/[a-z]/gi) || []).length <= 5 ? f : undefined;
 }
-function paperPart(){ return "Paper " + RV.id + " " + (RV.everOff ? "untimed" : RV.everPaused ? "paused" : "timed") + (RV.over && !RV.everOff ? " late" : ""); }
+// " few": under half the marks answered, so it has no grade and doesn't count in the average (agreed with the hub thread, 24 Dec)
+function paperPart(){ var of = RV.B.reduce(function(n, b){ return n + b.part.marks; }, 0);
+  return "Paper " + RV.id + " " + (RV.everOff ? "untimed" : RV.everPaused ? "paused" : "timed") + (RV.over && !RV.everOff ? " late" : "") + (tooFew(of) ? " few" : ""); }
 function savePaper(){
   var t = Date.now(), part = paperPart(), by = {}, got = 0, of = 0;
   RV.B.forEach(function(b){ var p = b.part, auto = !!(p.opts.length || b.auto), r = by[p.star] = by[p.star] || {a: [0, 0, []], s: [0, 0, []]}, x = auto ? r.a : r.s;

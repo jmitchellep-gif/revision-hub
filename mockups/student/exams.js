@@ -64,7 +64,7 @@ window.StudentExams = (function () {
     var what = !ts.length ? '' : (all ? 'All eight topics' : ts.length === 1 ? S.TOPICS[ts[0]] : count(ts.length, 'topic')) + ' · about ' + m + '\u00a0marks' + (un ? ' · untimed' : ' · about ' + S.minutes(Math.ceil(m * 120 / 110 - 1e-9)) + '\u00a0minutes');
     // ready-made topic papers: the quick choice
     var l = []; for (var t = 1; t <= 8; t++) if (!a[1] || ts.indexOf(t) >= 0) l = l.concat(S.papers(t).map(function (p) {
-      var x = p.last, how = x && (/ untimed/.test(x.part) ? ', untimed' : / paused/.test(x.part) ? ', paused' : '') + (/ late$/.test(x.part) && !/ untimed/.test(x.part) ? ', over time' : '');
+      var x = p.last, how = x && (/ untimed/.test(x.part) ? ', untimed' : / paused/.test(x.part) ? ', paused' : '') + (/ late\b/.test(x.part) && !/ untimed/.test(x.part) ? ', over time' : '');
       return row({ href: p.url, name: p.name, note: S.TOPICS[t] + ' · ' + p.marks + '\u00a0marks · ' + p.mins + '\u00a0minutes', score: x ? x.got + ' / ' + x.of : '', sub: x ? (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + how : '' });
     }));
     return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Make a test</h2></div>' +
