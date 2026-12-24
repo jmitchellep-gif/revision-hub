@@ -56,7 +56,7 @@ const moment=(Q.match(/[?&]moment=(\w+)/)||[])[1]||null;
 
 /* ---- star stages for this student (+ anything changed by a moment) ---- */
 /* choosing a student sets route 4PH1: show all 81 stars even if this browser was on Double Award before */
-if(window.LK_STARS_ALL&&window.LK_ROUTE!==(get("lk-route")||"4PH1")&&!/[?&]route=/.test(Q)){window.LK_ROUTE=get("lk-route")||"4PH1";window.LK_STARS=window.LK_STARS_ALL.filter(s=>!s.route||s.route===window.LK_ROUTE);if(window.LK&&LK.pointsAll)LK.points=window.LK_ROUTE==="4SD0"?LK.pointsAll.filter(p=>!p.route):LK.pointsAll}
+if(window.LK_STARS_ALL&&window.LK_ROUTE!==(get("lk-route")||"4PH1")&&!/[?&]route=/.test(Q)){window.LK_ROUTE=get("lk-route")||"4PH1";window.LK_STARS=window.LK_ROUTE_STARS?window.LK_ROUTE_STARS(window.LK_ROUTE):window.LK_STARS_ALL.filter(s=>!s.route||s.route===window.LK_ROUTE);if(window.LK&&LK.pointsAll)LK.points=window.LK_ROUTE==="4SD0"?LK.pointsAll.filter(p=>!p.route):LK.pointsAll}
 const STARS=window.LK_STARS||null;
 /* each star's place in its topic's string, counted over every star (LK_STARS_ALL), so the strings work on both routes; HID = positions this route doesn't show */
 const JALL={},HID=new Set();{const c={};(window.LK_STARS_ALL||STARS||[]).forEach(s=>{c[s.t]=c[s.t]||0;const j=c[s.t]++;JALL[s.id]=j;if(STARS&&!STARS.includes(s))HID.add(s.t+":"+j)})}
