@@ -282,8 +282,8 @@ window.Plan = (function () {
   /** Do the step the session has reached. */
   function go() {
     var g = live(), s = g && step(g), o = $('.toast'); if (!s) return; if (o) o.remove();     // an old Undo must not take back a finished step
-    if (s.run) return Run.start(s.run);
-    if (s.href) { s.opened = 1; S.save(); window.open(s.href, '_blank'); if (location.hash === '#plan' || NEW && /^(#home)?$/.test(location.hash)) redraw(); else location.hash = '#plan'; return; }     // exam questions and labs are pages of their own: they open in a new tab, and Done here moves on
+    var out = s.href || s.k === 'learn' && Learn.lab(s.star); if (s.run && !out) return Run.start(s.run);
+    if (out) { s.opened = 1; S.save(); window.open(out, '_blank'); if (location.hash === '#plan' || NEW && /^(#home)?$/.test(location.hash)) redraw(); else location.hash = '#plan'; return; }     // exam questions and labs are pages of their own: they open in a new tab, and Done here moves on
     if (s.k === 'rate') { location.hash = '#rate/' + s.t; return; }
     if (location.hash === '#plan') redraw(); else location.hash = '#plan';
   }
