@@ -103,7 +103,7 @@ window.Pages = (function () {
       '<main class="wrap" id="main"><section class="panel star"><div class="cf"><h2>Confidence</h2>' + (window.Dash ? rated(L.level, id, s.t) : rate(L.level, id)) + (window.Dash ? link('#results/quiz/' + s.t + '/' + id, 'Your results' + I('go'), 'quiet res') : '<button class="quiet res" data-act="results" data-star="' + id + '">Your results' + I('go') + '</button>') + '</div>' +
       step('learn', 'Learn', learn) + step('check', 'Check', '<div class="ck"><div>' + chk + '</div>' + path(L) + '</div>') + step('exam', 'Exam questions', exm) + '</section></main>';
   }
-  function lab(t, id) { var m = window.COSMOS_LAB_MAP && COSMOS_LAB_MAP[S.SLUGS[t]], l = m && m.stars && m.stars[id]; return l && l[0] ? { name: l[0].name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + l[0].sim + '&mode=explore&from=' + id } : null; }
+  function lab(t, id) { return S.lab(id); }
   function rating(t) {
     var L = S.life(), st = S.starsOf(t);
     return head(S.TOPICS[t], '<a href="#topic/' + t + '">' + Art.topic(t) + S.TOPICS[t] + '</a>').replace('<h1 tabindex="-1">' + S.TOPICS[t], '<h1 tabindex="-1">Rate your confidence') +
@@ -117,10 +117,10 @@ window.Pages = (function () {
     var L = S.life()[id], story = S.story(), a = story ? (L.stage === 2 ? 'an ' : 'a ') : '', nm = (story ? CosmosStars.STAGES : CosmosStars.PLAIN)[L.stage].toLowerCase(), next = L.due && !L.fading ? 'Next review ' + S.date(L.due) : '';
     if (b.fading && !L.fading) return ['up', story ? 'Restored' : 'Strong again', next];
     if (b.fading) return ['', 'Review still due', Math.ceil(5 * S.RULES.review / 100) + '/5 ' + (story ? 'restores it. It stays lit until then' : 'keeps it strong')];
-    if (L.stage > b.stage && L.stage > 1 && !(window.Dash && L.stage === 2 && b.stage === 1)) return ['up', 'Now ' + a + nm, L.stage === 3 ? next : Math.ceil(S.RULES.strong / 10) + '/10 makes it ' + (story ? 'a main-sequence star' : 'strong')];
+    if (L.stage > b.stage && L.stage > 1 && !(window.Dash && L.stage === 2 && b.stage === 1)) return ['up', 'Now ' + a + nm, L.stage === 3 ? next : S.need(S.RULES.quiz, S.RULES.strong) + ' makes it ' + (story ? 'a main-sequence star' : 'strong')];
     if (b.full) return ['', 'Practice', 'Two checks already done today'];
     if (L.stage === 3) return ['', story ? 'Main-sequence star' : 'Strong', next];
-    if (L.stage === 2) return ['', 'Still ' + a + nm, Math.ceil(S.RULES.strong / 10) + '/10 makes it ' + (story ? 'a main-sequence star' : 'strong')];
+    if (L.stage === 2) return ['', 'Still ' + a + nm, S.need(S.RULES.quiz, S.RULES.strong) + ' makes it ' + (story ? 'a main-sequence star' : 'strong')];
     return ['', story ? 'Not lit yet' : 'Started', S.need(S.checkLength(id)) + ' ' + (story ? 'lights this star' : 'moves it on')];
   }
   function result() {
@@ -132,7 +132,7 @@ window.Pages = (function () {
     var name = r.type === 'mixed' ? Run.title(r) : r.type === 'improve' ? S.point(r.pt) : S.name(r.star);
     if (weak.length) {
       var w = weak[0], x = S.improve(w);
-      big = '<p class="lab">' + (lost.length > 1 && lost[1].lost === w.lost && lost[0].lost === w.lost ? 'Improve next' : 'Most marks lost') + '</p><h2>' + esc(S.point(w.pt)) + '</h2><p class="why">' + (w.of === 1 ? '1 mark lost' : w.lost + ' of ' + w.of + ' marks lost') + (r.type === 'mixed' ? ' · ' + esc(S.name(w.star)) : '') + '</p>' + gold(x) + (on && on.pt === w.pt ? '<button class="or" data-pl="past"><span>' + (on.then.k === 'end' ? 'Or finish your session' : 'Or carry on: ' + esc(on.then.title)) + '</span>' + I('go') + '</button>' : on ? '<button class="or" data-pl="go"><span>' + (on.k === 'end' ? 'Or finish your session' : 'Or carry on: ' + esc(on.title)) + '</span>' + I('go') + '</button>' : '');
+      big = '<p class="lab">' + (lost.length > 1 && lost[1].lost === w.lost && lost[0].lost === w.lost ? 'Improve next' : 'Most marks lost') + '</p><h2>' + esc(S.point(w.pt)) + '</h2><p class="why">' + (w.of === 1 ? '1 mark lost' : w.lost + ' of ' + w.of + ' marks lost') + (r.type === 'mixed' ? ' · ' + esc(S.name(w.star)) : '') + '</p>' + gold(x) + (on && on.pt === w.pt ? '<button class="or" data-pl="past"><span>' + (on.then.k === 'end' ? 'Or finish your session' : 'Or carry on: ' + esc(on.then.title)) + '</span>' + I('go') + '</button>' : on ? '<button class="or" data-pl="go"><span>' + (on.k === 'end' ? 'Or finish your session' : 'Or carry on: ' + esc(on.title)) + '</span>' + I('go') + '</button>' : window.Dash && S.labFirst(w.star) ? link(S.lab(w.star).url, '<span>Or open the ' + esc(S.lab(w.star).name) + ' simulation</span>' + I('go'), 'or') : '');
     } else if (on && on.k === 'end') {
       big = '<h2>That was the last step</h2>' + onGold;
     } else if (on) {
@@ -140,8 +140,9 @@ window.Pages = (function () {
     } else {
       var again = r.type !== 'check' && r.type !== 'mixed' && r.star && !(L[r.star].stage === 3 && !L[r.star].fading) && !L[r.star].full;
       next = again ? S.task(L[r.star].fading ? 'review' : 'check', r.star, L[r.star].failed ? 'missed' : L[r.star].stage === 2 ? 'raise' : '') : S.tasks().filter(function (z) { return z.star !== r.star; })[0];
-      if (again && r.type === 'improve') next.title = next.title.replace(/^(Review|Check) /, 'Check ') + ' again';
-      big = '<p class="lab">Next</p><h2>' + esc(next.title) + '</h2><p class="why">' + esc(next.why) + (next.len ? '<br>' + esc(next.len) : '') + (next.pass ? '<br>' + esc(next.pass) : '') + '</p>' + gold(next);
+      var sim = window.Dash && r.star && r.type !== 'improve' && S.labFirst(r.star), quiz = again && next;
+      if (sim) next = S.task('lab', r.star); else if (again && r.type === 'improve') next.title = next.title.replace(/^(Review|Check) /, 'Check ') + ' again';
+      big = '<p class="lab">Next</p><h2>' + esc(next.title) + '</h2><p class="why">' + esc(next.why) + (next.len ? '<br>' + esc(next.len) : '') + (next.pass ? '<br>' + esc(next.pass) : '') + '</p>' + gold(next) + (sim && quiz ? '<button class="or" data-run="' + put(quiz.run) + '"><span>Or check it now: ' + quiz.len.split(' · ')[0] + '</span>' + I('go') + '</button>' : '');
     }
     if (r.type === 'mixed') side = '<h3>' + 'Your ' + ['', '', 'two ', 'three '][r.stars.length] + S.W.star(r.stars.length) + '</h3><ul class="pts">' + r.stars.map(function (s) { var c = S.lastCheck(s), ch = change(s, r.before[s]); return '<li><a href="#star/' + s + '">' + Art.stage(L[s]) + '<span><b>' + esc(S.name(s)) + '</b><span>' + ch[1] + (ch[2] && ch[0] ? ' · ' + ch[2] : '') + '</span></span><b class="sc">' + c.got + '/' + c.of + '</b>' + I('go') + '</a></li>'; }).join('') + '</ul>';
     var rest = r.type === 'mixed' ? weak.slice(1) : r.pts;

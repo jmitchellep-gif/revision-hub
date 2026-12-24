@@ -276,7 +276,10 @@ Nothing here has been changed. Each stays as it is until John says so.
 | Stretch questions: ours, not confirmed | How many stretch questions a student has got right is shown on each star and topic page once one has been answered, as a fact only: never a grade, and never advice to change the target |
 | Later idea, not being built | Showing a range of grades from exam marks. John is interested in telling students the level they're working at, but at first we would be guessing |
 | Exam marks: ours, not confirmed | Exam questions and teacher-marked exams use the same scale |
-| Simulation quizzes (John, 23 Dec) | They keep their 10 questions and count the same as a Star check: they raise a star or renew it. Checks stay as they are for now, and the diagnostic test at five questions a star |
+| Simulation quizzes (John, 23 Dec) | They keep their 10 questions and count the same as a Star check: they raise a star or renew it. The diagnostic test has five questions a star |
+| How long is a quiz? (John, 24 Dec) | "If we're using the lab, then there's 10 questions. And if we're just using a quiz, we can do a simple kind of 5-question check." This replaces the 10-question first check. Out of 5: 0 is a nebula, 1 or 2 a protostar, 3 or 4 igniting, 5 main-sequence. Ours: the same percentages, unchanged |
+| Lab or quiz first? (John, 24 Dec) | "The lab is still important to have, and I think we still direct students there if they haven't done the lab." Ours: after the lesson, the star's simulation is the main suggestion until its quiz has been taken, with the 5-question quiz beside it |
+| Topic notes and flashcards (John, 24 Dec) | They "can just be literal revision tools", and "after using them, we can offer a quiz on it". Using them counts for nothing; the quiz counts |
 | What makes a main-sequence star? | One pass at 90%. This replaced "two passes at 70%, a set time apart" the same day |
 | Then what? | It fades after a growing gap: 1 day, 3 days, 1 week, 1 month, 3 months, 6 months, 1 year |
 | Reviewing late (John) | It changes nothing: the next gap depends on how many reviews they've passed. "They have still effectively only learnt it twice" |

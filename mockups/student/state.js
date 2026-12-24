@@ -98,14 +98,23 @@ window.Stu = (function () {
   function short(n) { return n.replace(/ \(F = ma\)$/, ''); }
   function name(s) { return short(by[s].n); }
   function point(p) { return STUDENT_POINTS[p] || p; }
-  function need(n) { return Math.ceil(n * RULES.light / 100) + '/' + n; }
+  function need(n, pct) { return Math.ceil(n * (pct || RULES.light) / 100) + '/' + n; }
   /** What it takes, said before a check starts. */
   function pass(s) {
     var L = life()[s], n = checkLength(s);
     if (L.fading) return Math.ceil(n * RULES.review / 100) + '/' + n + ' ' + (story ? 'restores it' : 'keeps it strong');
     return L.stage < 2 ? need(n) + (story ? ' lights it' : ' moves it on') : L.stage === 2 ? Math.ceil(n * RULES.strong / 100) + '/' + n + (story ? ' makes it main-sequence' : ' makes it strong') : '';
   }
-  function checkLength(s) { return life()[s].fading ? 5 : 10; }
+  function checkLength() { return RULES.quiz; }
+  /** The simulation for a star, or null. done = its own quiz has been taken: a round is shared out between the stars a section covers, so a result on any of them counts. */
+  function lab(s) {
+    var m = (window.COSMOS_LAB_MAP || {})[SLUGS[by[s].t]], l = m && m.stars[s] && m.stars[s][0]; if (!l) return null;
+    var same = Object.keys(m.stars).filter(function (x) { return m.stars[x].some(function (y) { return y.sim === l.sim; }); });
+    return { name: l.name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + l.sim + '&mode=explore&from=' + s,
+      done: !!(base.labs || {})[by[s].t] || results().some(function (r) { return r.kind === 'Lab check' && same.indexOf(r.star) >= 0; }) };
+  }
+  /** The simulation is where to go next until it has been done (John, 24 Dec): its quiz has twice the questions. Null once it has, or when nothing is left to raise. */
+  function labFirst(s) { var l = lab(s), L = life()[s]; return l && !l.done && L.stage < 3 && !L.full ? l : null; }
   /** Minutes for a lesson: our estimates, longer for the stars that have a full one (learn-radioactivity.js). */
   var LESSON = { S51: 8, S52: 14, S53: 12, S55: 14, S56: 8, S57: 8, S58: 8, S59: 8 };
   function learnMins(s) { return LESSON[s] || 2 * by[s].pts.length + 1; }
@@ -128,6 +137,7 @@ window.Stu = (function () {
     var said = c ? 'Your last check was ' + c.got + '/' + c.of + ' ' + when(c.t) : '';
     if (kind === 'review') return { kind: kind, star: s, title: 'Review ' + n, why: why === 'missed' || !c ? said : (story ? 'This star is fading. ' : 'Due for review. ') + 'You last passed it ' + when(c.t), len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or review ' + n };
     if (kind === 'learn') return { kind: kind, star: s, title: 'Learn ' + n, why: said || (lv ? 'You rated this ' + lv : ''), len: mins(learnMins(s)), m: learnMins(s), btn: 'Start learning', run: { type: 'learn', star: s }, or: 'Or learn ' + n };
+    if (kind === 'lab') { var b = lab(s); return { kind: kind, star: s, title: b.name + ' simulation', why: 'For ' + n, len: RULES.lab + ' questions at the end', btn: 'Open the simulation', href: b.url, or: 'Or open the ' + b.name + ' simulation' }; }
     if (kind === 'exam') return { kind: kind, star: s, title: 'Exam questions on ' + n, why: CosmosStars.word(L, story) + ' in ' + T, len: '', btn: 'Open the questions', href: examUrl(s), or: 'Or try exam questions on ' + n };
     var y = kind === 'confirm' && lv ? 'You rated this ' + lv + (L.tries && latest(s).state === 'judged' ? '. Your latest result is ' + latest(s).pct + '%' : L.tries && latest(s).answers ? '. ' + latest(s).answers + (latest(s).answers === 1 ? ' answer' : ' answers') + ' so far' : L.stage ? '' : ', with no results yet')
       : c ? said : 'Next in ' + T;
@@ -190,7 +200,7 @@ window.Stu = (function () {
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
     save: save, life: life, latest: latest, lastCheck: lastCheck, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
-    learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, minutes: minutes, load: load, LEARN: LEARN,
+    learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, lab: lab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, minutes: minutes, load: load, LEARN: LEARN,
     setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };
 })();

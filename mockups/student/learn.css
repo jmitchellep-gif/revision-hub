@@ -453,6 +453,7 @@ dialog.lrn:has(.l-body:not(.l-eq)){width:min(860px,calc(100vw - 24px))}
  .lrn .l-nbox .l-acts:has(#nn){display:grid;grid-template-columns:minmax(0,1fr) auto}
  .lrn .l-nbox .l-acts #nw{grid-column:1/3}
  .lrn .l-nbox .l-acts #nn{min-height:62px;margin:0}
+ .lrn .l-nbox .l-acts #nd{grid-column:1/3}
  .lrn .l-paper{height:260px}
  .lrn .l-track button{padding:6px 5px!important;gap:5px!important;font-size:16px!important}
 }

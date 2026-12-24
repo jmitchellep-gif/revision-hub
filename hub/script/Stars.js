@@ -2,7 +2,7 @@
 /* Cosmos star rules, for the website and the hub's teacher view. After changing this file run
    node hub/tools/make-star-list.js, which copies it to hub/script/Stars.js for Google.
    Works out each star's stage from a student's saved results. John, 23 Dec 2026: one scale for checks, simulation quizzes and the
-   diagnostic test. Out of 10: 0 is a nebula, 1 to 4 a protostar, 5 to 8 igniting, 9 or 10 main-sequence, the same for every
+   diagnostic test. Out of 10: 0 is a nebula, 1 to 4 a protostar, 5 to 8 igniting, 9 or 10 main-sequence (out of 5: 0, 1 or 2, 3 or 4, 5), the same for every
    target grade. The target grade sets how hard a star's first questions are instead (mix, below). A main-sequence star then fades
    after 1 day, 3 days, 1 week, 1 month and so on. Every mark and gap is in RULES below and nowhere else. What John decided and what Claude suggested: docs/decisions.md, "Lighting a star".
 
@@ -14,6 +14,7 @@ var CosmosStars = (function () {
   var RULES = {
     light: 50,                           // % that ignites a star. Below it, anything right makes a protostar and nothing right leaves a nebula
     strong: 90,                          // % that makes a main-sequence star, the same for every target grade
+    quiz: 5, lab: 10,                    // questions in a quiz on one star, and in a simulation's own quiz (John, 24 Dec)
     strongMin: 5,                        // from at least this many questions or marks
     review: 80,                          // % that restores a fading star: 4 out of 5
     gaps: [1, 3, 7, 30, 90, 180, 365],   // days until a main-sequence star fades; each passed review moves one along, a failed one goes back one.

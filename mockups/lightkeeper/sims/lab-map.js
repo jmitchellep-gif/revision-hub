@@ -1,6 +1,7 @@
 /* Which lab section covers which star, for the topic pages (window.COSMOS_LAB_MAP). Loaded before topic-page.js.
    {topic slug: {file, name, stars: {star: [{sim, name, does, also}]}}}; sim = the section's id inside the lab.
-   A star left out here shows "Under construction" for its lab. Radioactivity keeps its own list in topic/radioactivity-stars.js. */
+   A star left out here shows "Under construction" for its lab. Radioactivity's topic page keeps its own list, with what each section does, in
+   topic/radioactivity-stars.js; here it has only what the student website needs. */
 window.COSMOS_LAB_MAP = (function(){
   var L = {
     motion: "Motion graphs", push: "Resultant force", lift: "Lift-off", air: "Air resistance", fma: "F = ma", fall: "Coming home",
@@ -38,6 +39,11 @@ window.COSMOS_LAB_MAP = (function(){
     astrophysics: {file: "forces-lab.html", name: "Forces Lab", stars: {
       S62: [s("orbit", "See how gravity keeps a spacecraft in orbit, and switch it off.")],
       S63: [s("orbit", "Compare speed, height and time for one orbit.")]
+    }},
+    radioactivity: {file: "radioactivity-lab.html", name: "Radioactivity Lab", stars: {
+      S51: [{sim: "atom", name: "Atom"}], S52: [{sim: "geiger", name: "Penetration"}], S53: [{sim: "equation", name: "Decay"}],
+      S55: [{sim: "decay", name: "Half-life"}], S56: [{sim: "uses", name: "Uses and dangers"}], S57: [{sim: "fission", name: "Fission"}],
+      S58: [{sim: "chain", name: "Reactor"}], S59: [{sim: "fusion", name: "Fusion"}]
     }}
   };
 })();

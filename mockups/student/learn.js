@@ -226,16 +226,23 @@ function deck(r,D,head,foot,after){if(!r.q){r.q=D.map((_,i)=>i);r.no=[];r.back=f
  const on=(id,fn)=>$(id)&&($(id).onclick=fn),next=ok=>{const i=r.q.shift();if(!ok){r.q.push(i);if(!r.no.includes(i))r.no.push(i)}r.back=false;r.seen={};render(1)},pts=()=>Object.values(r.seen).filter(Boolean).length;
  on('#turn',()=>{r.back=true;render(1);$('#lrn .l-card .l-acts button').focus({preventScroll:true})});on('#yes',()=>next(true));on('#no',()=>next(false));
  on('#done',()=>{const i=r.q[0];if(r.m[i]===undefined)r.m[i]=pts();next(pts()>=D[i][3].length-1)});on('#again',()=>{r.q=null;render(1)});on('#after',after)}
-function cards(){const r=S.cards;
- deck(r[r.set],r.set?D.long:D.cards,`<div class="l-top"><h1 tabindex="-1">Flashcards<span>${topicLink()}</span></h1><div class="l-seg" role="group" aria-label="Cards">${['Short questions','Longer questions'].map((x,i)=>`<button data-s="${i}" aria-pressed="${i===r.set}">${x}</button>`).join('')}</div></div>`);
+/** The quiz offered after flashcards and notes (John, 24 Dec: an offer, never a step): five questions on each of up to three stars, the ones the student missed most,
+    or, with nothing missed, the ones furthest from finished. secs = the section of each card or fact missed. The notes and cards themselves count for nothing. */
+function quizOf(secs){const n={},L=Stu.life(),far=s=>L[s].fading?-1:L[s].stage;secs.forEach(i=>{const s=D.ready[i];if(Stu.by[s])n[s]=(n[s]||0)+1});
+ let l=Object.keys(n).sort((a,b)=>n[b]-n[a]);if(!l.length)l=D.ready.filter(s=>Stu.by[s]).sort((a,b)=>far(a)-far(b));return l.slice(0,3)}
+const quizBtn=l=>`<button class="l-main" id="quiz">Quiz on ${l.length===1?esc(Stu.name(l[0])):l.length+' '+Stu.W.star(l.length)}${GO()}</button>`;
+const quizGo=l=>{const b=$('#quiz');if(b)b.onclick=()=>Run.start(l.length===1?{type:'check',star:l[0]}:{type:'mixed',stars:l})};
+function cards(){const r=S.cards,set=r.set?D.long:D.cards,l=quizOf((r[r.set].no||[]).map(i=>set[i][0]));
+ deck(r[r.set],set,`<div class="l-top"><h1 tabindex="-1">Flashcards<span>${topicLink()}</span></h1><div class="l-seg" role="group" aria-label="Cards">${['Short questions','Longer questions'].map((x,i)=>`<button data-s="${i}" aria-pressed="${i===r.set}">${x}</button>`).join('')}</div></div>`,quizBtn(l));quizGo(l);
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{r.set=+b.dataset.s;render(1)})}
 
 /* ---------- topic notes ---------- */
 function note(i,only){const d=$('#note'),nx=(i+1)%D.map.length;
- d.innerHTML=`<div class="l-nbox"><h1 id="nt">${D.map[i][0]}</h1><div class="l-body${D.beside[i]?' l-eq':''}${lots(i)}"><div>${words9(i)}</div>${D.beside[i]||''}</div><div class="l-acts">${only?'':`<button id="nn">Next: ${D.map[nx][0]}</button><button class="l-main" id="nw">Write what you remember${GO()}</button>`}<button class="l-done" id="nd">Done</button></div></div>`;
+ d.innerHTML=`<div class="l-nbox"><h1 id="nt">${D.map[i][0]}</h1><div class="l-body${D.beside[i]?' l-eq':''}${lots(i)}"><div>${words9(i)}</div>${D.beside[i]||''}</div><div class="l-acts">${only?'':`<button id="nn">Next: ${D.map[nx][0]}</button><button class="l-main" id="nw">Write what you remember${GO()}</button>`}${only||!Stu.by[D.ready[i]]?'':'<button id="quiz">Quiz</button>'}<button class="l-done" id="nd">Done</button></div></div>`;
  if(!d.open)d.showModal();$('#nd').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
  d.onclose=()=>{const b=only?$('#nts'):document.querySelector(`[data-n="${i}"]`);b&&b.focus({preventScroll:true})};
  if(only){$('#nd').focus({preventScroll:true});return}
+ if($('#quiz'))$('#quiz').onclick=()=>{d.onclose=null;d.close();Run.start({type:'check',star:D.ready[i]})};
  $('#nn').onclick=()=>note(nx);$('#nn').focus({preventScroll:true});
  $('#nw').onclick=()=>{d.onclose=null;d.close();S.write=Object.assign(newBlurt(),{i});render(1)}}
 const mapTop=right=>`<div class="l-top"><h1 tabindex="-1">Topic notes<span>${topicLink()}</span></h1><div class="l-side">${right}<div class="l-seg" role="group" aria-label="View">${['Notes','From memory'].map((m,i)=>`<button data-m="${i}" aria-pressed="${i===S.map.mode}">${m}</button>`).join('')}</div></div></div>`;
@@ -248,13 +255,13 @@ function map(){if(S.write)return blurt(S.write,S.write.i,'map');if(S.map.mode===
  $('.l-mm>svg').innerHTML=[...document.querySelectorAll('.l-br')].map((e,i)=>{const b=e.getBoundingClientRect(),L=i<D.left,k=L?-1:1,X=(L?b.right:b.left)-m.left,y=(b.top+b.bottom)/2-m.top,ey=cy+(y-cy)*.13,ex=cx+k*Math.sqrt(Math.max(0,61*61-(ey-cy)**2)),q=Math.abs(X-ex)/2;return`<path d="M${ex} ${ey}C${ex+k*q} ${ey} ${X-k*q} ${y} ${X} ${y}" fill="none" stroke="var(--lt-main)" stroke-width="2.500"/><circle cx="${X}" cy="${y}" r="5" fill="var(--lt-main)"/>`}).join('');
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>note(+b.dataset.n));views()}
 /** From memory: each fact is covered until it is pressed, then marked with a tick or a cross. */
-function recall(){const r=S.map,all=D.map.flatMap((b,i)=>b.slice(1).map((_,j)=>i+'-'+j)),done=all.filter(k=>r.marks[k]),miss=all.filter(k=>r.marks[k]==='no'),over=done.length===all.length,nxt=all.find(k=>!r.open[k]);
+function recall(){const r=S.map,all=D.map.flatMap((b,i)=>b.slice(1).map((_,j)=>i+'-'+j)),done=all.filter(k=>r.marks[k]),miss=all.filter(k=>r.marks[k]==='no'),over=done.length===all.length,nxt=all.find(k=>!r.open[k]),ql=quizOf(miss.map(k=>+k.split('-')[0]));
  const row=(f,k)=>r.open[k]?`<div class="l-fact${f[1].replace(/&\w+;/g,' ').length>44?' l-tall':''}"><p><b>${f[0]}</b> ${f[1]}</p>${['no','ok'].map(v=>`<button data-v="${k}:${v}" aria-pressed="${r.marks[k]===v}" aria-label="${v==='ok'?'Got it':'Not yet'}" title="${v==='ok'?'Got it':'Not yet'}">${MK[v]}</button>`).join('')}</div>`:`<button class="l-cov${f[1].replace(/&\w+;/g,' ').length>44?' l-tall':''}${k===nxt?' l-nx':''}" data-k="${k}"><b>${f[0]}</b><i>Show</i></button>`;
  const part=(b,i)=>{const F=b.slice(1),M=F.map((_,j)=>r.marks[i+'-'+j]);return`<section><h2>${b[0].replace('half-','half‑')}<span${M.every(Boolean)?'':' style="visibility:hidden"'}>${M.filter(x=>x==='ok').length} of ${F.length}</span></h2>${F.map((f,j)=>row(f,i+'-'+j)).join('')}</section>`};
- $('#lrn').innerHTML=mapTop(over?`<b>${all.length-miss.length} of ${all.length}</b><button class="${miss.length?'l-main':''}" id="again">${miss.length?`Go again on ${miss.length}`+GO():'Start again'}</button>`:`<b>${all.length-done.length} left</b>`)+`<div class="l-mem">${D.thirds.map((c,k)=>`<div>${D.map.slice(c,D.thirds[k+1]).map((b,i)=>part(b,c+i)).join('')}</div>`).join('')}</div>`;views();
+ $('#lrn').innerHTML=mapTop(over?`<b>${all.length-miss.length} of ${all.length}</b><button id="again">${miss.length?`Go again on ${miss.length}`:'Start again'}</button>${quizBtn(ql)}`:`<b>${all.length-done.length} left</b>`)+`<div class="l-mem">${D.thirds.map((c,k)=>`<div>${D.map.slice(c,D.thirds[k+1]).map((b,i)=>part(b,c+i)).join('')}</div>`).join('')}</div>`;views();
  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{r.open[b.dataset.k]=1;render();at(`[data-v="${b.dataset.k}:ok"]`)});
  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.v.split(':');r.marks[k]=v;render();const nx=all.slice(all.indexOf(k)).concat(all).find(x=>!r.open[x]);at(nx?`[data-k="${nx}"]`:$('#again')?'#again':`[data-v="${k}:${v}"]`)});
- if($('#again'))$('#again').onclick=()=>{(miss.length?miss:all).forEach(k=>{delete r.marks[k];delete r.open[k]});render();at('[data-k]')}}
+ quizGo(ql);if($('#again'))$('#again').onclick=()=>{(miss.length?miss:all).forEach(k=>{delete r.marks[k];delete r.open[k]});render();at('[data-k]')}}
 
 /* ---------- drawing ---------- */
 function page(k,t){run=null;D=COSMOS_NOTES[t];here=k;S=pages[t]=pages[t]||{t,cards:{set:0,0:{},1:{}},map:{mode:0,open:{},marks:{}},write:null};return frame()}

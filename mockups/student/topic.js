@@ -46,11 +46,11 @@ window.TopicSpace = (function () {
   }
   function one(t, id) {
     var L = S.life()[id], c = S.lastCheck(id), m = D.facts(t).ideas.filter(function (x) { return x.id === id; })[0].exam, lab = Pages.lab(t, id), n = S.checkLength(id);
-    var first = L.fading ? 'quiz' : L.stage === 3 ? 'exam' : !c || c.got / c.of < .5 ? 'learn' : 'quiz';
+    var first = L.fading ? 'quiz' : L.stage === 3 ? 'exam' : (!c || c.got / c.of < .5) && !(S.mine.learned[id] > (c ? c.t : 0)) ? 'learn' : S.labFirst(id) ? 'lab' : 'quiz';
     return part('learn', 'Learn', '', [item('Learn', S.learnMins(id) + ' min', { run: { type: 'learn', star: id } })], first === 'learn') +
       part('quiz', 'Quiz', c ? '<b>' + c.got + ' / ' + c.of + '</b> · ' + S.date(c.t) : '', [item('Quiz', (L.fading ? 'To review · ' : '') + n + ' questions · ' + n + ' min', { run: { type: 'check', star: id } })], first === 'quiz') +
       part('exam', 'Exam questions', m.of ? '<b>' + m.got + ' / ' + m.of + '</b> marks' : '', [item('Exam questions', count(exams(t, id), 'question'), go(t, id))], first === 'exam') +
-      (lab ? part('lab', 'Simulation', '', [item('Simulation', esc(lab.name), { href: lab.url })]) : '');
+      (lab ? part('lab', 'Simulation', '', [item('Simulation', esc(lab.name) + ' · ' + S.RULES.lab + ' questions', { href: lab.url })], first === 'lab') : '');
   }
 
   function panel(t, id, M) {

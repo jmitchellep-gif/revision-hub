@@ -89,7 +89,7 @@ window.Plan = (function () {
   function result(s) { var r = S.latest(s); return r.state === 'judged' ? 'Your latest result is ' + r.pct + '%' : r.state === 'early' ? r.answers + (r.answers === 1 ? ' answer' : ' answers') + ' so far' : 'No results yet'; }
   /* How a session is made: ChatGPT's session guidance, 23 Dec (design-collaboration/briefs/2026-12-23-session-guidance-chatgpt.md).
      Something due for review, one key idea learned and checked, the same idea in exam questions, then a look back. A shorter session
-     has fewer steps, not shorter ones, because a check needs its ten questions. Close to an exam, exam questions take most of the time. */
+     has fewer steps, not shorter ones, because a check needs all its questions. Close to an exam, exam questions take most of the time. */
   var MARK = 1.5, SOON = 28, REST = 3;     // minutes for an exam mark, with marking; days before an exam that count as close; minutes for a break
   /* The new dashboard (dashboard.html) plans with the timings agreed on 23 and 24 Dec: design-collaboration/decisions.md. A minute to answer a mark
      (longer with extra time) and a minute to go over it, exam questions 15 minutes at a time, no break under an hour, 5 minutes at an hour and 5 more
@@ -170,8 +170,9 @@ window.Plan = (function () {
       else star = study(99);
       if (star && (len >= 30 || !blank())) test(star, len < 50 ? 25 : 15);
       two = S.by[star] ? S.by[star].t : t;
-      var lab = S.LABS.filter(function (l) { return l.t === two && !(S.base.labs || {})[two]; })[0];
-      if (lab && len >= 50 && room >= 15 && !blank()) { rest(); put(item(labStep(lab))); }
+      /* the simulation for the idea just learned, if its quiz hasn't been taken; if it has none, the topic's lab */
+      var own = star && S.labFirst(star), lab = own || S.LABS.filter(function (l) { return l.t === two && !(S.base.labs || {})[two] && !S.starsOf(two).some(function (x) { return (S.lab(x.id) || {}).done; }); })[0];
+      if (lab && len >= 50 && room >= 15 && !blank()) { rest(); put(item(own ? { kind: 'lab', t: two, title: own.name + ' simulation', name: own.name + ' simulation', why: 'For ' + S.name(star), href: own.url } : labStep(lab))); }
       for (i = 0; i < 8 && room >= 8; i++) if (!(i % 2 ? study(99, blank() ? two : t) || test(other(two) || other(t), 15) : test(other(two), 15) || study(99, two) || study(99, t))) break;
     }
     if (!NEW) seq.forEach(function (x) { if (x.k === 'exam' && room > 0) { var m = x.m; size(x, Math.min(25, x.m + room)); room -= x.m - m; } });     // spare minutes go to exam questions; if they can't, the session ends early instead of being padded
