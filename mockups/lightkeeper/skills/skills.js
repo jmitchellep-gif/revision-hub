@@ -265,7 +265,8 @@
   }
   function numBody(it, j, feedback) {
     const a = S.ans[j], done = S.done[j];
-    return '<div class="ansrow"><input class="tx num" inputmode="decimal" autocomplete="off" aria-label="Answer" value="' + esc(a || '') + '"' + (done ? ' disabled' : '') + '><span class="unit">' + esc(it.unit) + '</span></div>';
+    const mk = done && feedback && (a || a === 0) ? (right(it, a) ? ' right' : ' wrong') : '';
+    return '<div class="ansrow"><input class="tx num' + mk + '" inputmode="decimal" autocomplete="off" aria-label="Answer" value="' + esc(a || '') + '"' + (done ? ' disabled' : '') + '><span class="unit">' + esc(it.unit) + '</span></div>';
   }
   /** the result in one line, then the reading in one spoken sentence (the figure shows it too) */
   function fbOf(it, a) {

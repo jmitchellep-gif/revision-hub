@@ -196,3 +196,14 @@ details.ritem summary .no,.hist .h .no,.result.no h2 svg{color:var(--ans-wrong)}
 .step.seen{border-color:var(--lt-card)}
 .step.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink)}
 .step[disabled]{opacity:1;background:var(--lt-mist);border-color:var(--lt-mist);color:var(--lt-soft)}
+/* review round 1 */
+.btn[disabled]{opacity:1;background:var(--stu-off);border-color:var(--stu-off);color:var(--lt-soft)}
+.btn:focus-visible,.step:focus-visible,.copt:focus-visible,nav a.item:focus-visible{outline:3px solid var(--dash-now-dot);outline-offset:2px}
+.seg a:focus-visible{outline:3px solid var(--dash-now-dot);outline-offset:-3px}
+.fb.ok svg,.copt.right .cmk{color:var(--ans-right-text)}
+.step[disabled]{background:transparent;border-color:var(--dash-bar-line);color:var(--dash-arm2)}
+.step[disabled] .sn{border-color:var(--dash-bar-line)}
+.modal{background:var(--stu-veil)}
+nav a.item.on .pz svg{color:var(--dash-now-ink)}
+input.tx.num.right{border:2px solid var(--ans-right)} input.tx.num.wrong{border:2px solid var(--ans-wrong)}
+@media (min-width:761px){.wrap{padding-right:56px}}   /* room for the demo-student tab at the right edge */
