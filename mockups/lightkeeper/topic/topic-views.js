@@ -985,6 +985,8 @@ function readyCard(){
   if (k.paper) L.push('<li><b>Paper</b><span>for the ' + k.paper + ' part' + (k.paper === 1 ? '' : 's') + ' answered on paper</span></li>');
   L.push('<li><b>A pen' + (k.draw ? ', a pencil and a ruler' : '') + '</b></li>');
   if (k.prot) L.push('<li><b>A protractor</b><span>to measure an angle</span></li>');
+  var sh = sheetParts().length;
+  if (sh) L.push('<li><b>The diagram sheet</b><span>' + sh + ' part' + (sh === 1 ? '' : 's') + ' to draw or measure on</span><a class="btn" href="' + location.pathname + location.search + '#sheet" target="_blank" rel="noopener">Print the diagram sheet</a></li>');
   L.push('<li><b>A calculator</b><button class="btn" data-kit="0">Open the calculator</button></li>');
   L.push('<li><b>The equation sheet</b><button class="btn" data-kit="1">Open the equation sheet</button></li>');
   if (!m){ m = document.createElement("div"); m.id = "readyCard"; m.className = "modal"; document.body.appendChild(m);
@@ -1073,7 +1075,7 @@ function savePaper(){
   Object.keys(by).forEach(function(star){ [["a", true], ["s", false]].forEach(function(k){ var x = by[star][k[0]]; if (!x[1]) return;
     saveResult({id: "pp-" + t.toString(36) + "-" + star + (k[1] ? "a" : "s"), t: t, star: star, kind: "Topic review", part: part, auto: k[1], got: x[0], of: x[1], parts: x[2].slice(0, 40), date: today()}); }); });   // parts: [id, got, of], for the core skills
   // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
-  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade()) ? null : gradeFor(got, of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
+  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, name: RV.title, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < 30 ? null : gradeFor(got, of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
 }
 document.addEventListener("input", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a],[data-b]")){ readReview(); keepPaper(); } });
 document.addEventListener("change", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a]")){ readReview(); keepPaper(); } });
@@ -1133,6 +1135,32 @@ function printPart(p){
   else if (calc) ps = ps.replace(/<p class="pans">/, printLines(room).replace(/pl"/g, 'pl blank"') + '<p class="pans">'); else if (room) ps += printLines(room);
   return '<div class="ppart"><div class="plab">' + esc(p.label.replace(/^\d+/, "")) + '</div><div class="pbody">' + ps + '</div><div class="pmk">(' + p.marks + ')</div></div>';
 }
+/* The diagram sheet (paper.html#sheet): only the parts drawn or measured on one of the paper's pictures, each with
+   its picture at real size, so a student sitting the paper on screen can do those parts on paper. */
+var FIGP = /\[\[fig:[^\]]+\]\]/g;
+function sheetParts(){
+  if (!printable()) return [];
+  var out = [], lastFig = {}, onfig = window.COSMOS_ONFIG || {};
+  EXAM.forEach(function(p){ var q = p.id.replace(/.*-Q(\d+).*/, "$1"), pr = p.print || {}, t = String(pr.text || "");
+    ((pr.pre || []).join("\n\n") + "\n\n" + t).replace(FIGP, function(f){ lastFig[q] = f; return f; });
+    if (!onPaper(p) || onfig[p.id]) return;
+    var own = t.replace(/you (may|can) draw a diagram[^.]*\.?/gi, ""), act = /\b(draw|complete|plot|sketch|mark|label|add|shade|continue)\b/i.test(own),
+        pic = /\[\[fig:/.test(own) || /\b(the (diagram|graph|grid|figure|axes|ray|wavefronts?)|best fit)\b/i.test(own), meas = /\bmeasure\b/i.test(own);
+    if ((act && pic) || meas){ var f = (own.match(FIGP) || [])[0] || lastFig[q]; if (f) out.push({p: p, q: q, fig: f, own: own}); } });
+  return out;
+}
+function renderSheet(){
+  examMode(false);
+  var d = paperDef(), nm = d.name.replace(/^Jun /, "June ").replace(/^Nov /, "November ").replace(/^Jan /, "January "), L = sheetParts();
+  // a part drawn on the same picture as the part before it ("Draw a best fit curve" after "Plot the data") shares it
+  var body = L.map(function(x, i){ var same = i && L[i - 1].q === x.q && L[i - 1].fig === x.fig, own = same ? x.own.replace(FIGP, "") : x.own;
+    var txt = same || own.indexOf(x.fig) >= 0 ? own : x.fig + "\n\n" + own;
+    return '<div class="pgrp"><div class="ppart"><div class="plab">' + esc(x.p.label) + '</div><div class="pbody">' + para(txt).replace(/_{2,}/g, '<span class="pgap"></span>') + '</div><div class="pmk">(' + x.p.marks + ')</div></div></div>'; }).join("").replace(/<\/div><\/div><div class="pgrp"><div class="ppart"><div class="plab">([^<]*)<\/div><div class="pbody">(?!<figure)/g, '</div><div class="ppart"><div class="plab">$1</div><div class="pbody">');
+  $("#main").innerHTML = '<div class="headrow noprint"><div class="grow">' + back("map", "Back") + '<h1 class="title">' + esc(nm) + ': diagram sheet</h1></div>' +
+      '<button class="btn main" data-print>' + ic("print") + 'Print</button></div>' +
+    '<article class="pdoc"><header class="phead"><p>Pearson Edexcel International GCSE Physics</p><h1>' + esc(nm) + ': diagram sheet</h1><p><b>Print at 100%</b>, not "fit to page", so that measurements on the diagrams are right.</p>' +
+      '<p class="pname">Name<span class="pgap wide"></span></p></header>' + body + '<p class="pend">End of diagram sheet</p></article>';
+}
 function renderPrint(scheme){
   examMode(false);
   var d = paperDef(), qs = {}, order = [], nm = d.name.replace(/^Jun /, "June ").replace(/^Nov /, "November ").replace(/^Jan /, "January ");
@@ -1163,7 +1191,8 @@ document.addEventListener("click", function(e){ if (e.target.closest("[data-prin
 window.COSMOS_VIEWS = {
   route: function(h){
     examMode(false);
-    if (h === "print" || h === "scheme"){ if (!printable()){ location.replace("#paper"); return true; } renderNav(h); renderPrint(h === "scheme"); return true; }
+    if (h === "print" || h === "scheme" || h === "sheet"){ if (!printable() || h === "sheet" && !sheetParts().length){ location.replace("#paper"); return true; }
+      renderNav(h); if (h === "sheet") renderSheet(); else renderPrint(h === "scheme"); return true; }
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
     if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
     if (h === "review"){ RV = RVS.review || (RVS.review = resumeReview()) || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted && !RV.saved) renderReviewResults(); else renderReviewIntro(); return true; }

@@ -5,10 +5,10 @@
    questions available, and two questions whose short recall parts ask nearly the same thing are never both picked.
    The same seed always gives the same test. tools/topic/gen_exam.py counts the marks available the same way
    (exam-index.js "_test"; questions of 3 marks or more), so the student site can tell when a choice can't be filled.
-   GRADE: whether a made test shows an estimated grade is John's call (card open, 24 Dec): false = marks and % only. */
+   GRADE (John, 24 Dec): true = a test of 30 marks or more ends with an estimated grade; under 30, marks and % only. */
 window.CosmosTest = (function () {
   "use strict";
-  var GRADE = false;
+  var GRADE = true;   // John, 24 Dec (card): a made test of 30 marks or more shows an estimated grade, like every timed paper
   function qOf(id) { return id.replace(/(Q\d+).*/, "$1"); }
   /** whole questions from these parts: [{q, parts, skip, marks, calc}] */
   function groups(parts, onPaper) {
@@ -37,7 +37,7 @@ window.CosmosTest = (function () {
     var share = all ? gs.reduce(function (a, g) { return a + g.calc; }, 0) / all : 0;
     gs.forEach(function (g) { g.fresh = !g.parts.some(function (p) { return done(p.id); }); g.r = r(); g.rc = recall(g); });
     var pick = [], got = 0, calc = 0, seen = [];
-    while (got < target - 1) {
+    while (got < (target >= 30 ? target : target - 1)) {   // from 30 marks never short, so the grade rule is kept
       var best = null, bs = 1e9;
       gs.forEach(function (g) {
         if (g.used || got + g.marks > target + 2) return;

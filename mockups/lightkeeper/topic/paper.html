@@ -37,7 +37,7 @@ window.COSMOS_PAGE = {slug: "paper-" + (PAPER_ID || "none"), name: "Past paper",
 if (PAPER_ID) document.write('<script src="papers/' + PAPER_ID + '.js"><\/script>');
 </script>
 <script>if (window.COSMOS_WHOLE){ COSMOS_PAGE.name = COSMOS_WHOLE.name; document.title = "Cosmos · " + COSMOS_WHOLE.name; document.getElementById("pname").textContent = COSMOS_WHOLE.name; }
-if (!/^#(paper|print|scheme)$/.test(location.hash)) history.replaceState(null, "", "#paper");</script>
+if (!/^#(paper|print|scheme|sheet)$/.test(location.hash)) history.replaceState(null, "", "#paper");</script>
 <script src="../data.js"></script><script src="../stars.js"></script><script src="../student.js"></script>
 <script src="../questions/mark.js"></script>
 <script src="../star-rules.js"></script><script src="topic-page.js"></script><script src="../eqglue.js"></script>
@@ -45,6 +45,6 @@ if (!/^#(paper|print|scheme)$/.test(location.hash)) history.replaceState(null, "
 <script src="topic-views.js"></script>
 <script src="../tools.js"></script><script>LKT.rail(0);</script>
 <script>if (window.COSMOS_WHOLE) route(); else { document.getElementById("nav").innerHTML = ""; document.getElementById("main").innerHTML = '<div class="headrow"><div class="grow"><a class="backlink" href="' + (document.getElementById("homeLink").getAttribute("href") === "../home-plain.html" ? "../../student/dashboard.html#exams/papers" : document.getElementById("homeLink").href) + '">Back</a><h1 class="title">This paper isn\'t on the website</h1></div></div>'; }
-window.addEventListener("hashchange", function(){ if (!/^#(paper|print|scheme)$/.test(location.hash)) location.replace("#paper"); });</script>
+window.addEventListener("hashchange", function(){ if (!/^#(paper|print|scheme|sheet)$/.test(location.hash)) location.replace("#paper"); });</script>
 </body>
 </html>
