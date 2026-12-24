@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmos</title>
+<!-- Real-size mock of the Map's core for John (24 Dec): the box the Map page draws into, with made-up results. ?w=&h= set the box, ?story=on|off. -->
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lightkeeper/tokens.css"><link rel="stylesheet" href="galaxy-map.css">
+<style>body{margin:0;background:#03050d}#box{position:relative;border-radius:16px;overflow:hidden}</style>
+</head>
+<body>
+<div id="box"></div>
+<script src="../lightkeeper/data.js"></script><script src="../lightkeeper/star-rules.js"></script><script src="../lightkeeper/stars.js"></script>
+<script src="../lightkeeper/galaxy-layout.js"></script><script src="../lightkeeper/skill-stars.js"></script><script src="galaxy-map.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), box = document.getElementById('box');
+  box.style.width = (+q.get('w') || 1040) + 'px'; box.style.height = (+q.get('h') || 870) + 'px';
+  /* made-up results: a steady pattern from each id, so the mock looks the same every time */
+  function st(id, i) { var h = Math.abs(Math.sin(i * 12.9898 + id.length * 78.233) * 43758.5) % 1; return h < .42 ? 'strong' : h < .7 ? 'started' : 'none'; }
+  var NAMES = ['Forces and motion', 'Electricity', 'Waves', 'Energy resources and energy transfers', 'Solids, liquids and gases', 'Magnetism and electromagnetism', 'Radioactivity and particles', 'Astrophysics'];
+  function sum(t, name, ideas) { return { t: t, name: name, of: ideas.length, ideas: ideas, strong: ideas.filter(function (x) { return x.state === 'strong'; }).length, due: ideas.filter(function (x) { return x.due; }).length }; }
+  var topics = NAMES.map(function (n, i) {
+    var ideas = LK_STARS.filter(function (s) { return s.t === i + 1; }).map(function (s, j) { var x = { id: s.id, name: s.n, state: st(s.id, j + i * 20) }; x.due = x.state === 'strong' && (j + i) % 9 === 4; return x; });
+    return sum(i + 1, n, ideas);
+  });
+  var CORE = { K1: 'strong', K2: 'strong', K3: 'started', K4: 'strong', K5: 'none', K6: 'started', K7: 'strong', K8: 'started', K9: 'none', K10: 'strong', K13: 'strong', K14: 'none', K11: 'strong', K12: 'started', K15: 'none' };
+  var GN = ['Calculations', 'Data and graphs', 'Practical skills', 'Exam technique'];
+  var skills = [1, 2, 3, 4].map(function (k) { return sum('s' + k, GN[k - 1], LK_SKILL_STARS.filter(function (s) { return s.skill === k; }).map(function (s) { return { id: s.id, name: s.n, state: CORE[s.id], due: s.id === 'K11' }; })); });
+  var view = { topic: 0, idea: '', review: false, story: q.get('story') === 'on', launched: true };
+  GalaxyMap.draw(box, view, { topics: topics, skills: skills });
+  addEventListener('resize', function () { GalaxyMap.draw(box, view, { topics: topics, skills: skills }); });
+})();
+</script>
+</body>
+</html>
