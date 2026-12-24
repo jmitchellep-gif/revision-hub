@@ -1,5 +1,28 @@
 /* Skill pages read at a larger size than the rest of the site (John, 22 Dec: text too small). */
 body{--fs:19px;--fs-small:18px;--fs-cap:18px;font-size:var(--fs)}
+/* Light panels (John, 24 Dec: "it's all very dark"): the skills pages take the student view's light colours (the --lt- tokens).
+   topic/topic.css is written in the dark site names, so they are pointed at the light colours here, for these pages only. */
+body{--bg:var(--lt-page);--ink:var(--lt-ink);--mut:var(--lt-soft);--dim:var(--lt-soft);
+  --panel:var(--lt-card);--panel2:var(--lt-card);--panel-solid:var(--lt-card);--edge:var(--lt-line);--edge2:var(--lt-edge-soft);--shade:var(--stu-veil);
+  --main:var(--stu-gold);--main-ink:var(--stu-gold-ink);--change:var(--lt-card);--change-edge:var(--lt-edge);--sel:var(--dash-now);--sel-edge:var(--dash-now);
+  --info:var(--lt-link);--focus:var(--lt-main);--notyet:var(--ans-wrong);--right:var(--ans-right);
+  --ed-bg:var(--lt-mist);--ed-edge:var(--lt-line);--ed-hover-bg:var(--lt-select);--ed-hover-edge:var(--lt-main)}
+/* the student dashboard's dark top bar and sky picture behind the page; everything to read sits on white panels */
+body{background:var(--dash-veil),url(../../student/img/dash-sky.webp) center/cover fixed var(--dash-night)}
+.top{background:var(--dash-bar),url(../../student/img/dash-sky.webp) center 50%/cover var(--dash-night);border-bottom-color:var(--dash-bar-line);color:var(--dash-bar-ink)}
+.top .crumb,.top .who{color:var(--dash-bar-ink)}
+.top .who span{border-color:var(--dash-bar-line)}
+.top a:focus-visible{outline:2px solid var(--dash-now-dot);outline-offset:2px}
+nav#nav{align-self:start;background:var(--lt-card);border-radius:var(--r);padding:6px 8px 10px;box-shadow:var(--lt-shadow)}
+nav a.item.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink)}
+nav a.item.on .id,nav a.item.on .mk{color:var(--dash-now-ink)}
+.seg a.on,.step.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink);box-shadow:none}
+.step.on .sn{border-color:var(--dash-now-ink)}
+.copt.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink)}
+.copt.on .ctext,.copt.on .cval,.copt.on .why{color:var(--dash-now-ink)}
+.box{box-shadow:var(--lt-shadow)}
+.btn.main:hover{background:var(--stu-gold-hover);border-color:var(--stu-gold-hover)}
+.btn:not(.main):not(.done):hover{border-color:var(--lt-main)}
 /* Core skills pages (skills/index.html). Builds on topic/topic.css; colours only from tokens.css. */
 .headrow{margin:0 0 14px;align-items:center}
 .headrow .title .mkp{margin-left:14px;font:600 var(--fs-small) var(--font-body);color:var(--mut);vertical-align:middle;white-space:nowrap}
@@ -150,3 +173,26 @@ nav a.item[href^="#check/"] .id{width:44px;min-width:44px}
 sup{font-size:.7em;line-height:0;vertical-align:.45em}
 nav a.item .id{width:44px;min-width:44px}
 @media (max-width:600px){details.ritem .rb .fbw{margin-top:14px}}
+
+/* right and wrong: a tick on green, a cross on red, and a tinted fill, so the mark is clear at a glance */
+.fb{padding:8px 14px;border-radius:10px;border-left:5px solid;font-weight:800;align-items:center}
+.fb.ok{background:var(--ans-right-fill);border-color:var(--ans-right)} .fb.no{background:var(--ans-wrong-fill);border-color:var(--ans-wrong)}
+.fb.ok svg{color:var(--ans-right)} .fb.no svg{color:var(--ans-wrong)}
+.fb svg{width:24px;height:24px;margin-top:0}
+.copt.right{background:var(--ans-right-fill);border-color:var(--ans-right);box-shadow:inset 0 0 0 1.5px var(--ans-right)}
+.copt.wrong{background:var(--ans-wrong-fill);border-color:var(--ans-wrong);border-style:solid;box-shadow:inset 0 0 0 1.5px var(--ans-wrong)}
+.copt.right .cmk{color:var(--ans-right)} .copt.wrong .cmk{color:var(--ans-wrong)}
+.copt .cmk svg{stroke-width:3}
+details.ritem summary .ok,.hist .h .ok,.result.ok h2 svg,nav a.item .pz svg,.box .chip svg{color:var(--ans-right)}
+details.ritem summary .no,.hist .h .no,.result.no h2 svg{color:var(--ans-wrong)}
+.headrow .chip.passed{border-color:var(--ans-right)}
+/* the page heading sits on the sky, so it reads in the top bar's light ink */
+.headrow .title{color:var(--dash-bar-ink)}
+.headrow .title .rid,.headrow .title .mkp{color:var(--dash-arm2)}
+.headrow .chip.passed{color:var(--dash-bar-ink);border-color:var(--dash-bar-line)}
+.headrow .chip.passed svg{color:var(--dash-bar-ink)}
+/* the five steps sit on the sky too, so each is a small white card */
+.step{background:var(--lt-card);border-color:var(--lt-card)}
+.step.seen{border-color:var(--lt-card)}
+.step.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink)}
+.step[disabled]{opacity:1;background:var(--lt-mist);border-color:var(--lt-mist);color:var(--lt-soft)}
