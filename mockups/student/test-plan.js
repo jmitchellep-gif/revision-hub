@@ -99,7 +99,9 @@ window.TestPlan = (function () {
     function checks() { for (var j = 0; j < M.secure.length; j++) { var b = M.secure[j]; if (!st.used[b[0].star] && sum(b) <= room) { rest(); if (sum(b) > room) return false; put(b[0]); st.used[b[0].star] = 1; return true; } } return false; }
 
     /* nothing known about the topic yet: its diagnostic test finds the gaps */
-    var d = now && T.topic && !(T.skip || []).length && 2 * M.tried < M.of && K.diagnostic(T.topic); if (d && (d.m > len || i === sit)) d = null; if (d) put(d);
+    var d = now && T.topic && !(T.skip || []).length && 2 * M.tried < M.of && K.diagnostic(T.topic); if (d && (d.m > len && 3 * d.m > M.time || i === sit)) d = null;
+    if (!now && st.diag && i !== sit) d = Object.assign({}, st.diag);     // a long one is paused and carried on over the next sessions
+    if (d) { var whole = d.m; d.m = Math.min(whole, room); put(d); st.diag = whole > d.m ? Object.assign({}, d, { m: whole - d.m }) : null; if (st.diag && now) d.why = 'About ' + d.m + ' of ' + whole + ' questions today'; }
     /* something from before, first */
     var most = len < FEW || len < 50 && last ? 1 : len < 50 ? 2 : 3, rev = null;
     if (tight > 1) most = Math.min(most, len < 50 ? 1 : 2);
@@ -114,7 +116,7 @@ window.TestPlan = (function () {
       if (rev) put(rev);
     }
     if (i === sit) { rest(); put(paper(T, marks)); while (room >= 8 && exams(weakest(), 15)); }
-    else if (!d) {
+    else if (!d || !now && room >= 8) {
       if (i === fix) { var w = lost(T); if (sit >= 0) put({ k: 'fix', m: Math.min(10, room), name: 'Corrections' }); else if (w) exams(w.s, 15, 'You lost ' + w.lost + ' of ' + w.of + ' marks on this in your timed test'); }
       var s = len < FEW && rev || last && n > 1 && i ? null : gap();
       if (!s || tight < 2) exams(s || weakest(), tight ? 8 : 15);
@@ -134,7 +136,7 @@ window.TestPlan = (function () {
   function make(T, len, test) {
     var k = today(), l = dates(T).map(function (d) { var i = K.iso(d); return { d: i, m: i === k && len != null ? len : minutes(T, d), done: i === k && len == null && finished(k) }; }), done = l.filter(function (x) { return x.done; });
     l = l.filter(function (x) { return x.m && !x.done; }); if (!l.length && len != null) l = [{ d: k, m: len }];
-    var M = material(T), marks = test ? marksOf(T, l) : 0, sit = sitting(T, l, marks), out = {}, left = l.length ? lay(T, M, l, sit, marks, out, 0) : M.gaps.map(function (b) { return b[0].star; });
+    var M = material(T); M.time = l.reduce(function (n, x) { return n + x.m; }, 0); var marks = test ? marksOf(T, l) : 0, sit = sitting(T, l, marks), out = {}, left = l.length ? lay(T, M, l, sit, marks, out, 0) : M.gaps.map(function (b) { return b[0].star; });
     if (left.length && l.length) {
       left = lay(T, M, l, sit, marks, out, 1); var tight = 1; if (left.length) { left = lay(T, M, l, sit, marks, out, 2); tight = 2; }     // shorter exam questions, then learning before exam questions
       var fresh = function (s) { return !M.L[s].stage && !M.L[s].tries; };

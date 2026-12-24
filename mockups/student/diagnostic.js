@@ -3,7 +3,7 @@
    player.js shows the questions and keeps a test that is part done; this file chooses them and draws the ending. */
 window.Diagnostic = (function () {
   'use strict';
-  var S = Stu, D = S.RULES.diagnostic, KIND = CosmosStars.DIAGNOSTIC, TOPICS = [7];
+  var S = Stu, D = S.RULES.diagnostic, KIND = CosmosStars.DIAGNOSTIC, TOPICS = [1, 2, 3, 4, 5, 6, 7, 8];
 
   /** This topic's saved rows, one for each star tested. A star that another has joined since then has two rows from the same test, which are added together. */
   function rows(t) {
@@ -78,7 +78,7 @@ window.Diagnostic = (function () {
   }
 
   /* ---- pages ---- */
-  var esc = QText.esc, I = Art.icon;
+  var esc = QText.esc, I = Art.icon, named = function (t) { return esc(t).replace(/\S+ = \S+/g, '<span class="nw">$&</span>'); };     // named: an equation in a name stays on one line
   /** The button on the topic page. */
   function button(t) {
     var i = info(t);
@@ -105,8 +105,8 @@ window.Diagnostic = (function () {
     var main = '<p class="lab">' + (S.start(t) ? 'Start here' : 'Next') + '</p><h2>' + esc(a.title) + '</h2><p class="why">' + [a.kind === 'learn' ? '' : a.why, a.len, a.pass].filter(Boolean).map(esc).join('<br>') + '</p>' + parts.gold(a) + '<div class="ors">' + n.slice(1).map(parts.other).join('') + '</div>';
     var missed = stars(t).filter(function (s) { return !S.onStar(s).length; });     // a test submitted before these came up
     var side = '<h2 class="hl">Your ' + S.W.star(2) + '</h2><ul class="pts' + (l.length + missed.length > 4 ? ' two' : '') + '">' + l.map(function (x) {
-      var s = x.r.star; return '<li><a href="#diagnostic/' + t + '/' + s + '">' + Art.stage(L[s]) + '<span><b>' + esc(S.name(s)) + '</b><span>' + S.W.stage(L[s]) + (x.r.asked.length && x.r.asked.length < x.r.of ? ' · <span class="nw">' + (x.r.of - x.r.asked.length) + ' not answered</span>' : '') + '</span></span><b class="sc">' + x.r.got + '/' + x.r.of + '</b>' + I('go') + '</a></li>'; }).concat(missed.map(function (s) {
-      return '<li><a href="#star/' + s + '">' + Art.stage(L[s]) + '<span><b>' + esc(S.name(s)) + '</b><span>Not answered</span></span><b class="sc"></b>' + I('go') + '</a></li>'; })).join('') + '</ul>';
+      var s = x.r.star; return '<li><a href="#diagnostic/' + t + '/' + s + '">' + Art.stage(L[s]) + '<span><b>' + named(S.name(s)) + '</b><span>' + (L[s].stage ? [S.W.stage(L[s])] : []).concat(x.r.asked.length && x.r.asked.length < x.r.of ? '<span class="nw">' + (x.r.of - x.r.asked.length) + ' not answered</span>' : []).join(' · ') + '</span></span><b class="sc">' + x.r.got + '/' + x.r.of + '</b>' + I('go') + '</a></li>'; }).concat(missed.map(function (s) {
+      return '<li><a href="#star/' + s + '">' + Art.stage(L[s]) + '<span><b>' + named(S.name(s)) + '</b><span>Not answered</span></span><b class="sc"></b>' + I('go') + '</a></li>'; })).join('') + '</ul>';
     return parts.head('Diagnostic result', crumbs(t), '<span class="tag">Finished ' + S.when(l[0].r.t) + '</span>') + '<main class="wrap" id="main"><section class="panel result diag"><div class="dn"><div class="sd">' + side + '</div><div class="mn">' + main + '</div></div>' +
       '<div class="end">' + (S.story() && lit ? '<a class="quiet" href="#galaxy/' + t + '">See it in your galaxy' + I('go') + '</a>' : '') + '<a class="line" href="' + (on ? '#plan">Your session' : '#topic/' + t + '">Back to ' + S.TOPICS[t]) + '</a></div></section></main>';
   }

@@ -19,7 +19,7 @@ window.Run = (function () {
   function working(steps, v) {
     return '<div class="work">' + steps.map(function (l) {
       l = String(l); var i = /^\s*= /.test(l) ? l.indexOf('=') : l.indexOf(' = ') + 1;
-      if (!i && !/^\s*= /.test(l) || /, (so|and|because|which) /.test(l)) return '<span class="say">' + eq(l, v) + '</span>';
+      if (!i && !/^\s*= /.test(l) || /, (so|and|because|which) /.test(l) || /:$/.test(l.trim())) return '<span class="say">' + eq(l, v) + '</span>';
       return '<span class="lhs">' + T.rich(l.slice(0, i).trim(), v) + '</span><span class="weq">=</span><span class="rhs">' + T.rich(l.slice(i + 1).trim(), v) + '</span>';
     }).join('') + '</div>';
   }
@@ -247,7 +247,7 @@ window.Run = (function () {
   function draw() {
     if (!run) return ''; if (run.learn) return Learn.frame();
     var i = run.pos, s = run.steps[i], n = run.steps.length, head = title(run), test = isDiag(run), gone = Object.keys(run.done).filter(function (k) { return !run.done[k].suggest; }).length, far = test ? gone / (gone + Diagnostic.coming(run).length) : (i + (run.done[i] || s.k !== 'q' ? 1 : 0)) / n;
-    return '<main class="wrap run" id="main"><section class="panel card" data-type="' + (s.k === 'q' ? find(s).type : s.k) + '"><header class="ph"><h1>' + (run.type === 'check' ? Stu.W.check() + '<span>' + esc(Stu.name(run.star)) + '</span>' : esc(head) + (test ? '<span>' + Stu.TOPICS[run.t] + '</span>' : '')) + '</h1>' +
+    return '<main class="wrap run" id="main"><section class="panel card" data-type="' + (s.k === 'q' ? find(s).type : s.k) + '"><header class="ph"><h1>' + (run.type === 'check' ? (window.Dash && n === Stu.RULES.quick ? 'Quick check' : Stu.W.check()) + '<span>' + esc(Stu.name(run.star)) + '</span>' : esc(head) + (test ? '<span>' + Stu.TOPICS[run.t] + '</span>' : '')) + '</h1>' +
       '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + (test ? 100 : n) + '" aria-valuenow="' + (test ? Math.round(100 * far) : i + 1) + '" aria-label="' + (test ? 'Progress' : (i + 1) + ' of ' + n) + '"><i style="width:' + 100 * far + '%"></i></div><b class="of">' + (test ? 'Question ' + (gone + 1) : (i + 1) + ' of ' + n) + '</b><button class="line stp" data-act="stop">Stop</button></header>' +
       '<div class="bd">' + (s.k === 'q' ? body(i) : lesson(s)) + '</div><footer class="ft">' + foot(i) + '</footer></section></main>';
   }

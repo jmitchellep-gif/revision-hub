@@ -12,7 +12,7 @@
 .dash .nav a:hover,.dash .bar .who:hover{background:color-mix(in srgb,var(--dash-bar-on) 50%,transparent)}.dash .nav [aria-current],.dash .nav [aria-current]:hover{background:var(--dash-bar-on)}
 .navtools{display:none}
 .dash .me{gap:4px}.dash .bar .who{font-size:16px;font-weight:700;padding:0 8px;gap:9px}
-.sty{display:flex;align-items:center;gap:7px;font-size:15px;opacity:.55;padding:0 6px}.sty i{width:34px;height:20px;border-radius:10px;background:var(--dash-switch);position:relative}.sty i:before{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--dash-bar-ink)}
+.sty{display:flex;align-items:center;gap:7px;font-size:15px;opacity:.8;padding:0 6px;min-height:48px;color:inherit}.sty:hover{opacity:1}.sty i{width:34px;height:20px;border-radius:10px;background:var(--dash-switch);position:relative}.sty i:before{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--dash-bar-ink)}
 .d-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--dash-face);color:var(--dash-face-ink);font-weight:800}
 .dash .bar a:focus-visible,.dash .bar button:focus-visible{outline-color:var(--dash-now-dot);outline-offset:0}
 .dash .bar .menu{color:var(--lt-ink)}

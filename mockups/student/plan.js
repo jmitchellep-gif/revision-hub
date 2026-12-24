@@ -129,9 +129,11 @@ window.Plan = (function () {
   /** Key ideas to work on, best first, each as the steps it needs: [improve or learn, check], or just a check. */
   function blocksFor(t) {
     var L = S.life(), out = [], seen = {}, here = function (s) { return !seen[s] && (!t || S.by[s].t === t) && !L[s].fading && !(L[s].wait && L[s].stage) && !S.resting(s); };
-    function add(s, steps) { if (here(s)) { seen[s] = 1; out.push(steps); } }
+    function strong(s) { return NEW && L[s].stage === 3; }     // a check would change nothing until its review is due
+    function add(s, steps) { if (here(s) && !(strong(s) && steps.some(function (x) { return x.k === 'check'; }))) { seen[s] = 1; out.push(steps); } }
     function study(s) { return [item(S.task('learn', s)), checked(s)]; }
-    S.mine.weak.forEach(function (w) { add(w.star, [item(S.improve(w)), checked(w.star)]); });
+    S.mine.weak.forEach(function (w) { add(w.star, strong(w.star) ? [item(S.improve(w))] : [item(S.improve(w)), checked(w.star)]); });
+    Object.keys(S.TOPICS).forEach(function (n) { if (!t || t === +n) S.shorts(+n).forEach(function (s) { if (!strong(s)) add(s, [item(S.lesson(s))].concat(S.lesson(s).kind === 'learn' ? checked(s) : [])); }); });     // what a diagnostic test found, in the order its result page gives
     var h = NEW && Run.held(true); if (h && h.star && /^(learn|check)$/.test(h.type)) add(h.star, h.type === 'learn' ? study(h.star) : [checked(h.star)]);     // one left half way stays in the plan
     S.tasks().sort(function (a, b) { return (a.kind === 'learn' ? 0 : 1) - (b.kind === 'learn' ? 0 : 1); }).forEach(function (x) { if (!x.star || !x.run || x.kind === 'review' || x.kind === 'improve' || x.kind === 'held') return; var l = L[x.star]; if (l.stage || l.tries || l.level >= 4) add(x.star, x.kind === 'learn' || l.stage < 2 && (l.stage || l.tries) ? study(x.star) : [item(x)]); });
     S.STARS.filter(function (x) { return (L[x.id].stage || L[x.id].tries) && !L[x.id].full && scored(x.id) != null; }).sort(function (a, b) { return scored(a.id) - scored(b.id); }).forEach(function (x) { add(x.id, L[x.id].stage < 2 || scored(x.id) < 70 ? study(x.id) : [checked(x.id)]); });
@@ -171,7 +173,7 @@ window.Plan = (function () {
       if (star && (len >= 30 || !blank())) test(star, len < 50 ? 25 : 15);
       two = S.by[star] ? S.by[star].t : t;
       /* the simulation for the idea just learned, if its quiz hasn't been taken; if it has none, the topic's lab */
-      var own = star && !seq.some(function (x) { return x.k === 'lab'; }) && S.labFirst(star), lab = own || S.LABS.filter(function (l) { return l.t === two && !(S.base.labs || {})[two] && !S.starsOf(two).some(function (x) { return S.lastTest(x.id); }) && !seq.some(function (x) { return x.k === 'lab'; }); })[0];
+      var own = star && !seq.some(function (x) { return x.k === 'lab'; }) && S.labFirst(star), lab = own || S.LABS.filter(function (l) { return l.t === two && !(S.base.labs || {})[two] && !S.starsOf(two).some(function (x) { return S.lastTest(x.id); }) && S.starsOf(two).some(function (x) { return S.life()[x.id].stage < 3; }) && !seq.some(function (x) { return x.k === 'lab'; }); })[0];
       if (lab && len >= 50 && room >= 15 && !blank()) { rest(); put(item(own ? S.task('lab', star) : labStep(lab))); }
       for (i = 0; i < 8 && room >= 8; i++) if (!(i % 2 ? study(99, blank() ? two : t) || test(other(two) || other(t), 15) : test(other(two), 15) || study(99, two) || study(99, t))) break;
     }
