@@ -67,23 +67,34 @@ for (const id in R) for (let s = 1; s <= 400; s++) {
   if (new Set(tst.map((it) => it.stem + it.answer)).size < tst.length) bad.push(id + ' seed ' + s + ' Test repeats a question');
   [].concat(rec, L.spot(r), L.doit(r), tst).forEach((it, i) => check(it, id + ' seed ' + s + ' item ' + i));
 }
-// Skill checks (checks-s1.js): COSMOS_CHECK.LENGTH questions, each with an id, nothing repeated, answers short enough to type, the
-// right choice spread over the letters, and check-list.js naming exactly the checks that exist
-for (const f of ['checks-s1.js', 'check-list.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
+// Core skill stars (checks-s1.js, skill-stars.js): each built star's Star check and quick check have the right number of questions for
+// every mix, each with an id, nothing repeated, answers short enough to type, the right choice spread over the letters;
+// and every question template of every skill point passes the same checks on its own
+for (const f of ['checks-s1.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(path.join(dir, '..', 'skill-stars.js'), 'utf8').replace(/^var /mg, 'window.'), ctx);
 const window = ctx.window, CK = window.COSMOS_CHECK, ckKeys = {};
-if (JSON.stringify(window.COSMOS_SKILL_CHECKS) !== JSON.stringify(CK.S1.points)) bad.push('check-list.js does not match the checks built: ' + CK.S1.points.join(', '));
-for (const pt of CK.S1.points) for (let s = 1; s <= 300; s++) {
-  const its = CK[pt].items(rng(s)), w = pt + ' seed ' + s;
-  if (its.length !== CK.LENGTH) bad.push(w + ' has ' + its.length + ' questions');
-  if (new Set(its.map((it) => it.stem)).size < its.length) bad.push(w + ' repeats a question');
-  its.forEach((it) => { n++;
-    if (!it.id || it.id.indexOf(pt + '-') !== 0) bad.push(w + ' question without its id: ' + it.stem);
-    if (it.type === 'num') { const a = String(it.answer); if (/e/.test(a) || a.replace(/[-.]/g, '').length > 7 || !isFinite(it.answer)) bad.push(w + ' answer too long to type: ' + a); }
-    else { const t = it.opts.map((o) => o.fig); if (new Set(t).size < t.length) bad.push(w + ' two choices the same: ' + it.stem); ckKeys[it.answer] = (ckKeys[it.answer] || 0) + 1;
-      if (it.opts.some((o) => o.k !== it.answer && !o.why)) bad.push(w + ' a wrong choice with no reason: ' + it.stem); }
-    if (it.stem.replace(/[⟦⟧]/g, '').length > 90) bad.push(w + ' question too long: ' + it.stem);
-    if ((it.stem.match(/⟦/g) || []).length !== (it.stem.match(/⟧/g) || []).length) bad.push(w + ' unmatched ⟦ ⟧: ' + it.stem);
-  });
+for (const id of Object.keys(CK.STARS)) { const k = window.LK_SKILL_STARS.find((x) => x.id === id);
+  if (!k || JSON.stringify(k.pts) !== JSON.stringify(CK.STARS[id].points)) bad.push(id + ': its skill points differ from skill-stars.js'); }
+const builtQs = Object.keys(CK.STARS);
+function itemOK(it, pt, w) { n++;
+  if (!it.id || it.id.indexOf(pt + '-') !== 0) bad.push(w + ' question without its id: ' + it.stem);
+  if (it.type === 'num') { const a = String(it.answer); if (/e/.test(a) || a.replace(/[-.]/g, '').length > 7 || !isFinite(it.answer)) bad.push(w + ' answer too long to type: ' + a);
+    if (it.work && it.work[2] && it.work[2][1].replace(/\u00a0/g, '').split(' ')[0] !== a) bad.push(w + ' working ends on another value: ' + it.stem); }
+  else { const t = it.opts.map((o) => o.fig); if (new Set(t).size < t.length) bad.push(w + ' two choices the same: ' + it.stem); ckKeys[it.answer] = (ckKeys[it.answer] || 0) + 1;
+    if (it.opts.some((o) => o.k !== it.answer && !o.why)) bad.push(w + ' a wrong choice with no reason: ' + it.stem); }
+  if (it.stem.replace(/[⟦⟧]/g, '').length > 90) bad.push(w + ' question too long: ' + it.stem);
+  if ((it.stem.match(/⟦/g) || []).length !== (it.stem.match(/⟧/g) || []).length) bad.push(w + ' unmatched ⟦ ⟧: ' + it.stem);
+}
+for (const pt of CK.S1.points) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 150; s++) itemOK(CK[pt].T[k](rng(s)), pt, pt + ' ' + k + ' seed ' + s);
+for (const id of builtQs) {
+  const K = CK.STARS[id];
+  for (const mix of [[3, 5, 2], [5, 4, 1], [1, 5, 4], [2, 2, 1], [1, 3, 1], [1, 2, 2]]) for (let s = 1; s <= 200; s++) {
+    const its = K.items(rng(s), mix), w = id + ' ' + mix + ' seed ' + s, want = mix[0] + mix[1] + mix[2];
+    if (its.length !== want) bad.push(w + ' has ' + its.length + ' questions, not ' + want);
+    if (new Set(its.map((it) => it.stem)).size < its.length) bad.push(w + ' repeats a question');
+    if (its.some((it) => K.points.indexOf(it.id.split('-')[0]) < 0)) bad.push(w + ' has a question from another star');
+    its.forEach((it) => itemOK(it, it.id.split('-')[0], w));
+  }
 }
 if (['A', 'B', 'C'].some((k) => (ckKeys[k] || 0) < 100)) bad.push('Skill checks: the right choice is not spread over the letters ' + JSON.stringify(ckKeys));
 const rt = ranks[0] + ranks[1] + ranks[2];

@@ -33,13 +33,20 @@
     list.push({ star: rung.point, kind, part: rung.id, got, of, pass, auto: true, date: today(), t: Date.now(), who: WHO });
     save('lk-skills-results', list);
   }
-  /** a Skill check: scored out of COSMOS_CHECK.LENGTH, no pass mark; asked = [question id, 1 or 0] so a miss can come back with new numbers */
-  function recordCheck(c, items, ans) {
-    const list = load('lk-skills-results', []), asked = items.map((it, j) => [it.id, right(it, ans[j]) ? 1 : 0]);
-    list.push({ star: c.point, kind: 'Skill check', part: c.id, got: asked.filter(a => a[1]).length, of: items.length, auto: true, date: today(), t: Date.now(), who: WHO, asked });
+  /* ---- core skill stars (John, 24 Dec): the same rules as a physics star, worked out by star-rules.js from these rows ---- */
+  const SKS = window.LK_SKILL_STARS || [], CS = window.CosmosStars, KSTARS = CHECKS.STARS || {};
+  function starRows(id) { return load('lk-skills-results', []).filter(x => x.star === id && x.kind === 'Star check' && (x.who || null) === (WHO || null)); }
+  function target() { const st = window.LK_STUDENT && window.LK_STUDENT.student; return (st && +st.target) || 6; }
+  function starNow(id) { return CS ? CS.star(starRows(id), target(), Date.now()) : { stage: 0 }; }
+  const rowId = (k, t) => k + '-' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  /** a Star check (10 questions) or quick check (5): asked = [question id, 1 or 0, the answer given] */
+  function recordStar(k, items, ans) {
+    const list = load('lk-skills-results', []), t = Date.now(), asked = items.map((it, j) => [it.id, right(it, ans[j]) ? 1 : 0, ans[j] == null ? '' : String(ans[j])]);
+    list.push({ id: rowId(k.id, t), star: k.id, kind: 'Star check', part: k.id, got: asked.filter(a => a[1]).length, of: items.length, auto: true, date: today(), t, who: WHO, asked });
     save('lk-skills-results', list);
   }
-  function checksOf(c) { return load('lk-skills-results', []).filter(x => x.kind === 'Skill check' && x.star === c.point && (x.who || null) === (WHO || null)); }
+  /** a finished Learn set: it never changes the star's stage */
+  function recordLearned(k) { const l = load('lk-learned', []), t = Date.now(); l.push({ id: rowId(k.id + '-learn', t), star: k.id, t }); save('lk-learned', l); }
 
   /* ---- fresh numbers each time ---- */
   function newSeed() { return (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0; }
@@ -124,13 +131,13 @@
       return '<a class="item' + (r.id === cur ? ' on' : '') + '" href="#' + r.id + '"' + (built ? '' : ' data-uc="' + esc(r.id + ' ' + r.name) + '"') + '>' +
         '<span class="id">' + r.id + '</span><span class="nm">' + esc(r.name) + '</span>' +
         (p.pass ? '<span class="pz ok" title="Passed ' + esc(fmtDay(p.pass)) + '">' + I.ok + '</span>' : '<span class="mk">Mk ' + r.mk + '</span>') + '</a>';
-    }).join(''), s1 = (CHECKS.S1 ? '<h2>S1 Calculations</h2><div class="sub">Skill checks</div>' + CHECKS.S1.points.map(id => {
-      const c = CHECKS[id], last = checksOf(c).pop();
-      return '<a class="item' + (id === cur ? ' on' : '') + '" href="#check/' + id + '"><span class="id">' + id + '</span><span class="nm">' + esc(c.name) + '</span>' +
-        '<span class="mk' + (last ? '' : ' none') + '">' + (last ? last.got + '/' + last.of : '0/' + (CHECKS.LENGTH || 5)) + '</span></a>';
-    }).join('') : '');
+    }).join(''), s1 = SKS.length ? '<h2>S1 Calculations</h2>' + SKS.filter(k => k.skill === 1).map(k => {
+      const built = !!KSTARS[k.id], st = built ? starNow(k.id) : null;
+      return '<a class="item' + (k.id === cur ? ' on' : '') + '" href="#star/' + k.id + '"' + (built ? '' : ' data-uc="' + esc(k.n) + '"') + '><span class="id">' + k.id + '</span><span class="nm">' + esc(k.n) + '</span>' +
+        (st && st.stage ? '<span class="mk">' + esc(CS.STAGES[st.stage].replace(' star', '')) + '</span>' : '') + '</a>';
+    }).join('') : '';
     // the group the student is in comes first, so on a phone its strip starts with it
-    n.innerHTML = (/^S/.test(cur) ? s1 + s2.replace('<h2>', '<h2 class="other">') : s2 + s1.replace('<h2>', '<h2 class="other">')) + '<h2 class="other">Other skills</h2>' + OTHER.filter(o => !(CHECKS.S1 && o[0] === 'S1')).map(o =>
+    n.innerHTML = (/^K/.test(cur) ? s1 + s2.replace('<h2>', '<h2 class="other">') : s2 + s1.replace('<h2>', '<h2 class="other">')) + '<h2 class="other">Other skills</h2>' + OTHER.filter(o => !(SKS.length && o[0] === 'S1')).map(o =>
       '<a class="item" href="#" data-uc="' + esc(o[1]) + '"><span class="id">' + o[0] + '</span><span class="nm">' + esc(o[1]) + '</span></a>').join('');
   }
 
@@ -153,8 +160,8 @@
 
   function render() {
     const m = document.getElementById('main'), rung = S.rung;
-    const cr = document.getElementById('homeCrumb'); if (cr) cr.nextSibling.textContent = S.mode === 'check' ? ' › Core skills › Calculations' : ' › Core skills › Drawing graphs';
-    m.innerHTML = S.mode === 'check' ? checkHead(S.check) + check(S.check) : head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
+    const cr = document.getElementById('homeCrumb'); if (cr) cr.nextSibling.textContent = S.mode === 'star' ? ' › Core skills › Calculations' : ' › Core skills › Drawing graphs';
+    m.innerHTML = S.mode === 'star' ? starHead(S.star) + (S.sub === 'learn' ? starLearn(S.star) : starCheck(S.star)) : head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
     fitFigs(); capFigs();
     const f = m.querySelector('input.tx'); if (f && !f.disabled) f.focus();
   }
@@ -323,16 +330,45 @@
     return '<section class="box tbox">' + qitem(it, j, itemBody(it, j, false), foot, false) + '</section>';
   }
 
-  /* ---- Skill check: one skill point, CHECKS.LENGTH questions, marked at the end like a Test, its score feeds the Quizzes bar ---- */
-  function checkHead(c) {
-    return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + c.id + '</span>' + esc(c.name) + '</h1></div></div>';
+  /* ---- a core skill star: Learn (practice with feedback after each answer), then its Star check of 10, then quick checks of 5 ---- */
+  function starHead(k) {
+    const st = starNow(k.id), word = CS && st.stage ? CS.STAGES[st.stage] + (st.fading ? ', fading' : '') : '';
+    return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + k.id + '</span>' + esc(k.name) + '</h1></div>' +
+      (word ? '<span class="chip passed">' + esc(word) + '</span>' : '') +
+      '<div class="seg" role="tablist"><a role="tab" href="#star/' + k.id + '" class="' + (S.sub === 'learn' ? 'on' : '') + '">Learn</a>' +
+      '<a role="tab" href="#star/' + k.id + '/check" class="' + (S.sub === 'check' ? 'on' : '') + '">' + (starKind(k).quick ? 'Quick check' : 'Star check') + '</a></div></div>';
   }
-  function check(c) {
+  /** what the next check is: a Star check until the star is lit, then quick checks (star-rules.js says when one counts) */
+  function starKind(k) {
+    const st = starNow(k.id), R = CS ? CS.RULES : { check: 10, quick: 5 };
+    if (st.stage < 2) return { quick: false, n: R.check, lock: st.full ? tomorrow() : null };
+    return { quick: true, n: R.quick, lock: st.quick ? null : st.fading ? null : st.wait ? tomorrow() : st.due ? isoOf(st.due) : tomorrow() };
+  }
+  function isoOf(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function counts(k, n) { return CS ? CS.mixOf(CS.mix(starRows(k.id), target()), n) : [Math.round(n * 0.3), n - Math.round(n * 0.3) - Math.round(n * 0.2), Math.round(n * 0.2)]; }
+  function starLearn(k) {
+    if (!S.items) { S.items = k.items(rng(), counts(k, 5)); S.ans = {}; S.done = {}; S.i = 0; }
+    let b;
+    if (S.i >= S.items.length) {
+      const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
+      b = '<div class="result sc"><h2>' + got + ' out of ' + S.items.length + '</h2></div>' +
+        '<div class="after"><button class="btn main" data-act="more">More questions</button><a class="btn" href="#star/' + k.id + '/check">' + (starKind(k).quick ? 'Quick check' : 'Star check') + '</a></div>';
+    } else {
+      const it = S.items[S.i], j = S.i, done = S.done[j];
+      const foot = '<div class="after">' + (done ? '<button class="btn main" data-act="nextq">Next</button>'
+        : it.type !== 'choice' ? '<button class="btn main" data-act="check" data-j="' + j + '"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>Check</button>' : '') + '</div>';
+      b = qitem(it, j, itemBody(it, j, true), foot, done, done ? '<div class="fbw">' + fbOf(it, S.ans[j]) + '</div>' : '');
+    }
+    return '<section class="box lbox">' + b + '</section>';
+  }
+  function starCheck(k) {
+    const kind = starKind(k), name = kind.quick ? 'quick check' : 'Star check';
     if (!S.items) {
-      const prev = checksOf(c).slice(-3).reverse();
-      return '<section class="box tbox"><div class="stats"><div class="stat"><b>10</b><span>questions</span></div></div>' +
+      const prev = starRows(k.id).slice(-3).reverse();
+      return '<section class="box tbox"><div class="stats"><div class="stat"><b>' + kind.n + '</b><span>questions</span></div></div>' +
         (prev.length ? '<div class="hist">' + prev.map(t => '<span class="h">' + esc(fmtDay(t.date)) + ' · ' + t.got + ' out of ' + t.of + '</span>').join('') + '</div>' : '') +
-        '<div class="after"><button class="btn main" data-act="start">Start the check</button></div></section>';
+        '<div class="after">' + (kind.lock ? '<button class="btn main" disabled>' + I.lock + 'Next ' + name + ' ' + esc(fmtDay(kind.lock)) + '</button>'
+          : '<button class="btn main" data-act="start">Start the ' + name + '</button>') + '</div></section>';
     }
     if (S.i >= S.items.length) return testResult(null);
     const it = S.items[S.i], j = S.i, last = j + 1 >= S.items.length;
@@ -340,11 +376,13 @@
     return '<section class="box tbox">' + qitem(it, j, itemBody(it, j, false), foot, false) + '</section>';
   }
 
+  /** under a check's score: what the star is now */
+  function starAfter() { const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ' is now ' + ['a nebula', 'a protostar', 'an igniting star', 'a main-sequence star'][st.stage] + '.</p>' : ''; }
   function testResult(rung) {
-    const got = S.items.filter((it, j) => right(it, S.ans[j])).length, chk = S.mode === 'check', ok = !chk && got >= PASS_TEST;
+    const got = S.items.filter((it, j) => right(it, S.ans[j])).length, chk = S.mode === 'star', ok = !chk && got >= PASS_TEST;
     S.review = true;
     const out = '<section class="box tbox"><div class="result ' + (chk ? 'sc' : ok ? 'ok' : 'no') + '"><h2>' + (chk ? '' : ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': passed' : '') + '</h2>' +
-      (ok || chk ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
+      (chk ? starAfter() : ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
         const opt = k => { const o = it.opts.find(x => x.k === k); return it.texts && o ? k + ', ' + o.t : k; };
@@ -354,7 +392,7 @@
           '<span class="rq">' + stemHTML(it.stem) + '</span><span class="ry"><span>' + keepUnit(sup(esc(yours))) + '</span>' + (g ? '' : '<span>Answer: ' + keepUnit(sup(esc(key))) + '</span>') + '</span>' + I.more + '</summary>' +
           '<div class="rb">' + qitem(it, j, itemBody(it, j, true), '', true, '<div class="fbw">' + fbOf(it, a) + '</div>').replace(/<p class="q" data-check="question">.*?<\/p>/, '') + '</div></details>';
       }).join('') +
-      (chk ? '<div class="after"><button class="btn main" data-act="again-check">Try again with new numbers</button></div></section>' : '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>');
+      (chk ? '<div class="after"><a class="btn main" href="#star/' + S.star.id + '/check" data-act="back">Done</a></div></section>' : '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>');
     S.review = false;
     return out;
   }
@@ -376,7 +414,7 @@
     if (pk && !pk.disabled) {
       const [j, k] = pk.dataset.pick.split(':'), it = S.items[+j];
       S.ans[+j] = k;
-      if (S.mode === 'learn' && it.type === 'choice') S.done[+j] = true;   // a choice in Learn is marked as soon as it is made
+      if ((S.mode === 'learn' || S.mode === 'star' && S.sub === 'learn') && it.type === 'choice') S.done[+j] = true;   // a choice in Learn is marked as soon as it is made
       render(); return;
     }
     const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
@@ -387,6 +425,9 @@
       const j = +b.dataset.j; if (S.items[j].type === 'num') grab();
       if (!ready(S.items[j], S.ans[j])) return;
       S.done[j] = true; render();
+    } else if (act === 'nextq' && S.mode === 'star') {
+      S.i++; if (S.i >= S.items.length) recordLearned(S.star);
+      render(); window.scrollTo(0, 0);
     } else if (act === 'nextq') {
       S.i++;
       if (S.i >= S.items.length && S.step < 4) { startStep(S.step + 1); return; }
@@ -398,8 +439,8 @@
       }
       render();
     } else if (act === 'again') startStep(4);
-    else if (act === 'again-check') { S.items = S.check.items(rng()); S.ans = {}; S.done = {}; S.i = 0; render(); window.scrollTo(0, 0); }
-    else if (act === 'start' && S.mode === 'check') { S.items = S.check.items(rng()); S.ans = {}; S.done = {}; S.i = 0; render(); }
+    else if (act === 'more') { S.items = null; render(); window.scrollTo(0, 0); }
+    else if (act === 'start' && S.mode === 'star') { const n = starKind(S.star).n; S.items = S.star.items(rng(), counts(S.star, n)); S.ans = {}; S.done = {}; S.i = 0; render(); }
     else if (act === 'start') {
       // the Test in progress is kept, so leaving part-way and coming back today carries on with the same questions
       const seed = newSeed(); S.items = S.rung.test(rng(seed)); S.ans = {}; S.done = {}; S.i = 0;
@@ -409,7 +450,7 @@
       if (S.items[S.i].type === 'num') grab();
       if (!ready(S.items[S.i], S.ans[S.i])) return;
       S.done[S.i] = true; S.i++;
-      if (S.mode === 'check') { if (S.i >= S.items.length) { recordCheck(S.check, S.items, S.ans); nav(S.check.id); } render(); window.scrollTo(0, 0); return; }
+      if (S.mode === 'star') { if (S.i >= S.items.length) { recordStar(S.star, S.items, S.ans); nav(S.star.id); } render(); window.scrollTo(0, 0); return; }
       setProg(S.rung.id, p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; });
       if (S.i >= S.items.length) {
         const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
@@ -454,10 +495,11 @@
   });
 
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1)) || '8.3', m = /^(\d+\.\d+)(\/test)?$/.exec(h), ck = /^check\/(S\d\.\d+)$/.exec(h);
-    if (ck && CHECKS[ck[1]]) {   // #check/S1.13: the Skill check for one skill point
-      if (!S || S.mode !== 'check' || S.check.id !== ck[1]) S = { mode: 'check', check: CHECKS[ck[1]], rung: null, items: null, i: 0, ans: {}, done: {} };
-      nav(ck[1]); render(); navShow(); window.scrollTo(0, 0); return;
+    const h = decodeURIComponent(location.hash.slice(1)) || '8.3', m = /^(\d+\.\d+)(\/test)?$/.exec(h), ks = /^star\/(K\d+)(\/check)?$/.exec(h);
+    if (ks && KSTARS[ks[1]]) {   // #star/K3 its Learn, #star/K3/check its Star check or quick check
+      const sub = ks[2] ? 'check' : 'learn';
+      if (!S || S.mode !== 'star' || S.star.id !== ks[1] || S.sub !== sub || sub === 'check' && S.i >= (S.items || []).length) S = { mode: 'star', star: KSTARS[ks[1]], sub, rung: null, items: null, i: 0, ans: {}, done: {} };
+      nav(ks[1]); render(); navShow(); window.scrollTo(0, 0); return;
     }
     const id = m && RUNGS[m[1]] ? m[1] : '8.3', mode = m && m[2] ? 'test' : 'learn';
     if (!S || !S.rung || S.rung.id !== id || S.mode !== mode) { S = { rung: RUNGS[id], mode, step: 0, reached: 0, items: null, i: 0, ans: {}, done: {} }; if (mode === 'learn') S.reached = prog(id).pass ? 4 : 0;
