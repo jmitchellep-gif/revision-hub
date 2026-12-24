@@ -18,7 +18,7 @@ window.TopicSpace = (function () {
   /** One of the four. With a single thing in it, the whole panel is the button. first marks the one to start with. */
   function part(k, name, side, items, first) {
     var h = '<h2>' + I({ learn: 'book', quiz: 'tick', exam: 'paper', lab: 'lab' }[k]) + name + '</h2>' + (side ? '<p>' + side + '</p>' : '');
-    if (items.length === 1) return items[0].replace('class="tp-i"', 'class="tp-p tp-1' + (first ? ' tp-f' : '') + '"').replace(/>(.*)<\/(a|button)>$/, function (x, inner, tag) { return '>' + h + '<span>' + inner.replace('<b>' + name + '</b>', '') + '</span></' + tag + '>'; });
+    if (items.length === 1) return items[0].replace('class="tp-i', 'class="tp-p tp-1' + (first ? ' tp-f' : '')).replace(/>(.*)<\/(a|button|div)>$/, function (x, inner, tag) { return '>' + h + '<span>' + inner.replace('<b>' + name + '</b>', '') + '</span></' + tag + '>'; });
     return '<section class="tp-p">' + h + '<div>' + items.join('') + '</div></section>';
   }
   function exams(t, k) { var c = ((window.COSMOS_EXAM_INDEX || {})[t] || {})[k]; return c ? c[LK_ROUTE === '4SD0' ? 1 : 0] : 0; }
@@ -27,14 +27,15 @@ window.TopicSpace = (function () {
   /** The timed topic review: one question on each specification point, then about as many exam marks, at a minute a mark. */
   function reviewMins(t) { return Math.round(S.minutes(2 * S.starsOf(t).reduce(function (n, s) { return n + s.pts.length; }, 0)) / 5) * 5; }
 
-  /** The quick quiz always moves key ideas on (John, 24 Dec: everything has an outcome): five questions on each of three, each judged by itself as in
-      any mixed review. Due ones first, then the lowest latest quiz, then new ones in order. On a topic not started it is the diagnostic test, where there is one. */
+  /** A quick check, five questions on each of up to three key ideas that have had their check (John, 24 Dec): due ones first, then the weakest. Every one of
+      them can change (his rule: everything has an outcome). On a topic not started it is the diagnostic test, where there is one. */
   function quick(t) {
-    var L = S.life(), F = D.facts(t).ideas, share = function (x) { return x.quiz ? x.quiz.got / x.quiz.of : 2; }, l;
+    var L = S.life(), F = D.facts(t).ideas, share = function (x) { return x.quiz ? x.quiz.got / x.quiz.of : 2; }, l, soon;
     if (Diagnostic.info(t) && !F.some(function (x) { return L[x.id].stage || L[x.id].tries; })) return item('Diagnostic test', 'Finds where to start', { act: 'diagnostic', t: t });
-    l = F.filter(function (x) { return !S.resting(x.id) && (x.due || L[x.id].stage < 3 && !L[x.id].full); }).sort(function (a, b) { return !!b.due - !!a.due || share(a) - share(b); }).slice(0, 3);
-    if (!l.length) return item('Quick quiz', 'All strong, none to review', 'none');
-    return item('Quick quiz', (l.every(function (x) { return x.due; }) ? 'Reviews ' : l.some(function (x) { return x.quiz; }) ? 'Improves ' : 'Starts ') + count(l.length, 'key idea'), { run: l.length === 1 ? { type: 'check', star: l[0].id } : { type: 'mixed', stars: l.map(function (x) { return x.id; }) } });
+    l = F.filter(function (x) { return L[x.id].quick && !L[x.id].full && !S.resting(x.id); }).sort(function (a, b) { return !!b.due - !!a.due || share(a) - share(b); }).slice(0, 3);
+    soon = F.filter(function (x) { return L[x.id].stage === 3 && !x.due; }).map(function (x) { return L[x.id].due; }).sort(function (a, b) { return a - b; })[0];
+    if (!l.length) return item('Quick check', F.some(function (x) { return L[x.id].wait; }) ? 'From tomorrow' : soon ? 'Next due ' + S.date(soon) : 'After your first check', 'none');
+    return item('Quick check', (l.every(function (x) { return x.due; }) ? 'Reviews ' : 'Improves ') + count(l.length, 'key idea'), { run: l.length === 1 ? { type: 'check', star: l[0].id } : { type: 'mixed', stars: l.map(function (x) { return x.id; }) } });
   }
 
   function whole(t) {
@@ -45,12 +46,12 @@ window.TopicSpace = (function () {
       part('lab', 'Simulation', '', [lab ? item('Simulation', lab.n, { href: '../lightkeeper/sims/' + lab.f + '?route=' + LK_ROUTE }) : item('Simulation', 'Under construction')]);
   }
   function one(t, id) {
-    var L = S.life()[id], c = S.lastCheck(id), m = D.facts(t).ideas.filter(function (x) { return x.id === id; })[0].exam, lab = Pages.lab(t, id), n = S.checkLength(id);
+    var L = S.life()[id], c = S.lastQuiz(id), last = S.lastTest(id), m = D.facts(t).ideas.filter(function (x) { return x.id === id; })[0].exam, lab = Pages.lab(t, id), own = lab && COSMOS_LAB_TESTS.indexOf(id) >= 0, n = S.checkLength(id);
     var first = L.fading ? 'quiz' : L.stage === 3 ? 'exam' : (!c || c.got / c.of < .5) && !(S.mine.learned[id] > (c ? c.t : 0)) ? 'learn' : S.labFirst(id) ? 'lab' : 'quiz';
     return part('learn', 'Learn', '', [item('Learn', S.learnMins(id) + ' min', { run: { type: 'learn', star: id } })], first === 'learn') +
-      part('quiz', 'Quiz', c ? '<b>' + c.got + ' / ' + c.of + '</b> · ' + S.date(c.t) : '', [item('Quiz', (L.fading ? 'To review · ' : '') + n + ' questions · ' + n + ' min', { run: { type: 'check', star: id } })], first === 'quiz') +
+      (!own || L.stage === 3 || L.quick ? part('quiz', 'Quiz', c ? '<b>' + c.got + ' / ' + c.of + '</b> · ' + S.date(c.t) : '', [L.stage === 3 && !L.fading ? item('Quiz', 'Quick check due ' + S.date(L.due), 'none') : item('Quiz', (L.quick ? 'Quick check · ' : 'Check · ') + n + ' questions', { run: { type: 'check', star: id } })], first === 'quiz') : '') +
       part('exam', 'Exam questions', m.of ? '<b>' + m.got + ' / ' + m.of + '</b> marks' : '', [item('Exam questions', count(exams(t, id), 'question'), go(t, id))], first === 'exam') +
-      (lab ? part('lab', 'Simulation', '', [item('Simulation', esc(lab.name) + ' · ' + S.RULES.lab + ' questions', { href: lab.url })], first === 'lab') : '');
+      (lab ? part('lab', 'Simulation', last ? '<b>' + last.got + ' / ' + last.of + '</b> · ' + S.date(last.t) : '', [item('Simulation', esc(lab.name) + (own && L.stage < 3 ? ' · Check, ' + S.RULES.check + ' questions' : ''), { href: lab.url })], first === 'lab') : '');
   }
 
   function panel(t, id, M) {

@@ -55,8 +55,8 @@ window.Run = (function () {
   function lessonSteps(p, s) { var L = Stu.LEARN[p]; return [{ k: 'idea', pt: p, star: s }].concat(L.ex ? [{ k: 'ex', pt: p, star: s }] : []); }
   function make(o) {
     var r = { type: o.type, t: o.t, star: o.star, stars: o.stars, pt: o.pt, pos: 0, resp: {}, done: {}, part: {}, order: {}, at: Date.now() }, s = o.star;
-    if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); r.need = Stu.life()[s].fading ? Stu.RULES.review : Stu.RULES.light; }
-    if (o.type === 'mixed') r.steps = M.shuffle([].concat.apply([], o.stars.map(function (x) { return check(x, 5); })));
+    if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); r.need = Stu.life()[s].quick ? Stu.RULES.review : Stu.RULES.light; }
+    if (o.type === 'mixed') r.steps = M.shuffle([].concat.apply([], o.stars.map(function (x) { return check(x, Stu.RULES.quick); })));
     if (isDiag(o)) r.steps = Diagnostic.build(o.t, pool(stars(o)[0]), function (x) { return past(x).seen; }).map(function (x) { return q(x.item, x.variant); });
     if (o.type === 'learn' && Learn.has(s)) { r.steps = Learn.steps(s); r.learn = Learn.begin(s); }     // learn.js draws these
     else if (o.type === 'learn') r.steps = [].concat.apply([], Stu.by[s].pts.map(function (p) { return lessonSteps(p, s); }));
@@ -89,7 +89,7 @@ window.Run = (function () {
     }); keep();
   }
   function lost() { Stu.starting = false; document.getElementById('page').innerHTML = '<main class="wrap" id="main"><section class="panel lost"><h1>The questions didn\'t load</h1><p>Check your connection.</p><button class="gold" data-act="reload">Try again</button></section></main>'; }
-  function title(r) { return { diagnostic: 'Diagnostic test', check: Stu.W.check() + ': ' + (r.star ? Stu.name(r.star) : ''), mixed: window.Dash && !(r.stars || []).every(function (s) { return (r.before && r.before[s] || Stu.life()[s]).fading; }) ? 'Quick quiz' : 'Mixed review', learn: 'Learn ' + (r.star ? Stu.name(r.star) : ''), practise: 'Practise ' + (r.star ? Stu.name(r.star) : ''), improve: r.pt ? Stu.point(r.pt) : '' }[r.type]; }
+  function title(r) { return { diagnostic: 'Diagnostic test', check: (r.type === 'check' && window.Dash && (r.steps ? r.steps.length : r.of) === Stu.RULES.quick ? 'Quick check' : Stu.W.check()) + ': ' + (r.star ? Stu.name(r.star) : ''), mixed: window.Dash ? 'Quick check' : 'Mixed review', learn: 'Learn ' + (r.star ? Stu.name(r.star) : ''), practise: 'Practise ' + (r.star ? Stu.name(r.star) : ''), improve: r.pt ? Stu.point(r.pt) : '' }[r.type]; }
 
   /* ---- marking ---- */
   function scored() { return run.steps.map(function (s, i) { return s.k === 'q' && run.done[i] && !run.done[i].suggest ? { i: i, s: s, ok: run.done[i].ok } : null; }).filter(Boolean); }

@@ -66,6 +66,9 @@ window.Stu = (function () {
   /** Stretch questions right out of those answered, on one star or a whole topic, in words; nothing until one has been answered. A fact only: never a grade. */
   function stretch(of) { var x = CosmosStars.stretch(results().filter(function (r) { return typeof of === 'number' ? by[r.star] && by[r.star].t === of : r.star === of; }), window.COSMOS_STRETCH); return x.of ? 'Stretch questions: ' + x.got + ' of ' + x.of + ' right' : ''; }
   function lastCheck(s) { return onStar(s).filter(function (r) { return r.kind === 'Star check' || r.kind === 'Lab check' || r.kind === CosmosStars.DIAGNOSTIC; }).pop(); }
+  /** The newest check or quick check on a star outside its simulation, and the newest in it. */
+  function lastQuiz(s) { return onStar(s).filter(function (r) { return r.kind === 'Star check' || r.kind === CosmosStars.DIAGNOSTIC || r.kind === 'Lab check' && !CosmosStars.labTest(r); }).pop(); }
+  function lastTest(s) { return onStar(s).filter(CosmosStars.labTest).pop(); }
   /** Stars whose newest result is a diagnostic test that fell short: unlit ones first, then in course order. start = the one to begin with. */
   function shorts(t) {
     var L = life(), l = starsOf(t).filter(function (s) { var r = onStar(s.id).pop(); return r && r.kind === CosmosStars.DIAGNOSTIC && !CosmosStars.passedDiagnostic(r); }).map(function (s) { return s.id; });
@@ -102,19 +105,27 @@ window.Stu = (function () {
   /** What it takes, said before a check starts. */
   function pass(s) {
     var L = life()[s], n = checkLength(s);
-    if (L.fading) return Math.ceil(n * RULES.review / 100) + '/' + n + ' ' + (story ? 'restores it' : 'keeps it strong');
-    return L.stage < 2 ? need(n) + (story ? ' lights it' : ' moves it on') : L.stage === 2 ? Math.ceil(n * RULES.strong / 100) + '/' + n + (story ? ' makes it main-sequence' : ' makes it strong') : '';
+    if (L.fading) return need(n, RULES.review) + (story ? ' restores it' : ' keeps it strong');
+    return L.stage === 3 ? '' : L.quick ? need(n, 100) + rises(L) : need(n, RULES.strong) + (story ? ' makes it main-sequence' : ' makes it strong');
   }
-  function checkLength() { return RULES.quiz; }
-  /** The simulation for a star, or null. done = its own quiz has been taken: a round is shared out between the stars a section covers, so a result on any of them counts. */
+  function rises(L) { return L.stage === 2 ? (story ? ' makes it main-sequence' : ' makes it strong') : (story ? ' moves it up a stage' : ' moves it on'); }
+  /** What comes next for a star that isn't strong, said on its result: a quick check from tomorrow, once it has had its check. */
+  function then(s) { var L = life()[s]; return L.wait ? 'From tomorrow, ' + need(RULES.quick, 100) + ' on a quick check' + rises(L) : pass(s); }
+  /** A quick check where one would count now; if not, the check itself. */
+  function checkLength(s) { return life()[s].quick ? RULES.quick : RULES.check; }
+  /** The simulation for a star, or null. */
   function lab(s) {
     var m = (window.COSMOS_LAB_MAP || {})[SLUGS[by[s].t]], l = m && m.stars[s] && m.stars[s][0]; if (!l) return null;
-    var same = Object.keys(m.stars).filter(function (x) { return m.stars[x].some(function (y) { return y.sim === l.sim; }); });
-    return { name: l.name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + l.sim + '&mode=explore&from=' + s,
-      done: !!(base.labs || {})[by[s].t] || results().some(function (r) { return r.kind === 'Lab check' && same.indexOf(r.star) >= 0; }) };
+    return { name: l.name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + l.sim + '&mode=explore&from=' + s };
   }
-  /** The simulation is where to go next until it has been done (John, 24 Dec): its quiz has twice the questions. Null once it has, or when nothing is left to raise. */
-  function labFirst(s) { var l = lab(s), L = life()[s]; return l && !l.done && L.stage < 3 && !L.full ? l : null; }
+  /** Where a star's check is, if it is in a simulation (John, 24 Dec): null for one whose simulation has no test of its own, one that is strong, or one ready for a quick check. */
+  function labFirst(s) { var L = life()[s]; return L.stage < 3 && !L.quick && (window.COSMOS_LAB_TESTS || []).indexOf(s) >= 0 ? lab(s) : null; }
+  /** The quiz to offer on some stars, best first, after flashcards or notes: a quick check on the ones ready for one, or else the first check not taken yet. Null if there is nothing to gain today. */
+  function offer(l) {
+    var L = life(), q = l.filter(function (s) { return L[s].quick && !resting(s); }).slice(0, 3), s = l.filter(function (x) { return L[x].stage < 3 && !L[x].wait; })[0];
+    if (q.length) return { btn: 'Quick check', run: q.length === 1 ? { type: 'check', star: q[0] } : { type: 'mixed', stars: q } };
+    return s ? Object.assign(task('check', s), { btn: 'Check ' + name(s) }) : null;
+  }
   /** Minutes for a lesson: our estimates, longer for the stars that have a full one (learn-radioactivity.js). */
   var LESSON = { S51: 8, S52: 14, S53: 12, S55: 14, S56: 8, S57: 8, S58: 8, S59: 8 };
   function learnMins(s) { return LESSON[s] || 2 * by[s].pts.length + 1; }
@@ -137,11 +148,12 @@ window.Stu = (function () {
     var said = c ? 'Your last check was ' + c.got + '/' + c.of + ' ' + when(c.t) : '';
     if (kind === 'review') return { kind: kind, star: s, title: 'Review ' + n, why: why === 'missed' || !c ? said : (story ? 'This star is fading. ' : 'Due for review. ') + 'You last passed it ' + when(c.t), len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or review ' + n };
     if (kind === 'learn') return { kind: kind, star: s, title: 'Learn ' + n, why: said || (lv ? 'You rated this ' + lv : ''), len: mins(learnMins(s)), m: learnMins(s), btn: 'Start learning', run: { type: 'learn', star: s }, or: 'Or learn ' + n };
-    if (kind === 'lab') { var b = lab(s); return { kind: kind, star: s, title: b.name + ' simulation', why: 'For ' + n, len: RULES.lab + ' questions at the end', btn: 'Open the simulation', href: b.url, or: 'Or open the ' + b.name + ' simulation' }; }
+    if (kind === 'lab') { var b = lab(s); return { kind: kind, star: s, title: b.name + ' simulation', why: 'For ' + n, len: 'With its check: ' + RULES.check + ' questions', pass: pass(s), m: 15, btn: 'Open the simulation', href: b.url, or: 'Or open the ' + b.name + ' simulation' }; }
     if (kind === 'exam') return { kind: kind, star: s, title: 'Exam questions on ' + n, why: CosmosStars.word(L, story) + ' in ' + T, len: '', btn: 'Open the questions', href: examUrl(s), or: 'Or try exam questions on ' + n };
+    if (!L.fading && labFirst(s)) return task('lab', s);     // its check is in the simulation
     var y = kind === 'confirm' && lv ? 'You rated this ' + lv + (L.tries && latest(s).state === 'judged' ? '. Your latest result is ' + latest(s).pct + '%' : L.tries && latest(s).answers ? '. ' + latest(s).answers + (latest(s).answers === 1 ? ' answer' : ' answers') + ' so far' : L.stage ? '' : ', with no results yet')
       : c ? said : 'Next in ' + T;
-    return { kind: 'check', star: s, title: 'Check ' + n, why: y, len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or check ' + n };
+    return { kind: 'check', star: s, title: (L.quick ? 'Quick check: ' : 'Check ') + n, why: y, len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or check ' + n };
   }
   function improve(w) {
     return { kind: 'improve', star: w.star, title: point(w.pt), why: 'You lost ' + (w.of === 1 ? 'the mark' : w.lost + ' of ' + w.of + ' marks') + ' here ' + when(w.t), len: '5 steps · ' + mins(5), btn: 'Improve this now', run: { type: 'improve', star: w.star, pt: w.pt, missed: w.missed }, or: 'Or improve ' + point(w.pt) };
@@ -199,7 +211,7 @@ window.Stu = (function () {
   }
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
-    save: save, life: life, latest: latest, lastCheck: lastCheck, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
+    save: save, life: life, latest: latest, lastCheck: lastCheck, lastQuiz: lastQuiz, lastTest: lastTest, offer: offer, then: then, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
     learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, lab: lab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, minutes: minutes, load: load, LEARN: LEARN,
     setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };

@@ -2,6 +2,9 @@
    {topic slug: {file, name, stars: {star: [{sim, name, does, also}]}}}; sim = the section's id inside the lab.
    A star left out here shows "Under construction" for its lab. Radioactivity's topic page keeps its own list, with what each section does, in
    topic/radioactivity-stars.js; here it has only what the student website needs. */
+/* Stars whose section's Check asks all ten of its questions about that one star (John, 24 Dec: each simulation test covers one star). The student website sends
+   students to the simulation for these stars' checks; the others have a check of their own until their test is split. Add a star here when its test is ready. */
+window.COSMOS_LAB_TESTS = ["S10", "S11", "S12", "S69", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59"];
 window.COSMOS_LAB_MAP = (function(){
   var L = {
     motion: "Motion graphs", push: "Resultant force", lift: "Lift-off", air: "Air resistance", fma: "F = ma", fall: "Coming home",

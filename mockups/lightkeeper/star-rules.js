@@ -1,8 +1,11 @@
 /* Cosmos star rules, for the website and the hub's teacher view. After changing this file run
    node hub/tools/make-star-list.js, which copies it to hub/script/Stars.js for Google.
    Works out each star's stage from a student's saved results. John, 23 Dec 2026: one scale for checks, simulation quizzes and the
-   diagnostic test. Out of 10: 0 is a nebula, 1 to 4 a protostar, 5 to 8 igniting, 9 or 10 main-sequence (out of 5: 0, 1 or 2, 3 or 4, 5), the same for every
-   target grade. The target grade sets how hard a star's first questions are instead (mix, below). A main-sequence star then fades
+   diagnostic test. Out of 10: 0 is a nebula, 1 to 4 a protostar, 5 to 8 igniting, 9 or 10 main-sequence the same for every
+   target grade. John, 24 Dec: a star's check is the ten-question test at the
+   end of its simulation, and each test covers one star. A star whose simulation has no test of its own has a check of ten questions by itself. A quick check, five
+   questions, is for afterwards: it brings back a star that has faded, and on a later day than the check all five right moves a star up one stage
+   (ours, put to John; RULES.up switches it off). The diagnostic test, exam marks and teachers' exams can ignite a star but no more (ours; RULES.whole switches that back). A main-sequence star then fades
    after 1 day, 3 days, 1 week, 1 month and so on. Every mark and gap is in RULES below and nowhere else. What John decided and what Claude suggested: docs/decisions.md, "Lighting a star".
 
    A result: {id, t (ms), star:"S51", kind:"Star check"|"Exam question"|"Topic review"|"Lab check"|"Diagnostic test"|"Mixed practice"|"Teacher exam",
@@ -12,8 +15,10 @@ var CosmosStars = (function () {
   var DAY = 86400000;
   var RULES = {
     light: 50,                           // % that ignites a star. Below it, anything right makes a protostar and nothing right leaves a nebula
-    strong: 90,                          // % that makes a main-sequence star, the same for every target grade
-    quiz: 5, lab: 10,                    // questions in a quiz on one star, and in a simulation's own quiz (John, 24 Dec)
+    strong: 90,                          // % on a check that makes a main-sequence star, the same for every target grade
+    check: 10, quick: 5,                 // questions in a star's check, in its simulation or by itself, and in a quick check afterwards (John, 24 Dec)
+    up: true,                            // all right on a quick check, on a later day than the last check, moves a star up one stage
+    whole: false,                        // true: the diagnostic test, exam marks and teachers' exams can make a main-sequence star too, as John chose on 23 Dec
     strongMin: 5,                        // from at least this many questions or marks
     review: 80,                          // % that restores a fading star: 4 out of 5
     gaps: [1, 3, 7, 30, 90, 180, 365],   // days until a main-sequence star fades; each passed review moves one along, a failed one goes back one.
@@ -25,7 +30,7 @@ var CosmosStars = (function () {
       easier: { from: 1, of10: [5, 4, 1] }, middle: { from: 5, of10: [3, 5, 2] }, harder: { from: 8, of10: [1, 5, 4] }
     },
     reviewsADay: 3,                      // most fading stars Home offers in a day
-    checksADay: 2,                       // checks and simulation quizzes, together, that count for one star in a day; reviews of a fading star always count
+    checksADay: 2,                       // checks that count for one star in a day; reviews of a fading star and checks in a simulation always count
     judge: { star: 5, topic: 10, topicStars: 3, teacher: 10 },   // Shown as an early result until there are this many answers (questions or marks) on a star,
                                          // or on a topic across at least topicStars stars. One teacher-marked piece with this many marks on a topic judges it by itself
     good: { at6: 70, min: 55, max: 85, perGrade: 5 }     // only for comparing confidence with results, never for a stage
@@ -49,9 +54,14 @@ var CosmosStars = (function () {
   function dayOf(t) { return Math.floor((t + 8 * 3600000) / DAY); }   // school days run on Malaysian time
   function dayStart(d) { return d * DAY - 8 * 3600000; }
 
+  /** A star's check: ten questions, by itself or in its simulation. A shorter simulation row is a star's own share of one, saved before 24 Dec. */
+  function labTest(r) { return r.kind === 'Lab check' && r.of >= RULES.check; }
+  function quickOne(r) { return (r.kind === 'Star check' || r.kind === 'Mixed practice') && r.of < RULES.check; }
+  function isCheck(r) { return labTest(r) || r.kind === 'Star check' && r.of >= RULES.check; }
+
   /** One star's history (any order) -> where it stands at time `now`. exam = the exam date in ms, if one is set. */
   function star(results, target, now, exam) {
-    var s = { lit: false, main: false, gap: 0, due: null, passed: null, reviewed: null, failed: false, any: false, tries: 0, last: null, passes: [] };
+    var s = { lit: false, checked: false, at: 0, right: false, main: false, gap: 0, due: null, passed: null, reviewed: null, failed: false, any: false, tries: 0, last: null, passes: [] };
     var recentExam = [], seenPart = {}, checksOn = {};
     var list = (results || []).filter(function (r) { if (r.of > 0 && r.got > 0) s.any = true; return r.of > 0 && (r.kind !== DIAGNOSTIC || passedDiagnostic(r)); }).sort(function (a, b) { return a.t - b.t; });
 
@@ -63,8 +73,10 @@ var CosmosStars = (function () {
       s.due = dayStart(day); s.passes.push({ t: t, days: day - s.passed });
     }
     function back(t) { s.failed = true; s.gap = Math.max(-1, s.gap - 1); s.due = Math.min(s.due, t); s.passes.push({ t: t, back: true }); }
+    /** May a quick check move the star up at time t? It has had its check, and not on this day. */
+    function rise(t) { return RULES.up && s.checked && !s.main && dayOf(t) > s.at; }
     /** One piece of evidence. own = the student marked it: it can restore a fading star, but never light or raise one. True if it changed the star. */
-    function count(t, got, of, own) {
+    function count(t, got, of, own, kind) {
       if (fading(t)) {
         if (reaches(got, of, RULES.review)) { s.gap = Math.min(RULES.gaps.length - 1, s.gap + 1); setDue(t); s.reviewed = s.passed; return true; }
         if (!s.failed) back(t);     // back one gap, once each time it fades
@@ -72,8 +84,14 @@ var CosmosStars = (function () {
       }
       if (own) return false;
       if (s.main) return false;                  // not fading yet: practice
+      if (quickOne({ kind: kind, of: of }) && s.checked) {
+        if (!rise(t) || got < of) return false;
+        s.at = dayOf(t); if (!s.lit) { s.lit = s.right; return false; }
+        s.main = true; s.gap = 0; setDue(t); return true;
+      }
+      if (isCheck({ kind: kind, of: of })) { s.checked = true; s.at = dayOf(t); }
       if (reaches(got, of, RULES.light)) s.lit = true;
-      if (of >= RULES.strongMin && reaches(got, of, RULES.strong)) { s.lit = s.main = true; s.gap = 0; setDue(t); return true; }
+      if (reaches(got, of, RULES.strong) && (isCheck({ kind: kind, of: of }) || RULES.whole && ['Star check', 'Lab check', 'Mixed practice'].indexOf(kind) < 0 && of >= RULES.strongMin)) { s.lit = s.main = true; s.gap = 0; setDue(t); return true; }
       return false;
     }
 
@@ -90,25 +108,28 @@ var CosmosStars = (function () {
         var g = 0, o = 0;
         recentExam.forEach(function (x) { g += x.got; o += x.of; });
         // a few exam marks never make a main-sequence star fade: only a check or a teacher's exam does
-        if (o >= EXAM_MARKS && (!s.main || fading(r.t) && reaches(g, o, RULES.review)) && count(r.t, g, o, !r.auto)) recentExam = [];
+        if (o >= EXAM_MARKS && (!s.main || fading(r.t) && reaches(g, o, RULES.review)) && count(r.t, g, o, !r.auto, r.kind)) recentExam = [];
         return;
       }
-      if (r.kind === 'Teacher exam') { if (r.of >= EXAM_MARKS) count(r.t, r.got, r.of); return; }
+      if (r.kind === 'Teacher exam') { if (r.of >= EXAM_MARKS) count(r.t, r.got, r.of, false, r.kind); return; }
       if (r.kind === DIAGNOSTIC) {               // taken once a topic, so it doesn't use up the day's checks
-        if (!fading(r.t) || reaches(r.got, r.of, RULES.review)) count(r.t, r.got, r.of);
+        if (!fading(r.t) || reaches(r.got, r.of, RULES.review)) count(r.t, r.got, r.of, false, r.kind);
         return;
       }
-      if (!fading(r.t)) {                        // the daily limit is for checks, not for reviews of a fading star
+      if (!fading(r.t) && !labTest(r)) {         // the daily limit isn't for reviews of a fading star or checks in a simulation
         var d = dayOf(r.t);
         checksOn[d] = (checksOn[d] || 0) + 1;
         if (checksOn[d] > RULES.checksADay) return;     // practice
       }
-      count(r.t, r.got, r.of);
+      count(r.t, r.got, r.of, false, r.kind); if (r.got) s.right = true;
     });
 
     var recent = list.slice(-3), g3 = 0, o3 = 0;
     recent.forEach(function (r) { g3 += r.got; o3 += r.of; });
     return {
+      checked: s.checked,                                // has had its check
+      quick: fading(now) || rise(now),                   // a quick check would count now
+      wait: s.checked && !s.main && !rise(now),          // had its check, or moved up, today: the next step on it is tomorrow's
       stage: s.main ? 3 : s.lit ? 2 : s.any ? 1 : 0,     // nothing right yet: still a nebula, however many tries
       fading: fading(now),
       due: s.due, gap: s.main ? RULES.gaps[Math.max(0, s.gap)] : null, passes: s.passes,     // for drawing: each pass and the gap it set {t, days}, and each failed review {t, back}
@@ -178,7 +199,7 @@ var CosmosStars = (function () {
   function nextSteps(stars, state, now) {
     var steps = [], used = {};
     function add(kind, s, why) { if (!used[s.id]) { used[s.id] = 1; steps.push({ kind: kind, star: s.id, why: why }); } }
-    function pick(test, sort) { var l = stars.filter(function (s) { return !used[s.id] && !state[s.id].full && test(state[s.id], s); }); return sort ? l.sort(sort) : l; }
+    function pick(test, sort) { var l = stars.filter(function (s) { return !used[s.id] && !state[s.id].full && !(state[s.id].wait && state[s.id].stage) && test(state[s.id], s); }); return sort ? l.sort(sort) : l; }
     function late(a, b) { return state[a.id].due - state[b.id].due; }
     var today = dayOf(now), done = stars.filter(function (s) { return state[s.id].reviewed === today; }).length;
     pick(function (x) { return x.fading; }, late).slice(0, Math.max(0, RULES.reviewsADay - done)).forEach(function (s) { add('review', s, state[s.id].failed ? 'missed' : 'due'); });
@@ -197,6 +218,6 @@ var CosmosStars = (function () {
     return steps;
   }
 
-  return { DAY: DAY, DIAGNOSTIC: DIAGNOSTIC, passedDiagnostic: passedDiagnostic, STAGES: STAGES, PLAIN: PLAIN, word: word, lightMark: lightMark, reaches: reaches, mix: mix, mixOf: mixOf, stretch: stretch, RULES: RULES, dayOf: dayOf, star: star, rating: rating, flag: flag, all: all, nextSteps: nextSteps };
+  return { DAY: DAY, DIAGNOSTIC: DIAGNOSTIC, passedDiagnostic: passedDiagnostic, labTest: labTest, isCheck: isCheck, STAGES: STAGES, PLAIN: PLAIN, word: word, lightMark: lightMark, reaches: reaches, mix: mix, mixOf: mixOf, stretch: stretch, RULES: RULES, dayOf: dayOf, star: star, rating: rating, flag: flag, all: all, nextSteps: nextSteps };
 })();
 if (typeof module !== 'undefined') module.exports = CosmosStars;

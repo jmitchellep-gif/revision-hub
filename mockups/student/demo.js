@@ -58,13 +58,13 @@ window.StudentDemo = (function () {
       out.results.push(r);
     }
     stars.forEach(function (s) {
-      var j = seen[s.t] = (seen[s.t] == null ? 0 : seen[s.t] + 1), T = DATA[id][s.t - 1], c = T[0][j], k = pick(id + s.id, 97), of, first, back = [1, 4, 11, 41];
-      if (c === '1') add(s.id, 3 + k % 12, 'Star check', k % 2 ? 3 : 2, 10);
-      if (c === '2') { of = k % 2 ? 10 : 5; add(s.id, 6 + k % 30, 'Star check', Math.round(of * [.5, .6, .6, .7, .8][k % 5]), of); }
-      if (c === '3') { first = [12.4, 13.4, 16.4, 20.4, 24.4][k % 5]; add(s.id, first, 'Star check', 9 + k % 2, 10); back.filter(function (d) { return d < first; }).forEach(function (d, i) { add(s.id, first - d, 'Star check', i % 2 ? 5 : 4, 5); }); }
+      var j = seen[s.t] = (seen[s.t] == null ? 0 : seen[s.t] + 1), T = DATA[id][s.t - 1], c = T[0][j], k = pick(id + s.id, 97), first, back = [1, 4, 11, 41], CK = (window.COSMOS_LAB_TESTS || []).indexOf(s.id) >= 0 ? 'Lab check' : 'Star check';     // where this star's check is
+      if (c === '1') add(s.id, 3 + k % 12, CK, k % 2 ? 3 : 2, 10);
+      if (c === '2') add(s.id, 6 + k % 30, CK, [5, 6, 6, 7, 8][k % 5], 10);
+      if (c === '3') { first = [12.4, 13.4, 16.4, 20.4, 24.4][k % 5]; add(s.id, first, CK, 9 + k % 2, 10); back.filter(function (d) { return d < first; }).forEach(function (d, i) { add(s.id, first - d, 'Star check', i % 2 ? 5 : 4, 5); }); }
       if (c === 'F') {
-        if (id === 'chloe') { add(s.id, 13.4, 'Star check', 9, 10); add(s.id, 12.4, 'Star check', 4, 5); add(s.id, 4.2, 'Star check', 2, 5); }
-        else { first = 20.4 + k % 3; add(s.id, first, 'Star check', 9, 10); add(s.id, first - 1, 'Star check', 5, 5); add(s.id, first - 4, 'Star check', 4, 5); }     // the next review came round while they were away
+        if (id === 'chloe') { add(s.id, 13.4, CK, 9, 10); add(s.id, 12.4, 'Star check', 4, 5); add(s.id, 4.2, 'Star check', 2, 5); }
+        else { first = 20.4 + k % 3; add(s.id, first, CK, 9, 10); add(s.id, first - 1, 'Star check', 5, 5); add(s.id, first - 4, 'Star check', 4, 5); }     // the next review came round while they were away
       }
       if (T[3][j]) s.pts.forEach(function (p) { out.ratings[p] = T[3][j]; });
     });

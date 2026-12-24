@@ -95,9 +95,9 @@ window.Pages = (function () {
     var facts = function (a) { return '<p class="why">' + a.filter(Boolean).map(esc).join('<br>') + '</p>'; };
     var learn = weak ? facts([S.point(weak.pt), S.improve(weak).why]) + gold(S.improve(weak)) + '<button class="quiet" data-run="' + put({ type: 'learn', star: id }) + '">All of ' + esc(S.name(id)) + '</button>' :
       '<ul class="plain">' + s.pts.map(function (p) { return '<li>' + esc(S.point(p)) + '</li>'; }).join('') + '</ul>' + gold({ btn: 'Start learning', run: { type: 'learn', star: id } });
-    if (lab) learn += link(lab.url, esc(lab.name) + ' in the ' + S.TOPICS[s.t] + ' Lab' + I('go'), 'quiet');
+    if (lab && t.kind !== 'lab') learn += link(lab.url, esc(lab.name) + ' in the ' + S.TOPICS[s.t] + ' Lab' + I('go'), 'quiet');
     var due = L.stage === 3 && !L.fading ? 'Next review ' + S.date(L.due) : '';
-    var chk = facts([c ? 'Your last check was ' + c.got + '/' + c.of + ' ' + S.when(c.t) : 'No checks yet', S.stretch(id), due, L.full ? 'Two checks done today, so another is practice' : '', S.questions(S.checkLength(id)), S.pass(id)]) + gold({ btn: 'Start the check', run: { type: 'check', star: id } });
+    var chk = facts([c ? 'Your last check was ' + c.got + '/' + c.of + ' ' + S.when(c.t) : 'No checks yet', S.stretch(id), due, L.full ? 'Two checks done today, so another is practice' : '', S.questions(S.checkLength(id)), S.pass(id)]) + gold(t.kind === 'lab' ? t : { btn: 'Start the check', run: { type: 'check', star: id } });
     var exm = facts([o ? g + ' of ' + o + ' marks so far' : 'None tried yet']) + gold({ btn: 'Open the questions', href: S.examUrl(id) });
     return head(esc(S.name(id)), '<a href="#topic/' + s.t + '">' + Art.topic(s.t) + S.TOPICS[s.t] + '</a>', '<span class="tag">' + Art.stage(L) + S.W.stage(L) + '</span>') +
       '<main class="wrap" id="main"><section class="panel star"><div class="cf"><h2>Confidence</h2>' + (window.Dash ? rated(L.level, id, s.t) : rate(L.level, id)) + (window.Dash ? link('#results/quiz/' + s.t + '/' + id, 'Your results' + I('go'), 'quiet res') : '<button class="quiet res" data-act="results" data-star="' + id + '">Your results' + I('go') + '</button>') + '</div>' +
@@ -117,11 +117,10 @@ window.Pages = (function () {
     var L = S.life()[id], story = S.story(), a = story ? (L.stage === 2 ? 'an ' : 'a ') : '', nm = (story ? CosmosStars.STAGES : CosmosStars.PLAIN)[L.stage].toLowerCase(), next = L.due && !L.fading ? 'Next review ' + S.date(L.due) : '';
     if (b.fading && !L.fading) return ['up', story ? 'Restored' : 'Strong again', next];
     if (b.fading) return ['', 'Review still due', Math.ceil(5 * S.RULES.review / 100) + '/5 ' + (story ? 'restores it. It stays lit until then' : 'keeps it strong')];
-    if (L.stage > b.stage && L.stage > 1 && !(window.Dash && L.stage === 2 && b.stage === 1)) return ['up', 'Now ' + a + nm, L.stage === 3 ? next : S.need(S.RULES.quiz, S.RULES.strong) + ' makes it ' + (story ? 'a main-sequence star' : 'strong')];
+    if (L.stage === 3) return b.stage < 3 ? ['up', 'Now ' + a + nm, next] : ['', story ? 'Main-sequence star' : 'Strong', next];
     if (b.full) return ['', 'Practice', 'Two checks already done today'];
-    if (L.stage === 3) return ['', story ? 'Main-sequence star' : 'Strong', next];
-    if (L.stage === 2) return ['', 'Still ' + a + nm, S.need(S.RULES.quiz, S.RULES.strong) + ' makes it ' + (story ? 'a main-sequence star' : 'strong')];
-    return ['', story ? 'Not lit yet' : 'Started', S.need(S.checkLength(id)) + ' ' + (story ? 'lights this star' : 'moves it on')];
+    if (L.stage === 2) return [L.stage > b.stage ? 'up' : '', (L.stage > b.stage && !(window.Dash && b.stage) ? 'Now ' : 'Still ') + a + nm, S.then(id)];
+    return ['', story ? 'Not lit yet' : 'Started', S.then(id)];
   }
   function result() {
     var r = S.last; if (!r) try { r = S.last = JSON.parse(sessionStorage.getItem('cs-last-' + S.id)); } catch (e) {}
@@ -140,9 +139,8 @@ window.Pages = (function () {
     } else {
       var again = r.type !== 'check' && r.type !== 'mixed' && r.star && !(L[r.star].stage === 3 && !L[r.star].fading) && !L[r.star].full;
       next = again ? S.task(L[r.star].fading ? 'review' : 'check', r.star, L[r.star].failed ? 'missed' : L[r.star].stage === 2 ? 'raise' : '') : S.tasks().filter(function (z) { return z.star !== r.star; })[0];
-      var sim = window.Dash && r.star && r.type !== 'improve' && S.labFirst(r.star), quiz = again && next;
-      if (sim) next = S.task('lab', r.star); else if (again && r.type === 'improve') next.title = next.title.replace(/^(Review|Check) /, 'Check ') + ' again';
-      big = '<p class="lab">Next</p><h2>' + esc(next.title) + '</h2><p class="why">' + esc(next.why) + (next.len ? '<br>' + esc(next.len) : '') + (next.pass ? '<br>' + esc(next.pass) : '') + '</p>' + gold(next) + (sim && quiz ? '<button class="or" data-run="' + put(quiz.run) + '"><span>Or check it now: ' + quiz.len.split(' · ')[0] + '</span>' + I('go') + '</button>' : '');
+      if (again && r.type === 'improve') next.title = next.title.replace(/^Review /, 'Quick check: ') + (next.kind === 'check' ? ' again' : '');
+      big = '<p class="lab">Next</p><h2>' + esc(next.title) + '</h2><p class="why">' + esc(next.why) + (next.len ? '<br>' + esc(next.len) : '') + (next.pass ? '<br>' + esc(next.pass) : '') + '</p>' + gold(next);
     }
     if (r.type === 'mixed') side = '<h3>' + 'Your ' + ['', '', 'two ', 'three '][r.stars.length] + S.W.star(r.stars.length) + '</h3><ul class="pts">' + r.stars.map(function (s) { var c = S.lastCheck(s), ch = change(s, r.before[s]); return '<li><a href="#star/' + s + '">' + Art.stage(L[s]) + '<span><b>' + esc(S.name(s)) + '</b><span>' + ch[1] + (ch[2] && ch[0] ? ' · ' + ch[2] : '') + '</span></span><b class="sc">' + c.got + '/' + c.of + '</b>' + I('go') + '</a></li>'; }).join('') + '</ul>';
     var rest = r.type === 'mixed' ? weak.slice(1) : r.pts;

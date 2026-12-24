@@ -86,7 +86,7 @@ All by John, 7 to 16 Dec 2026.
 
 | Decision | Why |
 | --- | --- |
-| **Star check** (one name only): questions from that star only. Every check is 5 questions, and a simulation's quiz is 10 (John, 24 Dec). Stop early once a pass is impossible. | Short, focused retrieval; interleaving is kept for topic reviews. |
+| **Star check** (one name only): questions from that star only. The check is 10 questions, in the star's simulation where it has a test of its own; a 5-question quick check comes afterwards (John, 24 Dec). Stop early once a pass is impossible. | Short, focused retrieval; interleaving is kept for topic reviews. |
 | Failed check → learning mode → Star check at the end; a pass relights **at once** but fades within 24 h; a fresh **next-day** check makes it stick. Always worded positively ("Lit! One more look tomorrow keeps it bright."), never as a penalty. | Delayed retrieval is what makes learning stick (spacing effect). |
 | Rewards pay for **rescues** (fail, fix, pass the delayed check), never for re-checking stars that are already bright and not due. | Stops quiz farming. |
 | **Spot the error** is a core activity (flawed calculation, wrong explanation, mislabelled diagram, misconception, wrong graph). Asks for the *first* mistake. | John and his students enjoy it; it targets common exam errors. |

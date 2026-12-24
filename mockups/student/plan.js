@@ -82,7 +82,7 @@ window.Plan = (function () {
   var KIND = { check: ['Check'], review: ['Review'], mixed: ['Review'], learn: ['Learn'], improve: ['Improve'], practise: ['Practise'], diagnostic: ['Diagnostic'], rate: ['Rate'], exam: ['Exam questions'], lab: ['Lab'], rest: ['Break'], end: ['Finish'], paper: ['Timed test'] };
   function tested(k) { return k === 'check' || k === 'review' || k === 'mixed'; }
   function item(t) {
-    var s = t.star, k = t.kind === 'confirm' ? 'check' : t.kind, n = t.name || (k === 'improve' ? S.point(t.run.pt) : s ? S.name(s) : S.TOPICS[t.t]);
+    var s = t.star, k = t.kind === 'confirm' ? 'check' : t.kind, n = t.name || (k === 'lab' && s ? t.title : k === 'improve' ? S.point(t.run.pt) : s ? S.name(s) : S.TOPICS[t.t]);
     var m = t.m || (k === 'check' || k === 'review' ? S.checkLength(s) : k === 'learn' ? 2 * S.by[s].pts.length + 1 : k === 'rate' ? 2 : k === 'exam' ? 10 : k === 'lab' ? 15 : 5);
     return { k: k, star: s, t: s ? S.by[s].t : t.t || 0, m: m, title: k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : t.title, name: n, why: t.why, run: t.run, href: t.href, key: k + (k === 'improve' ? t.run.pt : s || t.t || '') };
   }
@@ -128,7 +128,7 @@ window.Plan = (function () {
   function scored(s) { var x = S.latest(s); return x.state === 'judged' ? x.pct : null; }
   /** Key ideas to work on, best first, each as the steps it needs: [improve or learn, check], or just a check. */
   function blocksFor(t) {
-    var L = S.life(), out = [], seen = {}, here = function (s) { return !seen[s] && (!t || S.by[s].t === t) && !L[s].fading && !S.resting(s); };
+    var L = S.life(), out = [], seen = {}, here = function (s) { return !seen[s] && (!t || S.by[s].t === t) && !L[s].fading && !(L[s].wait && L[s].stage) && !S.resting(s); };
     function add(s, steps) { if (here(s)) { seen[s] = 1; out.push(steps); } }
     function study(s) { return [item(S.task('learn', s)), checked(s)]; }
     S.mine.weak.forEach(function (w) { add(w.star, [item(S.improve(w)), checked(w.star)]); });
@@ -171,8 +171,8 @@ window.Plan = (function () {
       if (star && (len >= 30 || !blank())) test(star, len < 50 ? 25 : 15);
       two = S.by[star] ? S.by[star].t : t;
       /* the simulation for the idea just learned, if its quiz hasn't been taken; if it has none, the topic's lab */
-      var own = star && S.labFirst(star), lab = own || S.LABS.filter(function (l) { return l.t === two && !(S.base.labs || {})[two] && !S.starsOf(two).some(function (x) { return (S.lab(x.id) || {}).done; }); })[0];
-      if (lab && len >= 50 && room >= 15 && !blank()) { rest(); put(item(own ? { kind: 'lab', t: two, title: own.name + ' simulation', name: own.name + ' simulation', why: 'For ' + S.name(star), href: own.url } : labStep(lab))); }
+      var own = star && !seq.some(function (x) { return x.k === 'lab'; }) && S.labFirst(star), lab = own || S.LABS.filter(function (l) { return l.t === two && !(S.base.labs || {})[two] && !S.starsOf(two).some(function (x) { return S.lastTest(x.id); }) && !seq.some(function (x) { return x.k === 'lab'; }); })[0];
+      if (lab && len >= 50 && room >= 15 && !blank()) { rest(); put(item(own ? S.task('lab', star) : labStep(lab))); }
       for (i = 0; i < 8 && room >= 8; i++) if (!(i % 2 ? study(99, blank() ? two : t) || test(other(two) || other(t), 15) : test(other(two), 15) || study(99, two) || study(99, t))) break;
     }
     if (!NEW) seq.forEach(function (x) { if (x.k === 'exam' && room > 0) { var m = x.m; size(x, Math.min(25, x.m + room)); room -= x.m - m; } });     // spare minutes go to exam questions; if they can't, the session ends early instead of being padded
@@ -194,6 +194,7 @@ window.Plan = (function () {
     return tidy(seq.filter(function (s) {
       if (s.k === 'learn') return !after(S.mine.learned[s.star]);
       if (s.k === 'improve') return S.mine.weak.some(function (w) { return w.pt === s.run.pt; });
+      if (s.k === 'lab' && s.star) { var test = S.lastTest(s.star); return !(test && after(test.t)); }
       return !(tested(s.k) && (s.run.stars || [s.star]).every(function (x) { var c = S.lastCheck(x); return c && after(c.t); }));
     }));
   }

@@ -44,8 +44,8 @@ window.TopicMap = (function () {
   /** What to do next on a topic: a review that is due, then the lowest latest quiz, then the first key idea not started. */
   function next(t) {
     var l = D.facts(t).ideas.filter(function (x) { return !S.resting(x.id); }), up = S.tasks().map(function (x) { return x.run && x.kind !== 'held' && (x.run.star || (x.run.stars || [])[0]); }).filter(function (s) { return s && S.by[s] && S.by[s].t === t; })[0], due = l.filter(function (x) { return x.due; }).sort(function (a, b) { return (b.id === up) - (a.id === up); })[0], low = l.filter(function (x) { return x.quiz && S.life()[x.id].stage < 3 && x.quiz.got / x.quiz.of < .9; }).sort(function (a, b) { return a.quiz.got / a.quiz.of - b.quiz.got / b.quiz.of || (b.id === up) - (a.id === up); })[0], first = l.filter(function (x) { return !x.quiz; })[0], x = due || low || first; if (!x) return '';
-    var k = due ? 'review' : low && low.quiz.got / low.quiz.of >= .5 ? 'check' : 'learn', lab = !due && (k === 'check' || S.mine.learned[x.id] > ((S.lastCheck(x.id) || {}).t || 0)) && S.labFirst(x.id);
-    if (lab) return '<a class="gold" href="' + lab.url + '">' + esc(lab.name) + ' simulation</a>'; return '<button class="gold" data-map="start" data-k="' + k + '" data-s="' + x.id + '">' + esc(look() ? (k === 'learn' ? 'Learn ' : 'Quiz on ') + S.name(x.id) : S.task(k, x.id).title) + '</button>';
+    var k = due ? 'review' : low && low.quiz.got / low.quiz.of >= .5 ? 'check' : 'learn', lab = !due && (k === 'check' || S.mine.learned[x.id] > ((S.lastQuiz(x.id) || {}).t || 0)) && S.labFirst(x.id);
+    if (lab) return '<a class="gold" href="' + lab.url + '">' + esc(lab.name) + ' simulation</a>'; return '<button class="gold" data-map="start" data-k="' + k + '" data-s="' + x.id + '">' + esc(look() ? (k === 'learn' ? 'Learn ' : k === 'review' ? 'Quick check: ' : 'Check ') + S.name(x.id) : S.task(k, x.id).title) + '</button>';
   }
   function topic(t) {
     var L = S.life(), lab = S.LABS.filter(function (l) { return l.t === t; })[0], notes = window.COSMOS_NOTES && COSMOS_NOTES[t];
