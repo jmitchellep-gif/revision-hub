@@ -624,7 +624,8 @@ function fitTop(){ var t = document.querySelector(".top"); if (t) document.docum
 // the timer bar keeps to one row: on a narrow window its title gives way before anything is cut
 function fitTimer(){ var l = document.querySelector(".timer .lab"); if (!l) return; l.style.display = ""; l.parentElement.classList.remove("nolab");
   if (l.scrollWidth > l.clientWidth + 1){ l.style.display = "none"; l.parentElement.classList.add("nolab"); } }
-function fitPage(){ fitTop(); fitEqs(); fitTimer(); slotAll(); drawAll(); if (window.SLOT_ONE) SLOT_ONE(); }
+function fitWork(){ document.querySelectorAll(".work").forEach(function(w){ w.classList.remove("stack"); if (w.scrollWidth > w.clientWidth + 1) w.classList.add("stack"); }); }
+function fitPage(){ fitTop(); fitEqs(); fitWork(); fitTimer(); slotAll(); drawAll(); if (window.SLOT_ONE) SLOT_ONE(); }
 window.addEventListener("resize", fitPage);
 (function(){ var m = document.getElementById("main"); if (m && window.MutationObserver) new MutationObserver(function(){ requestAnimationFrame(fitPage); }).observe(m, {childList: true}); })();
 // laptops: a long question moves left when the set-up leaves room; a long answer box gives up height if the question is cut;

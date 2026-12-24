@@ -610,3 +610,5 @@ img.pkplace{cursor:crosshair}
 .dpic canvas{position:absolute;left:0;top:0;touch-action:none;cursor:crosshair}
 .drawbox.locked canvas{cursor:default;touch-action:auto}
 .drawbox .mnote{margin-top:8px}
+/* worked working too wide for a phone: each label on its own line, then "= value" under it, the = signs still aligned */
+.work.stack{grid-template-columns:max-content minmax(0,1fr)}.work.stack .wlhs{grid-column:1/-1;text-align:left}.work.stack .wlhs:empty{display:none}
