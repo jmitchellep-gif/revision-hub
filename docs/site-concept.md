@@ -153,7 +153,7 @@ Story mode starts on. New students are offered the option to turn it off, and th
 ## 7. Story mode: the story
 
 1. **On Earth.** It's night. The rocket is being built beside a telescope that gives only a grainy view of a distant galaxy. Progress appears as white stars on a black star chart. Every topic is open from the first day.
-2. **Building the rocket.** *Suggested:* each lit star adds a part, and the rocket is ready to launch at 15 stars, in any topics (question 4). This would replace two things: the 15 parts earned by first tries around the site, and the separate fuel tanks, which John thinks may be too complex.
+2. **Building the rocket.** First tries around the site build its 15 parts. *Suggested:* each lit star adds fuel, and 15 stars in any topics fill the tanks for launch, with no rules about topics or fading (question 4).
 3. **Launch.** The student goes on board. The launch includes the Pale Blue Dot picture and Carl Sagan's words. Home becomes the ship's deck, with its window shutters closed.
 4. **The shutters open** when every star in one topic is lit and its topic review is passed. The galaxy appears in full colour for the first time.
 5. **Exploring.** New engines open short visits to real places in space. They never hold up revision.
@@ -217,7 +217,7 @@ Suggestions updated after [ChatGPT's review](../design-collaboration/reviews/202
 | 1 | Does the quick check open only once a student reaches a certain score on the Star check? John raised this as an alternative | Yes, at 5 out of 10. Under that, the next step is simply the Star check again, so 5 out of 5 always means Main-sequence |
 | 2 | Can the diagnostic test and exam marks only part-light a star, up to Igniting? This would change the 23 Dec decision that 5 out of 5 on the diagnostic makes a star main-sequence | Yes, so the Star check always matters |
 | 3 | Where do flashcards and topic notes (the mind map) go? | On the topic page, under the whole topic, because they cover the topic and not one star |
-| 4 | Is there any rocket fuel, and what builds the rocket? | No fuel. Each lit star adds a part, and launch is at 15 stars in any topics |
+| 4 | How does rocket fuel work, if it stays? John is leaning towards keeping it only before launch, as one element of building the rocket, and hasn't decided | First tries build the parts and each lit star adds fuel. 15 stars in any topics fill the tanks for launch, with no topic or fading rules |
 | 5 | What does Home look like with story mode on? Two decisions pull apart here: the same layout for both modes, and a full scene with the rocket or the ship's deck | The dashboard comes first, with the scene in one part of it. It opens full screen only when the student chooses. ChatGPT agrees |
 | 6 | Are the milestones for quotes, rocketry and space images right? | Yes, as drafted in `reward-paths.md` |
 | 7 | What ignites the core: every core skill at its top level, or every topic finished as well? | Core skills only, because the core stands for the skills |
