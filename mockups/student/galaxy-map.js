@@ -123,7 +123,7 @@ window.GalaxyMap = (function () {
     var busy = []; if (rv) { var rr = rv.getBoundingClientRect(); busy.push([rr.left - b0.left - 6, rr.top - b0.top - 6, rr.width + 12, rr.height + 12]); }
     var DUE = {}; (data.topics || []).concat(data.skills || []).forEach(function (T) { T.ideas.forEach(function (x) { if (x.due) DUE[x.id] = 1; }); });
     var pts = []; [].forEach.call(ov.querySelectorAll('.gm-p'), function (a) { pts.push([parseFloat(a.style.left), parseFloat(a.style.top), DUE[a.dataset.id]]); });
-    var hit = function (r) { var n = 0; pts.forEach(function (p) { var pad = R + (p[2] ? 11 : 7); if (p[0] > r[0] - pad && p[0] < r[0] + r[2] + pad && p[1] > r[1] - pad && p[1] < r[1] + r[3] + pad) n++; }); busy.forEach(function (q) { if (r[0] < q[0] + q[2] + 4 && q[0] < r[0] + r[2] + 4 && r[1] < q[1] + q[3] + 4 && q[1] < r[1] + r[3] + 4) n += 50; }); if (r[0] < 6 || r[1] < 6 || r[0] + r[2] > W - 6 || r[1] + r[3] > H - keyH - 6) n += 100; return n; };
+    var hit = function (r) { var n = 0; pts.forEach(function (p) { var pad = R + (p[2] ? 13 : 7); if (p[0] > r[0] - pad && p[0] < r[0] + r[2] + pad && p[1] > r[1] - pad && p[1] < r[1] + r[3] + pad) n++; }); busy.forEach(function (q) { if (r[0] < q[0] + q[2] + 4 && q[0] < r[0] + r[2] + 4 && r[1] < q[1] + q[3] + 4 && q[1] < r[1] + r[3] + 4) n += 50; }); if (r[0] < 6 || r[1] < 6 || r[0] + r[2] > W - 6 || r[1] + r[3] > H - keyH - 6) n += 100; return n; };
     [].forEach.call(ov.querySelectorAll('.gm-n'), function (el, i) {
       if (names[i].core) { /* wide enough for any group's name, so it never grows over its neighbours when a group is pointed at */
         var sy = el.querySelector('.gm-say'), mw = el.offsetWidth; el.classList.add('says'); [].forEach.call(ov.querySelectorAll('.gm-g'), function (g) { sy.textContent = g.dataset.say; mw = Math.max(mw, el.offsetWidth); }); el.classList.remove('says'); sy.textContent = ''; el.style.width = mw + 'px'; }
@@ -142,7 +142,7 @@ window.GalaxyMap = (function () {
       el.style.left = best[1][0].toFixed(1) + 'px'; el.style.top = best[1][1].toFixed(1) + 'px'; busy.push(best[1]);
     });
     /* the names on a chosen arm only keep clear of that arm's own points (the faded arms behind may sit under a name) */
-    var own = LB.map(function (L) { return [L.q[0], L.q[1], L.x.due]; });
+    var own = LB.map(function (L) { return [L.q[0], L.q[1], L.x.due]; }).concat(cs.map(function (c) { return [c.sx, c.sy, c.x.due]; }));
     var hitL = function (r) { var n = 0; own.forEach(function (p) { var pad = R + (p[2] ? 10 : 5); if (p[0] > r[0] - pad && p[0] < r[0] + r[2] + pad && p[1] > r[1] - pad && p[1] < r[1] + r[3] + pad) n++; }); busy.forEach(function (q) { if (r[0] < q[0] + q[2] + 3 && q[0] < r[0] + r[2] + 3 && r[1] < q[1] + q[3] + 3 && q[1] < r[1] + r[3] + 3) n += 50; }); if (r[0] < 6 || r[1] < 6 || r[0] + r[2] > W - 6 || r[1] + r[3] > H - keyH - 6) n += 100; return n; };
     /* each key idea's name: right of its point or left of it, nudged up or down, whichever covers nothing and sits nearest */
     [].forEach.call(ov.querySelectorAll('.gm-l'), function (el, i) {
@@ -164,6 +164,9 @@ window.GalaxyMap = (function () {
           var F = 90; [[0, 0, F, 0, 0, 0, F, IH], [IW, 0, IW - F, 0, IW - F, 0, F, IH], [0, 0, 0, F, 0, 0, IW, F], [0, IH, 0, IH - F, 0, IH - F, IW, F]].forEach(function (e) { var g = ctx.createLinearGradient(e[0], e[1], e[2], e[3]); g.addColorStop(0, hexA(dim, 1)); g.addColorStop(1, hexA(dim, 0)); ctx.fillStyle = g; ctx.fillRect(e[4], e[5], e[6], e[7]); }); } else ctx.drawImage(PLATE, ox, oy, IW * s, IH * s); ctx.restore();
         if (!view.story) { ctx.globalAlpha = .22; ctx.fillStyle = dim; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
       }
+      /* story on: the painting's white centre would swallow the core's pale stars, so it is softened a little there, fading out
+         long before the arms (no edge, nothing that reads as a shape) */
+      if (view.story && ready && !f) { var rg = ctx.createRadialGradient(cc[0], cc[1], 0, cc[0], cc[1], CR * 1.6); rg.addColorStop(0, hexA(dim, .38)); rg.addColorStop(.5, hexA(dim, .22)); rg.addColorStop(1, hexA(dim, 0)); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(cc[0], cc[1], CR * 1.6, 0, 7); ctx.fill(); }
       if (f && ready) {
         var fx = f === 's' ? [[cc[0], cc[1], CR, .62]] : MK.filter(function (m) { return m[5] === f; }).map(function (m) { return [m[0], m[1], 58 * s, .55]; });
         fx.forEach(function (d) { var g = ctx.createRadialGradient(d[0], d[1], 0, d[0], d[1], d[2]); g.addColorStop(0, hexA(dim, d[3])); g.addColorStop(.6, hexA(dim, d[3] * .76)); g.addColorStop(1, hexA(dim, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(d[0], d[1], d[2], 0, 7); ctx.fill(); });
