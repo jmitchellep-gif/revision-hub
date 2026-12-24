@@ -180,3 +180,10 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - **Wave equations (S23)**, `waves/equations.js`, codes ES. Ripple tank (0.30 m/s), sound (340 m/s) and radio waves (3.0 × 10⁸ m/s): record and plot wavelength against frequency, and read time periods from a graph. The pictures are in slow motion.
 - Changed for every lab except Radioactivity: Learn's "right first time" no longer counts a second try; `APART` in `core/star-tests.js` can name a whole family of quiz questions (S23-10) or one version (S23-10b).
 - Known: at 0.5 Hz the wavelength arrow moves between crests, troughs and the middle line, because only one wave fits.
+
+## Questions on a phone (24 Dec 2026)
+
+- `core/phone-check.css` and `core/phone-check.js`, used by every lab except Radioactivity. During a Check question the order is question, picture, answers; the lab's name, sections and test menu go underneath, and a picture takes only the height that is left. Cards with no picture behind them (`boardB0`) lose the board.
+- Almost every question with its own picture or cards fits a 390 × 844 screen without scrolling. Questions that use the simulation itself (2 or 3 in each test) still need it on a phone: question, simulation, controls, then Submit.
+- A Learn card or a result card leaves Explore, Learn, Check and Home free to tap.
+- Long word equations do not fit on one line of a phone, so say them as a sentence ("the sum of the clockwise moments equals the sum of the anticlockwise moments") or keep them under about 40 characters.

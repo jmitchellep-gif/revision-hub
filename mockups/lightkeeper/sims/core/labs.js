@@ -786,7 +786,7 @@ function mcq(o, correctIndex=0){ const items = o.map((t,i) => ({t, ok:i === corr
 
 function renderCheck(){
   const bar = $('#checkbar'), c = chk(), wasHidden = bar.classList.contains('hidden');
-  if(!c){ bar.classList.add('hidden'); $('#progress').classList.add('hidden'); renderDDov(); if(!wasHidden) setTimeout(resize, 0); return; }
+  if(!c){ bar.classList.add('hidden'); $('#progress').classList.add('hidden'); renderDDov(); $('#cpop').classList.add('hidden'); if(!wasHidden) setTimeout(resize, 0); return; }
   bar.classList.remove('hidden'); bar.classList.toggle('simq', !!(curQ() && curQ().kind === 'sim')); if(wasHidden) setTimeout(resize, 0);
   const q = curQ(), n = c.set.length;
   const pg = $('#progress'); pg.classList.add('hidden');

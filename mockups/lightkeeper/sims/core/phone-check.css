@@ -1,0 +1,35 @@
+/* A question on a phone (760 px wide or less): the question, its picture and its answers come first; the lab's name, its other sections and its tests go underneath.
+   Used by every lab except Radioactivity. Load after core/phone.css. core/phone-check.js puts phq (Learn or a Check question) and phb (a question with its own picture) on the page. */
+@media (max-width:760px){
+.phq .top{position:sticky;top:0;z-index:61;flex-wrap:nowrap;gap:6px;padding:6px 8px;background:#0a1318}
+.phq .top .brand,.phq #soundBtn,.phq #backStar,.phq #beyBtn{display:none}
+.phq #modeSeg{order:0;flex:1 1 0;width:0;min-width:0;gap:6px}
+.phq #modeSeg button{padding:4px;min-height:44px}
+.phq #homeLink{order:1;flex:none;width:44px;min-width:0;min-height:44px;padding:0;justify-content:center}.phq #homeLink span{display:none}
+.phq .main{gap:8px;padding:6px 8px 8px}
+.phq .rail{order:8}
+/* the question's parts join the page, so its picture can come between the words and the answers */
+.phq #checkbar:not(.hidden){display:contents}
+.phq #checkbar>*{order:-1}
+.phq #checkbar>.cb-top{order:-6;flex-wrap:nowrap;gap:8px}
+.phq #checkbar>.cb-q{order:-5;margin:0}
+.phq #checkbar>.cb-hints{order:-4}
+.phq .stage{order:-3}.phq #learnbar{order:-4}
+.phq #checkbar>#testSel{order:7}
+.phq #checkbar .cb-top .cb-sc{font-size:0 !important;gap:0;margin:0 auto 0 0;order:1 !important;width:auto;flex:none}.phq #checkbar .cb-top .cb-sc .dots{gap:3px}.phq #checkbar .cb-top .cb-sc .dots i{width:8px;height:8px}.phq #checkbar .cb-top .tagq{order:-1;white-space:nowrap}
+.phq #checkbar .cb-top .cb-tb{order:2;display:flex;gap:6px;margin:0}.phq #checkbar .cb-top .btn{min-height:40px;height:auto;padding:4px 10px;font-size:1rem;white-space:nowrap;width:auto;flex:none}
+.phq .cb-top .tagq small{display:none}
+.phq .cb-row:not(:has(*)){display:none}
+.phq .cb-opts{gap:6px}.phq .cb-opts .tile{min-height:44px;padding:6px 12px}
+.phb .stage-bar,.phb .phseg{display:none}
+/* cards with no picture need no board behind them */
+.phc #stage{display:none}.phc .canvas-wrap{padding-top:0}.phc .stage{background:none;border:0;box-shadow:none}
+.phc #ddov{position:static;width:100% !important;height:auto !important;padding:0;overflow:visible}
+#ddov .ddz,#ddov .m-order .ddz,#ddov .ddsort .ddz .ddc{min-height:44px}#ddov .ddz{padding:3px 5px}#ddov .ddc{padding:6px 12px}#ddov .ddpool{gap:6px;padding:6px}.m-order .ordr{gap:5px}#ddov .m-order{gap:6px}
+#ddov .m-order:has(.ddz:nth-child(5)) :is(.ddz,.ddc){min-height:40px}#ddov .m-order:has(.ddz:nth-child(5)) .ddpool{gap:4px}#ddov .m-order:has(.ddz:nth-child(5)) .ordr{gap:4px}
+#ddov .ddz.grp .ddc,#ddov .ddz .zc .ddc{padding:4px 10px}
+#ddov .ddsent{font-size:1.12rem;line-height:2.5}#ddov .ddsent .ddz.gap{min-height:38px;min-width:112px}#ddov .ddgo{margin-top:8px !important;min-height:46px}
+/* cards leave the mode buttons free */
+#lqpop{pointer-events:none;top:56px}#lqpop .qbox{pointer-events:auto;max-height:calc(100dvh - 76px)}
+.phq .cpop{top:56px}.phq .cpop .cc{max-height:calc(100dvh - 76px)}
+}
