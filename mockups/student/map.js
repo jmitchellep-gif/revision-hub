@@ -25,6 +25,7 @@ window.TopicMap = (function () {
   }
   function state(L) { return L.stage === 3 ? 'strong' : L.stage || L.tries ? 'begun' : 'none'; }
   function dot(L) { return '<i class="m-d m-' + state(L) + (L.fading ? ' m-due' : '') + '"></i>'; }
+  function said(L) { return '<span class="sr">, ' + { strong: 'strong', begun: 'started', none: 'not started' }[state(L)] + (L.fading ? ', to review' : '') + '</span>'; }
   function pc(n, of) { return (100 * n / of).toFixed(2) + '%'; }
 
   function drawing() {
@@ -51,13 +52,13 @@ window.TopicMap = (function () {
     var L = S.life(), lab = S.LABS.filter(function (l) { return l.t === t; })[0], notes = window.COSMOS_NOTES && COSMOS_NOTES[t];
     return '<div class="m-hd">' + Art.topic(t) + '<h1>' + S.TOPICS[t] + '</h1></div>' + next(t) +
       '<div class="m-go">' + (notes ? link('#notes/' + t, 'Topic notes') + link('#cards/' + t, 'Flashcards') : '') + link('#exams/' + t, 'Exam questions') + (lab ? link('../lightkeeper/sims/' + lab.f + '?route=' + LK_ROUTE, 'Simulations') : '') + link('#results/quiz/' + t, 'Results') + Diagnostic.button(t) + '</div>' +
-      '<ul class="m-ls">' + S.starsOf(t).map(function (s) { var x = L[s.id]; return '<li><a href="#star/' + s.id + '" data-id="' + s.id + '">' + dot(x) + '<span>' + esc(S.name(s.id)) + '<span class="sr">, ' + { strong: 'strong', begun: 'started', none: 'not started' }[state(x)] + (x.fading ? ', to review' : '') + '</span></span>' + I('go') + '</a></li>'; }).join('') + '</ul>';
+      '<ul class="m-ls">' + S.starsOf(t).map(function (s) { var x = L[s.id]; return '<li><a href="#star/' + s.id + '" data-id="' + s.id + '">' + dot(x) + '<span>' + esc(S.name(s.id)) + said(x) + '</span>' + I('go') + '</a></li>'; }).join('') + '</ul>';
   }
   function skill(t) {
-    var k = +t.charAt(1), m = D.skill(k);
+    var k = +t.charAt(1), m = D.skill(k), L = D.coreLife();
     return (PHONE.matches || look() ? '<div class="m-tabs">' + S.SKILLS.map(function (n, i) { return '<a href="#map/s' + (i + 1) + '"' + (k === i + 1 ? ' aria-current="true"' : '') + '>' + n + '</a>'; }).join('') + '</div>' : '') +
-      '<div class="m-hd"><h1>' + S.SKILLS[k - 1] + '</h1></div>' + (k === 2 ? '<button class="gold" data-dash="lesson">Read the scale</button>' : '') + '<div class="m-go">' + link('#results/exam/' + t, 'Results') + '</div>' +
-      '<p class="m-cap">Exam marks</p><ul class="m-ls m-sk">' + m.ideas.map(function (x) { return '<li><a href="#results/exam/' + t + '/' + x.id + '"><span>' + esc(SKILL_POINTS[x.id]) + '</span><b>' + (x.exam.of ? x.exam.got + ' / ' + x.exam.of : '–') + '</b>' + I('go') + '</a></li>'; }).join('') + '</ul>';
+      '<div class="m-hd"><h1>' + S.SKILLS[k - 1] + '</h1></div>' + (D.coreNext(m) || (k === 2 ? '<button class="gold" data-dash="lesson">Read the scale</button>' : '')) + '<div class="m-go">' + link('#results/exam/' + t, 'Results') + '</div>' +
+      '<ul class="m-ls">' + m.ideas.map(function (x) { return '<li><a href="' + (D.coreUrl(x.id) || '#results/exam/' + t + '/' + x.id) + '">' + dot(L[x.id]) + '<span>' + esc(D.CORE[x.id].n) + said(L[x.id]) + '</span>' + I('go') + '</a></li>'; }).join('') + '</ul>';
   }
   /** With nothing chosen, the topic of the next thing to do. */
   function first() { var s = S.tasks()[0]; s = s && (s.star || s.run && (s.run.star || (s.run.stars || [])[0])); return s && S.by[s] ? S.by[s].t : 1; }

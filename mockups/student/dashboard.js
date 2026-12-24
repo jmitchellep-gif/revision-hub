@@ -144,25 +144,36 @@ window.Dash = (function () {
     return Object.keys(mine).length;
   }
   function openSkill() { skillSteps(); var now = get('lk-skills'); try { localStorage.setItem('cs-skills-who', JSON.stringify({ who: S.id, had: Object.keys(now).filter(function (k) { return now[k].pass; }) })); } catch (e) {} location.href = '../lightkeeper/skills/index.html#8.3'; }
-  /** This student's Skill checks on a skill point, oldest first. The skills pages save them for the browser, each with the student's id. */
-  function skillChecks(p) { var l = get('lk-skills-results'); return (Array.isArray(l) ? l : []).filter(function (r) { return r.kind === 'Skill check' && r.star === p && r.who === S.id && r.of; }).sort(function (a, b) { return a.t - b.t; }); }
-  /** What the bars and My results show for a core skill (1 to 4): the same figures as facts(), with its skill points as the ideas.
-      An exam part counts once for the skill, with all its marks, and once for each of its skill points. */
+  /* The 15 core skill stars, K1 to K15 (LK_SKILL_STARS), follow the same rules as the key ideas (John, 24 Dec). Their checks are done on the skills pages,
+     which save them for the browser, each with the student's id. COSMOS_SKILL_READY lists the ones with a check to do. */
+  var CORE = {}; LK_SKILL_STARS.forEach(function (s) { CORE[s.id] = s; });
+  function coreRows() { var l = get('lk-skills-results'); return (Array.isArray(l) ? l : []).filter(function (r) { return CORE[r.star] && r.kind === 'Star check' && r.who === S.id && r.of; }).sort(function (a, b) { return a.t - b.t; }); }
+  function skillChecks(k) { return coreRows().filter(function (r) { return r.star === k; }); }
+  function coreLife() { return CosmosStars.all(LK_SKILL_STARS, coreRows(), S.mine.skillRatings, S.target(), Date.now(), null); }
+  function coreUrl(k, check) { return (window.COSMOS_SKILL_READY || []).indexOf(k) < 0 ? '' : '../lightkeeper/skills/index.html?who=' + S.id + '#star/' + k + (check ? '/check' : ''); }
+  /** The button for a core skill: a review that is due, then the lowest check, then the first not tried, out of those with a check to do. */
+  function coreNext(m) {
+    var L = coreLife(), l = m.ideas.filter(function (x) { return coreUrl(x.id) && !L[x.id].wait; }), x = l.filter(function (x) { return x.due; })[0] || l.filter(function (x) { return x.quiz && L[x.id].stage < 3; }).sort(function (a, b) { return a.quiz.got / a.quiz.of - b.quiz.got / b.quiz.of; })[0] || l.filter(function (x) { return !x.quiz; })[0]; if (!x) return '';
+    var learn = !x.due && (!x.quiz || x.quiz.got / x.quiz.of < .5);
+    return '<a class="gold" href="' + coreUrl(x.id, !learn) + '">' + esc((learn ? 'Learn ' : L[x.id].quick ? 'Quick check: ' : 'Check ') + CORE[x.id].n) + '</a>';
+  }
+  /** What the bars and My results show for a core skill (1 to 4): the same figures as facts(), with its stars as the ideas.
+      An exam part counts once for the skill, with all its marks, and once for each star with a skill point it is tagged with. */
   function skill(k) {
-    var tag = window.COSMOS_PART_SKILLS || {}, pre = 'S' + k + '.', got = 0, of = 0, n = 0, pts = {};
+    var tag = window.COSMOS_PART_SKILLS || {}, mine = LK_SKILL_STARS.filter(function (s) { return s.skill === k; }), got = 0, of = 0, n = 0, pts = {}, L = coreLife();
     S.STARS.forEach(function (s) { S.onStar(s.id).forEach(function (r) {
-      if (r.kind !== 'Exam question') return; var on = (tag[r.part] || []).filter(function (p) { return p.indexOf(pre) === 0; }); if (!on.length) return;
+      if (r.kind !== 'Exam question') return; var has = tag[r.part] || [], on = mine.filter(function (x) { return x.pts.some(function (p) { return has.indexOf(p) >= 0; }); }); if (!on.length) return;
       got += r.got; of += r.of; n++;
-      on.forEach(function (p) { var x = pts[p] = pts[p] || { got: 0, of: 0, n: 0, t: 0, l: [] }; x.l.push(r); x.got += r.got; x.of += r.of; x.n++; x.t = Math.max(x.t, r.t); if (r.got < r.of && r.t >= (x.lostAt || 0)) { x.lostAt = r.t; x.lost = r.star; } });
+      on.forEach(function (c) { var x = pts[c.id] = pts[c.id] || { got: 0, of: 0, n: 0, t: 0, l: [] }; x.l.push(r); x.got += r.got; x.of += r.of; x.n++; x.t = Math.max(x.t, r.t); if (r.got < r.of && r.t >= (x.lostAt || 0)) { x.lostAt = r.t; x.lost = r.star; } });
     }); });
-    var ideas = Object.keys(window.SKILL_POINTS).filter(function (p) { return p.indexOf(pre) === 0; }).map(function (p) { return { id: p, quiz: skillChecks(p).pop(), conf: S.mine.skillRatings[p] || 0, exam: pts[p] || { got: 0, of: 0, t: 0 } }; });
+    var ideas = mine.map(function (s) { return { id: s.id, quiz: skillChecks(s.id).pop(), conf: L[s.id].level || 0, exam: pts[s.id] || { got: 0, of: 0, t: 0 }, due: L[s.id].fading }; });
     var tried = ideas.filter(function (x) { return x.quiz; }), rated = ideas.filter(function (x) { return x.conf; }), quiz = mean(tried, function (x) { return 100 * x.quiz.got / x.quiz.of; }), conf = mean(rated, function (x) { return x.conf; });
-    return { ideas: ideas, of: ideas.length, tried: tried.length, rated: rated.length, n: n, marks: { got: got, of: of }, points: pts, mean: conf,
+    return { ideas: ideas, of: ideas.length, tried: tried.length, rated: rated.length, due: ideas.filter(function (x) { return x.due; }).length, n: n, marks: { got: got, of: of }, points: pts, mean: conf,
       quiz: quiz == null ? null : Math.round(quiz), conf: conf == null ? null : Math.round(conf * 20), exam: of < NEED ? null : pc(got, of) };
   }
   function skills() {
     return S.SKILLS.map(function (w, i) { var m = skill(i + 1);
-      return '<button class="d-skw" data-dash="skill" data-n="' + (i + 1) + '" aria-label="' + w + '. ' + sayBars(m) + '"><span class="d-tn"><b>' + w + '</b><small>' + (m.n ? count(m.n, 'question') : 'Not started') + '</small></span>' + three(m) + '</button>'; }).join('');
+      return '<button class="d-skw" data-dash="skill" data-n="' + (i + 1) + '" aria-label="' + w + '. ' + sayBars(m) + '"><span class="d-tn"><b>' + w + '</b><small>' + (m.tried ? m.tried + ' of ' + m.of + ' tried' : m.n ? count(m.n, 'question') : 'Not started') + '</small>' + (m.due ? '<small class="d-rv">' + m.due + ' to review</small>' : '') + '</span>' + three(m) + '</button>'; }).join('');
   }
   /** On a phone each of these opens and closes; which are open is kept while the page is. */
   var shown = {};
@@ -232,5 +243,5 @@ window.Dash = (function () {
   }
   takeMarks();
   addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#results.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) Pages.draw(); });     // work finished in another tab
-  return { bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
+  return { bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, CORE: CORE, coreLife: coreLife, coreUrl: coreUrl, coreNext: coreNext, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
 })();

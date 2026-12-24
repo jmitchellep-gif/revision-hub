@@ -22,7 +22,7 @@ window.HowItWorks = (function () {
         '<h3>Diagnostic test<span>all ' + R.diagnostic.each + ' right on a key idea makes it strong, first review after a week or more</span></h3>' +
         '<h3>Quick check<span>' + R.quick + ' questions, from the day after the check</span></h3><div class="h-qk"><div>' + boxes(R.quick, R.quick) + line(strong, 'All ' + R.quick, 'Makes it strong') + '</div><div>' + boxes(R.quick, from(R.quick, R.review)) + line(strong, from(R.quick, R.review) + ' or ' + R.quick, 'Passes a review') + '</div></div>' +
         '<h3>Reviews<span>the gap grows with each pass, or repeats after a miss</span></h3><ol class="h-gp">' + R.gaps.map(function (d) { return '<li>' + due + '<span>' + gap(d) + '</span></li>'; }).join('') + '</ol>' +
-        '<p class="h-no">Confidence ratings, topic notes and flashcards don’t change a key idea.</p></section>' +
+        '<p class="h-no">The ' + LK_SKILL_STARS.length + ' core skills follow the same rules. Confidence ratings, topic notes and flashcards don’t change a key idea.</p></section>' +
       '<section class="h-card" id="how-grades"><h2 tabindex="-1">Grades</h2>' +
         '<h3>Estimated grade</h3><p class="h-big"><b>' + g + '</b><span>marks or more in one exam, paper or test. It uses the average of Pearson’s past grade boundaries.</span></p>' +
         '<h3>Average exam grade</h3><div class="h-cts">' + list('Counts', ['School exams of ' + g + '+\u00a0marks', 'Timed papers and tests of ' + g + '+\u00a0marks'], 'tick') + list('Doesn’t count', ['Single exam questions', 'Untimed or paused papers', 'Quizzes and topic reviews'], 'cross') + '</div>' +

@@ -242,7 +242,7 @@ window.Pages = (function () {
     var d = b.dataset, act = d.act;
     if (m && b.tagName === 'A') shut();
     if (d.run != null) return Run.start(runs[+d.run]);
-    if (d.rate) { var k = S.by[d.key]; if (k) k.pts.forEach(function (p) { S.mine.ratings[p] = +d.rate; }); else S.mine.skillRatings[d.key] = +d.rate; S.save(); if (k) try { localStorage.setItem('lk-rate5', JSON.stringify(S.mine.ratings)); } catch (z) {}
+    if (d.rate) { var k = S.by[d.key]; if (k) k.pts.forEach(function (p) { S.mine.ratings[p] = +d.rate; }); else (window.Dash ? Dash.CORE[d.key].pts : [d.key]).forEach(function (p) { S.mine.skillRatings[p] = +d.rate; }); S.save(); if (k) try { localStorage.setItem('lk-rate5', JSON.stringify(S.mine.ratings)); } catch (z) {}
       b.closest('.rate').querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
     if (d.step) { S.mine.open = { star: d.star, step: b.getAttribute('aria-expanded') === 'true' ? '' : d.step }; S.save(); draw(); var f = document.querySelector('[data-step=' + d.step + ']'); if (f) f.focus({ preventScroll: true }); return; }
     if (d.grade) { S.mine.target = +d.grade; S.save(); document.querySelectorAll('[data-grade]').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
