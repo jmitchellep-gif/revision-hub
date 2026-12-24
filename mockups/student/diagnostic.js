@@ -61,8 +61,8 @@ window.Diagnostic = (function () {
     var o = tally(run), now = Date.now(), weak = [], short = false;
     Object.keys(o).forEach(function (s, n) {
       var mine = run.steps.map(function (x, i) { return { x: x, d: run.done[i] }; }).filter(function (z) { return z.x.star === s && z.d; }), row;
-      if (!mine.length) return;
-      S.mine.results.push(row = { id: 'g' + now + '-' + n, star: s, kind: KIND, got: o[s].got, of: o[s].of, auto: true, t: now,
+      if (!mine.length) return;     // submitted before this star came up
+      S.mine.results.push(row = { id: 'g' + now + '-' + n, star: s, kind: KIND, got: o[s].got, of: run.steps.filter(function (x) { return x.star === s; }).length, auto: true, t: now,
         miss: S.by[s].pts.filter(function (p) { return !mine.some(function (z) { return z.x.pt === p && z.d.ok; }); }), asked: mine.map(function (z) { return [z.x.id + '#' + z.x.v, z.d.ok ? 1 : 0].concat(z.d.a ? [z.d.a] : []); }) });
       if (!CosmosStars.passedDiagnostic(row)) { short = true; return; }
       S.by[s].pts.forEach(function (p) {
@@ -87,8 +87,8 @@ window.Diagnostic = (function () {
   }
   function ask(t) {
     var i = info(t), story = S.story(), low = Math.min.apply(null, stars(t).map(function (s) { return S.life()[s].stage; })), of = function (pct) { return Math.ceil(D.each * pct / 100) + '/' + D.each; }; if (!i) return;
-    Pages.pop('Diagnostic test: ' + S.TOPICS[t], '<ul class="facts"><li>' + S.questions(i.n).replace(' · About', ', about') + '</li><li>Stop at any time and carry on later</li><li>' +
-      (low > 2 ? of(S.RULES.review) + (story ? ' restores a fading star' : ' keeps a key idea Strong') : !S.RULES.whole ? of(S.RULES.light) + ' on a ' + S.W.star(1) + (story ? ' ignites it' : ' gets it started') : of(S.RULES.strong) + ' on a ' + S.W.star(1) + ' makes it ' + (story ? 'main-sequence' : 'Strong')) + (S.RULES.whole && low < 2 && !window.Dash ? ', ' + of(S.RULES.light) + (story ? ' igniting' : ' Getting there') : '') + '</li></ul>',
+    Pages.pop('Diagnostic test: ' + S.TOPICS[t], '<ul class="facts"><li>' + S.questions(i.n).replace(' · About', ', about') + '</li><li>Pause at any time and carry on later</li><li>' +
+      (low > 2 ? of(S.RULES.review) + (story ? ' restores a fading star' : ' keeps a key idea Strong') : of(S.RULES.strong) + ' on a ' + S.W.star(1) + ' makes it ' + (story ? 'main-sequence' : 'Strong')) + (low < 2 && !window.Dash ? ', ' + of(S.RULES.light) + (story ? ' igniting' : ' Getting there') : '') + '</li></ul>',
       '<button class="line" data-act="shut">Cancel</button><button class="gold" data-act="diagnostic-go" data-t="' + t + '">Start' + I('arrow') + '</button>');
   }
   function next(t) {

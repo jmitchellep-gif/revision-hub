@@ -1,6 +1,6 @@
 /* How it works (dashboard.html#how, from the student menu; #how/grades opens at the grades): the marks and dates that decide what a student sees (John, 24 Dec).
    Every number comes from RULES in star-rules.js or from the dashboard, so the page can't disagree with what the site does. A suggested rule John hasn't
-   agreed yet is left out: how far the diagnostic test and exam marks can take a key idea. */
+   agreed yet is left out: how far exam marks can take a key idea. */
 window.HowItWorks = (function () {
   'use strict';
   var S = Stu, R = S.RULES, I = Art.icon;
@@ -19,6 +19,7 @@ window.HowItWorks = (function () {
     return '<main class="dsh h-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1 tabindex="-1">How it works</h1></div></div><div class="h-two">' +
       '<section class="h-card"><h2>Key ideas</h2>' +
         '<h3>Check<span>' + R.check + ' questions, in a simulation or a quiz</span></h3>' + check(R.check, from(R.check, R.open), from(R.check, R.strong), started, strong) +
+        '<h3>Diagnostic test<span>all ' + R.diagnostic.each + ' right on a key idea makes it strong, first review after a week or more</span></h3>' +
         '<h3>Quick check<span>' + R.quick + ' questions, from the day after the check</span></h3><div class="h-qk"><div>' + boxes(R.quick, R.quick) + line(strong, 'All ' + R.quick, 'Makes it strong') + '</div><div>' + boxes(R.quick, from(R.quick, R.review)) + line(strong, from(R.quick, R.review) + ' or ' + R.quick, 'Passes a review') + '</div></div>' +
         '<h3>Reviews<span>the gap grows with each pass, or repeats after a miss</span></h3><ol class="h-gp">' + R.gaps.map(function (d) { return '<li>' + due + '<span>' + gap(d) + '</span></li>'; }).join('') + '</ol>' +
         '<p class="h-no">Confidence ratings, topic notes and flashcards don’t change a key idea.</p></section>' +
@@ -26,7 +27,7 @@ window.HowItWorks = (function () {
         '<h3>Estimated grade</h3><p class="h-big"><b>' + g + '</b><span>marks or more in one exam, paper or test. It uses the average of Pearson’s past grade boundaries.</span></p>' +
         '<h3>Average exam grade</h3><div class="h-cts">' + list('Counts', ['School exams of ' + g + '+\u00a0marks', 'Timed papers and tests of ' + g + '+\u00a0marks'], 'tick') + list('Doesn’t count', ['Single exam questions', 'Untimed or paused papers', 'Quizzes and topic reviews'], 'cross') + '</div>' +
         '<h3>Target grade</h3><p>It sets how hard your questions start. It never changes your marks.</p>' +
-        '<h3>Exam time</h3><p>1 minute a mark' + (S.extra() ? ', plus your ' + S.extra() + '% extra time' : ', plus any extra time you have') + '</p>' +
+        '<h3>Exam time</h3><p>' + R.paper.mins + ' minutes for ' + R.paper.marks + ' marks, plus ' + (S.extra() ? 'your ' + S.extra() + '%' : 'any') + ' extra time' + '</p>' +
         '<h3>Exam questions on Home</h3><p>A bar appears from ' + Dash.NEED + ' marks.</p></section></div></main>';
   }
   /** Bring one part into view on a phone, where the two are one above the other. */

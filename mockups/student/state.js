@@ -199,13 +199,15 @@ window.Stu = (function () {
     sat().forEach(function (r) { if (r.who === id && r.of && own.indexOf(r.id) < 0 && !(by[r.id] && by[r.id].t > r.t)) by[r.id] = r; });
     return Object.keys(by).map(function (k) { var r = by[k], m = /^TEST-([1-8])-/.exec(k); return { name: r.name, topic: m ? +m[1] : 0, got: r.got, of: r.of, t: r.t, part: r.part || '' }; });
   }
-  /** The papers on a topic, each with this student's own time for it (a minute a mark, plus any extra time) and latest result. */
+  /** The papers on a topic, each with this student's own time for it (the real exam's rate, plus any extra time) and latest result. */
   function papers(t) {
     return (window.COSMOS_PAPERS || []).filter(function (p) { return p.topic === t && (p.route === 'both' || p.route === LK_ROUTE); }).map(function (p) {
       var u = p.url.split('#'), last = sat().filter(function (r) { return r.id === p.id && r.who === id; }).sort(function (a, b) { return b.t - a.t; })[0];
-      return { name: p.name, marks: p.marks, mins: minutes(p.marks), url: '../lightkeeper/' + u[0] + '?student=' + StudentDemo.WHO[id].old + '&who=' + id + '&route=' + LK_ROUTE + '#' + u[1], last: last };
+      return { name: p.name, marks: p.marks, mins: paperMins(p.marks), url: '../lightkeeper/' + u[0] + '?student=' + StudentDemo.WHO[id].old + '&who=' + id + '&route=' + LK_ROUTE + '#' + u[1], last: last };
     });
   }
+  /** Minutes for a test or paper of ours at the real exam's rate, with this student's extra time (or pct, to show another). */
+  function paperMins(marks, pct) { return minutes(Math.ceil(marks * RULES.paper.mins / RULES.paper.marks - 1e-9), pct); }
   function minutes(marks, pct) { return Math.ceil(marks * (100 + (pct == null ? mine.extra : pct)) / 100); }
   function reviewUrl(t) { return '../lightkeeper/topic/' + SLUGS[t] + '.html?student=' + StudentDemo.WHO[id].old + '&who=' + id + '&route=' + LK_ROUTE + '#review'; }
 
@@ -220,7 +222,7 @@ window.Stu = (function () {
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
     save: save, life: life, latest: latest, lastCheck: lastCheck, lastQuiz: lastQuiz, lastTest: lastTest, offer: offer, then: then, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
-    learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, begin: begin, improve: improve, checkLength: checkLength, lab: lab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, sittings: sittings, minutes: minutes, load: load, LEARN: LEARN,
-    setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
+    learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, begin: begin, improve: improve, checkLength: checkLength, lab: lab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, sittings: sittings, minutes: minutes, paperMins: paperMins, load: load, LEARN: LEARN,
+    setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); localStorage.removeItem('cs-run-' + id); localStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };
 })();

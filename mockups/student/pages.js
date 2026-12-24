@@ -22,7 +22,7 @@ window.Pages = (function () {
   }
   function track(n, of) { return '<span class="lit"><span class="trk"><i style="width:' + 100 * n / of + '%"></i></span><span class="n">' + n + '/' + of + '</span></span>'; }
   function gold(t, words) {
-    var inner = words || t.btn; inner = '<span>' + esc(inner) + '</span>' + I('arrow');
+    var inner = words || (t.run && Run.paused(t.run) ? 'Carry on' : t.btn); inner = '<span>' + esc(inner) + '</span>' + I('arrow');
     if (t.href) return link(t.href, inner, 'gold'); if (t.go) return link(t.go, inner, 'gold');
     return '<button class="gold" ' + (t.act ? 'data-act="' + t.act + '"' : t.resume ? 'data-act="resume"' : 'data-run="' + put(t.run) + '"') + '>' + inner + '</button>';
   }
@@ -152,7 +152,7 @@ window.Pages = (function () {
     if (r.type === 'improve') { var more = S.mine.weak.filter(function (z) { return z.star === r.star; }); if (more.length) side = '<h3>Also worth improving</h3><ul class="pts">' + more.slice(0, 2).map(function (p) { return '<li><button data-run="' + put(S.improve(p).run) + '"><span><b>' + esc(S.point(p.pt)) + '</b></span><b class="sc">' + p.lost + ' of ' + p.of + ' marks lost</b>' + I('go') + '</button></li>'; }).join('') + '</ul>'; }
     var ch = one ? change(r.star, r.before[r.star]) : null, sum = r.type === 'learn' ? '<p class="score wd">Finished</p>' : '<p class="score" aria-label="' + r.got + ' out of ' + r.of + '">' + r.got + '/' + r.of + '</p><div class="pips big n' + r.of + '" aria-hidden="true">' + pips(r.marks, r.of) + '</div>';
     return head(esc(name), '<span>' + ({ check: S.W.check(), mixed: '', improve: 'Improving', learn: 'Learn', practise: 'Practice' }[r.type]) + '</span>') + '<main class="wrap" id="main"><section class="panel result"><div class="sum">' + sum +
-      (ch ? '<div class="ch ' + ch[0] + '">' + (S.story() ? Art.night(L[r.star], ch[0]) : '<span class="stg">' + Art.stage(L[r.star]) + '</span>') + '<div><h2>' + ch[1] + '</h2><p>' + esc(ch[2]) + '</p>' + (S.story() && L[r.star].stage > r.before[r.star].stage && ch[0] === 'up' ? link('#galaxy/' + S.by[r.star].t, 'See it in your galaxy' + I('go'), 'quiet') : '') + '</div></div>' : '') + '</div>' + (r.stop ? '<p class="stop">Stopped after ' + r.marks.length + (r.marks.length === 1 ? ' question' : ' questions') + ', because ' + r.need + ' was out of reach</p>' : '') +
+      (ch ? '<div class="ch ' + ch[0] + '">' + (S.story() ? Art.night(L[r.star], ch[0]) : '<span class="stg">' + Art.stage(L[r.star]) + '</span>') + '<div><h2>' + ch[1] + '</h2><p>' + esc(ch[2]) + '</p>' + (S.story() && L[r.star].stage > r.before[r.star].stage && ch[0] === 'up' ? link('#galaxy/' + S.by[r.star].t, 'See it in your galaxy' + I('go'), 'quiet') : '') + '</div></div>' : '') + '</div>' + (r.stop ? '<p class="stop">Stopped after ' + r.marks.length + (r.marks.length === 1 ? ' question' : ' questions') + ', because ' + r.need + ' was out of reach</p>' : r.left ? '<p class="stop">' + r.left + (r.left === 1 ? ' question' : ' questions') + ' not answered</p>' : '') +
       '<div class="dn' + (side ? '' : ' solo') + '"><div class="mn">' + big + '</div>' + (side ? '<div class="sd">' + side + (r.type === 'check' && r.pts.length <= 2 && weak[0] ? Art.figure(weak[0].pt) : '') + '</div>' : '') + '</div><div class="end">' + (one ? link('#star/' + r.star, 'Back to ' + esc(S.name(r.star)), 'quiet') : '') + (on ? link(window.Dash ? '#home' : '#plan', 'Your session', 'line') : link('#home', 'Finish', 'line')) + '</div></section></main>';
   }
 
@@ -186,7 +186,7 @@ window.Pages = (function () {
   function pop(title, inner, foot) { shut(); back = document.activeElement; var d = document.createElement('div'); d.className = 'veil'; d.innerHTML = '<div class="pop" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2><div class="pb">' + inner + '</div><div class="pfoot">' + (foot || '<span></span><button class="blue" data-act="shut">Done</button>') + '</div></div>'; document.body.appendChild(d); (d.querySelector('[aria-checked=true]') || d.querySelector('button:not(:disabled)')).focus(); }
   function targetPop() { pop('Target grade', '<div class="grades" role="radiogroup" aria-label="Target grade">' + [4, 5, 6, 7, 8, 9].map(function (g) { return '<button role="radio" data-grade="' + g + '" aria-checked="' + (S.mine.target === g) + '"><b>' + g + '</b><span>' + { easier: 'Easier', middle: 'Middle', harder: 'Harder' }[CosmosStars.mix([], g)] + ' start</span></button>'; }).join('') + '</div>'); }
   var EXTRA = [0, 25, 50];
-  function extraLine(pct) { var m = (window.COSMOS_PAPERS || [{ marks: 36 }])[0].marks; return 'A ' + m + '-mark paper: ' + S.minutes(m, pct) + ' minutes'; }
+  function extraLine(pct) { var m = (window.COSMOS_PAPERS || [{ marks: 36 }])[0].marks; return 'A ' + m + '-mark paper: ' + S.paperMins(m, pct) + ' minutes'; }
   function extraPop(other) {
     var x = S.extra(), own = other || EXTRA.indexOf(x) < 0;
     pop('Extra time', '<div class="grades xt4" role="radiogroup" aria-label="Extra time">' + EXTRA.map(function (p) { return '<button role="radio" data-extra="' + p + '" aria-checked="' + (!own && x === p) + '"><b>' + (p ? p + '%' : 'None') + '</b></button>'; }).join('') +

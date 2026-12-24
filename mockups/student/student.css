@@ -305,3 +305,8 @@ ul.big .d2{display:block}
 .one1>.lhs,.one1>.rhs{white-space:nowrap}
 @media(max-width:760px){.lead .eqn.eq,.keys .eqn.eq{display:inline-block}}
 .pair>div,.pair>div>div{min-width:0}.one1.words{grid-template-columns:fit-content(36%) auto minmax(0,1fr)}
+
+/* Stop, at the top of a question, and its three ways out (player.js) */
+.stp{min-height:48px;padding:6px 18px;margin-left:-12px}
+.stw{display:block;width:100%;text-align:left;padding:12px 18px;border-radius:12px;background:var(--lt-mist);margin-bottom:10px;font-size:17px;line-height:24px}.stw b{display:block;font-weight:800;font-size:19px;line-height:26px;color:var(--lt-link)}.stw:hover{background:var(--lt-select)}.stw.red,.stw.red:hover{background:var(--stu-wrong-fill);box-shadow:inset 0 0 0 2px var(--stu-wrong)}.stw.red b{color:var(--stu-wrong)}
+@media(max-width:760px){.stp{margin:0;padding:6px 14px}}

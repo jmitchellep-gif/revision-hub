@@ -12,7 +12,7 @@ window.TestPlan = (function () {
   function name(T) { return topicName(T.topic) + ' test'; }
   function today() { return K.iso(K.midnight()); }
   function dow(d) { return (d.getDay() + 6) % 7; }
-  function need(marks) { return S.minutes(marks) + 10; }     // the timed part, then marking it
+  function need(marks) { return S.paperMins(marks) + 10; }     // the timed part, then marking it
 
   /* ---- the days ---- */
   function starts(T) { return K.plus(K.fromIso(T.date), -WINDOW); }
@@ -58,7 +58,7 @@ window.TestPlan = (function () {
   function paper(T, marks) {
     var url = window.StudentExams && StudentExams.testUrl && StudentExams.testUrl(T.topic || [1, 2, 3, 4, 5, 6, 7, 8], marks);
     if (!url) url = '#exams/test' + (T.topic ? '/' + T.topic : '');
-    return { k: 'paper', t: T.topic, m: need(marks), title: 'Timed test', name: marks + ' marks' + (T.topic ? ' on ' + S.TOPICS[T.topic] : ''), why: S.minutes(marks) + ' minutes, then marking', href: url, key: 'paper' };
+    return { k: 'paper', t: T.topic, m: need(marks), title: 'Timed test', name: marks + ' marks' + (T.topic ? ' on ' + S.TOPICS[T.topic] : ''), why: S.paperMins(marks) + ' minutes, then marking', href: url, key: 'paper' };
   }
   /** The timed test's own day, once the plan has been kept, while that day is still to come and long enough; or -1. */
   function booked(T, l, marks) { if (!marks || T.sat || !T.on) return -1; for (var i = 0; i < l.length; i++) if (l[i].d === T.on && l[i].m >= need(marks)) return i; return -1; }

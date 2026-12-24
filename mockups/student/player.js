@@ -1,6 +1,7 @@
 /* Runs a set of steps, one on screen at a time: a Star check, a mixed review, practice, a lesson, or improving one weak point.
    A diagnostic test (diagnostic.js) shows no marking, and is kept until it is finished, on any day.
-   A step is a question (k 'q'), a key idea ('idea') or a worked example ('ex'). A set left half way is kept until the tab closes. */
+   A step is a question (k 'q'), a key idea ('idea') or a worked example ('ex'). A set left half way is kept, even if the page is closed.
+   Stop, at the top of a question, offers three ways out (John, 24 Dec): pause and leave, submit now, or reset. */
 window.Run = (function () {
   'use strict';
   var M = LKMark, T = QText, KEY = function () { return 'cs-run-' + Stu.id; }, run = null, items = {};
@@ -28,16 +29,18 @@ window.Run = (function () {
   function key(o) { return isDiag(o) ? 'diagnostic/' + o.t : [o.type, o.star || '', (o.stars || []).join('+'), o.pt || ''].join('/'); }
   function begun(r) { return r && !r.over && (r.pos > 0 || Object.keys(r.done).length > 0); }
   /* other sets left half way, newest first: starting something else never loses them */
-  function kept() { try { return JSON.parse(LK_JOIN(sessionStorage.getItem(KEY() + '-kept'))) || []; } catch (e) { return []; } }
-  function setKept(l) { try { sessionStorage.setItem(KEY() + '-kept', JSON.stringify(l.slice(0, 5))); } catch (e) {} }
+  function kept() { try { return JSON.parse(LK_JOIN(localStorage.getItem(KEY() + '-kept'))) || []; } catch (e) { return []; } }
+  function setKept(l) { try { localStorage.setItem(KEY() + '-kept', JSON.stringify(l.slice(0, 5))); } catch (e) {} }
   function current() {
     if (run) return run.over ? null : run;
-    try { var r = JSON.parse(LK_JOIN(sessionStorage.getItem(KEY()))); if (isDiag(r)) return Diagnostic.open(r.t); return r && !r.over ? r : null; } catch (e) { return null; }
+    try { var r = JSON.parse(LK_JOIN(localStorage.getItem(KEY()))); if (isDiag(r)) return Diagnostic.open(r.t); return r && !r.over ? r : null; } catch (e) { return null; }
   }
+  /** The set for this task that was left half way, if there is one. */
+  function paused(o) { return [isDiag(o) ? Diagnostic.open(o.t) : current()].concat(kept()).filter(function (r) { return begun(r) && key(r) === key(o); })[0] || null; }
   function held(notTest) { var c = current(); return (notTest && isDiag(c) ? null : c) || kept()[0] || null; }
   function keep() {
-    if (isDiag(run) && !run.over) { (Stu.mine.diagnostic = Stu.mine.diagnostic || {})[run.t] = run; Stu.save(); try { sessionStorage.setItem(KEY(), JSON.stringify({ type: run.type, t: run.t })); } catch (e) {} return; }
-    try { if (run && !run.over) sessionStorage.setItem(KEY(), JSON.stringify(run)); else sessionStorage.removeItem(KEY()); } catch (e) {}
+    if (isDiag(run) && !run.over) { (Stu.mine.diagnostic = Stu.mine.diagnostic || {})[run.t] = run; Stu.save(); try { localStorage.setItem(KEY(), JSON.stringify({ type: run.type, t: run.t })); } catch (e) {} return; }
+    try { if (run && !run.over) localStorage.setItem(KEY(), JSON.stringify(run)); else localStorage.removeItem(KEY()); } catch (e) {}
   }
   function pool(s) {
     var d = LK_QUESTIONS[Stu.SLUGS[Stu.by[s].t]]; if (d !== items[Stu.by[s].t]) items[Stu.by[s].t] = d;
@@ -55,7 +58,7 @@ window.Run = (function () {
   function lessonSteps(p, s) { var L = Stu.LEARN[p]; return [{ k: 'idea', pt: p, star: s }].concat(L.ex ? [{ k: 'ex', pt: p, star: s }] : []); }
   function make(o) {
     var r = { type: o.type, t: o.t, star: o.star, stars: o.stars, pt: o.pt, pos: 0, resp: {}, done: {}, part: {}, order: {}, at: Date.now() }, s = o.star;
-    if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); r.need = Stu.life()[s].quick ? Stu.RULES.review : Stu.RULES.light; }
+    if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); var l = Stu.life()[s]; r.need = l.fading ? Stu.RULES.review : l.quick ? null : Stu.RULES.light; }     // a set stops once this is out of reach; five right out of five is never a reason to stop at the first slip
     if (o.type === 'mixed') r.steps = M.shuffle([].concat.apply([], o.stars.map(function (x) { return check(x, Stu.RULES.quick); })));
     if (isDiag(o)) r.steps = Diagnostic.build(o.t, pool(stars(o)[0]), function (x) { return past(x).seen; }).map(function (x) { return q(x.item, x.variant); });
     if (o.type === 'learn' && Learn.has(s)) { r.steps = Learn.steps(s); r.learn = Learn.begin(s); }     // learn.js draws these
@@ -68,9 +71,10 @@ window.Run = (function () {
     }
     return r;
   }
+  var from = '';     // the page a set was started on, where pausing goes back to
   /** Start a set, or carry on with the same one if it was left half way. */
   function start(o) {
-    var was = current(), l = kept();
+    var was = current(), l = kept(); from = /^#(run|result)?$/.test(location.hash) ? '' : location.hash;
     if (was && key(was) === key(o) && begun(was)) { run = was; location.hash = '#run'; return resume() && show(); }
     if (begun(was) && !isDiag(was)) l.unshift(was);
     var again = l.filter(function (r) { return key(r) === key(o); })[0]; setKept(l.filter(function (r) { return key(r) !== key(o); }));
@@ -79,11 +83,10 @@ window.Run = (function () {
     run = null; Stu.starting = true; location.hash = '#run'; ready(o).then(function () { Stu.starting = false; run = make(o); keep(); show(); }).catch(lost); show();
   }
   function resume(notTest) { run = held(notTest); if (!run) return false; setKept(kept().filter(function (r) { return key(r) !== key(run); })); keep(); Stu.starting = true; ready(run).then(function () { Stu.starting = false; mend(); show(); }).catch(lost); return true; }
-  /** A test kept from another day: a question the bank has dropped since is swapped for another on the same spec point. */
+  /** A set kept from another day: a question the bank has dropped since is swapped for another on the same spec point. */
   function mend() {
-    if (!isDiag(run)) return;
     run.steps.forEach(function (s, i) {
-      if (run.done[i] && !run.done[i].suggest || find(s)) return;
+      if (s.k !== 'q' || run.done[i] && !run.done[i].suggest && (isDiag(run) || i !== run.pos) || find(s)) return;
       var l = pool(s.star).filter(function (x) { return x.star === s.star && (x.use || []).indexOf('check') >= 0 && !run.steps.some(function (y) { return y.id === x.id; }); });
       run.steps[i] = q(M.shuffle(l.filter(function (x) { return x.spec === s.pt; }).concat())[0] || l[0]); delete run.done[i]; delete run.resp[i]; delete run.part[i]; Object.keys(run.order).forEach(function (k) { if (parseInt(k, 10) === i) delete run.order[k]; });
     }); keep();
@@ -227,13 +230,13 @@ window.Run = (function () {
     var it = find(s), v = M.variantOf(it, s.v), d = run.done[i], half = it.type === 'spot' && !isDiag(run) && run.part[i] !== 2;
     if (d && d.suggest) return '<div class="say"><p class="mean">Did you mean <b>' + esc(d.suggest) + '</b>?</p></div><div class="act"><button class="line" data-act="no">No</button><button class="gold" data-act="yes">Yes</button></div>';
     if (d) return (it.type === 'spot' ? '<div class="say"></div>' : '<div class="say on" role="status">' + reason(it, v, d, run.resp[i]) + '</div>') + '<div class="act">' + verdict(d) + '<button class="gold" data-act="next">' + (end ? 'See your result' : 'Next question') + Art.icon('arrow') + '</button></div>';
-    return '<div class="say">' + (isDiag(run) ? '<button class="quiet" data-act="later">Stop for now</button>' + (run.last == null ? '' : '<button class="quiet" data-act="undo">' + Art.icon('back') + 'Previous question</button>') : '') + '</div><div class="act"><button class="quiet" data-act="skip">I don\'t know</button><button class="gold" data-act="' + (half ? 'part' : 'check') + '"' + (answered(it, run.resp[i], run.part[i]) ? '' : ' disabled') + '>' + (isDiag(run) ? (Diagnostic.coming(run).length > 1 ? 'Next question' : 'See your result') : 'Check') + '</button></div>';
+    return '<div class="say">' + (isDiag(run) ? (run.last == null ? '' : '<button class="quiet" data-act="undo">' + Art.icon('back') + 'Previous question</button>') : '') + '</div><div class="act"><button class="quiet" data-act="skip">I don\'t know</button><button class="gold" data-act="' + (half ? 'part' : 'check') + '"' + (answered(it, run.resp[i], run.part[i]) ? '' : ' disabled') + '>' + (isDiag(run) ? (Diagnostic.coming(run).length > 1 ? 'Next question' : 'See your result') : 'Check') + '</button></div>';
   }
   function draw() {
     if (!run) return ''; if (run.learn) return Learn.frame();
     var i = run.pos, s = run.steps[i], n = run.steps.length, head = title(run), test = isDiag(run), gone = Object.keys(run.done).filter(function (k) { return !run.done[k].suggest; }).length, far = test ? gone / (gone + Diagnostic.coming(run).length) : (i + (run.done[i] || s.k !== 'q' ? 1 : 0)) / n;
     return '<main class="wrap run" id="main"><section class="panel card" data-type="' + (s.k === 'q' ? find(s).type : s.k) + '"><header class="ph"><h1>' + (run.type === 'check' ? Stu.W.check() + '<span>' + esc(Stu.name(run.star)) + '</span>' : esc(head) + (test ? '<span>' + Stu.TOPICS[run.t] + '</span>' : '')) + '</h1>' +
-      '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + (test ? 100 : n) + '" aria-valuenow="' + (test ? Math.round(100 * far) : i + 1) + '" aria-label="' + (test ? 'Progress' : (i + 1) + ' of ' + n) + '"><i style="width:' + 100 * far + '%"></i></div><b class="of">' + (test ? 'Question ' + (gone + 1) : (i + 1) + ' of ' + n) + '</b></header>' +
+      '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + (test ? 100 : n) + '" aria-valuenow="' + (test ? Math.round(100 * far) : i + 1) + '" aria-label="' + (test ? 'Progress' : (i + 1) + ' of ' + n) + '"><i style="width:' + 100 * far + '%"></i></div><b class="of">' + (test ? 'Question ' + (gone + 1) : (i + 1) + ' of ' + n) + '</b><button class="line stp" data-act="stop">Stop</button></header>' +
       '<div class="bd">' + (s.k === 'q' ? body(i) : lesson(s)) + '</div><footer class="ft">' + foot(i) + '</footer></section></main>';
   }
   /** An equation inside a sentence moves to the next line whole. */
@@ -352,8 +355,9 @@ window.Run = (function () {
   function settle(ok, a) {
     moved = Date.now(); var i = run.last = run.pos; run.done[i] = a ? { ok: ok, a: a } : { ok: ok }; delete run.resp[i]; delete run.part[i]; Object.keys(run.order).forEach(function (k) { if (parseInt(k, 10) === i) delete run.order[k]; });
     var l = Diagnostic.coming(run); if (l.length) { run.pos = l[0]; keep(); return show(); }
-    var t = run.t; Diagnostic.save(run); run.over = true; keep(); run = null; location.replace('#diagnostic/' + t);
+    handIn();
   }
+  function handIn() { var t = run.t; Diagnostic.save(run); run.over = true; keep(); run = null; location.replace('#diagnostic/' + t); }
   /** On a phone the second part is below the first, so the page slides down to it. */
   function reveal() { document.querySelector('.cols>div:last-child').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
   function onClick(e) {
@@ -385,11 +389,32 @@ window.Run = (function () {
     }
     if (a === 'check') mark(); if (a === 'skip') mark(true);
     if (a === 'undo') { run.pos = run.last; delete run.done[run.last]; delete run.last; keep(); return show(); }
-    if (a === 'later') { location.hash = '#topic/' + run.t; return; }
+    if (a === 'stop') return stopping();
     if ((a === 'yes' || a === 'no') && isDiag(run)) return settle(a === 'yes');
     if (a === 'yes' || a === 'no') { run.done[i] = a === 'yes' ? { ok: true, spelled: run.done[i].suggest } : { ok: false }; paint(); document.querySelector('.act .gold').focus({ preventScroll: true }); }
     if (a === 'prev') { run.pos--; keep(); show(); }
     if (a === 'next') { if (ended()) finish(); else { run.pos++; keep(); show(); } }
+  }
+  /* ---- leaving part way (John, 24 Dec): pause and leave, submit now, or reset ---- */
+  function stopping(sure) {
+    var sc = scored(), n = run.steps.filter(function (x) { return x.k === 'q'; }).length, got = sc.filter(function (x) { return x.ok; }).length, left = n - sc.length, set = run.type !== 'improve';
+    var row = function (act, name, note, c) { return '<button class="stw' + (c || '') + '" data-stop="' + act + '"><b>' + name + '</b><span>' + note + '</span></button>'; };
+    Pages.pop('Stop ' + (isDiag(run) ? 'the test' : 'here') + '?', row('pause', 'Pause and leave', run.steps[run.pos].k === 'q' ? 'Carry on from question ' + Math.min(n, sc.length + 1) : 'Carry on from here') +
+      (set && sc.length ? row('submit', 'Submit now', (isDiag(run) ? sc.length + ' of ' + n + ' answered' : 'Score ' + got + ' / ' + n) + (left ? ', ' + left + ' not answered' : '')) : '') +
+      (sure ? row('reset', 'Reset and lose ' + sc.length + (sc.length === 1 ? ' answer' : ' answers'), 'Nothing is saved', ' red') : row(sc.length ? 'sure' : 'reset', 'Reset', 'Start again with new questions')), '<button class="line" data-act="shut">Cancel</button>');
+    if (sure) document.querySelector('[data-stop=reset]').focus();
+  }
+  function onStop(e) {
+    var b = e.target.closest && e.target.closest('[data-stop]'), a = b && b.dataset.stop; if (!run || !a) return;
+    if (a === 'sure') return stopping(true);
+    Pages.shut();
+    if (a === 'pause') { if (run.type === 'check') { Stu.mine.open = { star: run.star, step: 'check' }; Stu.save(); } keep(); location.hash = from || (Plan.live() || isDiag(run) || !run.star ? '#home' : '#star/' + run.star); }
+    if (a === 'submit') { if (isDiag(run)) handIn(); else finish(true); }
+    if (a === 'reset') {
+      var o = { type: run.type, t: run.t, star: run.star, stars: run.stars, pt: run.pt, missed: run.missed };
+      run.steps.forEach(function (x, i) { if (x.k !== 'q' || !run.done[i] && i > run.pos) return; var l = Stu.mine.seen[x.star] = Stu.mine.seen[x.star] || []; if (l.indexOf(x.id) < 0) l.push(x.id); });     // so different questions come next
+      if (isDiag(run)) delete Stu.mine.diagnostic[run.t]; Stu.save(); run = make(o); keep(); show();
+    }
   }
   /** Put statement n in place k, or in the first empty place. A statement already there changes places with it, or goes back. */
   function place(it, i, n, k) {
@@ -426,17 +451,18 @@ window.Run = (function () {
   }
 
   /* ---- the end of a set: save it, and work out what it showed ---- */
-  function finish() {
+  /** early = handed in part way: questions with no answer get no marks, and a star with nothing answered in a mixed set is left as it was. */
+  function finish(early) {
     var L0 = Stu.life(), sc = scored(), before = {}, now = Date.now(), byPt = {};
     stars(run).forEach(function (s) { if (s) before[s] = { stage: L0[s].stage, fading: L0[s].fading, full: L0[s].full }; });
     sc.forEach(function (x) { var p = byPt[x.s.pt] = byPt[x.s.pt] || { pt: x.s.pt, star: x.s.star, lost: 0, of: 0, t: now, missed: [] }; p.of++; if (!x.ok) { p.lost++; p.missed.push({ id: x.s.id, v: x.s.v }); } });
     var pts = Object.keys(byPt).map(function (k) { return byPt[k]; }).sort(function (a, b) { return b.lost - a.lost || b.lost / b.of - a.lost / a.of; });
-    var res = { type: run.type, star: run.star, stars: run.stars, pt: run.pt, marks: sc.map(function (x) { return x.ok; }), of: run.type === 'check' ? run.steps.length : sc.length, before: before, pts: pts, t: now, stop: stopped() && sc.length < run.steps.length, need: run.need ? Math.ceil(run.need * run.steps.length / 100) + '/' + run.steps.length : '' };
-    res.got = res.marks.filter(Boolean).length;
+    var res = { type: run.type, star: run.star, stars: run.stars, pt: run.pt, marks: sc.map(function (x) { return x.ok; }), of: run.type === 'check' || early ? run.steps.filter(function (x) { return x.k === 'q'; }).length : sc.length, left: early ? run.steps.filter(function (x) { return x.k === 'q'; }).length - sc.length : 0, before: before, pts: pts, t: now, stop: !early && stopped() && sc.length < run.steps.length, need: run.need ? Math.ceil(run.need * run.steps.length / 100) + '/' + run.steps.length : '' };
+    res.got = res.marks.filter(Boolean).length; if (run.type === 'mixed') res.stars = run.stars.filter(function (s) { return sc.some(function (x) { return x.s.star === s; }); });
     if (run.type === 'check' || run.type === 'mixed') {
       stars(run).forEach(function (s, n) {
-        var mine = sc.filter(function (x) { return x.s.star === s; }), got = mine.filter(function (x) { return x.ok; }).length;
-        Stu.mine.results.push({ id: 's' + now + '-' + n, star: s, kind: 'Star check', got: got, of: run.type === 'check' ? run.steps.length : mine.length, auto: true, t: now, stop: res.stop,
+        var mine = sc.filter(function (x) { return x.s.star === s; }); if (!mine.length) return; var got = mine.filter(function (x) { return x.ok; }).length;
+        Stu.mine.results.push({ id: 's' + now + '-' + n, star: s, kind: 'Star check', got: got, of: run.steps.filter(function (x) { return x.star === s; }).length, auto: true, t: now, stop: res.stop,
           miss: Stu.by[s].pts.filter(function (p) { return !mine.some(function (x) { return x.s.pt === p && x.ok; }); }), asked: mine.map(function (x) { var a = run.done[x.i].a; return [x.s.id + '#' + x.s.v, x.ok ? 1 : 0].concat(a ? [a] : []); }) });
       });
       Stu.mine.weak = pts.filter(function (p) { return p.lost; }).slice(0, 3).concat(Stu.mine.weak.filter(function (w) { return stars(run).indexOf(w.star) < 0; })).slice(0, 6);
@@ -452,8 +478,8 @@ window.Run = (function () {
   function stopLesson() { var s = run.star; Stu.mine.rest[s] = Date.now(); run.over = true; keep(); run = null; Stu.save(); return Plan.stopped(s); }
   function show() { Pages.draw(); }
   document.addEventListener('pointerdown', onDown); document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', onUp); document.addEventListener('pointercancel', onUp);
-  document.addEventListener('click', onClick); document.addEventListener('input', onInput); document.addEventListener('keydown', onKey);
+  document.addEventListener('click', onClick); document.addEventListener('click', onStop); document.addEventListener('input', onInput); document.addEventListener('keydown', onKey);
   addEventListener('resize', function () { if (run) fit(); });
   var side = false; new MutationObserver(function () { var on = document.body.classList.contains('lt-open'); if (on !== side) { side = on; if (run && document.querySelector('.card')) fit(); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });     // the tools opening or closing beside a question
-  return { start: start, resume: resume, held: held, title: title, draw: draw, fit: fit, eq: eq, now: function () { return run; }, leave: function () { keep(); run = null; }, set: function (r) { run = r; }, make: make, ready: ready, model: model, unitOf: unitOf };
+  return { paused: paused, start: start, resume: resume, held: held, title: title, draw: draw, fit: fit, eq: eq, now: function () { return run; }, leave: function () { keep(); run = null; }, set: function (r) { run = r; }, make: make, ready: ready, model: model, unitOf: unitOf };
 })();

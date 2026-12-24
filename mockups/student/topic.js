@@ -12,7 +12,7 @@ window.TopicSpace = (function () {
     if (go && go.href) return '<a class="tp-i" href="' + go.href + '"' + away + '>' + in1 + '</a>';
     if (go === 'none') return '<div class="tp-i tp-off">' + in1 + '</div>';
     if (go && go.act) return '<button class="tp-i" data-act="' + go.act + '" data-t="' + go.t + '">' + in1 + '</button>';
-    if (go && go.run) { runs.push(go.run); return '<button class="tp-i" data-tp="run" data-n="' + (runs.length - 1) + '">' + in1 + '</button>'; }
+    if (go && go.run) { runs.push(go.run); var half = Run.paused(go.run); if (half) in1 = '<b>' + name + '</b><small>Carry on from question ' + Math.min(half.steps.length, Object.keys(half.done).length + 1) + ' of ' + half.steps.length + '</small>'; return '<button class="tp-i" data-tp="run" data-n="' + (runs.length - 1) + '">' + in1 + '</button>'; }
     return '<button class="tp-i" data-tp="' + (go || 'soon') + '" data-w="' + name + '">' + in1 + '</button>';
   }
   /** One of the four. With a single thing in it, the whole panel is the button. first marks the one to start with. */
@@ -24,8 +24,8 @@ window.TopicSpace = (function () {
   function exams(t, k) { var c = ((window.COSMOS_EXAM_INDEX || {})[t] || {})[k]; return c ? c[LK_ROUTE === '4SD0' ? 1 : 0] : 0; }
   function go(t, what) { return { href: S.examUrl(S.starsOf(t)[0].id).replace(/#.*$/, '#go/' + what), away: true }; }
 
-  /** The timed topic review: one question on each specification point, then about as many exam marks, at a minute a mark. */
-  function reviewMins(t) { return Math.round(S.minutes(2 * S.starsOf(t).reduce(function (n, s) { return n + s.pts.length; }, 0)) / 5) * 5; }
+  /** The timed topic review: one question on each specification point, then about as many exam marks, at the real exam's rate. */
+  function reviewMins(t) { return Math.round(S.paperMins(2 * S.starsOf(t).reduce(function (n, s) { return n + s.pts.length; }, 0)) / 5) * 5; }
 
   /** A quick check, five questions on each of up to three key ideas that have had their check (John, 24 Dec): due ones first, then the weakest. Every one of
       them can change (his rule: everything has an outcome). On a topic not started it is the diagnostic test, where there is one. */
