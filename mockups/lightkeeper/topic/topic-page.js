@@ -111,6 +111,7 @@ function renderNav(cur){
     var ico = function(n){ return ic(n, "").replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"'); };
     var W = window.COSMOS_WHOLE, pr = !PAGE.test && W && !(W.missing || []).length;   // printable only when we hold every picture
     var it = function(h, icon, nm){ return '<a class="item rv' + (cur === h ? ' on' : '') + '" href="#' + h + '">' + ico(icon) + '<span class="nm">' + nm + '</span></a>'; };
+    document.getElementById("nav").classList.add("whole");
     document.getElementById("nav").innerHTML = '<h2>' + esc(PAGE.name) + '</h2>' + it("paper", "paper", PAGE.test ? 'The test' : 'The paper') +
       (pr ? it("print", "print", "Printed copy") + it("scheme", "print", "Mark scheme") : '');
     return;

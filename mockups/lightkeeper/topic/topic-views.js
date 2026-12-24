@@ -1075,6 +1075,7 @@ window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.targe
    own copies of the questions and pictures (John, 24 Dec: "we have the ability just to make the full paper").
    Pictures print at the paper's own size (crops at 216 dpi shown at a 2.25 ratio), so a ruler on them reads true
    when printed at 100%. Offered only when we hold every picture of the paper (COSMOS_WHOLE.missing). */
+var SCHEMEWORD = /^\s*(allow|accept|condone|ignore|ecf|reject|do not|don't|credit|award|any|max|mark|if|no|not|penalise|e\.?g\.?|ie|i\.e\.)\b/i;
 function printable(){ return !!(WHOLE && !(WHOLE.missing || []).length && !TEST); }
 function printLines(n){ var h = ""; for (var i = 0; i < n; i++) h += '<div class="pl"></div>'; return h; }
 function printPart(p){
@@ -1106,8 +1107,10 @@ function renderPrint(scheme){
     var ps = qs[q], tot = ps.reduce(function(a, p){ return a + p.marks; }, 0);
     var inner = ps.map(function(p){
       if (scheme) return '<div class="ppart"><div class="plab">' + esc(p.label) + '</div><div class="pbody">' + p.ms.map(function(m){ return '<p>' + rich(m) + '</p>'; }).join("") +
-        (p.accepted && p.accepted.length ? '<p class="pms-k">Also accept: ' + p.accepted.map(rich).join("; ") + '</p>' : '') +
-        (p.rejected && p.rejected.length && !(p.opts && p.opts.length) ? '<p class="pms-k">Do not accept: ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div><div class="pmk">(' + p.marks + ')</div></div>';
+        // the scheme's own notes ("allow ...", "ignore ...", "reject ..."), as printed, with no label of ours
+        // an alternative answer reads "allow ...", a wrong one "reject ...", as Pearson's schemes write them
+        (p.accepted || []).map(function(x){ return [x, "allow "]; }).concat((p.opts && p.opts.length ? [] : p.rejected || []).map(function(x){ return [x, "reject "]; })).map(function(x){
+          return '<p class="pms-k">' + (SCHEMEWORD.test(x[0]) || /\b(ignored?|condoned?|accepted|allowed|rejected)\b/i.test(x[0]) ? '' : x[1]) + rich(x[0]) + '</p>'; }).join("") + '</div><div class="pmk">(' + p.marks + ')</div></div>';
       return ((p.print || {}).pre || []).map(function(x){ return '<div class="ppre">' + para(x).replace(/_{2,}/g, '<span class="pgap"></span>') + '</div>'; }).join("") + printPart(p);
     });
     var totp = '<p class="ptot">(Total for Question ' + q + ' = ' + tot + ' mark' + (tot === 1 ? '' : 's') + ')</p>';

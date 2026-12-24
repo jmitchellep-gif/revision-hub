@@ -229,6 +229,7 @@ nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin
 nav h2,nav .sub{display:none}
 nav a.item{flex:none;margin:0;border-color:var(--edge)}
 nav a.item .nm{white-space:nowrap}
+nav.whole a.item{flex:1 1 0;min-width:0;padding:6px 8px}nav.whole a.item svg{display:none}nav.whole a.item .nm{white-space:normal;text-align:center}
 .grid,.split{grid-template-columns:minmax(0,1fr)}
 .lgrid{grid-template-columns:minmax(0,1fr)}
 .headrow{flex-direction:column;align-items:stretch}
