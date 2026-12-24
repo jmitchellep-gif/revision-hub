@@ -86,22 +86,23 @@ One small box for the whole website (John, 23 Dec: "general feedback or feedback
 
 ## Star rules used
 
-John, 22 and 23 Dec 2026 (`docs/decisions.md`, "Lighting a star"; it replaces the marks and gaps in `docs/revision-activities-plan.md`):
+John, 22 to 24 Dec 2026 (`docs/decisions.md`, "Lighting a star"; it replaces the marks and gaps in `docs/revision-activities-plan.md`):
 
-- **One scale for checks, simulation quizzes, the diagnostic test and exam marks** (John, 23 Dec). Out of 10: 0 is a nebula, 1 to 4 a protostar, 5 to 8 igniting, 9 or 10 main-sequence. A star that has been tried with nothing right stays a nebula.
+- **One scale for checks, simulation quizzes, the diagnostic test and exam marks** (John, 23 Dec). Out of 10: 0 is a nebula, 1 to 4 a protostar, 5 to 8 igniting, 9 or 10 main-sequence. **Only a ten-question check reaches main-sequence** (24 Dec): the diagnostic test, exam marks and teachers' exams stop at igniting (ours, waiting for John; `RULES.whole`). A star that has been tried with nothing right stays a nebula.
 - **The marks are the same for every target grade.** The target grade sets how hard the first questions on a star are. `CosmosStars.mix(results, target)` gives easier, middle or harder for a star's next questions: a main-sequence score moves it one step harder, a score below half one step easier. It is worked out from the saved results, so nothing new is stored. `mixOf(name, n)` turns it into numbers of recall, apply and stretch questions.
 - **Percentages aren't comparable between students once Checks use the mix:** two students on 70% may have answered questions of different difficulty, and so may two classes. Teacher-marked papers aren't affected.
 - **Stretch results:** `CosmosStars.stretch(results, COSMOS_STRETCH)` counts the level 3 questions a student has got right, from the saved question ids, each question once by its latest answer. The list, `mockups/lightkeeper/stretch-questions.js`, is made by the same `make-star-list.js` run, so run it after adding questions. It isn't on the Google side yet.
-- **A simulation quiz counts exactly like a Star check:** it raises, restores or sets back a star the same way, and the two share the two-a-day limit. The hub's one percentage for Star checks includes them.
+- **A star's check is the ten-question test in its simulation** (John, 24 Dec), saved as `Lab check` out of 10. A star with no simulation test has the same check by itself, saved as `Star check` out of 10. A simulation's test always counts, whatever else was done that day. The hub's one percentage for Star checks includes them.
+- **A quick check is five questions, afterwards** (`Star check` out of 5). 4 out of 5 restores a fading star. All five right, on a later day than the check, moves a star up one stage (ours, waiting for John; `RULES.up`).
 - **The diagnostic test** uses the same marks, but never sets a fading star back and doesn't use up the two a day. Below the igniting mark it can only turn a nebula into a protostar. Like any check, its score does move the question mix.
 - **It fades after 1 day, then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year.** It fades at midnight, so work done on Monday evening is due from Tuesday morning. A review at 80% (4 out of 5) restores it and moves it to the next gap; a failed one takes it back a gap.
 - **Reviewing late changes nothing** (John): the next gap depends on how many reviews the student has passed, not how long they were away.
 - **Exam date:** a star that would next fade after the exam fades 3 weeks before it instead. Set it in `Config` as `Exam date`, or per student in an `Exam date` column in `Students`. Both are optional.
 - **Home** offers at most 3 fading stars a day and never counts them. The teacher view does.
 
-Every number is in `RULES` at the top of `mockups/lightkeeper/star-rules.js`. After changing it, run `node hub/tools/make-star-list.js`. Two checks a day count for one star, except reviews of a fading star, which always count; Home stops offering a star once its two are used, and a third check says it's practice. A check on a main-sequence star before it fades is practice too. Self-marked answers can restore a fading star but never light one or make it main-sequence (like any answer, one marked right can turn a nebula into a protostar). Exam questions count once a star has 3 marks within 7 days.
+Every number is in `RULES` at the top of `mockups/lightkeeper/star-rules.js`. After changing it, run `node hub/tools/make-star-list.js`. Two checks a day count for one star, except reviews of a fading star and tests in a simulation, which always count; Home stops offering a star once its two are used, and a third check says it's practice. A check on a main-sequence star before it fades is practice too. Self-marked answers can restore a fading star but never light one or make it main-sequence (like any answer, one marked right can turn a nebula into a protostar). Exam questions count once a star has 3 marks within 7 days.
 
-**Guesses John hasn't agreed:** the exam and 3-a-day rules above; 80% to restore; at least 5 questions or marks for the 90%; igniting stars don't fade; "rated high, scored low" = rated 4 or 5 with results 10 points or more below 70% (at grade 6); "marks their own answers high" = 20 points above the site's marking, with at least 10 marks of each.
+**Guesses John hasn't agreed:** the exam and 3-a-day rules above; 80% to restore; five out of five moving a star up; diagnostic and exam marks stopping at igniting; igniting stars don't fade; "rated high, scored low" = rated 4 or 5 with results 10 points or more below 70% (at grade 6); "marks their own answers high" = 20 points above the site's marking, with at least 10 marks of each.
 
 ## Putting it on the test Sheet
 
@@ -159,7 +160,7 @@ Thu 24 Dec 2026, by John: 30 made-up students at once, on the version now live (
 ## Not done yet
 
 - Real student sign-in still has to be tried on Google, and the 30-at-once test run again once group saving is on.
-- **Load together, then John deploys at the same sitting:** group saving, Feedback, finished lessons, exam parts in papers, answers, reasons for lost marks and corrections still to do. **Straight after deploying, run `forgetCopies` once** (script editor, choose it in the list at the top, Run): copies made between loading and deploying can miss work saved in between. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
+- **Load together, then John deploys at the same sitting:** the 24 Dec star rules (until then the teacher view and the website can show different stages), group saving, Feedback, finished lessons, exam parts in papers, answers, reasons for lost marks and corrections still to do. **Straight after deploying, run `forgetCopies` once** (script editor, choose it in the list at the top, Run): copies made between loading and deploying can miss work saved in between. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
 - **Going back to version 7 after that deploy** is safe for marks and stages, but not tidy: it would show lessons and lost-marks rows as empty results, and send students' own saved answers to their page and the teacher view. Better to fix and deploy again.
 - The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the hub's Home.
 - Teachers can't yet read or change marks on students' written answers.

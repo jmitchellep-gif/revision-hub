@@ -15,14 +15,20 @@ g.setupCosmos();
 // T0 is 10:00 in Malaysia; stars fade at midnight there
 test('star rules: one scale, 0 nebula, 1 to 4 protostar, 5 to 8 igniting, 9 or 10 main sequence, for every target grade', () => {
   const stages = (of, target, kind) => Array.from({ length: of + 1 }, (_, i) => at([R(0, i, of, { kind })], .1, target).stage).join('');
-  for (const kind of ['Star check', 'Lab check', 'Diagnostic test']) for (const t of [undefined, 1, 4, 6, 9]) { assert.equal(stages(10, t, kind), '01111222233'); assert.equal(stages(5, t, kind), '011223'); }
+  for (const t of [undefined, 1, 4, 6, 9]) for (const kind of ['Star check', 'Lab check', 'Diagnostic test', 'Teacher exam']) { assert.equal(stages(10, t, kind), /check/.test(kind) ? '01111222233' : '01111222222'); assert.equal(stages(5, t, kind), '011222'); }      // only a check of ten reaches the top
   const z = at([R(0, 0, 5)], .1); assert.deepEqual([z.stage, z.tries, z.pct], [0, 1, 0]);
   assert.equal(at([R(0, 5, 10), R(1, 0, 10)], 1.1).stage, 2); assert.equal(at([R(0, 1, 10), R(1, 0, 10)], 1.1).stage, 1);      // never drops a stage
 });
-test('star rules: a simulation quiz is a check: raises, renews, sets back, and shares the two a day', () => {
+test('star rules: the test in a simulation is the check: raises, renews, sets back, and always counts', () => {
   const Q = (d, got, of) => R(d, got, of, { kind: 'Lab check' }), l = [Q(0, 9, 10)];
   assert.deepEqual([at(l.concat(Q(1, 8, 10)), 1.1).fading, at(l.concat(Q(1, 8, 10)), 1.1).gap], [false, 3]); assert.equal(at(l.concat(Q(1, 7, 10)), 1.1).fading, true);
-  assert.equal(at([Q(0, 1, 10), R(.01, 2, 10), Q(.02, 10, 10)], .1).stage, 1);
+  assert.equal(at([R(0, 1, 10), R(.01, 2, 10), Q(.02, 10, 10)], .1).stage, 3);
+});
+test('star rules: a quick check moves a star up one stage, only with all five right, and only on a later day than its check', () => {
+  const up = (first, ...l) => at([R(0, first, 10), ...l], 3).stage;
+  assert.equal(up(5, R(1, 5, 5)), 3); assert.equal(up(3, R(1, 5, 5)), 2); assert.equal(up(3, R(1, 5, 5), R(1.1, 5, 5)), 2); assert.equal(up(3, R(1, 5, 5), R(2, 5, 5)), 3);
+  assert.equal(up(5, R(1, 4, 5)), 2); assert.equal(up(5, R(.1, 5, 5)), 2); assert.equal(at([R(0, 5, 5), R(1, 5, 5)], 1.1).stage, 2);      // no check of ten yet
+  assert.deepEqual([at([R(0, 5, 10)], .1).quick, at([R(0, 5, 10)], 1).quick, at([R(0, 9, 10)], .1).quick, at([R(0, 9, 10)], 1).quick], [false, true, false, true]);
 });
 test('star rules: a star tried with nothing right is offered as one to learn, not as new', () => {
   const S = g.CosmosStars, st = [1, 2].map(i => ({ id: 'S' + i, t: 1, pts: [] })), next = l => J(S.nextSteps(st, S.all(st, l, {}, 6, T0 + D), T0 + D)).map(x => x.star + x.kind + x.why).join(' ');
@@ -48,7 +54,7 @@ test('star rules: a review needs 4 out of 5; a failed one goes back one gap and 
   assert.equal(at(l.concat(R(5, 1, 5)), 5.1).fading, false);
 });
 test('star rules: reviewing late never changes the sequence', () => {
-  const next = (...l) => { const s = at(l, l[l.length - 1].day + .1); return [s.fading, s.gap]; }, r = (day, got) => Object.assign(R(day, got, 5), { day });
+  const next = (...l) => { const s = at(l, l[l.length - 1].day + .1); return [s.fading, s.gap]; }, r = (day, got) => Object.assign(day ? R(day, got, 5) : R(0, 10, 10), { day });
   assert.deepEqual(next(r(0, 5), r(1, 4)), [false, 3]);                     // on time
   assert.deepEqual(next(r(0, 5), r(8, 4)), [false, 3]);                     // a week late
   assert.deepEqual(next(r(0, 5), r(31, 4)), [false, 3]);                    // a month late: still 3 days next, then 1 week
@@ -72,22 +78,22 @@ test('star rules: two checks a day count, but reviews of a fading star always do
   assert.equal(at([R(0, 1, 10)], .1).full, false); assert.equal(at([R(0, 1, 10), R(.01, 2, 10)], .1).full, true); assert.equal(at([R(0, 1, 10), R(.01, 2, 10)], 1).full, false);
   assert.equal(at([R(0, 9, 10), R(1, 0, 5), R(1.01, 1, 5), R(1.02, 2, 5), R(1.03, 5, 5)], 1.1).fading, false);
 });
-test('star rules: a diagnostic test lights at 4 of 5, makes a main-sequence star at 5 of 5, and never lowers one', () => {
+test('star rules: a diagnostic test lights a star, never makes a main-sequence one, and never lowers one', () => {
   const x = (d, got, of) => R(d, got, of, { kind: 'Diagnostic test' });
-  assert.equal(at([x(0, 5, 5)], .1).stage, 3); assert.equal(at([x(0, 5, 5)], 1).fading, true); assert.equal(at([x(0, 4, 5)], .1).stage, 2);
+  assert.equal(at([x(0, 5, 5)], .1).stage, 2); assert.equal(at([x(0, 5, 5)], 1).fading, false); assert.equal(at([x(0, 4, 5)], .1).stage, 2);
   const none = J(at([], .1)); for (const r of [x(0, 0, 5), x(0, 0, 2)]) assert.deepEqual(J(at([r], .1)), none);
   for (const r of [x(0, 2, 5), x(0, 2, 2), x(0, 4, 4)]) assert.deepEqual(J(at([r], .1)), { ...none, stage: 1 });      // seen, but no result to show
   const lit = [R(0, 5, 10)]; assert.deepEqual(J(at(lit.concat(x(1, 0, 2)), 1.1)), J(at(lit, 1.1)));
   const old = [R(0, 9, 10), R(1, 4, 5)]; { const a = at(old.concat(x(4, 3, 5)), 4.1), b = at(old, 4.1); assert.deepEqual([a.stage, a.fading, a.failed, a.gap, a.due, a.passes.length], [b.stage, b.fading, b.failed, b.gap, b.due, b.passes.length]); }      // fading: stays due, no gap lost
   assert.deepEqual([at(old.concat(x(4, 4, 5)), 4.1).fading, at(old.concat(x(4, 4, 5)), 4.1).gap], [false, 7]);
-  assert.equal(at([R(0, 1, 10), R(.01, 2, 10), x(.02, 5, 5)], .1).stage, 3); assert.equal(at([x(0, 3, 5), R(.01, 1, 10)], .1).full, false);
+  assert.equal(at([R(0, 1, 10), R(.01, 2, 10), x(.02, 5, 5)], .1).stage, 2); assert.equal(at([x(0, 3, 5), R(.01, 1, 10)], .1).full, false);
 });
 test('star rules: self-marked work never lights or raises a star, but can restore one; auto-marked needs 3 marks', () => {
   const x = (d, got, of, auto, part) => R(d, got, of, { kind: 'Exam question', auto, part });
   assert.equal(at([x(0, 6, 6, false, 'a')], 1).stage, 1); assert.equal(at([R(0, 5, 10), x(0, 6, 6, false, 'a')], 1).stage, 2);
   assert.equal(at([x(0, 2, 2, true, 'a')], 1).stage, 1);
   assert.equal(at([x(0, 2, 2, true, 'a'), x(1, 2, 2, true, 'b')], 2).stage, 2);
-  assert.equal(at([x(0, 2, 2, true, 'a'), x(1, 2, 2, true, 'b'), x(1, 1, 1, true, 'c')], 1.1).stage, 3);
+  assert.equal(at([x(0, 2, 2, true, 'a'), x(1, 2, 2, true, 'b'), x(1, 1, 1, true, 'c')], 1.1).stage, 2);
   assert.equal(at([x(0, 2, 2, true, 'a'), x(1, 2, 2, true, 'a')], 2).stage, 1);
   assert.equal(at([R(0, 9, 10), x(1, 4, 4, false, 'a')], 1.1).fading, false); assert.equal(at([R(0, 9, 10), x(.1, 0, 4, false, 'a')], .2).fading, false);
 });
@@ -347,6 +353,11 @@ test('feedback without a name: nothing in the Sheet, the cache or the store says
   F.as(A); save([{ ...e, id: id(), name: 'Question 7, Atoms', text: 'seven' }, { ...e, id: id(), about: 'page', item: 'S51/check/3', name: 'Check: Atoms', text: 'step' }], null); F.as('teacher@example.test'); assert.equal(J(g.api_feedback()).find(r => r.text === 'seven').name, 'Atoms'); assert.equal(J(g.api_feedback()).find(r => r.text === 'step').item, 'S51/check');
   // the Sheet can't be written: it waits, and the rest still shows
   F.as(A); const y = { ...e, id: id(), text: 'waiting' }; save([y], null); F.as('teacher@example.test'); const real = g.addFeedback_; g.addFeedback_ = () => { throw new Error('busy'); }; assert.ok(!J(g.api_feedback()).some(r => r.text === y.text)); g.addFeedback_ = real; assert.ok(J(g.api_feedback()).some(r => r.text === y.text));
+});
+test('a simulation test can say which points went wrong, and the made-up students have stars at every stage', () => {
+  F.as(A); const e = { id: id(), t: Date.now(), type: 'result', star: 'S51', kind: 'Lab check', got: 7, of: 10, auto: true, miss: [g.COSMOS_STARS.find(s => s.id === 'S51').pts[0], 'P9.99'] };
+  assert.deepEqual(J(save([e], null)).saved, [e.id]); assert.deepEqual(J(g.api_start(null)).results.find(r => r.id === e.id).miss, [e.miss[0]]);
+  F.as('teacher@example.test'); const all = g.api_class('').stars.reduce((n, s) => n.map((x, i) => x + s.stages[i]), [0, 0, 0, 0]); console.log('     stages ' + all); all.forEach(n => assert.ok(n > 5));
 });
 test('the website and the Sheet agree on the star list', () => {
   const w = { location: { search: '' }, localStorage: { getItem: () => null } }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../mockups/lightkeeper/stars.js'), 'utf8'), w);
