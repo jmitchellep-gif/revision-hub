@@ -108,22 +108,24 @@ window.Dash = (function () {
   function pc(got, of) { return Math.round(100 * got / of); }
   /** Exam questions on one key idea: every mark so far. */
   function marks(s) { return S.onStar(s).reduce(function (o, r) { if (r.kind === 'Exam question') { o.got += r.got; o.of += r.of; o.t = Math.max(o.t, r.t); } return o; }, { got: 0, of: 0, t: 0 }); }
+  function mean(l, f) { return l.length ? l.reduce(function (n, x) { return n + f(x); }, 0) / l.length : null; }
   /** What the bars and My results show for a topic. ideas: each key idea with its latest quiz, rating and exam marks. */
   function facts(t) {
     var L = S.life(), ideas = S.starsOf(t).map(function (s) { return { id: s.id, quiz: S.lastCheck(s.id), conf: L[s.id].level || 0, exam: marks(s.id), due: L[s.id].fading }; });
     var tried = ideas.filter(function (x) { return x.quiz; }), rated = ideas.filter(function (x) { return x.conf; }), papers = S.papers(t).filter(function (p) { return p.last; });
     var e = ideas.map(function (x) { return x.exam; }).concat(papers.map(function (p) { return p.last; })).reduce(function (o, x) { return { got: o.got + x.got, of: o.of + x.of }; }, { got: 0, of: 0 });
-    function mean(l, f) { return l.length ? l.reduce(function (n, x) { return n + f(x); }, 0) / l.length : null; }
     var quiz = mean(tried, function (x) { return 100 * x.quiz.got / x.quiz.of; }), conf = mean(rated, function (x) { return x.conf; });
     return { ideas: ideas, of: ideas.length, tried: tried.length, rated: rated.length, due: ideas.filter(function (x) { return x.due; }).length, papers: papers, marks: e, mean: conf,
       quiz: quiz == null ? null : Math.round(quiz), conf: conf == null ? null : Math.round(conf * 20), exam: e.of < NEED ? null : pc(e.got, e.of) };
   }
   function track(k, v) { return '<span class="d-tk d-' + k + (v == null ? ' d-none' : v === 0 ? ' d-zero' : '') + '">' + (v === 0 ? '0' : v ? '<i style="width:' + v + '%"></i>' : '') + '</span>'; }
+  /** The three bars, for a topic or a core skill. */
+  function three(m) { return '<span class="d-brs">' + BARS.map(function (b) { return '<span class="d-bw" data-v="' + b[0] + '">' + track(b[0], m[b[0]]) + '</span>'; }).join('') + '</span>'; }
+  function sayBars(m) { return 'Quizzes ' + (m.quiz == null ? 'none yet' : m.quiz + '%') + '. Confidence ' + (m.conf == null ? 'not rated' : m.mean.toFixed(1) + ' out of 5') + '. Exam questions ' + (m.exam == null ? m.marks.of ? count(m.marks.of, 'mark') + ' so far' : 'none yet' : m.exam + '%'); }
   function row(t) {
     var m = facts(t), test = S.mine.test || S.base.test, d = test && test.topic === t ? CosmosStars.dayOf(test.t) - CosmosStars.dayOf(Date.now()) : 9;
-    var say = S.TOPICS[t] + ': ' + m.tried + ' of ' + m.of + ' tried' + (m.due ? ', ' + m.due + ' to review' : '') + '. Quizzes ' + (m.quiz == null ? 'none yet' : m.quiz + '%') + '. Confidence ' + (m.conf == null ? 'not rated' : m.mean.toFixed(1) + ' out of 5') + '. Exam questions ' + (m.exam == null ? m.marks.of ? count(m.marks.of, 'mark') + ' so far' : 'none yet' : m.exam + '%');
-    return '<button class="d-tpw' + (d >= 0 && d <= 2 ? ' d-due' : '') + '" data-dash="topic" data-n="' + t + '" aria-label="' + esc(say) + '"><span class="d-tn"><b>' + S.TOPICS[t] + '</b><small>' + (m.tried ? m.tried + ' of ' + m.of + ' tried' : 'Not started') + '</small>' + (m.due ? '<small class="d-rv">' + m.due + ' to review</small>' : '') + '</span>' +
-      '<span class="d-brs">' + BARS.map(function (b) { return '<span class="d-bw" data-v="' + b[0] + '">' + track(b[0], m[b[0]]) + '</span>'; }).join('') + '</span></button>';
+    var say = S.TOPICS[t] + ': ' + m.tried + ' of ' + m.of + ' tried' + (m.due ? ', ' + m.due + ' to review' : '') + '. ' + sayBars(m);
+    return '<button class="d-tpw' + (d >= 0 && d <= 2 ? ' d-due' : '') + '" data-dash="topic" data-n="' + t + '" aria-label="' + esc(say) + '"><span class="d-tn"><b>' + S.TOPICS[t] + '</b><small>' + (m.tried ? m.tried + ' of ' + m.of + ' tried' : 'Not started') + '</small>' + (m.due ? '<small class="d-rv">' + m.due + ' to review</small>' : '') + '</span>' + three(m) + '</button>';
   }
   function legend() { return '<div class="d-lgd">' + BARS.map(function (b) { return '<button data-dash="all" data-v="' + b[0] + '"><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</button>'; }).join('') + '</div>'; }
   /* The skills pages keep one record for the browser (lk-skills). What was passed after this student opened a lesson from here is theirs. */
@@ -134,25 +136,31 @@ window.Dash = (function () {
     return Object.keys(mine).length;
   }
   function openSkill() { skillSteps(); var now = get('lk-skills'); try { localStorage.setItem('cs-skills-who', JSON.stringify({ who: S.id, had: Object.keys(now).filter(function (k) { return now[k].pass; }) })); } catch (e) {} location.href = '../lightkeeper/skills/index.html#8.3'; }
-  /** Exam marks on a core skill (1 to 4). A part counts once for the skill, with all its marks, and once for each of its skill points. */
+  /** This student's Skill checks on a skill point, oldest first. The skills pages save them for the browser, each with the student's id. */
+  function skillChecks(p) { var l = get('lk-skills-results'); return (Array.isArray(l) ? l : []).filter(function (r) { return r.kind === 'Skill check' && r.star === p && r.who === S.id && r.of; }).sort(function (a, b) { return a.t - b.t; }); }
+  /** What the bars and My results show for a core skill (1 to 4): the same figures as facts(), with its skill points as the ideas.
+      An exam part counts once for the skill, with all its marks, and once for each of its skill points. */
   function skill(k) {
-    var tag = window.COSMOS_PART_SKILLS || {}, pre = 'S' + k + '.', got = 0, of = 0, n = 0, pts = {}, last = 0;
+    var tag = window.COSMOS_PART_SKILLS || {}, pre = 'S' + k + '.', got = 0, of = 0, n = 0, pts = {};
     S.STARS.forEach(function (s) { S.onStar(s.id).forEach(function (r) {
       if (r.kind !== 'Exam question') return; var on = (tag[r.part] || []).filter(function (p) { return p.indexOf(pre) === 0; }); if (!on.length) return;
-      got += r.got; of += r.of; n++; last = Math.max(last, r.t);
+      got += r.got; of += r.of; n++;
       on.forEach(function (p) { var x = pts[p] = pts[p] || { got: 0, of: 0, n: 0, t: 0, l: [] }; x.l.push(r); x.got += r.got; x.of += r.of; x.n++; x.t = Math.max(x.t, r.t); if (r.got < r.of && r.t >= (x.lostAt || 0)) { x.lostAt = r.t; x.lost = r.star; } });
     }); });
-    return { n: n, marks: { got: got, of: of }, points: pts, quiz: null, conf: null, mean: null, exam: of < NEED ? null : pc(got, of) };
+    var ideas = Object.keys(window.SKILL_POINTS).filter(function (p) { return p.indexOf(pre) === 0; }).map(function (p) { return { id: p, quiz: skillChecks(p).pop(), conf: S.mine.skillRatings[p] || 0, exam: pts[p] || { got: 0, of: 0, t: 0 } }; });
+    var tried = ideas.filter(function (x) { return x.quiz; }), rated = ideas.filter(function (x) { return x.conf; }), quiz = mean(tried, function (x) { return 100 * x.quiz.got / x.quiz.of; }), conf = mean(rated, function (x) { return x.conf; });
+    return { ideas: ideas, of: ideas.length, tried: tried.length, rated: rated.length, n: n, marks: { got: got, of: of }, points: pts, mean: conf,
+      quiz: quiz == null ? null : Math.round(quiz), conf: conf == null ? null : Math.round(conf * 20), exam: of < NEED ? null : pc(got, of) };
   }
   function skills() {
     return S.SKILLS.map(function (w, i) { var m = skill(i + 1);
-      return '<button class="d-skw" data-dash="skill" data-n="' + (i + 1) + '" aria-label="' + w + ': exam questions ' + (m.exam == null ? m.marks.of ? count(m.marks.of, 'mark') + ' so far' : 'none yet' : m.exam + '%') + '"><span class="d-tn"><b>' + w + '</b><small>' + (m.n ? count(m.n, 'question') : 'Not started') + '</small></span><span class="d-bw">' + track('exam', m.exam) + '</span></button>'; }).join('');
+      return '<button class="d-skw" data-dash="skill" data-n="' + (i + 1) + '" aria-label="' + w + '. ' + sayBars(m) + '"><span class="d-tn"><b>' + w + '</b><small>' + (m.n ? count(m.n, 'question') : 'Not started') + '</small></span>' + three(m) + '</button>'; }).join('');
   }
   /** On a phone each of these opens and closes; which are open is kept while the page is. */
   var shown = {};
   function part(k, cls, title, extra, inner) { return '<section class="' + cls + (shown[k] ? ' open' : '') + '"><div class="ph2"><h2><button class="d-fd" data-dash="fold" data-k="' + k + '" aria-expanded="' + !!shown[k] + '">' + title + I('down') + '</button><span>' + title + '</span></h2>' + extra + '</div>' + inner + '</section>'; }
   function home() {
-    return '<main class="dsh" id="main">' + session() + stats() + '<div class="d-kno">' + part('know', 'd-phy', 'Physics knowledge', legend(), '<div class="tps2"><div>' + [1, 2, 3, 4].map(row).join('') + '</div><div>' + [5, 6, 7, 8].map(row).join('') + '</div></div>') + part('skill', 'd-skl', 'Core skills', '', '<div class="d-sks">' + skills() + '</div>') + '</div></main>';
+    return '<main class="dsh" id="main">' + session() + stats() + '<div class="d-kno">' + part('know', 'd-phy', 'Physics knowledge', legend(), '<div class="tps2"><div>' + [1, 2, 3, 4].map(row).join('') + '</div><div>' + [5, 6, 7, 8].map(row).join('') + '</div></div>') + part('skill', 'd-skl', 'Core skills', '<ul class="d-kph">' + BARS.map(function (b) { return '<li><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</li>'; }).join('') + '</ul>', '<div class="d-sks">' + skills() + '</div>') + '</div></main>';
   }
   /* ---- pop-ups ---- */
   function ratingKey() { return '<ol class="ky">' + Pages.LEVELS.map(function (w, i) { return '<li><b class="r' + (i < 2 ? 'low' : i === 2 ? 'mid' : 'high') + '">' + (i + 1) + '</b>' + w + '</li>'; }).join('') + '</ol>'; }
@@ -187,7 +195,7 @@ window.Dash = (function () {
     l.push({ k: 'end', m: Math.min(5, Math.max(0, balance())), name: '', title: 'Finish' }); setTimeout(function () { var b = document.querySelector('[data-dash=edit]'); if (b) b.focus({ preventScroll: true }); }); Plan.keep(l, sug ? 'Back to the suggested plan' : 'Changed your plan');
   }
   var ACT = {
-    edit: edit, done: done, skill: function (d) { location.hash = 'results/exam/s' + d.n; }, lesson: openSkill, course: coursePop, route: function (d) { setRoute(d.r); }, confidence: function () { location.hash = 'results/conf/session'; }, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
+    edit: edit, done: done, skill: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'exam') + '/s' + d.n; }, lesson: openSkill, course: coursePop, route: function (d) { setRoute(d.r); }, confidence: function () { location.hash = 'results/conf/session'; }, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
     reset: function () { step(); draft = Plan.build(Plan.length()); redo('reset'); },
     less: function (d) { size(+d.n, -2, 'less'); }, more: function (d) { size(+d.n, 2, 'more'); },
     up: function (d) { step(); var i = +d.n; draft.splice(i - 1, 0, draft.splice(i, 1)[0]); redo('up', i - 1); }, drop: function (d) { step(); draft.splice(+d.n, 1); redo('drop', d.n); },
@@ -209,5 +217,5 @@ window.Dash = (function () {
   }
   takeMarks();
   addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#results.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) Pages.draw(); });     // work finished in another tab
-  return { bar: bar, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
+  return { bar: bar, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
 })();

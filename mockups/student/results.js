@@ -9,7 +9,9 @@ window.Results = (function () {
   function pct(x) { return Math.round(100 * x.got / x.of); }
   function out(x) { return x.got + ' / ' + x.of; }
   function isQuiz(r) { return r.kind === 'Star check' || r.kind === 'Lab check' || r.kind === CosmosStars.DIAGNOSTIC; }
-  function quizzes(s) { return S.onStar(s).filter(isQuiz); }
+  function quizzes(s) { return S.by[s] ? S.onStar(s).filter(isQuiz) : D.skillChecks(s); }
+  /** The name of a key idea, or of a skill point such as S2.6. */
+  function called(id) { return S.by[id] ? S.name(id) : SKILL_POINTS[id]; }
   function to(v, t, id) { return '#results/' + v + (t || id ? '/' + (t || 0) : '') + (id ? '/' + id : ''); }
   /** A topic is a number, a core skill s1 to s4. */
   function of(t) { return t.charAt ? D.skill(+t.charAt(1)) : t ? D.facts(t) : whole(); }
@@ -55,13 +57,12 @@ window.Results = (function () {
     var m = /^IG-PH-(\dP)-(\d\d)(\d\d)(-R)?-Q(\d+)([a-h]?)([ivx]*)$/.exec(part || ''); if (!m) return 'Exam question';
     return ({ '01': 'Jan', '06': 'June', 11: 'Nov' }[m[3]] || '') + ' 20' + m[2] + ' · Paper\u00a0' + m[1] + (m[4] ? 'R' : '') + ' · <span class="nw">Q' + m[5] + (m[6] ? '(' + m[6] + ')' : '') + (m[7] ? '(' + m[7] + ')' : '') + '</span>';
   }
-  function asked(r, name) { return result({ name: S.date(r.t), note: (name ? esc(S.name(r.star)) + ' · ' : '') + where(r.part), x: r, href: S.examUrl(r.star) + (r.part ? '/' + r.part : ''), away: true }); }
+  function asked(r, name) { return result({ name: S.date(r.t), note: (name ? esc(S.name(r.star)) + ' · ' : '') + where(r.part), x: r, v: 'exam', href: S.examUrl(r.star) + (r.part ? '/' + r.part : ''), away: true }); }
   /** Every result behind a row, newest first, with a way to go and work on it. id is a key idea, or a skill point such as S2.6. */
   function every(id) {
-    var idea = S.by[id], l, go = '';
-    if (!idea) l = of(at.t).points[id].l.slice().sort(newest).map(function (r) { return asked(r, true); });
-    else if (at.v === 'exam') l = S.onStar(id).filter(function (r) { return r.kind === 'Exam question'; }).sort(newest).map(function (r) { return asked(r); });
-    else l = quizzes(id).sort(newest).map(function (r) { return result({ name: S.date(r.t), note: (r.kind === 'Star check' ? S.W.check() : r.kind === 'Lab check' ? 'Simulation quiz' : r.kind) + (r.miss && r.miss.length ? ' · lost marks on ' + r.miss.map(function (p) { return esc(S.point(p)); }).join('; ') : ''), x: r, v: 'quiz' }); });
+    var idea = S.by[id], l = [], go = '', exam = idea ? S.onStar(id).filter(function (r) { return r.kind === 'Exam question'; }) : (of(at.t).points[id] || { l: [] }).l;
+    if (at.v !== 'exam') l = quizzes(id).slice().sort(newest).map(function (r) { return result({ name: S.date(r.t), note: (/^(Star|Skill) check$/.test(r.kind) ? S.W.check() : r.kind === 'Lab check' ? 'Simulation quiz' : r.kind) + (r.miss && r.miss.length ? ' · lost marks on ' + r.miss.map(function (p) { return esc(S.point(p)); }).join('; ') : ''), x: r, v: 'quiz' }); });
+    if (at.v === 'exam' || at.v === 'conf' && !idea) l = l.concat(exam.slice().sort(newest).map(function (r) { return asked(r, !idea); }));
     if (idea) go = '<div class="r-go">' + (at.v === 'exam' ? '<a class="line" href="' + S.examUrl(id) + '" target="_blank" rel="noopener">' + (l.length ? 'More exam questions' : 'Exam questions') + '</a>' : '') + '<a class="line" href="#star/' + id + '">Revise ' + esc(S.name(id)) + '</a></div>';
     return '<div class="r-all">' + (l.length ? '<ul>' + l.join('') + '</ul>' : '') + go + '</div>';
   }
@@ -70,10 +71,12 @@ window.Results = (function () {
   function awake(l) { return l.filter(function (x) { return !S.resting(x.id); }); }
   function share(x) { return x.got / x.of; }
 
-  /** How far their confidence is above their latest quiz, in whole points out of 100. */
-  function gap(x) { return x.conf * 20 - pct(x.quiz); }
-  function rating(x, topic) {
-    return '<li class="r-rw r-rt" data-id="' + x.id + (x.id === at.star ? '" aria-current="true' : '') + '"><span class="r-nm"><button data-more="' + x.id + '" aria-expanded="false"><span><b>' + esc(S.name(x.id)) + '</b><small>' + (topic ? S.TOPICS[S.by[x.id].t] : x.quiz ? 'Quiz ' + out(x.quiz) : 'Not tried') + '</small></span>' + I('down') + '</button></span><span class="r-br r-2">' + D.track('quiz', x.quiz ? pct(x.quiz) : null) + D.track('conf', x.conf ? x.conf * 20 : null) + '</span>' + Pages.rate(x.conf, x.id, true) + '</li>';
+  /** How far their confidence is above their latest quiz (or, with v 'exam', their exam marks), in whole points out of 100. */
+  function gap(x, v) { return x.conf * 20 - pct(x[v || 'quiz']); }
+  /** One rating to change, beside what it is compared with: the latest quiz, or with v 'exam' the exam marks. */
+  function rating(x, topic, v) {
+    var c = x[v || 'quiz']; c = c && c.of ? c : null; var name = '<b>' + esc(called(x.id)) + '</b><small>' + (topic ? S.TOPICS[S.by[x.id].t] : c ? (v === 'exam' ? 'Exam ' : 'Quiz ') + out(c) : 'Not tried') + '</small>';
+    return '<li class="r-rw r-rt" data-id="' + x.id + (x.id === at.star ? '" aria-current="true' : '') + '"><span class="r-nm">' + (c || S.by[x.id] ? '<button data-more="' + x.id + '" aria-expanded="false"><span>' + name + '</span>' + I('down') + '</button>' : name) + '</span><span class="r-br r-2">' + D.track(v || 'quiz', c ? pct(c) : null) + D.track('conf', x.conf ? x.conf * 20 : null) + '</span>' + Pages.rate(x.conf, x.id, true) + '</li>';
   }
   /** When rating this topic is the step a session has reached, Done takes the session on. */
   function step(t) { var g = Plan.live(), s = g && g.steps[g.i]; return s && s.k === 'rate' && s.t === t ? '<button class="blue" data-pl="rated" data-t="' + t + '">Done</button>' : ''; }
@@ -117,14 +120,21 @@ window.Results = (function () {
   function newest(a, b) { return b.t - a.t; }
   function empty(text) { return '<p class="r-no">' + text + '</p>'; }
 
-  /* Core skills: exam marks by skill point, from the skills each question is tagged with. The lessons are being built, and there are no ratings yet. */
+  /* Core skills: the same three views, with skill points in place of key ideas. Exam marks come from the skills each question is tagged with.
+     Until a skill has quizzes, its ratings are compared with its exam marks. */
   var LESSON = '<button class="gold" data-dash="lesson">Read the scale</button>';
+  function skillName(t) { return S.SKILLS[t.charAt(1) - 1]; }
   var SKILL = {
     quiz: function (m, t) {
-      var n = D.steps(), k = t.charAt(1); if (k !== '2') return SKILL.conf(m, t);
-      return head(S.SKILLS[1], n + ' of ' + D.STEPS + ' steps', LESSON) + empty('Quizzes are under construction');
+      var l = m.ideas.filter(function (x) { return x.quiz; }).sort(low), rest = m.ideas.filter(function (x) { return !x.quiz; }), two = t === 's2';
+      return head(skillName(t), [l.length ? m.tried + ' of ' + m.of + ' tried' : '', two ? D.steps() + ' of ' + D.STEPS + ' lesson steps' : ''].filter(Boolean).join(' · '), two ? LESSON : '') + (!l.length ? empty('Quizzes are under construction') :
+        key([['d-sw d-quiz', 'Latest quiz'], ['r-was', 'Quiz before']]) + '<ul class="r-ls">' + l.map(function (x) { var q = quizzes(x.id); return result({ name: called(x.id), note: S.date(x.quiz.t), x: x.quiz, was: q[q.length - 2], more: x.id }); }).concat(rest.map(function (x) { return result({ name: called(x.id), note: 'Not tried' }); })).join('') + '</ul>');
     },
-    conf: function (m, t) { return head(S.SKILLS[t.charAt(1) - 1]) + empty('Under construction'); },
+    conf: function (m, t) {
+      var v = m.tried ? 'quiz' : 'exam', order = function (x) { return x.conf ? x[v] && x[v].of ? gap(x, v) : -200 : -300; };
+      return head(skillName(t), m.rated + ' of ' + m.of + ' rated') + D.ratingKey() + key([v === 'quiz' ? RATED[0] : ['d-sw d-exam', 'Exam questions'], RATED[1]]) +
+        '<ul class="r-ls">' + m.ideas.slice().sort(function (a, b) { return order(b) - order(a); }).map(function (x) { return rating(x, false, v); }).join('') + '</ul>';
+    },
     exam: function (m, t) {
       var pre = 'S' + t.charAt(1) + '.', ids = Object.keys(SKILL_POINTS).filter(function (p) { return p.indexOf(pre) === 0; }), on = ids.filter(function (p) { return m.points[p]; }).sort(function (a, b) { return share(m.points[a]) - share(m.points[b]); });
       return head(S.SKILLS[t.charAt(1) - 1], m.n ? out(m.marks) + ' marks on ' + m.n + (m.n === 1 ? ' question' : ' questions') : 'No marks yet', t === 's2' ? LESSON : '') + '<ul class="r-ls">' +

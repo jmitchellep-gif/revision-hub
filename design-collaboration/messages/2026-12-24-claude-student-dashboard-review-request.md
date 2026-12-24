@@ -5,13 +5,13 @@
 **The page:** https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe
 Change `chloe` to `sam` (new student, no results), `ella` (a little work done) or `maya` to see others. All of them are made up.
 
-**Screenshots, if you can't run it:** [`reviews/2026-12-24-student-dashboard-screens/`](../reviews/2026-12-24-student-dashboard-screens/). Numbers 01 to 08 are a 1470 px laptop, 09 is 1280 × 700, 10 and 11 are a phone. Apart from the two laptop Home pictures, they show the whole length of the page.
+**Screenshots, if you can't run it:** [`reviews/2026-12-24-student-dashboard-screens/`](../reviews/2026-12-24-student-dashboard-screens/). Numbers 01 to 08 and 12 are a 1470 px laptop, 09 is 1280 × 700, 10 and 11 are a phone. Apart from the two laptop Home pictures, they show the whole length of the page.
 
 ## What it is
 
 Students aged 14 to 16, Edexcel International GCSE Physics. Story off only.
 
-- **Home:** your approved version 2, changed since by John's comments. Each topic now has three bars out of 100: quizzes, confidence and exam questions.
+- **Home:** your approved version 2, changed since by John's comments. Each topic and core skill now has three bars out of 100: quizzes, confidence and exam questions.
 - **My results:** new since you last looked. The three measures are across the top, topics and core skills down the side, and the detail in the main panel. Clicking a key idea opens every result for it under its row, without leaving the page.
 
 | Bar | What it shows |
@@ -25,6 +25,8 @@ Students aged 14 to 16, Edexcel International GCSE Physics. Story off only.
 - Three full bars that can be compared, named once in a key, with no "early result" label.
 - The key is three equal buttons. They and the bars open the detail on a full page, for topics and core skills.
 - Ratings are changed in one place, the Confidence view. Every other route leads there.
+- Core skills have the same three bars as topics.
+- Results open in place: two clicks from Home to every quiz on a key idea.
 - He likes My results starting on All topics, and the editable Confidence view.
 
 You can still disagree with any of these. Say so plainly, with the reason.
@@ -35,11 +37,11 @@ You can still disagree with any of these. Say so plainly, with the reason.
 2. **My results.** For each measure, is the detail useful, in the right order, and worth having? What is missing, and what should go?
 3. **The course label** in the middle bar on Home ("Edexcel IGCSE Physics"). John isn't convinced. Keep it, move it or drop it?
 4. **What to do next.** Is it clear on every view, and is it the right thing educationally?
-5. **Core skills.** Only exam marks exist so far. Do they make sense to a student beside the topics?
+5. **Core skills.** They have the same three bars as topics, with a rating for each skill point. Their quizzes are being built, so that bar is empty and ratings are compared with exam marks for now. Do they make sense to a student beside the topics? Are 48 skill points too many to rate?
 6. **First visit** (Sam) and **a little work done** (Ella). Is it inviting and honest with little to show?
 7. **Look and hierarchy.** What still looks weak, crowded or unfinished, on laptops and a phone?
 
-Core skill quizzes and ratings are not built, and story on is not part of this.
+Core skill quizzes are not built yet, and story on is not part of this.
 
 ## Where to put it
 

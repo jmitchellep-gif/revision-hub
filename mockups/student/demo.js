@@ -43,12 +43,15 @@ window.StudentDemo = (function () {
       ['33333233', [86, 3], [84, 53], [5, 5, 4, 4, 5, 4, 5, 5]],
       ['210000000', null, null, [4, 2, 0, 0, 0, 0, 0, 0, 0]]]
   };
+  /* Ratings on the points of the four core skills, given out in turn. An empty list is a skill not rated yet. */
+  var SKILL_RATINGS = { chloe: [[4, 4, 3, 4, 5, 3, 3], [4, 3, 3, 4], [3, 4, 2], []], leo: [[4, 5, 4, 3], [4, 4, 3], [], []], ella: [[2, 3, 2], [], [], []], maya: [[4, 4, 5, 3], [4, 3, 4], [4, 3, 3], [3, 4, 3]] };
   /** The same number every time for the same words. */
   function pick(words, n) { var v = 7; for (var i = 0; i < words.length; i++) v = (v * 31 + words.charCodeAt(i)) % 99991; return v % n; }
   function weekday(t) { var d = new Date(t + 8 * 3600000).getUTCDay(); return t - (d === 0 ? 2 : d === 6 ? 1 : 0) * DAY; }
 
   function build(id, stars, now) {
-    var w = WHO[id], out = { id: id, name: w.name, target: w.target, results: [], ratings: {}, test: null }, seen = {};
+    var w = WHO[id], out = { id: id, name: w.name, target: w.target, results: [], ratings: {}, skillRatings: {}, test: null }, seen = {};
+    Object.keys(window.SKILL_POINTS || {}).forEach(function (p) { var l = (SKILL_RATINGS[id] || [])[p.charAt(1) - 1] || []; if (l.length) out.skillRatings[p] = l[(p.slice(3) - 1) % l.length]; });
     function add(star, ago, kind, got, of, more) {
       var r = { id: 'd' + out.results.length, star: star, t: now - ago * DAY, kind: kind, got: got, of: of, auto: kind !== 'Teacher exam' };
       for (var k in more || {}) r[k] = more[k];
