@@ -275,10 +275,10 @@
   };
 
   const DESCRIBE = {
-    prop: (D) => [['The ' + D.y[0] + ' is directly proportional to the ' + D.x[0], ''], ['As the ' + D.x[0] + ' increases, the ' + D.y[0] + ' increases less and less', 'The line is straight, so it rises by the same amount each time'], ['The ' + D.y[0] + ' is inversely proportional to the ' + D.x[0], 'Inversely proportional would fall as the ' + D.x[0] + ' rises']],
-    lin: (D) => [['As the ' + D.x[0] + ' increases, the ' + D.y[0] + ' increases steadily', ''], ['The ' + D.y[0] + ' is directly proportional to the ' + D.x[0], 'The line doesn\'t go through the origin, so it isn\'t proportional'], ['The ' + D.y[0] + ' increases faster and faster', 'The line is straight, so the rise is the same each time']],
-    dec: (D) => [['As the ' + D.x[0] + ' increases, the ' + D.y[0] + ' decreases steadily', ''], ['The ' + D.y[0] + ' is inversely proportional to the ' + D.x[0], 'Inversely proportional gives a curve, not a straight line'], ['The ' + D.y[0] + ' decreases more and more slowly', 'The line is straight, so it falls by the same amount each time']],
-    curveUp: (D) => [['As the ' + D.x[0] + ' increases, the ' + D.y[0] + ' increases faster and faster', ''], ['The ' + D.y[0] + ' is directly proportional to the ' + D.x[0], 'Proportional needs a straight line through the origin'], ['The ' + D.y[0] + ' increases steadily', 'The line gets steeper, so the rise grows each time']]
+    prop: (D) => [[cap(D.y[0]) + ' is directly proportional to ' + D.x[0], ''], ['As ' + D.x[0] + ' increases, ' + D.y[0] + ' increases less and less', 'The line is straight, so it rises by the same amount each time'], [cap(D.y[0]) + ' is inversely proportional to ' + D.x[0], 'Inversely proportional would fall as the ' + D.x[0] + ' rises']],
+    lin: (D) => [['As ' + D.x[0] + ' increases, ' + D.y[0] + ' increases steadily', ''], [cap(D.y[0]) + ' is directly proportional to ' + D.x[0], 'The line doesn\'t go through the origin, so it isn\'t proportional'], [cap(D.y[0]) + ' increases faster and faster', 'The line is straight: the rise stays the same']],
+    dec: (D) => [['As ' + D.x[0] + ' increases, ' + D.y[0] + ' decreases steadily', ''], [cap(D.y[0]) + ' is inversely proportional to ' + D.x[0], 'Inversely proportional gives a curve, not a straight line'], [cap(D.y[0]) + ' decreases more and more slowly', 'The line is straight, so it falls by the same amount each time']],
+    curveUp: (D) => [['As ' + D.x[0] + ' increases, ' + D.y[0] + ' increases faster and faster', ''], [cap(D.y[0]) + ' is directly proportional to ' + D.x[0], 'Proportional needs a straight line through the origin'], [cap(D.y[0]) + ' increases steadily', 'The line gets steeper, so the rise grows']]
   };
   C['S2.10'] = {
     id: 'S2.10', name: 'Describe a relationship', point: 'S2.10',
