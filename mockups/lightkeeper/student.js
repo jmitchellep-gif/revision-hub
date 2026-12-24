@@ -45,7 +45,9 @@ function wipe(){try{Object.keys(localStorage).filter(k=>k.indexOf("lk-")===0).fo
 /* the student view (mockups/student) opens these pages for its own student, marked by who: their extra time comes with them */
 function choose(id){const s=STUDENTS[id],was=getJ("lk-profile",{}),papers=getJ("lk-papers",null);if(!s)return;wipe();if(papers)set("lk-papers",JSON.stringify(papers));set("lk-student",id);set("lk-student-mod","{}");set("lk-game","on");
  set("lk-profile",JSON.stringify({name:s.name,cls:s.cls,board:"edexcel",target:s.target,extra:!!(was.who&&was.extra),...(was.who?{who:was.who,extraPct:was.extraPct}:{})}));set("lk-route","4PH1")}
-if(qs&&(STUDENTS[qs]||qs==="none")){if(qs==="none"){wipe()}else if(qs!==ID)choose(qs);ID=get("lk-student");   // the same student again keeps their work (links from the student site carry student= every time)
+if(qs&&(STUDENTS[qs]||qs==="none")){if(qs==="none"){wipe()}else if(qs!==ID)choose(qs);ID=get("lk-student");
+ /* from the student dashboard: keep its course (4PH1/4SD0) and which student it was (as=), also when the same student comes back */
+ if(qs!=="none"){const cm=Q.match(/[?&]course=(4PH1|4SD0)/),am=Q.match(/[?&]as=(\w+)/);if(cm)set("lk-route",cm[1]);if(am)set("lk-as",am[1])}   // the same student again keeps their work (links from the student site carry student= every time)
 
  if(TOP)history.replaceState(null,"",location.pathname+Q.replace(/([?&])student=\w+&?/,"$1").replace(/[?&]$/,"")+location.hash)}
 const S=STUDENTS[ID]||null,MOD=getJ("lk-student-mod",{});
@@ -159,7 +161,9 @@ if(S&&window.LK&&STARS){
  if(TOP){const old=getJ("lk-map-seen",null);if(API.focus&&API.was!=null){const m=old||seen;Object.keys(seen).forEach(k=>{if(m[k]==null)m[k]=seen[k]});m[API.focus.id]=API.was;set("lk-map-seen",JSON.stringify(m))}else if(!old)set("lk-map-seen",JSON.stringify(seen))}
 }
 /* story off opens the student dashboard as the same student (John, 24 Dec: the new dashboard replaces the old story-off Home) */
-API.offURL=()=>(SRC||location.pathname).replace(/[^/]*$/,"")+"../student/dashboard.html?as="+({new:"sam",discovering:"chloe",halfway:"leo",ready:"maya"}[ID]||"chloe");
+/* the dashboard student this Home student is: the one it came from (lk-as) when that is the same demo student (ella and chloe are both "discovering"), else the usual one */
+const AS_OF={sam:"new",chloe:"discovering",ella:"discovering",leo:"halfway",maya:"ready"};
+API.offURL=()=>{const as=get("lk-as"),pick=as&&AS_OF[as]===ID?as:({new:"sam",discovering:"chloe",halfway:"leo",ready:"maya"}[ID]||"chloe");return (SRC||location.pathname).replace(/[^/]*$/,"")+"../student/dashboard.html?as="+pick+"&route="+(get("lk-route")||"4PH1")};
 window.LK_STUDENT=API;
 
 /* ---- page hooks ---- */
@@ -248,7 +252,7 @@ function build(){
  const flow=()=>{const on=document.documentElement.scrollHeight-(pill.classList.contains("lkd-flow")?foot.offsetHeight:0)>innerHeight+8;pill.classList.toggle("lkd-flow",on);foot.classList.toggle("lkd-flow",on)};addEventListener("load",flow);addEventListener("resize",flow);addEventListener("hashchange",()=>setTimeout(flow,50));if(window.ResizeObserver)new ResizeObserver(flow).observe(document.body);flow();
  const open=v=>{pan.classList.toggle("open",v);pill.setAttribute("aria-expanded",v)};
  pill.addEventListener("click",e=>{e.stopPropagation();open(!pan.classList.contains("open"))});
- pan.addEventListener("click",e=>{e.stopPropagation();const sb=e.target.closest("[data-story]");if(sb){set("lk-game",sb.dataset.story);if(sb.dataset.story==="off")location.replace(API.offURL());else location.href=HERE+"home-7.html";return}
+ pan.addEventListener("click",e=>{e.stopPropagation();if(e.target.closest(".lkd-st a"))try{localStorage.removeItem("lk-as")}catch(x){}const sb=e.target.closest("[data-story]");if(sb){set("lk-game",sb.dataset.story);if(sb.dataset.story==="off")location.replace(API.offURL());else location.href=HERE+"home-7.html";return}
   if(e.target.closest("[data-reset]")){choose(ID);location.href=HERE+"home-7.html"}});
  document.addEventListener("click",()=>open(false));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pan.classList.contains("open")){open(false);pill.focus()}});
