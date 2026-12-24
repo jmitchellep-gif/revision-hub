@@ -202,3 +202,39 @@ cols("S18-33", "P2.8", 3, "A lamp and a resistor are in series with a 6 V batter
                      o("3 V", why="With no current, nothing is shared. All 6 V of the battery appears across the gap.", cause="application")])],
      "The gap stops the current everywhere in the series circuit, so the ammeter reads 0 A. With no current, the resistor has no voltage across it, so the full 6 V of the battery appears across the gap in the lamp.",
      ["series", "current", "voltage"])
+
+
+# ---------------- 24 Dec night: easier S72 and harder S18 questions for the lab tests ----------------
+mcq("S72-52", "P2.27", 1, "What is earthing?",
+    [o("Joining an object to the ground with a conductor", True),
+     o("Covering an object with a thick layer of rubber to keep its charge in", why="Rubber is an insulator, so it would keep the charge on. Earthing lets the charge flow away.", cause="knowledge"),
+     o("Giving an object a positive charge", why="Earthing removes charge. It gives the charge a path to the ground.", cause="knowledge"),
+     o("Keeping an object off the ground", why="That is the opposite. Earthing connects the object to the ground through a conductor.", cause="knowledge")],
+    "Earthing joins an object to the ground with a conductor, such as a metal wire. Charge flows away to the ground, so it can't build up and cause a spark.",
+    ["earthing", "conductor"], not_with=["S72-03", "S72-04", "S72-47"])
+
+mcq("S72-53", "P2.27", 1, "Charge builds up on an object until it jumps across the air gap to a nearby conductor. What is seen as the charge jumps?",
+    [o("A spark across the gap", True),
+     o("A magnet forming nearby", why="The charge jumps across the gap in a moment, as a spark.", cause="knowledge"),
+     o("A steady glow from the object", why="The charge crosses in a moment, as a sudden spark, not a steady glow.", cause="knowledge"),
+     o("A steady current for hours", why="The charge jumps across in a moment, not as a steady current.", cause="knowledge")],
+    "When enough charge builds up, it can jump across a gap to a conductor as a spark. Near fuel or fine dust, a spark can start a fire or an explosion.",
+    ["spark", "static charge"], not_with=["S72-01", "S72-11"])
+
+v = []
+for V, R1, VR in [(12, 20, 5), (9, 30, 6), (6, 10, 4), (12, 40, 6), (9, 15, 6), (6, 50, 5)]:
+    I = VR / R1
+    VL = V - VR
+    RL = VL / I
+    v.append({"V": _g(V), "R1": _g(R1), "VR": _g(VR), "Vn": V, "R1n": R1, "VRn": VR, "I": _g(round(I, 6)), "VL": _g(VL), "ans": _g(round(RL, 6)), "answer": round(RL, 6)})
+numeric("S18-34", "P2.19", 3, "A {V} V battery is in series with a {R1} Ω resistor and a lamp. The voltage across the resistor is {VR} V. What is the resistance of the lamp?", "Ω", v,
+        "Find the current from the resistor first.\nV = I × R\n{VR} = I × {R1}\nI = {VRn} ÷ {R1n}\nI = {I} A\nThe voltage across the lamp:\nIn series, the voltages add up to the battery voltage.\n{V} = {VR} + lamp voltage\nLamp voltage = {V} − {VR}\nLamp voltage = {VL} V\nV = I × R\n{VL} = {I} × R\nR = {VL} ÷ {I}\nR = {ans} Ω",
+        ["series", "voltage", "current", "resistance"], wrong_from=["Vn/(VRn/R1n)", "VRn/(VRn/R1n)", "R1n*(Vn-VRn)", "(Vn-VRn)/R1n"], not_with=["S18-24", "S18-23", "S18-22"])
+
+mcq("S18-35", "P2.19", 3, "Resistor X has three times the resistance of resistor Y. They are in series with a 12 V battery. What is the voltage across X?",
+    [o("9 V", True),
+     o("3 V", why="That is the voltage across Y. The larger resistance takes the larger share of the voltage.", cause="application"),
+     o("6 V", why="That shares the voltage equally. X has three times Y's resistance, so it takes three times Y's voltage.", cause="application"),
+     o("4 V", why="That is 12 ÷ 3. The voltage splits into 4 equal parts: 3 for X and 1 for Y.", cause="application")],
+    "The current is the same in both, so V = I × R means each voltage is in proportion to the resistance. X has 3 parts and Y has 1 part.\nTotal parts = 3 + 1\nTotal parts = 4\nVoltage per part = 12 ÷ 4\nVoltage per part = 3 V\nVoltage across X = 3 × 3\nVoltage across X = 9 V",
+    ["series", "voltage", "resistance"], not_with=["S18-28", "S18-31", "S18-32"])

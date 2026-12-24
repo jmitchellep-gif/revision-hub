@@ -13719,6 +13719,120 @@
    "source": "original"
   },
   {
+   "id": "S4-30",
+   "star": "S4",
+   "spec": "P1.6",
+   "type": "mcq",
+   "level": 1,
+   "stem": "The velocity of a car increases by 6 m/s every second. What is its acceleration?",
+   "options": [
+    {
+     "t": "6 m/s²",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "3 m/s²",
+     "ok": false,
+     "why": "That halves it. A rise of 6 m/s each second is an acceleration of 6 m/s².",
+     "cause": "knowledge"
+    },
+    {
+     "t": "0.17 m/s²",
+     "ok": false,
+     "why": "That is 1 ÷ 6. A rise of 6 m/s each second is an acceleration of 6 m/s².",
+     "cause": "knowledge"
+    },
+    {
+     "t": "36 m/s²",
+     "ok": false,
+     "why": "That is 6 × 6. A rise of 6 m/s each second is an acceleration of 6 m/s².",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Acceleration is the change in velocity per second. A rise of 6 m/s every second is an acceleration of 6 m/s².",
+   "key_terms": [
+    "acceleration",
+    "velocity"
+   ],
+   "not_with": [
+    "S4-12",
+    "S4-01"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S4-32",
+   "star": "S4",
+   "spec": "P1.6",
+   "type": "columns",
+   "level": 1,
+   "stem": "In a = (v − u) ÷ t, what does each letter stand for? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "v",
+     "options": [
+      {
+       "t": "final velocity",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "initial velocity",
+       "ok": false,
+       "why": "That is u. v is the final velocity.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "volume",
+       "ok": false,
+       "why": "Here v is a velocity: the final velocity.",
+       "cause": "knowledge"
+      }
+     ]
+    },
+    {
+     "q": "u",
+     "options": [
+      {
+       "t": "initial velocity",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "final velocity",
+       "ok": false,
+       "why": "That is v. u is the initial velocity.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "time",
+       "ok": false,
+       "why": "Time is t. u is the initial velocity.",
+       "cause": "knowledge"
+      }
+     ]
+    }
+   ],
+   "feedback": "v is the final velocity and u is the initial velocity, so v − u is the change in velocity. Dividing by the time t gives the acceleration.",
+   "key_terms": [
+    "acceleration",
+    "velocity"
+   ],
+   "not_with": [
+    "S4-17"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S4-61",
    "star": "S4",
    "spec": "P1.6",
@@ -15383,6 +15497,54 @@
      "Math.sqrt(2*a*km*100)"
     ]
    },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S4-31",
+   "star": "S4",
+   "spec": "P1.10",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A runner starts from rest and speeds up. A student uses v² = u² + (2 × a × s). What value should she use for u?",
+   "options": [
+    {
+     "t": "0 m/s",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "1 m/s",
+     "ok": false,
+     "why": "u is the initial velocity. Starting from rest means it is 0 m/s.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "The runner's final speed",
+     "ok": false,
+     "why": "That is v, the final velocity. u is the initial velocity: 0 m/s from rest.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "9.8 m/s",
+     "ok": false,
+     "why": "That is about the size of g, which is an acceleration, not a starting velocity. From rest, u = 0 m/s.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "In v² = u² + (2 × a × s), u is the initial velocity. \"From rest\" means it starts with u = 0 m/s.",
+   "key_terms": [
+    "initial velocity",
+    "rest"
+   ],
+   "not_with": [
+    "S4-21",
+    "S4-13",
+    "S4-19"
+   ],
    "use": [
     "check",
     "fix"

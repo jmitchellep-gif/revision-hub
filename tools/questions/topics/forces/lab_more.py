@@ -357,3 +357,27 @@ mcq("S1-42", "P1.13", 3, "A car is moving forwards and slowing down. Which way d
      o("Upwards, away from the road", why="The change in velocity is along the road. Slowing down means the acceleration acts backwards.", cause="application")],
     "Acceleration is a vector. A car slowing down while moving forwards has its velocity getting smaller, so its acceleration acts backwards, opposite to its velocity.",
     ["acceleration", "vector", "velocity"])
+
+
+# ---------------- 24 Dec night: easier S4 questions for the lab test (the test had one easy question) ----------------
+mcq("S4-30", "P1.6", 1, "The velocity of a car increases by 6 m/s every second. What is its acceleration?",
+    [o("6 m/s²", True),
+     o("3 m/s²", why="That halves it. A rise of 6 m/s each second is an acceleration of 6 m/s².", cause="knowledge"),
+     o("0.17 m/s²", why="That is 1 ÷ 6. A rise of 6 m/s each second is an acceleration of 6 m/s².", cause="knowledge"),
+     o("36 m/s²", why="That is 6 × 6. A rise of 6 m/s each second is an acceleration of 6 m/s².", cause="knowledge")],
+    "Acceleration is the change in velocity per second. A rise of 6 m/s every second is an acceleration of 6 m/s².",
+    ["acceleration", "velocity"], not_with=["S4-12", "S4-01"])
+
+mcq("S4-31", "P1.10", 1, "A runner starts from rest and speeds up. A student uses v² = u² + (2 × a × s). What value should she use for u?",
+    [o("0 m/s", True),
+     o("1 m/s", why="u is the initial velocity. Starting from rest means it is 0 m/s.", cause="knowledge"),
+     o("The runner's final speed", why="That is v, the final velocity. u is the initial velocity: 0 m/s from rest.", cause="knowledge"),
+     o("9.8 m/s", why="That is about the size of g, which is an acceleration, not a starting velocity. From rest, u = 0 m/s.", cause="knowledge")],
+    "In v² = u² + (2 × a × s), u is the initial velocity. \"From rest\" means it starts with u = 0 m/s.",
+    ["initial velocity", "rest"], not_with=["S4-21", "S4-13", "S4-19"])
+
+cols("S4-32", "P1.6", 1, "In a = (v − u) ÷ t, what does each letter stand for? Choose one answer in each column.",
+     [("v", [o("final velocity", True), o("initial velocity", why="That is u. v is the final velocity.", cause="knowledge"), o("volume", why="Here v is a velocity: the final velocity.", cause="knowledge")]),
+      ("u", [o("initial velocity", True), o("final velocity", why="That is v. u is the initial velocity.", cause="knowledge"), o("time", why="Time is t. u is the initial velocity.", cause="knowledge")])],
+     "v is the final velocity and u is the initial velocity, so v − u is the change in velocity. Dividing by the time t gives the acceleration.",
+     ["acceleration", "velocity"], not_with=["S4-17"])
