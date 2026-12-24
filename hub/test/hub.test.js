@@ -197,6 +197,9 @@ test('the planner and half-finished quizzes: one row a student, the newest kept,
   F.as(B); put({ topic: 7 }, t); assert.equal(JSON.parse(mine().s).topic, 7); F.as(A); F.dropCache(); assert.equal(JSON.parse(mine().s).topic, 4);
   g.api_start(null); assert.equal(JSON.parse(J(g.api_start(null)).kept.s).topic, 4);
   assert.equal(F.sheet('Planner').rows.length, 3); assert.equal(F.sheet('CosmosLog').rows.length, L);
+  const P = F.sheet('Planner'), was = P.rows; F.dropCache(); Object.defineProperty(P, 'rows', { configurable: true, get() { throw new Error('damaged'); } });      // a damaged tab stops nothing else
+  assert.equal(mine().s, ''); const both = save([{ id: 'kept-with-1', t: Date.now(), type: 'kept', keep: '{}' }, { id: 'kept-with-2', t, type: 'profile', target: 6 }], null); assert.deepEqual([J(both.saved), J(both.refused)], [['kept-with-2'], ['kept-with-1']]);
+  F.as('teacher@example.test'); g.keepReady(); Object.defineProperty(P, 'rows', { configurable: true, writable: true, value: was }); F.dropCache();
   F.as('teacher@example.test'); assert.ok(!JSON.stringify(J(g.api_student(A))).includes('"topic":4}')); g.keepReady(); F.as(A); assert.equal(JSON.parse(J(g.api_start(null)).kept.s).topic, 4);
   F.as('teacher@example.test');
 });

@@ -48,7 +48,7 @@ window.Stu = (function () {
   function results() { var l = base.results.concat(mine.results); return LK_ROUTE === '4SD0' ? l.filter(function (r) { return !/-2P-/.test(r.part || ''); }) : l; }
   function target() { return mine.target || 6; }
   var fresh = null;
-  function life() { return fresh || (fresh = CosmosStars.all(STARS, results(), mine.ratings, target(), Date.now(), null)); }
+  function life() { return fresh || (fresh = CosmosStars.all(STARS, results(), mine.ratings, target(), Date.now(), base.exam || null)); }
   function sum(l) { var g = 0, o = 0; l.forEach(function (r) { g += r.got; o += r.of; }); return { got: g, of: o, pct: o ? Math.round(100 * g / o) : null }; }
   function onStar(s) { return results().filter(function (r) { return r.star === s; }).sort(function (a, b) { return a.t - b.t; }); }
   function starsOf(t) { return STARS.filter(function (s) { return s.t === t; }); }

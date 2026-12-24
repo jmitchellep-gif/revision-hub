@@ -152,7 +152,7 @@ window.Dash = (function () {
   var CORE = {}; LK_SKILL_STARS.forEach(function (s) { CORE[s.id] = s; });
   function coreRows() { var l = get('lk-skills-results'); return (Array.isArray(l) ? l : []).filter(function (r) { return CORE[r.star] && r.kind === 'Star check' && r.who === S.id && r.of; }).sort(function (a, b) { return a.t - b.t; }); }
   function skillChecks(k) { return coreRows().filter(function (r) { return r.star === k; }); }
-  function coreLife() { return CosmosStars.all(LK_SKILL_STARS, coreRows(), S.mine.skillRatings, S.target(), Date.now(), null); }
+  function coreLife() { return CosmosStars.all(LK_SKILL_STARS, coreRows(), S.mine.skillRatings, S.target(), Date.now(), S.base.exam || null); }
   function coreUrl(k, check) { return (window.COSMOS_SKILL_READY || []).indexOf(k) < 0 ? '' : '../lightkeeper/skills/index.html?who=' + S.id + '#star/' + k + (check ? '/check' : ''); }
   /** The button for a core skill: a review that is due, then the lowest check, then the first not tried, out of those with a check to do. */
   function coreNext(m) {

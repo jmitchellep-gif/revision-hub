@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'), assert = require('assert');
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(), errs = [];
-  p.on('dialog', d => d.accept()); p.on('pageerror', e => errs.push(e.message));
+  p.on('dialog', d => d.accept()); p.on('pageerror', e => errs.push(e.message + String(e.stack).split('\n').slice(1, 4).join('')));
   const S = 'http://localhost:8123/', D = S + 'mockups/student/dashboard.html', W = t => p.waitForTimeout(t), f = () => p.frame({ name: 'cosmos-frame' }), ev = (g, x) => f().evaluate(g, x), ok = n => console.log('ok   ' + n);
   let who = 'isla';
   const rows = () => p.evaluate(w => (FakeGoogle.beforeCall(), FakeGoogle).sheet('CosmosLog').rows.slice(1).filter(r => r[2].startsWith(w)).map(r => ({ id: r[1], what: r[4], star: r[5] || r[6], part: r[7], got: r[8], of: r[9], level: r[11], more: r[12] })), who);
@@ -34,6 +34,9 @@ const { chromium } = require('playwright'), assert = require('assert');
 
   r = await step('ratings', async () => { await ev(() => { location.hash = 'rate/7'; }); await f().click('[data-key=S52][data-rate="4"]'); });
   assert.ok(r.length >= 1 && r.every(x => x.what === 'Rating' && x.level === 4));
+  /* the drawer in Tools knows about ratings made on the page since it loaded, and its Undo undoes only its own */
+  r = await step('rating in Tools', async () => { await ev(() => { LKT.open(2); document.querySelector('#ltDrawer [data-tp="7"]').click(); }); await f().click('#ltDrawer [data-rate="2"] >> nth=0'); }, 1); assert.equal(r[0].level, 2);
+  r = await step('undone', () => f().click('#ltDrawer [data-lt=undo]'), 1); assert.equal(r[0].level, 0); await ev(() => LKT.close && LKT.close()); await p.keyboard.press('Escape'); assert.equal(await ev(() => Stu.life().S52.level), 4); await step('nothing brought back', () => ev(() => Stu.save()), 0);
   r = await step('skill rating', () => ev(() => { const k = Object.keys(Dash.CORE)[0]; Dash.CORE[k].pts.forEach(q => { Stu.mine.skillRatings[q] = 2; }); Stu.save(); }), 1); assert.match(r[0].star, /^S1\./);
   r = await step('target grade', async () => { await f().click('[data-act=me]'); await f().click('.menu [data-act=target]'); await f().click('[data-grade="7"]'); await p.keyboard.press('Escape'); }, 1); assert.equal(r[0].what, 'Profile');
   r = await step('extra time', () => ev(() => Stu.setExtra(50)), 1);
@@ -79,6 +82,17 @@ const { chromium } = require('playwright'), assert = require('assert');
   await wipe(); await again(); assert.deepEqual(await ev(() => { const r = Run.all()[0]; return [r.star, r.pos, r.steps.length]; }), half); assert.equal(await ev(() => Stu.mine.plan.goals.phys), 15);
   await ev(() => Run.start({ type: 'check', star: 'S57' })); await f().waitForSelector('.card .act'); await take(true); await W(300); assert.equal(await ev(() => Stu.onStar('S57').pop().of), half[2]); assert.equal((await kept()).length, 1); ok('the planner and a half-finished quiz come back, and the quiz can be finished');
 
+  /* another laptop keeps a newer planner: an older tab takes it when it signs in again */
+  await f().goto(D); await home(); await W(1500);      // this tab has nothing of its own waiting
+  await p.evaluate(() => { FakeGoogle.as('isla.test@example.test'); const o = JSON.parse(api_start(null).kept.s); o.plan.goals.phys = 60; api_save([{ id: 'other-laptop-1', t: Date.now() + 0, type: 'kept', keep: JSON.stringify(o) }], null, api_start(null).student.key); });
+  await f().goto(S + 'hub/start.html'); await W(2000); await home(); assert.equal(await ev(() => Stu.mine.plan.goals.phys), 60); ok('a newer planner from another laptop is not written over');
+
+  /* every kind of page stays in the hub's frame, by name too */
+  for (const u of ['mockups/lightkeeper/topic/test.html?t=7&marks=15&who=hub&student=hub', 'mockups/lightkeeper/topic/paper.html?id=IG-PH-1P-2406&who=hub', 'mockups/lightkeeper/topic/radioactivity.html?who=hub#review', 'mockups/lightkeeper/questions/index.html?topic=radioactivity#S51/check', 'mockups/lightkeeper/skills/index.html#8.3', ...['forces', 'electricity', 'waves', 'energy', 'matter', 'radioactivity'].map(x => 'mockups/lightkeeper/sims/' + x + '-lab.html')]) {
+    await f().goto(S + u); await W(900); assert.deepEqual(await ev(() => [window.name, !!window.COSMOS_HUB]), ['cosmos-frame', true], u);
+  }
+  await f().goto(D); await home(); assert.equal(await ev(() => Stu.who), 'Isla'); ok('tests, papers, reviews, checks, skills and simulations all stay signed in');
+
   await p.evaluate(() => { FakeGoogle.offline = true; }); await ev(() => { Stu.mine.results.push({ id: 's' + Date.now() + '-0', star: 'S56', kind: 'Star check', got: 6, of: 10, auto: true, t: Date.now(), asked: [] }); Stu.save(); }); await W(900); assert.equal(await f().innerText('.h-sv'), 'Not saved yet');
   await p.evaluate(() => { FakeGoogle.offline = false; }); await W(9000); assert.equal(await f().innerText('.h-sv'), 'Saved'); assert.equal((await rows()).filter(x => x.star === 'S56' && x.what === 'Star check').length, 1); ok('work done offline says so, then is saved once');
 
@@ -89,5 +103,5 @@ const { chromium } = require('playwright'), assert = require('assert');
   /* the demo outside the hub is as it was */
   const q = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(); q.on('pageerror', e => errs.push('demo: ' + e.message)); await q.goto(D + '?as=chloe'); await q.waitForFunction(() => window.Dash && document.querySelector('#page main'));
   assert.deepEqual(await q.evaluate(() => [Stu.who, !!window.COSMOS_HUB, !!document.querySelector('.sty'), !!document.querySelector('.h-sv'), Stu.base.results.length > 50]), ['Chloe', false, true, false, true]); ok('the demo with made-up students is as it was');
-  assert.deepEqual(errs, []); ok('no page errors'); await b.close();
+  if (errs.length) console.log(errs); assert.equal(errs.length, 0); ok('no page errors'); await b.close();
 })().catch(e => { console.error(e); process.exit(1); });

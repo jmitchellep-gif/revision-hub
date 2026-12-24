@@ -237,7 +237,7 @@ window.Pages = (function () {
     if (x.classList.contains('veil')) return !$('#xtp') || extraTyped(true) ? shutDraw() : undefined;
     var b = x.closest('button,a'), m = x.closest('.menu');
     if (!b || !m && !b.closest('.me')) { if ($('.menu') && !m) shut(); }
-    if (x.closest('#ltDrawer')) return setTimeout(function () { try { var r = JSON.parse(localStorage.getItem('lk-rate5')); if (r && JSON.stringify(r) !== JSON.stringify(S.mine.ratings)) { S.mine.ratings = r; S.save(); if (!Run.now()) draw(); } } catch (z) {} });
+    if (e.composedPath().some(function (n) { return n.id === 'ltDrawer'; })) return;     // the button may be redrawn by now. It says when a rating has changed (lk-ratings, below)
     if (!b || b.closest('.card')) { if (b && b.dataset.act === 'reload') location.reload(); return; }
     var d = b.dataset, act = d.act;
     if (m && b.tagName === 'A') shut();
@@ -273,6 +273,7 @@ window.Pages = (function () {
   });
   document.addEventListener('input', function (e) { if (e.target.id === 'xtp') extraTyped(); });
   /* back from an exam page: the browser may show this page as it was left, so read the saved results again */
+  addEventListener('lk-ratings', function () { setTimeout(function () { try { var r = JSON.parse(localStorage.getItem('lk-rate5')); if (r && JSON.stringify(r) !== JSON.stringify(S.mine.ratings)) { S.mine.ratings = r; S.save(); if (!Run.now()) draw(); } } catch (z) {} }); });     // rated, or undone, in the tools drawer
   addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
   addEventListener('storage', function (e) { if (e.key === 'lk-papers' && /^#exams/.test(location.hash) && !$('.veil,.menu')) draw(); });     // a paper finished in another tab
   addEventListener('hashchange', function () { shut(); draw(); var h = $('#page h1'); if (h && !/^#how\/./.test(location.hash)) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });

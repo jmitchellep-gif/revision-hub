@@ -70,8 +70,10 @@ const band=n=>n==null?null:n<=2?"r":n===3?"a":"g";
 let RS={};try{RS=JSON.parse(localStorage.getItem("lk-rate5")||"{}")}catch(e){}
 const rp=p=>RS[p.id]!==undefined?RS[p.id]:({r:2,a:3,g:4})[p.r]||null;
 const starR=s=>{const v=s.pts.map(id=>rp(pt(id))).filter(x=>x!=null);return v.length?Math.min(...v):null};
-const setR=(ids,v)=>{UNDO.push(ids.map(id=>[id,RS[id]]));ids.forEach(id=>RS[id]=v);try{localStorage.setItem("lk-rate5",JSON.stringify(RS))}catch(e){}};
-const undo=()=>{const u=UNDO.pop();if(!u)return;u.forEach(([id,v])=>{if(v===undefined)delete RS[id];else RS[id]=v});try{localStorage.setItem("lk-rate5",JSON.stringify(RS))}catch(e){}render()};
+/* another part of the page may have rated something since: change only these points, and say so */
+const readR=()=>{try{RS=JSON.parse(localStorage.getItem("lk-rate5")||"{}")}catch(e){}},keepR=()=>{try{localStorage.setItem("lk-rate5",JSON.stringify(RS))}catch(e){}dispatchEvent(new Event("lk-ratings"))};
+const setR=(ids,v)=>{readR();UNDO.push(ids.map(id=>[id,RS[id]]));ids.forEach(id=>RS[id]=v);keepR()};
+const undo=()=>{const u=UNDO.pop();if(!u)return;readR();u.forEach(([id,v])=>{if(v===undefined)delete RS[id];else RS[id]=v});keepR();render()};
 const lvTxt=n=>n==null?"Not rated":`${n} · ${LV5[n-1]}`;
 const picker=(key,cur)=>`<span class="rpick" role="radiogroup" aria-label="Your rating">${[1,2,3,4,5].map(n=>`<button role="radio" aria-checked="${cur===n}" class="r-${band(n)}" data-rate="${n}" data-key="${key}" title="${n}: ${LV5[n-1]}">${n}</button>`).join("")}</span>`;
 

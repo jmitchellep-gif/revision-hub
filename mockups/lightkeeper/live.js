@@ -168,7 +168,8 @@
   function keepPlan(text) {
     var m = meta(); if (!m || !m.keeps || m.student.readOnly) return;
     list('queue').forEach(function (e) { if (e.type === 'kept') drop('queue', e.id); });
-    put({ id: uid(), t: Date.now() + (m.skew || 0), type: 'kept', keep: text }); show(); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin);
+    var t = Date.now() + (m.skew || 0); raw.set('hub:cs-kept-at', String(t));
+    put({ id: uid(), t: t, type: 'kept', keep: text }); show(); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin);
   }
 
   /** One save at a time: whatever is added meanwhile goes together in the next. Another tab's work is left to that tab unless it's been waiting a minute. */
@@ -186,6 +187,8 @@
     if (all.length) timer = setTimeout(send, 41000);      // no answer by then: try again
   }
   if (window === top_) {
+    // the frame's name is how the next page knows it is in the hub, and a page's own `var name` would change it
+    window.addEventListener('pagehide', function () { window.name = 'cosmos-frame'; });
     window.addEventListener('message', function (e) {
       if (!e.data || e.data.cosmos !== 1) return;
       if (e.data.type === 'queued' && e.origin === location.origin) { if (e.data.event) mem.push(e.data.event); if (!problem) send(); return; }
@@ -251,7 +254,9 @@
     list('refused').forEach(function (e) { e.tab = tab(); if (keep('queue', e)) drop('refused', e.id); });
     var plan = d.kept || { t: 0, s: '' };
     list('queue').forEach(function (e) { if (e.type === 'kept' && e.t > plan.t) plan = { t: e.t, s: e.keep }; });
-    raw.set('hub:cs-kept', plan.s);
+    // another laptop has kept a newer one than this tab last had: this tab's gives way to it
+    if (plan.s && plan.t > (Number(raw.get('hub:cs-kept-at')) || 0)) ['cs-hub', 'cs-run-hub', 'cs-run-hub-kept'].forEach(function (k) { raw.del('hub:' + k); });
+    raw.set('hub:cs-kept', plan.s); raw.set('hub:cs-kept-at', String(plan.t));
     var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), core = d.core.slice(), st = d.student, have = {}, tests = {};
     d.tests.forEach(function (x) { tests[x.id] = x; });
     var lost = {}; d.lost.forEach(function (x) { lost[x.part] = x; });
@@ -276,7 +281,7 @@
     core.forEach(function (r) { r.who = 'hub'; });      // the skills pages and the student site keep a name with these
     if (core.length) raw.set('hub:lk-skills-results', JSON.stringify(skills.concat(core).sort(function (a, b) { return a.t - b.t; })));
     raw.set('hub:lk-learned', JSON.stringify(learned.sort(function (a, b) { return a.t - b.t; })));
-    raw.set('hub:lk-lost', JSON.stringify(Object.keys(lost).map(function (p) { return lost[p]; })));
+    raw.set('hub:lk-lost', JSON.stringify(Object.keys(lost).map(function (p) { lost[p].who = 'hub'; return lost[p]; })));
     raw.set('hub:lk-tests', JSON.stringify(Object.keys(tests).filter(function (i) { return !tests[i].gone; }).map(function (i) { return { id: i, topic: tests[i].topic, date: tests[i].date }; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })));
     raw.set('hub:lk-rate5', JSON.stringify(rate));
     raw.set('hub:lk-profile', JSON.stringify({ who: 'hub', name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra, extraPct: st.extraPct }));

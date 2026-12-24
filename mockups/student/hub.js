@@ -91,16 +91,19 @@
     while (r.type !== 'diagnostic' && o.done[o.pos] && o.pos < o.steps.length - 1) o.pos++;
     return o;
   }
+  var MOST = 28000;     // Code.js keeps up to 30,000 characters
   function doc() {
     var now = get('cs-' + ID, {}), o = {}; KEEP.forEach(function (k) { if (now[k] !== undefined && now[k] !== null) o[k] = now[k]; });
     if (o.diagnostic) { o.diagnostic = Object.assign({}, o.diagnostic); Object.keys(o.diagnostic).forEach(function (t) { o.diagnostic[t] = half(o.diagnostic[t]); if (!o.diagnostic[t]) delete o.diagnostic[t]; }); }
     if (o.sessions) o.sessions = o.sessions.slice(-60);
-    var r = half(get(RUN, null)), l = get(RUN + '-kept', []).map(half).filter(Boolean).slice(0, 5); if (r) o.run = r; if (l.length) o.runs = l;
+    var r = half(get(RUN, null)), l = get(RUN + '-kept', []).map(half).filter(Boolean); if (r) o.run = r;
+    while (l.length && JSON.stringify([o, l]).length > MOST) l.pop();     // newest first, so the oldest go if there are too many
+    if (l.length) o.runs = l;
     return JSON.stringify(o);
   }
   /* at most once a minute, and at once when the page is left, so a class working at the same time doesn't fill the queue */
   var last = doc(), due = 0;
-  function flush() { clearTimeout(due); due = 0; var s = doc(); if (s === last || s.length > 28000) return; last = s; H.keepPlan(s); }
+  function flush() { clearTimeout(due); due = 0; var s = doc(); if (s === last || s.length > MOST + 100) return; last = s; H.keepPlan(s); }
   H.changed = function () { if (!due) due = setTimeout(flush, 60000); };
   document.addEventListener('visibilitychange', function () { if (document.hidden && due) flush(); });
   addEventListener('pagehide', function () { if (due) flush(); });

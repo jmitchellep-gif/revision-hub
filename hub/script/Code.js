@@ -302,12 +302,13 @@ function keepReady() {
 }
 
 function copies_() {
-  var cfg = config_(), exams = examResults_(), plans = keptAll_(), sh = ss_().getSheetByName(LOG), rows = sh ? sh.getLastRow() : 1;
+  var cfg = config_(), exams = examResults_(), plans = null, sh = ss_().getSheetByName(LOG), rows = sh ? sh.getLastRow() : 1;
   var end = rows > 1 ? String(sh.getRange(rows, 2, 1, 1).getValues()[0][0]) : '', log = readLog_(null, rows), some = {}, n = 0;
+  try { plans = keptAll_(); } catch (x) { Logger.log('Planners not read: ' + x); }
   students_(cfg).forEach(function (s) {
     if (cfg.teachers.indexOf(s.email) >= 0) return;
     some[s.email] = [[FORMAT + 'me:' + s.email, me_(s, cfg, exams[s.email])], [FORMAT + 'work:' + s.email, { rows: rows, end: end, u: log[s.email] || empty_() }]];
-    if (!cacheGet_(FORMAT + 'kept:' + s.email)) some[s.email].push([FORMAT + 'kept:' + s.email, plans[s.email] || { t: 0, s: '' }]);     // one already there is as new as the Sheet or newer
+    if (plans && !cacheGet_(FORMAT + 'kept:' + s.email)) some[s.email].push([FORMAT + 'kept:' + s.email, plans[s.email] || { t: 0, s: '' }]);     // one already there is as new as the Sheet or newer
     if (++n % 20 === 0) { putCopies_(some, rows, 20000); some = {}; }
   });
   putCopies_(some, rows, 20000);
@@ -427,13 +428,13 @@ function save_(events, w) {
 
 function keptAll_() {
   var out = Object.create(null), sh = ss_().getSheetByName(KEPT), last = sh ? sh.getLastRow() : 1;
-  if (last > 1) sh.getRange(2, 1, last - 1, 3).getValues().forEach(function (r) { if (r[0]) out[low_(r[0])] = { t: ms_(r[1]) || 0, s: String(r[2]) }; });
+  if (last > 1 && sh.getLastColumn() >= 3) sh.getRange(2, 1, last - 1, 3).getValues().forEach(function (r) { if (r[0]) out[low_(r[0])] = { t: ms_(r[1]) || 0, s: String(r[2]) }; });
   return out;
 }
 
 function kept_(email) {
   var name = FORMAT + 'kept:' + email, have = cacheGet_(name);
-  if (!have) { have = keptAll_()[email] || { t: 0, s: '' }; cachePut_(name, have); }
+  if (!have) try { have = keptAll_()[email] || { t: 0, s: '' }; cachePut_(name, have); } catch (x) { Logger.log('Planner not read: ' + x); have = { t: 0, s: '' }; }      // the student's page still opens
   return have;
 }
 
