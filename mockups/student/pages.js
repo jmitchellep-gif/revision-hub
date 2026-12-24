@@ -160,7 +160,7 @@ window.Pages = (function () {
   function list(title, items, above) { return head(title, '', '', true) + '<main class="wrap" id="main"><section class="panel pad">' + (above || '') + links(items) + '</section></main>'; }
   function links(items) { return '<ul class="big">' + items.map(function (x) { return '<li><' + (x.go ? 'a href="' + x.go + '"' : 'div') + '>' + x.ic + '<span><b>' + esc(x.n) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + (x.d2 ? '<span class="d2">' + esc(x.d2) + '</span>' : '') + '</span>' + (x.r || '') + (x.go ? I('go') + '</a>' : '</div>') + '</li>'; }).join('') + '</ul>'; }
   function paperRow(p) {     // the grade is an estimate, so it always says so, and says when the clock wasn't kept to
-    var l = p.last, how = l && (/ untimed/.test(l.part) ? ', untimed' : / paused/.test(l.part) ? ', paused' : '') + (/ late$/.test(l.part) && !/ untimed/.test(l.part) ? ', over time' : '');
+    var l = p.last, how = l && (/ untimed/.test(l.part) ? ', untimed' : / paused/.test(l.part) ? ', paused' : '') + (/ late\b/.test(l.part) && !/ untimed/.test(l.part) ? ', over time' : '');
     return { go: p.url, ic: I('paper'), n: p.name, d: p.marks + '\u00a0marks · ' + p.mins + '\u00a0minutes', d2: l ? (l.grade && l.route === LK_ROUTE ? 'Estimated grade ' + l.grade : 'Last tried ' + S.date(l.t)) + how : '', r: l ? box({ state: 'judged', pct: Math.round(100 * l.got / l.of) }, p.name) : '' };
   }
   function examsPage(t) {
