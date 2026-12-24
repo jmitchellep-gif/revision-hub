@@ -122,7 +122,7 @@ function back(id, word){ if ((window.COSMOS_PAGE || {}).whole && id === "map") r
   return '<a class="backlink" href="#' + id + '">' + ic("left") + esc(word) + '</a>'; }
 // where a whole paper's page goes back to: the page the student came from (the shell remembers it), else the student site's papers
 function homeHref(at){ var h = document.getElementById("homeLink"), u = h && !/home-plain\.html$/.test(h.getAttribute("href")) ? h.href : "";
-  var dflt = (window.COSMOS_PAGE || {}).test ? "test" : "papers";
+  var T = (window.COSMOS_PAGE || {}).test, dflt = T ? "test" + (T.back ? "/" + T.back : "") : "papers";
   if (!u) return at ? "" : "../../student/dashboard.html#exams/" + dflt;
   return /\/student\/dashboard\.html/.test(u) ? u.split("#")[0] + "#exams/" + (at || dflt) : u; }
 // the end of a run of questions: back to the student site's Exams page for this topic when the student came from there
@@ -589,8 +589,11 @@ function pickify(root, p, ans, lock, ta, c){
       : '<ol class="slotans">' + (c.pick === "grid" ? c.rows.map(function(rn){ return L.filter(function(x){ return x.indexOf(rn + ": ") === 0; })[0]; }).filter(Boolean)
           : pickTargets(root, c).map(function(t){ return t.name; }).filter(function(n){ return L.indexOf(n) >= 0; })).map(function(x){ return '<li><span class="mut">' + verb + '</span> ' + esc(x) + '</li>'; }).join("") + '</ol>'; } }
 function slotAll(){
-  if (RV && (RV.started || RV.submitted) && document.querySelector("[data-b]")) document.querySelectorAll(".ritem[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b]; if (b) slotify(el, b.part, b.ans, RV.submitted, el.querySelector("[data-bans]")); });
+  if (RV && (RV.started || RV.submitted) && document.querySelector("[data-b]")) document.querySelectorAll(".ritem[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b]; if (b){ slotify(el, b.part, b.ans, RV.submitted, el.querySelector("[data-bans]")); deadLines(el); } });
 }
+// the paper's answer line ("energy = ____ J") on a part answered in its own box: the box takes the answer, so the line goes
+function deadLines(el){ if (el.querySelector("input.slot") || !el.querySelector("[data-bans]")) return;
+  el.querySelectorAll(".qtext p").forEach(function(p){ if (/^[^=]{0,80}=\s*_{2,}/.test(p.textContent.trim()) && !p.querySelector("input")) p.remove(); }); }
 function fitEqs(){
   // an equation in a scheme line wider than its box (on a phone) is set smaller, to 14 px; past that it scrolls sideways
   document.querySelectorAll("ol.ms li.mswide").forEach(function(li){ li.classList.remove("mswide"); });
@@ -933,7 +936,9 @@ function doneBefore(){ var ids = {}; try { Object.keys(localStorage).forEach(fun
   (JSON.parse(LK_JOIN(localStorage.getItem(k))) || []).forEach(function(r){ if (r.part) ids[r.part] = 1; (r.parts || []).forEach(function(x){ ids[x[0]] = 1; }); }); }); } catch (e) {}
   return function(id){ return !!ids[id]; }; }
 function paperDef(){
-  if (TEST){ if (!TESTDEF){ var b = CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, doneBefore());
+  if (TEST){ if (!TESTDEF){ var TK = "lk-test-" + TEST.key, kept = null; try { kept = JSON.parse(localStorage.getItem(TK)); } catch (e) {}
+      var b = kept && kept.qs ? kept : CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, doneBefore());
+      if (!kept && b.qs.length) try { localStorage.setItem(TK, JSON.stringify({qs: b.qs, skip: b.skip, marks: b.marks})); } catch (e) {}   // the same address reopens the same test
       TESTDEF = {id: "TEST-" + TEST.key, name: PG.name, qs: b.qs, skip: b.skip, marks: b.marks, whole: true, test: true}; }
     return TESTDEF.qs.length ? TESTDEF : null; }
   if (WHOLE) return {id: WHOLE.id, name: WHOLE.name, qs: WHOLE.qs, skip: [], marks: WHOLE.marks, whole: true};
@@ -967,7 +972,7 @@ function renderPaperIntro(){
     '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.qs.length + '</b><span>exam questions</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div>' + (RV.test && TEST.untimed ? '' : '<div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes' + (x ? ', with your extra time' : '') + '</span></div>') + '' +
     (RV.whole && WHOLE && WHOLE.onpaper ? '<div class="stat"><b>' + WHOLE.onpaper + '</b><span>parts answered on paper</span></div>' : '') + '</div>' +
     (RV.test && TEST.untimed ? '<p>No clock. You mark the written answers yourself afterwards.</p>'
-      : '<p>One minute per mark, like the real exam. The timer is what exam conditions mean; you can pause it or turn it off. You mark the written answers yourself afterwards, with no clock.</p>') +
+      : '<p>One minute per mark. You can pause the timer or turn it off. Afterwards you mark your written answers, with no clock.</p>') +
     (RV.test ? (CosmosTest.grade() && RV.total >= 30 ? '<p>A test of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>' : '<p>It ends with your marks and percentage.</p>')
       : '<p>A paper of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>') +
     (RV.test && TEST.untimed ? '' : xtLabel(x)) + '<div class="acts"><button class="btn main" data-start>' + (RV.test ? 'Start the test' : 'Start the paper') + '</button></div></section>';
@@ -1085,8 +1090,9 @@ function printPart(p){
   // room to answer: none for options, gaps in a sentence or a picture to draw on; a box for a drawing of your own;
   // working space above a calculation's answer line; otherwise ruled lines, about two a mark
   var calc = /=\s*_{2,}/.test(t), gaps = /\S[ \t]*_{2,}|_{2,}[ \t]*\S/.test(t.replace(/^[^\n]{0,80}=\s*_{2,}[^\n]*$/gm, "")),
-      pic = /\[\[fig:/.test(t), draw = /\b(draw|sketch)\b/i.test(t) && !pic;
-  var room = mcq || gaps || (p.onpaper && pic) ? 0 : Math.min(14, calc ? p.marks * 2 : p.marks * 2 + 1);
+      pic = /\[\[fig:/.test(t), draw = /\b(draw|sketch)\b/i.test(t) && !pic && !/\b(on the (graph|grid|diagram|axes)|best fit|curve of best)/i.test(t);
+  var onGraph = /\b(draw|plot|sketch|mark)\b/i.test(t) && /\b(on the (graph|grid|diagram|axes)|best fit|curve of best)/i.test(t);   // drawn on an earlier picture
+  var room = mcq || gaps || onGraph || (p.onpaper && pic) ? 0 : Math.min(14, calc ? p.marks * 2 : p.marks * 2 + 1);
   if (draw) ps += '<div class="pdraw"></div>';
   else if (calc) ps = ps.replace(/<p class="pans">/, printLines(room).replace(/pl"/g, 'pl blank"') + '<p class="pans">'); else if (room) ps += printLines(room);
   return '<div class="ppart"><div class="plab">' + esc(p.label.replace(/^\d+/, "")) + '</div><div class="pbody">' + ps + '</div><div class="pmk">(' + p.marks + ')</div></div>';
@@ -1101,10 +1107,11 @@ function renderPrint(scheme){
     var inner = ps.map(function(p){
       if (scheme) return '<div class="ppart"><div class="plab">' + esc(p.label) + '</div><div class="pbody">' + p.ms.map(function(m){ return '<p>' + rich(m) + '</p>'; }).join("") +
         (p.accepted && p.accepted.length ? '<p class="pms-k">Also accept: ' + p.accepted.map(rich).join("; ") + '</p>' : '') +
-        (p.rejected && p.rejected.length ? '<p class="pms-k">Do not accept: ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div><div class="pmk">(' + p.marks + ')</div></div>';
+        (p.rejected && p.rejected.length && !(p.opts && p.opts.length) ? '<p class="pms-k">Do not accept: ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div><div class="pmk">(' + p.marks + ')</div></div>';
       return ((p.print || {}).pre || []).map(function(x){ return '<div class="ppre">' + para(x).replace(/_{2,}/g, '<span class="pgap"></span>') + '</div>'; }).join("") + printPart(p);
-    }).join("");
-    return '<section class="pq"><h2><span>' + q + '</span></h2>' + inner + '<p class="ptot">(Total for Question ' + q + ' = ' + tot + ' mark' + (tot === 1 ? '' : 's') + ')</p></section>';
+    });
+    var totp = '<p class="ptot">(Total for Question ' + q + ' = ' + tot + ' mark' + (tot === 1 ? '' : 's') + ')</p>';
+    return '<section class="pq">' + inner.map(function(x, i){ return '<div class="pgrp">' + (i ? '' : '<h2><span>' + q + '</span></h2>') + x + (i === inner.length - 1 ? totp : '') + '</div>'; }).join("") + '</section>';
   }).join("");
   $("#main").innerHTML = '<div class="headrow noprint"><div class="grow">' + back("map", "Back") + '<h1 class="title">' + esc(d.name) + (scheme ? ': mark scheme' : '') + '</h1></div>' +
       '<button class="btn main" data-print>' + ic("print") + 'Print</button></div>' +

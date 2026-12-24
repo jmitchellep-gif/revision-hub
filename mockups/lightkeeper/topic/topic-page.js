@@ -112,7 +112,7 @@ function renderNav(cur){
     var W = window.COSMOS_WHOLE, pr = !PAGE.test && W && !(W.missing || []).length;   // printable only when we hold every picture
     var it = function(h, icon, nm){ return '<a class="item rv' + (cur === h ? ' on' : '') + '" href="#' + h + '">' + ico(icon) + '<span class="nm">' + nm + '</span></a>'; };
     document.getElementById("nav").innerHTML = '<h2>' + esc(PAGE.name) + '</h2>' + it("paper", "paper", PAGE.test ? 'The test' : 'The paper') +
-      (pr ? it("print", "print", "Print the paper") + it("scheme", "print", "Print the mark scheme") : '');
+      (pr ? it("print", "print", "Printed copy") + it("scheme", "print", "Mark scheme") : '');
     return;
   }
   var h = '<a class="item' + (cur === "map" ? " on" : "") + '" href="#map">' + ic("map", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic map</span></a>';

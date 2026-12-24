@@ -569,27 +569,27 @@ img.pkplace{cursor:crosshair}
    only the sheet on paper. Pictures keep the paper's own size, so print at 100% (not "fit to page") for true measurements. */
 .pdoc{background:var(--print-sheet);color:var(--print-ink);border-radius:6px;padding:48px 56px;max-width:794px;margin:12px 0 40px;font-size:16px;line-height:1.5}
 .pdoc p{margin:0 0 10px}.pdoc b{font-weight:700}
-.phead{border-bottom:2px solid var(--print-ink);padding-bottom:14px;margin-bottom:22px}.phead h1{font-size:26px;line-height:1.2;margin:4px 0 8px;color:var(--print-ink)}
-.phead p{color:var(--print-mut);margin:0 0 4px}.pname{display:flex;align-items:flex-end;gap:8px;margin-top:14px!important}
-.pq{padding:6px 0 4px;border-bottom:1px solid var(--print-line);margin-bottom:18px}.pq h2{font-size:20px;margin:0 0 8px;color:var(--print-ink)}
-.pq h2 span{display:inline-block;min-width:34px;padding:0 8px;border:2px solid var(--print-ink);text-align:center}
-.ppre{margin:0 0 8px 68px}
-.pdraw{height:300px;border:1px solid var(--print-line);margin:8px 0}
-.ppart{display:grid;grid-template-columns:62px minmax(0,1fr) 40px;gap:6px;margin:0 0 14px}.plab{font-weight:700}.pmk{text-align:right;font-weight:700;align-self:end}
-.pbody .qfig{margin:8px 0}.pbody .qfig img,.ppre .qfig img{max-width:100%;height:auto}.pdoc .qfig a{pointer-events:none}
+.pdoc .phead{border-bottom:2px solid var(--print-ink);padding-bottom:14px;margin-bottom:22px}.pdoc .phead h1{font-size:26px;line-height:1.2;margin:4px 0 8px;color:var(--print-ink)}
+.pdoc .phead p{color:var(--print-mut);margin:0 0 4px}.pdoc .pname{display:flex;align-items:flex-end;gap:8px;margin-top:14px!important}
+.pdoc .pq{padding:6px 0 4px;border-bottom:1px solid var(--print-line);margin-bottom:18px}.pdoc .pq h2{font-size:20px;margin:0 0 8px;color:var(--print-ink)}
+.pdoc .pq h2 span{display:inline-block;min-width:34px;padding:0 8px;border:2px solid var(--print-ink);text-align:center}
+.pdoc .ppre{margin:0 0 8px 68px}
+.pdoc .pdraw{height:300px;border:1px solid var(--print-line);margin:8px 0}
+.pdoc .ppart{display:grid;grid-template-columns:62px minmax(0,1fr) 40px;gap:6px;margin:0 0 14px}.pdoc .plab{font-weight:700}.pdoc .pmk{text-align:right;font-weight:700;align-self:end}
+.pdoc .pbody .qfig{margin:8px 0}.pdoc .pbody .qfig img,.pdoc .ppre .qfig img{max-width:100%;height:auto}.pdoc .qfig a{pointer-events:none}
 .pdoc .qtab{color:var(--print-ink);border-color:var(--print-ink)}.pdoc .qtab th,.pdoc .qtab td{border:1px solid var(--print-ink);background:none;color:var(--print-ink)}
-.pl{height:34px;border-bottom:1px dotted var(--print-line)}.pl.blank{border-bottom:0}
-.pgap{display:inline-block;min-width:110px;border-bottom:1px dotted var(--print-ink);height:1em;vertical-align:baseline}.pgap.wide{min-width:220px}
-.pans{text-align:right;margin-top:6px!important}
-.popt{display:flex;align-items:center;gap:12px;margin:6px 0}.popt b{min-width:16px}.pbox{width:20px;height:20px;border:1.5px solid var(--print-ink);flex:none}
-.pms-k{color:var(--print-mut)}
-.ptot{text-align:right;font-weight:700}.pend{text-align:center;font-weight:700;margin-top:20px!important}
+.pdoc .pl{height:34px;border-bottom:1px dotted var(--print-line)}.pdoc .pl.blank{border-bottom:0}
+.pdoc .pgap{display:inline-block;min-width:110px;border-bottom:1px dotted var(--print-ink);height:1em;vertical-align:baseline}.pdoc .pgap.wide{min-width:220px}
+.pdoc .pans{text-align:right;margin-top:6px!important}
+.pdoc .popt{display:flex;align-items:center;gap:12px;margin:6px 0}.pdoc .popt b{min-width:16px}.pdoc .pbox{width:20px;height:20px;border:1.5px solid var(--print-ink);flex:none}
+.pdoc .pms-k{color:var(--print-mut)}
+.pdoc .ptot{text-align:right;font-weight:700}.pdoc .pend{text-align:center;font-weight:700;margin-top:20px!important}
 .headrow .btn[data-print]{display:inline-flex;align-items:center;gap:8px}.headrow .btn[data-print] svg{width:20px;height:20px}
-@media(max-width:600px){.pdoc{padding:20px 14px}.ppre{margin-left:0}.ppart{grid-template-columns:30px minmax(0,1fr) 30px}}
+@media(max-width:600px){.pdoc{padding:20px 14px}.pdoc .ppre{margin-left:0}.pdoc .ppart{grid-template-columns:30px minmax(0,1fr) 30px}}
 @media print{
   @page{size:A4;margin:14mm}
   body{background:var(--print-sheet)!important}
   body *{visibility:hidden}.pdoc,.pdoc *{visibility:visible}
   .pdoc{position:absolute;left:0;top:0;margin:0;padding:0;max-width:none;width:100%;border-radius:0;font-size:11.5pt}
-  .pq{break-inside:auto}.ppart,.popt,.qfig,.qtabw{break-inside:avoid}.pq h2{break-after:avoid}.ppre{break-after:avoid}
+  .pdoc .pgrp,.pdoc .ppart,.pdoc .popt,.qfig,.qtabw{break-inside:avoid}
 }

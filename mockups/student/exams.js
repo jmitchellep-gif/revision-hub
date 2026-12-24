@@ -59,7 +59,7 @@ window.StudentExams = (function () {
     var lens = LENGTHS.map(function (x) { var ok = canTest(ts, x); return ok ? '<a href="' + testHash(ts, x, un) + '"' + (x === m ? ' aria-current="true"' : '') + '><span>' + x + '\u00a0marks</span></a>' : '<span class="x-off"><span>' + x + '\u00a0marks</span></span>'; }).join('');
     var tim = [[false, 'Timed'], [true, 'Untimed']].map(function (x) { return '<a href="' + testHash(ts, m, x[0]) + '"' + (x[0] === un ? ' aria-current="true"' : '') + '><span>' + x[1] + '</span></a>'; }).join('');
     var url = testUrl(ts, m, un);
-    var what = !ts.length ? '' : (all ? 'All eight topics' : ts.length === 1 ? S.TOPICS[ts[0]] : count(ts.length, 'topic')) + ' · ' + m + '\u00a0marks · ' + (un ? 'untimed' : S.minutes(m) + '\u00a0minutes');
+    var what = !ts.length ? '' : (all ? 'All eight topics' : ts.length === 1 ? S.TOPICS[ts[0]] : count(ts.length, 'topic')) + ' · about ' + m + '\u00a0marks' + (un ? ' · untimed' : ', a minute a mark');
     // ready-made topic papers: the quick choice
     var l = []; for (var t = 1; t <= 8; t++) if (!a[1] || ts.indexOf(t) >= 0) l = l.concat(S.papers(t).map(function (p) {
       var x = p.last, how = x && (/ untimed/.test(x.part) ? ', untimed' : / paused/.test(x.part) ? ', paused' : '') + (/ late$/.test(x.part) && !/ untimed/.test(x.part) ? ', over time' : '');
