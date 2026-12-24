@@ -21,7 +21,7 @@ const MK={ok:'<svg class="l-mk" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const save=()=>{if(here==='run')hook.keep()};      // what is typed or ticked is kept with the run, in this tab only
 
 /* ---------- a lesson ---------- */
-const topicOf=s=>COSMOS_NOTES[Stu.by[s].t], has=s=>{const t=topicOf(s);return!!t&&t.ready.includes(s)}, section=s=>topicOf(s).ready.indexOf(s);
+const topicOf=s=>COSMOS_NOTES[Stu.by[s].t], has=s=>{const t=topicOf(s);return!!t&&t.lessons!==false&&t.ready.includes(s)}, section=s=>topicOf(s).ready.indexOf(s);
 const steps=s=>(topicOf(s).calc[s]?['notes',...KITS[topicOf(s).calc[s]].skills.map((_,i)=>'k'+i)]:['notes','write','look']).map(id=>({k:'learn',id,star:s}));
 const begin=s=>({v:1,notes:true,view:'notes',deck:{},blurt:newBlurt(),working:newWorking()});
 const frame=()=>'<main class="wrap l-page" id="main"><section class="panel lrn" id="lrn"></section><dialog class="lrn" id="note" aria-labelledby="nt"></dialog></main>';
@@ -32,7 +32,7 @@ const guided=()=>!!run&&!!KITS[D.calc[run.star]]?.guided;
 function quietBar(){document.body.classList.add('l-quietbar');$('#bar .brand')?.removeAttribute('href');$('#bar .me')?.insertAdjacentHTML('beforeend',`<a class="l-leave" href="${Plan.live()?'#plan':'#star/'+run.star}">Leave lesson</a>`)}
 const top=(name,sub,right)=>`<div class="l-top"><h1 tabindex="-1">${name}<span>${sub}</span></h1>${right||''}</div>`;
 const lead=r=>top('Learn',esc(Stu.name(run.star)),r);
-const lots=i=>D.notes[i].length>6?' l-lots':D.notes[i].some(x=>x.includes('l-er'))?' l-rows':'';      // a star with a lot to say: its words go in two columns on a laptop
+const lots=i=>!D.notes?D.points[i].length>8?' l-lots':'':D.notes[i].length>6?' l-lots':D.notes[i].some(x=>x.includes('l-er'))?' l-rows':'';      // a star with a lot to say: its words go in two columns on a laptop
 const VIEW=[['notes','Notes'],['cards','Flashcards']];
 function notes(){const i=section(run.star),calc=D.calc[run.star],label=(calc?KITS[calc].name:'Write what you remember')+GO(),next=()=>{S.notes=false;S.blurt.until=0;render(1)},mine=[...D.cards,...D.long].filter(c=>c[0]===i),
  h=lead(mine.length?`<div class="l-seg" role="group" aria-label="View">${VIEW.map(([id,l])=>`<button data-view="${id}" aria-pressed="${id===S.view}">${l}</button>`).join('')}</div>`:'');
@@ -187,7 +187,9 @@ function graph2(o,show){const el=$('#fig');if(!el)return;const[A,h,X,u]=o,dy={80
 
 /* ---------- write what you remember ---------- */
 function dial(left,all){const n=30,on=Math.ceil(n*left/all);return`<svg class="l-dial" viewBox="0 0 66 66" role="timer" aria-label="${clock(left)} left">${Array.from({length:n},(_,i)=>{const a=(i/n*360-90)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return`<path d="M${33+26*c} ${33+26*s}L${33+31*c} ${33+31*s}" stroke="${i<on?'var(--lt-main)':'var(--lt-line)'}" stroke-width="2.500"/>`}).join('')}<text x="33" y="39" text-anchor="middle">${clock(left)}</text></svg>`}
-const words9=(i,miss=[])=>{let t=D.notes[i].map(x=>`<p>${x.replace(/half-l/g,'half‑l').replace(/(\d) Bq/g,"$1&nbsp;Bq").replace(/5 minutes/g,'5&nbsp;minutes')}</p>`).join('');miss.forEach(k=>{const p=D.points[i][k][2].replace(/half-l/g,'half‑l');t=t.replace(p,()=>`<mark>${p}</mark>`)});return t};
+/* a topic whose words are all in notes/<topic>.js has no short notes: its points stand in for them */
+const facts=(i,miss)=>[...new Set(D.points[i].map(p=>p[0]))].map(g=>`<p><b>${g}</b>${D.points[i].map((p,k)=>p[0]!==g?'':`<br>${miss.includes(k)?`<mark>${p[1]}</mark>`:p[1]}`).join('')}</p>`).join('');
+const words9=(i,miss=[])=>{if(!D.notes)return facts(i,miss);let t=D.notes[i].map(x=>`<p>${x.replace(/half-l/g,'half‑l').replace(/(\d) Bq/g,"$1&nbsp;Bq").replace(/5 minutes/g,'5&nbsp;minutes')}</p>`).join('');miss.forEach(k=>{const p=D.points[i][k][2].replace(/half-l/g,'half‑l');t=t.replace(p,()=>`<mark>${p}</mark>`)});return t};
 const clock=t=>`${Math.floor(Math.max(0,t)/60)}:${String(Math.max(0,t)%60).padStart(2,'0')}`;
 function countdown(r,secs,end){if(!r.until)r.until=Date.now()+secs*1000;const f=()=>{const n=Math.ceil((r.until-Date.now())/1000),e=$('#time');if(!e)return clearInterval(tick);e.innerHTML=dial(Math.max(0,n),secs);if(n<=0){clearInterval(tick);end()}};tick=setInterval(f,250);f()}
 function blurt(r,i,k){const map=k==='map',P=D.points[i],G=[...new Set(P.map(p=>p[0]))],n=()=>P.filter((_,j)=>r.ticks[j]).length,own=r.text.trim()&&!r.paper;
@@ -206,8 +208,8 @@ function blurt(r,i,k){const map=k==='map',P=D.points[i],G=[...new Set(P.map(p=>p
   document.querySelectorAll('[data-i]').forEach(e=>e.onchange=()=>{r.ticks[e.dataset.i]=e.checked;save();$('#n9').textContent=`${n()} of ${P.length}`;$('#see').innerHTML=go2()});
   const o=$('.l-own'),m=$('#down');if(o){const f=()=>{const h=o.scrollTop+o.clientHeight>=o.scrollHeight-4;if(h&&document.activeElement===m)o.focus({preventScroll:true});m.hidden=h};o.onscroll=f;f();m.onclick=()=>o.scrollBy({top:o.clientHeight-54,behavior:'smooth'})}
   $('#see').onclick=()=>{if(n()<P.length){r.stage='missed';render(1)}else leave()}}
- else{const miss=P.map((_,j)=>j).filter(j=>!r.ticks[j]);
-  $('#lrn').innerHTML=head()+`<div class="l-nts${lots(i)}">${lots(i)&&`<p class="l-ms1"><mark>You missed</mark> <b>${miss.length} of ${P.length}</b></p>`}<div>${words9(i,miss)}</div>${lots(i)?'':`<div class="l-nf l-ms"><h2>You missed</h2>${G.filter(g=>miss.some(j=>P[j][0]===g)).map(g=>`<div><b>${g}</b><ul>${miss.filter(j=>P[j][0]===g).map(j=>`<li>${P[j][1]}</li>`).join('')}</ul></div>`).join('')}</div>`}</div><div class="l-acts l-end"><button id="redo">Write it again</button><button class="l-main" id="out">${out}</button></div>`;
+ else{const miss=P.map((_,j)=>j).filter(j=>!r.ticks[j]),wide=D.notes?lots(i):' l-lots';
+  $('#lrn').innerHTML=head()+`<div class="l-nts${wide}">${wide&&`<p class="l-ms1"><mark>You missed</mark> <b>${miss.length} of ${P.length}</b></p>`}<div>${words9(i,miss)}</div>${wide?'':`<div class="l-nf l-ms"><h2>You missed</h2>${G.filter(g=>miss.some(j=>P[j][0]===g)).map(g=>`<div><b>${g}</b><ul>${miss.filter(j=>P[j][0]===g).map(j=>`<li>${P[j][1]}</li>`).join('')}</ul></div>`).join('')}</div>`}</div><div class="l-acts l-end"><button id="redo">Write it again</button><button class="l-main" id="out">${out}</button></div>`;
   $('#redo').onclick=()=>{const N=newBlurt();if(map)S.write=Object.assign(N,{i});else S.blurt=N;render(1)};$('#out').onclick=leave}}
 
 /* ---------- flashcards ---------- */
@@ -262,7 +264,7 @@ function map(){if(S.write)return blurt(S.write,S.write.i,'map');if(S.map.mode===
  const br=(b,i)=>`<section class="l-br l-op"><h2><button data-n="${i}" aria-haspopup="dialog">${b[0].replace('half-','half‑')}<svg class="l-go" viewBox="0 0 9 15" aria-hidden="true"><path d="M2 2l5 5.500-5 5.500"/></svg></button></h2>${b.slice(1).map(f=>`<div class="l-row"><b>${f[0]}</b><span class="l-f">${f[1]}</span></div>`).join('')}</section>`;
  $('#lrn').innerHTML=mapTop(window.COSMOS_TOPIC_NOTES?.[S.t]?`<a class="l-all" href="notes/index.html?t=${S.t}" target="_blank" rel="noopener">All notes on one page</a>`:'')+`<div class="l-mm"><svg aria-hidden="true"></svg><div class="l-col">${D.map.slice(0,D.left).map(br).join('')}</div><div class="l-hub"><img src="${D.art}" alt="" width="136" height="129"><span>${Stu.TOPICS[S.t]}</span></div><div class="l-col">${D.map.slice(D.left).map((b,i)=>br(b,i+D.left)).join('')}<div class="l-go2"><button class="l-main" id="try">Try from memory${GO()}</button></div></div></div>`;
  const m=$('.l-mm').getBoundingClientRect(),h=$('.l-hub img').getBoundingClientRect(),cx=h.left+h.width/2-m.left,cy=h.top+h.height/2-m.top;
- $('.l-mm>svg').innerHTML=[...document.querySelectorAll('.l-br')].map((e,i)=>{const b=e.getBoundingClientRect(),L=i<D.left,k=L?-1:1,X=(L?b.right:b.left)-m.left,y=(b.top+b.bottom)/2-m.top,ey=cy+(y-cy)*.13,ex=cx+k*Math.sqrt(Math.max(0,61*61-(ey-cy)**2)),q=Math.abs(X-ex)/2;return`<path d="M${ex} ${ey}C${ex+k*q} ${ey} ${X-k*q} ${y} ${X} ${y}" fill="none" stroke="var(--lt-main)" stroke-width="2.500"/><circle cx="${X}" cy="${y}" r="5" fill="var(--lt-main)"/>`}).join('');
+ $('.l-mm>svg').innerHTML=[...document.querySelectorAll('.l-br')].map((e,i)=>{const b=e.getBoundingClientRect(),L=i<D.left,k=L?-1:1,X=(L?b.right:b.left)-m.left,y=(b.top+b.bottom)/2-m.top,ey=cy+(y-cy)*.13,ex=cx+k*(D.square?h.width/2+7:Math.sqrt(Math.max(0,61*61-(ey-cy)**2))),q=Math.abs(X-ex)/2;return`<path d="M${ex} ${ey}C${ex+k*q} ${ey} ${X-k*q} ${y} ${X} ${y}" fill="none" stroke="var(--lt-main)" stroke-width="2.500"/><circle cx="${X}" cy="${y}" r="5" fill="var(--lt-main)"/>`}).join('');
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>note(+b.dataset.n));views()}
 /** From memory: each fact is covered until it is pressed, then marked with a tick or a cross. */
 function recall(){const r=S.map,all=D.map.flatMap((b,i)=>b.slice(1).map((_,j)=>i+'-'+j)),done=all.filter(k=>r.marks[k]),miss=all.filter(k=>r.marks[k]==='no'),over=done.length===all.length,nxt=all.find(k=>!r.open[k]),ql=quizOf(miss.map(k=>+k.split('-')[0]));
@@ -278,8 +280,9 @@ function recall(){const r=S.map,all=D.map.flatMap((b,i)=>b.slice(1).map((_,j)=>i
 function level(){if(innerWidth<761)return;const[L,R]=$('.l-fn').children,bottom=e=>e.lastElementChild?e.lastElementChild.getBoundingClientRect().bottom:0;[...R.querySelectorAll('.l-fq,.l-fr')].forEach(e=>{R.removeChild(e);const l=bottom(L),r=bottom(R);(l<r?L:R).append(e)})}
 /* the flashcards take their definitions from the full notes, so the words are the same in both places */
 function shared(t){const N=window.COSMOS_TOPIC_NOTES?.[t],T=COSMOS_NOTES[t];if(!N||!T||T.merged)return;T.merged=1;
- N.sections.forEach(x=>{const i=T.ready.indexOf(x.star);if(i<0)return;(x.definitions||[]).filter(d=>d.q&&!T.together.includes(d.id)).forEach(d=>{const c=[i,d.q,d.text,...(d.not?[d.not]:[])],k=T.cards.findIndex(o=>o[1]===d.q);
-if(k>=0)T.cards.splice(k,1);const n=T.cards.findIndex(o=>o[0]>i);T.cards.splice(n<0?T.cards.length:n,0,c)})})}
+ N.sections.forEach(x=>{const i=T.ready.indexOf(x.star);if(i<0)return;if(!T.map[i][0])T.map[i][0]=x.name;(x.definitions||[]).filter(d=>d.q&&!T.together.includes(d.id)).forEach(d=>{const c=[i,d.q,d.text,...(d.not?[d.not]:[])],k=T.cards.findIndex(o=>o[1]===d.q);
+if(k>=0)T.cards.splice(k,1);const own=T.lessons===false?new Set(x.definitions.map(o=>o.q)):null,n=T.cards.findIndex(o=>o[0]>i||own&&o[0]===i&&!own.has(o[1]));      // a topic with no lessons asks what a word means before it uses it
+T.cards.splice(n<0?T.cards.length:n,0,c)})})}
 function page(k,t){run=null;shared(t);D=COSMOS_NOTES[t];here=k;S=pages[t]=pages[t]||{t,cards:{set:0,0:{},1:{}},map:{mode:0,open:{},marks:{}},write:null};return frame()}
 const topicLink=()=>`<a href="#topic/${S.t}">${Stu.TOPICS[S.t]}</a>`;
 function render(focus){clearInterval(tick);({run:lesson,notes:map,cards})[here]();
