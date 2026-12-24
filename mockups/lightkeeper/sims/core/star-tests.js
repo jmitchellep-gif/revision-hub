@@ -43,7 +43,7 @@ const quizQ = it => () => { const v = it.variants ? pick(it.variants) : {}, f = 
     const first = eqs.find(l => !/\d/.test(l)); if(first) q.hint = first.replace(/\.$/, '').replace(/^[a-z](?=[a-z])/, x => x.toUpperCase()) + '.'; }
   return q; };
 const EMPTY = /^\(\)\s*=>\s*boardB0\([^;&]*\)$/; /* a lab question with only a title on its board (the same test as phone.js) */
-const family = id => id.replace(/[a-z]$/, '');
+const family = id => id.replace(/[a-z]$/, ''), has = (g, id) => g.includes(id) || g.includes(family(id)); /* a group can name one version of a quiz question, or all of them */
 
 /* questions that ask nearly the same thing, or give each other's answer away: never two from one group in a test */
 const APART = ['MS33 MS34', 'RS10 RS28', 'RS10 S1-14', 'RS10 S1-17', 'CS12 CS19 S14-01 S14-04 S14-05', 'MS15 S5-14', 'PS9 PS28 PS34 PS35', 'IS13 IS14', 'LS15 LS21', 'PS13 S19-09', 'PS12 PS29', 'TS1 TS2', 'TS3 TS5 S17-19', 'TS3 TS14', 'TS4 TS5', 'TS9 TS10', 'TS20 TS23', 'TS23 TS25', 'TS12 S17-30a', 'TS19 S17-30a',
@@ -53,8 +53,8 @@ const APART = ['MS33 MS34', 'RS10 RS28', 'RS10 S1-14', 'RS10 S1-17', 'CS12 CS19 
   'NS4 S21-14 S21-24', 'NS4 S21-05', 'NS4 S21-13', 'S21-14 S21-13', 'S21-05 S21-14', 'NS2 NS5', 'NS2 NS9', 'NS2 S21-03', 'NS2 S21-18', 'NS2 S21-06', 'NS2 S21-05', 'NS5 S21-03', 'NS3 S21-05', 'NS3 NS8', 'NS3 S21-84', 'NS3 S21-32', 'NS8 S21-84 S21-06 S21-32', 'NS8 NS20', 'NS6 S21-11', 'NS6 S21-84', 'NS9 S21-03 S21-29', 'NS9 NS11 NS5', 'NS5 S21-23', 'NS11 S21-23', 'NS11 NS19', 'NS12 NS5', 'NS12 NS11', 'NS12 S21-10', 'NS19 S21-10',
   'NS10 NS13 NS16', 'NS10 S21-05 S21-31 S21-13', 'NS10 NS15', 'NS13 S21-31 S21-22', 'NS13 NS15', 'NS13 NS20', 'NS15 S21-22', 'NS15 NS20', 'S21-22 NS20', 'NS16 S21-13 S21-31', 'NS16 NS21', 'NS21 S21-13', 'NS22 S21-13', 'S21-31 S21-22',
   'NS17 NS18 S21-33', 'NS7 NS14', 'NS7 NS18', 'NS7 S21-18', 'NS7 S21-27', 'NS14 NS18', 'NS14 S21-27', 'NS14 S21-18', 'NS18 S21-18', 'NS18 S21-27',
-  'BS2 S22-01 S22-02 S22-03 S22-10 S22-08', 'BS3 S22-11 S22-13', 'BS5 S22-11', 'BS5 BS7', 'BS7 S22-17 S22-20', 'BS12 S22-20 BS20', 'BS8 S22-16', 'BS13 S22-19 BS21 BS23', 'BS9 S22-18', 'BS16 BS9 S22-18', 'BS6 S22-26', 'BS17 S22-25', 'BS14 S22-81 S22-01', 'BS19 S22-21', 'BS22 S22-92', 'BS1 S22-02', 'BS10 S22-93', 'BS15 BS22',
-  'ES3 S23-10', 'ES4 S23-20', 'ES5 ES10 ES11 ES15', 'ES6 ES7 ES16', 'ES8 S23-04 ES9 ES10 ES15', 'ES9 ES10', 'ES11 ES19 S23-04', 'ES12 S23-12 ES20', 'ES13 S23-10', 'ES13 ES12', 'ES17 S23-19', 'ES18 S23-17', 'ES18 S23-16', 'CS5 CS6', 'CS7 CS8 CS9', 'CS18 CS19', 'CS12 CS18', 'CS22 CS23', 'DS10 S72-49', 'DS16 S72-50', 'IS6 IS7 IS19 IS20 IS21 IS22'].map(g => g.split(' '));
+  'BS2 S22-01 S22-02 S22-03 S22-10 S22-08', 'BS3 S22-11 S22-13', 'BS5 S22-11', 'BS5 BS7', 'BS7 S22-17 S22-20', 'BS12 S22-20 BS20', 'BS8 S22-16', 'BS13 S22-19 BS21 BS23', 'BS9 S22-18', 'BS16 BS9 S22-18', 'BS6 S22-26', 'BS17 S22-25', 'BS14 S22-81 S22-01', 'BS19 S22-21', 'BS22 S22-92', 'BS1 S22-02', 'BS11 BS12', 'BS10 BS21 BS22', 'BS4 BS2 S22-10 BS1', 'BS3 S22-22 S22-12', 'BS5 BS12', 'BS15 BS22',
+  'ES3 S23-10', 'ES4 S23-20', 'ES5 ES10 ES11 ES15', 'ES6 ES7 ES16', 'ES8 S23-04 ES9 ES10 ES15', 'ES9 ES10', 'ES11 ES19 S23-04', 'ES12 S23-12 ES20', 'ES13 S23-10', 'ES13 ES20 S23-09', 'ES6 ES9 ES10', 'ES13 ES12', 'ES17 S23-19', 'ES18 S23-17', 'ES18 S23-16', 'CS5 CS6', 'CS7 CS8 CS9', 'CS18 CS19', 'CS12 CS18', 'CS22 CS23', 'DS10 S72-49', 'DS16 S72-50', 'IS6 IS7 IS19 IS20 IS21 IS22'].map(g => g.split(' '));
 
 const KIND = {}; /* question code: does it use the simulation? */
 /* every question on one star that this simulation can ask. A place in the list always means the same question, so a saved round can be made again */
@@ -66,7 +66,7 @@ function poolFor(sim, star){ const P = [], lv = [], codes = [];
   /* never two that ask the same thing or give each other away, and one version of each quiz question. Of a few random choices, the fullest is used */
   const all = (window.STAR_BANK || {})[star] || [], from = P.length; all.forEach(it => { P.push(() => { const q = quizQ(it)(); q.from = it.id; return q; }); lv.push(it.level); });
   const list = P.map((t, i) => t && {i, id:i < from ? codes[i] : all[i - from].id, not:i < from ? [] : (all[i - from].not_with || []).map(family)}).filter(Boolean);
-  const clash = (a, b) => family(a.id) === family(b.id) || a.not.includes(family(b.id)) || b.not.includes(family(a.id)) || APART.some(g => g.includes(a.id) && g.includes(b.id));
+  const clash = (a, b) => family(a.id) === family(b.id) || a.not.includes(family(b.id)) || b.not.includes(family(a.id)) || APART.some(g => has(g, a.id) && has(g, b.id));
   /* each choice starts from a question that uses the simulation, so a test always has one where the simulation has any */
   const uses = list.filter(x => { if(!codes[x.i] || !sim.checkGen) return false; const c = x.id; if(!(c in KIND)){ try{ KIND[c] = [].concat(P[x.i]() || []).some(q => q.kind === 'sim'); }catch(e){ KIND[c] = false; } } return KIND[c]; });
   let used = []; for(let k = 0; k < 12; k++){ const u = uses.length ? [pick(uses)] : []; for(const x of shuffle([...list])) if(!u.some(y => clash(x, y))) u.push(x); if(u.length > used.length) used = u; }

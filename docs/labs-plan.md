@@ -75,7 +75,7 @@ First section built to it: Motion graphs, on its own page for now (`sims/motion-
 ## Proposed sections
 
 - **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19, built); Charge and energy (S13, S14, S20, built); LDRs and thermistors (S17, built); Static electricity (S70 to S72, Physics only, built); Mains safety (S21, built).
-- **Waves:** Waves on a string and in a ripple tank (S22 to S24); Refraction and total internal reflection (S28, S29); Reflection and ray diagrams (S27); The electromagnetic spectrum (S25, S26); Sound and the oscilloscope (S73, S74).
+- **Waves:** one simulation for each star: Wave basics (S22, built); Wave equations (S23, built); Doppler, reflection and refraction (S24); Light, sound and ray diagrams (S27); Refraction (S28); Total internal reflection (S29); The EM spectrum (S25); Uses and dangers (S26); Sound and hearing (S73, Physics only); Oscilloscope traces (S74, Physics only).
 - **Energy:** Energy stores and efficiency (S30, S31); Conduction, convection and radiation (S32, S33); Work, GPE, KE and power (S34 to S36); Power stations (S75).
 - **Solids, liquids and gases:** Density (S37, S38); Pressure (S39, S40); Heating and changes of state (S76, S77); Gas laws (S41 to S44).
 - **Magnetism:** Magnetic fields (S45 to S47, S78); The motor effect (S48); Induced voltage and generators (S49, S50); Transformers (S79).
@@ -172,3 +172,11 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - Choosing a fuse with P = I × V stays in Charge and energy (S20).
 - Changed for the Forces and Electricity labs: a star test now starts from a question that uses the simulation, wherever the simulation has one for that star (`poolFor` in `core/star-tests.js`).
 - Two fresh reviews; nothing serious left. Known: on a phone the picture can be off screen while you tap the buttons, as in the other simulations.
+
+## Waves Lab (from 24 Dec 2026)
+
+- `waves-lab.html`; shared pictures and graphs in `waves/common.js` (it also loads `electricity/circuits.js` for `eSec` and the control boxes). `wvSec` is `eSec` for a section that runs by itself; Pause stops it so that students can measure.
+- **Wave basics (S22)**, `waves/basics.js`, codes BS. Rope, spring and pond, with frequency and amplitude, and a graph against distance or time. All three waves travel at 1.2 m/s (ours), so wavelengths fit the 3 m picture.
+- **Wave equations (S23)**, `waves/equations.js`, codes ES. Ripple tank (0.30 m/s), sound (340 m/s) and radio waves (3.0 × 10⁸ m/s): record and plot wavelength against frequency, and read time periods from a graph. The pictures are in slow motion.
+- Changed for every lab except Radioactivity: Learn's "right first time" no longer counts a second try; `APART` in `core/star-tests.js` can name a whole family of quiz questions (S23-10) or one version (S23-10b).
+- Known: at 0.5 Hz the wavelength arrow moves between crests, troughs and the middle line, because only one wave fits.

@@ -291,6 +291,16 @@ Mains safety (S21, 24 Dec) needs these, in the same style. The page adds every w
 | Table and supply box | Mains safety | Stand-in drawn in code (`msScene`) | The page writes Live, Neutral and Earth on the box | For ChatGPT, after 29 Dec |
 | Fuse and circuit breaker, close up | Mains safety | Stand-in drawn in code (`msDevice`) | Each working, and after a fault | For ChatGPT, after 29 Dec |
 
+Waves Lab (24 Dec) needs these, in the same style. The page draws every wave, arrow, label, reading and scale.
+
+| What | Where | Now | What it needs | Status |
+| --- | --- | --- | --- | --- |
+| Motor with a moving arm | Wave basics | Stand-in drawn in code (`wvScene`) | Seen from the side; the arm is a separate piece that the page moves | For ChatGPT, after 29 Dec |
+| Duck, side view and from above | Wave basics | Stand-in drawn in code (`wvDuck`) | Two pictures of the same toy duck; the waterline is level in the side view | For ChatGPT, after 29 Dec |
+| Metre rule | Wave basics, Wave equations | Stand-in drawn in code (`wvRule`) | Blank rule; the page adds the marks and numbers | For ChatGPT, after 29 Dec |
+| Ripple tank frame and dipper | Wave equations | Stand-in drawn in code (`weScene`) | Seen from above; plain water, no ripples | For ChatGPT, after 29 Dec |
+| Loudspeaker and radio mast | Wave equations | Stand-in drawn in code (`weScene`) | Side view, both on the left, sending waves to the right | For ChatGPT, after 29 Dec |
+
 ## Reward paths: rocketry and space images (strand 5, 22 Dec 2026)
 
 Proposal only (`docs/reward-paths.md`, draft 3). John (22 Dec): photos from his KS3 Space slides may be reused. Where the original can be found, use the agency's copy instead (sharper, and it can be credited). Drawings and renders go to ChatGPT. The slide file stays off the public repo.

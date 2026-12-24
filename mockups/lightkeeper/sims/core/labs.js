@@ -1099,7 +1099,7 @@ function learnTick(dt){ const L = lrn(); if(!L || L.ph !== 'do') return; lockT -
 function finishStep(){ const L = lrn(), st = curStep(); if(!L || !st || L.ph === 'shown') return; L.ph = 'shown'; app.playing = false;
   const pq = st.name || st.pred, has = !!pq, ans = has ? pq.o[pq.c] : '';
   /* v13 (items 136, 138): predictions and typed answers are scored; a typed answer gets two tries */
-  const right = has ? L.pick === pq.c && L.miss == null : st.dd ? !L.tries : !L.numWrong && !L.near;
+  const right = has ? L.pick === pq.c && L.miss == null : !L.tries && !L.numWrong && !L.near; /* first time means first time: a second try does not count */
   L.sc[L.i] = has || !!st.num || !!st.dd; L.res[L.i] = right ? 'y' : 'n';
   /* v14 (John): the title never runs into the answer text ("Yes! No: …"); the answer gets its own line */
   const title = st.ex ? lstr(st.title, app.sim, L) || 'Worked example' : has && !right && L.miss != null && L.pick === pq.c ? 'That’s it' : st.dd ? (right ? 'Correct!' : L.numWrong ? 'Here’s the answer' : 'That’s it') : L.near ? 'Very close!' : L.numWrong ? 'Here’s how to do it' : st.title ? lstr(st.title, app.sim, L) : has ? (right ? 'Correct!' : 'Not quite') : 'Done';

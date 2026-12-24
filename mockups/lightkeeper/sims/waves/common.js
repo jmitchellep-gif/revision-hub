@@ -28,11 +28,11 @@ function wvDuck(x, y, k, above){ ctx.save(); ctx.translate(x, y); ctx.scale(k, k
   ctx.restore(); }
 
 /* the three waves. o: a wave, with lab: show names; mark: false for no marked particle; rule: false for no rule. Returns a function from metres to the stage */
-function wvScene(r, o){ const L = r.x + 46, w = r.w - 62, X = x => L + w*x/WV.wide, ruled = o.rule !== false, hh = r.h - (ruled ? 38 : 0), T = r.y, xs = Array.from({length:121}, (_, i) => WV.wide*i/120), end = r.x + r.w - 2, xe = WV.wide*(end - L)/w, z = {size:15, w:750};
+function wvScene(r, o){ const L = r.x + 46, w = r.w - 62, X = x => L + w*x/WV.wide, ruled = o.rule !== false, hh = r.h - (ruled ? 38 : 0), T = r.y, end = r.x + r.w - 2, xe = WV.wide*(end - L)/w, xs = Array.from({length:161}, (_, i) => xe*i/160), z = {size:15, w:750};
   ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
   if(ruled) wvRule(L, r.y + r.h - 32, w, [[0, '0'], [1/3, '1'], [2/3, '2'], [1, '3']], 30, 'm');
   const motor = (y0, y1) => { rr(r.x + 4, y0, 32, y1 - y0, 6); stShape(LT.metal); rr(r.x + 11, y0 + 9, 18, Math.max(10, (y1 - y0)*.35), 4); stShape(LT.amber, 1.5); };
-  if(o.k === 'rope'){ const m = T + hh*.54, s = hh*.34/40, y = x => m - wvY(o, x)*s, p = xs.concat(xe).map(x => [X(x), y(x)]); wvLine([[L, m], [end, m]], 'rgba(207,224,230,.4)', 1.5, [6, 6]); motor(m + 22, T + hh - 2); wvLine([[r.x + 20, m + 24], [r.x + 20, y(0)], [L, y(0)]], LT.metal, 5);
+  if(o.k === 'rope'){ const m = T + hh*.54, s = hh*.34/40, y = x => m - wvY(o, x)*s, p = xs.map(x => [X(x), y(x)]); wvLine([[L, m], [end, m]], 'rgba(207,224,230,.4)', 1.5, [6, 6]); motor(m + 22, T + hh - 2); wvLine([[r.x + 20, m + 24], [r.x + 20, y(0)], [L, y(0)]], LT.metal, 5);
     wvLine(p, LT.ink, 9); wvLine(p, LT.cream, 5); if(o.lab){ const c = wvAt(o, .25, .02, WV.wide - .02); if(c.length > 1){ const i = Math.max(0, c.length - 2 - (c.length > 2 ? 1 : 0)); wvSpan(X(c[i]), X(c[i + 1]), T + 26, 'Wavelength', WC.len, {to:m - o.A*s, lo:r.x, hi:end, dy:0}); } }
     if(o.mark !== false){ const px = X(WV.xm); wvArrow2(px, m - o.A*s - 12, px, m + o.A*s + 12, WC.amp); dot(px, y(WV.xm), 9, LT.amber, LT.ink, 2.2); if(o.lab) txt('Rope moves', px - 14, m + o.A*s + 8, Object.assign({color:WC.amp, align:'right'}, z)); } }
   if(o.k === 'spring'){ const m = T + hh*.54, q = Math.min(38, hh*.17), n = Math.max(36, Math.min(66, Math.round(w/8))), D = x => X(x + wvY(o, x)/100); motor(m - 22, m + 22);
@@ -40,11 +40,11 @@ function wvScene(r, o){ const L = r.x + 46, w = r.w - 62, X = x => L + w*x/WV.wi
     if(o.lab){ const c = wvAt(o, 0, .12, WV.wide - .12), g = wvAt(o, .5, .12, WV.wide - .12); if(c.length > 1) wvSpan(X(c[0]), X(c[1]), T + 26, 'Wavelength', WC.len, {to:m - q - 5, lo:r.x, hi:end, dy:0}); const yb = m + q + 40, a = c.find(x => X(x) > r.x + 60 && X(x) < end - 60), b = a == null ? g[0] : g.find(x => X(x) - X(a) > 118 || X(a) - X(x) > 118);
       if(a != null) txt('Compression', X(a), yb, Object.assign({align:'center'}, z)); if(b != null && X(b) > r.x + 50 && X(b) < end - 50) txt('Rarefaction', X(b), yb, Object.assign({align:'center'}, z)); }
     if(o.mark !== false){ const px = X(WV.xm), d = X(o.A/100) - X(0); wvArrow2(px - d - 12, m + q + 14, px + d + 12, m + q + 14, WC.amp); } }
-  if(o.k === 'pond'){ const h1 = hh*.46, y1 = T + h1 + 12, m = y1 + (hh - h1 - 12)*.52, s = Math.min(5, hh*.02)*1.15, y = x => m - wvY(o, x)*s; rr(L - 6, T + 1, end - L + 6, h1, 6); ctx.fillStyle = WC.water; ctx.fill(); ctx.save(); ctx.clip();
-    for(const x of wvAt(o, .25, 0, xe)) wvLine([[X(x), T], [X(x), T + h1]], WC.crest, 5); ctx.restore(); rr(r.x + 28, T + 4, 12, h1 - 6, 4); stShape(LT.metal);
-    ctx.beginPath(); ctx.moveTo(L - 6, T + hh - 3); ctx.lineTo(L - 6, y(-.05)); xs.concat(xe).forEach(x => ctx.lineTo(X(x), y(x))); ctx.lineTo(end, T + hh - 3); ctx.closePath(); ctx.fillStyle = WC.deep; ctx.fill(); wvLine(xs.concat(xe).map(x => [X(x), y(x)]), WC.crest, 3); rr(r.x + 28, y(0) - 12, 12, 26, 4); stShape(LT.metal);
-    if(o.lab){ const c = wvAt(o, .25, .02, WV.wide - .02); if(c.length > 1){ const i = c.length - 2; wvSpan(X(c[i]), X(c[i + 1]), T + 22, 'Wavelength', WC.len, {lo:r.x, hi:end, dy:26}); } if(c.length) pill('Wavefront', clamp(X(c[0]), L + 46, end - 50), T + h1 - 18, {size:15, w:800, align:'center', bar:WC.crest}); }
-    if(o.mark !== false){ const k = clamp(hh/230, .7, 1.25); wvDuck(X(WV.xm), T + h1*.55, k*.9, true); wvDuck(X(WV.xm), y(WV.xm), k); } }
+  if(o.k === 'pond'){ const T0 = T + (o.lab ? 34 : 0), h1 = hh*.46 - (T0 - T), y1 = T0 + h1 + 12, m = y1 + (hh - h1 - 12 - (T0 - T))*.52, s = Math.min(5, hh*.02)*1.15, y = x => m - wvY(o, x)*s; rr(L - 6, T0 + 1, end - L + 6, h1, 6); ctx.fillStyle = WC.water; ctx.fill(); ctx.save(); ctx.clip();
+    for(const x of wvAt(o, .25, 0, xe)) wvLine([[X(x), T0], [X(x), T0 + h1]], WC.crest, 5); ctx.restore(); rr(r.x + 28, T0 + 4, 12, h1 - 6, 4); stShape(LT.metal);
+    ctx.beginPath(); ctx.moveTo(L - 6, T + hh - 3); ctx.lineTo(L - 6, y(-.05)); xs.forEach(x => ctx.lineTo(X(x), y(x))); ctx.lineTo(end, T + hh - 3); ctx.closePath(); ctx.fillStyle = WC.deep; ctx.fill(); wvLine(xs.map(x => [X(x), y(x)]), WC.crest, 3); rr(r.x + 28, y(0) - 12, 12, 26, 4); stShape(LT.metal);
+    if(o.lab){ const c = wvAt(o, .25, .02, WV.wide - .02); if(c.length > 1){ const i = c.length - 2; wvSpan(X(c[i]), X(c[i + 1]), T + 24, 'Wavelength', WC.len, {to:T0, lo:r.x, hi:end, dy:0}); } if(c.length) pill('Wavefront', clamp(X(c[0]), L + 46, end - 50), T0 + h1 - 18, {size:15, w:800, align:'center', bar:WC.crest}); }
+    if(o.mark !== false){ const k = clamp(hh/230, .7, 1.25); wvDuck(X(WV.xm), T0 + h1*(o.lab ? .42 : .55), k*.9, true); wvDuck(X(WV.xm), y(WV.xm), k); } }
   if(o.lab || o.way){ const yy = o.k === 'pond' ? T + hh - 18 : T + hh - 16, xr = end - 10, t = 'Wave travels'; const w0 = tw(t, 15, 750); txt(t, xr - 46 - w0, yy, Object.assign({color:'#fff'}, z)); fArrow(xr - 38, yy, xr, yy, '#fff', {lw:3, h:10}); }
   ctx.restore(); return X; }
 
@@ -59,7 +59,7 @@ const wvCurve = (g, f, xmax, c) => wvLine(Array.from({length:201}, (_, i) => [g.
 /* the amplitude and the wavelength or time period, drawn on a graph. q: the first place the curve is at its highest */
 function wvNames(g, A, first, len, xmax, names, c){ if(names[0]){ const x = first + len*Math.max(0, Math.floor((xmax - first)/len)), left = g.X(x) > g.L + g.Wd - 92; wvArrow2(g.X(x), g.Y(0), g.X(x), g.Y(A), WC.amp); pill(names[0], g.X(x) + (left ? -9 : 9), g.Y(A*.45), {size:15, w:800, align:left ? 'right' : 'left', bar:WC.amp}); }
   if(names[1]){ let a = first, up = true; if(a + len > xmax + 1e-6){ a = first + len/2 > xmax ? first - len/2 : first + len/2; up = false; if(a + len > xmax + 1e-6) a = first - len/2; if(a < 0) a = null; } if(a == null){ a = first - len/4; if(a < -1e-6 || a + len > xmax + 1e-6) return; wvSpan(g.X(a), g.X(a + len), g.Y(0), names[1], c, {lo:g.L, hi:g.L + g.Wd, dy:g.Ht*.3}); return; }
-    wvSpan(g.X(a), g.X(a + len), g.Y(up ? A : -A), names[1], c, {lo:g.L, hi:g.L + g.Wd, dy:up ? (g.Y(A) - 30 < g.T ? 19 : -16) : g.Y(-A) + 32 > g.T + g.Ht ? -18 : 18}); } }
+    wvSpan(g.X(a), g.X(a + len), g.Y(up ? A : -A), names[1], c, {lo:g.L, hi:g.L + g.Wd, dy:up ? -16 : g.Y(-A) + 32 > g.T + g.Ht ? -18 : 18}); } }
 /* a graph for a question: a sine curve. o: axes, A, len (wavelength or period), at: where in the cycle it starts */
 const wvGraphFig = (title, o) => () => { const r = boardBg(title), g = wvAxes({x:r.x + 4, y:r.y, w:r.w - 8, h:r.h - 4}, o); wvCurve(g, x => o.A*Math.sin(2*Math.PI*(x/o.len + (o.at || 0))), o.xmax); if(o.extra) o.extra(g); };
 /* a rope, spring or pond for a question */
