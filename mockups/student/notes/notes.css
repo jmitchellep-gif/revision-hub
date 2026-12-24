@@ -1,0 +1,42 @@
+/* A topic's notes on one page: definitions and formulae first, then a section per star. Prints on A4. */
+@page{size:A4;margin:9mm 11mm}
+*{box-sizing:border-box}
+:root{background:var(--lt-page);color-scheme:light}.tn-eq1,.work span{white-space:nowrap}body{margin:0;background:var(--lt-page);color:var(--lt-ink);font:17px/1.5 var(--font-body)}
+main{max-width:1080px;margin:0 auto;padding:28px 24px 56px}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:38px;font-weight:700;margin-bottom:18px}
+h2{font-size:25px;font-weight:700}
+h3{font-size:18px;font-weight:700;color:var(--lt-main);margin-bottom:8px}
+p{margin:0 0 10px}
+section{background:var(--lt-card);border:1px solid var(--lt-line);border-radius:12px;padding:22px 26px;margin-bottom:18px}
+section>h2{margin-bottom:14px}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin:0}
+.defs div{break-inside:avoid}.defs dt{font-weight:800}.defs dd{margin:0}
+.fx{margin:0 0 16px;display:grid;gap:6px}.fx b{white-space:nowrap}
+.fx span{font-size:19px;font-weight:700;white-space:nowrap}.fx i{font-style:normal;color:var(--lt-soft);margin-left:14px}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:8px 34px;align-items:start}
+figure{margin:0 0 14px}figure svg{display:block;width:100%;height:auto}figcaption{color:var(--lt-soft);font-size:16px;text-align:center;margin-top:4px}
+.tn-t{border-collapse:collapse;width:100%;margin:2px 0 12px;font-size:16px;line-height:1.4}
+.tn-t th,.tn-t td{border-bottom:1px solid var(--lt-line);padding:7px 14px 7px 0;text-align:left;vertical-align:top}
+.tn-t tr:first-child th{color:var(--lt-soft);font-weight:700}
+.tn-dec td,.tn-dec th{vertical-align:middle}.tn-dec td:nth-child(n+4),.tn-dec tr:first-child th{white-space:nowrap}
+.tn-eq{white-space:nowrap;font-size:20px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.tn-nu{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}.tn-nu>span{display:grid;font-size:.78em;line-height:1.08;text-align:right}.tn-nu i{font-style:normal}
+.wide{grid-column:1/-1}
+.panel{background:var(--lt-mist);border-radius:10px;padding:16px 20px;margin:4px 0 12px;break-inside:avoid}
+.work{display:grid;grid-template-columns:max-content max-content 1fr;gap:2px 9px;margin:6px 0}
+.prac{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:6px 30px}.prac h3{grid-column:1/-1}.prac ol{margin:0;padding-left:22px}.prac li{margin-bottom:5px}
+.vars{display:flex;flex-wrap:wrap;gap:2px 22px;margin:8px 0 0}.prac .tn-t{margin:12px 0 0;width:auto}.prac .tn-t td:first-child{padding-right:28px}
+.mis{margin-top:6px;break-inside:avoid}.mis ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
+.mis p{margin:0;padding-left:26px;position:relative}.mis svg{position:absolute;left:0;top:.28em;width:17px;height:17px}
+.body .mis{margin-top:14px}.body .mis ul{grid-template-columns:minmax(0,1fr)}
+.mis .no{color:var(--lt-soft)}
+@media screen and (max-width:860px){#main .panel{padding:16px 10px}.tn-dec .tn-eq,.panel .tn-eq{font-size:18px;gap:5px}.tn-t:not(.tn-dec){font-size:16px}.tn-t th,.tn-t td{padding-right:9px}.body>*,.prac>*{min-width:0}main{padding:18px 12px 40px}section{padding:18px 16px}.body,.prac,.defs,.mis ul{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}.body figure,.prac figure{max-width:420px;margin-inline:auto}
+ .fx span{font-size:16px}.fx i{display:block;margin:0}.tn-dec,.tn-dec tbody{display:block}.tn-dec tr:first-child{display:none}.tn-dec tr{display:grid;grid-template-columns:74px minmax(0,1fr);border-bottom:1px solid var(--lt-line);padding:8px 0}.tn-dec td,.tn-dec th{border:0;padding:3px 0}.tn-dec td:nth-child(n+3){grid-column:1/-1}.tn-dec td:nth-child(4)::before{content:"Mass number "}.tn-dec td:nth-child(5)::before{content:"Atomic number "}}
+@media print{:root{background:#fff;background:var(--lt-white)}body{background:none;font-size:8.8pt;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:0}h1{font-size:19pt;margin-bottom:2mm}h2{font-size:13.5pt}h3{font-size:10.5pt;margin-bottom:1.2mm}p{margin-bottom:1.2mm}
+ section{border:0;border-top:1.2pt solid var(--lt-main);border-radius:0;padding:2mm 0 0;margin-bottom:1.8mm}section>h2{margin-bottom:1.5mm;break-after:avoid}.fx{break-inside:avoid}.fx{break-after:avoid}
+ .defs{gap:1mm 7mm}.defs dt,.defs dd{display:inline}.defs dt::after{content:": "}.duo>div:first-child{columns:2;column-gap:7mm}.duo p{break-inside:avoid}.duo .mis{margin-top:0!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}.body.duo{grid-template-columns:minmax(0,1fr)}.two figure{width:62mm;margin-inline:auto}.body{grid-template-columns:minmax(0,1fr) 60mm;gap:1mm 6mm}figure{margin-bottom:1mm;break-inside:avoid}figcaption,.tn-t{font-size:9.6pt}.tn-t{margin-bottom:1.5mm}.tn-t th,.tn-t td{padding:.4mm 3mm .4mm 0}.tn-t{break-inside:avoid}p{orphans:3;widows:3}
+ .tn-eq{font-size:11pt;gap:4px}.fx{margin-bottom:2mm;gap:1mm}.fx span{font-size:11pt}.panel{padding:2.5mm 3.5mm;border-radius:2mm;margin:.5mm 0 1.5mm}.prac{grid-template-columns:minmax(0,1fr) 62mm;gap:1mm 6mm}.prac li{margin-bottom:.6mm}
+ .mis ul{gap:1mm 6mm;grid-template-columns:1fr 1fr 1fr}.body .mis{margin-top:2mm}.body .mis ul{grid-template-columns:minmax(0,1fr)}.tn-dec td:nth-child(n+4){white-space:nowrap}.body>div:only-child{grid-column:1/-1}.mis p{padding-left:5mm}.mis svg{width:3.4mm;height:3.4mm}}
+
+#S58 .two figure:last-child figcaption{padding-left:28%}
