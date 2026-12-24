@@ -159,9 +159,9 @@ window.GalaxyMap = (function () {
       ctx.fillStyle = '#03050d'; ctx.fillRect(0, 0, W, H);
       if (ready) {
         ctx.save(); if (!view.story) { try { ctx.filter = 'saturate(.3) brightness(.62)'; } catch (e) {} }
-        if (TF) { ctx.translate(TF.wc, TF.hc); ctx.scale(TF.k, TF.k); ctx.rotate(TF.th); ctx.translate(-TF.cx, -TF.cy); ctx.drawImage(PLATE, 0, 0, IW, IH);
-          /* the turned picture's edges fade into dark space, never a hard line */
-          var F = 90; [[0, 0, F, 0, 0, 0, F, IH], [IW, 0, IW - F, 0, IW - F, 0, F, IH], [0, 0, 0, F, 0, 0, IW, F], [0, IH, 0, IH - F, 0, IH - F, IW, F]].forEach(function (e) { var g = ctx.createLinearGradient(e[0], e[1], e[2], e[3]); g.addColorStop(0, hexA(dim, 1)); g.addColorStop(1, hexA(dim, 0)); ctx.fillStyle = g; ctx.fillRect(e[4], e[5], e[6], e[7]); }); } else ctx.drawImage(PLATE, ox, oy, IW * s, IH * s); ctx.restore();
+        /* behind a turned picture: the same picture, blurred and darker, filling the whole box, so no straight edge or black corner shows */
+        if (TF) { ctx.save(); try { ctx.filter = 'blur(14px) brightness(.5) saturate(.7)'; } catch (e) {} var bk = TF.k * 3; ctx.translate(TF.wc, TF.hc); ctx.scale(bk, bk); ctx.rotate(TF.th); ctx.translate(-TF.cx, -TF.cy); ctx.drawImage(PLATE, 0, 0, IW, IH); ctx.restore(); }
+        if (TF) { ctx.translate(TF.wc, TF.hc); ctx.scale(TF.k, TF.k); ctx.rotate(TF.th); ctx.translate(-TF.cx, -TF.cy); ctx.drawImage(soft(), 0, 0, IW, IH); } else ctx.drawImage(PLATE, ox, oy, IW * s, IH * s); ctx.restore();
         if (!view.story) { ctx.globalAlpha = .22; ctx.fillStyle = dim; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
       }
       /* story on: the painting's white centre would swallow the core's pale stars, so it is softened a little there, fading out
@@ -178,6 +178,11 @@ window.GalaxyMap = (function () {
     root._paint = function (f) { f = f || chosen; if (f !== root._f) { root._f = f; paint(f); } }; root._f = null; root._paint('');
     say();
   }
+  /* the picture with its edges fading to clear, for turned views: its straight edges never show over the blurred copy behind it */
+  var SOFT = null;
+  function soft() { if (SOFT) return SOFT; var c = document.createElement('canvas'); c.width = IW; c.height = IH; var g = c.getContext('2d'); g.drawImage(PLATE, 0, 0, IW, IH); g.globalCompositeOperation = 'destination-out'; var F = 240;
+    [[0, 0, F, 0, 0, 0, F, IH], [IW, 0, IW - F, 0, IW - F, 0, F, IH], [0, 0, 0, F, 0, 0, IW, F], [0, IH, 0, IH - F, 0, IH - F, IW, F]].forEach(function (e) { var l = g.createLinearGradient(e[0], e[1], e[2], e[3]); l.addColorStop(0, '#000'); l.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = l; g.fillRect(e[4], e[5], e[6], e[7]); });
+    return (SOFT = c); }
   function hexA(h, a) { return h.slice(0, 7) + ('0' + Math.round(a * 255).toString(16)).slice(-2); }
   /* which part of the Map the pointer is on: a topic's number, 's' for the core, '' for none */
   function partOf(el) { var a = el && el.closest && el.closest('.gm-p,.gm-n,.gm-g,.gm-l'); if (!a) return ''; var m = (a.getAttribute('href') || '').match(/#map\/(\w+)/); return m ? (/^s/.test(m[1]) ? 's' : m[1]) : ''; }
