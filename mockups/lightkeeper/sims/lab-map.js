@@ -4,7 +4,7 @@
    topic/radioactivity-stars.js; here it has only what the student website needs. */
 /* Stars whose section's Check asks all ten of its questions about that one star (John, 24 Dec: each simulation test covers one star). The student website sends
    students to the simulation for these stars' checks; the others have a check of their own until their test is split. Add a star here when its test is ready. */
-window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32", "S33", "S34", "S35", "S36", "S37", "S38", "S39", "S40", "S76", "S77", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S62", "S63", "S66", "S67", "S68", "S69", "S70", "S71", "S72", "S73", "S74", "S75"];
+window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32", "S33", "S34", "S35", "S36", "S37", "S38", "S39", "S40", "S41", "S42", "S43", "S44", "S76", "S77", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S62", "S63", "S66", "S67", "S68", "S69", "S70", "S71", "S72", "S73", "S74", "S75"];
 window.COSMOS_LAB_MAP = (function(){
   var L = {
     motion: "Motion graphs", push: "Resultant force", lift: "Lift-off", air: "Air resistance", fma: "F = ma", fall: "Coming home",
@@ -16,7 +16,7 @@ window.COSMOS_LAB_MAP = (function(){
     rix: "Refraction and refractive index", tir: "Total internal reflection", ems: "The EM spectrum",
     emu: "Uses and dangers of EM waves", hea: "Sound and hearing", osc: "Oscilloscope traces",
     sto: "Energy stores and conservation", eff: "Efficiency and Sankey diagrams", con: "Conduction, convection and radiation", ins: "Radiation and insulation", wrk: "Work done", gpe: "GPE and KE", pow: "Power", gen: "Power stations",
-    den: "Density", mea: "Measuring density", prs: "Pressure", flu: "Pressure in liquids and gases", chs: "Changes of state", shc: "Specific heat capacity"};
+    den: "Density", mea: "Measuring density", prs: "Pressure", flu: "Pressure in liquids and gases", chs: "Changes of state", shc: "Specific heat capacity", gmp: "Gas molecules and pressure", abz: "Absolute zero and the Kelvin scale", tms: "Temperature and molecular speed", gsl: "Gas laws"};
   function s(sim, does, also){ return {sim: sim, name: L[sim], does: does, also: also || ""}; }
   return {
     forces: {file: "forces-lab.html", name: "Forces Lab", stars: {
@@ -78,6 +78,10 @@ window.COSMOS_LAB_MAP = (function(){
       S38: [s("mea", "Measure a block with a ruler, lower a stone into water and weigh a liquid.")],
       S39: [s("prs", "Stand a box on foam, push in a drawing pin and walk on snow.")],
       S40: [s("flu", "Turn and lower a sensor in a tank, plot pressure against depth and watch water leave a bottle.")],
+      S41: [s("gmp", "Watch gas molecules push on the walls of a box, and balance the pressure on both sides of a lid.")],
+      S42: [s("abz", "Cool a flask of gas, extend its graph to find absolute zero and read the Kelvin scale.")],
+      S43: [s("tms", "Heat a gas, see the spread of molecular speeds and plot their kinetic energy.")],
+      S44: [s("gsl", "Squash a gas in a syringe, heat a sealed can and calculate the new pressure.")],
       S76: [s("chs", "Melt ice, plot its temperature and watch the particles as liquids freeze and evaporate.")],
       S77: [s("shc", "Heat blocks of metal and water, and find how much energy each kilogram needs.")]
     }},
