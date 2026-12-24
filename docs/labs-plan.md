@@ -169,7 +169,7 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 
 - `electricity/mains-safety.js`, section `safe`, question codes NS. For both courses.
 - Explore: three appliances (toaster and lamp with metal cases, hair dryer with a plastic one), two faults (live touches case, too much current), earth wire connected or broken, 5 A fuse, 13 A fuse or 6 A breaker, and a person who can touch the case. After a cut-off the fuse has to be replaced or the breaker reset, and it cuts off again if the fault is still there.
-- The numbers are ours and are listed at the top of the file: 200 A to earth, 12 A for the other fault, 0.10 A through a person, 0.10 s for a fuse, 0.01 s for a breaker. On screen the cut-off is slowed down.
+- The numbers are ours and are listed at the top of the file: 200 A to earth, 12 A for the other fault, 0.10 A through a person. On screen the cut-off is slowed down. Checked against sources on 24 Dec 2026 (listed at the top of the file): the old cut-off times, 0.10 s for a fuse and 0.01 s for a breaker at 200 A, had no source and a real plug fuse is faster than that, so they were taken out. One question compares a 13 A fuse (0.15 s) with a breaker (0.01 s) at 100 A.
 - Choosing a fuse with P = I × V stays in Charge and energy (S20).
 - Changed for the Forces and Electricity labs: a star test now starts from a question that uses the simulation, wherever the simulation has one for that star (`poolFor` in `core/star-tests.js`).
 - Two fresh reviews; nothing serious left. Known: on a phone the picture can be off screen while you tap the buttons, as in the other simulations.
