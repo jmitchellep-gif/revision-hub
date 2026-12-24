@@ -205,7 +205,7 @@ details.ritem summary .no,.hist .h .no,.result.no h2 svg{color:var(--ans-wrong)}
 .step[disabled] .sn{border-color:var(--dash-bar-line)}
 .modal{background:var(--stu-veil)}
 nav a.item.on .pz svg{color:var(--dash-now-ink)}
-input.tx.num.right{border:2px solid var(--ans-right)} input.tx.num.wrong{border:2px solid var(--ans-wrong)}
+input.tx.num.right{border-color:var(--ans-right);box-shadow:inset 0 0 0 1px var(--ans-right)} input.tx.num.wrong{border-color:var(--ans-wrong);box-shadow:inset 0 0 0 1px var(--ans-wrong)}   /* same border width as before marking, so nothing moves */
 @media (min-width:761px){.wrap{padding-right:56px}}   /* room for the demo-student tab at the right edge */
 /* review round 2 */
 .btn[disabled]:hover,.btn.main[disabled]:hover{background:var(--stu-off);border-color:var(--stu-off);color:var(--lt-soft)}
@@ -245,3 +245,7 @@ details.ritem summary .more{grid-column:4;grid-row:1}
   .lbox .qitem.nofig:not(.stack) .copts{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){.tbox .qitem .count{min-height:40px;display:flex;align-items:center;padding-right:96px}}
+/* the button row keeps its height before a choice is made, so Next appears without moving anything (P16) */
+.lbox .qitem .after{min-height:48px}
+@media (max-width:760px){.lbox .qitem .fbw:not(:empty),.tbox .qitem .fbw:not(:empty){margin-top:10px}}
+@media (max-width:760px){.headrow{justify-content:flex-start}.headrow .title{flex:1 1 100%;text-align:left;margin-left:0}}

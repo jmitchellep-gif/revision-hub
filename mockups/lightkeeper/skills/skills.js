@@ -106,7 +106,7 @@
     return String(a) === String(it.answer);
   }
   /** the student's answer as shown back to them, with the unit once */
-  const withUnit = (v, u) => v + (/^[%°]$/.test(u) ? '' : u ? ' ' + u : '');   // 80%, 48.8°, 12 V
+  const withUnit = (v, u) => v + (/^[%°]$/.test(u) ? u : u ? ' ' + u : '');   // 80%, 48.8°, 12 V
   function shown(it, a) { if (it.type === 'place') return it.shown(a); const r = readAns(a, it.unit); return !r ? String(a) : withUnit(it.exact ? r.n : it.id && CHECKS.fmt ? CHECKS.fmt(r.v) : num(r.v), r.typed || it.unit); }
   /** the right answer with its unit; a Skill check writes big numbers in groups of three */
   function ans(it) { return withUnit(it.exact || (it.id && CHECKS.fmt ? CHECKS.fmt(it.answer) : num(it.answer)), it.unit); }
@@ -305,7 +305,7 @@
   function ready(it, a) { return it.type === 'num' ? !!readAns(a, it.unit) : !!a; }
 
   const eqs = h => h.replace(/⟦(.*?)⟧/g, '<span class="eqn">$1</span>');
-  const keepUnit = h => h.replace(/(, |: )([^,:]*\d[^,:]*)$/, '$1<span class="eqn">$2</span>');   // a value with its unit never breaks
+  const keepUnit = h => h.replace(/(, |: )([^,:]*\d[^,:]*)$/, (m, a, b) => b.replace(/<[^>]+>/g, '').length > 18 ? m : a + '<span class="eqn">' + b + '</span>');   // a short value with its unit never breaks; a sentence may   // a value with its unit never breaks
   const sup = h => (CHECKS.supHTML ? CHECKS.supHTML(h) : h);
   /** a question's words: a part marked ⟦ ⟧ (an equation, or a symbol with its value) never breaks across lines */
   function stemHTML(t) { return sup(esc(t)).replace(/⟦(.*?)⟧/g, '<span class="eqn">$1</span>').replace(/(\d) (?=[A-Za-zΩ°µ])/g, '$1\u00a0'); }
@@ -428,6 +428,7 @@
   function startStar(open) {
     const k = S.star, seed = open ? open.seed : newSeed(), c = open ? open.counts : counts(k, starKind(k).n);
     S.seed = seed; S.counts = c; S.items = k.items(rng(seed), c); S.ans = open ? open.ans || {} : {}; S.done = {}; S.i = open ? open.i || 0 : 0; S.of = 0;
+    if (!open) setProg(k.id, p => { p.open = { seed, counts: c, ans: {}, i: 0, d: Date.now() }; return p; });   // kept from the first question, so leaving without Pause loses nothing
     for (let j = 0; j < S.i; j++) S.done[j] = true;
     render(); window.scrollTo(0, 0);
   }

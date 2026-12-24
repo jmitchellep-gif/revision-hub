@@ -39,7 +39,7 @@
   const NEAR = [['t', 'T'], ['d', 'h'], ['d', 'λ'], ['h', 'λ'], ['v', 'a'], ['W', 'E'], ['a', 'g']];
   const near = (a, b) => NEAR.some(n => n.indexOf(a) >= 0 && n.indexOf(b) >= 0);
   const SYM = [
-    ['I', 'current', 'A', 'amp'], ['V', 'voltage', 'V', 'volt'], ['R', 'resistance', 'Ω', 'ohm'], ['P', 'power', 'W', 'watt'],
+    ['I', 'current', 'A', 'ampere'], ['V', 'voltage', 'V', 'volt'], ['R', 'resistance', 'Ω', 'ohm'], ['P', 'power', 'W', 'watt'],
     ['Q', 'charge', 'C', 'coulomb'], ['E', 'energy transferred', 'J', 'joule'], ['t', 'time', 's', 'second'],
     ['F', 'force', 'N', 'newton'], ['m', 'mass', 'kg', 'kilogram'], ['a', 'acceleration', 'm/s²', ''], ['g', 'gravitational field strength', 'N/kg', ''],
     ['f', 'frequency', 'Hz', 'hertz'], ['λ', 'wavelength', 'm', 'metre'], ['T', 'time period', 's', 'second'], ['v', 'wave speed', 'm/s', ''],
@@ -327,7 +327,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
           [[num(min) + ' min', num(min * 60) + ' s'], ['Q', 'I × t'], ['Q', num(I) + ' × ' + num(min * 60)], ['Q', num(Q) + ' C']], { key: 'mq' + I + min, group: 'QIt' });
       },
       kHz(r) {
-        const [f, lam] = pick(r, [[2, 0.17], [4, 0.085], [5, 0.068], [10, 0.034], [20, 0.017], [1, 0.34], [2.5, 0.136]]), v = sf(f * 1000 * lam, 6);
+        const [f, lam] = pick(r, [[2, 0.17], [5, 0.068], [20, 0.017], [5, 0.3], [2, 0.75], [10, 0.15], [10, 0.5], [4, 1.25], [20, 0.25]]), v = sf(f * 1000 * lam, 6);   // sound in air, water and steel
         return typed('S1.14-khz', '⟦v = f × λ⟧. Find v when ⟦f = ' + num(f) + ' kHz⟧ and ⟦λ = ' + num(lam) + ' m⟧.', 'm/s', v,
           [[num(f) + ' kHz', num(f * 1000) + ' Hz'], ['v', 'f × λ'], ['v', num(f * 1000) + ' × ' + num(lam)], ['v', num(v) + ' m/s']], { key: 'khz' + f + lam, group: 'vfl' });
       },
@@ -444,17 +444,17 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
       findN(r) {
         const [i, rr] = pick(r, [[40, 25], [45, 28], [50, 30], [60, 35], [35, 22]]), n = T3(Math.sin(deg(i)) / Math.sin(deg(rr)));
         return typed('S1.7-n', '⟦n = sin i ÷ sin r⟧. Find n when ⟦i = ' + i + '°⟧ and ⟦r = ' + rr + '°⟧. Give it to 3 significant figures.', '', n,
-          [['n', 'sin ' + i + '° ÷ sin ' + rr + '°'], ['n', num(T3(Math.sin(deg(i)))) + ' ÷ ' + num(T3(Math.sin(deg(rr))))], ['n', num(n)]], { key: 'n' + i + rr, group: 'snell' });
+          [['n', 'sin i ÷ sin r'], ['n', 'sin ' + i + '° ÷ sin ' + rr + '°'], ['n', num(sf(Math.sin(deg(i)), 4)) + ' ÷ ' + num(sf(Math.sin(deg(rr)), 4))], ['n', sfText(n, 3)]], { key: 'n' + i + rr, group: 'snell', exact: sfText(n, 3) });
       },
       findR(r) {
         const n = pick(r, [1.33, 1.5, 1.6, 2.4]), i = pick(r, [30, 40, 50, 60]), rr = T3(ndeg(Math.asin(Math.sin(deg(i)) / n)));
         return typed('S1.7-r', '⟦n = sin i ÷ sin r⟧. Find r when ⟦n = ' + num(n) + '⟧ and ⟦i = ' + i + '°⟧. Give it to 3 significant figures.', '°', rr,
-          [['n', 'sin i ÷ sin r'], [num(n), 'sin ' + i + '° ÷ sin r'], ['sin r', 'sin ' + i + '° ÷ ' + num(n)], ['r', 'sin⁻¹(sin ' + i + '° ÷ ' + num(n) + ')'], ['r', num(rr) + '°']], { key: 'r' + n + i, group: 'snell' });
+          [['n', 'sin i ÷ sin r'], [num(n), 'sin ' + i + '° ÷ sin r'], ['sin r', 'sin ' + i + '° ÷ ' + num(n)], ['r', 'sin⁻¹(sin ' + i + '° ÷ ' + num(n) + ')'], ['r', sfText(rr, 3) + '°']], { key: 'r' + n + i, group: 'snell', exact: sfText(rr, 3) });
       },
       crit(r) {
         const n = pick(r, [1.33, 1.5, 1.6, 2.4]), c = T3(ndeg(Math.asin(1 / n)));
         return typed('S1.7-c', '⟦sin c = 1 ÷ n⟧. Find the critical angle c when ⟦n = ' + num(n) + '⟧. Give it to 3 significant figures.', '°', c,
-          [['sin c', '1 ÷ ' + num(n)], ['c', 'sin⁻¹(1 ÷ ' + num(n) + ')'], ['c', num(c) + '°']], { key: 'c' + n });
+          [['sin c', '1 ÷ n'], ['sin c', '1 ÷ ' + num(n)], ['c', 'sin⁻¹(1 ÷ ' + num(n) + ')'], ['c', sfText(c, 3) + '°']], { key: 'c' + n, exact: sfText(c, 3) });
       }
     }
   };
@@ -464,19 +464,19 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     id: 'S1.8', name: 'Several steps and changes', point: 'S1.8',
     T: {
       dKE(r) {
-        const [m, what] = pick(r, [[2, 'trolley'], [4, 'trolley'], [60, 'cyclist'], [800, 'car'], [1000, 'car']]), [u, v] = pick(r, [[2, 4], [4, 10], [5, 15], [10, 20], [6, 8]]), k1 = sf(0.5 * m * u * u, 6), k2 = sf(0.5 * m * v * v, 6), d = sf(k2 - k1, 6);
+        const [m, what] = pick(r, [[2, 'trolley'], [4, 'trolley'], [60, 'cyclist'], [800, 'car'], [1000, 'car']]), [u, v] = pick(r, m < 10 ? [[1, 2], [1, 3], [2, 3], [2, 4]] : [[4, 10], [5, 15], [10, 20], [6, 8]]), k1 = sf(0.5 * m * u * u, 6), k2 = sf(0.5 * m * v * v, 6), d = sf(k2 - k1, 6);
         if (!typable(d)) return this.dKE(r);
-        return typed('S1.8-dke', (m === 800 ? 'An ⟦' : 'A ⟦') + num(m) + ' kg⟧ ' + what + ' goes from ⟦' + u + ' m/s⟧ to ⟦' + v + ' m/s⟧. Find its gain in KE.', 'J', d,
-          [['KE before', '½ × ' + num(m) + ' × ' + u + '²'], ['KE before', num(k1) + ' J'], ['KE after', '½ × ' + num(m) + ' × ' + v + '²'], ['KE after', num(k2) + ' J'], ['increase', num(k2) + ' − ' + num(k1)], ['increase', num(d) + ' J']], { key: 'dk' + m + u + v });
+        return typed('S1.8-dke', (m === 800 ? 'An ⟦' : 'A ⟦') + num(m) + ' kg⟧ ' + what + ' goes from ⟦' + u + ' m/s⟧ to ⟦' + v + ' m/s⟧. Find the ' + what + '\'s gain in KE.', 'J', d,
+          [['KE before', '½ × ' + num(m) + ' × ' + u + '²'], ['KE before', num(k1) + ' J'], ['KE after', '½ × ' + num(m) + ' × ' + v + '²'], ['KE after', num(k2) + ' J'], ['gain', num(k2) + ' − ' + num(k1)], ['gain', num(d) + ' J']], { key: 'dk' + m + u + v });
       },
       dGPE(r) {
         const [m, what] = pick(r, [[0.5, 'ball'], [2, 'ball'], [4, 'rock'], [60, 'diver']]), [h1, h2] = pick(r, [[20, 5], [12, 2], [30, 10], [8, 3]]), d = sf(m * 10 * (h1 - h2), 6);
-        return typed('S1.8-dgpe', 'A ⟦' + num(m) + ' kg⟧ ' + what + ' falls from ⟦' + h1 + ' m⟧ to ⟦' + h2 + ' m⟧. Find its loss of GPE. ⟦g = 10 N/kg⟧', 'J', d,
+        return typed('S1.8-dgpe', 'A ⟦' + num(m) + ' kg⟧ ' + what + ' falls from ⟦' + h1 + ' m⟧ to ⟦' + h2 + ' m⟧. Find the ' + what + '\'s loss of GPE. ⟦g = 10 N/kg⟧', 'J', d,
           [['drop', h1 + ' − ' + h2], ['drop', (h1 - h2) + ' m'], ['GPE lost', 'm × g × h'], ['GPE lost', num(m) + ' × 10 × ' + (h1 - h2)], ['GPE lost', num(d) + ' J']], { key: 'dg' + m + h1 + h2 });
       },
       steps(r) {
-        const m = pick(r, [2, 4, 5]), a = pick(r, [2, 3, 4]), t = pick(r, [2, 3, 4, 5]), v = a * t, KE = sf(0.5 * m * v * v, 6);
-        return typed('S1.8-steps', 'A ⟦' + num(m) + ' kg⟧ trolley accelerates from rest at ⟦' + a + ' m/s²⟧ for ⟦' + t + ' s⟧. Find its KE.', 'J', KE,
+        const m = pick(r, [2, 4, 5]), a = pick(r, [0.5, 1, 1.5]), t = pick(r, [2, 3, 4]), v = a * t, KE = sf(0.5 * m * v * v, 6);
+        return typed('S1.8-steps', 'A ⟦' + num(m) + ' kg⟧ trolley accelerates from rest at ⟦' + a + ' m/s²⟧ for ⟦' + t + ' s⟧. Find the trolley\'s KE.', 'J', KE,
           [['a', '(v − u) ÷ t'], [String(a), '(v − 0) ÷ ' + t], ['v', a + ' × ' + t], ['v', v + ' m/s'], ['KE', '½ × m × v²'], ['KE', '½ × ' + num(m) + ' × ' + v + '²'], ['KE', num(KE) + ' J']], { key: 's' + m + a + t });
       }
     }
@@ -529,11 +529,11 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         ['Which is a sensible wavelength for visible light?', [['5 × 10⁻⁷ m'], ['5 × 10⁻² m', 'That is 5 cm, a microwave'], ['5 × 10⁻¹¹ m', 'That is an X-ray or gamma ray'], ['5 × 10² m', 'That is a radio wave']]],
         ['Which is the speed of light?', [['3 × 10⁸ m/s'], ['3 × 10² m/s', 'That is about the speed of sound'], ['3 × 10⁵ m/s', 'That is 3 × 10⁵ km/s written as m/s by mistake'], ['3 × 10¹² m/s', 'Nothing travels faster than light']]],
         ['Which is a sensible height for a mountain?', [['5 × 10³ m'], ['5 × 10⁵ m', 'That is 500 km, higher than the space station orbits'], ['5 × 10¹ m', 'That is 50 m, a small hill'], ['5 × 10⁻³ m', 'That is 5 mm']]],
-        ['Which is a sensible mass for a person?', [['7 × 10¹ kg'], ['7 × 10³ kg', 'That is 7 tonnes, an elephant'], ['7 × 10⁻¹ kg', 'That is 700 g, a bag of sugar'], ['7 × 10⁵ kg', 'That is a fully loaded jumbo jet']]]]); },
+        ['Which is a sensible mass for a person?', [['7 × 10¹ kg'], ['7 × 10³ kg', 'That is 7 tonnes, an elephant'], ['7 × 10⁻¹ kg', 'That is 700 g, less than a bag of sugar'], ['7 × 10⁵ kg', 'That is 700 tonnes, more than a loaded jumbo jet']]]]); },
       estimate(r) {
         const [a, pa, b, pb, m, w] = pick(r, [[5.8, 6, 2.1, 2, 3, 6], [3.9, 8, 2.1, 3, 2, 4], [8.2, 5, 4.1, 2, 2, 8], [6.1, 7, 2.9, 4, 2, 6], [9.2, 9, 3.1, 6, 3, 9], [7.9, 4, 2.1, 1, 4, 8]]), p = pa - pb;
         return Object.assign(choice(r, 'S1.17-est', 'Without a calculator, which is closest to ⟦(' + num(a) + ' × ' + pow10(pa) + ') ÷ (' + num(b) + ' × ' + pow10(pb) + ')⟧?',
-          [[m + ' × ' + pow10(p), ''], [m + ' × ' + pow10(p + 1), 'Dividing the powers of ten gives ' + pow10(p)], [w + ' × ' + pow10(p), 'Divide the first numbers too: ' + num(a) + ' ÷ ' + num(b) + ' is about ' + m], [m + ' × ' + pow10(pa + pb), 'When you divide, take the powers away, don\'t add them']],
+          [[m + ' × ' + pow10(p), ''], [m + ' × ' + pow10(p + 1), 'Dividing the powers of ten gives ' + pow10(p)], [w + ' × ' + pow10(p), 'Divide the first numbers too: ' + num(a) + ' ÷ ' + num(b) + ' is about ' + m], [w + ' × ' + pow10(p + 1), 'Divide both parts: ' + num(a) + ' ÷ ' + num(b) + ' is about ' + m + ', and the powers give ' + pow10(p)]],
           'Round: ' + num(a) + ' ÷ ' + num(b) + ' is about ' + m + ', and ' + pow10(pa) + ' ÷ ' + pow10(pb) + ' = ' + pow10(p) + '.'), { key: 'est' + a + b });
       }
     }
@@ -575,11 +575,11 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         return Object.assign(choice(r, 'S1.19-show', stem, opts, 'Give one more significant figure than the value you were asked to show.'), { key: 'sh' + shown });
       },
       mean(r) {
-        const set = pick(r, [[2.4, 2.6, 2.6], [1.3, 1.5, 1.5], [3.2, 3.5, 3.4], [12.1, 12.4, 12.3], [0.52, 0.55, 0.57], [4.6, 4.9, 4.8], [2.1, 2.2, 2.6], [8.4, 8.9, 8.8]]), dp = (String(set[0]).split('.')[1] || '').length;
+        const set = pick(r, [[2.4, 2.6, 2.6], [1.3, 1.5, 1.5], [3.2, 3.5, 3.4], [12.1, 12.4, 12.3], [0.52, 0.55, 0.57], [4.6, 4.9, 4.8], [2.1, 2.2, 2.4], [8.4, 8.9, 8.6]]), dp = (String(set[0]).split('.')[1] || '').length;
         const raw = (set[0] + set[1] + set[2]) / 3, m = +raw.toFixed(dp);
         if (Math.abs(raw - m) < 1e-9) return this.mean(r);
         return typed('S1.19-mean', 'Find the mean of ⟦' + set.slice(0, 2).map(v => num(v) + ' s').join(', ') + '⟧ and ⟦' + num(set[2]) + ' s⟧. Give it as precisely as the readings.', 's', m,
-          [['mean', '(' + set.map(num).join(' + ') + ') ÷ 3'], ['mean', num(+raw.toPrecision(5)) + ' s'], ['mean', num(m) + ' s']], { key: 'mn' + set.join() });
+          [['mean', '(' + set.map(num).join(' + ') + ') ÷ 3'], ['mean', num(+raw.toPrecision(5)) + ' s'], ['mean', m.toFixed(dp) + ' s']], { key: 'mn' + set.join(), exact: m.toFixed(dp) });
       }
     }
   };
