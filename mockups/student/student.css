@@ -311,3 +311,4 @@ ul.big .d2{display:block}
 .stw{display:block;width:100%;text-align:left;padding:12px 18px;border-radius:12px;background:var(--lt-mist);margin-bottom:10px;font-size:17px;line-height:24px}.stw b{display:block;font-weight:800;font-size:19px;line-height:26px;color:var(--lt-link)}.stw:hover{background:var(--lt-select)}.card [tabindex="-1"]:focus{outline:none}.stw.red,.stw.red:hover{background:var(--stu-wrong-fill);box-shadow:inset 0 0 0 2px var(--stu-wrong)}.stw.red b{color:var(--stu-wrong)}
 @media(max-width:760px){.stp{margin:0;padding:6px 14px}}
 .qs1>.stop{padding:20px 32px 0}@media(max-width:760px){.qs1>.stop{padding:16px 16px 0}}
+.pts b .nw{font:inherit;color:inherit;display:inline}
