@@ -204,7 +204,7 @@ async function audit() {
         const w = k => (toks[k] ? toks[k].w : ''), op = k => OPS.test(w(k).replace(/[(),.]/g, ''));
         const ends = k => /[.:;!?]$/.test(w(k));   // a sentence ends here, so the equation starts on the new line
         // a short symbol starting a new line after a word ("when | P = 24 W") is where the equation begins, not a break in it
-        const starts = /^[A-Za-zλρΔ]{1,3}$/.test(w(i)) && !NUMB.test(w(i - 1)) && !op(i - 1) && /[a-z]$/.test(w(i - 1));
+        const starts = (/^[A-Za-zλρΔ]{1,3}$/.test(w(i)) || NUMB.test(w(i))) && !NUMB.test(w(i - 1)) && !op(i - 1) && /[a-z,:]$/.test(w(i - 1));
         if (op(i - 1) || op(i) || (op(i - 2) && !ends(i - 1)) || (op(i + 1) && !ends(i - 1) && !starts) || (NUMB.test(w(i - 1)) && UNIT.test(w(i)))) {
           bad.push('equation: breaks across lines at "' + toks.slice(Math.max(0, i - 3), i).map(o => o.w).join(' ') + ' | ' + toks.slice(i, i + 3).map(o => o.w).join(' ') + '"'); break; }
       }

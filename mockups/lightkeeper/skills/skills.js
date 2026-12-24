@@ -59,7 +59,24 @@
     s = s.replace(/^(-?\d{1,3})((?:[ ,]\d{3})+)(?!\d)/, (all, a, b) => a + b.replace(/[ ,]/g, ''));   // 4,400 and 4 400 are thousands
     const m = /^(-?(?:\d+\.?\d*|\.\d+))\s*(.*)$/.exec(s); if (!m || /^[\d.,\/×x*^-]/.test(m[2])) return null;   // 0,05 or 1/2 is not a number here
     const typed = m[2].replace(/[.,;:!?]+$/, '').trim(), bare = typed.replace(/\s+/g, ''), low = x => x.toLowerCase(), same = (UNIT_SAME[unit] || [unit]).map(low);
-    return { v: Number(m[1]), typed, unitOk: !bare || same.indexOf(low(bare)) >= 0 };
+    // a prefix's case is its meaning (mW and MW), so where the unit has one, the letter must match
+    const pre = /^[mM](?:A|W|J|Hz|V|Ω|g|m|s)$/.test(unit) && /^[mM]/.test(bare) && bare.length <= 3 && bare[0] !== unit[0];
+    return { v: Number(m[1]), typed, unitOk: !bare || !pre && (same.indexOf(low(bare)) >= 0 || unitAs(typed) === unit) };
+  }
+  /* A unit as students type it, in the printed form: m/s2, m/s^2 and ms-2 are m/s², kilojoules is kJ, uA is µA.
+     Returns '' when it can't be read. */
+  const U_NAME = { amp: 'A', amps: 'A', ampere: 'A', amperes: 'A', volt: 'V', volts: 'V', watt: 'W', watts: 'W', joule: 'J', joules: 'J', newton: 'N', newtons: 'N',
+    hertz: 'Hz', ohm: 'Ω', ohms: 'Ω', coulomb: 'C', coulombs: 'C', pascal: 'Pa', pascals: 'Pa', metre: 'm', metres: 'm', meter: 'm', meters: 'm',
+    gram: 'g', grams: 'g', gramme: 'g', grammes: 'g', second: 's', seconds: 's', kilogram: 'kg', kilograms: 'kg' };
+  const U_PRE = { giga: 'G', mega: 'M', kilo: 'k', centi: 'c', milli: 'm', micro: 'µ', nano: 'n' };
+  function unitAs(t) {
+    let u = String(t).trim().replace(/\s+/g, '').replace(/μ/g, 'µ');
+    const w = /^(giga|mega|kilo|centi|milli|micro|nano)?([a-z]+)$/i.exec(u);
+    if (w && U_NAME[w[2].toLowerCase()]) return (w[1] ? U_PRE[w[1].toLowerCase()] : '') + U_NAME[w[2].toLowerCase()];
+    if (/^(k|M|G|m|µ|u|n|c)?ohms?$/i.test(u)) return (u[0].toLowerCase() === 'o' ? '' : u[0] === 'u' ? 'µ' : u[0]) + 'Ω';
+    u = u.replace(/^u(?=[AmgsV])/, 'µ').replace(/^ms\^?-2$/i, 'm/s²').replace(/^ms\^?-1$/i, 'm/s').replace(/^Nkg\^?-1$/i, 'N/kg').replace(/^kgm\^?-3$/i, 'kg/m³')
+      .replace(/\^?2$/, '²').replace(/\^?3$/, '³');
+    return u;
   }
   function right(it, a) {
     if (it.type === 'place') { const R = RUNGS['8.4'], p = R.parse(a); return !!p && R.near(p, it.key); }
@@ -67,7 +84,7 @@
     return String(a) === String(it.answer);
   }
   /** the student's answer as shown back to them, with the unit once */
-  function shown(it, a) { if (it.type === 'place') return it.shown(a); const r = readAns(a, it.unit); return !r ? String(a) : num(r.v) + ' ' + (r.typed || it.unit); }
+  function shown(it, a) { if (it.type === 'place') return it.shown(a); const r = readAns(a, it.unit); return !r ? String(a) : (it.id && CHECKS.fmt ? CHECKS.fmt(r.v) : num(r.v)) + ' ' + (r.typed || it.unit); }
   /** the right answer with its unit; a Skill check writes big numbers in groups of three */
   function ans(it) { return (it.id && CHECKS.fmt ? CHECKS.fmt(it.answer) : num(it.answer)) + ' ' + it.unit; }
   function wrongUnit(it, a) { const r = readAns(a, it.unit); return !!r && !r.unitOk; }
@@ -247,7 +264,7 @@
   /** the result in one line, then the reading in one spoken sentence (the figure shows it too) */
   function fbOf(it, a) {
     if (!a && a !== 0) return '';
-    const ok = right(it, a), say = it.type === 'choice' && !it.spot ? it.opts.find(o => o.k === it.answer).why : it.say;
+    const ok = right(it, a), say = it.type === 'choice' && !it.spot ? it.opts.find(o => o.k === it.answer).why || (ok ? it.say : '') : it.say;
     return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + ans(it) : '')) +
       (it.type === 'num' && wrongUnit(it, a) ? '<p class="say">The unit is ' + esc(it.unit) + ', not ' + esc(readAns(a, it.unit).typed) + '.</p>' : '') +
       (it.type === 'choice' && !ok && !it.spot ? '<p class="say">' + nb(it.opts.find(o => o.k === a).why) + '.</p>' : '') +
@@ -321,8 +338,9 @@
       (ok || chk ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
-        const yours = 'You: ' + (a ? (it.type === 'choice' ? a : shown(it, a)) : 'no answer');
-        const key = it.type === 'choice' ? it.answer : it.type === 'place' ? it.keyText : ans(it);
+        const opt = k => { const o = it.opts.find(x => x.k === k); return it.texts && o ? k + ', ' + o.fig.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&') : k; };
+        const yours = 'You: ' + (a ? (it.type === 'choice' ? opt(a) : shown(it, a)) : 'no answer');
+        const key = it.type === 'choice' ? opt(it.answer) : it.type === 'place' ? it.keyText : ans(it);
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +
           '<span class="rq">' + stemHTML(it.stem) + '</span><span class="ry"><span>' + esc(yours) + '</span>' + (g ? '' : '<span>Answer: ' + esc(key) + '</span>') + '</span>' + I.more + '</summary>' +
           '<div class="rb">' + qitem(it, j, itemBody(it, j, true), '', true, '<div class="fbw">' + fbOf(it, a) + '</div>').replace(/<p class="q" data-check="question">.*?<\/p>/, '') + '</div></details>';
@@ -371,7 +389,7 @@
       }
       render();
     } else if (act === 'again') startStep(4);
-    else if (act === 'again-check') { S.items = null; S.ans = {}; S.done = {}; S.i = 0; render(); window.scrollTo(0, 0); }
+    else if (act === 'again-check') { S.items = S.check.items(rng()); S.ans = {}; S.done = {}; S.i = 0; render(); window.scrollTo(0, 0); }
     else if (act === 'start' && S.mode === 'check') { S.items = S.check.items(rng()); S.ans = {}; S.done = {}; S.i = 0; render(); }
     else if (act === 'start') {
       // the Test in progress is kept, so leaving part-way and coming back today carries on with the same questions
@@ -382,7 +400,7 @@
       if (S.items[S.i].type === 'num') grab();
       if (!ready(S.items[S.i], S.ans[S.i])) return;
       S.done[S.i] = true; S.i++;
-      if (S.mode === 'check') { if (S.i >= S.items.length) recordCheck(S.check, S.items, S.ans); render(); window.scrollTo(0, 0); return; }
+      if (S.mode === 'check') { if (S.i >= S.items.length) { recordCheck(S.check, S.items, S.ans); nav(S.check.id); } render(); window.scrollTo(0, 0); return; }
       setProg(S.rung.id, p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; });
       if (S.i >= S.items.length) {
         const got = S.items.filter((it, j) => right(it, S.ans[j])).length;

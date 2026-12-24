@@ -141,3 +141,6 @@ details.ritem[open] summary .rq{white-space:normal}
 .qitem.nofig{display:block;max-width:760px}
 .result.sc h2{color:var(--ink)}
 .eqn{white-space:nowrap}
+/* skill point ids (S1.13) are longer than rung ids (8.4) */
+nav a.item .id{min-width:32px;width:auto;margin-right:8px}
+@media (max-width:600px){details.ritem .ry{white-space:normal;min-width:0}details.ritem .ry>span{min-width:0}}

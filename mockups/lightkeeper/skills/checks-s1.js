@@ -21,7 +21,7 @@
   /** a choice item: opts = [[text, why], ...], the first is right; letters are shuffled */
   function choice(r, id, stem, opts, say) {
     const o = shuffle(r, opts.map((x, i) => ({ t: x[0], why: x[1], ok: i === 0 })));
-    return { id, type: 'choice', stem, opts: o.map((x, i) => ({ k: 'ABCD'[i], fig: '<span class="ctext">' + esc(x.t) + '</span>', why: x.why })),
+    return { id, type: 'choice', stem, opts: o.map((x, i) => ({ k: 'ABCD'[i], fig: '<span class="ctext">' + esc(/\d/.test(x.t) ? x.t.replace(/ /g, '\u00a0') : x.t) + '</span>', why: x.why })),
       answer: 'ABCD'[o.findIndex(x => x.ok)], say, texts: true };
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -39,6 +39,10 @@
 
   /* ---- S1.1 symbols and units from the equation sheet ---- */
   // [symbol, quantity, unit, unit name]
+  const PLURAL = { hertz: 'hertz' }, unitTxt = s => s[2] + (s[3] ? ' (' + s[3] + ')' : '');
+  // quantities too close to offer as the wrong choice for each other
+  const NEAR = [['t', 'T'], ['d', 'h'], ['d', 'λ'], ['h', 'λ'], ['v', 'a'], ['W', 'E']];
+  const near = (a, b) => NEAR.some(n => n.indexOf(a) >= 0 && n.indexOf(b) >= 0);
   const SYM = [
     ['I', 'current', 'A', 'amp'], ['V', 'voltage', 'V', 'volt'], ['R', 'resistance', 'Ω', 'ohm'], ['P', 'power', 'W', 'watt'],
     ['Q', 'charge', 'C', 'coulomb'], ['E', 'energy transferred', 'J', 'joule'], ['t', 'time', 's', 'second'],
@@ -47,23 +51,25 @@
     ['ρ', 'density', 'kg/m³', ''], ['p', 'pressure', 'Pa', 'pascal'], ['A', 'area', 'm²', ''], ['d', 'distance moved', 'm', 'metre'], ['h', 'height', 'm', 'metre']];
   // the equation each symbol is asked from, so the letter has one meaning
   const IN = { I: 'P = I × V', V: 'V = I × R', R: 'V = I × R', P: 'P = I × V', Q: 'Q = I × t', E: 'E = Q × V', t: 'Q = I × t', F: 'F = m × a', m: 'F = m × a', a: 'F = m × a',
-    g: 'W = m × g', f: 'v = f × λ', λ: 'v = f × λ', T: 'f = 1/T', v: 'v = f × λ', ρ: 'ρ = m/V', p: 'p = F/A', A: 'p = F/A', d: 'W = F × d', h: 'GPE = m × g × h' };
+    g: 'W = m × g', f: 'v = f × λ', λ: 'v = f × λ', T: 'f = 1 ÷ T', v: 'v = f × λ', ρ: 'ρ = m ÷ V', p: 'p = F ÷ A', A: 'p = F ÷ A', d: 'W = F × d', h: 'GPE = m × g × h' };
   const UNITS = ['A', 'V', 'Ω', 'W', 'C', 'J', 's', 'N', 'kg', 'm/s²', 'N/kg', 'Hz', 'm', 'm/s', 'kg/m³', 'Pa', 'm²'];
   const mixUp = { I: 'C', Q: 'A', V: 'W', P: 'V', W: 'J', E: 'W', F: 'kg', m: 'N', g: 'm/s²', a: 'N/kg', f: 's', T: 'Hz', p: 'N', A: 'm', ρ: 'kg', R: 'V' };
   C['S1.1'] = {
     id: 'S1.1', name: 'Symbols and units', point: 'S1.1',
     items: r => ten(r, {
       unit(r) {
-        const s = pick(r, SYM), near = mixUp[s[0]] && mixUp[s[0]] !== s[2] ? [mixUp[s[0]]] : [];
-        const others = shuffle(r, UNITS.filter(u => u !== s[2] && near.indexOf(u) < 0)).slice(0, 3 - near.length);
+        const s = pick(r, SYM), mix = mixUp[s[0]] && mixUp[s[0]] !== s[2] ? [mixUp[s[0]]] : [];
+        const others = shuffle(r, UNITS.filter(u => u !== s[2] && mix.indexOf(u) < 0)).slice(0, 3 - mix.length);
+        const of = u => SYM.find(x => x[2] === u), txt = u => { const x = of(u); return x ? unitTxt(x) : u; };
         return choice(r, 'S1.1-unit', 'In ⟦' + IN[s[0]] + '⟧, what is the unit of ' + s[0] + '?',
-          [[s[2], '']].concat(near.concat(others).map(u => [u, 'That is the unit of ' + (SYM.find(x => x[2] === u) || [0, 'another quantity'])[1]])),
-          s[0] + ' is ' + s[1] + ', measured in ' + s[2] + (s[3] ? ' (' + s[3] + 's)' : '') + '.');
+          [[unitTxt(s), '']].concat(mix.concat(others).map(u => [txt(u), 'That is the unit of ' + (of(u) || [0, 'another quantity'])[1]])),
+          s[0] + ' is ' + s[1] + ', measured in ' + unitTxt(s) + '.');
       },
       means(r) {
-        const s = pick(r, SYM), others = shuffle(r, SYM.filter(x => x[1] !== s[1] && x[0] !== s[0])).slice(0, 3);
+        const s = pick(r, SYM), others = shuffle(r, SYM.filter(x => x[1] !== s[1] && x[0] !== s[0] && !near(x[0], s[0]) && x[1] !== 'time')).slice(0, 3);
+        const cap = t => t[0].toUpperCase() + t.slice(1);
         return choice(r, 'S1.1-means', 'In ⟦' + IN[s[0]] + '⟧, what does ' + s[0] + ' stand for?',
-          [[s[1], '']].concat(others.map(x => [x[1], 'That is ' + x[0]])), s[0] + ' stands for ' + s[1] + '.');
+          [[s[1], '']].concat(others.map(x => [x[1], cap(x[1]) + ' has the symbol ' + x[0]])), s[0] + ' stands for ' + s[1] + '.');
       }
     })
   };
@@ -77,12 +83,15 @@
   function typable(v) { const s = num(v); return !/e/.test(s) && s.replace(/[-.]/g, '').length <= 7 && (s.split('.')[1] || '').length <= 5; }
   function prefixed(r, ps) {
     for (;;) {
-      const p = pick(r, ps), u = pick(r, FITS[p]), x = sf(pick(r, [1.5, 2.4, 3.6, 4.5, 6.8, 7.2, 12, 25, 45, 68, 120, 250, 350, 820]), 3);
+      const p = pick(r, ps), u = pick(r, FITS[p]), x = sf(pick(r, VALS[p + u] || VALS[p] || [1.5, 2.4, 3.6, 4.5, 6.8, 7.2, 12, 25, 45, 68, 120, 250, 350, 820]), 3);
       const base = sf(x * Math.pow(10, PRE[p]), 6);
       if (typable(base) || ps === BIG) return { p, u, x, base };
     }
   }
   const SMALLISH = ['k', 'm', 'c', 'M'], BIG = ['G', 'n', 'µ'];
+  // sizes that make sense: power stations are about 1 to 4 GW, wifi 2.4 or 5 GHz, light 400 to 700 nm
+  const VALS = { GW: [1.2, 1.8, 2.4, 3.2], GHz: [1.8, 2.4, 5], GJ: [1.5, 4.5, 12, 68], n: [450, 520, 600, 650, 700, 1.5, 25], kg: [1.5, 2.4, 3.6, 4.5, 6.8, 12, 25, 45, 68, 120, 250],
+    kV: [1.5, 2.4, 11, 25, 132, 400], MW: [1.5, 2.4, 3.6, 4.5, 6.8, 12, 25, 45, 120, 250] };
   C['S1.13'] = {
     id: 'S1.13', name: 'Prefixes and base units', point: 'S1.13',
     items: r => ten(r, {
@@ -99,8 +108,8 @@
       },
       tiny(r) {
         const q = prefixed(r, BIG), e = PRE[q.p], v = q.base;
-        const off = [[sform(v * 1e3), 'That is ' + pow10(e + 3) + ': one step of 10³ too far'], [sform(v / 1e3), 'That is ' + pow10(e - 3) + ': one step of 10³ too few'],
-          [sform(q.x * Math.pow(10, -e)), 'That uses ' + pow10(-e) + ': the power has the wrong sign']].map(o => [o[0] + ' ' + q.u, o[1]]);
+        const off = [[sform(v * 1e3), 'That is 1000 times too big'], [sform(v / 1e3), 'That is 1000 times too small'],
+          [sform(q.x * Math.pow(10, -e)), 'That uses ' + pow10(-e) + ' for ' + NAME[q.p] + ', not ' + pow10(e)]].map(o => [o[0] + ' ' + q.u, o[1]]);
         const it = choice(r, 'S1.13-big', 'Which is ' + num(q.x) + ' ' + q.p + q.u + ' in ' + q.u + '?', [[sform(v) + ' ' + q.u, '']].concat(off), means(q.p));
         it.work = [[num(q.x) + ' ' + q.p + q.u, sform(v) + ' ' + q.u]]; return it;
       }
@@ -132,11 +141,11 @@
     // [form, why a student who picked it was wrong]; the first is right
     if (E.op === '×') {
       const o = s === a ? b : a;
-      return [[s + ' = ' + y + ' ÷ ' + o, ''], [s + ' = ' + o + ' ÷ ' + y, 'That divides the wrong way round'], [s + ' = ' + y + ' × ' + o, 'To undo × you divide, not multiply']];
+      return [[s + ' = ' + y + ' ÷ ' + o, ''], [s + ' = ' + o + ' ÷ ' + y, 'That divides the wrong way round'], [s + ' = ' + y + ' × ' + o, 'To undo × you divide, not multiply'], [s + ' = ' + y + ' − ' + o, 'To undo × you divide, not subtract']];
     }
     // y = a ÷ b
-    return s === a ? [[a + ' = ' + y + ' × ' + b, ''], [a + ' = ' + y + ' ÷ ' + b, 'To undo ÷ you multiply, not divide'], [a + ' = ' + b + ' ÷ ' + y, 'To undo ÷ you multiply, not divide']]
-      : [[b + ' = ' + a + ' ÷ ' + y, ''], [b + ' = ' + y + ' ÷ ' + a, 'That divides the wrong way round'], [b + ' = ' + a + ' × ' + y, 'To get ' + b + ' on its own you divide, not multiply']];
+    return s === a ? [[a + ' = ' + y + ' × ' + b, ''], [a + ' = ' + y + ' ÷ ' + b, 'To undo ÷ you multiply, not divide'], [a + ' = ' + b + ' ÷ ' + y, 'That divides, and turns the equation upside down'], [a + ' = ' + y + ' + ' + b, 'To undo ÷ you multiply, not add']]
+      : [[b + ' = ' + a + ' ÷ ' + y, ''], [b + ' = ' + y + ' ÷ ' + a, 'That divides the wrong way round'], [b + ' = ' + a + ' × ' + y, 'To get ' + b + ' on its own you divide ' + a + ' by ' + y + ', not multiply'], [b + ' = ' + a + ' − ' + y, 'To get ' + b + ' on its own you divide, not subtract']];
   }
   C['S1.10'] = {
     id: 'S1.10', name: 'Rearrange an equation', point: 'S1.10',
