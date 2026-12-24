@@ -121,7 +121,11 @@ function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var 
 function back(id, word){ if ((window.COSMOS_PAGE || {}).whole && id === "map") return '<a class="backlink" href="' + homeHref() + '">' + ic("left") + 'Back</a>';
   return '<a class="backlink" href="#' + id + '">' + ic("left") + esc(word) + '</a>'; }
 // where a whole paper's page goes back to: the page the student came from (the shell remembers it), else the student site's papers
-function homeHref(){ var h = document.getElementById("homeLink"); return h && !/home-plain\.html$/.test(h.getAttribute("href")) ? h.href : "../../student/dashboard.html#exams/papers"; }
+function homeHref(at){ var h = document.getElementById("homeLink"), u = h && !/home-plain\.html$/.test(h.getAttribute("href")) ? h.href : "";
+  if (!u) return at ? "" : "../../student/dashboard.html#exams/papers";
+  return /\/student\/dashboard\.html/.test(u) ? u.split("#")[0] + "#exams/" + (at || "papers") : u; }
+// the end of a run of questions: back to the student site's Exams page for this topic when the student came from there
+function runEnd(){ var u = homeHref(String(PG.t || "")); return /\/student\//.test(u) ? {href: u, word: "Back to Exams"} : {href: "#map", word: "Back to " + TOPIC}; }
 function head(s, word){
   return '<div class="headrow"><div class="grow">' + back(s.id, s.name) + '<h1 class="title">' + esc(word) + '</h1><div class="pts">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</div></div></div>';
 }
@@ -344,7 +348,7 @@ function highlight(ans, p){
   return esc(ans).split(/(\s+)/).map(function(tok){ var w = tok.toLowerCase().replace(/[^a-z0-9\-−]/g, ""); return w.length > 2 && keys.indexOf(stem(w)) >= 0 ? '<mark>' + tok + '</mark>' : tok; }).join("").replace(/\n/g, "<br>");
 }
 // one follow-up button where Check or Done was: Next question, or back to the star after the last one (the back link above stays)
-function afterBtns(s, nx, run){ return nx ? '<a class="btn main" href="#' + nx.star + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : run ? '<a class="btn main" href="#map">Back to ' + esc(TOPIC) + '</a>' : '<a class="btn main" href="#' + s.id + '">Back to ' + esc(s.name) + '</a>'; }
+function afterBtns(s, nx, run){ return nx ? '<a class="btn main" href="#' + nx.star + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : run ? '<a class="btn main" href="' + runEnd().href + '">' + esc(runEnd().word) + '</a>' : '<a class="btn main" href="#' + s.id + '">Back to ' + esc(s.name) + '</a>'; }
 // after: the Next question / Back buttons, shown in the pinned bar where Done was once the part is finished
 function markingHTML(p, st, after){
   var g = getGuided(), got = marksFor(p, st.ticks);
@@ -384,7 +388,7 @@ function renderPart(s, pid){
   if (!p){ location.replace("#" + s.id + "/exam"); return; }
   var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1], run = runFor(pid);
   if (run) nx = run.next;
-  var h = '<div class="headrow parthead"><div class="grow">' + '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>' +
+  var re = run && runEnd(), h = '<div class="headrow parthead"><div class="grow">' + (re && re.href !== "#map" ? '<a class="backlink" href="' + re.href + '">' + ic("left") + 'Exams</a>' : '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>') +
     '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + (run ? run.at + ' of ' + run.of + ' · ' : '') + esc(p.spec) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
   // laptops (John, 22 Dec: no scrolling to answer): the set-up (stem, earlier parts, pictures, tables) on the left,
   // scrolling in its own column if it's long; the question being asked, the answer box and its button on the right.
@@ -790,7 +794,7 @@ function bItemHTML(b, k, lock){
     h += '<textarea class="ans" data-bans rows="' + Math.min(8, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '">' + esc(b.ans) + '</textarea>' + finalHTML(p, b, false).replace("data-fin", "data-bfin").replace('id="fin"', 'id="fin' + k + '"').replace('for="fin"', 'for="fin' + k + '"');
   } else {
     h += (String(b.ans || "").trim() || !String(b.fin || "").trim() ? '<div class="ans locked">' + highlight(b.ans, p) + '</div>' : '') + finalHTML(p, b, true) +
-      (b.auto ? '<p class="fb ok">' + ic("tick") + 'Right: full marks</p>' : '') +
+      (b.blank || (b.auto && !String(b.ans || "").trim() && !String(b.fin || "").trim()) ? '<p class="fb">Not answered</p>' : b.auto ? '<p class="fb ok">' + ic("tick") + 'Right: full marks</p>' : '') +
       '<div class="marking">' + markingHTML(p, b).replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-guided/g, "data-guided-r") + '</div>';
   }
   return h + '</div></div>';
@@ -839,11 +843,15 @@ function readReview(){
     if ((t = el.querySelector("[data-anum]"))) a.resp = {value: t.value}; });
   document.querySelectorAll("[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b], t = el.querySelector("[data-bans]"), f = el.querySelector("[data-bfin]"); if (t) b.ans = t.value; if (f) b.fin = f.value; });
 }
+function unanswered(){ return RV.A.filter(function(a){ return a.resp == null || a.resp === "" || (a.resp && a.resp.value === ""); }).length +
+  RV.B.filter(function(b){ var p = b.part; return p.opts.length ? !b.pick : !onPaper(p) && !String(b.ans || "").trim() && !String(b.fin || "").trim(); }).length; }
 function submitReview(){
   if (RV.paused){ RV.pauseMs += Date.now() - RV.pausedAt; RV.paused = false; }
   if (!RV.paused) readReview(); clearTimeout(RV.timer); RV.submitted = true; RV.took = Math.round((Date.now() - RV.started - RV.pauseMs) / 1000);
   RV.A.forEach(function(a){ a.res = a.resp == null || a.resp === "" ? {ok: false, why: ""} : M.markItem(a.item, a.vi, a.resp); });
   RV.B.forEach(function(b){ var p = b.part; if (p.ans && finalRight(p, b.fin)){ b.auto = b.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) b.ticks[i] = true; }); } });
+  // nothing written: no marks, and nothing to mark
+  RV.B.forEach(function(b){ var p = b.part; if (!p.opts.length && !onPaper(p) && !b.done && !String(b.ans || "").trim() && !String(b.fin || "").trim()) b.auto = b.done = b.blank = true; });
   keepPaper(); renderReviewResults(); window.scrollTo(0, 0);
 }
 function reviewScore(){
@@ -884,7 +892,10 @@ function reviewClick(e){
   if (e.target.closest("[data-extra]")){ setExtra(e.target.closest("[data-extra]").checked); if (RV && RV.kind === "paper") renderPaperIntro(); else renderReviewIntro(); return; }
   if (e.target.closest("[data-start]")){ RV.started = Date.now(); RV.endAt = RV.started + reviewSecs() * 1000; RV.pauseMs = 0; renderReviewTest(); window.scrollTo(0, 0); return; }
   if (e.target.closest("[data-gwhy]")){ RV.why = !RV.why; keepScroll(renderReviewResults); return; }
-  if (e.target.closest("[data-submit]")){ submitReview(); return; }
+  if ((t = e.target.closest("[data-submit]"))){   // parts left unanswered: the button says how many, and a second press submits
+    readReview(); var left = unanswered();
+    if (left && !t.hasAttribute("data-sure")){ t.setAttribute("data-sure", ""); t.textContent = "Submit with " + left + " not answered"; return; }
+    submitReview(); return; }
   if (!RV) return;
   if (!RV.submitted && RV.started){
     if (e.target.closest("[data-pause]")){ readReview(); RV.paused = true; RV.everPaused = true; RV.pausedAt = Date.now(); clearTimeout(RV.timer); keepScroll(renderReviewTest); return; }
@@ -914,7 +925,6 @@ function reviewClick(e){
   }
 }
 /* ---------- papers (John, 23 Dec): whole exam questions, 30+ marks, timed, with an estimated grade ---------- */
-var SLUG = (window.COSMOS_PAGE || {}).slug || "";
 var WHOLE = PG.whole && window.COSMOS_WHOLE;   // topic/paper.html: one whole released paper (papers/<id>.js)
 function paperDef(){ if (WHOLE) return {id: WHOLE.id, name: WHOLE.name, qs: WHOLE.qs, skip: [], marks: WHOLE.marks, whole: true};
   return (window.COSMOS_PAPERS || []).filter(function(d){ return d.slug === SLUG; })[0]; }
@@ -1016,13 +1026,13 @@ document.addEventListener("input", function(e){ if (RV && RV.started && !RV.subm
 document.addEventListener("change", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a]")){ readReview(); keepPaper(); } });
 var PKEY = "lk-paper-now-" + SLUG;
 // a topic review in progress (or marked but not yet saved) lasts through a reload, with the same questions drawn
-var RKEY = "lk-review-now-" + SLUG, RVF = ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took"];
+var VKEY = "lk-review-now-" + SLUG, RVF = ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took"];
 function keepReview(){ try {
-  if (!RV.started || RV.saved){ sessionStorage.removeItem(RKEY); return; }
+  if (!RV.started || RV.saved){ sessionStorage.removeItem(VKEY); return; }
   var k = {total: RV.total, mins: RV.mins, A: RV.A.map(function(a){ return [a.item.id, a.vi, a.order, a.resp, a.star]; }),
     B: RV.B.map(function(b){ return [b.part.id, b.ans, b.fin, b.pick, b.ticks, b.done, b.auto]; })};
-  RVF.forEach(function(f){ k[f] = RV[f]; }); sessionStorage.setItem(RKEY, JSON.stringify(k)); } catch (e) {} }
-function resumeReview(){ try { var k = JSON.parse(sessionStorage.getItem(RKEY)); if (!k) return null;
+  RVF.forEach(function(f){ k[f] = RV[f]; }); sessionStorage.setItem(VKEY, JSON.stringify(k)); } catch (e) {} }
+function resumeReview(){ try { var k = JSON.parse(sessionStorage.getItem(VKEY)); if (!k) return null;
   var items = {}, parts = {}; Q.items.forEach(function(it){ items[it.id] = it; }); S.forEach(function(st){ partsOf(st.id).forEach(function(p){ parts[p.id] = p; }); });
   var r = {A: [], B: [], total: k.total, mins: k.mins, timer: null};
   k.A.forEach(function(a){ if (items[a[0]]) r.A.push({item: items[a[0]], vi: a[1], order: a[2], resp: a[3], star: a[4]}); });

@@ -65,6 +65,9 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
     if (!off.done) bad(`${w}px: no Done button`);
     await over("marking, Guided off"); await shot("3-marking-off");
     await page.click("[data-done]"); await page.waitForSelector("[data-fix]"); await over("after Done"); await shot("4-after-done");
+    // the result is saved where the star pages and the student site read it (a second RKEY once hid it, 23 Dec)
+    const kept = await page.evaluate((id) => { const k = Object.keys(localStorage).filter(k => /^lk-(rad|[a-z]+)-results$/.test(k)); return k.some(x => (localStorage.getItem(x) || "").indexOf(id) >= 0); }, written.id);
+    if (!kept) bad(`${w}px: the marked question's result isn't in the topic's results key`);
     await page.evaluate(() => localStorage.setItem("lk-guided", "on"));
     // multiple choice
     if (mcq) {
@@ -96,7 +99,8 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
     // topic review
     await page.goto(BASE + "#review"); await page.waitForSelector("[data-start]"); await over("review intro"); await shot("6-review-intro");
     await page.click("[data-start]"); await page.waitForSelector("#clock"); await over("review running"); await shot("7-review-running");
-    await page.click("[data-submit]"); await page.waitForSelector(".rtab"); await over("review results"); await shot("8-review-results");
+    await page.click("[data-submit]"); if (await page.$("[data-submit][data-sure]")) await page.click("[data-submit]");   // parts left blank: a second press submits
+    await page.waitForSelector(".rtab"); await over("review results"); await shot("8-review-results");
     // route 4SD0: no Paper 2P parts
     await page.evaluate(() => localStorage.setItem("lk-route", "4SD0"));
     for (const s of data.stars) {

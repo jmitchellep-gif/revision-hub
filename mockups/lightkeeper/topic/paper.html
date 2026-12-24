@@ -30,6 +30,9 @@
    topic/paper.html?id=IG-PH-1P-2306 loads papers/<id>.js (written by tools/topic/gen_exam.py). Never an embargoed series. */
 var PAPER_ID = (location.search.match(/[?&]id=(IG-PH-[12]P-\d{4}(?:-R)?)(?:&|$)/) || [])[1];
 if (PAPER_ID && /-(2511|2606)(-R)?$/.test(PAPER_ID)) PAPER_ID = null;
+// Double Award students sit Paper 1P only
+var ROUTE_NOW = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1]; try { ROUTE_NOW = ROUTE_NOW || localStorage.getItem("lk-route"); } catch (e) {}
+if (PAPER_ID && ROUTE_NOW === "4SD0" && /-2P-/.test(PAPER_ID)) PAPER_ID = null;
 window.COSMOS_PAGE = {slug: "paper-" + (PAPER_ID || "none"), name: "Past paper", t: 0, whole: PAPER_ID};
 if (PAPER_ID) document.write('<script src="papers/' + PAPER_ID + '.js"><\/script>');
 </script>
@@ -41,6 +44,7 @@ if (location.hash !== "#paper") history.replaceState(null, "", "#paper");</scrip
 <script src="on-figure.js"></script><script src="../grade-boundaries.js"></script><script src="past-papers.js"></script>
 <script src="topic-views.js"></script>
 <script src="../tools.js"></script><script>LKT.rail(0);</script>
-<script>route(); window.addEventListener("hashchange", function(){ if (location.hash !== "#paper") location.replace("#paper"); });</script>
+<script>if (window.COSMOS_WHOLE) route(); else { document.getElementById("nav").innerHTML = ""; document.getElementById("main").innerHTML = '<div class="headrow"><div class="grow"><a class="backlink" href="' + (document.getElementById("homeLink").getAttribute("href") === "../home-plain.html" ? "../../student/dashboard.html#exams/papers" : document.getElementById("homeLink").href) + '">Back</a><h1 class="title">This paper isn\'t on the website</h1></div></div>'; }
+window.addEventListener("hashchange", function(){ if (location.hash !== "#paper") location.replace("#paper"); });</script>
 </body>
 </html>
