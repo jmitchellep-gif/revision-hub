@@ -282,6 +282,15 @@ Static electricity (S70 to S72, 24 Dec) needs these, in the same style. The page
 | Photocopier parts: drum, charging wire, toner box, hot rollers | Static: dangers and uses | Stand-in drawn in code (`suCopier`) | Separate pieces; the drum turns | For ChatGPT, after 29 Dec |
 | Spray gun and metal gate | Static: dangers and uses, Learn and Check | Stand-in drawn in code (`suSpray`) | The page draws the drops | For ChatGPT, after 29 Dec |
 
+Mains safety (S21, 24 Dec) needs these, in the same style. The page adds every wire, label and reading.
+
+| Picture | Where | Now | Notes | Who |
+| --- | --- | --- | --- | --- |
+| Toaster, desk lamp and hair dryer, cut open | Mains safety | Stand-in drawn in code (`msScene`) | Two metal cases and one plastic case with two layers; plain dark inside | For ChatGPT, after 29 Dec |
+| Person, two poses | Mains safety | Stand-in drawn in code (`msScene`) | Hand down, and hand reaching left to the case | For ChatGPT, after 29 Dec |
+| Table and supply box | Mains safety | Stand-in drawn in code (`msScene`) | The page writes Live, Neutral and Earth on the box | For ChatGPT, after 29 Dec |
+| Fuse and circuit breaker, close up | Mains safety | Stand-in drawn in code (`msDevice`) | Each working, and after a fault | For ChatGPT, after 29 Dec |
+
 ## Reward paths: rocketry and space images (strand 5, 22 Dec 2026)
 
 Proposal only (`docs/reward-paths.md`, draft 3). John (22 Dec): photos from his KS3 Space slides may be reused. Where the original can be found, use the agency's copy instead (sharper, and it can be credited). Drawings and renders go to ChatGPT. The slide file stays off the public repo.

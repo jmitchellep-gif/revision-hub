@@ -4,13 +4,13 @@
    topic/radioactivity-stars.js; here it has only what the student website needs. */
 /* Stars whose section's Check asks all ten of its questions about that one star (John, 24 Dec: each simulation test covers one star). The student website sends
    students to the simulation for these stars' checks; the others have a check of their own until their test is split. Add a star here when its test is ready. */
-window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S62", "S63", "S66", "S67", "S68", "S69", "S70", "S71", "S72"];
+window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S62", "S63", "S66", "S67", "S68", "S69", "S70", "S71", "S72"];
 window.COSMOS_LAB_MAP = (function(){
   var L = {
     motion: "Motion graphs", push: "Resultant force", lift: "Lift-off", air: "Air resistance", fma: "F = ma", fall: "Coming home",
     orbit: "Orbit", stop: "Stopping distances", spring: "Springs", mom: "Momentum", moments: "Moments",
     iv: "Current and voltage", sp: "Series and parallel", ce: "Charge and energy", ts: "LDRs and thermistors",
-    rub: "Charging by friction", chf: "Forces between charges", use: "Static: dangers and uses"};
+    safe: "Mains safety", rub: "Charging by friction", chf: "Forces between charges", use: "Static: dangers and uses"};
   function s(sim, does, also){ return {sim: sim, name: L[sim], does: does, also: also || ""}; }
   return {
     forces: {file: "forces-lab.html", name: "Forces Lab", stars: {
@@ -40,6 +40,7 @@ window.COSMOS_LAB_MAP = (function(){
       S18: [s("sp", "Share a voltage between two resistors and find the total resistance.")],
       S19: [s("sp", "Add a branch, open a switch and see where the current goes.")],
       S20: [s("ce", "Change the voltage, current and time for a heater and compare the power and energy.")],
+      S21: [s("safe", "Make the live wire touch the case and see what the earth wire, fuse and circuit breaker do.")],
       S70: [s("rub", "Rub plastic and metal rods, count the electrons and measure the charge.")],
       S71: [s("chf", "Bring charged objects together, then connect them to earth and watch the electrons.")],
       S72: [s("use", "Refuel an aircraft safely, steer ink drops and make a photocopy.")]

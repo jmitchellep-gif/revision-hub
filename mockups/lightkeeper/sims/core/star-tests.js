@@ -50,8 +50,12 @@ const APART = ['MS33 MS34', 'RS10 RS28', 'RS10 S1-14', 'RS10 S1-17', 'CS12 CS19 
   'US8 US18 US23', 'US1 US18 US23', 'US1 US10', 'US1 US21', 'US1 S70-22', 'US1 S70-25', 'US11 US19 US21 S70-05', 'US12 S70-92', 'US21 S70-92', 'US6 US13', 'US16 S70-10', 'US9 US10 S70-22 S70-25', 'US9 US20', 'US14 S70-13b', 'US3 S70-04', 'US3 US4', 'US4 S70-03', 'US15 US16',
   'AS1 AS3 S71-01 S71-04 S71-12', 'AS2 S71-05 S71-08', 'AS4 AS10 AS13', 'AS4 AS20', 'AS10 AS20', 'AS18 S71-24', 'AS1 S71-26', 'S71-01 S71-26', 'AS17 AS18 AS19 S71-07', 'AS8 AS18', 'AS8 AS17', 'AS9 AS14 S71-09 S71-10', 'AS12 S71-09', 'AS5 S71-20', 'AS16 AS22', 'AS19 S71-24',
   'DS1 DS8 DS14', 'DS1 S72-10', 'DS5 DS7 DS8 S72-05 S72-43', 'DS14 S72-91', 'DS2 DS8 S72-43', 'DS3 DS4', 'DS3 DS10', 'DS3 DS11', 'DS3 DS12', 'DS3 DS20', 'DS3 DS23', 'DS4 DS13', 'DS4 S72-83', 'DS4 S72-26', 'DS4 S72-37', 'S72-10 S72-43', 'S72-05 DS15', 'DS2 S72-91', 'DS6 DS17 S72-26', 'DS10 DS20 DS23', 'DS11 DS12', 'DS12 DS20', 'DS13 S72-37 S72-83', 'DS16 DS18', 'DS9 DS18', 'DS5 DS21',
+  'NS4 S21-14 S21-24', 'NS4 S21-05', 'NS4 S21-13', 'S21-14 S21-13', 'S21-05 S21-14', 'NS2 NS5', 'NS2 NS9', 'NS2 S21-03', 'NS2 S21-18', 'NS2 S21-06', 'NS2 S21-05', 'NS5 S21-03', 'NS3 S21-05', 'NS3 NS8', 'NS3 S21-84', 'NS3 S21-32', 'NS8 S21-84 S21-06 S21-32', 'NS8 NS20', 'NS6 S21-11', 'NS6 S21-84', 'NS9 S21-03 S21-29', 'NS9 NS11 NS5', 'NS5 S21-23', 'NS11 S21-23', 'NS11 NS19', 'NS12 NS5', 'NS12 NS11', 'NS12 S21-10', 'NS19 S21-10',
+  'NS10 NS13 NS16', 'NS10 S21-05 S21-31 S21-13', 'NS10 NS15', 'NS13 S21-31 S21-22', 'NS13 NS15', 'NS13 NS20', 'NS15 S21-22', 'NS15 NS20', 'S21-22 NS20', 'NS16 S21-13 S21-31', 'NS16 NS21', 'NS21 S21-13', 'NS22 S21-13', 'S21-31 S21-22',
+  'NS17 NS18 S21-33', 'NS7 NS14', 'NS7 NS18', 'NS7 S21-18', 'NS7 S21-27', 'NS14 NS18', 'NS14 S21-27', 'NS14 S21-18', 'NS18 S21-18', 'NS18 S21-27',
   'CS5 CS6', 'CS7 CS8 CS9', 'CS18 CS19', 'CS12 CS18', 'CS22 CS23', 'IS6 IS7 IS19 IS20 IS21 IS22'].map(g => g.split(' '));
 
+const KIND = {}; /* question code: does it use the simulation? */
 /* every question on one star that this simulation can ask. A place in the list always means the same question, so a saved round can be made again */
 function poolFor(sim, star){ const P = [], lv = [], codes = [];
   for(const o of SIMS.filter(s => s.checkGen)){ const T = stdTemplates(o), code = i => (QLET[o.id] || '?') + 'S' + (i + 1);
@@ -62,7 +66,9 @@ function poolFor(sim, star){ const P = [], lv = [], codes = [];
   const all = (window.STAR_BANK || {})[star] || [], from = P.length; all.forEach(it => { P.push(() => { const q = quizQ(it)(); q.from = it.id; return q; }); lv.push(it.level); });
   const list = P.map((t, i) => t && {i, id:i < from ? codes[i] : all[i - from].id, not:i < from ? [] : (all[i - from].not_with || []).map(family)}).filter(Boolean);
   const clash = (a, b) => family(a.id) === family(b.id) || a.not.includes(family(b.id)) || b.not.includes(family(a.id)) || APART.some(g => g.includes(a.id) && g.includes(b.id));
-  let used = []; for(let k = 0; k < 12; k++){ const u = []; for(const x of shuffle([...list])) if(!u.some(y => clash(x, y))) u.push(x); if(u.length > used.length) used = u; }
+  /* each choice starts from a question that uses the simulation, so a test always has one where the simulation has any */
+  const uses = list.filter(x => { if(!codes[x.i] || !sim.checkGen) return false; const c = x.id; if(!(c in KIND)){ try{ KIND[c] = [].concat(P[x.i]() || []).some(q => q.kind === 'sim'); }catch(e){ KIND[c] = false; } } return KIND[c]; });
+  let used = []; for(let k = 0; k < 12; k++){ const u = uses.length ? [pick(uses)] : []; for(const x of shuffle([...list])) if(!u.some(y => clash(x, y))) u.push(x); if(u.length > used.length) used = u; }
   const ok = new Set(used.map(x => x.i)); P.forEach((t, i) => { if(!ok.has(i)) P[i] = null; });
   P.lv = lv.join(''); return P; }
 const make0 = makeSet;
