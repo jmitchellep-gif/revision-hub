@@ -1,0 +1,9 @@
+/* Resources (resources.js): the two light cards of How it works (how.css), with a row of links for each topic */
+.rs-pg .h-two{grid-template-columns:2.1fr 1fr;align-items:start}
+.rs-pg .h-card h3{display:flex;align-items:center;gap:9px;margin:0;min-height:48px}.rs-pg .h-card h3 :is(svg,img){width:28px;height:28px;flex:none}
+.rs-pg .h-card:first-child{display:block}.rs-t{padding:10px 0}.rs-t+.rs-t{border-top:1px solid var(--lt-line)}
+.rs-t ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rs-t a{display:flex;align-items:center;gap:9px;min-height:48px;padding:5px 13px;border-radius:10px;background:var(--dash-know);color:var(--dash-know-head);font-weight:800;line-height:21px}.rs-t a:hover{background:var(--dash-know-hover)}
+.rs-t small{font-size:16px;font-weight:600;color:var(--dash-know-soft);white-space:nowrap}
+@media(min-width:901px){.rs-pg .h-card:first-child .rs-t{display:grid;grid-template-columns:158px minmax(0,1fr);gap:10px}}
+@media(max-width:900px){.rs-pg .h-two{grid-template-columns:minmax(0,1fr)}}

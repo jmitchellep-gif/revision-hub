@@ -4,8 +4,8 @@
    diagnostic test. Out of 10: 0 is a nebula, 1 to 4 a protostar, 5 to 8 igniting, 9 or 10 main-sequence the same for every
    target grade. John, 24 Dec: a star's check is the ten-question test at the
    end of its simulation, and each test covers one star. A star whose simulation has no test of its own has a check of ten questions by itself. A quick check, five
-   questions, is for afterwards: it brings back a star that has faded, and on a later day than the check all five right moves a star up one stage
-   (ours, put to John; RULES.up switches it off). The diagnostic test, exam marks and teachers' exams can ignite a star but no more (ours; RULES.whole switches that back). A main-sequence star then fades
+   questions, is for afterwards: it brings back a star that has faded, and on a later day than the check all five right makes a star
+   main-sequence, whatever its check scored (John, 24 Dec; that it has to be a later day is ours). The diagnostic test, exam marks and teachers' exams can ignite a star but no more (ours; RULES.whole switches that back). A main-sequence star then fades
    after 1 day, 3 days, 1 week, 1 month and so on. Every mark and gap is in RULES below and nowhere else. What John decided and what Claude suggested: docs/decisions.md, "Lighting a star".
 
    A result: {id, t (ms), star:"S51", kind:"Star check"|"Exam question"|"Topic review"|"Lab check"|"Diagnostic test"|"Mixed practice"|"Teacher exam",
@@ -17,7 +17,7 @@ var CosmosStars = (function () {
     light: 50,                           // % that ignites a star. Below it, anything right makes a protostar and nothing right leaves a nebula
     strong: 90,                          // % on a check that makes a main-sequence star, the same for every target grade
     check: 10, quick: 5,                 // questions in a star's check, in its simulation or by itself, and in a quick check afterwards (John, 24 Dec)
-    up: true,                            // all right on a quick check, on a later day than the last check, moves a star up one stage
+    up: true,                            // all right on a quick check, on a later day than the last check, makes a main-sequence star
     whole: false,                        // true: the diagnostic test, exam marks and teachers' exams can make a main-sequence star too, as John chose on 23 Dec
     strongMin: 5,                        // from at least this many questions or marks
     review: 80,                          // % that restores a fading star: 4 out of 5
@@ -62,7 +62,7 @@ var CosmosStars = (function () {
 
   /** One star's history (any order) -> where it stands at time `now`. exam = the exam date in ms, if one is set. */
   function star(results, target, now, exam) {
-    var s = { lit: false, checked: false, at: 0, right: false, main: false, gap: 0, due: null, passed: null, reviewed: null, failed: false, any: false, tries: 0, last: null, passes: [] };
+    var s = { lit: false, checked: false, at: 0, main: false, gap: 0, due: null, passed: null, reviewed: null, failed: false, any: false, tries: 0, last: null, passes: [] };
     var recentExam = [], seenPart = {}, checksOn = {};
     var list = (results || []).filter(function (r) { if (r.of > 0 && r.got > 0) s.any = true; return r.of > 0 && (r.kind !== DIAGNOSTIC || passedDiagnostic(r)); }).sort(function (a, b) { return a.t - b.t; });
 
@@ -74,7 +74,7 @@ var CosmosStars = (function () {
       s.due = dayStart(day); s.passes.push({ t: t, days: day - s.passed });
     }
     function back(t) { s.failed = true; s.gap = Math.max(-1, s.gap - 1); s.due = Math.min(s.due, t); s.passes.push({ t: t, back: true }); }
-    /** May a quick check move the star up at time t? It has had its check, and not on this day. */
+    /** May a quick check make the star main-sequence at time t? It has had its check, and not on this day. */
     function rise(t) { return RULES.up && s.checked && !s.main && dayOf(t) > s.at; }
     /** One piece of evidence. own = the student marked it: it can restore a fading star, but never light or raise one. True if it changed the star. */
     function count(t, got, of, own, kind) {
@@ -87,8 +87,7 @@ var CosmosStars = (function () {
       if (s.main) return false;                  // not fading yet: practice
       if (quickOne({ kind: kind, of: of }) && s.checked) {
         if (!rise(t) || got < of) return false;
-        s.at = dayOf(t); if (!s.lit) { s.lit = s.right; return false; }
-        s.main = true; s.gap = 0; setDue(t); return true;
+        s.lit = s.main = true; s.gap = 0; setDue(t); return true;
       }
       if (isCheck({ kind: kind, of: of })) { s.checked = true; s.at = dayOf(t); }
       if (reaches(got, of, RULES.light)) s.lit = true;
@@ -122,7 +121,7 @@ var CosmosStars = (function () {
         checksOn[d] = (checksOn[d] || 0) + 1;
         if (checksOn[d] > RULES.checksADay) return;     // practice
       }
-      count(r.t, r.got, r.of, false, r.kind); if (r.got) s.right = true;
+      count(r.t, r.got, r.of, false, r.kind);
     });
 
     var recent = list.slice(-3), g3 = 0, o3 = 0;
@@ -130,7 +129,7 @@ var CosmosStars = (function () {
     return {
       checked: s.checked,                                // has had its check
       quick: fading(now) || rise(now),                   // a quick check would count now
-      wait: s.checked && !s.main && !rise(now),          // had its check, or moved up, today: the next step on it is tomorrow's
+      wait: s.checked && !s.main && !rise(now),          // had its check today: the next step on it is tomorrow's
       stage: s.main ? 3 : s.lit ? 2 : s.any ? 1 : 0,     // nothing right yet: still a nebula, however many tries
       fading: fading(now),
       due: s.due, gap: s.main ? RULES.gaps[Math.max(0, s.gap)] : null, passes: s.passes,     // for drawing: each pass and the gap it set {t, days}, and each failed review {t, back}

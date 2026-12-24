@@ -106,11 +106,11 @@ window.Stu = (function () {
   function pass(s) {
     var L = life()[s], n = checkLength(s);
     if (L.fading) return need(n, RULES.review) + (story ? ' restores it' : ' keeps it strong');
-    return L.stage === 3 ? '' : L.quick ? need(n, 100) + rises(L) : need(n, RULES.strong) + (story ? ' makes it main-sequence' : ' makes it strong');
+    return L.stage === 3 ? '' : L.quick ? need(n, 100) + strong() : need(n, RULES.strong) + strong();
   }
-  function rises(L) { return L.stage === 2 ? (story ? ' makes it main-sequence' : ' makes it strong') : (story ? ' moves it up a stage' : ' moves it on'); }
+  function strong() { return story ? ' makes it main-sequence' : ' makes it strong'; }
   /** What comes next for a star that isn't strong, said on its result: a quick check from tomorrow, once it has had its check. */
-  function then(s) { var L = life()[s]; return L.wait ? 'From tomorrow, ' + need(RULES.quick, 100) + ' on a quick check' + rises(L) : pass(s); }
+  function then(s) { var L = life()[s]; return L.wait ? 'From tomorrow, ' + need(RULES.quick, 100) + ' on a quick check' + strong() : pass(s); }
   /** A quick check where one would count now; if not, the check itself. */
   function checkLength(s) { return life()[s].quick ? RULES.quick : RULES.check; }
   /** The simulation for a star, or null. */

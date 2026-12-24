@@ -14,7 +14,7 @@ window.Dash = (function () {
 
   /* ---- the top bar ---- */
   function bar(on) {
-    var L = [['home', 'Home'], ['map', 'Map'], ['exams', 'Exams'], ['labs', 'Simulations'], ['plan', 'Plan'], ['results/conf', 'Confidence'], ['results', 'My results']];
+    var L = [['home', 'Home'], ['map', 'Map'], ['exams', 'Exams'], ['resources', 'Resources'], ['plan', 'Plan'], ['results/conf', 'Confidence'], ['results', 'My results']];
     if (/^(topics|skills)$/.test(on)) on = 'map'; if (/^#results\/conf/.test(location.hash)) on = 'results/conf';
     return '<a class="brand" href="#home"><span class="gal" aria-hidden="true"></span>Cosmos</a><nav class="nav" aria-label="Main">' + L.map(function (x) { return '<a href="#' + x[0] + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '<button class="navtools" data-act="tools">Tools</button></nav>' +
       '<div class="me"><button class="who tl2" data-act="tools">Tools</button><span class="sty" role="img" aria-label="Story, off">Story<i></i></span><button class="who" data-act="me" aria-expanded="false" aria-label="' + esc(S.who) + '"><span class="wn">' + esc(S.who) + '</span><span class="d-av" aria-hidden="true">' + esc(S.who.charAt(0)) + '</span></button><button class="who more" data-act="nav" aria-expanded="false">Menu</button></div>';
