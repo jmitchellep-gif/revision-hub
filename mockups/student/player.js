@@ -203,10 +203,10 @@ window.Run = (function () {
       else h = '<div class="type nucl"><span class="two"><input class="big" data-f="A" inputmode="numeric" aria-label="Top number" autocomplete="off" value="' + esc(r && r.A || '') + '"><input class="big" data-f="Z" inputmode="numeric" aria-label="Bottom number" autocomplete="off" value="' + esc(r && r.Z || '') + '"></span><b>' + esc(M.fill(it.symbol, v)) + '</b></div>';
     }
     if (it.type === 'order') return stem + ordering(i, it, r, res, v);
-    if (it.type === 'columns') return beside(fig, stem) + '<div class="cols n' + it.columns.length + '">' + it.columns.map(function (c, k) { return '<div><h3>' + eq(c.q, v) + '</h3>' + choices(i, c.options, 'c' + k, r && r[k], res, v) + '</div>'; }).join('') + '</div>' + (fig ? '</div>' : '');
+    if (it.type === 'columns') return beside(fig, stem) + '<div class="cols n' + it.columns.length + (res ? '' : ' turns') + '">' + it.columns.map(function (c, k) { return '<div><h3>' + eq(c.q, v) + '</h3>' + choices(i, c.options, 'c' + k, r && r[k], res, v) + '</div>'; }).join('') + '</div>' + (fig ? '</div>' : '');
     if (it.type === 'twotier') {
       var two = p === 2 || res || r && r[0] != null;     // the reasons show as soon as the first part is answered, in space kept for them (John, 24 Dec)
-      return beside(fig, stem) + '<div class="cols n2"><div><h3>' + eq(it.tier1.q, v) + '</h3>' + choices(i, it.tier1.options, 't1', r && r[0], res, v, false) + '</div><div' + (two ? '' : ' class="later" inert') + '><h3>' + eq(it.tier2.q, v) + '</h3>' + choices(i, it.tier2.options, 't2', r && r[1], res, v, false, !two) + '</div></div>' + (fig ? '</div>' : '');
+      return beside(fig, stem) + '<div class="cols n2' + (res ? '' : ' turns') + '"><div><h3>' + eq(it.tier1.q, v) + '</h3>' + choices(i, it.tier1.options, 't1', r && r[0], res, v, false) + '</div><div' + (two ? '' : ' class="later" inert') + '><h3>' + eq(it.tier2.q, v) + '</h3>' + choices(i, it.tier2.options, 't2', r && r[1], res, v, false, !two) + '</div></div>' + (fig ? '</div>' : '');
     }
     if (it.type === 'spot') {     // the line is marked first, then everyone corrects the line that is really wrong; a diagnostic test marks nothing until the end, so it asks for the line only
       var solo = isDiag(run), lock = !solo && (p === 2 || res), wrongIdea = it.kind === 'Spot the misconception';
@@ -239,12 +239,12 @@ window.Run = (function () {
     var it = find(s), v = M.variantOf(it, s.v), d = run.done[i], half = it.type === 'spot' && !isDiag(run) && run.part[i] !== 2;
     if (d && d.suggest) return '<div class="say"><p class="mean">Did you mean <b>' + esc(d.suggest) + '</b>?</p></div><div class="act"><button class="line" data-act="no">No</button><button class="gold" data-act="yes">Yes</button></div>';
     if (d) return (it.type === 'spot' ? '<div class="say"></div>' : '<div class="say on" role="status">' + reason(it, v, d, run.resp[i]) + '</div>') + '<div class="act">' + verdict(d) + '<button class="gold" data-act="next">' + (end ? 'See your result' : 'Next question') + Art.icon('arrow') + '</button></div>';
-    return '<div class="say">' + (isDiag(run) ? (run.last == null ? '' : '<button class="quiet" data-act="undo">' + Art.icon('back') + 'Previous question</button>') : '') + '</div><div class="act"><button class="quiet" data-act="skip">I don\'t know</button><button class="gold" data-act="' + (half ? 'part' : 'check') + '"' + (answered(it, run.resp[i], run.part[i]) ? '' : ' disabled') + '>' + (isDiag(run) ? (Diagnostic.coming(run).length > 1 ? 'Next question' : 'See your result') : 'Check') + '</button></div>';
+    return '<div class="say">' + (isDiag(run) ? (run.last == null ? '' : '<button class="quiet" data-act="undo">' + Art.icon('back') + '<span>Previous question</span></button>') : '') + '</div><div class="act"><button class="quiet" data-act="skip">I don\'t know</button><button class="gold" data-act="' + (half ? 'part' : 'check') + '"' + (answered(it, run.resp[i], run.part[i]) ? '' : ' disabled') + '>' + (isDiag(run) ? (Diagnostic.coming(run).length > 1 ? 'Next question' : 'See your result') : 'Check') + '</button></div>';
   }
   function draw() {
     if (!run) return ''; if (run.learn) return Learn.frame();
     var i = run.pos, s = run.steps[i], n = run.steps.length, head = title(run), test = isDiag(run), gone = Object.keys(run.done).filter(function (k) { return !run.done[k].suggest; }).length, far = test ? gone / (gone + Diagnostic.coming(run).length) : (i + (run.done[i] || s.k !== 'q' ? 1 : 0)) / n;
-    return '<main class="wrap run" id="main"><section class="panel card" data-type="' + (s.k === 'q' ? find(s).type : s.k) + '"><header class="ph"><h1>' + (run.type === 'check' ? (window.Dash && n === Stu.RULES.quick ? 'Quick check' : Stu.W.check()) + '<span>' + esc(Stu.name(run.star)) + '</span>' : esc(head) + (test ? '<span>' + Stu.TOPICS[run.t] + '</span>' : '')) + '</h1>' +
+    return '<main class="wrap run" id="main"><section class="panel card" data-type="' + (s.k === 'q' ? find(s).type : s.k) + '"' + (test ? ' data-test' : '') + '><header class="ph"><h1>' + (run.type === 'check' ? (window.Dash && n === Stu.RULES.quick ? 'Quick check' : Stu.W.check()) + '<span>' + esc(Stu.name(run.star)) + '</span>' : esc(head) + (test ? '<span>' + Stu.TOPICS[run.t] + '</span>' : '')) + '</h1>' +
       '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + (test ? 100 : n) + '" aria-valuenow="' + (test ? Math.round(100 * far) : i + 1) + '" aria-label="' + (test ? 'Progress' : (i + 1) + ' of ' + n) + '"><i style="width:' + 100 * far + '%"></i></div><b class="of">' + (test ? 'Question ' + (gone + 1) : (i + 1) + ' of ' + n) + '</b><button class="line stp" data-act="stop">Stop</button></header>' +
       '<div class="bd">' + (s.k === 'q' ? body(i) : lesson(s)) + '</div><footer class="ft">' + foot(i) + '</footer></section></main>';
   }
@@ -275,8 +275,17 @@ window.Run = (function () {
   /** An equation stays on one line, on a phone too (John, 24 Dec): each list takes the largest size at which all its equations fit, the same size for the whole list. */
   var SENTENCE = /[,.;:?] |\b(?:is|are|was|the|an|so|because|gives|give|works|not|only|use|uses|it|its|than|and|that|to|by|has|have|a(?! [=+−×÷]))\b/i;
   /** Narrow columns: a phone, or a laptop with the tools open beside the question. */
+  /** On a phone a long question closes up, in up to three steps, until it ends above the buttons fixed at the bottom of the screen. */
+  function snug(c, bd, ft) {
+    var i = run.pos, r = run.resp[i], it = find(run.steps[i]), folds = it.type === 'twotier' || it.type === 'columns', states = [body(i)];
+    if (folds) { run.resp[i] = it.type === 'twotier' ? [0, null] : it.columns.slice(1).map(function () { return 0; }); states.push(body(i)); if (r === undefined) delete run.resp[i]; else run.resp[i] = r; }     // and as it will be with only the last part left
+    function over() { return states.some(function (h) { if (folds) { bd.innerHTML = h; oneLine(); } return bd.getBoundingClientRect().bottom + scrollY + ft.offsetHeight > innerHeight; }); }
+    c.style.minHeight = 0; for (var k = 1; k <= 3 && over(); k++) { c.classList.add('p' + k); oneLine(); }
+    if (folds) { bd.innerHTML = states[0]; oneLine(); } c.style.minHeight = '';
+  }
   function tight() { return innerWidth <= 760 || document.body.classList.contains('lt-open') && innerWidth > 1100; }
   function oneLine() {
+    var folds = document.querySelectorAll('.card .turns'); [].forEach.call(folds, function (t) { t.classList.add('all'); });     // measured with every answer showing
     [].forEach.call(document.querySelectorAll('.card .lines,.card .answers,.card .ord,.card .pile,.card .stem,.card .say.on'), function (l) {
       l.classList.remove('fit1'); l.style.fontSize = ''; [].forEach.call(l.querySelectorAll('.t,.eqn,.eq,.fbw'), function (e) { e.classList.remove('wrap1'); e.style.fontSize = ''; });
       [].forEach.call(l.querySelectorAll('.t'), function (t) { t.classList.toggle('nw', /[=+−×÷→]/.test(t.textContent) && t.textContent.length <= 58 && !SENTENCE.test(t.textContent)); }); [].forEach.call(l.querySelectorAll('.eqn'), function (e) { e.classList.toggle('wrap1', e.textContent.length > 44); }); hold(l);
@@ -290,13 +299,14 @@ window.Run = (function () {
       if (l.matches('.lines')) { if (wide()) { l.classList.remove('fit1'); l.style.fontSize = ''; } return; }
       parts().filter(out).forEach(function (e) { for (var q = px; out(e) && q > 12; q -= .5) e.style.fontSize = q + 'px'; if (out(e)) { e.classList.add('wrap1'); e.style.fontSize = ''; } });     // only the equation goes smaller still, never the words round it
     });
+    [].forEach.call(folds, function (t) { t.classList.remove('all'); });
   }
   /** Keep room for the longest reason, then use the roomiest layout that fits the screen. */
   function fit() {
     if (run && run.learn) return Learn.show(run, { keep: keep, finish: finish, stop: stopLesson });
     var c = document.querySelector('.card'); if (!c || !run) return;
     var s = run.steps[run.pos], bd = c.querySelector('.bd'), ft = c.querySelector('.ft'); if (!s) return;
-    c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'); ft.style.minHeight = ''; c.classList.toggle('tight', tight()); if (innerWidth <= 760) { if (s.k !== 'q') holdLesson(bd); return oneLine(); }
+    c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'p1', 'p2', 'p3'); ft.style.minHeight = ''; c.classList.toggle('tight', tight()); if (innerWidth <= 760) { if (s.k !== 'q') holdLesson(bd); oneLine(); return s.k === 'q' && !run.done[run.pos] && snug(c, bd, ft); }
     function measure() {
       if (s.k !== 'q' || find(s).type === 'spot' || isDiag(run)) return;
       var it = find(s), say = ft.querySelector('.say'), was = say.innerHTML, cls = say.className, act = ft.querySelector('.act'), acts = act.innerHTML, top = 0; say.className = 'say on'; ft.style.minHeight = '';
@@ -373,12 +383,14 @@ window.Run = (function () {
     if (!run || !e.target.closest('.card') || Date.now() - dropped < 60) return;
     var b = e.target.closest('[data-f],[data-act]'); if (!b || b.matches('input') || b.disabled) return;
     var i = run.pos, s = run.steps[i], f = b.dataset.f, n = +b.dataset.i, r = run.resp[i], a = b.dataset.act;
+    if (innerWidth <= 760 && b.matches('.turns .ans.on') && !b.closest('.turns>.again')) return b.closest('.turns>div').classList.add('again');     // on a phone a column folds to its answer, and a tap opens it again
     if (e.isTrusted && e.detail && Date.now() - moved < 450 && (a || f === 'fix')) return;     // a double-click never does the next step too
     if (f && run.done[i]) return;
     if (f) {
       var it = find(s), first = f === 't1' && !(r && r[0] != null);
       if (f === 'one') r = n;
       if (f === 'multi') { r = (r || []).slice(); var at = r.indexOf(n); if (at >= 0) r.splice(at, 1); else if (it.pick === 'all' || r.length < it.pick) r.push(n); }
+      if (b.closest('.turns')) moved = Date.now();     // the list folds as it is answered, so a second tap does nothing
       if (f === 't1' && !(r && r[0] === n)) r = [n, null];     // the first answer can change until the question is checked; its reason is then chosen again (John, 24 Dec)
       if (f === 't2') r = [r[0], n];
       if (/^c\d$/.test(f)) { r = (r || it.columns.map(function () { return null; })).slice(); r[+f[1]] = n; }
@@ -485,7 +497,7 @@ window.Run = (function () {
   }
   /** A lesson that has stopped helping today: it closes without marking the star as learned, and rests until tomorrow. True if a planned session is waiting. */
   function stopLesson() { var s = run.star; Stu.mine.rest[s] = Date.now(); run.over = true; keep(); run = null; Stu.save(); return Plan.stopped(s); }
-  function show() { Pages.draw(); }
+  function show() { Pages.draw(); if (innerWidth <= 760) scrollTo(0, 0); }
   document.addEventListener('pointerdown', onDown); document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', onUp); document.addEventListener('pointercancel', onUp);
   document.addEventListener('click', onClick); document.addEventListener('click', onStop); document.addEventListener('input', onInput); document.addEventListener('keydown', onKey);
   addEventListener('resize', function () { if (run) fit(); });

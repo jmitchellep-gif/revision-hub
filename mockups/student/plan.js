@@ -535,7 +535,7 @@ window.Plan = (function () {
 
   /* ---- the page ---- */
   function draw(view) {
-    view = view === 'week' || view === 'goals' ? view : 'today'; var L = [['today', "Today's session", '#plan'], ['week', 'My week', '#plan/week'], ['goals', 'Exams and goals', '#plan/goals']];
+    view = view === 'week' || view === 'goals' ? view : 'today'; var L = [['today', 'Today<span>\'s session</span>', '#plan'], ['week', 'My week', '#plan/week'], ['goals', 'Exams and goals', '#plan/goals']];
     return Pages.scene() + '<main class="wrap" id="main"><section class="panel plan ' + view + '"><nav class="tabs"' + (NEW && view === 'today' && live() ? ' hidden' : '') + ' aria-label="Planner">' + L.map(function (x) { return '<a href="' + x[2] + '"' + (x[0] === view ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav>' + (view === 'week' ? myWeek() : view === 'goals' ? goals() : today()) + '</section></main>';
   }
   /** Change the tests, from whichever page the pop-up was opened on, with that page's own Undo. */

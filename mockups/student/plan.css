@@ -90,3 +90,4 @@ button.tl{cursor:pointer}.tl.lift{position:relative;z-index:5;background:var(--l
 @media(max-width:760px){.pwh .gold:has(~.quiet~.quiet){width:100%}}
 .fin .rr{padding:5px 0}
 @media(max-width:360px){.plan .tabs a{white-space:normal}.plan .tabs{gap:6px;justify-content:space-between}}
+@media(max-width:760px){.plan .tabs{justify-content:space-between;gap:14px}.plan .tabs a{padding:4px 2px}.plan .tabs a span{display:none}}
