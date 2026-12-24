@@ -38,7 +38,7 @@ const quizQ = it => () => { const v = it.variants ? pick(it.variants) : {}, f = 
     q.a = ddMatch(it.columns.map((c, i) => [f(c.q), f(right[i])]), [...new Set(it.columns.flatMap(c => c.options.map(o => o.t)))].filter(t => !right.includes(t)).map(f)); }
   else { const eqs = steps(f(it.feedback)).filter(isEq), lhs = eqs.length ? eqs[eqs.length - 1].split(' = ')[0] : '';
     const unit = it.unit ? f(it.unit.show || '') : '', speed = it.star === 'S63' ? 'Orbital speed' : /velocity/.test(q.q) ? 'Velocity' : 'Speed';
-    const label = lhs === 'v' ? speed : lhs === 'u' ? 'Starting ' + speed.toLowerCase() : SYMBOL[lhs] || (/^[A-Z][a-z]+( [a-z]+){0,2}$/.test(lhs) ? lhs : BYUNIT[unit] || 'Answer');
+    const label = lhs === 'λ' ? 'Wavelength' : unit === '°' && /^[irc]$/.test(lhs) ? {i:'Angle of incidence', r:'Angle of refraction', c:'Critical angle'}[lhs] : lhs === 'v' ? speed : lhs === 'u' ? 'Starting ' + speed.toLowerCase() : SYMBOL[lhs] || (/^[A-Z][a-z]+( [a-z]+){0,2}$/.test(lhs) ? lhs : BYUNIT[unit] || 'Answer');
     q.a = {type:'num', v:+v.answer, tol:Math.abs(v.answer)*.005, unit, label};
     const first = eqs.find(l => !/\d/.test(l)); if(first) q.hint = first.replace(/\.$/, '').replace(/^[a-z](?=[a-z])/, x => x.toUpperCase()) + '.'; }
   return q; };

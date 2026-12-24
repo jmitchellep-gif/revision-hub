@@ -250,3 +250,16 @@ On a phone an answer choice must not contain bold words: each piece of text beco
 - **Pressure (S39)**, `matter/pressure.js`, codes QES. A box on foam, a drawing pin and footwear on snow. How far things sink is ours and only shows the order.
 - **Pressure in liquids and gases (S40)**, `matter/fluids.js`, codes QLS. A sensor turned in all directions, a sensor lowered in three liquids (record and plot), and a bottle with holes.
 - `core/plot.js`: a graph axis can carry a `short` name, used only when its table column is too narrow for the full one.
+
+## The whole Waves Lab in the new format (LIVE 25 Dec 2026)
+
+All ten Waves simulations now follow "Wave basics, new version". Each group went through a fresh review; every Blocker, Must fix and Should fix was dealt with.
+
+- **What every section shares:** one scene fills the bench with no boxes round it; readings go in a row under the picture; amber dots mark what can be dragged; 7 or 8 information cards, each with its own small drawing, which Learn uses again (`pic(n)`).
+- **EM spectrum (S25):** drag along the spectrum, or drag the thermometer or the fluorescent card; the readings stay beside each colour. `wvVals()` draws a row of values under any picture.
+- **Uses and dangers (S26):** one line under the picture says whether the wave does the job, and why.
+- **Refraction (S28), Total internal reflection (S29):** drag the ray box, or the light round the block. The angle labels sit just outside the protractor.
+- **Hearing (S73):** drag along the scale, the second person or the second microphone. `haRow()` draws the readings.
+- **Oscilloscope (S74):** Measure puts two lines on the screen and counts squares; two new Learn steps (mark one wave; several waves for a more accurate period).
+- **Lesson:** a section with its own `pointer()` that can also plot must start with `if(this.plot) return this.plot.pointer(e, x, y);`.
+- **Ours, easy to change:** indigo is named as a colour but not drawn as its own band in the prism picture.

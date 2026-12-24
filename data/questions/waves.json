@@ -14580,17 +14580,17 @@
     {
      "t": "{B}, {a}, {c}",
      "ok": false,
-     "why": "{A} has a shorter wavelength than {b}, so it comes first."
+     "why": "The wavelength of {a} is shorter than that of {b}, so {b} can't come first."
     },
     {
      "t": "{B}, {c}, {a}",
      "ok": false,
-     "why": "{A} has the shortest wavelength of the three, so it comes first."
+     "why": "The wavelength of {a} is the shortest of the three."
     },
     {
      "t": "{C}, {a}, {b}",
      "ok": false,
-     "why": "{C} has the longest wavelength of the three, so it comes last."
+     "why": "The wavelength of {c} is the longest of the three."
     }
    ],
    "feedback": "In order of increasing wavelength: gamma rays, x-rays, ultraviolet, visible light, infrared, microwaves, radio waves. Frequency goes the other way.",
