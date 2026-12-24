@@ -7,3 +7,5 @@ Only mock-ups John has approved, each with the date he approved it.
 | 24 Dec 2026 | [Student dashboard, story off, version 2](../briefs/2026-12-24-student-dashboard-refinement-chatgpt/student-theme-preview-v2-story-off.html) (as at commit [bfd5dc4](https://github.com/jmitchellep-gif/revision-hub/blob/bfd5dc4/design-collaboration/briefs/2026-12-24-student-dashboard-refinement-chatgpt/student-theme-preview-v2-story-off.html)) | Layout, colours and wording, for a working prototype. The live student page stays until John has tried it | [Seven small faults](../reviews/2026-12-24-student-dashboard-v2-review-claude.md) |
 
 The approved mock-up stays where it is, unchanged. Any redesign goes in a new file.
+
+**Changed since:** on 24 Dec John asked for a simpler Physics knowledge panel, so the [prototype](https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe) now differs from version 2 there. His words are in [`decisions.md`](../decisions.md).
