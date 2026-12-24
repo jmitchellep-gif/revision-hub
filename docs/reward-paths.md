@@ -122,7 +122,7 @@ All 40 rewards live in one collection that students can open at any time and loo
 - **Old card sets merged in:** Launch pad and Mission patches are now Rocketry; Telescope eyes, the % milestones and the probe postcards are now Space images.
 - **Old card sets dropped:** fact cards, Sounds of space and secret finds, unless John wants them back.
 - **Quotes:** the three running sets of about 8 become one set of 8.
-- **Unchanged:** discoveries (18) and the blueprint cutaways belong to topics and core skills.
+- **On hold:** discoveries (John, 24 Dec). The blueprint cutaways are suggested to be dropped.
 
 ## Guesses to check
 
