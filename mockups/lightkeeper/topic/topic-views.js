@@ -731,7 +731,7 @@ function partClick(e, s, pid){
 
 /* ---------- Topic review (timed) ---------- */
 // Section A: one of our own questions per spec point (multiple choice, typed or calculation), auto-marked.
-// Section B: released exam parts, about as many marks again, one star after another. ~1 min per mark, 25% extra time.
+// Section B: released exam parts, about as many marks again, one star after another. timed at the real papers' rate (examMins), plus extra time.
 // The clock stops at Submit; marking is never timed (John, 16 Dec). The timer can be paused (the questions hide) or
 // turned off (John, 23 Dec); time running out doesn't end the test: answers first given after it are marked so.
 var RV = null, RVS = {};   // the test on screen; the topic review and the paper keep their own, so leaving one never loses the other
