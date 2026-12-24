@@ -179,7 +179,8 @@ function html(){const tabs=[["calc","Calculator"],["paper","Equations"],["book",
  :TOOL===1?`<div class="ltseg"><button data-eqv="eq" aria-pressed="${EQV==="eq"}">Exam equation list</button><button data-eqv="units" aria-pressed="${EQV==="units"}">Units and prefixes</button></div>${EQV==="units"?`<div class="ltlist"><p class="cap" style="margin:0 0 8px">Not part of the exam booklet.</p>${UNITS.map(([g,L])=>`<h3 class="eqh">${g}</h3><table class="units">${L.filter(r=>!r[3]||ROUTE()==="4PH1").map(([q,n,sy,po])=>`<tr${po?' class="po"':""}><td>${q}${po?' <span class="cap">Physics only</span>':""}</td><td>${n}</td><td class="sym">${sy}</td></tr>`).join("")}</table>`).join("")}<h3 class="eqh">Prefixes</h3><table class="units">${PREF.map(([n,sy,v])=>`<tr><td>${n}</td><td class="sym">${sy}</td><td class="sym">${v}</td></tr>`).join("")}</table></div>`:bookletHTML()}`
  :specHTML()}</div>`}
 function render(){const d=$("#ltDrawer");if(d){d.innerHTML=html();if(TOOL===0)cShow()}}
-function open(i){if(i!=null)TOOL=i;save();let d=$("#ltDrawer");if(!d){d=document.createElement("aside");d.id="ltDrawer";d.className="drawer lt";d.setAttribute("aria-label","Tools");document.body.appendChild(d)}
+/* open(tool, topic): a topic (1-8) opens the Specification on that topic */
+function open(i,tp){if(i!=null)TOOL=i;if(tp>=1&&tp<=8)TOPIC=tp;save();let d=$("#ltDrawer");if(!d){d=document.createElement("aside");d.id="ltDrawer";d.className="drawer lt";d.setAttribute("aria-label","Tools");document.body.appendChild(d)}
  if(!d.classList.contains("open"))BACK=document.activeElement;render();requestAnimationFrame(()=>{d.classList.add("open");document.body.classList.add("lt-open");const f=d.querySelector("[data-tool][aria-selected=true]")||d.querySelector("button");if(f)f.focus()})}
 let BACK=null;
 /* beside the page, not over it: laptops, on pages with the tool rail and on the student view's question pages, except while the wide equation list covers the question */

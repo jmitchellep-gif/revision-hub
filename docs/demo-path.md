@@ -1,6 +1,6 @@
 # Demo path (staff demo, Tue 5 Jan 2027)
 
-Strand 1, version 1, Thu 17 Dec 2026. **Draft for John's OK.** What a staff member sees, in order, and which made-up student shows each part. The "Today" column is what the site does now; each gap names the strand-1 task that fixes it.
+Strand 1, version 2, Thu 24 Dec 2026 (version 1: Thu 17 Dec). **Draft for John's OK.** What a staff member sees, in order, and which made-up student shows each part. The "Today" column is what the site does now; each gap names the strand-1 task that fixes it.
 
 Two ways it gets used on the day:
 
@@ -17,9 +17,9 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 | 2 | Sam (brand new) | Opening (`moment.html?m=opening`) | Sarah Williams quote over the night launch site, then the welcome | Continue | Works |
 | 3 | Sam | Choose a target grade (profile pop-up) | What the target does and doesn't change | Pick a grade | Works |
 | 4 | Sam | Earth Home (`home-7.html`) | Night launch site: empty pad, dark plinths, telescope, field cabin | Rocket on the pad | **Gap:** rocket shows a "real hub" message, doesn't open (this build fixes it) |
-| 5 | Priya (3 weeks in) | Earth Home | A few plinths lit, a fading star in Needs you, rocket half built | Telescope or Galaxy | Works |
-| 6 | Priya | Star chart (`chart.html`) | White points on black, explored arms brighter, one fading star | Radioactivity arm, then a star | **Gap:** telescope opens the grainy colour map, not the star chart (this build fixes it) |
-| 7 | Priya | Radioactivity star page (`topic/radioactivity.html`) | A Star check on that star | Back | Works (strand 3 owns the page) |
+| 5 | Priya (3 weeks in) | Earth Home | A few plinths lit, a fading star in Needs you (a 5-question quick check), rocket half built | Telescope or Galaxy | Works. The quick check opens the question page until the new one is linked |
+| 6 | Priya | Star chart (`chart.html`) | White points on black, explored arms brighter, one fading star | A Radioactivity star (opens the arm), then the same star again, or the arm's name | Works (24 Dec: the second click opens the star the name box shows) |
+| 7 | Priya | Radioactivity star page (`topic/radioactivity.html`) | The star's Learn, Quiz and Exam questions. Its Star check is 10 questions in the Radioactivity Lab (John, 24 Dec) | Back | Strand 3 owns the page; its "Start the check" still opens the old question page |
 | 8 | Priya | Rocket (`rocket.html`) | Task list builds parts, tower plaques, fuel gauge | Demo: Fuelled, then Launch | Works, **but** no way back to Home (this build), old launch stills (tasks 7, 8) |
 | 9 | Priya | Launch | Lift-off to orbit, then looking back: the Pale Blue Dot (photo, Sagan's words, his reading), then on board | Continue, Done | Works with the old rocket art; Sagan's text and recording wait for John (`pale-blue-dot.js`, LINES and AUDIO) |
 | 10 | Leo (launched) | Shutters (`moment.html?m=shutters`) | The shutters part on the colour galaxy | Done | Works (the Pale Blue Dot moved to the launch, John 22 Dec) |
@@ -28,7 +28,8 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 | 13 | Maya (exam-ready) | Colour galaxy | Five arms finished, core bright from her core skills | Demo: Finish a topic | Works; moment ends on the book that arm earns (a book comes when every star on an arm is lit) |
 | 14 | Maya | Collection (field cabin / Collection) | 7 books, 8 artefacts, quote cards earned | A book | Shelf works; book opening and card packs owned by strand 5 |
 | 15 | Maya | Story mode off (`home-plain.html`) | Same student as a plain revision tool, no game | Story mode on | Works |
-| 16 | Teacher | Teacher view (`hub/demo.html`) | A made-up class: who is secure in each topic, who needs a look | Back | Works (strand 8 owns it) |
+| 15a | Chloe | New student dashboard (`mockups/student/dashboard.html?as=chloe`, "Student dashboard" on the front page) | The newer student view: a suggested revision session, every topic and the core skills on one page, with Map, Exams and My results tabs | Back | Works (the student view strand owns it). Whether it replaces Home or story off is John's decision |
+| 16 | Teacher | Teacher view (`hub/demo.html`) | A made-up class: each student's progress by topic, who needs a look | Back | Works (strand 8 owns it) |
 | 17 | none | Closing (`moment.html?m=closing`) | A finished galaxy in full colour, then the Pale Blue Dot, then the Cosmos name | Continue | Works; Sagan's words and reading appear once John supplies them |
 
 ## 2. Everything else, within 2 clicks of Home
