@@ -33,7 +33,7 @@
     list.push({ star: rung.point, kind, part: rung.id, got, of, pass, auto: true, date: today(), t: Date.now(), who: WHO });
     save('lk-skills-results', list);
   }
-  /** a Skill check: scored out of 10 like a Star check, no pass mark; asked = [question id, 1 or 0] so a miss can come back with new numbers */
+  /** a Skill check: scored out of COSMOS_CHECK.LENGTH, no pass mark; asked = [question id, 1 or 0] so a miss can come back with new numbers */
   function recordCheck(c, items, ans) {
     const list = load('lk-skills-results', []), asked = items.map((it, j) => [it.id, right(it, ans[j]) ? 1 : 0]);
     list.push({ star: c.point, kind: 'Skill check', part: c.id, got: asked.filter(a => a[1]).length, of: items.length, auto: true, date: today(), t: Date.now(), who: WHO, asked });
@@ -127,7 +127,7 @@
     }).join(''), s1 = (CHECKS.S1 ? '<h2>S1 Calculations</h2><div class="sub">Skill checks</div>' + CHECKS.S1.points.map(id => {
       const c = CHECKS[id], last = checksOf(c).pop();
       return '<a class="item' + (id === cur ? ' on' : '') + '" href="#check/' + id + '"><span class="id">' + id + '</span><span class="nm">' + esc(c.name) + '</span>' +
-        '<span class="mk' + (last ? '' : ' none') + '">' + (last ? last.got + '/' + last.of : '0/10') + '</span></a>';
+        '<span class="mk' + (last ? '' : ' none') + '">' + (last ? last.got + '/' + last.of : '0/' + (CHECKS.LENGTH || 5)) + '</span></a>';
     }).join('') : '');
     // the group the student is in comes first, so on a phone its strip starts with it
     n.innerHTML = (/^S/.test(cur) ? s1 + s2.replace('<h2>', '<h2 class="other">') : s2 + s1.replace('<h2>', '<h2 class="other">')) + '<h2 class="other">Other skills</h2>' + OTHER.filter(o => !(CHECKS.S1 && o[0] === 'S1')).map(o =>
@@ -323,7 +323,7 @@
     return '<section class="box tbox">' + qitem(it, j, itemBody(it, j, false), foot, false) + '</section>';
   }
 
-  /* ---- Skill check: one skill point, 10 questions, marked at the end like a Test, scored out of 10 for the Quizzes bar ---- */
+  /* ---- Skill check: one skill point, CHECKS.LENGTH questions, marked at the end like a Test, its score feeds the Quizzes bar ---- */
   function checkHead(c) {
     return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + c.id + '</span>' + esc(c.name) + '</h1></div></div>';
   }

@@ -1,5 +1,5 @@
-/* Skill checks for S1 Calculations: one short check per skill point, 10 questions, with fresh numbers each time.
-   A check plays the part a Star check plays for a topic: its score (out of 10) feeds the skill's Quizzes bar.
+/* Skill checks for S1 Calculations: one short check per skill point, C.LENGTH questions (5), with fresh numbers each time.
+   A check plays the part a Star check plays for a topic: its score feeds the skill's Quizzes bar.
    window.COSMOS_CHECK[point] = { id, name, items(r) }   r = a seeded random number function (skills.js)
    Each item is a skills.js item ('num' or 'choice') with an id of its own (point-template) so a missed question can
    come back later with new numbers, and no figure: these are worked without a graph.
@@ -7,6 +7,7 @@
 (function () {
   'use strict';
   const C = window.COSMOS_CHECK = window.COSMOS_CHECK || {};
+  C.LENGTH = 5;   // questions in a Skill check. John, 24 Dec: 10 in a lab, a simple 5-question check when it is just a quiz. Change it here only
   C.fmt = v => num(v);
   const pick = (r, a) => a[Math.floor(r() * a.length)];
   function shuffle(r, a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -33,8 +34,8 @@
   /** ten items from the templates, shared out evenly, never the same question twice, in a mixed order */
   function ten(r, T) {
     // key: the numbers a question is built on, so a question never gives away another's answer (12 km in m, 12 000 m in km)
-    const keys = Object.keys(T), cap = Math.ceil(10 / keys.length), out = [], used = {}, seen = {};
-    for (let tries = 0; out.length < 10 && tries < 500; tries++) {
+    const keys = Object.keys(T), cap = Math.ceil(C.LENGTH / keys.length), out = [], used = {}, seen = {};
+    for (let tries = 0; out.length < C.LENGTH && tries < 500; tries++) {
       const k = keys[out.length < keys.length ? out.length : Math.floor(r() * keys.length)];
       if ((used[k] || 0) >= (T[k].max || cap)) continue;
       const it = T[k](r); if (seen[it.stem] || it.key && seen['k:' + it.key] || (used[it.id] || 0) >= (MAX[it.id] || 10) || it.group && (used['g:' + it.group] || 0) >= 2) continue;

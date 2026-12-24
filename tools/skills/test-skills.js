@@ -67,14 +67,14 @@ for (const id in R) for (let s = 1; s <= 400; s++) {
   if (new Set(tst.map((it) => it.stem + it.answer)).size < tst.length) bad.push(id + ' seed ' + s + ' Test repeats a question');
   [].concat(rec, L.spot(r), L.doit(r), tst).forEach((it, i) => check(it, id + ' seed ' + s + ' item ' + i));
 }
-// Skill checks (checks-s1.js): ten questions, each with an id, nothing repeated, answers short enough to type, the
+// Skill checks (checks-s1.js): COSMOS_CHECK.LENGTH questions, each with an id, nothing repeated, answers short enough to type, the
 // right choice spread over the letters, and check-list.js naming exactly the checks that exist
 for (const f of ['checks-s1.js', 'check-list.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
 const window = ctx.window, CK = window.COSMOS_CHECK, ckKeys = {};
 if (JSON.stringify(window.COSMOS_SKILL_CHECKS) !== JSON.stringify(CK.S1.points)) bad.push('check-list.js does not match the checks built: ' + CK.S1.points.join(', '));
 for (const pt of CK.S1.points) for (let s = 1; s <= 300; s++) {
   const its = CK[pt].items(rng(s)), w = pt + ' seed ' + s;
-  if (its.length !== 10) bad.push(w + ' has ' + its.length + ' questions');
+  if (its.length !== CK.LENGTH) bad.push(w + ' has ' + its.length + ' questions');
   if (new Set(its.map((it) => it.stem)).size < its.length) bad.push(w + ' repeats a question');
   its.forEach((it) => { n++;
     if (!it.id || it.id.indexOf(pt + '-') !== 0) bad.push(w + ' question without its id: ' + it.stem);
