@@ -354,3 +354,22 @@ window.addEventListener("hashchange", route);
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-uc]"); if (b){ e.preventDefault(); uc(b.dataset.uc); }
 });
+/* With the story off on pages opened from the student site (coordinator, 24 Dec), the student dashboard's words:
+   "Star check" -> "Check", "star" -> "key idea". Only the page's own words change: question text, mark schemes,
+   Learn cards and printed papers (an Astrophysics question is about real stars) are left alone. */
+(function(){ if (!SITE || STORY) return;
+  var KEEP = ".qtext,.stem,.prev,.opts,.opt,.ms,.ans,.marking,.kicard,.worked,.ex li .q,.qtab,.pdoc,.src,.pans,.fbw,textarea,input,script,style";
+  var cap = function(w, r){ return w.charAt(0) === w.charAt(0).toUpperCase() ? r.charAt(0).toUpperCase() + r.slice(1) : r; };
+  // a key idea's own name keeps its words ("Star colour and temperature" is about real stars)
+  var NAMES = (window.LK_STARS_ALL || S).map(function(x){ return x.name || x.n; }).filter(function(n){ return n && /\bstars?\b/i.test(n); })
+    .sort(function(x, y){ return y.length - x.length; }).map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+  var NRE = NAMES.length ? new RegExp("(" + NAMES.join("|") + ")", "i") : null;
+  function words(t){ if (NRE){ var parts = t.split(NRE); if (parts.length > 1) return parts.map(function(x, i){ return i % 2 ? x : words1(x); }).join(""); } return words1(t); }
+  function words1(t){ return t.replace(/\b(star) check(s?)\b/gi, function(m, a, s){ return cap(a, "check") + s; })
+    .replace(/\bstars\b/gi, function(m){ return cap(m, "key ideas"); }).replace(/\bstar\b(?!-)/gi, function(m){ return cap(m, "key idea"); }); }
+  function walk(root){ var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: function(n){ return n.parentElement && n.parentElement.closest(KEEP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }}), n;
+    while ((n = w.nextNode())){ if (/\bstars?\b/i.test(n.nodeValue)){ var v = words(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
+    root.querySelectorAll("[title],[aria-label]").forEach(function(e){ if (e.closest(KEEP)) return; ["title", "aria-label"].forEach(function(a){ var v = e.getAttribute(a); if (v && /\bstars?\b/i.test(v)) e.setAttribute(a, words(v)); }); }); }
+  var busy = false, run = function(){ if (busy) return; busy = true; ["main", "nav"].forEach(function(id){ var e = document.getElementById(id); if (e) walk(e); }); busy = false; };
+  var mo = new MutationObserver(function(){ mo.disconnect(); run(); start(); }), start = function(){ ["main", "nav"].forEach(function(id){ var e = document.getElementById(id); if (e) mo.observe(e, {childList: true, subtree: true, characterData: true}); }); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ run(); start(); }); else { run(); start(); } })();
