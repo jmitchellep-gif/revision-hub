@@ -87,7 +87,7 @@ window.Pages = (function () {
     return '<ol class="path' + (S.story() ? '' : ' flat') + '" aria-label="Stages">' + words.map(function (w, i) { var at = i === now; return '<li class="' + (at ? 'at' : i < now ? 'past' : '') + '"' + (at ? ' aria-current="step"' : '') + '>' + (S.story() ? Art.night : Art.stage)({ stage: window.Dash && i === 2 ? 3 : i, fading: at && L.fading }) + '<span>' + w + '</span></li>'; }).join('') + '</ol>';
   }
   function star(id) {
-    var s = S.by[id], L = S.life()[id], t = S.task(L.fading ? 'review' : 'check', id, L.fading ? (L.failed ? 'missed' : 'due') : L.stage === 2 ? 'raise' : ''), c = S.lastCheck(id), P = S.mine.open, lab = (COSMOS_LAB(s.t, id));
+    var s = S.by[id], L = S.life()[id], t = S.task(L.fading ? 'review' : 'check', id, L.fading ? (L.failed ? 'missed' : 'due') : L.stage === 2 ? 'raise' : ''), c = S.lastCheck(id), P = S.mine.open, lab = Pages.lab(s.t, id);
     var ex = S.onStar(id).filter(function (r) { return r.kind === 'Exam question'; }), g = 0, o = 0; ex.forEach(function (r) { g += r.got; o += r.of; });
     var weak = S.mine.weak.filter(function (w) { return w.star === id; })[0];
     var open = P && P.star === id && P.step !== 'practise' ? P.step : weak || window.Dash && !L.tries && !L.stage || (L.stage < 2 && L.tries && L.pct < 50) || S.shorts(s.t).indexOf(id) >= 0 && S.lesson(id).kind === 'learn' ? 'learn' : L.stage === 3 && !L.fading ? 'exam' : 'check';
@@ -103,7 +103,7 @@ window.Pages = (function () {
       '<main class="wrap" id="main"><section class="panel star"><div class="cf"><h2>Confidence</h2>' + (window.Dash ? rated(L.level, id, s.t) : rate(L.level, id)) + (window.Dash ? link('#results/quiz/' + s.t + '/' + id, 'Your results' + I('go'), 'quiet res') : '<button class="quiet res" data-act="results" data-star="' + id + '">Your results' + I('go') + '</button>') + '</div>' +
       step('learn', 'Learn', learn) + step('check', 'Check', '<div class="ck"><div>' + chk + '</div>' + path(L) + '</div>') + step('exam', 'Exam questions', exm) + '</section></main>';
   }
-  function COSMOS_LAB(t, id) { var m = window.COSMOS_LAB_MAP && COSMOS_LAB_MAP[S.SLUGS[t]], l = m && m.stars && m.stars[id]; return l && l[0] ? { name: l[0].name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + l[0].sim + '&mode=explore&from=' + id } : null; }
+  function lab(t, id) { var m = window.COSMOS_LAB_MAP && COSMOS_LAB_MAP[S.SLUGS[t]], l = m && m.stars && m.stars[id]; return l && l[0] ? { name: l[0].name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + l[0].sim + '&mode=explore&from=' + id } : null; }
   function rating(t) {
     var L = S.life(), st = S.starsOf(t);
     return head(S.TOPICS[t], '<a href="#topic/' + t + '">' + Art.topic(t) + S.TOPICS[t] + '</a>').replace('<h1 tabindex="-1">' + S.TOPICS[t], '<h1 tabindex="-1">Rate your confidence') +
@@ -223,7 +223,7 @@ window.Pages = (function () {
     if (p === 'run') { if (!Run.now() && !Run.resume()) { location.replace('#home'); return; } if (Stu.starting) return draw(); out = Run.draw(); }
     else { if (Run.now()) Run.leave();
       if (p === 'topics') out = topics(); else if (p === 'topic' && S.TOPICS[+a]) out = topic(+a); else if (p === 'star' && S.by[a]) out = star(a); else if (/^(notes|cards)$/.test(p) && COSMOS_NOTES[a]) out = Learn.page(p, a); else if (p === 'rate' && S.TOPICS[+a]) out = rating(+a); else if (p === 'result') out = result();
-      else if (p === 'diagnostic' && S.TOPICS[+a]) { out = Diagnostic.draw(+a, { head: head, gold: gold, other: other }); if (!out) { location.replace('#topic/' + a); return; } } else if (p === 'exams') { out = window.Dash && window.StudentExams ? StudentExams.page(h.slice(1)) : examsPage(+a); on = 'exams'; } else if (p === 'labs') { out = labs(); on = 'labs'; } else if (p === 'skills') { out = skills(); on = 'skills'; } else if (p === 'plan') { out = Plan.draw(a); on = 'plan'; } else if (p === 'galaxy' && S.story()) { Galaxy.before(); out = Galaxy.draw(+a); on = 'galaxy'; } else if (window.Dash && p === 'map') { out = TopicMap.page(h[1]); on = 'map'; } else if (window.Dash && p === 'results') { out = Dash.results(h[1], h[2], LK_STAR(h[3])); on = 'results'; } else { out = window.Dash ? Dash.home() : home(); on = 'home'; } }
+      else if (p === 'diagnostic' && S.TOPICS[+a]) { out = Diagnostic.draw(+a, { head: head, gold: gold, other: other }); if (!out) { location.replace('#topic/' + a); return; } } else if (p === 'exams') { out = window.Dash && window.StudentExams ? StudentExams.page(h.slice(1)) : examsPage(+a); on = 'exams'; } else if (p === 'labs') { out = labs(); on = 'labs'; } else if (p === 'skills') { out = skills(); on = 'skills'; } else if (p === 'plan') { out = Plan.draw(a); on = 'plan'; } else if (p === 'galaxy' && S.story()) { Galaxy.before(); out = Galaxy.draw(+a); on = 'galaxy'; } else if (window.Dash && p === 'map') { out = TopicMap.page(h[1], h[2]); on = 'map'; } else if (window.Dash && p === 'results') { out = Dash.results(h[1], h[2], LK_STAR(h[3])); on = 'results'; } else { out = window.Dash ? Dash.home() : home(); on = 'home'; } }
     if (Plan.live() && (p === 'run' || p === 'result' || p === 'rate')) on = window.Dash ? 'home' : 'plan';
     bar(on); document.body.className = 'p-' + p + (S.story() ? '' : ' plain') + (document.body.classList.contains('lt-open') ? ' lt-open' : ''); $('#page').innerHTML = out;
     if (p === 'run') { Run.fit(); var box = document.querySelector('.card input'); if (box && innerWidth > 760) box.focus({ preventScroll: true }); }
@@ -277,5 +277,5 @@ window.Pages = (function () {
   addEventListener('storage', function (e) { if (e.key === 'lk-papers' && /^#exams/.test(location.hash) && !$('.veil,.menu')) draw(); });     // a paper finished in another tab
   addEventListener('hashchange', function () { shut(); draw(); var h = $('#page h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });
   document.addEventListener('DOMContentLoaded', draw);
-  return { draw: draw, pop: pop, shut: shut, rate: rate, scene: scene, head: head, LEVELS: LV };
+  return { draw: draw, lab: lab, pop: pop, shut: shut, rate: rate, scene: scene, head: head, LEVELS: LV };
 })();

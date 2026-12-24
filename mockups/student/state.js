@@ -180,7 +180,7 @@ window.Stu = (function () {
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
     save: save, life: life, latest: latest, lastCheck: lastCheck, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
-    tasks: tasks, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, minutes: minutes, load: load, LEARN: LEARN,
+    learnMins: learnMins, tasks: tasks, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, minutes: minutes, load: load, LEARN: LEARN,
     setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };
 })();
