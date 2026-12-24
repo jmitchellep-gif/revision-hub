@@ -100,8 +100,15 @@ if(S){
     row(s.id,first,"Star check",5,5);rv.forEach((d,i)=>row(s.id,first-d,"Star check",i%2?5:4,5))}});
   API.results=R}
 
- API.rocket=API.launched?{p:ALLPARTS,lit:Math.max(c.lit,15)}:{p:S.parts.concat(MOD.parts||[]),lit:c.lit};
+ /* rocket parts are built by doing the setup tasks for real (each page calls LK_STUDENT.used(key) at the moment it is done), or found in
+    what the student has saved: a profile target, every star rated, a lab check, a Star check, an exam question, a core skill result */
+ const USE_PART={target:"1",board:"2",rated:"3",spec:"4",eq:"5",calc:"6",arm:"7",dates:"8",sim:"9",exam:"10",check:"11",skill:"12",spot:"13",scope:"14",times:"15"};
+ const FOUND=(()=>{const f=[];try{const pr=getJ("lk-profile",{}),rt=getJ("lk-rate5",{});if(pr.target)f.push("1");if(pr.board&&get("lk-route"))f.push("2");if(window.LK_STARS&&LK_STARS.length&&LK_STARS.every(x=>rt[x.id]))f.push("3");
+  Object.keys(localStorage).filter(k=>/^lk-.+-results$/.test(k)).forEach(k=>{const rows=getJ(k,[]);if(!Array.isArray(rows)||!rows.length)return;if(k==="lk-skills-results")f.push("12");
+   rows.forEach(r=>{if(r.kind==="Lab check")f.push("9");if(r.kind==="Star check"||r.kind==="Lab check")f.push("11");if(r.kind==="Exam question")f.push("10")})})}catch(e){}return f})();
+ API.rocket=API.launched?{p:ALLPARTS,lit:Math.max(c.lit,15)}:{p:[...new Set(S.parts.concat(MOD.parts||[],FOUND))],lit:c.lit};
  API.addPart=id=>{(MOD.parts=MOD.parts||[]).includes(id)||MOD.parts.push(id);saveMod()};
+ API.used=k=>{const id=USE_PART[k];if(id)API.addPart(id)};
  API.setLaunched=()=>{MOD.launched=true;saveMod()};
  API.setShutters=()=>{MOD.launched=true;MOD.shutters=true;saveMod()};
 }

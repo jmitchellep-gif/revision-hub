@@ -168,7 +168,10 @@ function lkRoute(h){const m=String(h).match(/star-(S\d+)/);if(m&&LK_TOPIC_PAGE(m
  if(tp&&!m){const t=+tp[1],f=S.find(s=>s.t===t),pg=f&&LK_TOPIC_PAGE(f.id);if(pg){location.href=pg.split("#")[0];return}if(HK.openTopic){HK.openTopic(t);return}}
  uc(m?((S.find(s=>s.id===m[1])||{}).n||W("star")):tp&&TOPICS[+tp[1]-1]?TOPICS[+tp[1]-1].n:W("star"))}
 addEventListener("message",e=>{if(e.data&&e.data.lkNav)lkRoute(e.data.lkNav)});
-addEventListener("hashchange",()=>{const h=location.hash;if(!/^#(star|realm|topic)-/.test(h))return;history.replaceState(null,"",location.pathname+location.search);lkRoute(h)});
+/* #profile and #tool-0/1/2 open the profile or a tool on Home (the rocket's setup tasks link here) */
+function lkOpenHash(){const h=location.hash,t=h.match(/^#tool-([0-2])$/);if(h==="#profile"&&window.LKP){history.replaceState(null,"",location.pathname+location.search);LKP.open();return true}if(t&&window.LKT){history.replaceState(null,"",location.pathname+location.search);LKT.open(+t[1]);return true}return false}
+addEventListener("load",()=>setTimeout(lkOpenHash,300));
+addEventListener("hashchange",()=>{if(lkOpenHash())return;const h=location.hash;if(!/^#(star|realm|topic)-/.test(h))return;history.replaceState(null,"",location.pathname+location.search);lkRoute(h)});
 document.body.classList.toggle("plain",!STORY);
 
 /* ---- small shared renderers ---- */

@@ -180,7 +180,7 @@ function html(){const tabs=[["calc","Calculator"],["paper","Equations"],["book",
  :specHTML()}</div>`}
 function render(){const d=$("#ltDrawer");if(d){d.innerHTML=html();if(TOOL===0)cShow()}}
 /* open(tool, topic): a topic (1-8) opens the Specification on that topic */
-function open(i,tp){if(i!=null)TOOL=i;if(tp>=1&&tp<=8)TOPIC=tp;save();let d=$("#ltDrawer");if(!d){d=document.createElement("aside");d.id="ltDrawer";d.className="drawer lt";d.setAttribute("aria-label","Tools");document.body.appendChild(d)}
+function open(i,tp){if(i!=null)TOOL=i;window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used(["calc","eq","spec"][TOOL]);/* a rocket part: first use of each tool */if(tp>=1&&tp<=8)TOPIC=tp;save();let d=$("#ltDrawer");if(!d){d=document.createElement("aside");d.id="ltDrawer";d.className="drawer lt";d.setAttribute("aria-label","Tools");document.body.appendChild(d)}
  if(!d.classList.contains("open"))BACK=document.activeElement;render();requestAnimationFrame(()=>{d.classList.add("open");document.body.classList.add("lt-open");const f=d.querySelector("[data-tool][aria-selected=true]")||d.querySelector("button");if(f)f.focus()})}
 let BACK=null;
 /* beside the page, not over it: laptops, on pages with the tool rail and on the student view's question pages, except while the wide equation list covers the question */

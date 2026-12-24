@@ -93,7 +93,7 @@ h1{font-size:1.8rem}
 .seq .fin.on{display:block}
 @media (prefers-reduced-motion:reduce){.seq img.on{animation:none}.seq img{transition:none}}
 .rk-kick{display:none}
-@media (max-height:760px){.tower{padding:12px 14px;gap:7px}.plq{padding:6px 12px 6px 14px}.fuel{padding:9px 12px}.rdemo{flex-wrap:nowrap;gap:4px}.rdemo span{display:none}.rdemo button{flex:1 1 auto;padding:0 6px;white-space:nowrap}}
+@media (max-height:760px){.tp{min-height:31px;padding:1px 8px}.rsk{padding:2px 6px}.rskh{padding:0 6px 1px}.rskh b{font-size:.98rem}.tower{padding:12px 14px;gap:7px}.plq{padding:6px 12px 6px 14px}.fuel{padding:9px 12px}.rdemo{flex-wrap:nowrap;gap:4px}.rdemo span{display:none}.rdemo button{flex:1 1 auto;padding:0 6px;white-space:nowrap}}
 /* phones (22 Dec): one scrolling column, the rocket first, then the tower and fuel, then the list of tasks */
 @media (max-width:600px){
  body{overflow:auto}html,body{height:auto}html{overflow-x:hidden}body{position:relative;overflow-x:clip}
@@ -148,10 +148,12 @@ const SK=[
   {id:"13",n:"Try a Spot the error",part:"Camera and spectrometer",img:"camera-spectrometer",r:[[395,188,434,252]],go:"Practice"},
   {id:"14",n:"Use the telescope",d:"Look at the galaxy through the telescope",part:"Main telescope",img:"gold-mirror",r:[[345,160,395,250]],go:"Telescope"}]},
  {id:"D",n:"Hull and comms",sys:"Make it yours",t:[
-  {id:"12",n:"Try a core skill rung",d:"Try a rung of a core skill",part:"Radiation shielding",img:"radiation-shielding",r:[[307,128,322,420],[434,128,449,420]],go:"Core skills"},
+  {id:"12",n:"Try a core skill",d:"Try a core skill check",part:"Radiation shielding",img:"radiation-shielding",r:[[307,128,322,420],[434,128,449,420]],go:"Core skills"},
   {id:"11",n:"Try a Star check",d:"Try your first Star check",part:"Window blast shutters",short:"Shutters",img:"window-shutters",r:[[315,125,442,256]],go:"Galaxy"},
   {id:"15",n:"Set your revision times",d:"Set your weekly revision times",part:"Comms panels",img:"solar-dish",r:[[322,412,436,444]],go:"Planner"}]}];
 /* drawing order: things behind first */
+/* where each setup task is done */
+const GO={"1":"home-7.html#profile","2":"home-7.html#profile","3":"home-7.html#tool-2","4":"home-7.html#tool-2","5":"home-7.html#tool-1","6":"home-7.html#tool-0","7":"chart.html","8":"planner.html#exams","9":"sims/radioactivity-lab.html","10":"topic/radioactivity.html","11":"sims/radioactivity-lab.html","12":"skills/index.html","13":"questions/index.html","14":"home-7.html","15":"planner.html#week"};
 const ORDER=["12","11","7","13","8","6","9","10","14","15","5","4","2","3","1"];
 const OVER=new Set(["3","13","9"]);
 const PAD={w:1344,h:756,mx:671,my:578},RS=473/1568,RL=671-378*RS,RT=578-1625*RS;
@@ -239,7 +241,9 @@ document.addEventListener("click",e=>{const tEl=e.target.closest("[data-t]");if(
  if(e.target.closest("[data-close]")||e.target.closest("#mClose")||e.target===$("#modal")){closeModal();return}
  const sk=e.target.closest("[data-sk]");if(sk){const s=SK.find(x=>x.id===sk.dataset.sk);const t=s.t.find(t=>!P.has(t.id))||s.t[0];openTopic(t.id);return}
  const d=e.target.closest("[data-demo]");if(d){D=DEMO[d.dataset.demo];P=new Set(D.p);draw();return}
- const bd=e.target.closest("[data-build]");if(bd){P.add(bd.dataset.build);if(LKS)LKS.addPart(bd.dataset.build);closeModal();draw();return}
+ const bd=e.target.closest("[data-build]");if(bd){const id=bd.dataset.build,u=GO[id];
+  /* opening a simulation or Spot the error is the task itself; every other part is built when the task is done in its own place */
+  if(id==="9"||id==="13"){P.add(id);if(LKS)LKS.addPart(id)}if(u){location.href=u;return}closeModal();draw();return}
  if(e.target.closest("#launch")){if(e.target.closest("#launch").getAttribute("aria-disabled")){$("#why").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:260});return}launch();return}
  if(e.target.closest("#skip")){finish();return}
  if(e.target.closest("#finDone")){if(LKS){LKS.setLaunched();location.href="home-7.html";return}$("#seq").classList.remove("open");$("#launch").focus()}});

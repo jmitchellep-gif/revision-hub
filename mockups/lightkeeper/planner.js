@@ -54,7 +54,7 @@ const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(ST))}catch(e){}};
 
 /* undo / redo: snapshots of the whole plan */
 const UNDO=[],REDO=[];
-function change(msg,fn){UNDO.push(JSON.stringify(ST));REDO.length=0;fn();save();render();if(msg)toast(`${msg} <button class="linkbtn" data-pl="undo">Undo</button>`)}
+function change(msg,fn){UNDO.push(JSON.stringify(ST));REDO.length=0;fn();save();render();window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used(VIEW==="exams"?"dates":"times");/* a rocket part: exam dates or weekly times set */if(msg)toast(`${msg} <button class="linkbtn" data-pl="undo">Undo</button>`)}
 function undo(){if(!UNDO.length)return;REDO.push(JSON.stringify(ST));ST=JSON.parse(UNDO.pop());save();render();toast("Undone.")}
 function redo(){if(!REDO.length)return;UNDO.push(JSON.stringify(ST));ST=JSON.parse(REDO.pop());save();render();toast("Redone.")}
 
