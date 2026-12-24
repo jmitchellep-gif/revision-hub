@@ -22,7 +22,8 @@ From Claude, Thu 24 Dec 2026. Asked for by John: "the map itself needs work. Thi
 ## John's rules that apply
 
 - Stunning and clean; no instruction text on screen, no filler, no decorative icons or emoji.
-- Fits without scrolling at 1470 × 956, 1280 and 1180 wide, about 700 px tall, beside the 400 px panel. Phone layout can stack.
+- Space to fill: the map area is about **900 × 690** in a 1470-wide laptop window and must also fit **1280 × 700**. A small version sits beside an open topic and on phones at **362 × 430**. No scrolling.
+- Points stay live: code draws them over any picture, in the four states, so a picture is a background, not the points.
 - Colours: Okabe-Ito based, from `mockups/lightkeeper/tokens.css`; never red against green; one colour, one meaning. Real images and realistic painting over clip art, rich colour.
 - Physical honesty in space pictures: one diffraction-spike orientation for every star.
 - No text, numbers or logos inside any generated image (labels are drawn by the page).
