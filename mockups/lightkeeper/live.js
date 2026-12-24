@@ -55,8 +55,8 @@
   /** Extra time as a whole percentage, 25 unless the student set another amount. */
   function extraPct(v) { v = Number(v); return v >= 1 && v <= 100 && v % 1 === 0 ? v : 25; }
 
-  /** Why marks were lost on exam parts, and corrections still to do: John said yes to keeping it, 24 Dec. Turn on once the script that takes it is live: the one before would turn it down. */
-  var KEEP_REASONS = false;
+  /** Why marks were lost on exam parts, and corrections still to do: John said yes to keeping it, 24 Dec. On since version 8 of the script went live, 25 Dec. */
+  var KEEP_REASONS = true;
 
   /** Work out what a page just changed, queue it, and return the value to store. */
   function notice(k, old, v) {

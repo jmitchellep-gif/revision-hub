@@ -28,7 +28,7 @@ One row per event in `CosmosLog`, never changed or deleted: confidence ratings (
 
 **Dated history** (John, 23 Dec: "we might at some point choose to look at progress over time"). Nothing is overwritten. Each result, confidence rating, target grade change and test date is its own row with **Done at**, so progress can be worked out later, though no page shows it yet. The option chosen or number typed is kept too (**Answers**, below).
 
-**Finished lessons:** a page adds `{id, star, t}` to the list in `lk-learned` each time a Learn lesson is finished (`id` 8 to 40 letters, numbers or hyphens). It saves a `Lesson` row with the star and the date, nothing else. It never changes a star's stage. **Not on the test Sheet's script yet:** load it after John's deploy, and before the student pages are connected to the hub.
+**Finished lessons:** a page adds `{id, star, t}` to the list in `lk-learned` each time a Learn lesson is finished (`id` 8 to 40 letters, numbers or hyphens). It saves a `Lesson` row with the star and the date, nothing else. It never changes a star's stage.
 
 **Test dates:** a page keeps them in `lk-tests`, as `[{id, topic, date}]`: topic 1 to 8, or 0 for the whole course, and a date like `2027-01-12`. Each needs its own fixed `id`. Adding, changing or removing one saves a row with **What** = `Test date` and the date and topic under **Details**. Past ones stay, even if a page drops them from its list; to delete one the student really doesn't want, write it once with `gone: true`. The student side is "Revise for a test" (`mockups/student/test-plan.js`), which writes the whole list every time a test changes. Everything else about a test (times, marks, key ideas) stays in the student's own planner, not here.
 
@@ -53,7 +53,7 @@ One row per event in `CosmosLog`, never changed or deleted: confidence ratings (
 | Nuclide symbol | mass number, then proton number | `"4/2"` |
 | Skipped, or typed words | leave it out | |
 
-The script keeps an answer only if it holds a digit, is 24 characters or fewer and has at most 5 letters, which is enough for a unit but not for a sentence. Answers stay in the Sheet: they never come back to the website or show in the teacher view. If a question's options are later reordered, use the row's date and Git history to see what the numbers meant. **Size:** about 130 more characters for a 10-question check, no extra rows or cells, and nothing extra to open or keep ready. **Not on the test Sheet's script yet;** the live version ignores the extra part, so pages can start sending it at any time.
+The script keeps an answer only if it holds a digit, is 24 characters or fewer and has at most 5 letters, which is enough for a unit but not for a sentence. Answers stay in the Sheet: they never come back to the website or show in the teacher view. If a question's options are later reordered, use the row's date and Git history to see what the numbers meant. **Size:** about 130 more characters for a 10-question check, no extra rows or cells, and nothing extra to open or keep ready.
 
 **Why marks were lost, and corrections still to do** (John said yes to reasons, 24 Dec: "we can use that data to help us kind of create better revision strategies and revision plans for them"): a page keeps `lk-lost`, one entry for each exam part: `[{part, star, why, by, fix}]`.
 
@@ -63,9 +63,9 @@ The script keeps an answer only if it holds a digit, is 24 characters or fewer a
 - To take a reason off, set `why` to empty with `by: "student"`. It comes back that way, so the website knows not to set it again. Empty with `by: "site"` means no reason yet.
 - Set a whole paper's entries in **one** write to `lk-lost`, keeping every other entry in the list (one left out is cleared): that saves one `Lost marks` row, with all of them under Details. A later change adds a row, and the newest counts for each part. It changes no marks, stages or "last worked".
 
-**Switched off until the script that accepts it is live:** then set `KEEP_REASONS` to true in `live.js`. Until then entries last for the session only.
+Switched on, 25 Dec 2026 (`KEEP_REASONS` in `live.js`).
 
-**Exam parts inside a paper:** a `Paper ...` row may carry `parts: [[part id, marks, out of], ...]`, up to 40, so those marks can count towards the core skills each part tests (`part-skills.js`). Ids and marks only. **Not on the test Sheet's script yet.**
+**Exam parts inside a paper:** a `Paper ...` row may carry `parts: [[part id, marks, out of], ...]`, up to 40, so those marks can count towards the core skills each part tests (`part-skills.js`). Ids and marks only.
 
 To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to its topic's results list in localStorage, as the Star check page does. `kind` must be in `KINDS` in `Code.js`; the labs use `Lab check`, through `sims/lab-results.js`.
 
@@ -79,7 +79,7 @@ To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to
 
 ## Feedback
 
-One small box for the whole website (John, 23 Dec: "general feedback or feedback specific to whatever they're looking at the time. So if they are on a question, then we should link it to that question"). On the student pages now, as a mock-up. **Its saving is not on the test Sheet's script yet.**
+One small box for the whole website (John, 23 Dec: "general feedback or feedback specific to whatever they're looking at the time. So if they are on a question, then we should link it to that question"). On the student pages now, as a mock-up.
 
 - **Files:** `mockups/lightkeeper/feedback.js` and `feedback.css`. `mockups/student/feedback-here.js` puts it on the student pages.
 - **To add it to a page:** load both files, put `data-feedback` on a button, and say what is on screen with `CosmosFeedback.here(...)`. The top of `feedback.js` has an example. A page with a dark background also puts `data-feedback-theme="dark"` on `<html>`. Give the exact question or part id, `#n` for the version of its numbers, and a plain name the student will recognise.
@@ -163,10 +163,13 @@ Tue 22 Dec 2026, by John with made-up students: set-up, teacher view, opening a 
 
 Thu 24 Dec 2026, by John: 30 made-up students at once, on the version now live (version 7). Least, middle and longest waits: opening with work ready 1.1, 1.4 and 2.3 s; opening from the Sheet 2.1, 2.7 and 4.0 s; saving 1.8, 14.1 and 27.1 s. No errors, and all 30 rows were in the Sheet, each once.
 
+Fri 25 Dec 2026, by John: version 8 live, and the same test with group saving. Least, middle and longest waits: opening with work ready 1.1, 1.4 and 2.4 s; opening from the Sheet 2.8, 3.5 and 4.5 s; saving 3.7, 4.7 and 5.2 s (27.1 s at worst before). No errors, and all 30 rows were in the Sheet, each once. The hourly `keepReady` timer is running.
+
 ## Not done yet
 
-- Real student sign-in still has to be tried on Google, and the 30-at-once test run again once group saving is on.
-- **Load together, then John deploys at the same sitting:** the 15 core skill stars, the 24 Dec star rules (until then the teacher view and the website can show different stages), group saving, Feedback, finished lessons, exam parts in papers, answers, reasons for lost marks and corrections still to do. **Straight after deploying, run `forgetCopies` once** (script editor, choose it in the list at the top, Run): copies made between loading and deploying can miss work saved in between. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
-- **Going back to version 7 after that deploy** is safe for marks and stages, but not tidy: it would show lessons and lost-marks rows as empty results, and send students' own saved answers to their page and the teacher view. Better to fix and deploy again.
+- Real student sign-in still has to be tried on Google.
+- **Tried on Google only by the speed test so far:** Feedback, finished lessons, exam parts in papers, answers, reasons for lost marks, corrections still to do and core skill stars. Each needs one try as a made-up student on the live link.
+- **When `FORMAT` in `Code.js` changes, run `forgetCopies` straight after deploying** (script editor, choose it in the list at the top, Run): copies made between loading and deploying can miss work saved in between.
+- **Going back to version 7** is safe for marks and stages, but not tidy: it would show lessons and lost-marks rows as empty results, and send students' own saved answers to their page and the teacher view. Better to fix and deploy again.
 - The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the hub's Home.
 - Teachers can't yet read or change marks on students' written answers.
