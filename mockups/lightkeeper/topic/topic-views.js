@@ -223,7 +223,7 @@ function renderExamList(s){
   var rows = ps.map(function(p){
     var l = lastFor(p.id);
     return '<a class="prow" href="#' + s.id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(cap(p.cmd || p.type)) + (p.opts.length ? ' · marked for you' : '') + '</span>' +
-      '<span class="txt">' + rich(noFigs(p.text).split("\n")[0]) + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span>' +
+      '<span class="txt">' + glueOps(rich(noFigs(p.text).split("\n")[0])).replace(/(\d) (?=(?:[kMmµn]?(?:Ω|V|A|W|J|N|m|s|g|Hz|Pa|C|K)|°C)(?![\w]))/g, "$1\u00a0") + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span>' +
       (l ? '<span class="done">' + ic("tick") + l.got + '/' + l.of + '</span>' : '') + '</a>';
   }).join("");
   $("#main").innerHTML = head(s, "Exam questions: " + s.name) +
