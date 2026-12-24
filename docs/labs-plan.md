@@ -74,7 +74,7 @@ First section built to it: Motion graphs, on its own page for now (`sims/motion-
 
 ## Proposed sections
 
-- **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19, built); Charge and energy (S13, S14, S20, built); LDRs and thermistors (S17, built); Static electricity (S70 to S72, Physics only); Mains safety (S21).
+- **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19, built); Charge and energy (S13, S14, S20, built); LDRs and thermistors (S17, built); Static electricity (S70 to S72, Physics only, built); Mains safety (S21).
 - **Waves:** Waves on a string and in a ripple tank (S22 to S24); Refraction and total internal reflection (S28, S29); Reflection and ray diagrams (S27); The electromagnetic spectrum (S25, S26); Sound and the oscilloscope (S73, S74).
 - **Energy:** Energy stores and efficiency (S30, S31); Conduction, convection and radiation (S32, S33); Work, GPE, KE and power (S34 to S36); Power stations (S75).
 - **Solids, liquids and gases:** Density (S37, S38); Pressure (S39, S40); Heating and changes of state (S76, S77); Gas laws (S41 to S44).
@@ -153,3 +153,13 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - The lamp, LDR, water bath and meters are stand-ins for ChatGPT to replace (`IMAGES-TO-REPLACE.md`).
 - Shared changes that came out of the review, in the Forces and Electricity labs only: on a phone, what the lab says about a wrong answer now opens over the question; one Look again button, which keeps the graph; cards stay in place after a first miss; `tell:true` on a step shows its explanation even after a right first answer. A test never asks two questions from one `APART` group (`core/star-tests.js`); `QSET` has no effect in a one-star test.
 - Known: on a phone, the first question of a test that uses a graph needs a short scroll, because the lab's heading is above it.
+
+## Static electricity (S70 to S72, Physics only, 24 Dec 2026)
+
+`sims/electricity/charging.js` (section `rub`), `charges.js` (`chf`) and `static-uses.js` (`use`) in the Electricity Lab, one star each. The helpers for charges and rods are in `charging.js`, so it loads first. Built, and through two fresh reviews.
+
+- Charging by friction: four rods, a count of protons and electrons, paper, and a coulombmeter whose readings students record and plot. Forces between charges: a hanging ball and an electroscope that can be earthed. Dangers and uses: refuelling, inkjet printer, photocopier, and a paint sprayer picture in Learn.
+- Models (ours, chosen to be clear, not measured): the charge after n rubs, the ball's swing, a spark at 40 microcoulombs (2000 litres), and where an ink drop lands. The notes at the top of each file say what they are. Electrons are drawn a few at a time.
+- In Learn, a step's `glow` unlocks the controls the step needs. A slider is `[data-k="..."]`, a button is `[data-set="..."]`: with the wrong one the step can't be done. Test Learn with real clicks.
+- Drag questions with two cards that say the same thing now accept either card in either place.
+- The end of every Forces and Electricity test names the star, and its main button goes back to that star's page. Only answers that are right first time count.

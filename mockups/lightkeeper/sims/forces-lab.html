@@ -2398,7 +2398,8 @@ function ddReady(a, s){ if(a.mode === 'tick') return Object.values(s.tk).some(Bo
 function ddGrade(a, s){ const marks = {}; let ok = true;
   if(a.mode === 'tick'){ for(const c of a.cards){ const on = !!s.tk[c.id]; if(on !== c.ok) ok = false; if(on) marks[c.id] = c.ok; } return {ok, marks}; }
   if(a.mode === 'word' && a.typed){ const sp = []; a.zones.forEach((z, i) => { const r = wordGrade(s.ty[i], z.gap); marks['w' + i] = r === 'ok' || r === 'spell'; if(!marks['w' + i]) ok = false; if(r === 'spell') sp.push(z.gap.ans[0]); }); return {ok, marks, spell:sp}; }
-  for(const c of a.cards){ const p = s.pl[c.id] || null, sw = !!(a.swap && p && c.z && a.swap.includes(p) && a.swap.includes(c.z)); if(p !== c.z && !sw) ok = false; if(p) marks[c.id] = p === c.z || sw; }
+  const twin = (c, p) => !!p && a.cards.some(x => x.z === p && x.t === c.t); /* two cards with the same words: either one is right in either place */
+  for(const c of a.cards){ const p = s.pl[c.id] || null, sw = twin(c, p) || !!(a.swap && p && c.z && a.swap.includes(p) && a.swap.includes(c.z)); if(p !== c.z && !sw) ok = false; if(p) marks[c.id] = p === c.z || sw; }
   return {ok, marks}; }
 /* v29 (item 419, John): a wrong answer says how many are right, not which ones; the cards go back so the next go is a real go */
 function ddCount(a, s, g){ if(a.mode === 'tick'){ const n = a.cards.filter(c => !!s.tk[c.id] === c.ok).length; return `${n} of ${a.cards.length} boxes are right.`; }

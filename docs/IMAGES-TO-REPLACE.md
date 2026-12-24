@@ -269,6 +269,19 @@ Circuits use the standard exam symbols and graphs are drawn by the page, so thes
 | Thermistor bead and thermometer | In the beaker | Stand-in (`ltBath`) | The bead and its two leads are one file, the empty thermometer another. The bulb and the bead are under the water. The page draws the liquid | For ChatGPT, after 29 Dec |
 | Meter with a blank screen | Light meter, thermometer, ohmmeter | Stand-in (`ltMeter`) | No numbers or words on it | For ChatGPT, after 29 Dec |
 
+Static electricity (S70 to S72, 24 Dec) needs these, in the same style. The page adds every charge and label.
+
+| Picture | Where | Now | Notes | Who |
+| --- | --- | --- | --- | --- |
+| Hand and rod (four rods) | Charging by friction, left and right | Stand-in drawn in code (`rbHand`, `rbRod`, `rbPaper`) | Rods plain, so charges can be read on top | For ChatGPT, after 29 Dec |
+| Woollen cloth | Under the rod | Stand-in drawn in code (`rbRod`) | Plain; moves with each rub | For ChatGPT, after 29 Dec |
+| Clamp stand and metal ball | Forces between charges | Stand-in drawn in code (in `draw`, `chBall`) | The page draws the thread and the charges | For ChatGPT, after 29 Dec |
+| Electroscope, leaf separate | Forces between charges | Stand-in drawn in code (`chScope`) | The leaf turns about its top end | For ChatGPT, after 29 Dec |
+| Aircraft and tanker lorry | Static: dangers and uses | Stand-in drawn in code (`suPlane`) | One ground line; the page draws the hose, earth wire and spark | For ChatGPT, after 29 Dec |
+| Ink nozzle | Static: dangers and uses | Stand-in drawn in code (`suInk`) | The page draws the plates, drop, path and scale | For ChatGPT, after 29 Dec |
+| Photocopier parts: drum, charging wire, toner box, hot rollers | Static: dangers and uses | Stand-in drawn in code (`suCopier`) | Separate pieces; the drum turns | For ChatGPT, after 29 Dec |
+| Spray gun and metal gate | Static: dangers and uses, Learn and Check | Stand-in drawn in code (`suSpray`) | The page draws the drops | For ChatGPT, after 29 Dec |
+
 ## Reward paths: rocketry and space images (strand 5, 22 Dec 2026)
 
 Proposal only (`docs/reward-paths.md`, draft 3). John (22 Dec): photos from his KS3 Space slides may be reused. Where the original can be found, use the agency's copy instead (sharper, and it can be credited). Drawings and renders go to ChatGPT. The slide file stays off the public repo.
