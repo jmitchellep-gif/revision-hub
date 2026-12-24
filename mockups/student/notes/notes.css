@@ -21,7 +21,7 @@ figure{margin:0 0 14px}figure svg{display:block;width:100%;height:auto}figcaptio
 .tn-t tr:first-child th{color:var(--lt-soft);font-weight:700}
 .tn-dec td,.tn-dec th{vertical-align:middle}.tn-dec td:nth-child(n+4),.tn-dec tr:first-child th{white-space:nowrap}
 .tn-eq{white-space:nowrap;font-size:20px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
-.tn-nu{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}.tn-nu>span{display:grid;font-size:.78em;line-height:1.08;text-align:right}.tn-nu i{font-style:normal}
+.tn-nu{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}.tn-nu>span{display:grid;font-size:.82em;line-height:1.08;text-align:right}.tn-nu i{font-style:normal}
 .wide{grid-column:1/-1}
 .panel{background:var(--lt-mist);border-radius:10px;padding:16px 20px;margin:4px 0 12px;break-inside:avoid}
 .work{display:grid;grid-template-columns:max-content max-content 1fr;gap:2px 9px;margin:6px 0}
@@ -31,7 +31,7 @@ figure{margin:0 0 14px}figure svg{display:block;width:100%;height:auto}figcaptio
 .mis p{margin:0;padding-left:26px;position:relative}.mis svg{position:absolute;left:0;top:.28em;width:17px;height:17px}
 .body .mis{margin-top:14px}.body .mis ul{grid-template-columns:minmax(0,1fr)}
 .mis .no{color:var(--lt-soft)}
-@media screen and (max-width:860px){#main .panel{padding:16px 10px}.tn-dec .tn-eq,.panel .tn-eq{font-size:18px;gap:5px}.tn-t:not(.tn-dec){font-size:16px}.tn-t th,.tn-t td{padding-right:9px}.body>*,.prac>*{min-width:0}main{padding:18px 12px 40px}section{padding:18px 16px}.body,.prac,.defs,.mis ul{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}.body figure,.prac figure{max-width:420px;margin-inline:auto}
+@media screen and (max-width:860px){#main .panel{padding:16px 10px}.tn-dec .tn-eq,.panel .tn-eq{font-size:18px;gap:4px}.tn-nu>span{font-size:.9em}.tn-t:not(.tn-dec){font-size:16px}.tn-t th,.tn-t td{padding-right:9px}.body>*,.prac>*{min-width:0}main{padding:18px 12px 40px}section{padding:18px 16px}.body,.prac,.defs,.mis ul{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}.body figure,.prac figure{max-width:420px;margin-inline:auto}
  .fx span{font-size:16px}.fx i{display:block;margin:0}.tn-dec,.tn-dec tbody{display:block}.tn-dec tr:first-child{display:none}.tn-dec tr{display:grid;grid-template-columns:74px minmax(0,1fr);border-bottom:1px solid var(--lt-line);padding:8px 0}.tn-dec td,.tn-dec th{border:0;padding:3px 0}.tn-dec td:nth-child(n+3){grid-column:1/-1}.tn-dec td:nth-child(4)::before{content:"Mass number "}.tn-dec td:nth-child(5)::before{content:"Atomic number "}}
 @media print{:root{background:#fff;background:var(--lt-white)}body{background:none;font-size:8.8pt;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:0}h1{font-size:19pt;margin-bottom:2mm}h2{font-size:13.5pt}h3{font-size:10.5pt;margin-bottom:1.2mm}p{margin-bottom:1.2mm}
  section{border:0;border-top:1.2pt solid var(--lt-main);border-radius:0;padding:2mm 0 0;margin-bottom:1.8mm}section>h2{margin-bottom:1.5mm;break-after:avoid}.fx{break-inside:avoid}.fx{break-after:avoid}

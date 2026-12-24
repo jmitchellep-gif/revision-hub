@@ -43,10 +43,10 @@ def big(cx,cy,m,r,seed=3): return nucleus(cx,cy,round(m*.39),m-round(m*.39),r,se
 D={}
 WID={'control rods':122,'moderator':110,'fuel rods':94,'shielding':94}
 # the symbol
-D['symbol']=svg('sy',150,'The symbol for carbon-14: mass number 14 at the top, atomic number 6 at the bottom',
+D['symbol']=svg('sy',156,'The symbol for carbon-14: mass number 14 at the top, atomic number 6 at the bottom',
  t(272,62,'14','end',w=600,z=34)+t(272,122,'6','end',w=600,z=34)+t(278,112,'C',w=600,z=84)+
- t(196,46,'<tspan font-weight="700">mass number</tspan>','end')+t(196,70,'protons + neutrons','end',c=SOFT)+line(203,50,227,50)+
- t(196,106,'<tspan font-weight="700">atomic number</tspan>','end')+t(196,130,'protons','end',c=SOFT)+line(203,110,246,110))
+ t(196,44,'<tspan font-weight="700">mass number</tspan>','end')+t(196,72,'protons + neutrons','end',c=SOFT)+line(203,46,227,46)+
+ t(196,106,'<tspan font-weight="700">atomic number</tspan>','end')+t(196,134,'protons','end',c=SOFT)+line(203,110,246,110))
 # atom
 C14=pack(14,17.1,8); K14=kinds(C14,6)
 def orb(r,angs): return f'<circle cx="150" cy="150" r="{r}" fill="none" stroke="#B9C8E2" stroke-width="1.6"/>'+''.join(ball(150+r*math.cos(math.radians(a)),150+r*math.sin(math.radians(a)),8,'e') for a in angs)
@@ -56,9 +56,9 @@ D['atom']=svg('at',300,'A carbon-14 atom: 6 protons and 8 neutrons in the nucleu
  line(184,150,300,150)+t(306,156,'nucleus')+ball(316,205,9,'p')+t(334,211,'proton')+ball(316,237,9,'n')+t(334,243,'neutron'))
 # isotopes
 C12=pack(12,20.9,4)
-D['isotopes']=svg('is',215,'Carbon-12 has 6 protons and 6 neutrons. Carbon-14 has 6 protons and 8 neutrons.',
+D['isotopes']=svg('is',228,'Carbon-12 has 6 protons and 6 neutrons. Carbon-14 has 6 protons and 8 neutrons.',
  nucleus(105,75,6,6,11,q=C12)[0]+nucleus(315,75,6,8,11,q=[(x*11/9,y*11/9) for x,y in C14],ks=K14)[0]+
- ''.join(t(x,158,a,'middle',w=700)+t(x,182,'6 protons','middle')+t(x,206,b,'middle') for x,a,b in((105,'carbon-12','6 neutrons'),(315,'carbon-14','8 neutrons'))))
+ ''.join(t(x,158,a,'middle',w=700)+t(x,186,'6 protons','middle')+t(x,214,b,'middle') for x,a,b in((105,'carbon-12','6 neutrons'),(315,'carbon-14','8 neutrons'))))
 # penetration
 def wave(x1,x2,y,a,c,lam=16):
     s=f'M{x1} {y}'; x=x1; k=1
@@ -84,19 +84,19 @@ D['practical']=svg('pr',240,'A source, an absorber and a Geiger-Müller tube in 
 # beta decay
 q=[(x*11/9,y*11/9) for x,y in C14]; ch=min((i for i in range(14) if K14[i]=='n'),key=lambda i:-q[i][0]); K2=K14[:];K2[ch]='p'
 ring=lambda cx:f'<circle cx="{cx+q[ch][0]:.1f}" cy="{80+q[ch][1]:.1f}" r="15" fill="none" stroke="{INK}" stroke-width="2.6"/>'
-D['beta']=svg('be',225,'In beta decay a neutron in carbon-14 turns into a proton and an electron. The electron leaves. The nucleus is now nitrogen-14.',
+D['beta']=svg('be',230,'In beta decay a neutron in carbon-14 turns into a proton and an electron. The electron leaves. The nucleus is now nitrogen-14.',
  nucleus(75,80,6,8,11,q=q,ks=K14)[0]+ring(75)+arrow(136,80,176,80)+nucleus(238,80,7,7,11,q=q,ks=K2)[0]+ring(238)+
  t(326,89,'+','middle',z=26)+ball(372,80,8,'e')+
- ''.join(t(x,160,a,'middle',w=700)+t(x,186,b,'middle')+t(x,210,c,'middle') for x,a,b,c in((75,'carbon-14','6 protons','8 neutrons'),(238,'nitrogen-14','7 protons','7 neutrons')))+t(372,160,'beta','middle',w=700)+t(372,186,'electron','middle'))
+ ''.join(t(x,160,a,'middle',w=700)+t(x,188,b,'middle')+t(x,216,c,'middle') for x,a,b,c in((75,'carbon-14','6 protons','8 neutrons'),(238,'nitrogen-14','7 protons','7 neutrons')))+t(372,160,'beta','middle',w=700)+t(372,188,'electron','middle'))
 # graph
-X=lambda v:84+v*15.8; Y=lambda v:236-v*.325
+X=lambda v:84+v*15.8; Y=lambda v:252-v*.348
 curve='M'+'L'.join(f'{X(i/5):.1f} {Y(640*2**(-i/25)):.1f}' for i in range(101))
 g=''.join(line(X(v),Y(640),X(v),Y(0),'#DCE4F0',1.2) for v in range(0,21,1))+''.join(line(X(0),Y(v),X(20),Y(v),'#DCE4F0',1.2) for v in range(0,641,40))
 g+=line(X(0),Y(640),X(0),Y(0),INK,2)+line(X(0),Y(0),X(20),Y(0),INK,2)
-g+=''.join(t(X(v),Y(0)+24,str(v),'middle') for v in(0,5,10,15,20))+''.join(t(77,Y(v)+7,str(v),'end') for v in(80,160,320,480,640))
+g+=''.join(t(X(v),Y(0)+24,str(v),'middle') for v in(0,5,10,15,20))+''.join(t(77,Y(v)+7,str(v),'end') for v in range(0,641,80))
 g+=''.join(line(X(0),Y(a),X(b),Y(a),AL,2.4,'stroke-dasharray="6 5"')+line(X(b),Y(a),X(b),Y(0),AL,2.4,'stroke-dasharray="6 5"')+stop(X(b),Y(a),AL) for a,b in((320,5),(160,10),(80,15)))
-D['graph']=svg('gr',298,'Activity against time. It falls from 640 to 320 becquerels in 5 minutes, to 160 in 10 minutes and to 80 in 15 minutes.',
- g+f'<path d="{curve}" fill="none" stroke="{BE}" stroke-width="3.4"/>'+t((X(0)+X(20))/2,288,'Time (minutes)','middle')+f'<text transform="translate(22 {(Y(0)+Y(640))/2}) rotate(-90)" text-anchor="middle" font-size="20" fill="{INK}">Activity (Bq)</text>')
+D['graph']=svg('gr',314,'Activity against time. It falls from 640 to 320 becquerels in 5 minutes, to 160 in 10 minutes and to 80 in 15 minutes.',
+ g+f'<path d="{curve}" fill="none" stroke="{BE}" stroke-width="3.4"/>'+t((X(0)+X(20))/2,304,'Time (minutes)','middle')+f'<text transform="translate(22 {(Y(0)+Y(640))/2}) rotate(-90)" text-anchor="middle" font-size="20" fill="{INK}">Activity (Bq)</text>')
 # thickness
 D['thickness']=svg('th',270,'Beta particles pass from a source below moving paper to a detector above it. Some are absorbed by the paper.',
  ''.join(line(210+(i-2)*4,196,210+(i-2)*13,142,BE,2.6)+('' if i in(1,3) else line(210+(i-2)*13,134,210+(i-2)*21,88,BE,2.6,'marker-end="url(#@a)"')) for i in range(5))+
@@ -109,15 +109,15 @@ def nt(x,y,r=7): return ball(x,y,r,'n')
 D['fission']=svg('fi',250,'A uranium-235 nucleus absorbs a neutron, then splits into two daughter nuclei and three neutrons',
  nt(16,110)+arrow(28,110,62,110)+big(118,110,70,6.6,3)+arrow(180,110,214,110)+big(268,62,30,6.6,4)+big(272,160,26,6.6,6)+
  ''.join(arrow(316,110+d*.35,372,110+d)+nt(386,110+d*1.13) for d in(-44,0,44))+
- t(4,40,'neutron')+line(16,47,16,100)+t(118,196,'uranium-235','middle')+t(118,220,'nucleus','middle')+t(272,232,'daughter nuclei','middle')+t(416,196,'neutrons','end'))
+ t(4,40,'neutron')+line(16,47,16,100)+t(118,194,'uranium-235','middle')+t(118,222,'nucleus','middle')+t(272,232,'daughter nuclei','middle')+t(416,196,'neutrons','end'))
 # chain
 def ev(x,y,r=5.2,s=3): return big(x,y,40,r,s)
-def halves(x,y,s): return big(x,y-19,17,5,s)+big(x,y+18,14,5,s+1)
-D['chain']=svg('ch',330,'A uranium-235 nucleus absorbs a neutron and splits into two daughter nuclei and three neutrons. Two of the neutrons are absorbed by other uranium-235 nuclei, which split in the same way.',
+def halves(x,y,s): return big(x,y-24,16,4.8,s)+big(x,y+24,13,4.8,s+1)
+D['chain']=svg('ch',338,'A uranium-235 nucleus absorbs a neutron and splits into two daughter nuclei and three neutrons. Two of the neutrons are absorbed by other uranium-235 nuclei, which split in the same way.',
  nt(12,150)+arrow(20,150,34,150)+ev(68,150,s=3)+arrow(103,150,119,150)+halves(140,150,3)+
  arrow(162,140,196,92)+nt(202,83)+arrow(208,76,217,69)+arrow(166,150,196,150)+nt(207,150)+arrow(162,160,196,216)+nt(202,225)+arrow(208,232,217,239)+
  ''.join(ev(250,y,s=k)+arrow(284,y,301,y)+halves(322,y,k)+''.join(arrow(346,y+d*.35,388,y+d)+nt(401,y+d*1.2) for d in(-34,0,34)) for y,k in((52,4),(252,6)))+
- t(2,100,'neutron')+line(12,107,12,140)+t(70,212,'uranium-235','middle')+t(280,117,'uranium-235','middle')+t(250,316,'uranium-235','middle'))
+ t(2,100,'neutron')+line(12,107,12,140)+t(70,212,'uranium-235','middle')+t(280,117,'uranium-235','middle')+t(264,326,'uranium-235','end')+t(416,326,'daughter nuclei','end'))
 # reactor
 rods=''
 for i,x in enumerate((190,236,282,328,374)):
@@ -130,9 +130,9 @@ D['reactor']=svg('re',345,'A nuclear reactor: fuel rods and control rods in the 
  lab(34,'control rods',213,34)+lab(118,'moderator',174,118)+lab(200,'fuel rods',190,200)+lab(272,'shielding',142,272))
 # fusion
 D['fusion']=svg('fu',206,'Two hydrogen nuclei join to make a helium nucleus and a neutron, and energy is released',
- nucleus(32,48,1,1,13,2)[0]+nucleus(32,118,1,2,13,5)[0]+arrow(64,58,92,72)+arrow(64,108,92,94)+
- nucleus(130,83,2,3,13,7)[0]+arrow(168,83,194,83)+nucleus(228,83,2,2,13,2)[0]+t(270,90,'+','middle',z=24)+nt(300,83,13)+t(330,90,'+','middle',z=24)+
- t(2,170,'hydrogen')+t(2,196,'nuclei')+t(224,144,'helium','middle')+t(224,170,'nucleus','middle')+t(302,144,'neutron','middle')+t(346,89,'energy',w=700,c=AL))
+ nucleus(36,48,1,1,13,2)[0]+nucleus(36,118,1,2,13,5)[0]+arrow(74,56,124,73)+arrow(74,110,124,93)+
+ nucleus(166,83,2,2,13,2)[0]+t(215,90,'+','middle',z=24)+nt(252,83,13)+t(289,90,'+','middle',z=24)+
+ t(6,166,'hydrogen')+t(6,194,'nuclei')+t(162,144,'helium','middle')+t(162,172,'nucleus','middle')+t(254,144,'neutron','middle')+t(310,89,'energy',w=700,c=AL))
 if __name__=='__main__':
     import os,sys
     for k,v in D.items(): open(os.path.join(sys.argv[1],k+'.svg'),'w').write(v)
