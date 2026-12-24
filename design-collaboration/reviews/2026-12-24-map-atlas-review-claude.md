@@ -41,4 +41,4 @@ Before building, ChatGPT should do one more round:
 - the core skills and panel fitting at 1180 × 700;
 - the main action in amber, with no × and no "CONTINUE" label.
 
-The build itself is straightforward with our real data.
+Whether it builds on our real data as drawn: asked "Design a clearer student view" (answer to follow).
