@@ -32,7 +32,7 @@ Every part is a first try, never a pass mark, so the whole rocket can be built i
 
 **Telescope upgrades on Earth** keep the agreed rule (7 stars or 4 parts, 13 or 8, 20 or 12). Because setup parts come fast, most students will get the first upgrade on day 1.
 
-**Core skills:** they brighten the core from day one (owned by the core skills thread). Mk I, II and III become core brightness levels, not rocket upgrades. The deck's fit-out after launch comes from artefacts and rewards.
+**Core skills:** they brighten the core from day one (owned by the core skills thread). They are 15 stars in the core (John, 24 Dec), and the Mk I, II and III levels go (ours). The deck's fit-out after launch comes from artefacts and rewards.
 
 ## Update 16 Dec: the student is on board (John)
 
@@ -109,15 +109,15 @@ Every topic is represented except Radioactivity (see the next section for why th
 
 **Two acts.** Act 1 is the real rocket, all true physics. Act 2 is the propulsion ladder below, which goes past today's technology; every part carries an honest badge (Real, Theoretical or Science fiction) and a one-line "what real physics says" note.
 
-**Propulsion ladder and destinations (agreed by John, 16 Dec).** Upgrades never gate revision. Each one opens one set location in our galaxy (or beyond), and every destination is a short piece of the Astrophysics topic with a real telescope image.
+**Propulsion ladder and destinations (agreed by John, 16 Dec).** **Earned by, suggested 24 Dec** now that core skills are 15 stars with no Mk levels: the column below is updated, awaiting John. Upgrades never gate revision. Each one opens one set location in our galaxy (or beyond), and every destination is a short piece of the Astrophysics topic with a real telescope image.
 
 | Drive | Honest badge | Earned by (draft) | Destination | Physics there (4PH1) |
 | --- | --- | --- | --- | --- |
 | Chemical rocket | Real | Launch (all 15 parts built) | Arrival in the galaxy: the sharp view |  |
-| Ion drive | Real (the Dawn probe used one) | S1 Calculations at Mk II | Outer arms: star nurseries and dying stars | Life cycle of stars |
-| Solar sail | Real (Japan's IKAROS flew one) | S2 Data and graphs at Mk II | Galactic core: the central black hole with stars racing round it | Orbits, v = 2πr/T |
-| Fusion drive | Theoretical | S3 Practical skills and S4 Exam technique at Mk II | Large Magellanic Cloud: Supernova 1987A | How massive stars end |
-| Warp drive | Science fiction | All 4 skills at Mk III | Andromeda, moving towards us so its light is blue-shifted | Red-shift and the Big Bang |
+| Ion drive | Real (the Dawn probe used one) | All 6 Calculations stars lit | Outer arms: star nurseries and dying stars | Life cycle of stars |
+| Solar sail | Real (Japan's IKAROS flew one) | All 4 Data and graphs stars lit | Galactic core: the central black hole with stars racing round it | Orbits, v = 2πr/T |
+| Fusion drive | Theoretical | All 5 Practical skills and Exam technique stars lit | Large Magellanic Cloud: Supernova 1987A | How massive stars end |
+| Warp drive | Science fiction | The core ignites: all 15 core stars at main sequence | Andromeda, moving towards us so its light is blue-shifted | Red-shift and the Big Bang |
 
 **A visit takes about a minute:** a real image, two or three lines of physics, and one optional question that counts as evidence for the matching Astrophysics star. Then back to revision. It is not a free-roaming side game.
 

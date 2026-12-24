@@ -33,9 +33,9 @@ The three working sets (16 Dec) become one set of 8 that tells a story: looking 
 | 1 | Your first star reaches main sequence | Oscar Wilde, "…some of us are looking at the stars" (1892) | Checked |
 | 2 | Your first topic review passed | Vincent van Gogh, "…the sight of the stars always makes me dream" (letter 638, 1888, Van Gogh Museum translation) | Checked 23 Dec ([vangoghletters.org](https://vangoghletters.org/en/let638)) |
 | 3 | A star lit on every arm (all 8 artefacts found) | Richard Feynman, "Nothing is 'mere'…" (1963) | Wording to check by eye |
-| 4 | A quarter of all stars at main sequence | Marie Curie, "…a preoccupation as complete as that of a dream" (1923) | Checked |
+| 4 | A quarter of the topic stars at main sequence | Marie Curie, "…a preoccupation as complete as that of a dream" (1923) | Checked |
 | 5 | Four topic reviews passed | Jocelyn Bell Burnell, "There is stardust in your veins…" (Euroscience Open Forum, 2012) | Checked 23 Dec ([Irish Times, 16 Jul 2012](https://www.irishtimes.com/news/the-secret-is-in-the-stars-1.725642)) |
-| 6 | Half of all stars at main sequence | Konstantin Tsiolkovsky, "Earth is the cradle of humanity…" (1911) | Not yet usable: the Russian is in his 1911 article, not a letter, and says "planet" and "mind", so the English is a loose version |
+| 6 | Half of the topic stars at main sequence | Konstantin Tsiolkovsky, "Earth is the cradle of humanity…" (1911) | Not yet usable: the Russian is in his 1911 article, not a letter, and says "planet" and "mind", so the English is a loose version |
 | 7 | All eight topic reviews passed | Neil Armstrong, "That's one small step…" (1969) | NASA transcript |
 | 8 | Every star at main sequence | Isaac Asimov, "Humanity has the stars in its future…" (1982) | Not yet usable: located (introduction to *Flim-Flam!*), original page not seen |
 
@@ -54,7 +54,7 @@ Built from John's own timeline (the "History of Space Exploration" cards at the 
 | 5 | Full marks on a 6-mark exam question | People walk on the Moon · 1969 · Armstrong and Aldrin, with Collins | Standard date (20 Jul), to link |
 | 6 | Your first full past paper | A probe reaches interstellar space · launched 1977, crossed over 2012 · Voyager 1 | [NASA/JPL](https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space) |
 | 7 | Beating your own mark on a past paper | A used rocket flies again · 2017 · Falcon 9 | [Guinness World Records](https://www.guinnessworldrecords.com/world-records/468195-first-re-use-of-an-orbital-class-rocket-stage) (30 Mar 2017) |
-| 8 | The core ignites (every core skill at Mk III) | People fly around the Moon again, the first time in over 50 years · 2026 · Artemis II | [NASA](https://www.nasa.gov/mission/artemis-ii/) (launched 1 Apr 2026, round the Moon 6 Apr) |
+| 8 | The core ignites (all 15 core stars at main sequence) | People fly around the Moon again, the first time in over 50 years · 2026 · Artemis II | [NASA](https://www.nasa.gov/mission/artemis-ii/) (launched 1 Apr 2026, round the Moon 6 Apr) |
 
 The V-2 is kept because John's own timeline includes it. Its card back must say honestly that it was a weapon, and that it was built by forced labour: [Astronomy](https://www.astronomy.com/space-exploration/devils-bargain-remembering-mw-18014-80-years-later/) gives about 20,000 deaths, across the whole Mittelbau-Dora camp system where V-2s were built, not only among the workers who built them.
 
@@ -108,7 +108,7 @@ The story's big moments are achievements in their own right, with their own row 
 | Rocket built | Build all 15 rocket parts | none |
 | Launch (with the Pale Blue Dot) | Fill the fuel tanks and launch | Rocketry 4, Gagarin and Tereshkova |
 | Shutters open | Light every star in one topic and pass its review | Space image 4, Pluto's heart |
-| Core ignites | Every core skill at Mk III (guess, not yet confirmed by John) | Rocketry 8, Artemis II |
+| Core ignites | All 15 core stars at main sequence (guess, not yet confirmed by John) | Rocketry 8, Artemis II |
 | Every star lit | Light every star in the galaxy | Space image 8, Webb's First Deep Field |
 
 The Collection page is the Collection view in `home-7.html` (strand 1). Strand 5 supplies the 40 slots and their wording.
@@ -127,6 +127,6 @@ All 40 rewards live in one collection that students can open at any time and loo
 ## Guesses to check
 
 - Which milestone unlocks which card.
-- "A quarter" and "half" of stars at main sequence.
+- "A quarter" and "half" of the topic stars at main sequence (the 15 core stars don't count here).
 - 25 and 50 stars brought back, and 10 stars through the 1-month review.
 - The choice of 8 events and 8 quotes.
