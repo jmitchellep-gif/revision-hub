@@ -2,7 +2,7 @@
    Laptops: in the top bar, beside Tools. Phones have no room there, so it is in the Menu and the last line of the page. */
 (function () {
   'use strict';
-  var S = Stu, NAMES = { home: 'Home', topics: 'Topics', exams: 'Exam questions', labs: 'Labs', skills: 'Skills', plan: 'Plan', galaxy: 'Galaxy', result: 'Your result', results: 'My results', notes: 'Topic notes', cards: 'Flashcards', rate: 'Rate your confidence', diagnostic: 'Diagnostic test result' };
+  var S = Stu, NAMES = { home: 'Home', topics: 'Topics', exams: 'Exam questions', labs: 'Labs', skills: 'Skills', plan: 'Plan', galaxy: 'Galaxy', result: 'Your result', results: 'My results', map: 'Map', notes: 'Topic notes', cards: 'Flashcards', rate: 'Rate your confidence', diagnostic: 'Diagnostic test result' };
   /** Which set of numbers is on screen, for a question that has several. */
   function version(s) {
     var it = LK_QUESTIONS[S.SLUGS[S.by[s.star].t]].items.filter(function (i) { return i.id === s.id; })[0], n = it && it.variants ? it.variants.length : 0;

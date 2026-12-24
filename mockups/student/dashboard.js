@@ -14,7 +14,8 @@ window.Dash = (function () {
 
   /* ---- the top bar ---- */
   function bar(on) {
-    var L = [['home', 'Home'], ['topics', 'Topics'], ['skills', 'Skills'], ['exams', 'Exams'], ['labs', 'Simulations'], ['plan', 'Plan'], ['results', 'My results']];
+    var L = [['home', 'Home'], ['map', 'Map'], ['exams', 'Exams'], ['labs', 'Simulations'], ['plan', 'Plan'], ['results/conf', 'Confidence'], ['results', 'My results']];
+    if (/^(topics|skills)$/.test(on)) on = 'map'; if (/^#results\/conf/.test(location.hash)) on = 'results/conf';
     return '<a class="brand" href="#home"><span class="gal" aria-hidden="true"></span>Cosmos</a><nav class="nav" aria-label="Main">' + L.map(function (x) { return '<a href="#' + x[0] + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '<button class="navtools" data-act="tools">Tools</button></nav>' +
       '<div class="me"><button class="who tl2" data-act="tools">Tools</button><span class="sty" role="img" aria-label="Story, off">Story<i></i></span><button class="who" data-act="me" aria-expanded="false" aria-label="' + esc(S.who) + '"><span class="wn">' + esc(S.who) + '</span><span class="d-av" aria-hidden="true">' + esc(S.who.charAt(0)) + '</span></button><button class="who more" data-act="nav" aria-expanded="false">Menu</button></div>';
   }
@@ -92,15 +93,16 @@ window.Dash = (function () {
   function grade(p) { var G = COSMOS_GRADES[LK_ROUTE], i = 0; while (i < G.pct.length && p < G.pct[i]) i++; return G.grades[i] || 'U'; }
   function average() { var l = exams(); return l.length ? { grade: grade(l.reduce(function (n, x) { return n + 100 * x.got / x.of; }, 0) / l.length), n: l.length } : null; }
   function level(s) { var L = S.life()[s]; return L.stage || (L.tries ? 1 : 0); }
-  /* On trial (John, 24 Dec): the exam board and course in the middle bar. To take it out, remove course() here and in stats(), and .d-crs in dashboard.css. */
+  /* The exam board and course. */
   var COURSES = { '4PH1': 'Edexcel IGCSE Physics', '4SD0': 'Edexcel IGCSE Double Award' };
-  function course() { return '<button class="d-st ed2 d-crs" data-dash="course"><span class="d-lb">Course</span><span class="d-vl">' + COURSES[LK_ROUTE] + '</span>' + I('pen') + '</button>'; }
+  /** The course, in the student menu (John, 24 Dec). */
+  function course() { return '<button data-dash="course"><span>Course</span><b>' + COURSES[LK_ROUTE] + '</b></button>'; }
   function coursePop() { Pages.pop('Course', '<div class="d-cs" role="radiogroup" aria-label="Course">' + Object.keys(COURSES).map(function (k) { return '<button role="radio" data-dash="route" data-r="' + k + '" aria-checked="' + (k === LK_ROUTE) + '"><b>' + COURSES[k] + '</b><span>' + k + '</span></button>'; }).join('') + '</div>'); }
   function setRoute(r) { if (r === LK_ROUTE) return Pages.shut(); try { localStorage.setItem('lk-route', r); } catch (e) {} location.href = location.pathname + '#home'; if (!location.search) location.reload(); }
   function stats() {
     var a = average(), n = S.STARS.filter(function (s) { return level(s.id); }).length;
     function stat(label, value, note, act) { var h = '<span class="d-lb">' + label + '</span><span class="d-vl">' + value + (note ? ' <small>' + note + '</small>' : '') + '</span>'; return act ? '<button class="d-st ed2" ' + act + '>' + h + I('pen') + '</button>' : '<div class="d-st">' + h + '</div>'; }
-    return '<section class="d-sts" aria-label="Grades and totals">' + stat('Target grade', S.mine.target || '–', S.mine.target ? '' : 'Not set', 'data-act="target"') + stat('Average exam grade', a ? a.grade : '–', a ? 'estimated · ' + count(a.n, 'exam') : 'No exams yet') + stat('Key ideas tried', n + ' of ' + S.STARS.length) + course() + '</section>';
+    return '<section class="d-sts" aria-label="Grades and totals">' + stat('Target grade', S.mine.target || '–', S.mine.target ? '' : 'Not set', 'data-act="target"') + stat('Average exam grade', a ? a.grade : '–', a ? 'estimated · ' + count(a.n, 'exam') : 'No graded exams yet') + stat('Key ideas tried', n + ' of ' + S.STARS.length) + '</section>';
   }
 
   /* ---- physics knowledge and core skills ---- */
@@ -121,7 +123,7 @@ window.Dash = (function () {
   }
   function track(k, v) { return '<span class="d-tk d-' + k + (v == null ? ' d-none' : v === 0 ? ' d-zero' : '') + '">' + (v === 0 ? '0' : v ? '<i style="width:' + v + '%"></i>' : '') + '</span>'; }
   /** The three bars, for a topic or a core skill. */
-  function three(m) { return '<span class="d-brs">' + BARS.map(function (b) { return '<span class="d-bw" data-v="' + b[0] + '">' + track(b[0], m[b[0]]) + '</span>'; }).join('') + '</span>'; }
+  function three(m) { return '<span class="d-brs">' + BARS.map(function (b) { return '<span class="d-bw" data-v="' + b[0] + '">' + (b[0] === 'exam' && m.exam == null && m.marks.of ? '<span class="d-tk d-few">' + m.marks.got + ' / ' + m.marks.of + ' marks</span>' : track(b[0], m[b[0]])) + '</span>'; }).join('') + '</span>'; }
   function sayBars(m) { return 'Quizzes ' + (m.quiz == null ? 'none yet' : m.quiz + '%') + '. Confidence ' + (m.conf == null ? 'not rated' : m.mean.toFixed(1) + ' out of 5') + '. Exam questions ' + (m.exam == null ? m.marks.of ? count(m.marks.of, 'mark') + ' so far' : 'none yet' : m.exam + '%'); }
   function row(t) {
     var m = facts(t), test = S.mine.test || S.base.test, d = test && test.topic === t ? CosmosStars.dayOf(test.t) - CosmosStars.dayOf(Date.now()) : 9;
@@ -221,5 +223,5 @@ window.Dash = (function () {
   }
   takeMarks();
   addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#results.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) Pages.draw(); });     // work finished in another tab
-  return { bar: bar, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
+  return { bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
 })();

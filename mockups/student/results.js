@@ -33,12 +33,14 @@ window.Results = (function () {
   }
   function topics() {
     function link(t) { var m = of(t); return '<a href="' + to(at.v, t) + '"' + (t === at.t && !at.ses ? ' aria-current="true"' : '') + '><span>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</span><b>' + figure(m, at.v) + '</b>' + D.track(at.v, m[at.v]) + '</a>'; }
-    return '<div>' + [0].concat(ALL).map(link).join('') + '</div><div class="r-sk"><h2>Core skills</h2>' + ['s1', 's2', 's3', 's4'].map(link).join('') + '</div>';
+    function pick(t) { return '<option value="' + (t || 0) + '"' + (t === at.t && !at.ses ? ' selected' : '') + '>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</option>'; }
+    return '<label class="r-pk"><span class="sr">Topic or core skill</span><select data-results="pick">' + (at.ses ? '<option selected>Today\'s session</option>' : '') + [0].concat(ALL).map(pick).join('') + '<optgroup label="Core skills">' + ['s1', 's2', 's3', 's4'].map(pick).join('') + '</optgroup></select>' + I('down') + '</label>' +
+      '<div>' + [0].concat(ALL).map(link).join('') + '</div><div class="r-sk"><h2>Core skills</h2>' + ['s1', 's2', 's3', 's4'].map(link).join('') + '</div>';
   }
   function page(v, t, star) {
     opened = false;
     at = { v: SCALE[v] ? v : 'quiz', ses: v === 'conf' && t === 'session', star: star || '', t: /^s[1-4]$/.test(t) ? t : S.TOPICS[+t] ? +t : 0 };
-    return '<main class="dsh r-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>My results</h1></div><nav class="r-ms" aria-label="Results">' + measures() + '</nav></div><div class="r-two"><nav class="r-ts" aria-label="Topics">' + topics() + '</nav><section class="r-main r-' + at.v + '">' + (at.ses ? session() : (at.t.charAt ? SKILL : at.t ? TOPIC : COURSE)[at.v](at.t && of(at.t), at.t)) + '</section></div></main>';
+    return '<main class="dsh r-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>' + (at.v === 'conf' ? 'Confidence' : 'My results') + '</h1></div><nav class="r-ms" aria-label="Results">' + measures() + '</nav></div><div class="r-two"><nav class="r-ts" aria-label="Topics">' + topics() + '</nav><section class="r-main r-' + at.v + '">' + (at.ses ? session() : (at.t.charAt ? SKILL : at.t ? TOPIC : COURSE)[at.v](at.t && of(at.t), at.t)) + '</section></div></main>';
   }
 
   /* ---- parts of the main panel ---- */
@@ -87,6 +89,8 @@ window.Results = (function () {
   }
   var RATED = [['d-sw d-quiz', 'Latest quiz'], ['d-sw d-conf', 'Confidence']];
 
+  /** Nothing to compare yet: rate the topic they are on, or once that is rated, take a quiz on it. */
+  function begin() { var t = TopicMap.first(), m = D.facts(t); return m.rated < m.of ? '<a class="gold" href="' + to('conf', t) + '">Rate ' + S.TOPICS[t] + '</a>' : next([], m.ideas.filter(function (x) { return !x.quiz; })); }
   /** The quiz to do next: one due for review, then the lowest score, then the first not tried. */
   function next(tried, rest) {
     var x = awake(tried).filter(function (x) { return x.due || share(x.quiz) < .9; })[0], y = awake(rest)[0];
@@ -123,6 +127,8 @@ window.Results = (function () {
   /* Core skills: the same three views, with skill points in place of key ideas. Exam marks come from the skills each question is tagged with.
      Until a skill has quizzes, its ratings are compared with its exam marks. */
   var LESSON = '<button class="gold" data-dash="lesson">Read the scale</button>';
+  /** Skill points where marks went on more than one question come first: a single question says little. */
+  function often(x) { var n = x.l.filter(function (r) { return r.got < r.of; }).length; return n > 1 ? 0 : n ? 1 : 2; }
   function skillName(t) { return S.SKILLS[t.charAt(1) - 1]; }
   var SKILL = {
     quiz: function (m, t) {
@@ -136,7 +142,7 @@ window.Results = (function () {
         '<ul class="r-ls">' + m.ideas.slice().sort(function (a, b) { return order(b) - order(a); }).map(function (x) { return rating(x, false, v); }).join('') + '</ul>';
     },
     exam: function (m, t) {
-      var pre = 'S' + t.charAt(1) + '.', ids = Object.keys(SKILL_POINTS).filter(function (p) { return p.indexOf(pre) === 0; }), on = ids.filter(function (p) { return m.points[p]; }).sort(function (a, b) { return share(m.points[a]) - share(m.points[b]); });
+      var pre = 'S' + t.charAt(1) + '.', ids = Object.keys(SKILL_POINTS).filter(function (p) { return p.indexOf(pre) === 0; }), on = ids.filter(function (p) { return m.points[p]; }).sort(function (a, b) { return often(m.points[a]) - often(m.points[b]) || share(m.points[a]) - share(m.points[b]); });
       return head(S.SKILLS[t.charAt(1) - 1], m.n ? out(m.marks) + ' marks on ' + m.n + (m.n === 1 ? ' question' : ' questions') : 'No marks yet', t === 's2' ? LESSON : '') + '<ul class="r-ls">' +
         on.map(function (p) { var x = m.points[p]; return result({ name: SKILL_POINTS[p], note: x.n + (x.n === 1 ? ' question' : ' questions') + (x.lost ? ' · lost marks on ' + esc(S.name(x.lost)) : ' · ' + S.date(x.t)), x: x, more: p }); }).concat(ids.filter(function (p) { return !m.points[p]; }).map(function (p) { return result({ name: SKILL_POINTS[p], note: 'Not tried' }); })).join('') + '</ul>';
     }
@@ -151,11 +157,11 @@ window.Results = (function () {
     conf: function () {
       var l = whole().ideas.filter(function (x) { return x.conf && x.quiz; }), over = l.filter(function (x) { return gap(x) >= SURE; }).sort(function (a, b) { return gap(b) - gap(a) || pct(a.quiz) - pct(b.quiz); }).slice(0, 5), under = l.filter(function (x) { return gap(x) <= -UNSURE; }).sort(function (a, b) { return gap(a) - gap(b); }).slice(0, 5);
       function rows(a) { return a.map(function (x) { return rating(x, true); }); }
-      var sure = awake(over)[0]; return head('Confidence and quizzes', '', sure ? start('check', sure.id) : '') + (l.length ? D.ratingKey() + key(RATED) + group('Surer than your quizzes show', rows(over)) + group('Better than you think', rows(under)) + (over.length || under.length ? '' : empty('Your confidence matches your quizzes')) : empty('Nothing to compare yet'));
+      var sure = awake(over)[0]; return head('Confidence and quizzes', '', sure ? start('check', sure.id) : l.length ? '' : begin()) + (l.length ? D.ratingKey() + key(RATED) + group('Worth checking again', rows(over)) + group('Better than you think', rows(under)) + (over.length || under.length ? '' : empty('Your confidence matches your quizzes')) : empty('Nothing to compare yet'));
     },
     exam: function () {
       var l = D.tests().sort(newest), a = D.average(), q = [].concat.apply([], S.STARS.map(function (s) { return S.onStar(s.id).filter(function (r) { return r.kind === 'Exam question'; }); })).sort(newest).slice(0, 6);
-      return head('Exams and papers', a ? 'Average grade ' + a.grade + ' · estimated' + (S.mine.target ? ' · target ' + S.mine.target : '') : '', ask((whole().ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); })[0] || { id: S.STARS[0].id }).id)) + (l.length ? '<ul class="r-ls">' + l.map(sat).join('') + '</ul>' : empty('No exams yet')) +
+      return head('Exams and papers', a ? 'Average grade ' + a.grade + ' · estimated' + (S.mine.target ? ' · target ' + S.mine.target : '') : '', ask((whole().ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); })[0] || { id: S.STARS[0].id }).id)) + (l.length ? '<ul class="r-ls">' + l.map(sat).join('') + '</ul>' : empty('No school tests or papers yet')) +
         group('Recent questions', q.map(function (r) { return result({ name: S.name(r.star), note: S.TOPICS[S.by[r.star].t] + ' · ' + S.date(r.t), x: r, more: r.star }); }));
     }
   };
@@ -167,7 +173,7 @@ window.Results = (function () {
     went = b.closest('.r-ms') ? '.r-ms' : b.closest('.r-ts') ? '.r-ts' : '';
     if (b.dataset.results === 'start') Run.start(S.task(b.dataset.k, b.dataset.s).run);
     if (b.dataset.more) more(b);
-    if (b.dataset.rate) setTimeout(function () { var fresh = document.createElement('div'); fresh.innerHTML = page(at.v, at.ses ? 'session' : at.t, at.star); document.querySelector('.r-ms').innerHTML = measures(); document.querySelector('.r-ts').innerHTML = topics(); b.closest('.r-rt').querySelector('.d-conf').outerHTML = D.track('conf', b.dataset.rate * 20); document.querySelector('.r-hd').outerHTML = fresh.querySelector('.r-hd').outerHTML; ready(); });
+    if (b.dataset.rate) setTimeout(function () { var fresh = document.createElement('div'); fresh.innerHTML = page(at.v, at.ses ? 'session' : at.t, at.star); document.querySelector('.r-ms').innerHTML = measures(); document.querySelector('.r-ts').innerHTML = topics(); b.closest('.r-rt').querySelector('.d-conf').outerHTML = D.track('conf', b.dataset.rate * 20); document.querySelector('.r-hd').outerHTML = fresh.querySelector('.r-hd').outerHTML; });
   });
   /** Open or close the results behind a row. The address keeps the one opened last, so Back and the other two measures come back to it. */
   function more(b) {
@@ -176,12 +182,11 @@ window.Results = (function () {
     if (at.ses) return;
     at.star = on ? id : ''; history.replaceState(null, '', to(at.v, at.t, at.star)); document.querySelector('.r-ms').innerHTML = measures();
   }
-  /** On a phone the topics are one row that slides, so bring the one chosen into view. */
-  function ready() { var n = document.querySelector('.r-ts'), a = n && n.querySelector('[aria-current]'); if (a) n.scrollLeft = a.offsetLeft - 14; }
+  document.addEventListener('change', function (e) { if (e.target.dataset.results === 'pick') { went = '.r-pk'; location.hash = to(at.v, /^s/.test(e.target.value) ? e.target.value : +e.target.value); } });
   /** The key idea they came from: its row in the middle of the window, ready to change. */
   function find() { var r = document.querySelector('.r-rt[aria-current]'), b = r && (r.querySelector('[aria-checked=true]') || r.querySelector('[data-rate]')); if (b) { r.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); }
     var o = document.querySelector('button.r-rw[aria-expanded=true]'); if (o) { o.parentNode.scrollIntoView({ block: 'nearest' }); if (!went) o.focus({ preventScroll: true }); } }
-  addEventListener('hashchange', function () { if (!/^#results/.test(location.hash)) return; ready(); var a = went && document.querySelector(went + ' [aria-current]'); if (a) a.focus({ preventScroll: true }); find(); went = ''; });
-  addEventListener('DOMContentLoaded', function () { ready(); find(); });
+  addEventListener('hashchange', function () { if (!/^#results/.test(location.hash)) return; var a = went && document.querySelector(went === '.r-pk' ? '.r-pk select' : went + ' [aria-current]'); if (a) a.focus({ preventScroll: true }); find(); went = ''; });
+  addEventListener('DOMContentLoaded', find);
   return { page: page };
 })();
