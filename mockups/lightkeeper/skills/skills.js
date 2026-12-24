@@ -6,7 +6,8 @@
 (function () {
   'use strict';
   const G = window.COSMOS_GRAPH, num = G.num, esc = G.esc, RUNGS = window.COSMOS_RUNG || {}, CHECKS = window.COSMOS_CHECK || {};
-  const WHO = (location.search.match(/[?&]who=(\w+)/) || [])[1];   // the student site's made-up student, so their rows are told apart
+  const WHO = (location.search.match(/[?&]who=(\w+)/) || [])[1];
+  const openKey = id => WHO ? id + '@' + WHO : id;   // a check left open is kept for each student, so one never overwrites another's   // the student site's made-up student, so their rows are told apart
   const PASS_DOIT = 4, PASS_TEST = 7;
 
   /* ---- the ladder: S2 Data and graphs, topic 8 (the levels agreed in the plan's Mk structure) ---- */
@@ -413,10 +414,10 @@
     if (act === 'sure') return stopping(true);
     m.classList.remove('open');
     if (act === 'pause') {
-      const a = answered(); setProg(k.id, p => { p.open = { seed: S.seed, counts: S.counts, ans: S.ans, i: a.length, d: Date.now(), who: WHO || '' }; return p; });
+      const a = answered(); setProg(openKey(k.id), p => { p.open = { seed: S.seed, counts: S.counts, ans: S.ans, i: a.length, d: Date.now(), who: WHO || '' }; return p; });
       location.href = document.getElementById('homeLink').href; return;
     }
-    setProg(k.id, p => { delete p.open; return p; });
+    setProg(openKey(k.id), p => { delete p.open; return p; });
     if (act === 'submit') {
       const a = answered(), n = S.items.length;
       S.items = a.map(j => S.items[j]); S.ans = a.map(j => S.ans[j]); S.done = {}; S.i = S.items.length; S.of = n;
@@ -428,7 +429,7 @@
   function startStar(open) {
     const k = S.star, seed = open ? open.seed : newSeed(), c = open ? open.counts : counts(k, starKind(k).n);
     S.seed = seed; S.counts = c; S.items = k.items(rng(seed), c); S.ans = open ? open.ans || {} : {}; S.done = {}; S.i = open ? open.i || 0 : 0; S.of = 0;
-    if (!open) setProg(k.id, p => { p.open = { seed, counts: c, ans: {}, i: 0, d: Date.now(), who: WHO || '' }; return p; });   // kept from the first question, so leaving without Pause loses nothing
+    if (!open) setProg(openKey(k.id), p => { p.open = { seed, counts: c, ans: {}, i: 0, d: Date.now(), who: WHO || '' }; return p; });   // kept from the first question, so leaving without Pause loses nothing
     for (let j = 0; j < S.i; j++) S.done[j] = true;
     render(); window.scrollTo(0, 0);
   }
@@ -510,7 +511,7 @@
       if (S.items[S.i].type === 'num') grab();
       if (!ready(S.items[S.i], S.ans[S.i])) return;
       S.done[S.i] = true; S.i++;
-      if (S.mode === 'star') { if (S.i >= S.items.length) { recordStar(S.star, S.items, S.ans); setProg(S.star.id, p => { delete p.open; return p; }); nav(S.star.id); } else setProg(S.star.id, p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; }); render(); window.scrollTo(0, 0); return; }
+      if (S.mode === 'star') { if (S.i >= S.items.length) { recordStar(S.star, S.items, S.ans); setProg(openKey(S.star.id), p => { delete p.open; return p; }); nav(S.star.id); } else setProg(openKey(S.star.id), p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; }); render(); window.scrollTo(0, 0); return; }
       setProg(S.rung.id, p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; });
       if (S.i >= S.items.length) {
         const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
@@ -559,7 +560,7 @@
     if (ks && KSTARS[ks[1]]) {   // #star/K3 its Learn, #star/K3/check its Star check or quick check
       const sub = ks[2] ? 'check' : 'learn';
       if (!S || S.mode !== 'star' || S.star.id !== ks[1] || S.sub !== sub || sub === 'check' && S.i >= (S.items || []).length) S = { mode: 'star', star: KSTARS[ks[1]], sub, rung: null, items: null, i: 0, ans: {}, done: {} };
-      const op0 = prog(ks[1]).open, op = op0 && (op0.who || '') === (WHO || '') ? op0 : null;   // a check left open belongs to one student
+      const op0 = prog(openKey(ks[1])).open, op = op0 && (op0.who || '') === (WHO || '') ? op0 : null;   // a check left open belongs to one student
       if (sub === 'check' && !S.items && op) { nav(ks[1]); startStar(op); navShow(); return; }
       nav(ks[1]); render(); navShow(); window.scrollTo(0, 0); return;
     }

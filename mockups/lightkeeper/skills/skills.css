@@ -246,6 +246,6 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 }
 @media (max-width:760px){.tbox .qitem .count{min-height:40px;display:flex;align-items:center;padding-right:96px}}
 /* the button row keeps its height before a choice is made, so Next appears without moving anything (P16) */
-.lbox .qitem .after{min-height:var(--tap)}
+.lbox .qitem .after{min-height:56px}   /* the main button's height (topic.css .btn.main) */
 @media (max-width:760px){.lbox .qitem .fbw:not(:empty),.tbox .qitem .fbw:not(:empty){margin-top:10px}}
 @media (max-width:760px){.headrow{justify-content:flex-start;align-items:stretch}.headrow .title{flex:1 1 100%;text-align:left;margin-left:0}}
