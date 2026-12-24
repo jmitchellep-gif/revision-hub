@@ -8125,6 +8125,175 @@
    "source": "original"
   },
   {
+   "id": "S15-30",
+   "star": "S15",
+   "spec": "P2.13",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which of these is the same as 1 ohm (1 Ω)?",
+   "options": [
+    {
+     "t": "1 volt per ampere",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "1 ampere per volt",
+     "ok": false,
+     "why": "That is upside down. A 1 Ω resistor has 1 V across it for each 1 A through it.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "1 joule per coulomb",
+     "ok": false,
+     "why": "That is 1 volt: the energy transferred by each coulomb.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "1 coulomb per second",
+     "ok": false,
+     "why": "That is 1 ampere: the charge passing each second.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "V = I × R. A 1 Ω resistor has 1 V across it for each 1 A through it, so 1 Ω is 1 volt per ampere.",
+   "key_terms": [
+    "resistance",
+    "ohm"
+   ],
+   "not_with": [
+    "S15-13"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S15-31",
+   "star": "S15",
+   "spec": "P2.13",
+   "type": "numeric",
+   "level": 3,
+   "stem": "The voltage across a resistor goes up by {dV} V. The current through it goes up by {dI} A. Its resistance stays the same. What is its resistance?",
+   "unit": {
+    "show": "Ω"
+   },
+   "variants": [
+    {
+     "dV": "3.0",
+     "dI": "0.25",
+     "dVn": 3.0,
+     "dIn": 0.25,
+     "ans": "12",
+     "answer": 12
+    },
+    {
+     "dV": "2.0",
+     "dI": "0.40",
+     "dVn": 2.0,
+     "dIn": 0.4,
+     "ans": "5",
+     "answer": 5
+    },
+    {
+     "dV": "1.5",
+     "dI": "0.050",
+     "dVn": 1.5,
+     "dIn": 0.05,
+     "ans": "30",
+     "answer": 30
+    },
+    {
+     "dV": "4.0",
+     "dI": "0.20",
+     "dVn": 4.0,
+     "dIn": 0.2,
+     "ans": "20",
+     "answer": 20
+    },
+    {
+     "dV": "6.0",
+     "dI": "0.12",
+     "dVn": 6.0,
+     "dIn": 0.12,
+     "ans": "50",
+     "answer": 50
+    },
+    {
+     "dV": "2.4",
+     "dI": "0.20",
+     "dVn": 2.4,
+     "dIn": 0.2,
+     "ans": "12",
+     "answer": 12
+    }
+   ],
+   "feedback": "V = I × R\n{dV} = {dI} × R\nR = {dV} ÷ {dI}\nR = {ans} Ω\nThe rises fit V = I × R because R stays the same.",
+   "key_terms": [
+    "resistance",
+    "voltage",
+    "current"
+   ],
+   "tests": {
+    "wrong_from": [
+     "dVn*dIn",
+     "dIn/dVn",
+     "dVn-dIn"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S15-32",
+   "star": "S15",
+   "spec": "P2.13",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Resistor X has twice the resistance of resistor Y. The current in X is half the current in Y. How does the voltage across X compare with Y?",
+   "options": [
+    {
+     "t": "The same as Y's",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Twice Y's",
+     "ok": false,
+     "why": "That would be true with the same current. X's current is only half, so V = I × R is the same.",
+     "cause": "application"
+    },
+    {
+     "t": "Half Y's",
+     "ok": false,
+     "why": "That would be true with the same resistance. X's resistance is twice Y's, which makes up for the smaller current.",
+     "cause": "application"
+    },
+    {
+     "t": "Four times Y's",
+     "ok": false,
+     "why": "Twice the resistance raises V, but half the current lowers it. Multiply the factors: 2 × ½ = 1.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "V = I × R. For X, the resistance is 2 times bigger and the current is ½ as big, so V changes by 2 × ½ = 1: the voltage is the same.",
+   "key_terms": [
+    "voltage",
+    "current",
+    "resistance"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S15-61",
    "star": "S15",
    "spec": "P2.13",
@@ -17425,6 +17594,65 @@
    "source": "original"
   },
   {
+   "id": "S19-30",
+   "star": "S19",
+   "spec": "P2.17",
+   "type": "columns",
+   "level": 3,
+   "stem": "Four wires meet at a junction. 0.6 A and 0.4 A flow in along two. 0.3 A flows out along the third. What is the current in the fourth?",
+   "columns": [
+    {
+     "q": "Size",
+     "options": [
+      {
+       "t": "0.7 A",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "1.3 A",
+       "ok": false,
+       "why": "That adds every current. The currents in (0.6 + 0.4 = 1.0 A) equal the currents out, so the fourth carries 1.0 − 0.3.",
+       "cause": "application"
+      },
+      {
+       "t": "0.1 A",
+       "ok": false,
+       "why": "That takes 0.3 A from only one current in (0.4 − 0.3). Add both currents in first: 0.6 + 0.4 = 1.0 A. Then 1.0 − 0.3 = 0.7 A.",
+       "cause": "application"
+      }
+     ]
+    },
+    {
+     "q": "Direction",
+     "options": [
+      {
+       "t": "Out of the junction",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Into the junction",
+       "ok": false,
+       "why": "1.0 A flows in but only 0.3 A flows out so far. The other 0.7 A must flow out along the fourth wire.",
+       "cause": "application"
+      }
+     ]
+    }
+   ],
+   "feedback": "No charge is lost or gained at a junction, so the total current in equals the total current out. In: 0.6 + 0.4 = 1.0 A. Out so far: 0.3 A, so 0.7 A flows out along the fourth wire.",
+   "key_terms": [
+    "junction",
+    "current",
+    "charge"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S19-61",
    "star": "S19",
    "spec": "P2.17",
@@ -18372,6 +18600,112 @@
     "third"
    ],
    "model": "They are the same",
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S19-31",
+   "star": "S19",
+   "spec": "P2.18",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A {V} V battery supplies a current of {I} A to two resistors in parallel. One resistor is {R1} Ω. What is the resistance of the other?",
+   "unit": {
+    "show": "Ω"
+   },
+   "variants": [
+    {
+     "V": "12",
+     "I": "1.5",
+     "R1": "12",
+     "Vn": 12,
+     "In": 1.5,
+     "R1n": 12,
+     "I1": "1",
+     "I2": "0.5",
+     "R2": "24",
+     "answer": 24
+    },
+    {
+     "V": "6",
+     "I": "0.9",
+     "R1": "10",
+     "Vn": 6,
+     "In": 0.9,
+     "R1n": 10,
+     "I1": "0.6",
+     "I2": "0.3",
+     "R2": "20",
+     "answer": 20
+    },
+    {
+     "V": "9",
+     "I": "0.75",
+     "R1": "18",
+     "Vn": 9,
+     "In": 0.75,
+     "R1n": 18,
+     "I1": "0.5",
+     "I2": "0.25",
+     "R2": "36",
+     "answer": 36
+    },
+    {
+     "V": "12",
+     "I": "2",
+     "R1": "24",
+     "Vn": 12,
+     "In": 2.0,
+     "R1n": 24,
+     "I1": "0.5",
+     "I2": "1.5",
+     "R2": "8",
+     "answer": 8
+    },
+    {
+     "V": "6",
+     "I": "1.5",
+     "R1": "6",
+     "Vn": 6,
+     "In": 1.5,
+     "R1n": 6,
+     "I1": "1",
+     "I2": "0.5",
+     "R2": "12",
+     "answer": 12
+    },
+    {
+     "V": "4.5",
+     "I": "0.75",
+     "R1": "9",
+     "Vn": 4.5,
+     "In": 0.75,
+     "R1n": 9,
+     "I1": "0.5",
+     "I2": "0.25",
+     "R2": "18",
+     "answer": 18
+    }
+   ],
+   "feedback": "V = I × R\nEach branch has the full {V} V across it.\n{V} = I × {R1}\nI = {V} ÷ {R1}\nI = {I1} A\nOther branch = {I} − {I1}\nOther branch = {I2} A\n{V} = {I2} × R\nR = {V} ÷ {I2}\nR = {R2} Ω",
+   "key_terms": [
+    "parallel",
+    "voltage",
+    "junction",
+    "resistance"
+   ],
+   "tests": {
+    "wrong_from": [
+     "Vn/In",
+     "Vn/(In+Vn/R1n)",
+     "Vn/In-R1n",
+     "R1n*In",
+     "Vn/(Vn/R1n)"
+    ]
+   },
    "use": [
     "check",
     "fix"
