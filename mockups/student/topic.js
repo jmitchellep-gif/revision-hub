@@ -117,7 +117,7 @@ window.TopicSpace = (function () {
   function step(words) {
     var g = Plan.live(), T = Plan.following(); if (!g && Plan.blank() && S.mine.topic == null && !T) return '';
     var l = g ? g.steps : Plan.plan(), n = -1; l.some(function (s, i) { if ((!g || i >= g.i) && s.k !== 'rest' && s.k !== 'end') { n = i; return true; } return false; }); if (n < 0) return '';
-    return (words ? '<p class="lab">Next step</p>' : '') + item((l[n].k === 'mixed' && l[n].run && (l[n].run.star || (l[n].run.stars || []).length === 1) ? VERB.review : VERB[l[n].k] || '') + l[n].name, l[n].m + ' min', { dash: 'open', n: n }, 'gold');
+    return (words ? '<p class="lab">Next step</p>' : '') + item((l[n].k === 'mixed' && l[n].run && (l[n].run.star || (l[n].run.stars || []).length === 1) ? VERB.review : VERB[l[n].k] || '') + l[n].name, words ? l[n].m + ' min' : '', { dash: 'open', n: n }, 'gold');
   }
   function course(M) {
     var A = M.topics, sum = A.reduce(function (o, g) { ['strong', 'started', 'none', 'due'].forEach(function (k) { o[k] += g[k]; }); return o; }, { strong: 0, started: 0, none: 0, due: 0 }); sum.due += M.skills.reduce(function (n, g) { return n + g.due; }, 0);
