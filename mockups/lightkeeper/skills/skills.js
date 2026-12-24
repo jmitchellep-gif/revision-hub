@@ -55,7 +55,7 @@
     kPa: ['kPa', 'kilopascal', 'kilopascals'], Hz: ['Hz', 'hertz'], A: ['A', 'amp', 'amps', 'ampere', 'amperes'], V: ['V', 'volt', 'volts'],
     s: ['s', 'sec', 'secs', 'second', 'seconds'], ms: ['ms', 'millisecond', 'milliseconds'], kg: ['kg', 'kilogram', 'kilograms'] };
   function readAns(s, unit) {
-    s = String(s || '').trim().replace(/−/g, '-');
+    s = String(s || '').replace(/[\u00a0\u202f]/g, ' ').trim().replace(/−/g, '-');
     s = s.replace(/^(-?\d{1,3})((?:[ ,]\d{3})+)(?!\d)/, (all, a, b) => a + b.replace(/[ ,]/g, ''));   // 4,400 and 4 400 are thousands
     const m = /^(-?(?:\d+\.?\d*|\.\d+))\s*(.*)$/.exec(s); if (!m || /^[\d.,\/×x*^-]/.test(m[2])) return null;   // 0,05 or 1/2 is not a number here
     const typed = m[2].replace(/[.,;:!?]+$/, '').trim(), bare = typed.replace(/\s+/g, ''), low = x => x.toLowerCase(), same = (UNIT_SAME[unit] || [unit]).map(low);
@@ -74,6 +74,8 @@
     let u = String(t).trim().replace(/\s+/g, '').replace(/μ/g, 'µ');
     const w = /^(giga|mega|kilo|centi|milli|micro|nano)?([a-z]+)$/i.exec(u);
     if (w && U_NAME[w[2].toLowerCase()]) return (w[1] ? U_PRE[w[1].toLowerCase()] : '') + U_NAME[w[2].toLowerCase()];
+    if (/^kilohms?$/i.test(u)) return 'kΩ';
+    if (/^megohms?$/i.test(u)) return 'MΩ';
     if (/^(k|M|G|m|µ|u|n|c)?ohms?$/i.test(u)) return (u[0].toLowerCase() === 'o' ? '' : u[0] === 'u' ? 'µ' : u[0]) + 'Ω';
     u = u.replace(/^u(?=[AmgsV])/, 'µ').replace(/^ms\^?-2$/i, 'm/s²').replace(/^ms\^?-1$/i, 'm/s').replace(/^Nkg\^?-1$/i, 'N/kg').replace(/^kgm\^?-3$/i, 'kg/m³').replace(/^m\/s\/s$/, 'm/s²').replace(/^Nm\^?-2$/, 'N/m²')
       .replace(/\^?2$/, '²').replace(/\^?3$/, '³');

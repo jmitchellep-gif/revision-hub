@@ -29,14 +29,17 @@
   function supHTML(h) { return h.replace(/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, p) => '10<sup>' + [...p].map(c => PLAIN[SUPS.indexOf(c)]).join('') + '</sup>'); }
   C.supHTML = supHTML;
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  const MAX = { 'S1.10-three': 2 };   // at most this many of one kind of question in a check
   /** ten items from the templates, shared out evenly, never the same question twice, in a mixed order */
   function ten(r, T) {
+    // key: the numbers a question is built on, so a question never gives away another's answer (12 km in m, 12 000 m in km)
     const keys = Object.keys(T), cap = Math.ceil(10 / keys.length), out = [], used = {}, seen = {};
     for (let tries = 0; out.length < 10 && tries < 500; tries++) {
       const k = keys[out.length < keys.length ? out.length : Math.floor(r() * keys.length)];
-      if ((used[k] || 0) >= cap) continue;
-      const it = T[k](r); if (seen[it.stem]) continue;
-      seen[it.stem] = 1; used[k] = (used[k] || 0) + 1; out.push(it);
+      if ((used[k] || 0) >= (T[k].max || cap)) continue;
+      const it = T[k](r); if (seen[it.stem] || it.key && seen['k:' + it.key] || (used[it.id] || 0) >= (MAX[it.id] || 10)) continue;
+      used[it.id] = (used[it.id] || 0) + 1;
+      seen[it.stem] = 1; if (it.key) seen['k:' + it.key] = 1; used[k] = (used[k] || 0) + 1; out.push(it);
     }
     return shuffle(r, out);
   }
@@ -45,7 +48,7 @@
   // [symbol, quantity, unit, unit name]
   const PLURAL = { hertz: 'hertz' }, unitTxt = s => s[2] + (s[3] ? ' (' + s[3] + ')' : '');
   // quantities too close to offer as the wrong choice for each other
-  const NEAR = [['t', 'T'], ['d', 'h'], ['d', 'λ'], ['h', 'λ'], ['v', 'a'], ['W', 'E']];
+  const NEAR = [['t', 'T'], ['d', 'h'], ['d', 'λ'], ['h', 'λ'], ['v', 'a'], ['W', 'E'], ['a', 'g']];
   const near = (a, b) => NEAR.some(n => n.indexOf(a) >= 0 && n.indexOf(b) >= 0);
   const SYM = [
     ['I', 'current', 'A', 'amp'], ['V', 'voltage', 'V', 'volt'], ['R', 'resistance', 'Ω', 'ohm'], ['P', 'power', 'W', 'watt'],
@@ -82,7 +85,7 @@
 
   /* ---- S1.13 prefixes: nano to giga, to base units and back ---- */
   const PRE = { G: 9, M: 6, k: 3, c: -2, m: -3, 'µ': -6, n: -9 }, NAME = { G: 'giga', M: 'mega', k: 'kilo', c: 'centi', m: 'milli', 'µ': 'micro', n: 'nano' };
-  const means = p => NAME[p] + ' (' + p + ') means ' + pow10(PRE[p]) + '.';
+  const means = p => NAME[p][0].toUpperCase() + NAME[p].slice(1) + ' (' + p + ') means ' + pow10(PRE[p]) + '.';
   const BASE = { J: 'energy', W: 'power', A: 'current', V: 'voltage', m: 'length', Hz: 'frequency', Ω: 'resistance', g: 'mass' };
   const FITS = { G: ['W', 'Hz', 'J'], M: ['W', 'J', 'Hz', 'Ω'], k: ['J', 'W', 'm', 'Ω', 'g', 'V'], c: ['m'], m: ['A', 'm', 'V', 'g'], 'µ': ['A', 'm'], n: ['m'] };
   /** a value whose base-unit form is short enough to type: at most 7 figures and 5 decimal places */
@@ -103,13 +106,13 @@
     items: r => ten(r, {
       toBase(r) {
         const q = prefixed(r, SMALLISH);
-        return { id: 'S1.13-to', type: 'num', stem: 'Write ' + num(q.x) + ' ' + q.p + q.u + ' in ' + q.u + '.', unit: q.u, answer: q.base,
+        return { key: q.base + q.u, id: 'S1.13-to', type: 'num', stem: 'Write ' + num(q.x) + ' ' + q.p + q.u + ' in ' + q.u + '.', unit: q.u, answer: q.base,
           say: means(q.p), work: [[num(q.x) + ' ' + q.p + q.u, num(q.base) + ' ' + q.u]] };
       },
       toBase2(r) { const it = this.toBase(r); it.id = 'S1.13-to'; return it; },
       fromBase(r) {
         const q = prefixed(r, ['k', 'm', 'M']);
-        return { id: 'S1.13-from', type: 'num', stem: 'Write ' + num(q.base) + ' ' + q.u + ' in ' + q.p + q.u + '.', unit: q.p + q.u, answer: q.x,
+        return { key: q.base + q.u, id: 'S1.13-from', type: 'num', stem: 'Write ' + num(q.base) + ' ' + q.u + ' in ' + q.p + q.u + '.', unit: q.p + q.u, answer: q.x,
           say: means(q.p), work: [[num(q.base) + ' ' + q.u, num(q.x) + ' ' + q.p + q.u]] };
       },
       tiny(r) {
@@ -117,7 +120,7 @@
         const off = [[sform(v * 1e3), 'That is 1000 times too big'], [sform(v / 1e3), 'That is 1000 times too small'],
           [sform(q.x * Math.pow(10, -e)), 'That uses ' + pow10(-e) + ' for ' + NAME[q.p] + ', not ' + pow10(e)]].map(o => [o[0] + ' ' + q.u, o[1]]);
         const it = choice(r, 'S1.13-big', 'Which is ' + num(q.x) + ' ' + q.p + q.u + ' in ' + q.u + '?', [[sform(v) + ' ' + q.u, '']].concat(off), means(q.p));
-        it.work = [[num(q.x) + ' ' + q.p + q.u, sform(v) + ' ' + q.u]]; return it;
+        it.key = q.base + q.u; it.work = [[num(q.x) + ' ' + q.p + q.u, sform(v) + ' ' + q.u]]; return it;
       }
     })
   };
@@ -160,7 +163,7 @@
         const E = pick(r, EQ), v = vals(r, E), s = pick(r, E.q.slice(1)), [, , ] = E.q, g = E.q.filter(q => q !== s);
         const f = forms(E, s[0])[0][0], rhs = f.split(' = ')[1].replace(/[A-Za-zλρ]+/g, k => num(v[k]));
         if (!typable(v[s[0]])) return this.find(r);
-        return { id: 'S1.10-find', type: 'num', stem: '⟦' + E.e + '⟧. Find ' + s[0] + ' when ' + g.map(q => '⟦' + q[0] + ' = ' + num(v[q[0]]) + ' ' + q[2] + '⟧').join(' and ') + '.',
+        return { key: E.e + Object.values(v).join(), id: 'S1.10-find', type: 'num', stem: '⟦' + E.e + '⟧. Find ' + s[0] + ' when ' + g.map(q => '⟦' + q[0] + ' = ' + num(v[q[0]]) + ' ' + q[2] + '⟧').join(' and ') + '.',
           unit: s[2], answer: v[s[0]], say: '', work: [[s[0], f.split(' = ')[1]], [s[0], rhs], [s[0], num(v[s[0]]) + ' ' + s[2]]] };
       },
       find2(r) { return this.find(r); },
@@ -172,7 +175,7 @@
       three(r) {
         const m = pick(r, [0.5, 2, 4, 50, 60]), g = 10, h = pick(r, [1.5, 2, 3, 4, 12, 20]), E = sf(m * g * h, 6), ask = pick(r, ['m', 'h']);
         const rhs = ask === 'h' ? num(E) + ' ÷ (' + num(m) + ' × 10)' : num(E) + ' ÷ (10 × ' + num(h) + ')';
-        return { id: 'S1.10-three', type: 'num', stem: '⟦GPE = m × g × h⟧. Find ' + ask + ' when ⟦GPE = ' + num(E) + ' J⟧, ⟦' + (ask === 'h' ? 'm = ' + num(m) + ' kg' : 'h = ' + num(h) + ' m') + '⟧ and ⟦g = 10 N/kg⟧.',
+        return { key: 'gpe' + E, id: 'S1.10-three', type: 'num', stem: '⟦GPE = m × g × h⟧. Find ' + ask + ' when ⟦GPE = ' + num(E) + ' J⟧, ⟦' + (ask === 'h' ? 'm = ' + num(m) + ' kg' : 'h = ' + num(h) + ' m') + '⟧ and ⟦g = 10 N/kg⟧.',
           unit: ask === 'h' ? 'm' : 'kg', answer: ask === 'h' ? h : m, say: '',
           work: [[ask, ask === 'h' ? 'GPE ÷ (m × g)' : 'GPE ÷ (g × h)'], [ask, rhs], [ask, num(ask === 'h' ? h : m) + ' ' + (ask === 'h' ? 'm' : 'kg')]] };
       }
