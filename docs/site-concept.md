@@ -8,7 +8,7 @@ Working document, started Thu 24 Dec 2026. John decides, and ChatGPT and Claude 
 
 Cosmos is a revision website for Edexcel International GCSE Physics, for students aged 14 to 16 on 4PH1 (separate Physics) or 4SD0 (Double Award).
 
-The course is a galaxy. Each of the 8 topics is an arm, and each arm is made of stars. A star is one key idea, a small group of related specification points. There are 81 stars on 4PH1 and 64 on 4SD0. At the centre is the core: four skills used in every topic (Calculations, Data and graphs, Practical skills, Exam technique).
+The course is a galaxy. Each of the 8 topics is an arm, and each arm is made of stars. A star is one key idea, a small group of related specification points. There are 81 stars on 4PH1 and 64 on 4SD0. At the centre is the core: four skills used in every topic (Calculations, Data and graphs, Practical skills, Exam technique). John likes the idea that core skills are stars too (question 3).
 
 **A star gets brighter when the student proves they know its physics.** Rating yourself, logging in or spending time never brightens one.
 
@@ -65,15 +65,18 @@ The marks are the same for every target grade. The Home dashboard joins Started 
 | Map | "I know my topic": the 8 topics and the core |
 | Exams | Do questions, Make a test, Past papers |
 | Simulations | Every simulation in one list |
+| Revision materials | Flashcards and topic notes (the mind map) for every topic. Links to other sites and videos would go here if we add any |
 | Plan | Today's session, the week, exam dates, upcoming tests |
 | Confidence | The student's own ratings, in one place |
 | My results | Quizzes, confidence and exam questions for each topic and skill |
 | Tools | Calculator, equation sheet and specification, opening beside the work |
 
+Students can reach Simulations and Revision materials from the main hub, as they can the Map and My results. *Suggested:* the two share one tab, Resources (question 4).
+
 **Inside a topic on the Map** the student picks the whole topic or one star, then what to do:
 
 - **One star:** Learn (the simulation), Check (its Star check or quick check), Exam questions.
-- **Whole topic:** quick quiz, topic review, make a test. *Suggested:* topic notes (the mind map) and flashcards go here too (question 3).
+- **Whole topic:** quick quiz, topic review, make a test, topic notes (the mind map), flashcards.
 
 The three whole-topic tests do different jobs. *Suggested:* each button shows how many questions or marks it has and how long it takes.
 
@@ -113,6 +116,7 @@ The six reasons for arriving are *suggested*. We haven't asked any students yet.
 | Exam questions | Exams, a topic, a star, a core skill, a session |
 | A star | Map, My results, a session |
 | A simulation | Simulations, its star, a session |
+| Flashcards and topic notes | Revision materials, a topic |
 | Confidence | Its own page, a topic, My results |
 | An upcoming test | Home, Edit plan, Plan |
 | Past mistakes | My results, the end of a quiz or test |
@@ -153,7 +157,7 @@ Story mode starts on. New students are offered the option to turn it off, and th
 ## 7. Story mode: the story
 
 1. **On Earth.** It's night. The rocket is being built beside a telescope that gives only a grainy view of a distant galaxy. Progress appears as white stars on a black star chart. Every topic is open from the first day.
-2. **Building the rocket.** First tries around the site build its 15 parts. *Suggested:* each lit star adds fuel, and 15 stars in any topics fill the tanks for launch, with no rules about topics or fading (question 4).
+2. **Building the rocket.** First tries around the site build its 15 parts. Each lit star adds fuel, and 15 lit stars in any topics fill the tanks. There are no rules about the number of topics or about fading. Launch needs all the parts and full tanks.
 3. **Launch.** The student goes on board. The launch includes the Pale Blue Dot picture and Carl Sagan's words. Home becomes the ship's deck, with its window shutters closed.
 4. **The shutters open** when every star in one topic is lit and its topic review is passed. The galaxy appears in full colour for the first time.
 5. **Exploring.** New engines open short visits to real places in space. They never hold up revision.
@@ -216,11 +220,11 @@ Suggestions updated after [ChatGPT's review](../design-collaboration/reviews/202
 | --- | --- | --- |
 | 1 | Does the quick check open only once a student reaches a certain score on the Star check? John raised this as an alternative | Yes, at 5 out of 10. Under that, the next step is simply the Star check again, so 5 out of 5 always means Main-sequence |
 | 2 | Can the diagnostic test and exam marks only part-light a star, up to Igniting? This would change the 23 Dec decision that 5 out of 5 on the diagnostic makes a star main-sequence | Yes, so the Star check always matters |
-| 3 | Where do flashcards and topic notes (the mind map) go? | On the topic page, under the whole topic, because they cover the topic and not one star |
-| 4 | How does rocket fuel work, if it stays? John is leaning towards keeping it only before launch, as one element of building the rocket, and hasn't decided | First tries build the parts and each lit star adds fuel. 15 stars in any topics fill the tanks for launch, with no topic or fading rules |
+| 3 | Are core skills stars too? John likes the idea: "We do have stars in the core of a galaxy, after all." How would it work? | Each of the 48 skill points is a star in the core, with the same stages and rules as every other star. They count towards the 15 for launch, and replace the Mk I, II and III levels |
+| 4 | Do Simulations and Revision materials share one tab on the main hub? | Yes, one tab called Resources, so the top menu stays short |
 | 5 | What does Home look like with story mode on? Two decisions pull apart here: the same layout for both modes, and a full scene with the rocket or the ship's deck | The dashboard comes first, with the scene in one part of it. It opens full screen only when the student chooses. ChatGPT agrees |
 | 6 | Are the milestones for quotes, rocketry and space images right? | Yes, as drafted in `reward-paths.md` |
-| 7 | What ignites the core: every core skill at its top level, or every topic finished as well? | Core skills only, because the core stands for the skills |
+| 7 | What ignites the core: the core skills alone, or every topic finished as well? | Core skills only, because the core stands for the skills. If they become stars (question 3), it ignites when they are all main-sequence |
 | 8 | With story mode off, is the galaxy in full colour from the start? With it on, colour waits until the shutters open after launch | Yes, because there is no launch to save it for |
 
 ## 11. Keeping this up to date

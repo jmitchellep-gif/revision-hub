@@ -28,7 +28,7 @@ The core skills now brighten the galaxy's core from day one, so there is no swit
 
 Every part is a first try, never a pass mark, so the whole rocket can be built in the first sessions. Minor artefacts can also be collected on the ground (main plinth artefacts stay for finished arms).
 
-**Fuel (the reason they're still on the ground):** the tanks fill only with lit stars. Launch needs all 15 parts plus full tanks: proposed 15 stars lit across at least 4 topics, with no more than 2 stars fading. That is about 2 to 3 weeks of steady revision. Fading stars drain the tanks (real liquid oxygen boils off on the pad), so keeping stars lit matters before launch too.
+**Fuel (the reason they're still on the ground):** the tanks fill only with lit stars. Launch needs all 15 parts plus full tanks: 15 lit stars, in any topics (John, 24 Dec). There are no rules about the number of topics or about fading, and fading stars don't drain the tanks. The aim is about 2 to 3 weeks of steady revision.
 
 **Telescope upgrades on Earth** keep the agreed rule (7 stars or 4 parts, 13 or 8, 20 or 12). Because setup parts come fast, most students will get the first upgrade on day 1.
 
@@ -170,6 +170,6 @@ Same layout and rules, six new items: 1) a dark-blue solar panel on a short arm 
 1. **Mission: DECIDED (John, 16 Dec):** the student is on board; see the update at the top.
 2. **Part list:** 15 parts as in the update (14 if Precise language is dropped).
 3. **DECIDED (John, 16 Dec):** parts come only from the core skills, and equations are never recalled.
-4. **Fuelling rule (KEPT, John 16 Dec):** launch needs no more than 2 skill topics due for review, so the student keeps the tanks topped up.
+4. **Fuelling rule: DROPPED (John, 24 Dec).** Launch needs the 15 parts and 15 lit stars in any topics. Nothing has to be up to date with reviews.
 5. **The window (replaces "the dome"):** there is no dome. The deck's one big observation window exists only on the ship: it is not available on Earth. Its blast shutters stay closed through launch and open in space on the sharp galaxy, which is the student's first view from the window. The old rewards-plan idea "dome opens at 25%" is retired; launch is the big moment.
 6. **Images:** DONE 16 Dec (Gemini), files in rocket/img.
