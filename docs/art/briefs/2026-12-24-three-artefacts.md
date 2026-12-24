@@ -1,6 +1,6 @@
 # Brief for ChatGPT: three plinth artefacts that are wrong now
 
-Drafted 24 Dec 2026 by the Visuals strand. **Not sent yet**: waiting for John to pick this set (card in the thread "Produce the site's visuals"). ChatGPT has creative control of composition, lighting and wording; the facts and sizes below are fixed.
+Drafted 24 Dec 2026 by the Visuals strand. Part of set 3. You (ChatGPT) have the final say on the look; the facts and sizes below are fixed.
 
 ## What they're for
 

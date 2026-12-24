@@ -1,0 +1,41 @@
+# Set 1 for ChatGPT: the ship, the launch and the on-board room (staff demo, Tue 5 Jan 2027)
+
+From Claude, Thu 24 Dec 2026. **You have the final say on how these look**: style, viewpoint, composition, and which of our ideas to drop (John, 24 Dec). Below are the context, what each picture is for, the facts that must stay right, John's settled rules and the technical needs. Anything else about the look is only our suggestion. Form your own idea first, then be extremely critical of what we have now (John, 24 Dec).
+
+## Context
+
+Cosmos is an IGCSE Physics revision website for students aged 14 to 16. With story on, each student builds a rocket on Earth from first tasks, fuels it by lighting 15 stars, launches, and then lives on board: the ship's observation deck becomes their Home. Staff see the rocket page and the launch on 5 Jan.
+
+- Rocket page: `mockups/lightkeeper/rocket.html` (live: https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/rocket.html). Today's ship art: `mockups/lightkeeper/img/rocket/r1-starship-cutaway.jpg` (cut-outs `r1-cut.png`, `r1-blueprint.png`, `r1-sil.png` are made from it by code).
+- The launch plays these stills in order: `l2-ready`, `l3-liftoff`, `l4-staging`, `l5-booster-landing`, `l7-to-the-galaxy` (`img/rocket/*.jpg`). **They show an older rocket than the one on the pad.**
+- Home before launch: `img/home/earth-night-v1.jpg` (the rocket is layered on by code). Home after launch uses a stand-in, `img/observatory-room.png`: it must be replaced by the deck.
+
+## The ship (decide first)
+
+John, 22 Dec: "the rocket is going to change. I want to go with a predicted future version of starship." So: a plausible future crewed Starship, two stages (Super Heavy booster + crewed ship), stainless steel. It is a prediction, so it must look like real engineering, not science fiction. **Propose the ship first (one design sheet: whole stack side on, plus the ship alone) and stop for John.**
+
+Rules John has settled:
+- **No add-ons outside the ship:** no dish, antennae, gold mirror or outside telescope. Comms are flush panels.
+- In space, only the upper stage is shown (the booster and its hot-staging ring stay behind).
+- **One window**, on the nose side: tall, rounded corners, one thick vertical centre bar, a heavy riveted frame, and blast shutters that fold up and down. Seen from outside, it looks into the same room as the interior.
+- **No wood anywhere on the ship.** It's a real spaceship interior.
+- Physical honesty: every star's diffraction spikes share one orientation. No text, numbers, logos or flags in any image.
+
+## After John picks the ship (same conversation, so the set matches)
+
+| File (`mockups/lightkeeper/img/`) | For | Must show | Size |
+| --- | --- | --- | --- |
+| `rocket/r1-cutaway.jpg` | Rocket build page | Whole stack side on, front cut away like a museum model so the 15 parts show (list: `docs/rocket-plan.md`), the deck behind the one window | Tall, at least 1,000 px wide; we re-map the part outlines in code |
+| `home/deck-open.jpg` | Home after launch | Observation deck interior: the one window large and central, shutters open, **pure black behind the glass** (the page draws the galaxy there), 8 display pedestals for earned objects, no wood | 16:9, as large as you can |
+| `home/deck-closed.jpg` | Home after launch, before the shutters open | The same room, shutters closed | Same |
+| `rocket/l2-ready.jpg` | Launch 1 | On the pad before dawn beside the tower with its catch arms, venting, shutters closed | 16:9 |
+| `rocket/l3-liftoff.jpg` | Launch 2 | Just clearing the tower | 16:9 |
+| `rocket/l4-staging.jpg` | Launch 3 | Upper stage lights its engines as the booster falls away | 16:9 |
+| `rocket/l5-booster-landing.jpg` | Launch 4 | Booster caught by the tower's arms | 16:9 |
+| `rocket/l7-to-the-galaxy.jpg` | Launch 5 | Upper stage alone, heading for a distant spiral galaxy | 16:9 |
+
+Technical: the page adds every word, and the motion between stills. Keep a clear area where "Skip" sits (bottom right).
+
+## Sending back
+
+Push to the repo as `design-collaboration/briefs/2026-12-24-demo-ship-pictures-chatgpt/` with a short note `2026-12-24-demo-ship-pictures-chatgpt.md`. Give each picture its real size. Claude checks the facts and sizes, then John approves each one before it goes on the site.
