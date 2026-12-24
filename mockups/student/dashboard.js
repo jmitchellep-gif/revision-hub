@@ -38,7 +38,7 @@ window.Dash = (function () {
   function last(seq, left) { var m = left == null ? seq[seq.length - 1].m : left; return '<span class="nw">' + min(Math.min(5, m)) + ' ·</span> optional' + (m > 5 ? ' <span class="d-own nw">' + (m - 5) + ' min spare</span>' : ''); }
   function name(s) { return s.name || (s.k === 'end' ? KIND.end : s.title); }
   function stop(g, seq, left) {
-    var s = g.s, end = s.k === 'end', b = '<span class="d-dot">' + (s.k === 'rest' ? PAUSE : g.n) + '</span><span class="d-tx">' + (isPause(s) ? '<b>' + KIND[s.k] + '</b><span class="d-ty">' + (end ? last(seq, left) : min(s.m)) + '</span>' : '<span class="d-ty">' + doing(g) + '</span><b>' + esc(name(s)) + '</b>' + (s.k === 'exam' ? '<span class="d-nt">' + s.why + '</span>' : '')) + '</span>';
+    var s = g.s, end = s.k === 'end', b = '<span class="d-dot">' + (s.k === 'rest' ? PAUSE : g.n) + '</span><span class="d-tx">' + (isPause(s) ? '<b>' + KIND[s.k] + '</b><span class="d-ty">' + (end ? last(seq, left) : min(s.m)) + '</span>' : '<span class="d-ty">' + doing(g) + '</span><b>' + esc(name(s)) + '</b>' + (s.k === 'exam' || s.lost ? '<span class="d-nt">' + dated(s.why) + '</span>' : '')) + '</span>';
     return end ? '<button class="d-stop d-end" data-dash="confidence">' + b + '</button>' : s.k === 'rest' ? '<div class="d-stop d-rest">' + b + '</div>' : '<button class="d-stop" data-dash="open" data-n="' + g.at + '">' + b + '</button>';
   }
   function widths(l) { return l.map(function (g) { return g.s.k === 'end' ? 'minmax(112px,.7fr)' : g.s.k === 'rest' ? 'minmax(56px,.4fr)' : 'minmax(0,1.3fr)'; }).join(' '); }
