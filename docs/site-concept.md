@@ -68,6 +68,13 @@ The marks are the same for every target grade. The Home dashboard joins Started 
 
 **Example:** Chloe scores 6 out of 10 in the simulation, so the star is Igniting. Two days later she gets 5 out of 5 on a quick check. The star becomes Main-sequence, and fades a day later.
 
+**Two other ways to move a star:**
+
+- **The diagnostic test**, one topic at a time and always optional, asks five questions on each star. A student who already knows a star can take it straight to Main-sequence without the simulation, with 5 out of 5 (the 5 is *suggested*: John asked for a raised threshold).
+- **Exam marks** can light a star but take it no further than Igniting (*suggested*, question 2).
+
+**Leaving a quiz.** There are three ways, and each button says what it does: **Pause and leave** (come back to it later), **Submit now** (finish early) and **Reset** (start again). *Suggested:* questions left unanswered score zero when a quiz is submitted early.
+
 **Confidence** is separate. Students rate themselves from 1 (Not learnt yet) to 5 (Exam-ready) and update it as they go. It sits beside their results, so they can see where the two disagree, and it never changes a star.
 
 ## 3. Where everything is
@@ -77,7 +84,7 @@ The marks are the same for every target grade. The Home dashboard joins Started 
 | Home | "Tell me what to do": one recommended session, which can be edited, with progress below |
 | Map | "I know my topic": the 8 topics and the core |
 | Exams | Do questions, Make a test, Past papers |
-| Resources (*suggested*: one tab for all of this) | Every simulation, and revision materials for every topic: flashcards and topic notes (the mind map). Links to other sites and videos would go here if we add any |
+| Resources (*suggested*: one tab for all of this) | Every simulation, and revision materials for every topic: flashcards and topic notes (the mind map). Links to other sites and videos go here too, from a short list for each topic that John approves first |
 | Plan | Today's session, the week, exam dates, upcoming tests |
 | Confidence | The student's own ratings, in one place |
 | My results | Quizzes, confidence and exam questions for each topic and skill |
@@ -141,7 +148,8 @@ The six reasons for arriving are *suggested*. We haven't asked any students yet.
 ## 5. Exam questions and grades
 
 - **Do questions:** by topic, star or core skill. No timer and no grade.
-- **Past papers:** done on the site or printed.
+- **Past papers:** done on the site or printed. On the site, the timer gives the real exam time.
+- **Time on our own tests:** the same ratio as the real papers, about 1.1 minutes a mark (Paper 1P is 2 hours for 110 marks, Paper 2P is 1 hour 15 minutes for 70). A student's extra time is added on top.
 - **Marking** teaches. The student sees the mark scheme and the examiners' comments. Guidance can be switched off.
 - **Estimated grade:** only on timed papers of 30 marks or more, always labelled as an estimate. This includes tests students make themselves.
 - **Average exam grade:** school exams, and timed papers and tests of 30 marks or more. Practice questions don't count.
@@ -212,7 +220,7 @@ The exact milestone for every card is in [`reward-paths.md`](reward-paths.md) (q
 | Home, My results, Confidence (story mode off) | [Working prototype](https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe). It hasn't replaced the page the front door leads to |
 | The Map's picture and topic page | Ours is a preview, and ChatGPT has drawn its own. John has decided on one galaxy map for both modes, taking the best of the two. The page is being planned |
 | Exams, Resources, Revise for a test | Built in the prototype |
-| Star check in the simulation, then quick checks | In the prototype since 24 Dec, using the suggestion in question 2. 5 out of 5 on a quick check makes a star Main-sequence. The threshold before a quick check opens isn't built. Where a simulation's test still covers several stars, the star has its own 10 questions for now |
+| Star check in the simulation, then quick checks | In the prototype since 24 Dec, using the suggestion in question 2 for exam marks and, for now, for the diagnostic test too. 5 out of 5 on a quick check makes a star Main-sequence. Quick checks open at 5 out of 10. Where a simulation's test still covers several stars, the star has its own 10 questions for now |
 | Simulations | Radioactivity complete; Forces a first draft; Electricity part built; five topics to do. Tests shared by several stars are being split |
 | Learn, topic notes, flashcards | Radioactivity only |
 | Core skills | Two graph lessons live. The first checks were built for the 48 smaller points with 5 questions, so they need changing to 10 questions for each of the 15 stars |
@@ -229,7 +237,7 @@ Suggestions updated after [ChatGPT's review](../design-collaboration/reviews/202
 | # | Question | Suggestion |
 | --- | --- | --- |
 | 1 | What Star check score opens the quick check? John has decided there is a threshold | 5 out of 10, the score that lights the star. So the rule is: light a star first, then quick checks can finish it |
-| 2 | Can the diagnostic test and exam marks only part-light a star, up to Igniting? This would change the 23 Dec decision that 5 out of 5 on the diagnostic makes a star main-sequence | Yes, so the Star check always matters |
+| 2 | Can exam marks and teachers' exams only take a star as far as Igniting? | Yes, so Main-sequence always comes from questions chosen to cover that star. An exam often has only a mark or two on it |
 | 3 | Do core skill stars count towards the 15 for launch, and do the Mk I, II and III levels go? John agreed to the plan without mentioning either | Yes to both. One kind of star with one set of rules is easier to follow |
 | 4 | What earns each engine after launch, now that the Mk levels go? | Ion drive: all 6 Calculations stars lit. Solar sail: all 4 Data and graphs stars lit. Fusion drive: all 5 Practical skills and Exam technique stars lit. Warp drive: the core ignites |
 | 5 | What does Home look like with story mode on? Two decisions pull apart here: the same layout for both modes, and a full scene with the rocket or the ship's deck | The dashboard comes first, with the scene in one part of it. It opens full screen only when the student chooses. ChatGPT agrees |
