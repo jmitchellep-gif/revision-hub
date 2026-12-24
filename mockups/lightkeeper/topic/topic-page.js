@@ -111,7 +111,16 @@ var STATE = {lit: ["star", "Lit"], fading: ["warn", STORY ? "Fading" : "Needs re
 function stateWord(id){ var d = DEMO[id]; return d.state === "lit" ? STAGE[d.stage || 2] : d.state === "tried" ? CosmosStars.word(d.st, STORY) : STATE[d.state][1]; }
 // one icon per stage everywhere: outline (not lit), half-filled (igniting star), filled (main-sequence star), warning (fading)
 function stateIcon(id){ var d = DEMO[id]; return d.state === "lit" ? ((d.stage || 2) >= 3 ? "star" : "starH") : STATE[d.state][0]; }
-function stateTag(id){ return '<span class="st ' + DEMO[id].state + '">' + ic(stateIcon(id)) + stateWord(id) + '</span>'; }
+/* Opened from the student site (coordinator, 24 Dec): no star codes such as "S51", and with the story off the same
+   progress marks as the student dashboard (mockups/student/art.js stage(): a ring that fills, a tick when strong, a
+   dashed ring with an arrow when due for review). John's own review pages keep the codes and star icons. */
+var SITE = !!SITE_WHO;
+function stIcon(id){ if (!SITE || STORY) return ic(stateIcon(id)); var d = DEMO[id], st = d.state === "lit" ? (d.stage || 2) : d.state === "tried" ? 1 : 0;
+  var body = d.state === "fading" ? '<circle cx="16" cy="16" r="13" stroke-dasharray="4.5 3.67"/><path d="M21.5 13a6.3 6.3 0 10.6 5M22 9v4.5h-4.5"/>'
+    : st >= 3 ? '<circle class="f" cx="16" cy="16" r="12.5"/><path class="tk" d="M10.5 16.5l4 4 7.5-8.5"/>'
+    : '<circle cx="16" cy="16" r="11.5"/>' + (st ? (function(){ var a = [0, 120, 240][st] * Math.PI / 180; return '<path class="f" d="M16 16V4.5A11.5 11.5 0 ' + (st === 2 ? 1 : 0) + ' 1 ' + (16 + 11.5 * Math.sin(a)).toFixed(2) + ' ' + (16 - 11.5 * Math.cos(a)).toFixed(2) + 'z"/>'; })() : '');
+  return '<svg class="sg" viewBox="0 0 32 32" aria-hidden="true">' + body + '</svg>'; }
+function stateTag(id){ return '<span class="st ' + DEMO[id].state + '">' + stIcon(id) + stateWord(id) + '</span>'; }
 
 function renderNav(cur){
   if (PAGE.whole){   // a whole past paper (paper.html) or a made test (test.html)
@@ -127,7 +136,7 @@ function renderNav(cur){
   var sub = "";
   S.forEach(function(s){
     if (s.sub !== sub){ sub = s.sub; h += '<div class="sub">' + esc(sub) + '</div>'; }
-    h += '<a class="item' + (cur === s.id ? " on" : "") + '" href="#' + s.id + '"><span class="id">' + s.id + '</span><span class="nm">' + nm(s.name) + '</span>' + '<span class="st ' + DEMO[s.id].state + '" title="' + stateWord(s.id) + '">' + ic(stateIcon(s.id)) + '</span></a>';
+    h += '<a class="item' + (cur === s.id ? " on" : "") + '" href="#' + s.id + '">' + (SITE ? '' : '<span class="id">' + s.id + '</span>') + '<span class="nm">' + nm(s.name) + '</span>' + '<span class="st ' + DEMO[s.id].state + '" title="' + stateWord(s.id) + '">' + stIcon(s.id) + '</span></a>';
   });
   h += '<a class="item rv' + (cur === "review" ? " on" : "") + '" href="#review">' + ic("check", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic review</span></a>';
   if ((window.COSMOS_PAPERS || []).some(function(d){ return d.slug === PAGE.slug; })) h += '<a class="item rv' + (cur === "paper" ? " on" : "") + '" href="#paper">' + ic("paper", "").replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Paper</span></a>';
@@ -294,7 +303,7 @@ function renderStar(id){
   var hall = d.hist.concat(mine);   // rows saved without a time (labs, older checks) are listed but can't count yet
   var hist = hall.length ? hall.map(function(h){ return '<span class="h">' + esc(h[0]) + ' · ' + esc(h[1]) + ' ' + h[2] + '/' + h[3] + '</span>'; }).join("") : '<p>Nothing yet.</p>';
   document.getElementById("main").innerHTML =
-    '<div class="headrow"><div class="grow"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px"><span class="chip">' + s.id + ' · ' + esc(s.sub) + '</span>' + stateTag(id) + '</div>' +
+    '<div class="headrow"><div class="grow"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px"><span class="chip">' + (SITE ? '' : s.id + ' · ') + esc(s.sub) + '</span>' + stateTag(id) + '</div>' +
       '<h1 class="title">' + nm(s.name) + '</h1><div class="pts">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</div></div>' +
       '<div class="conf"><span class="lab">How confident are you?</span><div class="scale">' + scale + '</div><span class="word">' + (d.conf ? LEVELS[d.conf - 1] : "Not rated yet") + '</span></div></div>' +
     '<section class="next"><div class="why"><div class="k">Next step</div><p>' + esc(n.why) + '</p>' + (n.or.length ? '<div class="or">Or: ' + n.or.map(function(o){ return '<a class="linkbtn" href="' + act(s, o) + '">' + esc(o) + '</a>'; }).join(" ") + '</div>' : '') + '</div>' +

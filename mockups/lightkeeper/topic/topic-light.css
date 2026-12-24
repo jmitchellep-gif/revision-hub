@@ -41,3 +41,7 @@ body{background:var(--lt-page);color:var(--lt-ink)}
 /* stars and verdicts that were pale for a dark page */
 .st.lit,.prog svg{color:var(--lt-star-ink)} .st.fading{color:var(--lt-fade-ink)}
 :root{--ok:var(--ans-right); --no:var(--ans-wrong)}
+/* progress marks with the story off, as on the student dashboard (topic-page.js stIcon) */
+.sg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--lt-main)}
+.sg .f{fill:currentColor;stroke:none}.sg .tk{stroke:var(--lt-white);stroke-width:2.6}
+.st.fading .sg{color:var(--lt-fade-ink)}
