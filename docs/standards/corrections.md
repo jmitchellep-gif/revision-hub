@@ -98,6 +98,7 @@
 | P21 | Right and wrong are shown plainly: a tick on bright green, a cross on red, each with a tinted fill. No warning sign or "!" on a wrong answer ("If they get it wrong, they just get it wrong. We don't need a hazard symbol"). One shared pair for quizzes, exam questions and skills: `--ans-right` and `--ans-wrong` in tokens.css | 24 Dec | |
 | P22 | Everything a student does on the site has an outcome: a quiz always moves key ideas on, and its button says how many. ("There's no point just doing it... everything should have some sort of an outcome") | 24 Dec | |
 | P23 | Working pages are not all dark ("it's all very dark"): what students read sits on white panels, as on the student dashboard John approved (dark top bar, sky behind, light panels) | 24 Dec | |
+| P24 | A map of a topic is a real mind map: pictures, thick branches from the middle, and lines with words that say how one idea affects another. Boxes of facts with "token" lines are just notes. Pressing an idea opens its notes (`mockups/student/mind-map.js`). Later round for Forces: speed's effect on stopping distances and friction's effect on braking have no line yet; Physics (4PH1) scrolls 60 to 110 px on laptops; "think" and "brake" shorten the exam terms | 24 Dec | |
 
 ## Galaxy, ship and rewards
 
