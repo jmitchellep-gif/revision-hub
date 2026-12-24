@@ -141,6 +141,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --lt-ink:#14243D; --lt-soft:#475972; --lt-main:#30498A; --lt-main-hover:#3D56A0; --lt-main-press:#23396E; --lt-link:#294D9B;
  --lt-line:#D3DCEA; --lt-edge:#70809A; --lt-track:#DCE5F5; --lt-white:#FFFFFF;
  --lt-shadow:0 8px 24px rgba(20,36,61,.07); --lt-shadow-menu:0 12px 32px rgba(20,36,61,.16);
+ --lt-edge-soft:#B7C3D6;                                                         /* graph squares and input edges on light pages */
  --lt-engrave:#7F9CC9; --lt-star:#F2A900; --lt-star-edge:#A8B4C8; --lt-warn:#FFE9B8; --lt-warn-edge:#C98A00;
  /* results: red bad, two blues middling, green good (John). White numbers on red, --lt-ink on the rest, so red stands out */
  --res-0:#D33C36; --res-1:#5797E3; --res-2:#BFE1FA; --res-3:#59CB93;

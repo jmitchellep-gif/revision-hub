@@ -1,5 +1,28 @@
 /* Skill pages read at a larger size than the rest of the site (John, 22 Dec: text too small). */
 body{--fs:19px;--fs-small:18px;--fs-cap:18px;font-size:var(--fs)}
+/* Light panels (John, 24 Dec: "it's all very dark"): the skills pages take the student view's light colours (the --lt- tokens).
+   topic/topic.css is written in the dark site names, so they are pointed at the light colours here, for these pages only. */
+body{--bg:var(--lt-page);--ink:var(--lt-ink);--mut:var(--lt-soft);--dim:var(--lt-soft);
+  --panel:var(--lt-card);--panel2:var(--lt-card);--panel-solid:var(--lt-card);--edge:var(--lt-line);--edge2:var(--lt-edge-soft);--shade:var(--stu-veil);
+  --main:var(--stu-gold);--main-ink:var(--stu-gold-ink);--change:var(--lt-card);--change-edge:var(--lt-edge);--sel:var(--dash-now);--sel-edge:var(--dash-now);
+  --info:var(--lt-link);--focus:var(--lt-main);--notyet:var(--ans-wrong);--right:var(--ans-right);
+  --ed-bg:var(--lt-mist);--ed-edge:var(--lt-line);--ed-hover-bg:var(--lt-select);--ed-hover-edge:var(--lt-main)}
+/* the student dashboard's dark top bar and sky picture behind the page; everything to read sits on white panels */
+body{background:var(--dash-veil),url(../../student/img/dash-sky.webp) center/cover fixed var(--dash-night)}
+.top{background:var(--dash-bar),url(../../student/img/dash-sky.webp) center 50%/cover var(--dash-night);border-bottom-color:var(--dash-bar-line);color:var(--dash-bar-ink)}
+.top .crumb,.top .who{color:var(--dash-bar-ink)}
+.top .who span{border-color:var(--dash-bar-line)}
+.top a:focus-visible{outline:2px solid var(--dash-now-dot);outline-offset:2px}
+nav#nav{align-self:start;background:var(--lt-card);border-radius:var(--r);padding:6px 8px 10px;box-shadow:var(--lt-shadow)}
+nav a.item.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink)}
+nav a.item.on .id,nav a.item.on .mk{color:var(--dash-now-ink)}
+.seg a.on,.step.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink);box-shadow:none}
+.step.on .sn{border-color:var(--dash-now-ink)}
+.copt.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink)}
+.copt.on .ctext,.copt.on .cval,.copt.on .why{color:var(--dash-now-ink)}
+.box{box-shadow:var(--lt-shadow)}
+.btn.main:hover{background:var(--stu-gold-hover);border-color:var(--stu-gold-hover)}
+.btn:not(.main):not(.done):hover{border-color:var(--lt-main)}
 /* Core skills pages (skills/index.html). Builds on topic/topic.css; colours only from tokens.css. */
 .headrow{margin:0 0 14px;align-items:center}
 .headrow .title .mkp{margin-left:14px;font:600 var(--fs-small) var(--font-body);color:var(--mut);vertical-align:middle;white-space:nowrap}
@@ -137,3 +160,93 @@ details.ritem[open] summary .rq{white-space:normal}
 .gfig .g-band{fill-opacity:.38}
 .qitem.sq .copts{gap:6px}
 .gfig .g-ring{fill:none;stroke:var(--info);stroke-width:2.2;transform-box:fill-box;transform-origin:center;transform:scale(min(1.8,calc(1/var(--gs,1))))}
+/* Skill checks: questions without a figure take the full width */
+.qitem.nofig{display:block;max-width:760px}
+.result.sc h2{color:var(--ink)}
+.eqn{white-space:nowrap}
+/* skill point ids (S1.13) are longer than rung ids (8.4) */
+nav a.item .id{min-width:32px;width:auto;margin-right:8px}
+@media (max-width:600px){details.ritem .ry{white-space:normal;min-width:0}details.ritem .ry>span{min-width:0}}
+nav a.item .mk.none{visibility:hidden}
+nav a.item[href^="#check/"] .id{width:44px;min-width:44px}
+.qitem.nofig .count{margin-bottom:8px}.qitem.nofig .q{margin-bottom:14px}
+sup{font-size:.7em;line-height:0;vertical-align:.45em}
+nav a.item .id{width:44px;min-width:44px}
+@media (max-width:600px){details.ritem .rb .fbw{margin-top:14px}}
+
+/* right and wrong: a tick on green, a cross on red, and a tinted fill, so the mark is clear at a glance */
+.fb{padding:8px 14px;border-radius:10px;border-left:5px solid;font-weight:800;align-items:center}
+.fb.ok{background:var(--ans-right-fill);border-color:var(--ans-right)} .fb.no{background:var(--ans-wrong-fill);border-color:var(--ans-wrong)}
+.fb.ok svg{color:var(--ans-right)} .fb.no svg{color:var(--ans-wrong)}
+.fb svg{width:24px;height:24px;margin-top:0}
+.copt.right{background:var(--ans-right-fill);border-color:var(--ans-right);box-shadow:inset 0 0 0 1.5px var(--ans-right)}
+.copt.wrong{background:var(--ans-wrong-fill);border-color:var(--ans-wrong);border-style:solid;box-shadow:inset 0 0 0 1.5px var(--ans-wrong)}
+.copt.right .cmk{color:var(--ans-right)} .copt.wrong .cmk{color:var(--ans-wrong)}
+.copt .cmk svg{stroke-width:3}
+details.ritem summary .ok,.hist .h .ok,.result.ok h2 svg,nav a.item .pz svg,.box .chip svg{color:var(--ans-right)}
+details.ritem summary .no,.hist .h .no,.result.no h2 svg{color:var(--ans-wrong)}
+.headrow .chip.passed{border-color:var(--ans-right)}
+/* the page heading sits on the sky, so it reads in the top bar's light ink */
+.headrow .title{color:var(--dash-bar-ink)}
+.headrow .title .rid,.headrow .title .mkp{color:var(--dash-arm2)}
+.headrow .chip.passed{color:var(--dash-bar-ink);border-color:var(--dash-bar-line)}
+.headrow .chip.passed svg{color:var(--dash-bar-ink)}
+/* the five steps sit on the sky too, so each is a small white card */
+.step{background:var(--lt-card);border-color:var(--lt-card)}
+.step.seen{border-color:var(--lt-card)}
+.step.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink)}
+.step[disabled]{opacity:1;background:var(--lt-mist);border-color:var(--lt-mist);color:var(--lt-soft)}
+/* review round 1 */
+.btn[disabled]{opacity:1;background:var(--stu-off);border-color:var(--stu-off);color:var(--lt-soft)}
+.btn:focus-visible,.step:focus-visible,.copt:focus-visible,nav a.item:focus-visible{outline:3px solid var(--dash-now-dot);outline-offset:2px}
+.seg a:focus-visible{outline:3px solid var(--dash-now-dot);outline-offset:-3px}
+.fb.ok svg,.copt.right .cmk{color:var(--ans-right-text)}
+.step[disabled]{background:transparent;border-color:var(--dash-bar-line);color:var(--dash-arm2)}
+.step[disabled] .sn{border-color:var(--dash-bar-line)}
+.modal{background:var(--stu-veil)}
+nav a.item.on .pz svg{color:var(--dash-now-ink)}
+input.tx.num.right{border-color:var(--ans-right);box-shadow:inset 0 0 0 1px var(--ans-right)} input.tx.num.wrong{border-color:var(--ans-wrong);box-shadow:inset 0 0 0 1px var(--ans-wrong)}   /* same border width as before marking, so nothing moves */
+@media (min-width:761px){.wrap{padding-right:56px}}   /* room for the demo-student tab at the right edge */
+/* review round 2 */
+.btn[disabled]:hover,.btn.main[disabled]:hover{background:var(--stu-off);border-color:var(--stu-off);color:var(--lt-soft)}
+.box .btn:focus-visible,.box .copt:focus-visible,nav a.item:focus-visible,.seg a:focus-visible,.modal .btn:focus-visible{outline-color:var(--dash-now)}   /* navy on white; the yellow ring stays on the sky */
+input.tx,.copt:not(.right):not(.wrong):not(.on){border-color:var(--lt-edge)}
+.step[disabled]{background:var(--dash-night)}
+/* the marked list: a long answer goes onto a second line beside the question, never over it (an equation in it stays whole) */
+details.ritem summary:has(.ry){grid-template-columns:28px 24px minmax(0,1fr) 24px}
+details.ritem .ry{grid-column:3;grid-row:2;flex-wrap:wrap;white-space:normal}
+details.ritem .ry>span{white-space:nowrap}
+details.ritem summary .more{grid-column:4;grid-row:1}
+@media (max-width:600px){details.ritem .ry>span{white-space:normal}}   /* phones: "Answer: D," and its equation may take two lines; the equation itself stays whole */
+@media (max-width:600px){details.ritem summary:has(.ry){grid-template-columns:18px 20px minmax(0,1fr) 20px;gap:6px 8px;padding:8px 10px}}   /* more room for the question on a phone */
+/* after a wrong choice the right one is shown, edged in dashed green, with no tick (correction Q10) */
+.copt.key:not(.right):not(.wrong){background:var(--ans-right-fill);border:1.5px dashed var(--ans-right);box-shadow:none}
+/* leaving a check part-way: Stop at the top of the question, and the student site's three choices */
+.tbox{position:relative}
+.btn.stop{position:absolute;top:14px;right:16px;min-height:40px;padding:0 16px}
+.stws{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.stw{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:var(--tap);padding:10px 16px;text-align:left;background:var(--lt-card);border:1px solid var(--lt-edge);border-radius:12px;color:var(--lt-ink)}
+.stw:hover{border-color:var(--dash-now);background:var(--lt-mist)}
+.stw b{font:800 18px var(--font-head)} .stw span{font-size:var(--fs-small);color:var(--lt-soft)}
+.stw.red{background:var(--del);border-color:var(--del);color:var(--done-ink)} .stw.red span{color:var(--done-ink)}
+.stw:focus-visible{outline:3px solid var(--dash-now);outline-offset:2px}
+#stopCard h2{margin:0;font:800 24px var(--font-head);color:var(--lt-ink)}
+
+/* a wrong pick's slip in the verdict box; a line of working never breaks */
+.fb .slip{display:block;font-weight:400;color:var(--ink)} .fb .slip .eqn{white-space:nowrap}
+.work .wr{white-space:nowrap}
+.fbw .work{line-height:1.3}
+/* a star's Learn on laptops: question, answer and button on the left, feedback on the right, so the button never moves and all of it fits (P15, P16) */
+@media (min-width:761px){
+  .lbox .qitem.nofig:not(.stack){max-width:none}
+  .lbox .qitem.nofig:not(.stack) .qside{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:32px;align-items:start;grid-auto-flow:row dense}
+  .lbox .qitem.nofig:not(.stack) .qside>*{grid-column:1}
+  .lbox .qitem.nofig:not(.stack) .qside>.fbw{grid-column:2;grid-row:1/span 8}
+  .lbox .qitem.nofig:not(.stack) .copts{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){.tbox .qitem .count{min-height:40px;display:flex;align-items:center;padding-right:96px}}
+/* the button row keeps its height before a choice is made, so Next appears without moving anything (P16) */
+.lbox .qitem .after{min-height:56px}   /* the main button's height (topic.css .btn.main) */
+@media (max-width:760px){.lbox .qitem .fbw:not(:empty),.tbox .qitem .fbw:not(:empty){margin-top:10px}}
+@media (max-width:760px){.headrow{justify-content:flex-start;align-items:stretch}.headrow .title{flex:1 1 100%;text-align:left;margin-left:0}}
+@media (max-width:760px){.headrow .chip,.headrow .chip.passed{align-self:flex-start}}

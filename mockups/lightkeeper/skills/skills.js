@@ -5,7 +5,9 @@
    Inside the school hub, live.js queues every new lk-skills-results row for the Sheet (see docs/hub.md). */
 (function () {
   'use strict';
-  const G = window.COSMOS_GRAPH, num = G.num, esc = G.esc, RUNGS = window.COSMOS_RUNG || {};
+  const G = window.COSMOS_GRAPH, num = G.num, esc = G.esc, RUNGS = window.COSMOS_RUNG || {}, CHECKS = window.COSMOS_CHECK || {};
+  const WHO = (location.search.match(/[?&]who=(\w+)/) || [])[1];
+  const openKey = id => WHO ? id + '@' + WHO : id;   // a check left open is kept for each student, so one never overwrites another's   // the student site's made-up student, so their rows are told apart
   const PASS_DOIT = 4, PASS_TEST = 7;
 
   /* ---- the ladder: S2 Data and graphs, topic 8 (the levels agreed in the plan's Mk structure) ---- */
@@ -29,9 +31,30 @@
   function setProg(id, f) { const all = load('lk-skills', {}); all[id] = f(all[id] || {}); save('lk-skills', all); }
   function record(rung, kind, got, of) {
     const list = load('lk-skills-results', []), pass = got >= (kind === 'Skill test' ? PASS_TEST : PASS_DOIT);
-    list.push({ star: rung.point, kind, part: rung.id, got, of, pass, auto: true, date: today() });
+    list.push({ star: rung.point, kind, part: rung.id, got, of, pass, auto: true, date: today(), t: Date.now(), who: WHO });
     save('lk-skills-results', list);
   }
+  /** a student who came from the student dashboard goes back to its Map, at this skill's group */
+  function backHome() {
+    if (!WHO || S.mode !== 'star') return;
+    const k = SKS.find(x => x.id === S.star.id), h = '../../student/dashboard.html?as=' + encodeURIComponent(WHO) + '#map/s' + (k ? k.skill : 1);
+    ['homeLink', 'homeCrumb'].forEach(id => { const a = document.getElementById(id); if (a) a.href = h; });
+  }
+  /* ---- core skill stars (John, 24 Dec): the same rules as a physics star, worked out by star-rules.js from these rows ---- */
+  const SKS = window.LK_SKILL_STARS || [], CS = window.CosmosStars, KSTARS = CHECKS.STARS || {};
+  function starRows(id) { return load('lk-skills-results', []).filter(x => x.star === id && x.kind === 'Star check' && (x.who || null) === (WHO || null)); }
+  function target() { const st = window.LK_STUDENT && window.LK_STUDENT.student; return (st && +st.target) || 6; }
+  function starNow(id) { return CS ? CS.star(starRows(id), target(), Date.now()) : { stage: 0 }; }
+  const rowId = (k, t) => k + '-' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  /** a Star check (10 questions) or quick check (5): asked = [question id, 1 or 0, the answer given] */
+  function recordStar(k, items, ans, n) {   // n: the check's length, when it was submitted part-way with only the answered questions
+   
+    const list = load('lk-skills-results', []), t = Date.now(), asked = items.map((it, j) => { const o = it.type === 'choice' && it.opts.find(x => x.k === ans[j]); return [it.id, right(it, ans[j]) ? 1 : 0, o ? o.t : ans[j] == null ? '' : String(ans[j])]; });   // a choice is saved as its words: the letters are shuffled
+    list.push({ id: rowId(k.id, t), star: k.id, kind: 'Star check', part: k.id, got: asked.filter(a => a[1]).length, of: n || items.length, auto: true, date: CS ? myDay(CS.dayOf(t)) : today(), t, who: WHO, asked });
+    save('lk-skills-results', list);
+  }
+  /** a finished Learn set: it never changes the star's stage */
+  function recordLearned(k) { const l = load('lk-learned', []), t = Date.now(); l.push({ id: rowId(k.id + '-learn', t), star: k.id, t }); save('lk-learned', l); }
 
   /* ---- fresh numbers each time ---- */
   function newSeed() { return (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0; }
@@ -45,21 +68,49 @@
     'm/s': ['m/s', 'ms-1', 'ms^-1', 'metrespersecond', 'meterspersecond'], N: ['N', 'newton', 'newtons'], g: ['g', 'gram', 'grams', 'gramme', 'grammes', 'gm'],
     m: ['m', 'metre', 'metres', 'meter', 'meters'], J: ['J', 'joule', 'joules'], cm: ['cm', 'centimetre', 'centimetres', 'centimeter', 'centimeters'],
     kPa: ['kPa', 'kilopascal', 'kilopascals'], Hz: ['Hz', 'hertz'], A: ['A', 'amp', 'amps', 'ampere', 'amperes'], V: ['V', 'volt', 'volts'],
-    s: ['s', 'sec', 'secs', 'second', 'seconds'], ms: ['ms', 'millisecond', 'milliseconds'], kg: ['kg', 'kilogram', 'kilograms'] };
+    s: ['s', 'sec', 'secs', 'second', 'seconds'], ms: ['ms', 'millisecond', 'milliseconds'], kg: ['kg', 'kilogram', 'kilograms'],
+    '°': ['°', 'º', 'deg', 'degree', 'degrees'], '%': ['%', 'percent', 'per cent', 'percentage'] };
   function readAns(s, unit) {
-    s = String(s || '').trim().replace(/−/g, '-');
+    s = String(s || '').replace(/[\u00a0\u202f]/g, ' ').trim().replace(/−/g, '-');
     s = s.replace(/^(-?\d{1,3})((?:[ ,]\d{3})+)(?!\d)/, (all, a, b) => a + b.replace(/[ ,]/g, ''));   // 4,400 and 4 400 are thousands
     const m = /^(-?(?:\d+\.?\d*|\.\d+))\s*(.*)$/.exec(s); if (!m || /^[\d.,\/×x*^-]/.test(m[2])) return null;   // 0,05 or 1/2 is not a number here
     const typed = m[2].replace(/[.,;:!?]+$/, '').trim(), bare = typed.replace(/\s+/g, ''), low = x => x.toLowerCase(), same = (UNIT_SAME[unit] || [unit]).map(low);
-    return { v: Number(m[1]), typed, unitOk: !bare || same.indexOf(low(bare)) >= 0 };
+    // a prefix's case is its meaning (mW and MW), so where the unit has one, the letter must match
+    const pre = /^[mM](?:A|W|J|Hz|V|Ω|g|m|s)$/.test(unit) && /^[mM]/.test(bare) && bare.length <= 3 && bare[0] !== unit[0];
+    return { v: Number(m[1]), n: m[1], typed, unitOk: !bare || !pre && (same.indexOf(low(bare)) >= 0 || (EQUIV[unit] || [unit]).map(low).indexOf(low(unitAs(typed))) >= 0) };
+  }
+  /* A unit as students type it, in the printed form: m/s2, m/s^2 and ms-2 are m/s², kilojoules is kJ, uA is µA.
+     Returns '' when it can't be read. */
+  const U_NAME = { amp: 'A', amps: 'A', ampere: 'A', amperes: 'A', volt: 'V', volts: 'V', watt: 'W', watts: 'W', joule: 'J', joules: 'J', newton: 'N', newtons: 'N',
+    hertz: 'Hz', ohm: 'Ω', ohms: 'Ω', coulomb: 'C', coulombs: 'C', pascal: 'Pa', pascals: 'Pa', metre: 'm', metres: 'm', meter: 'm', meters: 'm',
+    gram: 'g', grams: 'g', gramme: 'g', grammes: 'g', second: 's', seconds: 's', kilogram: 'kg', kilograms: 'kg' };
+  const U_PRE = { giga: 'G', mega: 'M', kilo: 'k', centi: 'c', milli: 'm', micro: 'µ', nano: 'n' };
+  const EQUIV = { 'N/kg': ['N/kg', 'm/s²'], 'm/s²': ['m/s²', 'N/kg'], Pa: ['Pa', 'N/m²'] };
+  function unitAs(t) {
+    let u = String(t).trim().replace(/\s+/g, '').replace(/μ/g, 'µ');
+    const w = /^(giga|mega|kilo|centi|milli|micro|nano)?([a-z]+)$/i.exec(u);
+    if (w && U_NAME[w[2].toLowerCase()]) return (w[1] ? U_PRE[w[1].toLowerCase()] : '') + U_NAME[w[2].toLowerCase()];
+    if (/^(metres?|meters?)persecond(squared|persecond)$/i.test(u)) return 'm/s²';
+    if (/^(metres?|meters?)persecond$/i.test(u)) return 'm/s';
+    if (/^kilohms?$/i.test(u)) return 'kΩ';
+    if (/^megohms?$/i.test(u)) return 'MΩ';
+    if (/^(k|M|G|m|µ|u|n|c)?ohms?$/i.test(u)) return (u[0].toLowerCase() === 'o' ? '' : u[0] === 'u' ? 'µ' : u[0]) + 'Ω';
+    u = u.replace(/^u(?=[AmgsV])/, 'µ').replace(/^ms\^?-2$/i, 'm/s²').replace(/^ms\^?-1$/i, 'm/s').replace(/^Nkg\^?-1$/i, 'N/kg').replace(/^kgm\^?-3$/i, 'kg/m³').replace(/^m\/s\/s$/, 'm/s²').replace(/^Nm\^?-2$/, 'N/m²')
+      .replace(/\^?2$/, '²').replace(/\^?3$/, '³');
+    return u;
   }
   function right(it, a) {
     if (it.type === 'place') { const R = RUNGS['8.4'], p = R.parse(a); return !!p && R.near(p, it.key); }
-    if (it.type === 'num') { const r = readAns(a, it.unit); return !!r && r.unitOk && Math.abs(r.v - it.answer) <= 1e-9 * Math.max(1, Math.abs(it.answer)); }   // every key is an exact count of squares
+    if (it.type === 'num') { const r = readAns(a, it.unit);
+      if (it.exact) return !!r && r.unitOk && r.n === it.exact.replace(/\s/g, '');   // a rounding is marked as written: 1.40, not 1.4
+      return !!r && r.unitOk && Math.abs(r.v - it.answer) <= 1e-9 * Math.max(1, Math.abs(it.answer)); }   // every key is an exact count of squares
     return String(a) === String(it.answer);
   }
   /** the student's answer as shown back to them, with the unit once */
-  function shown(it, a) { if (it.type === 'place') return it.shown(a); const r = readAns(a, it.unit); return !r ? String(a) : num(r.v) + ' ' + (r.typed || it.unit); }
+  const withUnit = (v, u) => v + (/^[%°]$/.test(u) ? u : u ? ' ' + u : '');   // 80%, 48.8°, 12 V
+  function shown(it, a) { if (it.type === 'place') return it.shown(a); const r = readAns(a, it.unit); return !r ? String(a) : withUnit(it.exact ? r.n : it.id && CHECKS.fmt ? CHECKS.fmt(r.v) : num(r.v), r.typed && !r.unitOk ? r.typed : it.unit); }   // an accepted unit in its printed form (kg/m^3 shows as kg/m³)
+  /** the right answer with its unit; a Skill check writes big numbers in groups of three */
+  function ans(it) { return withUnit(it.exact || (it.id && CHECKS.fmt ? CHECKS.fmt(it.answer) : num(it.answer)), it.unit); }
   function wrongUnit(it, a) { const r = readAns(a, it.unit); return !!r && !r.unitOk; }
 
   /* ---- icons (stroke only, coloured by CSS) ---- */
@@ -67,7 +118,7 @@
     x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
     more: '<svg class="more" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    no: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5v5.5M12 16.2v.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    no: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',   // a plain cross (John, 24 Dec: no warning sign on a wrong answer)
     lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6L8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
@@ -89,14 +140,23 @@
   /* ---- nav ---- */
   function nav(cur) {
     const n = document.getElementById('nav');
-    n.innerHTML = '<h2>S2 Data and graphs</h2><div class="sub">8 Drawing graphs</div>' + LADDER.map(r => {
+    const s2 = '<h2>S2 Data and graphs</h2><div class="sub">8 Drawing graphs</div>' + LADDER.map(r => {
       const built = !!RUNGS[r.id], p = prog(r.id);
       return '<a class="item' + (r.id === cur ? ' on' : '') + '" href="#' + r.id + '"' + (built ? '' : ' data-uc="' + esc(r.id + ' ' + r.name) + '"') + '>' +
         '<span class="id">' + r.id + '</span><span class="nm">' + esc(r.name) + '</span>' +
         (p.pass ? '<span class="pz ok" title="Passed ' + esc(fmtDay(p.pass)) + '">' + I.ok + '</span>' : '<span class="mk">Mk ' + r.mk + '</span>') + '</a>';
-    }).join('') + '<h2 class="other">Other skills</h2>' + OTHER.map(o =>
+    }).join(''), s1 = SKS.length ? '<h2>S1 Calculations</h2>' + SKS.filter(k => k.skill === 1).map(k => {
+      const built = !!KSTARS[k.id], st = built ? starNow(k.id) : null;
+      return '<a class="item' + (k.id === cur ? ' on' : '') + '" href="#star/' + k.id + '"' + (built ? '' : ' data-uc="' + esc(k.n) + '"') + '><span class="id">' + k.id + '</span><span class="nm">' + esc(k.n) + '</span>' +
+        (st && st.stage ? '<span class="mk">' + esc(CS.STAGES[st.stage].replace(' star', '')) + '</span>' : '') + '</a>';
+    }).join('') : '';
+    // the group the student is in comes first, so on a phone its strip starts with it
+    n.innerHTML = (/^K/.test(cur) ? s1 + s2.replace('<h2>', '<h2 class="other">') : s2 + s1.replace('<h2>', '<h2 class="other">')) + '<h2 class="other">Other skills</h2>' + OTHER.filter(o => !(SKS.length && o[0] === 'S1')).map(o =>
       '<a class="item" href="#" data-uc="' + esc(o[1]) + '"><span class="id">' + o[0] + '</span><span class="nm">' + esc(o[1]) + '</span></a>').join('');
   }
+
+  /** on a phone the nav is a strip that scrolls sideways: bring the current item into it */
+  function navShow() { const n = document.getElementById('nav'), on = n && n.querySelector('a.item.on'); if (on && n.scrollWidth > n.clientWidth + 2) { const a = on.getBoundingClientRect(), b = n.getBoundingClientRect(); n.scrollLeft += a.left - b.left - 16; } }
 
   /* ---- page state ---- */
   const STEPS = ['Rule', 'How to', 'Recognise', 'Spot the error', 'Do it'];
@@ -114,9 +174,12 @@
 
   function render() {
     const m = document.getElementById('main'), rung = S.rung;
-    m.innerHTML = head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
+    const cr = document.getElementById('homeCrumb'); if (cr) cr.nextSibling.textContent = S.mode === 'star' ? ' › Core skills › Calculations' : ' › Core skills › Drawing graphs';
+    m.innerHTML = S.mode === 'star' ? starHead(S.star) + (S.sub === 'learn' ? starLearn(S.star) : starCheck(S.star)) : head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
     fitFigs(); capFigs();
     const f = m.querySelector('input.tx'); if (f && !f.disabled) f.focus();
+    else { const nx = m.querySelector('[data-act=nextq]'); if (nx) nx.focus({ preventScroll: true }); }   // Enter again goes to the next question
+    backHome();
   }
   /* A figure shrunk to fit a narrow screen keeps its text readable: --gs is how much it was shrunk, and the CSS sizes its text to make up for it. */
   function fitFigs() {
@@ -208,14 +271,14 @@
   function qitem(it, j, inner, foot, taught, after) {
     const f = taught && it.figT ? it.figT : it.fig, svg = typeof f === 'function' ? f(S.ans[j], !!S.done[j] || !!S.review) : f;
     // a square plotting grid takes the column's full height, so its feedback goes beside it, under the answer
-    const side = !!it.P && !S.review;
-    return '<div class="qitem' + (S.review ? ' stack' : '') + (it.P ? ' sq' : '') + '"><div class="qfig"><div class="figw">' + svg + '</div>' + (side ? '' : after || '') + '</div><div class="qside">' +
+    const side = !!it.P && !S.review || !svg;
+    return '<div class="qitem' + (S.review ? ' stack' : '') + (it.P ? ' sq' : '') + (svg ? '' : ' nofig') + '">' + (svg ? '<div class="qfig"><div class="figw">' + svg + '</div>' + (side ? '' : after || '') + '</div>' : '') + '<div class="qside">' +
       (S.items && S.items.length > 1 && !S.review ? '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' : '') +
-      '<p class="q" data-check="question">' + esc(it.stem) + '</p>' + inner + (side ? after || '' : '') + (foot || '') + '</div></div>';
+      '<p class="q" data-check="question">' + stemHTML(it.stem) + '</p>' + inner + (side ? after || '' : '') + (foot || '') + '</div></div>';
   }
   function choiceBody(it, j, feedback) {
     const a = S.ans[j], done = S.done[j];
-    return '<div class="copts' + (it.spot ? ' texts' : it.P ? ' vals row' : ' vals') + '">' + it.opts.map(o => {
+    return '<div class="copts' + (it.spot || it.texts ? ' texts' : it.P ? ' vals row' : ' vals') + '">' + it.opts.map(o => {
       // marking (correction Q10): a tick only on the student's right choice, a cross only on their wrong one
       const cls = done && feedback ? (o.k === it.answer ? (o.k === a ? ' right' : ' key') : o.k === a ? ' wrong' : '') : (o.k === a ? ' on' : '');
       const mark = done && feedback && o.k === a ? '<span class="cmk">' + (o.k === it.answer ? I.ok : I.x) + '</span>' : '';
@@ -225,27 +288,34 @@
   }
   function numBody(it, j, feedback) {
     const a = S.ans[j], done = S.done[j];
-    return '<div class="ansrow"><input class="tx num" inputmode="decimal" autocomplete="off" aria-label="Answer" value="' + esc(a || '') + '"' + (done ? ' disabled' : '') + '><span class="unit">' + esc(it.unit) + '</span></div>';
+    const mk = done && feedback && (a || a === 0) ? (right(it, a) ? ' right' : ' wrong') : '';
+    return '<div class="ansrow"><input class="tx num' + mk + '" inputmode="decimal" autocomplete="off" aria-label="Answer" value="' + esc(a || '') + '"' + (done ? ' disabled' : '') + '><span class="unit">' + sup(esc(it.unit)) + '</span></div>';
   }
   /** the result in one line, then the reading in one spoken sentence (the figure shows it too) */
   function fbOf(it, a) {
     if (!a && a !== 0) return '';
-    const ok = right(it, a), say = it.type === 'choice' && !it.spot ? it.opts.find(o => o.k === it.answer).why : it.say;
-    return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + num(it.answer) + ' ' + it.unit : '')) +
-      (it.type === 'num' && wrongUnit(it, a) ? '<p class="say">The unit is ' + esc(it.unit) + ', not ' + esc(readAns(a, it.unit).typed) + '.</p>' : '') +
-      (it.type === 'choice' && !ok && !it.spot ? '<p class="say">' + nb(it.opts.find(o => o.k === a).why) + '.</p>' : '') +
-      (!ok && it.type === 'choice' && !it.spot ? '' : '<p class="say">' + nb(say) + '</p>');   // a wrong pick gets one sentence, its slip; the figure shows the right reading
+    const ok = right(it, a), say = it.type === 'choice' && !it.spot ? it.opts.find(o => o.k === it.answer).why || (ok ? it.say : '') : it.say;
+    const slip = it.type === 'choice' && !ok && !it.spot ? it.opts.find(o => o.k === a).why : '';   // a wrong pick's slip sits in the same box, so the page still fits
+    return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + ans(it) : ''), slip) +
+      (it.type === 'num' && wrongUnit(it, a) ? '<p class="say">' + (it.unit ? 'The unit is ' + sup(esc(it.unit)) + ', not ' + sup(esc(readAns(a, it.unit).typed)) + '.' : 'This answer has no unit: type the number only.') + '</p>' : '') +
+      (!ok && it.type === 'choice' && !it.spot || !say ? '' : '<p class="say">' + nb(say) + '</p>') +
+      (it.work ? '<div class="work" data-check="working">' + it.work.map(w => '<div class="wl"><span class="wlhs">' + sup(esc(w[0])) + '</span><span class="weq">=</span><span class="wr">' + sup(esc(w[1])) + '</span></div>').join('') + '</div>' : '');   // a wrong pick gets one sentence, its slip; the figure shows the right reading
   }
   function itemBody(it, j, feedback) { return it.type === 'num' ? numBody(it, j, feedback) : it.type === 'place' ? '' : choiceBody(it, j, feedback); }
   /** an answer is ready to mark: a valid number and unit, a choice made or a cross placed */
   function ready(it, a) { return it.type === 'num' ? !!readAns(a, it.unit) : !!a; }
 
+  const eqs = h => h.replace(/⟦(.*?)⟧/g, '<span class="eqn">$1</span>');
+  const keepUnit = h => h.replace(/(, |: )([^,:]*\d[^,:]*)$/, (m, a, b) => b.replace(/<[^>]+>/g, '').length > 18 ? m : a + '<span class="eqn">' + b + '</span>');   // a short value with its unit never breaks; a sentence may   // a value with its unit never breaks
+  const sup = h => (CHECKS.supHTML ? CHECKS.supHTML(h) : h);
+  /** a question's words: a part marked ⟦ ⟧ (an equation, or a symbol with its value) never breaks across lines */
+  function stemHTML(t) { return sup(esc(t)).replace(/⟦(.*?)⟧/g, '<span class="eqn">$1</span>').replace(/(\d) (?=[A-Za-zΩ°µ])/g, '$1\u00a0'); }
   /** a number never parts from its unit at the end of a line */
   function nb(t) {
-    return esc(t).replace(/\(?\d[\d.]*\)?(?: [+−×÷=] \(?\d[\d.]*\)?)+(?: [A-Za-zΩ°/]+(?=[.,]|$))?/g, m => '<span class="eqn">' + m + '</span>')   // a sum never breaks (T4)
+    return sup(esc(t)).replace(/\S+(?: [+−×÷=] \S+)+/g, m => '<span class="eqn">' + m + '</span>')   // an equation or a sum never breaks (T4), in words too: amp × second
       .replace(/(\d) (?=[A-Za-zΩ°])/g, '$1\u00a0');
   }
-  function fb(ok, word) { return '<p class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? I.ok : I.no) + '<span>' + esc(word) + '</span></p>'; }
+  function fb(ok, word, slip) { return '<p class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? I.ok : I.no) + '<span>' + sup(esc(word)) + (slip ? '<span class="slip">' + nb(slip) + '.</span>' : '') + '</span></p>'; }
 
   /* Learn steps 3 to 5: Recognise, Spot the error and Do it, one question at a time with feedback after each */
   function practice() {
@@ -277,20 +347,110 @@
     return '<section class="box tbox">' + qitem(it, j, itemBody(it, j, false), foot, false) + '</section>';
   }
 
+  /* ---- a core skill star: Learn (practice with feedback after each answer), then its Star check of 10, then quick checks of 5 ---- */
+  function starHead(k) {
+    const st = starNow(k.id), word = CS && st.stage ? CS.STAGES[st.stage] + (st.fading ? ', fading' : '') : '';
+    return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + k.id + '</span>' + esc(k.name) + '</h1></div>' +
+      (word ? '<span class="chip passed">' + esc(word) + '</span>' : '') +
+      '<div class="seg" role="tablist"><a role="tab" href="#star/' + k.id + '" class="' + (S.sub === 'learn' ? 'on' : '') + '">Learn</a>' +
+      '<a role="tab" href="#star/' + k.id + '/check" class="' + (S.sub === 'check' ? 'on' : '') + '">' + (starKind(k).quick ? 'Quick check' : 'Star check') + '</a></div></div>';
+  }
+  /** what the next check is: a Star check until the star is lit, then quick checks (star-rules.js says when one counts) */
+  function starKind(k) {
+    const st = starNow(k.id), R = CS ? CS.RULES : { check: 10, quick: 5 };
+    const next = CS ? myDay(CS.dayOf(Date.now()) + 1) : tomorrow();
+    if (st.stage < 2 || !st.checked) return { quick: false, n: R.check, lock: st.full ? next : null };   // lit some other way: it still needs its Star check
+    return { quick: true, n: R.quick, lock: st.quick || st.fading ? null : st.wait || !st.due ? next : myDay(CS.dayOf(st.due)) };
+  }
+  const myDay = d => new Date(d * 86400000).toISOString().slice(0, 10);   // star-rules.js day number -> that date in Malaysia
+  function isoOf(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function counts(k, n) { return CS ? CS.mixOf(CS.mix(starRows(k.id), target()), n) : [Math.round(n * 0.3), n - Math.round(n * 0.3) - Math.round(n * 0.2), Math.round(n * 0.2)]; }
+  function starLearn(k) {
+    if (!S.items) { S.items = k.items(rng(), counts(k, 5)); S.ans = {}; S.done = {}; S.i = 0; }
+    let b;
+    if (S.i >= S.items.length) {
+      const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
+      b = '<div class="result sc"><h2>' + got + ' out of ' + S.items.length + '</h2></div>' +
+        '<div class="after"><button class="btn main" data-act="more">More questions</button><a class="btn" href="#star/' + k.id + '/check">' + (starKind(k).quick ? 'Quick check' : 'Star check') + '</a></div>';
+    } else {
+      const it = S.items[S.i], j = S.i, done = S.done[j];
+      const foot = '<div class="after">' + (done ? '<button class="btn main" data-act="nextq">Next</button>'
+        : it.type !== 'choice' ? '<button class="btn main" data-act="check" data-j="' + j + '"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>Check</button>' : '') + '</div>';
+      b = qitem(it, j, itemBody(it, j, true), foot, done, '<div class="fbw">' + (done ? fbOf(it, S.ans[j]) : '') + '</div>');   // the feedback's place is kept from the start, so nothing moves (P16)
+    }
+    return '<section class="box lbox">' + b + '</section>';
+  }
+  function starCheck(k) {
+    const kind = starKind(k), name = kind.quick ? 'quick check' : 'Star check';
+    if (!S.items) {
+      const prev = starRows(k.id).slice(-3).reverse();
+      return '<section class="box tbox"><div class="stats"><div class="stat"><b>' + kind.n + '</b><span>questions</span></div></div>' +
+        (prev.length ? '<div class="hist">' + prev.map(t => '<span class="h">' + esc(fmtDay(CS ? myDay(CS.dayOf(t.t)) : isoOf(t.t))) + ' · ' + t.got + ' out of ' + t.of + '</span>').join('') + '</div>' : '') +
+        '<div class="after">' + (kind.lock ? '<button class="btn main" disabled>' + I.lock + 'Next ' + name + ' ' + esc(fmtDay(kind.lock)) + '</button>'
+          : '<button class="btn main" data-act="start">Start the ' + name + '</button>') + '</div></section>';
+    }
+    if (S.i >= S.items.length) return testResult(null);
+    const it = S.items[S.i], j = S.i, last = j + 1 >= S.items.length;
+    const foot = '<div class="after"><button class="btn ' + (last ? 'done' : 'main') + '" data-act="tnext"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>' + (last ? 'Finish' : 'Next') + '</button></div>';
+    return '<section class="box tbox"><button class="btn stop" data-act="stop">Stop</button>' + qitem(it, j, itemBody(it, j, false), foot, false) + '</section>';
+  }
+  /* leaving a check part-way (John, 24 Dec), with the student site's choices and words: pause and leave, submit now, or reset */
+  function answered() { if (S.items[S.i] && S.items[S.i].type === 'num') grab(); const a = []; S.items.forEach((it, j) => { if (j < S.i || j === S.i && ready(it, S.ans[j])) a.push(j); }); return a; }
+  function stopping(sure) {
+    const a = answered(), n = S.items.length, left = n - a.length;   // no running score: the check is marked at the end
+    const row = (act, name, note, c) => '<button class="stw' + (c || '') + '" data-stop="' + act + '"><b>' + name + '</b><span>' + note + '</span></button>';
+    let m = document.getElementById('stopCard');
+    if (!m) { m = document.createElement('div'); m.id = 'stopCard'; m.className = 'modal'; document.body.appendChild(m);
+      m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-stop-cancel]')) m.classList.remove('open'); }); }
+    m.innerHTML = '<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="stopT"><div class="mbody"><h2 id="stopT">Stop here?</h2><div class="stws">' +
+      row('pause', 'Pause and leave', 'Carry on from question ' + Math.min(n, a.length + 1)) +
+      (a.length ? row('submit', 'Submit now', 'Mark ' + a.length + ' answered' + (left ? ', ' + left + ' not answered' : '')) : '') +
+      (sure ? row('reset', 'Reset and lose ' + a.length + (a.length === 1 ? ' answer' : ' answers'), 'Nothing is saved', ' red') : row(a.length ? 'sure' : 'reset', 'Reset', 'Start again with new questions')) +
+      '</div></div><div class="mfoot"><button class="btn" data-stop-cancel>Cancel</button><span></span></div></div>';
+    m.classList.add('open'); m.querySelector(sure ? '[data-stop=reset]' : '[data-stop]').focus();
+  }
+  function onStop(act) {
+    const m = document.getElementById('stopCard'), k = S.star;
+    if (act === 'sure') return stopping(true);
+    m.classList.remove('open');
+    if (act === 'pause') {
+      const a = answered(); setProg(openKey(k.id), p => { p.open = { seed: S.seed, counts: S.counts, ans: S.ans, i: a.length, d: Date.now(), who: WHO || '' }; return p; });
+      location.href = document.getElementById('homeLink').href; return;
+    }
+    setProg(openKey(k.id), p => { delete p.open; return p; });
+    if (act === 'submit') {
+      const a = answered(), n = S.items.length;
+      S.items = a.map(j => S.items[j]); S.ans = a.map(j => S.ans[j]); S.done = {}; S.i = S.items.length; S.of = n;
+      recordStar(k, S.items, S.ans, n); nav(k.id); render(); window.scrollTo(0, 0); return;
+    }
+    if (act === 'reset') startStar();
+  }
+  /** a new Star check or quick check, its questions fixed by the seed so a paused one comes back the same */
+  function startStar(open) {
+    const k = S.star, seed = open ? open.seed : newSeed(), c = open ? open.counts : counts(k, starKind(k).n);
+    S.seed = seed; S.counts = c; S.items = k.items(rng(seed), c); S.ans = open ? open.ans || {} : {}; S.done = {}; S.i = open ? open.i || 0 : 0; S.of = 0;
+    if (!open) setProg(openKey(k.id), p => { p.open = { seed, counts: c, ans: {}, i: 0, d: Date.now(), who: WHO || '' }; return p; });   // kept from the first question, so leaving without Pause loses nothing
+    for (let j = 0; j < S.i; j++) S.done[j] = true;
+    render(); window.scrollTo(0, 0);
+  }
+
+  /** under a check's score: what the star is now */
+  function starAfter() { const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ': ' + esc(CS.STAGES[st.stage].toLowerCase()) + (st.fading ? ', fading' : '') + '</p>' : ''; }
   function testResult(rung) {
-    const got = S.items.filter((it, j) => right(it, S.ans[j])).length, ok = got >= PASS_TEST;
+    const got = S.items.filter((it, j) => right(it, S.ans[j])).length, chk = S.mode === 'star', ok = !chk && got >= PASS_TEST;
     S.review = true;
-    const out = '<section class="box tbox"><div class="result ' + (ok ? 'ok' : 'no') + '"><h2>' + (ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': passed' : '') + '</h2>' +
-      (ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
+    const out = '<section class="box tbox"><div class="result ' + (chk ? 'sc' : ok ? 'ok' : 'no') + '"><h2>' + (chk ? '' : ok ? I.ok : I.no) + got + ' out of ' + (S.of || S.items.length) + (ok ? ': passed' : '') + '</h2>' +
+      (chk ? starAfter() : ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
-        const yours = 'You: ' + (a ? (it.type === 'choice' ? a : shown(it, a)) : 'no answer');
-        const key = it.type === 'choice' ? it.answer : it.type === 'place' ? it.keyText : num(it.answer) + ' ' + it.unit;
+        const opt = k => { const o = it.opts.find(x => x.k === k); return it.texts && o ? k + ', ' + (/=/.test(o.t) ? '⟦' + o.t + '⟧' : o.t) : k; };   // an equation chosen never breaks
+        const yours = 'You: ' + (a ? (it.type === 'choice' ? opt(a) : shown(it, a)) : 'no answer');
+        const key = it.type === 'choice' ? opt(it.answer) : it.type === 'place' ? it.keyText : ans(it);
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +
-          '<span class="rq">' + esc(it.stem) + '</span><span class="ry"><span>' + esc(yours) + '</span>' + (g ? '' : '<span>Answer: ' + esc(key) + '</span>') + '</span>' + I.more + '</summary>' +
+          '<span class="rq">' + stemHTML(it.stem) + '</span><span class="ry"><span>' + eqs(keepUnit(sup(esc(yours)))) + '</span>' + (g ? '' : '<span>' + eqs(keepUnit(sup(esc('Answer: ' + key)))) + '</span>') + '</span>' + I.more + '</summary>' +
           '<div class="rb">' + qitem(it, j, itemBody(it, j, true), '', true, '<div class="fbw">' + fbOf(it, a) + '</div>').replace(/<p class="q" data-check="question">.*?<\/p>/, '') + '</div></details>';
       }).join('') +
-      '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>';
+      (chk ? '<div class="after"><button class="btn done" data-act="back">Done</button></div></section>' : '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>');
     S.review = false;
     return out;
   }
@@ -305,6 +465,7 @@
   function grab() { const f = document.querySelector('#main input.tx:not([disabled])'); if (f) S.ans[S.i] = f.value; }
 
   document.addEventListener('click', e => {
+    const sp = e.target.closest('[data-stop]'); if (sp && S) { onStop(sp.dataset.stop); return; }
     const u = e.target.closest('[data-uc]'); if (u) { e.preventDefault(); uc(u.dataset.uc); return; }
     if (!S) return;
     const st = e.target.closest('[data-step]'); if (st && !st.disabled) { startStep(+st.dataset.step); return; }
@@ -312,7 +473,7 @@
     if (pk && !pk.disabled) {
       const [j, k] = pk.dataset.pick.split(':'), it = S.items[+j];
       S.ans[+j] = k;
-      if (S.mode === 'learn' && it.type === 'choice') S.done[+j] = true;   // a choice in Learn is marked as soon as it is made
+      if ((S.mode === 'learn' || S.mode === 'star' && S.sub === 'learn') && it.type === 'choice') S.done[+j] = true;   // a choice in Learn is marked as soon as it is made
       render(); return;
     }
     const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
@@ -323,6 +484,9 @@
       const j = +b.dataset.j; if (S.items[j].type === 'num') grab();
       if (!ready(S.items[j], S.ans[j])) return;
       S.done[j] = true; render();
+    } else if (act === 'nextq' && S.mode === 'star') {
+      S.i++; if (S.i >= S.items.length) recordLearned(S.star);
+      render(); window.scrollTo(0, 0);
     } else if (act === 'nextq') {
       S.i++;
       if (S.i >= S.items.length && S.step < 4) { startStep(S.step + 1); return; }
@@ -334,6 +498,10 @@
       }
       render();
     } else if (act === 'again') startStep(4);
+    else if (act === 'back') { S.items = null; S.ans = {}; S.done = {}; S.i = 0; render(); window.scrollTo(0, 0); }
+    else if (act === 'more') { S.items = null; render(); window.scrollTo(0, 0); }
+    else if (act === 'start' && S.mode === 'star') startStar();
+    else if (act === 'stop') stopping();
     else if (act === 'start') {
       // the Test in progress is kept, so leaving part-way and coming back today carries on with the same questions
       const seed = newSeed(); S.items = S.rung.test(rng(seed)); S.ans = {}; S.done = {}; S.i = 0;
@@ -343,6 +511,7 @@
       if (S.items[S.i].type === 'num') grab();
       if (!ready(S.items[S.i], S.ans[S.i])) return;
       S.done[S.i] = true; S.i++;
+      if (S.mode === 'star') { if (S.i >= S.items.length) { recordStar(S.star, S.items, S.ans); setProg(openKey(S.star.id), p => { delete p.open; return p; }); nav(S.star.id); } else setProg(openKey(S.star.id), p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; }); render(); window.scrollTo(0, 0); return; }
       setProg(S.rung.id, p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; });
       if (S.i >= S.items.length) {
         const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
@@ -387,14 +556,22 @@
   });
 
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1)) || '8.3', m = /^(\d+\.\d+)(\/test)?$/.exec(h);
+    const h = decodeURIComponent(location.hash.slice(1)) || '8.3', m = /^(\d+\.\d+)(\/test)?$/.exec(h), ks = /^star\/(K\d+)(\/check)?$/.exec(h);
+    if (ks && KSTARS[ks[1]]) {   // #star/K3 its Learn, #star/K3/check its Star check or quick check
+      const sub = ks[2] ? 'check' : 'learn';
+      if (!S || S.mode !== 'star' || S.star.id !== ks[1] || S.sub !== sub || sub === 'check' && S.i >= (S.items || []).length) S = { mode: 'star', star: KSTARS[ks[1]], sub, rung: null, items: null, i: 0, ans: {}, done: {} };
+      const op0 = prog(openKey(ks[1])).open, op = op0 && (op0.who || '') === (WHO || '') ? op0 : null;   // a check left open belongs to one student
+      if (sub === 'check' && !S.items && op) { nav(ks[1]); startStar(op); navShow(); return; }
+      nav(ks[1]); render(); navShow(); window.scrollTo(0, 0); return;
+    }
     const id = m && RUNGS[m[1]] ? m[1] : '8.3', mode = m && m[2] ? 'test' : 'learn';
-    if (!S || S.rung.id !== id || S.mode !== mode) { S = { rung: RUNGS[id], mode, step: 0, reached: 0, items: null, i: 0, ans: {}, done: {} }; if (mode === 'learn') S.reached = prog(id).pass ? 4 : 0;
+    if (!S || !S.rung || S.rung.id !== id || S.mode !== mode) { S = { rung: RUNGS[id], mode, step: 0, reached: 0, items: null, i: 0, ans: {}, done: {} }; if (mode === 'learn') S.reached = prog(id).pass ? 4 : 0;
       const o = prog(id).open;   // a Test left part-way today carries on where it stopped
       if (mode === 'test' && o && o.d === today()) { S.items = RUNGS[id].test(rng(o.seed)); S.ans = o.ans || {}; S.i = o.i || 0; for (let j = 0; j < S.i; j++) S.done[j] = true; }
     }
-    nav(id); render(); window.scrollTo(0, 0);
+    nav(id); render(); navShow(); window.scrollTo(0, 0);
   }
+  document.addEventListener('keydown', e => { const m = document.getElementById('stopCard'); if (e.key === 'Escape' && m && m.classList.contains('open')) m.classList.remove('open'); });
   window.addEventListener('hashchange', route);
 
   const who = document.getElementById('who'), LS = window.LK_STUDENT;

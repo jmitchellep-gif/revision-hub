@@ -67,9 +67,47 @@ for (const id in R) for (let s = 1; s <= 400; s++) {
   if (new Set(tst.map((it) => it.stem + it.answer)).size < tst.length) bad.push(id + ' seed ' + s + ' Test repeats a question');
   [].concat(rec, L.spot(r), L.doit(r), tst).forEach((it, i) => check(it, id + ' seed ' + s + ' item ' + i));
 }
+// Core skill stars (checks-s1.js, skill-stars.js): each built star's Star check and quick check have the right number of questions for
+// every mix, each with an id, nothing repeated, answers short enough to type, the right choice spread over the letters;
+// and every question template of every skill point passes the same checks on its own
+for (const f of ['checks-s1.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(path.join(dir, '..', 'skill-stars.js'), 'utf8').replace(/^var /mg, 'window.'), ctx);
+const window = ctx.window, CK = window.COSMOS_CHECK, ckKeys = {};
+for (const id of Object.keys(CK.STARS)) { const k = window.LK_SKILL_STARS.find((x) => x.id === id);
+  if (!k || JSON.stringify(k.pts) !== JSON.stringify(CK.STARS[id].points)) bad.push(id + ': its skill points differ from skill-stars.js'); }
+const builtQs = Object.keys(CK.STARS);
+vm.runInContext(fs.readFileSync(path.join(dir, 'skill-ready.js'), 'utf8'), ctx);
+if (JSON.stringify(window.COSMOS_SKILL_READY) !== JSON.stringify(builtQs)) bad.push('skill-ready.js does not list exactly the stars built: ' + builtQs.join(', '));
+function itemOK(it, pt, w) { n++;
+  if (!it.id || it.id.indexOf(pt + '-') !== 0) bad.push(w + ' question without its id: ' + it.stem);
+  if (it.type === 'num') { const a = it.exact ? it.exact.replace(/\s/g, '') : String(it.answer); if (/e/.test(a) || a.replace(/[-.]/g, '').length > 7 || !isFinite(it.answer)) bad.push(w + ' answer too long to type: ' + a);
+    if (!it.exact && +(+it.answer).toPrecision(3) !== +it.answer) bad.push(w + ' answer has more than 3 significant figures, so a rounded answer would be marked wrong: ' + a);
+    if (it.work && it.work.length > 1 && it.work[it.work.length - 1][1].replace(/\u00a0/g, '').split(' ')[0].replace(/[%°]$/, '').replace('−', '-') !== a) bad.push(w + ' working ends on another value: ' + it.stem); }
+  else { const t = it.opts.map((o) => o.fig); if (new Set(t).size < t.length) bad.push(w + ' two choices the same: ' + it.stem); ckKeys[it.answer] = (ckKeys[it.answer] || 0) + 1;
+    if (it.opts.some((o) => o.k !== it.answer && !o.why)) bad.push(w + ' a wrong choice with no reason: ' + it.stem); }
+  if (it.stem.replace(/[⟦⟧]/g, '').length > 90) bad.push(w + ' question too long: ' + it.stem);
+  if ((it.stem.match(/⟦/g) || []).length !== (it.stem.match(/⟧/g) || []).length) bad.push(w + ' unmatched ⟦ ⟧: ' + it.stem);
+}
+for (const pt of CK.S1.points) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 150; s++) itemOK(CK[pt].T[k](rng(s)), pt, pt + ' ' + k + ' seed ' + s);
+for (const id of builtQs) {
+  const K = CK.STARS[id];
+  for (const mix of [[3, 5, 2], [5, 4, 1], [1, 5, 4], [2, 2, 1], [1, 3, 1], [1, 2, 2]]) for (let s = 1; s <= 200; s++) {
+    const its = K.items(rng(s), mix), w = id + ' ' + mix + ' seed ' + s, want = mix[0] + mix[1] + mix[2];
+    if (its.length !== want) bad.push(w + ' has ' + its.length + ' questions, not ' + want);
+    if (new Set(its.map((it) => it.stem)).size < its.length) bad.push(w + ' repeats a question');
+    if (its.some((it) => K.points.indexOf(it.id.split('-')[0]) < 0)) bad.push(w + ' has a question from another star');
+    if (want >= K.points.length && K.points.some((p) => !its.some((it) => it.id.split('-')[0] === p))) bad.push(w + ' leaves out a skill point');
+    if (its.filter((it) => it.type === 'choice').length > Math.ceil(want * ((K.o || {}).choice || 0.4))) bad.push(w + ' has too many choice questions');
+    const ids = {}; its.forEach((it) => { ids[it.id] = (ids[it.id] || 0) + 1; }); if (Object.values(ids).some((c) => c > ((K.o || {}).idCap || 2))) bad.push(w + ' asks one kind of question too often');
+    its.forEach((it) => itemOK(it, it.id.split('-')[0], w));
+  }
+}
+if (['A', 'B', 'C'].some((k) => (ckKeys[k] || 0) < 100)) bad.push('Skill checks: the right choice is not spread over the letters ' + JSON.stringify(ckKeys));
 const rt = ranks[0] + ranks[1] + ranks[2];
 if (rt && ranks.some((c) => c / rt < 0.25)) bad.push('Recognise: the right answer is not spread over smallest/middle/largest ' + ranks.join('/'));
 if (['A', 'B', 'C'].some((k) => !keys[k])) bad.push('Spot the error: the right choice is never ' + JSON.stringify(keys));
 console.log(n + ' items checked, ' + bad.length + ' problems (Recognise right answer smallest/middle/largest: ' + ranks.join('/') + '; Spot key A/B/C: ' + ['A', 'B', 'C'].map((k) => keys[k] || 0).join('/') + ')');
-bad.slice(0, 20).forEach((b) => console.log('  ' + b));
+const kinds = {}; bad.forEach((b) => { const k = b.replace(/ seed \d+/, '').replace(/: .*/, ''); kinds[k] = (kinds[k] || 0) + 1; });
+Object.keys(kinds).slice(0, 30).forEach((k) => console.log('  ' + kinds[k] + ' × ' + k));
+bad.slice(0, 8).forEach((b) => console.log('  e.g. ' + b));
 process.exit(bad.length ? 1 : 0);
