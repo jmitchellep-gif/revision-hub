@@ -894,7 +894,7 @@ function timeLine(){
 function reviewClick(e){
   var t;
   if (e.target.closest("[data-extra]")){ setExtra(e.target.closest("[data-extra]").checked); if (RV && RV.kind === "paper") renderPaperIntro(); else renderReviewIntro(); return; }
-  if (e.target.closest("[data-ready]")){ readyCard(); return; }
+  if (e.target.closest("[data-ready]") && !e.target.closest("[data-start]")){ readyCard(); return; }
   if (e.target.closest("[data-start]")){ var rc = document.getElementById("readyCard"); if (rc) rc.classList.remove("open"); RV.started = Date.now(); RV.endAt = RV.started + reviewSecs() * 1000; RV.pauseMs = 0; if (RV.test && TEST.untimed) RV.off = RV.everOff = true; renderReviewTest(); window.scrollTo(0, 0); return; }
   if (e.target.closest("[data-gwhy]")){ RV.why = !RV.why; keepScroll(renderReviewResults); return; }
   if ((t = e.target.closest("[data-submit]"))){   // parts left unanswered: the button says how many, and a second press submits
@@ -970,12 +970,17 @@ function xtLabel(x){ return '<label class="xt"><input type="checkbox" data-extra
    calculator and equation sheet open from here. The same centred card as the rest of the site: no ×, it closes on
    Cancel, Esc or a click outside. */
 function kitFor(){
-  var ps = RV.B.map(function(b){ return b.part; }), txt = function(p){ return String((p.print || {}).text || p.text || "") + " " + (p.stem || ""); };
-  var paper = ps.filter(onPaper).length, draw = ps.some(function(p){ return /\b(draw|plot|sketch|measure|ruler|line of best fit|curve of best fit)\b/i.test(txt(p)); });
-  var prot = ps.some(function(p){ return /protractor|measure the angle|angle of (incidence|refraction|reflection) *= *_/i.test(txt(p)); });
+  // each part's own words only (a stem's method or an equipment list doesn't count); "You may draw a diagram" is optional
+  var ps = RV.B.map(function(b){ return b.part; }), own = function(p){ return String((p.print || {}).text || p.text || "").replace(/you (may|can) draw a diagram[^.]*\.?/gi, ""); };
+  var paper = ps.filter(onPaper).length;
+  var draw = ps.some(function(p){ var t = own(p); return /\b(draw|plot|sketch)\b/i.test(t) || /\bmeasure\b[^.?]*\b(diagram|length|distance|angle|line|on the)\b/i.test(t); });
+  var prot = ps.some(function(p){ var t = own(p); return /\bmeasure\b[^.?]*\bangle\b|\bangle\b[^.?]*\bmeasure\b|(use|with) a protractor/i.test(t); });
   return {paper: paper, draw: draw, prot: prot};
 }
+var KITSEEN = false;   // the card shows once a sitting; after a tool is opened from it, Start starts
+function closeKit(m, back){ m.classList.remove("open"); var b = back && document.querySelector("#main [data-ready]"); if (b) b.focus(); }
 function readyCard(){
+  if (window.LKT && LKT.close) LKT.close();
   var k = kitFor(), m = document.getElementById("readyCard"), L = [];
   if (k.paper) L.push('<li><b>Paper</b><span>for the ' + k.paper + ' part' + (k.paper === 1 ? '' : 's') + ' answered on paper</span></li>');
   L.push('<li><b>A pen' + (k.draw ? ', a pencil and a ruler' : '') + '</b></li>');
@@ -984,9 +989,12 @@ function readyCard(){
   L.push('<li><b>The equation sheet</b><button class="btn" data-kit="1">Open the equation sheet</button></li>');
   if (!m){ m = document.createElement("div"); m.id = "readyCard"; m.className = "modal"; document.body.appendChild(m);
     m.addEventListener("click", function(e){ var t = e.target.closest("[data-kit]");
-      if (t){ m.classList.remove("open"); if (window.LKT) LKT.open(+t.dataset.kit); return; }
-      if (e.target === m || e.target.closest("[data-kit-cancel]")) m.classList.remove("open"); });
-    document.addEventListener("keydown", function(e){ if (e.key === "Escape") m.classList.remove("open"); }); }
+      if (t){ KITSEEN = true; closeKit(m, false); if (window.LKT) LKT.open(+t.dataset.kit); var b = document.querySelector("#main [data-ready]"); if (b) b.setAttribute("data-start", ""); return; }
+      if (e.target === m || e.target.closest("[data-kit-cancel]")) closeKit(m, true); });
+    document.addEventListener("keydown", function(e){ if (!m.classList.contains("open")) return;
+      if (e.key === "Escape") closeKit(m, true);
+      if (e.key === "Tab"){ var f = [].slice.call(m.querySelectorAll("button")), i = f.indexOf(document.activeElement);   // focus stays in the card
+        e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); } }); }
   m.innerHTML = '<div class="mbox kitbox" role="dialog" aria-modal="true" aria-labelledby="kitT"><div class="mbody"><h2 id="kitT">You will need</h2><ul class="kit">' + L.join("") + '</ul></div>' +
     '<div class="mfoot"><button class="btn" data-kit-cancel>Cancel</button><button class="btn main" data-start>' + (RV.test ? 'Start the test' : 'Start the paper') + '</button></div></div>';
   m.classList.add("open"); m.querySelector("[data-start]").focus();
