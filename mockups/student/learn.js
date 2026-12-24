@@ -296,6 +296,10 @@ addEventListener('pointerdown',()=>document.documentElement.classList.add('mouse
    in it, so what was already there when this student was chosen belongs to whoever was here before. */
 function fromLabs(){const get=(k,d)=>{try{return JSON.parse(LK_JOIN(localStorage.getItem(k)))||d}catch(e){return d}},l=get('lk-learned',[]),o=get('cs-learned-who',{}),mine=Stu.mine.learned;let more=0;
 if(o.who!==Stu.id){try{localStorage.setItem('cs-learned-who',JSON.stringify({who:Stu.id,had:l.map(x=>x.id)}))}catch(e){}return}
-l.forEach(x=>{if(!o.had.includes(x.id)&&Stu.by[x.star]&&x.t>(mine[x.star]||0)){mine[x.star]=x.t;more=1}});if(more)Stu.save()}
-fromLabs();addEventListener('storage',e=>{if(e.key==='lk-learned')fromLabs()});
-return{has,steps,begin,frame,show,page,open:()=>render(1)}})();
+l.forEach(x=>{if(!o.had.includes(x.id)&&Stu.by[x.star]&&x.t>(mine[x.star]||0)){mine[x.star]=x.t;more=1;if(window.Plan)Plan.after({type:'learn',star:x.star,t:x.t})}});if(more)Stu.save();return more}
+/* once the planner is there too, so that a session's Learn step is ticked; and straight away if the lab is open in another tab */
+addEventListener('DOMContentLoaded',fromLabs);
+addEventListener('storage',e=>{if(e.key==='lk-learned'&&fromLabs()&&!Run.now()&&!$('.veil,.menu'))Pages.draw()});
+/* These key ideas are learned in their lab (John, 24 Dec: one place to learn); the address of its Learn, or null for a lesson that is still here. */
+const lab=s=>/^S5[35]$/.test(s)&&Stu.lab(s)?Stu.lab(s).url.replace('mode=explore','mode=learn'):null;
+return{has,lab,steps,begin,frame,show,page,open:()=>render(1)}})();

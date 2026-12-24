@@ -33,7 +33,7 @@ window.GalaxyMap = (function () {
   function turnSign() { var s = 0; ARMS.forEach(function (a) { var p = a[0], q = a[Math.min(4, a.length - 1)], ax = p[0] - CORE[0], ay = p[1] - CORE[1], bx = q[0] - CORE[0], by = q[1] - CORE[1]; s += ax * by - ay * bx; }); return s >= 0 ? 1 : -1; }
   /* D = the gap between two core stars' centres on screen, so they stay apart at every size. Two arrangements for John (24 Dec):
      'spiral': one tight spiral, a group after another with a small gap; 'four': each group its own small cluster, one in each quarter */
-  var CORE_MODE = (location.search.match(/[?&]core=(spiral|four)/) || [])[1] || 'four';
+  var CORE_MODE = (location.search.match(/[?&]core=(spiral|four)/) || [])[1] || 'spiral';
   function coreSpots(groups, D, s) {
     var out = [], dir = turnSign();
     if (CORE_MODE === 'four') {
@@ -53,7 +53,6 @@ window.GalaxyMap = (function () {
   function mark(ctx, x, y, R, state, due) {
     var on = css('--map-point'), none = css('--map-none'), warm = css('--map-due');
     ctx.save();
-    ctx.fillStyle = 'rgba(3,5,13,.72)'; ctx.beginPath(); ctx.arc(x, y, R + 2.5, 0, 7); ctx.fill();
     ctx.lineWidth = 1.8;
     if (state === 'strong') { ctx.fillStyle = on; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill(); }
     else if (state === 'started') { ctx.strokeStyle = on; ctx.beginPath(); ctx.arc(x, y, R - .9, 0, 7); ctx.stroke(); ctx.fillStyle = on; ctx.beginPath(); ctx.moveTo(x, y - R); ctx.arc(x, y, R, -Math.PI / 2, Math.PI / 2, true); ctx.closePath(); ctx.fill(); }
@@ -88,18 +87,19 @@ window.GalaxyMap = (function () {
     }
     var R = Math.max(4.5, Math.min(6.5, s * 3.6)), links = [];
     /* the topics' key ideas, each at its own spot in its painted arm */
+    /* two arm stars that would touch on screen are eased apart, each half the shortfall, so both can be seen and pointed at; no other star moves */
+    var SQ = {}, ids = Object.keys(XY); ids.forEach(function (k) { SQ[k] = P(XY[k][0], XY[k][1]); });
+    for (var pass = 0; pass < 3; pass++) for (var i = 0; i < ids.length; i++) for (var j = i + 1; j < ids.length; j++) { var A = SQ[ids[i]], B = SQ[ids[j]], dx = B[0] - A[0], dy = B[1] - A[1], dd = Math.hypot(dx, dy) || .01, need = 2 * R + 6; if (dd < need) { var u = (need - dd) / 2 / dd; A[0] -= dx * u; A[1] -= dy * u; B[0] += dx * u; B[1] += dy * u; } }
     (data.topics || []).forEach(function (T) {
-      T.ideas.forEach(function (x) { var p = XY[x.id]; if (!p) return; var q = P(p[0], p[1]); mark(ctx, q[0], q[1], R, x.state, x.due); links.push('<a class="gm-p" href="#map/' + T.t + '/' + x.id + '" data-id="' + x.id + '" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" aria-label="' + esc(x.name) + '"></a>'); });
+      T.ideas.forEach(function (x) { var p = XY[x.id]; if (!p) return; var q = SQ[x.id]; mark(ctx, q[0], q[1], R, x.state, x.due); links.push('<a class="gm-p" href="#map/' + T.t + '/' + x.id + '" data-id="' + x.id + '" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" aria-label="' + esc(x.name) + '"></a>'); });
     });
     /* the core's 15 stars, in a small spiral */
     var RC = Math.max(4, R * .85), DC = 2 * RC + 7, cs = coreSpots(data.skills || [], DC, s), ext = 0; cs.forEach(function (c) { ext = Math.max(ext, Math.hypot(c.px - CORE[0], c.py - CORE[1]) * s); });
-    /* the core sits in a slightly darker pool of its own, inside the arms' first stars, so its small spiral reads clearly even where the painting is brightest */
-    var cc0 = P(CORE[0], CORE[1]), pr = ext + 3 * DC, pool = ctx.createRadialGradient(cc0[0], cc0[1], 0, cc0[0], cc0[1], pr);
-    pool.addColorStop(0, 'rgba(3,5,13,.8)'); pool.addColorStop(.8, 'rgba(3,5,13,.66)'); pool.addColorStop(1, 'rgba(3,5,13,0)'); ctx.fillStyle = pool; ctx.beginPath(); ctx.arc(cc0[0], cc0[1], pr, 0, 7); ctx.fill();
+    /* nothing is drawn behind the core's stars (John, 25 Dec): the spiral sits straight on the galaxy, groups told apart by small gaps */
     /* a soft band of light along the core's spiral, like a small galaxy of its own; each group is its own stretch of the band */
     (data.skills || []).forEach(function (g) { var m = cs.filter(function (c) { return c.g === g; }); if (!m.length) return;
       if (CORE_MODE === 'four') { ctx.fillStyle = 'rgba(232,236,255,.16)'; var q0 = P(m[0].cx, m[0].cy); ctx.beginPath(); ctx.arc(q0[0], q0[1], m[0].rr + RC + 5, 0, 7); ctx.fill(); return; }
-      [[DC + 4, .2]].forEach(function (b) { ctx.strokeStyle = 'rgba(232,236,255,' + b[1] + ')'; ctx.lineWidth = b[0]; ctx.lineCap = 'round'; ctx.beginPath(); m.forEach(function (c, i) { var q = P(c.px, c.py); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); if (m.length === 1) { var q = P(m[0].px, m[0].py); ctx.lineTo(q[0] + .1, q[1]); } ctx.stroke(); }); });
+      [].forEach(function (b) { /* no band round the groups (John, 25 Dec: no outlines) */ ctx.strokeStyle = 'rgba(232,236,255,' + b[1] + ')'; ctx.lineWidth = b[0]; ctx.lineCap = 'round'; ctx.beginPath(); m.forEach(function (c, i) { var q = P(c.px, c.py); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); if (m.length === 1) { var q = P(m[0].px, m[0].py); ctx.lineTo(q[0] + .1, q[1]); } ctx.stroke(); }); });
     cs.forEach(function (c) { var q = P(c.px, c.py); c.sx = q[0]; c.sy = q[1]; mark(ctx, q[0], q[1], RC, c.x.state, c.x.due); links.push('<a class="gm-p" href="#map/' + c.g.t + '/' + c.x.id + '" data-id="' + c.x.id + '" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" aria-label="' + esc(c.x.name) + '"></a>'); });
     /* names: each core group's next to its own stretch of the spiral, each topic's at the outer end of its own arm; every name takes the
        nearest spot that covers no point and no other name */

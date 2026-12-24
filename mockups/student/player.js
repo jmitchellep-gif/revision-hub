@@ -29,11 +29,13 @@ window.Run = (function () {
   function key(o) { return isDiag(o) ? 'diagnostic/' + o.t : [o.type, o.star || '', (o.stars || []).join('+'), o.pt || ''].join('/'); }
   function begun(r) { return r && !r.over && (r.hold || r.pos > 0 || Object.keys(r.done).length > 0 || Object.keys(r.resp || {}).length > 0); }     // hold: paused, even with nothing answered yet
   /* other sets left half way, newest first: starting something else never loses them */
-  function kept() { try { return JSON.parse(LK_JOIN(localStorage.getItem(KEY() + '-kept'))) || []; } catch (e) { return []; } }
+  function kept() { try { return (JSON.parse(LK_JOIN(localStorage.getItem(KEY() + '-kept'))) || []).filter(function (r) { return !inLab(r); }); } catch (e) { return []; } }
+  /** An old lesson on a key idea that is now learned in its lab (learn.js) can't be carried on. */
+  function inLab(r) { return !!r && r.type === 'learn' && !!Learn.lab(r.star); }
   function setKept(l) { try { localStorage.setItem(KEY() + '-kept', JSON.stringify(l.slice(0, 40))); } catch (e) {} }
   function current() {
     if (run) return run.over ? null : run;
-    try { var r = JSON.parse(LK_JOIN(localStorage.getItem(KEY()))); if (isDiag(r)) return Diagnostic.open(r.t); return r && !r.over ? r : null; } catch (e) { return null; }
+    try { var r = JSON.parse(LK_JOIN(localStorage.getItem(KEY()))); if (isDiag(r)) return Diagnostic.open(r.t); return r && !r.over && !inLab(r) ? r : null; } catch (e) { return null; }
   }
   /** The set for this task that was left half way, if there is one. */
   function paused(o) { return [isDiag(o) ? Diagnostic.open(o.t) : current()].concat(kept()).filter(function (r) { return begun(r) && key(r) === key(o); })[0] || null; }
@@ -86,6 +88,7 @@ window.Run = (function () {
   var from = '';     // the page a set was started on, where pausing goes back to
   /** Start a set, or carry on with the same one if it was left half way. */
   function start(o) {
+    if (o.type === 'learn' && Learn.lab(o.star)) { location.href = Learn.lab(o.star); return; }
     var was = current(), l = kept(); from = /^#(run|result)?$/.test(location.hash) ? '' : location.hash;
     if (was && key(was) === key(o) && begun(was)) { run = was; location.hash = '#run'; return resume(false, true) && show(); }
     if (begun(was) && !isDiag(was)) l.unshift(was);

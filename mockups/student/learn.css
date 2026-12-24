@@ -647,3 +647,4 @@ dialog.lrn.l-wide{width:min(1160px,calc(100vw - 24px))!important}
 .lrn .l-mem h2{white-space:normal}.lrn .l-mem h2 span{white-space:nowrap}
 @media(min-width:761px){.lrn .l-cmp:not(.l-lots) .l-three>div{grid-template-columns:134px minmax(0,1fr)}}
 @media(max-width:760px){.lrn .l-full .l-fe{font-size:16px;letter-spacing:-.03em}.lrn mark{padding-inline:0}.lrn .l-nts.l-lots>div{columns:1}}
+@media(min-width:761px){.lrn .l-cmp .l-three label.l-pt{grid-column:2}}
