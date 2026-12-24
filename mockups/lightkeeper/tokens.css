@@ -49,7 +49,7 @@
  /* reward books: opened-book pages */
  --paper:#f3ead6; --paper-shade:#d9cba8; --paper-edge:#e6dbc1; --paper-ink:#2b2418; --paper-mut:#6b5e46;
  --draw-ink:#CC79A7;   /* a student's own drawing on an exam diagram (topic-views.js drawing) */
- --tool-body:rgba(214,234,248,.45); --tool-edge:#0072B2; --tool-ink:#0b2540;   /* the on-screen ruler and protractor (topic-views.js) */
+ --tool-body:rgba(214,234,248,.32); --tool-edge:#0072B2; --tool-ink:#0b2540;   /* the on-screen ruler and protractor (topic-views.js) */
  --print-sheet:#ffffff; --print-ink:#111111; --print-mut:#4a4a4a; --print-line:#8c8c8c;   /* the printed copy of a past paper (topic/paper.html#print) */
  --endpaper:#e9dfc8; --gutter:rgba(60,40,15,.35);
  --acc-silver:#cfd8ff; --acc-rare:#8fe6ff; --acc-gold:#ffd84a;
