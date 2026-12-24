@@ -310,6 +310,10 @@ Waves Lab (24 Dec) needs these, in the same style. The page draws every wave, ar
 | Clear blocks: rectangle, semicircle, prism | Refraction and refractive index | Stand-in drawn in code (`rxScene`) | From straight above on white paper; the outline must stay exactly the shape the page draws, because the rays are worked out from it | For ChatGPT, after 29 Dec |
 | Protractor | Refraction, Light and ray diagrams | Stand-in drawn in code (`rxPro`, `ryPro`) | Clear plastic, no numbers; the page adds marks and numbers | For ChatGPT, after 29 Dec |
 | Semicircular block, length of optical fibre, right-angled prism | Total internal reflection | Stand-in drawn in code (`tiBlock`, `tiFibre`, `tiPrism`) | Glass look on a dark bench, exact outlines, no light drawn in | For ChatGPT, after 29 Dec |
+| Lamp, prism, thermometer and fluorescent card | The EM spectrum | Stand-in drawn in code (`emPrism`) | Separate pieces on a dark bench, the prism an exact triangle; the page draws the light and the colours | For ChatGPT, after 29 Dec |
+| Sun, Moon and Earth | The EM spectrum | Stand-in drawn in code (`emRace`) | Three round pictures for the ends of the race | For ChatGPT, after 29 Dec |
+| Eight jobs: radio mast, hill and house; satellite and dishes; oven and food; night camera and person; optical fibre; fluorescent lamp; arm with a broken bone and its X-ray picture; syringes in a sealed packet | Uses and dangers of EM waves | Stand-ins drawn in code (`euScene`) | One simple scene each, side view, source on the left; the page draws the waves and what changes | For ChatGPT, after 29 Dec |
+| Skin and body tissue, with four shields | Uses and dangers of EM waves | Stand-in drawn in code (`euBody`) | A cut through skin and tissue; clothes, metal mesh and thick lead as separate pieces; the page draws the waves and the damage | For ChatGPT, after 29 Dec |
 
 ## Reward paths: rocketry and space images (strand 5, 22 Dec 2026)
 

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="core/text.css">
 <link rel="stylesheet" href="core/phone.css">
 <link rel="stylesheet" href="core/phone-check.css">
+<style>.ovbox .tiles.w4{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.ovbox .tiles.w2{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.ovbox .tiles.one1{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.ovbox .tiles.w4 .tile,.ovbox .tiles.w2 .tile{white-space:normal;text-align:center;line-height:1.1;min-height:32px;padding:3px 4px}.ovbox .tiles.w4 .tile::before,.ovbox .tiles.w2 .tile::before{display:none}.twoS{display:grid;grid-template-columns:1fr 1fr;gap:16px}</style>
 </head>
 <body>
 <div class="app">
@@ -56,7 +57,7 @@
 /* A new demo student starts clean, and the route picked on the website sets Physics or Double Award */
 if(window.COSMOS_LAB){ COSMOS_LAB.fresh('physlabs.waves.'); COSMOS_LAB.fresh('physlabs.results'); }
 try{ const r = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1] || localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
-window.LAB_DEF = {id:'waves', title:'Waves Lab', version:1, topic:'waves', letters:{wav:'B', weq:'E', dop:'F', ray:'G', rix:'H', tir:'J'}, starsOf:{}, physicsOnly:['S73', 'S74']};
+window.LAB_DEF = {id:'waves', title:'Waves Lab', version:1, topic:'waves', letters:{wav:'B', weq:'E', dop:'F', ray:'G', rix:'H', tir:'J', ems:'K', emu:'O'}, starsOf:{}, physicsOnly:['S73', 'S74']};
 </script>
 <script src="core/labs.js"></script>
 <script src="core/plot.js"></script>
@@ -68,12 +69,14 @@ window.LAB_DEF = {id:'waves', title:'Waves Lab', version:1, topic:'waves', lette
 <script src="waves/rays.js"></script>
 <script src="waves/refraction.js"></script>
 <script src="waves/reflection.js"></script>
+<script src="waves/spectrum.js"></script>
+<script src="waves/uses.js"></script>
 <script src="waves/star-bank.js"></script>
 <script src="core/star-tests.js"></script>
 <script src="core/phone.js"></script>
 <script src="core/phone-check.js"></script>
 <script src="core/equations.js"></script>
-<script>labStart(['wav', 'weq', 'dop', 'ray', 'rix', 'tir']);</script>
+<script>labStart(['wav', 'weq', 'dop', 'ray', 'rix', 'tir', 'ems', 'emu']);</script>
 <script src="core/back.js" data-topic="waves" data-name="Waves"></script>
 </body>
 </html>
