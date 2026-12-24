@@ -140,18 +140,19 @@
   /* ---- nav ---- */
   function nav(cur) {
     const n = document.getElementById('nav');
-    const s2 = '<h2>S2 Data and graphs</h2><div class="sub">8 Drawing graphs</div>' + LADDER.map(r => {
+    const kItem = k => { const built = !!KSTARS[k.id], st = built ? starNow(k.id) : null;
+      return '<a class="item' + (k.id === cur ? ' on' : '') + '" href="#star/' + k.id + '"' + (built ? '' : ' data-uc="' + esc(k.n) + '"') + '><span class="id">' + k.id + '</span><span class="nm">' + esc(k.n) + '</span>' +
+        (st && st.stage ? '<span class="mk">' + esc(CS.STAGES[st.stage].replace(' star', '')) + '</span>' : '') + '</a>'; };
+    const k2 = SKS.filter(k => k.skill === 2 && KSTARS[k.id]);
+    const s2 = '<h2>S2 Data and graphs</h2>' + k2.map(kItem).join('') + '<div class="sub">8 Drawing graphs, step by step</div>' + LADDER.map(r => {
       const built = !!RUNGS[r.id], p = prog(r.id);
       return '<a class="item' + (r.id === cur ? ' on' : '') + '" href="#' + r.id + '"' + (built ? '' : ' data-uc="' + esc(r.id + ' ' + r.name) + '"') + '>' +
         '<span class="id">' + r.id + '</span><span class="nm">' + esc(r.name) + '</span>' +
         (p.pass ? '<span class="pz ok" title="Passed ' + esc(fmtDay(p.pass)) + '">' + I.ok + '</span>' : '<span class="mk">Mk ' + r.mk + '</span>') + '</a>';
-    }).join(''), s1 = SKS.length ? '<h2>S1 Calculations</h2>' + SKS.filter(k => k.skill === 1).map(k => {
-      const built = !!KSTARS[k.id], st = built ? starNow(k.id) : null;
-      return '<a class="item' + (k.id === cur ? ' on' : '') + '" href="#star/' + k.id + '"' + (built ? '' : ' data-uc="' + esc(k.n) + '"') + '><span class="id">' + k.id + '</span><span class="nm">' + esc(k.n) + '</span>' +
-        (st && st.stage ? '<span class="mk">' + esc(CS.STAGES[st.stage].replace(' star', '')) + '</span>' : '') + '</a>';
-    }).join('') : '';
+    }).join(''), s1 = SKS.length ? '<h2>S1 Calculations</h2>' + SKS.filter(k => k.skill === 1).map(kItem).join('') : '';
+    const inS2 = /^K/.test(cur) ? (SKS.find(k => k.id === cur) || {}).skill === 2 : true;
     // the group the student is in comes first, so on a phone its strip starts with it
-    n.innerHTML = (/^K/.test(cur) ? s1 + s2.replace('<h2>', '<h2 class="other">') : s2 + s1.replace('<h2>', '<h2 class="other">')) + '<h2 class="other">Other skills</h2>' + OTHER.filter(o => !(SKS.length && o[0] === 'S1')).map(o =>
+    n.innerHTML = (inS2 ? s2 + s1.replace('<h2>', '<h2 class="other">') : s1 + s2.replace('<h2>', '<h2 class="other">')) + '<h2 class="other">Other skills</h2>' + OTHER.filter(o => !(SKS.length && o[0] === 'S1') && !(k2.length && o[0] === 'S2')).map(o =>
       '<a class="item" href="#" data-uc="' + esc(o[1]) + '"><span class="id">' + o[0] + '</span><span class="nm">' + esc(o[1]) + '</span></a>').join('');
   }
 
@@ -174,7 +175,7 @@
 
   function render() {
     const m = document.getElementById('main'), rung = S.rung;
-    const cr = document.getElementById('homeCrumb'); if (cr) cr.nextSibling.textContent = S.mode === 'star' ? ' › Core skills › Calculations' : ' › Core skills › Drawing graphs';
+    const cr = document.getElementById('homeCrumb'); if (cr) cr.nextSibling.textContent = S.mode === 'star' ? ' › Core skills › ' + ((S.star || {}).skill || 'Calculations') : ' › Core skills › Drawing graphs';
     m.innerHTML = S.mode === 'star' ? starHead(S.star) + (S.sub === 'learn' ? starLearn(S.star) : starCheck(S.star)) : head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
     fitFigs(); capFigs();
     const f = m.querySelector('input.tx'); if (f && !f.disabled) f.focus();
@@ -271,7 +272,7 @@
   function qitem(it, j, inner, foot, taught, after) {
     const f = taught && it.figT ? it.figT : it.fig, svg = typeof f === 'function' ? f(S.ans[j], !!S.done[j] || !!S.review) : f;
     // a square plotting grid takes the column's full height, so its feedback goes beside it, under the answer
-    const side = !!it.P && !S.review || !svg;
+    const side = !!(it.P || S.mode === 'star' && !/^<table/.test(svg)) && !S.review || !svg;   // a core skill star's feedback goes beside a graph, so the graph keeps its size; a table has room under it
     return '<div class="qitem' + (S.review ? ' stack' : '') + (it.P ? ' sq' : '') + (svg ? '' : ' nofig') + '">' + (svg ? '<div class="qfig"><div class="figw">' + svg + '</div>' + (side ? '' : after || '') + '</div>' : '') + '<div class="qside">' +
       (S.items && S.items.length > 1 && !S.review ? '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' : '') +
       '<p class="q" data-check="question">' + stemHTML(it.stem) + '</p>' + inner + (side ? after || '' : '') + (foot || '') + '</div></div>';
@@ -443,7 +444,7 @@
       (chk ? starAfter() : ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
-        const opt = k => { const o = it.opts.find(x => x.k === k); return it.texts && o ? k + ', ' + (/=/.test(o.t) ? '⟦' + o.t + '⟧' : o.t) : k; };   // an equation chosen never breaks
+        const opt = k => { const o = it.opts.find(x => x.k === k); return it.texts && o ? k + ', ' + (/=/.test(o.t) ? '⟦' + o.t + '⟧' : o.t.replace(/(\d) (?=\S)/g, '$1\u00a0')) : k; };   // an equation chosen never breaks
         const yours = 'You: ' + (a ? (it.type === 'choice' ? opt(a) : shown(it, a)) : 'no answer');
         const key = it.type === 'choice' ? opt(it.answer) : it.type === 'place' ? it.keyText : ans(it);
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +

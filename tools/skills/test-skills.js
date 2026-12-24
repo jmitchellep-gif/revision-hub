@@ -70,7 +70,7 @@ for (const id in R) for (let s = 1; s <= 400; s++) {
 // Core skill stars (checks-s1.js, skill-stars.js): each built star's Star check and quick check have the right number of questions for
 // every mix, each with an id, nothing repeated, answers short enough to type, the right choice spread over the letters;
 // and every question template of every skill point passes the same checks on its own
-for (const f of ['checks-s1.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
+for (const f of ['checks-s1.js', 'checks-s2.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(path.join(dir, '..', 'skill-stars.js'), 'utf8').replace(/^var /mg, 'window.'), ctx);
 const window = ctx.window, CK = window.COSMOS_CHECK, ckKeys = {};
 for (const id of Object.keys(CK.STARS)) { const k = window.LK_SKILL_STARS.find((x) => x.id === id);
@@ -83,18 +83,19 @@ function itemOK(it, pt, w) { n++;
   if (it.type === 'num') { const a = it.exact ? it.exact.replace(/\s/g, '') : String(it.answer); if (/e/.test(a) || a.replace(/[-.]/g, '').length > 7 || !isFinite(it.answer)) bad.push(w + ' answer too long to type: ' + a);
     if (!it.exact && +(+it.answer).toPrecision(3) !== +it.answer) bad.push(w + ' answer has more than 3 significant figures, so a rounded answer would be marked wrong: ' + a);
     if (it.work && it.work.length > 1 && it.work[it.work.length - 1][1].replace(/\u00a0/g, '').split(' ')[0].replace(/[%°]$/, '').replace('−', '-') !== a) bad.push(w + ' working ends on another value: ' + it.stem); }
-  else { const t = it.opts.map((o) => o.fig); if (new Set(t).size < t.length) bad.push(w + ' two choices the same: ' + it.stem); ckKeys[it.answer] = (ckKeys[it.answer] || 0) + 1;
+  else if (it.type === 'place') { if (!Array.isArray(it.key)) bad.push(w + ' a plotting question without its right cross: ' + it.stem); }
+  else { const t = it.opts.map((o) => o.fig + '|' + (o.t || '')); if (new Set(t).size < t.length) bad.push(w + ' two choices the same: ' + it.stem); ckKeys[it.answer] = (ckKeys[it.answer] || 0) + 1;
     if (it.opts.some((o) => o.k !== it.answer && !o.why)) bad.push(w + ' a wrong choice with no reason: ' + it.stem); }
   if (it.stem.replace(/[⟦⟧]/g, '').length > 90) bad.push(w + ' question too long: ' + it.stem);
   if ((it.stem.match(/⟦/g) || []).length !== (it.stem.match(/⟧/g) || []).length) bad.push(w + ' unmatched ⟦ ⟧: ' + it.stem);
 }
-for (const pt of CK.S1.points) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 150; s++) itemOK(CK[pt].T[k](rng(s)), pt, pt + ' ' + k + ' seed ' + s);
+for (const pt of CK.S1.points.concat(CK.S2.points)) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 150; s++) itemOK(CK[pt].T[k](rng(s)), pt, pt + ' ' + k + ' seed ' + s);
 for (const id of builtQs) {
   const K = CK.STARS[id];
   for (const mix of [[3, 5, 2], [5, 4, 1], [1, 5, 4], [2, 2, 1], [1, 3, 1], [1, 2, 2]]) for (let s = 1; s <= 200; s++) {
     const its = K.items(rng(s), mix), w = id + ' ' + mix + ' seed ' + s, want = mix[0] + mix[1] + mix[2];
     if (its.length !== want) bad.push(w + ' has ' + its.length + ' questions, not ' + want);
-    if (new Set(its.map((it) => it.stem)).size < its.length) bad.push(w + ' repeats a question');
+    if (new Set(its.map((it) => it.key ? 'k:' + it.key : it.stem)).size < its.length) bad.push(w + ' repeats a question');
     if (its.some((it) => K.points.indexOf(it.id.split('-')[0]) < 0)) bad.push(w + ' has a question from another star');
     if (want >= K.points.length && K.points.some((p) => !its.some((it) => it.id.split('-')[0] === p))) bad.push(w + ' leaves out a skill point');
     if (its.filter((it) => it.type === 'choice').length > Math.ceil(want * ((K.o || {}).choice || 0.4))) bad.push(w + ' has too many choice questions');

@@ -604,7 +604,8 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     points.forEach(p => Object.keys(C[p].T).forEach(k => { const l = (LEVEL[p] || {})[k] || 2; pool[l - 1].push([p, k]); }));
     const want = counts.slice(); for (let l = 0; l < 3; l++) if (!pool[l].length) { const to = l < 2 ? l + 1 : 1; want[to] += want[l]; want[l] = 0; }
     const out = [], used = {}, seen = {};
-    const ok = (p, k, it, cap) => !(seen[it.stem] || it.key && seen['k:' + it.key] || (used[p + k] || 0) >= cap || it.group && (used['g:' + it.group] || 0) >= 2 ||
+    const seenIt = it => it.key ? seen['k:' + it.key] : seen[it.stem];   // graph questions share a stem, so they are told apart by their key
+    const ok = (p, k, it, cap) => !(seenIt(it) || (used[p + k] || 0) >= cap || it.group && (used['g:' + it.group] || 0) >= 2 ||
       (used[it.id] || 0) >= idCap || it.type === 'choice' && (used.choice || 0) >= maxChoice);
     const take = (p, k, it) => { used[p + k] = (used[p + k] || 0) + 1; used[it.id] = (used[it.id] || 0) + 1; if (it.group) used['g:' + it.group] = (used['g:' + it.group] || 0) + 1;
       if (it.type === 'choice') used.choice = (used.choice || 0) + 1; seen[it.stem] = 1; if (it.key) seen['k:' + it.key] = 1; it.lv = it.lv || 0; };
@@ -630,16 +631,22 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
       const most = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0], ks = Object.keys(C[p].T);
       for (let tries = 0; tries < 100; tries++) {
         const k = ks[Math.floor(r() * ks.length)], it = C[p].T[k](r);
-        const lv = (LEVEL[p] || {})[k] || 2, same = out.findIndex(x => ptOf(x) === most && x.lv === lv), gone = same >= 0 ? same : out.findIndex(x => ptOf(x) === most);
-        if (seen[it.stem] || it.key && seen['k:' + it.key] || it.type === 'choice' && out[gone].type !== 'choice' && (used.choice || 0) >= maxChoice) continue;
+        const lv = (LEVEL[p] || {})[k] || 2, same = out.findIndex(x => ptOf(x) === most && x.lv === lv);
+        let gone = same >= 0 ? same : out.findIndex(x => ptOf(x) === most);
+        if (seenIt(it)) continue;
+        if (it.type === 'choice' && out[gone].type !== 'choice' && (used.choice || 0) >= maxChoice) {   // the choice questions are used up: swap out a choice question from a point asked twice
+          gone = out.findIndex(x => x.type === 'choice' && tally[ptOf(x)] > 1); if (gone < 0) continue; }
         if (out[gone].type === 'choice') used.choice--;
         take(p, k, it); it.lv = lv; out[gone] = it; break;
       }
     });
     return shuffle(r, out);
   }
+  // shared parts for the other skills' question files (checks-s2.js …)
+  C.lib = { pick, shuffle, num, sf, sfText, choice, typed, fixed, esc, neg, dp2, typable, pow10 };
+  C.LEVEL = LEVEL; C.mixed = mixed;
   // the six Calculations stars; choice = the most of a check that may be choice questions, idCap = the most of one kind of question
-  const star = (id, name, points, o) => ({ id, name, skill: 'Calculations', points, o: o || {}, items(r, counts) { return mixed(r, this.points, counts, this.o); } });
+  const star = C.star = (id, name, points, o, skill) => ({ id, name, skill: skill || 'Calculations', points, o: o || {}, items(r, counts) { return mixed(r, this.points, counts, this.o); } });
   C.STARS = {
     K1: star('K1', 'Equation-sheet symbols and units', ['S1.1', 'S1.2', 'S1.3'], { choice: 0.7 }),
     K2: star('K2', 'Substituting and calculating', ['S1.4', 'S1.5', 'S1.6', 'S1.7', 'S1.8', 'S1.9']),

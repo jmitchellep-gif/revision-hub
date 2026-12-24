@@ -144,7 +144,8 @@ async function audit() {
     if (svg.classList.contains('gfig') && !svg.closest('.copt')) {
       const box = svg.closest('.rb, .box') || main, bw = box.getBoundingClientRect().width;
       const need = laptop ? 0.45 : 0.85;
-      if (sr.width < need * bw - 1) bad.push('figure: graph is ' + Math.round(100 * sr.width / bw) + '% of the box width (need ' + need * 100 + '%)');
+      const fw = svg.closest('.trio') ? svg.closest('.trio').getBoundingClientRect().width : sr.width;   // small graphs side by side count as one figure
+      if (fw < need * bw - 1) bad.push('figure: graph is ' + Math.round(100 * fw / bw) + '% of the box width (need ' + need * 100 + '%)');
     }
   }
   // overlaps: text-holding elements that sit on top of each other (outside figures), when both can really be seen

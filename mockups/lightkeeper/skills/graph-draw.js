@@ -176,5 +176,39 @@
     return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': 'Oscilloscope trace' }, s);
   }
 
-  window.COSMOS_GRAPH = { num, lab, strip, graph, plot, scope, esc };
+  /** A results graph for the core skill stars: both axes from 0, data crosses, lines, a shaded area, guides.
+      o: {x:{big,n,nBig,label}, y:{...}, pts:[[x,y]] data crosses (in the axes' units),
+          lines:[{pts:[[x,y],...] (a polyline: a straight line has two), cls, letter, dash}],
+          area:[[x,y],...] the outline down to the x-axis shaded, guides:[[x,y]] dashed lines from each point to both axes,
+          marks:[{x,y,letter}] a ringed point with its letter} */
+  function chart(o) {
+    const mini = !!o.mini, px = mini ? 50 : 110, L = mini ? 10 : 130, T = mini ? 10 : 14, W = o.x.nBig, H = o.y.nBig, ax = o.x, ay = o.y, nx = ax.n, ny = ay.n;
+    const bot = T + H * px, X = v => L + v / ax.big * px, Y = v => bot - v / ay.big * px, P = q => X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1);
+    let s = '';
+    if (o.area) s += el('path', { d: 'M' + X(o.area[0][0]) + ' ' + bot + 'L' + o.area.map(P).join('L') + 'L' + X(o.area[o.area.length - 1][0]) + ' ' + bot + 'Z', class: 'g-one' });
+    for (let i = 0; i <= W * nx; i++) { const x = L + i * px / nx; s += el('line', { x1: x, y1: T, x2: x, y2: bot, class: i % nx ? 'g-s' : 'g-b' }); }
+    for (let j = 0; j <= H * ny; j++) { const y = bot - j * px / ny; s += el('line', { x1: L, y1: y, x2: L + W * px, y2: y, class: j % ny ? 'g-s' : 'g-b' }); }
+    s += el('line', { x1: L, y1: T, x2: L, y2: bot, class: 'g-ax' }) + el('line', { x1: L, y1: bot, x2: L + W * px, y2: bot, class: 'g-ax' });
+    if (!mini) for (let i = 0; i <= W; i++) s += el('text', { x: L + i * px, y: bot + 10, class: 'g-num', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, lab(i * ax.big, ax.big));
+    if (!mini) for (let j = 1; j <= H; j++) s += el('text', { x: L - 12, y: bot - j * px, class: 'g-num', 'text-anchor': 'end', 'dominant-baseline': 'central' }, lab(j * ay.big, ay.big));
+    if (!mini) s += el('text', { x: L + W * px / 2, y: bot + 50, class: 'g-title', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' }, esc(ax.label));
+    if (!mini) s += el('text', { x: 24, y: T + H * px / 2, class: 'g-title', 'text-anchor': 'middle', transform: `rotate(-90 24 ${T + H * px / 2})` }, esc(ay.label));
+    (o.guides || []).forEach(q => { s += el('path', { d: `M${X(q[0])} ${bot}V${Y(q[1])}H${L}`, class: 'g-guide', fill: 'none' }); });
+    (o.lines || []).forEach(l => {
+      s += el('path', { d: 'M' + l.pts.map(P).join('L'), class: l.cls || 'g-line', fill: 'none' });
+      if (l.letter) { const e = l.pts[l.pts.length - 1]; s += el('text', { x: X(e[0]) + 14, y: Y(e[1]), class: 'g-let', 'dominant-baseline': 'central' }, esc(l.letter)); }
+    });
+    (o.pts || []).forEach(q => { s += cross(X(q[0]), Y(q[1]), 'g-dat'); });
+    (o.marks || []).forEach(m => { s += el('circle', { cx: X(m.x), cy: Y(m.y), r: 6, class: 'g-dot' }) + (m.letter ? el('text', { x: X(m.x) + 12, y: Y(m.y) - 14, class: 'g-let' }, esc(m.letter)) : ''); });
+    const w = L + W * px + (mini ? 10 : 48), h = bot + (mini ? 10 : 92);   // mini: a small grid with no numbers, for side-by-side choices
+    return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(ay.label + ' against ' + ax.label) }, s);
+  }
+
+  /** a small results table as HTML: head = column titles with units, rows = values (already written as text) */
+  function table(head, rows) {
+    return '<table class="dtab"><thead><tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
+      rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+  }
+
+  window.COSMOS_GRAPH = { num, lab, strip, graph, plot, scope, chart, table, esc };
 })();

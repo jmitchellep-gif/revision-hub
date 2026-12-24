@@ -5,10 +5,11 @@
 // SKILLS_BASE overrides the folder address (default http://localhost:8765/skills/).
 const { checkPage } = require('../check-page.js');
 const args = process.argv.slice(2), oi = args.indexOf('--out'), OUT = oi >= 0 ? args.splice(oi, 2)[1] : '/tmp/shots-checks';
-global.window = {}; require('../../mockups/lightkeeper/skills/checks-s1.js');
+global.window = {}; for (const f of ['graph-draw.js', 'rung-8-3.js', 'rung-8-4.js', 'checks-s1.js', 'checks-s2.js']) require('../../mockups/lightkeeper/skills/' + f);
 const STARS = args.length ? args : Object.keys(window.COSMOS_CHECK.STARS);
 const BASE = process.env.SKILLS_BASE || 'http://localhost:8765/skills/';
-const answer = async (p, j) => { if (await p.$('#main input.tx:not([disabled])')) await p.fill('#main input.tx', j % 3 ? '7' : '0.25'); else await p.click(`#main [data-pick^="${j}:${j % 2 ? 'B' : 'A'}"]`); };
+const answer = async (p, j) => { if (await p.$('#main [data-place]')) { const b = await p.locator('#main [data-place]').boundingBox(); await p.mouse.click(b.x + b.width * 0.37, b.y + b.height * 0.52); }
+  else if (await p.$('#main input.tx:not([disabled])')) await p.fill('#main input.tx', j % 3 ? '7' : '0.25'); else await p.click(`#main [data-pick^="${j}:${j % 2 ? 'B' : 'A'}"]`); };
 (async () => {
   let all = 0;
   for (const k of STARS) {
