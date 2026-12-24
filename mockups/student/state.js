@@ -112,6 +112,16 @@ window.Stu = (function () {
   function mins(n) { return 'About ' + n + ' minutes'; }
   function questions(n) { return n + ' questions · ' + mins(n); }
 
+  /* ---- tests the student has added (test-plan.js). They are kept with the planner's things, so one Undo covers both ---- */
+  function isoDay(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  /** Every test, soonest first, each with t (midday on its date) and days (how many until it). A made-up student can come with one. */
+  function tests() {
+    var l = mine.plan && mine.plan.tests || (base.test ? [{ id: 'demo-' + id, topic: base.test.topic, date: isoDay(new Date(base.test.t)) }] : []), now = isoDay(new Date());
+    return l.map(function (x) { return Object.assign({}, x, { t: Date.parse(x.date + 'T04:00:00Z'), days: Math.round((Date.parse(x.date) - Date.parse(now)) / DAY) }); }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
+  /** The next one, or null. */
+  function nextTest() { return tests().filter(function (x) { return x.days >= 0; })[0] || null; }
+
   /* ---- what to do next, best first. go = an address on this page, or run = a set of questions to start ---- */
   function task(kind, s, why) {
     var L = life()[s], c = lastCheck(s), n = name(s), T = TOPICS[by[s].t], lv = L.level;
@@ -133,8 +143,8 @@ window.Stu = (function () {
     if (held) out.push({ kind: 'held', star: held.star, title: Run.title(held), why: (held.type === 'learn' || held.type === 'improve' ? 'Step ' : 'Question ') + (held.pos + 1) + ' of ' + held.steps.length, len: '', btn: 'Carry on', resume: true, or: '' });
     if (!mine.target) { out.push({ kind: 'target', title: 'Set your target grade', why: 'It sets how hard your questions start', len: '', btn: 'Choose a grade', act: 'target', or: 'Or set your target grade' }); }
     if (!Object.keys(mine.ratings).length) out.push({ kind: 'rate', title: 'Rate your confidence in Forces', why: starsOf(1).length + ' ' + W.star(2) + ' · ' + mins(2), len: '', btn: 'Start rating', go: '#rate/1', or: 'Or rate Forces' });
-    var test = mine.test || base.test, days = test ? CosmosStars.dayOf(test.t) - CosmosStars.dayOf(Date.now()) : 99;
-    if (days >= 0 && days <= 2) {
+    var test = nextTest(), days = test ? test.days : 99;
+    if (test && test.topic && days <= 2 && !window.TestPlan) {     // the dashboard plans for the test itself
       var low = starsOf(test.topic).filter(function (s) { return !L[s.id].full && latest(s.id).state === 'judged'; }).sort(function (a, b) { return latest(a.id).pct - latest(b.id).pct; });
       low.slice(0, 2).forEach(function (s, i) { var x = task('check', s.id, 'low'); x.why = (i ? 'Low' : 'Your lowest result') + ' in ' + TOPICS[test.topic] + ': ' + latest(s.id).pct + '%'; x.label = TOPICS[test.topic] + ' test ' + ['today', 'tomorrow', 'on ' + date(test.t)][days]; out.push(x); });
       if (low[2]) { var e = task('exam', low[0].id); e.or = 'Or try exam questions on ' + TOPICS[test.topic]; out.push(e); }
@@ -180,7 +190,7 @@ window.Stu = (function () {
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
     save: save, life: life, latest: latest, lastCheck: lastCheck, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
-    learnMins: learnMins, tasks: tasks, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, minutes: minutes, load: load, LEARN: LEARN,
+    learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, minutes: minutes, load: load, LEARN: LEARN,
     setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };
 })();

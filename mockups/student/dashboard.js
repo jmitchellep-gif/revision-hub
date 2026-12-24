@@ -4,7 +4,7 @@
 window.Dash = (function () {
   'use strict';
   var S = Stu, I = Art.icon, esc = QText.esc, LENS = [20, 40, 60], SKILL_STEPS = 27;     // steps planned for Data and graphs (draft ladder)
-  var KIND = { review: 'Review', mixed: 'Review', check: 'Check', learn: 'Learn', improve: 'Improve', exam: 'Exam questions and review', lab: 'Simulation', diagnostic: 'Diagnostic test', practise: 'Practise', rate: 'Rate', rest: 'Break', end: 'Review confidence' };
+  var KIND = { review: 'Review', mixed: 'Review', check: 'Check', learn: 'Learn', improve: 'Improve', exam: 'Exam questions and review', lab: 'Simulation', diagnostic: 'Diagnostic test', practise: 'Practise', rate: 'Rate', rest: 'Break', end: 'Review confidence', paper: 'Timed test' };
   var PAUSE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v10M15 7v10"/></svg>', UP = '<span class="d-up">' + I('down') + '</span>';
   function count(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
   function min(n) { return '<span class="nw">' + n + ' min</span>'; }
@@ -35,7 +35,7 @@ window.Dash = (function () {
   function work(seq) { return seq.filter(function (s) { return s.k !== 'end'; }); }
   function doing(g) { return g.s.k === 'exam' ? KIND.exam + ' <span class="d-own">' + min(g.s.m) + '</span>' : g.parts.map(function (s) { return '<span class="nw">' + KIND[s.k] + ' ' + s.m + ' min</span>'; }).join(' · '); }
   /** Minutes for the last stop, and any left over, from the time chosen. A session under way has no spare time to show. */
-  function last(seq, left) { var m = left == null ? seq[seq.length - 1].m : left; return min(Math.min(5, m)) + ' <span class="nw">· optional</span>' + (m > 5 ? ' <span class="d-own nw">' + (m - 5) + ' min spare</span>' : ''); }
+  function last(seq, left) { var m = left == null ? seq[seq.length - 1].m : left; return '<span class="nw">' + min(Math.min(5, m)) + ' ·</span> optional' + (m > 5 ? ' <span class="d-own nw">' + (m - 5) + ' min spare</span>' : ''); }
   function name(s) { return s.name || (s.k === 'end' ? KIND.end : s.title); }
   function stop(g, seq, left) {
     var s = g.s, end = s.k === 'end', b = '<span class="d-dot">' + (s.k === 'rest' ? PAUSE : g.n) + '</span><span class="d-tx">' + (isPause(s) ? '<b>' + KIND[s.k] + '</b><span class="d-ty">' + (end ? last(seq, left) : min(s.m)) + '</span>' : '<span class="d-ty">' + doing(g) + '</span><b>' + esc(name(s)) + '</b>' + (s.k === 'exam' ? '<span class="d-nt">' + s.why + '</span>' : '')) + '</span>';
@@ -43,22 +43,22 @@ window.Dash = (function () {
   }
   function widths(l) { return l.map(function (g) { return g.s.k === 'end' ? 'minmax(112px,.7fr)' : g.s.k === 'rest' ? 'minmax(56px,.4fr)' : 'minmax(0,1.3fr)'; }).join(' '); }
   function path(l, seq, btn, left) {
-    var a = l[0], s = a.s, why = s.k === 'rest' ? '' : s.k === 'end' ? 'How confident are you now?' : s.k === 'mixed' ? s.run.stars.map(S.name).join(' · ') : s.why || '';
+    var a = l[0], s = a.s, why = s.k === 'rest' ? '' : s.k === 'end' ? 'How confident are you now?' : s.k === 'mixed' && s.run.stars.length > 1 ? s.run.stars.map(S.name).join(' · ') : s.why || '';
     return '<div class="d-path' + (s.k === 'mixed' || name(s).length > 24 ? ' d-wide' : '') + '"><div class="d-first"><p class="d-ty"><span class="d-dot">' + (s.k === 'rest' ? PAUSE : a.n) + '</span><span>' + (isPause(s) ? '<span class="nw">' + Math.min(5, s.m) + ' min</span>' : doing(a)) + '</span></p><h2>' + esc(isPause(s) ? KIND[s.k] : name(s)) + '</h2>' + (why ? '<p class="d-rs">' + dated(why) + '</p>' : '') + '<div class="d-go2">' + btn + '</div></div>' +
       (l.length > 1 ? '<div class="d-route" style="--cols:' + widths(l.slice(1)) + '">' + l.slice(1).map(function (g) { return stop(g, seq, left); }).join('') + '</div>' : '') + '</div>';
   }
   function gold(words, act) { return '<button class="gold" ' + act + '>' + words + '</button>'; }
   function heading() {
-    var t = S.mine.test || S.base.test, d = t ? CosmosStars.dayOf(t.t) - CosmosStars.dayOf(Date.now()) : 9;
-    var on = Plan.topic(); if (on && !(d >= 0 && d <= 2 && t.topic === on)) return S.TOPICS[on] + ' revision';     // a topic the student has chosen
-    return d >= 0 && d <= 2 ? S.TOPICS[t.topic] + ' test ' + (['today', 'tomorrow'][d] || 'on ' + S.date(t.t)) : 'Recommended revision';
+    var t = Plan.following(), on = Plan.topic(), n = S.test(); if (!t && n && !n.days && (!on || on === n.topic)) t = n;     // on the day of the test there is no plan left to follow
+    if (t) return TestPlan.name(t) + ' ' + (['today', 'tomorrow'][t.days] || '<span class="nw">on ' + S.date(t.t) + '</span>');
+    return on ? S.TOPICS[on] + ' revision' : 'Recommended revision';     // a topic the student has chosen
   }
   function session() {
     var g = Plan.live(); if (g && g.steps[g.i].k === 'end' && !g.did.length) { S.mine.session = null; S.save(); g = null; } if (g) return underWay(g);
-    var choose = Plan.blank() && S.mine.topic == null, len = Plan.length(), seq = plan(), l = stops(seq), lens = LENS.indexOf(len) < 0 ? LENS.concat(len) : LENS;
-    return '<section class="d-ses" aria-label="Session"><div class="d-sh"><h1>' + (choose ? 'What are you studying?' : heading()) + '</h1>' + (!choose && Plan.blank() ? '<button class="edt d-dif" data-pl="anytopic">Choose a different topic</button>' : '') + '<div class="d-seg" role="group" aria-label="Session length">' + lens.map(function (m) { return '<button data-pl="len" data-n="' + m + '" aria-pressed="' + (m === len) + '">' + (m === 60 ? '1 hour' : m + ' min') + '</button>'; }).join('') + '</div>' + (choose ? '' : '<button class="edt" data-dash="edit">Edit plan</button>') + '</div>' +
+    var T = Plan.following(), gone = T && TestPlan.missedLine(T), choose = Plan.blank() && S.mine.topic == null && !T, len = Plan.length(), seq = plan(), l = stops(seq), lens = T ? TestPlan.lens(T, LENS, len) : LENS.concat(LENS.indexOf(len) < 0 ? len : []).sort(function (a, b) { return a - b; }), next = S.test(), plans = T || (next && next.days ? next : null);
+    return '<section class="d-ses" aria-label="Session"><div class="d-sh"><h1>' + (choose ? 'What are you studying?' : heading()) + '</h1>' + (!choose && !T && Plan.blank() ? '<button class="edt d-dif" data-pl="anytopic">Choose a different topic</button>' : '') + '<div class="d-seg" role="group" aria-label="Session length">' + lens.map(function (m) { return '<button data-pl="len" data-n="' + m + '" aria-pressed="' + (m === len) + '">' + (m === 60 ? '1 hour' : Plan.kit.dur(m)) + '</button>'; }).join('') + '</div>' + (choose ? '<button class="edt" data-test="open">Revise for a test</button>' : (plans ? '<button class="edt" data-test="open" data-id="' + plans.id + '">Test plan</button>' : '') + '<button class="edt" data-dash="edit">Edit plan</button>') + '</div>' +
       (choose ? '<div class="d-picks">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (t) { return '<button data-pl="topic" data-n="' + t + '">' + S.TOPICS[t] + '</button>'; }).join('') + '<button data-pl="topic" data-n="0">Not sure</button></div>' :
-        isPause(l[0].s) ? '<p class="d-nt">Nothing left in this session</p>' : path(l, seq, gold('Start session', 'data-pl="start"'))) + '</section>';
+        isPause(l[0].s) ? '<p class="d-nt">Nothing left in this session</p>' : path(l, seq, gold('Start session', 'data-pl="start"'))) + (gone ? '<p class="d-ms">' + dated(gone) + '</p>' : '') + '</section>';
   }
   /** Today's plan, with the minutes left over at the end of it. */
   function plan() { var seq = Plan.plan(), e = seq[seq.length - 1], w = total(work(seq)), o = Plan.isOwn() ? total(work(S.mine.own.seq)) : w; e.m = Math.max(0, Plan.length() - o); return seq; }
@@ -126,7 +126,7 @@ window.Dash = (function () {
   function three(m) { return '<span class="d-brs">' + BARS.map(function (b) { return '<span class="d-bw" data-v="' + b[0] + '">' + (b[0] === 'exam' && m.exam == null && m.marks.of ? '<span class="d-tk d-few">' + m.marks.got + ' / ' + m.marks.of + ' marks</span>' : track(b[0], m[b[0]])) + '</span>'; }).join('') + '</span>'; }
   function sayBars(m) { return 'Quizzes ' + (m.quiz == null ? 'none yet' : m.quiz + '%') + '. Confidence ' + (m.conf == null ? 'not rated' : m.mean.toFixed(1) + ' out of 5') + '. Exam questions ' + (m.exam == null ? m.marks.of ? count(m.marks.of, 'mark') + ' so far' : 'none yet' : m.exam + '%'); }
   function row(t) {
-    var m = facts(t), test = S.mine.test || S.base.test, d = test && test.topic === t ? CosmosStars.dayOf(test.t) - CosmosStars.dayOf(Date.now()) : 9;
+    var m = facts(t), test = S.test(), d = test && test.topic === t ? test.days : 9;
     var say = S.TOPICS[t] + ': ' + m.tried + ' of ' + m.of + ' tried' + (m.due ? ', ' + m.due + ' to review' : '') + '. ' + sayBars(m);
     return '<button class="d-tpw' + (d >= 0 && d <= 2 ? ' d-due' : '') + '" data-dash="topic" data-n="' + t + '" aria-label="' + esc(say) + '"><span class="d-tn"><b>' + S.TOPICS[t] + '</b><small>' + (m.tried ? m.tried + ' of ' + m.of + ' tried' : 'Not started') + '</small>' + (m.due ? '<small class="d-rv">' + m.due + ' to review</small>' : '') + '</span>' + three(m) + '</button>';
   }
@@ -180,7 +180,7 @@ window.Dash = (function () {
   function budget() { var b = balance(); function kept(t) { return t.replace(/(\d+) min/g, '$1\u00a0min'); } return kept(b < 0 ? -b + ' min over budget' : Plan.length() + ' min · ' + (b < 2 ? b + ' min spare' : Math.min(5, b) + ' min for confidence review' + (b > 5 ? ' · ' + (b - 5) + ' min spare' : ''))); }
   function editor() {
     var l = work(draft), b = balance(), num = {}, acts = l.filter(function (s) { return !isPause(s); }).length; stops(l).forEach(function (g) { num[g.at] = g.n; });
-    return '<label class="tpc d-tpc"><span>Topic</span><select data-dash-topic>' + S.TOPICS.map(function (w, t) { return '<option value="' + t + '"' + (t === onT ? ' selected' : '') + '>' + (w || 'Any topic') + '</option>'; }).join('') + '</select></label><p class="d-bud' + (b < 0 ? ' over' : '') + '" role="status">' + budget() + '</p><ol class="d-eds">' + l.map(function (s, i) {
+    var T = Plan.following() || S.test(); return '<div class="d-tr"><label class="tpc d-tpc"><span>Topic</span><select data-dash-topic>' + S.TOPICS.map(function (w, t) { return '<option value="' + t + '"' + (t === onT ? ' selected' : '') + '>' + (w || 'Any topic') + '</option>'; }).join('') + '</select></label><button class="line" data-test="open"' + (T && T.days ? ' data-id="' + T.id + '">' + TestPlan.name(T) + ', ' + S.date(T.t) : '>Revise for a test') + '</button></div><p class="d-bud' + (b < 0 ? ' over' : '') + '" role="status">' + budget() + '</p><ol class="d-eds">' + l.map(function (s, i) {
       return '<li><span class="d-ix">' + (s.k === 'rest' ? PAUSE : num[i] || '') + '</span><span class="d-en"><b>' + KIND[s.k] + '</b>' + (s.name ? '<small>' + esc(s.name) + '</small>' : '') + '</span>' +
         (s.k === 'exam' ? '<span class="d-stp"><button data-dash="less" data-n="' + i + '" aria-label="2 minutes less"' + (s.m < 5 ? ' disabled' : '') + '>' + I('minus') + '</button><span>' + s.m + ' min</span><button data-dash="more" data-n="' + i + '" aria-label="2 minutes more"' + (s.m >= most(s) ? ' disabled' : '') + '>' + I('plus') + '</button></span>' : '<span class="d-pt">' + s.m + ' min · ' + (s.k === 'rest' ? 'suggested' : 'estimate') + '</span>') +
         (s.k === 'rest' ? '<span class="d-mu"></span>' : '<button class="d-mu" data-dash="up" data-n="' + i + '" title="Move earlier" aria-label="Move earlier"' + (i ? '' : ' disabled') + '>' + UP + '</button>') + '<button class="d-rm" data-dash="drop" data-n="' + i + '"' + (s.k !== 'rest' && acts < 2 ? ' disabled' : '') + '>' + (s.k === 'rest' ? 'Skip' : 'Remove') + '</button></li>'; }).join('') +
