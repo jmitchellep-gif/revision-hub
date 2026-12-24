@@ -132,7 +132,7 @@ section.lrn:has(.l-bar){display:flex;flex-direction:column}
 .lrn .l-st .l-chain:has(>span){min-height:48px;gap:12px}
 .lrn .l-st>p{margin-left:50px!important}
 .lrn .l-st.l-now .l-num{background:var(--lt-main);border-color:var(--lt-main);color:var(--lt-card)}
-.lrn .l-st.l-was .l-num{border-color:var(--stu-right);color:var(--stu-right)}
+.lrn .l-st.l-was .l-num{border-color:var(--stu-right);color:var(--ans-right-text)}
 .lrn .l-st.l-later>:not(h2){visibility:hidden}
 .lrn .l-st.l-later h2{color:var(--lt-soft)}
 .lrn .l-st.l-hid{visibility:hidden}

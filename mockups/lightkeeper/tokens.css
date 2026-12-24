@@ -147,14 +147,15 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --lab-road:#8A93A6; --lab-road-edge:#FFFFFF; --lab-grid:#B9C8E2; --lab-grid-small:#E3EAF6; --lab-velocity:#08797D;
  /* student view (mockups/student), from ChatGPT's student design (22 Dec); shares the --lt- and --res- colours above */
  --stu-warm:#FFF8ED; --stu-gold:#F5B301; --stu-gold-hover:#FFC632; --stu-gold-press:#DFA200; --stu-gold-ink:#151107;
- --stu-right:#08734B; --stu-right-fill:#E3F7EC; --stu-wrong:#B34700; --stu-wrong-fill:#FFEBD9;
+ --ans-right:#16A34A; --ans-right-fill:#E6F6EC; --ans-right-text:#0B7A3B; --ans-wrong:#D7261E; --ans-wrong-fill:#FDE7E5;     /* right and wrong answers on every page (John, 24 Dec: bright green, brighter red, always with a tick or a cross); -text for words */
+ --stu-right:var(--ans-right); --stu-right-fill:var(--ans-right-fill); --stu-wrong:var(--ans-wrong); --stu-wrong-fill:var(--ans-wrong-fill);
  --stu-rate-low:#F49B96; --stu-rate-mid:#FFD47A; --stu-rate-high:#83D5B1;      /* the 1 to 5 rating buttons only: John's red, amber, green */
  --stu-push:#D9730B;                                                            /* arrows for velocity and momentum in figures */
  /* planner subjects: a dark edge and a light fill, always with the subject's name */
  --stu-phys:#5545A6; --stu-phys-f:#EFECFC; --stu-chem:#923E74; --stu-chem-f:#F9EAF3; --stu-bio:#287351; --stu-bio-f:#E8F5ED; --stu-maths:#22678F; --stu-maths-f:#E8F3FA;
  --stu-eng:#95521D; --stu-eng-f:#FCF0E4; --stu-hist:#806318; --stu-hist-f:#FAF3DA; --stu-lang:#59677E; --stu-lang-f:#EEF1F6; --stu-geog:#216D71; --stu-geog-f:#E5F4F3;
  --stu-cover:#CFDCF4; --stu-cover-hover:#B4C8EE;                               /* Topic notes: the cover over a hidden fact */
- --stu-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308734B' stroke-width='5'%3E%3Cpath d='M4 13l5.5 5.5L20 6.5'/%3E%3C/svg%3E"); --stu-cross:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B34700' stroke-width='5'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E");
+ --stu-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='5'%3E%3Cpath d='M4 13l5.5 5.5L20 6.5'/%3E%3C/svg%3E"); --stu-cross:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D7261E' stroke-width='5'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E");
  --stu-off:#E1E7F0; --stu-veil:rgba(20,36,61,.45);
  /* the round windows onto the night sky that show a star's stage */
  --stu-night1:#2B3F7E; --stu-night2:#0E1429; --stu-night-dot:#C9D6FF; --stu-star:#FFF6D6; --stu-star-glow:#F5B301; --stu-ember:#E8925A; --stu-cloud:#8FA4E8;
