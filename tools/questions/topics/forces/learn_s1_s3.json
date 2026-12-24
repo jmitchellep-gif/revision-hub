@@ -38,7 +38,7 @@
  },
  "P1.4": {
   "key": [
-   "Average speed = distance ÷ time. Know when to use it, how to rearrange it and which units go in.",
+   "Average speed = distance ÷ time.",
    "To find the distance or the time, put the numbers into the equation first, then rearrange.",
    "For m/s, the distance must be in metres (km × 1000) and the time in seconds (1 minute = 60 s, 1 hour = 3600 s). To change km/h to m/s, divide by 3.6.",
    "For a journey in parts, divide the total distance by the total time, including time spent stopped. Don't just take the mean of the speeds."

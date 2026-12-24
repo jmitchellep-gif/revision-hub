@@ -226,8 +226,9 @@ window.Run = (function () {
   function lesson(s) {
     var L = Stu.LEARN[s.pt];
     if (s.k === 'idea') {
-      var fig = Art.figure(s.pt) || '<div class="pair"><div class="bad">' + Art.icon('cross') + '<div><h3>Common mistake</h3><p>' + eq(L.wrong) + '</p></div></div><div class="ok">' + Art.icon('tick') + '<div><h3>Do this instead</h3><p>' + eq(L.right) + '</p></div></div></div>';
-      return '<div class="cols idea"><div>' + fig + '</div><div><h2 class="kick">Key idea</h2><p class="lead">' + eq(L.key[0]) + '</p>' + (L.key.length > 1 ? '<ul class="keys">' + L.key.slice(1).map(function (k) { return '<li>' + eq(k) + '</li>'; }).join('') + '</ul>' : '') + '</div></div>';
+      // the idea first, then the mistake people make with it; a picture of the idea stays beside it, on the left
+      var fig = Art.figure(s.pt), pair = fig ? '' : '<div class="pair"><div class="bad">' + Art.icon('cross') + '<div><h3>Common mistake</h3><p>' + eq(L.wrong) + '</p></div></div><div class="ok">' + Art.icon('tick') + '<div><h3>Do this instead</h3><p>' + eq(L.right) + '</p></div></div></div>';
+      return '<div class="cols idea">' + (fig ? '<div>' + fig + '</div>' : '') + '<div><h2 class="kick">Key idea</h2><p class="lead">' + eq(L.key[0]) + '</p>' + (L.key.length > 1 ? '<ul class="keys">' + L.key.slice(1).map(function (k) { return '<li>' + eq(k) + '</li>'; }).join('') + '</ul>' : '') + '</div>' + (fig ? '' : '<div>' + pair + '</div>') + '</div>';
     }
     return '<div class="cols idea ex"><div><h2 class="kick">Worked example</h2><p class="lead">' + eq(L.ex.q) + '</p></div><div class="sheet">' + working(L.ex.steps) + '</div></div>';
   }

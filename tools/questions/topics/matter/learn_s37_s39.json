@@ -1,7 +1,7 @@
 {
  "P5.3": {
   "key": [
-   "Density is the mass per unit volume. Use ρ = m ÷ V. ρ is density, m is mass and V is volume. Know when to use it, how to rearrange it and which units go in.",
+   "Density is the mass per unit volume. Use ρ = m ÷ V. ρ is density, m is mass and V is volume.",
    "Units: kg/m³ (mass in kg, volume in m³) or g/cm³ (mass in g, volume in cm³). 1 g/cm³ = 1000 kg/m³.",
    "To find m or V, substitute the numbers into ρ = m ÷ V first, then rearrange. 1 m³ = 1 000 000 cm³.",
    "Density belongs to the material: cutting a block in half halves its mass and its volume, so the density stays the same."
@@ -39,7 +39,7 @@
  },
  "P5.5": {
   "key": [
-   "Pressure is the force per unit area. Use p = F ÷ A. p is pressure, F is force and A is area. Know when to use it, how to rearrange it and which units go in.",
+   "Pressure is the force per unit area. Use p = F ÷ A. p is pressure, F is force and A is area.",
    "Units: p in pascals (Pa), F in N, A in m². 1 Pa = 1 N/m².",
    "1 cm² = 0.0001 m²: divide cm² by 10 000, not by 100.",
    "The same force on a smaller area gives a greater pressure. For an object resting on a surface, the force is its weight (m × g), not its mass."

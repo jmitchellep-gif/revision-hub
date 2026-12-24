@@ -22,8 +22,7 @@
   "key": [
    "Use P = W ÷ t. P is power in W, W is work done in J and t is time taken in s.",
    "To find W or t, put the numbers into P = W ÷ t first, then rearrange.",
-   "Convert first: kW and kJ × 1000; MJ × 1 000 000. For seconds: minutes × 60; hours × 3600; one day = 86 400 s.",
-   "Know when to use it, how to rearrange it and which units go in."
+   "Convert first: kW and kJ × 1000; MJ × 1 000 000. For seconds: minutes × 60; hours × 3600; one day = 86 400 s."
   ],
   "ex": {
    "q": "A 2.0 kW heater is switched on for 4.0 minutes. How much energy does it transfer?",

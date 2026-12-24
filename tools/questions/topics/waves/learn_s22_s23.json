@@ -57,7 +57,7 @@
  },
  "P3.5": {
   "key": [
-   "Use v = f × λ. v is wave speed in m/s, f is frequency in Hz and λ is wavelength in m. Know when to use it, how to rearrange it and which units go in.",
+   "Use v = f × λ. v is wave speed in m/s, f is frequency in Hz and λ is wavelength in m.",
    "To find λ or f, substitute the numbers into v = f × λ first, then rearrange.",
    "Change units before you substitute. For Hz: kHz × 1000; MHz × 10⁶; GHz × 10⁹. For m: cm ÷ 100; mm ÷ 1000.",
    "At a fixed speed, a higher frequency means a shorter wavelength. When a wave enters a new material its frequency stays the same, so if it slows down its wavelength gets shorter."

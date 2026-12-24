@@ -19,7 +19,7 @@
  },
  "P1.30": {
   "key": [
-   "Moment = force × distance. The distance is the perpendicular distance from the pivot. Know when to use it, how to rearrange it and which units go in. Force in N, distance in m, moment in N m (or N cm if the distance is in cm).",
+   "Moment = force × distance. The distance is the perpendicular distance from the pivot. Force in N, distance in m, moment in N m (or N cm if the distance is in cm).",
    "Use the perpendicular distance: from the pivot to the line of the force, at right angles. A force pointing straight at the pivot has no moment.",
    "A bigger moment comes from a bigger force, a longer distance from the pivot, or pushing at right angles."
   ],

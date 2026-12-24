@@ -1,7 +1,7 @@
 {
  "P1.6": {
   "key": [
-   "Use a = (v − u) ÷ t. a is acceleration in m/s², v is the final velocity, u is the starting velocity and t is the time taken. Know when to use it, how to rearrange it and which units go in.",
+   "Use a = (v − u) ÷ t. a is acceleration in m/s², v is the final velocity, u is the starting velocity and t is the time taken.",
    "Write 'change in velocity', not just 'velocity'. Slowing down gives a negative acceleration (a deceleration).",
    "To find v, u or t, put the numbers into a = (v − u) ÷ t first, then rearrange. Velocities in m/s and time in s (minutes × 60; km/h ÷ 3.6)."
   ],
