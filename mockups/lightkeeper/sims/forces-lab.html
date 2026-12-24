@@ -789,6 +789,7 @@ select.sel::-ms-expand{display:none}
 .cc .ework.long{line-height:1.32;margin:2px 0}
 .cc:has(.ework.long){flex-flow:row wrap;justify-content:center;gap:6px 10px;padding:12px 22px}.cc:has(.ework.long)>*{width:100%}.cc:has(.ework.long)>.ci{width:34px;height:34px}.cc:has(.ework.long)>.ci svg{width:20px;height:20px}.cc:has(.ework.long)>.ct{width:auto;font-size:1.6rem}
 /* on a phone the question fills the screen, so it carries its own way past */
+@media (max-width:760px){#pop.note{z-index:70}} /* what it says about an answer goes over the question card */
 #lqpop .qskip{display:none}
 @media (max-width:760px){#lqpop .qskip{display:block;margin:14px 0 0 auto;min-height:44px}}
 #lqpop.low{align-items:end}
@@ -2321,7 +2322,7 @@ function lbClick(e){ const b = e.target.closest('[data-lact]'); if(!b || b.disab
     if(!ddReady(st.dd, s)){ L.msg = st.dd.mode === 'tick' ? 'Tick at least one box.' : st.dd.mode === 'word' && st.dd.typed ? 'Type a word in every gap.' : 'Place every card.'; renderLearn(); return; }
     const g = ddGrade(st.dd, s); s.marks = g.marks; s.spell = g.spell || null; L.msg = null;
     if(g.ok){ s.done = true; finishStep(); }
-    else { L.tries++; if(L.tries >= 2){ L.numWrong = true; s.done = true; finishStep(); } else { const msg = ddCount(st.dd, s, g); ddClear(st.dd, s); popWasPlaying = false; showNote('', 'Not quite', `${msg}<br><b>Have another go.</b>`, 'no'); popAfter = () => renderLearn(); } }
+    else { L.tries++; if(L.tries >= 2){ L.numWrong = true; s.done = true; finishStep(); } else { const msg = ddCount(st.dd, s, g); ddKeep(st.dd, s); popWasPlaying = false; showNote('', 'Not quite', `${msg}<br><b>Have another go.</b>`, 'no'); popAfter = () => renderLearn(); } }
     renderLearn(); return; }
   if(a === 'nm' && st && L.ph === 'name'){ L.pick = +b.dataset.i; finishStep(); }
   if(a === 'skiplab' && st && L.ph === 'do' && !L.lab && L.pick != null){ L.skipLab = true; app.playing = false; finishStep(); renderLearn(); renderControls(); renderPlay(); return; }
@@ -2403,6 +2404,8 @@ function ddGrade(a, s){ const marks = {}; let ok = true;
 function ddCount(a, s, g){ if(a.mode === 'tick'){ const n = a.cards.filter(c => !!s.tk[c.id] === c.ok).length; return `${n} of ${a.cards.length} boxes are right.`; }
   if(a.mode === 'word'){ const t = a.zones.length, n = a.typed ? a.zones.filter((z, i) => g.marks['w' + i]).length : a.cards.filter(c => c.z && g.marks[c.id]).length; return `${n} of ${t} gaps ${n === 1 ? 'is' : 'are'} right.`; }
   const real = a.cards.filter(c => c.z), n = real.filter(c => g.marks[c.id]).length; return `${n} of ${real.length} ${a.mode === 'order' ? 'are in the right place' : 'are right'}.`; }
+/* after a first miss the cards stay where they were put, so the count means something. Missing words are typed again */
+function ddKeep(a, s){ if(a.mode === 'word') return ddClear(a, s); s.marks = null; s.sel = null; }
 function ddClear(a, s){ s.marks = null; s.spell = null; s.sel = null; if(a.mode === 'word' && a.typed) return; s.pl = {}; s.tk = {}; if(a.mode === 'word') s.ty = {}; }
 function ddReveal(a, s){ s.pl = {}; s.tk = {}; a.cards.forEach(c => { if(c.z) s.pl[c.id] = c.z; if(a.mode === 'tick') s.tk[c.id] = !!c.ok; }); if(a.mode === 'word' && a.typed) a.zones.forEach((z, i) => s.ty[i] = z.gap.show || z.gap.ans[0]); s.marks = null; s.done = true; }
 /* the right answer, as a short list, for a Learn explanation or after a Check question */
@@ -2489,7 +2492,7 @@ function checkDD(c, q){ const s = ddState('chk', q.a);
   if(g.ok){ s.done = true; solveQ(); }
   else { c.first = false; c.ddTries = (c.ddTries || 0) + 1; blip(260,.15,.05,'triangle');
     if(c.ddTries >= 2){ ddReveal(q.a, s); c.solved = true; c.revealed = true; c.fb = null; c.card = 'shown'; app.playing = false; }
-    else { c.fb = ddCount(q.a, s, g) + ' Have another go.'; ddClear(q.a, s); c.card = 'no'; }
+    else { c.fb = ddCount(q.a, s, g) + ' Have another go.'; ddKeep(q.a, s); c.card = 'no'; }
     renderCheck(); renderPlay(); }
   renderDDov(); }
 /* ===================== v24 (items 337, 338, 346, 347): Standard or Easier ===================== */
@@ -2765,7 +2768,7 @@ const tPred = st => tStep(st) && !!st.pred;
     lt0(dt); }; }
 /* the right answer first time gets a short "Correct!"; the full explanation only after a miss */
 { const fin0 = finishStep; finishStep = function(){ const L = lrn(), st = curStep(); if(!L || !st || !tPred(st)) return fin0();
-    const ok0 = st.ok, t0 = st.title, first = L.pick === st.pred.c && L.miss == null; if(first){ st.ok = ''; st.title = null; } try{ fin0(); } finally { st.ok = ok0; st.title = t0; } }; }
+    const ok0 = st.ok, t0 = st.title, first = L.pick === st.pred.c && L.miss == null && !st.tell; /* tell: the explanation has an exam point that everyone should see */ if(first){ st.ok = ''; st.title = null; } try{ fin0(); } finally { st.ok = ok0; st.title = t0; } }; }
 const tLook = st => `<b>Now see it:</b> ${String(lstr(st.do, app.sim, lrn()) || 'Watch the lab.')}`;
 { const rl0 = renderLearn; renderLearn = function(){ const L = lrn(), st = curStep(); let bar = $('#learnbar'), rd = $('#lbReady');
     if(!L || L.view != null || !tStep(st) || !['teach', 'ready', 'check'].includes(L.ph)){ if(rd) rd.remove(); return rl0(); }
@@ -2778,7 +2781,7 @@ const tLook = st => `<b>Now see it:</b> ${String(lstr(st.do, app.sim, lrn()) || 
       rd.innerHTML = `<span>Seen it? The quick check comes in ${left} s. <i style="width:${Math.round(left*6)}px"></i></span><button class="btn" data-lact="tlook">${ic('reset')}Look again</button><button class="btn primary" data-lact="tready">I’m ready</button>`;
       const foot = bar.querySelector('.lb-foot'); if(rd.parentNode !== bar) bar.insertBefore(rd, foot || null); return; }
     if(ph === 'check'){ if(rd) rd.remove(); L.ph = 'pred'; rl0(); L.ph = ph;
-      const q = $('#lqpop .qbox'); if(q && !q.querySelector('.tlook')){ q.insertAdjacentHTML('beforeend', `<div class="tlook">${st.test ? `<button class="btn" data-lact="tlook">${ic('reset')}Look again</button>` : ''}<button class="btn" data-lact="tread">Read it again</button></div>`); }
+      const q = $('#lqpop .qbox'); if(q && !q.querySelector('.tlook')){ q.insertAdjacentHTML('beforeend', `<div class="tlook"><button class="btn" data-lact="tread">Read it again</button></div>`); }
       document.body.classList.add('lb-wait'); } }; }
 { const rp0 = renderPlay; renderPlay = function(){ rp0(); const L = lrn(); if(L && L.view == null && (L.ph === 'teach' || L.ph === 'check') && tStep(curStep())) document.body.classList.add('lb-wait'); }; }
 { const lc0 = lbClick; lbClick = function(e){ const b = e.target.closest('[data-lact]'); const L = lrn(), st = curStep(); if(!b || b.disabled || !L || !tStep(st)) return lc0(e); const a = b.dataset.lact;

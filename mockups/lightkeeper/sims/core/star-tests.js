@@ -19,7 +19,7 @@ const fillIn = (t, v) => String(t).replace(/\{(\w+)\}/g, (m, k) => v[k] == null 
 const steps = t => t.split('\n').flatMap(l => { const m = /^([^=]*[:.]) ([^=:]+ = [^=:]+)$/.exec(l); return m && !/, /.test(m[2]) ? [m[1], m[2]] : [l]; });
 const isEq = l => /^[^,:;]{1,40}? = /.test(l) && !/[.:;,] ?[A-Za-z]/.test(l), axis = t => t.replace(/^(.)(.*) in (.+)$/, (_, a, b, u) => `${a.toUpperCase()}${b} (${u})`);
 const working = (text) => { const out = []; let eq = []; const end = () => { if(eq.length) out.push(workHTML(eq.join('|'))); eq = []; };
-  for(const l of steps(text)){ if(isEq(l) && text.includes('\n')) eq.push(l.replace(/\.$/, '')); else { end(); out.push(l); } } end(); return out.join(' '); };
+  for(const l of steps(text)){ if(eq.length && /^= /.test(l)) eq[eq.length - 1] += ' ' + l; else if(isEq(l) && text.includes('\n')) eq.push(l.replace(/\.$/, '')); else { end(); out.push(l); } } end(); return out.join(' '); };
 const quizGraph = (g, title) => () => { const r = boardBg(title), n = x => +x;
   const G = figGraph(r, {xmax:n(g.xmax), xstep:n(g.xstep), ymax:n(g.ymax), ystep:n(g.ystep), xdp:n(g.xstep) % 1 ? 1 : 0, ydp:n(g.ystep) % 1 ? 1 : 0, xlabel:axis(g.xlabel), ylabel:axis(g.ylabel),
     curves:g.lines.map((l, i) => ({pts:l.pts.map(p => p.map(n)), c:i ? C.sky : C.orange}))});
@@ -46,7 +46,8 @@ const EMPTY = /^\(\)\s*=>\s*boardB0\([^;&]*\)$/; /* a lab question with only a t
 const family = id => id.replace(/[a-z]$/, '');
 
 /* questions that ask nearly the same thing, or give each other's answer away: never two from one group in a test */
-const APART = ['MS33 MS34', 'RS10 RS28', 'RS10 S1-14', 'RS10 S1-17', 'CS12 CS19 S14-01 S14-04 S14-05', 'MS15 S5-14', 'PS9 PS28 PS34 PS35', 'IS13 IS14', 'LS15 LS21', 'PS13 S19-09', 'PS12 PS29'].map(g => g.split(' '));
+const APART = ['MS33 MS34', 'RS10 RS28', 'RS10 S1-14', 'RS10 S1-17', 'CS12 CS19 S14-01 S14-04 S14-05', 'MS15 S5-14', 'PS9 PS28 PS34 PS35', 'IS13 IS14', 'LS15 LS21', 'PS13 S19-09', 'PS12 PS29', 'TS1 TS2', 'TS3 TS5 S17-19', 'TS3 TS14', 'TS4 TS5', 'TS9 TS10', 'TS20 TS23', 'TS23 TS25', 'TS12 S17-30a', 'TS19 S17-30a',
+  'CS5 CS6', 'CS7 CS8 CS9', 'CS18 CS19', 'CS12 CS18', 'CS22 CS23', 'IS6 IS7 IS19 IS20 IS21 IS22'].map(g => g.split(' '));
 
 /* every question on one star that this simulation can ask. A place in the list always means the same question, so a saved round can be made again */
 function poolFor(sim, star){ const P = [], lv = [], codes = [];

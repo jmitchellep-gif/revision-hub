@@ -74,7 +74,7 @@ First section built to it: Motion graphs, on its own page for now (`sims/motion-
 
 ## Proposed sections
 
-- **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19, built); Charge and energy (S13, S14, S20, built); LDRs and thermistors (S17); Static electricity (S70 to S72, Physics only); Mains safety (S21).
+- **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19, built); Charge and energy (S13, S14, S20, built); LDRs and thermistors (S17, built); Static electricity (S70 to S72, Physics only); Mains safety (S21).
 - **Waves:** Waves on a string and in a ripple tank (S22 to S24); Refraction and total internal reflection (S28, S29); Reflection and ray diagrams (S27); The electromagnetic spectrum (S25, S26); Sound and the oscilloscope (S73, S74).
 - **Energy:** Energy stores and efficiency (S30, S31); Conduction, convection and radiation (S32, S33); Work, GPE, KE and power (S34 to S36); Power stations (S75).
 - **Solids, liquids and gases:** Density (S37, S38); Pressure (S39, S40); Heating and changes of state (S76, S77); Gas laws (S41 to S44).
@@ -143,3 +143,13 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - The website's Learn questions are in the lab's Learn, on the preview only (24 Dec): `v41/learn-data.js` (48 of the 54; the six graph ones, S55-L4, are left out) and `v41/learn-questions.js`. Decay: the typing step takes one alpha, beta, gamma and neutron decay, and the two chain steps take new numbers each time through. Half-life: two steps take new numbers, and there is one new step, how long it takes. The lab's own numbers always come first. A set counts as used only when its step is finished.
 - Number boxes on the picture keep the cursor while a student types (`renderOv` in the preview). The live lab still has the fault: it goes with the rest.
 - The questions can go live without the new pictures. On the live page: add `learn-change.js`, `learn-data.js` and `learn-questions.js` (in that order) before the script that starts the page, as on the preview, and copy the two number-box lines in `renderOv`. Nothing else. Tried on a copy of the live page, 24 Dec: works, and no other simulation's Learn changes. The background radiation step and its three quiz questions stay on the preview with the pictures.
+
+## LDRs and thermistors (S17, 24 Dec 2026)
+
+`sims/electricity/ldr-thermistor.js`, section `ts` of the Electricity Lab. Built and through a fresh review.
+
+- Models (ours, typical of the parts schools buy): LDR 9.0 kΩ at 10 lux, falling as light level to the power 0.68; thermistor 4.0 kΩ at 25 °C, B = 3500 K. 6.00 V battery, with a 1.0 kΩ fixed resistor if wanted. The specification asks only for the direction of each change; "not linear" and sharing a voltage come from past papers.
+- Students record and plot their own readings. The readings of the LDR and the thermistor are kept apart.
+- The lamp, LDR, water bath and meters are stand-ins for ChatGPT to replace (`IMAGES-TO-REPLACE.md`).
+- Shared changes that came out of the review, in the Forces and Electricity labs only: on a phone, what the lab says about a wrong answer now opens over the question; one Look again button, which keeps the graph; cards stay in place after a first miss; `tell:true` on a step shows its explanation even after a right first answer. A test never asks two questions from one `APART` group (`core/star-tests.js`); `QSET` has no effect in a one-star test.
+- Known: on a phone, the first question of a test that uses a graph needs a short scroll, because the lab's heading is above it.

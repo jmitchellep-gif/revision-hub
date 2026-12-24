@@ -259,7 +259,15 @@ One comic style for the whole set (the pages already use comic lettering). 124 p
 
 ## Electricity Lab (`mockups/lightkeeper/sims/electricity-lab.html`)
 
-Current and voltage: no images planned. Circuits use the standard exam symbols and graphs are drawn by the page.
+Circuits use the standard exam symbols and graphs are drawn by the page, so these need no pictures. LDRs and thermistors needs five, in the labs' picture style (cream bodies, plum outlines, amber details, grey metal), side on, with a clear background. The page adds every number, label, ray and bubble.
+
+| Picture | Where | Now | Must stay right | Status |
+| --- | --- | --- | --- | --- |
+| Bench lamp | LDRs and thermistors, left | Stand-in drawn in code (`ltLamp`) | Shines down onto the LDR. Send it unlit: the page draws the beam, which gets brighter | For ChatGPT, after 29 Dec |
+| LDR on a small block | Under the lamp | Stand-in (`ltLamp`) | A pale disc with a zigzag track, facing up into the light, with two leads | For ChatGPT, after 29 Dec |
+| Beaker of water on a hot plate | LDRs and thermistors, left | Stand-in (`ltBath`) | Glass must be see-through. The page adds the water, ice, bubbles and steam | For ChatGPT, after 29 Dec |
+| Thermistor bead and thermometer | In the beaker | Stand-in (`ltBath`) | The bead and its two leads are one file, the empty thermometer another. The bulb and the bead are under the water. The page draws the liquid | For ChatGPT, after 29 Dec |
+| Meter with a blank screen | Light meter, thermometer, ohmmeter | Stand-in (`ltMeter`) | No numbers or words on it | For ChatGPT, after 29 Dec |
 
 ## Reward paths: rocketry and space images (strand 5, 22 Dec 2026)
 

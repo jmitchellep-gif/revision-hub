@@ -784,6 +784,7 @@ select.sel::-ms-expand{display:none}
 .cc .ework.long{line-height:1.32;margin:2px 0}
 .cc:has(.ework.long){flex-flow:row wrap;justify-content:center;gap:6px 10px;padding:12px 22px}.cc:has(.ework.long)>*{width:100%}.cc:has(.ework.long)>.ci{width:34px;height:34px}.cc:has(.ework.long)>.ci svg{width:20px;height:20px}.cc:has(.ework.long)>.ct{width:auto;font-size:1.6rem}
 /* on a phone the question fills the screen, so it carries its own way past */
+@media (max-width:760px){#pop.note{z-index:70}} /* what it says about an answer goes over the question card */
 #lqpop .qskip{display:none}
 @media (max-width:760px){#lqpop .qskip{display:block;margin:14px 0 0 auto;min-height:44px}}
 #lqpop.low{align-items:end}

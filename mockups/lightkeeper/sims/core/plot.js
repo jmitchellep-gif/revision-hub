@@ -82,8 +82,8 @@ function labPlot(o){
   return P; }
 
 /* the table on its own: also used while readings are being recorded */
-function labTable(b, o){ const n = Math.max(o.rows.length, o.min || 0), num = Math.min(34, b.w*.16), cw = (b.w - num)/2, head = 40, rh = Math.min(28, Math.floor((b.h - head)/Math.max(n, 1))), y0 = b.y + head, dp = a => a.dp == null ? 2 : a.dp;
-  [[o.x, o.colX], [o.y, o.colY]].forEach(([a, c], k) => { const x = b.x + num + cw*(k + .5); txt(a.name, x, b.y + 10, {size:15, w:750, align:'center', color:c}); txt(`(${a.unit})`, x, b.y + 27, {size:15, w:650, align:'center', color:c}); });
+function labTable(b, o){ const n = Math.max(o.rows.length, o.min || 0), num = Math.min(34, b.w*.16), cw = (b.w - num)/2, zh = Math.min(15, 15*(cw - 8)/Math.max(...[o.x, o.y].map(a => tw(a.name, 15, 750)))), head = 40, rh = Math.min(28, Math.floor((b.h - head)/Math.max(n, 1))), y0 = b.y + head, dp = a => a.dp == null ? 2 : a.dp;
+  [[o.x, o.colX], [o.y, o.colY]].forEach(([a, c], k) => { const x = b.x + num + cw*(k + .5); txt(a.name, x, b.y + 10, {size:zh, w:750, align:'center', color:c}); txt(`(${a.unit})`, x, b.y + 27, {size:15, w:650, align:'center', color:c}); });
   for(let i = 0; i < n; i++){ const y = y0 + i*rh, r = o.rows[i], st = o.state && r ? o.state(i) : ''; if(i === o.cur){ rr(b.x, y + 1, b.w, rh - 2, 5); ctx.fillStyle = 'rgba(86,180,233,.24)'; ctx.fill(); ctx.strokeStyle = C.sky; ctx.lineWidth = 1.6; ctx.stroke(); }
     ctx.strokeStyle = 'rgba(159,195,208,.25)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(b.x, y + .5); ctx.lineTo(b.x + b.w, y + .5); if(i === n - 1){ ctx.moveTo(b.x, y + rh + .5); ctx.lineTo(b.x + b.w, y + rh + .5); } ctx.stroke();
     if(!r) continue; const m = y + rh/2 + 1;
