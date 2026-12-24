@@ -25,7 +25,7 @@ window.HowItWorks = (function () {
         '<p class="h-no">The ' + LK_SKILL_STARS.length + ' core skills follow the same rules. Confidence ratings, topic notes and flashcards don’t change a key idea.</p></section>' +
       '<section class="h-card" id="how-grades"><h2 tabindex="-1">Grades</h2>' +
         '<h3>Estimated grade</h3><p class="h-big"><b>' + g + '</b><span>marks or more in one exam, paper or test. It uses the average of Pearson’s past grade boundaries.</span></p>' +
-        '<h3>Average exam grade</h3><div class="h-cts">' + list('Counts', ['School exams of ' + g + '+\u00a0marks', 'Timed papers and tests of ' + g + '+\u00a0marks'], 'tick') + list('Doesn’t count', ['Single exam questions', 'Untimed or paused papers', 'Quizzes and topic reviews'], 'cross') + '</div>' +
+        '<h3>Average exam grade</h3><div class="h-cts">' + list('Counts', ['School exams of ' + g + '+\u00a0marks', 'Timed papers and tests of ' + g + '+\u00a0marks'], 'tick') + list('Doesn’t count', ['Single exam questions', 'Untimed or paused papers', 'Papers with under half the marks answered', 'Quizzes and topic reviews'], 'cross') + '</div>' +
         '<h3>Target grade</h3><p>It sets how hard your questions start. It never changes your marks.</p>' +
         '<h3>Exam time</h3><p>' + R.paper.mins + ' minutes for ' + R.paper.marks + ' marks, plus ' + (S.extra() ? 'your ' + S.extra() + '%' : 'any') + ' extra time' + '</p>' +
         '<h3>Exam questions on Home</h3><p>A bar appears from ' + Dash.NEED + ' marks.</p></section></div></main>';

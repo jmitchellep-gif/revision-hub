@@ -487,10 +487,13 @@ def main(topics):
                                "opts": [], "key": "", "prev": [], "ms": split_points(p["ms"]), "accepted": [], "rejected": [], "po": False, "kw": None, "ans": None, "sk": SKILLS.get(p["id"], []), "cause": {},
                                "er": {"comment": "", "band": "", "errors": []}}
                     why = why_not(p, blocks, parts) or "figure"
-                    # held back by hand for its set-up or scheme layout, a written part is still written in a box here:
+                    # a written part held back is still written in a box here:
                     # on the whole paper the set-up is above it, and it is self-marked anyway (the check, 24 Dec: the
                     # Antares part said "Answer on paper")
-                    typed = why == "held back by hand" and built and not built.get("onpaper") and not WRITE_AND_DRAW.search(HELD.get(p["id"], ""))
+                    # (review, 24 Dec: the same for every written part the website can't mark itself, such as a
+                    # scheme that can't be ticked or a missing picture: it is self-marked on the whole paper either way)
+                    typed = not on_paper(p, p["text"] or "") and not p["mcq_key"] and not (built and built.get("onpaper")) \
+                        and not WRITE_AND_DRAW.search(HELD.get(p["id"], ""))
                     rec["onpaper"] = not typed; rec["opts"] = rec["opts"] if typed and rec.get("key") else []; rec["key"] = rec["key"] if typed else ""; rec["ans"] = None
                     rec["why"] = why
                 rec["prev"] = []   # earlier parts are above it on the paper; their answers are never given

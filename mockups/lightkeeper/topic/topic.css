@@ -640,9 +640,10 @@ body.rv-paused .toolrail .pcase,body.rv-paused .toolrail .pc-open,body.rv-paused
 /* the exam equation list needs more width so each equation keeps to one line (the exam paper check, 24 Dec; topic-page.js
    sets the size); the page list at the side steps aside while it is open, so the question keeps its width */
 @media (min-width:1000px){
-  html body.has-toolrail #ltDrawer.drawer.lt:has(.pbk){width:min(640px,50vw)}
-  html body.lt-open.has-toolrail:has(#ltDrawer .pbk){padding-right:min(640px,50vw)}
-  html body.lt-open.has-toolrail:has(#ltDrawer .pbk) .top{margin-right:calc(-1 * min(640px,50vw));padding-right:calc(28px + min(640px,50vw))}
-  body.lt-open:has(#ltDrawer .pbk) .wrap{grid-template-columns:minmax(0,1fr)}
-  body.lt-open:has(#ltDrawer .pbk) .wrap > #nav{display:none}
+  html body.has-toolrail #ltDrawer.drawer.lt:has(.pbk){width:min(640px,54vw)}
+  html body.lt-open.has-toolrail:has(#ltDrawer .pbk){padding-right:min(640px,54vw)}
+  html body.lt-open.has-toolrail:has(#ltDrawer .pbk) .top{margin-right:calc(-1 * min(640px,54vw));padding-right:calc(28px + min(640px,54vw))}
+  body.lt-open .wrap{grid-template-columns:minmax(0,1fr)}
+  body.lt-open .wrap > #nav{display:none}
 }
+@media (max-width:600px){.timer .clock.up .ph{display:inline}}   /* phones: "+0:02 over" once time is up (the review, 24 Dec) */

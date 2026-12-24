@@ -197,7 +197,7 @@ window.Stu = (function () {
   function sittings() {
     var by = {}, own = (window.COSMOS_PAPERS || []).map(function (p) { return p.id; });
     sat().forEach(function (r) { if (r.who === id && r.of && own.indexOf(r.id) < 0 && !(by[r.id] && by[r.id].t > r.t)) by[r.id] = r; });
-    return Object.keys(by).map(function (k) { var r = by[k], m = /^TEST-([1-8])-/.exec(k); return { name: r.name, topic: m ? +m[1] : 0, got: r.got, of: r.of, t: r.t, part: r.part || '' }; });
+    return Object.keys(by).map(function (k) { var r = by[k], m = /^TEST-([1-8])-/.exec(k); return { name: r.name, topic: m ? +m[1] : 0, got: r.got, of: r.of, t: r.t, part: r.part || '', counts: r.counts }; });
   }
   /** The papers on a topic, each with this student's own time for it (the real exam's rate, plus any extra time) and latest result. */
   function papers(t) {

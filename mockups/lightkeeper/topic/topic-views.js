@@ -603,7 +603,8 @@ function slotAll(){
 function deadLines(el){ if (el.querySelector("input.slot") || el.querySelector(".drawbox") || !el.querySelector("[data-bans]")) return;   // beside a drawing the answer lines say what to type
   el.querySelectorAll(".qtext p").forEach(function(p){ if (p.querySelector("input")) return;
     // line by line (John's check, 24 Dec: a question and its answer line in one paragraph lost the question): only the answer line goes
-    var L = p.innerHTML.split(/<br\s*\/?>/i), keep = L.filter(function(l){ return !/^[^=]{0,80}=\s*_{2,}[^<]*$/.test(l.replace(/<[^>]+>/g, "").trim()); });
+    var L = p.innerHTML.split(/<br\s*\/?>/i), keep = L.map(function(l){ var t = l.replace(/<[^>]+>/g, "").trim(), n = /^(\[[^\]]*\])\s*[^=\[]{0,80}=\s*_{2,}[^<]*$/.exec(t);
+      return n ? n[1] : /^[^=]{0,80}=\s*_{2,}[^<]*$/.test(t) ? null : l; }).filter(function(l){ return l != null; });   // "[a given value] speed = ____ m/s" keeps the value
     if (!keep.length) p.remove(); else if (keep.length < L.length) p.innerHTML = keep.join("<br>"); }); }
 function fitEqs(){
   // an equation in a scheme line wider than its box (on a phone) is set smaller, to 14 px; past that it scrolls sideways
@@ -1093,13 +1094,13 @@ function renderPaperResults(got, of, open){
   var gbox = nog ? '' : open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
     : '<div class="stat grade"><b>' + esc(gr) + '</b><span>estimated grade</span>' + (flags.length || sm ? '<span class="gflags">' + flags.concat(sm ? ['you marked ' + sm + ' of ' + RV.B.length + ' parts yourself'] : []).map(function(f){ return '<span>' + esc(f) + '</span>'; }).join("") + '</span>' : '') + '</div>';
   var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + ': your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
-    '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div><div class="stat"><b>' + pc + '%</b><span>' + (open ? 'so far' : 'of the marks') + '</span></div>' + gbox + '</div>' +
+    '<section class="box">' + (none && !open ? '' : '<div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div><div class="stat"><b>' + pc + '%</b><span>' + (open ? 'so far' : 'of the marks') + '</span></div>' + gbox + '</div>') +
     (open ? '<p>' + open + (open === 1 ? ' answer' : ' answers') + ' to mark. The clock has stopped.</p><div class="acts"><button class="btn main" data-firstmark>Start marking</button></div>'
           : none ? '<p>Nothing was answered, so this paper has no marks or grade and was not saved.</p>'
           : few ? '<p>Fewer than half the marks were answered, so this paper has no grade and doesn\u2019t count in your average exam grade.</p><p class="saved">' + ic("tick") + 'Saved</p>'
           : nog ? '<p class="saved">' + ic("tick") + 'Saved</p>' : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
             '<p class="saved">' + ic("tick") + 'Saved</p>') +
-    '</section>' + paperBody(true) + endBox(open, '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
+    '</section>' + paperBody(true) + endBox(open, none ? 'Nothing answered' : '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
   if (!open && !RV.saved){ if (!none) savePaper(); RV.saved = true; keepPaper(); }
   $("#main").innerHTML = h;
 }
@@ -1150,10 +1151,10 @@ function resumeReview(){ try { var k = JSON.parse(sessionStorage.getItem(VKEY));
 function keepPaper(){ if (!RV) return; if (RV.kind !== "paper"){ keepReview(); return; } try {
   if (!RV.started || RV.saved){ localStorage.removeItem(PKEY); sessionStorage.removeItem(PKEY); openList(function(l){ return l; }); return; }
   openList(function(l){ return [{key: PKEY, id: RV.id, name: RV.title, href: location.pathname + location.search + (location.hash || "#paper"), who: whoNow(), started: RV.started, paused: !!RV.paused, marking: !!RV.submitted}].concat(l); });
-  localStorage.setItem(PKEY, JSON.stringify({id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took,
+  localStorage.setItem(PKEY, JSON.stringify({id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took, y: RV.y,
     b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick, b.ticks, b.done, b.auto]; })})); } catch (e) {} }
 function resumePaper(){ try { var k = JSON.parse(localStorage.getItem(PKEY) || sessionStorage.getItem(PKEY)); if (!k || !paperDef() || k.id !== paperDef().id) return null;
-  var r = buildPaper(); ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took"].forEach(function(f){ r[f] = k[f]; });
+  var r = buildPaper(); ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took", "y"].forEach(function(f){ r[f] = k[f]; });
   r.B.forEach(function(b, i){ var v = k.b[i] || []; b.ans = v[0] || ""; b.fin = v[1] || ""; b.pick = v[2] || null; b.ticks = v[3] || {}; b.done = !!v[4]; b.auto = !!v[5]; }); return r; } catch (e) { return null; } }
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); keepPaper(); }
@@ -1445,7 +1446,7 @@ window.COSMOS_VIEWS = {
     if (h === "print" || h === "scheme" || h === "sheet"){ if (!printable() || h === "sheet" && !sheetParts().length){ location.replace("#paper"); return true; }
       renderNav(h); if (h === "sheet") renderSheet(); else renderPrint(h === "scheme"); return true; }
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
-    if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
+    if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted){ renderReviewTest(); if (RV.y) setTimeout(function(){ window.scrollTo(0, RV.y); }, 60); } else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
     if (h === "review"){ RV = RVS.review || (RVS.review = resumeReview()) || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted && !RV.saved) renderReviewResults(); else renderReviewIntro(); return true; }
     if (!/^S\d+\/exam\/./.test(h)) try { sessionStorage.removeItem(RUNKEY); } catch (e) {}   // a run ends when the student leaves its questions
     var g = h.match(/^go\/(all|S\d+(?:\.\d+)?)$/);
@@ -1467,4 +1468,7 @@ window.COSMOS_VIEWS = {
   parts: partsOf, results: results
 };
 document.addEventListener("click", function(e){ window.COSMOS_VIEWS.click(e); });
+// where the student was on a paper they are sitting, so Carry on opens there (the review, 24 Dec)
+(function(){ var t = null; addEventListener("scroll", function(){ if (!RV || RV.kind !== "paper" || !RV.started || RV.submitted || RV.paused) return;
+  clearTimeout(t); t = setTimeout(function(){ RV.y = Math.round(window.scrollY); keepPaper(); }, 400); }, {passive: true}); })();
 })();

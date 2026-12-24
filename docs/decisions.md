@@ -306,6 +306,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | Grade on a test students make themselves (John, 24 Dec) | Yes, an estimated grade from 30 marks, the same rule as every other timed paper, and it counts in the average exam grade. Claude and ChatGPT had suggested marks and percentage only |
 | Answers and reasons for lost marks (John, 24 Dec, replaces "never save answers") | Save the option chosen or number typed, to help review questions later, and why marks were lost, to guide revision. The website works the reason out where it can ("if we're able to do it, we should"); the student can change it. Long written answers are not saved, and none of it goes on the teacher pages |
 | Feedback names (John, 24 Dec: "give them the option to be anonymous") | Sent with the student's name unless they tick "Send without my name". How far that goes: `docs/hub.md`, "Feedback" |
+| Barely started papers (coordinator, 24 Dec, not John; easy to undo) | A paper with nothing answered gets no marks or grade and is not saved (coordinator). Under half its marks answered: marks kept, no grade, and it does not count in the average exam grade (Claude's choice). Shown under Grades in How it works. Code: `tooFew()` in topic-views.js, `counts: false` on the saved row |
 | Arm complete (earns the book) | Every star on the arm lit, so Igniting or better |
 
 ## 7. Dropped or replaced: don't bring these back

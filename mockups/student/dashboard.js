@@ -91,8 +91,8 @@ window.Dash = (function () {
     var l = (S.base.exams || []).slice(), by = {};
     S.base.results.forEach(function (r) { if (r.kind !== 'Teacher exam') return; var t = S.by[r.star].t, k = r.t + '/' + t; (by[k] = by[k] || { name: S.TOPICS[t] + ' test', topic: t, got: 0, of: 0, t: r.t }).got += r.got; by[k].of += r.of; });
     Object.keys(by).forEach(function (k) { l.push(by[k]); });
-    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (t) { S.papers(t).forEach(function (p) { if (p.last) l.push({ name: p.name, topic: t, got: p.last.got, of: p.last.of, t: p.last.t, url: p.url, loose: / (untimed|paused)/.test(p.last.part) }); }); });
-    S.sittings().forEach(function (p) { l.push({ name: p.name, topic: p.topic, got: p.got, of: p.of, t: p.t, made: true, loose: / (untimed|paused)/.test(p.part) }); });
+    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (t) { S.papers(t).forEach(function (p) { if (p.last) l.push({ name: p.name, topic: t, got: p.last.got, of: p.last.of, t: p.last.t, url: p.url, loose: / (untimed|paused)/.test(p.last.part) || p.last.counts === false }); }); });
+    S.sittings().forEach(function (p) { l.push({ name: p.name, topic: p.topic, got: p.got, of: p.of, t: p.t, made: true, loose: / (untimed|paused)/.test(p.part) || p.counts === false }); });   // counts false: under half the marks answered (exam practice thread, 24 Dec)
     return l;
   }
   /** What counts towards the average exam grade: exams, tests and timed papers of 30 marks or more (John, 24 Dec). Question practice doesn't count. */
