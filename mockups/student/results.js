@@ -118,15 +118,15 @@ window.Results = (function () {
     },
     exam: function (m, t) {
       var tried = m.ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); }), rest = m.ideas.filter(function (x) { return !x.exam.of; }), next = tried.filter(function (x) { return share(x.exam) < .9; })[0] || rest[0];
-      var q = tried.reduce(function (o, x) { return { got: o.got + x.exam.got, of: o.of + x.exam.of }; }, { got: 0, of: 0 }), tests = D.tests().filter(function (x) { return x.topic === t && !x.url; }).map(sat);
+      var q = tried.reduce(function (o, x) { return { got: o.got + x.exam.got, of: o.of + x.exam.of }; }, { got: 0, of: 0 }), all = D.tests().filter(function (x) { return x.topic === t && !x.url; }), tests = all.filter(function (x) { return !x.made; }).map(sat), made = all.filter(function (x) { return x.made; }).sort(newest).map(sat);
       return head(S.TOPICS[t], open(t), next ? ask(next.id) : '') +
-        group('School tests', tests) + group('Papers', S.papers(t).map(function (p) { return p.last ? sat({ name: p.name, got: p.last.got, of: p.last.of, t: p.last.t, url: p.url }) : result({ name: p.name, note: p.marks + ' marks · ' + p.mins + ' minutes', href: p.url, away: true }); })) +
+        group('School tests', tests) + group('Papers', S.papers(t).map(function (p) { return p.last ? sat({ name: p.name, got: p.last.got, of: p.last.of, t: p.last.t, url: p.url }) : result({ name: p.name, note: p.marks + ' marks · ' + p.mins + ' minutes', href: p.url, away: true }); }).concat(made)) +
         group('Questions', tried.map(function (x) { return result({ name: S.name(x.id), note: S.date(x.exam.t), x: x.exam, more: x.id }); }).concat(rest.map(function (x) { return result({ name: S.name(x.id), note: 'Not tried', more: x.id }); })), q.of ? '<b>' + out(q) + ' marks</b>' : '');
     }
   };
   function ask(s) { return '<a class="gold" href="' + S.examUrl(s) + '" target="_blank" rel="noopener">Exam questions on ' + esc(S.name(s)) + '</a>'; }
   /** A test, exam or paper that has been sat. */
-  function sat(x) { return result({ name: x.name, note: S.date(x.t), x: x, grade: x.of >= 30 ? 'Grade ' + D.grade(pct(x)) : '', href: x.url, away: true }); }
+  function sat(x) { return result({ name: x.name, note: S.date(x.t), x: x, grade: x.of >= 30 && !x.loose ? 'Grade ' + D.grade(pct(x)) : '', href: x.url, away: true }); }
   function newest(a, b) { return b.t - a.t; }
   function empty(text) { return '<p class="r-no">' + text + '</p>'; }
 
@@ -177,7 +177,7 @@ window.Results = (function () {
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.r-pg a,.r-pg button'); if (!b) return;
     went = b.closest('.r-ms') ? '.r-ms' : b.closest('.r-ts') ? '.r-ts' : '';
-    if (b.dataset.results === 'start') Run.start(S.task(b.dataset.k, b.dataset.s).run);
+    if (b.dataset.results === 'start') S.begin(S.task(b.dataset.k, b.dataset.s));
     if (b.dataset.more) more(b);
     if (b.dataset.rate) setTimeout(function () { var fresh = document.createElement('div'); fresh.innerHTML = page(at.v, at.ses ? 'session' : at.t, at.star); document.querySelector('.r-ms').innerHTML = measures(); document.querySelector('.r-ts').innerHTML = topics(); b.closest('.r-rt').querySelector('.d-conf').outerHTML = D.track('conf', b.dataset.rate * 20); document.querySelector('.r-hd').outerHTML = fresh.querySelector('.r-hd').outerHTML; });
   });

@@ -155,6 +155,8 @@ window.Stu = (function () {
       : c ? said : 'Next in ' + T;
     return { kind: 'check', star: s, title: (L.quick ? 'Quick check: ' : 'Check ') + n, why: y, len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or check ' + n };
   }
+  /** Start a task: its questions, or its page when it is somewhere else, as a check in a simulation is. */
+  function begin(t) { if (t.run) Run.start(t.run); else location.href = t.href; }
   function improve(w) {
     return { kind: 'improve', star: w.star, title: point(w.pt), why: 'You lost ' + (w.of === 1 ? 'the mark' : w.lost + ' of ' + w.of + ' marks') + ' here ' + when(w.t), len: '5 steps · ' + mins(5), btn: 'Improve this now', run: { type: 'improve', star: w.star, pt: w.pt, missed: w.missed }, or: 'Or improve ' + point(w.pt) };
   }
@@ -191,6 +193,12 @@ window.Stu = (function () {
   function sat() { try { return JSON.parse(localStorage.getItem('lk-papers')) || []; } catch (e) { return []; } }
   function putSat(l) { try { localStorage.setItem('lk-papers', JSON.stringify(l)); } catch (e) {} }
   if (sat().some(function (r) { return !r.who; })) putSat(sat().map(function (r) { r.who = r.who || before; return r; }));
+  /** Whole past papers and tests the student made, the latest sitting of each. t = the topic, when a made test is on just one ("TEST-<topics>-<marks>-<seed>"). */
+  function sittings() {
+    var by = {}, own = (window.COSMOS_PAPERS || []).map(function (p) { return p.id; });
+    sat().forEach(function (r) { if (r.who === id && r.of && own.indexOf(r.id) < 0 && !(by[r.id] && by[r.id].t > r.t)) by[r.id] = r; });
+    return Object.keys(by).map(function (k) { var r = by[k], m = /^TEST-([1-8])-/.exec(k); return { name: r.name, topic: m ? +m[1] : 0, got: r.got, of: r.of, t: r.t, part: r.part || '' }; });
+  }
   /** The papers on a topic, each with this student's own time for it (a minute a mark, plus any extra time) and latest result. */
   function papers(t) {
     return (window.COSMOS_PAPERS || []).filter(function (p) { return p.topic === t && (p.route === 'both' || p.route === LK_ROUTE); }).map(function (p) {
@@ -212,7 +220,7 @@ window.Stu = (function () {
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
     save: save, life: life, latest: latest, lastCheck: lastCheck, lastQuiz: lastQuiz, lastTest: lastTest, offer: offer, then: then, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
-    learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, improve: improve, checkLength: checkLength, lab: lab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, minutes: minutes, load: load, LEARN: LEARN,
+    learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, begin: begin, improve: improve, checkLength: checkLength, lab: lab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, sittings: sittings, minutes: minutes, load: load, LEARN: LEARN,
     setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };
 })();

@@ -88,7 +88,7 @@ window.TopicMap = (function () {
   }
   ['mouseover', 'focusin'].forEach(function (n) { document.addEventListener(n, function (e) { if (!document.querySelector('.m-pg')) return; var a = e.target.closest && e.target.closest('.m-pg [data-id]'); mark(a && a.dataset.id, a && a.closest('.m-ls')); }); });
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-map=start]'), arm = !b && e.target.closest('.m-arm'); if (b) return Run.start(S.task(b.dataset.k, b.dataset.s).run);
+    var b = e.target.closest('[data-map=start]'), arm = !b && e.target.closest('.m-arm'); if (b) return S.begin(S.task(b.dataset.k, b.dataset.s));
     if (arm && (PHONE.matches || !e.target.closest('a'))) { e.preventDefault(); location.hash = 'map/' + arm.dataset.t; }     // a branch opens its topic; on a phone its points are too small to press one by one
   });
   var went = false; document.addEventListener('click', function (e) { went = !!e.target.closest('.m-map a.m-nm,.m-core a,.m-tabs a'); }, true);
