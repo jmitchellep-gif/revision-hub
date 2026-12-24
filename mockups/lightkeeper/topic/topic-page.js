@@ -22,7 +22,14 @@ S.forEach(function(s){   // fill in counts the topic's stars file doesn't give
 });
 function hasLearn(s){ return s.pts.some(function(p){ return LEARN0[p.id]; }); }
 function hasLab(s){ return !!(PAGE.lab && s.lab.length); }
-function checkUrl(id, what){ return "../questions/index.html?topic=" + PAGE.slug + "#" + id + "/" + what; }
+/* A star's Star check (10 questions) is in its simulation where a lab section covers it (John, 24 Dec), as on Home.
+   A fading star's quick check (5 questions), and stars with no lab, use the question page. */
+function checkUrl(id, what){
+  var st = S.filter(function(x){ return x.id === id; })[0], L = st && st.lab, d = DEMO[id];
+  if (what === "check" && PAGE.lab && L && L.length && L[0].sim && !(d && d.state === "fading"))
+    return "../sims/" + PAGE.lab.file + "?route=" + (window.LK_ROUTE || "4PH1") + "#sim=" + L[0].sim + "&mode=check&from=" + id;
+  return "../questions/index.html?topic=" + PAGE.slug + "#" + id + "/" + what;
+}
 /* "Under construction": the same centred card as Home's, no × (closes on Done, Esc or a click outside) */
 function uc(name){
   var m = document.getElementById("ucCard");
