@@ -289,4 +289,10 @@ function resized(){if(innerWidth===wide||!$('#lrn'))return;wide=innerWidth;if(he
 addEventListener('resize',()=>{if(here!=='run')resized()});
 addEventListener('focusin',e=>{const t=e.target;t.matches('.lrn input[type=text]')&&!t.readOnly&&t.select()});
 addEventListener('pointerdown',()=>document.documentElement.classList.add('mouse'),true);addEventListener('keydown',()=>document.documentElement.classList.remove('mouse'),true);
+/* A Learn finished in a lab is a finished lesson here too. The labs add {id, star, t} to lk-learned (docs/hub.md, "Finished lessons"), a list with no names
+   in it, so what was already there when this student was chosen belongs to whoever was here before. */
+function fromLabs(){const get=(k,d)=>{try{return JSON.parse(LK_JOIN(localStorage.getItem(k)))||d}catch(e){return d}},l=get('lk-learned',[]),o=get('cs-learned-who',{}),mine=Stu.mine.learned;let more=0;
+if(o.who!==Stu.id){try{localStorage.setItem('cs-learned-who',JSON.stringify({who:Stu.id,had:l.map(x=>x.id)}))}catch(e){}return}
+l.forEach(x=>{if(!o.had.includes(x.id)&&Stu.by[x.star]&&x.t>(mine[x.star]||0)){mine[x.star]=x.t;more=1}});if(more)Stu.save()}
+fromLabs();addEventListener('storage',e=>{if(e.key==='lk-learned')fromLabs()});
 return{has,steps,begin,frame,show,page,open:()=>render(1)}})();
