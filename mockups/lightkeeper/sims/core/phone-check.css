@@ -21,6 +21,7 @@
 .phq .cb-top .tagq small{display:none}
 .phq .cb-row:not(:has(*)){display:none}
 .phq .cb-opts{gap:6px}.phq .cb-opts .tile{min-height:44px;padding:6px 12px}
+.phq .ovbox .tiles.one3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.phq .ovbox .tiles.one3 .tile{padding:4px 6px;min-height:46px}
 .phb .stage-bar,.phb .phseg{display:none}
 /* cards with no picture need no board behind them */
 .phc #stage{display:none}.phc .canvas-wrap{padding-top:0}.phc .stage{background:none;border:0;box-shadow:none}

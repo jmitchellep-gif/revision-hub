@@ -75,7 +75,7 @@ First section built to it: Motion graphs, on its own page for now (`sims/motion-
 ## Proposed sections
 
 - **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19, built); Charge and energy (S13, S14, S20, built); LDRs and thermistors (S17, built); Static electricity (S70 to S72, Physics only, built); Mains safety (S21, built).
-- **Waves:** one simulation for each star: Wave basics (S22, built); Wave equations (S23, built); Doppler, reflection and refraction (S24); Light, sound and ray diagrams (S27); Refraction (S28); Total internal reflection (S29); The EM spectrum (S25); Uses and dangers (S26); Sound and hearing (S73, Physics only); Oscilloscope traces (S74, Physics only).
+- **Waves:** one simulation for each star: Wave basics (S22, built); Wave equations (S23, built); Doppler, reflection and refraction (S24, built); Light, sound and ray diagrams (S27, built); Refraction (S28); Total internal reflection (S29); The EM spectrum (S25); Uses and dangers (S26); Sound and hearing (S73, Physics only); Oscilloscope traces (S74, Physics only).
 - **Energy:** Energy stores and efficiency (S30, S31); Conduction, convection and radiation (S32, S33); Work, GPE, KE and power (S34 to S36); Power stations (S75).
 - **Solids, liquids and gases:** Density (S37, S38); Pressure (S39, S40); Heating and changes of state (S76, S77); Gas laws (S41 to S44).
 - **Magnetism:** Magnetic fields (S45 to S47, S78); The motor effect (S48); Induced voltage and generators (S49, S50); Transformers (S79).
@@ -178,6 +178,9 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - `waves-lab.html`; shared pictures and graphs in `waves/common.js` (it also loads `electricity/circuits.js` for `eSec` and the control boxes). `wvSec` is `eSec` for a section that runs by itself; Pause stops it so that students can measure.
 - **Wave basics (S22)**, `waves/basics.js`, codes BS. Rope, spring and pond, with frequency and amplitude, and a graph against distance or time. All three waves travel at 1.2 m/s (ours), so wavelengths fit the 3 m picture.
 - **Wave equations (S23)**, `waves/equations.js`, codes ES. Ripple tank (0.30 m/s), sound (340 m/s) and radio waves (3.0 × 10⁸ m/s): record and plot wavelength against frequency, and read time periods from a graph. The pictures are in slow motion.
+- **Doppler, reflection and refraction (S24)**, `waves/doppler.js`, codes FS. A boat that makes ripples (5.0 Hz, 30 cm/s) with the water height at A and B; straight waves meeting a wall, or the edge of shallow water (20 cm/s, ours). `dpBeam` and `dpTank` draw the question pictures too.
+- **Light, sound and ray diagrams (S27)**, `waves/rays.js`, codes GS. A mirror, a water surface (refractive index 1.33) and an echo from a building (340 m/s). In Learn and Check the student draws the ray: drag its end or use the slider (`pen`, `mine`), within 2.5°.
+- On a phone, a row of three short buttons stays in one row during a question (`.tiles.one3`, `core/phone-check.css`).
 - Changed for every lab except Radioactivity: Learn's "right first time" no longer counts a second try; `APART` in `core/star-tests.js` can name a whole family of quiz questions (S23-10) or one version (S23-10b).
 - Known: at 0.5 Hz the wavelength arrow moves between crests, troughs and the middle line, because only one wave fits.
 

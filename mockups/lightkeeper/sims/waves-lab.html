@@ -56,7 +56,7 @@
 /* A new demo student starts clean, and the route picked on the website sets Physics or Double Award */
 if(window.COSMOS_LAB){ COSMOS_LAB.fresh('physlabs.waves.'); COSMOS_LAB.fresh('physlabs.results'); }
 try{ const r = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1] || localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
-window.LAB_DEF = {id:'waves', title:'Waves Lab', version:1, topic:'waves', letters:{wav:'B', weq:'E'}, starsOf:{}, physicsOnly:['S73', 'S74']};
+window.LAB_DEF = {id:'waves', title:'Waves Lab', version:1, topic:'waves', letters:{wav:'B', weq:'E', dop:'F', ray:'G'}, starsOf:{}, physicsOnly:['S73', 'S74']};
 </script>
 <script src="core/labs.js"></script>
 <script src="core/plot.js"></script>
@@ -64,12 +64,14 @@ window.LAB_DEF = {id:'waves', title:'Waves Lab', version:1, topic:'waves', lette
 <script src="waves/common.js"></script>
 <script src="waves/basics.js"></script>
 <script src="waves/equations.js"></script>
+<script src="waves/doppler.js"></script>
+<script src="waves/rays.js"></script>
 <script src="waves/star-bank.js"></script>
 <script src="core/star-tests.js"></script>
 <script src="core/phone.js"></script>
 <script src="core/phone-check.js"></script>
 <script src="core/equations.js"></script>
-<script>labStart(['wav', 'weq']);</script>
+<script>labStart(['wav', 'weq', 'dop', 'ray']);</script>
 <script src="core/back.js" data-topic="waves" data-name="Waves"></script>
 </body>
 </html>

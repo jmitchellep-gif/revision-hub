@@ -4,14 +4,15 @@
    topic/radioactivity-stars.js; here it has only what the student website needs. */
 /* Stars whose section's Check asks all ten of its questions about that one star (John, 24 Dec: each simulation test covers one star). The student website sends
    students to the simulation for these stars' checks; the others have a check of their own until their test is split. Add a star here when its test is ready. */
-window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S62", "S63", "S66", "S67", "S68", "S69", "S70", "S71", "S72"];
+window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S27", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S62", "S63", "S66", "S67", "S68", "S69", "S70", "S71", "S72"];
 window.COSMOS_LAB_MAP = (function(){
   var L = {
     motion: "Motion graphs", push: "Resultant force", lift: "Lift-off", air: "Air resistance", fma: "F = ma", fall: "Coming home",
     orbit: "Orbit", stop: "Stopping distances", spring: "Springs", mom: "Momentum", moments: "Moments",
     iv: "Current and voltage", sp: "Series and parallel", ce: "Charge and energy", ts: "LDRs and thermistors",
     safe: "Mains safety", rub: "Charging by friction", chf: "Forces between charges", use: "Static: dangers and uses",
-    wav: "Wave basics", weq: "Wave equations"};
+    wav: "Wave basics", weq: "Wave equations",
+    dop: "Doppler, reflection and refraction", ray: "Light, sound and ray diagrams"};
   function s(sim, does, also){ return {sim: sim, name: L[sim], does: does, also: also || ""}; }
   return {
     forces: {file: "forces-lab.html", name: "Forces Lab", stars: {
@@ -48,7 +49,9 @@ window.COSMOS_LAB_MAP = (function(){
     }},
     waves: {file: "waves-lab.html", name: "Waves Lab", stars: {
       S22: [s("wav", "Send waves along a rope, a spring and a pond, and measure them.")],
-      S23: [s("weq", "Change the frequency of ripples, sound and radio waves and plot the wavelength.")]
+      S23: [s("weq", "Change the frequency of ripples, sound and radio waves and plot the wavelength.")],
+      S24: [s("dop", "Move a source of ripples, then reflect and refract water waves.")],
+      S27: [s("ray", "Draw reflected and refracted rays, and time an echo.")]
     }},
     astrophysics: {file: "forces-lab.html", name: "Forces Lab", stars: {
       S62: [s("orbit", "See how gravity keeps a spacecraft in orbit, and switch it off.")],
