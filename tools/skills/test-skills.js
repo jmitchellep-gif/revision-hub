@@ -81,6 +81,7 @@ if (JSON.stringify(window.COSMOS_SKILL_READY) !== JSON.stringify(builtQs)) bad.p
 function itemOK(it, pt, w) { n++;
   if (!it.id || it.id.indexOf(pt + '-') !== 0) bad.push(w + ' question without its id: ' + it.stem);
   if (it.type === 'num') { const a = it.exact ? it.exact.replace(/\s/g, '') : String(it.answer); if (/e/.test(a) || a.replace(/[-.]/g, '').length > 7 || !isFinite(it.answer)) bad.push(w + ' answer too long to type: ' + a);
+    if (!it.exact && +(+it.answer).toPrecision(3) !== +it.answer) bad.push(w + ' answer has more than 3 significant figures, so a rounded answer would be marked wrong: ' + a);
     if (it.work && it.work.length > 1 && it.work[it.work.length - 1][1].replace(/\u00a0/g, '').split(' ')[0].replace(/[%°]$/, '').replace('−', '-') !== a) bad.push(w + ' working ends on another value: ' + it.stem); }
   else { const t = it.opts.map((o) => o.fig); if (new Set(t).size < t.length) bad.push(w + ' two choices the same: ' + it.stem); ckKeys[it.answer] = (ckKeys[it.answer] || 0) + 1;
     if (it.opts.some((o) => o.k !== it.answer && !o.why)) bad.push(w + ' a wrong choice with no reason: ' + it.stem); }

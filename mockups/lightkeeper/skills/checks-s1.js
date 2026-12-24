@@ -29,7 +29,7 @@
   }
   /** superscript digits drawn as <sup>, so every digit of a power has the same size (some fonts lack ⁻ and ⁴ to ⁹) */
   const SUPS = '⁻⁰¹²³⁴⁵⁶⁷⁸⁹', PLAIN = '−0123456789';
-  function supHTML(h) { return h.replace(/(?<![\d.])10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, p) => /^[²³]$/.test(p) ? m : '10<sup>' + [...p].map(c => PLAIN[SUPS.indexOf(c)]).join('') + '</sup>'); }
+  function supHTML(h) { return h.replace(/(?<![\d.])10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, p) => '10<sup>' + [...p].map(c => PLAIN[SUPS.indexOf(c)]).join('') + '</sup>'); }   // every power of ten the same way, 10² and 10³ too
   C.supHTML = supHTML;
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
   /* ---- S1.1 symbols and units from the equation sheet ---- */
@@ -228,7 +228,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
       },
       v2s(r) {
         const u = pick(r, [0, 2, 4, 5, 10]), a = pick(r, [0.5, 2, 4, 5, 10]), v = pick(r, [6, 8, 10, 12, 20, 30].filter(x => x > u)), s = sf((v * v - u * u) / (2 * a), 6);
-        if (!typable(s) || !dp2(s)) return this.v2s(r);
+        if (!typable(s) || !dp2(s) || sf(s, 3) !== s) return this.v2s(r);   // at most 3 significant figures, so a rounded answer is the answer
         return { key: 'v2' + [u, a, v].join(), group: 'V2', id: 'S1.12-v2-s', type: 'num', stem: '⟦v² = u² + (2 × a × s)⟧. Find s when ⟦v = ' + num(v) + ' m/s⟧, ⟦u = ' + num(u) + ' m/s⟧ and ⟦a = ' + num(a) + ' m/s²⟧.',
           unit: 'm', answer: s, say: '', work: [['v²', 'u² + (2 × a × s)'], [num(v) + '²', num(u) + '² + (2 × ' + num(a) + ' × s)'], ['s', '(' + num(v) + '² − ' + num(u) + '²) ÷ (2 × ' + num(a) + ')'], ['s', num(s) + ' m']] };
       },
@@ -384,7 +384,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     ['GPE = m × g × h', 'GPE', 'J', [['m', [0.5, 2, 60, 75], 'kg'], ['g', [10], 'N/kg'], ['h', [1.5, 4, 12, 20], 'm']], x => x.m * x.g * x.h, 1]];
   function subsItem(r, lv) {
     const E = pick(r, SUBS.filter(e => e[5] === lv)), x = E[6] ? E[6](r) : {}; if (!E[6]) E[3].forEach(q => { x[q[0]] = pick(r, q[1]); });
-    const ans = sf(E[4](x), 6); if (!typable(ans) || !dp2(ans)) return subsItem(r, lv);
+    const ans = sf(E[4](x), 6); if (!typable(ans) || !dp2(ans) || sf(ans, 3) !== ans) return subsItem(r, lv);
     const rhs = E[0].split(' = ')[1], sub = rhs.replace(/(KE|GPE|[A-Za-zλρ](?![a-z]))/g, k => x[k] != null ? (k === 'v' && /v²/.test(rhs) ? num(x[k]) : num(x[k])) : k);
     return typed('S1.4-sub' + lv, '⟦' + E[0] + '⟧. Find ' + E[1] + ' when ' + E[3].map(q => '⟦' + q[0] + ' = ' + num(x[q[0]]) + ' ' + q[2] + '⟧').join(E[3].length > 2 ? ', ' : ' and ').replace(/, (?=[^,]*$)/, ' and ') + '.', E[2], ans,
       [[E[1], rhs], [E[1], sub], [E[1], num(ans) + ' ' + E[2]]], { key: E[0] + JSON.stringify(x), group: E[0] });
@@ -476,6 +476,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
       },
       steps(r) {
         const m = pick(r, [2, 4, 5]), a = pick(r, [0.5, 1, 1.5]), t = pick(r, [2, 3, 4]), v = a * t, KE = sf(0.5 * m * v * v, 6);
+        if (sf(KE, 3) !== KE) return this.steps(r);   // at most 3 significant figures, so a rounded answer is the answer
         return typed('S1.8-steps', 'A ⟦' + num(m) + ' kg⟧ trolley accelerates from rest at ⟦' + a + ' m/s²⟧ for ⟦' + t + ' s⟧. Find the trolley\'s KE.', 'J', KE,
           [['a', '(v − u) ÷ t'], [String(a), '(v − 0) ÷ ' + t], ['v', a + ' × ' + t], ['v', v + ' m/s'], ['KE', '½ × m × v²'], ['KE', '½ × ' + num(m) + ' × ' + v + '²'], ['KE', num(KE) + ' J']], { key: 's' + m + a + t });
       }
@@ -531,9 +532,9 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         ['Which is a sensible height for a mountain?', [['5 × 10³ m'], ['5 × 10⁵ m', 'That is 500 km, higher than the space station orbits'], ['5 × 10¹ m', 'That is 50 m, a small hill'], ['5 × 10⁻³ m', 'That is 5 mm']]],
         ['Which is a sensible mass for a person?', [['7 × 10¹ kg'], ['7 × 10³ kg', 'That is 7 tonnes, an elephant'], ['7 × 10⁻¹ kg', 'That is 700 g, less than a bag of sugar'], ['7 × 10⁵ kg', 'That is 700 tonnes, more than a loaded jumbo jet']]]]); },
       estimate(r) {
-        const [a, pa, b, pb, m, w] = pick(r, [[5.8, 6, 2.1, 2, 3, 6], [3.9, 8, 2.1, 3, 2, 4], [8.2, 5, 4.1, 2, 2, 8], [6.1, 7, 2.9, 4, 2, 6], [9.2, 9, 3.1, 6, 3, 9], [7.9, 4, 2.1, 1, 4, 8]]), p = pa - pb;
+        const [a, pa, b, pb, m, w] = pick(r, [[5.8, 6, 2.1, 2, 3, 6], [3.9, 8, 2.1, 3, 2, 4], [8.2, 5, 4.1, 2, 2, 1], [6.1, 7, 2.9, 4, 2, 1], [9.2, 9, 3.1, 6, 3, 9], [7.9, 4, 2.1, 1, 4, 2]]), p = pa - pb, q = r() < 0.5 ? p + 1 : p - 1;
         return Object.assign(choice(r, 'S1.17-est', 'Without a calculator, which is closest to ⟦(' + num(a) + ' × ' + pow10(pa) + ') ÷ (' + num(b) + ' × ' + pow10(pb) + ')⟧?',
-          [[m + ' × ' + pow10(p), ''], [m + ' × ' + pow10(p + 1), 'Dividing the powers of ten gives ' + pow10(p)], [w + ' × ' + pow10(p), 'Divide the first numbers too: ' + num(a) + ' ÷ ' + num(b) + ' is about ' + m], [w + ' × ' + pow10(p + 1), 'Divide both parts: ' + num(a) + ' ÷ ' + num(b) + ' is about ' + m + ', and the powers give ' + pow10(p)]],
+          [[m + ' × ' + pow10(p), ''], [m + ' × ' + pow10(q), 'Dividing the powers of ten gives ' + pow10(p)], [w + ' × ' + pow10(p), 'Divide the first numbers too: ' + num(a) + ' ÷ ' + num(b) + ' is about ' + m], [w + ' × ' + pow10(q), 'Divide both parts: ' + num(a) + ' ÷ ' + num(b) + ' is about ' + m + ', and the powers give ' + pow10(p)]],
           'Round: ' + num(a) + ' ÷ ' + num(b) + ' is about ' + m + ', and ' + pow10(pa) + ' ÷ ' + pow10(pb) + ' = ' + pow10(p) + '.'), { key: 'est' + a + b });
       }
     }
