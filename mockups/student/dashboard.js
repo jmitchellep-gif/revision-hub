@@ -100,7 +100,7 @@ window.Dash = (function () {
   /** The grade for a percentage, from the average of Pearson's boundaries. An estimate, and every page says so. */
   function grade(p) { var G = COSMOS_GRADES[LK_ROUTE], i = 0; while (i < G.pct.length && p < G.pct[i]) i++; return G.grades[i] || 'U'; }
   function average() { var l = exams(); return l.length ? { grade: grade(l.reduce(function (n, x) { return n + 100 * x.got / x.of; }, 0) / l.length), n: l.length } : null; }
-  function level(s) { var L = S.life()[s]; return L.stage || (L.tries ? 1 : 0); }
+  function level(s) { var L = S.life()[s]; return L.stage || (L.tries || L.tested ? 1 : 0); }
   /* The exam board and course. */
   var COURSES = { '4PH1': 'Edexcel IGCSE Physics', '4SD0': 'Edexcel IGCSE Double Award' };
   /** The course, in the student menu (John, 24 Dec). */
@@ -218,7 +218,7 @@ window.Dash = (function () {
     l.push({ k: 'end', m: Math.min(5, Math.max(0, balance())), name: '', title: 'Finish' }); setTimeout(function () { var b = document.querySelector('[data-dash=edit]'); if (b) b.focus({ preventScroll: true }); }); Plan.keep(l, sug ? 'Back to the suggested plan' : 'Changed your plan', onT);
   }
   var ACT = {
-    story: function () { Pages.pop('Story mode', '<p class="tp-s">Under construction</p>'); }, edit: edit, done: done, paused: pausedPop, carry: carry, skill: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'exam') + '/s' + d.n; }, lesson: openSkill, course: coursePop, how: function () { location.hash = 'how/grades'; }, route: function (d) { setRoute(d.r); }, confidence: function () { location.hash = 'results/conf/session'; }, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
+    story: function () { try { localStorage.setItem('lk-game', 'on'); } catch (e) {} location.href = '../lightkeeper/home-7.html?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready' }[S.id] || 'discovering') + '&as=' + S.id + '&course=' + LK_ROUTE; },     // Home with the story on; its own switch comes back here edit: edit, done: done, paused: pausedPop, carry: carry, skill: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'exam') + '/s' + d.n; }, lesson: openSkill, course: coursePop, how: function () { location.hash = 'how/grades'; }, route: function (d) { setRoute(d.r); }, confidence: function () { location.hash = 'results/conf/session'; }, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
     reset: function () { step(); draft = Plan.build(Plan.length(), onT); redo('reset'); },
     less: function (d) { size(+d.n, -2, 'less'); }, more: function (d) { size(+d.n, 2, 'more'); },
     up: function (d) { step(); var i = +d.n; draft.splice(i - 1, 0, draft.splice(i, 1)[0]); redo('up', i - 1); }, drop: function (d) { step(); draft.splice(+d.n, 1); redo('drop', d.n); },

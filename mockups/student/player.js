@@ -120,7 +120,7 @@ window.Run = (function () {
     if (it.type === 'numeric') return !!String(r.value || '').trim(); if (it.type === 'nuclide') return !!(r.A && r.Z);
     return !!String(r).trim();
   }
-  function unitOf(it, v) { return M.fill((it.unit && it.unit.show) || v.u || (it.unit && it.unit.accept && it.unit.accept[0]) || '', v); }
+  function unitOf(it, v) { return M.fill((it.unit && it.unit.show) || (it.unit && !/^[\d.]/.test(v.u || '') ? v.u : '') || (it.unit && it.unit.accept && it.unit.accept[0]) || '', v); }
   /** Why, in a sentence or two: what was wrong with this choice, then the physics. */
   function reason(it, v, res, r) {
     var why = [].concat(res.why || []).filter(Boolean).map(function (w) { return M.fill(w, v); }).filter(function (w, k, l) { return l.indexOf(w) === k; }).slice(0, it.type === 'multi' ? 2 : 9), fb = it.feedback || '', say = [];

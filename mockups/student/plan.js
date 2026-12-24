@@ -138,7 +138,7 @@ window.Plan = (function () {
     S.tasks().sort(function (a, b) { return (a.kind === 'learn' ? 0 : 1) - (b.kind === 'learn' ? 0 : 1); }).forEach(function (x) { if (!x.star || !x.run || x.kind === 'review' || x.kind === 'improve' || x.kind === 'held') return; var l = L[x.star]; if (l.stage || l.tries || l.level >= 4) add(x.star, x.kind === 'learn' || l.stage < 2 && (l.stage || l.tries) ? study(x.star) : [item(x)]); });
     S.STARS.filter(function (x) { return (L[x.id].stage || L[x.id].tries) && !L[x.id].full && scored(x.id) != null; }).sort(function (a, b) { return scored(a.id) - scored(b.id); }).forEach(function (x) { add(x.id, L[x.id].stage < 2 || scored(x.id) < 70 ? study(x.id) : [checked(x.id)]); });
     var last = 0, at = 0; S.STARS.forEach(function (x) { if (L[x.id].last > at) { at = L[x.id].last; last = x.t; } });
-    var fresh = S.STARS.filter(function (x) { return !L[x.id].stage && !L[x.id].tries; }); fresh.filter(function (x) { return x.t === last; }).concat(fresh).forEach(function (x) { add(x.id, L[x.id].level >= 4 ? [checked(x.id)] : study(x.id)); });
+    var fresh = S.STARS.filter(function (x) { return !L[x.id].stage && !L[x.id].tries && !L[x.id].tested; }); fresh.filter(function (x) { return x.t === last; }).concat(fresh).forEach(function (x) { add(x.id, L[x.id].level >= 4 ? [checked(x.id)] : study(x.id)); });
     return out;
   }
   /** On the new dashboard, key ideas whose exam questions were done today wait until tomorrow. */

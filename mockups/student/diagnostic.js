@@ -1,4 +1,4 @@
-/* The diagnostic test: one topic, five questions on each star, mixed together and unmarked until the end (John, 23 Dec).
+/* The diagnostic test: one topic, three questions on each star, mixed together and unmarked until the end (John, 23 and 24 Dec).
    It is taken once a topic, which is read from the saved results. How many questions, and what a score does to a star, are in star-rules.js.
    player.js shows the questions and keeps a test that is part done; this file chooses them and draws the ending. */
 window.Diagnostic = (function () {
@@ -58,21 +58,13 @@ window.Diagnostic = (function () {
 
   /* ---- the end: saved as question ids with right or wrong, and the option chosen or number typed, never words (docs/hub.md, "Answers") ---- */
   function save(run) {
-    var o = tally(run), now = Date.now(), weak = [], short = false;
+    var o = tally(run), now = Date.now();
     Object.keys(o).forEach(function (s, n) {
-      var mine = run.steps.map(function (x, i) { return { x: x, d: run.done[i] }; }).filter(function (z) { return z.x.star === s && z.d; }), row;
+      var mine = run.steps.map(function (x, i) { return { x: x, d: run.done[i] }; }).filter(function (z) { return z.x.star === s && z.d; });
       if (!mine.length) return;     // submitted before this star came up
-      S.mine.results.push(row = { id: 'g' + now + '-' + n, star: s, kind: KIND, got: o[s].got, of: run.steps.filter(function (x) { return x.star === s; }).length, auto: true, t: now,
+      S.mine.results.push({ id: 'g' + now + '-' + n, star: s, kind: KIND, got: o[s].got, of: run.steps.filter(function (x) { return x.star === s; }).length, auto: true, t: now,
         miss: S.by[s].pts.filter(function (p) { return !mine.some(function (z) { return z.x.pt === p && z.d.ok; }); }), asked: mine.map(function (z) { return [z.x.id + '#' + z.x.v, z.d.ok ? 1 : 0].concat(z.d.a ? [z.d.a] : []); }) });
-      if (!CosmosStars.passedDiagnostic(row)) { short = true; return; }
-      S.by[s].pts.forEach(function (p) {
-        var on = mine.filter(function (z) { return z.x.pt === p; }), bad = on.filter(function (z) { return !z.d.ok; });
-        if (bad.length) weak.push({ pt: p, star: s, lost: bad.length, of: on.length, t: now, missed: bad.map(function (z) { return { id: z.x.id, v: z.x.v }; }) });
-      });
     });
-    /* slips on a star that lit are only worth improving once no star needs learning */
-    weak.sort(function (a, b) { return b.lost - a.lost; });
-    if (!short) S.mine.weak = weak.concat(S.mine.weak).slice(0, 6);
     delete S.mine.diagnostic[run.t]; S.save();
     Plan.after({ type: 'diagnostic', t: now, topic: run.t });
   }
@@ -86,9 +78,9 @@ window.Diagnostic = (function () {
     return rows(t).length ? '<a class="line" href="#diagnostic/' + t + '">Diagnostic result</a>' : '';
   }
   function ask(t) {
-    var i = info(t), story = S.story(), low = Math.min.apply(null, stars(t).map(function (s) { return S.life()[s].stage; })), of = function (pct) { return Math.ceil(D.each * pct / 100) + '/' + D.each; }; if (!i) return;
+    var i = info(t), story = S.story(), low = Math.min.apply(null, stars(t).map(function (s) { return S.life()[s].stage; })), all = D.each + '/' + D.each; if (!i) return;
     Pages.pop('Diagnostic test: ' + S.TOPICS[t], '<ul class="facts"><li>' + S.questions(i.n).replace(' · About', ', about') + '</li><li>Pause at any time and carry on later</li><li>' +
-      (low > 2 ? of(S.RULES.review) + (story ? ' restores a fading star' : ' keeps a key idea Strong') : of(S.RULES.strong) + ' on a ' + S.W.star(1) + ' makes it ' + (story ? 'main-sequence' : 'Strong')) + (low < 2 && !window.Dash ? ', ' + of(S.RULES.light) + (story ? ' igniting' : ' Getting there') : '') + '</li></ul>',
+      (low > 2 ? all + (story ? ' restores a fading star' : ' keeps a key idea Strong') : all + ' on a ' + S.W.star(1) + ' makes it ' + (story ? 'main-sequence' : 'Strong')) + '</li></ul>',
       '<button class="line" data-act="shut">Cancel</button><button class="gold" data-act="diagnostic-go" data-t="' + t + '">Start' + I('arrow') + '</button>');
   }
   function next(t) {
@@ -105,7 +97,7 @@ window.Diagnostic = (function () {
     var main = '<p class="lab">' + (S.start(t) ? 'Start here' : 'Next') + '</p><h2>' + esc(a.title) + '</h2><p class="why">' + [a.kind === 'learn' ? '' : a.why, a.len, a.pass].filter(Boolean).map(esc).join('<br>') + '</p>' + parts.gold(a) + '<div class="ors">' + n.slice(1).map(parts.other).join('') + '</div>';
     var missed = stars(t).filter(function (s) { return !S.onStar(s).length; });     // a test submitted before these came up
     var side = '<h2 class="hl">Your ' + S.W.star(2) + '</h2><ul class="pts' + (l.length + missed.length > 4 ? ' two' : '') + '">' + l.map(function (x) {
-      var s = x.r.star; return '<li><a href="#diagnostic/' + t + '/' + s + '">' + Art.stage(L[s]) + '<span><b>' + named(S.name(s)) + '</b><span>' + (L[s].stage ? [S.W.stage(L[s])] : []).concat(x.r.asked.length && x.r.asked.length < x.r.of ? '<span class="nw">' + (x.r.of - x.r.asked.length) + ' not answered</span>' : []).join(' · ') + '</span></span><b class="sc">' + x.r.got + '/' + x.r.of + '</b>' + I('go') + '</a></li>'; }).concat(missed.map(function (s) {
+      var s = x.r.star; return '<li><a href="#diagnostic/' + t + '/' + s + '">' + Art.stage(L[s]) + '<span><b>' + named(S.name(s)) + '</b><span>' + (L[s].stage || !S.story() ? [S.W.stage(L[s])] : []).concat(x.r.asked.length && x.r.asked.length < x.r.of ? '<span class="nw">' + (x.r.of - x.r.asked.length) + ' not answered</span>' : []).join(' · ') + '</span></span><b class="sc">' + x.r.got + '/' + x.r.of + '</b>' + I('go') + '</a></li>'; }).concat(missed.map(function (s) {
       return '<li><a href="#star/' + s + '">' + Art.stage(L[s]) + '<span><b>' + named(S.name(s)) + '</b><span>Not answered</span></span><b class="sc"></b>' + I('go') + '</a></li>'; })).join('') + '</ul>';
     return parts.head('Diagnostic result', crumbs(t), '<span class="tag">Finished ' + S.when(l[0].r.t) + '</span>') + '<main class="wrap" id="main"><section class="panel result diag"><div class="dn"><div class="sd">' + side + '</div><div class="mn">' + main + '</div></div>' +
       '<div class="end">' + (S.story() && lit ? '<a class="quiet" href="#galaxy/' + t + '">See it in your galaxy' + I('go') + '</a>' : '') + '<a class="line" href="' + (on ? '#plan">Your session' : '#topic/' + t + '">Back to ' + S.TOPICS[t]) + '</a></div></section></main>';

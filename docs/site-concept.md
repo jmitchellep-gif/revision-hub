@@ -70,7 +70,7 @@ The marks are the same for every target grade. *Suggested:* with story mode off 
 
 **Two other ways to move a star:**
 
-- **The diagnostic test**, one topic at a time and always optional, asks five questions on each star. A student who already knows a star can take it straight to Main-sequence without the simulation: 5 out of 5 makes it Main-sequence, 3 or 4 Igniting, 1 or 2 a Protostar. The first review of a star finished this way comes at least a week later, because the student probably didn't learn it that day. *Suggested:* these reviews are spread over 7 to 12 days, with no more than 3 stars of a topic due on one day, and the next gap is 1 month.
+- **The diagnostic test**, one topic at a time and always optional, asks three questions on each star. A student who already knows a star can take it straight to Main-sequence without the simulation: 3 out of 3 makes it Main-sequence. With any wrong, the star stays as it was and goes on the list to learn next. The first review of a star finished this way comes at least a week later, because the student probably didn't learn it that day. *Suggested:* these reviews are spread over 7 to 12 days, with no more than 3 stars of a topic due on one day, and the next gap is 1 month.
 - **Exam marks** can light a star but take it no further than Igniting (*suggested*, question 2).
 
 **Leaving a quiz.** There are three ways, and each button says what it does: **Pause and leave** (come back to it later), **Submit now** (finish early) and **Reset** (start again). *Suggested:* the score is out of the full number of questions, so unanswered ones get no marks, and one Paused button on Home lists everything paused.

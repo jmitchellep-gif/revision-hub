@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cosmos</title>
+<script>
+/* The student website is dashboard.html (John, 24 Dec), so old links go on to the same page there. This older version is kept for the trial labs that show it in a frame, and opens by itself with ?old=1. */
+(function () {
+  var old = /[?&]old=1/.test(location.search); try { old = old || sessionStorage.getItem('cs-old') === '1'; if (old) sessionStorage.setItem('cs-old', '1'); } catch (e) {}
+  if (!old && window.top === window) location.replace('dashboard.html' + location.search + location.hash);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../lightkeeper/tokens.css"><link rel="stylesheet" href="../lightkeeper/tools.css"><link rel="stylesheet" href="student.css"><link rel="stylesheet" href="plan.css"><link rel="stylesheet" href="learn.css"><link rel="stylesheet" href="../lightkeeper/feedback.css">

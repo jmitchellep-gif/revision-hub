@@ -45,14 +45,14 @@ window.TestPlan = (function () {
   /** What there is to do on this test, best first. gaps = key ideas to learn or improve, each with its check. */
   function material(T) {
     var L = S.life(), ok = function (s) { return !(T.skip || []).length || T.skip.indexOf(s) < 0; }, all = K.blocksFor(T.topic).filter(function (b) { return ok(b[0].star); });
-    var gaps = all.filter(function (b) { return b.length > 1 || !(L[b[0].star].stage || L[b[0].star].tries); });
+    var gaps = all.filter(function (b) { return b.length > 1 || !(L[b[0].star].stage || L[b[0].star].tries || L[b[0].star].tested); });
     var secure = all.filter(function (b) { return gaps.indexOf(b) < 0; }), at = {}, weak = {}; S.STARS.forEach(function (x, i) { at[x.id] = i; }); gaps.forEach(function (b) { weak[b[0].star] = 1; });
     /* ideas already tried and found weak first, then new ones in the order they are taught, because later ones build on earlier ones */
-    var isNew = function (b) { return !L[b[0].star].stage && !L[b[0].star].tries; }; gaps = gaps.filter(function (b) { return !isNew(b); }).concat(gaps.filter(isNew).sort(function (a, b) { return at[a[0].star] - at[b[0].star]; }));
+    var isNew = function (b) { return !L[b[0].star].stage && !L[b[0].star].tries && !L[b[0].star].tested; }; gaps = gaps.filter(function (b) { return !isNew(b); }).concat(gaps.filter(isNew).sort(function (a, b) { return at[a[0].star] - at[b[0].star]; }));
     /* ideas to come back to: ones met once first, then the longest ago */
     var back = S.STARS.filter(function (x) { var l = L[x.id]; return (!T.topic || x.t === T.topic) && ok(x.id) && !weak[x.id] && l.tries && !l.full && !S.resting(x.id) && l.last < +K.midnight(); }).map(function (x) { return x.id; }).sort(function (a, b) { return (L[a].tries > 1) - (L[b].tries > 1) || L[a].last - L[b].last; });
     return { gaps: gaps, secure: secure, back: back, exam: K.examStars(T.topic).filter(ok), ok: ok, L: L,
-      tried: S.STARS.filter(function (x) { return (!T.topic || x.t === T.topic) && ok(x.id) && (L[x.id].stage || L[x.id].tries); }).length, of: S.STARS.filter(function (x) { return (!T.topic || x.t === T.topic) && ok(x.id); }).length };
+      tried: S.STARS.filter(function (x) { return (!T.topic || x.t === T.topic) && ok(x.id) && (L[x.id].stage || L[x.id].tries || L[x.id].tested); }).length, of: S.STARS.filter(function (x) { return (!T.topic || x.t === T.topic) && ok(x.id); }).length };
   }
   function sum(l) { return l.reduce(function (n, x) { return n + x.m; }, 0); }
   function paper(T, marks) {
@@ -139,7 +139,7 @@ window.TestPlan = (function () {
     var M = material(T); M.time = l.reduce(function (n, x) { return n + x.m; }, 0); var marks = test ? marksOf(T, l) : 0, sit = sitting(T, l, marks), out = {}, left = l.length ? lay(T, M, l, sit, marks, out, 0) : M.gaps.map(function (b) { return b[0].star; });
     if (left.length && l.length) {
       left = lay(T, M, l, sit, marks, out, 1); var tight = 1; if (left.length) { left = lay(T, M, l, sit, marks, out, 2); tight = 2; }     // shorter exam questions, then learning before exam questions
-      var fresh = function (s) { return !M.L[s].stage && !M.L[s].tries; };
+      var fresh = function (s) { return !M.L[s].stage && !M.L[s].tries && !M.L[s].tested; };
       for (var n = 0; n < 90; n++) {
         var open = left.filter(function (s) { return !out[s]; }); if (!open.length) break;
         var keep = {}; M.gaps.forEach(function (b) { var s = b[0].star; if (!out[s] && fresh(s)) (keep[S.by[s].t] = keep[S.by[s].t] || []).push(s); });

@@ -82,7 +82,7 @@ window.Pages = (function () {
   /** One rating as it stands, opening the place it is changed. */
   function rated(level, id, t) { return '<a class="cfl" href="#results/conf/' + t + '/' + id + '">' + (level ? '<b class="r' + (level < 3 ? 'low' : level === 3 ? 'mid' : 'high') + '">' + level + '</b>' + LV[level - 1] : 'Not rated') + I('pen') + '</a>'; }
   function path(L) {     // the four stages, with where this star is now
-    var words = S.story() ? CosmosStars.STAGES : CosmosStars.PLAIN, now = L.stage || (!S.story() && L.tries ? 1 : 0), at3 = [0, 1, 1, 2];
+    var words = S.story() ? CosmosStars.STAGES : CosmosStars.PLAIN, now = L.stage || (!S.story() && (L.tries || L.tested) ? 1 : 0), at3 = [0, 1, 1, 2];
     if (window.Dash) { words = [words[0], words[1], words[3]]; now = at3[now]; }     // three stages, in the same words as the Map and My results
     return '<ol class="path' + (S.story() ? '' : ' flat') + '" aria-label="Stages">' + words.map(function (w, i) { var at = i === now; return '<li class="' + (at ? 'at' : i < now ? 'past' : '') + '"' + (at ? ' aria-current="step"' : '') + '>' + (S.story() ? Art.night : Art.stage)({ stage: window.Dash && i === 2 ? 3 : i, fading: at && L.fading }) + '<span>' + w + '</span></li>'; }).join('') + '</ol>';
   }

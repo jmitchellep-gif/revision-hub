@@ -160,7 +160,7 @@ The status map (`docs/status-map/index.html`, live on Pages) gives % per area; l
 | Galaxy map (`map.html`) | Strong. Fitted spiral arms, stars on each arm's brightest ridge, focus view, twinkle, wave+flare and core-ignition moments, finished-arm brightness. Core brightness from skills **not drawn yet**. |
 | Star chart (`chart.html`) | Built: night look, layers (Arms, Stars, Topics, Star names, Spec points). |
 | Earth Home (`home-7.html`) | Earth night scene (Gemini plate `img/home/earth-night-v1.jpg`) is the default; plinths, telescope → grainy map, field cabin = collection and tools. Deck version exists with a stand-in image. Awaiting John's layout OK, then upscale. |
-| Story-off Home (`home-plain.html`) | v4: left rail, Today, topic rings, "Proved in exams", exam practice, sims, core skills. John said earlier versions showed the wrong info; v4 follows his list. |
+| Story-off Home, replaced on 24 Dec by the student dashboard (`mockups/student/dashboard.html`); `home-plain.html` forwards there | v4: left rail, Today, topic rings, "Proved in exams", exam practice, sims, core skills. John said earlier versions showed the wrong info; v4 follows his list. |
 | Rocket view (`rocket.html`) | Built: task list builds parts, tower plaques, fuel gauge, demo states, launch sequence. Uses Starship cutaway art. |
 | Launch | Sequence wired, but **stills show the old rocket** (redo needed). |
 | Radioactivity pathway | Topic map + 9 star pages (`topic/radioactivity.html`); Star check pool complete (339 items, 546 versions, all 9 stars, tests pass); links from Home, map and chart. Still to do: Learn cards per spec point, lab deep links, Spot-the-error practice set, guided marking screen. |
@@ -241,7 +241,7 @@ data/
                                skill-tags drafts (not final)
 mockups/lightkeeper/   the site mock-ups (folder name is historical)
   home-7.html          story Home (Earth scene default; ?launched=1 deck)
-  home-plain.html      story-off Home (v4)
+  home-plain.html      forwards to ../student/dashboard.html (story-off Home)
   map.html             colour galaxy (focus, moments, ?see=1 grainy, ?celebrate=)
   chart.html           pre-launch star chart
   rocket.html          rocket build + launch

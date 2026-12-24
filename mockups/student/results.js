@@ -98,10 +98,10 @@ window.Results = (function () {
 
   /** Nothing to compare yet: rate the topic they are on, or once that is rated, take a quiz on it. */
   function begin() { var t = TopicMap.first(), m = D.facts(t); return m.rated < m.of ? '<a class="gold" href="' + to('conf', t) + '">Rate ' + S.TOPICS[t] + '</a>' : next([], m.ideas.filter(function (x) { return !x.quiz; })); }
-  /** The quiz to do next: one due for review, then the lowest score, then the first not tried. */
+  /** The quiz to do next: one due for review, then where the diagnostic test says to start, then the lowest score, then the first not tried. */
   function next(tried, rest) {
-    var x = awake(tried).filter(function (x) { return x.due || share(x.quiz) < .9; })[0], y = awake(rest)[0];
-    return x ? start(x.due ? 'review' : share(x.quiz) < .5 ? 'learn' : 'check', x.id) : y ? start('learn', y.id) : '';
+    var l = awake(tried), weak = l[0] && S.start(S.by[l[0].id].t), x = l.filter(function (x) { return x.due; })[0] || l.filter(function (x) { return x.id === weak; })[0] || l.filter(function (x) { return share(x.quiz) < .9; })[0], y = awake(rest)[0];
+    return x ? start(x.due ? 'review' : x.id === weak ? S.lesson(weak).kind : share(x.quiz) < .5 ? 'learn' : 'check', x.id) : y ? start('learn', y.id) : '';
   }
   function low(a, b) { return (b.due ? 1 : 0) - (a.due ? 1 : 0) || share(a.quiz) - share(b.quiz); }
 

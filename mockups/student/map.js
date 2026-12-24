@@ -23,7 +23,7 @@ window.TopicMap = (function () {
       return { s: s, x: a[0] + (b[0] - a[0]) * u - (b[1] - a[1]) / d * side, y: a[1] + (b[1] - a[1]) * u + (b[0] - a[0]) / d * side };
     });
   }
-  function state(L) { return L.stage === 3 ? 'strong' : L.stage || L.tries ? 'begun' : 'none'; }
+  function state(L) { return L.stage === 3 ? 'strong' : L.stage || L.tries || L.tested ? 'begun' : 'none'; }
   function dot(L) { return '<i class="m-d m-' + state(L) + (L.fading ? ' m-due' : '') + '"></i>'; }
   function said(L) { return '<span class="sr">, ' + { strong: 'strong', begun: 'started', none: 'not started' }[state(L)] + (L.fading ? ', to review' : '') + '</span>'; }
   function pc(n, of) { return (100 * n / of).toFixed(2) + '%'; }
@@ -42,10 +42,10 @@ window.TopicMap = (function () {
 
   /* ---- beside the map ---- */
   function link(go, words) { return '<a href="' + go + '">' + words + '</a>'; }
-  /** What to do next on a topic: a review that is due, then the lowest latest quiz, then the first key idea not started. */
+  /** What to do next on a topic: a review that is due, then where its diagnostic test says to start, then the lowest latest quiz, then the first key idea not started. */
   function next(t) {
-    var l = D.facts(t).ideas.filter(function (x) { return !S.resting(x.id); }), up = S.tasks().map(function (x) { return x.run && x.kind !== 'held' && (x.run.star || (x.run.stars || [])[0]); }).filter(function (s) { return s && S.by[s] && S.by[s].t === t; })[0], due = l.filter(function (x) { return x.due; }).sort(function (a, b) { return (b.id === up) - (a.id === up); })[0], low = l.filter(function (x) { return x.quiz && S.life()[x.id].stage < 3 && x.quiz.got / x.quiz.of < .9; }).sort(function (a, b) { return a.quiz.got / a.quiz.of - b.quiz.got / b.quiz.of || (b.id === up) - (a.id === up); })[0], first = l.filter(function (x) { return !x.quiz; })[0], x = due || low || first; if (!x) return '';
-    var k = due ? 'review' : low && low.quiz.got / low.quiz.of >= .5 ? 'check' : 'learn', lab = !due && (k === 'check' || S.mine.learned[x.id] > ((S.lastQuiz(x.id) || {}).t || 0)) && S.labFirst(x.id);
+    var l = D.facts(t).ideas.filter(function (x) { return !S.resting(x.id); }), up = S.tasks().map(function (x) { return x.run && x.kind !== 'held' && (x.run.star || (x.run.stars || [])[0]); }).filter(function (s) { return s && S.by[s] && S.by[s].t === t; })[0], due = l.filter(function (x) { return x.due; }).sort(function (a, b) { return (b.id === up) - (a.id === up); })[0], weak = S.start(t), low = l.filter(function (x) { return weak ? x.id === weak : x.quiz && S.life()[x.id].stage < 3 && x.quiz.got / x.quiz.of < .9; }).sort(function (a, b) { return a.quiz.got / a.quiz.of - b.quiz.got / b.quiz.of || (b.id === up) - (a.id === up); })[0], first = l.filter(function (x) { return !x.quiz; })[0], x = due || low || first; if (!x) return '';
+    var k = due ? 'review' : weak && low ? S.lesson(weak).kind : low && low.quiz.got / low.quiz.of >= .5 ? 'check' : 'learn', lab = !due && (k === 'check' || S.mine.learned[x.id] > ((S.lastQuiz(x.id) || {}).t || 0)) && S.labFirst(x.id);
     if (lab) return '<a class="gold" href="' + lab.url + '">' + esc(lab.name) + ' simulation</a>'; return '<button class="gold" data-map="start" data-k="' + k + '" data-s="' + x.id + '">' + esc(look() ? (k === 'learn' ? 'Learn ' : k === 'review' ? 'Quick check: ' : 'Check ') + S.name(x.id) : S.task(k, x.id).title) + '</button>';
   }
   function topic(t) {
