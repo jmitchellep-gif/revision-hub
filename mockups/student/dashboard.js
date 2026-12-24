@@ -67,7 +67,7 @@ window.Dash = (function () {
   }
   function underWay(g) {
     var s = g.steps[g.i], l = left(g), held = Run.held(), same = held && s.run && held.type === s.run.type && (held.star || '') === (s.run.star || '');
-    var skip = '<button class="edt d-lt" data-pl="skip">Skip</button>', btn = s.k === 'end' ? gold('Finish session', 'data-pl="go"') : s.k === 'rest' ? gold('Carry on', 'data-pl="skip"') : s.opened ? gold('Done', 'data-pl="did"') + '<button class="edt d-lt" data-pl="go">Open again</button>' + skip : gold(same || g.i ? 'Carry on' : 'Start', 'data-pl="go"') + skip;
+    var skip = '<button class="edt d-lt" data-pl="skip">Skip</button>', btn = s.k === 'end' ? gold('Start', 'data-dash="confidence"') + '<button class="edt d-lt" data-pl="go">Finish session</button>' : s.k === 'rest' ? gold('Carry on', 'data-pl="skip"') : s.opened ? gold('Done', 'data-pl="did"') + '<button class="edt d-lt" data-pl="go">Open again</button>' + skip : gold(same || g.i ? 'Carry on' : 'Start', 'data-pl="go"') + skip;
     return '<section class="d-ses" aria-label="Session"><div class="d-sh"><h1>' + heading() + '</h1>' + (s.k === 'end' ? '' : '<button class="edt" data-pl="stop">End session</button>') + '</div>' + path(l, g.steps, btn, Math.min(5, g.steps[g.steps.length - 1].m) || 2) + '</section>';
   }
   /** Do one stop on its own, or go on to it if the session has reached it. */
@@ -156,9 +156,10 @@ window.Dash = (function () {
   }
   /* ---- pop-ups ---- */
   function ratingKey() { return '<ol class="ky">' + Pages.LEVELS.map(function (w, i) { return '<li><b class="r' + (i < 2 ? 'low' : i === 2 ? 'mid' : 'high') + '">' + (i + 1) + '</b>' + w + '</li>'; }).join('') + '</ol>'; }
-  function confidencePop() {
-    var g = Plan.live(), seen = {}, L = S.life(), ids = [].concat.apply([], work(g ? g.steps : Plan.plan()).map(function (s) { return s.run && s.run.stars || (s.star ? [s.star] : []); })).filter(function (s) { return !seen[s] && (seen[s] = 1); });
-    Pages.pop(KIND.end, ratingKey() + ids.map(function (s) { return '<div class="rr"><b>' + esc(S.name(s)) + '</b>' + Pages.rate(L[s].level, s, true) + '</div>'; }).join('')); document.querySelector('.pop').classList.add('cfp');
+  /** The key ideas in today's plan, or in the session under way; once it has ended, the ones it covered. */
+  function ideas() {
+    var g = Plan.live(), over = g && g.steps[g.i].k === 'end' && g.did.length, seen = {}, l = over ? g.did.map(function (d) { return d.stars || (d.star ? [d.star] : []); }) : work(g ? g.steps : Plan.plan()).map(function (s) { return s.run && s.run.stars || (s.star ? [s.star] : []); });
+    return [].concat.apply([], l).filter(function (s) { return !seen[s] && (seen[s] = 1); });
   }
 
   /* Edit plan: a copy of today's plan, kept when Done is pressed */
@@ -186,7 +187,7 @@ window.Dash = (function () {
     l.push({ k: 'end', m: Math.min(5, Math.max(0, balance())), name: '', title: 'Finish' }); setTimeout(function () { var b = document.querySelector('[data-dash=edit]'); if (b) b.focus({ preventScroll: true }); }); Plan.keep(l, sug ? 'Back to the suggested plan' : 'Changed your plan');
   }
   var ACT = {
-    edit: edit, done: done, skill: function (d) { location.hash = 'results/exam/s' + d.n; }, lesson: openSkill, course: coursePop, route: function (d) { setRoute(d.r); }, confidence: confidencePop, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
+    edit: edit, done: done, skill: function (d) { location.hash = 'results/exam/s' + d.n; }, lesson: openSkill, course: coursePop, route: function (d) { setRoute(d.r); }, confidence: function () { location.hash = 'results/conf/session'; }, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
     reset: function () { step(); draft = Plan.build(Plan.length()); redo('reset'); },
     less: function (d) { size(+d.n, -2, 'less'); }, more: function (d) { size(+d.n, 2, 'more'); },
     up: function (d) { step(); var i = +d.n; draft.splice(i - 1, 0, draft.splice(i, 1)[0]); redo('up', i - 1); }, drop: function (d) { step(); draft.splice(+d.n, 1); redo('drop', d.n); },
@@ -208,5 +209,5 @@ window.Dash = (function () {
   }
   takeMarks();
   addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#results.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) Pages.draw(); });     // work finished in another tab
-  return { bar: bar, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, results: function (v, t) { return Results.page(v, t); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
+  return { bar: bar, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
 })();

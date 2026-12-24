@@ -284,7 +284,7 @@ window.Plan = (function () {
     if (w && n.k === 'exam' && n.star === s.star) { var fits = n.m >= 11; if (fits) size(n, n.m - 5); else g.steps.splice(at, 1); g.steps.splice(g.i, 0, item(S.improve(w))); if (step(g).k !== 'end' && g.steps[g.i + 1].k === 'rest' && g.steps[g.i + 2].k === 'end') g.steps.splice(g.i + 1, 1); }
   }
   /** Done on the rating page. The step is only finished if something was rated. */
-  function rated(t) { var g = live(), s = g && step(g); if (s && s.k === 'rate' && s.t === t && S.topic(t).rated) { g.did.push({ k: 'rate', name: s.name }); g.i++; S.save(); } location.hash = '#plan'; }
+  function rated(t) { var g = live(), s = g && step(g); if (s && s.k === 'rate' && s.t === t && S.topic(t).rated) { g.did.push({ k: 'rate', name: s.name }); g.i++; S.save(); } location.hash = NEW ? '#home' : '#plan'; }
   function next() { var g = live(), s = g && step(g); return s ? { title: s.title, m: s.m, why: s.k === 'end' ? '' : sentence(s), k: s.k, pt: s.run && s.run.pt, then: g.steps[g.i + 1] } : null; }
   function going(g) {
     var s = step(g), n = g.steps.length, foot = '<div class="then live"><b>' + (g.i + 1) + ' of ' + n + '</b><span class="trk" role="img" aria-label="Step ' + (g.i + 1) + ' of ' + n + '"><i style="width:' + 100 * g.i / n + '%"></i></span><button class="quiet" data-pl="stop">End session</button></div>';
@@ -303,7 +303,7 @@ window.Plan = (function () {
     if (NEW) g.did.forEach(function (d) { if (d.k === 'exam') S.onStar(d.star).forEach(function (r) { if (r.kind === 'Exam question' && r.t >= g.t0) { d.sum = d.sum || [0, 0]; d.sum[0] += r.got; d.sum[1] += r.of; } }); if (d.sum) { d.got = d.sum[0]; d.of = d.sum[1]; delete d.sum; } });
     var L = S.life(), seen = {}, did = g.did, st = [].concat.apply([], did.map(function (d) { return d.stars || (d.star ? [d.star] : []); })).filter(function (s) { return !seen[s] && (seen[s] = 1); });
     return '<div class="fin"><h1>' + (g.ended ? 'Session ended' : 'Session finished') + '</h1><div class="fg"><ul class="didl">' + did.map(function (d) { return '<li>' + I('tick') + '<b>' + KIND[d.k][0] + '</b><span>' + esc(d.name) + '</span><span class="m">' + (d.of ? d.got + '/' + d.of : '') + '</span></li>'; }).join('') + '</ul>' +
-      (st.length ? '<div><h2>How confident are you now?</h2>' + st.slice(0, 6).map(function (x) { return '<div class="rr"><b>' + esc(S.name(x)) + '</b>' + Pages.rate(L[x].level, x, true) + '</div>'; }).join('') + '</div>' : '') + '</div><div class="end"><button class="blue" data-pl="close">Done</button></div></div>';
+      (st.length && !window.Dash ? '<div><h2>How confident are you now?</h2>' + st.slice(0, 6).map(function (x) { return '<div class="rr"><b>' + esc(S.name(x)) + '</b>' + Pages.rate(L[x].level, x, true) + '</div>'; }).join('') + '</div>' : '') + '</div><div class="end">' + (st.length && window.Dash ? '<button class="line" data-dash="confidence">Review confidence</button>' : '') + '<button class="blue" data-pl="close">Done</button></div></div>';
   }
 
   /* ---- my week ---- */

@@ -1,6 +1,7 @@
 /* My results (results.js): the page behind Home's three bars. Shared parts (.d-tk, .d-sw, .dsh) are in dashboard.css, colours in tokens.css. */
-.r-top{display:flex;align-items:center;gap:28px;background:var(--dash-stats);border:1px solid var(--dash-stats-line);border-radius:13px;padding:7px 8px 7px 18px}
-.r-top h1{flex:1;font-size:30px;line-height:36px;color:var(--dash-stats-ink);white-space:nowrap;outline:0}
+.r-top{display:flex;align-items:center;gap:28px;background:var(--dash-stats);border:1px solid var(--dash-stats-line);border-radius:13px;padding:7px 8px}
+.r-tt{flex:1;display:flex;align-items:center;gap:16px}.r-back{display:flex;align-items:center;gap:4px;min-height:48px;padding:0 14px 0 8px;border-radius:9px;background:var(--dash-stats-hover);color:var(--dash-stats-ink);font-size:17px;font-weight:700}.r-back:hover{background:var(--dash-stats-line)}
+.r-top h1{font-size:30px;line-height:36px;color:var(--dash-stats-ink);white-space:nowrap;outline:0}
 .r-ms{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(760px,66%)}
 .r-ms a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:4px 16px;border-radius:9px;background:var(--dash-stats-hover);color:var(--dash-stats-ink);font-size:17px;white-space:nowrap}
 .r-ms span{display:flex;align-items:center;gap:8px;font-weight:700}.r-ms b{font-size:19px;font-weight:800}.r-ms .d-sw{width:18px;height:10px}
@@ -30,11 +31,12 @@ i.r-was{display:block;width:4px;height:24px;border-radius:2px;background:var(--l
 .r-sc{text-align:right;font-size:18px;line-height:22px;font-weight:800;white-space:nowrap}.r-sc small{display:block;font-size:16px;line-height:20px;font-weight:600;color:var(--lt-soft)}
 .r-rt{grid-template-columns:minmax(0,1fr) minmax(0,.7fr) auto;min-height:62px}.r-2 .d-tk{height:12px}.r-nm a{color:inherit}.r-nm a:hover b{text-decoration:underline}
 .r-rt .rate.sm{grid-template-columns:repeat(5,50px);gap:7px}
+.r-rt[aria-current]{background:var(--lt-mist);box-shadow:inset 0 0 0 2px var(--lt-link)}
 .r-no{padding:26px 0;font-size:18px;color:var(--lt-soft)}
-@media(min-width:1101px) and (min-height:820px){.r-top{padding:10px 12px 10px 22px}.r-two{gap:16px}.r-ts{gap:4px;padding:10px}.r-ts a{min-height:50px}.r-sk h2{font-size:18px;line-height:26px;padding-top:8px}.r-main{min-height:calc(100vh - var(--bar) - 124px)}}
+@media(min-width:1101px) and (min-height:820px){.r-top{padding:10px 12px}.r-two{gap:16px}.r-ts{gap:4px;padding:10px}.r-ts a{min-height:clamp(38px,(100vh - 306px)/13,50px)}.r-sk h2{font-size:18px;line-height:26px;padding-top:8px}.r-main{min-height:calc(100vh - var(--bar) - 124px)}}
 @media(max-width:1240px){.r-two{grid-template-columns:274px minmax(0,1fr)}.r-ts a{grid-template-columns:124px minmax(0,1fr) 52px;padding:2px 6px}.r-ms a{padding:4px 12px;font-size:16px}.r-rt .rate.sm{grid-template-columns:repeat(5,44px);gap:6px}}
 @media(max-width:900px){
-.r-top{display:block;padding:10px}.r-top h1{font-size:25px;line-height:32px;padding:0 4px 8px}.r-ms{width:auto}.r-ms a{display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:normal;padding:7px 6px;font-size:16px;line-height:20px}.r-ms span{gap:4px}.r-ms .d-sw{width:8px}.r-ms b{display:block;line-height:24px}
+.r-top{display:block;padding:10px}.r-top h1{font-size:25px;line-height:32px}.r-tt{padding-bottom:8px;gap:12px}.r-ms{width:auto}.r-ms a{display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:normal;padding:7px 6px;font-size:16px;line-height:20px}.r-ms span{gap:4px}.r-ms .d-sw{width:8px}.r-ms b{display:block;line-height:24px}
 .r-two{display:block}.r-ts{position:static;display:flex;gap:4px;overflow-x:auto;padding:6px;margin-bottom:9px;scrollbar-width:none}.r-ts a{flex:none;min-width:142px;white-space:nowrap;min-height:54px;grid-template-columns:1fr auto;gap:3px 8px;padding:6px 10px 8px}.r-ts .d-tk{grid-row:2;grid-column:1/-1}
 .r-main{padding:12px 14px;min-height:0}.r-hd{display:block}.r-hd .gold{max-width:none;width:100%;text-align:center;margin-top:10px}.r-key{justify-content:flex-start}.r-gp{padding-right:30px}
 .r-rw{grid-template-columns:minmax(0,1fr) auto 18px;gap:5px 10px;padding:9px 8px}.r-br{grid-column:1/-1;grid-row:2}.r-rt{grid-template-columns:minmax(0,1fr)}.r-rt .r-br,.r-rt .rate.sm{grid-row:auto}.r-rt .rate.sm{grid-template-columns:repeat(5,1fr);margin-top:4px}}

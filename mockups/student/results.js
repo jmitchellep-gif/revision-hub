@@ -1,8 +1,9 @@
 /* My results (dashboard.html#results/<quiz|conf|exam>/<topic, or nothing for all>): the detail behind Home's three bars, one page for all three.
+   Its Confidence view is the one place ratings are changed: #results/conf/<topic>/<key idea> brings that idea's row up, #results/conf/session has the ideas in today's session.
    Topics down the side with their result, the key ideas of the one chosen beside them, what needs work first. The figures come from Dash.facts. */
 window.Results = (function () {
   'use strict';
-  var S = Stu, I = Art.icon, esc = function (t) { return QText.esc(t).replace(/\S+ = \S+/g, '<span class="nw">$&</span>'); }, D = Dash, ALL = [1, 2, 3, 4, 5, 6, 7, 8], BARS = D.BARS, at = { v: 'quiz', t: 0 };
+  var S = Stu, I = Art.icon, esc = function (t) { return QText.esc(t).replace(/\S+ = \S+/g, '<span class="nw">$&</span>'); }, D = Dash, ALL = [1, 2, 3, 4, 5, 6, 7, 8], BARS = D.BARS, at = { v: 'quiz', t: 0, ses: false, star: '' };
   var SURE = 20, UNSURE = 10, SCALE = { quiz: 'Quizzes', conf: 'Confidence', exam: 'Exam questions' };
   function pct(x) { return Math.round(100 * x.got / x.of); }
   function out(x) { return x.got + ' / ' + x.of; }
@@ -28,12 +29,12 @@ window.Results = (function () {
     return BARS.map(function (b) { return '<a href="' + to(b[0], at.t) + '"' + (b[0] === at.v ? ' aria-current="true"' : '') + '><span><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</span><b>' + figure(m, b[0]) + '</b></a>'; }).join('');
   }
   function topics() {
-    function link(t) { var m = of(t); return '<a href="' + to(at.v, t) + '"' + (t === at.t ? ' aria-current="true"' : '') + '><span>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</span><b>' + figure(m, at.v) + '</b>' + D.track(at.v, m[at.v]) + '</a>'; }
+    function link(t) { var m = of(t); return '<a href="' + to(at.v, t) + '"' + (t === at.t && !at.ses ? ' aria-current="true"' : '') + '><span>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</span><b>' + figure(m, at.v) + '</b>' + D.track(at.v, m[at.v]) + '</a>'; }
     return '<div>' + [0].concat(ALL).map(link).join('') + '</div><div class="r-sk"><h2>Core skills</h2>' + ['s1', 's2', 's3', 's4'].map(link).join('') + '</div>';
   }
-  function page(v, t) {
-    at = { v: SCALE[v] ? v : 'quiz', t: /^s[1-4]$/.test(t) ? t : S.TOPICS[+t] ? +t : 0 };
-    return '<main class="dsh r-pg" id="main"><div class="r-top"><h1>My results</h1><nav class="r-ms" aria-label="Results">' + measures() + '</nav></div><div class="r-two"><nav class="r-ts" aria-label="Topics">' + topics() + '</nav><section class="r-main r-' + at.v + '">' + (at.t.charAt ? SKILL : at.t ? TOPIC : COURSE)[at.v](at.t && of(at.t), at.t) + '</section></div></main>';
+  function page(v, t, star) {
+    at = { v: SCALE[v] ? v : 'quiz', ses: v === 'conf' && t === 'session', star: star || '', t: /^s[1-4]$/.test(t) ? t : S.TOPICS[+t] ? +t : 0 };
+    return '<main class="dsh r-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>My results</h1></div><nav class="r-ms" aria-label="Results">' + measures() + '</nav></div><div class="r-two"><nav class="r-ts" aria-label="Topics">' + topics() + '</nav><section class="r-main r-' + at.v + '">' + (at.ses ? session() : (at.t.charAt ? SKILL : at.t ? TOPIC : COURSE)[at.v](at.t && of(at.t), at.t)) + '</section></div></main>';
   }
 
   /* ---- parts of the main panel ---- */
@@ -53,7 +54,14 @@ window.Results = (function () {
   /** How far their confidence is above their latest quiz, in whole points out of 100. */
   function gap(x) { return x.conf * 20 - pct(x.quiz); }
   function rating(x, topic) {
-    return '<li class="r-rw r-rt" data-id="' + x.id + '"><span class="r-nm"><a href="#star/' + x.id + '"><b>' + esc(S.name(x.id)) + '</b></a><small>' + (topic ? S.TOPICS[S.by[x.id].t] : x.quiz ? 'Quiz ' + out(x.quiz) : 'Not tried') + '</small></span><span class="r-br r-2">' + D.track('quiz', x.quiz ? pct(x.quiz) : null) + D.track('conf', x.conf ? x.conf * 20 : null) + '</span>' + Pages.rate(x.conf, x.id, true) + '</li>';
+    return '<li class="r-rw r-rt" data-id="' + x.id + (x.id === at.star ? '" aria-current="true' : '') + '"><span class="r-nm"><a href="#star/' + x.id + '"><b>' + esc(S.name(x.id)) + '</b></a><small>' + (topic ? S.TOPICS[S.by[x.id].t] : x.quiz ? 'Quiz ' + out(x.quiz) : 'Not tried') + '</small></span><span class="r-br r-2">' + D.track('quiz', x.quiz ? pct(x.quiz) : null) + D.track('conf', x.conf ? x.conf * 20 : null) + '</span>' + Pages.rate(x.conf, x.id, true) + '</li>';
+  }
+  /** When rating this topic is the step a session has reached, Done takes the session on. */
+  function step(t) { var g = Plan.live(), s = g && g.steps[g.i]; return s && s.k === 'rate' && s.t === t ? '<button class="blue" data-pl="rated" data-t="' + t + '">Done</button>' : ''; }
+  /** The key ideas in today's session, or the ones done once it has ended. */
+  function session() {
+    var ids = D.ideas(), l = whole().ideas.filter(function (x) { return ids.indexOf(x.id) >= 0; }).sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); });
+    return head('Today\'s session', l.filter(function (x) { return x.conf; }).length + ' of ' + l.length + ' rated') + D.ratingKey() + key(RATED) + '<ul class="r-ls">' + l.map(function (x) { return rating(x, true); }).join('') + '</ul>';
   }
   var RATED = [['d-sw d-quiz', 'Latest quiz'], ['d-sw d-conf', 'Confidence']];
 
@@ -74,7 +82,7 @@ window.Results = (function () {
     conf: function (m, t) {     // surest compared with the quiz first; on a tie, the lower quiz
       function order(x) { return x.conf ? x.quiz ? gap(x) : -200 : -300; }
       var l = m.ideas.slice().sort(function (a, b) { return order(b) - order(a) || (a.quiz && b.quiz ? share(a.quiz) - share(b.quiz) : 0); }), sure = awake(l).filter(function (x) { return x.conf && x.quiz && gap(x) >= SURE; })[0];
-      return head(S.TOPICS[t], m.rated + ' of ' + m.of + ' rated · ' + open(t), sure ? start('check', sure.id) : '') + D.ratingKey() + key(RATED) + '<ul class="r-ls">' + l.map(function (x) { return rating(x); }).join('') + '</ul>';
+      return head(S.TOPICS[t], m.rated + ' of ' + m.of + ' rated · ' + open(t), step(t) || (sure ? start('check', sure.id) : '')) + D.ratingKey() + key(RATED) + '<ul class="r-ls">' + l.map(function (x) { return rating(x); }).join('') + '</ul>';
     },
     exam: function (m, t) {
       var tried = m.ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); }), rest = m.ideas.filter(function (x) { return !x.exam.of; }), next = tried.filter(function (x) { return share(x.exam) < .9; })[0] || rest[0];
@@ -129,11 +137,13 @@ window.Results = (function () {
     var b = e.target.closest('.r-pg a,.r-pg button'); if (!b) return;
     went = b.closest('.r-ms') ? '.r-ms' : b.closest('.r-ts') ? '.r-ts' : '';
     if (b.dataset.results === 'start') Run.start(S.task(b.dataset.k, b.dataset.s).run);
-    if (b.dataset.rate) setTimeout(function () { var fresh = document.createElement('div'); fresh.innerHTML = page(at.v, at.t); document.querySelector('.r-ms').innerHTML = measures(); document.querySelector('.r-ts').innerHTML = topics(); b.closest('.r-rt').querySelector('.d-conf').outerHTML = D.track('conf', b.dataset.rate * 20); document.querySelector('.r-hd').outerHTML = fresh.querySelector('.r-hd').outerHTML; ready(); });
+    if (b.dataset.rate) setTimeout(function () { var fresh = document.createElement('div'); fresh.innerHTML = page(at.v, at.ses ? 'session' : at.t, at.star); document.querySelector('.r-ms').innerHTML = measures(); document.querySelector('.r-ts').innerHTML = topics(); b.closest('.r-rt').querySelector('.d-conf').outerHTML = D.track('conf', b.dataset.rate * 20); document.querySelector('.r-hd').outerHTML = fresh.querySelector('.r-hd').outerHTML; ready(); });
   });
   /** On a phone the topics are one row that slides, so bring the one chosen into view. */
   function ready() { var n = document.querySelector('.r-ts'), a = n && n.querySelector('[aria-current]'); if (a) n.scrollLeft = a.offsetLeft - 14; }
-  addEventListener('hashchange', function () { if (!/^#results/.test(location.hash)) return; ready(); var a = went && document.querySelector(went + ' [aria-current]'); if (a) a.focus({ preventScroll: true }); went = ''; });
-  addEventListener('DOMContentLoaded', ready);
+  /** The key idea they came from: its row in the middle of the window, ready to change. */
+  function find() { var r = document.querySelector('.r-rt[aria-current]'), b = r && (r.querySelector('[aria-checked=true]') || r.querySelector('[data-rate]')); if (b) { r.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); } }
+  addEventListener('hashchange', function () { if (!/^#results/.test(location.hash)) return; ready(); var a = went && document.querySelector(went + ' [aria-current]'); if (a) a.focus({ preventScroll: true }); went = ''; find(); });
+  addEventListener('DOMContentLoaded', function () { ready(); find(); });
   return { page: page };
 })();
