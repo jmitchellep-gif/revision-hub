@@ -12,7 +12,7 @@ Change `chloe` to `sam` (new student, no results), `ella` (a little work done) o
 Students aged 14 to 16, Edexcel International GCSE Physics. Story off only.
 
 - **Home:** your approved version 2, changed since by John's comments. Each topic now has three bars out of 100: quizzes, confidence and exam questions.
-- **My results:** new since you last looked. The three measures are across the top, topics and core skills down the side, and the detail in the main panel.
+- **My results:** new since you last looked. The three measures are across the top, topics and core skills down the side, and the detail in the main panel. Clicking a key idea opens every result for it under its row, without leaving the page.
 
 | Bar | What it shows |
 | --- | --- |

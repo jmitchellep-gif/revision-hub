@@ -1,5 +1,6 @@
 /* My results (dashboard.html#results/<quiz|conf|exam>/<topic, or nothing for all>): the detail behind Home's three bars, one page for all three.
-   Its Confidence view is the one place ratings are changed: #results/conf/<topic>/<key idea> brings that idea's row up, #results/conf/session has the ideas in today's session.
+   Its Confidence view is the one place ratings are changed: #results/conf/<topic>/<key idea> brings that idea's row up,
+   the other two open every result for it under its row, without leaving the page (#results/quiz/<topic>/<key idea>); #results/conf/session has the ideas in today's session.
    Topics down the side with their result, the key ideas of the one chosen beside them, what needs work first. The figures come from Dash.facts. */
 window.Results = (function () {
   'use strict';
@@ -9,7 +10,7 @@ window.Results = (function () {
   function out(x) { return x.got + ' / ' + x.of; }
   function isQuiz(r) { return r.kind === 'Star check' || r.kind === 'Lab check' || r.kind === CosmosStars.DIAGNOSTIC; }
   function quizzes(s) { return S.onStar(s).filter(isQuiz); }
-  function to(v, t) { return '#results/' + v + (t ? '/' + t : ''); }
+  function to(v, t, id) { return '#results/' + v + (t || id ? '/' + (t || 0) : '') + (id ? '/' + id : ''); }
   /** A topic is a number, a core skill s1 to s4. */
   function of(t) { return t.charAt ? D.skill(+t.charAt(1)) : t ? D.facts(t) : whole(); }
 
@@ -26,13 +27,14 @@ window.Results = (function () {
   /* ---- the frame ---- */
   function measures() {
     var m = of(at.t);
-    return BARS.map(function (b) { return '<a href="' + to(b[0], at.t) + '"' + (b[0] === at.v ? ' aria-current="true"' : '') + '><span><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</span><b>' + figure(m, b[0]) + '</b></a>'; }).join('');
+    return BARS.map(function (b) { return '<a href="' + to(b[0], at.t, at.star) + '"' + (b[0] === at.v ? ' aria-current="true"' : '') + '><span><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</span><b>' + figure(m, b[0]) + '</b></a>'; }).join('');
   }
   function topics() {
     function link(t) { var m = of(t); return '<a href="' + to(at.v, t) + '"' + (t === at.t && !at.ses ? ' aria-current="true"' : '') + '><span>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</span><b>' + figure(m, at.v) + '</b>' + D.track(at.v, m[at.v]) + '</a>'; }
     return '<div>' + [0].concat(ALL).map(link).join('') + '</div><div class="r-sk"><h2>Core skills</h2>' + ['s1', 's2', 's3', 's4'].map(link).join('') + '</div>';
   }
   function page(v, t, star) {
+    opened = false;
     at = { v: SCALE[v] ? v : 'quiz', ses: v === 'conf' && t === 'session', star: star || '', t: /^s[1-4]$/.test(t) ? t : S.TOPICS[+t] ? +t : 0 };
     return '<main class="dsh r-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>My results</h1></div><nav class="r-ms" aria-label="Results">' + measures() + '</nav></div><div class="r-two"><nav class="r-ts" aria-label="Topics">' + topics() + '</nav><section class="r-main r-' + at.v + '">' + (at.ses ? session() : (at.t.charAt ? SKILL : at.t ? TOPIC : COURSE)[at.v](at.t && of(at.t), at.t)) + '</section></div></main>';
   }
@@ -43,8 +45,25 @@ window.Results = (function () {
   function group(title, l, side) { return l.length ? '<div class="r-gp"><h3>' + title + '</h3>' + (side || '') + '</div><ul class="r-ls">' + l.join('') + '</ul>' : ''; }
   /** One result: its name, a line about it, its bar and its marks. was: the result before, as a mark on the bar. */
   function result(o) {
-    var h = '<span class="r-nm"><b>' + esc(o.name) + '</b>' + (o.note ? '<small>' + o.note + '</small>' : '') + '</span><span class="r-br">' + D.track(at.v, o.x ? pct(o.x) : null) + (o.was ? '<i class="r-was" style="left:' + pct(o.was) + '%"></i>' : '') + '</span><span class="r-sc">' + (o.x ? out(o.x) : '') + (o.grade ? '<small>' + o.grade + '</small>' : '') + '</span>';
+    var h = '<span class="r-nm"><b>' + esc(o.name) + '</b>' + (o.note ? '<small>' + o.note + '</small>' : '') + '</span><span class="r-br">' + D.track(o.v || at.v, o.x ? pct(o.x) : null) + (o.was ? '<i class="r-was" style="left:' + pct(o.was) + '%"></i>' : '') + '</span><span class="r-sc">' + (o.x ? out(o.x) : '') + (o.grade ? '<small>' + o.grade + '</small>' : '') + '</span>';
+    if (o.more) { var on = o.more === at.star && !opened; if (on) opened = true; return '<li><button class="r-rw" data-more="' + o.more + '" aria-expanded="' + on + '">' + h + I('down') + '</button>' + (on ? every(o.more) : '') + '</li>'; }
     return '<li>' + (o.href ? '<a class="r-rw" href="' + o.href + '"' + (o.away ? ' target="_blank" rel="noopener"' : '') + '>' + h + I('go') + '</a>' : '<div class="r-rw">' + h + '</div>') + '</li>';
+  }
+  var opened = false;     // one key idea can have two rows in a list of recent results: only the first opens with the page
+  /** A question's place in its paper, from its part id: IG-PH-1P-2201-R-Q4aii is Jan 2022, Paper 1PR, Q4(a)(ii). */
+  function where(part) {
+    var m = /^IG-PH-(\dP)-(\d\d)(\d\d)(-R)?-Q(\d+)([a-h]?)([ivx]*)$/.exec(part || ''); if (!m) return 'Exam question';
+    return ({ '01': 'Jan', '06': 'June', 11: 'Nov' }[m[3]] || '') + ' 20' + m[2] + ' · Paper\u00a0' + m[1] + (m[4] ? 'R' : '') + ' · <span class="nw">Q' + m[5] + (m[6] ? '(' + m[6] + ')' : '') + (m[7] ? '(' + m[7] + ')' : '') + '</span>';
+  }
+  function asked(r, name) { return result({ name: S.date(r.t), note: (name ? esc(S.name(r.star)) + ' · ' : '') + where(r.part), x: r, href: S.examUrl(r.star) + (r.part ? '/' + r.part : ''), away: true }); }
+  /** Every result behind a row, newest first, with a way to go and work on it. id is a key idea, or a skill point such as S2.6. */
+  function every(id) {
+    var idea = S.by[id], l, go = '';
+    if (!idea) l = of(at.t).points[id].l.slice().sort(newest).map(function (r) { return asked(r, true); });
+    else if (at.v === 'exam') l = S.onStar(id).filter(function (r) { return r.kind === 'Exam question'; }).sort(newest).map(function (r) { return asked(r); });
+    else l = quizzes(id).sort(newest).map(function (r) { return result({ name: S.date(r.t), note: (r.kind === 'Star check' ? S.W.check() : r.kind === 'Lab check' ? 'Simulation quiz' : r.kind) + (r.miss && r.miss.length ? ' · lost marks on ' + r.miss.map(function (p) { return esc(S.point(p)); }).join('; ') : ''), x: r, v: 'quiz' }); });
+    if (idea) go = '<div class="r-go">' + (at.v === 'exam' ? '<a class="line" href="' + S.examUrl(id) + '" target="_blank" rel="noopener">' + (l.length ? 'More exam questions' : 'Exam questions') + '</a>' : '') + '<a class="line" href="#star/' + id + '">Revise ' + esc(S.name(id)) + '</a></div>';
+    return '<div class="r-all">' + (l.length ? '<ul>' + l.join('') + '</ul>' : '') + go + '</div>';
   }
   function start(k, s) { var x = S.task(k, s); return '<button class="gold" data-results="start" data-k="' + k + '" data-s="' + s + '">' + esc(x.title) + '</button>'; }
   function open(t) { return '<a href="#topic/' + t + '">Open ' + S.TOPICS[t] + '</a>'; }
@@ -54,7 +73,7 @@ window.Results = (function () {
   /** How far their confidence is above their latest quiz, in whole points out of 100. */
   function gap(x) { return x.conf * 20 - pct(x.quiz); }
   function rating(x, topic) {
-    return '<li class="r-rw r-rt" data-id="' + x.id + (x.id === at.star ? '" aria-current="true' : '') + '"><span class="r-nm"><a href="#star/' + x.id + '"><b>' + esc(S.name(x.id)) + '</b></a><small>' + (topic ? S.TOPICS[S.by[x.id].t] : x.quiz ? 'Quiz ' + out(x.quiz) : 'Not tried') + '</small></span><span class="r-br r-2">' + D.track('quiz', x.quiz ? pct(x.quiz) : null) + D.track('conf', x.conf ? x.conf * 20 : null) + '</span>' + Pages.rate(x.conf, x.id, true) + '</li>';
+    return '<li class="r-rw r-rt" data-id="' + x.id + (x.id === at.star ? '" aria-current="true' : '') + '"><span class="r-nm"><button data-more="' + x.id + '" aria-expanded="false"><span><b>' + esc(S.name(x.id)) + '</b><small>' + (topic ? S.TOPICS[S.by[x.id].t] : x.quiz ? 'Quiz ' + out(x.quiz) : 'Not tried') + '</small></span>' + I('down') + '</button></span><span class="r-br r-2">' + D.track('quiz', x.quiz ? pct(x.quiz) : null) + D.track('conf', x.conf ? x.conf * 20 : null) + '</span>' + Pages.rate(x.conf, x.id, true) + '</li>';
   }
   /** When rating this topic is the step a session has reached, Done takes the session on. */
   function step(t) { var g = Plan.live(), s = g && g.steps[g.i]; return s && s.k === 'rate' && s.t === t ? '<button class="blue" data-pl="rated" data-t="' + t + '">Done</button>' : ''; }
@@ -77,7 +96,7 @@ window.Results = (function () {
       var l = m.ideas.filter(function (x) { return x.quiz; }).sort(low), rest = m.ideas.filter(function (x) { return !x.quiz; });
       return head(S.TOPICS[t], m.tried + ' of ' + m.of + ' tried' + (m.due ? ' · <strong>' + m.due + ' to review</strong>' : '') + ' · ' + open(t), next(l, rest)) +
         (l.length ? key([['d-sw d-quiz', 'Latest quiz'], ['r-was', 'Quiz before']]) : '') +
-        '<ul class="r-ls">' + l.map(function (x) { var q = quizzes(x.id); return result({ name: S.name(x.id), note: (x.due ? '<strong>To review</strong> · ' : '') + S.date(x.quiz.t), x: x.quiz, was: q[q.length - 2], href: '#star/' + x.id }); }).concat(rest.map(function (x) { return result({ name: S.name(x.id), note: 'Not tried', href: '#star/' + x.id }); })).join('') + '</ul>';
+        '<ul class="r-ls">' + l.map(function (x) { var q = quizzes(x.id); return result({ name: S.name(x.id), note: (x.due ? '<strong>To review</strong> · ' : '') + S.date(x.quiz.t), x: x.quiz, was: q[q.length - 2], more: x.id }); }).concat(rest.map(function (x) { return result({ name: S.name(x.id), note: 'Not tried', more: x.id }); })).join('') + '</ul>';
     },
     conf: function (m, t) {     // surest compared with the quiz first; on a tie, the lower quiz
       function order(x) { return x.conf ? x.quiz ? gap(x) : -200 : -300; }
@@ -89,7 +108,7 @@ window.Results = (function () {
       var q = tried.reduce(function (o, x) { return { got: o.got + x.exam.got, of: o.of + x.exam.of }; }, { got: 0, of: 0 }), tests = D.tests().filter(function (x) { return x.topic === t && !x.url; }).map(sat);
       return head(S.TOPICS[t], open(t), next ? ask(next.id) : '') +
         group('School tests', tests) + group('Papers', S.papers(t).map(function (p) { return p.last ? sat({ name: p.name, got: p.last.got, of: p.last.of, t: p.last.t, url: p.url }) : result({ name: p.name, note: p.marks + ' marks · ' + p.mins + ' minutes', href: p.url, away: true }); })) +
-        group('Questions', tried.map(function (x) { return result({ name: S.name(x.id), note: S.date(x.exam.t), x: x.exam, href: S.examUrl(x.id), away: true }); }).concat(rest.map(function (x) { return result({ name: S.name(x.id), note: 'Not tried', href: S.examUrl(x.id), away: true }); })), q.of ? '<b>' + out(q) + ' marks</b>' : '');
+        group('Questions', tried.map(function (x) { return result({ name: S.name(x.id), note: S.date(x.exam.t), x: x.exam, more: x.id }); }).concat(rest.map(function (x) { return result({ name: S.name(x.id), note: 'Not tried', more: x.id }); })), q.of ? '<b>' + out(q) + ' marks</b>' : '');
     }
   };
   function ask(s) { return '<a class="gold" href="' + S.examUrl(s) + '" target="_blank" rel="noopener">Exam questions on ' + esc(S.name(s)) + '</a>'; }
@@ -109,7 +128,7 @@ window.Results = (function () {
     exam: function (m, t) {
       var pre = 'S' + t.charAt(1) + '.', ids = Object.keys(SKILL_POINTS).filter(function (p) { return p.indexOf(pre) === 0; }), on = ids.filter(function (p) { return m.points[p]; }).sort(function (a, b) { return share(m.points[a]) - share(m.points[b]); });
       return head(S.SKILLS[t.charAt(1) - 1], m.n ? out(m.marks) + ' marks on ' + m.n + (m.n === 1 ? ' question' : ' questions') : 'No marks yet', t === 's2' ? LESSON : '') + '<ul class="r-ls">' +
-        on.map(function (p) { var x = m.points[p]; return result({ name: SKILL_POINTS[p], note: x.n + (x.n === 1 ? ' question' : ' questions') + (x.lost ? ' · lost marks on ' + esc(S.name(x.lost)) : ' · ' + S.date(x.t)), x: x, href: S.examUrl(x.lost || x.star) + (x.part ? '/' + x.part : ''), away: true }); }).concat(ids.filter(function (p) { return !m.points[p]; }).map(function (p) { return result({ name: SKILL_POINTS[p], note: 'Not tried' }); })).join('') + '</ul>';
+        on.map(function (p) { var x = m.points[p]; return result({ name: SKILL_POINTS[p], note: x.n + (x.n === 1 ? ' question' : ' questions') + (x.lost ? ' · lost marks on ' + esc(S.name(x.lost)) : ' · ' + S.date(x.t)), x: x, more: p }); }).concat(ids.filter(function (p) { return !m.points[p]; }).map(function (p) { return result({ name: SKILL_POINTS[p], note: 'Not tried' }); })).join('') + '</ul>';
     }
   };
 
@@ -117,7 +136,7 @@ window.Results = (function () {
     quiz: function () {
       var l = [].concat.apply([], S.STARS.map(function (s) { var q = quizzes(s.id); return q.map(function (r, i) { return { r: r, was: q[i - 1], s: s }; }); })).sort(function (a, b) { return b.r.t - a.r.t; }).slice(0, 10);
       var all = whole().ideas;
-      return head('Most recent quizzes', '', next(all.filter(function (x) { return x.quiz; }).sort(low), all.filter(function (x) { return !x.quiz; }))) + (l.length ? key([['d-sw d-quiz', 'Score'], ['r-was', 'Quiz before']]) + '<ul class="r-ls">' + l.map(function (x) { return result({ name: S.name(x.s.id), note: S.TOPICS[x.s.t] + ' · ' + S.date(x.r.t), x: x.r, was: x.was, href: '#star/' + x.s.id }); }).join('') + '</ul>' : empty('No quizzes yet'));
+      return head('Most recent quizzes', '', next(all.filter(function (x) { return x.quiz; }).sort(low), all.filter(function (x) { return !x.quiz; }))) + (l.length ? key([['d-sw d-quiz', 'Score'], ['r-was', 'Quiz before']]) + '<ul class="r-ls">' + l.map(function (x) { return result({ name: S.name(x.s.id), note: S.TOPICS[x.s.t] + ' · ' + S.date(x.r.t), x: x.r, was: x.was, more: x.s.id }); }).join('') + '</ul>' : empty('No quizzes yet'));
     },
     conf: function () {
       var l = whole().ideas.filter(function (x) { return x.conf && x.quiz; }), over = l.filter(function (x) { return gap(x) >= SURE; }).sort(function (a, b) { return gap(b) - gap(a) || pct(a.quiz) - pct(b.quiz); }).slice(0, 5), under = l.filter(function (x) { return gap(x) <= -UNSURE; }).sort(function (a, b) { return gap(a) - gap(b); }).slice(0, 5);
@@ -127,7 +146,7 @@ window.Results = (function () {
     exam: function () {
       var l = D.tests().sort(newest), a = D.average(), q = [].concat.apply([], S.STARS.map(function (s) { return S.onStar(s.id).filter(function (r) { return r.kind === 'Exam question'; }); })).sort(newest).slice(0, 6);
       return head('Exams and papers', a ? 'Average grade ' + a.grade + ' · estimated' + (S.mine.target ? ' · target ' + S.mine.target : '') : '', ask((whole().ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); })[0] || { id: S.STARS[0].id }).id)) + (l.length ? '<ul class="r-ls">' + l.map(sat).join('') + '</ul>' : empty('No exams yet')) +
-        group('Recent questions', q.map(function (r) { return result({ name: S.name(r.star), note: S.TOPICS[S.by[r.star].t] + ' · ' + S.date(r.t), x: r, href: S.examUrl(r.star), away: true }); }));
+        group('Recent questions', q.map(function (r) { return result({ name: S.name(r.star), note: S.TOPICS[S.by[r.star].t] + ' · ' + S.date(r.t), x: r, more: r.star }); }));
     }
   };
 
@@ -137,13 +156,22 @@ window.Results = (function () {
     var b = e.target.closest('.r-pg a,.r-pg button'); if (!b) return;
     went = b.closest('.r-ms') ? '.r-ms' : b.closest('.r-ts') ? '.r-ts' : '';
     if (b.dataset.results === 'start') Run.start(S.task(b.dataset.k, b.dataset.s).run);
+    if (b.dataset.more) more(b);
     if (b.dataset.rate) setTimeout(function () { var fresh = document.createElement('div'); fresh.innerHTML = page(at.v, at.ses ? 'session' : at.t, at.star); document.querySelector('.r-ms').innerHTML = measures(); document.querySelector('.r-ts').innerHTML = topics(); b.closest('.r-rt').querySelector('.d-conf').outerHTML = D.track('conf', b.dataset.rate * 20); document.querySelector('.r-hd').outerHTML = fresh.querySelector('.r-hd').outerHTML; ready(); });
   });
+  /** Open or close the results behind a row. The address keeps the one opened last, so Back and the other two measures come back to it. */
+  function more(b) {
+    var li = b.closest('li'), on = b.getAttribute('aria-expanded') !== 'true', id = b.dataset.more, all = li.querySelector('.r-all');
+    b.setAttribute('aria-expanded', on); if (all) all.remove(); if (on) { li.insertAdjacentHTML('beforeend', every(id)); li.scrollIntoView({ block: 'nearest' }); }
+    if (at.ses) return;
+    at.star = on ? id : ''; history.replaceState(null, '', to(at.v, at.t, at.star)); document.querySelector('.r-ms').innerHTML = measures();
+  }
   /** On a phone the topics are one row that slides, so bring the one chosen into view. */
   function ready() { var n = document.querySelector('.r-ts'), a = n && n.querySelector('[aria-current]'); if (a) n.scrollLeft = a.offsetLeft - 14; }
   /** The key idea they came from: its row in the middle of the window, ready to change. */
-  function find() { var r = document.querySelector('.r-rt[aria-current]'), b = r && (r.querySelector('[aria-checked=true]') || r.querySelector('[data-rate]')); if (b) { r.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); } }
-  addEventListener('hashchange', function () { if (!/^#results/.test(location.hash)) return; ready(); var a = went && document.querySelector(went + ' [aria-current]'); if (a) a.focus({ preventScroll: true }); went = ''; find(); });
+  function find() { var r = document.querySelector('.r-rt[aria-current]'), b = r && (r.querySelector('[aria-checked=true]') || r.querySelector('[data-rate]')); if (b) { r.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); }
+    var o = document.querySelector('button.r-rw[aria-expanded=true]'); if (o) { o.parentNode.scrollIntoView({ block: 'nearest' }); if (!went) o.focus({ preventScroll: true }); } }
+  addEventListener('hashchange', function () { if (!/^#results/.test(location.hash)) return; ready(); var a = went && document.querySelector(went + ' [aria-current]'); if (a) a.focus({ preventScroll: true }); find(); went = ''; });
   addEventListener('DOMContentLoaded', function () { ready(); find(); });
   return { page: page };
 })();
