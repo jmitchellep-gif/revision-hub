@@ -88,8 +88,11 @@ window.GalaxyMap = (function () {
     }
     var R = Math.max(4.5, Math.min(6.5, s * 3.6)), links = [];
     /* the topics' key ideas, each at its own spot in its painted arm */
+    /* two arm stars that would touch on screen are eased apart, each half the shortfall, so both can be seen and pointed at; no other star moves */
+    var SQ = {}, ids = Object.keys(XY); ids.forEach(function (k) { SQ[k] = P(XY[k][0], XY[k][1]); });
+    for (var pass = 0; pass < 3; pass++) for (var i = 0; i < ids.length; i++) for (var j = i + 1; j < ids.length; j++) { var A = SQ[ids[i]], B = SQ[ids[j]], dx = B[0] - A[0], dy = B[1] - A[1], dd = Math.hypot(dx, dy) || .01, need = 2 * R + 6; if (dd < need) { var u = (need - dd) / 2 / dd; A[0] -= dx * u; A[1] -= dy * u; B[0] += dx * u; B[1] += dy * u; } }
     (data.topics || []).forEach(function (T) {
-      T.ideas.forEach(function (x) { var p = XY[x.id]; if (!p) return; var q = P(p[0], p[1]); mark(ctx, q[0], q[1], R, x.state, x.due); links.push('<a class="gm-p" href="#map/' + T.t + '/' + x.id + '" data-id="' + x.id + '" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" aria-label="' + esc(x.name) + '"></a>'); });
+      T.ideas.forEach(function (x) { var p = XY[x.id]; if (!p) return; var q = SQ[x.id]; mark(ctx, q[0], q[1], R, x.state, x.due); links.push('<a class="gm-p" href="#map/' + T.t + '/' + x.id + '" data-id="' + x.id + '" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" aria-label="' + esc(x.name) + '"></a>'); });
     });
     /* the core's 15 stars, in a small spiral */
     var RC = Math.max(4, R * .85), DC = 2 * RC + 7, cs = coreSpots(data.skills || [], DC, s), ext = 0; cs.forEach(function (c) { ext = Math.max(ext, Math.hypot(c.px - CORE[0], c.py - CORE[1]) * s); });
