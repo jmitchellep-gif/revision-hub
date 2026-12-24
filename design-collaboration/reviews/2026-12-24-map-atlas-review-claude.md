@@ -41,4 +41,11 @@ Before building, ChatGPT should do one more round:
 - the core skills and panel fitting at 1180 × 700;
 - the main action in amber, with no × and no "CONTINUE" label.
 
-Whether it builds on our real data as drawn: asked "Design a clearer student view" (answer to follow).
+## Can it be built on our real data? ("Design a clearer student view", 24 Dec)
+
+Yes, with one gap.
+- **Counts per topic:** ready. Physics 16, 12, 10, 8, 10, 8, 8, 9 (81); Double Award 12, 9, 8, 7, 8, 6, 8, 6 (64). Close the gaps on Double Award rather than leave blank places (a blank looks like something missing).
+- **Core skills: the gap.** No single strong/started status exists; we have quiz, confidence and exam percentages per skill, with results on its separate points. A dot would be invented: show the percentages, or John agrees a rule first.
+- **"Continue":** the next step can be Learn, a check in the simulation, a 10-question check, a quick check or a review, so the button's words must say which. "Continue" only fits something left half done.
+- **Panel buttons:** all have somewhere to go, but Topic notes, Flashcards and the diagnostic exist for Radioactivity only, and simulations for Forces, Electricity and Radioactivity.
+- **Clashes with today's build:** the atlas panel has no quick check, topic review or Make a test (John asked for the topic review, whole-topic quiz and exam test inside each topic); it offers no choices for one key idea (ours: Learn, Quiz, Exam questions, Simulation); "Diagnostic test" shows on a topic with six strong ideas (ours: only before anything is tried, in the quick check's place).
