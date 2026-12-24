@@ -280,7 +280,7 @@ function recall(){const r=S.map,all=D.map.flatMap((b,i)=>b.slice(1).map((_,j)=>i
 function level(){if(innerWidth<761)return;const[L,R]=$('.l-fn').children,bottom=e=>e.lastElementChild?e.lastElementChild.getBoundingClientRect().bottom:0;[...R.querySelectorAll('.l-fq,.l-fr')].forEach(e=>{R.removeChild(e);const l=bottom(L),r=bottom(R);(l<r?L:R).append(e)})}
 /* the flashcards take their definitions from the full notes, so the words are the same in both places */
 function shared(t){const N=window.COSMOS_TOPIC_NOTES?.[t],T=COSMOS_NOTES[t];if(!N||!T||T.merged)return;T.merged=1;
- N.sections.forEach(x=>{const i=T.ready.indexOf(x.star);if(i<0)return;if(!T.map[i][0])T.map[i][0]=x.name;(x.definitions||[]).filter(d=>d.q&&!T.together.includes(d.id)).forEach(d=>{const c=[i,d.q,d.text,...(d.not?[d.not]:[])],k=T.cards.findIndex(o=>o[1]===d.q);
+ N.sections.forEach(x=>{const i=T.ready.indexOf(x.star);if(i<0)return;if(!T.map[i][0])T.map[i][0]=x.name.replace(/\S+ = \S+/g,q=>q.replace(/ /g,'\u00a0'));(x.definitions||[]).filter(d=>d.q&&!T.together.includes(d.id)).forEach(d=>{const c=[i,d.q,d.text,...(d.not?[d.not]:[])],k=T.cards.findIndex(o=>o[1]===d.q);
 if(k>=0)T.cards.splice(k,1);const own=T.lessons===false?new Set(x.definitions.map(o=>o.q)):null,n=T.cards.findIndex(o=>o[0]>i||own&&o[0]===i&&!own.has(o[1]));      // a topic with no lessons asks what a word means before it uses it
 T.cards.splice(n<0?T.cards.length:n,0,c)})})}
 function page(k,t){run=null;shared(t);D=COSMOS_NOTES[t];here=k;S=pages[t]=pages[t]||{t,cards:{set:0,0:{},1:{}},map:{mode:0,open:{},marks:{}},write:null};return frame()}

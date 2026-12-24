@@ -644,3 +644,6 @@ dialog.lrn.l-wide{width:min(1160px,calc(100vw - 24px))!important}
 /* phones: two rows of buttons, so more of the notes shows */
 @media(max-width:760px){.lrn .l-nbox .l-acts:has(#nn){display:flex;flex-wrap:wrap;gap:10px}.lrn .l-nbox .l-acts #nw{order:-1;flex:1 0 100%}.lrn .l-nbox .l-acts #nn,.lrn .l-nbox .l-acts #nd,.lrn .l-nbox .l-acts #quiz{flex:1 1 0;min-height:48px;padding:8px 6px;justify-content:center;text-align:center;white-space:nowrap}.lrn .l-nbox #nn span{display:none}}
 .lrn #nn{gap:0}
+.lrn .l-mem h2{white-space:normal}.lrn .l-mem h2 span{white-space:nowrap}
+@media(min-width:761px){.lrn .l-cmp:not(.l-lots) .l-three>div{grid-template-columns:134px minmax(0,1fr)}}
+@media(max-width:760px){.lrn .l-full .l-fe{font-size:16px;letter-spacing:-.03em}.lrn mark{padding-inline:0}.lrn .l-nts.l-lots>div{columns:1}}

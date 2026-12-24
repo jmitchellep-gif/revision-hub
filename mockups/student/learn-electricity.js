@@ -1,24 +1,23 @@
-/* Electricity: the map, the points for "Write what you remember" and the flashcards, for learn.js. The full notes and the definitions are in notes/electricity.js.
-   One entry for each star, in the order of the map; its name on the map is the one in the notes. A star that is Physics only is left out for Double Award, so the numbers of the sections always match. */
+/* Electricity: the map, the points for "Write what you remember" and the flashcards (learn-topic.js). The full notes and the definitions are in notes/electricity.js. */
 {
-const eq=t=>t.replace(/ /g,'&nbsp;');      // an equation stays on one line
-const ALL=[
+const eq=LEARN_EQ;
+LEARN_TOPIC(2,[
 {star:'S13',
- map:[['current','rate of flow of charge'],['charge',eq('Q = I × t')],['in metals','a flow of electrons, which are negative'],['d.c. and a.c.','one direction; keeps changing direction']],
- points:[['Current','The rate of flow of charge'],['Current',eq('Q = I × t')+', with the time in seconds'],['Current','1 A is 1 C of charge each second'],
+ map:[['current','rate of flow of charge'],['time in '+eq('Q = I × t'),'in seconds'],['in metals','a flow of electrons, which are negative'],['d.c. and a.c.','one direction; keeps changing direction']],
+ points:[['Current','The rate of flow of charge'],['Current','1 A is 1 C of charge each second'],
   ['Metals','The current is a flow of electrons'],['Metals','Electrons are negative, so they flow from negative to positive'],
   ['Supply','Direct current passes in one direction only (cell, battery)'],['Supply','Alternating current keeps changing direction (mains)']],
- cards:[['What is the equation linking charge, current and time?',eq('Q = I × t')+', with the charge in coulombs, the current in amperes and the time in seconds.'],
+ cards:[['What units do charge, current and time need in '+eq('Q = I × t')+'?','Coulombs, amperes and seconds.'],
   ['In a metal wire, what moves to make the current?','Electrons, which are negatively charged.']]},
 {star:'S14',
- map:[['voltage','energy transferred per unit charge'],['one volt','one joule per coulomb'],['energy',eq('E = Q × V')]],
- points:[['Voltage','The energy transferred per unit charge passed'],['Voltage','1 V is 1 J per coulomb'],['Energy',eq('E = Q × V')]],
- cards:[['What is one volt?','One joule per coulomb.'],['What is the equation linking energy transferred, charge and voltage?',eq('E = Q × V')+', with the energy in joules, the charge in coulombs and the voltage in volts.']]},
+ map:[['voltage','energy transferred per unit charge'],['one volt','one joule per coulomb'],['6 V across a lamp','6 J from each coulomb']],
+ points:[['Voltage','The energy transferred per unit charge passed'],['Voltage','1 V is 1 J per coulomb'],['Energy','Charge transfers energy as it passes through a component']],
+ cards:[['What is one volt?','One joule per coulomb.'],['The voltage across a lamp is 6 V. How much energy does each coulomb transfer to it?','6 J, because 1 V is 1 J per coulomb.']]},
 {star:'S15',
- map:[['equation',eq('V = I × R')],['cause','electrons collide with metal ions'],['ammeter','in series'],['voltmeter','in parallel, across the component']],
+ map:[['larger resistance','smaller current, for the same voltage'],['cause','electrons collide with metal ions'],['ammeter','in series'],['voltmeter','in parallel, across the component']],
  points:[['Resistance','How difficult it is for current to pass through'],['Resistance','Electrons collide with the metal ions'],['Resistance','A longer wire has a larger resistance'],
-  ['Equation',eq('V = I × R')],['Equation','Same voltage: a larger resistance gives a smaller current'],['Meters','Ammeter in series'],['Meters','Voltmeter in parallel, across the component']],
- cards:[['What is the equation linking voltage, current and resistance?',eq('V = I × R')+', with the voltage in volts, the current in amperes and the resistance in ohms.'],
+  ['Current','Same voltage: a larger resistance gives a smaller current'],['Meters','Ammeter in series'],['Meters','Voltmeter in parallel, across the component']],
+ cards:[['You are finding the resistance of one component in a series circuit. Which voltage do you use in '+eq('V = I × R')+'?','The voltage across that component.','The voltage of the battery'],
   ['Why does a metal wire have resistance?','The electrons collide with the metal ions, which makes it harder for the charge to flow.'],
   ['How are an ammeter and a voltmeter connected?','The ammeter goes in series. The voltmeter goes in parallel, across the component.']]},
 {star:'S16',
@@ -43,7 +42,7 @@ const ALL=[
   ['How do you find the total resistance of resistors in series?','Add their resistances: '+eq('R = R₁ + R₂')+'.'],
   ['A component is added in series. What happens to the current?','It decreases, because the total resistance increases.'],['How can you show that there is a current in a circuit?','Put a lamp or an LED in the circuit. It lights when there is a current.']]},
 {star:'S19',
- map:[['voltage','the same across every branch'],['junction','current in = current out'],['extra branch','total resistance decreases'],['house lights','own switch; full mains voltage']],
+ map:[['voltage','the same across every branch'],['junction','current in equals current out'],['extra branch','total resistance decreases'],['house lights','own switch; full mains voltage']],
  points:[['Voltage','The same across every branch'],['Current','At a junction, current in equals current out'],['Current','It is conserved: charge can’t be lost at a junction'],
   ['Resistance','An extra branch decreases the total resistance'],['Resistance','The total current increases'],
   ['Lights','Each lamp has the full mains voltage'],['Lights','Each lamp has its own switch'],['Lights','If one lamp breaks, the others stay on']],
@@ -52,11 +51,10 @@ const ALL=[
   ['A resistor is added in parallel. What happens to the total resistance?','It decreases, because there is an extra path for the charge.']],
  long:[['Lights in a house','Explain why the lamps in a house are connected in parallel, not in series. (3&nbsp;marks)',['Each lamp has the full mains voltage','Each lamp can be switched on and off on its own','If one lamp breaks, the others stay on']]]},
 {star:'S20',
- map:[['power',eq('P = I × V')],['energy',eq('E = I × V × t')],['heating','electrons make the ions vibrate more'],['fuse','next size above the normal current']],
- points:[['Power','The rate of energy transfer'],['Power',eq('P = I × V')],['Energy',eq('E = I × V × t')+', with the time in seconds'],
+ map:[['power','rate of energy transfer, in W'],['time in '+eq('E = I × V × t'),'in seconds'],['heating','electrons make the ions vibrate more'],['fuse','next size above the normal current']],
+ points:[['Power','The rate of energy transfer'],['Power','Measured in watts (W)'],
   ['Heating','Electrons collide with the metal ions'],['Heating','The ions vibrate more, so the resistor gets hotter'],['Fuse','The next size above the normal current: 3 A, 5 A or 13 A']],
- cards:[['What is the equation linking power, current and voltage?',eq('P = I × V')+', with the power in watts, the current in amperes and the voltage in volts.'],
-  ['What is the equation linking energy transferred, current, voltage and time?',eq('E = I × V × t')+', with the time in seconds.'],
+ cards:[['What unit must the time be in for '+eq('E = I × V × t')+'?','Seconds. Change minutes or hours to seconds first.'],
   ['Why does a resistor get hot when there is a current in it?','Electrons collide with the metal ions, so the ions vibrate more.','“Friction”'],
   ['The normal current in a kettle is 9.6 A. Which fuse does it need: 3 A, 5 A or 13 A?','13 A. It is the next size above the normal current, so it doesn’t melt in normal use.']]},
 {star:'S21',
@@ -86,8 +84,5 @@ const ALL=[
   ['Uses','Inkjet printer: a voltage between plates moves charged drops'],['Uses','Paint spray: like charges repel, so the coat is even'],['Uses','Photocopier: toner is attracted to charged parts of a drum']],
  cards:[['Why is an aircraft earthed while it is fuelled?','Charge flows away to the ground, so none builds up and there is no spark.','“It makes it safe”'],
   ['Why do charged drops of paint spread out?','They all have the same charge, so they repel each other.']],
- long:[['Fuelling an aircraft','Explain why static electricity can be dangerous when an aircraft is fuelled. (3&nbsp;marks)',['Fuel rubs against the pipe, so charge builds up','The charge can cause a spark','The spark can ignite the fuel vapour, causing a fire or an explosion']]]}];
-const on=ALL.filter(x=>!x.only||x.only===LK_ROUTE),n=on.length,by=k=>on.flatMap((x,i)=>(x[k]||[]).map(c=>[i,...c]));
-(window.COSMOS_NOTES=window.COSMOS_NOTES||{})[2]={art:'img/topic-2-big.webp',square:true,left:Math.ceil(n/2),thirds:[0,Math.ceil(n/3),Math.ceil(2*n/3)],ready:on.map(x=>x.star),lessons:false,
- map:on.map(x=>['',...x.map]),points:on.map(x=>x.points),cards:by('cards'),long:by('long'),together:[],beside:{},calc:{}};
+ long:[['Fuelling an aircraft','Explain why static electricity can be dangerous when an aircraft is fuelled. (3&nbsp;marks)',['Fuel rubs against the pipe, so charge builds up','The charge can cause a spark','The spark can ignite the fuel vapour, causing a fire or an explosion']]]}]);
 }
