@@ -28,7 +28,7 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 | 13 | Maya (exam-ready) | Colour galaxy | Five arms finished, core bright from her core skills | Demo: Finish a topic | Works; moment ends on the book that arm earns (a book comes when every star on an arm is lit) |
 | 14 | Maya | Collection (field cabin / Collection) | 7 books, 8 artefacts, quote cards earned | A book | Shelf works; book opening and card packs owned by strand 5 |
 | 15 | Maya | Story mode off (`home-plain.html`) | Same student as a plain revision tool, no game | Story mode on | Works |
-| 15a | Chloe | New student dashboard (`mockups/student/dashboard.html?as=chloe`, "Student dashboard" on the front page) | The newer student view: a suggested revision session, every topic and the core skills on one page, with Map, Exams and My results tabs | Back | Works (the student view strand owns it). Whether it replaces Home or story off is John's decision |
+| 15a | Chloe | New student dashboard (`mockups/student/dashboard.html?as=chloe`, "Student dashboard" on the front page) | The newer student view: a suggested revision session, every topic and the core skills on one page, with Map, Exams and My results tabs | "Front page" in the student's menu (the round letter button, top right) | Works (the student view strand owns it). Whether it replaces Home or story off is John's decision |
 | 16 | Teacher | Teacher view (`hub/demo.html`) | A made-up class: each student's progress by topic, who needs a look | Back | Works (strand 8 owns it) |
 | 17 | none | Closing (`moment.html?m=closing`) | A finished galaxy in full colour, then the Pale Blue Dot, then the Cosmos name | Continue | Works; Sagan's words and reading appear once John supplies them |
 
