@@ -178,6 +178,9 @@ HELD = {k: v for k, v in json.load(open(P("data/exam/held-back.json"), encoding=
 MEASURE = re.compile(r"\b(?:[Mm]easure|protractor|ruler)\b.*\b(?:diagram|photograph|figure|angle|length|distance|diameter|wavelength)|\b[Uu]se (?:a|your) (?:ruler|protractor)", re.S)
 
 
+WRITE_AND_DRAW = re.compile(r"drawing|oscilloscope")   # held reasons that still need paper (written and drawn, or a doubled picture)
+
+
 def why_not(p, blocks, parts):
     """None if the part can be served now, else the reason it can't."""
     if p["id"] in HELD:
@@ -476,14 +479,20 @@ def main(topics):
                         rec = part_record(p, r, blocks, s["id"] if s else "", KW.get(s["t"]) if s else None, ANS[s["t"]] if s else {}, {})
                     except Exception:
                         rec = None
+                    built = rec
                     if rec is None:   # a picture we don't have: the question's words only, the picture is on the printed paper
                         rec = {"id": p["id"], "star": s["id"] if s else "", "spec": r["spec_primary"].replace("4PH1:", "P"), "paper": paper_name(paper),
                                "pp": re.match(r"IG-PH-(\dP)", paper).group(1), "label": p["label"], "marks": int(p["marks"]), "cmd": p["tags"].get("command_word", ""),
                                "type": p["tags"].get("question_type", ""), "stem": "", "text": re.sub(r"\[\[fig:[^\]]*\]\]", "", p["text"] or "").strip(),
                                "opts": [], "key": "", "prev": [], "ms": split_points(p["ms"]), "accepted": [], "rejected": [], "po": False, "kw": None, "ans": None, "sk": SKILLS.get(p["id"], []), "cause": {},
                                "er": {"comment": "", "band": "", "errors": []}}
-                    rec["onpaper"] = True; rec["opts"] = []; rec["key"] = ""; rec["ans"] = None
-                    rec["why"] = why_not(p, blocks, parts) or "figure"
+                    why = why_not(p, blocks, parts) or "figure"
+                    # held back by hand for its set-up or scheme layout, a written part is still written in a box here:
+                    # on the whole paper the set-up is above it, and it is self-marked anyway (the check, 24 Dec: the
+                    # Antares part said "Answer on paper")
+                    typed = why == "held back by hand" and built and not built.get("onpaper") and not WRITE_AND_DRAW.search(HELD.get(p["id"], ""))
+                    rec["onpaper"] = not typed; rec["opts"] = rec["opts"] if typed and rec.get("key") else []; rec["key"] = rec["key"] if typed else ""; rec["ans"] = None
+                    rec["why"] = why
                 rec["prev"] = []   # earlier parts are above it on the paper; their answers are never given
                 rec["print"] = {"pre": [ptext(bl) for bl in pblocks if last < at(bl) <= at(p)], "text": ptext(p)}
                 last = at(p)

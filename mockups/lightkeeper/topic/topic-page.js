@@ -373,3 +373,16 @@ document.addEventListener("click", function(e){
   var busy = false, run = function(){ if (busy) return; busy = true; ["main", "nav"].forEach(function(id){ var e = document.getElementById(id); if (e) walk(e); }); busy = false; };
   var mo = new MutationObserver(function(){ mo.disconnect(); run(); start(); }), start = function(){ ["main", "nav"].forEach(function(id){ var e = document.getElementById(id); if (e) mo.observe(e, {childList: true, subtree: true, characterData: true}); }); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ run(); start(); }); else { run(); start(); } })();
+
+/* The exam equation list in the tools drawer (tools.js, shared): a word equation stays on one line (John, 24 Dec: "any
+   equations always must be on one line"; the exam paper check found the v² = u² + 2as line in two). A line too wide
+   for the drawer is set smaller, down to 14px; past that the line scrolls sideways in its box, still on one line. */
+(function(){
+  function fit(){ var d = document.getElementById("ltDrawer"); if (!d) return;
+    d.querySelectorAll(".pbk td.pw, .pbk td[colspan]").forEach(function(td){ if (!/=/.test(td.textContent)) return;
+      td.style.whiteSpace = "nowrap"; td.style.fontSize = "";
+      var w = td.clientWidth - 12, full = td.scrollWidth - 12, fs = parseFloat(getComputedStyle(td).fontSize);
+      if (full > w && w > 0) td.style.fontSize = Math.max(14, Math.floor(fs * w / full * 10) / 10) + "px"; }); }
+  var t = null, later = function(){ clearTimeout(t); t = setTimeout(fit, 30); };
+  new MutationObserver(later).observe(document.documentElement, {childList: true, subtree: true});
+  addEventListener("resize", later); })();

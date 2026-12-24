@@ -746,7 +746,7 @@ var RV = null, RVS = {};   // the test on screen; the topic review and the paper
 function extraTime(){ try { var p = JSON.parse(localStorage.getItem("lk-profile")) || {}; return !!p.extra; } catch (e) { return false; } }
 // extra time as a fraction: the profile's own amount when it has one (extraPct), else 25%
 function extraPct(){ try { var p = JSON.parse(localStorage.getItem("lk-profile")) || {}; return p.extra ? (+p.extraPct > 0 ? +p.extraPct : 25) : 0; } catch (e) { return 0; } }
-function setExtra(v){ try { var p = JSON.parse(localStorage.getItem("lk-profile")) || {}; p.extra = !!v; localStorage.setItem("lk-profile", JSON.stringify(p)); } catch (e) {} }
+function setExtra(pct){ try { var p = JSON.parse(localStorage.getItem("lk-profile")) || {}; p.extra = pct > 0; if (pct > 0) p.extraPct = pct; localStorage.setItem("lk-profile", JSON.stringify(p)); } catch (e) {} }
 function buildReview(){
   var A = [];
   S.forEach(function(s){ s.pts.forEach(function(pt){
@@ -922,7 +922,7 @@ function timeLine(){
 }
 function reviewClick(e){
   var t;
-  if (e.target.closest("[data-extra]")){ setExtra(e.target.closest("[data-extra]").checked); if (RV && RV.kind === "paper") renderPaperIntro(); else renderReviewIntro(); return; }
+  if (e.target.closest("[data-extra]")){ setExtra(+e.target.closest("[data-extra]").dataset.extra); if (RV && RV.kind === "paper") renderPaperIntro(); else renderReviewIntro(); return; }
   if (e.target.closest("[data-ready]") && !e.target.closest("[data-start]")){ readyCard(); return; }
   if (e.target.closest("[data-start]")){ var rc = document.getElementById("readyCard"); if (rc) rc.classList.remove("open"); RV.started = Date.now(); RV.endAt = RV.started + reviewSecs() * 1000; RV.pauseMs = 0; if (RV.test && TEST.untimed) RV.off = RV.everOff = true; renderReviewTest(); window.scrollTo(0, 0); return; }
   if (e.target.closest("[data-gwhy]")){ RV.why = !RV.why; keepScroll(renderReviewResults); return; }
@@ -995,7 +995,10 @@ function buildPaper(){
   if (total !== d.marks) console.warn("papers.js says " + d.marks + " marks for " + d.id + "; its parts add up to " + total);
   return {kind: "paper", whole: !!d.whole, test: !!d.test, id: d.id, title: d.name, A: [], B: B, qs: qs, total: total, mins: examMins(total, d.id), started: null, endAt: null, submitted: false, timer: null};
 }
-function xtLabel(x){ return '<label class="xt"><input type="checkbox" data-extra' + (x ? " checked" : "") + '> I get extra time (' + (extraPct() || 25) + '% more)</label>'; }
+// extra time: the same choice as Extra time in the student's menu (None, 25%, 50% or their own amount), kept in one place,
+// lk-profile (the check, 24 Dec: a tick box here and a setting there were two controls for one thing)
+function xtLabel(){ var x = extraPct(), l = [0, 25, 50]; if (l.indexOf(x) < 0) l.push(x);
+  return '<div class="xt"><span>Extra time</span><div class="ltseg xtseg" role="group" aria-label="Extra time">' + l.map(function(v){ return '<button type="button" data-extra="' + v + '" aria-pressed="' + (v === x) + '">' + (v ? v + '%' : 'None') + '</button>'; }).join("") + '</div></div>'; }
 /* Before a paper or test starts (John, 24 Dec): what to have ready. Paper only when parts are answered on paper; a ruler
    and pencil when something is drawn or measured; a protractor only when an angle is measured; the website's own
    calculator and equation sheet open from here. The same centred card as the rest of the site: no ×, it closes on
@@ -1013,7 +1016,7 @@ function closeKit(m, back){ m.classList.remove("open"); var b = back && document
 function readyCard(){
   if (window.LKT && LKT.close) LKT.close();
   var k = kitFor(), m = document.getElementById("readyCard"), L = [];
-  if (k.paper) L.push('<li><b>Paper</b><span>for the ' + k.paper + ' part' + (k.paper === 1 ? '' : 's') + ' answered on paper</span></li>');
+  if (k.paper) L.push('<li><b>Paper</b><span>for the ' + (k.paper === 1 ? 'one part' : k.paper + ' parts') + ' you draw or write on paper, then mark with the mark scheme</span></li>');
   L.push('<li><b>A pen or pencil' + (k.draw ? ', and a ruler' : '') + '</b></li>');
 
   var sh = sheetParts().length;
@@ -1037,7 +1040,7 @@ function renderPaperIntro(){
   var x = extraTime();
   $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + (RV.test ? RV.qs.length + ' exam questions · ' + (TEST.untimed ? 'untimed' : 'timed') : RV.whole ? 'The whole paper · timed' : RV.qs.length + ' questions from past papers · timed') + '</div></div></div>' +
     '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.qs.length + '</b><span>exam questions</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div>' + (RV.test && TEST.untimed ? '' : '<div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes' + (x ? ', with your extra time' : '') + '</span></div>') + '' +
-    (RV.whole && WHOLE && kitFor().paper ? '<div class="stat"><b>' + kitFor().paper + '</b><span>' + (kitFor().paper === 1 ? 'part' : 'parts') + ' answered on paper</span></div>' : '') + '</div>' +
+    '' + '</div>' +   // parts done on paper are named in "You will need" (the check, 24 Dec: a count here was hard to follow)
     (RV.test && TEST.untimed ? '<p>No clock. You mark the written answers yourself afterwards.</p>'
       : '<p>' + (RV.whole && !RV.test ? 'Timed as in the real exam.' : 'Timed at the real papers\u2019 rate.') + ' You can pause the timer or turn it off. Afterwards you mark your written answers, with no clock.</p>') +
     (RV.test ? (CosmosTest.grade() && RV.total >= GRADED ? '<p>A test of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.</p>' : '<p>It ends with your marks and percentage.</p>')
