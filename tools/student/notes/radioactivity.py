@@ -1,16 +1,9 @@
-"""Builds the Radioactivity notes data file from the words below and the diagrams in draw.py."""
-import json,re,sys
-import os; HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.join(HERE,'..','..','..'); sys.path.insert(0,HERE); from draw import D
-bank={x['term']:x['say'] for x in json.load(open(ROOT+'/data/definitions.json'))}
+"""Builds the Radioactivity notes data file from the words below and the diagrams in radioactivity_draw.py."""
+from kit import *
+from radioactivity_draw import D
 nu=lambda a,z,x:f'<span class="tn-nu"><span><i>{a}</i><i>{z}</i></span>{x}</span>'
 def eq(a,b,out,plus=None): return '<span class="tn-eq">'+(plus+' + ' if plus else '')+nu(*a)+' → '+nu(*b)+' + '+nu(*out)+'</span>'
-def d(id,term,q,text,no=None):
-    o=dict(id=id,term=term,q=q,text=text)
-    if no:o['not']=no
-    return o
-n=lambda spec,html:dict(spec=spec.split(),html=html)
 def dia(after,k,label): return dict(after=after,svg=D[k],alt=re.search('aria-label="([^"]*)"',D[k])[1],label=label)
-m=lambda wrong,right,src:dict(wrong=wrong,right=right,_src=src)
 S=[]
 S.append(dict(star='S51',name='Atoms and isotopes',definitions=[
  d('atomic-number','Atomic (proton) number','What is the atomic number?','The number of protons in the nucleus.'),
@@ -112,21 +105,4 @@ S.append(dict(star='S59',name='Fusion',definitions=[d('fusion','Nuclear fusion',
  mistakes=[m('Atoms or particles join.','<b>Nuclei</b> join.','IG-PH-1P-2011-R-Q4c'),
  m('“Like charges repel”, and nothing more.','Say both: <b>nuclei are positive</b>, and like charges <b>repel</b>.','IG-PH-2P-2201-Q3b'),
  m('Fusion needs “high energy”.','It needs a <b>high temperature</b>, so nuclei have enough <b>kinetic</b> energy to get close.','IG-PH-2P-2311-Q1b')]))
-import csv
-idx={r['part_id']:r['in_student_bank'] for r in csv.DictReader(open(ROOT+'/data/exam/parts_index.csv'))}
-spec=set()
-for s in S:
-    for x in s['mistakes']:
-        assert idx[x['_src']]=='True',x; del x['_src']
-    for x in s['notes']+[s[k] for k in('practical','example') if k in s]: spec|=set(x['spec'])
-print('missing spec points:',[f'7.{i}' for i in range(1,27) if f'7.{i}' not in spec])
-strip=lambda h:re.sub('<[^>]+>',' ',h)
-for s in S: print(s['star'],sum(len(strip(x['html']).split()) for x in s['notes']),'words')
-import os
-out=ROOT+'/mockups/student/notes'; os.makedirs(out,exist_ok=True)
-for s in S:
-    for x in s['notes']+s['mistakes']+s['definitions']:
-        for k in('html','wrong','right','text'):
-            if k in x: x[k]=re.sub(r'(arbon|ranium)-(\d)','\\1‑\\2',x[k])
-js='/* Radioactivity notes: definitions, formulae, notes, diagrams and common mistakes, one section per star. One copy, read by the notes page and the topic notes map.\n   Definitions use the wording in data/definitions.json where it has the term. Mistakes come from released papers only. Built by tools/student/notes/build.py: change the words there. */\n(window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{})[7]={name:"Radioactivity",sections:'+json.dumps(S,ensure_ascii=False,indent=1)+'};\n'
-open(out+'/radioactivity.js','w').write(js)
+write(7,'Radioactivity',S,'radioactivity',26)

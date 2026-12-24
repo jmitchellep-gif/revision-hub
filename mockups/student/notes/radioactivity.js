@@ -1,5 +1,5 @@
 /* Radioactivity notes: definitions, formulae, notes, diagrams and common mistakes, one section per star. One copy, read by the notes page and the topic notes map.
-   Definitions use the wording in data/definitions.json where it has the term. Mistakes come from released papers only. Built by tools/student/notes/build.py: change the words there. */
+   Definitions use the wording in data/definitions.json where it has the term. Mistakes come from released papers only. Built by tools/student/notes/radioactivity.py: change the words there. */
 (window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{})[7]={name:"Radioactivity",sections:[
  {
   "star": "S51",
@@ -42,7 +42,7 @@
     "spec": [
      "7.2"
     ],
-    "html": "Carbon‑14 has 6 protons, so it has <span class=\"tn-eq1\">14 − 6 = 8</span> neutrons."
+    "html": "Carbon‑14 has 6 protons, so it has <span class=\"tn-eq1\">14 − 6 = 8</span> neutrons."
    },
    {
     "spec": [
@@ -255,7 +255,7 @@
    "spec": [
     "7.8"
    ],
-   "ask": "Uranium-235 absorbs a neutron and splits. Find x, the number of neutrons given out.",
+   "ask": "Uranium‑235 absorbs a neutron and splits. Find x, the number of neutrons given out.",
    "eq": "<span class=\"tn-eq\"><span class=\"tn-nu\"><span><i>235</i><i>92</i></span>U</span> + <span class=\"tn-nu\"><span><i>1</i><i>0</i></span>n</span> → <span class=\"tn-nu\"><span><i>141</i><i>56</i></span>Ba</span> + <span class=\"tn-nu\"><span><i>92</i><i>36</i></span>Kr</span> + x<span class=\"tn-nu\"><span><i>1</i><i>0</i></span>n</span></span>",
    "lines": [
     [
@@ -336,7 +336,7 @@
     "spec": [
      "7.13"
     ],
-    "html": "<b>From a graph:</b> halve the starting activity, go across to the curve, then down to the time axis. Here 640 Bq halves to 320 Bq in 5 minutes, so the half-life is 5 minutes. From any other starting point, subtract the starting time."
+    "html": "<b>From a graph:</b> halve the starting activity, go across to the curve, then down to the time axis. Here 640 Bq halves to 320 Bq in 5 minutes, so the half-life is 5 minutes. From any other starting point, subtract the starting time."
    },
    {
     "spec": [
@@ -363,7 +363,7 @@
    "spec": [
     "7.13"
    ],
-   "ask": "A source has an activity of 800 Bq and a half-life of 6 hours. Find its activity after 18 hours.",
+   "ask": "A source has an activity of 800 Bq and a half-life of 6 hours. Find its activity after 18 hours.",
    "lines": [
     [
      "number of half-lives",

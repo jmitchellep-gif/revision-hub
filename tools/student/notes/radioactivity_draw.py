@@ -1,22 +1,7 @@
 """Diagrams for the Radioactivity notes, drawn as SVG. Every picture is 420 units wide with 20-unit labels, so they stay readable on a phone."""
 import math, random
-INK='var(--lt-ink)'; SOFT='var(--lt-soft)'; LINE='var(--lt-edge)'
-P='#E69F00'; N='#8FA6C6'; E='#0072B2'; AL='#B84E00'; BE='#0072B2'; GA='#7A3E9D'
-def svg(name,h,title,body):
-    name='n7'+name
-    defs=f'''<defs><radialGradient id="{name}p" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFD98A"/><stop offset=".55" stop-color="{P}"/><stop offset="1" stop-color="#B57800"/></radialGradient>
-<radialGradient id="{name}n" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E9EFF8"/><stop offset=".55" stop-color="{N}"/><stop offset="1" stop-color="#5F7699"/></radialGradient>
-<radialGradient id="{name}e" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CCBF2"/><stop offset=".6" stop-color="{E}"/><stop offset="1" stop-color="#004C78"/></radialGradient>
-<marker id="{name}a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{INK}"/></marker></defs>'''
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 {h}" role="img" aria-label="{title}" font-family="inherit" font-size="20" fill="{INK}">{defs}{body.replace("@",name)}</svg>'
-def t(x,y,s,a='start',c=INK,w=400,z=20): return f'<text x="{x}" y="{y}" text-anchor="{a}" fill="{c}" font-weight="{w}" font-size="{z}">{s}</text>'
-def line(x1,y1,x2,y2,c=LINE,w=1.6,x=''): return f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{c}" stroke-width="{w}" fill="none" {x}/>'
-def arrow(x1,y1,x2,y2,c=INK,w=2.2): return line(x1,y1,x2,y2,c,w,'marker-end="url(#@a)"')
-def ball(x,y,r,k):
-    s=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="url(#@{k})" stroke="#fff" stroke-width="{max(.5,r*.08):.1f}"/>'
-    if k=='p' and r>=7: s+=f'<path d="M{x-r*.42:.1f} {y:.1f}h{r*.84:.1f}M{x:.1f} {y-r*.42:.1f}v{r*.84:.1f}" stroke="#3A2600" stroke-width="{r*.17:.1f}"/>'
-    if k=='e' and r>=6: s+=f'<path d="M{x-r*.45:.1f} {y:.1f}h{r*.9:.1f}" stroke="#fff" stroke-width="{r*.24:.1f}"/>'
-    return s
+from kit import *
+svg=maker('n7')
 def pack(m,d,seed=3):
     """m balls, d apart, pulled in to the centre"""
     g=random.Random(seed); q=[[g.uniform(-1,1)*d*m**.5*.7,g.uniform(-1,1)*d*m**.5*.7] for _ in range(m)]
