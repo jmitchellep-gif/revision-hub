@@ -234,6 +234,12 @@ On a phone an answer choice must not contain bold words: each piece of text beco
 - **Radioactivity Lab, 24 Dec (John's yes):** it now records a finished Learn too (`core/learned.js`), as the other four labs do.
 - While a run plays, the settings are put away (`enPut` in `energy/common.js`, correction F9).
 
+## Feedback and saved questions (25 Dec 2026)
+
+- Every lab except Radioactivity opens the website's one Feedback box from the link on the answer card, the Learn answer card and the score page. It replaces "Suggest a change" (John, 24 Dec). `core/feedback-here.js` says what is on screen: a question's id is its bank id (`S22-08`) or the lab and its code (`waves-BS14`).
+- A lab's test now saves which questions were asked and which were right (`asked`, docs/hub.md). The option chosen isn't saved yet.
+- The Radioactivity Lab still has its own "Suggest a change" until John says yes to changing it.
+
 ## Matter Lab (from 24 Dec 2026)
 
 - `matter-lab.html`; shared pictures, tables and question helpers in `matter/common.js` (it also loads `electricity/circuits.js`, `waves/common.js` and `energy/common.js`).

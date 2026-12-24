@@ -124,7 +124,7 @@ $('#checkbar').addEventListener('click', e => { const c = CHK[app.sim && app.sim
 toStars = function(c){ if(!window.COSMOS_LAB || !c.star || (app.dbl && PHYS.includes(c.star))) return;
   /* which spec point each question was on: only when that is known for all ten, so a point is never called missed by mistake */
   const pts = ((window.LK_STARS_ALL || []).find(s => s.id === c.star) || {}).pts || [], of = q => pts.length === 1 ? pts[0] : (specFor(app.sim.id, q) || '').replace(/^(?=\d)/, 'P'), known = !c.ended && c.set.every(of);
-  COSMOS_LAB.save(TOPIC[c.star], c.set.map((q, i) => ({star:c.star, ok:!!(c.res && c.res[i]), pt:known ? of(q) : null}))); };
+  COSMOS_LAB.save(TOPIC[c.star], c.set.map((q, i) => ({star:c.star, ok:!!(c.res && c.res[i]), pt:known ? of(q) : null, id:!q.code ? null : /^S\d+-/.test(q.code) ? q.code : `${LAB.id}-${q.code}`}))); };
 
 /* ---- the menu: over the board on a laptop, above the question on a phone ---- */
 const menu = document.createElement('select'); menu.className = 'sel testsel hidden'; menu.id = 'testSel'; menu.setAttribute('aria-label', 'Test');
