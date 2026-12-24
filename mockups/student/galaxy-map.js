@@ -61,7 +61,7 @@ window.GalaxyMap = (function () {
   function keyHTML(story) {
     var w = story ? 'Main-sequence' : 'Strong';
     function k(st, due, t) { var c = document.createElement('canvas'), d = Math.min(2, devicePixelRatio || 1); c.width = c.height = 26 * d; c.style.width = c.style.height = '26px'; var g = c.getContext('2d'); g.scale(d, d); mark(g, 13, 13, 5.5, st, due); return '<span class="gm-k"><img src="' + c.toDataURL() + '" width="26" height="26" alt="">' + esc(t) + '</span>'; }
-    return [['strong', false, w], ['started', false, 'Started'], ['none', false, 'Not started'], ['started', true, 'To review']].map(function (r) { return k(r[0], r[1], r[2]); }).join('');
+    return [['strong', false, w], ['started', false, 'Started'], ['none', false, 'Not started'], ['strong', true, 'To review']].map(function (r) { return k(r[0], r[1], r[2]); }).join('');
   }
 
   function draw(box, view, data) {
