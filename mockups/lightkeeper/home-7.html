@@ -140,7 +140,7 @@ body{background:#07060a}
 <div class="ui" id="ui"><header class="top6" id="top"></header><section class="lcol" id="lcol"></section><section class="ppan" id="ppan" aria-label="Topics"></section><section class="strip7" id="strip" aria-label="At a glance"></section></div>
 <div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
-<script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="artefacts.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
 {
 const {esc,ic}=HK;
@@ -197,7 +197,7 @@ function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p
  else if(TAB==="practice")row=`<div class="dials">${HKC.simGrid().match(/<div title[\s\S]*?<\/div>/g).join("")}</div><span class="sep"></span>${HKC.EXV.length?`<div class="st7"><b>${HKC.EXV[HKC.EXV.length-1]}%</b><span>Exam practice</span><i>${HKC.EXV.length>1?"up from "+HKC.EXV[0]+"%":"last paper"}</i></div><div class="spk" data-draw="exam"></div>`:`<div class="st7"><b>0</b><span>Exam questions</span><i>none answered yet</i></div>`}`;
  else row=`<div class="skb">${HK.SK.map(k=>`<div><b>${k.v<50?HK.warn+" ":""}${k.v}%</b>${esc(k.n)}${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</div>`).join("")}</div>`;
  return tabs+`<div class="srow">${row}</div>`}
-function render(){const st=HK.story;if(!st){location.href="home-plain.html";return}
+function render(){const st=HK.story;if(!st){location.replace(LK_STUDENT.offURL());return}
  document.getElementById("top").innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`${st?`<button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button>`:`<button class="pill" data-hk="go" data-d="map">${ic("map")}${esc(HK.W("map"))}</button>`}<button class="pill" data-hkp-open>${ic("clock")}Plan</button><button class="pill" data-hk="tools">`);
  /* simpler Home (John 22 Dec, from the visual audit): progress first, one next step with its other options folded away,
     and at most two "Needs you" items that don't repeat the next step */

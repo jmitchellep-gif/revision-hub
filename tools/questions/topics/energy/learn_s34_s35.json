@@ -3,8 +3,7 @@
   "key": [
    "Work done = force × distance moved in the direction of the force: W = F × d. W in joules (J), F in newtons (N), d in metres (m).",
    "Use only the distance moved in the direction of the force. If the object doesn't move, no work is done on it.",
-   "To find F or d, put the numbers into W = F × d first, then rearrange. Convert first: cm ÷ 100 and mm ÷ 1000 give m; kN × 1000 gives N; kJ × 1000 gives J.",
-   "Know when to use it, how to rearrange it and which units go in."
+   "To find F or d, put the numbers into W = F × d first, then rearrange. Convert first: cm ÷ 100 and mm ÷ 1000 give m; kN × 1000 gives N; kJ × 1000 gives J."
   ],
   "ex": {
    "q": "A winch does 3.6 kJ of work pulling a boat 24 m. Calculate the force on the boat.",
@@ -42,8 +41,7 @@
   "key": [
    "GPE = m × g × h. GPE in J, m in kg, g = 10 N/kg on Earth (gravitational field strength), h in m.",
    "Convert first: grams ÷ 1000 to get kg, cm ÷ 100 to get m. Always use the value of g given.",
-   "To find h or m, put the numbers into GPE = m × g × h first, then rearrange. Moving on the level doesn't change GPE.",
-   "Know when to use it, how to rearrange it and which units go in."
+   "To find h or m, put the numbers into GPE = m × g × h first, then rearrange. Moving on the level doesn't change GPE."
   ],
   "ex": {
    "q": "A 250 g mug is lifted 2.0 m. Take g = 10 N/kg. Calculate the increase in its gravitational potential energy.",
@@ -61,8 +59,7 @@
   "key": [
    "KE = ½ × m × v². KE in J, m in kg, v in m/s.",
    "Square the speed first. Doubling the speed gives 4 times the KE; doubling the mass gives 2 times.",
-   "To find a speed: v² = 2 × KE ÷ m, then take the square root as the last step.",
-   "Know when to use it, how to rearrange it and which units go in."
+   "To find a speed: v² = 2 × KE ÷ m, then take the square root as the last step."
   ],
   "ex": {
    "q": "A car of mass 900 kg travels at 20 m/s. Calculate its kinetic energy.",

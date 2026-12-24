@@ -40,7 +40,7 @@ const stage=s=>{if(HOST)return HOST.stageOf(s);const ts=s.pts.map(ptById).map(pt
 const fading=s=>stage(s)>=2&&s.pts.map(ptById).some(ptDue);
 let GAME=true;try{GAME=localStorage.getItem("lk-game")!=="off"}catch(e){}
 const STN=GAME?["Nebula","Protostar","Igniting star","Main-sequence star"]:(window.CosmosStars?CosmosStars.PLAIN:["Not started","Started","Getting there","Strong"]);
-const nav=h=>{const rs=String(h).match(/^#star-(S\d+)$/),tp=rs&&LK_TOPIC_PAGE(rs[1]);if(tp){const u=new URL(tp,location.href).href;try{top.location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
+const nav=h=>{const rs=String(h).match(/^#star-(S\d+)$/),tp=rs&&LK_TOPIC_PAGE(rs[1]);if(tp){const u=new URL(tp,location.href).href;try{top.location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}/* opened on its own: a topic's name opens its topic page */if(window.top===window){const r=String(h).match(/^#realm-(\d)$/),pg=r&&window.LK_TOPIC_PAGES&&LK_TOPIC_PAGES[r[1]];if(pg){location.href="topic/"+pg+".html";return}}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
 /* two looks: NIGHT (default: white star points on black) and ?style=paper (ink on aged paper, Gemini plate + arms) */
 const NIGHT=!/[?&]style=paper/.test(location.search);if(NIGHT)document.documentElement.classList.add("night");
 const C=NIGHT?PAL.night:PAL.chart,cv=document.getElementById("cv"),ctx=cv.getContext("2d"),tip=document.getElementById("tip");
@@ -201,8 +201,8 @@ function letter(lines,x,y,align,force){/* lines: [[text,font,colour]] */let w=0,
  /* star names keep a wider gap, so the whole chart stays readable and more names appear as you zoom in */
  if(!force&&(bx<4||by<4||bx+w>W-70||by+h>H-70||PLACED.some(q=>overlaps(q,r,10))))return null;
  if(force){/* topic names: try nearby spots and take the one that covers no other name, then the fewest stars of the open arm */
-  bx=Math.max(6,Math.min(W-w-70,bx));let best=null;
-  for(const dy of [0,-.6,.6,-1.2,1.2,-1.8,1.8,-2.4,2.4,-3,3,-3.6,3.6])for(const dx of [0,-.4,.4]){const q=[Math.max(6,Math.min(W-w-70,bx+dx*w)),Math.max(6,Math.min(H-h-6,by+dy*h)),w,h];
+  bx=Math.max(16,Math.min(W-w-70,bx));let best=null;
+  for(const dy of [0,-.6,.6,-1.2,1.2,-1.8,1.8,-2.4,2.4,-3,3,-3.6,3.6])for(const dx of [0,-.4,.4]){const q=[Math.max(16,Math.min(W-w-70,bx+dx*w)),Math.max(10,Math.min(H-h-6,by+dy*h)),w,h];
    const sc=PLACED.filter(o=>overlaps(o,q)).length*100+SOFT.filter(o=>overlaps(o,q)).length*4+Math.abs(dy)+Math.abs(dx)*2;if(!best||sc<best[0])best=[sc,q]}
   r[0]=bx=best[1][0];r[1]=by=best[1][1];
   /* never under the key or the zoom buttons: zoomed in, a label that can't move clear is left out */
@@ -292,15 +292,18 @@ function showTip(h,x,y){if(h&&h.star){const n=h.star;tip.innerHTML=`<b>${esc(n.s
  /* an arm's name is already on the chart: no box that repeats it (John, P1 and T5) */
  else if(h&&h.topic){tip.style.display="none";return}
  if(h){tip.style.display="block";const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(W-tw-8,x+16))+"px";tip.style.top=Math.max(8,Math.min(H-th-8,y-30))+"px"}else tip.style.display="none"}
-cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+let PEND=null;/* a star whose arm just opened: until the pointer moves, its name box stays and a click opens it */
+cv.addEventListener("pointermove",e=>{if(PEND){if(Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)<6)return;PEND=null}const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
  if(drag){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2&&drag.d0){goal.s=clampS(drag.s0*dist()/drag.d0);userMoved=true;return}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;if(drag.m){goal.x=drag.cx-dx/cam.s;goal.y=drag.cy-dy/cam.s;clampCam(goal);cam.x=goal.x;cam.y=goal.y;userMoved=true;dirty=1;tip.style.display="none"}return}
  const h=hitTest(x,y);cv.classList.toggle("hot",!!h);
  showTip(h,x,y)});
 cv.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")tip.style.display="none"});
-cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);if(!h)return;
- if(h.star&&FOC!==h.star.ti){focusOn(h.star.ti);return}
- if(h.star){if(e.pointerType==="touch"&&TAPPED!==h.star){TAPPED=h.star;showTip(h,e.clientX-b.left,e.clientY-b.top);return}nav("#star-"+h.star.s.id)}else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else focusOn(h.topic.i)}});
+cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;if(PEND&&Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)<6){const g=PEND.n?"#star-"+PEND.n.s.id:PEND.go;PEND=null;nav(g);return}PEND=null;
+ const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);if(!h)return;
+ /* first click on another arm's star opens that arm; the star's name box follows it to its new place, so the next click opens the star it names */
+ if(h.star&&FOC!==h.star.ti){const n=h.star;focusOn(n.ti);PEND={n,x:e.clientX,y:e.clientY};tip.style.display="none";setTimeout(()=>{if(PEND&&PEND.n===n)showTip({star:n},n.sx,n.sy)},RM?60:700);return}
+ if(h.star){if(e.pointerType==="touch"&&TAPPED!==h.star){TAPPED=h.star;showTip(h,e.clientX-b.left,e.clientY-b.top);return}nav("#star-"+h.star.s.id)}else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else{focusOn(h.topic.i);if(h.title)PEND={go:"#realm-"+(h.topic.i+1),x:e.clientX,y:e.clientY}}}});
 cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
 document.getElementById("zin").onclick=()=>zoomAt(1.35);document.getElementById("zout").onclick=()=>zoomAt(1/1.35);
 document.getElementById("homeb").onclick=()=>{userMoved=false;FOC=-1;home()};

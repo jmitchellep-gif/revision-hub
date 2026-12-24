@@ -101,6 +101,9 @@ for (const id of builtQs) {
     if (its.filter((it) => it.type === 'choice').length > Math.ceil(want * ((K.o || {}).choice || 0.4))) bad.push(w + ' has too many choice questions');
     const ids = {}; its.forEach((it) => { ids[it.id] = (ids[it.id] || 0) + 1; }); if (Object.values(ids).some((c) => c > ((K.o || {}).idCap || 2))) bad.push(w + ' asks one kind of question too often');
     its.forEach((it) => itemOK(it, it.id.split('-')[0], w));
+    if (s <= 20) its.forEach((it) => { const q = CK.remake(it.id + '#' + it.seed);   // a saved "id#seed" makes the same question again
+      if (!q || q.stem !== it.stem || String(q.answer) !== String(it.answer) || JSON.stringify((q.opts || []).map((o) => o.t)) !== JSON.stringify((it.opts || []).map((o) => o.t))) bad.push(w + ' ' + it.id + '#' + it.seed + ' is not made again from its saved id');
+      if (it.type === 'choice' && it.opts.find((o) => o.k === it.answer).n != null && it.opts.find((o) => o.k === it.answer).n !== 0) bad.push(w + ' ' + it.id + ': the right choice is not saved as 0'); });
   }
 }
 if (['A', 'B', 'C'].some((k) => (ckKeys[k] || 0) < 100)) bad.push('Skill checks: the right choice is not spread over the letters ' + JSON.stringify(ckKeys));

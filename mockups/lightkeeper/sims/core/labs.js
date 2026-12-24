@@ -624,7 +624,7 @@ const awOpen = on => { $('#awMenu').classList.toggle('hidden', !on); $('#awCur')
 $('#awCur').addEventListener('click', e => { e.stopPropagation(); awOpen($('#awMenu').classList.contains('hidden')); });
 document.addEventListener('pointerdown', e => { if(!e.target.closest('#dblBtn')) awOpen(false); });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') awOpen(false); });
-$('#dblBtn').addEventListener('click', e => { const b = e.target.closest('[data-aw]'); if(!b) return; awOpen(false); const want = b.dataset.aw === 'dbl'; if(want === !!app.dbl) return; app.dbl = want; store('dbl', app.dbl); const s = app.sim; if(s && s.physOnly){ if(WALK) endWalk(); hidePop(); popAfter = null; app.playing = false; for(const o of [LRN, CHK, SAVED.learn, SAVED.check, PROG.learn, PROG.check]) delete o[s.id]; if(app.mode === 'learn' && s.learnSetup) s.learnSetup(); s.reset(); if(app.mode === 'learn') lrn(); saveProg(); } infoCache = null; renderAll(); if(s) s.draw(); });
+$('#dblBtn').addEventListener('click', e => { const b = e.target.closest('[data-aw]'); if(!b) return; awOpen(false); const want = b.dataset.aw === 'dbl'; if(want === !!app.dbl) return; app.dbl = want; store('dbl', app.dbl); { const u = new URL(location.href); if(u.searchParams.has('route')){ u.searchParams.set('route', want ? '4SD0' : '4PH1'); history.replaceState(null, '', u); } } const s = app.sim; if(s && s.physOnly){ if(WALK) endWalk(); hidePop(); popAfter = null; app.playing = false; for(const o of [LRN, CHK, SAVED.learn, SAVED.check, PROG.learn, PROG.check]) delete o[s.id]; if(app.mode === 'learn' && s.learnSetup) s.learnSetup(); s.reset(); if(app.mode === 'learn') lrn(); saveProg(); } infoCache = null; renderAll(); if(s) s.draw(); });
 function renderTop(){
   { const b = $('#dblBtn'); $('#awLab').textContent = app.dbl ? 'Double Award' : 'Physics'; for(const x of b.querySelectorAll('[data-aw]')) x.setAttribute('aria-pressed', String((x.dataset.aw === 'dbl') === !!app.dbl)); }
   $('#soundBtn').setAttribute('aria-pressed', app.sound); $('#soundBtn').innerHTML = ic(app.sound?'sound':'mute'); $('#soundBtn').setAttribute('aria-label', app.sound ? 'Sound on' : 'Sound off'); $('#soundBtn').title = app.sound ? 'Sound on' : 'Sound off';
@@ -786,7 +786,7 @@ function mcq(o, correctIndex=0){ const items = o.map((t,i) => ({t, ok:i === corr
 
 function renderCheck(){
   const bar = $('#checkbar'), c = chk(), wasHidden = bar.classList.contains('hidden');
-  if(!c){ bar.classList.add('hidden'); $('#progress').classList.add('hidden'); renderDDov(); if(!wasHidden) setTimeout(resize, 0); return; }
+  if(!c){ bar.classList.add('hidden'); $('#progress').classList.add('hidden'); renderDDov(); $('#cpop').classList.add('hidden'); if(!wasHidden) setTimeout(resize, 0); return; }
   bar.classList.remove('hidden'); bar.classList.toggle('simq', !!(curQ() && curQ().kind === 'sim')); if(wasHidden) setTimeout(resize, 0);
   const q = curQ(), n = c.set.length;
   const pg = $('#progress'); pg.classList.add('hidden');
@@ -1099,7 +1099,7 @@ function learnTick(dt){ const L = lrn(); if(!L || L.ph !== 'do') return; lockT -
 function finishStep(){ const L = lrn(), st = curStep(); if(!L || !st || L.ph === 'shown') return; L.ph = 'shown'; app.playing = false;
   const pq = st.name || st.pred, has = !!pq, ans = has ? pq.o[pq.c] : '';
   /* v13 (items 136, 138): predictions and typed answers are scored; a typed answer gets two tries */
-  const right = has ? L.pick === pq.c && L.miss == null : st.dd ? !L.tries : !L.numWrong && !L.near;
+  const right = has ? L.pick === pq.c && L.miss == null : !L.tries && !L.numWrong && !L.near; /* first time means first time: a second try does not count */
   L.sc[L.i] = has || !!st.num || !!st.dd; L.res[L.i] = right ? 'y' : 'n';
   /* v14 (John): the title never runs into the answer text ("Yes! No: …"); the answer gets its own line */
   const title = st.ex ? lstr(st.title, app.sim, L) || 'Worked example' : has && !right && L.miss != null && L.pick === pq.c ? 'That’s it' : st.dd ? (right ? 'Correct!' : L.numWrong ? 'Here’s the answer' : 'That’s it') : L.near ? 'Very close!' : L.numWrong ? 'Here’s how to do it' : st.title ? lstr(st.title, app.sim, L) : has ? (right ? 'Correct!' : 'Not quite') : 'Done';
@@ -1228,7 +1228,7 @@ function lbClick(e){ const b = e.target.closest('[data-lact]'); if(!b || b.disab
     if(!ddReady(st.dd, s)){ L.msg = st.dd.mode === 'tick' ? 'Tick at least one box.' : st.dd.mode === 'word' && st.dd.typed ? 'Type a word in every gap.' : 'Place every card.'; renderLearn(); return; }
     const g = ddGrade(st.dd, s); s.marks = g.marks; s.spell = g.spell || null; L.msg = null;
     if(g.ok){ s.done = true; finishStep(); }
-    else { L.tries++; if(L.tries >= 2){ L.numWrong = true; s.done = true; finishStep(); } else { const msg = ddCount(st.dd, s, g); ddClear(st.dd, s); popWasPlaying = false; showNote('', 'Not quite', `${msg}<br><b>Have another go.</b>`, 'no'); popAfter = () => renderLearn(); } }
+    else { L.tries++; if(L.tries >= 2){ L.numWrong = true; s.done = true; finishStep(); } else { const msg = ddCount(st.dd, s, g); ddKeep(st.dd, s); popWasPlaying = false; showNote('', 'Not quite', `${msg}<br><b>Have another go.</b>`, 'no'); popAfter = () => renderLearn(); } }
     renderLearn(); return; }
   if(a === 'nm' && st && L.ph === 'name'){ L.pick = +b.dataset.i; finishStep(); }
   if(a === 'skiplab' && st && L.ph === 'do' && !L.lab && L.pick != null){ L.skipLab = true; app.playing = false; finishStep(); renderLearn(); renderControls(); renderPlay(); return; }
@@ -1304,12 +1304,15 @@ function ddReady(a, s){ if(a.mode === 'tick') return Object.values(s.tk).some(Bo
 function ddGrade(a, s){ const marks = {}; let ok = true;
   if(a.mode === 'tick'){ for(const c of a.cards){ const on = !!s.tk[c.id]; if(on !== c.ok) ok = false; if(on) marks[c.id] = c.ok; } return {ok, marks}; }
   if(a.mode === 'word' && a.typed){ const sp = []; a.zones.forEach((z, i) => { const r = wordGrade(s.ty[i], z.gap); marks['w' + i] = r === 'ok' || r === 'spell'; if(!marks['w' + i]) ok = false; if(r === 'spell') sp.push(z.gap.ans[0]); }); return {ok, marks, spell:sp}; }
-  for(const c of a.cards){ const p = s.pl[c.id] || null, sw = !!(a.swap && p && c.z && a.swap.includes(p) && a.swap.includes(c.z)); if(p !== c.z && !sw) ok = false; if(p) marks[c.id] = p === c.z || sw; }
+  const twin = (c, p) => !!p && a.cards.some(x => x.z === p && x.t === c.t); /* two cards with the same words: either one is right in either place */
+  for(const c of a.cards){ const p = s.pl[c.id] || null, sw = twin(c, p) || !!(a.swap && p && c.z && a.swap.includes(p) && a.swap.includes(c.z)); if(p !== c.z && !sw) ok = false; if(p) marks[c.id] = p === c.z || sw; }
   return {ok, marks}; }
 /* v29 (item 419, John): a wrong answer says how many are right, not which ones; the cards go back so the next go is a real go */
 function ddCount(a, s, g){ if(a.mode === 'tick'){ const n = a.cards.filter(c => !!s.tk[c.id] === c.ok).length; return `${n} of ${a.cards.length} boxes are right.`; }
   if(a.mode === 'word'){ const t = a.zones.length, n = a.typed ? a.zones.filter((z, i) => g.marks['w' + i]).length : a.cards.filter(c => c.z && g.marks[c.id]).length; return `${n} of ${t} gaps ${n === 1 ? 'is' : 'are'} right.`; }
   const real = a.cards.filter(c => c.z), n = real.filter(c => g.marks[c.id]).length; return `${n} of ${real.length} ${a.mode === 'order' ? 'are in the right place' : 'are right'}.`; }
+/* after a first miss the cards stay where they were put, so the count means something. Missing words are typed again */
+function ddKeep(a, s){ if(a.mode === 'word') return ddClear(a, s); s.marks = null; s.sel = null; }
 function ddClear(a, s){ s.marks = null; s.spell = null; s.sel = null; if(a.mode === 'word' && a.typed) return; s.pl = {}; s.tk = {}; if(a.mode === 'word') s.ty = {}; }
 function ddReveal(a, s){ s.pl = {}; s.tk = {}; a.cards.forEach(c => { if(c.z) s.pl[c.id] = c.z; if(a.mode === 'tick') s.tk[c.id] = !!c.ok; }); if(a.mode === 'word' && a.typed) a.zones.forEach((z, i) => s.ty[i] = z.gap.show || z.gap.ans[0]); s.marks = null; s.done = true; }
 /* the right answer, as a short list, for a Learn explanation or after a Check question */
@@ -1396,7 +1399,7 @@ function checkDD(c, q){ const s = ddState('chk', q.a);
   if(g.ok){ s.done = true; solveQ(); }
   else { c.first = false; c.ddTries = (c.ddTries || 0) + 1; blip(260,.15,.05,'triangle');
     if(c.ddTries >= 2){ ddReveal(q.a, s); c.solved = true; c.revealed = true; c.fb = null; c.card = 'shown'; app.playing = false; }
-    else { c.fb = ddCount(q.a, s, g) + ' Have another go.'; ddClear(q.a, s); c.card = 'no'; }
+    else { c.fb = ddCount(q.a, s, g) + ' Have another go.'; ddKeep(q.a, s); c.card = 'no'; }
     renderCheck(); renderPlay(); }
   renderDDov(); }
 /* ===================== v24 (items 337, 338, 346, 347): Standard or Easier ===================== */
@@ -1560,7 +1563,7 @@ const tPred = st => tStep(st) && !!st.pred;
     lt0(dt); }; }
 /* the right answer first time gets a short "Correct!"; the full explanation only after a miss */
 { const fin0 = finishStep; finishStep = function(){ const L = lrn(), st = curStep(); if(!L || !st || !tPred(st)) return fin0();
-    const ok0 = st.ok, t0 = st.title, first = L.pick === st.pred.c && L.miss == null; if(first){ st.ok = ''; st.title = null; } try{ fin0(); } finally { st.ok = ok0; st.title = t0; } }; }
+    const ok0 = st.ok, t0 = st.title, first = L.pick === st.pred.c && L.miss == null && !st.tell; /* tell: the explanation has an exam point that everyone should see */ if(first){ st.ok = ''; st.title = null; } try{ fin0(); } finally { st.ok = ok0; st.title = t0; } }; }
 const tLook = st => `<b>Now see it:</b> ${String(lstr(st.do, app.sim, lrn()) || 'Watch the lab.')}`;
 { const rl0 = renderLearn; renderLearn = function(){ const L = lrn(), st = curStep(); let bar = $('#learnbar'), rd = $('#lbReady');
     if(!L || L.view != null || !tStep(st) || !['teach', 'ready', 'check'].includes(L.ph)){ if(rd) rd.remove(); return rl0(); }
@@ -1573,7 +1576,7 @@ const tLook = st => `<b>Now see it:</b> ${String(lstr(st.do, app.sim, lrn()) || 
       rd.innerHTML = `<span>Seen it? The quick check comes in ${left} s. <i style="width:${Math.round(left*6)}px"></i></span><button class="btn" data-lact="tlook">${ic('reset')}Look again</button><button class="btn primary" data-lact="tready">I’m ready</button>`;
       const foot = bar.querySelector('.lb-foot'); if(rd.parentNode !== bar) bar.insertBefore(rd, foot || null); return; }
     if(ph === 'check'){ if(rd) rd.remove(); L.ph = 'pred'; rl0(); L.ph = ph;
-      const q = $('#lqpop .qbox'); if(q && !q.querySelector('.tlook')){ q.insertAdjacentHTML('beforeend', `<div class="tlook">${st.test ? `<button class="btn" data-lact="tlook">${ic('reset')}Look again</button>` : ''}<button class="btn" data-lact="tread">Read it again</button></div>`); }
+      const q = $('#lqpop .qbox'); if(q && !q.querySelector('.tlook')){ q.insertAdjacentHTML('beforeend', `<div class="tlook"><button class="btn" data-lact="tread">Read it again</button></div>`); }
       document.body.classList.add('lb-wait'); } }; }
 { const rp0 = renderPlay; renderPlay = function(){ rp0(); const L = lrn(); if(L && L.view == null && (L.ph === 'teach' || L.ph === 'check') && tStep(curStep())) document.body.classList.add('lb-wait'); }; }
 { const lc0 = lbClick; lbClick = function(e){ const b = e.target.closest('[data-lact]'); const L = lrn(), st = curStep(); if(!b || b.disabled || !L || !tStep(st)) return lc0(e); const a = b.dataset.lact;

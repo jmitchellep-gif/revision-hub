@@ -1,9 +1,9 @@
-/* Resources (resources.js): the two light cards of How it works (how.css), with a row of links for each topic */
-.rs-pg .h-two{grid-template-columns:2.1fr 1fr;align-items:start}
-.rs-pg .h-card h3{display:flex;align-items:center;gap:9px;margin:0;min-height:48px}.rs-pg .h-card h3 :is(svg,img){width:28px;height:28px;flex:none}
-.rs-pg .h-card:first-child{display:block}.rs-t{padding:10px 0}.rs-t+.rs-t{border-top:1px solid var(--lt-line)}
+/* Resources (resources.js): one light card like those of How it works (how.css), a row for each topic with its simulations and its revision materials */
+.rs-pg .h-card{display:block}.rs-pg .h-card h3{display:flex;align-items:center;gap:9px;margin:0;min-height:48px}.rs-pg .h-card h3 :is(svg,img){width:28px;height:28px;flex:none}
+.rs-t,.rs-h{display:grid;grid-template-columns:158px minmax(0,1.35fr) minmax(0,1fr);gap:0 24px}.rs-pg .rs-h h2{font-size:24px}
+.rs-t{padding:10px 0;border-top:1px solid var(--lt-line)}.rs-h{padding-bottom:8px}
+.rs-c h4{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .rs-t ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .rs-t a{display:flex;align-items:center;gap:9px;min-height:48px;padding:5px 13px;border-radius:10px;background:var(--dash-know);color:var(--dash-know-head);font-weight:800;line-height:21px}.rs-t a:hover{background:var(--dash-know-hover)}
-.rs-t small{font-size:16px;font-weight:600;color:var(--dash-know-soft);white-space:nowrap}
-@media(min-width:901px){.rs-pg .h-card:first-child .rs-t{display:grid;grid-template-columns:158px minmax(0,1fr);gap:10px}}
-@media(max-width:900px){.rs-pg .h-two{grid-template-columns:minmax(0,1fr)}}
+.rs-t small{font-size:16px;font-weight:600;color:var(--dash-know-soft);white-space:nowrap}.rs-t a .ic{width:20px;height:20px;flex:none}
+@media(max-width:900px){.rs-h{display:none}.rs-t{display:block}.rs-t:first-of-type,.rs-h+.rs-t{border-top:0}.rs-c h4{position:static;width:auto;height:auto;clip-path:none;font-size:16px;line-height:22px;color:var(--lt-soft);margin:4px 0 6px}.rs-c+.rs-c h4{margin-top:12px}.rs-c:empty+.rs-c h4{margin-top:4px}}

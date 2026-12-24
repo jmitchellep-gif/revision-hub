@@ -1499,7 +1499,7 @@ let btCache = null, infoCache = null, ovCache = '';
 function renderOv(){ const s = app.sim, q = curQ(), el = $('#ovctl'); const o = s && s.overlay && !(q && q.kind === 'board') && !WALK ? s.overlay() : null;
   /* v17: a lab can put several boxes of controls on the stage; while a slider on the stage is being dragged, leave it alone */
   if(ovDrag) return;
-  const fk = el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  const ae = document.activeElement, fk = el.contains(ae) ? ae.dataset.k : null, fn = el.contains(ae) ? ae.dataset.num : null;
   const key = !o ? '' : o.boxes ? o.boxes.map(b => b.html + '|' + [b.x, b.y, b.w].map(Math.round).join(',') + (b.cls||'')).join('#') : o.html + '|' + [o.x, o.y, o.w].map(Math.round).join(',') + (o.off ? 'off' : ''); if(key === ovCache) return; ovCache = key;
   if(!o){ el.classList.add('hidden'); el.innerHTML = ''; return; }
   el.classList.remove('hidden');
@@ -1509,7 +1509,9 @@ function renderOv(){ const s = app.sim, q = curQ(), el = $('#ovctl'); const o = 
   if(o.boxes){ const at = [...el.children].map(b => [b, b.offsetTop, H - 8 - b.offsetHeight]); /* boxes in one row are lifted together */ for(const [b, y] of at){ const top = Math.min(...at.filter(v => Math.abs(v[1] - y) < 12).map(v => v[2])); if(y > top && y + 60 > H*.6) b.style.top = Math.round(top) + 'px'; } }
   else { el.classList.remove('multi'); el.classList.toggle('off', !!o.off); el.style.left = o.x + 'px'; el.style.top = o.y + 'px'; el.style.width = o.w + 'px'; el.innerHTML = o.html; }
   el.querySelectorAll('input[type=range]').forEach(r => r.style.setProperty('--p', (r.value - r.min)/(r.max - r.min)*100 + '%'));
-  if(typeof applyLock === 'function') applyLock(); if(fk){ const r = el.querySelector(`[data-k="${fk}"]`); if(r) r.focus({preventScroll:true}); } }
+  if(typeof applyLock === 'function') applyLock(); if(fk){ const r = el.querySelector(`[data-k="${fk}"]`); if(r) r.focus({preventScroll:true}); }
+  /* a number box keeps the cursor while it is being typed in */
+  if(fn){ const r = el.querySelector(`input[data-num="${fn}"]`); if(r && !r.disabled){ r.focus({preventScroll:true}); r.setSelectionRange(r.value.length, r.value.length); } } }
 let ovDrag = false;
 /* v17: the numbered info cards, shared by every lab (first made for Half-life in v13 to v16) */
 function infoCardsHTML(titles, n, pic, body, tr){
@@ -8582,6 +8584,9 @@ for(const sim in COMIC){ const d = BEY[sim]; if(!d) continue; const old = d.page
 </script>
 <script src="radioactivity/v40/eight-questions.js"></script>
 <script src="radioactivity/v40/eight.js"></script>
+<script src="radioactivity/v41/learn-change.js"></script>
+<script src="radioactivity/v41/learn-data.js"></script>
+<script src="radioactivity/v41/learn-questions.js"></script>
 <script>
 "use strict";
 /* ----- start ----- */
@@ -8604,6 +8609,8 @@ function cosmosLinks(){
   go(); addEventListener('hashchange', go); }
 </script>
 <script>var miniGraph = window.miniGraph || function(){}, roBox = window.roBox || function(){ return 0; };</script>
+<script src="lab-map.js"></script>
+<script src="core/learned.js"></script>
 <script src="radioactivity/phone.js"></script>
 <script src="core/phone.js"></script>
 <script src="core/equations.js"></script>

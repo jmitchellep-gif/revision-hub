@@ -183,6 +183,24 @@ def check(stars):
             assert any(i["id"].rstrip("abc") == fam for i in items), (it["id"], "not_with names no question", fam)
 
 
+def _same_figures(it):
+    """A reading like 4.0 shows as "4" once filled in, beside "6.5" in the same set. Where a stem number's versions
+    have decimals, it is shown through a text copy (<name>_t) with the same number of decimal places."""
+    vs = it.get("variants") or []
+    for k in sorted(set(_re.findall(r"\{(\w+)\}", it.get("stem", "")))):
+        vals = [v.get(k) for v in vs]
+        if not all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in vals):
+            continue
+        if not any(isinstance(x, float) and x.is_integer() for x in vals):
+            continue
+        dp = max((len(repr(x).split(".")[1]) for x in vals if isinstance(x, float) and not x.is_integer()), default=0)
+        if not dp:
+            continue
+        for v in vs:
+            v[k + "_t"] = ("%%.%df" % dp) % v[k] if isinstance(v[k], float) else str(v[k])
+        it["stem"] = it["stem"].replace("{%s}" % k, "{%s_t}" % k)
+
+
 def write(topic_key, topic_name, stars, prefix, version="1", tmp_suffix=None):
     """Sort, check and write data/questions/<topic>.json and mockups/lightkeeper/questions/<topic>-data.js."""
     check(stars)
@@ -194,6 +212,7 @@ def write(topic_key, topic_name, stars, prefix, version="1", tmp_suffix=None):
                 spec[r["Hub ID"]] = {"key_idea": r["Key idea"], "official": r["Official statement"],
                                      "physics_only": r["In Double Award (4SD0)"].strip().lower() != "yes"}
     for it in items:
+        _same_figures(it)
         if spec.get(it["spec"], {}).get("physics_only"):
             it["route"] = "4PH1"   # Physics-only: never shown on the Double Award (4SD0) route
     out = {

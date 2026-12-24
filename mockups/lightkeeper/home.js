@@ -53,12 +53,12 @@ function stIcon(k,sz=22,fade=false){const c=sz/2,v=["glimmer","proto","young","b
 
 /* ---- the next-step queue: the six priority rules applied to this student (made-up) ---- */
 const STEPS=[
- {rule:1,t:3,star:"S28",art:"img/disc/ringed-planet.png",mins:5,kind:"Star check",
-  story:["Relight Refraction","Your fix lit it up. One Star check today keeps it lit."],plain:["Check Refraction and refractive index","Your fix worked. One check today keeps it there."],
-  why:"You fixed it on Sun 13 Dec and it lit up, then faded overnight, as fresh fixes do. A Star check today keeps it lit.",btn:"Start the check",res:"4 of 4 correct",resS:"Refraction relit",resP:"Refraction getting there again"},
- {rule:2,t:7,star:"S52",art:"img/disc/supernova-remnant.png",mins:6,kind:"Star check",
+ {rule:1,t:3,star:"S28",art:"img/disc/ringed-planet.png",mins:3,kind:"Quick check",
+  story:["Relight Refraction","Your fix lit it up. A quick check today keeps it lit."],plain:["Check Refraction and refractive index","Your fix worked. A quick check today keeps it there."],
+  why:"You fixed it on Sun 13 Dec and it lit up, then faded overnight, as fresh fixes do. Five questions today keep it lit.",btn:"Start the check",res:"5 of 5 correct",resS:"Refraction relit",resP:"Refraction getting there again"},
+ {rule:2,t:7,star:"S52",art:"img/disc/supernova-remnant.png",mins:3,kind:"Quick check",
   story:["Review Alpha, beta, gamma and detection","This star is fading."],plain:["Review Alpha, beta, gamma and detection","Due for review."],
-  why:"Last checked Mon 2 Nov. It was due on Fri 11 Dec, so it's starting to slip.",btn:"Start the check",res:"5 of 6 correct",resS:"Alpha, beta, gamma and detection reviewed",resP:"Alpha, beta, gamma and detection reviewed"},
+  why:"Last checked Mon 2 Nov. It was due on Fri 11 Dec, so it's starting to slip. Four of five right keeps it bright.",btn:"Start the check",res:"4 of 5 correct",resS:"Alpha, beta, gamma and detection reviewed",resP:"Alpha, beta, gamma and detection reviewed"},
  {rule:3,t:2,star:"S16",art:"img/disc/storm-planet.png",mins:3,kind:"Rating check",
   story:["Check your rating: I-V graphs","3 questions."],plain:["Check your rating: I-V graphs","3 questions."],
   why:"You rated it 4 on Mon 30 Nov, but your last quiz was 36%.",btn:"Check it",res:"2 of 3 correct",resS:"Rating updated to 3",resP:"Rating updated to 3"},
@@ -85,9 +85,12 @@ function taskHref(s){const slug=s.t&&window.LK_TOPIC_PAGES?LK_TOPIC_PAGES[s.t]:n
  if(s.kind==="Rocket")return "rocket.html";
  if(!slug)return null;
  if(s.kind==="Exam questions"&&s.star)return `topic/${slug}.html#${s.star}/exam`;
- if(s.star&&(s.kind==="Star check"||s.kind==="Rating check"))return `questions/index.html?topic=${slug}#${s.star}/check`;
+ /* a star's Star check is in its simulation where a lab section covers it (John, 24 Dec); quick checks, rating checks and stars with no lab use the question page */
+ const lab=s.star&&s.kind==="Star check"&&window.COSMOS_LAB_MAP&&COSMOS_LAB_MAP[slug],sec=lab&&(lab.stars[s.star]||[])[0];
+ if(sec)return `sims/${lab.file}?route=${window.LK_ROUTE||"4PH1"}#sim=${sec.sim}&mode=check&from=${s.star}`;
+ if(s.star&&(s.kind==="Star check"||s.kind==="Quick check"||s.kind==="Rating check"))return `questions/index.html?topic=${slug}#${s.star}/check`;
  return `topic/${slug}.html`}
-function openTask(s){if(window.LKT&&s.kind==="Confidence rating"){LKT.open(2);return}
+function openTask(s){if(window.LKT&&s.kind==="Confidence rating"){LKT.open(2,s.t);return}
  if(window.LKT&&s.kind==="Set-up"){LKT.open(1);return}
  const h=taskHref(s);if(h)location.href=h;else uc(s.title||"This task")}
 function finish(){const s=STEPS[Q[0]];openTask(Object.assign({},s,{title:step(0).title}))}
@@ -160,7 +163,12 @@ document.addEventListener("click",e=>{const sw=e.target.closest(".hk-story");if(
  else if(k==="topic"){if(HK.openTopic)HK.openTopic(+a.dataset.t);else uc(TOPICS[+a.dataset.t-1].n)}
  else if(k==="more")uc(a.dataset.uc||"This area")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("#hkDrawer");d&&d.classList.remove("open");const u=$("#hkUC");u&&u.classList.remove("open");const pk=$("#hkPick");pk&&pk.classList.remove("open")}});
-addEventListener("message",e=>{if(e.data&&e.data.lkNav){const m=String(e.data.lkNav).match(/star-(S\d+)/);if(m&&LK_TOPIC_PAGE(m[1])){location.href=LK_TOPIC_PAGE(m[1]);return}const tp=String(e.data.lkNav).match(/topic-(\d)/);uc(m?((S.find(s=>s.id===m[1])||{}).n||W("star")):tp&&TOPICS[+tp[1]-1]?TOPICS[+tp[1]-1].n:"This area")}});
+/* a star or topic clicked on the framed chart or map: its page, or the Under construction card. The frame sends it by message or by setting this page's address. */
+function lkRoute(h){const m=String(h).match(/star-(S\d+)/);if(m&&LK_TOPIC_PAGE(m[1])){location.href=LK_TOPIC_PAGE(m[1]);return}const tp=String(h).match(/(?:topic|realm)-(\d)/);
+ if(tp&&!m){const t=+tp[1],f=S.find(s=>s.t===t),pg=f&&LK_TOPIC_PAGE(f.id);if(pg){location.href=pg.split("#")[0];return}if(HK.openTopic){HK.openTopic(t);return}}
+ uc(m?((S.find(s=>s.id===m[1])||{}).n||W("star")):tp&&TOPICS[+tp[1]-1]?TOPICS[+tp[1]-1].n:W("star"))}
+addEventListener("message",e=>{if(e.data&&e.data.lkNav)lkRoute(e.data.lkNav)});
+addEventListener("hashchange",()=>{const h=location.hash;if(!/^#(star|realm|topic)-/.test(h))return;history.replaceState(null,"",location.pathname+location.search);lkRoute(h)});
 document.body.classList.toggle("plain",!STORY);
 
 /* ---- small shared renderers ---- */
@@ -175,7 +183,7 @@ const WARN=`<svg class="wi" width="1em" height="1em" viewBox="0 0 24 24" fill="n
 const tNote=t=>{const f=t.stars.filter(x=>x.fading).length;if(f)return `<span class="due">${WARN} ${f} ${STORY?"fading":"to review"}</span>`;if(t.fog)return `<span class="cap">${STORY?"In the nebula":"Not started"}</span>`;if(t.i===CLASS_T)return `<span class="cap" style="color:var(--info)">▶ In class now</span>`;if(t.lit===t.total)return `<span class="cap">${ic("check",14)} All ${W("lit")}</span>`;return `<span class="cap">${t.total-t.lit} to go</span>`};
 const topicRows=(sz=13,cur,one)=>`<div class="hk-rows ${one?"one":""}">${TOPICS.map(t=>`<a href="#" data-hk="topic" data-t="${t.i}" class="hk-row ${t.i===cur?"cur":""}" title="${esc(t.n)}" style="--c:${t.hue}"><span class="nm">${t.short}</span><span class="ic">${t.stars.map(x=>stIcon(x.stage,sz,x.fading)).join("")}</span><b class="ct">${one&&t.stars.some(x=>x.fading)?'<span class="due">'+WARN+'</span> ':""}${t.lit+"/"+t.total}</b><span class="nt">${tNote(t)}</span></a>`).join("")}</div>`;
 
-window.HK={warn:WARN,MARK,uc,openTask,choose,topicLinks,LABS,topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
+window.HK={warn:WARN,MARK,uc,openTask,taskHref,choose,topicLinks,LABS,topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
  W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,setStory,toast,thresholds:{young:YT,bright:BT,target:TGT},on:f=>{subs.push(f);f()},fire,
  weekNow:()=>window.LK_STUDENT&&LK_STUDENT.id==="new"?0:WEEK[5][1],get done(){return HK._d||0},set done(v){HK._d=v}};
 })();

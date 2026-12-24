@@ -1,6 +1,7 @@
 /* Runs a set of steps, one on screen at a time: a Star check, a mixed review, practice, a lesson, or improving one weak point.
    A diagnostic test (diagnostic.js) shows no marking, and is kept until it is finished, on any day.
-   A step is a question (k 'q'), a key idea ('idea') or a worked example ('ex'). A set left half way is kept until the tab closes. */
+   A step is a question (k 'q'), a key idea ('idea') or a worked example ('ex'). A set left half way is kept, even if the page is closed.
+   Stop, at the top of a question, offers three ways out (John, 24 Dec): pause and leave, submit now, or reset. */
 window.Run = (function () {
   'use strict';
   var M = LKMark, T = QText, KEY = function () { return 'cs-run-' + Stu.id; }, run = null, items = {};
@@ -18,7 +19,7 @@ window.Run = (function () {
   function working(steps, v) {
     return '<div class="work">' + steps.map(function (l) {
       l = String(l); var i = /^\s*= /.test(l) ? l.indexOf('=') : l.indexOf(' = ') + 1;
-      if (!i && !/^\s*= /.test(l) || /, (so|and|because|which) /.test(l)) return '<span class="say">' + eq(l, v) + '</span>';
+      if (!i && !/^\s*= /.test(l) || /, (so|and|because|which) /.test(l) || /:$/.test(l.trim())) return '<span class="say">' + eq(l, v) + '</span>';
       return '<span class="lhs">' + T.rich(l.slice(0, i).trim(), v) + '</span><span class="weq">=</span><span class="rhs">' + T.rich(l.slice(i + 1).trim(), v) + '</span>';
     }).join('') + '</div>';
   }
@@ -26,18 +27,34 @@ window.Run = (function () {
   /* ---- starting ---- */
   function isDiag(r) { return !!r && r.type === 'diagnostic'; }
   function key(o) { return isDiag(o) ? 'diagnostic/' + o.t : [o.type, o.star || '', (o.stars || []).join('+'), o.pt || ''].join('/'); }
-  function begun(r) { return r && !r.over && (r.pos > 0 || Object.keys(r.done).length > 0); }
+  function begun(r) { return r && !r.over && (r.hold || r.pos > 0 || Object.keys(r.done).length > 0 || Object.keys(r.resp || {}).length > 0); }     // hold: paused, even with nothing answered yet
   /* other sets left half way, newest first: starting something else never loses them */
-  function kept() { try { return JSON.parse(LK_JOIN(sessionStorage.getItem(KEY() + '-kept'))) || []; } catch (e) { return []; } }
-  function setKept(l) { try { sessionStorage.setItem(KEY() + '-kept', JSON.stringify(l.slice(0, 5))); } catch (e) {} }
+  function kept() { try { return (JSON.parse(LK_JOIN(localStorage.getItem(KEY() + '-kept'))) || []).filter(function (r) { return !inLab(r); }); } catch (e) { return []; } }
+  /** An old lesson on a key idea that is now learned in its lab (learn.js) can't be carried on. */
+  function inLab(r) { return !!r && r.type === 'learn' && !!Learn.lab(r.star); }
+  function setKept(l) { try { localStorage.setItem(KEY() + '-kept', JSON.stringify(l.slice(0, 40))); } catch (e) {} }
   function current() {
     if (run) return run.over ? null : run;
-    try { var r = JSON.parse(LK_JOIN(sessionStorage.getItem(KEY()))); if (isDiag(r)) return Diagnostic.open(r.t); return r && !r.over ? r : null; } catch (e) { return null; }
+    try { var r = JSON.parse(LK_JOIN(localStorage.getItem(KEY()))); if (isDiag(r)) return Diagnostic.open(r.t); return r && !r.over && !inLab(r) ? r : null; } catch (e) { return null; }
   }
+  /** The set for this task that was left half way, if there is one. */
+  function paused(o) { return [isDiag(o) ? Diagnostic.open(o.t) : current()].concat(kept()).filter(function (r) { return begun(r) && key(r) === key(o); })[0] || null; }
+  /** Every set left half way, newest first, for the Paused list on Home. */
+  function all() {
+    var seen = {}, D = Stu.mine.diagnostic || {};
+    return [current()].concat(kept(), Object.keys(D).map(function (t) { return D[t]; })).filter(function (r) { var k = r && key(r); if (!begun(r) || seen[k]) return false; return seen[k] = true; });
+  }
+  /** Where a set left half way carries on from. */
+  function at(r) {
+    var qs = r.steps.filter(function (x) { return x.k === 'q'; }).length, n = Object.keys(r.done).filter(function (i) { return !r.done[i].suggest; }).length;
+    return r.type === 'learn' || r.type === 'improve' ? 'Step ' + (r.pos + 1) + ' of ' + r.steps.length : 'Question ' + Math.min(qs, n + 1) + ' of ' + qs;
+  }
+  function ask(r) { return { type: r.type, t: r.t, star: r.star, stars: r.stars, pt: r.pt, missed: r.missed }; }
   function held(notTest) { var c = current(); return (notTest && isDiag(c) ? null : c) || kept()[0] || null; }
   function keep() {
-    if (isDiag(run) && !run.over) { (Stu.mine.diagnostic = Stu.mine.diagnostic || {})[run.t] = run; Stu.save(); try { sessionStorage.setItem(KEY(), JSON.stringify({ type: run.type, t: run.t })); } catch (e) {} return; }
-    try { if (run && !run.over) sessionStorage.setItem(KEY(), JSON.stringify(run)); else sessionStorage.removeItem(KEY()); } catch (e) {}
+    if (run && from) run.from = from;
+    if (isDiag(run) && !run.over) { (Stu.mine.diagnostic = Stu.mine.diagnostic || {})[run.t] = run; Stu.save(); try { localStorage.setItem(KEY(), JSON.stringify({ type: run.type, t: run.t })); } catch (e) {} return; }
+    try { if (run && !run.over) localStorage.setItem(KEY(), JSON.stringify(run)); else localStorage.removeItem(KEY()); } catch (e) {}
   }
   function pool(s) {
     var d = LK_QUESTIONS[Stu.SLUGS[Stu.by[s].t]]; if (d !== items[Stu.by[s].t]) items[Stu.by[s].t] = d;
@@ -55,7 +72,7 @@ window.Run = (function () {
   function lessonSteps(p, s) { var L = Stu.LEARN[p]; return [{ k: 'idea', pt: p, star: s }].concat(L.ex ? [{ k: 'ex', pt: p, star: s }] : []); }
   function make(o) {
     var r = { type: o.type, t: o.t, star: o.star, stars: o.stars, pt: o.pt, pos: 0, resp: {}, done: {}, part: {}, order: {}, at: Date.now() }, s = o.star;
-    if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); r.need = Stu.life()[s].quick ? Stu.RULES.review : Stu.RULES.light; }
+    if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); var l = Stu.life()[s]; r.need = l.fading ? Stu.RULES.review : l.quick ? null : Stu.RULES.light; }     // a set stops once this is out of reach; five right out of five is never a reason to stop at the first slip
     if (o.type === 'mixed') r.steps = M.shuffle([].concat.apply([], o.stars.map(function (x) { return check(x, Stu.RULES.quick); })));
     if (isDiag(o)) r.steps = Diagnostic.build(o.t, pool(stars(o)[0]), function (x) { return past(x).seen; }).map(function (x) { return q(x.item, x.variant); });
     if (o.type === 'learn' && Learn.has(s)) { r.steps = Learn.steps(s); r.learn = Learn.begin(s); }     // learn.js draws these
@@ -68,22 +85,24 @@ window.Run = (function () {
     }
     return r;
   }
+  var from = '';     // the page a set was started on, where pausing goes back to
   /** Start a set, or carry on with the same one if it was left half way. */
   function start(o) {
-    var was = current(), l = kept();
-    if (was && key(was) === key(o) && begun(was)) { run = was; location.hash = '#run'; return resume() && show(); }
+    if (o.type === 'learn' && Learn.lab(o.star)) { location.href = Learn.lab(o.star); return; }
+    var was = current(), l = kept(); from = /^#(run|result)?$/.test(location.hash) ? '' : location.hash;
+    if (was && key(was) === key(o) && begun(was)) { run = was; location.hash = '#run'; return resume(false, true) && show(); }
     if (begun(was) && !isDiag(was)) l.unshift(was);
     var again = l.filter(function (r) { return key(r) === key(o); })[0]; setKept(l.filter(function (r) { return key(r) !== key(o); }));
     if (isDiag(o)) again = Diagnostic.open(o.t);
-    if (again) { run = again; keep(); location.hash = '#run'; return resume() && show(); }
+    if (again) { run = again; keep(); location.hash = '#run'; return resume(false, true) && show(); }
     run = null; Stu.starting = true; location.hash = '#run'; ready(o).then(function () { Stu.starting = false; run = make(o); keep(); show(); }).catch(lost); show();
   }
-  function resume(notTest) { run = held(notTest); if (!run) return false; setKept(kept().filter(function (r) { return key(r) !== key(run); })); keep(); Stu.starting = true; ready(run).then(function () { Stu.starting = false; mend(); show(); }).catch(lost); return true; }
-  /** A test kept from another day: a question the bank has dropped since is swapped for another on the same spec point. */
+  /** Carry on with a set. on: the student chose to, so it opens on the next question, not the one already marked. */
+  function resume(notTest, on) { run = held(notTest); if (!run) return false; setKept(kept().filter(function (r) { return key(r) !== key(run); })); keep(); Stu.starting = true; ready(run).then(function () { Stu.starting = false; mend(); var d = on && !/^(learn|improve)$/.test(run.type) && !isDiag(run) && run.done[run.pos]; if (d && !d.suggest && run.pos < run.steps.length - 1) { run.pos++; keep(); } show(); }).catch(lost); return true; }
+  /** A set kept from another day: a question the bank has dropped since is swapped for another on the same spec point. */
   function mend() {
-    if (!isDiag(run)) return;
     run.steps.forEach(function (s, i) {
-      if (run.done[i] && !run.done[i].suggest || find(s)) return;
+      if (s.k !== 'q' || run.done[i] && !run.done[i].suggest && (isDiag(run) || i !== run.pos) || find(s)) return;
       var l = pool(s.star).filter(function (x) { return x.star === s.star && (x.use || []).indexOf('check') >= 0 && !run.steps.some(function (y) { return y.id === x.id; }); });
       run.steps[i] = q(M.shuffle(l.filter(function (x) { return x.spec === s.pt; }).concat())[0] || l[0]); delete run.done[i]; delete run.resp[i]; delete run.part[i]; Object.keys(run.order).forEach(function (k) { if (parseInt(k, 10) === i) delete run.order[k]; });
     }); keep();
@@ -105,7 +124,7 @@ window.Run = (function () {
     if (it.type === 'numeric') return !!String(r.value || '').trim(); if (it.type === 'nuclide') return !!(r.A && r.Z);
     return !!String(r).trim();
   }
-  function unitOf(it, v) { return M.fill((it.unit && it.unit.show) || v.u || (it.unit && it.unit.accept && it.unit.accept[0]) || '', v); }
+  function unitOf(it, v) { return M.fill((it.unit && it.unit.show) || (it.unit && !/^[\d.]/.test(v.u || '') ? v.u : '') || (it.unit && it.unit.accept && it.unit.accept[0]) || '', v); }
   /** Why, in a sentence or two: what was wrong with this choice, then the physics. */
   function reason(it, v, res, r) {
     var why = [].concat(res.why || []).filter(Boolean).map(function (w) { return M.fill(w, v); }).filter(function (w, k, l) { return l.indexOf(w) === k; }).slice(0, it.type === 'multi' ? 2 : 9), fb = it.feedback || '', say = [];
@@ -153,11 +172,7 @@ window.Run = (function () {
     }).join('') + '</div>';
   }
   /** The answer to show for a typed question: the usual wording, not the first of the unusual ones marking also accepts. */
-  function model(it) {
-    var w = (it.accept_if || [])[0]; if (it.model) return it.model; if (!w) return it.accept[0];
-    var all = it.accept.filter(function (a) { a = a.toLowerCase(); return w.every(function (x) { return a.indexOf(x) >= 0; }); }).sort(function (a, b) { return a.length - b.length; });
-    return all[0] || it.accept[0];
-  }
+  function model(it) { return it.model || it.accept[0]; }     // the bank lists its best wording first; later ones include spellings let through
   function given(it, v, r, res) {     // a typed answer after marking, and the right one under it
     var mine, right;
     if (it.type === 'numeric') { var u = unitOf(it, v); mine = esc(r && r.value || '') + ' ' + esc(it.unit && it.unit.ask ? r && r.unit || '' : /[a-zµΩ°%]/i.test(String(r && r.value || '').replace(/e[-+]?\d/i, '')) ? '' : u); right = (it.plus && res.answer > 0 ? '+' : '') + T.fmtNum(res.answer, it.sf) + (u ? '&nbsp;' + esc(u) : ''); }   // it.plus: a charge shown with its sign, +11
@@ -192,10 +207,10 @@ window.Run = (function () {
       else h = '<div class="type nucl"><span class="two"><input class="big" data-f="A" inputmode="numeric" aria-label="Top number" autocomplete="off" value="' + esc(r && r.A || '') + '"><input class="big" data-f="Z" inputmode="numeric" aria-label="Bottom number" autocomplete="off" value="' + esc(r && r.Z || '') + '"></span><b>' + esc(M.fill(it.symbol, v)) + '</b></div>';
     }
     if (it.type === 'order') return stem + ordering(i, it, r, res, v);
-    if (it.type === 'columns') return beside(fig, stem) + '<div class="cols n' + it.columns.length + '">' + it.columns.map(function (c, k) { return '<div><h3>' + eq(c.q, v) + '</h3>' + choices(i, c.options, 'c' + k, r && r[k], res, v) + '</div>'; }).join('') + '</div>' + (fig ? '</div>' : '');
+    if (it.type === 'columns') return beside(fig, stem) + '<div class="cols n' + it.columns.length + (res ? '' : ' turns') + '">' + it.columns.map(function (c, k) { return '<div><h3>' + eq(c.q, v) + '</h3>' + choices(i, c.options, 'c' + k, r && r[k], res, v) + '</div>'; }).join('') + '</div>' + (fig ? '</div>' : '');
     if (it.type === 'twotier') {
       var two = p === 2 || res || r && r[0] != null;     // the reasons show as soon as the first part is answered, in space kept for them (John, 24 Dec)
-      return beside(fig, stem) + '<div class="cols n2"><div><h3>' + eq(it.tier1.q, v) + '</h3>' + choices(i, it.tier1.options, 't1', r && r[0], res, v, false) + '</div><div' + (two ? '' : ' class="later" inert') + '><h3>' + eq(it.tier2.q, v) + '</h3>' + choices(i, it.tier2.options, 't2', r && r[1], res, v, false, !two) + '</div></div>' + (fig ? '</div>' : '');
+      return beside(fig, stem) + '<div class="cols n2' + (res ? '' : ' turns') + '"><div><h3>' + eq(it.tier1.q, v) + '</h3>' + choices(i, it.tier1.options, 't1', r && r[0], res, v, false) + '</div><div' + (two ? '' : ' class="later" inert') + '><h3>' + eq(it.tier2.q, v) + '</h3>' + choices(i, it.tier2.options, 't2', r && r[1], res, v, false, !two) + '</div></div>' + (fig ? '</div>' : '');
     }
     if (it.type === 'spot') {     // the line is marked first, then everyone corrects the line that is really wrong; a diagnostic test marks nothing until the end, so it asks for the line only
       var solo = isDiag(run), lock = !solo && (p === 2 || res), wrongIdea = it.kind === 'Spot the misconception';
@@ -211,8 +226,9 @@ window.Run = (function () {
   function lesson(s) {
     var L = Stu.LEARN[s.pt];
     if (s.k === 'idea') {
-      var fig = Art.figure(s.pt) || '<div class="pair"><div class="bad">' + Art.icon('cross') + '<div><h3>Common mistake</h3><p>' + eq(L.wrong) + '</p></div></div><div class="ok">' + Art.icon('tick') + '<div><h3>Do this instead</h3><p>' + eq(L.right) + '</p></div></div></div>';
-      return '<div class="cols idea"><div>' + fig + '</div><div><h2 class="kick">Key idea</h2><p class="lead">' + eq(L.key[0]) + '</p>' + (L.key.length > 1 ? '<ul class="keys">' + L.key.slice(1).map(function (k) { return '<li>' + eq(k) + '</li>'; }).join('') + '</ul>' : '') + '</div></div>';
+      // the idea first, then the mistake people make with it; a picture of the idea stays beside it, on the left
+      var fig = Art.figure(s.pt), pair = fig ? '' : '<div class="pair"><div class="bad">' + Art.icon('cross') + '<div><h3>Common mistake</h3><p>' + eq(L.wrong) + '</p></div></div><div class="ok">' + Art.icon('tick') + '<div><h3>Do this instead</h3><p>' + eq(L.right) + '</p></div></div></div>';
+      return '<div class="cols idea">' + (fig ? '<div>' + fig + '</div>' : '') + '<div><h2 class="kick">Key idea</h2><p class="lead">' + eq(L.key[0]) + '</p>' + (L.key.length > 1 ? '<ul class="keys">' + L.key.slice(1).map(function (k) { return '<li>' + eq(k) + '</li>'; }).join('') + '</ul>' : '') + '</div>' + (fig ? '' : '<div>' + pair + '</div>') + '</div>';
     }
     return '<div class="cols idea ex"><div><h2 class="kick">Worked example</h2><p class="lead">' + eq(L.ex.q) + '</p></div><div class="sheet">' + working(L.ex.steps) + '</div></div>';
   }
@@ -227,13 +243,13 @@ window.Run = (function () {
     var it = find(s), v = M.variantOf(it, s.v), d = run.done[i], half = it.type === 'spot' && !isDiag(run) && run.part[i] !== 2;
     if (d && d.suggest) return '<div class="say"><p class="mean">Did you mean <b>' + esc(d.suggest) + '</b>?</p></div><div class="act"><button class="line" data-act="no">No</button><button class="gold" data-act="yes">Yes</button></div>';
     if (d) return (it.type === 'spot' ? '<div class="say"></div>' : '<div class="say on" role="status">' + reason(it, v, d, run.resp[i]) + '</div>') + '<div class="act">' + verdict(d) + '<button class="gold" data-act="next">' + (end ? 'See your result' : 'Next question') + Art.icon('arrow') + '</button></div>';
-    return '<div class="say">' + (isDiag(run) ? '<button class="quiet" data-act="later">Stop for now</button>' + (run.last == null ? '' : '<button class="quiet" data-act="undo">' + Art.icon('back') + 'Previous question</button>') : '') + '</div><div class="act"><button class="quiet" data-act="skip">I don\'t know</button><button class="gold" data-act="' + (half ? 'part' : 'check') + '"' + (answered(it, run.resp[i], run.part[i]) ? '' : ' disabled') + '>' + (isDiag(run) ? (Diagnostic.coming(run).length > 1 ? 'Next question' : 'See your result') : 'Check') + '</button></div>';
+    return '<div class="say">' + (isDiag(run) ? (run.last == null ? '' : '<button class="quiet" data-act="undo">' + Art.icon('back') + '<span>Previous question</span></button>') : '') + '</div><div class="act"><button class="quiet" data-act="skip">I don\'t know</button><button class="gold" data-act="' + (half ? 'part' : 'check') + '"' + (answered(it, run.resp[i], run.part[i]) ? '' : ' disabled') + '>' + (isDiag(run) ? (Diagnostic.coming(run).length > 1 ? 'Next question' : 'See your result') : 'Check') + '</button></div>';
   }
   function draw() {
     if (!run) return ''; if (run.learn) return Learn.frame();
     var i = run.pos, s = run.steps[i], n = run.steps.length, head = title(run), test = isDiag(run), gone = Object.keys(run.done).filter(function (k) { return !run.done[k].suggest; }).length, far = test ? gone / (gone + Diagnostic.coming(run).length) : (i + (run.done[i] || s.k !== 'q' ? 1 : 0)) / n;
-    return '<main class="wrap run" id="main"><section class="panel card" data-type="' + (s.k === 'q' ? find(s).type : s.k) + '"><header class="ph"><h1>' + (run.type === 'check' ? Stu.W.check() + '<span>' + esc(Stu.name(run.star)) + '</span>' : esc(head) + (test ? '<span>' + Stu.TOPICS[run.t] + '</span>' : '')) + '</h1>' +
-      '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + (test ? 100 : n) + '" aria-valuenow="' + (test ? Math.round(100 * far) : i + 1) + '" aria-label="' + (test ? 'Progress' : (i + 1) + ' of ' + n) + '"><i style="width:' + 100 * far + '%"></i></div><b class="of">' + (test ? 'Question ' + (gone + 1) : (i + 1) + ' of ' + n) + '</b></header>' +
+    return '<main class="wrap run" id="main"><section class="panel card" data-type="' + (s.k === 'q' ? find(s).type : s.k) + '"' + (test ? ' data-test' : '') + '><header class="ph"><h1>' + (run.type === 'check' ? (window.Dash && n === Stu.RULES.quick ? 'Quick check' : Stu.W.check()) + '<span>' + esc(Stu.name(run.star)) + '</span>' : esc(head) + (test ? '<span>' + Stu.TOPICS[run.t] + '</span>' : '')) + '</h1>' +
+      '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + (test ? 100 : n) + '" aria-valuenow="' + (test ? Math.round(100 * far) : i + 1) + '" aria-label="' + (test ? 'Progress' : (i + 1) + ' of ' + n) + '"><i style="width:' + 100 * far + '%"></i></div><b class="of">' + (test ? 'Question ' + (gone + 1) : (i + 1) + ' of ' + n) + '</b><button class="line stp" data-act="stop">Stop</button></header>' +
       '<div class="bd">' + (s.k === 'q' ? body(i) : lesson(s)) + '</div><footer class="ft">' + foot(i) + '</footer></section></main>';
   }
   /** An equation inside a sentence moves to the next line whole. */
@@ -263,8 +279,17 @@ window.Run = (function () {
   /** An equation stays on one line, on a phone too (John, 24 Dec): each list takes the largest size at which all its equations fit, the same size for the whole list. */
   var SENTENCE = /[,.;:?] |\b(?:is|are|was|the|an|so|because|gives|give|works|not|only|use|uses|it|its|than|and|that|to|by|has|have|a(?! [=+−×÷]))\b/i;
   /** Narrow columns: a phone, or a laptop with the tools open beside the question. */
+  /** On a phone a long question closes up, in up to three steps, until it ends above the buttons fixed at the bottom of the screen. */
+  function snug(c, bd, ft) {
+    var i = run.pos, r = run.resp[i], it = find(run.steps[i]), folds = it.type === 'twotier' || it.type === 'columns', states = [body(i)];
+    if (folds) { run.resp[i] = it.type === 'twotier' ? [0, null] : it.columns.slice(1).map(function () { return 0; }); states.push(body(i)); if (r === undefined) delete run.resp[i]; else run.resp[i] = r; }     // and as it will be with only the last part left
+    function over() { return states.some(function (h) { if (folds) { bd.innerHTML = h; oneLine(); } return bd.getBoundingClientRect().bottom + scrollY + ft.offsetHeight > innerHeight; }); }
+    c.style.minHeight = 0; for (var k = 1; k <= 3 && over(); k++) { c.classList.add('p' + k); oneLine(); }
+    if (folds) { bd.innerHTML = states[0]; oneLine(); } c.style.minHeight = '';
+  }
   function tight() { return innerWidth <= 760 || document.body.classList.contains('lt-open') && innerWidth > 1100; }
   function oneLine() {
+    var folds = document.querySelectorAll('.card .turns'); [].forEach.call(folds, function (t) { t.classList.add('all'); });     // measured with every answer showing
     [].forEach.call(document.querySelectorAll('.card .lines,.card .answers,.card .ord,.card .pile,.card .stem,.card .say.on'), function (l) {
       l.classList.remove('fit1'); l.style.fontSize = ''; [].forEach.call(l.querySelectorAll('.t,.eqn,.eq,.fbw'), function (e) { e.classList.remove('wrap1'); e.style.fontSize = ''; });
       [].forEach.call(l.querySelectorAll('.t'), function (t) { t.classList.toggle('nw', /[=+−×÷→]/.test(t.textContent) && t.textContent.length <= 58 && !SENTENCE.test(t.textContent)); }); [].forEach.call(l.querySelectorAll('.eqn'), function (e) { e.classList.toggle('wrap1', e.textContent.length > 44); }); hold(l);
@@ -278,13 +303,14 @@ window.Run = (function () {
       if (l.matches('.lines')) { if (wide()) { l.classList.remove('fit1'); l.style.fontSize = ''; } return; }
       parts().filter(out).forEach(function (e) { for (var q = px; out(e) && q > 12; q -= .5) e.style.fontSize = q + 'px'; if (out(e)) { e.classList.add('wrap1'); e.style.fontSize = ''; } });     // only the equation goes smaller still, never the words round it
     });
+    [].forEach.call(folds, function (t) { t.classList.remove('all'); });
   }
   /** Keep room for the longest reason, then use the roomiest layout that fits the screen. */
   function fit() {
     if (run && run.learn) return Learn.show(run, { keep: keep, finish: finish, stop: stopLesson });
     var c = document.querySelector('.card'); if (!c || !run) return;
     var s = run.steps[run.pos], bd = c.querySelector('.bd'), ft = c.querySelector('.ft'); if (!s) return;
-    c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'); ft.style.minHeight = ''; c.classList.toggle('tight', tight()); if (innerWidth <= 760) { if (s.k !== 'q') holdLesson(bd); return oneLine(); }
+    c.classList.remove('f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'p1', 'p2', 'p3'); ft.style.minHeight = ''; c.classList.toggle('tight', tight()); if (innerWidth <= 760) { if (s.k !== 'q') holdLesson(bd); oneLine(); return s.k === 'q' && !run.done[run.pos] && snug(c, bd, ft); }
     function measure() {
       if (s.k !== 'q' || find(s).type === 'spot' || isDiag(run)) return;
       var it = find(s), say = ft.querySelector('.say'), was = say.innerHTML, cls = say.className, act = ft.querySelector('.act'), acts = act.innerHTML, top = 0; say.className = 'say on'; ft.style.minHeight = '';
@@ -352,20 +378,23 @@ window.Run = (function () {
   function settle(ok, a) {
     moved = Date.now(); var i = run.last = run.pos; run.done[i] = a ? { ok: ok, a: a } : { ok: ok }; delete run.resp[i]; delete run.part[i]; Object.keys(run.order).forEach(function (k) { if (parseInt(k, 10) === i) delete run.order[k]; });
     var l = Diagnostic.coming(run); if (l.length) { run.pos = l[0]; keep(); return show(); }
-    var t = run.t; Diagnostic.save(run); run.over = true; keep(); run = null; location.replace('#diagnostic/' + t);
+    handIn();
   }
+  function handIn() { var t = run.t; Diagnostic.save(run); run.over = true; keep(); run = null; location.replace('#diagnostic/' + t); }
   /** On a phone the second part is below the first, so the page slides down to it. */
   function reveal() { document.querySelector('.cols>div:last-child').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
   function onClick(e) {
     if (!run || !e.target.closest('.card') || Date.now() - dropped < 60) return;
     var b = e.target.closest('[data-f],[data-act]'); if (!b || b.matches('input') || b.disabled) return;
     var i = run.pos, s = run.steps[i], f = b.dataset.f, n = +b.dataset.i, r = run.resp[i], a = b.dataset.act;
+    if (innerWidth <= 760 && b.matches('.turns .ans.on') && !b.closest('.turns>.again')) return b.closest('.turns>div').classList.add('again');     // on a phone a column folds to its answer, and a tap opens it again
     if (e.isTrusted && e.detail && Date.now() - moved < 450 && (a || f === 'fix')) return;     // a double-click never does the next step too
     if (f && run.done[i]) return;
     if (f) {
       var it = find(s), first = f === 't1' && !(r && r[0] != null);
       if (f === 'one') r = n;
       if (f === 'multi') { r = (r || []).slice(); var at = r.indexOf(n); if (at >= 0) r.splice(at, 1); else if (it.pick === 'all' || r.length < it.pick) r.push(n); }
+      if (b.closest('.turns')) moved = Date.now();     // the list folds as it is answered, so a second tap does nothing
       if (f === 't1' && !(r && r[0] === n)) r = [n, null];     // the first answer can change until the question is checked; its reason is then chosen again (John, 24 Dec)
       if (f === 't2') r = [r[0], n];
       if (/^c\d$/.test(f)) { r = (r || it.columns.map(function () { return null; })).slice(); r[+f[1]] = n; }
@@ -385,11 +414,32 @@ window.Run = (function () {
     }
     if (a === 'check') mark(); if (a === 'skip') mark(true);
     if (a === 'undo') { run.pos = run.last; delete run.done[run.last]; delete run.last; keep(); return show(); }
-    if (a === 'later') { location.hash = '#topic/' + run.t; return; }
+    if (a === 'stop') return stopping();
     if ((a === 'yes' || a === 'no') && isDiag(run)) return settle(a === 'yes');
     if (a === 'yes' || a === 'no') { run.done[i] = a === 'yes' ? { ok: true, spelled: run.done[i].suggest } : { ok: false }; paint(); document.querySelector('.act .gold').focus({ preventScroll: true }); }
     if (a === 'prev') { run.pos--; keep(); show(); }
     if (a === 'next') { if (ended()) finish(); else { run.pos++; keep(); show(); } }
+  }
+  /* ---- leaving part way (John, 24 Dec): pause and leave, submit now, or reset ---- */
+  function stopping(sure) {
+    var sc = scored(), n = run.steps.filter(function (x) { return x.k === 'q'; }).length, got = sc.filter(function (x) { return x.ok; }).length, left = n - sc.length, set = run.type !== 'improve';
+    var row = function (act, name, note, c) { return '<button class="stw' + (c || '') + '" data-stop="' + act + '"><b>' + name + '</b><span>' + note + '</span></button>'; };
+    Pages.pop('Stop ' + (isDiag(run) ? 'the test' : 'here') + '?', row('pause', 'Pause and leave', run.steps[run.pos].k === 'q' ? 'Carry on from question ' + Math.min(n, sc.length + 1) : 'Carry on from here') +
+      (set && sc.length ? row('submit', 'Submit now', (isDiag(run) ? sc.length + ' of ' + n + ' answered' : 'Score ' + got + ' / ' + n) + (left ? ', ' + left + ' not answered' : '')) : '') +
+      (sure ? row('reset', 'Reset and lose ' + sc.length + (sc.length === 1 ? ' answer' : ' answers'), 'Nothing is saved', ' red') : row(sc.length ? 'sure' : 'reset', 'Reset', 'Start again with new questions')), '<button class="line" data-act="shut">Cancel</button>');
+    if (sure) document.querySelector('[data-stop=reset]').focus();
+  }
+  function onStop(e) {
+    var b = e.target.closest && e.target.closest('[data-stop]'), a = b && b.dataset.stop; if (!run || !a) return;
+    if (a === 'sure') return stopping(true);
+    Pages.shut();
+    if (a === 'pause') { if (run.type === 'check') { Stu.mine.open = { star: run.star, step: 'check' }; Stu.save(); } run.hold = true; if (!isDiag(run) && run.done[run.pos] && !run.done[run.pos].suggest && !ended()) run.pos++; keep(); location.hash = from || run.from || (Plan.live() || isDiag(run) || !run.star ? '#home' : '#star/' + run.star); }
+    if (a === 'submit') { if (isDiag(run)) handIn(); else finish(true); }
+    if (a === 'reset') {
+      var o = ask(run); from = from || run.from || '';
+      run.steps.forEach(function (x, i) { if (x.k !== 'q' || !run.done[i] && i > run.pos) return; var l = Stu.mine.seen[x.star] = Stu.mine.seen[x.star] || []; if (l.indexOf(x.id) < 0) l.push(x.id); });     // so different questions come next
+      if (isDiag(run)) delete Stu.mine.diagnostic[run.t]; Stu.save(); run = make(o); keep(); show(); var st = document.querySelector('.card .stem') || document.querySelector('.card h1,.card h2'); if (st && !document.querySelector('.card').contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); }
+    }
   }
   /** Put statement n in place k, or in the first empty place. A statement already there changes places with it, or goes back. */
   function place(it, i, n, k) {
@@ -426,17 +476,18 @@ window.Run = (function () {
   }
 
   /* ---- the end of a set: save it, and work out what it showed ---- */
-  function finish() {
+  /** early = handed in part way: questions with no answer get no marks, and a star with nothing answered in a mixed set is left as it was. */
+  function finish(early) {
     var L0 = Stu.life(), sc = scored(), before = {}, now = Date.now(), byPt = {};
     stars(run).forEach(function (s) { if (s) before[s] = { stage: L0[s].stage, fading: L0[s].fading, full: L0[s].full }; });
     sc.forEach(function (x) { var p = byPt[x.s.pt] = byPt[x.s.pt] || { pt: x.s.pt, star: x.s.star, lost: 0, of: 0, t: now, missed: [] }; p.of++; if (!x.ok) { p.lost++; p.missed.push({ id: x.s.id, v: x.s.v }); } });
     var pts = Object.keys(byPt).map(function (k) { return byPt[k]; }).sort(function (a, b) { return b.lost - a.lost || b.lost / b.of - a.lost / a.of; });
-    var res = { type: run.type, star: run.star, stars: run.stars, pt: run.pt, marks: sc.map(function (x) { return x.ok; }), of: run.type === 'check' ? run.steps.length : sc.length, before: before, pts: pts, t: now, stop: stopped() && sc.length < run.steps.length, need: run.need ? Math.ceil(run.need * run.steps.length / 100) + '/' + run.steps.length : '' };
-    res.got = res.marks.filter(Boolean).length;
+    var res = { type: run.type, star: run.star, stars: run.stars, pt: run.pt, marks: sc.map(function (x) { return x.ok; }), of: run.type === 'check' || early ? run.steps.filter(function (x) { return x.k === 'q'; }).length : sc.length, left: early ? run.steps.filter(function (x) { return x.k === 'q'; }).length - sc.length : 0, before: before, pts: pts, t: now, stop: !early && stopped() && sc.length < run.steps.length, need: run.need ? Math.ceil(run.need * run.steps.length / 100) + '/' + run.steps.length : '' };
+    res.got = res.marks.filter(Boolean).length; if (run.type === 'mixed') res.stars = run.stars.filter(function (s) { return sc.some(function (x) { return x.s.star === s; }); });
     if (run.type === 'check' || run.type === 'mixed') {
       stars(run).forEach(function (s, n) {
-        var mine = sc.filter(function (x) { return x.s.star === s; }), got = mine.filter(function (x) { return x.ok; }).length;
-        Stu.mine.results.push({ id: 's' + now + '-' + n, star: s, kind: 'Star check', got: got, of: run.type === 'check' ? run.steps.length : mine.length, auto: true, t: now, stop: res.stop,
+        var mine = sc.filter(function (x) { return x.s.star === s; }); if (!mine.length) return; var got = mine.filter(function (x) { return x.ok; }).length;
+        Stu.mine.results.push({ id: 's' + now + '-' + n, star: s, kind: 'Star check', got: got, of: run.steps.filter(function (x) { return x.star === s; }).length, auto: true, t: now, stop: res.stop,
           miss: Stu.by[s].pts.filter(function (p) { return !mine.some(function (x) { return x.s.pt === p && x.ok; }); }), asked: mine.map(function (x) { var a = run.done[x.i].a; return [x.s.id + '#' + x.s.v, x.ok ? 1 : 0].concat(a ? [a] : []); }) });
       });
       Stu.mine.weak = pts.filter(function (p) { return p.lost; }).slice(0, 3).concat(Stu.mine.weak.filter(function (w) { return stars(run).indexOf(w.star) < 0; })).slice(0, 6);
@@ -450,10 +501,10 @@ window.Run = (function () {
   }
   /** A lesson that has stopped helping today: it closes without marking the star as learned, and rests until tomorrow. True if a planned session is waiting. */
   function stopLesson() { var s = run.star; Stu.mine.rest[s] = Date.now(); run.over = true; keep(); run = null; Stu.save(); return Plan.stopped(s); }
-  function show() { Pages.draw(); }
+  function show() { Pages.draw(); if (innerWidth <= 760) scrollTo(0, 0); }
   document.addEventListener('pointerdown', onDown); document.addEventListener('pointermove', onMove); document.addEventListener('pointerup', onUp); document.addEventListener('pointercancel', onUp);
-  document.addEventListener('click', onClick); document.addEventListener('input', onInput); document.addEventListener('keydown', onKey);
+  document.addEventListener('click', onClick); document.addEventListener('click', onStop); document.addEventListener('input', onInput); document.addEventListener('keydown', onKey);
   addEventListener('resize', function () { if (run) fit(); });
   var side = false; new MutationObserver(function () { var on = document.body.classList.contains('lt-open'); if (on !== side) { side = on; if (run && document.querySelector('.card')) fit(); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });     // the tools opening or closing beside a question
-  return { start: start, resume: resume, held: held, title: title, draw: draw, fit: fit, eq: eq, now: function () { return run; }, leave: function () { keep(); run = null; }, set: function (r) { run = r; }, make: make, ready: ready, model: model, unitOf: unitOf };
+  return { paused: paused, all: all, at: at, ask: ask, start: start, resume: resume, held: held, title: title, draw: draw, fit: fit, eq: eq, now: function () { return run; }, leave: function () { keep(); run = null; }, set: function (r) { run = r; }, make: make, ready: ready, model: model, unitOf: unitOf };
 })();

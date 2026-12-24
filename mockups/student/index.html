@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cosmos</title>
+<script>
+/* The student website is dashboard.html (John, 24 Dec), so old links go on to the same page there. This older version is kept for the trial labs that show it in a frame, and opens by itself with ?old=1. */
+(function () {
+  var old = /[?&]old=1/.test(location.search); try { old = old || sessionStorage.getItem('cs-old') === '1'; if (old) sessionStorage.setItem('cs-old', '1'); } catch (e) {}
+  if (!old && window.top === window) location.replace('dashboard.html' + location.search + location.hash);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../lightkeeper/tokens.css"><link rel="stylesheet" href="../lightkeeper/tools.css"><link rel="stylesheet" href="student.css"><link rel="stylesheet" href="plan.css"><link rel="stylesheet" href="learn.css"><link rel="stylesheet" href="../lightkeeper/feedback.css">
@@ -14,6 +21,6 @@
 <script src="../teacher/rules.js"></script><script src="../lightkeeper/questions/mark.js"></script>
 <script src="../lightkeeper/sims/lab-map.js"></script><script src="qtext.js"></script><script src="points.js"></script><script src="demo.js"></script>
 <script src="../lightkeeper/stretch-questions.js"></script><script src="../lightkeeper/topic/papers.js"></script><script src="state.js"></script><script src="../lightkeeper/tools.js"></script>
-<script src="art.js"></script><script src="learn-radioactivity.js"></script><script src="learn.js"></script><script src="player.js"></script><script src="diagnostic.js"></script><script src="exam-marks.js"></script><script src="plan.js"></script><script src="galaxy.js"></script><script src="pages.js"></script><script src="../lightkeeper/feedback.js"></script><script src="feedback-here.js"></script>
+<script src="art.js"></script><script src="learn-radioactivity.js"></script><script src="learn-topic.js"></script><script src="learn-electricity.js"></script><script src="learn-forces.js"></script><script src="learn-waves.js"></script><script src="notes/radioactivity.js"></script><script src="notes/electricity.js"></script><script src="notes/forces.js"></script><script src="notes/waves.js"></script><script src="learn.js"></script><script src="player.js"></script><script src="diagnostic.js"></script><script src="exam-marks.js"></script><script src="plan.js"></script><script src="galaxy.js"></script><script src="pages.js"></script><script src="../lightkeeper/feedback.js"></script><script src="feedback-here.js"></script>
 </body>
 </html>

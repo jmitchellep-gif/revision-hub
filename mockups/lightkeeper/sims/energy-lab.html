@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy Lab</title>
+<link rel="stylesheet" href="core/labs.css">
+<link rel="stylesheet" href="core/text.css">
+<link rel="stylesheet" href="core/phone.css">
+<link rel="stylesheet" href="core/phone-check.css">
+<style>@media (max-width:760px){.ovbox .tiles.w4.gen7{grid-template-columns:repeat(3,minmax(0,1fr))}}.ovbox .tiles.w4{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.ovbox .tiles.w2{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.ovbox .tiles.one1{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.ovbox .tiles.w4 .tile,.ovbox .tiles.w2 .tile{white-space:normal;text-align:center;line-height:1.1;min-height:32px;padding:3px 4px}.ovbox .tiles.w4 .tile::before,.ovbox .tiles.w2 .tile::before{display:none}.ovbox .tiles.w3{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}.ovbox .tiles.w3 .tile{white-space:normal;text-align:center;line-height:1.1;min-height:32px;padding:3px 4px}.ovbox .tiles.w3 .tile::before{display:none}.ovbox.away,.away .ovbox{visibility:hidden}.oneS{display:grid;gap:4px}.twoS{display:grid;grid-template-columns:1fr 1fr;gap:16px}</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 26 26" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 2L5 15h7l-1.500 9L21 10.500h-7.500z" stroke="#F0E442" stroke-width="2.600"/></svg>
+
+      <div class="brandt"><span>Energy Lab</span>
+        <div class="awdd" id="dblBtn"><button class="awcur" id="awCur" aria-haspopup="true" aria-expanded="false" title="Double Award or Physics"><span id="awLab">Physics</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5L5 6.5 8 3.5"/></svg></button>
+          <div class="awmenu hidden" id="awMenu" role="menu"><button data-aw="dbl" role="menuitemradio" aria-pressed="false">Double Award</button><button data-aw="phys" role="menuitemradio" aria-pressed="true">Physics</button></div></div>
+        <div class="awdd" id="lvDd"><button class="awcur" id="lvCur" aria-haspopup="true" aria-expanded="false" title="Standard or Easier"><span id="lvLab">Standard</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5L5 6.5 8 3.5"/></svg></button>
+          <div class="awmenu hidden" id="lvMenu" role="menu"><button data-lvm="std" role="menuitemradio" aria-pressed="true">Standard</button><button data-lvm="easy" role="menuitemradio" aria-pressed="false">Easier</button><p class="lvnote hidden" id="lvNote">Starts with your next Learn or Check.</p></div></div></div>
+    </div>
+    <a class="tool backstar hidden" id="backStar" href="#"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg><span></span></a>
+    <div class="seg" id="modeSeg" role="group" aria-label="Mode"></div>
+    <button class="tool" id="soundBtn" aria-pressed="true" title="Sound on or off"></button>
+  </header>
+  <main class="main">
+    <nav class="card rail" id="rail" aria-label="Simulations"></nav>
+    <section class="card stage">
+      <div class="stage-bar">
+        <div class="sb-l"><div class="toggles" id="toggles"></div><div class="bartime hidden" id="barTime"></div></div>
+        <span class="sb-sp"></span>
+        <button class="btn primary main" id="playBtn" title="Space bar also does this"></button>
+        <span class="sb-sp"></span>
+        <button class="btn sb-reset" id="resetBtn" title="Reset (R)" aria-label="Reset"><svg viewBox="0 0 16 16"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.5 2.5v3h3"/></svg><span>Reset</span></button>
+        <button class="btn sb-newtab hidden" id="newTabBtn" title="Show in new tab" aria-label="Show in new tab"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5L7.5 8.5"/><path d="M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></button>
+      </div>
+      <div class="donow hidden" id="doNow" aria-live="polite"></div>
+      <div class="canvas-wrap" id="wrap"><canvas id="stage"></canvas><div class="ovctl hidden" id="ovctl"></div><div class="pop hidden" id="pop" role="dialog" aria-live="polite"></div><div class="cpop hidden" id="cpop"></div></div>
+    </section>
+    <aside class="panel" id="panel">
+      <div class="checkbar hidden" id="checkbar"></div>
+      <div class="checkbar learnbar hidden" id="learnbar"></div>
+      <div class="card task hidden" id="task"></div>
+      <div class="card progress hidden" id="progress"></div>
+      <div class="card" id="controlsCard"><div id="controls"></div></div>
+      <div class="card" id="readoutCard"><div class="readouts" id="readouts"></div></div>
+      <div class="card why" id="why"></div>
+    </aside>
+  </main>
+</div>
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
+<script src="../live.js"></script><script src="lab-results.js"></script><script src="../stars.js"></script><script src="lab-map.js"></script>
+<script>
+/* A new demo student starts clean, and the route picked on the website sets Physics or Double Award */
+if(window.COSMOS_LAB){ COSMOS_LAB.fresh('physlabs.energy.'); COSMOS_LAB.fresh('physlabs.results'); }
+try{ const r = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1] || localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
+window.LAB_DEF = {id:'energy', title:'Energy Lab', version:1, topic:'energy', letters:{sto:'Q', eff:'X', con:'Y', ins:'Z', wrk:'QW', gpe:'QG', pow:'QP', gen:'QR'}, starsOf:{}, physicsOnly:['S75']};
+</script>
+<script src="core/labs.js"></script>
+<script src="core/plot.js"></script>
+<script src="electricity/circuits.js"></script>
+<script src="waves/common.js"></script>
+<script src="energy/common.js"></script>
+<script src="energy/stores.js"></script>
+<script src="energy/efficiency.js"></script>
+<script src="energy/transfer.js"></script>
+<script src="energy/insulation.js"></script>
+<script src="energy/work.js"></script>
+<script src="energy/gpe-ke.js"></script>
+<script src="energy/power.js"></script>
+<script src="energy/stations.js"></script>
+<script src="energy/star-bank.js"></script>
+<script src="core/star-tests.js"></script>
+<script src="core/learned.js"></script>
+<script src="core/phone.js"></script>
+<script src="core/phone-check.js"></script>
+<script src="core/equations.js"></script>
+<script>labStart(['sto', 'eff', 'con', 'ins', 'wrk', 'gpe', 'pow', 'gen']);</script>
+<script src="core/back.js" data-topic="energy" data-name="Energy"></script>
+</body>
+</html>

@@ -39,7 +39,7 @@ Four principles sit behind everything:
 
 Learning and checking happen in one place, the simulation. A star with no simulation has the same kind of page with the questions and no experiment, so every star works the same way.
 
-**Core skill stars follow the same rules.** Learn is the skill's own lessons, with no simulation. Then comes a 10-question Star check, and quick checks after it. The 48 smaller skill points stay underneath, for lessons, questions and confidence.
+**Core skill stars follow the same rules.** Learn is the skill's own lessons, with no simulation. Then comes a 10-question Star check, and quick checks after it. The 48 smaller skill points stay underneath, for lessons and questions. *Suggested:* one confidence rating covers all of a star's points, and an exam question counts for every core star it is tagged with.
 
 **The Star check sets the stage:**
 
@@ -47,12 +47,12 @@ Learning and checking happen in one place, the simulation. A star with no simula
 | --- | --- | --- |
 | 0 | Nebula. *Suggested: it looks different from a star that has never been tried* | Not started, or Started once it has been tried |
 | 1 to 4 | Protostar | Started |
-| 5 to 8 | Igniting star | Getting there |
+| 5 to 8 | Igniting star | Started |
 | 9 or 10 | Main-sequence star | Strong |
 
-The marks are the same for every target grade. The Home dashboard joins Started and Getting there into one, Started (*suggested*). A star counts as **lit** from Igniting upwards.
+The marks are the same for every target grade. *Suggested:* with story mode off there are three stages, not four, so Protostar and Igniting both show as Started (question 9). This matches the dashboard design John approved. A star counts as **lit** from Igniting upwards.
 
-**Then it fades.** A main-sequence star is due for review after 1 day, then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year. Each passed review moves it to the next gap. Reviewing late doesn't skip a gap. Fading only means "review me": the stage and any rewards are kept.
+**Then it fades.** A main-sequence star is due for review after 1 day (longer if the diagnostic test finished it, below), then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year. Each passed review moves it to the next gap. Reviewing late doesn't skip a gap. Fading only means "review me": the stage and any rewards are kept.
 
 **The quick check:**
 
@@ -70,10 +70,10 @@ The marks are the same for every target grade. The Home dashboard joins Started 
 
 **Two other ways to move a star:**
 
-- **The diagnostic test**, one topic at a time and always optional, asks five questions on each star. A student who already knows a star can take it straight to Main-sequence without the simulation, with 5 out of 5 (the 5 is *suggested*: John asked for a raised threshold).
+- **The diagnostic test**, one topic at a time and always optional, asks three questions on each star. A student who already knows a star can take it straight to Main-sequence without the simulation: 3 out of 3 makes it Main-sequence. With any wrong, the star stays as it was and goes on the list to learn next. The first review of a star finished this way comes at least a week later, because the student probably didn't learn it that day. *Suggested:* these reviews are spread over 7 to 12 days, with no more than 3 stars of a topic due on one day, and the next gap is 1 month.
 - **Exam marks** can light a star but take it no further than Igniting (*suggested*, question 2).
 
-**Leaving a quiz.** There are three ways, and each button says what it does: **Pause and leave** (come back to it later), **Submit now** (finish early) and **Reset** (start again). *Suggested:* questions left unanswered score zero when a quiz is submitted early.
+**Leaving a quiz.** There are three ways, and each button says what it does: **Pause and leave** (come back to it later), **Submit now** (finish early) and **Reset** (start again). *Suggested:* the score is out of the full number of questions, so unanswered ones get no marks, and one Paused button on Home lists everything paused.
 
 **Confidence** is separate. Students rate themselves from 1 (Not learnt yet) to 5 (Exam-ready) and update it as they go. It sits beside their results, so they can see where the two disagree, and it never changes a star.
 
@@ -218,12 +218,13 @@ The exact milestone for every card is in [`reward-paths.md`](reward-paths.md) (q
 | Part | State on 24 Dec 2026 |
 | --- | --- |
 | Home, My results, Confidence (story mode off) | [Working prototype](https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe). It hasn't replaced the page the front door leads to |
-| The Map's picture and topic page | Ours is a preview, and ChatGPT has drawn its own. John has decided on one galaxy map for both modes, taking the best of the two. The page is being planned |
+| The Map's picture and topic page | The side panel is live (24 Dec): whole course, topic, key idea and what to review. The new galaxy picture beside it, the same for story on and off, is being finished for John to see; the simpler drawing stays until then |
 | Exams, Resources, Revise for a test | Built in the prototype |
-| Star check in the simulation, then quick checks | In the prototype since 24 Dec, using the suggestion in question 2 for exam marks and, for now, for the diagnostic test too. 5 out of 5 on a quick check makes a star Main-sequence. Quick checks open at 5 out of 10. Where a simulation's test still covers several stars, the star has its own 10 questions for now |
+| Star check in the simulation, then quick checks | In the prototype since 24 Dec, using the suggestion in question 2. 5 out of 5 on a quick check makes a star Main-sequence. Quick checks open at 5 out of 10. Where a simulation's test still covers several stars, the star has its own 10 questions for now |
+| Diagnostic test's new marks, three ways to leave a quiz, real exam timing | In the prototype since 24 Dec |
 | Simulations | Radioactivity complete; Forces a first draft; Electricity part built; five topics to do. Tests shared by several stars are being split |
 | Learn, topic notes, flashcards | Radioactivity only |
-| Core skills | Two graph lessons live. The first checks were built for the 48 smaller points with 5 questions, so they need changing to 10 questions for each of the 15 stars |
+| Core skills | The 15 stars are on the Map, My results, Confidence and How it works. The six Calculations stars open their lessons and checks (24 Dec); the other nine are under construction. Two graph lessons are live as separate pages. The first checks were built for the 48 smaller points with 5 questions, so they need changing to 10 questions for each of the 15 stars |
 | Star chart, galaxy, rocket, launch | Built earlier as separate pages. The rocket's design is changing |
 | Artefacts, books | All 8 artefacts have a page; books open |
 | Quotes, rocketry, space images | Listed; the 40-slot collection isn't built |
@@ -244,6 +245,7 @@ Suggestions updated after [ChatGPT's review](../design-collaboration/reviews/202
 | 6 | Are the milestones for quotes, rocketry and space images right? | Yes, as drafted in `reward-paths.md` |
 | 7 | What ignites the core: the core skills alone, or every topic finished as well? | The 15 core stars alone, when all are main-sequence |
 | 8 | With story mode off, is the galaxy in full colour from the start? With it on, colour waits until the shutters open after launch | Yes, because there is no launch to save it for |
+| 9 | With story mode off, do students see three stages (Not started, Started, Strong) instead of four? An earlier decision had a fourth, Getting there, for 5 to 8 out of 10 | Yes, three everywhere, as on the dashboard you approved. The next step still changes at 5 out of 10, from the Star check to a quick check |
 
 ## 11. Keeping this up to date
 

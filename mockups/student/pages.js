@@ -22,7 +22,7 @@ window.Pages = (function () {
   }
   function track(n, of) { return '<span class="lit"><span class="trk"><i style="width:' + 100 * n / of + '%"></i></span><span class="n">' + n + '/' + of + '</span></span>'; }
   function gold(t, words) {
-    var inner = words || t.btn; inner = '<span>' + esc(inner) + '</span>' + I('arrow');
+    var inner = words || (t.run && Run.paused(t.run) ? 'Carry on' : t.btn); inner = '<span>' + esc(inner) + '</span>' + I('arrow');
     if (t.href) return link(t.href, inner, 'gold'); if (t.go) return link(t.go, inner, 'gold');
     return '<button class="gold" ' + (t.act ? 'data-act="' + t.act + '"' : t.resume ? 'data-act="resume"' : 'data-run="' + put(t.run) + '"') + '>' + inner + '</button>';
   }
@@ -82,7 +82,7 @@ window.Pages = (function () {
   /** One rating as it stands, opening the place it is changed. */
   function rated(level, id, t) { return '<a class="cfl" href="#results/conf/' + t + '/' + id + '">' + (level ? '<b class="r' + (level < 3 ? 'low' : level === 3 ? 'mid' : 'high') + '">' + level + '</b>' + LV[level - 1] : 'Not rated') + I('pen') + '</a>'; }
   function path(L) {     // the four stages, with where this star is now
-    var words = S.story() ? CosmosStars.STAGES : CosmosStars.PLAIN, now = L.stage || (!S.story() && L.tries ? 1 : 0), at3 = [0, 1, 1, 2];
+    var words = S.story() ? CosmosStars.STAGES : CosmosStars.PLAIN, now = L.stage || (!S.story() && (L.tries || L.tested) ? 1 : 0), at3 = [0, 1, 1, 2];
     if (window.Dash) { words = [words[0], words[1], words[3]]; now = at3[now]; }     // three stages, in the same words as the Map and My results
     return '<ol class="path' + (S.story() ? '' : ' flat') + '" aria-label="Stages">' + words.map(function (w, i) { var at = i === now; return '<li class="' + (at ? 'at' : i < now ? 'past' : '') + '"' + (at ? ' aria-current="step"' : '') + '>' + (S.story() ? Art.night : Art.stage)({ stage: window.Dash && i === 2 ? 3 : i, fading: at && L.fading }) + '<span>' + w + '</span></li>'; }).join('') + '</ol>';
   }
@@ -95,9 +95,9 @@ window.Pages = (function () {
     var facts = function (a) { return '<p class="why">' + a.filter(Boolean).map(esc).join('<br>') + '</p>'; };
     var learn = weak ? facts([S.point(weak.pt), S.improve(weak).why]) + gold(S.improve(weak)) + '<button class="quiet" data-run="' + put({ type: 'learn', star: id }) + '">All of ' + esc(S.name(id)) + '</button>' :
       '<ul class="plain">' + s.pts.map(function (p) { return '<li>' + esc(S.point(p)) + '</li>'; }).join('') + '</ul>' + gold({ btn: 'Start learning', run: { type: 'learn', star: id } });
-    if (lab && t.kind !== 'lab') learn += link(lab.url, esc(lab.name) + ' in the ' + S.TOPICS[s.t] + ' Lab' + I('go'), 'quiet');
+    if (lab) learn += link(lab.url, esc(lab.name) + ' in the ' + S.TOPICS[s.t] + ' Lab' + I('go'), 'quiet');
     var due = L.stage === 3 && !L.fading ? 'Next review ' + S.date(L.due) : '';
-    var chk = facts([c ? 'Your last check was ' + c.got + '/' + c.of + ' ' + S.when(c.t) : 'No checks yet', S.stretch(id), due, L.full ? 'Two checks done today, so another is practice' : '', S.questions(S.checkLength(id)), S.pass(id)]) + gold(t.kind === 'lab' ? t : { btn: 'Start the check', run: { type: 'check', star: id } });
+    var chk = facts([c ? (c.kind === CosmosStars.DIAGNOSTIC ? 'Your diagnostic test was ' : 'Your last check was ') + c.got + '/' + c.of + ' ' + S.when(c.t) : 'No checks yet', S.stretch(id), due, L.full ? 'Two checks done today, so another is practice' : '', S.questions(S.checkLength(id)), S.pass(id)]) + gold(t.kind === 'lab' ? t : { btn: 'Start the check', run: { type: 'check', star: id } });
     var exm = facts([o ? g + ' of ' + o + ' marks so far' : 'None tried yet']) + gold({ btn: 'Open the questions', href: S.examUrl(id) });
     return head(esc(S.name(id)), '<a href="#topic/' + s.t + '">' + Art.topic(s.t) + S.TOPICS[s.t] + '</a>', '<span class="tag">' + Art.stage(L) + S.W.stage(L) + '</span>') +
       '<main class="wrap" id="main"><section class="panel star"><div class="cf"><h2>Confidence</h2>' + (window.Dash ? rated(L.level, id, s.t) : rate(L.level, id)) + (window.Dash ? link('#results/quiz/' + s.t + '/' + id, 'Your results' + I('go'), 'quiet res') : '<button class="quiet res" data-act="results" data-star="' + id + '">Your results' + I('go') + '</button>') + '</div>' +
@@ -151,8 +151,8 @@ window.Pages = (function () {
       return '<li>' + (can ? '<button data-run="' + put(S.improve(p).run) + '" aria-label="Improve ' + esc(S.point(p.pt)) + ', ' + (p.of - p.lost) + ' of ' + p.of + '">' + inner + I('go') + '</button>' : '<div>' + inner + '<svg class="ic"></svg></div>') + '</li>'; }).join('') + '</ul>';
     if (r.type === 'improve') { var more = S.mine.weak.filter(function (z) { return z.star === r.star; }); if (more.length) side = '<h3>Also worth improving</h3><ul class="pts">' + more.slice(0, 2).map(function (p) { return '<li><button data-run="' + put(S.improve(p).run) + '"><span><b>' + esc(S.point(p.pt)) + '</b></span><b class="sc">' + p.lost + ' of ' + p.of + ' marks lost</b>' + I('go') + '</button></li>'; }).join('') + '</ul>'; }
     var ch = one ? change(r.star, r.before[r.star]) : null, sum = r.type === 'learn' ? '<p class="score wd">Finished</p>' : '<p class="score" aria-label="' + r.got + ' out of ' + r.of + '">' + r.got + '/' + r.of + '</p><div class="pips big n' + r.of + '" aria-hidden="true">' + pips(r.marks, r.of) + '</div>';
-    return head(esc(name), '<span>' + ({ check: S.W.check(), mixed: '', improve: 'Improving', learn: 'Learn', practise: 'Practice' }[r.type]) + '</span>') + '<main class="wrap" id="main"><section class="panel result"><div class="sum">' + sum +
-      (ch ? '<div class="ch ' + ch[0] + '">' + (S.story() ? Art.night(L[r.star], ch[0]) : '<span class="stg">' + Art.stage(L[r.star]) + '</span>') + '<div><h2>' + ch[1] + '</h2><p>' + esc(ch[2]) + '</p>' + (S.story() && L[r.star].stage > r.before[r.star].stage && ch[0] === 'up' ? link('#galaxy/' + S.by[r.star].t, 'See it in your galaxy' + I('go'), 'quiet') : '') + '</div></div>' : '') + '</div>' + (r.stop ? '<p class="stop">Stopped after ' + r.marks.length + (r.marks.length === 1 ? ' question' : ' questions') + ', because ' + r.need + ' was out of reach</p>' : '') +
+    return head(esc(name), '<span>' + ({ check: window.Dash && r.of === S.RULES.quick ? 'Quick check' : S.W.check(), mixed: '', improve: 'Improving', learn: 'Learn', practise: 'Practice' }[r.type]) + '</span>') + '<main class="wrap" id="main"><section class="panel result"><div class="sum">' + sum +
+      (ch ? '<div class="ch ' + ch[0] + '">' + (S.story() ? Art.night(L[r.star], ch[0]) : '<span class="stg">' + Art.stage(L[r.star]) + '</span>') + '<div><h2>' + ch[1] + '</h2><p>' + esc(ch[2]) + '</p>' + (S.story() && L[r.star].stage > r.before[r.star].stage && ch[0] === 'up' ? link('#galaxy/' + S.by[r.star].t, 'See it in your galaxy' + I('go'), 'quiet') : '') + '</div></div>' : '') + '</div>' + (r.stop ? '<p class="stop">Stopped after ' + r.marks.length + (r.marks.length === 1 ? ' question' : ' questions') + ', because ' + r.need + ' was out of reach</p>' : r.left ? '<p class="stop">' + r.left + (r.left === 1 ? ' question' : ' questions') + ' not answered</p>' : '') +
       '<div class="dn' + (side ? '' : ' solo') + '"><div class="mn">' + big + '</div>' + (side ? '<div class="sd">' + side + (r.type === 'check' && r.pts.length <= 2 && weak[0] ? Art.figure(weak[0].pt) : '') + '</div>' : '') + '</div><div class="end">' + (one ? link('#star/' + r.star, 'Back to ' + esc(S.name(r.star)), 'quiet') : '') + (on ? link(window.Dash ? '#home' : '#plan', 'Your session', 'line') : link('#home', 'Finish', 'line')) + '</div></section></main>';
   }
 
@@ -186,7 +186,7 @@ window.Pages = (function () {
   function pop(title, inner, foot) { shut(); back = document.activeElement; var d = document.createElement('div'); d.className = 'veil'; d.innerHTML = '<div class="pop" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2><div class="pb">' + inner + '</div><div class="pfoot">' + (foot || '<span></span><button class="blue" data-act="shut">Done</button>') + '</div></div>'; document.body.appendChild(d); (d.querySelector('[aria-checked=true]') || d.querySelector('button:not(:disabled)')).focus(); }
   function targetPop() { pop('Target grade', '<div class="grades" role="radiogroup" aria-label="Target grade">' + [4, 5, 6, 7, 8, 9].map(function (g) { return '<button role="radio" data-grade="' + g + '" aria-checked="' + (S.mine.target === g) + '"><b>' + g + '</b><span>' + { easier: 'Easier', middle: 'Middle', harder: 'Harder' }[CosmosStars.mix([], g)] + ' start</span></button>'; }).join('') + '</div>'); }
   var EXTRA = [0, 25, 50];
-  function extraLine(pct) { var m = (window.COSMOS_PAPERS || [{ marks: 36 }])[0].marks; return 'A ' + m + '-mark paper: ' + S.minutes(m, pct) + ' minutes'; }
+  function extraLine(pct) { var m = (window.COSMOS_PAPERS || [{ marks: 36 }])[0].marks; return 'A ' + m + '-mark paper: ' + S.paperMins(m, pct) + ' minutes'; }
   function extraPop(other) {
     var x = S.extra(), own = other || EXTRA.indexOf(x) < 0;
     pop('Extra time', '<div class="grades xt4" role="radiogroup" aria-label="Extra time">' + EXTRA.map(function (p) { return '<button role="radio" data-extra="' + p + '" aria-checked="' + (!own && x === p) + '"><b>' + (p ? p + '%' : 'None') + '</b></button>'; }).join('') +
@@ -205,7 +205,7 @@ window.Pages = (function () {
   function menu(b, inner) { var was = b.getAttribute('aria-expanded') === 'true'; shut(); if (was) return; back = b; b.setAttribute('aria-expanded', 'true'); b.insertAdjacentHTML('afterend', '<div class="menu">' + inner + '</div>'); $('.menu a,.menu button').focus(); }
   function meMenu(b) {
     menu(b, '<button data-act="target"><span>Target grade</span><b>' + (S.mine.target || '–') + '</b></button><button data-act="extra"><span>Extra time</span><b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button>' + (window.Dash ? Dash.course() : '<button data-act="story" role="switch" aria-checked="' + S.story() + '"><span>Story</span><span class="sw"></span></button>') + (window.HowItWorks ? '<a href="#how"><span>How it works</span></a>' : '') + '<p>Demo students</p>' +
-      StudentDemo.ORDER.map(function (k) { var w = StudentDemo.WHO[k]; return '<button data-who="' + k + '"' + (k === S.id ? ' aria-current="true"' : '') + '><span>' + w.name + '</span><small>' + w.label + '</small></button>'; }).join('') + '<button data-act="reset"><span>Start ' + S.who + ' again</span></button>');
+      StudentDemo.ORDER.map(function (k) { var w = StudentDemo.WHO[k]; return '<button data-who="' + k + '"' + (k === S.id ? ' aria-current="true"' : '') + '><span>' + w.name + '</span><small>' + w.label + '</small></button>'; }).join('') + '<button data-act="reset"><span>Start ' + S.who + ' again</span></button><a href="../../index.html"><span>Front page</span></a>');
   }
 
   /** Load afresh, without the demo options in the address, which would undo the change. */
@@ -242,13 +242,13 @@ window.Pages = (function () {
     var d = b.dataset, act = d.act;
     if (m && b.tagName === 'A') shut();
     if (d.run != null) return Run.start(runs[+d.run]);
-    if (d.rate) { var k = S.by[d.key]; if (k) k.pts.forEach(function (p) { S.mine.ratings[p] = +d.rate; }); else S.mine.skillRatings[d.key] = +d.rate; S.save(); if (k) try { localStorage.setItem('lk-rate5', JSON.stringify(S.mine.ratings)); } catch (z) {}
+    if (d.rate) { var k = S.by[d.key]; if (k) k.pts.forEach(function (p) { S.mine.ratings[p] = +d.rate; }); else (window.Dash ? Dash.CORE[d.key].pts : [d.key]).forEach(function (p) { S.mine.skillRatings[p] = +d.rate; }); S.save(); if (k) try { localStorage.setItem('lk-rate5', JSON.stringify(S.mine.ratings)); } catch (z) {}
       b.closest('.rate').querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
     if (d.step) { S.mine.open = { star: d.star, step: b.getAttribute('aria-expanded') === 'true' ? '' : d.step }; S.save(); draw(); var f = document.querySelector('[data-step=' + d.step + ']'); if (f) f.focus({ preventScroll: true }); return; }
     if (d.grade) { S.mine.target = +d.grade; S.save(); document.querySelectorAll('[data-grade]').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
     if (d.extra) { if (d.extra !== 'other') S.setExtra(+d.extra); extraPop(d.extra === 'other'); return; }
     if (d.who) { S.setWho(d.who); return again('#home'); }
-    if (act === 'resume') { Run.resume(true); if (location.hash === '#run') draw(); else location.hash = '#run'; }
+    if (act === 'resume') { Run.resume(true, true); if (location.hash === '#run') draw(); else location.hash = '#run'; }
     if (act === 'reload') location.reload();
     if (act === 'tools') { shut(); LKT.open(0); }
     if (act === 'me') meMenu(b);

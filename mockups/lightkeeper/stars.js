@@ -5,8 +5,10 @@ window.LK_UNITS=[{"id": "U1", "n": "Units: Forces", "pts": ["P1.1"]}, {"id": "U2
    LK_STARS_ALL keeps every star (demo students and the layout index into it); LK_STARS is this student's route. Route: ?route= or lk-route, as tools.js. */
 window.LK_ROUTE=(()=>{const m=location.search.match(/[?&]route=(4PH1|4SD0)/);if(m)return m[1];try{return localStorage.getItem("lk-route")||"4PH1"}catch(e){return "4PH1"}})();
 window.LK_STARS_ALL=window.LK_STARS;
-window.LK_STARS=window.LK_STARS_ALL.filter(s=>!s.route||s.route===window.LK_ROUTE);
+/* a route's stars, each listing only that route's spec points (S31's P4.4 is Physics only, so Double Award never looks it up) */
+window.LK_ROUTE_STARS=r=>{const off=new Set(window.LK&&(window.LK.pointsAll||window.LK.points)?(window.LK.pointsAll||window.LK.points).filter(p=>p.route&&p.route!==r).map(p=>p.id):[]);return window.LK_STARS_ALL.filter(s=>!s.route||s.route===r).map(s=>s.pts&&s.pts.some(id=>off.has(id))?Object.assign({},s,{pts:s.pts.filter(id=>!off.has(id))}):s)};
 if(window.LK&&window.LK.points){window.LK.pointsAll=window.LK.points;if(window.LK_ROUTE==="4SD0")window.LK.points=window.LK.points.filter(p=>!p.route)}
+window.LK_STARS=window.LK_ROUTE_STARS(window.LK_ROUTE);
 /* Topic pages that are built, by topic number: a star click opens its own topic page where there is one. Add a topic here when its page goes live. */
 window.LK_TOPIC_PAGES={1:"forces",2:"electricity",3:"waves",4:"energy",5:"matter",6:"magnetism",7:"radioactivity",8:"astrophysics"};
 window.LK_TOPIC_PAGE=id=>{id=window.LK_STAR(id);const s=window.LK_STARS_ALL.find(x=>x.id===id),p=s&&window.LK_TOPIC_PAGES[s.t];return p?"topic/"+p+".html#"+id:null};

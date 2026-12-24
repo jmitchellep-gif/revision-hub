@@ -62,10 +62,10 @@
   function notice(k, old, v) {
     var ev = [], skew = (meta() || {}).skew || 0, t = Date.now() + skew;
     if (k === 'lk-rate5') {
-      var a = parse(old, {}), b = parse(v, {}), by = {};
-      Object.keys(b).forEach(function (p) { if (a[p] !== b[p]) (by[b[p]] = by[b[p]] || []).push(p); });
-      Object.keys(a).forEach(function (p) { if (b[p] === undefined) (by[0] = by[0] || []).push(p); });
-      Object.keys(by).forEach(function (l) { ev.push({ id: uid(), t: t, type: 'rating', level: +l, pts: by[l] }); });
+      var a = parse(old, {}), b = parse(v, {}), by = {}, put_ = function (l, p) { l = p[0] + l; (by[l] = by[l] || []).push(p); };      // spec points and skill points go separately
+      Object.keys(b).forEach(function (p) { if (a[p] !== b[p]) put_(b[p], p); });
+      Object.keys(a).forEach(function (p) { if (b[p] === undefined) put_(0, p); });
+      Object.keys(by).forEach(function (l) { ev.push({ id: uid(), t: t, type: 'rating', level: +l.slice(1), pts: by[l] }); });
     } else if (RES.test(k)) {
       // new = not in the list before. Some pages give their results an id and a time, some don't.
       var list = parse(v, []), had = {};

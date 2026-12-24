@@ -189,7 +189,7 @@ ol.ms .pt{display:block;color:var(--ink);padding-top:9px}
 .mfoot .score{font-size:var(--fs-small);color:var(--mut)} .mfoot .score b{font:800 26px var(--font-head);color:var(--ink)}
 .examiner p{color:var(--ink)}
 .fixh{margin-top:6px}
-.rintro .xt{display:flex;align-items:center;gap:10px;min-height:var(--tap);cursor:pointer}
+.rintro .xt{display:flex;align-items:center;gap:14px;min-height:var(--tap);flex-wrap:wrap}.xt > span{font-weight:700}.xtseg{display:inline-flex;flex:none}.xtseg button{flex:none;min-width:76px;min-height:44px;padding:0 14px}
 .rintro .xt input{width:22px;height:22px}
 .timer{position:sticky;top:var(--toph,64px);z-index:4;display:flex;align-items:center;gap:16px;padding:12px 18px;margin-bottom:18px;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:var(--r)}
 .timer .lab{flex:1;font-weight:700}
@@ -322,7 +322,8 @@ input,select,textarea,button{font:inherit}
 @media (max-width:600px){.qtab th,.qtab td{padding:6px 5px}}
 .qlist{margin:0 0 12px;padding-left:1.3em}
 .qlist li{margin:2px 0}
-.qfig a{display:inline-block;max-width:100%}
+.qfig img.zoomin{cursor:zoom-in}
+.figzoom{cursor:zoom-out}.figzoom img{max-width:100%;max-height:100%;width:auto;height:auto;background:var(--print-sheet);border-radius:6px;padding:10px;box-sizing:border-box}
 /* narrow phones: the widest bank tables (seven columns) drop to the caption size to fit */
 @media (max-width:420px){.qtab th,.qtab td{padding:6px 3px}}
 /* the top bar runs the full width under the tools rail (the rail keeps the body clear on the right) */
@@ -565,7 +566,7 @@ img.pkplace{cursor:crosshair}
 .pkmark.pk-circle{border-radius:50%}
 
 /* phones: a paper part's label sits above it, so the question has the whole width (equations keep to one line) */
-@media (max-width:600px){.ritem{flex-direction:column;gap:4px;padding:12px 12px}.ritem .rn{width:auto;font-size:18px}.ritem .qtext{font-size:18px}}
+@media (max-width:600px){.ritem{flex-direction:column;gap:4px;padding:12px 12px}.ritem .rn{width:auto;font-size:18px}.ritem .qtext{font-size:20px}}
 /* the printed copy of a whole past paper and its mark scheme (paper.html#print, #scheme): a white sheet on screen,
    only the sheet on paper. Pictures keep the paper's own size, so print at 100% (not "fit to page") for true measurements. */
 .pdoc{background:var(--print-sheet);color:var(--print-ink);border-radius:6px;padding:48px 56px;max-width:794px;margin:12px 0 40px;font-size:16px;line-height:1.5}
@@ -601,17 +602,60 @@ img.pkplace{cursor:crosshair}
 .kit li:first-child{border-top:0}.kit b{font-weight:700}.kit span{color:var(--mut)}
 .kit .btn{margin-left:auto}
 /* drawing on an exam diagram: tools above a copy of the picture; selected tool = solid navy segment */
-.drawbox{margin:10px 0 6px}
-.dtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
-.dtools .seg{display:flex;gap:4px}.dtools .btn.on{background:var(--sel);border-color:var(--sel);color:var(--ink)}
-.dread{font-weight:700;font-size:16px;min-width:9ch}
-.dpic{position:relative;width:100%;background:var(--print-sheet);border-radius:8px;overflow:hidden;line-height:0}
-.dpic img{width:100%;height:auto;user-select:none;-webkit-user-select:none}
-.dpic canvas{position:absolute;left:0;top:0;touch-action:none;cursor:crosshair}
-.drawbox.locked canvas{cursor:default;touch-action:auto}
+.drawbox,.dcopyw{margin:10px 0 6px}
+/* drawing on exam pictures: a canvas over each picture takes presses only while a pencil-case tool is picked */
+.dfig{position:relative}.dfig img{user-select:none;-webkit-user-select:none}
+.dfig canvas.dcv{position:absolute;pointer-events:none;z-index:3}
+body.pen-on .dfig:not(.slotfig) canvas.dcv{pointer-events:auto;cursor:crosshair;touch-action:none}
+body.pen-on .slotfig img{touch-action:none}
+body.pen-on .dfig:not(.slotfig) img{outline:2px solid var(--draw-ink);outline-offset:3px}
+.dacts{display:flex;gap:8px;margin-top:8px}.dacts[hidden]{display:none}.dacts .btn{display:inline-flex;align-items:center;gap:6px;font-size:16px;min-height:44px}.dacts svg{width:18px;height:18px}
+/* the pencil case on the tool rail: two columns of icon buttons under Calculator and Equations */
+.toolrail .pcase{display:flex;flex-direction:column;gap:4px;margin-top:4px;padding-top:8px;border-top:1px solid var(--edge2)}
+.toolrail .pcase button{min-height:50px}
+.toolrail .pcase svg{width:22px;height:22px}
+body.rv-paused .toolrail .pcase,body.rv-paused .toolrail .pc-open,body.rv-paused .instlayer,body.lt-open .instlayer{display:none!important}
+.toolrail .pcase button:disabled{opacity:.45;cursor:default}
+@media (min-width:601px) and (max-height:560px){.toolrail .pcase button{min-height:46px}.toolrail .pcase button span{display:none}.toolrail .pcase{display:grid;grid-template-columns:1fr 1fr}.toolrail .pcase button{width:auto}}
+.toolrail .pcase button.on{background:var(--sel);border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.toolrail .pc-open{display:none}.toolrail .pc-open svg{width:22px;height:22px}
+@media (max-width:600px){ body.has-toolrail .toolrail .pc-open{display:flex}
+  .toolrail .pcase{display:none}
+  body.pc-show .toolrail .pcase{display:flex;flex-direction:row;position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom));margin:0;padding:6px;gap:6px;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:14px}
+  body.pc-show .toolrail .pcase button{flex:1;min-height:56px;border:1px solid var(--edge2);flex-direction:column;gap:2px;font-size:12px;padding:0 2px}
+  body.pc-show .toolrail .pc-open,.toolrail .pc-open.on{background:var(--sel);box-shadow:inset 0 0 0 2px var(--ink)} }
+/* the ruler and protractor lie on the page: dragged to move, turned by the round grip */
+.instlayer{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:3}
+.inst{position:absolute;z-index:3;touch-action:none;pointer-events:none;cursor:grab;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.inst.held{cursor:grabbing}.inst svg{display:block;width:100%;height:100%;overflow:visible}
+.inst .ib,.inst .ig{pointer-events:auto}.inst .ib{fill:var(--tool-body);stroke:var(--tool-edge);stroke-width:.4}
+.inst line{stroke:var(--tool-ink);stroke-width:.22}
+.inst text{fill:var(--tool-ink);font-family:var(--font-body);font-weight:600;text-anchor:middle}.inst text.in{font-weight:500}
+.inst .ic{fill:var(--tool-ink)}.inst .ig{fill:var(--tool-edge);cursor:alias}.inst .igi{fill:none;stroke:var(--print-sheet);stroke-linecap:round;pointer-events:none}
+.inst:focus-visible{outline:2px solid var(--tool-edge);outline-offset:2px}
 .drawbox .mnote{margin-top:8px}
 /* worked working too wide for a phone: each label on its own line, then "= value" under it, the = signs still aligned */
 .work.stack{grid-template-columns:max-content minmax(0,1fr)}.work.stack .wlhs{grid-column:1/-1;text-align:left}.work.stack .wlhs:empty{display:none}
-.dpic{max-width:100%}.dtools .btn svg{width:18px;height:18px;margin-right:6px;display:none}.dtools .btn.on svg{display:inline-block}
-.dtools .btn{display:inline-flex;align-items:center}.dtools .btn.on{box-shadow:inset 0 0 0 2px var(--ink)}
-.dreads{font-weight:700;margin-top:6px}
+@media (max-width:600px){.timer{flex-wrap:wrap}.timer .clock{flex:none}.timer [data-submit]{margin-left:auto}}   /* "Submit with 35 not answered" moves to its own line on a phone, the clock stays whole */
+/* the exam equation list needs more width so each equation keeps to one line (the exam paper check, 24 Dec; topic-page.js
+   sets the size); the page list at the side steps aside while it is open, so the question keeps its width */
+@media (min-width:1000px){
+  html body.has-toolrail #ltDrawer.drawer.lt:has(.pbk){width:min(640px,54vw)}
+  html body.lt-open.has-toolrail:has(#ltDrawer .pbk){padding-right:min(640px,54vw)}
+  html body.lt-open.has-toolrail:has(#ltDrawer .pbk) .top{margin-right:calc(-1 * min(640px,54vw));padding-right:calc(28px + min(640px,54vw))}
+  body.lt-open .wrap{grid-template-columns:minmax(0,1fr)}
+  body.lt-open .wrap > #nav{display:none}
+}
+@media (max-width:600px){.timer .clock.up .ph{display:inline}}   /* phones: "+0:02 over" once time is up (the review, 24 Dec) */
+.qtext .blank{display:inline-block;width:5em;max-width:40%;height:1em;border-bottom:1.5px solid var(--mut);vertical-align:baseline;margin:0 .15em}
+/* an equation wider than a phone's equation list scrolls sideways on its one line; shadows show the edge it continues past */
+#ltDrawer .pbk td.eqscroll{overflow-x:auto;background:linear-gradient(to right,var(--panel-solid) 30%,transparent) left/40px 100% no-repeat local,linear-gradient(to left,var(--panel-solid) 30%,transparent) right/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.22),transparent) left/14px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.22),transparent) right/14px 100% no-repeat scroll}
+/* text a student reads at 16px (the review, 24 Dec; sizes agreed with the student view thread): top bar chips, side menu
+   heading, "Did you…?", and the tool rail's labels, the rail a little wider to fit them (laptops only; the phone bar is unchanged) */
+.top .who{font-size:16px}
+nav h2{font-size:16px}
+.didyou p{font-size:16px}
+@media (min-width:601px){
+  body .toolrail button{width:112px;font-size:16px}
+  body.has-toolrail:not(.lt-open) .toolrail{right:30px}   /* 16px nearer the edge, so the page keeps its width */
+}

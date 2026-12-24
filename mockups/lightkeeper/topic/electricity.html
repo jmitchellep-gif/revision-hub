@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../tools.css">
 <link rel="stylesheet" href="topic.css">
+<link rel="stylesheet" href="topic-light.css">
 </head>
 <body>
 <header class="top">
@@ -32,6 +33,7 @@ window.COSMOS_PAGE = {slug: "electricity", name: "Electricity", t: 2, lab: COSMO
   /* made-up progress for the page's own sample student; a demo student chosen from the Demo tab replaces it */
   demo: null};
 </script>
+<script>try { if (/[?&]who=/.test(location.search) || sessionStorage.getItem("lk-who")) window.LK_DEMO_NOBAR = true; } catch (e) {}   // signed in on the student site: its own name shows, not a demo student</script>
 <script src="../data.js"></script><script src="../stars.js"></script><script src="../student.js"></script>
 <script src="electricity-learn.js"></script>
 <!-- electricity-stars.js (optional) goes here once the question bank strand writes it -->

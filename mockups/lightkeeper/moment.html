@@ -11,7 +11,7 @@ body{overflow:hidden;background:var(--black);color:var(--ink);font-family:var(--
 .scene{position:fixed;inset:0;display:none}
 .scene.on{display:block}
 .fade{opacity:0;transition:opacity 1.6s ease}
-.fade.in{opacity:1}
+.fade.in{opacity:1}.fade:not(.in){pointer-events:none}
 @media (max-width:820px){.quote p{white-space:normal;font-size:28px}}
 @media (prefers-reduced-motion:reduce){.fade,.sh,.gal{transition:none!important;animation:none!important}}
 
@@ -100,7 +100,7 @@ if(M==="shutters"){
 }else{
  $("#op").classList.add("on");document.title="Cosmos";
  at(600,()=>$("#opq").classList.add("in"));at(3200,()=>{$("#opNext").classList.add("in");$("#opNext").focus()});
- const welcome=()=>{T.forEach(clearTimeout);$("#opq").classList.remove("in");$("#opNext").style.display="none";$("#skip").style.display="none";$("#opW").style.display="";requestAnimationFrame(()=>requestAnimationFrame(()=>$("#opW").classList.add("in")));setTimeout(()=>{$("#opStart").focus({preventScroll:true});$("#opW").scrollTop=0;const w=$("#opW .welcome");if(w)w.scrollTop=0},300)};
+ const welcome=()=>{T.forEach(clearTimeout);/* the quote leaves quickly, then the welcome fades in, so the two never show through each other */const q=$("#opq"),qGone=q.classList.contains("in")&&!RM?400:0;q.style.transition="opacity .35s ease";q.classList.remove("in");$("#opNext").style.display="none";$("#skip").style.display="none";setTimeout(()=>{$("#opW").style.display="";requestAnimationFrame(()=>requestAnimationFrame(()=>$("#opW").classList.add("in")))},qGone);setTimeout(()=>{$("#opStart").focus({preventScroll:true});$("#opW").scrollTop=0;const w=$("#opW .welcome");if(w)w.scrollTop=0},300+qGone)};
  $("#opNext").onclick=welcome;$("#skip").onclick=welcome;
  $("#opStart").onclick=()=>{if(ST.student){ST.mod.opened=true;try{localStorage.setItem("lk-student-mod",JSON.stringify(ST.mod))}catch(e){}}home()};
 }

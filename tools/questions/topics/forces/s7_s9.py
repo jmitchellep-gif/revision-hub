@@ -149,7 +149,7 @@ cols("S7-05", "P1.15", 1,
 
 v = []
 for th, rope, T, W in [("A lift", "cable", 9000, 8000), ("A crane's load", "cable", 4500, 4000), ("A bucket of water", "rope", 150, 120),
-                       ("A climber", "rope", 900, 750), ("A lift", "cable", 12000, 10500), ("A crate", "rope", 2600, 2400)]:
+                       ("A sack of sand", "rope", 900, 750), ("A lift", "cable", 12000, 10500), ("A crate", "rope", 2600, 2400)]:
     v.append({"thing": th, "rope": rope, "T": _nf(T), "W": _nf(W), "D": _nf(T - W), "S": _nf(T + W)})
 mcq("S7-06", "P1.15", 1, "{thing} is pulled upwards by a {rope} with a force of {T} N. Its weight is {W} N. What is the resultant force on it?",
     [o("{D} N upwards", True),

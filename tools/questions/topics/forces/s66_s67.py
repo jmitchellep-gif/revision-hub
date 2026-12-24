@@ -693,7 +693,7 @@ multi("S67-14", "P1.26", 1,
        o("Anti-lock brakes in a car", why="Anti-lock brakes help a car stop without skidding before any collision. They don't change how long a person takes to stop in one."),
        o("Deep tread on car tyres", why="Tread gives grip on wet roads, so the car can brake in a shorter distance. It doesn't lengthen the collision itself."),
        o("A rigid steel cage around the passenger seats", why="The cage is built not to crush, so the passengers keep their space. It is the crumple zones around it that make the stop take longer.")],
-      "Crumple zones, airbags, seat belts and helmet foam all make the stop take longer. The change in momentum is the same, so the force is smaller.",
+      "Crumple zones, airbags and helmet foam all make the stop take longer. The change in momentum is the same, so the force is smaller.",
       ["crumple zone", "airbag", "helmet"])
 
 typed("S67-15", "P1.26", 1,

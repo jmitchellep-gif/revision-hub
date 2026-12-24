@@ -20,7 +20,7 @@
  },
  "P3.18": {
   "key": [
-   "n = sin i ÷ sin r, where i is the angle in air and r is the angle in the material, both measured from the normal. Know when to use it, how to rearrange it and which units go in.",
+   "n = sin i ÷ sin r, where i is the angle in air and r is the angle in the material, both measured from the normal.",
    "n has no unit and is always more than 1: about 1.5 for glass and 1.33 for water.",
    "To find an angle, substitute into n = sin i ÷ sin r first, then rearrange for sin r and use sin⁻¹ to get r."
   ],
@@ -92,7 +92,7 @@
  },
  "P3.22": {
   "key": [
-   "sin c = 1 ÷ n. Know when to use it, how to rearrange it and which units go in.",
+   "sin c = 1 ÷ n.",
    "To find c: work out 1 ÷ n, then use sin⁻¹. To find n: substitute sin c first, then rearrange.",
    "A larger refractive index gives a smaller critical angle: diamond 24°, glass 42°, water 49°."
   ],

@@ -22,7 +22,14 @@ S.forEach(function(s){   // fill in counts the topic's stars file doesn't give
 });
 function hasLearn(s){ return s.pts.some(function(p){ return LEARN0[p.id]; }); }
 function hasLab(s){ return !!(PAGE.lab && s.lab.length); }
-function checkUrl(id, what){ return "../questions/index.html?topic=" + PAGE.slug + "#" + id + "/" + what; }
+/* A star's Star check (10 questions) is in its simulation where a lab section covers it (John, 24 Dec), as on Home.
+   A fading star's quick check (5 questions), and stars with no lab, use the question page. */
+function checkUrl(id, what){
+  var st = S.filter(function(x){ return x.id === id; })[0], L = st && st.lab, d = DEMO[id];
+  if (what === "check" && PAGE.lab && L && L.length && L[0].sim && !(d && d.state === "fading"))
+    return "../sims/" + PAGE.lab.file + "?route=" + (window.LK_ROUTE || "4PH1") + "#sim=" + L[0].sim + "&mode=check&from=" + id;
+  return "../questions/index.html?topic=" + PAGE.slug + "#" + id + "/" + what;
+}
 /* "Under construction": the same centred card as Home's, no × (closes on Done, Esc or a click outside) */
 function uc(name){
   var m = document.getElementById("ucCard");
@@ -44,6 +51,13 @@ var I = {
   starO: '<path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3L2.9 9.4l6.4-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   warn: '<path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
   fix: '<path d="M14.5 5.5a4 4 0 00-5 5L4 16v4h4l5.5-5.5a4 4 0 005-5l-2.5 2.5-3-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  undo: '<path d="M9 5L4 10l5 5M4 10h11a5 5 0 010 10h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  "t-pen": '<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 013 3L8 18.5zM13.5 7l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  "t-line": '<path d="M4 20L20 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="20" r="1.8" fill="currentColor"/><circle cx="20" cy="4" r="1.8" fill="currentColor"/>',
+  "t-pt": '<path d="M4 3v17h17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10.5 7.5l7 7M17.5 7.5l-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+  "t-ruler": '<rect x="2" y="8" width="20" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4" stroke="currentColor" stroke-width="1.6"/>',
+  "t-prot": '<path d="M2 18a10 10 0 0120 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 18l5-6M12 8v2M6.5 11l1.3 1.3M17.5 11l-1.3 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  pencil: '<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 013 3L8 18.5zM13.5 7l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   book: '<path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="1.8"/>',
   check: '<rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -104,7 +118,16 @@ var STATE = {lit: ["star", "Lit"], fading: ["warn", STORY ? "Fading" : "Needs re
 function stateWord(id){ var d = DEMO[id]; return d.state === "lit" ? STAGE[d.stage || 2] : d.state === "tried" ? CosmosStars.word(d.st, STORY) : STATE[d.state][1]; }
 // one icon per stage everywhere: outline (not lit), half-filled (igniting star), filled (main-sequence star), warning (fading)
 function stateIcon(id){ var d = DEMO[id]; return d.state === "lit" ? ((d.stage || 2) >= 3 ? "star" : "starH") : STATE[d.state][0]; }
-function stateTag(id){ return '<span class="st ' + DEMO[id].state + '">' + ic(stateIcon(id)) + stateWord(id) + '</span>'; }
+/* Opened from the student site (coordinator, 24 Dec): no star codes such as "S51", and with the story off the same
+   progress marks as the student dashboard (mockups/student/art.js stage(): a ring that fills, a tick when strong, a
+   dashed ring with an arrow when due for review). John's own review pages keep the codes and star icons. */
+var SITE = !!SITE_WHO;
+function stIcon(id){ if (!SITE || STORY) return ic(stateIcon(id)); var d = DEMO[id], st = d.state === "lit" ? (d.stage || 2) : d.state === "tried" ? 1 : 0;
+  var body = d.state === "fading" ? '<circle cx="16" cy="16" r="13" stroke-dasharray="4.5 3.67"/><path d="M21.5 13a6.3 6.3 0 10.6 5M22 9v4.5h-4.5"/>'
+    : st >= 3 ? '<circle class="f" cx="16" cy="16" r="12.5"/><path class="tk" d="M10.5 16.5l4 4 7.5-8.5"/>'
+    : '<circle cx="16" cy="16" r="11.5"/>' + (st ? (function(){ var a = [0, 120, 240][st] * Math.PI / 180; return '<path class="f" d="M16 16V4.5A11.5 11.5 0 ' + (st === 2 ? 1 : 0) + ' 1 ' + (16 + 11.5 * Math.sin(a)).toFixed(2) + ' ' + (16 - 11.5 * Math.cos(a)).toFixed(2) + 'z"/>'; })() : '');
+  return '<svg class="sg" viewBox="0 0 32 32" aria-hidden="true">' + body + '</svg>'; }
+function stateTag(id){ return '<span class="st ' + DEMO[id].state + '">' + stIcon(id) + stateWord(id) + '</span>'; }
 
 function renderNav(cur){
   if (PAGE.whole){   // a whole past paper (paper.html) or a made test (test.html)
@@ -120,7 +143,7 @@ function renderNav(cur){
   var sub = "";
   S.forEach(function(s){
     if (s.sub !== sub){ sub = s.sub; h += '<div class="sub">' + esc(sub) + '</div>'; }
-    h += '<a class="item' + (cur === s.id ? " on" : "") + '" href="#' + s.id + '"><span class="id">' + s.id + '</span><span class="nm">' + nm(s.name) + '</span>' + '<span class="st ' + DEMO[s.id].state + '" title="' + stateWord(s.id) + '">' + ic(stateIcon(s.id)) + '</span></a>';
+    h += '<a class="item' + (cur === s.id ? " on" : "") + '" href="#' + s.id + '">' + (SITE ? '' : '<span class="id">' + s.id + '</span>') + '<span class="nm">' + nm(s.name) + '</span>' + '<span class="st ' + DEMO[s.id].state + '" title="' + stateWord(s.id) + '">' + stIcon(s.id) + '</span></a>';
   });
   h += '<a class="item rv' + (cur === "review" ? " on" : "") + '" href="#review">' + ic("check", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic review</span></a>';
   if ((window.COSMOS_PAPERS || []).some(function(d){ return d.slug === PAGE.slug; })) h += '<a class="item rv' + (cur === "paper" ? " on" : "") + '" href="#paper">' + ic("paper", "").replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Paper</span></a>';
@@ -161,7 +184,7 @@ function renderBuild(){
   var tot = S.reduce(function(a, s){ a.q += s.check.questions; a.v += s.check.versions; a.sp += s.spot; a.p += s.exam.parts; a.m += s.exam.marks; return a; }, {q: 0, v: 0, sp: 0, p: 0, m: 0});
   rows += '<tr class="review"><td><a href="#review">Topic review</a><span class="s">Whole topic, timed</span></td><td></td>' +
     '<td><span class="s">One quick question per spec point, no hints</span></td>' +
-    '<td><span class="s">About as many marks again from exam parts; 1 minute per mark</span></td><td>' + bs("ready", "Ready") + '</td></tr>';
+    '<td><span class="s">About as many marks again from exam parts; timed at the real papers\u2019 rate</span></td><td>' + bs("ready", "Ready") + '</td></tr>';
   document.getElementById("main").innerHTML =
     '<div class="headrow"><div class="grow"><h1 class="title">' + esc(PAGE.name) + ', star by star</h1>' +
     '<p class="intro">Each star has four parts: Learn, the lab, a Star check and real exam questions. Then a timed topic review covers the lot.</p></div>' +
@@ -287,7 +310,7 @@ function renderStar(id){
   var hall = d.hist.concat(mine);   // rows saved without a time (labs, older checks) are listed but can't count yet
   var hist = hall.length ? hall.map(function(h){ return '<span class="h">' + esc(h[0]) + ' · ' + esc(h[1]) + ' ' + h[2] + '/' + h[3] + '</span>'; }).join("") : '<p>Nothing yet.</p>';
   document.getElementById("main").innerHTML =
-    '<div class="headrow"><div class="grow"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px"><span class="chip">' + s.id + ' · ' + esc(s.sub) + '</span>' + stateTag(id) + '</div>' +
+    '<div class="headrow"><div class="grow"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px"><span class="chip">' + (SITE ? '' : s.id + ' · ') + esc(s.sub) + '</span>' + stateTag(id) + '</div>' +
       '<h1 class="title">' + nm(s.name) + '</h1><div class="pts">' + s.pts.map(function(p){ return p.id; }).join(" · ") + '</div></div>' +
       '<div class="conf"><span class="lab">How confident are you?</span><div class="scale">' + scale + '</div><span class="word">' + (d.conf ? LEVELS[d.conf - 1] : "Not rated yet") + '</span></div></div>' +
     '<section class="next"><div class="why"><div class="k">Next step</div><p>' + esc(n.why) + '</p>' + (n.or.length ? '<div class="or">Or: ' + n.or.map(function(o){ return '<a class="linkbtn" href="' + act(s, o) + '">' + esc(o) + '</a>'; }).join(" ") + '</div>' : '') + '</div>' +
@@ -338,3 +361,36 @@ window.addEventListener("hashchange", route);
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-uc]"); if (b){ e.preventDefault(); uc(b.dataset.uc); }
 });
+/* With the story off on pages opened from the student site (coordinator, 24 Dec), the student dashboard's words:
+   "Star check" -> "Check", "star" -> "key idea". Only the page's own words change: question text, mark schemes,
+   Learn cards and printed papers (an Astrophysics question is about real stars) are left alone. */
+(function(){ if (!SITE || STORY) return;
+  var KEEP = ".qtext,.stem,.prev,.opts,.opt,.ms,.ans,.marking,.kicard,.worked,.ex li .q,.qtab,.pdoc,.src,.pans,.fbw,textarea,input,script,style";
+  var cap = function(w, r){ return w.charAt(0) === w.charAt(0).toUpperCase() ? r.charAt(0).toUpperCase() + r.slice(1) : r; };
+  // a key idea's own name keeps its words ("Star colour and temperature" is about real stars)
+  var NAMES = (window.LK_STARS_ALL || S).map(function(x){ return x.name || x.n; }).filter(function(n){ return n && /\bstars?\b/i.test(n); })
+    .sort(function(x, y){ return y.length - x.length; }).map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+  var NRE = NAMES.length ? new RegExp("(" + NAMES.join("|") + ")", "i") : null;
+  function words(t){ if (NRE){ var parts = t.split(NRE); if (parts.length > 1) return parts.map(function(x, i){ return i % 2 ? x : words1(x); }).join(""); } return words1(t); }
+  function words1(t){ return t.replace(/\b(star) check(s?)\b/gi, function(m, a, s){ return cap(a, "check") + s; })
+    .replace(/\bstars\b/gi, function(m){ return cap(m, "key ideas"); }).replace(/\bstar\b(?!-)/gi, function(m){ return cap(m, "key idea"); }); }
+  function walk(root){ var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: function(n){ return n.parentElement && n.parentElement.closest(KEEP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }}), n;
+    while ((n = w.nextNode())){ if (/\bstars?\b/i.test(n.nodeValue)){ var v = words(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
+    root.querySelectorAll("[title],[aria-label]").forEach(function(e){ if (e.closest(KEEP)) return; ["title", "aria-label"].forEach(function(a){ var v = e.getAttribute(a); if (v && /\bstars?\b/i.test(v)) e.setAttribute(a, words(v)); }); }); }
+  var busy = false, run = function(){ if (busy) return; busy = true; ["main", "nav"].forEach(function(id){ var e = document.getElementById(id); if (e) walk(e); }); busy = false; };
+  var mo = new MutationObserver(function(){ mo.disconnect(); run(); start(); }), start = function(){ ["main", "nav"].forEach(function(id){ var e = document.getElementById(id); if (e) mo.observe(e, {childList: true, subtree: true, characterData: true}); }); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ run(); start(); }); else { run(); start(); } })();
+
+/* The exam equation list in the tools drawer (tools.js, shared): a word equation stays on one line (John, 24 Dec: "any
+   equations always must be on one line"; the exam paper check found the v² = u² + 2as line in two). A line too wide
+   for the drawer is set smaller, down to 14px; past that the line scrolls sideways in its box, still on one line. */
+(function(){
+  function fit(){ var d = document.getElementById("ltDrawer"); if (!d) return;
+    d.querySelectorAll(".pbk td.pw, .pbk td[colspan]").forEach(function(td){ if (!/=/.test(td.textContent)) return;
+      td.style.whiteSpace = "nowrap"; td.style.fontSize = "";
+      var w = td.clientWidth - 12, full = td.scrollWidth - 12, fs = parseFloat(getComputedStyle(td).fontSize);
+      if (full > w && w > 0) td.style.fontSize = Math.max(14, Math.floor(fs * w / full * 10) / 10) + "px";
+      td.classList.toggle("eqscroll", td.scrollWidth > td.clientWidth + 1); }); }   // still too wide (phones): it scrolls, with a shadow at the cut edge
+  var t = null, later = function(){ clearTimeout(t); t = setTimeout(fit, 30); };
+  new MutationObserver(later).observe(document.documentElement, {childList: true, subtree: true});
+  addEventListener("resize", later); })();

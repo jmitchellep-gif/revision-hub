@@ -45,7 +45,9 @@ function wipe(){try{Object.keys(localStorage).filter(k=>k.indexOf("lk-")===0).fo
 /* the student view (mockups/student) opens these pages for its own student, marked by who: their extra time comes with them */
 function choose(id){const s=STUDENTS[id],was=getJ("lk-profile",{}),papers=getJ("lk-papers",null);if(!s)return;wipe();if(papers)set("lk-papers",JSON.stringify(papers));set("lk-student",id);set("lk-student-mod","{}");set("lk-game","on");
  set("lk-profile",JSON.stringify({name:s.name,cls:s.cls,board:"edexcel",target:s.target,extra:!!(was.who&&was.extra),...(was.who?{who:was.who,extraPct:was.extraPct}:{})}));set("lk-route","4PH1")}
-if(qs&&(STUDENTS[qs]||qs==="none")){if(qs==="none"){wipe()}else if(qs!==ID)choose(qs);ID=get("lk-student");   // the same student again keeps their work (links from the student site carry student= every time)
+if(qs&&(STUDENTS[qs]||qs==="none")){if(qs==="none"){wipe()}else if(qs!==ID)choose(qs);ID=get("lk-student");
+ /* from the student dashboard: keep its course (4PH1/4SD0) and which student it was (as=), also when the same student comes back */
+ if(qs!=="none"){const cm=Q.match(/[?&]course=(4PH1|4SD0)/),am=Q.match(/[?&]as=(\w+)/);if(cm)set("lk-route",cm[1]);if(am)set("lk-as",am[1])}   // the same student again keeps their work (links from the student site carry student= every time)
 
  if(TOP)history.replaceState(null,"",location.pathname+Q.replace(/([?&])student=\w+&?/,"$1").replace(/[?&]$/,"")+location.hash)}
 const S=STUDENTS[ID]||null,MOD=getJ("lk-student-mod",{});
@@ -54,7 +56,7 @@ const moment=(Q.match(/[?&]moment=(\w+)/)||[])[1]||null;
 
 /* ---- star stages for this student (+ anything changed by a moment) ---- */
 /* choosing a student sets route 4PH1: show all 81 stars even if this browser was on Double Award before */
-if(window.LK_STARS_ALL&&window.LK_ROUTE!==(get("lk-route")||"4PH1")&&!/[?&]route=/.test(Q)){window.LK_ROUTE=get("lk-route")||"4PH1";window.LK_STARS=window.LK_STARS_ALL.filter(s=>!s.route||s.route===window.LK_ROUTE);if(window.LK&&LK.pointsAll)LK.points=window.LK_ROUTE==="4SD0"?LK.pointsAll.filter(p=>!p.route):LK.pointsAll}
+if(window.LK_STARS_ALL&&window.LK_ROUTE!==(get("lk-route")||"4PH1")&&!/[?&]route=/.test(Q)){window.LK_ROUTE=get("lk-route")||"4PH1";window.LK_STARS=window.LK_ROUTE_STARS?window.LK_ROUTE_STARS(window.LK_ROUTE):window.LK_STARS_ALL.filter(s=>!s.route||s.route===window.LK_ROUTE);if(window.LK&&LK.pointsAll)LK.points=window.LK_ROUTE==="4SD0"?LK.pointsAll.filter(p=>!p.route):LK.pointsAll}
 const STARS=window.LK_STARS||null;
 /* each star's place in its topic's string, counted over every star (LK_STARS_ALL), so the strings work on both routes; HID = positions this route doesn't show */
 const JALL={},HID=new Set();{const c={};(window.LK_STARS_ALL||STARS||[]).forEach(s=>{c[s.t]=c[s.t]||0;const j=c[s.t]++;JALL[s.id]=j;if(STARS&&!STARS.includes(s))HID.add(s.t+":"+j)})}
@@ -129,12 +131,12 @@ if(S&&window.LK&&STARS){
  let steps;
  if(ID==="new")steps=[
   mk(1,{t:7,art:"img/disc/protostar-disc.png",mins:2,kind:"Confidence rating",story:["Rate your Radioactivity stars","How sure are you about each key idea?"],plain:["Rate your Radioactivity key ideas","How sure are you about each one?"],why:"Rating every star is the first step: it shows you and your teacher where to start.",btn:"Rate them",res:"8 rated",resS:"8 stars rated",resP:"8 key ideas rated"}),
-  mk(2,{t:7,star:"S51",art:"img/disc/sun-like-star.png",story:["Try your first Star check","Atoms and isotopes · 4 questions"],plain:["Try your first check","Atoms and isotopes · 4 questions"],why:"A first try, not a test. Get it right and your first star lights.",res:"3 of 4 correct",resS:"First star lit",resP:"First key idea getting there"}),
+  mk(2,{t:7,star:"S51",art:"img/disc/sun-like-star.png",mins:10,story:["Try your first Star check","Atoms and isotopes · 10 questions"],plain:["Try your first check","Atoms and isotopes · 10 questions"],why:"A first try, not a test. A good score lights your first star.",res:"6 of 10 correct",resS:"First star lit",resP:"First key idea getting there"}),
   mk(3,{t:0,skill:"calc",art:"img/disc/comet.png",mins:3,kind:"Set-up",story:["Find your equation sheet","The same list you get in the exam"],plain:["Find your equation sheet","The same list you get in the exam"],why:"Every equation you need is on Pearson's list, so you never have to memorise one.",btn:"Open it",res:"Opened",resS:"Rocket part built",resP:"Setup step done"})];
  else{steps=[];
-  if(F[0])steps.push(mk(2,{t:F[0].t,star:F[0].id,art:"img/disc/supernova-remnant.png",mins:6,story:["Review "+F[0].n,"This star is fading."],plain:["Review "+F[0].n,"Due for review."],why:"It was due a check two days ago, so it's starting to slip. One Star check tops it up.",res:"5 of 6 correct",resS:F[0].n+" reviewed",resP:F[0].n+" reviewed"}));
-  const nx=PR[0]||NO[0];if(nx)steps.push(mk(1,{t:nx.t,star:nx.id,art:"img/disc/sun-like-star.png",story:["Light "+nx.n,"4 questions"],plain:["Check "+nx.n,"4 questions"],why:"You've made a start on it. Four right answers lights it.",res:"4 of 4 correct",resS:nx.n+" lit",resP:nx.n+" getting there"}));
-  const nx2=PR[1]||NO[1]||NO[0];if(nx2&&nx2!==nx)steps.push(mk(3,{t:nx2.t,star:nx2.id,art:"img/disc/protostar-disc.png",mins:4,story:["Try "+nx2.n,"First look · 3 questions"],plain:["Try "+nx2.n,"First look · 3 questions"],why:"Next along its arm. A first try shows where to start.",res:"2 of 3 correct",resS:nx2.n+" started",resP:nx2.n+" started"}));
+  if(F[0])steps.push(mk(2,{t:F[0].t,star:F[0].id,art:"img/disc/supernova-remnant.png",mins:3,kind:"Quick check",story:["Review "+F[0].n,"This star is fading."],plain:["Review "+F[0].n,"Due for review."],why:"It was due a check two days ago, so it's starting to slip. Four of five right keeps it bright.",res:"4 of 5 correct",resS:F[0].n+" reviewed",resP:F[0].n+" reviewed"}));
+  const nx=PR[0]||NO[0];if(nx)steps.push(mk(1,{t:nx.t,star:nx.id,art:"img/disc/sun-like-star.png",mins:10,story:["Light "+nx.n,"10 questions"],plain:["Check "+nx.n,"10 questions"],why:"You've made a start on it. A good score lights it.",res:"7 of 10 correct",resS:nx.n+" lit",resP:nx.n+" getting there"}));
+  const nx2=PR[1]||NO[1]||NO[0];if(nx2&&nx2!==nx)steps.push(mk(3,{t:nx2.t,star:nx2.id,art:"img/disc/protostar-disc.png",mins:10,story:["Try "+nx2.n,"First look · 10 questions"],plain:["Try "+nx2.n,"First look · 10 questions"],why:"Next along its arm. A first try shows where to start.",res:"5 of 10 correct",resS:nx2.n+" started",resP:nx2.n+" started"}));
   const b=BR[BR.length-1];if(b)steps.push(mk(6,{t:b.t,star:b.id,art:"img/disc/red-giant.png",mins:15,kind:"Exam questions",btn:"Start the questions",story:["Stretch: exam questions on "+b.n,"Real past-paper parts"],plain:["Stretch: exam questions on "+b.n,"Real past-paper parts"],why:b.n+" is a main-sequence star. Exam questions keep it there and practise for marks.",res:"9 of 11 marks",resS:b.n+" stays on the main sequence",resP:b.n+" stays strong"}));
   steps.push(mk(4,{t:0,skill:"graph",art:"img/disc/comet.png",mins:8,kind:"Core skill builder",btn:"Start the builder",story:["Data and graphs: gradients","Worked example, then your turn."],plain:["Data and graphs: gradients","Worked example, then your turn."],why:"Data and graphs is your weakest core skill.",res:"Builder finished",resS:"Data and graphs up",resP:"Data and graphs up"}))}
  const SK={new:[0,0,0,0],discovering:[34,15,22,18],halfway:[64,49,56,60],ready:[86,79,81,84]}[ID];
@@ -158,6 +160,10 @@ if(S&&window.LK&&STARS){
  /* the map lights a star that went up a stage since it was last looked at: set what it last saw */
  if(TOP){const old=getJ("lk-map-seen",null);if(API.focus&&API.was!=null){const m=old||seen;Object.keys(seen).forEach(k=>{if(m[k]==null)m[k]=seen[k]});m[API.focus.id]=API.was;set("lk-map-seen",JSON.stringify(m))}else if(!old)set("lk-map-seen",JSON.stringify(seen))}
 }
+/* story off opens the student dashboard as the same student (John, 24 Dec: the new dashboard replaces the old story-off Home) */
+/* the dashboard student this Home student is: the one it came from (lk-as) when that is the same demo student (ella and chloe are both "discovering"), else the usual one */
+const AS_OF={sam:"new",chloe:"discovering",ella:"discovering",leo:"halfway",maya:"ready"};
+API.offURL=()=>{const as=get("lk-as"),pick=as&&AS_OF[as]===ID?as:({new:"sam",discovering:"chloe",halfway:"leo",ready:"maya"}[ID]||"chloe");return (SRC||location.pathname).replace(/[^/]*$/,"")+"../student/dashboard.html?as="+pick+"&route="+(get("lk-route")||"4PH1")};
 window.LK_STUDENT=API;
 
 /* ---- page hooks ---- */
@@ -191,7 +197,7 @@ const MOMENTS=[...(NEXT?[["jump","Jump ahead",`${STUDENTS[NEXT].name}, ${STUDENT
  ["target","Choose a target grade","What it does and doesn't change",()=>"home-7.html?moment=target"],
  ["light","Light a star","A star lights up on the map",()=>mapURL("moment=light",firstOpen())],
  ["fade","A star starts fading","Due a check, shown on the map",()=>mapURL("moment=fade",firstOpen())],
- ["rescue","Review a fading star","A Star check brings it back",()=>{const p=S&&pick(x=>x.fd);return mapURL("moment=rescue",p?p[0]:firstOpen())}],
+ ["rescue","Review a fading star","A quick check brings it back",()=>{const p=S&&pick(x=>x.fd);return mapURL("moment=rescue",p?p[0]:firstOpen())}],
  ["part","Build a rocket part","A setup task fits a part",()=>"rocket.html?moment=part"],
  ["launch","Launch","Lift-off to orbit",()=>"rocket.html?moment=launch"],
  ["shutters","The shutters open","The colour galaxy, for the first time",()=>"moment.html?m=shutters"],
@@ -246,7 +252,7 @@ function build(){
  const flow=()=>{const on=document.documentElement.scrollHeight-(pill.classList.contains("lkd-flow")?foot.offsetHeight:0)>innerHeight+8;pill.classList.toggle("lkd-flow",on);foot.classList.toggle("lkd-flow",on)};addEventListener("load",flow);addEventListener("resize",flow);addEventListener("hashchange",()=>setTimeout(flow,50));if(window.ResizeObserver)new ResizeObserver(flow).observe(document.body);flow();
  const open=v=>{pan.classList.toggle("open",v);pill.setAttribute("aria-expanded",v)};
  pill.addEventListener("click",e=>{e.stopPropagation();open(!pan.classList.contains("open"))});
- pan.addEventListener("click",e=>{e.stopPropagation();const sb=e.target.closest("[data-story]");if(sb){set("lk-game",sb.dataset.story);location.href=HERE+(sb.dataset.story==="off"?"home-plain.html":"home-7.html");return}
+ pan.addEventListener("click",e=>{e.stopPropagation();if(e.target.closest(".lkd-st a"))try{localStorage.removeItem("lk-as")}catch(x){}const sb=e.target.closest("[data-story]");if(sb){set("lk-game",sb.dataset.story);if(sb.dataset.story==="off")location.replace(API.offURL());else location.href=HERE+"home-7.html";return}
   if(e.target.closest("[data-reset]")){choose(ID);location.href=HERE+"home-7.html"}});
  document.addEventListener("click",()=>open(false));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pan.classList.contains("open")){open(false);pill.focus()}});

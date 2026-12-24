@@ -259,7 +259,65 @@ One comic style for the whole set (the pages already use comic lettering). 124 p
 
 ## Electricity Lab (`mockups/lightkeeper/sims/electricity-lab.html`)
 
-Current and voltage: no images planned. Circuits use the standard exam symbols and graphs are drawn by the page.
+Circuits use the standard exam symbols and graphs are drawn by the page, so these need no pictures. LDRs and thermistors needs five, in the labs' picture style (cream bodies, plum outlines, amber details, grey metal), side on, with a clear background. The page adds every number, label, ray and bubble.
+
+| Picture | Where | Now | Must stay right | Status |
+| --- | --- | --- | --- | --- |
+| Bench lamp | LDRs and thermistors, left | Stand-in drawn in code (`ltLamp`) | Shines down onto the LDR. Send it unlit: the page draws the beam, which gets brighter | For ChatGPT, after 29 Dec |
+| LDR on a small block | Under the lamp | Stand-in (`ltLamp`) | A pale disc with a zigzag track, facing up into the light, with two leads | For ChatGPT, after 29 Dec |
+| Beaker of water on a hot plate | LDRs and thermistors, left | Stand-in (`ltBath`) | Glass must be see-through. The page adds the water, ice, bubbles and steam | For ChatGPT, after 29 Dec |
+| Thermistor bead and thermometer | In the beaker | Stand-in (`ltBath`) | The bead and its two leads are one file, the empty thermometer another. The bulb and the bead are under the water. The page draws the liquid | For ChatGPT, after 29 Dec |
+| Meter with a blank screen | Light meter, thermometer, ohmmeter | Stand-in (`ltMeter`) | No numbers or words on it | For ChatGPT, after 29 Dec |
+
+Static electricity (S70 to S72, 24 Dec) needs these, in the same style. The page adds every charge and label.
+
+| Picture | Where | Now | Notes | Who |
+| --- | --- | --- | --- | --- |
+| Hand and rod (four rods) | Charging by friction, left and right | Stand-in drawn in code (`rbHand`, `rbRod`, `rbPaper`) | Rods plain, so charges can be read on top | For ChatGPT, after 29 Dec |
+| Woollen cloth | Under the rod | Stand-in drawn in code (`rbRod`) | Plain; moves with each rub | For ChatGPT, after 29 Dec |
+| Clamp stand and metal ball | Forces between charges | Stand-in drawn in code (in `draw`, `chBall`) | The page draws the thread and the charges | For ChatGPT, after 29 Dec |
+| Electroscope, leaf separate | Forces between charges | Stand-in drawn in code (`chScope`) | The leaf turns about its top end | For ChatGPT, after 29 Dec |
+| Aircraft and tanker lorry | Static: dangers and uses | Stand-in drawn in code (`suPlane`) | One ground line; the page draws the hose, earth wire and spark | For ChatGPT, after 29 Dec |
+| Ink nozzle | Static: dangers and uses | Stand-in drawn in code (`suInk`) | The page draws the plates, drop, path and scale | For ChatGPT, after 29 Dec |
+| Photocopier parts: drum, charging wire, toner box, hot rollers | Static: dangers and uses | Stand-in drawn in code (`suCopier`) | Separate pieces; the drum turns | For ChatGPT, after 29 Dec |
+| Spray gun and metal gate | Static: dangers and uses, Learn and Check | Stand-in drawn in code (`suSpray`) | The page draws the drops | For ChatGPT, after 29 Dec |
+
+Mains safety (S21, 24 Dec) needs these, in the same style. The page adds every wire, label and reading.
+
+| Picture | Where | Now | Notes | Who |
+| --- | --- | --- | --- | --- |
+| Toaster, desk lamp and hair dryer, cut open | Mains safety | Stand-in drawn in code (`msScene`) | Two metal cases and one plastic case with two layers; plain dark inside | For ChatGPT, after 29 Dec |
+| Person, two poses | Mains safety | Stand-in drawn in code (`msScene`) | Hand down, and hand reaching left to the case | For ChatGPT, after 29 Dec |
+| Table and supply box | Mains safety | Stand-in drawn in code (`msScene`) | The page writes Live, Neutral and Earth on the box | For ChatGPT, after 29 Dec |
+| Fuse and circuit breaker, close up | Mains safety | Stand-in drawn in code (`msDevice`) | Each working, and after a fault | For ChatGPT, after 29 Dec |
+
+Waves Lab (24 Dec) needs these, in the same style. The page draws every wave, arrow, label, reading and scale.
+
+| What | Where | Now | What it needs | Status |
+| --- | --- | --- | --- | --- |
+| Motor with a moving arm | Wave basics | Stand-in drawn in code (`wvScene`) | Seen from the side; the arm is a separate piece that the page moves | For ChatGPT, after 29 Dec |
+| Duck, side view and from above | Wave basics | Stand-in drawn in code (`wvDuck`) | Two pictures of the same toy duck; the waterline is level in the side view | For ChatGPT, after 29 Dec |
+| Metre rule | Wave basics, Wave equations | Stand-in drawn in code (`wvRule`) | Blank rule; the page adds the marks and numbers | For ChatGPT, after 29 Dec |
+| Ripple tank frame and dipper | Wave equations | Stand-in drawn in code (`weScene`) | Seen from above; plain water, no ripples | For ChatGPT, after 29 Dec |
+| Loudspeaker and radio mast | Wave equations | Stand-in drawn in code (`weScene`) | Side view, both on the left, sending waves to the right | For ChatGPT, after 29 Dec |
+| Toy boat from above | Doppler, reflection and refraction | Stand-in drawn in code (`dpBoat`) | From straight above, pointing right; the page moves it and draws the ripples | For ChatGPT, after 29 Dec |
+| Car, train and person at the roadside | Doppler, reflection and refraction | Stand-in drawn in code (`person` in `waves/doppler.js`) | Car and train from above; two question pictures | For ChatGPT, after 29 Dec |
+| Torch | Light, sound and ray diagrams | Stand-in drawn in code (`ryTorch`) | Side view, pointing right; the page turns it and draws the ray | For ChatGPT, after 29 Dec |
+| Flat mirror | Light, sound and ray diagrams | Stand-in drawn in code (`ryScene`) | Seen edge-on, a long thin strip with its back shaded | For ChatGPT, after 29 Dec |
+| Person clapping two blocks, and a tall building | Light, sound and ray diagrams | Stand-in drawn in code (`ryEcho`) | Side view, two separate pieces; the page moves the building | For ChatGPT, after 29 Dec |
+| Ship and fish | Light, sound and ray diagrams | Stand-in drawn in code (`rySea`) | Side view, waterline level; echo questions | For ChatGPT, after 29 Dec |
+| Ray box | Refraction and refractive index | Stand-in drawn in code (`rxBox`) | From straight above, light leaving to the right; the page turns it and draws the ray | For ChatGPT, after 29 Dec |
+| Clear blocks: rectangle, semicircle, prism | Refraction and refractive index | Stand-in drawn in code (`rxScene`) | From straight above on white paper; the outline must stay exactly the shape the page draws, because the rays are worked out from it | For ChatGPT, after 29 Dec |
+| Protractor | Refraction, Light and ray diagrams | Stand-in drawn in code (`rxPro`, `ryPro`) | Clear plastic, no numbers; the page adds marks and numbers | For ChatGPT, after 29 Dec |
+| Semicircular block, length of optical fibre, right-angled prism | Total internal reflection | Stand-in drawn in code (`tiBlock`, `tiFibre`, `tiPrism`) | Glass look on a dark bench, exact outlines, no light drawn in | For ChatGPT, after 29 Dec |
+| Lamp, prism, thermometer and fluorescent card | The EM spectrum | Stand-in drawn in code (`emPrism`) | Separate pieces on a dark bench, the prism an exact triangle; the page draws the light and the colours | For ChatGPT, after 29 Dec |
+| Sun, Moon and Earth | The EM spectrum | Stand-in drawn in code (`emRace`) | Three round pictures for the ends of the race | For ChatGPT, after 29 Dec |
+| Eight jobs: radio mast, hill and house; satellite and dishes; oven and food; night camera and person; optical fibre; fluorescent lamp; arm with a broken bone and its X-ray picture; syringes in a sealed packet | Uses and dangers of EM waves | Stand-ins drawn in code (`euScene`) | One simple scene each, side view, source on the left; the page draws the waves and what changes | For ChatGPT, after 29 Dec |
+| Skin and body tissue, with four shields | Uses and dangers of EM waves | Stand-in drawn in code (`euBody`) | A cut through skin and tissue; clothes, metal mesh and thick lead as separate pieces; the page draws the waves and the damage | For ChatGPT, after 29 Dec |
+| Loudspeaker, and the heads of a person, a dog and an elephant | Sound and hearing | Stand-ins drawn in code (`haHead`) | Side view, all facing the loudspeaker on the left, ears easy to see; the page draws the sound | For ChatGPT, after 29 Dec |
+| Person hitting two blocks, and person with a stopwatch | Sound and hearing | Stand-ins drawn in code (`haMan`, `haField`) | Side view, facing each other, in a field; the blocks apart and together as two pictures | For ChatGPT, after 29 Dec |
+| Two microphones on stands and an electronic timer | Sound and hearing | Stand-ins drawn in code (`haMics`) | Side view, separate pieces; the page moves microphone 2 and writes the reading | For ChatGPT, after 29 Dec |
+| Oscilloscope case, tuning fork, microphone | Oscilloscope traces | Stand-ins drawn in code (`ocScreen`, `ocBench`) | The case is a frame round an empty screen of 10 by 8 squares; the page draws the squares and the trace | For ChatGPT, after 29 Dec |
 
 ## Reward paths: rocketry and space images (strand 5, 22 Dec 2026)
 
@@ -338,3 +396,21 @@ Brief for ChatGPT: `design-collaboration/briefs/2026-12-23-lab-road-art-claude.m
 | Road, light gates | Drawn in code | Road surface and a light gate |
 | Booster scene | Booster, tower, arms and sky drawn in code | One picture each |
 | Check: trolley, ramp, falling ball | Drawn in code | One style with the rest, after the lab scenes |
+
+## Energy Lab (`mockups/lightkeeper/sims/energy-lab.html`, 24 Dec 2026)
+
+Everything is drawn in code as a stand-in. One flat style with the other labs: cream bodies, plum outlines, amber details, grey metal. Parts that move must be separate pictures.
+
+| Where | Now | Wanted |
+|---|---|---|
+| Energy stores: falling ball | Student on a tower, ball, 5.0 m arrow | Student, tower, ball; the student's whole head must show on a phone |
+| Energy stores: toy car, braking car | Drawn in code, wheels turn and glow | Toy car with rubber-band launcher; car side view with separate wheels |
+| Energy stores: gas burner | Gas bottle, burner, tripod, beaker, thermometer | One set, with the flame and the water separate |
+| Energy stores: torch, magnets | Drawn in code | Torch cut away to show the battery and lamp; two bar magnets with hands that leave N and S clear |
+| Efficiency: motor test | Power supply, joulemeter, motor, pulley, 1.0 kg load on a bench | One set in the same style as the Electricity Lab's meters |
+| Conduction, convection and radiation | Bars in hot water, tank and heater, ball in a dome: drawn in code | Four metal bars with a temperature strip each; glass tank with a separate heater; hot ball on a stand with a rod; the particles stay in code |
+| Radiation and insulation | Three cans, heater, cube, beaker: drawn in code | One can and one cube in matt black, dull grey and shiny silver; infrared heater; beaker with lid, wool and foil as separate pieces; the waves stay in code |
+| Work done | Crate, person with a bag, trolley on a ramp: drawn in code | Crate on a rough floor and on ice; one student, side view, lifting, carrying and holding a bag; trolley and ramp as separate pieces (the ramp's slope changes in code); arrows stay in code |
+| GPE and KE | Load on a hoist, car, cart on a curved track: drawn in code | Hoist and load on Earth and on the Moon; one car, side view, wheels separate; cart and light gate; the track stays in code so its height is exact |
+| Power | Two lamps, heater with meters, student on stairs: drawn in code | One lamp off and on; heater in a metal block, joulemeter and stopwatch with empty displays; student in two climbing poses; a flight of 12 stairs, side view |
+| Power stations | Seven simple power stations: drawn in code | Boiler, reactor, hot rocks, mirrors and tower, two lakes, wind turbine and solar cells in one style; turbine blades, generator and pylon as separate pieces; no words |

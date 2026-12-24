@@ -1082,7 +1082,7 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 <script>
 /* Cosmos: a new demo student starts clean, and the route picked on the website sets Physics or Double Award */
 if(window.COSMOS_LAB){ COSMOS_LAB.fresh('physlabs.radioactivity.'); COSMOS_LAB.fresh('physlabs.results'); }
-try{ const r = localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
+try{ const r = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1] || localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
 </script>
 <script>
 "use strict";

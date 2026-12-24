@@ -1,9 +1,9 @@
-/* The diagnostic test: one topic, five questions on each star, mixed together and unmarked until the end (John, 23 Dec).
+/* The diagnostic test: one topic, three questions on each star, mixed together and unmarked until the end (John, 23 and 24 Dec).
    It is taken once a topic, which is read from the saved results. How many questions, and what a score does to a star, are in star-rules.js.
    player.js shows the questions and keeps a test that is part done; this file chooses them and draws the ending. */
 window.Diagnostic = (function () {
   'use strict';
-  var S = Stu, D = S.RULES.diagnostic, KIND = CosmosStars.DIAGNOSTIC, TOPICS = [7];
+  var S = Stu, D = S.RULES.diagnostic, KIND = CosmosStars.DIAGNOSTIC, TOPICS = [1, 2, 3, 4, 5, 6, 7, 8];
 
   /** This topic's saved rows, one for each star tested. A star that another has joined since then has two rows from the same test, which are added together. */
   function rows(t) {
@@ -32,9 +32,9 @@ window.Diagnostic = (function () {
   function pick(pool, s, seen, others) {
     var free = pool.filter(function (x) { return x.star === s && !others.some(function (o) { return clash(o, x); }); }), best = null, top = -1;
     for (var k = 0; k < 30; k++) {
-      var l = LKMark.buildCheck(free, s, S.by[s].pts, { length: D.each, seen: seen }), pts = {}, hard = 0;
-      l.forEach(function (x) { pts[x.item.spec] = 1; if (x.item.level > 1) hard++; });
-      var score = 100 * l.length + 10 * Object.keys(pts).length + Math.min(hard, 3);
+      var l = LKMark.buildCheck(free, s, S.by[s].pts, { length: D.each, seen: seen }), pts = {}, kinds = {}, hard = 0;
+      l.forEach(function (x) { pts[x.item.spec] = 1; kinds[x.item.type] = 1; if (x.item.level > 1) hard++; });
+      var score = 100 * l.length + 10 * Object.keys(pts).length + 5 * Object.keys(kinds).length + Math.min(hard, 3);     // a mix of kinds, not five calculations
       if (score > top) { top = score; best = l; }
     }
     return best.sort(function (a, b) { return a.item.level - b.item.level; });
@@ -58,27 +58,19 @@ window.Diagnostic = (function () {
 
   /* ---- the end: saved as question ids with right or wrong, and the option chosen or number typed, never words (docs/hub.md, "Answers") ---- */
   function save(run) {
-    var o = tally(run), now = Date.now(), weak = [], short = false;
+    var o = tally(run), now = Date.now();
     Object.keys(o).forEach(function (s, n) {
-      var mine = run.steps.map(function (x, i) { return { x: x, d: run.done[i] }; }).filter(function (z) { return z.x.star === s && z.d; }), row;
-      if (!mine.length) return;
-      S.mine.results.push(row = { id: 'g' + now + '-' + n, star: s, kind: KIND, got: o[s].got, of: o[s].of, auto: true, t: now,
+      var mine = run.steps.map(function (x, i) { return { x: x, d: run.done[i] }; }).filter(function (z) { return z.x.star === s && z.d; });
+      if (!mine.length) return;     // submitted before this star came up
+      S.mine.results.push({ id: 'g' + now + '-' + n, star: s, kind: KIND, got: o[s].got, of: run.steps.filter(function (x) { return x.star === s; }).length, auto: true, t: now,
         miss: S.by[s].pts.filter(function (p) { return !mine.some(function (z) { return z.x.pt === p && z.d.ok; }); }), asked: mine.map(function (z) { return [z.x.id + '#' + z.x.v, z.d.ok ? 1 : 0].concat(z.d.a ? [z.d.a] : []); }) });
-      if (!CosmosStars.passedDiagnostic(row)) { short = true; return; }
-      S.by[s].pts.forEach(function (p) {
-        var on = mine.filter(function (z) { return z.x.pt === p; }), bad = on.filter(function (z) { return !z.d.ok; });
-        if (bad.length) weak.push({ pt: p, star: s, lost: bad.length, of: on.length, t: now, missed: bad.map(function (z) { return { id: z.x.id, v: z.x.v }; }) });
-      });
     });
-    /* slips on a star that lit are only worth improving once no star needs learning */
-    weak.sort(function (a, b) { return b.lost - a.lost; });
-    if (!short) S.mine.weak = weak.concat(S.mine.weak).slice(0, 6);
     delete S.mine.diagnostic[run.t]; S.save();
     Plan.after({ type: 'diagnostic', t: now, topic: run.t });
   }
 
   /* ---- pages ---- */
-  var esc = QText.esc, I = Art.icon;
+  var esc = QText.esc, I = Art.icon, named = function (t) { return esc(t).replace(/\S+ = \S+/g, '<span class="nw">$&</span>'); };     // named: an equation in a name stays on one line
   /** The button on the topic page. */
   function button(t) {
     var i = info(t);
@@ -86,9 +78,9 @@ window.Diagnostic = (function () {
     return rows(t).length ? '<a class="line" href="#diagnostic/' + t + '">Diagnostic result</a>' : '';
   }
   function ask(t) {
-    var i = info(t), story = S.story(), low = Math.min.apply(null, stars(t).map(function (s) { return S.life()[s].stage; })), of = function (pct) { return Math.ceil(D.each * pct / 100) + '/' + D.each; }; if (!i) return;
-    Pages.pop('Diagnostic test: ' + S.TOPICS[t], '<ul class="facts"><li>' + S.questions(i.n).replace(' · About', ', about') + '</li><li>Stop at any time and carry on later</li><li>' +
-      (low > 2 ? of(S.RULES.review) + (story ? ' restores a fading star' : ' keeps a key idea Strong') : !S.RULES.whole ? of(S.RULES.light) + ' on a ' + S.W.star(1) + (story ? ' ignites it' : ' gets it started') : of(S.RULES.strong) + ' on a ' + S.W.star(1) + ' makes it ' + (story ? 'main-sequence' : 'Strong')) + (S.RULES.whole && low < 2 && !window.Dash ? ', ' + of(S.RULES.light) + (story ? ' igniting' : ' Getting there') : '') + '</li></ul>',
+    var i = info(t), story = S.story(), low = Math.min.apply(null, stars(t).map(function (s) { return S.life()[s].stage; })), all = D.each + '/' + D.each; if (!i) return;
+    Pages.pop('Diagnostic test: ' + S.TOPICS[t], '<ul class="facts"><li>' + S.questions(i.n).replace(' · About', ', about') + '</li><li>Pause at any time and carry on later</li><li>' +
+      (low > 2 ? all + (story ? ' restores a fading star' : ' keeps a key idea Strong') : all + ' on a ' + S.W.star(1) + ' makes it ' + (story ? 'main-sequence' : 'Strong')) + '</li></ul>',
       '<button class="line" data-act="shut">Cancel</button><button class="gold" data-act="diagnostic-go" data-t="' + t + '">Start' + I('arrow') + '</button>');
   }
   function next(t) {
@@ -103,8 +95,10 @@ window.Diagnostic = (function () {
     var L = S.life(), n = next(t), a = n[0], on = Plan.next(), lit = l.some(function (r) { return L[r.star].stage > 1; });
     l = l.map(function (r, i) { return { r: r, i: i }; }).sort(function (x, y) { return y.r.got / y.r.of - x.r.got / x.r.of || x.i - y.i; });
     var main = '<p class="lab">' + (S.start(t) ? 'Start here' : 'Next') + '</p><h2>' + esc(a.title) + '</h2><p class="why">' + [a.kind === 'learn' ? '' : a.why, a.len, a.pass].filter(Boolean).map(esc).join('<br>') + '</p>' + parts.gold(a) + '<div class="ors">' + n.slice(1).map(parts.other).join('') + '</div>';
-    var side = '<h2 class="hl">Your ' + S.W.star(2) + '</h2><ul class="pts' + (l.length > 4 ? ' two' : '') + '">' + l.map(function (x) {
-      var s = x.r.star; return '<li><a href="#diagnostic/' + t + '/' + s + '">' + Art.stage(L[s]) + '<span><b>' + esc(S.name(s)) + '</b><span>' + S.W.stage(L[s]) + '</span></span><b class="sc">' + x.r.got + '/' + x.r.of + '</b>' + I('go') + '</a></li>'; }).join('') + '</ul>';
+    var missed = stars(t).filter(function (s) { return !S.onStar(s).length; });     // a test submitted before these came up
+    var side = '<h2 class="hl">Your ' + S.W.star(2) + '</h2><ul class="pts' + (l.length + missed.length > 4 ? ' two' : '') + '">' + l.map(function (x) {
+      var s = x.r.star; return '<li><a href="#diagnostic/' + t + '/' + s + '">' + Art.stage(L[s]) + '<span><b>' + named(S.name(s)) + '</b><span>' + (L[s].stage || !S.story() ? [S.W.stage(L[s])] : []).concat(x.r.asked.length && x.r.asked.length < x.r.of ? '<span class="nw">' + (x.r.of - x.r.asked.length) + ' not answered</span>' : []).join(' · ') + '</span></span><b class="sc">' + x.r.got + '/' + x.r.of + '</b>' + I('go') + '</a></li>'; }).concat(missed.map(function (s) {
+      return '<li><a href="#star/' + s + '">' + Art.stage(L[s]) + '<span><b>' + named(S.name(s)) + '</b><span>Not answered</span></span><b class="sc"></b>' + I('go') + '</a></li>'; })).join('') + '</ul>';
     return parts.head('Diagnostic result', crumbs(t), '<span class="tag">Finished ' + S.when(l[0].r.t) + '</span>') + '<main class="wrap" id="main"><section class="panel result diag"><div class="dn"><div class="sd">' + side + '</div><div class="mn">' + main + '</div></div>' +
       '<div class="end">' + (S.story() && lit ? '<a class="quiet" href="#galaxy/' + t + '">See it in your galaxy' + I('go') + '</a>' : '') + '<a class="line" href="' + (on ? '#plan">Your session' : '#topic/' + t + '">Back to ' + S.TOPICS[t]) + '</a></div></section></main>';
   }
@@ -163,7 +157,7 @@ window.Diagnostic = (function () {
         return '<article class="qa' + (long ? ' wide' : '') + '"><div><h3 class="q">' + whole(Run.eq(String(x.it.stem).replace(/^Spot the error\.\s*/, '').replace(/\s*Choose (one answer in each column|all that apply|two|three)\.$/, ''), x.v)) + '</h3>' + (x.it.graph ? '<div class="gfx">' + QText.graph(x.it, x.v) + '</div>' : '') + '</div><div class="an">' + whole(answer(x.it, x.v)) + (x.it.feedback ? '<div class="say on">' + whole(QText.fbRich(x.it.feedback, x.v)) + '</div>' : '') + '</div></article>'; }).join('');
     });
     Promise.resolve().then(fit); if (document.fonts) document.fonts.ready.then(function () { if (document.querySelector('.qa')) fit(); });     // once the page is drawn, and again with its own font
-    return parts.head(esc(S.name(s)), crumbs(t, true), '<span class="tag">' + Art.stage(L) + row.got + '/' + row.of + '</span>') + '<main class="wrap" id="main"><section class="panel result qs1">' + h +
+    return parts.head(esc(S.name(s)), crumbs(t, true), '<span class="tag">' + Art.stage(L) + row.got + '/' + row.of + '</span>') + '<main class="wrap" id="main"><section class="panel result qs1">' + (row.asked.length && row.asked.length < row.of ? '<p class="stop">' + S.questions(row.of - row.asked.length).replace(/ · .*/, '') + ' not answered</p>' : '') + h +
       '<div class="end"><a class="line" href="#diagnostic/' + t + '">Back to your result</a>' + (go ? parts.gold(go) : '<a class="line" href="#star/' + s + '">Open ' + esc(S.name(s)) + '</a>') + '</div></section></main>';
   }
   return { sisters: sisters, info: info, open: open, build: build, coming: coming, save: save, button: button, ask: ask, draw: draw };

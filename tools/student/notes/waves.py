@@ -1,0 +1,117 @@
+"""Builds the Waves notes data file from the words below and the diagrams in waves_draw.py."""
+from kit import *
+from waves_draw import D
+def dia(after,k,label): return dict(after=after,svg=D[k],alt=alt(D[k]),label=label)
+S=[]
+P='4PH1'
+S.append(dict(star='S22',definitions=[
+ d('transverse','Transverse wave','What is a transverse wave?',bank['transverse wave'],'“Perpendicular to the motion”'),
+ d('longitudinal','Longitudinal wave','What is a longitudinal wave?',bank['longitudinal wave']),
+ d('amplitude','Amplitude','What is the amplitude of a wave?','The maximum displacement of a point on the wave from its rest position.'),
+ d('wavelength','Wavelength','What is the wavelength of a wave?','The distance from one point on a wave to the same point on the next wave.','“The length of the wave”'),
+ d('frequency','Frequency','What is the frequency of a wave?',bank['frequency']),
+ d('period','Time period','What is the time period of a wave?','The time taken for one complete wave to pass a point.'),
+ d('wavefront','Wavefront','What is a wavefront?','A line that joins points at the same stage of the wave, such as all the points along one crest.')],formulas=[],
+ notes=[n('3.4','A wave transfers <b>energy</b> and <b>information</b> from place to place. It does not transfer matter: each particle vibrates about the same position while the wave moves on.'),
+ n('3.2 3.3','Light and waves on the surface of water are transverse. Sound is longitudinal: the particles are close together in a <b>compression</b> and spread out in a <b>rarefaction</b>.')],
+ diagrams=[dia(1,'transverse','A transverse wave'),dia(2,'longitudinal','A longitudinal wave')],
+ mistakes=[m('Measuring the amplitude from the top of a crest to the bottom of a trough.','Measure from the <b>middle</b> to a crest. Crest to trough is twice the amplitude.','IG-PH-1P-2301-Q9ai'),
+ m('“A longitudinal wave moves parallel, and a transverse wave moves at right angles.”','It is the <b>vibrations</b> that are parallel, or at right angles, to the direction the wave travels.','IG-PH-1P-2206-R-Q11bi')]))
+S.append(dict(star='S23',definitions=[],
+ formulas=[f('wave speed = frequency × wavelength','v = f × λ'),f('frequency = 1 ÷ time period','f = 1 ÷ T')],
+ notes=[n('3.5 3.7','The frequency is the number of waves each second, and the wavelength is the length of each one. Multiply them to find how far the wave travels each second, which is its speed. This works for every wave, including sound and light.'),
+ n('3.1 3.6','Use hertz (Hz), metres (m) and seconds (s). Angles are in degrees (°). If one wave takes 0.1 s, there are 10 waves each second, so f = 1 ÷ T.'),
+ n('3.3','Read the axis label first. One complete wave along a <b>distance</b> axis is the wavelength. Along a <b>time</b> axis it is the time period.')],
+ diagrams=[dia(3,'graphs','One complete wave on two different graphs')],
+ example=dict(spec=['3.5','3.6','3.7'],ask='A sound wave has a time period of 0.0020 s and travels at 340 m/s. Calculate its frequency and its wavelength.',lines=[['f','1 ÷ T'],['','1 ÷ 0.0020'],['','<b>500 Hz</b>'],['v','f × λ'],['340','500 × λ'],['λ','340 ÷ 500'],['','<b>0.68 m</b>']],end=''),
+ mistakes=[m('Using 40 in the equation for a frequency of 40 kHz.','Change to hertz first: 40 kHz = <b>40 000 Hz</b>.','IG-PH-1P-2206-Q3bii'),
+ m('Using a wavelength in centimetres for a speed in m/s.','Change to metres first: 2.0 cm = <b>0.020 m</b>.','IG-PH-1P-2506-Q8bii')]))
+S.append(dict(star='S24',definitions=[
+ d('doppler','Doppler effect','What is the Doppler effect?','The change in the observed frequency and wavelength of a wave when its source moves relative to the observer.'),
+ d('refraction','Refraction','What is refraction?',bank['refraction'])],formulas=[],
+ notes=[n('3.8','A moving source follows the wavefronts it sends forwards, so the wavefronts in front are closer together. The wavelength there is shorter. The <b>wave speed does not change</b>, and v = f × λ, so the observed frequency is higher.'),
+ n('3.8','Behind the source, the wavefronts are further apart. The wavelength is longer, so the observed frequency is lower.'),
+ n('3.9','All waves can be <b>reflected</b> and <b>refracted</b>. When a wave crosses into a material where it is slower, its frequency stays the same, so its wavelength decreases. If it arrives at an angle, one end of each wavefront slows down first, as when water waves reach shallow water. That turns the wave towards the normal.')],
+ diagrams=[dia(1,'doppler','Wavefronts from a moving siren'),dia(3,'fronts','Water waves refract as the water gets shallower')],
+ mistakes=[m('The wave travels faster when the source moves towards you.','The wave speed is <b>constant</b>. The wavelength is shorter, so the frequency is higher.','IG-PH-1P-2411-Q8b'),
+ m('The Doppler effect happens because the source is close.','It happens because the source is <b>moving</b> relative to the observer.','IG-PH-1P-2011-Q11bii'),
+ m('“Refraction is when a wave bends”, and nothing more.','Say when it happens: as the wave passes <b>from one material into another</b>.','IG-PH-1P-1906-Q7a')]))
+S.append(dict(star='S25',definitions=[],formulas=[],
+ notes=[n('3.10','Light is one part of a continuous spectrum of <b>electromagnetic waves</b>. They are all transverse, and they all travel at the <b>same speed</b> in free space (a vacuum).'),
+ n('3.11','Every one has the same speed in a vacuum, and v = f × λ. So a shorter wavelength means a higher frequency. Radio waves have the longest wavelength and gamma rays have the highest frequency.'),
+ n('3.11','The colours of visible light, from the longest wavelength to the shortest, are red, orange, yellow, green, blue, indigo and violet. Infrared is just beyond red, and ultraviolet is just beyond violet.')],
+ diagrams=[dia(1,'spectrum','The electromagnetic spectrum')],
+ mistakes=[m('Purple light has the shortest wavelength in the visible spectrum.','The colour is called <b>violet</b>.','IG-PH-2P-2301-R-Q2a'),
+ m('Infrared and visible light have different wavelengths.','Say <b>how</b> they differ: infrared has a <b>longer</b> wavelength and a <b>lower</b> frequency.','IG-PH-1P-2406-Q3bii'),
+ m('All electromagnetic waves are harmful.','What they share is that they travel at the <b>same speed in a vacuum</b>.','IG-PH-1P-2306-Q6ai')]))
+S.append(dict(star='S26',definitions=[],formulas=[],
+ notes=[n('3.12 3.13',table(['Wave','Uses','Harm from too much'],[
+  ['Radio','broadcasting, communications','–'],
+  ['Microwave','cooking, satellite transmissions','internal heating of body tissue'],
+  ['Infrared','heaters, night vision equipment','skin burns'],
+  ['Visible','optical fibres, photography','–'],
+  ['Ultraviolet','fluorescent lamps','damage to surface cells, blindness'],
+  ['X-ray','seeing inside bodies and objects','cancer'],
+  ['Gamma','sterilising food and medical equipment','cancer, mutation']])),
+ n('3.13','To reduce the risk, use a <b>barrier</b>, keep your <b>distance</b> or limit the <b>time</b>. Metal in a microwave oven’s door reflects the microwaves back inside. Sun cream and sunglasses absorb ultraviolet. Lead shielding absorbs X-rays and gamma rays.')],
+ diagrams=[],
+ mistakes=[m('Microwaves cause cancer.','They cause <b>internal heating</b> of body tissue.','IG-PH-1P-2306-R-Q1bi'),
+ m('“Burns”, as the harm from infrared.','Say what is burned: <b>skin burns</b>.','IG-PH-1P-2406-Q3a'),
+ m('Fluorescent lamps use infrared.','They use <b>ultraviolet</b>. Infrared is for heaters and night vision.','IG-PH-2P-2001-R-Q1a')]))
+S.append(dict(star='S27',definitions=[
+ d('normal','Normal','What is the normal in a ray diagram?','A line at right angles to the surface, at the point where the ray meets it.'),
+ d('incidence','Angle of incidence','What is the angle of incidence?','The angle between the incident ray and the normal.','“The angle between the ray and the mirror”')],
+ formulas=[f('angle of incidence = angle of reflection','i = r')],
+ notes=[n('3.14 3.23','<b>Light</b> is a transverse wave and <b>sound</b> is a longitudinal wave. Both can be reflected and refracted. An echo is reflected sound.'),
+ n('3.15 3.16','To draw a reflected ray, draw the normal first as a dashed line. Measure the angle of incidence from the normal, and mark the same angle on the other side. Use a ruler, and put an arrow on every ray.')],
+ diagrams=[dia(2,'reflection','A ray reflected by a mirror')],
+ mistakes=[m('Measuring the angle of incidence from the surface of the mirror.','Measure it from the <b>normal</b>.','IG-PH-1P-2201-Q4bi'),
+ m('Sound is a transverse wave.','Sound is <b>longitudinal</b>.','IG-PH-2P-1906-R-Q2a')]))
+S.append(dict(star='S28',definitions=[],
+ formulas=[f('refractive index = sin i ÷ sin r','n = sin i ÷ sin r')],
+ notes=[n('3.16 3.18','Light travels more slowly in glass than in air. So a ray bends <b>towards</b> the normal as it enters glass, and <b>away</b> from the normal as it leaves. A ray along the normal does not bend.'),
+ n('3.18','The angle i is in the air and r is in the glass. A higher refractive index means that light is slower in the material, so it bends more. Refractive index has no unit.'),
+ n('3.17','In a triangular prism, white light splits into colours, because each colour has a slightly different refractive index. Red bends least and violet bends most.')],
+ diagrams=[dia(1,'block','A ray through a rectangular glass block'),dia(3,'prism','White light through a triangular prism')],
+ example=dict(spec=['3.18'],ask='A ray enters a glass block. The angle of incidence is 50° and the angle of refraction is 31°. Calculate the refractive index.',lines=[['n','sin i ÷ sin r'],['','sin 50° ÷ sin 31°'],['','0.766 ÷ 0.515'],['','<b>1.5</b>']],end=''),
+ practical=dict(title='Practical: what is the refractive index of glass?',spec=['3.17','3.19'],svg=D['sines'],alt=alt(D['sines']),
+  steps=['Put a rectangular glass block on paper and draw round it. Draw a normal at one side.','Shine a thin ray from a ray box at the point where the normal meets the block.','Mark the ray going in and the ray coming out with small crosses.','Take the block away. Join the crosses with a ruler, and join the two points on the block to show the ray inside.','Measure i and r from the normal with a protractor. Repeat for other angles.','Plot sin i against sin r. The gradient of the straight line is the refractive index.'],
+  variables=[['Independent','the angle of incidence'],['Dependent','the angle of refraction'],['Control','the block and the colour of the light']]),
+ mistakes=[m('n = i ÷ r','Use the <b>sine</b> of each angle: n = sin i ÷ sin r.','IG-PH-1P-2301-R-Q7aii'),
+ m('A ray bends towards the normal when it leaves the glass.','It speeds up, so it bends <b>away</b> from the normal.','IG-PH-1P-2411-Q6cii'),
+ m('Measuring i and r from the surface of the block.','Measure both from the <b>normal</b>.','IG-PH-1P-2111-Q6biii')]))
+S.append(dict(star='S29',definitions=[
+ d('critical','Critical angle','What is the critical angle?',bank['critical angle'],'“The angle where total internal reflection happens”'),
+ d('tir','Total internal reflection','What is total internal reflection?',bank['total internal reflection'])],
+ formulas=[f('sin c = 1 ÷ n','c critical angle, n refractive index')],
+ notes=[n('3.17 3.21','A ray leaving glass bends away from the normal. As the angle of incidence increases, the refracted ray gets closer to the surface. At the <b>critical angle</b> it travels along the surface, so its angle of refraction is 90°. A semicircular block shows this well: a ray aimed at the centre of the flat side enters the curved side along a normal, so it doesn’t bend there.'),
+ n('3.20','An <b>optical fibre</b> has a higher refractive index than the material around it. Light meets the edge at more than the critical angle each time, so it is totally internally reflected all the way along. Pulses of light carry information, such as phone calls and internet data. A <b>prism</b> can turn light through 90° in the same way, as in a periscope.')],
+ diagrams=[dia(1,'critical','Light meeting the edge of a glass block from inside'),dia(2,'fibre','Light in an optical fibre')],
+ example=dict(spec=['3.22'],ask='A glass block has a refractive index of 1.5. Calculate its critical angle.',lines=[['sin c','1 ÷ n'],['','1 ÷ 1.5'],['','0.667'],['c','sin⁻¹(0.667)'],['','<b>42°</b>']],end=''),
+ mistakes=[m('Total internal reflection can happen when light goes from air into glass.','The light must be going from a <b>higher</b> to a <b>lower</b> refractive index, at more than the critical angle.','IG-PH-1P-1906-R-Q9biv'),
+ m('Calling it total internal refraction.','It is total internal <b>reflection</b>: all the light is reflected back inside.','IG-PH-2P-2206-R-Q6c'),
+ m('Critical angle = 1 ÷ refractive index','It is the <b>sine</b> of the critical angle that equals 1 ÷ n.','IG-PH-1P-1906-Q7cii')]))
+S.append(dict(star='S73',only=P,definitions=[],formulas=[],
+ notes=[n('3.24P','Humans can hear frequencies from <b>20 Hz to 20 000 Hz</b>. Sound above 20 000 Hz is called ultrasound.'),
+ n('3.25P','Sound travels at about 340 m/s in air. An echo travels to the wall <b>and back</b>, so the sound covers twice the distance to the wall.'),
+ n('3.25P','You can measure the speed of sound with a stopwatch. Stand at least 100 m from a person with two blocks of wood, and measure the distance with a tape. Start the stopwatch when you <b>see</b> the blocks hit, and stop it when you <b>hear</b> them. Over a long distance, your reaction time matters less.')],
+ diagrams=[],
+ example=dict(spec=['3.25P'],ask='A student claps 85 m from a wall and hears the echo 0.50 s later. Calculate the speed of sound.',lines=[['distance','2 × 85'],['','170 m'],['speed','distance ÷ time'],['','170 ÷ 0.50'],['','<b>340 m/s</b>']],end=''),
+ practical=dict(title='Practical: how fast is sound in air?',spec=['3.25P'],svg=D['speed'],alt=alt(D['speed']),
+  steps=['Put two microphones at least 1.0 m apart, in line with a loudspeaker. Measure the distance between them with a metre ruler.','Connect both microphones to a timer that starts when the sound reaches the first one and stops when it reaches the second.','Make a short, loud sound and record the time. Repeat, and find the mean.','Divide the distance by the mean time. Repeat for other distances.']),
+ mistakes=[m('Using the distance to the wall for an echo.','<b>Double</b> it, because the sound goes there and back.','IG-PH-2P-2411-Q8b'),
+ m('Timing a sound over a few metres with a stopwatch.','The time is far too short. Use <b>at least 100 m</b>, or two microphones and a timer.','IG-PH-2P-1906-Q3a'),
+ m('“The sound is too low to hear”, and nothing more.','Give the limit: humans can’t hear frequencies below <b>20 Hz</b>.','IG-PH-2P-2001-Q5bvi')]))
+S.append(dict(star='S74',only=P,definitions=[],
+ formulas=[f('time period = squares × time base','squares for one wave')],
+ notes=[n('3.26P','A microphone changes sound into an electrical signal. An oscilloscope shows this signal as a graph, with <b>time</b> along the horizontal axis.'),
+ n('3.28P 3.29P','The <b>pitch</b> depends on the frequency at which the source vibrates. A higher frequency gives a higher pitch, and more waves on the screen. The <b>loudness</b> depends on the amplitude of the vibrations. A larger amplitude gives a louder sound, and a taller trace.')],
+ diagrams=[dia(1,'scope','Counting the squares for one wave'),dia(2,'pitch','Three traces with the same settings')],
+ example=dict(spec=['3.27P'],ask='One wave covers 4 squares, and each square is 0.50 ms. Calculate the frequency.',lines=[['T','4 × 0.50'],['','2.0 ms'],['','0.0020 s'],['f','1 ÷ T'],['','1 ÷ 0.0020'],['','<b>500 Hz</b>']],end=''),
+ practical=dict(title='Practical: what is the frequency of a sound?',spec=['3.27P'],svg=D['setup'],alt=alt(D['setup']),
+  steps=['Connect a microphone to an oscilloscope, and play a steady note near the microphone.','Change the time for each square (the time base) until a few complete waves fit on the screen.','Count the squares across several waves, and divide by the number of waves.','Multiply the squares for one wave by the time base. This is the time period.','Calculate the frequency: f = 1 ÷ T.']),
+ mistakes=[m('Using 2.0 ms as 2.0 s.','Change milliseconds to seconds: 2.0 ms = <b>0.0020 s</b>.','IG-PH-2P-2201-Q6bi'),
+ m('Using the full width of the screen as the time period.','Count the squares for <b>one complete wave</b>.','IG-PH-2P-2206-Q4ci'),
+ m('A louder sound has more waves on the screen.','A louder sound has a <b>larger amplitude</b>. More waves means a higher pitch.','IG-PH-2P-2101-Q1c'),
+ m('The horizontal axis shows the time period.','It shows <b>time</b>. The time period is the time for one complete wave.','IG-PH-2P-2506-Q2ci')]))
+write(3,'Waves',S,'waves',23)

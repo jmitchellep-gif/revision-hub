@@ -5,7 +5,8 @@
   const HB = 390, HS = 540, GH = 190; let strip = 0, want = 0, had = {g:false, n:false}, pick = 'n', last = '', inDraw = false, said = '';
   /* a board with cards on it grows until every card shows */
   let grow = 0, grownFor = null;
-  const tall = () => isBoard() ? HB + (curQ() === grownFor ? grow : 0) : app.sim && app.sim.phoneH ? app.sim.phoneH() : HS;
+  /* core/phone-check.js (not in the Radioactivity Lab) gives a board the height that is left on the screen */
+  const tall = () => isBoard() ? (window.phoneBoard ? window.phoneBoard(HB) : HB) + (curQ() === grownFor ? grow : 0) : app.sim && app.sim.phoneH ? app.sim.phoneH() : HS;
   const crop = h => { const s = app.sim; if(!s || !s.overlay || isBoard()) return h; const o = s.overlay(), low = o && o.boxes ? o.boxes.filter(b => b.y > h*.5 && !b.keep) : []; return low.length ? Math.round(Math.min(...low.map(b => b.y)) - 4) : h; };
   const seg = document.createElement('div'); seg.className = 'phseg hidden'; seg.innerHTML = '<button class="tile" data-ph="n">Numbers</button><button class="tile" data-ph="g">Graph</button>'; wrap.before(seg);
   const mark = () => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ph === pick)); mark();

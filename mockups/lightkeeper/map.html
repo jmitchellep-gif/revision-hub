@@ -38,7 +38,7 @@ let GAME=true;try{GAME=localStorage.getItem("lk-game")!=="off"}catch(e){}
 const LOOK=((location.search.match(/[?&]look=(\w+)/)||[])[1])||"twinkle";
 const STN=GAME?["Nebula","Protostar","Igniting star","Main-sequence star"]:(window.CosmosStars?CosmosStars.PLAIN:["Not started","Started","Getting there","Strong"]);
 /* set the dashboard's hash from inside its own realm: the artifact viewer blocks a child frame from navigating its parent */
-const nav=h=>{const rs=String(h).match(/^#star-(S\d+)$/),tp=rs&&LK_TOPIC_PAGE(rs[1]);if(tp){const u=new URL(tp,location.href).href;try{top.location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
+const nav=h=>{const rs=String(h).match(/^#star-(S\d+)$/),tp=rs&&LK_TOPIC_PAGE(rs[1]);if(tp){const u=new URL(tp,location.href).href;try{top.location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}/* opened on its own: a topic's name opens its topic page */if(window.top===window){const r=String(h).match(/^#realm-(\d)$/),pg=r&&window.LK_TOPIC_PAGES&&LK_TOPIC_PAGES[r[1]];if(pg){location.href="topic/"+pg+".html";return}}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
 
 const cv=document.getElementById("cv"),tip=document.getElementById("tip");let ctx=cv.getContext("2d");
 /* core skills level 0..1 (sum of the 4 skills' Mk, out of 12); no demo student = the sample student's Mk I, I, 0, I */
@@ -54,6 +54,8 @@ function smooth(pts){const out=[];for(let i=0;i<pts.length-1;i++){const p0=pts[M
 function at(a,d){d=Math.max(0,Math.min(a.len,d));let i=1;while(i<a.L.length-1&&a.L[i]<d)i++;const u=(d-a.L[i-1])/(a.L[i]-a.L[i-1]||1),p=a.pts[i-1],q=a.pts[i];return[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,Math.atan2(q[1]-p[1],q[0]-p[0])]}
 /* lay the stars along their arms in teaching order, with a small gap between sub-topics */
 /* discoveries belong to the shared sub-topics (Physics-only stars join their sub-topic but add none) */
+/* discoveries are on hold (John, 24 Dec): "We can reintroduce them if we need them later". Set this to true to bring them back. */
+const DISCOVERIES=false;
 const SUBS=[];STARS.forEach(s=>{if(!s.route&&!SUBS.some(x=>x.t===s.t&&x.n===s.sub))SUBS.push({t:s.t,n:s.sub})});SUBS.forEach((sb,i)=>{sb.d=DISC[i];sb.stars=STARS.filter(s=>s.t===sb.t&&s.sub===sb.n)});
 const TOP=TOPN.map((n,i)=>{const A=smooth(ARMS[i]),ss=STARS.filter(s=>s.t===i+1),subs=new Set(ss.map(s=>s.sub)).size,start=A.len*.1,step=(A.len*.95-start)/(ss.length-1+(subs-1)*.6);let d=start,prev=null;
  const nodes=ss.map((s,j)=>{if(prev&&s.sub!==prev)d+=step*.6;prev=s.sub;const [x,y,a]=at(A,d);const nd={s,x,y,a,d,j,ti:i,seed:(Math.sin((i+1)*91.7+j*12.9)*43758.5)%1};d+=step;return nd});
@@ -196,7 +198,7 @@ function draw(now){
    ctx.restore()}
  }
  /* discoveries sit in the nebula beside their finished sub-topic */
- if(GAME)SUBS.forEach(sb=>{sb.hit=null;if(!sb.done)return;if(FOCA>.5&&FOCI>=0&&sb.t-1!==FOCI)return;const T=TOP[sb.t-1],ns=T.nodes.filter(n=>n.s.sub===sb.n),m=ns[Math.floor(ns.length/2)],side=(SUBS.indexOf(sb)%2?1:-1),nx=-Math.sin(m.a)*side,ny=Math.cos(m.a)*side,wx=m.x+nx*30,wy=m.y+ny*30,[x,y]=SC(wx,wy);
+ if(GAME&&DISCOVERIES)SUBS.forEach(sb=>{sb.hit=null;if(!sb.done)return;if(FOCA>.5&&FOCI>=0&&sb.t-1!==FOCI)return;const T=TOP[sb.t-1],ns=T.nodes.filter(n=>n.s.sub===sb.n),m=ns[Math.floor(ns.length/2)],side=(SUBS.indexOf(sb)%2?1:-1),nx=-Math.sin(m.a)*side,ny=Math.cos(m.a)*side,wx=m.x+nx*30,wy=m.y+ny*30,[x,y]=SC(wx,wy);
   /* a small glint, not the picture: real objects are far too small to see at galaxy scale; the picture lives on its card */
   const r=5*k,sp=r*2.2;ctx.save();ctx.translate(x,y);const h=ctx.createRadialGradient(0,0,0,0,0,r*2.4);h.addColorStop(0,"rgba(255,236,170,.6)");h.addColorStop(1,"rgba(255,236,170,0)");ctx.fillStyle=h;ctx.beginPath();ctx.arc(0,0,r*2.4,0,7);ctx.fill();
   /* no spikes: diffraction spikes come from the telescope, so only stars carry them, all one way. A discovery is a gold orb in a thin gold ring */
@@ -321,7 +323,7 @@ if(!BG){const K=document.getElementById("mkey"),main=ctx,rows=[[0,false],[1,fals
  rows.forEach(([st,fd])=>{const c=document.createElement("canvas"),d=Math.min(2,devicePixelRatio||1)*28/36;c.width=c.height=Math.round(36*d);ctx=c.getContext("2d");ctx.scale(d,d);
   try{drawStar({st,fd,seed:.5,j:0,s:{t:1}},18,18,1,getComputedStyle(document.documentElement).getPropertyValue("--info").trim())}catch(e){}const l=document.createElement("span");l.textContent=STN[st]+(fd?(GAME?", fading":", needs review"):"");K.append(c,l)});
  /* the gold discovery marker, drawn as on the map */
- if(GAME&&SUBS.some(sb=>sb.done)){const c=document.createElement("canvas"),d=Math.min(2,devicePixelRatio||1)*28/36;c.width=c.height=Math.round(36*d);const g=c.getContext("2d");g.scale(d,d);g.translate(18,18);const r=8;
+ if(GAME&&DISCOVERIES&&SUBS.some(sb=>sb.done)){const c=document.createElement("canvas"),d=Math.min(2,devicePixelRatio||1)*28/36;c.width=c.height=Math.round(36*d);const g=c.getContext("2d");g.scale(d,d);g.translate(18,18);const r=8;
   g.fillStyle="rgba(255,236,170,.95)";g.beginPath();g.arc(0,0,r*.55,0,7);g.fill();g.strokeStyle="rgba(255,226,140,.9)";g.lineWidth=1.4;g.beginPath();g.arc(0,0,r*1.5,0,7);g.stroke();
   const l=document.createElement("span");l.textContent="Discovery";K.append(c,l)}
  ctx=main}
@@ -339,7 +341,8 @@ function hitTest(x,y){let best=null,bd=24;NODES.forEach(n=>{if(!n.vis)return;let
  /* anywhere on an arm picks that arm: the traced arm shape first */
  if(AM){const [fx,fy]=SCi(x,y),ix=Math.round(fx),iy=Math.round(fy);if(ix>=0&&iy>=0&&ix<IW&&iy<IH){const p=iy*IW+ix;if(AM.lab[p]&&AM.al[p]>.06)return{topic:TOP[AM.lab[p]-1]}}}
  let ba=null,bd2=1e9;TOP.forEach(T=>T.arm.pts.forEach((p,i)=>{const [px,py]=SC(p[0],p[1]),d=Math.hypot(px-x,py-y);if(d<36*cam.s&&d<bd2&&T.arm.L[i]>40){bd2=d;ba=T}}));return ba?{topic:ba}:null}
-cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+let PEND=null;
+cv.addEventListener("pointermove",e=>{if(PEND){if(Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)<6)return;PEND=null}const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
  if(drag){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2&&drag.d0){goal.s=clampS(drag.s0*dist()/drag.d0);userMoved=true;return}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;if(drag.m){{const [u,v]=UNROT(dx,dy);goal.x=drag.cx-u/cam.s;goal.y=drag.cy-v/cam.s}clampCam(goal);cam.x=goal.x;cam.y=goal.y;userMoved=true;dirty=1;tip.style.display="none"}return}
  const h=hitTest(x,y);cv.classList.toggle("hot",!!h);
@@ -348,12 +351,15 @@ cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect(),x=e.cli
  if(h&&h.star){const n=h.star;tip.innerHTML=`${n.s.n}<small>${STN[n.st]}${n.fd?(GAME?" · fading":" · needs review"):""}</small>`}else if(h&&h.disc)tip.innerHTML=`${h.disc.d[0]}<small>Discovered: ${h.disc.n}</small>`;;
  if(h&&!h.topic){tip.style.display="block";const tw=tip.offsetWidth;tip.style.left=Math.min(W-tw-8,x+14)+"px";tip.style.top=Math.max(8,y-46)+"px"}else tip.style.display="none"});
 cv.addEventListener("pointerleave",()=>{tip.style.display="none";if(HOV){HOV=null;dirty=1}});
-cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);
+cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;
+ /* a second click where the first one opened an arm, without moving the pointer, opens what was clicked */
+ if(PEND&&Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)<6){const g=PEND.go;PEND=null;nav(g);return}PEND=null;
+ const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);const pend=go=>{PEND={go,x:e.clientX,y:e.clientY};tip.style.display="none"};
  /* while an arm is in focus, a click anywhere that isn't that arm (its stars, names or body) goes back to the whole galaxy */
  if(FOC>=0&&!(h&&((h.star&&h.star.s.t-1===FOC)||(h.topic&&h.topic.i===FOC)))){userMoved=false;FOC=-1;home();dirty=1;return}
  if(!h)return;
- if(FOC<0&&h.star){focusOn(h.star.s.t-1);return}
- if(h.star)nav("#star-"+h.star.s.id);else if(h.disc)nav(GAME?"#codex":"#realm-"+h.disc.t);else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else focusOn(h.topic.i)}});
+ if(FOC<0&&h.star){focusOn(h.star.s.t-1);pend("#star-"+h.star.s.id);return}
+ if(h.star)nav("#star-"+h.star.s.id);else if(h.disc)nav(GAME?"#codex":"#realm-"+h.disc.t);else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else{focusOn(h.topic.i);if(h.title)pend("#realm-"+(h.topic.i+1))}}});
 cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
 document.getElementById("zin").onclick=()=>zoomAt(1.35);document.getElementById("zout").onclick=()=>zoomAt(1/1.35);
 document.getElementById("homeb").onclick=()=>{userMoved=false;FOC=-1;home()};

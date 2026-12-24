@@ -12,7 +12,7 @@ This repository holds the design mock-ups. They use made-up student data only.
 
 The site mock-ups (the folder name is historical; the working name is Cosmos). They use the real 4PH1 spec points and made-up students only. HANDOVER.md has the full file map.
 
-- `home-7.html` is the Home with story mode on; `home-plain.html` is the Home with story mode off.
+- `home-7.html` is the Home with story mode on; with story mode off, Home is the student dashboard, `mockups/student/dashboard.html` (`home-plain.html` forwards to it).
 - `chart.html` is the pre-launch star chart; `map.html` is the colour galaxy after launch.
 - `rocket.html` is the rocket build and launch; `moment.html` holds the opening and shutters moments.
 - `topic/radioactivity.html` is the first topic, star by star; `questions/` holds the Star check pool and marking engine.

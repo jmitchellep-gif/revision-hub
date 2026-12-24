@@ -21,18 +21,18 @@ const MK={ok:'<svg class="l-mk" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const save=()=>{if(here==='run')hook.keep()};      // what is typed or ticked is kept with the run, in this tab only
 
 /* ---------- a lesson ---------- */
-const topicOf=s=>COSMOS_NOTES[Stu.by[s].t], has=s=>{const t=topicOf(s);return!!t&&t.ready.includes(s)}, section=s=>topicOf(s).ready.indexOf(s);
+const topicOf=s=>COSMOS_NOTES[Stu.by[s].t], has=s=>{const t=topicOf(s);return!!t&&t.lessons!==false&&t.ready.includes(s)}, section=s=>topicOf(s).ready.indexOf(s);
 const steps=s=>(topicOf(s).calc[s]?['notes',...KITS[topicOf(s).calc[s]].skills.map((_,i)=>'k'+i)]:['notes','write','look']).map(id=>({k:'learn',id,star:s}));
 const begin=s=>({v:1,notes:true,view:'notes',deck:{},blurt:newBlurt(),working:newWorking()});
 const frame=()=>'<main class="wrap l-page" id="main"><section class="panel lrn" id="lrn"></section><dialog class="lrn" id="note" aria-labelledby="nt"></dialog></main>';
 /** Put the lesson in its frame. h.keep saves the run, h.finish ends it. */
-function show(r,h){if(!$('#lrn'))return;const again=r===run&&$('#lrn').childElementCount;if(again)return resized();run=r;hook=h;S=r.learn;D=topicOf(r.star);here='run';wide=innerWidth;if(guided())quietBar();render(1)}
+function show(r,h){if(!$('#lrn'))return;const again=r===run&&$('#lrn').childElementCount;if(again)return resized();run=r;hook=h;S=r.learn;shared(Stu.by[r.star].t);D=topicOf(r.star);here='run';wide=innerWidth;if(guided())quietBar();render(1)}
 /* a guided lesson has one thing to do at a time, so the top bar keeps only Tools and the way out. Every page draws the bar afresh, so nothing has to be put back */
 const guided=()=>!!run&&!!KITS[D.calc[run.star]]?.guided;
 function quietBar(){document.body.classList.add('l-quietbar');$('#bar .brand')?.removeAttribute('href');$('#bar .me')?.insertAdjacentHTML('beforeend',`<a class="l-leave" href="${Plan.live()?'#plan':'#star/'+run.star}">Leave lesson</a>`)}
 const top=(name,sub,right)=>`<div class="l-top"><h1 tabindex="-1">${name}<span>${sub}</span></h1>${right||''}</div>`;
 const lead=r=>top('Learn',esc(Stu.name(run.star)),r);
-const lots=i=>D.notes[i].length>6?' l-lots':D.notes[i].some(x=>x.includes('l-er'))?' l-rows':'';      // a star with a lot to say: its words go in two columns on a laptop
+const lots=i=>!D.notes?D.points[i].length>8?' l-lots':'':D.notes[i].length>6?' l-lots':D.notes[i].some(x=>x.includes('l-er'))?' l-rows':'';      // a star with a lot to say: its words go in two columns on a laptop
 const VIEW=[['notes','Notes'],['cards','Flashcards']];
 function notes(){const i=section(run.star),calc=D.calc[run.star],label=(calc?KITS[calc].name:'Write what you remember')+GO(),next=()=>{S.notes=false;S.blurt.until=0;render(1)},mine=[...D.cards,...D.long].filter(c=>c[0]===i),
  h=lead(mine.length?`<div class="l-seg" role="group" aria-label="View">${VIEW.map(([id,l])=>`<button data-view="${id}" aria-pressed="${id===S.view}">${l}</button>`).join('')}</div>`:'');
@@ -187,7 +187,9 @@ function graph2(o,show){const el=$('#fig');if(!el)return;const[A,h,X,u]=o,dy={80
 
 /* ---------- write what you remember ---------- */
 function dial(left,all){const n=30,on=Math.ceil(n*left/all);return`<svg class="l-dial" viewBox="0 0 66 66" role="timer" aria-label="${clock(left)} left">${Array.from({length:n},(_,i)=>{const a=(i/n*360-90)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return`<path d="M${33+26*c} ${33+26*s}L${33+31*c} ${33+31*s}" stroke="${i<on?'var(--lt-main)':'var(--lt-line)'}" stroke-width="2.500"/>`}).join('')}<text x="33" y="39" text-anchor="middle">${clock(left)}</text></svg>`}
-const words9=(i,miss=[])=>{let t=D.notes[i].map(x=>`<p>${x.replace(/half-l/g,'half‑l').replace(/(\d) Bq/g,"$1&nbsp;Bq").replace(/5 minutes/g,'5&nbsp;minutes')}</p>`).join('');miss.forEach(k=>{const p=D.points[i][k][2].replace(/half-l/g,'half‑l');t=t.replace(p,()=>`<mark>${p}</mark>`)});return t};
+/* a topic whose words are all in notes/<topic>.js has no short notes: its points stand in for them */
+const facts=(i,miss)=>[...new Set(D.points[i].map(p=>p[0]))].map(g=>`<p><b>${g}</b>${D.points[i].map((p,k)=>p[0]!==g?'':`<br>${miss.includes(k)?`<mark>${p[1]}</mark>`:p[1]}`).join('')}</p>`).join('');
+const words9=(i,miss=[])=>{if(!D.notes)return facts(i,miss);let t=D.notes[i].map(x=>`<p>${x.replace(/half-l/g,'half‑l').replace(/(\d) Bq/g,"$1&nbsp;Bq").replace(/5 minutes/g,'5&nbsp;minutes')}</p>`).join('');miss.forEach(k=>{const p=D.points[i][k][2].replace(/half-l/g,'half‑l');t=t.replace(p,()=>`<mark>${p}</mark>`)});return t};
 const clock=t=>`${Math.floor(Math.max(0,t)/60)}:${String(Math.max(0,t)%60).padStart(2,'0')}`;
 function countdown(r,secs,end){if(!r.until)r.until=Date.now()+secs*1000;const f=()=>{const n=Math.ceil((r.until-Date.now())/1000),e=$('#time');if(!e)return clearInterval(tick);e.innerHTML=dial(Math.max(0,n),secs);if(n<=0){clearInterval(tick);end()}};tick=setInterval(f,250);f()}
 function blurt(r,i,k){const map=k==='map',P=D.points[i],G=[...new Set(P.map(p=>p[0]))],n=()=>P.filter((_,j)=>r.ticks[j]).length,own=r.text.trim()&&!r.paper;
@@ -206,8 +208,8 @@ function blurt(r,i,k){const map=k==='map',P=D.points[i],G=[...new Set(P.map(p=>p
   document.querySelectorAll('[data-i]').forEach(e=>e.onchange=()=>{r.ticks[e.dataset.i]=e.checked;save();$('#n9').textContent=`${n()} of ${P.length}`;$('#see').innerHTML=go2()});
   const o=$('.l-own'),m=$('#down');if(o){const f=()=>{const h=o.scrollTop+o.clientHeight>=o.scrollHeight-4;if(h&&document.activeElement===m)o.focus({preventScroll:true});m.hidden=h};o.onscroll=f;f();m.onclick=()=>o.scrollBy({top:o.clientHeight-54,behavior:'smooth'})}
   $('#see').onclick=()=>{if(n()<P.length){r.stage='missed';render(1)}else leave()}}
- else{const miss=P.map((_,j)=>j).filter(j=>!r.ticks[j]);
-  $('#lrn').innerHTML=head()+`<div class="l-nts${lots(i)}">${lots(i)&&`<p class="l-ms1"><mark>You missed</mark> <b>${miss.length} of ${P.length}</b></p>`}<div>${words9(i,miss)}</div>${lots(i)?'':`<div class="l-nf l-ms"><h2>You missed</h2>${G.filter(g=>miss.some(j=>P[j][0]===g)).map(g=>`<div><b>${g}</b><ul>${miss.filter(j=>P[j][0]===g).map(j=>`<li>${P[j][1]}</li>`).join('')}</ul></div>`).join('')}</div>`}</div><div class="l-acts l-end"><button id="redo">Write it again</button><button class="l-main" id="out">${out}</button></div>`;
+ else{const miss=P.map((_,j)=>j).filter(j=>!r.ticks[j]),wide=D.notes?lots(i):' l-lots';
+  $('#lrn').innerHTML=head()+`<div class="l-nts${wide}">${wide&&`<p class="l-ms1"><mark>You missed</mark> <b>${miss.length} of ${P.length}</b></p>`}<div>${words9(i,miss)}</div>${wide?'':`<div class="l-nf l-ms"><h2>You missed</h2>${G.filter(g=>miss.some(j=>P[j][0]===g)).map(g=>`<div><b>${g}</b><ul>${miss.filter(j=>P[j][0]===g).map(j=>`<li>${P[j][1]}</li>`).join('')}</ul></div>`).join('')}</div>`}</div><div class="l-acts l-end"><button id="redo">Write it again</button><button class="l-main" id="out">${out}</button></div>`;
   $('#redo').onclick=()=>{const N=newBlurt();if(map)S.write=Object.assign(N,{i});else S.blurt=N;render(1)};$('#out').onclick=leave}}
 
 /* ---------- flashcards ---------- */
@@ -237,9 +239,19 @@ function cards(){const r=S.cards,set=r.set?D.long:D.cards,l=quizOf((r[r.set].no|
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{r.set=+b.dataset.s;render(1)})}
 
 /* ---------- topic notes ---------- */
-function note(i,only){const d=$('#note'),of=Stu.by[D.ready[i]]&&!only?Stu.offer([D.ready[i]]):null,nx=(i+1)%D.map.length;
- d.innerHTML=`<div class="l-nbox"><h1 id="nt">${D.map[i][0]}</h1><div class="l-body${D.beside[i]?' l-eq':''}${lots(i)}"><div>${words9(i)}</div>${D.beside[i]||''}</div><div class="l-acts">${only?'':`<button id="nn">Next: ${D.map[nx][0]}</button><button class="l-main" id="nw">Write what you remember${GO()}</button>`}${of?'<button id="quiz">'+(Stu.life()[D.ready[i]].quick?'Quick check':'Check')+'</button>':''}<button class="l-done" id="nd">Done</button></div></div>`;
- if(!d.open)d.showModal();$('#nd').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+/* Full notes, when the topic has them (notes/<topic>.js, one section for each star): definitions, formulas, common mistakes, notes with diagrams, a worked example and a practical. The notes page and the flashcards read the same file */
+const fullNotes=i=>window.COSMOS_TOPIC_NOTES?.[S.t??Stu.by[run.star].t]?.sections.find(x=>x.star===D.ready[i]);
+const forMe=x=>!x.only||x.only===LK_ROUTE;
+function full(n){const part=(h,l,f,c)=>l?.length?`<section class="l-${c}"><h2>${h}</h2>${l.map(f).join('')}</section>`:'',figs=k=>(n.diagrams||[]).filter(g=>forMe(g)&&g.after===k).map(g=>`<figure role="img" aria-label="${esc(g.alt)}">${g.svg}${g.label?`<figcaption>${g.label}</figcaption>`:''}</figure>`).join('');
+ const defs=part('Definitions',n.definitions?.filter(forMe),d=>`<p><b>${d.term}</b><br>${d.text}</p>`,'fd'),eqs=part(n.formulas?.length>1?'Formulas':'Formula',n.formulas?.filter(forMe),f=>`<p class="l-fe">${f.eq}</p>${f.where?`<p class="l-fw">${f.where}</p>`:''}`,'ff'),
+  no=part('Common mistakes',n.mistakes?.filter(forMe),m=>`<div class="l-fm"><p>${MK.no}<span>${m.wrong}</span></p><p>${MK.ok}<span>${m.right}</span></p></div>`,'fx'),
+  ex=part('Example',n.example?[n.example]:[],x=>`<p>${x.ask}</p>${x.eq?`<p>${x.eq}</p>`:''}<div class="l-work">${x.lines.map(([a,b])=>`<span>${a}</span><span class="weq">=</span><span>${b}</span>`).join('')}</div>${x.end?`<p>${x.end}</p>`:''}`,'fq'),
+  pr=part('Practical',n.practical?[n.practical]:[],x=>`<p><b>${x.title.replace(/^Practical: (.)/,(_,c)=>c.toUpperCase())}</b></p>${x.svg?`<figure role="img" aria-label="${esc(x.alt)}">${x.svg}</figure>`:''}<ol>${x.steps.map(t=>`<li>${t}</li>`).join('')}</ol>${x.variables?`<p>${x.variables.map(([a,b])=>`<b>${a}:</b> ${b}`).join('<br>')}</p>`:''}${x.results?`<table class="tn-t"><tr><th>Result</th><th>Meaning</th></tr>${x.results.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`:''}`,'fr'),
+  w=n.notes.findIndex(x=>x.html.includes('tn-dec')),txt=(x,k)=>(forMe(x)?`<div class="l-fp">${x.html}</div>`:'')+figs(k+1);      // the table of decays is as wide as the pop-up
+ return`${w<0?'':`<div class="l-fw1">${n.notes.slice(0,w+1).map(txt).join('')}</div>`}<div class="l-fn"><div>${defs+eqs+no}</div><div>${figs(0)}${n.notes.map((x,k)=>k>w?txt(x,k):'').join('')}${ex+pr}</div></div>`}
+function note(i,only){const F=fullNotes(i),d=$('#note'),of=Stu.by[D.ready[i]]&&!only?Stu.offer([D.ready[i]]):null,nx=(i+1)%D.map.length;
+ d.innerHTML=`<div class="l-nbox"><h1 id="nt">${D.map[i][0]}</h1>${F?`<div class="l-body l-full" tabindex="0">${full(F)}</div>`:`<div class="l-body${D.beside[i]?' l-eq':''}${lots(i)}"><div>${words9(i)}</div>${D.beside[i]||''}</div>`}<div class="l-acts">${only?'':`<button id="nn" aria-label="Next: ${D.map[nx][0]}">Next<span>: ${D.map[nx][0]}</span></button><button class="l-main" id="nw">Write what you remember${GO()}</button>`}${of?'<button id="quiz">'+(Stu.life()[D.ready[i]].quick?'Quick check':'Check')+'</button>':''}<button class="l-done" id="nd">Done</button></div></div>`;
+ d.classList.toggle('l-wide',!!F);if(!d.open)d.showModal();if(F)level();$('#nd').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
  d.onclose=()=>{const b=only?$('#nts'):document.querySelector(`[data-n="${i}"]`);b&&b.focus({preventScroll:true})};
  if(only){$('#nd').focus({preventScroll:true});return}
  if(of){quizGo(of);const go=$('#quiz').onclick;$('#quiz').onclick=()=>{d.onclose=null;d.close();go()}}
@@ -250,9 +262,9 @@ const at=q=>{const e=$(q);if(!e)return;e.focus({preventScroll:true});const b=e.g
 const views=()=>{const mode=n=>{S.map.mode=n;render();scrollTo(0,0);$(`[data-m="${n}"]`).focus({preventScroll:true})};document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>mode(+b.dataset.m));if($('#try'))$('#try').onclick=()=>mode(1)};
 function map(){if(S.write)return blurt(S.write,S.write.i,'map');if(S.map.mode===1)return recall();
  const br=(b,i)=>`<section class="l-br l-op"><h2><button data-n="${i}" aria-haspopup="dialog">${b[0].replace('half-','half‑')}<svg class="l-go" viewBox="0 0 9 15" aria-hidden="true"><path d="M2 2l5 5.500-5 5.500"/></svg></button></h2>${b.slice(1).map(f=>`<div class="l-row"><b>${f[0]}</b><span class="l-f">${f[1]}</span></div>`).join('')}</section>`;
- $('#lrn').innerHTML=mapTop('')+`<div class="l-mm"><svg aria-hidden="true"></svg><div class="l-col">${D.map.slice(0,D.left).map(br).join('')}</div><div class="l-hub"><img src="${D.art}" alt="" width="136" height="129"><span>${Stu.TOPICS[S.t]}</span></div><div class="l-col">${D.map.slice(D.left).map((b,i)=>br(b,i+D.left)).join('')}<div class="l-go2"><button class="l-main" id="try">Try from memory${GO()}</button></div></div></div>`;
+ $('#lrn').innerHTML=mapTop(window.COSMOS_TOPIC_NOTES?.[S.t]?`<a class="l-all" href="notes/index.html?t=${S.t}" target="_blank" rel="noopener">All notes on one page</a>`:'')+`<div class="l-mm"><svg aria-hidden="true"></svg><div class="l-col">${D.map.slice(0,D.left).map(br).join('')}</div><div class="l-hub"><img src="${D.art}" alt="" width="136" height="129"><span>${Stu.TOPICS[S.t]}</span></div><div class="l-col">${D.map.slice(D.left).map((b,i)=>br(b,i+D.left)).join('')}<div class="l-go2"><button class="l-main" id="try">Try from memory${GO()}</button></div></div></div>`;
  const m=$('.l-mm').getBoundingClientRect(),h=$('.l-hub img').getBoundingClientRect(),cx=h.left+h.width/2-m.left,cy=h.top+h.height/2-m.top;
- $('.l-mm>svg').innerHTML=[...document.querySelectorAll('.l-br')].map((e,i)=>{const b=e.getBoundingClientRect(),L=i<D.left,k=L?-1:1,X=(L?b.right:b.left)-m.left,y=(b.top+b.bottom)/2-m.top,ey=cy+(y-cy)*.13,ex=cx+k*Math.sqrt(Math.max(0,61*61-(ey-cy)**2)),q=Math.abs(X-ex)/2;return`<path d="M${ex} ${ey}C${ex+k*q} ${ey} ${X-k*q} ${y} ${X} ${y}" fill="none" stroke="var(--lt-main)" stroke-width="2.500"/><circle cx="${X}" cy="${y}" r="5" fill="var(--lt-main)"/>`}).join('');
+ $('.l-mm>svg').innerHTML=[...document.querySelectorAll('.l-br')].map((e,i)=>{const b=e.getBoundingClientRect(),L=i<D.left,k=L?-1:1,X=(L?b.right:b.left)-m.left,y=(b.top+b.bottom)/2-m.top,ey=cy+(y-cy)*.13,ex=cx+k*(D.square?h.width/2+7:Math.sqrt(Math.max(0,61*61-(ey-cy)**2))),q=Math.abs(X-ex)/2;return`<path d="M${ex} ${ey}C${ex+k*q} ${ey} ${X-k*q} ${y} ${X} ${y}" fill="none" stroke="var(--lt-main)" stroke-width="2.500"/><circle cx="${X}" cy="${y}" r="5" fill="var(--lt-main)"/>`}).join('');
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>note(+b.dataset.n));views()}
 /** From memory: each fact is covered until it is pressed, then marked with a tick or a cross. */
 function recall(){const r=S.map,all=D.map.flatMap((b,i)=>b.slice(1).map((_,j)=>i+'-'+j)),done=all.filter(k=>r.marks[k]),miss=all.filter(k=>r.marks[k]==='no'),over=done.length===all.length,nxt=all.find(k=>!r.open[k]),ql=quizOf(miss.map(k=>+k.split('-')[0]));
@@ -264,7 +276,14 @@ function recall(){const r=S.map,all=D.map.flatMap((b,i)=>b.slice(1).map((_,j)=>i
  quizGo(ql);if($('#again'))$('#again').onclick=()=>{(miss.length?miss:all).forEach(k=>{delete r.marks[k];delete r.open[k]});render();at('[data-k]')}}
 
 /* ---------- drawing ---------- */
-function page(k,t){run=null;D=COSMOS_NOTES[t];here=k;S=pages[t]=pages[t]||{t,cards:{set:0,0:{},1:{}},map:{mode:0,open:{},marks:{}},write:null};return frame()}
+/* the example and the practical go under whichever side is shorter, so a section needs little or no scrolling */
+function level(){if(innerWidth<761)return;const[L,R]=$('.l-fn').children,bottom=e=>e.lastElementChild?e.lastElementChild.getBoundingClientRect().bottom:0;[...R.querySelectorAll('.l-fq,.l-fr')].forEach(e=>{R.removeChild(e);const l=bottom(L),r=bottom(R);(l<r?L:R).append(e)})}
+/* the flashcards take their definitions from the full notes, so the words are the same in both places */
+function shared(t){const N=window.COSMOS_TOPIC_NOTES?.[t],T=COSMOS_NOTES[t];if(!N||!T||T.merged)return;T.merged=1;
+ N.sections.forEach(x=>{const i=T.ready.indexOf(x.star);if(i<0)return;if(!T.map[i][0])T.map[i][0]=x.name.replace(/\S+ = \S+/g,q=>q.replace(/ /g,'\u00a0'));(x.definitions||[]).filter(d=>d.q&&!T.together.includes(d.id)).forEach(d=>{const c=[i,d.q,d.text,...(d.not?[d.not]:[])],k=T.cards.findIndex(o=>o[1]===d.q);
+if(k>=0)T.cards.splice(k,1);const own=T.lessons===false?new Set(x.definitions.map(o=>o.q)):null,n=T.cards.findIndex(o=>o[0]>i||own&&o[0]===i&&!own.has(o[1]));      // a topic with no lessons asks what a word means before it uses it
+T.cards.splice(n<0?T.cards.length:n,0,c)})})}
+function page(k,t){run=null;shared(t);D=COSMOS_NOTES[t];here=k;S=pages[t]=pages[t]||{t,cards:{set:0,0:{},1:{}},map:{mode:0,open:{},marks:{}},write:null};return frame()}
 const topicLink=()=>`<a href="#topic/${S.t}">${Stu.TOPICS[S.t]}</a>`;
 function render(focus){clearInterval(tick);({run:lesson,notes:map,cards})[here]();
  if(focus===1){scrollTo(0,0);const f=$('#lrn input[type=text],#lrn textarea');innerWidth>860&&(here!=='notes'||S.write)&&(f||$('#lrn .l-main')||$('#lrn .l-acts button')||$('#lrn button'))?.focus({preventScroll:true})}}
@@ -273,4 +292,14 @@ function resized(){if(innerWidth===wide||!$('#lrn'))return;wide=innerWidth;if(he
 addEventListener('resize',()=>{if(here!=='run')resized()});
 addEventListener('focusin',e=>{const t=e.target;t.matches('.lrn input[type=text]')&&!t.readOnly&&t.select()});
 addEventListener('pointerdown',()=>document.documentElement.classList.add('mouse'),true);addEventListener('keydown',()=>document.documentElement.classList.remove('mouse'),true);
-return{has,steps,begin,frame,show,page,open:()=>render(1)}})();
+/* A Learn finished in a lab is a finished lesson here too. The labs add {id, star, t} to lk-learned (docs/hub.md, "Finished lessons"), a list with no names
+   in it, so what was already there when this student was chosen belongs to whoever was here before. */
+function fromLabs(){const get=(k,d)=>{try{return JSON.parse(LK_JOIN(localStorage.getItem(k)))||d}catch(e){return d}},l=get('lk-learned',[]),o=get('cs-learned-who',{}),mine=Stu.mine.learned;let more=0;
+if(o.who!==Stu.id){try{localStorage.setItem('cs-learned-who',JSON.stringify({who:Stu.id,had:l.map(x=>x.id)}))}catch(e){}return}
+l.forEach(x=>{if(!o.had.includes(x.id)&&Stu.by[x.star]&&x.t>(mine[x.star]||0)){mine[x.star]=x.t;more=1;if(window.Plan)Plan.after({type:'learn',star:x.star,t:x.t})}});if(more)Stu.save();return more}
+/* once the planner is there too, so that a session's Learn step is ticked; and straight away if the lab is open in another tab */
+addEventListener('DOMContentLoaded',fromLabs);
+addEventListener('storage',e=>{if(e.key==='lk-learned'&&fromLabs()&&!Run.now()&&!$('.veil,.menu'))Pages.draw()});
+/* These key ideas are learned in their lab (John, 24 Dec: one place to learn); the address of its Learn, or null for a lesson that is still here. */
+const lab=s=>/^S5[35]$/.test(s)&&Stu.lab(s)?Stu.lab(s).url.replace('mode=explore','mode=learn'):null;
+return{has,lab,steps,begin,frame,show,page,open:()=>render(1)}})();

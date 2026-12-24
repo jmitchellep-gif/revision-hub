@@ -21030,7 +21030,7 @@
    "spec": "P4.17",
    "type": "numeric",
    "level": 3,
-   "stem": "A student of mass {m} kg runs up stairs of vertical height {h} m. Her times for three runs are {t1} s, {t2} s and {t3} s. Take g = 10 N/kg. Use the mean time to calculate her useful power.",
+   "stem": "A student of mass {m} kg runs up stairs of vertical height {h_t} m. Her times for three runs are {t1} s, {t2} s and {t3} s. Take g = 10 N/kg. Use the mean time to calculate her useful power.",
    "unit": {
     "show": "W"
    },
@@ -21045,7 +21045,8 @@
      "tsum": "12.0",
      "tm": "4.0",
      "Wd": "1680",
-     "xA": "420"
+     "xA": "420",
+     "h_t": "3.0"
     },
     {
      "m": 46,
@@ -21057,7 +21058,8 @@
      "tsum": "13.8",
      "tm": "4.6",
      "Wd": "1656",
-     "xA": "360"
+     "xA": "360",
+     "h_t": "3.6"
     },
     {
      "m": 68,
@@ -21069,7 +21071,8 @@
      "tsum": "10.2",
      "tm": "3.4",
      "Wd": "1700",
-     "xA": "500"
+     "xA": "500",
+     "h_t": "2.5"
     },
     {
      "m": 45,
@@ -21081,7 +21084,8 @@
      "tsum": "18.0",
      "tm": "6.0",
      "Wd": "1620",
-     "xA": "270"
+     "xA": "270",
+     "h_t": "3.6"
     },
     {
      "m": 52,
@@ -21093,7 +21097,8 @@
      "tsum": "7.8",
      "tm": "2.6",
      "Wd": "1560",
-     "xA": "600"
+     "xA": "600",
+     "h_t": "3.0"
     },
     {
      "m": 60,
@@ -21105,7 +21110,8 @@
      "tsum": "21.6",
      "tm": "7.2",
      "Wd": "2880",
-     "xA": "400"
+     "xA": "400",
+     "h_t": "4.8"
     }
    ],
    "feedback": "Mean time = ({t1} + {t2} + {t3}) ÷ 3\nMean time = {tsum} ÷ 3\nMean time = {tm} s\nThe work done is her gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {m} × 10 × {h}\nGPE = {Wd} J\nP = W ÷ t\nP = {Wd} ÷ {tm}\nP = {xA} W",

@@ -20,11 +20,11 @@ const confBar=(st,w=90)=>st.n?`<span class="cbar" style="width:${w}px" title="${
 
 /* one step for a star, chosen from its state and its history */
 function stepFor(s){const h=hist(s),nm=s.n,t=HK.TOPICS[s.t-1].short,ago=h.last==null?"":h.last===0?"today":h.last===1?"yesterday":`${h.last} days ago`;
- if(s.fading)return {p:1,k:HK.story?"Star check":"Check",m:5,t:nm,tp:s.t,w:`Due for review. Last practised ${ago}.`,ck:1};
+ if(s.fading)return {p:1,k:"Quick check",m:3,t:nm,tp:s.t,w:`Due for review. Last practised ${ago}. Four of five right keeps it bright.`,ck:1};
  if(s.stage>=1&&s.ev!=null&&s.ev<50){const fresh=h.quiz>=3;return {p:2,k:fresh?"Spot the error":"Key idea + worked example",m:10,t:nm,tp:s.t,w:`Results average ${s.ev}%.${fresh?` You've done ${h.quiz} quizzes on it, so a new kind of task.`:""} Check booked for your next session.`}}
  if(s.lv>=4&&s.ev!=null&&s.ev<65)return {p:3,k:"Check your rating",m:3,t:nm,tp:s.t,w:`You rated it high, but results are ${s.ev}%.`,ck:1};
  if(s.stage===0)return {p:4,k:"First look",m:6,t:nm,tp:s.t,w:"Not started yet: a key idea card, then rate it."};
- if(s.stage<3&&s.ev!=null)return {p:5,k:HK.story?"Star check":"Check",m:5,t:nm,tp:s.t,w:`At ${s.ev}%. A check now moves it towards ${HK.story?"Bright":"Strong"}.`,ck:1};
+ if(s.stage<3&&s.ev!=null)return {p:5,k:HK.story?"Star check":"Check",m:10,t:nm,tp:s.t,w:`At ${s.ev}%. A check now moves it towards ${HK.story?"Main-sequence":"Strong"}.`,ck:1};
  if(s.stage===3)return {p:8,k:"Explain it",m:5,t:nm,tp:s.t,w:`Strong at ${s.ev}%. Last practised ${ago}: explaining it keeps it that way.`,old:h.last||0};
  return null}
 
@@ -82,7 +82,7 @@ document.addEventListener("click",e=>{
  const a=e.target.closest("[data-hkp]");if(a){if(a.dataset.hkp==="start"){const {steps}=build(),x=steps.find(z=>!z.br);close();if(!x)return;
    /* the session starts with its first step's real page */
    if(x.k==="Simulation"){const l=HK.LABS.find(l=>l.n.startsWith(HK.TOPICS[x.tp-1].short));if(l){location.href=l.href;return}}
-   const kind=/^(Star check|Check|Check your rating|Rating check)$/.test(x.k)?"Star check":x.k==="Exam questions"&&x.star?"Exam questions":x.k==="Core skill builder"?"Core skill builder":x.k==="Confidence rating"?"Confidence rating":x.k==="Set-up"?"Set-up":"Topic";
+   const kind=x.k==="Quick check"?"Quick check":/^(Star check|Check|Check your rating|Rating check)$/.test(x.k)?"Star check":x.k==="Exam questions"&&x.star?"Exam questions":x.k==="Core skill builder"?"Core skill builder":x.k==="Confidence rating"?"Confidence rating":x.k==="Set-up"?"Set-up":"Topic";
    if(x.k==="Spot the error"&&x.star&&window.LK_TOPIC_PAGES){location.href=`questions/index.html?topic=${LK_TOPIC_PAGES[x.tp]}#${x.star}/spot`;return}
    HK.openTask({kind,t:x.tp||SEL[0]||1,star:x.star,title:x.t})}else close()}});
 document.addEventListener("keydown",e=>{if(!OPEN)return;if(e.key==="Escape")close();else if(e.key==="Enter"&&!e.target.closest("button"))document.querySelector(".hkp [data-hkp=start]").click()});

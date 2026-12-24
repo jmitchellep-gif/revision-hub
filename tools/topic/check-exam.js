@@ -41,7 +41,7 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     // single questions keep their answers through a reload (sessionStorage, written as the page goes), so a check that
     // needs a fresh question reloads with a flag that clears the store before the page's own scripts run
-    await page.addInitScript(() => { if (sessionStorage.getItem("cosmos-test-fresh")) sessionStorage.clear(); });
+    await page.addInitScript(() => { if (sessionStorage.getItem("cosmos-test-fresh")){ sessionStorage.clear(); Object.keys(localStorage).filter(k => /^lk-paper-now-|^lk-papers-open$/.test(k)).forEach(k => localStorage.removeItem(k)); } });
     const fresh = async () => { await page.evaluate(() => sessionStorage.setItem("cosmos-test-fresh", "1")); await page.reload(); };
     const errs = []; page.on("pageerror", e => errs.push(e.message)); page.on("console", m => { if (m.type() === "error") errs.push(m.text()); });
     await page.goto(BASE + "#map"); await page.evaluate(() => { localStorage.removeItem("lk-route"); localStorage.setItem("lk-guided", "on"); });

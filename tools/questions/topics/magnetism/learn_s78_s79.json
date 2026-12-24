@@ -95,8 +95,7 @@
   "key": [
    "Use Vp ÷ Vs = Np ÷ Ns. Vp is the input (primary) voltage, Vs is the output (secondary) voltage, Np is the number of primary turns and Ns is the number of secondary turns.",
    "Substitute the three values you know, then rearrange for the one you need.",
-   "Put both voltages in the same unit (kV × 1000 = V). Check: the coil with more turns has the higher voltage.",
-   "Know when to use it, how to rearrange it and which units go in."
+   "Put both voltages in the same unit (kV × 1000 = V). Check: the coil with more turns has the higher voltage."
   ],
   "ex": {
    "q": "A transformer steps 240 V down to 9.0 V. The primary coil has 800 turns. How many turns are on the secondary coil?",
@@ -114,8 +113,7 @@
   "key": [
    "For a 100% efficient transformer, input power = output power: Vp × Ip = Vs × Is.",
    "If the voltage goes down, the current goes up by the same factor, and the other way round.",
-   "If the number of turns is given, you may need the turns equation first to find a voltage, then this one for the current.",
-   "Know when to use it, how to rearrange it and which units go in."
+   "If the number of turns is given, you may need the turns equation first to find a voltage, then this one for the current."
   ],
   "ex": {
    "q": "A 100% efficient transformer has an input of 230 V and 0.15 A. The output voltage is 5.0 V. What is the output current?",

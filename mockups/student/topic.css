@@ -1,24 +1,35 @@
-/* A topic's page (topic.js). The map beside it is map.css; colours are in ../lightkeeper/tokens.css. */
-.m-pg.m-all{grid-template-columns:minmax(0,1fr)}
-.m-pg.m-tp{grid-template-columns:minmax(300px,1fr) 806px}.m-tp .m-l{container-type:size}.m-tp .m-map{width:min(100cqw,(100cqh - 70px)*.842,470px)}.m-tp .m-key{left:50%;transform:translateX(-50%);grid-template-columns:auto auto;gap:2px 22px;white-space:nowrap}.m-tp .m-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-right:10px}.m-tp .m-tabs a{display:grid;place-items:center;min-height:48px;border-radius:10px;background:var(--dash-skill);color:var(--dash-skill-head);font-weight:800}.m-tp .m-tabs [aria-current]{background:var(--dash-now);color:var(--dash-now-ink)}.m-tp .m-rs .m-go{grid-template-columns:repeat(4,1fr)}
-.m-map svg .m-on .m-pt{stroke:var(--dash-bar-ink);stroke-width:4}
-.tpg{display:grid;grid-template:auto minmax(0,1fr)/296px minmax(0,1fr);gap:12px 18px;padding:14px 18px 0}
-.tp-h{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:52px}.tp-h>.gold{justify-self:end}.tp-h .gold{font-size:18px;line-height:22px;min-height:50px;padding:6px 18px;text-align:center}.tp-b,.tp-pk{display:none}
-/* what to work on */
-.tp-l{padding:0 6px 14px 0;border:0;display:block}.tp-l a{min-height:38px;grid-template-columns:20px minmax(0,1fr);font-size:16px;line-height:19px;padding:3px 10px}.tp-l .tp-w{grid-template-columns:1fr;font-size:17px;font-weight:800;min-height:46px;margin-bottom:4px}
-.tp-l [aria-current],.tp-l [aria-current]:hover{background:var(--dash-now);color:var(--dash-now-ink)}.tp-l [aria-current] .m-d{border-color:var(--map-point);background:var(--map-point)}.tp-l [aria-current] .m-d.m-begun{background:linear-gradient(90deg,var(--map-point) 50%,var(--dash-now) 50%) border-box}.tp-l [aria-current] .m-d.m-none{background:none;border-color:var(--dash-now-ink)}
-/* the four things to do */
-.tp-c{display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0;padding:1px 1px 16px}
-.tp-t{display:flex;align-items:center;justify-content:space-between;gap:12px}.tp-t h2{font-size:22px;line-height:27px}.tp-t .cfl{flex:none}
-.tp-p{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;border-radius:13px;padding:10px 14px 14px;background:var(--lt-mist);flex:1 1 auto;max-height:122px;align-content:center}
-.tp-p h2{display:flex;align-items:center;gap:9px;font-size:20px;line-height:26px}.tp-p h2 .ic{width:24px;height:24px;color:var(--lt-link)}.tp-p>p{font-size:16px;line-height:22px;color:var(--lt-soft)}.tp-p>p b{color:var(--lt-ink)}
-.tp-p>div{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tp-i{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-height:58px!important;padding:6px 10px;border-radius:10px;background:var(--lt-card);border:1px solid var(--lt-line);color:var(--lt-ink)}.tp-i:hover{border-color:var(--lt-link);background:var(--lt-select)}.tp-i b{font-size:17px;line-height:22px;color:var(--lt-link);font-weight:800}.tp-i small{font-size:16px;line-height:20px;color:var(--lt-soft)}
-.tp-1.tp-1{width:100%;min-height:84px;text-align:left;color:var(--lt-ink);padding:12px 16px}.tp-1:hover{background:var(--lt-select)}.tp-1>span{grid-column:1/-1;padding-left:33px}.tp-1 small{font-size:16px;line-height:20px;color:var(--lt-soft)}
-.tp-1.tp-f{background:var(--stu-gold);color:var(--stu-gold-ink)}.tp-1.tp-f :is(p,small,b,.ic){color:inherit}
-.tp-off,.tp-off:hover{background:none;border-color:var(--lt-line)}.tp-off b{color:var(--lt-soft)}
-.tp-s{padding:8px 0 18px;font-size:18px}
-@media(min-width:1440px) and (min-height:820px){.m-pg.m-tp{grid-template-columns:minmax(0,1fr) 860px}.tp-l a{min-height:44px;font-size:17px;line-height:21px}.tp-c{gap:14px}.tp-p{flex:1 1 auto;max-height:150px;align-content:center}.tp-p{padding:14px 18px 18px;gap:12px}.tp-i{min-height:68px!important}}
-@media(max-width:1240px){.m-pg.m-tp{grid-template-columns:minmax(0,1fr) 740px}.tpg{grid-template-columns:270px minmax(0,1fr)}}
-@media(max-width:1100px){.m-pg.m-tp{grid-template-columns:minmax(0,1fr)}.m-tp .m-l{display:none}}
-@media(max-width:900px){.m-tp .m-l{display:none}.tpg{display:block;padding:12px}.tpg>*{margin-bottom:12px}.tp-h{display:block}.tp-h .m-hd{margin:10px 0}.tp-h .gold{width:100%}.tp-b{display:inline-flex;align-items:center;gap:6px;min-height:48px;min-width:80px;font-weight:800;color:var(--lt-link)}.tp-l{display:none}.tp-pk{display:block;position:relative;border-radius:12px;background:var(--dash-know)}.tp-pk select{appearance:none;width:100%;min-height:54px;padding:0 44px 0 14px;border:0;background:none;color:var(--dash-ink);font:800 18px/24px var(--font,inherit)}.tp-pk .ic{position:absolute;right:14px;top:17px;pointer-events:none}.tp-c{overflow:visible;padding:0}.tp-p{max-height:none}.m-tp .m-tabs,.m-tp .m-rs .m-go{grid-template-columns:1fr 1fr;margin-right:0}.tp-t{flex-wrap:wrap}.tp-t h2{display:none}}
+/* The panel beside the Map (topic.js). The page and the map are map.css; colours are in ../lightkeeper/tokens.css. */
+.m-r{background:var(--lt-card);border-radius:14px;color:var(--lt-ink);padding:12px 16px 0;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0;overflow:hidden}.m-rs{border-top:6px solid var(--dash-skill)}
+.m-r>*{flex:none}.m-r a:hover{text-decoration:none}
+.tp-b{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:32px;margin:0 0 -8px -4px;padding:0 8px 0 0;border-radius:8px;font-size:16px;font-weight:700;color:var(--lt-link)}.tp-b:hover{background:var(--lt-mist)}.tp-b .ic{width:20px;height:20px}
+.m-hd{display:flex;align-items:center;gap:10px}.m-hd h1{flex:1;font-size:26px;line-height:31px;outline:0}
+.tp-res{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:9px;font-size:16px;font-weight:800;color:var(--lt-link)}.tp-res:hover{background:var(--lt-mist)}
+/* how much is strong, started and not started */
+.tp-bar{display:flex;gap:3px;height:12px}.tp-bar i{border-radius:3px;border:2px solid var(--dash-quiz)}.tp-bar .tp-strong{background:var(--dash-quiz)}.tp-bar .tp-started{background:linear-gradient(var(--lt-card) 50%,var(--dash-quiz) 50%)}.tp-bar .tp-none{border-color:var(--dash-empty-line)}
+.tp-sum ul{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding-top:7px;font-size:16px;line-height:22px}.tp-sum li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tp-rv{display:grid;grid-template-columns:22px 1fr 20px;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--dash-due);color:var(--dash-review);font-size:17px;font-weight:800}.tp-rv:hover{background:var(--lt-mist)}.m-hd .tp-rv{grid-template-columns:22px auto;font-size:16px;white-space:nowrap}.m-hd .tp-rv .ic{display:none}
+/* the points, in the blue of the quiz bar on the white panel */
+.m-r .m-d{border-color:var(--dash-quiz);background:var(--dash-quiz)}.m-r .m-d.m-started{background:linear-gradient(90deg,var(--dash-quiz) 50%,var(--lt-card) 50%) border-box}.m-r .m-d.m-none{background:none;border-color:var(--dash-empty-line)}.m-r .m-d.m-due{width:10px;height:10px;margin:0 5px;box-shadow:0 0 0 1.5px var(--lt-card),0 0 0 3px var(--map-due-light),0 0 0 4.5px var(--lt-card),0 0 0 6px var(--map-due-light)}     /* the same double ring as on the galaxy */
+/* the suggested step, and what else there is */
+.m-r .gold{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;width:100%;text-align:left;min-height:56px;padding:7px 14px;font-size:18px;line-height:22px}.m-r .gold b{font:inherit}.m-r .gold small{font-size:16px;line-height:20px;font-weight:600;color:inherit}
+.m-r .lab{margin:2px 0 -6px;font-size:16px;line-height:20px;font-weight:700;color:var(--lt-soft)}
+.tp-four{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tp-t{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:8px;min-height:56px;padding:5px 7px;border-radius:11px;border:2px solid transparent;background:var(--lt-mist);color:var(--lt-ink);text-align:left}.tp-t:hover{background:var(--lt-select)}.tp-t .ic{width:24px;height:24px;color:var(--lt-link);transform:none}
+.tp-t b{display:block;font-size:17px;line-height:21px;font-weight:800}.tp-t small{display:block;font-size:16px;line-height:19px;color:var(--lt-soft)}.tp-t small:empty{display:none}
+.tp-t[aria-expanded=true]{background:var(--dash-now);color:var(--dash-now-ink)}.tp-t[aria-expanded=true] :is(.ic,small){color:inherit}
+.tp-t.tp-f{background:var(--stu-gold);color:var(--stu-gold-ink)}.tp-t.tp-f:hover{background:var(--stu-gold-hover)}.tp-t.tp-f :is(.ic,small){color:inherit}
+.tp-t.tp-off{background:none;border:1px solid var(--lt-line)}.tp-t.tp-off :is(b,.ic){color:var(--lt-soft)}
+.tp-tray{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tp-tray>.gold,.tp-tray>:only-child,.tp-tray>.gold+:last-child{grid-column:1/-1}
+.tp-i{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-height:48px;padding:4px 12px;border-radius:10px;background:var(--lt-card);border:1px solid var(--dash-empty-line);color:var(--lt-ink)}.tp-i:hover{border-color:var(--lt-link);background:var(--lt-mist)}.tp-i b{font-size:16px;line-height:20px;color:var(--lt-link);font-weight:800}.tp-i small{font-size:16px;line-height:19px;color:var(--lt-soft)}
+.tp-i.tp-off,.tp-i.tp-off:hover{background:none;border-color:var(--lt-line)}.tp-i.tp-off b{color:var(--lt-soft)}
+/* one key idea */
+.tp-is{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;font-size:16px}.tp-is>span{display:flex;align-items:center;gap:8px;flex:1 0 100%}.m-r .cfl{min-height:44px;font-size:16px;line-height:20px;gap:9px}
+/* the lists */
+.m-ls{position:relative;flex:1 1 0!important;overflow-y:auto;min-height:0;margin:0 -8px;padding:0 8px 12px;border-top:1px solid var(--lt-line);mask-image:linear-gradient(#000 calc(100% - 26px),#0004)}.m-ls li+li{border-top:1px solid var(--lt-line)}
+.m-ls a{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;padding:4px 6px;border-radius:8px;font-size:17px;line-height:21px;font-weight:700}.m-ls a:hover,.m-ls .hot{background:var(--lt-mist)}.m-ls .ic{color:var(--lt-link)}.m-ls em,.tp-all em{font-style:normal;font-size:16px;font-weight:800;color:var(--dash-review);white-space:nowrap}.m-ls small{display:block;font-size:16px;line-height:19px;font-weight:600;color:var(--lt-soft)}
+.m-ls [aria-current],.m-ls [aria-current]:hover{background:var(--lt-select);box-shadow:inset 4px 0 var(--dash-now)}
+.tp-all{flex:1 1 0!important;min-height:0;overflow-y:auto;margin:0 -4px;padding:0 4px 8px}.tp-all h2{font-size:18px;line-height:22px;margin:0 0 3px}.tp-all>div{display:grid;grid-template-columns:1fr 1fr;gap:5px 6px;margin-bottom:5px}
+.tp-all a{display:flex;flex-direction:column;justify-content:center;min-height:46px;padding:2px 10px;border-radius:9px;background:var(--lt-mist)}.tp-all a:hover{background:var(--lt-select)}.tp-all b{font-size:16px;line-height:20px;font-weight:800}.tp-all small{font-size:16px;line-height:19px;color:var(--lt-soft)}.tp-all em{line-height:19px}
+@media(max-width:1240px){.tp-sum ul{gap:2px 4px}.tp-sum li{gap:4px}.tp-sum .m-d{width:14px;height:14px}.m-r .tp-t{grid-template-columns:20px minmax(0,1fr);gap:6px}.m-r .tp-t .ic{width:20px;height:20px}.m-r{padding:10px 12px 0;gap:8px}.m-hd h1{font-size:24px;line-height:28px}.tp-t{padding:5px 6px}.tp-t b{font-size:16px}.tp-all a{padding:3px 8px}}
+@media(max-width:900px){.m-r{padding:12px 14px 14px;overflow:visible}.m-ls,.tp-all{flex:none!important;overflow:visible;mask-image:none}.m-ls a{min-height:48px}.tp-b{min-height:44px}.tp-t{min-height:60px}}
+@media(min-width:901px) and (min-height:820px){.m-r{gap:12px}.tp-all>div{gap:8px;margin-bottom:12px}.tp-all a{min-height:62px}.tp-all b{font-size:17px}}

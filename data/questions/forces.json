@@ -2079,6 +2079,394 @@
    "source": "original"
   },
   {
+   "id": "S1-30",
+   "star": "S1",
+   "spec": "P1.13",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Take right as positive. A trolley moves to the left at 3 m/s. What is its velocity?",
+   "options": [
+    {
+     "t": "−3 m/s",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "+3 m/s",
+     "ok": false,
+     "why": "That is 3 m/s to the right. Left is the negative direction here, so the velocity is −3 m/s.",
+     "cause": "application"
+    },
+    {
+     "t": "3 m/s with no sign",
+     "ok": false,
+     "why": "That is its speed. A velocity also gives the direction, and here the sign shows it.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "−6 m/s",
+     "ok": false,
+     "why": "The sign is right, but the size of the velocity is the speed, 3 m/s. Nothing doubles it.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "Velocity is a vector, so its direction matters. With right as positive, a velocity to the left is negative: −3 m/s. Its speed is 3 m/s.",
+   "key_terms": [
+    "velocity",
+    "speed",
+    "vector",
+    "direction"
+   ],
+   "not_with": [
+    "S1-12",
+    "S1-91"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-31",
+   "star": "S1",
+   "spec": "P1.13",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Which of these describe a velocity? Choose all that apply.",
+   "options": [
+    {
+     "t": "15 m/s upwards",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "3 m/s to the left",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "40 km/h north-east",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "15 m/s",
+     "ok": false,
+     "why": "That is a speed only. A velocity needs a direction as well.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "40 km/h",
+     "ok": false,
+     "why": "That is a speed only. A velocity needs a direction as well.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "A velocity is a speed in a given direction, so it has a size and a direction. Any unit of speed will do.",
+   "key_terms": [
+    "velocity",
+    "speed",
+    "direction"
+   ],
+   "not_with": [
+    "S1-17",
+    "S1-19"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-33",
+   "star": "S1",
+   "spec": "P1.13",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Which pair has one scalar quantity and one vector quantity?",
+   "options": [
+    {
+     "t": "Mass and weight",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Speed and distance",
+     "ok": false,
+     "why": "Both of these are scalars: neither has a direction.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Force and acceleration",
+     "ok": false,
+     "why": "Both of these are vectors: each has a direction.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Time and energy",
+     "ok": false,
+     "why": "Both of these are scalars: neither has a direction.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Mass is a scalar: it has a size only. Weight is a force, so it is a vector: it acts downwards.",
+   "key_terms": [
+    "scalar",
+    "vector",
+    "mass",
+    "weight"
+   ],
+   "not_with": [
+    "S1-03",
+    "S1-04",
+    "S1-06",
+    "S1-24"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-36",
+   "star": "S1",
+   "spec": "P1.13",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Which statement about speed and velocity is true?",
+   "options": [
+    {
+     "t": "Objects with equal velocities have equal speeds",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Objects moving opposite ways can't have equal speeds",
+     "ok": false,
+     "why": "Speed has no direction, so they can: 5 m/s left and 5 m/s right are the same speed.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "A steady speed always means a steady velocity",
+     "ok": false,
+     "why": "Its direction could be changing, as on a bend. Then its velocity is changing.",
+     "cause": "application"
+    },
+    {
+     "t": "Velocity is speed without a direction",
+     "ok": false,
+     "why": "It is the other way round: velocity is speed in a given direction.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Velocity is speed in a given direction. The same velocity means the same size and the same direction, so the speeds must match. The same speed says nothing about direction.",
+   "key_terms": [
+    "velocity",
+    "speed",
+    "direction"
+   ],
+   "not_with": [
+    "S1-14",
+    "S1-17",
+    "S1-30"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-38",
+   "star": "S1",
+   "spec": "P1.13",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A runner goes once round a 400 m track and finishes where she started. Which is true?",
+   "options": [
+    {
+     "t": "Distance 400 m, displacement zero",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Distance 400 m, displacement 400 m",
+     "ok": false,
+     "why": "Displacement is how far she ends up from the start, in a direction. She ends at the start, so it is zero.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Distance zero, displacement 400 m",
+     "ok": false,
+     "why": "That is the wrong way round. Distance counts the whole 400 m run; displacement is from start to finish.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Distance zero, displacement zero",
+     "ok": false,
+     "why": "She did run 400 m. Distance is a scalar that counts the whole path.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Distance is a scalar: the whole length of the path, 400 m. Displacement is a vector: how far, and in which direction, she ends up from the start. She ends at the start, so it is zero.",
+   "key_terms": [
+    "distance",
+    "displacement",
+    "scalar",
+    "vector"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-39",
+   "star": "S1",
+   "spec": "P1.13",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Two cars have the same velocity. Which of these must be true? Choose all that apply.",
+   "options": [
+    {
+     "t": "They have the same speed",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They are moving in the same direction",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They have the same mass",
+     "ok": false,
+     "why": "Velocity says nothing about mass."
+    },
+    {
+     "t": "They are in the same place",
+     "ok": false,
+     "why": "Two cars can move at the same velocity in different places, such as in two lanes."
+    },
+    {
+     "t": "They have travelled the same distance",
+     "ok": false,
+     "why": "Velocity is how fast and which way now. It doesn't tell you how far each car has gone."
+    }
+   ],
+   "feedback": "Velocity is speed in a given direction. The same velocity means the same speed and the same direction.",
+   "key_terms": [
+    "velocity",
+    "speed",
+    "vector"
+   ],
+   "not_with": [
+    "S1-12",
+    "S1-36"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-41",
+   "star": "S1",
+   "spec": "P1.13",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Temperature can be written with a minus sign, such as −5 °C. Is temperature a vector?",
+   "options": [
+    {
+     "t": "No: −5 °C means colder than zero, not a direction",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Yes: the minus sign gives its direction",
+     "ok": false,
+     "why": "The minus sign means colder than 0 °C. Temperature has no direction in space.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Yes: anything that can be negative is a vector",
+     "ok": false,
+     "why": "A scalar can be negative too. A vector has a direction in space, which temperature doesn't.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "No: temperature is too small to have a direction",
+     "ok": false,
+     "why": "Size has nothing to do with it. Temperature has no direction in space, whatever its value.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "A vector has a size and a direction in space. A minus sign on a temperature means below 0 °C, not a direction, so temperature is a scalar.",
+   "key_terms": [
+    "scalar",
+    "vector"
+   ],
+   "not_with": [
+    "S1-18"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-42",
+   "star": "S1",
+   "spec": "P1.13",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A car is moving forwards and slowing down. Which way does its acceleration act?",
+   "options": [
+    {
+     "t": "Backwards, opposite to its velocity",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Forwards, the way the car is moving",
+     "ok": false,
+     "why": "Forwards acceleration would make the car go faster. It is slowing down, so the acceleration acts backwards.",
+     "cause": "application"
+    },
+    {
+     "t": "It has no direction, because it is negative",
+     "ok": false,
+     "why": "Acceleration is a vector, so it always has a direction. Negative here means backwards.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Upwards, away from the road",
+     "ok": false,
+     "why": "The change in velocity is along the road. Slowing down means the acceleration acts backwards.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "Acceleration is a vector. A car slowing down while moving forwards has its velocity getting smaller, so its acceleration acts backwards, opposite to its velocity.",
+   "key_terms": [
+    "acceleration",
+    "vector",
+    "velocity"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S1-61",
    "star": "S1",
    "spec": "P1.13",
@@ -3217,6 +3605,169 @@
    "not_with": [
     "S1-22",
     "S1-25"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-32",
+   "star": "S1",
+   "spec": "P1.14",
+   "type": "mcq",
+   "level": 2,
+   "stem": "On a force diagram, 1 cm stands for 10 N. Which arrow shows a force of 20 N to the left?",
+   "options": [
+    {
+     "t": "2 cm long, pointing left",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "2 cm long, pointing right",
+     "ok": false,
+     "why": "The length is right, but the arrow must point the way the force acts: left."
+    },
+    {
+     "t": "20 cm long, pointing left",
+     "ok": false,
+     "why": "Each 1 cm stands for 10 N, so 20 N needs 20 ÷ 10 = 2 cm.",
+     "cause": "application"
+    },
+    {
+     "t": "20 cm long, pointing right",
+     "ok": false,
+     "why": "Each 1 cm stands for 10 N, so 20 N needs 2 cm. The arrow must also point left, the way the force acts.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "A force arrow shows both parts of the vector: its length gives the size (20 N ÷ 10 N per cm = 2 cm) and it points in the direction of the force.",
+   "key_terms": [
+    "force",
+    "vector",
+    "scale"
+   ],
+   "not_with": [
+    "S1-27"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-34",
+   "star": "S1",
+   "spec": "P1.14",
+   "type": "columns",
+   "level": 3,
+   "stem": "Arrow A is twice as long as arrow B on the same force diagram. The arrows point opposite ways. How does force A compare with force B?",
+   "columns": [
+    {
+     "q": "Size of A",
+     "options": [
+      {
+       "t": "Twice as big",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "The same",
+       "ok": false,
+       "why": "On one diagram a longer arrow means a bigger force. A is twice as long, so it is twice the size.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "Half as big",
+       "ok": false,
+       "why": "The longer arrow is the bigger force, and A is the longer one.",
+       "cause": "application"
+      }
+     ]
+    },
+    {
+     "q": "Direction",
+     "options": [
+      {
+       "t": "Opposite",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "The same",
+       "ok": false,
+       "why": "The arrows point opposite ways, so the forces act opposite ways.",
+       "cause": "application"
+      },
+      {
+       "t": "Can't tell",
+       "ok": false,
+       "why": "The way an arrow points shows the direction of the force, so you can tell: opposite.",
+       "cause": "knowledge"
+      }
+     ]
+    }
+   ],
+   "feedback": "An arrow shows both parts of a force. Its length shows the size and the way it points shows the direction.",
+   "key_terms": [
+    "force",
+    "vector",
+    "direction"
+   ],
+   "not_with": [
+    "S1-27",
+    "S1-32"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-40",
+   "star": "S1",
+   "spec": "P1.14",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A box is pushed to the right with a force of 30 N. A friction force of 30 N acts on it. A student says the two forces are the same. What is wrong?",
+   "options": [
+    {
+     "t": "They are the same size but act in opposite directions",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Friction is a scalar, so it can't be compared",
+     "ok": false,
+     "why": "Friction is a force, so it is a vector, with a size and a direction.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Forces only have a direction while the box moves",
+     "ok": false,
+     "why": "A force always has a direction, whether or not the box moves.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Friction is always smaller than the push",
+     "ok": false,
+     "why": "Friction can equal the push. Here both are 30 N.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Force is a vector, so a force is only fully described by its size and its direction. These forces have the same size, 30 N, but friction acts to the left, against the push.",
+   "key_terms": [
+    "force",
+    "vector",
+    "direction"
+   ],
+   "not_with": [
+    "S1-25",
+    "S1-29"
    ],
    "use": [
     "check",
@@ -5175,6 +5726,202 @@
    "source": "original"
   },
   {
+   "id": "S2-31",
+   "star": "S2",
+   "spec": "P1.4",
+   "type": "multi",
+   "pick": "all",
+   "level": 1,
+   "stem": "Which of these are units of speed? Choose all that apply.",
+   "options": [
+    {
+     "t": "m/s",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "km/h",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "m/s²",
+     "ok": false,
+     "why": "That is the unit of acceleration: how quickly the velocity changes.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "km",
+     "ok": false,
+     "why": "That is a unit of distance. A speed is a distance per unit of time.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "N",
+     "ok": false,
+     "why": "The newton is the unit of force.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "A speed is a distance divided by a time, so its unit is a distance unit per time unit, such as m/s or km/h.",
+   "key_terms": [
+    "speed",
+    "unit"
+   ],
+   "not_with": [
+    "S2-06"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S2-32",
+   "star": "S2",
+   "spec": "P1.4",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A car's average speed is 20 m/s. What does this mean?",
+   "options": [
+    {
+     "t": "It covers 20 m per second, on average",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Its whole trip is 20 metres long",
+     "ok": false,
+     "why": "20 m is a distance. 20 m/s means 20 metres for every second.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "It takes 20 s to travel each metre",
+     "ok": false,
+     "why": "That is the wrong way round: m/s means metres per second.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "It speeds up by 20 m/s each second",
+     "ok": false,
+     "why": "That would be an acceleration of 20 m/s². Average speed is distance ÷ time.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Average speed = distance ÷ time. So 20 m/s means that, on average, the car covers 20 metres every second.",
+   "key_terms": [
+    "average speed",
+    "unit"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S2-35",
+   "star": "S2",
+   "spec": "P1.4",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Cars A and B drive the same route. Car A has a greater average speed than car B. Which must be true?",
+   "options": [
+    {
+     "t": "Car A took less time",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Car A was faster at every moment",
+     "ok": false,
+     "why": "Average speed covers the whole trip. Car B could have been faster for part of it.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Car A had the higher top speed",
+     "ok": false,
+     "why": "Car B could have had a higher top speed but stopped for longer.",
+     "cause": "application"
+    },
+    {
+     "t": "Car A never stopped on the way",
+     "ok": false,
+     "why": "Car A could have stopped and still have taken less time overall.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "Average speed is total distance ÷ total time. Both cars cover the same distance, so the one with the greater average speed must have taken less time.",
+   "key_terms": [
+    "average speed",
+    "distance",
+    "time"
+   ],
+   "not_with": [
+    "S2-08",
+    "S2-83"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S2-36",
+   "star": "S2",
+   "spec": "P1.4",
+   "type": "multi",
+   "pick": "all",
+   "level": 3,
+   "stem": "Which of these journeys have an average speed of 5 m/s? Choose all that apply.",
+   "options": [
+    {
+     "t": "100 m in 20 s",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "1.5 km in 5 minutes",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "3 km in 10 minutes",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "20 m in 100 s",
+     "ok": false,
+     "why": "That is time ÷ distance. The speed is 20 ÷ 100 = 0.2 m/s.",
+     "cause": "application"
+    },
+    {
+     "t": "5 km in 1 hour",
+     "ok": false,
+     "why": "That is 5 km/h, not 5 m/s: 5000 m ÷ 3600 s is about 1.4 m/s.",
+     "cause": "technique"
+    }
+   ],
+   "feedback": "Change to metres and seconds, then use average speed = distance ÷ time. For example, 1.5 km in 5 minutes is 1500 m ÷ 300 s = 5 m/s.",
+   "key_terms": [
+    "average speed",
+    "unit"
+   ],
+   "not_with": [
+    "S2-04",
+    "S2-07",
+    "S2-83"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S2-61",
    "star": "S2",
    "spec": "P1.4",
@@ -6143,6 +6890,100 @@
    },
    "not_with": [
     "S2-29"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S2-33",
+   "star": "S2",
+   "spec": "P1.5",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A student times a toy car between a start line and a finish line. When should she stop the stopwatch?",
+   "options": [
+    {
+     "t": "As the car crosses the finish line",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "When the car comes to a stop",
+     "ok": false,
+     "why": "The car may roll on past the line. Time only the distance you measured.",
+     "cause": "application"
+    },
+    {
+     "t": "After exactly 5 s on the stopwatch",
+     "ok": false,
+     "why": "The time is what she is measuring, so she can't choose it in advance.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "When the car is halfway along",
+     "ok": false,
+     "why": "Then the time would not match the distance from start to finish.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "The time must match the distance measured. Start the stopwatch as the car crosses the start line and stop it as it crosses the finish line.",
+   "key_terms": [
+    "average speed",
+    "stopwatch"
+   ],
+   "not_with": [
+    "S2-27",
+    "S2-81"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S2-34",
+   "star": "S2",
+   "spec": "P1.5",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A student times a toy car with a stopwatch. Why is her time more accurate over 5 m than over 0.5 m?",
+   "options": [
+    {
+     "t": "Her reaction time is a smaller part of the total",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The car speeds up, so it is easier to see",
+     "ok": false,
+     "why": "The car's motion doesn't change her reaction time. Over a longer time, the same delay matters less.",
+     "cause": "application"
+    },
+    {
+     "t": "Her reaction time is shorter over long distances",
+     "ok": false,
+     "why": "Her reaction time stays about the same. It is the total time that gets bigger.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "A tape measure is more accurate than a ruler",
+     "ok": false,
+     "why": "The question is about the timing. The stopwatch error comes from her reaction time.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "Her reaction time adds about the same error each run. Over a longer distance the total time is bigger, so that error is a smaller fraction of it.",
+   "key_terms": [
+    "reaction time",
+    "accuracy",
+    "stopwatch"
+   ],
+   "not_with": [
+    "S2-22"
    ],
    "use": [
     "check",
@@ -10458,6 +11299,247 @@
    "source": "original"
   },
   {
+   "id": "S3-37",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "mcq",
+   "level": 2,
+   "stem": "On a distance-time graph, two straight lines start at the origin. Line A reaches 100 m at 20 s. Line B reaches 60 m at 10 s. What is the difference between their speeds?",
+   "options": [
+    {
+     "t": "1 m/s",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "4 m/s",
+     "ok": false,
+     "why": "That divides 100 − 60 by 20 − 10. Work out each line's own gradient: 100 ÷ 20 = 5 m/s and 60 ÷ 10 = 6 m/s.",
+     "cause": "application"
+    },
+    {
+     "t": "40 m/s",
+     "ok": false,
+     "why": "That is the difference in distance, 100 − 60, not in speed. Work out each gradient first.",
+     "cause": "application"
+    },
+    {
+     "t": "11 m/s",
+     "ok": false,
+     "why": "That adds the two speeds. The difference is 6 − 5 = 1 m/s.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "Speed is the gradient of a distance-time graph.\nA: 100 ÷ 20 = 5 m/s\nB: 60 ÷ 10 = 6 m/s\nB is faster, by 1 m/s.",
+   "key_terms": [
+    "gradient",
+    "speed",
+    "distance-time graph"
+   ],
+   "not_with": [
+    "S3-21",
+    "S3-63"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-38",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Why can't a distance-time graph for a real object have a vertical section?",
+   "options": [
+    {
+     "t": "It would mean moving a distance in no time",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It would mean the object had stopped",
+     "ok": false,
+     "why": "Stopped is a flat (horizontal) line. A vertical line means distance changes with no time passing.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "It would mean the object went backwards",
+     "ok": false,
+     "why": "Going back towards the start makes the line slope down. A vertical line means distance changes with no time passing.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "It would show a speed that is too low",
+     "ok": false,
+     "why": "A steeper line means a faster speed. A vertical line would mean an impossibly fast one: distance with no time.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "The gradient is the speed. A vertical line has no change in time, so it would mean an infinite speed, which no real object can have.",
+   "key_terms": [
+    "gradient",
+    "speed",
+    "distance-time graph"
+   ],
+   "not_with": [
+    "S3-02",
+    "S3-23"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-39",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "numeric",
+   "level": 2,
+   "stem": "A train's distance-time graph is a straight line. It shows {d1} m at {t1} s and {d2} m at {t2} s. What is the train's speed?",
+   "unit": {
+    "show": "m/s"
+   },
+   "variants": [
+    {
+     "t1": 10,
+     "d1": 250,
+     "t2": 40,
+     "d2": 850,
+     "dd": 600,
+     "dt": 30,
+     "ans": "20",
+     "answer": 20
+    },
+    {
+     "t1": 5,
+     "d1": 60,
+     "t2": 25,
+     "d2": 220,
+     "dd": 160,
+     "dt": 20,
+     "ans": "8",
+     "answer": 8
+    },
+    {
+     "t1": 20,
+     "d1": 250,
+     "t2": 60,
+     "d2": 650,
+     "dd": 400,
+     "dt": 40,
+     "ans": "10",
+     "answer": 10
+    },
+    {
+     "t1": 4,
+     "d1": 30,
+     "t2": 12,
+     "d2": 70,
+     "dd": 40,
+     "dt": 8,
+     "ans": "5",
+     "answer": 5
+    },
+    {
+     "t1": 10,
+     "d1": 120,
+     "t2": 30,
+     "d2": 280,
+     "dd": 160,
+     "dt": 20,
+     "ans": "8",
+     "answer": 8
+    },
+    {
+     "t1": 15,
+     "d1": 150,
+     "t2": 45,
+     "d2": 390,
+     "dd": 240,
+     "dt": 30,
+     "ans": "8",
+     "answer": 8
+    }
+   ],
+   "feedback": "speed = gradient of the line\nspeed = ({d2} − {d1}) ÷ ({t2} − {t1})\nspeed = {dd} ÷ {dt}\nspeed = {ans} m/s",
+   "key_terms": [
+    "gradient",
+    "speed",
+    "distance-time graph"
+   ],
+   "tests": {
+    "wrong_from": [
+     "d2/t2",
+     "d1/t1",
+     "(d2+d1)/(t2+t1)",
+     "(t2-t1)/(d2-d1)"
+    ]
+   },
+   "not_with": [
+    "S3-03",
+    "S3-19",
+    "S3-36"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S3-40",
+   "star": "S3",
+   "spec": "P1.3",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Cars P and Q have straight lines on a distance-time graph. P's line is twice as steep as Q's. Q travels 300 m in 1 minute. How far does P travel in 20 s?",
+   "options": [
+    {
+     "t": "200 m",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "100 m",
+     "ok": false,
+     "why": "That is how far Q goes in 20 s. P is twice as fast, so it goes twice as far: 200 m.",
+     "cause": "application"
+    },
+    {
+     "t": "600 m",
+     "ok": false,
+     "why": "That is how far P goes in a whole minute. 20 s is a third of that: 200 m.",
+     "cause": "application"
+    },
+    {
+     "t": "50 m",
+     "ok": false,
+     "why": "That halves Q's distance instead of doubling it. A steeper line means a faster car.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Twice as steep means twice the speed.\nQ: 300 ÷ 60 = 5 m/s\nP: 2 × 5 = 10 m/s\nIn 20 s, P goes 10 × 20 = 200 m.",
+   "key_terms": [
+    "gradient",
+    "speed",
+    "distance-time graph"
+   ],
+   "not_with": [
+    "S3-10",
+    "S3-37"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S3-61",
    "star": "S3",
    "spec": "P1.3",
@@ -12637,6 +13719,120 @@
    "source": "original"
   },
   {
+   "id": "S4-30",
+   "star": "S4",
+   "spec": "P1.6",
+   "type": "mcq",
+   "level": 1,
+   "stem": "The velocity of a car increases by 6 m/s every second. What is its acceleration?",
+   "options": [
+    {
+     "t": "6 m/s²",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "3 m/s²",
+     "ok": false,
+     "why": "That halves it. A rise of 6 m/s each second is an acceleration of 6 m/s².",
+     "cause": "knowledge"
+    },
+    {
+     "t": "0.17 m/s²",
+     "ok": false,
+     "why": "That is 1 ÷ 6. A rise of 6 m/s each second is an acceleration of 6 m/s².",
+     "cause": "knowledge"
+    },
+    {
+     "t": "36 m/s²",
+     "ok": false,
+     "why": "That is 6 × 6. A rise of 6 m/s each second is an acceleration of 6 m/s².",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Acceleration is the change in velocity per second. A rise of 6 m/s every second is an acceleration of 6 m/s².",
+   "key_terms": [
+    "acceleration",
+    "velocity"
+   ],
+   "not_with": [
+    "S4-12",
+    "S4-01"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S4-32",
+   "star": "S4",
+   "spec": "P1.6",
+   "type": "columns",
+   "level": 1,
+   "stem": "In a = (v − u) ÷ t, what does each letter stand for? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "v",
+     "options": [
+      {
+       "t": "final velocity",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "initial velocity",
+       "ok": false,
+       "why": "That is u. v is the final velocity.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "volume",
+       "ok": false,
+       "why": "Here v is a velocity: the final velocity.",
+       "cause": "knowledge"
+      }
+     ]
+    },
+    {
+     "q": "u",
+     "options": [
+      {
+       "t": "initial velocity",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "final velocity",
+       "ok": false,
+       "why": "That is v. u is the initial velocity.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "time",
+       "ok": false,
+       "why": "Time is t. u is the initial velocity.",
+       "cause": "knowledge"
+      }
+     ]
+    }
+   ],
+   "feedback": "v is the final velocity and u is the initial velocity, so v − u is the change in velocity. Dividing by the time t gives the acceleration.",
+   "key_terms": [
+    "acceleration",
+    "velocity"
+   ],
+   "not_with": [
+    "S4-17"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S4-61",
    "star": "S4",
    "spec": "P1.6",
@@ -14308,6 +15504,54 @@
    "source": "original"
   },
   {
+   "id": "S4-31",
+   "star": "S4",
+   "spec": "P1.10",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A runner starts from rest and speeds up. A student uses v² = u² + (2 × a × s). What value should she use for u?",
+   "options": [
+    {
+     "t": "0 m/s",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "1 m/s",
+     "ok": false,
+     "why": "u is the initial velocity. Starting from rest means it is 0 m/s.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "The runner's final speed",
+     "ok": false,
+     "why": "That is v, the final velocity. u is the initial velocity: 0 m/s from rest.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "9.8 m/s",
+     "ok": false,
+     "why": "That is about the size of g, which is an acceleration, not a starting velocity. From rest, u = 0 m/s.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "In v² = u² + (2 × a × s), u is the initial velocity. \"From rest\" means it starts with u = 0 m/s.",
+   "key_terms": [
+    "initial velocity",
+    "rest"
+   ],
+   "not_with": [
+    "S4-21",
+    "S4-13",
+    "S4-19"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S4-62",
    "star": "S4",
    "spec": "P1.10",
@@ -15284,6 +16528,113 @@
    "source": "original"
   },
   {
+   "id": "S5-30",
+   "star": "S5",
+   "spec": "P1.7",
+   "type": "columns",
+   "level": 1,
+   "stem": "On a velocity-time graph, what goes on each axis?",
+   "columns": [
+    {
+     "q": "Across (x-axis)",
+     "options": [
+      {
+       "t": "Time",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Velocity",
+       "ok": false,
+       "why": "Velocity goes up the side. A velocity-time graph shows velocity against time, with time along the bottom.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "Distance",
+       "ok": false,
+       "why": "Distance is not on a velocity-time graph at all. It comes from the area under the line.",
+       "cause": "knowledge"
+      }
+     ]
+    },
+    {
+     "q": "Up (y-axis)",
+     "options": [
+      {
+       "t": "Velocity",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Time",
+       "ok": false,
+       "why": "Time goes along the bottom. Velocity goes up the side.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "Distance",
+       "ok": false,
+       "why": "Distance goes up the side of a distance-time graph. Here it is velocity.",
+       "cause": "knowledge"
+      }
+     ]
+    }
+   ],
+   "feedback": "A velocity-time graph has time along the x-axis and velocity up the y-axis, so you can read the velocity at any time.",
+   "key_terms": [
+    "velocity-time graph",
+    "axis"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S5-33",
+   "star": "S5",
+   "spec": "P1.7",
+   "type": "mcq",
+   "level": 2,
+   "stem": "The lines for two cars on one velocity-time graph cross at 5 s. What is the same for both cars at 5 s?",
+   "options": [
+    {
+     "t": "Their velocities",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Their positions",
+     "ok": false,
+     "why": "That would be true where lines cross on a distance-time graph. Here the crossing shows equal velocities.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Their accelerations",
+     "ok": false,
+     "why": "The accelerations are the gradients. The lines cross, so their gradients are different.",
+     "cause": "application"
+    },
+    {
+     "t": "The distances they have gone",
+     "ok": false,
+     "why": "The distances are the areas under the lines up to 5 s, and these can be different.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "A point on a velocity-time graph gives a velocity at a time. Where two lines cross, both cars have the same velocity at that moment.",
+   "key_terms": [
+    "velocity-time graph",
+    "velocity"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S5-61",
    "star": "S5",
    "spec": "P1.7",
@@ -16192,6 +17543,53 @@
    ],
    "carried": [
     6
+   ],
+   "not_with": [
+    "S5-10"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S5-31",
+   "star": "S5",
+   "spec": "P1.8",
+   "type": "mcq",
+   "level": 1,
+   "stem": "The gradient of a velocity-time graph is 3 m/s². What does this tell you?",
+   "options": [
+    {
+     "t": "Its velocity rises by 3 m/s each second",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The object moves 3 m in every second",
+     "ok": false,
+     "why": "That would be a steady velocity of 3 m/s. The gradient here is how fast the velocity changes.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "The object has a velocity of 3 m/s",
+     "ok": false,
+     "why": "The velocity is read off the graph. The gradient is the acceleration: the change in velocity each second.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "The object travels 3 m in total",
+     "ok": false,
+     "why": "Distance comes from the area under the line, not from the gradient.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "The gradient of a velocity-time graph is the acceleration. 3 m/s² means the velocity goes up by 3 m/s in every second.",
+   "key_terms": [
+    "gradient",
+    "acceleration",
+    "velocity-time graph"
    ],
    "not_with": [
     "S5-10"
@@ -17187,6 +18585,101 @@
    "carried": [
     3,
     4
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S5-32",
+   "star": "S5",
+   "spec": "P1.9",
+   "type": "mcq",
+   "level": 1,
+   "stem": "On a velocity-time graph, velocity is in m/s and time is in s. What is the unit of the area under the line?",
+   "options": [
+    {
+     "t": "m",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "m/s",
+     "ok": false,
+     "why": "That is the unit up the side. Area is height × width: m/s × s = m.",
+     "cause": "application"
+    },
+    {
+     "t": "m/s²",
+     "ok": false,
+     "why": "That is the unit of the gradient: m/s ÷ s. The area is m/s × s = m.",
+     "cause": "application"
+    },
+    {
+     "t": "s",
+     "ok": false,
+     "why": "That is the unit along the bottom. Area is height × width: m/s × s = m.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "Area = height × width, so its unit is m/s × s = m. The area under a velocity-time graph is the distance travelled.",
+   "key_terms": [
+    "area",
+    "distance",
+    "velocity-time graph"
+   ],
+   "not_with": [
+    "S5-17",
+    "S5-21"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S5-34",
+   "star": "S5",
+   "spec": "P1.9",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Car A speeds up steadily from rest to 20 m/s in 10 s. Car B moves at a steady 10 m/s for 10 s. Which travels further?",
+   "options": [
+    {
+     "t": "They go the same distance",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Car A, as it ends faster",
+     "ok": false,
+     "why": "A is faster at the end but slower at the start. Its area is ½ × 10 × 20 = 100 m.",
+     "cause": "application"
+    },
+    {
+     "t": "Car B, as it starts faster",
+     "ok": false,
+     "why": "B is faster at first but A catches up. B's area is 10 × 10 = 100 m.",
+     "cause": "application"
+    },
+    {
+     "t": "Car A, as it accelerates",
+     "ok": false,
+     "why": "Accelerating doesn't by itself mean going further. Compare the areas: 100 m each.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "Distance is the area under the velocity-time graph. Car A: a triangle, ½ × 10 × 20 = 100 m. Car B: a rectangle, 10 × 10 = 100 m. They go the same distance.",
+   "key_terms": [
+    "area",
+    "distance",
+    "velocity-time graph"
+   ],
+   "not_with": [
+    "S5-20"
    ],
    "use": [
     "check",
@@ -21051,7 +22544,7 @@
      "S": "270"
     },
     {
-     "thing": "A climber",
+     "thing": "A sack of sand",
      "rope": "rope",
      "T": "900",
      "W": "750",
@@ -28522,6 +30015,190 @@
    "source": "original"
   },
   {
+   "id": "S8-31",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A 900 kg car and a 1800 kg van have the same acceleration. Which has the bigger resultant force on it?",
+   "options": [
+    {
+     "t": "The 1800 kg van",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The 900 kg car",
+     "ok": false,
+     "why": "F = m × a. With the same acceleration, the bigger mass needs the bigger force.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Both have the same force",
+     "ok": false,
+     "why": "The same force would give the lighter car the bigger acceleration. Here the accelerations match, so the forces don't.",
+     "cause": "application"
+    },
+    {
+     "t": "You need to know their speeds",
+     "ok": false,
+     "why": "F = m × a has no speed in it. The mass and the acceleration are enough.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "F = m × a. Both have the same acceleration, so the force goes with the mass: the 1800 kg van needs twice the resultant force.",
+   "key_terms": [
+    "resultant force",
+    "mass",
+    "acceleration"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S8-32",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "mcq",
+   "level": 1,
+   "stem": "The resultant force on a 5 kg trolley is 0 N. What is its acceleration?",
+   "options": [
+    {
+     "t": "0 m/s²",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "5 m/s²",
+     "ok": false,
+     "why": "That is the mass in kg, not an acceleration. F = m × a, and F is 0.",
+     "cause": "application"
+    },
+    {
+     "t": "0.2 m/s²",
+     "ok": false,
+     "why": "That is 1 ÷ 5. The force is 0, so there is nothing to make it accelerate.",
+     "cause": "application"
+    },
+    {
+     "t": "10 m/s²",
+     "ok": false,
+     "why": "That is g on Earth. The resultant force here is 0, so the acceleration is 0.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "F = m × a. Here 0 = 5 × a, so the acceleration is 0 m/s². With no resultant force, the trolley stays still or keeps moving at a steady velocity.",
+   "key_terms": [
+    "resultant force",
+    "acceleration"
+   ],
+   "not_with": [
+    "S8-08"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S8-33",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "mcq",
+   "level": 1,
+   "stem": "What is 1 newton (1 N)?",
+   "options": [
+    {
+     "t": "The force that accelerates 1 kg at 1 m/s²",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The force that moves 1 kg at 1 m/s",
+     "ok": false,
+     "why": "A force is needed to change the velocity, not to keep it. 1 N gives 1 kg an acceleration of 1 m/s².",
+     "cause": "knowledge"
+    },
+    {
+     "t": "The weight of a mass of 1 kg on Earth",
+     "ok": false,
+     "why": "On Earth 1 kg weighs 10 N, not 1 N.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "The force that lifts 1 kg at 1 m/s",
+     "ok": false,
+     "why": "Lifting 1 kg at a steady speed on Earth takes 10 N, to balance its weight.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "F = m × a. A force of 1 N gives a mass of 1 kg an acceleration of 1 m/s², so 1 N is 1 kg m/s².",
+   "key_terms": [
+    "newton",
+    "force",
+    "acceleration"
+   ],
+   "not_with": [
+    "S8-23"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S8-34",
+   "star": "S8",
+   "spec": "P1.17",
+   "type": "mcq",
+   "level": 1,
+   "stem": "The resultant force on a trolley acts to the right. Which way does it accelerate?",
+   "options": [
+    {
+     "t": "To the right",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "To the left",
+     "ok": false,
+     "why": "The acceleration is always in the same direction as the resultant force.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "It depends which way it is moving",
+     "ok": false,
+     "why": "It may be moving either way, but its acceleration is in the direction of the resultant force: to the right.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "It doesn't accelerate",
+     "ok": false,
+     "why": "A resultant force always causes an acceleration, in the direction of the force.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "F = m × a, and force and acceleration are both vectors. The acceleration always points the same way as the resultant force. If the trolley moves left, it slows down.",
+   "key_terms": [
+    "resultant force",
+    "acceleration",
+    "direction"
+   ],
+   "not_with": [
+    "S8-24"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S8-61",
    "star": "S8",
    "spec": "P1.17",
@@ -31476,6 +33153,287 @@
     "weight",
     "mass",
     "gravitational field strength"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-31",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A 1 kg bag of feathers and a 1 kg block of iron are both on Earth. How do their weights compare?",
+   "options": [
+    {
+     "t": "They weigh the same",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The iron block weighs more",
+     "ok": false,
+     "why": "Weight depends on mass and g, not on what the object is made of. Both have a mass of 1 kg.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "The feathers weigh more",
+     "ok": false,
+     "why": "The bag is bigger, but its mass is the same 1 kg, so its weight is the same.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "You need their volumes to tell",
+     "ok": false,
+     "why": "W = m × g has no volume in it. The same mass in the same field has the same weight.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "W = m × g. Both have a mass of 1 kg and both are on Earth, where g = 10 N/kg, so each weighs 10 N.",
+   "key_terms": [
+    "weight",
+    "mass",
+    "gravitational field strength"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-32",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Which of these would change an object's weight? Choose all that apply.",
+   "options": [
+    {
+     "t": "Taking it to Mars",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Cutting a piece off it",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Squashing it into a ball",
+     "ok": false,
+     "why": "Its mass and g stay the same, so W = m × g stays the same.",
+     "cause": "application"
+    },
+    {
+     "t": "Melting it",
+     "ok": false,
+     "why": "Melting doesn't change its mass, so its weight on Earth stays the same.",
+     "cause": "application"
+    },
+    {
+     "t": "Turning it upside down",
+     "ok": false,
+     "why": "Its mass and g don't change, so neither does its weight.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "W = m × g, so the weight changes only if the mass or the gravitational field strength changes. g is smaller on Mars, and cutting a piece off lowers the mass.",
+   "key_terms": [
+    "weight",
+    "mass",
+    "gravitational field strength"
+   ],
+   "not_with": [
+    "S9-19",
+    "S9-82"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-33",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "mcq",
+   "level": 3,
+   "stem": "An astronaut's weight on a planet is 2.5 times her weight on Earth, where g = 10 N/kg. What is g on the planet?",
+   "options": [
+    {
+     "t": "25 N/kg",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "4 N/kg",
+     "ok": false,
+     "why": "That is 10 ÷ 2.5. Her mass is the same, so g must be 2.5 times bigger: 2.5 × 10.",
+     "cause": "application"
+    },
+    {
+     "t": "12.5 N/kg",
+     "ok": false,
+     "why": "Don't add. Her mass is the same, so W = m × g goes up by the same factor as g.",
+     "cause": "application"
+    },
+    {
+     "t": "2.5 N/kg",
+     "ok": false,
+     "why": "2.5 is how many times bigger g is, not the value of g itself.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "Her mass is the same everywhere. W = m × g, so if her weight is 2.5 times bigger, g is 2.5 times bigger too: 2.5 × 10 = 25 N/kg.",
+   "key_terms": [
+    "weight",
+    "gravitational field strength",
+    "mass"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-34",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "numeric",
+   "level": 3,
+   "stem": "An object weighs {dW} N less on {place} than on Earth. On Earth, g = 10 N/kg. On {place}, g = {g} N/kg. What is the mass of the object?",
+   "unit": {
+    "show": "kg"
+   },
+   "variants": [
+    {
+     "place": "Mars",
+     "g": 3.7,
+     "dg": "6.3",
+     "dW": "189",
+     "dWn": 189.0,
+     "gn": 3.7,
+     "m": 30,
+     "answer": 30
+    },
+    {
+     "place": "the Moon",
+     "g": 1.6,
+     "dg": "8.4",
+     "dW": "420",
+     "dWn": 420.0,
+     "gn": 1.6,
+     "m": 50,
+     "answer": 50
+    },
+    {
+     "place": "the Moon",
+     "g": 1.6,
+     "dg": "8.4",
+     "dW": "210",
+     "dWn": 210.0,
+     "gn": 1.6,
+     "m": 25,
+     "answer": 25
+    },
+    {
+     "place": "Mars",
+     "g": 3.7,
+     "dg": "6.3",
+     "dW": "252",
+     "dWn": 252.0,
+     "gn": 3.7,
+     "m": 40,
+     "answer": 40
+    },
+    {
+     "place": "Pluto",
+     "g": 0.6,
+     "dg": "9.4",
+     "dW": "188",
+     "dWn": 188.0,
+     "gn": 0.6,
+     "m": 20,
+     "answer": 20
+    },
+    {
+     "place": "Mars",
+     "g": 3.7,
+     "dg": "6.3",
+     "dW": "378",
+     "dWn": 378.0,
+     "gn": 3.7,
+     "m": 60,
+     "answer": 60
+    }
+   ],
+   "feedback": "Difference in weight = m × difference in g\nDifference in g = 10 − {g}\nDifference in g = {dg} N/kg\n{dW} = m × {dg}\nm = {dW} ÷ {dg}\nm = {m} kg",
+   "key_terms": [
+    "weight",
+    "mass",
+    "gravitational field strength"
+   ],
+   "tests": {
+    "wrong_from": [
+     "dWn/10",
+     "dWn/gn",
+     "dWn/(10+gn)",
+     "dWn*(10-gn)"
+    ]
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S9-35",
+   "star": "S9",
+   "spec": "P1.18",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Far out in space, away from any star or planet, g is almost 0. What does a 1000 kg probe have there?",
+   "options": [
+    {
+     "t": "Almost no weight, but a mass of 1000 kg",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Almost no weight and almost no mass",
+     "ok": false,
+     "why": "Mass is the amount of matter in the probe. That doesn't change when g changes.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "A weight of 10 000 N, as on Earth",
+     "ok": false,
+     "why": "That is its weight on Earth. W = m × g, and here g is almost 0.",
+     "cause": "application"
+    },
+    {
+     "t": "A mass of almost 0, but some weight",
+     "ok": false,
+     "why": "It is the other way round: its mass stays 1000 kg, and W = m × g is almost 0.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Its mass stays 1000 kg wherever it is. W = m × g, and with g almost 0 its weight is almost 0 too.",
+   "key_terms": [
+    "weight",
+    "mass",
+    "gravitational field strength"
+   ],
+   "not_with": [
+    "S9-81"
    ],
    "use": [
     "check",
@@ -35409,7 +37367,7 @@
    "spec": "P1.19",
    "type": "numeric",
    "level": 3,
-   "stem": "A driver sees a hazard at time 0. The car keeps a steady speed until the brakes come on at {tr} s, then slows down and stops. The graph shows the distance the car has travelled. What is the braking distance?",
+   "stem": "A driver sees a hazard at time 0. The car keeps a steady speed until the brakes come on at {tr_t} s, then slows down and stops. The graph shows the distance the car has travelled. What is the braking distance?",
    "unit": {
     "show": "m"
    },
@@ -35441,7 +37399,8 @@
      "y8": 60.0,
      "ths": "20",
      "tots": "60",
-     "xA": "40"
+     "xA": "40",
+     "tr_t": "1.0"
     },
     {
      "tr": 1.0,
@@ -35470,7 +37429,8 @@
      "y8": 45.0,
      "ths": "15",
      "tots": "45",
-     "xA": "30"
+     "xA": "30",
+     "tr_t": "1.0"
     },
     {
      "tr": 0.8,
@@ -35499,7 +37459,8 @@
      "y8": 28.0,
      "ths": "8",
      "tots": "28",
-     "xA": "20"
+     "xA": "20",
+     "tr_t": "0.8"
     },
     {
      "tr": 0.5,
@@ -35528,7 +37489,8 @@
      "y8": 40.0,
      "ths": "10",
      "tots": "40",
-     "xA": "30"
+     "xA": "30",
+     "tr_t": "0.5"
     },
     {
      "tr": 1.0,
@@ -35557,7 +37519,8 @@
      "y8": 56.0,
      "ths": "16",
      "tots": "56",
-     "xA": "40"
+     "xA": "40",
+     "tr_t": "1.0"
     },
     {
      "tr": 0.5,
@@ -35586,7 +37549,8 @@
      "y8": 36.0,
      "ths": "6",
      "tots": "36",
-     "xA": "30"
+     "xA": "30",
+     "tr_t": "0.5"
     }
    ],
    "feedback": "Read the graph: the brakes come on at {ths} m (the thinking distance), and the line goes flat at {tots} m (the stopping distance).\nBraking distance = {tots} − {ths}\nBraking distance = {xA} m",
@@ -36243,7 +38207,7 @@
    "spec": "P1.20",
    "type": "numeric",
    "level": 3,
-   "stem": "A driver's reaction time is normally {r1} s. While she uses a phone it is {r2} s. How much longer is her stopping distance at {v} m/s when she uses the phone?",
+   "stem": "A driver's reaction time is normally {r1} s. While she uses a phone it is {r2_t} s. How much longer is her stopping distance at {v} m/s when she uses the phone?",
    "unit": {
     "show": "m"
    },
@@ -36254,7 +38218,8 @@
      "r2": 1.5,
      "answer": 16,
      "dr": "0.8",
-     "ans": "16"
+     "ans": "16",
+     "r2_t": "1.5"
     },
     {
      "v": 25,
@@ -36262,7 +38227,8 @@
      "r2": 1.4,
      "answer": 20,
      "dr": "0.8",
-     "ans": "20"
+     "ans": "20",
+     "r2_t": "1.4"
     },
     {
      "v": 15,
@@ -36270,7 +38236,8 @@
      "r2": 2.0,
      "answer": 18,
      "dr": "1.2",
-     "ans": "18"
+     "ans": "18",
+     "r2_t": "2.0"
     },
     {
      "v": 30,
@@ -36278,7 +38245,8 @@
      "r2": 1.2,
      "answer": 15,
      "dr": "0.5",
-     "ans": "15"
+     "ans": "15",
+     "r2_t": "1.2"
     },
     {
      "v": 18,
@@ -36286,7 +38254,8 @@
      "r2": 1.5,
      "answer": 18,
      "dr": "1",
-     "ans": "18"
+     "ans": "18",
+     "r2_t": "1.5"
     },
     {
      "v": 22,
@@ -36294,7 +38263,8 @@
      "r2": 1.1,
      "answer": 11,
      "dr": "0.5",
-     "ans": "11"
+     "ans": "11",
+     "r2_t": "1.1"
     }
    ],
    "feedback": "Only the thinking distance changes: the braking distance doesn't depend on the driver.\nExtra reaction time = {r2} − {r1}\nExtra reaction time = {dr} s\nExtra distance is speed × extra reaction time.\nExtra distance = {v} × {dr}\nExtra distance = {ans} m",
@@ -38503,7 +40473,7 @@
    "spec": "P1.22",
    "type": "numeric",
    "level": 1,
-   "stem": "{intro} {L0} {u} long. {mid} {L1} {u} long. {ask}",
+   "stem": "{intro} {L0_t} {u} long. {mid} {L1_t} {u} long. {ask}",
    "unit": {
     "show": "cm"
    },
@@ -38517,7 +40487,9 @@
      "answer": 2.5,
      "L1": 6.5,
      "mm": "2.5",
-     "ans": "2.5"
+     "ans": "2.5",
+     "L0_t": "4.0",
+     "L1_t": "6.5"
     },
     {
      "intro": "A spring is",
@@ -38528,7 +40500,9 @@
      "answer": 3.2,
      "L1": 8.2,
      "mm": "3.2",
-     "ans": "3.2"
+     "ans": "3.2",
+     "L0_t": "5.0",
+     "L1_t": "8.2"
     },
     {
      "intro": "A spring is",
@@ -38539,7 +40513,9 @@
      "answer": 4.4,
      "L1": 7.9,
      "mm": "4.4",
-     "ans": "4.4"
+     "ans": "4.4",
+     "L0_t": "3.5",
+     "L1_t": "7.9"
     },
     {
      "intro": "A spring is",
@@ -38550,7 +40526,9 @@
      "answer": 3,
      "L1": 9.0,
      "mm": "3",
-     "ans": "3"
+     "ans": "3",
+     "L0_t": "6.0",
+     "L1_t": "9.0"
     },
     {
      "intro": "A spring is",
@@ -38561,7 +40539,9 @@
      "answer": 6.8,
      "L1": 11.3,
      "mm": "6.8",
-     "ans": "6.8"
+     "ans": "6.8",
+     "L0_t": "4.5",
+     "L1_t": "11.3"
     },
     {
      "intro": "A spring is",
@@ -38572,7 +40552,9 @@
      "answer": 2.2,
      "L1": 5.0,
      "mm": "2.2",
-     "ans": "2.2"
+     "ans": "2.2",
+     "L0_t": "2.8",
+     "L1_t": "5.0"
     }
    ],
    "feedback": "The extension is the stretched length minus the original length.\nExtension = {L1} − {L0}\nExtension = {ans} cm",
@@ -38688,7 +40670,7 @@
    "spec": "P1.22",
    "type": "numeric",
    "level": 2,
-   "stem": "{intro} {L0} {u} long. {mid} {L1} {u} long. {ask}",
+   "stem": "{intro} {L0_t} {u} long. {mid} {L1_t} {u} long. {ask}",
    "unit": {
     "show": "cm"
    },
@@ -38702,7 +40684,9 @@
      "answer": 3.6,
      "L1": 9.6,
      "mm": "3.6",
-     "ans": "3.6"
+     "ans": "3.6",
+     "L0_t": "6.0",
+     "L1_t": "9.6"
     },
     {
      "intro": "With a 2 N load, a spring is",
@@ -38713,7 +40697,9 @@
      "answer": 2.4,
      "L1": 7.8,
      "mm": "2.4",
-     "ans": "2.4"
+     "ans": "2.4",
+     "L0_t": "5.4",
+     "L1_t": "7.8"
     },
     {
      "intro": "With a 2 N load, a spring is",
@@ -38724,7 +40710,9 @@
      "answer": 3.8,
      "L1": 12.0,
      "mm": "3.8",
-     "ans": "3.8"
+     "ans": "3.8",
+     "L0_t": "8.2",
+     "L1_t": "12.0"
     },
     {
      "intro": "With a 2 N load, a spring is",
@@ -38735,7 +40723,9 @@
      "answer": 3.4,
      "L1": 10.9,
      "mm": "3.4",
-     "ans": "3.4"
+     "ans": "3.4",
+     "L0_t": "7.5",
+     "L1_t": "10.9"
     },
     {
      "intro": "With a 2 N load, a spring is",
@@ -38746,7 +40736,9 @@
      "answer": 1.5,
      "L1": 6.1,
      "mm": "1.5",
-     "ans": "1.5"
+     "ans": "1.5",
+     "L0_t": "4.6",
+     "L1_t": "6.1"
     }
    ],
    "feedback": "The extra stretch is the change in length between the two loads.\nExtra stretch = {L1} − {L0}\nExtra stretch = {ans} cm",
@@ -38774,7 +40766,7 @@
    "spec": "P1.22",
    "type": "numeric",
    "level": 2,
-   "stem": "A student hangs a load on a spring. The spring's length is now {L1} cm and its extension is {e} cm. What was its original length?",
+   "stem": "A student hangs a load on a spring. The spring's length is now {L1_t} cm and its extension is {e} cm. What was its original length?",
    "unit": {
     "show": "cm"
    },
@@ -38783,37 +40775,43 @@
      "L1": 12.5,
      "e": 4.5,
      "answer": 8,
-     "ans": "8"
+     "ans": "8",
+     "L1_t": "12.5"
     },
     {
      "L1": 9.6,
      "e": 3.2,
      "answer": 6.4,
-     "ans": "6.4"
+     "ans": "6.4",
+     "L1_t": "9.6"
     },
     {
      "L1": 15.0,
      "e": 6.5,
      "answer": 8.5,
-     "ans": "8.5"
+     "ans": "8.5",
+     "L1_t": "15.0"
     },
     {
      "L1": 7.3,
      "e": 2.8,
      "answer": 4.5,
-     "ans": "4.5"
+     "ans": "4.5",
+     "L1_t": "7.3"
     },
     {
      "L1": 20.4,
      "e": 11.4,
      "answer": 9,
-     "ans": "9"
+     "ans": "9",
+     "L1_t": "20.4"
     },
     {
      "L1": 10.0,
      "e": 2.5,
      "answer": 7.5,
-     "ans": "7.5"
+     "ans": "7.5",
+     "L1_t": "10.0"
     }
    ],
    "feedback": "The extension is the stretched length minus the original length.\n{e} = {L1} − original length\nOriginal length = {L1} − {e}\nOriginal length = {ans} cm",
@@ -40193,7 +42191,7 @@
    "spec": "P1.23",
    "type": "numeric",
    "level": 2,
-   "stem": "A spring obeys Hooke's law. A force of {F1} N stretches it by {e1} cm. What is its extension when the force is {F2} N? Neither force takes it past its limit of proportionality.",
+   "stem": "A spring obeys Hooke's law. A force of {F1} N stretches it by {e1_t} cm. What is its extension when the force is {F2} N? Neither force takes it past its limit of proportionality.",
    "unit": {
     "show": "cm"
    },
@@ -40204,7 +42202,8 @@
      "F2": 6,
      "answer": 9,
      "per": "1.5",
-     "ans": "9"
+     "ans": "9",
+     "e1_t": "3.0"
     },
     {
      "F1": 4,
@@ -40212,7 +42211,8 @@
      "F2": 6,
      "answer": 7.5,
      "per": "1.25",
-     "ans": "7.5"
+     "ans": "7.5",
+     "e1_t": "5.0"
     },
     {
      "F1": 3,
@@ -40220,7 +42220,8 @@
      "F2": 5,
      "answer": 7.5,
      "per": "1.5",
-     "ans": "7.5"
+     "ans": "7.5",
+     "e1_t": "4.5"
     },
     {
      "F1": 5,
@@ -40228,7 +42229,8 @@
      "F2": 2,
      "answer": 3.2,
      "per": "1.6",
-     "ans": "3.2"
+     "ans": "3.2",
+     "e1_t": "8.0"
     },
     {
      "F1": 1.5,
@@ -40236,7 +42238,8 @@
      "F2": 4.5,
      "answer": 7.2,
      "per": "1.6",
-     "ans": "7.2"
+     "ans": "7.2",
+     "e1_t": "2.4"
     },
     {
      "F1": 4,
@@ -40244,7 +42247,8 @@
      "F2": 7,
      "answer": 11.2,
      "per": "1.6",
-     "ans": "11.2"
+     "ans": "11.2",
+     "e1_t": "6.4"
     },
     {
      "F1": 2.5,
@@ -40252,7 +42256,8 @@
      "F2": 6,
      "answer": 9.6,
      "per": "1.6",
-     "ans": "9.6"
+     "ans": "9.6",
+     "e1_t": "4.0"
     }
    ],
    "feedback": "Extension is directly proportional to force. Find the extension for 1 N, then multiply by the new force.\nExtension for 1 N = {e1} ÷ {F1}\nExtension for 1 N = {per} cm\nExtension at {F2} N = {per} × {F2}\nExtension at {F2} N = {ans} cm",
@@ -40282,7 +42287,7 @@
    "spec": "P1.23",
    "type": "numeric",
    "level": 3,
-   "stem": "A spring obeys Hooke's law. A force of {F1} N stretches it by {e1} cm. What force stretches it by {e2} cm? This is below its limit of proportionality.",
+   "stem": "A spring obeys Hooke's law. A force of {F1} N stretches it by {e1_t} cm. What force stretches it by {e2} cm? This is below its limit of proportionality.",
    "unit": {
     "show": "N"
    },
@@ -40293,7 +42298,8 @@
      "e2": 10,
      "answer": 5,
      "pr": "20",
-     "ans": "5"
+     "ans": "5",
+     "e1_t": "4.0"
     },
     {
      "F1": 3,
@@ -40301,7 +42307,8 @@
      "e2": 7.5,
      "answer": 5,
      "pr": "22.5",
-     "ans": "5"
+     "ans": "5",
+     "e1_t": "4.5"
     },
     {
      "F1": 4,
@@ -40309,7 +42316,8 @@
      "e2": 3.5,
      "answer": 7,
      "pr": "14",
-     "ans": "7"
+     "ans": "7",
+     "e1_t": "2.0"
     },
     {
      "F1": 5,
@@ -40317,7 +42325,8 @@
      "e2": 4.8,
      "answer": 4,
      "pr": "24",
-     "ans": "4"
+     "ans": "4",
+     "e1_t": "6.0"
     },
     {
      "F1": 6,
@@ -40325,7 +42334,8 @@
      "e2": 12,
      "answer": 8,
      "pr": "72",
-     "ans": "8"
+     "ans": "8",
+     "e1_t": "9.0"
     },
     {
      "F1": 2.5,
@@ -40333,7 +42343,8 @@
      "e2": 7.2,
      "answer": 6,
      "pr": "18",
-     "ans": "6"
+     "ans": "6",
+     "e1_t": "3.0"
     }
    ],
    "feedback": "Force is directly proportional to extension, so force ÷ extension stays the same.\n{F1} ÷ {e1} = force ÷ {e2}\nForce = ({F1} × {e2}) ÷ {e1}\nForce = {pr} ÷ {e1}\nForce = {ans} N",
@@ -41074,7 +43085,7 @@
    "spec": "P1.24",
    "type": "numeric",
    "level": 2,
-   "stem": "A spring is {L0} cm long. With a large load on it, it is {L1} cm long. When the load is removed, it is {L2} cm long. By how much is it now longer than its original length?",
+   "stem": "A spring is {L0_t} cm long. With a large load on it, it is {L1_t} cm long. When the load is removed, it is {L2} cm long. By how much is it now longer than its original length?",
    "unit": {
     "show": "cm"
    },
@@ -41084,42 +43095,54 @@
      "L1": 9.5,
      "L2": 4.6,
      "answer": 0.6,
-     "ans": "0.6"
+     "ans": "0.6",
+     "L0_t": "4.0",
+     "L1_t": "9.5"
     },
     {
      "L0": 5.0,
      "L1": 12.2,
      "L2": 5.8,
      "answer": 0.8,
-     "ans": "0.8"
+     "ans": "0.8",
+     "L0_t": "5.0",
+     "L1_t": "12.2"
     },
     {
      "L0": 3.0,
      "L1": 8.4,
      "L2": 3.5,
      "answer": 0.5,
-     "ans": "0.5"
+     "ans": "0.5",
+     "L0_t": "3.0",
+     "L1_t": "8.4"
     },
     {
      "L0": 6.0,
      "L1": 14.0,
      "L2": 7.2,
      "answer": 1.2,
-     "ans": "1.2"
+     "ans": "1.2",
+     "L0_t": "6.0",
+     "L1_t": "14.0"
     },
     {
      "L0": 4.5,
      "L1": 10.0,
      "L2": 4.9,
      "answer": 0.4,
-     "ans": "0.4"
+     "ans": "0.4",
+     "L0_t": "4.5",
+     "L1_t": "10.0"
     },
     {
      "L0": 5.5,
      "L1": 13.1,
      "L2": 6.4,
      "answer": 0.9,
-     "ans": "0.9"
+     "ans": "0.9",
+     "L0_t": "5.5",
+     "L1_t": "13.1"
     }
    ],
    "feedback": "Compare the unloaded length with the original length.\nExtra length = {L2} − {L0}\nExtra length = {ans} cm\nA spring that stays longer has been stretched beyond its elastic limit: it hasn't behaved elastically.",
@@ -45516,7 +47539,7 @@
      "why": "The cage is built not to crush, so the passengers keep their space. It is the crumple zones around it that make the stop take longer."
     }
    ],
-   "feedback": "Crumple zones, airbags, seat belts and helmet foam all make the stop take longer. The change in momentum is the same, so the force is smaller.",
+   "feedback": "Crumple zones, airbags and helmet foam all make the stop take longer. The change in momentum is the same, so the force is smaller.",
    "key_terms": [
     "crumple zone",
     "airbag",
@@ -48744,6 +50767,187 @@
    "route": "4PH1"
   },
   {
+   "id": "S67-32",
+   "star": "S67",
+   "spec": "P1.28",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A change in momentum, in kg m/s, is divided by the time taken, in s. What is the unit of the answer?",
+   "options": [
+    {
+     "t": "N",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "kg m/s",
+     "ok": false,
+     "why": "That is the unit of momentum. Dividing it by a time gives the rate of change of momentum: a force.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "J",
+     "ok": false,
+     "why": "The joule is the unit of energy. Change in momentum ÷ time is a force.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "m/s²",
+     "ok": false,
+     "why": "That is the unit of acceleration. The mass is part of the momentum, so the answer is a force.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "F = (mv − mu) ÷ t, so kg m/s divided by s gives a force, in newtons (N).",
+   "key_terms": [
+    "momentum",
+    "force",
+    "unit"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-33",
+   "star": "S67",
+   "spec": "P1.28",
+   "type": "mcq",
+   "level": 1,
+   "stem": "In F = (mv − mu) ÷ t, what does mv stand for?",
+   "options": [
+    {
+     "t": "The final momentum",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The starting momentum",
+     "ok": false,
+     "why": "That is mu: the mass times the starting velocity, u.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "The change in momentum",
+     "ok": false,
+     "why": "The change is mv − mu: the final momentum minus the starting momentum.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Its velocity at the end",
+     "ok": false,
+     "why": "The final velocity is v. Multiplying it by the mass, m, gives the final momentum.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Momentum = mass × velocity. v is the final velocity, so mv is the final momentum. mu is the starting momentum, and mv − mu is the change.",
+   "key_terms": [
+    "momentum",
+    "velocity"
+   ],
+   "not_with": [
+    "S67-05"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-34",
+   "star": "S67",
+   "spec": "P1.28",
+   "type": "mcq",
+   "level": 1,
+   "stem": "The resultant force on a moving object is zero. What happens to its momentum?",
+   "options": [
+    {
+     "t": "It stays the same",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It falls to zero",
+     "ok": false,
+     "why": "A force is needed to change momentum. With no resultant force, it keeps the momentum it has.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "It goes up steadily",
+     "ok": false,
+     "why": "Momentum changes only when there is a resultant force, and here there is none.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "It goes down steadily",
+     "ok": false,
+     "why": "Momentum changes only when there is a resultant force, and here there is none.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "F = (mv − mu) ÷ t. With a resultant force of zero, the change in momentum is zero: the object keeps the same momentum.",
+   "key_terms": [
+    "momentum",
+    "resultant force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S67-35",
+   "star": "S67",
+   "spec": "P1.28",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A car moving east slows down. Which way does its change in momentum point?",
+   "options": [
+    {
+     "t": "West, against its motion",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "East, the way it moves",
+     "ok": false,
+     "why": "Its momentum east is getting smaller, so the change points the other way: west.",
+     "cause": "application"
+    },
+    {
+     "t": "Down, towards the road",
+     "ok": false,
+     "why": "The car slows along the road, so its momentum changes along the road, not downwards.",
+     "cause": "application"
+    },
+    {
+     "t": "It has no direction",
+     "ok": false,
+     "why": "Momentum is a vector, so a change in momentum has a direction too.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Momentum is a vector. The car's momentum east is getting smaller, so the change in momentum points west. The resultant force on it points west too.",
+   "key_terms": [
+    "momentum",
+    "vector",
+    "resultant force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
    "id": "S67-61",
    "star": "S67",
    "spec": "P1.28",
@@ -51632,6 +53836,154 @@
    ],
    "not_with": [
     "S68-11"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S68-30",
+   "star": "S68",
+   "spec": "P1.29",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Which forces come in Newton's third-law pairs?",
+   "options": [
+    {
+     "t": "Every type of force",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Only contact forces",
+     "ok": false,
+     "why": "Forces at a distance come in pairs too: the Earth pulls the Moon, and the Moon pulls the Earth.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Only gravitational forces",
+     "ok": false,
+     "why": "Contact, magnetic and electric forces come in pairs too. Every force does.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Only forces on moving objects",
+     "ok": false,
+     "why": "The law holds whether or not things move: a book on a table pushes down, and the table pushes up on it.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Newton's third law holds for every force. If body A exerts a force on body B, then B exerts an equal and opposite force of the same type on A.",
+   "key_terms": [
+    "Newton's third law",
+    "force"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S68-31",
+   "star": "S68",
+   "spec": "P1.29",
+   "type": "mcq",
+   "level": 1,
+   "stem": "A car speeds up. Its tyres push the road backwards. How big is the road's forward push on the tyres?",
+   "options": [
+    {
+     "t": "Equal to the tyres' push",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Bigger than the tyres' push",
+     "ok": false,
+     "why": "The car speeds up because of the forces on the car, not because the pair is unequal. The two forces in a pair are always equal.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Smaller than the tyres' push",
+     "ok": false,
+     "why": "The two forces in a third-law pair are always equal in size.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Zero, as the road doesn't move",
+     "ok": false,
+     "why": "The road still pushes back. A body doesn't have to move to exert a force.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "The tyres' push on the road and the road's push on the tyres are a Newton's third-law pair, so they are equal and opposite, even while the car speeds up.",
+   "key_terms": [
+    "Newton's third law",
+    "force",
+    "friction"
+   ],
+   "not_with": [
+    "S68-14",
+    "S68-15"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S68-32",
+   "star": "S68",
+   "spec": "P1.29",
+   "type": "multi",
+   "pick": "all",
+   "level": 3,
+   "stem": "A woman stands in a lift that is speeding up as it goes up. Which of these are true? Choose all that apply.",
+   "options": [
+    {
+     "t": "Her push on the floor equals the floor's push on her",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The floor's push on her is bigger than her weight",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The floor's push on her equals her weight",
+     "ok": false,
+     "why": "She is speeding up upwards, so there is a resultant force upwards. The floor's push must be bigger than her weight.",
+     "cause": "application"
+    },
+    {
+     "t": "Her weight and the floor's push are a third-law pair",
+     "ok": false,
+     "why": "Both act on her, and they are different types of force. The partner of the floor's push is her push on the floor.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "The floor pushes her harder than she pushes the floor",
+     "ok": false,
+     "why": "Those two forces are a third-law pair, so they are always equal, even while the lift speeds up.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Her push on the floor and the floor's push on her are a third-law pair: always equal. Her weight is a different force. It is smaller than the floor's push, so there is a resultant force upwards.",
+   "key_terms": [
+    "Newton's third law",
+    "weight",
+    "resultant force"
+   ],
+   "not_with": [
+    "S68-07",
+    "S68-19"
    ],
    "use": [
     "check",

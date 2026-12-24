@@ -196,12 +196,12 @@ def _mean(rs, mm=False):
 
 FB_MEAN = "Add the readings and divide by how many there are.\nMean = ({k1} + {k2} + {k3}) ÷ 3\nMean = {sum} ÷ 3\nMean = {mf} cm"
 FB_ANOM = "{anom} {u} doesn't fit the pattern, so leave it out. Add the other three and divide by 3.\nMean = ({k1} + {k2} + {k3}) ÷ 3\nMean = {sum} ÷ 3\n"
-numeric("S70-13a", "P2.23", 1, "A student measures how far a charged rod pushes a hanging charged ball. She does the test three times and gets {r1} cm, {r2} cm and {r3} cm. What is the mean distance?",
+numeric("S70-13a", "P2.23", 1, "A student measures how far a charged rod pushes a hanging charged ball. She does the test three times and gets {k1} cm, {k2} cm and {k3} cm. What is the mean distance?",
         "cm", [dict(r1=a, r2=b, r3=c, answer=round((a + b + c) / 3, 6), **_mean((a, b, c))) for a, b, c in
                [(2.4, 2.6, 2.5), (3.1, 3.3, 3.2), (4.0, 4.4, 4.2), (1.8, 2.0, 2.2), (3.5, 3.9, 3.7)]],
         FB_MEAN, ["mean"], wrong_from=["r1+r2+r3", "(r1+r2+r3)/2"], band="three readings")
-numeric("S70-13b", "P2.23", 2, "A student measures how far a charged rod pushes a hanging charged ball. She does the test four times and gets {r1} cm, {r2} cm, {r3} cm and {r4} cm. One result is anomalous. What mean distance should she record?",
-        "cm", [dict(r1=a, r2=b, r3=c, r4=d, answer=m, u="cm", **_mean((a, b, c, d))) for a, b, c, d, m in
+numeric("S70-13b", "P2.23", 2, "A student measures how far a charged rod pushes a hanging charged ball. She does the test four times and gets {t1} cm, {t2} cm, {t3} cm and {t4} cm. One result is anomalous. What mean distance should she record?",
+        "cm", [dict(r1=a, r2=b, r3=c, r4=d, t1="%.1f" % a, t2="%.1f" % b, t3="%.1f" % c, t4="%.1f" % d, answer=m, u="cm", **_mean((a, b, c, d))) for a, b, c, d, m in
                [(4.2, 4.4, 4.3, 2.1, 4.3), (2.9, 5.6, 3.1, 3.0, 3.0), (6.0, 5.8, 5.9, 8.4, 5.9), (1.6, 1.4, 3.5, 1.5, 1.5), (3.8, 3.6, 3.7, 1.2, 3.7)]],
         FB_ANOM + "Mean = {mf} cm", ["mean", "anomalous result"], wrong_from=["(r1+r2+r3+r4)/4", "(r1+r2+r3+r4)/3"], band="leave out an anomaly")
 numeric("S70-13c", "P2.23", 3, "A student measures how far a charged rod pushes a hanging charged ball. She does the test four times and gets {r1} mm, {r2} mm, {r3} mm and {r4} mm. One result is anomalous. What mean distance should she record, in cm?",

@@ -5,7 +5,7 @@ window.Stu = (function () {
   'use strict';
   var DAY = CosmosStars.DAY, RULES = CosmosStars.RULES, J = RULES.judge, STARS = LK_STARS;
   var TOPICS = ['', 'Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'], SLUGS = LK_TOPIC_PAGES;
-  var LABS = [{ t: 1, n: 'Forces Lab', f: 'forces-lab.html' }, { t: 2, n: 'Electricity Lab', f: 'electricity-lab.html' }, { t: 7, n: 'Radioactivity Lab', f: 'radioactivity-lab.html' }];
+  var LABS = [{ t: 1, n: 'Forces Lab', f: 'forces-lab.html' }, { t: 2, n: 'Electricity Lab', f: 'electricity-lab.html' }, { t: 3, n: 'Waves Lab', f: 'waves-lab.html' }, { t: 4, n: 'Energy Lab', f: 'energy-lab.html' }, { t: 7, n: 'Radioactivity Lab', f: 'radioactivity-lab.html' }];
   var SKILLS = ['Calculations', 'Data and graphs', 'Practical skills', 'Exam technique'];
   /* LK_JOIN: work saved for a star that has since joined another (stars.js) counts for the star it is part of now */
   function get(k, d) { try { var v = JSON.parse(LK_JOIN(localStorage.getItem(k))); return v == null ? d : v; } catch (e) { return d; } }
@@ -145,7 +145,7 @@ window.Stu = (function () {
   /* ---- what to do next, best first. go = an address on this page, or run = a set of questions to start ---- */
   function task(kind, s, why) {
     var L = life()[s], c = lastCheck(s), n = name(s), T = TOPICS[by[s].t], lv = L.level;
-    var said = c ? 'Your last check was ' + c.got + '/' + c.of + ' ' + when(c.t) : '';
+    var said = c ? (c.kind === CosmosStars.DIAGNOSTIC ? 'Your diagnostic test was ' : 'Your last check was ') + c.got + '/' + c.of + ' ' + when(c.t) : '';
     if (kind === 'review') return { kind: kind, star: s, title: 'Review ' + n, why: why === 'missed' || !c ? said : (story ? 'This star is fading. ' : 'Due for review. ') + 'You last passed it ' + when(c.t), len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or review ' + n };
     if (kind === 'learn') return { kind: kind, star: s, title: 'Learn ' + n, why: said || (lv ? 'You rated this ' + lv : ''), len: mins(learnMins(s)), m: learnMins(s), btn: 'Start learning', run: { type: 'learn', star: s }, or: 'Or learn ' + n };
     if (kind === 'lab') { var b = lab(s); return { kind: kind, star: s, title: b.name + ' simulation', why: 'For ' + n, len: 'With its check: ' + RULES.check + ' questions', pass: pass(s), m: 15, btn: 'Open the simulation', href: b.url, or: 'Or open the ' + b.name + ' simulation' }; }
@@ -197,15 +197,17 @@ window.Stu = (function () {
   function sittings() {
     var by = {}, own = (window.COSMOS_PAPERS || []).map(function (p) { return p.id; });
     sat().forEach(function (r) { if (r.who === id && r.of && own.indexOf(r.id) < 0 && !(by[r.id] && by[r.id].t > r.t)) by[r.id] = r; });
-    return Object.keys(by).map(function (k) { var r = by[k], m = /^TEST-([1-8])-/.exec(k); return { name: r.name, topic: m ? +m[1] : 0, got: r.got, of: r.of, t: r.t, part: r.part || '' }; });
+    return Object.keys(by).map(function (k) { var r = by[k], m = /^TEST-([1-8])-/.exec(k); return { name: r.name, topic: m ? +m[1] : 0, got: r.got, of: r.of, t: r.t, part: r.part || '', counts: r.counts }; });
   }
-  /** The papers on a topic, each with this student's own time for it (a minute a mark, plus any extra time) and latest result. */
+  /** The papers on a topic, each with this student's own time for it (the real exam's rate, plus any extra time) and latest result. */
   function papers(t) {
     return (window.COSMOS_PAPERS || []).filter(function (p) { return p.topic === t && (p.route === 'both' || p.route === LK_ROUTE); }).map(function (p) {
       var u = p.url.split('#'), last = sat().filter(function (r) { return r.id === p.id && r.who === id; }).sort(function (a, b) { return b.t - a.t; })[0];
-      return { name: p.name, marks: p.marks, mins: minutes(p.marks), url: '../lightkeeper/' + u[0] + '?student=' + StudentDemo.WHO[id].old + '&who=' + id + '&route=' + LK_ROUTE + '#' + u[1], last: last };
+      return { name: p.name, marks: p.marks, mins: paperMins(p.marks), url: '../lightkeeper/' + u[0] + '?student=' + StudentDemo.WHO[id].old + '&who=' + id + '&route=' + LK_ROUTE + '#' + u[1], last: last };
     });
   }
+  /** Minutes for a test or paper of ours at the real exam's rate, with this student's extra time (or pct, to show another). */
+  function paperMins(marks, pct) { return minutes(Math.ceil(marks * RULES.paper.mins / RULES.paper.marks - 1e-9), pct); }
   function minutes(marks, pct) { return Math.ceil(marks * (100 + (pct == null ? mine.extra : pct)) / 100); }
   function reviewUrl(t) { return '../lightkeeper/topic/' + SLUGS[t] + '.html?student=' + StudentDemo.WHO[id].old + '&who=' + id + '&route=' + LK_ROUTE + '#review'; }
 
@@ -220,7 +222,7 @@ window.Stu = (function () {
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
     save: save, life: life, latest: latest, lastCheck: lastCheck, lastQuiz: lastQuiz, lastTest: lastTest, offer: offer, then: then, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
-    learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, begin: begin, improve: improve, checkLength: checkLength, lab: lab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, sittings: sittings, minutes: minutes, load: load, LEARN: LEARN,
-    setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); sessionStorage.removeItem('cs-run-' + id); sessionStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
+    learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, begin: begin, improve: improve, checkLength: checkLength, lab: lab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, sittings: sittings, minutes: minutes, paperMins: paperMins, load: load, LEARN: LEARN,
+    setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); localStorage.removeItem('cs-run-' + id); localStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };
 })();

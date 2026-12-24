@@ -3,7 +3,7 @@
     python3 tools/labs/make_star_bank.py
 
 Reads  data/questions/*.json (the question bank; edit questions there, then run this again)
-Writes mockups/lightkeeper/sims/forces/star-bank.js and sims/electricity/star-bank.js. Never edit those by hand.
+Writes mockups/lightkeeper/sims/<lab>/star-bank.js. Never edit those by hand.
 
 Only stars whose lab has too few questions of its own are here. Kinds: mcq, multi, numeric, columns. core/star-tests.js turns them into lab questions.
 Choose questions that the lab doesn't already ask in another form.
@@ -14,27 +14,56 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PICK = {
     "forces": {
-        "S1": "01 27 03 04 05 12 14 15 17 19 21 22 26 28 92",
-        "S2": "02b 03b 04 05 08 14 22 24 25 28 29 30",
-        "S3": "01 03a 03b 03c 05 07 08 11 19 26 27 28 32 35 36",
-        "S4": "01 04 05b 06b 07 12 13b 14b 16 22",
-        "S5": "04 07 11c 12 14 18b",
-        "S67": "05 14 18 19 20 21 22b 24 28 31",
-        "S68": "01 03a 04 05 06 10 11 14 16 17 24 26",
-        "S63": "01a 02b 03a 04 05 06 07 08 09 10 15 16 22 24 25 30 32 82 83",
+        "S1": "01 27 03 04 05 12 14 15 17 19 21 22 26 28 92 30 31 32 33 34 36 38 39 40 41 42",
+        "S2": "02b 03b 04 05 08 14 22 24 25 28 29 30 31 32 33 34 35 36",
+        "S3": "01 03a 03b 03c 05 07 08 11 19 26 27 28 32 35 36 37 38 39 40",
+        "S4": "01 04 05a 06a 07 12 13b 14b 16 22 03a 30 31 32",
+        "S5": "04 07 11c 12 14 18b 30 31 32 33 34",
+        "S8": "31 32 33 34",
+        "S9": "31 32 33 34 35",
+        "S67": "05 14 18 19 20 21 22b 24 28 31 32 33 34 35",
+        "S68": "01 03a 04 05 06 10 11 14 16 17 24 26 30 31 32",
+        "S63": "01a 02b 03a 04 05 06 07 08 09 10 15 16 22 24 25 30 32 82 83 34 35 37",
     },
     "electricity": {
-        "S13": "01 03 04 07b 08b 16 17 22",
-        "S14": "01 04 05 08 11b 12b 13b 17 18 21 23 26",
-        "S15": "05 06 09 11c 12c 16 17 18 19",
-        "S18": "03 04 07 20b 22b 23 24b 25 29",
-        "S19": "01 02c 03 04 06 09 10 11c 13 20 22 26",
+        "S13": "01 03 04 07b 08b 16 17 22 33 34 35 36 38",
+        "S14": "01 04 05 08 11b 12a 13a 17 18 21 23 26 31 32 33 34",
+        "S15": "05 06 09 11c 12c 16 17 18 19 30 31 32 34",
+        "S17": "19 24 30a 32",
+        "S21": "03 05 06 10 11 13 14 18 22 23 24 27 29 31 32 33 84",
+        "S70": "03 04 05 94 10 11 13b 17 22 25 92",
+        "S71": "01 04 05 07 08 09 10 12 15 20 24 26",
+        "S72": "05 09 10 26 37 38 43 83 91 47 48 49 50 52 53",
+        "S18": "03 04 07 20b 22b 23 24b 25 29 31 32 33 34 35",
+        "S19": "01 02c 03 04 06 09 10 11c 13 20 22 26 30 31",
         "S20": "01 03 06 07 10b 11 12b 14 16 20b 21 24 28 29",
+    },
+    "waves": {
+        "S22": "02 08 10 11 12 13 16 17 18 19 20 21 22 92 25 26 81",
+        "S23": "01b 02b 02c 03b 03c 04 09b 10b 11 12 16b 17b 17c 18b 18c 19a 20 22 24",
+        "S24": "01 02 05 06 08 09 11 13 14 15 18 20 21 23 26 27 28 30 31 84",
+        "S25": "01 02 04 05 06 09 10 11 20 21 25 26 28 30 31 32 33 36 83",
+        "S26": "01 02 03 04 05 07 08 10 11 13 14 15 20 21 23 24 27 28 29 32 84 92",
+        "S27": "01 02 04 06 10a 10c 11 13 15 20 21 22 23 24 25 26 28 30 32 41 43 44 47 83",
+        "S28": "01 02 04 06 08 10 11 12a 13b 14 15 17 20 23 24 25 83",
+        "S29": "01 03 05 07 08 11 12 13 14 16 18 19 22 24 81 91 92",
+        "S73": "01 02 03 05 06 08 09 83 10a 10b 10c 11a 11b 11c 12 13 15 17 18 19 20 25 27 28 29",
+        "S74": "02 03 05 06 10b 10c 11 12 13 14 17 18 19 83 20 21 23 26 29",
+    },
+    "energy": {
+        "S30": "01 02 03 04 05 09 10 11 12 13 20 22a 22b 22c 23 24 26 27 81",
+        "S31": "01a 01b 01c 02 03b 04 05 06 09 81 11 20 21 22 25 26 28 31 84",
+        "S32": "01 03 04 06 07 08 10 11 13 14 17 19 21 22 24 25 26 27 28 29 84",
+        "S33": "01 02 05 06 07 09 10 29 30 84 14 15 16 17 18 20 21 23 31 32",
+        "S34": "01a 01b 01c 02a 02b 02c 03 04 05 10 11 12 13 16 17 18 19 20 21 84",
+        "S35": "01a 01b 01c 02a 02b 02c 03 05 08a 08b 08c 09a 09b 09c 10 12 15 16a 17 18 19a 21",
+        "S36": "01 03 05 06 81 84 08 09a 09b 09c 10a 10b 10c 11a 11b 11c 12a 12b 12c 13 14 15 16 18 19",
+        "S75": "02a 02b 03 04 05 08 09 12 13 14 51 20 21 24 25 26 27 28 29 30 32 33a 33b 33c 34a 34b 34c 36 81",
     },
 }
 KEEP = ("id", "star", "spec", "type", "level", "stem", "unit", "options", "columns", "variants", "feedback", "graph", "not_with", "tol")
 
-bank = {q["id"]: q for f in ("forces", "electricity", "astrophysics") for q in json.loads((ROOT / f"data/questions/{f}.json").read_text(encoding="utf-8"))["items"]}
+bank = {q["id"]: q for f in ("forces", "electricity", "astrophysics", "waves", "energy") for q in json.loads((ROOT / f"data/questions/{f}.json").read_text(encoding="utf-8"))["items"]}
 for lab, stars in PICK.items():
     out = {}
     for star, ids in stars.items():

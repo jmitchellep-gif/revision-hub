@@ -12,6 +12,8 @@ function eSym(kind, x, y, o = {}){
   const bg = o.bg || '#0b1a20', st = () => { ctx.strokeStyle = o.c || EC.wire; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.stroke(); }, box = w => { ctx.fillStyle = bg; ctx.fillRect(x - w, y - 9, 2*w, 18); };
   ctx.save();
   if(kind === 'resistor' || kind === 'variable'){ rr(x - 27, y - 10, 54, 20, 1); ctx.fillStyle = bg; ctx.fill(); st(); if(kind === 'variable') fArrow(x - 24, y + 22, x + 24, y - 22, o.c || EC.wire, {lw:2.4, h:10}); ctx.restore(); return 27; }
+  /* as printed in the 4PH1 papers: an LDR has two arrows pointing at it, a thermistor a bent line through it */
+  if(kind === 'ldr' || kind === 'thermistor'){ rr(x - 27, y - 10, 54, 20, 1); ctx.fillStyle = bg; ctx.fill(); st(); const c = o.c || EC.wire; if(kind === 'ldr') for(const d of [0, 12]) fArrow(x - 23 + d, y - 32, x - 9 + d, y - 14, c, {lw:2.2, h:8}); else eLine([x - 26, y + 20], [x - 13, y + 20], [x + 22, y - 22]); ctx.restore(); return 27; }
   if(kind === 'wire'){ ctx.strokeStyle = '#c9935a'; ctx.lineWidth = 3.5; ctx.beginPath(); for(let k = 0; k <= 60; k++){ const a = k/60; ctx.lineTo(x - 34 + a*68, y - Math.sin(a*Math.PI*6)*9); } box(34); ctx.stroke(); ctx.restore(); return 34; }
   if(kind === 'lamp'){ ctx.beginPath(); ctx.arc(x, y, 17, 0, 7); ctx.fillStyle = bg; ctx.fill(); if(o.glow){ ctx.fillStyle = rgba(C.yellow, o.glow*.75); ctx.fill(); } st(); const d = 12; ctx.beginPath(); ctx.moveTo(x - d, y - d); ctx.lineTo(x + d, y + d); ctx.moveTo(x + d, y - d); ctx.lineTo(x - d, y + d); st(); ctx.restore(); return 17; }
   if(kind === 'diode'){ const f = o.flip ? -1 : 1; box(12); eLine([x - 13, y], [x + 13, y]); ctx.beginPath(); ctx.moveTo(x - 11*f, y - 13); ctx.lineTo(x - 11*f, y + 13); ctx.lineTo(x + 11*f, y); ctx.closePath(); ctx.fillStyle = bg; ctx.fill(); st(); ctx.beginPath(); ctx.moveTo(x + 11*f, y - 13); ctx.lineTo(x + 11*f, y + 13); st(); ctx.restore(); return 13; }
@@ -49,7 +51,7 @@ const circuitFig = (title, o) => () => figCircuit(boardBg(title), o);
 function boardB0(title){ boardBg(title); }
 
 /* numbers stay with their units and equations stay whole at line ends. Goes through a step, a question, or a list of either */
-const eNbS = s => /<(svg|span class="ework)/.test(s) ? s : s.replace(/(\d) (?=(?:A|V|Ω|mA|mV|kV|C|mC|J|kJ|MJ|W|kW|s|ms|min|minutes|hours|lux|kΩ|°C)(?![a-z]))/g, '$1\u00a0').replace(/ ([=×÷]) /g, '\u00a0$1\u00a0');
+const eNbS = s => /<(svg|span class="ework)/.test(s) ? s : s.replace(/(\d) (?=(?:A|V|Ω|mA|mV|kV|C|mC|J|kJ|MJ|W|kW|s|ms|min|minutes|hours|lux|kΩ|°C|Hz|kHz|MHz|GHz|nm|mm|cm|m|km|m\/s|°)(?![a-z]))/g, '$1\u00a0').replace(/ ([=×÷]) /g, '\u00a0$1\u00a0');
 function eNb(x){ if(typeof x === 'string') return eNbS(x); if(!x || typeof x !== 'object' || x.nodeType) return typeof x === 'function' && !x.length && !x.nb ? Object.assign(() => { const r = x(); return r && typeof r === 'object' && r.kind ? eNb(r) : r; }, {nb:1}) : x;
   for(const k of Object.keys(x)) if(!['setup', 'test', 'fig', 'prog', 'wrong', 'gate', 'check', 'ans', 'id', 'mode', 'type', 'allow', 'glow'].includes(k)) x[k] = eNb(x[k]); return x; }
 
@@ -62,7 +64,7 @@ function eSplit(f, fh = .48, ctl = 164){ const h = H - ctl - 24; if(ePhone()){ c
 const ePlotRows = P => 84 + Math.max(P.rows.length, 5)*28;
 /* a message cut into lines that fit */
 const wrapT = (s, w, z) => { const out = []; let l = ''; for(const x of s.split(' ')){ const t = l ? l + ' ' + x : x; if(l && tw(t, z, 700) > w){ out.push(l); l = x; } else l = t; } out.push(l); return out; };
-function ePlotButtons(s){ const P = s.plot, chk = app.mode === 'check', ph = ePhone(), b = [P.done || chk ? '' : '<button class="btn go" data-act="marks">Check points</button>', s.given || (chk && P.done) ? '' : '<button class="btn" data-act="more">Back to the circuit</button>'].join(''); return b ? {boxes:[{id:'plt', x:ph ? 12 : 24, y:ph ? H - 120 : H - 24 - (b.split('<button').length - 1)*52, w:ph ? W - 24 : ePlotW() - 24, cls:'', html:`<div class="ecbtn">${b}</div>`}]} : null; }
+function ePlotButtons(s){ const P = s.plot, chk = app.mode === 'check', ph = ePhone(), b = [P.done || chk ? '' : '<button class="btn go" data-act="marks">Check points</button>', s.given || (chk && P.done) ? '' : '<button class="btn" data-act="more">' + (s.backTo || 'Back to the circuit') + '</button>'].join(''); return b ? {boxes:[{id:'plt', x:ph ? 12 : 24, y:ph ? H - 120 : H - 24 - (b.split('<button').length - 1)*52, w:ph ? W - 24 : ePlotW() - 24, cls:'', html:`<div class="ecbtn">${b}</div>`}]} : null; }
 function ePlotStage(s, title){ if(ePhone()){ const P = s.plot, a = ePlotRows(P), y = 24 + a, z = ePlotButtons(s) ? 120 : 14, h = H - z - 12 - y, live = app.mode !== 'check', say = P.msg && live ? wrapT(P.msg, W - 52, 16).slice(0, 2) : null; drawLab(H - z, {deco:[], lamps:[W*.5]}); panelBox(12, 12, W - 24, a, 'READINGS'); panelBox(12, y, W - 24, h, say ? '' : P.done && live ? 'All plotted correctly' : title);
     P.draw({x:24, y:44, w:W - 48, h:a - 40}, {x:14, y:y + 44, w:W - 30, h:h - 50}); if(say) say.forEach((t, i) => txt(t, 26, y + 17 + i*19, {size:16, w:700, color:C.yellow})); return; }
   const P = s.plot, w1 = ePlotW(), h = H - 24, live = app.mode !== 'check', say = P.msg && live; drawLab(H - 26, {deco:[], lamps:[W*.25, W*.75]}); panelBox(12, 12, w1, h, 'READINGS'); panelBox(24 + w1, 12, W - 36 - w1, h, say ? '' : title);

@@ -1,0 +1,26 @@
+/* The one galaxy Map (galaxy-map.js). Colours come from tokens.css. */
+.gm{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:#03050d}
+.gm canvas{position:absolute;inset:0;display:block}
+.gm-o{position:absolute;inset:0}
+.gm-p{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%}
+.gm-p:hover,.gm-p.hot,.gm-p:focus-visible{box-shadow:0 0 0 2px var(--map-point);outline:0}
+.gm-n{position:absolute;display:flex;flex-direction:column;gap:1px;padding:5px 10px 6px;border-radius:10px;background:var(--map-name);color:var(--map-ink);text-decoration:none;white-space:nowrap;line-height:1.2;text-align:center}
+
+.gm-n b{font:800 16px var(--font-head)}
+.gm-n span{font:700 14px var(--font-body);color:var(--map-mut)}
+.gm-n i{font:800 14px var(--font-body);font-style:normal;color:var(--map-due)}
+.gm-n:hover,.gm-n:focus-visible{box-shadow:0 0 0 2px var(--map-point);outline:0}
+.gm-core{padding:3px 8px 4px;background:var(--map-name);border:1px solid rgba(232,236,255,.25)}
+.gm-core b{font-size:14px}.gm-core span,.gm-core i{font-size:13px}
+.gm-rev{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--map-due);background:var(--map-name);color:var(--map-due);font:800 16px var(--font-head);text-decoration:none}
+.gm-rev:hover,.gm-rev:focus-visible{background:#1e2b40;outline:0}
+.gm-key{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:22px;padding:8px 12px;background:rgba(3,5,13,.8);border-top:1px solid rgba(232,236,255,.12)}
+.gm-k{display:flex;align-items:center;gap:6px;font:700 14px var(--font-body);color:var(--map-ink)}
+.gm.sm .gm-n{padding:3px 8px 4px}.gm.sm .gm-n b{font-size:14px}.gm.sm .gm-n span,.gm.sm .gm-n i{font-size:13px}
+.gm.sm .gm-core b{font-size:13px}
+.gm-n.gm-core{flex-direction:row;align-items:baseline;gap:8px;min-height:44px;box-sizing:border-box;align-items:center;padding:0 14px;border-radius:12px}
+.gm-g{position:absolute;border-radius:14px}
+.gm-g:hover,.gm-g.hot,.gm-g:focus-visible,.gm-g.on{box-shadow:0 0 0 2px var(--map-point);outline:0}
+/* the core's name: pointing at a group shows that group in place of the core's count */
+.gm-say{display:none;font:700 14px var(--font-body);color:var(--map-ink)}
+.gm-core.says .gm-cnt{display:none}.gm-core.says .gm-say{display:inline}
