@@ -60,12 +60,18 @@ window.Results = (function () {
     return ({ '01': 'Jan', '06': 'June', 11: 'Nov' }[m[3]] || '') + ' 20' + m[2] + ' · Paper\u00a0' + m[1] + (m[4] ? 'R' : '') + ' · <span class="nw">Q' + m[5] + (m[6] ? '(' + m[6] + ')' : '') + (m[7] ? '(' + m[7] + ')' : '') + '</span>';
   }
   function asked(r, name) { return result({ name: S.date(r.t), note: (name ? esc(S.name(r.star)) + ' · ' : '') + where(r.part), x: r, v: 'exam', href: S.examUrl(r.star) + (r.part ? '/' + r.part : ''), away: true }); }
+  /** Exam questions on a skill point, from the topic that has most of them. */
+  function practise(p) {
+    var X = window.COSMOS_EXAM_INDEX || {}, way = LK_ROUTE === '4SD0' ? 1 : 0, n = function (t) { return (X[t][p] || [])[way] || 0; }, t = Object.keys(X).sort(function (a, b) { return n(b) - n(a); })[0];
+    return t && n(t) ? '<div class="r-go"><a class="line" href="' + S.examUrl(S.starsOf(+t)[0].id).replace(/#.*$/, '#go/' + p) + '" target="_blank" rel="noopener">Exam questions in ' + S.TOPICS[t] + '</a></div>' : '<p>No exam questions yet</p>';
+  }
   /** Every result behind a row, newest first, with a way to go and work on it. id is a key idea, or a skill point such as S2.6. */
   function every(id) {
     var idea = S.by[id], l = [], go = '', exam = idea ? S.onStar(id).filter(function (r) { return r.kind === 'Exam question'; }) : (of(at.t).points[id] || { l: [] }).l;
     if (at.v !== 'exam') l = quizzes(id).slice().sort(newest).map(function (r) { return result({ name: S.date(r.t), note: (/^(Star|Skill) check$/.test(r.kind) ? S.W.check() : r.kind === 'Lab check' ? 'Simulation quiz' : r.kind) + (r.miss && r.miss.length ? ' · lost marks on ' + r.miss.map(function (p) { return esc(S.point(p)); }).join('; ') : ''), x: r, v: 'quiz' }); });
     if (at.v === 'exam' || at.v === 'conf' && !idea) l = l.concat(exam.slice().sort(newest).map(function (r) { return asked(r, !idea); }));
     if (idea) go = '<div class="r-go">' + (at.v === 'exam' ? '<a class="line" href="' + S.examUrl(id) + '" target="_blank" rel="noopener">' + (l.length ? 'More exam questions' : 'Exam questions') + '</a>' : '') + '<a class="line" href="#star/' + id + '">Revise ' + esc(S.name(id)) + '</a></div>';
+    else if (at.v === 'exam') go = practise(id);
     return '<div class="r-all">' + (l.length ? '<ul>' + l.join('') + '</ul>' : '') + go + '</div>';
   }
   function start(k, s) { var x = S.task(k, s); return '<button class="gold" data-results="start" data-k="' + k + '" data-s="' + s + '">' + esc(x.title) + '</button>'; }
@@ -144,7 +150,7 @@ window.Results = (function () {
     exam: function (m, t) {
       var pre = 'S' + t.charAt(1) + '.', ids = Object.keys(SKILL_POINTS).filter(function (p) { return p.indexOf(pre) === 0; }), on = ids.filter(function (p) { return m.points[p]; }).sort(function (a, b) { return often(m.points[a]) - often(m.points[b]) || share(m.points[a]) - share(m.points[b]); });
       return head(S.SKILLS[t.charAt(1) - 1], m.n ? out(m.marks) + ' marks on ' + m.n + (m.n === 1 ? ' question' : ' questions') : 'No marks yet', t === 's2' ? LESSON : '') + '<ul class="r-ls">' +
-        on.map(function (p) { var x = m.points[p]; return result({ name: SKILL_POINTS[p], note: x.n + (x.n === 1 ? ' question' : ' questions') + (x.lost ? ' · lost marks on ' + esc(S.name(x.lost)) : ' · ' + S.date(x.t)), x: x, more: p }); }).concat(ids.filter(function (p) { return !m.points[p]; }).map(function (p) { return result({ name: SKILL_POINTS[p], note: 'Not tried' }); })).join('') + '</ul>';
+        on.map(function (p) { var x = m.points[p]; return result({ name: SKILL_POINTS[p], note: x.n + (x.n === 1 ? ' question' : ' questions') + (x.lost ? ' · lost marks on ' + esc(S.name(x.lost)) : ' · ' + S.date(x.t)), x: x, more: p }); }).concat(ids.filter(function (p) { return !m.points[p]; }).map(function (p) { return result({ name: SKILL_POINTS[p], note: 'Not tried', more: p }); })).join('') + '</ul>';
     }
   };
 

@@ -74,11 +74,11 @@ window.TopicMap = (function () {
     tip.textContent = S.name(id); tip.hidden = false;
     var w = tip.offsetWidth, h = tip.offsetHeight, best = null, mid = (nm.left + nm.right) / 2;
     var pts = [].map.call(map.querySelectorAll('.m-pt,.m-nm,.m-core'), function (e) { var q = e.getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom, e.classList.contains('m-pt') ? 1 : 9]; });
-    [mid - w / 2, nm.left, nm.right - w, nm.right + 6, nm.left - w - 6].forEach(function (x, i) { (i < 3 ? [nm.top - h - 5, nm.bottom + 5] : [(nm.top + nm.bottom - h) / 2]).forEach(function (y) {
-      var left = Math.max(box.left, Math.min(box.right - w, x)), top = Math.max(box.top, Math.min(box.bottom - h, y));
-      var over = pts.reduce(function (n, q) { return n + q[4] * Math.max(0, Math.min(left + w, q[2]) - Math.max(left, q[0])) * Math.max(0, Math.min(top + h, q[3]) - Math.max(top, q[1])); }, 0);
-      if (!best || over < best[0]) best = [over, left - from.left, top - from.top];
-    }); });
+    for (var x = box.left; x <= box.right - w; x += 8) for (var y = box.top; y <= box.bottom - h; y += 8) {     // the clear space nearest the topic's name
+      var over = pts.reduce(function (n, q) { return n + q[4] * Math.max(0, Math.min(x + w + 3, q[2]) - Math.max(x - 3, q[0])) * Math.max(0, Math.min(y + h + 3, q[3]) - Math.max(y - 3, q[1])); }, 0);
+      var gapX = Math.max(0, nm.left - x - w, x - nm.right), gapY = Math.max(0, nm.top - y - h, y - nm.bottom), cost = over * 1000 + Math.hypot(gapX, gapY) * 4 + Math.abs(x + w / 2 - mid) / 8;
+      if (!best || cost < best[0]) best = [cost, x - from.left, y - from.top];
+    }
     tip.style.left = best[1] + 'px'; tip.style.top = best[2] + 'px';
   }
   ['mouseover', 'focusin'].forEach(function (n) { document.addEventListener(n, function (e) { if (!document.querySelector('.m-pg')) return; var a = e.target.closest && e.target.closest('.m-pg [data-id]'); mark(a && a.dataset.id, a && a.closest('.m-ls')); }); });

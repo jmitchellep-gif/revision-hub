@@ -94,6 +94,7 @@
 | P17 | A box inside a sentence has clear space on every side, including when it is selected and its outline shows ("box covers text") | 22 Dec | |
 | P18 | Teacher pages state facts and never advise: no next steps, "teach next", "needs help" or "work on". ("It kind of feels like we're telling the teacher what to do, and I don't want that") | 23 Dec | |
 | P19 | On the student dashboard, each topic and each core skill has three full bars that can be compared, named once in a key and not beside every topic: quizzes, confidence, exam questions. No "early result". The key is three equal-width buttons, and they and the bars open the detail on a full page, not in a pop-up, for topics and core skills. Ratings are changed in one place, reached from everywhere. A full page opened from Home shows a way back to Home. In My results a row opens its results in place; it never leads to another page to find them | 24 Dec | |
+| P20 | On the student dashboard the Map replaces the Topics and Skills pages: eight topic branches round a core of the four core skills, story off. Home and the Map don't do the same job. Confidence has its own tab, opening the one place ratings are changed. The course is in the student menu, not on Home | 24 Dec | |
 
 ## Galaxy, ship and rewards
 
