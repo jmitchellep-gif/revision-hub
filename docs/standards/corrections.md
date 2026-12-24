@@ -97,8 +97,7 @@
 | P20 | On the student dashboard the Map replaces the Topics and Skills pages: eight topic branches round a core of the four core skills, story off. Home and the Map don't do the same job. Confidence has its own tab, opening the one place ratings are changed. The course is in the student menu, not on Home | 24 Dec | |
 | P21 | Right and wrong are shown plainly: a tick on bright green, a cross on red, each with a tinted fill. No warning sign or "!" on a wrong answer ("If they get it wrong, they just get it wrong. We don't need a hazard symbol"). One shared pair for quizzes, exam questions and skills: `--ans-right` and `--ans-wrong` in tokens.css | 24 Dec | |
 | P22 | Everything a student does on the site has an outcome: a quiz always moves key ideas on, and its button says how many. ("There's no point just doing it... everything should have some sort of an outcome") | 24 Dec | |
-| P22 | Working pages are not all dark ("it's all very dark"): what students read sits on white panels, as on the student dashboard John approved (dark top bar, sky behind, light panels) | 24 Dec | |
-| P21 | Right and wrong answers are a bright green and a brighter red (`--ans-right`, `--ans-wrong` in tokens.css) with a tick or a cross. No hazard or "!" symbol. (An exception John made to "never red against green") | 24 Dec | |
+| P23 | Working pages are not all dark ("it's all very dark"): what students read sits on white panels, as on the student dashboard John approved (dark top bar, sky behind, light panels) | 24 Dec | |
 
 ## Galaxy, ship and rewards
 
