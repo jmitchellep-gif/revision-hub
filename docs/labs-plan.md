@@ -199,6 +199,10 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - A Learn card or a result card leaves Explore, Learn, Check and Home free to tap.
 - Long word equations do not fit on one line of a phone, so say them as a sentence ("the sum of the clockwise moments equals the sum of the anticlockwise moments") or keep them under about 40 characters.
 
+## Finished Learn (24 Dec 2026)
+
+`sims/core/learned.js` adds `{id, star, t}` to `lk-learned` when a student reaches the end of a Learn, one row for each star of that simulation. Nothing is saved if half the steps or more were skipped. In the Forces, Electricity, Waves and Energy labs. Not in the Radioactivity Lab until John says yes; it would need only the script line, after `lab-map.js` and the lab's own script.
+
 ## Energy Lab (from 24 Dec 2026)
 
 - `energy-lab.html`; shared pictures and the bar scale in `energy/common.js` (it also loads `electricity/circuits.js` and `waves/common.js`).
