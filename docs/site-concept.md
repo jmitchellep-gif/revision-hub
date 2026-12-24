@@ -52,7 +52,7 @@ Learning and checking happen in one place, the simulation. A star with no simula
 
 The marks are the same for every target grade. The Home dashboard joins Started and Getting there into one, Started (*suggested*). A star counts as **lit** from Igniting upwards.
 
-**Then it fades.** A main-sequence star is due for review after 1 day, then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year. Each passed review moves it to the next gap. Reviewing late doesn't skip a gap. Fading only means "review me": the stage and any rewards are kept.
+**Then it fades.** A main-sequence star is due for review after 1 day (longer if the diagnostic test finished it, below), then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year. Each passed review moves it to the next gap. Reviewing late doesn't skip a gap. Fading only means "review me": the stage and any rewards are kept.
 
 **The quick check:**
 
@@ -70,10 +70,10 @@ The marks are the same for every target grade. The Home dashboard joins Started 
 
 **Two other ways to move a star:**
 
-- **The diagnostic test**, one topic at a time and always optional, asks five questions on each star. A student who already knows a star can take it straight to Main-sequence without the simulation, with 5 out of 5 (the 5 is *suggested*: John asked for a raised threshold).
+- **The diagnostic test**, one topic at a time and always optional, asks five questions on each star. A student who already knows a star can take it straight to Main-sequence without the simulation: 5 out of 5 makes it Main-sequence, 3 or 4 Igniting, 1 or 2 a Protostar. The first review of a star finished this way comes at least a week later, because the student probably didn't learn it that day. *Suggested:* these reviews are spread over 7 to 12 days, with no more than 3 stars of a topic due on one day, and the next gap is 1 month.
 - **Exam marks** can light a star but take it no further than Igniting (*suggested*, question 2).
 
-**Leaving a quiz.** There are three ways, and each button says what it does: **Pause and leave** (come back to it later), **Submit now** (finish early) and **Reset** (start again). *Suggested:* questions left unanswered score zero when a quiz is submitted early.
+**Leaving a quiz.** There are three ways, and each button says what it does: **Pause and leave** (come back to it later), **Submit now** (finish early) and **Reset** (start again). *Suggested:* the score is out of the full number of questions, so unanswered ones get no marks, and one Paused button on Home lists everything paused.
 
 **Confidence** is separate. Students rate themselves from 1 (Not learnt yet) to 5 (Exam-ready) and update it as they go. It sits beside their results, so they can see where the two disagree, and it never changes a star.
 
@@ -220,7 +220,8 @@ The exact milestone for every card is in [`reward-paths.md`](reward-paths.md) (q
 | Home, My results, Confidence (story mode off) | [Working prototype](https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe). It hasn't replaced the page the front door leads to |
 | The Map's picture and topic page | Ours is a preview, and ChatGPT has drawn its own. John has decided on one galaxy map for both modes, taking the best of the two. The page is being planned |
 | Exams, Resources, Revise for a test | Built in the prototype |
-| Star check in the simulation, then quick checks | In the prototype since 24 Dec, using the suggestion in question 2 for exam marks and, for now, for the diagnostic test too. 5 out of 5 on a quick check makes a star Main-sequence. Quick checks open at 5 out of 10. Where a simulation's test still covers several stars, the star has its own 10 questions for now |
+| Star check in the simulation, then quick checks | In the prototype since 24 Dec, using the suggestion in question 2. 5 out of 5 on a quick check makes a star Main-sequence. Quick checks open at 5 out of 10. Where a simulation's test still covers several stars, the star has its own 10 questions for now |
+| Diagnostic test's new marks, three ways to leave a quiz, real exam timing | In the prototype since 24 Dec |
 | Simulations | Radioactivity complete; Forces a first draft; Electricity part built; five topics to do. Tests shared by several stars are being split |
 | Learn, topic notes, flashcards | Radioactivity only |
 | Core skills | Two graph lessons live. The first checks were built for the 48 smaller points with 5 questions, so they need changing to 10 questions for each of the 15 stars |
