@@ -2,7 +2,7 @@
    Laptops: in the top bar, beside Tools. Phones have no room there, so it is in the Menu and the last line of the page. */
 (function () {
   'use strict';
-  var S = Stu, NAMES = { home: 'Home', topics: 'Topics', exams: 'Exam questions', labs: 'Labs', skills: 'Skills', plan: 'Plan', galaxy: 'Galaxy', result: 'Your result', notes: 'Topic notes', cards: 'Flashcards', rate: 'Rate your confidence', diagnostic: 'Diagnostic test result' };
+  var S = Stu, NAMES = { home: 'Home', topics: 'Topics', exams: 'Exam questions', labs: 'Labs', skills: 'Skills', plan: 'Plan', galaxy: 'Galaxy', result: 'Your result', results: 'My results', notes: 'Topic notes', cards: 'Flashcards', rate: 'Rate your confidence', diagnostic: 'Diagnostic test result' };
   /** Which set of numbers is on screen, for a question that has several. */
   function version(s) {
     var it = LK_QUESTIONS[S.SLUGS[S.by[s.star].t]].items.filter(function (i) { return i.id === s.id; })[0], n = it && it.variants ? it.variants.length : 0;
@@ -17,6 +17,8 @@
       return { about: 'page', item: (r.star || 'run') + '/' + r.type + '/' + (r.pos + 1), name: Run.title(r) };
     }
     if (p === 'star' && S.by[a]) return { about: 'page', item: a, name: S.name(a) };
+    var part = p === 'results' && (/^s[1-4]$/.test(h[2]) ? S.SKILLS[h[2][1] - 1] : S.TOPICS[+h[2]]);     // #results/<quiz|conf|exam>/<topic, or s1 to s4>
+    if (part) return { about: 'page', item: h.join('/'), name: 'My results: ' + part };
     return { about: 'page', item: h.join('/') || 'home', name: p === 'topic' ? S.TOPICS[+a] : (NAMES[p] || 'Home') + (S.TOPICS[+a] ? ': ' + S.TOPICS[+a] : '') };
   });
   var ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>';
