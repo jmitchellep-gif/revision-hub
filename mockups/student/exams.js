@@ -99,7 +99,11 @@ window.StudentExams = (function () {
     var who = (base.match(/[?&]who=(\w+)/) || [])[1];
     var whole = (window.COSMOS_WHOLE_PAPERS || []).filter(function (d) { return !ROUTE || /-1P-/.test(d.id); }).slice().sort(function (a, b) { var x = a.id.split('-'), y = b.id.split('-'); return y[3] - x[3] || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0) || a.id.length - b.id.length; })
       .map(function (d) { var x = sat.filter(function (r) { return r.id === d.id && (!who || r.who === who); }).sort(function (a, b) { return b.t - a.t; })[0];
-        return row({ href: base + '&id=' + d.id + '#paper', name: d.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January '), note: d.marks + '\u00a0marks · ' + S.minutes(d.marks) + '\u00a0minutes' + (d.onpaper ? ' · ' + count(d.onpaper, 'part') + ' on paper' : ''), score: x ? x.got + ' / ' + x.of : '', sub: x ? (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) : '' }); });
+        // sit it here, or print our own copy and its mark scheme (only when we hold every picture of the paper)
+        var u = base + '&id=' + d.id, pr = !(d.missing || []).length;
+        return '<li class="x-wp"><span class="r-nm"><b>' + esc(d.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January ')) + '</b><small>' + d.marks + '\u00a0marks · ' + S.minutes(d.marks) + '\u00a0minutes' + (d.onpaper ? ' · ' + count(d.onpaper, 'part') + ' on paper' : '') + '</small></span>' +
+          '<span class="r-sc">' + (x ? x.got + ' / ' + x.of + '<small>' + (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + '</small>' : '') + '</span>' +
+          '<span class="x-acts"><a class="line" href="' + u + '#paper">Sit it here</a>' + (pr ? '<a class="line" href="' + u + '#print">Print</a><a class="line" href="' + u + '#scheme">Mark scheme</a>' : '') + '</span></li>'; });
     return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Past papers</h2></div></div>' +
       (whole.length ? '<ul class="r-ls">' + whole.join('') + '</ul>' : '<p class="r-no">No papers yet</p>') + '</section>';
   }

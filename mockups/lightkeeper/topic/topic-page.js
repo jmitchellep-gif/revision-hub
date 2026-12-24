@@ -109,7 +109,10 @@ function stateTag(id){ return '<span class="st ' + DEMO[id].state + '">' + ic(st
 function renderNav(cur){
   if (PAGE.whole){   // a whole past paper (paper.html) or a made test (test.html)
     var ico = function(n){ return ic(n, "").replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"'); };
-    document.getElementById("nav").innerHTML = '<h2>' + esc(PAGE.name) + '</h2><a class="item rv on" href="#paper">' + ico("paper") + '<span class="nm">' + (PAGE.test ? 'The test' : 'The paper') + '</span></a>';
+    var W = window.COSMOS_WHOLE, pr = !PAGE.test && W && !(W.missing || []).length;   // printable only when we hold every picture
+    var it = function(h, icon, nm){ return '<a class="item rv' + (cur === h ? ' on' : '') + '" href="#' + h + '">' + ico(icon) + '<span class="nm">' + nm + '</span></a>'; };
+    document.getElementById("nav").innerHTML = '<h2>' + esc(PAGE.name) + '</h2>' + it("paper", "paper", PAGE.test ? 'The test' : 'The paper') +
+      (pr ? it("print", "print", "Print the paper") + it("scheme", "print", "Print the mark scheme") : '');
     return;
   }
   var h = '<a class="item' + (cur === "map" ? " on" : "") + '" href="#map">' + ic("map", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic map</span></a>';

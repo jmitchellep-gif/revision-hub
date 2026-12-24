@@ -1066,9 +1066,59 @@ function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); ke
 window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.matches && e.target.matches("[data-atext],[data-anum]")) e.preventDefault(); });
 
 /* ---------- routing hook for the page ---------- */
+/* The printed copy of a whole released paper (paper.html#print) and its mark scheme (#scheme), in paper order, from our
+   own copies of the questions and pictures (John, 24 Dec: "we have the ability just to make the full paper").
+   Pictures print at the paper's own size (crops at 216 dpi shown at a 2.25 ratio), so a ruler on them reads true
+   when printed at 100%. Offered only when we hold every picture of the paper (COSMOS_WHOLE.missing). */
+function printable(){ return !!(WHOLE && !(WHOLE.missing || []).length && !TEST); }
+function printLines(n){ var h = ""; for (var i = 0; i < n; i++) h += '<div class="pl"></div>'; return h; }
+function printPart(p){
+  var t = String((p.print || {}).text || ""), mcq = p.opts && p.opts.length || p.type === "multiple choice";
+  // the answer line ("half-life = ____ s") stays where the paper prints it; gaps inside a sentence become a dotted gap
+  var ps = t.split(/\n{2,}/).map(function(x){
+    var o = mcq && /^\s*(?:\*\*)?([A-D])(?:\*\*)?\s+(.+)$/.exec(x);
+    if (o) return '<div class="popt"><span class="pbox"></span><b>' + o[1] + '</b><span>' + rich(o[2]) + '</span></div>';
+    if (/^\s*_{2,}\s*$/.test(x) || /^\s*\[answer lines\]\s*$/.test(x)) return '';
+    if (/^[^\n]{0,80}=\s*_{2,}[^\n]*$/.test(x.trim())) return '<p class="pans">' + rich(x.trim()).replace(/_{2,}/, '<span class="pgap wide"></span>') + '</p>';
+    return para(x).replace(/_{2,}/g, '<span class="pgap"></span>');
+  }).join("");
+  // room to answer: none for options, gaps in a sentence or a picture to draw on; a box for a drawing of your own;
+  // working space above a calculation's answer line; otherwise ruled lines, about two a mark
+  var calc = /=\s*_{2,}/.test(t), gaps = /\S[ \t]*_{2,}|_{2,}[ \t]*\S/.test(t.replace(/^[^\n]{0,80}=\s*_{2,}[^\n]*$/gm, "")),
+      pic = /\[\[fig:/.test(t), draw = /\b(draw|sketch)\b/i.test(t) && !pic;
+  var room = mcq || gaps || (p.onpaper && pic) ? 0 : Math.min(14, calc ? p.marks * 2 : p.marks * 2 + 1);
+  if (draw) ps += '<div class="pdraw"></div>';
+  else if (calc) ps = ps.replace(/<p class="pans">/, printLines(room).replace(/pl"/g, 'pl blank"') + '<p class="pans">'); else if (room) ps += printLines(room);
+  return '<div class="ppart"><div class="plab">' + esc(p.label.replace(/^\d+/, "")) + '</div><div class="pbody">' + ps + '</div><div class="pmk">(' + p.marks + ')</div></div>';
+}
+function renderPrint(scheme){
+  examMode(false);
+  var d = paperDef(), qs = {}, order = [], nm = d.name.replace(/^Jun /, "June ").replace(/^Nov /, "November ").replace(/^Jan /, "January ");
+  EXAM.forEach(function(p){ var q = p.id.replace(/.*-Q(\d+).*/, "$1"); if (!qs[q]){ qs[q] = []; order.push(q); } qs[q].push(p); });
+  var pp = (WHOLE.id.match(/-(\dP)-/) || [])[1], mins = pp === "1P" ? "2 hours" : "1 hour 15 minutes";
+  var body = order.map(function(q){
+    var ps = qs[q], tot = ps.reduce(function(a, p){ return a + p.marks; }, 0);
+    var inner = ps.map(function(p){
+      if (scheme) return '<div class="ppart"><div class="plab">' + esc(p.label) + '</div><div class="pbody">' + p.ms.map(function(m){ return '<p>' + rich(m) + '</p>'; }).join("") +
+        (p.accepted && p.accepted.length ? '<p class="pms-k">Also accept: ' + p.accepted.map(rich).join("; ") + '</p>' : '') +
+        (p.rejected && p.rejected.length ? '<p class="pms-k">Do not accept: ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div><div class="pmk">(' + p.marks + ')</div></div>';
+      return ((p.print || {}).pre || []).map(function(x){ return '<div class="ppre">' + para(x).replace(/_{2,}/g, '<span class="pgap"></span>') + '</div>'; }).join("") + printPart(p);
+    }).join("");
+    return '<section class="pq"><h2><span>' + q + '</span></h2>' + inner + '<p class="ptot">(Total for Question ' + q + ' = ' + tot + ' mark' + (tot === 1 ? '' : 's') + ')</p></section>';
+  }).join("");
+  $("#main").innerHTML = '<div class="headrow noprint"><div class="grow">' + back("map", "Back") + '<h1 class="title">' + esc(d.name) + (scheme ? ': mark scheme' : '') + '</h1></div>' +
+      '<button class="btn main" data-print>' + ic("print") + 'Print</button></div>' +
+    '<article class="pdoc">' +
+      '<header class="phead"><p>Pearson Edexcel International GCSE Physics</p><h1>' + esc(nm) + (scheme ? ': mark scheme' : '') + '</h1>' +
+      (scheme ? '' : '<p>Time: ' + mins + ' · Total marks: ' + d.marks + '</p><p class="pname">Name<span class="pgap wide"></span></p>') + '</header>' +
+      body + '<p class="pend">' + (scheme ? 'End of mark scheme' : 'End of paper') + '</p></article>';
+}
+document.addEventListener("click", function(e){ if (e.target.closest("[data-print]")) window.print(); });
+
 window.COSMOS_VIEWS = {
   route: function(h){
     examMode(false);
+    if (h === "print" || h === "scheme"){ if (!printable()){ location.replace("#paper"); return true; } renderNav(h); renderPrint(h === "scheme"); return true; }
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
     if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
     if (h === "review"){ RV = RVS.review || (RVS.review = resumeReview()) || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted && !RV.saved) renderReviewResults(); else renderReviewIntro(); return true; }

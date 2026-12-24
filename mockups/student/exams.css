@@ -29,3 +29,7 @@
 @media(min-width:1101px) and (min-height:820px){.x-one>.r-main{min-height:calc(100vh - var(--bar) - 124px)}}
 .x-rw{min-height:56px}
 @media(max-width:600px){.x-sg{grid-template-columns:repeat(2,1fr)}.x-off{font-size:16px;padding:4px 8px}}
+/* past papers: sit it here, print, mark scheme */
+.x-wp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:center;min-height:58px;padding:5px 0;border-top:1px solid var(--lt-line)}
+.x-acts{display:flex;gap:6px;justify-content:flex-end}.x-acts .line{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:4px 14px;font-size:16px;white-space:nowrap}.x-acts .ic{width:18px;height:18px}
+@media(max-width:900px){.x-wp{grid-template-columns:minmax(0,1fr) auto}.x-acts{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap}}
