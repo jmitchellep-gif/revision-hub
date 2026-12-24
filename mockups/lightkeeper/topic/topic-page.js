@@ -73,6 +73,11 @@ var WHO = {name: "Demo student", target: 6}, DEMO = {};
 function buildState(){   // run on every view, so a result saved a moment ago shows at once
   var LS = window.LK_STUDENT, P = (window.LK && window.LK.points) || [];
   if (LS && LS.student) WHO = {name: LS.student.name, target: LS.student.target};
+  // opened from the student site: it passes who=<its own made-up student> beside the older demo student it maps to
+  var who = (location.search.match(/[?&]who=(\w+)/) || [])[1], old = null, D = window.StudentDemo && StudentDemo.WHO;
+  try { old = localStorage.getItem("lk-student"); } catch (e) {}
+  try { if (who) sessionStorage.setItem("lk-who", JSON.stringify({who: who, old: old})); else { var k = JSON.parse(sessionStorage.getItem("lk-who")); if (k && k.old === old) who = k.who; } } catch (e) {}
+  if (who && D && D[who]) WHO = {name: D[who].name, target: D[who].target};
   var byId = {}; P.forEach(function(p){ byId[p.id] = p; });
   S.forEach(function(s){
     var pts = s.pts.map(function(p){ return byId[p.id]; }).filter(Boolean);
