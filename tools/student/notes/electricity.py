@@ -35,7 +35,7 @@ S.append(dict(star='S15',name='Resistance and Ohm’s law',definitions=[
  n('2.10','A longer wire has more ions for the electrons to collide with, so it has a larger resistance.'),
  n('2.13','An ammeter goes in series, so the same current passes through it. A voltmeter goes in parallel, across the component.')],
  diagrams=[dia(2,'meters','Where the meters go')],
- example=dict(spec=['2.13'],ask='The meters read 20 mA and 6.0 V. Calculate the resistance.',lines=[['I','20 ÷ 1000'],['','0.020 A'],['V','I × R'],['6.0','0.020 × R'],['R','6.0 ÷ 0.020'],['','<b>300 Ω</b>']],end=''),
+ example=dict(spec=['2.13'],fig=1,ask='The meters read 20 mA and 6.0 V. Calculate the resistance.',lines=[['I','20 ÷ 1000'],['','0.020 A'],['V','I × R'],['6.0','0.020 × R'],['R','6.0 ÷ 0.020'],['','<b>300 Ω</b>']],end=''),
  mistakes=[m('Putting 20 into the equation for 20 mA.','Change milliamps to amps first: 20 mA = <b>0.020 A</b>.','IG-PH-1P-2201-Q7aiii'),
  m('Using the battery’s voltage to find the resistance of one component in a series circuit.','Use the voltage <b>across that component</b>.','IG-PH-1P-2506-Q3aiv')]))
 S.append(dict(star='S16',name='Current–voltage graphs',definitions=[],formulas=[],

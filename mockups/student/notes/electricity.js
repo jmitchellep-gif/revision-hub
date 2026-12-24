@@ -3,7 +3,7 @@
 (window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{})[2]={name:"Electricity",sections:[
  {
   "star": "S13",
-  "name": "Current and charge",
+  "name": "Charge, current, a.c. and d.c.",
   "definitions": [
    {
     "id": "electric-current",
@@ -203,7 +203,7 @@
  },
  {
   "star": "S15",
-  "name": "Resistance and Ohm’s law",
+  "name": "Resistance and V = IR",
   "definitions": [
    {
     "id": "resistance",
@@ -250,6 +250,7 @@
    "spec": [
     "2.13"
    ],
+   "fig": 1,
    "ask": "The meters read 20 mA and 6.0 V. Calculate the resistance.",
    "lines": [
     [
@@ -292,7 +293,7 @@
  },
  {
   "star": "S16",
-  "name": "Current–voltage graphs",
+  "name": "I-V graphs",
   "definitions": [],
   "formulas": [],
   "notes": [
@@ -532,7 +533,7 @@
  },
  {
   "star": "S19",
-  "name": "Parallel circuits",
+  "name": "Parallel circuits and junctions",
   "definitions": [],
   "formulas": [
    {
@@ -601,7 +602,7 @@
  },
  {
   "star": "S20",
-  "name": "Power, energy and fuses",
+  "name": "Heating effect, power and energy",
   "definitions": [
    {
     "id": "electrical-power",
@@ -885,7 +886,7 @@
  {
   "star": "S72",
   "only": "4PH1",
-  "name": "Dangers and uses of static",
+  "name": "Static: dangers and uses",
   "definitions": [],
   "formulas": [],
   "notes": [

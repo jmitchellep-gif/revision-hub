@@ -75,11 +75,15 @@ def f(eq,where=''): return dict(eq=eq,where=where)
 def tidy(s):
     """numbers stay with their units, and equations stay on one line, at a line end"""
     s=re.sub(r' ([=×÷]) ','\u00a0\\1\u00a0',s)
+    s=re.sub(r'(\d) (?=\d{3}(?!\d))','\\1\u00a0',s)
     s=re.sub(r'(arbon|ranium)-(\d)','\\1‑\\2',s)
-    return re.sub(r'(\d) (?=(?:A|V|Ω|mA|kV|C|J|kJ|W|kW|s|ms|minutes|hours|N|kg|m|cm|mm|Hz|kHz|Bq|cm³|m³|m²|m/s|m/s²|°C|K|Pa|kPa)(?![A-Za-z]))','\\1\u00a0',s)
+    return re.sub(r'(\d) (?=(?:A|V|Ω|mA|kV|C|J|kJ|W|kW|kN|mN|s|ms|minutes|hours|N|kg|m|cm|mm|Hz|kHz|Bq|cm³|m³|m²|m/s|m/s²|°C|K|Pa|kPa)(?![A-Za-z]))','\\1\u00a0',s)
 def write(topic,name,S,file,points):
     """checks: every specification point is covered, and every mistake comes from a released exam part"""
     idx={r['part_id']:r['in_student_bank'] for r in csv.DictReader(open(ROOT+'/data/exam/parts_index.csv'))}
+    # section names are the star names students see everywhere else
+    src=open(ROOT+'/mockups/lightkeeper/stars.js').read(); stars={x['id']:x['n'] for x in json.JSONDecoder().raw_decode(src,src.index('['))[0]}
+    for s in S: s['name']=stars[s['star']]
     spec=set()
     for s in S:
         for x in s['mistakes']:
