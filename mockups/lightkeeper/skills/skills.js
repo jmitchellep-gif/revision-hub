@@ -289,6 +289,7 @@
   /** an answer is ready to mark: a valid number and unit, a choice made or a cross placed */
   function ready(it, a) { return it.type === 'num' ? !!readAns(a, it.unit) : !!a; }
 
+  const eqs = h => h.replace(/⟦(.*?)⟧/g, '<span class="eqn">$1</span>');
   const keepUnit = h => h.replace(/(, |: )([^,:]*\d[^,:]*)$/, '$1<span class="eqn">$2</span>');   // a value with its unit never breaks
   const sup = h => (CHECKS.supHTML ? CHECKS.supHTML(h) : h);
   /** a question's words: a part marked ⟦ ⟧ (an equation, or a symbol with its value) never breaks across lines */
@@ -341,7 +342,7 @@
   /** what the next check is: a Star check until the star is lit, then quick checks (star-rules.js says when one counts) */
   function starKind(k) {
     const st = starNow(k.id), R = CS ? CS.RULES : { check: 10, quick: 5 };
-    if (st.stage < 2) return { quick: false, n: R.check, lock: st.full ? tomorrow() : null };
+    if (st.stage < 2 || !st.checked) return { quick: false, n: R.check, lock: st.full ? tomorrow() : null };   // lit some other way: it still needs its Star check
     return { quick: true, n: R.quick, lock: st.quick ? null : st.fading ? null : st.wait ? tomorrow() : st.due ? isoOf(st.due) : tomorrow() };
   }
   function isoOf(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -366,7 +367,7 @@
     if (!S.items) {
       const prev = starRows(k.id).slice(-3).reverse();
       return '<section class="box tbox"><div class="stats"><div class="stat"><b>' + kind.n + '</b><span>questions</span></div></div>' +
-        (prev.length ? '<div class="hist">' + prev.map(t => '<span class="h">' + esc(fmtDay(t.date)) + ' · ' + t.got + ' out of ' + t.of + '</span>').join('') + '</div>' : '') +
+        (prev.length ? '<div class="hist">' + prev.map(t => '<span class="h">' + esc(fmtDay(isoOf(t.t))) + ' · ' + t.got + ' out of ' + t.of + '</span>').join('') + '</div>' : '') +
         '<div class="after">' + (kind.lock ? '<button class="btn main" disabled>' + I.lock + 'Next ' + name + ' ' + esc(fmtDay(kind.lock)) + '</button>'
           : '<button class="btn main" data-act="start">Start the ' + name + '</button>') + '</div></section>';
     }
@@ -385,11 +386,11 @@
       (chk ? starAfter() : ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
-        const opt = k => { const o = it.opts.find(x => x.k === k); return it.texts && o ? k + ', ' + o.t : k; };
+        const opt = k => { const o = it.opts.find(x => x.k === k); return it.texts && o ? k + ', ' + (/=/.test(o.t) ? '⟦' + o.t + '⟧' : o.t) : k; };   // an equation chosen never breaks
         const yours = 'You: ' + (a ? (it.type === 'choice' ? opt(a) : shown(it, a)) : 'no answer');
         const key = it.type === 'choice' ? opt(it.answer) : it.type === 'place' ? it.keyText : ans(it);
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +
-          '<span class="rq">' + stemHTML(it.stem) + '</span><span class="ry"><span>' + keepUnit(sup(esc(yours))) + '</span>' + (g ? '' : '<span>Answer: ' + keepUnit(sup(esc(key))) + '</span>') + '</span>' + I.more + '</summary>' +
+          '<span class="rq">' + stemHTML(it.stem) + '</span><span class="ry"><span>' + eqs(keepUnit(sup(esc(yours)))) + '</span>' + (g ? '' : '<span>' + eqs(keepUnit(sup(esc('Answer: ' + key)))) + '</span>') + '</span>' + I.more + '</summary>' +
           '<div class="rb">' + qitem(it, j, itemBody(it, j, true), '', true, '<div class="fbw">' + fbOf(it, a) + '</div>').replace(/<p class="q" data-check="question">.*?<\/p>/, '') + '</div></details>';
       }).join('') +
       (chk ? '<div class="after"><a class="btn main" href="#star/' + S.star.id + '/check" data-act="back">Done</a></div></section>' : '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>');

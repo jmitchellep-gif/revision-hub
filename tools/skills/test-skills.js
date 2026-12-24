@@ -76,6 +76,8 @@ const window = ctx.window, CK = window.COSMOS_CHECK, ckKeys = {};
 for (const id of Object.keys(CK.STARS)) { const k = window.LK_SKILL_STARS.find((x) => x.id === id);
   if (!k || JSON.stringify(k.pts) !== JSON.stringify(CK.STARS[id].points)) bad.push(id + ': its skill points differ from skill-stars.js'); }
 const builtQs = Object.keys(CK.STARS);
+vm.runInContext(fs.readFileSync(path.join(dir, 'skill-ready.js'), 'utf8'), ctx);
+if (JSON.stringify(window.COSMOS_SKILL_READY) !== JSON.stringify(builtQs)) bad.push('skill-ready.js does not list exactly the stars built: ' + builtQs.join(', '));
 function itemOK(it, pt, w) { n++;
   if (!it.id || it.id.indexOf(pt + '-') !== 0) bad.push(w + ' question without its id: ' + it.stem);
   if (it.type === 'num') { const a = String(it.answer); if (/e/.test(a) || a.replace(/[-.]/g, '').length > 7 || !isFinite(it.answer)) bad.push(w + ' answer too long to type: ' + a);
