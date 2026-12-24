@@ -1123,7 +1123,11 @@ function savePaper(){
 }
 document.addEventListener("input", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a],[data-b]")){ readReview(); keepPaper(); } });
 document.addEventListener("change", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a]")){ readReview(); keepPaper(); } });
-var PKEY = "lk-paper-now-" + SLUG;
+/* A paper in progress is kept in localStorage, one per student (the check, 24 Dec: a started paper was listed nowhere), and
+   listed in "lk-papers-open" for the Past papers list and Home's Paused button: [{key, id, name, href, who, started, paused}]. */
+function whoNow(){ try { return (typeof SITE_WHO !== "undefined" && SITE_WHO) || (location.search.match(/[?&]who=(\w+)/) || [])[1] || ""; } catch (e) { return ""; } }
+var PKEY = "lk-paper-now-" + SLUG + (whoNow() ? "-" + whoNow() : "");
+function openList(fn){ try { var l = JSON.parse(localStorage.getItem("lk-papers-open")) || []; l = fn(l.filter(function(x){ return x.key !== PKEY; })); localStorage.setItem("lk-papers-open", JSON.stringify(l.slice(0, 20))); } catch (e) {} }
 // a topic review in progress (or marked but not yet saved) lasts through a reload, with the same questions drawn
 var VKEY = "lk-review-now-" + SLUG, RVF = ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took"];
 function keepReview(){ try {
@@ -1141,10 +1145,11 @@ function resumeReview(){ try { var k = JSON.parse(sessionStorage.getItem(VKEY));
   if (r.submitted) r.A.forEach(function(a){ a.res = a.resp == null || a.resp === "" ? {ok: false, why: ""} : M.markItem(a.item, a.vi, a.resp); });
   return r; } catch (e) { return null; } }
 function keepPaper(){ if (!RV) return; if (RV.kind !== "paper"){ keepReview(); return; } try {
-  if (!RV.started || RV.saved){ sessionStorage.removeItem(PKEY); return; }
-  sessionStorage.setItem(PKEY, JSON.stringify({id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took,
+  if (!RV.started || RV.saved){ localStorage.removeItem(PKEY); sessionStorage.removeItem(PKEY); openList(function(l){ return l; }); return; }
+  openList(function(l){ return [{key: PKEY, id: RV.id, name: RV.title, href: location.pathname + location.search + (location.hash || "#paper"), who: whoNow(), started: RV.started, paused: !!RV.paused, marking: !!RV.submitted}].concat(l); });
+  localStorage.setItem(PKEY, JSON.stringify({id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took,
     b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick, b.ticks, b.done, b.auto]; })})); } catch (e) {} }
-function resumePaper(){ try { var k = JSON.parse(sessionStorage.getItem(PKEY)); if (!k || !paperDef() || k.id !== paperDef().id) return null;
+function resumePaper(){ try { var k = JSON.parse(localStorage.getItem(PKEY) || sessionStorage.getItem(PKEY)); if (!k || !paperDef() || k.id !== paperDef().id) return null;
   var r = buildPaper(); ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took"].forEach(function(f){ r[f] = k[f]; });
   r.B.forEach(function(b, i){ var v = k.b[i] || []; b.ans = v[0] || ""; b.fin = v[1] || ""; b.pick = v[2] || null; b.ticks = v[3] || {}; b.done = !!v[4]; b.auto = !!v[5]; }); return r; } catch (e) { return null; } }
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)

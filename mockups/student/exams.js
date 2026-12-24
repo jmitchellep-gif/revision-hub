@@ -94,18 +94,21 @@ window.StudentExams = (function () {
       (sk ? '<div class="r-gp"><h3>Core skills</h3></div>' + sk : '') + '</section>';
   }
 
+  /** papers started and not yet finished, this student's, newest first (kept by topic/topic-views.js) */
+  function openPapers(who) { var l = []; try { l = JSON.parse(localStorage.getItem('lk-papers-open')) || []; } catch (e) {}
+    return l.filter(function (x) { return !who || !x.who || x.who === who; }).sort(function (a, b) { return b.started - a.started; }); }
   function papers() {
     // whole released past papers (topic/paper.html), newest first; Double Award sits Paper 1P only
     var sat = []; try { sat = JSON.parse(localStorage.getItem('lk-papers')) || []; } catch (e) {}
     var base = S.examUrl(S.starsOf(1)[0].id).replace(/[^\/]+\.html\?/, 'paper.html?').replace(/#.*$/, '');
-    var who = (base.match(/[?&]who=(\w+)/) || [])[1];
+    var who = (base.match(/[?&]who=(\w+)/) || [])[1], open = openPapers(who);
     var whole = (window.COSMOS_WHOLE_PAPERS || []).filter(function (d) { return !ROUTE || /-1P-/.test(d.id); }).slice().sort(function (a, b) { var x = a.id.split('-'), y = b.id.split('-'); return y[3] - x[3] || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0) || a.id.length - b.id.length; })
       .map(function (d) { var x = sat.filter(function (r) { return r.id === d.id && (!who || r.who === who); }).sort(function (a, b) { return b.t - a.t; })[0];
         // sit it here, or print our own copy and its mark scheme (only when we hold every picture of the paper)
-        var u = base + '&id=' + d.id, pr = !(d.missing || []).length;
+        var u = base + '&id=' + d.id, pr = !(d.missing || []).length, o = open.filter(function (r) { return r.id === d.id; })[0];
         return '<li class="x-wp"><span class="r-nm"><b>' + esc(d.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January ')) + '</b><small>' + d.marks + '\u00a0marks · ' + realMins(d) + '\u00a0minutes' + '</small></span>' +
-          '<span class="r-sc">' + (x ? x.got + ' / ' + x.of + '<small>' + (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + '</small>' : '') + '</span>' +
-          '<span class="x-acts"><a class="line" href="' + u + '#paper">Sit it here</a>' + (pr ? '<a class="line" href="' + u + '#print">Print</a><a class="line" href="' + u + '#scheme">Mark scheme</a>' : '') + '</span></li>'; });
+          '<span class="r-sc">' + (o ? 'Started<small>' + (o.marking ? 'Marking' : o.paused ? 'Paused' : S.date(o.started)) + '</small>' : x ? x.got + ' / ' + x.of + '<small>' + (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + '</small>' : '') + '</span>' +
+          '<span class="x-acts"><a class="line" href="' + u + '#paper">' + (o ? 'Carry on' : 'Sit it here') + '</a>' + (pr ? '<a class="line" href="' + u + '#print">Print</a><a class="line" href="' + u + '#scheme">Mark scheme</a>' : '') + '</span></li>'; });
     return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Past papers</h2></div></div>' +
       (whole.length ? '<ul class="r-ls">' + whole.join('') + '</ul>' : '<p class="r-no">No papers yet</p>') + '</section>';
   }
@@ -115,5 +118,5 @@ window.StudentExams = (function () {
     var body = v === 'papers' ? papers() : v === 'test' ? test(parts) : questions(+a);
     return '<main class="dsh r-pg x-pg" id="main">' + top(v) + '<div class="' + (v || !S.TOPICS[+a] ? 'x-one' : 'r-two') + '">' + body + '</div></main>';
   }
-  return { page: page, testUrl: testUrl };
+  return { page: page, testUrl: testUrl, open: openPapers };
 })();
