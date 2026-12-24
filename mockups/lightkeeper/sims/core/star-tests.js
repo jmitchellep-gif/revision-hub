@@ -76,10 +76,26 @@ function setTest(id, star){ if(!(TEST[id] || []).includes(star)) return false; c
   delete CHK[id]; delete PROG.check[id]; delete SAVED.check[id]; held.cur[id] = null; keep(); return true; }
 function showTest(){ hidePop(); app.playing = false; newCheckSet(); renderCheck(); renderControls(); renderTools(); renderPlay(); app.sim.draw(); }
 
-/* ---- one row for the star, out of 10. A round ended early isn't a finished test, so it isn't saved to the star ---- */
-toStars = function(c){ if(!window.COSMOS_LAB || !c.star || c.ended || (app.dbl && PHYS.includes(c.star))) return;
+/* ---- leaving part way, the same choices as the website's quizzes (John, 24 Dec): pause and leave, submit now, or reset ---- */
+const answered = c => Math.min(c.set.length, c.i + (c.solved ? 1 : 0)), card0 = renderCard;
+renderCard = function(c, q){ card0(c, q); if(!c || !q || c.card !== 'end') return; const el = $('#cpop'), n = c.set.length, k = answered(c), left = n - k;
+  const row = (act, name, note, red) => `<button class="stw${red ? ' red' : ''}" data-stop="${act}"><b>${name}</b><span>${note}</span></button>`;
+  el.innerHTML = `<div class="cc end stop" role="alertdialog" aria-labelledby="ccT"><div class="ct" id="ccT">Stop here?</div>
+    ${row('pause', 'Pause and leave', k === n ? 'Carry on from here' : 'Carry on from question ' + (k + 1))}
+    ${k ? row('submit', 'Submit now', `Score ${c.score} / ${n}${left ? `, ${left} not answered` : ''}`) : ''}
+    ${c.sure ? row('reset', `Reset and lose ${k} answer${k === 1 ? '' : 's'}`, 'Nothing is saved', true) : row(k ? 'sure' : 'reset', 'Reset', 'Start again with new questions')}
+    <div class="cbtns"><button class="btn" data-cc="keep">Cancel</button></div></div>`; delete el.dataset.h; };
+$('#cpop').addEventListener('click', e => { const b = e.target.closest('[data-stop]'), c = CHK[app.sim.id]; if(!b || !c) return; e.stopImmediatePropagation(); audio(); const a = b.dataset.stop;
+  if(a === 'sure'){ c.sure = true; renderCard(c, curQ()); $('[data-stop=reset]').focus(); return; }
+  c.card = null; c.sure = false; if(a === 'submit') return endRound(c);
+  if(a === 'pause'){ if(c.solved && c.i + 1 < c.set.length) checkAct('next', b); saveProg(); const k = $('#backStar'); location.href = (k.classList.contains('hidden') ? $('#homeLink') : k).href; return; }
+  const id = app.sim.id; for(const o of [CHK, PROG.check, SAVED.check]) delete o[id]; saveProg(); showTest(); }, true); /* the last round's questions go to the back of the queue, so different ones come next */
+$('#checkbar').addEventListener('click', e => { const c = CHK[app.sim && app.sim.id]; if(c && e.target.closest('[data-cact=end]')) c.sure = false; }, true);
+
+/* ---- one row for the star, out of 10. In a test submitted early, a question with no answer scores nothing ---- */
+toStars = function(c){ if(!window.COSMOS_LAB || !c.star || (app.dbl && PHYS.includes(c.star))) return;
   /* which spec point each question was on: only when that is known for all ten, so a point is never called missed by mistake */
-  const pts = ((window.LK_STARS_ALL || []).find(s => s.id === c.star) || {}).pts || [], of = q => pts.length === 1 ? pts[0] : (specFor(app.sim.id, q) || '').replace(/^(?=\d)/, 'P'), known = c.set.every(of);
+  const pts = ((window.LK_STARS_ALL || []).find(s => s.id === c.star) || {}).pts || [], of = q => pts.length === 1 ? pts[0] : (specFor(app.sim.id, q) || '').replace(/^(?=\d)/, 'P'), known = !c.ended && c.set.every(of);
   COSMOS_LAB.save(TOPIC[c.star], c.set.map((q, i) => ({star:c.star, ok:!!(c.res && c.res[i]), pt:known ? of(q) : null}))); };
 
 /* ---- the menu: over the board on a laptop, above the question on a phone ---- */
@@ -92,7 +108,7 @@ function placeMenu(){ const L = (app.sim && app.mode === 'check' && TEST[app.sim
   const key = L.join(), star = testOf(app.sim.id); if(menu.dataset.k !== key){ menu.dataset.k = key; menu.innerHTML = L.map(s => `<option value="${s}">${starName(s)}</option>`).join(''); } menu.value = star;
   const box = small.matches ? $('#checkbar') : $('.stage-bar .sb-l'); if(menu.parentNode !== box || box.firstChild !== menu) box.prepend(menu); }
 const check0 = renderCheck, tools0 = renderTools; renderCheck = function(){ const q = curQ(), c = CHK[app.sim && app.sim.id]; document.body.classList.toggle('qplain', !!(q && q.plain)); document.body.classList.toggle('qcard', !!(c && c.card)); /* before the panel is fitted */
-  check0(); placeMenu(); const box = $('#cbIn'); if(!box || !q || q.a.v == null) return;
+  check0(); placeMenu(); const end = $('#checkbar [data-cact=end]'); if(end) end.textContent = 'Stop'; const box = $('#cbIn'); if(!box || !q || q.a.v == null) return;
   if(Math.abs(q.a.v) >= 1e5) box.style.width = '8.6em'; if(q.a.v < 0 || Math.abs(q.a.v) >= 1e5) box.inputMode = 'text'; /* a phone's number pad has no minus sign or × */
   const u = box.parentNode.querySelector('.unit'), lab = box.parentNode.querySelector('label'); lab.style.flexBasis = ''; if(u && u.offsetTop > box.offsetTop + box.offsetHeight - 4) lab.style.flexBasis = '100%'; }; renderTools = function(){ tools0(); placeMenu(); };
 small.addEventListener('change', placeMenu);
@@ -100,5 +116,5 @@ small.addEventListener('change', placeMenu);
 /* a link from a star's page opens that star's test: #sim=motion&mode=check&from=S3 */
 function fromLink(){ const h = new URLSearchParams(location.hash.slice(1)), id = h.get('sim'); if(id && setTest(id, h.get('from')) && app.sim && app.sim.id === id && app.mode === 'check') showTest(); }
 fromLink(); addEventListener('hashchange', fromLink);
-const css = document.createElement('style'); css.textContent = 'select.sel.testsel{width:auto;max-width:100%;min-height:44px;font-size:1rem;padding:0 36px 0 12px}@media(max-width:480px){.cpop .ework{font-size:.92em;column-gap:5px}.cpop .ework>span{white-space:nowrap}}#checkbar>.testsel{width:100%;margin-bottom:8px}.testsel.hidden{display:none}@media(min-width:761px){.qplain #checkbar .cb-q{display:none}}@media(max-width:760px){.qplain:not(.qcard) .stage{display:none}}'; document.head.append(css);
+const css = document.createElement('style'); css.textContent = 'select.sel.testsel{width:auto;max-width:100%;min-height:44px;font-size:1rem;padding:0 36px 0 12px}#checkbar .cb-top{column-gap:10px}.cc.stop{align-items:stretch;gap:10px}.cc.stop .ct{text-align:left;margin-bottom:4px}.stw{display:block;width:100%;text-align:left;padding:12px 18px;border-radius:12px;border:2px solid var(--line2);background:var(--panel2,#1b333d);color:#d3e0e5;font:inherit;font-size:1.05rem;line-height:1.4;cursor:pointer}.stw b{display:block;font-size:1.2rem;color:#fff}.stw:hover{border-color:var(--sky)}.stw.red{border-color:#ff8a7a;background:#4a1c1c}.stw.red b{color:#ffb3a8}.cc.stop .cbtns .btn{flex:none;min-width:130px}@media(max-width:480px){.cpop .ework{font-size:.92em;column-gap:5px}.cpop .ework>span{white-space:nowrap}}#checkbar>.testsel{width:100%;margin-bottom:8px}.testsel.hidden{display:none}@media(min-width:761px){.qplain #checkbar .cb-q{display:none}}@media(max-width:760px){.qplain:not(.qcard) .stage{display:none}}'; document.head.append(css);
 }
