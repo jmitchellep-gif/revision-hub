@@ -53,7 +53,7 @@ const APART = ['MS33 MS34', 'RS10 RS28', 'RS10 S1-14', 'RS10 S1-17', 'CS12 CS19 
   'NS4 S21-14 S21-24', 'NS4 S21-05', 'NS4 S21-13', 'S21-14 S21-13', 'S21-05 S21-14', 'NS2 NS5', 'NS2 NS9', 'NS2 S21-03', 'NS2 S21-18', 'NS2 S21-06', 'NS2 S21-05', 'NS5 S21-03', 'NS3 S21-05', 'NS3 NS8', 'NS3 S21-84', 'NS3 S21-32', 'NS8 S21-84 S21-06 S21-32', 'NS8 NS20', 'NS6 S21-11', 'NS6 S21-84', 'NS9 S21-03 S21-29', 'NS9 NS11 NS5', 'NS5 S21-23', 'NS11 S21-23', 'NS11 NS19', 'NS12 NS5', 'NS12 NS11', 'NS12 S21-10', 'NS19 S21-10',
   'NS10 NS13 NS16', 'NS10 S21-05 S21-31 S21-13', 'NS10 NS15', 'NS13 S21-31 S21-22', 'NS13 NS15', 'NS13 NS20', 'NS15 S21-22', 'NS15 NS20', 'S21-22 NS20', 'NS16 S21-13 S21-31', 'NS16 NS21', 'NS21 S21-13', 'NS22 S21-13', 'S21-31 S21-22',
   'NS17 NS18 S21-33', 'NS7 NS14', 'NS7 NS18', 'NS7 S21-18', 'NS7 S21-27', 'NS14 NS18', 'NS14 S21-27', 'NS14 S21-18', 'NS18 S21-18', 'NS18 S21-27',
-  'CS5 CS6', 'CS7 CS8 CS9', 'CS18 CS19', 'CS12 CS18', 'CS22 CS23', 'IS6 IS7 IS19 IS20 IS21 IS22'].map(g => g.split(' '));
+  'CS5 CS6', 'CS7 CS8 CS9', 'CS18 CS19', 'CS12 CS18', 'CS22 CS23', 'DS10 S72-49', 'DS16 S72-50', 'IS6 IS7 IS19 IS20 IS21 IS22'].map(g => g.split(' '));
 
 const KIND = {}; /* question code: does it use the simulation? */
 /* every question on one star that this simulation can ask. A place in the list always means the same question, so a saved round can be made again */

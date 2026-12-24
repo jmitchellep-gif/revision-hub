@@ -1060,6 +1060,75 @@
    "source": "original"
   },
   {
+   "id": "S13-38",
+   "star": "S13",
+   "spec": "P2.14",
+   "type": "columns",
+   "level": 1,
+   "stem": "What is the unit of each quantity? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Current",
+     "options": [
+      {
+       "t": "ampere (A)",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "coulomb (C)",
+       "ok": false,
+       "why": "The coulomb is the unit of charge.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "volt (V)",
+       "ok": false,
+       "why": "The volt is the unit of voltage.",
+       "cause": "knowledge"
+      }
+     ]
+    },
+    {
+     "q": "Charge",
+     "options": [
+      {
+       "t": "coulomb (C)",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "ampere (A)",
+       "ok": false,
+       "why": "The ampere is the unit of current.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "joule (J)",
+       "ok": false,
+       "why": "The joule is the unit of energy.",
+       "cause": "knowledge"
+      }
+     ]
+    }
+   ],
+   "feedback": "Current is measured in amperes (A) and charge in coulombs (C). 1 A is 1 C of charge passing each second.",
+   "key_terms": [
+    "current",
+    "charge",
+    "ampere",
+    "coulomb"
+   ],
+   "not_with": [
+    "S13-03"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S13-62",
    "star": "S13",
    "spec": "P2.14",
@@ -2987,6 +3056,54 @@
    ]
   },
   {
+   "id": "S13-36",
+   "star": "S13",
+   "spec": "P2.16",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A lamp is lit by a cell. When the switch is opened, the current stops. What happens to the free electrons in the wires?",
+   "options": [
+    {
+     "t": "They stay in the wires but stop drifting round",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They leave the wires through the switch",
+     "ok": false,
+     "why": "The electrons are part of the metal. They stay in the wires, but there is no longer a complete path to drift round.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "They have all been used up by the lamp",
+     "ok": false,
+     "why": "Electrons are not used up. The same electrons drift round the circuit while the current flows.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "They turn into positive ions in the wire",
+     "ok": false,
+     "why": "Electrons stay electrons. Opening the switch only breaks the circuit, so they stop drifting.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "The free electrons are always in the metal. A current is these electrons drifting round a complete circuit. Opening the switch breaks the circuit, so they stop drifting, but none are lost or used up.",
+   "key_terms": [
+    "electrons",
+    "current",
+    "circuit"
+   ],
+   "not_with": [
+    "S13-15",
+    "S13-16"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S13-63",
    "star": "S13",
    "spec": "P2.16",
@@ -3753,6 +3870,105 @@
    "not_with": [
     "S14-03",
     "S14-04"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S14-31",
+   "star": "S14",
+   "spec": "P2.20",
+   "type": "multi",
+   "pick": "all",
+   "level": 1,
+   "stem": "Which of these describe a voltage of 6 V? Choose all that apply.",
+   "options": [
+    {
+     "t": "6 joules per coulomb",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "12 J transferred when 2 C passes",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "6 coulombs per joule",
+     "ok": false,
+     "why": "That is upside down. Voltage is energy per charge: joules per coulomb."
+    },
+    {
+     "t": "6 J of energy transferred each second",
+     "ok": false,
+     "why": "Energy each second is power, in watts."
+    },
+    {
+     "t": "6 C of charge passing each second",
+     "ok": false,
+     "why": "Charge each second is current, in amperes."
+    }
+   ],
+   "feedback": "Voltage is the energy transferred per unit charge, so 6 V means 6 J for each coulomb, or 12 J for every 2 C.",
+   "key_terms": [
+    "voltage",
+    "volt"
+   ],
+   "not_with": [
+    "S14-05",
+    "S14-01",
+    "S14-81",
+    "S14-04"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S14-34",
+   "star": "S14",
+   "spec": "P2.20",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Cell X transfers 9 J to every 6 C of charge. Cell Y transfers 3 J to every 2 C of charge. How do their voltages compare?",
+   "options": [
+    {
+     "t": "They are the same",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "X's voltage is three times Y's",
+     "ok": false,
+     "why": "X moves three times as much charge too. Energy per coulomb: 9 ÷ 6 = 1.5 V and 3 ÷ 2 = 1.5 V.",
+     "cause": "application"
+    },
+    {
+     "t": "Y's voltage is bigger than X's",
+     "ok": false,
+     "why": "Work out the energy per coulomb for each: 9 ÷ 6 = 1.5 V and 3 ÷ 2 = 1.5 V.",
+     "cause": "application"
+    },
+    {
+     "t": "You need the current to compare them",
+     "ok": false,
+     "why": "Voltage is energy per coulomb, which these numbers give. The current isn't needed.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Voltage is the energy per coulomb. X: 9 ÷ 6 = 1.5 V. Y: 3 ÷ 2 = 1.5 V. They are the same.",
+   "key_terms": [
+    "voltage",
+    "energy",
+    "charge"
+   ],
+   "not_with": [
+    "S14-22"
    ],
    "use": [
     "check",
@@ -5966,6 +6182,191 @@
     "charge",
     "voltage"
    ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S14-32",
+   "star": "S14",
+   "spec": "P2.21",
+   "type": "columns",
+   "level": 1,
+   "stem": "What is the unit of each quantity? Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Energy",
+     "options": [
+      {
+       "t": "joule (J)",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "watt (W)",
+       "ok": false,
+       "why": "The watt is the unit of power. Energy is in joules.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "coulomb (C)",
+       "ok": false,
+       "why": "The coulomb is the unit of charge. Energy is in joules.",
+       "cause": "knowledge"
+      }
+     ]
+    },
+    {
+     "q": "Charge",
+     "options": [
+      {
+       "t": "coulomb (C)",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "ampere (A)",
+       "ok": false,
+       "why": "The ampere is the unit of current. Charge is in coulombs.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "joule (J)",
+       "ok": false,
+       "why": "The joule is the unit of energy. Charge is in coulombs.",
+       "cause": "knowledge"
+      }
+     ]
+    },
+    {
+     "q": "Voltage",
+     "options": [
+      {
+       "t": "volt (V)",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "ohm (Ω)",
+       "ok": false,
+       "why": "The ohm is the unit of resistance. Voltage is in volts.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "joule (J)",
+       "ok": false,
+       "why": "The joule is the unit of energy. Voltage is in volts, joules per coulomb.",
+       "cause": "knowledge"
+      }
+     ]
+    }
+   ],
+   "feedback": "Energy is in joules (J), charge in coulombs (C) and voltage in volts (V). 1 V = 1 J/C.",
+   "key_terms": [
+    "energy",
+    "charge",
+    "voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S14-33",
+   "star": "S14",
+   "spec": "P2.21",
+   "type": "numeric",
+   "level": 3,
+   "stem": "A {V} V battery transfers {E} J of energy to a lamp. The current in the lamp is {I} A. For how long is the lamp switched on?",
+   "unit": {
+    "show": "s"
+   },
+   "variants": [
+    {
+     "V": "12",
+     "E": "720",
+     "I": "2",
+     "Vn": 12,
+     "En": 720,
+     "In": 2.0,
+     "Qc": "60",
+     "ans": "30",
+     "answer": 30
+    },
+    {
+     "V": "6",
+     "E": "540",
+     "I": "1.5",
+     "Vn": 6,
+     "En": 540,
+     "In": 1.5,
+     "Qc": "90",
+     "ans": "60",
+     "answer": 60
+    },
+    {
+     "V": "9",
+     "E": "1080",
+     "I": "0.5",
+     "Vn": 9,
+     "En": 1080,
+     "In": 0.5,
+     "Qc": "120",
+     "ans": "240",
+     "answer": 240
+    },
+    {
+     "V": "12",
+     "E": "1440",
+     "I": "4",
+     "Vn": 12,
+     "En": 1440,
+     "In": 4.0,
+     "Qc": "120",
+     "ans": "30",
+     "answer": 30
+    },
+    {
+     "V": "3",
+     "E": "90",
+     "I": "0.25",
+     "Vn": 3,
+     "En": 90,
+     "In": 0.25,
+     "Qc": "30",
+     "ans": "120",
+     "answer": 120
+    },
+    {
+     "V": "6",
+     "E": "1800",
+     "I": "2.5",
+     "Vn": 6,
+     "En": 1800,
+     "In": 2.5,
+     "Qc": "300",
+     "ans": "120",
+     "answer": 120
+    }
+   ],
+   "feedback": "Find the charge first.\nE = Q × V\n{E} = Q × {V}\nQ = {En} ÷ {Vn}\nQ = {Qc} C\nQ = I × t\n{Qc} = {I} × t\nt = {Qc} ÷ {I}\nt = {ans} s",
+   "key_terms": [
+    "energy",
+    "charge",
+    "current"
+   ],
+   "tests": {
+    "wrong_from": [
+     "En/Vn",
+     "En/In",
+     "En*In/Vn",
+     "Vn*In"
+    ]
+   },
    "use": [
     "check",
     "fix"
@@ -8492,6 +8893,55 @@
     "voltage",
     "current",
     "resistance"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S15-34",
+   "star": "S15",
+   "spec": "P2.13",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A 10 Ω resistor and a 20 Ω resistor each have 6 V across them. How does the current in the 10 Ω resistor compare with the current in the 20 Ω resistor?",
+   "options": [
+    {
+     "t": "Twice as big",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Half as big",
+     "ok": false,
+     "why": "A bigger resistance lets less current through for the same voltage, so the 10 Ω resistor has more. It has 0.6 A and the 20 Ω resistor has 0.3 A.",
+     "cause": "application"
+    },
+    {
+     "t": "The same",
+     "ok": false,
+     "why": "The voltages are the same, but the resistances differ. The 10 Ω resistor has 0.6 A and the 20 Ω resistor has 0.3 A.",
+     "cause": "application"
+    },
+    {
+     "t": "Four times as big",
+     "ok": false,
+     "why": "Half the resistance gives twice the current, not four times. The 10 Ω resistor has 0.6 A and the 20 Ω resistor has 0.3 A.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "For the 10 Ω resistor:\nV = I × R\n6 = I × 10\nI = 6 ÷ 10\nI = 0.6 A\nFor the 20 Ω resistor:\nV = I × R\n6 = I × 20\nI = 6 ÷ 20\nI = 0.3 A\nThe current in the 10 Ω resistor is twice as big.",
+   "key_terms": [
+    "resistance",
+    "current",
+    "voltage"
+   ],
+   "not_with": [
+    "S15-32",
+    "S15-06",
+    "S15-01"
    ],
    "use": [
     "check",
@@ -14649,6 +15099,71 @@
    "source": "original"
   },
   {
+   "id": "S18-33",
+   "star": "S18",
+   "spec": "P2.8",
+   "type": "columns",
+   "level": 3,
+   "stem": "A lamp and a resistor are in series with a 6 V battery. The lamp's filament breaks. An ammeter is in the circuit, and a voltmeter is across the broken lamp. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "Ammeter",
+     "options": [
+      {
+       "t": "0 A",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Same as before",
+       "ok": false,
+       "why": "A broken filament leaves a gap in the only path, so no current can flow anywhere.",
+       "cause": "application"
+      },
+      {
+       "t": "More than before",
+       "ok": false,
+       "why": "A gap stops all current in a series circuit.",
+       "cause": "application"
+      }
+     ]
+    },
+    {
+     "q": "Voltmeter",
+     "options": [
+      {
+       "t": "6 V",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "0 V",
+       "ok": false,
+       "why": "With no current, the resistor has no voltage across it, so all 6 V appears across the gap.",
+       "cause": "application"
+      },
+      {
+       "t": "3 V",
+       "ok": false,
+       "why": "With no current, nothing is shared. All 6 V of the battery appears across the gap.",
+       "cause": "application"
+      }
+     ]
+    }
+   ],
+   "feedback": "The gap stops the current everywhere in the series circuit, so the ammeter reads 0 A. With no current, the resistor has no voltage across it, so the full 6 V of the battery appears across the gap in the lamp.",
+   "key_terms": [
+    "series",
+    "current",
+    "voltage"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S18-64",
    "star": "S18",
    "spec": "P2.8",
@@ -16299,6 +16814,107 @@
     3,
     5,
     6
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S18-31",
+   "star": "S18",
+   "spec": "P2.19",
+   "type": "mcq",
+   "level": 1,
+   "stem": "Three identical lamps are connected in series with a 6 V battery. What is the voltage across each lamp?",
+   "options": [
+    {
+     "t": "2 V",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "6 V",
+     "ok": false,
+     "why": "In series, the battery's voltage is shared between the lamps. Each identical lamp gets a third of 6 V.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "3 V",
+     "ok": false,
+     "why": "That shares 6 V between two lamps. There are three, so each gets 6 ÷ 3 = 2 V.",
+     "cause": "application"
+    },
+    {
+     "t": "18 V",
+     "ok": false,
+     "why": "The voltages across the lamps add up to the battery's 6 V. They can't be bigger than it.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "In series, the voltages across the components add up to the supply voltage. Three identical lamps share it equally: 6 ÷ 3 = 2 V each.",
+   "key_terms": [
+    "series",
+    "voltage"
+   ],
+   "not_with": [
+    "S18-28",
+    "S18-29"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S18-32",
+   "star": "S18",
+   "spec": "P2.19",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "A 10 Ω resistor and a 30 Ω resistor are in series with an 8 V battery. Which of these are true? Choose all that apply.",
+   "options": [
+    {
+     "t": "The current is 0.2 A",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The voltage across the 30 Ω resistor is 6 V",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Each resistor has 4 V across it",
+     "ok": false,
+     "why": "The voltage is shared in proportion to the resistance, so the 30 Ω resistor has three times as much."
+    },
+    {
+     "t": "The current is bigger in the 10 Ω resistor",
+     "ok": false,
+     "why": "In series, the current is the same everywhere."
+    },
+    {
+     "t": "The total resistance is 20 Ω",
+     "ok": false,
+     "why": "In series, resistances add: 10 + 30 = 40 Ω."
+    }
+   ],
+   "feedback": "R = 10 + 30\nR = 40 Ω\nV = I × R\n8 = I × 40\nI = 8 ÷ 40\nI = 0.2 A\nFor the 30 Ω resistor:\nV = I × R\nV = 0.2 × 30\nV = 6 V",
+   "key_terms": [
+    "series",
+    "resistance",
+    "current",
+    "voltage"
+   ],
+   "not_with": [
+    "S18-21",
+    "S18-22",
+    "S18-83",
+    "S18-84"
    ],
    "use": [
     "check",
@@ -31044,6 +31660,125 @@
    "route": "4PH1"
   },
   {
+   "id": "S72-47",
+   "star": "S72",
+   "spec": "P2.27",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A tanker lorry is connected to the ground by a metal wire while it unloads fuel. Charge is still transferred as the fuel flows. Why is there no spark?",
+   "options": [
+    {
+     "t": "The wire lets the charge flow to the ground",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The wire stops the fuel rubbing on the hose",
+     "ok": false,
+     "why": "The fuel still rubs on the hose, so charge is still transferred. The wire carries that charge away.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "The wire changes the charge into thermal energy",
+     "ok": false,
+     "why": "Charge is not changed into anything. It flows along the wire to the ground.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "The wire gives the lorry the same charge as the fuel",
+     "ok": false,
+     "why": "The aim is no charge at all. The wire lets the charge flow away, so no large voltage builds up.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Earthing gives the charge a path to the ground. It flows away as fast as it builds up, so no large voltage builds up and no spark jumps.",
+   "key_terms": [
+    "earthing",
+    "spark",
+    "static charge"
+   ],
+   "not_with": [
+    "S72-03",
+    "S72-04",
+    "S72-07"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S72-48",
+   "star": "S72",
+   "spec": "P2.27",
+   "type": "columns",
+   "level": 2,
+   "stem": "In a flour mill, fine flour dust is blown along a plastic pipe. Choose one answer in each column.",
+   "columns": [
+    {
+     "q": "What charges the dust",
+     "options": [
+      {
+       "t": "Friction",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Magnetism",
+       "ok": false,
+       "why": "Magnetism plays no part. Charge builds up when two materials rub together.",
+       "cause": "knowledge"
+      },
+      {
+       "t": "Gravity",
+       "ok": false,
+       "why": "Gravity pulls the dust down, but it doesn't move charge. Rubbing on the pipe does.",
+       "cause": "knowledge"
+      }
+     ]
+    },
+    {
+     "q": "A safer pipe",
+     "options": [
+      {
+       "t": "Earthed metal",
+       "ok": true,
+       "why": ""
+      },
+      {
+       "t": "Unearthed metal",
+       "ok": false,
+       "why": "Charge still builds up on a metal pipe if it has no path to the ground. It must be earthed.",
+       "cause": "application"
+      },
+      {
+       "t": "Thicker plastic",
+       "ok": false,
+       "why": "Thicker plastic still insulates, so charge still builds up on it.",
+       "cause": "application"
+      }
+     ]
+    }
+   ],
+   "feedback": "Dust rubbing on the pipe transfers charge, and an insulating pipe keeps it. A spark could make the dust explode. An earthed metal pipe lets the charge flow away to the ground.",
+   "key_terms": [
+    "static charge",
+    "earthing",
+    "spark"
+   ],
+   "not_with": [
+    "S72-08"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
    "id": "S72-61",
    "star": "S72",
    "spec": "P2.27",
@@ -32287,6 +33022,109 @@
    "not_with": [
     "S72-31",
     "S72-37"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S72-49",
+   "star": "S72",
+   "spec": "P2.28",
+   "type": "mcq",
+   "level": 3,
+   "stem": "In a photocopier, one part of the drum is left with no charge at all. What does that part look like on the copy?",
+   "options": [
+    {
+     "t": "White, because no toner sticks there",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Black, because toner sticks there most",
+     "ok": false,
+     "why": "Toner is attracted only to charged parts of the drum. With no charge, nothing pulls the toner on.",
+     "cause": "application"
+    },
+    {
+     "t": "Grey, because toner sticks there weakly",
+     "ok": false,
+     "why": "With no charge there is no attraction at all, so no toner sticks and the paper stays white.",
+     "cause": "application"
+    },
+    {
+     "t": "Smudged, because the paper is repelled",
+     "ok": false,
+     "why": "The paper still touches the drum. That part simply carries no toner to it.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "Toner is charged, and it is attracted only to charged parts of the drum. A part with no charge picks up no toner, so that part of the copy stays white.",
+   "key_terms": [
+    "photocopier",
+    "toner",
+    "attraction"
+   ],
+   "not_with": [
+    "S72-20",
+    "S72-21",
+    "S72-92"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "route": "4PH1"
+  },
+  {
+   "id": "S72-50",
+   "star": "S72",
+   "spec": "P2.28",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "In an inkjet printer, each ink drop is given a charge before it passes between two charged plates. Which of these does the drop's charge affect? Choose all that apply.",
+   "options": [
+    {
+     "t": "How far the drop moves to the side",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Which plate the drop moves towards",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "The colour of the drop",
+     "ok": false,
+     "why": "The colour comes from the ink. Charge only changes the force from the plates."
+    },
+    {
+     "t": "The speed the drop leaves the nozzle",
+     "ok": false,
+     "why": "The drop leaves the nozzle before the plates act on it. Charge changes the sideways force."
+    },
+    {
+     "t": "The mass of the drop",
+     "ok": false,
+     "why": "Charging moves a few electrons. Their mass is far too small to matter."
+    }
+   ],
+   "feedback": "The plates push or pull on a charged drop. A bigger charge means a bigger force, so the drop moves further to the side. The sign of the charge decides which plate it moves towards.",
+   "key_terms": [
+    "inkjet printer",
+    "charge",
+    "deflection"
+   ],
+   "not_with": [
+    "S72-29",
+    "S72-27",
+    "S72-28"
    ],
    "use": [
     "check",

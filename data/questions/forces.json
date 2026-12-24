@@ -2281,6 +2281,192 @@
    "source": "original"
   },
   {
+   "id": "S1-38",
+   "star": "S1",
+   "spec": "P1.13",
+   "type": "mcq",
+   "level": 2,
+   "stem": "A runner goes once round a 400 m track and finishes where she started. Which is true?",
+   "options": [
+    {
+     "t": "Distance 400 m, displacement zero",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Distance 400 m, displacement 400 m",
+     "ok": false,
+     "why": "Displacement is how far she ends up from the start, in a direction. She ends at the start, so it is zero.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Distance zero, displacement 400 m",
+     "ok": false,
+     "why": "That is the wrong way round. Distance counts the whole 400 m run; displacement is from start to finish.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Distance zero, displacement zero",
+     "ok": false,
+     "why": "She did run 400 m. Distance is a scalar that counts the whole path.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Distance is a scalar: the whole length of the path, 400 m. Displacement is a vector: how far, and in which direction, she ends up from the start. She ends at the start, so it is zero.",
+   "key_terms": [
+    "distance",
+    "displacement",
+    "scalar",
+    "vector"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-39",
+   "star": "S1",
+   "spec": "P1.13",
+   "type": "multi",
+   "pick": "all",
+   "level": 2,
+   "stem": "Two cars have the same velocity. Which of these must be true? Choose all that apply.",
+   "options": [
+    {
+     "t": "They have the same speed",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They are moving in the same direction",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "They have the same mass",
+     "ok": false,
+     "why": "Velocity says nothing about mass."
+    },
+    {
+     "t": "They are in the same place",
+     "ok": false,
+     "why": "Two cars can move at the same velocity in different places, such as in two lanes."
+    },
+    {
+     "t": "They have travelled the same distance",
+     "ok": false,
+     "why": "Velocity is how fast and which way now. It doesn't tell you how far each car has gone."
+    }
+   ],
+   "feedback": "Velocity is speed in a given direction. The same velocity means the same speed and the same direction.",
+   "key_terms": [
+    "velocity",
+    "speed",
+    "vector"
+   ],
+   "not_with": [
+    "S1-12",
+    "S1-36"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-41",
+   "star": "S1",
+   "spec": "P1.13",
+   "type": "mcq",
+   "level": 3,
+   "stem": "Temperature can be written with a minus sign, such as −5 °C. Is temperature a vector?",
+   "options": [
+    {
+     "t": "No: −5 °C means colder than zero, not a direction",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Yes: the minus sign gives its direction",
+     "ok": false,
+     "why": "The minus sign means colder than 0 °C. Temperature has no direction in space.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Yes: anything that can be negative is a vector",
+     "ok": false,
+     "why": "A scalar can be negative too. A vector has a direction in space, which temperature doesn't.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "No: temperature is too small to have a direction",
+     "ok": false,
+     "why": "Size has nothing to do with it. Temperature has no direction in space, whatever its value.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "A vector has a size and a direction in space. A minus sign on a temperature means below 0 °C, not a direction, so temperature is a scalar.",
+   "key_terms": [
+    "scalar",
+    "vector"
+   ],
+   "not_with": [
+    "S1-18"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-42",
+   "star": "S1",
+   "spec": "P1.13",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A car is moving forwards and slowing down. Which way does its acceleration act?",
+   "options": [
+    {
+     "t": "Backwards, opposite to its velocity",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Forwards, the way the car is moving",
+     "ok": false,
+     "why": "Forwards acceleration would make the car go faster. It is slowing down, so the acceleration acts backwards.",
+     "cause": "application"
+    },
+    {
+     "t": "It has no direction, because it is negative",
+     "ok": false,
+     "why": "Acceleration is a vector, so it always has a direction. Negative here means backwards.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Upwards, away from the road",
+     "ok": false,
+     "why": "The change in velocity is along the road. Slowing down means the acceleration acts backwards.",
+     "cause": "application"
+    }
+   ],
+   "feedback": "Acceleration is a vector. A car slowing down while moving forwards has its velocity getting smaller, so its acceleration acts backwards, opposite to its velocity.",
+   "key_terms": [
+    "acceleration",
+    "vector",
+    "velocity"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S1-61",
    "star": "S1",
    "spec": "P1.13",
@@ -3534,6 +3720,54 @@
    "not_with": [
     "S1-27",
     "S1-32"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S1-40",
+   "star": "S1",
+   "spec": "P1.14",
+   "type": "mcq",
+   "level": 3,
+   "stem": "A box is pushed to the right with a force of 30 N. A friction force of 30 N acts on it. A student says the two forces are the same. What is wrong?",
+   "options": [
+    {
+     "t": "They are the same size but act in opposite directions",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Friction is a scalar, so it can't be compared",
+     "ok": false,
+     "why": "Friction is a force, so it is a vector, with a size and a direction.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Forces only have a direction while the box moves",
+     "ok": false,
+     "why": "A force always has a direction, whether or not the box moves.",
+     "cause": "knowledge"
+    },
+    {
+     "t": "Friction is always smaller than the push",
+     "ok": false,
+     "why": "Friction can equal the push. Here both are 30 N.",
+     "cause": "knowledge"
+    }
+   ],
+   "feedback": "Force is a vector, so a force is only fully described by its size and its direction. These forces have the same size, 30 N, but friction acts to the left, against the push.",
+   "key_terms": [
+    "force",
+    "vector",
+    "direction"
+   ],
+   "not_with": [
+    "S1-25",
+    "S1-29"
    ],
    "use": [
     "check",

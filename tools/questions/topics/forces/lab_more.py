@@ -314,3 +314,46 @@ mcq("S3-40", "P1.3", 3, "Cars P and Q have straight lines on a distance-time gra
      o("50 m", why="That halves Q's distance instead of doubling it. A steeper line means a faster car.", cause="knowledge")],
     "Twice as steep means twice the speed.\nQ: 300 ÷ 60 = 5 m/s\nP: 2 × 5 = 10 m/s\nIn 20 s, P goes 10 × 20 = 200 m.",
     ["gradient", "speed", "distance-time graph"], not_with=["S3-10", "S3-37"])
+
+
+# ---------------- 24 Dec evening: more S1 retake questions for the lab test ----------------
+mcq("S1-38", "P1.13", 2, "A runner goes once round a 400 m track and finishes where she started. Which is true?",
+    [o("Distance 400 m, displacement zero", True),
+     o("Distance 400 m, displacement 400 m", why="Displacement is how far she ends up from the start, in a direction. She ends at the start, so it is zero.", cause="knowledge"),
+     o("Distance zero, displacement 400 m", why="That is the wrong way round. Distance counts the whole 400 m run; displacement is from start to finish.", cause="knowledge"),
+     o("Distance zero, displacement zero", why="She did run 400 m. Distance is a scalar that counts the whole path.", cause="knowledge")],
+    "Distance is a scalar: the whole length of the path, 400 m. Displacement is a vector: how far, and in which direction, she ends up from the start. She ends at the start, so it is zero.",
+    ["distance", "displacement", "scalar", "vector"])
+
+multi("S1-39", "P1.13", 2, "Two cars have the same velocity. Which of these must be true? Choose all that apply.",
+      [o("They have the same speed", True),
+       o("They are moving in the same direction", True),
+       o("They have the same mass", why="Velocity says nothing about mass."),
+       o("They are in the same place", why="Two cars can move at the same velocity in different places, such as in two lanes."),
+       o("They have travelled the same distance", why="Velocity is how fast and which way now. It doesn't tell you how far each car has gone.")],
+      "Velocity is speed in a given direction. The same velocity means the same speed and the same direction.",
+      ["velocity", "speed", "vector"], not_with=["S1-12", "S1-36"])
+
+mcq("S1-40", "P1.14", 3, "A box is pushed to the right with a force of 30 N. A friction force of 30 N acts on it. A student says the two forces are the same. What is wrong?",
+    [o("They are the same size but act in opposite directions", True),
+     o("Friction is a scalar, so it can't be compared", why="Friction is a force, so it is a vector, with a size and a direction.", cause="knowledge"),
+     o("Forces only have a direction while the box moves", why="A force always has a direction, whether or not the box moves.", cause="knowledge"),
+     o("Friction is always smaller than the push", why="Friction can equal the push. Here both are 30 N.", cause="knowledge")],
+    "Force is a vector, so a force is only fully described by its size and its direction. These forces have the same size, 30 N, but friction acts to the left, against the push.",
+    ["force", "vector", "direction"], not_with=["S1-25", "S1-29"])
+
+mcq("S1-41", "P1.13", 3, "Temperature can be written with a minus sign, such as −5 °C. Is temperature a vector?",
+    [o("No: −5 °C means colder than zero, not a direction", True),
+     o("Yes: the minus sign gives its direction", why="The minus sign means colder than 0 °C. Temperature has no direction in space.", cause="knowledge"),
+     o("Yes: anything that can be negative is a vector", why="A scalar can be negative too. A vector has a direction in space, which temperature doesn't.", cause="knowledge"),
+     o("No: temperature is too small to have a direction", why="Size has nothing to do with it. Temperature has no direction in space, whatever its value.", cause="knowledge")],
+    "A vector has a size and a direction in space. A minus sign on a temperature means below 0 °C, not a direction, so temperature is a scalar.",
+    ["scalar", "vector"], not_with=["S1-18"])
+
+mcq("S1-42", "P1.13", 3, "A car is moving forwards and slowing down. Which way does its acceleration act?",
+    [o("Backwards, opposite to its velocity", True),
+     o("Forwards, the way the car is moving", why="Forwards acceleration would make the car go faster. It is slowing down, so the acceleration acts backwards.", cause="application"),
+     o("It has no direction, because it is negative", why="Acceleration is a vector, so it always has a direction. Negative here means backwards.", cause="knowledge"),
+     o("Upwards, away from the road", why="The change in velocity is along the road. Slowing down means the acceleration acts backwards.", cause="application")],
+    "Acceleration is a vector. A car slowing down while moving forwards has its velocity getting smaller, so its acceleration acts backwards, opposite to its velocity.",
+    ["acceleration", "vector", "velocity"])
