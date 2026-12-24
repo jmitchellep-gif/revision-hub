@@ -67,7 +67,8 @@
     'm/s': ['m/s', 'ms-1', 'ms^-1', 'metrespersecond', 'meterspersecond'], N: ['N', 'newton', 'newtons'], g: ['g', 'gram', 'grams', 'gramme', 'grammes', 'gm'],
     m: ['m', 'metre', 'metres', 'meter', 'meters'], J: ['J', 'joule', 'joules'], cm: ['cm', 'centimetre', 'centimetres', 'centimeter', 'centimeters'],
     kPa: ['kPa', 'kilopascal', 'kilopascals'], Hz: ['Hz', 'hertz'], A: ['A', 'amp', 'amps', 'ampere', 'amperes'], V: ['V', 'volt', 'volts'],
-    s: ['s', 'sec', 'secs', 'second', 'seconds'], ms: ['ms', 'millisecond', 'milliseconds'], kg: ['kg', 'kilogram', 'kilograms'] };
+    s: ['s', 'sec', 'secs', 'second', 'seconds'], ms: ['ms', 'millisecond', 'milliseconds'], kg: ['kg', 'kilogram', 'kilograms'],
+    '°': ['°', 'º', 'deg', 'degree', 'degrees'], '%': ['%', 'percent', 'per cent', 'percentage'] };
   function readAns(s, unit) {
     s = String(s || '').replace(/[\u00a0\u202f]/g, ' ').trim().replace(/−/g, '-');
     s = s.replace(/^(-?\d{1,3})((?:[ ,]\d{3})+)(?!\d)/, (all, a, b) => a + b.replace(/[ ,]/g, ''));   // 4,400 and 4 400 are thousands
@@ -290,9 +291,9 @@
   function fbOf(it, a) {
     if (!a && a !== 0) return '';
     const ok = right(it, a), say = it.type === 'choice' && !it.spot ? it.opts.find(o => o.k === it.answer).why || (ok ? it.say : '') : it.say;
-    return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + ans(it) : '')) +
+    const slip = it.type === 'choice' && !ok && !it.spot ? it.opts.find(o => o.k === a).why : '';   // a wrong pick's slip sits in the same box, so the page still fits
+    return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + ans(it) : ''), slip) +
       (it.type === 'num' && wrongUnit(it, a) ? '<p class="say">The unit is ' + esc(it.unit) + ', not ' + esc(readAns(a, it.unit).typed) + '.</p>' : '') +
-      (it.type === 'choice' && !ok && !it.spot ? '<p class="say">' + nb(it.opts.find(o => o.k === a).why) + '.</p>' : '') +
       (!ok && it.type === 'choice' && !it.spot || !say ? '' : '<p class="say">' + nb(say) + '</p>') +
       (it.work ? '<div class="work" data-check="working">' + it.work.map(w => '<div class="wl"><span class="wlhs">' + sup(esc(w[0])) + '</span><span class="weq">=</span><span class="wr">' + sup(esc(w[1])) + '</span></div>').join('') + '</div>' : '');   // a wrong pick gets one sentence, its slip; the figure shows the right reading
   }
@@ -307,10 +308,10 @@
   function stemHTML(t) { return sup(esc(t)).replace(/⟦(.*?)⟧/g, '<span class="eqn">$1</span>').replace(/(\d) (?=[A-Za-zΩ°µ])/g, '$1\u00a0'); }
   /** a number never parts from its unit at the end of a line */
   function nb(t) {
-    return sup(esc(t)).replace(/\(?\d[\d.]*\)?(?: [+−×÷=] \(?\d[\d.]*\)?)+(?: [A-Za-zΩ°/]+(?=[.,]|$))?/g, m => '<span class="eqn">' + m + '</span>')   // a sum never breaks (T4)
+    return sup(esc(t)).replace(/\S+(?: [+−×÷=] \S+)+/g, m => '<span class="eqn">' + m + '</span>')   // an equation or a sum never breaks (T4), in words too: amp × second
       .replace(/(\d) (?=[A-Za-zΩ°])/g, '$1\u00a0');
   }
-  function fb(ok, word) { return '<p class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? I.ok : I.no) + '<span>' + esc(word) + '</span></p>'; }
+  function fb(ok, word, slip) { return '<p class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? I.ok : I.no) + '<span>' + esc(word) + (slip ? '<span class="slip">' + nb(slip) + '.</span>' : '') + '</span></p>'; }
 
   /* Learn steps 3 to 5: Recognise, Spot the error and Do it, one question at a time with feedback after each */
   function practice() {

@@ -231,3 +231,8 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .stw.red{background:var(--del);border-color:var(--del);color:var(--done-ink)} .stw.red span{color:var(--done-ink)}
 .stw:focus-visible{outline:3px solid var(--dash-now);outline-offset:2px}
 #stopCard h2{margin:0;font:800 24px var(--font-head);color:var(--lt-ink)}
+
+/* a wrong pick's slip in the verdict box; a line of working never breaks */
+.fb .slip{display:block;font-weight:400;color:var(--ink)} .fb .slip .eqn{white-space:nowrap}
+.work .wr{white-space:nowrap}
+.fbw .work{line-height:1.3}

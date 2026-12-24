@@ -81,7 +81,7 @@ if (JSON.stringify(window.COSMOS_SKILL_READY) !== JSON.stringify(builtQs)) bad.p
 function itemOK(it, pt, w) { n++;
   if (!it.id || it.id.indexOf(pt + '-') !== 0) bad.push(w + ' question without its id: ' + it.stem);
   if (it.type === 'num') { const a = String(it.answer); if (/e/.test(a) || a.replace(/[-.]/g, '').length > 7 || !isFinite(it.answer)) bad.push(w + ' answer too long to type: ' + a);
-    if (it.work && it.work[2] && it.work[2][1].replace(/\u00a0/g, '').split(' ')[0] !== a) bad.push(w + ' working ends on another value: ' + it.stem); }
+    if (it.work && it.work.length > 1 && it.work[it.work.length - 1][1].replace(/\u00a0/g, '').split(' ')[0].replace(/[%°]$/, '').replace('−', '-') !== a) bad.push(w + ' working ends on another value: ' + it.stem); }
   else { const t = it.opts.map((o) => o.fig); if (new Set(t).size < t.length) bad.push(w + ' two choices the same: ' + it.stem); ckKeys[it.answer] = (ckKeys[it.answer] || 0) + 1;
     if (it.opts.some((o) => o.k !== it.answer && !o.why)) bad.push(w + ' a wrong choice with no reason: ' + it.stem); }
   if (it.stem.replace(/[⟦⟧]/g, '').length > 90) bad.push(w + ' question too long: ' + it.stem);
@@ -95,9 +95,9 @@ for (const id of builtQs) {
     if (its.length !== want) bad.push(w + ' has ' + its.length + ' questions, not ' + want);
     if (new Set(its.map((it) => it.stem)).size < its.length) bad.push(w + ' repeats a question');
     if (its.some((it) => K.points.indexOf(it.id.split('-')[0]) < 0)) bad.push(w + ' has a question from another star');
-    if (K.points.some((p) => !its.some((it) => it.id.split('-')[0] === p))) bad.push(w + ' leaves out a skill point');
-    if (its.filter((it) => it.type === 'choice').length > Math.ceil(want * 0.4)) bad.push(w + ' has too many choice questions');
-    const ids = {}; its.forEach((it) => { ids[it.id] = (ids[it.id] || 0) + 1; }); if (Object.values(ids).some((c) => c > 2)) bad.push(w + ' asks one kind of question three times');
+    if (want >= K.points.length && K.points.some((p) => !its.some((it) => it.id.split('-')[0] === p))) bad.push(w + ' leaves out a skill point');
+    if (its.filter((it) => it.type === 'choice').length > Math.ceil(want * ((K.o || {}).choice || 0.4))) bad.push(w + ' has too many choice questions');
+    const ids = {}; its.forEach((it) => { ids[it.id] = (ids[it.id] || 0) + 1; }); if (Object.values(ids).some((c) => c > ((K.o || {}).idCap || 2))) bad.push(w + ' asks one kind of question too often');
     its.forEach((it) => itemOK(it, it.id.split('-')[0], w));
   }
 }
@@ -106,5 +106,7 @@ const rt = ranks[0] + ranks[1] + ranks[2];
 if (rt && ranks.some((c) => c / rt < 0.25)) bad.push('Recognise: the right answer is not spread over smallest/middle/largest ' + ranks.join('/'));
 if (['A', 'B', 'C'].some((k) => !keys[k])) bad.push('Spot the error: the right choice is never ' + JSON.stringify(keys));
 console.log(n + ' items checked, ' + bad.length + ' problems (Recognise right answer smallest/middle/largest: ' + ranks.join('/') + '; Spot key A/B/C: ' + ['A', 'B', 'C'].map((k) => keys[k] || 0).join('/') + ')');
-bad.slice(0, 20).forEach((b) => console.log('  ' + b));
+const kinds = {}; bad.forEach((b) => { const k = b.replace(/ seed \d+/, '').replace(/: .*/, ''); kinds[k] = (kinds[k] || 0) + 1; });
+Object.keys(kinds).slice(0, 30).forEach((k) => console.log('  ' + kinds[k] + ' × ' + k));
+bad.slice(0, 8).forEach((b) => console.log('  e.g. ' + b));
 process.exit(bad.length ? 1 : 0);
