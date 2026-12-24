@@ -193,6 +193,22 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - Changed for every lab except Radioactivity: Learn's "right first time" no longer counts a second try; `APART` in `core/star-tests.js` can name a whole family of quiz questions (S23-10) or one version (S23-10b).
 - Known: at 0.5 Hz the wavelength arrow moves between crests, troughs and the middle line, because only one wave fits.
 
+## Wave basics, new version (preview, 24 Dec 2026)
+
+John, 24 Dec: the Radioactivity Lab is good and the other simulations "are nowhere near good enough yet". Get one right, then copy the format. This is that one: `waves-lab-preview.html#sim=wav` (`waves/wave-basics.js`, pictures in `waves/wave-bench.js`). The live Waves Lab is unchanged until he says yes.
+
+The format, to copy to the other simulations once he agrees:
+- One scene fills the lab bench. No boxes round the picture. A graph opens under the picture, lined up with it, only when chosen.
+- Things move by dragging in the picture (the amber marker, two measuring lines). A small tag with ↔ and the value shows what can be dragged.
+- Measure and Slow are buttons above the picture, as ×1, ×10 and ×60 are in Penetration.
+- It starts at rest. The wave leaves the motor and travels, and a counter shows how many waves pass the marker.
+- 8 information cards, each with its own small drawing. The Learn pop-ups use the same drawings.
+- 14 Learn steps (it was 10), with things to drag and measure. The value asked for is hidden from the sliders.
+- The Radioactivity Lab's text and colours, sentence case, and a side list with icons and short names (the full star name is the hover name).
+Ours: the choices above; all waves at 1.2 m/s; frequency in steps of 0.1 Hz; the count starts again when the wave or the marker changes; no results table here, because Wave equations is where students record and plot.
+Waiting for ChatGPT: motor, stand and rail, water tank, duck. Not done: an Easier level, which only the Radioactivity Lab has.
+On a phone an answer choice must not contain bold words: each piece of text becomes its own column.
+
 ## Questions on a phone (24 Dec 2026)
 
 - `core/phone-check.css` and `core/phone-check.js`, used by every lab except Radioactivity. During a Check question the order is question, picture, answers; the lab's name, sections and test menu go underneath, and a picture takes only the height that is left. Cards with no picture behind them (`boardB0`) lose the board.

@@ -296,6 +296,7 @@ Waves Lab (24 Dec) needs these, in the same style. The page draws every wave, ar
 | What | Where | Now | What it needs | Status |
 | --- | --- | --- | --- | --- |
 | Motor with a moving arm | Wave basics | Stand-in drawn in code (`wvScene`) | Seen from the side; the arm is a separate piece that the page moves | For ChatGPT, after 29 Dec |
+| Stand, rail and water tank | Wave basics, new version | Stand-in drawn in code (`wbRope`, `wbSpring`, `wbPond` in `waves/wave-bench.js`) | Stand and rail from the side; a glass tank seen from slightly above. The page draws the rope, the spring and all the water | For ChatGPT, after 29 Dec |
 | Duck, side view and from above | Wave basics | Stand-in drawn in code (`wvDuck`) | Two pictures of the same toy duck; the waterline is level in the side view | For ChatGPT, after 29 Dec |
 | Metre rule | Wave basics, Wave equations | Stand-in drawn in code (`wvRule`) | Blank rule; the page adds the marks and numbers | For ChatGPT, after 29 Dec |
 | Ripple tank frame and dipper | Wave equations | Stand-in drawn in code (`weScene`) | Seen from above; plain water, no ripples | For ChatGPT, after 29 Dec |

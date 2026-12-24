@@ -183,6 +183,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 22 Dec | For every strand: a fresh reviewer checks anything new, and it reaches John only once the fault list is clear; an automatic layout check on every page at every size; one shared list of his corrections (`docs/standards/corrections.md`) |
 | 22 Dec | A full check of everything today, later in the day |
 | 23 Dec | John, Claude and ChatGPT have set roles, and design work goes through `design-collaboration/`. Decisions agreed there are in `design-collaboration/decisions.md`. Claude's own dashboard design is paused. The roles are in `CLAUDE.md`, on John's yes |
+| 24 Dec | Get one simulation right first, then copy its format to the others. The Radioactivity Lab is good; the other simulations are not good enough yet. We make small design choices ourselves and list them here or in the plan. First one: Wave basics (details in `docs/labs-plan.md`, "Wave basics, new version") |
 
 **Course, stars and ratings**
 
