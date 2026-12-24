@@ -168,6 +168,7 @@
   };
 
 
+const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most two decimal places, so the exact answer can be typed
   /* ---- S1.11 rearranging with squares and roots ---- */
   // KE = ½ × m × v² and v² = u² + (2 × a × s), from the 4PH1 equation sheet
   C['S1.11'] = {
@@ -176,18 +177,18 @@
       keM(r) {
         const m = pick(r, [0.5, 2, 4, 5, 10, 50, 800]), v = pick(r, [2, 3, 4, 5, 6, 10, 20]), E = sf(0.5 * m * v * v, 6);
         if (!typable(E)) return this.keM(r);
-        return { key: 'ke' + E + ',' + v, group: 'KE', id: 'S1.11-ke-m', type: 'num', stem: '⟦KE = ½ × m × v²⟧. Find m when ⟦KE = ' + num(E) + ' J⟧ and ⟦v = ' + num(v) + ' m/s⟧.',
+        return { key: 'ke' + m + ',' + v, group: 'KE', id: 'S1.11-ke-m', type: 'num', stem: '⟦KE = ½ × m × v²⟧. Find m when ⟦KE = ' + num(E) + ' J⟧ and ⟦v = ' + num(v) + ' m/s⟧.',
           unit: 'kg', answer: m, say: '', work: [['m', '(2 × KE) ÷ v²'], ['m', '(2 × ' + num(E) + ') ÷ ' + num(v) + '²'], ['m', num(m) + ' kg']] };
       },
       keV(r) {
         const m = pick(r, [2, 4, 5, 10, 50, 800]), v = pick(r, [2, 3, 4, 5, 6, 10, 20]), E = sf(0.5 * m * v * v, 6);
         if (!typable(E)) return this.keV(r);
-        return { key: 'ke' + E + ',' + m, group: 'KE', id: 'S1.11-ke-v', type: 'num', stem: '⟦KE = ½ × m × v²⟧. Find v when ⟦KE = ' + num(E) + ' J⟧ and ⟦m = ' + num(m) + ' kg⟧.',
+        return { key: 'ke' + m + ',' + v, group: 'KE', id: 'S1.11-ke-v', type: 'num', stem: '⟦KE = ½ × m × v²⟧. Find v when ⟦KE = ' + num(E) + ' J⟧ and ⟦m = ' + num(m) + ' kg⟧.',
           unit: 'm/s', answer: v, say: '', work: [['v', '√((2 × KE) ÷ m)'], ['v', '√((2 × ' + num(E) + ') ÷ ' + num(m) + ')'], ['v', num(v) + ' m/s']] };
       },
       v2v(r) {
         const u = pick(r, [0, 2, 3, 4, 5, 6]), v = pick(r, [8, 10, 12, 15, 20].filter(x => x > u)), a = pick(r, [0.5, 1, 2, 4, 5]), s = sf((v * v - u * u) / (2 * a), 6);
-        if (!typable(s) || String(s).length > 5) return this.v2v(r);
+        if (!typable(s) || !dp2(s)) return this.v2v(r);
         return { key: 'v2' + [u, a, v].join(), group: 'V2', id: 'S1.11-v2-v', type: 'num', stem: '⟦v² = u² + (2 × a × s)⟧. Find v when ⟦u = ' + num(u) + ' m/s⟧, ⟦a = ' + num(a) + ' m/s²⟧ and ⟦s = ' + num(s) + ' m⟧.',
           unit: 'm/s', answer: v, say: '', work: [['v', '√(u² + (2 × a × s))'], ['v', '√(' + num(u) + '² + (2 × ' + num(a) + ' × ' + num(s) + '))'], ['v', num(v) + ' m/s']] };
       },
@@ -222,7 +223,7 @@
       },
       v2s(r) {
         const u = pick(r, [0, 2, 4, 5, 10]), a = pick(r, [0.5, 2, 4, 5, 10]), v = pick(r, [6, 8, 10, 12, 20, 30].filter(x => x > u)), s = sf((v * v - u * u) / (2 * a), 6);
-        if (!typable(s) || String(s).length > 6) return this.v2s(r);
+        if (!typable(s) || !dp2(s)) return this.v2s(r);
         return { key: 'v2' + [u, a, v].join(), group: 'V2', id: 'S1.12-v2-s', type: 'num', stem: '⟦v² = u² + (2 × a × s)⟧. Find s when ⟦v = ' + num(v) + ' m/s⟧, ⟦u = ' + num(u) + ' m/s⟧ and ⟦a = ' + num(a) + ' m/s²⟧.',
           unit: 'm', answer: s, say: '', work: [['s', '(v² − u²) ÷ (2 × a)'], ['s', '(' + num(v) + '² − ' + num(u) + '²) ÷ (2 × ' + num(a) + ')'], ['s', num(s) + ' m']] };
       },
@@ -242,21 +243,37 @@
   const LEVEL = { 'S1.10': { find: 1, find2: 1, which: 1, three: 2 }, 'S1.11': { keM: 2, which: 2, keV: 3, v2v: 3 }, 'S1.12': { suvV: 2, which: 3, suvU: 3, suvT: 3, v2s: 3 } };
   /** n questions: counts = how many at each level [1, 2, 3]; a level with no templates passes its places on to the next */
   function mixed(r, points, counts) {
-    const pool = [[], [], []];
+    const pool = [[], [], []], n = counts[0] + counts[1] + counts[2], maxChoice = Math.ceil(n * 0.4);
     points.forEach(p => Object.keys(C[p].T).forEach(k => { const l = (LEVEL[p] || {})[k] || 2; pool[l - 1].push([p, k]); }));
     const want = counts.slice(); for (let l = 0; l < 3; l++) if (!pool[l].length) { const to = l < 2 ? l + 1 : 1; want[to] += want[l]; want[l] = 0; }
     const out = [], used = {}, seen = {};
+    const ok = (p, k, it, cap) => !(seen[it.stem] || it.key && seen['k:' + it.key] || (used[p + k] || 0) >= cap || it.group && (used['g:' + it.group] || 0) >= 2 ||
+      (used[it.id] || 0) >= 2 || it.type === 'choice' && (used.choice || 0) >= maxChoice);
+    const take = (p, k, it) => { used[p + k] = (used[p + k] || 0) + 1; used[it.id] = (used[it.id] || 0) + 1; if (it.group) used['g:' + it.group] = (used['g:' + it.group] || 0) + 1;
+      if (it.type === 'choice') used.choice = (used.choice || 0) + 1; seen[it.stem] = 1; if (it.key) seen['k:' + it.key] = 1; it.lv = it.lv || 0; };
     for (let l = 0; l < 3; l++) {
-      let got = 0;
-      for (let tries = 0; got < want[l] && tries < 400; tries++) {
+      let got = 0; const cap = Math.max(1, Math.ceil(want[l] / pool[l].length));
+      for (let tries = 0; got < want[l] && tries < 600; tries++) {
         const [p, k] = pool[l][Math.floor(r() * pool[l].length)], it = C[p].T[k](r);
-        const cap = Math.ceil(want[l] / pool[l].length) + 1;
-        if (seen[it.stem] || it.key && seen['k:' + it.key] || (used[p + k] || 0) >= cap || it.group && (used['g:' + it.group] || 0) >= 2 || (used[it.id] || 0) >= 3) continue;
-        used[p + k] = (used[p + k] || 0) + 1; used[it.id] = (used[it.id] || 0) + 1; if (it.group) used['g:' + it.group] = (used['g:' + it.group] || 0) + 1;
-        seen[it.stem] = 1; if (it.key) seen['k:' + it.key] = 1; out.push(it); got++;
+        if (!ok(p, k, it, tries < 300 ? cap : cap + 1)) continue;
+        take(p, k, it); it.lv = l + 1; out.push(it); got++;
       }
       if (got < want[l]) want[l < 2 ? l + 1 : 1] += want[l] - got;   // not enough different questions at this level: the next takes the rest
     }
+    // every skill point is asked at least once: swap in a question for a point that is missing, in place of one from the point asked most
+    const ptOf = it => it.id.split('-')[0];
+    points.forEach(p => {
+      if (out.some(it => ptOf(it) === p)) return;
+      const tally = {}; out.forEach(it => { tally[ptOf(it)] = (tally[ptOf(it)] || 0) + 1; });
+      const most = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0], ks = Object.keys(C[p].T);
+      for (let tries = 0; tries < 100; tries++) {
+        const k = ks[Math.floor(r() * ks.length)], it = C[p].T[k](r);
+        if (seen[it.stem] || it.key && seen['k:' + it.key] || it.type === 'choice' && (used.choice || 0) >= maxChoice) continue;
+        const lv = (LEVEL[p] || {})[k] || 2, gone = out.findIndex(x => ptOf(x) === most && x.lv === lv) >= 0 ? out.findIndex(x => ptOf(x) === most && x.lv === lv) : out.findIndex(x => ptOf(x) === most);
+        if (out[gone].type === 'choice') used.choice--;
+        take(p, k, it); it.lv = lv; out[gone] = it; break;
+      }
+    });
     return shuffle(r, out);
   }
   C.STARS = {

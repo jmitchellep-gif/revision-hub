@@ -41,7 +41,7 @@
   const rowId = (k, t) => k + '-' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36);
   /** a Star check (10 questions) or quick check (5): asked = [question id, 1 or 0, the answer given] */
   function recordStar(k, items, ans) {
-    const list = load('lk-skills-results', []), t = Date.now(), asked = items.map((it, j) => [it.id, right(it, ans[j]) ? 1 : 0, ans[j] == null ? '' : String(ans[j])]);
+    const list = load('lk-skills-results', []), t = Date.now(), asked = items.map((it, j) => { const o = it.type === 'choice' && it.opts.find(x => x.k === ans[j]); return [it.id, right(it, ans[j]) ? 1 : 0, o ? o.t : ans[j] == null ? '' : String(ans[j])]; });   // a choice is saved as its words: the letters are shuffled
     list.push({ id: rowId(k.id, t), star: k.id, kind: 'Star check', part: k.id, got: asked.filter(a => a[1]).length, of: items.length, auto: true, date: today(), t, who: WHO, asked });
     save('lk-skills-results', list);
   }
@@ -342,9 +342,11 @@
   /** what the next check is: a Star check until the star is lit, then quick checks (star-rules.js says when one counts) */
   function starKind(k) {
     const st = starNow(k.id), R = CS ? CS.RULES : { check: 10, quick: 5 };
-    if (st.stage < 2 || !st.checked) return { quick: false, n: R.check, lock: st.full ? tomorrow() : null };   // lit some other way: it still needs its Star check
-    return { quick: true, n: R.quick, lock: st.quick ? null : st.fading ? null : st.wait ? tomorrow() : st.due ? isoOf(st.due) : tomorrow() };
+    const next = CS ? myDay(CS.dayOf(Date.now()) + 1) : tomorrow();
+    if (st.stage < 2 || !st.checked) return { quick: false, n: R.check, lock: st.full ? next : null };   // lit some other way: it still needs its Star check
+    return { quick: true, n: R.quick, lock: st.quick || st.fading ? null : st.wait || !st.due ? next : myDay(CS.dayOf(st.due)) };
   }
+  const myDay = d => new Date(d * 86400000).toISOString().slice(0, 10);   // star-rules.js day number -> that date in Malaysia
   function isoOf(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function counts(k, n) { return CS ? CS.mixOf(CS.mix(starRows(k.id), target()), n) : [Math.round(n * 0.3), n - Math.round(n * 0.3) - Math.round(n * 0.2), Math.round(n * 0.2)]; }
   function starLearn(k) {
@@ -378,7 +380,7 @@
   }
 
   /** under a check's score: what the star is now */
-  function starAfter() { const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ' is now ' + ['a nebula', 'a protostar', 'an igniting star', 'a main-sequence star'][st.stage] + '.</p>' : ''; }
+  function starAfter() { const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ': ' + esc(CS.STAGES[st.stage].toLowerCase()) + (st.fading ? ', fading' : '') + '</p>' : ''; }
   function testResult(rung) {
     const got = S.items.filter((it, j) => right(it, S.ans[j])).length, chk = S.mode === 'star', ok = !chk && got >= PASS_TEST;
     S.review = true;
@@ -393,7 +395,7 @@
           '<span class="rq">' + stemHTML(it.stem) + '</span><span class="ry"><span>' + eqs(keepUnit(sup(esc(yours)))) + '</span>' + (g ? '' : '<span>' + eqs(keepUnit(sup(esc('Answer: ' + key)))) + '</span>') + '</span>' + I.more + '</summary>' +
           '<div class="rb">' + qitem(it, j, itemBody(it, j, true), '', true, '<div class="fbw">' + fbOf(it, a) + '</div>').replace(/<p class="q" data-check="question">.*?<\/p>/, '') + '</div></details>';
       }).join('') +
-      (chk ? '<div class="after"><a class="btn main" href="#star/' + S.star.id + '/check" data-act="back">Done</a></div></section>' : '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>');
+      (chk ? '<div class="after"><button class="btn done" data-act="back">Done</button></div></section>' : '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>');
     S.review = false;
     return out;
   }
@@ -440,6 +442,7 @@
       }
       render();
     } else if (act === 'again') startStep(4);
+    else if (act === 'back') { S.items = null; S.ans = {}; S.done = {}; S.i = 0; render(); window.scrollTo(0, 0); }
     else if (act === 'more') { S.items = null; render(); window.scrollTo(0, 0); }
     else if (act === 'start' && S.mode === 'star') { const n = starKind(S.star).n; S.items = S.star.items(rng(), counts(S.star, n)); S.ans = {}; S.done = {}; S.i = 0; render(); }
     else if (act === 'start') {

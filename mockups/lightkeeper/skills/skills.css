@@ -217,3 +217,5 @@ details.ritem summary:has(.ry){grid-template-columns:28px 24px minmax(0,1fr) 24p
 details.ritem .ry{grid-column:3;grid-row:2;flex-wrap:wrap;white-space:normal}
 details.ritem .ry>span{white-space:nowrap}
 details.ritem summary .more{grid-column:4;grid-row:1}
+@media (max-width:600px){details.ritem .ry>span{white-space:normal}}   /* phones: "Answer: D," and its equation may take two lines; the equation itself stays whole */
+@media (max-width:600px){details.ritem summary:has(.ry){grid-template-columns:18px 20px minmax(0,1fr) 20px;gap:6px 8px;padding:8px 10px}}   /* more room for the question on a phone */

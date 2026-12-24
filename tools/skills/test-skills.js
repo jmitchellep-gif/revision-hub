@@ -95,6 +95,9 @@ for (const id of builtQs) {
     if (its.length !== want) bad.push(w + ' has ' + its.length + ' questions, not ' + want);
     if (new Set(its.map((it) => it.stem)).size < its.length) bad.push(w + ' repeats a question');
     if (its.some((it) => K.points.indexOf(it.id.split('-')[0]) < 0)) bad.push(w + ' has a question from another star');
+    if (K.points.some((p) => !its.some((it) => it.id.split('-')[0] === p))) bad.push(w + ' leaves out a skill point');
+    if (its.filter((it) => it.type === 'choice').length > Math.ceil(want * 0.4)) bad.push(w + ' has too many choice questions');
+    const ids = {}; its.forEach((it) => { ids[it.id] = (ids[it.id] || 0) + 1; }); if (Object.values(ids).some((c) => c > 2)) bad.push(w + ' asks one kind of question three times');
     its.forEach((it) => itemOK(it, it.id.split('-')[0], w));
   }
 }
