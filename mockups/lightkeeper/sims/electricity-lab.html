@@ -50,7 +50,7 @@
   </main>
 </div>
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
-<script src="../live.js"></script><script src="lab-results.js"></script><script src="../stars.js"></script>
+<script src="../live.js"></script><script src="lab-results.js"></script><script src="../stars.js"></script><script src="lab-map.js"></script>
 <script>
 /* A new demo student starts clean, and the route picked on the website sets Physics or Double Award */
 if(window.COSMOS_LAB){ COSMOS_LAB.fresh('physlabs.electricity.'); COSMOS_LAB.fresh('physlabs.results'); }
@@ -63,6 +63,8 @@ window.LAB_DEF = {id:'electricity', title:'Electricity Lab', version:1, topic:'e
 <script src="electricity/current-voltage.js"></script>
 <script src="electricity/series-parallel.js"></script>
 <script src="electricity/charge-energy.js"></script>
+<script src="electricity/star-bank.js"></script>
+<script src="core/star-tests.js"></script>
 <script src="core/phone.js"></script>
 <script src="core/equations.js"></script>
 <script>labStart(['iv', 'sp', 'ce']);</script>

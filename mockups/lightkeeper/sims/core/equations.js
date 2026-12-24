@@ -5,10 +5,12 @@
 @media (max-width:760px){.ddsent .eqln .ddz.gap{width:auto;min-width:96px;max-width:none}}`; document.head.append(css);
   const UNIT = '(?:\\s?(?:kg|g|N|m|s|J|W|V|A|C|Ω|Hz|Pa|cm|mm|km|kJ|MJ|kW|MW|kN|kPa|mA|kΩ|h|min|minutes|hours|seconds|°C|%)(?:[²³]|/(?:kg|s²?|m[²³]?|A|C|N|cm|mm)|\\b)?(?:\\s(?:m/s²?|m|s)\\b)?)?';
   const FROM = new RegExp('(?<![^\\s(−])[−(]*\\d[\\d.,]*' + UNIT + '[)²³]* [=≈×÷+−] '), TO = new RegExp('^[−(]*\\d(?:[\\d,]|\\.(?=\\d))*' + UNIT + '[)²³]*(?=$|[\\s.,;:!?)])');
+  /* brackets round an equation stay with it (not on the live Radioactivity Lab until John says yes) */
+  const BR = !/radioactivity-lab(\.html)?$/.test(location.pathname);
   const BLOCK = 'p,div,li,ul,ol,table,br,svg,button,canvas,input';
   /* where the equations are in a piece of text: the sentence round the sign, without the words that lead in or follow on */
   const spans = t => { t = t.replace(/\(([^()]* = [^()]*)\)/g, '\u0001$1\u0001'); const out = [], re = /[.:;?!,](?=\s|$)|\u0001/g; let at = 0, m; const one = (i, j) => { const s = t.slice(i, j); if(!/ (=|≈) /.test(s + ' ')) return; const lead = s.match(/^\s*(?:So |Then |Look )?/)[0].length; let x = lead, y = s.trimEnd().length;
-      const f = s.match(FROM), op = s.search(/ [=≈×÷+−] /); if(f && f.index + f[0].length - 3 === op) x = Math.max(x, f.index); const last = Math.max(...['=','≈','×','÷','+','−'].map(c => s.lastIndexOf(' ' + c + ' '))); if(last >= 0){ const e = s.slice(last + 3).match(TO); if(e) y = last + 3 + e[0].length; } const more = s.slice(last + 3, y).search(/\s(?:from|because|when|so|which|where|if|gives|to)\s/); if(last >= 0 && more > 0) y = last + 3 + more; if(/^[.:;?!,]/.test(t.slice(i + y))) y++; if(y - x < 75) out.push([i + x, i + y]); };
+      const f = s.match(FROM), op = s.search(/ [=≈×÷+−] /); if(f && f.index + f[0].length - 3 === op) x = Math.max(x, f.index); const last = Math.max(...['=','≈','×','÷','+','−'].map(c => s.lastIndexOf(' ' + c + ' '))); if(last >= 0){ const e = s.slice(last + 3).match(TO); if(e) y = last + 3 + e[0].length; } const more = s.slice(last + 3, y).search(/\s(?:from|because|when|so|which|where|if|gives|to)\s/); if(last >= 0 && more > 0) y = last + 3 + more; if(/^[.:;?!,]/.test(t.slice(i + y))) y++; if(BR && t[i + x - 1] === '\u0001' && t[i + y] === '\u0001'){ x--; y++; } if(y - x < 75) out.push([i + x, i + y]); };
     while(m = re.exec(t)){ one(at, m.index); at = m.index + 1; } one(at, t.length); return out; };
   const glue = s => s.replace(/(\S) ([=≈→+−×÷]) (?=\S)/g, '$1\u00a0$2\u00a0').replace(/(\S) ([=≈×÷]) $/, '$1\u00a0$2\u00a0');
   const wrapRun = kids => { const t = kids.map(k => k.textContent).join(''); if(!/ [=≈] /.test(t)) return;

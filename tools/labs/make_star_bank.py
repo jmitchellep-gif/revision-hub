@@ -1,0 +1,49 @@
+"""Copies chosen quiz questions into the labs, so that every star has enough of its own for a 10-question test.
+
+    python3 tools/labs/make_star_bank.py
+
+Reads  data/questions/*.json (the question bank; edit questions there, then run this again)
+Writes mockups/lightkeeper/sims/forces/star-bank.js and sims/electricity/star-bank.js. Never edit those by hand.
+
+Only stars whose lab has too few questions of its own are here. Kinds: mcq, multi, numeric, columns. core/star-tests.js turns them into lab questions.
+Choose questions that the lab doesn't already ask in another form.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PICK = {
+    "forces": {
+        "S1": "01 27 03 04 05 12 14 15 17 19 21 22 26 28 92",
+        "S2": "02b 03b 04 05 08 14 22 24 25 28 29 30",
+        "S3": "01 03a 03b 03c 05 07 08 11 19 26 27 28 32 35 36",
+        "S4": "01 04 05b 06b 07 12 13b 14b 16 22",
+        "S5": "04 07 11c 12 14 18b",
+        "S67": "05 14 18 19 20 21 22b 24 28 31",
+        "S68": "01 03a 04 05 06 10 11 14 16 17 24 26",
+        "S63": "01a 02b 03a 04 05 06 07 08 09 10 15 16 22 24 25 30 32 82 83",
+    },
+    "electricity": {
+        "S13": "01 03 04 07b 08b 16 17 22",
+        "S14": "01 04 05 08 11b 12b 13b 17 18 21 23 26",
+        "S15": "05 06 09 11c 12c 16 17 18 19",
+        "S18": "03 04 07 20b 22b 23 24b 25 29",
+        "S19": "01 02c 03 04 06 09 10 11c 13 20 22 26",
+        "S20": "01 03 06 07 10b 11 12b 14 16 20b 21 24 28 29",
+    },
+}
+KEEP = ("id", "star", "spec", "type", "level", "stem", "unit", "options", "columns", "variants", "feedback", "graph", "not_with", "tol")
+
+bank = {q["id"]: q for f in ("forces", "electricity", "astrophysics") for q in json.loads((ROOT / f"data/questions/{f}.json").read_text(encoding="utf-8"))["items"]}
+for lab, stars in PICK.items():
+    out = {}
+    for star, ids in stars.items():
+        out[star] = []
+        for n in ids.split():
+            q = bank[f"{star}-{n}"]
+            assert q["type"] in ("mcq", "multi", "numeric", "columns"), q["id"]
+            out[star].append({k: q[k] for k in KEEP if k in q and q[k] not in ([], None)})
+    rows = ",\n".join(f'"{s}": [\n' + ",\n".join(json.dumps(q, ensure_ascii=False) for q in qs) + "]" for s, qs in out.items())
+    path = ROOT / f"mockups/lightkeeper/sims/{lab}/star-bank.js"
+    path.write_text(f"/* Made by tools/labs/make_star_bank.py from the question bank. Don't edit by hand. */\nwindow.STAR_BANK = {{\n{rows}\n}};\n", encoding="utf-8")
+    print(path.name, lab, {s: len(q) for s, q in out.items()}, path.stat().st_size // 1024, "KB")

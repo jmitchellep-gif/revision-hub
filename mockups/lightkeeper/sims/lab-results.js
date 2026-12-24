@@ -4,7 +4,8 @@
    to post its results to the website instead.
 
    COSMOS_LAB.fresh(prefix)            call before the lab reads its own saved work: a new demo student starts with a clean lab
-   COSMOS_LAB.save(topic, answers)     topic: "radioactivity"; answers: [{star: "S55", ok: true}, ...] with ok = right first time
+   COSMOS_LAB.save(topic, answers)     topic: "radioactivity"; answers: [{star: "S55", ok: true}, ...] with ok = right first time;
+                                       pt (the spec point, "P1.7") is optional: points with nothing right are saved as miss
    Returns the rows it saved. */
 window.COSMOS_LAB = (function(){
   var MIN = 3;   // a star needs at least this many questions in the round: one lucky answer isn't evidence
@@ -20,9 +21,12 @@ window.COSMOS_LAB = (function(){
   }
   function save(topic, answers){
     var by = {}, d = new Date(), rows;
-    answers.forEach(function(a){ if (!a.star) return; var r = by[a.star] = by[a.star] || {got: 0, of: 0}; r.of++; if (a.ok) r.got++; });
+    answers.forEach(function(a){ if (!a.star) return; var r = by[a.star] = by[a.star] || {got: 0, of: 0}; r.of++; if (a.ok) r.got++; if (a.pt) (r.pts = r.pts || {})[a.pt] = (r.pts && r.pts[a.pt]) || a.ok; });
     rows = Object.keys(by).filter(function(s){ return by[s].of >= MIN; }).sort().map(function(s){
-      return {t: d.getTime(), id: d.getTime() + "-" + Math.random().toString(36).slice(2, 7), star: s, kind: "Lab check", auto: true, got: by[s].got, of: by[s].of, date: D[d.getDay()] + " " + d.getDate() + " " + MO[d.getMonth()]}; });
+      var miss = Object.keys(by[s].pts || {}).filter(function(p){ return !by[s].pts[p]; });
+      var row = {t: d.getTime(), id: d.getTime() + "-" + Math.random().toString(36).slice(2, 7), star: s, kind: "Lab check", auto: true, got: by[s].got, of: by[s].of, date: D[d.getDay()] + " " + d.getDate() + " " + MO[d.getMonth()]};
+      if (miss.length) row.miss = miss;
+      return row; });
     if (rows.length) try { localStorage.setItem(key(topic), JSON.stringify((JSON.parse(localStorage.getItem(key(topic))) || []).concat(rows))); } catch (e) { return []; }
     return rows;
   }

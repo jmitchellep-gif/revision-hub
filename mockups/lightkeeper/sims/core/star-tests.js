@@ -1,0 +1,104 @@
+/* One star, one test (John, 24 Dec: "each simulation test only covers 1 star"). The 10 questions in Check are all on one star.
+   Where a simulation covers several stars, a menu picks which one. Load after the lab's own code and before it starts.
+   Which stars a simulation covers: ../lab-map.js. Questions: the lab's own on that star, those of the lab's other simulations that need no controls,
+   and STAR_BANK (quiz questions chosen in tools/labs/make_star_bank.py) where the lab has too few. */
+"use strict";
+{
+const slug = LAB.topic || LAB.id, file = {forces:'forces-lab.html', electricity:'electricity-lab.html'}[slug], TEST = {}, TOPIC = {};
+for(const [t, L] of Object.entries(window.COSMOS_LAB_MAP || {})) if(L.file === file) for(const [star, list] of Object.entries(L.stars)){ TOPIC[star] = t; for(const x of list) (TEST[x.sim] = TEST[x.sim] || []).push(star); }
+const PHYS = ['S66', 'S67', 'S68', 'S69'].concat(LAB.physicsOnly || []);
+const small = matchMedia('(max-width:760px)');
+const starName = id => ((window.LK_STARS_ALL || window.LK_STARS || []).find(s => s.id === id) || {n:id}).n;
+/* star: the test chosen in each simulation; cur: the star of its saved round; round: other stars' unfinished rounds; last: each star's last questions */
+const held = Object.assign({star:{}, cur:{}, round:{}, last:{}}, store('tests') || {}), keep = () => store('tests', held);
+const testOf = id => { const L = TEST[id]; return !L ? null : L.includes(held.star[id]) ? held.star[id] : L[0]; };
+
+/* ---- quiz questions, drawn the lab's way ---- */
+const fillIn = (t, v) => String(t).replace(/\{(\w+)\}/g, (m, k) => v[k] == null ? m : v[k]).replace(/(distance|velocity|speed)-time/gi, '$1–time').replace(/([\d⁰¹²³⁴-⁹]) (?=(?:[a-zA-ZΩµ°]{1,3}(?:\/[a-z]+²?)?|minutes|seconds|hours|days)(?![a-z]))/g, '$1\u00a0'); /* a number stays with its unit */
+/* feedback comes one line at a time: a line of working, or a sentence (which can lead into one: "Current in B: V = I × R") */
+const steps = t => t.split('\n').flatMap(l => { const m = /^([^=]*[:.]) ([^=:]+ = [^=:]+)$/.exec(l); return m && !/, /.test(m[2]) ? [m[1], m[2]] : [l]; });
+const isEq = l => /^[^,:;]{1,40}? = /.test(l) && !/[.:;,] ?[A-Za-z]/.test(l), axis = t => t.replace(/^(.)(.*) in (.+)$/, (_, a, b, u) => `${a.toUpperCase()}${b} (${u})`);
+const working = (text) => { const out = []; let eq = []; const end = () => { if(eq.length) out.push(workHTML(eq.join('|'))); eq = []; };
+  for(const l of steps(text)){ if(isEq(l) && text.includes('\n')) eq.push(l.replace(/\.$/, '')); else { end(); out.push(l); } } end(); return out.join(' '); };
+const quizGraph = (g, title) => () => { const r = boardBg(title), n = x => +x;
+  const G = figGraph(r, {xmax:n(g.xmax), xstep:n(g.xstep), ymax:n(g.ymax), ystep:n(g.ystep), xdp:n(g.xstep) % 1 ? 1 : 0, ydp:n(g.ystep) % 1 ? 1 : 0, xlabel:axis(g.xlabel), ylabel:axis(g.ylabel),
+    curves:g.lines.map((l, i) => ({pts:l.pts.map(p => p.map(n)), c:i ? C.sky : C.orange}))});
+  g.lines.forEach((l, i) => { if(!l.label) return; const [x, y] = l.pts[l.pts.length - 1].map(n); pill(l.label, G.X(x) - 34, G.Y(y) + (i ? 22 : -4), {size:16, w:800, bar:i ? C.sky : C.orange, align:'center'}); }); };
+const SYMBOL = {a:'Acceleration', s:'Distance', t:'Time', I:'Current', V:'Voltage', R:'Resistance', Q:'Charge', E:'Energy', P:'Power', F:'Force', W:'Weight', m:'Mass', p:'Momentum', T:'Time period', r:'Orbital radius', d:'Distance', g:'Gravitational field strength'};
+const BYUNIT = {N:'Force', A:'Current', 'Ω':'Resistance', V:'Voltage', m:'Distance', 'kg m/s':'Change in momentum', years:'Time period'};
+const boardText = (t, title) => { const r = boardBg(title); if(small.matches) return; const T = t.replace(/ (?=[=×÷+−] )/g, '\u00a0').replace(/([=×÷+−]) /g, '$1\u00a0').replace(/(\d) (?=\d{3})/g, '$1\u00a0').split(' '), w = Math.min(r.w - 60, 760); let size = 32, L;
+  for(;; size -= 2){ L = []; let line = ''; for(const x of T){ const y = line ? line + ' ' + x : x; if(line && tw(y, size, 700) > w){ L.push(line); line = x; } else line = y; } L.push(line); if(size <= 20 || L.length*size*1.4 < r.h - 30) break; }
+  const lh = size*1.4, x = r.x + (r.w - Math.max(...L.map(l => tw(l, size, 700))))/2, y = r.y + (r.h - L.length*lh)/2 + lh/2; L.forEach((l, i) => txt(l, x, y + i*lh, {size, w:700, color:'#eef6f8'})); };
+const quizQ = it => () => { const v = it.variants ? pick(it.variants) : {}, f = t => fillIn(t, v), q = {kind:'board', q:f(it.stem), why:working(f(it.feedback)), code:it.id, spec:it.spec}, title = starName(it.star);
+  q.plain = !it.graph && (it.type === 'mcq' || it.type === 'numeric'); /* nothing to look at, so on a laptop the question itself goes on the board */
+  q.fig = q.plain ? () => boardText(q.q, '') : it.graph ? quizGraph(JSON.parse(f(JSON.stringify(it.graph))), title) : () => boardBg(title);
+  if(it.type === 'mcq') q.a = mcqW([...it.options].sort((a, b) => (b.ok ? 1 : 0) - (a.ok ? 1 : 0)).map(o => [f(o.t), f(o.why || '')]));
+  else if(it.type === 'multi'){ q.q = q.q.replace('Choose all that apply', 'Tick all that apply'); q.a = ddTick(it.options.map(o => [f(o.t), o.ok])); }
+  else if(it.type === 'columns'){ const right = it.columns.map(c => c.options.find(o => o.ok).t); q.q = q.q.replace(/ ?Choose one answer in each column\./, ' Drag each answer into place.');
+    q.a = ddMatch(it.columns.map((c, i) => [c.q, right[i]]), [...new Set(it.columns.flatMap(c => c.options.map(o => o.t)))].filter(t => !right.includes(t))); }
+  else { const eqs = steps(f(it.feedback)).filter(isEq), lhs = eqs.length ? eqs[eqs.length - 1].split(' = ')[0] : '';
+    const unit = it.unit ? f(it.unit.show || '') : '', speed = it.star === 'S63' ? 'Orbital speed' : /velocity/.test(q.q) ? 'Velocity' : 'Speed';
+    const label = lhs === 'v' ? speed : lhs === 'u' ? 'Starting ' + speed.toLowerCase() : SYMBOL[lhs] || (/^[A-Z][a-z]+( [a-z]+){0,2}$/.test(lhs) ? lhs : BYUNIT[unit] || 'Answer');
+    q.a = {type:'num', v:+v.answer, tol:Math.abs(v.answer)*.005, unit, label};
+    const first = eqs.find(l => !/\d/.test(l)); if(first) q.hint = first.replace(/\.$/, '').replace(/^[a-z](?=[a-z])/, x => x.toUpperCase()) + '.'; }
+  return q; };
+const EMPTY = /^\(\)\s*=>\s*boardB0\([^;&]*\)$/; /* a lab question with only a title on its board (the same test as phone.js) */
+const family = id => id.replace(/[a-z]$/, '');
+
+/* questions that ask nearly the same thing, or give each other's answer away: never two from one group in a test */
+const APART = ['MS33 MS34', 'RS10 RS28', 'RS10 S1-14', 'RS10 S1-17', 'CS12 CS19 S14-01 S14-04 S14-05', 'MS15 S5-14', 'PS9 PS28 PS34 PS35', 'IS13 IS14', 'LS15 LS21', 'PS13 S19-09', 'PS12 PS29'].map(g => g.split(' '));
+
+/* every question on one star that this simulation can ask. A place in the list always means the same question, so a saved round can be made again */
+function poolFor(sim, star){ const P = [], lv = [], codes = [];
+  for(const o of SIMS.filter(s => s.checkGen)){ const T = stdTemplates(o), code = i => (QLET[o.id] || '?') + 'S' + (i + 1);
+    T.forEach((t, i) => { const mine = typeof t === 'function' && starOf(o.id, {code:code(i)}) === star; lv.push(+(T.lv || '')[i] || 2); codes.push(code(i));
+      P.push(!mine ? null : () => { let q = t(); if(!q) return q; const g = Array.isArray(q) ? q : [q]; if(o !== sim && g.some(x => x.kind !== 'board')) return null;
+        g.forEach(x => { x.from = code(i); x.spec = x.spec || specFor(o.id, x); if(EMPTY.test(String(x.fig)) && x.a.type !== 'dd'){ x.plain = true; x.fig = () => boardText([x.q, x.sub].filter(Boolean).join(' ').replace(/<[^>]+>/g, ''), ''); } }); return q; }); }); }
+  /* never two that ask the same thing or give each other away, and one version of each quiz question. Of a few random choices, the fullest is used */
+  const all = (window.STAR_BANK || {})[star] || [], from = P.length; all.forEach(it => { P.push(() => { const q = quizQ(it)(); q.from = it.id; return q; }); lv.push(it.level); });
+  const list = P.map((t, i) => t && {i, id:i < from ? codes[i] : all[i - from].id, not:i < from ? [] : (all[i - from].not_with || []).map(family)}).filter(Boolean);
+  const clash = (a, b) => family(a.id) === family(b.id) || a.not.includes(family(b.id)) || b.not.includes(family(a.id)) || APART.some(g => g.includes(a.id) && g.includes(b.id));
+  let used = []; for(let k = 0; k < 12; k++){ const u = []; for(const x of shuffle([...list])) if(!u.some(y => clash(x, y))) u.push(x); if(u.length > used.length) used = u; }
+  const ok = new Set(used.map(x => x.i)); P.forEach((t, i) => { if(!ok.has(i)) P[i] = null; });
+  P.lv = lv.join(''); return P; }
+const make0 = makeSet;
+makeSet = function(T, n, minSim){ const s = app.sim, star = s && testOf(s.id); if(!star || MKLV) return make0(T, n, minSim);
+  const set = make0(poolFor(s, star), 10, minSim); set.forEach(q => { if(q.from) q.code = q.from; }); return set; };
+
+/* ---- a round belongs to one star; an unfinished one waits while another star's test is open ---- */
+const new0 = newCheckSet;
+newCheckSet = function(){ const id = app.sim.id, star = testOf(id); if(!star) return new0(); const k = id + '~' + star;
+  if(held.cur[id] !== star){ delete SAVED.check[id]; if(held.round[k]) SAVED.check[id] = held.round[k]; } delete held.round[k]; held.cur[id] = star;
+  const again = !!SAVED.check[id]; if(!again) LASTSET[id] = new Set(held.last[star] || []);
+  const c = new0(); c.star = star; if(!again) held.last[star] = [...LASTSET[id]]; keep(); return c; };
+function setTest(id, star){ if(!(TEST[id] || []).includes(star)) return false; const old = testOf(id); held.star[id] = star; if(old === star){ keep(); return false; }
+  if(CHK[id]) saveProg(); const r = PROG.check[id] || (held.cur[id] === old && SAVED.check[id]); if(r) held.round[id + '~' + old] = r;
+  delete CHK[id]; delete PROG.check[id]; delete SAVED.check[id]; held.cur[id] = null; keep(); return true; }
+function showTest(){ hidePop(); app.playing = false; newCheckSet(); renderCheck(); renderControls(); renderTools(); renderPlay(); app.sim.draw(); }
+
+/* ---- one row for the star, out of 10. A round ended early isn't a finished test, so it isn't saved to the star ---- */
+toStars = function(c){ if(!window.COSMOS_LAB || !c.star || c.ended || (app.dbl && PHYS.includes(c.star))) return;
+  /* which spec point each question was on: only when that is known for all ten, so a point is never called missed by mistake */
+  const pts = ((window.LK_STARS_ALL || []).find(s => s.id === c.star) || {}).pts || [], of = q => pts.length === 1 ? pts[0] : (specFor(app.sim.id, q) || '').replace(/^(?=\d)/, 'P'), known = c.set.every(of);
+  COSMOS_LAB.save(TOPIC[c.star], c.set.map((q, i) => ({star:c.star, ok:!!(c.res && c.res[i]), pt:known ? of(q) : null}))); };
+
+/* ---- the menu: over the board on a laptop, above the question on a phone ---- */
+const menu = document.createElement('select'); menu.className = 'sel testsel hidden'; menu.id = 'testSel'; menu.setAttribute('aria-label', 'Test');
+menu.addEventListener('change', () => { audio(); if(!setTest(app.sim.id, menu.value)) return; showTest();
+  const h = new URLSearchParams(location.hash.slice(1)); if(h.get('from')){ h.set('sim', app.sim.id); h.set('mode', 'check'); h.set('from', menu.value); history.replaceState(null, '', '#' + h); } });
+/* Double Award hides the Physics only simulations, so one that is open closes */
+$('#dblBtn').addEventListener('click', () => { if(app.dbl && app.sim && app.sim.phys) selectSim(visibleSims()[0]); });
+function placeMenu(){ const L = (app.sim && app.mode === 'check' && TEST[app.sim.id] || []).filter(s => !(app.dbl && PHYS.includes(s))); menu.classList.toggle('hidden', L.length < 2); if(L.length < 2) return;
+  const key = L.join(), star = testOf(app.sim.id); if(menu.dataset.k !== key){ menu.dataset.k = key; menu.innerHTML = L.map(s => `<option value="${s}">${starName(s)}</option>`).join(''); } menu.value = star;
+  const box = small.matches ? $('#checkbar') : $('.stage-bar .sb-l'); if(menu.parentNode !== box || box.firstChild !== menu) box.prepend(menu); }
+const check0 = renderCheck, tools0 = renderTools; renderCheck = function(){ const q = curQ(), c = CHK[app.sim && app.sim.id]; document.body.classList.toggle('qplain', !!(q && q.plain)); document.body.classList.toggle('qcard', !!(c && c.card)); /* before the panel is fitted */
+  check0(); placeMenu(); const box = $('#cbIn'); if(!box || !q || q.a.v == null) return;
+  if(Math.abs(q.a.v) >= 1e5) box.style.width = '8.6em'; if(q.a.v < 0 || Math.abs(q.a.v) >= 1e5) box.inputMode = 'text'; /* a phone's number pad has no minus sign or × */
+  const u = box.parentNode.querySelector('.unit'), lab = box.parentNode.querySelector('label'); lab.style.flexBasis = ''; if(u && u.offsetTop > box.offsetTop + box.offsetHeight - 4) lab.style.flexBasis = '100%'; }; renderTools = function(){ tools0(); placeMenu(); };
+small.addEventListener('change', placeMenu);
+
+/* a link from a star's page opens that star's test: #sim=motion&mode=check&from=S3 */
+function fromLink(){ const h = new URLSearchParams(location.hash.slice(1)), id = h.get('sim'); if(id && setTest(id, h.get('from')) && app.sim && app.sim.id === id && app.mode === 'check') showTest(); }
+fromLink(); addEventListener('hashchange', fromLink);
+const css = document.createElement('style'); css.textContent = 'select.sel.testsel{width:auto;max-width:100%;min-height:44px;font-size:1rem;padding:0 36px 0 12px}@media(max-width:480px){.cpop .ework{font-size:.92em;column-gap:5px}.cpop .ework>span{white-space:nowrap}}#checkbar>.testsel{width:100%;margin-bottom:8px}.testsel.hidden{display:none}@media(min-width:761px){.qplain #checkbar .cb-q{display:none}}@media(max-width:760px){.qplain:not(.qcard) .stage{display:none}}'; document.head.append(css);
+}
