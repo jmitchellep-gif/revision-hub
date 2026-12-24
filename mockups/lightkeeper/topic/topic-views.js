@@ -592,8 +592,11 @@ function slotAll(){
   if (RV && (RV.started || RV.submitted) && document.querySelector("[data-b]")) document.querySelectorAll(".ritem[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b]; if (b){ slotify(el, b.part, b.ans, RV.submitted, el.querySelector("[data-bans]")); deadLines(el); } });
 }
 // the paper's answer line ("energy = ____ J") on a part answered in its own box: the box takes the answer, so the line goes
-function deadLines(el){ if (el.querySelector("input.slot") || !el.querySelector("[data-bans]")) return;
-  el.querySelectorAll(".qtext p").forEach(function(p){ if (/^[^=]{0,80}=\s*_{2,}/.test(p.textContent.trim()) && !p.querySelector("input")) p.remove(); }); }
+function deadLines(el){ if (el.querySelector("input.slot") || el.querySelector(".drawbox") || !el.querySelector("[data-bans]")) return;   // beside a drawing the answer lines say what to type
+  el.querySelectorAll(".qtext p").forEach(function(p){ if (p.querySelector("input")) return;
+    if (/^[^=\n]{0,80}=\s*_{2,}[^\n]*$/.test(p.textContent.trim())) { p.remove(); return; }
+    // a paragraph with the question and its answer line: only the answer line goes
+    p.innerHTML = p.innerHTML.split(/<br\s*\/?>/i).filter(function(l){ return !/^[^=]{0,80}=\s*_{2,}[^<]*$/.test(l.replace(/<[^>]+>/g, "").trim()); }).join("<br>"); }); }
 function fitEqs(){
   // an equation in a scheme line wider than its box (on a phone) is set smaller, to 14 px; past that it scrolls sideways
   document.querySelectorAll("ol.ms li.mswide").forEach(function(li){ li.classList.remove("mswide"); });
@@ -1009,7 +1012,7 @@ function renderPaperIntro(){
   var x = extraTime();
   $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + (RV.test ? RV.qs.length + ' exam questions · ' + (TEST.untimed ? 'untimed' : 'timed') : RV.whole ? 'The whole paper · timed' : RV.qs.length + ' questions from past papers · timed') + '</div></div></div>' +
     '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.qs.length + '</b><span>exam questions</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div>' + (RV.test && TEST.untimed ? '' : '<div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes' + (x ? ', with your extra time' : '') + '</span></div>') + '' +
-    (RV.whole && WHOLE && WHOLE.onpaper ? '<div class="stat"><b>' + WHOLE.onpaper + '</b><span>parts answered on paper</span></div>' : '') + '</div>' +
+    (RV.whole && WHOLE && kitFor().paper ? '<div class="stat"><b>' + kitFor().paper + '</b><span>parts answered on paper</span></div>' : '') + '</div>' +
     (RV.test && TEST.untimed ? '<p>No clock. You mark the written answers yourself afterwards.</p>'
       : '<p>One minute per mark. You can pause the timer or turn it off. Afterwards you mark your written answers, with no clock.</p>') +
     (RV.test ? (CosmosTest.grade() && RV.total >= GRADED ? '<p>A test of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.</p>' : '<p>It ends with your marks and percentage.</p>')
@@ -1148,7 +1151,7 @@ function sheetParts(){
     ((pr.pre || []).join("\n\n") + "\n\n" + t).replace(FIGP, function(f){ lastFig[q] = f; return f; });
     if (!onPaper(p) || onfig[p.id]) return;
     var own = t.replace(/you (may|can) draw a diagram[^.]*\.?/gi, ""), act = /\b(draw|complete|plot|sketch|mark|label|add|shade|continue)\b/i.test(own),
-        pic = /\[\[fig:/.test(own) || /\b(the (diagram|graph|grid|figure|axes|ray|wavefronts?)|best fit)\b/i.test(own),
+        pic = /\[\[fig:/.test(own) || /\b(the (diagram|graph|grid|figure|axes|ray|wavefronts?)|(diagram|graph|figure) \d|best fit)\b/i.test(own),
         meas = /\b(accurately )?measure (the|its) (angle|wavelength|diameter|length|distance|width|height|radius)\b/i.test(own) && !/\b(name|state)\b[^.?]*\b(equipment|apparatus|instrument)/i.test(own);
     if (/complete the (nuclear |decay )?equation/i.test(own)) act = false;   // an equation is completed on paper, as before
     if ((act && pic) || meas){ var f = (own.match(FIGP) || [])[0] || lastFig[q]; if (f) out.push({p: p, q: q, fig: f, own: own}); } });

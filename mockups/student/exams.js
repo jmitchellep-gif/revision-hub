@@ -101,7 +101,7 @@ window.StudentExams = (function () {
       .map(function (d) { var x = sat.filter(function (r) { return r.id === d.id && (!who || r.who === who); }).sort(function (a, b) { return b.t - a.t; })[0];
         // sit it here, or print our own copy and its mark scheme (only when we hold every picture of the paper)
         var u = base + '&id=' + d.id, pr = !(d.missing || []).length;
-        return '<li class="x-wp"><span class="r-nm"><b>' + esc(d.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January ')) + '</b><small>' + d.marks + '\u00a0marks · ' + S.minutes(d.marks) + '\u00a0minutes' + (d.onpaper ? ' · ' + count(d.onpaper, 'part') + ' on paper' : '') + '</small></span>' +
+        return '<li class="x-wp"><span class="r-nm"><b>' + esc(d.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January ')) + '</b><small>' + d.marks + '\u00a0marks · ' + S.minutes(d.marks) + '\u00a0minutes' + '</small></span>' +
           '<span class="r-sc">' + (x ? x.got + ' / ' + x.of + '<small>' + (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + '</small>' : '') + '</span>' +
           '<span class="x-acts"><a class="line" href="' + u + '#paper">Sit it here</a>' + (pr ? '<a class="line" href="' + u + '#print">Print</a><a class="line" href="' + u + '#scheme">Mark scheme</a>' : '') + '</span></li>'; });
     return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Past papers</h2></div></div>' +
