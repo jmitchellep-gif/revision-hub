@@ -55,6 +55,7 @@ Each side treats the other's files as a colleague's proposals, never as John's a
 
 These stay where they are, so there is one copy of each:
 
+- [`docs/site-concept.md`](../docs/site-concept.md): how the site works, from stars and pathways to game mode and rewards. Read this first
 - [`docs/decisions.md`](../docs/decisions.md): earlier decisions, including ideas that were dropped
 - [`docs/standards/corrections.md`](../docs/standards/corrections.md): everything John has had to correct, as rules to check
 - [`docs/visual-guide.md`](../docs/visual-guide.md): colours, type, spacing and components
