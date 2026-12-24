@@ -54,8 +54,11 @@ window.Dash = (function () {
     return on ? S.TOPICS[on] + ' revision' : 'Recommended revision';     // a topic the student has chosen
   }
   /** Quizzes and lessons left half way: one button, one list, wherever they were started. */
-  function pausedBtn() { var n = Run.all().length; return n ? '<button class="edt" data-dash="paused">Paused (' + n + ')</button>' : ''; }
-  function pausedPop() { Pages.pop('Paused', Run.all().map(function (r, n) { return '<button class="stw" data-dash="carry" data-n="' + n + '"><b>' + QText.esc(Run.title(r) + (r.type === 'diagnostic' ? ': ' + S.TOPICS[r.t] : r.type === 'mixed' ? ': ' + r.stars.map(S.name).join(', ') : r.type === 'improve' ? ': improving' : '')).replace(/\S+ = \S+/g, '<span class="nw">$&</span>') + '</b><span>' + Run.at(r) + '</span></button>'; }).join(''), '<button class="line" data-act="shut">Cancel</button>'); }
+  /* papers started and not finished (mockups/student/exams.js; the exam practice thread, agreed 24 Dec): links, as carry() reads Run.all() only */
+  function openPapers() { return window.StudentExams && StudentExams.open ? StudentExams.open(Stu.id) : []; }
+  function pausedBtn() { var n = Run.all().length + openPapers().length; return n ? '<button class="edt" data-dash="paused">Paused (' + n + ')</button>' : ''; }
+  function pausedPop() { Pages.pop('Paused', Run.all().map(function (r, n) { return '<button class="stw" data-dash="carry" data-n="' + n + '"><b>' + QText.esc(Run.title(r) + (r.type === 'diagnostic' ? ': ' + S.TOPICS[r.t] : r.type === 'mixed' ? ': ' + r.stars.map(S.name).join(', ') : r.type === 'improve' ? ': improving' : '')).replace(/\S+ = \S+/g, '<span class="nw">$&</span>') + '</b><span>' + Run.at(r) + '</span></button>'; }).join('') +
+    openPapers().map(function (p) { return '<a class="stw" href="' + QText.esc(p.href) + '"><b>' + QText.esc(p.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January ')) + '</b><span>' + (p.marking ? 'Marking' : p.paused ? 'Paused' : 'Started ' + S.date(p.started)) + '</span></a>'; }).join(''), '<button class="line" data-act="shut">Cancel</button>'); }
   function carry(d) { var r = Run.all()[+d.n]; Pages.shut(); if (r) Run.start(Run.ask(r)); }
   function session() {
     var g = Plan.live(); if (g && g.steps[g.i].k === 'end' && !g.did.length) { S.mine.session = null; S.save(); g = null; } if (g) return underWay(g);
