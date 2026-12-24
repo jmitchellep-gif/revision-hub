@@ -89,7 +89,7 @@ var CosmosStars = (function () {
       if (own) return false;
       if (s.main) return false;                  // not fading yet: practice
       if (quickOne({ kind: kind, of: of }) && s.checked) {
-        if (!rise(t) || got < of) return false;
+        if (!rise(t) || got < of || of < RULES.quick) return false;
         s.lit = s.main = true; s.gap = 0; setDue(t); return true;
       }
       if (isCheck({ kind: kind, of: of })) { s.checked = true; if (reaches(got, of, RULES.open)) s.open = true; s.at = dayOf(t); }
