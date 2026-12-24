@@ -98,7 +98,7 @@ if(S){
     row(s.id,first,"Star check",5,5);rv.forEach((d,i)=>row(s.id,first-d,"Star check",i%2?5:4,5))}});
   API.results=R}
 
- API.rocket=API.launched?{p:ALLPARTS,lit:Math.max(c.lit,15),tp:Math.max(c.tp,4),fade:c.fade}:{p:S.parts.concat(MOD.parts||[]),lit:c.lit,tp:c.tp,fade:c.fade};
+ API.rocket=API.launched?{p:ALLPARTS,lit:Math.max(c.lit,15)}:{p:S.parts.concat(MOD.parts||[]),lit:c.lit};
  API.addPart=id=>{(MOD.parts=MOD.parts||[]).includes(id)||MOD.parts.push(id);saveMod()};
  API.setLaunched=()=>{MOD.launched=true;saveMod()};
  API.setShutters=()=>{MOD.launched=true;MOD.shutters=true;saveMod()};

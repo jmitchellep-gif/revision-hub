@@ -81,7 +81,7 @@ The split between sections 1, 2 and 3 is Claude's suggestion.
 
 | Ref | Question | Recommendation |
 | --- | --- | --- |
-| Fuel | Launch needs 15 stars lit across at least 4 topics, with no more than 2 fading? | Yes. Built this way; `HANDOVER.md` lists it as decided, but the project notes say John hasn't confirmed it |
+| Fuel | How do the tanks fill? | **Decided (John, 24 Dec):** each lit star adds fuel; 15 stars in any topics fill the tanks, shown as "9 of 15 stars". The 4-topic and 2-fading rules are gone |
 | Rewards C | What counts as 100%? | Every star at Main-sequence, every lab 10/10, every core skill Mk III |
 | Rewards 1 | Discovery swaps for Mains and Electromagnetism | Two versions drafted; agree one when images restart |
 | Rewards 2 | Reward for full marks in a lab | A cabinet instrument, such as a cloud chamber. John has turned down free mode |

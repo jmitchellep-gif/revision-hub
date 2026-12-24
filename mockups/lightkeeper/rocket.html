@@ -157,9 +157,9 @@ const OVER=new Set(["3","13","9"]);
 const PAD={w:1344,h:756,mx:671,my:578},RS=473/1568,RL=671-378*RS,RT=578-1625*RS;
 const T={};SK.forEach(s=>s.t.forEach(t=>{t.sk=s;T[t.id]=t}));
 /* fake data: Mk I rungs passed per topic, and topics due for review */
-/* fake data: which setup tasks are done, and stars lit (fuel). Fuel: 15 stars lit across at least 4 topics, no more than 2 fading. */
+/* fake data: which setup tasks are done, and stars lit (fuel). Fuel: each lit star adds fuel; 15 stars in any topics fill the tanks (John, 24 Dec). */
 const ALLID=Object.keys(T),NEED=15;
-const DEMO={start:{p:[],lit:0,tp:0,fade:0},mid:{p:["1","2","3","4","7","9","13"],lit:4,tp:2,fade:0},built:{p:ALLID,lit:9,tp:3,fade:1},all:{p:ALLID,lit:16,tp:5,fade:1}};
+const DEMO={start:{p:[],lit:0},mid:{p:["1","2","3","4","7","9","13"],lit:4},built:{p:ALLID,lit:9},all:{p:ALLID,lit:16}};
 /* demo students (student.js) set the parts built and the fuel; otherwise the half-built demo */
 const LKS=window.LK_STUDENT&&LK_STUDENT.student?LK_STUDENT:null;
 let D=LKS?LKS.rocket:DEMO.mid,P=new Set(D.p);
@@ -210,9 +210,9 @@ function hi(id,on){document.querySelectorAll(`[data-t="${id}"]`).forEach(e=>e.cl
 
 function drawSkills(){$("#skills").innerHTML=SK.map(s=>`<div class="rsk"><div class="rskh"><b>${esc(s.n)}</b><span>${esc(s.sys)}</span></div>${s.t.map(t=>`<button class="tp" data-t="${t.id}">${ICON[state(t)]}<span class="nm">${esc(t.n)}</span><span class="st">${stTxt(t)}</span></button>`).join("")}</div>`).join("")}
 
-function drawTower(){const left=ALLID.filter(id=>!P.has(id)).length,built=!left,fuel=Math.min(100,Math.round(100*D.lit/NEED)),fuelOK=D.lit>=NEED&&D.tp>=4&&D.fade<=2,ready=built&&fuelOK;
+function drawTower(){const left=ALLID.filter(id=>!P.has(id)).length,built=!left,fuel=Math.min(100,Math.round(100*D.lit/NEED)),fuelOK=D.lit>=NEED,ready=built&&fuelOK;
  $("#tower").innerHTML=`<div class="kick">Launch tower</div>${SK.map(s=>{const b=s.t.filter(t=>P.has(t.id)).length,done=b===s.t.length;return `<button class="plq" data-sk="${s.id}"><div class="t"><span>${esc(s.n)}</span>${done?`<span class="mk">Ready ✓</span>`:""}</div><div class="s">${esc(s.sys)}</div><div class="pips">${s.t.map(t=>`<i class="${state(t)}"></i>`).join("")}<em>${b} of ${s.t.length} parts</em></div></button>`}).join("")}
- <div class="fuel"><div class="row"><b>Fuel</b><span class="small mut">${D.lit>=NEED?"Tanks full":`${D.lit} of ${NEED} stars lit`}</span></div><div class="gauge" role="img" aria-label="Fuel ${fuel} percent"><i style="width:${fuel}%"></i></div><div class="small mut">${fuelOK?"Fuelled and ready":`${D.tp} of 4 topics`}${D.fade?` · ${D.fade} fading`:""}</div></div>
+ <div class="fuel"><div class="row"><b>Fuel</b><span class="small mut">${D.lit>=NEED?"Tanks full":`${D.lit} of ${NEED} stars`}</span></div><div class="gauge" role="img" aria-label="Fuel ${fuel} percent"><i style="width:${fuel}%"></i></div></div>
  <button class="main launch" id="launch" ${ready?"":"aria-disabled=\"true\""}>Launch</button><div class="why" id="why">${ready?"":left?`${left} more part${left===1?"":"s"} to build`:"Fill the tanks first"}</div>`}
 
 function draw(){drawScene();drawRocket();drawSkills();drawTower()}

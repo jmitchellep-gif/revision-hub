@@ -71,10 +71,10 @@ Each line is one or two short sentences on a small card, skippable, never more t
 | Rocket built | Rocket built. The tanks are empty: fuel comes from the stars you light. | Setup complete. |
 | First lit star | First light: [star]. Astronomers call a telescope's first look "first light". This is yours. | Key idea secure: [star]. |
 | Star lit (later) | [Star] lit. Tanks [x]% full. | Key idea secure: [star]. |
-| Star fading | [Star] is fading. Rocket fuel boils off on the pad, so crews keep topping it up until launch. One Star check tops this up. | [Star] is due a Star check. |
+| Star fading | [Star] is fading. One Star check brings it back. | [Star] is due a Star check. |
 | Rescue pass | Lit! One more look tomorrow keeps it bright. (existing wording) | Secure again. One more check tomorrow makes it stick. |
 | Minor artefact on the ground | Found: [artefact]. It's on your shelf. | (none: rewards hidden) |
-| Go for launch | Tanks full: [n] stars lit across [t] topics. Go for launch. [Launch] | (none) |
+| Go for launch | Tanks full: 15 stars lit. Go for launch. [Launch] | (none) |
 | After staging (Earth at night) | Above the air. The twinkling has stopped: that was Earth's atmosphere all along. | (none) |
 | On board, shutters closed | Welcome aboard. The shutters open when you finish your first topic and pass its review. | (none) |
 | Shutters open, first view | Voyager 1 looked back in 1990, from 6 billion km away. That dot is Earth. | (none) |
@@ -89,7 +89,6 @@ Each line is one or two short sentences on a small card, skippable, never more t
 - **Maps from light.** We sit inside the Milky Way's disc, so its spiral shape was worked out from measured positions, distances and motions of stars. ESA's Gaia mission measured nearly 2 billion. So the map is a map, not a photo, which is why it can show the whole spiral.
 - **Grey before launch.** In dim light our eyes rely on rod cells, which don't detect colour, so faint galaxies look grey through a telescope. That is the honest reason the pre-launch star chart has no colour.
 - **Blur before launch.** Moving air bends starlight ("seeing"); it is also why stars twinkle. Above the air the image is sharp.
-- **Fading.** Liquid oxygen boils away while a rocket waits on the pad, so it is topped up until launch. That is the fading-star rule.
 - **First light** is the real name for a new telescope's first observation.
 - **Pale Blue Dot.** Taken by Voyager 1 on 14 Feb 1990, about 6 billion km from Earth.
 - **Core ignition is a picture, not physics.** Real galaxy cores don't switch on. The style guide says to label simplifications, so the ignition screen carries a small caption: "Picture, not physics."
