@@ -236,3 +236,12 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .fb .slip{display:block;font-weight:400;color:var(--ink)} .fb .slip .eqn{white-space:nowrap}
 .work .wr{white-space:nowrap}
 .fbw .work{line-height:1.3}
+/* a star's Learn on laptops: question, answer and button on the left, feedback on the right, so the button never moves and all of it fits (P15, P16) */
+@media (min-width:761px){
+  .lbox .qitem.nofig:not(.stack){max-width:none}
+  .lbox .qitem.nofig:not(.stack) .qside{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:32px;align-items:start;grid-auto-flow:row dense}
+  .lbox .qitem.nofig:not(.stack) .qside>*{grid-column:1}
+  .lbox .qitem.nofig:not(.stack) .qside>.fbw{grid-column:2;grid-row:1/span 8}
+  .lbox .qitem.nofig:not(.stack) .copts{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){.tbox .qitem .count{min-height:40px;display:flex;align-items:center;padding-right:96px}}

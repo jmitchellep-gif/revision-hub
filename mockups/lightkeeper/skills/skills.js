@@ -76,7 +76,7 @@
     const typed = m[2].replace(/[.,;:!?]+$/, '').trim(), bare = typed.replace(/\s+/g, ''), low = x => x.toLowerCase(), same = (UNIT_SAME[unit] || [unit]).map(low);
     // a prefix's case is its meaning (mW and MW), so where the unit has one, the letter must match
     const pre = /^[mM](?:A|W|J|Hz|V|Ω|g|m|s)$/.test(unit) && /^[mM]/.test(bare) && bare.length <= 3 && bare[0] !== unit[0];
-    return { v: Number(m[1]), typed, unitOk: !bare || !pre && (same.indexOf(low(bare)) >= 0 || (EQUIV[unit] || [unit]).map(low).indexOf(low(unitAs(typed))) >= 0) };
+    return { v: Number(m[1]), n: m[1], typed, unitOk: !bare || !pre && (same.indexOf(low(bare)) >= 0 || (EQUIV[unit] || [unit]).map(low).indexOf(low(unitAs(typed))) >= 0) };
   }
   /* A unit as students type it, in the printed form: m/s2, m/s^2 and ms-2 are m/s², kilojoules is kJ, uA is µA.
      Returns '' when it can't be read. */
@@ -100,13 +100,16 @@
   }
   function right(it, a) {
     if (it.type === 'place') { const R = RUNGS['8.4'], p = R.parse(a); return !!p && R.near(p, it.key); }
-    if (it.type === 'num') { const r = readAns(a, it.unit); return !!r && r.unitOk && Math.abs(r.v - it.answer) <= 1e-9 * Math.max(1, Math.abs(it.answer)); }   // every key is an exact count of squares
+    if (it.type === 'num') { const r = readAns(a, it.unit);
+      if (it.exact) return !!r && r.unitOk && r.n === it.exact.replace(/\s/g, '');   // a rounding is marked as written: 1.40, not 1.4
+      return !!r && r.unitOk && Math.abs(r.v - it.answer) <= 1e-9 * Math.max(1, Math.abs(it.answer)); }   // every key is an exact count of squares
     return String(a) === String(it.answer);
   }
   /** the student's answer as shown back to them, with the unit once */
-  function shown(it, a) { if (it.type === 'place') return it.shown(a); const r = readAns(a, it.unit); return !r ? String(a) : (it.id && CHECKS.fmt ? CHECKS.fmt(r.v) : num(r.v)) + ' ' + (r.typed || it.unit); }
+  const withUnit = (v, u) => v + (/^[%°]$/.test(u) ? '' : u ? ' ' + u : '');   // 80%, 48.8°, 12 V
+  function shown(it, a) { if (it.type === 'place') return it.shown(a); const r = readAns(a, it.unit); return !r ? String(a) : withUnit(it.exact ? r.n : it.id && CHECKS.fmt ? CHECKS.fmt(r.v) : num(r.v), r.typed || it.unit); }
   /** the right answer with its unit; a Skill check writes big numbers in groups of three */
-  function ans(it) { return (it.id && CHECKS.fmt ? CHECKS.fmt(it.answer) : num(it.answer)) + ' ' + it.unit; }
+  function ans(it) { return withUnit(it.exact || (it.id && CHECKS.fmt ? CHECKS.fmt(it.answer) : num(it.answer)), it.unit); }
   function wrongUnit(it, a) { const r = readAns(a, it.unit); return !!r && !r.unitOk; }
 
   /* ---- icons (stroke only, coloured by CSS) ---- */
@@ -293,7 +296,7 @@
     const ok = right(it, a), say = it.type === 'choice' && !it.spot ? it.opts.find(o => o.k === it.answer).why || (ok ? it.say : '') : it.say;
     const slip = it.type === 'choice' && !ok && !it.spot ? it.opts.find(o => o.k === a).why : '';   // a wrong pick's slip sits in the same box, so the page still fits
     return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + ans(it) : ''), slip) +
-      (it.type === 'num' && wrongUnit(it, a) ? '<p class="say">The unit is ' + esc(it.unit) + ', not ' + esc(readAns(a, it.unit).typed) + '.</p>' : '') +
+      (it.type === 'num' && wrongUnit(it, a) ? '<p class="say">' + (it.unit ? 'The unit is ' + esc(it.unit) + ', not ' + esc(readAns(a, it.unit).typed) + '.' : 'This answer has no unit: type the number only.') + '</p>' : '') +
       (!ok && it.type === 'choice' && !it.spot || !say ? '' : '<p class="say">' + nb(say) + '</p>') +
       (it.work ? '<div class="work" data-check="working">' + it.work.map(w => '<div class="wl"><span class="wlhs">' + sup(esc(w[0])) + '</span><span class="weq">=</span><span class="wr">' + sup(esc(w[1])) + '</span></div>').join('') + '</div>' : '');   // a wrong pick gets one sentence, its slip; the figure shows the right reading
   }
@@ -372,7 +375,7 @@
       const it = S.items[S.i], j = S.i, done = S.done[j];
       const foot = '<div class="after">' + (done ? '<button class="btn main" data-act="nextq">Next</button>'
         : it.type !== 'choice' ? '<button class="btn main" data-act="check" data-j="' + j + '"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>Check</button>' : '') + '</div>';
-      b = qitem(it, j, itemBody(it, j, true), foot, done, done ? '<div class="fbw">' + fbOf(it, S.ans[j]) + '</div>' : '');
+      b = qitem(it, j, itemBody(it, j, true), foot, done, '<div class="fbw">' + (done ? fbOf(it, S.ans[j]) : '') + '</div>');   // the feedback's place is kept from the start, so nothing moves (P16)
     }
     return '<section class="box lbox">' + b + '</section>';
   }
@@ -393,14 +396,14 @@
   /* leaving a check part-way (John, 24 Dec), with the student site's choices and words: pause and leave, submit now, or reset */
   function answered() { if (S.items[S.i] && S.items[S.i].type === 'num') grab(); const a = []; S.items.forEach((it, j) => { if (j < S.i || j === S.i && ready(it, S.ans[j])) a.push(j); }); return a; }
   function stopping(sure) {
-    const a = answered(), n = S.items.length, got = a.filter(j => right(S.items[j], S.ans[j])).length, left = n - a.length;
+    const a = answered(), n = S.items.length, left = n - a.length;   // no running score: the check is marked at the end
     const row = (act, name, note, c) => '<button class="stw' + (c || '') + '" data-stop="' + act + '"><b>' + name + '</b><span>' + note + '</span></button>';
     let m = document.getElementById('stopCard');
     if (!m) { m = document.createElement('div'); m.id = 'stopCard'; m.className = 'modal'; document.body.appendChild(m);
       m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-stop-cancel]')) m.classList.remove('open'); }); }
     m.innerHTML = '<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="stopT"><div class="mbody"><h2 id="stopT">Stop here?</h2><div class="stws">' +
       row('pause', 'Pause and leave', 'Carry on from question ' + Math.min(n, a.length + 1)) +
-      (a.length ? row('submit', 'Submit now', 'Score ' + got + ' / ' + n + (left ? ', ' + left + ' not answered' : '')) : '') +
+      (a.length ? row('submit', 'Submit now', 'Mark ' + a.length + ' answered' + (left ? ', ' + left + ' not answered' : '')) : '') +
       (sure ? row('reset', 'Reset and lose ' + a.length + (a.length === 1 ? ' answer' : ' answers'), 'Nothing is saved', ' red') : row(a.length ? 'sure' : 'reset', 'Reset', 'Start again with new questions')) +
       '</div></div><div class="mfoot"><button class="btn" data-stop-cancel>Cancel</button><span></span></div></div>';
     m.classList.add('open'); m.querySelector(sure ? '[data-stop=reset]' : '[data-stop]').focus();
