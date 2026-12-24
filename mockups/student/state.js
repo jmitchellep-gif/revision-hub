@@ -15,6 +15,7 @@ window.Stu = (function () {
   if (StudentDemo.WHO[asked]) set('cs-who', asked);
   var id = get('cs-who', 'chloe'), story = get('cs-story', true);
   if (/[?&]story=off/.test(location.search)) story = false; if (/[?&]story=on/.test(location.search)) story = true;
+  if (window.COSMOS_DASHBOARD) CosmosStars.PLAIN[2] = CosmosStars.PLAIN[1];     // the dashboard has three stages: Not started, Started, Strong
   if (window.COSMOS_DASHBOARD) story = false; else set('cs-story', story);     // the new dashboard is designed with the story off only, and leaves the student's own choice alone
   if (/[?&]route=/.test(location.search)) try { localStorage.setItem('lk-route', LK_ROUTE); } catch (e) {}
   var mine = get('cs-' + id, {}), base = StudentDemo.build(id, STARS, Date.now());
@@ -43,7 +44,8 @@ window.Stu = (function () {
   function save() { set('cs-' + id, mine); fresh = null; }
   /** Another tab has saved this student's work: take it up here, or the next save from this tab would undo it. */
   addEventListener('storage', function (e) { if (e.key !== 'cs-' + id || !e.newValue) return; var now = get('cs-' + id, null); if (!now) return; Object.keys(mine).forEach(function (k) { delete mine[k]; }); Object.assign(mine, now); fresh = null; });
-  function results() { return base.results.concat(mine.results); }
+  /** Everything done, without Paper 2P questions on Double Award. */
+  function results() { var l = base.results.concat(mine.results); return LK_ROUTE === '4SD0' ? l.filter(function (r) { return !/-2P-/.test(r.part || ''); }) : l; }
   function target() { return mine.target || 6; }
   var fresh = null;
   function life() { return fresh || (fresh = CosmosStars.all(STARS, results(), mine.ratings, target(), Date.now(), null)); }

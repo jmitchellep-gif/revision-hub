@@ -82,14 +82,15 @@ window.Pages = (function () {
   /** One rating as it stands, opening the place it is changed. */
   function rated(level, id, t) { return '<a class="cfl" href="#results/conf/' + t + '/' + id + '">' + (level ? '<b class="r' + (level < 3 ? 'low' : level === 3 ? 'mid' : 'high') + '">' + level + '</b>' + LV[level - 1] : 'Not rated') + I('pen') + '</a>'; }
   function path(L) {     // the four stages, with where this star is now
-    var words = S.story() ? CosmosStars.STAGES : CosmosStars.PLAIN, now = L.stage || (!S.story() && L.tries ? 1 : 0);
-    return '<ol class="path' + (S.story() ? '' : ' flat') + '" aria-label="Stages">' + words.map(function (w, i) { var at = i === now; return '<li class="' + (at ? 'at' : i < now ? 'past' : '') + '"' + (at ? ' aria-current="step"' : '') + '>' + (S.story() ? Art.night : Art.stage)({ stage: i, fading: at && L.fading }) + '<span>' + w + '</span></li>'; }).join('') + '</ol>';
+    var words = S.story() ? CosmosStars.STAGES : CosmosStars.PLAIN, now = L.stage || (!S.story() && L.tries ? 1 : 0), at3 = [0, 1, 1, 2];
+    if (window.Dash) { words = [words[0], words[1], words[3]]; now = at3[now]; }     // three stages, in the same words as the Map and My results
+    return '<ol class="path' + (S.story() ? '' : ' flat') + '" aria-label="Stages">' + words.map(function (w, i) { var at = i === now; return '<li class="' + (at ? 'at' : i < now ? 'past' : '') + '"' + (at ? ' aria-current="step"' : '') + '>' + (S.story() ? Art.night : Art.stage)({ stage: window.Dash && i === 2 ? 3 : i, fading: at && L.fading }) + '<span>' + w + '</span></li>'; }).join('') + '</ol>';
   }
   function star(id) {
     var s = S.by[id], L = S.life()[id], t = S.task(L.fading ? 'review' : 'check', id, L.fading ? (L.failed ? 'missed' : 'due') : L.stage === 2 ? 'raise' : ''), c = S.lastCheck(id), P = S.mine.open, lab = (COSMOS_LAB(s.t, id));
     var ex = S.onStar(id).filter(function (r) { return r.kind === 'Exam question'; }), g = 0, o = 0; ex.forEach(function (r) { g += r.got; o += r.of; });
     var weak = S.mine.weak.filter(function (w) { return w.star === id; })[0];
-    var open = P && P.star === id && P.step !== 'practise' ? P.step : weak || (L.stage < 2 && L.tries && L.pct < 50) || S.shorts(s.t).indexOf(id) >= 0 && S.lesson(id).kind === 'learn' ? 'learn' : L.stage === 3 && !L.fading ? 'exam' : 'check';
+    var open = P && P.star === id && P.step !== 'practise' ? P.step : weak || window.Dash && !L.tries && !L.stage || (L.stage < 2 && L.tries && L.pct < 50) || S.shorts(s.t).indexOf(id) >= 0 && S.lesson(id).kind === 'learn' ? 'learn' : L.stage === 3 && !L.fading ? 'exam' : 'check';
     function step(k, name, inner) { var on = open === k; return '<section class="step' + (on ? ' on' : '') + '"><h2><button data-step="' + k + '" data-star="' + id + '" aria-expanded="' + on + '">' + I('go') + name + '</button></h2>' + (on ? k === 'check' ? '<div class="in">' + inner + '</div>' : '<div class="in art"><div>' + inner + '</div>' + Art.picture(id, s.t) + '</div>' : '') + '</section>'; }
     var facts = function (a) { return '<p class="why">' + a.filter(Boolean).map(esc).join('<br>') + '</p>'; };
     var learn = weak ? facts([S.point(weak.pt), S.improve(weak).why]) + gold(S.improve(weak)) + '<button class="quiet" data-run="' + put({ type: 'learn', star: id }) + '">All of ' + esc(S.name(id)) + '</button>' :
@@ -116,7 +117,7 @@ window.Pages = (function () {
     var L = S.life()[id], story = S.story(), a = story ? (L.stage === 2 ? 'an ' : 'a ') : '', nm = (story ? CosmosStars.STAGES : CosmosStars.PLAIN)[L.stage].toLowerCase(), next = L.due && !L.fading ? 'Next review ' + S.date(L.due) : '';
     if (b.fading && !L.fading) return ['up', story ? 'Restored' : 'Strong again', next];
     if (b.fading) return ['', 'Review still due', Math.ceil(5 * S.RULES.review / 100) + '/5 ' + (story ? 'restores it. It stays lit until then' : 'keeps it strong')];
-    if (L.stage > b.stage && L.stage > 1) return ['up', 'Now ' + a + nm, L.stage === 3 ? next : Math.ceil(S.RULES.strong / 10) + '/10 makes it ' + (story ? 'a main-sequence star' : 'strong')];
+    if (L.stage > b.stage && L.stage > 1 && !(window.Dash && L.stage === 2 && b.stage === 1)) return ['up', 'Now ' + a + nm, L.stage === 3 ? next : Math.ceil(S.RULES.strong / 10) + '/10 makes it ' + (story ? 'a main-sequence star' : 'strong')];
     if (b.full) return ['', 'Practice', 'Two checks already done today'];
     if (L.stage === 3) return ['', story ? 'Main-sequence star' : 'Strong', next];
     if (L.stage === 2) return ['', 'Still ' + a + nm, Math.ceil(S.RULES.strong / 10) + '/10 makes it ' + (story ? 'a main-sequence star' : 'strong')];
