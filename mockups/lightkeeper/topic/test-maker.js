@@ -1,0 +1,55 @@
+/* Make a test (John, 24 Dec: "make me a test for a topic", or a mix of topics, with the number of marks chosen).
+   Built from WHOLE released questions, never loose parts, so every part keeps its own set-up and the parts before it,
+   as on the real paper. A part answered on paper, or one that needs a part that isn't there, is left out (and so is
+   anything after it that needs it). Questions not done yet come first, the mix of calculation marks follows the
+   questions available, and two questions whose short recall parts ask nearly the same thing are never both picked.
+   The same seed always gives the same test. tools/topic/gen_exam.py counts the marks available the same way
+   (exam-index.js "_test"; questions of 3 marks or more), so the student site can tell when a choice can't be filled.
+   GRADE: whether a made test shows an estimated grade is John's call (card open, 24 Dec): false = marks and % only. */
+window.CosmosTest = (function () {
+  "use strict";
+  var GRADE = false;
+  function qOf(id) { return id.replace(/(Q\d+).*/, "$1"); }
+  /** whole questions from these parts: [{q, parts, skip, marks, calc}] */
+  function groups(parts, onPaper) {
+    var by = {}, order = [];
+    parts.forEach(function (p) { var q = qOf(p.id); if (!by[q]) { by[q] = []; order.push(q); } by[q].push(p); });
+    return order.map(function (q) {
+      var ps = by[q], keep = ps.filter(function (p) { return !onPaper(p); }), skip = ps.filter(function (p) { return onPaper(p); }).map(function (p) { return p.id; });
+      // a part that uses an earlier part's answer needs that part in the test too
+      for (var changed = true; changed;) {
+        changed = false;
+        var have = keep.map(function (p) { return p.label; });
+        keep = keep.filter(function (p) { var ok = (p.prev || []).every(function (e) { return have.indexOf(e.label) >= 0; }); if (!ok) { skip.push(p.id); changed = true; } return ok; });
+      }
+      var marks = keep.reduce(function (a, p) { return a + p.marks; }, 0);
+      var calc = keep.filter(function (p) { return p.type === "calculation"; }).reduce(function (a, p) { return a + p.marks; }, 0);
+      return { q: q, parts: keep, skip: skip, marks: marks, calc: calc };
+    }).filter(function (g) { return g.marks > 0; });
+  }
+  function words(t) { return String(t || "").toLowerCase().replace(/\[\[[^\]]*\]\]|\*\*|[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (w) { return w.length > 3; }); }
+  function recall(g) { return g.parts.filter(function (p) { return p.marks <= 2 && /recall|definition/.test(p.type || ""); }).map(function (p) { return words(p.text); }); }
+  function alike(a, b) { var s = {}, n = 0, u = 0; a.forEach(function (w) { s[w] = 1; }); b.forEach(function (w) { if (s[w] === 1) { n++; s[w] = 2; } }); u = a.length + b.length - n; return u ? n / u : 0; }
+  function rnd(seed) { var x = 0; for (var i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0; return function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
+  /** pick whole questions to about `target` marks. done(id) says whether a part was answered before. */
+  function build(parts, target, seed, onPaper, done) {
+    var r = rnd(seed), gs = groups(parts, onPaper).filter(function (g) { return g.marks >= 3; }), all = gs.reduce(function (a, g) { return a + g.marks; }, 0);
+    var share = all ? gs.reduce(function (a, g) { return a + g.calc; }, 0) / all : 0;
+    gs.forEach(function (g) { g.fresh = !g.parts.some(function (p) { return done(p.id); }); g.r = r(); g.rc = recall(g); });
+    var pick = [], got = 0, calc = 0, seen = [];
+    while (got < target - 1) {
+      var best = null, bs = 1e9;
+      gs.forEach(function (g) {
+        if (g.used || got + g.marks > target + 2) return;
+        if (g.rc.some(function (a) { return seen.some(function (b) { return alike(a, b) > 0.5; }); })) return;
+        var sh = (calc + g.calc) / (got + g.marks), s = Math.abs(sh - share) + (g.fresh ? 0 : 1) + g.r * 0.6;
+        if (s < bs) { bs = s; best = g; }
+      });
+      if (!best) break;
+      best.used = true; pick.push(best); got += best.marks; calc += best.calc; seen = seen.concat(best.rc);
+    }
+    pick.sort(function (a, b) { return a.marks - b.marks || (a.q < b.q ? -1 : 1); });   // short questions first, as on a real paper
+    return { qs: pick.map(function (g) { return g.q; }), skip: [].concat.apply([], pick.map(function (g) { return g.skip; })), marks: got, available: all };
+  }
+  return { groups: groups, build: build, grade: function () { return GRADE; } };
+})();

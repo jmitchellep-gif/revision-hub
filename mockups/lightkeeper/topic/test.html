@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmos · Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="topic.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" id="homeLink" href="../home-plain.html" title="Home">Cosmos</a>
+  <span class="crumb"><a id="homeCrumb" href="../home-plain.html">Home</a> › <span id="pname">Test</span></span>
+  <div class="who" id="who"><span>Demo student</span><span>Target 6</span></div>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script>
+(function(){ // back to whichever Home (story or plain) or dashboard the student came from
+  var r = document.referrer, k = "cosmos-home", h;
+  try { if (r && new URL(r).origin === location.origin && !/\/(topic|questions|sims)\//.test(new URL(r).pathname)) sessionStorage.setItem(k, r.split("#")[0]); h = sessionStorage.getItem(k); } catch (e) {}
+  if (h) { document.getElementById("homeLink").href = h; document.getElementById("homeCrumb").href = h; }
+})();
+/* A test made to order (John, 24 Dec: "make me a test for a topic", or a mix): whole released questions from the chosen
+   topics, about the marks asked, timed at a minute a mark unless timer=0. topic/test.html?t=2,6&marks=30[&timer=0][&s=seed].
+   The questions are picked by test-maker.js; the seed is kept in the address, so a reload gives the same test. */
+var TOPICS = {1: ["forces", "Forces and motion"], 2: ["electricity", "Electricity"], 3: ["waves", "Waves"], 4: ["energy", "Energy"], 5: ["matter", "Solids, liquids and gases"], 6: ["magnetism", "Magnetism"], 7: ["radioactivity", "Radioactivity"], 8: ["astrophysics", "Astrophysics"]};
+var QS = location.search, ts = ((QS.match(/[?&]t=([\d,]+)/) || [])[1] || "").split(",").map(Number).filter(function(t){ return TOPICS[t]; }).filter(function(t, i, a){ return a.indexOf(t) === i; }).sort();
+var marks = Math.max(10, Math.min(110, +((QS.match(/[?&]marks=(\d+)/) || [])[1] || 30))), seed = (QS.match(/[?&]s=(\w+)/) || [])[1];
+if (!seed){ seed = Math.random().toString(36).slice(2, 8); history.replaceState(null, "", location.pathname + QS + (QS ? "&" : "?") + "s=" + seed + "#paper"); }
+var name = ts.length === 1 ? TOPICS[ts[0]][1] + " test" : ts.length === 2 ? TOPICS[ts[0]][1] + " and " + TOPICS[ts[1]][1] + " test" : "Mixed topic test";
+window.COSMOS_PAGE = {slug: "test-" + ts.join("-") + "-" + marks + "-" + seed, name: name, t: ts.length === 1 ? ts[0] : 0, whole: "test",
+  test: {key: ts.join("-") + "-" + marks + "-" + seed, marks: marks, seed: seed, untimed: /[?&]timer=0/.test(QS)}};
+var ALL = [];
+ts.forEach(function(t){ document.write('<script src="' + TOPICS[t][0] + '-exam.js"><\/script><script>ALL = ALL.concat(window.COSMOS_EXAM || []);<\/script>'); });
+</script>
+<script>window.COSMOS_EXAM = ALL; document.title = "Cosmos · " + COSMOS_PAGE.name; document.getElementById("pname").textContent = COSMOS_PAGE.name;
+if (location.hash !== "#paper") history.replaceState(null, "", location.pathname + location.search + "#paper");</script>
+<script src="../data.js"></script><script src="../stars.js"></script><script src="../student.js"></script>
+<script src="../questions/mark.js"></script>
+<script src="../star-rules.js"></script><script src="topic-page.js"></script><script src="../eqglue.js"></script>
+<script src="on-figure.js"></script><script src="../grade-boundaries.js"></script><script src="test-maker.js"></script>
+<script src="topic-views.js"></script>
+<script src="../tools.js"></script><script>LKT.rail(0);</script>
+<script>route(); if (!document.querySelector("#main [data-start], #main .ritem")) { document.getElementById("nav").innerHTML = ""; document.getElementById("main").innerHTML = '<div class="headrow"><div class="grow"><a class="backlink" href="' + (document.getElementById("homeLink").getAttribute("href") === "../home-plain.html" ? "../../student/dashboard.html#exams/papers" : document.getElementById("homeLink").href) + '">Back</a><h1 class="title">This paper isn\'t on the website</h1></div></div>'; }
+window.addEventListener("hashchange", function(){ if (location.hash !== "#paper") location.replace("#paper"); });</script>
+</body>
+</html>

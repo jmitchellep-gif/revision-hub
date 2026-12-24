@@ -122,8 +122,9 @@ function back(id, word){ if ((window.COSMOS_PAGE || {}).whole && id === "map") r
   return '<a class="backlink" href="#' + id + '">' + ic("left") + esc(word) + '</a>'; }
 // where a whole paper's page goes back to: the page the student came from (the shell remembers it), else the student site's papers
 function homeHref(at){ var h = document.getElementById("homeLink"), u = h && !/home-plain\.html$/.test(h.getAttribute("href")) ? h.href : "";
-  if (!u) return at ? "" : "../../student/dashboard.html#exams/papers";
-  return /\/student\/dashboard\.html/.test(u) ? u.split("#")[0] + "#exams/" + (at || "papers") : u; }
+  var dflt = (window.COSMOS_PAGE || {}).test ? "test" : "papers";
+  if (!u) return at ? "" : "../../student/dashboard.html#exams/" + dflt;
+  return /\/student\/dashboard\.html/.test(u) ? u.split("#")[0] + "#exams/" + (at || dflt) : u; }
 // the end of a run of questions: back to the student site's Exams page for this topic when the student came from there
 function runEnd(){ var u = homeHref(String(PG.t || "")); return /\/student\//.test(u) ? {href: u, word: "Back to Exams"} : {href: "#map", word: "Back to " + TOPIC}; }
 function head(s, word){
@@ -890,7 +891,7 @@ function timeLine(){
 function reviewClick(e){
   var t;
   if (e.target.closest("[data-extra]")){ setExtra(e.target.closest("[data-extra]").checked); if (RV && RV.kind === "paper") renderPaperIntro(); else renderReviewIntro(); return; }
-  if (e.target.closest("[data-start]")){ RV.started = Date.now(); RV.endAt = RV.started + reviewSecs() * 1000; RV.pauseMs = 0; renderReviewTest(); window.scrollTo(0, 0); return; }
+  if (e.target.closest("[data-start]")){ RV.started = Date.now(); RV.endAt = RV.started + reviewSecs() * 1000; RV.pauseMs = 0; if (RV.test && TEST.untimed) RV.off = RV.everOff = true; renderReviewTest(); window.scrollTo(0, 0); return; }
   if (e.target.closest("[data-gwhy]")){ RV.why = !RV.why; keepScroll(renderReviewResults); return; }
   if ((t = e.target.closest("[data-submit]"))){   // parts left unanswered: the button says how many, and a second press submits
     readReview(); var left = unanswered();
@@ -926,13 +927,22 @@ function reviewClick(e){
 }
 /* ---------- papers (John, 23 Dec): whole exam questions, 30+ marks, timed, with an estimated grade ---------- */
 var WHOLE = PG.whole && window.COSMOS_WHOLE;   // topic/paper.html: one whole released paper (papers/<id>.js)
-function paperDef(){ if (WHOLE) return {id: WHOLE.id, name: WHOLE.name, qs: WHOLE.qs, skip: [], marks: WHOLE.marks, whole: true};
+var TEST = PG.test || null, TESTDEF = null;   // topic/test.html: a test made to order (test-maker.js)
+function testParts(){ var da = route() === "4SD0"; return EXAM.filter(function(p){ return !(da && (p.pp === "2P" || p.po)); }); }
+function doneBefore(){ var ids = {}; try { Object.keys(localStorage).forEach(function(k){ if (!/^lk-[a-z]+-results$/.test(k)) return;
+  (JSON.parse(LK_JOIN(localStorage.getItem(k))) || []).forEach(function(r){ if (r.part) ids[r.part] = 1; (r.parts || []).forEach(function(x){ ids[x[0]] = 1; }); }); }); } catch (e) {}
+  return function(id){ return !!ids[id]; }; }
+function paperDef(){
+  if (TEST){ if (!TESTDEF){ var b = CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, doneBefore());
+      TESTDEF = {id: "TEST-" + TEST.key, name: PG.name, qs: b.qs, skip: b.skip, marks: b.marks, whole: true, test: true}; }
+    return TESTDEF.qs.length ? TESTDEF : null; }
+  if (WHOLE) return {id: WHOLE.id, name: WHOLE.name, qs: WHOLE.qs, skip: [], marks: WHOLE.marks, whole: true};
   return (window.COSMOS_PAPERS || []).filter(function(d){ return d.slug === SLUG; })[0]; }
 var ROMAN = {i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8};
 // "5(c)(ii)" sorts after "5(c)(i)" and before "5(d)"
 function labelKey(l){ return (String(l).match(/\(([a-z]+)\)/g) || []).map(function(x, i){ x = x.slice(1, -1); return i === 0 ? ("0" + (x.charCodeAt(0) - 96)).slice(-2) : ("0" + (ROMAN[x] || 0)).slice(-2); }).join("."); }
 function buildPaper(){
-  var d = paperDef(), all = d.whole ? EXAM : [].concat.apply([], S.map(function(s){ return partsOf(s.id); })), B = [], qs = [];
+  var d = paperDef(), all = d.test ? testParts() : d.whole ? EXAM : [].concat.apply([], S.map(function(s){ return partsOf(s.id); })), B = [], qs = [];
   d.qs.forEach(function(q, n){
     var ps = all.filter(function(p){ return p.id.replace(/(Q\d+).*/, "$1") === q && (d.skip || []).indexOf(p.id) < 0; }).sort(function(a, b){ return labelKey(a.label) < labelKey(b.label) ? -1 : 1; });
     var seen = [], first = B.length;
@@ -946,23 +956,25 @@ function buildPaper(){
   });
   var total = B.reduce(function(a, b){ return a + b.part.marks; }, 0);
   if (total !== d.marks) console.warn("papers.js says " + d.marks + " marks for " + d.id + "; its parts add up to " + total);
-  return {kind: "paper", whole: !!d.whole, id: d.id, title: d.name, A: [], B: B, qs: qs, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
+  return {kind: "paper", whole: !!d.whole, test: !!d.test, id: d.id, title: d.name, A: [], B: B, qs: qs, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
 }
 function xtLabel(x){ return '<label class="xt"><input type="checkbox" data-extra' + (x ? " checked" : "") + '> I get extra time (' + (extraPct() || 25) + '% more)</label>'; }
 function renderPaperIntro(){
   examMode(false);
   if (!RV || RV.submitted) RV = RVS.paper = buildPaper();
   var x = extraTime();
-  $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + (RV.whole ? 'The whole paper · timed' : RV.qs.length + ' questions from past papers · timed') + '</div></div></div>' +
-    '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.qs.length + '</b><span>exam questions</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div><div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes' + (x ? ', with your extra time' : '') + '</span></div>' +
-    (RV.whole && WHOLE.onpaper ? '<div class="stat"><b>' + WHOLE.onpaper + '</b><span>parts answered on paper</span></div>' : '') + '</div>' +
-    '<p>One minute per mark, like the real exam. The timer is what exam conditions mean; you can pause it or turn it off. You mark the written answers yourself afterwards, with no clock.</p>' +
-    '<p>A paper of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>' +
-    xtLabel(x) + '<div class="acts"><button class="btn main" data-start>Start the paper</button></div></section>';
+  $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + (RV.test ? RV.qs.length + ' exam questions · ' + (TEST.untimed ? 'untimed' : 'timed') : RV.whole ? 'The whole paper · timed' : RV.qs.length + ' questions from past papers · timed') + '</div></div></div>' +
+    '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.qs.length + '</b><span>exam questions</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div>' + (RV.test && TEST.untimed ? '' : '<div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes' + (x ? ', with your extra time' : '') + '</span></div>') + '' +
+    (RV.whole && WHOLE && WHOLE.onpaper ? '<div class="stat"><b>' + WHOLE.onpaper + '</b><span>parts answered on paper</span></div>' : '') + '</div>' +
+    (RV.test && TEST.untimed ? '<p>No clock. You mark the written answers yourself afterwards.</p>'
+      : '<p>One minute per mark, like the real exam. The timer is what exam conditions mean; you can pause it or turn it off. You mark the written answers yourself afterwards, with no clock.</p>') +
+    (RV.test ? (CosmosTest.grade() && RV.total >= 30 ? '<p>A test of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>' : '<p>It ends with your marks and percentage.</p>')
+      : '<p>A paper of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>') +
+    (RV.test && TEST.untimed ? '' : xtLabel(x)) + '<div class="acts"><button class="btn main" data-start>' + (RV.test ? 'Start the test' : 'Start the paper') + '</button></div></section>';
 }
 function paperBody(lock){
   return RV.qs.map(function(q){
-    var h = '<h2 class="sec">Question ' + q.n + '<span class="qfrom">' + esc(q.from) + ' · ' + q.marks + ' marks</span></h2>';
+    var h = '<h2 class="sec">Question ' + q.n + '<span class="qfrom">' + esc(q.from) + ' · ' + q.marks + (q.marks === 1 ? ' mark' : ' marks') + '</span></h2>';
     RV.B.forEach(function(b, k){ if (b.q === q.n - 1) h += bItemHTML(b, k, lock); });
     return h; }).join("");
 }
@@ -976,7 +988,7 @@ function gradeWhy(){
   var g = gradeTable(), dsa = route() === "4SD0", m = gradeMarks(RV.total);
   return '<div class="gwhy"><p>Each grade starts at the percentage where it started in Pearson\'s published grade boundaries, averaged over the ' + g.series.length + ' exam series we use from ' + esc(g.series[0]) + ' to ' + esc(g.series[g.series.length - 1]) + '. ' + (dsa ? 'The same series are used for Physics and for Double Award; Physics series from November 2021 to January 2023 are left out, as their boundaries were much lower while grading returned to normal after the pandemic. ' : 'Series from November 2021 to January 2023 are left out: their boundaries were much lower while grading returned to normal after the pandemic. ') + ' On this paper of ' + RV.total + ' marks, that gives these lowest marks for each grade.' +
     (dsa ? ' Double Award grades come from the biology, chemistry and physics papers together, so this is the grade you would get if your other two sciences went the same way.' : ' A real grade comes from both papers, 1P and 2P, and from where Pearson sets the boundaries that year.') +
-    (RV.whole ? ' This is one real paper, so treat the grade as a guide to that paper only.' : ' Questions picked from different papers are not one real paper, so treat the grade as a guide.') + '</p>' +
+    (RV.whole && !RV.test ? ' This is one real paper, so treat the grade as a guide to that paper only.' : ' Questions picked from different papers are not one real paper, so treat the grade as a guide.') + '</p>' +
     '<ul class="gtab" aria-label="Lowest mark for each grade on this paper">' + g.grades.map(function(x, i){ return '<li><b>' + esc(x) + '</b><span>from ' + m[i] + ' marks</span></li>'; }).join("") + '</ul></div>';
 }
 // the foot of a marked paper or topic review: the parts still to mark, each a link, or the result with the way on
@@ -989,13 +1001,14 @@ function renderPaperResults(got, of, open){
   var pc = of ? Math.round(100 * got / of) : 0, sm = selfMarked(), flags = [];
   if (RV.everOff) flags.push("Untimed"); else if (RV.everPaused) flags.push("Paused");
   if (RV.over && !RV.everOff) flags.push("Over time");
-  var gr = open ? '' : gradeFor(got, of);
-  var gbox = open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
+  var nog = RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < 30;   // a grade only from 30 marks (John, 23 Dec)
+  var gr = open || nog ? '' : gradeFor(got, of);
+  var gbox = nog ? '' : open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
     : '<div class="stat grade"><b>' + esc(gr) + '</b><span>estimated grade</span>' + (flags.length || sm ? '<span class="gflags">' + flags.concat(sm ? ['you marked ' + sm + ' of ' + RV.B.length + ' parts yourself'] : []).map(function(f){ return '<span>' + esc(f) + '</span>'; }).join("") + '</span>' : '') + '</div>';
   var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + ': your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
     '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div><div class="stat"><b>' + pc + '%</b><span>' + (open ? 'so far' : 'of the marks') + '</span></div>' + gbox + '</div>' +
     (open ? '<p>Mark your written answers below: ' + open + ' to go. The clock has stopped.</p>'
-          : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
+          : nog ? '<p class="saved">' + ic("tick") + 'Saved</p>' : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
             '<p class="saved">' + ic("tick") + 'Saved</p>') +
     '</section>' + paperBody(true) + endBox(open, '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
   if (!open && !RV.saved){ savePaper(); RV.saved = true; keepPaper(); }
@@ -1020,7 +1033,7 @@ function savePaper(){
   Object.keys(by).forEach(function(star){ [["a", true], ["s", false]].forEach(function(k){ var x = by[star][k[0]]; if (!x[1]) return;
     saveResult({id: "pp-" + t.toString(36) + "-" + star + (k[1] ? "a" : "s"), t: t, star: star, kind: "Topic review", part: part, auto: k[1], got: x[0], of: x[1], parts: x[2].slice(0, 40), date: today()}); }); });   // parts: [id, got, of], for the core skills
   // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
-  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: gradeFor(got, of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
+  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade()) ? null : gradeFor(got, of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
 }
 document.addEventListener("input", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a],[data-b]")){ readReview(); keepPaper(); } });
 document.addEventListener("change", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a]")){ readReview(); keepPaper(); } });

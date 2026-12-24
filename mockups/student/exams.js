@@ -1,10 +1,11 @@
 /* Exams (dashboard.html#exams...): released exam questions, papers to sit on the website, and past papers to print.
    #exams                 choose a topic (John, 24 Dec: "just go through and just do questions on a topic")
    #exams/<1 to 8>        that topic: go through all of it, one key idea, or one core skill point
-   #exams/papers          papers sat on the website against a timer
-   #exams/print           Pearson's own question papers and mark schemes, to print
-   Questions open on the topic pages (topic/<topic>.html#go/all, #go/S51, #go/S1.3), which go straight through them.
-   Counts come from topic/exam-index.js, Pearson's links from topic/past-papers.js. Never an embargoed series. */
+   #exams/test[/<topics>/<marks>[/untimed]]   make a test: one topic or several, how many marks, timed or not (John, 24 Dec);
+                          the doors elsewhere open #exams/test/<topic>. Ready-made topic papers sit under it.
+   #exams/papers          whole released past papers, sat on the website against a timer
+   Questions open on the topic pages (topic/<topic>.html#go/all, #go/S51, #go/S1.3), which go straight through them;
+   a test opens topic/test.html (StudentExams.testUrl). Counts come from topic/exam-index.js. Never an embargoed series. */
 window.StudentExams = (function () {
   'use strict';
   var S = Stu, I = Art.icon, IDX = window.COSMOS_EXAM_INDEX || {}, ROUTE = window.LK_ROUTE === '4SD0' ? 1 : 0;
@@ -18,7 +19,7 @@ window.StudentExams = (function () {
   function onTopic(t) { return [].concat.apply([], S.starsOf(t).map(function (s) { return S.onStar(s.id); })); }
 
   function top(v) {
-    var tabs = [['', 'Questions'], ['papers', 'Papers'], ['print', 'Print a paper']];
+    var tabs = [['', 'Do questions'], ['test', 'Make a test'], ['papers', 'Past papers']];
     return '<div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>Exams</h1></div><nav class="r-ms x-ms" aria-label="Exams">' +
       tabs.map(function (x) { return '<a href="#exams' + (x[0] ? '/' + x[0] : '') + '"' + (x[0] === v ? ' aria-current="true"' : '') + '><span>' + x[1] + '</span></a>'; }).join('') + '</nav></div>';
   }
@@ -30,10 +31,52 @@ window.StudentExams = (function () {
   function topicRow(t) { var m = marks(onTopic(t)); return row({ href: '#exams/' + t, name: S.TOPICS[t], note: count(inTopic(t), 'question'), score: m, sub: m ? 'marks so far' : '' }); }
   function topicNav(t) { var l = []; for (var i = 1; i <= 8; i++) l.push('<a href="#exams/' + i + '"' + (i === t ? ' aria-current="true"' : '') + '><span>' + S.TOPICS[i] + '</span><b>' + inTopic(i) + '</b></a>'); return '<nav class="r-ts x-ts" aria-label="Topics"><div>' + l.join('') + '</div></nav>'; }
 
+  /** phones hide the topic list down the side: the same choice as a drop-down (like My results) */
+  function topicPick(t) {
+    var o = []; for (var i = 1; i <= 8; i++) o.push('<option value="#exams/' + i + '"' + (i === t ? ' selected' : '') + '>' + esc(S.TOPICS[i]) + '</option>');
+    return '<label class="r-pk x-pk"><span class="sr">Topic</span><select onchange="location.hash=this.value">' + o.join('') + '</select>' + I('down') + '</label>';
+  }
+
+  /* ---- Make a test ---- */
+  var LENGTHS = [15, 30, 45, 60];
+  function canTest(ts, m) { return ts.length > 0 && ts.reduce(function (a, t) { return a + (((IDX[t] || {})._test || [0, 0])[ROUTE] || 0); }, 0) >= m + 10; }
+  /** the address of a made test, or null while these topics can't fill it */
+  function testUrl(ts, m, untimed) {
+    ts = [].concat(ts).map(Number).filter(function (t) { return S.TOPICS[t]; });
+    if (!canTest(ts, m)) return null;
+    return S.examUrl(S.starsOf(ts[0])[0].id).replace(/[^\/]+\.html\?/, 'test.html?t=' + ts.join(',') + '&marks=' + m + '&').replace(/#.*$/, '') + (untimed ? '&timer=0' : '') + '#paper';
+  }
+  function testHash(ts, m, untimed) { return '#exams/test/' + (ts.length ? ts.join(',') : 'none') + '/' + m + (untimed ? '/untimed' : ''); }
+  function test(a) {
+    var ts = a[1] === 'none' ? [] : a[1] ? a[1].split(',').map(Number).filter(function (t) { return S.TOPICS[t]; }) : [1, 2, 3, 4, 5, 6, 7, 8];
+    ts = ts.filter(function (t, i) { return ts.indexOf(t) === i; }).sort();
+    var m = LENGTHS.indexOf(+a[2]) >= 0 ? +a[2] : 30, un = a[3] === 'untimed';
+    var chips = [1, 2, 3, 4, 5, 6, 7, 8].map(function (t) {
+      var on = ts.indexOf(t) >= 0, nx = on ? ts.filter(function (x) { return x !== t; }) : ts.concat(t).sort();
+      return '<a class="x-ch" href="' + testHash(nx, m, un) + '" aria-pressed="' + on + '">' + (on ? I('tick') : '') + '<span>' + esc(S.TOPICS[t]) + '</span></a>';
+    }).join('');
+    var all = ts.length === 8;
+    var lens = LENGTHS.map(function (x) { var ok = canTest(ts, x); return ok ? '<a href="' + testHash(ts, x, un) + '"' + (x === m ? ' aria-current="true"' : '') + '><span>' + x + '\u00a0marks</span></a>' : '<span class="x-off"><span>' + x + '\u00a0marks</span></span>'; }).join('');
+    var tim = [[false, 'Timed'], [true, 'Untimed']].map(function (x) { return '<a href="' + testHash(ts, m, x[0]) + '"' + (x[0] === un ? ' aria-current="true"' : '') + '><span>' + x[1] + '</span></a>'; }).join('');
+    var url = testUrl(ts, m, un);
+    var what = !ts.length ? '' : (all ? 'All eight topics' : ts.length === 1 ? S.TOPICS[ts[0]] : count(ts.length, 'topic')) + ' · ' + m + '\u00a0marks · ' + (un ? 'untimed' : S.minutes(m) + '\u00a0minutes');
+    // ready-made topic papers: the quick choice
+    var l = []; for (var t = 1; t <= 8; t++) if (!a[1] || ts.indexOf(t) >= 0) l = l.concat(S.papers(t).map(function (p) {
+      var x = p.last, how = x && (/ untimed/.test(x.part) ? ', untimed' : / paused/.test(x.part) ? ', paused' : '') + (/ late$/.test(x.part) && !/ untimed/.test(x.part) ? ', over time' : '');
+      return row({ href: p.url, name: p.name, note: S.TOPICS[t] + ' · ' + p.marks + '\u00a0marks · ' + p.mins + '\u00a0minutes', score: x ? x.got + ' / ' + x.of : '', sub: x ? (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + how : '' });
+    }));
+    return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Make a test</h2></div>' +
+      (url ? '<a class="gold" href="' + url + '">Start</a>' : '') + '</div>' +
+      '<div class="x-mk"><h3>Topics</h3><div class="x-chs">' + chips + '<a class="x-ch x-all" href="' + testHash(all ? [] : [1, 2, 3, 4, 5, 6, 7, 8], m, un) + '"><span>' + (all ? 'Clear' : 'All topics') + '</span></a></div>' +
+      '<h3>Length</h3><div class="r-ms x-sg">' + lens + '</div><h3>Timer</h3><div class="r-ms x-sg x-sg2">' + tim + '</div>' +
+      (what ? '<p class="x-what">' + what + '</p>' : '') + '</div>' +
+      (l.length ? '<div class="r-gp"><h3>Ready-made topic papers</h3></div><ul class="r-ls">' + l.join('') + '</ul>' : '') + '</section>';
+  }
+
   function questions(t) {
     if (!S.TOPICS[t]) {
       var l = []; for (var i = 1; i <= 8; i++) l.push(topicRow(i));
-      return '<section class="r-main x-main"><div class="r-hd"><div><h2>Choose a topic</h2><p>Questions from Pearson\u2019s past papers, marked as you go</p></div></div><ul class="r-ls">' + l.join('') + '</ul></section>';
+      return '<section class="r-main x-main"><div class="r-hd"><div><h2>Choose a topic</h2></div></div><ul class="r-ls">' + l.join('') + '</ul></section>';
     }
     var all = inTopic(t), m = marks(onTopic(t));
     var ideas = S.starsOf(t).filter(function (s) { return n(t, s.id); }).map(function (s) { var x = marks(S.onStar(s.id)); return row({ href: go(t, s.id), name: S.name(s.id), note: count(n(t, s.id), 'question'), score: x, sub: x ? 'marks so far' : '' }); });
@@ -43,17 +86,13 @@ window.StudentExams = (function () {
       var l = pts.filter(function (k) { return +k.charAt(1) === g; }).sort(function (a, b) { return n(t, b) - n(t, a); });
       return l.length ? '<h4 class="x-sk">' + esc(S.SKILLS[g - 1]) + '</h4><ul class="r-ls">' + l.map(function (k) { return row({ href: go(t, k), name: SKILL_POINTS[k], note: count(n(t, k), 'question') }); }).join('') + '</ul>' : '';
     }).join('');
-    return topicNav(t) + '<section class="r-main x-main"><div class="r-hd"><div><h2>' + esc(S.TOPICS[t]) + '</h2><p>' + count(all, 'question') + (m ? ' · ' + m + ' marks so far' : '') + '</p></div>' +
+    return topicNav(t) + '<section class="r-main x-main"><div class="r-hd"><div>' + topicPick(t) + '<h2>' + esc(S.TOPICS[t]) + '</h2><p>' + count(all, 'question') + (m ? ' · ' + m + ' marks so far' : '') + '</p></div>' +
       '<a class="gold" href="' + go(t, 'all') + '">Go through all ' + all + '</a></div>' +
       '<div class="r-gp"><h3>Key ideas</h3></div><ul class="r-ls">' + ideas.join('') + '</ul>' +
       (sk ? '<div class="r-gp"><h3>Core skills</h3></div>' + sk : '') + '</section>';
   }
 
   function papers() {
-    var l = []; for (var t = 1; t <= 8; t++) l = l.concat(S.papers(t).map(function (p) {
-      var x = p.last, how = x && (/ untimed/.test(x.part) ? ', untimed' : / paused/.test(x.part) ? ', paused' : '') + (/ late$/.test(x.part) && !/ untimed/.test(x.part) ? ', over time' : '');
-      return row({ href: p.url, name: p.name, note: S.TOPICS[t] + ' · ' + p.marks + '\u00a0marks · ' + p.mins + '\u00a0minutes', score: x ? x.got + ' / ' + x.of : '', sub: x ? (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + how : '' });
-    }));
     // whole released past papers (topic/paper.html), newest first; Double Award sits Paper 1P only
     var sat = []; try { sat = JSON.parse(localStorage.getItem('lk-papers')) || []; } catch (e) {}
     var base = S.examUrl(S.starsOf(1)[0].id).replace(/[^\/]+\.html\?/, 'paper.html?').replace(/#.*$/, '');
@@ -61,26 +100,14 @@ window.StudentExams = (function () {
     var whole = (window.COSMOS_WHOLE_PAPERS || []).filter(function (d) { return !ROUTE || /-1P-/.test(d.id); }).slice().sort(function (a, b) { var x = a.id.split('-'), y = b.id.split('-'); return y[3] - x[3] || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0) || a.id.length - b.id.length; })
       .map(function (d) { var x = sat.filter(function (r) { return r.id === d.id && (!who || r.who === who); }).sort(function (a, b) { return b.t - a.t; })[0];
         return row({ href: base + '&id=' + d.id + '#paper', name: d.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January '), note: d.marks + '\u00a0marks · ' + S.minutes(d.marks) + '\u00a0minutes' + (d.onpaper ? ' · ' + count(d.onpaper, 'part') + ' on paper' : ''), score: x ? x.got + ' / ' + x.of : '', sub: x ? (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) : '' }); });
-    return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Papers</h2><p>Sat against the clock, with an estimated grade at the end</p></div></div>' +
-      (l.length ? '<div class="r-gp"><h3>Topic papers</h3></div><ul class="r-ls">' + l.join('') + '</ul>' : '') +
-      (whole.length ? '<div class="r-gp"><h3>Whole past papers</h3></div><ul class="r-ls">' + whole.join('') + '</ul>' : '') + (l.length || whole.length ? '' : '<p class="r-no">No papers yet</p>') + '</section>';
-  }
-
-  function print() {
-    var by = {}, order = [];
-    (window.COSMOS_PAST_PAPERS || []).filter(function (p) { return !ROUTE || p.pp === '1P'; }).forEach(function (p) { if (!by[p.series]) { by[p.series] = []; order.push(p.series); } by[p.series].push(p); });
-    var h = order.map(function (s) {
-      return '<li class="x-se"><b>' + esc(s) + '</b><div>' + by[s].map(function (p) {
-        return '<div class="x-pp"><span>Paper\u00a0' + p.pp + (p.r ? 'R' : '') + '</span>' + (p.que ? '<a class="line" href="' + p.que + '" target="_blank" rel="noopener">Question paper</a>' : '') + (p.ms ? '<a class="line" href="' + p.ms + '" target="_blank" rel="noopener">Mark scheme</a>' : '') + '</div>';
-      }).join('') + '</div></li>';
-    }).join('');
-    return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Print a paper</h2><p>Pearson\u2019s own copies, opened on Pearson\u2019s website</p></div></div>' + (h ? '<ul class="r-ls">' + h + '</ul>' : '<p class="r-no">No papers yet</p>') + '</section>';
+    return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Past papers</h2></div></div>' +
+      (whole.length ? '<ul class="r-ls">' + whole.join('') + '</ul>' : '<p class="r-no">No papers yet</p>') + '</section>';
   }
 
   function page(parts) {
-    var a = (parts || [])[0] || '', v = a === 'papers' || a === 'print' ? a : '';
-    var body = v === 'papers' ? papers() : v === 'print' ? print() : questions(+a);
+    var a = (parts || [])[0] || '', v = a === 'papers' || a === 'test' ? a : '';
+    var body = v === 'papers' ? papers() : v === 'test' ? test(parts) : questions(+a);
     return '<main class="dsh r-pg x-pg" id="main">' + top(v) + '<div class="' + (v || !S.TOPICS[+a] ? 'x-one' : 'r-two') + '">' + body + '</div></main>';
   }
-  return { page: page };
+  return { page: page, testUrl: testUrl };
 })();

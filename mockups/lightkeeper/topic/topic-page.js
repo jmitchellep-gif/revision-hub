@@ -107,10 +107,9 @@ function stateIcon(id){ var d = DEMO[id]; return d.state === "lit" ? ((d.stage |
 function stateTag(id){ return '<span class="st ' + DEMO[id].state + '">' + ic(stateIcon(id)) + stateWord(id) + '</span>'; }
 
 function renderNav(cur){
-  if (PAGE.whole){   // a whole past paper (paper.html): the paper, and Pearson's printed copy for the parts answered on paper
-    var pdf = (window.COSMOS_PAST_PAPERS || []).filter(function(x){ return "IG-PH-" + x.id === PAGE.whole; })[0], ico = function(n){ return ic(n, "").replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"'); };
-    document.getElementById("nav").innerHTML = '<h2>' + esc(PAGE.name) + '</h2><a class="item rv on" href="#paper">' + ico("paper") + '<span class="nm">The paper</span></a>' +
-      (pdf && pdf.que ? '<a class="item rv" href="' + pdf.que + '" target="_blank" rel="noopener">' + ico("print") + '<span class="nm">Printed paper (Pearson)</span></a>' : '');
+  if (PAGE.whole){   // a whole past paper (paper.html) or a made test (test.html)
+    var ico = function(n){ return ic(n, "").replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"'); };
+    document.getElementById("nav").innerHTML = '<h2>' + esc(PAGE.name) + '</h2><a class="item rv on" href="#paper">' + ico("paper") + '<span class="nm">' + (PAGE.test ? 'The test' : 'The paper') + '</span></a>';
     return;
   }
   var h = '<a class="item' + (cur === "map" ? " on" : "") + '" href="#map">' + ic("map", "") .replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"') + '<span class="nm">Topic map</span></a>';
