@@ -315,3 +315,8 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 @media (min-width:761px){ .lbox .qitem.kq:not(.stack):not(.nofig):has(.qcard){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)} }   /* the exam question card needs less room than the choices and feedback */
 @media (min-width:761px) and (max-height:740px){ .qcard{gap:6px} .qcard .qc{padding:6px 12px} .qcard .qh{margin-bottom:2px} }
 @media (max-width:760px){ .copts.vals.row:has(>.copt:nth-child(4)):has(.ctext){grid-template-columns:repeat(2,minmax(0,1fr))} .copts.vals.row:has(.ctext) .copt{white-space:normal} }   /* four one-word choices: two by two on a phone */
+.qcard .qc.pts li{display:grid;grid-template-columns:1.6em minmax(0,1fr)} .qcard .qc.pts li b{width:auto}   /* a wrapped point lines up under its first word */
+@media (min-width:761px){ details.ritem .qcard{width:560px;max-width:100%} }   /* every card in the results is one width */
+@media (min-width:761px) and (max-width:1300px){ .headrow h1.title{font-size:26px} }   /* a long star name stays on one line beside the Learn and Check switch */
+@media (min-width:761px){ .lbox .qitem.kq.nofig:not(.stack) .qside{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)} }   /* worded choices get the room, so they keep to one line */
+@media (min-width:761px) and (max-height:740px){ .lbox .qitem.kq.nofig .count{margin-bottom:2px} .lbox .qitem.kq.nofig .q{margin-bottom:6px} .lbox .qitem.kq .copts.texts .copt{line-height:1.25} }

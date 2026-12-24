@@ -3,15 +3,16 @@
 //   node tools/skills/check-every-kind.js
 const { chromium } = require('playwright');
 const B = (process.env.SKILLS_BASE || 'http://localhost:8766/mockups/lightkeeper/skills/') + 'index.html';
-const STARS = { K7: ['S2.1', 'S2.2', 'S2.3', 'S2.4'], K8: ['S2.5', 'S2.6', 'S2.7', 'S2.8'], K9: ['S2.9', 'S2.10', 'S2.11'], K10: ['S2.12', 'S2.13', 'S2.14'], K11: ['S4.1', 'S4.2', 'S4.3'], K12: ['S4.4', 'S4.5', 'S4.6'], K15: ['S4.7', 'S4.8', 'S4.9'] };
+const ALL = { K7: ['S2.1', 'S2.2', 'S2.3', 'S2.4'], K8: ['S2.5', 'S2.6', 'S2.7', 'S2.8'], K9: ['S2.9', 'S2.10', 'S2.11'], K10: ['S2.12', 'S2.13', 'S2.14'], K11: ['S4.1', 'S4.2', 'S4.3'], K12: ['S4.4', 'S4.5', 'S4.6'], K15: ['S4.7', 'S4.8', 'S4.9'] };
+const STARS = process.env.STARS ? Object.fromEntries(process.env.STARS.split(',').map(k => [k, ALL[k]])) : ALL;   // STARS=K11,K12 SEEDS=12 SIZES='[[1180,640]]' to look harder at a few
 (async () => {
   const b = await chromium.launch(); const bad = [];
-  for (const [W, H] of [[1180, 640], [1280, 700], [1470, 720]]) {
+  for (const [W, H] of (process.env.SIZES ? JSON.parse(process.env.SIZES) : [[1180, 640], [1280, 700], [1470, 720]])) {
     const p = await b.newPage({ viewport: { width: W, height: H } });
     for (const k of Object.keys(STARS)) {
       await p.goto(B + '#star/' + k); await p.waitForTimeout(300);
       const list = await p.evaluate(pts => { const C = window.COSMOS_CHECK, out = []; pts.forEach(pt => Object.keys(C[pt].T).forEach(t => out.push([pt, t]))); return out; }, STARS[k]);
-      for (let seed = 0; seed < 3; seed++) for (let i = 0; i < list.length; i += 5) {
+      for (let seed = 0; seed < (+process.env.SEEDS || 3); seed++) for (let i = 0; i < list.length; i += 5) {
         const chunk = list.slice(i, i + 5);
         await p.evaluate(([k, chunk, seed]) => { localStorage.clear(); const C = window.COSMOS_CHECK; let s = 7 + seed * 101; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
           C.STARS[k].items = () => chunk.map(([pt, t]) => C[pt].T[t](r)); }, [k, chunk, seed]);

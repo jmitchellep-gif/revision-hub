@@ -106,6 +106,12 @@ for (const id of builtQs) {
       if (it.type === 'choice' && it.opts.find((o) => o.k === it.answer).n != null && it.opts.find((o) => o.k === it.answer).n !== 0) bad.push(w + ' ' + it.id + ': the right choice is not saved as 0'); });
   }
 }
+// a choice star (almost all multiple choice): the right answer must not give itself away by being the longest option
+for (const id of builtQs) { const K = CK.STARS[id]; if (((K.o || {}).choice || 0) < 0.9) continue;
+  const seen = {}; let n2 = 0, longest = 0;
+  for (const pt of K.points) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 400; s++) { const it = CK[pt].T[k](rng(s * 7919)); if (it.type !== 'choice' || seen[it.key || it.stem]) continue;
+    seen[it.key || it.stem] = 1; n2++; const L = (o) => o.t.length, rt = L(it.opts.find((o) => o.k === it.answer)); if (it.opts.every((o) => o.k === it.answer || L(o) < rt)) longest++; }
+  if (longest / n2 > 0.35) bad.push(id + ': the right answer is the longest option in ' + longest + ' of ' + n2 + ' questions'); }
 if (['A', 'B', 'C'].some((k) => (ckKeys[k] || 0) < 100)) bad.push('Skill checks: the right choice is not spread over the letters ' + JSON.stringify(ckKeys));
 const rt = ranks[0] + ranks[1] + ranks[2];
 if (rt && ranks.some((c) => c / rt < 0.25)) bad.push('Recognise: the right answer is not spread over smallest/middle/largest ' + ranks.join('/'));
@@ -113,5 +119,5 @@ if (['A', 'B', 'C'].some((k) => !keys[k])) bad.push('Spot the error: the right c
 console.log(n + ' items checked, ' + bad.length + ' problems (Recognise right answer smallest/middle/largest: ' + ranks.join('/') + '; Spot key A/B/C: ' + ['A', 'B', 'C'].map((k) => keys[k] || 0).join('/') + ')');
 const kinds = {}; bad.forEach((b) => { const k = b.replace(/ seed \d+/, '').replace(/: .*/, ''); kinds[k] = (kinds[k] || 0) + 1; });
 Object.keys(kinds).slice(0, 30).forEach((k) => console.log('  ' + kinds[k] + ' × ' + k));
-bad.slice(0, 8).forEach((b) => console.log('  e.g. ' + b));
+(process.env.ALLBAD ? bad : bad.slice(0, 8)).forEach((b) => console.log('  e.g. ' + b));
 process.exit(bad.length ? 1 : 0);

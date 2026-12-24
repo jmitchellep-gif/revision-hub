@@ -283,7 +283,8 @@
   function qitem(it, j, inner, foot, taught, after) {
     const f = taught && it.figT ? it.figT : it.fig, svg = typeof f === 'function' ? f(S.ans[j], !!S.done[j] || !!S.review) : f;
     // a square plotting grid takes the column's full height, so its feedback goes beside it, under the answer
-    const side = !!it.P && !S.review || S.mode === 'star' || !svg;   // a core skill star's feedback goes beside its figure (or after the answer in a review), so nothing below the figure moves
+    const card = !!it.fbUnder && !S.review;   // a short exam question card: its feedback goes under it, where there is room
+    const side = (!!it.P && !S.review || S.mode === 'star' || !svg) && !card;   // a core skill star's feedback goes beside its figure (or after the answer in a review), so nothing below the figure moves
     return '<div class="qitem' + (S.review ? ' stack' : '') + (S.mode === 'star' ? ' kq' : '') + (it.P ? ' sq' : '') + (svg ? '' : ' nofig') + '">' + (svg ? '<div class="qfig"><div class="figw">' + svg + '</div>' + (side ? '' : after || '') + '</div>' : '') + '<div class="qside">' +
       (S.items && S.items.length > 1 && !S.review ? '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' : '') +
       '<p class="q" data-check="question">' + stemHTML(it.stem) + '</p>' + inner + (side ? after || '' : '') + (foot || '') + '</div></div>';
