@@ -601,7 +601,11 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
   /** one question with its own seed, so the version a student saw can be made again: saved as "S1.10-three#48213" */
   function seeded(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function make(p, k, r) { const seed = Math.floor(r() * 1e9), it = C[p].T[k](seeded(seed)); it.seed = seed; return it; }
-  C.remake = (p, k, seed) => C[p] && C[p].T[k] ? C[p].T[k](seeded(seed)) : null;   // a skill point, a template and a saved seed give the same question again
+  /** a saved id such as "S1.11-ke-m#885056683" gives the same question again (an id is not always its template's key, so each is tried) */
+  C.remake = saved => { const [id, seed] = String(saved).split('#'), p = id.slice(0, id.indexOf('-')), T = C[p] && C[p].T;
+    if (!T || seed == null) return null;
+    for (const k of Object.keys(T)) { const it = T[k](seeded(+seed)); if (it.id === id) return Object.assign(it, { seed: +seed }); }
+    return null; };
   function mixed(r, points, counts, o) {
     o = o || {};
     const pool = [[], [], []], n = counts[0] + counts[1] + counts[2], maxChoice = Math.ceil(n * (o.choice || 0.4)), idCap = o.idCap || 2;

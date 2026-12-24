@@ -251,3 +251,4 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 @media (max-width:760px){.headrow{justify-content:flex-start;align-items:stretch}.headrow .title{flex:1 1 100%;text-align:left;margin-left:0}}
 @media (max-width:760px){.headrow .chip,.headrow .chip.passed{align-self:flex-start}}
 @media (max-width:760px){ nav#nav a.item{max-width:calc(100vw - 84px)} nav#nav a.item .nm{white-space:normal} }   /* a long star name takes two lines in the strip, never cut off */
+@media (min-width:761px){ nav a.item:has(.mk:not(.none)){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:0;row-gap:0} nav a.item:has(.mk:not(.none)) .id{grid-row:1/3;align-self:center} nav a.item:has(.mk:not(.none)) .mk{grid-column:2} }   /* the stage word goes under the star's name, so neither is squashed */
