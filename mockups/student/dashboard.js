@@ -120,13 +120,13 @@ window.Dash = (function () {
   /** Exam questions on one key idea: every mark so far. */
   function marks(s) { return S.onStar(s).reduce(function (o, r) { if (r.kind === 'Exam question') { o.got += r.got; o.of += r.of; o.t = Math.max(o.t, r.t); } return o; }, { got: 0, of: 0, t: 0 }); }
   function mean(l, f) { return l.length ? l.reduce(function (n, x) { return n + f(x); }, 0) / l.length : null; }
-  /** What the bars and My results show for a topic. ideas: each key idea with its latest quiz, rating and exam marks. */
+  /** What the bars and My results show for a topic. tried: how many have had a quiz; begun: how many have any result, as on the Map. ideas: each key idea with its latest quiz, rating and exam marks. */
   function facts(t) {
     var L = S.life(), ideas = S.starsOf(t).map(function (s) { return { id: s.id, quiz: S.lastCheck(s.id), conf: L[s.id].level || 0, exam: marks(s.id), due: L[s.id].fading }; });
     var tried = ideas.filter(function (x) { return x.quiz; }), rated = ideas.filter(function (x) { return x.conf; }), papers = S.papers(t).filter(function (p) { return p.last; });
     var e = ideas.map(function (x) { return x.exam; }).concat(papers.filter(function (p) { return !S.mine.results.some(function (r) { return r.sat === p.last.t; }); }).map(function (p) { return p.last; })).reduce(function (o, x) { return { got: o.got + x.got, of: o.of + x.of }; }, { got: 0, of: 0 });
     var quiz = mean(tried, function (x) { return 100 * x.quiz.got / x.quiz.of; }), conf = mean(rated, function (x) { return x.conf; });
-    return { ideas: ideas, of: ideas.length, tried: tried.length, rated: rated.length, due: ideas.filter(function (x) { return x.due; }).length, papers: papers, marks: e, mean: conf,
+    return { ideas: ideas, of: ideas.length, tried: tried.length, begun: ideas.filter(function (x) { return level(x.id); }).length, rated: rated.length, due: ideas.filter(function (x) { return x.due; }).length, papers: papers, marks: e, mean: conf,
       quiz: quiz == null ? null : Math.round(quiz), conf: conf == null ? null : Math.round(conf * 20), exam: e.of < NEED ? null : pc(e.got, e.of) };
   }
   function track(k, v) { return '<span class="d-tk d-' + k + (v == null ? ' d-none' : v === 0 ? ' d-zero' : '') + '">' + (v === 0 ? '0' : v ? '<i style="width:' + v + '%"></i>' : '') + '</span>'; }
@@ -135,8 +135,8 @@ window.Dash = (function () {
   function sayBars(m) { return 'Quizzes ' + (m.quiz == null ? 'none yet' : m.quiz + '%') + '. Confidence ' + (m.conf == null ? 'not rated' : m.mean.toFixed(1) + ' out of 5') + '. Exam questions ' + (m.exam == null ? m.marks.of ? count(m.marks.of, 'mark') + ' so far' : 'none yet' : m.exam + '%'); }
   function row(t) {
     var m = facts(t), test = S.test(), d = test && test.topic === t ? test.days : 9;
-    var say = S.TOPICS[t] + ': ' + m.tried + ' of ' + m.of + ' tried' + (m.due ? ', ' + m.due + ' to review' : '') + '. ' + sayBars(m);
-    return '<button class="d-tpw' + (d >= 0 && d <= 2 ? ' d-due' : '') + '" data-dash="topic" data-n="' + t + '" aria-label="' + esc(say) + '"><span class="d-tn"><b>' + S.TOPICS[t] + '</b><small>' + (m.tried ? m.tried + ' of ' + m.of + ' tried' : 'Not started') + '</small>' + (m.due ? '<small class="d-rv">' + m.due + ' to review</small>' : '') + '</span>' + three(m) + '</button>';
+    var say = S.TOPICS[t] + ': ' + m.begun + ' of ' + m.of + ' tried' + (m.due ? ', ' + m.due + ' to review' : '') + '. ' + sayBars(m);
+    return '<button class="d-tpw' + (d >= 0 && d <= 2 ? ' d-due' : '') + '" data-dash="topic" data-n="' + t + '" aria-label="' + esc(say) + '"><span class="d-tn"><b>' + S.TOPICS[t] + '</b><small>' + (m.begun ? m.begun + ' of ' + m.of + ' tried' : 'Not started') + '</small>' + (m.due ? '<small class="d-rv">' + m.due + ' to review</small>' : '') + '</span>' + three(m) + '</button>';
   }
   function legend() { return '<div class="d-lgd">' + BARS.map(function (b) { return '<button data-dash="all" data-v="' + b[0] + '"><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</button>'; }).join('') + '</div>'; }
   /* The skills pages keep one record for the browser (lk-skills). What was passed after this student opened a lesson from here is theirs. */
@@ -171,12 +171,12 @@ window.Dash = (function () {
     }); });
     var ideas = mine.map(function (s) { return { id: s.id, quiz: skillChecks(s.id).pop(), conf: L[s.id].level || 0, exam: pts[s.id] || { got: 0, of: 0, t: 0 }, due: L[s.id].fading }; });
     var tried = ideas.filter(function (x) { return x.quiz; }), rated = ideas.filter(function (x) { return x.conf; }), quiz = mean(tried, function (x) { return 100 * x.quiz.got / x.quiz.of; }), conf = mean(rated, function (x) { return x.conf; });
-    return { ideas: ideas, of: ideas.length, tried: tried.length, rated: rated.length, due: ideas.filter(function (x) { return x.due; }).length, n: n, marks: { got: got, of: of }, points: pts, mean: conf,
+    return { ideas: ideas, of: ideas.length, tried: tried.length, begun: ideas.filter(function (x) { var l = L[x.id]; return l.stage || l.tries; }).length, rated: rated.length, due: ideas.filter(function (x) { return x.due; }).length, n: n, marks: { got: got, of: of }, points: pts, mean: conf,
       quiz: quiz == null ? null : Math.round(quiz), conf: conf == null ? null : Math.round(conf * 20), exam: of < NEED ? null : pc(got, of) };
   }
   function skills() {
     return S.SKILLS.map(function (w, i) { var m = skill(i + 1);
-      return '<button class="d-skw" data-dash="skill" data-n="' + (i + 1) + '" aria-label="' + w + '. ' + sayBars(m) + '"><span class="d-tn"><b>' + w + '</b><small>' + (m.tried ? m.tried + ' of ' + m.of + ' tried' : m.n ? count(m.n, 'question') : 'Not started') + '</small>' + (m.due ? '<small class="d-rv">' + m.due + ' to review</small>' : '') + '</span>' + three(m) + '</button>'; }).join('');
+      return '<button class="d-skw" data-dash="skill" data-n="' + (i + 1) + '" aria-label="' + w + '. ' + sayBars(m) + '"><span class="d-tn"><b>' + w + '</b><small>' + (m.begun ? m.begun + ' of ' + m.of + ' tried' : m.n ? count(m.n, 'question') : 'Not started') + '</small>' + (m.due ? '<small class="d-rv">' + m.due + ' to review</small>' : '') + '</span>' + three(m) + '</button>'; }).join('');
   }
   /** On a phone each of these opens and closes; which are open is kept while the page is. */
   var shown = {};

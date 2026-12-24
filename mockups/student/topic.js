@@ -1,82 +1,147 @@
-/* A topic's page, opened from the Map (#map/<topic>[/<key idea>]). A PROPOSED LOOK for John, 24 Dec: shown only with ?look=topic in the address.
-   The list chooses what to work on, the whole topic or one key idea; beside it are the same four things to do with it: Learn, Quiz, Exam questions,
-   Simulation (John, 24 Dec: free choices inside each topic only). What isn't built yet says so when pressed. */
+/* The panel beside the Map (John, 24 Dec: ChatGPT's panel with our changes, design-collaboration/reviews/2026-12-24-map-look-review-claude.md).
+     #map            the whole course: how much is strong, the next step, then every topic and core skill group (on a phone this is the Map)
+     #map/2          a topic: Learn, Quiz, Exam questions and Simulation, the suggested one open, then its key ideas
+     #map/2/S17      one key idea and the same four things to do with it
+     #map/s1[/K3]    a core skill group, or one of its skills
+     #map/review     everything that is due for review
+   Counts, states and order come from TopicMap.data() in map.js, so the panel and the galaxy always agree. */
 window.TopicSpace = (function () {
   'use strict';
-  var S = Stu, D = Dash, I = Art.icon, esc = function (t) { return QText.esc(String(t)); }, on = /[?&]look=topic/.test(location.search), runs = [], top = 0, last = 0, picked = '', BACK = '<a class="tp-b" href="#map">' + I('back') + 'Map</a>';
+  var S = Stu, D = Dash, I = Art.icon, esc = function (t) { return QText.esc(String(t)).replace(/\S+ = \S+/g, '<span class="nw">$&</span>'); }, runs = [], tray = '', at = '', NAME = { learn: 'Learn', quiz: 'Quiz', exam: 'Exam questions', lab: 'Simulation' }, ICON = { learn: 'book', quiz: 'tick', exam: 'paper', lab: 'lab' };
   function count(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 
-  /** One thing to do: a name, a line under it, and where it goes (an address, a set of questions to start, or not built yet). */
-  function item(name, note, go) {
-    var in1 = '<b>' + name + '</b>' + (note ? '<small>' + note + '</small>' : ''), away = go && go.away ? ' target="_blank" rel="noopener"' : '';
-    if (go && go.href) return '<a class="tp-i" href="' + go.href + '"' + away + '>' + in1 + '</a>';
-    if (go === 'none') return '<div class="tp-i tp-off">' + in1 + '</div>';
-    if (go && go.act) return '<button class="tp-i" data-act="' + go.act + '" data-t="' + go.t + '">' + in1 + '</button>';
-    if (go && go.run) { runs.push(go.run); var half = Run.paused(go.run); if (half) in1 = '<b>' + name + '</b><small>Carry on from question ' + Math.min(half.steps.length, Object.keys(half.done).length + 1) + ' of ' + half.steps.length + '</small>'; return '<button class="tp-i" data-tp="run" data-n="' + (runs.length - 1) + '">' + in1 + '</button>'; }
-    return '<button class="tp-i" data-tp="' + (go || 'soon') + '" data-w="' + name + '">' + in1 + '</button>';
+  /* ---- parts every panel uses ---- */
+  function back(go, words) { return '<a class="tp-b" href="#' + go + '">' + I('back') + words + '</a>'; }
+  function dot(x) { return '<i class="m-d m-' + x.state + (x.due ? ' m-due' : '') + '"></i>'; }
+  function word(x) { return { strong: 'strong', started: 'started', none: 'not started' }[x.state]; }
+  /** How much is strong, started and not started, as one bar; its labels are the key to the marks in the lists. */
+  function bar(g) {
+    return '<div class="tp-sum"><div class="tp-bar" aria-hidden="true">' + ['strong', 'started', 'none'].map(function (k) { return g[k] ? '<i class="tp-' + k + '" style="flex:' + g[k] + '"></i>' : ''; }).join('') + '</div><ul>' +
+      [['strong', 'Strong'], ['started', 'Started'], ['none', 'Not started']].map(function (k) { return '<li>' + dot({ state: k[0] }) + '<b>' + g[k[0]] + '</b> ' + k[1] + '</li>'; }).join('') + '</ul></div>';
   }
-  /** One of the four. With a single thing in it, the whole panel is the button. first marks the one to start with. */
-  function part(k, name, side, items, first) {
-    var h = '<h2>' + I({ learn: 'book', quiz: 'tick', exam: 'paper', lab: 'lab' }[k]) + name + '</h2>' + (side ? '<p>' + side + '</p>' : '');
-    if (items.length === 1) return items[0].replace('class="tp-i', 'class="tp-p tp-1' + (first ? ' tp-f' : '')).replace(/>(.*)<\/(a|button|div)>$/, function (x, inner, tag) { return '>' + h + '<span>' + inner.replace('<b>' + name + '</b>', '') + '</span></' + tag + '>'; });
-    return '<section class="tp-p">' + h + '<div>' + items.join('') + '</div></section>';
+  /** The way to everything that is due. In a topic it is there for two or more, because a single one is already the suggested step. */
+  function review(g) {
+    return g.due < (g.t ? 2 : 1) ? '' : '<a class="tp-rv" href="#map/review">' + dot({ state: 'strong', due: 1 }) + '<span>' + g.due + ' to review</span>' + I('go') + '</a>';
   }
-  function exams(t, k) { var c = ((window.COSMOS_EXAM_INDEX || {})[t] || {})[k]; return c ? c[LK_ROUTE === '4SD0' ? 1 : 0] : 0; }
-  function go(t, what) { return { href: S.examUrl(S.starsOf(t)[0].id).replace(/#.*$/, '#go/' + what), away: true }; }
+  /** One thing to do: a name, a line under it, and where it goes (an address, or a set of questions to start). cls: gold for the suggested one. */
+  function item(name, note, go, cls) {
+    var c = ' class="' + (cls || 'tp-i') + (go === 'none' ? ' tp-off' : '') + '"', half = go.run && Run.paused(go.run); if (half) note = 'Carry on from question ' + Math.min(half.steps.length, Object.keys(half.done).length + 1) + ' of ' + half.steps.length;
+    var inner = '<b>' + esc(name) + '</b>' + (note ? '<small>' + note + '</small>' : '');
+    if (go.href) return '<a' + c + ' href="' + go.href + '"' + (go.away ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
+    if (go.act) return '<button' + c + ' data-act="' + go.act + '" data-t="' + go.t + '">' + inner + '</button>';
+    if (go.run) { runs.push(go.run); return '<button' + c + ' data-tp="run" data-n="' + (runs.length - 1) + '">' + inner + '</button>'; }
+    if (go.dash) return '<button' + c + ' data-dash="' + go.dash + '" data-n="' + go.n + '">' + inner + '</button>';
+    return '<div' + c + '>' + inner + '</div>';
+  }
+  /** A list of key ideas or skills; the one that is open is marked. */
+  function list(g, open, more) {
+    return '<ul class="m-ls">' + g.ideas.map(function (x) { return '<li><a href="#map/' + (x.t || g.t) + '/' + x.id + '" data-id="' + x.id + '"' + (x.id === open ? ' aria-current="true"' : '') + '>' + dot(x) + '<span>' + esc(x.name) + (more ? '<small>' + more(x) + '</small>' : '') + '<span class="sr">, ' + word(x) + (x.due ? ', to review' : '') + '</span></span>' + (x.due && !more ? '<em>To review</em>' : I('go')) + '</a></li>'; }).join('') + '</ul>';
+  }
+  function head(icon, name, extra) { return '<div class="m-hd">' + icon + '<h1>' + esc(name) + '</h1>' + (extra || '') + '</div>'; }
 
+  /* ---- a topic ---- */
+  function exams(t, k) { var c = ((window.COSMOS_EXAM_INDEX || {})[t] || {})[k]; return c ? c[LK_ROUTE === '4SD0' ? 1 : 0] : 0; }
+  function paper(t, what) { return { href: S.examUrl(S.starsOf(t)[0].id).replace(/#.*$/, '#go/' + what), away: true }; }
   /** The timed topic review: one question on each specification point, then about as many exam marks, at the real exam's rate. */
   function reviewMins(t) { return Math.round(S.paperMins(2 * S.starsOf(t).reduce(function (n, s) { return n + s.pts.length; }, 0)) / 5) * 5; }
 
   /** A quick check, five questions on each of up to three key ideas that have had their check (John, 24 Dec): due ones first, then the weakest. Every one of
-      them can change (his rule: everything has an outcome). On a topic not started it is the diagnostic test, where there is one. */
-  function quick(t) {
-    var L = S.life(), F = D.facts(t).ideas, share = function (x) { return x.quiz ? x.quiz.got / x.quiz.of : 2; }, l, soon;
-    if (Diagnostic.info(t) && !F.some(function (x) { return L[x.id].stage || L[x.id].tries; })) return item('Diagnostic test', 'Finds where to start', { act: 'diagnostic', t: t });
+      them can change (his rule: everything has an outcome). On a topic not started it is the diagnostic test. but: a key idea already offered on its own. */
+  function quick(t, but) {
+    var L = S.life(), F = D.facts(t).ideas, share = function (x) { return x.quiz ? x.quiz.got / x.quiz.of : 2; }, info = Diagnostic.info(t), l;
+    if (info && (info.open || !F.some(function (x) { return L[x.id].stage || L[x.id].tries; }))) return item('Diagnostic test', info.open ? 'Carry on' : 'Finds where to start', { act: info.open ? 'diagnostic-go' : 'diagnostic', t: t });
     l = F.filter(function (x) { return L[x.id].quick && !L[x.id].full && !S.resting(x.id); }).sort(function (a, b) { return !!b.due - !!a.due || share(a) - share(b); }).slice(0, 3);
-    soon = F.filter(function (x) { return L[x.id].stage === 3 && !x.due; }).map(function (x) { return L[x.id].due; }).sort(function (a, b) { return a - b; })[0];
-    if (!l.length) return item('Quick check', F.some(function (x) { return L[x.id].wait; }) ? 'From tomorrow' : soon ? 'Next due ' + S.date(soon) : 'After your first check', 'none');
-    return item('Quick check', (l.every(function (x) { return x.due; }) ? 'Reviews ' : 'Improves ') + count(l.length, 'key idea'), { run: l.length === 1 ? { type: 'check', star: l[0].id } : { type: 'mixed', stars: l.map(function (x) { return x.id; }) } });
+    if (!l.length || l.length === 1 && l[0].id === but) return '';
+    return item(l.length > 1 ? 'Mixed check' : 'Quick check', count(l.length, 'key idea'), { run: l.length === 1 ? { type: 'check', star: l[0].id } : { type: 'mixed', stars: l.map(function (x) { return x.id; }) } });
   }
 
-  function whole(t) {
-    var F = D.facts(t), n = S.starsOf(t).reduce(function (a, s) { return a + exams(t, s.id); }, 0), notes = window.COSMOS_NOTES && COSMOS_NOTES[t], lab = S.LABS.filter(function (l) { return l.t === t; })[0];
-    return part('learn', 'Learn', '', [item('Topic notes', 'With a mind map', notes ? { href: '#notes/' + t } : 0), item('Flashcards', '', notes ? { href: '#cards/' + t } : 0)]) +
-      part('quiz', 'Quiz', F.quiz == null ? '' : 'Average <b>' + F.quiz + '%</b>', [quick(t), item('Topic review', 'All ' + S.starsOf(t).length + ' key ideas · ' + reviewMins(t) + '\u00a0min', { href: S.reviewUrl(t), away: true })]) +
-      part('exam', 'Exam questions', F.marks.of ? '<b>' + F.marks.got + ' / ' + F.marks.of + '</b> marks' : '', [item('All questions', count(n, 'question'), go(t, 'all')), item('Make a test', '15 to 60 marks', { href: '#exams/test/' + t })]) +
-      part('lab', 'Simulation', '', [lab ? item('Simulation', lab.n, { href: '../lightkeeper/sims/' + lab.f + '?route=' + LK_ROUTE }) : item('Simulation', 'Under construction')]);
+  /** The next step on a topic and which of the four it belongs to: a review that is due, then where its diagnostic test says to start, then the lowest
+      latest quiz, then the first key idea not started, then exam questions once everything is strong. */
+  function next(t) {
+    var L = S.life(), l = D.facts(t).ideas.filter(function (x) { return !S.resting(x.id); }), up = S.tasks().map(function (x) { return x.run && x.kind !== 'held' && (x.run.star || (x.run.stars || [])[0]); }).filter(function (s) { return s && S.by[s] && S.by[s].t === t; })[0], mine = function (a, b) { return (b.id === up) - (a.id === up); };
+    var due = l.filter(function (x) { return x.due; }).sort(mine)[0], weak = S.start(t), low = l.filter(function (x) { return weak ? x.id === weak : x.quiz && L[x.id].stage < 3 && x.quiz.got / x.quiz.of < .9; }).sort(function (a, b) { return a.quiz.got / a.quiz.of - b.quiz.got / b.quiz.of || mine(a, b); })[0], x = due || low || l.filter(function (x) { return !x.quiz; })[0];
+    if (!x) return { tile: 'exam', name: 'All ' + S.TOPICS[t] + ' questions', note: count(all(t), 'question'), go: paper(t, 'all') };
+    var k = due ? 'review' : weak && low ? S.lesson(weak).kind : low && low.quiz.got / low.quiz.of >= .5 ? 'check' : 'learn', lab = !due && (k === 'check' || S.mine.learned[x.id] > ((S.lastQuiz(x.id) || {}).t || 0)) && S.labFirst(x.id), n = S.name(x.id);
+    if (lab) return { tile: 'lab', star: x.id, name: lab.name, note: 'Ends with the check on ' + esc(n), go: { href: lab.url } };
+    if (k === 'learn') return { tile: 'learn', star: x.id, name: 'Learn ' + n, note: S.learnMins(x.id) + ' min', go: { run: { type: 'learn', star: x.id } } };
+    return { tile: 'quiz', star: x.id, name: (L[x.id].quick ? 'Quick check: ' : 'Check ') + n, note: S.checkLength(x.id) + ' questions' + (S.pass(x.id) ? ' · ' + S.pass(x.id) : ''), go: { run: { type: 'check', star: x.id } } };
   }
-  function one(t, id) {
-    var L = S.life()[id], c = S.lastQuiz(id), last = S.lastTest(id), m = D.facts(t).ideas.filter(function (x) { return x.id === id; })[0].exam, lab = Pages.lab(t, id), own = lab && COSMOS_LAB_TESTS.indexOf(id) >= 0, n = S.checkLength(id);
-    var first = L.fading ? 'quiz' : L.stage === 3 ? 'exam' : (!c || c.got / c.of < .5) && !(S.mine.learned[id] > (c ? c.t : 0)) ? 'learn' : S.labFirst(id) ? 'lab' : 'quiz';
-    return part('learn', 'Learn', '', [item('Learn', S.learnMins(id) + ' min', { run: { type: 'learn', star: id } })], first === 'learn') +
-      (!own || L.stage === 3 || L.quick ? part('quiz', 'Quiz', c ? '<b>' + c.got + ' / ' + c.of + '</b> · ' + S.date(c.t) : '', [L.stage === 3 && !L.fading ? item('Quiz', 'Quick check due ' + S.date(L.due), 'none') : item('Quiz', (L.quick ? 'Quick check · ' : 'Check · ') + n + ' questions' + (S.pass(id) ? ' · ' + S.pass(id) : ''), { run: { type: 'check', star: id } })], first === 'quiz') : '') +
-      part('exam', 'Exam questions', m.of ? '<b>' + m.got + ' / ' + m.of + '</b> marks' : '', [item('Exam questions', count(exams(t, id), 'question'), go(t, id))], first === 'exam') +
-      (lab ? part('lab', 'Simulation', last ? '<b>' + last.got + ' / ' + last.of + '</b> · ' + S.date(last.t) : '', [item('Simulation', esc(lab.name) + (own && L.stage < 3 ? ' · Check, ' + S.RULES.check + ' questions · ' + S.need(S.RULES.check, S.RULES.strong) + ' makes it strong' : ''), { href: lab.url })], first === 'lab') : '');
+  function all(t) { return S.starsOf(t).reduce(function (a, s) { return a + exams(t, s.id); }, 0); }
+  /** What is behind each of the four on a whole topic; the suggested step comes first, in gold. */
+  function options(t, k, n) {
+    var notes = window.COSMOS_NOTES && COSMOS_NOTES[t], lab = S.LABS.filter(function (l) { return l.t === t; })[0], done = Diagnostic.button(t);
+    return (n.tile === k ? item(n.name, n.note, n.go, 'gold') : '') + ({
+      learn: function () { return notes ? item('Topic notes', 'With a mind map', { href: '#notes/' + t }) + item('Flashcards', '', { href: '#cards/' + t }) : ''; },
+      quiz: function () { return quick(t, n.star) + item('Topic review', 'Timed, ' + reviewMins(t) + ' min', { href: S.reviewUrl(t), away: true }) + (/#diagnostic/.test(done) ? item('Diagnostic result', '', { href: '#diagnostic/' + t }) : ''); },
+      exam: function () { return (n.tile === 'exam' ? '' : item('All questions', count(all(t), 'question'), paper(t, 'all'))) + item('Make a test', '15 to 60 marks', { href: '#exams/test/' + t }); },
+      lab: function () { return lab ? item(lab.n, '', { href: '../lightkeeper/sims/' + lab.f + '?route=' + LK_ROUTE }) : item('Under construction', '', 'none'); }
+    })[k]();
+  }
+  function topic(g) {
+    var t = g.t, F = D.facts(t), n = next(t), on = tray || n.tile, note = { learn: '', quiz: F.quiz == null ? '' : 'Average ' + F.quiz + '%', exam: F.marks.of ? F.marks.got + ' / ' + F.marks.of + ' marks' : '', lab: '' };
+    return back('map', 'Whole course') + head(Art.topic(t), g.name, '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + review(g) +
+      '<div class="tp-four">' + ['learn', 'quiz', 'exam', 'lab'].map(function (k) { return '<button class="tp-t" data-tp="tray" data-k="' + k + '" aria-expanded="' + (k === on) + '">' + I(ICON[k]) + '<span><b>' + NAME[k] + '</b><small>' + (k === n.tile && k !== on ? 'Next step' : note[k]) + '</small></span></button>'; }).join('') + '</div>' +
+      '<div class="tp-tray">' + (options(t, on, n) || first(t)) + '</div>' + list(g);
+  }
+  /** A topic with no notes yet still has its key ideas to learn: the first that isn't strong. */
+  function first(t) { var L = S.life(), s = S.starsOf(t).filter(function (s) { return L[s.id].stage < 3; })[0] || S.starsOf(t)[0]; return item('Learn ' + S.name(s.id), S.learnMins(s.id) + ' min', { run: { type: 'learn', star: s.id } }); }
+
+  /* ---- one key idea ---- */
+  function chip(where, level) { return '<a class="cfl" href="#results/conf/' + where + '">' + (level ? '<b class="r' + (level < 3 ? 'low' : level === 3 ? 'mid' : 'high') + '">' + level + '</b>Confidence' : 'Rate confidence') + '</a>'; }
+  function tile(k, note, go, gold) { return item(NAME[k], note, go, 'tp-t' + (gold ? ' tp-f' : '')).replace(/><b>(.*?)<\/b>(<small>.*<\/small>)?</, function (x, b, s) { return '>' + I(ICON[k]) + '<span><b>' + b + '</b>' + (s || '') + '</span><'; }); }
+  function idea(g, x) {
+    var t = g.t, id = x.id, L = S.life()[id], c = S.lastQuiz(id), m = D.facts(t).ideas.filter(function (y) { return y.id === id; })[0].exam, lab = Pages.lab(t, id), own = lab && COSMOS_LAB_TESTS.indexOf(id) >= 0;
+    var on = L.fading ? 'quiz' : L.stage === 3 ? 'exam' : (!c || c.got / c.of < .5) && !(S.mine.learned[id] > (c ? c.t : 0)) ? 'learn' : S.labFirst(id) ? 'lab' : 'quiz', test = !own || L.stage === 3 || L.quick;
+    if (S.start(t) === id && S.lesson(id).kind === 'learn') on = 'learn';
+    return back('map/' + t, g.name) + head('', x.name) + '<div class="tp-is"><span>' + dot(x) + (x.due ? 'To review' : word(x).replace(/^./, function (a) { return a.toUpperCase(); })) + (c ? ' · last quiz ' + c.got + '/' + c.of : '') + '</span>' + chip(t + '/' + id, L.level) + '<a class="tp-res" href="#results/quiz/' + t + '/' + id + '">Results</a></div>' +
+      '<div class="tp-four">' + tile('learn', S.learnMins(id) + ' min', { run: { type: 'learn', star: id } }, on === 'learn') +
+      (!test ? tile('quiz', 'In the simulation', { href: lab.url }) : L.stage === 3 && !L.fading ? tile('quiz', 'Due ' + S.date(L.due), 'none') : tile('quiz', S.checkLength(id) + ' questions', { run: { type: 'check', star: id } }, on === 'quiz')) +
+      tile('exam', m.of ? m.got + ' / ' + m.of + ' marks' : count(exams(t, id), 'question'), paper(t, id), on === 'exam') +
+      (lab ? tile('lab', esc(lab.name), { href: lab.url }, on === 'lab') : tile('lab', 'Under construction', 'none')) + '</div>' + list(g, id);
   }
 
-  function panel(t, id, M) {
-    var L = S.life(), st = S.starsOf(t); id = S.by[id] && S.by[id].t === t ? id : ''; runs = []; setTimeout(keep);
-    return '<section class="m-r tpg"><header class="tp-h">' + BACK + '<div class="m-hd">' + Art.topic(t) + '<h1>' + S.TOPICS[t] + '</h1></div>' + (id ? '<div class="tp-t"><h2>' + esc(S.name(id)) + '</h2><a class="cfl" href="#results/conf/' + t + '/' + id + '">' + (L[id].level ? '<b class="r' + (L[id].level < 3 ? 'low' : L[id].level === 3 ? 'mid' : 'high') + '">' + L[id].level + '</b>Confidence' : 'Rate confidence') + '</a></div>' : M.next(t)) + '</header>' +
-      '<label class="tp-pk"><span class="sr">What to work on</span><select data-tp-pick><option value="">Whole topic</option>' + st.map(function (s) { return '<option value="' + s.id + '"' + (s.id === id ? ' selected' : '') + '>' + esc(S.name(s.id)) + ' · ' + (L[s.id].fading ? 'To review' : S.W.stage(L[s.id])) + '</option>'; }).join('') + '</select>' + I('down') + '</label>' +
-      '<nav class="m-ls tp-l" aria-label="What to work on"><a class="tp-w" href="#map/' + t + '"' + (id ? '' : ' aria-current="true"') + '><span>Whole topic</span></a>' + st.map(function (s) { return '<a href="#map/' + t + '/' + s.id + '" data-id="' + s.id + '"' + (s.id === id ? ' aria-current="true"' : '') + '>' + M.dot(L[s.id]) + '<span>' + esc(S.name(s.id)) + '</span></a>'; }).join('') + '</nav>' +
-      '<div class="tp-c">' + (id ? one(t, id) : whole(t)) + '</div></section>';
+  /* ---- core skills ---- */
+  function skill(g) {
+    var k = +g.t.charAt(1);
+    return back('map', 'Whole course') + head('', g.name, '<a class="tp-res" href="#results/quiz/' + g.t + '">Results</a>') + bar(g) + review(g) + (D.coreNext(D.skill(k)) || (k === 2 ? '<button class="gold" data-dash="lesson">Read the scale</button>' : item('Lessons', 'Under construction', 'none'))) + list(g);
+  }
+  function core(g, x) {
+    var L = D.coreLife()[x.id], c = D.skillChecks(x.id).pop(), url = D.coreUrl(x.id), learn = !x.due && (!c || c.got / c.of < .5);
+    return back('map/' + g.t, g.name) + head('', x.name) + '<div class="tp-is"><span>' + dot(x) + (x.due ? 'To review' : word(x).replace(/^./, function (a) { return a.toUpperCase(); })) + (c ? ' · last quiz ' + c.got + '/' + c.of : '') + '</span>' + chip(g.t + '/' + x.id, L.level) + '<a class="tp-res" href="#results/quiz/' + g.t + '/' + x.id + '">Results</a></div>' +
+      '<div class="tp-four">' + (!url && x.id === 'K8' ? tile('learn', 'Read the scale', { dash: 'lesson' }, true) + tile('quiz', 'Under construction', 'none') : url ? tile('learn', '', { href: url }, learn && L.stage < 3) + (L.wait ? tile('quiz', L.stage === 3 && L.due ? 'Due ' + S.date(L.due) : 'From tomorrow', 'none') : L.stage === 3 && !x.due ? tile('quiz', 'Due ' + S.date(L.due), 'none') : tile('quiz', (L.quick ? S.RULES.quick : S.RULES.check) + ' questions', { href: D.coreUrl(x.id, true) }, !learn)) : tile('learn', 'Under construction', 'none') + tile('quiz', 'Under construction', 'none')) + '</div>' + list(g, x.id);
   }
 
-  /** The list stays where it was, with the chosen row in sight and the keyboard still on it. */
-  function keep() {
-    var l = document.querySelector('.tp-l'), t = location.hash.split('/')[1]; if (!l) return; if (t !== last) top = 0; last = t; l.scrollTop = top;
-    var a = l.querySelector('[aria-current]'), r = a.getBoundingClientRect(), b = l.getBoundingClientRect(); if (r.bottom > b.bottom - 30) l.scrollTop += r.bottom - b.bottom + 30; else if (r.top < b.top) l.scrollTop -= b.top - r.top;
-    var f = picked === 'list' ? a : picked && document.querySelector('[data-tp-pick]'); if (f) f.focus({ preventScroll: true }); picked = '';
+  /* ---- everything ---- */
+  var VERB = { learn: 'Learn ', check: 'Check ', review: 'Quick check: ', mixed: 'Review ', improve: 'Improve ', exam: 'Exam questions: ', diagnostic: 'Diagnostic test: ', lab: '', paper: '' };
+  /** The step Home would start with. Home asks a new student to pick a topic instead, and here the list below does that. */
+  function step(words) {
+    var g = Plan.live(), T = Plan.following(); if (!g && Plan.blank() && S.mine.topic == null && !T) return '';
+    var l = g ? g.steps : Plan.plan(), n = -1; l.some(function (s, i) { if ((!g || i >= g.i) && s.k !== 'rest' && s.k !== 'end') { n = i; return true; } return false; }); if (n < 0) return '';
+    return (words ? '<p class="lab">Next step</p>' : '') + item((l[n].k === 'mixed' && l[n].run && (l[n].run.star || (l[n].run.stars || []).length === 1) ? VERB.review : VERB[l[n].k] || '') + l[n].name, l[n].m + ' min', { dash: 'open', n: n }, 'gold');
   }
-  document.addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('tp-l')) top = e.target.scrollTop; }, true);
-  /* ---- using it ---- */
-  function soon(name) { Pages.pop(name, '<p class="tp-s">Under construction</p>'); }
+  function course(M) {
+    var A = M.topics, sum = A.reduce(function (o, g) { ['strong', 'started', 'none', 'due'].forEach(function (k) { o[k] += g[k]; }); return o; }, { strong: 0, started: 0, none: 0, due: 0 }); sum.due += M.skills.reduce(function (n, g) { return n + g.due; }, 0);
+    function row(g) { return '<a href="#map/' + g.t + '"><b>' + g.name + '</b><small>' + g.strong + ' of ' + g.of + ' strong</small>' + (g.due ? '<em>' + g.due + ' to review</em>' : '') + '</a>'; }
+    return head('', 'Whole course', review(sum)) + bar(sum) + step(true) + '<div class="tp-all"><h2>Topics</h2><div>' + A.map(row).join('') + '</div><h2>Core skills</h2><div class="tp-sk">' + M.skills.map(row).join('') + '</div></div>';
+  }
+  function due(M) {
+    var l = []; M.topics.concat(M.skills).forEach(function (g) { g.ideas.forEach(function (x) { if (x.due) l.push(Object.assign({ t: g.t, where: g.name }, x)); }); });
+    var mix = l.filter(function (x) { return S.by[x.id] && !S.resting(x.id); }).slice(0, 3).map(function (x) { return x.id; }), one = l[0];
+    return back('map', 'Whole course') + head('', l.length ? 'To review' : 'Nothing to review') + (!l.length ? '' : mix.length > 1 ? item('Review ' + mix.length + ' key ideas', 5 * mix.length + ' questions', { run: { type: 'mixed', stars: mix } }, 'gold') : mix.length ? item('Quick check: ' + S.name(mix[0]), S.checkLength(mix[0]) + ' questions', { run: { type: 'check', star: mix[0] } }, 'gold') : D.coreUrl(one.id) ? item('Quick check: ' + one.name, '', { href: D.coreUrl(one.id, true) }, 'gold') : '') + list({ ideas: l }, '', function (x) { return x.where; });
+  }
+
+  /** M: TopicMap.data(); v: { topic, idea, review } as the galaxy is given it. */
+  function panel(M, v) {
+    var here = v.topic + ''; if (here !== at) { tray = ''; at = here; } runs = [];
+    var g = v.topic && M.topics.concat(M.skills).filter(function (g) { return g.t === v.topic; })[0], x = g && v.idea && g.ideas.filter(function (x) { return x.id === v.idea; })[0];
+    setTimeout(function () { var l = document.querySelector('.m-r .m-ls'), a = l && l.querySelector('[aria-current]'); if (a && l.scrollHeight > l.clientHeight) l.scrollTop = a.offsetTop - l.clientHeight / 2 + a.offsetHeight / 2; });
+    return '<section class="m-r' + (g && g.t.charAt ? ' m-rs' : '') + '" aria-live="polite">' + (v.review ? due(M) : !g ? course(M) : g.t.charAt ? x ? core(g, x) : skill(g) : x ? idea(g, x) : topic(g)) + '</section>';
+  }
+
   document.addEventListener('click', function (e) {
-    if (e.target.closest('.tp-l a')) picked = 'list';
-    var b = e.target.closest('[data-tp]'); if (!b) return; var k = b.dataset.tp;
-    if (k === 'run') return Run.start(runs[+b.dataset.n]);
-    if (k === 'soon') return soon(b.dataset.w);
+    var b = e.target.closest('[data-tp]'); if (!b) return;
+    if (b.dataset.tp === 'run') return Run.start(runs[+b.dataset.n]);
+    tray = b.dataset.k; Pages.draw(); var f = document.querySelector('.tp-t[data-k=' + tray + ']'); if (f) f.focus({ preventScroll: true });
   });
-  document.addEventListener('change', function (e) { if (e.target.matches('[data-tp-pick]')) { picked = 'pick'; location.hash = location.hash.split('/').slice(0, 2).join('/').slice(1) + (e.target.value ? '/' + e.target.value : ''); } });
-  return { on: on, panel: panel, back: BACK };
+  return { panel: panel, step: step, next: function (t) { var n = next(t); return item(n.name, '', n.go, 'gold'); } };     // the same next step on My results
 })();

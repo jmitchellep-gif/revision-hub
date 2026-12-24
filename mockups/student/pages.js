@@ -248,7 +248,7 @@ window.Pages = (function () {
     if (d.grade) { S.mine.target = +d.grade; S.save(); document.querySelectorAll('[data-grade]').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
     if (d.extra) { if (d.extra !== 'other') S.setExtra(+d.extra); extraPop(d.extra === 'other'); return; }
     if (d.who) { S.setWho(d.who); return again('#home'); }
-    if (act === 'resume') { Run.resume(true); if (location.hash === '#run') draw(); else location.hash = '#run'; }
+    if (act === 'resume') { Run.resume(true, true); if (location.hash === '#run') draw(); else location.hash = '#run'; }
     if (act === 'reload') location.reload();
     if (act === 'tools') { shut(); LKT.open(0); }
     if (act === 'me') meMenu(b);

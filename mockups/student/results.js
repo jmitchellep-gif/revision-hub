@@ -97,7 +97,7 @@ window.Results = (function () {
   var RATED = [['d-sw d-quiz', 'Latest quiz'], ['d-sw d-conf', 'Confidence']];
 
   /** Nothing to compare yet: rate the topic they are on, or once that is rated, take a quiz on it. */
-  function begin() { var t = TopicMap.first(), m = D.facts(t); return m.rated < m.of ? '<a class="gold" href="' + to('conf', t) + '">Rate ' + S.TOPICS[t] + '</a>' : next([], m.ideas.filter(function (x) { return !x.quiz; })); }
+  function begin() { var t = TopicMap.first(), m = D.facts(t); return m.rated < m.of ? '<a class="gold" href="' + to('conf', t) + '">Rate ' + S.TOPICS[t] + '</a>' : TopicSpace.next(t); }
   /** The quiz to do next: one due for review, then where the diagnostic test says to start, then the lowest score, then the first not tried. */
   function next(tried, rest) {
     var l = awake(tried), weak = l[0] && S.start(S.by[l[0].id].t), x = l.filter(function (x) { return x.due; })[0] || l.filter(function (x) { return x.id === weak; })[0] || l.filter(function (x) { return share(x.quiz) < .9; })[0], y = awake(rest)[0];
@@ -108,9 +108,9 @@ window.Results = (function () {
   var TOPIC = {
     quiz: function (m, t) {
       var l = m.ideas.filter(function (x) { return x.quiz; }).sort(low), rest = m.ideas.filter(function (x) { return !x.quiz; });
-      return head(S.TOPICS[t], m.tried + ' of ' + m.of + ' tried' + (m.due ? ' · <strong>' + m.due + ' to review</strong>' : '') + ' · ' + open(t), next(l, rest)) +
+      return head(S.TOPICS[t], 'Quizzes on ' + m.tried + ' of ' + m.of + (m.due ? ' · <strong>' + m.due + ' to review</strong>' : '') + ' · ' + open(t), TopicSpace.next(t)) +
         (l.length ? key([['d-sw d-quiz', 'Latest quiz'], ['r-was', 'Quiz before']]) : '') +
-        '<ul class="r-ls">' + l.map(function (x) { var q = quizzes(x.id); return result({ name: S.name(x.id), note: (x.due ? '<strong>To review</strong> · ' : '') + S.date(x.quiz.t), x: x.quiz, was: q[q.length - 2], more: x.id }); }).concat(rest.map(function (x) { return result({ name: S.name(x.id), note: 'Not tried', more: x.id }); })).join('') + '</ul>';
+        '<ul class="r-ls">' + l.map(function (x) { var q = quizzes(x.id); return result({ name: S.name(x.id), note: (x.due ? '<strong>To review</strong> · ' : '') + S.date(x.quiz.t), x: x.quiz, was: q[q.length - 2], more: x.id }); }).concat(rest.map(function (x) { return result({ name: S.name(x.id), note: 'No quiz yet', more: x.id }); })).join('') + '</ul>';
     },
     conf: function (m, t) {     // surest compared with the quiz first; on a tie, the lower quiz
       function order(x) { return x.conf ? x.quiz ? gap(x) : -200 : -300; }
@@ -140,8 +140,8 @@ window.Results = (function () {
   var SKILL = {
     quiz: function (m, t) {
       var l = m.ideas.filter(function (x) { return x.quiz; }).sort(low), rest = m.ideas.filter(function (x) { return !x.quiz; }), two = t === 's2';
-      return head(skillName(t), [l.length ? m.tried + ' of ' + m.of + ' tried' : '', two ? D.steps() + ' of ' + D.STEPS + ' lesson steps' : ''].filter(Boolean).join(' · '), D.coreNext(m) || (two ? LESSON : '')) + (!l.length && !m.ideas.some(function (x) { return D.coreUrl(x.id); }) ? empty('Quizzes are under construction') :
-        (l.length ? key([['d-sw d-quiz', 'Latest quiz'], ['r-was', 'Quiz before']]) : '') + '<ul class="r-ls">' + l.map(function (x) { var q = quizzes(x.id); return result({ name: called(x.id), note: (x.due ? '<strong>To review</strong> · ' : '') + S.date(x.quiz.t), x: x.quiz, was: q[q.length - 2], more: x.id }); }).concat(rest.map(function (x) { return result({ name: called(x.id), note: 'Not tried', more: D.coreUrl(x.id) ? x.id : '' }); })).join('') + '</ul>');
+      return head(skillName(t), [l.length ? 'Quizzes on ' + m.tried + ' of ' + m.of : '', two ? D.steps() + ' of ' + D.STEPS + ' lesson steps' : ''].filter(Boolean).join(' · '), D.coreNext(m) || (two ? LESSON : '')) + (!l.length && !m.ideas.some(function (x) { return D.coreUrl(x.id); }) ? empty('Quizzes are under construction') :
+        (l.length ? key([['d-sw d-quiz', 'Latest quiz'], ['r-was', 'Quiz before']]) : '') + '<ul class="r-ls">' + l.map(function (x) { var q = quizzes(x.id); return result({ name: called(x.id), note: (x.due ? '<strong>To review</strong> · ' : '') + S.date(x.quiz.t), x: x.quiz, was: q[q.length - 2], more: x.id }); }).concat(rest.map(function (x) { return result({ name: called(x.id), note: 'No quiz yet', more: D.coreUrl(x.id) ? x.id : '' }); })).join('') + '</ul>');
     },
     conf: function (m, t) {
       var v = m.tried ? 'quiz' : 'exam', order = function (x) { return x.conf ? x[v] && x[v].of ? gap(x, v) : -200 : -300; };
@@ -159,7 +159,7 @@ window.Results = (function () {
     quiz: function () {
       var l = [].concat.apply([], S.STARS.map(function (s) { var q = quizzes(s.id); return q.map(function (r, i) { return { r: r, was: q[i - 1], s: s }; }); })).sort(function (a, b) { return b.r.t - a.r.t; }).slice(0, 10);
       var all = whole().ideas;
-      return head('Most recent quizzes', '', next(all.filter(function (x) { return x.quiz; }).sort(low), all.filter(function (x) { return !x.quiz; }))) + (l.length ? key([['d-sw d-quiz', 'Score'], ['r-was', 'Quiz before']]) + '<ul class="r-ls">' + l.map(function (x) { return result({ name: S.name(x.s.id), note: S.TOPICS[x.s.t] + ' · ' + S.date(x.r.t), x: x.r, was: x.was, more: x.s.id }); }).join('') + '</ul>' : empty('No quizzes yet'));
+      return head('Most recent quizzes', '', TopicSpace.step() || next(all.filter(function (x) { return x.quiz; }).sort(low), all.filter(function (x) { return !x.quiz; }))) + (l.length ? key([['d-sw d-quiz', 'Score'], ['r-was', 'Quiz before']]) + '<ul class="r-ls">' + l.map(function (x) { return result({ name: S.name(x.s.id), note: S.TOPICS[x.s.t] + ' · ' + S.date(x.r.t), x: x.r, was: x.was, more: x.s.id }); }).join('') + '</ul>' : empty('No quizzes yet'));
     },
     conf: function () {
       var l = whole().ideas.filter(function (x) { return x.conf && x.quiz; }), over = l.filter(function (x) { return gap(x) >= SURE; }).sort(function (a, b) { return gap(b) - gap(a) || pct(a.quiz) - pct(b.quiz); }).slice(0, 5), under = l.filter(function (x) { return gap(x) <= -UNSURE; }).sort(function (a, b) { return gap(a) - gap(b); }).slice(0, 5);

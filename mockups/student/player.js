@@ -87,14 +87,15 @@ window.Run = (function () {
   /** Start a set, or carry on with the same one if it was left half way. */
   function start(o) {
     var was = current(), l = kept(); from = /^#(run|result)?$/.test(location.hash) ? '' : location.hash;
-    if (was && key(was) === key(o) && begun(was)) { run = was; location.hash = '#run'; return resume() && show(); }
+    if (was && key(was) === key(o) && begun(was)) { run = was; location.hash = '#run'; return resume(false, true) && show(); }
     if (begun(was) && !isDiag(was)) l.unshift(was);
     var again = l.filter(function (r) { return key(r) === key(o); })[0]; setKept(l.filter(function (r) { return key(r) !== key(o); }));
     if (isDiag(o)) again = Diagnostic.open(o.t);
-    if (again) { run = again; keep(); location.hash = '#run'; return resume() && show(); }
+    if (again) { run = again; keep(); location.hash = '#run'; return resume(false, true) && show(); }
     run = null; Stu.starting = true; location.hash = '#run'; ready(o).then(function () { Stu.starting = false; run = make(o); keep(); show(); }).catch(lost); show();
   }
-  function resume(notTest) { run = held(notTest); if (!run) return false; setKept(kept().filter(function (r) { return key(r) !== key(run); })); keep(); Stu.starting = true; ready(run).then(function () { Stu.starting = false; mend(); show(); }).catch(lost); return true; }
+  /** Carry on with a set. on: the student chose to, so it opens on the next question, not the one already marked. */
+  function resume(notTest, on) { run = held(notTest); if (!run) return false; setKept(kept().filter(function (r) { return key(r) !== key(run); })); keep(); Stu.starting = true; ready(run).then(function () { Stu.starting = false; mend(); var d = on && !/^(learn|improve)$/.test(run.type) && !isDiag(run) && run.done[run.pos]; if (d && !d.suggest && run.pos < run.steps.length - 1) { run.pos++; keep(); } show(); }).catch(lost); return true; }
   /** A set kept from another day: a question the bank has dropped since is swapped for another on the same spec point. */
   function mend() {
     run.steps.forEach(function (s, i) {
