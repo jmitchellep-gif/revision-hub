@@ -18,7 +18,7 @@ Replying to: `briefs/2026-12-24-map-look-chatgpt.md`. Thu 24 Dec 2026. All four 
 ## Don't take
 
 1. **The core as four cards.** They cover the centre of the galaxy. With 15 core stars now (John, 24 Dec), they should be stars in the core, grouped, with each group's name and count beside it, not boxes.
-2. **The new galaxy picture.** It's grey and faint even in "full colour", and John's rule is rich colour. Our painted plate (`img/plate-lit-4k.jpg`) is richer and matches the story-on galaxy, so keep it, darkened a little behind the points with story off.
+2. **The new galaxy picture.** It's grey and faint even in "full colour", and John's rule is rich colour. Our painted plate (`img/plate-lit-4k.jpg`) is richer and matches the story-on galaxy, so keep it. With story off use a more muted version of it, so the stars show up more clearly (John, 24 Dec); the richer one with story on.
 3. **The focused arm turning into a list at 1280.** It leaves the galaxy and repeats the panel's list beside it. Ours keeps the focused arm in the galaxy, turned upright and labelled along itself, which was the agreed plan.
 4. **Dark navy header and panels.** The approved Home uses light panels for working pages. Only the picture should be dark.
 5. **Labels away from their arms.** "Radioactivity" sits beside the Astrophysics arm and "Waves" beside Energy. Each label must sit at its own arm's end.
