@@ -299,11 +299,11 @@ cv.addEventListener("pointermove",e=>{if(PEND){if(Math.hypot(e.clientX-PEND.x,e.
  const h=hitTest(x,y);cv.classList.toggle("hot",!!h);
  showTip(h,x,y)});
 cv.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")tip.style.display="none"});
-cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;if(PEND&&Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)<6){const n=PEND.n;PEND=null;nav("#star-"+n.s.id);return}PEND=null;
+cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;if(PEND&&Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)<6){const g=PEND.n?"#star-"+PEND.n.s.id:PEND.go;PEND=null;nav(g);return}PEND=null;
  const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);if(!h)return;
  /* first click on another arm's star opens that arm; the star's name box follows it to its new place, so the next click opens the star it names */
  if(h.star&&FOC!==h.star.ti){const n=h.star;focusOn(n.ti);PEND={n,x:e.clientX,y:e.clientY};tip.style.display="none";setTimeout(()=>{if(PEND&&PEND.n===n)showTip({star:n},n.sx,n.sy)},RM?60:700);return}
- if(h.star){if(e.pointerType==="touch"&&TAPPED!==h.star){TAPPED=h.star;showTip(h,e.clientX-b.left,e.clientY-b.top);return}nav("#star-"+h.star.s.id)}else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else focusOn(h.topic.i)}});
+ if(h.star){if(e.pointerType==="touch"&&TAPPED!==h.star){TAPPED=h.star;showTip(h,e.clientX-b.left,e.clientY-b.top);return}nav("#star-"+h.star.s.id)}else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else{focusOn(h.topic.i);if(h.title)PEND={go:"#realm-"+(h.topic.i+1),x:e.clientX,y:e.clientY}}}});
 cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
 document.getElementById("zin").onclick=()=>zoomAt(1.35);document.getElementById("zout").onclick=()=>zoomAt(1/1.35);
 document.getElementById("homeb").onclick=()=>{userMoved=false;FOC=-1;home()};

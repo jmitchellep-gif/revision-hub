@@ -341,7 +341,8 @@ function hitTest(x,y){let best=null,bd=24;NODES.forEach(n=>{if(!n.vis)return;let
  /* anywhere on an arm picks that arm: the traced arm shape first */
  if(AM){const [fx,fy]=SCi(x,y),ix=Math.round(fx),iy=Math.round(fy);if(ix>=0&&iy>=0&&ix<IW&&iy<IH){const p=iy*IW+ix;if(AM.lab[p]&&AM.al[p]>.06)return{topic:TOP[AM.lab[p]-1]}}}
  let ba=null,bd2=1e9;TOP.forEach(T=>T.arm.pts.forEach((p,i)=>{const [px,py]=SC(p[0],p[1]),d=Math.hypot(px-x,py-y);if(d<36*cam.s&&d<bd2&&T.arm.L[i]>40){bd2=d;ba=T}}));return ba?{topic:ba}:null}
-cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+let PEND=null;
+cv.addEventListener("pointermove",e=>{if(PEND){if(Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)<6)return;PEND=null}const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
  if(drag){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2&&drag.d0){goal.s=clampS(drag.s0*dist()/drag.d0);userMoved=true;return}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;if(drag.m){{const [u,v]=UNROT(dx,dy);goal.x=drag.cx-u/cam.s;goal.y=drag.cy-v/cam.s}clampCam(goal);cam.x=goal.x;cam.y=goal.y;userMoved=true;dirty=1;tip.style.display="none"}return}
  const h=hitTest(x,y);cv.classList.toggle("hot",!!h);
@@ -350,12 +351,15 @@ cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect(),x=e.cli
  if(h&&h.star){const n=h.star;tip.innerHTML=`${n.s.n}<small>${STN[n.st]}${n.fd?(GAME?" · fading":" · needs review"):""}</small>`}else if(h&&h.disc)tip.innerHTML=`${h.disc.d[0]}<small>Discovered: ${h.disc.n}</small>`;;
  if(h&&!h.topic){tip.style.display="block";const tw=tip.offsetWidth;tip.style.left=Math.min(W-tw-8,x+14)+"px";tip.style.top=Math.max(8,y-46)+"px"}else tip.style.display="none"});
 cv.addEventListener("pointerleave",()=>{tip.style.display="none";if(HOV){HOV=null;dirty=1}});
-cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);
+cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;
+ /* a second click where the first one opened an arm, without moving the pointer, opens what was clicked */
+ if(PEND&&Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)<6){const g=PEND.go;PEND=null;nav(g);return}PEND=null;
+ const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);const pend=go=>{PEND={go,x:e.clientX,y:e.clientY};tip.style.display="none"};
  /* while an arm is in focus, a click anywhere that isn't that arm (its stars, names or body) goes back to the whole galaxy */
  if(FOC>=0&&!(h&&((h.star&&h.star.s.t-1===FOC)||(h.topic&&h.topic.i===FOC)))){userMoved=false;FOC=-1;home();dirty=1;return}
  if(!h)return;
- if(FOC<0&&h.star){focusOn(h.star.s.t-1);return}
- if(h.star)nav("#star-"+h.star.s.id);else if(h.disc)nav(GAME?"#codex":"#realm-"+h.disc.t);else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else focusOn(h.topic.i)}});
+ if(FOC<0&&h.star){focusOn(h.star.s.t-1);pend("#star-"+h.star.s.id);return}
+ if(h.star)nav("#star-"+h.star.s.id);else if(h.disc)nav(GAME?"#codex":"#realm-"+h.disc.t);else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else{focusOn(h.topic.i);if(h.title)pend("#realm-"+(h.topic.i+1))}}});
 cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
 document.getElementById("zin").onclick=()=>zoomAt(1.35);document.getElementById("zout").onclick=()=>zoomAt(1/1.35);
 document.getElementById("homeb").onclick=()=>{userMoved=false;FOC=-1;home()};
