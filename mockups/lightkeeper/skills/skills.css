@@ -266,7 +266,7 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .trio figcaption{font-family:var(--font-head);font-weight:800;color:var(--ink);font-size:var(--fs-body)}
 @media (max-width:760px){.dtab th,.dtab td{padding:6px 8px}}
 .dtab tr.dx td{text-decoration:line-through;color:var(--mut)}
-@media (min-width:761px){ .qitem:has(.trio):not(.stack){display:flex;flex-direction:column;gap:14px} .qitem:has(.trio) .trio{max-width:620px} }   /* three small graphs take the full width, the question goes under them */
+@media (min-width:761px){ .qitem:has(.trio):not(.stack){display:flex;flex-direction:column;gap:14px} .qitem:has(.trio) .trio{max-width:var(--trio-w,700px);width:100%} }   /* three small graphs take the full width, the question goes under them */
 .qitem.kq.stack svg.gfig{max-height:420px;width:auto}   /* a core skill star's review graph fits the screen */
 @media (min-width:761px){ .qitem:has(.dtab):not(.stack){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)} }   /* a table needs less room than a graph: the choices get it */
 @media (max-width:760px){ .dtab th,.dtab td{padding:5px 4px} }
@@ -285,7 +285,16 @@ details.ritem summary .more{grid-column:4;grid-row:1}
   .box.lbox:has(.qitem.kq){padding-top:14px;padding-bottom:8px}
 }
 .copts.texts.two{grid-template-columns:repeat(2,minmax(0,1fr))}   /* short names in two columns */
-@media (min-width:761px) and (max-height:660px){ .qitem:has(.trio) .trio{max-width:400px} }
+@media (min-width:761px) and (max-height:660px){ .qitem:has(.trio){--trio-w:560px} }
 .copts.vals.row:has(>.copt:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}   /* four lettered choices in one row */
 /* the button stays under the answer, and the feedback opens below it, so nothing jumps (P16) */
 @media (min-width:761px){ .lbox .qitem.kq:not(.nofig):not(.stack) .qside>.after{order:1} .lbox .qitem.kq:not(.nofig):not(.stack) .qside>.fbw{order:2} }
+/* three best-fit graphs: each letter sits under its graph at a fixed width, Next waits at the end of that row, so nothing stretches (P16) */
+@media (min-width:761px){
+  .qitem:has(.trio):not(.stack) .qside{display:grid;grid-template-columns:var(--trio-w,700px) 150px;column-gap:16px;row-gap:10px;align-items:center;justify-content:start}
+  .qitem:has(.trio):not(.stack) .qside>*{grid-column:1/-1}
+  .qitem:has(.trio):not(.stack) .qside>.copts{grid-column:1;gap:14px}
+  .qitem:has(.trio):not(.stack) .qside>.after{grid-column:2;margin:0}
+}
+@media (max-width:760px){ .copts.vals.row:has(>.copt:nth-child(4)) .copt{padding-inline:4px;gap:4px;flex-wrap:nowrap;white-space:nowrap} .copts.vals.row:has(>.copt:nth-child(4)) .copt .cmk{margin-left:2px} }
+@media (min-width:761px){ .qitem.stack:has(.trio){display:flex;flex-direction:column;gap:12px} .qitem.stack:has(.trio) .trio{max-width:600px} }   /* in the marked results too, the three graphs take the row's width */

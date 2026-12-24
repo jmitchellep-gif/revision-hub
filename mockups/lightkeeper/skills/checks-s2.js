@@ -534,7 +534,7 @@
     'S2.12': { means: 1, icept: 1, grad: 2, decel: 2 }, 'S2.13': { means: 1, steady: 1, area: 2, fall: 3 }, 'S2.14': { how: 2, tangent: 3 } });
   const S = (id, name, points, o) => C.star(id, name, points, o, 'Data and graphs');
   Object.assign(C.STARS, {
-    K7: S('K7', 'Reading data', ['S2.1', 'S2.2', 'S2.3', 'S2.4'], { choice: 0.5, idCap: 1 }),
+    K7: S('K7', 'Reading data', ['S2.1', 'S2.2', 'S2.3', 'S2.4'], { choice: 0.5, idCap: 1, hardFirst: true }),
     K8: S('K8', 'Drawing graphs', ['S2.5', 'S2.6', 'S2.7', 'S2.8'], { choice: 0.5, idCap: 1, hardFirst: true }),
     K9: S('K9', 'Describing and explaining graphs', ['S2.9', 'S2.10', 'S2.11'], { choice: 0.5, idCap: 1, groupCap: 1 }),
     K10: S('K10', 'Gradient and area', ['S2.12', 'S2.13', 'S2.14'], { choice: 0.4, idCap: 1 })
