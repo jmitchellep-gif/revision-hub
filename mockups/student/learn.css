@@ -638,7 +638,10 @@ dialog.lrn.l-wide{width:min(1160px,calc(100vw - 24px))!important}
 .l-full .tn-eq{display:inline-flex;align-items:center;gap:7px;font-size:20px;font-weight:700;white-space:nowrap}
 .l-full .tn-nu{display:inline-flex;align-items:center;gap:2px}.l-full .tn-nu>span{display:grid;font-size:max(.8em,16px);line-height:1.05;text-align:right}.l-full .tn-nu i{font-style:normal}
 .l-fw1{margin-bottom:16px}.lrn .l-nbox .l-fw1 .l-fp{margin-bottom:8px}
-.lrn .l-side .l-all{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:var(--lt-link);font-weight:700;white-space:nowrap}
+.lrn .l-top:has(~.l-whole){position:sticky;top:var(--bar);z-index:5;background:var(--lt-card);padding-top:8px}
+@media(max-width:600px){.lrn .l-top:has(~.l-whole) h1{font-size:22px}.lrn .l-top:has(~.l-whole) h1 span{display:inline;margin-left:8px;font-size:18px}.lrn .l-top:has(~.l-whole) .l-seg button{white-space:nowrap;padding-inline:12px}section.lrn:has(.l-whole){padding-inline:10px}}
+.lrn .l-whole{display:block;width:100%;max-width:none!important;margin:0!important;padding-bottom:8px}
+@media print{.lrn .l-whole{padding:0}html:has(.l-whole),body:has(.l-whole){background:none}body:has(.l-whole){min-height:0}body:has(.l-whole) .bar,body:has(.l-whole) .fbend,.lrn:has(.l-whole) .l-top{display:none}section.lrn:has(.l-whole){display:block;min-height:0;border:0;margin:0;padding:0;max-width:none;box-shadow:none;border-radius:0;background:none}.wrap:has(.l-whole){display:block;width:auto;margin:0;padding:0;max-width:none}}
 @media(max-width:760px){.l-full .tn-t{font-size:16px}.l-full .tn-t th,.l-full .tn-t td{padding-right:9px}.l-full .tn-eq{font-size:18px;gap:5px}
  .l-full .tn-dec,.l-full .tn-dec tbody{display:block}.l-full .tn-dec tr:first-child{display:none}.l-full .tn-dec tr{display:grid;grid-template-columns:74px minmax(0,1fr);border-bottom:1px solid var(--lt-line);padding:8px 0}.l-full .tn-dec td,.l-full .tn-dec th{border:0;padding:3px 0}.l-full .tn-dec td:nth-child(n+3){grid-column:1/-1;white-space:normal}.l-full .tn-dec td:nth-child(4)::before{content:"Mass number "}.l-full .tn-dec td:nth-child(5)::before{content:"Atomic number "}}
 .l-fn ol{list-style:decimal}.l-fn .l-work>span:nth-child(3n+1){text-align:right}

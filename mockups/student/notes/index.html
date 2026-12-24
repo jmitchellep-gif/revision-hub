@@ -1,3 +1,11 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Topic notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../lightkeeper/tokens.css"><link rel="stylesheet" href="notes.css"></head><body><main id="main"></main><script src="notes-page.js"></script></body></html>
+<link rel="stylesheet" href="../../lightkeeper/tokens.css"><link rel="stylesheet" href="notes.css"></head><body><main id="main"></main><script src="notes-page.js"></script><script>
+/* The notes are part of the website (#notes/<topic>/all). This page alone is only for making the printed copies, with &print=1. */
+(function () {
+  const ask = new URLSearchParams(location.search), FILES = { 1: 'forces', 2: 'electricity', 3: 'waves', 4: 'energy', 5: 'matter', 6: 'magnetism', 7: 'radioactivity', 8: 'astrophysics' }, T = FILES[ask.get('t')] ? ask.get('t') : 7;
+  if (!ask.has('print')) { location.replace('../dashboard.html#notes/' + T + '/all'); return; }
+  const file = document.createElement('script'); file.src = FILES[T] + '.js'; document.head.append(file);
+  file.onload = function () { const p = NotesPage.page(T, ask.get('route')); document.title = p.name + ': topic notes'; document.body.className = p.cls; document.getElementById('main').innerHTML = p.html; };
+})();
+</script></body></html>
