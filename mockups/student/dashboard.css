@@ -78,6 +78,7 @@ button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
 .d-stp{display:flex;align-items:center;justify-content:space-between;background:var(--dash-step);border-radius:9px;font-size:16px;font-weight:800;white-space:nowrap}.d-stp button{width:48px;height:48px;display:grid;place-items:center;border-radius:9px}.d-stp button:hover,.d-eds .d-mu:not(span):hover,.d-eds .d-rm:not(span):hover{background:var(--lt-select)}.d-stp .ic{width:18px;height:18px}
 .d-eds button.d-mu,.d-eds button.d-rm{min-height:48px;border-radius:9px;display:grid;place-items:center;color:var(--lt-link);font-weight:800;font-size:16px}.d-up{display:grid;transform:rotate(180deg)}.d-up .ic{width:20px;height:20px}.d-eds button:disabled,.edp .blue:disabled{opacity:.35;cursor:default;background:none}.edp .blue:disabled{background:var(--lt-main)}
 .edp .d-gap{flex:1}
+.d-tpc.tpc{margin:4px 0 8px}
 
 .edp .pb{padding-top:0}.d-bud{position:sticky;top:0;z-index:2;background:var(--lt-card);padding-top:4px}.d-xs{margin-left:-7px}
 /* one key idea's rating on its page: a link to where it is changed */

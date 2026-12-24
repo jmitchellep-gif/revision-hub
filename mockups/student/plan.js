@@ -130,8 +130,9 @@ window.Plan = (function () {
     l.forEach(function (x) { (by[x.t] = by[x.t] || []).push(x.id); }); var ts = Object.keys(by); while (ts.some(function (k) { return by[k].length; })) ts.forEach(function (k) { if (by[k].length) out.push(by[k].shift()); });
     return out;
   }
-  function build(len) {
-    var t = topicNow(), near = soon(), end = NEW ? (len < 30 ? 0 : 3) : len < 30 ? 2 : len < 50 ? 3 : 4, room = len - end, seq = [], used = {}, since = 0, breaks = NEW ? (len < 60 ? 0 : 1 + Math.floor((len - 60) / 40)) : len < 50 ? 0 : Math.floor(len / 40);
+  /** t: a topic to plan for, if not the one kept. */
+  function build(len, t) {
+    if (t == null) t = topicNow(); var near = soon(), end = NEW ? (len < 30 ? 0 : 3) : len < 30 ? 2 : len < 50 ? 3 : 4, room = len - end, seq = [], used = {}, since = 0, breaks = NEW ? (len < 60 ? 0 : 1 + Math.floor((len - 60) / 40)) : len < 50 ? 0 : Math.floor(len / 40);
     if (near && near.t && !t) t = near.t; else if (near && near.t && near.t !== t) near = null; if (near && examStars(t).length < 2) near = null;     // nothing much started here: learn it first; a test on another topic doesn't change a topic the student has picked
     function put(x) { seq.push(x); room -= x.m; since += x.m; (x.run && x.run.stars || [x.star]).forEach(function (s) { if (s) used[s] = 1; }); }
     function rest() { if (breaks && since >= 25 && room >= REST + 10) { seq.push({ k: 'rest', m: REST, name: '', title: 'Break' }); room -= REST; since = 0; breaks--; } }
@@ -139,7 +140,7 @@ window.Plan = (function () {
     function study(most, tt) { var b = blocksFor(tt == null ? t : tt).filter(function (b) { return !used[b[0].star] && sum(b) <= Math.min(room, most); })[0]; if (!b) return null; rest(); if (sum(b) > room) return null; b.forEach(put); return b[0].star; }
     function test(s, m) { if (!s || room < (NEW ? 8 : 5) || !marksOn(s) || examined(s)) return false; rest(); put(exam(s, Math.min(m, room, NEW ? 15 : m))); return true; }
     function other(tt) { return examStars(tt).filter(function (s) { return !used[s]; })[0]; }
-    var rev = room >= 13 && reviews(len < 30 || near && len < 50 ? 1 : len < 50 ? 2 : 3, len < 30 || near ? t : 0), star = null, i, two;
+    var rev = room >= 13 && reviews(len < 30 || near && len < 50 ? 1 : len < 50 ? 2 : 3, len < 30 || near || NEW ? t : 0), star = null, i, two;
     if (rev) put(rev);
     if (near) {
       /* close to an exam: go over the weakest idea, then exam questions on it and on others */
@@ -180,7 +181,7 @@ window.Plan = (function () {
   /** Breaks that no longer sit between two steps go. */
   function tidy(seq) { return seq.filter(function (s, i) { return s.k !== 'rest' || i && seq[i - 1].k !== 'rest' && seq[i + 1].k !== 'end'; }); }
   /** Keep a whole new version of today's plan, from the dashboard's Edit plan. */
-  function keep(seq, say) { keep1(say); S.mine.own = { day: iso(midnight()), len: length(), n: S.mine.results.length, t: topicNow(), at: Date.now(), seq: tidy(seq) }; S.save(); redraw(); toast(say, true); }
+  function keep(seq, say, t) { keep1(say); if (t != null && t !== topicNow()) S.mine.topic = t; S.mine.own = { day: iso(midnight()), len: length(), n: S.mine.results.length, t: topicNow(), at: Date.now(), seq: tidy(seq) }; S.save(); redraw(); toast(say, true); }
   /** A step in words, for the one line that says what changed. */
   function said(s) { return s.k === 'rest' ? 'the break' : ({ check: 'the check on ', review: 'the review of ', mixed: 'the review of ', learn: 'the lesson on ', improve: 'work on ', practise: 'practice on ', rate: 'rating ', diagnostic: 'the diagnostic test on ', lab: 'the ', exam: 'exam questions on ' }[s.k] || '') + s.name; }
   function total(seq) { return seq.reduce(function (n, s) { return n + s.m; }, 0); }
@@ -446,7 +447,8 @@ window.Plan = (function () {
   /* ---- clicks ---- */
   /** A new length or topic makes a new plan. It can be undone, and says so when it replaces the student's own version. */
   function renew(say, fn) { var own = isOwn(); keep1(say); fn(); S.mine.own = null; S.save(); redraw(); if (own) toast(say, true); }
-  function setTopic(t) { renew('Changed to ' + (t ? S.TOPICS[t] : 'any topic'), function () { S.mine.topic = t; }); }
+  /** tell: always say so, with an Undo; without it only when the student's own version of the plan has gone. */
+  function setTopic(t, tell) { var say = 'Changed to ' + (t ? S.TOPICS[t] : 'any topic'); renew(say, function () { S.mine.topic = t; }); if (tell) toast(say, true); }
   document.addEventListener('change', function (e) { if (e.target.id === 'tpc') setTopic(+e.target.value); });
   function setLen(m) { var was = other; other = false; if (m === length() && S.mine.len) redraw(); else renew('Changed to ' + dur(m), function () { S.mine.len = m; }); if (was) $('[data-pl=other]').focus(); }
   function minutes() { var m = parseInt($('#mins').value, 10); if (!(m >= MIN && m <= MAX)) return bad('Enter ' + MIN + ' to ' + MAX + ' minutes'); setLen(m); }
@@ -512,5 +514,5 @@ window.Plan = (function () {
     view = view === 'week' || view === 'goals' ? view : 'today'; var L = [['today', "Today's session", '#plan'], ['week', 'My week', '#plan/week'], ['goals', 'Exams and goals', '#plan/goals']];
     return Pages.scene() + '<main class="wrap" id="main"><section class="panel plan ' + view + '"><nav class="tabs"' + (NEW && view === 'today' && live() ? ' hidden' : '') + ' aria-label="Planner">' + L.map(function (x) { return '<a href="' + x[2] + '"' + (x[0] === view ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav>' + (view === 'week' ? myWeek() : view === 'goals' ? goals() : today()) + '</section></main>';
   }
-  return { rated: rated, draw: draw, after: after, stopped: stopped, next: next, go: go, live: live, build: build, plan: plan, isOwn: isOwn, keep: keep, length: length, blank: blank, size: size, marksOn: marksOn, perMark: perMark };
+  return { rated: rated, draw: draw, after: after, stopped: stopped, next: next, go: go, live: live, build: build, plan: plan, isOwn: isOwn, keep: keep, length: length, blank: blank, topic: topicNow, setTopic: setTopic, size: size, marksOn: marksOn, perMark: perMark };
 })();

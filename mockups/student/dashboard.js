@@ -49,12 +49,13 @@ window.Dash = (function () {
   function gold(words, act) { return '<button class="gold" ' + act + '>' + words + '</button>'; }
   function heading() {
     var t = S.mine.test || S.base.test, d = t ? CosmosStars.dayOf(t.t) - CosmosStars.dayOf(Date.now()) : 9;
+    var on = Plan.topic(); if (on && !(d >= 0 && d <= 2 && t.topic === on)) return S.TOPICS[on] + ' revision';     // a topic the student has chosen
     return d >= 0 && d <= 2 ? S.TOPICS[t.topic] + ' test ' + (['today', 'tomorrow'][d] || 'on ' + S.date(t.t)) : 'Recommended revision';
   }
   function session() {
     var g = Plan.live(); if (g && g.steps[g.i].k === 'end' && !g.did.length) { S.mine.session = null; S.save(); g = null; } if (g) return underWay(g);
     var choose = Plan.blank() && S.mine.topic == null, len = Plan.length(), seq = plan(), l = stops(seq), lens = LENS.indexOf(len) < 0 ? LENS.concat(len) : LENS;
-    return '<section class="d-ses" aria-label="Session"><div class="d-sh"><h1>' + (choose ? 'What are you studying?' : heading()) + '</h1>' + (!choose && S.mine.topic != null ? '<button class="edt d-dif" data-pl="anytopic">Choose a different topic</button>' : '') + '<div class="d-seg" role="group" aria-label="Session length">' + lens.map(function (m) { return '<button data-pl="len" data-n="' + m + '" aria-pressed="' + (m === len) + '">' + (m === 60 ? '1 hour' : m + ' min') + '</button>'; }).join('') + '</div>' + (choose ? '' : '<button class="edt" data-dash="edit">Edit plan</button>') + '</div>' +
+    return '<section class="d-ses" aria-label="Session"><div class="d-sh"><h1>' + (choose ? 'What are you studying?' : heading()) + '</h1>' + (!choose && Plan.blank() ? '<button class="edt d-dif" data-pl="anytopic">Choose a different topic</button>' : '') + '<div class="d-seg" role="group" aria-label="Session length">' + lens.map(function (m) { return '<button data-pl="len" data-n="' + m + '" aria-pressed="' + (m === len) + '">' + (m === 60 ? '1 hour' : m + ' min') + '</button>'; }).join('') + '</div>' + (choose ? '' : '<button class="edt" data-dash="edit">Edit plan</button>') + '</div>' +
       (choose ? '<div class="d-picks">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (t) { return '<button data-pl="topic" data-n="' + t + '">' + S.TOPICS[t] + '</button>'; }).join('') + '<button data-pl="topic" data-n="0">Not sure</button></div>' :
         isPause(l[0].s) ? '<p class="d-nt">Nothing left in this session</p>' : path(l, seq, gold('Start session', 'data-pl="start"'))) + '</section>';
   }
@@ -171,19 +172,19 @@ window.Dash = (function () {
   }
 
   /* Edit plan: a copy of today's plan, kept when Done is pressed */
-  var draft = null, asked = null, past = [];
+  var draft = null, asked = null, past = [], onT = 0;     // onT: the topic this copy is for, 0 for any
   function balance() { return Plan.length() - total(work(draft)); }
   function most(s) { return Math.ceil(Plan.marksOn(s.star) * Plan.perMark()); }
   function budget() { var b = balance(); function kept(t) { return t.replace(/(\d+) min/g, '$1\u00a0min'); } return kept(b < 0 ? -b + ' min over budget' : Plan.length() + ' min · ' + (b < 2 ? b + ' min spare' : Math.min(5, b) + ' min for confidence review' + (b > 5 ? ' · ' + (b - 5) + ' min spare' : ''))); }
   function editor() {
     var l = work(draft), b = balance(), num = {}, acts = l.filter(function (s) { return !isPause(s); }).length; stops(l).forEach(function (g) { num[g.at] = g.n; });
-    return '<p class="d-bud' + (b < 0 ? ' over' : '') + '" role="status">' + budget() + '</p><ol class="d-eds">' + l.map(function (s, i) {
+    return '<label class="tpc d-tpc"><span>Topic</span><select data-dash-topic>' + S.TOPICS.map(function (w, t) { return '<option value="' + t + '"' + (t === onT ? ' selected' : '') + '>' + (w || 'Any topic') + '</option>'; }).join('') + '</select></label><p class="d-bud' + (b < 0 ? ' over' : '') + '" role="status">' + budget() + '</p><ol class="d-eds">' + l.map(function (s, i) {
       return '<li><span class="d-ix">' + (s.k === 'rest' ? PAUSE : num[i] || '') + '</span><span class="d-en"><b>' + KIND[s.k] + '</b>' + (s.name ? '<small>' + esc(s.name) + '</small>' : '') + '</span>' +
         (s.k === 'exam' ? '<span class="d-stp"><button data-dash="less" data-n="' + i + '" aria-label="2 minutes less"' + (s.m < 5 ? ' disabled' : '') + '>' + I('minus') + '</button><span>' + s.m + ' min</span><button data-dash="more" data-n="' + i + '" aria-label="2 minutes more"' + (s.m >= most(s) ? ' disabled' : '') + '>' + I('plus') + '</button></span>' : '<span class="d-pt">' + s.m + ' min · ' + (s.k === 'rest' ? 'suggested' : 'estimate') + '</span>') +
         (s.k === 'rest' ? '<span class="d-mu"></span>' : '<button class="d-mu" data-dash="up" data-n="' + i + '" title="Move earlier" aria-label="Move earlier"' + (i ? '' : ' disabled') + '>' + UP + '</button>') + '<button class="d-rm" data-dash="drop" data-n="' + i + '"' + (s.k !== 'rest' && acts < 2 ? ' disabled' : '') + '>' + (s.k === 'rest' ? 'Skip' : 'Remove') + '</button></li>'; }).join('') +
       '<li><span class="d-ix">' + (b < 2 ? '' : stops(l).filter(function (g) { return g.n; }).length + 1) + '</span><span class="d-en"><b>' + KIND.end + '</b></span><span class="d-pt">' + (b < 2 ? 0 : Math.min(5, b)) + ' min · optional</span><span class="d-mu"></span><span class="d-rm"></span></li></ol>';
   }
-  function edit() { past = []; draft = Plan.plan(); asked = JSON.stringify(work(draft)); Pages.pop('Edit plan', editor(), '<button class="quiet" data-dash="reset">' + I('undo') + 'Reset<span class="d-xs">suggestion</span></button><span class="d-gap"></span><button class="quiet" data-act="shut">Cancel</button><button class="blue" data-dash="done">Done</button>'); document.querySelector('.pop').classList.add('edp'); }
+  function edit() { past = []; onT = Plan.topic(); draft = Plan.plan(); asked = JSON.stringify(work(draft)); Pages.pop('Edit plan', editor(), '<button class="quiet" data-dash="reset">' + I('undo') + 'Reset<span class="d-xs">suggestion</span></button><span class="d-gap"></span><button class="quiet" data-act="shut">Cancel</button><button class="blue" data-dash="done">Done</button>'); document.querySelector('.pop').classList.add('edp'); }
   /** Draw the plan again after a change, with the same button in use, or the next best one if that has gone or can't be used now. */
   function redo(act, n) {
     if (act === 'reset') n = '';
@@ -191,20 +192,23 @@ window.Dash = (function () {
     var f = [act === 'reset' ? '[data-dash=reset]' : act && '[data-dash=' + act + '][data-n="' + n + '"]', '[data-dash=' + ({ more: 'less', less: 'more', up: 'drop' }[act] || 'drop') + '][data-n="' + n + '"]', '[data-act=shut]'].map(function (q) { return q && document.querySelector('.edp ' + q); }).filter(function (x) { return x && !x.disabled; })[0]; if (f) f.focus();
   }
   function done() {
-    var l = work(draft), same = JSON.stringify(l) === asked, sug = JSON.stringify(l) === JSON.stringify(work(Plan.build(Plan.length()))); if (balance() < 0) return; Pages.shut(); if (same) return;
-    l.push({ k: 'end', m: Math.min(5, Math.max(0, balance())), name: '', title: 'Finish' }); setTimeout(function () { var b = document.querySelector('[data-dash=edit]'); if (b) b.focus({ preventScroll: true }); }); Plan.keep(l, sug ? 'Back to the suggested plan' : 'Changed your plan');
+    var l = work(draft), same = JSON.stringify(l) === asked, sug = JSON.stringify(l) === JSON.stringify(work(Plan.build(Plan.length(), onT))), moved = onT !== Plan.topic(); if (balance() < 0) return; Pages.shut(); if (same && !moved) return;
+    if (moved && sug) { Plan.setTopic(onT, true); return; }
+    l.push({ k: 'end', m: Math.min(5, Math.max(0, balance())), name: '', title: 'Finish' }); setTimeout(function () { var b = document.querySelector('[data-dash=edit]'); if (b) b.focus({ preventScroll: true }); }); Plan.keep(l, sug ? 'Back to the suggested plan' : 'Changed your plan', onT);
   }
   var ACT = {
     edit: edit, done: done, skill: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'exam') + '/s' + d.n; }, lesson: openSkill, course: coursePop, route: function (d) { setRoute(d.r); }, confidence: function () { location.hash = 'results/conf/session'; }, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
-    reset: function () { step(); draft = Plan.build(Plan.length()); redo('reset'); },
+    reset: function () { step(); draft = Plan.build(Plan.length(), onT); redo('reset'); },
     less: function (d) { size(+d.n, -2, 'less'); }, more: function (d) { size(+d.n, 2, 'more'); },
     up: function (d) { step(); var i = +d.n; draft.splice(i - 1, 0, draft.splice(i, 1)[0]); redo('up', i - 1); }, drop: function (d) { step(); draft.splice(+d.n, 1); redo('drop', d.n); },
     fold: function (d, b) { shown[d.k] = !shown[d.k]; b.setAttribute('aria-expanded', shown[d.k]); b.closest('section').classList.toggle('open', shown[d.k]); }
   };
-  function step() { past.push(JSON.stringify(draft)); }
+  function step() { past.push(JSON.stringify([draft, onT])); }
   function size(i, by, act) { step(); var s = draft[i]; Plan.size(s, Math.max(3, s.m + by)); redo(act, i); }
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-dash]'); if (b && !b.disabled) ACT[b.dataset.dash](b.dataset, b, e); });
-  document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && /^z$/i.test(e.key) && document.querySelector('.edp')) { e.preventDefault(); if (past.length) { draft = JSON.parse(past.pop()); redo(); } } });
+  /* another topic: a new suggestion for the same length of time */
+  document.addEventListener('change', function (e) { if (!e.target.matches('[data-dash-topic]')) return; step(); onT = +e.target.value; draft = Plan.build(Plan.length(), onT); redo(); document.querySelector('[data-dash-topic]').focus(); });
+  document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && /^z$/i.test(e.key) && document.querySelector('.edp')) { e.preventDefault(); if (past.length) { var was = JSON.parse(past.pop()); draft = was[0]; onT = was[1]; redo(); } } });
   /* The exam question pages keep their marks for the browser, not for each made-up student (lk-<topic>-results). Marks made while this student is
      the one signed in are added to their results, once each; what was there before they came is somebody else's. */
   function marksNow() { var o = {}; Object.keys(S.SLUGS).map(function (t) { return S.SLUGS[t]; }).forEach(function (g) { var k = g === 'radioactivity' ? 'lk-rad-results' : 'lk-' + g + '-results', l; try { l = JSON.parse(LK_JOIN(localStorage.getItem(k))) || []; } catch (e) { l = []; } l.forEach(function (r) { if (r.kind === 'Exam question' && r.part) o[r.star + '/' + r.part + '/' + r.got + '/' + r.date] = r; }); }); return o; }
