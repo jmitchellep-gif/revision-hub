@@ -141,7 +141,7 @@ Game mode is a switch the student can change at any time. (The site and older do
 | --- | --- | --- |
 | Feel | A clear revision dashboard | A journey through your own galaxy |
 | Words | Key idea; Not started to Strong; Due for review | Star; Nebula to Main-sequence; Fading |
-| Map | A simple picture of 8 branches and a core | The star chart, then the full galaxy (*suggested: in the same place in the menu*) |
+| Map | The same galaxy, with no artefacts or other rewards on it (*John's preference, not final: question 11*) | The galaxy, with the rewards. Before launch it is the black and white star chart |
 | Home | The dashboard | The same layout, with the story's scene as its picture (question 3) |
 | Rocket and launch | Hidden | Shown |
 | Rewards | Hidden, but still recorded | Shown |
@@ -193,7 +193,7 @@ The exact milestone for every card is in [`reward-paths.md`](reward-paths.md) (q
 | Part | State on 24 Dec 2026 |
 | --- | --- |
 | Home, My results, Confidence (game mode off) | [Working prototype](https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe). It hasn't replaced the page the front door leads to |
-| The Map's picture and topic page | Ours is a preview. ChatGPT has drawn its own, and John will compare the two |
+| The Map's picture and topic page | Ours is a preview, and ChatGPT has drawn its own. John is now leaning towards one galaxy map for both modes (question 11) |
 | Exams, Revise for a test | Built in the prototype |
 | Star check in the simulation, then quick checks | In the prototype since 24 Dec, using the suggestions in questions 1 and 2. Where a simulation's test still covers several stars, the star has its own 10 questions for now |
 | Simulations | Radioactivity complete; Forces a first draft; Electricity part built; five topics to do. Tests shared by several stars are being split |
@@ -219,6 +219,7 @@ The exact milestone for every card is in [`reward-paths.md`](reward-paths.md) (q
 | 8 | What ignites the core: every core skill at its top level, or every topic finished as well? | Core skills only, because the core stands for the skills |
 | 9 | Does a test the student makes show an estimated grade? | No, marks and percentage only |
 | 10 | Inside a star there are four choices: Learn, Quiz, Exam questions, Simulation. Now that Learn and the Star check are part of the simulation, should there be fewer? | Yes, three: Simulation (with Learn inside it), Check, Exam questions |
+| 11 | Is there one galaxy map for both modes, with the rewards hidden when game mode is off? John, 24 Dec: "build it once at a very high standard". This would replace the separate simplified map | Yes. Still to settle: with game mode on, the map has no colour until the shutters open. With it off there is no launch, so it would show the full galaxy from the start |
 
 ## 11. Keeping this up to date
 
