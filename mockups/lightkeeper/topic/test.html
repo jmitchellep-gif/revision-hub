@@ -27,7 +27,7 @@
   if (h) { document.getElementById("homeLink").href = h; document.getElementById("homeCrumb").href = h; }
 })();
 /* A test made to order (John, 24 Dec: "make me a test for a topic", or a mix): whole released questions from the chosen
-   topics, about the marks asked, timed at a minute a mark unless timer=0. topic/test.html?t=2,6&marks=30[&timer=0][&s=seed].
+   topics, about the marks asked, timed at the real papers' rate (120 minutes for 110 marks) unless timer=0. topic/test.html?t=2,6&marks=30[&timer=0][&s=seed].
    The questions are picked by test-maker.js; the seed is kept in the address, so a reload gives the same test. */
 var TOPICS = {1: ["forces", "Forces and motion"], 2: ["electricity", "Electricity"], 3: ["waves", "Waves"], 4: ["energy", "Energy"], 5: ["matter", "Solids, liquids and gases"], 6: ["magnetism", "Magnetism"], 7: ["radioactivity", "Radioactivity"], 8: ["astrophysics", "Astrophysics"]};
 var QS = location.search, ts = ((QS.match(/[?&]t=([\d,]+)/) || [])[1] || "").split(",").map(Number).filter(function(t){ return TOPICS[t]; }).filter(function(t, i, a){ return a.indexOf(t) === i; }).sort();

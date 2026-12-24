@@ -161,7 +161,7 @@ function renderBuild(){
   var tot = S.reduce(function(a, s){ a.q += s.check.questions; a.v += s.check.versions; a.sp += s.spot; a.p += s.exam.parts; a.m += s.exam.marks; return a; }, {q: 0, v: 0, sp: 0, p: 0, m: 0});
   rows += '<tr class="review"><td><a href="#review">Topic review</a><span class="s">Whole topic, timed</span></td><td></td>' +
     '<td><span class="s">One quick question per spec point, no hints</span></td>' +
-    '<td><span class="s">About as many marks again from exam parts; 1 minute per mark</span></td><td>' + bs("ready", "Ready") + '</td></tr>';
+    '<td><span class="s">About as many marks again from exam parts; timed at the real papers\u2019 rate</span></td><td>' + bs("ready", "Ready") + '</td></tr>';
   document.getElementById("main").innerHTML =
     '<div class="headrow"><div class="grow"><h1 class="title">' + esc(PAGE.name) + ', star by star</h1>' +
     '<p class="intro">Each star has four parts: Learn, the lab, a Star check and real exam questions. Then a timed topic review covers the lot.</p></div>' +

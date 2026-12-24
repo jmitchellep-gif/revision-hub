@@ -32,6 +32,8 @@ window.StudentExams = (function () {
   function topicNav(t) { var l = []; for (var i = 1; i <= 8; i++) l.push('<a href="#exams/' + i + '"' + (i === t ? ' aria-current="true"' : '') + '><span>' + S.TOPICS[i] + '</span><b>' + inTopic(i) + '</b></a>'); return '<nav class="r-ts x-ts" aria-label="Topics"><div>' + l.join('') + '</div></nav>'; }
 
   /** phones hide the topic list down the side: the same choice as a drop-down (like My results) */
+  /** a whole paper's real time (Paper 1P 2 hours, Paper 2P 1 hour 15 minutes), plus this student's extra time */
+  function realMins(d) { return S.minutes(/-1P-/.test(d.id) ? 120 : 75); }
   function topicPick(t) {
     var o = []; for (var i = 1; i <= 8; i++) o.push('<option value="#exams/' + i + '"' + (i === t ? ' selected' : '') + '>' + esc(S.TOPICS[i]) + '</option>');
     return '<label class="r-pk x-pk"><span class="sr">Topic</span><select onchange="location.hash=this.value">' + o.join('') + '</select>' + I('down') + '</label>';
@@ -59,7 +61,7 @@ window.StudentExams = (function () {
     var lens = LENGTHS.map(function (x) { var ok = canTest(ts, x); return ok ? '<a href="' + testHash(ts, x, un) + '"' + (x === m ? ' aria-current="true"' : '') + '><span>' + x + '\u00a0marks</span></a>' : '<span class="x-off"><span>' + x + '\u00a0marks</span></span>'; }).join('');
     var tim = [[false, 'Timed'], [true, 'Untimed']].map(function (x) { return '<a href="' + testHash(ts, m, x[0]) + '"' + (x[0] === un ? ' aria-current="true"' : '') + '><span>' + x[1] + '</span></a>'; }).join('');
     var url = testUrl(ts, m, un);
-    var what = !ts.length ? '' : (all ? 'All eight topics' : ts.length === 1 ? S.TOPICS[ts[0]] : count(ts.length, 'topic')) + ' · about ' + m + '\u00a0marks' + (un ? ' · untimed' : ', a minute a mark');
+    var what = !ts.length ? '' : (all ? 'All eight topics' : ts.length === 1 ? S.TOPICS[ts[0]] : count(ts.length, 'topic')) + ' · about ' + m + '\u00a0marks' + (un ? ' · untimed' : ' · about ' + S.minutes(Math.ceil(m * 120 / 110 - 1e-9)) + '\u00a0minutes');
     // ready-made topic papers: the quick choice
     var l = []; for (var t = 1; t <= 8; t++) if (!a[1] || ts.indexOf(t) >= 0) l = l.concat(S.papers(t).map(function (p) {
       var x = p.last, how = x && (/ untimed/.test(x.part) ? ', untimed' : / paused/.test(x.part) ? ', paused' : '') + (/ late$/.test(x.part) && !/ untimed/.test(x.part) ? ', over time' : '');
@@ -101,7 +103,7 @@ window.StudentExams = (function () {
       .map(function (d) { var x = sat.filter(function (r) { return r.id === d.id && (!who || r.who === who); }).sort(function (a, b) { return b.t - a.t; })[0];
         // sit it here, or print our own copy and its mark scheme (only when we hold every picture of the paper)
         var u = base + '&id=' + d.id, pr = !(d.missing || []).length;
-        return '<li class="x-wp"><span class="r-nm"><b>' + esc(d.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January ')) + '</b><small>' + d.marks + '\u00a0marks · ' + S.minutes(d.marks) + '\u00a0minutes' + '</small></span>' +
+        return '<li class="x-wp"><span class="r-nm"><b>' + esc(d.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January ')) + '</b><small>' + d.marks + '\u00a0marks · ' + realMins(d) + '\u00a0minutes' + '</small></span>' +
           '<span class="r-sc">' + (x ? x.got + ' / ' + x.of + '<small>' + (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + '</small>' : '') + '</span>' +
           '<span class="x-acts"><a class="line" href="' + u + '#paper">Sit it here</a>' + (pr ? '<a class="line" href="' + u + '#print">Print</a><a class="line" href="' + u + '#scheme">Mark scheme</a>' : '') + '</span></li>'; });
     return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Past papers</h2></div></div>' +

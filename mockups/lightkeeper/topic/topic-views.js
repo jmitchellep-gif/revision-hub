@@ -756,9 +756,14 @@ function buildReview(){
     round++;
   }
   var total = aMarks + bMarks;
-  return {A: A, B: B, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
+  return {A: A, B: B, total: total, mins: examMins(total), started: null, endAt: null, submitted: false, timer: null};
 }
 // whole minutes, rounded up (the student pages show the same: a 36-mark paper with 25% is 45 minutes)
+/* Exam time (John, 24 Dec): a whole paper gets its real time (Paper 1P 2 hours for 110 marks, Paper 2P 1 hour 15 minutes
+   for 70 marks, the same on every series since 2019 and on the R papers); a paper or test we make, and the topic review,
+   get the real papers' rate: 120 minutes for 110 marks. Extra time goes on top. */
+var MIN_PER_MARK = 120 / 110; window.COSMOS_MIN_PER_MARK = MIN_PER_MARK;
+function examMins(total, id){ var pp = /-(1|2)P-/.exec(id || ""); return pp && !/^TEST-/.test(id) && WHOLE ? (pp[1] === "1" ? 120 : 75) : Math.ceil(total * MIN_PER_MARK - 1e-9); }
 function reviewSecs(){ return Math.ceil(RV.mins * (1 + extraPct() / 100) - 1e-9) * 60; }
 function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
 function renderReviewIntro(){
@@ -766,7 +771,7 @@ function renderReviewIntro(){
   var x = extraTime();
   $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">Topic review: ' + esc(TOPIC) + '</h1><div class="pts">All ' + S.length + ' stars · timed</div></div></div>' +
     '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.A.length + '</b><span>quick questions, one per spec point</span></div><div class="stat"><b>' + RV.B.length + '</b><span>real exam question parts</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div><div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes</span></div></div>' +
-    '<p>One minute per mark, like the real exam. No hints. The timer is what exam conditions mean; you can pause it or turn it off. You mark the written answers yourself afterwards, with no clock.</p>' +
+    '<p>Timed at the real papers\u2019 rate. No hints. You can pause the timer or turn it off. Afterwards you mark your written answers, with no clock.</p>' +
     xtLabel(x) + '<div class="acts"><button class="btn main" data-start>Start the review</button></div></section>';
 }
 function aItemHTML(a, k, lock){
@@ -968,7 +973,7 @@ function buildPaper(){
   });
   var total = B.reduce(function(a, b){ return a + b.part.marks; }, 0);
   if (total !== d.marks) console.warn("papers.js says " + d.marks + " marks for " + d.id + "; its parts add up to " + total);
-  return {kind: "paper", whole: !!d.whole, test: !!d.test, id: d.id, title: d.name, A: [], B: B, qs: qs, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
+  return {kind: "paper", whole: !!d.whole, test: !!d.test, id: d.id, title: d.name, A: [], B: B, qs: qs, total: total, mins: examMins(total, d.id), started: null, endAt: null, submitted: false, timer: null};
 }
 function xtLabel(x){ return '<label class="xt"><input type="checkbox" data-extra' + (x ? " checked" : "") + '> I get extra time (' + (extraPct() || 25) + '% more)</label>'; }
 /* Before a paper or test starts (John, 24 Dec): what to have ready. Paper only when parts are answered on paper; a ruler
@@ -1012,9 +1017,9 @@ function renderPaperIntro(){
   var x = extraTime();
   $("#main").innerHTML = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + '</h1><div class="pts">' + (RV.test ? RV.qs.length + ' exam questions · ' + (TEST.untimed ? 'untimed' : 'timed') : RV.whole ? 'The whole paper · timed' : RV.qs.length + ' questions from past papers · timed') + '</div></div></div>' +
     '<section class="box rintro"><div class="stats"><div class="stat"><b>' + RV.qs.length + '</b><span>exam questions</span></div><div class="stat"><b>' + RV.total + '</b><span>marks</span></div>' + (RV.test && TEST.untimed ? '' : '<div class="stat"><b>' + Math.round(reviewSecs() / 60) + '</b><span>minutes' + (x ? ', with your extra time' : '') + '</span></div>') + '' +
-    (RV.whole && WHOLE && kitFor().paper ? '<div class="stat"><b>' + kitFor().paper + '</b><span>parts answered on paper</span></div>' : '') + '</div>' +
+    (RV.whole && WHOLE && kitFor().paper ? '<div class="stat"><b>' + kitFor().paper + '</b><span>' + (kitFor().paper === 1 ? 'part' : 'parts') + ' answered on paper</span></div>' : '') + '</div>' +
     (RV.test && TEST.untimed ? '<p>No clock. You mark the written answers yourself afterwards.</p>'
-      : '<p>One minute per mark. You can pause the timer or turn it off. Afterwards you mark your written answers, with no clock.</p>') +
+      : '<p>' + (RV.whole && !RV.test ? 'Timed as in the real exam.' : 'Timed at the real papers\u2019 rate.') + ' You can pause the timer or turn it off. Afterwards you mark your written answers, with no clock.</p>') +
     (RV.test ? (CosmosTest.grade() && RV.total >= GRADED ? '<p>A test of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.</p>' : '<p>It ends with your marks and percentage.</p>')
       : '<p>A paper of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.</p>') +
     (RV.test && TEST.untimed ? '' : xtLabel(x)) + '<div class="acts"><button class="btn main" data-ready>' + (RV.test ? 'Start the test' : 'Start the paper') + '</button></div></section>';
