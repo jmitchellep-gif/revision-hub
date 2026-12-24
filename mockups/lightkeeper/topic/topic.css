@@ -594,3 +594,9 @@ img.pkplace{cursor:crosshair}
   .pdoc{position:absolute;left:0;top:0;margin:0;padding:0;max-width:none;width:100%;border-radius:0;font-size:11.5pt}
   .pdoc .pgrp,.pdoc .ppart,.pdoc .popt,.qfig,.qtabw{break-inside:avoid}
 }
+/* "You will need", before a paper or test starts */
+.kitbox{width:min(520px,100%)}
+.kit{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px}
+.kit li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:48px;padding:6px 0;border-top:1px solid var(--edge)}
+.kit li:first-child{border-top:0}.kit b{font-weight:700}.kit span{color:var(--mut)}
+.kit .btn{margin-left:auto}

@@ -47,7 +47,7 @@ if (location.hash !== "#paper") history.replaceState(null, "", location.pathname
 <script src="on-figure.js"></script><script src="../grade-boundaries.js"></script><script src="test-maker.js"></script>
 <script src="topic-views.js"></script>
 <script src="../tools.js"></script><script>LKT.rail(0);</script>
-<script>route(); if (!document.querySelector("#main [data-start], #main .ritem")) { document.getElementById("nav").innerHTML = ""; document.getElementById("main").innerHTML = '<div class="headrow"><div class="grow"><a class="backlink" href="' + (document.getElementById("homeLink").getAttribute("href") === "../home-plain.html" ? "../../student/dashboard.html#exams/papers" : document.getElementById("homeLink").href) + '">Back</a><h1 class="title">This paper isn\'t on the website</h1></div></div>'; }
+<script>route(); if (!document.querySelector("#main [data-ready], #main [data-start], #main .ritem")) { document.getElementById("nav").innerHTML = ""; document.getElementById("main").innerHTML = '<div class="headrow"><div class="grow"><a class="backlink" href="' + (document.getElementById("homeLink").getAttribute("href") === "../home-plain.html" ? "../../student/dashboard.html#exams/test" : document.getElementById("homeLink").href) + '">Back</a><h1 class="title">There aren\'t enough questions for this test</h1></div></div>'; }
 window.addEventListener("hashchange", function(){ if (location.hash !== "#paper") location.replace("#paper"); });</script>
 </body>
 </html>

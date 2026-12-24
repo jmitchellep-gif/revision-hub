@@ -894,7 +894,8 @@ function timeLine(){
 function reviewClick(e){
   var t;
   if (e.target.closest("[data-extra]")){ setExtra(e.target.closest("[data-extra]").checked); if (RV && RV.kind === "paper") renderPaperIntro(); else renderReviewIntro(); return; }
-  if (e.target.closest("[data-start]")){ RV.started = Date.now(); RV.endAt = RV.started + reviewSecs() * 1000; RV.pauseMs = 0; if (RV.test && TEST.untimed) RV.off = RV.everOff = true; renderReviewTest(); window.scrollTo(0, 0); return; }
+  if (e.target.closest("[data-ready]")){ readyCard(); return; }
+  if (e.target.closest("[data-start]")){ var rc = document.getElementById("readyCard"); if (rc) rc.classList.remove("open"); RV.started = Date.now(); RV.endAt = RV.started + reviewSecs() * 1000; RV.pauseMs = 0; if (RV.test && TEST.untimed) RV.off = RV.everOff = true; renderReviewTest(); window.scrollTo(0, 0); return; }
   if (e.target.closest("[data-gwhy]")){ RV.why = !RV.why; keepScroll(renderReviewResults); return; }
   if ((t = e.target.closest("[data-submit]"))){   // parts left unanswered: the button says how many, and a second press submits
     readReview(); var left = unanswered();
@@ -964,6 +965,32 @@ function buildPaper(){
   return {kind: "paper", whole: !!d.whole, test: !!d.test, id: d.id, title: d.name, A: [], B: B, qs: qs, total: total, mins: total, started: null, endAt: null, submitted: false, timer: null};
 }
 function xtLabel(x){ return '<label class="xt"><input type="checkbox" data-extra' + (x ? " checked" : "") + '> I get extra time (' + (extraPct() || 25) + '% more)</label>'; }
+/* Before a paper or test starts (John, 24 Dec): what to have ready. Paper only when parts are answered on paper; a ruler
+   and pencil when something is drawn or measured; a protractor only when an angle is measured; the website's own
+   calculator and equation sheet open from here. The same centred card as the rest of the site: no ×, it closes on
+   Cancel, Esc or a click outside. */
+function kitFor(){
+  var ps = RV.B.map(function(b){ return b.part; }), txt = function(p){ return String((p.print || {}).text || p.text || "") + " " + (p.stem || ""); };
+  var paper = ps.filter(onPaper).length, draw = ps.some(function(p){ return /\b(draw|plot|sketch|measure|ruler|line of best fit|curve of best fit)\b/i.test(txt(p)); });
+  var prot = ps.some(function(p){ return /protractor|measure the angle|angle of (incidence|refraction|reflection) *= *_/i.test(txt(p)); });
+  return {paper: paper, draw: draw, prot: prot};
+}
+function readyCard(){
+  var k = kitFor(), m = document.getElementById("readyCard"), L = [];
+  if (k.paper) L.push('<li><b>Paper</b><span>for the ' + k.paper + ' part' + (k.paper === 1 ? '' : 's') + ' answered on paper</span></li>');
+  L.push('<li><b>A pen' + (k.draw ? ', a pencil and a ruler' : '') + '</b></li>');
+  if (k.prot) L.push('<li><b>A protractor</b><span>to measure an angle</span></li>');
+  L.push('<li><b>A calculator</b><button class="btn" data-kit="0">Open the calculator</button></li>');
+  L.push('<li><b>The equation sheet</b><button class="btn" data-kit="1">Open the equation sheet</button></li>');
+  if (!m){ m = document.createElement("div"); m.id = "readyCard"; m.className = "modal"; document.body.appendChild(m);
+    m.addEventListener("click", function(e){ var t = e.target.closest("[data-kit]");
+      if (t){ m.classList.remove("open"); if (window.LKT) LKT.open(+t.dataset.kit); return; }
+      if (e.target === m || e.target.closest("[data-kit-cancel]")) m.classList.remove("open"); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") m.classList.remove("open"); }); }
+  m.innerHTML = '<div class="mbox kitbox" role="dialog" aria-modal="true" aria-labelledby="kitT"><div class="mbody"><h2 id="kitT">You will need</h2><ul class="kit">' + L.join("") + '</ul></div>' +
+    '<div class="mfoot"><button class="btn" data-kit-cancel>Cancel</button><button class="btn main" data-start>' + (RV.test ? 'Start the test' : 'Start the paper') + '</button></div></div>';
+  m.classList.add("open"); m.querySelector("[data-start]").focus();
+}
 function renderPaperIntro(){
   examMode(false);
   if (!RV || RV.submitted) RV = RVS.paper = buildPaper();
@@ -975,7 +1002,7 @@ function renderPaperIntro(){
       : '<p>One minute per mark. You can pause the timer or turn it off. Afterwards you mark your written answers, with no clock.</p>') +
     (RV.test ? (CosmosTest.grade() && RV.total >= 30 ? '<p>A test of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>' : '<p>It ends with your marks and percentage.</p>')
       : '<p>A paper of 30 marks or more ends with an estimated grade as well as your marks and percentage.</p>') +
-    (RV.test && TEST.untimed ? '' : xtLabel(x)) + '<div class="acts"><button class="btn main" data-start>' + (RV.test ? 'Start the test' : 'Start the paper') + '</button></div></section>';
+    (RV.test && TEST.untimed ? '' : xtLabel(x)) + '<div class="acts"><button class="btn main" data-ready>' + (RV.test ? 'Start the test' : 'Start the paper') + '</button></div></section>';
 }
 function paperBody(lock){
   return RV.qs.map(function(q){
