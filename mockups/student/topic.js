@@ -3,7 +3,7 @@
    Simulation (John, 24 Dec: free choices inside each topic only). What isn't built yet says so when pressed. */
 window.TopicSpace = (function () {
   'use strict';
-  var S = Stu, D = Dash, I = Art.icon, esc = function (t) { return QText.esc(String(t)); }, on = /[?&]look=topic/.test(location.search), runs = [], paper = 30, top = 0, last = 0, picked = '', BACK = '<a class="tp-b" href="#map">' + I('back') + 'Map</a>';
+  var S = Stu, D = Dash, I = Art.icon, esc = function (t) { return QText.esc(String(t)); }, on = /[?&]look=topic/.test(location.search), runs = [], top = 0, last = 0, picked = '', BACK = '<a class="tp-b" href="#map">' + I('back') + 'Map</a>';
   function count(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 
   /** One thing to do: a name, a line under it, and where it goes (an address, a set of questions to start, or not built yet). */
@@ -26,7 +26,7 @@ window.TopicSpace = (function () {
     var F = D.facts(t), n = S.starsOf(t).reduce(function (a, s) { return a + exams(t, s.id); }, 0), notes = window.COSMOS_NOTES && COSMOS_NOTES[t], lab = S.LABS.filter(function (l) { return l.t === t; })[0];
     return part('learn', 'Learn', '', [item('Topic notes', 'With a mind map', notes ? { href: '#notes/' + t } : 0), item('Flashcards', '', notes ? { href: '#cards/' + t } : 0)]) +
       part('quiz', 'Quiz', F.quiz == null ? '' : 'Average <b>' + F.quiz + '%</b>', [item('Quick quiz', '10 questions'), item('Topic review', 'Timed · 55 min', { href: S.reviewUrl(t), away: true })]) +
-      part('exam', 'Exam questions', F.marks.of ? '<b>' + F.marks.got + ' / ' + F.marks.of + '</b> marks' : '', [item('All questions', count(n, 'question'), go(t, 'all')), item('Make a paper', '15 to 45 marks', 'paper')]) +
+      part('exam', 'Exam questions', F.marks.of ? '<b>' + F.marks.got + ' / ' + F.marks.of + '</b> marks' : '', [item('All questions', count(n, 'question'), go(t, 'all')), item('Make a test', '15 to 60 marks', { href: '#exams/test/' + t })]) +
       part('lab', 'Simulation', '', [lab ? item('Simulation', lab.n, { href: '../lightkeeper/sims/' + lab.f + '?route=' + LK_ROUTE }) : item('Simulation', 'Under construction')]);
   }
   function one(t, id) {
@@ -53,22 +53,13 @@ window.TopicSpace = (function () {
     var f = picked === 'list' ? a : picked && document.querySelector('[data-tp-pick]'); if (f) f.focus({ preventScroll: true }); picked = '';
   }
   document.addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('tp-l')) top = e.target.scrollTop; }, true);
-  document.addEventListener('keydown', function (e) {
-    var b = e.target.closest && e.target.closest('.tp-n button'), l = [15, 30, 45], i = l.indexOf(paper) + ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: 2, ArrowUp: 2 }[e.key] || 0); if (!b || !/^(Arrow|Enter)/.test(e.key)) return;
-    e.preventDefault(); if (e.key === 'Enter') return document.querySelector('[data-tp=make]').click(); document.querySelector('.tp-n [data-n="' + l[i % 3] + '"]').click();
-  });
-
-  /* ---- making a paper ---- */
+  /* ---- using it ---- */
   function soon(name) { Pages.pop(name, '<p class="tp-s">Under construction</p>'); }
-  function making() { return '<div class="tp-n" role="radiogroup" aria-label="Marks">' + [15, 30, 45].map(function (n) { return '<button role="radio" data-tp="marks" data-n="' + n + '" aria-checked="' + (n === paper) + '"><b>' + n + '</b> marks<small>' + S.minutes(n) + ' min</small></button>'; }).join('') + '</div>'; }
   document.addEventListener('click', function (e) {
     if (e.target.closest('.tp-l a')) picked = 'list';
-    var b = e.target.closest('[data-tp]'); if (!b) return; var k = b.dataset.tp, t = +location.hash.split('/')[1];
+    var b = e.target.closest('[data-tp]'); if (!b) return; var k = b.dataset.tp;
     if (k === 'run') return Run.start(runs[+b.dataset.n]);
     if (k === 'soon') return soon(b.dataset.w);
-    if (k === 'paper') return Pages.pop(S.TOPICS[t] + ' paper', '<div class="tp-m">' + making() + '</div>', '<button class="line" data-act="shut">Cancel</button><button class="gold" data-tp="make">Start paper</button>');
-    if (k === 'marks') { paper = +b.dataset.n; var m = document.querySelector('.tp-m'); m.innerHTML = making(); return m.querySelector('[aria-checked=true]').focus(); }
-    if (k === 'make') { Pages.shut(); soon(S.TOPICS[t] + ' paper'); }
   });
   document.addEventListener('change', function (e) { if (e.target.matches('[data-tp-pick]')) { picked = 'pick'; location.hash = location.hash.split('/').slice(0, 2).join('/').slice(1) + (e.target.value ? '/' + e.target.value : ''); } });
   return { on: on, panel: panel, back: BACK };
