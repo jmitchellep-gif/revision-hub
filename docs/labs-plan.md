@@ -12,7 +12,7 @@ Marks are the released exam marks tagged to each topic's stars in `data/exam/par
 | 1 | Electricity | 598 | Three sections built: Current and voltage (S15, S16), Series and parallel (S18, S19), Charge and energy (S13, S14, S20) | One circuit model serves seven stars |
 | 2 | Waves | 641 | Not started | Most marks left, but needs several separate models |
 | 3 | Energy resources and energy transfers | 555 | Not started | |
-| 4 | Solids, liquids and gases | 545 | Not started | |
+| 4 | Solids, liquids and gases | 545 | Four of ten stars built (S37 to S40) | |
 | 5 | Magnetism and electromagnetism | 424 | Not started | Transformers alone carry 125 marks |
 | 6 | Astrophysics | 398 | Two stars covered by the Forces Lab | Fewest marks |
 
@@ -78,7 +78,7 @@ First section built to it: Motion graphs, on its own page for now (`sims/motion-
 - **Waves:** one simulation for each star: Wave basics (S22, built); Wave equations (S23, built); Doppler, reflection and refraction (S24, built); Light, sound and ray diagrams (S27, built); Refraction and refractive index (S28, built); Total internal reflection (S29, built); The EM spectrum (S25, built); Uses and dangers of EM waves (S26, built); Sound and hearing (S73, Physics only, built); Oscilloscope traces (S74, Physics only, built).
 - **Energy:** one simulation for each star: Energy stores and conservation (S30, built); Efficiency and Sankey diagrams (S31, built); Conduction, convection and radiation (S32, built); Radiation and insulation (S33, built); Work done (S34, built); GPE and KE (S35, built); Power (S36, built); Power stations (S75, Physics only, built).
 - **Energy:** Energy stores and efficiency (S30, S31); Conduction, convection and radiation (S32, S33); Work, GPE, KE and power (S34 to S36); Power stations (S75).
-- **Solids, liquids and gases:** Density (S37, S38); Pressure (S39, S40); Heating and changes of state (S76, S77); Gas laws (S41 to S44).
+- **Solids, liquids and gases:** one simulation for each star: Density (S37, built); Measuring density (S38, built); Pressure (S39, built); Pressure in liquids and gases (S40, built); Changes of state (S76) and Specific heat capacity (S77), Physics only; Gas molecules and pressure (S41); Absolute zero (S42); Temperature and molecular speed (S43); Gas laws (S44).
 - **Magnetism:** Magnetic fields (S45 to S47, S78); The motor effect (S48); Induced voltage and generators (S49, S50); Transformers (S79).
 - **Astrophysics:** Stars and the HR diagram (S64, S65, S80); Red-shift and the Big Bang (S81, S82); Galaxies and gravity on other worlds (S60, S61).
 
@@ -216,3 +216,11 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - **Power stations (S75)**, `energy/stations.js`, codes QRS. Seven stations with their stores and transfers, their pros and cons, and a town's day: demand, wind, solar, an upper lake and gas. The day is made up (ours): the lake is filled by spare wind and solar power and released from 17:00.
 - **Radioactivity Lab, 24 Dec (John's yes):** it now records a finished Learn too (`core/learned.js`), as the other four labs do.
 - While a run plays, the settings are put away (`enPut` in `energy/common.js`, correction F9).
+
+## Matter Lab (from 24 Dec 2026)
+
+- `matter-lab.html`; shared pictures, tables and question helpers in `matter/common.js` (it also loads `electricity/circuits.js`, `waves/common.js` and `energy/common.js`).
+- **Density (S37)**, `matter/density.js`, codes QDS. **Measuring density (S38, the practical)**, `matter/measuring.js`, codes QMS: a balance, a ruler, a measuring cylinder and a displacement can; students take the readings themselves.
+- **Pressure (S39)**, `matter/pressure.js`, codes QES. A box on foam, a drawing pin and footwear on snow. How far things sink is ours and only shows the order.
+- **Pressure in liquids and gases (S40)**, `matter/fluids.js`, codes QLS. A sensor turned in all directions, a sensor lowered in three liquids (record and plot), and a bottle with holes.
+- `core/plot.js`: a graph axis can carry a `short` name, used only when its table column is too narrow for the full one.

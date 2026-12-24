@@ -4,7 +4,7 @@
    and STAR_BANK (quiz questions chosen in tools/labs/make_star_bank.py) where the lab has too few. */
 "use strict";
 {
-const slug = LAB.topic || LAB.id, file = {forces:'forces-lab.html', electricity:'electricity-lab.html', waves:'waves-lab.html', energy:'energy-lab.html'}[slug], TEST = {}, TOPIC = {};
+const slug = LAB.topic || LAB.id, file = {forces:'forces-lab.html', electricity:'electricity-lab.html', waves:'waves-lab.html', energy:'energy-lab.html', matter:'matter-lab.html'}[slug], TEST = {}, TOPIC = {};
 for(const [t, L] of Object.entries(window.COSMOS_LAB_MAP || {})) if(L.file === file) for(const [star, list] of Object.entries(L.stars)){ TOPIC[star] = t; for(const x of list) (TEST[x.sim] = TEST[x.sim] || []).push(star); }
 const PHYS = ['S66', 'S67', 'S68', 'S69'].concat(LAB.physicsOnly || []);
 const small = matchMedia('(max-width:760px)');
@@ -67,7 +67,11 @@ const APART = ['MS33 MS34', 'RS10 RS28', 'RS10 S1-14', 'RS10 S1-17', 'CS12 CS19 
   'ZS1 ZS3 S33-01 S33-02', 'ZS2 S33-09 S33-01 S33-02', 'ZS3 ZS4 S33-05 S33-06', 'ZS5 S33-16', 'ZS6 S33-18', 'ZS6 ZS12', 'ZS7 ZS15', 'ZS8 S33-07 S33-30', 'ZS9 ZS10', 'ZS10 S33-31', 'ZS11 ZS17 S33-14 S33-23', 'ZS11 S33-20', 'ZS12 S33-18', 'ZS13 S33-16 S33-17', 'ZS15 ZS18 S33-29', 'ZS18 S33-09', 'ZS16 S33-32', 'ZS1 S33-84', 'ZS1 S33-29', 'ZS2 ZS1', 'ZS2 ZS4', 'ZS2 ZS15', 'ZS2 ZS18',
   'QWS1 S34-01', 'QWS2 QWS4 S34-10 S34-04', 'QWS3 S34-20 S34-13', 'QWS3 S34-05', 'QWS6 S34-84 S34-19', 'QWS8 S34-02 QWS13', 'QWS9 S34-02', 'QWS14 S34-17 QWS11', 'QWS14 S34-17 QWS12', 'QWS14 QWS15', 'QWS3 S34-12', 'QWS16 S34-16', 'QWS10 S34-21', 'QWS5 S34-03',
   'QGS1 QGS7 S35-01', 'QGS2 QGS9 S35-08', 'QGS3 S35-12', 'QGS4 QGS6 S35-21', 'QGS8 S35-02', 'QGS14 QGS15 S35-09', 'QGS16 S35-17', 'QGS12 S35-16', 'QGS17 QGS18 S35-19', 'QGS11 S35-15', 'QGS5 QGS7', 'QPS1 S36-01 S36-81', 'QPS5 S36-05', 'QPS2 S36-09', 'QPS3 S36-10', 'QPS7 QPS14 S36-10', 'QPS8 S36-11', 'QPS9 QPS10 S36-12', 'QPS12 S36-15', 'QPS13 QPS19 S36-19', 'QPS15 S36-16', 'QPS18 S36-13', 'QPS4 S36-08',
-  'QRS1 QRS6 S75-02 S75-09', 'QRS2 S75-81', 'QRS3 S75-24 S75-26 S75-28', 'QRS4 S75-03 S75-08', 'QRS8 S75-20 S75-21', 'QRS10 S75-24 S75-26', 'QRS11 S75-05 S75-51', 'QRS14 S75-36', 'QRS16 S75-32', 'QRS17 S75-27', 'QRS7 QRS4', 'QRS12 QRS18', 'QRS8 S75-33', 'QPS17 QPS3', 'QPS17 QPS7 QPS14', 'QRS3 S75-14', 'QRS7 S75-04', 'QRS7 S75-08', 'QRS14 QRS3 QRS10'].map(g => g.split(' '));
+  'QRS1 QRS6 S75-02 S75-09', 'QRS2 S75-81', 'QRS3 S75-24 S75-26 S75-28', 'QRS4 S75-03 S75-08', 'QRS8 S75-20 S75-21', 'QRS10 S75-24 S75-26', 'QRS11 S75-05 S75-51', 'QRS14 S75-36', 'QRS16 S75-32', 'QRS17 S75-27', 'QRS7 QRS4', 'QRS12 QRS18', 'QRS8 S75-33', 'QPS17 QPS3', 'QPS17 QPS7 QPS14', 'QRS3 S75-14', 'QRS7 S75-04', 'QRS7 S75-08', 'QRS14 QRS3 QRS10',
+  'QDS1 S37-81', 'QDS2 S37-04', 'QDS3 S37-05', 'QDS4 S37-03 S37-18', 'QDS5 S37-24', 'QDS7 S37-06', 'QDS8 QDS6', 'QDS11 S37-22', 'QDS12 S37-07 S37-09', 'QDS16 S37-13', 'QDS17 S37-28', 'QDS18 S37-12 S37-11', 'QDS15 QDS13 S37-16 S37-83 S37-23', 'QDS14 S37-25',
+  'QMS1 S38-10 QMS5', 'QMS3 QMS7 S38-07 S38-04', 'QMS4 S38-02', 'QMS10 QMS13 S38-05 S38-06 S38-16', 'QMS11 QMS8 S38-12 S38-18 S38-24', 'QMS12 S38-21 S38-28', 'QMS15 S38-17', 'QMS14 S38-15', 'QMS18 S38-84 S38-03', 'QMS19 S38-08 S38-09', 'QMS17 QMS8', 'QMS9 QMS3', 'QDS9 QDS10', 'QDS10 QDS11 S37-22', 'QMS4 S38-07', 'QMS9 S38-07', 'QMS16 S38-07', 'QMS5 QMS6 QMS9', 'S38-10 QMS6', 'S38-10 QMS9', 'QMS18 S38-28',
+  'QES1 S39-81', 'QES2 S39-05', 'QES3 S39-06', 'QES4 S39-04', 'QES5 S39-84 S39-12', 'QES6 QES1', 'QES7 S39-07', 'QES10 S39-08', 'QES11 S39-13', 'QES12 S39-12', 'QES13 S39-16', 'QES14 S39-13', 'QES15 S39-09', 'QES8 QES9', 'QES16 QES10', 'QES1 S39-18',
+  'QLS1 S40-01 S40-03 S40-07', 'QLS2 QLS6', 'QLS3 S40-09', 'QLS7 S40-11', 'QLS8 S40-12', 'QLS9 S40-18', 'QLS5 QLS10', 'QLS12 S40-20 S40-26 S40-83', 'QLS13 S40-23', 'QLS14 S40-10 S40-24', 'QLS16 S40-25', 'QLS19 S40-16', 'QLS11 S40-82', 'QLS2 S40-82', 'QLS1 S40-29', 'QLS9 QLS10 QLS15', 'S40-18 QLS15', 'S40-18 QLS5', 'S40-18 QLS10', 'QES4 S39-14'].map(g => g.split(' '));
 
 const KIND = {}; /* question code: does it use the simulation? */
 /* every question on one star that this simulation can ask. A place in the list always means the same question, so a saved round can be made again */

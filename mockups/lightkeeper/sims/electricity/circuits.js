@@ -51,7 +51,7 @@ const circuitFig = (title, o) => () => figCircuit(boardBg(title), o);
 function boardB0(title){ boardBg(title); }
 
 /* numbers stay with their units and equations stay whole at line ends. Goes through a step, a question, or a list of either */
-const eNbS = s => /<(svg|span class="ework)/.test(s) ? s : s.replace(/(\d) (?=(?:A|V|Ω|mA|mV|kV|C|mC|J|kJ|MJ|W|kW|s|ms|min|minutes|hours|lux|kΩ|°C|Hz|kHz|MHz|GHz|nm|mm|cm|m|km|m\/s|°)(?![a-z]))/g, '$1\u00a0').replace(/ ([=×÷]) /g, '\u00a0$1\u00a0');
+const eNbS = s => /<(svg|span class="ework)/.test(s) ? s : s.replace(/(\d) (?=(?:kg|g|N|Pa|kPa|K|A|V|Ω|mA|mV|kV|C|mC|J|kJ|MJ|W|kW|s|ms|min|minutes|hours|lux|kΩ|°C|Hz|kHz|MHz|GHz|nm|mm|cm|m|km|m\/s|°)(?![a-z]))/g, '$1\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/ ([=×÷]) /g, '\u00a0$1\u00a0');
 function eNb(x){ if(typeof x === 'string') return eNbS(x); if(!x || typeof x !== 'object' || x.nodeType) return typeof x === 'function' && !x.length && !x.nb ? Object.assign(() => { const r = x(); return r && typeof r === 'object' && r.kind ? eNb(r) : r; }, {nb:1}) : x;
   for(const k of Object.keys(x)) if(!['setup', 'test', 'fig', 'prog', 'wrong', 'gate', 'check', 'ans', 'id', 'mode', 'type', 'allow', 'glow'].includes(k)) x[k] = eNb(x[k]); return x; }
 

@@ -414,3 +414,14 @@ Everything is drawn in code as a stand-in. One flat style with the other labs: c
 | GPE and KE | Load on a hoist, car, cart on a curved track: drawn in code | Hoist and load on Earth and on the Moon; one car, side view, wheels separate; cart and light gate; the track stays in code so its height is exact |
 | Power | Two lamps, heater with meters, student on stairs: drawn in code | One lamp off and on; heater in a metal block, joulemeter and stopwatch with empty displays; student in two climbing poses; a flight of 12 stairs, side view |
 | Power stations | Seven simple power stations: drawn in code | Boiler, reactor, hot rocks, mirrors and tower, two lakes, wind turbine and solar cells in one style; turbine blades, generator and pylon as separate pieces; no words |
+
+## Matter Lab (`mockups/lightkeeper/sims/matter-lab.html`, 24 Dec 2026)
+
+Everything is drawn in code as a stand-in. Same flat style as the other labs: cream bodies, plum outlines, amber details, grey metal. Parts that move must be separate pictures.
+
+| Where | Now | Wanted |
+|---|---|---|
+| Density | Blocks and cubes of metals, balance: drawn in code | One set of blocks in clearly different metals; a top-pan balance with an empty display |
+| Measuring density | Ruler, balance, measuring cylinder, displacement can, stone: drawn in code | One set of apparatus, side view, with no readings or scales in the picture (scales stay in code so they are exact) |
+| Pressure | Box on foam, drawing pin and thumb, student on snow: drawn in code | Box in three positions; thumb and pin; one student, side view, with snowshoes, boots and heels as separate pieces |
+| Pressure in liquids and gases | Tank, pressure sensor, bottle with holes on a stand: drawn in code | Glass tank and sensor (the sensor turns); bottle on a stand; water jets stay in code |
