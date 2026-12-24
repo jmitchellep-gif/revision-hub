@@ -291,7 +291,7 @@
   }
   function choiceBody(it, j, feedback) {
     const a = S.ans[j], done = S.done[j];
-    return '<div class="copts' + (it.spot || it.texts ? ' texts' + (it.two ? ' two' : '') : it.P || it.row ? ' vals row' : ' vals') + '">' + it.opts.map(o => {
+    return '<div class="copts' + (it.spot || it.texts ? ' texts' + (it.two ? ' two' : '') : it.P || it.row ? ' vals row' + (it.nums ? ' nums' : '') : ' vals') + '">' + it.opts.map(o => {
       // marking (correction Q10): a tick only on the student's right choice, a cross only on their wrong one
       const cls = done && feedback ? (o.k === it.answer ? (o.k === a ? ' right' : ' key') : o.k === a ? ' wrong' : '') : (o.k === a ? ' on' : '');
       const mark = done && feedback && o.k === a ? '<span class="cmk">' + (o.k === it.answer ? I.ok : I.x) + '</span>' : '';

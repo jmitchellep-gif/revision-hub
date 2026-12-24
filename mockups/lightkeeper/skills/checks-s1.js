@@ -647,6 +647,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         if (same < 0 && o.hardFirst && tries < 90) continue;   // a star that keeps its mix exactly swaps like for like (easy for easy)
         let gone = same >= 0 ? same : out.findIndex(x => ptOf(x) === most);
         if (seenIt(it)) continue;
+        if (o.hardFirst && it.group && out.some((x, i) => i !== gone && x.group === it.group)) continue;   // the swap keeps each fact to one question
         if (it.type === 'choice' && out[gone].type !== 'choice' && (used.choice || 0) >= maxChoice) {   // the choice questions are used up: swap out a choice question from a point asked twice
           gone = out.findIndex(x => x.type === 'choice' && tally[ptOf(x)] > 1); if (gone < 0) continue; }
         if (out[gone].type === 'choice') used.choice--;

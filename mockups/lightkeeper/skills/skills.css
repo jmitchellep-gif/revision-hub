@@ -337,3 +337,8 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 }   /* the feedback opens beside Next, in a place kept from the start */
 /* the marked results: option lists and feedback take the card's width, and a row of numbers stays small */
 @media (min-width:761px){ details.ritem .qitem:has(.qcard) .copts,details.ritem .qitem:has(.qcard) .fbw{width:560px;max-width:100%} details.ritem .copts.vals.row{max-width:560px} }
+/* a row of bare numbers (marks, ideas): the tick or cross sits at the right edge in a place kept for it, so no button grows when it shows (P16) */
+.copts.vals.row.nums .copt{flex-wrap:nowrap;padding-left:34px;padding-right:34px}
+.copts.vals.row.nums .copt .cmk{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+/* the Star check on laptops: the question line starts below Stop, so Stop never sits on it */
+@media (min-width:761px){ .tbox:has(>.btn.stop) .qitem .qside>.count{min-height:40px;display:flex;align-items:center;padding-right:110px} }

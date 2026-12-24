@@ -102,6 +102,8 @@ for (const id of builtQs) {
     if (its.filter((it) => it.type === 'choice').length > Math.ceil(want * ((K.o || {}).choice || 0.4))) bad.push(w + ' has too many choice questions');
     const ids = {}; its.forEach((it) => { ids[it.id] = (ids[it.id] || 0) + 1; }); if (Object.values(ids).some((c) => c > ((K.o || {}).idCap || 2))) bad.push(w + ' asks one kind of question too often');
     its.forEach((it) => itemOK(it, it.id.split('-')[0], w));
+    if ((K.o || {}).groupCap === 1) { const g = {}; its.forEach((it) => { if (it.group) g[it.group] = (g[it.group] || 0) + 1; });   // one fact, asked once in a check
+      Object.keys(g).filter((x) => g[x] > 1).forEach((x) => bad.push(w + ' asks about "' + x + '" ' + g[x] + ' times')); }
     if (kindsAt(K).every((c, l) => c >= [5, 5, 4][l])) { const got = [1, 2, 3].map((l) => its.filter((it) => it.lv === l).length);   // enough kinds at each level: the mix for the target grade is met exactly
       if (got.join() !== mix.join()) bad.push(w + ' gives ' + got.join('/') + ' easy/middle/hard, not ' + mix.join('/')); }
     if (s <= 20) its.forEach((it) => { const q = CK.remake(it.id + '#' + it.seed);   // a saved "id#seed" makes the same question again

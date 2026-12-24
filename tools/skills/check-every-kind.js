@@ -23,7 +23,7 @@ const STARS = process.env.STARS ? Object.fromEntries(process.env.STARS.split(','
           const m0 = await p.evaluate(() => { const bx = document.querySelector('#main .box'); return bx ? bx.getBoundingClientRect().bottom : 0; });
           if (await p.$('#main [data-place]')) { const bb = await p.locator('#main [data-place]').boundingBox(); await p.mouse.click(bb.x + bb.width * 0.37, bb.y + bb.height * 0.52); }
           else if (await p.$('#main input.tx:not([disabled])')) await p.fill('#main input.tx', '7');
-          else { const opts = await p.$$('#main [data-pick]'); await opts[opts.length > 1 ? 1 : 0].click(); }
+          else { const opts = await p.$$('#main [data-pick]'); await opts[opts.length > 1 ? (j + seed + 1) % opts.length : 0].click(); }   // a different choice each time, first and last too
           const c = await p.$('#main [data-act=check]'); const y0 = c ? (await c.boundingBox()).y : null;
           if (c) await c.click(); await p.waitForTimeout(80);
           if (c && W > 760) { const n1 = await p.$('#main [data-act=nextq]'); const y1 = n1 ? (await n1.boundingBox()).y : y0;
@@ -46,7 +46,10 @@ const STARS = process.env.STARS ? Object.fromEntries(process.env.STARS.split(','
           await p.evaluate(k => { location.hash = '#star/' + k + '/check'; }, k); await p.waitForTimeout(250);
           const st = await p.$('#main [data-act=start]'); if (st) { await st.click(); await p.waitForTimeout(150); }
           for (let j = 0; j < chunk.length; j++) {
-            const opts = await p.$$('#main [data-pick]'); if (!opts.length) break; await opts[0].click(); await p.waitForTimeout(40);
+            const opts = await p.$$('#main [data-pick]'); if (!opts.length) break; await opts[(j + seed) % opts.length].click(); await p.waitForTimeout(40);
+            if (await p.evaluate(() => { const st = document.querySelector('#main .btn.stop'), q = document.querySelector('#main .qside > .q'); if (!st || !q) return false;
+              const a = st.getBoundingClientRect(), b = q.getBoundingClientRect(); return b.top < a.bottom && b.right > a.left && b.left < a.right; }))
+              bad.push(`${W} ${chunk[j].join('-')}: Stop sits on the question in the Star check`);
             const m = await p.evaluate(() => { const n = document.querySelector('#main [data-act=tnext]'), bx = document.querySelector('#main .box');
               return { next: n ? n.getBoundingClientRect().bottom : 0, box: bx.getBoundingClientRect().bottom }; });
             const id = chunk[j].join('-');
