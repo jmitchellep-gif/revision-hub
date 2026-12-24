@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="core/text.css">
 <link rel="stylesheet" href="core/phone.css">
 <link rel="stylesheet" href="core/phone-check.css">
-<style>.ovbox .tiles.w4{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.ovbox .tiles.w2{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.ovbox .tiles.one1{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.ovbox .tiles.w4 .tile,.ovbox .tiles.w2 .tile{white-space:normal;text-align:center;line-height:1.1;min-height:32px;padding:3px 4px}.ovbox .tiles.w4 .tile::before,.ovbox .tiles.w2 .tile::before{display:none}.ovbox .tiles.w3{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}.ovbox .tiles.w3 .tile{white-space:normal;text-align:center;line-height:1.1;min-height:32px;padding:3px 4px}.ovbox .tiles.w3 .tile::before{display:none}.oneS{display:grid;gap:4px}.twoS{display:grid;grid-template-columns:1fr 1fr;gap:16px}</style>
+<style>.ovbox .tiles.w4{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.ovbox .tiles.w2{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.ovbox .tiles.one1{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.ovbox .tiles.w4 .tile,.ovbox .tiles.w2 .tile{white-space:normal;text-align:center;line-height:1.1;min-height:32px;padding:3px 4px}.ovbox .tiles.w4 .tile::before,.ovbox .tiles.w2 .tile::before{display:none}.ovbox .tiles.w3{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}.ovbox .tiles.w3 .tile{white-space:normal;text-align:center;line-height:1.1;min-height:32px;padding:3px 4px}.ovbox .tiles.w3 .tile::before{display:none}.ovbox.away,.away .ovbox{visibility:hidden}.oneS{display:grid;gap:4px}.twoS{display:grid;grid-template-columns:1fr 1fr;gap:16px}</style>
 </head>
 <body>
 <div class="app">
@@ -66,12 +66,14 @@ window.LAB_DEF = {id:'energy', title:'Energy Lab', version:1, topic:'energy', le
 <script src="energy/common.js"></script>
 <script src="energy/stores.js"></script>
 <script src="energy/efficiency.js"></script>
+<script src="energy/transfer.js"></script>
+<script src="energy/insulation.js"></script>
 <script src="energy/star-bank.js"></script>
 <script src="core/star-tests.js"></script>
 <script src="core/phone.js"></script>
 <script src="core/phone-check.js"></script>
 <script src="core/equations.js"></script>
-<script>labStart(['sto', 'eff']);</script>
+<script>labStart(['sto', 'eff', 'con', 'ins']);</script>
 <script src="core/back.js" data-topic="energy" data-name="Energy"></script>
 </body>
 </html>

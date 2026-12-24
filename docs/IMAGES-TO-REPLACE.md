@@ -408,3 +408,5 @@ Everything is drawn in code as a stand-in. One flat style with the other labs: c
 | Energy stores: gas burner | Gas bottle, burner, tripod, beaker, thermometer | One set, with the flame and the water separate |
 | Energy stores: torch, magnets | Drawn in code | Torch cut away to show the battery and lamp; two bar magnets with hands that leave N and S clear |
 | Efficiency: motor test | Power supply, joulemeter, motor, pulley, 1.0 kg load on a bench | One set in the same style as the Electricity Lab's meters |
+| Conduction, convection and radiation | Bars in hot water, tank and heater, ball in a dome: drawn in code | Four metal bars with a temperature strip each; glass tank with a separate heater; hot ball on a stand with a rod; the particles stay in code |
+| Radiation and insulation | Three cans, heater, cube, beaker: drawn in code | One can and one cube in matt black, dull grey and shiny silver; infrared heater; beaker with lid, wool and foil as separate pieces; the waves stay in code |
