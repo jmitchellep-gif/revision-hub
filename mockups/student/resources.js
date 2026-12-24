@@ -4,13 +4,13 @@
 window.Resources = (function () {
   'use strict';
   var S = Stu, esc = QText.esc, ALL = [1, 2, 3, 4, 5, 6, 7, 8];
-  /** The simulations for a topic in the order of its key ideas, each once, with the last check done in it if it has one. */
+  /** The simulations for a topic in the order of its key ideas, each once, with the last check done in it if it is about one key idea only. */
   function sims(t) {
     var m = COSMOS_LAB_MAP[S.SLUGS[t]], seen = {}, l = [];
     if (m) S.starsOf(t).forEach(function (s) {
       (m.stars[s.id] || []).forEach(function (x) {
         if (seen[x.sim]) return; seen[x.sim] = true;
-        l.push({ name: x.name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + x.sim + '&mode=explore&from=' + s.id, last: COSMOS_LAB_TESTS.indexOf(s.id) >= 0 && S.lastTest(s.id) });
+        l.push({ name: x.name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + x.sim + '&mode=explore&from=' + s.id, last: Object.keys(m.stars).filter(function (k) { return m.stars[k][0].sim === x.sim; }).length === 1 && S.lastTest(s.id) });
       });
     });
     return l;
