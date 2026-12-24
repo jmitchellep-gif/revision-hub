@@ -32,9 +32,9 @@ window.Diagnostic = (function () {
   function pick(pool, s, seen, others) {
     var free = pool.filter(function (x) { return x.star === s && !others.some(function (o) { return clash(o, x); }); }), best = null, top = -1;
     for (var k = 0; k < 30; k++) {
-      var l = LKMark.buildCheck(free, s, S.by[s].pts, { length: D.each, seen: seen }), pts = {}, hard = 0;
-      l.forEach(function (x) { pts[x.item.spec] = 1; if (x.item.level > 1) hard++; });
-      var score = 100 * l.length + 10 * Object.keys(pts).length + Math.min(hard, 3);
+      var l = LKMark.buildCheck(free, s, S.by[s].pts, { length: D.each, seen: seen }), pts = {}, kinds = {}, hard = 0;
+      l.forEach(function (x) { pts[x.item.spec] = 1; kinds[x.item.type] = 1; if (x.item.level > 1) hard++; });
+      var score = 100 * l.length + 10 * Object.keys(pts).length + 5 * Object.keys(kinds).length + Math.min(hard, 3);     // a mix of kinds, not five calculations
       if (score > top) { top = score; best = l; }
     }
     return best.sort(function (a, b) { return a.item.level - b.item.level; });
