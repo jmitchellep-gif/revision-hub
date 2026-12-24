@@ -6,7 +6,18 @@
   // ---------- templates ----------
   function fill(text, vars) {
     if (text == null) return text;
-    return String(text).replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? String(vars[k]) : m; });
+    return String(text).replace(/(\b[Aa] )?\{(\w+)\}/g, function (m, a, k) {
+      if (!vars || !(k in vars)) return m;
+      var v = String(vars[k]);
+      return a ? (anSound(v) ? a.charAt(0) + 'n ' : a) + v : v;
+    });
+  }
+  /** "a {x}" becomes "an" when the value filled in starts with a vowel sound: "an electric heater", "an 8 V supply", "an 11 Ω resistor". */
+  function anSound(v) {
+    var w = v.trim().toLowerCase();
+    if (/^\d/.test(w)) { var d = w.match(/^[\d ,]*\d/)[0].replace(/[ ,]/g, ''); return w.charAt(0) === '8' || (/^1[18]/.test(w) && (d.length - 2) % 3 === 0); }
+    if (/^(uni|use|usu|ura|eu|one\b|once)/.test(w)) return false;
+    return /^([aeio]|u|hour|honest)/.test(w);
   }
   function variantOf(item, vi) {
     if (!item.variants || !item.variants.length) return {};

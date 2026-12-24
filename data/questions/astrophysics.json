@@ -28530,7 +28530,7 @@
    "spec": "P8.17",
    "type": "numeric",
    "level": 3,
-   "stem": "The change in wavelength of a spectral line is directly proportional to a galaxy's distance from the Earth. For a galaxy {d1} million light years away, a line with a reference wavelength of {L0} nm is shifted by {D1} nm. Calculate the shift of the same line for a galaxy {d2} million light years away.",
+   "stem": "The change in wavelength of a spectral line is directly proportional to a galaxy's distance from the Earth. For a galaxy {d1} million light years away, a line with a reference wavelength of {L0} nm is shifted by {D1_t} nm. Calculate the shift of the same line for a galaxy {d2} million light years away.",
    "unit": {
     "show": "nm"
    },
@@ -28544,7 +28544,8 @@
      "answer": 21.6,
      "ks": "3",
      "D1s": "7.2",
-     "xA": "21.6"
+     "xA": "21.6",
+     "D1_t": "7.2"
     },
     {
      "d1": 300,
@@ -28555,7 +28556,8 @@
      "answer": 23.4,
      "ks": "2",
      "D1s": "11.7",
-     "xA": "23.4"
+     "xA": "23.4",
+     "D1_t": "11.7"
     },
     {
      "d1": 400,
@@ -28566,7 +28568,8 @@
      "answer": 36,
      "ks": "2.5",
      "D1s": "14.4",
-     "xA": "36"
+     "xA": "36",
+     "D1_t": "14.4"
     },
     {
      "d1": 250,
@@ -28577,7 +28580,8 @@
      "answer": 36,
      "ks": "4",
      "D1s": "9",
-     "xA": "36"
+     "xA": "36",
+     "D1_t": "9.0"
     },
     {
      "d1": 150,
@@ -28588,7 +28592,8 @@
      "answer": 32.4,
      "ks": "6",
      "D1s": "5.4",
-     "xA": "32.4"
+     "xA": "32.4",
+     "D1_t": "5.4"
     },
     {
      "d1": 500,
@@ -28599,7 +28604,8 @@
      "answer": 35.4,
      "ks": "1.5",
      "D1s": "23.6",
-     "xA": "35.4"
+     "xA": "35.4",
+     "D1_t": "23.6"
     }
    ],
    "feedback": "The change in wavelength is directly proportional to the distance.\nNumber of times as far = {d2} ÷ {d1}\nNumber of times as far = {ks}\nΔλ = {D1s} × {ks}\nΔλ = {xA} nm\nMore distant galaxies move away faster, so their red-shift is larger.",

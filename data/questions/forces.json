@@ -22148,7 +22148,7 @@
      "S": "270"
     },
     {
-     "thing": "A climber",
+     "thing": "A sack of sand",
      "rope": "rope",
      "T": "900",
      "W": "750",
@@ -36971,7 +36971,7 @@
    "spec": "P1.19",
    "type": "numeric",
    "level": 3,
-   "stem": "A driver sees a hazard at time 0. The car keeps a steady speed until the brakes come on at {tr} s, then slows down and stops. The graph shows the distance the car has travelled. What is the braking distance?",
+   "stem": "A driver sees a hazard at time 0. The car keeps a steady speed until the brakes come on at {tr_t} s, then slows down and stops. The graph shows the distance the car has travelled. What is the braking distance?",
    "unit": {
     "show": "m"
    },
@@ -37003,7 +37003,8 @@
      "y8": 60.0,
      "ths": "20",
      "tots": "60",
-     "xA": "40"
+     "xA": "40",
+     "tr_t": "1.0"
     },
     {
      "tr": 1.0,
@@ -37032,7 +37033,8 @@
      "y8": 45.0,
      "ths": "15",
      "tots": "45",
-     "xA": "30"
+     "xA": "30",
+     "tr_t": "1.0"
     },
     {
      "tr": 0.8,
@@ -37061,7 +37063,8 @@
      "y8": 28.0,
      "ths": "8",
      "tots": "28",
-     "xA": "20"
+     "xA": "20",
+     "tr_t": "0.8"
     },
     {
      "tr": 0.5,
@@ -37090,7 +37093,8 @@
      "y8": 40.0,
      "ths": "10",
      "tots": "40",
-     "xA": "30"
+     "xA": "30",
+     "tr_t": "0.5"
     },
     {
      "tr": 1.0,
@@ -37119,7 +37123,8 @@
      "y8": 56.0,
      "ths": "16",
      "tots": "56",
-     "xA": "40"
+     "xA": "40",
+     "tr_t": "1.0"
     },
     {
      "tr": 0.5,
@@ -37148,7 +37153,8 @@
      "y8": 36.0,
      "ths": "6",
      "tots": "36",
-     "xA": "30"
+     "xA": "30",
+     "tr_t": "0.5"
     }
    ],
    "feedback": "Read the graph: the brakes come on at {ths} m (the thinking distance), and the line goes flat at {tots} m (the stopping distance).\nBraking distance = {tots} − {ths}\nBraking distance = {xA} m",
@@ -37805,7 +37811,7 @@
    "spec": "P1.20",
    "type": "numeric",
    "level": 3,
-   "stem": "A driver's reaction time is normally {r1} s. While she uses a phone it is {r2} s. How much longer is her stopping distance at {v} m/s when she uses the phone?",
+   "stem": "A driver's reaction time is normally {r1} s. While she uses a phone it is {r2_t} s. How much longer is her stopping distance at {v} m/s when she uses the phone?",
    "unit": {
     "show": "m"
    },
@@ -37816,7 +37822,8 @@
      "r2": 1.5,
      "answer": 16,
      "dr": "0.8",
-     "ans": "16"
+     "ans": "16",
+     "r2_t": "1.5"
     },
     {
      "v": 25,
@@ -37824,7 +37831,8 @@
      "r2": 1.4,
      "answer": 20,
      "dr": "0.8",
-     "ans": "20"
+     "ans": "20",
+     "r2_t": "1.4"
     },
     {
      "v": 15,
@@ -37832,7 +37840,8 @@
      "r2": 2.0,
      "answer": 18,
      "dr": "1.2",
-     "ans": "18"
+     "ans": "18",
+     "r2_t": "2.0"
     },
     {
      "v": 30,
@@ -37840,7 +37849,8 @@
      "r2": 1.2,
      "answer": 15,
      "dr": "0.5",
-     "ans": "15"
+     "ans": "15",
+     "r2_t": "1.2"
     },
     {
      "v": 18,
@@ -37848,7 +37858,8 @@
      "r2": 1.5,
      "answer": 18,
      "dr": "1",
-     "ans": "18"
+     "ans": "18",
+     "r2_t": "1.5"
     },
     {
      "v": 22,
@@ -37856,7 +37867,8 @@
      "r2": 1.1,
      "answer": 11,
      "dr": "0.5",
-     "ans": "11"
+     "ans": "11",
+     "r2_t": "1.1"
     }
    ],
    "feedback": "Only the thinking distance changes: the braking distance doesn't depend on the driver.\nExtra reaction time = {r2} − {r1}\nExtra reaction time = {dr} s\nExtra distance is speed × extra reaction time.\nExtra distance = {v} × {dr}\nExtra distance = {ans} m",
@@ -40065,7 +40077,7 @@
    "spec": "P1.22",
    "type": "numeric",
    "level": 1,
-   "stem": "{intro} {L0} {u} long. {mid} {L1} {u} long. {ask}",
+   "stem": "{intro} {L0_t} {u} long. {mid} {L1_t} {u} long. {ask}",
    "unit": {
     "show": "cm"
    },
@@ -40079,7 +40091,9 @@
      "answer": 2.5,
      "L1": 6.5,
      "mm": "2.5",
-     "ans": "2.5"
+     "ans": "2.5",
+     "L0_t": "4.0",
+     "L1_t": "6.5"
     },
     {
      "intro": "A spring is",
@@ -40090,7 +40104,9 @@
      "answer": 3.2,
      "L1": 8.2,
      "mm": "3.2",
-     "ans": "3.2"
+     "ans": "3.2",
+     "L0_t": "5.0",
+     "L1_t": "8.2"
     },
     {
      "intro": "A spring is",
@@ -40101,7 +40117,9 @@
      "answer": 4.4,
      "L1": 7.9,
      "mm": "4.4",
-     "ans": "4.4"
+     "ans": "4.4",
+     "L0_t": "3.5",
+     "L1_t": "7.9"
     },
     {
      "intro": "A spring is",
@@ -40112,7 +40130,9 @@
      "answer": 3,
      "L1": 9.0,
      "mm": "3",
-     "ans": "3"
+     "ans": "3",
+     "L0_t": "6.0",
+     "L1_t": "9.0"
     },
     {
      "intro": "A spring is",
@@ -40123,7 +40143,9 @@
      "answer": 6.8,
      "L1": 11.3,
      "mm": "6.8",
-     "ans": "6.8"
+     "ans": "6.8",
+     "L0_t": "4.5",
+     "L1_t": "11.3"
     },
     {
      "intro": "A spring is",
@@ -40134,7 +40156,9 @@
      "answer": 2.2,
      "L1": 5.0,
      "mm": "2.2",
-     "ans": "2.2"
+     "ans": "2.2",
+     "L0_t": "2.8",
+     "L1_t": "5.0"
     }
    ],
    "feedback": "The extension is the stretched length minus the original length.\nExtension = {L1} − {L0}\nExtension = {ans} cm",
@@ -40250,7 +40274,7 @@
    "spec": "P1.22",
    "type": "numeric",
    "level": 2,
-   "stem": "{intro} {L0} {u} long. {mid} {L1} {u} long. {ask}",
+   "stem": "{intro} {L0_t} {u} long. {mid} {L1_t} {u} long. {ask}",
    "unit": {
     "show": "cm"
    },
@@ -40264,7 +40288,9 @@
      "answer": 3.6,
      "L1": 9.6,
      "mm": "3.6",
-     "ans": "3.6"
+     "ans": "3.6",
+     "L0_t": "6.0",
+     "L1_t": "9.6"
     },
     {
      "intro": "With a 2 N load, a spring is",
@@ -40275,7 +40301,9 @@
      "answer": 2.4,
      "L1": 7.8,
      "mm": "2.4",
-     "ans": "2.4"
+     "ans": "2.4",
+     "L0_t": "5.4",
+     "L1_t": "7.8"
     },
     {
      "intro": "With a 2 N load, a spring is",
@@ -40286,7 +40314,9 @@
      "answer": 3.8,
      "L1": 12.0,
      "mm": "3.8",
-     "ans": "3.8"
+     "ans": "3.8",
+     "L0_t": "8.2",
+     "L1_t": "12.0"
     },
     {
      "intro": "With a 2 N load, a spring is",
@@ -40297,7 +40327,9 @@
      "answer": 3.4,
      "L1": 10.9,
      "mm": "3.4",
-     "ans": "3.4"
+     "ans": "3.4",
+     "L0_t": "7.5",
+     "L1_t": "10.9"
     },
     {
      "intro": "With a 2 N load, a spring is",
@@ -40308,7 +40340,9 @@
      "answer": 1.5,
      "L1": 6.1,
      "mm": "1.5",
-     "ans": "1.5"
+     "ans": "1.5",
+     "L0_t": "4.6",
+     "L1_t": "6.1"
     }
    ],
    "feedback": "The extra stretch is the change in length between the two loads.\nExtra stretch = {L1} − {L0}\nExtra stretch = {ans} cm",
@@ -40336,7 +40370,7 @@
    "spec": "P1.22",
    "type": "numeric",
    "level": 2,
-   "stem": "A student hangs a load on a spring. The spring's length is now {L1} cm and its extension is {e} cm. What was its original length?",
+   "stem": "A student hangs a load on a spring. The spring's length is now {L1_t} cm and its extension is {e} cm. What was its original length?",
    "unit": {
     "show": "cm"
    },
@@ -40345,37 +40379,43 @@
      "L1": 12.5,
      "e": 4.5,
      "answer": 8,
-     "ans": "8"
+     "ans": "8",
+     "L1_t": "12.5"
     },
     {
      "L1": 9.6,
      "e": 3.2,
      "answer": 6.4,
-     "ans": "6.4"
+     "ans": "6.4",
+     "L1_t": "9.6"
     },
     {
      "L1": 15.0,
      "e": 6.5,
      "answer": 8.5,
-     "ans": "8.5"
+     "ans": "8.5",
+     "L1_t": "15.0"
     },
     {
      "L1": 7.3,
      "e": 2.8,
      "answer": 4.5,
-     "ans": "4.5"
+     "ans": "4.5",
+     "L1_t": "7.3"
     },
     {
      "L1": 20.4,
      "e": 11.4,
      "answer": 9,
-     "ans": "9"
+     "ans": "9",
+     "L1_t": "20.4"
     },
     {
      "L1": 10.0,
      "e": 2.5,
      "answer": 7.5,
-     "ans": "7.5"
+     "ans": "7.5",
+     "L1_t": "10.0"
     }
    ],
    "feedback": "The extension is the stretched length minus the original length.\n{e} = {L1} − original length\nOriginal length = {L1} − {e}\nOriginal length = {ans} cm",
@@ -41755,7 +41795,7 @@
    "spec": "P1.23",
    "type": "numeric",
    "level": 2,
-   "stem": "A spring obeys Hooke's law. A force of {F1} N stretches it by {e1} cm. What is its extension when the force is {F2} N? Neither force takes it past its limit of proportionality.",
+   "stem": "A spring obeys Hooke's law. A force of {F1} N stretches it by {e1_t} cm. What is its extension when the force is {F2} N? Neither force takes it past its limit of proportionality.",
    "unit": {
     "show": "cm"
    },
@@ -41766,7 +41806,8 @@
      "F2": 6,
      "answer": 9,
      "per": "1.5",
-     "ans": "9"
+     "ans": "9",
+     "e1_t": "3.0"
     },
     {
      "F1": 4,
@@ -41774,7 +41815,8 @@
      "F2": 6,
      "answer": 7.5,
      "per": "1.25",
-     "ans": "7.5"
+     "ans": "7.5",
+     "e1_t": "5.0"
     },
     {
      "F1": 3,
@@ -41782,7 +41824,8 @@
      "F2": 5,
      "answer": 7.5,
      "per": "1.5",
-     "ans": "7.5"
+     "ans": "7.5",
+     "e1_t": "4.5"
     },
     {
      "F1": 5,
@@ -41790,7 +41833,8 @@
      "F2": 2,
      "answer": 3.2,
      "per": "1.6",
-     "ans": "3.2"
+     "ans": "3.2",
+     "e1_t": "8.0"
     },
     {
      "F1": 1.5,
@@ -41798,7 +41842,8 @@
      "F2": 4.5,
      "answer": 7.2,
      "per": "1.6",
-     "ans": "7.2"
+     "ans": "7.2",
+     "e1_t": "2.4"
     },
     {
      "F1": 4,
@@ -41806,7 +41851,8 @@
      "F2": 7,
      "answer": 11.2,
      "per": "1.6",
-     "ans": "11.2"
+     "ans": "11.2",
+     "e1_t": "6.4"
     },
     {
      "F1": 2.5,
@@ -41814,7 +41860,8 @@
      "F2": 6,
      "answer": 9.6,
      "per": "1.6",
-     "ans": "9.6"
+     "ans": "9.6",
+     "e1_t": "4.0"
     }
    ],
    "feedback": "Extension is directly proportional to force. Find the extension for 1 N, then multiply by the new force.\nExtension for 1 N = {e1} ÷ {F1}\nExtension for 1 N = {per} cm\nExtension at {F2} N = {per} × {F2}\nExtension at {F2} N = {ans} cm",
@@ -41844,7 +41891,7 @@
    "spec": "P1.23",
    "type": "numeric",
    "level": 3,
-   "stem": "A spring obeys Hooke's law. A force of {F1} N stretches it by {e1} cm. What force stretches it by {e2} cm? This is below its limit of proportionality.",
+   "stem": "A spring obeys Hooke's law. A force of {F1} N stretches it by {e1_t} cm. What force stretches it by {e2} cm? This is below its limit of proportionality.",
    "unit": {
     "show": "N"
    },
@@ -41855,7 +41902,8 @@
      "e2": 10,
      "answer": 5,
      "pr": "20",
-     "ans": "5"
+     "ans": "5",
+     "e1_t": "4.0"
     },
     {
      "F1": 3,
@@ -41863,7 +41911,8 @@
      "e2": 7.5,
      "answer": 5,
      "pr": "22.5",
-     "ans": "5"
+     "ans": "5",
+     "e1_t": "4.5"
     },
     {
      "F1": 4,
@@ -41871,7 +41920,8 @@
      "e2": 3.5,
      "answer": 7,
      "pr": "14",
-     "ans": "7"
+     "ans": "7",
+     "e1_t": "2.0"
     },
     {
      "F1": 5,
@@ -41879,7 +41929,8 @@
      "e2": 4.8,
      "answer": 4,
      "pr": "24",
-     "ans": "4"
+     "ans": "4",
+     "e1_t": "6.0"
     },
     {
      "F1": 6,
@@ -41887,7 +41938,8 @@
      "e2": 12,
      "answer": 8,
      "pr": "72",
-     "ans": "8"
+     "ans": "8",
+     "e1_t": "9.0"
     },
     {
      "F1": 2.5,
@@ -41895,7 +41947,8 @@
      "e2": 7.2,
      "answer": 6,
      "pr": "18",
-     "ans": "6"
+     "ans": "6",
+     "e1_t": "3.0"
     }
    ],
    "feedback": "Force is directly proportional to extension, so force ÷ extension stays the same.\n{F1} ÷ {e1} = force ÷ {e2}\nForce = ({F1} × {e2}) ÷ {e1}\nForce = {pr} ÷ {e1}\nForce = {ans} N",
@@ -42636,7 +42689,7 @@
    "spec": "P1.24",
    "type": "numeric",
    "level": 2,
-   "stem": "A spring is {L0} cm long. With a large load on it, it is {L1} cm long. When the load is removed, it is {L2} cm long. By how much is it now longer than its original length?",
+   "stem": "A spring is {L0_t} cm long. With a large load on it, it is {L1_t} cm long. When the load is removed, it is {L2} cm long. By how much is it now longer than its original length?",
    "unit": {
     "show": "cm"
    },
@@ -42646,42 +42699,54 @@
      "L1": 9.5,
      "L2": 4.6,
      "answer": 0.6,
-     "ans": "0.6"
+     "ans": "0.6",
+     "L0_t": "4.0",
+     "L1_t": "9.5"
     },
     {
      "L0": 5.0,
      "L1": 12.2,
      "L2": 5.8,
      "answer": 0.8,
-     "ans": "0.8"
+     "ans": "0.8",
+     "L0_t": "5.0",
+     "L1_t": "12.2"
     },
     {
      "L0": 3.0,
      "L1": 8.4,
      "L2": 3.5,
      "answer": 0.5,
-     "ans": "0.5"
+     "ans": "0.5",
+     "L0_t": "3.0",
+     "L1_t": "8.4"
     },
     {
      "L0": 6.0,
      "L1": 14.0,
      "L2": 7.2,
      "answer": 1.2,
-     "ans": "1.2"
+     "ans": "1.2",
+     "L0_t": "6.0",
+     "L1_t": "14.0"
     },
     {
      "L0": 4.5,
      "L1": 10.0,
      "L2": 4.9,
      "answer": 0.4,
-     "ans": "0.4"
+     "ans": "0.4",
+     "L0_t": "4.5",
+     "L1_t": "10.0"
     },
     {
      "L0": 5.5,
      "L1": 13.1,
      "L2": 6.4,
      "answer": 0.9,
-     "ans": "0.9"
+     "ans": "0.9",
+     "L0_t": "5.5",
+     "L1_t": "13.1"
     }
    ],
    "feedback": "Compare the unloaded length with the original length.\nExtra length = {L2} − {L0}\nExtra length = {ans} cm\nA spring that stays longer has been stretched beyond its elastic limit: it hasn't behaved elastically.",

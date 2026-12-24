@@ -11080,7 +11080,7 @@
    "spec": "P5.7",
    "type": "numeric",
    "level": 3,
-   "stem": "A tank is filled with a liquid. A sensor {hs} {hu} below the surface measures a pressure difference of {p} kPa between the surface and the sensor. Calculate the density of the liquid. Take g = 10 N/kg.",
+   "stem": "A tank is filled with a liquid. A sensor {hs} {hu} below the surface measures a pressure difference of {p_t} kPa between the surface and the sensor. Calculate the density of the liquid. Take g = 10 N/kg.",
    "unit": {
     "show": "kg/m³"
    },
@@ -11095,7 +11095,8 @@
      "answer": 800,
      "pP": "16 000",
      "hms": "2.0",
-     "ans": "800"
+     "ans": "800",
+     "p_t": "16"
     },
     {
      "h": 1.5,
@@ -11107,7 +11108,8 @@
      "answer": 1260,
      "pP": "18 900",
      "hms": "1.5",
-     "ans": "1260"
+     "ans": "1260",
+     "p_t": "18.9"
     },
     {
      "h": 0.4,
@@ -11119,7 +11121,8 @@
      "answer": 13600,
      "pP": "54 400",
      "hms": "0.40",
-     "ans": "13 600"
+     "ans": "13 600",
+     "p_t": "54.4"
     },
     {
      "h": 3.0,
@@ -11131,7 +11134,8 @@
      "answer": 1030,
      "pP": "30 900",
      "hms": "3.0",
-     "ans": "1030"
+     "ans": "1030",
+     "p_t": "30.9"
     },
     {
      "h": 50,
@@ -11143,7 +11147,8 @@
      "answer": 900,
      "pP": "4500",
      "hms": "0.50",
-     "ans": "900"
+     "ans": "900",
+     "p_t": "4.5"
     },
     {
      "h": 25,
@@ -11155,7 +11160,8 @@
      "answer": 800,
      "pP": "2000",
      "hms": "0.25",
-     "ans": "800"
+     "ans": "800",
+     "p_t": "2.0"
     }
    ],
    "feedback": "Change the pressure to pascals (1 kPa = 1000 Pa) and the depth to metres (100 cm = 1 m) first.\np = {pP} Pa\nh = {hms} m\np = h × ρ × g\n{pP} = {hms} × ρ × 10\nρ = {pP} ÷ ({hms} × 10)\nρ = {ans} kg/m³",
