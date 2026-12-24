@@ -77,24 +77,29 @@ window.Dash = (function () {
   }
 
   /* ---- grades and totals ---- */
-  /** School exams, and tests and timed papers of 30 marks or more (John, 24 Dec). Question practice doesn't count. */
-  function exams() {
+  /** Every school exam, school test and paper sat on the website, each with its marks. topic is missing on a whole exam, url is there on the website's own. */
+  function tests() {
     var l = (S.base.exams || []).slice(), by = {};
-    S.base.results.forEach(function (r) { if (r.kind !== 'Teacher exam') return; var k = r.t + '/' + S.by[r.star].t; (by[k] = by[k] || { got: 0, of: 0, t: r.t }).got += r.got; by[k].of += r.of; });
+    S.base.results.forEach(function (r) { if (r.kind !== 'Teacher exam') return; var t = S.by[r.star].t, k = r.t + '/' + t; (by[k] = by[k] || { name: S.TOPICS[t] + ' test', topic: t, got: 0, of: 0, t: r.t }).got += r.got; by[k].of += r.of; });
     Object.keys(by).forEach(function (k) { l.push(by[k]); });
-    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (t) { S.papers(t).forEach(function (p) { if (p.last && !/ (untimed|paused)/.test(p.last.part)) l.push(p.last); }); });
-    return l.filter(function (x) { return x.of >= 30; });
+    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (t) { S.papers(t).forEach(function (p) { if (p.last) l.push({ name: p.name, topic: t, got: p.last.got, of: p.last.of, t: p.last.t, url: p.url, loose: / (untimed|paused)/.test(p.last.part) }); }); });
+    return l;
   }
-  /** The grade for the average percentage, from Pearson's boundaries. An estimate, and it says so. */
-  function average() {
-    var l = exams(); if (!l.length) return null; var p = l.reduce(function (n, x) { return n + 100 * x.got / x.of; }, 0) / l.length, G = COSMOS_GRADES[LK_ROUTE], i = 0;
-    while (i < G.pct.length && p < G.pct[i]) i++; return { grade: G.grades[i] || 'U', n: l.length };
-  }
+  /** What counts towards the average exam grade: exams, tests and timed papers of 30 marks or more (John, 24 Dec). Question practice doesn't count. */
+  function exams() { return tests().filter(function (x) { return x.of >= 30 && !x.loose; }); }
+  /** The grade for a percentage, from the average of Pearson's boundaries. An estimate, and every page says so. */
+  function grade(p) { var G = COSMOS_GRADES[LK_ROUTE], i = 0; while (i < G.pct.length && p < G.pct[i]) i++; return G.grades[i] || 'U'; }
+  function average() { var l = exams(); return l.length ? { grade: grade(l.reduce(function (n, x) { return n + 100 * x.got / x.of; }, 0) / l.length), n: l.length } : null; }
   function level(s) { var L = S.life()[s]; return L.stage || (L.tries ? 1 : 0); }
+  /* On trial (John, 24 Dec): the exam board and course in the middle bar. To take it out, remove course() here and in stats(), and .d-crs in dashboard.css. */
+  var COURSES = { '4PH1': 'Edexcel IGCSE Physics', '4SD0': 'Edexcel IGCSE Double Award' };
+  function course() { return '<button class="d-st ed2 d-crs" data-dash="course"><span class="d-lb">Course</span><span class="d-vl">' + COURSES[LK_ROUTE] + '</span>' + I('pen') + '</button>'; }
+  function coursePop() { Pages.pop('Course', '<div class="d-cs" role="radiogroup" aria-label="Course">' + Object.keys(COURSES).map(function (k) { return '<button role="radio" data-dash="route" data-r="' + k + '" aria-checked="' + (k === LK_ROUTE) + '"><b>' + COURSES[k] + '</b><span>' + k + '</span></button>'; }).join('') + '</div>'); }
+  function setRoute(r) { if (r === LK_ROUTE) return Pages.shut(); try { localStorage.setItem('lk-route', r); } catch (e) {} location.href = location.pathname + '#home'; if (!location.search) location.reload(); }
   function stats() {
     var a = average(), n = S.STARS.filter(function (s) { return level(s.id); }).length;
     function stat(label, value, note, act) { var h = '<span class="d-lb">' + label + '</span><span class="d-vl">' + value + (note ? ' <small>' + note + '</small>' : '') + '</span>'; return act ? '<button class="d-st ed2" ' + act + '>' + h + I('pen') + '</button>' : '<div class="d-st">' + h + '</div>'; }
-    return '<section class="d-sts" aria-label="Grades and totals">' + stat('Target grade', S.mine.target || '–', S.mine.target ? '' : 'Not set', 'data-act="target"') + stat('Average exam grade', a ? a.grade : '–', a ? 'estimated · ' + count(a.n, 'exam') : 'No exams yet') + stat('Key ideas tried', n + ' of ' + S.STARS.length) + '</section>';
+    return '<section class="d-sts" aria-label="Grades and totals">' + stat('Target grade', S.mine.target || '–', S.mine.target ? '' : 'Not set', 'data-act="target"') + stat('Average exam grade', a ? a.grade : '–', a ? 'estimated · ' + count(a.n, 'exam') : 'No exams yet') + stat('Key ideas tried', n + ' of ' + S.STARS.length) + course() + '</section>';
   }
 
   /* ---- physics knowledge and core skills ---- */
@@ -103,7 +108,7 @@ window.Dash = (function () {
   function pc(got, of) { return Math.round(100 * got / of); }
   /** Exam questions on one key idea: every mark so far. */
   function marks(s) { return S.onStar(s).reduce(function (o, r) { if (r.kind === 'Exam question') { o.got += r.got; o.of += r.of; o.t = Math.max(o.t, r.t); } return o; }, { got: 0, of: 0, t: 0 }); }
-  /** What the bars and the pop-up show for a topic. ideas: each key idea with its latest quiz, rating and exam marks. */
+  /** What the bars and My results show for a topic. ideas: each key idea with its latest quiz, rating and exam marks. */
   function facts(t) {
     var L = S.life(), ideas = S.starsOf(t).map(function (s) { return { id: s.id, quiz: S.lastCheck(s.id), conf: L[s.id].level || 0, exam: marks(s.id), due: L[s.id].fading }; });
     var tried = ideas.filter(function (x) { return x.quiz; }), rated = ideas.filter(function (x) { return x.conf; }), papers = S.papers(t).filter(function (p) { return p.last; });
@@ -120,7 +125,7 @@ window.Dash = (function () {
     return '<button class="d-tpw' + (d >= 0 && d <= 2 ? ' d-due' : '') + '" data-dash="topic" data-n="' + t + '" aria-label="' + esc(say) + '"><span class="d-tn"><b>' + S.TOPICS[t] + '</b><small>' + (m.tried ? m.tried + ' of ' + m.of + ' tried' : 'Not started') + '</small>' + (m.due ? '<small class="d-rv">' + m.due + ' to review</small>' : '') + '</span>' +
       '<span class="d-brs">' + BARS.map(function (b) { return '<span class="d-bw" data-v="' + b[0] + '">' + track(b[0], m[b[0]]) + '</span>'; }).join('') + '</span></button>';
   }
-  function legend() { return '<ul class="d-lgd">' + BARS.map(function (b) { return '<li><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</li>'; }).join('') + '</ul>'; }
+  function legend() { return '<div class="d-lgd">' + BARS.map(function (b) { return '<button data-dash="all" data-v="' + b[0] + '"><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</button>'; }).join('') + '</div>'; }
   /* The skills pages keep one record for the browser (lk-skills). What was passed after this student opened a lesson from here is theirs. */
   function get(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
   function skillSteps() {
@@ -129,9 +134,19 @@ window.Dash = (function () {
     return Object.keys(mine).length;
   }
   function openSkill() { skillSteps(); var now = get('lk-skills'); try { localStorage.setItem('cs-skills-who', JSON.stringify({ who: S.id, had: Object.keys(now).filter(function (k) { return now[k].pass; }) })); } catch (e) {} location.href = '../lightkeeper/skills/index.html#8.3'; }
+  /** Exam marks on a core skill (1 to 4). A part counts once for the skill, with all its marks, and once for each of its skill points. */
+  function skill(k) {
+    var tag = window.COSMOS_PART_SKILLS || {}, pre = 'S' + k + '.', got = 0, of = 0, n = 0, pts = {}, last = 0;
+    S.STARS.forEach(function (s) { S.onStar(s.id).forEach(function (r) {
+      if (r.kind !== 'Exam question') return; var on = (tag[r.part] || []).filter(function (p) { return p.indexOf(pre) === 0; }); if (!on.length) return;
+      got += r.got; of += r.of; n++; last = Math.max(last, r.t);
+      on.forEach(function (p) { var x = pts[p] = pts[p] || { got: 0, of: 0, n: 0, t: 0 }; x.got += r.got; x.of += r.of; x.n++; if (r.t >= x.t) { x.t = r.t; x.star = r.star; } if (r.got < r.of && r.t >= (x.lostAt || 0)) { x.lostAt = r.t; x.lost = r.star; } });
+    }); });
+    return { n: n, marks: { got: got, of: of }, points: pts, quiz: null, conf: null, mean: null, exam: of < NEED ? null : pc(got, of) };
+  }
   function skills() {
-    var n = skillSteps();
-    return ['Calculations', 'Data and graphs', 'Practical skills', 'Exam technique'].map(function (w, i) { return '<div class="d-skw"><div><b>' + w + '</b>' + (i === 1 ? '<button data-dash="skill">Read the scale' + I('go') + '</button>' : '<small>Under construction</small>') + '</div>' + (i === 1 ? '<div class="d-skt"><small>' + n + ' of ' + SKILL_STEPS + ' steps</small><span class="d-tk"><i style="width:' + 100 * n / SKILL_STEPS + '%"></i></span></div>' : '') + '</div>'; }).join('');
+    return S.SKILLS.map(function (w, i) { var m = skill(i + 1);
+      return '<button class="d-skw" data-dash="skill" data-n="' + (i + 1) + '" aria-label="' + w + ': exam questions ' + (m.exam == null ? m.marks.of ? count(m.marks.of, 'mark') + ' so far' : 'none yet' : m.exam + '%') + '"><span class="d-tn"><b>' + w + '</b><small>' + (m.n ? count(m.n, 'question') : 'Not started') + '</small></span><span class="d-bw">' + track('exam', m.exam) + '</span></button>'; }).join('');
   }
   /** On a phone each of these opens and closes; which are open is kept while the page is. */
   var shown = {};
@@ -139,45 +154,8 @@ window.Dash = (function () {
   function home() {
     return '<main class="dsh" id="main">' + session() + stats() + '<div class="d-kno">' + part('know', 'd-phy', 'Physics knowledge', legend(), '<div class="tps2"><div>' + [1, 2, 3, 4].map(row).join('') + '</div><div>' + [5, 6, 7, 8].map(row).join('') + '</div></div>') + part('skill', 'd-skl', 'Core skills', '', '<div class="d-sks">' + skills() + '</div>') + '</div></main>';
   }
-  function results() { return Pages.head('My results', '', '', true) + '<main class="wrap" id="main"><section class="panel pad"><p class="uc2">Under construction</p></section></main>'; }
-
   /* ---- pop-ups ---- */
-  /** What is behind a topic's three bars, one at a time, with what needs work first. */
-  function tabs(t, v) {
-    var m = facts(t), val = { quiz: m.quiz == null ? '–' : m.quiz + '%', conf: m.mean == null ? '–' : m.mean.toFixed(1) + ' / 5', exam: m.exam == null ? m.marks.of ? m.marks.got + ' / ' + m.marks.of : '–' : m.exam + '%' };
-    return BARS.map(function (b) { return '<button role="tab" data-dash="view" data-n="' + t + '" data-v="' + b[0] + '" aria-selected="' + (b[0] === v) + '"><span><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</span><b>' + val[b[0]] + '</b></button>'; }).join('');
-  }
-  function part2(title, l) { return l.length ? (title ? '<h3>' + title + '</h3>' : '') + '<ul class="d-dtl">' + l.join('') + '</ul>' : ''; }
-  function line(name, note, value, href, away) {
-    var h = '<span><b>' + esc(name) + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</span><em>' + value + '</em>';
-    return '<li>' + (href ? '<a href="' + href + '"' + (away ? ' target="_blank" rel="noopener"' : '') + '>' + h + I('go') + '</a>' : '<div>' + h + '</div>') + '</li>';
-  }
   function ratingKey() { return '<ol class="ky">' + Pages.LEVELS.map(function (w, i) { return '<li><b class="r' + (i < 2 ? 'low' : i === 2 ? 'mid' : 'high') + '">' + (i + 1) + '</b>' + w + '</li>'; }).join('') + '</ol>'; }
-  var VIEW = {
-    quiz: function (m) {
-      function low(a, b) { return (b.due ? 1 : 0) - (a.due ? 1 : 0) || a.quiz.got / a.quiz.of - b.quiz.got / b.quiz.of; }
-      return part2('', m.ideas.filter(function (x) { return x.quiz; }).sort(low).map(function (x) { return line(S.name(x.id), (x.due ? '<strong>To review</strong> · ' : '') + S.date(x.quiz.t), x.quiz.got + ' / ' + x.quiz.of, '#star/' + x.id); })) +
-        part2('Not tried', m.ideas.filter(function (x) { return !x.quiz; }).map(function (x) { return line(S.name(x.id), '', '', '#star/' + x.id); }));
-    },
-    conf: function (m) {     // the ideas they are surest of compared with their quiz come first
-      function gap(x) { return x.conf ? x.quiz ? x.conf / 5 - x.quiz.got / x.quiz.of : -2 : -3; }
-      return ratingKey() + m.ideas.slice().sort(function (a, b) { return gap(b) - gap(a) || (a.quiz && b.quiz ? a.quiz.got / a.quiz.of - b.quiz.got / b.quiz.of : 0); }).map(function (x) { return '<div class="rr"><span><b>' + esc(S.name(x.id)) + '</b><small>' + (x.quiz ? 'Quiz ' + x.quiz.got + ' / ' + x.quiz.of : 'Not tried') + '</small></span>' + Pages.rate(x.conf, x.id, true) + '</div>'; }).join('');
-    },
-    exam: function (m, t) {
-      var s = S.topic(t).teacher, tests = S.papers(t).map(function (p) { var l = p.last; return line(p.name, l ? S.date(l.t) : p.marks + ' marks · ' + p.mins + ' minutes', l ? l.got + ' / ' + l.of : '', p.url, true); });
-      var tried = m.ideas.filter(function (x) { return x.exam.of; }), all = tried.reduce(function (o, x) { return { got: o.got + x.exam.got, of: o.of + x.exam.of }; }, { got: 0, of: 0 });
-      return part2('School tests', s.pct == null ? [] : [line('Test', S.date(s.t), s.pct + '%')]) + part2('Papers', tests) + part2('Questions<span>' + all.got + ' / ' + all.of + ' marks</span>', tried.sort(function (a, b) { return a.exam.got / a.exam.of - b.exam.got / b.exam.of; }).map(function (x) { return line(S.name(x.id), S.date(x.exam.t), x.exam.got + ' / ' + x.exam.of, S.examUrl(x.id), true); })) +
-        part2(all.of ? 'Not tried' : 'Questions', m.ideas.filter(function (x) { return !x.exam.of; }).map(function (x) { return line(S.name(x.id), '', '', S.examUrl(x.id), true); }));
-    }
-  };
-  function topicPop(t, v) {
-    var n = S.TOPICS[t]; Pages.pop(n, '', '<button class="quiet" data-act="shut">Close</button><a class="blue" href="#topic/' + t + '">Open ' + n + '</a>');
-    var p = document.querySelector('.pop'), h = document.createElement('div'); p.classList.add('tdp'); h.className = 'd-tabs'; h.setAttribute('role', 'tablist'); h.setAttribute('aria-label', n); p.insertBefore(h, p.querySelector('.pb')); p.querySelector('.pb').setAttribute('role', 'tabpanel'); view(t, v || 'quiz');
-  }
-  function view(t, v) {
-    var p = document.querySelector('.tdp'), b = p.querySelector('.pb'); p.querySelector('.d-tabs').innerHTML = tabs(t, v); b.innerHTML = VIEW[v](facts(t), t); b.scrollTop = 0; b.setAttribute('aria-label', BARS.filter(function (x) { return x[0] === v; })[0][1]);
-    p.dataset.t = t; p.querySelector('[aria-selected=true]').focus({ preventScroll: true });
-  }
   function confidencePop() {
     var g = Plan.live(), seen = {}, L = S.life(), ids = [].concat.apply([], work(g ? g.steps : Plan.plan()).map(function (s) { return s.run && s.run.stars || (s.star ? [s.star] : []); })).filter(function (s) { return !seen[s] && (seen[s] = 1); });
     Pages.pop(KIND.end, ratingKey() + ids.map(function (s) { return '<div class="rr"><b>' + esc(S.name(s)) + '</b>' + Pages.rate(L[s].level, s, true) + '</div>'; }).join('')); document.querySelector('.pop').classList.add('cfp');
@@ -208,7 +186,7 @@ window.Dash = (function () {
     l.push({ k: 'end', m: Math.min(5, Math.max(0, balance())), name: '', title: 'Finish' }); setTimeout(function () { var b = document.querySelector('[data-dash=edit]'); if (b) b.focus({ preventScroll: true }); }); Plan.keep(l, sug ? 'Back to the suggested plan' : 'Changed your plan');
   }
   var ACT = {
-    edit: edit, done: done, skill: openSkill, confidence: confidencePop, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); topicPop(+d.n, x && x.dataset.v); }, view: function (d) { view(+d.n, d.v); }, open: function (d) { open(+d.n); },
+    edit: edit, done: done, skill: function (d) { location.hash = 'results/exam/s' + d.n; }, lesson: openSkill, course: coursePop, route: function (d) { setRoute(d.r); }, confidence: confidencePop, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
     reset: function () { step(); draft = Plan.build(Plan.length()); redo('reset'); },
     less: function (d) { size(+d.n, -2, 'less'); }, more: function (d) { size(+d.n, 2, 'more'); },
     up: function (d) { step(); var i = +d.n; draft.splice(i - 1, 0, draft.splice(i, 1)[0]); redo('up', i - 1); }, drop: function (d) { step(); draft.splice(+d.n, 1); redo('drop', d.n); },
@@ -216,9 +194,7 @@ window.Dash = (function () {
   };
   function step() { past.push(JSON.stringify(draft)); }
   function size(i, by, act) { step(); var s = draft[i]; Plan.size(s, Math.max(3, s.m + by)); redo(act, i); }
-  document.addEventListener('click', function (e) { var b = e.target.closest('[data-dash]'); if (b && !b.disabled) ACT[b.dataset.dash](b.dataset, b, e);
-    var p = document.querySelector('.tdp'); if (p && e.target.closest('.tdp [data-rate]')) setTimeout(function () { p.querySelector('.d-tabs').innerHTML = tabs(+p.dataset.t, 'conf'); }); });
-  document.addEventListener('keydown', function (e) { var b = e.target.closest && e.target.closest('.d-tabs button'), o = b && { ArrowLeft: b.previousElementSibling, ArrowRight: b.nextElementSibling }[e.key]; if (o) { e.preventDefault(); o.click(); } });
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-dash]'); if (b && !b.disabled) ACT[b.dataset.dash](b.dataset, b, e); });
   document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && /^z$/i.test(e.key) && document.querySelector('.edp')) { e.preventDefault(); if (past.length) { draft = JSON.parse(past.pop()); redo(); } } });
   /* The exam question pages keep their marks for the browser, not for each made-up student (lk-<topic>-results). Marks made while this student is
      the one signed in are added to their results, once each; what was there before they came is somebody else's. */
@@ -231,6 +207,6 @@ window.Dash = (function () {
     if (new1) S.save();
   }
   takeMarks();
-  addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) Pages.draw(); });     // work finished in another tab
-  return { bar: bar, home: home, results: results };
+  addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#results.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) Pages.draw(); });     // work finished in another tab
+  return { bar: bar, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, results: function (v, t) { return Results.page(v, t); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
 })();

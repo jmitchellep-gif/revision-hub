@@ -70,7 +70,7 @@ window.StudentDemo = (function () {
       var mine = stars.filter(function (s) { return s.t === i + 1; }), run = 0, sum = 0;
       if (T[1]) mine.filter(function (s, j) { return T[0][j] !== '0' && T[0][j] !== 'F'; }).forEach(function (s, j) {
         for (var n = 0; n < (T[1][1] > 2 ? T[1][1] : 1); n++) { run += 2; var want = Math.round(run * T[1][0] / 100), g = Math.max(0, Math.min(2, want - sum)); sum += g;
-          add(s.id, 4 + pick(id + s.id + n, 40) + n * 9, 'Exam question', g, 2, { part: s.id + '-' + n, auto: (j + n) % 4 !== 3 }); }
+          add(s.id, 4 + pick(id + s.id + n, 40) + n * 9, 'Exam question', g, 2, { part: ((window.STUDENT_DEMO_PARTS || {})[s.id] || [])[n] || s.id + '-' + n, auto: (j + n) % 4 !== 3 }); }
       });
       if (T[2]) { run = 0; sum = 0; var t = weekday(now - T[2][1] * DAY);
         mine.forEach(function (s) { run += 2; var want = Math.round(run * T[2][0] / 100), g = Math.max(0, Math.min(2, want - sum)); sum += g; add(s.id, (now - t) / DAY, 'Teacher exam', g, 2, { name: 'Test' }); }); }

@@ -1,0 +1,139 @@
+/* My results (dashboard.html#results/<quiz|conf|exam>/<topic, or nothing for all>): the detail behind Home's three bars, one page for all three.
+   Topics down the side with their result, the key ideas of the one chosen beside them, what needs work first. The figures come from Dash.facts. */
+window.Results = (function () {
+  'use strict';
+  var S = Stu, I = Art.icon, esc = QText.esc, D = Dash, ALL = [1, 2, 3, 4, 5, 6, 7, 8], BARS = D.BARS, at = { v: 'quiz', t: 0 };
+  var SURE = 20, UNSURE = 10, SCALE = { quiz: 'Quizzes', conf: 'Confidence', exam: 'Exam questions' };
+  function pct(x) { return Math.round(100 * x.got / x.of); }
+  function out(x) { return x.got + ' / ' + x.of; }
+  function isQuiz(r) { return r.kind === 'Star check' || r.kind === 'Lab check' || r.kind === CosmosStars.DIAGNOSTIC; }
+  function quizzes(s) { return S.onStar(s).filter(isQuiz); }
+  function to(v, t) { return '#results/' + v + (t ? '/' + t : ''); }
+  /** A topic is a number, a core skill s1 to s4. */
+  function of(t) { return t.charAt ? D.skill(+t.charAt(1)) : t ? D.facts(t) : whole(); }
+
+  /* ---- figures for a topic, or for the whole course ---- */
+  function whole() {
+    var f = ALL.map(D.facts), ideas = [].concat.apply([], f.map(function (m) { return m.ideas; })), tried = ideas.filter(function (x) { return x.quiz; }), rated = ideas.filter(function (x) { return x.conf; });
+    var e = f.reduce(function (o, m) { return { got: o.got + m.marks.got, of: o.of + m.marks.of }; }, { got: 0, of: 0 });
+    var mean = rated.length ? rated.reduce(function (n, x) { return n + x.conf; }, 0) / rated.length : null;
+    return { ideas: ideas, of: ideas.length, tried: tried.length, marks: e, mean: mean, conf: mean == null ? null : Math.round(mean * 20), exam: e.of < D.NEED ? null : pct(e),
+      quiz: tried.length ? Math.round(tried.reduce(function (n, x) { return n + 100 * x.quiz.got / x.quiz.of; }, 0) / tried.length) : null };
+  }
+  function figure(m, v) { return v === 'quiz' ? m.quiz == null ? '–' : m.quiz + '%' : v === 'conf' ? m.mean == null ? '–' : m.mean.toFixed(1) + ' / 5' : m.exam == null ? m.marks.of ? out(m.marks) : '–' : m.exam + '%'; }
+
+  /* ---- the frame ---- */
+  function measures() {
+    var m = of(at.t);
+    return BARS.map(function (b) { return '<a href="' + to(b[0], at.t) + '"' + (b[0] === at.v ? ' aria-current="true"' : '') + '><span><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</span><b>' + figure(m, b[0]) + '</b></a>'; }).join('');
+  }
+  function topics() {
+    function link(t) { var m = of(t); return '<a href="' + to(at.v, t) + '"' + (t === at.t ? ' aria-current="true"' : '') + '><span>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</span><b>' + figure(m, at.v) + '</b>' + D.track(at.v, m[at.v]) + '</a>'; }
+    return '<div>' + [0].concat(ALL).map(link).join('') + '</div><div class="r-sk"><h2>Core skills</h2>' + ['s1', 's2', 's3', 's4'].map(link).join('') + '</div>';
+  }
+  function page(v, t) {
+    at = { v: SCALE[v] ? v : 'quiz', t: /^s[1-4]$/.test(t) ? t : S.TOPICS[+t] ? +t : 0 };
+    return '<main class="dsh r-pg" id="main"><div class="r-top"><h1>My results</h1><nav class="r-ms" aria-label="Results">' + measures() + '</nav></div><div class="r-two"><nav class="r-ts" aria-label="Topics">' + topics() + '</nav><section class="r-main r-' + at.v + '">' + (at.t.charAt ? SKILL : at.t ? TOPIC : COURSE)[at.v](at.t && of(at.t), at.t) + '</section></div></main>';
+  }
+
+  /* ---- parts of the main panel ---- */
+  function head(title, note, act) { return '<div class="r-hd"><div><h2>' + title + '</h2>' + (note ? '<p>' + note + '</p>' : '') + '</div>' + (act || '') + '</div>'; }
+  function key(l) { return '<ul class="r-key">' + l.map(function (x) { return '<li><i class="' + x[0] + '"></i>' + x[1] + '</li>'; }).join('') + '</ul>'; }
+  function group(title, l, side) { return l.length ? '<div class="r-gp"><h3>' + title + '</h3>' + (side || '') + '</div><ul class="r-ls">' + l.join('') + '</ul>' : ''; }
+  /** One result: its name, a line about it, its bar and its marks. was: the result before, as a mark on the bar. */
+  function result(o) {
+    var h = '<span class="r-nm"><b>' + esc(o.name) + '</b>' + (o.note ? '<small>' + o.note + '</small>' : '') + '</span><span class="r-br">' + D.track(at.v, o.x ? pct(o.x) : null) + (o.was ? '<i class="r-was" style="left:' + pct(o.was) + '%"></i>' : '') + '</span><span class="r-sc">' + (o.x ? out(o.x) : '') + (o.grade ? '<small>' + o.grade + '</small>' : '') + '</span>';
+    return '<li>' + (o.href ? '<a class="r-rw" href="' + o.href + '"' + (o.away ? ' target="_blank" rel="noopener"' : '') + '>' + h + I('go') + '</a>' : '<div class="r-rw">' + h + '</div>') + '</li>';
+  }
+  function start(k, s) { var x = S.task(k, s); return '<button class="gold" data-results="start" data-k="' + k + '" data-s="' + s + '">' + esc(x.title) + '</button>'; }
+  function open(t) { return '<a href="#topic/' + t + '">Open ' + S.TOPICS[t] + '</a>'; }
+  function awake(l) { return l.filter(function (x) { return !S.resting(x.id); }); }
+  function share(x) { return x.got / x.of; }
+
+  /** How far their confidence is above their latest quiz, in whole points out of 100. */
+  function gap(x) { return x.conf * 20 - pct(x.quiz); }
+  function rating(x, topic) {
+    return '<li class="r-rw r-rt" data-id="' + x.id + '"><span class="r-nm"><a href="#star/' + x.id + '"><b>' + esc(S.name(x.id)) + '</b></a><small>' + (topic ? S.TOPICS[S.by[x.id].t] : x.quiz ? 'Quiz ' + out(x.quiz) : 'Not tried') + '</small></span><span class="r-br r-2">' + D.track('quiz', x.quiz ? pct(x.quiz) : null) + D.track('conf', x.conf ? x.conf * 20 : null) + '</span>' + Pages.rate(x.conf, x.id, true) + '</li>';
+  }
+  var RATED = [['d-sw d-quiz', 'Latest quiz'], ['d-sw d-conf', 'Confidence']];
+
+  /** The quiz to do next: one due for review, then the lowest score, then the first not tried. */
+  function next(tried, rest) {
+    var x = awake(tried).filter(function (x) { return x.due || share(x.quiz) < .9; })[0], y = awake(rest)[0];
+    return x ? start(x.due ? 'review' : share(x.quiz) < .5 ? 'learn' : 'check', x.id) : y ? start('learn', y.id) : '';
+  }
+  function low(a, b) { return (b.due ? 1 : 0) - (a.due ? 1 : 0) || share(a.quiz) - share(b.quiz); }
+
+  var TOPIC = {
+    quiz: function (m, t) {
+      var l = m.ideas.filter(function (x) { return x.quiz; }).sort(low), rest = m.ideas.filter(function (x) { return !x.quiz; });
+      return head(S.TOPICS[t], m.tried + ' of ' + m.of + ' tried' + (m.due ? ' · <strong>' + m.due + ' to review</strong>' : '') + ' · ' + open(t), next(l, rest)) +
+        (l.length ? key([['d-sw d-quiz', 'Latest quiz'], ['r-was', 'Quiz before']]) : '') +
+        '<ul class="r-ls">' + l.map(function (x) { var q = quizzes(x.id); return result({ name: S.name(x.id), note: (x.due ? '<strong>To review</strong> · ' : '') + S.date(x.quiz.t), x: x.quiz, was: q[q.length - 2], href: '#star/' + x.id }); }).concat(rest.map(function (x) { return result({ name: S.name(x.id), note: 'Not tried', href: '#star/' + x.id }); })).join('') + '</ul>';
+    },
+    conf: function (m, t) {     // surest compared with the quiz first; on a tie, the lower quiz
+      function order(x) { return x.conf ? x.quiz ? gap(x) : -200 : -300; }
+      var l = m.ideas.slice().sort(function (a, b) { return order(b) - order(a) || (a.quiz && b.quiz ? share(a.quiz) - share(b.quiz) : 0); }), sure = awake(l).filter(function (x) { return x.conf && x.quiz && gap(x) >= SURE; })[0];
+      return head(S.TOPICS[t], m.rated + ' of ' + m.of + ' rated · ' + open(t), sure ? start('check', sure.id) : '') + D.ratingKey() + key(RATED) + '<ul class="r-ls">' + l.map(function (x) { return rating(x); }).join('') + '</ul>';
+    },
+    exam: function (m, t) {
+      var tried = m.ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); }), rest = m.ideas.filter(function (x) { return !x.exam.of; }), next = tried.filter(function (x) { return share(x.exam) < .9; })[0] || rest[0];
+      var q = tried.reduce(function (o, x) { return { got: o.got + x.exam.got, of: o.of + x.exam.of }; }, { got: 0, of: 0 }), tests = D.tests().filter(function (x) { return x.topic === t && !x.url; }).map(sat);
+      return head(S.TOPICS[t], open(t), next ? ask(next.id) : '') +
+        group('School tests', tests) + group('Papers', S.papers(t).map(function (p) { return p.last ? sat({ name: p.name, got: p.last.got, of: p.last.of, t: p.last.t, url: p.url }) : result({ name: p.name, note: p.marks + ' marks · ' + p.mins + ' minutes', href: p.url, away: true }); })) +
+        group('Questions', tried.map(function (x) { return result({ name: S.name(x.id), note: S.date(x.exam.t), x: x.exam, href: S.examUrl(x.id), away: true }); }).concat(rest.map(function (x) { return result({ name: S.name(x.id), note: 'Not tried', href: S.examUrl(x.id), away: true }); })), q.of ? '<b>' + out(q) + ' marks</b>' : '');
+    }
+  };
+  function ask(s) { return '<a class="gold" href="' + S.examUrl(s) + '" target="_blank" rel="noopener">Exam questions on ' + esc(S.name(s)) + '</a>'; }
+  /** A test, exam or paper that has been sat. */
+  function sat(x) { return result({ name: x.name, note: S.date(x.t), x: x, grade: x.of >= 30 ? 'Grade ' + D.grade(pct(x)) : '', href: x.url, away: true }); }
+  function newest(a, b) { return b.t - a.t; }
+  function empty(text) { return '<p class="r-no">' + text + '</p>'; }
+
+  /* Core skills: exam marks by skill point, from the skills each question is tagged with. The lessons are being built, and there are no ratings yet. */
+  var LESSON = '<button class="gold" data-dash="lesson">Read the scale</button>';
+  var SKILL = {
+    quiz: function (m, t) {
+      var n = D.steps(), k = t.charAt(1); if (k !== '2') return SKILL.conf(m, t);
+      return head(S.SKILLS[1], n + ' of ' + D.STEPS + ' steps', LESSON) + empty('Quizzes are under construction');
+    },
+    conf: function (m, t) { return head(S.SKILLS[t.charAt(1) - 1]) + empty('Under construction'); },
+    exam: function (m, t) {
+      var pre = 'S' + t.charAt(1) + '.', ids = Object.keys(SKILL_POINTS).filter(function (p) { return p.indexOf(pre) === 0; }), on = ids.filter(function (p) { return m.points[p]; }).sort(function (a, b) { return share(m.points[a]) - share(m.points[b]); });
+      return head(S.SKILLS[t.charAt(1) - 1], m.n ? out(m.marks) + ' marks on ' + m.n + (m.n === 1 ? ' question' : ' questions') : 'No marks yet', t === 's2' ? LESSON : '') + '<ul class="r-ls">' +
+        on.map(function (p) { var x = m.points[p]; return result({ name: SKILL_POINTS[p], note: x.n + (x.n === 1 ? ' question' : ' questions') + (x.lost ? ' · lost marks on ' + esc(S.name(x.lost)) : ' · ' + S.date(x.t)), x: x, href: S.examUrl(x.lost || x.star), away: true }); }).concat(ids.filter(function (p) { return !m.points[p]; }).map(function (p) { return result({ name: SKILL_POINTS[p], note: 'Not tried' }); })).join('') + '</ul>';
+    }
+  };
+
+  var COURSE = {
+    quiz: function () {
+      var l = [].concat.apply([], S.STARS.map(function (s) { var q = quizzes(s.id); return q.map(function (r, i) { return { r: r, was: q[i - 1], s: s }; }); })).sort(function (a, b) { return b.r.t - a.r.t; }).slice(0, 10);
+      var all = whole().ideas;
+      return head('Most recent quizzes', '', next(all.filter(function (x) { return x.quiz; }).sort(low), all.filter(function (x) { return !x.quiz; }))) + (l.length ? key([['d-sw d-quiz', 'Score'], ['r-was', 'Quiz before']]) + '<ul class="r-ls">' + l.map(function (x) { return result({ name: S.name(x.s.id), note: S.TOPICS[x.s.t] + ' · ' + S.date(x.r.t), x: x.r, was: x.was, href: '#star/' + x.s.id }); }).join('') + '</ul>' : empty('No quizzes yet'));
+    },
+    conf: function () {
+      var l = whole().ideas.filter(function (x) { return x.conf && x.quiz; }), over = l.filter(function (x) { return gap(x) >= SURE; }).sort(function (a, b) { return gap(b) - gap(a) || pct(a.quiz) - pct(b.quiz); }).slice(0, 5), under = l.filter(function (x) { return gap(x) <= -UNSURE; }).sort(function (a, b) { return gap(a) - gap(b); }).slice(0, 5);
+      function rows(a) { return a.map(function (x) { return rating(x, true); }); }
+      var sure = awake(over)[0]; return head('Confidence and quizzes', '', sure ? start('check', sure.id) : '') + (l.length ? D.ratingKey() + key(RATED) + group('Surer than your quizzes show', rows(over)) + group('Better than you think', rows(under)) + (over.length || under.length ? '' : empty('Your confidence matches your quizzes')) : empty('Nothing to compare yet'));
+    },
+    exam: function () {
+      var l = D.tests().sort(newest), a = D.average(), q = [].concat.apply([], S.STARS.map(function (s) { return S.onStar(s.id).filter(function (r) { return r.kind === 'Exam question'; }); })).sort(newest).slice(0, 6);
+      return head('Exams and papers', a ? 'Average grade ' + a.grade + ' · estimated' + (S.mine.target ? ' · target ' + S.mine.target : '') : '', ask((whole().ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); })[0] || { id: S.STARS[0].id }).id)) + (l.length ? '<ul class="r-ls">' + l.map(sat).join('') + '</ul>' : empty('No exams yet')) +
+        group('Recent questions', q.map(function (r) { return result({ name: S.name(r.star), note: S.TOPICS[S.by[r.star].t] + ' · ' + S.date(r.t), x: r, href: S.examUrl(r.star), away: true }); }));
+    }
+  };
+
+  /* ---- using it ---- */
+  var went = '';
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.r-pg a,.r-pg button'); if (!b) return;
+    went = b.closest('.r-ms') ? '.r-ms' : b.closest('.r-ts') ? '.r-ts' : '';
+    if (b.dataset.results === 'start') Run.start(S.task(b.dataset.k, b.dataset.s).run);
+    if (b.dataset.rate) setTimeout(function () { var fresh = document.createElement('div'); fresh.innerHTML = page(at.v, at.t); document.querySelector('.r-ms').innerHTML = measures(); document.querySelector('.r-ts').innerHTML = topics(); b.closest('.r-rt').querySelector('.d-conf').outerHTML = D.track('conf', b.dataset.rate * 20); document.querySelector('.r-hd').outerHTML = fresh.querySelector('.r-hd').outerHTML; ready(); });
+  });
+  /** On a phone the topics are one row that slides, so bring the one chosen into view. */
+  function ready() { var n = document.querySelector('.r-ts'), a = n && n.querySelector('[aria-current]'); if (a) n.scrollLeft = a.offsetLeft - 14; }
+  addEventListener('hashchange', function () { if (!/^#results/.test(location.hash)) return; ready(); var a = went && document.querySelector(went + ' [aria-current]'); if (a) a.focus({ preventScroll: true }); went = ''; });
+  addEventListener('DOMContentLoaded', ready);
+  return { page: page };
+})();

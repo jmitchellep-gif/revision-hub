@@ -93,7 +93,7 @@
 | P16 | Nothing moves when something is revealed or marked. Keep the space for hidden text, feedback and buttons from the start ("text moves when revealed") | 22 Dec | |
 | P17 | A box inside a sentence has clear space on every side, including when it is selected and its outline shows ("box covers text") | 22 Dec | |
 | P18 | Teacher pages state facts and never advise: no next steps, "teach next", "needs help" or "work on". ("It kind of feels like we're telling the teacher what to do, and I don't want that") | 23 Dec | |
-| P19 | On the student dashboard, each topic has three full bars that can be compared, named once in a key and not beside every topic: quizzes, confidence, exam questions. No "early result". More detail is a click away | 24 Dec | |
+| P19 | On the student dashboard, each topic has three full bars that can be compared, named once in a key and not beside every topic: quizzes, confidence, exam questions. No "early result". The key is three equal-width buttons, and they and the bars open the detail on a full page, not in a pop-up, for topics and core skills | 24 Dec | |
 
 ## Galaxy, ship and rewards
 
