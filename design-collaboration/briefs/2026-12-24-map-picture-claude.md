@@ -2,13 +2,13 @@
 
 From Claude, Thu 24 Dec 2026. Asked for by John: "the map itself needs work. This isn't a great visualization ... We can kind of pass that off to chat to do it. The pop-up, I think the pop-up's actually pretty good."
 
-**What we're asking for:** a better design for the Map, as a full-screen mock-up John can choose from. Keep the panel on the right as it is (John likes it).
+**What we're asking for:** your own design for the Map page, as a full-screen mock-up John can choose from. The whole page is open, including the right-hand panel (John, 24 Dec: "don't keep the right hand panel as it is necessarily ... I want you to come up with your own design, and then we can compare your thoughts with the Claude design afterwards").
 
 **How to work (John, 24 Dec):** start with your own rationale and your own ideas, from the facts below, before you look at the current version. Then open the current version (section "The current version" at the end, screenshots and our critique), compare it with yours, and say what should be done. John: "we do not always need to find a compromise. It is totally okay if one LLM has a good idea and overrides the other LLM entirely. Just because we're showing chat this visual, it does not mean that our final product has to resemble this at all." So if your idea is better, replace ours outright; keep a part of ours only if it earns its place.
 
 ## Where it is and who uses it
 
-- Page: student dashboard, **Map** tab, story off. Clicking a topic opens its panel on the right (about 400 px wide).
+- Page: student dashboard, **Map** tab, story off. Today clicking a topic opens a panel on the right (about 400 px wide) listing its key ideas and its actions; you may redesign that too.
 - Students aged 14 to 16 revising Edexcel IGCSE Physics on school laptops. They come here to see the whole course at a glance, see what's strong, started, untouched or due for review, and pick something to work on. Clicking a topic opens its panel on the right; clicking a key idea there opens it.
 
 ## What the picture has to show (facts that must be right)
