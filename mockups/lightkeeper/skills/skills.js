@@ -108,7 +108,7 @@
   }
   /** the student's answer as shown back to them, with the unit once */
   const withUnit = (v, u) => v + (/^[%°]$/.test(u) ? u : u ? ' ' + u : '');   // 80%, 48.8°, 12 V
-  function shown(it, a) { if (it.type === 'place') return it.shown(a); const r = readAns(a, it.unit); return !r ? String(a) : withUnit(it.exact ? r.n : it.id && CHECKS.fmt ? CHECKS.fmt(r.v) : num(r.v), r.typed || it.unit); }
+  function shown(it, a) { if (it.type === 'place') return it.shown(a); const r = readAns(a, it.unit); return !r ? String(a) : withUnit(it.exact ? r.n : it.id && CHECKS.fmt ? CHECKS.fmt(r.v) : num(r.v), r.typed && !r.unitOk ? r.typed : it.unit); }   // an accepted unit in its printed form (kg/m^3 shows as kg/m³)
   /** the right answer with its unit; a Skill check writes big numbers in groups of three */
   function ans(it) { return withUnit(it.exact || (it.id && CHECKS.fmt ? CHECKS.fmt(it.answer) : num(it.answer)), it.unit); }
   function wrongUnit(it, a) { const r = readAns(a, it.unit); return !!r && !r.unitOk; }
