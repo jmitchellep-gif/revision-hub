@@ -11,7 +11,8 @@ def _svg(name,h,title,body):
 <radialGradient id="{name}n" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E9EFF8"/><stop offset=".55" stop-color="{N}"/><stop offset="1" stop-color="#5F7699"/></radialGradient>
 <radialGradient id="{name}e" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CCBF2"/><stop offset=".6" stop-color="{E}"/><stop offset="1" stop-color="#004C78"/></radialGradient>
 <marker id="{name}a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{INK}"/></marker></defs>'''
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 {h}" role="img" aria-label="{title}" font-family="inherit" font-size="20" fill="{INK}">{defs}{body.replace("@",name)}</svg>'
+    tall=' class="tall"' if h>=280 else ''  # printed larger, so its labels stay readable
+    return f'<svg{tall} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 {h}" role="img" aria-label="{title}" font-family="inherit" font-size="20" fill="{INK}">{defs}{body.replace("@",name)}</svg>'
 def t(x,y,s,a='start',c=INK,w=400,z=20): return f'<text x="{x}" y="{y}" text-anchor="{a}" fill="{c}" font-weight="{w}" font-size="{z}">{s}</text>'
 def line(x1,y1,x2,y2,c=LINE,w=1.6,x=''): return f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{c}" stroke-width="{w}" fill="none" {x}/>'
 def arrow(x1,y1,x2,y2,c=INK,w=2.2): return line(x1,y1,x2,y2,c,w,'marker-end="url(#@a)"')
@@ -80,7 +81,7 @@ def tidy(s):
     s=s.replace('J/kg °C','J/kg\u00a0°C')
     s=re.sub(r'\bX-ray','X‑ray',s)
     s=re.sub(r'(arbon|ranium)-(\d)','\\1‑\\2',s)
-    return re.sub(r'(\d) (?=(?:A|V|Ω|mA|kV|C|J|kJ|W|kW|kN|mN|s|ms|minutes|hours|N|kg|g|m|cm|mm|Hz|kHz|Bq|cm³|m³|m²|m/s|m/s²|°C|K|Pa|kPa)(?![A-Za-z]))','\\1\u00a0',s)
+    return re.sub(r'(\d) (?=(?:A|V|Ω|mA|kV|C|J|kJ|W|kW|kN|mN|s|ms|minutes|hours|days|nm|km|km/s|N|kg|g|m|cm|mm|Hz|kHz|Bq|cm³|m³|m²|m/s|m/s²|°C|K|Pa|kPa)(?![A-Za-z]))','\\1\u00a0',s)
 def write(topic,name,S,file,points):
     """checks: every specification point is covered, and every mistake comes from a released exam part"""
     idx={r['part_id']:r['in_student_bank'] for r in csv.DictReader(open(ROOT+'/data/exam/parts_index.csv'))}

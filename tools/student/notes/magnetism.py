@@ -58,7 +58,7 @@ S.append(dict(star='S48',definitions=[
  diagrams=[dia(1,'hand','The left-hand rule'),dia(3,'motor','A d.c. motor'),dia(4,'speaker','A loudspeaker, cut through the middle')],
  mistakes=[m('A motor turns because its coil cuts field lines and a voltage is induced.','That is a generator. In a motor, the field of the <b>current</b> interacts with the field of the <b>magnet</b>, which gives a force.','IG-PH-1P-1906-Q10bi'),
  m('“There is a force on the coil, so it turns”, and nothing more.','The forces on opposite sides of the coil are in <b>opposite directions</b>.','IG-PH-1P-2201-Q12bi'),
- m('Use more coils or a bigger magnet to get a larger force.','Use more <b>turns</b> on the coil or a <b>stronger</b> magnet.','IG-PH-1P-2206-Q12c'),
+ m('Use a bigger magnet to get a larger force.','Use a <b>stronger</b> magnet, or more <b>turns</b> on the coil.','IG-PH-1P-2206-Q12c'),
  m('“Use a.c. to make the wire vibrate”, and nothing more.','Finish the reason: a.c. keeps <b>changing direction</b>, so the force does too.','IG-PH-1P-2001-R-Q12biv')]))
 S.append(dict(star='S49',definitions=[
  d('induction','Electromagnetic induction','What is electromagnetic induction?','A voltage is induced in a conductor when it cuts magnetic field lines, or when the magnetic field through it changes.')],
@@ -83,7 +83,7 @@ S.append(dict(star='S50',definitions=[],formulas=[],
 S.append(dict(star='S79',only=P,definitions=[],
  formulas=[f('Vₚ ÷ Vₛ = Nₚ ÷ Nₛ','p primary, s secondary, N turns'),f('Vₚ × Iₚ = Vₛ × Iₛ','if 100% efficient')],
  notes=[n('6.17P','A transformer has two coils on an <b>iron core</b>. The input is the primary coil and the output is the secondary coil. A <b>step-up</b> transformer has more turns on the secondary coil, so it increases the voltage. A <b>step-down</b> transformer has fewer, so it decreases the voltage.'),
- n('6.17P','The alternating current in the primary coil produces a <b>changing magnetic field</b>. The iron core carries this field through the secondary coil. The changing field induces an alternating voltage across the secondary coil.'),
+ n('6.17P','The alternating current in the primary coil produces a <b>changing magnetic field</b>. The iron core <b>strengthens</b> the field and links the two coils, so the changing field cuts the secondary coil. This induces an alternating voltage across the secondary coil.'),
  n('6.18P','A step-up transformer at the power station increases the voltage, which <b>decreases the current</b> in the cables. A smaller current heats the cables less, so <b>less energy is wasted</b>. Step-down transformers then decrease the voltage, so it is safer to use in homes.'),
  n('6.1 6.20P','A transformer cannot give out more power than it takes in. If it is 100% efficient, input\u00a0power = output\u00a0power, in watts (W). So when the voltage goes up, the current goes down.')],
  diagrams=[dia(0,'transformer','A step-up transformer'),dia(2,'grid','Sending electricity over long distances')],
