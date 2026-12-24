@@ -18,7 +18,7 @@
 var LOG = 'CosmosLog';
 var LOG_HEAD = ['Saved at', 'Event ID', 'Student email', 'Done at', 'What', 'Star', 'Spec points', 'Item', 'Score', 'Max', 'Marked by', 'Level', 'Details'];
 var KINDS = ['Star check', 'Exam question', 'Topic review', 'Lab check', 'Diagnostic test', 'Mixed practice'];
-var SKILL_KINDS = ['Skill learn', 'Skill test'];   // core skills: kept apart from the stars, so they never light one
+var SKILL_KINDS = ['Skill learn', 'Skill test'];   // core skills before 24 Dec: kept, but they never light a star. Core skill stars save the same kinds as any other star
 var SKILL_ID = /^S[1-4]\.[1-9][0-9]?$/;            // S2.6 is a skill point; S26 is a star
 var FEEDBACK = 'Feedback';      // what students send from the Feedback box, one row each. Made by the first one that arrives
 var FEEDBACK_HEAD = ['Saved at', 'Event ID', 'Student email', 'Sent at', 'About', 'Question or page ID', 'Where, in words', 'Reasons', 'What they said', 'Page', 'Screen', 'Done'];
@@ -116,10 +116,16 @@ function examResults_() {
   return out;
 }
 
-function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], profile: {}, set: {}, targets: [], tests: {}, learned: [], lost: {}, last: 0, end: '' }; }
+function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], core: [], profile: {}, set: {}, targets: [], tests: {}, learned: [], lost: {}, last: 0, end: '' }; }
 
 /** The star an old id belongs to now: S54 became part of S52. */
 function starNow_(id) { return COSMOS_JOINED[id] || id; }
+
+/** A core skill star, K1 to K15. The same rules as a topic star, but kept in a list of its own. */
+function isCore_(id) { return /^K[0-9]+$/.test(id); }
+
+/** The star an event is about, if there is one and it's on the student's course. */
+function starFor_(id, student) { id = starNow_(String(id)); return COSMOS_STARS.concat(COSMOS_CORE).filter(function (s) { return s.id === id && (!s.route || s.route === student.route); })[0]; }
 
 /** Add one log row to what is known about its student. Rows can arrive late from another laptop, so the newest "Done at" wins, not the last row. */
 function apply_(u, r) {
@@ -157,7 +163,7 @@ function apply_(u, r) {
     // answers stay in the Sheet: no page needs them, so they never slow an opening or reach the teacher view
     if (extra.asked) res.asked = extra.asked.map(function (a) { return a.slice(0, 2); });
     if (extra.parts) res.parts = extra.parts.map(function (a) { return a.slice(0, 3); });
-    u.results.push(res);
+    (isCore_(res.star) ? u.core : u.results).push(res);
   }
 }
 
@@ -308,7 +314,7 @@ function studentLog_(email) {
   if (kept && kept.rows === last) return kept.u;
   if (kept) try {
     u = kept.u;
-    u.results.concat(u.skills, u.learned).forEach(function (r) { had[r.id] = 1; });
+    u.results.concat(u.skills, u.core, u.learned).forEach(function (r) { had[r.id] = 1; });
     sh.getRange(kept.rows + 1, 1, last - kept.rows, LOG_HEAD.length).getValues().forEach(function (r) {
       if (low_(r[2]) !== email) return;
       u.end = String(r[1]);
@@ -372,6 +378,7 @@ function start_(s, u, exams, site, readOnly) {
   out.set = u.set;
   out.results = u.results;
   out.skills = u.skills || [];
+  out.core = u.core;
   out.learned = u.learned;
   out.lost = Object.keys(u.lost).map(function (k) { var x = u.lost[k]; return { part: k, star: x.star, why: x.why, by: x.by, fix: x.fix, t: x.t }; });
   out.tests = Object.keys(u.tests).map(function (k) { var x = u.tests[k]; return { id: k, topic: x.topic, date: x.date, t: x.t, gone: x.gone }; });     // past ones too
@@ -534,7 +541,7 @@ function addToCopies_(by, had, last, from, ids, add) {
     var kept = whole_(had[FORMAT + 'work:' + email]), seen = Object.create(null);
     if (!kept || latest[email] > kept.rows) return;      // it missed a row
     if (kept.rows < from - 1 && kept.rows < last || kept.rows > last || kept.rows >= from && String(ids[kept.rows - from][0]) !== kept.end) return;      // too old to tell, or the log was changed by hand
-    kept.u.results.concat(kept.u.skills, kept.u.learned).forEach(function (r) { seen[r.id] = 1; });
+    kept.u.results.concat(kept.u.skills, kept.u.core, kept.u.learned).forEach(function (r) { seen[r.id] = 1; });
     by[email].forEach(function (r) { if (!seen[r[1]]) apply_(kept.u, r); });
     kept.u.end = by[email][by[email].length - 1][1]; kept.end = add[add.length - 1][1]; kept.rows = last + add.length;
     pieces_(FORMAT + 'work:' + email, kept, all);
@@ -578,7 +585,7 @@ function row_(e, student, now) {
   var row = [new Date(now), String(e.id), student.email, new Date(t), '', '', '', '', '', '', '', '', ''];
   if (e.type === 'rating') {
     var known = Object.create(null);
-    COSMOS_STARS.forEach(function (s) { s.pts.forEach(function (p) { known[p] = 1; }); });
+    COSMOS_STARS.concat(COSMOS_CORE).forEach(function (s) { s.pts.forEach(function (p) { known[p] = 1; }); });
     var pts = (Array.isArray(e.pts) ? e.pts : []).filter(function (p) { return known[p]; });
     if (!pts.length || [0, 1, 2, 3, 4, 5].indexOf(e.level) < 0) return null;
     row[4] = 'Rating'; row[6] = pts.join(' '); row[11] = e.level;
@@ -596,7 +603,7 @@ function row_(e, student, now) {
   }
   // a finished Learn lesson: its star and when, nothing else
   if (e.type === 'lesson') {
-    var on = COSMOS_STARS.filter(function (s) { return s.id === starNow_(String(e.star)) && (!s.route || s.route === student.route); })[0];
+    var on = starFor_(e.star, student);
     if (!on) return null;
     row[4] = 'Lesson'; row[5] = on.id;
     return row;
@@ -634,7 +641,7 @@ function row_(e, student, now) {
     return row;
   }
   if (e.type === 'result') {
-    var star = COSMOS_STARS.filter(function (s) { return s.id === starNow_(String(e.star)) && (!s.route || s.route === student.route); })[0];
+    var star = starFor_(e.star, student);
     var got = Number(e.got), of = Number(e.of);
     if (!star || KINDS.indexOf(e.kind) < 0 || !(of > 0 && of <= 200) || !(got >= 0 && got <= of)) return null;
     var part = String(e.part || '');

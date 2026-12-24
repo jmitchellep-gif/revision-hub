@@ -40,6 +40,9 @@
   /** The star an old id belongs to now (stars.js). */
   function starNow(id) { return window.LK_STAR ? LK_STAR(id) : id; }
 
+  /** A core skill star, K1 to K15 (skill-stars.js): the same rules, saved in lk-skills-results and kept apart from the topic stars. */
+  function isCore(id) { return /^K\d+$/.test(id); }
+
   /** A lab can cover a star that isn't on a Double Award student's course: that result is not for the Sheet. */
   function onRoute(id) {
     var s = (window.LK_STARS_ALL || []).filter(function (x) { return x.id === id; })[0], m = meta();
@@ -209,13 +212,13 @@
       if (Array.isArray(r.asked)) o.asked = r.asked.filter(Array.isArray).map(function (a) { return [txt(a[0]), a[1] ? 1 : 0]; });
       if (Array.isArray(r.parts)) o.parts = r.parts.filter(Array.isArray).map(function (a) { return [txt(a[0]), Number(a[1]) || 0, Number(a[2]) || 0]; });
       return o;
-    }, rows = function (l) { return (Array.isArray(l) ? l : []).map(row).filter(function (r) { return /^S[0-9.]+$/.test(r.star) && r.t > 0 && r.of > 0 && r.got >= 0; }); };
-    Object.keys(d.ratings || {}).forEach(function (p) { var l = Number(d.ratings[p]); if (/^P\d+\.\d+$/.test(p) && l >= 1 && l <= 5) rate[p] = l; });
+    }, rows = function (l) { return (Array.isArray(l) ? l : []).map(row).filter(function (r) { return /^[SK][0-9.]+$/.test(r.star) && r.t > 0 && r.of > 0 && r.got >= 0; }); };
+    Object.keys(d.ratings || {}).forEach(function (p) { var l = Number(d.ratings[p]); if (/^(P\d+|S[1-4])\.\d+$/.test(p) && l >= 1 && l <= 5) rate[p] = l; });
     var tests = function (l) { return (Array.isArray(l) ? l : []).map(function (x) { return { id: txt(x.id), topic: Number(x.topic), date: txt(x.date), t: Number(x.t) || 0, gone: x.gone === true }; })
       .filter(function (x) { return x.id && x.topic >= 0 && x.topic <= 8 && /^\d{4}-\d{2}-\d{2}$/.test(x.date); }); };
     var times = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { r[txt(k)] = Number(o[k]) || 0; }); return r; };
-    return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), exams: rows(d.exams), tests: tests(d.tests),
-      learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^S\d+$/.test(x.star) && x.t > 0; }),
+    return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), core: rows(d.core), exams: rows(d.exams), tests: tests(d.tests),
+      learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^[SK]\d+$/.test(x.star) && x.t > 0; }),
       lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false } };
   }
@@ -231,14 +234,14 @@
     raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0 }));
     list('queue').forEach(function (e) { e.tab = tab(); keep('queue', e); });      // left by a tab that closed: this one sends it now (twice does no harm)
     list('refused').forEach(function (e) { e.tab = tab(); if (keep('queue', e)) drop('refused', e.id); });
-    var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), st = d.student, have = {}, tests = {};
+    var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), core = d.core.slice(), st = d.student, have = {}, tests = {};
     d.tests.forEach(function (x) { tests[x.id] = x; });
     var lost = {}; d.lost.forEach(function (x) { lost[x.part] = x; });
     var learned = d.learned.slice(); learned.forEach(function (x) { have[x.id] = 1; });
-    res.concat(skills).forEach(function (r) { have[r.id] = 1; });
+    res.concat(skills, core).forEach(function (r) { have[r.id] = 1; });
     list('queue').forEach(function (e) {           // work not yet in the Sheet still counts on this screen, unless the Sheet has newer
       if (e.type === 'rating') e.pts.forEach(function (p) { if (d.rated[p] > e.t) return; if (e.level) rate[p] = e.level; else delete rate[p]; });
-      else if (e.type === 'result' && !have[e.id]) { e.star = starNow(e.star); (/^Skill /.test(e.kind) ? skills : res).push(e); }
+      else if (e.type === 'result' && !have[e.id]) { e.star = starNow(e.star); (/^Skill /.test(e.kind) ? skills : isCore(e.star) ? core : res).push(e); }
       else if (e.type === 'lesson') { if (!have[e.id]) learned.push({ id: e.id, star: starNow(e.star), t: e.t }); }
       else if (e.type === 'lost') (e.list || []).forEach(function (x) { if (!lost[x.part] || !(lost[x.part].t > e.t)) lost[x.part] = { part: x.part, star: starNow(x.star), why: x.why, by: x.by, fix: x.fix, t: e.t }; });
       else if (e.type === 'test') { if (!tests[e.test] || !(tests[e.test].t > e.t)) tests[e.test] = { id: e.test, topic: e.topic, date: e.date, t: e.t, gone: e.gone === true }; }
@@ -252,6 +255,7 @@
     });
     Object.keys(by).forEach(function (k) { raw.set('hub:lk-' + k + '-results', JSON.stringify(by[k])); });
     putSkills(skills);
+    if (core.length) raw.set('hub:lk-skills-results', JSON.stringify(skills.concat(core).sort(function (a, b) { return a.t - b.t; })));
     raw.set('hub:lk-learned', JSON.stringify(learned.sort(function (a, b) { return a.t - b.t; })));
     raw.set('hub:lk-lost', JSON.stringify(Object.keys(lost).map(function (p) { return lost[p]; })));
     raw.set('hub:lk-tests', JSON.stringify(Object.keys(tests).filter(function (i) { return !tests[i].gone; }).map(function (i) { return { id: i, topic: tests[i].topic, date: tests[i].date }; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })));
@@ -284,13 +288,14 @@
     var out = [];
     for (var i = 0; i < SS.length; i++) if (/^hub:lk-.+-results$/.test(SS.key(i))) out = out.concat(raw.json(SS.key(i), []));
     out.forEach(function (r) { r.star = starNow(r.star); });
-    return out.filter(function (r) { return r.id && r.star && !/^Skill /.test(r.kind); });    // skill points (S2.6) are not stars (S26)
+    return out.filter(function (r) { return r.id && r.star && !isCore(r.star) && !/^Skill /.test(r.kind); });    // skill points (S2.6) are not stars (S26)
   }
   function read() {
     var m = meta(), p = raw.json('hub:lk-profile', {}), R = raw.json('hub:lk-rate5', {}), res = results().concat(m.exams || []), now = Date.now() + (m.skew || 0);
     var stars = (window.LK_STARS_ALL || []).filter(function (s) { return !s.route || s.route === m.student.route; });
     var state = CosmosStars.all(stars, res, R, p.target, now, m.student.exam);
-    return { student: m.student, target: p.target || null, stars: stars, ratings: R, results: res, state: state, steps: CosmosStars.nextSteps(stars, state, now) };
+    var core = window.LK_SKILL_STARS || [], done = raw.json('hub:lk-skills-results', []).filter(function (r) { return isCore(r.star); });
+    return { core: { stars: core, results: done, state: CosmosStars.all(core, done, R, p.target, now, m.student.exam) }, student: m.student, target: p.target || null, stars: stars, ratings: R, results: res, state: state, steps: CosmosStars.nextSteps(stars, state, now) };
   }
   // pages whose numbers are still made up: a signed-in student goes to the hub's own Home instead
   var MADE_UP = /\/(home-7|home-plain|index|planner|rocket|moment|task-demo|map|artefact|book-open|quote-cards|finished-arms)\.html$/;

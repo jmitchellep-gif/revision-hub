@@ -359,6 +359,14 @@ test('a simulation test can say which points went wrong, and the made-up student
   assert.deepEqual(J(save([e], null)).saved, [e.id]); assert.deepEqual(J(g.api_start(null)).results.find(r => r.id === e.id).miss, [e.miss[0]]);
   F.as('teacher@example.test'); const all = g.api_class('').stars.reduce((n, s) => n.map((x, i) => x + s.stages[i]), [0, 0, 0, 0]); console.log('     stages ' + all); all.forEach(n => assert.ok(n > 5));
 });
+test('core skill stars: 15 of them, judged by the same rules, kept apart from the topic stars', () => {
+  F.as(A); const d = () => J(g.api_start(null)), was = d().results, t = Date.now(), core = J(g.COSMOS_CORE), k3 = core[2]; assert.deepEqual([core.length, k3.id, k3.n, core.reduce((n, s) => n + s.pts.length, 0)], [15, 'K3', 'Rearranging', new Set(core.flatMap(s => s.pts)).size]);
+  assert.deepEqual(core.map(s => s.id), Array.from({ length: 15 }, (_, i) => 'K' + (i + 1))); assert.equal(core[7].n, 'Drawing graphs');
+  const e = { id: id(), t, type: 'result', star: 'K3', part: 'K3', kind: 'Star check', got: 9, of: 10, auto: true, asked: [['S1.10-to', 1, '2']] };
+  const les = { id: id(), t, type: 'lesson', star: 'K3' }, rate = { id: id(), t, type: 'rating', level: 4, pts: [k3.pts[0]] }; assert.deepEqual(J(save([e, les, rate, { ...e, id: id(), star: 'K16' }], null)).saved, [e.id, les.id, rate.id]);
+  for (const quick of [true, false]) { if (!quick) F.dropCache(); const x = d(); assert.deepEqual(x.results, was); assert.deepEqual(x.core.map(r => [r.star, r.got, r.asked]), [['K3', 9, [['S1.10-to', 1]]]]); assert.equal(x.ratings[k3.pts[0]], 4); assert.ok(x.learned.some(l => l.star === 'K3')); assert.equal(g.CosmosStars.all(core, x.core, x.ratings, 6, t + 1).K3.stage, 3); }
+  F.as('teacher@example.test'); assert.equal(g.api_student(A).marks[0].pct, g.marks_(was)[0].pct);
+});
 test('the website and the Sheet agree on the star list', () => {
   const w = { location: { search: '' }, localStorage: { getItem: () => null } }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../mockups/lightkeeper/stars.js'), 'utf8'), w);
   assert.deepEqual(J(g.COSMOS_STARS).map(s => [s.id, s.pts, s.route || '']), J(w.LK_STARS_ALL).map(s => [s.id, s.pts, s.route || '']));

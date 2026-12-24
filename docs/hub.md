@@ -69,7 +69,13 @@ The script keeps an answer only if it holds a digit, is 24 characters or fewer a
 
 To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to its topic's results list in localStorage, as the Star check page does. `kind` must be in `KINDS` in `Code.js`; the labs use `Lab check`, through `sims/lab-results.js`.
 
-**Core skills are kept apart from the stars.** `skills/skills.js` saves `Skill learn` and `Skill test` rows for skill points (S2.6 is a skill point, S26 is a star). In CosmosLog the Star column stays empty and the skill point goes under Spec points. They come back as a separate list, `skills`, so they never count towards a star. The teacher view doesn't show them yet.
+**The 15 core skill stars** (John, 24 Dec: "we'll have the same rule") are K1 to K15, with the same rules as any star.
+
+- **The list:** `mockups/lightkeeper/skill-stars.js` (`LK_SKILL_STARS`) and `COSMOS_CORE` on the Google side. Both are made from `data/skill-spec-points.csv` by `node hub/tools/make-star-list.js`; don't edit them. The number is the topic's in the rungs, so rung 8.3 is on K8. `pts` are skill points: S1.3 is a skill point, S13 is a topic star.
+- **A check** is a row in `lk-skills-results`: `{id, t, star: "K8", kind: "Star check", got, of, auto: true, asked}`, with `of` 10 for the Check and 5 for a quick check. Question ids start with the skill point (`S1.10-to`), so `asked` shows how each point is going.
+- **A finished Learn section** goes in `lk-learned` with the K id. **Confidence** in a skill point goes in `lk-rate5` with its id.
+- They come back in their own list, so they never mix with the 81 topic stars or the Star check percentage. `COSMOS_HUB.read().core` gives `{stars, results, state}` on a page that loads `skill-stars.js`. The teacher view doesn't show them yet.
+- Rows from before 24 Dec (`Skill learn`, `Skill test`) stay in the Sheet and light nothing.
 
 ## Feedback
 
@@ -160,7 +166,7 @@ Thu 24 Dec 2026, by John: 30 made-up students at once, on the version now live (
 ## Not done yet
 
 - Real student sign-in still has to be tried on Google, and the 30-at-once test run again once group saving is on.
-- **Load together, then John deploys at the same sitting:** the 24 Dec star rules (until then the teacher view and the website can show different stages), group saving, Feedback, finished lessons, exam parts in papers, answers, reasons for lost marks and corrections still to do. **Straight after deploying, run `forgetCopies` once** (script editor, choose it in the list at the top, Run): copies made between loading and deploying can miss work saved in between. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
+- **Load together, then John deploys at the same sitting:** the 15 core skill stars, the 24 Dec star rules (until then the teacher view and the website can show different stages), group saving, Feedback, finished lessons, exam parts in papers, answers, reasons for lost marks and corrections still to do. **Straight after deploying, run `forgetCopies` once** (script editor, choose it in the list at the top, Run): copies made between loading and deploying can miss work saved in between. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
 - **Going back to version 7 after that deploy** is safe for marks and stages, but not tidy: it would show lessons and lost-marks rows as empty results, and send students' own saved answers to their page and the teacher view. Better to fix and deploy again.
 - The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the hub's Home.
 - Teachers can't yet read or change marks on students' written answers.
