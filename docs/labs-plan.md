@@ -193,11 +193,13 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - Changed for every lab except Radioactivity: Learn's "right first time" no longer counts a second try; `APART` in `core/star-tests.js` can name a whole family of quiz questions (S23-10) or one version (S23-10b).
 - Known: at 0.5 Hz the wavelength arrow moves between crests, troughs and the middle line, because only one wave fits.
 
-## Wave basics, new version (preview, 24 Dec 2026)
+## Wave basics, new version (LIVE 25 Dec 2026)
 
-John, 24 Dec: the Radioactivity Lab is good and the other simulations "are nowhere near good enough yet". Get one right, then copy the format. This is that one: `waves-lab-preview.html#sim=wav` (`waves/wave-basics.js`, pictures in `waves/wave-bench.js`). The live Waves Lab is unchanged until he says yes.
+**John, 24 Dec 20:21Z: "very, very good to start with"**, except that the names "suddenly disappear in one place and reappear somewhere else". Fixed: names stay still while the wave passes (rule for every simulation: a name never jumps; it stays put, rides on what it names, or fades). The wavelength is marked between two places that move in step. A fresh reviewer cleared the physics; its 18 points are dealt with. `waves/basics.js` is the old version, no longer loaded.
 
-The format, to copy to the other simulations once he agrees:
+John, 24 Dec: the Radioactivity Lab is good and the other simulations "are nowhere near good enough yet". Get one right, then copy the format. This is that one: `waves-lab-preview.html#sim=wav` (`waves/wave-basics.js`, pictures in `waves/wave-bench.js`). 
+
+The format, to copy to the other simulations:
 - One scene fills the lab bench. No boxes round the picture. A graph opens under the picture, lined up with it, only when chosen.
 - Things move by dragging in the picture (the amber marker, two measuring lines). A small tag with ↔ and the value shows what can be dragged.
 - Measure and Slow are buttons above the picture, as ×1, ×10 and ×60 are in Penetration.

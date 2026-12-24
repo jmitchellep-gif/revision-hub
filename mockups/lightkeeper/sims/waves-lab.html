@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="core/phone.css">
 <link rel="stylesheet" href="core/phone-check.css">
 <style>.ovbox .tiles.w4{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.ovbox .tiles.w2{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.ovbox .tiles.one1{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.ovbox .tiles.w4 .tile,.ovbox .tiles.w2 .tile{white-space:normal;text-align:center;line-height:1.1;min-height:32px;padding:3px 4px}.ovbox .tiles.w4 .tile::before,.ovbox .tiles.w2 .tile::before{display:none}.oneS{display:grid;gap:4px}.twoS{display:grid;grid-template-columns:1fr 1fr;gap:16px}</style>
+<style>/* the new Wave basics uses the Radioactivity Lab's wider text */@media (min-width:761px){.main{grid-template-columns:122px minmax(0,1fr) 316px}#rail .tile span{font-size:.92rem !important;line-height:1.08 !important}#rail .tile{min-height:47px !important;gap:1px !important;padding:3px !important}#rail .tile svg{display:block !important;width:18px;height:18px}.xrow{display:grid !important;grid-template-columns:.8fr 1.1fr .8fr;gap:6px}.xrow .xb{white-space:normal !important;min-width:0;padding:4px 5px;line-height:1.15}}@media (max-width:760px){#rail{grid-template-columns:repeat(3,minmax(0,1fr)) !important}#pop .pbox{zoom:1 !important}.stage-bar #playBtn{min-width:0;flex:1 1 112px;padding-left:6px;padding-right:6px}.stage-bar .sb-sp{display:none}.stage-bar #resetBtn{padding-left:9px;padding-right:9px}}.ovbox .tiles.w4 .tile{font-size:.9rem;letter-spacing:-.025em;padding:3px 1px}.wbpic svg{display:block;width:100%;max-width:280px;height:auto;margin:2px auto 8px}</style>
 </head>
 <body>
 <div class="app">
@@ -60,10 +61,13 @@ try{ const r = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1] || loca
 window.LAB_DEF = {id:'waves', title:'Waves Lab', version:1, topic:'waves', letters:{wav:'B', weq:'E', dop:'F', ray:'G', rix:'H', tir:'J', ems:'K', emu:'O', hea:'V', osc:'W'}, starsOf:{}, physicsOnly:['S73', 'S74']};
 </script>
 <script src="core/labs.js"></script>
+<script>/* the Radioactivity Lab's text and colours, in place of the narrow capitals */
+delete document.documentElement.dataset.look; FONT = FONT.replace('"Barlow Lab",', '');</script>
 <script src="core/plot.js"></script>
 <script src="electricity/circuits.js"></script>
 <script src="waves/common.js"></script>
-<script src="waves/basics.js"></script>
+<script src="waves/wave-bench.js"></script>
+<script src="waves/wave-basics.js"></script>
 <script src="waves/equations.js"></script>
 <script src="waves/doppler.js"></script>
 <script src="waves/rays.js"></script>
@@ -79,6 +83,9 @@ window.LAB_DEF = {id:'waves', title:'Waves Lab', version:1, topic:'waves', lette
 <script src="core/phone.js"></script>
 <script src="core/phone-check.js"></script>
 <script src="core/equations.js"></script>
+<script>/* short names in the side list, as in the Radioactivity Lab. The full name is the star's name */
+{ const N = {weq:'Equations', dop:'Doppler', ray:'Light and sound', rix:'Refraction', tir:'Total reflection', ems:'EM spectrum', emu:'Uses and dangers', hea:'Hearing', osc:'Oscilloscope'}, old = renderRail;
+  renderRail = () => { old(); for(const b of document.querySelectorAll('#rail .tile')){ const n = N[b.dataset.sim]; if(n){ b.title = b.querySelector('span').textContent; b.querySelector('span').textContent = n; } } }; }</script>
 <script>labStart(['wav', 'weq', 'dop', 'ray', 'rix', 'tir', 'ems', 'emu', 'hea', 'osc']);</script>
 <script src="../feedback.js"></script><script src="core/feedback-here.js"></script>
 <script src="core/back.js" data-topic="waves" data-name="Waves"></script>

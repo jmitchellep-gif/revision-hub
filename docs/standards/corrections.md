@@ -24,6 +24,7 @@
 | F8 | The right answer to a challenge is not at the end of a slider; there is room to miss both ways | 23 Dec | |
 | F9 | If changing a setting restarts a run, that is obvious. In the labs the settings are put away during a run, with Reset in their place | 23 Dec | |
 | F10 | Things in one picture share one viewpoint and one style: no counter seen at an angle on a bench seen side on, no grey shaded parts beside flat outlined ones | 24 Dec |
+| F11 | A name in a moving picture never vanishes in one place and comes back in another (Amplitude and Wavelength on Wave basics). It stays still, rides on what it names, or fades | 24 Dec |
 
 ## Text and working
 
