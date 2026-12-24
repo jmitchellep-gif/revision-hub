@@ -298,3 +298,4 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 }
 @media (max-width:760px){ .copts.vals.row:has(>.copt:nth-child(4)) .copt{padding-inline:4px;gap:4px;flex-wrap:nowrap;white-space:nowrap} .copts.vals.row:has(>.copt:nth-child(4)) .copt .cmk{margin-left:2px} }
 @media (min-width:761px){ .qitem.stack:has(.trio){display:flex;flex-direction:column;gap:12px} .qitem.stack:has(.trio) .trio{max-width:600px} }   /* in the marked results too, the three graphs take the row's width */
+@media (min-width:761px){ .qitem.stack:has(.trio) .copts.vals.row{width:600px;max-width:100%;gap:14px} }   /* results: each letter under its graph, whatever the feedback says */
