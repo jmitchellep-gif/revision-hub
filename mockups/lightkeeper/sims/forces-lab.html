@@ -1080,7 +1080,7 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 <script>
 /* Cosmos: a new demo student starts clean, and the route picked on the website sets Physics or Double Award */
 if(window.COSMOS_LAB){ COSMOS_LAB.fresh('physlabs.forces.'); COSMOS_LAB.fresh('physlabs.results'); }
-try{ const r = localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
+try{ const r = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1] || localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
 </script>
 <script>
 "use strict";
@@ -1709,7 +1709,7 @@ const awOpen = on => { $('#awMenu').classList.toggle('hidden', !on); $('#awCur')
 $('#awCur').addEventListener('click', e => { e.stopPropagation(); awOpen($('#awMenu').classList.contains('hidden')); });
 document.addEventListener('pointerdown', e => { if(!e.target.closest('#dblBtn')) awOpen(false); });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') awOpen(false); });
-$('#dblBtn').addEventListener('click', e => { const b = e.target.closest('[data-aw]'); if(!b) return; awOpen(false); const want = b.dataset.aw === 'dbl'; if(want === !!app.dbl) return; app.dbl = want; store('dbl', app.dbl); const s = app.sim; if(s && s.physOnly){ if(WALK) endWalk(); hidePop(); popAfter = null; app.playing = false; for(const o of [LRN, CHK, SAVED.learn, SAVED.check, PROG.learn, PROG.check]) delete o[s.id]; if(app.mode === 'learn' && s.learnSetup) s.learnSetup(); s.reset(); if(app.mode === 'learn') lrn(); saveProg(); } infoCache = null; renderAll(); if(s) s.draw(); });
+$('#dblBtn').addEventListener('click', e => { const b = e.target.closest('[data-aw]'); if(!b) return; awOpen(false); const want = b.dataset.aw === 'dbl'; if(want === !!app.dbl) return; app.dbl = want; store('dbl', app.dbl); { const u = new URL(location.href); if(u.searchParams.has('route')){ u.searchParams.set('route', want ? '4SD0' : '4PH1'); history.replaceState(null, '', u); } } const s = app.sim; if(s && s.physOnly){ if(WALK) endWalk(); hidePop(); popAfter = null; app.playing = false; for(const o of [LRN, CHK, SAVED.learn, SAVED.check, PROG.learn, PROG.check]) delete o[s.id]; if(app.mode === 'learn' && s.learnSetup) s.learnSetup(); s.reset(); if(app.mode === 'learn') lrn(); saveProg(); } infoCache = null; renderAll(); if(s) s.draw(); });
 function renderTop(){
   { const b = $('#dblBtn'); $('#awLab').textContent = app.dbl ? 'Double Award' : 'Physics'; for(const x of b.querySelectorAll('[data-aw]')) x.setAttribute('aria-pressed', String((x.dataset.aw === 'dbl') === !!app.dbl)); }
   $('#soundBtn').setAttribute('aria-pressed', app.sound); $('#soundBtn').innerHTML = ic(app.sound?'sound':'mute'); $('#soundBtn').setAttribute('aria-label', app.sound ? 'Sound on' : 'Sound off'); $('#soundBtn').title = app.sound ? 'Sound on' : 'Sound off';

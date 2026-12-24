@@ -6,7 +6,12 @@
   var a = document.createElement('a'); a.className = 'tool backstar'; a.id = 'homeLink'; a.href = h || home; a.title = 'Cosmos home';
   a.innerHTML = '<svg viewBox="0 0 16 16"><path d="M2 8l6-5.5L14 8M4 6.8V13.5h8V6.8"/></svg><span>Home</span>';
   back.before(a);
-  function show(){ if(!back.classList.contains('hidden')) return; back.href = '../topic/' + topic + '.html'; back.title = 'Back to ' + name; back.querySelector('span').textContent = name; back.classList.remove('hidden'); }
+  /* from the student website, the way back is its page for that star; with no star there is only Home. Not on the live Radioactivity Lab until John says yes */
+  var student = h && /\/student\//.test(h) && !/radioactivity-lab(\.html)?$/.test(location.pathname);
+  function toStudent(){ var at = back.getAttribute('href') || '', star = (/^\.\.\/topic\/.*#(S\d+)$/.exec(at) || [])[1];
+    if(star) back.href = h + '#star/' + star; else if(at.indexOf('#star/') < 0) back.classList.add('hidden'); }
+  if(student){ new MutationObserver(toStudent).observe(back, {attributes:true, attributeFilter:['href']}); toStudent(); }
+  function show(){ if(student || !back.classList.contains('hidden')) return; back.href = '../topic/' + topic + '.html'; back.title = 'Back to ' + name; back.querySelector('span').textContent = name; back.classList.remove('hidden'); }
   /* the lab fills in the star itself once it has started; without a star this names the topic */
   show(); var css = document.createElement('style'); css.textContent = '.backstar{text-transform:none !important;letter-spacing:0 !important;font-size:1rem;min-height:40px}@media (max-width:760px){.top .brand{flex:1 1 60%}#soundBtn{order:2}#homeLink,#backStar{order:3}.backstar span{max-width:56vw;overflow:hidden;text-overflow:ellipsis}}'; document.head.appendChild(css);
 })();
