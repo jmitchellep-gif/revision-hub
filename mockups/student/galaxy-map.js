@@ -18,11 +18,15 @@ window.GalaxyMap = (function () {
      spiral; beyond 150 image pixels nothing moves. */
   function arm(pts) { var L = [0]; for (var i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return { pts: pts, L: L, len: L[L.length - 1] }; }
   function at(a, d) { d = Math.max(0, Math.min(a.len, d)); var i = 1; while (i < a.L.length - 1 && a.L[i] < d) i++; var u = (d - a.L[i - 1]) / (a.L[i] - a.L[i - 1] || 1), p = a.pts[i - 1], q = a.pts[i]; return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, Math.atan2(q[1] - p[1], q[0] - p[0])]; }
+  var HUG = .2, CLEAR = 100; /* CLEAR: no arm point nearer the centre than this (image pixels), so the core spiral keeps a clear ring round it */
   function spots(topics) {
     var key = topics.map(function (T) { return T.ideas.map(function (x) { return x.id; }).join(','); }).join('|'); if (XYC.key === key) return XYC.xy;
     var xy = {}, TOP = topics.map(function (T) { var A = arm(ARMS[T.t - 1] || []); return { arm: A, nodes: T.ideas.map(function (x, j) { return { s: { id: x.id }, j: j, x: 0, y: 0, d: 0 }; }) }; });
     if (window.LK_LAYOUT) LK_LAYOUT.place(TOP, at);
-    TOP.forEach(function (T) { T.nodes.forEach(function (n) { var dx = n.x - CORE[0], dy = n.y - CORE[1], r = Math.hypot(dx, dy) || 1, r2 = r + Math.max(0, 150 - r) * .45; xy[n.s.id] = [CORE[0] + dx / r * r2, CORE[1] + dy / r * r2, n.d / (T.arm.len || 1)]; }); });
+    TOP.forEach(function (T) { T.nodes.forEach(function (n) {
+      /* hug the arm: keep each point's place along its arm, but bring it most of the way in to the arm's painted line */
+      if (T.arm.len) { var q = at(T.arm, n.d); n.x = q[0] + (n.x - q[0]) * HUG; n.y = q[1] + (n.y - q[1]) * HUG; }
+      var dx = n.x - CORE[0], dy = n.y - CORE[1], r = Math.hypot(dx, dy) || 1, r2 = r < 150 ? CLEAR + r * (150 - CLEAR) / 150 : r; xy[n.s.id] = [CORE[0] + dx / r * r2, CORE[1] + dy / r * r2, n.d / (T.arm.len || 1)]; }); });
     XYC = { key: key, xy: xy }; return xy;
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -31,7 +35,7 @@ window.GalaxyMap = (function () {
   /* --- the core: 15 stars on a small spiral that turns the same way as the arms, one group after another with a gap between groups --- */
   function turnSign() { var s = 0; ARMS.forEach(function (a) { var p = a[0], q = a[Math.min(4, a.length - 1)], ax = p[0] - CORE[0], ay = p[1] - CORE[1], bx = q[0] - CORE[0], by = q[1] - CORE[1]; s += ax * by - ay * bx; }); return s >= 0 ? 1 : -1; }
   function coreSpots(groups) {
-    var R0 = 16, R1 = 78, TURNS = 1.3, A0 = -2.2, dir = turnSign(), GAP = 2, N = 400, pts = [], len = [0];
+    var R0 = 14, R1 = 64, TURNS = 1.3, A0 = -2.2, dir = turnSign(), GAP = 2, N = 400, pts = [], len = [0];
     for (var i = 0; i <= N; i++) { var u = i / N, r = R0 * Math.pow(R1 / R0, u), a = A0 + dir * u * TURNS * 2 * Math.PI; pts.push([CORE[0] + r * Math.cos(a), CORE[1] + r * Math.sin(a), a, r]); if (i) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); }
     var slots = 0; groups.forEach(function (g, k) { slots += g.ideas.length - 1 + (k ? GAP + 1 : 0); });
     var step = len[N] / slots, d = 0, out = [];
@@ -87,7 +91,7 @@ window.GalaxyMap = (function () {
     /* the core's 15 stars, in a small spiral */
     var cs = coreSpots(data.skills || []);
     /* the core sits in a slightly darker pool of its own, inside the arms' first stars, so its small spiral reads clearly even where the painting is brightest */
-    var cc0 = P(CORE[0], CORE[1]), pr = 92 * s, pool = ctx.createRadialGradient(cc0[0], cc0[1], 0, cc0[0], cc0[1], pr);
+    var cc0 = P(CORE[0], CORE[1]), pr = 80 * s, pool = ctx.createRadialGradient(cc0[0], cc0[1], 0, cc0[0], cc0[1], pr);
     pool.addColorStop(0, 'rgba(3,5,13,.8)'); pool.addColorStop(.8, 'rgba(3,5,13,.66)'); pool.addColorStop(1, 'rgba(3,5,13,0)'); ctx.fillStyle = pool; ctx.beginPath(); ctx.arc(cc0[0], cc0[1], pr, 0, 7); ctx.fill();
     var RC = R;
     /* a soft band of light along the core's spiral, like a small galaxy of its own; each group is its own stretch of the band */
@@ -117,7 +121,7 @@ window.GalaxyMap = (function () {
     var busy = []; if (rv) { var rr = rv.getBoundingClientRect(); busy.push([rr.left - b0.left - 6, rr.top - b0.top - 6, rr.width + 12, rr.height + 12]); }
     var DUE = {}; (data.topics || []).concat(data.skills || []).forEach(function (T) { T.ideas.forEach(function (x) { if (x.due) DUE[x.id] = 1; }); });
     var pts = []; [].forEach.call(ov.querySelectorAll('.gm-p'), function (a) { pts.push([parseFloat(a.style.left), parseFloat(a.style.top), DUE[a.dataset.id]]); });
-    var hit = function (r) { var n = 0; pts.forEach(function (p) { var pad = R + (p[2] ? 9 : 4); if (p[0] > r[0] - pad && p[0] < r[0] + r[2] + pad && p[1] > r[1] - pad && p[1] < r[1] + r[3] + pad) n++; }); busy.forEach(function (q) { if (r[0] < q[0] + q[2] + 4 && q[0] < r[0] + r[2] + 4 && r[1] < q[1] + q[3] + 4 && q[1] < r[1] + r[3] + 4) n += 50; }); if (r[0] < 6 || r[1] < 6 || r[0] + r[2] > W - 6 || r[1] + r[3] > H - keyH - 6) n += 100; return n; };
+    var hit = function (r) { var n = 0; pts.forEach(function (p) { var pad = R + (p[2] ? 11 : 7); if (p[0] > r[0] - pad && p[0] < r[0] + r[2] + pad && p[1] > r[1] - pad && p[1] < r[1] + r[3] + pad) n++; }); busy.forEach(function (q) { if (r[0] < q[0] + q[2] + 4 && q[0] < r[0] + r[2] + 4 && r[1] < q[1] + q[3] + 4 && q[1] < r[1] + r[3] + 4) n += 50; }); if (r[0] < 6 || r[1] < 6 || r[0] + r[2] > W - 6 || r[1] + r[3] > H - keyH - 6) n += 100; return n; };
     [].forEach.call(ov.querySelectorAll('.gm-n'), function (el, i) {
       if (names[i].core) { /* wide enough for any group's name, so it never grows over its neighbours when a group is pointed at */
         var sy = el.querySelector('.gm-say'), mw = el.offsetWidth; el.classList.add('says'); [].forEach.call(ov.querySelectorAll('.gm-g'), function (g) { sy.textContent = g.dataset.say; mw = Math.max(mw, el.offsetWidth); }); el.classList.remove('says'); sy.textContent = ''; el.style.width = mw + 'px'; }
@@ -125,9 +129,12 @@ window.GalaxyMap = (function () {
       /* the core's name: the nearest free spot all round the core */
       /* the core's name and count: too little room beside the small spiral, so it takes the top-left corner, opposite the review link */
       if (n.core) { el.style.left = '14px'; el.style.top = '14px'; busy.push([14, 14, w, h]); return; }
-      for (var k = -3; k <= 16; k++) for (var v = -7; v <= 7; v++) {
-        var cx = n.x + n.ux * (k * 10 + (n.core ? 14 : 18) + w / 2 * Math.abs(n.ux) + h / 2 * Math.abs(n.uy)) + px * v * 14, cy = n.y + n.uy * (k * 10 + (n.core ? 14 : 18) + w / 2 * Math.abs(n.ux) + h / 2 * Math.abs(n.uy)) + py * v * 14;
-        var r = [Math.max(6, Math.min(W - w - 6, cx - w / 2)), Math.max(6, Math.min(H - keyH - h - 6, cy - h / 2)), w, h], sc = hit(r) * 1000 + Math.abs(k) * 10 + Math.abs(v) * 8;
+      /* every spot round the arm's outer end, nearest first: the name sits as close to its own tip as it can without covering a point or a name,
+         and a little ahead of the tip (along the arm, outwards) beats behind it */
+      for (var rho = 0; rho <= 260; rho += 6) for (var th = 0; th < 32; th++) {
+        var a = th / 32 * 2 * Math.PI, ux = Math.cos(a), uy = Math.sin(a), cx = n.x + ux * (rho + w / 2 * Math.abs(ux) + h / 2 * Math.abs(uy) + 10), cy = n.y + uy * (rho + w / 2 * Math.abs(ux) + h / 2 * Math.abs(uy) + 10);
+        var r = [Math.max(6, Math.min(W - w - 6, cx - w / 2)), Math.max(6, Math.min(H - keyH - h - 6, cy - h / 2)), w, h];
+        var gx = Math.max(r[0] - n.x, 0, n.x - r[0] - w), gy = Math.max(r[1] - n.y, 0, n.y - r[1] - h), sc = hit(r) * 1000 + Math.hypot(gx, gy) + (1 - (ux * n.ux + uy * n.uy)) * 12;
         if (!best || sc < best[0]) best = [sc, r];
       }
       el.style.left = best[1][0].toFixed(1) + 'px'; el.style.top = best[1][1].toFixed(1) + 'px'; busy.push(best[1]);
