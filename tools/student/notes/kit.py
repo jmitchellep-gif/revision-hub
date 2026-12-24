@@ -76,6 +76,8 @@ def tidy(s):
     """numbers stay with their units, and equations stay on one line, at a line end"""
     s=re.sub(r' ([=×÷]) ','\u00a0\\1\u00a0',s)
     s=re.sub(r'(\d) (?=\d{3}(?!\d))','\\1\u00a0',s)
+    s=re.sub(r'\bsin (?=[icr\d]\b)','sin\u00a0',s)
+    s=re.sub(r'\bX-ray','X‑ray',s)
     s=re.sub(r'(arbon|ranium)-(\d)','\\1‑\\2',s)
     return re.sub(r'(\d) (?=(?:A|V|Ω|mA|kV|C|J|kJ|W|kW|kN|mN|s|ms|minutes|hours|N|kg|m|cm|mm|Hz|kHz|Bq|cm³|m³|m²|m/s|m/s²|°C|K|Pa|kPa)(?![A-Za-z]))','\\1\u00a0',s)
 def write(topic,name,S,file,points):
@@ -83,7 +85,9 @@ def write(topic,name,S,file,points):
     idx={r['part_id']:r['in_student_bank'] for r in csv.DictReader(open(ROOT+'/data/exam/parts_index.csv'))}
     # section names are the star names students see everywhere else
     src=open(ROOT+'/mockups/lightkeeper/stars.js').read(); stars={x['id']:x['n'] for x in json.JSONDecoder().raw_decode(src,src.index('['))[0]}
-    for s in S: s['name']=stars[s['star']]
+    for s in S:
+        s['name']=stars[s['star']]
+        assert 'practical' not in s or s['practical'].get('svg'),s['star']
     spec=set()
     for s in S:
         for x in s['mistakes']:
@@ -96,6 +100,7 @@ def write(topic,name,S,file,points):
         for x in s['notes']+s['mistakes']+s['definitions']+[s[k] for k in('example',) if k in s]:
             for k in('html','wrong','right','text','ask'):
                 if k in x: x[k]=tidy(x[k])
+        if 'practical' in s: s['practical']['steps']=[tidy(x) for x in s['practical']['steps']]
     out=ROOT+'/mockups/student/notes'; os.makedirs(out,exist_ok=True)
     js=f'/* {name} notes: definitions, formulae, notes, diagrams and common mistakes, one section per star. One copy, read by the notes page and the topic notes map.\n   Definitions use the wording in data/definitions.json where it has the term. Mistakes come from released papers only. Built by tools/student/notes/{file}.py: change the words there. */\n(window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{{}})[{topic}]={{name:"{name}",sections:'+json.dumps(S,ensure_ascii=False,indent=1)+'};\n'
     open(f'{out}/{file}.js','w').write(js)

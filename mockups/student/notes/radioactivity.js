@@ -149,7 +149,7 @@
     "spec": [
      "7.10"
     ],
-    "html": "Background radiation from Earth: radon gas, rocks and buildings, food and drink, and medical X-rays. From space: cosmic rays."
+    "html": "Background radiation from Earth: radon gas, rocks and buildings, food and drink, and medical X‑rays. From space: cosmic rays."
    }
   ],
   "diagrams": [
