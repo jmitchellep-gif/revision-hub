@@ -5,7 +5,7 @@ window.Stu = (function () {
   'use strict';
   var DAY = CosmosStars.DAY, RULES = CosmosStars.RULES, J = RULES.judge, STARS = LK_STARS;
   var TOPICS = ['', 'Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'], SLUGS = LK_TOPIC_PAGES;
-  var LABS = [{ t: 1, n: 'Forces Lab', f: 'forces-lab.html' }, { t: 2, n: 'Electricity Lab', f: 'electricity-lab.html' }, { t: 7, n: 'Radioactivity Lab', f: 'radioactivity-lab.html' }];
+  var LABS = [{ t: 1, n: 'Forces Lab', f: 'forces-lab.html' }, { t: 2, n: 'Electricity Lab', f: 'electricity-lab.html' }, { t: 3, n: 'Waves Lab', f: 'waves-lab.html' }, { t: 7, n: 'Radioactivity Lab', f: 'radioactivity-lab.html' }];
   var SKILLS = ['Calculations', 'Data and graphs', 'Practical skills', 'Exam technique'];
   /* LK_JOIN: work saved for a star that has since joined another (stars.js) counts for the star it is part of now */
   function get(k, d) { try { var v = JSON.parse(LK_JOIN(localStorage.getItem(k))); return v == null ? d : v; } catch (e) { return d; } }

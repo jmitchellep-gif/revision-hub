@@ -4,7 +4,7 @@
    and STAR_BANK (quiz questions chosen in tools/labs/make_star_bank.py) where the lab has too few. */
 "use strict";
 {
-const slug = LAB.topic || LAB.id, file = {forces:'forces-lab.html', electricity:'electricity-lab.html'}[slug], TEST = {}, TOPIC = {};
+const slug = LAB.topic || LAB.id, file = {forces:'forces-lab.html', electricity:'electricity-lab.html', waves:'waves-lab.html'}[slug], TEST = {}, TOPIC = {};
 for(const [t, L] of Object.entries(window.COSMOS_LAB_MAP || {})) if(L.file === file) for(const [star, list] of Object.entries(L.stars)){ TOPIC[star] = t; for(const x of list) (TEST[x.sim] = TEST[x.sim] || []).push(star); }
 const PHYS = ['S66', 'S67', 'S68', 'S69'].concat(LAB.physicsOnly || []);
 const small = matchMedia('(max-width:760px)');
@@ -53,7 +53,8 @@ const APART = ['MS33 MS34', 'RS10 RS28', 'RS10 S1-14', 'RS10 S1-17', 'CS12 CS19 
   'NS4 S21-14 S21-24', 'NS4 S21-05', 'NS4 S21-13', 'S21-14 S21-13', 'S21-05 S21-14', 'NS2 NS5', 'NS2 NS9', 'NS2 S21-03', 'NS2 S21-18', 'NS2 S21-06', 'NS2 S21-05', 'NS5 S21-03', 'NS3 S21-05', 'NS3 NS8', 'NS3 S21-84', 'NS3 S21-32', 'NS8 S21-84 S21-06 S21-32', 'NS8 NS20', 'NS6 S21-11', 'NS6 S21-84', 'NS9 S21-03 S21-29', 'NS9 NS11 NS5', 'NS5 S21-23', 'NS11 S21-23', 'NS11 NS19', 'NS12 NS5', 'NS12 NS11', 'NS12 S21-10', 'NS19 S21-10',
   'NS10 NS13 NS16', 'NS10 S21-05 S21-31 S21-13', 'NS10 NS15', 'NS13 S21-31 S21-22', 'NS13 NS15', 'NS13 NS20', 'NS15 S21-22', 'NS15 NS20', 'S21-22 NS20', 'NS16 S21-13 S21-31', 'NS16 NS21', 'NS21 S21-13', 'NS22 S21-13', 'S21-31 S21-22',
   'NS17 NS18 S21-33', 'NS7 NS14', 'NS7 NS18', 'NS7 S21-18', 'NS7 S21-27', 'NS14 NS18', 'NS14 S21-27', 'NS14 S21-18', 'NS18 S21-18', 'NS18 S21-27',
-  'CS5 CS6', 'CS7 CS8 CS9', 'CS18 CS19', 'CS12 CS18', 'CS22 CS23', 'DS10 S72-49', 'DS16 S72-50', 'IS6 IS7 IS19 IS20 IS21 IS22'].map(g => g.split(' '));
+  'BS2 S22-01 S22-02 S22-03 S22-10 S22-08', 'BS3 S22-11 S22-13', 'BS5 S22-11', 'BS5 BS7', 'BS7 S22-17 S22-20', 'BS12 S22-20 BS20', 'BS8 S22-16', 'BS13 S22-19 BS21 BS23', 'BS9 S22-18', 'BS16 BS9 S22-18', 'BS6 S22-26', 'BS17 S22-25', 'BS14 S22-81 S22-01', 'BS19 S22-21', 'BS22 S22-92', 'BS1 S22-02', 'BS10 S22-93', 'BS15 BS22',
+  'ES3 S23-10', 'ES4 S23-20', 'ES5 ES10 ES11 ES15', 'ES6 ES7 ES16', 'ES8 S23-04 ES9 ES10 ES15', 'ES9 ES10', 'ES11 ES19 S23-04', 'ES12 S23-12 ES20', 'ES13 S23-10', 'ES13 ES12', 'ES17 S23-19', 'ES18 S23-17', 'ES18 S23-16', 'CS5 CS6', 'CS7 CS8 CS9', 'CS18 CS19', 'CS12 CS18', 'CS22 CS23', 'DS10 S72-49', 'DS16 S72-50', 'IS6 IS7 IS19 IS20 IS21 IS22'].map(g => g.split(' '));
 
 const KIND = {}; /* question code: does it use the simulation? */
 /* every question on one star that this simulation can ask. A place in the list always means the same question, so a saved round can be made again */

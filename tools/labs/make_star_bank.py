@@ -3,7 +3,7 @@
     python3 tools/labs/make_star_bank.py
 
 Reads  data/questions/*.json (the question bank; edit questions there, then run this again)
-Writes mockups/lightkeeper/sims/forces/star-bank.js and sims/electricity/star-bank.js. Never edit those by hand.
+Writes mockups/lightkeeper/sims/<lab>/star-bank.js. Never edit those by hand.
 
 Only stars whose lab has too few questions of its own are here. Kinds: mcq, multi, numeric, columns. core/star-tests.js turns them into lab questions.
 Choose questions that the lab doesn't already ask in another form.
@@ -38,10 +38,14 @@ PICK = {
         "S19": "01 02c 03 04 06 09 10 11c 13 20 22 26 30 31",
         "S20": "01 03 06 07 10b 11 12b 14 16 20b 21 24 28 29",
     },
+    "waves": {
+        "S22": "02 08 10 11 12 13 16 17 18 19 20 21 22 92 25 26 81",
+        "S23": "01b 02b 02c 03b 03c 04 09b 10b 11 12 16b 17b 17c 18b 18c 19a 20 22 24",
+    },
 }
 KEEP = ("id", "star", "spec", "type", "level", "stem", "unit", "options", "columns", "variants", "feedback", "graph", "not_with", "tol")
 
-bank = {q["id"]: q for f in ("forces", "electricity", "astrophysics") for q in json.loads((ROOT / f"data/questions/{f}.json").read_text(encoding="utf-8"))["items"]}
+bank = {q["id"]: q for f in ("forces", "electricity", "astrophysics", "waves") for q in json.loads((ROOT / f"data/questions/{f}.json").read_text(encoding="utf-8"))["items"]}
 for lab, stars in PICK.items():
     out = {}
     for star, ids in stars.items():
