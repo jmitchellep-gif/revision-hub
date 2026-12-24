@@ -1,0 +1,34 @@
+# Student Map — ChatGPT proposal: course atlas
+24 December 2026 · Story off · Design exploration, not a production change
+
+![Course atlas — 1470 × 956](2026-12-24-map-design-chatgpt/map-atlas-1470.png)
+
+[Standalone HTML mock-up](2026-12-24-map-design-chatgpt/map-atlas-1470.html) · [Full-resolution static image](2026-12-24-map-design-chatgpt/map-atlas-1470.png)
+
+## 1. Independent rationale (recorded before opening Claude's current-version section)
+
+I would use a course atlas: eight quiet, equally spaced topic regions around a central 2×2 skills hub. Course order runs left-to-right across the top, around the sides, then across the bottom in a clockwise loop. Each topic has a clear 48px heading target and an aligned matrix of individual, live key-idea markers (up to 4×4). The matrix makes comparison unambiguous, preserves course order within each subject, and visibly accommodates skipped Double Award ideas without shifting the whole map. Strong = filled circle, Started = half-filled circle, Not started = outlined circle, Review = a distinct diamond ring around a marker (independent overlay). A small persistent shape key explains them. No background artwork in story off, no connectors or decorative progress arcs: the accurate live points are the picture. Core skills use four separate clickable text targets, with status marks where appropriate. At narrow sizes the same 3×3 topology compresses, using shorter spacing and small markers with a clear hover/focus label beside them. Story on keeps precisely the same coordinates, renders the live dots as bright/dim stars with consistent spike orientation, and uses a restrained astronomical backdrop; the 8 topic groups are constellations and the core is a star cluster. The concern is that a grid can feel card-like; use subtle or no borders, clear whitespace and natural visual balance rather than nested boxes. The direct comparison of sizes/status and the student's ability to instantly locate each topic wins over a decorative galaxy in story-off.
+Independent panel choice: I would preserve the desktop split-pane interaction because the student can inspect a topic without losing course context, but redesign the panel as a simple master-detail list: selected topic title, counts, ordered key ideas with status marker and direct click, nothing redundant. Small layouts show the same 3×3 atlas with a sheet/overlay only when needed. The desktop panel is not a visual constraint.
+
+## 2. Comparison with the current version
+
+I reviewed both supplied screenshots at 1470 × 956 and Claude's critique only after recording the above. The atlas is the stronger story-off design. The real benefit of the galaxy spiral is the emotional idea of a whole course surrounding the skills core, which is worth retaining as a **layout relationship**, not a visual treatment. The arms, deep-field photo, translucent paths and pale pie centre make a student decode many visual layers, and the irregular dot spacing does not support confident comparisons.
+
+- **Replace** the spiral and background outright with a clean, structured course atlas; the points become the visual content.
+- **Retain** the whole course in one view, the central skills relationship, and topic selection without losing context. The right-hand panel is not a preservation constraint: I chose a split pane independently, then retained its useful action shortcuts and ordered key-idea list, while simplifying its heading, adding an explicit status summary and making the next action contextual.
+- **Change** the selected-topic emphasis to a distinct blue boundary and tint. Every region has a predictable heading, point pattern and a strong/total or untouched count. A separate review count surfaces flagged work without requiring a student to count tiny rings.
+- **Change** the core into four distinct, directly selectable skills with status cues instead of the pale pie shape.
+- **Avoid** a separate visual style for each topic: colours encode knowledge and review consistently rather than decorating subjects.
+
+## 3. Design decisions
+
+- Course order is clockwise from **Forces → Electricity → Waves → Energy → Matter → Magnetism → Radioactivity → Astrophysics**. All 81 key-idea positions are represented (16, 12, 10, 8, 10, 8, 8, 9 respectively). The grid reserves the same region per topic; a Double Award layout can leave removed positions blank rather than shifting other topics or ideas.
+- **Status:** strong filled blue; started half-filled blue; not started neutral outline; review amber diamond *around* either filled marker. The labelled legend is always present. Shape distinguishes all states even without colour. The review flag remains independent of mastery.
+- Per-topic summary exposes strong count (or untouched count); review count is separate. In selected Radioactivity, the panel shows 6 strong, 2 started, 0 untouched and a next step. A true review CTA is amber; other continue/start CTAs are blue.
+- Topic titles are broad desktop hit areas; key-idea buttons are live and have focus and hover labels beside the marker. The panel lists the human-readable titles, so the atlas is for orientation and comparison rather than replacing that detail.
+- The panel is intentionally redesigned rather than copied, but preserves its useful actual actions. The main map stays visible when a topic is open. A compact mobile version retains the same 3×3 coordinates; its panel should become a separate sheet when selected.
+- Story off requires no background picture: the geometry and live points are the visual. Story on should keep exactly the same layout/point coordinates and replace the neutral canvas with a quiet constellation-field picture; headings and markers stay live, stars share a diffraction-spike orientation, and the status glyphs must still be distinct. Do not put text or points in a background image. This story-on treatment is a proposed adaptation, not an additional approved visual.
+
+## 4. What to check before building
+
+The attached PNG is an original 1470 × 956 static rendering of the concept, not an actual browser screenshot. The standalone HTML expresses the same layout and includes an initial responsive treatment and prototype selection/focus interactions; the current machine did not have a working Chromium binary, so its exact rendered spacing and 1280 × 700 / 362 × 430 variants were not browser-verified. Confirm compact hit targets, tooltip edge placement, keyboard travel in course order, actual available Double Award positions, and panel scrolling during implementation. Sample progress is illustrative (the Radioactivity details are based on the supplied screenshot); other key-idea names and skill status data are placeholders, not asserted as course facts. The mock-up does not navigate to actual lessons or modify the production dashboard. Use the real course data and action availability and check precise production tokens when building.
