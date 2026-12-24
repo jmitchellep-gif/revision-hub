@@ -21,9 +21,13 @@
   /** a choice item: opts = [[text, why], ...], the first is right; letters are shuffled */
   function choice(r, id, stem, opts, say) {
     const o = shuffle(r, opts.map((x, i) => ({ t: x[0], why: x[1], ok: i === 0 })));
-    return { id, type: 'choice', stem, opts: o.map((x, i) => ({ k: 'ABCD'[i], fig: '<span class="ctext">' + esc(/\d/.test(x.t) ? x.t.replace(/ /g, '\u00a0') : x.t) + '</span>', why: x.why })),
+    return { id, type: 'choice', stem, opts: o.map((x, i) => ({ k: 'ABCD'[i], t: x.t, fig: '<span class="ctext">' + supHTML(esc(/\d/.test(x.t) ? x.t.replace(/ /g, '\u00a0') : x.t)) + '</span>', why: x.why })),
       answer: 'ABCD'[o.findIndex(x => x.ok)], say, texts: true };
   }
+  /** superscript digits drawn as <sup>, so every digit of a power has the same size (some fonts lack ⁻ and ⁴ to ⁹) */
+  const SUPS = '⁻⁰¹²³⁴⁵⁶⁷⁸⁹', PLAIN = '−0123456789';
+  function supHTML(h) { return h.replace(/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, p) => '10<sup>' + [...p].map(c => PLAIN[SUPS.indexOf(c)]).join('') + '</sup>'); }
+  C.supHTML = supHTML;
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
   /** ten items from the templates, shared out evenly, never the same question twice, in a mixed order */
   function ten(r, T) {
@@ -52,15 +56,17 @@
   // the equation each symbol is asked from, so the letter has one meaning
   const IN = { I: 'P = I × V', V: 'V = I × R', R: 'V = I × R', P: 'P = I × V', Q: 'Q = I × t', E: 'E = Q × V', t: 'Q = I × t', F: 'F = m × a', m: 'F = m × a', a: 'F = m × a',
     g: 'W = m × g', f: 'v = f × λ', λ: 'v = f × λ', T: 'f = 1 ÷ T', v: 'v = f × λ', ρ: 'ρ = m ÷ V', p: 'p = F ÷ A', A: 'p = F ÷ A', d: 'W = F × d', h: 'GPE = m × g × h' };
+  const UNIT_OF = { m: 'length or distance', s: 'time' };   // a unit shared by several quantities
   const UNITS = ['A', 'V', 'Ω', 'W', 'C', 'J', 's', 'N', 'kg', 'm/s²', 'N/kg', 'Hz', 'm', 'm/s', 'kg/m³', 'Pa', 'm²'];
-  const mixUp = { I: 'C', Q: 'A', V: 'W', P: 'V', W: 'J', E: 'W', F: 'kg', m: 'N', g: 'm/s²', a: 'N/kg', f: 's', T: 'Hz', p: 'N', A: 'm', ρ: 'kg', R: 'V' };
+  const mixUp = { I: 'C', Q: 'A', V: 'W', P: 'V', W: 'J', E: 'W', F: 'kg', m: 'N', f: 's', T: 'Hz', p: 'N', A: 'm', ρ: 'kg', R: 'V' };
   C['S1.1'] = {
     id: 'S1.1', name: 'Symbols and units', point: 'S1.1',
     items: r => ten(r, {
       unit(r) {
         const s = pick(r, SYM), mix = mixUp[s[0]] && mixUp[s[0]] !== s[2] ? [mixUp[s[0]]] : [];
-        const others = shuffle(r, UNITS.filter(u => u !== s[2] && mix.indexOf(u) < 0)).slice(0, 3 - mix.length);
-        const of = u => SYM.find(x => x[2] === u), txt = u => { const x = of(u); return x ? unitTxt(x) : u; };
+        const same = { 'm/s²': 'N/kg', 'N/kg': 'm/s²' }[s[2]];   // a and g share their units: N/kg is m/s²
+        const others = shuffle(r, UNITS.filter(u => u !== s[2] && u !== same && mix.indexOf(u) < 0)).slice(0, 3 - mix.length);
+        const of = u => (UNIT_OF[u] ? [0, UNIT_OF[u]] : SYM.find(x => x[2] === u)), txt = u => { const x = SYM.find(y => y[2] === u); return x ? unitTxt(x) : u; };
         return choice(r, 'S1.1-unit', 'In ⟦' + IN[s[0]] + '⟧, what is the unit of ' + s[0] + '?',
           [[unitTxt(s), '']].concat(mix.concat(others).map(u => [txt(u), 'That is the unit of ' + (of(u) || [0, 'another quantity'])[1]])),
           s[0] + ' is ' + s[1] + ', measured in ' + unitTxt(s) + '.');
@@ -80,7 +86,7 @@
   const BASE = { J: 'energy', W: 'power', A: 'current', V: 'voltage', m: 'length', Hz: 'frequency', Ω: 'resistance', g: 'mass' };
   const FITS = { G: ['W', 'Hz', 'J'], M: ['W', 'J', 'Hz', 'Ω'], k: ['J', 'W', 'm', 'Ω', 'g', 'V'], c: ['m'], m: ['A', 'm', 'V', 'g'], 'µ': ['A', 'm'], n: ['m'] };
   /** a value whose base-unit form is short enough to type: at most 7 figures and 5 decimal places */
-  function typable(v) { const s = num(v); return !/e/.test(s) && s.replace(/[-.]/g, '').length <= 7 && (s.split('.')[1] || '').length <= 5; }
+  function typable(v) { const s = num(v).replace(/\u00a0/g, ''); return !/e/.test(s) && s.replace(/[-.]/g, '').length <= 7 && (s.split('.')[1] || '').length <= 5; }
   function prefixed(r, ps) {
     for (;;) {
       const p = pick(r, ps), u = pick(r, FITS[p]), x = sf(pick(r, VALS[p + u] || VALS[p] || [1.5, 2.4, 3.6, 4.5, 6.8, 7.2, 12, 25, 45, 68, 120, 250, 350, 820]), 3);

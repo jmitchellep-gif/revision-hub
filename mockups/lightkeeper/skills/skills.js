@@ -61,7 +61,7 @@
     const typed = m[2].replace(/[.,;:!?]+$/, '').trim(), bare = typed.replace(/\s+/g, ''), low = x => x.toLowerCase(), same = (UNIT_SAME[unit] || [unit]).map(low);
     // a prefix's case is its meaning (mW and MW), so where the unit has one, the letter must match
     const pre = /^[mM](?:A|W|J|Hz|V|Ω|g|m|s)$/.test(unit) && /^[mM]/.test(bare) && bare.length <= 3 && bare[0] !== unit[0];
-    return { v: Number(m[1]), typed, unitOk: !bare || !pre && (same.indexOf(low(bare)) >= 0 || unitAs(typed) === unit) };
+    return { v: Number(m[1]), typed, unitOk: !bare || !pre && (same.indexOf(low(bare)) >= 0 || (EQUIV[unit] || [unit]).indexOf(unitAs(typed)) >= 0) };
   }
   /* A unit as students type it, in the printed form: m/s2, m/s^2 and ms-2 are m/s², kilojoules is kJ, uA is µA.
      Returns '' when it can't be read. */
@@ -69,12 +69,13 @@
     hertz: 'Hz', ohm: 'Ω', ohms: 'Ω', coulomb: 'C', coulombs: 'C', pascal: 'Pa', pascals: 'Pa', metre: 'm', metres: 'm', meter: 'm', meters: 'm',
     gram: 'g', grams: 'g', gramme: 'g', grammes: 'g', second: 's', seconds: 's', kilogram: 'kg', kilograms: 'kg' };
   const U_PRE = { giga: 'G', mega: 'M', kilo: 'k', centi: 'c', milli: 'm', micro: 'µ', nano: 'n' };
+  const EQUIV = { 'N/kg': ['N/kg', 'm/s²'], 'm/s²': ['m/s²', 'N/kg'], Pa: ['Pa', 'N/m²'] };
   function unitAs(t) {
     let u = String(t).trim().replace(/\s+/g, '').replace(/μ/g, 'µ');
     const w = /^(giga|mega|kilo|centi|milli|micro|nano)?([a-z]+)$/i.exec(u);
     if (w && U_NAME[w[2].toLowerCase()]) return (w[1] ? U_PRE[w[1].toLowerCase()] : '') + U_NAME[w[2].toLowerCase()];
     if (/^(k|M|G|m|µ|u|n|c)?ohms?$/i.test(u)) return (u[0].toLowerCase() === 'o' ? '' : u[0] === 'u' ? 'µ' : u[0]) + 'Ω';
-    u = u.replace(/^u(?=[AmgsV])/, 'µ').replace(/^ms\^?-2$/i, 'm/s²').replace(/^ms\^?-1$/i, 'm/s').replace(/^Nkg\^?-1$/i, 'N/kg').replace(/^kgm\^?-3$/i, 'kg/m³')
+    u = u.replace(/^u(?=[AmgsV])/, 'µ').replace(/^ms\^?-2$/i, 'm/s²').replace(/^ms\^?-1$/i, 'm/s').replace(/^Nkg\^?-1$/i, 'N/kg').replace(/^kgm\^?-3$/i, 'kg/m³').replace(/^m\/s\/s$/, 'm/s²').replace(/^Nm\^?-2$/, 'N/m²')
       .replace(/\^?2$/, '²').replace(/\^?3$/, '³');
     return u;
   }
@@ -124,12 +125,15 @@
     }).join(''), s1 = (CHECKS.S1 ? '<h2>S1 Calculations</h2><div class="sub">Skill checks</div>' + CHECKS.S1.points.map(id => {
       const c = CHECKS[id], last = checksOf(c).pop();
       return '<a class="item' + (id === cur ? ' on' : '') + '" href="#check/' + id + '"><span class="id">' + id + '</span><span class="nm">' + esc(c.name) + '</span>' +
-        (last ? '<span class="mk">' + last.got + '/' + last.of + '</span>' : '') + '</a>';
+        '<span class="mk' + (last ? '' : ' none') + '">' + (last ? last.got + '/' + last.of : '0/10') + '</span></a>';
     }).join('') : '');
     // the group the student is in comes first, so on a phone its strip starts with it
     n.innerHTML = (/^S/.test(cur) ? s1 + s2.replace('<h2>', '<h2 class="other">') : s2 + s1.replace('<h2>', '<h2 class="other">')) + '<h2 class="other">Other skills</h2>' + OTHER.filter(o => !(CHECKS.S1 && o[0] === 'S1')).map(o =>
       '<a class="item" href="#" data-uc="' + esc(o[1]) + '"><span class="id">' + o[0] + '</span><span class="nm">' + esc(o[1]) + '</span></a>').join('');
   }
+
+  /** on a phone the nav is a strip that scrolls sideways: bring the current item into it */
+  function navShow() { const n = document.getElementById('nav'), on = n && n.querySelector('a.item.on'); if (on && n.scrollWidth > n.clientWidth + 2) { const a = on.getBoundingClientRect(), b = n.getBoundingClientRect(); n.scrollLeft += a.left - b.left - 16; } }
 
   /* ---- page state ---- */
   const STEPS = ['Rule', 'How to', 'Recognise', 'Spot the error', 'Do it'];
@@ -269,17 +273,18 @@
       (it.type === 'num' && wrongUnit(it, a) ? '<p class="say">The unit is ' + esc(it.unit) + ', not ' + esc(readAns(a, it.unit).typed) + '.</p>' : '') +
       (it.type === 'choice' && !ok && !it.spot ? '<p class="say">' + nb(it.opts.find(o => o.k === a).why) + '.</p>' : '') +
       (!ok && it.type === 'choice' && !it.spot || !say ? '' : '<p class="say">' + nb(say) + '</p>') +
-      (it.work ? '<div class="work" data-check="working">' + it.work.map(w => '<div class="wl"><span class="wlhs">' + esc(w[0]) + '</span><span class="weq">=</span><span class="wr">' + esc(w[1]) + '</span></div>').join('') + '</div>' : '');   // a wrong pick gets one sentence, its slip; the figure shows the right reading
+      (it.work ? '<div class="work" data-check="working">' + it.work.map(w => '<div class="wl"><span class="wlhs">' + sup(esc(w[0])) + '</span><span class="weq">=</span><span class="wr">' + sup(esc(w[1])) + '</span></div>').join('') + '</div>' : '');   // a wrong pick gets one sentence, its slip; the figure shows the right reading
   }
   function itemBody(it, j, feedback) { return it.type === 'num' ? numBody(it, j, feedback) : it.type === 'place' ? '' : choiceBody(it, j, feedback); }
   /** an answer is ready to mark: a valid number and unit, a choice made or a cross placed */
   function ready(it, a) { return it.type === 'num' ? !!readAns(a, it.unit) : !!a; }
 
+  const sup = h => (CHECKS.supHTML ? CHECKS.supHTML(h) : h);
   /** a question's words: a part marked ⟦ ⟧ (an equation, or a symbol with its value) never breaks across lines */
-  function stemHTML(t) { return esc(t).replace(/⟦(.*?)⟧/g, '<span class="eqn">$1</span>').replace(/(\d) (?=[A-Za-zΩ°µ])/g, '$1\u00a0'); }
+  function stemHTML(t) { return sup(esc(t)).replace(/⟦(.*?)⟧/g, '<span class="eqn">$1</span>').replace(/(\d) (?=[A-Za-zΩ°µ])/g, '$1\u00a0'); }
   /** a number never parts from its unit at the end of a line */
   function nb(t) {
-    return esc(t).replace(/\(?\d[\d.]*\)?(?: [+−×÷=] \(?\d[\d.]*\)?)+(?: [A-Za-zΩ°/]+(?=[.,]|$))?/g, m => '<span class="eqn">' + m + '</span>')   // a sum never breaks (T4)
+    return sup(esc(t)).replace(/\(?\d[\d.]*\)?(?: [+−×÷=] \(?\d[\d.]*\)?)+(?: [A-Za-zΩ°/]+(?=[.,]|$))?/g, m => '<span class="eqn">' + m + '</span>')   // a sum never breaks (T4)
       .replace(/(\d) (?=[A-Za-zΩ°])/g, '$1\u00a0');
   }
   function fb(ok, word) { return '<p class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? I.ok : I.no) + '<span>' + esc(word) + '</span></p>'; }
@@ -338,11 +343,11 @@
       (ok || chk ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
-        const opt = k => { const o = it.opts.find(x => x.k === k); return it.texts && o ? k + ', ' + o.fig.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&') : k; };
+        const opt = k => { const o = it.opts.find(x => x.k === k); return it.texts && o ? k + ', ' + o.t : k; };
         const yours = 'You: ' + (a ? (it.type === 'choice' ? opt(a) : shown(it, a)) : 'no answer');
         const key = it.type === 'choice' ? opt(it.answer) : it.type === 'place' ? it.keyText : ans(it);
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +
-          '<span class="rq">' + stemHTML(it.stem) + '</span><span class="ry"><span>' + esc(yours) + '</span>' + (g ? '' : '<span>Answer: ' + esc(key) + '</span>') + '</span>' + I.more + '</summary>' +
+          '<span class="rq">' + stemHTML(it.stem) + '</span><span class="ry"><span>' + sup(esc(yours)) + '</span>' + (g ? '' : '<span>Answer: ' + sup(esc(key)) + '</span>') + '</span>' + I.more + '</summary>' +
           '<div class="rb">' + qitem(it, j, itemBody(it, j, true), '', true, '<div class="fbw">' + fbOf(it, a) + '</div>').replace(/<p class="q" data-check="question">.*?<\/p>/, '') + '</div></details>';
       }).join('') +
       (chk ? '<div class="after"><button class="btn main" data-act="again-check">Try again with new numbers</button></div></section>' : '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>');
@@ -448,7 +453,7 @@
     const h = decodeURIComponent(location.hash.slice(1)) || '8.3', m = /^(\d+\.\d+)(\/test)?$/.exec(h), ck = /^check\/(S\d\.\d+)$/.exec(h);
     if (ck && CHECKS[ck[1]]) {   // #check/S1.13: the Skill check for one skill point
       if (!S || S.mode !== 'check' || S.check.id !== ck[1]) S = { mode: 'check', check: CHECKS[ck[1]], rung: null, items: null, i: 0, ans: {}, done: {} };
-      nav(ck[1]); render(); window.scrollTo(0, 0); return;
+      nav(ck[1]); render(); navShow(); window.scrollTo(0, 0); return;
     }
     const id = m && RUNGS[m[1]] ? m[1] : '8.3', mode = m && m[2] ? 'test' : 'learn';
     if (!S || !S.rung || S.rung.id !== id || S.mode !== mode) { S = { rung: RUNGS[id], mode, step: 0, reached: 0, items: null, i: 0, ans: {}, done: {} }; if (mode === 'learn') S.reached = prog(id).pass ? 4 : 0;
