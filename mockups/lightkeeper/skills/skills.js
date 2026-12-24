@@ -5,7 +5,8 @@
    Inside the school hub, live.js queues every new lk-skills-results row for the Sheet (see docs/hub.md). */
 (function () {
   'use strict';
-  const G = window.COSMOS_GRAPH, num = G.num, esc = G.esc, RUNGS = window.COSMOS_RUNG || {};
+  const G = window.COSMOS_GRAPH, num = G.num, esc = G.esc, RUNGS = window.COSMOS_RUNG || {}, CHECKS = window.COSMOS_CHECK || {};
+  const WHO = (location.search.match(/[?&]who=(\w+)/) || [])[1];   // the student site's made-up student, so their rows are told apart
   const PASS_DOIT = 4, PASS_TEST = 7;
 
   /* ---- the ladder: S2 Data and graphs, topic 8 (the levels agreed in the plan's Mk structure) ---- */
@@ -29,9 +30,16 @@
   function setProg(id, f) { const all = load('lk-skills', {}); all[id] = f(all[id] || {}); save('lk-skills', all); }
   function record(rung, kind, got, of) {
     const list = load('lk-skills-results', []), pass = got >= (kind === 'Skill test' ? PASS_TEST : PASS_DOIT);
-    list.push({ star: rung.point, kind, part: rung.id, got, of, pass, auto: true, date: today() });
+    list.push({ star: rung.point, kind, part: rung.id, got, of, pass, auto: true, date: today(), t: Date.now(), who: WHO });
     save('lk-skills-results', list);
   }
+  /** a Skill check: scored out of 10 like a Star check, no pass mark; asked = [question id, 1 or 0] so a miss can come back with new numbers */
+  function recordCheck(c, items, ans) {
+    const list = load('lk-skills-results', []), asked = items.map((it, j) => [it.id, right(it, ans[j]) ? 1 : 0]);
+    list.push({ star: c.point, kind: 'Skill check', part: c.id, got: asked.filter(a => a[1]).length, of: items.length, auto: true, date: today(), t: Date.now(), who: WHO, asked });
+    save('lk-skills-results', list);
+  }
+  function checksOf(c) { return load('lk-skills-results', []).filter(x => x.kind === 'Skill check' && x.star === c.point && (x.who || null) === (WHO || null)); }
 
   /* ---- fresh numbers each time ---- */
   function newSeed() { return (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0; }
@@ -60,6 +68,8 @@
   }
   /** the student's answer as shown back to them, with the unit once */
   function shown(it, a) { if (it.type === 'place') return it.shown(a); const r = readAns(a, it.unit); return !r ? String(a) : num(r.v) + ' ' + (r.typed || it.unit); }
+  /** the right answer with its unit; a Skill check writes big numbers in groups of three */
+  function ans(it) { return (it.id && CHECKS.fmt ? CHECKS.fmt(it.answer) : num(it.answer)) + ' ' + it.unit; }
   function wrongUnit(it, a) { const r = readAns(a, it.unit); return !!r && !r.unitOk; }
 
   /* ---- icons (stroke only, coloured by CSS) ---- */
@@ -89,12 +99,18 @@
   /* ---- nav ---- */
   function nav(cur) {
     const n = document.getElementById('nav');
-    n.innerHTML = '<h2>S2 Data and graphs</h2><div class="sub">8 Drawing graphs</div>' + LADDER.map(r => {
+    const s2 = '<h2>S2 Data and graphs</h2><div class="sub">8 Drawing graphs</div>' + LADDER.map(r => {
       const built = !!RUNGS[r.id], p = prog(r.id);
       return '<a class="item' + (r.id === cur ? ' on' : '') + '" href="#' + r.id + '"' + (built ? '' : ' data-uc="' + esc(r.id + ' ' + r.name) + '"') + '>' +
         '<span class="id">' + r.id + '</span><span class="nm">' + esc(r.name) + '</span>' +
         (p.pass ? '<span class="pz ok" title="Passed ' + esc(fmtDay(p.pass)) + '">' + I.ok + '</span>' : '<span class="mk">Mk ' + r.mk + '</span>') + '</a>';
-    }).join('') + '<h2 class="other">Other skills</h2>' + OTHER.map(o =>
+    }).join(''), s1 = (CHECKS.S1 ? '<h2>S1 Calculations</h2><div class="sub">Skill checks</div>' + CHECKS.S1.points.map(id => {
+      const c = CHECKS[id], last = checksOf(c).pop();
+      return '<a class="item' + (id === cur ? ' on' : '') + '" href="#check/' + id + '"><span class="id">' + id + '</span><span class="nm">' + esc(c.name) + '</span>' +
+        (last ? '<span class="mk">' + last.got + '/' + last.of + '</span>' : '') + '</a>';
+    }).join('') : '');
+    // the group the student is in comes first, so on a phone its strip starts with it
+    n.innerHTML = (/^S/.test(cur) ? s1 + s2.replace('<h2>', '<h2 class="other">') : s2 + s1.replace('<h2>', '<h2 class="other">')) + '<h2 class="other">Other skills</h2>' + OTHER.filter(o => !(CHECKS.S1 && o[0] === 'S1')).map(o =>
       '<a class="item" href="#" data-uc="' + esc(o[1]) + '"><span class="id">' + o[0] + '</span><span class="nm">' + esc(o[1]) + '</span></a>').join('');
   }
 
@@ -114,7 +130,8 @@
 
   function render() {
     const m = document.getElementById('main'), rung = S.rung;
-    m.innerHTML = head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
+    const cr = document.getElementById('homeCrumb'); if (cr) cr.nextSibling.textContent = S.mode === 'check' ? ' › Core skills › Calculations' : ' › Core skills › Drawing graphs';
+    m.innerHTML = S.mode === 'check' ? checkHead(S.check) + check(S.check) : head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
     fitFigs(); capFigs();
     const f = m.querySelector('input.tx'); if (f && !f.disabled) f.focus();
   }
@@ -208,14 +225,14 @@
   function qitem(it, j, inner, foot, taught, after) {
     const f = taught && it.figT ? it.figT : it.fig, svg = typeof f === 'function' ? f(S.ans[j], !!S.done[j] || !!S.review) : f;
     // a square plotting grid takes the column's full height, so its feedback goes beside it, under the answer
-    const side = !!it.P && !S.review;
-    return '<div class="qitem' + (S.review ? ' stack' : '') + (it.P ? ' sq' : '') + '"><div class="qfig"><div class="figw">' + svg + '</div>' + (side ? '' : after || '') + '</div><div class="qside">' +
+    const side = !!it.P && !S.review || !svg;
+    return '<div class="qitem' + (S.review ? ' stack' : '') + (it.P ? ' sq' : '') + (svg ? '' : ' nofig') + '">' + (svg ? '<div class="qfig"><div class="figw">' + svg + '</div>' + (side ? '' : after || '') + '</div>' : '') + '<div class="qside">' +
       (S.items && S.items.length > 1 && !S.review ? '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' : '') +
-      '<p class="q" data-check="question">' + esc(it.stem) + '</p>' + inner + (side ? after || '' : '') + (foot || '') + '</div></div>';
+      '<p class="q" data-check="question">' + stemHTML(it.stem) + '</p>' + inner + (side ? after || '' : '') + (foot || '') + '</div></div>';
   }
   function choiceBody(it, j, feedback) {
     const a = S.ans[j], done = S.done[j];
-    return '<div class="copts' + (it.spot ? ' texts' : it.P ? ' vals row' : ' vals') + '">' + it.opts.map(o => {
+    return '<div class="copts' + (it.spot || it.texts ? ' texts' : it.P ? ' vals row' : ' vals') + '">' + it.opts.map(o => {
       // marking (correction Q10): a tick only on the student's right choice, a cross only on their wrong one
       const cls = done && feedback ? (o.k === it.answer ? (o.k === a ? ' right' : ' key') : o.k === a ? ' wrong' : '') : (o.k === a ? ' on' : '');
       const mark = done && feedback && o.k === a ? '<span class="cmk">' + (o.k === it.answer ? I.ok : I.x) + '</span>' : '';
@@ -231,15 +248,18 @@
   function fbOf(it, a) {
     if (!a && a !== 0) return '';
     const ok = right(it, a), say = it.type === 'choice' && !it.spot ? it.opts.find(o => o.k === it.answer).why : it.say;
-    return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + num(it.answer) + ' ' + it.unit : '')) +
+    return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + ans(it) : '')) +
       (it.type === 'num' && wrongUnit(it, a) ? '<p class="say">The unit is ' + esc(it.unit) + ', not ' + esc(readAns(a, it.unit).typed) + '.</p>' : '') +
       (it.type === 'choice' && !ok && !it.spot ? '<p class="say">' + nb(it.opts.find(o => o.k === a).why) + '.</p>' : '') +
-      (!ok && it.type === 'choice' && !it.spot ? '' : '<p class="say">' + nb(say) + '</p>');   // a wrong pick gets one sentence, its slip; the figure shows the right reading
+      (!ok && it.type === 'choice' && !it.spot || !say ? '' : '<p class="say">' + nb(say) + '</p>') +
+      (it.work ? '<div class="work" data-check="working">' + it.work.map(w => '<div class="wl"><span class="wlhs">' + esc(w[0]) + '</span><span class="weq">=</span><span class="wr">' + esc(w[1]) + '</span></div>').join('') + '</div>' : '');   // a wrong pick gets one sentence, its slip; the figure shows the right reading
   }
   function itemBody(it, j, feedback) { return it.type === 'num' ? numBody(it, j, feedback) : it.type === 'place' ? '' : choiceBody(it, j, feedback); }
   /** an answer is ready to mark: a valid number and unit, a choice made or a cross placed */
   function ready(it, a) { return it.type === 'num' ? !!readAns(a, it.unit) : !!a; }
 
+  /** a question's words: a part marked ⟦ ⟧ (an equation, or a symbol with its value) never breaks across lines */
+  function stemHTML(t) { return esc(t).replace(/⟦(.*?)⟧/g, '<span class="eqn">$1</span>').replace(/(\d) (?=[A-Za-zΩ°µ])/g, '$1\u00a0'); }
   /** a number never parts from its unit at the end of a line */
   function nb(t) {
     return esc(t).replace(/\(?\d[\d.]*\)?(?: [+−×÷=] \(?\d[\d.]*\)?)+(?: [A-Za-zΩ°/]+(?=[.,]|$))?/g, m => '<span class="eqn">' + m + '</span>')   // a sum never breaks (T4)
@@ -277,20 +297,37 @@
     return '<section class="box tbox">' + qitem(it, j, itemBody(it, j, false), foot, false) + '</section>';
   }
 
+  /* ---- Skill check: one skill point, 10 questions, marked at the end like a Test, scored out of 10 for the Quizzes bar ---- */
+  function checkHead(c) {
+    return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + c.id + '</span>' + esc(c.name) + '</h1></div></div>';
+  }
+  function check(c) {
+    if (!S.items) {
+      const prev = checksOf(c).slice(-3).reverse();
+      return '<section class="box tbox"><div class="stats"><div class="stat"><b>10</b><span>questions</span></div></div>' +
+        (prev.length ? '<div class="hist">' + prev.map(t => '<span class="h">' + esc(fmtDay(t.date)) + ' · ' + t.got + ' out of ' + t.of + '</span>').join('') + '</div>' : '') +
+        '<div class="after"><button class="btn main" data-act="start">Start the check</button></div></section>';
+    }
+    if (S.i >= S.items.length) return testResult(null);
+    const it = S.items[S.i], j = S.i, last = j + 1 >= S.items.length;
+    const foot = '<div class="after"><button class="btn ' + (last ? 'done' : 'main') + '" data-act="tnext"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>' + (last ? 'Finish' : 'Next') + '</button></div>';
+    return '<section class="box tbox">' + qitem(it, j, itemBody(it, j, false), foot, false) + '</section>';
+  }
+
   function testResult(rung) {
-    const got = S.items.filter((it, j) => right(it, S.ans[j])).length, ok = got >= PASS_TEST;
+    const got = S.items.filter((it, j) => right(it, S.ans[j])).length, chk = S.mode === 'check', ok = !chk && got >= PASS_TEST;
     S.review = true;
-    const out = '<section class="box tbox"><div class="result ' + (ok ? 'ok' : 'no') + '"><h2>' + (ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': passed' : '') + '</h2>' +
-      (ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
+    const out = '<section class="box tbox"><div class="result ' + (chk ? 'sc' : ok ? 'ok' : 'no') + '"><h2>' + (chk ? '' : ok ? I.ok : I.no) + got + ' out of ' + S.items.length + (ok ? ': passed' : '') + '</h2>' +
+      (ok || chk ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
         const yours = 'You: ' + (a ? (it.type === 'choice' ? a : shown(it, a)) : 'no answer');
-        const key = it.type === 'choice' ? it.answer : it.type === 'place' ? it.keyText : num(it.answer) + ' ' + it.unit;
+        const key = it.type === 'choice' ? it.answer : it.type === 'place' ? it.keyText : ans(it);
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +
-          '<span class="rq">' + esc(it.stem) + '</span><span class="ry"><span>' + esc(yours) + '</span>' + (g ? '' : '<span>Answer: ' + esc(key) + '</span>') + '</span>' + I.more + '</summary>' +
+          '<span class="rq">' + stemHTML(it.stem) + '</span><span class="ry"><span>' + esc(yours) + '</span>' + (g ? '' : '<span>Answer: ' + esc(key) + '</span>') + '</span>' + I.more + '</summary>' +
           '<div class="rb">' + qitem(it, j, itemBody(it, j, true), '', true, '<div class="fbw">' + fbOf(it, a) + '</div>').replace(/<p class="q" data-check="question">.*?<\/p>/, '') + '</div></details>';
       }).join('') +
-      '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>';
+      (chk ? '<div class="after"><button class="btn main" data-act="again-check">Try again with new numbers</button></div></section>' : '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>');
     S.review = false;
     return out;
   }
@@ -334,6 +371,8 @@
       }
       render();
     } else if (act === 'again') startStep(4);
+    else if (act === 'again-check') { S.items = null; S.ans = {}; S.done = {}; S.i = 0; render(); window.scrollTo(0, 0); }
+    else if (act === 'start' && S.mode === 'check') { S.items = S.check.items(rng()); S.ans = {}; S.done = {}; S.i = 0; render(); }
     else if (act === 'start') {
       // the Test in progress is kept, so leaving part-way and coming back today carries on with the same questions
       const seed = newSeed(); S.items = S.rung.test(rng(seed)); S.ans = {}; S.done = {}; S.i = 0;
@@ -343,6 +382,7 @@
       if (S.items[S.i].type === 'num') grab();
       if (!ready(S.items[S.i], S.ans[S.i])) return;
       S.done[S.i] = true; S.i++;
+      if (S.mode === 'check') { if (S.i >= S.items.length) recordCheck(S.check, S.items, S.ans); render(); window.scrollTo(0, 0); return; }
       setProg(S.rung.id, p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; });
       if (S.i >= S.items.length) {
         const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
@@ -387,9 +427,13 @@
   });
 
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1)) || '8.3', m = /^(\d+\.\d+)(\/test)?$/.exec(h);
+    const h = decodeURIComponent(location.hash.slice(1)) || '8.3', m = /^(\d+\.\d+)(\/test)?$/.exec(h), ck = /^check\/(S\d\.\d+)$/.exec(h);
+    if (ck && CHECKS[ck[1]]) {   // #check/S1.13: the Skill check for one skill point
+      if (!S || S.mode !== 'check' || S.check.id !== ck[1]) S = { mode: 'check', check: CHECKS[ck[1]], rung: null, items: null, i: 0, ans: {}, done: {} };
+      nav(ck[1]); render(); window.scrollTo(0, 0); return;
+    }
     const id = m && RUNGS[m[1]] ? m[1] : '8.3', mode = m && m[2] ? 'test' : 'learn';
-    if (!S || S.rung.id !== id || S.mode !== mode) { S = { rung: RUNGS[id], mode, step: 0, reached: 0, items: null, i: 0, ans: {}, done: {} }; if (mode === 'learn') S.reached = prog(id).pass ? 4 : 0;
+    if (!S || !S.rung || S.rung.id !== id || S.mode !== mode) { S = { rung: RUNGS[id], mode, step: 0, reached: 0, items: null, i: 0, ans: {}, done: {} }; if (mode === 'learn') S.reached = prog(id).pass ? 4 : 0;
       const o = prog(id).open;   // a Test left part-way today carries on where it stopped
       if (mode === 'test' && o && o.d === today()) { S.items = RUNGS[id].test(rng(o.seed)); S.ans = o.ans || {}; S.i = o.i || 0; for (let j = 0; j < S.i; j++) S.done[j] = true; }
     }
