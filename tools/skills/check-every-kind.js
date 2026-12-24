@@ -1,0 +1,41 @@
+// Every question kind of the Data and graphs stars, forced one by one into Learn at the three laptop sizes: Next and the white panel
+// stay on screen after a wrong answer, and nothing is cut off at the panel edge. Serve the repo root on 8766 (or set SKILLS_BASE), then:
+//   node tools/skills/check-every-kind.js
+const { chromium } = require('playwright');
+const B = (process.env.SKILLS_BASE || 'http://localhost:8766/mockups/lightkeeper/skills/') + 'index.html';
+const STARS = { K7: ['S2.1', 'S2.2', 'S2.3', 'S2.4'], K8: ['S2.5', 'S2.6', 'S2.7', 'S2.8'], K9: ['S2.9', 'S2.10', 'S2.11'], K10: ['S2.12', 'S2.13', 'S2.14'] };
+(async () => {
+  const b = await chromium.launch(); const bad = [];
+  for (const [W, H] of [[1180, 640], [1280, 700], [1470, 720]]) {
+    const p = await b.newPage({ viewport: { width: W, height: H } });
+    for (const k of Object.keys(STARS)) {
+      await p.goto(B + '#star/' + k); await p.waitForTimeout(300);
+      const list = await p.evaluate(pts => { const C = window.COSMOS_CHECK, out = []; pts.forEach(pt => Object.keys(C[pt].T).forEach(t => out.push([pt, t]))); return out; }, STARS[k]);
+      for (let seed = 0; seed < 3; seed++) for (let i = 0; i < list.length; i += 5) {
+        const chunk = list.slice(i, i + 5);
+        await p.evaluate(([k, chunk, seed]) => { localStorage.clear(); const C = window.COSMOS_CHECK; let s = 7 + seed * 101; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+          C.STARS[k].items = () => chunk.map(([pt, t]) => C[pt].T[t](r)); }, [k, chunk, seed]);
+        await p.evaluate(() => { location.hash = '#x'; }); await p.waitForTimeout(50);
+        await p.evaluate(k => { location.hash = '#star/' + k; }, k); await p.waitForTimeout(250);
+        for (let j = 0; j < chunk.length; j++) {
+          const m0 = await p.evaluate(() => { const bx = document.querySelector('#main .box'); return bx ? bx.getBoundingClientRect().bottom : 0; });
+          if (await p.$('#main [data-place]')) { const bb = await p.locator('#main [data-place]').boundingBox(); await p.mouse.click(bb.x + bb.width * 0.37, bb.y + bb.height * 0.52); }
+          else if (await p.$('#main input.tx:not([disabled])')) await p.fill('#main input.tx', '7');
+          else { const opts = await p.$$('#main [data-pick]'); await opts[opts.length > 1 ? 1 : 0].click(); }
+          const c = await p.$('#main [data-act=check]'); if (c) await c.click(); await p.waitForTimeout(80);
+          const m = await p.evaluate(() => { const n = document.querySelector('#main [data-act=nextq]'), bx = document.querySelector('#main .box'), q = document.querySelector('#main .q');
+            const clip = [...document.querySelectorAll('#main .wl, #main .copt, #main .dtab')].some(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > bx.getBoundingClientRect().right + 1);
+            return { next: n ? n.getBoundingClientRect().bottom : 0, box: bx.getBoundingClientRect().bottom, clip, stem: q ? q.textContent.slice(0, 50) : '' }; });
+          const id = chunk[j].join('-');
+          if (m.next > H) bad.push(`${W} ${id}: Next ends ${Math.round(m.next)} (${m.stem})`);
+          if (m0 > H + 0.5) bad.push(`${W} ${id}: panel ends ${Math.round(m0)} before answering`);
+          else if (m.box > H + 0.5) bad.push(`${W} ${id}: panel ends ${Math.round(m.box)} after answering`);
+          if (m.clip) bad.push(`${W} ${id}: something cut off at the panel edge`);
+          const n = await p.$('#main [data-act=nextq]'); if (n) await n.click(); await p.waitForTimeout(80);
+        }
+      }
+    }
+    await p.close();
+  }
+  const u = [...new Set(bad)]; console.log(u.length + ' problems'); u.forEach(x => console.log(x)); await b.close();
+})();

@@ -606,18 +606,19 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     const want = counts.slice(); for (let l = 0; l < 3; l++) if (!pool[l].length) { const to = l < 2 ? l + 1 : 1; want[to] += want[l]; want[l] = 0; }
     const out = [], used = {}, seen = {};
     const seenIt = it => it.key ? seen['k:' + it.key] : seen[it.stem];   // graph questions share a stem, so they are told apart by their key
-    const ok = (p, k, it, cap) => !(seenIt(it) || (used[p + k] || 0) >= cap || it.group && (used['g:' + it.group] || 0) >= 2 ||
+    const ok = (p, k, it, cap) => !(seenIt(it) || (used[p + k] || 0) >= cap || it.group && (used['g:' + it.group] || 0) >= (o.groupCap || 2) ||
       (used[it.id] || 0) >= idCap || it.type === 'choice' && (used.choice || 0) >= maxChoice);
     const take = (p, k, it) => { used[p + k] = (used[p + k] || 0) + 1; used[it.id] = (used[it.id] || 0) + 1; if (it.group) used['g:' + it.group] = (used['g:' + it.group] || 0) + 1;
       if (it.type === 'choice') used.choice = (used.choice || 0) + 1; seen[it.stem] = 1; if (it.key) seen['k:' + it.key] = 1; it.lv = it.lv || 0; };
-    for (let l = 0; l < 3; l++) {
+    for (const l of o.hardFirst ? [2, 1, 0] : [0, 1, 2]) {   // hardFirst: the hard places are filled before the choice share runs out
       let got = 0; const cap = Math.max(1, Math.ceil(want[l] / pool[l].length));
       for (let tries = 0; got < want[l] && tries < 600; tries++) {
         const [p, k] = pool[l][Math.floor(r() * pool[l].length)], it = C[p].T[k](r);
         if (!ok(p, k, it, tries < 300 ? cap : cap + 1)) continue;
         take(p, k, it); it.lv = l + 1; out.push(it); got++;
       }
-      if (got < want[l]) want[l < 2 ? l + 1 : 1] += want[l] - got;   // not enough different questions at this level: the next takes the rest
+      if (got < want[l] && o.hardFirst) { if (l > 0) want[l - 1] += want[l] - got; }
+      else if (got < want[l]) want[l < 2 ? l + 1 : 1] += want[l] - got;   // not enough different questions at this level: the next takes the rest
     }
     const all = pool[0].concat(pool[1], pool[2]);   // still short (the hardest level ran out): any level fills the gap
     for (let tries = 0; out.length < n && tries < 600; tries++) {

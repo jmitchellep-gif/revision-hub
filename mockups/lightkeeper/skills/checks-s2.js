@@ -15,6 +15,11 @@
   const withFig = (it, fig, figT, say, key) => Object.assign(it, { fig, figT: figT || fig, key }, say != null ? { say } : {});
   const onGrid = (v, ax) => Math.abs(v / (ax.big / ax.n) - Math.round(v / (ax.big / ax.n))) < 1e-9;
   const onBig = (v, ax) => Math.abs(v / ax.big - Math.round(v / ax.big)) < 1e-9;
+  /** a choice whose buttons keep the order given (letters on a figure, trials in order): opts = [[text, why]...], right = its index */
+  function ordered(id, stem, opts, right, say, texts) {
+    return { id, type: 'choice', stem, say, texts: !!texts, answer: 'ABCD'[right],
+      opts: opts.map((x, i) => ({ k: 'ABCD'[i], t: x[0], fig: texts ? '<span class="ctext">' + C.lib.esc(x[0]) + '</span>' : '', why: x[1] })) };
+  }
   /** a straight line y = f(x) drawn from x0 to x1, cut where it leaves 0 to yMax */
   function clipLine(f, x0, x1, yMax) {
     const m = (f(x1) - f(x0)) / (x1 - x0), xAt = y => x0 + (y - f(x0)) / m;
@@ -42,8 +47,7 @@
       if (exact && r() < 0.7) continue;   // mostly a mean that needs rounding
       const to = d ? 'to ' + d + ' decimal place' + (d > 1 ? 's' : '') : 'to the nearest whole number';
       const head = ['Trial', q + ' (' + u + ')'], rows = vals.map((x, i) => [String(i + 1), x.v.toFixed(d)]), at = vals.map((x, i) => x.odd ? i : -1).filter(i => i >= 0);
-      const p = Math.pow(10, d + 3), calc = (Math.floor(raw * p + 1e-6) / p).toFixed(d + 3) + '…';
-      const work = [['mean', 'total ÷ number of readings'], ['mean', '(' + close.map(v => v.toFixed(d)).join(' + ') + ') ÷ 3']].concat(exact ? [] : [['mean', calc + ' ' + u]], [['mean', mean + ' ' + u]]);
+      const work = [['mean', 'total ÷ number of readings'], ['mean', '(' + close.map(v => v.toFixed(d)).join(' + ') + ') ÷ 3']].concat([['mean', mean + ' ' + u]]);   // the calculator's long answer is left out, so the page fits
       return { q, u, d, to, vals, at, mean, work, fig: G.table(head, rows), figT: G.table(head, rows, at), key: vals.map(x => x.v).join() };
     }
   }
@@ -66,14 +70,13 @@
       },
       which(r) {
         const D = repeats(r, 1), at = D.at[0], opts = D.vals.map((x, i) => ['Trial ' + (i + 1), i === at ? '' : 'Trial ' + (i + 1) + ' is close to the other readings']);
-        const right = opts.splice(at, 1)[0];
-        return withFig(choice(r, 'S2.1-which', 'Which reading is the anomaly?', [right].concat(opts.slice(0, 3)), 'Trial ' + (at + 1) + ' is far from the other readings.'), D.fig, D.figT, null, 'w' + D.key);
+        return withFig(Object.assign(ordered('S2.1-which', 'Which reading is the anomaly?', opts, at, 'Trial ' + (at + 1) + ' is far from the other readings.', true), { two: true }), D.fig, D.figT, null, 'w' + D.key);
       }
     }
   };
 
   /* bar chart or line graph: the same three choices every time, so the right one is never given away */
-  const BAR = 'A bar chart', LINE = 'A line graph with a line of best fit', DOTS = 'A line graph joining each point to the next';
+  const BAR = 'A bar chart', LINE = 'A line graph with a best fit line', DOTS = 'A dot-to-dot line graph';
   const catQ = (stem, what) => [stem, [[BAR], [LINE, cap(what) + ' is a name, not a number, so the points can\'t be joined'], [DOTS, cap(what) + ' is a name, not a number, so there is no line to draw']]];
   const numQ = (stem, both) => [stem, [[LINE], [BAR, cap(both) + ' are both numbers, so plot points and draw a line'], [DOTS, 'Physics results get one line of best fit, not dot-to-dot']]];
   /* sense-checking: four values, one of them impossible: [the mistake, [sensible value, why]...] */
@@ -132,18 +135,18 @@
 
   /* data tables with real values; each column says how to ask about it in plain words */
   const MATERIALS = [['aluminium', 2700, 900], ['copper', 8960, 385], ['iron', 7870, 450], ['lead', 11340, 130], ['water', 1000, 4200], ['glass', 2500, 840]];
-  const PLANETS = [['Mercury', 3.7, 58], ['Venus', 8.9, 108], ['Earth', 9.8, 150], ['Jupiter', 24.8, 778], ['Saturn', 10.4, 1430]];
+  const PLANETS = [['Mercury', 3.7, 0.24], ['Venus', 8.9, 0.62], ['Earth', 9.8, 1], ['Jupiter', 24.8, 11.9], ['Saturn', 10.4, 29.5]];   // orbit time in Earth years
   const MCOLS = [
     { name: 'density', u: 'kg/m³', look: a => 'What is the density of ' + a + '?', most: hi => 'Which material has the ' + (hi ? 'greatest' : 'smallest') + ' density?', diff: (a, b) => 'How much greater is the density of ' + a + ' than of ' + b + '?' },
     { name: 'specific heat capacity', u: 'J/kg °C', look: a => 'What is the specific heat capacity of ' + a + '?', most: hi => 'Which material has the ' + (hi ? 'greatest' : 'smallest') + ' specific heat capacity?', diff: (a, b) => 'How much greater is the specific heat capacity of ' + a + ' than of ' + b + '?' }];
   const PCOLS = [
     { name: 'gravitational field strength', u: 'N/kg', look: a => 'What is the gravitational field strength on ' + a + '?', most: hi => 'Which planet has the ' + (hi ? 'strongest' : 'weakest') + ' gravitational field?', diff: (a, b) => 'How much greater is the gravitational field strength on ' + a + ' than on ' + b + '?' },
-    { name: 'distance from the Sun', u: 'million km', look: a => 'How far is ' + a + ' from the Sun?', most: hi => 'Which planet is ' + (hi ? 'furthest from' : 'closest to') + ' the Sun?', diff: (a, b) => 'How much further from the Sun is ' + a + ' than ' + b + '?' }];
+    { name: 'orbit time', u: 'years', look: a => 'How long does ' + a + ' take to orbit the Sun?', most: hi => 'Which planet takes the ' + (hi ? 'longest' : 'shortest') + ' time to orbit the Sun?', diff: (a, b) => 'How much longer does ' + a + ' take to orbit the Sun than ' + b + '?' }];
   function tableOf(r, mat) {
     if (mat || r() < 0.5) { const rows = shuffle(r, MATERIALS.slice()).slice(0, 4);
       return { rows, cols: MCOLS, what: 'material', fig: G.table(['Material', 'Density (kg/m³)', 'Specific heat capacity (J/kg °C)'], rows.map(m => [cap(m[0]), num(m[1]), num(m[2])])) }; }
     const rows = shuffle(r, PLANETS.slice()).slice(0, 4);
-    return { rows, cols: PCOLS, what: 'planet', fig: G.table(['Planet', 'Gravitational field strength (N/kg)', 'Distance from the Sun (million km)'], rows.map(p => [p[0], num(p[1]), num(p[2])])) };
+    return { rows, cols: PCOLS, what: 'planet', fig: G.table(['Planet', 'Gravitational field strength (N/kg)', 'Orbit time (years)'], rows.map(p => [p[0], num(p[1]), num(p[2])])) };
   }
   C['S2.4'] = {
     id: 'S2.4', name: 'Values from tables', point: 'S2.4',
@@ -157,7 +160,7 @@
         const D = tableOf(r), c = rint(r, 0, 1), hi = r() < 0.5, col = D.cols[c], sorted = D.rows.slice().sort((a, b) => a[c + 1] - b[c + 1]);
         const best = hi ? sorted[3] : sorted[0];
         const opts = [[cap(best[0]), '']].concat(D.rows.filter(x => x !== best).map(x => [cap(x[0]), cap(x[0]) + ' has ' + num(x[c + 1]) + ' ' + col.u + ', ' + (x[c + 1] < best[c + 1] ? 'less' : 'more') + ' than ' + cap(best[0])]));
-        return withFig(choice(r, 'S2.4-most', col.most(hi), opts, 'Down the ' + col.name + ' column, ' + cap(best[0]) + ' has the ' + (hi ? 'most' : 'least') + ', ' + num(best[c + 1]) + ' ' + col.u + '.'),
+        return withFig(Object.assign(choice(r, 'S2.4-most', col.most(hi), opts, 'Down the ' + col.name + ' column, ' + cap(best[0]) + ' has the ' + (hi ? 'most' : 'least') + ', ' + num(best[c + 1]) + ' ' + col.u + '.'), { two: true }),
           D.fig, null, null, 'h' + D.rows.map(x => x[0]).join() + c + hi);
       },
       diff(r) {
@@ -174,8 +177,8 @@
           const fits = D.rows.filter(m => m[1] > A && m[2] > B);
           if (fits.length !== 1) continue;
           const t = fits[0], why = m => cap(m[0]) + (m[1] <= A ? ' is only ' + num(m[1]) + ' kg/m³' : ' is only ' + m[2] + ' J/kg °C');
-          return withFig(choice(r, 'S2.4-both', 'Which material is denser than ' + num(A) + ' kg/m³ and over ' + B + ' J/kg °C?',
-            [[cap(t[0]), '']].concat(D.rows.filter(m => m !== t).map(m => [cap(m[0]), why(m)])), cap(t[0]) + ' is the only one over both values.'), D.fig, null, null, 'b' + D.rows.map(x => x[0]).join() + A + B);
+          return withFig(Object.assign(choice(r, 'S2.4-both', 'Density above ' + num(A) + ' kg/m³, specific heat capacity above ' + B + ' J/kg °C: which material?',
+            [[cap(t[0]), '']].concat(D.rows.filter(m => m !== t).map(m => [cap(m[0]), why(m)])), cap(t[0]) + ' is the only one over both values.'), { two: true }), D.fig, null, null, 'b' + D.rows.map(x => x[0]).join() + A + B);
         }
       }
     }
@@ -215,15 +218,15 @@
   };
 
   /* best fit: three small copies of the same points, each with one line; every wrong line is clearly wrong */
-  const MINI = { mini: true, x: { big: 1, n: 2, nBig: 6, label: '' }, y: { big: 2, n: 2, nBig: 7, label: '' } };
+  const MINI = { mini: true, x: { big: 1, n: 2, nBig: 6, label: '' }, y: { big: 2.5, n: 2, nBig: 4, label: '' } };
   function triple(lines) {
     return '<div class="trio">' + lines.map(l => '<figure><figcaption>' + l.letter + '</figcaption>' +
       G.chart(Object.assign({}, MINI, { pts: l.pts, lines: [{ pts: l.line, cls: 'g-line' }] })) + '</figure>').join('') + '</div>';
   }
   function bestFitSet(r) {
-    const m = pick(r, [1, 1.5, 2]), c = pick(r, [1, 2]), noise = shuffle(r, [0.5, -0.5, 0.4, -0.4, 0.3]);
+    const m = pick(r, [1, 1.4]), c = pick(r, [1, 1.5]), s0 = r() < 0.5 ? 1 : -1, noise = [1, 0.9, 1.1, 0.9, 1].map((v, i) => v * (i % 2 ? -s0 : s0));   // alternate above and below, so dot-to-dot is a clear zigzag
     const pts = [1, 2, 3, 4, 5].map((x, i) => [x, +(m * x + c + noise[i]).toFixed(1)]);
-    const my = pts.reduce((a, p) => a + p[1], 0) / 5, b = pts.reduce((a, p) => a + (p[0] - 3) * (p[1] - my), 0) / 10, f = x => my + b * (x - 3), Y = 14;
+    const my = pts.reduce((a, p) => a + p[1], 0) / 5, b = pts.reduce((a, p) => a + (p[0] - 3) * (p[1] - my), 0) / 10, f = x => my + b * (x - 3), Y = 10;
     return { pts, best: clipLine(f, 0.5, 5.5, Y), key: pts.join(), slips: [
       [pts.slice(), 'It joins the dots: a line of best fit is one straight line'],
       [clipLine(x => my + 1.8 * b * (x - 3), 0.5, 5.5, Y), 'It is too steep: the points at each end are all on one side'],
@@ -241,7 +244,7 @@
       best(r) {
         const D = bestFitSet(r), two = shuffle(r, D.slips.slice()).slice(0, 2), all = shuffle(r, [[D.best, '']].concat(two)), L = 'ABC';
         const k = all.findIndex(x => x[1] === ''), it = { id: 'S2.7-best', type: 'choice', stem: 'Which graph shows the line of best fit?', answer: L[k], texts: false, say: 'A line of best fit runs through the middle of the points, with about as many above as below.',
-          opts: all.map((x, i) => ({ k: L[i], t: L[i], fig: '', why: x[1] })) };
+          opts: all.map((x, i) => ({ k: L[i], t: L[i], fig: '', why: x[1] })), row: true };
         return withFig(it, triple(all.map((x, i) => ({ letter: L[i], pts: D.pts, line: x[0] }))), null, null, 'b' + D.key);
       },
       anom(r) {
@@ -249,9 +252,16 @@
         const ax = { x: { big: 1, n: 5, nBig: 5, label: 'Force (N)' }, y: { big: 2, n: 5, nBig: 5, label: 'Extension (cm)' } };
         const tags = keep.map((i, j) => ({ x: D.pts[i][0], y: D.pts[i][1], letter: L[j] })), right = L[keep.indexOf(D.bad)];
         const line = clipLine(x => D.m * x + D.c, 0, 5, 10);
-        return withFig(Object.assign(choice(r, 'S2.7-anom', 'Which point is the anomaly?', [[right, '']].concat(keep.filter(i => i !== D.bad).map(i => [L[keep.indexOf(i)], 'Point ' + L[keep.indexOf(i)] + ' sits on the line with the others'])),
-          'Point ' + right + ' is far from the line the other points make.'), { texts: false }),
+        return withFig(Object.assign(ordered('S2.7-anom', 'Which point is the anomaly?', keep.map((i, j) => [L[j], i === D.bad ? '' : 'Point ' + L[j] + ' sits on the line with the others']), keep.indexOf(D.bad),
+          'Point ' + right + ' is far from the line the other points make.'), { row: true }),
           G.chart(Object.assign({}, ax, { pts: D.pts, tags })), G.chart(Object.assign({}, ax, { pts: D.pts, tags, lines: [{ pts: line, cls: 'g-line' }] })), null, 'an' + D.pts.join());
+      },
+      anomVal(r) {
+        const D = anomSet(r), ax = { x: { big: 1, n: 5, nBig: 5, label: 'Force (N)' }, y: { big: 2, n: 5, nBig: 5, label: 'Extension (cm)' } }, p = D.pts[D.bad];
+        if (!onGrid(p[1], ax.y)) return this.anomVal(r);
+        const line = clipLine(x => D.m * x + D.c, 0, 5, 10);
+        return withFig(typed('S2.7-anomval', 'One point is an anomaly. What extension does it show?', 'cm', p[1], null), G.chart(Object.assign({}, ax, { pts: D.pts })),
+          G.chart(Object.assign({}, ax, { pts: D.pts, lines: [{ pts: line, cls: 'g-line' }], guides: [p] })), 'The point at ' + num(p[0]) + ' N is far from the line; it shows ' + num(p[1]) + ' cm.', 'av' + D.pts.join());
       },
       shape(r) { return fixed(r, 'S2.7-shape', [
         ['The points rise steeply, then level off. What line do you draw?', [['A smooth curve through the middle of the points'], ['A straight line of best fit', 'The points bend, so a straight line misses most of them'], ['Straight lines joining each point', 'Join-the-dots lines aren\'t a line of best fit']]],
@@ -265,7 +275,7 @@
   /* choosing a scale: realistic top values for each quantity, and the easy step (1, 2 or 5 × a power of ten) that fits */
   const NICE = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200];
   const SCALES = [['force', 'N', [1, 2, 5, 10]], ['current', 'A', [0.1, 0.2, 0.5, 1]], ['time', 's', [10, 20, 50, 100]],
-    ['temperature', '°C', [5, 10, 20]], ['distance', 'cm', [5, 10, 20, 50]], ['voltage', 'V', [0.5, 1, 2]]];
+    ['temperature', '°C', [5, 10]], ['distance', 'cm', [5, 10, 20, 50]], ['voltage', 'V', [0.5, 1, 2]]];
   C['S2.8'] = {
     id: 'S2.8', name: 'Choose a scale', point: 'S2.8',
     T: {
@@ -276,6 +286,11 @@
           [num(raw) + ' ' + u, 'Use an easy step, such as 1, 2 or 5, so points are easy to plot']];
         return Object.assign(choice(r, 'S2.8-scale', 'The ' + q + ' goes up to ' + num(max) + ' ' + u + '. What should each of the ' + nb + ' big squares be worth?', opts,
           'Choose the smallest easy step (1, 2, 5, 10 …) that still fits ' + num(max) + ' ' + u + ' on ' + nb + ' squares.'), { key: 'sc' + max + nb + u });
+      },
+      step(r) {
+        const [q, u, steps] = pick(r, SCALES), nb = pick(r, [5, 6]), step = pick(r, steps), max = fix(step * (nb - 1) + step * pick(r, [0.2, 0.4, 0.6]));
+        return typed('S2.8-step', 'The ' + q + ' reaches ' + num(max) + ' ' + u + ' on ' + nb + ' big squares. What easy value should each be?', u, step, null,
+          { key: 'st' + max + nb + u, say: 'The smallest easy step (1, 2, 5, 10 …) that fits ' + num(max) + ' ' + u + ' on ' + nb + ' squares is ' + num(step) + ' ' + u + '.' });
       },
       rule(r) { return fixed(r, 'S2.8-rule', [
         ['What makes a good scale on a graph?', [['The points fill more than half the grid'], ['Each big square is worth 3', 'Steps of 3 are hard to read: use 1, 2 or 5'], ['The scale changes part way along', 'A scale goes up in equal steps all the way along']]],
@@ -292,7 +307,7 @@
     { x: ['time', 's'], y: ['distance', 'm'], ax: { big: 1, n: 5, nBig: 5 }, ay: { big: 5, n: 5, nBig: 5 }, f: x => 5 * x, kind: 'prop', to: 5 },
     { x: ['force', 'N'], y: ['extension', 'cm'], ax: { big: 2, n: 5, nBig: 5 }, ay: { big: 1, n: 5, nBig: 5 }, f: x => 0.5 * x, kind: 'prop', to: 10 },
     { x: ['time', 's'], y: ['velocity', 'm/s'], ax: { big: 1, n: 5, nBig: 5 }, ay: { big: 5, n: 5, nBig: 5 }, f: x => 2 + 4 * x, kind: 'lin', to: 5 },
-    { x: ['length', 'cm'], y: ['resistance', 'Ω'], ax: { big: 20, n: 5, nBig: 5 }, ay: { big: 1, n: 5, nBig: 5 }, f: x => 1 + 0.04 * x, kind: 'lin', to: 100 },
+    { x: ['force', 'N'], y: ['length of the spring', 'cm'], ax: { big: 2, n: 5, nBig: 5 }, ay: { big: 2, n: 5, nBig: 5 }, f: x => 4 + 0.5 * x, kind: 'lin', to: 10 },
     { x: ['time', 's'], y: ['velocity', 'm/s'], ax: { big: 1, n: 5, nBig: 5 }, ay: { big: 5, n: 5, nBig: 5 }, f: x => 25 - 5 * x, kind: 'dec', to: 5 },
     { x: ['current', 'A'], y: ['voltage', 'V'], ax: { big: 0.2, n: 5, nBig: 5 }, ay: { big: 2, n: 5, nBig: 5 }, f: x => 10 * x, kind: 'prop', to: 1 }];
   const CURVE = { x: ['time', 's'], y: ['distance', 'm'], ax: { big: 1, n: 5, nBig: 5 }, ay: { big: 5, n: 5, nBig: 5 }, f: x => x * x, kind: 'curveUp', to: 5 };
@@ -312,15 +327,16 @@
   C['S2.9'] = {
     id: 'S2.9', name: 'Read values off a graph', point: 'S2.9',
     T: {
-      read(r) { const D = pick(r, LINES), [x, y] = pick(r, gridPts(D)); return readIt('S2.9-read', D, x, y, false, 'r' + D.y[0] + D.kind + x); },
-      back(r) { const D = pick(r, LINES), [x, y] = pick(r, gridPts(D)); return readIt('S2.9-back', D, x, y, true, 'b' + D.y[0] + D.kind + y); },
-      curve(r) { const D = CURVE, [x, y] = pick(r, gridPts(D, true)); return readIt('S2.9-curve', D, x, y, false, 'c' + x); },
-      curveBack(r) { const D = CURVE, [x, y] = pick(r, gridPts(D, true)); return readIt('S2.9-cback', D, x, y, true, 'cb' + y); },
+      // reading off a line or a curve is one kind of question, and reading back another (group, at most one each in a check)
+      read(r) { const D = pick(r, LINES), [x, y] = pick(r, gridPts(D)); return Object.assign(readIt('S2.9-read', D, x, y, false, 'r' + D.y[0] + D.kind + x), { group: 'rd' }); },
+      back(r) { const D = pick(r, LINES), [x, y] = pick(r, gridPts(D)); return Object.assign(readIt('S2.9-back', D, x, y, true, 'b' + D.y[0] + D.kind + y), { group: 'bk' }); },
+      curve(r) { const D = CURVE, [x, y] = pick(r, gridPts(D, true)); return Object.assign(readIt('S2.9-curve', D, x, y, false, 'c' + x), { group: 'rd' }); },
+      curveBack(r) { const D = CURVE, [x, y] = pick(r, gridPts(D, true)); return Object.assign(readIt('S2.9-cback', D, x, y, true, 'cb' + y), { group: 'bk' }); },
       change(r) {
         const D = pick(r, LINES), ps = gridPts(D), i = rint(r, 0, ps.length - 2), j = rint(r, i + 1, ps.length - 1), [a, b] = [ps[i], ps[j]];
         const up = b[1] > a[1], v = fix(Math.abs(b[1] - a[1]));
         if (fix(b[0] - a[0]) < D.ax.big) return this.change(r);
-        return withFig(typed('S2.9-change', 'By how much does the ' + D.y[0] + (up ? ' increase' : ' decrease') + ' from ' + num(a[0]) + ' ' + D.x[1] + ' to ' + num(b[0]) + ' ' + D.x[1] + '?', D.y[1], v,
+        return withFig(typed('S2.9-change', (D.x[0] === 'time' ? 'Between ' + num(a[0]) + ' s and ' + num(b[0]) + ' s, by how much does the ' : 'The ' + D.x[0] + ' goes from ' + num(a[0]) + ' ' + D.x[1] + ' to ' + num(b[0]) + ' ' + D.x[1] + '. By how much does the ') + D.y[0] + (up ? ' increase?' : ' decrease?'), D.y[1], v,
           [['change', up ? num(b[1]) + ' − ' + num(a[1]) : num(a[1]) + ' − ' + num(b[1])], ['change', num(v) + ' ' + D.y[1]]]),
           lineFig(D), lineFig(D, { guides: [a, b] }), null, 'ch' + D.y[0] + D.kind + a + b);
       },
@@ -351,9 +367,25 @@
       },
       split(r) {
         const v = pick(r, [10, 15, 20]), t1 = pick(r, [1, 2, 3]), ax = { x: { big: 1, n: 5, nBig: 5, label: 'Time (s)' }, y: { big: 5, n: 5, nBig: 5, label: 'Velocity (m/s)' } };
-        return withFig(choice(r, 'S2.10-split', 'Describe how the velocity changes during the 5 s.', [['It increases steadily, then stays the same', ''],
-          ['It increases faster and faster', 'The first part is straight, then the line goes flat'], ['It is directly proportional to the time', 'It stops rising after ' + t1 + ' s']], ''),
+        return withFig(choice(r, 'S2.10-split', 'Describe how the velocity changes during the 5 s.', [['It rises steadily, then stays the same', ''],
+          ['It rises faster and faster', 'The first part is straight, then flat'], ['It is proportional to the time', 'It stops rising after ' + t1 + ' s']], ''),
           G.chart(Object.assign({}, ax, { lines: [{ pts: [[0, 0], [t1, v], [5, v]], cls: 'g-line' }] })), null, null, 'sp' + v + t1);
+      },
+      levels(r) {
+        const cool = r() < 0.5, ax = cool ? { x: { big: 100, n: 5, nBig: 5, label: 'Time (s)' }, y: { big: 20, n: 5, nBig: 5, label: 'Temperature (°C)' } }
+          : { x: { big: 2, n: 5, nBig: 5, label: 'Time (s)' }, y: { big: 10, n: 5, nBig: 5, label: 'Velocity (m/s)' } };
+        const f = cool ? t => 20 + 60 * Math.exp(-t / 150) : t => 45 * (1 - Math.exp(-t / 2.5)), to = cool ? 500 : 10;
+        const pts = Array.from({ length: 41 }, (_, i) => [to * i / 40, f(to * i / 40)]);
+        const opts = cool ? [['It decreases more and more slowly', ''], ['It decreases steadily', 'The curve gets less steep, so each fall is smaller'], ['It decreases faster and faster', 'The curve gets less steep, not steeper']]
+          : [['It rises less and less, then levels off', ''], ['It increases steadily', 'The curve gets less steep, so each rise is smaller'], ['It is directly proportional to the time', 'Proportional needs a straight line']];
+        return withFig(choice(r, 'S2.10-levels', cool ? 'How does the temperature of the cooling water change?' : 'How does the velocity of the falling ball change?', opts, ''),
+          G.chart(Object.assign({}, ax, { lines: [{ pts, cls: 'g-line' }] })), null, null, 'lv' + cool);
+      },
+      double(r) {
+        const D = pick(r, LINES.filter(l => l.kind === 'prop')), ps = gridPts(D).filter(p => fix(2 * p[0]) <= D.to && onGrid(fix(2 * p[1]), D.ay)), [x, y] = pick(r, ps);
+        return withFig(typed('S2.10-double', 'The ' + D.y[0] + ' is ' + num(y) + ' ' + D.y[1] + ' at ' + num(x) + ' ' + D.x[1] + '. What is it at ' + num(fix(2 * x)) + ' ' + D.x[1] + '?', D.y[1], fix(2 * y),
+          [['' + D.y[0], '2 × ' + num(y)], ['' + D.y[0], num(fix(2 * y)) + ' ' + D.y[1]]]), lineFig(D), lineFig(D, { guides: [[x, y], [fix(2 * x), fix(2 * y)]] }),
+          'It is directly proportional, so doubling the ' + D.x[0] + ' doubles the ' + D.y[0] + '.', 'db' + D.y[0] + x);
       },
       words(r) { return fixed(r, 'S2.10-words', [
         ['What does "directly proportional" need on a graph?', [['A straight line through the origin'], ['Any straight line', 'A straight line that misses the origin is linear, not proportional'], ['A line that goes up', 'A curve can go up without being proportional']]],
@@ -424,7 +456,7 @@
       decel(r) {
         const [v0, a] = pick(r, [[10, 2], [10, 2.5], [15, 5], [20, 4], [20, 5], [10, 5], [15, 3]]), t = fix(v0 / a), line = [[0, v0], [t, 0]];
         return withFig(typed('S2.12-decel', 'The graph shows a car braking. Find its deceleration.', 'm/s²', a,
-          [['deceleration', 'change in velocity ÷ time'], ['deceleration', '(' + v0 + ' − 0) ÷ ' + num(t)], ['deceleration', num(a) + ' m/s²']]),
+          [['a', 'change in velocity ÷ time'], ['a', '(' + v0 + ' − 0) ÷ ' + num(t)], ['a', num(a) + ' m/s²']]),
           G.chart(Object.assign({}, VT, { lines: [{ pts: line, cls: 'g-line' }] })), G.chart(Object.assign({}, VT, { lines: [{ pts: line, cls: 'g-line' }], marks: [{ x: 0, y: v0 }, { x: t, y: 0 }] })), null, 'de' + v0 + a);
       },
       icept(r) {
@@ -499,14 +531,14 @@
   C.S2 = { name: 'Data and graphs', points: ['S2.1', 'S2.2', 'S2.3', 'S2.4', 'S2.5', 'S2.6', 'S2.7', 'S2.8', 'S2.9', 'S2.10', 'S2.11', 'S2.12', 'S2.13', 'S2.14'] };
   Object.assign(C.LEVEL, {
     'S2.1': { mean: 1, which: 1, anomaly: 2, two: 3 }, 'S2.2': { chart: 1, sense: 1 }, 'S2.3': { mode: 1, median: 2, freq: 2, chance: 2 }, 'S2.4': { look: 1, most: 2, diff: 2, both: 3 },
-    'S2.5': { axis: 1, label: 1 }, 'S2.6': { read: 2, small: 1, plot: 2 }, 'S2.7': { shape: 2, anom: 2, best: 3 }, 'S2.8': { rule: 2, scale: 3 },
-    'S2.9': { read: 1, curve: 1, back: 2, curveBack: 2, change: 2, extend: 3 }, 'S2.10': { words: 1, describe: 2, split: 2 }, 'S2.11': { explain: 2, compare: 3, conclude: 3 },
+    'S2.5': { axis: 1, label: 1 }, 'S2.6': { read: 2, small: 1, plot: 2 }, 'S2.7': { shape: 2, anom: 2, anomVal: 2, best: 3 }, 'S2.8': { rule: 2, scale: 3, step: 3 },
+    'S2.9': { read: 1, curve: 1, back: 2, curveBack: 2, change: 2, extend: 3 }, 'S2.10': { words: 1, describe: 2, split: 2, levels: 2, double: 2 }, 'S2.11': { explain: 2, compare: 3, conclude: 3 },
     'S2.12': { means: 1, icept: 1, grad: 2, decel: 2 }, 'S2.13': { means: 1, steady: 1, area: 2, fall: 3 }, 'S2.14': { how: 2, tangent: 3 } });
   const S = (id, name, points, o) => C.star(id, name, points, o, 'Data and graphs');
   Object.assign(C.STARS, {
     K7: S('K7', 'Reading data', ['S2.1', 'S2.2', 'S2.3', 'S2.4'], { choice: 0.5, idCap: 1 }),
-    K8: S('K8', 'Drawing graphs', ['S2.5', 'S2.6', 'S2.7', 'S2.8'], { choice: 0.5 }),
-    K9: S('K9', 'Describing and explaining graphs', ['S2.9', 'S2.10', 'S2.11'], { choice: 0.5, idCap: 1 }),
+    K8: S('K8', 'Drawing graphs', ['S2.5', 'S2.6', 'S2.7', 'S2.8'], { choice: 0.6, idCap: 1, hardFirst: true }),
+    K9: S('K9', 'Describing and explaining graphs', ['S2.9', 'S2.10', 'S2.11'], { choice: 0.5, idCap: 1, groupCap: 1 }),
     K10: S('K10', 'Gradient and area', ['S2.12', 'S2.13', 'S2.14'], { choice: 0.4, idCap: 1 })
   });
 })();

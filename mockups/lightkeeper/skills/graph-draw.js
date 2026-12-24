@@ -182,7 +182,7 @@
           area:[[x,y],...] the outline down to the x-axis shaded, guides:[[x,y]] dashed lines from each point to both axes,
           marks:[{x,y,letter}] a ringed point with its letter} */
   function chart(o) {
-    const mini = !!o.mini, px = mini ? 50 : 110, L = mini ? 10 : 130, T = mini ? 10 : 14, W = o.x.nBig, H = o.y.nBig, ax = o.x, ay = o.y, nx = ax.n, ny = ay.n;
+    const mini = !!o.mini, px = mini ? 50 : 110, L = mini ? 10 : 100, T = mini ? 10 : 14, W = o.x.nBig, H = o.y.nBig, ax = o.x, ay = o.y, nx = ax.n, ny = ay.n;
     const bot = T + H * px, X = v => L + v / ax.big * px, Y = v => bot - v / ay.big * px, P = q => X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1);
     let s = '';
     if (o.area) s += el('path', { d: 'M' + X(o.area[0][0]) + ' ' + bot + 'L' + o.area.map(P).join('L') + 'L' + X(o.area[o.area.length - 1][0]) + ' ' + bot + 'Z', class: 'g-one' });
@@ -201,7 +201,7 @@
     (o.pts || []).forEach(q => { s += cross(X(q[0]), Y(q[1]), 'g-dat'); });
     (o.marks || []).forEach(m => { s += el('circle', { cx: X(m.x), cy: Y(m.y), r: 6, class: 'g-dot' }) + (m.letter ? el('text', { x: X(m.x) + 12, y: Y(m.y) + (m.pos === 'br' ? 30 : -14), class: 'g-let' }, esc(m.letter)) : ''); });   // br: below right, clear of a rising line
     (o.tags || []).forEach(t => { s += el('text', { x: X(t.x) - 12, y: Y(t.y) - 14, class: 'g-let', 'text-anchor': 'end' }, esc(t.letter)); });   // a letter beside a data cross
-    const w = L + W * px + (mini ? 10 : 48), h = bot + (mini ? 10 : 92);   // mini: a small grid with no numbers, for side-by-side choices
+    const w = L + W * px + (mini ? 10 : 28), h = bot + (mini ? 10 : 92);   // mini: a small grid with no numbers, for side-by-side choices
     return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(ay.label + ' against ' + ax.label) }, s);
   }
 

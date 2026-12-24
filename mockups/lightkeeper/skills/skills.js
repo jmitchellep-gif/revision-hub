@@ -240,7 +240,7 @@
       svg.style.width = '';
       const r = svg.getBoundingClientRect(), below = svg.closest('.qfig').getBoundingClientRect().bottom - r.bottom;
       const box = svg.closest('.box'), pad = box ? parseFloat(getComputedStyle(box).paddingBottom) + 2 : 0;
-      const room = innerHeight - (r.top + scrollY) - below - pad - 12;   // the whole panel stays on screen
+      const room = innerHeight - (r.top + scrollY) - below - pad - 18;   // the whole panel stays on screen
       if (r.height > room && room > 200) { svg.style.width = (r.width * room / r.height).toFixed(0) + 'px'; changed = true; }
     });
     if (changed) fitFigs();
@@ -280,7 +280,7 @@
   }
   function choiceBody(it, j, feedback) {
     const a = S.ans[j], done = S.done[j];
-    return '<div class="copts' + (it.spot || it.texts ? ' texts' : it.P ? ' vals row' : ' vals') + '">' + it.opts.map(o => {
+    return '<div class="copts' + (it.spot || it.texts ? ' texts' + (it.two ? ' two' : '') : it.P || it.row ? ' vals row' : ' vals') + '">' + it.opts.map(o => {
       // marking (correction Q10): a tick only on the student's right choice, a cross only on their wrong one
       const cls = done && feedback ? (o.k === it.answer ? (o.k === a ? ' right' : ' key') : o.k === a ? ' wrong' : '') : (o.k === a ? ' on' : '');
       const mark = done && feedback && o.k === a ? '<span class="cmk">' + (o.k === it.answer ? I.ok : I.x) + '</span>' : '';
