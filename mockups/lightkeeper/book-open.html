@@ -29,6 +29,7 @@ h1{font:800 1.6rem var(--font-head);margin:0}
 .ob-strip p{margin:0;text-indent:1.4em}
 .ob-strip p.first{text-indent:0}
 .ob-strip p.first::first-letter{float:left;font-size:3.05em;line-height:.85;padding:.05em .08em 0 0}
+.ob-strip .uc{text-indent:0;margin-top:1.2em;text-align:center;font:700 14px/1.4 Georgia,serif;letter-spacing:.04em}
 .ob-strip .note{font-style:italic;color:var(--paper-mut);text-indent:0;margin-top:.8em;text-align:left}
 .ob-strip .chap{text-align:center;text-indent:0;margin:22% 0 1.4em;font-size:1.15em;letter-spacing:.12em;font-variant:small-caps}
 .ob-strip .end{text-align:center;text-indent:0;margin-top:1em;color:var(--paper-mut);letter-spacing:.3em}
@@ -66,7 +67,7 @@ let cur=Math.min(LIST.length-1,+((Q.match(/[?&]b=(\d)/)||[])[1]||LIST.length)-0)
 const isOpening=bk=>/opening|^Chapter 1, Sol/i.test(bk.where)||bk.opening;
 function body(bk){const ps=bk.text?bk.text.split(/\n\n+/):[bk.from+" …"];
  let h=ps.map((p,i)=>'<p'+(i?'':' class="first"')+'>'+esc(p)+'</p>').join("");
- if(!bk.text)h+='<p class="note">The full extract goes here, from “'+esc(bk.from)+'” to “'+esc(bk.to)+'”</p>';
+ if(!bk.text)h+='<p class="uc">Under construction</p>';
  if(isOpening(bk))h='<p class="chap">Chapter 1</p>'+h;
  return h+'<p class="end">⁂</p>'}
 /* page slots: opening book = [plate, p0], [p1,p2], ...; mid book = [p0,p1], [p2,p3], ... */
@@ -102,12 +103,13 @@ function layout(){const g=geom();
 let CSSV=null;
 function cssv(){if(CSSV)return CSSV;const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();CSSV={ink:v("--paper-ink"),mut:v("--paper-mut")};return CSSV}
 function svgFor(g,idx,head){const c=cssv(),strip=document.querySelector("#wr .ob-strip").innerHTML,W=g.pw,H=HH+g.th;
- const hm=document.createElement("canvas").getContext("2d");hm.font="italic 12.5px Georgia,serif";const hw=hm.measureText(head).width+head.length*.75,HF=Math.max(10.5,Math.min(12.5,12.5*W*.96/hw));
+ const hm=document.createElement("canvas").getContext("2d");hm.font="italic 12.5px Georgia,serif";let hw=hm.measureText(head).width+head.length*.75;if(12.5*W*.96/hw<10.5&&head.includes(", ")){head=head.split(", ")[0];hw=hm.measureText(head).width+head.length*.75}const HF=Math.max(10.5,Math.min(12.5,12.5*W*.96/hw));
  const css=`*{box-sizing:border-box}.h{height:${HH}px;font:italic ${HF}px Georgia,serif;letter-spacing:.06em;color:${c.mut};text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .clip{position:relative;width:${W}px;height:${g.th}px;overflow:hidden}
  .s{position:absolute;top:0;left:0;height:100%;width:${W}px;column-width:${W}px;column-gap:${GAP}px;column-fill:auto;font:16px/1.55 Georgia,"Times New Roman",serif;hyphens:auto;-webkit-hyphens:auto;text-align:justify;color:${c.ink};transform:translateX(${-idx*(W+GAP)}px)}
  .s p{margin:0;text-indent:1.4em}.s p.first{text-indent:0}.s p.first::first-letter{float:left;font-size:3.05em;line-height:.85;padding:.05em .08em 0 0}
  .s .note{font-style:italic;color:${c.mut};text-indent:0;margin-top:.8em;text-align:left}
+ .s .uc{text-indent:0;margin-top:1.2em;text-align:center;font:700 14px/1.4 Georgia,serif;letter-spacing:.04em;color:${c.mut}}
  .s .chap{text-align:center;text-indent:0;margin:22% 0 1.4em;font-size:1.15em;letter-spacing:.12em;font-variant:small-caps}
  .s .end{text-align:center;text-indent:0;margin-top:1em;color:${c.mut};letter-spacing:.3em}`;
  const xml=new XMLSerializer().serializeToString(new DOMParser().parseFromString('<div xmlns="http://www.w3.org/1999/xhtml" lang="en-GB"><style>'+css+'</style><div class="h">'+esc(head)+'</div><div class="clip"><div class="s">'+strip+'</div></div></div>',"application/xhtml+xml").documentElement);
@@ -127,7 +129,7 @@ function show(){const bk=LIST[cur],[l,r]=slots(sp,bk),B=document.getElementById(
  B.style.setProperty("--lbg",first?"var(--open)":"var(--mid)");B.style.setProperty("--rbg",first?"var(--open)":"var(--mid)");
  document.getElementById("plate").classList.toggle("hide",!first);
  place(document.getElementById("wl"),l);place(document.getElementById("wr"),r);
- const hl=first?"":bk.t,hr=first?"":bk.where;document.getElementById("hl").textContent=hl;document.getElementById("hr").textContent=hr;
+ const hl=first?"":bk.t,hr=first?"":bk.where.replace(/\s*\([^)]*\)\s*$/,"");document.getElementById("hl").textContent=hl;document.getElementById("hr").textContent=hr;
  const g=geom();return Promise.all([paint(document.getElementById("cl2"),"L",l,hl,g),paint(document.getElementById("cr"),"R",r,hr,g)])}
 function turn(d){const k=sp+d;if(k<0||k>=N)return;const cs=document.querySelectorAll(".ob-cv");cs.forEach(c=>c.style.opacity=0);
  setTimeout(()=>{sp=k;show().then(()=>cs.forEach(c=>c.style.opacity=1));ctrl()},180)}
