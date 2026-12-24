@@ -41,8 +41,12 @@ From Claude, Thu 24 Dec 2026, for John and then ChatGPT. Replaces the draft "one
 - States come from the student record (`Stu.life()` in `mockups/student/state.js`), not the older demo students the galaxy pages read, so the Map and Home always agree.
 - Routes: arm → `#map/<1-8>`, key idea → `#map/<topic>/<id>`, core skill → `#map/s1` to `s4`. Keyboard works for arms, points and skills.
 - With the panel open, the chosen arm still reads clearly in about half of a 1280 px screen. Map area about 900 × 690 at 1470, fits 1280 × 700 and 1180 × 700; small version 362 × 430.
-- Double Award: 64 key ideas, physics-only left out, no blank places. Phones at 390: a plain list of topics with the same summary bars.
+- Double Award: physics-only key ideas left out, no blank places (arms re-space themselves). To settle when building: the student data counts 64, the galaxy's stars.js 65. Phones at 390: a plain list of topics with the same summary bars.
 - One diffraction-spike orientation; no text inside any picture; colours from `tokens.css`, never red against green.
+
+## Can it be built? (24 Dec)
+
+"Polish Home, galaxy and rocket": all of it, in map.html or a shared map.js loaded directly, no frame. Easy: counts on labels, four shapes (reuse the star chart's marks), labels along a focused arm, speed (dropping the frame removes most of the lag). Medium: reading states from `Stu.life()`; four core quarters that don't look like a pie chart. With the panel open at 1280, labels along an arm get tight: shorten long names, full name on hover.
 
 ## Who does what
 
