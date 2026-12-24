@@ -56,8 +56,16 @@ function rich(t){
 }
 // a picture cut from the paper: its own paragraph [[fig:<paper>/<id>|<width>|<alt>]], loaded only when it scrolls near
 var FIGRE = /^\s*\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]\s*$/;
-// tapping a picture opens it full size in its own tab, where a phone can zoom in on small labels
-function figHTML(m){ return '<figure class="qfig"><a href="fig/' + m[1] + '.webp" target="_blank" rel="noopener"><img src="fig/' + m[1] + '.webp" alt="' + esc(m[3]) + '" style="width:' + m[2] + 'px" loading="lazy" decoding="async"></a></figure>'; }
+// a picture never links away (John, 24 Dec: a click on a graph to circle an answer opened a new tab). A picture students
+// answer or draw on takes only those clicks; any other picture shown smaller than its real size opens larger on this page
+function figHTML(m){ return '<figure class="qfig"><img src="fig/' + m[1] + '.webp" alt="' + esc(m[3]) + '" style="width:' + m[2] + 'px" loading="lazy" decoding="async"></figure>'; }
+function zoomable(im){ var f = im.closest(".qfig"); return !!f && !f.classList.contains("slotfig") && !im.closest(".drawbox, .pdoc, .figzoom") && im.naturalWidth > 0 && im.getBoundingClientRect().width < parseFloat(im.style.width || im.naturalWidth) * 0.92; }
+document.addEventListener("mouseover", function(e){ var im = e.target; if (im.tagName === "IMG" && im.closest(".qfig")) im.classList.toggle("zoomin", zoomable(im)); });
+document.addEventListener("click", function(e){ var im = e.target; if (im.tagName !== "IMG" || !im.closest(".qfig") || !zoomable(im)) return;
+  var z = document.createElement("div"); z.className = "modal figzoom"; z.style.display = "flex";
+  z.innerHTML = '<img src="' + im.getAttribute("src") + '" alt="' + esc(im.alt) + '">';
+  var shut = function(){ z.remove(); document.removeEventListener("keydown", key, true); }, key = function(k){ if (k.key === "Escape"){ k.stopPropagation(); shut(); } };
+  z.onclick = shut; document.addEventListener("keydown", key, true); document.body.appendChild(z); });
 function noFigs(t){ return String(t || "").replace(/\[\[fig:[^\]]*\]\]/g, "").replace(/^\s+/, ""); }
 function para(t){ var ps = String(t || "").split(/\n{2,}/).filter(function(x){ return !/^\s*\(Source:[^)]*\)\s*$/.test(x) && !/ with (dashed |empty )?boxes for /.test(x); }); return ps.map(function(p, i){ var m = FIGRE.exec(p); return m ? figHTML(m) : isTable(p) ? tableHTML(p) : isEq(p, ps[i - 1]) ? '<p><span class="eq weq">' + rich(p) + '</span></p>' : lines(p); }).join(""); }
 // a word or symbol equation printed as a paragraph of its own ("Use the formula" then the formula) stays on one line
@@ -795,7 +803,7 @@ function bItemHTML(b, k, lock){
   var h = '<div class="ritem' + (paper ? " ppart" : "") + '" data-b="' + k + '"><div class="rn">' + (paper ? esc(p.label.replace(/^\d+/, "")) : RV.A.length + k + 1) + '</div><div class="rb">' + (lock ? afterTag("b", k) : '') +
     (paper ? '<div class="src">' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div>' + (b.stem ? '<div class="stem">' + para(b.stem) + '</div>' : '')
            : '<div class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div>' + contextHTML(p)) +
-    '<div class="qtext" data-check="question">' + para(p.ans ? p.text.replace(/\n+[^\n]*=\s*_{2,}[^\n]*$/, "") : p.text) + '</div>';
+    '<div class="qtext" data-check="question">' + para(p.ans ? p.text.replace(/\n+[^\n]*=\s*_{2,}[^\n]*$/, "") : p.text) + '</div>' + optDrawHTML(b, k, lock);
   if (p.opts.length){
     h += '<div class="opts">' + p.opts.map(function(o){ var on = b.pick === o[0], cls = on ? " on" : "", mk = "";
       if (lock){ if (o[0] === p.key){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }
@@ -1172,20 +1180,43 @@ var DPI = 216, DRAWKEY = "lk-draw";
 function drawFor(p){ var x = sheetParts().filter(function(y){ return y.p.id === p.id; })[0]; if (!x) return null;
   var m = /\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]/.exec(x.fig); return m ? {src: "fig/" + m[1] + ".webp", w: +m[2], alt: m[3]} : null; }
 function measuresLength(p){ var t = String((p.print || {}).text || ""); return /\bmeasure (the |its )?(wavelength|diameter|length|width|height|radius|distance)\b/i.test(t) && !!drawFor(p); }
-function drawId(p){ var d = drawFor(p); return RV.id + "@" + (RV.started || 0) + "/" + p.id.replace(/(Q\d+).*/, "$1") + "/" + (d ? d.src : ""); }   // parts on one picture share one drawing
+function drawId(p, src){ var d = src ? {src: src} : drawFor(p); return RV.id + "@" + (RV.started || 0) + "/" + p.id.replace(/(Q\d+).*/, "$1") + "/" + (d ? d.src : ""); }   // parts on one picture share one drawing
 function drawGet(id){ try { return (JSON.parse(localStorage.getItem(DRAWKEY)) || {})[id] || []; } catch (e) { return []; } }
 function drawPut(id, l){ try { var a = JSON.parse(localStorage.getItem(DRAWKEY)) || {}; if (l.length) a[id] = l; else delete a[id]; localStorage.setItem(DRAWKEY, JSON.stringify(a)); } catch (e) {}
   document.querySelectorAll(".drawbox").forEach(function(b){ if (b.dataset.draw === id && b._draw) b._draw(true); }); }
-function drawHTML(p, d, lock){
-  var id = drawId(p), tools = lock ? '' : '<div class="dtools" role="toolbar" aria-label="Drawing">' +
+function drawHTML(p, d, lock, opt){
+  var id = drawId(p, opt ? d.src : null), tools = lock ? '' : '<div class="dtools" role="toolbar" aria-label="Drawing">' +
     '<div class="seg"><button class="btn on" data-dtool="pen" aria-pressed="true">' + ic("tick") + 'Pen</button><button class="btn" data-dtool="line" aria-pressed="false">' + ic("tick") + 'Straight line</button></div>' +
     '<button class="btn" data-dundo>Undo</button><button class="btn" data-dclear>Clear</button><span class="dread" aria-live="polite"></span></div>';
   return '<div class="drawbox' + (lock ? ' locked' : '') + '" data-draw="' + esc(id) + '" data-w="' + d.w + '">' + tools +
     '<div class="dpic"><img src="' + d.src + '" alt="' + esc(d.alt) + '" draggable="false"><canvas></canvas></div>' + (lock ? '<p class="dreads"></p>' : '') +
-    (lock && !drawGet(id).length ? '<p class="mut">Nothing drawn on the diagram.</p>' : '') +
+    (lock && !opt && !drawGet(id).length ? '<p class="mut">Nothing drawn on the diagram.</p>' : '') +
     // John, 24 Dec: a length measured on screen can differ from the scheme's; the mark is theirs if the method was right
     (lock && measuresLength(p) ? '<p class="mnote">A length measured with a ruler on a screen can differ from the mark scheme\u2019s: if your method was right, give yourself the mark and use your own value after it.</p>' : '') + '</div>';
 }
+/* Drawing on any exam picture (John, 24 Dec, on a half-life graph: "it would be good for the student to be able to draw
+   lines on the graph"). A part that shows a picture (in its text or its set-up), or that works from its question's last picture
+   ("Use the graph..."), offers the same pen and straight line on a copy of that picture inside the part, so the answer box
+   stays beside it. Optional: it never counts as unanswered. A part answered by clicking on its picture (circle, tick,
+   place) keeps that picture for its answer. The lines show again beside the mark scheme, as working can earn marks. */
+var OPENKEY = "lk-draw-open";
+function optFig(b, k){ var p = b.part, oc = (window.COSMOS_ONFIG || {})[p.id]; if (drawFor(p) || (oc && oc.pick)) return null;
+  var re = /\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]/g, last = function(t){ var m, l = null; re.lastIndex = 0; while ((m = re.exec(String(t || "")))) l = m; return l; };
+  var shown = RV.kind === "paper" ? [b.stem, p.text] : [p.stem].concat((p.prev || []).map(function(x){ return x.text; }), [p.text]), m = null, q = p.id.replace(/(Q\d+).*/, "$1");
+  shown.forEach(function(t){ var l = last(t); if (l) m = l; }); var own = !!m;   // a picture this part shows, its own or in its set-up
+  if (!m && /\b(the (diagram|graph|grid|figure|axes|chart)|(diagram|graph|figure) \d)\b/i.test(noFigs(p.text))){
+    var src = [p.stem].concat((p.prev || []).map(function(x){ return x.text; }), RV.B.slice(0, k).filter(function(x){ return x.part.id.replace(/(Q\d+).*/, "$1") === q; }).map(function(x){ return (x.stem || "") + "\n\n" + x.part.text; }), b.stem);
+    src.forEach(function(t){ var l = last(t); if (l) m = l; }); }
+  if (!m) return null;
+  return {src: "fig/" + m[1] + ".webp", w: +m[2], alt: m[3], own: own, word: /graph|plotted|axes|axis/i.test(m[3] + " " + noFigs(p.text)) ? "graph" : "diagram"}; }
+function opened(){ try { return JSON.parse(localStorage.getItem(OPENKEY)) || {}; } catch (e) { return {}; } }
+function optDrawHTML(b, k, lock){ var p = b.part, f = optFig(b, k); if (!f) return ""; var id = drawId(p, f.src), on = (opened()[id] || []).indexOf(p.id) >= 0;
+  if (on && (!lock || drawGet(id).length)) return drawHTML(p, f, lock, true);
+  return lock ? "" : '<button class="btn dopen" data-dopen="' + k + '">' + ic("pencil") + 'Draw on the ' + f.word + '</button>'; }
+document.addEventListener("click", function(e){ var t = e.target.closest("[data-dopen]"); if (!t || !RV) return;
+  var b = RV.B[+t.dataset.dopen], f = optFig(b, +t.dataset.dopen), id = drawId(b.part, f.src), o = opened();
+  o[id] = (o[id] || []).concat([b.part.id]); try { localStorage.setItem(OPENKEY, JSON.stringify(o)); } catch (x) {}
+  var d = document.createElement("div"); d.innerHTML = drawHTML(b.part, f, false, true); var box = d.firstChild; t.replaceWith(box); drawInit(box); });
 function drawAll(){ document.querySelectorAll(".drawbox").forEach(drawInit); }
 function drawInit(box){
   var im = box.querySelector("img"), cv = box.querySelector("canvas"); if (!im || !cv) return;
