@@ -4,7 +4,7 @@
    topic/radioactivity-stars.js; here it has only what the student website needs. */
 /* Stars whose section's Check asks all ten of its questions about that one star (John, 24 Dec: each simulation test covers one star). The student website sends
    students to the simulation for these stars' checks; the others have a check of their own until their test is split. Add a star here when its test is ready. */
-window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32", "S33", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S62", "S63", "S66", "S67", "S68", "S69", "S70", "S71", "S72", "S73", "S74"];
+window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32", "S33", "S34", "S35", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S62", "S63", "S66", "S67", "S68", "S69", "S70", "S71", "S72", "S73", "S74"];
 window.COSMOS_LAB_MAP = (function(){
   var L = {
     motion: "Motion graphs", push: "Resultant force", lift: "Lift-off", air: "Air resistance", fma: "F = ma", fall: "Coming home",
@@ -66,7 +66,9 @@ window.COSMOS_LAB_MAP = (function(){
       S30: [s("sto", "Drop a ball, launch a car and light a torch, and follow the energy from store to store.")],
       S31: [s("eff", "Compare devices, draw Sankey diagrams to scale and test a motor.")],
       S32: [s("con", "Time strips on four metal bars, move a heater in water and take the air away from a hot ball.")],
-      S33: [s("ins", "Compare matt black and shiny silver, and keep a beaker of water hot.")]
+      S33: [s("ins", "Compare matt black and shiny silver, and keep a beaker of water hot.")],
+      S34: [s("wrk", "Pull a crate, lift and carry a bag, and record the force needed on seven ramps.")],
+      S35: [s("gpe", "Lift a load on the Earth and the Moon, speed up a car and race a cart down a track.")]
     }},
     astrophysics: {file: "forces-lab.html", name: "Forces Lab", stars: {
       S62: [s("orbit", "See how gravity keeps a spacecraft in orbit, and switch it off.")],
