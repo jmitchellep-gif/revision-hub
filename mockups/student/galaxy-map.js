@@ -50,7 +50,10 @@ window.GalaxyMap = (function () {
   }
 
   /* --- the four point marks: the shape carries the meaning, colour only helps (filled, half-filled, outline; to review = a warm double ring) --- */
+  /* ways to keep the points clear on the bright (story on) picture, for John to compare (25 Dec, mock only): ?look=glow|dim|glowdim, ?focus=<topic 1-8 or s> */
+  var LOOK = (location.search.match(/[?&]look=(\w+)/) || [])[1] || '', FOCUS = (location.search.match(/[?&]focus=(\w+)/) || [])[1] || '';
   function mark(ctx, x, y, R, state, due) {
+    if (/glow/.test(LOOK)) { var gl = ctx.createRadialGradient(x, y, 0, x, y, R * 3.2), gc = css('--map-glow'); gl.addColorStop(0, gc + 'CC'); gl.addColorStop(.35, gc + '55'); gl.addColorStop(1, gc + '00'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y, R * 3.2, 0, 7); ctx.fill(); }
     var on = css('--map-point'), none = css('--map-none'), warm = css('--map-due');
     ctx.save();
     ctx.lineWidth = 1.8;
@@ -81,11 +84,16 @@ window.GalaxyMap = (function () {
     var P = function (x, y) { return [ox + x * s, oy + y * s]; };
     ctx.fillStyle = '#03050d'; ctx.fillRect(0, 0, W, H);
     if (ready) {
-      ctx.save(); if (!view.story) { try { ctx.filter = 'saturate(.3) brightness(.62)'; } catch (e) {} }
+      ctx.save(); if (!view.story) { try { ctx.filter = 'saturate(.3) brightness(.62)'; } catch (e) {} } else if (/dim/.test(LOOK)) { try { ctx.filter = 'brightness(.72)'; } catch (e) {} }
       ctx.drawImage(PLATE, ox, oy, IW * s, IH * s); ctx.restore();
       if (!view.story) { ctx.fillStyle = 'rgba(3,5,13,.22)'; ctx.fillRect(0, 0, W, H); }
     }
     var R = Math.max(4.5, Math.min(6.5, s * 3.6)), links = [];
+    if (FOCUS && ready) { /* the pointed-at arm (or the centre) dims softly under its own stars */
+      var fx = [], XY0 = spots(data.topics || []);
+      if (FOCUS === 's') fx.push([CORE[0], CORE[1], 70]); else (data.topics || []).forEach(function (T) { if (String(T.t) === FOCUS) T.ideas.forEach(function (x) { var p = XY0[x.id]; if (p) fx.push([p[0], p[1], 46]); }); });
+      fx.forEach(function (f) { var q = P(f[0], f[1]), rr = f[2] * s, g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], rr); g.addColorStop(0, 'rgba(3,5,13,.5)'); g.addColorStop(.6, 'rgba(3,5,13,.38)'); g.addColorStop(1, 'rgba(3,5,13,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], rr, 0, 7); ctx.fill(); });
+    }
     /* the topics' key ideas, each at its own spot in its painted arm */
     /* two arm stars that would touch on screen are eased apart, each half the shortfall, so both can be seen and pointed at; no other star moves */
     var SQ = {}, ids = Object.keys(XY); ids.forEach(function (k) { SQ[k] = P(XY[k][0], XY[k][1]); });
