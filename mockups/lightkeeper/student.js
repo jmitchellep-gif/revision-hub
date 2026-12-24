@@ -158,6 +158,8 @@ if(S&&window.LK&&STARS){
  /* the map lights a star that went up a stage since it was last looked at: set what it last saw */
  if(TOP){const old=getJ("lk-map-seen",null);if(API.focus&&API.was!=null){const m=old||seen;Object.keys(seen).forEach(k=>{if(m[k]==null)m[k]=seen[k]});m[API.focus.id]=API.was;set("lk-map-seen",JSON.stringify(m))}else if(!old)set("lk-map-seen",JSON.stringify(seen))}
 }
+/* story off opens the student dashboard as the same student (John, 24 Dec: the new dashboard replaces the old story-off Home) */
+API.offURL=()=>(SRC||location.pathname).replace(/[^/]*$/,"")+"../student/dashboard.html?as="+({new:"sam",discovering:"chloe",halfway:"leo",ready:"maya"}[ID]||"chloe");
 window.LK_STUDENT=API;
 
 /* ---- page hooks ---- */
@@ -246,7 +248,7 @@ function build(){
  const flow=()=>{const on=document.documentElement.scrollHeight-(pill.classList.contains("lkd-flow")?foot.offsetHeight:0)>innerHeight+8;pill.classList.toggle("lkd-flow",on);foot.classList.toggle("lkd-flow",on)};addEventListener("load",flow);addEventListener("resize",flow);addEventListener("hashchange",()=>setTimeout(flow,50));if(window.ResizeObserver)new ResizeObserver(flow).observe(document.body);flow();
  const open=v=>{pan.classList.toggle("open",v);pill.setAttribute("aria-expanded",v)};
  pill.addEventListener("click",e=>{e.stopPropagation();open(!pan.classList.contains("open"))});
- pan.addEventListener("click",e=>{e.stopPropagation();const sb=e.target.closest("[data-story]");if(sb){set("lk-game",sb.dataset.story);location.href=HERE+(sb.dataset.story==="off"?"home-plain.html":"home-7.html");return}
+ pan.addEventListener("click",e=>{e.stopPropagation();const sb=e.target.closest("[data-story]");if(sb){set("lk-game",sb.dataset.story);if(sb.dataset.story==="off")location.replace(API.offURL());else location.href=HERE+"home-7.html";return}
   if(e.target.closest("[data-reset]")){choose(ID);location.href=HERE+"home-7.html"}});
  document.addEventListener("click",()=>open(false));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pan.classList.contains("open")){open(false);pill.focus()}});
