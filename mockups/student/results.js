@@ -140,7 +140,7 @@ window.Results = (function () {
   var SKILL = {
     quiz: function (m, t) {
       var l = m.ideas.filter(function (x) { return x.quiz; }).sort(low), rest = m.ideas.filter(function (x) { return !x.quiz; }), two = t === 's2';
-      return head(skillName(t), [l.length ? 'Quizzes on ' + m.tried + ' of ' + m.of : '', two ? D.steps() + ' of ' + D.STEPS + ' lesson steps' : ''].filter(Boolean).join(' · '), D.coreNext(m) || (two ? LESSON : '')) + (!l.length && !m.ideas.some(function (x) { return D.coreUrl(x.id); }) ? empty('Quizzes are under construction') :
+      return head(skillName(t), l.length ? 'Quizzes on ' + m.tried + ' of ' + m.of : '', D.coreNext(m) || (two ? LESSON : '')) + (!l.length && !m.ideas.some(function (x) { return D.coreUrl(x.id); }) ? empty('Quizzes are under construction') :
         (l.length ? key([['d-sw d-quiz', 'Latest quiz'], ['r-was', 'Quiz before']]) : '') + '<ul class="r-ls">' + l.map(function (x) { var q = quizzes(x.id); return result({ name: called(x.id), note: (x.due ? '<strong>To review</strong> · ' : '') + S.date(x.quiz.t), x: x.quiz, was: q[q.length - 2], more: x.id }); }).concat(rest.map(function (x) { return result({ name: called(x.id), note: 'No quiz yet', more: D.coreUrl(x.id) ? x.id : '' }); })).join('') + '</ul>');
     },
     conf: function (m, t) {

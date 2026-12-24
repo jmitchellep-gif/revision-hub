@@ -103,12 +103,12 @@ window.TopicSpace = (function () {
   /* ---- core skills ---- */
   function skill(g) {
     var k = +g.t.charAt(1);
-    return back('map', 'Whole course') + head('', g.name, '<a class="tp-res" href="#results/quiz/' + g.t + '">Results</a>') + bar(g) + review(g) + (D.coreNext(D.skill(k)) || (k === 2 ? '<button class="gold" data-dash="lesson">Read the scale</button>' : item('Lessons', 'Under construction', 'none'))) + list(g);
+    return back('map', 'Whole course') + head('', g.name, '<a class="tp-res" href="#results/quiz/' + g.t + '">Results</a>') + bar(g) + review(g) + (D.coreNext(D.skill(k)) || item('Lessons', 'Under construction', 'none')) + list(g);
   }
   function core(g, x) {
     var L = D.coreLife()[x.id], c = D.skillChecks(x.id).pop(), url = D.coreUrl(x.id), learn = !x.due && (!c || c.got / c.of < .5);
     return back('map/' + g.t, g.name) + head('', x.name) + '<div class="tp-is"><span>' + dot(x) + (x.due ? 'To review' : word(x).replace(/^./, function (a) { return a.toUpperCase(); })) + (c ? ' · last quiz ' + c.got + '/' + c.of : '') + '</span>' + chip(g.t + '/' + x.id, L.level) + '<a class="tp-res" href="#results/quiz/' + g.t + '/' + x.id + '">Results</a></div>' +
-      '<div class="tp-four">' + (!url && x.id === 'K8' ? tile('learn', 'Read the scale', { dash: 'lesson' }, true) + tile('quiz', 'Under construction', 'none') : url ? tile('learn', '', { href: url }, learn && L.stage < 3) + (L.wait ? tile('quiz', L.stage === 3 && L.due ? 'Due ' + S.date(L.due) : 'From tomorrow', 'none') : L.stage === 3 && !x.due ? tile('quiz', 'Due ' + S.date(L.due), 'none') : tile('quiz', (L.quick ? S.RULES.quick : S.RULES.check) + ' questions', { href: D.coreUrl(x.id, true) }, !learn)) : tile('learn', 'Under construction', 'none') + tile('quiz', 'Under construction', 'none')) + '</div>' + list(g, x.id);
+      '<div class="tp-four">' + (url ? tile('learn', '', { href: url }, learn && L.stage < 3) + (L.wait ? tile('quiz', L.stage === 3 && L.due ? 'Due ' + S.date(L.due) : 'From tomorrow', 'none') : L.stage === 3 && !x.due ? tile('quiz', 'Due ' + S.date(L.due), 'none') : tile('quiz', (L.quick ? S.RULES.quick : S.RULES.check) + ' questions', { href: D.coreUrl(x.id, true) }, !learn)) : tile('learn', 'Under construction', 'none') + tile('quiz', 'Under construction', 'none')) + '</div>' + list(g, x.id);
   }
 
   /* ---- everything ---- */
