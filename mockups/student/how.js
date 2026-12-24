@@ -5,17 +5,20 @@ window.HowItWorks = (function () {
   'use strict';
   var S = Stu, R = S.RULES, I = Art.icon;
   function from(n, pct) { return Math.ceil(n * pct / 100); }
-  /** A test as one numbered box a question, the scores from `at` upwards filled in. */
-  function boxes(n, at) { var b = ''; for (var i = 1; i <= n; i++) b += '<i' + (i >= at ? ' class="on"' : '') + '>' + i + '</i>'; return '<div class="h-sc" style="--n:' + n + '" aria-hidden="true">' + b + '</div>'; }
+  /** A test as one numbered box a question, the scores from `at` upwards filled in, and a middle shade from `mid` if there is one. */
+  function boxes(n, at, mid) { var b = ''; for (var i = 1; i <= n; i++) b += '<i' + (i >= at ? ' class="on"' : i >= mid ? ' class="mid"' : '') + '>' + i + '</i>'; return '<div class="h-sc" style="--n:' + n + '" aria-hidden="true">' + b + '</div>'; }
   function line(mark, score, what) { return '<p>' + mark + '<span><b>' + score + '</b>' + what + '</span></p>'; }
-  function check(n, at, a, b) { return boxes(n, at) + '<div class="h-ot" style="--n:' + n + ';--a:' + (at - 1) + '">' + line(a, '0 to ' + (at - 1), 'Started') + line(b, at + ' or ' + n, 'Strong') + '</div>'; }
+  /** The check: below the threshold it is taken again, from it quick checks open, and from `top` the key idea is strong. */
+  function check(n, open, top, started, strong) {
+    return boxes(n, top, open) + '<div class="h-ot" style="grid-template-columns:' + (open - 1) + 'fr ' + (top - open) + 'fr ' + (n - top + 1) + 'fr">' + line(started, '0 to ' + (open - 1), 'Take the check again') + line(started, open + ' to ' + (top - 1), 'Quick checks open') + line(strong, top + ' or ' + n, 'Strong') + '</div>';
+  }
   function gap(d) { var x = d >= 365 ? [d / 365, 'year'] : d >= 30 ? [d / 30, 'month'] : d >= 7 ? [d / 7, 'week'] : [d, 'day'], n = Math.round(x[0]); return n + ' ' + x[1] + (n === 1 ? '' : 's'); }
   function list(title, l, ic) { return '<div class="h-ct"><h3>' + title + '</h3><ul>' + l.map(function (x) { return '<li>' + I(ic) + '<span>' + x + '</span></li>'; }).join('') + '</ul></div>'; }
   function page() {
     var started = Art.stage({ stage: 1 }), strong = Art.stage({ stage: 3 }), due = Art.stage({ stage: 3, fading: true }), g = R.graded;
     return '<main class="dsh h-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1 tabindex="-1">How it works</h1></div></div><div class="h-two">' +
       '<section class="h-card"><h2>Key ideas</h2>' +
-        '<h3>Check<span>' + R.check + ' questions, in a simulation or a quiz</span></h3>' + check(R.check, from(R.check, R.strong), started, strong) +
+        '<h3>Check<span>' + R.check + ' questions, in a simulation or a quiz</span></h3>' + check(R.check, from(R.check, R.open), from(R.check, R.strong), started, strong) +
         '<h3>Quick check<span>' + R.quick + ' questions, from the day after the check</span></h3><div class="h-qk"><div>' + boxes(R.quick, R.quick) + line(strong, 'All ' + R.quick, 'Makes it strong') + '</div><div>' + boxes(R.quick, from(R.quick, R.review)) + line(strong, from(R.quick, R.review) + ' or ' + R.quick, 'Passes a review') + '</div></div>' +
         '<h3>Reviews<span>the gap grows with each pass, or repeats after a miss</span></h3><ol class="h-gp">' + R.gaps.map(function (d) { return '<li>' + due + '<span>' + gap(d) + '</span></li>'; }).join('') + '</ol>' +
         '<p class="h-no">Confidence ratings, topic notes and flashcards don’t change a key idea.</p></section>' +

@@ -106,17 +106,17 @@ window.Stu = (function () {
   function pass(s) {
     var L = life()[s], n = checkLength(s);
     if (L.fading) return need(n, RULES.review) + (story ? ' restores it' : ' keeps it strong');
-    return L.stage === 3 ? '' : L.quick ? need(n, 100) + strong() : need(n, RULES.strong) + strong();
+    return L.stage === 3 || L.full ? '' : L.quick ? need(n, 100) + strong() : need(n, RULES.strong) + strong();
   }
   function strong() { return story ? ' makes it main-sequence' : ' makes it strong'; }
   /** What comes next for a star that isn't strong, said on its result: a quick check from tomorrow, once it has had its check. */
-  function then(s) { var L = life()[s]; return L.wait ? 'From tomorrow, ' + need(RULES.quick, 100) + ' on a quick check' + strong() : pass(s); }
+  function then(s) { var L = life()[s]; return L.wait ? 'From tomorrow, ' + need(RULES.quick, 100) + ' on a quick check' + strong() : L.full && L.stage < 3 ? 'From tomorrow, ' + need(RULES.check, RULES.strong) + strong() : pass(s); }
   /** A quick check where one would count now; if not, the check itself. */
   function checkLength(s) { return life()[s].quick ? RULES.quick : RULES.check; }
   /** The simulation for a star, or null. */
   function lab(s) {
     var m = (window.COSMOS_LAB_MAP || {})[SLUGS[by[s].t]], l = m && m.stars[s] && m.stars[s][0]; if (!l) return null;
-    return { name: l.name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + l.sim + '&mode=explore&from=' + s };
+    return { name: l.name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + l.sim + '&mode=explore' };
   }
   /** Where a star's check is, if it is in a simulation (John, 24 Dec): null for one whose simulation has no test of its own, one that is strong, or one ready for a quick check. */
   function labFirst(s) { var L = life()[s]; return L.stage < 3 && !L.quick && (window.COSMOS_LAB_TESTS || []).indexOf(s) >= 0 ? lab(s) : null; }

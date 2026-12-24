@@ -79,7 +79,7 @@ window.Plan = (function () {
   }
 
   /* ---- today's session ---- */
-  var KIND = { check: ['Check'], review: ['Review'], mixed: ['Review'], learn: ['Learn'], improve: ['Improve'], practise: ['Practise'], diagnostic: ['Diagnostic'], rate: ['Rate'], exam: ['Exam questions'], lab: ['Lab'], rest: ['Break'], end: ['Finish'], paper: ['Timed test'] };
+  var KIND = { check: ['Check'], review: ['Review'], mixed: ['Review'], learn: ['Learn'], improve: ['Improve'], practise: ['Practise'], diagnostic: ['Diagnostic'], rate: ['Rate'], exam: ['Exam questions'], lab: [window.Resources || window.COSMOS_DASHBOARD ? 'Simulation' : 'Lab'], rest: ['Break'], end: ['Finish'], paper: ['Timed test'] };
   function tested(k) { return k === 'check' || k === 'review' || k === 'mixed'; }
   function item(t) {
     var s = t.star, k = t.kind === 'confirm' ? 'check' : t.kind, n = t.name || (k === 'lab' && s ? t.title : k === 'improve' ? S.point(t.run.pt) : s ? S.name(s) : S.TOPICS[t.t]);
@@ -259,7 +259,7 @@ window.Plan = (function () {
   function mine() {
     var n = reviews(), due = n ? (n.run.stars || [1]).length : 0;
     return '<nav class="own1" aria-labelledby="own1"><h2 id="own1">Choose for myself</h2>' + (due ? '<button data-pl="reviews">' + Art.stage({ fading: true }) + '<span>' + (S.story() ? 'Star reviews' : 'Reviews') + '</span><b>' + due + '</b>' + I('go') + '</button>' : '') +
-      [['topics', 'book', 'Topics'], ['exams', 'paper', 'Exam questions'], ['labs', 'lab', 'Labs'], ['skills', 'skill', 'Skills']].map(function (x) { return '<a href="#' + x[0] + '">' + I(x[1]) + '<span>' + x[2] + '</span>' + I('go') + '</a>'; }).join('') + '</nav>';
+      [['topics', 'book', 'Topics'], ['exams', 'paper', 'Exam questions'], window.Resources ? ['resources', 'lab', 'Resources'] : ['labs', 'lab', 'Labs'], ['skills', 'skill', 'Skills']].map(function (x) { return '<a href="#' + x[0] + '">' + I(x[1]) + '<span>' + x[2] + '</span>' + I('go') + '</a>'; }).join('') + '</nav>';
   }
   function isOwn() { var o = S.mine.own; return !!o && o.day === iso(midnight()) && o.len === length() && (o.t || 0) === topicNow() && (NEW ? ownSteps().length > 1 : o.n === S.mine.results.length); }
   /** One line of the plan: what it is, what could go there instead, and where it goes. */

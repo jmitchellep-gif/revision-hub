@@ -24,9 +24,9 @@ test('star rules: the test in a simulation is the check: raises, renews, sets ba
   assert.deepEqual([at(l.concat(Q(1, 8, 10)), 1.1).fading, at(l.concat(Q(1, 8, 10)), 1.1).gap], [false, 3]); assert.equal(at(l.concat(Q(1, 7, 10)), 1.1).fading, true);
   assert.equal(at([R(0, 1, 10), R(.01, 2, 10), Q(.02, 10, 10)], .1).stage, 3);
 });
-test('star rules: a quick check makes a main-sequence star from any stage, only with all five right, and only on a later day than its check', () => {
+test('star rules: a quick check makes a main-sequence star once its check has reached 5 out of 10, only with all five right, and only on a later day than its check', () => {
   const up = (first, ...l) => at([R(0, first, 10), ...l], 3).stage;
-  assert.equal(up(5, R(1, 5, 5)), 3); assert.equal(up(3, R(1, 5, 5)), 3); assert.equal(up(0, R(1, 5, 5)), 3); assert.equal(up(3, R(.1, 5, 5)), 1);
+  assert.equal(up(5, R(1, 5, 5)), 3); assert.equal(up(4, R(1, 5, 5)), 1); assert.equal(up(0, R(1, 5, 5)), 1); assert.equal(up(4, R(1, 6, 10), R(2, 5, 5)), 3); assert.equal(up(6, R(1, 3, 10), R(2, 5, 5)), 3);
   assert.equal(up(5, R(1, 4, 5)), 2); assert.equal(up(5, R(.1, 5, 5)), 2); assert.equal(at([R(0, 5, 5), R(1, 5, 5)], 1.1).stage, 2);      // no check of ten yet
   assert.deepEqual([at([R(0, 5, 10)], .1).quick, at([R(0, 5, 10)], 1).quick, at([R(0, 9, 10)], .1).quick, at([R(0, 9, 10)], 1).quick], [false, true, false, true]);
 });

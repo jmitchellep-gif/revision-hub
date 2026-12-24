@@ -6,7 +6,8 @@
    target grade. John, 24 Dec: a star's check is the ten-question test at the
    end of its simulation, and each test covers one star. A star whose simulation has no test of its own has a check of ten questions by itself. A quick check, five
    questions, is for afterwards: it brings back a star that has faded, and on a later day than the check all five right makes a star
-   main-sequence, whatever its check scored (John, 24 Dec; that it has to be a later day is ours). The diagnostic test, exam marks and teachers' exams can ignite a star but no more (ours; RULES.whole switches that back). A main-sequence star then fades
+   main-sequence. Quick checks open once the star has reached RULES.open on its check; until then it takes the check again (John, 24 Dec; the figure of 5 out of 10 and
+   the later day are ours). The diagnostic test, exam marks and teachers' exams can ignite a star but no more (ours; RULES.whole switches that back). A main-sequence star then fades
    after 1 day, 3 days, 1 week, 1 month and so on. Every mark and gap is in RULES below and nowhere else. What John decided and what Claude suggested: docs/decisions.md, "Lighting a star".
 
    A result: {id, t (ms), star:"S51", kind:"Star check"|"Exam question"|"Topic review"|"Lab check"|"Diagnostic test"|"Mixed practice"|"Teacher exam",
@@ -18,6 +19,7 @@ var CosmosStars = (function () {
     light: 50,                           // % that ignites a star. Below it, anything right makes a protostar and nothing right leaves a nebula
     strong: 90,                          // % on a check that makes a main-sequence star, the same for every target grade
     check: 10, quick: 5,                 // questions in a star's check, in its simulation or by itself, and in a quick check afterwards (John, 24 Dec)
+    open: 50,                            // % on its check that opens quick checks on a star (John, 24 Dec: "a threshold"; the figure is ours)
     up: true,                            // all right on a quick check, on a later day than the last check, makes a main-sequence star
     whole: false,                        // true: the diagnostic test, exam marks and teachers' exams can make a main-sequence star too, as John chose on 23 Dec
     strongMin: 5,                        // from at least this many questions or marks
@@ -63,7 +65,7 @@ var CosmosStars = (function () {
 
   /** One star's history (any order) -> where it stands at time `now`. exam = the exam date in ms, if one is set. */
   function star(results, target, now, exam) {
-    var s = { lit: false, checked: false, at: 0, main: false, gap: 0, due: null, passed: null, reviewed: null, failed: false, any: false, tries: 0, last: null, passes: [] };
+    var s = { lit: false, checked: false, open: false, at: 0, main: false, gap: 0, due: null, passed: null, reviewed: null, failed: false, any: false, tries: 0, last: null, passes: [] };
     var recentExam = [], seenPart = {}, checksOn = {};
     var list = (results || []).filter(function (r) { if (r.of > 0 && r.got > 0) s.any = true; return r.of > 0 && (r.kind !== DIAGNOSTIC || passedDiagnostic(r)); }).sort(function (a, b) { return a.t - b.t; });
 
@@ -75,8 +77,9 @@ var CosmosStars = (function () {
       s.due = dayStart(day); s.passes.push({ t: t, days: day - s.passed });
     }
     function back(t) { s.failed = true; s.gap = Math.max(-1, s.gap - 1); s.due = Math.min(s.due, t); s.passes.push({ t: t, back: true }); }
-    /** May a quick check make the star main-sequence at time t? It has had its check, and not on this day. */
-    function rise(t) { return RULES.up && s.checked && !s.main && dayOf(t) > s.at; }
+    /** May a quick check make the star main-sequence at time t? It has reached the threshold on its check, and the last check wasn't on this day. */
+    function rise(t) { return RULES.up && s.open && !s.main && dayOf(t) > s.at; }
+    function fullOn(t) { return !fading(t) && (checksOn[dayOf(t)] || 0) >= RULES.checksADay; }
     /** One piece of evidence. own = the student marked it: it can restore a fading star, but never light or raise one. True if it changed the star. */
     function count(t, got, of, own, kind) {
       if (fading(t)) {
@@ -90,7 +93,7 @@ var CosmosStars = (function () {
         if (!rise(t) || got < of) return false;
         s.lit = s.main = true; s.gap = 0; setDue(t); return true;
       }
-      if (isCheck({ kind: kind, of: of })) { s.checked = true; s.at = dayOf(t); }
+      if (isCheck({ kind: kind, of: of })) { s.checked = true; if (reaches(got, of, RULES.open)) s.open = true; s.at = dayOf(t); }
       if (reaches(got, of, RULES.light)) s.lit = true;
       if (reaches(got, of, RULES.strong) && (isCheck({ kind: kind, of: of }) || RULES.whole && ['Star check', 'Lab check', 'Mixed practice'].indexOf(kind) < 0 && of >= RULES.strongMin)) { s.lit = s.main = true; s.gap = 0; setDue(t); return true; }
       return false;
@@ -129,14 +132,15 @@ var CosmosStars = (function () {
     recent.forEach(function (r) { g3 += r.got; o3 += r.of; });
     return {
       checked: s.checked,                                // has had its check
-      quick: fading(now) || rise(now),                   // a quick check would count now
-      wait: s.checked && !s.main && !rise(now),          // had its check today: the next step on it is tomorrow's
+      open: s.open,                                      // has reached the threshold on its check, so quick checks are open
+      quick: fading(now) || rise(now) && !fullOn(now),   // a quick check would count now
+      wait: s.open && !s.main && !(rise(now) && !fullOn(now)),     // passed the threshold today, or used up today's checks: the next step on it is tomorrow's
       stage: s.main ? 3 : s.lit ? 2 : s.any ? 1 : 0,     // nothing right yet: still a nebula, however many tries
       fading: fading(now),
       due: s.due, gap: s.main ? RULES.gaps[Math.max(0, s.gap)] : null, passes: s.passes,     // for drawing: each pass and the gap it set {t, days}, and each failed review {t, back}
       reviewed: s.reviewed, tries: s.tries, last: s.last,
       failed: s.failed,
-      full: !fading(now) && (checksOn[dayOf(now)] || 0) >= RULES.checksADay,     // today's checks are used up: another is practice
+      full: fullOn(now),     // today's checks are used up: another is practice
       pct: o3 ? Math.round(100 * g3 / o3) : null    // the last three results together, always the real score
     };
   }
