@@ -265,3 +265,8 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .trio figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .trio figcaption{font-family:var(--font-head);font-weight:800;color:var(--ink);font-size:var(--fs-body)}
 @media (max-width:760px){.dtab th,.dtab td{padding:6px 8px}}
+.dtab tr.dx td{text-decoration:line-through;color:var(--mut)}
+@media (min-width:761px){ .qitem:has(.trio):not(.stack){grid-template-columns:minmax(0,2.4fr) minmax(280px,1fr)} }
+.qitem.kq.stack svg.gfig{max-height:420px;width:auto}   /* a core skill star's review graph fits the screen */
+@media (min-width:761px){ .qitem:has(.dtab):not(.stack){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)} }   /* a table needs less room than a graph: the choices get it */
+@media (max-width:760px){ .dtab th,.dtab td{padding:5px 6px} }

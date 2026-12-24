@@ -600,7 +600,8 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
   /** n questions: counts = how many at each level [1, 2, 3]; a level with no templates passes its places on to the next */
   function mixed(r, points, counts, o) {
     o = o || {};
-    const pool = [[], [], []], n = counts[0] + counts[1] + counts[2], maxChoice = Math.ceil(n * (o.choice || 0.4)), idCap = o.idCap || 2;
+    const pool = [[], [], []], n = counts[0] + counts[1] + counts[2], maxChoice = Math.ceil(n * (o.choice || 0.4));
+    let idCap = o.idCap || 2;
     points.forEach(p => Object.keys(C[p].T).forEach(k => { const l = (LEVEL[p] || {})[k] || 2; pool[l - 1].push([p, k]); }));
     const want = counts.slice(); for (let l = 0; l < 3; l++) if (!pool[l].length) { const to = l < 2 ? l + 1 : 1; want[to] += want[l]; want[l] = 0; }
     const out = [], used = {}, seen = {};
@@ -622,6 +623,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     for (let tries = 0; out.length < n && tries < 600; tries++) {
       const [p, k] = all[Math.floor(r() * all.length)], it = C[p].T[k](r);
       if (ok(p, k, it, 3)) { take(p, k, it); it.lv = (LEVEL[p] || {})[k] || 2; out.push(it); }
+      if (tries === 400 && out.length < n) idCap++;   // still short with one of each kind: a kind may come twice
     }
     // every skill point is asked at least once (when there are enough questions): swap in a question for a point that is missing, in place of one from the point asked most
     const ptOf = it => it.id.split('-')[0];

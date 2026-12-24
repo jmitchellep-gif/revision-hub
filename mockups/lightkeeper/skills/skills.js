@@ -239,7 +239,8 @@
     document.querySelectorAll('#main .qitem:not(.stack) .qfig svg.gfig').forEach(svg => {
       svg.style.width = '';
       const r = svg.getBoundingClientRect(), below = svg.closest('.qfig').getBoundingClientRect().bottom - r.bottom;
-      const room = innerHeight - (r.top + scrollY) - below - 24;
+      const box = svg.closest('.box'), pad = box ? parseFloat(getComputedStyle(box).paddingBottom) + 2 : 0;
+      const room = innerHeight - (r.top + scrollY) - below - pad - 12;   // the whole panel stays on screen
       if (r.height > room && room > 200) { svg.style.width = (r.width * room / r.height).toFixed(0) + 'px'; changed = true; }
     });
     if (changed) fitFigs();
@@ -272,8 +273,8 @@
   function qitem(it, j, inner, foot, taught, after) {
     const f = taught && it.figT ? it.figT : it.fig, svg = typeof f === 'function' ? f(S.ans[j], !!S.done[j] || !!S.review) : f;
     // a square plotting grid takes the column's full height, so its feedback goes beside it, under the answer
-    const side = !!(it.P || S.mode === 'star' && !/^<table/.test(svg)) && !S.review || !svg;   // a core skill star's feedback goes beside a graph, so the graph keeps its size; a table has room under it
-    return '<div class="qitem' + (S.review ? ' stack' : '') + (it.P ? ' sq' : '') + (svg ? '' : ' nofig') + '">' + (svg ? '<div class="qfig"><div class="figw">' + svg + '</div>' + (side ? '' : after || '') + '</div>' : '') + '<div class="qside">' +
+    const side = !!it.P && !S.review || S.mode === 'star' || !svg;   // a core skill star's feedback goes beside its figure (or after the answer in a review), so nothing below the figure moves
+    return '<div class="qitem' + (S.review ? ' stack' : '') + (S.mode === 'star' ? ' kq' : '') + (it.P ? ' sq' : '') + (svg ? '' : ' nofig') + '">' + (svg ? '<div class="qfig"><div class="figw">' + svg + '</div>' + (side ? '' : after || '') + '</div>' : '') + '<div class="qside">' +
       (S.items && S.items.length > 1 && !S.review ? '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' : '') +
       '<p class="q" data-check="question">' + stemHTML(it.stem) + '</p>' + inner + (side ? after || '' : '') + (foot || '') + '</div></div>';
   }

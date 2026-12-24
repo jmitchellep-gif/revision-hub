@@ -199,15 +199,16 @@
       if (l.letter) { const e = l.pts[l.pts.length - 1]; s += el('text', { x: X(e[0]) + 14, y: Y(e[1]), class: 'g-let', 'dominant-baseline': 'central' }, esc(l.letter)); }
     });
     (o.pts || []).forEach(q => { s += cross(X(q[0]), Y(q[1]), 'g-dat'); });
-    (o.marks || []).forEach(m => { s += el('circle', { cx: X(m.x), cy: Y(m.y), r: 6, class: 'g-dot' }) + (m.letter ? el('text', { x: X(m.x) + 12, y: Y(m.y) - 14, class: 'g-let' }, esc(m.letter)) : ''); });
+    (o.marks || []).forEach(m => { s += el('circle', { cx: X(m.x), cy: Y(m.y), r: 6, class: 'g-dot' }) + (m.letter ? el('text', { x: X(m.x) + 12, y: Y(m.y) + (m.pos === 'br' ? 30 : -14), class: 'g-let' }, esc(m.letter)) : ''); });   // br: below right, clear of a rising line
+    (o.tags || []).forEach(t => { s += el('text', { x: X(t.x) - 12, y: Y(t.y) - 14, class: 'g-let', 'text-anchor': 'end' }, esc(t.letter)); });   // a letter beside a data cross
     const w = L + W * px + (mini ? 10 : 48), h = bot + (mini ? 10 : 92);   // mini: a small grid with no numbers, for side-by-side choices
     return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'gfig', role: 'img', 'aria-label': esc(ay.label + ' against ' + ax.label) }, s);
   }
 
   /** a small results table as HTML: head = column titles with units, rows = values (already written as text) */
-  function table(head, rows) {
+  function table(head, rows, strike) {   // strike: row numbers drawn struck through (an anomaly left out)
     return '<table class="dtab"><thead><tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
-      rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+      rows.map((r, i) => '<tr' + ((strike || []).indexOf(i) >= 0 ? ' class="dx"' : '') + '>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
   }
 
   window.COSMOS_GRAPH = { num, lab, strip, graph, plot, scope, chart, table, esc };
