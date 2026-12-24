@@ -43,13 +43,18 @@
   /* ---- core skill stars (John, 24 Dec): the same rules as a physics star, worked out by star-rules.js from these rows ---- */
   const SKS = window.LK_SKILL_STARS || [], CS = window.CosmosStars, KSTARS = CHECKS.STARS || {};
   function starRows(id) { return load('lk-skills-results', []).filter(x => x.star === id && x.kind === 'Star check' && (x.who || null) === (WHO || null)); }
-  function target() { const st = window.LK_STUDENT && window.LK_STUDENT.student; return (st && +st.target) || 6; }
+  // ?who= names one of the made-up students (student/demo.js); the story switch is the student view's own (lk-game)
+  const DEMO = WHO && window.StudentDemo && window.StudentDemo.WHO[WHO];
+  const STORY = (() => { try { return localStorage.getItem('lk-game') !== 'off'; } catch (e) { return true; } })();
+  const stageWord = st => CS ? CS.word(st, STORY) : '';
+  const CHECK = STORY ? 'Star check' : 'Check';
+  function target() { if (DEMO) return DEMO.target || 6; const st = window.LK_STUDENT && window.LK_STUDENT.student; return (st && +st.target) || 6; }
   function starNow(id) { return CS ? CS.star(starRows(id), target(), Date.now()) : { stage: 0 }; }
   const rowId = (k, t) => k + '-' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36);
-  /** a Star check (10 questions) or quick check (5): asked = [question id, 1 or 0, the answer given] */
+  /** a Star check (10 questions) or quick check (5): asked = [question id#seed, 1 or 0, the answer given: a typed number, or a choice's place in its template's list, 0 = right] */
   function recordStar(k, items, ans, n) {   // n: the check's length, when it was submitted part-way with only the answered questions
    
-    const list = load('lk-skills-results', []), t = Date.now(), asked = items.map((it, j) => { const o = it.type === 'choice' && it.opts.find(x => x.k === ans[j]); return [it.id, right(it, ans[j]) ? 1 : 0, o ? o.t : ans[j] == null ? '' : String(ans[j])]; });   // a choice is saved as its words: the letters are shuffled
+    const list = load('lk-skills-results', []), t = Date.now(), asked = items.map((it, j) => { const o = it.type === 'choice' && it.opts.find(x => x.k === ans[j]); return [it.id + (it.seed != null ? '#' + it.seed : ''), right(it, ans[j]) ? 1 : 0, o ? String(o.n != null ? o.n : 'ABCD'.indexOf(o.k)) : ans[j] == null ? '' : String(ans[j])]; });   // a choice is saved as its place in the template's own list (0 = right), since the letters are shuffled; #seed makes the same version again
     list.push({ id: rowId(k.id, t), star: k.id, kind: 'Star check', part: k.id, got: asked.filter(a => a[1]).length, of: n || items.length, auto: true, date: CS ? myDay(CS.dayOf(t)) : today(), t, who: WHO, asked });
     save('lk-skills-results', list);
   }
@@ -144,11 +149,11 @@
       const built = !!RUNGS[r.id], p = prog(r.id);
       return '<a class="item' + (r.id === cur ? ' on' : '') + '" href="#' + r.id + '"' + (built ? '' : ' data-uc="' + esc(r.id + ' ' + r.name) + '"') + '>' +
         '<span class="id">' + r.id + '</span><span class="nm">' + esc(r.name) + '</span>' +
-        (p.pass ? '<span class="pz ok" title="Passed ' + esc(fmtDay(p.pass)) + '">' + I.ok + '</span>' : '<span class="mk">Mk ' + r.mk + '</span>') + '</a>';
+        (p.pass ? '<span class="pz ok" title="Passed ' + esc(fmtDay(p.pass)) + '">' + I.ok + '</span>' : '') + '</a>';
     }).join(''), s1 = SKS.length ? '<h2>S1 Calculations</h2>' + SKS.filter(k => k.skill === 1).map(k => {
       const built = !!KSTARS[k.id], st = built ? starNow(k.id) : null;
       return '<a class="item' + (k.id === cur ? ' on' : '') + '" href="#star/' + k.id + '"' + (built ? '' : ' data-uc="' + esc(k.n) + '"') + '><span class="id">' + k.id + '</span><span class="nm">' + esc(k.n) + '</span>' +
-        (st && st.stage ? '<span class="mk">' + esc(CS.STAGES[st.stage].replace(' star', '')) + '</span>' : '') + '</a>';
+        (st && st.stage ? '<span class="mk">' + esc(stageWord(st).replace(' star', '')) + '</span>' : '') + '</a>';
     }).join('') : '';
     // the group the student is in comes first, so on a phone its strip starts with it
     n.innerHTML = (/^K/.test(cur) ? s1 + s2.replace('<h2>', '<h2 class="other">') : s2 + s1.replace('<h2>', '<h2 class="other">')) + '<h2 class="other">Other skills</h2>' + OTHER.filter(o => !(SKS.length && o[0] === 'S1')).map(o =>
@@ -166,7 +171,7 @@
     const p = prog(rung.id);
     // one line, so the question below has the height it needs on a laptop (P15); the skill point's words are its hover name
     return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + rung.id + '</span>' + esc(rung.name) +
-      '<span class="mkp" title="' + esc(rung.point) + ' Read scales and plot points accurately">Mk ' + rung.mk + ' · ' + esc(rung.point) + '</span></h1></div>' +
+      '<span class="mkp" title="' + esc(rung.point) + ' Read scales and plot points accurately">' + esc(rung.point) + '</span></h1></div>' +
       (p.pass ? '<span class="chip passed">' + I.ok + 'Passed ' + esc(fmtDay(p.pass)) + '</span>' : '') +
       '<div class="seg" role="tablist"><a role="tab" href="#' + rung.id + '" class="' + (S.mode === 'learn' ? 'on' : '') + '">Learn</a>' +
       '<a role="tab" href="#' + rung.id + '/test" class="' + (S.mode === 'test' ? 'on' : '') + '">Test</a></div></div>';
@@ -349,11 +354,11 @@
 
   /* ---- a core skill star: Learn (practice with feedback after each answer), then its Star check of 10, then quick checks of 5 ---- */
   function starHead(k) {
-    const st = starNow(k.id), word = CS && st.stage ? CS.STAGES[st.stage] + (st.fading ? ', fading' : '') : '';
+    const st = starNow(k.id), word = CS && st.stage ? stageWord(st) + (st.fading ? ', fading' : '') : '';
     return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + k.id + '</span>' + esc(k.name) + '</h1></div>' +
       (word ? '<span class="chip passed">' + esc(word) + '</span>' : '') +
       '<div class="seg" role="tablist"><a role="tab" href="#star/' + k.id + '" class="' + (S.sub === 'learn' ? 'on' : '') + '">Learn</a>' +
-      '<a role="tab" href="#star/' + k.id + '/check" class="' + (S.sub === 'check' ? 'on' : '') + '">' + (starKind(k).quick ? 'Quick check' : 'Star check') + '</a></div></div>';
+      '<a role="tab" href="#star/' + k.id + '/check" class="' + (S.sub === 'check' ? 'on' : '') + '">' + (starKind(k).quick ? 'Quick check' : CHECK) + '</a></div></div>';
   }
   /** what the next check is: a Star check until the star is lit, then quick checks (star-rules.js says when one counts) */
   function starKind(k) {
@@ -371,7 +376,7 @@
     if (S.i >= S.items.length) {
       const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
       b = '<div class="result sc"><h2>' + got + ' out of ' + S.items.length + '</h2></div>' +
-        '<div class="after"><button class="btn main" data-act="more">More questions</button><a class="btn" href="#star/' + k.id + '/check">' + (starKind(k).quick ? 'Quick check' : 'Star check') + '</a></div>';
+        '<div class="after"><button class="btn main" data-act="more">More questions</button><a class="btn" href="#star/' + k.id + '/check">' + (starKind(k).quick ? 'Quick check' : CHECK) + '</a></div>';
     } else {
       const it = S.items[S.i], j = S.i, done = S.done[j];
       const foot = '<div class="after">' + (done ? '<button class="btn main" data-act="nextq">Next</button>'
@@ -381,7 +386,7 @@
     return '<section class="box lbox">' + b + '</section>';
   }
   function starCheck(k) {
-    const kind = starKind(k), name = kind.quick ? 'quick check' : 'Star check';
+    const kind = starKind(k), name = kind.quick ? 'quick check' : CHECK;
     if (!S.items) {
       const prev = starRows(k.id).slice(-3).reverse();
       return '<section class="box tbox"><div class="stats"><div class="stat"><b>' + kind.n + '</b><span>questions</span></div></div>' +
@@ -435,7 +440,7 @@
   }
 
   /** under a check's score: what the star is now */
-  function starAfter() { const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ': ' + esc(CS.STAGES[st.stage].toLowerCase()) + (st.fading ? ', fading' : '') + '</p>' : ''; }
+  function starAfter() { const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ': ' + esc(stageWord(st).toLowerCase()) + (st.fading ? ', fading' : '') + '</p>' : ''; }
   function testResult(rung) {
     const got = S.items.filter((it, j) => right(it, S.ans[j])).length, chk = S.mode === 'star', ok = !chk && got >= PASS_TEST;
     S.review = true;
@@ -575,6 +580,7 @@
   window.addEventListener('hashchange', route);
 
   const who = document.getElementById('who'), LS = window.LK_STUDENT;
-  if (who && LS && LS.student) who.innerHTML = '<span>' + esc(LS.student.name) + '</span>' + (LS.student.target ? '<span>Target ' + LS.student.target + '</span>' : '');
+  const ME = DEMO || (LS && LS.student);
+  if (who && ME) who.innerHTML = '<span>' + esc(ME.name) + '</span>' + (ME.target ? '<span>Target ' + ME.target + '</span>' : '');
   route();
 })();

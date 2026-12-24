@@ -250,3 +250,4 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 @media (max-width:760px){.lbox .qitem .fbw:not(:empty),.tbox .qitem .fbw:not(:empty){margin-top:10px}}
 @media (max-width:760px){.headrow{justify-content:flex-start;align-items:stretch}.headrow .title{flex:1 1 100%;text-align:left;margin-left:0}}
 @media (max-width:760px){.headrow .chip,.headrow .chip.passed{align-self:flex-start}}
+@media (max-width:760px){ nav#nav a.item{max-width:calc(100vw - 84px)} nav#nav a.item .nm{white-space:normal} }   /* a long star name takes two lines in the strip, never cut off */

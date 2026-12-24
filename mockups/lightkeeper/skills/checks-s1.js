@@ -20,11 +20,11 @@
   function sform(v) { const p = Math.floor(Math.log10(Math.abs(v)) + 1e-9), m = sf(v / Math.pow(10, p), 3); return num(m) + ' × ' + pow10(p); }
   /** a choice item: opts = [[text, why], ...], the first is right; letters are shuffled */
   function choice(r, id, stem, opts, say) {
-    const o = shuffle(r, opts.map((x, i) => ({ t: x[0], why: x[1], ok: i === 0 })));
+    const o = shuffle(r, opts.map((x, i) => ({ t: x[0], why: x[1], ok: i === 0, n: i })));   // n: its place in the template's own list, 0 = right
     // a value or an equation never breaks; a sentence may, but never between a number and its unit
     const keep = t => /[=×÷]/.test(t) && !/[a-z]{4,} [a-z]{3,}/i.test(t) || /\d/.test(t) && t.length <= 20 ? t.replace(/ /g, '\u00a0')
       : t.replace(/(\d) (?=\S)/g, '$1\u00a0').replace(/(\S+(?: [=×÷+−] \S+)+)/g, m => m.replace(/ /g, '\u00a0'));
-    return { id, type: 'choice', stem, opts: o.map((x, i) => ({ k: 'ABCD'[i], t: x.t, fig: '<span class="ctext">' + supHTML(esc(keep(x.t))) + '</span>', why: x.why })),
+    return { id, type: 'choice', stem, opts: o.map((x, i) => ({ k: 'ABCD'[i], n: x.n, t: x.t, fig: '<span class="ctext">' + supHTML(esc(keep(x.t))) + '</span>', why: x.why })),
       answer: 'ABCD'[o.findIndex(x => x.ok)], say, texts: true };
   }
   /** superscript digits drawn as <sup>, so every digit of a power has the same size (some fonts lack ⁻ and ⁴ to ⁹) */
@@ -598,6 +598,10 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     'S1.18': { round: 1, count: 1, calc: 2, data: 2 }, 'S1.19': { mean: 2, show: 3 },
  'S1.10': { find: 1, find2: 1, which: 1, three: 2 }, 'S1.11': { keM: 2, which: 2, keV: 3, v2v: 3 }, 'S1.12': { suvV: 2, which: 3, suvU: 3, suvT: 3, v2s: 3 } };
   /** n questions: counts = how many at each level [1, 2, 3]; a level with no templates passes its places on to the next */
+  /** one question with its own seed, so the version a student saw can be made again: saved as "S1.10-three#48213" */
+  function seeded(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function make(p, k, r) { const seed = Math.floor(r() * 1e9), it = C[p].T[k](seeded(seed)); it.seed = seed; return it; }
+  C.remake = (p, k, seed) => C[p] && C[p].T[k] ? C[p].T[k](seeded(seed)) : null;   // a skill point, a template and a saved seed give the same question again
   function mixed(r, points, counts, o) {
     o = o || {};
     const pool = [[], [], []], n = counts[0] + counts[1] + counts[2], maxChoice = Math.ceil(n * (o.choice || 0.4)), idCap = o.idCap || 2;
@@ -611,7 +615,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     for (let l = 0; l < 3; l++) {
       let got = 0; const cap = Math.max(1, Math.ceil(want[l] / pool[l].length));
       for (let tries = 0; got < want[l] && tries < 600; tries++) {
-        const [p, k] = pool[l][Math.floor(r() * pool[l].length)], it = C[p].T[k](r);
+        const [p, k] = pool[l][Math.floor(r() * pool[l].length)], it = make(p, k, r);
         if (!ok(p, k, it, tries < 300 ? cap : cap + 1)) continue;
         take(p, k, it); it.lv = l + 1; out.push(it); got++;
       }
@@ -619,7 +623,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     }
     const all = pool[0].concat(pool[1], pool[2]);   // still short (the hardest level ran out): any level fills the gap
     for (let tries = 0; out.length < n && tries < 600; tries++) {
-      const [p, k] = all[Math.floor(r() * all.length)], it = C[p].T[k](r);
+      const [p, k] = all[Math.floor(r() * all.length)], it = make(p, k, r);
       if (ok(p, k, it, 3)) { take(p, k, it); it.lv = (LEVEL[p] || {})[k] || 2; out.push(it); }
     }
     // every skill point is asked at least once (when there are enough questions): swap in a question for a point that is missing, in place of one from the point asked most
@@ -629,7 +633,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
       const tally = {}; out.forEach(it => { tally[ptOf(it)] = (tally[ptOf(it)] || 0) + 1; });
       const most = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0], ks = Object.keys(C[p].T);
       for (let tries = 0; tries < 100; tries++) {
-        const k = ks[Math.floor(r() * ks.length)], it = C[p].T[k](r);
+        const k = ks[Math.floor(r() * ks.length)], it = make(p, k, r);
         const lv = (LEVEL[p] || {})[k] || 2, same = out.findIndex(x => ptOf(x) === most && x.lv === lv), gone = same >= 0 ? same : out.findIndex(x => ptOf(x) === most);
         if (seen[it.stem] || it.key && seen['k:' + it.key] || it.type === 'choice' && out[gone].type !== 'choice' && (used.choice || 0) >= maxChoice) continue;
         if (out[gone].type === 'choice') used.choice--;
