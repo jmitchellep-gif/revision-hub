@@ -24,3 +24,6 @@
 /* the core's name: pointing at a group shows that group in place of the core's count */
 .gm-say{display:none;font:700 14px var(--font-body);color:var(--map-ink)}
 .gm-core.says .gm-cnt{display:none}.gm-core.says .gm-say{display:inline}
+/* a chosen arm: each key idea's name beside its point */
+.gm-l{position:absolute;padding:3px 8px 4px;border-radius:8px;background:var(--map-name);color:var(--map-ink);font:700 14px var(--font-body);text-decoration:none;white-space:nowrap}
+.gm-l:hover,.gm-l.on,.gm-l.hot,.gm-l:focus-visible{box-shadow:0 0 0 2px var(--map-point);outline:0}
