@@ -32,7 +32,7 @@ From Claude, Thu 24 Dec 2026, for John and then ChatGPT. Replaces the draft "one
 | --- | --- | --- |
 | Layout, positions, counts, states, panel | Same | Same |
 | Words | "key idea" | "star" |
-| Picture | Full-colour galaxy from day one, darkened a little behind the points for contrast | Colourless star chart before launch; full colour once the shutters open |
+| Picture | Full-colour galaxy from day one, in a **more muted version** so the points show up more clearly (John, 24 Dec) | Colourless star chart before launch; full colour once the shutters open |
 | Motion | Still | Twinkle on the whole view; moments when an arm or the core is finished |
 | Rewards | None | Artefacts, cards and books appear elsewhere (Home), never on the map |
 
