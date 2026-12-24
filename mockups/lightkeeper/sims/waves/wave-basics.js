@@ -6,14 +6,7 @@ I.wav = '<path d="M1 10c2.500-8 5-8 7.500 0s5 8 7.500 0"/><path d="M3 17h14"/>';
 const WB = {rope:{name:'Rope', part:'marked piece', min:10, max:40, step:10, a:20, y:{ymax:60, ybig:20, yn:4}}, spring:{name:'Spring', part:'marked coil', min:5, max:8, step:1, a:7, y:{ymax:12, ybig:4, yn:4}}, pond:{name:'Pond', part:'duck', min:1, max:4, step:1, a:3, y:{ymax:6, ybig:2, yn:4}}};
 const wbX = {dist:{xmax:3, xbig:.5, xn:5, xl:'Distance (m)'}, time:{xmax:2, xbig:.5, xn:5, xl:'Time (s)'}};
 
-/* the drawings on the information cards */
-const WB_D = {wave:(x0, x1, L, A, m, c = '#f8e8d0', w = 5) => `<path d="${Array.from({length:61}, (_, i) => { const x = x0 + (x1 - x0)*i/60; return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (m - A*Math.sin(2*Math.PI*(x - x0)/L)).toFixed(1); }).join('')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
-  arr:(x0, y0, x1, y1, c) => { const a = Math.atan2(y1 - y0, x1 - x0), h = (x, y, s) => `<path d="M${x} ${y}L${(x - s*11*Math.cos(a - .5)).toFixed(1)} ${(y - s*11*Math.sin(a - .5)).toFixed(1)}L${(x - s*11*Math.cos(a + .5)).toFixed(1)} ${(y - s*11*Math.sin(a + .5)).toFixed(1)}Z" fill="${c}"/>`; return `<path d="M${x0} ${y0}L${x1} ${y1}" stroke="${c}" stroke-width="3"/>` + h(x1, y1, 1); },
-  two:(x0, y0, x1, y1, c) => { const x = (x0 + x1)/2, y = (y0 + y1)/2; return WB_D.arr(x, y, x0, y0, c) + WB_D.arr(x, y, x1, y1, c); },
-  t:(x, y, s, c = '#eef4f6', a = 'middle') => `<text x="${x}" y="${y}" fill="${c}" font-size="16" font-weight="700" text-anchor="${a}">${s}</text>`,
-  svg:(h, b) => `<svg class="dg" viewBox="0 0 280 ${h}" aria-hidden="true">${b}</svg>`, mid:(m, x1 = 270) => `<path d="M10 ${m}H${x1}" stroke="#8fabb6" stroke-width="1.5" stroke-dasharray="5 5"/>`,
-  dot:(x, y) => `<circle cx="${x}" cy="${y}" r="7" fill="#E69F00" stroke="#fff" stroke-width="2"/>`};
-const {wave:wbW, arr:wbA, two:wb2, t:wbT, svg:wbS, mid:wbM, dot:wbO} = WB_D, wbY1 = '#F0E442', wbB1 = '#56B4E9';
+/* the drawings on the information cards: helpers in core/cards.js */
 const wbCoils = (y, h) => { let d = ''; for(let i = 0; i < 40; i++){ const x = 14 + i*6.4, X = x + 9*Math.sin(2*Math.PI*x/110); d += `M${X.toFixed(1)} ${y - h}q5 ${h} 0 ${2*h}`; } return `<path d="${d}" fill="none" stroke="#dfe7ea" stroke-width="2.4"/>`; };
 const WB_CARDS = [
   ['Transverse', wbS(122, wbM(52) + wbW(10, 196, 93, 28, 52) + wb2(126.2, 8, 126.2, 98, wbY1) + wbO(126.2, 24) + wbA(206, 52, 270, 52, '#fff') + wbT(126, 118, 'Vibrations', wbY1) + wbT(238, 82, 'Wave')), '<p>In a <b>transverse</b> wave the vibrations are <b>perpendicular</b> to the direction the wave travels.</p><p>Light and water waves are transverse.</p>', 'Drag the amber marker along the rope. Does every piece move the same way?', ['kd']],
