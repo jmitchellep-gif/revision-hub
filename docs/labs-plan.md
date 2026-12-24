@@ -263,3 +263,11 @@ All ten Waves simulations now follow "Wave basics, new version". Each group went
 - **Oscilloscope (S74):** Measure puts two lines on the screen and counts squares; two new Learn steps (mark one wave; several waves for a more accurate period).
 - **Lesson:** a section with its own `pointer()` that can also plot must start with `if(this.plot) return this.plot.pointer(e, x, y);`.
 - **Ours, easy to change:** indigo is named as a colour but not drawn as its own band in the prism picture.
+
+
+## Matter in the new format: Changes of state and Specific heat capacity (LIVE 25 Dec 2026)
+
+- S76 (`chs`, sims/matter/changes.js) and S77 (`shc`, sims/matter/heat-capacity.js), Physics only. Each has 7 information cards, 13 to 14 Learn steps and 18 questions, plus about 23 from the question bank. A fresh reviewer's 17 points were all corrected.
+- The helpers shared by every new-format simulation (card drawings, row of values, table of readings, amber dot) now live in `sims/core/cards.js`.
+- Our choices, easy to change: ice 0.10 kg at -20 °C with a 200 W heater; stearic acid as the cooling liquid, freezing at 69 °C; a 50 W heater for the blocks; the thermometer runs a little behind the block, so students must wait for the highest reading.
+- All pictures are stand-ins.
