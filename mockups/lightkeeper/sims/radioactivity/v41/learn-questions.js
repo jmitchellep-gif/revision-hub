@@ -75,7 +75,8 @@ eq.overlay = function(...a){ const r = stage0.apply(this, a); if(this.lqP && thi
   if(!on(this) || !r) return r; const b = (r.boxes || []).find(b => b.id === 'pred'); if(!b) return r;
   b.html = b.html.slice(b.html.indexOf('<div class="ctl-row">')); if(this.phase === 'shown' && !(this.res.okA && this.res.okZ)){ const x = this.lq.x, set = (h, L) => `<span><b>${h}</b>${workHTML(L.join('|'))}</span>`;
     b.html = b.html.replace(/<div class="fb no">[\s\S]*$/, `<div class="fb no"><b>Not quite.</b>${x.why}<span class="v41s">${set('Mass number', x.top)}${set('Atomic number', x.bot)}</span></div>`); } return r; };
-const css = document.createElement('style');
+/* the closer buttons under a step are only for these two simulations */
+const HERE = 'body:has([data-sim="decay"][aria-pressed="true"],[data-sim="equation"][aria-pressed="true"])', css = document.createElement('style');
 css.textContent = '#ovctl .fb:has(.v41s),.v41s,.v41s .ework{font-size:14px}.v41w .ework>span{white-space:nowrap;overflow-wrap:normal}.v41s{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.v41s b{display:block}.v41s .ework{margin:2px 0 0}.v41s .ework>span{white-space:nowrap}'
-  + '@media(min-width:761px){.lb-foot,.lb-foot .lb-r{gap:5px}.lb-foot .btn{padding-left:7px;padding-right:7px;gap:5px}}@media(max-width:480px){.v41w .ework{font-size:.78em;column-gap:5px}.v41w .ework .wn{letter-spacing:-.02em}}'; document.head.append(css);
+  + `@media(min-width:761px){${HERE} .lb-foot,${HERE} .lb-foot .lb-r{gap:5px}${HERE} .lb-foot .btn{padding-left:7px;padding-right:7px;gap:5px}}` + '@media(max-width:480px){.v41w .ework{font-size:.78em;column-gap:5px}.v41w .ework .wn{letter-spacing:-.02em}}'; document.head.append(css);
 }
