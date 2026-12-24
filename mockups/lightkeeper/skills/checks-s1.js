@@ -37,8 +37,8 @@
     for (let tries = 0; out.length < 10 && tries < 500; tries++) {
       const k = keys[out.length < keys.length ? out.length : Math.floor(r() * keys.length)];
       if ((used[k] || 0) >= (T[k].max || cap)) continue;
-      const it = T[k](r); if (seen[it.stem] || it.key && seen['k:' + it.key] || (used[it.id] || 0) >= (MAX[it.id] || 10)) continue;
-      used[it.id] = (used[it.id] || 0) + 1;
+      const it = T[k](r); if (seen[it.stem] || it.key && seen['k:' + it.key] || (used[it.id] || 0) >= (MAX[it.id] || 10) || it.group && (used['g:' + it.group] || 0) >= 2) continue;
+      used[it.id] = (used[it.id] || 0) + 1; if (it.group) used['g:' + it.group] = (used['g:' + it.group] || 0) + 1;
       seen[it.stem] = 1; if (it.key) seen['k:' + it.key] = 1; used[k] = (used[k] || 0) + 1; out.push(it);
     }
     return shuffle(r, out);
@@ -163,7 +163,7 @@
         const E = pick(r, EQ), v = vals(r, E), s = pick(r, E.q.slice(1)), [, , ] = E.q, g = E.q.filter(q => q !== s);
         const f = forms(E, s[0])[0][0], rhs = f.split(' = ')[1].replace(/[A-Za-zλρ]+/g, k => num(v[k]));
         if (!typable(v[s[0]])) return this.find(r);
-        return { key: E.e + Object.values(v).join(), id: 'S1.10-find', type: 'num', stem: '⟦' + E.e + '⟧. Find ' + s[0] + ' when ' + g.map(q => '⟦' + q[0] + ' = ' + num(v[q[0]]) + ' ' + q[2] + '⟧').join(' and ') + '.',
+        return { key: E.e + Object.values(v).join(), group: E.e, id: 'S1.10-find', type: 'num', stem: '⟦' + E.e + '⟧. Find ' + s[0] + ' when ' + g.map(q => '⟦' + q[0] + ' = ' + num(v[q[0]]) + ' ' + q[2] + '⟧').join(' and ') + '.',
           unit: s[2], answer: v[s[0]], say: '', work: [[s[0], f.split(' = ')[1]], [s[0], rhs], [s[0], num(v[s[0]]) + ' ' + s[2]]] };
       },
       find2(r) { return this.find(r); },

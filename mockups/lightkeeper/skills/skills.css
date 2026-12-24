@@ -149,3 +149,4 @@ nav a.item[href^="#check/"] .id{width:44px;min-width:44px}
 .qitem.nofig .count{margin-bottom:8px}.qitem.nofig .q{margin-bottom:14px}
 sup{font-size:.7em;line-height:0;vertical-align:.45em}
 nav a.item .id{width:44px;min-width:44px}
+@media (max-width:600px){details.ritem .rb .fbw{margin-top:14px}}

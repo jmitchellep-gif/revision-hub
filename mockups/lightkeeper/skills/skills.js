@@ -61,7 +61,7 @@
     const typed = m[2].replace(/[.,;:!?]+$/, '').trim(), bare = typed.replace(/\s+/g, ''), low = x => x.toLowerCase(), same = (UNIT_SAME[unit] || [unit]).map(low);
     // a prefix's case is its meaning (mW and MW), so where the unit has one, the letter must match
     const pre = /^[mM](?:A|W|J|Hz|V|Ω|g|m|s)$/.test(unit) && /^[mM]/.test(bare) && bare.length <= 3 && bare[0] !== unit[0];
-    return { v: Number(m[1]), typed, unitOk: !bare || !pre && (same.indexOf(low(bare)) >= 0 || (EQUIV[unit] || [unit]).indexOf(unitAs(typed)) >= 0) };
+    return { v: Number(m[1]), typed, unitOk: !bare || !pre && (same.indexOf(low(bare)) >= 0 || (EQUIV[unit] || [unit]).map(low).indexOf(low(unitAs(typed))) >= 0) };
   }
   /* A unit as students type it, in the printed form: m/s2, m/s^2 and ms-2 are m/s², kilojoules is kJ, uA is µA.
      Returns '' when it can't be read. */
@@ -281,6 +281,7 @@
   /** an answer is ready to mark: a valid number and unit, a choice made or a cross placed */
   function ready(it, a) { return it.type === 'num' ? !!readAns(a, it.unit) : !!a; }
 
+  const keepUnit = h => h.replace(/(, |: )([^,:]*\d[^,:]*)$/, '$1<span class="eqn">$2</span>');   // a value with its unit never breaks
   const sup = h => (CHECKS.supHTML ? CHECKS.supHTML(h) : h);
   /** a question's words: a part marked ⟦ ⟧ (an equation, or a symbol with its value) never breaks across lines */
   function stemHTML(t) { return sup(esc(t)).replace(/⟦(.*?)⟧/g, '<span class="eqn">$1</span>').replace(/(\d) (?=[A-Za-zΩ°µ])/g, '$1\u00a0'); }
@@ -349,7 +350,7 @@
         const yours = 'You: ' + (a ? (it.type === 'choice' ? opt(a) : shown(it, a)) : 'no answer');
         const key = it.type === 'choice' ? opt(it.answer) : it.type === 'place' ? it.keyText : ans(it);
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +
-          '<span class="rq">' + stemHTML(it.stem) + '</span><span class="ry"><span>' + sup(esc(yours)) + '</span>' + (g ? '' : '<span>Answer: ' + sup(esc(key)) + '</span>') + '</span>' + I.more + '</summary>' +
+          '<span class="rq">' + stemHTML(it.stem) + '</span><span class="ry"><span>' + keepUnit(sup(esc(yours))) + '</span>' + (g ? '' : '<span>Answer: ' + keepUnit(sup(esc(key))) + '</span>') + '</span>' + I.more + '</summary>' +
           '<div class="rb">' + qitem(it, j, itemBody(it, j, true), '', true, '<div class="fbw">' + fbOf(it, a) + '</div>').replace(/<p class="q" data-check="question">.*?<\/p>/, '') + '</div></details>';
       }).join('') +
       (chk ? '<div class="after"><button class="btn main" data-act="again-check">Try again with new numbers</button></div></section>' : '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>');
