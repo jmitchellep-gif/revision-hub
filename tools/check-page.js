@@ -56,7 +56,9 @@ function noScroll() {
 
 async function audit() {
   const bad = [], notes = [], main = document.querySelector('#main, main') || document.body;
-  const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+  // the closed part of a <details> is laid out but never painted, so it counts as hidden
+  const shut = el => { const d = el.closest('details:not([open])'); return !!d && !el.closest('summary'); };
+  const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' && !shut(el); };
   const W = innerWidth, laptop = W > 760;
   const txt = el => el.textContent.trim().replace(/\s+/g, ' ').slice(0, 30);
   const textRect = el => { const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect(); };
@@ -201,7 +203,9 @@ async function audit() {
       if (t > prev + 4) {   // the line breaks between token i-1 and token i
         const w = k => (toks[k] ? toks[k].w : ''), op = k => OPS.test(w(k).replace(/[(),.]/g, ''));
         const ends = k => /[.:;!?]$/.test(w(k));   // a sentence ends here, so the equation starts on the new line
-        if (op(i - 1) || op(i) || (op(i - 2) && !ends(i - 1)) || (op(i + 1) && !ends(i - 1)) || (NUMB.test(w(i - 1)) && UNIT.test(w(i)))) {
+        // a short symbol starting a new line after a word ("when | P = 24 W") is where the equation begins, not a break in it
+        const starts = /^[A-Za-zλρΔ]{1,3}$/.test(w(i)) && !NUMB.test(w(i - 1)) && !op(i - 1) && /[a-z]$/.test(w(i - 1));
+        if (op(i - 1) || op(i) || (op(i - 2) && !ends(i - 1)) || (op(i + 1) && !ends(i - 1) && !starts) || (NUMB.test(w(i - 1)) && UNIT.test(w(i)))) {
           bad.push('equation: breaks across lines at "' + toks.slice(Math.max(0, i - 3), i).map(o => o.w).join(' ') + ' | ' + toks.slice(i, i + 3).map(o => o.w).join(' ') + '"'); break; }
       }
       prev = t;
