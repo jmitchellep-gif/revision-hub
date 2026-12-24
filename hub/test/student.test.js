@@ -35,8 +35,11 @@ const { chromium } = require('playwright'), assert = require('assert');
   r = await step('ratings', async () => { await ev(() => { location.hash = 'rate/7'; }); await f().click('[data-key=S52][data-rate="4"]'); });
   assert.ok(r.length >= 1 && r.every(x => x.what === 'Rating' && x.level === 4));
   /* the drawer in Tools knows about ratings made on the page since it loaded, and its Undo undoes only its own */
-  r = await step('rating in Tools', async () => { await ev(() => { LKT.open(2); document.querySelector('#ltDrawer [data-tp="7"]').click(); }); await f().click('#ltDrawer [data-rate="2"] >> nth=0'); }, 1); assert.equal(r[0].level, 2);
+  r = await step('rating in Tools', async () => { await ev(() => { LKT.open(2, 7); }); await W(500); await f().click('#ltDrawer [data-key=S53][data-rate="2"]'); }, 1); assert.equal(r[0].level, 2);
   r = await step('undone', () => f().click('#ltDrawer [data-lt=undo]'), 1); assert.equal(r[0].level, 0); await ev(() => LKT.close && LKT.close()); await p.keyboard.press('Escape'); assert.equal(await ev(() => Stu.life().S52.level), 4); await step('nothing brought back', () => ev(() => Stu.save()), 0);
+  /* a rating changed on the page afterwards isn't undone from the drawer */
+  await ev(() => { LKT.open(2, 7); }); await W(500); await f().click('#ltDrawer [data-key=S53][data-rate="2"]'); await ev(() => LKT.close && LKT.close()); await p.keyboard.press('Escape'); await W(500); await ev(() => document.querySelector('#page [data-key=S53][data-rate="5"]').click()); await W(300);
+  await ev(() => LKT.open(2, 7)); await W(500); assert.equal(await f().getAttribute('#ltDrawer [data-key=S53][data-rate="5"]', 'aria-checked'), 'true'); await step('old Undo', async () => { const u = await f().$('#ltDrawer [data-lt=undo]'); if (u) await u.click(); }, 0); assert.equal(await ev(() => Stu.life().S53.level), 5); await p.keyboard.press('Escape');
   r = await step('skill rating', () => ev(() => { const k = Object.keys(Dash.CORE)[0]; Dash.CORE[k].pts.forEach(q => { Stu.mine.skillRatings[q] = 2; }); Stu.save(); }), 1); assert.match(r[0].star, /^S1\./);
   r = await step('target grade', async () => { await f().click('[data-act=me]'); await f().click('.menu [data-act=target]'); await f().click('[data-grade="7"]'); await p.keyboard.press('Escape'); }, 1); assert.equal(r[0].what, 'Profile');
   r = await step('extra time', () => ev(() => Stu.setExtra(50)), 1);
@@ -84,8 +87,10 @@ const { chromium } = require('playwright'), assert = require('assert');
 
   /* another laptop keeps a newer planner: an older tab takes it when it signs in again */
   await f().goto(D); await home(); await W(1500);      // this tab has nothing of its own waiting
-  await p.evaluate(() => { FakeGoogle.as('isla.test@example.test'); const o = JSON.parse(api_start(null).kept.s); o.plan.goals.phys = 60; api_save([{ id: 'other-laptop-1', t: Date.now() + 0, type: 'kept', keep: JSON.stringify(o) }], null, api_start(null).student.key); });
-  await f().goto(S + 'hub/start.html'); await W(2000); await home(); assert.equal(await ev(() => Stu.mine.plan.goals.phys), 60); ok('a newer planner from another laptop is not written over');
+  await p.evaluate(() => { FakeGoogle.as('isla.test@example.test'); const o = JSON.parse(api_start(null).kept.s).v.plan; o.goals.phys = 60; api_save([{ id: 'other-laptop-1', t: Date.now(), type: 'kept', keep: JSON.stringify({ plan: o }) }], null, api_start(null).student.key); });
+  await ev(() => Run.start({ type: 'check', star: 'S58' })); await f().waitForSelector('.card .act'); await answer(false); await W(100); await ev(() => document.querySelector('.act .gold').click()); await f().goto(D); await home(); await W(1500);      // a quiz started here meanwhile leaves the other laptop's planner alone
+  assert.equal(JSON.parse((await kept())[0]).v.plan.goals.phys, 60); assert.equal(JSON.parse((await kept())[0]).v.run.star, 'S58');
+  await f().goto(S + 'hub/start.html'); await W(2000); await home(); assert.equal(await ev(() => Stu.mine.plan.goals.phys), 60); assert.equal(await ev(() => Run.all()[0].star), 'S58'); ok('a newer planner from another laptop is not written over');
 
   /* every kind of page stays in the hub's frame, by name too */
   for (const u of ['mockups/lightkeeper/topic/test.html?t=7&marks=15&who=hub&student=hub', 'mockups/lightkeeper/topic/paper.html?id=IG-PH-1P-2406&who=hub', 'mockups/lightkeeper/topic/radioactivity.html?who=hub#review', 'mockups/lightkeeper/questions/index.html?topic=radioactivity#S51/check', 'mockups/lightkeeper/skills/index.html#8.3', ...['forces', 'electricity', 'waves', 'energy', 'matter', 'radioactivity'].map(x => 'mockups/lightkeeper/sims/' + x + '-lab.html')]) {

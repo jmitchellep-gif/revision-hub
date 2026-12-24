@@ -26,12 +26,18 @@
   all.sort(function (a, b) { return a.t - b.t; }).forEach(function (r) { had[r.id] = 1; });
 
   /* ---- everything else ---- */
-  /* the planner and half-finished quizzes: this tab's own if it has them, or else the ones the Sheet kept */
-  var KEEP = ['plan', 'topic', 'len', 'away', 'own', 'sessions', 'done', 'off', 'session', 'weak', 'rest', 'diagnostic'], RUN = 'cs-run-' + ID, sheet = get('cs-kept', {});
-  if (localStorage.getItem('cs-' + ID) == null) {
-    var back = {}; KEEP.forEach(function (k) { if (sheet[k] !== undefined) back[k] = sheet[k]; }); put('cs-' + ID, back);
-    if (sheet.run) put(RUN, sheet.run); if (Array.isArray(sheet.runs)) put(RUN + '-kept', sheet.runs);
-  }
+  /* the planner and half-finished quizzes: this tab's own, with anything newer that the Sheet has kept. A part of the wrong kind is left out */
+  function obj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+  function num(x) { return typeof x === 'number'; }
+  function quiz(r) { return obj(r) && (r.type === 'diagnostic' && !r.steps ? num(r.t) : Array.isArray(r.steps) && r.steps.length > 0 && r.steps.every(obj) && num(r.pos) && obj(r.done) && obj(r.resp) && obj(r.part) && obj(r.order)); }
+  var KIND = { topic: num, len: num, away: obj, own: function (x) { return obj(x) && Array.isArray(x.seq); }, sessions: Array.isArray, done: obj, off: obj, rest: obj, weak: function (x) { return Array.isArray(x) && x.every(obj); },
+    session: function (x) { return obj(x) && Array.isArray(x.steps) && Array.isArray(x.did) && !!x.steps[x.i]; }, diagnostic: function (x) { return obj(x) && Object.keys(x).every(function (t) { return quiz(x[t]); }); },
+    plan: function (x) { return obj(x) && Array.isArray(x.exams) && Array.isArray(x.blocks) && Array.isArray(x.free) && x.free.length === 7 && x.free.every(Array.isArray) && obj(x.goals) && obj(x.marks) && (!x.tests || Array.isArray(x.tests)); } };
+  var KEEP = Object.keys(KIND), RUN = 'cs-run-' + ID, tabs = get('cs-' + ID, {}), sheet = get('cs-kept', {});
+  KEEP.forEach(function (k) { if (sheet[k] === undefined) return; if (KIND[k](sheet[k])) tabs[k] = sheet[k]; else delete tabs[k]; });
+  if (sheet.run !== undefined) if (quiz(sheet.run)) put(RUN, sheet.run); else localStorage.removeItem(RUN);
+  if (sheet.runs !== undefined) put(RUN + '-kept', (Array.isArray(sheet.runs) ? sheet.runs : []).filter(quiz));
+  put('cs-' + ID, tabs); localStorage.removeItem('cs-kept');
   var mine = get('cs-' + ID, {}), was = get('cs-learned-who', {}), spec = {}, skill = {};
   Object.keys(d.ratings).forEach(function (p) { (/^S/.test(p) ? skill : spec)[p] = d.ratings[p]; });
   mine.results = all; mine.ratings = spec; mine.skillRatings = skill; mine.target = d.target; mine.learned = {}; mine.steps = {};
@@ -99,11 +105,16 @@
     var r = half(get(RUN, null)), l = get(RUN + '-kept', []).map(half).filter(Boolean); if (r) o.run = r;
     while (l.length && JSON.stringify([o, l]).length > MOST) l.pop();     // newest first, so the oldest go if there are too many
     if (l.length) o.runs = l;
-    return JSON.stringify(o);
+    return o;
   }
   /* at most once a minute, and at once when the page is left, so a class working at the same time doesn't fill the queue */
-  var last = doc(), due = 0;
-  function flush() { clearTimeout(due); due = 0; var s = doc(); if (s === last || s.length > MOST + 100) return; last = s; H.keepPlan(s); }
+  function parts() { var o = doc(), p = {}; Object.keys(o).forEach(function (k) { p[k] = JSON.stringify(o[k]); }); return p; }
+  var last = parts(), due = 0;
+  function flush() {     // only the parts that changed, so that another laptop's changes to the others stay
+    clearTimeout(due); due = 0; var now = parts(), out = {}, n = 0;
+    Object.keys(Object.assign({}, last, now)).forEach(function (k) { if (now[k] !== last[k]) { out[k] = now[k] === undefined ? null : JSON.parse(now[k]); n++; } });
+    if (!n || JSON.stringify(out).length > MOST + 1000) return; last = now; H.keepPlan(out);
+  }
   H.changed = function () { if (!due) due = setTimeout(flush, 60000); };
   document.addEventListener('visibilitychange', function () { if (document.hidden && due) flush(); });
   addEventListener('pagehide', function () { if (due) flush(); });

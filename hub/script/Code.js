@@ -26,7 +26,7 @@ var FEEDBACK_HEAD = ['Saved at', 'Event ID', 'Student email', 'Sent at', 'About'
 var FEEDBACK_WHY = { confusing: 'Confusing', wrong: 'Looks wrong', display: 'Not displaying properly' };
 var KEPT = 'Planner';           // each student's planner and half-finished quizzes, as the website keeps them. Made by the first one that arrives
 var KEPT_HEAD = ['Student email', 'Saved at', 'Kept by the website'];
-var KEPT_MOST = 30000;           // characters; a cell holds 50,000
+var KEPT_MOST = 30000, KEPT_CELL = 48000;      // characters in one save, and in a cell, which holds 50,000
 var MAX_EVENTS = 100;
 var LOOK_BACK = 2000;     // rows checked for an event sent twice
 var TEST_DOMAIN = '@example.test';
@@ -438,34 +438,50 @@ function kept_(email) {
   return have;
 }
 
+/** What one student has kept, as {v: the things, t: when each was last changed}. Anything else in the cell counts as nothing kept. */
+function keptParts_(s) {
+  try { var o = JSON.parse(s); if (o && plain_(o.v) && plain_(o.t)) return o; } catch (e) {}
+  return { v: {}, t: {} };
+}
+function plain_(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
+
 /** The website's text, checked: an object, not too long, no text over 80 characters and nothing that could be part of a page. Null if it isn't. */
 function keptText_(s) {
   if (typeof s !== 'string' || s.length > KEPT_MOST) return null;
-  try { var o = JSON.parse(s, function (k, v) { return typeof v === 'string' ? v.replace(/[<>\u0000-\u001f\u007f]/g, '').slice(0, 80) : v; }); return o && typeof o === 'object' && !Array.isArray(o) ? JSON.stringify(o) : null; } catch (e) { return null; }
+  try { var o = JSON.parse(s, function (k, v) { return typeof v === 'string' ? v.replace(/[<>\u0000-\u001f\u007f]/g, '').slice(0, 80) : v; }); return plain_(o) ? o : null; } catch (e) { return null; }
 }
 
-/** A fault here never holds up the student's results, which are saved first. Each student has their own row, so only a new one needs the lock. */
+/** Each save holds only the things that changed, such as the planner or a paused quiz (null = gone), so two laptops changing different ones keep both; for the same one, the
+    newest wins. A fault here never holds up the student's results, which are saved first. Each student has their own row, so only a new one needs the lock. */
 function saveKept_(plans, email, now) {
-  var ids = plans.map(function (e) { return String(e.id); }), e = plans.sort(function (a, b) { return b.t - a.t; })[0], s = keptText_(e.keep), t = Math.min(Number(e.t), now);
-  if (!s || !(t > 0)) return { saved: [], refused: ids };
-  if (kept_(email).t > t) return { saved: ids, refused: [] };      // another laptop has kept a newer one
+  var saved = [], refused = [], changes = [];
+  plans.forEach(function (e) { var o = keptText_(e.keep), t = Math.min(Number(e.t), now); if (o && t > 0) { changes.push([o, t]); saved.push(String(e.id)); } else refused.push(String(e.id)); });
+  if (!changes.length) return { saved: saved, refused: refused };
   try {
-    var row = [email, new Date(t), s], find = function (sh) { var n = sh ? sh.getLastRow() : 1, l = n > 1 ? sh.getRange(2, 1, n - 1, 1).getValues() : []; for (var i = 0; i < l.length; i++) if (low_(l[i][0]) === email) return i + 2; return 0; };
-    var sheet = ss_().getSheetByName(KEPT), at = find(sheet);
-    if (at) sheet.getRange(at, 1, 1, 3).setValues([row]);
+    var find = function (sh) { var n = sh ? sh.getLastRow() : 1, l = n > 1 ? sh.getRange(2, 1, n - 1, 1).getValues() : []; for (var i = 0; i < l.length; i++) if (low_(l[i][0]) === email) return i + 2; return 0; };
+    var put = function (sh, at, old) {
+      var o = keptParts_(old), last = 0;
+      changes.forEach(function (c) { Object.keys(c[0]).slice(0, 40).forEach(function (k) { if (!/^[a-z]{1,20}$/.test(k) || o.t[k] > c[1]) return; o.t[k] = c[1]; if (c[0][k] === null) delete o.v[k]; else o.v[k] = c[0][k]; }); });
+      Object.keys(o.t).forEach(function (k) { last = Math.max(last, Number(o.t[k]) || 0); });
+      var s = JSON.stringify(o); if (s.length > KEPT_CELL) throw new Error('too long for one cell');
+      sh.getRange(at, 1, 1, 3).setValues([[email, new Date(last), s]]);
+      return { t: last, s: s };
+    };
+    var sheet = ss_().getSheetByName(KEPT), at = find(sheet), kept;
+    if (at) kept = put(sheet, at, String(sheet.getRange(at, 3, 1, 1).getValues()[0][0]));
     else {
       var lock = LockService.getScriptLock(); lock.waitLock(25000);
       try {
         sheet = ss_().getSheetByName(KEPT);
         if (!sheet) { sheet = ss_().insertSheet(KEPT); sheet.getRange(1, 1, 1, 3).setValues([KEPT_HEAD]); sheet.setFrozenRows(1); }
-        at = find(sheet) || sheet.getLastRow() + 1;
+        at = find(sheet); var old = at ? String(sheet.getRange(at, 3, 1, 1).getValues()[0][0]) : ''; at = at || sheet.getLastRow() + 1;
         var max = sheet.getMaxRows(); if (at > max) sheet.insertRowsAfter(max, 200);
-        sheet.getRange(at, 1, 1, 3).setValues([row]); SpreadsheetApp.flush();
+        kept = put(sheet, at, old); SpreadsheetApp.flush();
       } finally { lock.releaseLock(); }
     }
-    cachePut_(FORMAT + 'kept:' + email, { t: t, s: s });
-  } catch (x) { Logger.log('Planner not saved: ' + x); return { saved: [], refused: ids }; }
-  return { saved: ids, refused: [] };
+    cachePut_(FORMAT + 'kept:' + email, kept);
+  } catch (x) { Logger.log('Planner not saved: ' + x); return { saved: [], refused: refused.concat(saved) }; }
+  return { saved: saved, refused: refused };
 }
 
 /** Text typed by a student: never a formula, and no hidden characters. */

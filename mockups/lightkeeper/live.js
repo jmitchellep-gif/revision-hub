@@ -164,12 +164,12 @@
   function status() { var n = list('queue').length; return { waiting: n, problem: n ? problem : '', refused: list('refused').filter(function (e) { return e.type !== 'feedback' && e.type !== 'kept'; }).length, readOnly: !!(meta() || { student: {} }).student.readOnly }; }
   function show() { var s = status(); watchers.forEach(function (f) { f(s); }); }
 
-  /** The planner and half-finished quizzes (mockups/student/hub.js), as one text. Only the newest matters, so one still waiting is replaced. Not queued for a script too old to keep it. */
-  function keepPlan(text) {
+  /** The planner and half-finished quizzes (mockups/student/hub.js): the parts that have changed, null for one that is gone. One still waiting is joined to it. Not queued for a script too old to keep them. */
+  function keepPlan(parts) {
     var m = meta(); if (!m || !m.keeps || m.student.readOnly) return;
-    list('queue').forEach(function (e) { if (e.type === 'kept') drop('queue', e.id); });
-    var t = Date.now() + (m.skew || 0); raw.set('hub:cs-kept-at', String(t));
-    put({ id: uid(), t: t, type: 'kept', keep: text }); show(); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin);
+    var t = Date.now() + (m.skew || 0), at = raw.json('hub:cs-kept-at', {}); Object.keys(parts).forEach(function (k) { at[k] = t; }); raw.set('hub:cs-kept-at', JSON.stringify(at));
+    list('queue').reverse().forEach(function (e) { if (e.type !== 'kept' || e.tab !== tab()) return; parts = Object.assign(parse(e.keep, {}), parts); drop('queue', e.id); });
+    put({ id: uid(), t: t, type: 'kept', keep: JSON.stringify(parts) }); show(); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin);
   }
 
   /** One save at a time: whatever is added meanwhile goes together in the next. Another tab's work is left to that tab unless it's been waiting a minute. */
@@ -235,7 +235,7 @@
     var tests = function (l) { return (Array.isArray(l) ? l : []).map(function (x) { return { id: txt(x.id), topic: Number(x.topic), date: txt(x.date), t: Number(x.t) || 0, gone: x.gone === true }; })
       .filter(function (x) { return x.id && x.topic >= 0 && x.topic <= 8 && /^\d{4}-\d{2}-\d{2}$/.test(x.date); }); };
     var times = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { r[txt(k)] = Number(o[k]) || 0; }); return r; };
-    return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), core: rows(d.core), exams: rows(d.exams), tests: tests(d.tests), kept: d.kept && typeof d.kept.s === 'string' ? { t: Number(d.kept.t) || 0, s: d.kept.s.replace(/[<>]/g, '') } : null,
+    return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), core: rows(d.core), exams: rows(d.exams), tests: tests(d.tests), kept: d.kept ? parse(String(d.kept.s).replace(/[<>]/g, ''), {}) : null,
       learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^[SK]\d+$/.test(x.star) && x.t > 0; }),
       lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false } };
@@ -252,11 +252,11 @@
     raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0, keeps: !!d.kept }));
     list('queue').forEach(function (e) { e.tab = tab(); keep('queue', e); });      // left by a tab that closed: this one sends it now (twice does no harm)
     list('refused').forEach(function (e) { e.tab = tab(); if (keep('queue', e)) drop('refused', e.id); });
-    var plan = d.kept || { t: 0, s: '' };
-    list('queue').forEach(function (e) { if (e.type === 'kept' && e.t > plan.t) plan = { t: e.t, s: e.keep }; });
-    // another laptop has kept a newer one than this tab last had: this tab's gives way to it
-    if (plan.s && plan.t > (Number(raw.get('hub:cs-kept-at')) || 0)) ['cs-hub', 'cs-run-hub', 'cs-run-hub-kept'].forEach(function (k) { raw.del('hub:' + k); });
-    raw.set('hub:cs-kept', plan.s); raw.set('hub:cs-kept-at', String(plan.t));
+    // the planner and half-finished quizzes: whatever is newer than this tab last had, for hub.js to put in place
+    var kept = d.kept || {}, v = Object.assign({}, kept.v), when = Object.assign({}, kept.t), at = raw.json('hub:cs-kept-at', {}), newer = raw.json('hub:cs-kept', {});
+    list('queue').forEach(function (e) { if (e.type === 'kept') { var o = parse(e.keep, {}); Object.keys(o).forEach(function (k) { if (!(when[k] > e.t)) { v[k] = o[k]; when[k] = e.t; } }); } });
+    Object.keys(when).forEach(function (k) { if (when[k] > (at[k] || 0)) { newer[k] = v[k] === undefined ? null : v[k]; at[k] = when[k]; } });
+    raw.set('hub:cs-kept', JSON.stringify(newer)); raw.set('hub:cs-kept-at', JSON.stringify(at));
     var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), core = d.core.slice(), st = d.student, have = {}, tests = {};
     d.tests.forEach(function (x) { tests[x.id] = x; });
     var lost = {}; d.lost.forEach(function (x) { lost[x.part] = x; });
