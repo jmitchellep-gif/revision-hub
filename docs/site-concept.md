@@ -47,10 +47,10 @@ Learning and checking happen in one place, the simulation. A star with no simula
 | --- | --- | --- |
 | 0 | Nebula. *Suggested: it looks different from a star that has never been tried* | Not started, or Started once it has been tried |
 | 1 to 4 | Protostar | Started |
-| 5 to 8 | Igniting star | Getting there |
+| 5 to 8 | Igniting star | Started |
 | 9 or 10 | Main-sequence star | Strong |
 
-The marks are the same for every target grade. The Home dashboard joins Started and Getting there into one, Started (*suggested*). A star counts as **lit** from Igniting upwards.
+The marks are the same for every target grade. *Suggested:* with story mode off there are three stages, not four, so Protostar and Igniting both show as Started (question 9). This matches the dashboard design John approved. A star counts as **lit** from Igniting upwards.
 
 **Then it fades.** A main-sequence star is due for review after 1 day (longer if the diagnostic test finished it, below), then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year. Each passed review moves it to the next gap. Reviewing late doesn't skip a gap. Fading only means "review me": the stage and any rewards are kept.
 
@@ -245,6 +245,7 @@ Suggestions updated after [ChatGPT's review](../design-collaboration/reviews/202
 | 6 | Are the milestones for quotes, rocketry and space images right? | Yes, as drafted in `reward-paths.md` |
 | 7 | What ignites the core: the core skills alone, or every topic finished as well? | The 15 core stars alone, when all are main-sequence |
 | 8 | With story mode off, is the galaxy in full colour from the start? With it on, colour waits until the shutters open after launch | Yes, because there is no launch to save it for |
+| 9 | With story mode off, do students see three stages (Not started, Started, Strong) instead of four? An earlier decision had a fourth, Getting there, for 5 to 8 out of 10 | Yes, three everywhere, as on the dashboard you approved. The next step still changes at 5 out of 10, from the Star check to a quick check |
 
 ## 11. Keeping this up to date
 
