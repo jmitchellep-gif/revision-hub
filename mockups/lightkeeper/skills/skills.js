@@ -148,7 +148,7 @@
       const built = !!RUNGS[r.id], p = prog(r.id);
       return '<a class="item' + (r.id === cur ? ' on' : '') + '" href="#' + r.id + '"' + (built ? '' : ' data-uc="' + esc(r.id + ' ' + r.name) + '"') + '>' +
         '<span class="id">' + r.id + '</span><span class="nm">' + esc(r.name) + '</span>' +
-        (p.pass ? '<span class="pz ok" title="Passed ' + esc(fmtDay(p.pass)) + '">' + I.ok + '</span>' : '<span class="mk">Mk ' + r.mk + '</span>') + '</a>';
+        (p.pass ? '<span class="pz ok" title="Passed ' + esc(fmtDay(p.pass)) + '">' + I.ok + '</span>' : '') + '</a>';   // no Mk levels: the 15 core skill stars replaced them (John, 24 Dec)
     }).join(''), s1 = SKS.length ? '<h2>S1 Calculations</h2>' + SKS.filter(k => k.skill === 1).map(kItem).join('') : '';
     const inS2 = /^K/.test(cur) ? (SKS.find(k => k.id === cur) || {}).skill === 2 : true;
     // the group the student is in comes first, so on a phone its strip starts with it
@@ -167,7 +167,7 @@
     const p = prog(rung.id);
     // one line, so the question below has the height it needs on a laptop (P15); the skill point's words are its hover name
     return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + rung.id + '</span>' + esc(rung.name) +
-      '<span class="mkp" title="' + esc(rung.point) + ' Read scales and plot points accurately">Mk ' + rung.mk + ' · ' + esc(rung.point) + '</span></h1></div>' +
+      '<span class="mkp" title="' + esc(rung.point) + ' Read scales and plot points accurately">' + esc(rung.point) + '</span></h1></div>' +
       (p.pass ? '<span class="chip passed">' + I.ok + 'Passed ' + esc(fmtDay(p.pass)) + '</span>' : '') +
       '<div class="seg" role="tablist"><a role="tab" href="#' + rung.id + '" class="' + (S.mode === 'learn' ? 'on' : '') + '">Learn</a>' +
       '<a role="tab" href="#' + rung.id + '/test" class="' + (S.mode === 'test' ? 'on' : '') + '">Test</a></div></div>';

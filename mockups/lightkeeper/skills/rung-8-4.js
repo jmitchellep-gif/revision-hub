@@ -50,9 +50,9 @@
       out.push([a, 'small', b + 2 * m, 'Took each small square as ' + num(fix(big / 10)) + U + u,
         'Each small square ' + dir + ' is ' + num(s) + U + u + ', not ' + num(fix(big / 10)) + U + u]);
       // counted on from the big line before the right one
-      out.push([a, 'line', k - N, 'Counted on from ' + B(b - N) + ', not ' + B(b), 'Count on from ' + B(b) + ', not ' + B(b - N)]);
+      out.push([a, 'line', k - N, 'Counted from ' + B(b - N) + ', not ' + B(b), 'Count on from ' + B(b) + ', not ' + B(b - N)]);
       // one small square too many
-      out.push([a, 'one', k + 1, 'Went one small square too far ' + dir, 'Count ' + half(m) + ' small square' + (m === 1 ? '' : 's') + ' ' + dir + ', not ' + half(m + 1)]);
+      out.push([a, 'one', k + 1, 'One small square too far ' + dir, 'Count ' + half(m) + ' small square' + (m === 1 ? '' : 's') + ' ' + dir + ', not ' + half(m + 1)]);
     });
     return out.filter(v => v[2] >= 2 && v[2] <= TOP - 1 && v[2] !== (v[0] === 'x' ? P.kx : P.ky))
       .map(v => ({ axis: v[0], kind: v[1], kx: v[0] === 'x' ? v[2] : P.kx, ky: v[0] === 'y' ? v[2] : P.ky, opt: v[3], why: v[4] }));
