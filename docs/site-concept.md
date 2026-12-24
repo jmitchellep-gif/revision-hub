@@ -195,7 +195,7 @@ The exact milestone for every card is in [`reward-paths.md`](reward-paths.md) (q
 | Home, My results, Confidence (game mode off) | [Working prototype](https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe). It hasn't replaced the page the front door leads to |
 | The Map's picture and topic page | Ours is a preview. ChatGPT has drawn its own, and John will compare the two |
 | Exams, Revise for a test | Built in the prototype |
-| Star check in the simulation, then quick checks | Being built now |
+| Star check in the simulation, then quick checks | In the prototype since 24 Dec, using the suggestions in questions 1 and 2. Where a simulation's test still covers several stars, the star has its own 10 questions for now |
 | Simulations | Radioactivity complete; Forces a first draft; Electricity part built; five topics to do. Tests shared by several stars are being split |
 | Learn, topic notes, flashcards | Radioactivity only |
 | Core skills | Plan written; two graph lessons live, and the first skill checks waiting for John |
