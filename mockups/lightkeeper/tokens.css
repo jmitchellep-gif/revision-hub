@@ -180,6 +180,6 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --dash-quiz:#0072B2; --dash-conf:#E08A1E; --dash-exam:#40517F; --dash-due:#B78529; --dash-review:#795719;
  --dash-skill:#CEE8DB; --dash-skill-line:#AFD3C1; --dash-skill-rule:#ADCCBA; --dash-skill-head:#315B4B; --dash-skill-soft:#40594C; --dash-skill-track:#B5D4C1; --dash-skill-link:#1F5A45; --dash-skill-hover:#BCDDCB;     /* core skills, green */
  --dash-step:#E3EDF3; --dash-over:#A23C27;
- --map-ink:#eef2ff; --map-mut:#bcc5e4; /* Map text, kept light on every page (the student pages redefine --ink for light pages) */
+ --map-dim:#03050d; /* the Map: dims the picture under a pointed-at arm */ --map-ink:#eef2ff; --map-mut:#bcc5e4; /* Map text, kept light on every page (the student pages redefine --ink for light pages) */
  --map-glow:#7FB7E8; --map-point:#8FD3FF; --map-none:#7F99AF; --map-due:#FFD25C; --map-name:#12273CE6; --map-core-glow:#BFE9D666; --map-due-light:#B78529;     /* the student Map: points full, half full, outlined */
 }
