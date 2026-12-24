@@ -18,9 +18,9 @@
  },
  "P5.7": {
   "key": [
-   "Pressure difference = height × density × gravitational field strength: p = h × ρ × g. Know when to use it, how to rearrange it and which units go in.",
+   "Use p = h × ρ × g. p is the pressure difference, h is height, ρ is density and g is gravitational field strength. Know when to use it, how to rearrange it and which units go in.",
    "h is the depth of liquid above the point, in m (100 cm = 1 m). ρ is in kg/m³ and g = 10 N/kg. p comes out in Pa (1 kPa = 1000 Pa).",
-   "Total pressure = atmospheric pressure + h × ρ × g. Put both pressures in the same unit before you add them.",
+   "Add the atmospheric pressure to h × ρ × g to find the total pressure. Put both pressures in the same unit before you add them.",
    "Call g the gravitational field strength, not 'gravity'."
   ],
   "ex": {

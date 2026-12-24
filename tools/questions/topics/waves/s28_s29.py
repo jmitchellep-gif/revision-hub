@@ -100,7 +100,7 @@ cols("S28-02", "P3.17", 2, "A ray of light enters a rectangular glass block at a
                                      o("Bends away from the normal", why="Going into glass the light slows down, so it bends towards the normal."),
                                      o("Does not change direction", why="It would only go straight on if it travelled along the normal. At 30° it bends.")]),
       ("Where it leaves the block", [o("Bends away from the normal", True),
-                                     o("Bends towards the normal", why="Leaving glass the light speeds up, so it bends away from the normal. Examiners often see rays drawn bending the wrong way here."),
+                                     o("Bends towards the normal", why="Leaving glass the light speeds up, so it bends away from the normal. A common mistake is drawing the ray bending the wrong way here."),
                                      o("Does not change direction", why="It meets the far side at an angle to the normal, so it bends as it leaves.")])],
      "Into glass: slows down, bends towards the normal. Out of glass: speeds up, bends away from the normal. With parallel sides the ray comes out parallel to the ray that went in.",
      ["refraction", "normal"], not_with=["S28-01"])
@@ -147,7 +147,7 @@ mcq("S28-06", "P3.17", 2, "A ray of light is aimed at the centre of the flat sid
 twotier("S28-07", "P3.17", 3, "A ray of light passes through a triangular glass prism. Inside the prism, it meets the second face at an angle of incidence of 20° and leaves into the air.",
         "What happens to the ray as it leaves the prism?",
         [o("It bends away from the normal", True),
-         o("It bends towards the normal", why="Leaving glass the light speeds up, so it bends away from the normal. Examiners report most students drawing it bending the wrong way here."),
+         o("It bends towards the normal", why="Leaving glass the light speeds up, so it bends away from the normal. A common mistake is drawing it bending the wrong way here."),
          o("It is totally internally reflected", why="At only 20° the angle of incidence is well below the critical angle of glass (about 42°), so the ray leaves the prism."),
          o("It goes straight on without bending", why="It meets the face at 20° to the normal, not along it, so it bends.")],
         "Why?",
@@ -275,7 +275,7 @@ work("S28-13", {"a": "i is the angle in air and r the angle in the {m}. Substitu
 
 mcq("S28-14", "P3.18", 1, "A ray of light passes from air into a glass block. The angle of incidence is 55° and the angle of refraction is 33°. Which calculation gives the refractive index of the glass?",
     [o("sin 55° ÷ sin 33°", True),
-     o("55 ÷ 33", why="Divide the sines of the angles, not the angles themselves. Examiners often see this mistake: 55 ÷ 33 gives 1.67, but n is 1.50."),
+     o("55 ÷ 33", why="Divide the sines of the angles, not the angles themselves. This is a common mistake: 55 ÷ 33 gives 1.67, but n is 1.50."),
      o("sin 33° ÷ sin 55°", why="That is upside down: it gives less than 1. The angle in air (i, 55°) goes on top: n = sin i ÷ sin r."),
      o("33 ÷ 55", why="Two slips: divide the sines, not the angles, and the angle in air (i, 55°) goes on top: n = sin 55° ÷ sin 33°.")],
     "n = sin i ÷ sin r\n= sin 55° ÷ sin 33°\n= 0.819 ÷ 0.545\n= 1.50\nA refractive index is always more than 1.",
@@ -542,7 +542,7 @@ typed("S29-10", "P3.20", 2, "Complete the sentence. For total internal reflectio
       ["higher", "greater", "bigger", "larger", "more", "same", "equal", "different", "denser", "lower density", "less dense"],
       ["lower", "Lower", "smaller", "less", "lowerr", "smaler", "LOWER.", "lower refractive index"],
       ["higher", "greater", "bigger", "larger", "more", "same", "lower density", "less dense", "a less dense", "lower density material"],
-      "Total internal reflection can only happen when light is going from a higher refractive index to a lower one, such as glass to air. Examiners often see this condition left out.",
+      "Total internal reflection can only happen when light is going from a higher refractive index to a lower one, such as glass to air. This condition is often left out.",
       ["total internal reflection", "refractive index"],
       rw={"higher": "Light going into a material with a higher refractive index bends towards the normal and always gets in. It must be going towards a lower one.",
           "greater": "Light going into a material with a greater refractive index bends towards the normal and always gets in. It must be going towards a lower one.",
@@ -569,7 +569,7 @@ mcq("S29-11", "P3.20", 3, "An optical fibre is bent very sharply. Some light esc
 # ---------------- P3.21 meaning of critical angle ----------------
 mcq("S29-12", "P3.21", 2, "Light travels inside a glass block towards the boundary with air. Which statement describes the critical angle?",
     [o("The angle of incidence that gives an angle of refraction of 90°", True),
-     o("The angle of refraction that gives an angle of incidence of 90°", why="That is the wrong way round. The critical angle is an angle of incidence, inside the glass. Examiners say many students don't make this clear."),
+     o("The angle of refraction that gives an angle of incidence of 90°", why="That is the wrong way round. The critical angle is an angle of incidence, inside the glass. Make this clear in your answer."),
      o("The angle of refraction that gives an angle of incidence of 0°", why="That describes a ray along the normal, where both angles are 0°. The critical angle is the angle of incidence that gives an angle of refraction of 90°."),
      o("The angle of incidence that gives an angle of refraction of 0°", why="An angle of refraction of 0° happens only when the light travels along the normal. At the critical angle, the angle of refraction is 90°.")],
     "The critical angle is the angle of incidence (in the material with the higher refractive index) for which the angle of refraction is 90°: the refracted ray travels along the boundary.",
@@ -591,7 +591,7 @@ mcq("S29-14", "P3.21", 1, "Light inside a glass block meets the boundary with ai
 twotier("S29-15", "P3.21", 2, "Light inside a glass block meets the boundary with air at an angle of incidence of {i}°. The critical angle for the glass is {c}°.",
         "What happens to most of the light?",
         [o("It refracts out into the air", True),
-         o("It is totally internally reflected", why="Total internal reflection needs an angle of incidence greater than the critical angle. {i}° is less than {c}°. Examiners often see TIR drawn when the angle is below the critical angle."),
+         o("It is totally internally reflected", why="Total internal reflection needs an angle of incidence greater than the critical angle. {i}° is less than {c}°. A common mistake is drawing TIR when the angle is below the critical angle."),
          o("It travels along the boundary", why="That happens only at exactly the critical angle, {c}°.")],
         "Why?",
         [o("{i}° is less than {c}°, so most of it passes into the air.", True, sup="It refracts out into the air"),
@@ -807,7 +807,7 @@ spot("S28-64", "P3.17", 2, "A student describes a ray of light passing through a
       o("It slows down and bends away from the normal as it leaves.", why="It does bend away from the normal, but light is faster in air than in glass, so it speeds up."),
       o("It speeds up and bends towards the normal as it leaves.", why="It does speed up, but speeding up makes it bend away from the normal, not towards it."),
       o("It slows down and bends towards the normal as it leaves.", why="That is what happens as light enters glass. Leaving, it speeds up and bends away from the normal.")],
-     "Leaving glass, light speeds up and bends away from the normal. Examiners report that only a quarter of students draw this correctly for a prism.",
+     "Leaving glass, light speeds up and bends away from the normal. This is often drawn wrongly for a prism.",
      ["refraction", "prism", "normal"], practice=True)
 
 spot("S29-61", "P3.20", 2, "A student explains how light travels along an optical fibre.",

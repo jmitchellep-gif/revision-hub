@@ -259,7 +259,7 @@ spot("S26-19", "P3.12", 2, "A student explains how an x-ray image of a broken ar
 cols("S26-20", "P3.13", 1, "Each of these can harm the body after too much exposure. Choose the harm for each one.",
      [("Microwaves", [o("Internal heating of body tissue", True), o("Skin burns", why="Skin burns come from infrared. Microwaves heat tissue inside the body."),
                       o("Damage to surface cells and blindness", why="That is ultraviolet. Microwaves heat tissue inside the body.")]),
-      ("Infrared", [o("Skin burns", True), o("Mutations that can lead to cancer", why="Examiners report this as the commonest mistake for infrared. Infrared harms the skin by heating it, so its danger is skin burns, not mutations."),
+      ("Infrared", [o("Skin burns", True), o("Mutations that can lead to cancer", why="This is the most common mistake for infrared. Infrared harms the skin by heating it, so its danger is skin burns, not mutations."),
                     o("Internal heating of body tissue", why="That is microwaves. Infrared is absorbed by the skin and burns it.")]),
       ("Ultraviolet", [o("Damage to surface cells and blindness", True), o("Internal heating of body tissue", why="That is microwaves, which pass into the body. Ultraviolet is absorbed by the skin and eyes, where it damages surface cells and can cause blindness."),
                        o("Damage to organs deep inside the body", why="Ultraviolet doesn't get deep into the body: the skin and eyes absorb it. Gamma rays are the ones that reach organs deep inside.")])],
@@ -305,7 +305,7 @@ typed("S26-22", "P3.13", 2, "Too much exposure to microwaves is harmful. What do
 mcq("S26-23", "P3.13", 1, "{who} What harm can too much infrared do to the body?",
     [o("Burns to the skin's surface", True),
      o("Burns to organs deep inside", why="Heating deep inside the body is the danger from microwaves, which pass into the body. Infrared is absorbed by the skin and burns it."),
-     o("Mutations in the skin's surface", why="Cancer and mutation are the dangers from gamma rays. Examiners report this as a common mistake for infrared. Infrared heats the skin and burns it."),
+     o("Mutations in the skin's surface", why="Cancer and mutation are the dangers from gamma rays. This is a common mistake for infrared. Infrared heats the skin and burns it."),
      o("Mutations in organs deep inside", why="That is the danger from gamma rays, which pass deep into the body. Infrared is absorbed by the skin and burns it.")],
     "Infrared is absorbed by the skin and heats it, so too much causes skin burns. Write 'skin burns', not just 'burns'. Examiners did not accept sunburn or skin cancer for infrared: those come from ultraviolet.",
     ["infrared", "skin burns"], not_with=["S26-09", "S26-20", "S26-63"],
@@ -551,14 +551,14 @@ numeric("S27-10a", "P3.15", 1, "A ray of light hits a flat mirror with an angle 
         FB_R, ["law of reflection", "angle of incidence", "angle of reflection"], wrong_from=["90-i", "2*i", "180-i"], band="angle of incidence given")
 numeric("S27-10b", "P3.15", 2, "A ray of light hits a flat mirror. The angle between the ray and the surface of the mirror is {g}°. What is the angle of reflection?",
         "°", [{"g": g, "answer": 90 - g} for g in (20, 25, 35, 40, 55, 70)],
-        FB_R + " The angle given is to the mirror, so the angle of incidence is 90° minus it. Examiners report students quoting the angle to the surface instead.",
+        FB_R + " The angle given is to the mirror, so the angle of incidence is 90° minus it. A common mistake is giving the angle to the surface instead.",
         ["law of reflection", "normal", "angle of incidence"], wrong_from=["g", "180-g", "2*g"], band="angle to the mirror given")
 numeric("S27-10c", "P3.15", 3, "A ray of light hits a flat mirror. The angle between the incident ray and the reflected ray is {x}°. What is the angle of reflection?",
         "°", [{"x": x, "answer": x / 2} for x in (50, 70, 84, 110, 130, 36)],
         FB_R + " The angle between the two rays is the angle of incidence plus the angle of reflection, which are equal, so halve it.",
         ["law of reflection", "angle of incidence", "angle of reflection"], wrong_from=["x", "90-x/2", "180-x", "90-x"], band="angle between the rays given")
 work("S27-10a", FB_R + "\nangle of reflection = angle of incidence\nangle of reflection = {i}°")
-work("S27-10b", FB_R + " The angle given is to the mirror, so take it away from 90°. Examiners report students quoting the angle to the surface instead.\n"
+work("S27-10b", FB_R + " The angle given is to the mirror, so take it away from 90°. A common mistake is giving the angle to the surface instead.\n"
      "angle of incidence = 90° − {g}°\nangle of incidence = {xA}°\nangle of reflection = {xA}°")
 work("S27-10c", FB_R + " The angle between the two rays is the angle of incidence plus the angle of reflection, which are equal, so halve it.\n"
      "angle of reflection = {x}° ÷ 2\nangle of reflection = {xA}°")
@@ -626,7 +626,7 @@ cols("S27-21", "P3.16", 1, "A ray of light travels from air into a glass block, 
      ["refraction", "normal", "angle of refraction"], not_with=["S27-02", "S27-03", "S27-22", "S27-26", "S27-31", "S27-32", "S27-34"])
 
 cols("S27-22", "P3.16", 2, "A ray of light inside a glass block reaches the surface at a small angle to the normal and passes out into the air. Choose one answer in each column.",
-     [("Direction at the surface", [o("Bends away from the normal", True), o("Bends towards the normal", why="Light speeds up as it leaves glass into air, so it bends away from the normal. Examiners report this as a common mistake on ray diagrams."),
+     [("Direction at the surface", [o("Bends away from the normal", True), o("Bends towards the normal", why="Light speeds up as it leaves glass into air, so it bends away from the normal. This is a common mistake on ray diagrams."),
                                     o("Carries straight on", why="Only a ray along the normal carries straight on. At an angle, light changes direction as it leaves the glass.")]),
       ("Speed in the air", [o("Faster than in the glass", True), o("Slower than in the glass", why="Light travels faster in air than in glass. Speeding up is what makes it bend away from the normal."),
                             o("The same as in the glass", why="If the speed stayed the same, the ray wouldn't change direction. Light speeds up as it leaves the glass.")])],
@@ -646,7 +646,7 @@ mcq("S27-24", "P3.16", 2, "A ray of light passes through a rectangular glass blo
      o("Parallel to it, on the same line", why="The ray bends at both faces, so it ends up shifted sideways. Only a ray along the normal stays on the same line."),
      o("Closer to the normal, and shifted sideways", why="Leaving the glass, the ray speeds up and bends away from the normal by the same amount it bent towards it going in. So it ends up parallel to the ray going in, not closer to the normal."),
      o("Closer to the normal, on the same line", why="The ray bends away from the normal as it leaves, so it ends up parallel to the ray going in, and the two bends shift it sideways.")],
-    "At the first face the ray bends towards the normal; at the parallel second face it bends away by the same amount. The ray leaving is parallel to the ray going in, but shifted sideways. Examiners report students not drawing the rays parallel.",
+    "At the first face the ray bends towards the normal; at the parallel second face it bends away by the same amount. The ray leaving is parallel to the ray going in, but shifted sideways. A common mistake is not drawing the rays parallel.",
     ["refraction", "ray diagram"], not_with=["S27-22", "S27-25", "S27-34"])
 
 numeric("S27-25", "P3.16", 3, "A ray of light in air enters a rectangular glass block with an angle of incidence of {i}°. Inside the block, the angle of refraction is {r}°. The ray then leaves through the opposite, parallel face into the air. What angle does the ray leaving the block make with the normal?",
@@ -669,7 +669,7 @@ mcq("S27-27", "P3.16", 2, "On a ray diagram, at what angle to the ray should wav
      o("Parallel to the ray", why="A wavefront is a line joining points on the same crest, across the wave. It is at 90° to the direction of travel."),
      o("At 45° to the ray", why="Wavefronts are always at 90° to the direction the wave travels."),
      o("At the angle of incidence", why="The angle of incidence is measured between the ray and the normal. Wavefronts are at 90° to the ray.")],
-    "Wavefronts are drawn at 90° to the ray (the direction of travel), evenly spaced one wavelength apart. Examiners report marks lost for wavefronts that are not at 90° to the ray.",
+    "Wavefronts are drawn at 90° to the ray (the direction of travel), evenly spaced one wavelength apart. Marks are often lost for wavefronts that are not at 90° to the ray.",
     ["wavefront", "ray diagram"], not_with=["S27-26"])
 
 mcq("S27-28", "P3.16", 3, "A ray of light hits the curved side of a semicircular glass block. How should the normal be drawn at that point?",
@@ -677,7 +677,7 @@ mcq("S27-28", "P3.16", 3, "A ray of light hits the curved side of a semicircular
      o("Across the page horizontally, through the point", why="That is only right at one point of the curve. The normal must be at 90° to the curved surface, which is along the radius, through the centre."),
      o("Along the curved surface, just touching it at the point", why="That line touches the curve. The normal is at 90° to that line, along the radius, through the centre."),
      o("At 90° to the flat side of the block, through the point", why="The ray meets the curved side, so the normal must be at 90° to the curve there: along the radius, through the centre.")],
-    "On a curved surface the normal is at 90° to the surface where the ray meets it. On a circle that is along the radius, through the centre. Examiners report students drawing it horizontally instead.",
+    "On a curved surface the normal is at 90° to the surface where the ray meets it. On a circle that is along the radius, through the centre. A common mistake is drawing it horizontally instead.",
     ["normal", "ray diagram"])
 
 multi("S27-29", "P3.16", 1, "Which of these should a student do when drawing a ray diagram? Choose all that apply.",
@@ -701,7 +701,7 @@ mcq("S27-30", "P3.16", 2, "A student draws the reflected ray for a ray that hits
 mcq("S27-31", "P3.16", 2, "A ray of light in air hits the surface of a glass block at an angle to the normal. Where is the refracted ray inside the glass drawn?",
     [o("On the other side of the normal, bent towards it", True),
      o("On the other side of the normal, bent away from it", why="Light slows down as it enters glass, so it bends towards the normal. It bends away from the normal when it speeds up, as it leaves glass."),
-     o("On the same side of the normal, bent towards it", why="The ray carries on into the glass, so it is drawn on the other side of the normal from the incident ray. Examiners report rays drawn on the wrong side of the normal as a common mistake."),
+     o("On the same side of the normal, bent towards it", why="The ray carries on into the glass, so it is drawn on the other side of the normal from the incident ray. A common mistake is drawing the ray on the wrong side of the normal."),
      o("On the same side of the normal, bent away from it", why="The ray carries on across the normal into the glass, and it slows down there, so it bends towards the normal.")],
     "The refracted ray carries on into the glass on the other side of the normal. Light slows down in glass, so the ray is bent towards the normal: the angle of refraction is smaller than the angle of incidence.",
     ["refraction", "normal", "ray diagram"], not_with=["S27-21", "S27-22", "S27-32", "S27-34"])
@@ -710,7 +710,7 @@ mcq("S27-32", "P3.16", 2, "A ray of light inside a triangular glass prism reache
     [o("Away from the normal, as light speeds up in air", True),
      o("Towards the normal, as light speeds up in air", why="Speeding up makes the ray bend away from the normal, not towards it."),
      o("Away from the normal, as light slows down in air", why="Light is faster in air than in glass, so it speeds up as it leaves."),
-     o("Towards the normal, as light slows down in air", why="Light speeds up as it leaves glass, so it bends away from the normal. Examiners report this as a common mistake on prism diagrams.")],
+     o("Towards the normal, as light slows down in air", why="Light speeds up as it leaves glass, so it bends away from the normal. This is a common mistake on prism diagrams.")],
     "Leaving glass into air, light speeds up and bends away from the normal. Draw the normal at 90° to the second face first.",
     ["refraction", "normal", "ray diagram"], not_with=["S27-22", "S27-34"])
 
@@ -879,7 +879,7 @@ spot("S27-62", "P3.16", 3, "A student describes how to draw the normal where a r
       o("Draw the normal along the curved surface, just touching it at that point.", why="That line touches the curve. The normal is at 90° to it, along the radius."),
       o("Draw the normal at 90° to the flat side, through that point.", why="The ray meets the curved side, so the normal must be at 90° to the curve: along the radius."),
       o("Draw the normal from that point to the nearest corner of the block.", why="The corner has nothing to do with it. The normal is along the radius, through the centre of the semicircle.")],
-     "On a curve, the normal is at 90° to the surface where the ray meets it: along the radius, through the centre. Examiners report students drawing it horizontally.",
+     "On a curve, the normal is at 90° to the surface where the ray meets it: along the radius, through the centre. A common mistake is drawing it horizontally.",
      ["normal", "ray diagram"], practice=True)
 spot("S27-63", "P3.14", 1, "A student writes about light waves.",
      ["Light is a longitudinal wave, like sound.", "Its oscillations are at right angles to its direction of travel.", "Light can be reflected and refracted."], 0,

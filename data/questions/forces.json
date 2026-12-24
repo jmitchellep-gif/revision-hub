@@ -17,7 +17,7 @@
    "physics_only": false
   },
   "P1.4": {
-   "key_idea": "Select and use average speed = distance moved ÷ time taken.",
+   "key_idea": "Select and use average speed = distance ÷ time.",
    "official": "know and use the relationship between average speed, distance moved and time taken:\naverage speed = distance moved ÷ time taken",
    "physics_only": false
   },
@@ -27,7 +27,7 @@
    "physics_only": false
   },
   "P1.6": {
-   "key_idea": "Select and use acceleration = change in velocity ÷ time taken (a = (v − u) / t).",
+   "key_idea": "Select and use a = (v − u) / t. a is acceleration, v is final velocity, u is initial velocity and t is time taken.",
    "official": "know and use the relationship between acceleration, change in velocity and time taken:\nacceleration = change in velocity ÷ time taken\na = (v − u) / t",
    "physics_only": false
   },
@@ -47,7 +47,7 @@
    "physics_only": false
   },
   "P1.10": {
-   "key_idea": "Select and use (final speed)² = (initial speed)² + (2 × acceleration × distance moved) (v² = u² + (2 × a × s)).",
+   "key_idea": "Select and use v² = u² + (2 × a × s). v is final speed, u is initial speed, a is acceleration and s is distance moved.",
    "official": "use the relationship between final speed, initial speed, acceleration and distance moved:\n(final speed)² = (initial speed)² + (2 × acceleration × distance moved)\nv² = u² + (2 × a × s)",
    "physics_only": false
   },
@@ -92,7 +92,7 @@
    "physics_only": false
   },
   "P1.19": {
-   "key_idea": "Explain stopping distance = thinking distance + braking distance.",
+   "key_idea": "Explain that stopping distance is the thinking distance plus the braking distance.",
    "official": "know that the stopping distance of a vehicle is made up of the sum of the thinking distance and the braking distance",
    "physics_only": false
   },
@@ -137,7 +137,7 @@
    "physics_only": true
   },
   "P1.28": {
-   "key_idea": "Select and use force = change in momentum ÷ time taken (F = (mv − mu) / t).",
+   "key_idea": "Select and use F = (mv − mu) / t. F is force, mv − mu is the change in momentum and t is time taken.",
    "official": "use the relationship between force, change in momentum and time taken:\nforce = change in momentum ÷ time taken\nF = (mv − mu) / t",
    "physics_only": true
   },
@@ -147,7 +147,7 @@
    "physics_only": true
   },
   "P1.30": {
-   "key_idea": "Select and use moment = force × perpendicular distance from the pivot.",
+   "key_idea": "Select and use moment = force × distance. The distance is the perpendicular distance from the pivot.",
    "official": "know and use the relationship between the moment of a force and its perpendicular distance from the pivot:\nmoment = force × perpendicular distance from the pivot",
    "physics_only": true
   },
@@ -1685,7 +1685,7 @@
      }
     ]
    },
-   "feedback": "A vector has a size and a direction. Examiners often see 'a vector has a direction', which misses the size. Velocity: a size (the speed) and a direction.",
+   "feedback": "A vector has a size and a direction. 'A vector has a direction' is a common answer, but it misses the size. Velocity: a size (the speed) and a direction.",
    "key_terms": [
     "vector",
     "scalar",
@@ -1962,7 +1962,7 @@
      }
     ]
    },
-   "feedback": "Charge is a scalar. Its + or − sign shows the type of charge, not a direction. Examiners report that students often miss charge as a scalar for this reason.",
+   "feedback": "Charge is a scalar. Its + or − sign shows the type of charge, not a direction. Charge is often missed as a scalar for this reason.",
    "key_terms": [
     "scalar",
     "vector",
@@ -2060,7 +2060,7 @@
      }
     ]
    },
-   "feedback": "Weight is the force of gravity on a mass, acting downwards, so it is a vector. Mass is a scalar. Examiners report students mixing the two up.",
+   "feedback": "Weight is the force of gravity on a mass, acting downwards, so it is a vector. Mass is a scalar. A common mistake is mixing the two up.",
    "key_terms": [
     "weight",
     "mass",
@@ -2117,7 +2117,7 @@
      }
     ]
    },
-   "feedback": "A vector has a size and a direction. Examiners often see answers that give only the direction.",
+   "feedback": "A vector has a size and a direction. A common mistake is giving only the direction.",
    "key_terms": [
     "vector",
     "scalar",
@@ -2242,7 +2242,7 @@
      "distance"
     ]
    },
-   "feedback": "A vector quantity has both magnitude (size) and direction. A scalar quantity has magnitude only. Examiners often see answers that leave out the magnitude.",
+   "feedback": "A vector quantity has both magnitude (size) and direction. A scalar quantity has magnitude only. A common mistake is leaving out the magnitude.",
    "key_terms": [
     "vector",
     "magnitude",
@@ -5521,7 +5521,7 @@
      ]
     }
    ],
-   "feedback": "Distance: tape measure or metre rule. Time: stopwatch, or light gates connected to a timer. Examiners often find the instrument for time left out.",
+   "feedback": "Distance: tape measure or metre rule. Time: stopwatch, or light gates connected to a timer. The instrument for time is often left out.",
    "key_terms": [
     "practical",
     "stopwatch",
@@ -7328,7 +7328,7 @@
      "why": "The line slopes upwards here, so the van is moving."
     }
    ],
-   "feedback": "The van is stationary wherever the line is horizontal: from 10 s to 20 s and from 30 s to 45 s. Examiners report students giving only one of the stationary parts.",
+   "feedback": "The van is stationary wherever the line is horizontal: from 10 s to 20 s and from 30 s to 45 s. A common mistake is giving only one of the stationary parts.",
    "key_terms": [
     "stationary",
     "distance-time graph"

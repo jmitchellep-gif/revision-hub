@@ -176,7 +176,7 @@ spot("S16-10", "P2.9", 2, "A student uses a filament lamp and a variable resisto
       o("Adjust the variable resistor, and read the lamp voltage from the ammeter.", why="An ammeter measures current. The voltage across the lamp is read from the voltmeter."),
       o("Adjust the variable resistor, and read the lamp voltage from its scale.", why="The variable resistor's scale shows its setting, not the voltage across the lamp. Read that from the voltmeter."),
       o("Adjust the variable resistor, and read the lamp voltage from the supply's label.", why="The label gives the supply voltage. Some of it is across the variable resistor, so read the lamp voltage from the voltmeter.")],
-     "Examiners often see this: the supply dial is not the voltage across the lamp. Read the voltage across the lamp from the voltmeter connected across it.",
+     "This is a common mistake: the supply dial is not the voltage across the lamp. Read the voltage across the lamp from the voltmeter connected across it.",
      ["voltmeter", "filament lamp"], not_with=["S16-06", "S16-08", "S16-27", "S16-63"])
 
 cols("S16-12", "P2.9", 2,
@@ -891,7 +891,7 @@ spot("S17-62", "P2.11", 2, "A student explains how a thermistor senses temperatu
       o("This happens because the voltage across it has increased.", why="The voltage doesn't control a thermistor's resistance. Its temperature does."),
       o("This happens because it is in brighter light.", why="That is an LDR. A thermistor responds to temperature."),
       o("This happens because the current through it has decreased.", why="Current doesn't cause the change either way. The resistance falls because its temperature rises.")],
-     "The temperature change causes the resistance change; the current change is the result. Examiners see this the wrong way round.",
+     "The temperature change causes the resistance change; the current change is the result. This is often got the wrong way round.",
      ["thermistor", "temperature"], practice=True)
 
 spot("S17-63", "P2.11", 3, "A student analyses readings for an LDR, taken at light levels 1, 2 and 4 on a light meter.",
@@ -994,7 +994,7 @@ spot("S18-08", "P2.8", 2, "A lamp and a resistor are connected in series with a 
       o("So the current increases, because there is more resistance to push through.", why="More resistance means less current, not more."),
       o("So the current decreases, because it is shared between more components.", why="The current does decrease, but not because it is shared: in series every component gets all of it. The total resistance is bigger."),
       o("So the current increases, because it is shared between more components.", why="Current isn't shared out in series: every component gets all of it. And more resistance makes the current smaller, not bigger.")],
-     "Examiners see this every year: 'the current is the same everywhere' doesn't mean it can't change. More total resistance means less current.",
+     "This is a common mistake: 'the current is the same everywhere' doesn't mean it can't change. More total resistance means less current.",
      ["series", "resistance", "current"], not_with=["S18-02", "S18-01", "S18-03"])
 
 twotier("S18-09", "P2.8", 2, "Two identical lamps are connected in series with a battery. One lamp is replaced by a lamp with a bigger resistance.",

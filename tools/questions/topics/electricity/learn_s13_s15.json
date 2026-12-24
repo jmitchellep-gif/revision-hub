@@ -23,7 +23,7 @@
  },
  "P2.15": {
   "key": [
-   "charge = current × time (Q = I × t): Q in coulombs (C), I in amperes (A), t in seconds (s). Write Q for charge and I for current, never C.",
+   "Use Q = I × t. Q is charge in coulombs (C), I is current in amperes (A) and t is time in seconds (s). Write Q for charge and I for current, never C.",
    "Change the units first: minutes × 60 gives s; hours × 3600 gives s; ms ÷ 1000 gives s ('ms' is milliseconds, never minutes); mA ÷ 1000 gives A.",
    "To find I or t, substitute the numbers into Q = I × t first, then rearrange."
   ],
@@ -88,12 +88,12 @@
     "so each coulomb passing through the lamp transfers 6 J of energy"
    ]
   },
-  "wrong": "Writing 'joules per coulomb', 'current × resistance' or just 'potential difference' (another name for voltage) as the definition of voltage.",
+  "wrong": "Writing 'joules per coulomb', 'I × R' or just 'potential difference' (another name for voltage) as the definition of voltage.",
   "right": "Voltage is the energy transferred per unit charge passed. (Joules per coulomb is its unit, not its definition.)"
  },
  "P2.21": {
   "key": [
-   "energy transferred = charge × voltage (E = Q × V): E in joules (J), Q in coulombs (C), V in volts (V).",
+   "Use E = Q × V. E is energy transferred in joules (J), Q is charge in coulombs (C) and V is voltage in volts (V).",
    "Change the units first: kV × 1000 gives V; kJ × 1000 gives J; mJ ÷ 1000 gives J.",
    "To find Q or V, substitute the numbers into E = Q × V first, then rearrange."
   ],
@@ -131,7 +131,7 @@
  },
  "P2.13": {
   "key": [
-   "voltage = current × resistance (V = I × R): V in volts (V), I in amperes (A), R in ohms (Ω).",
+   "Use V = I × R. V is voltage in volts (V), I is current in amperes (A) and R is resistance in ohms (Ω).",
    "Change the units first: mA ÷ 1000 gives A; kΩ × 1000 gives Ω.",
    "To find I or R, substitute the numbers into V = I × R first, then rearrange."
   ],

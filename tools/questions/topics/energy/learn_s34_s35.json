@@ -3,7 +3,7 @@
   "key": [
    "Work done = force × distance moved in the direction of the force: W = F × d. W in joules (J), F in newtons (N), d in metres (m).",
    "Use only the distance moved in the direction of the force. If the object doesn't move, no work is done on it.",
-   "To find F or d, put the numbers into W = F × d first, then rearrange. Convert first: cm ÷ 100, mm ÷ 1000, kN × 1000, kJ × 1000.",
+   "To find F or d, put the numbers into W = F × d first, then rearrange. Convert first: cm ÷ 100 and mm ÷ 1000 give m; kN × 1000 gives N; kJ × 1000 gives J.",
    "Know when to use it, how to rearrange it and which units go in."
   ],
   "ex": {
@@ -80,7 +80,7 @@
   "key": [
    "Energy is conserved. With no friction or air resistance, GPE lost = KE gained: m × g × h = ½ × m × v².",
    "At the top of a vertical throw the object stops for an instant: with no air resistance, all its KE has become GPE.",
-   "With friction: GPE lost = KE gained + work done against friction. So work against friction = GPE lost − KE gained."
+   "With friction: GPE lost = KE gained + work done against friction. So work against friction is GPE lost − KE gained."
   ],
   "ex": {
    "q": "A 0.60 kg block slides from rest down a slope 3.5 m high and reaches 8.0 m/s at the bottom. Air resistance can be ignored. Take g = 10 N/kg. Calculate the work done against friction.",
@@ -94,6 +94,6 @@
    ]
   },
   "wrong": "Adding the KE to the GPE instead of subtracting, or not converting the mass from grams to kilograms.",
-  "right": "Use the masses in kg, then work done against friction = GPE lost − KE gained."
+  "right": "Use the masses in kg, then find the work done against friction: GPE lost − KE gained."
  }
 }

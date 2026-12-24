@@ -91,7 +91,7 @@
  },
  "P8.16": {
   "key": [
-   "Change in wavelength ÷ reference wavelength = velocity of galaxy ÷ speed of light: Δλ ÷ λ₀ = v ÷ c.",
+   "Use Δλ ÷ λ₀ = v ÷ c. Δλ is the change in wavelength, λ₀ is the reference wavelength, v is the velocity of the galaxy and c is the speed of light.",
    "λ₀ is the reference wavelength, measured in a laboratory from a source that isn't moving. Δλ = observed wavelength − λ₀.",
    "To find v or Δλ, put the numbers into Δλ ÷ λ₀ = v ÷ c first, then rearrange. Both wavelengths in the same unit (both in nm, or both in m); v and c in m/s (km/s × 1000).",
    "For a galaxy moving away, the new wavelength is λ₀ + Δλ."

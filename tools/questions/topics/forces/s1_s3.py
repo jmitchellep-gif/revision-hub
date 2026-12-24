@@ -262,7 +262,7 @@ spot("S1-13", "P1.13", 2, "A student explains why speed and velocity are differe
       o("Velocity has a size and a direction, so it is a scalar.", why="Anything with a size and a direction is a vector, not a scalar."),
       o("Velocity has a size only, so it is a vector.", why="Something with a size only is a scalar. Velocity also has a direction."),
       o("Velocity has a size only, so it is a scalar.", why="Velocity is speed in a given direction, as the line above says, so it has a direction too: a vector.")],
-     "A vector has a size and a direction. Examiners often see 'a vector has a direction', which misses the size. Velocity: a size (the speed) and a direction.",
+     "A vector has a size and a direction. 'A vector has a direction' is a common answer, but it misses the size. Velocity: a size (the speed) and a direction.",
      ["vector", "scalar", "velocity", "magnitude"], not_with=["S1-08", "S1-17", "S1-01", "S1-02", "S1-14", "S1-21"])
 
 mcq("S1-14", "P1.13", 2, "Which statement about scalar quantities and vector quantities is true?",
@@ -303,7 +303,7 @@ twotier("S1-18", "P1.13", 3, "Electric charge can be positive or negative.",
          o("A sign in front of a number means it is a scalar.", why="Vectors can be written with + or − too, for opposite directions. The reason is that positive and negative are types of charge, not directions.", sup="A scalar"),
          o("The sign tells you which way the charge points.", why="Positive and negative are types of charge. A charge doesn't point in a direction.", sup="A vector"),
          o("Only positive charge has a direction.", why="Positive or negative, a charge has a size only: the sign is not a direction.", sup="It depends on its sign")],
-        "Charge is a scalar. Its + or − sign shows the type of charge, not a direction. Examiners report that students often miss charge as a scalar for this reason.",
+        "Charge is a scalar. Its + or − sign shows the type of charge, not a direction. Charge is often missed as a scalar for this reason.",
         ["scalar", "vector", "charge"], not_with=["S1-06"])
 
 mcq("S1-19", "P1.13", 1, "A car's speedometer reads 50 km/h. Why does this not give the car's velocity?",
@@ -321,7 +321,7 @@ spot("S1-20", "P1.13", 2, "A student sorts some quantities into scalars and vect
       o("Weight is a vector, because it has a size only.", why="Something with a size only is a scalar. Weight is a vector because it is a force that acts downwards."),
       o("Weight is a scalar, because it is a force that acts downwards.", why="A force that acts downwards has a direction, so it is a vector, not a scalar."),
       o("Weight is a scalar, because it has a size only.", why="Weight acts downwards, so it has a direction as well: a vector.")],
-     "Weight is the force of gravity on a mass, acting downwards, so it is a vector. Mass is a scalar. Examiners report students mixing the two up.",
+     "Weight is the force of gravity on a mass, acting downwards, so it is a vector. Mass is a scalar. A common mistake is mixing the two up.",
      ["weight", "mass", "vector", "scalar"], not_with=["S1-06", "S1-24", "S1-23"])
 
 # ---------------- P1.14 force is a vector ----------------
@@ -602,7 +602,7 @@ cols("S2-21", "P1.5", 1, "A student measures the average speed of a tennis ball 
       ("To measure the time", [o("Stopwatch", True), o("Tape measure", why="A tape measure measures distance. Use a stopwatch (or light gates) for time."),
                                 o("Top-pan balance", why="A balance measures mass. Use a stopwatch (or light gates) for time."),
                                 o("Protractor", why="A protractor measures angles. Use a stopwatch (or light gates) for time.")])],
-     "Distance: tape measure or metre rule. Time: stopwatch, or light gates connected to a timer. Examiners often find the instrument for time left out.",
+     "Distance: tape measure or metre rule. Time: stopwatch, or light gates connected to a timer. The instrument for time is often left out.",
      ["practical", "stopwatch", "light gate"], not_with=["S2-20", "S2-22", "S2-27"])
 
 mcq("S2-22", "P1.5", 2, "A student times a trolley between two marks with a stopwatch. Her teacher suggests using two light gates connected to a timer instead. Why do light gates give a more accurate time?",
@@ -785,7 +785,7 @@ multi("S3-06", "P1.3", 2, "The graph shows a delivery van's journey. During whic
       [o("0 s to 10 s", why="The line slopes upwards here, so the van is moving."), o("10 s to 20 s", True),
        o("20 s to 30 s", why="The line slopes upwards here, so the van is moving."), o("30 s to 45 s", True),
        o("45 s to 50 s", why="The line slopes upwards here, so the van is moving.")],
-      "The van is stationary wherever the line is horizontal: from 10 s to 20 s and from 30 s to 45 s. Examiners report students giving only one of the stationary parts.",
+      "The van is stationary wherever the line is horizontal: from 10 s to 20 s and from 30 s to 45 s. A common mistake is giving only one of the stationary parts.",
       ["stationary", "distance-time graph"], not_with=["S3-05"],
       graph=G([[0, 0], [10, 40], [20, 40], [30, 100], [45, 100], [50, 130]], 50, 10, 150, 50))
 
@@ -1042,7 +1042,7 @@ spot("S1-61", "P1.13", 1, "A student writes a definition.",
       o("A vector quantity has a size only.", why="That is a scalar. A vector has a direction as well."),
       o("A vector quantity has a direction but no size.", why="A vector must have both: magnitude (size) and direction."),
       o("A vector quantity has a size and a unit.", why="Scalars have a size and a unit too. A vector also has a direction.")],
-     "A vector has a size and a direction. Examiners often see answers that give only the direction.",
+     "A vector has a size and a direction. A common mistake is giving only the direction.",
      ["vector", "scalar", "magnitude"], practice=True, not_with=["S1-01", "S1-02", "S1-14", "S1-13", "S1-21"])
 
 spot("S1-62", "P1.13", 2, "A student describes a runner going round a circular track at a steady 6 m/s.",

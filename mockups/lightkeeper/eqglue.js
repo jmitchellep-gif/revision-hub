@@ -37,7 +37,9 @@
   }
   // An equation longer than the space it is in may still wrap, rather than push the page sideways. Such text needs shorter
   // wording or symbols: tools/check-page.js reports it.
-  function fit() {
+  var again = false;
+  function fit(n) {
+    n = n || 0; again = false;
     var W = document.documentElement.clientWidth;
     document.querySelectorAll(".eqw").forEach(function (w) {
       var long = [].some.call(w.querySelectorAll(".eqg"), function (e) {
@@ -46,14 +48,18 @@
         return r.width > room + 1 || r.right > W;
       });
       if (!long) return;
+      // a heading steps down towards the body size (never under 17px) before it lets an equation break
+      var hd = w.closest("h1,h2,h3"), fs = hd ? parseFloat(getComputedStyle(hd).fontSize) : 0;
+      if (hd && fs > 17) { hd.style.fontSize = Math.max(17, fs - 2) + "px"; again = true; return; }
       // back to the text as it was, in one span the joiner leaves alone
       var t = document.createElement("span"); t.className = "eqloose"; t.textContent = w._orig;
       w.parentNode.replaceChild(t, w);
     });
+    if (again && n < 6) fit(n + 1);
   }
   window.LKGlue = glue;
   var busy = false;
   function soon() { if (!busy) { busy = true; requestAnimationFrame(function () { busy = false; glue(document.body); fit(); }); } }
-  function start() { glue(document.body); fit(); addEventListener("resize", fit); new MutationObserver(function (ms) { if (ms.some(function (m) { return m.addedNodes.length && !(m.target.classList && m.target.classList.contains("eqg")); })) soon(); }).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  function start() { glue(document.body); fit(); addEventListener("resize", function () { fit(); }); new MutationObserver(function (ms) { if (ms.some(function (m) { return m.addedNodes.length && !(m.target.classList && m.target.classList.contains("eqg")); })) soon(); }).observe(document.body, { childList: true, subtree: true, characterData: true }); }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();

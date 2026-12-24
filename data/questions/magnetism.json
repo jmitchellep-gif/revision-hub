@@ -92,7 +92,7 @@
    "physics_only": true
   },
   "P6.19": {
-   "key_idea": "Select and use input (primary) voltage ÷ output (secondary) voltage = primary turns ÷ secondary turns.",
+   "key_idea": "Select and use Vp / Vs = Np / Ns. Vp is input (primary) voltage, Vs is output (secondary) voltage, Np is primary turns and Ns is secondary turns.",
    "official": "know and use the relationship between input (primary) and output (secondary) voltages and the turns ratio for a transformer:\ninput (primary) voltage ÷ output (secondary) voltage = primary turns ÷ secondary turns",
    "physics_only": true
   },

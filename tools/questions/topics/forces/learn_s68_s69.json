@@ -19,7 +19,7 @@
  },
  "P1.30": {
   "key": [
-   "Moment = force × perpendicular distance from the pivot. Know when to use it, how to rearrange it and which units go in. Force in N, distance in m, moment in N m (or N cm if the distance is in cm).",
+   "Moment = force × distance. The distance is the perpendicular distance from the pivot. Know when to use it, how to rearrange it and which units go in. Force in N, distance in m, moment in N m (or N cm if the distance is in cm).",
    "Use the perpendicular distance: from the pivot to the line of the force, at right angles. A force pointing straight at the pivot has no moment.",
    "A bigger moment comes from a bigger force, a longer distance from the pivot, or pushing at right angles."
   ],
@@ -28,7 +28,7 @@
    "steps": [
     "Distance = 60 ÷ 100",
     " = 0.60 m",
-    "Moment = force × perpendicular distance",
+    "Moment = force × distance",
     " = 45 × 0.60",
     " = 27 N m"
    ]
@@ -45,9 +45,11 @@
   "ex": {
    "q": "A uniform plank 2.0 m long rests on a pivot 0.70 m from end A. How far is its centre of gravity from the pivot?",
    "steps": [
-    "Centre of gravity from end A = 2.0 ÷ 2",
+    "Distance of the centre of gravity from end A:",
+    "d = 2.0 ÷ 2",
     " = 1.0 m",
-    "Distance from pivot = 1.0 − 0.70",
+    "Distance from the pivot:",
+    "d = 1.0 − 0.70",
     " = 0.30 m"
    ]
   },
@@ -63,7 +65,7 @@
   "ex": {
    "q": "A seesaw balances. Child A, of weight 420 N, sits 1.5 m from the pivot. Child B sits 1.8 m from the pivot on the other side. Find B's weight.",
    "steps": [
-    "Clockwise moment = anticlockwise moment",
+    "Moments: clockwise = anticlockwise",
     "W × 1.8 = 420 × 1.5",
     "W = 630 ÷ 1.8",
     " = 350 N"
@@ -81,10 +83,12 @@
   "ex": {
    "q": "A light beam 3.5 m long rests on supports P and Q at its ends. A 700 N load sits 1.0 m from P. Find the force from each support.",
    "steps": [
-    "Moments about P: force from Q × 3.5 = 700 × 1.0",
-    "Force from Q = 700 ÷ 3.5",
+    "Take moments about P:",
+    "F(Q) × 3.5 = 700 × 1.0",
+    "F(Q) = 700 ÷ 3.5",
     " = 200 N",
-    "Force from P = 700 − 200",
+    "Forces up equal forces down:",
+    "F(P) = 700 − 200",
     " = 500 N"
    ]
   },

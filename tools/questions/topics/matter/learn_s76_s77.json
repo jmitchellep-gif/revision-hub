@@ -88,9 +88,9 @@
  },
  "P5.13": {
   "key": [
-   "Change in thermal energy = mass × specific heat capacity × change in temperature: ΔQ = m × c × ΔT.",
+   "Use ΔQ = m × c × ΔT. ΔQ is the change in thermal energy, m is mass, c is specific heat capacity and ΔT is the change in temperature.",
    "m in kg (g ÷ 1000), ΔQ in J (kJ × 1000), ΔT in °C.",
-   "ΔT is the change: final temperature − starting temperature. No kelvin needed.",
+   "ΔT is the change: subtract the starting temperature from the final temperature. No kelvin needed.",
    "To find ΔT, c or m, substitute the numbers into ΔQ = m × c × ΔT first, then rearrange."
   ],
   "ex": {

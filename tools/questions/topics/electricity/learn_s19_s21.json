@@ -8,9 +8,9 @@
   "ex": {
    "q": "A battery supplies 0.90 A to two lamps in parallel. One lamp takes 0.35 A. What is the current in the other lamp?",
    "steps": [
-    "current in = total current out",
-    "0.90 = 0.35 + current in other lamp",
-    "current in other lamp = 0.90 − 0.35",
+    "Current in equals current out. Call the other lamp's current I:",
+    "0.90 = 0.35 + I",
+    "I = 0.90 − 0.35",
     " = 0.55 A"
    ]
   },
@@ -74,7 +74,7 @@
  },
  "P2.4": {
   "key": [
-   "power = current × voltage (P = I × V): P in watts (W), I in amperes (A), V in volts (V). Write P for power, never W.",
+   "Use P = I × V. P is power in watts (W), I is current in amperes (A) and V is voltage in volts (V). Write P for power, never W.",
    "Change the units first: kW × 1000 gives W; mA ÷ 1000 gives A.",
    "To find I or V, substitute the numbers into P = I × V first, then rearrange.",
    "To choose a fuse, work out the normal current, then pick the smallest rating above it (plug fuses: 3 A, 5 A, 13 A). A much higher rating might not melt when there is a fault."
@@ -96,7 +96,7 @@
  },
  "P2.5": {
   "key": [
-   "energy transferred = current × voltage × time (E = I × V × t): E in joules (J), I in amperes (A), V in volts (V), t in seconds (s).",
+   "Use E = I × V × t. E is energy transferred in joules (J), I is current in amperes (A), V is voltage in volts (V) and t is time in seconds (s).",
    "Change the units first: minutes × 60 gives s; hours × 3600 gives s; kV × 1000 gives V.",
    "To find I, V or t, substitute the numbers into E = I × V × t first, then rearrange.",
    "For several identical lamps in parallel, multiply one lamp's current (or energy) by the number of lamps."

@@ -57,9 +57,9 @@
  },
  "P3.5": {
   "key": [
-   "Wave speed = frequency × wavelength (v = f × λ), with v in m/s, f in Hz and λ in m. Know when to use it, how to rearrange it and which units go in.",
+   "Use v = f × λ. v is wave speed in m/s, f is frequency in Hz and λ is wavelength in m. Know when to use it, how to rearrange it and which units go in.",
    "To find λ or f, substitute the numbers into v = f × λ first, then rearrange.",
-   "Change units before you substitute: kHz × 1000, MHz × 1 000 000, GHz × 1 000 000 000 for Hz; cm ÷ 100 and mm ÷ 1000 for m.",
+   "Change units before you substitute. For Hz: kHz × 1000; MHz × 10⁶; GHz × 10⁹. For m: cm ÷ 100; mm ÷ 1000.",
    "At a fixed speed, a higher frequency means a shorter wavelength. When a wave enters a new material its frequency stays the same, so if it slows down its wavelength gets shorter."
   ],
   "ex": {
@@ -75,11 +75,11 @@
    ]
   },
   "wrong": "Substituting the frequency in kHz (or the wavelength in cm), so the answer is out by a power of ten.",
-  "right": "Convert to Hz and metres first: 2.5 kHz = 2500 Hz and 12 cm = 0.12 m, so v = 2500 × 0.12 = 300 m/s."
+  "right": "Convert to Hz and metres first: 2.5 kHz = 2500 Hz and 12 cm = 0.12 m. Then v = 2500 × 0.12, which is 300 m/s."
  },
  "P3.6": {
   "key": [
-   "Frequency = 1 ÷ time period (f = 1 / T), with f in Hz and T in s. To find T, substitute the frequency first, then rearrange.",
+   "Use f = 1 ÷ T. f is frequency in Hz and T is the time period in s. To find T, substitute the frequency first, then rearrange.",
    "Change ms to s (÷ 1000) and µs to s (÷ 1 000 000) before you substitute.",
    "On a graph against time, the time period is crest to next crest. Measure across several waves and divide for a better value.",
    "If a float bobs 15 times in 6 s, the frequency is 15 ÷ 6 = 2.5 Hz and the time period is 6 ÷ 15 = 0.40 s."

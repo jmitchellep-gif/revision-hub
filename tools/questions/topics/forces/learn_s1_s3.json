@@ -38,10 +38,10 @@
  },
  "P1.4": {
   "key": [
-   "Average speed = distance moved ÷ time taken. Know when to use it, how to rearrange it and which units go in.",
-   "To find the distance or the time, put the numbers into average speed = distance moved ÷ time taken first, then rearrange.",
-   "For m/s, the distance must be in metres (km × 1000) and the time in seconds (minutes × 60, hours × 3600). To change km/h to m/s, divide by 3.6.",
-   "For a journey in parts, average speed = total distance ÷ total time, including time spent stopped. Don't just take the mean of the speeds."
+   "Average speed = distance ÷ time. Know when to use it, how to rearrange it and which units go in.",
+   "To find the distance or the time, put the numbers into the equation first, then rearrange.",
+   "For m/s, the distance must be in metres (km × 1000) and the time in seconds (1 minute = 60 s, 1 hour = 3600 s). To change km/h to m/s, divide by 3.6.",
+   "For a journey in parts, divide the total distance by the total time, including time spent stopped. Don't just take the mean of the speeds."
   ],
   "ex": {
    "q": "A cyclist rides 3 km in 10 minutes. What is her average speed in m/s?",
@@ -68,9 +68,10 @@
   "ex": {
    "q": "A toy car rolls 1.20 m. Its times are 2.2 s, 2.5 s and 2.5 s. What is its average speed?",
    "steps": [
-    "mean time = (2.2 + 2.5 + 2.5) ÷ 3",
+    "Mean time:",
+    "t = (2.2 + 2.5 + 2.5) ÷ 3",
     " = 2.4 s",
-    "average speed = distance ÷ time",
+    "speed = distance ÷ time",
     " = 1.20 ÷ 2.4",
     " = 0.50 m/s"
    ]
@@ -82,13 +83,13 @@
   "key": [
    "Gradient of a distance-time graph = speed. A steeper line means a greater speed.",
    "Horizontal line: stationary. Straight sloping line: constant speed. Curve getting steeper: speeding up. Curve getting less steep: slowing down. Line sloping down: moving back towards the start.",
-   "For one section, speed = change in distance ÷ change in time. Average speed for the whole journey = total distance ÷ total time, including stops.",
+   "For one section, speed is the change in distance divided by the change in time. For the whole journey, average speed is the total distance divided by the total time, including stops.",
    "Time and distance are both continuous, so plot a line graph and draw a line of best fit, not dot-to-dot."
   ],
   "ex": {
    "q": "A scooter is at 100 m after 40 s and at 250 m after 60 s, at a constant speed between these times. What is its speed in this section?",
    "steps": [
-    "speed = change in distance ÷ change in time",
+    "speed = distance ÷ time",
     " = (250 − 100) ÷ (60 − 40)",
     " = 150 ÷ 20",
     " = 7.5 m/s"

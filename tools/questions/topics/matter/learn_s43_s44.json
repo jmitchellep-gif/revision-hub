@@ -30,7 +30,7 @@
     " = 285 K",
     "T₂ = 297 + 273",
     " = 570 K",
-    "New average kinetic energy = 4.0 × 10⁻²¹ × 570 ÷ 285",
+    "Average KE at 570 K = 4.0 × 10⁻²¹ × 570 ÷ 285",
     " = 8.0 × 10⁻²¹ J"
    ]
   },
@@ -76,8 +76,8 @@
     "p₂ = 150 kPa"
    ]
   },
-  "wrong": "Putting the Celsius temperatures straight into the equation (125 × 93 ÷ 32 = 363 kPa).",
-  "right": "Change both temperatures to kelvin first (305 K and 366 K). Then 125 ÷ 305 = p₂ ÷ 366, so p₂ = 125 × 366 ÷ 305 = 150 kPa."
+  "wrong": "Putting the Celsius temperatures straight into the equation: 125 × 93 ÷ 32 = 363 kPa.",
+  "right": "Change both temperatures to kelvin first (305 K and 366 K). Then 125 ÷ 305 = p₂ ÷ 366. So p₂ = 125 × 366 ÷ 305, which is 150 kPa."
  },
  "P5.22": {
   "key": [

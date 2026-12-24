@@ -1,7 +1,7 @@
 {
  "P1.6": {
   "key": [
-   "Acceleration = change in velocity ÷ time taken: a = (v − u) ÷ t, in m/s². u is the starting velocity, v the final velocity. Know when to use it, how to rearrange it and which units go in.",
+   "Use a = (v − u) ÷ t. a is acceleration in m/s², v is the final velocity, u is the starting velocity and t is the time taken. Know when to use it, how to rearrange it and which units go in.",
    "Write 'change in velocity', not just 'velocity'. Slowing down gives a negative acceleration (a deceleration).",
    "To find v, u or t, put the numbers into a = (v − u) ÷ t first, then rearrange. Velocities in m/s and time in s (minutes × 60; km/h ÷ 3.6)."
   ],
@@ -55,7 +55,7 @@
  },
  "P1.8": {
   "key": [
-   "Acceleration = gradient of a velocity-time graph = change in velocity ÷ change in time.",
+   "Acceleration is the gradient of a velocity-time graph: the change in velocity divided by the change in time.",
    "Read both ends of the section: if the line starts at 5 m/s, the change in velocity is the final value minus 5 m/s.",
    "A line sloping down has a negative gradient (deceleration). For a curve, draw a tangent and find its gradient."
   ],
@@ -69,13 +69,13 @@
    ]
   },
   "wrong": "Dividing one velocity by one time read from the graph, ignoring the starting velocity, or leaving out the minus sign for a line sloping down.",
-  "right": "Say 'acceleration = gradient', then use the change in velocity ÷ the change in time between two points on the line."
+  "right": "Say 'acceleration = gradient'. Then use the change in velocity ÷ the change in time between two points on the line."
  },
  "P1.9": {
   "key": [
    "Distance travelled = area between the velocity-time line and the time axis.",
-   "Split the area into rectangles (base × height) and triangles (½ × base × height), then add them. A sloping part that starts above zero is a rectangle with a triangle on top.",
-   "For a curve, count squares: distance = number of squares × the distance for one square (its height in m/s × its width in s)."
+   "Split the area into rectangles (base × height) and triangles (½ × base × height). Then add them. A sloping part that starts above zero is a rectangle with a triangle on top.",
+   "For a curve, count squares. Then multiply the number of squares by the distance for one square (its height in m/s × its width in s)."
   ],
   "ex": {
    "q": "A car speeds up steadily from rest to 20 m/s in 4 s, then travels at 20 m/s for 8 s. How far does it travel in the 12 s?",

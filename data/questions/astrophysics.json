@@ -27,7 +27,7 @@
    "physics_only": false
   },
   "P8.6": {
-   "key_idea": "Select and use orbital speed = (2 × π × orbital radius) ÷ time period (v = (2 × π × r) / T).",
+   "key_idea": "Select and use v = (2 × π × r) / T. v is orbital speed, r is orbital radius and T is time period.",
    "official": "use the relationship between orbital speed, orbital radius and time period:\norbital speed = (2 × π × orbital radius) ÷ time period\nv = (2 × π × r) / T",
    "physics_only": false
   },
@@ -77,7 +77,7 @@
    "physics_only": true
   },
   "P8.16": {
-   "key_idea": "Select and use change in wavelength ÷ reference wavelength = velocity of a galaxy ÷ speed of light ((λ − λ₀) / λ₀ = Δλ / λ₀ = v / c).",
+   "key_idea": "Select and use Δλ / λ₀ = v / c. Δλ is the change in wavelength, λ₀ is the reference wavelength, v is the velocity of a galaxy and c is the speed of light.",
    "official": "use the equation relating to change in wavelength, reference wavelength, velocity of a galaxy and the speed of light:\nchange in wavelength ÷ reference wavelength = velocity of a galaxy ÷ speed of light\n(λ − λ₀) / λ₀ = Δλ / λ₀ = v / c",
    "physics_only": true
   },

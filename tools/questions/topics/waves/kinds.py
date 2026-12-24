@@ -61,7 +61,7 @@ typed("S22-82", "P3.3", 1,
       ["minute", "minutes", "hour", "hours", "metre", "metres", "wavelength", "period", "time period", "cycle", "oscillation"],
       ["second", "Second.", "seconds", "one second", "secnd"],
       ["minute", "hour", "metre", "wavelength", "period", "time"],
-      "Frequency is the number of waves passing a point each second, measured in hertz (Hz). Examiners say some students give the time period instead, or waves per minute. A frequency of 40 kHz means 40 000 waves each second.",
+      "Frequency is the number of waves passing a point each second, measured in hertz (Hz). A common mistake is giving the time period instead, or waves per minute. A frequency of 40 kHz means 40 000 waves each second.",
       ["frequency", "hertz"],
       rw={"minute": "Examiners give no mark for per minute. Frequency counts the waves each second: 1 Hz is one wave per second.",
           "minutes": "Examiners give no mark for per minute. Frequency counts the waves each second: 1 Hz is one wave per second.",
@@ -445,12 +445,12 @@ K(SCORE, ["S28-20", "S28-21", "S28-22", "S28-23", "S28-24", "S28-63"])
 mcq("S29-81", "P3.21", 1, "Which definition of the critical angle would score the marks?",
     [o("The angle of incidence that gives an angle of refraction of 90°", True),
      o("The angle at which all of the light is totally internally reflected",
-       why="Examiners often see this: it mixes up the critical angle with the angles beyond it. Say the angle of incidence that gives an angle of refraction of 90°."),
+       why="This is a common mistake: it mixes up the critical angle with the angles beyond it. Say the angle of incidence that gives an angle of refraction of 90°."),
      o("The angle of refraction when the ray passes along the boundary",
        why="That angle of refraction is 90°. The critical angle is the angle of incidence that gives it."),
      o("The angle between the ray and the surface when it is reflected",
        why="Angles are measured from the normal. The critical angle is the angle of incidence that gives an angle of refraction of 90°.")],
-    "The critical angle is the angle of incidence (in the material with the higher refractive index) that gives an angle of refraction of 90°. Above it, the light is totally internally reflected. Examiners say many students don't make clear that it is an angle of incidence.",
+    "The critical angle is the angle of incidence (in the material with the higher refractive index) that gives an angle of refraction of 90°. Above it, the light is totally internally reflected. Make clear that it is an angle of incidence.",
     ["critical angle", "angle of incidence", "angle of refraction"])
 K(DEF, ["S29-12", "S29-13", "S29-14", "S29-16", "S29-17", "S29-18", "S29-19", "S29-62", "S29-63"])
 

@@ -444,7 +444,7 @@ spot("S73-21", "P3.25", 2, "A student stands 51 m from a wall and claps in time 
       o("Distance travelled = 51 ÷ 2 m", why="In one interval the sound goes to the wall and back, so it travels twice 51 m, not half."),
       o("Distance travelled = 20 × 51 m", why="20 is the number of intervals; the time line already used it. In one interval the sound goes to the wall and back: 2 × 51 m."),
       o("Distance travelled = 51 ÷ 20 m", why="20 is the number of intervals, already used to find the time for one. In one interval the sound goes there and back: 2 × 51 m.")],
-     "In one interval the sound travels to the wall and back.\nDistance = 2 × 51\nDistance = 102 m\nSpeed = distance ÷ time\nSpeed = 102 ÷ 0.30\nSpeed = 340 m/s\nExaminers report students forgetting to double the distance.",
+     "In one interval the sound travels to the wall and back.\nDistance = 2 × 51\nDistance = 102 m\nSpeed = distance ÷ time\nSpeed = 102 ÷ 0.30\nSpeed = 340 m/s\nA common mistake is forgetting to double the distance.",
      ["echo", "speed of sound"], carried=[4, 5], not_with=["S73-11"])
 
 spot("S73-22", "P3.25", 2, "Two students stand 0.68 km apart. A bang takes 2.0 s to travel between them. One works out the speed of sound.",
@@ -590,7 +590,7 @@ twotier("S74-04", "P3.26", 3, "An oscilloscope shows the trace from a microphone
          o("More time is shown per square, so the waves spread over more squares.", why="More time per square means each wave fits in fewer squares, so more waves crowd onto the screen.", sup="Time base to more ms per square"),
          o("Taller waves are easier to count, so they seem less crowded.", why="Taller waves are still just as many across the screen. How many fit across is set by the time base.", sup="Vertical scale to fewer mV per square"),
          o("The vertical scale sets how many waves fit in each square of the screen.", why="The vertical scale sets the height of the trace. How many waves fit across the screen is set by the time base.", sup="Vertical scale to more mV per square")],
-        "The time base sets how much time each square across the screen stands for. Fewer ms per square means the screen shows less time, so fewer waves appear and each one spreads over more squares. Examiners report many students getting this the wrong way round.",
+        "The time base sets how much time each square across the screen stands for. Fewer ms per square means the screen shows less time, so fewer waves appear and each one spreads over more squares. This is often got the wrong way round.",
         ["time base", "oscilloscope"])
 
 v = []
@@ -699,7 +699,7 @@ spot("S74-15", "P3.27", 2, "On an oscilloscope trace of a sound, one complete wa
       o("= 0.1 s", why="1 ms is 0.001 s, so 1.0 ms is 0.001 s, not 0.1 s."),
       o("= 1000 s", why="A millisecond is a thousandth of a second, so divide by 1000: 1.0 ms = 0.001 s."),
       o("= 0.0001 s", why="That divides by 10 000. 1 ms is 0.001 s, so 1.0 ms is 0.001 s.")],
-     "1 ms is 0.001 s.\nT = 1.0 ÷ 1000\nT = 0.001 s\nf = 1 ÷ T\nf = 1 ÷ 0.001\nf = 1000 Hz\nExaminers report the milli prefix as a common lost mark.",
+     "1 ms is 0.001 s.\nT = 1.0 ÷ 1000\nT = 0.001 s\nf = 1 ÷ T\nf = 1 ÷ 0.001\nf = 1000 Hz\nThe milli prefix is a common way to lose the mark.",
      ["time period", "millisecond", "frequency"], carried=[5, 6], not_with=["S74-10", "S74-12"])
 
 spot("S74-16", "P3.27", 2, "An oscilloscope screen is 10 squares across. The trace shows exactly 2 complete waves across the screen. The time base is 0.5 ms per square. A student works out the frequency.",
@@ -708,7 +708,7 @@ spot("S74-16", "P3.27", 2, "An oscilloscope screen is 10 squares across. The tra
       o("Squares for one complete wave = 2", why="2 is the number of waves, not squares. 2 waves across 10 squares means each wave spans 10 ÷ 2 = 5 squares."),
       o("Squares for one complete wave = 20", why="That multiplies instead of dividing. 2 waves share 10 squares, so each spans 5."),
       o("Squares for one complete wave = 2.5", why="That would be 4 waves. 2 waves across 10 squares means 10 ÷ 2 = 5 squares each.")],
-     "The whole screen holds 2 waves, so one wave spans 5 squares.\nT = 5 × 0.5 ms\nT = 2.5 ms\nT = 0.0025 s\nf = 1 ÷ T\nf = 1 ÷ 0.0025\nf = 400 Hz\nExaminers report students using the whole screen width instead of one wave.",
+     "The whole screen holds 2 waves, so one wave spans 5 squares.\nT = 5 × 0.5 ms\nT = 2.5 ms\nT = 0.0025 s\nf = 1 ÷ T\nf = 1 ÷ 0.0025\nf = 400 Hz\nA common mistake is using the whole screen width instead of one wave.",
      ["time period", "time base", "frequency"], carried=[1, 2, 3, 5, 6])
 
 v = []
@@ -833,7 +833,7 @@ spot("S74-25", "P3.28", 2, "A student explains why a short guitar string gives a
       o("So it has a lower frequency.", why="A shorter time period means more vibrations each second: a higher frequency."),
       o("So it has a higher wave speed.", why="All sounds travel at the same speed through the same air. More vibrations each second means a higher frequency."),
       o("So it has a lower wave speed.", why="All sounds travel at the same speed through the same air, high notes and low. The link to pitch is frequency: more vibrations each second, a higher frequency.")],
-     "More vibrations each second means a shorter time period and a higher frequency, and a higher frequency gives a higher pitch. Amplitude sets the loudness. Examiners report students confusing amplitude and frequency with loudness and pitch.",
+     "More vibrations each second means a shorter time period and a higher frequency, and a higher frequency gives a higher pitch. Amplitude sets the loudness. A common mistake is mixing up which of amplitude and frequency sets loudness and which sets pitch.",
      ["pitch", "frequency", "amplitude"], not_with=["S74-20", "S74-24"])
 
 # ---------------- P3.29 loudness and amplitude ----------------
@@ -884,7 +884,7 @@ cols("S74-29", "P3.29", 2, "A second sound is quieter and lower pitched than the
                                o("Larger", why="Quieter means a smaller amplitude, so the waves are not as tall.")]),
       ("Squares for one complete wave", [o("Fewer", why="Lower pitch means lower frequency and a longer period, so each wave spans more squares."),
                                        o("The same", why="Pitch depends on frequency. A lower pitch has a longer period, so each wave spans more squares."), o("More", True)])],
-     "Quieter means smaller amplitude: shorter waves. Lower pitch means lower frequency and a longer period: each wave spans more squares. Examiners report students drawing the right height but the same or a shorter period.",
+     "Quieter means smaller amplitude: shorter waves. Lower pitch means lower frequency and a longer period: each wave spans more squares. A common mistake is drawing the right height but the same or a shorter period.",
      ["amplitude", "loudness", "pitch", "time period"], scale=True, not_with=["S74-21", "S74-26"])
 
 spot("S74-30", "P3.29", 2, "A student compares the traces of a quiet and a loud sound from the same tuning fork.",
@@ -913,7 +913,7 @@ spot("S74-62", "P3.26", 3, "A student explains how to see fewer waves on an osci
       o("So use fewer ms per square, so each wave is narrower.", why="Fewer ms per square is right, but each square now shows less time, so each wave spreads over more squares: wider, not narrower."),
       o("So use more ms per square, so each wave is wider.", why="More ms per square fits more time into each square, so each wave takes fewer squares and more waves crowd onto the screen."),
       o("So use more ms per square, so each wave is narrower.", why="Narrower waves are what more ms per square gives, but narrower waves means more of them on the screen, not fewer.")],
-     "More ms per square shows more time across the screen, so more waves fit. To see fewer waves, use fewer ms per square: each wave then spreads over more squares. Examiners report many students getting this the wrong way round.",
+     "More ms per square shows more time across the screen, so more waves fit. To see fewer waves, use fewer ms per square: each wave then spreads over more squares. This is often got the wrong way round.",
      ["time base", "oscilloscope"], practice=True, not_with=["S74-04"])
 spot("S74-63", "P3.29", 1, "A student describes what happens when a singer sings the same note more loudly.",
      ["The singer's vocal cords vibrate at the same frequency.", "So the pitch stays the same.", "The vocal cords vibrate with a smaller amplitude.", "So the trace on an oscilloscope has taller waves."], 2,

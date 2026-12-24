@@ -17,9 +17,9 @@
    "physics_only": false
   },
   "P4.4": {
-   "key_idea": "Select and use efficiency = (useful energy output ÷ total energy output) × 100%.",
+   "key_idea": "Select and use efficiency = useful ÷ total",
    "official": "know and use the relationship between efficiency, useful energy output and total energy output:\nefficiency = (useful energy output ÷ total energy output) × 100%",
-   "physics_only": false
+   "physics_only": true
   },
   "P4.5": {
    "key_idea": "Explain energy transfers in devices and draw Sankey diagrams.",
@@ -3007,7 +3007,8 @@
     "fix"
    ],
    "source": "original",
-   "band": "useful and total given"
+   "band": "useful and total given",
+   "route": "4PH1"
   },
   {
    "id": "S31-01b",
@@ -3091,7 +3092,8 @@
     "fix"
    ],
    "source": "original",
-   "band": "kJ or MJ to convert"
+   "band": "kJ or MJ to convert",
+   "route": "4PH1"
   },
   {
    "id": "S31-01c",
@@ -3175,7 +3177,8 @@
     "fix"
    ],
    "source": "original",
-   "band": "wasted energy given"
+   "band": "wasted energy given",
+   "route": "4PH1"
   },
   {
    "id": "S31-02",
@@ -3278,7 +3281,8 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "route": "4PH1"
   },
   {
    "id": "S31-03a",
@@ -3357,7 +3361,8 @@
     "fix"
    ],
    "source": "original",
-   "band": "efficiency as a decimal"
+   "band": "efficiency as a decimal",
+   "route": "4PH1"
   },
   {
    "id": "S31-03b",
@@ -3437,7 +3442,8 @@
     "fix"
    ],
    "source": "original",
-   "band": "efficiency as a percentage"
+   "band": "efficiency as a percentage",
+   "route": "4PH1"
   },
   {
    "id": "S31-03c",
@@ -3522,7 +3528,8 @@
     "fix"
    ],
    "source": "original",
-   "band": "find the wasted energy"
+   "band": "find the wasted energy",
+   "route": "4PH1"
   },
   {
    "id": "S31-04",
@@ -3633,7 +3640,8 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "route": "4PH1"
   },
   {
    "id": "S31-05",
@@ -3741,7 +3749,8 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "route": "4PH1"
   },
   {
    "id": "S31-06",
@@ -3827,7 +3836,8 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "route": "4PH1"
   },
   {
    "id": "S31-07",
@@ -3899,7 +3909,8 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "route": "4PH1"
   },
   {
    "id": "S31-08",
@@ -3966,7 +3977,8 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "route": "4PH1"
   },
   {
    "id": "S31-09",
@@ -4013,7 +4025,8 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "route": "4PH1"
   },
   {
    "id": "S31-10",
@@ -4065,7 +4078,8 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "route": "4PH1"
   },
   {
    "id": "S31-61",
@@ -4118,7 +4132,8 @@
    "carried": [
     3
    ],
-   "source": "original"
+   "source": "original",
+   "route": "4PH1"
   },
   {
    "id": "S31-62",
@@ -4173,7 +4188,8 @@
    "not_with": [
     "S31-03"
    ],
-   "source": "original"
+   "source": "original",
+   "route": "4PH1"
   },
   {
    "id": "S31-81",
@@ -4220,7 +4236,8 @@
     "S31-09",
     "S31-10",
     "S31-62"
-   ]
+   ],
+   "route": "4PH1"
   },
   {
    "id": "S31-82",
@@ -4285,7 +4302,8 @@
     "S31-61",
     "S31-62",
     "S31-81"
-   ]
+   ],
+   "route": "4PH1"
   },
   {
    "id": "S31-11",

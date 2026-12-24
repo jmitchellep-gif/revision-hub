@@ -4,7 +4,7 @@
    "Momentum = mass × velocity: p = m × v, in kg m/s, with m in kg and v in m/s. Know when to use it, how to rearrange it and which units go in. Use p for momentum, because m stands for mass.",
    "Convert first: g ÷ 1000 gives kg; cm/s ÷ 100 gives m/s. To find v or m, put the numbers into p = m × v first, then rearrange.",
    "Momentum is a vector: it has a direction. Choose one direction as positive; a velocity the other way is negative, so its momentum is negative too.",
-   "When something bounces back, its momentum changes direction, so the change in momentum is m × (speed before + speed after)."
+   "When something bounces back, its momentum changes direction, so the change in momentum is m × (u + v). u is the speed before and v is the speed after."
   ],
   "ex": {
    "q": "A basketball of mass 600 g moves at 12 m/s. Calculate its momentum.",
@@ -31,7 +31,7 @@
     "The rope stretches, so the climber takes a longer time to stop.",
     "The climber's change in momentum is the same (from the same speed to rest).",
     "So the climber's rate of change of momentum is smaller.",
-    "Force = change in momentum ÷ time, so the force on the climber is smaller."
+    "F = (mv − mu) ÷ t, so the force on the climber is smaller."
    ]
   },
   "wrong": "Saying the safety feature 'absorbs the force', 'cushions the impact' or 'reduces the change in momentum'.",
@@ -47,7 +47,7 @@
   "ex": {
    "q": "A trolley of mass 3 kg moving at 2 m/s hits a stationary trolley of mass 1 kg. They stick together. Find their velocity just after the collision.",
    "steps": [
-    "Momentum before = (3 × 2) + (1 × 0)",
+    "p before = (3 × 2) + (1 × 0)",
     " = 6 kg m/s",
     "v = 6 ÷ (3 + 1)",
     " = 1.5 m/s"
@@ -58,10 +58,10 @@
  },
  "P1.28": {
   "key": [
-   "Force = change in momentum ÷ time taken: F = (mv − mu) ÷ t. Force is the rate of change of momentum.",
+   "Use F = (mv − mu) ÷ t. F is force, mv − mu is the change in momentum and t is the time taken. Force is the rate of change of momentum.",
    "Multiply each velocity by the mass: mv − mu, not just v − u. Time in s (ms ÷ 1000); force in N (kN × 1000).",
    "To find the change in momentum or the time, put the numbers into F = (mv − mu) ÷ t first, then rearrange.",
-   "The force acts in the direction of the change in momentum. For a bounce, the change in momentum is m × (speed before + speed after)."
+   "The force acts in the direction of the change in momentum. For a bounce, the change in momentum is m × (u + v). u is the speed before and v is the speed after."
   ],
   "ex": {
    "q": "A rugby ball of mass 0.42 kg is kicked from rest to 25 m/s. The foot is in contact with the ball for 14 ms. Find the average force on the ball.",

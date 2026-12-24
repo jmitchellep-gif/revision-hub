@@ -75,24 +75,27 @@
  "P2.19": {
   "key": [
    "Total resistance: add them, R = R₁ + R₂.",
-   "The current is the same through both: I = supply voltage ÷ total resistance.",
+   "The current is the same through both. Find it from V = I × R, using the supply voltage and the total resistance.",
    "Voltage across each component = I × its own resistance. The two voltages add up to the supply voltage, and the bigger resistance has the bigger voltage.",
    "Change the units first: mA ÷ 1000 gives A; kΩ × 1000 gives Ω."
   ],
   "ex": {
    "q": "A 9.0 V battery is connected in series with a 6 Ω resistor and a 12 Ω resistor. What is the voltage across the 12 Ω resistor?",
    "steps": [
-    "total R = 6 + 12",
+    "In series, add the resistances:",
+    "R = 6 + 12",
     " = 18 Ω",
-    "I = supply voltage ÷ total R",
-    " = 9.0 ÷ 18",
+    "V = I × R",
+    "9.0 = I × 18",
+    "I = 9.0 ÷ 18",
     " = 0.50 A",
-    "V across 12 Ω = I × 12",
-    " = 0.50 × 12",
+    "Across the 12 Ω resistor:",
+    "V = 0.50 × 12",
     " = 6.0 V",
-    "check: V across 6 Ω = 0.50 × 6",
+    "Check, across the 6 Ω resistor:",
+    "V = 0.50 × 6",
     " = 3.0 V",
-    "3.0 V + 6.0 V = 9.0 V, the supply voltage"
+    "3.0 V and 6.0 V add up to 9.0 V, the supply voltage."
    ]
   },
   "wrong": "Using the full supply voltage with just one resistor (9.0 ÷ 12), or forgetting to change mA to A.",

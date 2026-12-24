@@ -8989,7 +8989,7 @@
      }
     ]
    },
-   "feedback": "Examiners often see this: the supply dial is not the voltage across the lamp. Read the voltage across the lamp from the voltmeter connected across it.",
+   "feedback": "This is a common mistake: the supply dial is not the voltage across the lamp. Read the voltage across the lamp from the voltmeter connected across it.",
    "key_terms": [
     "voltmeter",
     "filament lamp"
@@ -13342,7 +13342,7 @@
      }
     ]
    },
-   "feedback": "The temperature change causes the resistance change; the current change is the result. Examiners see this the wrong way round.",
+   "feedback": "The temperature change causes the resistance change; the current change is the result. This is often got the wrong way round.",
    "key_terms": [
     "thermistor",
     "temperature"
@@ -14188,7 +14188,7 @@
      }
     ]
    },
-   "feedback": "Examiners see this every year: 'the current is the same everywhere' doesn't mean it can't change. More total resistance means less current.",
+   "feedback": "This is a common mistake: 'the current is the same everywhere' doesn't mean it can't change. More total resistance means less current.",
    "key_terms": [
     "series",
     "resistance",

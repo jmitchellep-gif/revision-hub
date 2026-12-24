@@ -93,7 +93,7 @@
  },
  "P6.19": {
   "key": [
-   "Input (primary) voltage ÷ output (secondary) voltage = primary turns ÷ secondary turns: Vp ÷ Vs = Np ÷ Ns.",
+   "Use Vp ÷ Vs = Np ÷ Ns. Vp is the input (primary) voltage, Vs is the output (secondary) voltage, Np is the number of primary turns and Ns is the number of secondary turns.",
    "Substitute the three values you know, then rearrange for the one you need.",
    "Put both voltages in the same unit (kV × 1000 = V). Check: the coil with more turns has the higher voltage.",
    "Know when to use it, how to rearrange it and which units go in."
@@ -108,7 +108,7 @@
    ]
   },
   "wrong": "Turning the ratio upside down (800 × 240 ÷ 9.0, which gives over 21 000 turns here), or writing 'turns ratio' instead of the equation.",
-  "right": "Write the equation in full, Vp ÷ Vs = Np ÷ Ns, substitute, then rearrange: Ns = 800 × 9.0 ÷ 240."
+  "right": "Write the equation in full: Vp ÷ Vs = Np ÷ Ns. Substitute, then rearrange: Ns = 800 × 9.0 ÷ 240."
  },
  "P6.20": {
   "key": [
@@ -126,7 +126,7 @@
     "Is = 6.9 A"
    ]
   },
-  "wrong": "Choosing the turns equation when currents are involved, or rearranging Vp × Ip = Vs × Is wrongly.",
+  "wrong": "Choosing the turns equation when currents are involved, or going wrong when you rearrange Vp × Ip = Vs × Is.",
   "right": "Use input power = output power: Vp × Ip = Vs × Is. Substitute, then divide both sides by Vs to get Is."
  }
 }

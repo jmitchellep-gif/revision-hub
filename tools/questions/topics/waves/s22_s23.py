@@ -212,7 +212,7 @@ spot("S22-07", "P3.2", 2, "A student explains the difference between transverse 
       o("In a transverse wave, the vibrations are at right angles to the direction of travel, making compressions and rarefactions.", why="At right angles is right, but compressions and rarefactions only form when the vibrations are along the direction of travel, in a longitudinal wave. A transverse wave has crests and troughs."),
       o("In a transverse wave, the vibrations are parallel to the direction of travel, making compressions and rarefactions.", why="That is a longitudinal wave, such as sound. In a transverse wave the vibrations are at right angles to the direction of travel."),
       o("In a transverse wave, the vibrations are parallel to the direction of travel, making crests and troughs.", why="Crests and troughs are right, but the vibrations are still parallel: that was the error. In a transverse wave they are at right angles to the direction of travel.")],
-     "Transverse: vibrations at right angles to the direction of travel, making crests and troughs (light, water waves). Longitudinal: vibrations parallel to it, making compressions and rarefactions (sound). Examiners report students swapping the two.",
+     "Transverse: vibrations at right angles to the direction of travel, making crests and troughs (light, water waves). Longitudinal: vibrations parallel to it, making compressions and rarefactions (sound). A common mistake is swapping the two.",
      ["transverse", "longitudinal", "vibration"], not_with=["S22-01", "S22-09", "S22-04", "S22-05", "S22-62"])
 
 multi("S22-08", "P3.2", 2, "A student compares sound waves and light waves. Which statements are true? Choose all that apply.",
@@ -265,7 +265,7 @@ mcq("S22-11", "P3.3", 1, "What is the amplitude of a wave?",
      o("The distance from the top of a crest to the bottom of a trough", why="That is twice the amplitude. Amplitude is measured from the rest position to a crest (or to a trough)."),
      o("The distance from one crest to the next crest", why="That is the wavelength. Amplitude is how far a point moves from its rest position."),
      o("The distance the wave travels in one second", why="That is the wave speed. Amplitude is how far a point moves from its rest position.")],
-    "Amplitude is the maximum displacement of a point on the wave from its rest (undisturbed) position: from the middle line to a crest. Examiners often see crest-to-trough, which is twice the amplitude.",
+    "Amplitude is the maximum displacement of a point on the wave from its rest (undisturbed) position: from the middle line to a crest. A common mistake is measuring crest to trough, which is twice the amplitude.",
     ["amplitude", "rest position", "crest", "trough"], not_with=["S22-12", "S22-23", "S22-61"])
 
 TERMS = {"Wavelength": "Wavelength is a distance along the wave: from a point on one wave to the same point on the next wave.",
@@ -426,7 +426,7 @@ for k in [40, 25, 2, 15]:
               "b": "%s waves pass a point each minute" % K, "c": "%s waves pass a point each minute" % k})
 mcq("S22-21", "P3.3", 2, "The frequency of a wave is {f} kHz. What does this mean?",
     [o("{k}", True),
-     o("{a}", why="1 kHz is 1000 Hz, so {f} kHz is {K} Hz: {K} waves each second. Examiners report students forgetting the kilo."),
+     o("{a}", why="1 kHz is 1000 Hz, so {f} kHz is {K} Hz: {K} waves each second. A common mistake is forgetting the kilo."),
      o("{b}", why="Hertz means waves per second, not per minute. {f} kHz = {K} waves each second."),
      o("{c}", why="Two slips: 1 kHz is 1000 Hz, and hertz means per second. {f} kHz = {K} waves each second.")],
     "Frequency is the number of waves passing a point each second, in hertz (Hz). 1 kHz = 1000 Hz, so multiply kHz by 1000 to get waves per second.",
@@ -659,7 +659,7 @@ spot("S23-06", "P3.5", 2, "A wave on a wire has a frequency of 2.5 kHz and a wav
       o("= 2500 × 12", why="The frequency is now right, but 0.12 m is already in metres. Don't change it."),
       o("= 250 × 0.12", why="1 kHz is 1000 Hz, so 2.5 kHz is 2500 Hz (2.5 × 1000), not 250 Hz."),
       o("= 250 × 12", why="1 kHz is 1000 Hz, so 2.5 kHz is 2500 Hz; and 0.12 m is already in metres.")],
-     "Change kHz to Hz before substituting.\nf = 2.5 × 1000\nf = 2500 Hz\nv = f × λ\nv = 2500 × 0.12\nv = 300 m/s\nExaminers report not converting kHz as the most common lost mark.",
+     "Change kHz to Hz before substituting.\nf = 2.5 × 1000\nf = 2500 Hz\nv = f × λ\nv = 2500 × 0.12\nv = 300 m/s\nNot converting kHz is the most common way to lose the mark.",
      ["wave speed", "frequency", "kilohertz"], carried=[3])
 
 spot("S23-07", "P3.5", 2, "A water wave travels at 1.8 m/s with a frequency of 0.6 Hz. A student works out the wavelength.",
@@ -751,7 +751,7 @@ spot("S23-14", "P3.6", 2, "A wave has a time period of 4 ms. A student works out
       o("= 0.04 s", why="That divides by 100. Milli means a thousandth, so divide by 1000: 4 ms = 0.004 s."),
       o("= 4000 s", why="A millisecond is a thousandth of a second, so divide by 1000: 4 ms = 0.004 s."),
       o("= 0.0004 s", why="That divides by 10 000. Milli means a thousandth, so divide by 1000: 4 ms = 0.004 s.")],
-     "1 ms is 0.001 s.\nT = 4 ÷ 1000\nT = 0.004 s\nf = 1 ÷ T\nf = 1 ÷ 0.004\nf = 250 Hz\nExaminers report power-of-ten errors with the milli prefix.",
+     "1 ms is 0.001 s.\nT = 4 ÷ 1000\nT = 0.004 s\nf = 1 ÷ T\nf = 1 ÷ 0.004\nf = 250 Hz\nWatch the power of ten with the milli prefix.",
      ["frequency", "time period", "millisecond"], carried=[3, 4])
 
 spot("S23-15", "P3.6", 2, "A float bobs up and down 15 times in 6 s as waves pass. A student works out the frequency and time period.",
@@ -913,7 +913,7 @@ spot("S23-25", "P3.7", 2, "A radio station broadcasts at 100 MHz. A student work
       o("f = 100 ÷ 10⁶", why="Mega means a million times bigger, so multiply: 100 MHz = 100 × 10⁶ Hz."),
       o("f = 100 × 10⁹", why="10⁹ is giga. Mega is 10⁶: 100 MHz = 100 × 10⁶ Hz."),
       o("f = 100 ÷ 10⁹", why="Mega means multiply by 10⁶: 100 MHz = 100 × 10⁶ Hz.")],
-     "1 MHz is 10⁶ Hz.\nf = 100 × 10⁶\nf = 1.0 × 10⁸ Hz\nv = f × λ\n3.0 × 10⁸ = (1.0 × 10⁸) × λ\nλ = (3.0 × 10⁸) ÷ (1.0 × 10⁸)\nλ = 3.0 m\nExaminers report MHz conversion as the most common lost mark.",
+     "1 MHz is 10⁶ Hz.\nf = 100 × 10⁶\nf = 1.0 × 10⁸ Hz\nv = f × λ\n3.0 × 10⁸ = (1.0 × 10⁸) × λ\nλ = (3.0 × 10⁸) ÷ (1.0 × 10⁸)\nλ = 3.0 m\nNot converting MHz is the most common way to lose the mark.",
      ["wavelength", "megahertz", "frequency"], carried=[1, 3, 4, 5])
 
 spot("S23-26", "P3.7", 2, "A student claps in front of a cliff and hears the echo 1.2 s later. The speed of sound in air is 340 m/s. She works out the distance to the cliff.",
@@ -922,7 +922,7 @@ spot("S23-26", "P3.7", 2, "A student claps in front of a cliff and hears the ech
       o("Distance to cliff = 340 ÷ 2", why="340 is the speed, not a distance. Halve the distance there and back: 408 ÷ 2."),
       o("Distance to cliff = 408 ÷ 1.2", why="408 ÷ 1.2 just gives the speed back. The sound went there and back, so halve 408."),
       o("Distance to cliff = 340 ÷ 1.2", why="That divides the speed by the time, which gives no distance. Halve the there-and-back distance: 408 ÷ 2.")],
-     "The echo travels to the cliff and back, so the cliff is half of 408 m away: 204 m. Examiners report students forgetting to halve.",
+     "The echo travels to the cliff and back, so the cliff is half of 408 m away: 204 m. A common mistake is forgetting to halve.",
      ["echo", "speed of sound", "reflection"], carried=[5])
 
 spot("S23-27", "P3.7", 3, "Light has a wavelength of 6.0 × 10⁻⁷ m. Its speed is 3.0 × 10⁸ m/s. A student works out its frequency.",

@@ -12,7 +12,7 @@
     "the ambulance moves towards Sam, so the wavefronts in front of it are closer together",
     "so the wavelength of the sound reaching Sam is shorter",
     "the speed of the sound waves stays the same",
-    "wave speed = frequency × wavelength, so with the same speed and a shorter wavelength, the frequency is higher",
+    "speed = frequency × wavelength. So with the same speed and a shorter wavelength, the frequency is higher",
     "so Sam hears a higher frequency: this is the Doppler effect"
    ]
   },
@@ -30,7 +30,7 @@
    "q": "Water waves travel from deep water into shallow water, where they move more slowly. What happens to their frequency and wavelength?",
    "steps": [
     "the source sets the frequency, so the frequency stays the same",
-    "wave speed = frequency × wavelength",
+    "speed = frequency × wavelength",
     "the speed falls and the frequency stays the same",
     "so the wavelength gets shorter"
    ]

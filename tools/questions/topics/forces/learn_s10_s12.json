@@ -1,23 +1,23 @@
 {
  "P1.19": {
   "key": [
-   "Stopping distance = thinking distance + braking distance.",
+   "Stopping distance is the thinking distance plus the braking distance.",
    "Thinking distance: how far the car travels during the driver's reaction time, before the brakes come on.",
    "Braking distance: how far the car travels while the brakes slow it to a stop."
   ],
   "ex": {
    "q": "A car travels at 20 m/s. The driver's reaction time is 0.7 s and the braking distance is 24 m. What is the stopping distance?",
    "steps": [
-    "thinking distance = speed × reaction time",
+    "thinking = speed × reaction time",
     " = 20 × 0.7",
     " = 14 m",
-    "stopping distance = thinking distance + braking distance",
+    "stopping = thinking + braking",
     " = 14 + 24",
     " = 38 m"
    ]
   },
   "wrong": "Giving only the thinking distance or only the braking distance as the stopping distance.",
-  "right": "Add the two parts: stopping distance = thinking distance + braking distance."
+  "right": "Add the two parts: the thinking distance and the braking distance."
  },
  "P1.20": {
   "key": [
@@ -28,10 +28,12 @@
   "ex": {
    "q": "A driver's reaction time goes from 0.6 s to 1.4 s while she uses a phone. How much longer is her stopping distance at 25 m/s?",
    "steps": [
-    "braking distance doesn't depend on the driver, so only the thinking distance changes",
-    "extra reaction time = 1.4 − 0.6",
+    "Braking distance doesn't depend on the driver, so only the thinking distance changes.",
+    "Extra reaction time:",
+    "t = 1.4 − 0.6",
     " = 0.8 s",
-    "extra distance = speed × extra reaction time",
+    "Extra thinking distance:",
+    "distance = speed × time",
     " = 25 × 0.8",
     " = 20 m"
    ]
@@ -52,7 +54,7 @@
     "W = m × g",
     " = 75 × 10",
     " = 750 N",
-    "resultant force = weight − air resistance",
+    "resultant force = weight − drag",
     " = 750 − 450",
     " = 300 N downwards",
     "so he is still speeding up",
@@ -67,7 +69,7 @@
    "For a spring or rubber band: hang it from a clamp stand, clamp a metre rule vertically beside it and measure its original length.",
    "Add masses one at a time. Force = weight of the masses (100 g gives 1.0 N with g = 10 N/kg). Read the new length each time with your eye level with a pointer, to avoid parallax.",
    "For a metal wire, use a long wire (about 2 m) clamped at one end and passing over a pulley, with a marker on the wire against a fixed metre rule. Wear eye protection in case anything snaps.",
-   "Extension = stretched length − original length. Plot a force-extension graph (extension on the vertical axis, force on the horizontal axis), include the point at the origin, and draw a line of best fit, not dot-to-dot."
+   "Extension is the stretched length minus the original length. Plot a force-extension graph (extension on the vertical axis, force on the horizontal axis), include the point at the origin, and draw a line of best fit, not dot-to-dot."
   ],
   "ex": {
    "q": "A spring is 4.0 cm long. A 300 g mass stretches it to 9.6 cm. g = 10 N/kg. Find the force and the extension.",
@@ -77,13 +79,13 @@
     "F = m × g",
     " = 0.30 × 10",
     " = 3.0 N",
-    "extension = stretched length − original length",
+    "extension = stretched − original",
     " = 9.6 − 4.0",
     " = 5.6 cm"
    ]
   },
   "wrong": "Leaving out the measuring instrument (a metre rule), or saying 'avoid parallax' without saying how.",
-  "right": "Measure each length with a metre rule clamped vertically beside the spring, with your eye level with the pointer, then work out extension = stretched length − original length."
+  "right": "Measure each length with a metre rule clamped vertically beside the spring, with your eye level with the pointer, then subtract the original length from the stretched length to find the extension."
  },
  "P1.23": {
   "key": [
@@ -113,7 +115,7 @@
   "ex": {
    "q": "A spring is 4.0 cm long. With a large load it is 9.5 cm long. When the load is removed it is 4.6 cm long. Did it behave elastically?",
    "steps": [
-    "length after unloading − original length = 4.6 − 4.0",
+    "extension with no load = 4.6 − 4.0",
     " = 0.6 cm",
     "it did not return to its original length, so it did not behave elastically"
    ]

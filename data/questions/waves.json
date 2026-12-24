@@ -794,7 +794,7 @@
      }
     ]
    },
-   "feedback": "Transverse: vibrations at right angles to the direction of travel, making crests and troughs (light, water waves). Longitudinal: vibrations parallel to it, making compressions and rarefactions (sound). Examiners report students swapping the two.",
+   "feedback": "Transverse: vibrations at right angles to the direction of travel, making crests and troughs (light, water waves). Longitudinal: vibrations parallel to it, making compressions and rarefactions (sound). A common mistake is swapping the two.",
    "key_terms": [
     "transverse",
     "longitudinal",
@@ -1331,7 +1331,7 @@
      "why": "That is the wave speed. Amplitude is how far a point moves from its rest position."
     }
    ],
-   "feedback": "Amplitude is the maximum displacement of a point on the wave from its rest (undisturbed) position: from the middle line to a crest. Examiners often see crest-to-trough, which is twice the amplitude.",
+   "feedback": "Amplitude is the maximum displacement of a point on the wave from its rest (undisturbed) position: from the middle line to a crest. A common mistake is measuring crest to trough, which is twice the amplitude.",
    "key_terms": [
     "amplitude",
     "rest position",
@@ -4274,7 +4274,7 @@
     {
      "t": "{a}",
      "ok": false,
-     "why": "1 kHz is 1000 Hz, so {f} kHz is {K} Hz: {K} waves each second. Examiners report students forgetting the kilo."
+     "why": "1 kHz is 1000 Hz, so {f} kHz is {K} Hz: {K} waves each second. A common mistake is forgetting the kilo."
     },
     {
      "t": "{b}",
@@ -4599,7 +4599,7 @@
      "time"
     ]
    },
-   "feedback": "Frequency is the number of waves passing a point each second, measured in hertz (Hz). Examiners say some students give the time period instead, or waves per minute. A frequency of 40 kHz means 40 000 waves each second.",
+   "feedback": "Frequency is the number of waves passing a point each second, measured in hertz (Hz). A common mistake is giving the time period instead, or waves per minute. A frequency of 40 kHz means 40 000 waves each second.",
    "key_terms": [
     "frequency",
     "hertz"
@@ -6804,7 +6804,7 @@
      }
     ]
    },
-   "feedback": "Change kHz to Hz before substituting.\nf = 2.5 × 1000\nf = 2500 Hz\nv = f × λ\nv = 2500 × 0.12\nv = 300 m/s\nExaminers report not converting kHz as the most common lost mark.",
+   "feedback": "Change kHz to Hz before substituting.\nf = 2.5 × 1000\nf = 2500 Hz\nv = f × λ\nv = 2500 × 0.12\nv = 300 m/s\nNot converting kHz is the most common way to lose the mark.",
    "key_terms": [
     "wave speed",
     "frequency",
@@ -8754,7 +8754,7 @@
      }
     ]
    },
-   "feedback": "1 ms is 0.001 s.\nT = 4 ÷ 1000\nT = 0.004 s\nf = 1 ÷ T\nf = 1 ÷ 0.004\nf = 250 Hz\nExaminers report power-of-ten errors with the milli prefix.",
+   "feedback": "1 ms is 0.001 s.\nT = 4 ÷ 1000\nT = 0.004 s\nf = 1 ÷ T\nf = 1 ÷ 0.004\nf = 250 Hz\nWatch the power of ten with the milli prefix.",
    "key_terms": [
     "frequency",
     "time period",
@@ -10809,7 +10809,7 @@
      }
     ]
    },
-   "feedback": "1 MHz is 10⁶ Hz.\nf = 100 × 10⁶\nf = 1.0 × 10⁸ Hz\nv = f × λ\n3.0 × 10⁸ = (1.0 × 10⁸) × λ\nλ = (3.0 × 10⁸) ÷ (1.0 × 10⁸)\nλ = 3.0 m\nExaminers report MHz conversion as the most common lost mark.",
+   "feedback": "1 MHz is 10⁶ Hz.\nf = 100 × 10⁶\nf = 1.0 × 10⁸ Hz\nv = f × λ\n3.0 × 10⁸ = (1.0 × 10⁸) × λ\nλ = (3.0 × 10⁸) ÷ (1.0 × 10⁸)\nλ = 3.0 m\nNot converting MHz is the most common way to lose the mark.",
    "key_terms": [
     "wavelength",
     "megahertz",
@@ -10876,7 +10876,7 @@
      }
     ]
    },
-   "feedback": "The echo travels to the cliff and back, so the cliff is half of 408 m away: 204 m. Examiners report students forgetting to halve.",
+   "feedback": "The echo travels to the cliff and back, so the cliff is half of 408 m away: 204 m. A common mistake is forgetting to halve.",
    "key_terms": [
     "echo",
     "speed of sound",
@@ -17665,7 +17665,7 @@
       {
        "t": "Mutations that can lead to cancer",
        "ok": false,
-       "why": "Examiners report this as the commonest mistake for infrared. Infrared harms the skin by heating it, so its danger is skin burns, not mutations."
+       "why": "This is the most common mistake for infrared. Infrared harms the skin by heating it, so its danger is skin burns, not mutations."
       },
       {
        "t": "Internal heating of body tissue",
@@ -18495,7 +18495,7 @@
     {
      "t": "Mutations in the skin's surface",
      "ok": false,
-     "why": "Cancer and mutation are the dangers from gamma rays. Examiners report this as a common mistake for infrared. Infrared heats the skin and burns it."
+     "why": "Cancer and mutation are the dangers from gamma rays. This is a common mistake for infrared. Infrared heats the skin and burns it."
     },
     {
      "t": "Mutations in organs deep inside",
@@ -20550,7 +20550,7 @@
      "xA": "20"
     }
    ],
-   "feedback": "The law of reflection: the angle of incidence equals the angle of reflection, both measured from the normal (the line at 90° to the mirror). The angle given is to the mirror, so take it away from 90°. Examiners report students quoting the angle to the surface instead.\nangle of incidence = 90° − {g}°\nangle of incidence = {xA}°\nangle of reflection = {xA}°",
+   "feedback": "The law of reflection: the angle of incidence equals the angle of reflection, both measured from the normal (the line at 90° to the mirror). The angle given is to the mirror, so take it away from 90°. A common mistake is giving the angle to the surface instead.\nangle of incidence = 90° − {g}°\nangle of incidence = {xA}°\nangle of reflection = {xA}°",
    "key_terms": [
     "law of reflection",
     "normal",
@@ -21169,7 +21169,7 @@
       {
        "t": "Bends towards the normal",
        "ok": false,
-       "why": "Light speeds up as it leaves glass into air, so it bends away from the normal. Examiners report this as a common mistake on ray diagrams."
+       "why": "Light speeds up as it leaves glass into air, so it bends away from the normal. This is a common mistake on ray diagrams."
       },
       {
        "t": "Carries straight on",
@@ -21288,7 +21288,7 @@
      "why": "The ray bends away from the normal as it leaves, so it ends up parallel to the ray going in, and the two bends shift it sideways."
     }
    ],
-   "feedback": "At the first face the ray bends towards the normal; at the parallel second face it bends away by the same amount. The ray leaving is parallel to the ray going in, but shifted sideways. Examiners report students not drawing the rays parallel.",
+   "feedback": "At the first face the ray bends towards the normal; at the parallel second face it bends away by the same amount. The ray leaving is parallel to the ray going in, but shifted sideways. A common mistake is not drawing the rays parallel.",
    "key_terms": [
     "refraction",
     "ray diagram"
@@ -21449,7 +21449,7 @@
      "why": "The angle of incidence is measured between the ray and the normal. Wavefronts are at 90° to the ray."
     }
    ],
-   "feedback": "Wavefronts are drawn at 90° to the ray (the direction of travel), evenly spaced one wavelength apart. Examiners report marks lost for wavefronts that are not at 90° to the ray.",
+   "feedback": "Wavefronts are drawn at 90° to the ray (the direction of travel), evenly spaced one wavelength apart. Marks are often lost for wavefronts that are not at 90° to the ray.",
    "key_terms": [
     "wavefront",
     "ray diagram"
@@ -21492,7 +21492,7 @@
      "why": "The ray meets the curved side, so the normal must be at 90° to the curve there: along the radius, through the centre."
     }
    ],
-   "feedback": "On a curved surface the normal is at 90° to the surface where the ray meets it. On a circle that is along the radius, through the centre. Examiners report students drawing it horizontally instead.",
+   "feedback": "On a curved surface the normal is at 90° to the surface where the ray meets it. On a circle that is along the radius, through the centre. A common mistake is drawing it horizontally instead.",
    "key_terms": [
     "normal",
     "ray diagram"
@@ -21622,7 +21622,7 @@
     {
      "t": "On the same side of the normal, bent towards it",
      "ok": false,
-     "why": "The ray carries on into the glass, so it is drawn on the other side of the normal from the incident ray. Examiners report rays drawn on the wrong side of the normal as a common mistake."
+     "why": "The ray carries on into the glass, so it is drawn on the other side of the normal from the incident ray. A common mistake is drawing the ray on the wrong side of the normal."
     },
     {
      "t": "On the same side of the normal, bent away from it",
@@ -21674,7 +21674,7 @@
     {
      "t": "Towards the normal, as light slows down in air",
      "ok": false,
-     "why": "Light speeds up as it leaves glass, so it bends away from the normal. Examiners report this as a common mistake on prism diagrams."
+     "why": "Light speeds up as it leaves glass, so it bends away from the normal. This is a common mistake on prism diagrams."
     }
    ],
    "feedback": "Leaving glass into air, light speeds up and bends away from the normal. Draw the normal at 90° to the second face first.",
@@ -21792,7 +21792,7 @@
      }
     ]
    },
-   "feedback": "On a curve, the normal is at 90° to the surface where the ray meets it: along the radius, through the centre. Examiners report students drawing it horizontally.",
+   "feedback": "On a curve, the normal is at 90° to the surface where the ray meets it: along the radius, through the centre. A common mistake is drawing it horizontally.",
    "key_terms": [
     "normal",
     "ray diagram"
@@ -22916,7 +22916,7 @@
       {
        "t": "Bends towards the normal",
        "ok": false,
-       "why": "Leaving glass the light speeds up, so it bends away from the normal. Examiners often see rays drawn bending the wrong way here."
+       "why": "Leaving glass the light speeds up, so it bends away from the normal. A common mistake is drawing the ray bending the wrong way here."
       },
       {
        "t": "Does not change direction",
@@ -23173,7 +23173,7 @@
      {
       "t": "It bends towards the normal",
       "ok": false,
-      "why": "Leaving glass the light speeds up, so it bends away from the normal. Examiners report most students drawing it bending the wrong way here."
+      "why": "Leaving glass the light speeds up, so it bends away from the normal. A common mistake is drawing it bending the wrong way here."
      },
      {
       "t": "It is totally internally reflected",
@@ -23585,7 +23585,7 @@
      }
     ]
    },
-   "feedback": "Leaving glass, light speeds up and bends away from the normal. Examiners report that only a quarter of students draw this correctly for a prism.",
+   "feedback": "Leaving glass, light speeds up and bends away from the normal. This is often drawn wrongly for a prism.",
    "key_terms": [
     "refraction",
     "prism",
@@ -24410,7 +24410,7 @@
     {
      "t": "55 ÷ 33",
      "ok": false,
-     "why": "Divide the sines of the angles, not the angles themselves. Examiners often see this mistake: 55 ÷ 33 gives 1.67, but n is 1.50."
+     "why": "Divide the sines of the angles, not the angles themselves. This is a common mistake: 55 ÷ 33 gives 1.67, but n is 1.50."
     },
     {
      "t": "sin 33° ÷ sin 55°",
@@ -26307,7 +26307,7 @@
      "lower density material"
     ]
    },
-   "feedback": "Total internal reflection can only happen when light is going from a higher refractive index to a lower one, such as glass to air. Examiners often see this condition left out.",
+   "feedback": "Total internal reflection can only happen when light is going from a higher refractive index to a lower one, such as glass to air. This condition is often left out.",
    "key_terms": [
     "total internal reflection",
     "refractive index"
@@ -26654,7 +26654,7 @@
     {
      "t": "The angle of refraction that gives an angle of incidence of 90°",
      "ok": false,
-     "why": "That is the wrong way round. The critical angle is an angle of incidence, inside the glass. Examiners say many students don't make this clear."
+     "why": "That is the wrong way round. The critical angle is an angle of incidence, inside the glass. Make this clear in your answer."
     },
     {
      "t": "The angle of refraction that gives an angle of incidence of 0°",
@@ -26792,7 +26792,7 @@
      {
       "t": "It is totally internally reflected",
       "ok": false,
-      "why": "Total internal reflection needs an angle of incidence greater than the critical angle. {i}° is less than {c}°. Examiners often see TIR drawn when the angle is below the critical angle."
+      "why": "Total internal reflection needs an angle of incidence greater than the critical angle. {i}° is less than {c}°. A common mistake is drawing TIR when the angle is below the critical angle."
      },
      {
       "t": "It travels along the boundary",
@@ -27348,7 +27348,7 @@
     {
      "t": "The angle at which all of the light is totally internally reflected",
      "ok": false,
-     "why": "Examiners often see this: it mixes up the critical angle with the angles beyond it. Say the angle of incidence that gives an angle of refraction of 90°."
+     "why": "This is a common mistake: it mixes up the critical angle with the angles beyond it. Say the angle of incidence that gives an angle of refraction of 90°."
     },
     {
      "t": "The angle of refraction when the ray passes along the boundary",
@@ -27361,7 +27361,7 @@
      "why": "Angles are measured from the normal. The critical angle is the angle of incidence that gives an angle of refraction of 90°."
     }
    ],
-   "feedback": "The critical angle is the angle of incidence (in the material with the higher refractive index) that gives an angle of refraction of 90°. Above it, the light is totally internally reflected. Examiners say many students don't make clear that it is an angle of incidence.",
+   "feedback": "The critical angle is the angle of incidence (in the material with the higher refractive index) that gives an angle of refraction of 90°. Above it, the light is totally internally reflected. Make clear that it is an angle of incidence.",
    "key_terms": [
     "critical angle",
     "angle of incidence",
@@ -31947,7 +31947,7 @@
      }
     ]
    },
-   "feedback": "In one interval the sound travels to the wall and back.\nDistance = 2 × 51\nDistance = 102 m\nSpeed = distance ÷ time\nSpeed = 102 ÷ 0.30\nSpeed = 340 m/s\nExaminers report students forgetting to double the distance.",
+   "feedback": "In one interval the sound travels to the wall and back.\nDistance = 2 × 51\nDistance = 102 m\nSpeed = distance ÷ time\nSpeed = 102 ÷ 0.30\nSpeed = 340 m/s\nA common mistake is forgetting to double the distance.",
    "key_terms": [
     "echo",
     "speed of sound"
@@ -33237,7 +33237,7 @@
      }
     ]
    },
-   "feedback": "The time base sets how much time each square across the screen stands for. Fewer ms per square means the screen shows less time, so fewer waves appear and each one spreads over more squares. Examiners report many students getting this the wrong way round.",
+   "feedback": "The time base sets how much time each square across the screen stands for. Fewer ms per square means the screen shows less time, so fewer waves appear and each one spreads over more squares. This is often got the wrong way round.",
    "key_terms": [
     "time base",
     "oscilloscope"
@@ -34104,7 +34104,7 @@
      }
     ]
    },
-   "feedback": "More ms per square shows more time across the screen, so more waves fit. To see fewer waves, use fewer ms per square: each wave then spreads over more squares. Examiners report many students getting this the wrong way round.",
+   "feedback": "More ms per square shows more time across the screen, so more waves fit. To see fewer waves, use fewer ms per square: each wave then spreads over more squares. This is often got the wrong way round.",
    "key_terms": [
     "time base",
     "oscilloscope"
@@ -35646,7 +35646,7 @@
      }
     ]
    },
-   "feedback": "1 ms is 0.001 s.\nT = 1.0 ÷ 1000\nT = 0.001 s\nf = 1 ÷ T\nf = 1 ÷ 0.001\nf = 1000 Hz\nExaminers report the milli prefix as a common lost mark.",
+   "feedback": "1 ms is 0.001 s.\nT = 1.0 ÷ 1000\nT = 0.001 s\nf = 1 ÷ T\nf = 1 ÷ 0.001\nf = 1000 Hz\nThe milli prefix is a common way to lose the mark.",
    "key_terms": [
     "time period",
     "millisecond",
@@ -35709,7 +35709,7 @@
      }
     ]
    },
-   "feedback": "The whole screen holds 2 waves, so one wave spans 5 squares.\nT = 5 × 0.5 ms\nT = 2.5 ms\nT = 0.0025 s\nf = 1 ÷ T\nf = 1 ÷ 0.0025\nf = 400 Hz\nExaminers report students using the whole screen width instead of one wave.",
+   "feedback": "The whole screen holds 2 waves, so one wave spans 5 squares.\nT = 5 × 0.5 ms\nT = 2.5 ms\nT = 0.0025 s\nf = 1 ÷ T\nf = 1 ÷ 0.0025\nf = 400 Hz\nA common mistake is using the whole screen width instead of one wave.",
    "key_terms": [
     "time period",
     "time base",
@@ -38375,7 +38375,7 @@
      }
     ]
    },
-   "feedback": "More vibrations each second means a shorter time period and a higher frequency, and a higher frequency gives a higher pitch. Amplitude sets the loudness. Examiners report students confusing amplitude and frequency with loudness and pitch.",
+   "feedback": "More vibrations each second means a shorter time period and a higher frequency, and a higher frequency gives a higher pitch. Amplitude sets the loudness. A common mistake is mixing up which of amplitude and frequency sets loudness and which sets pitch.",
    "key_terms": [
     "pitch",
     "frequency",
@@ -38775,7 +38775,7 @@
      ]
     }
    ],
-   "feedback": "Quieter means smaller amplitude: shorter waves. Lower pitch means lower frequency and a longer period: each wave spans more squares. Examiners report students drawing the right height but the same or a shorter period.",
+   "feedback": "Quieter means smaller amplitude: shorter waves. Lower pitch means lower frequency and a longer period: each wave spans more squares. A common mistake is drawing the right height but the same or a shorter period.",
    "key_terms": [
     "amplitude",
     "loudness",
