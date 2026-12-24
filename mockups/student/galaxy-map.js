@@ -33,7 +33,7 @@ window.GalaxyMap = (function () {
   function turnSign() { var s = 0; ARMS.forEach(function (a) { var p = a[0], q = a[Math.min(4, a.length - 1)], ax = p[0] - CORE[0], ay = p[1] - CORE[1], bx = q[0] - CORE[0], by = q[1] - CORE[1]; s += ax * by - ay * bx; }); return s >= 0 ? 1 : -1; }
   /* D = the gap between two core stars' centres on screen, so they stay apart at every size. Two arrangements for John (24 Dec):
      'spiral': one tight spiral, a group after another with a small gap; 'four': each group its own small cluster, one in each quarter */
-  var CORE_MODE = (location.search.match(/[?&]core=(spiral|four)/) || [])[1] || 'four';
+  var CORE_MODE = (location.search.match(/[?&]core=(spiral|four)/) || [])[1] || 'spiral';
   function coreSpots(groups, D, s) {
     var out = [], dir = turnSign();
     if (CORE_MODE === 'four') {
@@ -53,7 +53,6 @@ window.GalaxyMap = (function () {
   function mark(ctx, x, y, R, state, due) {
     var on = css('--map-point'), none = css('--map-none'), warm = css('--map-due');
     ctx.save();
-    ctx.fillStyle = 'rgba(3,5,13,.72)'; ctx.beginPath(); ctx.arc(x, y, R + 2.5, 0, 7); ctx.fill();
     ctx.lineWidth = 1.8;
     if (state === 'strong') { ctx.fillStyle = on; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill(); }
     else if (state === 'started') { ctx.strokeStyle = on; ctx.beginPath(); ctx.arc(x, y, R - .9, 0, 7); ctx.stroke(); ctx.fillStyle = on; ctx.beginPath(); ctx.moveTo(x, y - R); ctx.arc(x, y, R, -Math.PI / 2, Math.PI / 2, true); ctx.closePath(); ctx.fill(); }
@@ -102,7 +101,7 @@ window.GalaxyMap = (function () {
     /* a soft band of light along the core's spiral, like a small galaxy of its own; each group is its own stretch of the band */
     (data.skills || []).forEach(function (g) { var m = cs.filter(function (c) { return c.g === g; }); if (!m.length) return;
       if (CORE_MODE === 'four') { ctx.fillStyle = 'rgba(232,236,255,.16)'; var q0 = P(m[0].cx, m[0].cy); ctx.beginPath(); ctx.arc(q0[0], q0[1], m[0].rr + RC + 5, 0, 7); ctx.fill(); return; }
-      [[DC + 4, .2]].forEach(function (b) { ctx.strokeStyle = 'rgba(232,236,255,' + b[1] + ')'; ctx.lineWidth = b[0]; ctx.lineCap = 'round'; ctx.beginPath(); m.forEach(function (c, i) { var q = P(c.px, c.py); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); if (m.length === 1) { var q = P(m[0].px, m[0].py); ctx.lineTo(q[0] + .1, q[1]); } ctx.stroke(); }); });
+      [].forEach(function (b) { /* no band round the groups (John, 25 Dec: no outlines) */ ctx.strokeStyle = 'rgba(232,236,255,' + b[1] + ')'; ctx.lineWidth = b[0]; ctx.lineCap = 'round'; ctx.beginPath(); m.forEach(function (c, i) { var q = P(c.px, c.py); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); if (m.length === 1) { var q = P(m[0].px, m[0].py); ctx.lineTo(q[0] + .1, q[1]); } ctx.stroke(); }); });
     cs.forEach(function (c) { var q = P(c.px, c.py); c.sx = q[0]; c.sy = q[1]; mark(ctx, q[0], q[1], RC, c.x.state, c.x.due); links.push('<a class="gm-p" href="#map/' + c.g.t + '/' + c.x.id + '" data-id="' + c.x.id + '" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" aria-label="' + esc(c.x.name) + '"></a>'); });
     /* names: each core group's next to its own stretch of the spiral, each topic's at the outer end of its own arm; every name takes the
        nearest spot that covers no point and no other name */

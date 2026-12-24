@@ -2,6 +2,8 @@
 
 For John, before the rest of the Map is built. Plan: `2026-12-24-map-plan-claude.md`. Look: ChatGPT's (`2026-12-24-map-look-chatgpt.md`) with our changes (`../reviews/2026-12-24-map-look-review-claude.md`). Results are made up.
 
+John (25 Dec): chose the spiral; no dark rings round the stars and no bands round the core groups.
+
 John (24 Dec): the 15 core stars "really clustered in the middle", never spreading out to touch the arms; a spiral, four mini spirals or anything else; the topic stars stay exactly where they were. Settled: one "Core skills" name that shows the pointed-at group; "strong" in both modes.
 
 Two arrangements, both with the arms exactly as in the first mock:
