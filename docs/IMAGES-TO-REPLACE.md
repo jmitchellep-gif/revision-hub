@@ -306,6 +306,10 @@ Waves Lab (24 Dec) needs these, in the same style. The page draws every wave, ar
 | Flat mirror | Light, sound and ray diagrams | Stand-in drawn in code (`ryScene`) | Seen edge-on, a long thin strip with its back shaded | For ChatGPT, after 29 Dec |
 | Person clapping two blocks, and a tall building | Light, sound and ray diagrams | Stand-in drawn in code (`ryEcho`) | Side view, two separate pieces; the page moves the building | For ChatGPT, after 29 Dec |
 | Ship and fish | Light, sound and ray diagrams | Stand-in drawn in code (`rySea`) | Side view, waterline level; echo questions | For ChatGPT, after 29 Dec |
+| Ray box | Refraction and refractive index | Stand-in drawn in code (`rxBox`) | From straight above, light leaving to the right; the page turns it and draws the ray | For ChatGPT, after 29 Dec |
+| Clear blocks: rectangle, semicircle, prism | Refraction and refractive index | Stand-in drawn in code (`rxScene`) | From straight above on white paper; the outline must stay exactly the shape the page draws, because the rays are worked out from it | For ChatGPT, after 29 Dec |
+| Protractor | Refraction, Light and ray diagrams | Stand-in drawn in code (`rxPro`, `ryPro`) | Clear plastic, no numbers; the page adds marks and numbers | For ChatGPT, after 29 Dec |
+| Semicircular block, length of optical fibre, right-angled prism | Total internal reflection | Stand-in drawn in code (`tiBlock`, `tiFibre`, `tiPrism`) | Glass look on a dark bench, exact outlines, no light drawn in | For ChatGPT, after 29 Dec |
 
 ## Reward paths: rocketry and space images (strand 5, 22 Dec 2026)
 

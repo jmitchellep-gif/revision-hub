@@ -66,3 +66,5 @@ const wvGraphFig = (title, o) => () => { const r = boardBg(title), g = wvAxes({x
 const wvFig = (title, o) => () => { const r = boardBg(title); wvScene({x:r.x + 6, y:r.y + 4, w:r.w - 12, h:r.h - 10}, Object.assign({A:o.k === 'spring' ? 7 : o.k === 'pond' ? 3 : 25, f:1, t:.12, rule:false}, o)); };
 /* a section that runs by itself as soon as a step, question or mode opens. Pause stops it, so that students can measure */
 function wvSec(o){ const s = eSec(Object.assign({grp:'Waves', noPlay:false, run:true, step(dt){ this.t += dt; }}, o)), cf = s.cfg; s.cfg = function(x, quiet){ cf.call(this, x, quiet); if(!quiet && this.run && !(x && x.still)){ app.playing = true; renderPlay(); } }; return s; }
+/* ten sections: without icons their names all fit beside the picture on a 700 px tall screen */
+{ const st = document.createElement('style'); st.textContent = '@media (min-width:761px){#rail{gap:5px;padding:7px}#rail .tile{padding:5px 4px;line-height:1.14}#rail .tile svg{display:none}#rail .tile[aria-pressed]::before{display:none}}'; document.head.appendChild(st); }

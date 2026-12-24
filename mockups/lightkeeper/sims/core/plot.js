@@ -19,7 +19,7 @@ function plotMark(ax, want, got, reach = [0, 0]){
   const sq = a => a.big/a.n, dx = got[0] - want[0], dy = got[1] - want[1], tol = (a, r) => Math.max(sq(a)*.5, r) + 1e-9;
   const near = (d, a, r) => Math.abs(d) <= tol(a, r), okX = near(dx, ax.x, reach[0]), okY = near(dy, ax.y, reach[1]);
   if(okX && okY) return '';
-  const zero = (v, a) => Math.abs(v) < sq(a)*.5, show = a => `${+sq(a).toPrecision(6)} ${a.unit}`;
+  const zero = (v, a) => Math.abs(v) < sq(a)*.5, show = a => `${+sq(a).toPrecision(6)}${a.unit ? ' ' + a.unit : ''}`;
   if(okY && !zero(want[0], ax.x) && near(got[0] + want[0], ax.x, reach[0])) return `Check the sign of the ${ax.x.name.toLowerCase()}.`;
   if(okX && !zero(want[1], ax.y) && near(got[1] + want[1], ax.y, reach[1])) return `Check the sign of the ${ax.y.name.toLowerCase()}.`;
   if(near(got[0] + want[0], ax.x, reach[0]) && near(got[1] + want[1], ax.y, reach[1])) return 'Check both signs.';
@@ -71,7 +71,7 @@ function labPlot(o){
     const lab = (t, x, y, al) => { const w = tw(t, 15, 650), x0 = al === 'right' ? x - w : x - w/2; ctx.fillStyle = 'rgba(8,18,23,.85)'; ctx.fillRect(x0 - 2, y - 8, w + 4, 16); txt(t, x, y, {size:15, w:650, align:al, color:'#dbe7ec'}); };
     for(let v = ax.lo; v <= ax.hi + 1e-9; v += ax.big) if(!(negX && negY && Math.abs(v) < 1e-9)) lab(plotNum(v, dpOf(ax.big)), G.X(v), G.Y(zy) + 14, 'center');
     for(let v = ay.lo; v <= ay.hi + 1e-9; v += ay.big) if(!(negX && Math.abs(v) < 1e-9)) lab(plotNum(v, dpOf(ay.big)), G.X(zx) - 7, G.Y(v), 'right');
-    const xt = `${ax.name} (${ax.unit})`, yt = `${ay.name} (${ay.unit})`;
+    const named = a => a.unit ? `${a.name} (${a.unit})` : a.name, xt = named(ax), yt = named(ay);
     txt(xt, L + Wd/2, T + Ht + (negY ? 22 : 40), {size:15, w:700, align:'center', color:P.colX}); ctx.save(); ctx.translate(b.x + 16, T + Ht/2); ctx.rotate(-Math.PI/2); txt(yt, 0, 0, {size:15, w:700, align:'center', color:P.colY}); ctx.restore();
     if(P.done && P.line && P.pickOdd == null){ const p = P.line(P.rows); if(p){ ctx.save(); ctx.beginPath(); ctx.rect(L, T, Wd, Ht); ctx.clip(); ctx.strokeStyle = C.orange; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.beginPath(); p.forEach(([x, y], i) => i ? ctx.lineTo(G.X(x), G.Y(y)) : ctx.moveTo(G.X(x), G.Y(y))); ctx.stroke(); ctx.restore(); } }
     /* guide lines from the cross to both axes, with no numbers: reading the scale is the student's job */
@@ -83,7 +83,7 @@ function labPlot(o){
 
 /* the table on its own: also used while readings are being recorded */
 function labTable(b, o){ const n = Math.max(o.rows.length, o.min || 0), num = Math.min(34, b.w*.16), cw = (b.w - num)/2, zh = Math.min(15, 15*(cw - 8)/Math.max(...[o.x, o.y].map(a => tw(a.name, 15, 750)))), head = 40, rh = Math.min(28, Math.floor((b.h - head)/Math.max(n, 1))), y0 = b.y + head, dp = a => a.dp == null ? 2 : a.dp;
-  [[o.x, o.colX], [o.y, o.colY]].forEach(([a, c], k) => { const x = b.x + num + cw*(k + .5); txt(a.name, x, b.y + 10, {size:zh, w:750, align:'center', color:c}); txt(`(${a.unit})`, x, b.y + 27, {size:15, w:650, align:'center', color:c}); });
+  [[o.x, o.colX], [o.y, o.colY]].forEach(([a, c], k) => { const x = b.x + num + cw*(k + .5); txt(a.name, x, b.y + 10, {size:zh, w:750, align:'center', color:c}); if(a.unit) txt(`(${a.unit})`, x, b.y + 27, {size:15, w:650, align:'center', color:c}); });
   for(let i = 0; i < n; i++){ const y = y0 + i*rh, r = o.rows[i], st = o.state && r ? o.state(i) : ''; if(i === o.cur){ rr(b.x, y + 1, b.w, rh - 2, 5); ctx.fillStyle = 'rgba(86,180,233,.24)'; ctx.fill(); ctx.strokeStyle = C.sky; ctx.lineWidth = 1.6; ctx.stroke(); }
     ctx.strokeStyle = 'rgba(159,195,208,.25)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(b.x, y + .5); ctx.lineTo(b.x + b.w, y + .5); if(i === n - 1){ ctx.moveTo(b.x, y + rh + .5); ctx.lineTo(b.x + b.w, y + rh + .5); } ctx.stroke();
     if(!r) continue; const m = y + rh/2 + 1;
