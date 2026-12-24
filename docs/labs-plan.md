@@ -74,7 +74,7 @@ First section built to it: Motion graphs, on its own page for now (`sims/motion-
 
 ## Proposed sections
 
-- **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19, built); Charge and energy (S13, S14, S20, built); LDRs and thermistors (S17, built); Static electricity (S70 to S72, Physics only, built); Mains safety (S21).
+- **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19, built); Charge and energy (S13, S14, S20, built); LDRs and thermistors (S17, built); Static electricity (S70 to S72, Physics only, built); Mains safety (S21, built).
 - **Waves:** Waves on a string and in a ripple tank (S22 to S24); Refraction and total internal reflection (S28, S29); Reflection and ray diagrams (S27); The electromagnetic spectrum (S25, S26); Sound and the oscilloscope (S73, S74).
 - **Energy:** Energy stores and efficiency (S30, S31); Conduction, convection and radiation (S32, S33); Work, GPE, KE and power (S34 to S36); Power stations (S75).
 - **Solids, liquids and gases:** Density (S37, S38); Pressure (S39, S40); Heating and changes of state (S76, S77); Gas laws (S41 to S44).
@@ -163,3 +163,12 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - In Learn, a step's `glow` unlocks the controls the step needs. A slider is `[data-k="..."]`, a button is `[data-set="..."]`: with the wrong one the step can't be done. Test Learn with real clicks.
 - Drag questions with two cards that say the same thing now accept either card in either place.
 - The end of every Forces and Electricity test names the star, and its main button goes back to that star's page. Only answers that are right first time count.
+
+## Mains safety (S21, 24 Dec 2026)
+
+- `electricity/mains-safety.js`, section `safe`, question codes NS. For both courses.
+- Explore: three appliances (toaster and lamp with metal cases, hair dryer with a plastic one), two faults (live touches case, too much current), earth wire connected or broken, 5 A fuse, 13 A fuse or 6 A breaker, and a person who can touch the case. After a cut-off the fuse has to be replaced or the breaker reset, and it cuts off again if the fault is still there.
+- The numbers are ours and are listed at the top of the file: 200 A to earth, 12 A for the other fault, 0.10 A through a person, 0.10 s for a fuse, 0.01 s for a breaker. On screen the cut-off is slowed down.
+- Choosing a fuse with P = I × V stays in Charge and energy (S20).
+- Changed for the Forces and Electricity labs: a star test now starts from a question that uses the simulation, wherever the simulation has one for that star (`poolFor` in `core/star-tests.js`).
+- Two fresh reviews; nothing serious left. Known: on a phone the picture can be off screen while you tap the buttons, as in the other simulations.
