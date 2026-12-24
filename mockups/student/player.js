@@ -27,18 +27,30 @@ window.Run = (function () {
   /* ---- starting ---- */
   function isDiag(r) { return !!r && r.type === 'diagnostic'; }
   function key(o) { return isDiag(o) ? 'diagnostic/' + o.t : [o.type, o.star || '', (o.stars || []).join('+'), o.pt || ''].join('/'); }
-  function begun(r) { return r && !r.over && (r.pos > 0 || Object.keys(r.done).length > 0); }
+  function begun(r) { return r && !r.over && (r.hold || r.pos > 0 || Object.keys(r.done).length > 0 || Object.keys(r.resp || {}).length > 0); }     // hold: paused, even with nothing answered yet
   /* other sets left half way, newest first: starting something else never loses them */
   function kept() { try { return JSON.parse(LK_JOIN(localStorage.getItem(KEY() + '-kept'))) || []; } catch (e) { return []; } }
-  function setKept(l) { try { localStorage.setItem(KEY() + '-kept', JSON.stringify(l.slice(0, 5))); } catch (e) {} }
+  function setKept(l) { try { localStorage.setItem(KEY() + '-kept', JSON.stringify(l.slice(0, 40))); } catch (e) {} }
   function current() {
     if (run) return run.over ? null : run;
     try { var r = JSON.parse(LK_JOIN(localStorage.getItem(KEY()))); if (isDiag(r)) return Diagnostic.open(r.t); return r && !r.over ? r : null; } catch (e) { return null; }
   }
   /** The set for this task that was left half way, if there is one. */
   function paused(o) { return [isDiag(o) ? Diagnostic.open(o.t) : current()].concat(kept()).filter(function (r) { return begun(r) && key(r) === key(o); })[0] || null; }
+  /** Every set left half way, newest first, for the Paused list on Home. */
+  function all() {
+    var seen = {}, D = Stu.mine.diagnostic || {};
+    return [current()].concat(kept(), Object.keys(D).map(function (t) { return D[t]; })).filter(function (r) { var k = r && key(r); if (!begun(r) || seen[k]) return false; return seen[k] = true; });
+  }
+  /** Where a set left half way carries on from. */
+  function at(r) {
+    var qs = r.steps.filter(function (x) { return x.k === 'q'; }).length, n = Object.keys(r.done).filter(function (i) { return !r.done[i].suggest; }).length;
+    return r.type === 'learn' || r.type === 'improve' ? 'Step ' + (r.pos + 1) + ' of ' + r.steps.length : 'Question ' + Math.min(qs, n + 1) + ' of ' + qs;
+  }
+  function ask(r) { return { type: r.type, t: r.t, star: r.star, stars: r.stars, pt: r.pt, missed: r.missed }; }
   function held(notTest) { var c = current(); return (notTest && isDiag(c) ? null : c) || kept()[0] || null; }
   function keep() {
+    if (run && from) run.from = from;
     if (isDiag(run) && !run.over) { (Stu.mine.diagnostic = Stu.mine.diagnostic || {})[run.t] = run; Stu.save(); try { localStorage.setItem(KEY(), JSON.stringify({ type: run.type, t: run.t })); } catch (e) {} return; }
     try { if (run && !run.over) localStorage.setItem(KEY(), JSON.stringify(run)); else localStorage.removeItem(KEY()); } catch (e) {}
   }
@@ -408,12 +420,12 @@ window.Run = (function () {
     var b = e.target.closest && e.target.closest('[data-stop]'), a = b && b.dataset.stop; if (!run || !a) return;
     if (a === 'sure') return stopping(true);
     Pages.shut();
-    if (a === 'pause') { if (run.type === 'check') { Stu.mine.open = { star: run.star, step: 'check' }; Stu.save(); } keep(); location.hash = from || (Plan.live() || isDiag(run) || !run.star ? '#home' : '#star/' + run.star); }
+    if (a === 'pause') { if (run.type === 'check') { Stu.mine.open = { star: run.star, step: 'check' }; Stu.save(); } run.hold = true; if (!isDiag(run) && run.done[run.pos] && !run.done[run.pos].suggest && !ended()) run.pos++; keep(); location.hash = from || run.from || (Plan.live() || isDiag(run) || !run.star ? '#home' : '#star/' + run.star); }
     if (a === 'submit') { if (isDiag(run)) handIn(); else finish(true); }
     if (a === 'reset') {
-      var o = { type: run.type, t: run.t, star: run.star, stars: run.stars, pt: run.pt, missed: run.missed };
+      var o = ask(run); from = from || run.from || '';
       run.steps.forEach(function (x, i) { if (x.k !== 'q' || !run.done[i] && i > run.pos) return; var l = Stu.mine.seen[x.star] = Stu.mine.seen[x.star] || []; if (l.indexOf(x.id) < 0) l.push(x.id); });     // so different questions come next
-      if (isDiag(run)) delete Stu.mine.diagnostic[run.t]; Stu.save(); run = make(o); keep(); show();
+      if (isDiag(run)) delete Stu.mine.diagnostic[run.t]; Stu.save(); run = make(o); keep(); show(); var st = document.querySelector('.card .stem'); if (st && !document.querySelector('.card').contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); }
     }
   }
   /** Put statement n in place k, or in the first empty place. A statement already there changes places with it, or goes back. */
@@ -481,5 +493,5 @@ window.Run = (function () {
   document.addEventListener('click', onClick); document.addEventListener('click', onStop); document.addEventListener('input', onInput); document.addEventListener('keydown', onKey);
   addEventListener('resize', function () { if (run) fit(); });
   var side = false; new MutationObserver(function () { var on = document.body.classList.contains('lt-open'); if (on !== side) { side = on; if (run && document.querySelector('.card')) fit(); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });     // the tools opening or closing beside a question
-  return { paused: paused, start: start, resume: resume, held: held, title: title, draw: draw, fit: fit, eq: eq, now: function () { return run; }, leave: function () { keep(); run = null; }, set: function (r) { run = r; }, make: make, ready: ready, model: model, unitOf: unitOf };
+  return { paused: paused, all: all, at: at, ask: ask, start: start, resume: resume, held: held, title: title, draw: draw, fit: fit, eq: eq, now: function () { return run; }, leave: function () { keep(); run = null; }, set: function (r) { run = r; }, make: make, ready: ready, model: model, unitOf: unitOf };
 })();
