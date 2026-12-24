@@ -77,6 +77,7 @@ def tidy(s):
     s=re.sub(r' ([=×÷]) ','\u00a0\\1\u00a0',s)
     s=re.sub(r'(\d) (?=\d{3}(?!\d))','\\1\u00a0',s)
     s=re.sub(r'\bsin (?=[icr\d]\b)','sin\u00a0',s)
+    s=s.replace('J/kg °C','J/kg\u00a0°C')
     s=re.sub(r'\bX-ray','X‑ray',s)
     s=re.sub(r'(arbon|ranium)-(\d)','\\1‑\\2',s)
     return re.sub(r'(\d) (?=(?:A|V|Ω|mA|kV|C|J|kJ|W|kW|kN|mN|s|ms|minutes|hours|N|kg|g|m|cm|mm|Hz|kHz|Bq|cm³|m³|m²|m/s|m/s²|°C|K|Pa|kPa)(?![A-Za-z]))','\\1\u00a0',s)
