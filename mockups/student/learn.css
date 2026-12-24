@@ -616,17 +616,30 @@ dialog.lrn.l-wide{width:min(1160px,calc(100vw - 24px))!important}
 .lrn .l-nbox .l-fn p{margin:0 0 8px}
 .lrn .l-nbox .l-fn .l-fe{font-weight:700;font-size:20px;white-space:nowrap}
 .lrn .l-nbox .l-fn .l-fp{margin-bottom:10px}
-.l-fn figure{margin:12px 0 14px}
-.l-fn figure svg{display:block;width:100%;height:auto;max-height:min(300px,34vh);overflow:visible}
-.l-fn figcaption{margin-top:4px;font-size:16px;color:var(--lt-soft)}
+.l-full figure{margin:12px 0 14px}
+.l-full figure svg{display:block;width:min(100%,370px);height:auto;margin:0 auto;overflow:visible}
+.l-full figcaption{margin-top:4px;text-align:center;font-size:16px;color:var(--lt-soft)}
 .l-fm{padding:10px 12px;border-radius:12px;background:var(--lt-mist)}
 .l-fm+.l-fm{margin-top:8px}
 .lrn .l-nbox .l-fm p{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;margin:0}
-.lrn .l-nbox .l-fm p+p{margin-top:6px;font-weight:700}
+.lrn .l-nbox .l-fm p+p{margin-top:6px}
 .l-fm .l-mk{width:22px;height:22px;margin-top:2px}
 .l-fn ol{margin:0 0 8px;padding-left:24px}
 .l-fn li{margin-bottom:4px}
-.l-fn table{border-collapse:collapse;width:100%}
-.l-fn th,.l-fn td{text-align:left;vertical-align:top;padding:6px 10px 6px 0;border-top:1px solid var(--lt-line)}
 .l-fn .l-work span{white-space:nowrap}
-@media(max-width:760px){.l-fn{grid-template-columns:minmax(0,1fr);gap:18px}.l-fn>div{display:contents}.l-fn>div>*{order:1}.l-fn>div:last-child>*{order:2;margin:0!important}.l-fn>div>.l-fx{order:3}.l-fn section+section{margin-top:0}.lrn .l-nbox .l-fn .l-fe{font-size:18px}}
+@media(max-width:760px){.l-fn{grid-template-columns:minmax(0,1fr);gap:18px}.l-fn>div{display:contents}.l-fn>div>*{order:1}.l-fn>div:last-child>*{order:2;margin:0!important}.l-fn>div>.l-fx{order:3}.l-fn section+section{margin-top:0}.lrn .l-nbox .l-fn .l-fe{font-size:16px}}
+/* what the notes' own html uses: tables, stacked nuclide notation, equations on one line (the same names as notes/notes.css) */
+.l-full .tn-t{border-collapse:collapse;width:100%;font-size:17px;line-height:1.4}
+.l-full .tn-t th,.l-full .tn-t td{border-bottom:1px solid var(--lt-line);padding:7px 14px 7px 0;text-align:left;vertical-align:top}
+.l-full .tn-t tr:first-child th{color:var(--lt-soft)}
+.l-full .tn-dec th,.l-full .tn-dec td{vertical-align:middle}
+.l-full .tn-dec td:nth-child(n+4),.l-full .tn-dec tr:first-child th,.tn-eq1{white-space:nowrap}
+.l-full .tn-eq{display:inline-flex;align-items:center;gap:7px;font-size:20px;font-weight:700;white-space:nowrap}
+.l-full .tn-nu{display:inline-flex;align-items:center;gap:2px}.l-full .tn-nu>span{display:grid;font-size:max(.8em,16px);line-height:1.05;text-align:right}.l-full .tn-nu i{font-style:normal}
+.l-fw1{margin-bottom:16px}.lrn .l-nbox .l-fw1 .l-fp{margin-bottom:8px}
+.lrn .l-side .l-all{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:var(--lt-link);font-weight:700;white-space:nowrap}
+@media(max-width:760px){.l-full .tn-t{font-size:16px}.l-full .tn-t th,.l-full .tn-t td{padding-right:9px}.l-full .tn-eq{font-size:18px;gap:5px}
+ .l-full .tn-dec,.l-full .tn-dec tbody{display:block}.l-full .tn-dec tr:first-child{display:none}.l-full .tn-dec tr{display:grid;grid-template-columns:74px minmax(0,1fr);border-bottom:1px solid var(--lt-line);padding:8px 0}.l-full .tn-dec td,.l-full .tn-dec th{border:0;padding:3px 0}.l-full .tn-dec td:nth-child(n+3){grid-column:1/-1;white-space:normal}.l-full .tn-dec td:nth-child(4)::before{content:"Mass number "}.l-full .tn-dec td:nth-child(5)::before{content:"Atomic number "}}
+.l-fn ol{list-style:decimal}.l-fn .l-work>span:nth-child(3n+1){text-align:right}
+/* phones: two rows of buttons, so more of the notes shows */
+@media(max-width:760px){.lrn .l-nbox .l-acts:has(#nn){display:flex;flex-wrap:wrap;gap:10px}.lrn .l-nbox .l-acts #nw{order:-1;flex:1 0 100%}.lrn .l-nbox .l-acts #nn,.lrn .l-nbox .l-acts #nd,.lrn .l-nbox .l-acts #quiz{flex:1 1 0;min-height:48px;padding:8px 6px;justify-content:center;text-align:center;white-space:nowrap}.lrn .l-nbox #nn span{display:none}}

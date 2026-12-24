@@ -86,7 +86,7 @@ const PTS=[
 [['Joining','Small nuclei join to make a larger one','Small nuclei <b>join</b> to make a larger nucleus'],['Joining','A little mass is lost, and energy is released','A little mass is lost, and energy is released'],['Joining','It is how stars get their energy','This is how stars get their energy'],
  ['Joining','Fission is different: a large nucleus splits','a large nucleus splits into two smaller nuclei'],
  ['Needs','Nuclei are positive, so they repel','Nuclei are positive, so they <b>repel</b> each other'],['Needs','High temperature: fast enough to get close','makes them move fast enough to get close and fuse'],['Needs','High pressure: more collisions','makes them collide more often']]];
-/* section, question, answer, what doesn't score */
+/* section, question, answer, what doesn't score. The definitions in notes/radioactivity.js are added to these, except the two that one card already compares (`together`) */
 const CARDS=[
  [0,'What are isotopes?','Atoms with the same number of protons but a different number of neutrons.','“The same element”, with nothing about neutrons'],
  [1,'What is an alpha particle?','2 protons and 2 neutrons, the same as a helium nucleus.'],
@@ -96,15 +96,12 @@ const CARDS=[
  [1,'What stops beta particles?','A few mm of aluminium.'],
  [1,'Which is the most ionising: alpha, beta or gamma?','Alpha is the most ionising, then beta, then gamma.'],
  [1,'What is ionising radiation?','Radiation that removes electrons from atoms (or molecules), turning them into ions.','Saying that it adds electrons'],
- [1,'What is background radiation? Give one source.','Ionising radiation that is around us all the time, from sources in the environment such as rocks, radon gas and cosmic rays.','Giving “cosmic microwave background radiation” as a source'],
  [3,'What does half-life mean?','The time taken for the activity of a sample to halve.','“Half the time”, or “the time for the mass of the sample to halve”'],
- [3,'What is the unit of activity, and what does it count?','The becquerel (Bq). It counts the nuclei that decay each second.','Giving the unit as hertz (Hz)'],
  [3,'What fraction of the activity is left after two half-lives?','A quarter. It halves, then halves again.'],
  [3,'Radioactive decay is random. What does that mean?','It is not possible to know when a nucleus will decay.','“It decays at different speeds”'],
  [4,'What is the difference between irradiation and contamination?','Irradiation is being exposed to radiation from a source. Contamination is getting radioactive material on or in something.','Saying that an irradiated object becomes radioactive'],
  [5,'What is nuclear fission?','A large nucleus splitting into two smaller (daughter) nuclei, releasing neutrons and energy.'],
- [6,'What do the moderator and the control rods do?','The moderator slows neutrons down. The control rods absorb neutrons.','“The control rods slow the neutrons down”'],
- [7,'What is the difference between fission and fusion?','Fission is a large nucleus splitting into two smaller (daughter) nuclei. Fusion is two small nuclei joining to make a larger one.','Writing “atom” instead of “nucleus”']];
+ [6,'What do the moderator and the control rods do?','The moderator slows neutrons down. The control rods absorb neutrons.','“The control rods slow the neutrons down”']];
 /* section, name, question, marking points */
 const LONG=[
  [1,'Showing a source is gamma','A source gives out only gamma radiation. Describe an experiment to show this, with one safety precaution. (5 marks)',['Measure the background count rate with no source, and subtract it','Measure the count rate with the source, using a Geiger-Müller tube and counter','Paper and then aluminium make almost no difference to the count rate','Thick lead reduces the count rate a lot','Safety: hold the source with tongs, or keep it in a lead-lined box']],
@@ -126,5 +123,5 @@ const DECAYS=[
  [['Lithium','Li',10,3,'Li'],['Oxygen','O',25,8,'O'],['Helium','He',7,2,'He'],['Boron','B',16,5,'B'],['Helium','He',5,2,'He']],
  [['Uranium','U',238,92,'Rn',222,86],['Thorium','Th',232,90,'Pb',208,82],['Uranium','U',235,92,'Ac',227,89],['Radium','Ra',226,88,'Bi',210,83],['Radium','Ra',226,88,'Pb',206,82],['Thorium','Th',232,90,'Bi',212,83]]];
 const FIRST=[['Radium','Ra',226,88,'Rn'],['Carbon','C',14,6,'N'],['Technetium','Tc',99,43,'Tc'],['Beryllium','Be',13,4,'Be']];
-(window.COSMOS_NOTES=window.COSMOS_NOTES||{})[7]={art:'img/nucleus.webp',left:4,thirds:[0,2,5],ready:['S51','S52','S53','S55','S56','S57','S58','S59'],calc:{S53:'equations',S55:'halflife'},lab:'radioactivity-lab.html',sims:{S53:['equation','Decay'],S55:['decay','Half-life']},notes:NOTES,map:MAP,points:PTS,cards:CARDS,long:LONG,beside:{},sums:{halflife:{examples:EXS,pool:POOL},equations:{examples:FIRST,pool:DECAYS}}};
+(window.COSMOS_NOTES=window.COSMOS_NOTES||{})[7]={art:'img/nucleus.webp',left:4,thirds:[0,2,5],ready:['S51','S52','S53','S55','S56','S57','S58','S59'],calc:{S53:'equations',S55:'halflife'},lab:'radioactivity-lab.html',sims:{S53:['equation','Decay'],S55:['decay','Half-life']},notes:NOTES,map:MAP,points:PTS,cards:CARDS,together:['irradiation','contamination'],long:LONG,beside:{},sums:{halflife:{examples:EXS,pool:POOL},equations:{examples:FIRST,pool:DECAYS}}};
 }
