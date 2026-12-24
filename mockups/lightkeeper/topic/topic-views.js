@@ -58,7 +58,7 @@ function rich(t){
 var FIGRE = /^\s*\[\[fig:([\w\-]+\/[\w\-]+)\|(\d+)\|([^\]]*)\]\]\s*$/;
 // a picture never links away (John, 24 Dec: a click on a graph to circle an answer opened a new tab). A picture students
 // answer or draw on takes only those clicks; any other picture shown smaller than its real size opens larger on this page
-function figHTML(m){ return '<figure class="qfig"><img src="fig/' + m[1] + '.webp" alt="' + esc(m[3]) + '" style="width:' + m[2] + 'px" loading="lazy" decoding="async"></figure>'; }
+function figHTML(m){ return '<figure class="qfig"><img src="fig/' + m[1] + '.webp" alt="' + esc(m[3]) + '" style="width:' + m[2] + 'px" loading="lazy" decoding="async" draggable="false"></figure>'; }
 function zoomable(im){ var f = im.closest(".qfig"); return !!f && !document.body.classList.contains("pen-on") && !f.classList.contains("slotfig") && !im.closest(".drawbox, .pdoc, .figzoom") && im.naturalWidth > 0 && im.getBoundingClientRect().width * 1.25 < Math.min(parseFloat(im.style.width || im.naturalWidth), innerWidth - 40) && !(im.closest(".dfig") && drawGet(im.closest(".dfig").dataset.draw).length); }
 document.addEventListener("mouseover", function(e){ var im = e.target; if (im.tagName === "IMG" && im.closest(".qfig")) im.classList.toggle("zoomin", zoomable(im)); });
 document.addEventListener("click", function(e){ var im = e.target; if (im.tagName !== "IMG" || !im.closest(".qfig") || !zoomable(im)) return;
@@ -1211,7 +1211,7 @@ function optDrawHTML(b, k, lock){ var f = optFig(b, k); return f ? drawHTML(b.pa
 /* ---- every exam picture on the page can take a drawing ---- */
 function sitting(){ return !!(RV && !RV.submitted && document.querySelector(".pcase")); }
 function drawAll(){
-  document.querySelectorAll("#main .ritem[data-b] .qfig img").forEach(function(im){ var f = im.closest(".qfig"); if (im.closest(".pdoc")) return;
+  document.querySelectorAll("#main .ritem[data-b] .qfig img").forEach(function(im){ var f = im.closest(".qfig"); if (im.closest(".pdoc") || f.classList.contains("slotfig")) return;   // a picture that takes a click answer keeps it for the answer
     if (!f.dataset.draw){ var b = RV && RV.B[+f.closest(".ritem").dataset.b]; if (!b) return; f.dataset.draw = drawId(b.part, im.getAttribute("src")); }
     if (f.classList.contains("dcopy")){ var it = f.closest(".ritem");   // the copy takes the place of the same picture in this part
       it.querySelectorAll(".qfig:not(.dcopy) img").forEach(function(x){ if (x.getAttribute("src") === im.getAttribute("src") && !x.closest(".slotfig")) x.closest(".qfig").style.display = "none"; });
@@ -1221,7 +1221,17 @@ function drawAll(){
       var a = document.createElement("div"); a.className = "dacts"; a.hidden = true; a.innerHTML = '<button class="btn" data-dundo>' + ic("undo") + 'Undo</button><button class="btn" data-dclear>Clear</button>'; f.appendChild(a);
       cvInit(f, cv); if (!im.complete) im.addEventListener("load", function(){ figDraw(f); }, {once: true}); }
     figDraw(f); });
-  instAll(); }
+  instAll(); var none = !document.querySelector("#main .dfig");
+  document.querySelectorAll(".pcase [data-pen]").forEach(function(b){ b.disabled = none; }); }
+/* A ring drawn round the answer on a picture that takes a click answer ("Draw a circle around the anomalous result")
+   answers there, at the middle of the ring, as a click would. */
+(function(){ var P = null;
+  document.addEventListener("pointerdown", function(e){ var f = e.target.closest && e.target.closest(".slotfig"); P = f && !e.target.closest("button") ? {f: f, pts: [[e.clientX, e.clientY]]} : null; }, true);
+  document.addEventListener("pointermove", function(e){ if (P) P.pts.push([e.clientX, e.clientY]); }, true);
+  document.addEventListener("pointerup", function(e){ if (!P) return; var g = P; P = null; var xs = g.pts.map(function(q){ return q[0]; }), ys = g.pts.map(function(q){ return q[1]; });
+    if (Math.max.apply(0, xs) - Math.min.apply(0, xs) < 14 && Math.max.apply(0, ys) - Math.min.apply(0, ys) < 14) return;   // a tap is a click already
+    var cx = (Math.max.apply(0, xs) + Math.min.apply(0, xs)) / 2, cy = (Math.max.apply(0, ys) + Math.min.apply(0, ys)) / 2;
+    setTimeout(function(){ var t = document.elementFromPoint(cx, cy); if (t && g.f.contains(t)) t.dispatchEvent(new MouseEvent("click", {bubbles: true, clientX: cx, clientY: cy})); }, 0); }, true); })();
 function figDraw(f){ var im = f.querySelector("img"), cv = f.querySelector("canvas.dcv"), da = f.querySelector(".dacts"); if (da) da.hidden = !(sitting() && drawGet(f.dataset.draw).length);
   if (!im || !cv || !im.naturalWidth) return;
   var r = contentRect(im), fr = f.getBoundingClientRect(), dp = window.devicePixelRatio || 1, L = (f._cur ? f._L : drawGet(f.dataset.draw)).concat(f._cur ? [f._cur] : []);
@@ -1272,13 +1282,14 @@ function pcase(on){ var rail = document.querySelector(".toolrail"), c = document
 function penSet(t){ PEN.tool = t; document.body.classList.toggle("pen-on", !!PEN.tool);
   document.querySelectorAll(".pcase [data-pen]").forEach(function(b){ var on = b.dataset.pen === PEN.tool || !!PEN.inst[b.dataset.pen]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   var o = document.querySelector(".pc-open"), n = PCASE.filter(function(x){ return x[0] === PEN.tool; })[0];   // on a phone the bar's button names the tool that is on
-  if (o){ o.innerHTML = ic("t-" + (n ? n[0] : "pen")) + '<span>' + (n ? n[1] : "Draw") + '</span>'; o.classList.toggle("on", !!n); } }
+  var ins = Object.keys(PEN.inst).map(function(k){ return PCASE.filter(function(x){ return x[0] === k; })[0]; }); if (!n && ins.length === 1) n = ins[0];
+  if (o){ o.innerHTML = ic("t-" + (n ? n[0] : "pen")) + '<span>' + (n ? n[1] : "Draw") + '</span>'; o.classList.toggle("on", !!PEN.tool || ins.length > 0); } }
 document.addEventListener("click", function(e){ var b = e.target.closest("[data-pen]");
   if (b){ var t = b.dataset.pen; if (t === "ruler" || t === "prot"){ if (PEN.inst[t]) instOff(t); else instOn(t); penSet(PEN.tool); } else penSet(PEN.tool === t ? null : t);
-    if (document.body.classList.contains("pc-show") && t !== "ruler" && t !== "prot") pcStrip(false); return; }
+    if (document.body.classList.contains("pc-show")) pcStrip(false); return; }
   if (e.target.closest("[data-pc-open]")) pcStrip(!document.body.classList.contains("pc-show")); });
 function pcStrip(on){ document.body.classList.toggle("pc-show", on); var o = document.querySelector(".pc-open"); if (o) o.setAttribute("aria-expanded", on); }
-document.addEventListener("keydown", function(e){ if (document.querySelector(".modal.open, .kitm")) return;
+document.addEventListener("keydown", function(e){ if (document.querySelector(".modal.open, .kitm") || document.body.classList.contains("lt-open")) return;
   if (e.key === "Escape"){ var fi = document.activeElement && document.activeElement.closest && document.activeElement.closest(".inst");
     if (fi){ instOff(fi.dataset.inst); penSet(PEN.tool); return; }   // Esc on the ruler or protractor puts it away
     if (PEN.tool){ penSet(null); return; } }
@@ -1290,18 +1301,18 @@ document.addEventListener("keydown", function(e){ if (document.querySelector(".m
    Each keeps its place on its picture (point and angle), so it stays put when the page reflows (a drawer opens, the window
    is resized). Scales are real; the numbers, the grip and the ruler's length are kept big enough to read and use on a phone. */
 var INST = {
-  ruler: {name: "Ruler", make: function(k){ var fs = Math.max(3.6, 13 / k), us = Math.max(2.8, 11 / k), gr = Math.max(5, 22 / k), h = Math.max(20, fs + 12),
+  ruler: {name: "Ruler", make: function(k){ var fs = Math.max(3.6, 13 / k), us = Math.max(2.8, 12 / k), gr = Math.max(5, 22 / k), h = Math.max(20, fs + 12),
       cm = Math.max(5, Math.min(15, Math.floor(((Math.min(innerWidth, 1200) - 24) / k - 10 - 2 * gr - 4) / 10))), L = cm * 10, w = L + 10 + 2 * gr + 4;
       var s = '<rect class="ib" x="0.5" y="0.5" width="' + (w - 1) + '" height="' + (h - 1) + '" rx="1.5"/>';
-      for (var i = 0; i <= L; i++){ var x = 5 + i, l = i % 10 ? (i % 5 ? 2.5 : 4) : 6; s += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + l + '"/>'; if (!(i % 10)) s += '<text x="' + x + '" y="' + (7 + fs) + '" style="font-size:' + fs + 'px">' + i / 10 + '</text>'; }
+      for (var i = 0; i <= L; i++){ var x = 5 + i, l = i % 10 ? (i % 5 ? 2.5 : 4) : 6; s += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + l + '"/>'; if (!(i % (fs > 7 ? 20 : 10))) s += '<text x="' + x + '" y="' + (7 + fs) + '" style="font-size:' + fs + 'px">' + i / 10 + '</text>'; }
       var gx = L + 10 + gr, gy = h / 2;
       return {w: w, h: h, ox: 5, oy: 0, svg: s + '<text x="' + (L + 5) + '" y="' + (h - 2) + '" class="iu" style="font-size:' + us + 'px">cm</text>' + grip(gx, gy, gr)}; }},
-  prot: {name: "Protractor", make: function(k){ var R = 50, fo = Math.max(3.4, 12 / k), fi = Math.max(2.8, 11 / k), gr = Math.max(5, 22 / k), inner = fi <= 4.2, step = fo > 4.6 ? 20 : 10;
+  prot: {name: "Protractor", make: function(k){ var R = 50, fo = Math.max(3.4, 12.5 / k), fi = Math.max(2.8, 12 / k), gr = Math.max(5, 22 / k), inner = fi <= 4.2, step = fo > 4.6 ? 20 : 10;
       var s = '<path class="ib" d="M3 53A50 50 0 0 1 103 53L103 59L3 59Z"/>';
       for (var t = 0; t <= 180; t++){ var r = t % 10 ? (t % 5 ? 2.5 : 4) : 6, c = Math.cos(t * Math.PI / 180), n = Math.sin(t * Math.PI / 180);
         s += '<line x1="' + (53 + R * c).toFixed(2) + '" y1="' + (53 - R * n).toFixed(2) + '" x2="' + (53 + (R - r) * c).toFixed(2) + '" y2="' + (53 - (R - r) * n).toFixed(2) + '"/>';
-        if (!(t % step)) s += '<text x="' + (53 + (R - 7 - fo / 2) * c).toFixed(2) + '" y="' + (53 + fo * 0.35 - (R - 7 - fo / 2) * n).toFixed(2) + '" style="font-size:' + fo + 'px">' + t + '</text>' +
-          (inner ? '<text class="in" x="' + (53 + (R - 9 - fo - fi / 2) * c).toFixed(2) + '" y="' + (53 + fi * 0.35 - (R - 9 - fo - fi / 2) * n).toFixed(2) + '" style="font-size:' + fi + 'px">' + (180 - t) + '</text>' : ''); }
+        if (!(t % step)){ var lab = function(rr, f, txt, cls){ var x = 53 + rr * c, y = 53 - rr * n; return '<text' + cls + ' x="' + x.toFixed(2) + '" y="' + (y + f * 0.35).toFixed(2) + '" transform="rotate(' + (90 - t) + ' ' + x.toFixed(2) + ' ' + y.toFixed(2) + ')" style="font-size:' + f + 'px">' + txt + '</text>'; };   // numbers follow the arc
+          s += lab(R - 6.5 - fo * 0.5, fo, t, '') + (inner ? lab(R - 8 - fo - fi * 0.5, fi, 180 - t, ' class="in"') : ''); } }
       var ga = 55 * Math.PI / 180, gd = Math.min(24, R - 16 - fo - (inner ? fi : 0) - gr);   // the grip sits off the 90° line, clear of a normal drawn there
       return {w: 106, h: 61, ox: 53, oy: 53, svg: s + '<line x1="3" y1="53" x2="103" y2="53"/><line x1="53" y1="47" x2="53" y2="53"/><circle class="ic" cx="53" cy="53" r="1.2"/>' + grip(53 + gd * Math.cos(ga), 53 - gd * Math.sin(ga), gr)}; }}};
 function grip(x, y, r){ return '<circle class="ig" data-turn cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + r.toFixed(2) + '"/><path class="igi" d="M' + (x - r * 0.5).toFixed(2) + ' ' + (y - r * 0.36).toFixed(2) + 'a' + (r * 0.6).toFixed(2) + ' ' + (r * 0.6).toFixed(2) + ' 0 1 1 0 ' + (r * 0.72).toFixed(2) + '" style="stroke-width:' + (r * 0.14).toFixed(2) + 'px"/>'; }
@@ -1314,7 +1325,9 @@ function instOn(t){ var top = topBar();
   // it goes on the picture last drawn on if that is in view, otherwise the picture most in view, inside the part you can see
   var vis = function(im){ var r = contentRect(im); return {l: r.left, r: r.left + r.width, t: Math.max(r.top, top), b: Math.min(r.top + r.height, innerHeight), w: r.width, im: im}; };
   var L = pics().map(vis).filter(function(v){ return v.b - v.t > 60; }).sort(function(a, b){ return (b.b - b.t) * b.w - (a.b - a.t) * a.w; });
-  var v = L.filter(function(v){ return v.im.closest(".dfig").dataset.draw === PEN.last; })[0] || L[0]; if (!v) return;
+  var v = L.filter(function(v){ return v.im.closest(".dfig").dataset.draw === PEN.last; })[0] || L[0];
+  if (!v){ var near = pics().sort(function(a, b){ var ra = contentRect(a), rb = contentRect(b); return Math.abs(ra.top + ra.height / 2 - innerHeight / 2) - Math.abs(rb.top + rb.height / 2 - innerHeight / 2); })[0];
+    if (!near) return; near.scrollIntoView({block: "center"}); return instOn(t); }   // none in view: the nearest picture comes into view
   var k = kOf(v.im), D = INST[t].make(k), r = contentRect(v.im);
   var x = t === "ruler" ? v.l + Math.min(v.w * 0.06, 30) : (v.l + v.r) / 2, y = t === "ruler" ? Math.min(v.t + (v.b - v.t) * 0.5, v.b - D.h * k) : Math.min(v.b - 8 * k, Math.max(v.t + 53 * k, v.t + (v.b - v.t) * 0.8));
   x = Math.min(x, railLeft() - (D.w - D.ox) * k); x = Math.max(x, 6 + D.ox * k); y = Math.max(y, top + 4 + D.oy * k);   // clear of the tool rail and the timer bar
