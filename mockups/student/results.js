@@ -126,7 +126,7 @@ window.Results = (function () {
   };
   function ask(s) { return '<a class="gold" href="' + S.examUrl(s) + '" target="_blank" rel="noopener">Exam questions on ' + esc(S.name(s)) + '</a>'; }
   /** A test, exam or paper that has been sat. */
-  function sat(x) { return result({ name: x.name, note: S.date(x.t), x: x, grade: x.of >= 30 && !x.loose ? 'Grade ' + D.grade(pct(x)) : '', href: x.url, away: true }); }
+  function sat(x) { return result({ name: x.name, note: S.date(x.t), x: x, grade: x.of >= S.RULES.graded && !x.loose ? 'Grade ' + D.grade(pct(x)) : '', href: x.url, away: true }); }
   function newest(a, b) { return b.t - a.t; }
   function empty(text) { return '<p class="r-no">' + text + '</p>'; }
 

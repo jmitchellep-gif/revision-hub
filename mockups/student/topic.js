@@ -49,9 +49,9 @@ window.TopicSpace = (function () {
     var L = S.life()[id], c = S.lastQuiz(id), last = S.lastTest(id), m = D.facts(t).ideas.filter(function (x) { return x.id === id; })[0].exam, lab = Pages.lab(t, id), own = lab && COSMOS_LAB_TESTS.indexOf(id) >= 0, n = S.checkLength(id);
     var first = L.fading ? 'quiz' : L.stage === 3 ? 'exam' : (!c || c.got / c.of < .5) && !(S.mine.learned[id] > (c ? c.t : 0)) ? 'learn' : S.labFirst(id) ? 'lab' : 'quiz';
     return part('learn', 'Learn', '', [item('Learn', S.learnMins(id) + ' min', { run: { type: 'learn', star: id } })], first === 'learn') +
-      (!own || L.stage === 3 || L.quick ? part('quiz', 'Quiz', c ? '<b>' + c.got + ' / ' + c.of + '</b> · ' + S.date(c.t) : '', [L.stage === 3 && !L.fading ? item('Quiz', 'Quick check due ' + S.date(L.due), 'none') : item('Quiz', (L.quick ? 'Quick check · ' : 'Check · ') + n + ' questions', { run: { type: 'check', star: id } })], first === 'quiz') : '') +
+      (!own || L.stage === 3 || L.quick ? part('quiz', 'Quiz', c ? '<b>' + c.got + ' / ' + c.of + '</b> · ' + S.date(c.t) : '', [L.stage === 3 && !L.fading ? item('Quiz', 'Quick check due ' + S.date(L.due), 'none') : item('Quiz', (L.quick ? 'Quick check · ' : 'Check · ') + n + ' questions' + (S.pass(id) ? ' · ' + S.pass(id) : ''), { run: { type: 'check', star: id } })], first === 'quiz') : '') +
       part('exam', 'Exam questions', m.of ? '<b>' + m.got + ' / ' + m.of + '</b> marks' : '', [item('Exam questions', count(exams(t, id), 'question'), go(t, id))], first === 'exam') +
-      (lab ? part('lab', 'Simulation', last ? '<b>' + last.got + ' / ' + last.of + '</b> · ' + S.date(last.t) : '', [item('Simulation', esc(lab.name) + (own && L.stage < 3 ? ' · Check, ' + S.RULES.check + ' questions' : ''), { href: lab.url })], first === 'lab') : '');
+      (lab ? part('lab', 'Simulation', last ? '<b>' + last.got + ' / ' + last.of + '</b> · ' + S.date(last.t) : '', [item('Simulation', esc(lab.name) + (own && L.stage < 3 ? ' · Check, ' + S.RULES.check + ' questions · ' + S.need(S.RULES.check, S.RULES.strong) + ' makes it strong' : ''), { href: lab.url })], first === 'lab') : '');
   }
 
   function panel(t, id, M) {

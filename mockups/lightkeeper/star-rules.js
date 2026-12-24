@@ -23,6 +23,7 @@ var CosmosStars = (function () {
     review: 80,                          // % that restores a fading star: 4 out of 5
     gaps: [1, 3, 7, 30, 90, 180, 365],   // days until a main-sequence star fades; each passed review moves one along, a failed one goes back one.
                                          // Being late changes nothing (John): coming back after a month is still only the second time they've learnt it
+    graded: 30,                          // marks: the shortest exam, paper or test that gets an estimated grade and counts in the average exam grade (John, 23 Dec)
     examLead: 21,                        // a star that would next fade after the exam fades this many days before it instead
     diagnostic: { each: 5 },             // a topic's diagnostic test: questions on each star. Same marks as a check, but it never sets a fading star back,
                                          // and below the igniting mark (or with fewer answers) all it can do to the star is turn a nebula into a protostar

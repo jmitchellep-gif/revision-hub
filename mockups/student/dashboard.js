@@ -89,7 +89,7 @@ window.Dash = (function () {
     return l;
   }
   /** What counts towards the average exam grade: exams, tests and timed papers of 30 marks or more (John, 24 Dec). Question practice doesn't count. */
-  function exams() { return tests().filter(function (x) { return x.of >= 30 && !x.loose; }); }
+  function exams() { return tests().filter(function (x) { return x.of >= S.RULES.graded && !x.loose; }); }
   /** The grade for a percentage, from the average of Pearson's boundaries. An estimate, and every page says so. */
   function grade(p) { var G = COSMOS_GRADES[LK_ROUTE], i = 0; while (i < G.pct.length && p < G.pct[i]) i++; return G.grades[i] || 'U'; }
   function average() { var l = exams(); return l.length ? { grade: grade(l.reduce(function (n, x) { return n + 100 * x.got / x.of; }, 0) / l.length), n: l.length } : null; }
@@ -102,8 +102,8 @@ window.Dash = (function () {
   function setRoute(r) { if (r === LK_ROUTE) return Pages.shut(); try { localStorage.setItem('lk-route', r); } catch (e) {} location.href = location.pathname + '#home'; if (!location.search) location.reload(); }
   function stats() {
     var a = average(), n = S.STARS.filter(function (s) { return level(s.id); }).length;
-    function stat(label, value, note, act) { var h = '<span class="d-lb">' + label + '</span><span class="d-vl">' + value + (note ? ' <small>' + note + '</small>' : '') + '</span>'; return act ? '<button class="d-st ed2" ' + act + '>' + h + I('pen') + '</button>' : '<div class="d-st">' + h + '</div>'; }
-    return '<section class="d-sts" aria-label="Grades and totals">' + stat('Target grade', S.mine.target || '–', S.mine.target ? '' : 'Not set', 'data-act="target"') + stat('Average exam grade', a ? a.grade : '–', a ? 'estimated · ' + count(a.n, 'exam') : 'No graded exams yet') + stat('Key ideas tried', n + ' of ' + S.STARS.length) + '</section>';
+    function stat(label, value, note, act, ic) { var h = '<span class="d-lb">' + label + '</span><span class="d-vl">' + value + (note ? ' <small>' + note + '</small>' : '') + '</span>'; return act ? '<button class="d-st ed2" ' + act + '>' + h + I(ic || 'pen') + '</button>' : '<div class="d-st">' + h + '</div>'; }
+    return '<section class="d-sts" aria-label="Grades and totals">' + stat('Target grade', S.mine.target || '–', S.mine.target ? '' : 'Not set', 'data-act="target"') + stat('Average exam grade', a ? a.grade : '–', a ? 'estimated · ' + count(a.n, 'exam') + ' of ' + S.RULES.graded + '+\u00a0marks' : 'Needs an exam of ' + S.RULES.graded + '+\u00a0marks', 'data-dash="how"', 'go') + stat('Key ideas tried', n + ' of ' + S.STARS.length) + '</section>';
   }
 
   /* ---- physics knowledge and core skills ---- */
@@ -200,7 +200,7 @@ window.Dash = (function () {
     l.push({ k: 'end', m: Math.min(5, Math.max(0, balance())), name: '', title: 'Finish' }); setTimeout(function () { var b = document.querySelector('[data-dash=edit]'); if (b) b.focus({ preventScroll: true }); }); Plan.keep(l, sug ? 'Back to the suggested plan' : 'Changed your plan', onT);
   }
   var ACT = {
-    edit: edit, done: done, skill: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'exam') + '/s' + d.n; }, lesson: openSkill, course: coursePop, route: function (d) { setRoute(d.r); }, confidence: function () { location.hash = 'results/conf/session'; }, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
+    edit: edit, done: done, skill: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'exam') + '/s' + d.n; }, lesson: openSkill, course: coursePop, how: function () { location.hash = 'how/grades'; }, route: function (d) { setRoute(d.r); }, confidence: function () { location.hash = 'results/conf/session'; }, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
     reset: function () { step(); draft = Plan.build(Plan.length(), onT); redo('reset'); },
     less: function (d) { size(+d.n, -2, 'less'); }, more: function (d) { size(+d.n, 2, 'more'); },
     up: function (d) { step(); var i = +d.n; draft.splice(i - 1, 0, draft.splice(i, 1)[0]); redo('up', i - 1); }, drop: function (d) { step(); draft.splice(+d.n, 1); redo('drop', d.n); },
