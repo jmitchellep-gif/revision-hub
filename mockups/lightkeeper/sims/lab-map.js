@@ -4,7 +4,7 @@
    topic/radioactivity-stars.js; here it has only what the student website needs. */
 /* Stars whose section's Check asks all ten of its questions about that one star (John, 24 Dec: each simulation test covers one star). The student website sends
    students to the simulation for these stars' checks; the others have a check of their own until their test is split. Add a star here when its test is ready. */
-window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S62", "S63", "S66", "S67", "S68", "S69", "S70", "S71", "S72", "S73", "S74"];
+window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S62", "S63", "S66", "S67", "S68", "S69", "S70", "S71", "S72", "S73", "S74"];
 window.COSMOS_LAB_MAP = (function(){
   var L = {
     motion: "Motion graphs", push: "Resultant force", lift: "Lift-off", air: "Air resistance", fma: "F = ma", fall: "Coming home",
@@ -14,7 +14,8 @@ window.COSMOS_LAB_MAP = (function(){
     wav: "Wave basics", weq: "Wave equations",
     dop: "Doppler, reflection and refraction", ray: "Light, sound and ray diagrams",
     rix: "Refraction and refractive index", tir: "Total internal reflection", ems: "The EM spectrum",
-    emu: "Uses and dangers of EM waves", hea: "Sound and hearing", osc: "Oscilloscope traces"};
+    emu: "Uses and dangers of EM waves", hea: "Sound and hearing", osc: "Oscilloscope traces",
+    sto: "Energy stores and conservation", eff: "Efficiency and Sankey diagrams"};
   function s(sim, does, also){ return {sim: sim, name: L[sim], does: does, also: also || ""}; }
   return {
     forces: {file: "forces-lab.html", name: "Forces Lab", stars: {
@@ -60,6 +61,10 @@ window.COSMOS_LAB_MAP = (function(){
       S29: [s("tir", "Find critical angles, and send light along an optical fibre and through a prism.")],
       S73: [s("hea", "Find the limits of hearing, and measure the speed of sound in two ways.")],
       S74: [s("osc", "Change the pitch and loudness of a sound and measure its trace.")]
+    }},
+    energy: {file: "energy-lab.html", name: "Energy Lab", stars: {
+      S30: [s("sto", "Drop a ball, launch a car and light a torch, and follow the energy from store to store.")],
+      S31: [s("eff", "Compare devices, draw Sankey diagrams to scale and test a motor.")]
     }},
     astrophysics: {file: "forces-lab.html", name: "Forces Lab", stars: {
       S62: [s("orbit", "See how gravity keeps a spacecraft in orbit, and switch it off.")],

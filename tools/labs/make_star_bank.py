@@ -50,10 +50,14 @@ PICK = {
         "S73": "01 02 03 05 06 08 09 83 10a 10b 10c 11a 11b 11c 12 13 15 17 18 19 20 25 27 28 29",
         "S74": "02 03 05 06 10b 10c 11 12 13 14 17 18 19 83 20 21 23 26 29",
     },
+    "energy": {
+        "S30": "01 02 03 04 05 09 10 11 12 13 20 22a 22b 22c 23 24 26 27 81",
+        "S31": "01a 01b 01c 02 03b 04 05 06 09 81 11 20 21 22 25 26 28 31 84",
+    },
 }
 KEEP = ("id", "star", "spec", "type", "level", "stem", "unit", "options", "columns", "variants", "feedback", "graph", "not_with", "tol")
 
-bank = {q["id"]: q for f in ("forces", "electricity", "astrophysics", "waves") for q in json.loads((ROOT / f"data/questions/{f}.json").read_text(encoding="utf-8"))["items"]}
+bank = {q["id"]: q for f in ("forces", "electricity", "astrophysics", "waves", "energy") for q in json.loads((ROOT / f"data/questions/{f}.json").read_text(encoding="utf-8"))["items"]}
 for lab, stars in PICK.items():
     out = {}
     for star, ids in stars.items():

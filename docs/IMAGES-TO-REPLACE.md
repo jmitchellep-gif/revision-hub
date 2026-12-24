@@ -396,3 +396,15 @@ Brief for ChatGPT: `design-collaboration/briefs/2026-12-23-lab-road-art-claude.m
 | Road, light gates | Drawn in code | Road surface and a light gate |
 | Booster scene | Booster, tower, arms and sky drawn in code | One picture each |
 | Check: trolley, ramp, falling ball | Drawn in code | One style with the rest, after the lab scenes |
+
+## Energy Lab (`mockups/lightkeeper/sims/energy-lab.html`, 24 Dec 2026)
+
+Everything is drawn in code as a stand-in. One flat style with the other labs: cream bodies, plum outlines, amber details, grey metal. Parts that move must be separate pictures.
+
+| Where | Now | Wanted |
+|---|---|---|
+| Energy stores: falling ball | Student on a tower, ball, 5.0 m arrow | Student, tower, ball; the student's whole head must show on a phone |
+| Energy stores: toy car, braking car | Drawn in code, wheels turn and glow | Toy car with rubber-band launcher; car side view with separate wheels |
+| Energy stores: gas burner | Gas bottle, burner, tripod, beaker, thermometer | One set, with the flame and the water separate |
+| Energy stores: torch, magnets | Drawn in code | Torch cut away to show the battery and lamp; two bar magnets with hands that leave N and S clear |
+| Efficiency: motor test | Power supply, joulemeter, motor, pulley, 1.0 kg load on a bench | One set in the same style as the Electricity Lab's meters |

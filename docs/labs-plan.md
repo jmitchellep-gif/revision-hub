@@ -76,6 +76,7 @@ First section built to it: Motion graphs, on its own page for now (`sims/motion-
 
 - **Electricity:** Current and voltage (S15, S16, built); Series and parallel circuits (S18, S19, built); Charge and energy (S13, S14, S20, built); LDRs and thermistors (S17, built); Static electricity (S70 to S72, Physics only, built); Mains safety (S21, built).
 - **Waves:** one simulation for each star: Wave basics (S22, built); Wave equations (S23, built); Doppler, reflection and refraction (S24, built); Light, sound and ray diagrams (S27, built); Refraction and refractive index (S28, built); Total internal reflection (S29, built); The EM spectrum (S25, built); Uses and dangers of EM waves (S26, built); Sound and hearing (S73, Physics only, built); Oscilloscope traces (S74, Physics only, built).
+- **Energy:** one simulation for each star: Energy stores and conservation (S30, built); Efficiency and Sankey diagrams (S31, built); Conduction, convection and radiation (S32); Radiation and insulation (S33); Work done (S34); GPE and KE (S35); Power (S36); Power stations (S75, Physics only).
 - **Energy:** Energy stores and efficiency (S30, S31); Conduction, convection and radiation (S32, S33); Work, GPE, KE and power (S34 to S36); Power stations (S75).
 - **Solids, liquids and gases:** Density (S37, S38); Pressure (S39, S40); Heating and changes of state (S76, S77); Gas laws (S41 to S44).
 - **Magnetism:** Magnetic fields (S45 to S47, S78); The motor effect (S48); Induced voltage and generators (S49, S50); Transformers (S79).
@@ -197,3 +198,9 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - Almost every question with its own picture or cards fits a 390 × 844 screen without scrolling. Questions that use the simulation itself (2 or 3 in each test) still need it on a phone: question, simulation, controls, then Submit.
 - A Learn card or a result card leaves Explore, Learn, Check and Home free to tap.
 - Long word equations do not fit on one line of a phone, so say them as a sentence ("the sum of the clockwise moments equals the sum of the anticlockwise moments") or keep them under about 40 characters.
+
+## Energy Lab (from 24 Dec 2026)
+
+- `energy-lab.html`; shared pictures and the bar scale in `energy/common.js` (it also loads `electricity/circuits.js` and `waves/common.js`).
+- **Energy stores and conservation (S30)**, `energy/stores.js`, codes QS. Six scenes (falling ball, toy car, braking, gas burner, torch, magnets) with a time slider and a bar for each store. The numbers shown are rounded so that they always add up to the total. The shares that go to thermal stores are ours (see the top of the file).
+- **Efficiency and Sankey diagrams (S31)**, `energy/efficiency.js`, codes XS. Five devices with a Sankey diagram to scale, a diagram the student draws with two sliders, and a motor test (energy supplied at six voltages, made up) to record and plot. Efficiencies are typical round values (ours).
