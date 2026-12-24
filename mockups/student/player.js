@@ -425,7 +425,7 @@ window.Run = (function () {
     if (a === 'reset') {
       var o = ask(run); from = from || run.from || '';
       run.steps.forEach(function (x, i) { if (x.k !== 'q' || !run.done[i] && i > run.pos) return; var l = Stu.mine.seen[x.star] = Stu.mine.seen[x.star] || []; if (l.indexOf(x.id) < 0) l.push(x.id); });     // so different questions come next
-      if (isDiag(run)) delete Stu.mine.diagnostic[run.t]; Stu.save(); run = make(o); keep(); show(); var st = document.querySelector('.card .stem'); if (st && !document.querySelector('.card').contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); }
+      if (isDiag(run)) delete Stu.mine.diagnostic[run.t]; Stu.save(); run = make(o); keep(); show(); var st = document.querySelector('.card .stem') || document.querySelector('.card h1,.card h2'); if (st && !document.querySelector('.card').contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); }
     }
   }
   /** Put statement n in place k, or in the first empty place. A statement already there changes places with it, or goes back. */
