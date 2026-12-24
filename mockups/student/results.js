@@ -2,7 +2,7 @@
    Topics down the side with their result, the key ideas of the one chosen beside them, what needs work first. The figures come from Dash.facts. */
 window.Results = (function () {
   'use strict';
-  var S = Stu, I = Art.icon, esc = QText.esc, D = Dash, ALL = [1, 2, 3, 4, 5, 6, 7, 8], BARS = D.BARS, at = { v: 'quiz', t: 0 };
+  var S = Stu, I = Art.icon, esc = function (t) { return QText.esc(t).replace(/\S+ = \S+/g, '<span class="nw">$&</span>'); }, D = Dash, ALL = [1, 2, 3, 4, 5, 6, 7, 8], BARS = D.BARS, at = { v: 'quiz', t: 0 };
   var SURE = 20, UNSURE = 10, SCALE = { quiz: 'Quizzes', conf: 'Confidence', exam: 'Exam questions' };
   function pct(x) { return Math.round(100 * x.got / x.of); }
   function out(x) { return x.got + ' / ' + x.of; }
