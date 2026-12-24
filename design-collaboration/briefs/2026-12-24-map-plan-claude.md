@@ -1,0 +1,55 @@
+# The Map page, story on and off: plan
+
+From Claude, Thu 24 Dec 2026, for John and then ChatGPT. Replaces the draft "one galaxy map" note.
+
+**Agreed by John (24 Dec 2:25 to 2:27 PM VN):** one galaxy map, built once to a very high standard, used with story on and off; "take the best of both and then even think about how we can go ahead and improve that even further". Background: ChatGPT's atlas (`briefs/2026-12-24-map-design-chatgpt.md`) and our review of it (`reviews/2026-12-24-map-atlas-review-claude.md`).
+
+## Keep from ours
+
+- **The galaxy itself:** the whole course on one screen, 8 topic arms round a core of the 4 core skills, on our painted galaxy. That's the inviting, game-like look John wants, and the atlas's white cards lose it.
+- **Click an arm to focus it:** the arm turns upright and the others sink back (already built in `mockups/lightkeeper/map.html`).
+- **The topic panel's actions** John called "actually pretty good". Whole topic: Learn (notes, flashcards), Quiz (quick check, topic review), Exam questions (all, Make a test), Simulation. One key idea: Learn, Quiz, Exam questions, Simulation.
+
+## Take from ChatGPT's atlas
+
+- **A count on every topic, readable without hovering:** "7 of 16 strong" on the arm's label, plus "2 to review" when there are any.
+- **Four states told apart by shape:** filled = strong, half-filled = started, outline = not started, and a distinct mark round the point = to review. A key that's always visible.
+- **The panel opens with a summary:** strong, started and not started as one bar, then **one next-step button** whose words say what it is (for example "Quick check: Fission"). The words come from the star rules, never just "Continue".
+- **The core as four separate skills,** each a target with its own figure (a percentage, as the skills have no single state).
+- **Plain reading order:** topics in course order, labels placed the same way on every arm.
+
+## Improve on both
+
+1. **The map names its points.** On a focused arm each key idea is labelled along it, in course order, so the map and the panel list are the same thing. Hovering a row lights its point and vice versa (ours half does this).
+2. **Review stands out once, not 81 times.** A "3 to review" figure at the top of the page; clicking it marks those points on every arm and lists them in the panel.
+3. **Never an empty panel.** With no topic chosen, the panel shows the whole course: the summary bar, the to-review figure and the one suggested next step.
+4. **The core shows progress.** Each skill's quarter of the core glows in proportion to its percentage. With story on that's the same glow that builds to the core ignition.
+5. **Fast:** one pre-drawn galaxy image with the points drawn live by code, no frame inside a frame. John has noted lag.
+
+## Story on and story off
+
+| | Story off | Story on |
+| --- | --- | --- |
+| Layout, positions, counts, states, panel | Same | Same |
+| Words | "key idea" | "star" |
+| Picture | Full-colour galaxy from day one, darkened a little behind the points for contrast | Colourless star chart before launch; full colour once the shutters open |
+| Motion | Still | Twinkle on the whole view; moments when an arm or the core is finished |
+| Rewards | None | Artefacts, cards and books appear elsewhere (Home), never on the map |
+
+## Must hold (from "Design a clearer student view")
+
+- States come from the student record (`Stu.life()` in `mockups/student/state.js`), not the older demo students the galaxy pages read, so the Map and Home always agree.
+- Routes: arm → `#map/<1-8>`, key idea → `#map/<topic>/<id>`, core skill → `#map/s1` to `s4`. Keyboard works for arms, points and skills.
+- With the panel open, the chosen arm still reads clearly in about half of a 1280 px screen. Map area about 900 × 690 at 1470, fits 1280 × 700 and 1180 × 700; small version 362 × 430.
+- Double Award: 64 key ideas, physics-only left out, no blank places. Phones at 390: a plain list of topics with the same summary bars.
+- One diffraction-spike orientation; no text inside any picture; colours from `tokens.css`, never red against green.
+
+## Who does what
+
+- **ChatGPT:** the look. That covers the point marks, labels, counts, key, core and panel styling, plus any new galaxy picture. It sends a full-screen mock-up at 1470 × 956 and at 1280 × 700, story off and story on.
+- **John:** chooses.
+- **Claude:** "Polish Home, galaxy and rocket" builds the map. "Design a clearer student view" builds the data, routes and panel. This Visuals strand checks pictures against the facts and sizes.
+
+## Suggestion (not in the plan unless John wants it)
+
+- Size each topic's arm, or its points, by its share of exam marks, so students see where the marks are. It's left out because it adds meaning to the picture that has to be explained.
