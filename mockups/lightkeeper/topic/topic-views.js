@@ -922,8 +922,8 @@ function reviewClick(e){
     submitReview(); return; }
   if (!RV) return;
   if (!RV.submitted && RV.started){
-    if (e.target.closest("[data-pause]")){ readReview(); RV.paused = true; RV.everPaused = true; RV.pausedAt = Date.now(); clearTimeout(RV.timer); keepScroll(renderReviewTest); return; }
-    if (e.target.closest("[data-resume]")){ RV.pauseMs += Date.now() - RV.pausedAt; RV.paused = false; keepScroll(renderReviewTest); return; }
+    if (e.target.closest("[data-pause]")){ readReview(); RV.paused = true; RV.everPaused = true; RV.pausedAt = Date.now(); RV.pauseY = scrollY; clearTimeout(RV.timer); keepScroll(renderReviewTest); return; }
+    if (e.target.closest("[data-resume]")){ RV.pauseMs += Date.now() - RV.pausedAt; RV.paused = false; renderReviewTest(); requestAnimationFrame(function(){ scrollTo(0, RV.pauseY || 0); instAll(); }); return; }   // back where you were
     if (e.target.closest("[data-toff]")){ if (RV.paused){ RV.pauseMs += Date.now() - RV.pausedAt; RV.paused = false; } readReview(); RV.off = !RV.off; if (RV.off) RV.everOff = true; keepScroll(renderReviewTest); return; }
   }
   if (!RV.submitted){
@@ -1273,7 +1273,7 @@ function pcase(on){ var rail = document.querySelector(".toolrail"), c = document
     var l = document.querySelector(".instlayer"); if (l) l.remove();
     document.body.classList.remove("pen-on", "pc-show", "rv-paused"); document.querySelectorAll(".dfig").forEach(figDraw); return; }
   // while paused the questions are hidden, and so are the tools and anything lying on the page
-  document.body.classList.toggle("rv-paused", !!RV.paused); if (RV.paused && PEN.tool) penSet(null);
+  document.body.classList.toggle("rv-paused", !!RV.paused); if (RV.paused){ if (PEN.tool) penSet(null); pcStrip(false); }
   if (!rail || c) return;
   c = document.createElement("div"); c.className = "pcase"; c.setAttribute("role", "group"); c.setAttribute("aria-label", "Drawing tools");
   c.innerHTML = PCASE.map(function(t){ return '<button data-pen="' + t[0] + '" title="' + t[2] + '" aria-label="' + t[2] + '" aria-pressed="false">' + ic("t-" + t[0]) + '<span>' + t[1] + '</span></button>'; }).join("");
@@ -1307,7 +1307,7 @@ var INST = {
       for (var i = 0; i <= L; i++){ var x = 5 + i, l = i % 10 ? (i % 5 ? 2.5 : 4) : 6; s += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + l + '"/>'; if (!(i % (fs > 7 ? 20 : 10))) s += '<text x="' + x + '" y="' + (7 + fs) + '" style="font-size:' + fs + 'px">' + i / 10 + '</text>'; }
       var gx = L + 10 + gr, gy = h / 2;
       return {w: w, h: h, ox: 5, oy: 0, svg: s + '<text x="' + (L + 5) + '" y="' + (h - 2) + '" class="iu" style="font-size:' + us + 'px">cm</text>' + grip(gx, gy, gr)}; }},
-  prot: {name: "Protractor", make: function(k){ var R = 50, fo = Math.max(3.4, 12.5 / k), fi = Math.max(2.8, 12 / k), gr = Math.max(5, 22 / k), inner = fi <= 4.2, step = fo > 4.6 ? 20 : 10;
+  prot: {name: "Protractor", make: function(k){ var R = 50, fo = Math.max(3.4, 12.5 / k), fi = Math.max(2.8, 12 / k), gr = Math.max(5, 22 / k), inner = fi <= 3.2, step = (R - 6.5 - fo / 2) * Math.PI / 18 < fo * 1.75 + 1 ? 20 : 10;   // a number every 20° when three digits would not fit in 10°
       var s = '<path class="ib" d="M3 53A50 50 0 0 1 103 53L103 59L3 59Z"/>';
       for (var t = 0; t <= 180; t++){ var r = t % 10 ? (t % 5 ? 2.5 : 4) : 6, c = Math.cos(t * Math.PI / 180), n = Math.sin(t * Math.PI / 180);
         s += '<line x1="' + (53 + R * c).toFixed(2) + '" y1="' + (53 - R * n).toFixed(2) + '" x2="' + (53 + (R - r) * c).toFixed(2) + '" y2="' + (53 - (R - r) * n).toFixed(2) + '"/>';
@@ -1321,13 +1321,13 @@ function kOf(im){ return contentRect(im).width / im.naturalWidth * DPI / 25.4; }
 function picOf(st){ var L = pics().filter(function(im){ return im.closest(".dfig").dataset.draw === st.on; }); return L.filter(function(im){ return im === st.im; })[0] || L[0]; }
 function topBar(){ var t = document.querySelector(".timer") || document.querySelector(".top"); return t ? t.getBoundingClientRect().bottom : 0; }
 function railLeft(){ var r = document.querySelector(".toolrail"); return r && innerWidth > 600 ? r.getBoundingClientRect().left - 10 : innerWidth - 6; }
-function instOn(t){ var top = topBar();
+function instOn(t, again){ var top = topBar();
   // it goes on the picture last drawn on if that is in view, otherwise the picture most in view, inside the part you can see
   var vis = function(im){ var r = contentRect(im); return {l: r.left, r: r.left + r.width, t: Math.max(r.top, top), b: Math.min(r.top + r.height, innerHeight), w: r.width, im: im}; };
-  var L = pics().map(vis).filter(function(v){ return v.b - v.t > 60; }).sort(function(a, b){ return (b.b - b.t) * b.w - (a.b - a.t) * a.w; });
+  var L = pics().map(vis).filter(function(v){ return v.b - v.t > Math.min(60, contentRect(v.im).height * 0.8); }).sort(function(a, b){ return (b.b - b.t) * b.w - (a.b - a.t) * a.w; });
   var v = L.filter(function(v){ return v.im.closest(".dfig").dataset.draw === PEN.last; })[0] || L[0];
   if (!v){ var near = pics().sort(function(a, b){ var ra = contentRect(a), rb = contentRect(b); return Math.abs(ra.top + ra.height / 2 - innerHeight / 2) - Math.abs(rb.top + rb.height / 2 - innerHeight / 2); })[0];
-    if (!near) return; near.scrollIntoView({block: "center"}); return instOn(t); }   // none in view: the nearest picture comes into view
+    if (!near || again) return; near.scrollIntoView({block: "center"}); return instOn(t, true); }   // none in view: the nearest picture comes into view
   var k = kOf(v.im), D = INST[t].make(k), r = contentRect(v.im);
   var x = t === "ruler" ? v.l + Math.min(v.w * 0.06, 30) : (v.l + v.r) / 2, y = t === "ruler" ? Math.min(v.t + (v.b - v.t) * 0.5, v.b - D.h * k) : Math.min(v.b - 8 * k, Math.max(v.t + 53 * k, v.t + (v.b - v.t) * 0.8));
   x = Math.min(x, railLeft() - (D.w - D.ox) * k); x = Math.max(x, 6 + D.ox * k); y = Math.max(y, top + 4 + D.oy * k);   // clear of the tool rail and the timer bar

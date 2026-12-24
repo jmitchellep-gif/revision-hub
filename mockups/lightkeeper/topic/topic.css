@@ -607,6 +607,7 @@ img.pkplace{cursor:crosshair}
 .dfig{position:relative}.dfig img{user-select:none;-webkit-user-select:none}
 .dfig canvas.dcv{position:absolute;pointer-events:none;z-index:3}
 body.pen-on .dfig:not(.slotfig) canvas.dcv{pointer-events:auto;cursor:crosshair;touch-action:none}
+body.pen-on .slotfig img{touch-action:none}
 body.pen-on .dfig:not(.slotfig) img{outline:2px solid var(--draw-ink);outline-offset:3px}
 .dacts{display:flex;gap:8px;margin-top:8px}.dacts[hidden]{display:none}.dacts .btn{display:inline-flex;align-items:center;gap:6px;font-size:16px;min-height:44px}.dacts svg{width:18px;height:18px}
 /* the pencil case on the tool rail: two columns of icon buttons under Calculator and Equations */
