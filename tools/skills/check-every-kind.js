@@ -4,6 +4,7 @@
 const { chromium } = require('playwright');
 const B = (process.env.SKILLS_BASE || 'http://localhost:8766/mockups/lightkeeper/skills/') + 'index.html';
 const ALL = { K7: ['S2.1', 'S2.2', 'S2.3', 'S2.4'], K8: ['S2.5', 'S2.6', 'S2.7', 'S2.8'], K9: ['S2.9', 'S2.10', 'S2.11'], K10: ['S2.12', 'S2.13', 'S2.14'], K11: ['S4.1', 'S4.2', 'S4.3'], K12: ['S4.4', 'S4.5', 'S4.6'], K15: ['S4.7', 'S4.8', 'S4.9'] };
+const GROW = (process.env.GROW || 'K11,K12,K15').split(','), CHECK = (process.env.CHECK || 'K11,K12,K15').split(',');   // stars held to "the panel never grows" and walked in the Star check too
 const STARS = process.env.STARS ? Object.fromEntries(process.env.STARS.split(',').map(k => [k, ALL[k]])) : ALL;   // STARS=K11,K12 SEEDS=12 SIZES='[[1180,640]]' to look harder at a few
 (async () => {
   const b = await chromium.launch(); const bad = [];
@@ -35,7 +36,24 @@ const STARS = process.env.STARS ? Object.fromEntries(process.env.STARS.split(','
           if (m0 > H + 0.5) bad.push(`${W} ${id}: panel ends ${Math.round(m0)} before answering`);
           else if (m.box > H + 0.5) bad.push(`${W} ${id}: panel ends ${Math.round(m.box)} after answering`);
           if (m.clip) bad.push(`${W} ${id}: something cut off at the panel edge`);
+          if (W > 760 && m.box > m0 + 2 && GROW.includes(k)) bad.push(`${W} ${id}: the panel grows ${Math.round(m.box - m0)} px when feedback opens`);   // P16
+          if (await p.evaluate(() => [...document.querySelectorAll('#main .fbw')].some(f => { const R = f.getBoundingClientRect().right; return [...f.querySelectorAll('*')].some(e => e.getBoundingClientRect().right > R + 1); })))
+            bad.push(`${W} ${id}: feedback text runs out of its box`);
           const n = await p.$('#main [data-act=nextq]'); if (n) await n.click(); await p.waitForTimeout(80);
+        }
+        if (W > 760 && CHECK.includes(k)) {   // the same questions in the Star check, where the card and choices sit side by side with no feedback
+          await p.evaluate(() => { location.hash = '#x'; }); await p.waitForTimeout(50);
+          await p.evaluate(k => { location.hash = '#star/' + k + '/check'; }, k); await p.waitForTimeout(250);
+          const st = await p.$('#main [data-act=start]'); if (st) { await st.click(); await p.waitForTimeout(150); }
+          for (let j = 0; j < chunk.length; j++) {
+            const opts = await p.$$('#main [data-pick]'); if (!opts.length) break; await opts[0].click(); await p.waitForTimeout(40);
+            const m = await p.evaluate(() => { const n = document.querySelector('#main [data-act=tnext]'), bx = document.querySelector('#main .box');
+              return { next: n ? n.getBoundingClientRect().bottom : 0, box: bx.getBoundingClientRect().bottom }; });
+            const id = chunk[j].join('-');
+            if (m.next > H) bad.push(`${W} ${id}: Star check Next ends ${Math.round(m.next)}`);
+            else if (m.box > H + 0.5) bad.push(`${W} ${id}: Star check panel ends ${Math.round(m.box)}`);
+            const n = await p.$('#main [data-act=tnext]'); if (n) await n.click(); await p.waitForTimeout(60);
+          }
         }
       }
     }

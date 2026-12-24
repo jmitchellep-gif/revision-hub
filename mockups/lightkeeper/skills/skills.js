@@ -456,7 +456,7 @@
       (chk ? starAfter() : ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
-        const opt = k => { const o = it.opts.find(x => x.k === k); return it.texts && o ? k + ', ' + (/[=×÷]/.test(o.t) && !/[a-z]{4,} [a-z]{3,}/i.test(o.t) ? '⟦' + o.t + '⟧' : o.t.replace(/(\d) (?=\S)/g, '$1\u00a0')) : k; };   // an equation chosen never breaks
+        const opt = k => { const o = it.opts.find(x => x.k === k); return (it.texts || o && /^\d+$/.test(o.t)) && o ? k + ', ' + (/[=×÷]/.test(o.t) && !/[a-z]{4,} [a-z]{3,}/i.test(o.t) ? '⟦' + o.t + '⟧' : o.t.replace(/(\d) (?=\S)/g, '$1\u00a0')) : k; };   // an equation chosen never breaks
         const yours = 'You: ' + (a ? (it.type === 'choice' ? opt(a) : shown(it, a)) : 'no answer');
         const key = it.type === 'choice' ? opt(it.answer) : it.type === 'place' ? it.keyText : ans(it);
         return '<details class="ritem"><summary><span class="rn">' + (j + 1) + '</span>' + (g ? '<span class="ok">' + I.ok + '</span>' : '<span class="no">' + I.no + '</span>') +

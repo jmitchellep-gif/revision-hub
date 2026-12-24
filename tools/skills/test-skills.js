@@ -90,6 +90,7 @@ function itemOK(it, pt, w) { n++;
   if ((it.stem.match(/⟦/g) || []).length !== (it.stem.match(/⟧/g) || []).length) bad.push(w + ' unmatched ⟦ ⟧: ' + it.stem);
 }
 for (const pt of CK.S1.points.concat(CK.S2.points, CK.S4.points)) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 150; s++) itemOK(CK[pt].T[k](rng(s)), pt, pt + ' ' + k + ' seed ' + s);
+const kindsAt = (K) => [1, 2, 3].map((l) => K.points.reduce((n, p) => n + Object.keys(CK[p].T).filter((k) => ((CK.LEVEL[p] || {})[k] || 2) === l).length, 0));
 for (const id of builtQs) {
   const K = CK.STARS[id];
   for (const mix of [[3, 5, 2], [5, 4, 1], [1, 5, 4], [2, 2, 1], [1, 3, 1], [1, 2, 2]]) for (let s = 1; s <= 200; s++) {
@@ -101,6 +102,8 @@ for (const id of builtQs) {
     if (its.filter((it) => it.type === 'choice').length > Math.ceil(want * ((K.o || {}).choice || 0.4))) bad.push(w + ' has too many choice questions');
     const ids = {}; its.forEach((it) => { ids[it.id] = (ids[it.id] || 0) + 1; }); if (Object.values(ids).some((c) => c > ((K.o || {}).idCap || 2))) bad.push(w + ' asks one kind of question too often');
     its.forEach((it) => itemOK(it, it.id.split('-')[0], w));
+    if (kindsAt(K).every((c, l) => c >= [5, 5, 4][l])) { const got = [1, 2, 3].map((l) => its.filter((it) => it.lv === l).length);   // enough kinds at each level: the mix for the target grade is met exactly
+      if (got.join() !== mix.join()) bad.push(w + ' gives ' + got.join('/') + ' easy/middle/hard, not ' + mix.join('/')); }
     if (s <= 20) its.forEach((it) => { const q = CK.remake(it.id + '#' + it.seed);   // a saved "id#seed" makes the same question again
       if (!q || q.stem !== it.stem || String(q.answer) !== String(it.answer) || JSON.stringify((q.opts || []).map((o) => o.t)) !== JSON.stringify((it.opts || []).map((o) => o.t))) bad.push(w + ' ' + it.id + '#' + it.seed + ' is not made again from its saved id');
       if (it.type === 'choice' && it.opts.find((o) => o.k === it.answer).n != null && it.opts.find((o) => o.k === it.answer).n !== 0) bad.push(w + ' ' + it.id + ': the right choice is not saved as 0'); });
@@ -112,6 +115,14 @@ for (const id of builtQs) { const K = CK.STARS[id]; if (((K.o || {}).choice || 0
   for (const pt of K.points) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 400; s++) { const it = CK[pt].T[k](rng(s * 7919)); if (it.type !== 'choice' || seen[it.key || it.stem]) continue;
     seen[it.key || it.stem] = 1; n2++; const L = (o) => o.t.length, rt = L(it.opts.find((o) => o.k === it.answer)); if (it.opts.every((o) => o.k === it.answer || L(o) < rt)) longest++; }
   if (longest / n2 > 0.35) bad.push(id + ': the right answer is the longest option in ' + longest + ' of ' + n2 + ' questions'); }
+// within one kind of question too (a student meets each kind under one stem, and learns its rule): with 4 or more questions,
+// the right answer may be the strict longest, or the strict shortest, in at most half of them
+for (const id of builtQs) { const K = CK.STARS[id]; if (((K.o || {}).choice || 0) < 0.9) continue;
+  for (const pt of K.points) for (const k of Object.keys(CK[pt].T)) { const seen = {}; let n3 = 0, lo = 0, sh = 0;
+    for (let s = 1; s <= 400; s++) { const it = CK[pt].T[k](rng(s * 7919)); if (it.type !== 'choice' || seen[it.key || it.stem]) continue;
+      seen[it.key || it.stem] = 1; n3++; const L = (o) => o.t.length, rt = L(it.opts.find((o) => o.k === it.answer)), others = it.opts.filter((o) => o.k !== it.answer).map(L);
+      if (others.every((x) => x < rt)) lo++; if (others.every((x) => x > rt)) sh++; }
+    if (n3 >= 4 && (lo > n3 / 2 || sh > n3 / 2)) bad.push(pt + '-' + k + ': the right answer is the ' + (lo > n3 / 2 ? 'longest in ' + lo : 'shortest in ' + sh) + ' of its ' + n3 + ' questions'); } }
 if (['A', 'B', 'C'].some((k) => (ckKeys[k] || 0) < 100)) bad.push('Skill checks: the right choice is not spread over the letters ' + JSON.stringify(ckKeys));
 const rt = ranks[0] + ranks[1] + ranks[2];
 if (rt && ranks.some((c) => c / rt < 0.25)) bad.push('Recognise: the right answer is not spread over smallest/middle/largest ' + ranks.join('/'));

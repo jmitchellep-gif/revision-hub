@@ -90,6 +90,9 @@ The split between sections 1, 2 and 3 is Claude's suggestion.
 | Quote cards | When does a card arrive? | Every 3rd star lit, plus each first topic review (**guess**) |
 | Lab gems | Show each lab's result as a gem on the plinth? | Yes; mocked up, not confirmed |
 | Finished arms | Does a fading star still count towards a bright arm? | Yes, earned stays earned (**guess**) |
+| Core skills, exam cards | Where does feedback go on an exam question card with an answer or mark scheme? | Beside Next, in a space kept from the start, so the panel never grows; under the card when the card has one part (Claude's call, 24 Dec) |
+| Core skills, word choices | One row of word buttons, or a list? | A list for anything worded; one row only for bare numbers such as marks (Claude's call after review, 24 Dec) |
+| Core skills, exam technique mix | How does the target grade change an Exam technique check? | Each of K11, K12 and K15 has at least 5 easy, 5 middle and 4 hard kinds of question, so the grade's mix (5/4/1, 3/5/2, 1/5/4) is met exactly (Claude's call, 24 Dec) |
 | Books 1 | Tom Robbins | Quote card only |
 | Books 2 | Dawkins | Quote card, not a reserve book |
 | Books 3 | The Martian | Classroom Edition |

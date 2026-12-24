@@ -644,6 +644,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
       for (let tries = 0; tries < 100; tries++) {
         const k = ks[Math.floor(r() * ks.length)], it = make(p, k, r);
         const lv = (LEVEL[p] || {})[k] || 2, same = out.findIndex(x => ptOf(x) === most && x.lv === lv);
+        if (same < 0 && o.hardFirst && tries < 90) continue;   // a star that keeps its mix exactly swaps like for like (easy for easy)
         let gone = same >= 0 ? same : out.findIndex(x => ptOf(x) === most);
         if (seenIt(it)) continue;
         if (it.type === 'choice' && out[gone].type !== 'choice' && (used.choice || 0) >= maxChoice) {   // the choice questions are used up: swap out a choice question from a point asked twice

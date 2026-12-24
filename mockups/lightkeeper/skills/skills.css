@@ -312,7 +312,7 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .qcard .qc.pts ul{list-style:none;padding-left:0;display:flex;flex-direction:column;gap:4px}
 .qcard .qc.pts li b{display:inline-block;width:1.6em;font-family:var(--font-head)}
 .qcard .qc p:not(.qh),.qcard li{color:var(--ink)}
-@media (min-width:761px){ .lbox .qitem.kq:not(.stack):not(.nofig):has(.qcard){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)} }   /* the exam question card needs less room than the choices and feedback */
+@media (min-width:761px){ .lbox .qitem.kq:not(.stack):not(.nofig):has(.qcard),.tbox .qitem.kq:not(.stack):not(.nofig):has(.qcard){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)} }   /* the exam question card needs less room than the choices and feedback */
 @media (min-width:761px) and (max-height:740px){ .qcard{gap:6px} .qcard .qc{padding:6px 12px} .qcard .qh{margin-bottom:2px} }
 @media (max-width:760px){ .copts.vals.row:has(>.copt:nth-child(4)):has(.ctext){grid-template-columns:repeat(2,minmax(0,1fr))} .copts.vals.row:has(.ctext) .copt{white-space:normal} }   /* four one-word choices: two by two on a phone */
 .qcard .qc.pts li{display:grid;grid-template-columns:1.6em minmax(0,1fr)} .qcard .qc.pts li b{width:auto}   /* a wrapped point lines up under its first word */
@@ -320,3 +320,20 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 @media (min-width:761px) and (max-width:1300px){ .headrow h1.title{font-size:26px} }   /* a long star name stays on one line beside the Learn and Check switch */
 @media (min-width:761px){ .lbox .qitem.kq.nofig:not(.stack) .qside{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)} }   /* worded choices get the room, so they keep to one line */
 @media (min-width:761px) and (max-height:740px){ .lbox .qitem.kq.nofig .count{margin-bottom:2px} .lbox .qitem.kq.nofig .q{margin-bottom:6px} .lbox .qitem.kq .copts.texts .copt{line-height:1.25} }
+/* the Star check on a short laptop screen: the same tighter gaps as Learn, so Next stays on screen (P15) */
+@media (min-width:761px) and (max-height:740px){
+  .tbox .qitem.kq .qside{gap:8px}
+  .tbox .qitem.kq .copts{gap:6px}
+  .tbox .qitem.kq .copts.texts .copt{padding-top:4px;padding-bottom:4px;min-height:40px;line-height:1.25}
+  .tbox .qitem.kq .count{margin:0}
+  .box.tbox:has(.qitem.kq){padding-top:14px;padding-bottom:8px}
+}
+/* an exam card with two or three parts: the feedback's place under Next is kept from the start, so the panel never grows (P16) */
+@media (min-width:761px){
+  .lbox .qitem.kq:not(.nofig):not(.stack):has(.qcard) .qside{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-content:start}
+  .lbox .qitem.kq:not(.nofig):not(.stack):has(.qcard) .qside>*{grid-column:1/-1}
+  .lbox .qitem.kq:not(.nofig):not(.stack):has(.qcard) .qside>.after{grid-column:1;align-self:start}
+  .lbox .qitem.kq:not(.nofig):not(.stack):has(.qcard) .qside>.fbw{grid-column:2;min-height:128px}
+}   /* the feedback opens beside Next, in a place kept from the start */
+/* the marked results: option lists and feedback take the card's width, and a row of numbers stays small */
+@media (min-width:761px){ details.ritem .qitem:has(.qcard) .copts,details.ritem .qitem:has(.qcard) .fbw{width:560px;max-width:100%} details.ritem .copts.vals.row{max-width:560px} }
