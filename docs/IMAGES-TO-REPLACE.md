@@ -11,6 +11,21 @@ Done (16 Dec 2026, ChatGPT "Create Sci Fi Covers" chat): final covers for We Are
 template (`img/books/open/`, recoloured per book from `img/books/cloth/` swatches). Source images are in the project files
 (`revision-hub/books/`).
 
+## Placeholder pictures (26 Dec 2026)
+
+John, 26 Dec: put in placeholder pictures where final art is missing, "very obvious that they are placeholders... simple outlines, no details". Each one is a plain single-weight outline with a small "Placeholder" label, at the same size and file name as the picture that replaces it. All are made by `tools/art/make-placeholders.py` (colours `--ph-*` in `tokens.css`). The stand-ins they replaced are in git history (before this change). When final art arrives, save it over the file and delete its line here.
+
+| File | Page | Waits for |
+| --- | --- | --- |
+| `img/rocket/r1-starship-cutaway.jpg`, `r1-cut.png`, `r1-blueprint.png`, `r1-sil.png` | Rocket build page (`rocket.html`); part rectangles unchanged | ChatGPT's cutaway from the approved V4 model; then re-map the part rectangles |
+| `img/rocket/parts/*.png` (15) | Rocket part pop-ups | ChatGPT's part pictures |
+| `img/rocket/l1-pad-dusk.jpg`, `l2-ready.jpg`, `l3-liftoff.jpg`, `l4-staging.jpg`, `l5-booster-landing.jpg`, `l7-to-the-galaxy.jpg` | Launch sequence, "Rocket built" moment and its card, story Home before launch | ChatGPT's launch stills |
+| `img/observatory-room.png` | Home after launch (`home-7.html?launched=1`); the window stays see-through | ChatGPT's deck (`home/deck-open.jpg`, `deck-closed.jpg`) |
+| `img/moments/first-star.jpg`, `core.jpg`, `all-lit.jpg`, `all-main.jpg` | Big moments (`moment.html?m=...`), and the all-main card | ChatGPT's moment scenes (the real galaxy photos they used are kept for other pages) |
+| `img/artefacts/hammer-feather.png`, `galileo-telescope.png`, `depth-gauge.png` | Artefact close-up and plinths | ChatGPT's corrected artefacts (set 3) |
+
+Left as they are on purpose: the labs (a "Placeholder pictures" tag in the top bar, `sims/core/placeholder.js`, labs thread, 26 Dec), the Radioactivity Lab, real photos, finished ChatGPT art, exam pictures, Earth at night on the story Home (`home/earth-night-v1.jpg`), and rocketry card 4 (needs a real photo or John's choice; rewards thread).
+
 ## Book extracts still to paste in
 
 The repository is public, so in-copyright extracts are not stored in it. `mockups/lightkeeper/books.js`

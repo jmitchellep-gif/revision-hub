@@ -94,12 +94,12 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,T=[];const at=(m
 const AGAIN=/[?&]again=1/.test(location.search),MO=window.LK_MOMENTS,home=()=>{location.href=AGAIN?"home-7.html#collection":"home-7.html"};
 /* each big moment ends on its quote card (John, 25 Dec), then Home */
 const quoteThen=(id,f)=>{if(MO&&MO.quote(id))MO.card(id,{onDone:f});else f()};
-/* the other big moments: a stand-in picture and one line until ChatGPT designs them (pictures are stand-ins) */
-const GEN={"first-star":["img/plate-dark.jpg","The galaxy as a star chart","Your first star is lit.","One key idea proved."],
+/* the other big moments: a placeholder outline and one line until ChatGPT designs them (tools/art/make-placeholders.py) */
+const GEN={"first-star":["img/moments/first-star.jpg","The galaxy as a star chart","Your first star is lit.","One key idea proved."],
  "rocket-built":["img/rocket/l1-pad-dusk.jpg","The rocket on the launch pad","Your rocket is built.","All 15 parts in place."],
- core:["img/milky-way-core.jpg","The bright core of a galaxy","The core ignites.","Every core skill star at main-sequence."],
- "all-lit":["img/plate-lit.jpg","A spiral galaxy in full colour, every star lit","Every star lit.","Every key idea on your course proved."],
- "all-main":["img/abell-3128.jpg","Distant galaxies beyond our own","Every star at main-sequence.","Every key idea on your course mastered."]};
+ core:["img/moments/core.jpg","The bright core of a galaxy","The core ignites.","Every core skill star at main-sequence."],
+ "all-lit":["img/moments/all-lit.jpg","A spiral galaxy in full colour, every star lit","Every star lit.","Every key idea on your course proved."],
+ "all-main":["img/moments/all-main.jpg","Distant galaxies beyond our own","Every star at main-sequence.","Every key idea on your course mastered."]};
 if(GEN[M]){
  const [img,alt,b,sub]=GEN[M];$("#gn").classList.add("on");document.title="Cosmos: "+b.replace(/\.$/,"");$("#gnP").style.backgroundImage=`url(${img})`;$("#gnP").setAttribute("aria-label",alt);$("#gnB").textContent=b;$("#gnS").textContent=sub;
  if(MO&&!AGAIN)MO.see(M);

@@ -17,7 +17,7 @@
     /* core skill stars aren't in the demo students yet: the core counts as ignited when every core skill is at Mk III (stand-in) */
     { id: 'core', n: 'The core ignites', play: 'moment.html?m=core', at: s => !!(s.core && s.core.level >= 1), earn: 'Bring all 15 core skill stars to main-sequence' },
     { id: 'all-lit', n: 'Every star lit', play: 'moment.html?m=all-lit', at: () => C().tot > 0 && C().lit >= C().tot, earn: 'Light every star' },
-    { id: 'all-main', n: 'Every star at main-sequence', play: 'moment.html?m=all-main', pic: 'img/abell-3128.jpg', at: () => C().tot > 0 && C().ms >= C().tot, earn: 'Bring every star to main-sequence' }
+    { id: 'all-main', n: 'Every star at main-sequence', play: 'moment.html?m=all-main', pic: 'img/moments/all-main.jpg', at: () => C().tot > 0 && C().ms >= C().tot, earn: 'Bring every star to main-sequence' }
   ];
   /* Sagan's card quotes his own words from pale-blue-dot.js and plays his reading */
   function quote(id) {
