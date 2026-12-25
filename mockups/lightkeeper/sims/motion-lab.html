@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="core/labs.css">
 <link rel="stylesheet" href="core/text.css">
 <link rel="stylesheet" href="core/phone.css">
+<style>/* one simulation on this page, so its list is put away and the picture gets the room */
+#rail{display:none}@media (min-width:761px){.main{grid-template-columns:minmax(0,1fr) 316px}}</style>
 </head>
 <body>
 <div class="app">
@@ -55,8 +57,8 @@
 /* A new demo student starts clean, and the route picked on the website sets Physics or Double Award */
 if(window.COSMOS_LAB){ COSMOS_LAB.fresh('physlabs.motion.'); COSMOS_LAB.fresh('physlabs.results'); }
 try{ const r = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1] || localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
-/* lookFirst: Learn goes do, look, answer, as in the Radioactivity Lab. The star numbers are the Forces Lab's, plus questions 37 to 40 */
-window.LAB_DEF = {id:'motion', title:'Motion graphs', version:1, topic:'forces', letters:{motion:'M'}, lookFirst:true, starsOf:{motion:{S2:[9, 10, 17, 18, 22, 24, 25, 26, 35, 36, 37, 40], S3:[1, 6, 8, 20], S4:[11, 12, 13, 14, 19, 27, 28, 29, 33, 34, 38, 39], S5:[2, 3, 4, 5, 7, 15, 16, 21, 23, 30, 31, 32]}}, physicsOnly:[]};
+/* lookFirst: Learn goes do, look, answer, as in the Radioactivity Lab. The star numbers are the Forces Lab's, plus questions 37 to 45 */
+window.LAB_DEF = {id:'motion', title:'Motion graphs', version:1, topic:'forces', letters:{motion:'M'}, lookFirst:true, starsOf:{motion:{S2:[9, 10, 17, 18, 22, 24, 25, 26, 35, 36, 37, 40], S3:[1, 6, 8, 20], S4:[11, 12, 13, 14, 19, 27, 28, 29, 33, 34, 41, 42, 43], S5:[2, 3, 4, 5, 7, 15, 16, 21, 23, 30, 31, 32, 38, 39, 44, 45]}}, physicsOnly:[]};
 </script>
 <script src="core/labs.js"></script>
 <script src="core/plot.js"></script>

@@ -129,8 +129,18 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 
 ## Motion graphs: the booster and its fuel (24 Dec 2026)
 
-- The engines hold the booster up as well as slow it, so the fuel burns at a rate set by g + a, with the mass taken as fixed and g = 10 N/kg. The load is a tenth more than the right catch needs. Stop too high and it hovers until the fuel is gone, then falls. This is our own simple model and is never tested, because it is not in the specification.
+- The engines hold the booster up as well as slow it, so the fuel burns at a rate set by g + a, with the mass taken as fixed and g = 10 N/kg. The load is a tenth more than the right catch needs. This is our own simple model and is never tested, because it is not in the specification.
+- John, 25 Dec: stop too high and it does not hover. The acceleration stays the same, so it stops for an instant and goes back up (one straight velocity–time line, through 0) until the fuel is gone; then only its weight acts, so it slows and falls again. If it gets back to its starting height first, the run ends there. Down is positive on both graphs.
 - Learn: work out the deceleration, then test it. Check: find the value and type it.
+
+## Motion graphs: light gates and dragged graphs (John, 25 Dec 2026)
+
+- Turning on the light gates swaps the distance–time graph for a table: speed at A, speed at B, distance and time, with a new row for each run. It fills itself in, because light gates and a data logger do; the student does the calculation.
+- In Learn and Check the settings, the car's speed and the velocity–time graph are put away while the readings are used, and the time is left out where v² = u² + 2as is the point.
+- v² = u² + 2as is specification point 1.10, on both routes. A 2022 paper used two gates that each record a speed, with the time between them.
+- The points on the Journey graph are round handles with an arrow up and down, so they look draggable with no instruction. They become plain points while the car is moving or the graph is part of a question.
+- The page has one simulation, so its list on the left is hidden and the three scenes are always visible on a laptop.
+- Not done: gates that can be moved, to collect speeds over several distances.
 
 ## On the preview, waiting for John
 
@@ -349,6 +359,6 @@ Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids a
 
 ## Right answers stand out (LIVE 25 Dec 2026)
 
-- John, 25 Dec: it must be very visible that an answer is right. In every lab except Radioactivity a right answer is now a solid green box with a white tick: the result card, the chosen option, the feedback box, the Learn pop-up, the dragged cards and the score dots. Wrong stays orange with a cross.
+- John, 25 Dec: it must be very visible that an answer is right. In every lab (Radioactivity too, with his yes the same evening: `sims/radioactivity/right.css`) a right answer is now a solid green box with a white tick: the result card, the chosen option, the feedback box, the Learn pop-up, the dragged cards and the score dots. Wrong stays orange with a cross.
 - An answer the student was shown, not got right, keeps the quiet blue box.
 - The styles are at the end of the first style block in `forces-lab.html`; `make_core.py` copies them to the other labs. The Radioactivity Lab has its own copy and is unchanged, awaiting John.
