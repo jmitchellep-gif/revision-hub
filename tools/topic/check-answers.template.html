@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cosmos · Exam answers to check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="topic.css">
+<link rel="stylesheet" href="topic-light.css">
+<style>
+body{margin:0}
+.ck{max-width:1240px;margin:0 auto;padding:28px 24px 64px}
+.ck h1{font-family:"Exo 2",sans-serif;font-size:30px;margin:0 0 6px}
+.ck .lead{font-size:17px;margin:0 0 28px;max-width:760px}
+.ck h2{font-family:"Exo 2",sans-serif;font-size:22px;margin:36px 0 14px}
+.ck .card{background:var(--surface, #fff);border:1px solid var(--line, #d6dbe6);border-radius:14px;padding:20px 22px;margin:0 0 20px}
+.ck .where{font-family:"Exo 2",sans-serif;font-size:19px;font-weight:700;margin:0 0 12px}
+.ck .where span{font-weight:500;font-size:16px;margin-left:8px;opacity:.8}
+.ck .ask{border-left:5px solid var(--amber, #E69F00);padding:10px 14px;margin:0 0 16px;font-size:17px}
+.ck .ask b{display:block;margin-bottom:4px}
+.ck .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px}
+.ck .q{font-size:16px;min-width:0;overflow-x:auto}
+.ck .q .qtext p{margin:0 0 10px}
+.ck .q .qfig{margin-left:0;margin-right:0;max-width:100%}
+.ck .q .qfig img{max-width:100% !important;height:auto !important;box-sizing:border-box}
+@media (max-width:600px){.ck{padding:20px 12px 48px}.ck .card{padding:16px 14px}}
+.ck .prev{border-left:3px solid var(--line, #d6dbe6);padding-left:12px;margin:0 0 12px}
+.ck .prev .pa{font-weight:700}
+.ck .ms h3{font-size:16px;margin:0 0 8px}
+.ck .ms ul{margin:0 0 16px;padding-left:20px;font-size:16px}
+.ck .ms li{margin:0 0 6px}
+.ck .ms .note{font-size:16px;margin:0}
+@media (max-width:820px){.ck .cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="ck" id="ck"></main>
+<script>
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+/*RENDER*/
+/*DATA*/
+function list(a){ return '<ul>' + a.map(function(l){ return '<li>' + rich(l) + '</li>'; }).join("") + '</ul>'; }
+function card(r, asked){
+  var sub = r.where.replace(/^.*Question \d+/, "");
+  var q = '<div class="q qtext">' + para(r.stem) +
+    r.prev.map(function(p){ return '<div class="prev">' + '<p><b>Earlier part, ' + esc(p.label) + '</b></p>' + para(p.text) + (p.ans ? '<p class="pa">Answer used: ' + rich(p.ans) + '</p>' : '') + '</div>'; }).join("") +
+    (sub ? '<p><b>' + esc(sub) + '</b></p>' : '') + para(r.text) + '</div>';
+  var ms = '<div class="ms">' + (asked ? '<h3>Mark scheme in our copy</h3>' + list(r.scheme) + (r.used.length ? '<h3>' + (r.held ? 'Mark points we would use' : 'Mark points the website uses now') + '</h3>' + list(r.used) : '')
+    : '<h3>' + esc(r.head) + '</h3>' + list(r.used) + '<p class="note">' + esc(r.why) + '</p>') + '</div>';
+  return '<section class="card"><p class="where">' + esc(r.where) + '<span>' + r.marks + (r.marks === 1 ? ' mark' : ' marks') + '</span></p>' +
+    (asked ? '<div class="ask"><b>' + esc(r.ask) + '</b>' + esc(r.why) + '</div>' : '') + '<div class="cols">' + q + ms + '</div></section>';
+}
+document.getElementById("ck").innerHTML = '<h1>Exam answers to check</h1>' +
+  '<p class="lead">Released papers only. The first ' + ASKED.length + ' need an answer from you. The other ' + DONE.length + ' are parts where our copy of the mark scheme lost its grid or a formula, so we worked the answer out ourselves: they only need a look for mistakes.</p>' +
+  '<h2>Needs your answer</h2>' + ASKED.map(function(r){ return card(r, true); }).join("") +
+  '<h2>Answers we worked out</h2>' + DONE.map(function(r){ return card(r, false); }).join("");
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # Exam parts fixed by hand on 25 Dec: what John should check
 
+The same parts, shown as the real questions: mockups/lightkeeper/topic/check-answers.html (made by tools/topic/gen_john_check.py).
+
 These parts were held back. They are now on the website, fixed by hand in `data/exam/part-fixes.json`. Most fixes only rewrite the printed mark scheme as one mark point per line, in the scheme's own words. The parts below are different: our copy of the scheme doesn't show the answer (it is in a grid the text copy lost), so we worked the answer out from the physics and the question's picture. Please check that each one matches the real mark scheme.
 
 - **IG-PH-1P-2011-Q1a**: answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy.
