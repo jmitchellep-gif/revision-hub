@@ -235,7 +235,7 @@ function quizOf(secs){const n={},L=Stu.life();secs.forEach(i=>{const s=D.ready[i
 const quizBtn=(o,cls='l-main')=>o?`<button class="${cls}" id="quiz">${esc(o.btn)}${cls?GO():''}</button>`:'';
 const quizGo=o=>{const b=$('#quiz');if(b)b.onclick=()=>{if(o.href)location.href=o.href;else Run.start(o.run)}};
 const flash=()=>{const M=window.MIND_MAPS?.[S.t],N=window.COSMOS_TOPIC_NOTES?.[S.t];let q=null;
- Flash.draw(S.flash=S.flash||{},{topic:S.t,M,stars:D.ready,cards:D.cards,long:D.long,defs:new Set(N.sections.flatMap(x=>(x.definitions||[]).map(d=>d.q))),head:mapTop,MK,go:GO,wire:views,quiz:l=>quizBtn(q=quizOf(l),''),quizGo:()=>q&&quizGo(q)})};
+ Flash.draw(S.flash=S.flash||{},{topic:S.t,M,stars:D.ready,cards:D.cards,long:D.long,defs:new Set(N.sections.flatMap(x=>(x.definitions||[]).map(d=>d.q))),only:new Set(N.sections.filter(x=>x.only).map(x=>x.star)),head:mapTop,MK,go:GO,wire:views,quiz:l=>quizBtn(q=quizOf(l),''),quizGo:()=>q&&quizGo(q)})};
 function cards(){if(window.MIND_MAPS?.[S.t])return flash();const r=S.cards,set=r.set?D.long:D.cards,l=quizOf((r[r.set].no||[]).map(i=>set[i][0]));
  deck(r[r.set],set,`<div class="l-top"><h1 tabindex="-1">Flashcards<span>${topicLink()}</span></h1><div class="l-seg" role="group" aria-label="Cards">${['Short questions','Longer questions'].map((x,i)=>`<button data-s="${i}" aria-pressed="${i===r.set}">${x}</button>`).join('')}</div></div>`,quizBtn(l));quizGo(l);
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{r.set=+b.dataset.s;render(1)})}
