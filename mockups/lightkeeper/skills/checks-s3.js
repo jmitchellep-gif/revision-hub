@@ -74,7 +74,7 @@
     id: 'S3.2', name: 'Results tables and repeats', point: 'S3.2',
     T: {
       table(r) { return from(r, 'S3.2-table', [
-        ['Where do the units go in a results table?', [['In the column heading'], ['After every value in the column', 'Units go once, in the heading'], ['In a column of their own', 'Units go in the heading of each column'], ['Nowhere, as they are not needed', 'Every heading needs its unit']]],
+        ['Where do the units go in a results table?', [['In the column heading'], ['After every value in the column', 'Units go once, in the heading'], ['In a column of their own', 'Units go in the heading of each column'], ['In the title of the table', 'Each column needs its own unit, in its heading']]],
         ['Which column goes first in a results table?', [['The independent variable'], ['The dependent variable', 'The variable you change goes first'], ['The mean', 'The mean comes after the repeats'], ['The control variables', 'Controls stay the same, so they need no column']]],
         ['Which column heading is set out properly?', [['Extension (cm)'], ['Extension cm', 'Put the unit in brackets after the quantity'], ['cm', 'Name the quantity as well as its unit'], ['Extension', 'Give its unit too']]]
       ]); },
@@ -87,8 +87,8 @@
       mean(r) {
         const [v, u, d, odd, tag] = pick(r, [[[14.2, 14.4, 16.9, 14.3], 's', 1, 2, 'anom-s'], [[2.6, 3.9, 3.8, 4.0], 'cm', 1, 0, 'anom-cm'], [[0.52, 0.51, 0.53, 0.35], 'A', 2, 3, 'anom-a'], [[23, 31, 24, 25], '°C', 0, 1, 'heaters']]);
         const f = x => x.toFixed(d), keep = v.filter((x, i) => i !== odd), m = Math.round(keep.reduce((a, b) => a + b, 0) / keep.length * Math.pow(10, d)) / Math.pow(10, d);
-        return typed('S3.2-mean', 'Repeats: ' + v.map(x => '⟦' + f(x) + ' ' + u + '⟧').join(', ') + '. Find the mean.', u, m,
-          [['mean', 'total ÷ 3'], ['mean', '(' + keep.map(f).join(' + ') + ') ÷ 3'], ['mean', f(m) + ' ' + u]], { key: 'm' + v.join(), exact: f(m), group: tag });
+        return typed('S3.2-mean', 'Repeats: ' + v.map(x => '⟦' + f(x) + ' ' + u + '⟧').join(', ') + '. Find the mean, leaving out the anomaly.', u, m,
+          [['mean', 'total of the rest ÷ 3'], ['mean', '(' + keep.map(f).join(' + ') + ') ÷ 3'], ['mean', f(m) + ' ' + u]], { key: 'm' + v.join(), exact: f(m), group: tag });
       },
       anomaly(r) { return from(r, 'S3.2-anomaly', [
         ['Repeats: 14.2 s, 14.4 s, 16.9 s, 14.3 s. Which is anomalous?', [['16.9 s'], ['14.2 s', 'It is close to the others'], ['14.4 s', 'It is close to the others'], ['None of them', '16.9 s is far from the others']], 'anom-s'],
@@ -139,28 +139,28 @@
     T: {
       instrument(r) { return from(r, 'S3.4-instrument', [
         ['Which instrument measures the mass of a stone?', [['A balance'], ['A newtonmeter', 'A newtonmeter measures force'], ['A measuring cylinder', 'A measuring cylinder measures volume'], ['A scale', 'Too vague: name the instrument']]],
-        ['Which instrument measures the current in a lamp?', [['An ammeter'], ['A voltmeter', 'A voltmeter measures voltage'], ['A newtonmeter', 'A newtonmeter measures force'], ['A thermometer', 'A thermometer measures temperature']]],
+        ['Which instrument measures the current in a lamp?', [['An ammeter'], ['A voltmeter', 'A voltmeter measures voltage'], ['A battery', 'A battery supplies the current; it does not measure it'], ['A variable resistor', 'That changes the current; it does not measure it']]],
         ['Which instrument measures the volume of a liquid?', [['A measuring cylinder'], ['A balance', 'A balance measures mass'], ['A beaker with marks', 'A beaker\'s marks are only rough'], ['A metre rule', 'A metre rule measures length']]],
-        ['Which instrument measures a weight in newtons?', [['A newtonmeter'], ['A balance', 'A balance measures mass'], ['An ammeter', 'An ammeter measures current'], ['A measuring cylinder', 'A measuring cylinder measures volume']]],
-        ['Which instrument measures an angle on a ray diagram?', [['A protractor'], ['A metre rule', 'A metre rule measures length'], ['A voltmeter', 'A voltmeter measures voltage'], ['A set square', 'A set square draws right angles but does not measure angles']]]
+        ['Which instrument measures the weight of a stone?', [['A newtonmeter'], ['A balance', 'A balance measures mass'], ['A spring on its own', 'A bare spring has no scale to read'], ['A measuring cylinder', 'A measuring cylinder measures volume']]],
+        ['Which instrument measures an angle on a ray diagram?', [['A protractor'], ['A metre rule', 'A metre rule measures length'], ['A pair of compasses', 'Compasses draw circles; they do not measure angles'], ['A set square', 'A set square draws right angles but does not measure angles']]]
       ]); },
       meter(r) { return from(r, 'S3.4-meter', [
         ['How is an ammeter connected?', [['In series with the component'], ['In parallel with the component', 'That is how a voltmeter goes'], ['In parallel with the battery', 'An ammeter goes in series with the component'], ['Across the switch', 'An ammeter goes in series with the component']]],
-        ['How is a voltmeter connected?', [['In parallel with the component'], ['In series with the component', 'That is how an ammeter goes'], ['In series with the battery', 'A voltmeter goes across the component'], ['In series with the switch', 'A voltmeter goes across the component']]],
+        ['How is a voltmeter connected?', [['In parallel with the component'], ['In series with the component', 'That is how an ammeter goes'], ['In parallel with the switch', 'That measures the voltage across the switch, not the component'], ['In parallel with the battery', 'That measures the battery\'s voltage, not the component\'s']]],
         ['In a series circuit, an ammeter moves to the other side of a lamp. Its reading…', [['stays the same'], ['goes up', 'The current is the same all round a series circuit'], ['goes down', 'The current is the same all round a series circuit'], ['drops to zero', 'The circuit is still complete']]],
         ['What should an ammeter read before the circuit is switched on?', [['Zero'], ['The current you expect', 'No current flows yet: it should read zero'], ['A small reading, as it warms up', 'A reading with no current is a zero error'], ['Whatever it read last time', 'No current flows yet: it should read zero']]]
       ]); },
       best(r) { return from(r, 'S3.4-best', [
-        ['Which is the best choice?', [['A ruler marked in millimetres'], ['A metre rule marked in centimetres', 'Centimetre marks are too coarse for 2 cm'], ['A tape measure marked in metres', 'Metre marks are far too coarse'], ['A measuring cylinder', 'That measures volume']], [INV('Measure an extension of about 2 cm.')], 'springs'],
+        ['Which is the best choice?', [['A ruler marked in millimetres'], ['A metre rule marked in centimetres', 'Centimetre marks are too coarse for 2 cm'], ['A tape measure marked in metres', 'Metre marks are far too coarse'], ['A newtonmeter', 'That measures the force, not the extension']], [INV('Measure an extension of about 2 cm.')], 'springs'],
         ['Which is the best choice?', [['Light gates and a timer'], ['A stopwatch', 'Reaction time is large next to 0.45 s'], ['A clock with a second hand', 'Far too coarse for 0.45 s'], ['A stopwatch and a metre rule', 'Reaction time is large next to 0.45 s']], [INV('Time a ball falling 1 m, which takes about 0.45 s.')], 'falling'],
         ['Which is the best choice?', [['A thermometer marked every 0.5 °C'], ['A thermometer marked every 5 °C', 'Too coarse for a 3 °C rise'], ['A thermometer marked every 2 °C', 'Too coarse for a 3 °C rise'], ['A thermometer marked every 10 °C', 'Too coarse for a 3 °C rise']], [INV('Measure a temperature rise of about 3 °C.')], 'heaters'],
         ['Which is the best choice?', [['A 50 cm³ measuring cylinder'], ['A 1000 cm³ measuring cylinder', 'Its marks are too far apart for 5 cm³'], ['A metre rule', 'An irregular stone can\'t be measured with a ruler'], ['A balance', 'A balance measures mass']], [INV('Measure the volume of a small irregular stone, about 5 cm³.')], 'density']
       ]); },
       plan(r) { return from(r, 'S3.4-plan', [
-        ['Which instruments are needed?', [['An ammeter and a voltmeter'], ['An ammeter only', 'P = I × V also needs the voltage'], ['A voltmeter and a stopwatch', 'P = I × V needs the current, not a time'], ['A thermometer and an ammeter', 'P = I × V needs the voltage, not a temperature']], [INV('Find the power of a lamp.')], 'power'],
-        ['Which instruments are needed?', [['A balance and a measuring cylinder'], ['A measuring cylinder only', 'ρ = m ÷ V also needs the mass'], ['A newtonmeter and a stopwatch', 'ρ = m ÷ V needs mass and volume'], ['A metre rule and a balance', 'A liquid\'s volume is read from a measuring cylinder']], [INV('Find the density of a liquid.')], 'density'],
-        ['Which instruments are needed?', [['A metre rule and a stopwatch'], ['A stopwatch only', 'Speed = distance ÷ time also needs the distance'], ['A newtonmeter and a metre rule', 'Speed needs a time, not a force'], ['A balance and a stopwatch', 'Speed needs a distance, not a mass']], [INV('Find the average speed of a trolley down a ramp.')], 'ramp'],
-        ['Which instruments are needed?', [['A newtonmeter and a metre rule'], ['A newtonmeter only', 'Work done = force × distance also needs the distance'], ['A balance and a stopwatch', 'Work done needs a force and a distance'], ['A metre rule and a stopwatch', 'Work done needs a force, not a time']], [INV('Find the work done pulling a box along a table.')], 'work']
+        ['Which instruments are needed?', [['An ammeter and a voltmeter'], ['An ammeter and a stopwatch', 'P = I × V needs the voltage, not a time'], ['A voltmeter and a thermometer', 'P = I × V needs the current, not a temperature'], ['A stopwatch and a thermometer', 'P = I × V needs current and voltage']], [INV('Find the power of a lamp.')], 'power'],
+        ['Which instruments are needed?', [['A balance and a measuring cylinder'], ['A balance and a metre rule', 'A liquid\'s volume is read from a measuring cylinder'], ['A newtonmeter and a measuring cylinder', 'ρ = m ÷ V needs the mass, from a balance'], ['A newtonmeter and a metre rule', 'ρ = m ÷ V needs mass and volume']], [INV('Find the density of a liquid.')], 'density'],
+        ['Which instruments are needed?', [['A metre rule and a stopwatch'], ['A metre rule and a balance', 'Speed needs a time, not a mass'], ['A newtonmeter and a stopwatch', 'Speed needs a distance, not a force'], ['A newtonmeter and a balance', 'Speed needs a distance and a time']], [INV('Find the average speed of a trolley down a ramp.')], 'ramp'],
+        ['Which instruments are needed?', [['A newtonmeter and a metre rule'], ['A newtonmeter and a stopwatch', 'Work done needs a distance, not a time'], ['A balance and a metre rule', 'Work done needs a force, from a newtonmeter'], ['A balance and a stopwatch', 'Work done needs a force and a distance']], [INV('Find the work done pulling a box along a table.')], 'work']
       ]); }
     }
   };
@@ -203,7 +203,8 @@
         ['Which says exactly how to read the length of the spring?', [['Read the bottom of the spring with your eye level with it'], ['Avoid parallax error when the length is read', 'Say how: eye level with the bottom of the spring'], ['Read the length of the spring very carefully', 'Too vague: say how'], ['Use a ruler to read the length of the spring at each load', 'Say how the ruler is read: eye level, same point each time']], 'parallax'],
         ['Which says exactly how to measure the thickness of a sheet of paper?', [['Measure a stack of 100 sheets and divide by 100'], ['Measure one sheet very carefully with a ruler', 'One sheet is far thinner than a millimetre mark'], ['Measure one sheet three times and find the mean', 'Each reading is still too small to read'], ['Measure the thickness of one sheet by eye', 'Too vague: say how']], 'many'],
         ['Which says exactly how to find the volume of an irregular stone?', [['Lower it into water and read the rise in the level'], ['Measure the length, width and height with a ruler', 'An irregular stone has no sides to measure'], ['Find the mass of the stone on a balance', 'A balance gives the mass, not the volume'], ['Estimate the volume of the stone by eye', 'Too vague: say how']], 'density'],
-        ['Which says exactly how to measure the diameter of a wire?', [['Measure it in several places and find the mean'], ['Measure it once, as carefully as you can', 'One reading may hit a thin or thick spot'], ['Measure the length of the wire instead', 'Length is not diameter'], ['Look at it closely under a lamp to judge how thick it is', 'Too vague: say how']], 'wire']
+        ['Which says exactly how to find the mass of water in a beaker?', [['Weigh the beaker empty, then with the water, and subtract'], ['Weigh the beaker with the water in it', 'That includes the mass of the beaker'], ['Weigh the empty beaker on the balance', 'That gives the beaker\'s mass, not the water\'s'], ['Find the mass of the water very carefully', 'Too vague: say how']], 'beaker'],
+        ['Which says exactly how to measure the diameter of a wire?', [['Wind 10 turns side by side, measure across, divide by 10'], ['Measure across one turn with a ruler marked in millimetres', 'A wire is thinner than the marks can show'], ['Measure the diameter of the wire very carefully', 'Too vague: say how'], ['Wind 10 turns and measure the length of wire used', 'That gives the length of wire, not its diameter']], 'many']
       ]); }
     }
   };
@@ -239,7 +240,7 @@
       error(r) { const O = (t, e) => [['A zero error: every reading is out by the same amount', e[0]], ['A random error: readings scatter either way', e[1]], ['Parallax: the reading depends on where the eye is', e[2]], ['An anomaly: one reading does not fit', e[3]]].map((o, i) => i === t ? [o[0]] : o);
         const [q, t, why, tag] = pick(r, [
           ['Every length is measured from the end of a ruler that is worn down by 2 mm.', 0, ['', 'The worn end shifts every reading the same way', 'Where the eye is does not cause it', 'Every reading is affected, not one'], 'zero-def'],
-          ['A student times by hand, and the times scatter by about 0.2 s either way.', 1, ['The times scatter, not shift the same way', '', 'Where the eye is does not cause it', 'Every reading scatters, not one'], 'falling'],
+          ['A student times the same fall by hand five times. Some times are a little long, some short.', 1, ['The times are not all out the same way', '', 'Where the eye is does not cause it', 'Every time is affected, not one'], 'falling'],
           ['A student reads a measuring cylinder from above the water level.', 2, ['It depends on how the cylinder is read, not its scale', 'It comes from the eye being above the level', '', 'Every reading is affected, not one'], 'parallax'],
           ['One time out of five is written as 41.2 s instead of 14.2 s.', 3, ['Only one reading is affected', 'Only one reading is affected', 'Where the eye is does not cause it', ''], 'anomaly']
         ]);
