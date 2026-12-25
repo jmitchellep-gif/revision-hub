@@ -307,3 +307,11 @@ Files: `sims/astrophysics-lab.html`, `sims/astro/` (space.js holds the shared sk
 - **Life cycles of stars (S65):** 1, 10 and 30 times the mass of the Sun. Sizes are not to scale. "Forces" shows gravity inwards and pressure outwards, the same length when they balance.
 
 One fresh review: 11 must-fix points and most of the smaller ones corrected; the corrections were checked by us, not by a second reviewer.
+
+## Astrophysics Lab: the last three, Physics only (LIVE 25 Dec 2026)
+
+- **Absolute magnitude and the HR diagram (S80):** five real stars as they look and at the standard distance (same size, brightness shown by the glow), then a star that can be dragged round the diagram. Groups follow real positions; the small stars are made up.
+- **Red-shift (S81):** a galaxy from 15 000 km/s towards us to 30 000 km/s away, hydrogen lines at 434, 486 and 656 nm, and five made-up galaxies to plot. The simple equation of the course is used at every speed.
+- **The Big Bang (S82):** the expansion is worked out for a universe 13.8 billion years old. The picture is always full, so that it never looks like an explosion with a centre. From a galaxy: every other galaxy moves away. CMB: the same from every direction.
+
+One fresh review: 20 points, all corrected; the corrections were checked by us, not by a second reviewer. Every Astrophysics star now has a simulation.
