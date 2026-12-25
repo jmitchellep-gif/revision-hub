@@ -314,7 +314,7 @@ window.Run = (function () {
     function measure() {
       if (s.k !== 'q' || find(s).type === 'spot' || isDiag(run)) return;
       var it = find(s), say = ft.querySelector('.say'), was = say.innerHTML, cls = say.className, act = ft.querySelector('.act'), acts = act.innerHTML, top = 0; say.className = 'say on'; ft.style.minHeight = '';
-      act.innerHTML = verdict({}) + '<button class="gold">Next question' + Art.icon('arrow') + '</button>';
+      act.innerHTML = verdict({ ok: true }) + '<button class="gold">Next question' + Art.icon('arrow') + '</button>';
       reasons(it, M.variantOf(it, s.v)).forEach(function (h) { say.innerHTML = h; top = Math.max(top, ft.offsetHeight); }); say.innerHTML = was; say.className = cls; act.innerHTML = acts;
       ft.style.minHeight = top + 'px';
     }
