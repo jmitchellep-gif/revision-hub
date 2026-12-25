@@ -1,0 +1,670 @@
+{
+ "_about": "Hand fixes, 25 Dec 2026, for released parts the bank can't serve as it stands. ms: the scheme rewritten as one mark point a line, in the scheme's words (a group capped at two, or levels such as 'two rows correct = 2 marks', become points that add up the same way); note_last: the scheme's last line is a note, not a point worth every mark; needs / stem_from / text_add: set-up from the paper's own earlier words; earlier: answers shown with those earlier parts; drop_figs / drop_stems: a picture or stem shown twice or not needed; draw: written and drawn on the picture; check: what John should check (the rest come straight from the scheme).",
+ "IG-PH-1P-1906-Q1aii": {
+  "ms": [
+   "microwave linked to internal heating of body tissue (1)",
+   "infrared linked to skin burns (1)"
+  ]
+ },
+ "IG-PH-1P-1906-Q4b": {
+  "ms": [
+   "max two factors linked to thinking distance, max two linked to braking distance:",
+   "a factor linked to thinking distance: tiredness (of driver), age (of driver), alcohol or drug consumption, distraction (of driver) e.g. mobile phone (1)",
+   "a second, different factor linked to thinking distance (1)",
+   "a factor linked to braking distance: mass / weight of car, condition of brakes, condition of road e.g. icy, wet, condition of tyres, slope of road (1)",
+   "a second, different factor linked to braking distance (1)"
+  ]
+ },
+ "IG-PH-1P-2001-Q10ai": {
+  "ms": [
+   "light refracts / bends / changes direction / changes speed / changes wavelength (1)",
+   "light refracts / bends towards the normal / slows down / wavelength decreases (1)",
+   "the second point also scores the first"
+  ]
+ },
+ "IG-PH-1P-2011-R-Q2a": {
+  "ms": [
+   "uranium-235 absorbs a neutron to become uranium-236 ticked (1)",
+   "two or three neutrons are usually released ticked (1)",
+   "energy is transferred to the kinetic store of the fission products ticked (1)",
+   "-1 for 4 ticks; -2 for 5 ticks; 0 if all ticked"
+  ]
+ },
+ "IG-PH-1P-2011-R-Q8div": {
+  "ms": [
+   "voltage read correctly from the graph, consistent with your curve of best fit: allow 5.4 V to 6.6 V (allow ecf from (iii)) (1)"
+  ],
+  "needs": [
+   {
+    "part": "IG-PH-1P-2011-R-Q8dii"
+   }
+  ],
+  "earlier": {
+   "IG-PH-1P-2011-R-Q8dii": ""
+  }
+ },
+ "IG-PH-1P-2011-Q1a": {
+  "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
+  "ms": [
+   "total internal reflection joined to the second example (ray in the glass reflected at the boundary with air) (1)",
+   "refraction joined to the third example (ray bending as it enters the glass) (1)",
+   "reflection joined to the first example (ray reflected off the aluminium); allow the second example (1)",
+   "two lines from reflection to the first and second examples only allowed; mark rejected if two lines are drawn from total internal reflection or refraction"
+  ]
+ },
+ "IG-PH-1P-2011-Q10aii": {
+  "ms": [
+   "43 in the box under Tc (1)",
+   "-1 in the box under the beta particle (1)"
+  ]
+ },
+ "IG-PH-1P-2101-Q4b": {
+  "ms": [
+   "any two from:",
+   "earth wire (1)",
+   "circuit breaker (allow RCD, trip switch, surge protector) (1)",
+   "double insulation (1)",
+   "insulated cables (allow any mention of insulated wires) (1)"
+  ]
+ },
+ "IG-PH-1P-2101-Q6": {
+  "ms": [
+   "max 2 marks for each group of points:",
+   "varying temperature: suitable method of heating the ball, e.g. water bath, oven, freezer, or a thermometer / temperature sensor used to measure the temperature (1)",
+   "varying temperature: a second point from this group (1)",
+   "control variables: height the ball is dropped from, bouncing surface, or ball dropped from rest each time (allow idea of no force used to drop the ball) (1)",
+   "control variables: a second, different control variable (1)",
+   "high-quality data: suitable method for an accurate bounce height, e.g. eye level, slow-motion video; at least five different temperatures; or repeats and average (1)",
+   "high-quality data: a second point from this group (1)"
+  ]
+ },
+ "IG-PH-1P-2101-Q7bi": {
+  "ms": [
+   "any two from:",
+   "iron is (a) magnetic (material) (1)",
+   "iron ball becomes a magnet / magnetised (N pole at top) (1)",
+   "iron ball is attracted to the magnet (1)"
+  ]
+ },
+ "IG-PH-1P-2101-Q7bv": {
+  "ms": [
+   "any two from:",
+   "weight (of the iron ball) stays the same (1)",
+   "magnetic force increases / greater attraction from the magnet (1)",
+   "magnetic field strength increases (1)"
+  ]
+ },
+ "IG-PH-1P-2101-Q8c": {
+  "ms": [
+   "any two from:",
+   "this temperature is absolute zero (1)",
+   "pressure / speed / kinetic energy of gas particles would be 0 at this temperature (allow negative pressure / speed / KE is impossible) (1)",
+   "idea that it is impossible to have a temperature lower than this (1)"
+  ]
+ },
+ "IG-PH-1P-2101-Q10b": {
+  "ms": [
+   "any four from:",
+   "temperature of air increases (1)",
+   "air expands / air particles move further apart (1)",
+   "density of air decreases (1)",
+   "warm / heated air rises (1)",
+   "cool air replaces warmed air (1)",
+   "process repeats (1)"
+  ]
+ },
+ "IG-PH-1P-2101-Q11c": {
+  "ms": [
+   "any three from (allow reverse arguments):",
+   "measuring cylinder can read volume to the nearest cm³ (1)",
+   "measuring cylinder is easier / quicker to use (1)",
+   "measuring cylinder does not need to be dried (1)",
+   "measuring cylinder value could be incorrect due to parallax errors / meniscus (1)",
+   "bottle gives volume to 1 d.p. (1)",
+   "bottle allows density to be more precisely determined (1)"
+  ]
+ },
+ "IG-PH-1P-2106-Q2b": {
+  "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
+  "ms": [
+   "circle round the arrow pointing from S to N (the inner field line above the magnet) (1)",
+   "circle round the field line that stops before it reaches the magnet (top right) (1)",
+   "circle round the field lines that cross (below the magnet, left) (1)"
+  ]
+ },
+ "IG-PH-1P-2106-Q7bii": {
+  "ms": [
+   "90 (1)",
+   "4 (1)"
+  ]
+ },
+ "IG-PH-1P-2111-Q1a": {
+  "ms": [
+   "constant acceleration = R (1)",
+   "increasing acceleration = S (1)",
+   "moving at constant velocity = P (1)",
+   "stationary = Q (1)"
+  ]
+ },
+ "IG-PH-1P-2201-R-Q1c": {
+  "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
+  "ms": [
+   "count measured using the detector: dependent; distance between source and detector: control; number of lead sheets: independent; time period for measuring the count: control",
+   "at least 1 row correct (1)",
+   "at least 2 rows correct (1)",
+   "all 4 rows correct (1)",
+   "more than one tick in a row negates the mark for that row"
+  ]
+ },
+ "IG-PH-1P-2201-R-Q6ai": {
+  "check": "order from the colours in Table 1 (red, orange, blue-white, blue); the scheme's grid isn't in our copy",
+  "ms": [
+   "coolest to hottest: Antares A, 61 Cygni A, Vega, Sirius B",
+   "at least 1 star in the correct position (1)",
+   "at least 2 stars in the correct positions (1)",
+   "all four stars in the correct positions (1)"
+  ]
+ },
+ "IG-PH-1P-2201-Q8b": {
+  "ms": [
+   "gravitational store increases ticked (1)",
+   "kinetic store decreases ticked (1)",
+   "3 ticks scores 1 max; 4 or more ticks scores 0"
+  ]
+ },
+ "IG-PH-1P-2206-R-Q5a": {
+  "ms": [
+   "coolest to hottest: Betelgeuse, Arcturus, Sun, Sirius, Rigel (allow colours instead of names)",
+   "1 star in the correct place (1)",
+   "2 stars in the correct places (1)",
+   "all stars in the correct places (1)"
+  ]
+ },
+ "IG-PH-1P-2206-R-Q5c": {
+  "ms": [
+   "any pair of readings from the graph (1)",
+   "correct substitution into the formula to find the constant (1)",
+   "a different pair of readings used correctly to find the constant (1)",
+   "statement that the results agree with the conclusion (ECF for this mark alone) (1)",
+   "e.g. 10 kK, 280 nm: 2800; 20 kK, 140 nm: 2800"
+  ]
+ },
+ "IG-PH-1P-2206-Q5bii": {
+  "ms": [
+   "evidence of trying to balance the nuclear equation, e.g. 232 − 220 = 12 (1)",
+   "3 alpha particles (1)",
+   "2 beta particles (1)",
+   "a correct number of alphas or of betas also gains the first mark"
+  ]
+ },
+ "IG-PH-1P-2301-R-Q1cii": {
+  "ms": [
+   "substitution and rearrangement into the given equation (ECF from (c)(i)) (1)",
+   "evaluation: 750 000 km (accept standard form) (1)"
+  ]
+ },
+ "IG-PH-1P-2301-R-Q7aiii": {
+  "ms": [
+   "substitution (allow ECF from (i)) (1)",
+   "rearrangement (1)",
+   "correct evaluation: 31 degrees (1)",
+   "answers of 26.66, 28.76, 32.06 all score 3 marks ECF; e.g. sin r = sin 51 / 1.52 = 0.511; r = 30.7 degrees"
+  ]
+ },
+ "IG-PH-1P-2301-Q3bii": {
+  "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
+  "ms": [
+   "chemical store of petrol in winch: decreases (1)",
+   "gravitational store of truck: increases (1)",
+   "kinetic store of truck: stays the same (1)",
+   "thermal store of surroundings: increases (1)"
+  ]
+ },
+ "IG-PH-1P-2306-R-Q1a": {
+  "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
+  "ms": [
+   "all electromagnetic waves travel at the same speed in free space ticked (1)",
+   "radio waves have the longest wavelength ticked (1)",
+   "all electromagnetic waves transfer energy ticked (1)",
+   "-1 for each additional tick if more than three ticks shown"
+  ]
+ },
+ "IG-PH-1P-2306-R-Q4dii": {
+  "ms": [
+   "any two from:",
+   "weaker magnetic field / using weaker magnets / moving the magnets further apart (1)",
+   "lower current / decrease voltage of supply (1)",
+   "decreasing diameter of wire (1)"
+  ]
+ },
+ "IG-PH-1P-2306-Q10a": {
+  "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
+  "ms": [
+   "surface of slope: control (1)",
+   "angle of slope: control (1)",
+   "distance travelled: independent (1)",
+   "time taken: dependent (1)",
+   "reject the mark for a row with more than one tick"
+  ]
+ },
+ "IG-PH-1P-2311-Q3ai": {
+  "ms": [
+   "wavelength in the range 12 to 13 cm (1)",
+   "wavelength = 12.5 cm (1)",
+   "12.5 cm scores both marks"
+  ]
+ },
+ "IG-PH-1P-2311-Q4b": {
+  "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
+  "ms": [
+   "visible light transfers energy ticked (1)",
+   "visible light has a longer wavelength than x-rays ticked (1)",
+   "if 3 or more ticks, then -1 for each incorrectly ticked row"
+  ]
+ },
+ "IG-PH-1P-2406-R-Q4a": {
+  "ms": [
+   "main sequence ticked (1)",
+   "nebula ticked (1)",
+   "red giant ticked (1)",
+   "white dwarf ticked (1)",
+   "if 5 or more ticks given then -1 for each additional tick"
+  ]
+ },
+ "IG-PH-1P-2506-R-Q1bii": {
+  "ms": [
+   "any two from:",
+   "speed of truck (1)",
+   "mass or weight of truck (1)",
+   "condition of brakes (1)",
+   "condition of tyres (1)",
+   "condition of road (allow wet / icy roads) (1)",
+   "braking uphill / downhill (1)",
+   "how hard the brake pedal is pressed (1)",
+   "reference to factors affecting thinking distance (e.g. alcohol, tiredness) limits the score to 1 mark"
+  ]
+ },
+ "IG-PH-1P-2506-R-Q3a": {
+  "ms": [
+   "LED ticked (1)",
+   "filament lamp ticked (1)",
+   "ammeter ticked (1)",
+   "if more than 3 ticks then -1 for each incorrect tick"
+  ]
+ },
+ "IG-PH-1P-2506-Q2ai": {
+  "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
+  "ms": [
+   "the Earth and the Moon: A (1)",
+   "the Sun and a comet: B (1)",
+   "the Sun and the Earth: A (1)"
+  ]
+ },
+ "IG-PH-2P-2001-R-Q1a": {
+  "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
+  "ms": [
+   "infrared to cooking; radio waves to long range communication; ultraviolet to fluorescent lamps; x-rays to observing internal structures (gamma to sterilising food is given)",
+   "at least 1 of the four lines correct (1)",
+   "at least 2 lines correct (1)",
+   "all four lines correct (1)"
+  ]
+ },
+ "IG-PH-2P-2001-R-Q7bii": {
+  "ms": [
+   "correct diameter to 1 significant figure: 6 cm (1)",
+   "correct diameter to 2 or 3 significant figures: 5.8 to 6.1 cm (1)",
+   "5.8 to 6.1 cm scores both marks"
+  ]
+ },
+ "IG-PH-2P-2001-Q1a": {
+  "ms": [
+   "geothermal ticked (1)",
+   "hydroelectric ticked (1)",
+   "wind turbine ticked (1)",
+   "four ticks = 2 marks max; 5 to 6 ticks = 1 mark max; 7 ticks = 0"
+  ]
+ },
+ "IG-PH-2P-2101-Q2b": {
+  "ms": [
+   "uranium-236 parent; strontium-94 and xenon-140 daughter",
+   "any 2 rows correct (1)",
+   "all rows correct (1)"
+  ]
+ },
+ "IG-PH-2P-2101-Q5aii": {
+  "ms": [
+   "input power = output power, or primary voltage × primary current = secondary voltage × secondary current (words or symbols) (1)"
+  ]
+ },
+ "IG-PH-2P-2201-Q7a": {
+  "ms": [
+   "any four from:",
+   "advantage: can respond to changes in demand (1)",
+   "advantage: larger output for the installation (1)",
+   "advantage: less space required for the same output (1)",
+   "advantage: not weather dependent (continuity) (1)",
+   "disadvantage: may require a mountainous region (1)",
+   "disadvantage: may require a large dam (flooding large areas) (1)",
+   "disadvantage: installations are permanent (1)",
+   "allow reverse arguments where clear"
+  ]
+ },
+ "IG-PH-2P-2206-R-Q1a": {
+  "ms": [
+   "A to very bright blue star (1)",
+   "B to red giant (1)",
+   "C to star similar to the Sun (1)",
+   "D to white dwarf (1)"
+  ]
+ },
+ "IG-PH-2P-2206-Q5a": {
+  "ms": [
+   "moderator: can be made of water or graphite; reduces the speed of neutrons",
+   "control rod: absorbs excess neutrons; can be made of boron; lowered into or raised from the core",
+   "1 or 2 ticks correct (1)",
+   "3 or 4 ticks correct (1)",
+   "all ticks correct (1)"
+  ]
+ },
+ "IG-PH-2P-2306-R-Q1a": {
+  "ms": [
+   "velocity to metre per second (m/s); power to watt (W); moment to newton metre (N m); acceleration to metre per second squared (m/s²) (force is given)",
+   "any 1 correct (1)",
+   "2 correct (1)",
+   "all correct (1)"
+  ]
+ },
+ "IG-PH-2P-2306-R-Q2b": {
+  "ms": [
+   "one mark from each of the four groups; ignore references to cost and visual pollution",
+   "an advantage of natural gas: electricity generated can change to meet demand / short start-up time, or reliable, always available, does not depend on weather (1)",
+   "a disadvantage of natural gas: non-renewable / will run out, burning produces CO2 / greenhouse gases (allow air pollution, global warming), or dependency on other countries (1)",
+   "an advantage of wave power: renewable, or produces no polluting gases (1)",
+   "a disadvantage of wave power: waves might not always be present / weather dependent, may cause harm to wildlife, or possible storm damage to the generator (1)"
+  ]
+ },
+ "IG-PH-2P-2306-R-Q3a": {
+  "note_last": "any three from the four marking points"
+ },
+ "IG-PH-2P-2306-R-Q5a": {
+  "note_last": "ignore equations"
+ },
+ "IG-PH-2P-2306-R-Q6bv": {
+  "note_last": "any three from five marking points"
+ },
+ "IG-PH-2P-2306-R-Q8b": {
+  "note_last": "any three from six marking points"
+ },
+ "IG-PH-2P-2306-R-Q4aii": {
+  "ms": [
+   "substitution: 1100 = mass × 14 (1)",
+   "rearrangement: mass = 1100 / 14 (1)",
+   "evaluation to 2 or more s.f.: mass = 79 kg (allow 78.6, 78.57...; condone 78.5) (1)",
+   "an answer of 78 kg gets 2 marks only"
+  ]
+ },
+ "IG-PH-2P-2306-R-Q8ci": {
+  "ms": [
+   "evaluation of change of wavelength: 6 × 10^-10 m (1)",
+   "substitution into change in wavelength / reference wavelength = v / c (-1 if 7.780 × 10^-7 used as the reference wavelength) (1)",
+   "rearrangement (1)",
+   "evaluation of speed: v = 2.315 × 10^5 m/s (allow 2.3 × 10^5) (1)",
+   "2.314 × 10^5 m/s gets 3 marks only"
+  ]
+ },
+ "IG-PH-2P-2306-Q5b": {
+  "ms": [
+   "any two from:",
+   "absorb neutron(s) (1)",
+   "idea of preventing them from causing fission (1)",
+   "idea of slowing the rate of fission (condone reduces or controls rate of reaction) (1)"
+  ]
+ },
+ "IG-PH-2P-2311-Q1a": {
+  "ms": [
+   "fusion: happens in the cores of stars; uses hydrogen to produce helium. Fission: happens when a nucleus absorbs a neutron; causes a large nucleus to split; produces radioactive daughter nuclei",
+   "1 to 2 rows correct (1)",
+   "3 to 4 rows correct (1)",
+   "all five rows correct (1)",
+   "a row cannot score if both boxes are ticked"
+  ]
+ },
+ "IG-PH-2P-2406-R-Q2a": {
+  "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
+  "ms": [
+   "requires high pressure and high temperature: fusion only (1)",
+   "energy is released: fission and fusion (1)",
+   "radioactive daughter nuclei are produced: fission only (1)"
+  ]
+ },
+ "IG-PH-2P-2406-Q4biii": {
+  "ms": [
+   "a mean calculated, e.g. one that rounds to −67 (including the anomaly), or 60 without the minus sign (1)",
+   "mean calculated correctly ignoring the anomaly: −60 (allow ecf from (i)) (1)",
+   "−60 scores both marks; (−59 + −61)/2 = −89.5 scores 1; (+)67 scores 0"
+  ]
+ },
+ "IG-PH-1P-2411-Q11b": {
+  "drop_figs": [
+   "Q11-fig1"
+  ],
+  "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
+  "ms": [
+   "the core of the star runs out of hydrogen: 1; the star becomes a red supergiant: 2; heavy elements are made in the core of the star: 3; the star explodes in a supernova: 4; a black hole is formed: 5",
+   "any one number in the correct row (1)",
+   "any two (1)",
+   "any three (1)",
+   "all numbers in the correct rows (1)"
+  ]
+ },
+ "IG-PH-1P-1906-Q12b": {
+  "stem_from": {
+   "part": "IG-PH-1P-1906-Q12a",
+   "paras": [
+    0,
+    1
+   ]
+  }
+ },
+ "IG-PH-1P-2011-Q8biii": {
+  "stem_from": {
+   "part": "IG-PH-1P-2011-Q8bi",
+   "paras": [
+    0,
+    1,
+    3
+   ]
+  }
+ },
+ "IG-PH-1P-2011-Q8biv": {
+  "stem_from": {
+   "part": "IG-PH-1P-2011-Q8bi",
+   "paras": [
+    0,
+    1,
+    3
+   ]
+  },
+  "ms": [
+   "any one from:",
+   "idea that rays of light from different parts of the Sun refract by different amounts (1)",
+   "amount of refraction very large when the Sun is close to the horizon (1)"
+  ]
+ },
+ "IG-PH-2P-2201-R-Q5bii": {
+  "stem_from": {
+   "part": "IG-PH-2P-2201-R-Q5bi",
+   "paras": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "IG-PH-2P-2001-R-Q8civ": {
+  "stem_from": {
+   "part": "IG-PH-2P-2001-R-Q8cii",
+   "paras": [
+    0
+   ]
+  }
+ },
+ "IG-PH-1P-2311-Q8bii": {
+  "text_pre": "A star has a circular orbit around the centre of a galaxy.",
+  "text_add": "[orbital speed = 2 × π × orbital radius ÷ time period]",
+  "check": "the formula in brackets is the one the scheme substitutes into; our copy of the question doesn't print it, and the first sentence comes from part (a)"
+ },
+ "IG-PH-2P-1906-R-Q3b": {
+  "needs": [
+   {
+    "block": "IG-PH-2P-1906-R-Q3a-stem"
+   }
+  ]
+ },
+ "IG-PH-2P-2301-Q6b": {
+  "needs": [
+   {
+    "block": "IG-PH-2P-2301-Q6a-stem"
+   }
+  ]
+ },
+ "IG-PH-2P-2506-Q8b": {},
+ "IG-PH-1P-2301-Q6bii": {
+  "needs": [
+   {
+    "part": "IG-PH-1P-2301-Q6bi"
+   }
+  ],
+  "earlier": {
+   "IG-PH-1P-2301-Q6bi": ""
+  }
+ },
+ "IG-PH-1P-2301-R-Q11cii": {
+  "needs": [
+   {
+    "part": "IG-PH-1P-2301-R-Q11b"
+   }
+  ],
+  "earlier": {
+   "IG-PH-1P-2301-R-Q11b": ""
+  }
+ },
+ "IG-PH-1P-2301-R-Q4ci": {
+  "needs": [
+   {
+    "block": "IG-PH-1P-2301-R-Q4b-stem"
+   },
+   {
+    "part": "IG-PH-1P-2301-R-Q4bi"
+   },
+   {
+    "part": "IG-PH-1P-2301-R-Q4bii"
+   }
+  ],
+  "earlier": {
+   "IG-PH-1P-2301-R-Q4bi": "",
+   "IG-PH-1P-2301-R-Q4bii": ""
+  }
+ },
+ "IG-PH-1P-2301-R-Q4cii": {
+  "needs": [
+   {
+    "block": "IG-PH-1P-2301-R-Q4b-stem"
+   },
+   {
+    "part": "IG-PH-1P-2301-R-Q4bi"
+   },
+   {
+    "part": "IG-PH-1P-2301-R-Q4bii"
+   }
+  ],
+  "earlier": {
+   "IG-PH-1P-2301-R-Q4bi": "",
+   "IG-PH-1P-2301-R-Q4bii": ""
+  },
+  "ms": [
+   "any two from:",
+   "current heats up the filament (allow higher voltage increases temperature; condone lamp for filament) (1)",
+   "resistance changes with temperature (1)",
+   "idea that the change of resistance affects the gradient of the graph (1)",
+   "allow 'increasing resistance decreases current for the same voltage' for the second and third points"
+  ]
+ },
+ "IG-PH-1P-2506-R-Q10b": {
+  "needs": [
+   {
+    "part": "IG-PH-1P-2506-R-Q10aii"
+   },
+   {
+    "part": "IG-PH-1P-2506-R-Q10aiv"
+   }
+  ],
+  "earlier": {
+   "IG-PH-1P-2506-R-Q10aii": "",
+   "IG-PH-1P-2506-R-Q10aiv": "C volume = mass ÷ density"
+  }
+ },
+ "IG-PH-1P-2506-Q2biii": {
+  "drop_stems": [
+   "IG-PH-1P-2506-Q2-stem"
+  ]
+ },
+ "IG-PH-1P-2406-Q8": {
+  "draw": true
+ },
+ "IG-PH-2P-2201-Q6bi": {
+  "drop_figs": [
+   "Q6-fig2"
+  ]
+ },
+ "IG-PH-2P-2201-Q6bii": {
+  "drop_figs": [
+   "Q6-fig2"
+  ]
+ },
+ "IG-PH-2P-2201-Q6biii": {
+  "drop_figs": [
+   "Q6-fig2"
+  ]
+ },
+ "IG-PH-2P-2201-Q6biv": {
+  "drop_figs": [
+   "Q6-fig2"
+  ]
+ },
+ "IG-PH-2P-2201-Q6bv": {
+  "drop_figs": [
+   "Q6-fig2"
+  ]
+ },
+ "IG-PH-2P-2406-R-Q6bii": {
+  "earlier": {
+   "IG-PH-2P-2406-R-Q6bi": "a table with a distance in cm column and an output voltage in V column"
+  }
+ },
+ "IG-PH-1P-2201-Q9biv": {
+  "needs": [
+   {
+    "part": "IG-PH-1P-2201-Q9bi"
+   }
+  ],
+  "earlier": {
+   "IG-PH-1P-2201-Q9bi": ""
+  }
+ },
+ "IG-PH-1P-2301-Q4biv": {
+  "needs": [
+   {
+    "part": "IG-PH-1P-2301-Q4bii"
+   }
+  ],
+  "earlier": {
+   "IG-PH-1P-2301-Q4bii": ""
+  }
+ },
+ "IG-PH-1P-2306-R-Q6b": {
+  "earlier": {
+   "IG-PH-1P-2306-R-Q6a": "the battery, switch, variable resistor and 60 Ω resistor in series, the ammeter in series with the resistor and the voltmeter in parallel with the 60 Ω resistor"
+  }
+ }
+}

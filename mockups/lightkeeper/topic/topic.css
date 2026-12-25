@@ -647,7 +647,7 @@ body.rv-paused .toolrail .pcase,body.rv-paused .toolrail .pc-open,body.rv-paused
   body.lt-open .wrap > #nav{display:none}
 }
 @media (max-width:600px){.timer .clock.up .ph{display:inline}}   /* phones: "+0:02 over" once time is up (the review, 24 Dec) */
-.qtext .blank{display:inline-block;width:5em;max-width:40%;height:1em;border-bottom:1.5px solid var(--mut);vertical-align:baseline;margin:0 .15em}
+.qtext span.blank{display:inline-block;width:5em;max-width:40%;height:1em;border-bottom:1.5px solid var(--mut);vertical-align:baseline;margin:0 .15em}
 /* an equation wider than a phone's equation list scrolls sideways on its one line; shadows show the edge it continues past */
 #ltDrawer .pbk td.eqscroll{overflow-x:auto;background:linear-gradient(to right,var(--panel-solid) 30%,transparent) left/40px 100% no-repeat local,linear-gradient(to left,var(--panel-solid) 30%,transparent) right/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.22),transparent) left/14px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.22),transparent) right/14px 100% no-repeat scroll}
 /* text a student reads at 16px (the review, 24 Dec; sizes agreed with the student view thread): top bar chips, side menu

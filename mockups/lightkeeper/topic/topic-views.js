@@ -343,7 +343,7 @@ function answerHTML(p, st, lock){
       if (lock){ if (o[0] === p.key){ cls += " right"; mark = ic("tick"); } else if (st.pick === o[0]){ cls += " wrong"; mark = ic("cross"); } }
       return '<button class="opt' + cls + '" data-pick="' + o[0] + '"' + (lock ? ' disabled' : '') + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mark + '</button>'; }).join("") + '</div>';
   } else {
-    h += onPaper(p) ? (lock ? '<div class="ans locked"><span class="none">Drawn on paper.</span></div>' : '')
+    h += onPaper(p) ? (lock ? '<div class="ans locked"><span class="none">' + (soloTools(p) ? 'Drawn on the diagram.' : 'Drawn on paper.') + '</span></div>' : '')
        : lock ? '<div class="ans locked">' + (getGuided() ? highlight(st.ans, p) : (String(st.ans).trim() ? esc(st.ans).replace(/\n/g, "<br>") : '<span class="none">No answer written.</span>')) + '</div>'
               : '<textarea class="ans" data-ans' + (p.marks >= 4 ? ' data-long' : '') + ' rows="' + Math.min(10, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '" spellcheck="true">' + esc(st.ans) + '</textarea>';
     h += finalHTML(p, st, lock);
@@ -426,10 +426,11 @@ function renderPart(s, pid){
     right += '<div class="acts">' + (st.committed ? afterBtns(s, nx, run) : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
     if (st.committed){ var ex = examinerHTML(p); left = '<div class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time") + '</div>' + progressHTML(s, st) + partWhyHTML(p, s, st) + left + (ex ? '<div class="mine">' + ex + '</div>' : ''); }
   } else if (!st.committed){
-    right = '<section class="box qbox abox fitbox" data-cmd="' + esc(String(p.cmd || "").split(" ")[0]) + '">' + ask + answerHTML(p, st, false) + '<div class="acts"><button class="btn main" data-commit>' + (onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' +
+    right = '<section class="box qbox abox fitbox" data-cmd="' + esc(String(p.cmd || "").split(" ")[0]) + '">' + ask + answerHTML(p, st, false) + '<div class="acts"><button class="btn main" data-commit>' + (onPaper(p) && !soloTools(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' +
       (onPaper(p) ? '' : '<span class="small">You can\'t change your answer after this.</span>') + '</div></section>';
   } else {
-    left += ask + '<div class="mine"><div class="plab">Your answer</div>' + answerHTML(p, st, true) + '</div>';
+    left += ask + '<div class="mine"><div class="plab">Your answer</div>' + answerHTML(p, st, true) + '</div>' +
+      (p.meas && /\b(wavelength|diameter|length|width|height|radius|distance)\b/i.test(p.text) ? '<p class="mnote">A length measured with a ruler on a screen can differ from the mark scheme\u2019s: if your method was right, give yourself the mark and use your own value after it.</p>' : '');
     if (st.auto) right += '<section class="box result ok"><h2>' + ic("tick") + 'Right: full marks</h2>' + examinerHTML(p) + '</section>';
     if (fin) right += progressHTML(s, st);
     st.whyRow = partWhyHTML(p, s, st);
@@ -443,8 +444,13 @@ function renderPart(s, pid){
   var stage = st.committed ? (fin ? ":fin" : ":mark") : "";
   var kept = PART_KEY === pid + stage, keep = kept ? [".qside", ".aside"].map(function(k){ var e = $(k); return e ? e.scrollTop : 0; }) : [0, 0];
   PART_KEY = pid + stage;
+  // a part measured or drawn on its picture gets the ruler, protractor and pen here too (25 Dec), drawing until the answer is in
+  SOLO = soloTools(p) ? {q: p.id.replace(/(Q\d+).*/, "$1"), lock: !!st.committed} : null;
   $("#main").innerHTML = h;
   fitSplit();
+  if (SOLO){ // a picture shown in an earlier part and again in this one is drawn on once, where this part shows it
+    var seen = {}; [].slice.call(document.querySelectorAll("#main .qsplit .qfig img")).reverse().forEach(function(im){ var k = im.getAttribute("src"); if (seen[k]) im.closest(".qfig").style.display = "none"; seen[k] = 1; });
+    pcase(true); if (SOLO.lock && PEN.tool) penSet(null); drawAll(); }
   [".qside", ".aside"].forEach(function(k, j){ var e = $(k); if (e) e.scrollTop = keep[j]; });
   if (window.innerWidth < 1000){ var su = st.sure ? $(".mfoot .sure") : mcq && st.committed ? $(".abox .acts") : null; if (su && stage && !kept || su && st.sure) su.scrollIntoView({block: "center"}); }
   // sizes are only known once the pictures and fonts have loaded (or after 1.2 s: lazy pictures out of view never do)
@@ -461,13 +467,14 @@ function renderPart(s, pid){
   var fi = $("[data-fin]"); if (fi) fi.addEventListener("input", function(){ st.fin = fi.value; });
   var fx = $("[data-fix]"); if (fx) fx.addEventListener("input", function(){ st.fix = fx.value; st.fixSaved = false; });
 }
-var PART_KEY = "", RENDERS = 0;
+var PART_KEY = "", RENDERS = 0, SOLO = null;
+function soloTools(p){ return !!(p.meas || p.draws || onPaper(p)) && /\[\[fig:/.test([p.stem, p.text].concat((p.prev || []).map(function(q){ return q.text; })).join(" ")); }
 // a formula on its own line shrinks to fit a narrow column rather than break (never below 14px; then it may scroll)
 /* ---------- answers written in place: on a picture, in a sentence's gap, in an empty table cell or a nuclear equation's box ----------
    The answer box stays the store (its value is the slots' answers, one a line), hidden while the slots are in use. */
 function slotKind(p){ var t = String(p.text || "").replace(/\[\[fig:[^\]]*\]\]/g, "");
   return { gaps: /complete the (sentences?|passage)|blank spaces?|in each (space|gap)|fill in/i.test(t),
-           table: /complete the table/i.test(t) && !/tick|✓|\\checkmark|circle|cross/i.test(t),
+           table: /complete the table|order, using numbers/i.test(t) && !/tick|✓|\\checkmark|circle|cross/i.test(t),
            boxes: /complete the (nuclear )?equation|in the boxes/i.test(t) }; }
 // the picture itself, inside its padding
 function contentRect(el){ var b = el.getBoundingClientRect(), c = getComputedStyle(el), l = parseFloat(c.paddingLeft) + parseFloat(c.borderLeftWidth), t = parseFloat(c.paddingTop) + parseFloat(c.borderTopWidth);
@@ -1312,10 +1319,11 @@ function optFig(b, k){ var p = b.part, oc = (window.COSMOS_ONFIG || {})[p.id]; i
 function optDrawHTML(b, k, lock){ var f = optFig(b, k); return f ? drawHTML(b.part, f, lock, true) : ""; }
 
 /* ---- every exam picture on the page can take a drawing ---- */
-function sitting(){ return !!(RV && !RV.submitted && document.querySelector(".pcase")); }
+function sitting(){ if (SOLO) return !SOLO.lock && !!document.querySelector(".pcase"); return !!(RV && !RV.submitted && document.querySelector(".pcase")); }
 function drawAll(){
-  document.querySelectorAll("#main .ritem[data-b] .qfig img").forEach(function(im){ var f = im.closest(".qfig"); if (im.closest(".pdoc") || f.classList.contains("slotfig")) return;   // a picture that takes a click answer keeps it for the answer
-    if (!f.dataset.draw){ var b = RV && RV.B[+f.closest(".ritem").dataset.b]; if (!b) return; f.dataset.draw = drawId(b.part, im.getAttribute("src")); }
+  document.querySelectorAll(SOLO ? "#main .qsplit .qfig img" : "#main .ritem[data-b] .qfig img").forEach(function(im){ var f = im.closest(".qfig"); if (im.closest(".pdoc") || f.classList.contains("slotfig")) return;   // a picture that takes a click answer keeps it for the answer
+    if (!f.dataset.draw){ if (SOLO) f.dataset.draw = "solo/" + SOLO.q + "/" + im.getAttribute("src");   // one drawing per question and picture, carried from part to part
+      else { var b = RV && RV.B[+f.closest(".ritem").dataset.b]; if (!b) return; f.dataset.draw = drawId(b.part, im.getAttribute("src")); } }
     if (f.classList.contains("dcopy")){ var it = f.closest(".ritem");   // the copy takes the place of the same picture in this part
       it.querySelectorAll(".qfig:not(.dcopy) img").forEach(function(x){ if (x.getAttribute("src") === im.getAttribute("src") && !x.closest(".slotfig")) x.closest(".qfig").style.display = "none"; });
       if (im.naturalWidth){ var W = im.naturalWidth, H = im.naturalHeight, want = +f.dataset.w || W / 2.25;   // a tall graph stays within the window
@@ -1376,7 +1384,7 @@ function pcase(on){ var rail = document.querySelector(".toolrail"), c = document
     var l = document.querySelector(".instlayer"); if (l) l.remove();
     document.body.classList.remove("pen-on", "pc-show", "rv-paused"); document.querySelectorAll(".dfig").forEach(figDraw); return; }
   // while paused the questions are hidden, and so are the tools and anything lying on the page
-  document.body.classList.toggle("rv-paused", !!RV.paused); if (RV.paused){ if (PEN.tool) penSet(null); pcStrip(false); }
+  var pz = !SOLO && RV && RV.paused; document.body.classList.toggle("rv-paused", !!pz); if (pz){ if (PEN.tool) penSet(null); pcStrip(false); }
   if (!rail || c) return;
   c = document.createElement("div"); c.className = "pcase"; c.setAttribute("role", "group"); c.setAttribute("aria-label", "Drawing tools");
   c.innerHTML = PCASE.map(function(t){ return '<button data-pen="' + t[0] + '" title="' + t[2] + '" aria-label="' + t[2] + '" aria-pressed="false">' + ic("t-" + t[0]) + '<span>' + t[1] + '</span></button>'; }).join("");
@@ -1457,6 +1465,9 @@ function instLayer(){ var l = document.querySelector(".instlayer"); if (!l){ l =
 function instPlace(t){ var st = PEN.inst[t], im = picOf(st); instLayer(); st.el.hidden = !im; if (!im) return; st.im = im;
   var r = contentRect(im), k = kOf(im); st.x = scrollX + r.left + st.rx * r.width; st.y = scrollY + r.top + st.ry * r.height;
   if (Math.abs(k - st.k) > 1e-3){ st.k = k; st.D = INST[t].make(k); st.el.innerHTML = '<svg viewBox="0 0 ' + st.D.w + ' ' + st.D.h + '" aria-hidden="true">' + st.D.svg + '</svg>'; }
+  // a picture scrolled out of its column (a single question's set-up scrolls on its own) takes its instrument with it
+  var col = im.closest(".qside, .aside"), cr = col && col.getBoundingClientRect(), vy = st.y - scrollY;
+  if (cr && (vy < cr.top || vy > cr.bottom)){ st.el.hidden = true; return; }
   instDraw(st); }
 function instDraw(st){ var D = st.D, k = st.k, el = st.el;
   el.style.width = D.w * k + "px"; el.style.height = D.h * k + "px"; el.style.left = (st.x - D.ox * k) + "px"; el.style.top = (st.y - D.oy * k) + "px";
@@ -1464,6 +1475,8 @@ function instDraw(st){ var D = st.D, k = st.k, el = st.el;
 function instOff(t){ var st = PEN.inst[t]; if (st && st.el) st.el.remove(); delete PEN.inst[t]; }
 function instAll(){ Object.keys(PEN.inst).forEach(instPlace); }
 window.addEventListener("resize", function(){ document.querySelectorAll(".dfig").forEach(figDraw); instAll(); });
+// on a single question the set-up scrolls in its own column: the ruler and protractor move with their picture
+document.addEventListener("scroll", function(e){ if (e.target !== document && Object.keys(PEN.inst).length) instAll(); }, true);
 // a drawer opening reflows the page: drawings and instruments follow their pictures (the check, 24 Dec: lines sat off the diagram)
 if (window.ResizeObserver){ var RO = new ResizeObserver(function(){ document.querySelectorAll(".dfig").forEach(figDraw); if (Object.keys(PEN.inst).length) instAll(); });
   RO.observe(document.body); var mainEl = document.getElementById("main"); if (mainEl) RO.observe(mainEl);
@@ -1510,7 +1523,7 @@ document.addEventListener("click", function(e){ if (e.target.closest("[data-prin
 
 window.COSMOS_VIEWS = {
   route: function(h){
-    examMode(false); pcase(false);
+    SOLO = null; examMode(false); pcase(false);
     if (h === "print" || h === "scheme" || h === "sheet"){ if (!printable() || h === "sheet" && !sheetParts().length){ location.replace("#paper"); return true; }
       renderNav(h); if (h === "sheet") renderSheet(); else renderPrint(h === "scheme"); return true; }
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);

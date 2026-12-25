@@ -1,82 +1,82 @@
 topic,star,star name,released,ready now,figure,uses an earlier answer,uses the student's own drawing,held back by hand,needs a ruler or protractor on the printed page,full marks can't be ticked,mark scheme can't be ticked fairly,paper 1P,paper 2P,multiple choice,calculation,tag unsure,marks
 forces,S1,Scalars and vectors,8,8,0,0,0,0,0,0,0,5,3,0,0,0,12
-forces,S2,Speed,27,23,0,0,3,1,0,0,0,25,2,0,6,0,66
-forces,S3,Distance-time graphs,8,6,0,0,2,0,0,0,0,8,0,1,0,0,15
-forces,S4,Acceleration,25,24,0,0,0,0,0,1,0,22,3,0,21,0,78
-forces,S5,Velocity-time graphs,28,26,0,0,1,0,0,0,1,28,0,1,14,0,78
-forces,S6,Types of force and friction,15,13,0,0,2,0,0,0,0,13,2,1,0,0,27
-forces,S7,Resultant force,15,14,0,0,1,0,0,0,0,14,1,0,5,0,28
-forces,S8,"Force, mass and acceleration (F = ma)",18,17,0,0,0,0,0,1,0,14,4,0,10,0,46
-forces,S9,Weight and gravitational field strength,15,14,0,0,1,0,0,0,0,10,5,3,7,0,29
+forces,S2,Speed,27,27,0,0,0,0,0,0,0,25,2,0,7,0,66
+forces,S3,Distance-time graphs,8,8,0,0,0,0,0,0,0,8,0,1,0,0,15
+forces,S4,Acceleration,25,25,0,0,0,0,0,0,0,22,3,0,22,0,78
+forces,S5,Velocity-time graphs,28,28,0,0,0,0,0,0,0,28,0,2,14,0,78
+forces,S6,Types of force and friction,15,15,0,0,0,0,0,0,0,13,2,1,0,0,27
+forces,S7,Resultant force,15,15,0,0,0,0,0,0,0,14,1,0,5,0,28
+forces,S8,"Force, mass and acceleration (F = ma)",18,18,0,0,0,0,0,0,0,14,4,0,11,0,46
+forces,S9,Weight and gravitational field strength,15,15,0,0,0,0,0,0,0,10,5,3,8,0,29
 forces,S10,Falling objects and terminal velocity,14,14,0,0,0,0,0,0,0,14,0,1,0,0,43
-forces,S11,Stopping distances,13,11,0,0,0,1,0,0,1,13,0,5,2,0,29
-forces,S12,Stretching and Hooke's law,24,20,0,0,3,1,0,0,0,19,5,0,1,0,58
-forces,S66,Momentum,37,34,0,0,0,0,0,2,1,0,37,1,18,0,74
-forces,S67,Momentum and safety,16,15,0,0,0,0,0,1,0,0,16,1,10,0,40
-forces,S68,Newton's third law,11,10,0,0,1,0,0,0,0,0,11,0,0,0,19
-forces,S69,Moments,51,46,0,0,4,0,1,0,0,0,51,1,17,0,101
-electricity,S13,"Charge, current, a.c. and d.c.",35,33,0,0,0,2,0,0,0,17,18,1,12,0,68
+forces,S11,Stopping distances,13,13,0,0,0,0,0,0,0,13,0,5,2,0,29
+forces,S12,Stretching and Hooke's law,24,24,0,0,0,0,0,0,0,19,5,0,1,0,58
+forces,S66,Momentum,37,37,0,0,0,0,0,0,0,0,37,1,20,0,74
+forces,S67,Momentum and safety,16,16,0,0,0,0,0,0,0,0,16,1,11,0,40
+forces,S68,Newton's third law,11,11,0,0,0,0,0,0,0,0,11,0,0,0,19
+forces,S69,Moments,51,51,0,0,0,0,0,0,0,0,51,1,17,0,101
+electricity,S13,"Charge, current, a.c. and d.c.",35,35,0,0,0,0,0,0,0,17,18,1,12,0,68
 electricity,S14,Voltage and energy,16,16,0,0,0,0,0,0,0,11,5,3,8,0,32
-electricity,S15,Resistance and V = IR,36,34,0,0,2,0,0,0,0,33,3,0,17,0,78
-electricity,S16,I-V graphs,36,26,0,0,8,2,0,0,0,35,1,0,0,0,84
+electricity,S15,Resistance and V = IR,36,36,0,0,0,0,0,0,0,33,3,0,18,0,78
+electricity,S16,I-V graphs,36,36,0,0,0,0,0,0,0,35,1,0,0,0,84
 electricity,S17,LDRs and thermistors,13,13,0,0,0,0,0,0,0,13,0,0,0,0,27
-electricity,S18,Series circuits,23,22,0,0,0,0,0,0,1,23,0,1,8,0,60
+electricity,S18,Series circuits,23,23,0,0,0,0,0,0,0,23,0,1,8,0,60
 electricity,S19,Parallel circuits and junctions,25,24,0,0,1,0,0,0,0,23,2,0,6,0,48
-electricity,S20,"Heating effect, power and energy",29,28,0,0,1,0,0,0,0,25,4,1,16,0,67
-electricity,S21,Mains safety,9,8,0,0,0,0,0,0,1,9,0,0,0,0,17
-electricity,S70,Charging by friction,27,26,0,0,0,0,0,0,1,0,27,5,0,0,44
-electricity,S71,Forces between charges,23,20,0,0,0,1,0,1,1,0,23,0,0,0,53
-electricity,S72,Static: dangers and uses,9,7,0,0,0,0,0,1,1,0,9,0,0,0,20
-waves,S22,Wave basics,24,21,0,0,0,0,2,0,1,22,2,6,0,0,42
-waves,S23,Wave equations,48,45,0,0,0,2,0,1,0,25,23,1,31,0,108
-waves,S24,"Doppler, reflection and refraction",22,18,0,0,1,2,0,0,1,18,4,0,1,0,65
-waves,S25,The EM spectrum,17,15,0,0,0,0,0,0,2,14,3,1,0,0,27
-waves,S26,Uses and dangers of EM waves,25,23,0,0,0,0,0,0,2,18,7,8,0,0,37
-waves,S27,"Light, sound and ray diagrams",33,25,0,0,2,0,5,0,1,30,3,1,0,0,57
-waves,S28,Refraction and refractive index,45,29,0,0,5,1,9,1,0,37,8,0,10,0,94
+electricity,S20,"Heating effect, power and energy",29,29,0,0,0,0,0,0,0,25,4,1,16,0,67
+electricity,S21,Mains safety,9,9,0,0,0,0,0,0,0,9,0,0,0,0,17
+electricity,S70,Charging by friction,27,27,0,0,0,0,0,0,0,0,27,5,1,0,44
+electricity,S71,Forces between charges,23,23,0,0,0,0,0,0,0,0,23,0,0,0,53
+electricity,S72,Static: dangers and uses,9,9,0,0,0,0,0,0,0,0,9,0,0,0,20
+waves,S22,Wave basics,24,24,0,0,0,0,0,0,0,22,2,6,0,0,42
+waves,S23,Wave equations,48,48,0,0,0,0,0,0,0,25,23,1,33,0,108
+waves,S24,"Doppler, reflection and refraction",22,22,0,0,0,0,0,0,0,18,4,0,1,0,65
+waves,S25,The EM spectrum,17,17,0,0,0,0,0,0,0,14,3,1,0,0,27
+waves,S26,Uses and dangers of EM waves,25,25,0,0,0,0,0,0,0,18,7,8,0,0,37
+waves,S27,"Light, sound and ray diagrams",33,33,0,0,0,0,0,0,0,30,3,1,0,0,57
+waves,S28,Refraction and refractive index,45,45,0,0,0,0,0,0,0,37,8,1,12,0,94
 waves,S29,Total internal reflection,32,32,0,0,0,0,0,0,0,29,3,0,12,0,66
-waves,S73,Sound and hearing,35,31,0,0,0,1,3,0,0,0,35,1,7,0,77
-waves,S74,Oscilloscope traces,33,29,0,0,2,1,1,0,0,0,33,1,2,0,73
-energy,S30,Energy stores and conservation,43,40,0,0,0,1,0,0,2,29,14,7,0,0,85
-energy,S31,Efficiency and Sankey diagrams,22,20,0,0,1,0,0,0,1,19,3,1,9,0,60
-energy,S32,"Conduction, convection and radiation",40,38,0,0,0,1,0,0,1,35,5,3,0,0,101
-energy,S33,Radiation and insulation,27,25,1,0,1,0,0,0,0,14,13,0,0,0,62
+waves,S73,Sound and hearing,35,35,0,0,0,0,0,0,0,0,35,1,7,0,77
+waves,S74,Oscilloscope traces,33,33,0,0,0,0,0,0,0,0,33,1,2,0,73
+energy,S30,Energy stores and conservation,43,43,0,0,0,0,0,0,0,29,14,7,0,0,85
+energy,S31,Efficiency and Sankey diagrams,22,22,0,0,0,0,0,0,0,19,3,1,9,0,60
+energy,S32,"Conduction, convection and radiation",40,39,0,0,0,1,0,0,0,35,5,3,0,0,101
+energy,S33,Radiation and insulation,27,26,1,0,0,0,0,0,0,14,13,0,0,0,62
 energy,S34,Work done,17,17,0,0,0,0,0,0,0,12,5,0,8,0,34
 energy,S35,GPE and KE,35,35,0,0,0,0,0,0,0,21,14,0,23,0,88
 energy,S36,Power,23,23,0,0,0,0,0,0,0,7,16,0,15,0,54
-energy,S75,Power stations,33,28,0,0,1,1,0,2,1,0,33,2,2,0,73
+energy,S75,Power stations,33,33,0,0,0,0,0,0,0,0,33,2,2,0,73
 matter,S37,Density,21,21,0,0,0,0,0,0,0,15,6,1,11,0,49
-matter,S38,Measuring density (practical),22,18,0,0,0,1,2,0,1,18,4,2,2,0,52
+matter,S38,Measuring density (practical),22,22,0,0,0,0,0,0,0,18,4,2,2,0,52
 matter,S39,Pressure,17,17,0,0,0,0,0,0,0,15,2,0,9,0,43
 matter,S40,Pressure in liquids and gases,36,36,0,0,0,0,0,0,0,36,0,1,16,0,65
 matter,S76,Changes of state,41,41,0,0,0,0,0,0,0,0,41,5,0,0,82
-matter,S77,Specific heat capacity,31,30,0,0,0,0,0,0,1,0,31,0,17,0,95
+matter,S77,Specific heat capacity,31,31,0,0,0,0,0,0,0,0,31,0,17,0,95
 matter,S41,Gas molecules and pressure,9,9,0,0,0,0,0,0,0,8,1,0,0,0,23
-matter,S42,Absolute zero and the Kelvin scale,9,8,0,0,0,0,0,0,1,6,3,0,5,0,13
+matter,S42,Absolute zero and the Kelvin scale,9,9,0,0,0,0,0,0,0,6,3,0,5,0,13
 matter,S43,Temperature and molecular speed,14,14,0,0,0,0,0,0,0,10,4,0,1,0,28
 matter,S44,Gas laws,34,34,0,0,0,0,0,0,0,32,2,0,13,0,94
-magnetism,S45,Magnets and materials,18,17,0,0,0,0,0,0,1,17,1,3,0,0,31
-magnetism,S46,Magnetic field patterns,25,23,0,0,0,0,0,0,2,24,1,2,0,0,57
-magnetism,S47,Magnetic field of a current,9,8,0,0,0,0,1,0,0,5,4,0,0,0,19
-magnetism,S78,Electromagnets and fields,24,20,0,0,1,1,1,0,1,0,24,1,1,0,52
-magnetism,S48,The motor effect,31,25,0,0,4,1,0,0,1,23,8,4,0,0,74
-magnetism,S49,Induced voltage,23,20,0,0,1,1,1,0,0,19,4,1,0,0,50
+magnetism,S45,Magnets and materials,18,18,0,0,0,0,0,0,0,17,1,3,0,0,31
+magnetism,S46,Magnetic field patterns,25,25,0,0,0,0,0,0,0,24,1,2,0,0,57
+magnetism,S47,Magnetic field of a current,9,9,0,0,0,0,0,0,0,5,4,0,0,0,19
+magnetism,S78,Electromagnets and fields,24,24,0,0,0,0,0,0,0,0,24,1,1,0,52
+magnetism,S48,The motor effect,31,31,0,0,0,0,0,0,0,23,8,4,0,0,74
+magnetism,S49,Induced voltage,23,23,0,0,0,0,0,0,0,19,4,1,0,0,50
 magnetism,S50,Generators,7,5,2,0,0,0,0,0,0,7,0,0,0,0,16
-magnetism,S79,Transformers,53,48,0,0,3,0,0,1,1,0,53,0,14,0,125
+magnetism,S79,Transformers,53,53,0,0,0,0,0,0,0,0,53,0,16,0,125
 radioactivity,S51,Atoms and isotopes,21,21,0,0,0,0,0,0,0,15,6,11,1,0,30
-radioactivity,S52,"Alpha, beta, gamma and detection",52,47,0,0,3,0,0,0,2,45,7,8,1,0,91
-radioactivity,S53,Nuclear equations,21,18,0,0,0,1,0,1,1,15,6,2,10,0,40
-radioactivity,S55,Activity and half-life,45,42,0,0,3,0,0,0,0,42,3,6,9,0,90
+radioactivity,S52,"Alpha, beta, gamma and detection",52,51,0,0,0,0,0,0,1,45,7,8,1,0,91
+radioactivity,S53,Nuclear equations,21,21,0,0,0,0,0,0,0,15,6,2,13,0,40
+radioactivity,S55,Activity and half-life,45,45,0,0,0,0,0,0,0,42,3,6,9,0,90
 radioactivity,S56,Uses and dangers,16,16,0,0,0,0,0,0,0,14,2,0,0,0,39
-radioactivity,S57,Fission,12,10,0,0,0,0,0,2,0,8,4,0,2,0,25
-radioactivity,S58,Chain reactions and reactors,18,16,0,0,0,0,0,0,2,11,7,2,0,0,40
-radioactivity,S59,Fusion,24,22,0,0,0,0,0,0,2,11,13,3,1,0,52
+radioactivity,S57,Fission,12,12,0,0,0,0,0,0,0,8,4,0,2,0,25
+radioactivity,S58,Chain reactions and reactors,18,18,0,0,0,0,0,0,0,11,7,2,0,0,40
+radioactivity,S59,Fusion,24,24,0,0,0,0,0,0,0,11,13,3,1,0,52
 astrophysics,S60,Galaxies and the universe,10,10,0,0,0,0,0,0,0,7,3,5,0,0,12
 astrophysics,S61,Gravity on other worlds,9,9,0,0,0,0,0,0,0,9,0,1,1,0,17
-astrophysics,S62,Orbits,37,35,0,0,1,0,0,0,1,36,1,9,0,0,53
-astrophysics,S63,Orbital speed,20,19,0,0,0,1,0,0,0,13,7,0,16,0,58
-astrophysics,S64,Star colour and temperature,12,9,0,0,0,0,0,1,2,11,1,2,0,0,26
-astrophysics,S65,Life cycles of stars,27,22,0,0,0,2,0,0,3,22,5,4,0,0,83
-astrophysics,S80,Absolute magnitude and the HR diagram,29,26,0,0,0,0,0,0,3,0,29,5,0,0,48
-astrophysics,S81,Red-shift,22,19,0,0,1,1,0,0,1,0,22,0,9,0,53
-astrophysics,S82,The Big Bang,15,14,0,0,0,1,0,0,0,0,15,0,0,0,45
+astrophysics,S62,Orbits,37,37,0,0,0,0,0,0,0,36,1,9,0,0,53
+astrophysics,S63,Orbital speed,20,20,0,0,0,0,0,0,0,13,7,0,17,0,58
+astrophysics,S64,Star colour and temperature,12,12,0,0,0,0,0,0,0,11,1,2,0,0,26
+astrophysics,S65,Life cycles of stars,27,26,0,0,0,0,0,0,1,22,5,4,0,0,83
+astrophysics,S80,Absolute magnitude and the HR diagram,29,29,0,0,0,0,0,0,0,0,29,5,0,0,48
+astrophysics,S81,Red-shift,22,22,0,0,0,0,0,0,0,0,22,0,12,0,53
+astrophysics,S82,The Big Bang,15,15,0,0,0,0,0,0,0,0,15,0,0,0,45

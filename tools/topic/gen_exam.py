@@ -62,6 +62,11 @@ def crop_state(paper, fid):
     return "no picture" if k not in SIZES else CHECKED.get(k, "not checked yet")
 
 
+# the bank crops one printed picture twice for two parts (the grid plotted on, then drawn on): both parts use the first
+# crop, so a drawing made on it in one part is still there in the next
+SAME_PICTURE = {"IG-PH-1P-2311/Q7-fig3": "IG-PH-1P-2311/Q7-fig2"}
+
+
 def clean(t, owner=None):
     """Text without figure markers, except a picture we have: its own paragraph [[fig:<paper>/<id>|<width>|<alt>]]
     (width in CSS px = the paper's printed size, roughly: crops are 216 dpi)."""
@@ -72,6 +77,9 @@ def clean(t, owner=None):
         if not f or typed_table(f, owner) or not has_pic(owner["id"], f):
             return ""
         k = paper_of(owner["id"]) + "/" + f["id"]
+        k = SAME_PICTURE.get(k, k)
+        if k in DROP_PICTURE:
+            return ""
         alt = re.sub(r"[|\]\[]", " ", f["label"]).strip()
         return "\n\n[[fig:%s|%d|%s]]\n\n" % (k, round(SIZES[k][0] / 2.25), alt)
     t = re.sub(r"\[\[fig:([^\]]*)\]\]", fig, t or "")
@@ -99,11 +107,55 @@ def load():
         for i, p in enumerate(d["parts"]):
             ORDER[p["id"]] = i
             r = rows.get(p["id"])
+            ALL_PARTS[p["id"]] = p
             if r and r["in_student_bank"] == "True":
                 assert not EMBARGO.search(r["paper_id"]), p["id"]
                 p["paper_id"] = d["paper_id"]
                 parts[p["id"]] = p
+    fixes(blocks, parts)
     return rows, blocks, parts
+
+
+ALL_PARTS = {}
+FIXES = {k: v for k, v in json.load(open(P("data/exam/part-fixes.json"), encoding="utf-8")).items() if not k.startswith("_")}
+DROP_PICTURE = set()   # "<paper>/<figure>": a picture whose words the bank also types out (shown once, typed)
+
+
+def fixes(blocks, parts):
+    """data/exam/part-fixes.json, by hand (25 Dec): schemes rewritten as tickable points, set-ups added from the
+    paper's own earlier words, pictures or stems shown twice dropped. Every fix lifts a hold, so a fixed part never
+    stays in held-back.json."""
+    for pid, f in FIXES.items():
+        assert pid not in HELD, "fixed and still held back: " + pid
+        p = parts.get(pid)
+        if p is None:
+            continue
+        if "ms" in f:
+            p["ms"] = list(f["ms"])
+        if "note_last" in f:
+            assert p["ms"][-1].lower().startswith(f["note_last"].lower()), pid
+            p["ms"][-1] = PT.sub("", p["ms"][-1]).rstrip()
+        p["needs"] = list(p["needs"]) + f.get("needs", [])
+        if "stem_from" in f:
+            src = ALL_PARTS[f["stem_from"]["part"]]
+            paras = [x for x in src["text"].split("\n") if x.strip()]   # its lines: sentences and pictures
+            b = {"id": pid + "-setup", "text": "\n\n".join(paras[i] for i in f["stem_from"]["paras"]),
+                 "figures": src.get("figures", []), "loc": src.get("loc")}
+            blocks[b["id"]] = b
+            ORDER[b["id"]] = ORDER.get(src["id"], 0)
+            p["needs"].insert(0, {"block": b["id"], "use": "set-up from " + src["id"]})
+        if "text_pre" in f:
+            p["text"] = f["text_pre"] + "\n\n" + p["text"]
+        if "text_add" in f:
+            t = p["text"].split("\n\n")
+            k = 2 if "text_pre" in f else 1
+            p["text"] = "\n\n".join(t[:k] + [f["text_add"]] + t[k:])
+        if "earlier" in f:
+            EARLIER.setdefault(pid, {}).update(f["earlier"])
+        for g in f.get("drop_figs", []):
+            DROP_PICTURE.add(paper_of(pid) + "/" + g)
+        p["drop_stems"] = f.get("drop_stems", [])
+        p["draw_too"] = bool(f.get("draw"))
 
 
 EARLIER = {k: v for k, v in json.load(open(P("data/exam/earlier-answers.json"), encoding="utf-8")).items() if not k.startswith("_")}
@@ -118,14 +170,15 @@ LBL = re.compile(r"-Q(\d+)([a-h]?)((?:viii|vii|vi|iv|v|ix|x|iii|ii|i)?)(?:-stem)
 def own_stems(p, blocks):
     """The stems this part sits under: those the bank lists, plus every stem of its own question above it
     (Q4's and Q4b's for Q4biv), so a sub-part never shows without the set-up it builds on."""
-    out = [blocks[n["block"]] for n in p["needs"] if n.get("block") in blocks]
+    out = [blocks[n["block"]] for n in p["needs"] if n.get("block") in blocks and n["block"] not in p.get("drop_stems", [])]
     m = LBL.search(p["id"])
     if m:
         paper = p["id"][:m.start()]
         for b in BY_PAPER.get(paper, []):
             k = LBL.search(b["id"])
             if k and k.group(1) == m.group(1) and (not k.group(2) or k.group(2) == m.group(2)) \
-                    and (not k.group(3) or (k.group(2) == m.group(2) and k.group(3) == m.group(3))) and b not in out:
+                    and (not k.group(3) or (k.group(2) == m.group(2) and k.group(3) == m.group(3))) and b not in out \
+                    and b["id"] not in p.get("drop_stems", []):
                 out.append(b)
     return out
 
@@ -147,11 +200,26 @@ def earlier(p, parts):
 DRAWN = ("draw or sketch", "label a diagram", "complete a table")
 
 
+def own_drawn(p, parts):
+    """The earlier parts the student drew, plotted or filled in whose answers aren't shown."""
+    return [q for q in earlier(p, parts) if q["tags"].get("response_format") in DRAWN and not EARLIER.get(p["id"], {}).get(q["id"])]
+
+
+def draws_on_screen(p, parts):
+    """The part builds on a graph plotted, a line or a ray drawn on a picture in an earlier part: the page shows that
+    earlier question and the student draws it there with the pen, point and line tools (25 Dec)."""
+    d = own_drawn(p, parts)
+    return bool(d) and all(q["tags"].get("response_format") != "complete a table" for q in d) and p["id"] not in NOT_ON_SCREEN
+
+
+# parts whose earlier drawing has no picture to be drawn on (a whole circuit drawn from nothing, a table filled in)
+NOT_ON_SCREEN = {"IG-PH-1P-2101-R-Q12aii"}
+
+
 def needs_own_drawing(p, parts):
     """True if the part builds on something the student drew, plotted or filled in on an earlier part
-    (a graph, a normal, a table) whose answer isn't shown: without the paper in front of them it can't be done."""
-    return any(q["tags"].get("response_format") in DRAWN and not EARLIER.get(p["id"], {}).get(q["id"])
-               for q in earlier(p, parts))
+    (a graph, a normal, a table) whose answer isn't shown and can't be drawn on the page either."""
+    return bool(own_drawn(p, parts)) and not draws_on_screen(p, parts)
 
 
 def typed_table(fig, owner):
@@ -175,7 +243,15 @@ def pictures(p, blocks, parts, seen=None):
 HELD = {k: v for k, v in json.load(open(P("data/exam/held-back.json"), encoding="utf-8")).items() if not k.startswith("_")}
 
 
-MEASURE = re.compile(r"\b(?:[Mm]easure|protractor|ruler)\b.*\b(?:diagram|photograph|figure|angle|length|distance|diameter|wavelength)|\b[Uu]se (?:a|your) (?:ruler|protractor)", re.S)
+# a part measured on its picture (an angle, a wavelength, a diameter): the page puts the ruler and protractor beside it,
+# at the paper's real size (25 Dec: these were held back until the single questions had the tools as well)
+MEASURES = re.compile(r"\b(?:[Mm]easure|[Uu]se a (?:ruler|protractor)|[Dd]etermine)\b[^.?]*\b(?:angle|wavelength|diameter|length|distance)", re.S)
+
+
+def measures(p):
+    return bool(MEASURES.search(p["text"] or "")) and not re.match(r"\s*(Name|State the name)", p["text"] or "", re.I)
+
+
 
 
 WRITE_AND_DRAW = re.compile(r"drawing|oscilloscope")   # held reasons that still need paper (written and drawn, or a doubled picture)
@@ -185,8 +261,6 @@ def why_not(p, blocks, parts):
     """None if the part can be served now, else the reason it can't."""
     if p["id"] in HELD:
         return "held back by hand"
-    if MEASURE.search(p["text"]) or (p["tags"].get("command_word", "").lower() == "measure"):
-        return "needs a ruler or protractor on the printed page"
     if reachable(split_points(p["ms"])) < int(p["marks"]):
         return "full marks can't be ticked"
     if not p["mcq_key"] and scheme_fault(split_points(p["ms"]), int(p["marks"])):
@@ -260,7 +334,8 @@ def split_points(ms):
                 out.append(PT.sub("", line).rstrip())   # a worked example, never a mark point
             else:
                 # "... (1) (mark independently)" / "... (1); ignore units": the mark goes last, where the page looks for it
-                out.append(re.sub(r"(?<![\d.])\s*\((\d)\)\s*((?:\([^()]*\)|[;,]\s*[^()]*?)\s*)$", r" \2 (\1)", line).replace("  ", " ").replace(" ;", ";").replace(" ,", ","))
+                # (also "... (1) [-1 for POT error]" and "... (1) (ECF from (c)(i))", 25 Dec)
+                out.append(re.sub(r"(?<![\d.])\s*\((\d)\)\s*((?:(?:\[[^\]]*\]|\((?:[^()]|\([^()]*\))*\))\s*)+|[;,]\s*[^()]*?\s*)$", r" \2 (\1)", line).replace("  ", " ").replace(" ;", ";").replace(" ,", ","))
     return out
 
 
@@ -380,7 +455,7 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
                   "ans": EARLIER[p["id"]][q["id"]]} for q in prev],
         "ms": split_points(p["ms"]),
         # answered by drawing, plotting, ticking a table or labelling: "I've drawn it on paper", then self-mark
-        "onpaper": on_paper(p, text), "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
+        "onpaper": on_paper(p, text), "meas": measures(p), "draws": draws_on_screen(p, parts or {}) or bool(p.get("draw_too")), "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
         "po": bool(STAR_BY_ID[star].get("route")),   # Physics-only star: 4PH1 route only
         # key words are written per line of the scheme as printed: a part whose lines were split keeps none
         "kw": kw_record(p, kw),
@@ -430,6 +505,10 @@ def main(topics):
         rec = part_record(p, r, blocks, s["id"], KW.get(s["t"]), ANS[s["t"]], parts)
         if rec is None:
             c["ready now"] -= 1; c["figure"] += 1
+            if p["mcq_key"]: c["multiple choice"] -= 1
+            continue
+        if rec["draws"] and "[[fig:" not in " ".join([rec["stem"], rec["text"]] + [q["text"] for q in rec["prev"]]):
+            c["ready now"] -= 1; c["uses the student's own drawing"] += 1   # nothing on the page to draw on
             if p["mcq_key"]: c["multiple choice"] -= 1
             continue
         if TOPICS[s["t"]] in topics:
