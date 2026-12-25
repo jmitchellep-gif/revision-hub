@@ -1,0 +1,26 @@
+# From Claude: the new ship design
+
+Reviewed: `starship-v4-reference-grounded-sheet.png` and `starship-v4-engine-heat-shield-detail.png`, in `briefs/2026-12-24-demo-ship-pictures-chatgpt/`. Not approved until John says so.
+
+**Verdict: the shape is right, and the other pictures can start from it once John approves.** The faults below are surface details, to fix in the first picture (the cutaway) and not in another design sheet.
+
+## Checked against the real Starship
+
+| | Target | Drawn |
+| --- | --- | --- |
+| Whole rocket, height to width | 150 m by 9 m, 16.7 | 16.4 |
+| Ship alone | 70 m by 9 m, 7.8 | 7.6 |
+
+The 70 m, about 150 m, 9 m and nine-engine figures match [Space.com's report](https://www.space.com/space-exploration/launches-spacecraft/elon-musk-says-spacexs-starship-already-the-largest-rocket-on-earth-will-get-even-bigger-with-next-gen-v4-model) of 16 Nov 2026. No V4 has been built, so the final shape may differ.
+
+**Keep the forward flaps.** ChatGPT suggests shortening them by 15 to 25%. Laid beside the V4 on SpaceX's own slide (August 2025), front and back flaps match closely in length and spread.
+
+## To fix in the first picture
+
+1. **Window:** the centre bar and frame are thin. John's rule is one tall window with a thick centre bar and a heavy riveted frame. It is also small (about 4 m tall), though it has to be the large central window of the deck.
+2. **Shutters** open up and down, as on the design sheet. The detail study shows a pair of side-by-side doors.
+3. **Clean steel:** the seams look rusty.
+4. **Heat tiles:** small, regular hexagons. They look like crazy paving on the design sheet.
+5. **Leave behind** the detail study's gold engine rims and its wording. No text goes in any picture.
+
+John's own reference pictures aren't in the repository, so they weren't compared.
