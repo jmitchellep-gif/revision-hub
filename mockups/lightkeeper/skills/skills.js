@@ -43,14 +43,14 @@
   /* ---- core skill stars (John, 24 Dec): the same rules as a physics star, worked out by star-rules.js from these rows ---- */
   const SKS = window.LK_SKILL_STARS || [], CS = window.CosmosStars, KSTARS = CHECKS.STARS || {};
   // ?who= names one of the made-up students (student/demo.js); the story switch is the student view's own (lk-game)
-  const DEMO = WHO && window.StudentDemo && window.StudentDemo.WHO[WHO];
+  const DEMO = WHO && window.StudentDemo && Object.prototype.hasOwnProperty.call(window.StudentDemo.WHO, WHO) && window.StudentDemo.WHO[WHO];
   // a made-up student's earlier checks come from the same record the dashboard reads (StudentDemo.build(id).core), then this browser's own rows for them
   const BASE = DEMO ? window.StudentDemo.build(WHO, window.LK_STARS || [], Date.now()) : null;
-  function starRows(id) { return (BASE && BASE.core || []).concat(load('lk-skills-results', [])).filter(x => x.star === id && x.kind === 'Star check' && (x.who || null) === (WHO || null)).sort((a, b) => a.t - b.t); }
+  function starRows(id) { return (BASE && BASE.core || []).concat(load('lk-skills-results', [])).filter(x => x.star === id && x.kind === 'Star check' && x.of && (x.who || null) === (WHO || null)).sort((a, b) => a.t - b.t); }
   const STORY = (() => { try { return localStorage.getItem('lk-game') !== 'off'; } catch (e) { return true; } })();
   const stageWord = st => CS ? CS.word(st, STORY) : '';
   const CHECK = STORY ? 'Star check' : 'Check';
-  function target() { if (DEMO) return DEMO.target || 6; const st = window.LK_STUDENT && window.LK_STUDENT.student; return (st && +st.target) || 6; }
+  function target() { if (DEMO) { const own = load('cs-' + WHO, {}); return +own.target || DEMO.target || 6; } const st = window.LK_STUDENT && window.LK_STUDENT.student; return (st && +st.target) || 6; }
   function starNow(id) { return CS ? CS.star(starRows(id), target(), Date.now()) : { stage: 0 }; }
   const rowId = (k, t) => k + '-' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36);
   /** a Star check (10 questions) or quick check (5): asked = [question id#seed, 1 or 0, the answer given: a typed number, or a choice's place in its template's list, 0 = right] */
