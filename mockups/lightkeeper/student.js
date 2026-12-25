@@ -63,7 +63,8 @@ const JALL={},HID=new Set();{const c={};(window.LK_STARS_ALL||STARS||[]).forEach
 const key=(t,j)=>t+":"+j;
 function stageTJ(t,j){let c=S.stars[t-1][j]||"0",st=c==="f"?2:c==="F"?3:+c,fd=c==="f"||c==="F";
  const k=key(t,j);if((MOD.lit||[]).includes(k)&&st<2){st=2;fd=false}if((MOD.fade||[]).includes(k)&&st>=2)fd=true;if((MOD.rescue||[]).includes(k))fd=false;return {st,fd}}
-function counts(){let lit=0,fade=0;const tp=new Set();S.stars.forEach((row,i)=>{for(let j=0;j<row.length;j++){if(HID.has((i+1)+":"+j))continue;const x=stageTJ(i+1,j);if(x.st>=2){lit++;tp.add(i+1)}if(x.fd)fade++}});return {lit,tp:tp.size,fade}}
+/* tot = stars on this route; ms = at main-sequence (a star that fades keeps the stage it reached) */
+function counts(){let lit=0,fade=0,tot=0,ms=0;const tp=new Set();S.stars.forEach((row,i)=>{for(let j=0;j<row.length;j++){if(HID.has((i+1)+":"+j))continue;tot++;const x=stageTJ(i+1,j);if(x.st>=2){lit++;tp.add(i+1)}if(x.st>=3)ms++;if(x.fd)fade++}});return {lit,tp:tp.size,fade,tot,ms}}
 const PRI=[7,1,2,3,4,6,5,8];
 function pick(test){for(const t of PRI){const row=S.stars[t-1];for(let j=0;j<row.length;j++)if(!HID.has(t+":"+j)&&test(stageTJ(t,j)))return [t,j]}return null}
 
