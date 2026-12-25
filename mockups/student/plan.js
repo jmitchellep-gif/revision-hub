@@ -37,10 +37,10 @@ window.Plan = (function () {
     /* signed in to the hub: nothing made up, only Pearson's dates for this course and the tests in the Sheet */
     if (window.COSMOS_HUB) return { exams: [['Paper 1P', '2027-05-25']].concat(LK_ROUTE === '4PH1' ? [['Paper 2P', '2027-06-18']] : []).filter(function () { return !S.base.exam || new Date(S.base.exam).getFullYear() === 2027; }).map(function (e, i) { return { id: i + 1, sj: 'phys', p: (LK_ROUTE === '4PH1' ? 'Physics ' : 'Science ') + e[0], d: e[1] }; }),
       free: [[], [], [], [], [], [], []], goals: { phys: 0 }, blocks: [], marks: {}, next: 100, tests: S.base.tests };
-    var none = S.id === 'sam';
+    var none = S.id === 'sam', phys = NEW && LK_ROUTE === '4PH1' ? 'Physics' : 'Science';     // the course on its own has its own papers
     return {
       exams: [['bio', 'Science Paper 1B', '2027-05-11'], ['eng', 'English Literature Paper 1', '2027-05-12'], ['maths', 'Maths Paper 1H', '2027-05-14'], ['chem', 'Science Paper 1C', '2027-05-18'], ['hist', 'History Paper 1', '2027-05-20'],
-        ['eng', 'English Language Paper 1', '2027-05-24'], ['phys', 'Science Paper 1P', '2027-05-25'], ['lang', 'French Paper 1', '2027-05-26'], ['maths', 'Maths Paper 2H', '2027-05-27']].map(function (e, i) { return { id: i + 1, sj: e[0], p: e[1], d: e[2] }; }),
+        ['eng', 'English Language Paper 1', '2027-05-24'], ['phys', phys + ' Paper 1P', '2027-05-25'], ['lang', 'French Paper 1', '2027-05-26'], ['maths', 'Maths Paper 2H', '2027-05-27']].concat(phys === 'Physics' ? [['phys', 'Physics Paper 2P', '2027-06-18']] : []).map(function (e, i) { return { id: i + 1, sj: e[0], p: e[1], d: e[2] }; }),
       free: [[[990, 1170]], [[990, 1170]], [[990, 1050]], [[990, 1170]], [[960, 1050]], [[570, 750]], [[840, 1020]]],
       goals: { phys: 165, chem: 90, bio: 90, maths: 120, eng: 90, hist: 60, lang: 60 },
       blocks: none ? [] : [['phys', 0, 1005, 45], ['maths', 0, 1065, 45], ['eng', 0, 1125, 30], ['phys', 1, 1020, 60], ['chem', 1, 1095, 45], ['bio', 2, 990, 45], ['maths', 3, 990, 45], ['hist', 3, 1050, 60], ['lang', 3, 1125, 30],
@@ -157,7 +157,7 @@ window.Plan = (function () {
   /** The core skill that needs work most, as one step: a review that is due, then the lowest check, then the first not tried. It opens on the skills pages. */
   function coreStep() {
     var x = window.Dash && Dash.corePick([].concat.apply([], [1, 2, 3, 4].map(function (k) { return Dash.skill(k).ideas; }))); if (!x) return null; var c = Dash.CORE[x.id];
-    var o = item({ kind: x.due ? 'review' : x.learn ? 'learn' : 'check', m: x.learn ? 5 : 10, title: c.n, name: c.n, why: x.due ? 'Due for review' : x.quiz ? 'Your last check was ' + x.quiz.got + '/' + x.quiz.of : 'Not tried yet', href: Dash.coreUrl(x.id, !x.learn) }); o.key += x.id; o.core = 1; return o;
+    var o = item({ kind: x.due ? 'review' : x.learn ? 'learn' : 'check', m: x.learn ? 5 : 10, title: c.n, name: c.n, why: x.due ? 'Due for review' : x.quiz ? 'Your last check was ' + x.quiz.got + '/' + x.quiz.of : 'No quiz yet', href: Dash.coreUrl(x.id, !x.learn) }); o.key += x.id; o.core = 1; return o;
   }
   /** Key ideas to work on, best first, each as the steps it needs: [improve or learn, check], or just a check. */
   function blocksFor(t) {
@@ -294,13 +294,13 @@ window.Plan = (function () {
   function today() {
     var g = live(); if (g) return going(g);
     var len = length(), seq = plan(), sum = total(seq), t0 = begins(), own = LENS.indexOf(len) < 0;
-    var ask = '<div class="ask"><h1 id="howlong">How long have you got?</h1><div class="lens" role="radiogroup" aria-labelledby="howlong">' + LENS.map(function (m) { var on = m === len && !other; return '<button role="radio" aria-checked="' + on + '" data-pl="len" data-n="' + m + '">' + (on ? I('tick') : '') + dur(m) + '</button>'; }).join('') +
-      (other ? '<span class="oth"><input id="mins" inputmode="numeric" aria-label="Minutes" placeholder="Minutes" value="' + (own ? len : '') + '"><button class="blue" data-pl="mins">Done</button></span>' : '<button role="radio" aria-checked="' + own + '" data-pl="other">' + (own ? I('tick') + dur(len) : 'Other') + '</button>') + '</div>' + (other ? '<p class="err" role="alert"></p>' : '') + (blank() && S.mine.topic == null ? '' : '<label class="tpc"><span>Topic</span><select id="tpc">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (t) { return '<option value="' + t + '"' + (t === topicNow() ? ' selected' : '') + '>' + (t ? S.TOPICS[t] : 'Any topic') + '</option>'; }).join('') + '</select></label>') + '</div>';
+    var ask = '<div class="ask"><h1 id="howlong">How long have you got?</h1><div class="lens" role="radiogroup" aria-labelledby="howlong">' + LENS.map(function (m) { var on = m === len && !other; return '<button role="radio" aria-checked="' + on + '" data-pl="len" data-n="' + m + '">' + (on && !NEW ? I('tick') : '') + (NEW && m === 60 ? '1 hour' : dur(m)) + '</button>'; }).join('') +
+      (other ? '<span class="oth"><input id="mins" inputmode="numeric" aria-label="Minutes" placeholder="Minutes" value="' + (own ? len : '') + '"><button class="blue" data-pl="mins">Done</button></span>' : '<button role="radio" aria-checked="' + own + '" data-pl="other">' + (own ? (NEW ? '' : I('tick')) + dur(len) : 'Other') + '</button>') + '</div>' + (other ? '<p class="err" role="alert"></p>' : '') + (blank() && S.mine.topic == null ? '' : '<label class="tpc"><span>Topic</span><select id="tpc">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (t) { return '<option value="' + t + '"' + (t === topicNow() ? ' selected' : '') + '>' + (t ? S.TOPICS[t] : 'Any topic') + '</option>'; }).join('') + '</select></label>') + '</div>';
     if (blank() && S.mine.topic == null) return ask + '<div class="tt2"><div class="pln studying"><h2>What are you studying?</h2><div class="tps">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (t) { return '<button data-pl="topic" data-n="' + t + '">' + Art.topic(t) + '<span>' + S.TOPICS[t] + '</span></button>'; }).join('') + '</div><button class="quiet" data-pl="topic" data-n="0">Not sure</button></div>' + mine() + '</div>';
     var none = seq[0].k === 'end';
     return ask + '<div class="tt2"><div class="go1">' + (none ? '' : '<b class="clk">' + hm(t0) + ' to ' + hm(t0 + sum) + '</b><p class="why">' + (sum === 60 ? '1 hour' : sum > 60 ? dur(sum) : sum + ' minutes') + '</p>' + gold('start', 'Start')) + '</div>' +
       '<div class="pln">' + (none ? '<div class="nowt"><p>Nothing in this session</p></div>' : '<div class="tbl" role="table"><div class="tl th" role="row"><span role="columnheader">Time</span><span role="columnheader">Activity</span><span role="columnheader">Topic</span><span role="columnheader">Length</span></div>' +
-      seq.map(function (s, i) { var c = '<span role="cell" class="t">' + hm(t0 + s.at) + '</span><b role="cell">' + KIND[s.k][0] + '</b><span role="cell" class="nm1">' + (s.k === 'rest' ? I('cup') : s.core ? I('skill') : s.t ? Art.topic(s.t) : s.k === 'mixed' ? Art.stage({ fading: true }) : '') + '<i>' + esc(s.k === 'end' ? (none ? '' : 'How confident are you now?') : s.name) + (why(s, seq[i - 1]) && s.k !== 'rest' && !(NEW && s.k === 'lab' && s.star) ? '<small>' + esc(why(s, seq[i - 1])) + '</small>' : '') + '</i></span><span role="cell" class="m">' + s.m + ' min</span>';
+      seq.map(function (s, i) { var c = '<span role="cell" class="t">' + hm(t0 + s.at) + '</span><b role="cell">' + KIND[s.k][0] + '</b><span role="cell" class="nm1">' + (s.k === 'rest' ? I('cup') : s.core ? I('skill') : s.t ? Art.topic(s.t) : s.k === 'mixed' ? Art.stage({ fading: true }) : '') + '<i>' + esc(s.k === 'end' ? (none ? '' : 'How confident are you now?') : s.name) + (why(s, seq[i - 1]) && s.k !== 'rest' && !(NEW && s.k === 'lab' && s.star) ? '<small>' + esc(why(s, seq[i - 1])) + '</small>' : '') + '</i></span><span role="cell" class="m">' + (NEW && s.k === 'end' && !s.m ? 'Optional' : s.m + ' min') + '</span>';
         return s.k !== 'end' ? '<button role="row" class="tl" data-pl="row" data-n="' + i + '">' + c + '</button>' : '<div role="row" class="tl fin1">' + c + '</div>'; }).join('') + '</div>') +
       '<div class="pf1">' + (none ? '' : '<button class="quiet" data-pl="why">Why this order?</button>') + (NEW ? none ? '' : '<button class="quiet" data-dash="edit">Edit plan</button>' : S.mine.own && seq.length && isOwn() ? '<button class="quiet" data-pl="again">Suggest again</button>' : '') + '<span class="gap"></span>' + backs() + '</div></div>' +
       mine() + '</div>';
@@ -325,7 +325,7 @@ window.Plan = (function () {
   /* ---- a session under way: one step at a time. Each step is a real set, and its result page leads to the next one ---- */
   function step(g) { return g.steps[g.i]; }
   function left(g) { return g.steps.slice(g.i).reduce(function (n, s) { return n + s.m; }, 0); }
-  function begin() { var seq = plan(); if (following()) TestPlan.begun(); S.mine.session = { day: iso(midnight()), t0: Date.now(), i: 0, steps: seq.map(function (s, i) { var o = {}; ['k', 'star', 't', 'm', 'title', 'name', 'why', 'run', 'href'].forEach(function (f) { o[f] = s[f]; }); if (s.k === 'rest') o.next = seq[i + 1].title; return o; }), did: [] }; S.save(); go(); }
+  function begin() { var seq = plan(); if (following()) TestPlan.begun(); S.mine.session = { day: iso(midnight()), t0: Date.now(), i: 0, steps: seq.map(function (s, i) { var o = {}; ['k', 'star', 't', 'm', 'title', 'name', 'why', 'run', 'href', 'core'].forEach(function (f) { o[f] = s[f]; }); if (s.k === 'rest') o.next = seq[i + 1].title; return o; }), did: [] }; S.save(); go(); }
   /** Do the step the session has reached. */
   function go() {
     var g = live(), s = g && step(g), o = $('.toast'); if (!s) return; if (o) o.remove();     // an old Undo must not take back a finished step
@@ -363,7 +363,7 @@ window.Plan = (function () {
     var held = Run.held(), same = held && s.run && held.type === s.run.type && (held.star || '') === (s.run.star || '');
     if (s.k === 'end' && g.did.length) return over(g);
     if (s.k === 'end') { S.mine.session = null; S.save(); return today(); }
-    return '<h1 class="sr">Today\'s session</h1>' + first(s, 'Now · ' + s.m + ' min', left(g) + ' min left', same ? 'Carry on' : s.k === 'rest' ? 'Back to it' : s.opened ? 'Done' : 'Start', s.k === 'rest' ? 'skip' : s.opened ? 'did' : 'go', s.k === 'rest' ? '' : (s.opened ? '<button class="quiet" data-pl="go">Open again</button>' : '') + '<button class="quiet" data-pl="skip">Skip</button>') + foot;
+    return '<h1 class="sr">Today\'s session</h1>' + first(s, 'Now · ' + s.m + ' min', left(g) + ' min left', same ? 'Carry on' : s.k === 'rest' ? NEW ? 'Carry on' : 'Back to it' : s.opened ? 'Done' : 'Start', s.k === 'rest' ? 'skip' : s.opened ? 'did' : 'go', s.k === 'rest' ? '' : (s.opened ? '<button class="quiet" data-pl="go">Open again</button>' : '') + '<button class="quiet" data-pl="skip">Skip</button>') + foot;
   }
   /** The physics block this session was for is done. Its week is the one the session began in. */
   function finished(g) {
@@ -374,8 +374,8 @@ window.Plan = (function () {
     if (!g.kept) { g.kept = 1; finished(g); if (NEW) { var k = iso(new Date(g.t0)), l = S.mine.sessions = S.mine.sessions || []; if (l.indexOf(k) < 0) { l.push(k); S.save(); } } }
     if (NEW) g.did.forEach(function (d) { if (d.k === 'exam') S.onStar(d.star).forEach(function (r) { if (r.kind === 'Exam question' && r.t >= g.t0) { d.sum = d.sum || [0, 0]; d.sum[0] += r.got; d.sum[1] += r.of; } }); if (d.sum) { d.got = d.sum[0]; d.of = d.sum[1]; delete d.sum; } });
     var L = S.life(), seen = {}, did = g.did, st = [].concat.apply([], did.map(function (d) { return d.stars || (d.star ? [d.star] : []); })).filter(function (s) { return !seen[s] && (seen[s] = 1); });
-    return '<div class="fin"><h1>' + (g.ended ? 'Session ended' : 'Session finished') + '</h1><div class="fg"><ul class="didl">' + did.map(function (d) { return '<li>' + I('tick') + '<b>' + KIND[d.k][0] + '</b><span>' + esc(d.name) + '</span><span class="m">' + (d.of ? d.got + '/' + d.of : '') + '</span></li>'; }).join('') + '</ul>' +
-      (st.length && !window.Dash ? '<div><h2>How confident are you now?</h2>' + st.slice(0, 6).map(function (x) { return '<div class="rr"><b>' + esc(S.name(x)) + '</b>' + Pages.rate(L[x].level, x, true) + '</div>'; }).join('') + '</div>' : '') + '</div><div class="end">' + (st.length && window.Dash ? '<button class="line" data-dash="confidence">Review confidence</button>' : '') + '<button class="blue" data-pl="close">Done</button></div></div>';
+    return '<div class="fin"><h1>' + (g.ended ? 'Session ended' : NEW ? 'Today\'s session' : 'Session finished') + '</h1><div class="fg"><ul class="didl">' + did.map(function (d) { return '<li>' + I('tick') + '<b>' + KIND[d.k][0] + '</b><span>' + esc(d.name) + '</span><span class="m">' + (d.of ? d.got + '/' + d.of : '') + '</span></li>'; }).join('') + '</ul>' +
+      (st.length && !window.Dash ? '<div><h2>How confident are you now?</h2>' + st.slice(0, 6).map(function (x) { return '<div class="rr"><b>' + esc(S.name(x)) + '</b>' + Pages.rate(L[x].level, x, true) + '</div>'; }).join('') + '</div>' : '') + '</div><div class="end">' + (st.length && window.Dash ? '<button class="line" data-dash="confidence">Review confidence</button>' : '') + '<button class="blue" data-pl="close">' + (NEW ? 'Finish session' : 'Done') + '</button></div></div>';
   }
 
   /* ---- my week ---- */
@@ -580,8 +580,9 @@ window.Plan = (function () {
   function draw(view) {
     view = view === 'week' || view === 'goals' ? view : 'today'; var L = [['today', 'Today<span>\'s session</span>', '#plan'], ['week', 'My week', '#plan/week'], ['goals', 'Exams and goals', '#plan/goals']];
     if (NEW) {     // the same frame as Exams and My results
+      var inner = view === 'week' ? myWeek() : view === 'goals' ? goals() : today();     // first, because it may close a session that has ended
       return '<main class="dsh r-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>Plan</h1></div><nav class="r-ms"' + (view === 'today' && live() ? ' hidden' : '') + ' aria-label="Plan">' + L.map(function (x) { return '<a href="' + x[2] + '"' + (x[0] === view ? ' aria-current="page"' : '') + '><span>' + x[1].replace(/<.?span>/g, '') + '</span></a>'; }).join('') + '</nav></div><section class="panel plan ' + view + '">' +
-        (view === 'week' ? myWeek() : view === 'goals' ? goals() : today()).replace(/<h1 class="sr"/g, '<h2 class="sr"').replace(/<h1/g, '<h2 data-h').replace(/<\/h1>/g, '</h2>') + '</section></main>';
+        inner.replace(/<h1 class="sr"/g, '<h2 class="sr"').replace(/<h1/g, '<h2 data-h').replace(/<\/h1>/g, '</h2>') + '</section></main>';
     }
     return Pages.scene() + '<main class="wrap" id="main"><section class="panel plan ' + view + '"><nav class="tabs"' + (NEW && view === 'today' && live() ? ' hidden' : '') + ' aria-label="Planner">' + L.map(function (x) { return '<a href="' + x[2] + '"' + (x[0] === view ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav>' + (view === 'week' ? myWeek() : view === 'goals' ? goals() : today()) + '</section></main>';
   }

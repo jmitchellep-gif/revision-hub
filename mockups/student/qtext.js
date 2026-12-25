@@ -43,7 +43,7 @@ function fbRich(t, v){
     var flush = function(){ if (run.length){ out += '<span class="work fbw">' + run.map(function(l){ var i = /^= /.test(l) ? -1 : l.indexOf(" = "), lhs = i < 0 ? '' : l.slice(0, i).trim(), rhs = i < 0 ? l.slice(2).trim() : l.slice(i + 3).trim(); return '<span class="lhs">' + rich(lhs, v) + '</span><span class="weq">=</span><span class="rhs">' + rich(rhs, v) + '</span>'; }).join('') + '</span>'; run = []; } };
     String(t).split(/\n+/).forEach(function(l){
       l = l.trim(); if (!l) return;
-      if (/^(?:[^=]{1,24}\s)?=\s[^=]+$/.test(l) && !/[.!?]$/.test(l)) run.push(l);
+      if (/^(?:[^=]{1,24}\s)?=\s[^=]+$/.test(l) && !/[.!?:]$/.test(l)) run.push(l);
       else { flush(); out += '<span class="fbp">' + fbRich(l, v) + '</span> '; }
     });
     flush(); return out;

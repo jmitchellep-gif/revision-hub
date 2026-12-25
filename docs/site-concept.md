@@ -215,21 +215,21 @@ Story mode starts on. New students are offered the option to turn it off, and th
 
 ## 9. What exists today
 
-| Part | State on 24 Dec 2026 |
+| Part | State on 26 Dec 2026 |
 | --- | --- |
-| Home, My results, Confidence (story mode off) | [Working prototype](https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe). It hasn't replaced the page the front door leads to |
+| Home, My results, Confidence (story mode off) | [Live](https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe). It replaced the old page on 24 Dec |
 | The Map's picture and topic page | The side panel is live (24 Dec): whole course, topic, key idea and what to review. The new galaxy picture beside it, the same for story on and off, is being finished for John to see; the simpler drawing stays until then |
-| Exams, Resources, Revise for a test | Built in the prototype |
+| Exams, Resources, Revise for a test | Live. Plan has the same frame since 26 Dec; ChatGPT may still redesign it |
 | Star check in the simulation, then quick checks | In the prototype since 24 Dec, using the suggestion in question 2. 5 out of 5 on a quick check makes a star Main-sequence. Quick checks open at 5 out of 10. Where a simulation's test still covers several stars, the star has its own 10 questions for now |
 | Diagnostic test's new marks, three ways to leave a quiz, real exam timing | In the prototype since 24 Dec |
-| Simulations | Radioactivity complete; Forces a first draft; Electricity part built; five topics to do. Tests shared by several stars are being split |
-| Learn, topic notes, flashcards | Radioactivity only |
+| Simulations | All eight topics, with a 10-question test for every key idea. Motion graphs is still in the old layout |
+| Learn, topic notes, flashcards | All eight topics |
 | Core skills | The 15 stars are on the Map, My results, Confidence and How it works. All 15 stars open their lessons and checks (25 Dec) |
 | Star chart, galaxy, rocket, launch | Built earlier as separate pages. The rocket's design is changing |
 | Artefacts, books | All 8 artefacts have a page; books open |
 | Quotes, rocketry, space images | Rules settled 25 Dec; data in `rewards.js`; the Collection shelves are being built |
 | Home with story mode on, in the new design | **Not designed** |
-| Saving to real student accounts | Works on a test copy; the new prototype isn't connected yet |
+| Saving to real student accounts | Connected on a test copy; waits for John to put the next version live |
 
 ## 10. Open questions for John
 

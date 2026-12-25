@@ -43,7 +43,7 @@ window.Dash = (function () {
   }
   function widths(l) { return l.map(function (g) { return g.s.k === 'end' ? 'minmax(112px,.7fr)' : g.s.k === 'rest' ? 'minmax(56px,.4fr)' : 'minmax(0,1.3fr)'; }).join(' '); }
   function path(l, seq, btn, left) {
-    var a = l[0], s = a.s, why = s.k === 'rest' ? '' : s.k === 'end' ? 'How confident are you now?' : s.k === 'mixed' && s.run.stars.length > 1 ? s.run.stars.map(S.name).join(' · ') : s.why || '';
+    var a = l[0], s = a.s, why = s.k === 'rest' ? '' : s.k === 'end' ? ideas().length ? 'How confident are you now?' : '' : s.k === 'mixed' && s.run.stars.length > 1 ? s.run.stars.map(S.name).join(' · ') : s.why || '';
     return '<div class="d-path' + (s.k === 'mixed' || name(s).length > 24 ? ' d-wide' : '') + '"><div class="d-first"><p class="d-ty"><span class="d-dot">' + (s.k === 'rest' ? PAUSE : a.n) + '</span><span>' + (isPause(s) ? '<span class="nw">' + Math.min(5, s.m) + ' min</span>' : doing(a)) + '</span></p><h2>' + esc(isPause(s) ? KIND[s.k] : name(s)) + '</h2>' + (why ? '<p class="d-rs">' + dated(why) + '</p>' : '') + '<div class="d-go2">' + btn + '</div></div>' +
       (l.length > 1 ? '<div class="d-route" style="--cols:' + widths(l.slice(1)) + '">' + l.slice(1).map(function (g) { return stop(g, seq, left); }).join('') + '</div>' : '') + '</div>';
   }
@@ -76,7 +76,7 @@ window.Dash = (function () {
   }
   function underWay(g) {
     var s = g.steps[g.i], l = left(g), held = Run.held(), same = held && s.run && held.type === s.run.type && (held.star || '') === (s.run.star || '');
-    var skip = '<button class="edt d-lt" data-pl="skip">Skip</button>', btn = s.k === 'end' ? gold('Start', 'data-dash="confidence"') + '<button class="edt d-lt" data-pl="go">Finish session</button>' : s.k === 'rest' ? gold('Carry on', 'data-pl="skip"') : s.opened ? gold('Done', 'data-pl="did"') + '<button class="edt d-lt" data-pl="go">Open again</button>' + skip : gold(same || g.i ? 'Carry on' : 'Start', 'data-pl="go"') + skip;
+    var skip = '<button class="edt d-lt" data-pl="skip">Skip</button>', btn = s.k === 'end' ? !ideas().length ? gold('Finish session', 'data-pl="go"') : gold('Start', 'data-dash="confidence"') + '<button class="edt d-lt" data-pl="go">Finish session</button>' : s.k === 'rest' ? gold('Carry on', 'data-pl="skip"') : s.opened ? gold('Done', 'data-pl="did"') + '<button class="edt d-lt" data-pl="go">Open again</button>' + skip : gold(same || g.i ? 'Carry on' : 'Start', 'data-pl="go"') + skip;
     return '<section class="d-ses" aria-label="Session"><div class="d-sh"><h1>' + heading() + '</h1>' + pausedBtn() + (s.k === 'end' ? '' : '<button class="edt" data-pl="stop">End session</button>') + '</div>' + path(l, g.steps, btn, Math.min(5, g.steps[g.steps.length - 1].m) || 2) + '</section>';
   }
   /** Do one stop on its own, or go on to it if the session has reached it. */

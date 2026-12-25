@@ -42,7 +42,7 @@ footer a{color:var(--info)}
  <header>
   <h1>Cosmos</h1>
   <p class="lead">A revision website for Pearson Edexcel International GCSE Physics, where every key idea in the course is a star you light by proving you know it.</p>
-  <p class="lead">Every student and every result here is made up.</p>
+  <p class="lead">The story turns those key ideas into a galaxy to explore from your own rocket. It can be switched on or off. Every student and result here is made up.</p>
  </header>
  <section aria-labelledby="sH"><h2 id="sH">Student website</h2><div class="stu" id="stu"></div></section>
  <section class="two"><div><h2>Teacher website</h2>
@@ -50,14 +50,15 @@ footer a{color:var(--info)}
   <div><h2>To finish</h2>
   <a class="c" href="mockups/lightkeeper/moment.html?m=closing"><b>The whole galaxy</b><span>A finished galaxy in full colour, then Earth from 6 billion km.</span></a></div>
  </section>
- <footer><span>Story on or off can be changed at the top of any student page. Your changes stay in this browser.</span><a href="mockups.html">Older mock-ups</a></footer>
+ <footer><span>Your changes stay in this browser.</span><a href="mockups.html">Older mock-ups</a></footer>
 </main>
 <script>window.LK_DEMO_NOBAR=true</script><script src="mockups/lightkeeper/student.js"></script>
 <script>
 {const D=window.LK_STUDENT,E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const AS={new:"sam",discovering:"chloe",halfway:"leo",ready:"maya"};     // the same students on the dashboard
+const ABOUT={new:"Nothing done yet.",discovering:"Four topics started, one key idea to review.",halfway:"Three topics well under way, Forces the strongest.",ready:"Nearly every key idea strong, with a Forces test tomorrow."};
 const box=document.getElementById("stu");
-box.innerHTML=D.order.map(k=>{const s=D.students[k];return `<div class="c"><span class="k">${E(s.when)}</span><b>${E(s.name)}</b><span>${E(s.blurb)}</span><p class="go"><a data-story="on" href="mockups/lightkeeper/home-7.html?student=${k}&as=${AS[k]}" aria-label="${E(s.name)}, story on">Story on</a><a data-story="off" href="mockups/student/dashboard.html?as=${AS[k]}" aria-label="${E(s.name)}, story off">Story off</a></p></div>`}).join("");
+box.innerHTML=D.order.map(k=>{const s=D.students[k];return `<div class="c"><span class="k">${E(s.when)}</span><b>${E(s.name)}</b><span>${ABOUT[k]}</span><p class="go"><a data-story="on" href="mockups/lightkeeper/home-7.html?student=${k}&as=${AS[k]}" aria-label="${E(s.name)}, story on">Story on</a><a data-story="off" href="mockups/student/dashboard.html?as=${AS[k]}" aria-label="${E(s.name)}, story off">Story off</a></p></div>`}).join("");
 box.addEventListener("click",e=>{const a=e.target.closest("[data-story]");if(a)try{localStorage.setItem("lk-game",a.dataset.story)}catch(x){}});}
 </script>
 </body>

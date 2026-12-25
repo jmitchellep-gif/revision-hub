@@ -94,5 +94,7 @@ button.tl{cursor:pointer}.tl.lift{position:relative;z-index:5;background:var(--l
 
 /* on the dashboard: the frame of Exams and My results */
 .dsh>.panel.plan{margin:0;padding:0 24px;flex:1;min-height:0;border-radius:13px;width:auto}.dsh .r-ms[hidden]{display:none}.dsh .r-ms a{justify-content:center}.dsh .plan :is(.tm,.gold,.bks,.pgr,.add) .ic{width:20px;height:20px}.dsh .nm1 .ic{width:28px;height:24px}.dsh .plan :is(.tms,.stp) button{min-height:42px}.dsh .cup .ic{width:150px;height:150px}
+.dsh .lens [aria-checked=true],.dsh .lens [aria-checked=true]:hover{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink);box-shadow:none}@media(min-width:761px){.dash .p-plan .toast{right:50%;transform:translateX(50%)}}
 .tst{--se:var(--lt-ink);--sf:var(--lt-card)}.tst>span{white-space:normal}
 @media(max-height:799px) and (min-width:1001px){.dsh .ask{padding:7px 0}.dsh .tt2{padding:2px 0 4px}.dsh .tl{min-height:42px;font-size:17px;line-height:21px}.dsh .tl.th{min-height:32px}.dsh .tl small{line-height:19px}.dsh .g3{padding:2px 0 0}.dsh .al{padding:4px 0}.dsh .gh{min-height:42px}.dsh .grw{min-height:43px}.dsh .gh .line,.dsh .gf button,.dsh .plan .pf1 button{min-height:42px}.dsh .gf,.dsh .pf1{padding-top:0}.dsh .stp button{height:40px;min-height:40px}}
+@media(max-width:760px){.dsh .gf{flex-wrap:wrap}}

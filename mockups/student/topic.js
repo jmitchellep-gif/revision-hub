@@ -52,7 +52,7 @@ window.TopicSpace = (function () {
     if (info && (info.open || !F.some(function (x) { return L[x.id].stage || L[x.id].tries; }))) return item('Diagnostic test', info.open ? 'Carry on' : 'Finds where to start', { act: info.open ? 'diagnostic-go' : 'diagnostic', t: t });
     l = F.filter(function (x) { return L[x.id].quick && !L[x.id].full && !S.resting(x.id); }).sort(function (a, b) { return !!b.due - !!a.due || share(a) - share(b); }).slice(0, 3);
     if (!l.length || l.length === 1 && l[0].id === but) return '';
-    return item(l.length > 1 ? 'Mixed check' : 'Quick check', count(l.length, 'key idea'), { run: l.length === 1 ? { type: 'check', star: l[0].id } : { type: 'mixed', stars: l.map(function (x) { return x.id; }) } });
+    return item(l.length > 1 ? 'Mixed check' : 'Quick check', count(l.length, 'key idea') + ', ' + 5 * l.length + ' questions', { run: l.length === 1 ? { type: 'check', star: l[0].id } : { type: 'mixed', stars: l.map(function (x) { return x.id; }) } });
   }
 
   /** The next step on a topic and which of the four it belongs to: a review that is due, then where its diagnostic test says to start, then the lowest
@@ -97,7 +97,7 @@ window.TopicSpace = (function () {
     if (S.start(t) === id && S.lesson(id).kind === 'learn') on = 'learn';
     return back('map/' + t, g.name) + head('', x.name) + '<div class="tp-is"><span>' + dot(x) + (x.due ? 'To review' : word(x).replace(/^./, function (a) { return a.toUpperCase(); })) + (c ? ' · last quiz ' + c.got + '/' + c.of : '') + '</span>' + chip(t + '/' + id, L.level) + '<a class="tp-res" href="#results/quiz/' + t + '/' + id + '">Results</a></div>' +
       '<div class="tp-four">' + tile('learn', S.learnMins(id) + ' min', { run: { type: 'learn', star: id } }, on === 'learn') +
-      (!test ? tile('quiz', 'In the simulation', { href: lab.url }) : L.stage === 3 && !L.fading ? tile('quiz', 'Due ' + S.date(L.due), 'none') : tile('quiz', S.checkLength(id) + ' questions', { run: { type: 'check', star: id } }, on === 'quiz')) +
+      (!test ? tile('quiz', 'In the simulation', { href: lab.url.replace('mode=explore', 'mode=check') }) : L.stage === 3 && !L.fading ? tile('quiz', 'Due ' + S.date(L.due), 'none') : tile('quiz', S.checkLength(id) + ' questions', { run: { type: 'check', star: id } }, on === 'quiz')) +
       tile('exam', m.of ? m.got + ' / ' + m.of + ' marks' : count(exams(t, id), 'question'), paper(t, id), on === 'exam') +
       (lab ? tile('lab', esc(lab.name), { href: lab.url }, on === 'lab') : tile('lab', 'Under construction', 'none')) + '</div>' + list(g, id);
   }

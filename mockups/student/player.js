@@ -108,7 +108,7 @@ window.Run = (function () {
     }); keep();
   }
   function lost() { Stu.starting = false; document.getElementById('page').innerHTML = '<main class="wrap" id="main"><section class="panel lost"><h1>The questions didn\'t load</h1><p>Check your connection.</p><button class="gold" data-act="reload">Try again</button></section></main>'; }
-  function title(r) { return { diagnostic: 'Diagnostic test', check: (r.type === 'check' && window.Dash && (r.steps ? r.steps.length : r.of) === Stu.RULES.quick ? 'Quick check' : Stu.W.check()) + ': ' + (r.star ? Stu.name(r.star) : ''), mixed: window.Dash ? 'Quick check' : 'Mixed review', learn: 'Learn ' + (r.star ? Stu.name(r.star) : ''), practise: 'Practise ' + (r.star ? Stu.name(r.star) : ''), improve: r.pt ? Stu.point(r.pt) : '' }[r.type]; }
+  function title(r) { return { diagnostic: 'Diagnostic test', check: (r.type === 'check' && window.Dash && (r.steps ? r.steps.length : r.of) === Stu.RULES.quick ? 'Quick check' : Stu.W.check()) + ': ' + (r.star ? Stu.name(r.star) : ''), mixed: window.Dash ? r.stars && r.stars.length > 1 ? 'Mixed check' : 'Quick check' : 'Mixed review', learn: 'Learn ' + (r.star ? Stu.name(r.star) : ''), practise: 'Practise ' + (r.star ? Stu.name(r.star) : ''), improve: r.pt ? Stu.point(r.pt) : '' }[r.type]; }
 
   /* ---- marking ---- */
   function scored() { return run.steps.map(function (s, i) { return s.k === 'q' && run.done[i] && !run.done[i].suggest ? { i: i, s: s, ok: run.done[i].ok } : null; }).filter(Boolean); }

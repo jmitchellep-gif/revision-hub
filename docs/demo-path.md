@@ -13,7 +13,7 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 
 | # | Student | Page | What staff see | Click | Today |
 | --- | --- | --- | --- | --- | --- |
-| 1 | none | Staff entrance (`index.html`) | Cosmos title, one purpose line, four students, Teacher view, The whole galaxy | Sam | Works. The page also offers the student dashboard (as Chloe). The full list of mock-ups is `mockups.html`, linked small at the foot |
+| 1 | none | Staff entrance (`index.html`) | Cosmos title, Student website (four students, each with Story on or Story off), Teacher website, The whole galaxy | Sam | Works. The full list of mock-ups is `mockups.html`, linked small at the foot |
 | 2 | Sam (brand new) | Opening (`moment.html?m=opening`) | Sarah Williams quote over the night launch site, then the welcome | Continue | Works |
 | 3 | Sam | Choose a target grade (profile pop-up) | What the target does and doesn't change | Pick a grade | Works |
 | 4 | Sam | Earth Home (`home-7.html`) | Night launch site: empty pad, dark plinths, telescope, field cabin | Rocket on the pad | Works: the rocket opens `rocket.html`, and "Back to Earth" returns |
@@ -63,7 +63,7 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 6. Rocket and launch stills with the final Starship art (tasks 7, 8, Visuals).
 7. Shutters: Sagan's reading over the Pale Blue Dot (task 9; the recording is John's to supply).
 8. Deck Home art (task 10, Visuals).
-9. Front page: one clear "Try it as a student" entry, mock-up links grouped below (task 12).
+9. Front page: a student website and a teacher website, with one small link to the older mock-ups (done 26 Dec).
 
 ## 5. Rehearsal, Fri 25 Dec 2026
 
