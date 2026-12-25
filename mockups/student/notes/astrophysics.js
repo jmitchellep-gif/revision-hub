@@ -8,14 +8,14 @@
     "id": "galaxy",
     "term": "Galaxy",
     "q": "What is a galaxy?",
-    "text": "A large <mark>collection of billions of stars</mark>, held together by gravity.",
+    "text": "A large collection of <mark>billions of stars</mark>, held together by gravity.",
     "eg": "our galaxy, the Milky Way"
    },
    {
     "id": "universe",
     "term": "Universe",
     "q": "What is the universe?",
-    "text": "A large <mark>collection of billions of galaxies</mark>, with the space between them. It is everything that exists."
+    "text": "A large collection of <mark>billions of galaxies</mark>, with the space between them. It is everything that exists."
    }
   ],
   "formulas": [],
@@ -88,13 +88,13 @@
     "id": "year",
     "term": "Year",
     "q": "What is one year?",
-    "text": "The <mark>time taken</mark> for the <mark>Earth to orbit the Sun once</mark>, about 365 days."
+    "text": "The time taken for the Earth to <mark>orbit the Sun once</mark>, about 365 days."
    },
    {
     "id": "day",
     "term": "Day",
     "q": "What is one day?",
-    "text": "The <mark>time taken</mark> for the <mark>Earth to rotate once</mark> on its axis, about 24 hours."
+    "text": "The time taken for the Earth to <mark>rotate once</mark> on its axis, about 24 hours."
    }
   ],
   "formulas": [],
@@ -159,13 +159,13 @@
     "id": "orbitalradius",
     "term": "Orbital radius",
     "q": "What is orbital radius?",
-    "text": "The <mark>distance from the centre of the orbit</mark> to the object that is moving round it. For a planet, it is the distance from the centre of the Sun."
+    "text": "The distance from the <mark>centre of the orbit</mark> to the object that is moving round it. For a planet, it is the distance from the centre of the Sun."
    },
    {
     "id": "timeperiodorbit",
     "term": "Time period of an orbit",
     "q": "What is the time period of an orbit?",
-    "text": "The <mark>time taken</mark> for an object to make <mark>one complete orbit</mark>.",
+    "text": "The time taken for an object to make <mark>one complete orbit</mark>.",
     "eg": "one year for the Earth going round the Sun"
    }
   ],
@@ -288,7 +288,7 @@
     "id": "nebula",
     "term": "Nebula",
     "q": "What is a nebula?",
-    "text": "A large <mark>cloud of gas and dust</mark> in space. Stars form when gravity pulls the gas and dust together."
+    "text": "A large cloud of <mark>gas and dust</mark> in space. Stars form when gravity pulls the gas and dust together."
    }
   ],
   "formulas": [],
@@ -356,7 +356,7 @@
     "id": "absmag",
     "term": "Absolute magnitude",
     "q": "What is absolute magnitude?",
-    "text": "A measure of the <mark>brightness</mark> of a star at a <mark>standard distance</mark>, so that stars at different distances can be compared fairly.",
+    "text": "A measure of the brightness of a star at a <mark>standard distance</mark>, so that stars at different distances can be compared fairly.",
     "not": "“How bright the star looks from Earth”",
     "only": "4PH1"
    }
@@ -418,7 +418,7 @@
     "id": "redshift",
     "term": "Red-shift",
     "q": "What is red-shift?",
-    "text": "An <mark>increase in the wavelength</mark> of light because its source is <mark>moving away from the observer</mark>.",
+    "text": "An <mark>increase in the wavelength</mark> of light because its source is moving away from the observer.",
     "eg": "light from distant galaxies",
     "only": "4PH1"
    }
@@ -520,7 +520,7 @@
     "id": "cmb",
     "term": "Cosmic microwave background (CMB)",
     "q": "What is the cosmic microwave background?",
-    "text": "<mark>Microwave radiation</mark> that reaches us from <mark>all directions</mark> in space. It was released when the universe was young and hot, and is evidence for the Big Bang.",
+    "text": "Microwave radiation that reaches us from <mark>all directions</mark> in space. It was released when the universe was young and hot, and is evidence for the Big Bang.",
     "only": "4PH1"
    }
   ],

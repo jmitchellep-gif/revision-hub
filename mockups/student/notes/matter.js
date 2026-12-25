@@ -8,7 +8,7 @@
     "id": "density",
     "term": "Density",
     "q": "What is density?",
-    "text": "The <mark>mass per unit volume</mark> of a material.",
+    "text": "The mass <mark>per unit volume</mark> of a material.",
     "eg": "water has a density of 1000 kg/m³, so each cubic metre has a mass of 1000 kg"
    }
   ],
@@ -128,7 +128,7 @@
     "id": "pressure",
     "term": "Pressure",
     "q": "What is pressure?",
-    "text": "The <mark>force per unit area</mark> acting <mark>at right angles</mark> to a surface. One pascal is one newton on each square metre."
+    "text": "The force <mark>per unit area</mark> acting at right angles to a surface. One pascal is one newton on each square metre."
    }
   ],
   "formulas": [
@@ -375,7 +375,7 @@
     "id": "shc",
     "term": "Specific heat capacity",
     "q": "What is specific heat capacity?",
-    "text": "The <mark>energy</mark> needed to change the temperature of <mark>1 kg</mark> of a substance by <mark>1 °C</mark>.",
+    "text": "The energy needed to change the temperature of <mark>1 kg</mark> of a substance by <mark>1 °C</mark>.",
     "eg": "it takes 4200 J to warm 1 kg of water by 1 °C",
     "not": "“The heat needed to warm something up”",
     "only": "4PH1"
@@ -519,7 +519,7 @@
     "id": "absolutezero",
     "term": "Absolute zero",
     "q": "What is absolute zero?",
-    "text": "The <mark>lowest possible temperature</mark>, <mark>−273 °C</mark> or 0 K. At this temperature, the particles have the least possible kinetic energy."
+    "text": "The <mark>lowest possible temperature</mark>, −273 °C or 0 K. At this temperature, the particles have the least possible kinetic energy."
    }
   ],
   "formulas": [

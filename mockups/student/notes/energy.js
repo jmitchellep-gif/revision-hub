@@ -8,7 +8,7 @@
     "id": "conservation",
     "term": "Conservation of energy",
     "q": "What is the principle of conservation of energy?",
-    "text": "Energy <mark>cannot be created or destroyed</mark>. It can only be transferred from one store to another, so the total amount of energy stays the same.",
+    "text": "Energy cannot be <mark>created or destroyed</mark>. It can only be transferred from one store to another, so the total amount of energy stays the same.",
     "not": "“Energy cannot be lost”"
    }
   ],
@@ -68,7 +68,7 @@
     "id": "efficiency",
     "term": "Efficiency",
     "q": "What is efficiency?",
-    "text": "The proportion of the <mark>total energy</mark> supplied that is <mark>transferred usefully</mark>.",
+    "text": "The proportion of the total energy supplied that is <mark>transferred usefully</mark>.",
     "eg": "an efficiency of 15% means that 15% of the total energy is transferred usefully, and 85% is wasted",
     "not": "“15% of the energy is lost”"
    }
@@ -149,21 +149,21 @@
     "id": "conduction",
     "term": "Conduction",
     "q": "What is conduction?",
-    "text": "The transfer of energy through a material by <mark>vibrating particles</mark> that <mark>pass on their vibrations</mark> to their neighbours. In metals, free electrons also carry the energy.",
+    "text": "The transfer of energy through a material by <mark>vibrating particles</mark> that pass on their vibrations to their neighbours. In metals, free electrons also carry the energy.",
     "eg": "energy passing along a metal spoon in a hot drink"
    },
    {
     "id": "convection",
     "term": "Convection",
     "q": "What is convection?",
-    "text": "The transfer of energy by the <mark>movement of a liquid or gas</mark>. The warmer part expands, becomes <mark>less dense</mark> and <mark>rises</mark>, and cooler liquid or gas takes its place.",
+    "text": "The transfer of energy by the movement of a liquid or gas. The warmer part expands, becomes <mark>less dense</mark> and rises, and cooler liquid or gas takes its place.",
     "eg": "warm air rising above a heater"
    },
    {
     "id": "radiation",
     "term": "Thermal radiation",
     "q": "What is thermal radiation?",
-    "text": "The transfer of energy by <mark>infrared waves</mark>. It does <mark>not need particles</mark>, so it can travel through a vacuum.",
+    "text": "The transfer of energy by <mark>infrared waves</mark>. It does not need particles, so it can travel through a vacuum.",
     "eg": "energy from the Sun reaching the Earth"
    }
   ],
@@ -346,7 +346,7 @@
     "id": "work",
     "term": "Work done",
     "q": "What is work done?",
-    "text": "The <mark>energy transferred</mark> when a <mark>force moves an object</mark>. It is the force multiplied by the distance moved in the direction of the force."
+    "text": "The <mark>energy transferred</mark> when a force moves an object. It is the force multiplied by the distance moved in the direction of the force."
    }
   ],
   "formulas": [
@@ -543,7 +543,7 @@
     "id": "power",
     "term": "Power",
     "q": "What is power?",
-    "text": "The <mark>rate of energy transfer</mark> (or the rate of doing work). One watt is one joule transferred each second.",
+    "text": "The <mark>rate</mark> of energy transfer (or the rate of doing work). One watt is one joule transferred each second.",
     "not": "“The amount of energy in a given time”"
    }
   ],
@@ -623,7 +623,7 @@
     "id": "renewable",
     "term": "Renewable energy resource",
     "q": "What is a renewable energy resource?",
-    "text": "An energy resource that <mark>will not run out</mark>, because it is <mark>replaced naturally</mark>.",
+    "text": "An energy resource that <mark>will not run out</mark>, because it is replaced naturally.",
     "eg": "wind, solar, waves, tides, hydroelectric, geothermal",
     "not": "“It can be re-used”",
     "only": "4PH1"
@@ -632,7 +632,7 @@
     "id": "nonrenewable",
     "term": "Non-renewable energy resource",
     "q": "What is a non-renewable energy resource?",
-    "text": "An energy resource that <mark>will run out</mark>, because it <mark>cannot be replaced</mark> once it is used.",
+    "text": "An energy resource that <mark>will run out</mark>, because it cannot be replaced once it is used.",
     "eg": "coal, oil, natural gas, nuclear fuel",
     "not": "“It cannot be renewed”",
     "only": "4PH1"

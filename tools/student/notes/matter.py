@@ -5,7 +5,7 @@ def dia(after,k,label): return dict(after=after,svg=D[k],alt=alt(D[k]),label=lab
 S=[]
 P='4PH1'
 S.append(dict(star='S37',definitions=[
- d('density','Density','What is density?','The *mass per unit volume* of a material.||water has a density of 1000 kg/m³, so each cubic metre has a mass of 1000 kg')],
+ d('density','Density','What is density?','The mass *per unit volume* of a material.||water has a density of 1000 kg/m³, so each cubic metre has a mass of 1000 kg')],
  formulas=[f('density = mass ÷ volume','ρ = m ÷ V')],
  notes=[n('5.3','Density compares materials fairly, because it uses the same volume of each one. A block of steel has more mass than a block of wood of the same size, so steel is denser.'),
  n('5.1 5.3','Match the units. Kilograms and m³ give a density in kg/m³. Grams and cm³ give a density in g/cm³.')],
@@ -22,7 +22,7 @@ S.append(dict(star='S38',definitions=[],formulas=[],
  mistakes=[m('Use a scale to measure the mass.','The instrument is a <b>balance</b>.','IG-PH-1P-2301-R-Q8ai'),
  m('“Avoid parallax”, and nothing more.','Say how: read the <b>bottom of the meniscus</b> at <b>eye level</b>.','IG-PH-1P-2011-R-Q6b')]))
 S.append(dict(star='S39',definitions=[
- d('pressure','Pressure','What is pressure?','The *force per unit area* acting *at right angles* to a surface. One pascal is one newton on each square metre.')],
+ d('pressure','Pressure','What is pressure?','The force *per unit area* acting at right angles to a surface. One pascal is one newton on each square metre.')],
  formulas=[f('pressure = force ÷ area','p = F ÷ A')],
  notes=[n('5.5','The same force on a smaller area gives more force on each square metre, so the pressure is larger. That is why a sharp knife cuts well, and why snowshoes stop you sinking.'),
  n('5.1 5.5','One pascal (Pa) is one newton per square metre (N/m²). For an object standing on the ground, the force is its <b>weight</b>, W = m × g.')],
@@ -53,7 +53,7 @@ S.append(dict(star='S76',only=P,definitions=[],formulas=[],
  m('The particles gain kinetic energy during a change of state.','The energy weakens or breaks <b>bonds</b>. The kinetic energy stays the same.','IG-PH-2P-2111-Q3a'),
  m('The particles in a liquid are far apart.','Most of them are still <b>touching</b>, but in no pattern.','IG-PH-2P-2406-R-Q3a')]))
 S.append(dict(star='S77',only=P,definitions=[
- d('shc','Specific heat capacity','What is specific heat capacity?','The *energy* needed to change the temperature of *1 kg* of a substance by *1 °C*.||it takes 4200 J to warm 1 kg of water by 1 °C','“The heat needed to warm something up”',P)],
+ d('shc','Specific heat capacity','What is specific heat capacity?','The energy needed to change the temperature of *1 kg* of a substance by *1 °C*.||it takes 4200 J to warm 1 kg of water by 1 °C','“The heat needed to warm something up”',P)],
  formulas=[f('ΔQ = m × c × ΔT','ΔQ change in thermal energy, m mass')],
  notes=[n('5.2P 5.12P','More energy is needed for a larger mass and for a larger temperature change, so they are multiplied. The specific heat capacity, c, depends on the material. Its unit is J/kg °C.'),
  n('5.12P','Water has a high value, 4200 J/kg °C. It stores a lot of energy for a small rise in temperature, so it cools slowly and is useful in heating systems.'),
@@ -72,7 +72,7 @@ S.append(dict(star='S41',definitions=[],formulas=[],
  mistakes=[m('Gas pressure is caused by molecules colliding with each other.','It is caused by molecules colliding with the <b>walls</b>.','IG-PH-1P-2011-Q7bi'),
  m('“The molecules hit the walls”, and nothing more.','Finish the chain: each collision exerts a <b>force</b>, and pressure is <b>force ÷ area</b>.','IG-PH-1P-2411-Q7ci')]))
 S.append(dict(star='S42',definitions=[
- d('absolutezero','Absolute zero','What is absolute zero?','The *lowest possible temperature*, *−273 °C* or 0 K. At this temperature, the particles have the least possible kinetic energy.')],
+ d('absolutezero','Absolute zero','What is absolute zero?','The *lowest possible temperature*, −273 °C or 0 K. At this temperature, the particles have the least possible kinetic energy.')],
  formulas=[f('temperature in K = temperature in °C + 273','')],
  notes=[n('5.16','As a gas cools, its molecules slow down, so they hit the walls less hard and less often and the pressure falls. A straight line through the results, continued backwards, reaches zero pressure at <b>−273 °C</b>. The molecules can’t have less kinetic energy than this, so nothing can be colder.'),
  n('5.17','The Kelvin scale starts at absolute zero: 0 K. One kelvin is the same size as one degree Celsius, so a <b>change</b> of 10 °C is a change of 10 K. There are no negative kelvin temperatures.')],

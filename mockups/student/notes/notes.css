@@ -12,8 +12,7 @@ section{background:var(--lt-card);border:1px solid var(--lt-line);border-radius:
 section>h2{margin-bottom:14px}
 .defs{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin:0}
 .defs div{break-inside:avoid}.defs dt{font-weight:800}.defs dd{margin:0}.defs .eg{color:var(--lt-soft)}
-/* the key words are marked for the flashcards; the notes show them plain */
-mark{background:none;color:inherit}
+mark{background:var(--key-mark);color:inherit;padding:0 .14em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .nl{margin:0 0 10px}.nl ol{margin:4px 0 0;padding-left:22px}
 .fx{margin:0 0 16px;display:grid;gap:6px}.fx b{white-space:nowrap}
 .fx span{font-size:19px;font-weight:700;white-space:nowrap}.fx i{font-style:normal;color:var(--lt-soft);margin-left:14px}

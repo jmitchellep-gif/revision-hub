@@ -9,19 +9,19 @@
     "id": "atomic-number",
     "term": "Atomic (proton) number",
     "q": "What is the atomic number?",
-    "text": "The <mark>number of protons</mark> in the nucleus of an atom. All atoms of the same element have the same atomic number."
+    "text": "The number of <mark>protons</mark> in the nucleus of an atom. All atoms of the same element have the same atomic number."
    },
    {
     "id": "mass-number",
     "term": "Mass (nucleon) number",
     "q": "What is the mass number?",
-    "text": "The total number of <mark>protons and neutrons</mark> in the <mark>nucleus</mark> of an atom."
+    "text": "The total number of <mark>protons and neutrons</mark> in the nucleus of an atom."
    },
    {
     "id": "isotopes",
     "term": "Isotopes",
     "q": "What are isotopes?",
-    "text": "Atoms of the same element, with the <mark>same number of protons</mark> but a <mark>different number of neutrons</mark>.",
+    "text": "Atoms of the same element, with the same number of protons but a <mark>different number of neutrons</mark>.",
     "eg": "carbon‑12 (6 neutrons) and carbon‑14 (8 neutrons)",
     "not": "“The same element”, with nothing about neutrons"
    }
@@ -93,26 +93,26 @@
     "id": "alpha",
     "term": "Alpha particle (α)",
     "q": "What is an alpha particle?",
-    "text": "A particle made of <mark>2 protons and 2 neutrons</mark>, the same as a <mark>helium nucleus</mark>. It comes from an unstable nucleus.",
+    "text": "A particle made of 2 protons and 2 neutrons, the same as a <mark>helium nucleus</mark>. It comes from an unstable nucleus.",
     "not": "“A helium atom”"
    },
    {
     "id": "beta",
     "term": "Beta particle (β⁻)",
     "q": "What is a beta particle?",
-    "text": "A <mark>fast-moving electron</mark> from an unstable <mark>nucleus</mark>. It is made when a neutron turns into a proton and an electron."
+    "text": "A <mark>fast-moving electron</mark> from an unstable nucleus. It is made when a neutron turns into a proton and an electron."
    },
    {
     "id": "gamma",
     "term": "Gamma ray (γ)",
     "q": "What is gamma radiation?",
-    "text": "A <mark>high-frequency electromagnetic wave</mark> from an unstable <mark>nucleus</mark>. It has no mass and no charge."
+    "text": "A high-frequency <mark>electromagnetic wave</mark> from an unstable nucleus. It has no mass and no charge."
    },
    {
     "id": "background",
     "term": "Background radiation",
     "q": "What is background radiation?",
-    "text": "Ionising radiation that is <mark>around us all the time</mark>, from <mark>sources in the environment</mark>.",
+    "text": "Ionising radiation that is around us <mark>all the time</mark>, from sources in the environment.",
     "eg": "rocks, radon gas, cosmic rays, medical uses",
     "not": "“Natural radiation”"
    }
@@ -305,14 +305,14 @@
     "id": "activity",
     "term": "Activity",
     "q": "What is activity?",
-    "text": "The <mark>number of nuclei that decay each second</mark> in a radioactive source, measured in <mark>becquerels (Bq)</mark>.",
+    "text": "The number of nuclei that decay <mark>each second</mark> in a radioactive source, measured in becquerels (Bq).",
     "not": "Giving the unit as counts per second"
    },
    {
     "id": "half-life",
     "term": "Half-life",
     "q": "What does half-life mean?",
-    "text": "The <mark>time taken</mark> for the <mark>activity</mark> of a radioactive sample to <mark>halve</mark>. It is also the time taken for half of its radioactive nuclei to decay.",
+    "text": "The time taken for the activity of a radioactive sample to <mark>halve</mark>. It is also the time taken for half of its radioactive nuclei to decay.",
     "not": "“The time for the mass of the sample to halve”"
    }
   ],
@@ -410,7 +410,7 @@
     "id": "irradiation",
     "term": "Irradiation",
     "q": "What is irradiation?",
-    "text": "When an object is <mark>exposed to radiation</mark> from a source outside it. The object does <mark>not become radioactive</mark>.",
+    "text": "When an object is <mark>exposed</mark> to radiation from a source outside it. The object does not become radioactive.",
     "eg": "sterilising medical equipment with gamma rays",
     "not": "Saying that the object becomes radioactive"
    },
@@ -418,7 +418,7 @@
     "id": "contamination",
     "term": "Contamination",
     "q": "What is contamination?",
-    "text": "When <mark>radioactive material</mark> gets <mark>on or in</mark> an object or a person. It keeps giving out radiation until it is removed or it decays.",
+    "text": "When radioactive material gets <mark>on or in</mark> an object or a person. It keeps giving out radiation until it is removed or it decays.",
     "eg": "breathing in radon gas"
    }
   ],
@@ -486,7 +486,7 @@
     "id": "fission",
     "term": "Nuclear fission",
     "q": "What is nuclear fission?",
-    "text": "A <mark>large nucleus splits</mark> into two smaller <mark>daughter nuclei</mark>, <mark>releasing neutrons and energy</mark>.",
+    "text": "A large nucleus <mark>splits</mark> into two smaller daughter nuclei, releasing neutrons and energy.",
     "not": "“Daughter cells”, or “atom” instead of “nucleus”"
    }
   ],
@@ -548,7 +548,7 @@
     "id": "chain-reaction",
     "term": "Chain reaction",
     "q": "What is a chain reaction?",
-    "text": "<mark>Neutrons released</mark> by one fission are <mark>absorbed by other uranium nuclei</mark>. These nuclei then <mark>undergo fission</mark> and release more neutrons, so the reaction keeps going."
+    "text": "Neutrons released by one fission are <mark>absorbed by other uranium nuclei</mark>. These nuclei then undergo fission and release more neutrons, so the reaction keeps going."
    }
   ],
   "formulas": [],
@@ -617,7 +617,7 @@
     "id": "fusion",
     "term": "Nuclear fusion",
     "q": "What is nuclear fusion?",
-    "text": "Two <mark>small nuclei join to make a larger nucleus</mark>, with a <mark>loss of mass</mark> and a <mark>release of energy</mark>.",
+    "text": "Two small nuclei <mark>join</mark> to make a larger nucleus, with a loss of mass and a release of energy.",
     "not": "“Atoms” instead of “nuclei”"
    }
   ],

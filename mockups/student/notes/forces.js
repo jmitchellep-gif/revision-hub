@@ -9,14 +9,14 @@
     "id": "scalar",
     "term": "Scalar quantity",
     "q": "What is a scalar quantity?",
-    "text": "A quantity that has <mark>magnitude (size)</mark> but <mark>no direction</mark>.",
+    "text": "A quantity that has magnitude (size) but <mark>no direction</mark>.",
     "eg": "distance, speed, mass, time, energy, temperature"
    },
    {
     "id": "vector",
     "term": "Vector quantity",
     "q": "What is a vector quantity?",
-    "text": "A quantity that has both <mark>magnitude (size)</mark> and <mark>direction</mark>.",
+    "text": "A quantity that has both <mark>magnitude</mark> (size) and <mark>direction</mark>.",
     "eg": "displacement, velocity, acceleration, force, weight",
     "not": "“It has a direction”, with nothing about size"
    }
@@ -204,7 +204,7 @@
     "id": "acceleration",
     "term": "Acceleration",
     "q": "What is acceleration?",
-    "text": "The <mark>change in velocity</mark> of an object <mark>divided by the time taken</mark>. It tells you how much the velocity changes each second.",
+    "text": "The <mark>change in velocity</mark> of an object divided by the time taken. It tells you how much the velocity changes each second.",
     "not": "“Velocity ÷ time”"
    }
   ],
@@ -410,7 +410,7 @@
     "spec": [
      "1.12"
     ],
-    "html": "<table class=\"tn-t\"><tr><th>Force</th><th>Where it acts</th></tr><tr><th>Weight</th><td>on any mass, because of gravity</td></tr><tr><th>Electrostatic</th><td>between electric charges</td></tr><tr><th>Magnetic</th><td>between magnets, or on magnetic materials</td></tr><tr><th>Friction</th><td>between surfaces that rub</td></tr><tr><th>Drag, air resistance</th><td>on objects that move through a liquid or gas</td></tr><tr><th>Upthrust</th><td>upwards, on objects in a liquid or gas</td></tr><tr><th>Tension</th><td>in a stretched rope or spring</td></tr><tr><th>Normal reaction</th><td>at a right angle to a surface</td></tr></table>"
+    "html": "<table class=\"tn-t\"><tr><th>Force</th><th>Where it acts</th></tr><tr><th>Weight</th><td>on any mass, due to gravity</td></tr><tr><th>Electrostatic</th><td>between electric charges</td></tr><tr><th>Magnetic</th><td>between magnets, or on magnetic materials</td></tr><tr><th>Friction</th><td>between surfaces that rub</td></tr><tr><th>Drag, air resistance</th><td>on objects that move through a liquid or gas</td></tr><tr><th>Upthrust</th><td>upwards, on objects in a liquid or gas</td></tr><tr><th>Tension</th><td>in a stretched rope or spring</td></tr><tr><th>Normal reaction</th><td>at a right angle to a surface</td></tr></table>"
    },
    {
     "spec": [
@@ -442,7 +442,7 @@
     "id": "resultant",
     "term": "Resultant force",
     "q": "What is a resultant force?",
-    "text": "The <mark>overall force</mark> on an object when <mark>all the forces</mark> acting on it are combined, taking their <mark>directions</mark> into account. If the forces are balanced, the resultant force is zero.",
+    "text": "The <mark>overall force</mark> on an object when all the forces acting on it are combined, taking their directions into account. If the forces are balanced, the resultant force is zero.",
     "eg": "8 N right and 5 N left gives a resultant force of 3 N right"
    }
   ],
@@ -569,7 +569,7 @@
     "id": "weight",
     "term": "Weight",
     "q": "What is weight?",
-    "text": "The <mark>force of gravity</mark> that acts on an object because of its mass. It acts downwards and is measured in newtons (N).",
+    "text": "The force <mark>due to gravity</mark> on an object. It acts downwards and is measured in newtons (N).",
     "eg": "on Earth, a 2 kg bag has a weight of 20 N",
     "not": "A mass in kilograms"
    }
@@ -585,7 +585,7 @@
     "spec": [
      "1.18"
     ],
-    "html": "Mass is the amount of matter in an object, in kilograms. It is the same everywhere. Weight is the pull of gravity on that mass, so it depends on the gravitational field strength, g. On Earth, g is 10 N/kg. On the Moon g is smaller, so your weight is smaller."
+    "html": "Mass is the amount of matter in an object, in kilograms. It is the same everywhere. Weight is the force due to gravity on that mass, so it depends on the gravitational field strength, g. On Earth, g is 10 N/kg. On the Moon g is smaller, so your weight is smaller."
    }
   ],
   "diagrams": [],
@@ -637,7 +637,7 @@
     "id": "terminal-velocity",
     "term": "Terminal velocity",
     "q": "What is terminal velocity?",
-    "text": "The <mark>constant velocity</mark> that a falling object reaches when the <mark>air resistance equals its weight</mark>, so the resultant force is zero.",
+    "text": "The <mark>constant velocity</mark> that a falling object reaches when the air resistance equals its weight, so the resultant force is zero.",
     "eg": "a parachutist falling at a steady speed"
    }
   ],
@@ -689,13 +689,13 @@
     "id": "thinking-distance",
     "term": "Thinking distance",
     "q": "What is thinking distance?",
-    "text": "The <mark>distance</mark> a vehicle travels during the driver’s <mark>reaction time</mark>, between seeing the hazard and starting to brake."
+    "text": "The distance a vehicle travels during the driver’s <mark>reaction time</mark>, between seeing the hazard and starting to brake."
    },
    {
     "id": "braking-distance",
     "term": "Braking distance",
     "q": "What is braking distance?",
-    "text": "The <mark>distance</mark> a vehicle travels from when the <mark>brakes are applied</mark> until it <mark>stops</mark>."
+    "text": "The distance a vehicle travels from when the <mark>brakes are applied</mark> until it stops."
    }
   ],
   "formulas": [
@@ -752,14 +752,14 @@
     "id": "hookes-law",
     "term": "Hooke’s law",
     "q": "What is Hooke’s law?",
-    "text": "The <mark>extension</mark> of a spring (or another object) is <mark>directly proportional</mark> to the <mark>force</mark> applied to it, up to the <mark>limit of proportionality</mark>.",
+    "text": "The extension of a spring (or another object) is <mark>directly proportional</mark> to the force applied to it, up to the <mark>limit of proportionality</mark>.",
     "not": "Leaving out the limit of proportionality"
    },
    {
     "id": "elastic",
     "term": "Elastic behaviour",
     "q": "What is elastic behaviour?",
-    "text": "The ability of a material to <mark>return to its original shape</mark> (or length) after the <mark>forces</mark> that changed its shape are <mark>removed</mark>.",
+    "text": "The ability of a material to return to its <mark>original shape</mark> (or length) after the forces that changed its shape are removed.",
     "eg": "a rubber band goes back to its original length when you let go"
    }
   ],
@@ -850,7 +850,7 @@
     "id": "conservation-of-momentum",
     "term": "Conservation of momentum",
     "q": "What is the principle of conservation of momentum?",
-    "text": "The <mark>total momentum before</mark> a collision (or an explosion) equals the <mark>total momentum after</mark> it, as long as no external forces act.",
+    "text": "The <mark>total momentum</mark> before a collision (or an explosion) equals the total momentum after it, as long as no external forces act.",
     "not": "“Momentum is conserved”",
     "only": "4PH1"
    }
@@ -1066,14 +1066,14 @@
     "id": "moment",
     "term": "Moment",
     "q": "What is the moment of a force?",
-    "text": "The <mark>turning effect</mark> of a force about a pivot. It is the <mark>force</mark> multiplied by the <mark>perpendicular distance</mark> from the pivot.",
+    "text": "The <mark>turning effect</mark> of a force about a pivot. It is the force multiplied by the <mark>perpendicular</mark> distance from the pivot.",
     "only": "4PH1"
    },
    {
     "id": "principle-of-moments",
     "term": "Principle of moments",
     "q": "What is the principle of moments?",
-    "text": "When an object is <mark>balanced</mark>, the <mark>sum of the clockwise moments</mark> about a pivot equals the <mark>sum of the anticlockwise moments</mark> about the same pivot.",
+    "text": "When an object is balanced, the sum of the <mark>clockwise</mark> moments about a pivot equals the sum of the <mark>anticlockwise</mark> moments about the same pivot.",
     "not": "Leaving out “balanced”",
     "only": "4PH1"
    },
@@ -1081,7 +1081,7 @@
     "id": "centre-of-gravity",
     "term": "Centre of gravity",
     "q": "What is the centre of gravity?",
-    "text": "The single <mark>point</mark> that the whole <mark>weight</mark> of an object seems to <mark>act through</mark>.",
+    "text": "The single <mark>point</mark> that the whole weight of an object seems to act through.",
     "only": "4PH1"
    }
   ],

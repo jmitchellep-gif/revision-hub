@@ -4,8 +4,8 @@ from forces_draw import D
 def dia(after,k,label): return dict(after=after,svg=D[k],alt=alt(D[k]),label=label)
 S=[]
 S.append(dict(star='S1',name='Scalars and vectors',definitions=[
- d('scalar','Scalar quantity','What is a scalar quantity?','A quantity that has *magnitude (size)* but *no direction*.||distance, speed, mass, time, energy, temperature'),
- d('vector','Vector quantity','What is a vector quantity?','A quantity that has both *magnitude (size)* and *direction*.||displacement, velocity, acceleration, force, weight','“It has a direction”, with nothing about size')],formulas=[],
+ d('scalar','Scalar quantity','What is a scalar quantity?','A quantity that has magnitude (size) but *no direction*.||distance, speed, mass, time, energy, temperature'),
+ d('vector','Vector quantity','What is a vector quantity?','A quantity that has both *magnitude* (size) and *direction*.||displacement, velocity, acceleration, force, weight','“It has a direction”, with nothing about size')],formulas=[],
  notes=[n('1.13 1.14',table(['Scalars','Vectors'],[['distance','displacement'],['speed','velocity'],['mass','force, such as weight'],['energy, time, temperature','acceleration']]).replace('<tr><th>distance','<tr><td>distance').replace('distance</th>','distance</td>').replace('<th>speed</th>','<td>speed</td>').replace('<th>mass</th>','<td>mass</td>').replace('<th>energy, time, temperature</th>','<td>energy, time, temperature</td>')),
  n('1.13','Velocity is speed in a given direction. In calculations, one direction is positive and the opposite direction is negative.')],
  diagrams=[dia(1,'vectors','The same speed, but different velocities')],
@@ -29,7 +29,7 @@ S.append(dict(star='S3',name='Distance–time graphs',definitions=[],
  mistakes=[m('“The line is a curve, so the speed changes”, and nothing more.','Say that the <b>gradient is the speed</b>, and that the gradient changes.','IG-PH-1P-2306-R-Q8bi'),
  m('A flat line on a velocity–time graph means that the object is not moving.','It means a <b>constant velocity</b>. Check the label on the axis first.','IG-PH-1P-2111-Q1a')]))
 S.append(dict(star='S4',name='Acceleration',definitions=[
- d('acceleration','Acceleration','What is acceleration?','The *change in velocity* of an object *divided by the time taken*. It tells you how much the velocity changes each second.','“Velocity ÷ time”')],
+ d('acceleration','Acceleration','What is acceleration?','The *change in velocity* of an object divided by the time taken. It tells you how much the velocity changes each second.','“Velocity ÷ time”')],
  formulas=[f('acceleration = change in velocity ÷ time','a = (v − u) ÷ t'),f('v² = u² + (2 × a × s)','u initial speed, v final speed, s distance')],
  notes=[n('1.6','An acceleration of 3 m/s² means that the velocity increases by 3 m/s every second. If an object slows down, v is less than u, so the acceleration is <b>negative</b>.'),
  n('1.10','The second equation has no time in it. It is for questions that give or ask for a distance, when the acceleration is constant.')],
@@ -49,12 +49,12 @@ S.append(dict(star='S5',name='Velocity–time graphs',definitions=[],
 S.append(dict(star='S6',name='Types of force and friction',definitions=[
  d('friction','Friction','What is friction?','A force that *opposes motion*. It acts between surfaces that rub together. It also acts on objects moving through a liquid or gas, where it is called drag.||brakes rubbing on a wheel, air resistance on a parachutist (drag), water resistance on a swimmer (drag)')],formulas=[],
  notes=[n('1.11','A force can change an object’s <b>speed</b>, <b>direction</b> or <b>shape</b>.'),
- n('1.12',table(['Force','Where it acts'],[['Weight','on any mass, because of gravity'],['Electrostatic','between electric charges'],['Magnetic','between magnets, or on magnetic materials'],['Friction','between surfaces that rub'],['Drag, air resistance','on objects that move through a liquid or gas'],['Upthrust','upwards, on objects in a liquid or gas'],['Tension','in a stretched rope or spring'],['Normal reaction','at a right angle to a surface']])),
+ n('1.12',table(['Force','Where it acts'],[['Weight','on any mass, due to gravity'],['Electrostatic','between electric charges'],['Magnetic','between magnets, or on magnetic materials'],['Friction','between surfaces that rub'],['Drag, air resistance','on objects that move through a liquid or gas'],['Upthrust','upwards, on objects in a liquid or gas'],['Tension','in a stretched rope or spring'],['Normal reaction','at a right angle to a surface']])),
  n('1.16','Friction acts in the opposite direction to the motion, so it slows an object down and heats the surfaces.')],
  diagrams=[dia(3,'friction','Friction acts against the motion')],
  mistakes=[m('Labelling the downward force “gravity”.','The force is called <b>weight</b>.','IG-PH-1P-2206-Q6b')]))
 S.append(dict(star='S7',name='Resultant force',definitions=[
- d('resultant','Resultant force','What is a resultant force?','The *overall force* on an object when *all the forces* acting on it are combined, taking their *directions* into account. If the forces are balanced, the resultant force is zero.||8 N right and 5 N left gives a resultant force of 3 N right')],formulas=[],
+ d('resultant','Resultant force','What is a resultant force?','The *overall force* on an object when all the forces acting on it are combined, taking their directions into account. If the forces are balanced, the resultant force is zero.||8 N right and 5 N left gives a resultant force of 3 N right')],formulas=[],
  notes=[n('1.15','Forces are vectors, so direction matters. <b>Add</b> forces in the same direction. <b>Subtract</b> forces in opposite directions. Give the size and the direction of the answer.'),
  n('1.15','If the resultant force is zero, the forces are <b>balanced</b>. The object stays still, or keeps moving at a constant velocity.')],
  diagrams=[dia(1,'resultant','Adding forces along a line')],
@@ -70,23 +70,23 @@ S.append(dict(star='S8',name='Force, mass and acceleration',definitions=[],
  m('Putting kilonewtons into F = m × a.','Change to <b>newtons</b> first: 25 kN = 25 000 N.','IG-PH-1P-1906-R-Q10bii'),
  m('Using one of the forces when two act on the object.','Find the <b>resultant</b> force first.','IG-PH-1P-2001-R-Q12bii')]))
 S.append(dict(star='S9',name='Weight',definitions=[
- d('weight','Weight','What is weight?','The *force of gravity* that acts on an object because of its mass. It acts downwards and is measured in newtons (N).||on Earth, a 2 kg bag has a weight of 20 N','A mass in kilograms')],
+ d('weight','Weight','What is weight?','The force *due to gravity* on an object. It acts downwards and is measured in newtons (N).||on Earth, a 2 kg bag has a weight of 20 N','A mass in kilograms')],
  formulas=[f('weight = mass × gravitational field strength','W = m × g')],
- notes=[n('1.18','Mass is the amount of matter in an object, in kilograms. It is the same everywhere. Weight is the pull of gravity on that mass, so it depends on the gravitational field strength, g. On Earth, g is 10 N/kg. On the Moon g is smaller, so your weight is smaller.')],
+ notes=[n('1.18','Mass is the amount of matter in an object, in kilograms. It is the same everywhere. Weight is the force due to gravity on that mass, so it depends on the gravitational field strength, g. On Earth, g is 10 N/kg. On the Moon g is smaller, so your weight is smaller.')],
  diagrams=[],
  example=dict(spec=['1.18'],ask='Calculate the weight of a 250 g apple on Earth.',lines=[['m','250 ÷ 1000'],['','0.250 kg'],['W','m × g'],['','0.250 × 10'],['','<b>2.5 N</b>']],end=''),
  mistakes=[m('The bin has a weight of 23 kg.','23 kg is its <b>mass</b>. Its weight is <b>230 N</b>.','IG-PH-2P-2011-Q3bi'),
  m('Putting grams into W = m × g.','Change to <b>kilograms</b> first.','IG-PH-1P-2406-Q10a')]))
 S.append(dict(star='S10',name='Terminal velocity',definitions=[
- d('terminal-velocity','Terminal velocity','What is terminal velocity?','The *constant velocity* that a falling object reaches when the *air resistance equals its weight*, so the resultant force is zero.||a parachutist falling at a steady speed')],formulas=[],
+ d('terminal-velocity','Terminal velocity','What is terminal velocity?','The *constant velocity* that a falling object reaches when the air resistance equals its weight, so the resultant force is zero.||a parachutist falling at a steady speed')],formulas=[],
  notes=[n('1.21','A falling object:<ol><li>At first only its <b>weight</b> acts, so it accelerates.</li><li>As it gets faster, the <b>air resistance</b> increases.</li><li>The <b>resultant force</b> decreases, so the acceleration decreases.</li><li>When air resistance equals weight, the resultant force is zero. It falls at a <b>constant velocity</b>, called terminal velocity.</li></ol>'),
  n('1.21','<b>A parachute opens:</b> the larger area makes air resistance much larger than weight. The resultant force is upwards, so the parachutist slows down. Air resistance then decreases until it equals weight again, at a lower terminal velocity.')],
  diagrams=[dia(1,'falling','The forces on a falling object'),dia(2,'chute','Before and after a parachute opens')],
  mistakes=[m('The object slows down as its air resistance increases.','It is <b>still getting faster</b>. Its <b>acceleration</b> decreases.','IG-PH-1P-2001-R-Q5b'),
  m('Just after the parachute opens, the two force arrows are equal.','The <b>air resistance</b> arrow is longer, because the parachutist is slowing down.','IG-PH-1P-1906-Q8ai')]))
 S.append(dict(star='S11',name='Stopping distances',definitions=[
- d('thinking-distance','Thinking distance','What is thinking distance?','The *distance* a vehicle travels during the driver’s *reaction time*, between seeing the hazard and starting to brake.'),
- d('braking-distance','Braking distance','What is braking distance?','The *distance* a vehicle travels from when the *brakes are applied* until it *stops*.')],
+ d('thinking-distance','Thinking distance','What is thinking distance?','The distance a vehicle travels during the driver’s *reaction time*, between seeing the hazard and starting to brake.'),
+ d('braking-distance','Braking distance','What is braking distance?','The distance a vehicle travels from when the *brakes are applied* until it stops.')],
  formulas=[f('stopping distance = thinking + braking distance','')],
  notes=[n('1.19 1.20',table(['','Increases with'],[['Thinking distance','a higher speed, or a longer reaction time: tiredness, alcohol, drugs, distractions'],['Braking distance','a higher speed, a larger mass, a wet or icy road, worn tyres or worn brakes']])),
  n('1.20','At twice the speed, the car travels twice as far in the reaction time, so the thinking distance <b>doubles</b>. With the same braking force, the braking distance becomes <b>four times</b> as long, because it depends on the initial speed squared: u² in <span class="tn-eq1">v² = u² + (2 × a × s)</span>, with v = 0.'),
@@ -95,8 +95,8 @@ S.append(dict(star='S11',name='Stopping distances',definitions=[
  mistakes=[m('Alcohol and tiredness increase the braking distance.','They increase the <b>reaction time</b>, so they increase the <b>thinking</b> distance.','IG-PH-1P-2506-R-Q1bii'),
  m('“The mass of the van”, when asked what <b>increases</b> its braking distance.','Say which way it changes: “a <b>larger</b> mass”.','IG-PH-1P-1906-R-Q10biv')]))
 S.append(dict(star='S12',name='Stretching and Hooke’s law',definitions=[
- d('hookes-law','Hooke’s law','What is Hooke’s law?','The *extension* of a spring (or another object) is *directly proportional* to the *force* applied to it, up to the *limit of proportionality*.','Leaving out the limit of proportionality'),
- d('elastic','Elastic behaviour','What is elastic behaviour?','The ability of a material to *return to its original shape* (or length) after the *forces* that changed its shape are *removed*.||a rubber band goes back to its original length when you let go')],
+ d('hookes-law','Hooke’s law','What is Hooke’s law?','The extension of a spring (or another object) is *directly proportional* to the force applied to it, up to the *limit of proportionality*.','Leaving out the limit of proportionality'),
+ d('elastic','Elastic behaviour','What is elastic behaviour?','The ability of a material to return to its *original shape* (or length) after the forces that changed its shape are removed.||a rubber band goes back to its original length when you let go')],
  formulas=[f('extension = new length − original length','')],
  notes=[n('1.23','A material that obeys Hooke’s law gives a <b>straight line through the origin</b> on a force–extension graph. Springs and metal wires obey it at first. Past the limit of proportionality, the line curves.'),
  n('1.23','A rubber band gives a curve, so it doesn’t obey Hooke’s law.'),
@@ -109,7 +109,7 @@ S.append(dict(star='S12',name='Stretching and Hooke’s law',definitions=[
  m('An elastic material “returns to its original shape”, and nothing more.','Add “<b>when the force is removed</b>”.','IG-PH-1P-2301-Q1a'),
  m('Past its elastic limit, the spring breaks.','It is <b>permanently stretched</b>, so it doesn’t return to its original length.','IG-PH-2P-2206-R-Q7d')]))
 S.append(dict(star='S66',only='4PH1',name='Momentum',definitions=[
- d('conservation-of-momentum','Conservation of momentum','What is the principle of conservation of momentum?','The *total momentum before* a collision (or an explosion) equals the *total momentum after* it, as long as no external forces act.','“Momentum is conserved”',only='4PH1')],
+ d('conservation-of-momentum','Conservation of momentum','What is the principle of conservation of momentum?','The *total momentum* before a collision (or an explosion) equals the total momentum after it, as long as no external forces act.','“Momentum is conserved”',only='4PH1')],
  formulas=[f('momentum = mass × velocity','p = m × v')],
  notes=[n('1.25 1.2','Momentum is measured in kg m/s. Velocity is a vector, so momentum is too. Momentum to the left is negative if right is positive.'),
  n('1.27','In a collision, one object gains the momentum that the other loses, so the <b>total stays the same</b>.'),
@@ -136,9 +136,9 @@ S.append(dict(star='S68',only='4PH1',name='Newton’s third law',definitions=[
  mistakes=[m('“The forces are equal and opposite”, and nothing more.','Say what is equal and what is opposite: <b>equal in size, opposite in direction</b>.','IG-PH-2P-2406-R-Q5a'),
  m('The weight of a book and the push of the table on it are a third law pair.','They are balanced forces on the <b>same object</b>. A third law pair acts on <b>two different</b> objects.','IG-PH-2P-2301-Q5biii')]))
 S.append(dict(star='S69',only='4PH1',name='Moments',definitions=[
- d('moment','Moment','What is the moment of a force?','The *turning effect* of a force about a pivot. It is the *force* multiplied by the *perpendicular distance* from the pivot.',only='4PH1'),
- d('principle-of-moments','Principle of moments','What is the principle of moments?','When an object is *balanced*, the *sum of the clockwise moments* about a pivot equals the *sum of the anticlockwise moments* about the same pivot.','Leaving out “balanced”',only='4PH1'),
- d('centre-of-gravity','Centre of gravity','What is the centre of gravity?','The single *point* that the whole *weight* of an object seems to *act through*.',only='4PH1')],
+ d('moment','Moment','What is the moment of a force?','The *turning effect* of a force about a pivot. It is the force multiplied by the *perpendicular* distance from the pivot.',only='4PH1'),
+ d('principle-of-moments','Principle of moments','What is the principle of moments?','When an object is balanced, the sum of the *clockwise* moments about a pivot equals the sum of the *anticlockwise* moments about the same pivot.','Leaving out “balanced”',only='4PH1'),
+ d('centre-of-gravity','Centre of gravity','What is the centre of gravity?','The single *point* that the whole weight of an object seems to act through.',only='4PH1')],
  formulas=[f('moment = force × perpendicular distance','from the pivot')],
  notes=[n('1.30 1.2','A moment is measured in newton metres, N m. A force further from the pivot has a larger turning effect, which is why a long spanner makes a nut easier to turn.'),
  n('1.31','Draw the weight as one arrow, straight down from the <b>centre of gravity</b>.'),

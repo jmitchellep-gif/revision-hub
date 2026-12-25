@@ -640,7 +640,6 @@ dialog.lrn.l-wide{width:min(1160px,calc(100vw - 24px))!important}
 .l-fw1{margin-bottom:16px}.lrn .l-nbox .l-fw1 .l-fp{margin-bottom:8px}
 .lrn .l-top:has(~.l-whole){position:sticky;top:var(--bar);z-index:5;background:var(--lt-card);padding-top:8px}
 @media(max-width:600px){.lrn .l-top:has(~.l-whole) h1{font-size:22px}.lrn .l-top:has(~.l-whole) h1 span{display:inline;margin-left:8px;font-size:18px}.lrn .l-top:has(~.l-whole) .l-seg button{white-space:nowrap;padding-inline:12px}section.lrn:has(.l-whole){padding-inline:10px}}
-.lrn .l-full mark{background:none;box-shadow:none;padding:0}
 .lrn .l-whole{display:block;width:100%;max-width:none!important;margin:0!important;padding-bottom:8px}
 @media print{.lrn .l-whole{padding:0}html:has(.l-whole),body:has(.l-whole){background:none}body:has(.l-whole){min-height:0}body:has(.l-whole) .bar,body:has(.l-whole) .fbend,.lrn:has(.l-whole) .l-top{display:none}section.lrn:has(.l-whole){display:block;min-height:0;border:0;margin:0;padding:0;max-width:none;box-shadow:none;border-radius:0;background:none}.wrap:has(.l-whole){display:block;width:auto;margin:0;padding:0;max-width:none}}
 @media(max-width:760px){.l-full .tn-t{font-size:16px}.l-full .tn-t th,.l-full .tn-t td{padding-right:9px}.l-full .tn-eq{font-size:18px;gap:5px}

@@ -8,7 +8,7 @@
     "id": "transverse",
     "term": "Transverse wave",
     "q": "What is a transverse wave?",
-    "text": "A wave whose <mark>vibrations</mark> are <mark>at right angles (perpendicular)</mark> to the <mark>direction the wave travels</mark>.",
+    "text": "A wave whose vibrations are <mark>at right angles</mark> (perpendicular) to the direction the wave travels.",
     "eg": "light and all other electromagnetic waves",
     "not": "“Perpendicular to the motion”"
    },
@@ -16,20 +16,20 @@
     "id": "longitudinal",
     "term": "Longitudinal wave",
     "q": "What is a longitudinal wave?",
-    "text": "A wave whose <mark>vibrations</mark> are <mark>parallel</mark> to the <mark>direction the wave travels</mark>.",
+    "text": "A wave whose vibrations are <mark>parallel</mark> to the direction the wave travels.",
     "eg": "sound"
    },
    {
     "id": "amplitude",
     "term": "Amplitude",
     "q": "What is the amplitude of a wave?",
-    "text": "The <mark>maximum displacement</mark> of a point on the wave from its <mark>rest position</mark>. On a diagram, it is the height from the middle line to a crest."
+    "text": "The <mark>maximum displacement</mark> of a point on the wave from its rest position. On a diagram, it is the height from the middle line to a crest."
    },
    {
     "id": "wavelength",
     "term": "Wavelength",
     "q": "What is the wavelength of a wave?",
-    "text": "The <mark>distance</mark> from one point on a wave to the <mark>same point on the next wave</mark>.",
+    "text": "The distance from one point on a wave to the <mark>same point on the next wave</mark>.",
     "eg": "from one crest to the next crest",
     "not": "“The length of the wave”"
    },
@@ -37,19 +37,19 @@
     "id": "frequency",
     "term": "Frequency",
     "q": "What is the frequency of a wave?",
-    "text": "The <mark>number of waves</mark> that pass a point <mark>each second</mark>, measured in hertz (Hz)."
+    "text": "The number of waves that pass a point <mark>each second</mark>, measured in hertz (Hz)."
    },
    {
     "id": "period",
     "term": "Time period",
     "q": "What is the time period of a wave?",
-    "text": "The <mark>time taken</mark> for <mark>one complete wave</mark> to pass a point, measured in seconds."
+    "text": "The time taken for <mark>one complete wave</mark> to pass a point, measured in seconds."
    },
    {
     "id": "wavefront",
     "term": "Wavefront",
     "q": "What is a wavefront?",
-    "text": "A line that <mark>joins points at the same stage</mark> of a wave. It is at right angles to the direction the wave travels.",
+    "text": "A line that joins points at the <mark>same stage</mark> of a wave. It is at right angles to the direction the wave travels.",
     "eg": "all the points along one crest of a water wave"
    }
   ],
@@ -196,14 +196,14 @@
     "id": "doppler",
     "term": "Doppler effect",
     "q": "What is the Doppler effect?",
-    "text": "The <mark>change in the observed frequency</mark> and <mark>wavelength</mark> of a wave when its <mark>source moves relative to the observer</mark>.",
+    "text": "The change in the <mark>observed frequency</mark> and wavelength of a wave when its source moves relative to the observer.",
     "eg": "the siren of an ambulance has a higher observed frequency as it comes towards you, and a lower one as it moves away"
    },
    {
     "id": "refraction",
     "term": "Refraction",
     "q": "What is refraction?",
-    "text": "The <mark>change in speed</mark> of a wave when it passes from <mark>one material into another</mark>. The wave usually <mark>changes direction</mark> too.",
+    "text": "The <mark>change in speed</mark> of a wave when it passes from one material into another. The wave usually changes direction too.",
     "eg": "light passing from air into glass"
    }
   ],
@@ -349,13 +349,13 @@
     "id": "normal",
     "term": "Normal",
     "q": "What is the normal in a ray diagram?",
-    "text": "A line drawn <mark>at right angles to the surface</mark>, at the point where the ray meets it. Angles in ray diagrams are measured from the normal."
+    "text": "A line drawn <mark>at right angles</mark> to the surface, at the point where the ray meets it. Angles in ray diagrams are measured from the normal."
    },
    {
     "id": "incidence",
     "term": "Angle of incidence",
     "q": "What is the angle of incidence?",
-    "text": "The <mark>angle between</mark> the <mark>incident ray</mark> (the ray arriving at the surface) and the <mark>normal</mark>.",
+    "text": "The angle between the incident ray (the ray arriving at the surface) and the <mark>normal</mark>.",
     "not": "“The angle between the ray and the mirror”"
    }
   ],
@@ -524,14 +524,14 @@
     "id": "critical",
     "term": "Critical angle",
     "q": "What is the critical angle?",
-    "text": "The <mark>angle of incidence</mark> that gives an <mark>angle of refraction of 90°</mark>, when light travels towards a material with a lower refractive index. Above this angle, the light is totally internally reflected.",
+    "text": "The angle of incidence that gives an angle of refraction of <mark>90°</mark>, when light travels towards a material with a lower refractive index. Above this angle, the light is totally internally reflected.",
     "not": "“The angle where total internal reflection happens”"
    },
    {
     "id": "tir",
     "term": "Total internal reflection",
     "q": "What is total internal reflection?",
-    "text": "<mark>All the light is reflected</mark> back inside a material. It happens when light travels towards a material with a <mark>lower refractive index</mark>, at an angle of incidence <mark>greater than the critical angle</mark>."
+    "text": "<mark>All the light</mark> is reflected back inside a material. It happens when light travels towards a material with a lower refractive index, at an angle of incidence greater than the critical angle."
    }
   ],
   "formulas": [

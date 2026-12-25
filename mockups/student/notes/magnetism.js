@@ -8,14 +8,14 @@
     "id": "maghard",
     "term": "Magnetically hard",
     "q": "What does magnetically hard mean?",
-    "text": "A magnetically hard material is <mark>difficult to magnetise</mark> and <mark>difficult to demagnetise</mark>, so it <mark>keeps its magnetism</mark>.",
+    "text": "A magnetically hard material is difficult to magnetise and difficult to demagnetise, so it <mark>keeps its magnetism</mark>.",
     "eg": "steel, used for permanent magnets"
    },
    {
     "id": "magsoft",
     "term": "Magnetically soft",
     "q": "What does magnetically soft mean?",
-    "text": "A magnetically soft material is <mark>easy to magnetise</mark> and <mark>easy to demagnetise</mark>, so it <mark>loses its magnetism</mark>.",
+    "text": "A magnetically soft material is easy to magnetise and easy to demagnetise, so it <mark>loses its magnetism</mark>.",
     "eg": "iron, which loses its magnetism when it is taken out of a magnetic field"
    }
   ],
@@ -71,7 +71,7 @@
     "id": "fieldline",
     "term": "Magnetic field line",
     "q": "What is a magnetic field line?",
-    "text": "A line that shows the <mark>direction of the force</mark> on a <mark>north pole</mark> at each point in a magnetic field. Where the lines are closer together, the field is stronger."
+    "text": "A line that shows the direction of the force on a <mark>north pole</mark> at each point in a magnetic field. Where the lines are closer together, the field is stronger."
    }
   ],
   "formulas": [],
@@ -186,7 +186,7 @@
     "id": "electromagnet",
     "term": "Electromagnet",
     "q": "What is an electromagnet?",
-    "text": "A <mark>coil of wire</mark> around a <mark>soft iron core</mark>. It is a magnet only while there is a <mark>current</mark> in the coil, so it can be switched on and off.",
+    "text": "A coil of wire around a <mark>soft iron core</mark>. It is a magnet only while there is a current in the coil, so it can be switched on and off.",
     "only": "4PH1"
    }
   ],
@@ -276,7 +276,7 @@
     "id": "motoreffect",
     "term": "Motor effect",
     "q": "What is the motor effect?",
-    "text": "There is a <mark>force</mark> on a wire that carries a <mark>current</mark> in a <mark>magnetic field</mark>, as long as the wire is not parallel to the field."
+    "text": "There is a <mark>force</mark> on a wire that carries a current in a magnetic field, as long as the wire is not parallel to the field."
    }
   ],
   "formulas": [],
@@ -359,7 +359,7 @@
     "id": "induction",
     "term": "Electromagnetic induction",
     "q": "What is electromagnetic induction?",
-    "text": "A <mark>voltage is induced</mark> in a conductor when it <mark>cuts magnetic field lines</mark>, or when the <mark>magnetic field through it changes</mark>.",
+    "text": "A <mark>voltage is induced</mark> in a conductor when it cuts magnetic field lines, or when the magnetic field through it changes.",
     "eg": "moving a magnet into a coil of wire"
    }
   ],

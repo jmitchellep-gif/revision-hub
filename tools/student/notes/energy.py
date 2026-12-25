@@ -5,7 +5,7 @@ def dia(after,k,label): return dict(after=after,svg=D[k],alt=alt(D[k]),label=lab
 S=[]
 P='4PH1'
 S.append(dict(star='S30',definitions=[
- d('conservation','Conservation of energy','What is the principle of conservation of energy?','Energy *cannot be created or destroyed*. It can only be transferred from one store to another, so the total amount of energy stays the same.','“Energy cannot be lost”')],formulas=[],
+ d('conservation','Conservation of energy','What is the principle of conservation of energy?','Energy cannot be *created or destroyed*. It can only be transferred from one store to another, so the total amount of energy stays the same.','“Energy cannot be lost”')],formulas=[],
  notes=[n('4.2',table(['Energy store','It changes when'],[['Chemical','a fuel burns or a battery charges'],['Kinetic','an object speeds up or slows down'],['Gravitational','an object is raised or lowered'],['Elastic','an object is stretched or squashed'],['Thermal','an object gets hotter or cooler'],['Magnetic','two magnets are moved apart or together'],['Electrostatic','two charges are moved apart or together'],['Nuclear','fission or fusion happens']])),
  n('4.2','Energy is transferred from store to store in four ways: <b>mechanically</b> (by a force), <b>electrically</b>, <b>by heating</b> and <b>by radiation</b> (light and sound).'),
  n('4.1 4.3','As a ball falls, gravity transfers energy <b>mechanically</b> from its gravitational store to its kinetic store. When it lands, the kinetic store empties and the thermal stores fill.'),
@@ -14,7 +14,7 @@ S.append(dict(star='S30',definitions=[
  mistakes=[m('The energy is lost when the ball lands.','It is not lost. It is transferred to the <b>thermal store</b> of the ground and the surroundings.','IG-PH-1P-1906-Q12b'),
  m('A rocket’s gravitational store decreases as it rises.','It <b>increases</b>. The energy comes from the chemical store of the fuel.','IG-PH-1P-2201-Q8aii')]))
 S.append(dict(star='S31',definitions=[
- d('efficiency','Efficiency','What is efficiency?','The proportion of the *total energy* supplied that is *transferred usefully*.||an efficiency of 15% means that 15% of the total energy is transferred usefully, and 85% is wasted','“15% of the energy is lost”')],
+ d('efficiency','Efficiency','What is efficiency?','The proportion of the total energy supplied that is *transferred usefully*.||an efficiency of 15% means that 15% of the total energy is transferred usefully, and 85% is wasted','“15% of the energy is lost”')],
  formulas=[f('efficiency = (useful ÷ total) × 100%','')],
  notes=[n('4.4','Useful and total both mean energy output, in joules. Every machine transfers some energy to stores where it isn’t useful, often the thermal store of the surroundings. So its efficiency is always <b>less than 100%</b>. Energy is conserved, so the total energy is the useful energy added to the wasted energy.'),
  n('4.5','In a <b>Sankey diagram</b>, the width of each arrow shows the amount of energy. The useful energy goes straight on and the wasted energy turns away. The widths of the outputs add up to the width of the input.')],
@@ -23,9 +23,9 @@ S.append(dict(star='S31',definitions=[
  mistakes=[m('Using the wasted energy as the useful energy.','Useful energy is what the machine is <b>for</b>, such as lifting a load.','IG-PH-1P-2306-R-Q3ci'),
  m('Drawing every arrow of a Sankey diagram the same width.','Draw the widths <b>to scale</b>, and label every arrow.','IG-PH-1P-2206-Q8biii')]))
 S.append(dict(star='S32',definitions=[
- d('conduction','Conduction','What is conduction?','The transfer of energy through a material by *vibrating particles* that *pass on their vibrations* to their neighbours. In metals, free electrons also carry the energy.||energy passing along a metal spoon in a hot drink'),
- d('convection','Convection','What is convection?','The transfer of energy by the *movement of a liquid or gas*. The warmer part expands, becomes *less dense* and *rises*, and cooler liquid or gas takes its place.||warm air rising above a heater'),
- d('radiation','Thermal radiation','What is thermal radiation?','The transfer of energy by *infrared waves*. It does *not need particles*, so it can travel through a vacuum.||energy from the Sun reaching the Earth')],formulas=[],
+ d('conduction','Conduction','What is conduction?','The transfer of energy through a material by *vibrating particles* that pass on their vibrations to their neighbours. In metals, free electrons also carry the energy.||energy passing along a metal spoon in a hot drink'),
+ d('convection','Convection','What is convection?','The transfer of energy by the movement of a liquid or gas. The warmer part expands, becomes *less dense* and rises, and cooler liquid or gas takes its place.||warm air rising above a heater'),
+ d('radiation','Thermal radiation','What is thermal radiation?','The transfer of energy by *infrared waves*. It does not need particles, so it can travel through a vacuum.||energy from the Sun reaching the Earth')],formulas=[],
  notes=[n('4.6','Energy is transferred by heating from a <b>hotter</b> place to a <b>colder</b> one. The bigger the difference in temperature, the faster the transfer.'),
  n('4.6','In <b>conduction</b>, the particles at the hot end vibrate more, collide with their neighbours and make them vibrate more too. Metals also have free electrons, which move through the metal and carry energy quickly, so metals are the best conductors. Gases are poor conductors because their particles are far apart.'),
  n('4.6 4.7','In <b>convection</b>, a liquid or gas is heated, so it expands. That makes it less dense, so it rises. Cooler, denser liquid or gas sinks to take its place, and the cycle repeats. This is how one radiator warms a whole room.'),
@@ -50,7 +50,7 @@ S.append(dict(star='S33',definitions=[],formulas=[],
  mistakes=[m('A black car warms up faster because black is a better conductor.','Black is a better <b>absorber of infrared radiation</b>.','IG-PH-1P-2406-Q3d'),
  m('“Insulation traps heat.”','It traps <b>air</b>, which is a poor conductor and can’t form a convection current.','IG-PH-1P-1906-R-Q4bii')]))
 S.append(dict(star='S34',definitions=[
- d('work','Work done','What is work done?','The *energy transferred* when a *force moves an object*. It is the force multiplied by the distance moved in the direction of the force.')],
+ d('work','Work done','What is work done?','The *energy transferred* when a force moves an object. It is the force multiplied by the distance moved in the direction of the force.')],
  formulas=[f('work done = force × distance moved','W = F × d')],
  notes=[n('4.11','The distance must be in the <b>direction of the force</b>. To lift a box you pull up, so use the height it rises, not how far it moves sideways.'),
  n('4.12','Work done is <b>equal to</b> the energy transferred, so both are in joules. When you push a box, energy goes from your chemical store to its kinetic store, and to thermal stores because of friction.')],
@@ -70,7 +70,7 @@ S.append(dict(star='S35',definitions=[],
  m('Using a mass in grams.','Change to kilograms first: 5.5 g = <b>0.0055 kg</b>.','IG-PH-1P-2311-Q12bii'),
  m('A marble gains gravitational potential energy as it falls.','It <b>loses</b> GPE and gains KE.','IG-PH-1P-2311-Q12a')]))
 S.append(dict(star='S36',definitions=[
- d('power','Power','What is power?','The *rate of energy transfer* (or the rate of doing work). One watt is one joule transferred each second.','“The amount of energy in a given time”')],
+ d('power','Power','What is power?','The *rate* of energy transfer (or the rate of doing work). One watt is one joule transferred each second.','“The amount of energy in a given time”')],
  formulas=[f('power = work done ÷ time taken','P = W ÷ t')],
  notes=[n('4.16','One watt (W) is one joule per second (J/s). A 60 W lamp transfers 60 J every second. In P = W ÷ t, W means the work done or the energy transferred, not watts.')],
  diagrams=[],
@@ -78,8 +78,8 @@ S.append(dict(star='S36',definitions=[
  mistakes=[m('Power is the amount of energy transferred in a given time.','Power is the <b>rate</b> of energy transfer: the energy transferred <b>per second</b>.','IG-PH-2P-2206-Q1a'),
  m('Using a time in hours.','Change to seconds first, by multiplying by 3600: 2.5 hours = <b>9000 s</b>.','IG-PH-2P-2311-Q4a')]))
 S.append(dict(star='S75',only=P,definitions=[
- d('renewable','Renewable energy resource','What is a renewable energy resource?','An energy resource that *will not run out*, because it is *replaced naturally*.||wind, solar, waves, tides, hydroelectric, geothermal','“It can be re-used”',P),
- d('nonrenewable','Non-renewable energy resource','What is a non-renewable energy resource?','An energy resource that *will run out*, because it *cannot be replaced* once it is used.||coal, oil, natural gas, nuclear fuel','“It cannot be renewed”',P)],formulas=[],
+ d('renewable','Renewable energy resource','What is a renewable energy resource?','An energy resource that *will not run out*, because it is replaced naturally.||wind, solar, waves, tides, hydroelectric, geothermal','“It can be re-used”',P),
+ d('nonrenewable','Non-renewable energy resource','What is a non-renewable energy resource?','An energy resource that *will run out*, because it cannot be replaced once it is used.||coal, oil, natural gas, nuclear fuel','“It cannot be renewed”',P)],formulas=[],
  notes=[n('4.18P','In most power stations, moving steam, water or air transfers energy <b>mechanically</b> to the kinetic store of a <b>turbine</b>. The turbine turns a <b>generator</b>, which transfers energy <b>electrically</b>.'),
  n('4.18P',table(['Resource','Where the energy comes from'],[
   ['Fossil fuels','The <b>chemical</b> store of coal, oil or gas. Burning it heats water to make steam.'],

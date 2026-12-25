@@ -5,8 +5,8 @@ def dia(after,k,label): return dict(after=after,svg=D[k],alt=alt(D[k]),label=lab
 S=[]
 P='4PH1'
 S.append(dict(star='S60',definitions=[
- d('galaxy','Galaxy','What is a galaxy?','A large *collection of billions of stars*, held together by gravity.||our galaxy, the Milky Way'),
- d('universe','Universe','What is the universe?','A large *collection of billions of galaxies*, with the space between them. It is everything that exists.')],
+ d('galaxy','Galaxy','What is a galaxy?','A large collection of *billions of stars*, held together by gravity.||our galaxy, the Milky Way'),
+ d('universe','Universe','What is the universe?','A large collection of *billions of galaxies*, with the space between them. It is everything that exists.')],
  formulas=[],
  notes=[n('8.2','From smallest to largest: planet, star, Solar System, galaxy, universe. Our <b>Solar System</b> is the Sun and everything that orbits it. It is in a galaxy called the <b>Milky Way</b>.')],
  diagrams=[],
@@ -21,8 +21,8 @@ S.append(dict(star='S61',definitions=[],
  m('A planet far from the Sun has a small g because it is far from the Sun.','g at the surface depends on the planet’s own <b>mass</b> and <b>radius</b>.','IG-PH-1P-2206-Q4b'),
  m('The unit of gravitational field strength is N.','It is <b>N/kg</b>.','IG-PH-1P-2311-Q1b')]))
 S.append(dict(star='S62',definitions=[
- d('year','Year','What is one year?','The *time taken* for the *Earth to orbit the Sun once*, about 365 days.'),
- d('day','Day','What is one day?','The *time taken* for the *Earth to rotate once* on its axis, about 24 hours.')],
+ d('year','Year','What is one year?','The time taken for the Earth to *orbit the Sun once*, about 365 days.'),
+ d('day','Day','What is one day?','The time taken for the Earth to *rotate once* on its axis, about 24 hours.')],
  formulas=[],
  notes=[n('8.4','An object in orbit keeps changing direction, so it needs a force towards the centre. That force is <b>gravitational force</b>. The star pulls its planets and comets. A planet pulls its moons and its artificial satellites.'),
  n('8.5',table(['Object','Orbits','Shape of orbit','Speed'],[['Planet','a star','almost circular','almost constant'],['Moon','a planet','almost circular','almost constant'],['Comet','a star','a long ellipse','changes']])),
@@ -33,8 +33,8 @@ S.append(dict(star='S62',definitions=[
  m('Drawing the star at the centre of a comet’s orbit.','Draw the star near <b>one end</b> of the ellipse.','IG-PH-1P-2411-Q1a'),
  m('“A comet’s orbit is an ellipse”, as the difference from a planet’s orbit.','Compare both: a comet’s orbit is a long ellipse, <b>but a planet’s is almost circular</b>.','IG-PH-1P-2406-Q1b')]))
 S.append(dict(star='S63',definitions=[
- d('orbitalradius','Orbital radius','What is orbital radius?','The *distance from the centre of the orbit* to the object that is moving round it. For a planet, it is the distance from the centre of the Sun.'),
- d('timeperiodorbit','Time period of an orbit','What is the time period of an orbit?','The *time taken* for an object to make *one complete orbit*.||one year for the Earth going round the Sun')],
+ d('orbitalradius','Orbital radius','What is orbital radius?','The distance from the *centre of the orbit* to the object that is moving round it. For a planet, it is the distance from the centre of the Sun.'),
+ d('timeperiodorbit','Time period of an orbit','What is the time period of an orbit?','The time taken for an object to make *one complete orbit*.||one year for the Earth going round the Sun')],
  formulas=[f('v = (2 × π × r) ÷ T','v speed, r radius, T time period')],
  notes=[n('8.6','Speed is distance ÷ time. In one orbit, the distance is the circumference of the circle, 2 × π × r. The time is T, the time period.'),
  n('8.1 8.6','Change the time to <b>seconds</b>. With r in metres the speed is in m/s, and with r in kilometres it is in km/s.'),
@@ -51,7 +51,7 @@ S.append(dict(star='S64',definitions=[],formulas=[],
  mistakes=[m('Red stars are hot and blue stars are cold.','It is the other way round: red is the <b>coolest</b> and blue is the <b>hottest</b>.','IG-PH-1P-2506-Q2bii'),
  m('A blue-white star is hotter than a blue star.','Blue is at the hot end, so the <b>blue</b> star is hotter.','IG-PH-1P-2201-R-Q6ai')]))
 S.append(dict(star='S65',definitions=[
- d('nebula','Nebula','What is a nebula?','A large *cloud of gas and dust* in space. Stars form when gravity pulls the gas and dust together.')],
+ d('nebula','Nebula','What is a nebula?','A large cloud of *gas and dust* in space. Stars form when gravity pulls the gas and dust together.')],
  formulas=[],
  notes=[n('8.9 8.10','Gravitational force pulls the gas in a <b>nebula</b> together. Its gravitational store decreases and its thermal store increases, so it becomes a hot <b>protostar</b>. When the core is hot enough, hydrogen nuclei fuse into helium and it is a <b>main sequence</b> star.'),
  n('8.9 8.10','When the hydrogen in the core runs out, fusion there stops. The core <b>contracts</b> and gets hotter, until fusion of <b>helium</b> into heavier elements starts. The outer layers <b>expand and cool</b>. What happens next depends on the star’s <b>mass</b>.'),
@@ -63,7 +63,7 @@ S.append(dict(star='S65',definitions=[
  m('When hydrogen fusion stops, the core expands.','The core <b>contracts</b>. The outer layers expand.','IG-PH-1P-2101-Q1'),
  m('A very massive star ends as a white dwarf.','After the supernova it is a <b>neutron star</b> or a <b>black hole</b>.','IG-PH-1P-2001-R-Q4')]))
 S.append(dict(star='S80',only=P,definitions=[
- d('absmag','Absolute magnitude','What is absolute magnitude?','A measure of the *brightness* of a star at a *standard distance*, so that stars at different distances can be compared fairly.','“How bright the star looks from Earth”',P)],
+ d('absmag','Absolute magnitude','What is absolute magnitude?','A measure of the brightness of a star at a *standard distance*, so that stars at different distances can be compared fairly.','“How bright the star looks from Earth”',P)],
  formulas=[],
  notes=[n('8.11P','A star can look bright because it is close to us. To compare stars fairly, we use the brightness each one would have at the <b>same distance</b>. The scale runs backwards: the <b>lower</b> or more negative the number, the <b>brighter</b> the star.'),
  n('8.12P','The Hertzsprung-Russell (HR) diagram plots absolute magnitude against surface temperature. Temperature increases to the <b>left</b>, and brightness increases <b>upwards</b>.'),
@@ -74,7 +74,7 @@ S.append(dict(star='S80',only=P,definitions=[
  m('Two stars with the same absolute magnitude always look equally bright.','The <b>nearer</b> one looks brighter.','IG-PH-2P-2411-Q4civ'),
  m('Labelling a region of the HR diagram “supernova” or “black hole”.','The regions are the main sequence, red giants, supergiants and white dwarfs.','IG-PH-2P-2406-Q1a')]))
 S.append(dict(star='S81',only=P,definitions=[
- d('redshift','Red-shift','What is red-shift?','An *increase in the wavelength* of light because its source is *moving away from the observer*.||light from distant galaxies',None,P)],
+ d('redshift','Red-shift','What is red-shift?','An *increase in the wavelength* of light because its source is moving away from the observer.||light from distant galaxies',None,P)],
  formulas=[f('Δλ ÷ λ₀ = v ÷ c','v speed of galaxy, c speed of light')],
  notes=[n('8.15P','When a wave source moves away from you, each wave has further to travel than the last, so the waves are stretched. The <b>wavelength increases</b> and the <b>frequency decreases</b>. When it moves towards you, the wavelength decreases and the frequency increases.'),
  n('8.16P','λ₀ is the <b>reference wavelength</b>, measured from a source on Earth. Δλ is the change: the observed wavelength minus the reference wavelength. The speed of light is 3.0 × 10⁸ m/s.'),
@@ -85,7 +85,7 @@ S.append(dict(star='S81',only=P,definitions=[
  m('Dividing by the observed wavelength.','Divide by the <b>reference</b> wavelength, λ₀.','IG-PH-2P-2306-Q7bii'),
  m('Giving Δλ as the wavelength that is observed.','<b>Add</b> it to the reference wavelength.','IG-PH-2P-2201-Q8aii')]))
 S.append(dict(star='S82',only=P,definitions=[
- d('cmb','Cosmic microwave background (CMB)','What is the cosmic microwave background?','*Microwave radiation* that reaches us from *all directions* in space. It was released when the universe was young and hot, and is evidence for the Big Bang.',None,P)],
+ d('cmb','Cosmic microwave background (CMB)','What is the cosmic microwave background?','Microwave radiation that reaches us from *all directions* in space. It was released when the universe was young and hot, and is evidence for the Big Bang.',None,P)],
  formulas=[],
  notes=[n('8.13P','The Big Bang theory says that the universe began about 14 billion years ago as a very small, <b>hot, dense</b> point. It has been <b>expanding</b> and <b>cooling</b> ever since.'),
  n('8.14P 8.18P','<b>Evidence 1: red-shift.</b> Light from most galaxies is red-shifted, so they are moving away. The further galaxies have a <b>greater red-shift</b>, so they are moving faster. This shows that the galaxies are all moving away from each other and the universe is <b>expanding</b>. Going back in time, everything was closer together, so it all began at a <b>single point</b>.'),

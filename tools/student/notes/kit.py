@@ -61,7 +61,7 @@ def head(x,y,dx,dy,c=INK):
 # ---------- words ----------
 bank={x['term']:x['say'] for x in json.load(open(ROOT+'/data/definitions.json'))}
 def d(id,term,q,text,no=None,only=None):
-    """*stars* go round the key words, the ones the mark schemes look for: they become <mark>, for the flashcards; the notes show them plain. After || come examples (eg), shown on their own line"""
+    """*stars* go round the one or two most important words (John: only the real fundamentals): they become <mark>, highlighted in the notes and on the flashcards. After || come examples (eg), shown on their own line"""
     text,_,eg=text.partition('||')
     text=re.sub(r'\*(.+?)\*',r'<mark>\1</mark>',text)
     o=dict(id=id,term=term,q=q,text=text)

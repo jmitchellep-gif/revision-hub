@@ -5,13 +5,13 @@ def dia(after,k,label): return dict(after=after,svg=D[k],alt=alt(D[k]),label=lab
 S=[]
 P='4PH1'
 S.append(dict(star='S22',definitions=[
- d('transverse','Transverse wave','What is a transverse wave?','A wave whose *vibrations* are *at right angles (perpendicular)* to the *direction the wave travels*.||light and all other electromagnetic waves','“Perpendicular to the motion”'),
- d('longitudinal','Longitudinal wave','What is a longitudinal wave?','A wave whose *vibrations* are *parallel* to the *direction the wave travels*.||sound'),
- d('amplitude','Amplitude','What is the amplitude of a wave?','The *maximum displacement* of a point on the wave from its *rest position*. On a diagram, it is the height from the middle line to a crest.'),
- d('wavelength','Wavelength','What is the wavelength of a wave?','The *distance* from one point on a wave to the *same point on the next wave*.||from one crest to the next crest','“The length of the wave”'),
- d('frequency','Frequency','What is the frequency of a wave?','The *number of waves* that pass a point *each second*, measured in hertz (Hz).'),
- d('period','Time period','What is the time period of a wave?','The *time taken* for *one complete wave* to pass a point, measured in seconds.'),
- d('wavefront','Wavefront','What is a wavefront?','A line that *joins points at the same stage* of a wave. It is at right angles to the direction the wave travels.||all the points along one crest of a water wave')],formulas=[],
+ d('transverse','Transverse wave','What is a transverse wave?','A wave whose vibrations are *at right angles* (perpendicular) to the direction the wave travels.||light and all other electromagnetic waves','“Perpendicular to the motion”'),
+ d('longitudinal','Longitudinal wave','What is a longitudinal wave?','A wave whose vibrations are *parallel* to the direction the wave travels.||sound'),
+ d('amplitude','Amplitude','What is the amplitude of a wave?','The *maximum displacement* of a point on the wave from its rest position. On a diagram, it is the height from the middle line to a crest.'),
+ d('wavelength','Wavelength','What is the wavelength of a wave?','The distance from one point on a wave to the *same point on the next wave*.||from one crest to the next crest','“The length of the wave”'),
+ d('frequency','Frequency','What is the frequency of a wave?','The number of waves that pass a point *each second*, measured in hertz (Hz).'),
+ d('period','Time period','What is the time period of a wave?','The time taken for *one complete wave* to pass a point, measured in seconds.'),
+ d('wavefront','Wavefront','What is a wavefront?','A line that joins points at the *same stage* of a wave. It is at right angles to the direction the wave travels.||all the points along one crest of a water wave')],formulas=[],
  notes=[n('3.4','A wave transfers <b>energy</b> and <b>information</b> from place to place. It does not transfer matter: each particle vibrates about the same position while the wave moves on.'),
  n('3.2 3.3','Light and waves on the surface of water are transverse. Sound is longitudinal: the particles are close together in a <b>compression</b> and spread out in a <b>rarefaction</b>.')],
  diagrams=[dia(1,'transverse','A transverse wave'),dia(2,'longitudinal','A longitudinal wave')],
@@ -27,8 +27,8 @@ S.append(dict(star='S23',definitions=[],
  mistakes=[m('Using 40 in the equation for a frequency of 40 kHz.','Change to hertz first: 40 kHz = <b>40 000 Hz</b>.','IG-PH-1P-2206-Q3bii'),
  m('Using a wavelength in centimetres for a speed in m/s.','Change to metres first: 2.0 cm = <b>0.020 m</b>.','IG-PH-1P-2506-Q8bii')]))
 S.append(dict(star='S24',definitions=[
- d('doppler','Doppler effect','What is the Doppler effect?','The *change in the observed frequency* and *wavelength* of a wave when its *source moves relative to the observer*.||the siren of an ambulance has a higher observed frequency as it comes towards you, and a lower one as it moves away'),
- d('refraction','Refraction','What is refraction?','The *change in speed* of a wave when it passes from *one material into another*. The wave usually *changes direction* too.||light passing from air into glass')],formulas=[],
+ d('doppler','Doppler effect','What is the Doppler effect?','The change in the *observed frequency* and wavelength of a wave when its source moves relative to the observer.||the siren of an ambulance has a higher observed frequency as it comes towards you, and a lower one as it moves away'),
+ d('refraction','Refraction','What is refraction?','The *change in speed* of a wave when it passes from one material into another. The wave usually changes direction too.||light passing from air into glass')],formulas=[],
  notes=[n('3.8','A moving source follows the wavefronts it sends forwards, so the wavefronts in front are closer together. The wavelength there is shorter. The <b>wave speed does not change</b>, and v = f × λ, so the observed frequency is higher.'),
  n('3.8','Behind the source, the wavefronts are further apart. The wavelength is longer, so the observed frequency is lower.'),
  n('3.9','All waves can be <b>reflected</b> and <b>refracted</b>. When a wave crosses into a material where it is slower, its frequency stays the same, so its wavelength decreases. If it arrives at an angle, one end of each wavefront slows down first, as when water waves reach shallow water. That turns the wave towards the normal.')],
@@ -59,8 +59,8 @@ S.append(dict(star='S26',definitions=[],formulas=[],
  m('“Burns”, as the harm from infrared.','Say what is burned: <b>skin burns</b>.','IG-PH-1P-2406-Q3a'),
  m('Fluorescent lamps use infrared.','They use <b>ultraviolet</b>. Infrared is for heaters and night vision.','IG-PH-2P-2001-R-Q1a')]))
 S.append(dict(star='S27',definitions=[
- d('normal','Normal','What is the normal in a ray diagram?','A line drawn *at right angles to the surface*, at the point where the ray meets it. Angles in ray diagrams are measured from the normal.'),
- d('incidence','Angle of incidence','What is the angle of incidence?','The *angle between* the *incident ray* (the ray arriving at the surface) and the *normal*.','“The angle between the ray and the mirror”')],
+ d('normal','Normal','What is the normal in a ray diagram?','A line drawn *at right angles* to the surface, at the point where the ray meets it. Angles in ray diagrams are measured from the normal.'),
+ d('incidence','Angle of incidence','What is the angle of incidence?','The angle between the incident ray (the ray arriving at the surface) and the *normal*.','“The angle between the ray and the mirror”')],
  formulas=[f('angle of incidence = angle of reflection','i = r')],
  notes=[n('3.14 3.23','<b>Light</b> is a transverse wave and <b>sound</b> is a longitudinal wave. Both can be reflected and refracted. An echo is reflected sound.'),
  n('3.15 3.16','To draw a reflected ray, draw the normal first as a dashed line. Measure the angle of incidence from the normal, and mark the same angle on the other side. Use a ruler, and put an arrow on every ray.')],
@@ -81,8 +81,8 @@ S.append(dict(star='S28',definitions=[],
  m('A ray bends towards the normal when it leaves the glass.','It speeds up, so it bends <b>away</b> from the normal.','IG-PH-1P-2411-Q6cii'),
  m('Measuring i and r from the surface of the block.','Measure both from the <b>normal</b>.','IG-PH-1P-2111-Q6biii')]))
 S.append(dict(star='S29',definitions=[
- d('critical','Critical angle','What is the critical angle?','The *angle of incidence* that gives an *angle of refraction of 90°*, when light travels towards a material with a lower refractive index. Above this angle, the light is totally internally reflected.','“The angle where total internal reflection happens”'),
- d('tir','Total internal reflection','What is total internal reflection?','*All the light is reflected* back inside a material. It happens when light travels towards a material with a *lower refractive index*, at an angle of incidence *greater than the critical angle*.')],
+ d('critical','Critical angle','What is the critical angle?','The angle of incidence that gives an angle of refraction of *90°*, when light travels towards a material with a lower refractive index. Above this angle, the light is totally internally reflected.','“The angle where total internal reflection happens”'),
+ d('tir','Total internal reflection','What is total internal reflection?','*All the light* is reflected back inside a material. It happens when light travels towards a material with a lower refractive index, at an angle of incidence greater than the critical angle.')],
  formulas=[f('sin c = 1 ÷ n','c critical angle, n refractive index')],
  notes=[n('3.17 3.21','A ray leaving glass bends away from the normal. As the angle of incidence increases, the refracted ray gets closer to the surface. At the <b>critical angle</b> it travels along the surface, so its angle of refraction is 90°. A semicircular block shows this well: a ray aimed at the centre of the flat side enters the curved side along a normal, so it doesn’t bend there.'),
  n('3.20','An <b>optical fibre</b> has a higher refractive index than the material around it. Light meets the edge at more than the critical angle each time, so it is totally internally reflected all the way along. Pulses of light carry information, such as phone calls and internet data. A <b>prism</b> can turn light through 90° in the same way, as in a periscope.')],

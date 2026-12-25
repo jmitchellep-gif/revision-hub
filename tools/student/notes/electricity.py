@@ -5,9 +5,9 @@ def dia(after,k,label): return dict(after=after,svg=D[k],alt=alt(D[k]),label=lab
 q=lambda s:f'<span class="tn-eq1">{s}</span>'
 S=[]
 S.append(dict(star='S13',name='Current and charge',definitions=[
- d('electric-current','Electric current','What is electric current?','The *rate of flow of charge*: how much charge passes a point each second.','Leaving out “rate”'),
- d('dc','Direct current (d.c.)','What is direct current?','A current that passes in *one direction only*.||the current from a cell or a battery','“A constant current”'),
- d('ac','Alternating current (a.c.)','What is alternating current?','A current that *keeps changing direction*.||the current from the mains supply')],
+ d('electric-current','Electric current','What is electric current?','The *rate of flow* of charge: how much charge passes a point each second.','Leaving out “rate”'),
+ d('dc','Direct current (d.c.)','What is direct current?','A current that passes in *one direction* only.||the current from a cell or a battery','“A constant current”'),
+ d('ac','Alternating current (a.c.)','What is alternating current?','A current that keeps *changing direction*.||the current from the mains supply')],
  formulas=[f('charge = current × time','Q = I × t')],
  notes=[n('2.1',table(['','Unit','','Unit'],[['Charge','coulomb, C','Energy','joule, J'],['Current','ampere, A','Power','watt, W'],['Voltage','volt, V','Time','second, s'],['Resistance','ohm, Ω','','']])),
  n('2.14 2.15','A current of 1 A means that 1 C of charge passes a point every second. So the charge that passes is the current multiplied by the time.'),
@@ -19,7 +19,7 @@ S.append(dict(star='S13',name='Current and charge',definitions=[
  m('Putting milliseconds or minutes straight into Q = I × t.','Change the time to <b>seconds</b> first: 1 ms = 0.001 s.','IG-PH-2P-2411-Q2biii'),
  m('Direct current has one constant value.','Direct current passes in <b>one direction</b>. Its size can change.','IG-PH-2P-2201-R-Q4bi')]))
 S.append(dict(star='S14',name='Voltage and energy',definitions=[
- d('voltage','Voltage','What is voltage?','The *energy transferred* *per unit charge* that passes between two points in a circuit. One volt is one joule per coulomb.','“Current × resistance”, or only “joules per coulomb”')],
+ d('voltage','Voltage','What is voltage?','The energy transferred *per unit charge* that passes between two points in a circuit. One volt is one joule per coulomb.','“Current × resistance”, or only “joules per coulomb”')],
  formulas=[f('energy transferred = charge × voltage','E = Q × V')],
  notes=[n('2.20','Charge transfers energy as it passes through a component. The voltage says how much energy each coulomb transfers.'),
  n('2.20','One volt is one joule per coulomb. With 6 V across a lamp, each coulomb that passes transfers 6 J to the lamp.')],
@@ -29,7 +29,7 @@ S.append(dict(star='S14',name='Voltage and energy',definitions=[
  m('Putting 1.7 into the equation for 1.7 kV.','Change kilovolts to volts first: 1.7 kV = <b>1700 V</b>.','IG-PH-2P-2101-R-Q7ciii'),
  m('E = C × V','The symbol for charge is <b>Q</b>. C is its unit, the coulomb.','IG-PH-1P-2201-R-Q9ci')]))
 S.append(dict(star='S15',name='Resistance and Ohm’s law',definitions=[
- d('resistance','Resistance','What is resistance?','A measure of how *difficult* it is for current to pass through a component. It is the *voltage* across the component *divided by the current* in it.')],
+ d('resistance','Resistance','What is resistance?','A measure of how *difficult* it is for current to pass through a component. It is the voltage across the component divided by the current in it.')],
  formulas=[f('voltage = current × resistance','V = I × R')],
  notes=[n('2.10','In a wire, electrons collide with the metal ions, which makes it harder for the charge to flow. So for the same voltage, a larger resistance gives a smaller current.'),
  n('2.10','A longer wire has more ions for the electrons to collide with, so it has a larger resistance.'),
@@ -50,8 +50,8 @@ S.append(dict(star='S16',name='Current–voltage graphs',definitions=[],formulas
  m('Connecting the voltmeter in series.','A voltmeter goes <b>in parallel</b>, across the component.','IG-PH-1P-1906-R-Q5b'),
  m('The lamp’s current decreases at higher voltages.','The current <b>still increases</b>, but by less for each extra volt.','IG-PH-1P-2306-Q2bi')]))
 S.append(dict(star='S17',name='LDRs and thermistors',definitions=[
- d('ldr','Light-dependent resistor (LDR)','What happens to the resistance of an LDR in brighter light?','An LDR is a resistor whose *resistance decreases* when the *light intensity increases* (the light gets brighter).'),
- d('thermistor','Thermistor','What happens to the resistance of a thermistor when it gets hotter?','A thermistor is a resistor whose *resistance decreases* when its *temperature increases*.')],formulas=[],
+ d('ldr','Light-dependent resistor (LDR)','What happens to the resistance of an LDR in brighter light?','An LDR is a resistor whose resistance *decreases* when the light intensity increases (the light gets brighter).'),
+ d('thermistor','Thermistor','What happens to the resistance of a thermistor when it gets hotter?','A thermistor is a resistor whose resistance *decreases* when its temperature increases.')],formulas=[],
  notes=[n('2.11','Light or heat frees more electrons inside the component. More charge can flow, so the resistance is lower. Both graphs are curves, so the relationship is <b>non-linear</b>.'),
  n('2.11','<b>A thermistor in series with a fixed resistor.</b> The room gets colder, so:<ol><li>the resistance of the thermistor increases</li><li>the total resistance increases, so the current decreases</li><li>the voltage across the fixed resistor decreases, because V = I × R and R is fixed</li><li>the voltage across the thermistor increases, because the two add up to the battery’s voltage.</li></ol>')],
  diagrams=[dia(0,'sensors','An LDR and a thermistor'),dia(1,'divider','The voltmeter is across the fixed resistor')],
@@ -81,7 +81,7 @@ S.append(dict(star='S19',name='Parallel circuits',definitions=[],
  m('Adding a resistor in parallel increases the resistance.','It <b>decreases</b> the total resistance, because there is an extra path.','IG-PH-1P-2306-Q11b'),
  m('“Each lamp can be switched separately”, and nothing more.','Give the reason too: the lamps are <b>in parallel</b>.','IG-PH-1P-2406-Q7a')]))
 S.append(dict(star='S20',name='Power, energy and fuses',definitions=[
- d('electrical-power','Power','What is power?','The *rate of energy transfer* (or the rate of doing work). One watt is one joule transferred each second.')],
+ d('electrical-power','Power','What is power?','The *rate* of energy transfer (or the rate of doing work). One watt is one joule transferred each second.')],
  formulas=[f('power = current × voltage','P = I × V'),f('energy transferred = current × voltage × time','E = I × V × t')],
  notes=[n('2.3','Electrons moving through a resistor collide with its metal ions. The collisions transfer energy to the ions, so they vibrate more and the resistor gets hotter. Kettles, toasters, irons and electric heaters use this.'),
  n('2.4','<b>Choosing a fuse:</b> calculate the normal current, then choose the next size up from 3 A, 5 A and 13 A. A smaller fuse would melt in normal use. A much larger one would let too much current pass.')],
@@ -104,8 +104,8 @@ S.append(dict(star='S21',name='Mains safety',definitions=[],formulas=[],
  m('The fuse goes in the earth wire.','It goes in the <b>live</b> wire.','IG-PH-1P-2101-Q4a'),
  m('A circuit breaker is “safer” than a fuse.','It is <b>faster</b> and it can be <b>reset</b>.','IG-PH-1P-2411-Q3c')]))
 S.append(dict(star='S70',only='4PH1',name='Charging by friction',definitions=[
- d('conductor','Electrical conductor','What is an electrical conductor?','A material that *charge can flow through easily*. Some of its electrons are free to move.||copper, aluminium, iron, and other metals',only='4PH1'),
- d('insulator','Electrical insulator','What is an electrical insulator?','A material that *charge can’t flow through easily*, because its electrons are not free to move.||plastic, rubber, glass',only='4PH1')],formulas=[],
+ d('conductor','Electrical conductor','What is an electrical conductor?','A material that charge can flow through *easily*. Some of its electrons are free to move.||copper, aluminium, iron, and other metals',only='4PH1'),
+ d('insulator','Electrical insulator','What is an electrical insulator?','A material that charge *can’t flow* through easily, because its electrons are not free to move.||plastic, rubber, glass',only='4PH1')],formulas=[],
  notes=[n('2.22','Metals conduct because they have electrons that are free to move. Insulators don’t, so charge stays where it is put.'),
  n('2.24','Rubbing two insulators together moves electrons from one to the other. The one that <b>gains</b> electrons becomes negative. The one that <b>loses</b> electrons becomes positive. The protons don’t move.')],
  diagrams=[dia(1,'friction','Charging a polythene rod')],
