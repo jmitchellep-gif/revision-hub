@@ -270,6 +270,8 @@ function beside(star,e){const i=D.ready.indexOf(star),F=fullNotes(i),of=Stu.by[s
  e.innerHTML=`<div class="l-nbox"><div class="mm-h"><h2>${D.map[i][0]}</h2>${of?'<button id="quiz">'+(Stu.life()[star].quick?'Quick check':'Check')+'</button>':''}</div><div class="l-body l-full" tabindex="0">${F?full(F):words9(i)}</div><div class="l-acts"><button class="l-main" id="nw">Write what you remember${GO()}</button></div></div>`;
  // an equation never breaks over a line, so one too long for the panel is made smaller
  e.querySelectorAll('.l-fe,.l-work').forEach(q=>{const w=q.clientWidth,s=q.scrollWidth;if(s>w)q.style.fontSize=Math.floor(parseFloat(getComputedStyle(q).fontSize)*w/s*10-1)/10+'px'});
+ // a table that would have to split a word is stacked instead: one row under another
+ e.querySelectorAll('.tn-t:not(.tn-dec)').forEach(t=>{if(t.scrollWidth<=t.parentElement.clientWidth&&t.offsetWidth<=t.parentElement.clientWidth)return;const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.rows].forEach(r=>[...r.cells].forEach((c,i)=>{if(i&&h[i])c.dataset.h=h[i]}));t.classList.add('tn-stk')});
  if(of)quizGo(of);$('#nw').onclick=()=>{S.write=Object.assign(newBlurt(),{i});render(1)}}
 function map(){if(onePage()&&window.COSMOS_TOPIC_NOTES?.[S.t])return whole();if(S.write)return blurt(S.write,S.write.i,'map');if(S.map.mode===1)return recall();
  const M=window.MIND_MAPS?.[S.t];

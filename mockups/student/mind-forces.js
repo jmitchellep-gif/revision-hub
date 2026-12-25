@@ -1,7 +1,6 @@
-/* The mind map for Forces and motion (mind-map.js). Pictures are 112 by 72: ink = var(--lt-ink), the group's colour = var(--c). */
+/* The mind map for Forces and motion (mind-map.js). The shared parts of the pictures are in mind-map.js. */
 {
-const ax='<path class="mm-x" d="M20 8V60H94"/>',ar=(x1,y1,x2,y2,c='')=>{const a=Math.atan2(y2-y1,x2-x1),p=(d,s)=>`${(x2-d*Math.cos(a)+s*Math.sin(a)).toFixed(1)} ${(y2-d*Math.sin(a)-s*Math.cos(a)).toFixed(1)}`;return`<path class="mm-ar ${c}" d="M${x1} ${y1}L${p(6,0)}"/><path class="mm-hd ${c}" d="M${x2} ${y2}L${p(9,5)}L${p(9,-5)}Z"/>`},tx=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
-const car=(x,y)=>`<g transform="translate(${x} ${y})"><path class="mm-f" d="M0 14V9q0-2 3-2l6-1 6-6h14l8 7q5 0 5 3v4z"/><circle class="mm-s" cx="10" cy="15" r="4"/><circle class="mm-s" cx="32" cy="15" r="4"/></g>`;
+const{ax,ar,tx,car}=MIND_PIC;
 MIND_MAPS[1]={name:'Forces and motion',h:{all:340,'4PH1':470},
 groups:[['a','Motion'],['b','Forces'],['c','Effects'],['d','Momentum']],
 ideas:{
