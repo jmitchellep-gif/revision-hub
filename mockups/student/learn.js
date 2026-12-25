@@ -271,7 +271,7 @@ function beside(star,e){const i=D.ready.indexOf(star),F=fullNotes(i),of=Stu.by[s
  if(of)quizGo(of);$('#nw').onclick=()=>{S.write=Object.assign(newBlurt(),{i});render(1)}}
 function map(){if(onePage()&&window.COSMOS_TOPIC_NOTES?.[S.t])return whole();if(S.write)return blurt(S.write,S.write.i,'map');if(S.map.mode===1)return recall();
  const M=window.MIND_MAPS?.[S.t];
- if(M){$('#lrn').innerHTML=mapTop('')+MindMap.html(M,{stars:D.ready,i:x=>D.ready.indexOf(x),art:D.art,button:`<button class="l-main" id="try">Try from memory${GO()}</button>`});document.querySelectorAll('.mm-list [data-n]').forEach(b=>b.onclick=()=>note(+b.dataset.n));views();return MindMap.live({first:D.ready[0],kept:S.map.kept,keep:s=>S.map.kept=s,fill:beside})}
+ if(M){const o={stars:D.ready,i:x=>D.ready.indexOf(x),art:D.art,first:D.ready[0],kept:S.map.kept,keep:s=>S.map.kept=s,fill:beside,button:`<button class="l-main" id="try">Try from memory${GO()}</button>`};$('#lrn').innerHTML=mapTop('')+MindMap.html(M,o);document.querySelectorAll('.mm-list [data-n]').forEach(b=>b.onclick=()=>note(+b.dataset.n));views();return MindMap.live(M,o)}
  const br=(b,i)=>`<section class="l-br l-op"><h2><button data-n="${i}" aria-haspopup="dialog">${b[0].replace('half-','half‑')}<svg class="l-go" viewBox="0 0 9 15" aria-hidden="true"><path d="M2 2l5 5.500-5 5.500"/></svg></button></h2>${b.slice(1).map(f=>`<div class="l-row"><b>${f[0]}</b><span class="l-f">${f[1]}</span></div>`).join('')}</section>`;
  $('#lrn').innerHTML=mapTop('')+`<div class="l-mm"><svg aria-hidden="true"></svg><div class="l-col">${D.map.slice(0,D.left).map(br).join('')}</div><div class="l-hub"><img src="${D.art}" alt="" width="136" height="129"><span>${Stu.TOPICS[S.t]}</span></div><div class="l-col">${D.map.slice(D.left).map((b,i)=>br(b,i+D.left)).join('')}<div class="l-go2"><button class="l-main" id="try">Try from memory${GO()}</button></div></div></div>`;
  const m=$('.l-mm').getBoundingClientRect(),h=$('.l-hub img').getBoundingClientRect(),cx=h.left+h.width/2-m.left,cy=h.top+h.height/2-m.top;
@@ -299,7 +299,8 @@ const topicLink=()=>`<a href="#topic/${S.t}">${Stu.TOPICS[S.t]}</a>`;
 function render(focus){clearInterval(tick);({run:lesson,notes:map,cards})[here]();
  if(focus===1){scrollTo(0,0);const f=$('#lrn input[type=text],#lrn textarea');innerWidth>860&&(here!=='notes'||S.write)&&(f||$('#lrn .l-main')||$('#lrn .l-acts button')||$('#lrn button'))?.focus({preventScroll:true})}}
 let wide=innerWidth;
-function resized(){if(innerWidth===wide||!$('#lrn'))return;wide=innerWidth;if(here==='notes'?!S.write:here==='run'&&D.calc[run.star]&&!S.notes)render()}
+function resized(){if(innerWidth===wide||!$('#lrn'))return;wide=innerWidth;if($('.mm'))return;      // the mind map fits itself
+ if(here==='notes'?!S.write:here==='run'&&D.calc[run.star]&&!S.notes)render()}
 addEventListener('resize',()=>{if(here!=='run')resized()});
 addEventListener('focusin',e=>{const t=e.target;t.matches('.lrn input[type=text]')&&!t.readOnly&&t.select()});
 addEventListener('pointerdown',()=>document.documentElement.classList.add('mouse'),true);addEventListener('keydown',()=>document.documentElement.classList.remove('mouse'),true);

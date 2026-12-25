@@ -25,5 +25,5 @@ branches:[['top','S1'],['top','S2'],['top','S4','Motion','down'],['S2','S3','gra
  ['top','S6'],['top','S7','Forces','down'],['S6','S12','stretch','','can stretch a spring'],['S6','S9','gravity','r','the force of gravity'],['S9','S69','centre of|gravity','r','weight acts at the centre of gravity'],
  ['top','S8','Effects','r'],['S8','S11','brakes slow|the car'],['S8','S10','forces|balanced','','resultant force becomes zero'],
  ['S8','S66','a force changes|momentum','r'],['S66','S67','longer time,|smaller force'],['S66','S68','forces in|a collision']],
-links:[['S1','S2','velocity','','velocity has a direction'],['S2','S4','change in velocity|each second','l'],['S6','S7','add or|subtract','r'],['S5','S11','area is|the distance'],['S7','S8','F is the|resultant',22],['S8','S4','gives an|acceleration'],['S9','S10','balanced by|air resistance',-20,'weight balanced by air resistance']]};
+links:[['S1','S2','velocity','','velocity has a direction'],['S2','S4','change in velocity|each second','l'],['S6','S7','add or|subtract','r'],['S5','S11','area is|the distance'],['S7','S8','F is the|resultant',22],['S8','S4','gives an|acceleration'],['S9','S10','balanced by|air resistance','l','weight balanced by air resistance','top']]};
 }
