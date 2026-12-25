@@ -820,13 +820,13 @@ function renderStudent(){
   var star = D.stars[state.star], spot = state.mode === "spot", ok = star && onRoute(state.star);
   var back = '<a class="back" href="' + PAGE + (ok ? '#' + state.star + '">Back to the star page' : '">Back to ' + esc(D.topic)) + '</a>';
   if (!ok){ $("#main").innerHTML = '<div class="head">' + back + '</div>' + OFF_ROUTE; return; }
-  document.title = (spot ? "Spot the error: " : "Star check: ") + star.name;
-  $("#main").innerHTML = '<div class="head">' + back + '<p class="kick">' + (spot ? 'Spot the error' : 'Star check') + '</p><h2>' + esc(star.name) + '</h2></div><div id="body"></div>';
+  document.title = (spot ? "Spot the error: " : HM[2] === "quick" ? "Quick check: " : "Star check: ") + star.name;
+  $("#main").innerHTML = '<div class="head">' + back + '<p class="kick">' + (spot ? 'Spot the error' : HM[2] === "quick" ? 'Quick check' : 'Star check') + '</p><h2>' + esc(star.name) + '</h2></div><div id="body"></div>';
   var items = ITEMS.filter(function(i){ return i.star === state.star && i.use.indexOf(spot ? "practice" : "check") >= 0; });
   if (!items.length){ $("#body").innerHTML = '<p class="empty">' + (spot ? 'No worked answers for this star yet.' : 'No questions for this star yet.') + '</p>'; return; }
   if (spot){ $("#body").innerHTML = items.map(function(it){ return tryCard(it, "spot-" + it.id); }).join(''); return; }
   // a fading star gets the shorter review check; otherwise the first-check length
-  var hubNow = window.COSMOS_HUB ? COSMOS_HUB.read().state[state.star] : null, len = hubNow && hubNow.fading ? 5 : 10;
+  var hubNow = window.COSMOS_HUB ? COSMOS_HUB.read().state[state.star] : null, len = HM[2] === "quick" || (hubNow && hubNow.fading) ? 5 : 10;   // #S55/check/quick: Home's quick check on a fading star
   startCheck(len);   // the star page's Start button already started it: no second start screen
 }
 function fitLines(){

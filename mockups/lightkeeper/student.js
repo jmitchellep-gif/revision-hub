@@ -127,9 +127,11 @@ if(S&&window.LK&&STARS){
  /* points no star uses */
  P.forEach(p=>{if(!done.has(p.id)&&ID==="new"){p.ev=null;p.n=0;p.h=[];p.r=null;p.next=null}});
  /* simulation labs: none tried by a brand-new student; only Radioactivity so far for Discovering */
- /* only three labs exist (full check, 22 Dec): Forces, Electricity and Radioactivity */
- if(window.LK.sims&&!window.LK.sims.fixed){const by=n=>window.LK.sims.find(x=>x.n===n)||{};const real=[["Forces Lab",1,"Motion Graphs Lab"],["Electricity Lab",2,"Circuit Builder"],["Radioactivity Lab",7,"Radioactivity Lab"]].map(([n,t,o])=>Object.assign({},by(o),{n,t,real:1}));window.LK.sims.length=0;window.LK.sims.push(...real);window.LK.sims.fixed=1}
- (window.LK.sims||[]).forEach(x=>{if(ID==="new"){x.best=null;x.tries=0;x.last=null}else if(ID==="discovering"){if(x.t===7){x.best=6;x.tries=1;x.last=3}else{x.best=null;x.tries=0;x.last=null}}else if(ID==="ready"){x.best=10;x.tries=Math.max(3,x.tries||0)}});
+ /* one lab for each of the eight topics (all live, 25 Dec); each demo student's best score per lab, in topic order (null = not tried) */
+ const LABBEST={new:[null,null,null,null,null,null,null,null],discovering:[null,null,null,null,null,null,6,null],
+  halfway:[10,8,7,null,null,null,9,null],ready:[10,10,10,10,10,10,10,10]}[ID]||[null,null,null,null,null,null,null,null];
+ if(window.LK.sims&&!window.LK.sims.fixed){const real=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"].map((n,i)=>({n:n+" Lab",t:i+1,real:1,href:"sims/"+n.toLowerCase()+"-lab.html"}));window.LK.sims.length=0;window.LK.sims.push(...real);window.LK.sims.fixed=1}
+ (window.LK.sims||[]).forEach(x=>{const b=LABBEST[x.t-1];x.best=b;x.tries=b==null?0:ID==="ready"?3:b>=9?2:1;x.last=b==null?null:ID==="discovering"?3:ID==="ready"?2:6});
  if(ID==="new")(window.LK.missions||[]).forEach(m=>{m.got=null});
 
  /* Home's next steps, "Needs you" and core skills for this student (home.js and home-charts.js read LK_STUDENT.home) */
@@ -156,8 +158,7 @@ if(S&&window.LK&&STARS){
   (PR[0]||NO[0])?{ic:"conf",col:"var(--fade)",t:(PR[0]||NO[0]).n+" rated too high",d:"Your rating is ahead of your results",btn:"Check it",or:1,go:{kind:"Star check",t:(PR[0]||NO[0]).t,star:(PR[0]||NO[0]).id}}:{ic:"conf",col:"var(--info)",t:BR[0].n+": better than you think",d:"Your results are ahead of your rating",btn:"Re-rate",or:1,go:{kind:"Confidence rating"}},
   {ic:"skills",col:"var(--notyet)",t:"Data and graphs is your weakest skill",d:SK[1]+"%, mostly gradients",btn:"Practise",or:4,go:{kind:"Core skill builder"}}];
  const fog={new:[5,8],discovering:[5,8],halfway:[8],ready:[]}[ID];
- const labs={new:[[null],[null],[],[],[],[],[null],[]],discovering:[[null],[null],[],[],[],[],[6],[]],
-  halfway:[[10],[8],[],[],[],[],[9],[]],ready:[[10],[10],[],[],[],[],[10],[]]}[ID];
+ const labs=LABBEST.map(b=>[b]);
  /* exam practice per student (made-up, but it matches what each one has done: Sam has done none) */
  const exam={new:{parts:[0,0,0,0,0,0,0,0],pct:[null,null,null,null,null,null,null,null],lastAgo:null,marked:0,fixes:0,recent:[]},
   discovering:{parts:[0,0,0,0,4,0,6,5],pct:[null,null,null,null,42,null,47,51],lastAgo:5,marked:15,fixes:3,recent:[[5,"Radioactivity · 5 parts",51],[12,"Radioactivity · 6 parts",47],[24,"Forces · 4 parts",42]]},

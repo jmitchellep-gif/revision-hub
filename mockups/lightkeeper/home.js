@@ -88,7 +88,7 @@ function taskHref(s){const slug=s.t&&window.LK_TOPIC_PAGES?LK_TOPIC_PAGES[s.t]:n
  /* a star's Star check is in its simulation where a lab section covers it (John, 24 Dec); quick checks, rating checks and stars with no lab use the question page */
  const lab=s.star&&s.kind==="Star check"&&window.COSMOS_LAB_MAP&&COSMOS_LAB_MAP[slug],sec=lab&&(lab.stars[s.star]||[])[0];
  if(sec)return `sims/${sec.file||lab.file}?route=${window.LK_ROUTE||"4PH1"}#sim=${sec.sim}&mode=check&from=${s.star}`;
- if(s.star&&(s.kind==="Star check"||s.kind==="Quick check"||s.kind==="Rating check"))return `questions/index.html?topic=${slug}#${s.star}/check`;
+ if(s.star&&(s.kind==="Star check"||s.kind==="Quick check"||s.kind==="Rating check"))return `questions/index.html?topic=${slug}#${s.star}/check${s.kind==="Quick check"?"/quick":""}`;
  return `topic/${slug}.html`}
 function openTask(s){if(window.LKT&&s.kind==="Confidence rating"){LKT.open(2,s.t);return}
  if(window.LKT&&s.kind==="Set-up"){LKT.open(1);return}
@@ -134,7 +134,7 @@ function choose(title,items){let m=$("#hkPick");if(!m){m=document.createElement(
   m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-pick-done]"))m.classList.remove("open")})}
  m.querySelector("#hkPickT").textContent=title;m.querySelector(".pick-l").innerHTML=items.map(x=>`<li><a href="${esc(x.href)}">${esc(x.n)}</a></li>`).join("");m.classList.add("open");m.querySelector("[data-pick-done]").focus()}
 const topicLinks=(hash="")=>TOPICS.map(t=>({n:t.n,href:`topic/${LK_TOPIC_PAGES[t.i]}.html${typeof hash==="function"?hash(t):hash}`}));
-const LABS=[{n:"Forces Lab",href:"sims/forces-lab.html"},{n:"Electricity Lab",href:"sims/electricity-lab.html"},{n:"Radioactivity Lab",href:"sims/radioactivity-lab.html"}];
+const LABS=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"].map(n=>({n:n+" Lab",href:"sims/"+n.toLowerCase()+"-lab.html"}));
 
 /* ---- toast, story switch, tool chest ---- */
 let tT=0;function toast(h){let t=$("#hkToast");if(!t){t=document.createElement("div");t.id="hkToast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
