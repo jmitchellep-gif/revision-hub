@@ -41,7 +41,7 @@ const STUDENTS={
   stars:["3322232223223F22","322221100000","0000000000","22310000","0000000000","00000000","3FF23322","000000000"],parts:ALLPARTS,launched:true,shutters:true,drive:0,days:[20,80],rated:true,mk:[2,1,1,1]},
  ready:{name:"Maya",cls:"10B",target:8,label:"Exam-ready",when:"Spring term",
   blurb:"Nearly every star main-sequence, seven topics finished, drives taking the ship deeper.",
-  stars:["3333333333333333","333333333333","33333F3232","33333333","3333322F22","33333333","33333333","333221100"],parts:ALLPARTS,launched:true,shutters:true,drive:3,days:[3,80],rated:true,mk:[3,3,2,3]}};
+  stars:["3333333333333333","333333333333","33333F3232","33333333","3333322F22","33333333","33333333","333221100"],parts:ALLPARTS,launched:true,shutters:true,drive:3,days:[3,80],rated:true,mk:[3,3,2,3],core:"333333333333323"}};
 /* the four on the front page and the Demo tab; Ella (evidence) is only opened by the student dashboard's Story switch */
 const ORDER=["new","discovering","halfway","ready"];
 
@@ -78,7 +78,9 @@ function pick(test){for(const t of PRI){const row=S.stars[t-1];for(let j=0;j<row
 /* ---- moments that change the student (kept until Reset) ---- */
 const API={students:STUDENTS,order:ORDER,id:ID,student:S,moment,mod:MOD};
 /* core skills (S1 Calculations, S2 Data and graphs, S3 Practical, S4 Exam technique): highest Mk reached, 0 to 3. They brighten the galaxy core (John, 16 Dec). */
-API.core=S?{mk:S.mk.slice(),level:S.mk.reduce((a,b)=>a+b,0)/12}:null;
+/* the 15 core skill stars K1-K15 (0 not started to 3 main-sequence, as on the dashboard; Maya's are the dashboard's): the core ignites when all 15 are main-sequence (25 Dec) */
+if(moment==="core"&&S){MOD.core=1;saveMod()}
+API.core=S?(()=>{const k=MOD.core?"3".repeat(15):(S.core||"").padEnd(15,"0"),ms=k.split("").filter(c=>c==="3").length;return {mk:MOD.core?[3,3,3,3]:S.mk.slice(),stars:k,ms,level:ms/15}})():null;
 if(S){
  API.launched=!!(S.launched||MOD.launched);API.shutters=!!(S.shutters||MOD.shutters);API.drive=S.drive||0;
  if(moment==="light"&&TOP){const p=pick(x=>x.st<2);if(p){const [t,j]=p;API.was=stageTJ(t,j).st;
@@ -223,7 +225,7 @@ const MOMENTS=[...(NEXT?[["jump","Jump ahead",`${STUDENTS[NEXT].name}, ${STUDENT
  ["shutters","The shutters open","The colour galaxy, for the first time",()=>"moment.html?m=shutters"],
  ["arm","Finish a topic","Every star lit: it earns a space image",()=>{const t=unfinished();return `map.html?moment=arm&celebrate=waveflare&arm=${t}#topic-${t}`}],
  ["master","Master a topic","Every star Main-sequence: it earns the topic's book",()=>{const t=unmastered();return `map.html?moment=master&bright=${t}&celebrate=waveflare&arm=${t}&then=${encodeURIComponent("book-open.html?arm="+t+"&open=1")}#topic-${t}`}],
- ["core","The core ignites","All 15 core stars Main-sequence",()=>"map.html?const=all&celebrate=core"],
+ ["core","The core ignites","All 15 core stars Main-sequence",()=>"map.html?moment=core&const=all&celebrate=core"],
  ["book","Open a reward book","A book earned along the way",()=>"book-open.html"]];
 
 const css=`.lkd-pill{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:900;display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;padding:12px 6px;min-width:30px;border-radius:10px 0 0 10px;border:1px solid var(--change-edge);border-right:0;background:var(--change);color:var(--ink);font:700 16px/1.2 "Nunito Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)}
