@@ -5,7 +5,7 @@
    It never changes a star, a mark or a rating. Make a test (exams.js) reads covered(). The website column is worked out from results and can't be changed here. */
 window.StudentSchool = (function () {
   'use strict';
-  var S = Stu, I = Art.icon, WORD = { none: 'Not started', started: 'Started', finished: 'Finished' }, put = {}, from = 'home', was = null;
+  var S = Stu, I = Art.icon, WORD = { none: 'Not started', started: 'Started', finished: 'Finished' }, put = {}, from = '';
   function esc(t) { return QText.esc(String(t)); }
   function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function today() { return iso(new Date()); }
@@ -54,7 +54,7 @@ window.StudentSchool = (function () {
       (on === 'started' ? '<div class="sc-ks"><h3>Key ideas covered<span>' + l.length + ' of ' + S.starsOf(t).length + '</span></h3><div class="x-chs">' + S.starsOf(t).map(function (s) { var y = l.indexOf(s.id) >= 0; return '<button class="x-ch" data-sc="idea" data-t="' + t + '" data-k="' + s.id + '" aria-pressed="' + y + '">' + (y ? I('tick') : '') + '<span>' + esc(S.name(s.id)) + '</span></button>'; }).join('') + '</div></div>' : '') + '</li>';
   }
   function page(t) {
-    var M = TopicMap.data().topics, back = { exams: ['Exams', '#exams/test'], map: ['Map', was || '#map'], home: ['Home', '#home'] }[from];
+    var M = TopicMap.data().topics, back = /^#exams/.test(from) ? ['Exams', '#exams/test'] : /^#map/.test(from) ? ['Map', from] : ['Home', '#home'];
     if (S.TOPICS[t] && t) setTimeout(function () { var r = document.getElementById('sc-' + t); if (r) r.scrollIntoView({ block: 'nearest' }); });
     return '<main class="dsh r-pg x-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="' + back[1] + '">' + I('back') + back[0] + '</a><h1>Covered in school</h1></div></div>' +
       '<section class="r-main x-main x-solo sc-m"><div class="sc-h" aria-hidden="true"><span>Topic</span><span>In school</span><span>Started on</span><span>Finished on</span><span>On this website</span></div><ul>' +
@@ -85,6 +85,7 @@ window.StudentSchool = (function () {
     var r = b.closest('.sc-rw'), f = r.querySelector('[data-sc=from]'), g = r.querySelector('[data-sc=to]'), o = of(t); if (g) { g.min = o.from || ''; f.max = o.to || today(); }
   });
   document.addEventListener('focusout', function (e) { var b = e.target; if (b.matches && b.matches('input[data-sc]')) b.value = (of(+b.dataset.t) || {})[b.dataset.sc] || ''; });
-  addEventListener('hashchange', function (e) { var h = (e.oldURL.split('#')[1] || ''); if (/^#school/.test(location.hash) && !/^school/.test(h)) { from = /^exams/.test(h) ? 'exams' : /^map/.test(h) ? 'map' : 'home'; was = from === 'map' ? '#' + h : null; } }, true);
+  function came() { if (!/^#school/.test(location.hash)) from = location.hash; }     // where Back goes: the page before this one
+  addEventListener('hashchange', came); came();
   return { page: page, line: line, covered: covered, state: state };
 })();
