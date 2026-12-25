@@ -590,5 +590,26 @@
   const who = document.getElementById('who'), LS = window.LK_STUDENT;
   const ME = DEMO || (LS && LS.student);
   if (who && ME) who.innerHTML = '<span>' + esc(ME.name) + '</span>' + (ME.target ? '<span>Target ' + ME.target + '</span>' : '');
+  /* Feedback (docs/hub.md, "Feedback"): the box names what is on screen, with the question's own numbers (its id and seed),
+     so a teacher can find it. Never what the student answered. */
+  if (window.CosmosFeedback) {
+    const plain = t => String(t || '').replace(/[⟦⟧]/g, '').replace(/<[^>]+>/g, '');
+    CosmosFeedback.here(() => {
+      const it = S && S.items && S.items[S.i];
+      if (S && S.mode === 'star') {
+        const k = S.star, part = S.sub === 'learn' ? 'Learn' : 'Star check', at = k.id + '/' + (S.sub === 'learn' ? 'learn' : 'check');
+        if (it) return { about: 'question', item: it.id + '#' + it.seed, name: k.id + ' ' + k.name + ', ' + part + ', question ' + (S.i + 1) + ': ' + plain(it.stem) };
+        return { about: 'page', item: at, name: k.id + ' ' + k.name + ', ' + part };
+      }
+      if (!S || !S.rung) return null;
+      const r = S.rung, part = S.mode === 'test' ? 'Test' : STEPS[S.step], at = r.id + '/' + (S.mode === 'test' ? 'test' : 'learn/' + (S.step + 1));
+      if (it && (S.mode === 'test' || S.step >= 2)) return { about: 'question', item: at + '/' + (S.i + 1) + '#' + plain(it.stem).slice(0, 60), name: r.name + ', ' + part + ', question ' + (S.i + 1) + ': ' + plain(it.stem) };
+      return { about: 'page', item: at, name: r.name + ', ' + part };
+    });
+    const FB = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>Feedback</span>';
+    // laptops: in the top bar beside the name; phones have no room there, so it is the last line of the page, as on the student pages
+    if (who) who.insertAdjacentHTML('afterbegin', '<button type="button" class="fbtop" data-feedback>' + FB + '</button>');
+    const wrap = document.querySelector('.wrap'); if (wrap) wrap.insertAdjacentHTML('afterend', '<footer class="fbend"><button type="button" class="fbtop" data-feedback>' + FB + '</button></footer>');
+  }
   route();
 })();

@@ -342,3 +342,14 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .copts.vals.row.nums .copt .cmk{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
 /* the Star check on laptops: the question line starts below Stop, so Stop never sits on it */
 @media (min-width:761px){ .tbox:has(>.btn.stop) .qitem .qside>.count{min-height:40px;display:flex;align-items:center;padding-right:110px} }
+
+/* Feedback, in the top bar beside the student's name (feedback.js does the rest) */
+.top .who .fbtop{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 12px;border:1px solid var(--dash-bar-line);border-radius:999px;background:none;color:var(--dash-bar-ink);font:inherit;cursor:pointer}
+.top .who .fbtop:hover,.top .who .fbtop:focus-visible,.fbend .fbtop:hover,.fbend .fbtop:focus-visible{border-color:var(--dash-now-dot);outline:none}
+.top .who .fbtop .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.top .who>span{white-space:nowrap}
+.top .who .fbtop span{border:0;padding:0}
+.fbend{display:none}
+.fbend .fbtop{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:5px 16px;border:1px solid var(--dash-bar-line);border-radius:999px;background:none;color:var(--dash-bar-ink);font:inherit;font-size:var(--fs-body,16px);cursor:pointer}
+.fbend .fbtop .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+@media (max-width:600px){.top .who .fbtop{display:none}.fbend{display:block;text-align:center;padding:16px 0 24px}}
