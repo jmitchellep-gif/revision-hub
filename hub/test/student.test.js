@@ -79,7 +79,8 @@ const { chromium } = require('playwright'), assert = require('assert');
 
   /* the planner and a quiz left half way, kept in a tab of their own: one row a student */
   const kept = () => p.evaluate(w => { FakeGoogle.beforeCall(); const s = FakeGoogle.sheet('Planner'); return s ? s.rows.slice(1).filter(r => r[0].startsWith(w)).map(r => r[2]) : []; }, who);
-  await step('planner', async () => { await ev(() => { location.hash = 'plan/goals'; }); await W(300); await f().click('[data-pl=goal][data-k=phys][data-n="15"]'); await ev(() => Run.start({ type: 'check', star: 'S57' })); await f().waitForSelector('.card .act'); await answer(false); await W(100); await ev(() => document.querySelector('.act .gold').click()); await W(100);
+  await step('planner', async () => { await ev(() => { location.hash = 'plan/goals'; }); await W(300); await f().click('[data-pl=goal][data-k=phys][data-n="15"]'); await ev(() => Run.start({ type: 'check', star: 'S57' })); await f().waitForSelector('.card .act');
+    for (let k = 0; k < 4 && await ev(() => Run.now().pos === 0); k++) { await answer(false); await W(100); await ev(() => { const g = document.querySelector('.act .gold:not([disabled])'); if (g) g.click(); }); await W(100); }      // the first question may have two parts
     await f().goto(S + 'hub/start.html'); await W(1500); }, 0);
   assert.equal((await kept()).length, 1); assert.doesNotMatch((await kept())[0], /"resp":\{"/); const half = await ev(() => { const r = Run.all()[0]; return [r.star, r.pos, r.steps.length]; }); assert.deepEqual(half.slice(0, 2), ['S57', 1]);
   await wipe(); await again(); assert.deepEqual(await ev(() => { const r = Run.all()[0]; return [r.star, r.pos, r.steps.length]; }), half); assert.equal(await ev(() => Stu.mine.plan.goals.phys), 15);
