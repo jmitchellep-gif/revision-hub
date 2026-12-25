@@ -181,7 +181,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
   /* ---- S1.11 rearranging with squares and roots ---- */
   // KE = ½ × m × v² and v² = u² + (2 × a × s), from the 4PH1 equation sheet
   C['S1.11'] = {
-    id: 'S1.11', name: 'Squares and roots', point: 'S1.11',
+    id: 'S1.11', name: 'Squares, roots and ratios', point: 'S1.11',
     T: {
       keM(r) {
         const m = pick(r, [0.5, 2, 4, 5, 10, 50, 800]), v = pick(r, [2, 3, 4, 5, 6, 10, 20]), E = sf(0.5 * m * v * v, 6);
@@ -200,6 +200,18 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         if (!typable(s) || !dp2(s)) return this.v2v(r);
         return { key: 'v2' + [u, a, v].join(), group: 'V2', id: 'S1.11-v2-v', type: 'num', stem: '⟦v² = u² + (2 × a × s)⟧. Find v when ⟦u = ' + num(u) + ' m/s⟧, ⟦a = ' + num(a) + ' m/s²⟧ and ⟦s = ' + num(s) + ' m⟧.',
           unit: 'm/s', answer: v, say: '', work: [['v²', 'u² + (2 × a × s)'], ['v²', num(u) + '² + (2 × ' + num(a) + ' × ' + num(s) + ')'], ['v', '√(' + num(u) + '² + (2 × ' + num(a) + ' × ' + num(s) + '))'], ['v', num(v) + ' m/s']] };
+      },
+      gasT(r) {   // a ratio equation: p₁ ÷ T₁ = p₂ ÷ T₂, temperatures in kelvin
+        const p1 = pick(r, [100, 120, 150, 200]), T1 = pick(r, [250, 300, 320, 400]), k = pick(r, [1.5, 2, 0.5, 1.2, 0.75]), p2 = sf(p1 * k, 6), T2 = sf(T1 * k, 6);
+        if (!dp2(p2) || !dp2(T2) || sf(p2, 3) !== p2 || sf(T2, 3) !== T2) return this.gasT(r);
+        return { key: 'gT' + [p1, T1, k].join(), group: 'gas', id: 'S1.11-gas-T', type: 'num', stem: '⟦p₁ ÷ T₁ = p₂ ÷ T₂⟧. Find T₂ when ⟦p₁ = ' + num(p1) + ' kPa⟧, ⟦T₁ = ' + num(T1) + ' K⟧ and ⟦p₂ = ' + num(p2) + ' kPa⟧.',
+          unit: 'K', answer: T2, say: '', work: [['p₁ ÷ T₁', 'p₂ ÷ T₂'], [num(p1) + ' ÷ ' + num(T1), num(p2) + ' ÷ T₂'], ['T₂', '(' + num(p2) + ' × ' + num(T1) + ') ÷ ' + num(p1)], ['T₂', num(T2) + ' K']] };
+      },
+      gasP(r) {
+        const p1 = pick(r, [100, 120, 150, 200]), T1 = pick(r, [250, 300, 320, 400]), k = pick(r, [1.5, 2, 0.5, 1.2, 0.75]), p2 = sf(p1 * k, 6), T2 = sf(T1 * k, 6);
+        if (!dp2(p2) || !dp2(T2) || sf(p2, 3) !== p2 || sf(T2, 3) !== T2) return this.gasP(r);
+        return { key: 'gP' + [p1, T1, k].join(), group: 'gas', id: 'S1.11-gas-p', type: 'num', stem: '⟦p₁ ÷ T₁ = p₂ ÷ T₂⟧. Find p₂ when ⟦p₁ = ' + num(p1) + ' kPa⟧, ⟦T₁ = ' + num(T1) + ' K⟧ and ⟦T₂ = ' + num(T2) + ' K⟧.',
+          unit: 'kPa', answer: p2, say: '', work: [['p₁ ÷ T₁', 'p₂ ÷ T₂'], [num(p1) + ' ÷ ' + num(T1), 'p₂ ÷ ' + num(T2)], ['p₂', '(' + num(p1) + ' ÷ ' + num(T1) + ') × ' + num(T2)], ['p₂', num(p2) + ' kPa']] };
       },
       which(r) {
         if (r() < 0.5) return choice(r, 'S1.11-which', 'Rearrange ⟦KE = ½ × m × v²⟧ to make v the subject.',
@@ -397,7 +409,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
 
   /* ---- S1.5 percentages and efficiency ---- */
   C['S1.5'] = {
-    id: 'S1.5', name: 'Percentages and efficiency', point: 'S1.5',
+    id: 'S1.5', name: 'Percentages, ratios and efficiency', point: 'S1.5',
     T: {
       eff(r) {
         const tot = pick(r, [200, 400, 500, 800, 1000, 2000]), pc = pick(r, [20, 25, 40, 60, 75, 80, 90]), use = sf(tot * pc / 100, 6);
@@ -413,6 +425,12 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         const [a, b] = pick(r, [[2, 2.5], [4, 5], [20, 23], [50, 60], [8, 6], [40, 30], [5, 4], [25, 30]]), up = b > a, pc = sf(Math.abs(b - a) / a * 100, 6), w = up ? 'rise' : 'fall';
         return typed('S1.5-change', 'A current goes from ⟦' + num(a) + ' A⟧ to ⟦' + num(b) + ' A⟧. Find the percentage ' + w + '.', '%', pc,
           [[w, (up ? '(new − old)' : '(old − new)') + ' ÷ old × 100%'], [w, '(' + (up ? num(b) + ' − ' + num(a) : num(a) + ' − ' + num(b)) + ') ÷ ' + num(a) + ' × 100%'], [w, num(pc) + '%']], { key: 'c' + a + b });
+      },
+      ratio(r) {   // a ratio in the form n : 1
+        const [A, B, unit] = pick(r, [['Wire P carries', 'and wire Q', 'A'], ['Car P moves at', 'and car Q at', 'm/s'], ['Block P has a mass of', 'and block Q', 'kg'], ['Lamp P has', 'and lamp Q', 'V']]);
+        const [a, b] = pick(r, [[6, 2], [1.5, 0.5], [12, 4], [10, 2.5], [4.5, 1.5], [20, 8], [9, 6], [7, 2]]), n = sf(a / b, 6);
+        return typed('S1.5-ratio', A + ' ⟦' + num(a) + ' ' + unit + '⟧ ' + B + ' ⟦' + num(b) + ' ' + unit + '⟧. Find n in P : Q = n : 1.', '', n,
+          [['ratio', num(a) + ' ÷ ' + num(b)], ['ratio', num(n) + ' : 1']], { key: 'ra' + a + b, group: 'ratio' });
       }
     }
   };
@@ -437,6 +455,11 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         if (!typable(V)) return this.cube(r);
         return typed('S1.6-vol', (a === b && b === c ? 'A cube has sides of ⟦' + num(a) + ' m⟧.' : 'A block measures ⟦' + num(a) + ' m⟧ by ⟦' + num(b) + ' m⟧ by ⟦' + num(c) + ' m⟧.') + ' Find its volume.', 'm³', V,
           [['V', num(a) + ' × ' + num(b) + ' × ' + num(c)], ['V', num(V) + ' m³']], { key: 'v' + a + b + c });
+      },
+      surf(r) {   // surface area of a cube: six square faces
+        const [x, u] = pick(r, [[2, 'cm'], [3, 'cm'], [5, 'cm'], [10, 'cm'], [0.5, 'm'], [0.2, 'm'], [1.5, 'm'], [4, 'cm']]), f = sf(x * x, 6), A = sf(6 * f, 6);
+        return typed('S1.6-surf', 'A cube has sides of ⟦' + num(x) + ' ' + u + '⟧. Find its total surface area.', u + '²', A,
+          [['one face', num(x) + ' × ' + num(x)], ['one face', num(f) + ' ' + u + '²'], ['surface area', '6 × ' + num(f)], ['surface area', num(A) + ' ' + u + '²']], { key: 'sa' + x + u });
       }
     }
   };
@@ -571,13 +594,18 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
 
   /* ---- S1.19 show-that answers, and a mean to the readings' decimal places ---- */
   C['S1.19'] = {
-    id: 'S1.19', name: 'Show that, and means', point: 'S1.19',
+    id: 'S1.19', name: 'Show that, means and readings', point: 'S1.19',
     T: {
       show(r) {   // a show-that answer is given to one more figure than the value to show
         const [shown, calc, unit, right, cut, q] = pick(r, [[0.4, 0.4167, 'A', '0.42', '0.41', 'the current'], [3, 2.857, 'm/s', '2.9', '2.8', 'the speed'], [50, 48.6, 'N', '49', '48', 'the force'], [1.5, 1.4583, 'm', '1.46', '1.45', 'the height'], [6, 6.25, 'W', '6.3', '6.2', 'the power']]);
         const stem = 'Show that ' + q + ' is about ' + num(shown) + ' ' + unit + '. Your calculator shows ' + num(calc) + '. What do you write?';
         const opts = [[right + ' ' + unit, ''], [num(shown) + ' ' + unit, 'That only copies the value you were asked to show'], [cut + ' ' + unit, 'Round, don\'t just cut off the last figures']];
         return Object.assign(choice(r, 'S1.19-show', stem, opts, 'Give one more significant figure than the value you were asked to show.'), { key: 'sh' + shown });
+      },
+      read(r) {   // a reading is written with every figure the instrument shows, trailing zeros included
+        const [inst, shows, unit, cut, more] = pick(r, [['A balance', '12.40', 'g', '12.4', '12.400'], ['A stopwatch', '3.50', 's', '3.5', '3.500'], ['A voltmeter', '6.0', 'V', '6', '6.00'], ['An ammeter', '0.20', 'A', '0.2', '0.200'], ['A digital thermometer', '25.0', '°C', '25', '25.00'], ['A balance', '8.30', 'g', '8.3', '8.300']]);
+        const opts = [[shows + ' ' + unit, 'Every figure on the display is part of the reading, zeros too'], [cut + ' ' + unit, 'Dropping the last 0 hides how precisely it was measured'], [more + ' ' + unit, 'That adds a figure the display never showed']];
+        return Object.assign(choice(r, 'S1.19-read', inst + ' shows ⟦' + shows + '⟧. How do you write the reading?', opts, ''), { key: 'rd' + shows + unit, group: 'read' });
       },
       mean(r) {
         const set = pick(r, [[2.4, 2.6, 2.6], [1.3, 1.5, 1.5], [3.2, 3.5, 3.4], [12.1, 12.4, 12.3], [0.52, 0.55, 0.57], [4.6, 4.9, 4.8], [2.1, 2.2, 2.4], [8.4, 8.9, 8.6]]), dp = (String(set[0]).split('.')[1] || '').length;
@@ -595,12 +623,12 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
      Each question template has a level (1 recall, 2 apply, 3 stretch), so the star rules' mix for the student's target grade sets how many of each. */
   const LEVEL = {
     'S1.1': { unit: 1, means: 1 }, 'S1.2': { which: 2, need: 1 }, 'S1.3': { unit: 2, twoQ: 2, twoIR: 3, twoRho: 3 },
-    'S1.4': { one: 1, two: 2 }, 'S1.5': { eff: 1, useful: 2, change: 3 }, 'S1.6': { tri: 1, cube: 1, rectP: 2 }, 'S1.7': { findN: 2, crit: 2, findR: 3 },
+    'S1.4': { one: 1, two: 2 }, 'S1.5': { eff: 1, ratio: 1, useful: 2, change: 3 }, 'S1.6': { tri: 1, cube: 1, surf: 2, rectP: 2 }, 'S1.7': { findN: 2, crit: 2, findR: 3 },
     'S1.8': { dGPE: 2, dKE: 3, steps: 3 }, 'S1.9': { shows: 2 },
     'S1.13': { toBase: 1, toBase2: 1, fromBase: 2, tiny: 2 }, 'S1.14': { mA: 1, minQ: 1, kHz: 2, kJmin: 2, kelvin: 3 }, 'S1.15': { howMany: 1, area: 2, kNcm: 3, gcm: 3 },
     'S1.16': { write: 1, read: 1, calc: 2 }, 'S1.17': { sensible: 2, estimate: 3 },
-    'S1.18': { round: 1, count: 1, calc: 2, data: 2 }, 'S1.19': { mean: 2, show: 3 },
- 'S1.10': { find: 1, find2: 1, which: 1, three: 2 }, 'S1.11': { keM: 2, which: 2, keV: 3, v2v: 3 }, 'S1.12': { suvV: 2, which: 3, suvU: 3, suvT: 3, v2s: 3 } };
+    'S1.18': { round: 1, count: 1, calc: 2, data: 2 }, 'S1.19': { read: 1, mean: 2, show: 3 },
+ 'S1.10': { find: 1, find2: 1, which: 1, three: 2 }, 'S1.11': { keM: 2, which: 2, gasP: 2, gasT: 3, keV: 3, v2v: 3 }, 'S1.12': { suvV: 2, which: 3, suvU: 3, suvT: 3, v2s: 3 } };
   /** n questions: counts = how many at each level [1, 2, 3]; a level with no templates passes its places on to the next */
   /** one question with its own seed, so the version a student saw can be made again: saved as "S1.10-three#48213" */
   function seeded(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -646,8 +674,8 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
       const most = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0], ks = Object.keys(C[p].T);
       for (let tries = 0; tries < 100; tries++) {
         const k = ks[Math.floor(r() * ks.length)], it = make(p, k, r);
-        const lv = (LEVEL[p] || {})[k] || 2, same = out.findIndex(x => ptOf(x) === most && x.lv === lv);
-        if (same < 0 && o.hardFirst && tries < 90) continue;   // a star that keeps its mix exactly swaps like for like (easy for easy)
+        const lv = (LEVEL[p] || {})[k] || 2, at = out.findIndex(x => ptOf(x) === most && x.lv === lv), same = at >= 0 ? at : out.findIndex(x => tally[ptOf(x)] > 1 && x.lv === lv);   // like for like, from the point asked most or else any point asked twice
+        if (same < 0 && tries < 90) continue;   // a star that keeps its mix exactly swaps like for like (easy for easy)
         let gone = same >= 0 ? same : out.findIndex(x => ptOf(x) === most);
         if (seenIt(it)) continue;
         if (o.hardFirst && it.group && out.some((x, i) => i !== gone && x.group === it.group)) continue;   // the swap keeps each fact to one question

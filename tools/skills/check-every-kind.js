@@ -3,7 +3,7 @@
 //   node tools/skills/check-every-kind.js
 const { chromium } = require('playwright');
 const B = (process.env.SKILLS_BASE || 'http://localhost:8766/mockups/lightkeeper/skills/') + 'index.html';
-const ALL = { K7: ['S2.1', 'S2.2', 'S2.3', 'S2.4'], K8: ['S2.5', 'S2.6', 'S2.7', 'S2.8'], K9: ['S2.9', 'S2.10', 'S2.11'], K10: ['S2.12', 'S2.13', 'S2.14'], K11: ['S4.1', 'S4.2', 'S4.3'], K12: ['S4.4', 'S4.5', 'S4.6'], K15: ['S4.7', 'S4.8', 'S4.9'], K13: ['S3.1', 'S3.2', 'S3.3'], K14: ['S3.4', 'S3.5', 'S3.6'] };
+const ALL = { K1: ['S1.1', 'S1.2', 'S1.3'], K2: ['S1.4', 'S1.5', 'S1.6', 'S1.7', 'S1.8', 'S1.9'], K3: ['S1.10', 'S1.11', 'S1.12'], K4: ['S1.13', 'S1.14', 'S1.15'], K5: ['S1.16', 'S1.17'], K6: ['S1.18', 'S1.19'], K7: ['S2.1', 'S2.2', 'S2.3', 'S2.4'], K8: ['S2.5', 'S2.6', 'S2.7', 'S2.8'], K9: ['S2.9', 'S2.10', 'S2.11'], K10: ['S2.12', 'S2.13', 'S2.14'], K11: ['S4.1', 'S4.2', 'S4.3'], K12: ['S4.4', 'S4.5', 'S4.6'], K15: ['S4.7', 'S4.8', 'S4.9'], K13: ['S3.1', 'S3.2', 'S3.3'], K14: ['S3.4', 'S3.5', 'S3.6'] };
 const RIGHT = !!process.env.RIGHT;
 const GROW = (process.env.GROW || 'K11,K12,K15,K13,K14').split(','), CHECK = (process.env.CHECK || 'K11,K12,K15,K13,K14').split(',');   // stars held to "the panel never grows" and walked in the Star check too
 const STARS = process.env.STARS ? Object.fromEntries(process.env.STARS.split(',').map(k => [k, ALL[k]])) : ALL;   // STARS=K11,K12 SEEDS=12 SIZES='[[1180,640]]' to look harder at a few

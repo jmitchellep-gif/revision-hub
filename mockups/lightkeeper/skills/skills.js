@@ -189,10 +189,17 @@
     const m = document.getElementById('main'), rung = S.rung;
     const cr = document.getElementById('homeCrumb'); if (cr) cr.nextSibling.textContent = S.mode === 'star' ? ' › Core skills › ' + ((S.star || {}).skill || 'Calculations') : ' › Core skills › Drawing graphs';
     m.innerHTML = S.mode === 'star' ? starHead(S.star) + (S.sub === 'learn' ? starLearn(S.star) : starCheck(S.star)) : head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
-    fitFigs(); capFigs();
+    fitFigs(); capFigs(); fitWork();
     const f = m.querySelector('input.tx'); if (f && !f.disabled) f.focus();
     else { const nx = m.querySelector('[data-act=nextq]'); if (nx) nx.focus({ preventScroll: true }); }   // Enter again goes to the next question
     backHome();
+  }
+  /* Worked lines never break (equations stay on one line), so a working too wide for the feedback column is set a little smaller, down to 15px. */
+  function fitWork() {
+    document.querySelectorAll('#main .fbw .work').forEach(w => {
+      w.style.fontSize = '';
+      for (let px = parseFloat(getComputedStyle(w).fontSize); px > 15 && [...w.querySelectorAll('.wr')].some(e => e.getBoundingClientRect().right > w.closest('.fbw').getBoundingClientRect().right + 1); px--) w.style.fontSize = (px - 1) + 'px';
+    });
   }
   /* A figure shrunk to fit a narrow screen keeps its text readable: --gs is how much it was shrunk, and the CSS sizes its text to make up for it. */
   function fitFigs() {
@@ -257,7 +264,7 @@
     });
     if (changed) fitFigs();
   }
-  window.addEventListener('resize', () => { fitFigs(); capFigs(); });
+  window.addEventListener('resize', () => { fitFigs(); capFigs(); fitWork(); });
   document.addEventListener('toggle', fitFigs, true);
 
   /* ---- Learn ---- */
