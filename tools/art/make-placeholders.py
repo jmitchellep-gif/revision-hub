@@ -222,31 +222,31 @@ def main():
     ground = 640
 
     # --- launch stills (1344 x 756) ---
-    def pad_scene(name, catch=False):
+    def pad_scene(name, catch=False, ground=ground, rh=440):
         pc = Pic(W, H)
         pc.line([(0, ground), (W, ground)])
         if not catch:
-            tower(pc, 700, ground, 470, 34, arms_at=300, arm_len=40, side=-1)
-            rocket_outline(pc, 640, ground - 440, ground - 20, 38)
+            tower(pc, 700, ground, rh + 30, 34, arms_at=ground - rh * 0.77, arm_len=40, side=-1)
+            rocket_outline(pc, 640, ground - rh, ground - 20, 38 * rh / 440)
             pc.rect(600, ground - 20, 680, ground)
         else:
-            tower(pc, 700, ground, 470, 34, arms_at=230, arm_len=60, side=-1)
+            tower(pc, 700, ground, 470, 34, arms_at=ground - 410, arm_len=60, side=-1)
             # booster alone, held by the arms
             hw = 19
-            pc.line([(640 - hw, 210), (640 + hw, 210), (640 + hw, 470), (640 - hw, 470)], closed=True)
+            pc.line([(640 - hw, ground - 430), (640 + hw, ground - 430), (640 + hw, ground - 170), (640 - hw, ground - 170)], closed=True)
             pc.rect(600, ground - 20, 680, ground)
         pc.save(name, at=(W / 2, 96))
 
-    pad_scene("rocket/l1-pad-dusk.jpg")
+    pad_scene("rocket/l1-pad-dusk.jpg", ground=540, rh=330)
     pad_scene("rocket/l2-ready.jpg")
     pad_scene("rocket/l5-booster-landing.jpg", catch=True)
 
     pc = Pic(W, H)
     pc.line([(0, ground), (W, ground)])
     tower(pc, 700, ground, 470, 34)
-    rocket_outline(pc, 640, 70, 490, 38)
-    flame(pc, 640, 492, 46, 130)
-    pc.save("rocket/l3-liftoff.jpg", at=(555, 96))
+    rocket_outline(pc, 640, 130, 540, 38)
+    flame(pc, 640, 542, 46, 92)
+    pc.save("rocket/l3-liftoff.jpg", at=(W / 2, 64))
 
     # draw tilted rockets by rotating a small transparent layer
     def tilted(draw_fn, w, h, angle, at):
@@ -256,9 +256,9 @@ def main():
         pc.im.alpha_composite(img, (int(at[0] * S - img.width / 2), int(at[1] * S - img.height / 2)))
     pc = Pic(W, H)
     pc.ellipse(W / 2, H + 2600, 3000, 2650, a0=250, a1=290)
-    tilted(lambda L: rocket_outline(L, 40, 10, 250, 32, ring=False), 80, 260, -35, (780, 260))
+    tilted(lambda L: rocket_outline(L, 40, 10, 250, 32, ring=False), 80, 260, -35, (740, 250))
     lay_booster = lambda L: L.line([(30, 10), (60, 10), (60, 230), (30, 230)], closed=True)
-    tilted(lay_booster, 90, 240, -35, (590, 470))
+    tilted(lay_booster, 90, 240, -35, (575, 520))
     pc.save("rocket/l4-staging.jpg", at=(W / 2, 96))
 
     pc = Pic(W, H)
@@ -267,17 +267,17 @@ def main():
     pc.save("rocket/l7-to-the-galaxy.jpg", at=(W / 2, 96))
 
     # --- big moments (moment.html GEN) ---
-    pc = Pic(W, H); galaxy(pc, W / 2, H / 2, 300); star(pc, W / 2 + 150, H / 2 - 40, 14)
+    pc = Pic(W, H); galaxy(pc, W / 2, H / 2 + 20, 170); star(pc, W / 2 + 85, H / 2 - 5, 12)
     pc.save("moments/first-star.jpg", at=(W / 2, 96))
-    pc = Pic(W, H); pc.ellipse(W / 2, H / 2, 120, 70); pc.ellipse(W / 2, H / 2, 260, 150)
+    pc = Pic(W, H); pc.ellipse(W / 2, H / 2 + 20, 75, 45); pc.ellipse(W / 2, H / 2 + 20, 160, 95)
     pc.save("moments/core.jpg", at=(W / 2, 96))
-    pc = Pic(W, H); galaxy(pc, W / 2, H / 2, 320)
-    for i in range(14):
+    pc = Pic(W, H); galaxy(pc, W / 2, H / 2 + 20, 170)
+    for i in range(12):
         a = i * 2.4
-        star(pc, W / 2 + math.cos(a) * (60 + 18 * i), H / 2 + math.sin(a) * (30 + 9 * i), 8)
+        star(pc, W / 2 + math.cos(a) * (35 + 11 * i), H / 2 + 20 + math.sin(a) * (18 + 6 * i), 7)
     pc.save("moments/all-lit.jpg", at=(W / 2, 96))
     pc = Pic(W, H)
-    for (x, y, r, rot) in ((360, 260, 130, -20), (900, 220, 90, 30), (720, 520, 150, 10), (1150, 560, 70, -40)):
+    for (x, y, r, rot) in ((590, 290, 80, -20), (770, 250, 60, 30), (700, 470, 95, 10), (560, 520, 45, -40)):
         galaxy(pc, x, y, r, rot=rot)
     pc.save("moments/all-main.jpg", at=(W / 2, 96))
 
@@ -294,19 +294,19 @@ def main():
     # --- rocket part pictures (pop-ups) ---
     parts = {
         "booster-engines": lambda p, w, h: [p.line([(x - 26, 120), (x + 26, 120), (x + 44, 260), (x - 44, 260)], closed=True) for x in (w / 2 - 110, w / 2, w / 2 + 110)],
-        "booster-tanks": lambda p, w, h: (p.rect(w / 2 - 70, 60, w / 2 + 70, h - 60), p.line([(w / 2 - 70, h / 2), (w / 2 + 70, h / 2)])),
+        "booster-tanks": lambda p, w, h: (p.rect(w / 2 - 70, 90, w / 2 + 70, h - 40), p.line([(w / 2 - 70, h / 2), (w / 2 + 70, h / 2)])),
         "grid-fins-legs": lambda p, w, h: (p.rect(w / 2 - 90, 90, w / 2 + 90, h - 90), [p.line([(w / 2 - 90 + 45 * i, 90), (w / 2 - 90 + 45 * i, h - 90)]) for i in range(1, 4)], [p.line([(w / 2 - 90, 90 + (h - 180) * j / 4), (w / 2 + 90, 90 + (h - 180) * j / 4)]) for j in range(1, 4)]),
         "staging-ring": lambda p, w, h: (p.ellipse(w / 2, h / 2 - 40, 150, 34), p.ellipse(w / 2, h / 2 + 40, 150, 34, a0=0, a1=180), p.line([(w / 2 - 150, h / 2 - 40), (w / 2 - 150, h / 2 + 40)]), p.line([(w / 2 + 150, h / 2 - 40), (w / 2 + 150, h / 2 + 40)])),
         "vacuum-engines": lambda p, w, h: [p.line([(x - 20, 90), (x + 20, 90), (x + 70, 290), (x - 70, 290)], closed=True) for x in (w / 2 - 80, w / 2 + 80)],
-        "upper-tanks": lambda p, w, h: (p.rect(w / 2 - 70, 50, w / 2 + 70, h - 50), p.line([(w / 2 - 70, h * 0.55), (w / 2 + 70, h * 0.55)])),
+        "upper-tanks": lambda p, w, h: (p.rect(w / 2 - 70, 90, w / 2 + 70, h - 40), p.line([(w / 2 - 70, h * 0.55), (w / 2 + 70, h * 0.55)])),
         "star-tracker-wheels": lambda p, w, h: (p.rect(w / 2 - 80, h / 2 - 50, w / 2 + 40, h / 2 + 50), p.ellipse(w / 2 + 80, h / 2, 40, 40)),
-        "life-support": lambda p, w, h: (p.rect(w / 2 - 130, h / 2 - 70, w / 2 + 20, h / 2 + 90), p.rect(w / 2 + 50, h / 2 - 110, w / 2 + 110, h / 2 + 90)),
+        "life-support": lambda p, w, h: (p.rect(w / 2 - 130, h / 2 - 40, w / 2 + 20, h / 2 + 130), p.rect(w / 2 + 50, h / 2 - 70, w / 2 + 110, h / 2 + 130)),
         "power-system": lambda p, w, h: (p.rect(w / 2 - 150, h / 2 - 60, w / 2 + 150, h / 2 + 60), p.line([(w / 2, h / 2 - 60), (w / 2, h / 2 + 60)])),
         "flight-computer": lambda p, w, h: (p.rect(w / 2 - 110, h / 2 - 80, w / 2 + 110, h / 2 + 80), p.rect(w / 2 - 80, h / 2 - 50, w / 2 + 80, h / 2 + 20)),
         "camera-spectrometer": lambda p, w, h: (p.rect(w / 2 - 120, h / 2 - 60, w / 2 + 40, h / 2 + 60), p.ellipse(w / 2 + 90, h / 2, 50, 50)),
         "gold-mirror": lambda p, w, h: (p.line([(w / 2 - 180, h / 2 - 40), (w / 2 + 140, h / 2 - 40), (w / 2 + 140, h / 2 + 40), (w / 2 - 180, h / 2 + 40)], closed=True), p.ellipse(w / 2 + 140, h / 2, 14, 40)),
         "radiation-shielding": lambda p, w, h: [p.ellipse(w / 2, h + 260, 260 + 30 * i, 420 + 30 * i, a0=235, a1=305) for i in range(3)],
-        "window-shutters": lambda p, w, h: (p.line(rounded(w / 2 - 90, 50, w / 2 + 90, h - 50, 50), closed=True), p.line([(w / 2, 50), (w / 2, h - 50)]), p.line([(w / 2 - 90, h / 2), (w / 2 + 90, h / 2)])),
+        "window-shutters": lambda p, w, h: (p.line(rounded(w / 2 - 80, 110, w / 2 + 80, h - 30, 45), closed=True), p.line([(w / 2, 110), (w / 2, h - 30)]), p.line([(w / 2 - 80, (h + 80) / 2), (w / 2 + 80, (h + 80) / 2)])),
         "solar-dish": lambda p, w, h: [p.rect(w / 2 - 160 + 110 * i, h / 2 - 50, w / 2 - 70 + 110 * i, h / 2 + 50) for i in range(3)],
     }
     for name, fn in parts.items():
@@ -314,7 +314,7 @@ def main():
         w, h = Image.open(f).size
         pc = Pic(w, h, bg=BG, line_px=3)
         fn(pc, w, h)
-        pc.label(size=round(h * 0.11))
+        pc.label(size=round(w * 0.075))             # same size on screen: the pop-up scales by width
         pc.save(os.path.join("rocket", "parts", name + ".png"), label=False)
 
     # --- three artefacts that are factually wrong (pure black, the page blends black away) ---
