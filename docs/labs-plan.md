@@ -142,6 +142,11 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - The page has one simulation, so its list on the left is hidden and the three scenes are always visible on a laptop.
 - Not done: gates that can be moved, to collect speeds over several distances.
 
+## Placeholder pictures tag (John, 25 Dec 2026)
+
+- Every lab except Radioactivity shows a dashed "Placeholder pictures" tag in the top bar, off the picture and the controls (`sims/core/placeholder.js`). It hides on a phone while a question is open. When a lab's final pictures are in, take that script line out of its page.
+- The code-drawn pictures stay as they are: nearly all show the physics or are read, moved or measured. What is only scenery (hills, the lab wall and bench) is already plain, and is on the picture brief for ChatGPT.
+
 ## On the preview, waiting for John
 
 - Fusion: the fast particles streaming past are gone (John, 24 Dec). The glass stripes are gone too (John, 24 Dec). The slider shows the temperature with no word such as "Low" beside it.
