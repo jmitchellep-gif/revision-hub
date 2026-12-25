@@ -429,7 +429,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
       ratio(r) {   // a ratio in the form n : 1
         const [unit, P, Q, end] = pick(r, [['A', 'Wire P carries ', 'Wire Q carries ', ''], ['m/s', 'Car P moves at ', 'Car Q moves at ', ''], ['kg', 'Block P has a mass of ', 'Block Q has a mass of ', ''], ['V', 'Lamp P has ', 'Lamp Q has ', ' across it']]);
         const [a, b] = pick(r, [[6, 2], [1.5, 0.5], [12, 4], [10, 2.5], [4.5, 1.5], [20, 8], [9, 6], [7, 2]]), n = sf(a / b, 6);
-        return typed('S1.5-ratio', P + '⟦' + num(a) + ' ' + unit + '⟧' + end + '. ' + Q + '⟦' + num(b) + ' ' + unit + '⟧' + end + '. Write P : Q as n : 1.', ': 1', n,
+        return typed('S1.5-ratio', P + '⟦' + num(a) + ' ' + unit + '⟧' + end + '. ' + Q + '⟦' + num(b) + ' ' + unit + '⟧' + end + '. Write ⟦P : Q⟧ as ⟦n : 1⟧.', ': 1', n,
           [['n', 'P ÷ Q'], ['n', num(a) + ' ÷ ' + num(b)], ['n', num(n)]], { key: 'ra' + a + b, group: 'ratio' });
       }
     }

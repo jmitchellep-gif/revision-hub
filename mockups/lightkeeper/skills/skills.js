@@ -36,7 +36,7 @@
   }
   /** a student who came from the student dashboard goes back to its Map, at this skill's group */
   function backHome() {
-    if (!WHO || S.mode !== 'star') return;
+    if (!DEMO) return;
     const a = document.getElementById('homeLink'); if (a) a.href = '../../student/dashboard.html?as=' + encodeURIComponent(WHO);
   }
   /* ---- core skill stars (John, 24 Dec): the same rules as a physics star, worked out by star-rules.js from these rows ---- */
@@ -70,7 +70,7 @@
   /* An answer is a number, with or without its unit after it. The unit is printed beside the box, so a bare number is
      fine; a unit typed in must be the right one, or the answer does not score. */
   // the unit, its name and common ways of typing it; case does not matter
-  const UNIT_SAME = { ': 1': [':1'], 'Ω': ['Ω', 'ohm', 'ohms'], '°C': ['°C', 'ºC', '°', 'º', 'oC', 'degC', 'deg', 'C', 'degrees', 'degreesC', 'degreesCelsius', 'celsius', 'centigrade'],
+  const UNIT_SAME = { ': 1': [':1', 'to1'], 'Ω': ['Ω', 'ohm', 'ohms'], '°C': ['°C', 'ºC', '°', 'º', 'oC', 'degC', 'deg', 'C', 'degrees', 'degreesC', 'degreesCelsius', 'celsius', 'centigrade'],
     'm/s': ['m/s', 'ms-1', 'ms^-1', 'metrespersecond', 'meterspersecond'], N: ['N', 'newton', 'newtons'], g: ['g', 'gram', 'grams', 'gramme', 'grammes', 'gm'],
     m: ['m', 'metre', 'metres', 'meter', 'meters'], J: ['J', 'joule', 'joules'], cm: ['cm', 'centimetre', 'centimetres', 'centimeter', 'centimeters'],
     kPa: ['kPa', 'kilopascal', 'kilopascals'], Hz: ['Hz', 'hertz'], A: ['A', 'amp', 'amps', 'ampere', 'amperes'], V: ['V', 'volt', 'volts'],
@@ -187,10 +187,13 @@
 
   function render() {
     const m = document.getElementById('main'), rung = S.rung;
-    const cr = document.getElementById('homeCrumb'); if (cr) cr.nextSibling.textContent = S.mode === 'star' ? ' › Core skills › ' + ((S.star || {}).skill || 'Calculations') : ' › Core skills › Drawing graphs';
-    if (cr && WHO && S.mode === 'star') {   // from the dashboard: Home is its Home, and Core skills its Map at this skill's group
-      const k = SKS.find(x => x.id === S.star.id), dash = '../../student/dashboard.html?as=' + encodeURIComponent(WHO);
-      cr.parentNode.innerHTML = '<a id="homeCrumb" href="' + dash + '">Home</a> › <a href="' + dash + '#map/s' + (k ? k.skill : 1) + '">Core skills</a> › ' + esc((S.star || {}).skill || 'Calculations');
+    const cr = document.getElementById('homeCrumb');
+    if (cr) {   // the whole crumb, built here for both kinds of page; from the dashboard, Home is its Home and Core skills its Map at this skill's group
+      while (cr.nextSibling) cr.nextSibling.remove();
+      const k = S.mode === 'star' ? SKS.find(x => x.id === S.star.id) : null, dash = DEMO ? '../../student/dashboard.html?as=' + encodeURIComponent(WHO) : '';
+      if (dash) cr.href = dash;
+      const last = S.mode === 'star' ? (S.star || {}).skill || 'Calculations' : 'Drawing graphs';
+      cr.insertAdjacentHTML('afterend', ' › ' + (dash ? '<a href="' + dash + '#map/s' + (k ? k.skill : 2) + '">Core skills</a>' : 'Core skills') + ' › ' + esc(last));
     }
     m.innerHTML = S.mode === 'star' ? starHead(S.star) + (S.sub === 'learn' ? starLearn(S.star) : starCheck(S.star)) : head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
     fitFigs(); capFigs(); fitWork();
@@ -323,7 +326,7 @@
     const ok = right(it, a), say = it.type === 'choice' && !it.spot ? it.opts.find(o => o.k === it.answer).why || (ok ? it.say : '') : it.say;
     const slip = it.type === 'choice' && !it.spot ? (ok ? say : it.opts.find(o => o.k === a).why) : '';   // a wrong pick's slip, or why the right one is right, sits in the same box, so the page still fits
     return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + ans(it) : ''), slip) +
-      (it.type === 'num' && wrongUnit(it, a) ? '<p class="say">' + (it.unit ? 'The unit is ' + sup(esc(it.unit)) + ', not ' + sup(esc(readAns(a, it.unit).typed)) + '.' : 'This answer has no unit: type the number only.') + '</p>' : '') +
+      (it.type === 'num' && it.unit !== ': 1' && wrongUnit(it, a) ? '<p class="say">' + (it.unit ? 'The unit is ' + sup(esc(it.unit)) + ', not ' + sup(esc(readAns(a, it.unit).typed)) + '.' : 'This answer has no unit: type the number only.') + '</p>' : '') +
       (it.type === 'choice' && !it.spot || !say ? '' : '<p class="say">' + nb(say) + '</p>') +
       (it.work ? '<div class="work" data-check="working">' + it.work.map(w => '<div class="wl"><span class="wlhs">' + sup(esc(w[0])) + '</span><span class="weq">=</span><span class="wr">' + sup(esc(w[1])) + '</span></div>').join('') + '</div>' : '');   // a wrong pick gets one sentence, its slip; the figure shows the right reading
   }
