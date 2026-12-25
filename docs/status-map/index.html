@@ -169,11 +169,8 @@ const RADDOC='https://claude.ai/artifact/7c9b2FH5dgxGqMFsZA3o26';
 
 // What needs John: same numbers as the list in the project chat
 const NEEDS=[
- {g:'Quick check',sub:'A few minutes',items:[
-  {n:1,t:'Check the mains safety values in the Electricity Lab',r:'The fuse and breaker question now uses a real data sheet, and the cut-off times with no source are gone.',h:'Holds up Mains safety being signed off.',l:L('Electricity Lab',LK+'sims/electricity-lab.html'),l2:L('Labs thread',T.labs)}
- ]},
  {g:'Only you can do this',items:[
-  {n:2,t:'Deploy the saved-up hub update, when you have time at your Mac',r:'Version 8 is live. This next one adds the planner and half-finished quizzes.',h:'Holds up the planner and paused quizzes coming back after signing in.',l:L('Hub thread',T.hub)}
+  {n:1,t:'Deploy the saved-up hub update, when you have time at your Mac',r:'Version 8 is live. This next one adds the planner and half-finished quizzes.',h:'Holds up the planner and paused quizzes coming back after signing in.',l:L('Hub thread',T.hub)}
  ]}
 ];
 const COMING='ChatGPT’s new ship design (you asked it to redo it; the launch and deck pictures wait for it), the roomier Forces mind map, and the last four Magnetism simulations.';
@@ -244,7 +241,7 @@ const B=[
  {n:'Radioactivity',p:95,st:'live',done:['Version 40: eight simulations','The website\'s Learn questions live in Decay and Half-life (your yes)']},
  {n:'Waves',p:100,st:'live',done:['All 10 simulations in the new format, reviewed'],links:[L('Open',LK+'sims/waves-lab.html')]},
  {n:'Energy',p:85,st:'live',done:['All 8 stars have a simulation'],miss:['Stand-in pictures'],links:[L('Open',LK+'sims/energy-lab.html')]},
- {n:'Electricity',p:90,st:'live',dec:['No. 1: check the mains safety values'],done:['LDRs and thermistors, three static simulations, Mains safety added','Every star has its own 10-question test'],links:[L('Open',LK+'sims/electricity-lab.html')]},
+ {n:'Electricity',p:90,st:'live',done:['LDRs and thermistors, three static simulations, Mains safety added','Every star has its own 10-question test'],links:[L('Open',LK+'sims/electricity-lab.html')]},
  {n:'Forces',p:60,st:'live',done:['Every star has its own 10-question test','Motion graphs with the booster'],miss:['Your first draft still to rebuild to the new standard']},
  {n:'Solids, liquids and gases',p:90,st:'live',done:['All 10 stars have a simulation'],miss:['Stand-in pictures']},
  {n:'Magnetism',p:50,st:'wip',done:['First four live: magnets, field patterns, field of a current, electromagnets'],miss:['Last four being tested']},{n:'Astrophysics',p:15,st:'plan',miss:['Seven stars have no simulation yet; the orbit stars use the Forces lab']}
@@ -258,7 +255,7 @@ const B=[
 ]},
 {n:'Working hub',sum:'School sign-in and saving to the Sheet.',subs:[
  {n:'Live version on Google',p:95,st:'live',done:['Version 8 live: reasons for lost marks and corrections saved','Signing in opens the new student pages (tested with made-up students on a copy)'],miss:['Real school sign-in still to try']},
- {n:'Next update',p:90,st:'hold',dec:['No. 2: deploy it'],done:['Planner and half-finished quizzes'],links:[L('Thread',T.hub)]},
+ {n:'Next update',p:90,st:'hold',dec:['No. 1: deploy it'],done:['Planner and half-finished quizzes'],links:[L('Thread',T.hub)]},
  {n:'Data and rights',p:0,st:'plan',miss:['Before the pilot']}
 ]},
 {n:'Galaxy, rocket and launch',sum:'The story world.',subs:[
@@ -280,7 +277,7 @@ const B=[
 ]},
 {n:'Student pilot',sum:'One class, one topic, two weeks, in January.',subs:[
  {n:'Pilot plan',p:5,st:'plan'},
- {n:'Bare-bones version (mid Jan)',p:85,st:'wip',done:['Dashboard, quizzes, notes, labs for six topics, exams, hub version 8'],miss:['The saved-up deploy (no. 2), real sign-in tried']}
+ {n:'Bare-bones version (mid Jan)',p:85,st:'wip',done:['Dashboard, quizzes, notes, labs for six topics, exams, hub version 8'],miss:['The saved-up deploy (no. 1), real sign-in tried']}
 ]}
 ];
 
@@ -291,7 +288,7 @@ B.forEach(b=>{b.subs.forEach(s=>{s.d=s.decN||(s.dec?s.dec.length:0);const k=b.n=
 const totD=B.reduce((t,b)=>t+b.d,0),all=B.flatMap(b=>b.subs),zero=all.filter(s=>s.p===0).length,unk=all.filter(s=>s.p==null).length,ovr=avg(B.map(b=>b.p)),ovrW=avg(B.map(b=>b.w));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=k=>all.filter(s=>s.st===k).length;
-document.getElementById('figs').innerHTML=[[NEEDS.reduce((t,g)=>t+g.items.length,0),'things need you'],[AHEAD.length,'we went ahead with'],[LATER.length,'can wait'],[cnt('live'),'parts live and reviewed'],[`~${ovr}%`,'overall, averaged by area']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
+document.getElementById('figs').innerHTML=[[NEEDS.reduce((t,g)=>t+g.items.length,0),NEEDS.reduce((t,g)=>t+g.items.length,0)===1?'thing needs you':'things need you'],[AHEAD.length,'we went ahead with'],[LATER.length,'can wait'],[cnt('live'),'parts live and reviewed'],[`~${ovr}%`,'overall, averaged by area']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
 
 const lk=l=>l?`<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}</a>`:'';
 document.getElementById('needs').innerHTML=NEEDS.map(g=>`<div class="ng"><h3>${esc(g.g)}${g.sub?` <span>${esc(g.sub)}</span>`:''}</h3><ol>${g.items.map(x=>`<li value="${x.n}"><b>${esc(x.t)}</b><span class="nr">${esc(x.r)} ${esc(x.h)}</span><span class="nl">${lk(x.l)}${lk(x.l2)}</span></li>`).join('')}</ol></div>`).join('');
