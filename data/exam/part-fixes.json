@@ -700,5 +700,17 @@
    "thermal: increases (1)"
   ],
   "john": "John 25 Dec: the chemical store stays the same"
+ },
+ "IG-PH-1P-2506-R-Q4aii": {
+  "ms": [
+   "any five from:",
+   "support apparatus in (clamp) stand (1)",
+   "place apparatus into hot water and start stopclock (1)",
+   "determine time for colour change to reach top of strip (1)",
+   "allow apparatus to cool (1)",
+   "repeat and calculate mean for each bar (1)",
+   "other relevant extra practical detail, e.g. bars vertical, same initial temperature for repeats, same depth in water (1)"
+  ],
+  "john": "John 25 Dec: any five from the six points"
  }
 }

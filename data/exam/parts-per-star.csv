@@ -39,7 +39,7 @@ waves,S73,Sound and hearing,35,35,0,0,0,0,0,0,0,0,35,1,7,0,77
 waves,S74,Oscilloscope traces,33,33,0,0,0,0,0,0,0,0,33,1,2,0,73
 energy,S30,Energy stores and conservation,43,43,0,0,0,0,0,0,0,29,14,7,0,0,85
 energy,S31,Efficiency and Sankey diagrams,22,22,0,0,0,0,0,0,0,19,3,1,9,0,60
-energy,S32,"Conduction, convection and radiation",40,39,0,0,0,1,0,0,0,35,5,3,0,0,101
+energy,S32,"Conduction, convection and radiation",40,40,0,0,0,0,0,0,0,35,5,3,0,0,101
 energy,S33,Radiation and insulation,27,26,1,0,0,0,0,0,0,14,13,0,0,0,62
 energy,S34,Work done,17,17,0,0,0,0,0,0,0,12,5,0,8,0,34
 energy,S35,GPE and KE,35,35,0,0,0,0,0,0,0,21,14,0,23,0,88
