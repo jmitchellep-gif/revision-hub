@@ -25,7 +25,7 @@ Rules John has settled:
 
 | File (`mockups/lightkeeper/img/`) | For | Must show | Size |
 | --- | --- | --- | --- |
-| `rocket/r1-cutaway.jpg` | Rocket build page | Whole stack side on, front cut away like a museum model so the 15 parts show (list: `docs/rocket-plan.md`), the deck behind the one window | Tall, at least 1,000 px wide; we re-map the part outlines in code |
+| `rocket/r1-cutaway.jpg` | Rocket build page | Whole stack side on, front cut away like a museum model so the 15 parts show (list: `docs/rocket-plan.md`), the deck behind the one window | Two portrait files, ship and booster: see "The rocket cutaway" below |
 | `home/deck-open.jpg` | Home after launch | Observation deck interior: the one window large and central, shutters open, **pure black behind the glass** (the page draws the galaxy there), 8 display pedestals for earned objects, no wood | 16:9, as large as you can |
 | `home/deck-closed.jpg` | Home after launch, before the shutters open | The same room, shutters closed | Same |
 | `rocket/l2-ready.jpg` | Launch 1 | On the pad before dawn beside the tower with its catch arms, venting, shutters closed | 16:9 |
@@ -35,6 +35,18 @@ Rules John has settled:
 | `rocket/l7-to-the-galaxy.jpg` | Launch 5 | Upper stage alone, heading for a distant spiral galaxy | 16:9 |
 
 Technical: the page adds every word, and the motion between stills. Keep a clear area where "Skip" sits (bottom right).
+
+## The rocket cutaway: what the page needs (added 25 Dec)
+
+Shape: `starship-v4-reference-grounded-sheet.png`, once John approves it. The page is built from this picture in code, so these are technical needs:
+
+- **Two image files: the ship alone, and the booster alone.** At true proportions a whole rocket in one image is under 100 px wide, too thin to show the parts. Each fills the height of its own portrait image, about 1024 x 1536 or larger. We join them in code.
+- **Straight side-on, with no perspective,** the same light and steel in both, a small margin all round, and a plain dark background with no floor or shadow. The hull is 9 m wide in both: ship 70 m tall, booster 80 m.
+- **All 15 parts visible, each in its own clear area,** because each one lights up when a student earns it.
+  - Booster (4): engines, tanks, grid fins, hot-staging ring.
+  - Ship (11): vacuum engines, tanks, star tracker, life support, power system, flight computer, camera and spectrometer, main telescope, radiation shielding, window shutters, flush comms panels.
+- **The telescope and instruments are inside,** seen through the cut. Nothing is added outside.
+- **The deck shows behind the one window** and must look like the same room as the deck picture to come.
 
 ## Sending back
 
