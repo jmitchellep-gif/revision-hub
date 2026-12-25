@@ -417,7 +417,9 @@ function renderPart(s, pid){
   }
   // join the boxes: the picture takes the wide left column, the question and Check stay on the right
   if (p.join && !st.committed){ var jp = p.text.split(/\n{2,}/), jf = jp.filter(function(x){ return /\[\[fig:/.test(x); });
-    if (jf.length) tx = [jf.join("\n\n"), jp.filter(function(x){ return !/\[\[fig:/.test(x); }).join("\n\n")]; }
+    if (jf.length){ tx = [jf.join("\n\n"), jp.filter(function(x){ return !/\[\[fig:/.test(x); }).join("\n\n")];
+      var sp0 = String(p.stem || "").split(/\n{2,}/), sf = sp0.filter(function(x){ return /\[\[fig:/.test(x); });
+      if (sf.length && window.innerWidth >= 1000){ cp = Object.create(p); cp.stem = sp0.filter(function(x){ return !/\[\[fig:/.test(x); }).join("\n\n"); tx[1] = sf.join("\n\n") + "\n\n" + tx[1]; } } }
   var pick = tx[0].charAt(0) === "\u0005"; if (pick) tx[0] = tx[0].slice(1);
   var nf = (tx[0].match(/\[\[fig:/g) || []).length;
   var ctx = contextHTML(cp) + (tx[0] ? '<div class="qtext' + (pick ? ' pickfigs n' + nf : '') + '">' + para(tx[0]) + '</div>' : '');
@@ -440,7 +442,8 @@ function renderPart(s, pid){
     if (fin) right += progressHTML(s, st);
     st.whyRow = partWhyHTML(p, s, st);
     right += '<section class="box marking">' + markingHTML(p, st, fin ? afterBtns(s, nx, run) : "") + '</section>';
-    if (st.done && !st.auto) right += '<section class="box">' + examinerHTML(p) + '<h2 class="fixh">' + ic("fix") + 'Fix it</h2><p>Rewrite your answer using the points you missed. This doesn\'t change your mark.</p>' +
+    if (st.done && !st.auto && p.join) right += '<section class="box">' + examinerHTML(p) + '</section>';
+    else if (st.done && !st.auto) right += '<section class="box">' + examinerHTML(p) + '<h2 class="fixh">' + ic("fix") + 'Fix it</h2><p>Rewrite your answer using the points you missed. This doesn\'t change your mark.</p>' +
         '<textarea class="ans" data-fix rows="4" aria-label="Your improved answer">' + esc(st.fix) + '</textarea>' +
         '<div class="acts"><button class="btn" data-savefix>Save</button><span class="small" id="fixsaved">' + (st.fixSaved ? "Saved." : "") + '</span></div></section>';
   }
@@ -671,16 +674,20 @@ window.addEventListener("resize", fitPage);
 (function(){ var m = document.getElementById("main"); if (m && window.MutationObserver) new MutationObserver(function(){ requestAnimationFrame(fitPage); }).observe(m, {childList: true}); })();
 // laptops: a long question moves left when the set-up leaves room; a long answer box gives up height if the question is cut;
 // on moving to marking, the left column shows the question and, above all, the student's own answer; wide tables tighten
-function arrange(toMark, ready){
+// join the boxes: the paper's picture shrinks just enough for its column never to scroll
+function arrange(toMark, ready){ arrange0(toMark, ready);
+  var jq = $(".qsplit.joinleft .qside"), jim = jq && jq.querySelector(".joinfig img"), over = jq ? jq.scrollHeight - jq.clientHeight : 0;
+  if (jim && over > 0) jim.style.maxHeight = Math.max(160, jim.getBoundingClientRect().height - over - 16) + "px"; }
+function arrange0(toMark, ready){
   fitEqs(); fitSplit(); keepShape();
   if (window.innerWidth >= 1000){
     document.querySelectorAll(".qsplit .qtab").forEach(function(t){ if (t.scrollWidth > t.parentElement.clientWidth + 1) t.classList.add("tight"); });
-    var qs = $(".qside"), aq = $(".fitbox>.qtext:not(.moved)");
+    var jl = !!$(".qsplit.joinleft"), qs = $(".qside"), aq = jl ? null : $(".fitbox>.qtext:not(.moved)");   // join the boxes: the question stays beside its picture
     document.querySelectorAll(".pickfigs.n1 img").forEach(function(im){ var w = parseFloat(im.style.width) || im.naturalWidth, room = im.closest(".qtext").clientWidth - 16;
       if (w < room * 0.7){ im.style.width = Math.min(room, w * 2) + "px"; im.style.maxWidth = "none"; } });
     if (ready && qs && aq && aq.scrollHeight > aq.clientHeight + 2 && qs.scrollHeight + aq.scrollHeight + 16 <= parseFloat(getComputedStyle(qs).maxHeight)){ aq.classList.add("moved"); qs.appendChild(aq); }
     // still cut: its pictures go to the foot of the set-up if they fit there
-    aq = $(".fitbox>.qtext");
+    aq = jl ? null : $(".fitbox>.qtext");
     if (ready && qs && aq && aq.scrollHeight > aq.clientHeight + 2) [].slice.call(aq.querySelectorAll(".qfig:not(.slotfig)")).forEach(function(f){
       var spare = parseFloat(getComputedStyle(qs).maxHeight) - qs.scrollHeight - 16, im = f.querySelector("img");
       if (spare >= Math.min(220, f.offsetHeight)){ qs.appendChild(f); if (im){ im.style.maxHeight = (spare - 60) + "px"; im.style.width = "auto"; } } });
@@ -1600,7 +1607,8 @@ function joinMark(p, lines){
   if (j.minus) got = Math.max(0, got - mine.filter(function(x){ return !ok(x); }).length);
   if (j.need){ pts.forEach(function(i, n){ if (got >= j.need[n]) ticks[i] = true; }); got = Math.min(p.marks, pts.filter(function(i){ return ticks[i]; }).length); }
   else { var left = got; pts.forEach(function(i, n){ if (n < won.length && won[n] && left > 0){ ticks[i] = true; left--; } }); }
-  return {got: got, ticks: ticks, right: lines.map(function(x){ return inList(j.given, x) ? null : ok(x); })};
+  var boxOk = function(l){ return j.minus || mine.filter(function(x){ return x[0] === l; }).every(ok); };
+  return {got: got, ticks: ticks, right: lines.map(function(x){ return inList(j.given, x) ? null : ok(x) && boxOk(x[0]); })};
 }
 // the picture: a layer of lines over it, and a press target over each box (the row of the dot, out to the edge)
 function joinMount(f, p, st, lock, onChange){
@@ -1621,25 +1629,26 @@ function joinMount(f, p, st, lock, onChange){
     h += '</svg>';
     // a tick or a cross at the middle of each marked line, so colour is never the only sign
     if (lock && res) lines.forEach(function(x, n){ if (res.right[n] == null) return; var a = j.L[x[0]], b = j.R[x[1]];
-      h += '<span class="jbadge ' + (res.right[n] ? "ok" : "no") + '" style="left:' + (a[0] + (b[0] - a[0]) * 0.3) + '%;top:' + (a[1] + (b[1] - a[1]) * 0.3) + '%">' + ic(res.right[n] ? "tick" : "cross") + '</span>'; });
+      h += '<span class="jbadge ' + (res.right[n] ? "ok" : "no") + '" style="left:' + (a[0] + (b[0] - a[0]) * 0.2) + '%;top:' + (a[1] + (b[1] - a[1]) * 0.2) + '%">' + ic(res.right[n] ? "tick" : "cross") + '</span>'; });
     ["L", "R"].forEach(function(side){ j[side].forEach(function(d, i){ var r = hit(side, i), on = JSEL && JSEL.f === f && JSEL.side === side && JSEL.i === i;
       h += '<button class="jbox' + (on ? " on" : "") + '" data-jside="' + side + '" data-ji="' + i + '"' + (lock ? " disabled" : "") + ' style="left:' + r.l + '%;width:' + (r.r - r.l) + '%;top:' + r.t + '%;height:' + (r.b - r.t) + '%" aria-label="' + (side === "L" ? "Left" : "Right") + ' box ' + (i + 1) + '"></button>' +
         '<span class="jdot' + (on ? " on" : "") + '" style="left:' + d[0] + '%;top:' + d[1] + '%"></span>'; }); });
     lay.innerHTML = h;
     lay.style.left = im.offsetLeft + "px"; lay.style.top = im.offsetTop + "px"; lay.style.width = im.offsetWidth + "px"; lay.style.height = im.offsetHeight + "px"; };
   if (!im.complete) im.addEventListener("load", function(){ draw(); }, {once: true});
+  if (window.ResizeObserver) new ResizeObserver(function(){ if (f._jdraw) f._jdraw(); }).observe(im);
   var pt = function(e){ var r = im.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100]; };
   var boxAt = function(e){ var x = pt(e), out = null; ["L", "R"].forEach(function(side){ j[side].forEach(function(d, i){ var r = hit(side, i); if (x[0] >= r.l && x[0] <= r.r && x[1] >= r.t && x[1] <= r.b) out = {side: side, i: i}; }); }); return out; };
   var toggle = function(a, b){ var x = a.side === "L" ? [a.i, b.i] : [b.i, a.i], l = joinGet(p, st).slice(), H = JHIST[p.id] || (JHIST[p.id] = {u: [], r: []});
     if (inList(j.given, x)) return; H.u.push(l.slice()); H.r = [];
     var k = l.findIndex(function(y){ return samePair(x, y); }); if (k >= 0) l.splice(k, 1); else l.push(x);
-    joinPut(p, st, l); onChange(); };
+    joinPut(p, st, l); onChange(); setTimeout(function(){ if (f._jdraw) f._jdraw(); }); };
   if (!lock){
     var down = null;
     lay.addEventListener("pointerdown", function(e){ var b = boxAt(e); if (!b) return; e.preventDefault();
       if (JSEL && JSEL.f === f && JSEL.side !== b.side){ toggle(JSEL, b); JSEL = null; draw(); return; }   // second press: the line
-      var d = j[b.side][b.i]; JSEL = {f: f, side: b.side, i: b.i, x: d[0], y: d[1]}; down = {id: e.pointerId, moved: false}; try { lay.setPointerCapture(e.pointerId); } catch (x) {} draw(); });
-    lay.addEventListener("pointermove", function(e){ if (!down || !JSEL) return; down.moved = true; JSEL.to = pt(e); draw(); });
+      var d = j[b.side][b.i]; JSEL = {f: f, side: b.side, i: b.i, x: d[0], y: d[1]}; down = {id: e.pointerId, moved: false, x: e.clientX, y: e.clientY}; try { lay.setPointerCapture(e.pointerId); } catch (x) {} draw(); });
+    lay.addEventListener("pointermove", function(e){ if (!down || !JSEL) return; if (!down.moved){ if (Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8) return; down.moved = true; } JSEL.to = pt(e); draw(); });
     lay.addEventListener("pointerup", function(e){ if (!down) return; var b = boxAt(e), m = down.moved; down = null; if (JSEL) JSEL.to = null;
       if (m && b && JSEL && b.side !== JSEL.side){ toggle(JSEL, b); JSEL = null; } else if (m) JSEL = null;   // dragged into nothing: no line
       draw(); });
@@ -1653,14 +1662,15 @@ function joinMount(f, p, st, lock, onChange){
     acts.addEventListener("click", function(e){ var H = JHIST[p.id] || (JHIST[p.id] = {u: [], r: []}), now = joinGet(p, st);
       if (e.target.closest("[data-jundo]") && H.u.length){ H.r.push(now); joinPut(p, st, H.u.pop()); }
       else if (e.target.closest("[data-jredo]") && H.r.length){ H.u.push(now); joinPut(p, st, H.r.pop()); } else return;
-      JSEL = null; onChange(); draw(); });
+      JSEL = null; onChange(); f._jdraw(); });
     JLAST = {acts: acts};
   } else if (st.jres){ var key = document.createElement("p"); key.className = "jkey";
     var rr = st.jres.right, ln = joinGet(p, st), missing = j.key.some(function(k){ return !inList(ln, k) && !ln.some(function(x){ return x[0] === k[0] && inList(j.alt, x); }); });
     key.innerHTML = (rr.indexOf(true) >= 0 ? '<span><span class="jk ok">' + ic("tick") + '</span>right</span>' : '') + (rr.indexOf(false) >= 0 ? '<span><span class="jk no">' + ic("cross") + '</span>not right</span>' : '') +
       (missing ? '<span><span class="jk miss"></span>a line the mark scheme wanted</span>' : '');
     f.appendChild(key); }
-  f._jdraw = draw; draw();
+  f._jdraw = function(){ draw(); var H = JHIST[p.id] || {u: [], r: []}, sc = f.closest(".qsplit") || f, u = sc.querySelector("[data-jundo]"), r = sc.querySelector("[data-jredo]"); if (u) u.disabled = !H.u.length; if (r) r.disabled = !H.r.length; };
+  f._jdraw();
 }
 var JLAST = null;
 // Ctrl+Z and Ctrl+Shift+Z (Cmd on a Mac) undo and redo the last lines drawn, unless the student is typing
