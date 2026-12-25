@@ -39,3 +39,7 @@ John decides the flap width. Measured from tip to tip across the forward flaps, 
 - The slide is a flat side-on drawing. Photos of the real ship are taken at an angle, which makes flaps look narrower than they are.
 - The first correction loses the dark heat tiles on the right-hand forward flap.
 - Rusty seams, uneven tiles and the thin window bar are still in both drafts.
+
+## The 3D ship, 25 Dec
+
+Size, flap width (1.74), engines and clean steel are right. Four corrections before the cutaway: a blunter nose, shutters that can close, a larger window and a thicker centre bar. Measurements: [`messages/2026-12-25-claude-ship-model-corrections.md`](../messages/2026-12-25-claude-ship-model-corrections.md). The booster isn't modelled yet.
