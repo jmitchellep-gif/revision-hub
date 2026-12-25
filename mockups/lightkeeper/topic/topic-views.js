@@ -127,6 +127,7 @@ function getGuided(){ try { return localStorage.getItem("lk-guided") !== "off"; 
 function setGuided(v){ try { localStorage.setItem("lk-guided", v ? "on" : "off"); } catch (e) {} }
 function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function back(id, word){ if ((window.COSMOS_PAGE || {}).whole && id === "map") return '<a class="backlink" href="' + homeHref() + '">' + ic("left") + 'Back</a>';
+  var sm = window.siteMap && siteMap(id); if (sm) return '<a class="backlink" href="' + sm + '">' + ic("left") + esc(word === "Topic map" ? TOPIC : word) + '</a>';
   return '<a class="backlink" href="#' + id + '">' + ic("left") + esc(word) + '</a>'; }
 // where a whole paper's page goes back to: the page the student came from (the shell remembers it), else the student site's papers
 function homeHref(at){ var h = document.getElementById("homeLink"), u = h && !/home-plain\.html$/.test(h.getAttribute("href")) ? h.href : "";
@@ -398,7 +399,7 @@ function renderPart(s, pid){
   if (!p){ location.replace("#" + s.id + "/exam"); return; }
   var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1], run = runFor(pid);
   if (run) nx = run.next;
-  var re = run && runEnd(), h = '<div class="headrow parthead"><div class="grow">' + (re && re.href !== "#map" ? '<a class="backlink" href="' + re.href + '">' + ic("left") + 'Exams</a>' : '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>') +
+  var re = run && runEnd(), h = '<div class="headrow parthead"><div class="grow">' + (re && re.href !== "#map" ? '<a class="backlink" href="' + re.href + '">' + ic("left") + 'Exams</a>' : (window.siteMap && siteMap(s.id) ? back(s.id, s.name) : '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>')) +
     '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + (run ? run.at + ' of ' + run.of + ' · ' : '') + esc(p.spec) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
   // laptops (John, 22 Dec: no scrolling to answer): the set-up (stem, earlier parts, pictures, tables) on the left,
   // scrolling in its own column if it's long; the question being asked, the answer box and its button on the right.

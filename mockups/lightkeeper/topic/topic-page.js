@@ -91,6 +91,8 @@ var SITE_WHO = (function(){
   var who = (location.search.match(/[?&]who=(\w+)/) || [])[1], old = null;
   try { old = localStorage.getItem("lk-student"); } catch (e) {}
   try { if (who) sessionStorage.setItem("lk-who", JSON.stringify({who: who, old: old})); else { var k = JSON.parse(sessionStorage.getItem("lk-who")); if (k && k.old === old) who = k.who; } } catch (e) {}
+  // with the story off these pages are part of the student site: its made-up student, as chosen there (state.js "cs-who")
+  try { if (!who && localStorage.getItem("lk-game") === "off") who = JSON.parse(localStorage.getItem("cs-who") || '"chloe"'); } catch (e) {}
   if (who && !window.StudentDemo && document.readyState === "loading") document.write('<script src="../../student/demo.js"><\/script>');
   return who;
 })();
@@ -112,6 +114,13 @@ function buildState(){   // run on every view, so a result saved a moment ago sh
 buildState();
 window.COSMOS_STAR_NOW = function(id){ buildState(); var d = DEMO[id]; return d ? {word: stateWord(id), due: d.due, icon: stateIcon(id)} : null; };
 var STORY = true; try { STORY = localStorage.getItem("lk-game") !== "off"; } catch (e) {}
+/* Story off (the student view thread, 25 Dec): these pages are part of the student site. No list of stars beside the
+   questions, the topic map and star pages are the student dashboard's Map, and Home is the dashboard. With the story
+   on, the story Map uses these pages as they are. */
+var PLAINSITE = !STORY, DASH = "../../student/dashboard.html";
+function siteMap(h){ var m = /^(map|(S\d+)(?:\/(learn|exam))?)$/.exec(h || ""); if (!PLAINSITE || PAGE.whole || !m) return null;
+  return DASH + "#map/" + PAGE.t + (m[2] ? "/" + (window.LK_STAR ? LK_STAR(m[2]) : m[2]) : ""); }
+if (PLAINSITE) ["homeLink", "homeCrumb"].forEach(function(i){ var a = document.getElementById(i); if (a) a.setAttribute("href", DASH); });
 /* stage names (John, 17 Dec): Nebula, Protostar, Igniting star, Main-sequence star; plain words when the story is off */
 var STAGE = STORY ? ["Nebula", "Protostar", "Igniting star", "Main-sequence star"] : CosmosStars.PLAIN.slice();
 var STATE = {lit: ["star", "Lit"], fading: ["warn", STORY ? "Fading" : "Needs review"], dark: ["starO", STAGE[0]], tried: ["starO", STAGE[1]], rescue: ["fix", "Fixing"]};
@@ -130,6 +139,7 @@ function stIcon(id){ if (!SITE || STORY) return ic(stateIcon(id)); var d = DEMO[
 function stateTag(id){ return '<span class="st ' + DEMO[id].state + '">' + stIcon(id) + stateWord(id) + '</span>'; }
 
 function renderNav(cur){
+  if (PLAINSITE && !PAGE.whole){ document.getElementById("nav").innerHTML = ""; document.body.classList.add("nonav"); return; }
   if (PAGE.whole){   // a whole past paper (paper.html) or a made test (test.html)
     var ico = function(n){ return ic(n, "").replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"'); };
     var W = window.COSMOS_WHOLE, pr = !PAGE.test && W && !(W.missing || []).length;   // printable only when we hold every picture
@@ -347,6 +357,7 @@ function route(){
   siteWho();
   var w = document.getElementById("who"); if (w) w.innerHTML = '<span>' + esc(WHO.name) + '</span>' + (WHO.target ? '<span>Target ' + WHO.target + '</span>' : '');
   var h = location.hash.slice(1) || "map", old = /^S\d+/.exec(h);
+  if (PLAINSITE && !PAGE.whole && /^(map|S\d+|S\d+\/learn)$/.test(h)){ location.replace(siteMap(h)); return; }
   if (old && LK_STAR(old[0]) !== old[0]){ h = h.replace(old[0], LK_STAR(old[0])); history.replaceState(null, "", "#" + h); }   // the star has joined another (stars.js)
   var un = /^(S\d+)\/(lab|learn)$/.exec(h), us = un && S.filter(function(x){ return x.id === un[1]; })[0];   // not built for this topic yet
   if (us && (un[2] === "lab" ? !hasLab(us) : !hasLearn(us))){ history.replaceState(null, "", "#" + us.id); h = us.id;
