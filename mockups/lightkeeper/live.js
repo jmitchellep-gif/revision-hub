@@ -110,6 +110,16 @@
       parse(old, []).forEach(function (x) { if ((x.why || x.fix) && !says[x.part]) news.push({ part: x.part, star: x.star, why: '', by: 'student', fix: '' }); });
       news = news.filter(function (x) { return onRoute(x.star); });
       if (KEEP_REASONS) for (var i = 0; i < news.length; i += 60) ev.push({ id: uid(), t: t, type: 'lost', list: news.slice(i, i + 60) });
+    } else if (k === 'lk-not-counted') {
+      // papers set aside as not finished: {sitting: true}, a sitting being the start of its rows' ids ("pp-..."). Left out = counts again
+      var a0 = parse(old, {}), a1 = parse(v, {});
+      if (!setsAside()) return old == null ? '{}' : old;
+      Object.keys(Object.assign({}, a0, a1)).forEach(function (s) {
+        if (!!a0[s] === !!a1[s]) return;
+        if (setAside(s, !!a1[s])) ev.push({ id: uid(), t: t, type: 'off', sit: s, off: !!a1[s] }); else if (a0[s]) a1[s] = true; else delete a1[s];
+      });
+      Object.keys(a1).forEach(function (s) { if (a1[s]) a1[s] = true; else delete a1[s]; });
+      v = JSON.stringify(a1);
     } else if (k === 'lk-tests') {
       // [{id, topic: 1 to 8 or 0 for the whole course, date: "2027-01-12"}]. A test the student deletes: leave it out,
       // or for a past one mark it gone: true, because past ones a page drops from its list are kept
@@ -135,6 +145,25 @@
     var m = meta();
     if (ev.length && m && !m.student.readOnly) { ev.forEach(put); show(); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin); }
     return v;
+  }
+
+  /** A paper sitting, from the id of one of its rows. Only one the website flagged can be set aside: " few", under half the marks answered, or " early", handed in before time with blanks. The script checks the same (Code.js, aside_). */
+  function sitting(r) { var m = /^(pp-[a-z0-9]+)-/.exec(r.id || ''); return m && r.kind === 'Topic review' ? m[1] : ''; }
+  function flagged(r) { return / (few|early)$/.test(r.part || ''); }
+  /** Can papers be set aside? Not with a script too old to keep it, or while looking at a real student. */
+  function setsAside() { var m = meta(); return !!m && !!m.aside && !m.student.readOnly; }
+  /** Move a sitting's rows out of the lists of results, or back, so that no page has to leave them out itself. False if there are none that can move. */
+  function setAside(sit, off) {
+    var far = raw.json('hub:lk-set-aside', []), moved = [], is = function (r) { return sitting(r) === sit && flagged(r); }, not = function (r) { return !is(r); };
+    if (off) {
+      for (var i = 0; i < SS.length; i++) { var k = SS.key(i), l = /^hub:lk-.+-results$/.test(k) ? raw.json(k, []) : [], x = l.filter(is); if (x.length) { moved = moved.concat(x); raw.set(k, JSON.stringify(l.filter(not))); } }
+      raw.set('hub:lk-set-aside', JSON.stringify(far.concat(moved)));
+    } else {
+      moved = far.filter(is); raw.set('hub:lk-set-aside', JSON.stringify(far.filter(not)));
+      moved.forEach(function (r) { var k = 'hub:lk-' + slugOf(r.star) + '-results'; raw.set(k, JSON.stringify(raw.json(k, []).concat(r).sort(function (a, b) { return a.t - b.t; }))); });
+    }
+    if (moved.length) raw.set('hub:lk-papers', JSON.stringify(raw.json('hub:lk-papers', []).map(function (p) { if ((p.sit || 'pp-' + Number(p.t).toString(36)) !== sit) return p; p.sit = sit; p.counts = !off && !/ few$/.test(p.part || ''); if (off) p.aside = true; else delete p.aside; return p; })));
+    return moved.length > 0;
   }
 
   /* ---- the queue: each unsent event has its own key, so two tabs of one student never overwrite each other's ---- */
@@ -236,7 +265,9 @@
     var tests = function (l) { return (Array.isArray(l) ? l : []).map(function (x) { return { id: txt(x.id), topic: Number(x.topic), date: txt(x.date), t: Number(x.t) || 0, gone: x.gone === true }; })
       .filter(function (x) { return x.id && x.topic >= 0 && x.topic <= 8 && /^\d{4}-\d{2}-\d{2}$/.test(x.date); }); };
     var times = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { r[txt(k)] = Number(o[k]) || 0; }); return r; };
-    return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), core: rows(d.core), exams: rows(d.exams), tests: tests(d.tests), kept: d.kept ? parse(String(d.kept.s).replace(/[<>]/g, ''), {}) : null,
+    var off = d.off && typeof d.off === 'object' ? {} : null;      // papers set aside as not finished. None from a script too old to keep them
+    if (off) Object.keys(d.off).forEach(function (s) { if (/^pp-[a-z0-9]+$/.test(s) && d.off[s]) off[s] = { t: Number(d.off[s].t) || 0, off: d.off[s].off === true }; });
+    return { now: Number(d.now), off: off, aside: rows(d.aside), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), core: rows(d.core), exams: rows(d.exams), tests: tests(d.tests), kept: d.kept ? parse(String(d.kept.s).replace(/[<>]/g, ''), {}) : null,
       learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^[SK]\d+$/.test(x.star) && x.t > 0; }),
       lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false } };
@@ -250,7 +281,7 @@
     gone.forEach(raw.del);
     if (other) del0.call(LS, 'physlabs.shared.who');           // the initials the last student typed into a lab
     var skew = d.now > 0 ? d.now - Date.now() : 0;             // a laptop whose clock is wrong still saves the right time
-    raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0, keeps: !!d.kept }));
+    raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0, keeps: !!d.kept, aside: !!d.off }));
     list('queue').forEach(function (e) { e.tab = tab(); keep('queue', e); });      // left by a tab that closed: this one sends it now (twice does no harm)
     list('refused').forEach(function (e) { e.tab = tab(); if (keep('queue', e)) drop('refused', e.id); });
     // the planner and half-finished quizzes: whatever is newer than this tab last had, for hub.js to put in place
@@ -258,7 +289,7 @@
     list('queue').forEach(function (e) { if (e.type === 'kept') { var o = parse(e.keep, {}); Object.keys(o).forEach(function (k) { if (!(when[k] > e.t)) { v[k] = o[k]; when[k] = e.t; } }); } });
     Object.keys(when).forEach(function (k) { if (when[k] > (at[k] || 0)) { newer[k] = v[k] === undefined ? null : v[k]; at[k] = when[k]; } });
     raw.set('hub:cs-kept', JSON.stringify(newer)); raw.set('hub:cs-kept-at', JSON.stringify(at));
-    var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), core = d.core.slice(), st = d.student, have = {}, tests = {};
+    var rate = d.ratings, res = d.results.concat(d.aside), off = d.off || {}, skills = (d.skills || []).slice(), core = d.core.slice(), st = d.student, have = {}, tests = {};
     d.tests.forEach(function (x) { tests[x.id] = x; });
     var lost = {}; d.lost.forEach(function (x) { lost[x.part] = x; });
     var learned = d.learned.slice(); learned.forEach(function (x) { have[x.id] = 1; });
@@ -268,15 +299,20 @@
       else if (e.type === 'result' && !have[e.id]) { e.star = starNow(e.star); (/^Skill /.test(e.kind) ? skills : isCore(e.star) ? core : res).push(e); }
       else if (e.type === 'lesson') { if (!have[e.id]) learned.push({ id: e.id, star: starNow(e.star), t: e.t }); }
       else if (e.type === 'lost') (e.list || []).forEach(function (x) { if (!lost[x.part] || !(lost[x.part].t > e.t)) lost[x.part] = { part: x.part, star: starNow(x.star), why: x.why, by: x.by, fix: x.fix, t: e.t }; });
+      else if (e.type === 'off') { if (!off[e.sit] || !(off[e.sit].t > e.t)) off[e.sit] = { t: e.t, off: e.off === true }; }
       else if (e.type === 'test') { if (!tests[e.test] || !(tests[e.test].t > e.t)) tests[e.test] = { id: e.test, topic: e.topic, date: e.date, t: e.t, gone: e.gone === true }; }
       else if (e.type === 'profile') ['target', 'extra', 'extraPct', 'story'].forEach(function (k) { if (e[k] !== undefined && !(d.set[k] > e.t)) st[k] = e[k]; });
     });
+    var isOff = function (r) { var s = sitting(r); return !!s && flagged(r) && !!off[s] && off[s].off; }, every = res, not = {};
+    res = every.filter(function (r) { return !isOff(r); });
     var by = {}, D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     res.sort(function (a, b) { return a.t - b.t; }).forEach(function (r) {
       var k = slugOf(r.star), dt = new Date(r.t); if (!k) return;
       r.date = D[dt.getDay()] + ' ' + dt.getDate() + ' ' + M[dt.getMonth()];
       (by[k] = by[k] || []).push(r);
     });
+    raw.set('hub:lk-set-aside', JSON.stringify(every.filter(isOff).map(function (r) { not[sitting(r)] = true; return r; })));
+    raw.set('hub:lk-not-counted', JSON.stringify(not));
     Object.keys(by).forEach(function (k) { raw.set('hub:lk-' + k + '-results', JSON.stringify(by[k])); });
     putSkills(skills);
     core.forEach(function (r) { r.who = 'hub'; });      // the skills pages and the student site keep a name with these
@@ -287,18 +323,19 @@
     raw.set('hub:lk-rate5', JSON.stringify(rate));
     raw.set('hub:lk-profile', JSON.stringify({ who: 'hub', name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra, extraPct: st.extraPct }));
     raw.set('hub:lk-route', st.route);
-    raw.set('hub:lk-papers', JSON.stringify(papers(res)));
+    raw.set('hub:lk-papers', JSON.stringify(papers(every, not)));
     raw.set('hub:cs-who', '"hub"');
     raw.set('hub:lk-student', st.key);     // the labs clear their own saved work when this changes
     raw.set('hub:lk-game', st.story ? 'on' : 'off');
   }
 
   /** Papers sat, worked out from their rows: one sitting = the same paper and time (topic/topic-views.js, savePaper). back = it came from the Sheet, without its name and grade. */
-  function papers(rows) {
+  function papers(rows, not) {
     var by = {};
     rows.forEach(function (r) {
-      var m = r.kind === 'Topic review' && /^Paper (.+?) (timed|untimed|paused)( late)?( few)?$/.exec(r.part || ''), k = m && r.t + ' ' + m[1]; if (!m) return;
-      var p = by[k] = by[k] || { id: m[1], who: 'hub', t: r.t, got: 0, of: 0, counts: !m[4], part: r.part, self: 0, back: true };
+      var m = r.kind === 'Topic review' && /^Paper (.+?) (timed|untimed|paused)( late)?( few| early)?$/.exec(r.part || ''), k = m && r.t + ' ' + m[1]; if (!m) return;
+      var p = by[k] = by[k] || { id: m[1], who: 'hub', t: r.t, got: 0, of: 0, counts: m[4] !== ' few', part: r.part, self: 0, back: true, sit: sitting(r) };
+      if (not[p.sit]) { p.aside = true; p.counts = false; }     // set aside as not finished
       p.got += r.got; p.of += r.of; if (!r.auto) p.self += (r.parts || []).length;
     });
     return Object.keys(by).map(function (k) { return by[k]; });
@@ -421,6 +458,6 @@
     return { WHO: who, ORDER: [], build: function () { return null; } };
   } });
 
-  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, slugOf: slugOf, keepPlan: keepPlan, status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
+  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
   document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
 })();

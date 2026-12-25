@@ -143,7 +143,7 @@ function examResults_(withParts, marks) {
   return out;
 }
 
-function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], core: [], profile: {}, set: {}, targets: [], tests: {}, learned: [], lost: {}, last: 0, end: '' }; }
+function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], core: [], profile: {}, set: {}, targets: [], tests: {}, learned: [], lost: {}, off: {}, last: 0, end: '' }; }
 
 /** The star an old id belongs to now: S54 became part of S52. */
 function starNow_(id) { return COSMOS_JOINED[id] || id; }
@@ -158,7 +158,7 @@ function starFor_(id, student) { id = starNow_(String(id)); return COSMOS_STARS.
 function apply_(u, r) {
   var t = ms_(r[3]), what = String(r[4]), extra = {};
   if (r[12]) try { extra = JSON.parse(r[12]); } catch (e) { extra = {}; }
-  if (t > u.last && what !== 'Test date' && what !== 'Lost marks') u.last = t;     // noting a test or a reason isn't work
+  if (t > u.last && what !== 'Test date' && what !== 'Lost marks' && what !== 'Not counted') u.last = t;     // noting a test or a reason isn't work
   if (what === 'Rating') {
     list_(r[6]).forEach(function (p) {
       if (u.rated[p] > t) return;
@@ -178,6 +178,8 @@ function apply_(u, r) {
     u.learned.push({ id: String(r[1]), t: t, star: starNow_(String(r[5])) });
   } else if (what === 'Lost marks') {
     (extra.lost || []).forEach(function (a) { var said = u.lost[a[0]]; if (!said || !(said.t > t)) u.lost[a[0]] = { t: t, star: starNow_(a[1]), why: a[2], by: a[3], fix: a[4] || '' }; });
+  } else if (what === 'Not counted') {
+    if (!u.off[extra.sit] || !(u.off[extra.sit].t > t)) u.off[extra.sit] = { t: t, off: extra.off === true };
   } else if (SKILL_KINDS.indexOf(what) >= 0) {
     var sk = { id: String(r[1]), t: t, star: String(r[6]), kind: what, part: String(r[7]), got: Number(r[8]), of: Number(r[9]), auto: true };
     if (extra.pass !== undefined) sk.pass = extra.pass;
@@ -192,6 +194,12 @@ function apply_(u, r) {
     if (extra.parts) res.parts = extra.parts.map(function (a) { return a.slice(0, 3); });
     (isCore_(res.star) ? u.core : u.results).push(res);
   }
+}
+
+/** Was this result set aside by the student as a paper they hadn't finished (John, 25 Dec)? Only a paper the website flagged can be: " few", under half the marks answered, or " early", handed in before time with blanks. Its rows stay in the log. */
+function aside_(u, r) {
+  var sit = /^(pp-[a-z0-9]+)-/.exec(r.id);
+  return !!sit && r.kind === 'Topic review' && / (few|early)$/.test(r.part || '') && !!u.off[sit[1]] && u.off[sit[1]].off;
 }
 
 /** The log, turned into email -> what is known about that student. With `only`, just that student's rows; with `upTo`, no further than that row. */
@@ -415,7 +423,9 @@ function start_(s, u, exams, site, readOnly, plan) {
   out.ratings = u.ratings;
   out.rated = u.rated;      // when: a laptop with older unsent work must not show it over newer work
   out.set = u.set;
-  out.results = u.results;
+  out.results = u.results.filter(function (r) { return !aside_(u, r); });
+  out.aside = u.results.filter(function (r) { return aside_(u, r); });      // shown as not counted, and can be put back
+  out.off = u.off;     // {sitting: {t, off}}. Its being here also tells the website this script can set a paper aside
   out.skills = u.skills || [];
   out.core = u.core;
   out.learned = u.learned;
@@ -724,6 +734,12 @@ function row_(e, student, now) {
     row[4] = 'Lost marks'; row[12] = JSON.stringify({ lost: lost });
     return row;
   }
+  // a paper the student hadn't finished, set aside so that it doesn't count, or put back. A sitting is the start of its rows' ids. Nothing is changed or deleted: the newest row wins
+  if (e.type === 'off') {
+    if (!/^pp-[a-z0-9]{6,12}$/.test(String(e.sit)) || typeof e.off !== 'boolean') return null;
+    row[4] = 'Not counted'; row[12] = JSON.stringify({ sit: String(e.sit), off: e.off });
+    return row;
+  }
   // a test or exam the student has coming up: its date and topic (0 = the whole course). Changing or removing one adds a row, so the old date stays in the log
   if (e.type === 'test') {
     var day = String(e.date), ms = Date.parse(day + 'T00:00:00Z');
@@ -827,16 +843,16 @@ function paperName_(id) {
   return COSMOS_PAPER_NAMES[id] || (m ? ({ '01': 'Jan', '06': 'Jun', '11': 'Nov' }[m[3]] || m[3]) + ' 20' + m[2] + ' Paper ' + m[1] + (m[4] ? 'R' : '') : t ? t.length < 3 ? t.join(' and ') + ' test' : 'Mixed topic test' : 'Paper');
 }
 
-/** One student as TeacherData.js wants them. exams: every school exam with its real total, and every paper sat on the website; one that was untimed, paused or mostly blank doesn't count towards the average grade. */
+/** One student as TeacherData.js wants them. exams: every school exam with its real total, and every paper sat on the website; one that was untimed, paused or mostly blank doesn't count towards the average grade, and one set aside as not finished is left out. */
 function forTeacher_(s, name, u, rows, marks) {
   var by = {}, exams = [];
   function add(k, name, t, m, counts) { var e = by[k]; if (!e) exams.push(e = by[k] = { name: name, t: t, got: 0, of: 0, counts: counts }); e.got += m.got; e.of += m.of; }
   marks.forEach(function (m) { add('exam ' + m.id, m.name, m.t, m, true); });
   var paper2 = /-2P-/, two = s.route === '4SD0';      // Double Award: their website leaves out Paper 2P questions (mockups/student/state.js), so this does too
-  var results = u.results.filter(function (r) { return !two || r.kind === 'Topic review' || !paper2.test(r.part || ''); }).map(function (r) {
+  var results = u.results.filter(function (r) { return !aside_(u, r); }).filter(function (r) { return !two || r.kind === 'Topic review' || !paper2.test(r.part || ''); }).map(function (r) {
     if (r.kind !== 'Topic review') return r;
-    var m = /^Paper (.+?) (timed|untimed|paused)( late)?( few)?$/.exec(r.part || ''), name = m ? paperName_(m[1]) : 'Topic review';
-    if (m) add(r.t + ' ' + m[1], name, r.t, r, m[2] === 'timed' && !m[4]);
+    var m = /^Paper (.+?) (timed|untimed|paused)( late)?( few| early)?$/.exec(r.part || ''), name = m ? paperName_(m[1]) : 'Topic review';
+    if (m) add(r.t + ' ' + m[1], name, r.t, r, m[2] === 'timed' && m[4] !== ' few');
     r = Object.assign({}, r, { name: name });
     if (two && r.parts && r.parts.some(function (x) { return paper2.test(x[0]); })) { r.parts = r.parts.filter(function (x) { return !paper2.test(x[0]); }); r.got = r.of = 0; r.parts.forEach(function (x) { r.got += x[1]; r.of += x[2]; }); }
     return r;

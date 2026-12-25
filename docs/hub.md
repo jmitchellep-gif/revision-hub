@@ -31,7 +31,7 @@ The class page John approved on 26 Dec, and the student page that goes with it (
 - **`hub/teacher/source.js`** takes the place of `class-demo.js`: `api_classes` for every class at once, `api_studentPage` for one student, `api_taught` for the topics taught. It also draws Feedback.
 - **Topics taught** go in a `Classes` tab, made by the first tick: one row a class, with the topics by name, which a teacher can also edit there. A class with none listed shows all eight. A tick shows at once and is saved behind it; if it can't be saved, the page says so.
 - **A class on both courses** takes the course most of its students are on. Each student is judged on their own.
-- **Exams** are real totals from `ExamQuestions` and `ExamMarks`. A blank beside a question counts as 0 if the student has any other mark on that exam (our choice); all blank means they were away, and so does a word such as "absent". Paper 2P questions are left out for Double Award, as on their own website. Papers sat on the website are listed too, but count towards the average grade only if they were timed and at least half answered.
+- **Exams** are real totals from `ExamQuestions` and `ExamMarks`. A blank beside a question counts as 0 if the student has any other mark on that exam (John, 25 Dec: a blank is taken as not answered or can't answer); all blank means they were away, and so does a word such as "absent". Paper 2P questions are left out for Double Award, as on their own website. Papers sat on the website are listed too, but count towards the average grade only if they were timed and at least half answered.
 - **Left out of the approved page,** and so gone from the hub: Key ideas for a whole class, lowered targets, and the note on students who mark themselves high. The code is in the Git history.
 - Tests: `node hub/test/teacher.test.js` (browser), and the "teacher view" ones in `hub.test.js`.
 
@@ -77,6 +77,14 @@ The script keeps an answer only if it holds a digit, is 24 characters or fewer a
 - Set a whole paper's entries in **one** write to `lk-lost`, keeping every other entry in the list (one left out is cleared): that saves one `Lost marks` row, with all of them under Details. A later change adds a row, and the newest counts for each part. It changes no marks, stages or "last worked".
 
 Switched on, 25 Dec 2026 (`KEEP_REASONS` in `live.js`).
+
+**Papers not finished** (John, 25 Dec: "What we don't want to do is have them answer 1 or 2, have to go off somewhere and thus kind of record that as a mark"): a student can set a flagged paper aside so that it doesn't count, and put it back.
+
+- **A sitting** is the start of its rows' ids: `pp-` and the time in base 36, such as `pp-mfz2k1ab`. `lk-papers` has it as `sit`.
+- **Flagged** = the `Paper ...` name ends in ` few` (under half the marks answered: no grade either way) or ` early` (handed in before time with blanks, half or more answered: it counts, unless set aside). Only these can be set aside. `Code.js` (`aside_`) checks this as well as `live.js`, so a low mark on a finished paper always counts.
+- **To set one aside,** a page writes `lk-not-counted` = `{"pp-mfz2k1ab": true}`, keeping the other entries, then reloads. Leave the entry out to put it back. Hide the control when `COSMOS_HUB.setsAside()` is false (a script too old to keep it, or a teacher looking at a real student).
+- **What happens:** `live.js` moves the paper's rows from `lk-<topic>-results` to `lk-set-aside`, so no page has to leave them out itself. In `lk-papers` it stays, with `aside: true` and `counts: false`. Stars, averages, core skills and the teacher view all leave it out.
+- **In the Sheet** it is one `Not counted` row, `{"sit": ..., "off": true}`. The newest row for a sitting wins. The paper's own rows are never changed or deleted. Teachers' exams can't be set aside.
 
 **Exam parts inside a paper:** a `Paper ...` row may carry `parts: [[part id, marks, out of], ...]`, up to 40, so those marks can count towards the core skills each part tests (`part-skills.js`). Ids and marks only.
 
@@ -193,7 +201,7 @@ Fri 25 Dec 2026, by John: version 8 live, and the same test with group saving. L
 ## Not done yet
 
 - Real student sign-in still has to be tried on Google.
-- **Waiting for the next deploy:** the planner and half-finished quizzes (`saveKept_` in `Code.js`, and `kept` in `Index.html`). The website starts sending them by itself once that version is live, and `FORMAT` stays the same.
+- **Waiting for the next deploy:** the planner and half-finished quizzes (`saveKept_` in `Code.js`, and `kept` in `Index.html`). The website starts sending them by itself once that version is live, and `FORMAT` stays the same. The same deploy brings the teacher view, topics covered in school and papers set aside as not finished.
 - A paper left half way lasts only while the tab is open, because its written answers are never saved.
 - **Tried on Google only by the speed test so far:** Feedback, finished lessons, exam parts in papers, answers, reasons for lost marks, corrections still to do and core skill stars. Each needs one try as a made-up student on the live link.
 - **When `FORMAT` in `Code.js` changes, run `forgetCopies` straight after deploying** (script editor, choose it in the list at the top, Run): copies made between loading and deploying can miss work saved in between.

@@ -413,6 +413,18 @@ test('teacher view: papers sat on the website have their names, and only a timed
   F.as('teacher@example.test'); const u = page(A); assert.deepEqual(u.exams.filter(e => e.of === 32).map(e => [e.name, e.got, e.of, e.grade]), [['Nov 2024 Paper 2PR', 30, 32, '9'], ['Radioactivity test', 2, 32, null], ['Radioactivity paper', 2, 32, null]]); assert.equal(u.exams.length, was + 3); assert.deepEqual(u.latest.filter(x => /2PR/.test(x.n)).map(x => [x.got, x.of]), [[30, 32]]);
   L.splice(n); g.forgetCopies();
 });
+test('a paper set aside as not finished: out of stars, results and the teacher view, put back whole, and nothing deleted', () => {
+  F.as(A); const L = F.sheet('CosmosLog').rows, n = L.length, t = Date.now() - 1000, ten = 'pp-aaaaaaa1', d = () => J(g.api_start(null)), rows = (sit, part, at) => ['S51', 'S52'].map(s => ({ id: sit + '-' + s + 'a', t: at, type: 'result', kind: 'Topic review', star: s, part, got: 1, of: 16, auto: true, parts: [['q' + s, 1, 16]] })), off = (sit, off, at, o) => save([{ id: id(), t: at, type: 'off', sit, off, ...o }], null);
+  const was = d(), T = () => { F.as('teacher@example.test'); const p = page(A); F.as(A); return p; }, before = T(); assert.deepEqual([was.off, was.aside], [{}, []]);
+  off(ten, true, t + 5);      // it can arrive before the paper does
+  save([...rows(ten, 'Paper RAD-1 timed few', t), ...rows('pp-aaaaaaa2', 'Paper RAD-1 timed early', t + 1), ...rows('pp-aaaaaaa3', 'Paper RAD-1 timed', t + 2)], null);
+  assert.deepEqual([d().results.length, d().aside.length], [was.results.length + 4, 2]); const early = T().exams.filter(e => e.of === 32); assert.equal(early.length, before.exams.filter(e => e.of === 32).length + 2); assert.ok(early.some(e => e.grade));
+  off('pp-aaaaaaa2', true, t + 6); off('pp-aaaaaaa3', true, t + 6);      // the last one was finished, so it stays
+  assert.deepEqual([d().results.length, d().aside.map(r => r.id).sort()], [was.results.length + 2, [ten + '-S51a', ten + '-S52a', 'pp-aaaaaaa2-S51a', 'pp-aaaaaaa2-S52a']]); assert.equal(T().exams.length, before.exams.length + 1); assert.equal(T().cols.t7.bars.marks[1], before.cols.t7.bars.marks[1] + 32);
+  off(ten, false, t + 4); assert.equal(d().aside.length, 4); off(ten, false, t + 7); assert.equal(d().aside.length, 2); F.as('teacher@example.test'); g.forgetCopies(); F.as(A); assert.equal(d().aside.length, 2);      // the newest wins, not the last to arrive
+  assert.equal(L.length, n + 6 + 5); for (const o of [{ sit: 'S51' }, { sit: 'pp-aaaaaaa1-S51a' }, { sit: '__proto__' }, { off: 'yes' }]) assert.equal(off(ten, true, t, o).saved.length, 0);
+  L.splice(n); F.as('teacher@example.test'); g.forgetCopies();
+});
 test('teacher view: blank marks, two papers on one day, and Paper 2P on Double Award', () => {
   F.as('teacher@example.test'); const S = F.sheet, X = [S('Exams').rows, S('ExamQuestions').rows, S('ExamMarks').rows], n = X.map(x => x.length), day = new Date(Date.now() - 3 * D);
   X[0].push(['P1', 'Mock', day], ['P2', 'Mock', day]); X[1].push(['P1', '1', 40, 'P1.4'], ['P1', '2', 5, 'P1.4'], ['P2', '1', 40, 'P1.4']); X[2].push(['P1', A, '1', 40], ['P1', A, '2', ''], ['P2', A, '1', 0], ['P1', B, '1', ''], ['P1', B, '2', '']);
