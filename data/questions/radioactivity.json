@@ -11736,7 +11736,7 @@
      "undecayed"
     ]
    },
-   "feedback": "Half-life is the time taken for the activity of a sample to halve. 'Mass' or 'amount' is not precise enough to earn the mark.",
+   "feedback": "Half-life is the time taken for the activity of a sample to halve. Avoid 'mass' or 'amount': the mass of a sample hardly changes, and only a few mark schemes accept it.",
    "model": "activity",
    "key_terms": [
     "half-life",
@@ -12021,7 +12021,7 @@
      {
       "t": "It is the time taken for the mass of a sample to halve.",
       "ok": false,
-      "why": "Examiners don't credit the mass of the sample: it hardly changes, because decayed nuclei become daughter nuclei, which are still there."
+      "why": "The mass of the sample hardly changes, because decayed nuclei become daughter nuclei, which are still there. A few mark schemes accept mass, but activity always scores."
      },
      {
       "t": "It is the time taken for the energy of the radiation to halve.",

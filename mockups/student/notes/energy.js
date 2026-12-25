@@ -623,7 +623,7 @@
     "id": "renewable",
     "term": "Renewable energy resource",
     "q": "What is a renewable energy resource?",
-    "text": "An energy resource that <mark>will not run out</mark>, because it is replaced naturally.",
+    "text": "An energy resource that will <mark>not run out</mark>, because it is replaced naturally.",
     "eg": "wind, solar, waves, tides, hydroelectric, geothermal",
     "not": "“It can be re-used”",
     "only": "4PH1"

@@ -9,6 +9,10 @@
 <link rel="stylesheet" href="core/phone.css">
 <link rel="stylesheet" href="core/phone-check.css">
 <style>@media (max-width:760px){.ovbox .tiles.w4.gen7{grid-template-columns:repeat(3,minmax(0,1fr))}}.ovbox .tiles.w4{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.ovbox .tiles.w2{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.ovbox .tiles.one1{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.ovbox .tiles.w4 .tile,.ovbox .tiles.w2 .tile{white-space:normal;text-align:center;line-height:1.1;min-height:32px;padding:3px 4px}.ovbox .tiles.w4 .tile::before,.ovbox .tiles.w2 .tile::before{display:none}.ovbox .tiles.w3{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}.ovbox .tiles.w3 .tile{white-space:normal;text-align:center;line-height:1.1;min-height:32px;padding:3px 4px}.ovbox .tiles.w3 .tile::before{display:none}.ovbox.away,.away .ovbox{visibility:hidden}.oneS{display:grid;gap:4px}.twoS{display:grid;grid-template-columns:1fr 1fr;gap:16px}</style>
+<style>/* the new Wave basics uses the Radioactivity Lab's wider text */@media (min-width:761px){.main{grid-template-columns:122px minmax(0,1fr) 316px}#rail .tile span{font-size:.92rem !important;line-height:1.08 !important}#rail .tile{min-height:47px !important;gap:1px !important;padding:3px !important}#rail .tile svg{display:block !important;width:18px;height:18px}.xrow{display:grid !important;grid-template-columns:.8fr 1.1fr .8fr;gap:6px}.xrow .xb{white-space:normal !important;min-width:0;padding:4px 5px;line-height:1.15}}@media (max-width:760px){#rail{grid-template-columns:repeat(3,minmax(0,1fr)) !important}#pop .pbox{zoom:1 !important}.stage-bar #playBtn{min-width:0;flex:1 1 112px;padding-left:6px;padding-right:6px}.stage-bar .sb-sp{display:none}.stage-bar #resetBtn{padding-left:9px;padding-right:9px}}.ovbox .tiles.w4 .tile{font-size:.9rem;letter-spacing:-.025em;padding:3px 1px}.wbpic svg{display:block;width:100%;max-width:280px;height:auto;margin:2px auto 8px}</style>
+<style>.wrow .ecbtn.two{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wrow .btn{grid-column:auto!important;width:auto;min-width:0;padding-left:6px;padding-right:6px}.wrow{margin-top:8px}</style>
+<style>@media (min-width:761px) and (max-height:760px){#rail{gap:3px;padding:7px 8px}#rail .tile{padding:2px 3px !important;min-height:0 !important}#rail .tile svg{width:15px !important;height:15px !important}#rail .tile span{line-height:1.02 !important;font-size:.88rem !important}}@media (max-width:760px){.ovbox .tiles.one3 .tile{padding:4px 4px !important;gap:4px !important;font-size:15px !important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -63,6 +67,7 @@ window.LAB_DEF = {id:'energy', title:'Energy Lab', version:1, topic:'energy', le
 <script src="core/plot.js"></script>
 <script src="electricity/circuits.js"></script>
 <script src="waves/common.js"></script>
+<script src="core/cards.js"></script>
 <script src="energy/common.js"></script>
 <script src="energy/stores.js"></script>
 <script src="energy/efficiency.js"></script>

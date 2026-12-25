@@ -88,7 +88,7 @@
     "id": "year",
     "term": "Year",
     "q": "What is one year?",
-    "text": "The time taken for the Earth to <mark>orbit the Sun once</mark>, about 365 days."
+    "text": "The time taken for the Earth to <mark>orbit the Sun</mark> once, about 365 days."
    },
    {
     "id": "day",
@@ -159,7 +159,7 @@
     "id": "orbitalradius",
     "term": "Orbital radius",
     "q": "What is orbital radius?",
-    "text": "The distance from the <mark>centre of the orbit</mark> to the object that is moving round it. For a planet, it is the distance from the centre of the Sun."
+    "text": "The distance from the <mark>centre</mark> of the orbit to the object that is moving round it. For a planet, it is the distance from the centre of the Sun."
    },
    {
     "id": "timeperiodorbit",
@@ -418,7 +418,7 @@
     "id": "redshift",
     "term": "Red-shift",
     "q": "What is red-shift?",
-    "text": "An <mark>increase in the wavelength</mark> of light because its source is moving away from the observer.",
+    "text": "An <mark>increase</mark> in the <mark>wavelength</mark> of light because its source is moving away from the observer.",
     "eg": "light from distant galaxies",
     "only": "4PH1"
    }

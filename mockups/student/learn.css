@@ -668,8 +668,8 @@ section.lrn:has(.mm){max-width:1760px;min-height:0;padding:10px 20px;margin-bott
 .mm-w.mm-g1{font:800 17px/20px var(--font-head)}
 .mm-w.mm-r{transform:translate(9px,-50%);text-align:left;background:none}.mm-w.mm-l{transform:translate(calc(-100% - 9px),-50%);text-align:right;background:none}
 .mm-w.mm-wk{color:var(--lt-ink);font-weight:600;opacity:0}.mm-w.mm-wk.mm-kept,.mm-w.mm-wk.mm-y{opacity:1}
-.mm-hub{position:absolute;transform:translate(-50%,-50%);text-align:center;font:800 18px/1.1 var(--font-head);white-space:nowrap}
-.mm-hub img{width:calc(74px*var(--big,1));display:block;margin:0 auto 3px}
+.mm-hub{position:absolute;transform:translate(-50%,calc(-35px*var(--big,1) - 12px));text-align:center;font:800 18px/1.1 var(--font-head);white-space:nowrap}
+.mm-hub img{width:calc(74px*var(--big,1));height:calc(70px*var(--big,1));object-fit:contain;display:block;margin:0 auto 3px}
 .lrn .mm-i{position:absolute;transform:translateX(-50%);display:block;width:auto;min-height:0;padding:0;border:0;background:none;color:var(--lt-ink);text-align:center;box-shadow:none;transition:opacity .15s}
 .mm-i svg{display:block;width:calc(88px*var(--big,1));height:calc(57px*var(--big,1));margin:0 auto;background:var(--lt-card);border:2.500px solid var(--c);border-radius:10px;box-sizing:border-box;box-shadow:0 3px 8px rgba(20,36,61,.12)}
 .mm-i b{display:table;margin:0 auto;font:800 16px/20px var(--font-body,inherit);white-space:nowrap;background:var(--lt-card);padding:0 5px;border-radius:7px;margin-top:2px}
@@ -704,6 +704,12 @@ section.lrn:has(.mm){max-width:1760px;min-height:0;padding:10px 20px;margin-bott
 .mm-list .mm-i svg{flex:none;margin:0;width:112px;height:72px;border-radius:12px}.mm-list .mm-i text{font-size:15px}.mm-list .mm-i text.mm-big{font-size:17px}.mm-list .mm-i b{display:block;margin:0;padding:0;white-space:normal}
 .mm-list small{display:block;margin-top:4px;padding-left:20px;text-indent:-20px;font-size:16px;line-height:20px;font-weight:400}.mm-list small em{font-style:normal;font-weight:700}.mm-list small i{font-style:normal}
 .mm-list .mm-go{margin:8px 0 4px}
+/* a table of nuclear equations in the narrow panel: each decay on its own, with what happens under it */
+.mm-n .tn-t:not(.tn-dec){font-size:16px;hyphens:manual;overflow-wrap:normal}.mm-n .tn-t:not(.tn-dec) :is(th,td){padding-inline:4px}
+/* a table too wide for the panel: one row under another, each cell with its heading in front (learn.js, beside) */
+.mm-n .tn-stk,.mm-n .tn-stk tbody,.mm-n .tn-stk tr,.mm-n .tn-stk :is(th,td){display:block;width:auto}.mm-n .tn-stk tr:first-child{display:none}.mm-n .tn-stk tr{border-top:1px solid var(--lt-line);padding:6px 0}.mm-n .tn-stk :is(th,td){border:0;padding:1px 0}.mm-n .tn-stk td[data-h]::before{content:attr(data-h) ": "}
+.lrn .mm-n .tn-eq{font-size:16px;word-spacing:-2px}
+.mm-n .tn-dec,.mm-n .tn-dec tbody{display:block;width:auto}.mm-n .tn-dec tr:has(th[scope=col]),.mm-n .tn-dec tr:first-child:not(:has(td)){display:none}.mm-n .tn-dec tr{display:grid;grid-template-columns:78px 1fr;align-items:center;border-top:1px solid var(--lt-line);padding:6px 0}.mm-n .tn-dec td,.mm-n .tn-dec tr>th{border:0;padding:2px 0;width:auto}.mm-n .tn-dec tr>:nth-child(n+3){grid-column:1/-1}.mm-n .tn-dec td:nth-child(4)::before{content:"Mass number: "}.mm-n .tn-dec td:nth-child(5)::before{content:"Atomic number: "}
 /* ---------- flashcards (flashcards.js) ---------- */
 #main:has(.fc-set,.fc-play,.fc-end){width:min(1320px,calc(100% - 24px))}
 section.lrn:has(.fc-set,.fc-play,.fc-end){max-width:1320px;padding:10px 24px 14px;min-height:min(calc(100vh - 84px),760px)}

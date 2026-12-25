@@ -315,3 +315,25 @@ One fresh review: 11 must-fix points and most of the smaller ones corrected; the
 - **The Big Bang (S82):** the expansion is worked out for a universe 13.8 billion years old. The picture is always full, so that it never looks like an explosion with a centre. From a galaxy: every other galaxy moves away. CMB: the same from every direction.
 
 One fresh review: 20 points, all corrected; the corrections were checked by us, not by a second reviewer. Every Astrophysics star now has a simulation.
+
+## Energy Lab in the new format (LIVE 25 Dec 2026)
+
+- All eight simulations (S30 to S36, S75): one picture fills the bench, the graph sits on a dark board beside it (under it on a phone), and a row of readings goes under the picture. `enBench()` and `enBoard()` in `energy/common.js` do this; a scene drawn with `enFit()` paints its background out to the edges when its box has `full`.
+- 50 information cards (it was 31), most with a small drawing; the Learn pop-ups use some of them (`nPic`). The Learn steps and questions are the ones reviewed before.
+- Fresh review: 23 points, all corrected; the corrections were checked by us, not by a second reviewer.
+- Our choices, easy to change: while a car brakes or a band launches the toy, the row names the two stores and the method; at rest it names only the store that holds the energy. The work done on the ramp shows only in Explore, because Learn asks for it.
+
+## Matter Lab: the four older simulations in the new format (LIVE 25 Dec 2026)
+Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids and gases (S40): one picture fills the bench, graph or table on a dark board, readings under the picture, six cards each, most with a small drawing. Learn steps and questions unchanged.
+- Reviewed once by a fresh reviewer; 14 of 16 points corrected and tested again. Left: the eye close to the cylinder's base for a very small pour, and board questions with no picture (13 of them) show a nearly empty board.
+- Ours: the foam and the snow always sink by the true amount, even when the pressure is hidden, because the same box sinking less or more is what the student is meant to see. The number stays hidden.
+- Ours: the stone or bolt is on the balance first, then on a thread, when the balance reads 0.0 g and the mass stays written under it.
+- Ours: the tank is 6.5 m deep and the sensor goes to 5 m, so there is water under it at every setting.
+
+
+## Electricity Lab in the new format (LIVE 25 Dec 2026)
+
+- All eight simulations (S13 to S21, S70 to S72): one picture fills the bench, graph, table or close-up on a dark board, a row of readings under the picture, 49 information cards, most with a small drawing. `electricity/bench.js` holds the circuit drawings for the cards.
+- Every Learn step and all 203 Check questions run at laptop and phone size. One fresh review: 22 points, all corrected; the corrections were checked by us, not by a second reviewer.
+- Every worked answer in this lab now follows John's order: formula, substitute, rearrange, answer.
+- Ours: near an uncharged ball only the electrons move, the protons stay evenly spread. "Make the current exactly" no longer shows the current before Submit. The paint sprayer can now be opened in Explore.

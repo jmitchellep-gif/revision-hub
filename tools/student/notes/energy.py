@@ -78,7 +78,7 @@ S.append(dict(star='S36',definitions=[
  mistakes=[m('Power is the amount of energy transferred in a given time.','Power is the <b>rate</b> of energy transfer: the energy transferred <b>per second</b>.','IG-PH-2P-2206-Q1a'),
  m('Using a time in hours.','Change to seconds first, by multiplying by 3600: 2.5 hours = <b>9000 s</b>.','IG-PH-2P-2311-Q4a')]))
 S.append(dict(star='S75',only=P,definitions=[
- d('renewable','Renewable energy resource','What is a renewable energy resource?','An energy resource that *will not run out*, because it is replaced naturally.||wind, solar, waves, tides, hydroelectric, geothermal','“It can be re-used”',P),
+ d('renewable','Renewable energy resource','What is a renewable energy resource?','An energy resource that will *not run out*, because it is replaced naturally.||wind, solar, waves, tides, hydroelectric, geothermal','“It can be re-used”',P),
  d('nonrenewable','Non-renewable energy resource','What is a non-renewable energy resource?','An energy resource that *will run out*, because it cannot be replaced once it is used.||coal, oil, natural gas, nuclear fuel','“It cannot be renewed”',P)],formulas=[],
  notes=[n('4.18P','In most power stations, moving steam, water or air transfers energy <b>mechanically</b> to the kinetic store of a <b>turbine</b>. The turbine turns a <b>generator</b>, which transfers energy <b>electrically</b>.'),
  n('4.18P',table(['Resource','Where the energy comes from'],[

@@ -134,7 +134,7 @@ sp("S55-61", "P7.13", 2, "A source has an activity of 640 Bq and a half-life of 
    "Halve three times: 640 → 320 → 160 → 80 Bq.", ["half-life", "activity"], carried=[3])
 sp("S55-62", "P7.12", 1, "A student defines half-life.",
    ["Half-life is a property of each isotope.", "It is half the time it takes for all the nuclei to decay.", "Different isotopes have different half-lives."], 1,
-   [o("It is the time taken for the activity of a sample to halve.", True), o("It is the time taken for the mass of a sample to halve.", why="Examiners don't credit the mass of the sample: it hardly changes, because decayed nuclei become daughter nuclei, which are still there."),
+   [o("It is the time taken for the activity of a sample to halve.", True), o("It is the time taken for the mass of a sample to halve.", why="The mass of the sample hardly changes, because decayed nuclei become daughter nuclei, which are still there. A few mark schemes accept mass, but activity always scores."),
     o("It is the time taken for the energy of the radiation to halve.", why="Half-life is about how many decays happen each second (the activity), not the energy of the radiation."),
     o("It is the time taken for the mass of each nucleus to halve.", why="A nucleus decays all at once, at a random moment. Half-life is about the activity of a large number of nuclei.")],
    "Half-life is the time taken for the activity of a sample to halve.", ["half-life", "activity"])

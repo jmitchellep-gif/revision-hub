@@ -854,7 +854,7 @@
    },
    {
     "text": "mass of the sample (or substance)",
-    "why": "Ignored or rejected: the sample's mass hardly changes."
+    "why": "Not safe: most schemes ignore it, although IG-PH-1P-2001-R-Q9bi credits \"mass\". The sample's mass hardly changes, so say activity."
    }
   ],
   "schemes": [

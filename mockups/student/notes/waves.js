@@ -29,7 +29,7 @@
     "id": "wavelength",
     "term": "Wavelength",
     "q": "What is the wavelength of a wave?",
-    "text": "The distance from one point on a wave to the <mark>same point on the next wave</mark>.",
+    "text": "The distance from one point on a wave to the <mark>same point</mark> on the next wave.",
     "eg": "from one crest to the next crest",
     "not": "“The length of the wave”"
    },
