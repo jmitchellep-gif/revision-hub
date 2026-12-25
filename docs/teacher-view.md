@@ -78,7 +78,7 @@ John approved the class page on 26 Dec: "the teacher view looks right for the mo
 - Changed (ours): "how much has been done" is key ideas tried, not how many students have worked; text is 14 px or more; no advice, notes or footnotes on the page.
 - "Tried" counts website work only, because one test would mark a whole topic as tried.
 - Too few results (John, 26 Dec, on the student page: "we might as well show that data, even if it's like provisional"): the percentage shows in its usual place, with its own colour faded and striped and no edge, and the key says "Provisional". Both pages and the pop-up. The class average does the same when under half the class has a firm score, and then averages every score in the column. This replaces the white box described below.
-- Percentages key: off the student page (John, 26 Dec), because each box says its number. Still on the class page.
+- Percentages key: off the student page (John, 26 Dec), because each box says its number. Off the class page too, for the same reason (ours, 26 Dec).
 - Student page: the marks box from the class page, with the three bars of the student's own dashboard (confidence, quizzes, exam questions). A bar needs 10 exam marks; below that the bar is provisional, with "3 of 5 marks" beside it. Exams with their grades, and the latest website work. A topic or skill opens to its key ideas.
 - Core skills: the 15 core skill stars, scored from their quizzes and from website exam questions (`part-skills.js` says which skill points each part tests). A question on several key ideas counts for each of them, and its marks count once. Same thresholds as topics, except a skill with two key ideas needs only two (ours).
 - An exam or website paper counts towards the average grade from 30 marks.

@@ -880,9 +880,9 @@ var TeacherSource = (function () {
     return '<button class="t-hd ' + c + '" data-sort="' + key + '" aria-pressed="' + on + '"><span>' + label + '</span><svg viewBox="0 0 12 8" ' + (on ? 'role="img" aria-label="' + (key === 'name' ? sort.up ? 'A to Z' : 'Z to A' : sort.up ? 'lowest first' : 'highest first') + '"' : 'aria-hidden="true"') + '><path d="' + (on && !sort.up ? 'M0 0h12L6 8z' : 'M0 8h12L6 0z') + '"/></svg></button>';
   }
   var SPLIT = '<div class="t-kn"></div><div></div><div class="t-sk"></div>';      // the space between the two panels
-  /** What the boxes mean. old, early = is there an older or a provisional result on this page? The student page leaves out the bands, since each box says its percentage (John, 26 Dec). */
+  /** What the boxes mean. old, early = is there an older or a provisional result on this page? No key for the bands, since each box says its percentage (John, 26 Dec, on the student page). */
   function marks(old, early) { return (early ? '<li><i class="t-early"></i>Provisional</li>' : '') + (old ? '<li>' + CLOCK + 'Over 4 weeks old</li>' : ''); }
-  function key(old) { return '<ul class="t-key"><li><b>Marks scored</b></li><li><i class="t-r0"></i>Under 40%</li><li><i class="t-r1"></i>40–59%</li><li><i class="t-r2"></i>60–79%</li><li><i class="t-r3"></i>80% or more</li><li><span>–</span>No work</li>' + marks(old, true) + '</ul>'; }
+  function key(old) { return '<ul class="t-key"><li><b>Marks scored</b></li><li><span>–</span>No work</li>' + marks(old, true) + '</ul>'; }
   function cell(html, k) { return '<div class="t-c ' + k + '">' + html + '</div>'; }
   function columns(taught) { return taught.map(function (t) { return { key: 't' + t, n: TOPICS[t - 1], k: 't-kn' }; }).concat(SKILLS.map(function (n, i) { return { key: 'k' + (i + 1), n: n, k: 't-sk' }; })); }
   function row(first, target, exam, cols, fn, c) {
