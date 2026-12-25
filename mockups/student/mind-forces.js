@@ -22,7 +22,7 @@ S67:{at:[194,4],c:'d',n:'Momentum and safety',p:`<path class="mm-x" d="M6 58H106
 S68:{at:[586,4],c:'d',n:'Newton’s third law',p:`<rect class="mm-f" x="32" y="24" width="20" height="26" rx="3"/><rect class="mm-f" x="60" y="24" width="20" height="26" rx="3"/>${ar(32,37,8,37,'mm-c')}${ar(80,37,104,37,'mm-c')}${tx(42,42,'A')}${tx(70,42,'B')}`},
 S69:{at:[698,3],c:'b',n:'Moments',p:`<path class="mm-s" d="M44 40L34 60H54Z"/><path class="mm-g mm-ink" d="M8 38H104"/>${ar(16,14,16,36,'mm-c')}${ar(96,20,96,36,'mm-c')}`}},
 branches:[['top','S1'],['top','S2'],['top','S4','Motion','down'],['S2','S3','gradient','','gradient is speed'],['S4','S5','gradient','','gradient is acceleration'],
- ['top','S6'],['top','S7','Forces','down'],['S6','S12','stretch','','can stretch a spring'],['S6','S9','gravity','r','the force of gravity'],['S9','S69','centre of|gravity','r','weight acts at the centre of gravity'],
+ ['top','S6'],['top','S7','Forces','down'],['S6','S12','stretch','','can stretch a spring'],['S6','S9','gravity','r','the force due to gravity'],['S9','S69','centre of|gravity','r','weight acts at the centre of gravity'],
  ['top','S8','Effects','r'],['S8','S11','brakes slow|the car'],['S8','S10','forces|balanced','','resultant force becomes zero'],
  ['S8','S66','a force changes|momentum','r'],['S66','S67','longer time,|smaller force'],['S66','S68','forces in|a collision']],
 links:[['S1','S2','velocity','','velocity has a direction'],['S2','S4','change in velocity|each second','l'],['S6','S7','add or|subtract','r'],['S5','S11','area is|the distance'],['S7','S8','F is the|resultant',22],['S8','S4','gives an|acceleration'],['S9','S10','balanced by|air resistance','l','weight balanced by air resistance','top']]};
