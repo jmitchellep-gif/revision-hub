@@ -155,7 +155,7 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin:0 0 6px;font-size
 <div class="card"><p>Each ring shows how complete a part is; the yellow stretch is what was added since Tue 22 Dec. A number in orange is how many of the items above sit on that part. Each part also has a shape for where it stands: live and reviewed, built but not reviewed, waiting, and so on (key above the map). Percentages marked ~ are estimates; "measured" ones are counted.</p></div>
 </section>
 </div>
-<p class="foot">Updated Fri 25 Dec, 12:30 (your time), from the repo, the project notes and every thread. Yellow on each ring and bar is progress since the map of Tue 22 Dec, 19:40 (about two and a half days; the nearest earlier map to 48 hours). Parts that are new since then count from zero. Percentages marked ~ are estimates; "measured" ones are counted.</p>
+<p class="foot">Updated Fri 25 Dec, 20:05 (your time), from the repo, the project notes and every thread. Yellow on each ring and bar is progress since the map of Tue 22 Dec, 19:40 (about two and a half days; the nearest earlier map to 48 hours). Parts that are new since then count from zero. Percentages marked ~ are estimates; "measured" ones are counted.</p>
 
 <script>
 {
@@ -169,18 +169,17 @@ const RADDOC='https://claude.ai/artifact/7c9b2FH5dgxGqMFsZA3o26';
 // What needs John: same numbers as the list in the project chat
 const NEEDS=[
  {g:'Only you can do this',sub:'None urgent',items:[
-  {n:1,t:'Paste the cutaway message to ChatGPT, if you haven’t already',r:'You approved the ship’s shape today; the cutaway is ChatGPT’s next job.',h:'Holds up the ship cutaway, then the launch and deck pictures.',l:L('The message',GH+'design-collaboration/messages/2026-12-25-claude-cutaway-go-ahead.md')},
-  {n:2,t:'Deploy the hub update from your Mac',r:'Adds the planner, half-finished quizzes and topics covered in school.',h:'Until then those aren’t kept between visits for real sign-ins.',l:L('Hub thread',T.hub)}
+  {n:1,t:'Deploy the hub update from your Mac',r:'Adds the planner, half-finished quizzes and topics covered in school.',h:'Until then those aren’t kept between visits for real sign-ins.',l:L('Hub thread',T.hub)}
+ ]},
+ {g:'Quick answer',items:[
+  {n:2,t:'May the Radioactivity Lab have the same green box for right answers?',r:'Every other lab, the quizzes and the core skills now show a right answer in a solid green box with a white tick.',h:'Only the Radioactivity Lab is different; it changes only with your yes.',l:L('Radioactivity Lab',LK+'sims/radioactivity-lab.html'),l2:L('Labs thread',T.labs)}
  ]},
  {g:'To look at',items:[
   {n:3,t:'Look at the new Motion graphs page',r:'The new version, with the booster, is the last lab not yet in the new format.',h:'Holds up Motion graphs replacing the old Forces sections.',l:L('Motion graphs',LK+'sims/motion-lab.html'),l2:L('Labs thread',T.labs)},
   {n:4,t:'Try the teacher class page',r:'A first working version in the dashboard’s look.',h:'Holds up the teacher view.',l:L('Class page',SITE+'mockups/teacher/class.html'),l2:L('Thread',T.teach)}
- ]},
- {g:'Quick answer',items:[
-  {n:5,t:'Say whether “pull of gravity” should change too',r:'The Forces Lab now says “the force due to gravity”.',h:'Nothing waits on it.',l:L('Labs thread',T.labs)}
  ]}
 ];
-const COMING='ChatGPT’s ship cutaway, then the launch and deck pictures; real pictures for the labs after its allowance resets on Tue 29 Dec.';
+const COMING='ChatGPT is out of usage until Tue 29 Dec, 13:21. Then: the cutaway message to paste to it, the ship cutaway, the launch and deck pictures, and real lab pictures.';
 
 const AHEAD=[
  'Unit spec points ("use these units") go in the Calculations core skill, not on a star.',
@@ -204,7 +203,7 @@ const LATER=[
  ['Rocket','One of ChatGPT\'s future Starship designs, then the launch video storyboard.'],
  ['After the pilot','AI marking of written answers; what counts as 100%; surprise rewards.']
 ];
-const SETTLED='Settled since the last version: mind maps and flashcards for every topic (your go), the 3D ship and booster shape (your yes), and the mains safety values (shown to you; nothing waits on them).';
+const SETTLED='Settled since the last version: “weight” is the one term for the force on an object, with “gravitational force” kept for orbits and stars; mind maps and flashcards for every topic (your go); the 3D ship shape (your yes).';
 
 const lab=(n,why)=>({n,p:0,st:'plan',miss:[why||'Not started']});
 const B=[
@@ -226,7 +225,7 @@ const B=[
  {n:'Teacher class page',p:50,st:'built',dec:['No. 4: try it'],done:['First version in the dashboard’s look'],miss:['Your try (no. 4)'],links:[L('Open',SITE+'mockups/teacher/class.html')]}
 ]},
 {n:'Quizzes and diagnostics',sum:'Every key idea has a 5-question quiz; stars with a simulation have a 10-question test in it.',subs:[
- {n:'Questions for every star',p:95,st:'live',done:['About 3,400 questions, every kind mixed, matched to the target grade','Every question fits a phone with equations on one line']},
+ {n:'Questions for every star',p:97,st:'live',done:['3,458 questions, every kind mixed, matched to the target grade','Independent check of every question, the labs and core skills: 193 changed'],links:[L('List of changes',GH+'docs/reviews/2026-12-25-question-check.md')]},
  {n:'Quick checks',p:95,st:'live',done:['5 questions; pause and leave, submit now or reset; answers kept']},
  {n:'Diagnostic tests',p:90,st:'live',done:['All 8 topics, 3 questions a key idea, at least 3 kinds; all three right makes it strong']},
  {n:'Nine nuclear questions',p:100,st:'live',done:['Checked by you; in the Radioactivity Lab']}
@@ -244,12 +243,12 @@ const B=[
  {n:'Reasons for lost marks',p:90,st:'live',done:['On every exam part that lost marks: Knowledge, Application or Exam technique','The website works it out where it can; the student picks otherwise','They guide Home’s next session']},
  {n:'Average exam grade',p:90,st:'live',done:['Whole papers and timed tests of 30 marks or more; under half answered doesn\'t count']}
 ]},
-{n:'Simulation labs',sum:'Every star has a simulation, each with a 10-question test. Pictures are stand-ins. Your Radioactivity Lab is the model.',subs:[
- {n:'Radioactivity',p:95,st:'live',done:['Version 40: eight simulations','The website\'s Learn questions live in Decay and Half-life (your yes)']},
+{n:'Simulation labs',sum:'Every star has a simulation, each with a 10-question test, all physics-checked. Pictures are stand-ins. Your Radioactivity Lab is the model.',subs:[
+ {n:'Radioactivity',p:95,st:'live',dec:['No. 2: the green box'],done:['Version 40: eight simulations, Learn questions in Decay and Half-life','Physics check: meltdown and used fuel wording; question check: 13 wording fixes'],links:[L('Open',LK+'sims/radioactivity-lab.html')]},
  {n:'Waves',p:100,st:'live',done:['All 10 simulations in the new format'],miss:['Stand-in pictures'],links:[L('Open',LK+'sims/waves-lab.html')]},
  {n:'Energy',p:100,st:'live',done:['All 8 stars have a simulation, new format'],miss:['Stand-in pictures'],links:[L('Open',LK+'sims/energy-lab.html')]},
  {n:'Electricity',p:100,st:'live',done:['Every star has a simulation and its own 10-question test'],miss:['Stand-in pictures'],links:[L('Open',LK+'sims/electricity-lab.html')]},
- {n:'Forces',p:85,st:'live',dec:['No. 3: look at Motion graphs'],done:['Every star has a simulation and its own 10-question test','Lab text says “the force due to gravity”'],miss:['New Motion graphs waits for your look (no. 3)']},
+ {n:'Forces',p:85,st:'live',dec:['No. 3: look at Motion graphs'],done:['Every star has a simulation and its own 10-question test','Independent physics check: corrections made','“Weight” for the force on an object'],miss:['New Motion graphs waits for your look (no. 3)'],links:[L('Open',LK+'sims/forces-lab.html')]},
  {n:'Solids, liquids and gases',p:100,st:'live',done:['All 10 stars have a simulation'],miss:['Stand-in pictures']},
  {n:'Magnetism',p:100,st:'live',done:['All stars have a simulation'],miss:['Stand-in pictures']},{n:'Astrophysics',p:100,st:'live',done:['All stars have a simulation, including galaxies, gravity on other worlds, star colour, life cycles'],miss:['Stand-in pictures']}
 ]},
@@ -268,7 +267,7 @@ const B=[
 {n:'Galaxy, rocket and launch',sum:'The story world.',subs:[
  {n:'Star chart and colour galaxy',p:90,st:'live',done:['Second click opens what was clicked; topic names clear of the edge']},
  {n:'Earth Home (story on)',p:70,st:'live',done:['Story switch keeps the student both ways']},
- {n:'Rocket and fuel',p:85,st:'live',dec:['No. 1: paste the cutaway message'],done:['Setup tasks build parts; fuel from 15 lit stars','3D ship and booster shape approved by you'],miss:['Cutaway next (no. 1)']},
+ {n:'Rocket and fuel',p:85,st:'live',done:['Setup tasks build parts; fuel from 15 lit stars','3D ship and booster shape approved by you'],miss:['Cutaway waits for ChatGPT (back Tue 29 Dec)']},
  {n:'Launch and Pale Blue Dot',p:70,st:'hold',miss:['Launch and deck pictures wait for the new ship design']}
 ]},
 {n:'Rewards and artefacts',sum:'Artefacts, books, quotes and the big moments.',subs:[
@@ -279,7 +278,7 @@ const B=[
 ]},
 {n:'Quality checks',sum:'How work is checked before you see it.',subs:[
  {n:'Gate before you see it',p:100,st:'live',done:['Fresh reviewer, layout check on every page (now catches split equations), your corrections list']},
- {n:'Whole-site checks',p:100,st:'live',done:['Overnight fault check 25 Dec found nothing broken (labs and core skills pages not covered)']},
+ {n:'Whole-site checks',p:100,st:'live',done:['Independent physics check of the labs: eight corrections (not every slider setting or Learn step)','Independent question check of the whole bank','Right answers shown the same way everywhere except the Radioactivity Lab']},
  {n:'Old rules to tidy',p:0,st:'doc'}
 ]},
 {n:'Student pilot',sum:'One class, one topic, two weeks, in January.',subs:[
@@ -306,7 +305,7 @@ document.getElementById('settled').textContent=SETTLED;document.getElementById('
 const DEMO=[
  {n:'Dashboard and Home',p:85,was:55,need:'The approved story-off dashboard is now Home. Left: finishing the Map, and the story-on look.'},
  {n:'Galaxy',p:92,was:85,need:'Star chart and colour galaxy work; the one Map for both modes is in the dashboard, being finished.'},
- {n:'Rocket view',p:85,was:75,need:'Setup tasks build parts for real; fuel from 15 lit stars. Art waits for ChatGPT’s new ship design.'},
+ {n:'Rocket view',p:85,was:75,need:'Setup tasks build parts for real; fuel from 15 lit stars. Cutaway waits for ChatGPT, back Tue 29 Dec.'},
  {n:'Rocket launch',p:60,was:60,need:'Launch and Pale Blue Dot with your recording work. Pictures wait for the new ship design.'},
  {n:'Demo students',p:85,was:85,need:'Made-up students with results behind every star; story switch keeps the student both ways.'},
  {n:'Artefacts on show',p:85,was:85,need:'All 8 close-ups. Three plinth artefacts need fixing (a brief for ChatGPT).'}
