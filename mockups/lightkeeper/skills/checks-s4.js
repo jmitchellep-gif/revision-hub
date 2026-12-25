@@ -319,7 +319,7 @@
         ['What is the rate of change of velocity called?', [['Acceleration'], ['Speed', 'Speed is distance travelled each second'], ['Velocity', 'Velocity is speed in a given direction'], ['Force', 'A force causes it, but is not its name']]],
         ['What is the rate of energy transfer called?', [['Power'], ['Current', 'Current is the rate of flow of charge'], ['Work', 'Work done is energy transferred, not its rate'], ['Force', 'Force is a push or a pull, in newtons']]],
         ['What is the rate of flow of charge called?', [['Current'], ['Voltage', 'Voltage is energy transferred per unit charge'], ['Power', 'Power is the rate of energy transfer'], ['Charge', 'Charge is what flows: its rate of flow is current']], 'current-word'],
-        ['What is force per unit area called?', [['Pressure'], ['Weight', 'Weight is the force of gravity on a mass'], ['Density', 'Density is mass per unit volume'], ['Force', 'Force is the push itself, not the push on each square metre']]],
+        ['What is force per unit area called?', [['Pressure'], ['Weight', 'Weight is the force due to gravity on a mass'], ['Density', 'Density is mass per unit volume'], ['Force', 'Force is the push itself, not the push on each square metre']]],
         ['What is distance travelled each second called?', [['Speed'], ['Acceleration', 'Acceleration is the rate of change of velocity'], ['Velocity', 'Velocity is speed in a given direction'], ['Power', 'Power is the rate of energy transfer']]]
       ]); },
       store(r) { return from(r, 'S4.8-store', [

@@ -146,7 +146,7 @@
       ]); },
       meter(r) { return from(r, 'S3.4-meter', [
         ['How is an ammeter connected?', [['In series with the component'], ['In parallel with the component', 'That is how a voltmeter goes'], ['In parallel with the battery', 'An ammeter goes in series with the component'], ['Across the switch', 'An ammeter goes in series with the component']]],
-        ['How is a voltmeter connected?', [['In parallel with the component'], ['In series with the component', 'That is how an ammeter goes'], ['In parallel with the switch', 'That measures the voltage across the switch, not the component'], ['In parallel with the battery', 'That measures the battery\'s voltage, not the component\'s']]],
+        ['How is a voltmeter connected?', [['In parallel with the component'], ['In series with the component', 'That is how an ammeter goes'], ['In parallel with the switch', 'That measures the voltage across the switch, not the component'], ['In series with the battery', 'That is how an ammeter goes']]],
         ['In a series circuit, an ammeter moves to the other side of a lamp. Its reading…', [['stays the same'], ['goes up', 'The current is the same all round a series circuit'], ['goes down', 'The current is the same all round a series circuit'], ['drops to zero', 'The circuit is still complete']]],
         ['What should an ammeter read before the circuit is switched on?', [['Zero'], ['The current you expect', 'No current flows yet: it should read zero'], ['A small reading, as it warms up', 'A reading with no current is a zero error'], ['Whatever it read last time', 'No current flows yet: it should read zero']]]
       ]); },
@@ -192,8 +192,8 @@
       many(r) {
         if (r() < 0.5) {
           const t = pick(r, [1.42, 1.25, 0.86, 1.6]), n = pick(r, [10, 20]), tot = r2(t * n);
-          return typed('S3.5-many', (n === 10 ? 'Ten' : 'Twenty') + ' swings of a pendulum take ⟦' + num(tot) + ' s⟧. Find the time for one swing.', 's', t,
-            [['one swing', 'total time ÷ ' + n], ['one swing', num(tot) + ' ÷ ' + n], ['one swing', num(t) + ' s']], { key: 'pe' + t + n, group: 'pendulum' });
+          return typed('S3.5-many', (n === 10 ? 'Ten' : 'Twenty') + ' swings of a pendulum take ⟦' + tot.toFixed(1) + ' s⟧. Find the time for one swing.', 's', t,
+            [['one swing', 'total time ÷ ' + n], ['one swing', tot.toFixed(1) + ' ÷ ' + n], ['one swing', num(t) + ' s']], { key: 'pe' + t + n, group: 'pendulum' });
         }
         const T = pick(r, [9.6, 8.4, 11.2, 10.5]), t = r3(T / 100);
         return typed('S3.5-many', 'A stack of 100 sheets of paper is ⟦' + num(T) + ' mm⟧ thick. Find the thickness of one sheet.', 'mm', t,
@@ -228,8 +228,8 @@
       zero(r) {
         const z = pick(r, [0.2, 0.3, 0.5, -0.2, -0.3]), m = pick(r, [24.6, 31.8, 52.4, 18.7]), R = r1(m + z);
         const zs = z < 0 ? '−' + num(-z) : num(z);
-        return typed('S3.6-zero', 'A balance reads ⟦' + zs + ' g⟧ with nothing on it. A stone reads ⟦' + num(R) + ' g⟧. Find its true mass.', 'g', m,
-          [['mass', 'reading − zero reading'], ['mass', num(R) + ' − ' + (z < 0 ? '(' + zs + ')' : zs)], ['mass', num(m) + ' g']], { key: 'z' + z + m, group: 'zero' });
+        return typed('S3.6-zero', 'A balance reads ⟦' + zs + ' g⟧ with nothing on it. A stone reads ⟦' + R.toFixed(1) + ' g⟧. Find its true mass.', 'g', m,
+          [['mass', 'reading − zero reading'], ['mass', R.toFixed(1) + ' − ' + (z < 0 ? '(' + zs + ')' : zs)], ['mass', num(m) + ' g']], { key: 'z' + z + m, group: 'zero' });
       },
       uncert(r) {
         const [v, u, d] = pick(r, [[[4.1, 4.3, 4.2], 's', 1], [[2.46, 2.50, 2.48], 's', 2], [[12.4, 12.0, 12.2], 'cm', 1], [[0.52, 0.58, 0.55], 'A', 2], [[31, 35, 33], '°C', 0]]);
