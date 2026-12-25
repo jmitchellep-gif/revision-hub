@@ -8,7 +8,7 @@ S=[]
 S.append(dict(star='S51',name='Atoms and isotopes',definitions=[
  d('atomic-number','Atomic (proton) number','What is the atomic number?','The number of *protons* in the nucleus of an atom. All atoms of the same element have the same atomic number.'),
  d('mass-number','Mass (nucleon) number','What is the mass number?','The total number of *protons and neutrons* in the nucleus of an atom.'),
- d('isotopes','Isotopes','What are isotopes?','Atoms of the same element, with the same number of protons but a *different number of neutrons*.||carbon-12 (6 neutrons) and carbon-14 (8 neutrons)','“The same element”, with nothing about neutrons')],
+ d('isotopes','Isotopes','What are isotopes?','Atoms of the same element, with the same number of protons but a different number of *neutrons*.||carbon-12 (6 neutrons) and carbon-14 (8 neutrons)','“The same element”, with nothing about neutrons')],
  formulas=[dict(eq='neutrons = mass number − atomic number',where='')],
  notes=[n('7.2','An atom has a tiny nucleus of protons (charge +1) and neutrons (no charge). Electrons (charge −1) move around it. An atom is neutral because it has equal numbers of protons and electrons, so the charges cancel.'),
  n('7.2','Carbon-14 has 6 protons, so it has <span class="tn-eq1">14 − 6 = 8</span> neutrons.'),
@@ -51,9 +51,9 @@ S.append(dict(star='S53',name='Nuclear equations',definitions=[],formulas=[],
  m('Alpha is written with 2 at the top and 4 at the bottom.','<b>4 at the top</b> (2 protons + 2 neutrons) and <b>2 at the bottom</b> (2 protons).','IG-PH-1P-2506-R-Q5b'),
  m('“A neutron turns into a proton”, when asked how the numbers change.','<b>Protons increase by 1</b> and <b>neutrons decrease by 1</b>. So the atomic number increases by 1 and the mass number stays the same.','IG-PH-1P-2311-Q7aii')]))
 S.append(dict(star='S55',name='Activity and half-life',definitions=[
- d('random','Random decay','Radioactive decay is random. What does that mean?','It is *not possible to know when* a nucleus will decay, or which nucleus will decay next.'),
+ d('random','Random decay','Radioactive decay is random. What does that mean?','It is *not possible* to know when a nucleus will decay, or which nucleus will decay next.'),
  d('activity','Activity','What is activity?','The number of nuclei that decay *each second* in a radioactive source, measured in becquerels (Bq).','Giving the unit as counts per second'),
- d('half-life','Half-life','What does half-life mean?','The time taken for the activity of a radioactive sample to *halve*. It is also the time taken for half of its radioactive nuclei to decay.','“The time for the mass of the sample to halve”')],
+ d('half-life','Half-life','What does half-life mean?','The time taken for the activity of a radioactive sample to *halve*. It is also the time taken for half of its radioactive nuclei to decay.','“Half the time it takes to decay”')],
  formulas=[dict(eq='number of half-lives = time ÷ half-life',where='time and half-life in the same unit')],
  notes=[n('7.11','As nuclei decay, fewer unstable nuclei are left. So fewer decay each second, and the activity decreases.'),
  n('7.12','Each radioactive isotope has its own half-life. It stays the same, however much of the isotope is left.'),
@@ -62,7 +62,7 @@ S.append(dict(star='S55',name='Activity and half-life',definitions=[
  n('7.1','Units: activity in Bq, distance in cm, and time in s, min or h.')],
  diagrams=[dia(3,'graph','The activity halves every 5 minutes')],
  example=dict(spec=['7.13'],ask='A source has an activity of 800 Bq and a half-life of 6 hours. Find its activity after 18 hours.',lines=[['number of half-lives','time ÷ half‑life'],['','18 ÷ 6'],['','3']],end='800 → 400 → 200 → <b>100 Bq</b>'),
- mistakes=[m('Half-life is the time for the mass of the sample, or “the substance”, to halve.','Say the time for the <b>activity</b> to halve.','IG-PH-1P-2406-R-Q8aii'),
+ mistakes=[m('Half-life is the time for one nucleus to decay.','It is the time for the <b>activity</b> to halve, or for <b>half</b> of the nuclei to decay.','IG-PH-1P-2406-R-Q8aii'),
  m('The half-life is the halved activity, such as 320.','That is an activity in Bq. The half-life is the <b>time</b> it takes to get there.','IG-PH-1P-2306-Q1ciii'),
  m('The points are joined with straight lines.','Draw <b>one smooth curve</b>.','IG-PH-1P-2001-Q11a'),
  m('Points off the curve are “human error”.','Decay is <b>random</b>, so the count varies.','IG-PH-1P-2306-Q1civ')]))
@@ -87,7 +87,7 @@ S.append(dict(star='S57',name='Fission',definitions=[d('fission','Nuclear fissio
  mistakes=[m('The atom splits.','The <b>nucleus</b> splits.','IG-PH-1P-2311-Q9aii'),
  m('The neutron hits the nucleus.','The neutron is <b>absorbed</b> by the nucleus.','IG-PH-2P-2306-Q5a'),
  m('Coal or gas is a nuclear fuel.','The fuel is <b>uranium-235</b>.','IG-PH-1P-2311-Q9ai')]))
-S.append(dict(star='S58',name='Chain reactions and reactors',definitions=[d('chain-reaction','Chain reaction','What is a chain reaction?','Neutrons released by one fission are *absorbed by other uranium nuclei*. These nuclei then undergo fission and release more neutrons, so the reaction keeps going.')],formulas=[],
+S.append(dict(star='S58',name='Chain reactions and reactors',definitions=[d('chain-reaction','Chain reaction','What is a chain reaction?','Neutrons released by one fission are *absorbed* by other uranium nuclei. These nuclei then undergo fission and release more neutrons, so the reaction keeps going.')],formulas=[],
  notes=[n('7.20','One fission gives out two or three neutrons. If other uranium-235 nuclei absorb them, those nuclei split too, and the reaction keeps going.'),
  n('7.21','The <b>fuel rods</b> contain uranium-235, which undergoes fission.'),
  n('7.21','The <b>moderator</b> (water or graphite) <b>slows neutrons down</b>. Uranium-235 absorbs slow neutrons more easily than fast ones.'),

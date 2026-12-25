@@ -21,7 +21,7 @@
     "id": "isotopes",
     "term": "Isotopes",
     "q": "What are isotopes?",
-    "text": "Atoms of the same element, with the same number of protons but a <mark>different number of neutrons</mark>.",
+    "text": "Atoms of the same element, with the same number of protons but a different number of <mark>neutrons</mark>.",
     "eg": "carbon‑12 (6 neutrons) and carbon‑14 (8 neutrons)",
     "not": "“The same element”, with nothing about neutrons"
    }
@@ -299,7 +299,7 @@
     "id": "random",
     "term": "Random decay",
     "q": "Radioactive decay is random. What does that mean?",
-    "text": "It is <mark>not possible to know when</mark> a nucleus will decay, or which nucleus will decay next."
+    "text": "It is <mark>not possible</mark> to know when a nucleus will decay, or which nucleus will decay next."
    },
    {
     "id": "activity",
@@ -313,7 +313,7 @@
     "term": "Half-life",
     "q": "What does half-life mean?",
     "text": "The time taken for the activity of a radioactive sample to <mark>halve</mark>. It is also the time taken for half of its radioactive nuclei to decay.",
-    "not": "“The time for the mass of the sample to halve”"
+    "not": "“Half the time it takes to decay”"
    }
   ],
   "formulas": [
@@ -385,8 +385,8 @@
   },
   "mistakes": [
    {
-    "wrong": "Half-life is the time for the mass of the sample, or “the substance”, to halve.",
-    "right": "Say the time for the <b>activity</b> to halve."
+    "wrong": "Half-life is the time for one nucleus to decay.",
+    "right": "It is the time for the <b>activity</b> to halve, or for <b>half</b> of the nuclei to decay."
    },
    {
     "wrong": "The half-life is the halved activity, such as 320.",
@@ -548,7 +548,7 @@
     "id": "chain-reaction",
     "term": "Chain reaction",
     "q": "What is a chain reaction?",
-    "text": "Neutrons released by one fission are <mark>absorbed by other uranium nuclei</mark>. These nuclei then undergo fission and release more neutrons, so the reaction keeps going."
+    "text": "Neutrons released by one fission are <mark>absorbed</mark> by other uranium nuclei. These nuclei then undergo fission and release more neutrons, so the reaction keeps going."
    }
   ],
   "formulas": [],

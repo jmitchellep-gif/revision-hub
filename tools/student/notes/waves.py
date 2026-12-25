@@ -8,7 +8,7 @@ S.append(dict(star='S22',definitions=[
  d('transverse','Transverse wave','What is a transverse wave?','A wave whose vibrations are *at right angles* (perpendicular) to the direction the wave travels.||light and all other electromagnetic waves','“Perpendicular to the motion”'),
  d('longitudinal','Longitudinal wave','What is a longitudinal wave?','A wave whose vibrations are *parallel* to the direction the wave travels.||sound'),
  d('amplitude','Amplitude','What is the amplitude of a wave?','The *maximum displacement* of a point on the wave from its rest position. On a diagram, it is the height from the middle line to a crest.'),
- d('wavelength','Wavelength','What is the wavelength of a wave?','The distance from one point on a wave to the *same point on the next wave*.||from one crest to the next crest','“The length of the wave”'),
+ d('wavelength','Wavelength','What is the wavelength of a wave?','The distance from one point on a wave to the *same point* on the next wave.||from one crest to the next crest','“The length of the wave”'),
  d('frequency','Frequency','What is the frequency of a wave?','The number of waves that pass a point *each second*, measured in hertz (Hz).'),
  d('period','Time period','What is the time period of a wave?','The time taken for *one complete wave* to pass a point, measured in seconds.'),
  d('wavefront','Wavefront','What is a wavefront?','A line that joins points at the *same stage* of a wave. It is at right angles to the direction the wave travels.||all the points along one crest of a water wave')],formulas=[],

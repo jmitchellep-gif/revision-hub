@@ -21,7 +21,7 @@ S.append(dict(star='S61',definitions=[],
  m('A planet far from the Sun has a small g because it is far from the Sun.','g at the surface depends on the planet’s own <b>mass</b> and <b>radius</b>.','IG-PH-1P-2206-Q4b'),
  m('The unit of gravitational field strength is N.','It is <b>N/kg</b>.','IG-PH-1P-2311-Q1b')]))
 S.append(dict(star='S62',definitions=[
- d('year','Year','What is one year?','The time taken for the Earth to *orbit the Sun once*, about 365 days.'),
+ d('year','Year','What is one year?','The time taken for the Earth to *orbit the Sun* once, about 365 days.'),
  d('day','Day','What is one day?','The time taken for the Earth to *rotate once* on its axis, about 24 hours.')],
  formulas=[],
  notes=[n('8.4','An object in orbit keeps changing direction, so it needs a force towards the centre. That force is <b>gravitational force</b>. The star pulls its planets and comets. A planet pulls its moons and its artificial satellites.'),
@@ -33,7 +33,7 @@ S.append(dict(star='S62',definitions=[
  m('Drawing the star at the centre of a comet’s orbit.','Draw the star near <b>one end</b> of the ellipse.','IG-PH-1P-2411-Q1a'),
  m('“A comet’s orbit is an ellipse”, as the difference from a planet’s orbit.','Compare both: a comet’s orbit is a long ellipse, <b>but a planet’s is almost circular</b>.','IG-PH-1P-2406-Q1b')]))
 S.append(dict(star='S63',definitions=[
- d('orbitalradius','Orbital radius','What is orbital radius?','The distance from the *centre of the orbit* to the object that is moving round it. For a planet, it is the distance from the centre of the Sun.'),
+ d('orbitalradius','Orbital radius','What is orbital radius?','The distance from the *centre* of the orbit to the object that is moving round it. For a planet, it is the distance from the centre of the Sun.'),
  d('timeperiodorbit','Time period of an orbit','What is the time period of an orbit?','The time taken for an object to make *one complete orbit*.||one year for the Earth going round the Sun')],
  formulas=[f('v = (2 × π × r) ÷ T','v speed, r radius, T time period')],
  notes=[n('8.6','Speed is distance ÷ time. In one orbit, the distance is the circumference of the circle, 2 × π × r. The time is T, the time period.'),
@@ -74,7 +74,7 @@ S.append(dict(star='S80',only=P,definitions=[
  m('Two stars with the same absolute magnitude always look equally bright.','The <b>nearer</b> one looks brighter.','IG-PH-2P-2411-Q4civ'),
  m('Labelling a region of the HR diagram “supernova” or “black hole”.','The regions are the main sequence, red giants, supergiants and white dwarfs.','IG-PH-2P-2406-Q1a')]))
 S.append(dict(star='S81',only=P,definitions=[
- d('redshift','Red-shift','What is red-shift?','An *increase in the wavelength* of light because its source is moving away from the observer.||light from distant galaxies',None,P)],
+ d('redshift','Red-shift','What is red-shift?','An *increase* in the *wavelength* of light because its source is moving away from the observer.||light from distant galaxies',None,P)],
  formulas=[f('Δλ ÷ λ₀ = v ÷ c','v speed of galaxy, c speed of light')],
  notes=[n('8.15P','When a wave source moves away from you, each wave has further to travel than the last, so the waves are stretched. The <b>wavelength increases</b> and the <b>frequency decreases</b>. When it moves towards you, the wavelength decreases and the frequency increases.'),
  n('8.16P','λ₀ is the <b>reference wavelength</b>, measured from a source on Earth. Δλ is the change: the observed wavelength minus the reference wavelength. The speed of light is 3.0 × 10⁸ m/s.'),
