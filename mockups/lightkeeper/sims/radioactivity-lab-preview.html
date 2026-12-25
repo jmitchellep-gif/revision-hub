@@ -1035,6 +1035,7 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 <link rel="stylesheet" href="core/phone.css">
 <link rel="stylesheet" href="radioactivity/fit.css" media="(max-width:760px)">
 <link rel="stylesheet" href="radioactivity/v40/sizes.css" media="(min-width:761px)">
+<link rel="stylesheet" href="radioactivity/right.css">
 </head>
 <body>
 <div class="app">
@@ -1891,7 +1892,7 @@ function renderCheck(){
   const H = hintsOf(q), used = H.slice(0, c.stuck);
   const hintHTML = !c.solved && used.length ? `<div class="cb-hints">${used.map((h,k) => `<div class="cb-fb hint"><span><b>Hint${H.length > 1 ? ' ' + (k+1) : ''}:</b> ${h}</span></div>`).join('')}</div>` : '';
   const stuckBtn = !c.solved && c.stuck < H.length ? `<button class="btn stuck" data-cact="stuck">${c.stuck ? 'Another hint' : 'Stuck?'}</button>` : '';
-  const fb = c.solved ? `<div class="cb-fb ok"><span><b>${c.near != null ? `Very close! You typed ${fxn(c.near)}; the exact answer is ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.close != null ? `Close enough. You typed ${fxn(c.close)}; ${a.lo != null ? 'the expected answer is about' : 'the exact answer is'} ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.first ? 'Correct.' : (c.revealed ? 'The right answer.' : 'That’s it.')}</b>${q.why ? `<span class="howto"><b>How to get it:</b> ${whyHTML(q)}</span>` : ''}${q.watch ? `<span class="watch"><b>Watch out:</b> ${q.watch}</span>` : ''}</span></div>`
+  const fb = c.solved ? `<div class="cb-fb ok${c.revealed ? ' told' : ''}"><span><b>${c.near != null ? `Very close! You typed ${fxn(c.near)}; the exact answer is ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.close != null ? `Close enough. You typed ${fxn(c.close)}; ${a.lo != null ? 'the expected answer is about' : 'the exact answer is'} ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.first ? 'Correct.' : (c.revealed ? 'The right answer.' : 'That’s it.')}</b>${q.why ? `<span class="howto"><b>How to get it:</b> ${whyHTML(q)}</span>` : ''}${q.watch ? `<span class="watch"><b>Watch out:</b> ${q.watch}</span>` : ''}</span></div>`
     : c.fb ? `<div class="cb-fb no"><span><b>Not quite.</b> ${c.fb}</span></div>`
     : c.hint ? `<div class="cb-fb hint"><span><b>First:</b> ${c.hint}</span></div>`
     : a.type === 'goal' ? `<div class="cb-fb goal" id="cbGoal">${a.prog ? a.prog(app.sim, c) : 'Use the controls to make it happen.'}</div>`
@@ -2062,7 +2063,7 @@ function renderCard(c, q){
         <div class="cx">Your score will be logged as <b>${c.score} out of ${n}</b>. Questions you have not answered count as not yet.</div>
         <div class="cbtns"><button class="btn" data-cc="keep">Keep going</button><button class="btn primary" data-cc="endyes">End round</button></div></div>`
     : ok
-    ? `<div class="cc ok" role="alertdialog" aria-labelledby="ccT"><div class="ci">${TICK}</div><div class="ct" id="ccT">${c.first ? 'Correct!' : 'That’s it!'}</div>
+    ? `<div class="cc ok" role="alertdialog" aria-labelledby="ccT"><div class="cr"><div class="ci">${TICK}</div><div class="ct" id="ccT">${c.first ? 'Correct!' : 'That’s it!'}</div></div>
         ${q.why ? `<div class="cx">${whyHTML(q)}</div>` : ''}${DDS.chk && DDS.chk.a === q.a && DDS.chk.spell && DDS.chk.spell.length ? `<div class="cx">Check the spelling: ${DDS.chk.spell.map(w => `<b>${w}</b>`).join(', ')}</div>` : ''}<div class="cs">${c.first ? (c.hinted && c.hinted[c.i] ? '+1 point, with a hint' : '+1 point') : 'No point this time, because it took more than one go'} · score ${c.score} of ${c.i+1}</div>
         <div class="cbtns hassug">${sugLink()}<button class="btn primary" data-cc="next">${c.i+1 < n ? 'Next question' : 'See my score'}</button></div></div>`
     : c.card === 'shown' ? `<div class="cc no" role="alertdialog" aria-labelledby="ccT"><div class="ci">${CROSS}</div><div class="ct" id="ccT">Here is the right answer</div>
