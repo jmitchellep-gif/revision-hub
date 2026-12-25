@@ -54,9 +54,8 @@ function card(r, asked){
     (asked ? '<div class="ask"><b>' + esc(r.ask) + '</b>' + esc(r.why) + '</div>' : '') + '<div class="cols">' + q + ms + '</div></section>';
 }
 document.getElementById("ck").innerHTML = '<h1>Exam answers to check</h1>' +
-  '<p class="lead">Released papers only. The first ' + ASKED.length + ' need an answer from you. The other ' + DONE.length + ' are parts where our copy of the mark scheme lost its grid or a formula, so we worked the answer out ourselves: they only need a look for mistakes.</p>' +
-  '<h2>Needs your answer</h2>' + ASKED.map(function(r){ return card(r, true); }).join("") +
-  '<h2>Answers we worked out</h2>' + DONE.map(function(r){ return card(r, false); }).join("");
+  '<p class="lead">Released papers only. ' + (ASKED.length ? 'The first ' + ASKED.length + ' need an answer from you. The other ' : 'These ') + DONE.length + ' are parts where our copy of the mark scheme lost its grid or a formula, so we worked the answer out ourselves: they only need a look for mistakes.</p>' +
+  (ASKED.length ? '<h2>Needs your answer</h2>' + ASKED.map(function(r){ return card(r, true); }).join("") + '<h2>Answers we worked out</h2>' : '') + DONE.map(function(r){ return card(r, false); }).join("");
 </script>
 </body>
 </html>

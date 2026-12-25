@@ -10,16 +10,7 @@ MONTH = {"01": "January", "06": "June", "11": "November", "05": "May", "10": "Oc
 FIXES = G.FIXES
 
 # the parts that need John's answer, each with its one question; the rest of the "check" entries follow
-ASK = [
-    ("IG-PH-1P-2301-R-Q9b", "Should gamma get a cross for 10 cm of lead?",
-     "Our copy only says \u201ceach correct row scores 1 mark\u201d: the scheme's grid is lost. 10 cm of lead stops most gamma but not all of it, so the lead row could be marked either way. Held back until you say.",
-     ["alpha: crosses for 10 cm of air, 2 cm of aluminium and 10 cm of lead (1)", "beta: crosses for 2 cm of aluminium and 10 cm of lead (1)", "gamma: a cross for 10 cm of lead only, or no crosses (1)"]),
-    ("IG-PH-1P-2406-Q4a", "What is the right tick for the chemical store: increases, decreases or stays the same?",
-     "Our copy has the other three rows but lost the chemical row. Held back until you say.",
-     ["thermal: increases (1)", "gravitational potential: decreases (1)", "nuclear: stays the same (1)", "chemical: stays the same (our guess) (1)"]),
-    ("IG-PH-1P-2506-R-Q4aii", "This part is worth 5 marks but the scheme says \u201cany four from\u201d. Is it any five from the six points?",
-     "Held back until you say.", []),
-]
+ASK = []   # all four settled by John, 25 Dec (decisions in part-fixes.json "john")
 
 
 def paper_words(pid, label):
