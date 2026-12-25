@@ -52,7 +52,7 @@ Each big moment leaves something behind for good (John: "something should stay")
 
 ## Books (8)
 
-Taken in shelf order (`book-open.html`, `books.js`). The passages are John's choice.
+Taken in shelf order (`book-open.html`, `books.js`). John chose and pasted every passage (15 and 16 Dec); all 8 are in the books, exactly as he pasted them, since 25 Dec.
 
 ## The 16 picture cards: first draft (25 Dec)
 

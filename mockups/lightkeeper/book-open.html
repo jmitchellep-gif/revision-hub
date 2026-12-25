@@ -5,7 +5,7 @@
 <style>
 body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 50% 30%,#141a3a,var(--bg) 70%);color:var(--ink);font:var(--fs)/1.5 var(--font-body)}
 main{max-width:1200px;margin:0 auto;padding:24px 24px 40px;display:flex;flex-direction:column;align-items:center;gap:20px}
-h1{font:800 1.6rem var(--font-head);margin:0}
+h1{font:800 1.6rem var(--font-head);margin:0;text-align:center}
 .ob-shelf{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .ob-shelf button{padding:0;min-height:0;background:none;border:2px solid transparent;border-radius:6px;width:54px;height:69px;overflow:hidden}
 .ob-shelf button img{width:100%;height:100%;object-fit:cover;display:block}
@@ -34,24 +34,26 @@ h1{font:800 1.6rem var(--font-head);margin:0}
 .ob-strip .chap{text-align:center;text-indent:0;margin:22% 0 1.4em;font-size:1.15em;letter-spacing:.12em;font-variant:small-caps}
 .ob-strip .end{text-align:center;text-indent:0;margin-top:1em;color:var(--paper-mut);letter-spacing:.3em}
 .ob-plate{position:absolute;left:18%;right:16%;top:34%;padding:7% 6%;border:1.5px solid var(--paper-mut);outline:1px solid var(--paper-mut);outline-offset:4px;text-align:center;color:var(--paper-ink);font-family:Georgia,serif}
-.ob-plate .k{font:italic .78rem Georgia,serif;color:var(--paper-mut);letter-spacing:.06em}
+.ob-plate .k{font:italic var(--fs-cap) Georgia,serif;color:var(--paper-mut);letter-spacing:.06em}
 .ob-plate .t{font-size:1.25rem;line-height:1.25;margin:.5em 0 .3em}
-.ob-plate .w{font:italic .82rem Georgia,serif;color:var(--paper-mut);margin-top:.8em}
+.ob-plate .w{font:italic var(--fs-cap) Georgia,serif;color:var(--paper-mut);margin-top:.8em}
 .ob-ctrl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:center;min-height:var(--tap);max-width:100%}
 .ob-ctrl .nav{display:flex;gap:12px;align-items:center}
 .ob-ctrl .pg{min-width:7em;text-align:center;color:var(--dim)}
 .hide{visibility:hidden}
 .ob-lock{width:54px;height:69px;border-radius:6px;border:2px dashed var(--edge2);box-sizing:border-box}
+.ob-by{margin:-12px 0 0;color:var(--dim);font-size:var(--fs-small);text-align:center}
 .ob-earned{margin:-12px 0 0;font:700 var(--fs-small) var(--font-body);color:var(--acc-gold)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.ob-book,.ob-cover,.ob-cv{transition:none}}
 </style></head><body><main>
 <h1 id="h">Open a reward book</h1>
+<p class="ob-by" id="by"></p>
 <p class="ob-earned" id="earned" hidden></p>
 <div class="ob-shelf" id="shelf" role="group" aria-label="Choose a book"></div>
 <div class="ob-stage" id="stage"><div class="ob-book" id="book"></div></div>
 <div class="ob-ctrl" id="ctrl"></div>
-<p class="small mut" id="mocknote" style="max-width:64ch;text-align:center">Mock-up. Opening scenes start on the first page; every other extract opens in the middle of the book at the ribbon. Text is bent to follow the curve of each page, and stays inside the paper. Page images are ChatGPT photos, recoloured in code to each book's cloth. In-copyright extracts are not stored in this public repository, so those books show where the extract goes; the sample (The War of the Worlds, public domain) shows full pages.</p>
+<p class="small mut" id="mocknote" style="max-width:64ch;text-align:center">Mock-up. Opening scenes start on the first page; every other extract opens in the middle of the book at the ribbon. Text is bent to follow the curve of each page, and stays inside the paper. Page images are ChatGPT photos, recoloured in code to each book's cloth. Each extract is the passage John chose; the last book, The War of the Worlds, is a sample from the reserve shelf.</p>
 </main>
 <script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="artefacts.js"></script><script src="books.js"></script><script src="book-pages.js"></script>
 <script>
@@ -66,7 +68,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let cur=Math.min(LIST.length-1,+((Q.match(/[?&]b=(\d)/)||[])[1]||LIST.length)-0),open=false,sp=0,N=1;if(!(cur>=0))cur=LIST.length-1;if(DONE&&qArm&&!/[?&]b=/.test(Q)&&DONE.includes(qArm))cur=DONE.indexOf(qArm);
 const isOpening=bk=>/opening|^Chapter 1, Sol/i.test(bk.where)||bk.opening;
 function body(bk){const ps=bk.text?bk.text.split(/\n\n+/):[bk.from+" …"];
- let h=ps.map((p,i)=>'<p'+(i?'':' class="first"')+'>'+esc(p)+'</p>').join("");
+ /* a zero-width space after a joined ellipsis lets long runs like "ow…ound…round" break between lines */
+ let h=ps.map((p,i)=>'<p'+(i?'':' class="first"')+'>'+esc(p).replace(/…(?=\S)/g,"…\u200b")+'</p>').join("");
  if(!bk.text)h+='<p class="uc">Under construction</p>';
  if(isOpening(bk))h='<p class="chap">Chapter 1</p>'+h;
  return h+'<p class="end">⁂</p>'}
@@ -80,7 +83,7 @@ function draw(){const bk=LIST[cur],src="img/books/"+bk.cover,n=bk.sample?"Sample
   '<div class="ob-cover" id="cv" role="button" tabindex="0" aria-label="Open '+esc(bk.t)+'"><div class="ob-face ob-front"><img src="'+src+'" alt="'+esc(bk.t)+': cloth cover"></div>'+
   '<div class="ob-face ob-inside"><div class="ob-plate" id="plate"><div class="k">Cosmos Library</div><div class="t">'+esc(bk.t)+'</div><div>'+esc(bk.a)+'</div><div class="w">'+n+'</div></div>'+
   '<div class="ob-head l" id="hl"></div><div class="ob-win l" id="wl">'+strip+'</div><canvas class="ob-cv" id="cl2" aria-hidden="true"></canvas></div></div>';
- document.getElementById("h").textContent=bk.t;
+ document.getElementById("h").textContent=bk.t;document.getElementById("by").textContent=(bk.a+" · "+bk.where.replace(/\s*\([^)]*\)\s*$/,"")).replace(/ (\S+)$/,"\u00a0$1");
  const ea=document.getElementById("earned");if(ea){const arm=DONE&&DONE[cur]?ARMS[DONE[cur]-1]:null;ea.textContent=arm?"Earned in "+arm:"";ea.hidden=!arm}
  document.querySelectorAll("#shelf button").forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
  const cv=document.getElementById("cv");cv.onclick=()=>{if(!open)setOpen(true)};cv.onkeydown=e=>{if(!open&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setOpen(true)}};
@@ -97,7 +100,8 @@ function geom(){/* one text width and height for the whole book, so columns neve
  return {PW,PH,G,pw,th,k}}
 function layout(){const g=geom();
  ["wl","wr"].forEach(id=>{const w=document.getElementById(id);w.style.width=g.pw+"px";w.style.height=g.th+"px";w.style.left="0";w.style.top="0"});
- document.querySelectorAll(".ob-strip").forEach(s=>{s.style.setProperty("--pw",g.pw+"px");s.style.setProperty("--gap",GAP+"px")});
+ /* narrow pages (phones): ragged right, since justified lines this short leave big gaps between words */
+ document.querySelectorAll(".ob-strip").forEach(s=>{s.style.setProperty("--pw",g.pw+"px");s.style.setProperty("--gap",GAP+"px");s.style.textAlign=g.pw<200?"left":""});
  const s=document.querySelector("#wr .ob-strip");const cols=Math.max(1,Math.round((s.scrollWidth+GAP)/(g.pw+GAP)));
  const bk=LIST[cur];N=isOpening(bk)?1+Math.ceil((cols-1)/2):Math.ceil(cols/2)}
 let CSSV=null;
@@ -106,7 +110,7 @@ function svgFor(g,idx,head){const c=cssv(),strip=document.querySelector("#wr .ob
  const hm=document.createElement("canvas").getContext("2d");hm.font="italic 12.5px Georgia,serif";let hw=hm.measureText(head).width+head.length*.75;if(12.5*W*.96/hw<10.5&&head.includes(", ")){head=head.split(", ")[0];hw=hm.measureText(head).width+head.length*.75}const HF=Math.max(10.5,Math.min(12.5,12.5*W*.96/hw));
  const css=`*{box-sizing:border-box}.h{height:${HH}px;font:italic ${HF}px Georgia,serif;letter-spacing:.06em;color:${c.mut};text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .clip{position:relative;width:${W}px;height:${g.th}px;overflow:hidden}
- .s{position:absolute;top:0;left:0;height:100%;width:${W}px;column-width:${W}px;column-gap:${GAP}px;column-fill:auto;font:16px/1.55 Georgia,"Times New Roman",serif;hyphens:auto;-webkit-hyphens:auto;text-align:justify;color:${c.ink};transform:translateX(${-idx*(W+GAP)}px)}
+ .s{position:absolute;top:0;left:0;height:100%;width:${W}px;column-width:${W}px;column-gap:${GAP}px;column-fill:auto;font:16px/1.55 Georgia,"Times New Roman",serif;hyphens:auto;-webkit-hyphens:auto;text-align:${W<200?"left":"justify"};color:${c.ink};transform:translateX(${-idx*(W+GAP)}px)}
  .s p{margin:0;text-indent:1.4em}.s p.first{text-indent:0}.s p.first::first-letter{float:left;font-size:3.05em;line-height:.85;padding:.05em .08em 0 0}
  .s .note{font-style:italic;color:${c.mut};text-indent:0;margin-top:.8em;text-align:left}
  .s .uc{text-indent:0;margin-top:1.2em;text-align:center;font:700 14px/1.4 Georgia,serif;letter-spacing:.04em;color:${c.mut}}
@@ -146,7 +150,7 @@ document.querySelectorAll("#shelf button").forEach(b=>b.onclick=()=>{cur=+b.data
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false);if(open&&e.key==="ArrowRight")turn(1);if(open&&e.key==="ArrowLeft")turn(-1)});
 addEventListener("resize",()=>{layout();show();ctrl()});
 /* no book earned yet: the empty shelf and what earns the first one */
-if(!LIST.length){document.getElementById("h").textContent="Reward books";const e=document.getElementById("earned");e.className="mut";e.textContent=LK_RULES.book==="main"?"Make every star in a topic Main-sequence":"Light every star in a topic";e.hidden=false;document.getElementById("stage").hidden=true;document.getElementById("ctrl").innerHTML=BACK}
+if(!LIST.length){document.getElementById("h").textContent="Reward books";document.getElementById("by").hidden=true;const e=document.getElementById("earned");e.className="mut";e.textContent=LK_RULES.book==="main"?"Make every star in a topic Main-sequence":"Light every star in a topic";e.hidden=false;document.getElementById("stage").hidden=true;document.getElementById("ctrl").innerHTML=BACK}
 else{document.fonts.ready.then(()=>{layout();show();ctrl();if(/[?&]open=1/.test(Q))setTimeout(()=>setOpen(true),400)});
 draw()}
 </script></body></html>
