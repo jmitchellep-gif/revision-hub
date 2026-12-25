@@ -13,13 +13,15 @@
 .gm-core{padding:3px 8px 4px;background:var(--map-name);border:1px solid rgba(232,236,255,.25)}
 .gm-core b{font-size:14px}.gm-core span,.gm-core i{font-size:14px}
 .gm-rev{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--map-due);background:var(--map-name);color:var(--map-due);font:800 16px var(--font-head);text-decoration:none}
-.gm-rev:hover,.gm-rev:focus-visible{background:#1e2b40;outline:0}
+.gm-rev:hover,.gm-rev:focus-visible{background:var(--map-hi);outline:0}
+.gm-rev:focus-visible{box-shadow:0 0 0 2px var(--map-dim),0 0 0 4px var(--map-point)}
 .gm-key{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:22px;padding:8px 12px;background:rgba(3,5,13,.8);border-top:1px solid rgba(232,236,255,.12)}
 .gm-k{display:flex;align-items:center;gap:6px;font:700 14px var(--font-body);color:var(--map-ink)}
 .gm.sm .gm-n{padding:3px 8px 4px}.gm.sm .gm-n b{font-size:14px}.gm.sm .gm-n span,.gm.sm .gm-n i{font-size:14px}
 .gm.sm .gm-core b{font-size:14px}
 .gm-n.gm-core{flex-direction:row;align-items:baseline;gap:8px;min-height:44px;box-sizing:border-box;align-items:center;padding:0 14px;border-radius:12px}
-.gm-g{position:absolute;border-radius:14px}
+.gm-g{position:absolute;border-radius:14px;z-index:0}
+.gm-p,.gm-n,.gm-l{z-index:1}
 .gm-g:focus-visible{box-shadow:0 0 0 2px var(--map-point);outline:0}
 /* the core's name: pointing at a group shows that group in place of the core's count */
 .gm-say{display:none;font:700 14px var(--font-body);color:var(--map-ink)}
