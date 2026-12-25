@@ -224,7 +224,7 @@ The exact milestone for every card is in [`reward-paths.md`](reward-paths.md) (q
 | Diagnostic test's new marks, three ways to leave a quiz, real exam timing | In the prototype since 24 Dec |
 | Simulations | Radioactivity complete; Forces a first draft; Electricity part built; five topics to do. Tests shared by several stars are being split |
 | Learn, topic notes, flashcards | Radioactivity only |
-| Core skills | The 15 stars are on the Map, My results, Confidence and How it works. The Calculations and Data and graphs stars, K1 to K10, open their lessons and checks (24 Dec); the other five are under construction |
+| Core skills | The 15 stars are on the Map, My results, Confidence and How it works. All but the two Practical skills stars, K13 and K14, open their lessons and checks (25 Dec); those two are under construction |
 | Star chart, galaxy, rocket, launch | Built earlier as separate pages. The rocket's design is changing |
 | Artefacts, books | All 8 artefacts have a page; books open |
 | Quotes, rocketry, space images | Listed; the 40-slot collection isn't built |

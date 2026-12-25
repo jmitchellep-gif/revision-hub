@@ -134,14 +134,24 @@ window.Plan = (function () {
       Application: different exam questions on it, until one gets full marks. No stars, grades or difficulty change. The exam pages keep lk-lost
       (docs/hub.md); each entry says whose it is (who) and when (t). */
   var LOST = 28;
+  function marked() { var l = []; try { l = JSON.parse(localStorage.getItem('lk-lost')) || []; } catch (e) {} return l.filter(function (e) { return e.who === S.id; }); }
   function lost(t) {
-    var l = [], L = S.life(); try { l = JSON.parse(localStorage.getItem('lk-lost')) || []; } catch (e) {}
-    return l.map(function (e) {
-      if (e.who !== S.id || !/^(knowledge|application)$/.test(e.why) || !S.by[e.star] || t && S.by[e.star].t !== t) return null;
+    var L = S.life();
+    return marked().map(function (e) {
+      if (!/^(knowledge|application)$/.test(e.why) || !S.by[e.star] || t && S.by[e.star].t !== t) return null;
       var rows = S.onStar(e.star), row = rows.filter(function (r) { return r.kind === 'Exam question' && r.part === e.part; }).pop(), at = e.t || row && row.t; if (!at || at < +plus(midnight(), -LOST)) return null;
       var know = e.why === 'knowledge', over = know ? L[e.star].stage === 3 && S.mine.learned[e.star] > at || rows.some(function (r) { return /^(Star|Lab) check$/.test(r.kind) && r.t > at && r.got / r.of >= S.RULES.open / 100; }) : rows.some(function (r) { return r.kind === 'Exam question' && r.t > at && r.part !== e.part && r.got === r.of; });
       return over ? null : { star: e.star, know: know, t: at, say: (know && e.by === 'student' ? 'You said you didn\u2019t know this on ' : 'You lost marks on ') + S.date(at) };
     }).filter(Boolean).sort(function (a, b) { return b.t - a.t; })[0] || null;
+  }
+  /** Exam technique, three times in four weeks across all topics: one of the Exam technique skills (core skill group 4), the lowest or first not tried, until a
+      check on one of them gets half right. It opens on the skills pages, so it is a step like a simulation. */
+  function technique() {
+    if (!window.Dash) return null; var L = Dash.coreLife(), l = Dash.skill(4).ideas.filter(function (x) { return Dash.coreUrl(x.id) && !L[x.id].wait && !(L[x.id].stage === 3 && !x.due); }), from = +plus(midnight(), -LOST);
+    Dash.skill(4).ideas.forEach(function (x) { Dash.skillChecks(x.id).forEach(function (r) { if (r.got / r.of >= S.RULES.open / 100) from = Math.max(from, r.t); }); });
+    if (!l.length || marked().filter(function (e) { return e.why === 'technique' && e.t > from; }).length < 3) return null;
+    function low(x) { return x.quiz ? x.quiz.got / x.quiz.of : -1; } var x = l.sort(function (a, b) { return low(a) - low(b); })[0], check = x.quiz && low(x) >= .5;
+    var o = item({ kind: check ? 'check' : 'learn', m: check ? 10 : 5, title: Dash.CORE[x.id].n, name: Dash.CORE[x.id].n, why: 'Exam technique has cost you marks lately', href: Dash.coreUrl(x.id, check) }); o.lost = 1; o.key += x.id; return o;
   }
   /** Key ideas to work on, best first, each as the steps it needs: [improve or learn, check], or just a check. */
   function blocksFor(t) {
@@ -183,6 +193,7 @@ window.Plan = (function () {
     var rev = room >= 13 && reviews(len < 30 || near && len < 50 ? 1 : len < 50 ? 2 : 3, len < 30 || near || NEW ? t : 0), star = null, i, two;
     if (rev) put(rev);
     var again = NEW && len >= 30 && lost(t); if (again && !again.know && !used[again.star] && !S.mine.weak.length && test(again.star, 15)) seq[seq.length - 1].why = again.say;     // different exam questions where one was known but not used, once any corrections are done
+    var tech = NEW && len >= 30 && !t && !near && !lost(t) && !S.mine.weak.length && technique(); if (tech && tech.m <= room) put(tech);
     if (near) {
       /* close to an exam: go over the weakest idea, then exam questions on it and on others */
       var b = blocksFor(t).filter(function (b) { return b.length > 1; })[0]; if (b && len >= 30 && b[0].m <= 9) { put(b[0]); test(b[0].star, NEW ? 15 : 12); }
