@@ -30,7 +30,7 @@ const SHC_CARDS = [
   ['The graph', '', wbS(128, '<path d="M34 8V98H270" fill="none" stroke="#dbe7ec" stroke-width="2"/><path d="M34 98L236 16" stroke="#E69F00" stroke-width="3.4"/>' + wbT(152, 118, 'Temperature rise') + '<text x="20" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" transform="rotate(-90 20 54)">Energy</text>'), '<p>Plot energy supplied against temperature rise.</p>' + eW('gradient = m × c') + '<p>A graph shows up a reading that does not fit.</p>', 'Choose Table. Take readings at five energies.', ['vw', 'en']]];
 
 eSec({
-  noPlay:false, id:'shc', name:'Specific heat capacity', icon:'shc', grp:'Matter', t:0, max:14, backTo:'Back to the block',
+  noPlay:false, phys:true, id:'shc', name:'Specific heat capacity', icon:'shc', grp:'Matter', t:0, max:14, backTo:'Back to the block',
   base:{v:'lab', view:'off', s:'Al', m:1, E:9, ins:true, b:'Cu', bm:1, lab:true, mask:'', done:false, rows0:null}, units:{},
   cards:SHC_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   o(){ return this.v === 'lab' ? {s:this.s, m:this.m, ins:this.ins, lag:true} : {s:'Al', m:1, ins:true}; }, J(){ return this.E*1000; }, end(){ return this.J()/QH.P + (this.v === 'lab' ? QH.wait : 0); },

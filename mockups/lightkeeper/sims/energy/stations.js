@@ -41,7 +41,7 @@ function pgGraph(r, d){ const L = r.x + 58, T = r.y + 8, key = [['Wind', PG_C.w]
 const pgChart = (r, L, max) => enBars(r, L.map(([n, v], i) => [n, v, ['#9fb0ba', C.orange, '#d6a0ff', C.yellow, '#3d9bcb', '#7fd0a8'][i]]), {max:max || 40, big:10, n:5, val:false, yl:'Percentage (%)'});
 
 eSec({
-  id:'gen', name:'Power stations', icon:'gen', grp:'Energy', noPlay:true,
+  phys:true, id:'gen', name:'Power stations', icon:'gen', grp:'Energy', noPlay:true,
   base:{v:'path', st:'fos', wt:0, sf:0, lk:'off', mask:''}, units:{wt:v => String(v), sf:v => v + ' MW'},
   cards:[
     ['Using steam', '', '<p>Many power stations heat water to make <b>steam</b>. The steam turns a <b>turbine</b>. The turbine turns a <b>generator</b>.</p>', 'Compare the first four stations.', ['st']],

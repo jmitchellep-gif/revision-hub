@@ -45,7 +45,7 @@ const CH_CARDS = [
   ['The practical', '', wbS(118, '<path d="M70 22V104H172V22" fill="none" stroke="#e8f2f6" stroke-width="3"/>' + [[76, 84], [96, 82], [116, 85], [136, 82], [84, 64], [106, 62], [126, 64]].map(([x, y]) => `<rect x="${x}" y="${y}" width="17" height="17" rx="3" fill="#d6f0fc" stroke="#7fb6d2"/>`).join('') + '<rect x="150" y="4" width="8" height="84" rx="4" fill="#f4f7f8"/><rect x="152.500" y="50" width="3" height="36" fill="#d0342c"/><circle cx="154" cy="90" r="7" fill="#d0342c"/><path d="M112 4V80" stroke="#8fabb6" stroke-width="4"/>' + wbT(184, 22, 'Thermometer', '#fff', 'start') + wbT(64, 22, 'Stirrer', '#fff', 'end')), '<p>Heat crushed ice and read the temperature at <b>regular times</b>.</p><p><b>Stir</b>, so that the temperature is the same all through.</p>', 'Choose Readings and press Start.', ['vw', 'set']]];
 
 eSec({
-  noPlay:false, id:'chs', name:'Changes of state', icon:'chs', grp:'Matter', t:0, max:14, backTo:'Back to the beaker',
+  noPlay:false, phys:true, id:'chs', name:'Changes of state', icon:'chs', grp:'Matter', t:0, max:14, backTo:'Back to the beaker',
   base:{v:'heat', view:'off', u:0, P:200, tm:40, lab:true, mask:'', u0:0}, units:{},
   cards:CH_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   U(){ return CH.U[this.v]; }, sec(){ return Math.min(this.u + (this.acc || 0), this.U())*5; }, state(t = this.sec()){ return this.v === 'heat' ? chHeat(t, this.P) : this.v === 'cool' ? chCool(t) : {T:this.tm, f:1, s:'Liquid'}; }, lost(){ return CH.loss[this.tm]*this.sec()/600; },

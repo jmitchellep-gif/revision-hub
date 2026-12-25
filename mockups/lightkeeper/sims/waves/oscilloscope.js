@@ -28,7 +28,7 @@ const OC_CARDS = [
   ['A more accurate period', '', wbS(118, ocSvg(4, 272, [[44, 24]]) + '<path d="M15 4V92M235 4V92" stroke="#fff" stroke-width="2"/>' + wb2(17, 12, 233, 12, '#fff') + wbT(125, 112, 'Five waves')), '<p>Measure the squares for <b>several</b> waves, then divide by the number of waves.</p>', 'Press Measure. Mark as many whole waves as you can.', ['sc']]];
 
 eSec({
-  id:'osc', name:'Oscilloscope traces', icon:'osc', grp:'Waves', noPlay:true,
+  phys:true, id:'osc', name:'Oscilloscope traces', icon:'osc', grp:'Waves', noPlay:true,
   base:{src:'spk', q:3, a:4, tb:3, vs:1, lab:true, read:true, cmp:false, ms:false, c1:2, c2:7, mask:'', kp:null}, units:{q:v => OC.F[v] + ' Hz', a:v => v + ' mV', tb:v => ocTB(OC.TB[v]), vs:v => `${OC.VS[v]} mV per square`},
   cards:OC_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   f(){ return this.src === 'spk' ? OC.F[this.q] : OC.fork[this.src]; }, A(){ return this.src === 'spk' ? this.a : 6; }, now(){ return {f:this.f(), A:this.A()}; }, tool(id){ this[id] = !this[id]; if(id === 'cmp') this.ghost = this.cmp ? this.now() : null; },

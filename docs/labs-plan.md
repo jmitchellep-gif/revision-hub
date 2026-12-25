@@ -288,3 +288,11 @@ All ten Waves simulations now follow "Wave basics, new version". Each group went
 - The magnetic field of the Earth is left out, except that compasses point north when the current is off.
 - On a phone, a Learn step that uses the picture now scrolls back to the picture (`core/cards.js`).
 - All pictures are stand-ins.
+
+## Magnetism Lab: the last four (LIVE 25 Dec 2026)
+
+- S48 (`mot`, motor.js), S49 (`idv`, induction.js), S50 (`gtr`, generators.js), S79 (`tfm`, transformers.js, Physics only). `field.js` also holds the 3D view of the poles and the turning coil (`mgP`, `mgPole`, `mgTurn`).
+- One fresh review, 22 points, all corrected. The directions were checked with the left-hand rule: battery signs in the motor, dots and crosses in the loudspeaker.
+- Our choices, easy to change: 50 mm of wire in the field; motor speed = 50 × current × field strength; the loudspeaker is shown 200 times slower; the straight wire gives 0.05 mV at 10 cm/s; the transformer's lamp is 12 Ω at any brightness; the grid sends 100 MW through cables of 2 Ω.
+- Physics only simulations are now hidden from Double Award students in every lab: S73, S74, S75, S76, S77, S78 and S79 were still listed before.
+- All pictures are stand-ins.

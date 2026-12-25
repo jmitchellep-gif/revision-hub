@@ -4,7 +4,7 @@
    topic/radioactivity-stars.js; here it has only what the student website needs. */
 /* Stars whose section's Check asks all ten of its questions about that one star (John, 24 Dec: each simulation test covers one star). The student website sends
    students to the simulation for these stars' checks; the others have a check of their own until their test is split. Add a star here when its test is ready. */
-window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32", "S33", "S34", "S35", "S36", "S37", "S38", "S39", "S40", "S41", "S42", "S43", "S44", "S76", "S77", "S45", "S46", "S47", "S78", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S62", "S63", "S66", "S67", "S68", "S69", "S70", "S71", "S72", "S73", "S74", "S75"];
+window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32", "S33", "S34", "S35", "S36", "S37", "S38", "S39", "S40", "S41", "S42", "S43", "S44", "S76", "S77", "S45", "S46", "S47", "S48", "S49", "S50", "S78", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S62", "S63", "S66", "S67", "S68", "S69", "S70", "S71", "S72", "S73", "S74", "S75", "S79"];
 window.COSMOS_LAB_MAP = (function(){
   var L = {
     motion: "Motion graphs", push: "Resultant force", lift: "Lift-off", air: "Air resistance", fma: "F = ma", fall: "Coming home",
@@ -90,7 +90,11 @@ window.COSMOS_LAB_MAP = (function(){
       S45: [s("mgm", "Find out what a magnet attracts, prove which block is a magnet and magnetise two nails.")],
       S46: [s("mgf", "Plot field lines with a compass, use iron filings and make a uniform field.")],
       S47: [s("mgw", "Switch on a current and map the magnetic field round the wire.")],
-      S78: [s("mge", "Build an electromagnet, compare the fields of coils and send a particle through a field.")]
+      S78: [s("mge", "Build an electromagnet, compare the fields of coils and send a particle through a field.")],
+      S48: [s("mot", "Predict the force on a wire, then run a motor and a loudspeaker.")],
+      S49: [s("idv", "Push a magnet into a coil and find what changes the induced voltage.")],
+      S50: [s("gtr", "Turn a generator and see how its voltage changes with time.")],
+      S79: [s("tfm", "Change the turns on a transformer, then send power along the national grid.")]
     }},
     astrophysics: {file: "forces-lab.html", name: "Forces Lab", stars: {
       S62: [s("orbit", "See how gravity keeps a spacecraft in orbit, and switch it off.")],

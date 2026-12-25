@@ -29,7 +29,7 @@ const MGE_CARDS = [
   ['A curved path', '', wbS(112, `<circle cx="140" cy="56" r="46" fill="none" stroke="#fff" stroke-width="2.600" stroke-dasharray="6 5"/><circle cx="186" cy="56" r="9" fill="#D55E00"/>` + wbA(186, 56, 186, 14, '#fff') + wbA(186, 56, 150, 56, MG.F) + wbT(198, 22, 'Motion', '#fff', 'start') + wbT(134, 50, 'Force', MG.F)), '<p>The force is always at <b>right angles</b> to the motion, towards the centre of the curve.</p><p>It changes the <b>direction</b> of the motion. The speed does not change.</p>', 'Increase the field strength. Watch the path.', ['bv']]];
 
 eSec({
-  noPlay:false, id:'mge', name:'Electromagnets and fields', icon:'mge', grp:'Magnetism', t:0, max:13, backTo:'Back to the electromagnet',
+  noPlay:false, phys:true, id:'mge', name:'Electromagnets and fields', icon:'mge', grp:'Magnetism', t:0, max:13, backTo:'Back to the electromagnet',
   base:{v:'fld', k:'W', d:1, s:'comp', cx:270, cy:80, on:0, N:20, I:3, co:'no', q:1, f:'in', B:.2, u:2, lab:true, mask:''}, units:{},
   cards:MGE_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.seen = {}; this.stays = 0; this.path = []; this.old = []; this.runs = []; this.a = 0; this.push(); this.hold(); this.note(); },

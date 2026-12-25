@@ -61,7 +61,7 @@
 /* A new demo student starts clean, and the route picked on the website sets Physics or Double Award */
 if(window.COSMOS_LAB){ COSMOS_LAB.fresh('physlabs.magnetism.'); COSMOS_LAB.fresh('physlabs.results'); }
 try{ const r = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1] || localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
-window.LAB_DEF = {id:'magnetism', title:'Magnetism Lab', version:1, topic:'magnetism', letters:{mgm:'QM', mgf:'QF', mgw:'QW', mge:'QE', mot:'QO', idv:'QI', gtr:'QG', tfm:'QT'}, starsOf:{}, physicsOnly:['S78', 'S79']};
+window.LAB_DEF = {id:'magnetism', title:'Magnetism Lab', version:1, topic:'magnetism', letters:{mgm:'QM', mgf:'QF', mgw:'QW', mge:'QE', mot:'QO', idv:'QI', gtr:'QJ', tfm:'QU'}, starsOf:{}, physicsOnly:['S78', 'S79']};
 </script>
 <script src="core/labs.js"></script>
 <script src="core/plot.js"></script>

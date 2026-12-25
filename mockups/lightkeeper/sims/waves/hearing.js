@@ -36,7 +36,7 @@ const HA_CARDS = [
   ['Speed from a graph', '', wbS(118, '<path d="M50 8V92H262" fill="none" stroke="#dbe7ec" stroke-width="2"/><path d="M50 92L238 16" stroke="#F0E442" stroke-width="3"/>' + [[88, 77], [125, 62], [163, 46], [200, 31]].map(([x, y]) => `<path d="M${x - 5} ${y - 5}l10 10M${x + 5} ${y - 5}l-10 10" stroke="#fff" stroke-width="2"/>`).join('') + wbT(156, 112, 'Time') + '<text x="36" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" transform="rotate(-90 36 52)">Distance</text>'), '<p>The <b>gradient</b> of a distance–time graph is the speed.</p><p>A straight line shows that the speed of sound is constant.</p>', 'Record, then choose Plot graph.', ['set']]];
 
 eSec({
-  id:'hea', name:'Sound and hearing', icon:'hea', grp:'Waves', noPlay:true, t:0, max:6, backTo:'Back to the timer',
+  phys:true, id:'hea', name:'Sound and hearing', icon:'hea', grp:'Waves', noPlay:true, t:0, max:6, backTo:'Back to the timer',
   base:{v:'ear', q:9, who:'man', D:100, d:1, mask:'', lab:true, wall:0, fix:false}, units:{q:v => haHz(HA.F[v]), D:v => v + ' m', d:v => v.toFixed(1) + ' m'},
   cards:HA_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   F(){ return HA.F[this.q]; }, hears(){ return haCan(this.F(), this.who); }, read(){ return [haT(this.d), this.d]; },
