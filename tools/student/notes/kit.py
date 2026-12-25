@@ -61,7 +61,11 @@ def head(x,y,dx,dy,c=INK):
 # ---------- words ----------
 bank={x['term']:x['say'] for x in json.load(open(ROOT+'/data/definitions.json'))}
 def d(id,term,q,text,no=None,only=None):
+    """*stars* go round the key words, the ones the mark schemes look for: they become <mark>, highlighted in the notes and on the flashcards. After || come examples (eg), shown on their own line"""
+    text,_,eg=text.partition('||')
+    text=re.sub(r'\*(.+?)\*',r'<mark>\1</mark>',text)
     o=dict(id=id,term=term,q=q,text=text)
+    if eg:o['eg']=eg
     if no:o['not']=no
     if only:o['only']=only
     return o
@@ -100,9 +104,9 @@ def write(topic,name,S,file,points):
     for s in S: print(s['star'],sum(len(strip(x['html']).split()) for x in s['notes']),'words')
     for s in S:
         for x in s['notes']+s['mistakes']+s['definitions']+[s[k] for k in('example',) if k in s]:
-            for k in('html','wrong','right','text','ask'):
+            for k in('html','wrong','right','text','eg','ask'):
                 if k in x: x[k]=tidy(x[k])
         if 'practical' in s: s['practical']['steps']=[tidy(x) for x in s['practical']['steps']]
     out=ROOT+'/mockups/student/notes'; os.makedirs(out,exist_ok=True)
-    js=f'/* {name} notes: definitions, formulae, notes, diagrams and common mistakes, one section per star. One copy, read by the notes page and the topic notes map.\n   Definitions use the wording in data/definitions.json where it has the term. Mistakes come from released papers only. Built by tools/student/notes/{file}.py: change the words there. */\n(window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{{}})[{topic}]={{name:"{name}",sections:'+json.dumps(S,ensure_ascii=False,indent=1)+'};\n'
+    js=f'/* {name} notes: definitions, formulae, notes, diagrams and common mistakes, one section per star. One copy, read by the notes page and the topic notes map.\n   Definitions agree with the mark points in data/definitions.json where it has the term; <mark> shows the key words. Mistakes come from released papers only. Built by tools/student/notes/{file}.py: change the words there. */\n(window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{{}})[{topic}]={{name:"{name}",sections:'+json.dumps(S,ensure_ascii=False,indent=1)+'};\n'
     open(f'{out}/{file}.js','w').write(js)

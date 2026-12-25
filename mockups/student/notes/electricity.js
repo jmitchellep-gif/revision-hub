@@ -1,5 +1,5 @@
 /* Electricity notes: definitions, formulae, notes, diagrams and common mistakes, one section per star. One copy, read by the notes page and the topic notes map.
-   Definitions use the wording in data/definitions.json where it has the term. Mistakes come from released papers only. Built by tools/student/notes/electricity.py: change the words there. */
+   Definitions agree with the mark points in data/definitions.json where it has the term; <mark> shows the key words. Mistakes come from released papers only. Built by tools/student/notes/electricity.py: change the words there. */
 (window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{})[2]={name:"Electricity",sections:[
  {
   "star": "S13",
@@ -9,21 +9,23 @@
     "id": "electric-current",
     "term": "Electric current",
     "q": "What is electric current?",
-    "text": "The rate of flow of charge.",
+    "text": "The <mark>rate of flow of charge</mark>: how much charge passes a point each second.",
     "not": "Leaving out “rate”"
    },
    {
     "id": "dc",
     "term": "Direct current (d.c.)",
     "q": "What is direct current?",
-    "text": "A current that passes in one direction only.",
+    "text": "A current that passes in <mark>one direction only</mark>.",
+    "eg": "the current from a cell or a battery",
     "not": "“A constant current”"
    },
    {
     "id": "ac",
     "term": "Alternating current (a.c.)",
     "q": "What is alternating current?",
-    "text": "A current that keeps changing direction."
+    "text": "A current that <mark>keeps changing direction</mark>.",
+    "eg": "the current from the mains supply"
    }
   ],
   "formulas": [
@@ -119,7 +121,7 @@
     "id": "voltage",
     "term": "Voltage",
     "q": "What is voltage?",
-    "text": "The energy transferred per unit charge passed.",
+    "text": "The <mark>energy transferred</mark> <mark>per unit charge</mark> that passes between two points in a circuit. One volt is one joule per coulomb.",
     "not": "“Current × resistance”, or only “joules per coulomb”"
    }
   ],
@@ -209,7 +211,7 @@
     "id": "resistance",
     "term": "Resistance",
     "q": "What is resistance?",
-    "text": "How difficult it is for current to pass through a component. It is the voltage divided by the current."
+    "text": "A measure of how <mark>difficult</mark> it is for current to pass through a component. It is the <mark>voltage</mark> across the component <mark>divided by the current</mark> in it."
    }
   ],
   "formulas": [
@@ -376,13 +378,13 @@
     "id": "ldr",
     "term": "Light-dependent resistor (LDR)",
     "q": "What happens to the resistance of an LDR in brighter light?",
-    "text": "Its resistance decreases as the light intensity increases."
+    "text": "An LDR is a resistor whose <mark>resistance decreases</mark> when the <mark>light intensity increases</mark> (the light gets brighter)."
    },
    {
     "id": "thermistor",
     "term": "Thermistor",
     "q": "What happens to the resistance of a thermistor when it gets hotter?",
-    "text": "Its resistance decreases as the temperature increases."
+    "text": "A thermistor is a resistor whose <mark>resistance decreases</mark> when its <mark>temperature increases</mark>."
    }
   ],
   "formulas": [],
@@ -608,7 +610,7 @@
     "id": "electrical-power",
     "term": "Power",
     "q": "What is power?",
-    "text": "The rate of energy transfer (or the rate of doing work)."
+    "text": "The <mark>rate of energy transfer</mark> (or the rate of doing work). One watt is one joule transferred each second."
    }
   ],
   "formulas": [
@@ -759,14 +761,16 @@
     "id": "conductor",
     "term": "Electrical conductor",
     "q": "What is an electrical conductor?",
-    "text": "A material that charge can flow through easily, such as a metal.",
+    "text": "A material that <mark>charge can flow through easily</mark>. Some of its electrons are free to move.",
+    "eg": "copper, aluminium, iron, and other metals",
     "only": "4PH1"
    },
    {
     "id": "insulator",
     "term": "Electrical insulator",
     "q": "What is an electrical insulator?",
-    "text": "A material that charge can’t flow through easily, such as plastic, rubber or glass.",
+    "text": "A material that <mark>charge can’t flow through easily</mark>, because its electrons are not free to move.",
+    "eg": "plastic, rubber, glass",
     "only": "4PH1"
    }
   ],

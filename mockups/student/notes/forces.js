@@ -1,5 +1,5 @@
 /* Forces notes: definitions, formulae, notes, diagrams and common mistakes, one section per star. One copy, read by the notes page and the topic notes map.
-   Definitions use the wording in data/definitions.json where it has the term. Mistakes come from released papers only. Built by tools/student/notes/forces.py: change the words there. */
+   Definitions agree with the mark points in data/definitions.json where it has the term; <mark> shows the key words. Mistakes come from released papers only. Built by tools/student/notes/forces.py: change the words there. */
 (window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{})[1]={name:"Forces",sections:[
  {
   "star": "S1",
@@ -9,13 +9,15 @@
     "id": "scalar",
     "term": "Scalar quantity",
     "q": "What is a scalar quantity?",
-    "text": "A quantity that has magnitude (size) only."
+    "text": "A quantity that has <mark>magnitude (size)</mark> but <mark>no direction</mark>.",
+    "eg": "distance, speed, mass, time, energy, temperature"
    },
    {
     "id": "vector",
     "term": "Vector quantity",
     "q": "What is a vector quantity?",
-    "text": "A quantity that has both magnitude (size) and direction.",
+    "text": "A quantity that has both <mark>magnitude (size)</mark> and <mark>direction</mark>.",
+    "eg": "displacement, velocity, acceleration, force, weight",
     "not": "“It has a direction”, with nothing about size"
    }
   ],
@@ -202,7 +204,7 @@
     "id": "acceleration",
     "term": "Acceleration",
     "q": "What is acceleration?",
-    "text": "The change in velocity divided by the time taken.",
+    "text": "The <mark>change in velocity</mark> of an object <mark>divided by the time taken</mark>. It tells you how much the velocity changes each second.",
     "not": "“Velocity ÷ time”"
    }
   ],
@@ -392,7 +394,8 @@
     "id": "friction",
     "term": "Friction",
     "q": "What is friction?",
-    "text": "A force that opposes motion."
+    "text": "A force that <mark>opposes motion</mark>. It acts between two surfaces that slide, or try to slide, past each other.",
+    "eg": "brakes on a wheel, shoes on the ground"
    }
   ],
   "formulas": [],
@@ -439,7 +442,8 @@
     "id": "resultant",
     "term": "Resultant force",
     "q": "What is a resultant force?",
-    "text": "The single force that has the same effect as all the forces acting on an object."
+    "text": "The <mark>overall force</mark> on an object when <mark>all the forces</mark> acting on it are combined, taking their <mark>directions</mark> into account. If the forces are balanced, the resultant force is zero.",
+    "eg": "8 N right and 5 N left gives a resultant force of 3 N right"
    }
   ],
   "formulas": [],
@@ -565,7 +569,8 @@
     "id": "weight",
     "term": "Weight",
     "q": "What is weight?",
-    "text": "The force of gravity on an object, measured in newtons.",
+    "text": "The <mark>force of gravity</mark> that acts on an object because of its mass. It acts downwards and is measured in newtons (N).",
+    "eg": "on Earth, a 2 kg bag has a weight of 20 N",
     "not": "A mass in kilograms"
    }
   ],
@@ -632,7 +637,8 @@
     "id": "terminal-velocity",
     "term": "Terminal velocity",
     "q": "What is terminal velocity?",
-    "text": "The constant velocity of a falling object when the air resistance equals its weight."
+    "text": "The <mark>constant velocity</mark> that a falling object reaches when the <mark>air resistance equals its weight</mark>, so the resultant force is zero.",
+    "eg": "a parachutist falling at a steady speed"
    }
   ],
   "formulas": [],
@@ -683,13 +689,13 @@
     "id": "thinking-distance",
     "term": "Thinking distance",
     "q": "What is thinking distance?",
-    "text": "The distance travelled during the driver’s reaction time."
+    "text": "The <mark>distance</mark> a vehicle travels during the driver’s <mark>reaction time</mark>, between seeing the hazard and starting to brake."
    },
    {
     "id": "braking-distance",
     "term": "Braking distance",
     "q": "What is braking distance?",
-    "text": "The distance travelled while the brakes slow the vehicle to a stop."
+    "text": "The <mark>distance</mark> a vehicle travels from when the <mark>brakes are applied</mark> until it <mark>stops</mark>."
    }
   ],
   "formulas": [
@@ -746,14 +752,15 @@
     "id": "hookes-law",
     "term": "Hooke’s law",
     "q": "What is Hooke’s law?",
-    "text": "The extension is directly proportional to the force, up to the limit of proportionality.",
+    "text": "The <mark>extension</mark> of a spring (or another object) is <mark>directly proportional</mark> to the <mark>force</mark> applied to it, up to the <mark>limit of proportionality</mark>.",
     "not": "Leaving out the limit of proportionality"
    },
    {
     "id": "elastic",
     "term": "Elastic behaviour",
     "q": "What is elastic behaviour?",
-    "text": "A material returns to its original shape (or length) when the load is removed."
+    "text": "The ability of a material to <mark>return to its original shape</mark> (or length) after the <mark>forces</mark> that changed its shape are <mark>removed</mark>.",
+    "eg": "a rubber band goes back to its original length when you let go"
    }
   ],
   "formulas": [
@@ -843,7 +850,7 @@
     "id": "conservation-of-momentum",
     "term": "Conservation of momentum",
     "q": "What is the principle of conservation of momentum?",
-    "text": "The total momentum before a collision equals the total momentum after it, if no external forces act.",
+    "text": "The <mark>total momentum before</mark> a collision (or an explosion) equals the <mark>total momentum after</mark> it, as long as no external forces act.",
     "not": "“Momentum is conserved”",
     "only": "4PH1"
    }
@@ -1010,7 +1017,8 @@
     "id": "newton-3",
     "term": "Newton’s third law",
     "q": "What is Newton’s third law?",
-    "text": "When object A pushes on object B, B pushes back on A with a force that is equal in size and opposite in direction.",
+    "text": "When object A exerts a force on object B, object B exerts a force on object A that is <mark>equal in size</mark> and <mark>opposite in direction</mark>. The two forces are the same type.",
+    "eg": "a swimmer pushes the water back, and the water pushes the swimmer forward",
     "not": "“Every action has a reaction”",
     "only": "4PH1"
    }
@@ -1058,14 +1066,14 @@
     "id": "moment",
     "term": "Moment",
     "q": "What is the moment of a force?",
-    "text": "The turning effect of a force: the force multiplied by the perpendicular distance from the pivot.",
+    "text": "The <mark>turning effect</mark> of a force about a pivot. It is the <mark>force</mark> multiplied by the <mark>perpendicular distance</mark> from the pivot.",
     "only": "4PH1"
    },
    {
     "id": "principle-of-moments",
     "term": "Principle of moments",
     "q": "What is the principle of moments?",
-    "text": "For a balanced object, the sum of the clockwise moments about a pivot equals the sum of the anticlockwise moments.",
+    "text": "When an object is <mark>balanced</mark>, the <mark>sum of the clockwise moments</mark> about a pivot equals the <mark>sum of the anticlockwise moments</mark> about the same pivot.",
     "not": "Leaving out “balanced”",
     "only": "4PH1"
    },
@@ -1073,7 +1081,7 @@
     "id": "centre-of-gravity",
     "term": "Centre of gravity",
     "q": "What is the centre of gravity?",
-    "text": "The point where the weight of an object acts.",
+    "text": "The single <mark>point</mark> that the whole <mark>weight</mark> of an object seems to <mark>act through</mark>.",
     "only": "4PH1"
    }
   ],

@@ -6,9 +6,9 @@ def eq(a,b,out,plus=None): return '<span class="tn-eq">'+(plus+' + ' if plus els
 def dia(after,k,label): return dict(after=after,svg=D[k],alt=re.search('aria-label="([^"]*)"',D[k])[1],label=label)
 S=[]
 S.append(dict(star='S51',name='Atoms and isotopes',definitions=[
- d('atomic-number','Atomic (proton) number','What is the atomic number?','The number of protons in the nucleus.'),
- d('mass-number','Mass (nucleon) number','What is the mass number?','The number of protons plus neutrons in the nucleus.'),
- d('isotopes','Isotopes','What are isotopes?',bank['isotope'],'“The same element”, with nothing about neutrons')],
+ d('atomic-number','Atomic (proton) number','What is the atomic number?','The *number of protons* in the nucleus of an atom. All atoms of the same element have the same atomic number.'),
+ d('mass-number','Mass (nucleon) number','What is the mass number?','The total number of *protons and neutrons* in the *nucleus* of an atom.'),
+ d('isotopes','Isotopes','What are isotopes?','Atoms of the same element, with the *same number of protons* but a *different number of neutrons*.||carbon-12 (6 neutrons) and carbon-14 (8 neutrons)','“The same element”, with nothing about neutrons')],
  formulas=[dict(eq='neutrons = mass number − atomic number',where='')],
  notes=[n('7.2','An atom has a tiny nucleus of protons (charge +1) and neutrons (no charge). Electrons (charge −1) move around it. An atom is neutral because it has equal numbers of protons and electrons, so the charges cancel.'),
  n('7.2','Carbon-14 has 6 protons, so it has <span class="tn-eq1">14 − 6 = 8</span> neutrons.'),
@@ -17,11 +17,11 @@ S.append(dict(star='S51',name='Atoms and isotopes',definitions=[
  mistakes=[m('Isotopes have different numbers of electrons.','They have different numbers of <b>neutrons</b>. Changing the electrons makes an ion.','IG-PH-1P-1906-Q9bi'),
  m('Isotopes are “the same element”, and nothing more.','Say <b>the same number of protons</b> but <b>a different number of neutrons</b>.','IG-PH-2P-2506-R-Q2a')]))
 S.append(dict(star='S52',name='Alpha, beta, gamma and detection',definitions=[
- d('ionising','Ionising radiation','What is ionising radiation?',bank['ionising radiation'],'Saying that it adds electrons'),
- d('alpha','Alpha particle (α)','What is an alpha particle?','2 protons and 2 neutrons, the same as a helium nucleus.','“A helium atom”'),
- d('beta','Beta particle (β⁻)','What is a beta particle?','A fast-moving electron from the nucleus.'),
- d('gamma','Gamma ray (γ)','What is gamma radiation?','A high-frequency electromagnetic wave from the nucleus.'),
- d('background','Background radiation','What is background radiation?',bank['background radiation'],'“Natural radiation”')],
+ d('ionising','Ionising radiation','What is ionising radiation?','Radiation that can *remove electrons* from atoms (or molecules), turning them into ions.||alpha, beta and gamma radiation','Saying that it adds electrons'),
+ d('alpha','Alpha particle (α)','What is an alpha particle?','A particle made of *2 protons and 2 neutrons*, the same as a *helium nucleus*. It comes from an unstable nucleus.','“A helium atom”'),
+ d('beta','Beta particle (β⁻)','What is a beta particle?','A *fast-moving electron* from an unstable *nucleus*. It is made when a neutron turns into a proton and an electron.'),
+ d('gamma','Gamma ray (γ)','What is gamma radiation?','A *high-frequency electromagnetic wave* from an unstable *nucleus*. It has no mass and no charge.'),
+ d('background','Background radiation','What is background radiation?','Ionising radiation that is *around us all the time*, from *sources in the environment*.||rocks, radon gas, cosmic rays, medical uses','“Natural radiation”')],
  formulas=[dict(eq='corrected count = reading − background',where='')],
  notes=[n('7.4','Some nuclei are unstable. They give out radiation at random as they become more stable. Alpha, beta and gamma all ionise atoms.'),
  n('7.5','<table class="tn-t"><tr><th></th><th>Charge</th><th>Ionising</th><th>Stopped by</th></tr><tr><th>Alpha</th><td>+2</td><td>most</td><td>paper, skin or a few cm of air</td></tr><tr><th>Beta</th><td>−1</td><td>medium</td><td>a few mm of aluminium</td></tr><tr><th>Gamma</th><td>0</td><td>least</td><td>reduced by thick lead or concrete</td></tr></table>'),
@@ -51,9 +51,9 @@ S.append(dict(star='S53',name='Nuclear equations',definitions=[],formulas=[],
  m('Alpha is written with 2 at the top and 4 at the bottom.','<b>4 at the top</b> (2 protons + 2 neutrons) and <b>2 at the bottom</b> (2 protons).','IG-PH-1P-2506-R-Q5b'),
  m('“A neutron turns into a proton”, when asked how the numbers change.','<b>Protons increase by 1</b> and <b>neutrons decrease by 1</b>. So the atomic number increases by 1 and the mass number stays the same.','IG-PH-1P-2311-Q7aii')]))
 S.append(dict(star='S55',name='Activity and half-life',definitions=[
- d('random','Random decay','Radioactive decay is random. What does that mean?',bank['random (decay)']),
- d('activity','Activity','What is activity?','The number of nuclei that decay each second, measured in becquerels (Bq).','Giving the unit as counts per second'),
- d('half-life','Half-life','What does half-life mean?',bank['half-life'],'“The time for the mass of the sample to halve”')],
+ d('random','Random decay','Radioactive decay is random. What does that mean?','It is *not possible to know when* a nucleus will decay, or which nucleus will decay next.'),
+ d('activity','Activity','What is activity?','The *number of nuclei that decay each second* in a radioactive source, measured in *becquerels (Bq)*.','Giving the unit as counts per second'),
+ d('half-life','Half-life','What does half-life mean?','The *time taken* for the *activity* of a radioactive sample to *halve*. It is also the time taken for half of its radioactive nuclei to decay.','“The time for the mass of the sample to halve”')],
  formulas=[dict(eq='number of half-lives = time ÷ half-life',where='time and half-life in the same unit')],
  notes=[n('7.11','As nuclei decay, fewer unstable nuclei are left. So fewer decay each second, and the activity decreases.'),
  n('7.12','Each radioactive isotope has its own half-life. It stays the same, however much of the isotope is left.'),
@@ -67,8 +67,8 @@ S.append(dict(star='S55',name='Activity and half-life',definitions=[
  m('The points are joined with straight lines.','Draw <b>one smooth curve</b>.','IG-PH-1P-2001-Q11a'),
  m('Points off the curve are “human error”.','Decay is <b>random</b>, so the count varies.','IG-PH-1P-2306-Q1civ')]))
 S.append(dict(star='S56',name='Uses and dangers',definitions=[
- d('irradiation','Irradiation','What is irradiation?','Being exposed to radiation from a source.','Saying that the object becomes radioactive'),
- d('contamination','Contamination','What is contamination?','Getting radioactive material on or in something.')],formulas=[],
+ d('irradiation','Irradiation','What is irradiation?','When an object is *exposed to radiation* from a source outside it. The object does *not become radioactive*.||sterilising medical equipment with gamma rays','Saying that the object becomes radioactive'),
+ d('contamination','Contamination','What is contamination?','When *radioactive material* gets *on or in* an object or a person. It keeps giving out radiation until it is removed or it decays.||breathing in radon gas')],formulas=[],
  notes=[n('7.14','<table class="tn-t"><tr><th>Use</th><th>Type</th><th>Why it works</th></tr><tr><th>Medical tracer</th><td>gamma</td><td>It passes out of the body to a detector. A short half-life means the activity in the body soon falls.</td></tr><tr><th>Treating cancer</th><td>gamma</td><td>It kills cancer cells.</td></tr><tr><th>Sterilising</th><td>gamma</td><td>It passes through the packaging and kills bacteria.</td></tr><tr><th>Checking paper thickness</th><td>beta</td><td>Thicker paper absorbs more beta, so the count rate decreases.</td></tr><tr><th>Smoke alarm</th><td>alpha</td><td>It ionises air, so a current flows. Smoke absorbs the alpha, so the current drops.</td></tr></table>'),
  n('7.15','Irradiation stops when you move away from the source. It does not make an object radioactive. Contamination goes on until the material is removed or has decayed.'),
  n('7.16','Radiation ionises atoms in cells. This can kill cells, damage tissue or cause <b>mutations</b>, which can lead to cancer. Alpha is the most dangerous inside the body, because it is the most ionising. Outside the body it does little harm, because skin or a few cm of air stops it.'),
@@ -78,7 +78,7 @@ S.append(dict(star='S56',name='Uses and dangers',definitions=[
  mistakes=[m('Contamination and irradiation are swapped.','Contamination: the <b>material</b> gets on or in you. Irradiation: only the <b>radiation</b> reaches you.','IG-PH-1P-1906-R-Q2aiii'),
  m('“Gamma is very penetrating”, and nothing more.','Finish the reason: “so it passes <b>out of the body</b> and can be <b>detected</b>”.','IG-PH-1P-2001-Q11bii'),
  m('Wear a lab coat to stay safe.','Use <b>tongs</b>, or keep the source in a <b>lead-lined box</b>.','IG-PH-1P-2506-Q9b')]))
-S.append(dict(star='S57',name='Fission',definitions=[d('fission','Nuclear fission','What is nuclear fission?',bank['nuclear fission'],'“Daughter cells”, or “atom” instead of “nucleus”')],formulas=[],
+S.append(dict(star='S57',name='Fission',definitions=[d('fission','Nuclear fission','What is nuclear fission?','A *large nucleus splits* into two smaller *daughter nuclei*, *releasing neutrons and energy*.','“Daughter cells”, or “atom” instead of “nucleus”')],formulas=[],
  notes=[n('7.18','A uranium-235 nucleus <b>absorbs</b> a neutron. This makes it unstable, so it <b>splits</b>.'),
  n('7.19','It makes two smaller <b>daughter nuclei</b>, which are radioactive, and two or three neutrons.'),
  n('7.18','The energy released is mostly in the <b>kinetic</b> energy store of these fission products.'),
@@ -87,7 +87,7 @@ S.append(dict(star='S57',name='Fission',definitions=[d('fission','Nuclear fissio
  mistakes=[m('The atom splits.','The <b>nucleus</b> splits.','IG-PH-1P-2311-Q9aii'),
  m('The neutron hits the nucleus.','The neutron is <b>absorbed</b> by the nucleus.','IG-PH-2P-2306-Q5a'),
  m('Coal or gas is a nuclear fuel.','The fuel is <b>uranium-235</b>.','IG-PH-1P-2311-Q9ai')]))
-S.append(dict(star='S58',name='Chain reactions and reactors',definitions=[d('chain-reaction','Chain reaction','What is a chain reaction?',bank['chain reaction'])],formulas=[],
+S.append(dict(star='S58',name='Chain reactions and reactors',definitions=[d('chain-reaction','Chain reaction','What is a chain reaction?','*Neutrons released* by one fission are *absorbed by other uranium nuclei*. These nuclei then *undergo fission* and release more neutrons, so the reaction keeps going.')],formulas=[],
  notes=[n('7.20','One fission gives out two or three neutrons. If other uranium-235 nuclei absorb them, those nuclei split too, and the reaction keeps going.'),
  n('7.21','The <b>fuel rods</b> contain uranium-235, which undergoes fission.'),
  n('7.21','The <b>moderator</b> (water or graphite) <b>slows neutrons down</b>. Uranium-235 absorbs slow neutrons more easily than fast ones.'),
@@ -96,7 +96,7 @@ S.append(dict(star='S58',name='Chain reactions and reactors',definitions=[d('cha
  diagrams=[dia(1,'chain','A chain reaction'),dia(5,'reactor','Inside a reactor')],
  mistakes=[m('Control rods slow the neutrons down.','Control rods <b>absorb</b> neutrons. The <b>moderator</b> slows them.','IG-PH-1P-1906-Q9a'),
  m('Shielding “protects people”.','Say how: it <b>absorbs</b> the <b>neutrons and gamma rays</b>.','IG-PH-2P-2206-Q5b')]))
-S.append(dict(star='S59',name='Fusion',definitions=[d('fusion','Nuclear fusion','What is nuclear fusion?','Two small nuclei joining to make a larger nucleus, with a loss of mass and a release of energy.','“Atoms” instead of “nuclei”')],formulas=[],
+S.append(dict(star='S59',name='Fusion',definitions=[d('fusion','Nuclear fusion','What is nuclear fusion?','Two *small nuclei join to make a larger nucleus*, with a *loss of mass* and a *release of energy*.','“Atoms” instead of “nuclei”')],formulas=[],
  notes=[n('7.24','The nuclei that are made have slightly less mass than the nuclei that joined. This loss of mass is released as energy.'),
  n('7.25','Fusion is the energy source for stars.'),
  n('7.26','Nuclei are positive, so they <b>repel</b> each other. At a very <b>high temperature</b> they move fast enough to get close and fuse. A very <b>high pressure</b> makes them collide more often.'),

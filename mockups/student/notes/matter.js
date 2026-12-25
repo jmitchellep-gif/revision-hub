@@ -1,5 +1,5 @@
 /* Matter notes: definitions, formulae, notes, diagrams and common mistakes, one section per star. One copy, read by the notes page and the topic notes map.
-   Definitions use the wording in data/definitions.json where it has the term. Mistakes come from released papers only. Built by tools/student/notes/matter.py: change the words there. */
+   Definitions agree with the mark points in data/definitions.json where it has the term; <mark> shows the key words. Mistakes come from released papers only. Built by tools/student/notes/matter.py: change the words there. */
 (window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{})[5]={name:"Matter",sections:[
  {
   "star": "S37",
@@ -8,7 +8,8 @@
     "id": "density",
     "term": "Density",
     "q": "What is density?",
-    "text": "The mass of each unit of volume of a material."
+    "text": "The <mark>mass per unit volume</mark> of a material.",
+    "eg": "water has a density of 1000 kg/m³, so each cubic metre has a mass of 1000 kg"
    }
   ],
   "formulas": [
@@ -127,7 +128,7 @@
     "id": "pressure",
     "term": "Pressure",
     "q": "What is pressure?",
-    "text": "The force on each unit of area, acting at right angles to the surface."
+    "text": "The <mark>force per unit area</mark> acting <mark>at right angles</mark> to a surface. One pascal is one newton on each square metre."
    }
   ],
   "formulas": [
@@ -374,7 +375,8 @@
     "id": "shc",
     "term": "Specific heat capacity",
     "q": "What is specific heat capacity?",
-    "text": "The energy needed to change the temperature of 1 kg of a substance by 1 °C.",
+    "text": "The <mark>energy</mark> needed to change the temperature of <mark>1 kg</mark> of a substance by <mark>1 °C</mark>.",
+    "eg": "it takes 4200 J to warm 1 kg of water by 1 °C",
     "not": "“The heat needed to warm something up”",
     "only": "4PH1"
    }
@@ -517,7 +519,7 @@
     "id": "absolutezero",
     "term": "Absolute zero",
     "q": "What is absolute zero?",
-    "text": "The lowest possible temperature, −273 °C or 0 K. The particles have the least possible kinetic energy."
+    "text": "The <mark>lowest possible temperature</mark>, <mark>−273 °C</mark> or 0 K. At this temperature, the particles have the least possible kinetic energy."
    }
   ],
   "formulas": [

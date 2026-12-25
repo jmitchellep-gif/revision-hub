@@ -5,8 +5,8 @@ def dia(after,k,label): return dict(after=after,svg=D[k],alt=alt(D[k]),label=lab
 S=[]
 P='4PH1'
 S.append(dict(star='S45',definitions=[
- d('maghard','Magnetically hard','What does magnetically hard mean?',bank['magnetically hard']),
- d('magsoft','Magnetically soft','What does magnetically soft mean?','Easy to magnetise and easy to demagnetise, so it loses its magnetism.')],
+ d('maghard','Magnetically hard','What does magnetically hard mean?','A magnetically hard material is *difficult to magnetise* and *difficult to demagnetise*, so it *keeps its magnetism*.||steel, used for permanent magnets'),
+ d('magsoft','Magnetically soft','What does magnetically soft mean?','A magnetically soft material is *easy to magnetise* and *easy to demagnetise*, so it *loses its magnetism*.||iron, which loses its magnetism when it is taken out of a magnetic field')],
  formulas=[],
  notes=[n('6.2','Like poles <b>repel</b> and opposite poles <b>attract</b>. Both poles of a magnet attract magnetic materials: iron, steel, nickel and cobalt. Most metals, such as copper and aluminium, are not magnetic.'),
  n('6.3',table(['Material','Type','Out of the magnetic field'],[['Steel','magnetically hard','stays magnetised, so it makes permanent magnets'],['Iron','magnetically soft','loses its magnetism']])),
@@ -16,7 +16,7 @@ S.append(dict(star='S45',definitions=[
  m('Iron becomes a permanent magnet after it touches a magnet.','Iron is magnetically <b>soft</b>, so it loses its magnetism when it is taken out of the field.','IG-PH-1P-2406-Q6dii'),
  m('“Permanent magnets are made of metal”, and nothing more.','Name the material: <b>steel</b>.','IG-PH-1P-2201-Q1c')]))
 S.append(dict(star='S46',definitions=[
- d('fieldline','Magnetic field line','What is a magnetic field line?','A line that shows the direction of the force on a north pole at each point in a magnetic field.')],
+ d('fieldline','Magnetic field line','What is a magnetic field line?','A line that shows the *direction of the force* on a *north pole* at each point in a magnetic field. Where the lines are closer together, the field is stronger.')],
  formulas=[],
  notes=[n('6.4','Field lines go from the north pole to the south pole, and they never cross. Where the lines are <b>closer together</b>, the field is <b>stronger</b>. That is why they are closest at the poles.'),
  n('6.6','Between two like poles, the lines bend away from each other. None of them join the two magnets. For two south poles, the shape is the same, but the arrows point towards the poles.'),
@@ -34,7 +34,7 @@ S.append(dict(star='S47',definitions=[],formulas=[],
  mistakes=[m('The wire becomes magnetic when the switch is closed.','The <b>current</b> in the wire produces a magnetic field.','IG-PH-1P-2311-Q4dii'),
  m('There is a field around a copper wire because copper is magnetic.','Copper is not magnetic. The field is there because there is a <b>current</b>.','IG-PH-2P-2306-R-Q6a')]))
 S.append(dict(star='S78',only=P,definitions=[
- d('electromagnet','Electromagnet','What is an electromagnet?','A coil of wire around a soft iron core. It is a magnet while there is a current in the coil.',None,P)],
+ d('electromagnet','Electromagnet','What is an electromagnet?','A *coil of wire* around a *soft iron core*. It is a magnet only while there is a *current* in the coil, so it can be switched on and off.',None,P)],
  formulas=[],
  notes=[n('6.9P','To make an electromagnet, wrap a coil of insulated wire around a <b>soft iron core</b> and connect the coil to a d.c. supply. The iron is magnetised by the field of the coil, which makes the field much stronger. Iron is magnetically soft, so it loses its magnetism when the current is switched off. For a stronger field, use a larger current or more turns.'),
  n('6.10P','The field around a <b>straight wire</b> is a set of circles, which get further apart further from the wire. For the direction, point your right thumb along the current. Your fingers curl the way the field goes.'),
@@ -48,7 +48,7 @@ S.append(dict(star='S78',only=P,definitions=[
  m('The force on a proton in a circular path is along the path.','The force is towards the <b>centre</b> of the circle.','IG-PH-2P-2001-R-Q7bi'),
  m('A stronger magnetic field makes a proton go faster.','The force is larger, so the proton moves in a <b>tighter circle</b> at the same speed.','IG-PH-2P-2406-R-Q8bii')]))
 S.append(dict(star='S48',definitions=[
- d('motoreffect','Motor effect','What is the motor effect?','A wire carrying a current in a magnetic field has a force on it, as long as the wire is not parallel to the field.')],
+ d('motoreffect','Motor effect','What is the motor effect?','There is a *force* on a wire that carries a *current* in a *magnetic field*, as long as the wire is not parallel to the field.')],
  formulas=[],
  notes=[n('6.12','A current has its own magnetic field. When the wire is between the poles of a magnet, the two fields <b>interact</b>, and this produces a <b>force</b> on the wire.'),
  n('6.13','The force is at right angles to both the field and the current. Use your <b>left</b> hand, with the thumb and first two fingers at right angles. <b>First finger: field. Second finger: current. Thumb: force.</b> The field goes from north to south, and the current goes from positive to negative.'),
@@ -61,7 +61,7 @@ S.append(dict(star='S48',definitions=[
  m('Use a bigger magnet to get a larger force.','Use a <b>stronger</b> magnet, or more <b>turns</b> on the coil.','IG-PH-1P-2206-Q12c'),
  m('“Use a.c. to make the wire vibrate”, and nothing more.','Finish the reason: a.c. keeps <b>changing direction</b>, so the force does too.','IG-PH-1P-2001-R-Q12biv')]))
 S.append(dict(star='S49',definitions=[
- d('induction','Electromagnetic induction','What is electromagnetic induction?','A voltage is induced in a conductor when it cuts magnetic field lines, or when the magnetic field through it changes.')],
+ d('induction','Electromagnetic induction','What is electromagnetic induction?','A *voltage is induced* in a conductor when it *cuts magnetic field lines*, or when the *magnetic field through it changes*.||moving a magnet into a coil of wire')],
  formulas=[],
  notes=[n('6.15','Move a wire across a magnetic field, or move a magnet into a coil. The conductor <b>cuts the field lines</b>, so a voltage is induced across it. If the circuit is complete, the voltage causes a current.'),
  n('6.15','Nothing is induced if the magnet stops moving, even inside the coil, or if the wire moves parallel to the field lines, because no lines are cut.'),

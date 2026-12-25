@@ -1,5 +1,5 @@
 /* Waves notes: definitions, formulae, notes, diagrams and common mistakes, one section per star. One copy, read by the notes page and the topic notes map.
-   Definitions use the wording in data/definitions.json where it has the term. Mistakes come from released papers only. Built by tools/student/notes/waves.py: change the words there. */
+   Definitions agree with the mark points in data/definitions.json where it has the term; <mark> shows the key words. Mistakes come from released papers only. Built by tools/student/notes/waves.py: change the words there. */
 (window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{})[3]={name:"Waves",sections:[
  {
   "star": "S22",
@@ -8,45 +8,49 @@
     "id": "transverse",
     "term": "Transverse wave",
     "q": "What is a transverse wave?",
-    "text": "A wave whose vibrations are at right angles (perpendicular) to the direction the wave travels.",
+    "text": "A wave whose <mark>vibrations</mark> are <mark>at right angles (perpendicular)</mark> to the <mark>direction the wave travels</mark>.",
+    "eg": "light and all other electromagnetic waves",
     "not": "“Perpendicular to the motion”"
    },
    {
     "id": "longitudinal",
     "term": "Longitudinal wave",
     "q": "What is a longitudinal wave?",
-    "text": "A wave whose vibrations are parallel to the direction the wave travels."
+    "text": "A wave whose <mark>vibrations</mark> are <mark>parallel</mark> to the <mark>direction the wave travels</mark>.",
+    "eg": "sound"
    },
    {
     "id": "amplitude",
     "term": "Amplitude",
     "q": "What is the amplitude of a wave?",
-    "text": "The maximum displacement of a point on the wave from its rest position."
+    "text": "The <mark>maximum displacement</mark> of a point on the wave from its <mark>rest position</mark>. On a diagram, it is the height from the middle line to a crest."
    },
    {
     "id": "wavelength",
     "term": "Wavelength",
     "q": "What is the wavelength of a wave?",
-    "text": "The distance from one point on a wave to the same point on the next wave.",
+    "text": "The <mark>distance</mark> from one point on a wave to the <mark>same point on the next wave</mark>.",
+    "eg": "from one crest to the next crest",
     "not": "“The length of the wave”"
    },
    {
     "id": "frequency",
     "term": "Frequency",
     "q": "What is the frequency of a wave?",
-    "text": "The number of waves passing a point each second."
+    "text": "The <mark>number of waves</mark> that pass a point <mark>each second</mark>, measured in hertz (Hz)."
    },
    {
     "id": "period",
     "term": "Time period",
     "q": "What is the time period of a wave?",
-    "text": "The time taken for one complete wave to pass a point."
+    "text": "The <mark>time taken</mark> for <mark>one complete wave</mark> to pass a point, measured in seconds."
    },
    {
     "id": "wavefront",
     "term": "Wavefront",
     "q": "What is a wavefront?",
-    "text": "A line that joins points at the same stage of the wave, such as all the points along one crest."
+    "text": "A line that <mark>joins points at the same stage</mark> of a wave. It is at right angles to the direction the wave travels.",
+    "eg": "all the points along one crest of a water wave"
    }
   ],
   "formulas": [],
@@ -192,13 +196,15 @@
     "id": "doppler",
     "term": "Doppler effect",
     "q": "What is the Doppler effect?",
-    "text": "The change in the observed frequency and wavelength of a wave when its source moves relative to the observer."
+    "text": "The <mark>change in the observed frequency</mark> and <mark>wavelength</mark> of a wave when its <mark>source moves relative to the observer</mark>.",
+    "eg": "the siren of an ambulance has a higher observed frequency as it comes towards you, and a lower one as it moves away"
    },
    {
     "id": "refraction",
     "term": "Refraction",
     "q": "What is refraction?",
-    "text": "A wave changes speed (and usually direction) when it passes from one material into another."
+    "text": "The <mark>change in speed</mark> of a wave when it passes from <mark>one material into another</mark>. The wave usually <mark>changes direction</mark> too.",
+    "eg": "light passing from air into glass"
    }
   ],
   "formulas": [],
@@ -343,13 +349,13 @@
     "id": "normal",
     "term": "Normal",
     "q": "What is the normal in a ray diagram?",
-    "text": "A line at right angles to the surface, at the point where the ray meets it."
+    "text": "A line drawn <mark>at right angles to the surface</mark>, at the point where the ray meets it. Angles in ray diagrams are measured from the normal."
    },
    {
     "id": "incidence",
     "term": "Angle of incidence",
     "q": "What is the angle of incidence?",
-    "text": "The angle between the incident ray and the normal.",
+    "text": "The <mark>angle between</mark> the <mark>incident ray</mark> (the ray arriving at the surface) and the <mark>normal</mark>.",
     "not": "“The angle between the ray and the mirror”"
    }
   ],
@@ -518,14 +524,14 @@
     "id": "critical",
     "term": "Critical angle",
     "q": "What is the critical angle?",
-    "text": "The angle of incidence (in the material with the higher refractive index) that gives an angle of refraction of 90°; above it, the light is totally internally reflected.",
+    "text": "The <mark>angle of incidence</mark> that gives an <mark>angle of refraction of 90°</mark>, when light travels towards a material with a lower refractive index. Above this angle, the light is totally internally reflected.",
     "not": "“The angle where total internal reflection happens”"
    },
    {
     "id": "tir",
     "term": "Total internal reflection",
     "q": "What is total internal reflection?",
-    "text": "All the light is reflected inside a material, when it travels towards a material with a lower refractive index at an angle of incidence greater than the critical angle."
+    "text": "<mark>All the light is reflected</mark> back inside a material. It happens when light travels towards a material with a <mark>lower refractive index</mark>, at an angle of incidence <mark>greater than the critical angle</mark>."
    }
   ],
   "formulas": [

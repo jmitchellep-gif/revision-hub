@@ -1,5 +1,5 @@
 /* Magnetism notes: definitions, formulae, notes, diagrams and common mistakes, one section per star. One copy, read by the notes page and the topic notes map.
-   Definitions use the wording in data/definitions.json where it has the term. Mistakes come from released papers only. Built by tools/student/notes/magnetism.py: change the words there. */
+   Definitions agree with the mark points in data/definitions.json where it has the term; <mark> shows the key words. Mistakes come from released papers only. Built by tools/student/notes/magnetism.py: change the words there. */
 (window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{})[6]={name:"Magnetism",sections:[
  {
   "star": "S45",
@@ -8,13 +8,15 @@
     "id": "maghard",
     "term": "Magnetically hard",
     "q": "What does magnetically hard mean?",
-    "text": "Difficult to magnetise and difficult to demagnetise, so it keeps its magnetism."
+    "text": "A magnetically hard material is <mark>difficult to magnetise</mark> and <mark>difficult to demagnetise</mark>, so it <mark>keeps its magnetism</mark>.",
+    "eg": "steel, used for permanent magnets"
    },
    {
     "id": "magsoft",
     "term": "Magnetically soft",
     "q": "What does magnetically soft mean?",
-    "text": "Easy to magnetise and easy to demagnetise, so it loses its magnetism."
+    "text": "A magnetically soft material is <mark>easy to magnetise</mark> and <mark>easy to demagnetise</mark>, so it <mark>loses its magnetism</mark>.",
+    "eg": "iron, which loses its magnetism when it is taken out of a magnetic field"
    }
   ],
   "formulas": [],
@@ -69,7 +71,7 @@
     "id": "fieldline",
     "term": "Magnetic field line",
     "q": "What is a magnetic field line?",
-    "text": "A line that shows the direction of the force on a north pole at each point in a magnetic field."
+    "text": "A line that shows the <mark>direction of the force</mark> on a <mark>north pole</mark> at each point in a magnetic field. Where the lines are closer together, the field is stronger."
    }
   ],
   "formulas": [],
@@ -184,7 +186,7 @@
     "id": "electromagnet",
     "term": "Electromagnet",
     "q": "What is an electromagnet?",
-    "text": "A coil of wire around a soft iron core. It is a magnet while there is a current in the coil.",
+    "text": "A <mark>coil of wire</mark> around a <mark>soft iron core</mark>. It is a magnet only while there is a <mark>current</mark> in the coil, so it can be switched on and off.",
     "only": "4PH1"
    }
   ],
@@ -274,7 +276,7 @@
     "id": "motoreffect",
     "term": "Motor effect",
     "q": "What is the motor effect?",
-    "text": "A wire carrying a current in a magnetic field has a force on it, as long as the wire is not parallel to the field."
+    "text": "There is a <mark>force</mark> on a wire that carries a <mark>current</mark> in a <mark>magnetic field</mark>, as long as the wire is not parallel to the field."
    }
   ],
   "formulas": [],
@@ -357,7 +359,8 @@
     "id": "induction",
     "term": "Electromagnetic induction",
     "q": "What is electromagnetic induction?",
-    "text": "A voltage is induced in a conductor when it cuts magnetic field lines, or when the magnetic field through it changes."
+    "text": "A <mark>voltage is induced</mark> in a conductor when it <mark>cuts magnetic field lines</mark>, or when the <mark>magnetic field through it changes</mark>.",
+    "eg": "moving a magnet into a coil of wire"
    }
   ],
   "formulas": [],

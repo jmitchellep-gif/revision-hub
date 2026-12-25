@@ -1,5 +1,5 @@
 /* Radioactivity notes: definitions, formulae, notes, diagrams and common mistakes, one section per star. One copy, read by the notes page and the topic notes map.
-   Definitions use the wording in data/definitions.json where it has the term. Mistakes come from released papers only. Built by tools/student/notes/radioactivity.py: change the words there. */
+   Definitions agree with the mark points in data/definitions.json where it has the term; <mark> shows the key words. Mistakes come from released papers only. Built by tools/student/notes/radioactivity.py: change the words there. */
 (window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{})[7]={name:"Radioactivity",sections:[
  {
   "star": "S51",
@@ -9,19 +9,20 @@
     "id": "atomic-number",
     "term": "Atomic (proton) number",
     "q": "What is the atomic number?",
-    "text": "The number of protons in the nucleus."
+    "text": "The <mark>number of protons</mark> in the nucleus of an atom. All atoms of the same element have the same atomic number."
    },
    {
     "id": "mass-number",
     "term": "Mass (nucleon) number",
     "q": "What is the mass number?",
-    "text": "The number of protons plus neutrons in the nucleus."
+    "text": "The total number of <mark>protons and neutrons</mark> in the <mark>nucleus</mark> of an atom."
    },
    {
     "id": "isotopes",
     "term": "Isotopes",
     "q": "What are isotopes?",
-    "text": "Atoms with the same number of protons but a different number of neutrons.",
+    "text": "Atoms of the same element, with the <mark>same number of protons</mark> but a <mark>different number of neutrons</mark>.",
+    "eg": "carbon‑12 (6 neutrons) and carbon‑14 (8 neutrons)",
     "not": "“The same element”, with nothing about neutrons"
    }
   ],
@@ -84,33 +85,35 @@
     "id": "ionising",
     "term": "Ionising radiation",
     "q": "What is ionising radiation?",
-    "text": "Radiation that removes electrons from atoms (or molecules), turning them into ions.",
+    "text": "Radiation that can <mark>remove electrons</mark> from atoms (or molecules), turning them into ions.",
+    "eg": "alpha, beta and gamma radiation",
     "not": "Saying that it adds electrons"
    },
    {
     "id": "alpha",
     "term": "Alpha particle (α)",
     "q": "What is an alpha particle?",
-    "text": "2 protons and 2 neutrons, the same as a helium nucleus.",
+    "text": "A particle made of <mark>2 protons and 2 neutrons</mark>, the same as a <mark>helium nucleus</mark>. It comes from an unstable nucleus.",
     "not": "“A helium atom”"
    },
    {
     "id": "beta",
     "term": "Beta particle (β⁻)",
     "q": "What is a beta particle?",
-    "text": "A fast-moving electron from the nucleus."
+    "text": "A <mark>fast-moving electron</mark> from an unstable <mark>nucleus</mark>. It is made when a neutron turns into a proton and an electron."
    },
    {
     "id": "gamma",
     "term": "Gamma ray (γ)",
     "q": "What is gamma radiation?",
-    "text": "A high-frequency electromagnetic wave from the nucleus."
+    "text": "A <mark>high-frequency electromagnetic wave</mark> from an unstable <mark>nucleus</mark>. It has no mass and no charge."
    },
    {
     "id": "background",
     "term": "Background radiation",
     "q": "What is background radiation?",
-    "text": "Ionising radiation that is around us all the time, from sources in the environment such as rocks, radon gas and cosmic rays.",
+    "text": "Ionising radiation that is <mark>around us all the time</mark>, from <mark>sources in the environment</mark>.",
+    "eg": "rocks, radon gas, cosmic rays, medical uses",
     "not": "“Natural radiation”"
    }
   ],
@@ -296,20 +299,20 @@
     "id": "random",
     "term": "Random decay",
     "q": "Radioactive decay is random. What does that mean?",
-    "text": "It is not possible to know when a nucleus will decay."
+    "text": "It is <mark>not possible to know when</mark> a nucleus will decay, or which nucleus will decay next."
    },
    {
     "id": "activity",
     "term": "Activity",
     "q": "What is activity?",
-    "text": "The number of nuclei that decay each second, measured in becquerels (Bq).",
+    "text": "The <mark>number of nuclei that decay each second</mark> in a radioactive source, measured in <mark>becquerels (Bq)</mark>.",
     "not": "Giving the unit as counts per second"
    },
    {
     "id": "half-life",
     "term": "Half-life",
     "q": "What does half-life mean?",
-    "text": "The time taken for the activity of a sample to halve.",
+    "text": "The <mark>time taken</mark> for the <mark>activity</mark> of a radioactive sample to <mark>halve</mark>. It is also the time taken for half of its radioactive nuclei to decay.",
     "not": "“The time for the mass of the sample to halve”"
    }
   ],
@@ -407,14 +410,16 @@
     "id": "irradiation",
     "term": "Irradiation",
     "q": "What is irradiation?",
-    "text": "Being exposed to radiation from a source.",
+    "text": "When an object is <mark>exposed to radiation</mark> from a source outside it. The object does <mark>not become radioactive</mark>.",
+    "eg": "sterilising medical equipment with gamma rays",
     "not": "Saying that the object becomes radioactive"
    },
    {
     "id": "contamination",
     "term": "Contamination",
     "q": "What is contamination?",
-    "text": "Getting radioactive material on or in something."
+    "text": "When <mark>radioactive material</mark> gets <mark>on or in</mark> an object or a person. It keeps giving out radiation until it is removed or it decays.",
+    "eg": "breathing in radon gas"
    }
   ],
   "formulas": [],
@@ -481,7 +486,7 @@
     "id": "fission",
     "term": "Nuclear fission",
     "q": "What is nuclear fission?",
-    "text": "A large nucleus splitting into two smaller (daughter) nuclei, releasing neutrons and energy.",
+    "text": "A <mark>large nucleus splits</mark> into two smaller <mark>daughter nuclei</mark>, <mark>releasing neutrons and energy</mark>.",
     "not": "“Daughter cells”, or “atom” instead of “nucleus”"
    }
   ],
@@ -543,7 +548,7 @@
     "id": "chain-reaction",
     "term": "Chain reaction",
     "q": "What is a chain reaction?",
-    "text": "Neutrons released by fission are absorbed by other uranium nuclei, which then undergo fission and release more neutrons."
+    "text": "<mark>Neutrons released</mark> by one fission are <mark>absorbed by other uranium nuclei</mark>. These nuclei then <mark>undergo fission</mark> and release more neutrons, so the reaction keeps going."
    }
   ],
   "formulas": [],
@@ -612,7 +617,7 @@
     "id": "fusion",
     "term": "Nuclear fusion",
     "q": "What is nuclear fusion?",
-    "text": "Two small nuclei joining to make a larger nucleus, with a loss of mass and a release of energy.",
+    "text": "Two <mark>small nuclei join to make a larger nucleus</mark>, with a <mark>loss of mass</mark> and a <mark>release of energy</mark>.",
     "not": "“Atoms” instead of “nuclei”"
    }
   ],

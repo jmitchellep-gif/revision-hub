@@ -1,5 +1,5 @@
 /* Energy notes: definitions, formulae, notes, diagrams and common mistakes, one section per star. One copy, read by the notes page and the topic notes map.
-   Definitions use the wording in data/definitions.json where it has the term. Mistakes come from released papers only. Built by tools/student/notes/energy.py: change the words there. */
+   Definitions agree with the mark points in data/definitions.json where it has the term; <mark> shows the key words. Mistakes come from released papers only. Built by tools/student/notes/energy.py: change the words there. */
 (window.COSMOS_TOPIC_NOTES=window.COSMOS_TOPIC_NOTES||{})[4]={name:"Energy",sections:[
  {
   "star": "S30",
@@ -8,7 +8,7 @@
     "id": "conservation",
     "term": "Conservation of energy",
     "q": "What is the principle of conservation of energy?",
-    "text": "Energy cannot be created or destroyed.",
+    "text": "Energy <mark>cannot be created or destroyed</mark>. It can only be transferred from one store to another, so the total amount of energy stays the same.",
     "not": "“Energy cannot be lost”"
    }
   ],
@@ -68,7 +68,8 @@
     "id": "efficiency",
     "term": "Efficiency",
     "q": "What is efficiency?",
-    "text": "The proportion of the total energy supplied that is transferred usefully: an efficiency of 15% means 15% of the total energy is transferred usefully.",
+    "text": "The proportion of the <mark>total energy</mark> supplied that is <mark>transferred usefully</mark>.",
+    "eg": "an efficiency of 15% means that 15% of the total energy is transferred usefully, and 85% is wasted",
     "not": "“15% of the energy is lost”"
    }
   ],
@@ -148,19 +149,22 @@
     "id": "conduction",
     "term": "Conduction",
     "q": "What is conduction?",
-    "text": "Energy is transferred through a material by vibrating particles that pass on their vibrations to their neighbours."
+    "text": "The transfer of energy through a material by <mark>vibrating particles</mark> that <mark>pass on their vibrations</mark> to their neighbours. In metals, free electrons also carry the energy.",
+    "eg": "energy passing along a metal spoon in a hot drink"
    },
    {
     "id": "convection",
     "term": "Convection",
     "q": "What is convection?",
-    "text": "Energy is transferred by the movement of a warmer, less dense liquid or gas."
+    "text": "The transfer of energy by the <mark>movement of a liquid or gas</mark>. The warmer part expands, becomes <mark>less dense</mark> and <mark>rises</mark>, and cooler liquid or gas takes its place.",
+    "eg": "warm air rising above a heater"
    },
    {
     "id": "radiation",
     "term": "Thermal radiation",
     "q": "What is thermal radiation?",
-    "text": "Energy is transferred by infrared waves. It does not need particles."
+    "text": "The transfer of energy by <mark>infrared waves</mark>. It does <mark>not need particles</mark>, so it can travel through a vacuum.",
+    "eg": "energy from the Sun reaching the Earth"
    }
   ],
   "formulas": [],
@@ -342,7 +346,7 @@
     "id": "work",
     "term": "Work done",
     "q": "What is work done?",
-    "text": "The energy transferred when a force moves an object."
+    "text": "The <mark>energy transferred</mark> when a <mark>force moves an object</mark>. It is the force multiplied by the distance moved in the direction of the force."
    }
   ],
   "formulas": [
@@ -539,7 +543,7 @@
     "id": "power",
     "term": "Power",
     "q": "What is power?",
-    "text": "The rate of energy transfer (or the rate of doing work).",
+    "text": "The <mark>rate of energy transfer</mark> (or the rate of doing work). One watt is one joule transferred each second.",
     "not": "“The amount of energy in a given time”"
    }
   ],
@@ -619,7 +623,8 @@
     "id": "renewable",
     "term": "Renewable energy resource",
     "q": "What is a renewable energy resource?",
-    "text": "An energy resource that will not run out, because it is replaced naturally.",
+    "text": "An energy resource that <mark>will not run out</mark>, because it is <mark>replaced naturally</mark>.",
+    "eg": "wind, solar, waves, tides, hydroelectric, geothermal",
     "not": "“It can be re-used”",
     "only": "4PH1"
    },
@@ -627,7 +632,8 @@
     "id": "nonrenewable",
     "term": "Non-renewable energy resource",
     "q": "What is a non-renewable energy resource?",
-    "text": "An energy resource that will run out, because it cannot be replaced.",
+    "text": "An energy resource that <mark>will run out</mark>, because it <mark>cannot be replaced</mark> once it is used.",
+    "eg": "coal, oil, natural gas, nuclear fuel",
     "not": "“It cannot be renewed”",
     "only": "4PH1"
    }

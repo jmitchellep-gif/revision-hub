@@ -20,7 +20,7 @@ window.NotesPage = (function () {
       (two || side ? '' : mis) + `</section>`;
   };
   // prints in two columns, unless a table needs the whole width
-  return { name: N.name, cls: S.some(s => s.notes.some(x => /tn-dec/.test(x.html))) ? '' : route === '4SD0' ? 'cols da' : 'cols', html: `<h1>${N.name}</h1><section><h2>Definitions</h2><dl class="defs">${S.flatMap(s => s.definitions).map(d => `<div><dt>${d.term}</dt><dd>${d.text}</dd></div>`).join('')}</dl></section>` + S.map(section).join('') };
+  return { name: N.name, cls: S.some(s => s.notes.some(x => /tn-dec/.test(x.html))) ? '' : route === '4SD0' ? 'cols da' : 'cols', html: `<h1>${N.name}</h1><section><h2>Definitions</h2><dl class="defs">${S.flatMap(s => s.definitions).map(d => `<div><dt>${d.term}</dt><dd>${d.text}</dd>${d.eg ? `<dd class="eg">For example: ${d.eg}</dd>` : ''}</div>`).join('')}</dl></section>` + S.map(section).join('') };
   }
   /** Inside the website: a shadow root keeps this page's styles and the website's apart. */
   function into(box, T, route) {
