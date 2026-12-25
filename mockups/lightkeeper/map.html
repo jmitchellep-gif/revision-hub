@@ -38,7 +38,9 @@ let GAME=true;try{GAME=localStorage.getItem("lk-game")!=="off"}catch(e){}
 const LOOK=((location.search.match(/[?&]look=(\w+)/)||[])[1])||"twinkle";
 const STN=GAME?["Nebula","Protostar","Igniting star","Main-sequence star"]:(window.CosmosStars?CosmosStars.PLAIN:["Not started","Started","Getting there","Strong"]);
 /* set the dashboard's hash from inside its own realm: the artifact viewer blocks a child frame from navigating its parent */
-const nav=h=>{const rs=String(h).match(/^#star-(S\d+)$/),tp=rs&&LK_TOPIC_PAGE(rs[1]);if(tp){const u=new URL(tp,location.href).href;try{top.location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}/* opened on its own: a topic's name opens its topic page */if(window.top===window){const r=String(h).match(/^#realm-(\d)$/),pg=r&&window.LK_TOPIC_PAGES&&LK_TOPIC_PAGES[r[1]];if(pg){location.href="topic/"+pg+".html";return}}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
+/* the site's own top window: inside the school hub the site sits in a frame on Google's page, which must never be navigated */
+const SITE=()=>{let w=window;try{while(w.parent!==w&&w.parent.location.href)w=w.parent}catch(e){}return w};
+const nav=h=>{const rs=String(h).match(/^#star-(S\d+)$/),tp=rs&&LK_TOPIC_PAGE(rs[1]);if(tp){const u=new URL(tp,location.href).href;try{SITE().location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}/* opened on its own: a topic's name opens its topic page */if(SITE()===window){const r=String(h).match(/^#realm-(\d)$/),pg=r&&window.LK_TOPIC_PAGES&&LK_TOPIC_PAGES[r[1]];if(pg){location.href="topic/"+pg+".html";return}}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
 
 const cv=document.getElementById("cv"),tip=document.getElementById("tip");let ctx=cv.getContext("2d");
 /* core skills level 0..1 (sum of the 4 skills' Mk, out of 12); no demo student = the sample student's Mk I, I, 0, I */
@@ -294,7 +296,7 @@ function celState(now){if(!CEL)return null;const t=CELT!=null?+CELT:now-CEL.t0,T
    core:{g:ramp(t,300,ig)*(1-ramp(t,ig,ig+250)),f:ramp(t,ig,ig+90)*(1-ramp(t,ig+120,ig+1800)),r:ramp(t,ig,ig+1200)**.5,sw:ramp(t,ig+40,ig+1500),lit:ramp(t,ig,ig+400)}}}
  CEL=null;celEnd();return null}
 /* ?then=artefact.html?a=<id>&reveal=1 or book-open.html?arm=<t>&open=1: after a finishing moment, open what it earned (only that page is allowed) */
-function celEnd(){const m=location.search.match(/[?&]then=([^&]+)/),u=m&&decodeURIComponent(m[1]);if(!u||!/^(artefact\.html\?a=[a-z-]+(&reveal=1)?|book-open\.html\?arm=\d(&open=1)?)$/.test(u))return;setTimeout(()=>{const h=new URL(u,location.href).href;try{top.location.href=h}catch(e){location.href=h}},500)}
+function celEnd(){const m=location.search.match(/[?&]then=([^&]+)/),u=m&&decodeURIComponent(m[1]);if(!u||!/^(artefact\.html\?a=[a-z-]+(&reveal=1)?|book-open\.html\?arm=\d(&open=1)?)$/.test(u))return;setTimeout(()=>{const h=new URL(u,location.href).href;try{SITE().location.href=h}catch(e){location.href=h}},500)}
 addEventListener("message",e=>{const d=e.data;if(d&&d.lkCelebrate)celebrate(d.lkCelebrate,d.arm)});
 {const m=location.search.match(/[?&]celebrate=(\w+)/);if(m){const a=+((location.search.match(/[?&]arm=(\d)/)||[])[1]||7)-1;const go=()=>ready<2?setTimeout(go,100):setTimeout(()=>celebrate(m[1],a),CELT!=null?0:600);go()}}
 /* draw only when something changes: still by default, light on Chromebooks */

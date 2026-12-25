@@ -189,7 +189,7 @@ window.LK_STUDENT=API;
 
 /* ---- page hooks ---- */
 /* lighting an arm's first star: after the flare on the chart or map, the artefact it found is revealed */
-if(API.find&&/^(chart|map)\.html$/.test(location.pathname.split("/").pop())){const u=new URL("artefact.html?a="+API.find+"&reveal=1",location.href).href;setTimeout(()=>{try{top.location.href=u}catch(e){location.href=u}},2600)}
+if(API.find&&/^(chart|map)\.html$/.test(location.pathname.split("/").pop())){const u=new URL("artefact.html?a="+API.find+"&reveal=1",location.href).href;setTimeout(()=>{let w=window;try{while(w.parent!==w&&w.parent.location.href)w=w.parent}catch(e){}try{w.location.href=u}catch(e){location.href=u}},2600)}
 /* the front page lists the students without the Demo button: set window.LK_DEMO_NOBAR before loading */
 const page=location.pathname.split("/").pop()||"index.html";
 if(S&&TOP){
