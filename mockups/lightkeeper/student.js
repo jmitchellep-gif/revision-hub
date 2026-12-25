@@ -62,7 +62,7 @@ const STARS=window.LK_STARS||null;
 const JALL={},HID=new Set();{const c={};(window.LK_STARS_ALL||STARS||[]).forEach(s=>{c[s.t]=c[s.t]||0;const j=c[s.t]++;JALL[s.id]=j;if(STARS&&!STARS.includes(s))HID.add(s.t+":"+j)})}
 const key=(t,j)=>t+":"+j;
 function stageTJ(t,j){let c=S.stars[t-1][j]||"0",st=c==="f"?2:c==="F"?3:+c,fd=c==="f"||c==="F";
- const k=key(t,j);if((MOD.lit||[]).includes(k)&&st<2){st=2;fd=false}if((MOD.fade||[]).includes(k)&&st>=2)fd=true;if((MOD.rescue||[]).includes(k))fd=false;return {st,fd}}
+ const k=key(t,j);if((MOD.lit||[]).includes(k)&&st<2){st=2;fd=false}if((MOD.main||[]).includes(k)&&st<3){st=3;fd=false}if((MOD.fade||[]).includes(k)&&st>=2)fd=true;if((MOD.rescue||[]).includes(k))fd=false;return {st,fd}}
 /* tot = stars on this route; ms = at main-sequence (a star that fades keeps the stage it reached) */
 function counts(){let lit=0,fade=0,tot=0,ms=0;const tp=new Set();S.stars.forEach((row,i)=>{for(let j=0;j<row.length;j++){if(HID.has((i+1)+":"+j))continue;tot++;const x=stageTJ(i+1,j);if(x.st>=2){lit++;tp.add(i+1)}if(x.st>=3)ms++;if(x.fd)fade++}});return {lit,tp:tp.size,fade,tot,ms}}
 const PRI=[7,1,2,3,4,6,5,8];
@@ -80,8 +80,10 @@ if(S){
   (MOD.lit=MOD.lit||[]).push(key(t,j));saveMod();API.focus={t,j}}}
  if(moment==="fade"&&TOP){let p=pick(x=>x.st>=2&&!x.fd);if(!p){p=pick(x=>x.st<2);if(p)(MOD.lit=MOD.lit||[]).push(key(p[0],p[1]))}if(p){(MOD.fade=MOD.fade||[]).push(key(p[0],p[1]));saveMod();API.focus={t:p[0],j:p[1]}}}
  /* rescue: a Star check on a fading star brings it back (it flares on the map); with nothing fading, a star lights instead */
- /* finishing an arm: every star on it counts as lit, so its book is earned (LK_RULES.book) */
+ /* finishing an arm: every star on it counts as lit, so its space image is earned (LK_RULES.image).
+    mastering an arm: every star on it reaches Main-sequence, so its book is earned (LK_RULES.book) */
  if(moment==="arm"){const t=+((Q.match(/[?&]arm=(\d)/)||[])[1]||0);if(t&&S.stars[t-1]){const L=(MOD.lit=MOD.lit||[]);for(let j=0;j<S.stars[t-1].length;j++)if(!L.includes(key(t,j)))L.push(key(t,j));saveMod()}}
+ if(moment==="master"){const t=+((Q.match(/[?&]arm=(\d)/)||[])[1]||0);if(t&&S.stars[t-1]){const L=(MOD.main=MOD.main||[]);for(let j=0;j<S.stars[t-1].length;j++)if(!L.includes(key(t,j)))L.push(key(t,j));saveMod()}}
  if(moment==="rescue"&&TOP){let p=pick(x=>x.fd);if(p){const [t,j]=p;API.was=Math.max(0,stageTJ(t,j).st-1);(MOD.rescue=MOD.rescue||[]).push(key(t,j));saveMod();API.focus={t,j}}
   else{p=pick(x=>x.st<2);if(p){const [t,j]=p;API.was=stageTJ(t,j).st;(MOD.lit=MOD.lit||[]).push(key(t,j));saveMod();API.focus={t,j}}}}
  const c=counts();API.counts=c;
@@ -197,6 +199,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 const HERE=(SRC||location.pathname).replace(/[^/]*$/,"");
 const firstOpen=()=>{if(!S)return 1;const p=pick(x=>x.st<2);return p?p[0]:7};
 const unfinished=()=>{if(!S)return 7;for(const t of PRI){if(S.stars[t-1].split("").some(c=>c<"2"))return t}return 3};
+const unmastered=()=>{if(!S)return 7;for(const t of PRI){if(S.stars[t-1].split("").some((c,j)=>!HID.has(key(t,j))&&stageTJ(t,j).st<3))return t}return 3};
 /* before launch the galaxy is the star chart; after launch, the colour map */
 const mapURL=(extra,t)=>`${S&&API.launched?"map":"chart"}.html?${extra}#topic-${t}`;
 /* the next made-up student, a few weeks further on (same page) */
@@ -210,8 +213,9 @@ const MOMENTS=[...(NEXT?[["jump","Jump ahead",`${STUDENTS[NEXT].name}, ${STUDENT
  ["part","Build a rocket part","A setup task fits a part",()=>"rocket.html?moment=part"],
  ["launch","Launch","Lift-off to orbit",()=>"rocket.html?moment=launch"],
  ["shutters","The shutters open","The colour galaxy, for the first time",()=>"moment.html?m=shutters"],
- ["arm","Finish a topic","Every star lit: the arm lights fully and earns its book",()=>{const t=unfinished();return `map.html?moment=arm&bright=${t}&celebrate=waveflare&arm=${t}&then=${encodeURIComponent("book-open.html?arm="+t+"&open=1")}#topic-${t}`}],
- ["core","Every star lit","The galaxy core ignites",()=>"map.html?const=all&celebrate=core"],
+ ["arm","Finish a topic","Every star lit: it earns a space image",()=>{const t=unfinished();return `map.html?moment=arm&celebrate=waveflare&arm=${t}#topic-${t}`}],
+ ["master","Master a topic","Every star Main-sequence: it earns the topic's book",()=>{const t=unmastered();return `map.html?moment=master&bright=${t}&celebrate=waveflare&arm=${t}&then=${encodeURIComponent("book-open.html?arm="+t+"&open=1")}#topic-${t}`}],
+ ["core","The core ignites","All 15 core stars Main-sequence",()=>"map.html?const=all&celebrate=core"],
  ["book","Open a reward book","A book earned along the way",()=>"book-open.html"]];
 
 const css=`.lkd-pill{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:900;display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;padding:12px 6px;min-width:30px;border-radius:10px 0 0 10px;border:1px solid var(--change-edge);border-right:0;background:var(--change);color:var(--ink);font:700 16px/1.2 "Nunito Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)}

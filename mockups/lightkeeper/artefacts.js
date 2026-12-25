@@ -135,15 +135,16 @@ window.LK_ARTEFACTS=[
 /* Per-arm counts for the demo student: {lit,tot} for topic t, counting only the stars on this student's route.
    student.js strings follow LK_STARS_ALL order within each topic; Physics-only stars (route 4PH1) are skipped on 4SD0. */
 window.LK_ARM=function(t){const D=window.LK_STUDENT,S=D&&D.student;if(!S)return null;const mod=(D.mod&&D.mod.lit)||[],row=S.stars[t-1]||"";
- const all=(window.LK_STARS_ALL||[]).filter(s=>s.t===t),vis=new Set((window.LK_STARS||[]).map(s=>s.id));let lit=0,tot=0;
- for(let j=0;j<row.length;j++){if(all.length&&all[j]&&!vis.has(all[j].id))continue;tot++;const c=row[j];if(c==="2"||c==="3"||c==="f"||c==="F"||mod.includes(t+":"+j))lit++}
- return {lit,tot}};
-/* When each topic reward arrives (John, 22 Dec): the plinth artefact is FOUND when the arm's first star is lit,
-   and the BOOK is earned when every star on the arm is lit. Change these two words to move the triggers:
-   "first" = 1 star lit, "half" = at least half lit, "all" = every star lit. */
-window.LK_RULES={artefact:"first",book:"all"};
+ const all=(window.LK_STARS_ALL||[]).filter(s=>s.t===t),vis=new Set((window.LK_STARS||[]).map(s=>s.id)),mm=(D.mod&&D.mod.main)||[];let lit=0,tot=0,main=0;
+ for(let j=0;j<row.length;j++){if(all.length&&all[j]&&!vis.has(all[j].id))continue;tot++;const c=row[j],m=c==="3"||c==="F"||mm.includes(t+":"+j);if(m||c==="2"||c==="f"||mod.includes(t+":"+j))lit++;if(m)main++}
+ return {lit,tot,main}};
+/* When each topic reward arrives (John, 25 Dec; replaces 22 Dec's book at "all"): the plinth ARTEFACT is found when the
+   arm's first star is lit, its SPACE IMAGE when every star is lit (topic finished), and its BOOK when every star is at
+   Main-sequence (topic mastered; fading still counts). Words: "first" = 1 star lit, "half" = at least half lit,
+   "all" = every star lit, "main" = every star Main-sequence. */
+window.LK_RULES={artefact:"first",image:"all",book:"main"};
 /* Arms for the demo student that meet a rule, in topic order. Null when no demo student is chosen. */
 window.LK_ARMS=function(kind){const S=window.LK_STUDENT&&LK_STUDENT.student;if(!S)return null;const out=[];
  S.stars.forEach((row,i)=>{const a=LK_ARM(i+1);if(LK_MEETS(a,kind))out.push(i+1)});return out};
-window.LK_MEETS=function(a,kind){return !!a&&a.tot>0&&(kind==="first"?a.lit>=1:kind==="half"?a.lit>=Math.ceil(a.tot/2):a.lit===a.tot)};
-window.LK_RULE_WORDS=function(kind,topic){return kind==="first"?"Light your first "+topic+" star":kind==="half"?"Light half the "+topic+" stars":"Light every "+topic+" star"};
+window.LK_MEETS=function(a,kind){return !!a&&a.tot>0&&(kind==="first"?a.lit>=1:kind==="half"?a.lit>=Math.ceil(a.tot/2):kind==="main"?a.main===a.tot:a.lit===a.tot)};
+window.LK_RULE_WORDS=function(kind,topic){return kind==="first"?"Light your first "+topic+" star":kind==="half"?"Light half the "+topic+" stars":kind==="main"?"Make every "+topic+" star Main-sequence":"Light every "+topic+" star"};

@@ -1,60 +1,69 @@
-# Rewards: the complete list (proposal)
+# Rewards: the complete list
 
-Draft 3, Tue 22 Dec 2026 (strand 5), for John to react to. Nothing new is built yet.
+Settled by John on Fri 25 Dec 2026, replacing draft 3 (22 Dec). Marked **John** where he decided it and **ours** where Claude or the coordinator chose it and he hasn't said otherwise. The data is in `mockups/lightkeeper/rewards.js` and the rules in `LK_RULES` (`artefacts.js`).
 
-John (22 Dec): three reward paths (quotes, the history of rocketry, images of space), each unlocked by **meaningful milestones**, not counts. Then: "too many of each… Fewer are more meaningful. Suggest we have 8 of each, plus the 8 books and the 8 artefacts."
+## What earns what
 
-So there are **40 rewards**, five kinds of 8. Each kind marks a different part of learning, so no milestone earns two rewards:
-
-| Kind | Marks | Already decided? |
+| Reward | Earned by | Who |
 | --- | --- | --- |
-| Artefacts (8) | Starting a topic | Yes (John, 22 Dec) |
-| Books (8) | Finishing a topic | Yes (John, 22 Dec) |
-| Quotes (8) | What you know: stars reaching main sequence, topic reviews | Proposal |
-| Rocketry (8) | How you work: setting up, launch, exam practice, core skills | Proposal |
-| Space images (8) | What you keep: fading stars brought back, stars kept through their reviews | Proposal |
+| 8 artefacts | A topic's first star lit ("when they kind of complete their first star on that topic") | John |
+| 8 space images | A topic finished: every star in it lit (Igniting or better) | John (agreed the proposal) |
+| 8 books | A topic mastered: every star in it at Main-sequence. No extra tracking: a 9 or 10 out of 10 is already what makes a star Main-sequence | John (agreed the proposal) |
+| 8 rocketry cards | Finishing, then mastering, each of the 4 core skills (every star in the skill lit, then every star Main-sequence) | John (agreed the proposal) |
+| 8 quotes | The big moments, one each (below). Not earned separately | John ("these are much cooler… I think that's agreed") |
 
-There are no streaks or daily counts, so a missed week never takes anything away (earned stays earned). Sarah Williams's quote stays as the opening on the first visit, outside the 40.
+- **Order (ours):** space images and rocketry cards come in a fixed order, whichever topic or skill earns them, so the photos travel further from home and the rocketry cards run in date order. Books already work this way.
+- **Fading (ours, as before):** a star that has reached a stage keeps counting after it fades, so nothing earned is taken back.
+- **Double Award:** students only need the stars on their own course.
+- **Demo students (ours):** they hold core skills as levels 0 to 3; level 2 counts as the skill finished and level 3 as mastered. Maya has 8 artefacts, 7 space images, 5 books and 7 rocketry cards; Leo 7, 1, 1 and 1; Priya 3 artefacts only.
+- **Dropped (John rejected them, 25 Dec):** the eight exam and review benchmarks for quotes (first fading star back, 1-week and 1-month reviews, first topic review, full marks on a 6-mark question, first full paper, beating your own paper mark, correcting every lost mark). Exam practice and reviews earn no card; grades and bright stars show that progress instead (ours).
+- **Gone:** the picture card for every 3 lit stars on the old Collection shelf.
 
-## Artefacts (8): the arm's first star lit
+## Big moments: what triggers them, what stays, and their quote
 
-One for each topic arm, found when its first star is lit. 1 Forces: Apollo 15 hammer. 2 Electricity: Tesla coil. 3 Waves: Galileo's telescope. 4 Energy: Parker heat shield. 5 Solids, liquids and gases: Trieste depth gauge. 6 Magnetism: lodestone compass. 7 Radioactivity: Curie notebook. 8 Astrophysics: Golden Record. All built (`artefact.html`).
+Each big moment leaves something behind for good (John: "something should stay"), and none of it is taken away if a star fades later.
 
-## Books (8): the arm complete
+| # | Moment | Trigger | What stays afterwards | Quote |
+| --- | --- | --- | --- | --- |
+| 1 | First visit | Opening the website | (the opening) | Sarah Williams, "The Old Astronomer" (1867). Checked |
+| 2 | First star lit | Any star reaches 5 or more out of 10 | | Oscar Wilde, *Lady Windermere's Fan* (1892). Checked |
+| 3 | Rocket built | All 15 getting-started tasks done (decided before) | The finished rocket on the launch pad outside Home | Konstantin Tsiolkovsky, "Earth is the cradle…". **Not on the site** until the wording is confirmed: the Russian is in his 1911 article and says "planet" and "mind" |
+| 4 | Launch | Rocket built, plus any 15 stars lit (decided before) | Home becomes the ship's deck, and the student stays on board | Carl Sagan, *Pale Blue Dot* (1994): John's recording and words, in `pale-blue-dot.js` |
+| 5 | Doors open | After launch, the first topic finished (every star in it lit) | The doors stay open (John), and the galaxy stays in full colour | Vincent van Gogh, letter 638 (1888), museum translation. Checked |
+| 6 | Core ignites | All 15 core skill stars at Main-sequence | The core stays bright gold, and its warm light fills the deck | Marie Curie, *Pierre Curie* (1923), ch. V, "a preoccupation as complete as that of a dream". Checked (Gutenberg 69617); a different passage from the Curie notebook artefact's |
+| 7 | Every star lit | Every topic star and core star at 5 or more out of 10 | Distant galaxies appear in the black space around ours | Jocelyn Bell Burnell, Euroscience Open Forum (2012). Checked (Irish Times) |
+| 8 | Every star at Main-sequence | Every topic star and core star at 9 or more out of 10 | Those galaxies come into full colour, like Webb's deep field, and stay as the view | Richard Feynman, *The Feynman Lectures on Physics* (1963), Vol. I, ch. 3, footnote. Wording still to check by eye: [Caltech page](https://www.feynmanlectures.caltech.edu/I_03.html) blocks automated reading |
 
-One for each topic arm, earned when every star on the arm is lit (`book-open.html`).
+- **Triggers:** proposed by the coordinator; John said "I like these proposals" and asked for clear criteria, which these are. **Ours:** dropping the topic review from the doors (it used to be "every star in one topic lit and its review passed"). John was told and hasn't commented.
+- **What stays:** proposed by the coordinator, John agreed ("I think I like these proposals"). The look goes to ChatGPT.
+- **Quotes:** the coordinator's starting points, which John liked ("they really kind of fit as well with those instances"). The wording of each is checked against its source before it goes on the site.
+- **Videos (John):** the launch and the doors opening can be skipped at the time and watched again later. The launch shows leaving Earth and then the solar system, then the Pale Blue Dot quote card, which is itself playable: a faint scene with Sagan's voice. "Finish the rocket and launch for the demo" builds the replay and the playable card.
+- **Where the quotes are kept (ours, for ChatGPT to design):** engraved on the ship's deck, and on a Moments shelf in the Collection with "Watch again" for each moment reached.
 
-## Quotes (8): what you know
+## Artefacts (8)
 
-The three working sets (16 Dec) become one set of 8 that tells a story: looking up, then discovering, then leaving Earth. Spares stay in `docs/quote-sets.md`.
+1 Forces: Apollo 15 hammer. 2 Electricity: Tesla coil. 3 Waves: Galileo's telescope. 4 Energy: Parker heat shield. 5 Matter: Trieste depth gauge. 6 Magnetism: lodestone compass. 7 Radioactivity: Curie notebook. 8 Astrophysics: Golden Record. All built (`artefact.html`).
 
-| # | Unlocked by | Quote | Status |
-| --- | --- | --- | --- |
-| 1 | Your first star reaches main sequence | Oscar Wilde, "…some of us are looking at the stars" (1892) | Checked |
-| 2 | Your first topic review passed | Vincent van Gogh, "…the sight of the stars always makes me dream" (letter 638, 1888, Van Gogh Museum translation) | Checked 23 Dec ([vangoghletters.org](https://vangoghletters.org/en/let638)) |
-| 3 | A star lit on every arm (all 8 artefacts found) | Richard Feynman, "Nothing is 'mere'…" (1963) | Wording to check by eye |
-| 4 | A quarter of the topic stars at main sequence | Marie Curie, "…a preoccupation as complete as that of a dream" (1923) | Checked |
-| 5 | Four topic reviews passed | Jocelyn Bell Burnell, "There is stardust in your veins…" (Euroscience Open Forum, 2012) | Checked 23 Dec ([Irish Times, 16 Jul 2012](https://www.irishtimes.com/news/the-secret-is-in-the-stars-1.725642)) |
-| 6 | Half of the topic stars at main sequence | Konstantin Tsiolkovsky, "Earth is the cradle of humanity…" (1911) | Not yet usable: the Russian is in his 1911 article, not a letter, and says "planet" and "mind", so the English is a loose version |
-| 7 | All eight topic reviews passed | Neil Armstrong, "That's one small step…" (1969) | NASA transcript |
-| 8 | Every star at main sequence | Isaac Asimov, "Humanity has the stars in its future…" (1982) | Not yet usable: located (introduction to *Flim-Flam!*), original page not seen |
+## Books (8)
 
-## Rocketry (8): how you work
+Taken in shelf order (`book-open.html`, `books.js`). The passages are John's choice.
+
+## Rocketry (8): the core skills
 
 **Opening line for the path (John's suggestion, 22 Dec):** "For all but a brief moment near the dawn of history, the word 'ship' will mean simply – 'spaceship.'" Arthur C. Clarke, "Ships for the Stars", in *Voices from the Sky* (1965). Wording unverified: neither version has been checked against the book, so it stays off the site until someone reads the essay. It goes above the 8 rocketry slots, so the quote set stays at 8.
 
-Built from John's own timeline (the "History of Space Exploration" cards at the end of his KS3 Space lesson), checked and brought up to date. Each card is told his way: **what happened, in plain words · the year · who or what.** Each card belongs to one milestone, so the timeline can fill with gaps.
+Built from John's own timeline (the "History of Space Exploration" cards at the end of his KS3 Space lesson), checked and brought up to date. Each card is told his way: **what happened, in plain words · the year · who or what.** The nth core skill milestone (a skill finished, or a skill mastered) earns the nth card, so the cards always arrive in date order (ours). The first is always a skill finished; the eighth is the last skill mastered, which is also when the core ignites.
 
-| # | Unlocked by | What happened · year · who or what | Source |
-| --- | --- | --- | --- |
-| 1 | Your first Star check | The first liquid-fuelled rocket flies · 1926 · Robert Goddard | Standard date (16 Mar), to link |
-| 2 | Your first sim lab finished | A rocket reaches space for the first time · 1944 · the V-2 | [Astronomy](https://www.astronomy.com/space-exploration/devils-bargain-remembering-mw-18014-80-years-later/) (20 Jun 1944, about 175 km) |
-| 3 | Your rocket's setup tasks all done | The first satellite orbits Earth · 1957 · Sputnik 1 | Standard date (4 Oct), to link |
-| 4 | Your launch | People go into space · 1961 and 1963 · Yuri Gagarin and Valentina Tereshkova | Standard dates, to link |
-| 5 | Full marks on a 6-mark exam question | People walk on the Moon · 1969 · Armstrong and Aldrin, with Collins | Standard date (20 Jul), to link |
-| 6 | Your first full past paper | A probe reaches interstellar space · launched 1977, crossed over 2012 · Voyager 1 | [NASA/JPL](https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space) |
-| 7 | Beating your own mark on a past paper | A used rocket flies again · 2017 · Falcon 9 | [Guinness World Records](https://www.guinnessworldrecords.com/world-records/468195-first-re-use-of-an-orbital-class-rocket-stage) (30 Mar 2017) |
-| 8 | The core ignites (all 15 core stars at main sequence) | People fly around the Moon again, the first time in over 50 years · 2026 · Artemis II | [NASA](https://www.nasa.gov/mission/artemis-ii/) (launched 1 Apr 2026, round the Moon 6 Apr) |
+| # | What happened · year · who or what | Source |
+| --- | --- | --- |
+| 1 | The first liquid-fuelled rocket flies · 1926 · Robert Goddard | Standard date (16 Mar), to link |
+| 2 | A rocket reaches space for the first time · 1944 · the V-2 | [Astronomy](https://www.astronomy.com/space-exploration/devils-bargain-remembering-mw-18014-80-years-later/) (20 Jun 1944, about 175 km) |
+| 3 | The first satellite orbits Earth · 1957 · Sputnik 1 | Standard date (4 Oct), to link |
+| 4 | People go into space · 1961 and 1963 · Yuri Gagarin and Valentina Tereshkova | Standard dates, to link |
+| 5 | People walk on the Moon · 1969 · Armstrong and Aldrin, with Collins | Standard date (20 Jul), to link |
+| 6 | A probe reaches interstellar space · launched 1977, crossed over 2012 · Voyager 1 | [NASA/JPL](https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space) |
+| 7 | A used rocket flies again · 2017 · Falcon 9 | [Guinness World Records](https://www.guinnessworldrecords.com/world-records/468195-first-re-use-of-an-orbital-class-rocket-stage) (30 Mar 2017) |
+| 8 | People fly around the Moon again, the first time in over 50 years · 2026 · Artemis II | [NASA](https://www.nasa.gov/mission/artemis-ii/) (launched 1 Apr 2026, round the Moon 6 Apr) |
 
 The V-2 is kept because John's own timeline includes it. Its card back must say honestly that it was a weapon, and that it was built by forced labour: [Astronomy](https://www.astronomy.com/space-exploration/devils-bargain-remembering-mw-18014-80-years-later/) gives about 20,000 deaths, across the whole Mittelbau-Dora camp system where V-2s were built, not only among the workers who built them.
 
@@ -75,58 +84,34 @@ The V-2 is kept because John's own timeline includes it. Its card back must say 
   - Chang'e 4, the first landing on the Moon's far side (3 Jan 2019, [Planetary Society](https://www.planetary.org/articles/change4-success)).
   - Ingenuity, the first powered flight on another planet (19 Apr 2021, [NASA](https://science.nasa.gov/resource/nasas-ingenuity-mars-helicopter-successfully-completes-first-flight/)). It carried a scrap of the Wright Flyer's fabric ([Astronomy](https://www.astronomy.com/science/relic-from-the-wright-brothers-first-plane-flies-again-on-mars/)).
 
-## Space images (8): what you keep
+## Space images (8): topics finished
 
-The most famous space photos mixed with the newest (John, 22 Dec), none repeated from the rocketry cards. They come in order, each showing something further from home, so remembering what you've learnt carries you outward.
+The most famous space photos mixed with the newest (John, 22 Dec), none repeated from the rocketry cards. The nth topic finished earns the nth photo, each showing something further from home (ours).
 
-| # | Unlocked by | Photo | Credit / licence |
-| --- | --- | --- | --- |
-| 1 | Your first fading star brought back | The Blue Marble: the whole Earth (Apollo 17, 1972) | NASA |
-| 2 | A star kept lit through its 1-week review | Earthrise: Earth from the Moon (Apollo 8, 1968) | NASA |
-| 3 | A star kept lit through its 1-month review | Earthset: Earth setting behind the Moon, taken by Christina Koch (Artemis II, 6 Apr 2026) | NASA (licence to confirm on NASA's image library) |
-| 4 | The shutters open | Pluto's heart (New Horizons, 2015) | NASA |
-| 5 | 10 stars kept lit through their 1-month review | Pillars of Creation (Hubble, 1995) | NASA/ESA |
-| 6 | 25 fading stars brought back | The heart of the Milky Way: 300 million stars in one mosaic (Roman Space Telescope, released 7 Dec 2026, [NASA](https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/)) | NASA, STScI, Caltech/IPAC |
-| 7 | 50 fading stars brought back | M87*, the first photo of a black hole (Event Horizon Telescope, 2019) | EHT, CC BY 4.0 (to check) |
-| 8 | Every star lit | Webb's First Deep Field (2022) | NASA/ESA/CSA, CC BY 4.0 |
+| # | Photo | Credit / licence |
+| --- | --- | --- |
+| 1 | The Blue Marble: the whole Earth (Apollo 17, 1972) | NASA |
+| 2 | Earthrise: Earth from the Moon (Apollo 8, 1968) | NASA |
+| 3 | Earthset: Earth setting behind the Moon, taken by Christina Koch (Artemis II, 6 Apr 2026) | NASA (licence to confirm on NASA's image library) |
+| 4 | Pluto's heart (New Horizons, 2015) | NASA |
+| 5 | Pillars of Creation (Hubble, 1995) | NASA/ESA |
+| 6 | The heart of the Milky Way: 300 million stars in one mosaic (Roman Space Telescope, released 7 Dec 2026, [NASA](https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/)) | NASA, STScI, Caltech/IPAC |
+| 7 | M87*, the first photo of a black hole (Event Horizon Telescope, 2019) | EHT, CC BY 4.0 (to check) |
+| 8 | Webb's First Deep Field (2022) | NASA/ESA/CSA, CC BY 4.0 |
 
-- **Timing check (22 Dec).** The real exams are Paper 1P on Tue 25 May 2027 and Paper 2P (4PH1 only) on Fri 18 June 2027 ([Pearson timetable, summer 2027 final](https://qualifications.pearson.com/content/dam/pdf/Support/Examination-timetables-for-Edexcel-International-GCSE/int-gcse-summer-2027-final.pdf)). With John's gaps, a star's reviews come 11 days (1 week), 41 days (1 month) and 131 days (3 months) after its first pass.
-  - A student who starts in mid-February could pass the 1-month review by late March, so card 3 is fine.
-  - The 3-month review is too late. A star first passed on 15 January is due on 26 May, the day after Paper 1P (25 May), though before Paper 2P (18 June). For a mid-February start it lands after both papers. The exam rule pulls late reviews forward to 21 days before the exam, so it would no longer be a 3-month review. Replaced by "10 stars kept lit through their 1-month review", which Paper 1P students can reach for stars first passed by 13 April.
-  - "An arm still fully lit a month after its book" was replaced too. Fading stars still count as lit, so it only measured time, not memory. The new card is "50 fading stars brought back".
-- The Pale Blue Dot is not a reward card: it's part of the launch sequence, with the image, Sagan's audio and the written quote (John, 22 Dec).
+- **Webb's First Deep Field** is photo 8 and also the look of the final view after every star reaches Main-sequence. Ours: keep both, since one is the photo and the other the real view; ChatGPT can say if it feels repeated.
+- The Pale Blue Dot is not a space image: it is the launch moment's quote card, with the picture, Sagan's voice and the words (John, 22 and 25 Dec).
 - The Artemis II rocketry card uses a launch or crew photo, so it doesn't repeat Earthset.
 - Spares: the Hubble Deep Field (1995) and Rubin Observatory's first look at the Trifid and Lagoon nebulae (2025).
 - Each photo's own credit line is checked when it's added, because NASA marks a few images as owned by others.
 
-## Big moments (separate achievements, John 22 Dec)
+## Where they're kept (John, 22 Dec; the Moments shelf is ours, 25 Dec)
 
-The story's big moments are achievements in their own right, with their own row in the collection. Cards can be linked to them too (John: "cards can be linked to them though"). The list and rules are from the Home, galaxy and rocket strand, which builds the moments (22 Dec):
+All rewards live in one Collection that students can open at any time: artefacts, space images, books and rocketry, 8 slots each, plus the 8 moments. An empty slot says in a few plain words what earns it (`need` in `rewards.js`), for example "Light your first Forces star" or "Light every star in 3 topics". The Collection is drawn by "Finish the rocket and launch for the demo" (`home-7.html`); this strand supplies the slots.
 
-| Moment | Slot says | Linked card |
-| --- | --- | --- |
-| Rocket built | Build all 15 rocket parts | none |
-| Launch (with the Pale Blue Dot) | Fill the fuel tanks and launch | Rocketry 4, Gagarin and Tereshkova |
-| Shutters open | Light every star in one topic and pass its review | Space image 4, Pluto's heart |
-| Core ignites | All 15 core stars at main sequence (guess, not yet confirmed by John) | Rocketry 8, Artemis II |
-| Every star lit | Light every star in the galaxy | Space image 8, Webb's First Deep Field |
+## Still to settle
 
-The Collection page is the Collection view in `home-7.html` (strand 1). Strand 5 supplies the 40 slots and their wording.
-
-## Where they're kept (John, 22 Dec)
-
-All 40 rewards live in one collection that students can open at any time and look through again. The five sets are artefacts, books, quotes, rocketry and space images, 8 slots each. An empty slot says in a few plain words what earns it: the "Unlocked by" text in the tables above, for example "Light the first Forces star" or "Pass four topic reviews". So nothing is a surprise unlock, and every requirement must be short enough to fit on its slot. The slots get built once John is happy with the requirements.
-
-## What this replaces
-
-- **Old card sets merged in:** Launch pad and Mission patches are now Rocketry; Telescope eyes, the % milestones and the probe postcards are now Space images.
-- **Old card sets dropped:** fact cards, Sounds of space and secret finds, unless John wants them back.
-- **Quotes:** the three running sets of about 8 become one set of 8.
-- **On hold:** discoveries (John, 24 Dec). The blueprint cutaways are suggested to be dropped.
-
-## Guesses to check
-
-- Which milestone unlocks which card.
-- "A quarter" and "half" of the topic stars at main sequence (the 15 core stars don't count here).
-- 25 and 50 stars brought back, and 10 stars through the 1-month review.
-- The choice of 8 events and 8 quotes.
+- Tsiolkovsky's wording (a checked translation), and Feynman's by eye.
+- The look of the quote cards, the engraving on the deck and the Collection: brief for ChatGPT, `design-collaboration/briefs/2026-12-25-quote-cards-claude.md`.
+- Pictures for the space images and rocketry cards (`docs/IMAGES-TO-REPLACE.md`).
+- The Clarke line above the rocketry shelf: wording unverified, off the site.

@@ -1,5 +1,7 @@
 # Cosmos rewards schedule
 
+> **Replaced for rewards on 25 Dec 2026:** what earns each reward and each big moment is now in [`reward-paths.md`](reward-paths.md). Rows below that disagree with it (books, quote sets, the shutters, the album cards) are out of date.
+
 Version 2, Tue 22 Dec 2026 (strand 5; v1 17 Dec). One table of every reward: what earns it, and the page that shows it. Built from John's decisions up to 16 Dec (rewards plan, rocket plan, quote cards, book excerpts). **Decided** = John's call; **Proposed** = drafted, waiting for John; **Guess** = strand 5's working choice, easy to change.
 
 Rules for all of them: evidence only (Star checks, exam questions, sims, marked tests; never logins, time or self-ratings); counts use "ever reached", so nothing is taken away; nothing can be farmed by re-checking Main-sequence stars that aren't due; with story mode off nothing is shown, but everything is tracked and appears if story mode is turned on.

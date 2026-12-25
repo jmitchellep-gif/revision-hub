@@ -177,9 +177,11 @@ Story mode starts on. New students are offered the option to turn it off, and th
 1. **On Earth.** It's night. The rocket is being built beside a telescope that gives only a grainy view of a distant galaxy. Progress appears as white stars on a black star chart. Every topic is open from the first day.
 2. **Building the rocket.** First tries around the site build its 15 parts. Each lit star adds fuel, and 15 lit stars in any topics fill the tanks. *Suggested:* core skill stars count towards the 15. There are no rules about the number of topics or about fading. Launch needs all the parts and full tanks.
 3. **Launch.** The student goes on board. The launch includes the Pale Blue Dot picture and Carl Sagan's words. Home becomes the ship's deck, with its window shutters closed.
-4. **The shutters open** when every star in one topic is lit and its topic review is passed. The galaxy appears in full colour for the first time.
+4. **The shutters open** after launch, when every star in one topic is lit. *Ours:* its topic review is no longer needed. The galaxy appears in full colour for the first time, and the shutters stay open.
 5. **Exploring.** New engines open short visits to real places in space. They never hold up revision. Core skills earn them (question 4).
-6. **Finishing.** An arm goes to full brightness when all its stars are main-sequence. The four core skills brighten the core from day one, and the core igniting is the finale (question 7).
+6. **Finishing.** An arm goes to full brightness when all its stars are main-sequence. The four core skills brighten the core from day one, and it ignites when all 15 core stars are Main-sequence. Every star lit brings distant galaxies into view around ours, and every star at Main-sequence brings them into full colour.
+
+**Every big moment leaves something for good** (John, 25 Dec): the rocket on the pad, the deck as Home, the open shutters and full colour, the gold core lighting the deck, the distant galaxies. Fading never takes any of it away. Each moment ends with its quote, and its video can be skipped at the time and watched again later.
 
 ## 8. Story mode: the rewards
 
@@ -190,26 +192,24 @@ Story mode starts on. New students are offered the option to turn it off, and th
 - No leaderboards, and no comparison with other students.
 - Students can always see what each reward needs.
 
-**The 40 rewards:** five sets of 8, each for a different part of learning.
+**The rewards** (John, 25 Dec): four sets of 8, plus a quote for each of the 8 big moments.
 
 | Set | What it marks | How it's earned | What the student gets |
 | --- | --- | --- | --- |
 | **Artefacts** | Starting a topic | The topic's first star is lit | A famous object, such as Marie Curie's notebook. Its light grows as more of the topic's stars reach Main-sequence |
-| **Books** | Finishing a topic | Every star in the topic is lit | A real book that opens at a passage chosen to make them want to read it |
-| **Quotes** | What you know | *Suggested:* first main-sequence star, topic reviews passed, a quarter and half of the topic stars | A quote card |
-| **Rocketry** | How you work | *Suggested:* first Star check, launch, first full past paper, core skills | A card from the history of rockets, Goddard to Artemis II |
-| **Space images** | What you keep | *Suggested:* fading stars brought back, stars kept bright for a month | A famous space photograph, each further from home |
+| **Space images** | Finishing a topic | Every star in the topic is lit | A famous space photograph, each further from home |
+| **Books** | Mastering a topic | Every star in the topic is Main-sequence | A real book that opens at a passage chosen to make them want to read it |
+| **Rocketry** | Core skills | Finishing, then mastering, each of the 4 core skills | A card from the history of rockets, Goddard to Artemis II |
+| **Quotes** | The big moments | Reaching the moment | A quote card, engraved on the ship afterwards (ours) |
 
-The exact milestone for every card is in [`reward-paths.md`](reward-paths.md) (question 6).
+**Big moments**, in order: first visit, first star lit, rocket built, launch, doors open, core ignites, every star lit, every star at Main-sequence. Triggers, what each leaves behind, and every card are in [`reward-paths.md`](reward-paths.md).
 
 **On hold:** the 18 discoveries in the galaxy (John, 24 Dec). They may come back later. *Suggested:* the 12 blueprint cards are dropped.
-
-**Big moments** are achievements in their own right: rocket built, launch, shutters open, core ignites, every star lit.
 
 **Seeing them**
 
 - **When one is earned:** *suggested:* it is revealed at the end of that piece of work, never in the middle of a question. Several earned together are shown together, and so is anything waiting when story mode is switched on.
-- **The collection:** all 40, plus the big moments, in one place that opens at any time. An empty slot says in a few words what earns it.
+- **The collection:** all 32 slots, plus a Moments shelf with each moment's quote and "Watch again", in one place that opens at any time. An empty slot says in a few words what earns it.
 - **In the scene:** artefacts stand on plinths, books on a shelf and cards in an album. They start on Earth and travel on the ship after launch.
 - **How to reach it:** *suggested:* one Collection link on Home and in the student's menu, shown only with story mode on. The objects in the scene are doors into the same collection.
 
@@ -227,7 +227,7 @@ The exact milestone for every card is in [`reward-paths.md`](reward-paths.md) (q
 | Core skills | The 15 stars are on the Map, My results, Confidence and How it works. All 15 stars open their lessons and checks (25 Dec) |
 | Star chart, galaxy, rocket, launch | Built earlier as separate pages. The rocket's design is changing |
 | Artefacts, books | All 8 artefacts have a page; books open |
-| Quotes, rocketry, space images | Listed; the 40-slot collection isn't built |
+| Quotes, rocketry, space images | Rules settled 25 Dec; data in `rewards.js`; the Collection shelves are being built |
 | Home with story mode on, in the new design | **Not designed** |
 | Saving to real student accounts | Works on a test copy; the new prototype isn't connected yet |
 
@@ -242,8 +242,8 @@ Suggestions updated after [ChatGPT's review](../design-collaboration/reviews/202
 | 3 | Do core skill stars count towards the 15 for launch, and do the Mk I, II and III levels go? John agreed to the plan without mentioning either | Yes to both. One kind of star with one set of rules is easier to follow |
 | 4 | What earns each engine after launch, now that the Mk levels go? | Ion drive: all 6 Calculations stars lit. Solar sail: all 4 Data and graphs stars lit. Fusion drive: all 5 Practical skills and Exam technique stars lit. Warp drive: the core ignites |
 | 5 | What does Home look like with story mode on? Two decisions pull apart here: the same layout for both modes, and a full scene with the rocket or the ship's deck | The dashboard comes first, with the scene in one part of it. It opens full screen only when the student chooses. ChatGPT agrees |
-| 6 | Are the milestones for quotes, rocketry and space images right? | Yes, as drafted in `reward-paths.md` |
-| 7 | What ignites the core: the core skills alone, or every topic finished as well? | The 15 core stars alone, when all are main-sequence |
+| 6 | ~~Are the milestones for quotes, rocketry and space images right?~~ | Settled by John, 25 Dec (`reward-paths.md`) |
+| 7 | ~~What ignites the core?~~ | Settled 25 Dec: the 15 core stars, all Main-sequence (the coordinator's proposal, which John agreed) |
 | 8 | With story mode off, is the galaxy in full colour from the start? With it on, colour waits until the shutters open after launch | Yes, because there is no launch to save it for |
 | 9 | With story mode off, do students see three stages (Not started, Started, Strong) instead of four? An earlier decision had a fourth, Getting there, for 5 to 8 out of 10 | Yes, three everywhere, as on the dashboard you approved. The next step still changes at 5 out of 10, from the Star check to a quick check |
 

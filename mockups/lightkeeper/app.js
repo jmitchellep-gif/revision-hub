@@ -207,7 +207,7 @@ function expeditions(){const out=[];
  return out}
 function nearlyThere(){const c=[],L=lit();
  SUBS.forEach(sb=>{if(subDone(sb)||fog(sb.t))return;const ss=starsSub(sb),l=ss.filter(isLit).length;c.push({left:ss.length-l,n:sb.d[0],what:`${ss.length-l} more ${ss.length-l>1?"stars":"star"} igniting in ${sb.n}`,mini:`<span class="mini"><span style="background-image:url(img/disc/${sb.d[1]}.png);background-size:contain;background-repeat:no-repeat"></span></span>`,href:`#quiz-${ss.find(s=>!isLit(s)).id}`,v:l,of:ss.length})});
- R.forEach((r,i)=>{const t=i+1;if(fog(t))return;const ss=starsT(t);if(!armDone(t)){const l=ss.filter(isLit).length;c.push({left:ss.length-l,n:`Book ${R.filter((x,j)=>armDone(j+1)).length+1} for your shelf`,what:`${ss.length-l} more to complete ${r.short}`,mini:`<span class="mini book">${ic("book",40)}</span>`,href:`#realm-${t}`,v:l,of:ss.length})}
+ R.forEach((r,i)=>{const t=i+1;if(fog(t))return;const ss=starsT(t);if(!armFull(t)){const l=ss.filter(isBright).length;c.push({left:ss.length-l,n:`Book ${R.filter((x,j)=>armFull(j+1)).length+1} for your shelf`,what:`${ss.length-l} more to master ${r.short}`,mini:`<span class="mini book">${ic("book",40)}</span>`,href:`#realm-${t}`,v:l,of:ss.length})}
   else if(!armFull(t)){const b=ss.filter(isBright).length,nb=ss.find(s=>!isBright(s));c.push({left:ss.length-b,n:ARTE[i][0],what:`${ss.length-b} more main-sequence stars in ${r.short} for its plinth`,mini:`<span class="mini gold ico"><span>${ic("gem",26)}</span></span>`,href:`#star-${nb.id}`,v:b,of:ss.length})}});
  const m=MILE.find(x=>L<x[0]);if(m)c.push({left:m[0]-L,n:m[1],what:`${m[0]-L} more stars lit`,mini:`<span class="mini rare ico"><span>${ic("obs",26)}</span></span>`,href:"#chart",v:L,of:m[0]});
  return c.sort((a,b)=>a.left-b.left||b.v/b.of-a.v/a.of).slice(0,3)}
@@ -249,7 +249,7 @@ V.chart=(arg)=>{if(arg==="list"||!GAME)CHART="list";
 function scard(s){const n=nextOf(s),f=fading(s);return `<a class="scard ${f?"fading":""}" href="#star-${s.id}"><span class="row" style="gap:8px">${stIcon(stageOf(s),24,f)}<b class="grow">${esc(s.n)}</b></span><span class="meta"><span class="${f?"due":""}">${f?"⚠ ":""}${stageName(s)}</span><span>${f?"Due "+dayShort(n):isLit(s)&&n!=null?"Next "+dayShort(n):s.pts.length+(s.pts.length>1?" points":" point")}</span></span></a>`}
 
 /* Topic */
-V.realm=(arg)=>{const t=+arg>=1&&+arg<=8?+arg:1,r=R[t-1],ss=starsT(t),l=ss.filter(isLit).length,b=ss.filter(isBright).length,f=ss.filter(fading),subs=SUBS.filter(x=>x.t===t),nb=R.filter((x,j)=>armDone(j+1)&&j+1<t).length;
+V.realm=(arg)=>{const t=+arg>=1&&+arg<=8?+arg:1,r=R[t-1],ss=starsT(t),l=ss.filter(isLit).length,b=ss.filter(isBright).length,f=ss.filter(fading),subs=SUBS.filter(x=>x.t===t),nb=R.filter((x,j)=>armFull(j+1)&&j+1<t).length;
  return `<a class="back" href="#chart">${ic("back",18)}${w("map")}</a>
  <figure class="banner" style="margin:8px 0 16px"><img src="img/${r.img}.jpg" alt=""><span class="credit">${r.img==="plate-lit"?"Painted plate, mock-up art":"Real image: "+r.cap+". NASA Roman Space Telescope"}</span><div class="txt"><div><div class="kick" style="color:${r.hue}">Topic ${t}</div><h1>${r.n}</h1></div>${teachTag(t)}</div></figure>
  ${fog(t)?`<div class="panel"><h2>${GAME?"Uncharted":"Not started yet"}</h2><p class="mut">This topic opens when your class starts it, or when you get your first result in it.</p><button id="freeBtn" style="margin-top:10px">Open every topic</button></div>`:
@@ -261,7 +261,7 @@ V.realm=(arg)=>{const t=+arg>=1&&+arg<=8?+arg:1,r=R[t-1],ss=starsT(t),l=ss.filte
    ${f.length?`<a class="todo warn" href="#quest" style="margin-top:12px"><span class="grow"><b class="due">⚠ ${f.length} ${GAME?"fading":"due for review"}</b><br><span class="small mut">${f.map(s=>esc(s.n)).join(", ")}</span></span><span class="btn main" style="pointer-events:none">Review</span></a>`:""}
    <div class="row wrap" style="margin-top:12px;gap:8px"><a class="btn" href="#confidence-${t}">Rate this topic</a><a class="btn" href="#history-${t}">History</a></div></div>
   <div class="panel game-only"><h2>Rewards on this arm</h2>
-   <div class="armrw">${armDone(t)?`<span style="color:var(--acc-gold)">${ic("book",40)}</span>`:`<span style="color:var(--dim)">${ic("book",40)}</span>`}<span class="grow"><b>${armDone(t)?"Book earned":"A book for your shelf"}</b><br><span class="small mut">${armDone(t)?"On your Observatory shelf":`Every star here at Igniting star · ${l} of ${ss.length}`}</span>${armDone(t)?"":bar(l,ss.length,r.hue)}</span></div>
+   <div class="armrw">${armFull(t)?`<span style="color:var(--acc-gold)">${ic("book",40)}</span>`:`<span style="color:var(--dim)">${ic("book",40)}</span>`}<span class="grow"><b>${armFull(t)?"Book earned":"A book for your shelf"}</b><br><span class="small mut">${armFull(t)?"On your Observatory shelf":`Every star here at Main-sequence star · ${b} of ${ss.length}`}</span>${armFull(t)?"":bar(b,ss.length,r.hue)}</span></div>
    <div class="armrw"><span class="plinth ${armFull(t)?"got":""}" style="padding:0;border:0;background:none"><span class="gl" style="width:40px;height:52px;font-size:1rem">${armFull(t)?ic("check",18):"?"}</span></span><span class="grow"><b>${ARTE[t-1][0]}</b><br><span class="small mut">${armFull(t)?"On its plinth":`Every star here at Main-sequence star · ${b} of ${ss.length}`}</span>${armFull(t)?"":bar(b,ss.length,"var(--acc-gold)")}</span></div>
    ${subs.map(sb=>`<div class="armrw"><img src="img/disc/${sb.d[1]}.png" alt="" width="40" height="40" style="object-fit:contain;${subDone(sb)?"":"filter:brightness(0) opacity(.5)"}"><span class="grow"><b>${subDone(sb)?esc(sb.d[0]):"Discovery: "+esc(sb.n)}</b><br><span class="small mut">${subDone(sb)?"Card "+String(2+SUBS.indexOf(sb)).padStart(2,"0")+" in your album":"Light every star in this sub-topic"}</span></span></div>`).join("")}</div>
  </section></div>`}`};
@@ -375,7 +375,7 @@ V.missions=()=>`<div class="vhead"><h1>Past papers</h1>${info("pp")}</div>${help
 
 /* Observatory: the rewards room (story mode only) */
 let OBS="album",ASET="All";
-V.observatory=()=>{const A=album(),got=A.filter(a=>a.got).length,L=lit(),open=L>=17,books=R.filter((r,i)=>armDone(i+1)).length,pl=R.map((r,i)=>armFull(i+1));
+V.observatory=()=>{const A=album(),got=A.filter(a=>a.got).length,L=lit(),open=L>=17,books=R.filter((r,i)=>armFull(i+1)).length,pl=R.map((r,i)=>armFull(i+1));
  const sets=["All","Discoveries","Launch pad","Telescope eyes","Probe postcards","Secret finds","Milestones","Voices","Did you know?"];
  const glass=[[23.4,62],[31.2,62],[39.1,61],[47.3,61],[55.4,61],[63.5,62],[71.4,62],[79.3,62]];
  const tabs=[["album","Album",`${got} / 86`],["books","Bookshelf",`${books} / 8`],["plinths","Plinths",`${pl.filter(Boolean).length} / 8`],["ach","Achievements",`${ACH.filter(achGot).length} / ${ACH.length}`],["ins","Instruments",`${Object.keys(INS).filter(insGot).length} / 4`]];
