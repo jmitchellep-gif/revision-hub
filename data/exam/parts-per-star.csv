@@ -21,7 +21,7 @@ electricity,S15,Resistance and V = IR,36,36,0,0,0,0,0,0,0,33,3,0,18,0,78
 electricity,S16,I-V graphs,36,36,0,0,0,0,0,0,0,35,1,0,0,0,84
 electricity,S17,LDRs and thermistors,13,13,0,0,0,0,0,0,0,13,0,0,0,0,27
 electricity,S18,Series circuits,23,23,0,0,0,0,0,0,0,23,0,1,8,0,60
-electricity,S19,Parallel circuits and junctions,25,24,0,0,1,0,0,0,0,23,2,0,6,0,48
+electricity,S19,Parallel circuits and junctions,25,25,0,0,0,0,0,0,0,23,2,0,6,0,48
 electricity,S20,"Heating effect, power and energy",29,29,0,0,0,0,0,0,0,25,4,1,16,0,67
 electricity,S21,Mains safety,9,9,0,0,0,0,0,0,0,9,0,0,0,0,17
 electricity,S70,Charging by friction,27,27,0,0,0,0,0,0,0,0,27,5,1,0,44

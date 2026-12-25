@@ -64,7 +64,15 @@ def crop_state(paper, fid):
 
 # the bank crops one printed picture twice for two parts (the grid plotted on, then drawn on): both parts use the first
 # crop, so a drawing made on it in one part is still there in the next
-SAME_PICTURE = {"IG-PH-1P-2311/Q7-fig3": "IG-PH-1P-2311/Q7-fig2"}
+SAME_PICTURE = {"IG-PH-1P-2311/Q7-fig3": "IG-PH-1P-2311/Q7-fig2",
+                # the printed variable resistor, in a blank space the size of the paper's (make_answer_space.py), so the
+                # circuit drawn round it in (a)(i) is there to add the voltmeter to in (a)(ii)
+                "IG-PH-1P-2101-R/Q12-fig2": "IG-PH-1P-2101-R/Q12-space"}
+
+
+def no_twice(t, own):
+    """An earlier part's text without a picture this part shows itself (it is drawn on there)."""
+    return re.sub(r"\n{3,}", "\n\n", re.sub(r"\[\[fig:[^\]]*\]\]", lambda m: "" if m.group(0) in own else m.group(0), t)).strip()
 
 
 def clean(t, owner=None):
@@ -156,6 +164,10 @@ def fixes(blocks, parts):
             EARLIER.setdefault(pid, {}).update(f["earlier"])
         for g in f.get("drop_figs", []):
             DROP_PICTURE.add(paper_of(pid) + "/" + g)
+        if "draw_here" in f:   # the earlier part's picture, shown in this part to draw on (it carries that drawing)
+            src = ALL_PARTS[f["draw_here"]["part"]]
+            p["figures"] = list(p.get("figures") or []) + [g for g in src["figures"] if g["id"] == f["draw_here"]["fig"]]
+            p["text"] = p["text"] + "\n\n[[fig:" + f["draw_here"]["fig"] + "]]"
         p["drop_stems"] = f.get("drop_stems", [])
         p["draw_too"] = bool(f.get("draw"))
 
@@ -214,8 +226,8 @@ def draws_on_screen(p, parts):
     return bool(d) and all(q["tags"].get("response_format") != "complete a table" for q in d) and p["id"] not in NOT_ON_SCREEN
 
 
-# parts whose earlier drawing has no picture to be drawn on (a whole circuit drawn from nothing, a table filled in)
-NOT_ON_SCREEN = {"IG-PH-1P-2101-R-Q12aii"}
+# parts whose earlier drawing has no picture to be drawn on (a table filled in); 2101-R Q12(a)(ii) now has one
+NOT_ON_SCREEN = set()
 
 
 def needs_own_drawing(p, parts):
@@ -454,7 +466,7 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
         "stem": unblank("\n\n".join(clean(b["text"], b) for b in need_blocks if clean(b["text"], b)), True),
         "text": dedupe(unblank(clean(text, p)), [clean(b["text"], b) for b in need_blocks]), "opts": opts, "key": p["mcq_key"],
         # earlier parts this one uses: their question (answer line dropped when the answer is shown) and the scheme's answer
-        "prev": [{"label": q["label"], "text": unblank(clean(q["text"], q), True),
+        "prev": [{"label": q["label"], "text": no_twice(unblank(clean(q["text"], q), True), clean(text, p)),
                   "ans": EARLIER[p["id"]][q["id"]]} for q in prev],
         "ms": split_points(p["ms"]),
         # answered by drawing, plotting, ticking a table or labelling: "I've drawn it on paper", then self-mark

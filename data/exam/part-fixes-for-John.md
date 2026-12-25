@@ -68,8 +68,8 @@ These parts were held back. They are now on the website, fixed by hand in `data/
 
 ## Still held back (7 parts)
 
-- **IG-PH-1P-2001-Q6, IG-PH-1P-2011-R-Q10bi, IG-PH-1P-2011-R-Q10bii**: their pictures need recutting (brief: project files revision-hub/exam-practice/figure-recut-3.md).
-- **IG-PH-1P-2101-R-Q12aii**: draws a voltmeter on the circuit the student drew from scratch in part (a)(i), so there is no picture to draw on.
+- **IG-PH-1P-2001-Q6, IG-PH-1P-2011-R-Q10bi, IG-PH-1P-2011-R-Q10bii**: recut pictures in (25 Dec). Now on the website.
+- **IG-PH-1P-2101-R-Q12aii**: the printed variable resistor now sits in a blank space the size of the paper's (tools/topic/make_answer_space.py). In a paper the circuit drawn there in (a)(i) is still there in (a)(ii) for the voltmeter; on its own, the student draws on the same space, and a voltmeter across the printed variable resistor is enough for both marks. Now on the website.
 - **IG-PH-1P-2301-R-Q9b**: settled by John (25 Dec): 10 cm of lead stops gamma, so gamma gets a cross for lead. Now on the website.
 - **IG-PH-1P-2406-Q4a**: settled by John (25 Dec): the chemical store stays the same. Now on the website.
 - **IG-PH-1P-2506-R-Q4aii**: settled by John (25 Dec): any five from the six points. Now on the website.
