@@ -193,6 +193,11 @@ body.stu .head .kick{color:var(--mut);font-size:var(--fs-small);font-weight:700;
 body.stu .lead{color:var(--mut);margin:0 0 16px}
 body.stu .empty{padding:16px 0}
 .top a.back{color:var(--info)}
+/* one question, opened by a teacher from Feedback: the question alone, on the student website's light panel */
+body.one{--ink:var(--lt-ink);--mut:var(--lt-soft);--dim:var(--lt-soft);--panel:var(--lt-card);--panel2:var(--lt-card);--panel-solid:var(--lt-card);--edge:var(--lt-line);--edge2:var(--lt-edge-soft);
+  --main:var(--stu-gold);--main-ink:var(--stu-gold-ink);--change:var(--lt-card);--change-edge:var(--lt-edge);--tap:48px;--info:var(--lt-link);--focus:var(--lt-main);--sel:var(--lt-select);--sel-edge:var(--lt-main);
+  --notyet:var(--ans-wrong);--right:var(--ans-right);--right-ink:var(--ans-right-text);color-scheme:light;background:var(--dash-veil),url(../../student/img/dash-sky.webp) center/cover fixed var(--dash-night)}
+body.one .head{color:var(--dash-bar-ink)}body.one .head .kick,body.one .back{color:var(--dash-bar-ink)}
 /* phones: one column, stars as a scrolling strip, no sideways page scroll */
 @media (max-width:760px){
 .top{flex-wrap:wrap;gap:6px 12px;padding:10px 14px}
@@ -242,6 +247,7 @@ svg.gr{max-width:100%;height:auto}
   <nav id="nav"><h2>Stars</h2></nav>
   <main id="main"></main>
 </div>
+<script>if (/^#S\d+\/one\//.test(location.hash)) window.LK_DEMO_NOBAR = true;      // a teacher looking at one question</script>
 <script src="../data.js"></script><script src="../stars.js"></script><script src="../live.js"></script><script src="../star-rules.js"></script><script src="../student.js"></script><script src="../tools.js"></script>
 <script src="mark.js"></script>
 <script>
@@ -265,8 +271,10 @@ var ITEMS = D.items, state = {star: STARS[0], mode: "review", vi: {}, resp: {}, 
 // Students arrive from a topic page at #<star>/check or #<star>/spot: they get that one star only, with no builder tools.
 var HM = location.hash.slice(1).split('/'); HM[0] = LK_STAR(HM[0]);
 var STUDENT = HM[1] === "check" || HM[1] === "spot" || HM[0] === "samples";
-if (STUDENT) document.body.classList.add("stu");
-document.title = STUDENT ? "Cosmos" : "Star check questions: " + D.topic;
+// A teacher comes from Feedback to #<star>/one/<question>/<version>, and ?back= is the teacher view they came from.
+var ONE = HM[1] === "one" ? D.items.filter(function(i){ return i.id === HM[2]; })[0] || {} : null;
+if (STUDENT || ONE) document.body.classList.add("stu"); if (ONE) document.body.classList.add("one");
+document.title = STUDENT || ONE ? "Cosmos" : "Star check questions: " + D.topic;
 var KIND = {mcq: "Multiple choice", multi: "Choose several", twotier: "Two-part", columns: "Columns", nuclide: "Complete the symbol", typed: "Typed answer", numeric: "Calculation", spot: "Spot the error", order: "Put in order"};
 var LEVEL = {1: "Recall", 2: "Apply", 3: "Stretch"};
 var $ = function(s, r){ return (r || document).querySelector(s); };
@@ -543,7 +551,7 @@ function tryCard(it, key, opts){
   opts = opts || {};
   var vi = state.vi[key] || 0, v = M.variantOf(it, vi), r = state.resp[key], res = state.done[key];
   var h = '<div class="card' + (it.graph && it.type !== "spot" ? ' has-fig' : '') + '" data-key="' + key + '" data-id="' + it.id + '">';
-  if (!opts.bare && !STUDENT) h += '<div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + (it.band ? '<span>' + esc(it.band) + '</span>' : '') + '<span>' + it.spec + '</span></div>';
+  if (!opts.bare && !STUDENT && !ONE) h += '<div class="meta"><b>' + it.id + '</b><span class="kind">' + KIND[it.type] + '</span>' + lvl(it.level) + (it.band ? '<span>' + esc(it.band) + '</span>' : '') + '<span>' + it.spec + '</span></div>';
   var stem = state.mode === "spot" ? String(it.stem).replace(/^Spot the error\.\s*/, '') : it.stem;   // the page heading already says it
   h += '<p class="stem" data-check="question">' + rich(stem, v) + '</p>';
   if (it.graph) h += '<div class="figcol">' + graph(it, v) + '</div><div class="anscol">';
@@ -777,7 +785,14 @@ function renderCheck(){
 
 // ---------- page ----------
 var OFF_ROUTE = '<p class="empty">This star is for Physics only. It isn\'t part of Double Award Science.</p>';
+/** Only ever back to this website or to the school's own Google page. */
+function backTo(){ try { var u = new URL(new URLSearchParams(location.search).get("back")); return u.origin === location.origin || u.origin === "https://script.google.com" ? u.href : ""; } catch (e) { return ""; } }
+function renderOne(){
+  var b = backTo(), key = "one"; if (state.vi[key] == null) state.vi[key] = +HM[3] || 0;
+  $("#main").innerHTML = '<div class="head">' + (b ? '<a class="back" href="' + esc(b) + '">Back to the teacher view</a>' : '') + '<p class="kick">' + esc(D.topic) + (ONE.id ? ' · Question ' + esc(ONE.id) : '') + '</p><h2>' + esc(ONE.id ? D.stars[ONE.star].name : 'Question ' + HM[2]) + '</h2></div><div id="body">' + (ONE.id ? '<div class="chk">' + tryCard(ONE, key) + '</div>' : '<p class="empty">This question is no longer on the website.</p>') + '</div>';
+}
 function render(){
+  if (ONE) return renderOne();
   if (STUDENT){ if (window.LKT) LKT.rail(["forces", "electricity", "waves", "energy", "matter", "magnetism", "radioactivity", "astrophysics"].indexOf(TOPIC) + 1); renderStudent(); return; }
   nav();
   if (!onRoute(state.star)){ $("#main").innerHTML = OFF_ROUTE; return; }
