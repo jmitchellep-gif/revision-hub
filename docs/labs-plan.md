@@ -271,3 +271,11 @@ All ten Waves simulations now follow "Wave basics, new version". Each group went
 - The helpers shared by every new-format simulation (card drawings, row of values, table of readings, amber dot) now live in `sims/core/cards.js`.
 - Our choices, easy to change: ice 0.10 kg at -20 °C with a 200 W heater; stearic acid as the cooling liquid, freezing at 69 °C; a 50 W heater for the blocks; the thermometer runs a little behind the block, so students must wait for the highest reading.
 - All pictures are stand-ins.
+
+## Matter: the four gas simulations (LIVE 25 Dec 2026)
+
+- S41 (`gmp`, sims/matter/gas-pressure.js), S42 (`abz`, absolute-zero.js), S43 (`tms`, molecular-speed.js), S44 (`gsl`, gas-laws.js). The moving molecules are shared (`matter/gas.js`). 5 to 6 information cards, 12 to 14 Learn steps and 18 questions each, plus 23 to 26 from the question bank. A fresh reviewer's 27 points were all corrected. All ten Matter stars now have a simulation.
+- Our choices, easy to change: 2.5 kPa for each molecule drawn and walls of 0.010 m² (S41); two flasks at 100 kPa and 60 kPa at 0 °C (S42); nitrogen, 476 m/s and 6.21 × 10⁻²¹ J at 300 K, colour from blue (slow) to orange (fast) (S43); a syringe with pV = 6000 kPa cm³ and a sealed can at 100 kPa at 300 K (S44).
+- In S41 the arrows near the gauge are left out, so that they never cross its label.
+- When a reading is hidden for a question, the gauge has no needle and the graph that would show it is not offered.
+- All pictures are stand-ins.
