@@ -744,8 +744,8 @@ function resultHead(was, is, right, n, stop){
 function renderCheck(){
   var c = state.check, star = D.stars[state.star], h = '<div class="chk">';
   var hubNow = window.COSMOS_HUB ? COSMOS_HUB.read().state[state.star] : null;
-  var stop = M.shouldStop(c.results, c.list.length, hubNow && hubNow.fading ? RULES.review : LIGHT);
-  var finished = c.pos >= c.list.length || (stop && c.pos >= c.results.length);
+  // every check runs its full length: the stage comes from the score out of all its questions (one scale out of 10, John 23 Dec), so it never stops early
+  var stop = false, finished = c.pos >= c.list.length;
   // progress: a tick or a cross in each answered question, not colour alone
   var got = c.results.filter(Boolean).length;
   h += '<ol class="prog" aria-label="' + got + ' right, ' + (c.results.length - got) + ' not yet, of ' + c.list.length + '">' + c.list.map(function(_, i){

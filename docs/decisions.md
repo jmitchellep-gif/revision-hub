@@ -209,7 +209,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 
 | Date | Decision |
 | --- | --- |
-| 16 Dec | Star checks use that star's questions only: about 10 the first time, 4 to 6 for a review; stop early once a pass is impossible. Stopping early was replaced (ours, 25 Dec) by the fixed 10-question check that sets the stage (John, 23 Dec: one scale out of 10), so a check never stops early |
+| 16 Dec | Star checks use that star's questions only: about 10 the first time, 4 to 6 for a review; stop early once a pass is impossible. Stopping early was replaced (ours, 25 Dec) by the fixed 10-question check that sets the stage (John, 23 Dec: one scale out of 10). The old question page no longer stops early (25 Dec); the student website's player (mockups/student/player.js) still does, and its thread has been asked to take it out |
 | 16 Dec | A pass relights at once, then a next-day check makes it stick; always worded kindly |
 | 16 Dec | Home suggests 2 checks a day (1 in exam weeks); students can always keep going |
 | 16 Dec | Topic review: always available, much harder, can light stars; one own question per spec point plus about twice as many exam marks; no hints; about 40 minutes |
