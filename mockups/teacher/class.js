@@ -71,10 +71,10 @@
 
   /* ---- the class page ---- */
   function link(c, s) { return '#' + encodeURIComponent(c) + (s ? '/' + encodeURIComponent(s) : ''); }
-  function at() { var p = location.hash.slice(1).split('/').map(decodeURIComponent); if (TeacherSource.pages && TeacherSource.pages[p[0]]) return { page: p[0] }; return { cls: p[0] === 'all' || cls(p[0]) ? p[0] : CLASSES[0].id, student: p[1] || '' }; }
+  function at() { var p = location.hash.slice(1).split('/').map(decodeURIComponent); if (TeacherSource.pages && TeacherSource.pages[p[0]]) return { page: p[0] }; return { cls: p[0] === 'all' || cls(p[0]) ? p[0] : CLASSES.length ? CLASSES[0].id : 'all', student: p[1] || '' }; }
   function stat(label, value, note, act) { return '<' + (act ? 'button data-act="' + act + '"' : 'div') + ' class="d-st"><span class="d-lb">' + label + '</span><span class="d-vl"><span class="t-v">' + value + '</span>' + (note ? ' <small>' + note + '</small>' : '') + '</span></' + (act ? 'button' : 'div') + '>'; }
   function top(id, student) {
-    $('#bar').innerHTML = '<a class="brand" href="' + link(CLASSES[0].id) + '"><span class="gal" aria-hidden="true"></span>Cosmos</a><nav class="nav" aria-label="Classes">' + CLASSES.map(function (c) { return [c.id, c.id]; }).concat([['all', 'All classes']]).map(function (x) { return '<a href="' + link(x[0]) + '"' + (x[0] === id ? ' aria-current="' + (student ? 'true' : 'page') + '"' : '') + '>' + esc(x[1]) + '</a>'; }).join('') + '</nav>' +
+    $('#bar').innerHTML = '<a class="brand" href="' + link(CLASSES.length ? CLASSES[0].id : 'all') + '"><span class="gal" aria-hidden="true"></span>Cosmos</a><nav class="nav" aria-label="Classes">' + CLASSES.map(function (c) { return [c.id, c.id]; }).concat([['all', 'All classes']]).map(function (x) { return '<a href="' + link(x[0]) + '"' + (x[0] === id ? ' aria-current="' + (student ? 'true' : 'page') + '"' : '') + '>' + esc(x[1]) + '</a>'; }).join('') + '</nav>' +
       '<div class="me">' + (!cls(id) || student ? '' : '<button class="who" data-act="taught">Topics taught</button>') + (TeacherSource.extra ? TeacherSource.extra(student) : '') + '</div>';
   }
   function classPage(id) {

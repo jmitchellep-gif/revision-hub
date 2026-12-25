@@ -112,20 +112,21 @@ function students_(cfg) {
   });
 }
 
-/** Every mark in ExamMarks that can be used: {email, id, name, t, part, got, of, stars}. */
+/** Every mark in ExamMarks that can be used: {email, id, name, t, part, got, of, stars}. A blank beside a question is 0 for a student with any other mark on that exam; all blank means they were away. */
 function examMarks_() {
-  var starsOf = {}, exams = {}, parts = {}, out = [];
+  var starsOf = {}, exams = {}, parts = {}, out = [], sat = {};
   COSMOS_STARS.forEach(function (s) { s.pts.forEach(function (p) { (starsOf[p] = starsOf[p] || []).push(s.id); }); });
   readTab_('Exams').forEach(function (e) { exams[String(e['Exam ID'])] = e; });
   readTab_('ExamQuestions').forEach(function (q) { parts[q['Exam ID'] + '|' + q['Question part']] = q; });
   readTab_('ExamMarks').forEach(function (m) {
-    var q = parts[m['Exam ID'] + '|' + m['Question part']], ex = exams[String(m['Exam ID'])], max = q ? Number(q['Max mark']) : 0;
-    if (m.Mark === '' || m.Mark == null || isNaN(m.Mark) || !ex || !(ms_(ex.Date) > 0) || !(max > 0)) return;     // absent, no such exam, or no date
+    var q = parts[m['Exam ID'] + '|' + m['Question part']], ex = exams[String(m['Exam ID'])], max = q ? Number(q['Max mark']) : 0, blank = m.Mark == null || String(m.Mark).trim() === '';
+    if (!blank && isNaN(m.Mark) || !ex || !(ms_(ex.Date) > 0) || !(max > 0)) return;     // absent, no such exam, or no date
+    if (!blank) sat[low_(m['Student email']) + '|' + m['Exam ID']] = 1;
     var stars = {};
     list_(q['Hub IDs']).forEach(function (p) { (starsOf[p] || []).forEach(function (s) { stars[s] = 1; }); });
-    out.push({ email: low_(m['Student email']), id: String(m['Exam ID']), name: String(ex['Exam name']), t: ms_(ex.Date), part: String(m['Question part']), got: Number(m.Mark), of: max, stars: Object.keys(stars) });
+    out.push({ email: low_(m['Student email']), id: String(m['Exam ID']), name: String(ex['Exam name']), t: ms_(ex.Date), part: String(m['Question part']), got: Number(m.Mark) || 0, of: max, stars: Object.keys(stars) });
   });
-  return out;
+  return out.filter(function (m) { return sat[m.email + '|' + m.id]; });
 }
 
 /** Teacher-marked exams: email -> results per star. A part tagged to several stars counts for each, so total is the exam's own: [marks, out of]. withParts: which question each mark is for, for the teacher view. */
@@ -135,7 +136,7 @@ function examResults_(withParts, marks) {
     var w = whole[m.email + '|' + m.id] = whole[m.email + '|' + m.id] || [0, 0]; w[0] += m.got; w[1] += m.of;
     m.stars.forEach(function (s) {
       var k = m.email + '|' + m.id + '|' + s, r = sum[k];
-      if (!r) { r = sum[k] = { id: 'exam-' + m.id + '-' + s, t: m.t, star: s, kind: 'Teacher exam', name: m.name, got: 0, of: 0, auto: true, total: w }; if (withParts) r.parts = []; (out[m.email] = out[m.email] || []).push(r); }
+      if (!r) { r = sum[k] = { id: 'exam-' + m.id + '-' + s, t: m.t, star: s, kind: 'Teacher exam', name: m.name, exam: m.id, got: 0, of: 0, auto: true, total: w }; if (withParts) r.parts = []; (out[m.email] = out[m.email] || []).push(r); }
       r.got += m.got; r.of += m.of; if (withParts) r.parts.push([m.part, m.got, m.of]);
     });
   });
@@ -808,11 +809,14 @@ function taught_() {
   return out;
 }
 
-/** "Jo", or "Jo S" where two in the class share a first name. */
+/** "Jo", or "Jo S" where two in the class share a first name, with as much of the surname as tells them apart. */
 function shortNames_(studs) {
-  var n = {}, out = {}, one = function (s) { return firstName_(s.name).replace(/^Test (?=.)/, ''); };
-  studs.forEach(function (s) { var k = s.cls + '|' + one(s); n[k] = (n[k] || 0) + 1; });
-  studs.forEach(function (s) { var a = one(s), last = s.name.indexOf(',') >= 0 ? s.name.split(',')[0].trim() : s.name.split(/\s+/).slice(1).pop() || ''; out[s.email] = n[s.cls + '|' + a] > 1 && last ? a + ' ' + last.charAt(0).toUpperCase() : a; });
+  var out = {}, one = function (s) { return firstName_(s.name).replace(/^Test (?=.)/, '') || 'No name'; }, last = function (s) { return s.name.indexOf(',') >= 0 ? s.name.split(',')[0].trim() : s.name.split(/\s+/).slice(1).join(' '); };
+  studs.forEach(function (s) {
+    var same = studs.filter(function (x) { return x !== s && x.cls === s.cls && one(x) === one(s); }), l = last(s), n = 1;
+    while (n < l.length && same.some(function (x) { return low_(last(x).slice(0, n)) === low_(l.slice(0, n)); })) n++;
+    out[s.email] = same.length && l ? one(s) + ' ' + l.charAt(0).toUpperCase() + l.slice(1, n) : one(s);
+  });
   return out;
 }
 
@@ -828,11 +832,14 @@ function forTeacher_(s, name, u, rows, marks) {
   var by = {}, exams = [];
   function add(k, name, t, m, counts) { var e = by[k]; if (!e) exams.push(e = by[k] = { name: name, t: t, got: 0, of: 0, counts: counts }); e.got += m.got; e.of += m.of; }
   marks.forEach(function (m) { add('exam ' + m.id, m.name, m.t, m, true); });
-  var results = u.results.map(function (r) {
+  var paper2 = /-2P-/, two = s.route === '4SD0';      // Double Award: their website leaves out Paper 2P questions (mockups/student/state.js), so this does too
+  var results = u.results.filter(function (r) { return !two || r.kind === 'Topic review' || !paper2.test(r.part || ''); }).map(function (r) {
     if (r.kind !== 'Topic review') return r;
     var m = /^Paper (.+?) (timed|untimed|paused)( late)?( few)?$/.exec(r.part || ''), name = m ? paperName_(m[1]) : 'Topic review';
     if (m) add(r.t + ' ' + m[1], name, r.t, r, m[2] === 'timed' && !m[4]);
-    return Object.assign({}, r, { name: name });
+    r = Object.assign({}, r, { name: name });
+    if (two && r.parts && r.parts.some(function (x) { return paper2.test(x[0]); })) { r.parts = r.parts.filter(function (x) { return !paper2.test(x[0]); }); r.got = r.of = 0; r.parts.forEach(function (x) { r.got += x[1]; r.of += x[2]; }); }
+    return r;
   });
   return { id: key_(s.email), name: name, cls: s.cls || 'No class', route: s.route, target: u.profile.target || null, exam: s.exam, ratings: u.ratings, results: results.concat(rows), core: u.core,
     lessons: u.learned.map(function (l) { return l.t; }), exams: exams };
@@ -859,19 +866,23 @@ function api_studentPage(key) {
   return TeacherData.student(forTeacher_(s, s.name, studentLog_(s.email), examResults_(true, marks)[s.email] || [], marks), EVERY, Date.now(), lists_(), true);
 }
 
-/** Which topics a class has been taught. The names go in the Sheet, never numbers, which it could read as a date. */
-function api_taught(cls, list) {
+/** Topics just ticked or unticked for a class, as {topic: true or false}, so two teachers changing different ones keep both. The names go in the Sheet, never numbers, which it could read as a date. */
+function api_taught(cls, change) {
   var w = who_(null); if (!w.teacher) throw new Error('This page is for teachers.');
-  var l = EVERY.filter(function (t) { return Array.isArray(list) && list.indexOf(t) >= 0; });
-  if (!l.length || !students_(w.cfg).some(function (s) { return (s.cls || 'No class') === cls; })) throw new Error('That class is not in the Students tab.');
+  if (!students_(w.cfg).some(function (s) { return (s.cls || 'No class') === cls; })) throw new Error('That class is not in the Students tab.');
   var lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {
+    var was = taught_()[cls] || EVERY, l = EVERY.filter(function (t) { return change && typeof change[t] === 'boolean' ? change[t] : was.indexOf(t) >= 0; });
+    if (!l.length) throw new Error('A class needs at least one topic.');
     var sh = ss_().getSheetByName(CLASSES);
     if (!sh) { sh = ss_().insertSheet(CLASSES); sh.getRange(1, 1, 1, 2).setValues([CLASSES_HEAD]); sh.setFrozenRows(1); }
     var v = sh.getDataRange().getValues(), head = v[0].map(function (h) { return String(h).trim(); }), a = head.indexOf(CLASSES_HEAD[0]), b = head.indexOf(CLASSES_HEAD[1]), at = 0;
     if (a < 0 || b < 0) throw new Error('The Classes tab needs its Class and Topics taught headings.');
     v.forEach(function (r, i) { if (i && String(r[a]).trim() === cls) at = i + 1; });
-    if (!at) { at = v.length + 1; if (at > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 20); sh.getRange(at, a + 1).setValues([[cls]]); }
+    if (!at) {
+      at = v.length + 1; if (at > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 20);
+      var name = sh.getRange(at, a + 1); name.setNumberFormat('@'); name.setValues([[cls]]);      // as text: a class called 10E1 or 11-1 would become a number or a date
+    }
     sh.getRange(at, b + 1).setValues([[l.map(function (t) { return TOPIC_NAMES[t - 1]; }).join(', ')]]);
     SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }

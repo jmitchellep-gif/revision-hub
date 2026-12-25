@@ -118,7 +118,7 @@ test('stretch questions: counted from the saved ids, each once by its latest ans
 const A = 'aisha.test@example.test', B = 'ben.test@example.test';
 test('a student only ever gets their own work, and cannot open another student or the class', () => {
   F.as(A); const d = J(g.api_start(null)); assert.equal(d.student.name, 'Aisha'); assert.ok(!JSON.stringify(d).includes('@'));
-  assert.throws(() => g.api_start(B)); assert.throws(() => g.api_classes(), /teachers/); for (const x of [A, B]) assert.throws(() => g.api_studentPage(g.key_(x)), /teacher/i); assert.throws(() => g.api_taught('11A', [1]), /teachers/); assert.throws(() => g.api_start(g.key_(B)), /Only teachers/);
+  assert.throws(() => g.api_start(B)); assert.throws(() => g.api_classes(), /teachers/); for (const x of [A, B]) assert.throws(() => g.api_studentPage(g.key_(x)), /teacher/i); assert.throws(() => g.api_taught('11A', { 1: false }), /teachers/); assert.throws(() => g.api_start(g.key_(B)), /Only teachers/);
   assert.throws(() => save([], B));
   F.as('stranger@example.test'); assert.throws(() => g.api_start(null), /not on the Cosmos list/); F.as(''); assert.throws(() => g.api_start(null), /sign in/);
 });
@@ -413,14 +413,23 @@ test('teacher view: papers sat on the website have their names, and only a timed
   F.as('teacher@example.test'); const u = page(A); assert.deepEqual(u.exams.filter(e => e.of === 32).map(e => [e.name, e.got, e.of, e.grade]), [['Nov 2024 Paper 2PR', 30, 32, '9'], ['Radioactivity test', 2, 32, null], ['Radioactivity paper', 2, 32, null]]); assert.equal(u.exams.length, was + 3); assert.deepEqual(u.latest.filter(x => /2PR/.test(x.n)).map(x => [x.got, x.of]), [[30, 32]]);
   L.splice(n); g.forgetCopies();
 });
+test('teacher view: blank marks, two papers on one day, and Paper 2P on Double Award', () => {
+  F.as('teacher@example.test'); const S = F.sheet, X = [S('Exams').rows, S('ExamQuestions').rows, S('ExamMarks').rows], n = X.map(x => x.length), day = new Date(Date.now() - 3 * D);
+  X[0].push(['P1', 'Mock', day], ['P2', 'Mock', day]); X[1].push(['P1', '1', 40, 'P1.4'], ['P1', '2', 5, 'P1.4'], ['P2', '1', 40, 'P1.4']); X[2].push(['P1', A, '1', 40], ['P1', A, '2', ''], ['P2', A, '1', 0], ['P1', B, '1', ''], ['P1', B, '2', '']);
+  const u = page(A); assert.deepEqual(u.exams.filter(e => e.name === 'Mock').map(e => [e.got, e.of]).sort(), [[0, 40], [40, 45]]); assert.deepEqual([u.cols.t1.teacher.got, u.cols.t1.teacher.of, u.cols.t1.teacher.name], [40, 85, 'Mock']); assert.ok(!page(B).exams.some(e => e.name === 'Mock'));
+  X.forEach((x, i) => x.splice(n[i])); const before = page(B).cols.t7.bars.marks; F.as(B); const L = S('CosmosLog').rows, k = L.length; save(['1P', '2P'].map(p => ({ id: id(), t: Date.now(), type: 'result', kind: 'Exam question', star: 'S51', part: 'IG-PH-' + p + '-2406-Q1a', got: 1, of: 3, auto: true })), null);
+  F.as('teacher@example.test'); assert.deepEqual(page(B).cols.t7.bars.marks, [before[0] + 1, before[1] + 3]); L.splice(k); g.forgetCopies();
+});
 test('teacher view: topics taught are kept as names a teacher can read and change, for each class', () => {
-  const t = c => J(classes().find(x => x.id === c).taught); g.api_taught('11B', [7, 1, 99, '3']); assert.deepEqual([t('11A'), t('11B')], [[1, 2, 3, 4, 5, 6, 7, 8], [1, 7]]); assert.deepEqual(F.sheet('Classes').rows, [['Class', 'Topics taught'], ['11B', 'Forces, Radioactivity']]);
-  g.api_taught('11B', [2]); g.api_taught('11A', [5]); assert.deepEqual([t('11A'), t('11B'), F.sheet('Classes').rows.length], [[5], [2], 3]); F.sheet('Classes').rows[1][1] = 'waves; Energy'; assert.deepEqual(t('11B'), [3, 4]); F.sheet('Classes').rows[1][1] = ''; assert.equal(t('11B').length, 8);
-  assert.throws(() => g.api_taught('11B', []), /not in/); assert.throws(() => g.api_taught('=1', [1]), /not in/); F.sheet('Classes').rows.splice(1);
+  const t = c => J(classes().find(x => x.id === c).taught), only = (...l) => Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map(x => [x, l.includes(x)]));
+  g.api_taught('11B', { ...only(7, 1), 99: true }); assert.deepEqual([t('11A'), t('11B')], [[1, 2, 3, 4, 5, 6, 7, 8], [1, 7]]); assert.deepEqual(F.sheet('Classes').rows, [['Class', 'Topics taught'], ['11B', 'Forces, Radioactivity']]);
+  g.api_taught('11B', { 1: false }); g.api_taught('11B', { 3: true }); g.api_taught('11A', only(5)); assert.deepEqual([t('11A'), t('11B'), F.sheet('Classes').rows.length], [[5], [3, 7], 3]);      // two teachers, one change each
+  F.sheet('Classes').rows[1][1] = 'waves; Energy'; assert.deepEqual(t('11B'), [3, 4]); F.sheet('Classes').rows[1][1] = ''; assert.equal(t('11B').length, 8);
+  assert.throws(() => g.api_taught('11B', only()), /at least one/); assert.throws(() => g.api_taught('=1', only(1)), /not in/); F.sheet('Classes').rows.splice(1);
 });
 test('teacher view: two students with one first name, a class on both courses, and a student with no class', () => {
   const st = F.sheet('Students').rows, n = st.length; st.push(['jo1@example.test', 'SMITH, Jo', '10C', 'Double Award', 'Y'], ['jo2@example.test', 'Jo Brown', '10C', 'Double Award', 'Y'], ['al@example.test', 'Test Al Kay', '10C', 'Physics', 'Y'], ['zed@example.test', 'Zed', '', 'Physics', 'Y']);
-  const c = classes(); assert.deepEqual(c.map(x => [x.id, x.route]).slice(0, 1).concat(c.map(x => [x.id, x.route]).slice(-1)), [['10C', '4SD0'], ['No class', '4PH1']]); assert.deepEqual(c[0].students.map(s => s.name).sort(), ['Al Kay', 'Jo B', 'Jo S']); g.api_taught('No class', [1]); assert.deepEqual(J(classes().pop().taught), [1]);
+  const c = classes(); assert.deepEqual(c.map(x => [x.id, x.route]).slice(0, 1).concat(c.map(x => [x.id, x.route]).slice(-1)), [['10C', '4SD0'], ['No class', '4PH1']]); assert.deepEqual(c[0].students.map(s => s.name).sort(), ['Al Kay', 'Jo B', 'Jo S']); g.api_taught('No class', { 2: false }); assert.deepEqual(J(classes().pop().taught), [1, 3, 4, 5, 6, 7, 8]); st.push(['jo3@example.test', 'Jo Bright', '10C', 'Double Award', 'Y'], ['no@example.test', '', '10C', 'Physics', 'Y']); assert.deepEqual(classes()[0].students.map(s => s.name).sort(), ['Al Kay', 'Jo Bri', 'Jo Bro', 'Jo S', 'No name']);
   st.splice(n); F.sheet('Classes').rows.splice(1);
 });
 test('teacher view: the files Google serves are up to date with mockups/teacher', () => {

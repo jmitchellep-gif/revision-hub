@@ -47,7 +47,7 @@ function testEvents_(student, type, now) {
     }
   });
   // core skills: some quizzes and ratings, exam questions that test them, and a timed paper
-  var far = rnd, parts = Object.keys(COSMOS_PART_SKILLS); rnd = testRandom_(student.email + ' skills');
+  var far = rnd, parts = Object.keys(COSMOS_PART_SKILLS).filter(function (p) { return student.route !== '4SD0' || !/-2P-/.test(p); }); rnd = testRandom_(student.email + ' skills');
   function mark(of) { return Math.max(0, Math.min(of, Math.round(of * (type.skill - 0.06 + (rnd() - 0.5) * 0.4)))); }
   COSMOS_CORE.forEach(function (s) {
     if (rnd() > type.reach + 0.15) return;

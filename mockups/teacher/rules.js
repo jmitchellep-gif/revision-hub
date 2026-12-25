@@ -3,7 +3,7 @@
    A result: {star, t (ms), kind, got, of, auto, name}. kind "Teacher exam" = marked by a teacher; auto = marked by the website. */
 var TeacherRules = (function () {
   'use strict';
-  var DAY = 86400000, J = CosmosStars.RULES.judge;
+  var DAY = 86400000;
   var BANDS = [40, 60, 80];              // red under 40, dark blue, light blue, green from 80 (starting guesses)
   var QUIET = 14, WEEK = 7, SURE = 4, SURE_UNDER = 50, OLD = 28;
 
@@ -13,7 +13,7 @@ var TeacherRules = (function () {
     var g = 0, o = 0, seen = {};
     function add(key, got, of) { if (key && seen[key]) return; if (key) seen[key] = 1; g += got; o += of; }
     list.forEach(function (r) {
-      var sat = r.t + '|' + (r.kind === 'Teacher exam' ? r.name : '') + '|';
+      var sat = r.t + '|' + (r.kind === 'Teacher exam' ? r.exam || r.name : '') + '|';
       if (r.parts && r.parts.length) r.parts.forEach(function (x) { add(sat + x[0], x[1], x[2]); });
       else add(r.kind === 'Exam question' && r.part ? sat + r.part : '', r.got, r.of);
     });
@@ -33,14 +33,14 @@ var TeacherRules = (function () {
   /** Results on one star or one topic -> what its box shows.
       state: 'none' | 'early' | 'judged'; from: 'teacher' | 'website' | 'both'; at: when the newest work behind the score was done */
   function box(results, isTopic) {
-    var need = isTopic ? J.topic : J.star, needStars = isTopic ? J.topicStars : 1, teacherNeed = isTopic ? J.teacher : J.star;
+    var J = CosmosStars.RULES.judge, need = isTopic ? J.topic : J.star, needStars = isTopic ? J.topicStars : 1, teacherNeed = isTopic ? J.teacher : J.star;
     var checked = results.filter(function (r) { return r.of > 0 && (r.auto || r.kind === 'Teacher exam'); }).sort(byTime);
     var out = { state: 'none', pct: null, answers: 0, need: need, teacher: null, since: null };
     if (!checked.length) return out;
     var exams = checked.filter(function (r) { return r.kind === 'Teacher exam'; });
     if (exams.length) {
-      var t = exams[exams.length - 1].t, last = exams[exams.length - 1].name, piece = sum(exams.filter(function (r) { return r.t === t && r.name === last; }));
-      out.teacher = { t: t, name: exams[exams.length - 1].name, got: piece.got, of: piece.of, pct: piece.pct };
+      var t = exams[exams.length - 1].t, day = exams.filter(function (r) { return r.t === t; }), piece = sum(day), names = day.map(function (r) { return r.name; }).filter(function (n, i, l) { return l.indexOf(n) === i; });      // two papers on one day are one exam
+      out.teacher = { t: t, name: names.join(' and '), got: piece.got, of: piece.of, pct: piece.pct };
       var newer = checked.filter(function (r) { return r.t > t; });
       var use = latest(newer), enough = sum(use).of >= need && starsIn(use) >= needStars;
       out.since = { state: !use.length ? 'none' : enough ? 'judged' : 'early', pct: sum(use).pct, answers: sum(use).of, ideas: starsIn(use), need: need };

@@ -3,6 +3,7 @@
    An id is a code for the student, never their address. */
 var TeacherSource = (function () {
   'use strict';
+  document.documentElement.className = 'dash'; document.body.className = 'p-home';      // Google may drop them from the tags
   var ALL = null, ONE = {}, FB = null, DONE = false, GROUPS = [], WAIT = 0, $ = function (q) { return document.querySelector(q); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function wait(n) { WAIT += n; document.documentElement.classList.toggle('t-wait', WAIT > 0); }
@@ -22,11 +23,11 @@ var TeacherSource = (function () {
   var KEY = 'hub-teacher-place';
   try { if (!location.hash && sessionStorage.getItem(KEY)) history.replaceState(null, '', sessionStorage.getItem(KEY)); } catch (e) {}
   function note() { try { sessionStorage.setItem(KEY, location.hash); } catch (e) {} }
-  addEventListener('hashchange', function () { trouble(''); note(); });
+  addEventListener('hashchange', function () { trouble(''); note(); save(); });
 
   /** Only the topics taught. */
   function some(s, taught) { var o = Object.assign({}, s, { cols: {} }); Object.keys(s.cols).forEach(function (k) { if (k.charAt(0) !== 't' || taught.indexOf(+k.slice(1)) >= 0) o.cols[k] = s.cols[k]; }); return o; }
-  function view() { return { now: ALL.now, classes: ALL.classes.map(function (c) { return Object.assign({}, c, { taught: c.taught.slice(), students: c.students.map(function (s) { return some(s, c.taught); }) }); }) }; }
+  function view() { return { now: ALL.now, classes: ALL.classes.map(function (c) { return Object.assign(some(c, c.taught), { taught: c.taught.slice(), students: c.students.map(function (s) { return some(s, c.taught); }) }); }) }; }
   function mine(s) { return ALL.classes.filter(function (c) { return c.id === s.cls; })[0]; }
   function classes(fn) {
     call('api_classes', [], function (d) {
@@ -41,13 +42,22 @@ var TeacherSource = (function () {
     call('api_studentPage', [id], function (s) { if (s && mine(s)) ONE[id] = s; if (location.hash === at) fn(s && mine(s) ? some(s, mine(s).taught) : null); }, function (e) { if (location.hash === at) trouble(e, function () { student(id, fn); }); });
   }
 
-  // ticks are saved one after another, only the latest for each class
+  // Ticks are saved behind the page, one class at a time, and kept until they are: {class: {topic: true or false}}
   var ticks = {}, saving = false;
   function save() {
-    var id = Object.keys(ticks)[0]; if (saving || id === undefined) return; var list = ticks[id]; delete ticks[id]; saving = true;
-    call('api_taught', [id, list], function () { saving = false; save(); }, function (e) { saving = false; if (!ticks[id]) ticks[id] = list; trouble('Topics taught not saved: ' + e, save); });
+    var id = Object.keys(ticks)[0]; if (saving || id === undefined) return; var change = ticks[id]; delete ticks[id]; saving = true;
+    call('api_taught', [id, change], function () { saving = false; if (!Object.keys(ticks).length) trouble(''); save(); }, function (e) {
+      saving = false;
+      if (/not in the Students tab|at least one topic/.test(e)) { trouble('Topics taught not saved for ' + id + ': ' + e, function () { location.reload(); }); return save(); }      // trying again can't help
+      ticks[id] = Object.assign(change, ticks[id]); trouble('Topics taught not saved: ' + e, save);
+    });
   }
-  function taught(id, list, fn) { ALL.classes.filter(function (c) { return c.id === id; })[0].taught = list.slice(); ticks[id] = list; trouble(''); save(); fn(view()); }
+  addEventListener('online', save);
+  function taught(id, list, fn) {
+    var c = ALL.classes.filter(function (c) { return c.id === id; })[0], t = [1, 2, 3, 4, 5, 6, 7, 8].filter(function (t) { return (c.taught.indexOf(t) >= 0) !== (list.indexOf(t) >= 0); });
+    ticks[id] = ticks[id] || {}; t.forEach(function (x) { ticks[id][x] = list.indexOf(x) >= 0; });
+    c.taught = list.slice(); save(); fn(view());
+  }
   addEventListener('beforeunload', function (e) { if (saving || Object.keys(ticks).length) e.preventDefault(); });
 
   /* ---- Feedback: what students sent, one block for each question or page, most reported first ---- */

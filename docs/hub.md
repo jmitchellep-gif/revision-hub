@@ -31,7 +31,7 @@ The class page John approved on 26 Dec, and the student page that goes with it (
 - **`hub/teacher/source.js`** takes the place of `class-demo.js`: `api_classes` for every class at once, `api_studentPage` for one student, `api_taught` for the topics taught. It also draws Feedback.
 - **Topics taught** go in a `Classes` tab, made by the first tick: one row a class, with the topics by name, which a teacher can also edit there. A class with none listed shows all eight. A tick shows at once and is saved behind it; if it can't be saved, the page says so.
 - **A class on both courses** takes the course most of its students are on. Each student is judged on their own.
-- **Exams** are real totals from `ExamQuestions` and `ExamMarks`. Papers sat on the website are listed too, but count towards the average grade only if they were timed and at least half answered.
+- **Exams** are real totals from `ExamQuestions` and `ExamMarks`. A blank beside a question counts as 0 if the student has any other mark on that exam (our choice); all blank means they were away, and so does a word such as "absent". Paper 2P questions are left out for Double Award, as on their own website. Papers sat on the website are listed too, but count towards the average grade only if they were timed and at least half answered.
 - **Left out of the approved page,** and so gone from the hub: Key ideas for a whole class, lowered targets, and the note on students who mark themselves high. The code is in the Git history.
 - Tests: `node hub/test/teacher.test.js` (browser), and the "teacher view" ones in `hub.test.js`.
 
@@ -129,7 +129,7 @@ Made-up students only. About 15 minutes. It replaces the December test build at 
 
 **Load the code (Claude can do this on John's Mac, once John says go ahead)**
 
-1. Copy the eight files in `hub/script/` over the ones in `~/revision-hub-script` on John's Mac, then run `clasp push` there. Nothing changes for anyone yet. (Without the Mac: open the Sheet, **Extensions → Apps Script**, and paste each file over its namesake, adding script files `Stars`, `StarList`, `TestData` and `Timing`, and an HTML file `TimingPage`.)
+1. Copy every file in `hub/script/` (ten) over the ones in `~/revision-hub-script` on John's Mac, then run `clasp push` there. Nothing changes for anyone yet. (Without the Mac: open the Sheet, **Extensions → Apps Script**, and paste each file over its namesake, adding script files `Stars`, `StarList`, `TeacherData`, `TestData` and `Timing`, and HTML files `Teacher` and `TimingPage`.)
 
 **Set up the Sheet (John)**
 

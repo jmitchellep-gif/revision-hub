@@ -86,7 +86,7 @@ a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padd
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-act=again]')) return AGAIN();
     var a = e.target.closest('a.back'); if (!a || !SAVING) return;
-    e.preventDefault(); var until = Date.now() + 4000;      // work on its way to the Sheet lands first, so the teacher view includes it
+    e.preventDefault(); var until = Date.now() + 2000;      // work on its way to the Sheet lands first, so the teacher view includes it
     (function on() { if (SAVING > 0 && Date.now() < until) return setTimeout(on, 200); SAVING = 0; a.click(); })();
   });
 
