@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "mockups", "lightkeeper", "img")
 LINE = (154, 161, 184)      # --ph-line in tokens.css (same as --night-dim)
 BG = (3, 5, 13)             # --ph-bg in tokens.css (same as --bg)
-FILL = (22, 27, 44)         # --ph-fill: flat fill for a "built" rocket part
+FILL = (44, 52, 80)         # --ph-fill: flat fill for a "built" rocket part
 BLACK = (0, 0, 0)
 S = 3                        # supersampling for smooth lines
 FONT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
@@ -105,7 +105,7 @@ class Pic:
 
 
 # ---------- the rocket (side-on, upper stage on the booster) ----------
-def rocket_outline(pc, cx, top, bottom, width, dash=None, fill=None, window=True, ring=True):
+def rocket_outline(pc, cx, top, bottom, width, dash=None, fill=None, window=True, ring=True, flaps=True):
     """Ship + booster in proportion; top..bottom is the whole stack."""
     H = bottom - top
     hw = width / 2
@@ -128,7 +128,7 @@ def rocket_outline(pc, cx, top, bottom, width, dash=None, fill=None, window=True
     pc.line(ship, closed=True, dash=dash)
     # flaps: forward pair high on the ship, aft pair at its base
     fw, fh = width * 0.28, (y_ship - top) * 0.16
-    for sgn in (-1, 1):
+    for sgn in ((-1, 1) if flaps else ()):
         x0 = cx + sgn * hw
         yf = top + (y_nose - top) * 0.75
         pc.line([(x0, yf), (x0 + sgn * fw * 0.8, yf + fh * 0.35), (x0 + sgn * fw * 0.8, yf + fh), (x0, yf + fh)], dash=dash)
@@ -200,21 +200,22 @@ def star(pc, x, y, r):
 
 def main():
     # --- rocket build page (756 x 1673; parts' rectangles are in these pixels) ---
-    cx, top, bot, wid = 379, 58, 1628, 136
+    # hull kept inside the parts' rectangles (rocket.html), so every line shows and lines up
+    cx, top, bot, wid = 379, 62, 1628, 110
     pc = Pic(756, 1673)
-    rocket_outline(pc, cx, top, bot, wid)
+    rocket_outline(pc, cx, top, bot, wid, flaps=False)
     pc.label((cx, 1150), size=40, vertical=True)
     pc.save("rocket/r1-starship-cutaway.jpg", label=False)
     pc = Pic(756, 1673, bg=None)
-    rocket_outline(pc, cx, top, bot, wid, fill=FILL + (255,))
+    rocket_outline(pc, cx, top, bot, wid, fill=FILL + (255,), flaps=False)
     pc.label((cx, 1150), size=40, vertical=True)
     pc.save("rocket/r1-cut.png", mode="RGBA", label=False)
     pc = Pic(756, 1673, bg=None)
-    rocket_outline(pc, cx, top, bot, wid, dash=(10, 8))
+    rocket_outline(pc, cx, top, bot, wid, dash=(10, 8), flaps=False)
     pc.label((cx, 1150), size=40, vertical=True)
     pc.save("rocket/r1-blueprint.png", mode="RGBA", label=False)
     pc = Pic(756, 1673, bg=None)
-    rocket_outline(pc, cx, top, bot, wid, fill=FILL + (255,))
+    rocket_outline(pc, cx, top, bot, wid, dash=(10, 8), flaps=False)
     pc.save("rocket/r1-sil.png", mode="RGBA", label=False)
 
     W, H = 1344, 756
@@ -234,7 +235,7 @@ def main():
             hw = 19
             pc.line([(640 - hw, 210), (640 + hw, 210), (640 + hw, 470), (640 - hw, 470)], closed=True)
             pc.rect(600, ground - 20, 680, ground)
-        pc.save(name, at=(W / 2, 24))
+        pc.save(name, at=(W / 2, 96))
 
     pad_scene("rocket/l1-pad-dusk.jpg")
     pad_scene("rocket/l2-ready.jpg")
@@ -245,7 +246,7 @@ def main():
     tower(pc, 700, ground, 470, 34)
     rocket_outline(pc, 640, 70, 490, 38)
     flame(pc, 640, 492, 46, 130)
-    pc.save("rocket/l3-liftoff.jpg", at=(W / 2, 24))
+    pc.save("rocket/l3-liftoff.jpg", at=(555, 96))
 
     # draw tilted rockets by rotating a small transparent layer
     def tilted(draw_fn, w, h, angle, at):
@@ -255,15 +256,15 @@ def main():
         pc.im.alpha_composite(img, (int(at[0] * S - img.width / 2), int(at[1] * S - img.height / 2)))
     pc = Pic(W, H)
     pc.ellipse(W / 2, H + 2600, 3000, 2650, a0=250, a1=290)
-    tilted(lambda L: rocket_outline(L, 40, 10, 250, 32, ring=False), 80, 260, -35, (900, 230))
+    tilted(lambda L: rocket_outline(L, 40, 10, 250, 32, ring=False), 80, 260, -35, (780, 260))
     lay_booster = lambda L: L.line([(30, 10), (60, 10), (60, 230), (30, 230)], closed=True)
-    tilted(lay_booster, 90, 240, -35, (560, 480))
-    pc.save("rocket/l4-staging.jpg", at=(W / 2, 24))
+    tilted(lay_booster, 90, 240, -35, (590, 470))
+    pc.save("rocket/l4-staging.jpg", at=(W / 2, 96))
 
     pc = Pic(W, H)
-    galaxy(pc, 900, 330, 260)
-    tilted(lambda L: rocket_outline(L, 40, 10, 210, 30, ring=False), 80, 230, -60, (330, 470))
-    pc.save("rocket/l7-to-the-galaxy.jpg", at=(W / 2, 24))
+    galaxy(pc, 760, 330, 210)
+    tilted(lambda L: rocket_outline(L, 40, 10, 210, 30, ring=False), 80, 230, -60, (540, 500))
+    pc.save("rocket/l7-to-the-galaxy.jpg", at=(W / 2, 96))
 
     # --- big moments (moment.html GEN) ---
     pc = Pic(W, H); galaxy(pc, W / 2, H / 2, 300); star(pc, W / 2 + 150, H / 2 - 40, 14)
@@ -288,10 +289,6 @@ def main():
     pc.im.putalpha(Image.eval(hole, lambda v: 0 if v >= 128 else 255))   # see-through window
     pc.ellipse(672, 0, 430, 386, a0=0, a1=180)
     pc.line([(W / 2, 0), (W / 2, 386)])                        # the window's centre bar
-    pc.line([(0, 600), (W, 600)])                              # floor line
-    for i in range(8):
-        x = 110 + i * 160
-        pc.rect(x - 34, 520, x + 34, 600)
     pc.save("observatory-room.png", mode="RGBA", at=(W / 2, 404))
 
     # --- rocket part pictures (pop-ups) ---
@@ -317,24 +314,26 @@ def main():
         w, h = Image.open(f).size
         pc = Pic(w, h, bg=BG, line_px=3)
         fn(pc, w, h)
-        pc.save(os.path.join("rocket", "parts", name + ".png"))
+        pc.label(size=round(h * 0.11))
+        pc.save(os.path.join("rocket", "parts", name + ".png"), label=False)
 
     # --- three artefacts that are factually wrong (pure black, the page blends black away) ---
     w, h = 418, 470
+    lab = (w / 2, 372)                            # inside the close-up's round fade
     pc = Pic(w, h, bg=BLACK, line_px=3)          # Apollo 15 hammer and feather
-    pc.rect(110, 170, 290, 205)
-    pc.rect(185, 205, 210, 400)
-    pc.line([(270, 400), (330, 120)])
-    pc.ellipse(305, 230, 26, 115, rot=12)
-    pc.save("artefacts/hammer-feather.png", label=True)
+    pc.rect(120, 120, 280, 150)
+    pc.rect(188, 150, 212, 330)
+    pc.line([(268, 335), (318, 100)])
+    pc.ellipse(296, 200, 22, 92, rot=12)
+    pc.save("artefacts/hammer-feather.png", at=lab)
     pc = Pic(w, h, bg=BLACK, line_px=3)          # Galileo's telescope: a long plain tube
-    pc.line([(40, 390), (60, 410), (390, 90), (370, 70)], closed=True)
-    pc.save("artefacts/galileo-telescope.png", label=True)
+    pc.line([(80, 320), (98, 338), (338, 118), (320, 100)], closed=True)
+    pc.save("artefacts/galileo-telescope.png", at=lab)
     pc = Pic(w, h, bg=BLACK, line_px=3)          # Trieste's depth gauge: dial with no numbers
-    pc.ellipse(w / 2, h / 2 + 10, 140, 140)
-    pc.ellipse(w / 2, h / 2 + 10, 118, 118)
-    pc.line([(w / 2, h / 2 + 10), (w / 2 + 70, h / 2 - 55)])
-    pc.save("artefacts/depth-gauge.png", label=True)
+    pc.ellipse(w / 2, 215, 120, 120)
+    pc.ellipse(w / 2, 215, 100, 100)
+    pc.line([(w / 2, 215), (w / 2 + 60, 160)])
+    pc.save("artefacts/depth-gauge.png", at=lab)
 
 
 if __name__ == "__main__":
