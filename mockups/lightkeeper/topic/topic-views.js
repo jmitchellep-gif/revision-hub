@@ -1560,7 +1560,10 @@ window.COSMOS_VIEWS = {
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
     if (h === "marked"){ if (!paperDef()) return false; var done = resumePaper(PKEY + "-done");   // the last marked sitting
       if (!done){ location.replace("#paper"); return true; } renderNav("paper"); done.saved = done.viewOnly = done.lostSaved = true; RV = done; renderReviewResults(); return true; }
-    if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted){ renderReviewTest(); if (RV.y) setTimeout(function(){ window.scrollTo(0, RV.y); }, 60); } else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
+    if (h === "paper"){ if (!paperDef()) return false;
+      try { if (sessionStorage.getItem("lk-show-done") === PKEY){ sessionStorage.removeItem("lk-show-done"); var dn = resumePaper(PKEY + "-done");
+        if (dn){ renderNav("paper"); dn.saved = dn.viewOnly = dn.lostSaved = true; RV = dn; renderReviewResults(); return true; } } } catch (e) {}
+      renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted){ renderReviewTest(); if (RV.y) setTimeout(function(){ window.scrollTo(0, RV.y); }, 60); } else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
     if (h === "review"){ RV = RVS.review || (RVS.review = resumeReview()) || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted && !RV.saved) renderReviewResults(); else renderReviewIntro(); return true; }
     if (!/^S\d+\/exam\/./.test(h)) try { sessionStorage.removeItem(RUNKEY); } catch (e) {}   // a run ends when the student leaves its questions
     var g = h.match(/^go\/(all|S\d+(?:\.\d+)?)$/);
@@ -1695,17 +1698,18 @@ var JONE = null;
    to go off somewhere and thus kind of record that as a mark") ----------
    Leaving a paper keeps it, paused, and nothing is saved. Handing it in with parts blank asks first: with under half the
    marks answered, "Have you finished?" (Not yet keeps it paused); otherwise how many are left. A paper handed in early with
-   blanks is saved as " early", one with under half answered as " few"; only those can later be set aside as Not finished,
+   blanks is saved as " early", one with under half answered as " few"; only those can later be set aside as Not counted,
    so a real low mark always counts (docs/hub.md "Papers not finished"). Time running out asks nothing, unless almost nothing
    was answered. */
+function finBack(){ var b = document.querySelector("#main [data-submit]"); if (b) b.focus(); }
 function finishCard(left, tm, of){
   var m = document.getElementById("finCard"), few = tm * 2 < of, what = RV.test ? "test" : "paper";
   if (!m){ m = document.createElement("div"); m.id = "finCard"; m.className = "modal"; document.body.appendChild(m);
     m.addEventListener("click", function(e){ var t = e.target.closest("[data-fin-go]");
       if (t){ m.classList.remove("open"); RV.early = !RV.over || RV.everOff; submitReview(); return; }
       if (e.target === m || e.target.closest("[data-fin-no]")){ m.classList.remove("open");
-        var p = e.target.closest("[data-fin-no]") && m.dataset.few && document.querySelector("#main [data-pause]"); if (p) p.click(); } });
-    document.addEventListener("keydown", function(e){ if (!m.classList.contains("open")) return; if (e.key === "Escape") m.classList.remove("open");
+        var p = e.target.closest("[data-fin-no]") && m.dataset.few && document.querySelector("#main [data-pause]"); if (p) p.click(); else finBack(); } });
+    document.addEventListener("keydown", function(e){ if (!m.classList.contains("open")) return; if (e.key === "Escape"){ m.classList.remove("open"); finBack(); }
       if (e.key === "Tab"){ var f = [].slice.call(m.querySelectorAll("button")), i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); } }); }
   m.dataset.few = few ? "1" : "";
   var n = left + (left === 1 ? " part" : " parts");
@@ -1729,10 +1733,10 @@ function setAside(sit, on){ try {
     localStorage.setItem("lk-set-aside", JSON.stringify(away));
     var ps = JSON.parse(localStorage.getItem("lk-papers")) || []; ps.forEach(function(x){ if (x.sit === sit){ x.aside = on; x.counts = !on && !x.few; } }); localStorage.setItem("lk-papers", JSON.stringify(ps));
   }
-  if (RV.whole && location.hash !== "#marked") location.hash = "#marked"; location.reload(); } catch (e) {} }
+  sessionStorage.setItem("lk-show-done", PKEY); location.reload(); } catch (e) {} }
 function asideHTML(){ if (!RV.saved || !RV.sit || !RV.flag || !canAside()) return "";
   return asideOf(RV.sit) ? '<div class="aside-row"><span class="tagnc">Not counted</span><button class="btn" data-recount>Count it</button></div>'
-    : '<div class="aside-row"><button class="btn" data-setaside>Not finished</button></div>'; }
+    : '<div class="aside-row"><button class="btn" data-setaside>Don\'t count it</button></div>'; }
 document.addEventListener("click", function(e){ if (!RV || !RV.sit) return;
   if (e.target.closest("[data-setaside]")) setAside(RV.sit, true); else if (e.target.closest("[data-recount]")) setAside(RV.sit, false); });
 })();
