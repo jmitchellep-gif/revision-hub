@@ -346,3 +346,9 @@ Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids a
 - One fresh review: 23 points, all corrected; the corrections were checked by us, not by a second reviewer. Every Learn step passes with real clicks at laptop and phone size.
 - Questions put right: two F = ma questions could not be answered with the sliders, and four stopping distance questions had no picture.
 - Ours: arrows for weights and supports in one picture share one scale. A collision pauses while its pair of forces shows. Distances along the road start where the ball appears.
+
+## Right answers stand out (LIVE 25 Dec 2026)
+
+- John, 25 Dec: it must be very visible that an answer is right. In every lab except Radioactivity a right answer is now a solid green box with a white tick: the result card, the chosen option, the feedback box, the Learn pop-up, the dragged cards and the score dots. Wrong stays orange with a cross.
+- An answer the student was shown, not got right, keeps the quiet blue box.
+- The styles are at the end of the first style block in `forces-lab.html`; `make_core.py` copies them to the other labs. The Radioactivity Lab has its own copy and is unchanged, awaiting John.

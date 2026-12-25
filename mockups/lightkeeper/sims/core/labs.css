@@ -1025,5 +1025,21 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 #learnbar .cb-sc{width:100%;display:block}.panel .learnbar .dots{flex-wrap:wrap;gap:7px}.panel .learnbar .dots i{width:14px;height:14px}
 .bigsym{font-size:1.5em;line-height:1}
 .ddsent .ddnw{white-space:nowrap}.ddsent .ddz.gap{width:var(--gw,auto);min-width:var(--gw,150px);justify-content:center;white-space:normal}
+/* A right answer (John, 25 Dec): a solid green box with a white tick, never the pale blue used for buttons and readings. Wrong stays orange with a cross. */
+:root{--right:#0B7A3B;--right-edge:#35C46F}
+.fb.ok,.checkbar .cb-fb.ok:not(.told){background:var(--right);border:2px solid var(--right-edge);color:#fff}
+.checkbar .cb-fb.ok:not(.told) b,.fb.ok b{color:#fff}
+.checkbar .cb-fb.ok:not(.told)>span>b:first-child::before{content:"✓";font-size:1.25em;line-height:1;margin-right:7px}
+.tile.right{border-color:var(--right-edge);background:var(--right);color:#fff}
+.ddc.ok,.ddt.ok,.ddgap.ok input{border-color:var(--right-edge);background:var(--right);color:#fff}
+.ddc.ok .mk,.ddt.ok .mk,.ddgap.ok .mk{background:var(--right);color:#fff;box-shadow:0 0 0 2px #fff}
+.cc.ok,.pop.note .pbox.ok{border-color:var(--right-edge)}
+.cc.ok .cr{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--right);color:#fff;border-radius:12px;padding:9px 14px}
+.cc.ok .cr .ci{width:44px;height:44px;background:none}.cc.ok .cr .ci svg{width:40px;height:40px;stroke:#fff;stroke-width:4}
+.cc.ok .cs{color:#8fe3b0}
+.pop.note .ok .phead{background:var(--right);color:#fff;border-radius:12px;padding:7px 14px}
+.pop.note .ok .phead .pi{width:42px;height:42px;background:none}.pop.note .ok .phead .pi svg{width:36px;height:36px;stroke:#fff;stroke-width:4}
+.checkbar .cb-sc .dots i.y,.learnbar .cb-sc .dots i.y{background:var(--right-edge);border-color:var(--right-edge)}
+.checkbar .cb-sc .dots i.y.h{background:radial-gradient(circle,#0a1418 0 2px,var(--right-edge) 2.5px)}
 
 .backstar{display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}.backstar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}.backstar.hidden{display:none}
