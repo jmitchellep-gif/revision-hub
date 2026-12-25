@@ -142,6 +142,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --lt-line:#D3DCEA; --lt-edge:#70809A; --lt-track:#DCE5F5; --lt-white:#FFFFFF;
  --lt-shadow:0 8px 24px rgba(20,36,61,.07); --lt-shadow-menu:0 12px 32px rgba(20,36,61,.16);
  --lt-edge-soft:#B7C3D6;                                                         /* graph squares and input edges on light pages */
+  --key-mark:#FFE375;  /* highlighter on the key words of a definition */
   --mind-a:#0067A3; --mind-b:#A84F00; --mind-c:#6A3D9A; --mind-d:#00705A;                      /* the branches of a topic's mind map, one colour for each group of ideas */
  --lt-engrave:#7F9CC9; --lt-star:#F2A900; --lt-star-edge:#A8B4C8; --lt-warn:#FFE9B8; --lt-warn-edge:#C98A00;
  /* results: red bad, two blues middling, green good (John). White numbers on red, --lt-ink on the rest, so red stands out */
