@@ -115,7 +115,7 @@ window.Dash = (function () {
 
   /* ---- physics knowledge and core skills ---- */
   /** The three bars, all from 0 to 100, in the order they are drawn. Exam questions need NEED marks before there is a bar. */
-  var BARS = [['quiz', 'Quizzes'], ['conf', 'Confidence'], ['exam', 'Exam questions']], NEED = 10;
+  var BARS = [['conf', 'Confidence'], ['quiz', 'Quizzes'], ['exam', 'Exam questions']], NEED = 10;
   function pc(got, of) { return Math.round(100 * got / of); }
   /** Exam questions on one key idea: every mark so far. */
   function marks(s) { return S.onStar(s).reduce(function (o, r) { if (r.kind === 'Exam question') { o.got += r.got; o.of += r.of; o.t = Math.max(o.t, r.t); } return o; }, { got: 0, of: 0, t: 0 }); }
@@ -132,7 +132,7 @@ window.Dash = (function () {
   function track(k, v) { return '<span class="d-tk d-' + k + (v == null ? ' d-none' : v === 0 ? ' d-zero' : '') + '">' + (v === 0 ? '0' : v ? '<i style="width:' + v + '%"></i>' : '') + '</span>'; }
   /** The three bars, for a topic or a core skill. */
   function three(m) { return '<span class="d-brs">' + BARS.map(function (b) { return '<span class="d-bw" data-v="' + b[0] + '">' + (b[0] === 'exam' && m.exam == null && m.marks.of ? '<span class="d-tk d-few">' + m.marks.got + ' / ' + m.marks.of + ' marks</span>' : track(b[0], m[b[0]])) + '</span>'; }).join('') + '</span>'; }
-  function sayBars(m) { return 'Quizzes ' + (m.quiz == null ? 'none yet' : m.quiz + '%') + '. Confidence ' + (m.conf == null ? 'not rated' : m.mean.toFixed(1) + ' out of 5') + '. Exam questions ' + (m.exam == null ? m.marks.of ? count(m.marks.of, 'mark') + ' so far' : 'none yet' : m.exam + '%'); }
+  function sayBars(m) { return 'Confidence ' + (m.conf == null ? 'not rated' : m.mean.toFixed(1) + ' out of 5') + '. Quizzes ' + (m.quiz == null ? 'none yet' : m.quiz + '%') + '. Exam questions ' + (m.exam == null ? m.marks.of ? count(m.marks.of, 'mark') + ' so far' : 'none yet' : m.exam + '%'); }
   function row(t) {
     var m = facts(t), test = S.test(), d = test && test.topic === t ? test.days : 9;
     var say = S.TOPICS[t] + ': ' + m.begun + ' of ' + m.of + ' tried' + (m.due ? ', ' + m.due + ' to review' : '') + '. ' + sayBars(m);

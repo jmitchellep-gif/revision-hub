@@ -179,7 +179,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --dash-stats:#F9F7FC; --dash-stats-line:#E3DDEB; --dash-stats-soft:#58476F; --dash-stats-ink:#3F2F61; --dash-stats-hover:#EEE8F6;                                /* grades and totals, lilac */
  --dash-know:#E8F3FA; --dash-know-line:#C7DEED; --dash-know-rule:#C9DFE8; --dash-know-head:#274D6A; --dash-know-soft:#465D70; --dash-know-hover:#D7EBF6; --dash-know-btn:#D3E6F2; --dash-know-press:#C0DAEB; --dash-track:#C3D7E6; --dash-none:#485F75;     /* physics, blue */
  --dash-strong:#168367; --dash-started-line:#7BA2C1; --dash-empty:#FFFFFF; --dash-empty-line:#8FA6B8;             /* the four stages */
- --dash-quiz:#0072B2; --dash-conf:#E08A1E; --dash-exam:#40517F; --dash-due:#B78529; --dash-review:#795719;
+ --dash-quiz:#0072B2; --dash-conf:#E08A1E; --dash-exam:#7A2A5E; --dash-due:#B78529; --dash-review:#795719;
  --dash-skill:#CEE8DB; --dash-skill-line:#AFD3C1; --dash-skill-rule:#ADCCBA; --dash-skill-head:#315B4B; --dash-skill-soft:#40594C; --dash-skill-track:#B5D4C1; --dash-skill-link:#1F5A45; --dash-skill-hover:#BCDDCB;     /* core skills, green */
  --dash-step:#E3EDF3; --dash-over:#A23C27;
  --map-dim:#03050d; /* the Map: dims the picture under a pointed-at arm */ --map-ink:#eef2ff; --map-mut:#bcc5e4; /* Map text, kept light on every page (the student pages redefine --ink for light pages) */

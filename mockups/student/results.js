@@ -73,7 +73,7 @@ window.Results = (function () {
     if (at.v === 'exam' || at.v === 'conf' && !idea) l = l.concat(exam.slice().sort(newest).map(function (r) { return asked(r, !idea); }));
     if (idea) go = '<div class="r-go">' + (at.v === 'exam' ? '<a class="line" href="' + S.examUrl(id) + '" target="_blank" rel="noopener">' + (l.length ? 'More exam questions' : 'Exam questions') + '</a>' : '') + '<a class="line" href="#star/' + id + '">Revise ' + esc(S.name(id)) + '</a></div>';
     else if (at.v === 'exam') go = practise(id); else if (D.coreUrl(id)) go = '<div class="r-go"><a class="line" href="' + D.coreUrl(id) + '">Revise ' + esc(called(id)) + '</a></div>';
-    return '<div class="r-all">' + (l.length ? '<ul>' + l.join('') + '</ul>' : '') + go + '</div>';
+    return '<div class="r-all">' + (at.v === 'conf' ? '<p class="r-cv">' + STUDENT_COVERS.say(id) + '</p>' : '') + (l.length ? '<ul>' + l.join('') + '</ul>' : '') + go + '</div>';
   }
   function start(k, s) { var x = S.task(k, s); return '<button class="gold" data-results="start" data-k="' + k + '" data-s="' + s + '">' + esc(x.title) + '</button>'; }
   function open(t) { return '<a href="#topic/' + t + '">Open ' + S.TOPICS[t] + '</a>'; }
@@ -85,7 +85,7 @@ window.Results = (function () {
   /** One rating to change, beside what it is compared with: the latest quiz, or with v 'exam' the exam marks. */
   function rating(x, topic, v) {
     var c = x[v || 'quiz']; c = c && c.of ? c : null; var name = '<b>' + esc(called(x.id)) + '</b><small>' + (topic ? S.TOPICS[S.by[x.id].t] : c ? (v === 'exam' ? 'Exam ' : 'Quiz ') + out(c) : 'Not tried') + '</small>';
-    return '<li class="r-rw r-rt" data-id="' + x.id + (x.id === at.star ? '" aria-current="true' : '') + '"><span class="r-nm">' + (c || S.by[x.id] ? '<button data-more="' + x.id + '" aria-expanded="false"><span>' + name + '</span>' + I('down') + '</button>' : name) + '</span><span class="r-br r-2">' + D.track(v || 'quiz', c ? pct(c) : null) + D.track('conf', x.conf ? x.conf * 20 : null) + '</span>' + Pages.rate(x.conf, x.id, true) + '</li>';
+    return '<li class="r-rw r-rt" data-id="' + x.id + (x.id === at.star ? '" aria-current="true' : '') + '"><span class="r-nm">' + '<button data-more="' + x.id + '" aria-expanded="false"><span>' + name + '</span>' + I('down') + '</button></span><span class="r-br r-2">' + D.track('conf', x.conf ? x.conf * 20 : null) + D.track(v || 'quiz', c ? pct(c) : null) + '</span>' + Pages.rate(x.conf, x.id, true) + '</li>';
   }
   /** When rating this topic is the step a session has reached, Done takes the session on. */
   function step(t) { var g = Plan.live(), s = g && g.steps[g.i]; return s && s.k === 'rate' && s.t === t ? '<button class="blue" data-pl="rated" data-t="' + t + '">Done</button>' : ''; }
@@ -94,7 +94,7 @@ window.Results = (function () {
     var ids = D.ideas(), l = whole().ideas.filter(function (x) { return ids.indexOf(x.id) >= 0; }).sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); });
     return head('Today\'s session', l.filter(function (x) { return x.conf; }).length + ' of ' + l.length + ' rated') + D.ratingKey() + key(RATED) + '<ul class="r-ls">' + l.map(function (x) { return rating(x, true); }).join('') + '</ul>';
   }
-  var RATED = [['d-sw d-quiz', 'Latest quiz'], ['d-sw d-conf', 'Confidence']];
+  var RATED = [['d-sw d-conf', 'Confidence'], ['d-sw d-quiz', 'Latest quiz']];
 
   /** Nothing to compare yet: rate the topic they are on, or once that is rated, take a quiz on it. */
   function begin() { var t = TopicMap.first(), m = D.facts(t); return m.rated < m.of ? '<a class="gold" href="' + to('conf', t) + '">Rate ' + S.TOPICS[t] + '</a>' : TopicSpace.next(t); }
@@ -145,7 +145,7 @@ window.Results = (function () {
     },
     conf: function (m, t) {
       var v = m.tried ? 'quiz' : 'exam', order = function (x) { return x.conf ? x[v] && x[v].of ? gap(x, v) : -200 : -300; };
-      return head(skillName(t), m.rated + ' of ' + m.of + ' rated') + D.ratingKey() + key([v === 'quiz' ? RATED[0] : ['d-sw d-exam', 'Exam questions'], RATED[1]]) +
+      return head(skillName(t), m.rated + ' of ' + m.of + ' rated') + D.ratingKey() + key([RATED[0], v === 'quiz' ? RATED[1] : ['d-sw d-exam', 'Exam questions']]) +
         '<ul class="r-ls">' + m.ideas.slice().sort(function (a, b) { return order(b) - order(a); }).map(function (x) { return rating(x, false, v); }).join('') + '</ul>';
     },
     exam: function (m, t) {
