@@ -222,7 +222,7 @@ function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Bui
  const slot=(x,first)=>{if(has(x)){
    if(x.set==="book"){const [f,t]=BOOKN[x.n];return `<button class="it" data-go="${x.href}" title="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`}
    if(x.set==="artefact")return `<button class="it art" data-go="${x.href}" title="${esc(HK.TOPICS[x.t-1].short)}"><img src="${x.img}" alt="${esc(HK.TOPICS[x.t-1].short)} artefact"></button>`;
-   return `<button class="it got" data-item="${esc(x.name)}" title="${esc(x.name)}">${x.img?`<img src="${x.img}" alt="${esc(x.name)}">`:ic(x.set==="rocketry"?"skills":"map",22)}</button>`}
+   return `<button class="it got" data-go="card.html?c=${encodeURIComponent(x.id)}" title="${esc(x.name)}">${x.img?`<img src="${x.img}" alt="${esc(x.name)}">`:ic(x.set==="rocketry"?"skills":"map",22)}</button>`}
   return `<span class="it lock" title="${esc(x.need)}">?</span>`};
  const shelf=(set,name)=>{const xs=SL.filter(x=>x.set===set);let nx=true;const n=xs.filter(has).length,nx1=xs.find(x=>!has(x));
   return `<div class="shelf7"><h3>${name} <span>${n} of ${xs.length}${nx1?" · Next: "+esc(nx1.need):""}</span></h3><div class="row">${xs.map(x=>{const g=has(x),f=!g&&nx;if(f)nx=false;return slot(x,f)}).join("")}</div></div>`};
