@@ -40,6 +40,8 @@ js = re.sub(r"const TEACH = \{.*?\n\};", "const TEACH = {}; /* {section: {step n
 # the side panel never shrinks its text below 16 px, and fits again once the fonts have loaded
 js = swap(js, "while(z > .8 + 1e-9 && fitOver(bar))", "while(z > 1 + 1e-9 && fitOver(bar))", 2)
 js = swap(js, "  addEventListener('resize', () => { for(const b of [$('#learnbar')", "  document.fonts.ready.then(() => dispatchEvent(new Event('resize')));\n  addEventListener('resize', () => { for(const b of [$('#learnbar')")
+# the shared code keeps its own number format; only the Forces Lab writes 1000 and 10 000 itself
+js = re.sub(r"const fmt = \(v, d=0\) => \{.*?\}; \};|const fmt = \(v, d=0\) => \{.*?; \};", "const fmt = (v, d=0) => Number(v).toLocaleString('en-GB', {minimumFractionDigits:d, maximumFractionDigits:d});", js, count=1)
 js = swap(js, "txt(title, x + 12, y + 14, {size:11.5,", "txt(title, x + 12, y + 17, {size:15,")
 for gone in ("'forces', a", "motion:{S2", "Speed</b> is"):
     assert gone not in js, gone
