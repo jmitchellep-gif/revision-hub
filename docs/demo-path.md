@@ -29,7 +29,7 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 | 14 | Maya | Collection (field cabin / Collection) | 5 books, 8 artefacts (John's 25 Dec rules; space images and rocketry cards once their shelves are built) | A book | Shelf, books and artefacts open. Each book shows its first line and then "Under construction"; a quote card opens an "Under construction" card |
 | 15 | Maya | Story off: the student dashboard (`mockups/student/dashboard.html?as=maya`) | Turning Story mode off on Home opens the dashboard as the same student (John, 24 Dec: it replaces the old story-off Home). A suggested revision session, every topic and the core skills on one page, with Map, Exams and My results tabs | The Story switch (back to Home), or "Front page" in the student's menu (the round letter button, top right) | Works both ways, and it is the same Maya: 16 of 16 Forces stars strong, seven topics finished or nearly so, 14 of 15 core skills strong, 2 stars to review, target grade 8 (25 Dec) |
 | 15a | Maya or Chloe | Dashboard tour (`dashboard.html?as=chloe`) | Map tab: the galaxy with a panel beside it; click a topic, then a key idea, then Simulation. Exams tab: questions by topic and a timed test built only from what has been covered in school | Tabs along the top | Works on a computer and on a phone (the phone shows the Map as a list) |
-| 16 | Teacher | Teacher view (`hub/demo.html`) | A made-up class: each student's progress by topic, who needs a look | A student's name, then "Back to the class"; the browser's Back button returns to the front page | Works: a name opens a page for that one student (25 Dec). The page has no link to the front page |
+| 16 | Teacher | Teacher view (`hub/demo.html`) | Two made-up classes: every topic, core skill and exam | A student's name, then the arrow back to the class; "Front page" at the top right | Works: a name opens a page for that one student (25 Dec). The page has no link to the front page |
 | 17 | none | Closing (`moment.html?m=closing`) | A finished galaxy in full colour, then the Pale Blue Dot, then the Cosmos name | Continue | Works; ends on the Cosmos name with "Back to the start" |
 
 ## 2. Everything else, within 2 clicks of Home
@@ -76,5 +76,5 @@ Still unfinished, and whether it says so:
 | Reward books: first line only | Yes, on the page |
 | Quote cards | Yes, a card |
 | Launch, deck and Home pictures (stand-ins until ChatGPT's art) | No, and it needn't: they look finished enough to present |
-| Teacher view: no link back to the front page | No |
+| Teacher view: no link back to the front page | Fixed 26 Dec: "Front page" at the top right |
 

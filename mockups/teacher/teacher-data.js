@@ -52,7 +52,7 @@ var TeacherData = (function () {
   function student(s, taught, now, lists, full) {
     var stars = lists.stars.filter(function (x) { return !x.route || x.route === s.route; }), res = apart(s.results), core = apart(s.core || []), G = lists.grades[s.route];
     var o = R.student({ id: s.id, name: s.name, cls: s.cls, target: s.target, ratings: s.ratings, results: res.concat(core) }, stars, taught, now), seen = {};
-    res.concat(core).forEach(function (r) { if (r.kind !== 'Teacher exam') seen[r.star] = 1; });
+    res.concat(core).forEach(function (r) { seen[r.star] = 1; });      // tried = any result, a teacher's exam included, as on the student's own dashboard
     (s.lessons || []).forEach(function (t) {      // a finished lesson is work too
       if (t > (o.last || 0)) o.last = t; [0, 1].forEach(function (i) { var end = now - i * 7 * DAY; if (t > end - 7 * DAY && t <= end) o.weeks[i] = true; });
     });

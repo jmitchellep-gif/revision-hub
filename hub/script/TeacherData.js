@@ -100,7 +100,7 @@ var TeacherRules = (function () {
   'use strict';
   var DAY = 86400000;
   var BANDS = [40, 60, 80];              // red under 40, dark blue, light blue, green from 80 (starting guesses)
-  var QUIET = 14, WEEK = 7, SURE = 4, SURE_UNDER = 50, OLD = 28;
+  var QUIET = 14, WEEK = 7, OLD = 28;
 
   /** Marks added up. A question on two key ideas is saved under both, so the same question at the same moment counts once.
       parts: [[question, marks, out of]], on the rows of a paper or a teacher's exam. */
@@ -172,44 +172,11 @@ var TeacherRules = (function () {
       b.old = b.state === 'judged' && now - b.at > OLD * DAY;   // the score may no longer be true
       out.topics[t] = b;
     });
-    out.weak = stars.filter(function (x) { return taught.indexOf(x.t) >= 0 && out.stars[x.id].state === 'judged' && out.stars[x.id].pct < BANDS[1]; })
-      .sort(function (a, b) { return out.stars[a.id].pct - out.stars[b.id].pct; });
     out.quiet = !out.last || now - out.last >= QUIET * DAY;
     return out;
   }
 
-  /** The class as a whole. A topic's score is the average of its students' scores, early results left out;
-      enough = at least half the class has a score to average. */
-  function overview(list, taught) {
-    function mean(v) { return v.length ? v.reduce(function (a, x) { return a + x; }, 0) / v.length : null; }
-    return {
-      size: list.length,
-worked: [0, 1].map(function (i) { return list.filter(function (s) { return s.weeks[i]; }).length; }),   // this week, last week
-      quiet: list.filter(function (s) { return s.quiet; }).sort(function (a, b) { return (a.last || 0) - (b.last || 0); }),
-      topics: taught.map(function (t) {
-        var b = list.map(function (s) { return s.topics[t]; }), judged = b.filter(function (x) { return x.state === 'judged'; }), m = mean(judged.map(function (x) { return x.pct; }));
-        return { t: t, pct: m === null ? null : Math.round(m), seen: judged.length, enough: judged.length * 2 >= list.length, conf: mean(b.map(function (x) { return x.conf; }).filter(Boolean)) };
-      })
-    };
-  }
-
-  /** How many students are in the red on each key idea, out of those with enough answers. Lowest first. */
-  function ideas(list, stars) {
-    return stars.map(function (x) {
-      var seen = list.filter(function (s) { return s.stars[x.id].state === 'judged'; });
-      return { star: x, red: seen.filter(function (s) { return s.stars[x.id].pct < BANDS[0]; }).length, seen: seen.length, avg: seen.length ? seen.reduce(function (a, s) { return a + s.stars[x.id].pct; }, 0) / seen.length : null };
-    }).sort(function (a, b) { return b.red - a.red || (a.avg == null ? 999 : a.avg) - (b.avg == null ? 999 : b.avg); });
-  }
-
-  /** For sorting lowest first: how many topics are red, then the average of the judged ones. */
-  function low(s, taught) {
-    var b = taught.map(function (t) { return s.topics[t]; }).filter(function (x) { return x && x.state === 'judged'; });
-    if (!b.length) return -1000;
-    return b.reduce(function (a, x) { return a + x.pct; }, 0) / b.length - 100 * b.filter(function (x) { return x.pct < BANDS[0]; }).length;
-  }
-  /** Rated 4 or 5, scoring under 50%. */
-  function sure(level, b) { return level >= SURE && b.state === 'judged' && b.pct < SURE_UNDER; }
-  return { BANDS: BANDS, sum: sum, sure: sure, band: band, box: box, student: student, overview: overview, ideas: ideas, low: low };
+  return { sum: sum, band: band, box: box, student: student };
 })();
 if (typeof module !== 'undefined') module.exports = TeacherRules;
 /* What the teacher pages (class.js) show, worked out from students' saved results. No page code and no browser needed, so the hub can run this file
@@ -266,7 +233,7 @@ var TeacherData = (function () {
   function student(s, taught, now, lists, full) {
     var stars = lists.stars.filter(function (x) { return !x.route || x.route === s.route; }), res = apart(s.results), core = apart(s.core || []), G = lists.grades[s.route];
     var o = R.student({ id: s.id, name: s.name, cls: s.cls, target: s.target, ratings: s.ratings, results: res.concat(core) }, stars, taught, now), seen = {};
-    res.concat(core).forEach(function (r) { if (r.kind !== 'Teacher exam') seen[r.star] = 1; });
+    res.concat(core).forEach(function (r) { seen[r.star] = 1; });      // tried = any result, a teacher's exam included, as on the student's own dashboard
     (s.lessons || []).forEach(function (t) {      // a finished lesson is work too
       if (t > (o.last || 0)) o.last = t; [0, 1].forEach(function (i) { var end = now - i * 7 * DAY; if (t > end - 7 * DAY && t <= end) o.weeks[i] = true; });
     });

@@ -64,6 +64,8 @@
  --chart-paper:#e8dcc0; --chart-paper-2:#d8c7a0; --chart-stain:#a8875a; --chart-ink:#2a2118; --chart-sepia:#5e4630;
  --chart-pencil:#6f6a60; --chart-desk:#15110c; --chart-halo:rgba(232,220,192,.92);
  /* night chart (default pre-launch view, John 16 Dec): white points on black, greys only */
+ /* placeholder pictures (tools/art/make-placeholders.py bakes these into the files) */
+ --ph-line:#9aa1b8; --ph-bg:#03050d; --ph-fill:#161b2c;
  --night-bg:#04050a; --night-ink:#eef1f8; --night-dim:#9aa1b8; --night-grid:#2b3146; --night-desk:#000000; --night-halo:rgba(4,5,10,.88);
  --font-chart:"IM Fell English",Georgia,serif; --font-chart-sc:"IM Fell English SC","IM Fell English",Georgia,serif;
  /* plinths (John 16 Dec): light above = Bright stars (one colour); gems on the front = the topic's sim labs */
@@ -548,7 +550,7 @@ ul.big .d2{display:block}
 .dash .bar .menu{color:var(--lt-ink)}
 
 /* Home */
-.dash body.p-home,.dash body.p-results,.dash body.p-map,.dash body.p-exams,.dash body.p-how,.dash body.p-resources{background:var(--dash-veil),url(https://jmitchellep-gif.github.io/revision-hub/mockups/student/img/dash-sky.webp) center/cover fixed var(--dash-night)}
+.dash body.p-home,.dash body.p-results,.dash body.p-map,.dash body.p-exams,.dash body.p-plan,.dash body.p-how,.dash body.p-resources{background:var(--dash-veil),url(https://jmitchellep-gif.github.io/revision-hub/mockups/student/img/dash-sky.webp) center/cover fixed var(--dash-night)}
 .dsh{min-height:calc(100vh - var(--bar));padding:9px 48px;display:flex;flex-direction:column;gap:8px;color:var(--dash-ink);font-size:16px;line-height:23px;max-width:1600px;margin:auto}
 .dsh button{min-height:48px}.dsh h1,.dsh h2{font-weight:800}
 .dsh .ic{width:20px;height:20px}
@@ -603,10 +605,10 @@ button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
 .dash .toast{top:auto;bottom:20px}
 .d-tk.d-few{overflow:visible;background:none;font-size:14px;line-height:12px;font-weight:700;color:var(--dash-ink);white-space:nowrap}.d-skw .d-tk.d-few{background:none}.d-cs{display:grid;gap:10px;padding:6px 0 10px}.d-cs button{display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0 18px;border-radius:12px;background:var(--lt-mist);font-size:18px}.d-cs button:hover{background:var(--lt-select)}.d-cs b{font-weight:800}.d-cs [aria-checked=true]{background:var(--lt-main);color:var(--lt-white)}
 .edp.edp{width:min(820px,100%)}.d-bud{font-weight:800;color:var(--lt-link);padding-bottom:6px}.d-bud.over{color:var(--dash-over)}
-.d-eds li{display:grid;grid-template-columns:26px minmax(0,1fr) 150px 48px 84px;gap:8px;align-items:center;min-height:54px;border-top:1px solid var(--lt-line);padding:2px 0}
+.d-eds li{display:grid;grid-template-columns:26px minmax(0,1fr) 150px 64px 48px 84px;gap:8px;align-items:center;min-height:54px;border-top:1px solid var(--lt-line);padding:2px 0}
 .d-ix{font-weight:800;color:var(--lt-soft);display:flex}.d-ix .ic{width:18px;height:18px;margin-left:-4px}.d-en b{display:block;font-size:17px;line-height:21px;font-weight:800}.d-en small{display:block;font-size:15px;line-height:19px;color:var(--lt-soft)}.d-pt{font-size:15px;color:var(--lt-soft)}
 .d-stp{display:flex;align-items:center;justify-content:space-between;background:var(--dash-step);border-radius:9px;font-size:16px;font-weight:800;white-space:nowrap}.d-stp button{width:48px;height:48px;display:grid;place-items:center;border-radius:9px}.d-stp button:hover,.d-eds .d-mu:not(span):hover,.d-eds .d-rm:not(span):hover{background:var(--lt-select)}.d-stp .ic{width:18px;height:18px}
-.d-eds button.d-mu,.d-eds button.d-rm{min-height:48px;border-radius:9px;display:grid;place-items:center;color:var(--lt-link);font-weight:800;font-size:16px}.d-up{display:grid;transform:rotate(180deg)}.d-up .ic{width:20px;height:20px}.d-eds button:disabled,.edp .blue:disabled{opacity:.35;cursor:default;background:none}.edp .blue:disabled{background:var(--lt-main)}
+.d-eds button.d-sp,.d-eds button.d-mu,.d-eds button.d-rm{min-height:48px;border-radius:9px;display:grid;place-items:center;color:var(--lt-link);font-weight:800;font-size:16px}.d-up{display:grid;transform:rotate(180deg)}.d-up .ic{width:20px;height:20px}.d-eds button:disabled,.edp .blue:disabled{opacity:.35;cursor:default;background:none}.edp .blue:disabled{background:var(--lt-main)}
 .edp .d-gap{flex:1}
 .d-tpc.tpc{margin:4px 0 8px}
 
@@ -622,7 +624,7 @@ button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1240px) and (min-width:1101px){.dsh{padding-left:32px;padding-right:32px}.dash .bar{padding:0 22px;gap:9px}.dash .nav a{padding:0 7px}.dash .nav{gap:0}}
 
 /* the menu button, and phones */
-@media(max-width:1100px){.dash .bar .nav{display:none}.dash .bar .more{display:flex}.dash .bar .tl2{display:none}.menu .navtools{display:flex}.dash :is(.p-home,.p-results,.p-map,.p-exams,.p-how,.p-resources,.p-school) .fbend .quiet{color:var(--dash-bar-ink)}.dash :is(.p-home,.p-results,.p-map,.p-exams,.p-how,.p-resources) .fbend .quiet:hover{background:var(--dash-bar-on)}.dsh{padding-left:24px;padding-right:24px}}
+@media(max-width:1100px){.dash .bar .nav{display:none}.dash .bar .more{display:flex}.dash .bar .tl2{display:none}.menu .navtools{display:flex}.dash :is(.p-home,.p-results,.p-map,.p-exams,.p-plan,.p-how,.p-resources,.p-school) .fbend .quiet{color:var(--dash-bar-ink)}.dash :is(.p-home,.p-results,.p-map,.p-exams,.p-plan,.p-how,.p-resources) .fbend .quiet:hover{background:var(--dash-bar-on)}.dsh{padding-left:24px;padding-right:24px}}
 @media(max-width:900px){
 .dash body{--bar:56px}.dash .bar{padding:0 14px}.dash .brand{font-size:23px}.wn{display:none}.dash .me{gap:0}.h-sv{min-width:0}.sty{padding:0 4px;gap:6px}.dash .bar .menu{width:min(360px,100vw - 28px)}.menu:has(.navtools){display:grid;grid-template-columns:1fr 1fr}
 .dsh{padding:12px 14px;gap:9px;min-height:0}.d-ses{padding:12px}.d-sh{flex-wrap:wrap;gap:7px}.d-sh h1{flex-basis:100%;font-size:27px;line-height:33px}.d-seg{flex:1 0 100%}.d-seg button{flex:1;min-width:0;padding:0 7px}.edt{padding:0 6px}
@@ -632,13 +634,15 @@ button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
 .d-sts{grid-template-columns:1fr 1.35fr}.d-st{padding:7px 12px}.d-st:nth-child(n+3){grid-column:1/-1;border-left:0;border-top:1px solid var(--dash-stats-line)}.ed2 .ic{display:none}
 .d-kno{display:block}.d-phy,.d-skl{padding:0 12px;margin-bottom:9px;box-shadow:none}.ph2{display:block;margin:0}.ph2 h2>span{display:none}.d-fd.d-fd{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;font:800 19px/24px var(--font-head);color:inherit}.d-fd .ic{transition:transform .15s}.open .d-fd .ic{transform:rotate(180deg)}
 .d-phy:not(.open) .d-lgd,.d-phy:not(.open) .tps2,.d-skl:not(.open) .d-sks{display:none}.open{padding-bottom:6px}.d-lgd{margin-bottom:6px;gap:5px}.d-lgd.d-lgd button{padding:4px;gap:5px;white-space:normal;text-align:left}.d-lgd .d-sw{width:8px}.tps2{display:block}.tps2>div:first-child .d-tpw:last-child{border-bottom:1px solid var(--dash-know-rule)}
-.d-eds li{grid-template-columns:22px minmax(0,1fr) 48px 84px;padding:6px 0 2px;row-gap:0}.d-en{grid-column:2/-1}.d-eds .d-pt,.d-stp{grid-column:2}.d-stp{max-width:150px}.edp .pfoot{gap:6px}.edp .pfoot .d-gap,.d-xs{display:none}.edp .pfoot>:first-child{margin-right:auto;padding-left:0;gap:8px}.d-dif{order:3}.d-dif,.d-sh .edt[data-pl=stop]{margin-left:-6px}}
+.d-eds li{grid-template-columns:22px minmax(0,1fr) 48px 84px;padding:6px 0 2px;row-gap:0}.d-en{grid-column:2/-2}.d-sp{grid-column:4;grid-row:1}.d-eds .d-pt,.d-stp{grid-column:2}.d-stp{max-width:150px}.edp .pfoot{gap:6px}.edp .pfoot .d-gap,.d-xs{display:none}.edp .pfoot>:first-child{margin-right:auto;padding-left:0;gap:8px}.d-dif{order:3}.d-dif,.d-sh .edt[data-pl=stop]{margin-left:-6px}}
 .dash .tabs[hidden]{display:none}
 .dash .didl li{grid-template-columns:28px 148px 1fr auto}
 @media(max-width:900px){.dash .didl li{grid-template-columns:28px 1fr auto}.dash .didl li>span:nth-of-type(1){grid-column:2;grid-row:2}}
 .dash .fg{grid-template-columns:minmax(0,760px)}
 .d-skw .d-bw:hover .d-tk{box-shadow:0 0 0 2px var(--dash-skill-soft)}
 @media(max-width:900px){.open .d-kph{display:flex;flex-wrap:wrap;gap:4px 14px;padding-bottom:6px;font-size:16px;line-height:20px}.d-kph li{display:flex;align-items:center;gap:6px}.d-kph .d-sw{display:block;width:16px;height:10px;border-radius:3px}}
+.d-alt{grid-column:2/-1;padding:0 0 8px}.d-eds .d-alt li{display:block;min-height:0;border:0;padding:0}.d-alt.swp button{grid-template-columns:200px minmax(0,1fr) auto}
+@media(max-width:760px){.d-alt.swp button{grid-template-columns:minmax(0,1fr) auto}}
 
 /* The teacher's class page. The top bar, background, panels and pop-ups are the student dashboard's (student.css, dashboard.css); colours are in ../lightkeeper/tokens.css. */
 .p-home{height:100vh;display:flex;flex-direction:column;overflow:hidden}
@@ -695,7 +699,7 @@ button.t-bx{position:relative}button.t-bx:hover{outline:2px solid var(--dash-ink
 .t-ph{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:36px}
 .t-keys{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 13px;font-stretch:88%}
 .t-wk li[hidden]{display:none}
-.t-pts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:repeat(var(--rows),1fr);column-gap:18px;flex:1}
+.t-pts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:repeat(var(--rows),minmax(56px,130px));column-gap:18px;flex:1}
 .t-pt{display:grid;grid-template-columns:100px 66px minmax(0,1fr);gap:10px;align-items:center;min-height:56px;padding:3px 4px;border-top:1px solid var(--dash-know-rule);border-radius:0}.t-sk .t-pt{grid-template-columns:130px 66px minmax(0,1fr);border-color:var(--dash-skill-rule)}.t-pt:hover{background:var(--dash-know-hover)}.t-sk .t-pt:hover{background:var(--dash-skill-hover)}.t-pt:focus-visible{outline-offset:-3px}
 .t-pn b{display:block;font-size:16px;line-height:20px;font-weight:800;white-space:nowrap}.t-pn small{display:block;font-size:14px;line-height:18px;color:var(--dash-know-soft)}.t-sk .t-pn small{color:var(--dash-skill-soft)}
 .t-pt .t-bx{height:36px;font-size:17px}.t-few{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;line-height:11px;font-weight:700;font-stretch:80%;white-space:nowrap}
@@ -926,7 +930,7 @@ var TeacherSource = (function () {
   function stat(label, value, note, act) { return '<' + (act ? 'button data-act="' + act + '"' : 'div') + ' class="d-st"><span class="d-lb">' + label + '</span><span class="d-vl"><span class="t-v">' + value + '</span>' + (note ? ' <small>' + note + '</small>' : '') + '</span></' + (act ? 'button' : 'div') + '>'; }
   function top(id, student) {
     $('#bar').innerHTML = '<a class="brand" href="' + link(CLASSES.length ? CLASSES[0].id : 'all') + '"><span class="gal" aria-hidden="true"></span>Cosmos</a><nav class="nav" aria-label="Classes">' + CLASSES.map(function (c) { return [c.id, c.id]; }).concat([['all', 'All classes']]).map(function (x) { return '<a href="' + link(x[0]) + '"' + (x[0] === id ? ' aria-current="' + (student ? 'true' : 'page') + '"' : '') + '>' + esc(x[1]) + '</a>'; }).join('') + '</nav>' +
-      '<div class="me">' + (!cls(id) || student ? '' : '<button class="who" data-act="taught">Topics taught</button>') + (TeacherSource.extra ? TeacherSource.extra(student) : '') + '</div>';
+      '<div class="me">' + (!cls(id) || student ? '' : '<button class="who" data-act="taught">Topics taught</button>') + (TeacherSource.extra ? TeacherSource.extra(student) : '') + (window.COSMOS_FRONT ? '<a class="who" href="' + window.COSMOS_FRONT + '">Front page</a>' : '') + '</div>';
   }
   function classPage(id) {
     var many = id === 'all', shown = many ? CLASSES : [cls(id)], list = [].concat.apply([], shown.map(function (c) { return c.students; }));
@@ -942,7 +946,7 @@ var TeacherSource = (function () {
     var y = $('.t-tb') ? $('.t-tb').scrollTop : 0;
     $('#page').innerHTML = '<section class="d-sts" aria-label="Class"><div class="d-st"><h1 tabindex="-1">' + (many ? 'All classes' : esc(id)) + '</h1><span class="d-lb">' + (many ? '' : COURSE[shown[0].route] + ' · ') + count(list.length, 'student') + '</span></div>' +
       stat('Worked in the last 7 days', worked[0] + ' of ' + list.length, worked[1] + ' the week before') + stat('No work for 2 weeks', quiet, quiet === 1 ? 'student' : 'students', quiet ? 'quiet' : '') +
-      stat('Key ideas tried on the website', tried, many ? '' : 'on average') + '</section>' +
+      stat('Key ideas tried', tried, many ? '' : 'on average') + '</section>' +
       '<section class="tbl" style="--t:' + taught.length + '" aria-label="Students"><div class="t-th"><div class="t-tr t-tt"><div class="t-kn t-ttl"><h2>Topics</h2>' + key(old) + '</div><div></div><div class="t-sk t-ttl"><h2>Core skills</h2></div></div>' +
       row(head('name', 'Student', 't-lf'), head('target', 'Target grade', ''), head('exam', 'Average exam grade', ''), cols, function (x) { return head(x.key, x.n.replace(/ (?=\w+$)/, '<br>'), ''); }, 't-hr') +
       (many ? '' : averages(shown[0], cols)) + '</div><div class="t-tb" tabindex="-1">' + shown.map(function (c) { return '<div class="t-cl">' + (many ? averages(c, cols, true) : '') + rows(c, cols) + '</div>'; }).join('') + '</div></section>';
@@ -967,7 +971,7 @@ var TeacherSource = (function () {
     var c = cls(s.cls), n = c.taught.length, half = Math.ceil(n / 2), tried = c.taught.reduce(function (a, t) { return [a[0] + s.cols['t' + t].tried, a[1] + s.cols['t' + t].total]; }, [0, 0]);
     document.title = 'Cosmos · ' + s.name; top(at().cls, s);
     $('#page').innerHTML = '<section class="d-sts" aria-label="Student"><div class="d-st t-who"><a class="t-up" href="' + link(at().cls) + '" aria-label="Back to ' + (at().cls === 'all' ? 'all classes' : esc(at().cls)) + '"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg></a><div><h1 tabindex="-1">' + esc(s.name) + '</h1><span class="d-lb">' + esc(s.cls) + ' · ' + lastWork(s) + '</span></div></div>' +
-      stat('Target grade', s.target || '–', s.target ? '' : 'Not set') + stat('Average exam grade', s.grade || '–', s.grade ? 'estimated · ' + count(s.graded, 'exam') : 'No exams yet') + stat('Key ideas tried on the website', tried[0] + ' of ' + tried[1]) + '</section>' +
+      stat('Target grade', s.target || '–', s.target ? '' : 'Not set') + stat('Average exam grade', s.grade || '–', s.grade ? 'estimated · ' + count(s.graded, 'exam') : 'No exams yet') + stat('Key ideas tried', tried[0] + ' of ' + tried[1]) + '</section>' +
       '<div class="t-two"><section class="t-pan t-kn" aria-label="Topics"><div class="t-ph"><h2>Topics</h2><div class="t-keys"><ul class="t-key">' + marks(has(function (b) { return b.old; }), has(function (b) { return b.state === 'early' || b.bars.exam === null && b.bars.marks[1]; })) + BARS.map(function (x) { return '<li><i class="t-' + x[0] + '"></i>' + x[1] + '</li>'; }).join('') + '</ul></div></div><div class="t-pts" style="--rows:' + half + '">' + c.taught.map(function (t) { return part(s, 't' + t, TOPICS[t - 1]); }).join('') + '</div></section>' +
       '<section class="t-pan t-sk" aria-label="Core skills"><div class="t-ph"><h2>Core skills</h2></div><div class="t-pts" style="--rows:4">' + SKILLS.map(function (x, i) { return part(s, 'k' + (i + 1), x); }).join('') + '</div></section></div>' +
       '<div class="t-two t-low"><section class="t-pan t-ex"><h2>Exams</h2>' + (s.exams.length ? '<table class="t-dt"><thead><tr><th>Exam</th><th>Date</th><th>Marks</th><th>Percentage</th><th>Grade</th></tr></thead><tbody>' + s.exams.map(function (e) { var p = Math.round(100 * e.got / e.of); return '<tr><th scope="row">' + esc(e.name) + '</th><td>' + date(e.t) + '</td><td>' + e.got + ' of ' + e.of + '</td><td>' + box({ state: 'judged', pct: p }) + '</td><td><b>' + (e.grade || '–') + '</b></td></tr>'; }).join('') + '</tbody></table>' : '<p>No exams yet</p>') + '</section>' +
