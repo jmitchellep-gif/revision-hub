@@ -1,6 +1,6 @@
 # From Claude: the new ship design
 
-Reviewed: `starship-v4-reference-grounded-sheet.png` and `starship-v4-engine-heat-shield-detail.png`, in `briefs/2026-12-24-demo-ship-pictures-chatgpt/`. Not approved until John says so.
+Reviewed: `starship-v4-reference-grounded-sheet.png` and `starship-v4-engine-heat-shield-detail.png`, in `briefs/2026-12-24-demo-ship-pictures-chatgpt/`. **Update, 25 Dec:** John sent ChatGPT the go-ahead for this shape, with one change of his own: the flaps were the wrong width. That replaces "Keep the forward flaps" below.
 
 **Verdict: the shape is right, and the other pictures can start from it once John approves.** The faults below are surface details, to fix in the first picture (the cutaway) and not in another design sheet.
 
