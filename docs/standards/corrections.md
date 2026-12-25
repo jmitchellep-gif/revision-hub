@@ -100,6 +100,7 @@
 | P22 | Everything a student does on the site has an outcome: a quiz always moves key ideas on, and its button says how many. ("There's no point just doing it... everything should have some sort of an outcome") | 24 Dec | |
 | P23 | Working pages are not all dark ("it's all very dark"): what students read sits on white panels, as on the student dashboard John approved (dark top bar, sky behind, light panels) | 24 Dec | |
 | P24 | A map of a topic is a real mind map: pictures, thick branches from the middle, and lines with words that say how one idea affects another. Boxes of facts with "token" lines are just notes. The notes show beside the map, without clicking on and off: pointing shows them, pressing keeps them (`mockups/student/mind-map.js`). Not cramped or busy: use the whole window, and show secondary words only when they are wanted. Later round for Forces: speed's effect on stopping distances and friction's effect on braking have no line yet; "think" and "brake" shorten the exam terms; at 1180 wide, notes diagrams' words show at about 13 px and the longest equations are made smaller to stay on one line; the open tools drawer covers the notes | 24 Dec | |
+| P25 | A resource looks like what it is, and there is one of each: flashcards are card-shaped, turn over both ways, fill the card with big text and carry examples. A student's own sorting is never a tick, cross or score, because that tempts them to say they can do it; use piles only they can see | 25 Dec |
 
 ## Galaxy, ship and rewards
 

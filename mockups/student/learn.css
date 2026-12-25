@@ -704,3 +704,57 @@ section.lrn:has(.mm){max-width:1760px;min-height:0;padding:10px 20px;margin-bott
 .mm-list .mm-i svg{flex:none;margin:0;width:112px;height:72px;border-radius:12px}.mm-list .mm-i text{font-size:15px}.mm-list .mm-i text.mm-big{font-size:17px}.mm-list .mm-i b{display:block;margin:0;padding:0;white-space:normal}
 .mm-list small{display:block;margin-top:4px;padding-left:20px;text-indent:-20px;font-size:16px;line-height:20px;font-weight:400}.mm-list small em{font-style:normal;font-weight:700}.mm-list small i{font-style:normal}
 .mm-list .mm-go{margin:8px 0 4px}
+/* ---------- flashcards (flashcards.js) ---------- */
+#main:has(.fc-set,.fc-play,.fc-end){width:min(1320px,calc(100% - 24px))}
+section.lrn:has(.fc-set,.fc-play,.fc-end){max-width:1320px;padding:10px 24px 14px;min-height:min(calc(100vh - 84px),760px)}
+.lrn .l-top:has(~.fc-set,~.fc-play,~.fc-end){margin-bottom:12px;padding-bottom:6px}
+/* a small pack of cards with a number on the top one */
+.fc-deck{position:relative;display:inline-block;width:58px;height:42px;flex:none}
+.fc-deck i,.fc-deck b{position:absolute;inset:0;border:2px solid var(--lt-edge);border-radius:7px;background:var(--lt-card)}
+.fc-deck i:first-child{transform:rotate(9deg)}.fc-deck i:nth-child(2){transform:rotate(-6deg)}
+.fc-deck b{display:grid;place-items:center;border-color:var(--lt-main);font:800 21px/1 var(--font-head);color:var(--lt-ink)}
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px}
+.fc-kinds{display:flex;flex-wrap:wrap;gap:10px}.fc-go{display:flex;align-items:center;gap:20px;flex:none}
+.lrn .fc-set button:not(.l-main){display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 14px 6px 10px;font-size:17px;text-align:left}
+.fc-box{flex:none;display:grid;place-items:center;width:24px;height:24px;border:2px solid var(--lt-edge);border-radius:6px;background:var(--lt-card)}
+.lrn .fc-box .l-mk{width:16px;height:16px;visibility:hidden}.lrn .fc-box .l-mk path{stroke:var(--lt-white);stroke-width:5}
+[aria-pressed=true]>.fc-box{background:var(--lt-main);border-color:var(--lt-main)}[aria-pressed=true]>.fc-box .l-mk{visibility:visible}
+.fc-cols{display:flex;gap:16px;align-items:flex-start}.fc-cols section{flex:1 1 0;min-width:0;border-top:6px solid var(--c);border-radius:6px 6px 0 0}
+.fc-cols h2{margin:0}.lrn .fc-cols h2 button{width:100%;border:0;background:none;color:var(--c);font:800 20px/1.2 var(--font-head);padding-inline:10px}
+.lrn .fc-cols .fc-idea{width:100%;margin-bottom:8px;min-height:clamp(54px,9.4vh,84px)!important;padding:3px 8px 3px 10px!important;font-size:16px!important;font-weight:700;line-height:19px;background:var(--lt-card);border:1.500px solid var(--lt-line);border-radius:12px}
+.lrn .fc-cols .fc-idea[aria-pressed=true]{border-color:var(--c)}.lrn .fc-idea[aria-pressed=false] .fc-pic{opacity:.4}
+.fc-idea small{display:block;font-size:16px;font-weight:400;color:var(--lt-soft)}
+.fc-pic{flex:none;width:90px;height:58px;box-sizing:border-box;border:1.500px solid var(--c);border-radius:7px;background:var(--lt-card)}
+.fc-pic text{font:700 19.500px var(--font-body);fill:var(--lt-ink)}.fc-pic text.mm-big{font-size:20px;font-weight:800}
+/* the card, with its two piles */
+.fc-play{flex:1;display:grid;grid-template:"bar bar bar" auto "no card yes" minmax(280px,1fr) "foot foot foot" auto/150px minmax(0,1fr) 150px;gap:14px 26px}
+.fc-bar{grid-area:bar;display:flex;align-items:center;gap:18px}.fc-bar p{margin:0;font-weight:700;color:var(--lt-soft);white-space:nowrap}
+.fc-bar i{flex:1;height:10px;border-radius:5px;background:var(--lt-track);overflow:hidden}.fc-bar i b{display:block;height:100%;background:var(--lt-main)}
+.lrn .fc-bar button{min-height:44px;padding:4px 14px;font-size:16px}
+#card{grid-area:card}.lrn #no{grid-area:no}.lrn #yes{grid-area:yes}
+.lrn .fc-pile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-weight:700;font-size:17px;text-align:center;background:var(--lt-card);border:2px dashed var(--lt-edge);border-radius:16px;padding:10px 6px;white-space:normal}
+.lrn .fc-pile>span:last-child{display:flex;align-items:center;gap:7px}.lrn .fc-pile .fc-deck{width:74px;height:52px}.lrn .fc-pile .fc-deck b{font-size:25px}
+.lrn button.fc-pile:hover:not(:disabled){background:var(--lt-mist);border-color:var(--lt-main)}.lrn button.fc-pile:disabled{background:none;border-color:var(--lt-line);color:var(--lt-ink)}.lrn .fc-pile:disabled .fc-deck{opacity:.45}
+.fc{position:relative;perspective:1800px;cursor:pointer;margin:6px 4px 12px}
+.fc::before,.fc::after{content:"";position:absolute;inset:0;border-radius:18px;border:1.500px solid var(--lt-edge-soft);background:var(--lt-card);transform:rotate(1.100deg)}.fc::after{transform:rotate(-.9deg)}.fc-last::before,.fc-last::after{display:none}
+.fc-in{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;transition:transform .45s}.fc-turned .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;border:2px solid var(--c);background:var(--lt-card);box-shadow:0 10px 26px color-mix(in srgb,var(--lt-ink) 16%,transparent)}
+.fc-b{transform:rotateY(180deg);background:color-mix(in srgb,var(--c) 7%,var(--lt-card))}
+.fc header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:40px;box-sizing:border-box;padding:6px 20px;background:var(--c);color:var(--lt-white);font:700 17px/22px var(--font-body)}
+.fc header span{display:flex;align-items:center;gap:6px;flex:none}.lrn .fc header .l-mk path{stroke:var(--lt-white)}
+.fc-t{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:safe center;gap:.5em;padding:14px 34px;line-height:1.25;overflow:hidden}
+.fc-f .fc-t{font-family:var(--font-head);font-weight:800;text-align:center}.lrn .fc-t p{margin:0}.lrn .fc-b .fc-t>p:first-child{font-weight:700}
+.lrn .fc-t .fc-eg,.lrn .fc-t .fc-not{font-size:max(16px,.74em);line-height:1.35}.fc-t ol{margin:0;padding-left:1.3em;list-style:decimal}.fc-t li{margin-bottom:.3em}
+.lrn .fc-t mark{background:var(--card-mark);box-shadow:none;padding:0 .14em}
+.fc-foot{grid-area:foot;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:0 176px}.lrn .fc-you{flex:1 0 100%;margin:0;text-align:center;font-size:16px;color:var(--lt-soft)}
+.lrn .fc-foot input,.lrn .fc-foot textarea{flex:1;min-width:0;height:52px;box-sizing:border-box;font:400 18px/1.4 var(--font-body);padding:11px 14px;border:1.500px solid var(--lt-edge);border-radius:12px;resize:none;text-align:left}
+.lrn #turn{flex:none;min-height:52px;display:flex;align-items:center;gap:10px}#turn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
+.fc-foot.fc-long{align-items:center}.lrn .fc-long textarea{height:88px;line-height:22px;padding-block:9px;font-size:17px;overflow:auto}
+.fc-end{flex:1;display:flex;flex-direction:column;max-width:900px;width:100%;margin:0 auto}.fc-piles{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:6px 0 18px}
+.lrn .fc-end .fc-pile{border-style:solid;border-color:var(--lt-line);padding:22px;font-size:20px}
+.fc-end ul{margin:0;padding:0;list-style:none}.lrn .fc-end .l-acts{margin:0 0 18px}.fc-end li{border-left:6px solid var(--c);padding:7px 14px;margin-bottom:6px;background:var(--lt-mist);border-radius:4px 10px 10px 4px}
+@media(prefers-reduced-motion:reduce){.fc-in{transition:none}}
+@media(max-width:1080px){.fc-cols{flex-wrap:wrap}.fc-cols section{flex-basis:300px}}
+@media(max-width:860px){.fc-top{flex-wrap:wrap}.fc-play{grid-template:"bar bar" auto "card card" minmax(260px,1fr) "foot foot" auto "no yes" auto/1fr 1fr;gap:12px}.fc-foot{margin:0}.fc-t{padding:12px 18px}.fc-t li{margin-bottom:.15em}.lrn .fc-long textarea{flex:1 0 100%;height:110px}.lrn .l-top:has(~.fc-set,~.fc-play,~.fc-end) h1 span{display:inline;margin-left:8px}.lrn .fc-play .fc-pile{flex-direction:row;gap:10px;font-size:16px;min-height:62px}.lrn .fc-play .fc-pile .fc-deck{width:44px;height:32px}.lrn .fc-play .fc-pile .fc-deck b{font-size:18px}.fc-bar{flex-wrap:wrap;gap:8px 12px;justify-content:space-between}.fc-bar p{order:4}.fc-bar i{order:5}.lrn .l-top:has(~.fc-set,~.fc-play,~.fc-end) .l-seg button{padding-inline:10px;white-space:nowrap}.lrn .fc-end .fc-pile{padding:14px 6px;font-size:17px}}
+@media(max-height:690px){.lrn .fc-cols .fc-idea{margin-bottom:5px}.fc-top{margin-bottom:8px}}
+.lrn .l-eg{display:block;color:var(--lt-soft)}
