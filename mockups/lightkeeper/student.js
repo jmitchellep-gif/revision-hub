@@ -203,7 +203,8 @@ if(S&&TOP){
 }
 
 /* ---- the Demo button and panel (top window only) ---- */
-if(!TOP||window.LK_DEMO_NOBAR)return;
+/* not on pages opened with the story off (from the student dashboard): its students are the story's */
+if(!TOP||window.LK_DEMO_NOBAR||get("lk-game")==="off")return;
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* links are relative to this script's folder, so pages in subfolders (topic/...) still work */
 const HERE=(SRC||location.pathname).replace(/[^/]*$/,"");
