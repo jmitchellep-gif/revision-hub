@@ -683,5 +683,13 @@
   "earlier": {
    "IG-PH-1P-2306-R-Q6a": "the battery, switch, variable resistor and 60 Ω resistor in series, the ammeter in series with the resistor and the voltmeter in parallel with the 60 Ω resistor"
   }
+ },
+ "IG-PH-1P-2301-R-Q9b": {
+  "ms": [
+   "alpha: crosses for 10 cm of air, 2 cm of aluminium and 10 cm of lead (1)",
+   "beta: crosses for 2 cm of aluminium and 10 cm of lead (1)",
+   "gamma: a cross for 10 cm of lead only (1)"
+  ],
+  "john": "John 25 Dec: 10 cm of lead is expected to stop gamma, so gamma gets a cross for lead"
  }
 }

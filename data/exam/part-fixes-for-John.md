@@ -70,6 +70,6 @@ These parts were held back. They are now on the website, fixed by hand in `data/
 
 - **IG-PH-1P-2001-Q6, IG-PH-1P-2011-R-Q10bi, IG-PH-1P-2011-R-Q10bii**: their pictures need recutting (brief: project files revision-hub/exam-practice/figure-recut-3.md).
 - **IG-PH-1P-2101-R-Q12aii**: draws a voltmeter on the circuit the student drew from scratch in part (a)(i), so there is no picture to draw on.
-- **IG-PH-1P-2301-R-Q9b** (crosses for which radiation can't get through 10 cm of air, 2 cm of aluminium and 10 cm of lead): the scheme's grid is lost and the gamma row through 10 cm of lead could be marked either way.
+- **IG-PH-1P-2301-R-Q9b**: settled by John (25 Dec): 10 cm of lead stops gamma, so gamma gets a cross for lead. Now on the website.
 - **IG-PH-1P-2406-Q4a** (energy stores of a collapsing nebula): the scheme's tick for the chemical store row is lost.
 - **IG-PH-1P-2506-R-Q4aii** (conduction method, 5 marks): the scheme says "any four from" but the part is worth 5 marks.
