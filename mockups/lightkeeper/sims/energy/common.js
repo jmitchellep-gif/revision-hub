@@ -1,7 +1,11 @@
 /* Energy Lab: what its sections share. Load after waves/common.js, which has the drawing helpers (LT colours, stShape, wvLine, wvArrow2, ltMeter) and the narrow list on the left. */
 const NC = {grav:C.sky, kin:C.yellow, ela:C.purple, che:'#7fd0a8', the:C.orange, mag:'#c9b6ff', use:C.sky, bad:C.orange, tot:'#eef4f6'};
 /* a picture drawn in a space w by h, scaled to fit the box r; bg(k, X0, X1, Y1) paints behind it out to the edges */
-function enFit(r, w, h, bg, draw){ const k = Math.min(r.w/w, r.h/h), ox = (r.w - w*k)/2, oy = (r.h - h*k)/2; ctx.save(); rr(r.x, r.y, r.w, r.h, 8); ctx.clip(); ctx.fillStyle = '#0c1a28'; ctx.fillRect(r.x, r.y, r.w, r.h); ctx.translate(r.x + ox, r.y + oy); ctx.scale(k, k); if(bg) bg(-ox/k, w + ox/k, -oy/k, h + oy/k); draw(k); ctx.restore(); }
+function enFit(r, w, h, bg, draw){ const F = r.full || r, k = Math.min(r.w/w, r.h/h), ox = r.x + (r.w - w*k)/2, oy = r.y + (r.h - h*k)/2; ctx.save(); rr(F.x, F.y, F.w, F.h, 8); ctx.clip(); ctx.fillStyle = '#0c1a28'; ctx.fillRect(F.x, F.y, F.w, F.h); ctx.translate(ox, oy); ctx.scale(k, k); if(bg) bg((F.x - ox)/k, (F.x + F.w - ox)/k, (F.y - oy)/k, (F.y + F.h - oy)/k); draw(k); ctx.restore(); }
+/* the bench of a simulation: one picture fills it. f: how much of the width the scene needs beside the graph (1: no graph); fh: its share of the height on a phone; row: a row of readings under the picture. Returns a (the scene, with the picture painted out to the edges), b (the graph) and v (the row) */
+function enBench(f, fh, row){ const B = labDrawn(); labBench(B); const low = row ? 62 : 0, h = B - low - (row ? 10 : 6), v = {x:8, y:h + 4, w:W - 16, h:low}; if(ePhone() && f < 1){ const p = Math.round(h*fh), F = {x:0, y:0, w:W, h:p}; return [{x:8, y:8, w:W - 16, h:p - 16, full:F}, {x:8, y:p + 6, w:W - 16, h:h - p - 8}, v]; } const F = {x:0, y:0, w:W, h}, w = Math.round(W*f); return [{x:8, y:8, w:w - 16, h:h - 16, full:F}, {x:w, y:10, w:W - w - 10, h:h - 20}, v]; }
+/* the dark board behind a graph, with a few words at the top if it needs them */
+function enBoard(b, t){ rr(b.x, b.y, b.w, b.h, 8); ctx.fillStyle = 'rgba(8,18,28,.86)'; ctx.fill(); if(t) txt(t, b.x + b.w/2, b.y + 17, {size:16, w:750, align:'center', color:'#e6f0f3'}); const q = t ? 24 : 4; return {x:b.x + 6, y:b.y + q, w:b.w - 12, h:b.h - q - 4}; }
 /* text inside a scaled picture that is never smaller than 15 px on the screen */
 const enTxt = (t, x, y, k, o = {}) => txt(t, x, y, Object.assign({size:Math.max(15, 15/Math.min(1, k))/(k > 1 ? Math.min(k, 1.12) : 1), w:750, color:'#fff'}, o));
 /* round values so that what is shown adds up to the total shown */
@@ -41,3 +45,12 @@ const wkN = v => wvN(+(+v).toFixed(2));
 /* rows of name and value down a panel */
 function enRows(b, L){ const n = L.length; L.forEach(([t, v, c, big], i) => { const y = b.y + 26 + (b.h - 26)*(i + .5)/n; txt(t, b.x + b.w/2, y - (big ? 21 : 13), {size:15, w:700, align:'center', color:'#c3d3da'}); txt(v, b.x + b.w/2, y + 12, {size:big ? 30 : 20, w:800, align:'center', color:c}); if(i) wvLine([[b.x + 18, y - (b.h - 26)/n/2], [b.x + b.w - 18, y - (b.h - 26)/n/2]], 'rgba(159,195,208,.25)', 1); }); }
 function stMan(x, g, o = {}){ ctx.save(); ctx.translate(x, g); if(o.flip) ctx.scale(-1, 1); wvLine([[-4, -24], [-6, 0]], LT.ink, 6); wvLine([[4, -24], [7, 0]], LT.ink, 6); rr(-9, -62, 18, 40, 7); stShape(LT.amber); dot(0, -74, 11, LT.shade, LT.ink, 2.2); wvLine([[4, -54], o.hand || [22, -50]], LT.ink, 5); ctx.restore(); }
+/* small drawings for the information cards. nBox: a named box; nBar: a bar with its name under it; nDn: a small arrow down */
+const nBox = (x, y, w, t, c, h = 30) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#0c1a28" stroke="${c}" stroke-width="2"/>` + wbT(x + w/2, y + h/2 + 6, t);
+const nBar = (x, y0, h, w, c, t) => `<rect x="${x - w/2}" y="${y0 - h}" width="${w}" height="${h}" fill="${c}"/>` + (t ? wbT(x, y0 + 18, t) : '');
+const nDn = (x, y, h = 12) => wbA(x, y, x, y + h + 6, '#dbe7ec'), nMan = (x, y, c = '#E69F00') => `<circle cx="${x}" cy="${y - 34}" r="6" fill="#f8e8d0"/><path d="M${x} ${y - 28}v16M${x} ${y - 12}l-6 12M${x} ${y - 12}l6 12M${x} ${y - 24}l10 6" stroke="${c}" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+const nLine = (x0, y0, x1, y1, c = '#dbe7ec', w = 2, d = '') => `<path d="M${x0} ${y0}L${x1} ${y1}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}/>`, nRect = (x, y, w, h, c, s = 'none') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}" stroke="${s}" stroke-width="2"/>`;
+/* the drawing of card n of a set, for a Learn pop-up */
+const nPic = (L, n) => `<div class="wbpic">${L[n - 1][2]}</div>`;
+/* a number and its unit never split */
+const nUn = s => s.replace(/(\d) (?=(J|N|N\/kg|kg|m|m\/s|s|W|kW|kJ|cm|squares?)\b)/g, '$1\u00a0');
