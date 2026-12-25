@@ -32,7 +32,7 @@ Each big moment leaves something behind for good (John: "something should stay")
 | 5 | Doors open | After launch, the first topic finished (every star in it lit) | The doors stay open (John), and the galaxy stays in full colour | Vincent van Gogh, letter 638 (1888), museum translation. Checked |
 | 6 | Core ignites | All 15 core skill stars at Main-sequence | The core stays bright gold, and its warm light fills the deck | Marie Curie, *Pierre Curie* (1923), ch. V, "a preoccupation as complete as that of a dream". Checked (Gutenberg 69617); a different passage from the Curie notebook artefact's |
 | 7 | Every star lit | Every topic star and core star at 5 or more out of 10 | Distant galaxies appear in the black space around ours | Jocelyn Bell Burnell, Euroscience Open Forum (2012). Checked (Irish Times) |
-| 8 | Every star at Main-sequence | Every topic star and core star at 9 or more out of 10 | Those galaxies come into full colour, like Webb's deep field, and stay as the view | Richard Feynman, *The Feynman Lectures on Physics* (1963), Vol. I, ch. 3, footnote. Wording still to check by eye: [Caltech page](https://www.feynmanlectures.caltech.edu/I_03.html) blocks automated reading |
+| 8 | Every star at Main-sequence | Every topic star and core star at 9 or more out of 10 | Those galaxies come into full colour, like Webb's deep field, and stay as the view | Richard Feynman, *The Feynman Lectures on Physics* (1963), Vol. I, ch. 3, footnote: "Poets say science takes away from the beauty of the stars—mere globs of gas atoms. Nothing is “mere.” I too can see the stars on a desert night, and feel them. But do I see less or more? … A vast pattern—of which I am a part—perhaps my stuff was belched from some forgotten star, as one is belching there. … It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!" Checked 25 Dec against the [Caltech page](https://www.feynmanlectures.caltech.edu/I_03.html) (John pasted it). **Ours:** which three passages, joined by ellipses |
 
 - **Triggers:** proposed by the coordinator; John said "I like these proposals" and asked for clear criteria, which these are. **Ours:** dropping the topic review from the doors (it used to be "every star in one topic lit and its review passed"). John was told and hasn't commented.
 - **What stays:** proposed by the coordinator, John agreed ("I think I like these proposals"). The look goes to ChatGPT.
@@ -111,7 +111,7 @@ All rewards live in one Collection that students can open at any time: artefacts
 
 ## Still to settle
 
-- Tsiolkovsky's wording (a checked translation), and Feynman's by eye.
+- Tsiolkovsky's wording (a checked translation).
 - The look of the quote cards, the engraving on the deck and the Collection: brief for ChatGPT, `design-collaboration/briefs/2026-12-25-quote-cards-claude.md`.
 - Pictures for the space images and rocketry cards (`docs/IMAGES-TO-REPLACE.md`).
 - The Clarke line above the rocketry shelf: wording unverified, off the site.

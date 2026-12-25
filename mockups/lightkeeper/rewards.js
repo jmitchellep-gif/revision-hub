@@ -28,9 +28,10 @@ window.LK_QUOTES={
  "all-lit":{q:"There is stardust in your veins, we are literally, ultimately children of the stars.",
   who:"Jocelyn Bell Burnell",src:"Euroscience Open Forum, Dublin, 2012",img:"img/quotes/qc-sagan-casa.jpg",credit:"Photo: Cassiopeia A, NASA/JPL-Caltech, false colour, public domain",ok:true,
   checked:"Irish Times, 16 Jul 2012, \"The secret is in the stars\""},
- "all-main":{q:"Poets say science takes away from the beauty of the stars, mere globs of gas atoms. Nothing is \u2018mere\u2019. I too can see the stars on a desert night, and feel them. But do I see less or more?",
+ "all-main":{q:"Poets say science takes away from the beauty of the stars\u2014mere globs of gas atoms. Nothing is \u201cmere.\u201d I too can see the stars on a desert night, and feel them. But do I see less or more? \u2026 A vast pattern\u2014of which I am a part\u2014perhaps my stuff was belched from some forgotten star, as one is belching there. \u2026 It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!",
   who:"Richard Feynman",src:"The Feynman Lectures on Physics, 1963",img:"img/quotes/qc-feynman.jpg",credit:"Photo: Los Alamos National Laboratory, public domain",ok:true,
-  check:"Vol. I, ch. 3, footnote 1. Located; the Caltech page blocks automated reading, so the wording still needs a check by eye: https://www.feynmanlectures.caltech.edu/I_03.html"}
+  checked:"Vol. I, ch. 3, footnote 1, word for word from the Caltech page (John pasted the whole footnote, 25 Dec): https://www.feynmanlectures.caltech.edu/I_03.html",
+  cut:"Ours: three passages of the footnote joined by ellipses; US spelling \"marvelous\" as printed"}
 };
 
 const TOPIC=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"];
