@@ -3,6 +3,8 @@
 const { chromium } = require('playwright'), assert = require('assert');
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(), errs = [];
+  /* story mode has its own test (story.test.js); here the website is as the school has it until that's turned on (STORY_LIVE in live.js) */
+  await p.context().route('**/lightkeeper/live.js*', async r => { const x = await r.fetch(), t = await x.text(), off = t.replace('(STORY_LIVE || m.origin === location.origin)', 'false'); assert.notEqual(off, t); await r.fulfill({ response: x, body: off }); });
   p.on('dialog', d => d.accept());
   p.on('pageerror', e => errs.push(e.message));
   const S = 'http://localhost:8123/', L = S + 'mockups/lightkeeper/', f = () => p.frame({ name: 'cosmos-frame' }), W = t => p.waitForTimeout(t);
@@ -19,7 +21,7 @@ const { chromium } = require('playwright'), assert = require('assert');
     await f().click('[data-commit]'); await W(300);
     for (let i = 0; i < 3; i++) { const d = await f().$('[data-done]'); if (d) await d.click(); await W(200); }
   });
-  assert.equal(r.length, 1); assert.equal(r[0].what, 'Exam question'); assert.ok(Math.abs(r[0].done - Date.now()) < 20000); ok('one exam part saves one row');
+  assert.deepEqual(r.map(x => x.what), ['Exam question', 'Lost marks']); assert.ok(Math.abs(r[0].done - Date.now()) < 20000); ok('one exam part saves one row, and one for the reason the website worked out');
 
   // the pages' own way of saving, with and without an id and time
   const add = (page, star, kind, extra) => f().evaluate(([k, x]) => { const a = JSON.parse(localStorage.getItem(k) || '[]'); a.push(x); localStorage.setItem(k, JSON.stringify(a)); }, ['lk-' + page + '-results', Object.assign({ star, kind, got: 3, of: 4, auto: true, date: '22 Dec' }, extra)]);

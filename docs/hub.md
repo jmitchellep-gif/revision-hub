@@ -175,7 +175,19 @@ It no longer asks for Drive access, because the labs now come from the website.
 - **Planner and half-finished quizzes:** kept in one row for each student in a tab called `Planner`, at most once a minute and when the page is left. Only the parts that changed are sent, each with its time, so two laptops changing different things keep both, and for the same thing the newest wins. The answer being typed, unfinished lessons and unfinished papers are not kept. **This needs the next deploy.** Until then they last while the tab is open. `keepReady` and `forgetCopies` cover it.
 - **Covered in school** (`school`, John, 25 Dec) is one of the planner's parts: `{"3": {from: "2026-11-03", to: "2026-12-10", ideas: {"S22": "2026-11-05"}}}`, by topic. `to` means finished, and is empty when they don't know the day; `ideas` are the key ideas ticked while it is part-way, with the day each was ticked. It never touches a star, mark or rating. Like the planner, it needs the next deploy to last between visits.
 - Everything the website opens stays in the same tab, because a new tab is outside the hub and can't save. Videos still open their own.
-- The course comes from the Sheet, so it can't be changed there. There is no Story switch, because the story pages are still made up.
+- The course comes from the Sheet, so it can't be changed there. The Story switch is there once story mode can run (next section).
+
+## Story mode
+
+The story pages (Home, rocket, launch, moments, map, star chart, Collection) run on the signed-in student's own saved work. `mockups/lightkeeper/story-live.js` fills `LK_STUDENT`, in the shape `student.js` makes for the made-up students, from what the Sheet has: stars, core skills, labs, exam marks, next steps (chosen by `CosmosStars.nextSteps`) and rocket parts. No page needed its own version.
+
+- **On to start with** (John), and the student can turn it off from either Home. The choice is saved on their profile and kept between visits. Story on: `home-7.html` is Home. Story off: the student site's dashboard.
+- **What is kept besides results:** things that happen once, such as the launch, the shutters, each tool first used and each moment seen. Each is its own part in the `Planner` tab (`storylaunched`, `storyusecalc`, `storymomentopening` and so on, with the time), and none is ever taken back, so an old laptop can't undo a launch. `storyseen` is the stage each star had when the map was last seen.
+- **Rocket parts** come from saved work where there is some: target grade, course, every star rated, test dates, a lab check, an exam question, a check, a core skill, revision times. The rest are built the first time the tool is used. The launch is only saved with all 15 parts and 15 lit stars.
+- **No change to the Google script.** It needs the `Planner` tab, so it can only start after the update that adds it.
+- **Turned off at the school for now.** `STORY_LIVE` in `live.js` is false, so only the try-it page has it. Setting it to true and pushing starts it at the school, with no deploy.
+- Drives after the launch follow the draft rules in `docs/rocket-plan.md`.
+- Test: `node hub/test/story.test.js`.
 
 ## Bringing back missed questions
 
@@ -206,5 +218,5 @@ Fri 25 Dec 2026, by John: version 8 live, and the same test with group saving. L
 - **Tried on Google only by the speed test so far:** Feedback, finished lessons, exam parts in papers, answers, reasons for lost marks, corrections still to do and core skill stars. Each needs one try as a made-up student on the live link.
 - **When `FORMAT` in `Code.js` changes, run `forgetCopies` straight after deploying** (script editor, choose it in the list at the top, Run): copies made between loading and deploying can miss work saved in between.
 - **Going back to version 7** is safe for marks and stages, but not tidy: it would show lessons and lost-marks rows as empty results, and send students' own saved answers to their page and the teacher view. Better to fix and deploy again.
-- The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the student site's Home.
+- Story mode at the school: built and tested on the try-it page, off at the school until `STORY_LIVE` is true ("Story mode").
 - Teachers can't yet read or change marks on students' written answers.

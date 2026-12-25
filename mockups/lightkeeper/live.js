@@ -63,7 +63,9 @@
   /** Work out what a page just changed, queue it, and return the value to store. */
   function notice(k, old, v) {
     var ev = [], skew = (meta() || {}).skew || 0, t = Date.now() + skew;
-    if (k === 'lk-game' && window.COSMOS_DASHBOARD) return v;      // the student site is story off for now, and that isn't the student's own choice
+    if (k === 'lk-game' && window.COSMOS_DASHBOARD) return canStory() ? old || 'on' : v;      // the dashboard is always drawn with the story off, and that isn't the student's own choice: its switch calls setStory
+    if (k === 'lk-moments') { var seen = parse(v, {}).seen || {}; Object.keys(seen).forEach(function (m) { note('moment' + m.replace(/-/g, '')); }); return v; }
+    if (k === 'lk-map-seen' && canStory() && v !== old) keepPlan({ storyseen: parse(v, {}) });      // so a star that rises is shown on the map at the next visit
     if (k === 'lk-rate5' && window.COSMOS_DASHBOARD && !H.skills) {      // it writes the spec points alone, so the skill points stay as they are, unless hub.js is passing them on
       var kept = parse(old, {}), said = parse(v, {});
       [said, kept].forEach(function (o, i) { Object.keys(o).forEach(function (p) { if (/^S/.test(p)) { if (i) said[p] = o[p]; else delete said[p]; } }); });
@@ -201,6 +203,21 @@
     put({ id: uid(), t: t, type: 'kept', keep: JSON.stringify(parts) }); show(); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin);
   }
 
+  /* ---- story mode: the story pages (story-live.js) on this student's own work, once the script can keep what they need ---- */
+  /** false = only on the try-it page, whose Sheet is made up. Set to true to let it start at the school. */
+  var STORY_LIVE = false, STORY = /\/lightkeeper\/(home-7|rocket|moment|map|chart|artefact|book-open)\.html$/, MOMENTS = ['opening', 'first-star', 'rocket-built', 'launch', 'doors', 'core', 'all-lit', 'all-main'];
+  function canStory() { var m = meta(); return !!m && !!m.keeps && (STORY_LIVE || m.origin === location.origin); }
+  function storyOn() { return canStory() && raw.get('hub:lk-game') !== 'off'; }
+  /** Story on or off, from the dashboard's switch: saved, then the Home that goes with it. The story Home's own switch writes lk-game. */
+  function setStory(on) {
+    var m = meta(); if (!canStory()) return; raw.set('hub:lk-game', on ? 'on' : 'off');
+    if (!m.student.readOnly) { put({ id: uid(), t: Date.now() + (m.skew || 0), type: 'profile', story: !!on }); show(); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin); }
+    location.href = on ? HERE + 'home-7.html' : HOME;
+  }
+  /** Things that happen once: the launch, the shutters, a tool used, a moment seen. Each is a part of its own in the Planner tab (story and its name), so two laptops never undo each other's. */
+  function facts() { return raw.json('hub:lk-story', {}); }
+  function note(name) { var f = facts(), p = {}; if (!canStory() || f[name] || !/^[a-z]{1,15}$/.test(name)) return; f[name] = p['story' + name] = Date.now() + (meta().skew || 0); raw.set('hub:lk-story', JSON.stringify(f)); keepPlan(p); }
+
   /** One save at a time: whatever is added meanwhile goes together in the next. Another tab's work is left to that tab unless it's been waiting a minute. */
   function send() {
     if (window !== top_) return;
@@ -288,6 +305,11 @@
     var kept = d.kept || {}, v = Object.assign({}, kept.v), when = Object.assign({}, kept.t), at = raw.json('hub:cs-kept-at', {}), newer = raw.json('hub:cs-kept', {});
     list('queue').forEach(function (e) { if (e.type === 'kept') { var o = parse(e.keep, {}); Object.keys(o).forEach(function (k) { if (!(when[k] > e.t)) { v[k] = o[k]; when[k] = e.t; } }); } });
     Object.keys(when).forEach(function (k) { if (when[k] > (at[k] || 0)) { newer[k] = v[k] === undefined ? null : v[k]; at[k] = when[k]; } });
+    if (d.kept) {
+      var told = other ? {} : facts(), seen = {}; Object.keys(v).forEach(function (k) { if (/^story[a-z]+$/.test(k) && Number(v[k]) > 0) told[k.slice(5)] = Number(v[k]); });
+      raw.set('hub:lk-story', JSON.stringify(told)); MOMENTS.forEach(function (m) { var at = told['moment' + m.replace(/-/g, '')]; if (at) seen[m] = new Date(at).toISOString().slice(0, 10); }); raw.set('hub:lk-moments', JSON.stringify({ s: 'hub', seen: seen }));
+      if (v.storyseen && typeof v.storyseen === 'object') { var last = {}; Object.keys(v.storyseen).forEach(function (s) { if (/^S\d+$/.test(s)) last[s] = Number(v.storyseen[s]) || 0; }); raw.set('hub:lk-map-seen', JSON.stringify(last)); }
+    }
     raw.set('hub:cs-kept', JSON.stringify(newer)); raw.set('hub:cs-kept-at', JSON.stringify(at));
     var rate = d.ratings, res = d.results.concat(d.aside), off = d.off || {}, skills = (d.skills || []).slice(), core = d.core.slice(), st = d.student, have = {}, tests = {};
     d.tests.forEach(function (x) { tests[x.id] = x; });
@@ -377,12 +399,17 @@
   var MADE_UP = /\/(home-7|home-plain|index|planner|rocket|moment|task-demo|map|artefact|book-open|quote-cards|finished-arms)\.html$/;
   function boot() {
     if (!meta()) return;
-    if (/\/mockups\/lightkeeper\/[^/]*$/.test(location.pathname) && MADE_UP.test(location.pathname)) { location.replace(HOME); return; }
+    var story = storyOn();
+    if (/\/mockups\/lightkeeper\/[^/]*$/.test(location.pathname) && MADE_UP.test(location.pathname) && !(story && STORY.test(location.pathname))) { location.replace(HOME + (/planner\.html$/.test(location.pathname) ? '#plan' : '')); return; }
+    if (story && window === top_ && /\/student\/(dashboard|index)\.html$/.test(location.pathname)) {      // with the story on, Home is the story's
+      var toStory = function () { if (storyOn() && /^(#(home)?)?$/.test(location.hash)) location.replace(HERE + 'home-7.html'); };
+      window.addEventListener('hashchange', toStory); toStory();
+    }
     if (/\/skills\/[^/]*$/.test(location.pathname) && !/[?&]who=/.test(location.search)) history.replaceState(null, '', location.pathname + location.search + (location.search ? '&' : '?') + 'who=hub' + location.hash);     // results there are kept with a name
     if (!window.LK_STARS_ALL) return;
     var d = read();
     window.LK_ROUTE = d.student.route; window.LK_STARS = d.stars;
-    window.LK_STUDENT = { id: 'hub', students: {}, order: [], mod: {}, student: { name: d.student.name, cls: d.student.cls, target: d.target == null ? '–' : d.target }, launched: false, shutters: false, core: { mk: [0, 0, 0, 0], level: 0 } };
+    window.LK_STUDENT = { id: 'hub', students: {}, order: [], mod: {}, student: { name: d.student.name, cls: d.student.cls, target: d.target == null ? '–' : d.target }, launched: false, shutters: false, core: { mk: [0, 0, 0, 0], level: 0 }, used: function (k) { note('use' + k); } };
     if (window.LK && LK.points) {
       if (d.student.route === '4SD0') LK.points = LK.points.filter(function (p) { return !p.route; });
       var starOf = {}, now = Date.now();
@@ -399,17 +426,19 @@
       (LK.sims || []).forEach(function (x) { x.best = null; x.tries = 0; x.last = null; });
       (LK.missions || []).forEach(function (x) { x.got = null; });
     }
-    if (raw.get('hub:lk-map-seen') == null) { var seen = {}; d.stars.forEach(function (s) { seen[s.id] = d.state[s.id].stage; }); raw.set('hub:lk-map-seen', JSON.stringify(seen)); }
-    // the star chart opens a topic page in the whole browser window; keep it inside the hub
-    if (/\/chart\.html$/.test(location.pathname) && window.LK_TOPIC_PAGE) {
+    if (raw.get('hub:lk-map-seen') == null) { var seen = {}; d.stars.forEach(function (s) { seen[s.id] = d.state[s.id].stage; }); raw.set('hub:lk-map-seen', JSON.stringify(seen)); if (story) keepPlan({ storyseen: seen }); }
+    // the star chart and the map open a topic page in the whole browser window; keep it inside the hub
+    if (/\/(chart|map)\.html$/.test(location.pathname) && window.LK_TOPIC_PAGE) {
       var page = window.LK_TOPIC_PAGE;
-      window.LK_TOPIC_PAGE = function (id) { var u = page(id); if (u) location.href = u; return null; };
-      document.addEventListener('DOMContentLoaded', function () {
-        var a = document.createElement('a'); a.href = HOME; a.textContent = 'Home';
+      window.LK_TOPIC_PAGE = function (id) { var u = page(id); if (u) top_.location.href = new URL(u, location.href).href; return null; };
+      if (window === top_) window.addEventListener('hashchange', function () { var t = (location.hash.match(/^#realm-(\d)$/) || [])[1], p = t && (window.LK_TOPIC_PAGES || {})[t]; if (p) location.href = 'topic/' + p + '.html'; });
+      if (window === top_) document.addEventListener('DOMContentLoaded', function () {
+        var a = document.createElement('a'); a.href = story ? 'home-7.html' : HOME; a.textContent = 'Home';
         a.style.cssText = 'position:fixed;left:16px;top:16px;z-index:50;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--change-edge);background:var(--change);color:var(--ink);font:700 16px var(--font-body);text-decoration:none';
         document.body.appendChild(a);
       });
     }
+    if (story && STORY.test(location.pathname)) document.write('<script src="' + HERE + 'story-live.js"><\/script>');
     if (/\/topic\//.test(location.pathname)) document.addEventListener('DOMContentLoaded', function () { topicPage(d); });
   }
 
@@ -458,6 +487,7 @@
     return { WHO: who, ORDER: [], build: function () { return null; } };
   } });
 
-  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
+  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: HOME, status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
+  if (STORY.test(location.pathname)) document.write((window.LK_STARS_ALL ? '' : '<script src="' + HERE + 'stars.js"><\/script>') + '<script src="' + HERE + 'skill-stars.js"><\/script>');
   document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
 })();
