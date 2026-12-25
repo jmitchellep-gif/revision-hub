@@ -73,13 +73,14 @@ window.GalaxyMap = (function () {
     var bx0 = Math.min.apply(null, xs) - 70, bx1 = Math.max.apply(null, xs) + 70, by0 = Math.min.apply(null, ys) - 50, by1 = Math.max.apply(null, ys) + 50;
     var s = Math.min(W / (bx1 - bx0), H / (by1 - by0)), ox = W / 2 - (bx0 + bx1) / 2 * s, oy = H / 2 - (by0 + by1) / 2 * s;
     var P = function (x, y) { return [ox + x * s, oy + y * s]; }, R = Math.max(4.5, Math.min(6.5, s * 3.6)), links = [];
-    /* a chosen topic: the galaxy turns so its arm stands upright, outer end at the top, and zooms in on it, room left either side for
+    /* a chosen topic: the galaxy turns so its arm stands upright, first key idea at the top, and zooms in on it, room left either side for
        the names of its key ideas; the other arms stay in view, faded */
     var FT = /^[1-8]$/.test(String(view.topic || '')) ? String(view.topic) : '', TF = null, sk = s;
     if (FT) { var fT = (data.topics || []).filter(function (T) { return String(T.t) === FT; })[0], fp = fT ? fT.ideas.map(function (x) { return XY[x.id]; }).filter(Boolean) : [];
       if (fp.length > 1) { fp.sort(function (a, b) { return a[2] - b[2]; });
         var fcx = 0, fcy = 0; fp.forEach(function (q) { fcx += q[0] / fp.length; fcy += q[1] / fp.length; });
-        var th = -Math.PI / 2 - Math.atan2(fp[fp.length - 1][1] - fp[0][1], fp[fp.length - 1][0] - fp[0][0]), co = Math.cos(th), si = Math.sin(th), rx0 = 1e9, rx1 = -1e9, ry0 = 1e9, ry1 = -1e9;
+        /* the arm runs down the page, first key idea at the top, as it is read (John, 25 Dec) */
+        var th = Math.PI / 2 - Math.atan2(fp[fp.length - 1][1] - fp[0][1], fp[fp.length - 1][0] - fp[0][0]), co = Math.cos(th), si = Math.sin(th), rx0 = 1e9, rx1 = -1e9, ry0 = 1e9, ry1 = -1e9;
         fp.forEach(function (q) { var dx = q[0] - fcx, dy = q[1] - fcy, rx = dx * co - dy * si, ry = dx * si + dy * co; rx0 = Math.min(rx0, rx); rx1 = Math.max(rx1, rx); ry0 = Math.min(ry0, ry); ry1 = Math.max(ry1, ry); });
         var k = Math.min((H - 60 - 150) / Math.max(1, ry1 - ry0), (W - 2 * 270) / Math.max(1, rx1 - rx0), s * 2.6), hc = (H - 60) / 2 + 18 - (ry0 + ry1) / 2 * k, wc = W / 2 - (rx0 + rx1) / 2 * k;
         TF = { cx: fcx, cy: fcy, th: th, k: k, wc: wc, hc: hc }; sk = k;
@@ -99,11 +100,11 @@ window.GalaxyMap = (function () {
     var SQ = {}, ids = Object.keys(XY); ids.forEach(function (k) { SQ[k] = P(XY[k][0], XY[k][1]); });
     for (var pass = 0; pass < 3; pass++) for (var i = 0; i < ids.length; i++) for (var j = i + 1; j < ids.length; j++) { var A = SQ[ids[i]], B = SQ[ids[j]], dx = B[0] - A[0], dy = B[1] - A[1], dd = Math.hypot(dx, dy) || .01, need = 2 * R + 6; if (dd < need) { var u = (need - dd) / 2 / dd; A[0] -= dx * u; A[1] -= dy * u; B[0] += dx * u; B[1] += dy * u; } }
     (data.topics || []).forEach(function (T) {
-      T.ideas.forEach(function (x) { var p = XY[x.id]; if (!p) return; var q = SQ[x.id]; MK.push([q[0], q[1], R, x.state, x.due, String(T.t)]); links.push('<a class="gm-p" href="#map/' + T.t + '/' + x.id + '" data-id="' + x.id + '" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" tabindex="-1" aria-label="' + esc(x.name) + '"></a>'); });
+      T.ideas.forEach(function (x) { var p = XY[x.id]; if (!p) return; var q = SQ[x.id]; MK.push([q[0], q[1], R, x.state, x.due, String(T.t)]); links.push('<a class="gm-p' + (FOC && String(T.t) !== FT ? ' far' : '') + '" href="#map/' + T.t + '/' + x.id + '" data-id="' + x.id + '" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" tabindex="-1" aria-label="' + esc(x.name) + '"></a>'); });
     });
     /* the core's 15 stars, in a small spiral */
     var RC = Math.max(4, R * .85), DC = 2 * RC + 7, cs = coreSpots(data.skills || [], DC, sk), ext = 0; cs.forEach(function (c) { ext = Math.max(ext, Math.hypot(c.px - CORE[0], c.py - CORE[1]) * sk); });
-    cs.forEach(function (c) { var q = P(c.px, c.py); c.sx = q[0]; c.sy = q[1]; MK.push([q[0], q[1], RC, c.x.state, c.x.due, 's', c.g.t]); links.push('<a class="gm-p" href="#map/' + c.g.t + '/' + c.x.id + '" data-id="' + c.x.id + '" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" tabindex="-1" aria-label="' + esc(c.x.name) + '"></a>'); });
+    cs.forEach(function (c) { var q = P(c.px, c.py); c.sx = q[0]; c.sy = q[1]; MK.push([q[0], q[1], RC, c.x.state, c.x.due, 's', c.g.t]); links.push('<a class="gm-p' + (FOC && c.g.t !== FG ? ' far' : '') + '" href="#map/' + c.g.t + '/' + c.x.id + '" data-id="' + c.x.id + '" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" tabindex="-1" aria-label="' + esc(c.x.name) + '"></a>'); });
     /* names: each core group's next to its own stretch of the spiral, each topic's at the outer end of its own arm; every name takes the
        nearest spot that covers no point and no other name */
     var cc = P(CORE[0], CORE[1]), names = [];
@@ -125,7 +126,7 @@ window.GalaxyMap = (function () {
     /* on a chosen arm every key idea is named beside its own point, so the arm reads like the list in the panel */
     var LB = FT ? fT.ideas.filter(function (x) { return SQ[x.id]; }).map(function (x) { return { x: x, q: SQ[x.id] }; }) : FG ? cs.filter(function (c) { return c.g.t === FG; }).map(function (c) { return { x: c.x, q: [c.sx, c.sy] }; }) : [];
     var lbl = LB.map(function (L) { return '<a class="gm-l' + (L.x.id === view.idea ? ' on" aria-current="true' : '') + '" href="#map/' + FOC + '/' + L.x.id + '" data-id="' + L.x.id + '">' + esc(L.x.name) + '</a>'; }).join('');
-    ov.innerHTML = links.join('') + names.map(function (n) { var T = n.T; return '<a class="gm-n' + (n.core ? ' gm-core' : '') + '" href="' + n.href + '"><b>' + esc(T.name) + '</b>' + (n.core ? ' ' : '') + '<span class="gm-cnt">' + T.strong + ' of ' + T.of + ' strong' + (T.due ? ' · <i>' + T.due + ' to review</i>' : '') + '</span>' + (n.core ? '<span class="gm-say"></span>' : '') + '</a>'; }).join('') + groups + lbl +
+    ov.innerHTML = links.join('') + names.map(function (n) { var T = n.T; return '<a class="gm-n' + (n.core ? ' gm-core' : '') + '" href="' + n.href + '"><b>' + esc(T.name) + '</b>' + (n.core ? ' ' : '') + '<span class="gm-cnt">' + T.strong + ' of ' + T.of + ' strong' + (T.due ? ' · <i>' + T.due + ' to review</i>' : '') + '</span><span class="gm-say"></span></a>'; }).join('') + groups + lbl +
       (due ? '<a class="gm-rev" href="#map/review"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + due + ' to review</a>' : '') + '<div class="gm-key">' + keyHTML(view.story) + '</div>';
     var b0 = root.getBoundingClientRect(), keyH = ov.querySelector('.gm-key').offsetHeight, rv = ov.querySelector('.gm-rev');
     var busy = []; if (rv) { var rr = rv.getBoundingClientRect(); busy.push([rr.left - b0.left - 6, rr.top - b0.top - 6, rr.width + 12, rr.height + 12]); }
@@ -135,12 +136,14 @@ window.GalaxyMap = (function () {
     /* names are placed one by one; a name pushed far from its own arm (over 50 px) goes first on a second try, if that brings every name nearer */
     var NE = [].slice.call(ov.querySelectorAll('.gm-n')), busy0 = busy.slice(), gap = [];
     var place = function (order) { busy = busy0.slice(); gap = []; order.forEach(function (i) { var el = NE[i];
-      if (names[i].core) { /* wide enough for any group's name, so it never grows over its neighbours when a group is pointed at */
-        var sy = el.querySelector('.gm-say'), mw = el.offsetWidth; el.classList.add('says'); [].forEach.call(ov.querySelectorAll('.gm-g'), function (g) { sy.textContent = g.dataset.say; mw = Math.max(mw, el.offsetWidth); }); el.classList.remove('says'); sy.textContent = ''; el.style.width = mw + 'px'; }
+      if (names[i].core) { /* wide enough for any group's name, so it never grows when a group is pointed at; the room it may grow into
+          when a core star is named ("group · star") is kept free of other names */
+        var sy = el.querySelector('.gm-say'), mw = el.offsetWidth, mr; el.classList.add('says'); [].forEach.call(ov.querySelectorAll('.gm-g'), function (g) { sy.textContent = g.dataset.say; mw = Math.max(mw, el.offsetWidth); }); mr = mw; (data.skills || []).forEach(function (g) { g.ideas.forEach(function (x) { sy.textContent = g.name + ' · ' + x.name; mr = Math.max(mr, el.offsetWidth); }); }); el.classList.remove('says'); sy.textContent = ''; el.style.minWidth = mw + 'px'; el._rw = Math.ceil(mr); }
+
       var n = names[i], w = el.offsetWidth, h = el.offsetHeight, best = null, px = -n.uy, py = n.ux;
       /* the core's name: the nearest free spot all round the core */
       /* the core's name and count: too little room beside the small spiral, so it takes the top-left corner, opposite the review link */
-      if (n.core) { el.style.left = '14px'; el.style.top = '14px'; busy.push([14, 14, w, h]); gap[i] = 0; return; }
+      if (n.core) { el.style.left = '14px'; el.style.top = '14px'; busy.push([14, 14, Math.max(w, el._rw || 0), h]); gap[i] = 0; return; }
       /* every spot round the arm's outer end, nearest first: the name sits as close to its own tip as it can without covering a point or a name,
          and a little ahead of the tip (along the arm, outwards) beats behind it */
       for (var rho = 0; rho <= 260; rho += 6) for (var th = 0; th < 32; th++) {
@@ -174,11 +177,11 @@ window.GalaxyMap = (function () {
       if (ready) {
         /* story on, before the shutters open: the galaxy is a colourless chart; its colour is kept for the moment they open */
         var BW = view.story && !view.shutters;
-        ctx.save(); if (!view.story || BW) { try { ctx.filter = BW ? 'grayscale(1) brightness(.55) contrast(1.15)' : 'saturate(.3) brightness(.62)'; } catch (e) {} }
+        ctx.save(); if (!view.story || BW) { try { ctx.filter = BW ? 'grayscale(1) brightness(.55) contrast(1.15)' : 'saturate(.34) brightness(.74)'; } catch (e) {} }
         /* behind a turned picture: the same picture, blurred and darker, filling the whole box, so no straight edge or black corner shows */
         if (TF) { ctx.save(); try { ctx.filter = 'blur(14px) brightness(.5) ' + (BW ? 'grayscale(1)' : 'saturate(.7)'); } catch (e) {} var bk = Math.hypot(W, H) / Math.min(IW, IH) * 1.1; ctx.translate(W / 2, H / 2); ctx.scale(bk, bk); ctx.rotate(TF.th); ctx.translate(-IW / 2, -IH / 2); ctx.drawImage(PLATE, 0, 0, IW, IH); ctx.restore(); }
         if (TF) { ctx.translate(TF.wc, TF.hc); ctx.scale(TF.k, TF.k); ctx.rotate(TF.th); ctx.translate(-TF.cx, -TF.cy); ctx.drawImage(soft(), 0, 0, IW, IH); } else ctx.drawImage(PLATE, ox, oy, IW * s, IH * s); ctx.restore();
-        if (!view.story) { ctx.globalAlpha = .22; ctx.fillStyle = dim; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+        if (!view.story) { ctx.globalAlpha = .14; ctx.fillStyle = dim; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
       }
       /* story on: the painting's white centre would swallow the core's pale stars, so it is softened a little there, fading out
          long before the arms (no edge, nothing that reads as a shape) */
@@ -208,6 +211,11 @@ window.GalaxyMap = (function () {
     var i = all.indexOf(a); if (i < 0 || all.length < 2) return; e.preventDefault(); all[(i + d + all.length) % all.length].focus({ preventScroll: true });
   }
   document.addEventListener('keydown', keys, true);
+  /* clicking away from a chosen topic or core group (on the picture, not a star, a name or the key) goes back to the whole course */
+  var down = null; document.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY, e.target]; }, true);
+  document.addEventListener('click', function (e) { var r = e.target.closest && e.target.closest('.gm'); if (!r || e.target.closest('a,button,.gm-key')) return;
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || !(down[2].closest && down[2].closest('.gm')) || down[2].closest('a,button,.gm-key')) return;
+    if (/^#map\/(\d|s\d|review)/.test(location.hash)) location.hash = '#map'; });
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.gm a[href^="#map"]'); if (a && e.detail === 0) { var r = a.closest('.gm'); r._kf = a.getAttribute('href'); } }, true);
   /* the picture with its edges fading to clear, for turned views: its straight edges never show over the blurred copy behind it */
   var SOFT = null;
@@ -219,9 +227,31 @@ window.GalaxyMap = (function () {
   function partOf(el) { var a = el && el.closest && el.closest('.gm-p,.gm-n,.gm-g,.gm-l'); if (!a) return ''; var m = (a.getAttribute('href') || '').match(/#map\/(\w+)/); return m ? (/^s/.test(m[1]) ? 's' : m[1]) : ''; }
   function dimFor(e) { var r = e.target && e.target.closest && e.target.closest('.gm'); if (r && r._paint) r._paint(partOf(e.target)); else [].forEach.call(document.querySelectorAll('.gm'), function (g) { if (g._paint) g._paint(''); }); }
   /* pointing at a core group (or one of its stars) shows that group's name and count in the core's own name, alongside it, never in a box over the map */
-  function say(g) { var c = document.querySelector('.gm-core'); if (!c) return; var d = c.querySelector('.gm-say'), on = document.querySelector('.gm-g.on'); g = g || on; if (d) d.textContent = g ? g.dataset.say : ''; c.classList.toggle('says', !!g); [].forEach.call(document.querySelectorAll('.gm-g'), function (x) { x.classList.toggle('hot', x === g); }); }
+  /* pointing at a star names it in its own label: a topic's name shows the key idea in place of its count; the core's shows the group and the star */
+  function star(el) { var p = el && el.closest && el.closest('.gm-p,.gm-l'), m = p && (p.getAttribute('href') || '').match(/^#map\/(\w+)\/(\w+)/);
+    [].forEach.call(document.querySelectorAll('.gm-n.says:not(.gm-core)'), function (n) { n.classList.remove('says', 'wrap'); n.style.transform = ''; n.style.width = ''; var y = n.querySelector('.gm-say'); if (y) y.classList.remove('sm'); });
+    if (!m) return null; var nm = (p.matches('.gm-l') ? p.textContent : p.getAttribute('aria-label')) || '';
+    if (/^s/.test(m[1])) { var g = document.querySelector('.gm-g[href="#map/' + m[1] + '"]'); return g ? (g.getAttribute('aria-label') || '') + ' · ' + nm : nm; }
+    if (p.closest('.gm').querySelector('.gm-l')) return null; /* an opened topic already names its key ideas beside their points */
+    var n = document.querySelector('.gm-n[href="#map/' + m[1] + '"]'); if (n) { var R0 = n.getBoundingClientRect(); n.dataset.w0 = R0.width; n.dataset.h0 = R0.height; n.querySelector('.gm-say').textContent = nm; n.classList.add('says'); fit(n, p); } return null; }
+  /* a topic's name that names a long key idea grows sideways: it keeps whichever edge (left, right or centre) leaves every star, name and the key
+     uncovered; if none does, the key idea's name is set a little smaller, and failing that the name grows the way that covers least */
+  function fit(n, p) { var box = n.closest('.gm'), B = box.getBoundingClientRect(), kb = box.querySelector('.gm-key'), lim = kb ? kb.getBoundingClientRect().top : B.bottom;
+    var near = [].filter.call(box.querySelectorAll('.gm-n,.gm-rev,.gm-p'), function (o) { return o !== n; }).map(function (o) { var q = o.getBoundingClientRect(); if (o.matches('.gm-p')) { var x = q.left + q.width / 2, y = q.top + q.height / 2, own = o.getAttribute('href').split('/')[1] === n.getAttribute('href').split('/')[1]; return [x - 6, y - 6, x + 6, y + 6, o === p ? 100 : own ? 30 : 1]; } return [q.left - 2, q.top - 2, q.right + 2, q.bottom + 2, 100]; });
+    var cost = function (R, dx) { var l = R.left + dx, r = R.right + dx, c = 0; if (l < B.left + 4 || r > B.right - 4 || R.bottom > lim - 2 || R.top < B.top + 4) c += 100; near.forEach(function (q) { if (l < q[2] && q[0] < r && R.top < q[3] && q[1] < R.bottom) c += q[4]; }); return c; };
+    var sy = n.querySelector('.gm-say'), w0 = parseFloat(n.dataset.w0) || 0, h0 = parseFloat(n.dataset.h0) || 0, best = null;
+    var set = function (m) { sy.classList.toggle('sm', m > 0); n.classList.toggle('wrap', m > 1); n.style.width = ''; if (m > 1) n.style.width = Math.ceil(Math.max(w0, n.getBoundingClientRect().width / 2 + 24)) + 'px'; };
+    /* one line, one line a little smaller, then two lines; each tried in place first, then moved as little as it takes */
+    [0, 1, 2].some(function (m) { set(m); var R = n.getBoundingClientRect(), dw = Math.max(0, R.width - w0), dh = Math.max(0, R.height - h0);
+      for (var dy = -dh - 60; dy <= 60; dy += 6) for (var dx = -dw - 96; dx <= 96; dx += 6) {
+        var c = cost({ left: R.left, right: R.right, top: R.top + dy, bottom: R.bottom + dy }, dx), d = Math.hypot(Math.max(0, -dx - dw, dx), Math.max(0, -dy - dh, dy)), sc = c * 1000 + d + m * 30;
+        if (!best || sc < best[0]) best = [sc, dx, dy, m]; }
+      return best[0] < 1000; });
+    set(best[3]); n.style.transform = best[1] || best[2] ? 'translate(' + best[1].toFixed(1) + 'px,' + best[2].toFixed(1) + 'px)' : ''; }
+  function say(g, line) { var c = document.querySelector('.gm-core'); if (!c) return; var d = c.querySelector('.gm-say'), on = document.querySelector('.gm-g.on'); g = g || on; if (d) d.textContent = line || (g ? g.dataset.say : ''); c.classList.toggle('says', !!(line || g)); [].forEach.call(document.querySelectorAll('.gm-g'), function (x) { x.classList.toggle('hot', x === g); }); }
   function groupOf(el) { var g = el && el.closest && el.closest('.gm-g'); if (g) return g; var p = el && el.closest && el.closest('.gm-p'); if (!p || !/^K/.test(p.dataset.id)) return null; var t = (p.getAttribute('href').match(/#map\/(s\d)/) || [])[1]; return t ? document.querySelector('.gm-g[href="#map/' + t + '"]') : null; }
-  document.addEventListener('pointerover', function (e) { say(groupOf(e.target)); dimFor(e); });
-  document.addEventListener('focusin', function (e) { say(groupOf(e.target)); dimFor(e); });
+  document.addEventListener('pointerover', function (e) { say(groupOf(e.target), star(e.target)); dimFor(e); });
+  document.addEventListener('pointerout', function (e) { if (!e.relatedTarget) say(null, star(null)); });
+  document.addEventListener('focusin', function (e) { say(groupOf(e.target), star(e.target)); dimFor(e); });
   return { draw: draw, coreSpots: coreSpots };
 })();

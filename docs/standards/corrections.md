@@ -145,3 +145,4 @@ Claude's strands don't work on visuals, so use these to stop an old fault coming
 | R2 | Galaxy Map: the four core group areas are small to click (about 32 to 57 px across), because the core is one tight spiral (John's choice). Each star is still a target of its own. | 25 Dec |
 | R3 | Galaxy Map: zoomed into a core group, the painting is soft, because it is enlarged about four times. A larger picture of the centre would fix it. | 25 Dec |
 | R4 | Galaxy Map: on a chosen arm, a few names sit about as near a neighbouring star as their own (Electricity "Static: dangers and uses", Matter "Pressure in liquids and gases" at 1280 and 1180). | 25 Dec |
+| R5 | Galaxy Map, whole course: when a long key idea name is shown in its topic's label, the label sometimes has to cover one star of another arm while it is pointed at (about 4 to 10 of 96 stars at 1280 and 1180; never its own arm's stars or another name). | 25 Dec |
