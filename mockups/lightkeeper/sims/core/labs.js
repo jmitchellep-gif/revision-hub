@@ -151,12 +151,16 @@ function resize(){ if(!app.sim) return;
 }
 function rr(x,y,w,h,r){ r = Math.max(0, Math.min(r, w/2, h/2)); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 let figMin = 15; /* no words on a picture are smaller than this */
+/* a number below zero gets a proper minus sign, and −0 is 0 */
+const minus = s => typeof s === 'string' && /[-−]/.test(s) ? s.replace(/(^|[ (])-(?=[\d.])/g, '$1−').replace(/(^|[ (])−0(\.0+)?(?![.\d])/g, '$10$2') : Object.is(s, -0) ? 0 : s;
 function txt(s, x, y, o={}){
+  s = minus(s);
   ctx.save(); ctx.font = `${o.w||600} ${Math.max(figMin, o.size||14)}px ${FONT}`; ctx.fillStyle = o.color||C.text; ctx.textAlign = o.align||'left'; ctx.textBaseline = o.base||'middle';
   if(o.alpha!=null) ctx.globalAlpha = o.alpha; ctx.fillText(s, x, y); const w = ctx.measureText(s).width; ctx.restore(); return w;
 }
 function tw(s, size=14, w=600){ ctx.save(); ctx.font = `${w} ${Math.max(figMin, size)}px ${FONT}`; const m = ctx.measureText(s).width; ctx.restore(); return m; }
 function pill(s, x, y, o={}){
+  s = minus(s);
   const size = Math.max(figMin, Math.round((o.size||13)*1.12)), pad = o.pad||9, // v18 (item 180): stage labels a little bigger
    w = tw(s, size, o.w||650) + pad*2, h = size + 12;
   const left = o.align==='center' ? x - w/2 : o.align==='right' ? x - w : x;
@@ -364,7 +368,7 @@ function tilesHTML(key, opts, cur, cls=''){
 }
 function sliderHTML(key, name, min, max, step, val, shown, fill){
   const p = (val-min)/(max-min)*100;
-  return `<div class="ctl"><div class="ctl-row"><span class="name">${name}</span><span class="val" id="val-${key}">${shown}</span></div>
+  return `<div class="ctl"><div class="ctl-row"><span class="name">${name}</span><span class="val" id="val-${key}">${minus(shown)}</span></div>
   <input type="range" data-k="${key}" min="${min}" max="${max}" step="${step}" value="${val}" style="--p:${p}%;--fill:${fill||C.sky}" aria-label="${name}"></div>`;
 }
 const ctlHTML = (name, inner, note) => `<div class="ctl"><span class="name solo">${name}</span>${inner}${note?`<div class="note">${note}</div>`:''}</div>`;
@@ -601,7 +605,7 @@ $('#panel').addEventListener('click', e => {
 $('#panel').addEventListener('input', e => { const nm = e.target.closest('input[data-num]'); if(nm){ app.sim.act(nm.dataset.num, nm); app.sim.draw(); return; }
   const r = e.target.closest('input[type=range]'); if(!r) return;
   const k = r.dataset.k, v = +r.value; r.style.setProperty('--p', (v-r.min)/(r.max-r.min)*100 + '%');
-  const shown = app.sim.set(k, v); const el = $('#val-'+k); if(el && shown != null) el.textContent = shown; app.sim.draw(); });
+  const shown = app.sim.set(k, v); const el = $('#val-'+k); if(el && shown != null) el.textContent = minus(shown); app.sim.draw(); });
 /* v17: controls on the stage work exactly like the ones that used to be in the side panel */
 $('#ovctl').addEventListener('click', e => {
   const b = e.target.closest('[data-set],[data-act]'); if(!b || b.disabled) return; audio();
@@ -611,7 +615,7 @@ $('#ovctl').addEventListener('change', e => { const sl = e.target.closest('selec
 $('#ovctl').addEventListener('input', e => { const nm = e.target.closest('input[data-num]'); if(nm){ app.sim.act(nm.dataset.num, nm); app.sim.draw(); return; }
   const r = e.target.closest('input[type=range]'); if(!r) return;
   const k = r.dataset.k, v = +r.value; r.style.setProperty('--p', (v-r.min)/(r.max-r.min)*100 + '%');
-  const shown = app.sim.set(k, v); const el = $('#val-'+k); if(el && shown != null) el.textContent = shown; app.sim.draw(); });
+  const shown = app.sim.set(k, v); const el = $('#val-'+k); if(el && shown != null) el.textContent = minus(shown); app.sim.draw(); });
 $('#ovctl').addEventListener('pointerdown', e => { if(e.target.closest('input[type=range]')) ovDrag = true; });
 document.addEventListener('pointerup', () => { if(ovDrag){ ovDrag = false; renderOv(); } });
 document.addEventListener('pointercancel', () => { ovDrag = false; });

@@ -372,3 +372,10 @@ Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids a
 - John, 25 Dec: it must be very visible that an answer is right. In every lab (Radioactivity too, with his yes the same evening: `sims/radioactivity/right.css`) a right answer is now a solid green box with a white tick: the result card, the chosen option, the feedback box, the Learn pop-up, the dragged cards and the score dots. Wrong stays orange with a cross.
 - An answer the student was shown, not got right, keeps the quiet blue box.
 - The styles are at the end of the first style block in `forces-lab.html`; `make_core.py` copies them to the other labs. The Radioactivity Lab has its own copy and is unchanged, awaiting John.
+
+## Second physics check (25 Dec)
+
+- Falling: "Weight = air resistance" and "Resultant: 0 N" only appear when the two forces read the same. The last 1% of the way to terminal velocity closes in about two seconds.
+- `minus()` in forces-lab.html gives every number drawn or shown on a slider a proper minus sign, and turns −0 into 0.
+- Total internal reflection: critical angles stay whole degrees, but below them the angles and shares come from the refractive index shown (`tiN`).
+- A Learn step with a number to type must not also have a `test`: the test finishing shows the answer. Four old Motion graphs steps did this. With light gates on, Learn and Check hide the car's speed.

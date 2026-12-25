@@ -1255,12 +1255,16 @@ function resize(){ if(!app.sim) return;
 }
 function rr(x,y,w,h,r){ r = Math.max(0, Math.min(r, w/2, h/2)); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 let figMin = 15; /* no words on a picture are smaller than this */
+/* a number below zero gets a proper minus sign, and −0 is 0 */
+const minus = s => typeof s === 'string' && /[-−]/.test(s) ? s.replace(/(^|[ (])-(?=[\d.])/g, '$1−').replace(/(^|[ (])−0(\.0+)?(?![.\d])/g, '$10$2') : Object.is(s, -0) ? 0 : s;
 function txt(s, x, y, o={}){
+  s = minus(s);
   ctx.save(); ctx.font = `${o.w||600} ${Math.max(figMin, o.size||14)}px ${FONT}`; ctx.fillStyle = o.color||C.text; ctx.textAlign = o.align||'left'; ctx.textBaseline = o.base||'middle';
   if(o.alpha!=null) ctx.globalAlpha = o.alpha; ctx.fillText(s, x, y); const w = ctx.measureText(s).width; ctx.restore(); return w;
 }
 function tw(s, size=14, w=600){ ctx.save(); ctx.font = `${w} ${Math.max(figMin, size)}px ${FONT}`; const m = ctx.measureText(s).width; ctx.restore(); return m; }
 function pill(s, x, y, o={}){
+  s = minus(s);
   const size = Math.max(figMin, Math.round((o.size||13)*1.12)), pad = o.pad||9, // v18 (item 180): stage labels a little bigger
    w = tw(s, size, o.w||650) + pad*2, h = size + 12;
   const left = o.align==='center' ? x - w/2 : o.align==='right' ? x - w : x;
@@ -1468,7 +1472,7 @@ function tilesHTML(key, opts, cur, cls=''){
 }
 function sliderHTML(key, name, min, max, step, val, shown, fill){
   const p = (val-min)/(max-min)*100;
-  return `<div class="ctl"><div class="ctl-row"><span class="name">${name}</span><span class="val" id="val-${key}">${shown}</span></div>
+  return `<div class="ctl"><div class="ctl-row"><span class="name">${name}</span><span class="val" id="val-${key}">${minus(shown)}</span></div>
   <input type="range" data-k="${key}" min="${min}" max="${max}" step="${step}" value="${val}" style="--p:${p}%;--fill:${fill||C.sky}" aria-label="${name}"></div>`;
 }
 const ctlHTML = (name, inner, note) => `<div class="ctl"><span class="name solo">${name}</span>${inner}${note?`<div class="note">${note}</div>`:''}</div>`;
@@ -1705,7 +1709,7 @@ $('#panel').addEventListener('click', e => {
 $('#panel').addEventListener('input', e => { const nm = e.target.closest('input[data-num]'); if(nm){ app.sim.act(nm.dataset.num, nm); app.sim.draw(); return; }
   const r = e.target.closest('input[type=range]'); if(!r) return;
   const k = r.dataset.k, v = +r.value; r.style.setProperty('--p', (v-r.min)/(r.max-r.min)*100 + '%');
-  const shown = app.sim.set(k, v); const el = $('#val-'+k); if(el && shown != null) el.textContent = shown; app.sim.draw(); });
+  const shown = app.sim.set(k, v); const el = $('#val-'+k); if(el && shown != null) el.textContent = minus(shown); app.sim.draw(); });
 /* v17: controls on the stage work exactly like the ones that used to be in the side panel */
 $('#ovctl').addEventListener('click', e => {
   const b = e.target.closest('[data-set],[data-act]'); if(!b || b.disabled) return; audio();
@@ -1715,7 +1719,7 @@ $('#ovctl').addEventListener('change', e => { const sl = e.target.closest('selec
 $('#ovctl').addEventListener('input', e => { const nm = e.target.closest('input[data-num]'); if(nm){ app.sim.act(nm.dataset.num, nm); app.sim.draw(); return; }
   const r = e.target.closest('input[type=range]'); if(!r) return;
   const k = r.dataset.k, v = +r.value; r.style.setProperty('--p', (v-r.min)/(r.max-r.min)*100 + '%');
-  const shown = app.sim.set(k, v); const el = $('#val-'+k); if(el && shown != null) el.textContent = shown; app.sim.draw(); });
+  const shown = app.sim.set(k, v); const el = $('#val-'+k); if(el && shown != null) el.textContent = minus(shown); app.sim.draw(); });
 $('#ovctl').addEventListener('pointerdown', e => { if(e.target.closest('input[type=range]')) ovDrag = true; });
 document.addEventListener('pointerup', () => { if(ovDrag){ ovDrag = false; renderOv(); } });
 document.addEventListener('pointercancel', () => { ovDrag = false; });
@@ -3034,11 +3038,13 @@ SIMS.push({
   tools(){ return this.scene === 'booster' ? [] : [{id:'gates', label:'Light gates', pressed:this.gates}]; },
   tool(id){ if(id === 'gates'){ this.gates = !this.gates; if(app.mode === 'explore'){ this.card = null; autoCard(this, 6); } } },
   controls(){ return ''; },
+  /* the speed is what the student has to work out from the gates */
+  ask(){ return this.gates && app.mode !== 'explore'; },
   geo(){ const top = 12, gh = Math.round(clamp(H*.36, 150, 215)); return {gy:top, gh, track:Math.round(top + gh + (H - top - gh - 120)*.62), pxm:16}; },
   overlay(){ const g = this.geo(), y = H - 96, w = W - 40;
     const w1 = Math.round(w*.26);
     return {boxes:[{id:'sc', x:20, y, w:w1, cls:'pnl', html:`<div class="oh">Scene</div>${tilesHTML('scene', [{v:'car', label:'Car'}, {v:'booster', label:'Booster catch'}], this.scene, 'sm2')}`},
-      {id:'mo', x:32 + w1, y, w:w - w1 - 12, cls:'pnl', html:`<div class="ovrow2">${sliderHTML('u', this.scene === 'booster' ? 'Speed at the start' : 'Starting speed', 0, 10, .5, this.u, fmt(this.u, 1) + ' m/s', C.verm)}${sliderHTML('acc', 'Acceleration', -2, 2, .5, this.acc, (this.acc > 0 ? '+' : '') + fmt(this.acc, 1) + ' m/s²', C.sky)}</div>`}]}; },
+      ...(this.ask() ? [] : [{id:'mo', x:32 + w1, y, w:w - w1 - 12, cls:'pnl', html:`<div class="ovrow2">${sliderHTML('u', this.scene === 'booster' ? 'Speed at the start' : 'Starting speed', 0, 10, .5, this.u, fmt(this.u, 1) + ' m/s', C.verm)}${sliderHTML('acc', 'Acceleration', -2, 2, .5, this.acc, (this.acc > 0 ? '+' : '') + fmt(this.acc, 1) + ' m/s²', C.sky)}</div>`}])]}; },
   readouts(){ return []; },
   draw(){ const g = this.geo(), T = performance.now()/1000, pxm = g.pxm, camX = Math.max(-64, this.x*pxm - W*.35);
     if(this.scene === 'booster') this.drawBooster(g, T); else this.drawCar(g, T, pxm, camX);
@@ -3055,14 +3061,14 @@ SIMS.push({
       ctx.strokeStyle = hit ? rgba(C.yellow, .3) : 'rgba(213,94,0,.55)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, g.track - 66); ctx.lineTo(x, g.track + 44); ctx.stroke(); ctx.setLineDash([]); pill('Gate ' + k, x, g.track - 86, {align:'center', size:11.5}); }
     /* the car */
     const cx = this.x*pxm - camX; carPic(cx - 22, g.track + 18, 50); if(this.v > .2 && app.playing){ ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; for(let k = 0; k < 3; k++){ ctx.beginPath(); ctx.moveTo(cx - 54 - k*8, g.track + 4 + k*5); ctx.lineTo(cx - 54 - k*8 - this.v*2.2, g.track + 4 + k*5); ctx.stroke(); } }
-    if(this.v > .05) fLabArrow(cx - 22, g.track - 26, Math.min(120, 10 + this.v*9), 0, FC.vel, `${fmt(this.v, 1)} m/s`, {hollow:true});
+    if(this.v > .05) fLabArrow(cx - 22, g.track - 26, Math.min(120, 10 + this.v*9), 0, FC.vel, this.ask() ? '? m/s' : `${fmt(this.v, 1)} m/s`, {hollow:true});
   },
   drawGraphs(g){ const bo = this.scene === 'booster';
     const gw = Math.round((W - 36)/2), dmax = Math.max(20, niceCeil(Math.max(this.u*MO_T + .5*Math.max(0, this.acc)*MO_T*MO_T, ...(this.ghost || []).map(p => p[1])))), vmax = Math.max(10, niceCeil(Math.max(this.u + Math.max(0, this.acc)*MO_T, ...(this.ghost || []).map(p => p[2]))));
     this.gd = miniGraph({x:12, y:g.gy, w:gw, h:g.gh, tmax:MO_T, vmax:dmax, title:bo ? W < 600 ? 'DISTANCE FALLEN' : 'DISTANCE FALLEN–TIME GRAPH' : 'DISTANCE–TIME GRAPH', yl:bo ? 'distance fallen (m)' : 'distance (m)', pts:this.pts.map(p => [p[0], p[1]]), ghost:this.ghost && this.ghost.map(p => [p[0], p[1]]), col:C.orange});
-    this.gv = miniGraph({x:24 + gw, y:g.gy, w:gw, h:g.gh, tmax:MO_T, vmax, title:'VELOCITY–TIME GRAPH', yl:'velocity (m/s)', pts:this.pts.map(p => [p[0], p[2]]), ghost:this.ghost && this.ghost.map(p => [p[0], p[2]]), col:C.sky});
+    this.gv = miniGraph({x:24 + gw, y:g.gy, w:gw, h:g.gh, tmax:MO_T, vmax, title:'VELOCITY–TIME GRAPH', yl:'velocity (m/s)', pts:this.ask() ? [] : this.pts.map(p => [p[0], p[2]]), ghost:this.ghost && this.ghost.map(p => [p[0], p[2]]), col:C.sky});
     if(this.ghost) pill('Grey: your last run', W - 20, g.gy + g.gh + 16, {align:'right', size:11, bar:'#8fabb6'});
-    const rows = [['Time', fmt(this.t, 1) + ' s'], [bo ? 'Distance fallen' : 'Distance', fmt(this.x, 1) + ' m'], ['Velocity', fmt(this.v, 1) + ' m/s', FC.vel]];
+    const rows = [['Time', fmt(this.t, 1) + ' s'], [bo ? 'Distance fallen' : 'Distance', fmt(this.x, 1) + ' m'], ['Velocity', this.ask() ? '? m/s' : fmt(this.v, 1) + ' m/s', FC.vel]];
     if(this.gates){ const A = this.gT.A, B = this.gT.B; rows.push(['Gate A to B', `${this.gB - this.gA} m`], ['Time A to B', A != null && B != null ? fmt(B - A, 2) + ' s' : '–']); }
     roBox(W - 192, g.gy + g.gh + 8, rows, 180);
     this.drawFocus(g);
@@ -3111,13 +3117,13 @@ SIMS.push({
       {pred:{q:'Now the car starts at 0 and speeds up at <b>+1 m/s²</b>. What will the <b>distance–time</b> graph look like?', o:['A curve that gets steeper', 'A straight line sloping up', 'A curve that gets flatter'], c:0, w:{1:'A straight line means a steady speed. It is speeding up, so it covers more distance each second.', 2:'Getting flatter means slowing down.'}},
         setup:s => go(s, {u:0, acc:1}), hint:'It goes a bit further every second than the second before.', do:'Press <b>Start</b>.', glow:'#playBtn', test:ran, title:'Speeding up',
         ok:'It goes further each second, so the distance–time graph <b>curves upwards</b>. The velocity–time graph is a <b>straight line sloping up</b>: its gradient is the acceleration.'},
-      {setup:s => go(s, {u:0, acc:2}), do:'Press <b>Start</b>. Then use the velocity–time graph: what is the acceleration?', glow:'#playBtn', test:ran,
+      {setup:s => go(s, {u:0, acc:2}), do:'Press <b>Start</b>. Then use the velocity–time graph: what is the acceleration?', glow:'#playBtn',
         num:{label:'Acceleration', unit:'m/s²', v:2, check:v => Math.abs(v - 2) < .05 || 'Gradient = change in velocity ÷ time. Read the velocity at 10 s.'}, hint:'Acceleration = change in velocity ÷ time taken.', title:'Gradient of a v–t graph',
         ok:'It went from 0 to 20 m/s in 10 s: (20 − 0) ÷ 10 = <b>2 m/s²</b>. The gradient of a velocity–time graph is the <b>acceleration</b>.'},
-      {setup:s => go(s, {u:6, acc:0}), do:'Press <b>Start</b>. The car goes at 6 m/s for 10 s. Use the area under the velocity–time graph: how far does it go?', glow:'#playBtn', test:ran,
+      {setup:s => go(s, {u:6, acc:0}), do:'Press <b>Start</b>. The car goes at 6 m/s for 10 s. Use the area under the velocity–time graph: how far does it go?', glow:'#playBtn',
         num:{label:'Distance', unit:'m', v:60, check:v => Math.abs(v - 60) < .5 || 'The area is a rectangle: velocity × time.'}, hint:'The area is a rectangle.', title:'Area under a v–t graph',
         ok:'The area is a rectangle: 6 m/s × 10 s = <b>60 m</b>. Check the distance–time graph: it ends at 60 m. The area under a velocity–time graph is the <b>distance travelled</b>.'},
-      {setup:s => go(s, {u:0, acc:2}), do:'The car speeds up from 0 to 20 m/s in 10 s. Use the area under the velocity–time graph: how far does it go?', glow:'#playBtn', test:ran,
+      {setup:s => go(s, {u:0, acc:2}), do:'The car speeds up from 0 to 20 m/s in 10 s. Use the area under the velocity–time graph: how far does it go?', glow:'#playBtn',
         num:{label:'Distance', unit:'m', v:100, check:v => Math.abs(v - 100) < .5 || 'The area is a triangle: ½ × base × height.', near:true}, hint:'Area of a triangle = ½ × base × height.', title:'Area of a triangle',
         ok:'The area is a triangle: ½ × 10 s × 20 m/s = <b>100 m</b>. A common mistake is to use speed × time (20 × 10 = 200 m), but it was only going 20 m/s at the very end.'},
       {pred:{q:'The car starts at 10 m/s and its acceleration is <b>−1 m/s²</b>. What will the velocity–time graph look like?', o:['A straight line sloping down', 'A straight line sloping up', 'A curve that flattens out'], c:0, w:{1:'The acceleration is negative, so the velocity decreases.', 2:'A steady deceleration makes a straight line: the velocity decreases by the same amount each second.'}},
@@ -3125,7 +3131,7 @@ SIMS.push({
         ok:'The velocity decreases by 1 m/s every second: a <b>straight line sloping down</b> to 0 at 10 s. The distance–time graph curves and <b>flattens out</b> as the car stops.'},
       {pred:{q:'On a <b>distance–time</b> graph, what does a <b>flat (horizontal) line</b> mean?', tag:'Question', o:['The object is stopped', 'The object is moving at a steady speed', 'The object is speeding up'], c:0, w:{1:'That is what a flat line means on a <b>velocity–time</b> graph. On a distance–time graph, flat means the distance is not changing.', 2:'Speeding up makes a curve getting steeper.'}}, hint:'Is the distance changing?',
         ok:'A flat distance–time line means the distance is not changing: it is <b>stopped</b>. Always check which graph you are reading!'},
-      {setup:s => go(s, {u:5, acc:0, gates:true}), do:'Two <b>light gates</b> are 20 m apart. Press <b>Start</b>, then use the time between them to work out the average speed.', glow:'#playBtn', test:ran,
+      {setup:s => go(s, {u:5, acc:0, gates:true}), do:'Two <b>light gates</b> are 20 m apart. Press <b>Start</b>, then use the time between them to work out the average speed.', glow:'#playBtn',
         num:{label:'Average speed', unit:'m/s', v:5, check:v => Math.abs(v - 5) < .1 || 'Average speed = distance ÷ time. The gates are 20 m apart.', near:true}, hint:'Average speed = distance moved ÷ time taken.', title:'Light gates',
         ok:'20 m ÷ 4.00 s = <b>5 m/s</b>. Light gates time it automatically, so there is no human reaction time in the measurement.'},
       {setup:s => go(s, {u:0, acc:2}), do:'The car starts at 0 m/s and accelerates at 2 m/s². Use <b>v² = u² + 2as</b>: how fast is it going after 25 m?', num:{label:'Final speed v', unit:'m/s', v:10, check:v => Math.abs(v - 10) < .05 || (Math.abs(v - 100) < .5 ? 'That is v². Take the square root.' : 'v² = 0² + 2 × 2 × 25.')}, hint:'v² = 0 + 2 × 2 × 25 = 100. Then square root.', title:'v² = u² + 2as',
@@ -3726,7 +3732,7 @@ function figAir(r, ob, med, v, noD){ const cx = r.x + r.w*.5, cy = r.y + r.h*.5,
   else { fLabArrow(ax, cy + 10, 0, 60, FC.vel, 'Velocity', {hollow:true, size:14, lx:12}); fLabArrow(ax, cy - 10, 0, -60, FC.drag, 'Air resistance', {size:14, lx:12}); } }
 /* ===================== Tab: F = ma and weight — spec 1.17, 1.18 (and Newton's first law again in space) ===================== */
 const PLAN = {earth:{name:'Earth', g:10, sky:['#14315c', '#3a6ea5'], gr:'#2f5a3a', top:'#3f7a4c'}, moon:{name:'Moon', g:1.6, sky:['#04060c', '#121826'], gr:'#7d8291', top:'#a3a8b6', stars:true},
-  mars:{name:'Mars', g:3.7, sky:['#3a1d1a', '#9a5a40'], gr:'#8a3f24', top:'#b0583a'}, jupiter:{name:'Jupiter', g:25, sky:['#3b2a1e', '#8a6a48'], gr:'#5b4a3a', top:'#7b6650', note:'Jupiter has no solid ground: this is the pull at its cloud tops'}};
+  mars:{name:'Mars', g:3.7, sky:['#3a1d1a', '#9a5a40'], gr:'#8a3f24', top:'#b0583a'}, jupiter:{name:'Jupiter', g:25, sky:['#3b2a1e', '#8a6a48'], gr:'#5b4a3a', top:'#7b6650', note:'Jupiter has no solid ground: this is g at its cloud tops'}};
 const FM_T = 10, DROP_H = 5;
 /* v9 (item 467): simple shapes for the hammer and the feather (Apollo 15: hammer 1.32 kg, feather 0.03 kg) */
 function drawHF(i, x, y, label){ ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -3930,6 +3936,8 @@ SIMS.push({
   k(){ if(this.who === 'dragon'){ if(!this.st) return DRG.k[0]; const a = DRG.k[this.st - 1], b = DRG.k[this.st]; return a + (b - a)*ss01(this.cT/DRG.open[this.st]); } let k = SKY.k[this.pose]; if(this.chute) k += (SKY.kc - k)*ss01(this.cT/SKY.open); return k; },
   drag(){ return this.k()*this.v*this.v; },
   Wt(){ return this.M()*G; },
+  /* balanced only when the two forces read the same */
+  even(){ return this.who === 'dragon' ? Math.round(this.Wt()/1000) === Math.round(this.drag()/1000) : Math.round(this.Wt()) === Math.round(this.drag()); },
   vt(k){ return Math.sqrt(this.Wt()/(k == null ? this.k() : k)); },
   play(){ if(this.landed){ this.fresh(); app.playing = false; return; } this.started = true; app.playing = !app.playing; },
   playBtn(){ return app.playing ? {label:'Pause', icon:'pause'} : this.landed ? {label:this.who === 'dragon' ? 'Back to 8000 m' : 'Back to the plane', icon:'reset'} : this.started ? {label:'Carry on', icon:'play'} : {label:this.who === 'dragon' ? 'Start' : 'Jump', icon:'play'}; },
@@ -3938,6 +3946,7 @@ SIMS.push({
   step(dt){ if(this.landed) return; let left = dt*this.sp; const h = .004;
     while(left > 1e-9){ const d = Math.min(h, left); left -= d; if(this.chute) this.cT += d;
       this.a = G - this.drag()/this.M(); this.v = Math.max(0, this.v + this.a*d); this.alt -= this.v*d; this.t += d;
+      if(Math.abs(this.a) < .15 && this.v > 3) this.v += (this.vt() - this.v)*Math.min(1, d*1.5);   /* the last 1% closes in a second or two, so that both forces read the same at terminal velocity */
       if(this.who === 'dragon'){ if((this.st === 0 && this.alt <= DRG.d1) || (this.st === 1 && this.alt <= DRG.d2)){ this.auto = true; this.openChute(); } } else if(!this.chute && this.alt <= SKY.aad){ this.auto = true; this.openChute(); }
       this.term = Math.abs(this.a) < .15 && this.v > 3 ? this.term + d : 0;
       if(this.alt <= 0){ this.alt = 0; this.landed = true; this.vland = this.v; this.v = 0; this.a = 0; app.playing = false; blip(120, .2, .12, 'triangle'); if(app.mode === 'explore') autoCard(this, 5); renderPlay(); break; } }
@@ -3962,7 +3971,7 @@ SIMS.push({
   stage(){ if(this.landed) return this.who === 'dragon' ? (this.vland > 8 ? 'Splashdown: too fast' : 'Splashdown') : this.vland > 8 ? 'Landed too fast' : 'Landed safely';
     if(!this.started) return this.who === 'dragon' ? 'Dragon at 8000 m, falling at a steady 156 m/s' : 'In the plane: weight is balanced by the floor';
     const R = this.Wt() - this.drag();
-    if(Math.abs(R) < .02*this.Wt()) return W < 600 ? 'Weight = air resistance: steady speed' : 'Weight = air resistance: no resultant force, steady speed (terminal velocity)';
+    if(this.even()) return W < 600 ? 'Weight = air resistance: steady speed' : 'Weight = air resistance: no resultant force, steady speed (terminal velocity)';
     return R > 0 ? W < 600 ? 'Weight > air resistance: speeding up' : 'Weight > air resistance: resultant force down, speeding up' : W < 600 ? 'Air resistance > weight: slowing down' : 'Air resistance > weight: resultant force up, slowing down (still falling)'; },
   draw(){ if(this.who === 'dragon') return this.drawDragon();
     const cx = Math.round(W*.37), cy = Math.round(Math.min((H - 110)*.62, H - 110 - 124)), n = this.show.num;
@@ -3981,7 +3990,7 @@ SIMS.push({
     const sc = 84/this.Wt(), Wl = 84, Dl = Math.min(120, this.drag()*sc);
     if(this.started && !this.landed){
       if(this.show.forces){ fLabArrow(cx + 6, dy + 12, 0, Wl, FC.weight, n ? `Weight ${fN(this.Wt())} N` : 'Weight', {lx:14}); if(Dl > 3) fLabArrow(cx - 6, dy - 24, 0, -Dl, FC.drag, n ? `Air resistance ${fN(this.drag())} N` : 'Air resistance', {lx:14, ly:Dl > 40 ? 26 : 0}); }
-      if(this.show.res){ const R = this.Wt() - this.drag(), L = Math.min(85, Math.abs(R)*sc); if(L > 4) fLabArrow(cx + 120, dy, 0, Math.sign(R)*L, FC.res, n ? `Resultant ${fN(Math.abs(R))} N` : 'Resultant force', {lx:14}); else pill('Resultant: 0 N', cx + 120, dy, {size:12, bar:FC.res}); }
+      if(this.show.res){ const R = this.Wt() - this.drag(), L = Math.min(85, Math.abs(R)*sc); if(L > 4) fLabArrow(cx + 120, dy, 0, Math.sign(R)*L, FC.res, n ? `Resultant ${fN(Math.abs(R))} N` : 'Resultant force', {lx:14}); else pill(!n ? 'Resultant: ' + (this.even() ? 'zero' : 'small') : `Resultant: ${this.even() ? '0 N' : fN(Math.abs(Math.round(this.Wt()) - Math.round(this.drag()))) + (R > 0 ? ' N down' : ' N up')}`, cx + 120, dy, {size:12, bar:FC.res}); }
       if(this.show.vel && this.v > .3) fLabArrow(cx - 120, dy - 30, 0, Math.min(100, 14 + this.v*1.5), FC.vel, 'Velocity', {hollow:true, lx:-14}); }
     pill(this.stage(), W/2, 22, {align:'center', size:13, bar:FC.res, bg:'rgba(8,16,22,.9)'});
     if(this.auto && this.chute && !this.landed) pill('Automatic opener fired at 300 m', W/2, 50, {align:'center', size:12, bg:'rgba(8,16,22,.88)'});
@@ -4005,7 +4014,7 @@ SIMS.push({
     const sc = 64/this.Wt(), Dl = Math.min(150, this.drag()*sc), kN = v => fmt(v/1000, v < 99500 ? 1 : 0) + ' kN';
     if(this.started && !this.landed){
       if(this.show.forces){ fLabArrow(cx - 52, dy + 6, 0, 64, FC.weight, n ? `Weight ${kN(this.Wt())}` : 'Weight', {lx:14}); if(Dl > 3) fLabArrow(cx + 52, dy + 6, 0, -Dl, FC.drag, n ? `Air resistance ${kN(this.drag())}` : 'Air resistance', {lx:14, ly:Dl > 40 ? 28 : 0}); }
-      if(this.show.res){ const R = this.Wt() - this.drag(), L = Math.min(100, Math.abs(R)*sc), rx = Math.min(cx + 150, W - 60); if(L > 4){ const y0 = dy + (R > 0 ? -10 : 50), t = n ? `Resultant ${kN(Math.abs(R))} ${R > 0 ? 'down' : 'up'}` : 'Resultant force', w = tw(t, 14, 650)/2 + 14; farrow(rx, y0, 0, Math.sign(R)*L, FC.res); pill(t, Math.min(rx, W - w), y0 + Math.sign(R)*(L + 18), {align:'center', size:12, bar:FC.res}); } else pill(n ? 'Resultant: 0 kN' : 'Resultant: zero', cx + 150, dy + 40, {size:12, bar:FC.res}); }
+      if(this.show.res){ const R = this.Wt() - this.drag(), L = Math.min(100, Math.abs(R)*sc), rx = Math.min(cx + 150, W - 60); if(L > 4){ const y0 = dy + (R > 0 ? -10 : 50), t = n ? `Resultant ${kN(Math.abs(R))} ${R > 0 ? 'down' : 'up'}` : 'Resultant force', w = tw(t, 14, 650)/2 + 14; farrow(rx, y0, 0, Math.sign(R)*L, FC.res); pill(t, Math.min(rx, W - w), y0 + Math.sign(R)*(L + 18), {align:'center', size:12, bar:FC.res}); } else pill(!n ? 'Resultant: ' + (this.even() ? 'zero' : 'small') : `Resultant: ${this.even() ? '0 kN' : kN(Math.abs(R)) + (R > 0 ? ' down' : ' up')}`, cx + 150, dy + 40, {size:12, bar:FC.res}); }
       if(this.show.vel && this.v > .3) fLabArrow(W < 600 ? 70 : Math.max(cx - 150, 280), dy - 50, 0, Math.min(120, 14 + this.v*.7), FC.vel, 'Velocity', {hollow:true, lx:this.show.forces && cx - 150 < 280 ? -14 : -14}); }
     const bx = hud ? 18 : 14, rw9 = rv9(this, [['Height', fmt(Math.round(this.alt)) + ' m'], ['Velocity', fmt(this.v, this.v < 20 ? 1 : 0) + ' m/s', FC.vel], ['Weight', kN(this.Wt()), FC.weight], ['Air resistance', kN(this.drag()), FC.drag], ['Acceleration', Math.abs(this.a) < .05 ? '0 m/s²' : fmt(Math.abs(this.a), 1) + ' m/s² ' + (this.a > 0 ? 'down' : 'up'), FC.acc]], [0, 1, 3]); if(n) roBox(bx, 14, rw9, 226);
     const tmax = Math.max(60, niceCeil(this.t + 1)), gy = n ? 14 + 14 + rw9.length*24 + 10 : 14; this.gv = miniGraph({x:bx, y:gy, w:226, h:Math.min(140, H - 116 - gy), tmax, vmax:200, title:'VELOCITY–TIME GRAPH', yl:'velocity (m/s)', pts:this.pts, col:C.verm});
@@ -4817,6 +4826,7 @@ function figCraft(r, a, b, joined){ const ty = r.y + r.h*.55; const one = (g, x,
   else if(joined){ one(a, r.x + r.w*.5 - 151, 150); one(b, r.x + r.w*.5 + 76, 300); } else { one(a, r.x + r.w*.24, 150); one(b, r.x + r.w*.7, 240); } }
 /* ===================== Tab: Moments (Physics only) — spec 1.30P–1.33P ===================== */
 /* Balance: a light 1 m beam on a central pivot, a weight on each side. Bridge: a light 4 m beam on two supports, with a load that can move across. */
+const fH = v => fmt(v, Math.abs(v - Math.round(v)) > .05 ? 1 : 0); /* support forces to 0.1 N, so that they add up to the load */
 const BR_L = 4, LMIN = .5, LMAX = 3.5;
 SIMS.push({
   id:'moments', name:'Moments', grp:'Forces', icon:'seesaw', phys:true, physOnly:true,
@@ -4871,10 +4881,10 @@ SIMS.push({
     pill('A', x0, by + 104, {align:'center', size:14, w:800}); pill('B', x1, by + 104, {align:'center', size:14, w:800});
     const lx = x0 + this.lx*pxm, side = 40 + this.load/1000*40; crate(lx - side/2, by - 6 - side, side, '');
     if(this.show.forces){ fLabArrow(lx, by + 42, 0, 4 + this.load*.055, FC.weight, 'Load', {ly:-30, lx:this.lx > 2 ? -14 : 14}); const s = .055; /* one scale for all three arrows */
-      fLabArrow(x0, by - 6, 0, -(4 + this.RA()*s), FC.normal, n ? `${fN(this.RA())} N` : 'Support A', {lx:-14}); fLabArrow(x1, by - 6, 0, -(4 + this.RB()*s), FC.normal, n ? `${fN(this.RB())} N` : 'Support B', {lx:14}); }
+      fLabArrow(x0, by - 6, 0, -(4 + this.RA()*s), FC.normal, n ? `${fH(this.RA())} N` : 'Support A', {lx:-14}); fLabArrow(x1, by - 6, 0, -(4 + this.RB()*s), FC.normal, n ? `${fH(this.RB())} N` : 'Support B', {lx:14}); }
     if(n) pill(this.load + ' N', W < 600 ? lx - (this.lx - BR_L/2)*14 : lx, by - 6 - side/2, {align:'center', size:13, w:800, bg:'rgba(10,16,22,.88)'});
     pill('Light beam: its own weight is ignored', W/2, 22, {align:'center', size:12.5, bg:'rgba(8,16,22,.9)'});
-    if(n) roBox(Math.round(W/2 - 110), 44, [['Load', this.load + ' N', FC.weight], ['Distance from A', fmt(this.lx, 1) + ' m'], ['Support A', fN(this.RA()) + ' N', FC.normal], ['Support B', fN(this.RB()) + ' N', FC.normal]], 220); },
+    if(n) roBox(Math.round(W/2 - 110), 44, [['Load', this.load + ' N', FC.weight], ['Distance from A', fmt(this.lx, 1) + ' m'], ['Support A', fH(this.RA()) + ' N', FC.normal], ['Support B', fH(this.RB()) + ' N', FC.normal]], 220); },
   CARDS:['Moment of a force', 'Further means more turning', 'Principle of moments', 'Centre of gravity', 'A beam on two supports', 'Moving the load'],
   cardNow(){ return this.card || this.autoCard || 1; },
   info(){ const n = this.cardNow(), eq = s => `<div class="eqd" style="font-size:1.05rem">${s}</div>`;
@@ -4940,7 +4950,7 @@ SIMS.push({
       /* using the lab */
       [1, () => ({kind:'sim', q:'Make the beam turn <b>clockwise</b>, without changing the weights.', setup:s => s.cfg({view:'bal', WL:4, dL:.3, WR:2, dR:.3}), a:{type:'goal', first:{snap:s => [s.dL, s.dR, s.WL, s.WR], ok:(s, o) => s.dR > o[1] || s.dL < o[0], msg:'That made the anticlockwise moment bigger (or did not help). Think about which side turns it clockwise.'}, test:s => s.mR() > s.mL() && s.WL === 4 && s.WR === 2, prog:s => `Clockwise ${fmt(s.mR(), 2)} N m, anticlockwise ${fmt(s.mL(), 2)} N m`}, why:'Move the 2 N weight further out or the 4 N weight closer in, until the clockwise moment is bigger.', hint:'Change a distance.'})],
       [2, () => { const WL = pick([3, 5, 6]), dL = pick([.2, .4]); return {kind:'sim', q:`Balance ${WL} N at ${dL} m using the right-hand weight.`, setup:s => s.cfg({view:'bal', WL, dL, WR:1, dR:.1}), a:{type:'goal', submit:true, test:s => s.balanced() && s.WL === WL && Math.abs(s.dL - dL) < 1e-6, prog:s => `Clockwise ${fmt(s.mR(), 2)} N m, anticlockwise ${fmt(s.mL(), 2)} N m`}, why:`Any weight × distance = ${fxn(WL*dL)} N m.`, hint:'Clockwise moment = anticlockwise moment.'}; }],
-      [2, () => ({kind:'sim', q:'Put the 800 N load where support B takes <b>three times</b> as much as support A.', setup:s => s.cfg({view:'bri', load:800, lx:2}), a:{type:'goal', submit:true, test:s => s.view === 'bri' && Math.abs(s.RB() - 3*s.RA()) < 1, prog:s => `A ${fN(s.RA())} N, B ${fN(s.RB())} N`}, why:'B = 600 N, A = 200 N when the load is 3 m from A.', hint:'Nearer to B.'})],
+      [2, () => ({kind:'sim', q:'Put the 800 N load where support B takes <b>three times</b> as much as support A.', setup:s => s.cfg({view:'bri', load:800, lx:2}), a:{type:'goal', submit:true, test:s => s.view === 'bri' && Math.abs(s.RB() - 3*s.RA()) < 1, prog:s => `A ${fH(s.RA())} N, B ${fH(s.RB())} N`}, why:'B = 600 N, A = 200 N when the load is 3 m from A.', hint:'Nearer to B.'})],
       [3, () => ({kind:'sim', q:'Find the support force at A with a 500 N load 1.5 m from A.', setup:s => { s.cfg({view:'bri', load:100, lx:3}); s.show.num = false; }, a:{type:'num', v:312.5, tol:1, unit:'N', label:'Force at A', gate:s => s.load === 500 && Math.abs(s.lx - 1.5) < .01, gateMsg:'Set the load and the distance first.'}, why:'B × 4 = 500 × 1.5, B = 187.5 N. A = 500 − 187.5 = 312.5 N.', hint:'Moments about B, or find B first.'})],
       /* review additions (v7) */
       [1, () => { const o = pick([[6, .2, 3, .5], [4, .5, 6, .3], [5, .4, 2, .5]]); const mL = o[0]*o[1], mR = o[2]*o[3]; return {kind:'board', q:'Which way will the beam turn?', a:mcqW([[mR > mL ? 'Clockwise' : 'Anticlockwise', ''], [mR > mL ? 'Anticlockwise' : 'Clockwise', 'Compare the moments, not just the weights.'], ['It stays balanced', 'Work out each moment: they are not equal.']]), fig:bal({W:o[0] + ' N', d:o[1] + ' m', dd:o[1]}, {W:o[2] + ' N', d:o[3] + ' m', dd:o[3]}, 'Will it balance?'), why:`Left: ${o[0]} × ${o[1]} = ${fxn(mL)} N m. Right: ${o[2]} × ${o[3]} = ${fxn(mR)} N m. The bigger moment wins.`, hint:'Moment = force × distance on each side.'}; }],
@@ -5450,7 +5460,7 @@ Object.assign(simBy('mom'), {
     const mk = (i) => { const f = []; if(!space){ f.push({l:'Weight', v:.7, d:'d', c:FC.weight}, {l:'Normal reaction', v:.7, d:'u', c:FC.normal}); } if(pair) f.push({l:`Force from ${i ? 'A' : 'B'}`.replace('A', space ? nm[0] : 'A').replace('B', space ? nm[1] : 'B'), v:1, d:i ? 'r' : 'l', c:FC.push}); return {name:nm[i].replace(/^the /, '').replace(/^./, c => c.toUpperCase()), f, none:space ? 'No forces' : ''}; };
     return {on:nm[0] + ' and ' + nm[1], rel:true, bodies:[mk(0), mk(1)], res:pair ? 'Same size, opposite directions, on different objects.' : space ? 'No forces act: each keeps a steady velocity.' : 'No resultant force on either: steady velocity.'}; } });
 Object.assign(simBy('moments'), {
-  fbd(){ if(this.view === 'bri') return {on:'the beam', bar:true, bodies:[{f:[{l:`Load ${fN(this.load)} N`, v:this.load, d:'d', at:(this.lx/BR_L)*2 - 1, c:FC.weight, nn:true}, {l:`Support A ${fN(this.RA())} N`, v:this.RA(), d:'u', at:-1, c:FC.normal, nn:true}, {l:`Support B ${fN(this.RB())} N`, v:this.RB(), d:'u', at:1, c:FC.normal, nn:true}]}], res:'Upward forces = downward force, and the moments balance.'};
+  fbd(){ if(this.view === 'bri') return {on:'the beam', bar:true, bodies:[{f:[{l:`Load ${fN(this.load)} N`, v:this.load, d:'d', at:(this.lx/BR_L)*2 - 1, c:FC.weight, nn:true}, {l:`Support A ${fH(this.RA())} N`, v:this.RA(), d:'u', at:-1, c:FC.normal, nn:true}, {l:`Support B ${fH(this.RB())} N`, v:this.RB(), d:'u', at:1, c:FC.normal, nn:true}]}], res:'Upward forces = downward force, and the moments balance.'};
     return {on:'the beam', bar:true, bodies:[{f:[{l:`${fN(this.WL)} N`, v:this.WL, d:'d', at:-this.dL*2, c:FC.weight, nn:true}, {l:`${fN(this.WR)} N`, v:this.WR, d:'d', at:this.dR*2, c:FC.weight, nn:true}, {l:`Support force ${fN(this.WL + this.WR)} N`, v:this.WL + this.WR, d:'u', at:0, c:FC.normal, nn:true}]}], res:this.balanced() ? 'Balanced: clockwise moment = anticlockwise moment.' : 'Not balanced: the moments are not equal, so the beam turns.'}; } });
 
 /* ---------- Key words, Common mistakes, Exam notes (items 463, 464): three quiet buttons under every tab's cards ---------- */

@@ -33,7 +33,7 @@ eSec({
   onSet(k){ if(k === 'view' || k === 'par'){ this.out = false; this.s2 = true; } this.auto(this.view === 'lamp' ? 5 : this.par === 'ser' ? (k === 'par' ? 1 : 2) : 3); },
   acts:{sw(){ this.s2 = !this.s2; blip(520, .05, .05); this.auto(4); }, out(){ this.out = !this.out; blip(this.out ? 220 : 520, .08, .05); this.auto(5); }},
   /* readings to 0.01, made so that the shares always add up to the total shown */
-  M(){ if(this.par === 'ser'){ const I = this.V/(this.R1 + this.R2), V1 = r2(I*this.R1); return {I:+I.toFixed(this.dp()), V1, V2:r2(this.V - V1)}; } const p = 10**this.dp(), rd = v => Math.round(v*p)/p, I1 = rd(this.V/this.R1), I2 = this.s2 ? rd(this.V/this.R2) : 0; return {I1, I2, I:rd(I1 + I2)}; },
+  M(){ if(this.par === 'ser'){ const I = this.V/(this.R1 + this.R2), V1 = r2(I*this.R1); return {I:Math.round(I*10**this.dp() + 1e-6)/10**this.dp(), V1, V2:r2(this.V - V1)}; } const p = 10**this.dp(), rd = v => Math.round(v*p + 1e-6)/p, I1 = rd(this.V/this.R1), I2 = this.s2 ? rd(this.V/this.R2) : 0; return {I1, I2, I:rd(I1 + I2)}; },
   /* ammeters read to 0.001 A: 0.01 A would be too coarse for the resistances to work out */
   dp(){ return 3; },
   tallOn(){ return this.par === 'par' ? 700 : 580; },
