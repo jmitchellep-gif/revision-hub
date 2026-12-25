@@ -1,6 +1,6 @@
 # Demo path (staff demo, Tue 5 Jan 2027)
 
-Strand 1, version 3, Fri 25 Dec 2026 (version 2: Thu 24 Dec). **Draft for John's OK.** Rehearsed end to end on Fri 25 Dec at commit 3dab2e6: every step below opened and worked; what is still unfinished is listed in section 5. What a staff member sees, in order, and which made-up student shows each part. The "Today" column is what the site does now; each gap names the strand-1 task that fixes it.
+Strand 1, version 4, Fri 25 Dec 2026 (late; version 3 earlier that day). Priya is now Chloe, the same made-up student as on the dashboard. **Draft for John's OK.** Rehearsed end to end on Fri 25 Dec at commit 3dab2e6: every step below opened and worked; what is still unfinished is listed in section 5. What a staff member sees, in order, and which made-up student shows each part. The "Today" column is what the site does now; each gap names the strand-1 task that fixes it.
 
 Two ways it gets used on the day:
 
@@ -17,14 +17,14 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 | 2 | Sam (brand new) | Opening (`moment.html?m=opening`) | Sarah Williams quote over the night launch site, then the welcome | Continue | Works |
 | 3 | Sam | Choose a target grade (profile pop-up) | What the target does and doesn't change | Pick a grade | Works |
 | 4 | Sam | Earth Home (`home-7.html`) | Night launch site: empty pad, dark plinths, telescope, field cabin | Rocket on the pad | Works: the rocket opens `rocket.html`, and "Back to Earth" returns |
-| 5 | Priya (3 weeks in) | Earth Home | A few plinths lit, a fading star in Needs you (a 5-question quick check), rocket half built | Telescope or Galaxy | Works, **but** the card promises a 3 minute check ("four of five right") and "Start the check" opens the 10-question Star check. "Labs tried" still counts three labs; there are eight |
-| 6 | Priya | Star chart (`chart.html`) | White points on black, explored arms brighter, one fading star | A Radioactivity star (opens the arm), then the same star again, or the arm's name | Works (24 Dec: the second click opens the star the name box shows) |
-| 7 | Priya | Radioactivity star page (`topic/radioactivity.html`) | The star's Learn, Quiz and Exam questions. Its Star check is 10 questions in the Radioactivity Lab (John, 24 Dec) | Back | Works. "Start the check" opens the 10-question check in the Radioactivity Lab |
-| 8 | Priya | Rocket (`rocket.html`) | Task list builds parts, tower plaques, fuel gauge | Demo: Fuelled, then Launch | Works. Parts not yet built open a card that links to the task. Stand-in launch pictures |
-| 9 | Priya | Launch | Lift-off to orbit, then the launch's quote card (Sagan, Pale Blue Dot), then on board | Play the reading, Done, Done | Works (25 Dec): about 16 seconds of launch (Skip still gives the card), then the card; "Play the reading" plays Sagan's voice over the faint Voyager photo; then "You're on board". Sound plays only after Play is pressed. Every big moment can be watched again from the Collection's Moments shelf |
+| 5 | Chloe (term 1) | Earth Home | Four topics fully lit, a fading star on the main card (a 3 minute, 5-question quick check: four of five right keeps it bright), rocket over half built, "Labs tried 1/8" | Telescope or Galaxy | Works (25 Dec): "Start the check" opens the 5-question quick check. The Practice tab has all eight lab rings, each opening its lab |
+| 6 | Chloe | Star chart (`chart.html`) | White points on black, explored arms brighter, one fading star | A Radioactivity star (opens the arm), then the same star again, or the arm's name | Works (24 Dec: the second click opens the star the name box shows) |
+| 7 | Chloe | Radioactivity star page (`topic/radioactivity.html`) | The star's Learn, Quiz and Exam questions. Its Star check is 10 questions in the Radioactivity Lab (John, 24 Dec) | Back | Works. "Start the check" opens the 10-question check in the Radioactivity Lab |
+| 8 | Chloe | Rocket (`rocket.html`) | Task list builds parts, tower plaques, fuel gauge | Demo: Fuelled, then Launch | Works. Parts not yet built open a card that links to the task. Stand-in launch pictures |
+| 9 | Chloe | Launch | Lift-off to orbit, then the launch's quote card (Sagan, Pale Blue Dot), then on board | Play the reading, Done, Done | Works (25 Dec): about 16 seconds of launch (Skip still gives the card), then the card; "Play the reading" plays Sagan's voice over the faint Voyager photo; then "You're on board". Sound plays only after Play is pressed. Every big moment can be watched again from the Collection's Moments shelf |
 | 10 | Leo (launched) | Shutters (`moment.html?m=shutters`) | The shutters part on the colour galaxy | Done | Works (the Pale Blue Dot moved to the launch, John 22 Dec) |
-| 11 | Leo | Deck Home (`home-7.html?launched=1`) | On board: big window on his own galaxy, 7 plinths with their artefacts (an artefact is found with an arm's first lit star) | Window | **Stand-in art** (wooden observatory room; task 10, Visuals) |
-| 12 | Leo | Colour galaxy (`map.html`) | Radioactivity arm at full brightness; click an arm to focus it | Back | Works |
+| 11 | Leo | Deck Home (`home-7.html?launched=1`) | On board: big window on his own galaxy, 4 plinths with their artefacts (an artefact is found with an arm's first lit star) | Window | **Stand-in art** (wooden observatory room; task 10, Visuals) |
+| 12 | Leo | Colour galaxy (`map.html`) | His own galaxy in colour, Forces and Radioactivity fully lit; click an arm to focus it (an arm at full brightness is shown with Maya next) | Back | Works |
 | 13 | Maya (exam-ready) | Colour galaxy | Five arms finished, core bright from her core skills | Demo: Master a topic | Works; moment ends on the book that topic earns (John, 25 Dec: a book comes when every star in a topic is Main-sequence; Finish a topic, every star lit, earns a space image and stays on the map) |
 | 14 | Maya | Collection (field cabin / Collection) | 5 books, 8 artefacts (John's 25 Dec rules; space images and rocketry cards once their shelves are built) | A book | Shelf, books and artefacts open. Each book shows its first line and then "Under construction"; a quote card opens an "Under construction" card |
 | 15 | Maya | Story off: the student dashboard (`mockups/student/dashboard.html?as=maya`) | Turning Story mode off on Home opens the dashboard as the same student (John, 24 Dec: it replaces the old story-off Home). A suggested revision session, every topic and the core skills on one page, with Map, Exams and My results tabs | The Story switch (back to Home), or "Front page" in the student's menu (the round letter button, top right) | Works both ways, and it is the same Maya: 16 of 16 Forces stars strong, seven topics finished or nearly so, 14 of 15 core skills strong, 2 stars to review, target grade 8 (25 Dec) |
@@ -58,7 +58,7 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 1. Rocket not linked from Home; no way back from the rocket. **Fixed in build 1.**
 2. Telescope and Galaxy open the grainy colour map before launch. **Fixed in build 1.**
 3. Unbuilt areas show "In the real hub this opens..." messages. **Fixed in build 3:** one "Under construction" card (Home, story-off Home, Collection, map clicks).
-4. Core brightness from core skills. **Done in build 4** (demo students: Sam none, Priya Mk I in Calculations, Leo II/I/I/I, Maya III/III/II/III).
+4. Core brightness from core skills. **Done in build 4** (demo students: Sam none, Chloe Mk II in Calculations and Mk I in Practical, Leo II/I/I/I, Maya III/III/II/III).
 5. Earth Home final art, wider plinths (task 5, Visuals).
 6. Rocket and launch stills with the final Starship art (tasks 7, 8, Visuals).
 7. Shutters: Sagan's reading over the Pale Blue Dot (task 9; the recording is John's to supply).
@@ -76,8 +76,5 @@ Still unfinished, and whether it says so:
 | Reward books: first line only | Yes, on the page |
 | Quote cards | Yes, a card |
 | Launch, deck and Home pictures (stand-ins until ChatGPT's art) | No, and it needn't: they look finished enough to present |
-| Home (story): "Labs tried 1/3", three labs in the Practice tab, "no lab yet" on five plinths, though all eight labs are live | No. Out of date rather than unfinished |
-| Home (story): the 3 minute quick check opens a 10-question Star check | No |
-| Leo and Priya's stars in the story don't match Leo and Chloe on the dashboard (not on the route; Maya's now match) | No |
 | Teacher view: no link back to the front page | No |
 

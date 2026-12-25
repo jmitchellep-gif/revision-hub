@@ -55,7 +55,7 @@ window.GalaxyMap = (function () {
     ctx.restore();
   }
   function keyHTML(story) {
-    var w = story ? 'Main-sequence' : 'Strong';
+    var w = 'Strong'; /* one word for a finished star in both modes, as the counts say (John, 24 Dec: "strong" in both) */
     function k(st, due, t) { var c = document.createElement('canvas'), d = Math.min(2, devicePixelRatio || 1); c.width = c.height = 26 * d; c.style.width = c.style.height = '26px'; var g = c.getContext('2d'); g.scale(d, d); mark(g, 13, 13, 5.5, st, due); return '<span class="gm-k"><img src="' + c.toDataURL() + '" width="26" height="26" alt="">' + esc(t) + '</span>'; }
     return [['strong', false, w], ['started', false, 'Started'], ['none', false, 'Not started'], ['strong', true, 'To review']].map(function (r) { return k(r[0], r[1], r[2]); }).join('');
   }
