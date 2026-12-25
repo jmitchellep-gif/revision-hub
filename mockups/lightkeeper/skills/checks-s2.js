@@ -75,8 +75,8 @@
 
   /* bar chart or line graph: the same three choices every time, so the right one is never given away */
   const BAR = 'A bar chart', LINE = 'A line graph with a best fit line', DOTS = 'A dot-to-dot line graph';
-  const catQ = (stem, what) => [stem, [[BAR], [LINE, cap(what) + ' is a name, not a number, so the points can\'t be joined'], [DOTS, cap(what) + ' is a name, not a number, so there is no line to draw']]];
-  const numQ = (stem, both) => [stem, [[LINE], [BAR, cap(both) + ' are both numbers, so plot points and draw a line'], [DOTS, 'Physics results get one line of best fit, not dot-to-dot']]];
+  const catQ = (stem, what) => [stem, [[BAR, cap(what) + ' is a name, not a number, so each gets its own bar'], [LINE, cap(what) + ' is a name, not a number, so the points can\'t be joined'], [DOTS, cap(what) + ' is a name, not a number, so there is no line to draw']]];
+  const numQ = (stem, both) => [stem, [[LINE, cap(both) + ' are both numbers, so plot the points and draw one best-fit line'], [BAR, cap(both) + ' are both numbers, so plot points and draw a line'], [DOTS, 'Physics results get one line of best fit, not dot-to-dot']]];
   /* sense-checking: four values, one of them impossible: [the mistake, [sensible value, why]...] */
   const SENSE = [
     ['A person walking at 140 m/s', [['A person walking at 1.4 m/s', 'About right: people walk at 1 to 2 m/s'], ['A car on a motorway at 30 m/s', 'About right: 30 m/s is about 70 mph'], ['A sprinter running at 10 m/s', 'About right for a fast sprinter']]],
@@ -96,7 +96,7 @@
         numQ('Resistance is measured for six lengths of wire. Which graph shows the results best?', 'length and resistance')]); },
       sense(r) {
         const [bad, ok] = pick(r, SENSE);
-        return Object.assign(choice(r, 'S2.2-sense', 'Which of these values must be a mistake?', [[bad, '']].concat(ok), ''), { key: 'se' + bad });
+        return Object.assign(choice(r, 'S2.2-sense', 'Which of these values must be a mistake?', [[bad, 'That is nowhere near a real value']].concat(ok), ''), { key: 'se' + bad });
       }
     }
   };
@@ -124,10 +124,10 @@
           : typed('S2.3-total', 'How many readings were taken?', '', tot, [['readings', vals.map(v => v[1]).join(' + ')], ['readings', String(tot)]]), fig, null, null, ask + vals.join());
       },
       chance(r) { return fixed(r, 'S2.3-chance', [
-        ['A fair dice is rolled. What is the chance of a 6?', [['1 in 6'], ['1 in 5', 'A dice has six faces, not five'], ['1 in 3', 'That is the chance of a 5 or a 6']]],
-        ['What is the chance that a nucleus decays during one half-life?', [['1 in 2'], ['1 in 4', '1 in 4 is the chance it is still there after two half-lives'], ['1 in 1', 'Decay is random: only half the nuclei decay in one half-life']]],
-        ['A coin is tossed twice. What is the chance of two heads?', [['1 in 4'], ['1 in 2', 'That is for one toss; two tosses give ½ × ½'], ['1 in 3', 'There are four outcomes: HH, HT, TH, TT']]],
-        ['A bag holds 3 red and 1 blue counter. What is the chance of blue?', [['1 in 4'], ['1 in 3', 'There are 4 counters in all, not 3'], ['1 in 2', 'Red and blue aren\'t equally likely']]]]); }
+        ['A fair dice is rolled. What is the chance of a 6?', [['1 in 6', 'One of six equally likely faces'], ['1 in 5', 'A dice has six faces, not five'], ['1 in 3', 'That is the chance of a 5 or a 6']]],
+        ['What is the chance that a nucleus decays during one half-life?', [['1 in 2', 'Half the nuclei decay in each half-life'], ['1 in 4', '1 in 4 is the chance it is still there after two half-lives'], ['1 in 1', 'Decay is random: only half the nuclei decay in one half-life']]],
+        ['A coin is tossed twice. What is the chance of two heads?', [['1 in 4', '½ × ½ = ¼'], ['1 in 2', 'That is for one toss; two tosses give ½ × ½'], ['1 in 3', 'There are four outcomes: HH, HT, TH, TT']]],
+        ['A bag holds 3 red and 1 blue counter. What is the chance of blue?', [['1 in 4', '1 blue out of 4 counters'], ['1 in 3', 'There are 4 counters in all, not 3'], ['1 in 2', 'Red and blue aren\'t equally likely']]]]); }
     }
   };
 
@@ -262,11 +262,11 @@
           G.chart(Object.assign({}, ax, { pts: D.pts, lines: [{ pts: line, cls: 'g-line' }], guides: [p] })), 'The point at ' + num(p[0]) + ' N is far from the line; it shows ' + num(p[1]) + ' cm.', 'av' + D.pts.join());
       },
       shape(r) { return fixed(r, 'S2.7-shape', [
-        ['The points rise steeply, then level off. What line do you draw?', [['A smooth curve through the middle of the points'], ['A straight line of best fit', 'The points bend, so a straight line misses most of them'], ['Straight lines joining each point', 'Join-the-dots lines aren\'t a line of best fit']]],
-        ['The points lie close to a straight line. What line do you draw?', [['One straight line through the middle of the points'], ['A smooth curve through every point', 'A best fit line doesn\'t have to pass through every point'], ['Straight lines joining each point', 'Join-the-dots lines aren\'t a line of best fit']]],
-        ['One point is far from the line the others make. What do you do?', [['Draw the line through the others and ignore that one'], ['Bend the line to pass through it', 'An anomaly shouldn\'t pull the line away from the rest'], ['Draw two lines, one each side of it', 'One odd point doesn\'t split the results in two']]],
-        ['Two points sit just above a line and two just below. Is the line right?', [['Yes, points should lie on both sides'], ['No, it must pass through every point', 'A best fit line needn\'t touch any point'], ['No, all the points should sit above it', 'The points should be spread on both sides']]],
-        ['Should a line of best fit always go through the origin?', [['Only if the points head towards it'], ['Yes, every graph starts at 0', 'Many lines cross an axis away from 0'], ['No, it never should', 'A proportional relationship does go through 0']]]]); }
+        ['The points rise steeply, then level off. What line do you draw?', [['A smooth curve through the middle of the points', 'The points follow a curve, so the line does too'], ['A straight line of best fit', 'The points bend, so a straight line misses most of them'], ['Straight lines joining each point', 'Join-the-dots lines aren\'t a line of best fit']]],
+        ['The points lie close to a straight line. What line do you draw?', [['One straight line through the middle of the points', 'The points follow a straight line'], ['A smooth curve through every point', 'A best fit line doesn\'t have to pass through every point'], ['Straight lines joining each point', 'Join-the-dots lines aren\'t a line of best fit']]],
+        ['One point is far from the line the others make. What do you do?', [['Draw the line through the others and ignore that one', 'An anomalous point is left out of the line'], ['Bend the line to pass through it', 'An anomaly shouldn\'t pull the line away from the rest'], ['Draw two lines, one each side of it', 'One odd point doesn\'t split the results in two']]],
+        ['Two points sit just above a line and two just below. Is the line right?', [['Yes, points should lie on both sides', 'A good line has points on both sides'], ['No, it must pass through every point', 'A best fit line needn\'t touch any point'], ['No, all the points should sit above it', 'The points should be spread on both sides']]],
+        ['Should a line of best fit always go through the origin?', [['Only if the points head towards it', 'Force it through the origin only if the data head there'], ['Yes, every graph starts at 0', 'Many lines cross an axis away from 0'], ['No, it never should', 'A proportional relationship does go through 0']]]]); }
     }
   };
 
@@ -291,11 +291,11 @@
           { key: 'st' + max + nb + u, say: 'The smallest easy step (1, 2, 5, 10 …) that fits ' + num(max) + ' ' + u + ' on ' + nb + ' squares is ' + num(step) + ' ' + u + '.' });
       },
       rule(r) { return fixed(r, 'S2.8-rule', [
-        ['What makes a good scale on a graph?', [['The points fill more than half the grid'], ['Each big square is worth 3', 'Steps of 3 are hard to read: use 1, 2 or 5'], ['The scale changes part way along', 'A scale goes up in equal steps all the way along']]],
-        ['Why are steps of 3 a poor choice for a scale?', [['Points between the lines are hard to place'], ['They make the graph too big', 'The step doesn\'t change the size of the grid'], ['They can\'t reach the biggest value', 'Steps of 3 reach any value, but are hard to read']]],
-        ['Your points fill only a quarter of the grid. What should you do?', [['Choose a smaller step for the scale'], ['Choose a bigger step', 'A bigger step squeezes the points into less space'], ['Leave it as it is', 'The points should fill at least half the grid']]],
-        ['Each big square has 5 small squares. Which scale is easiest to read?', [['2 N per big square'], ['3 N per big square', 'Each small square would be 0.6 N, which is hard to count in'], ['7 N per big square', 'Each small square would be 1.4 N, which is hard to count in']]],
-        ['Must every axis start at zero?', [['No, but it must go up in equal steps'], ['Yes, always', 'An axis can start near the smallest value'], ['No, and the steps can change', 'The steps must stay equal all the way along']]]]); }
+        ['What makes a good scale on a graph?', [['The points fill more than half the grid', 'A big graph makes points easier to plot and read'], ['Each big square is worth 3', 'Steps of 3 are hard to read: use 1, 2 or 5'], ['The scale changes part way along', 'A scale goes up in equal steps all the way along']]],
+        ['Why are steps of 3 a poor choice for a scale?', [['Points between the lines are hard to place', 'Steps of 3 don\'t split into the squares easily'], ['They make the graph too big', 'The step doesn\'t change the size of the grid'], ['They can\'t reach the biggest value', 'Steps of 3 reach any value, but are hard to read']]],
+        ['Your points fill only a quarter of the grid. What should you do?', [['Choose a smaller step for the scale', 'A smaller step spreads the points over the grid'], ['Choose a bigger step', 'A bigger step squeezes the points into less space'], ['Leave it as it is', 'The points should fill at least half the grid']]],
+        ['Each big square has 5 small squares. Which scale is easiest to read?', [['2 N per big square', 'Each small square is then 0.4 N, easy to count in'], ['3 N per big square', 'Each small square would be 0.6 N, which is hard to count in'], ['7 N per big square', 'Each small square would be 1.4 N, which is hard to count in']]],
+        ['Must every axis start at zero?', [['No, but it must go up in equal steps', 'Equal steps matter; the start can be any value'], ['Yes, always', 'An axis can start near the smallest value'], ['No, and the steps can change', 'The steps must stay equal all the way along']]]]); }
     }
   };
 
@@ -351,10 +351,10 @@
   };
 
   const DESCRIBE = {
-    prop: D => [['It is directly proportional to the ' + D.x[0], ''], ['It increases by less each time', 'The line is straight, so each rise is the same'], ['It is inversely proportional', 'Inversely proportional would fall as the ' + D.x[0] + ' rises']],
-    lin: () => [['It increases steadily', ''], ['It is directly proportional', 'The line misses the origin, so it isn\'t proportional'], ['It increases faster and faster', 'The line is straight, so each rise is the same']],
-    dec: () => [['It decreases steadily', ''], ['It is inversely proportional', 'Inversely proportional gives a curve, not a straight line'], ['It decreases more and more slowly', 'The line is straight, so each fall is the same']],
-    curveUp: () => [['It increases faster and faster', ''], ['It is directly proportional', 'Proportional needs a straight line through the origin'], ['It increases steadily', 'The line gets steeper, so each rise is bigger']]
+    prop: D => [['It is directly proportional to the ' + D.x[0], 'The line is straight and goes through the origin'], ['It increases by less each time', 'The line is straight, so each rise is the same'], ['It is inversely proportional', 'Inversely proportional would fall as the ' + D.x[0] + ' rises']],
+    lin: () => [['It increases steadily', 'The line is straight, so each rise is the same'], ['It is directly proportional', 'The line misses the origin, so it isn\'t proportional'], ['It increases faster and faster', 'The line is straight, so each rise is the same']],
+    dec: () => [['It decreases steadily', 'The line is straight, so each fall is the same'], ['It is inversely proportional', 'Inversely proportional gives a curve, not a straight line'], ['It decreases more and more slowly', 'The line is straight, so each fall is the same']],
+    curveUp: () => [['It increases faster and faster', 'The line gets steeper, so each rise is bigger'], ['It is directly proportional', 'Proportional needs a straight line through the origin'], ['It increases steadily', 'The line gets steeper, so each rise is bigger']]
   };
   C['S2.10'] = {
     id: 'S2.10', name: 'Describe a relationship', point: 'S2.10',
@@ -365,7 +365,7 @@
       },
       split(r) {
         const v = pick(r, [10, 15, 20]), t1 = pick(r, [1, 2, 3]), ax = { x: { big: 1, n: 5, nBig: 5, label: 'Time (s)' }, y: { big: 5, n: 5, nBig: 5, label: 'Velocity (m/s)' } };
-        return withFig(choice(r, 'S2.10-split', 'Describe how the velocity changes during the 5 s.', [['It rises steadily, then stays the same', ''],
+        return withFig(choice(r, 'S2.10-split', 'Describe how the velocity changes during the 5 s.', [['It rises steadily, then stays the same', 'The line slopes up in a straight line, then goes flat'],
           ['It rises faster and faster', 'The first part is straight, then flat'], ['It is proportional to the time', 'It stops rising after ' + t1 + ' s']], ''),
           G.chart(Object.assign({}, ax, { lines: [{ pts: [[0, 0], [t1, v], [5, v]], cls: 'g-line' }] })), null, null, 'sp' + v + t1);
       },
@@ -374,8 +374,8 @@
           : { x: { big: 2, n: 5, nBig: 5, label: 'Time (s)' }, y: { big: 10, n: 5, nBig: 4, label: 'Velocity (m/s)' } };
         const f = cool ? t => 20 + 60 * Math.exp(-t / 150) : t => 30 * (1 - Math.exp(-t / 3)), to = cool ? 500 : 10;
         const pts = Array.from({ length: 41 }, (_, i) => [to * i / 40, f(to * i / 40)]);
-        const opts = cool ? [['It decreases more and more slowly', ''], ['It decreases steadily', 'The curve gets less steep, so each fall is smaller'], ['It decreases faster and faster', 'The curve gets less steep, not steeper']]
-          : [['It rises less and less, then levels off', ''], ['It increases steadily', 'The curve gets less steep, so each rise is smaller'], ['It is directly proportional to the time', 'Proportional needs a straight line']];
+        const opts = cool ? [['It decreases more and more slowly', 'The curve gets less steep, so each fall is smaller'], ['It decreases steadily', 'The curve gets less steep, so each fall is smaller'], ['It decreases faster and faster', 'The curve gets less steep, not steeper']]
+          : [['It rises less and less, then levels off', 'The curve gets less steep, then goes flat'], ['It increases steadily', 'The curve gets less steep, so each rise is smaller'], ['It is directly proportional to the time', 'Proportional needs a straight line']];
         return withFig(choice(r, 'S2.10-levels', cool ? 'How does the temperature of the cooling water change?' : 'How does the velocity of the falling ball change?', opts, ''),
           G.chart(Object.assign({}, ax, { lines: [{ pts, cls: 'g-line' }] })), null, null, 'lv' + cool);
       },
@@ -386,11 +386,11 @@
           'It is directly proportional, so doubling the ' + D.x[0] + ' doubles the ' + D.y[0] + '.', 'db' + D.y[0] + x);
       },
       words(r) { return fixed(r, 'S2.10-words', [
-        ['What does "directly proportional" need on a graph?', [['A straight line through the origin'], ['Any straight line', 'A straight line that misses the origin is linear, not proportional'], ['A line that goes up', 'A curve can go up without being proportional']]],
-        ['Doubling the force doubles the extension. Which words fit?', [['Directly proportional'], ['Inversely proportional', 'Inversely would halve the extension'], ['Not related', 'The extension changes whenever the force does']]],
-        ['A graph is straight but crosses the y-axis at 4. Which word fits?', [['Linear'], ['Directly proportional', 'Proportional lines go through the origin'], ['Inversely proportional', 'Inversely proportional falls as x rises, in a curve']]],
-        ['Doubling the mass halves the acceleration. Which words fit?', [['Inversely proportional'], ['Directly proportional', 'Directly would double the acceleration'], ['Linear', 'A halving each time gives a curve, not a straight line']]],
-        ['Which graph shows that y is directly proportional to x?', [['A straight line through the origin'], ['A straight line crossing the y-axis at 2', 'It misses the origin, so it is linear, not proportional'], ['A curve through the origin', 'Proportional needs a straight line']]]]); }
+        ['What does "directly proportional" need on a graph?', [['A straight line through the origin', 'Straight and through the origin is direct proportion'], ['Any straight line', 'A straight line that misses the origin is linear, not proportional'], ['A line that goes up', 'A curve can go up without being proportional']]],
+        ['Doubling the force doubles the extension. Which words fit?', [['Directly proportional', 'Doubling one doubles the other'], ['Inversely proportional', 'Inversely would halve the extension'], ['Not related', 'The extension changes whenever the force does']]],
+        ['A graph is straight but crosses the y-axis at 4. Which word fits?', [['Linear', 'Straight but not through the origin is linear, not proportional'], ['Directly proportional', 'Proportional lines go through the origin'], ['Inversely proportional', 'Inversely proportional falls as x rises, in a curve']]],
+        ['Doubling the mass halves the acceleration. Which words fit?', [['Inversely proportional', 'Doubling one halves the other'], ['Directly proportional', 'Directly would double the acceleration'], ['Linear', 'A halving each time gives a curve, not a straight line']]],
+        ['Which graph shows that y is directly proportional to x?', [['A straight line through the origin', 'Straight and through the origin is direct proportion'], ['A straight line crossing the y-axis at 2', 'It misses the origin, so it is linear, not proportional'], ['A curve through the origin', 'Proportional needs a straight line']]]]); }
     }
   };
 
@@ -399,10 +399,10 @@
     T: {
       conclude(r) {
         const set = pick(r, [
-          [['Length of wire (cm)', 'Resistance (Ω)'], [['20', '0.6'], ['40', '1.2'], ['60', '1.8'], ['80', '2.4']], [['Resistance is directly proportional to length'], ['Longer wires have less resistance', 'The resistance rises as the length rises'], ['Resistance doesn\'t depend on length', 'It changes each time the length changes']]],
-          [['Mass (kg)', 'Acceleration (m/s²)'], [['1', '6.0'], ['2', '3.0'], ['3', '2.0'], ['4', '1.5']], [['Doubling the mass halves the acceleration'], ['Acceleration is directly proportional to mass', 'The acceleration falls as the mass rises'], ['The mass has no effect', 'The acceleration changes with each mass']]],
-          [['Surface', 'Braking distance (m)'], [['Ice', '42'], ['Wet road', '24'], ['Dry road', '18']], [['The car takes furthest to stop on ice'], ['Dry roads give the longest braking distance', 'Dry road gave the shortest distance'], ['The surface makes no difference', 'The distances are very different']]],
-          [['Thickness of aluminium (mm)', 'Count rate (counts/min)'], [['0', '800'], ['1', '400'], ['2', '200'], ['3', '100']], [['Each extra 1 mm halves the count rate'], ['The count rate falls by 400 each time', 'It falls by 400, then 200, then 100: it halves'], ['Aluminium has no effect', 'The count rate falls as the aluminium gets thicker']]]]);
+          [['Length of wire (cm)', 'Resistance (Ω)'], [['20', '0.6'], ['40', '1.2'], ['60', '1.8'], ['80', '2.4']], [['Resistance is directly proportional to length', 'Doubling the length doubles the resistance, from zero'], ['Longer wires have less resistance', 'The resistance rises as the length rises'], ['Resistance doesn\'t depend on length', 'It changes each time the length changes']]],
+          [['Mass (kg)', 'Acceleration (m/s²)'], [['1', '6.0'], ['2', '3.0'], ['3', '2.0'], ['4', '1.5']], [['Doubling the mass halves the acceleration', 'From 1 kg to 2 kg the acceleration goes from 6.0 to 3.0 m/s²'], ['Acceleration is directly proportional to mass', 'The acceleration falls as the mass rises'], ['The mass has no effect', 'The acceleration changes with each mass']]],
+          [['Surface', 'Braking distance (m)'], [['Ice', '42'], ['Wet road', '24'], ['Dry road', '18']], [['The car takes furthest to stop on ice', 'Ice gives 42 m, the longest distance in the table'], ['Dry roads give the longest braking distance', 'Dry road gave the shortest distance'], ['The surface makes no difference', 'The distances are very different']]],
+          [['Thickness of aluminium (mm)', 'Count rate (counts/min)'], [['0', '800'], ['1', '400'], ['2', '200'], ['3', '100']], [['Each extra 1 mm halves the count rate', '800, 400, 200, 100: each 1 mm halves it'], ['The count rate falls by 400 each time', 'It falls by 400, then 200, then 100: it halves'], ['Aluminium has no effect', 'The count rate falls as the aluminium gets thicker']]]]);
         return withFig(choice(r, 'S2.11-conclude', 'Which conclusion do these results support?', set[2], ''), G.table(set[0], set[1]), null, null, 'c' + set[0][0]);
       },
       compare(r) {
@@ -414,11 +414,11 @@
           'Spring ' + easy + '\'s line is steeper: it stretches more for each newton.'), G.chart(Object.assign({}, ax, { lines })), null, null, 'cp' + kA + kB);
       },
       explain(r) { return fixed(r, 'S2.11-explain', [
-        ['A velocity-time graph is flat. What is the object doing?', [['Moving at a steady velocity'], ['Standing still', 'A flat distance-time graph means still; a flat velocity-time graph means steady velocity'], ['Slowing down', 'Slowing down would make the line fall']]],
-        ['A distance-time graph gets steeper. What is the object doing?', [['Speeding up'], ['Slowing down', 'A steeper line covers more distance each second'], ['Moving at a steady speed', 'Steady speed gives a straight line']]],
-        ['A current-voltage graph for a lamp curves over. What does this show?', [['Its resistance rises as it gets hotter'], ['Its resistance falls', 'Each extra volt gives less extra current, so resistance rises'], ['It obeys Ohm\'s law', 'Ohm\'s law gives a straight line through the origin']]],
-        ['A distance-time graph is flat. What is the object doing?', [['Standing still'], ['Moving at a steady speed', 'Its distance isn\'t changing, so it isn\'t moving'], ['Speeding up', 'Speeding up makes the line get steeper']]],
-        ['A velocity-time graph slopes down in a straight line. What is happening?', [['It slows down at a steady rate'], ['It is standing still', 'It still has a velocity until the line reaches 0'], ['It speeds up', 'Its velocity is falling']]]]); }
+        ['A velocity-time graph is flat. What is the object doing?', [['Moving at a steady velocity', 'Flat means the velocity is not changing'], ['Standing still', 'A flat distance-time graph means still; a flat velocity-time graph means steady velocity'], ['Slowing down', 'Slowing down would make the line fall']]],
+        ['A distance-time graph gets steeper. What is the object doing?', [['Speeding up', 'Steeper means the speed is rising'], ['Slowing down', 'A steeper line covers more distance each second'], ['Moving at a steady speed', 'Steady speed gives a straight line']]],
+        ['A current-voltage graph for a lamp curves over. What does this show?', [['Its resistance rises as it gets hotter', 'Its gradient changes because the filament heats up'], ['Its resistance falls', 'Each extra volt gives less extra current, so resistance rises'], ['It obeys Ohm\'s law', 'Ohm\'s law gives a straight line through the origin']]],
+        ['A distance-time graph is flat. What is the object doing?', [['Standing still', 'Flat means the distance is not changing'], ['Moving at a steady speed', 'Its distance isn\'t changing, so it isn\'t moving'], ['Speeding up', 'Speeding up makes the line get steeper']]],
+        ['A velocity-time graph slopes down in a straight line. What is happening?', [['It slows down at a steady rate', 'A straight line down is a steady deceleration'], ['It is standing still', 'It still has a velocity until the line reaches 0'], ['It speeds up', 'Its velocity is falling']]]]); }
     }
   };
 
@@ -463,10 +463,10 @@
           'The line crosses the y-axis at ' + num(g.c) + ' ' + g.D.y[1] + '.', 'i' + g.D.y[0] + g.m + g.c);
       },
       means(r) { return fixed(r, 'S2.12-means', [
-        ['What does the gradient of a distance-time graph give?', [['The speed'], ['The acceleration', 'That comes from a velocity-time graph'], ['The distance travelled', 'You read distance straight off the graph']]],
-        ['What does the gradient of a velocity-time graph give?', [['The acceleration'], ['The distance travelled', 'That is the area under the line'], ['The velocity', 'You read velocity straight off the graph']]],
-        ['Voltage is plotted against current for a resistor. What does the gradient give?', [['The resistance'], ['The power', 'Power is voltage × current, not voltage ÷ current'], ['The charge', 'Charge is current × time']]],
-        ['A velocity-time graph gets steeper. What does this show?', [['The acceleration is increasing'], ['The object is slowing down', 'Its velocity is still rising'], ['The acceleration is steady', 'A steady acceleration gives a straight line']]]]); }
+        ['What does the gradient of a distance-time graph give?', [['The speed', 'The gradient is distance per second: the speed'], ['The acceleration', 'That comes from a velocity-time graph'], ['The distance travelled', 'You read distance straight off the graph']]],
+        ['What does the gradient of a velocity-time graph give?', [['The acceleration', 'The gradient is the change in velocity per second'], ['The distance travelled', 'That is the area under the line'], ['The velocity', 'You read velocity straight off the graph']]],
+        ['Voltage is plotted against current for a resistor. What does the gradient give?', [['The resistance', 'The gradient is voltage per amp, which is R = V ÷ I'], ['The power', 'Power is voltage × current, not voltage ÷ current'], ['The charge', 'Charge is current × time']]],
+        ['A velocity-time graph gets steeper. What does this show?', [['The acceleration is increasing', 'A steeper velocity-time graph means a bigger acceleration'], ['The object is slowing down', 'Its velocity is still rising'], ['The acceleration is steady', 'A steady acceleration gives a straight line']]]]); }
     }
   };
 
@@ -495,10 +495,10 @@
           G.chart(Object.assign({}, VT2, { lines: [{ pts: line, cls: 'g-line' }] })), G.chart(Object.assign({}, VT2, { area: line, lines: [{ pts: line, cls: 'g-line' }] })), null, 's' + v + t);
       },
       means(r) { return fixed(r, 'S2.13-means', [
-        ['What does the area under a velocity-time graph give?', [['The distance travelled'], ['The acceleration', 'That is the gradient of a velocity-time graph'], ['The average speed', 'You need the distance and the time for that']]],
-        ['A velocity-time graph rises in a straight line from 0. How do you find the area under it?', [['½ × base × height'], ['base × height', 'That is a rectangle: the triangle is half of it'], ['height ÷ base', 'That is the gradient, not the area']]],
-        ['How do you find the distance travelled from a velocity-time graph?', [['Find the area under the line'], ['Find the gradient', 'The gradient gives the acceleration'], ['Read the last value', 'That gives the final velocity']]],
-        ['Under a velocity-time graph are 40 squares, each worth 5 m. What is the distance?', [['200 m'], ['40 m', 'Each square stands for 5 m, not 1 m'], ['8 m', 'Multiply by 5 m per square, don\'t divide']]]]); }
+        ['What does the area under a velocity-time graph give?', [['The distance travelled', 'Velocity × time is distance, and that is the area'], ['The acceleration', 'That is the gradient of a velocity-time graph'], ['The average speed', 'You need the distance and the time for that']]],
+        ['A velocity-time graph rises in a straight line from 0. How do you find the area under it?', [['½ × base × height', 'The area under the line is a triangle'], ['base × height', 'That is a rectangle: the triangle is half of it'], ['height ÷ base', 'That is the gradient, not the area']]],
+        ['How do you find the distance travelled from a velocity-time graph?', [['Find the area under the line', 'The area under a velocity-time graph is the distance'], ['Find the gradient', 'The gradient gives the acceleration'], ['Read the last value', 'That gives the final velocity']]],
+        ['Under a velocity-time graph are 40 squares, each worth 5 m. What is the distance?', [['200 m', '40 × 5 m = 200 m'], ['40 m', 'Each square stands for 5 m, not 1 m'], ['8 m', 'Multiply by 5 m per square, don\'t divide']]]]); }
     }
   };
 
@@ -519,10 +519,10 @@
           G.chart(base), G.chart(Object.assign({}, base, { lines: base.lines.concat([{ pts: [a, [b[0], a[1]], b], cls: 'g-alt' }]) })), null, 't' + t0 + k + dt);
       },
       how(r) { return fixed(r, 'S2.14-how', [
-        ['How do you find the gradient of a curve at one point?', [['Draw a tangent there and find its gradient'], ['Join the point to the origin', 'That gives an average from the start, not the gradient at the point'], ['Read the value at that point', 'That gives the y-value, not how steep the curve is']]],
-        ['What is a tangent to a curve?', [['A straight line that just touches the curve at one point'], ['A line that crosses the curve twice', 'That is a chord: it gives an average gradient'], ['A line along the x-axis', 'A tangent follows the slope of the curve at the point']]],
-        ['Why draw a long tangent to find a gradient?', [['A big triangle gives a more accurate gradient'], ['It must reach both axes', 'It only needs to be long enough for a big triangle'], ['A short one gives the wrong unit', 'The unit comes from the axes, not the length']]],
-        ['A distance-time curve gets steeper. What does a tangent there give?', [['The speed at that moment'], ['The distance travelled so far', 'That is read straight off the curve'], ['The average speed from the start', 'That comes from a line from the origin']]]]); }
+        ['How do you find the gradient of a curve at one point?', [['Draw a tangent there and find its gradient', 'A tangent has the same slope as the curve at that point'], ['Join the point to the origin', 'That gives an average from the start, not the gradient at the point'], ['Read the value at that point', 'That gives the y-value, not how steep the curve is']]],
+        ['What is a tangent to a curve?', [['A straight line that just touches the curve at one point', 'It touches the curve at one point without crossing it there'], ['A line that crosses the curve twice', 'That is a chord: it gives an average gradient'], ['A line along the x-axis', 'A tangent follows the slope of the curve at the point']]],
+        ['Why draw a long tangent to find a gradient?', [['A big triangle gives a more accurate gradient', 'Reading errors are small next to a big triangle'], ['It must reach both axes', 'It only needs to be long enough for a big triangle'], ['A short one gives the wrong unit', 'The unit comes from the axes, not the length']]],
+        ['A distance-time curve gets steeper. What does a tangent there give?', [['The speed at that moment', 'The gradient of a distance-time graph is the speed'], ['The distance travelled so far', 'That is read straight off the curve'], ['The average speed from the start', 'That comes from a line from the origin']]]]); }
     }
   };
 

@@ -90,6 +90,11 @@ function itemOK(it, pt, w) { n++;
   if ((it.stem.match(/⟦/g) || []).length !== (it.stem.match(/⟧/g) || []).length) bad.push(w + ' unmatched ⟦ ⟧: ' + it.stem);
 }
 for (const pt of CK.S1.points.concat(CK.S2.points, CK.S3.points, CK.S4.points)) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 150; s++) itemOK(CK[pt].T[k](rng(s)), pt, pt + ' ' + k + ' seed ' + s);
+// a right choice says why it is right (John, 25 Dec): the right option's own reason, or the question's say
+for (const pt of CK.S1.points.concat(CK.S2.points, CK.S3.points, CK.S4.points)) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 60; s++) {
+  const it = CK[pt].T[k](rng((s * 2654435761) >>> 0)); if (it.type !== 'choice' || it.spot) continue;
+  const o = it.opts.find((x) => x.k === it.answer); if (!(o && o.why) && !it.say) { bad.push(pt + ' ' + k + ': the right answer has no reason'); break; }
+}
 const kindsAt = (K) => [1, 2, 3].map((l) => K.points.reduce((n, p) => n + Object.keys(CK[p].T).filter((k) => ((CK.LEVEL[p] || {})[k] || 2) === l).length, 0));
 for (const id of builtQs) {
   const K = CK.STARS[id];

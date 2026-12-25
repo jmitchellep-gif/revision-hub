@@ -4,6 +4,7 @@
 const { chromium } = require('playwright');
 const B = (process.env.SKILLS_BASE || 'http://localhost:8766/mockups/lightkeeper/skills/') + 'index.html';
 const ALL = { K7: ['S2.1', 'S2.2', 'S2.3', 'S2.4'], K8: ['S2.5', 'S2.6', 'S2.7', 'S2.8'], K9: ['S2.9', 'S2.10', 'S2.11'], K10: ['S2.12', 'S2.13', 'S2.14'], K11: ['S4.1', 'S4.2', 'S4.3'], K12: ['S4.4', 'S4.5', 'S4.6'], K15: ['S4.7', 'S4.8', 'S4.9'], K13: ['S3.1', 'S3.2', 'S3.3'], K14: ['S3.4', 'S3.5', 'S3.6'] };
+const RIGHT = !!process.env.RIGHT;
 const GROW = (process.env.GROW || 'K11,K12,K15,K13,K14').split(','), CHECK = (process.env.CHECK || 'K11,K12,K15,K13,K14').split(',');   // stars held to "the panel never grows" and walked in the Star check too
 const STARS = process.env.STARS ? Object.fromEntries(process.env.STARS.split(',').map(k => [k, ALL[k]])) : ALL;   // STARS=K11,K12 SEEDS=12 SIZES='[[1180,640]]' to look harder at a few
 (async () => {
@@ -16,14 +17,16 @@ const STARS = process.env.STARS ? Object.fromEntries(process.env.STARS.split(','
       for (let seed = 0; seed < (+process.env.SEEDS || 3); seed++) for (let i = 0; i < list.length; i += 5) {
         const chunk = list.slice(i, i + 5);
         await p.evaluate(([k, chunk, seed]) => { localStorage.clear(); const C = window.COSMOS_CHECK; let s = 7 + seed * 101; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-          C.STARS[k].items = () => chunk.map(([pt, t]) => C[pt].T[t](r)); }, [k, chunk, seed]);
+          C.STARS[k].items = () => (window.__its = chunk.map(([pt, t]) => C[pt].T[t](r))); }, [k, chunk, seed]);
         await p.evaluate(() => { location.hash = '#x'; }); await p.waitForTimeout(50);
         await p.evaluate(k => { location.hash = '#star/' + k; }, k); await p.waitForTimeout(250);
         for (let j = 0; j < chunk.length; j++) {
           const m0 = await p.evaluate(() => { const bx = document.querySelector('#main .box'); return bx ? bx.getBoundingClientRect().bottom : 0; });
           if (await p.$('#main [data-place]')) { const bb = await p.locator('#main [data-place]').boundingBox(); await p.mouse.click(bb.x + bb.width * 0.37, bb.y + bb.height * 0.52); }
           else if (await p.$('#main input.tx:not([disabled])')) await p.fill('#main input.tx', '7');
-          else { const opts = await p.$$('#main [data-pick]'); await opts[opts.length > 1 ? (j + seed + 1) % opts.length : 0].click(); }   // a different choice each time, first and last too
+          else { const opts = await p.$$('#main [data-pick]'), key = RIGHT && await p.evaluate(j => window.__its && window.__its[j] && window.__its[j].answer, j);
+            const pick = key ? await p.$('#main [data-pick$=":' + key + '"]') : null;
+            await (pick || opts[opts.length > 1 ? (j + seed + 1) % opts.length : 0]).click(); }   // RIGHT=1 always picks the right answer, so every reason is seen in place   // a different choice each time, first and last too
           const c = await p.$('#main [data-act=check]'); const y0 = c ? (await c.boundingBox()).y : null;
           if (c) await c.click(); await p.waitForTimeout(80);
           if (c && W > 760) { const n1 = await p.$('#main [data-act=nextq]'); const y1 = n1 ? (await n1.boundingBox()).y : y0;

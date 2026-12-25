@@ -161,7 +161,7 @@
       which(r) {
         const E = pick(r, EQ), s = pick(r, E.q.slice(1)), f = forms(E, s[0]);
         return choice(r, 'S1.10-which', 'Rearrange ⟦' + E.e + '⟧ to make ' + s[0] + ' the subject.',
-          f, '');
+          [[f[0][0], 'Doing the same to both sides leaves ' + s[0] + ' on its own']].concat(f.slice(1)), '');
       },
       three(r) {
         const m = pick(r, [0.5, 2, 4, 50, 60]), g = 10, h = pick(r, [1.5, 2, 3, 4, 12, 20]), E = sf(m * g * h, 6), ask = pick(r, ['m', 'h']);
@@ -200,9 +200,9 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
       },
       which(r) {
         if (r() < 0.5) return choice(r, 'S1.11-which', 'Rearrange ⟦KE = ½ × m × v²⟧ to make v the subject.',
-          [['v = √((2 × KE) ÷ m)', ''], ['v = (2 × KE) ÷ m', 'That gives v², so you still need the square root'], ['v = √(KE ÷ (2 × m))', 'To undo ½ you multiply by 2, not divide'], ['v = √(2 × KE × m)', 'To undo × m you divide by m, not multiply']], '');
+          [['v = √((2 × KE) ÷ m)', 'Multiply by 2, divide by m, then take the square root'], ['v = (2 × KE) ÷ m', 'That gives v², so you still need the square root'], ['v = √(KE ÷ (2 × m))', 'To undo ½ you multiply by 2, not divide'], ['v = √(2 × KE × m)', 'To undo × m you divide by m, not multiply']], '');
         return choice(r, 'S1.11-which', 'Rearrange ⟦v² = u² + (2 × a × s)⟧ to make v the subject.',
-          [['v = √(u² + (2 × a × s))', ''], ['v = u² + (2 × a × s)', 'That gives v², so you still need the square root'], ['v = u + √(2 × a × s)', 'The square root is of the whole right-hand side, not of each part'], ['v = √(u² − (2 × a × s))', 'Nothing has moved across, so the + stays']], '');
+          [['v = √(u² + (2 × a × s))', 'Take the square root of the whole right-hand side'], ['v = u² + (2 × a × s)', 'That gives v², so you still need the square root'], ['v = u + √(2 × a × s)', 'The square root is of the whole right-hand side, not of each part'], ['v = √(u² − (2 × a × s))', 'Nothing has moved across, so the + stays']], '');
       }
     }
   };
@@ -235,9 +235,9 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
       },
       which(r) {
         if (r() < 0.5) return choice(r, 'S1.12-which', 'Rearrange ⟦a = (v − u) ÷ t⟧ to make v the subject.',
-          [['v = u + (a × t)', ''], ['v = (a × t) − u', 'The u moves across as + u, not − u'], ['v = (a + u) × t', 'Only a is multiplied by t, so u is added after'], ['v = (a ÷ t) + u', 'To undo ÷ t you multiply by t, not divide']], '');
+          [['v = u + (a × t)', 'Multiply both sides by t, then add u'], ['v = (a × t) − u', 'The u moves across as + u, not − u'], ['v = (a + u) × t', 'Only a is multiplied by t, so u is added after'], ['v = (a ÷ t) + u', 'To undo ÷ t you multiply by t, not divide']], '');
         return choice(r, 'S1.12-which', 'Rearrange ⟦v² = u² + (2 × a × s)⟧ to make a the subject.',
-          [['a = (v² − u²) ÷ (2 × s)', ''], ['a = v² − u² ÷ (2 × s)', 'Without the bracket only u² is divided by 2 × s'], ['a = (v² + u²) ÷ (2 × s)', 'The u² moves across as − u², not + u²'], ['a = (v² − u²) × (2 × s)', 'To undo × 2 × s you divide, not multiply']], '');
+          [['a = (v² − u²) ÷ (2 × s)', 'Take away u², then divide by 2 × s'], ['a = v² − u² ÷ (2 × s)', 'Without the bracket only u² is divided by 2 × s'], ['a = (v² + u²) ÷ (2 × s)', 'The u² moves across as − u², not + u²'], ['a = (v² − u²) × (2 × s)', 'To undo × 2 × s you divide, not multiply']], '');
       }
     }
   };
@@ -256,23 +256,23 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
 
   /* ---- S1.2 choose the equation from a worded question ---- */
   const PICK_EQ = [
-    ['A motor does 54 000 J of work in 180 s. Which equation gives its power?', [['P = W ÷ t'], ['E = I × V × t', 'This needs a current and a voltage, which you aren\'t given'], ['W = F × d', 'This needs a force and a distance'], ['P = I × V', 'This needs a current and a voltage']]],
-    ['A current of 2 A flows for 30 s. Which equation gives the charge?', [['Q = I × t'], ['E = Q × V', 'This needs a voltage, and it gives energy'], ['V = I × R', 'This gives voltage, and needs a resistance'], ['P = I × V', 'This gives power, and needs a voltage']]],
-    ['A 5 kg box accelerates at 2 m/s². Which equation gives the resultant force?', [['F = m × a'], ['W = m × g', 'This gives weight, from g, not the acceleration'], ['W = F × d', 'This gives work done, and needs a distance'], ['p = F ÷ A', 'This gives pressure, and needs an area']]],
-    ['A wave has a frequency of 50 Hz. Which equation gives its speed?', [['v = f × λ'], ['f = 1 ÷ T', 'This links frequency and time period, not speed'], ['v² = u² + (2 × a × s)', 'This is for an object speeding up, not a wave'], ['a = (v − u) ÷ t', 'This gives an acceleration']]],
-    ['A 60 kg climber goes up 20 m. Which equation gives the energy gained?', [['GPE = m × g × h'], ['KE = ½ × m × v²', 'This needs a speed, which you aren\'t given'], ['W = m × g', 'This gives weight, not energy'], ['p = h × ρ × g', 'This gives a pressure difference in a liquid']]],
-    ['A lamp has 3 V across it and 0.5 A in it. Which equation gives its resistance?', [['V = I × R'], ['P = I × V', 'This gives power, not resistance'], ['E = Q × V', 'This needs a charge'], ['Q = I × t', 'This needs a time']]],
-    ['A force of 400 N acts on 0.02 m². Which equation gives the pressure?', [['p = F ÷ A'], ['p = h × ρ × g', 'This is for the pressure at a depth in a liquid'], ['W = F × d', 'This needs a distance'], ['ρ = m ÷ V', 'This gives density']]],
-    ['A car speeds up from 5 m/s to 25 m/s in 4 s. Which equation gives a?', [['a = (v − u) ÷ t'], ['v² = u² + (2 × a × s)', 'This needs a distance, which you aren\'t given'], ['F = m × a', 'This needs a force and a mass'], ['v = f × λ', 'This is for waves']]],
-    ['A 2 kg ball moves at 3 m/s. Which equation gives its kinetic energy?', [['KE = ½ × m × v²'], ['GPE = m × g × h', 'This needs a height, and gives stored energy from height'], ['F = m × a', 'This gives a force'], ['W = m × g', 'This gives weight']]],
-    ['A 12 V battery moves 30 C of charge. Which equation gives the energy?', [['E = Q × V'], ['Q = I × t', 'This gives charge, which you already have'], ['V = I × R', 'This needs a current and a resistance'], ['E = I × V × t', 'This needs a current and a time']]]];
+    ['A motor does 54 000 J of work in 180 s. Which equation gives its power?', [['P = W ÷ t', 'Power is work done ÷ time, and both are given'], ['E = I × V × t', 'This needs a current and a voltage, which you aren\'t given'], ['W = F × d', 'This needs a force and a distance'], ['P = I × V', 'This needs a current and a voltage']]],
+    ['A current of 2 A flows for 30 s. Which equation gives the charge?', [['Q = I × t', 'Charge is current × time, and both are given'], ['E = Q × V', 'This needs a voltage, and it gives energy'], ['V = I × R', 'This gives voltage, and needs a resistance'], ['P = I × V', 'This gives power, and needs a voltage']]],
+    ['A 5 kg box accelerates at 2 m/s². Which equation gives the resultant force?', [['F = m × a', 'Force is mass × acceleration, and both are given'], ['W = m × g', 'This gives weight, from g, not the acceleration'], ['W = F × d', 'This gives work done, and needs a distance'], ['p = F ÷ A', 'This gives pressure, and needs an area']]],
+    ['A wave has a frequency of 50 Hz. Which equation gives its speed?', [['v = f × λ', 'Wave speed is frequency × wavelength'], ['f = 1 ÷ T', 'This links frequency and time period, not speed'], ['v² = u² + (2 × a × s)', 'This is for an object speeding up, not a wave'], ['a = (v − u) ÷ t', 'This gives an acceleration']]],
+    ['A 60 kg climber goes up 20 m. Which equation gives the energy gained?', [['GPE = m × g × h', 'Energy gained going up is m × g × h'], ['KE = ½ × m × v²', 'This needs a speed, which you aren\'t given'], ['W = m × g', 'This gives weight, not energy'], ['p = h × ρ × g', 'This gives a pressure difference in a liquid']]],
+    ['A lamp has 3 V across it and 0.5 A in it. Which equation gives its resistance?', [['V = I × R', 'V = I × R links voltage, current and resistance'], ['P = I × V', 'This gives power, not resistance'], ['E = Q × V', 'This needs a charge'], ['Q = I × t', 'This needs a time']]],
+    ['A force of 400 N acts on 0.02 m². Which equation gives the pressure?', [['p = F ÷ A', 'Pressure is force ÷ area, and both are given'], ['p = h × ρ × g', 'This is for the pressure at a depth in a liquid'], ['W = F × d', 'This needs a distance'], ['ρ = m ÷ V', 'This gives density']]],
+    ['A car speeds up from 5 m/s to 25 m/s in 4 s. Which equation gives a?', [['a = (v − u) ÷ t', 'Acceleration is the change in velocity ÷ time'], ['v² = u² + (2 × a × s)', 'This needs a distance, which you aren\'t given'], ['F = m × a', 'This needs a force and a mass'], ['v = f × λ', 'This is for waves']]],
+    ['A 2 kg ball moves at 3 m/s. Which equation gives its kinetic energy?', [['KE = ½ × m × v²', 'Kinetic energy needs the mass and the speed'], ['GPE = m × g × h', 'This needs a height, and gives stored energy from height'], ['F = m × a', 'This gives a force'], ['W = m × g', 'This gives weight']]],
+    ['A 12 V battery moves 30 C of charge. Which equation gives the energy?', [['E = Q × V', 'Energy transferred is charge × voltage'], ['Q = I × t', 'This gives charge, which you already have'], ['V = I × R', 'This needs a current and a resistance'], ['E = I × V × t', 'This needs a current and a time']]]];
   const NEED = [
-    ['You know a motor\'s power. What else do you need to find the work it does?', [['the time it runs for'], ['the current in it', 'P = W ÷ t links power and work done with time'], ['the force it gives', 'Work done = force × distance needs a distance too'], ['its mass', 'Mass isn\'t in any equation for power']]],
-    ['You know the current in a lamp. What else do you need to find the charge?', [['the time it is on for'], ['the voltage across it', 'Q = I × t: charge needs current and time'], ['its resistance', 'V = I × R gives a voltage, not a charge'], ['its power', 'Power doesn\'t lead to charge without more values']]],
-    ['You know a wave\'s speed. What else do you need to find its wavelength?', [['its frequency'], ['its amplitude', 'Amplitude isn\'t in v = f × λ'], ['the time it travels for', 'With time you\'d find a distance, not a wavelength'], ['its energy', 'Energy isn\'t in v = f × λ']]],
-    ['You know an object\'s mass. What else do you need to find its kinetic energy?', [['its speed'], ['its height', 'Height gives gravitational potential energy'], ['its weight', 'Weight comes from mass, so it adds nothing new'], ['its density', 'Density isn\'t in KE = ½ × m × v²']]],
-    ['You know the force on a box. What else do you need to find the pressure under it?', [['the area it presses on'], ['its mass', 'p = F ÷ A: pressure needs force and area'], ['its volume', 'Volume isn\'t in p = F ÷ A'], ['the distance it moves', 'That gives work done, not pressure']]],
-    ['You know a block\'s volume. What else do you need to find its mass?', [['its density'], ['its speed', 'Speed isn\'t in ρ = m ÷ V'], ['its area', 'ρ = m ÷ V needs density, not area'], ['its temperature', 'Temperature isn\'t in ρ = m ÷ V']]]];
+    ['You know a motor\'s power. What else do you need to find the work it does?', [['the time it runs for', 'Work done is power × time'], ['the current in it', 'P = W ÷ t links power and work done with time'], ['the force it gives', 'Work done = force × distance needs a distance too'], ['its mass', 'Mass isn\'t in any equation for power']]],
+    ['You know the current in a lamp. What else do you need to find the charge?', [['the time it is on for', 'Charge is current × time'], ['the voltage across it', 'Q = I × t: charge needs current and time'], ['its resistance', 'V = I × R gives a voltage, not a charge'], ['its power', 'Power doesn\'t lead to charge without more values']]],
+    ['You know a wave\'s speed. What else do you need to find its wavelength?', [['its frequency', 'Wavelength is wave speed ÷ frequency'], ['its amplitude', 'Amplitude isn\'t in v = f × λ'], ['the time it travels for', 'With time you\'d find a distance, not a wavelength'], ['its energy', 'Energy isn\'t in v = f × λ']]],
+    ['You know an object\'s mass. What else do you need to find its kinetic energy?', [['its speed', 'KE = ½ × m × v² needs the speed too'], ['its height', 'Height gives gravitational potential energy'], ['its weight', 'Weight comes from mass, so it adds nothing new'], ['its density', 'Density isn\'t in KE = ½ × m × v²']]],
+    ['You know the force on a box. What else do you need to find the pressure under it?', [['the area it presses on', 'Pressure is force ÷ area'], ['its mass', 'p = F ÷ A: pressure needs force and area'], ['its volume', 'Volume isn\'t in p = F ÷ A'], ['the distance it moves', 'That gives work done, not pressure']]],
+    ['You know a block\'s volume. What else do you need to find its mass?', [['its density', 'Mass is density × volume'], ['its speed', 'Speed isn\'t in ρ = m ÷ V'], ['its area', 'ρ = m ÷ V needs density, not area'], ['its temperature', 'Temperature isn\'t in ρ = m ÷ V']]]];
   C['S1.2'] = { id: 'S1.2', name: 'Choose the equation', point: 'S1.2', T: { which(r) { return fixed(r, 'S1.2-which', PICK_EQ); }, need(r) { return fixed(r, 'S1.2-need', NEED); } } };
 
   /* ---- S1.3 derived units, and two equations linked ---- */
@@ -352,9 +352,9 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
       },
       howMany(r) {
         return fixed(r, 'S1.15-many', [
-          ['How many cm² are in 1 m²?', [['10 000'], ['100', 'There are 100 cm in a metre, but an area is squared: 100 × 100'], ['1000', 'That is the number of mm in a metre'], ['1 000 000', 'That is the number of cm³ in 1 m³']]],
-          ['How many cm³ are in 1 m³?', [['1 000 000'], ['100', 'There are 100 cm in a metre, but a volume is cubed: 100 × 100 × 100'], ['10 000', 'That is the number of cm² in 1 m²'], ['1000', 'That is the number of cm³ in a litre']]],
-          ['How many mm² are in 1 m²?', [['1 000 000'], ['1000', 'There are 1000 mm in a metre, but an area is squared: 1000 × 1000'], ['10 000', 'That is the number of cm² in 1 m²'], ['100', 'That is the number of mm² in 1 cm²']]]]);
+          ['How many cm² are in 1 m²?', [['10 000', '100 cm × 100 cm = 10 000 cm²'], ['100', 'There are 100 cm in a metre, but an area is squared: 100 × 100'], ['1000', 'That is the number of mm in a metre'], ['1 000 000', 'That is the number of cm³ in 1 m³']]],
+          ['How many cm³ are in 1 m³?', [['1 000 000', '100 × 100 × 100 = 1 000 000 cm³'], ['100', 'There are 100 cm in a metre, but a volume is cubed: 100 × 100 × 100'], ['10 000', 'That is the number of cm² in 1 m²'], ['1000', 'That is the number of cm³ in a litre']]],
+          ['How many mm² are in 1 m²?', [['1 000 000', '1000 mm × 1000 mm = 1 000 000 mm²'], ['1000', 'There are 1000 mm in a metre, but an area is squared: 1000 × 1000'], ['10 000', 'That is the number of cm² in 1 m²'], ['100', 'That is the number of mm² in 1 cm²']]]]);
       },
       kNcm(r) {   // p = F ÷ A with F in kN and A in cm²
         const kN = pick(r, [1, 2, 3, 5, 6]), cm2 = pick(r, [20, 50, 100, 200]), p = sf(kN * 1000 / (cm2 / 1e4), 6);
@@ -486,13 +486,13 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
 
   /* ---- S1.9 say what a calculated value shows ---- */
   C['S1.9'] = { id: 'S1.9', name: 'What a value shows', point: 'S1.9', T: { shows(r) { return fixed(r, 'S1.9-shows', [
-    ['A student works out an efficiency of 120%. What does this show?', [['A mistake: no device is more than 100% efficient'], ['The device makes extra energy', 'Energy can\'t be made, so the useful output can\'t be more than the total'], ['The device is very efficient', 'Above 100% isn\'t possible, so something has gone wrong'], ['It wastes 20% of its energy', 'Wasting energy would give less than 100%, not more']]],
-    ['A block\'s density is 800 kg/m³. Water\'s is 1000 kg/m³. What does this show?', [['The block floats in water'], ['The block sinks in water', 'Only things denser than water sink'], ['A mistake: no solid is less dense than water', 'Wood and many plastics are less dense than water'], ['The block is lighter than any water', 'Density is mass per volume: a big block can still be heavy']]],
-    ['A kettle\'s efficiency works out at 90%. What does this show?', [['Most of the energy goes into heating the water'], ['A mistake: nothing is 90% efficient', 'Heaters can be very efficient: the wasted energy is small'], ['90% of the energy is wasted', 'Efficiency is the useful part, so 10% is wasted'], ['The kettle makes 10% more energy', 'Energy can\'t be made']]],
-    ['A ball\'s speed works out at 12 m/s after falling. What does this show?', [['A sensible answer for a fall of a few metres'], ['A mistake: balls can\'t fall that fast', 'Falling from about 7 m gives about 12 m/s'], ['The ball is speeding up at 12 m/s²', 'That is a speed, not an acceleration'], ['The ball is falling at the speed of sound', 'Sound travels at about 340 m/s']]],
-    ['A lamp\'s resistance works out at 0.5 Ω, then 12 Ω when hot. What does this show?', [['Its resistance rises as it heats up'], ['A mistake: resistance never changes', 'A filament lamp\'s resistance rises as it gets hotter'], ['The current rises as it heats up', 'More resistance means less current for the same voltage'], ['Its voltage falls to zero', 'Resistance alone says nothing about that']]],
-    ['A person\'s walking speed works out at 140 m/s. What does this show?', [['A mistake, such as a unit not converted: walking is about 1.5 m/s'], ['The person walks fast', '140 m/s is faster than a racing car, so it can\'t be right'], ['The answer needs rounding', 'Rounding won\'t fix a value about 100 times too big'], ['The unit should be km/h', '140 km/h is still far too fast for walking']]],
-    ['A resistor\'s resistance works out at −20 Ω. What does this show?', [['A mistake: a resistance can\'t be negative'], ['The current flows backwards', 'Turning the current round doesn\'t make resistance negative'], ['The resistor supplies energy to the circuit', 'A resistor only takes energy from the circuit'], ['The resistor is very good', 'A negative value means something has gone wrong']]]]); } } };
+    ['A student works out an efficiency of 120%. What does this show?', [['A mistake: no device is more than 100% efficient', 'Energy can\'t be made, so efficiency can\'t be over 100%'], ['The device makes extra energy', 'Energy can\'t be made, so the useful output can\'t be more than the total'], ['The device is very efficient', 'Above 100% isn\'t possible, so something has gone wrong'], ['It wastes 20% of its energy', 'Wasting energy would give less than 100%, not more']]],
+    ['A block\'s density is 800 kg/m³. Water\'s is 1000 kg/m³. What does this show?', [['The block floats in water', 'Less dense than water, so it floats'], ['The block sinks in water', 'Only things denser than water sink'], ['A mistake: no solid is less dense than water', 'Wood and many plastics are less dense than water'], ['The block is lighter than any water', 'Density is mass per volume: a big block can still be heavy']]],
+    ['A kettle\'s efficiency works out at 90%. What does this show?', [['Most of the energy goes into heating the water', '90% of the energy supplied is useful, so only 10% is wasted'], ['A mistake: nothing is 90% efficient', 'Heaters can be very efficient: the wasted energy is small'], ['90% of the energy is wasted', 'Efficiency is the useful part, so 10% is wasted'], ['The kettle makes 10% more energy', 'Energy can\'t be made']]],
+    ['A ball\'s speed works out at 12 m/s after falling. What does this show?', [['A sensible answer for a fall of a few metres', 'Falling from about 7 m gives about 12 m/s, so it makes sense'], ['A mistake: balls can\'t fall that fast', 'Falling from about 7 m gives about 12 m/s'], ['The ball is speeding up at 12 m/s²', 'That is a speed, not an acceleration'], ['The ball is falling at the speed of sound', 'Sound travels at about 340 m/s']]],
+    ['A lamp\'s resistance works out at 0.5 Ω, then 12 Ω when hot. What does this show?', [['Its resistance rises as it heats up', 'A filament gets hotter as the current rises, and its resistance goes up'], ['A mistake: resistance never changes', 'A filament lamp\'s resistance rises as it gets hotter'], ['The current rises as it heats up', 'More resistance means less current for the same voltage'], ['Its voltage falls to zero', 'Resistance alone says nothing about that']]],
+    ['A person\'s walking speed works out at 140 m/s. What does this show?', [['A mistake, such as a unit not converted: walking is about 1.5 m/s', 'Walking is about 1.5 m/s, so 140 m/s must be a slip'], ['The person walks fast', '140 m/s is faster than a racing car, so it can\'t be right'], ['The answer needs rounding', 'Rounding won\'t fix a value about 100 times too big'], ['The unit should be km/h', '140 km/h is still far too fast for walking']]],
+    ['A resistor\'s resistance works out at −20 Ω. What does this show?', [['A mistake: a resistance can\'t be negative', 'Resistance is never negative, so something went wrong'], ['The current flows backwards', 'Turning the current round doesn\'t make resistance negative'], ['The resistor supplies energy to the circuit', 'A resistor only takes energy from the circuit'], ['The resistor is very good', 'A negative value means something has gone wrong']]]]); } } };
 
   /* ---- S1.16 read and write standard form, and work with it on a calculator ---- */
   C['S1.16'] = {
@@ -502,7 +502,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         const m = pick(r, [2.4, 3.6, 5.2, 6.8, 7.5, 1.5]), p = pick(r, [-6, -5, -4, -3, 3, 4, 5, 6]), v = m * Math.pow(10, p), ord = num(sf(v, 6));
         const s = num(m) + ' × ' + pow10(p), big = p > 0;
         return Object.assign(choice(r, 'S1.16-write', 'Write ⟦' + ord + '⟧ in standard form.',
-          [[s, ''], [num(m) + ' × ' + pow10(-p), big ? 'A big number has a positive power of ten' : 'A small number has a negative power of ten'],
+          [[s, 'The decimal point moves ' + Math.abs(p) + ' places, and ' + (big ? 'a big number has a positive power' : 'a small number has a negative power')], [num(m) + ' × ' + pow10(-p), big ? 'A big number has a positive power of ten' : 'A small number has a negative power of ten'],
            [num(m) + ' × ' + pow10(big ? p - 1 : p + 1), 'Count again: the decimal point moves ' + Math.abs(p) + ' places'], [num(m * 10) + ' × ' + pow10(big ? p - 1 : p - 1), 'The first number must be between 1 and 10']], ''), { key: 'sf' + m + p });
       },
       read(r) {
@@ -525,13 +525,13 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     id: 'S1.17', name: 'Estimate and sense-check', point: 'S1.17',
     T: {
       sensible(r) { return fixed(r, 'S1.17-size', [
-        ['Which is a sensible mass for a car?', [['1 × 10³ kg'], ['1 × 10⁶ kg', 'That is 1000 tonnes, more like a ship'], ['1 × 10¹ kg', 'That is about a bag of shopping'], ['1 × 10⁻³ kg', 'That is 1 g, about a paper clip']]],
-        ['Which is a sensible mass for an apple?', [['1 × 10⁻¹ kg'], ['1 × 10¹ kg', 'That is 10 kg, a heavy suitcase'], ['1 × 10⁻³ kg', 'That is 1 g, about a paper clip'], ['1 × 10² kg', 'That is 100 kg, more than a person']]],
-        ['Which is a sensible diameter for an atom?', [['1 × 10⁻¹⁰ m'], ['1 × 10⁻³ m', 'That is 1 mm, big enough to see'], ['1 × 10⁻⁶ m', 'That is about the size of a bacterium'], ['1 × 10⁻¹⁵ m', 'That is about the size of a nucleus']]],
-        ['Which is a sensible wavelength for visible light?', [['5 × 10⁻⁷ m'], ['5 × 10⁻² m', 'That is 5 cm, a microwave'], ['5 × 10⁻¹¹ m', 'That is an X-ray or gamma ray'], ['5 × 10² m', 'That is a radio wave']]],
-        ['Which is the speed of light?', [['3 × 10⁸ m/s'], ['3 × 10² m/s', 'That is about the speed of sound'], ['3 × 10⁵ m/s', 'That is 3 × 10⁵ km/s written as m/s by mistake'], ['3 × 10¹² m/s', 'Nothing travels faster than light']]],
-        ['Which is a sensible height for a mountain?', [['5 × 10³ m'], ['5 × 10⁵ m', 'That is 500 km, higher than the space station orbits'], ['5 × 10¹ m', 'That is 50 m, a small hill'], ['5 × 10⁻³ m', 'That is 5 mm']]],
-        ['Which is a sensible mass for a person?', [['7 × 10¹ kg'], ['7 × 10³ kg', 'That is 7 tonnes, an elephant'], ['7 × 10⁻¹ kg', 'That is 700 g, less than a bag of sugar'], ['7 × 10⁵ kg', 'That is 700 tonnes, more than a loaded jumbo jet']]]]); },
+        ['Which is a sensible mass for a car?', [['1 × 10³ kg', '1000 kg, about a tonne, is a car'], ['1 × 10⁶ kg', 'That is 1000 tonnes, more like a ship'], ['1 × 10¹ kg', 'That is about a bag of shopping'], ['1 × 10⁻³ kg', 'That is 1 g, about a paper clip']]],
+        ['Which is a sensible mass for an apple?', [['1 × 10⁻¹ kg', '0.1 kg is 100 g, about an apple'], ['1 × 10¹ kg', 'That is 10 kg, a heavy suitcase'], ['1 × 10⁻³ kg', 'That is 1 g, about a paper clip'], ['1 × 10² kg', 'That is 100 kg, more than a person']]],
+        ['Which is a sensible diameter for an atom?', [['1 × 10⁻¹⁰ m', 'An atom is about 0.1 nm across'], ['1 × 10⁻³ m', 'That is 1 mm, big enough to see'], ['1 × 10⁻⁶ m', 'That is about the size of a bacterium'], ['1 × 10⁻¹⁵ m', 'That is about the size of a nucleus']]],
+        ['Which is a sensible wavelength for visible light?', [['5 × 10⁻⁷ m', 'Visible light is about 400 to 700 nm'], ['5 × 10⁻² m', 'That is 5 cm, a microwave'], ['5 × 10⁻¹¹ m', 'That is an X-ray or gamma ray'], ['5 × 10² m', 'That is a radio wave']]],
+        ['Which is the speed of light?', [['3 × 10⁸ m/s', 'Light travels at 3 × 10⁸ m/s'], ['3 × 10² m/s', 'That is about the speed of sound'], ['3 × 10⁵ m/s', 'That is 3 × 10⁵ km/s written as m/s by mistake'], ['3 × 10¹² m/s', 'Nothing travels faster than light']]],
+        ['Which is a sensible height for a mountain?', [['5 × 10³ m', '5000 m is a high mountain'], ['5 × 10⁵ m', 'That is 500 km, higher than the space station orbits'], ['5 × 10¹ m', 'That is 50 m, a small hill'], ['5 × 10⁻³ m', 'That is 5 mm']]],
+        ['Which is a sensible mass for a person?', [['7 × 10¹ kg', '70 kg is a typical adult'], ['7 × 10³ kg', 'That is 7 tonnes, an elephant'], ['7 × 10⁻¹ kg', 'That is 700 g, less than a bag of sugar'], ['7 × 10⁵ kg', 'That is 700 tonnes, more than a loaded jumbo jet']]]]); },
       estimate(r) {
         const [a, pa, b, pb, m, w] = pick(r, [[5.8, 6, 2.1, 2, 3, 6], [3.9, 8, 2.1, 3, 2, 4], [8.2, 5, 4.1, 2, 2, 1], [6.1, 7, 2.9, 4, 2, 1], [9.2, 9, 3.1, 6, 3, 9], [7.9, 4, 2.1, 1, 4, 2]]), p = pa - pb, q = r() < 0.5 ? p + 1 : p - 1;
         return Object.assign(choice(r, 'S1.17-est', 'Without a calculator, which is closest to ⟦(' + num(a) + ' × ' + pow10(pa) + ') ÷ (' + num(b) + ' × ' + pow10(pb) + ')⟧?',
@@ -560,9 +560,9 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         return typed('S1.18-calc', 'Work out ⟦' + num(a) + ' ' + op + ' ' + num(b) + '⟧. Give it to ' + n + ' significant figures.', '', sf(x, n), [['answer', num(+x.toPrecision(7))], ['answer', t]], { key: 'sc' + a + b, exact: t });
       },
       data(r) { return fixed(r, 'S1.18-data', [
-        ['Data: 4.20 V, 0.340 A. Calculator: 12.352941 Ω. How should you write the answer?', [['12.4 Ω'], ['12 Ω', 'That is only 2 significant figures; the data have 3'], ['12.352941 Ω', 'Far more figures than the data can support'], ['12.35 Ω', 'That is 4 significant figures; the data have 3']]],
-        ['Data: 2.5 kg, 3.0 m/s². Calculator: 7.5 N. How should you write the answer?', [['7.5 N'], ['7.50 N', 'That adds a figure the data don\'t have'], ['8 N', 'That rounds away a figure the data do have'], ['7 N', 'That is rounded down, and to 1 figure']]],
-        ['Data: 1.75 m, 0.80 s. Calculator: 2.1875 m/s. How should you write the answer?', [['2.2 m/s'], ['2.1875 m/s', 'Far more figures than the data can support'], ['2.19 m/s', 'The least precise value, 0.80 s, has 2 significant figures'], ['2 m/s', 'That is 1 figure: the data have at least 2']]]]); }
+        ['Data: 4.20 V, 0.340 A. Calculator: 12.352941 Ω. How should you write the answer?', [['12.4 Ω', 'The data have 3 significant figures, so the answer has 3'], ['12 Ω', 'That is only 2 significant figures; the data have 3'], ['12.352941 Ω', 'Far more figures than the data can support'], ['12.35 Ω', 'That is 4 significant figures; the data have 3']]],
+        ['Data: 2.5 kg, 3.0 m/s². Calculator: 7.5 N. How should you write the answer?', [['7.5 N', 'The data have 2 significant figures, so the answer has 2'], ['7.50 N', 'That adds a figure the data don\'t have'], ['8 N', 'That rounds away a figure the data do have'], ['7 N', 'That is rounded down, and to 1 figure']]],
+        ['Data: 1.75 m, 0.80 s. Calculator: 2.1875 m/s. How should you write the answer?', [['2.2 m/s', 'The least precise value, 0.80 s, has 2 significant figures'], ['2.1875 m/s', 'Far more figures than the data can support'], ['2.19 m/s', 'The least precise value, 0.80 s, has 2 significant figures'], ['2 m/s', 'That is 1 figure: the data have at least 2']]]]); }
     }
   };
 

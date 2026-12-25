@@ -308,10 +308,10 @@
   function fbOf(it, a) {
     if (!a && a !== 0) return '';
     const ok = right(it, a), say = it.type === 'choice' && !it.spot ? it.opts.find(o => o.k === it.answer).why || (ok ? it.say : '') : it.say;
-    const slip = it.type === 'choice' && !ok && !it.spot ? it.opts.find(o => o.k === a).why : '';   // a wrong pick's slip sits in the same box, so the page still fits
+    const slip = it.type === 'choice' && !it.spot ? (ok ? say : it.opts.find(o => o.k === a).why) : '';   // a wrong pick's slip, or why the right one is right, sits in the same box, so the page still fits
     return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + ans(it) : ''), slip) +
       (it.type === 'num' && wrongUnit(it, a) ? '<p class="say">' + (it.unit ? 'The unit is ' + sup(esc(it.unit)) + ', not ' + sup(esc(readAns(a, it.unit).typed)) + '.' : 'This answer has no unit: type the number only.') + '</p>' : '') +
-      (!ok && it.type === 'choice' && !it.spot || !say ? '' : '<p class="say">' + nb(say) + '</p>') +
+      (it.type === 'choice' && !it.spot || !say ? '' : '<p class="say">' + nb(say) + '</p>') +
       (it.work ? '<div class="work" data-check="working">' + it.work.map(w => '<div class="wl"><span class="wlhs">' + sup(esc(w[0])) + '</span><span class="weq">=</span><span class="wr">' + sup(esc(w[1])) + '</span></div>').join('') + '</div>' : '');   // a wrong pick gets one sentence, its slip; the figure shows the right reading
   }
   function itemBody(it, j, feedback) { return it.type === 'num' ? numBody(it, j, feedback) : it.type === 'place' ? '' : choiceBody(it, j, feedback); }
@@ -328,7 +328,7 @@
     return sup(esc(t)).replace(/\S+(?: [+−×÷=] \S+)+/g, m => '<span class="eqn">' + m + '</span>')   // an equation or a sum never breaks (T4), in words too: amp × second
       .replace(/(\d) (?=[A-Za-zΩ°])/g, '$1\u00a0');
   }
-  function fb(ok, word, slip) { return '<p class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? I.ok : I.no) + '<span>' + sup(esc(word)) + (slip ? '<span class="slip">' + nb(slip) + '.</span>' : '') + '</span></p>'; }
+  function fb(ok, word, slip) { return '<p class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? I.ok : I.no) + '<span>' + sup(esc(word)) + (slip ? '<span class="slip">' + nb(slip) + (/[.?!]$/.test(slip) ? '' : '.') + '</span>' : '') + '</span></p>'; }
 
   /* Learn steps 3 to 5: Recognise, Spot the error and Do it, one question at a time with feedback after each */
   function practice() {
