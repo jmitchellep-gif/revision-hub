@@ -315,3 +315,10 @@ One fresh review: 11 must-fix points and most of the smaller ones corrected; the
 - **The Big Bang (S82):** the expansion is worked out for a universe 13.8 billion years old. The picture is always full, so that it never looks like an explosion with a centre. From a galaxy: every other galaxy moves away. CMB: the same from every direction.
 
 One fresh review: 20 points, all corrected; the corrections were checked by us, not by a second reviewer. Every Astrophysics star now has a simulation.
+
+## Energy Lab in the new format (LIVE 25 Dec 2026)
+
+- All eight simulations (S30 to S36, S75): one picture fills the bench, the graph sits on a dark board beside it (under it on a phone), and a row of readings goes under the picture. `enBench()` and `enBoard()` in `energy/common.js` do this; a scene drawn with `enFit()` paints its background out to the edges when its box has `full`.
+- 50 information cards (it was 31), most with a small drawing; the Learn pop-ups use some of them (`nPic`). The Learn steps and questions are the ones reviewed before.
+- Fresh review: 23 points, all corrected; the corrections were checked by us, not by a second reviewer.
+- Our choices, easy to change: while a car brakes or a band launches the toy, the row names the two stores and the method; at rest it names only the store that holds the energy. The work done on the ramp shows only in Explore, because Learn asks for it.
