@@ -8,7 +8,7 @@ window.StudentDemo = (function () {
     sam: { name: 'Sam', label: 'First visit', target: null, old: 'new' },
     leo: { name: 'Leo', label: 'Back after a week', target: 7, old: 'halfway', launched: true },
     ella: { name: 'Ella', label: 'A little evidence', target: 5, old: 'discovering' },
-    maya: { name: 'Maya', label: 'Night before a test', target: 7, old: 'ready', launched: true }
+    maya: { name: 'Maya', label: 'Night before a test', target: 8, old: 'ready', launched: true }
   };
   /* For each topic: stages out along its stars (0 not started, 1 tried, 2 igniting, 3 main-sequence, F main-sequence and fading),
      exam questions as [% , marks on each star], the teacher's test as [%, days ago], and ratings (0 = not rated) */
@@ -34,17 +34,19 @@ window.StudentDemo = (function () {
       ['100000000000', null, null, [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
       ['0000000000', null, null, []], ['00000000', null, null, []], ['0000000000', null, null, []], ['00000000', null, null, []],
       ['00000000', null, null, []], ['000000000', null, null, []]],
+    /* the same stars as the story's Maya (STUDENTS.ready in lightkeeper/student.js): the demo switches between the two */
     maya: [
-      ['2232212212322112', [59, 2], [54, 25], [4, 4, 4, 3, 3, 4, 3, 3, 4, 3, 2, 4, 3, 2, 3, 3]],
-      ['332322332233', [74, 2], [70, 18], [4, 4, 4, 4, 3, 4, 4, 4, 5, 4, 4, 4]],
-      ['3223223222', [66, 2], [69, 39], [4, 4, 3, 4, 4, 4, 3, 3, 4, 4]],
-      ['33233222', [81, 3], [78, 25], [5, 4, 4, 4, 4, 4, 4, 3]],
-      ['2211000000', [44, 4], null, [3, 3, 2, 2, 0, 0, 0, 0, 0, 0]], ['00000000', null, null, []],
-      ['33333233', [86, 3], [84, 53], [5, 5, 4, 4, 5, 4, 5, 5]],
-      ['210000000', null, null, [4, 2, 0, 0, 0, 0, 0, 0, 0]]]
+      ['3333333333333333', [84, 3], [82, 25], [5, 5, 5, 4, 4, 5, 5, 4, 5, 4, 5, 4, 4, 4, 5, 4]],
+      ['333333333333', [80, 3], [78, 18], [5, 4, 5, 4, 4, 5, 4, 4, 5, 5, 4, 4]],
+      ['33333F3232', [79, 3], [76, 39], [5, 5, 4, 5, 5, 4, 4, 3, 5, 3]],
+      ['33333333', [86, 3], [85, 53], [5, 5, 4, 5, 5, 4, 5, 4]],
+      ['3333322F22', [74, 3], [72, 32], [5, 5, 4, 4, 4, 3, 3, 4, 3, 3]],
+      ['33333333', [81, 3], [79, 60], [5, 4, 5, 4, 4, 5, 4, 4]],
+      ['33333333', [88, 3], [87, 74], [5, 5, 4, 5, 5, 4, 5, 5]],
+      ['333221100', [68, 2], null, [5, 4, 4, 3, 3, 2, 2, 0, 0]]]
   };
   /* Ratings on the points of the four core skills, given out in turn. An empty list is a skill not rated yet. */
-  var SKILL_RATINGS = { chloe: [[4, 4, 3, 4, 5, 3, 3], [4, 3, 3, 4], [3, 4, 2], []], leo: [[4, 5, 4, 3], [4, 4, 3], [], []], ella: [[2, 3, 2], [], [], []], maya: [[4, 4, 5, 3], [4, 3, 4], [4, 3, 3], [3, 4, 3]] };
+  var SKILL_RATINGS = { chloe: [[4, 4, 3, 4, 5, 3, 3], [4, 3, 3, 4], [3, 4, 2], []], leo: [[4, 5, 4, 3], [4, 4, 3], [], []], ella: [[2, 3, 2], [], [], []], maya: [[5, 4, 5, 4], [4, 5, 4], [4, 3, 4], [4, 5, 4]] };
   /** The same number every time for the same words. */
   function pick(words, n) { var v = 7; for (var i = 0; i < words.length; i++) v = (v * 31 + words.charCodeAt(i)) % 99991; return v % n; }
   function weekday(t) { var d = new Date(t + 8 * 3600000).getUTCDay(); return t - (d === 0 ? 2 : d === 6 ? 1 : 0) * DAY; }
@@ -79,17 +81,22 @@ window.StudentDemo = (function () {
         mine.forEach(function (s) { run += 2; var want = Math.round(run * T[2][0] / 100), g = Math.max(0, Math.min(2, want - sum)); sum += g; add(s.id, (now - t) / DAY, 'Teacher exam', g, 2, { name: 'Test' }); }); }
     });
     /* whole school exams: name, marks, out of, days ago. With tests and papers of 30 marks or more, these make the average exam grade */
-    out.exams = ({ chloe: [['Year 10 exam, Paper 1P', 66, 110, 180], ['November exam, Paper 1P', 60, 110, 33]], leo: [['Year 10 exam, Paper 1P', 71, 110, 180]], maya: [['Year 10 exam, Paper 1P', 64, 110, 180], ['November exam, Paper 1P', 68, 110, 33]] }[id] || [])
+    out.exams = ({ chloe: [['Year 10 exam, Paper 1P', 66, 110, 180], ['November exam, Paper 1P', 60, 110, 33]], leo: [['Year 10 exam, Paper 1P', 71, 110, 180]], maya: [['Year 10 exam, Paper 1P', 78, 110, 180], ['November exam, Paper 1P', 87, 110, 33]] }[id] || [])
       .map(function (x) { return { name: x[0], got: x[1], of: x[2], t: weekday(now - x[3] * DAY) }; });
     /* what has been covered in school: [topic, days since it was started, days since it was finished, or 0 with how many key ideas so far] */
-    out.school = {}; ({ chloe: [[1, 330, 260], [2, 255, 190], [7, 120, 60], [3, 58, 18], [4, 16, 0, 3]], leo: [[1, 330, 250], [2, 240, 165], [7, 110, 40], [4, 30, 0, 4]], ella: [[1, 40, 0, 4]], maya: [[1, 420, 350], [2, 345, 270], [7, 265, 210], [4, 200, 150], [3, 140, 60], [5, 50, 0, 4], [8, 20, 0, 2]] }[id] || []).forEach(function (x) {
+    out.school = {}; ({ chloe: [[1, 330, 260], [2, 255, 190], [7, 120, 60], [3, 58, 18], [4, 16, 0, 3]], leo: [[1, 330, 250], [2, 240, 165], [7, 110, 40], [4, 30, 0, 4]], ella: [[1, 40, 0, 4]], maya: [[1, 420, 350], [2, 345, 270], [7, 265, 210], [4, 200, 170], [3, 165, 120], [5, 115, 80], [6, 75, 40], [8, 35, 0, 7]] }[id] || []).forEach(function (x) {
       function iso(ago) { return new Date(weekday(now - ago * DAY) + 8 * 3600000).toISOString().slice(0, 10); }
       out.school[x[0]] = x[2] ? { from: iso(x[1]), to: iso(x[2]) } : { from: iso(x[1]), ideas: {} };
       stars.filter(function (s) { return s.t === x[0]; }).slice(0, x[3] || 0).forEach(function (s, i) { out.school[x[0]].ideas[s.id] = iso(x[1] - 3 * i); });
     });
     if (id === 'maya') out.test = { topic: 1, t: now + DAY };
-    out.labs = { chloe: { 7: [8, 10] }, sam: {}, leo: { 7: [9, 10], 1: [7, 10] }, ella: {}, maya: { 7: [10, 10], 1: [6, 10], 2: [8, 10] } }[id];
-    out.skills = { chloe: [2, 0, 1, 0], sam: [0, 0, 0, 0], leo: [2, 1, 1, 1], ella: [0, 0, 0, 0], maya: [3, 2, 1, 2] }[id];
+    out.labs = { chloe: { 7: [8, 10] }, sam: {}, leo: { 7: [9, 10], 1: [7, 10] }, ella: {}, maya: { 7: [10, 10], 1: [9, 10], 2: [9, 10] } }[id];
+    out.skills = { chloe: [2, 0, 1, 0], sam: [0, 0, 0, 0], leo: [2, 1, 1, 1], ella: [0, 0, 0, 0], maya: [3, 3, 2, 3] }[id];
+    /* checks on the core skill stars, 0 to 3 as above, in the order K1 to K15 */
+    out.core = []; ({ maya: '333333333333323' }[id] || '').split('').forEach(function (c, i) {
+      var k = 'K' + (i + 1), ago = 13.4 + i % 5 * 2; function row(d, got, of) { out.core.push({ id: 'dk' + out.core.length, star: k, t: now - d * DAY, kind: 'Star check', got: got, of: of, who: id }); }
+      if (c === '3') { row(ago, 9 + i % 2, 10); [1, 4, 11].forEach(function (d) { row(ago - d, d === 4 ? 5 : 4, 5); }); } else row(ago, 6, 10);
+    });
     return out;
   }
   return { WHO: WHO, ORDER: ['chloe', 'sam', 'ella', 'leo', 'maya'], build: build };
