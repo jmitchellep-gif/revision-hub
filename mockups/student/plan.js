@@ -83,6 +83,7 @@ window.Plan = (function () {
 
   /* ---- today's session ---- */
   var KIND = { check: ['Check'], review: ['Review'], mixed: ['Review'], learn: ['Learn'], improve: ['Improve'], practise: ['Practise'], diagnostic: ['Diagnostic'], rate: ['Rate'], exam: ['Exam questions'], lab: [window.Resources || window.COSMOS_DASHBOARD ? 'Simulation' : 'Lab'], rest: ['Break'], end: ['Finish'], paper: ['Timed test'] };
+  if (window.COSMOS_DASHBOARD) { KIND.exam = ['Exam questions and review']; KIND.end = ['Review confidence']; KIND.diagnostic = ['Diagnostic test']; }     // the same words as Home
   function tested(k) { return k === 'check' || k === 'review' || k === 'mixed'; }
   function item(t) {
     var s = t.star, k = t.kind === 'confirm' ? 'check' : t.kind, n = t.name || (k === 'lab' && s ? t.title : k === 'improve' ? S.point(t.run.pt) : s ? S.name(s) : S.TOPICS[t.t]);
@@ -151,7 +152,12 @@ window.Plan = (function () {
     Dash.skill(4).ideas.forEach(function (x) { Dash.skillChecks(x.id).forEach(function (r) { if (r.got / r.of >= S.RULES.open / 100) from = Math.max(from, r.t); }); });
     if (!l.length || marked().filter(function (e) { return e.why === 'technique' && e.t > from; }).length < 3) return null;
     function low(x) { return x.quiz ? x.quiz.got / x.quiz.of : -1; } var x = l.sort(function (a, b) { return low(a) - low(b); })[0], check = x.quiz && low(x) >= .5;
-    var o = item({ kind: check ? 'check' : 'learn', m: check ? 10 : 5, title: Dash.CORE[x.id].n, name: Dash.CORE[x.id].n, why: 'Exam technique has cost you marks lately', href: Dash.coreUrl(x.id, check) }); o.lost = 1; o.key += x.id; return o;
+    var o = item({ kind: check ? 'check' : 'learn', m: check ? 10 : 5, title: Dash.CORE[x.id].n, name: Dash.CORE[x.id].n, why: 'Exam technique has cost you marks lately', href: Dash.coreUrl(x.id, check) }); o.lost = 1; o.core = 1; o.key += x.id; return o;
+  }
+  /** The core skill that needs work most, as one step: a review that is due, then the lowest check, then the first not tried. It opens on the skills pages. */
+  function coreStep() {
+    var x = window.Dash && Dash.corePick([].concat.apply([], [1, 2, 3, 4].map(function (k) { return Dash.skill(k).ideas; }))); if (!x) return null; var c = Dash.CORE[x.id];
+    var o = item({ kind: x.due ? 'review' : x.learn ? 'learn' : 'check', m: x.learn ? 5 : 10, title: c.n, name: c.n, why: x.due ? 'Due for review' : x.quiz ? 'Your last check was ' + x.quiz.got + '/' + x.quiz.of : 'Not tried yet', href: Dash.coreUrl(x.id, !x.learn) }); o.key += x.id; o.core = 1; return o;
   }
   /** Key ideas to work on, best first, each as the steps it needs: [improve or learn, check], or just a check. */
   function blocksFor(t) {
@@ -206,6 +212,7 @@ window.Plan = (function () {
       two = S.by[star] ? S.by[star].t : t;
       /* the simulation for the idea just learned, if its quiz hasn't been taken; if it has none, the topic's lab */
       var own = star && !seq.some(function (x) { return x.k === 'lab'; }) && S.labFirst(star), lab = own || S.LABS.filter(function (l) { return l.t === two && !(S.base.labs || {})[two] && !S.starsOf(two).some(function (x) { return S.lastTest(x.id); }) && S.starsOf(two).some(function (x) { return S.life()[x.id].stage < 3; }) && !seq.some(function (x) { return x.k === 'lab'; }); })[0];
+      var core = NEW && len >= 50 && !t && !blank() && !tech && coreStep(); if (core && core.m <= room) put(core);     // one core skill in a session of an hour with no topic chosen
       if (lab && len >= 50 && room >= 15 && !blank()) { rest(); put(item(own ? S.task('lab', star) : labStep(lab))); }
       for (i = 0; i < 8 && room >= 8; i++) if (!(i % 2 ? study(99, blank() ? two : t) || test(other(two) || other(t), 15) : test(other(two), 15) || study(99, two) || study(99, t))) break;
     }
@@ -229,7 +236,7 @@ window.Plan = (function () {
       if (s.k === 'learn') return !after(S.mine.learned[s.star]);
       if (s.k === 'improve') return S.mine.weak.some(function (w) { return w.pt === s.run.pt; });
       if (s.k === 'lab' && s.star) { var test = S.lastTest(s.star); return !(test && after(test.t)); }
-      return !(tested(s.k) && (s.run.stars || [s.star]).every(function (x) { var c = S.lastCheck(x); return c && after(c.t); }));
+      return !(tested(s.k) && s.run && (s.run.stars || [s.star]).every(function (x) { var c = S.lastCheck(x); return c && after(c.t); }));
     }));
   }
   /** Breaks that no longer sit between two steps go. */
@@ -246,14 +253,23 @@ window.Plan = (function () {
   }
   function move(i, to) { var s = plan()[i]; edit('Moved ' + said(s), function (q) { q.splice(to, 0, q.splice(i, 1)[0]); }); }
   /** Other things that could go in this line, none already in the plan. */
-  function others(seq, s) {
-    var t = topicNow() || s.t, have = {}, had = seq.some(function (x) { return x.k === 'mixed' || x.k === 'review'; }), out = [], n = 0; seq.forEach(function (x) { if (x.star) have[x.star] = 1; });
+  function others(seq, s, tt) {
+    if (tt == null) tt = topicNow(); var t = tt || s.t, have = {}, had = seq.some(function (x) { return x.k === 'mixed' || x.k === 'review'; }), out = [], n = 0; seq.forEach(function (x) { if (x.star) have[x.star] = 1; });
     function add(x) { if (x && !(x.star && have[x.star])) { out.push(x); if (x.star) have[x.star] = 1; return true; } }
     if (!had) add(reviews(3)); if (!seq.some(function (x) { return x.k === 'diagnostic'; })) add(diagnostic(t));
-    var B = blocksFor(t).concat(topicNow() ? [] : blocksFor(0)); B.some(function (b) { return b.length > 1 && add(b[0]) && ++n === 2; }); B.some(function (b) { return b.length === 1 && add(b[0]); });
-    n = 0; examStars(t).concat(topicNow() ? [] : examStars(0)).some(function (x) { return !have[x] && add(exam(x, s.k === 'exam' ? s.m : 10)) && ++n === (s.k === 'exam' ? 2 : 1); });
+    var B = blocksFor(t).concat(tt ? [] : blocksFor(0)); B.some(function (b) { return b.length > 1 && add(b[0]) && ++n === 2; }); B.some(function (b) { return b.length === 1 && add(b[0]); });
+    n = 0; examStars(t).concat(tt ? [] : examStars(0)).some(function (x) { return !have[x] && add(exam(x, s.k === 'exam' ? s.m : 10)) && ++n === (s.k === 'exam' ? 2 : 1); });
     var l = S.LABS.filter(function (l) { return l.t === t; })[0]; if (l && !seq.some(function (x) { return x.k === 'lab'; })) add(item(labStep(l)));
+    if (NEW && !tt && !seq.some(function (x) { return x.core; })) add(coreStep());
     return out.slice(0, 6);
+  }
+  /** Put step x in line i. A lesson's own check, and the exam questions on the same idea, go with it. */
+  function swapIn(q, i, x) {
+    var old = q[i], c = q[i + 1], pair = old.k === 'learn' || old.k === 'improve', to = x.k === 'learn' || x.k === 'improve'; q[i] = x; if (!pair) { if (x.k === 'learn') q.splice(i + 1, 0, checked(x.star)); return; }
+    if (c.k === 'check' && c.star === old.star) { if (to) q[i + 1] = checked(x.star); else q.splice(i + 1, 1); }
+    if (to) q.forEach(function (e, n) { if (n > i && e.k === 'exam' && e.star === old.star) q[n] = exam(x.star, e.m); });
+    else if (!S.life()[old.star].stage) for (var n = q.length - 1; n > i; n--) if (q[n].k === 'exam' && q[n].star === old.star) q.splice(n, 1);     // no exam questions on an idea that is no longer taught
+    if (x.k === 'diagnostic') while (total(q) > length() && q.length > i + 2) { var out = q.splice(q.length - 2, 1)[0]; if (out.k === 'check' && q[q.length - 2].k === 'learn' && q.length > i + 2) q.splice(q.length - 2, 1); }     // a long test takes the time of the steps after it
   }
   /** Why this order, saying only what is true of this session. */
   function reasons(seq) {
@@ -273,7 +289,7 @@ window.Plan = (function () {
   function gold(act, word) { return '<button class="gold" data-pl="' + act + '"><span>' + word + '</span>' + I('arrow') + '</button>'; }
   function sentence(s) { var g = live(), d = g && g.did[g.did.length - 1]; return s.k === 'rest' ? 'Up next: ' + g.steps[g.i + 1].title : why(s, d) || ''; }
   function first(s, label, times, btn, act, extra) {
-    return '<div class="now1"><div class="pp">' + (s.k === 'rest' ? '<span class="cup">' + I('cup') + '</span>' : s.t ? Art.picture(s.star, s.t) : Art.picture(s.run.stars[0], S.by[s.run.stars[0]].t)) + '</div><div class="pwh"><p class="lab">' + label + '</p><h2>' + esc(s.title) + '</h2><p class="why">' + esc(sentence(s)) + '</p><p class="tm">' + I('clock') + times + '</p>' + gold(act, btn) + (extra || '') + '</div></div>';
+    return '<div class="now1"><div class="pp">' + (s.k === 'rest' || s.core ? '<span class="cup">' + I(s.core ? 'skill' : 'cup') + '</span>' : s.t ? Art.picture(s.star, s.t) : Art.picture(s.run.stars[0], S.by[s.run.stars[0]].t)) + '</div><div class="pwh"><p class="lab">' + label + '</p><h2>' + esc(s.title) + '</h2><p class="why">' + esc(sentence(s)) + '</p><p class="tm">' + I('clock') + times + '</p>' + gold(act, btn) + (extra || '') + '</div></div>';
   }
   function today() {
     var g = live(); if (g) return going(g);
@@ -284,20 +300,21 @@ window.Plan = (function () {
     var none = seq[0].k === 'end';
     return ask + '<div class="tt2"><div class="go1">' + (none ? '' : '<b class="clk">' + hm(t0) + ' to ' + hm(t0 + sum) + '</b><p class="why">' + (sum === 60 ? '1 hour' : sum > 60 ? dur(sum) : sum + ' minutes') + '</p>' + gold('start', 'Start')) + '</div>' +
       '<div class="pln">' + (none ? '<div class="nowt"><p>Nothing in this session</p></div>' : '<div class="tbl" role="table"><div class="tl th" role="row"><span role="columnheader">Time</span><span role="columnheader">Activity</span><span role="columnheader">Topic</span><span role="columnheader">Length</span></div>' +
-      seq.map(function (s, i) { var c = '<span role="cell" class="t">' + hm(t0 + s.at) + '</span><b role="cell">' + KIND[s.k][0] + '</b><span role="cell" class="nm1">' + (s.k === 'rest' ? I('cup') : s.t ? Art.topic(s.t) : s.k === 'mixed' ? Art.stage({ fading: true }) : '') + '<i>' + esc(s.k === 'end' ? (none ? '' : 'How confident are you now?') : s.name) + (why(s, seq[i - 1]) && s.k !== 'rest' ? '<small>' + esc(why(s, seq[i - 1])) + '</small>' : '') + '</i></span><span role="cell" class="m">' + s.m + ' min</span>';
+      seq.map(function (s, i) { var c = '<span role="cell" class="t">' + hm(t0 + s.at) + '</span><b role="cell">' + KIND[s.k][0] + '</b><span role="cell" class="nm1">' + (s.k === 'rest' ? I('cup') : s.core ? I('skill') : s.t ? Art.topic(s.t) : s.k === 'mixed' ? Art.stage({ fading: true }) : '') + '<i>' + esc(s.k === 'end' ? (none ? '' : 'How confident are you now?') : s.name) + (why(s, seq[i - 1]) && s.k !== 'rest' && !(NEW && s.k === 'lab' && s.star) ? '<small>' + esc(why(s, seq[i - 1])) + '</small>' : '') + '</i></span><span role="cell" class="m">' + s.m + ' min</span>';
         return s.k !== 'end' ? '<button role="row" class="tl" data-pl="row" data-n="' + i + '">' + c + '</button>' : '<div role="row" class="tl fin1">' + c + '</div>'; }).join('') + '</div>') +
-      '<div class="pf1">' + (none ? '' : '<button class="quiet" data-pl="why">Why this order?</button>') + (S.mine.own && seq.length && isOwn() ? '<button class="quiet" data-pl="again">Suggest again</button>' : '') + '<span class="gap"></span>' + backs() + '</div></div>' +
+      '<div class="pf1">' + (none ? '' : '<button class="quiet" data-pl="why">Why this order?</button>') + (NEW ? none ? '' : '<button class="quiet" data-dash="edit">Edit plan</button>' : S.mine.own && seq.length && isOwn() ? '<button class="quiet" data-pl="again">Suggest again</button>' : '') + '<span class="gap"></span>' + backs() + '</div></div>' +
       mine() + '</div>';
   }
   /** The student's own choices, always there beside the plan. */
   function mine() {
     var n = reviews(), due = n ? (n.run.stars || [1]).length : 0;
     return '<nav class="own1" aria-labelledby="own1"><h2 id="own1">Choose for myself</h2>' + (due ? '<button data-pl="reviews">' + Art.stage({ fading: true }) + '<span>' + (S.story() ? 'Star reviews' : 'Reviews') + '</span><b>' + due + '</b>' + I('go') + '</button>' : '') +
-      [['topics', 'book', 'Topics'], ['exams', 'paper', 'Exam questions'], window.Resources ? ['resources', 'lab', 'Resources'] : ['labs', 'lab', 'Labs'], ['skills', 'skill', 'Skills']].map(function (x) { return '<a href="#' + x[0] + '">' + I(x[1]) + '<span>' + x[2] + '</span>' + I('go') + '</a>'; }).join('') + '</nav>';
+      (NEW ? [['map', 'book', 'Map'], ['exams', 'paper', 'Exams'], ['resources', 'lab', 'Resources']] : [['topics', 'book', 'Topics'], ['exams', 'paper', 'Exam questions'], window.Resources ? ['resources', 'lab', 'Resources'] : ['labs', 'lab', 'Labs'], ['skills', 'skill', 'Skills']]).map(function (x) { return '<a href="#' + x[0] + '">' + I(x[1]) + '<span>' + x[2] + '</span>' + I('go') + '</a>'; }).join('') + '</nav>';
   }
   function isOwn() { var o = S.mine.own; return !!o && o.day === iso(midnight()) && o.len === length() && (o.t || 0) === topicNow() && (NEW ? ownSteps().length > 1 : o.n === S.mine.results.length); }
   /** One line of the plan: what it is, what could go there instead, and where it goes. */
   function row(i) {
+    if (NEW) return Dash.edit(i);     // one Edit plan, wherever it is opened
     var seq = plan(), s = seq[i], last = seq.length - 2, o = s.k === 'rest' ? [] : others(seq, s); ed = { row: i, seq: o };
     Pages.pop(s.title, '<p class="why">' + (s.k === 'rest' || !why(s, seq[i - 1]) ? '' : esc(why(s, seq[i - 1])) + ' · ') + s.m + ' minutes</p><div class="mv"><button class="line" data-pl="mv" data-n="-1"' + (i ? '' : ' disabled') + '>' + '<span class="flip">' + I('down') + '</span>' + 'Earlier</button><button class="line" data-pl="mv" data-n="1"' + (i < last ? '' : ' disabled') + '>' + I('down') + 'Later</button></div>' +
       (o.length ? '<h3>Swap for</h3><ul class="swp">' + o.map(function (x, n) { return '<li><button data-pl="swap" data-n="' + n + '"><b>' + KIND[x.k][0] + '</b><span>' + esc(x.name) + '</span><i>' + x.m + ' min</i></button></li>'; }).join('') + '</ul>' : ''),
@@ -370,17 +387,22 @@ window.Plan = (function () {
   function byDate(a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }
   function paper(e) { var n = subj(e.sj); return e.p.indexOf(n) === 0 ? e.p : n + ' · ' + e.p; }
   function span(w) { var a = monday(w), b = plus(a, 6); return a.getMonth() === b.getMonth() ? a.getDate() + '–' + b.getDate() + ' ' + MON[b.getMonth()] : a.getDate() + ' ' + MON[a.getMonth()] + ' – ' + b.getDate() + ' ' + MON[b.getMonth()]; }
+  /** The exams and tests on a day of My week, each opening its own editor. */
+  function dayTests(d) {
+    if (!NEW) return ''; var k = iso(d);
+    return P().exams.filter(function (e) { return e.d === k; }).map(function (e) { return '<button class="blk tst" data-pl="exam" data-id="' + e.id + '"><b>Exam</b><span>' + esc(paper(e)) + '</span></button>'; }).concat(S.tests().filter(function (T) { return T.date === k; }).map(function (T) { return '<button class="blk tst" data-test="open" data-id="' + T.id + '"><b>Test</b><span>' + esc(S.TOPICS[T.topic] || 'Physics') + '</span></button>'; })).join('');
+  }
   function myWeek() {
-    var a = monday(week), all = blocks(week), m = iso(a), e = firstExam();
+    var a = monday(week), all = blocks(week), m = iso(a), e = firstExam(), T = NEW && S.test(); if (T && e && e.d < T.date) T = null;
     return '<div class="wkb"><button class="line sqb" data-pl="wk" data-n="-1" aria-label="Week before">' + I('back') + '</button><h1>' + span(week) + '</h1><button class="line sqb" data-pl="wk" data-n="1" aria-label="Week after">' + I('go') + '</button>' + (week ? '<button class="line" data-pl="wk" data-n="0">This week</button>' : '') + '<span class="gap"></span>' + backs() + '<button class="line" data-pl="add" data-d="' + (week ? 0 : dayNo()) + '">' + I('plus') + 'Add block</button><button class="gold" data-pl="fill"' + (week < 0 ? ' disabled' : '') + '><span>Fill my week</span></button></div>' +
       '<div class="dsel" role="radiogroup" aria-label="Day">' + DAYS.map(function (d, i) { return '<button role="radio" aria-checked="' + (i === sel) + '" data-pl="day" data-n="' + i + '">' + d + '<b>' + plus(a, i).getDate() + '</b></button>'; }).join('') + '</div>' +
       '<div class="wk">' + DAYS.map(function (d, i) {
         var now = !week && i === dayNo();
-        return '<section class="dy' + (now ? ' now' : '') + (i === sel ? ' sel' : '') + '" data-day="' + i + '"><h2>' + d + ' ' + plus(a, i).getDate() + (now ? '<span>Today</span>' : '') + '</h2>' + all.filter(function (b) { return b.d === i; }).map(function (b) {
+        return '<section class="dy' + (now ? ' now' : '') + (i === sel ? ' sel' : '') + '" data-day="' + i + '"><h2>' + d + ' ' + plus(a, i).getDate() + (now ? '<span>Today</span>' : '') + '</h2>' + dayTests(plus(a, i)) + all.filter(function (b) { return b.d === i; }).map(function (b) {
           var st = mark(b);
           return '<button class="blk sj-' + b.sj + (isPast(b, week) ? ' was' : '') + '" data-pl="edit" data-id="' + b.id + '"><b>' + subj(b.sj) + '</b><span>' + hm(b.s) + '–' + hm(b.s + b.len) + '</span>' + (st ? '<span class="st">' + I(st === 'done' ? 'tick' : 'minus') + (st === 'done' ? 'Done' : 'Missed') + '</span>' : '') + '</button>'; }).join('') +
           '<button class="add" data-pl="add" data-d="' + i + '" aria-label="Add a block on ' + d + '">' + I('plus') + '</button></section>'; }).join('') + '</div>' +
-      '<div class="wkf"><button class="quiet" data-pl="hours">Weekly hours' + I('go') + '</button>' + (e ? '<button class="ex1" data-pl="exam" data-id="' + e.id + '"><b>First exam</b><span>' + esc(paper(e)) + ' · ' + day(fromIso(e.d)) + '</span>' + I('go') + '</button>' : '') + '</div>';
+      '<div class="wkf"><button class="quiet" data-pl="hours">Weekly hours' + I('go') + '</button>' + (T ? '<button class="ex1" data-test="open" data-id="' + T.id + '"><b>Next test</b><span>' + esc(TestPlan.name(T)) + ' · ' + day(fromIso(T.date)) + '</span>' + I('go') + '</button>' : e ? '<button class="ex1" data-pl="exam" data-id="' + e.id + '"><b>First exam</b><span>' + esc(paper(e)) + ' · ' + day(fromIso(e.d)) + '</span>' + I('go') + '</button>' : '') + '</div>';
   }
   function backs() { var u = onDay() ? past1 : past, d = onDay() ? ahead1 : ahead; return '<span class="bks"><button data-pl="undo" aria-label="Undo" title="Undo"' + (u.length ? '' : ' disabled') + '>' + I('undo') + '</button><button data-pl="redo" aria-label="Redo" title="Redo"' + (d.length ? '' : ' disabled') + '>' + I('redo') + '</button></span>'; }
   /* a weekly block and everything changed from it share one series */
@@ -519,16 +541,7 @@ window.Plan = (function () {
     did: function () { var o = $('.toast'); if (o) o.remove(); var g = live(), s = step(g); g.did.push({ k: s.k, star: s.star, name: s.name }); if (s.k === 'paper') TestPlan.sat(); g.i++; S.save(); redraw(); },
     row: function (d) { if (!justDragged) row(+d.n); }, leave: function () { var i = ed.row, s = plan()[i]; Pages.shut(); edit('Left out ' + said(s), function (q) { q.splice(i, 1); }); },
     mv: function (d) { var to = ed.row + +d.n; Pages.shut(); move(ed.row, to); document.querySelector('[data-pl=row][data-n="' + to + '"]').focus(); row(to); var b = document.querySelector('.pop [data-pl=mv][data-n="' + d.n + '"]'); if (!b.disabled) b.focus(); },
-    swap: function (d) {
-      var i = ed.row, x = ed.seq[+d.n]; Pages.shut();
-      edit('Swapped in ' + said(x), function (q) {     // a lesson's own check, and the exam questions on the same idea, go with it
-        var old = q[i], c = q[i + 1], pair = old.k === 'learn' || old.k === 'improve', to = x.k === 'learn' || x.k === 'improve'; q[i] = x; if (!pair) { if (x.k === 'learn') q.splice(i + 1, 0, checked(x.star)); return; }
-        if (c.k === 'check' && c.star === old.star) { if (to) q[i + 1] = checked(x.star); else q.splice(i + 1, 1); }
-        if (to) q.forEach(function (e, n) { if (n > i && e.k === 'exam' && e.star === old.star) q[n] = exam(x.star, e.m); });
-        else if (!S.life()[old.star].stage) for (var n = q.length - 1; n > i; n--) if (q[n].k === 'exam' && q[n].star === old.star) q.splice(n, 1);     // no exam questions on an idea that is no longer taught
-        if (x.k === 'diagnostic') while (total(q) > length() && q.length > i + 2) { var out = q.splice(q.length - 2, 1)[0]; if (out.k === 'check' && q[q.length - 2].k === 'learn' && q.length > i + 2) q.splice(q.length - 2, 1); }     // a long test takes the time of the steps after it
-      });
-    },
+    swap: function (d) { var i = ed.row, x = ed.seq[+d.n]; Pages.shut(); edit('Swapped in ' + said(x), function (q) { swapIn(q, i, x); }); },
     anytopic: function () { renew('Choose a topic', function () { S.mine.topic = null; }); },
     again: function () { renew('Back to the suggestion', function () {}); }, reviews: function () { Run.start(reviews().run); },
     wk: function (d) { week = +d.n ? week + +d.n : 0; redraw(); }, day: function (d) { sel = +d.n; redraw(); }, fill: fill, undo: undo, redo: redo,
@@ -566,6 +579,10 @@ window.Plan = (function () {
   /* ---- the page ---- */
   function draw(view) {
     view = view === 'week' || view === 'goals' ? view : 'today'; var L = [['today', 'Today<span>\'s session</span>', '#plan'], ['week', 'My week', '#plan/week'], ['goals', 'Exams and goals', '#plan/goals']];
+    if (NEW) {     // the same frame as Exams and My results
+      return '<main class="dsh r-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>Plan</h1></div><nav class="r-ms"' + (view === 'today' && live() ? ' hidden' : '') + ' aria-label="Plan">' + L.map(function (x) { return '<a href="' + x[2] + '"' + (x[0] === view ? ' aria-current="page"' : '') + '><span>' + x[1].replace(/<.?span>/g, '') + '</span></a>'; }).join('') + '</nav></div><section class="panel plan ' + view + '">' +
+        (view === 'week' ? myWeek() : view === 'goals' ? goals() : today()).replace(/<h1 class="sr"/g, '<h2 class="sr"').replace(/<h1/g, '<h2 data-h').replace(/<\/h1>/g, '</h2>') + '</section></main>';
+    }
     return Pages.scene() + '<main class="wrap" id="main"><section class="panel plan ' + view + '"><nav class="tabs"' + (NEW && view === 'today' && live() ? ' hidden' : '') + ' aria-label="Planner">' + L.map(function (x) { return '<a href="' + x[2] + '"' + (x[0] === view ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav>' + (view === 'week' ? myWeek() : view === 'goals' ? goals() : today()) + '</section></main>';
   }
   /** Change the tests, from whichever page the pop-up was opened on, with that page's own Undo. */
@@ -576,5 +593,5 @@ window.Plan = (function () {
     TestPlan.tell(); S.save(); redraw(); toast(say, true);
   }
   var kit = { item: item, perMark: perMark, DAYS: DAYS, P: P, iso: iso, fromIso: fromIso, midnight: midnight, plus: plus, day: day, dur: dur, blocksFor: blocksFor, examStars: examStars, exam: exam, reviews: reviews, diagnostic: diagnostic, marksOn: marksOn, changeTests: changeTests, remember: remember };     // for test-plan.js
-  return { kit: kit, following: following, lately: lately, rated: rated, draw: draw, after: after, stopped: stopped, next: next, go: go, live: live, build: build, plan: plan, isOwn: isOwn, keep: keep, length: length, blank: blank, topic: topicNow, setTopic: setTopic, size: size, marksOn: marksOn, perMark: perMark };
+  return { kit: kit, following: following, lately: lately, rated: rated, draw: draw, after: after, stopped: stopped, next: next, go: go, live: live, build: build, plan: plan, isOwn: isOwn, keep: keep, length: length, blank: blank, topic: topicNow, setTopic: setTopic, size: size, marksOn: marksOn, perMark: perMark, others: others, swapIn: swapIn };
 })();
