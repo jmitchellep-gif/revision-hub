@@ -296,3 +296,14 @@ All ten Waves simulations now follow "Wave basics, new version". Each group went
 - Our choices, easy to change: 50 mm of wire in the field; motor speed = 50 × current × field strength; the loudspeaker is shown 200 times slower; the straight wire gives 0.05 mV at 10 cm/s; the transformer's lamp is 12 Ω at any brightness; the grid sends 100 MW through cables of 2 Ω.
 - Physics only simulations are now hidden from Double Award students in every lab: S73, S74, S75, S76, S77, S78 and S79 were still listed before.
 - All pictures are stand-ins.
+
+## Astrophysics Lab: the first four (LIVE 25 Dec 2026)
+
+Files: `sims/astrophysics-lab.html`, `sims/astro/` (space.js holds the shared sky, stars, planets and galaxies). Orbit (S62, S63) stays in the Forces Lab: in `lab-map.js` its entries carry their own `file`, and every page that builds a link reads `x.file || lab.file`.
+
+- **Galaxies and the universe (S60):** six pictures, each much wider than the last, then a count of galaxies in one square to estimate a whole photograph.
+- **Gravity on other worlds (S61):** four real worlds (weigh a mass, drop a ball), then a planet whose mass, radius and distance from its star can be changed. g = 10 × M / R² in units of the Earth.
+- **Star colour and temperature (S64):** one star from 3000 K to 30 000 K, and eight real stars seen through a telescope. Red below 3700 K, orange to 5200 K, yellow to 6500 K, white to 10 000 K, blue above (rounded edges, ours).
+- **Life cycles of stars (S65):** 1, 10 and 30 times the mass of the Sun. Sizes are not to scale. "Forces" shows gravity inwards and pressure outwards, the same length when they balance.
+
+One fresh review: 11 must-fix points and most of the smaller ones corrected; the corrections were checked by us, not by a second reviewer.
