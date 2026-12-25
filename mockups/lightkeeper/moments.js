@@ -1,7 +1,7 @@
 /* The big moments, in story order (John, 25 Dec: "Moments for the quotes"). Each one plays once when the student reaches it, can be
    skipped then, and can be watched again from the Collection. It ends on its quote card, which stays in the Collection.
    Quotes come from rewards.js (LK_QUOTES, keyed by these ids, owned by "Build the story, rewards and artefacts"); a quote with ok:false
-   is not shown yet. Until rewards.js loads, QF holds the checked wordings from docs/quote-sets.md as stand-ins.
+   is not shown yet. Every page that shows a card loads rewards.js first.
    Seen moments are kept in lk-moments as {s: demo student, seen: {id: date}}. The first time a student's record is read, every moment
    they have already reached counts as seen, so a demo student never replays their past; only a moment reached from then on plays.
    The look is a stand-in: ChatGPT designs the cards and scenes. */
@@ -19,20 +19,10 @@
     { id: 'all-lit', n: 'Every star lit', play: 'moment.html?m=all-lit', at: () => C().tot > 0 && C().lit >= C().tot, earn: 'Light every star' },
     { id: 'all-main', n: 'Every star at main-sequence', play: 'moment.html?m=all-main', pic: 'img/abell-3128.jpg', at: () => C().tot > 0 && C().ms >= C().tot, earn: 'Bring every star to main-sequence' }
   ];
-  /* stand-in quotes, checked in docs/quote-sets.md; rewards.js replaces them */
-  const QF = {
-    opening: { q: 'Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.', who: 'Sarah Williams', src: '“The Old Astronomer” (1867)', img: 'img/quotes/qc-williams-milkyway.jpg', ok: true },
-    'first-star': { q: 'We are all in the gutter, but some of us are looking at the stars.', who: 'Oscar Wilde', src: 'Lady Windermere’s Fan (1892)', img: 'img/quotes/qc-wilde.jpg', ok: true },
-    'rocket-built': { ok: false },
-    doors: { q: 'For my own part, I declare I know nothing whatever about it. But to look at the stars always makes me dream…', who: 'Vincent van Gogh', src: 'letter to Theo, July 1888', img: 'img/quotes/qc-vangogh.jpg', ok: true },
-    core: { q: 'A great tranquillity reigned in our poor, shabby hangar… We lived in a preoccupation as complete as that of a dream.', who: 'Marie Curie', src: 'Pierre Curie (1923)', img: 'img/milky-way-core.jpg', ok: true },
-    'all-lit': { q: 'There is stardust in your veins, we are literally, ultimately children of the stars.', who: 'Jocelyn Bell Burnell', src: 'Irish Times, 16 Jul 2012', img: 'img/carina-nebula-complex.jpg', ok: true },
-    'all-main': { ok: false }
-  };
   /* Sagan's card quotes his own words from pale-blue-dot.js and plays his reading */
   function quote(id) {
     if (id === 'launch') { const P = window.LK_PBD, w = P && P.paras && (P.paras[0].match(/Consider again that dot\.[^.]*\./) || [])[0]; return { q: w || 'Consider again that dot.', who: 'Carl Sagan', src: 'Pale Blue Dot (1994)', img: 'img/moments/pale-blue-dot.jpg', ok: true, play: !!P }; }
-    const Q = (window.LK_QUOTES || {})[id] || QF[id];
+    const Q = (window.LK_QUOTES || {})[id];
     return Q && Q.ok !== false && Q.q ? Q : null;
   }
   const get = () => { try { return JSON.parse(localStorage.getItem('lk-moments')) || null; } catch (e) { return null; } };
@@ -67,6 +57,7 @@
 .qk .body{padding:20px 24px 8px;overflow:auto}
 .qk .kick{font:700 var(--fs-cap) var(--font-body);color:var(--mut);margin:0 0 8px}
 .qk blockquote{margin:0;font:italic 400 22px/1.4 var(--font-quote);color:var(--ink)}
+.qk.long blockquote{font-size:18px;line-height:1.42}
 .qk cite{display:block;margin-top:12px;font:600 var(--fs-small) var(--font-body);font-style:normal;color:var(--mut)}
 .qk .foot{display:flex;gap:10px;align-items:center;padding:14px 24px 20px}
 .qk .foot .done{margin-left:auto}
@@ -77,7 +68,7 @@ body:has(.qk-ov) .lkd-pill{display:none}
     if (!document.getElementById('qkCss')) { const s = document.createElement('style'); s.id = 'qkCss'; s.textContent = css; document.head.appendChild(s);
       if (!document.querySelector('link[href*="Source+Serif"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap'; document.head.appendChild(l); } }
     const back = document.activeElement, ov = document.createElement('div'); ov.className = 'qk-ov';
-    ov.innerHTML = `<div class="qk" role="dialog" aria-modal="true" aria-label="${esc(m ? m.n : 'Quote')}"><div class="pic" aria-hidden="true" style="background-image:url('${esc(Q.img || '')}')"></div>
+    ov.innerHTML = `<div class="qk${Q.q.length > 300 ? ' long' : ''}" role="dialog" aria-modal="true" aria-label="${esc(m ? m.n : 'Quote')}"><div class="pic" aria-hidden="true" style="background-image:url('${esc(Q.img || '')}')"></div>
       <div class="body"><p class="kick">${esc(m ? m.n : '')}</p><blockquote>“${esc(Q.q)}”</blockquote><cite>${esc(Q.who)}${Q.src ? ', ' + esc(Q.src) : ''}</cite></div>
       <div class="foot">${Q.play ? '<button type="button" class="quiet qk-play">Play the reading</button>' : ''}${o.again ? '<button type="button" class="quiet qk-again">Watch again</button>' : ''}<button type="button" class="done qk-done">Done</button></div></div>`;
     document.body.appendChild(ov);
