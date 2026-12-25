@@ -24,3 +24,5 @@ function chAxes(r, o){ const L = r.x + 58, T = r.y + 10, Wd = r.x + r.w - 18 - L
 const labAt = (r, w, h) => { const z = Math.min(r.w/w, r.h/h), ox = r.x + (r.w - w*z)/2, oy = r.y + (r.h - h*z)/2; return {z, X:v => ox + v*z, Y:v => oy + v*z, x:v => (v - ox)/z, y:v => (v - oy)/z}; };
 /* a number from 0 to 1 that looks random but is always the same for one k */
 const chH = k => { const v = Math.sin(k*127.1 + 11.7)*43758.5453; return v - Math.floor(v); };
+/* on a phone, a Learn step that uses the picture brings the picture back into view */
+{ let last = ''; document.addEventListener('click', () => requestAnimationFrame(() => { const L = lrn(), st = L && L.steps[L.i], now = L ? L.i + L.ph : ''; if(now === last) return; last = now; if(!ePhone() || !st || L.ph !== 'do' || !/^canvas#stage/.test(st.glow || '')) return; const y = $('#stage').getBoundingClientRect().top; if(y < 56) scrollBy(0, y - 64); })); }
