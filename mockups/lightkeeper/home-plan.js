@@ -74,7 +74,7 @@ function render(){let el=document.getElementById("hkPlan");if(!OPEN){if(el)el.re
 function open(){OPEN=true;render();const b=document.querySelector(".hkp [data-hkp=start]");if(b)b.focus()}
 function close(){OPEN=false;render()}
 document.addEventListener("click",e=>{
- if(e.target.closest("[data-hkp-open]")){e.preventDefault();open();return}
+ if(e.target.closest("[data-hkp-open]")){e.preventDefault();if(window.LK_STUDENT&&LK_STUDENT.planURL){location.href=LK_STUDENT.planURL;return}open();return}
  if(!OPEN)return;
  const m=e.target.closest("[data-hkp-mode]");if(m){MODE=m.dataset.hkpMode;if(MODE==="one")SEL=SEL.slice(0,1);if(!SEL.length)SEL=[2];save();render();return}
  const t=e.target.closest("[data-hkp-t]");if(t&&MODE!=="suggest"){const i=+t.dataset.hkpT;if(MODE==="one")SEL=[i];else SEL=SEL.includes(i)?SEL.filter(x=>x!==i):[...SEL,i];save();render();return}

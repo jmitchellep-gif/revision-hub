@@ -154,6 +154,8 @@ const SK=[
 /* drawing order: things behind first */
 /* where each setup task is done */
 const GO={"1":"home-7.html#profile","2":"home-7.html#profile","3":"home-7.html#tool-2","4":"home-7.html#tool-2","5":"home-7.html#tool-1","6":"home-7.html#tool-0","7":"chart.html","8":"planner.html#exams","9":"sims/radioactivity-lab.html","10":"topic/radioactivity.html","11":"sims/radioactivity-lab.html","12":"skills/index.html","13":"questions/index.html","14":"chart.html","15":"planner.html#week"};
+/* a signed-in student plans on the dashboard's planner (LK_STUDENT.planURL, from the hub) */
+if(window.LK_STUDENT&&LK_STUDENT.planURL){GO["8"]=LK_STUDENT.planURL;GO["15"]=LK_STUDENT.planURL}
 const ORDER=["12","11","7","13","8","6","9","10","14","15","5","4","2","3","1"];
 const OVER=new Set(["3","13","9"]);
 const PAD={w:1344,h:756,mx:671,my:578},RS=473/1568,RL=671-378*RS,RT=578-1625*RS;

@@ -9,7 +9,7 @@
   const ST = () => window.LK_STUDENT || {};
   const C = () => ST().counts || { lit: 0, tot: 1, ms: 0 };
   const M = [
-    { id: 'opening', n: 'First visit', play: 'moment.html?m=opening', at: s => !!(s.student && (s.id !== 'new' || (s.mod && s.mod.opened))), earn: 'Your first visit' },
+    { id: 'opening', n: 'First visit', play: 'moment.html?m=opening', at: s => !!(s.live ? s.mod && s.mod.opened : s.student && (s.id !== 'new' || (s.mod && s.mod.opened))), earn: 'Your first visit' },
     { id: 'first-star', n: 'First star lit', play: 'moment.html?m=first-star', at: () => C().lit >= 1, earn: 'Light your first star' },
     { id: 'rocket-built', n: 'Rocket built', play: 'moment.html?m=rocket-built', pic: 'img/rocket/l1-pad-dusk.jpg', at: s => !!(s.rocket && s.rocket.p && s.rocket.p.length >= 15), earn: 'Build all 15 parts of the rocket' },
     { id: 'launch', n: 'Launch', play: 'rocket.html?watch=1', at: s => !!s.launched, earn: 'Launch the rocket' },
@@ -30,7 +30,8 @@
   const today = () => new Date().toISOString().slice(0, 10);
   function rec() {
     const s = ST(), who = s.id || 'none'; let r = get();
-    if (!r || r.s !== who) { r = { s: who, seen: {} }; M.forEach(m => { if (reached(m.id)) r.seen[m.id] = today(); }); put(r); }
+    /* a signed-in student (LK_STUDENT.live, from the hub's story-live.js) keeps their own seen list, so nothing is marked seen for them here */
+    if (!r || r.s !== who) { r = { s: who, seen: {} }; if (!ST().live) M.forEach(m => { if (reached(m.id)) r.seen[m.id] = today(); }); put(r); }
     return r;
   }
   function reached(id) { const m = M.find(x => x.id === id); try { return !!(m && m.at(ST())); } catch (e) { return false; } }
