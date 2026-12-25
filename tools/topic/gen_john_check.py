@@ -11,8 +11,6 @@ FIXES = G.FIXES
 
 # the parts that need John's answer, each with its one question; the rest of the "check" entries follow
 ASK = [
-    ("IG-PH-1P-2306-R-Q4dii", "Does the scheme credit, ignore or reject \u201cincreasing the length of wire in the circuit\u201d?",
-     "Our copy ends with \u201cincreasing length of wire in circuit (note)\u201d and we can't tell what the note says. A longer wire in the circuit lowers the current, so we'd guess the scheme allows it. For now the website leaves it out, so a student who writes it gets no mark for it.", None),
     ("IG-PH-1P-2301-R-Q9b", "Should gamma get a cross for 10 cm of lead?",
      "Our copy only says \u201ceach correct row scores 1 mark\u201d: the scheme's grid is lost. 10 cm of lead stops most gamma but not all of it, so the lead row could be marked either way. Held back until you say.",
      ["alpha: crosses for 10 cm of air, 2 cm of aluminium and 10 cm of lead (1)", "beta: crosses for 2 cm of aluminium and 10 cm of lead (1)", "gamma: a cross for 10 cm of lead only, or no crosses (1)"]),

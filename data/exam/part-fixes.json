@@ -239,7 +239,7 @@
    "decreasing diameter of wire (1)",
    "decrease voltage of supply (1)"
   ],
-  "check": "our copy of the scheme has a garbled note about increasing the length of wire, left out here; please check what it says"
+  "john": "John 25 Dec: a longer wire earns no mark (true only because it lowers the current); not taught as an answer, so left out"
  },
  "IG-PH-1P-2306-Q10a": {
   "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
