@@ -325,6 +325,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | Arm complete (earns the book) | Every star on the arm lit, so Igniting or better |
 | Rocket parts are built for real (ours, 25 Dec; easy to undo) | "Go to" on a setup task opens the place where it is done, and the part is built when it is done there: the profile's target and course, every star rated, first use of each tool, an arm explored on the star chart, exam dates or weekly times in the planner, a lab check, a Star check, an exam question, a core skill result, the telescope. Opening a simulation or Spot the error counts as soon as it is opened. "Try a core skill rung" is now "Try a core skill", since the skills are stars |
 | Galaxy Map details (ours, 25 Dec; easy to undo) | Pointing at an arm or the core dims the picture under its stars (John's idea); a chosen topic turns its arm upright with every key idea named; story on, the centre is softened a little so the core stars show. Full notes: `design-collaboration/briefs/2026-12-24-map-core-claude.md` |
+| Galaxy Map, finishing (ours, 25 Dec; easy to undo) | Choosing a core skill group zooms into the core and names each of its stars. Keyboard: Tab reaches the names (14 stops, not 96), arrows move between names of the same kind, Enter opens, Esc steps back one level. Story on, before the shutters open, the picture is a colourless chart (as agreed in the Map plan); the marks keep their colours because they carry meaning. |
 
 ## 7. Dropped or replaced: don't bring these back
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cosmos</title>
-<!-- Real-size mock of the Map's core for John (24 Dec): the box the Map page draws into, with made-up results. ?w=&h= set the box, ?story=on|off. -->
+<!-- Real-size mock of the Map's core for John (24 Dec): the box the Map page draws into, with made-up results. ?w=&h= set the box, ?story=on|off, ?shutters=shut (story on, before the shutters open). -->
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../lightkeeper/tokens.css"><link rel="stylesheet" href="galaxy-map.css">
 <style>body{margin:0;background:#03050d}#box{position:relative;border-radius:16px;overflow:hidden}</style>
@@ -27,7 +27,7 @@
   var CORE = { K1: 'strong', K2: 'strong', K3: 'started', K4: 'strong', K5: 'none', K6: 'started', K7: 'strong', K8: 'started', K9: 'none', K10: 'strong', K13: 'strong', K14: 'none', K11: 'strong', K12: 'started', K15: 'none' };
   var GN = ['Calculations', 'Data and graphs', 'Practical skills', 'Exam technique'];
   var skills = [1, 2, 3, 4].map(function (k) { return sum('s' + k, GN[k - 1], LK_SKILL_STARS.filter(function (s) { return s.skill === k; }).map(function (s) { return { id: s.id, name: s.n, state: CORE[s.id], due: s.id === 'K11' }; })); });
-  var view = { topic: 0, idea: '', review: false, story: q.get('story') === 'on', launched: true };
+  var view = { topic: 0, idea: '', review: false, story: q.get('story') === 'on', launched: true, shutters: q.get('shutters') !== 'shut' };
   /* the dashboard's addresses: #map, #map/2, #map/2/S17, #map/s1, #map/s1/K3, #map/review */
   function go() { var m = location.hash.match(/^#map(?:\/(review|s?\d))?(?:\/(\w+))?/) || []; view.review = m[1] === 'review'; view.topic = m[1] && m[1] !== 'review' ? (/^s/.test(m[1]) ? m[1] : +m[1]) : 0; view.idea = m[2] || ''; GalaxyMap.draw(box, view, { topics: topics, skills: skills }); }
   addEventListener('hashchange', go); go();
