@@ -12,10 +12,12 @@ const ROUTES={"4PH1":["IGCSE Physics","4PH1","International GCSE Physics: every 
 const DEF={name:"Alex",cls:"10B",board:"edexcel",target:6,extra:false};
 /* extra time (John 16 and 23 Dec): students set it themselves, no teacher gate. 25% unless the student has set another amount (extraPct), which the student view does. */
 const pct=()=>+P.extraPct||25;
+/* the same choice as the student view's menu (None, 25%, 50% or Other), one setting for every timed page (ours, 26 Dec) */
+const XT=[0,25,50],xtOf=p=>p.extra?(+p.extraPct||25):0;
 let P={...DEF};try{Object.assign(P,JSON.parse(localStorage.getItem("lk-profile")||"{}"))}catch(e){}
 const route=()=>{const q=(location.search.match(/[?&]route=(4PH1|4SD0)/)||[])[1];if(q)return q;try{const v=localStorage.getItem("lk-route");return ROUTES[v]?v:"4PH1"}catch(e){return "4PH1"}};
 let OPEN=false,VIEW="main",D=null,G=null,CONFIRM=false;   // D = draft profile, G = grade being picked
-const save=()=>{try{localStorage.setItem("lk-profile",JSON.stringify({...JSON.parse(localStorage.getItem("lk-profile")||"{}"),name:P.name,cls:P.cls,board:P.board,target:P.target,extra:!!P.extra}));if(P.route)localStorage.setItem("lk-route",P.route)}catch(e){}};
+const save=()=>{try{localStorage.setItem("lk-profile",JSON.stringify({...JSON.parse(localStorage.getItem("lk-profile")||"{}"),name:P.name,cls:P.cls,board:P.board,target:P.target,extra:!!P.extra,...(P.extra?{extraPct:+P.extraPct||25}:{})}));if(P.route)localStorage.setItem("lk-route",P.route)}catch(e){}};
 const log=(from,to)=>{try{const L=JSON.parse(localStorage.getItem("lk-target-log")||"[]");L.push({from,to,at:new Date().toISOString(),lowered:to<from});localStorage.setItem("lk-target-log",JSON.stringify(L))}catch(e){}};
 
 /* top-bar pill: name, then course and board on a second line, because students forget which they're on */
@@ -38,7 +40,7 @@ function mainHTML(){const r=D.route,st=HK.story;
  <div class="lkp-row"><span class="lkp-k">Course</span><span class="grow">${window.COSMOS_HUB?`<span class="lkp-v">${ROUTES[r][0]} <span class="mut">· ${ROUTES[r][1]}</span></span>`:`<span class="ltseg lkp-seg" role="radiogroup" aria-label="Course">${Object.entries(ROUTES).map(([k,v])=>`<button role="radio" data-lkp-r="${k}" aria-checked="${r===k}" aria-pressed="${r===k}">${v[0]} <small>${v[1]}</small></button>`).join("")}</span>`}<span class="cap lkp-cap">${ROUTES[r][2]}</span></span></div>
  <div class="lkp-row"><span class="lkp-k">Exam board</span><span class="lkp-v">${BOARDS[D.board]}</span></div>
  <div class="lkp-row"><span class="lkp-k">Target grade</span><button class="grow lkp-tg ed" data-lkp="grade" title="Change your target grade"><b class="lkp-big">${D.target??"–"}</b><span class="cap lkp-cap">The grade you're aiming for. It sets the challenge, never your scores.</span></button></div>
- <div class="lkp-row"><span class="lkp-k">Extra time</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${!!D.extra}" data-lkp="extra"><span class="tr"></span><span>${D.extra?`Yes: timed reviews give me ${pct()}% more time`:"No"}</span></button></span></div>
+ <div class="lkp-row"><span class="lkp-k">Extra time</span><span class="grow"><span class="ltseg lkp-seg" role="radiogroup" aria-label="Extra time">${XT.map(v=>`<button role="radio" data-lkp-x="${v}" aria-checked="${!D.xo&&D.xp===v}" aria-pressed="${!D.xo&&D.xp===v}">${v?v+"%":"None"}</button>`).join("")}<button role="radio" data-lkp-x="other" aria-checked="${!!D.xo}" aria-pressed="${!!D.xo}">Other</button></span>${D.xo?`<label class="lkp-xtin"><input class="lkp-in" id="lkpXt" inputmode="numeric" maxlength="3" value="${XT.indexOf(D.xp)<0?D.xp:""}"><span>% extra</span></label>`:""}</span></div>
  <div class="lkp-row"><span class="lkp-k">Story mode</span><span class="grow"><button class="switch lkp-story" role="switch" aria-checked="${D.story}" data-lkp="story"><span class="tr"></span><span>${D.story?"On: galaxy, words and rewards":"Off: plain view"}</span></button></span></div>`}
 
 function html(){const g=VIEW==="grade",cur=P.target,dir=G==null||cur==null?0:Math.sign(G-cur);
@@ -52,7 +54,7 @@ function render(){let el=document.getElementById("lkProfile");if(!OPEN){if(el)el
  if(!el){el=document.createElement("div");el.id="lkProfile";document.body.appendChild(el)}const fk=document.activeElement&&el.contains(document.activeElement)?(document.activeElement.dataset.lkpG?"[data-lkp-g='"+document.activeElement.dataset.lkpG+"']":document.activeElement.dataset.lkp?"[data-lkp='"+document.activeElement.dataset.lkp+"']":null):null;
  el.innerHTML=html();{const f=(fk&&el.querySelector(fk+":not([disabled])"))||(!el.contains(document.activeElement)&&(el.querySelector("[data-lkp-g][aria-checked=true]")||el.querySelector("[data-lkp=done]:not([disabled])")||el.querySelector("button")));if(f&&f!==document.activeElement)f.focus()}const w=el.querySelector(".lkp-warn,.lkp-note");if(w)w.scrollIntoView({block:"nearest"})}
 /* open(): the profile. open("grade"): straight to the target grade (first visit, or the spec list's target link). */
-function open(v){D={...P,route:route(),story:HK.story};CONFIRM=false;G=P.target;VIEW=v==="grade"?"grade":"main";OPEN=v==="grade"?"grade":true;render();
+function open(v){D={...P,route:route(),story:HK.story,xp:xtOf(P)};D.xo=XT.indexOf(D.xp)<0;CONFIRM=false;G=P.target;VIEW=v==="grade"?"grade":"main";OPEN=v==="grade"?"grade":true;render();
  BACK=document.activeElement;const f=$(".lkp [data-lkp-g][aria-checked=true]")||$(".lkp [data-lkp=done]:not([disabled])")||$(".lkp [data-lkp-g]")||$(".lkp button");if(f)f.focus()}
 let BACK=null;
 function close(){OPEN=false;render();if(BACK&&BACK.focus&&document.contains(BACK))BACK.focus();BACK=null}
@@ -62,8 +64,9 @@ function commitGrade(){const from=P.target,to=G;if(to==null)return false;
  return true}
 function done(){if(VIEW==="grade"){if(!commitGrade())return;if(OPEN==="grade"){close();return}VIEW="main";CONFIRM=false;render();return}
  const nm=($("#lkpName")||{}).value;D.name=(nm||"").trim()||P.name;
- const ch=[];if(D.name!==P.name)ch.push("name");if(D.route!==route())ch.push("course: "+ROUTES[D.route][0]);if(D.story!==HK.story)ch.push("Story mode "+(D.story?"on":"off"));if(!!D.extra!==!!P.extra)ch.push("extra time "+(D.extra?"on":"off"));
- const rch=D.route!==route();P.name=D.name;P.route=D.route;P.extra=!!D.extra;save();close();
+ const ch=[];if(D.name!==P.name)ch.push("name");if(D.route!==route())ch.push("course: "+ROUTES[D.route][0]);if(D.story!==HK.story)ch.push("Story mode "+(D.story?"on":"off"));const xi=$("#lkpXt");if(D.xo){const n=xi&&/^\s*\d{1,3}\s*%?\s*$/.test(xi.value)?parseInt(xi.value,10):0;if(!(n>=1&&n<=100)){if(xi)xi.focus();return}D.xp=n}
+ if(D.xp!==xtOf(P))ch.push("extra time "+(D.xp?D.xp+"%":"none"));
+ const rch=D.route!==route();P.name=D.name;P.route=D.route;P.extra=D.xp>0;if(D.xp>0)P.extraPct=D.xp;save();close();
  /* a new course changes which stars exist: load the page again on that course (without ?student=, which would reset it) */
  if(rch){if(D.story!==HK.story)HK.setStory(D.story);location.href=location.pathname+location.search.replace(/([?&])(student|route)=\w+&?/g,"$1").replace(/[?&]$/,"")+location.hash;return}
  if(D.story!==HK.story)HK.setStory(D.story)
@@ -75,11 +78,12 @@ document.addEventListener("click",e=>{
  if(e.target.closest("[data-lkp-open]")){e.preventDefault();open(e.target.closest("[data-lkp-open]").dataset.lkpOpen);return}
  if(!OPEN)return;
  const r=e.target.closest("[data-lkp-r]");if(r){const nm=$("#lkpName");if(nm)D.name=nm.value;D.route=r.dataset.lkpR;render();return}
+ const x=e.target.closest("[data-lkp-x]");if(x){const nm=$("#lkpName");if(nm)D.name=nm.value;const v=x.dataset.lkpX;if(v==="other"){D.xo=true}else{D.xo=false;D.xp=+v}render();if(D.xo){const i=$("#lkpXt");if(i){i.focus();i.select()}}return}
  const g=e.target.closest("[data-lkp-g]");if(g){G=+g.dataset.lkpG;CONFIRM=false;render();return}
  const a=e.target.closest("[data-lkp]");if(!a)return;const k=a.dataset.lkp;
  if(k==="cancel")cancel();else if(k==="done")done();
  else if(k==="grade"){const nm=$("#lkpName");if(nm)D.name=nm.value;G=P.target;CONFIRM=false;VIEW="grade";render()}
- else if(k==="extra"){const nm=$("#lkpName");if(nm)D.name=nm.value;D.extra=!D.extra;render()}
+ 
  else if(k==="story"){const nm=$("#lkpName");if(nm)D.name=nm.value;D.story=!D.story;render()}});
 document.addEventListener("keydown",e=>{if(!OPEN)return;if(e.key==="Escape"){e.preventDefault();cancel()}
  else if(e.key==="Tab"){const f=[...document.querySelectorAll(".lkp button:not([disabled]),.lkp input")];if(!f.length)return;const i=f.indexOf(document.activeElement);

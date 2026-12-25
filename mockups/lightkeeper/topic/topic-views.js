@@ -1050,10 +1050,9 @@ function buildPaper(){
   if (total !== d.marks) console.warn("papers.js says " + d.marks + " marks for " + d.id + "; its parts add up to " + total);
   return {kind: "paper", whole: !!d.whole, test: !!d.test, id: d.id, title: d.name, A: [], B: B, qs: qs, total: total, mins: examMins(total, d.id), started: null, endAt: null, submitted: false, timer: null};
 }
-// extra time: the same choice as Extra time in the student's menu (None, 25%, 50% or their own amount), kept in one place,
-// lk-profile (the check, 24 Dec: a tick box here and a setting there were two controls for one thing)
-function xtLabel(){ var x = extraPct(), l = [0, 25, 50]; if (l.indexOf(x) < 0) l.push(x);
-  return '<div class="xt"><span>Extra time</span><div class="ltseg xtseg" role="group" aria-label="Extra time">' + l.map(function(v){ return '<button type="button" data-extra="' + v + '" aria-pressed="' + (v === x) + '">' + (v ? v + '%' : 'None') + '</button>'; }).join("") + '</div></div>'; }
+// extra time: set only in the student's menu (None, 25%, 50% or Other), kept in lk-profile; a start page says what it is
+// (ours, 26 Dec: one control for one job; the minutes above already include it)
+function xtLabel(){ var x = extraPct(); return '<p class="xtline">Extra time: ' + (x ? x + '%' : 'none') + '</p>'; }
 /* Before a paper or test starts (John, 24 Dec): what to have ready. Paper only when parts are answered on paper; a ruler
    and pencil when something is drawn or measured; a protractor only when an angle is measured; the website's own
    calculator and equation sheet open from here. The same centred card as the rest of the site: no ×, it closes on

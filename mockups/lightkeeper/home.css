@@ -200,3 +200,4 @@ body.lt-open .lkd-pill{display:none}
 .lkp-q{font-size:var(--fs-small)}
 .hkp.lkp .hkp-h{border-bottom:1px solid var(--edge);padding-bottom:10px}
 body:has(#lkProfile) .lkd-pill{display:none}
+.lkp-xtin{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700}.lkp-xtin .lkp-in{flex:0 0 96px;width:96px}
