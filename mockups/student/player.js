@@ -137,7 +137,7 @@ window.Run = (function () {
     if (!res.ok) say = say.concat(why); else if (res.spelled) say.push('It\'s spelled ' + res.spelled + '.');
     var long = M.fill(say.join(' '), v).length > 90 && !/\n/.test(fb);
     if (fb && !long) say.push(fb);
-    return say.map(function (t) { return '<div class="r">' + T.fbRich(M.fill(t, v), v) + '</div>'; }).join('');
+    return say.map(function (t) { return '<div class="r">' + T.fbRich(M.fill(t, v), v) + '</div>'; }).join('') + ((it.key_terms || []).length ? '<div class="r kt' + (say.length ? '' : ' kt1') + '"><b>Key terms:</b> ' + it.key_terms.map(T.esc).join(', ') + '</div>' : '');     // after an answer, never during a question (John, 16 Dec)
   }
   /** Every reason this question could end with, so the space for the longest is kept from the start and nothing moves on marking. */
   function reasons(it, v) {

@@ -184,7 +184,13 @@ window.Pages = (function () {
   }
   function shut() { var v = $('.veil'), m = $('.menu'); if (v) v.remove(); if (m) { m.previousElementSibling.setAttribute('aria-expanded', 'false'); m.remove(); } if ((v || m) && back && document.contains(back)) back.focus(); return !!(v || m); }
   function pop(title, inner, foot) { shut(); back = document.activeElement; var d = document.createElement('div'); d.className = 'veil'; d.innerHTML = '<div class="pop" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2><div class="pb">' + inner + '</div><div class="pfoot">' + (foot || '<span></span><button class="blue" data-act="shut">Done</button>') + '</div></div>'; document.body.appendChild(d); (d.querySelector('[aria-checked=true]') || d.querySelector('button:not(:disabled)')).focus(); }
-  function targetPop() { pop('Target grade', '<div class="grades" role="radiogroup" aria-label="Target grade">' + [4, 5, 6, 7, 8, 9].map(function (g) { return '<button role="radio" data-grade="' + g + '" aria-checked="' + (S.mine.target === g) + '"><b>' + g + '</b><span>' + { easier: 'Easier', middle: 'Middle', harder: 'Harder' }[CosmosStars.mix([], g)] + ' start</span></button>'; }).join('') + '</div>'); }
+  /** The target grade. The first one is kept as it is picked. After that, lowering it warns and raising it asks first (John, 16 Dec). */
+  function targetPop(to) {
+    var now = S.mine.target, low = to < now, ask = to && now && to !== now;
+    pop('Target grade', '<div class="grades" role="radiogroup" aria-label="Target grade">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (g) { return '<button role="radio" data-grade="' + g + '" aria-checked="' + ((to || now) === g) + '"><b>' + g + '</b><span>' + { easier: 'Easier', middle: 'Middle', harder: 'Harder' }[CosmosStars.mix([], g)] + ' start</span></button>'; }).join('') + '</div>' +
+      (ask ? '<p class="tgq" role="alert"><b>' + (low ? 'Lower' : 'Raise') + ' your target from ' + now + ' to ' + to + '?</b> ' + (low ? 'Your questions will start easier, but the exam won\u2019t be any easier. Your teacher will see that you lowered it.' : 'Your questions will start harder.') + '</p>' : ''),
+      ask ? '<button class="quiet" data-act="shut">Keep ' + now + '</button><button class="blue" data-act="target-set" data-g="' + to + '">' + (low ? 'Lower to ' : 'Raise to ') + to + '</button>' : '');
+  }
   var EXTRA = [0, 25, 50];
   function extraLine(pct) { var m = (window.COSMOS_PAPERS || [{ marks: 36 }])[0].marks; return 'A ' + m + '-mark paper: ' + S.paperMins(m, pct) + ' minutes'; }
   function extraPop(other) {
@@ -245,7 +251,7 @@ window.Pages = (function () {
     if (d.rate) { var k = S.by[d.key]; if (k) k.pts.forEach(function (p) { S.mine.ratings[p] = +d.rate; }); else (window.Dash ? Dash.CORE[d.key].pts : [d.key]).forEach(function (p) { S.mine.skillRatings[p] = +d.rate; }); S.save(); if (k) try { localStorage.setItem('lk-rate5', JSON.stringify(S.mine.ratings)); } catch (z) {}
       b.closest('.rate').querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
     if (d.step) { S.mine.open = { star: d.star, step: b.getAttribute('aria-expanded') === 'true' ? '' : d.step }; S.save(); draw(); var f = document.querySelector('[data-step=' + d.step + ']'); if (f) f.focus({ preventScroll: true }); return; }
-    if (d.grade) { S.mine.target = +d.grade; S.save(); document.querySelectorAll('[data-grade]').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
+    if (d.grade) { if (S.mine.target) targetPop(+d.grade); else { S.mine.target = +d.grade; S.save(); targetPop(); } return; }
     if (d.extra) { if (d.extra !== 'other') S.setExtra(+d.extra); extraPop(d.extra === 'other'); return; }
     if (d.who) { S.setWho(d.who); return again('#home'); }
     if (act === 'resume') { Run.resume(true, true); if (location.hash === '#run') draw(); else location.hash = '#run'; }
@@ -256,6 +262,7 @@ window.Pages = (function () {
     if (act === 'diagnostic-go') Run.start({ type: 'diagnostic', t: +d.t });
     if (act === 'nav') menu(b, $('.nav').innerHTML);
     if (act === 'target') targetPop();
+    if (act === 'target-set') { S.mine.target = +d.g; S.save(); shutDraw(); return; }
     if (act === 'extra') extraPop();
     if (act === 'results') resultsPop(d.star);
     if (act === 'story') { S.setStory(!S.story()); again(location.hash); }

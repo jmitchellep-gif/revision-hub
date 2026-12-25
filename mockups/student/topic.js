@@ -67,12 +67,14 @@ window.TopicSpace = (function () {
     return { tile: 'quiz', star: x.id, name: (L[x.id].quick ? 'Quick check: ' : 'Check ') + n, note: S.checkLength(x.id) + ' questions' + (S.pass(x.id) ? ' · ' + S.pass(x.id) : ''), go: { run: { type: 'check', star: x.id } } };
   }
   function all(t) { return S.starsOf(t).reduce(function (a, s) { return a + exams(t, s.id); }, 0); }
+  /** The diagnostic test, while the topic has one to take or to carry on with. */
+  function placed(t) { var i = Diagnostic.info(t); return i ? item('Diagnostic test', i.open ? 'Carry on' : 'Finds where to start', { act: i.open ? 'diagnostic-go' : 'diagnostic', t: t }) : ''; }
   /** What is behind each of the four on a whole topic; the suggested step comes first, in gold. */
   function options(t, k, n) {
     var notes = window.COSMOS_NOTES && COSMOS_NOTES[t], lab = S.LABS.filter(function (l) { return l.t === t; })[0], done = Diagnostic.button(t);
     return (n.tile === k ? item(n.name, n.note, n.go, 'gold') : '') + ({
       learn: function () { return notes ? item('Topic notes', 'With a mind map', { href: '#notes/' + t }) + item('Flashcards', '', { href: '#cards/' + t }) : ''; },
-      quiz: function () { return quick(t, n.star) + item('Topic review', 'Timed, ' + reviewMins(t) + ' min', { href: S.reviewUrl(t), away: true }) + (/#diagnostic/.test(done) ? item('Diagnostic result', '', { href: '#diagnostic/' + t }) : ''); },
+      quiz: function () { var q = quick(t, n.star); return q + item('Topic review', 'Timed, ' + reviewMins(t) + ' min', { href: S.reviewUrl(t), away: true }) + (/#diagnostic/.test(done) ? item('Diagnostic result', '', { href: '#diagnostic/' + t }) : /data-act="diagnostic/.test(q) ? '' : placed(t)); },
       exam: function () { return (n.tile === 'exam' ? '' : item('All questions', count(all(t), 'question'), paper(t, 'all'))) + item('Make a test', '15 to 60 marks', { href: '#exams/test/' + t }); },
       lab: function () { return lab ? item(lab.n, '', { href: '../lightkeeper/sims/' + lab.f + '?route=' + LK_ROUTE }) : item('Under construction', '', 'none'); }
     })[k]();
@@ -81,7 +83,7 @@ window.TopicSpace = (function () {
     var t = g.t, F = D.facts(t), n = next(t), on = tray || n.tile, note = { learn: '', quiz: F.quiz == null ? '' : 'Average ' + F.quiz + '%', exam: F.marks.of ? F.marks.got + ' / ' + F.marks.of + ' marks' : '', lab: '' };
     return back('map', 'Whole course') + head(Art.topic(t), g.name, '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + (window.StudentSchool ? StudentSchool.line(t) : '') + review(g) +
       '<div class="tp-four">' + ['learn', 'quiz', 'exam', 'lab'].map(function (k) { return '<button class="tp-t" data-tp="tray" data-k="' + k + '" aria-expanded="' + (k === on) + '">' + I(ICON[k]) + '<span><b>' + NAME[k] + '</b><small>' + (k === n.tile && k !== on ? 'Next step' : note[k]) + '</small></span></button>'; }).join('') + '</div>' +
-      '<div class="tp-tray">' + (options(t, on, n) || first(t)) + '</div>' + list(g);
+      '<div class="tp-tray">' + (options(t, on, n) || first(t)) + (on !== 'quiz' && !g.ideas.some(function (x) { return x.state !== 'none'; }) ? placed(t) : '') + '</div>' + list(g);
   }
   /** A topic with no notes yet still has its key ideas to learn: the first that isn't strong. */
   function first(t) { var L = S.life(), s = S.starsOf(t).filter(function (s) { return L[s.id].stage < 3; })[0] || S.starsOf(t)[0]; return item('Learn ' + S.name(s.id), S.learnMins(s.id) + ' min', { run: { type: 'learn', star: s.id } }); }
