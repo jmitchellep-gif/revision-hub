@@ -34,8 +34,8 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
   })();
   // a written answer in the answer box (not one typed in boxes on the question: gaps, equations, tables)
   const inPlace = p => /complete the (sentences?|passage|table|(nuclear )?equation)|blank spaces?|in each (space|gap)|fill in|in the boxes/i.test(String(p.text).replace(/\[\[fig:[^\]]*\]\]/g, ""));
-  const star = data.stars.find(s => data.exam.some(p => p.star === s && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper && !inPlace(p)));
-  const written = data.exam.find(p => p.star === star && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper && !inPlace(p));
+  const star = data.stars.find(s => data.exam.some(p => p.star === s && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper && !p.join && !inPlace(p)));
+  const written = data.exam.find(p => p.star === star && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper && !p.join && !inPlace(p));
   const mcq = data.exam.find(p => p.opts.length);
   for (const [w, h] of SIZES) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });

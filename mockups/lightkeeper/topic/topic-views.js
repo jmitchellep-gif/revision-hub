@@ -260,7 +260,7 @@ var EX = {};   // state per part id: {ans, pick, committed, ticks:{}, done, fix}
 function exState(pid){ return EX[pid] || (EX[pid] = {ans: "", pick: null, committed: false, ticks: {}, done: false, fix: ""}); }
 // answers on single question pages last through a reload in this visit, like the paper's
 try { var EXK = "lk-ex-now-" + (window.COSMOS_PAGE || {}).slug, EX0 = JSON.parse(sessionStorage.getItem(EXK) || "{}"); Object.keys(EX0).forEach(function(k){ EX[k] = EX0[k]; }); } catch (e) {}
-function keepEx(){ try { var o = {}; Object.keys(EX).forEach(function(k){ var x = EX[k]; o[k] = {ans: x.ans, fin: x.fin, pick: x.pick, committed: x.committed, ticks: x.ticks, done: x.done, fix: x.fix, sure: x.sure}; }); sessionStorage.setItem(EXK, JSON.stringify(o)); } catch (e) {} }
+function keepEx(){ try { var o = {}; Object.keys(EX).forEach(function(k){ var x = EX[k]; o[k] = {ans: x.ans, fin: x.fin, pick: x.pick, committed: x.committed, ticks: x.ticks, done: x.done, fix: x.fix, sure: x.sure, jn: x.jn, jres: x.jres}; }); sessionStorage.setItem(EXK, JSON.stringify(o)); } catch (e) {} }
 window.addEventListener("pagehide", keepEx); document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") keepEx(); });
 
 /* ---------- calculations that mark themselves (data/exam/answers/<topic>.json, via p.ans) ---------- */
@@ -361,8 +361,8 @@ function afterBtns(s, nx, run){ return nx ? '<a class="btn main" href="#' + nx.s
 // after: the Next question / Back buttons, shown in the pinned bar where Done was once the part is finished
 function markingHTML(p, st, after){
   var g = getGuided(), got = marksFor(p, st.ticks);
-  var h = '<div class="mhead"><h2>Mark it with the mark scheme</h2>' +
-    '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button></div>';
+  var h = '<div class="mhead"><h2>' + (p.join ? 'Marked by the website' : 'Mark it with the mark scheme') + '</h2>' +
+    (p.join ? '' : '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button>') + '</div>';
   if (p.ans && !st.auto && commaSlip(p, st.fin)) h += '<p class="hint">' + finWithUnit(p, st.fin) + ' uses a comma. Write decimals with a decimal point, then tick the marks you earned.</p>';
   else if (p.ans && !st.auto && String(st.fin || "").trim()) h += '<p class="hint">' + finWithUnit(p, st.fin, true) + ' isn\'t a final answer the scheme accepts, so tick the method marks you earned.</p>';
   if (g && p.kw && !onPaper(p) && p.kw.some(function(k){ return k.some(function(forms){ return kwUsed(st.ans, forms); }); })) h += '<p class="hint">Underlined: key words your answer uses. A word on its own doesn\'t earn the mark; tick a point only if your answer says the whole idea correctly.</p>';
@@ -415,6 +415,9 @@ function renderPart(s, pid){
     var sp = p.stem.split(/\n{2,}/), n = sp.length;
     if (/\[\[fig:/.test(sp[n - 1]) && !tx[0]){ cp = Object.create(p); cp.stem = sp.slice(0, n - 1).join("\n\n"); tx = ["", tx[1] + "\n\n" + sp[n - 1]]; }
   }
+  // join the boxes: the picture takes the wide left column, the question and Check stay on the right
+  if (p.join && !st.committed){ var jp = p.text.split(/\n{2,}/), jf = jp.filter(function(x){ return /\[\[fig:/.test(x); });
+    if (jf.length) tx = [jf.join("\n\n"), jp.filter(function(x){ return !/\[\[fig:/.test(x); }).join("\n\n")]; }
   var pick = tx[0].charAt(0) === "\u0005"; if (pick) tx[0] = tx[0].slice(1);
   var nf = (tx[0].match(/\[\[fig:/g) || []).length;
   var ctx = contextHTML(cp) + (tx[0] ? '<div class="qtext' + (pick ? ' pickfigs n' + nf : '') + '">' + para(tx[0]) + '</div>' : '');
@@ -425,11 +428,13 @@ function renderPart(s, pid){
     right = '<section class="box qbox abox fitbox" data-cmd="' + esc(String(p.cmd || "").split(" ")[0]) + '">' + ask + answerHTML(p, st, st.committed);
     right += '<div class="acts">' + (st.committed ? afterBtns(s, nx, run) : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
     if (st.committed){ var ex = examinerHTML(p); left = '<div class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time") + '</div>' + progressHTML(s, st) + partWhyHTML(p, s, st) + left + (ex ? '<div class="mine">' + ex + '</div>' : ''); }
+  } else if (!st.committed && p.join){
+    right = '<section class="box qbox abox fitbox joinq" data-cmd="' + esc(String(p.cmd || "").split(" ")[0]) + '">' + ask + '<div class="acts"><button class="btn main" data-commit' + (joinGet(p, st).length ? "" : " disabled") + '>Check</button><span class="jslot"></span></div></section>';
   } else if (!st.committed){
     right = '<section class="box qbox abox fitbox" data-cmd="' + esc(String(p.cmd || "").split(" ")[0]) + '">' + ask + answerHTML(p, st, false) + '<div class="acts"><button class="btn main" data-commit>' + (onPaper(p) && !soloTools(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' +
       (onPaper(p) ? '' : '<span class="small">You can\'t change your answer after this.</span>') + '</div></section>';
   } else {
-    left += ask + '<div class="mine"><div class="plab">Your answer</div>' + answerHTML(p, st, true) + '</div>' +
+    left += ask + (p.join ? '' : '<div class="mine"><div class="plab">Your answer</div>' + answerHTML(p, st, true) + '</div>') +
       (p.meas && /\b(wavelength|diameter|length|width|height|radius|distance)\b/i.test(p.text) ? '<p class="mnote">A length measured with a ruler on a screen can differ from the mark scheme\u2019s: if your method was right, give yourself the mark and use your own value after it.</p>' : '');
     if (st.auto) right += '<section class="box result ok"><h2>' + ic("tick") + 'Right: full marks</h2>' + examinerHTML(p) + '</section>';
     if (fin) right += progressHTML(s, st);
@@ -446,9 +451,11 @@ function renderPart(s, pid){
   PART_KEY = pid + stage;
   // a part measured or drawn on its picture gets the ruler, protractor and pen here too (25 Dec), drawing until the answer is in
   SOLO = soloTools(p) ? {q: p.id.replace(/(Q\d+).*/, "$1"), lock: !!st.committed} : null;
-  $("#main").innerHTML = h;
+  JONE = p.join ? {p: p, st: st, change: function(){ var c = $("[data-commit]"); if (c) c.disabled = !joinGet(p, st).length; }} : null;
+  $("#main").innerHTML = h; joinAll();
   // drawing on a picture beside the question (plotting a graph): that column gets the room, so the squares are big enough
   var qs = $(".qsplit"); if (SOLO && !SOLO.lock && qs && document.querySelector(".qsplit .aside .qfig img")) qs.classList.add("drawright");
+  if (qs && p.join && !st.committed) qs.classList.add("joinleft");
   fitSplit();
   if (SOLO){ // a picture shown in an earlier part and again in this one is drawn on once, where this part shows it
     var seen = {}; [].slice.call(document.querySelectorAll("#main .qsplit .qfig img")).reverse().forEach(function(im){ var k = im.getAttribute("src"); if (seen[k]) im.closest(".qfig").style.display = "none"; seen[k] = 1; });
@@ -659,7 +666,7 @@ function fitTop(){ var t = document.querySelector(".top"); if (t) document.docum
 function fitTimer(){ var l = document.querySelector(".timer .lab"); if (!l) return; l.style.display = ""; l.parentElement.classList.remove("nolab");
   if (l.scrollWidth > l.clientWidth + 1){ l.style.display = "none"; l.parentElement.classList.add("nolab"); } }
 function fitWork(){ document.querySelectorAll(".work").forEach(function(w){ w.classList.remove("stack"); if (w.scrollWidth > w.clientWidth + 1) w.classList.add("stack"); }); }
-function fitPage(){ fitTop(); fitEqs(); fitWork(); fitTimer(); slotAll(); drawAll(); if (window.SLOT_ONE) SLOT_ONE(); }
+function fitPage(){ fitTop(); fitEqs(); fitWork(); fitTimer(); slotAll(); joinAll(); drawAll(); if (window.SLOT_ONE) SLOT_ONE(); }
 window.addEventListener("resize", fitPage);
 (function(){ var m = document.getElementById("main"); if (m && window.MutationObserver) new MutationObserver(function(){ requestAnimationFrame(fitPage); }).observe(m, {childList: true}); })();
 // laptops: a long question moves left when the set-up leaves room; a long answer box gives up height if the question is cut;
@@ -690,7 +697,7 @@ function arrange(toMark, ready){
     if (ready && aq && qs && cw && aq.scrollHeight > aq.clientHeight + 2){ var ps = [].slice.call(aq.querySelectorAll(":scope > p")), ci = -1;
       ps.forEach(function(x, i){ if (ci < 0 && x.textContent.trim().toLowerCase().indexOf(cw.toLowerCase()) === 0) ci = i; });
       // above a formula row they lead into it, as on the paper; otherwise they end the set-up
-      ps.slice(0, Math.max(0, ci)).forEach(function(x){ if (er) er.insertBefore(x, er.firstChild); else (qs.querySelector(".qtext:last-of-type") || qs).appendChild(x); }); }
+      ps.slice(0, Math.max(0, ci)).forEach(function(x){ if (er) er.insertBefore(x, er.firstChild); else { var jg = qs.querySelector(".qfig.joinfig"); if (jg) jg.parentNode.insertBefore(x, jg); else (qs.querySelector(".qtext:last-of-type") || qs).appendChild(x); } }); }
     // and an answer line ("temperature = ____ K") goes under the answer box, where the answer is written
     if (ready && aq && ta && aq.scrollHeight > aq.clientHeight + 2) [].slice.call(aq.querySelectorAll(":scope > p")).forEach(function(x){ if (/=\s*(_{2,}|…{2,}|\.{4,})/.test(x.textContent) && !x.querySelector("input")){ x.classList.add("ansline"); ta.parentElement.insertBefore(x, ta.nextSibling); } });
     fitSplit();
@@ -750,6 +757,8 @@ function partClick(e, s, pid){
       st.auto = st.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) st.ticks[i] = true; });
       saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: p.marks, of: p.marks, date: today(), auto: true, ans: ansOf(p, null, st.fin)});
     }
+    if (p.join){ var jr = joinMark(p, joinGet(p, st)); st.jres = jr; st.ticks = jr.ticks; st.done = true;
+      saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: jr.got, of: p.marks, date: today(), auto: true}); partWhy(p, s, st); }
     if (p.opts.length){ var ok = st.pick === p.key; saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: ok ? p.marks : 0, of: p.marks, date: today(), auto: true, ans: ansOf(p, st.pick)}); }
     if (p.opts.length || st.auto) partWhy(p, s, st);
     renderPart(s, pid); return;
@@ -836,6 +845,8 @@ function bItemHTML(b, k, lock){
     h += '<div class="opts">' + p.opts.map(function(o){ var on = b.pick === o[0], cls = on ? " on" : "", mk = "";
       if (lock){ if (o[0] === p.key){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }
       return '<button class="opt' + cls + '" data-bopt="' + o[0] + '"' + (lock ? " disabled" : "") + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mk + '</button>'; }).join("") + '</div>';
+  } else if (p.join){
+    if (lock) h += '<div class="marking">' + markingHTML(p, b).replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-guided/g, "data-guided-r") + '</div>';
   } else if (onPaper(p)){
     var dr = drawFor(p), line = dr && /=\s*_{2,}/.test(String((p.print || {}).text || ""));
     h += (dr ? drawHTML(p, dr, lock) + (line ? (lock ? (String(b.ans || "").trim() ? '<div class="ans locked">' + esc(b.ans) + '</div>' : '<p class="fb">Not answered</p>')
@@ -897,7 +908,7 @@ function readReview(){
   document.querySelectorAll("[data-b]").forEach(function(el){ var b = RV.B[+el.dataset.b], t = el.querySelector("[data-bans]"), f = el.querySelector("[data-bfin]"); if (t) b.ans = t.value; if (f) b.fin = f.value; });
 }
 // a part with something in it: an option, typed words or numbers, or a drawing on its diagram
-function triedPart(b){ var p = b.part; if (p.opts.length) return !!b.pick; if (String(b.ans || "").trim() || String(b.fin || "").trim()) return true;
+function triedPart(b){ var p = b.part; if (p.opts.length) return !!b.pick; if (p.join) return joinGet(p, b).length > 0; if (String(b.ans || "").trim() || String(b.fin || "").trim()) return true;
   return drawFor(p) ? drawGet(drawId(p)).length > 0 : false; }
 // parts answered only on paper can't be seen, so they are left out (the check, 24 Dec: the count missed blank drawing parts)
 function unanswered(){ return RV.A.filter(function(a){ return a.resp == null || a.resp === "" || (a.resp && a.resp.value === ""); }).length +
@@ -911,6 +922,7 @@ function submitReview(){
   if (RV.paused){ RV.pauseMs += Date.now() - RV.pausedAt; RV.paused = false; }
   if (!RV.paused) readReview(); clearTimeout(RV.timer); RV.submitted = true; RV.took = Math.round((Date.now() - RV.started - RV.pauseMs) / 1000);
   RV.A.forEach(function(a){ a.res = a.resp == null || a.resp === "" ? {ok: false, why: ""} : M.markItem(a.item, a.vi, a.resp); });
+  RV.B.forEach(function(b){ var p = b.part; if (p.join && joinGet(p, b).length){ var jr = joinMark(p, joinGet(p, b)); b.jres = jr; b.ticks = jr.ticks; b.done = true; } });
   RV.B.forEach(function(b){ var p = b.part; if (p.ans && finalRight(p, b.fin)){ b.auto = b.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) b.ticks[i] = true; }); } });
   // nothing written: no marks, and nothing to mark
   // a diagram part answered on screen counts as blank when nothing was drawn (the check, 24 Dec: blank drawing parts counted in "to go")
@@ -1563,4 +1575,106 @@ document.addEventListener("click", function(e){ window.COSMOS_VIEWS.click(e); })
 // where the student was on a paper they are sitting, so Carry on opens there (the review, 24 Dec)
 (function(){ var t = null; addEventListener("scroll", function(){ if (!RV || RV.kind !== "paper" || !RV.started || RV.submitted || RV.paused) return;
   clearTimeout(t); t = setTimeout(function(){ RV.y = Math.round(window.scrollY); keepPaper(); }, 400); }, {passive: true}); })();
+
+/* ---------- Join the boxes (25 Dec, John: "a function to kind of draw a line") ----------
+   A part that asks for straight lines from box to box keeps the paper's own picture. A line goes from dot to dot:
+   press a box and then a box in the other column, or drag from one to the other. Pressing the same two boxes again,
+   or the line itself, takes it away. The dots and the lines the scheme rewards are in data/exam/join-lines.json, so
+   the website marks it: the scheme's own rules for extra lines (minus one each, or the box's mark lost). */
+var JSEL = null, JHIST = {};
+function joinKey(p){ return RV && RV.B && RV.B.some(function(b){ return b.part === p; }) ? RV.id + "@" + (RV.started || 0) + "/join/" + p.id : null; }
+function joinGet(p, st){ var k = joinKey(p); return k ? drawGet(k) : (st && st.jn) || []; }
+function joinPut(p, st, l){ var k = joinKey(p); if (k) drawPut(k, l); else if (st) st.jn = l; }
+function samePair(a, b){ return a[0] === b[0] && a[1] === b[1]; }
+function inList(l, x){ return (l || []).some(function(y){ return samePair(x, y); }); }
+// the marks: which scheme points the lines earn, so the marking shows the scheme with its points ticked
+function joinMark(p, lines){
+  var j = p.join, pts = [], ticks = {}, mine = lines.filter(function(x){ return !inList(j.given, x); });
+  p.ms.forEach(function(m, i){ if (isPoint(p, i)) pts.push(i); });
+  var ok = function(x){ return inList(j.key, x) || inList(j.alt, x); };
+  var won = j.key.map(function(k, n){
+    var from = mine.filter(function(x){ return x[0] === k[0]; });
+    var hit = from.some(function(x){ return samePair(x, k) || (inList(j.alt, x) && x[0] === k[0]); });
+    return hit && (j.minus || from.every(ok)); });
+  var got = won.filter(Boolean).length;
+  if (j.minus) got = Math.max(0, got - mine.filter(function(x){ return !ok(x); }).length);
+  if (j.need){ pts.forEach(function(i, n){ if (got >= j.need[n]) ticks[i] = true; }); got = Math.min(p.marks, pts.filter(function(i){ return ticks[i]; }).length); }
+  else { var left = got; pts.forEach(function(i, n){ if (n < won.length && won[n] && left > 0){ ticks[i] = true; left--; } }); }
+  return {got: got, ticks: ticks, right: lines.map(function(x){ return inList(j.given, x) ? null : ok(x); })};
+}
+// the picture: a layer of lines over it, and a press target over each box (the row of the dot, out to the edge)
+function joinMount(f, p, st, lock, onChange){
+  var im = f.querySelector("img"), j = p.join; if (!im) return; if (f.querySelector(".jlay")){ if (f._jdraw) f._jdraw(); return; }
+  f.classList.add("slotfig", "joinfig");
+  var lay = document.createElement("div"); lay.className = "jlay"; f.appendChild(lay);
+  var hit = function(side, i){ var d = j[side][i], col = j[side], up = i ? (col[i - 1][1] + d[1]) / 2 : Math.max(0, d[1] - (col[1] ? (col[1][1] - col[0][1]) / 2 : 10)),
+      dn = i < col.length - 1 ? (col[i + 1][1] + d[1]) / 2 : Math.min(100, d[1] + (i ? (d[1] - col[i - 1][1]) / 2 : 10));
+    return side === "L" ? {l: 0, r: d[0] + 2, t: up, b: dn} : {l: d[0] - 2, r: 100, t: up, b: dn}; };
+  var draw = function(){
+    var lines = joinGet(p, st), res = lock && st.jres, h = '<svg class="jsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+    if (lock && res) j.key.forEach(function(k){ if (!inList(lines, k) && !lines.some(function(x){ return x[0] === k[0] && inList(j.alt, x); }))
+      h += '<line class="jmiss" x1="' + j.L[k[0]][0] + '" y1="' + j.L[k[0]][1] + '" x2="' + j.R[k[1]][0] + '" y2="' + j.R[k[1]][1] + '"/>'; });
+    lines.forEach(function(x, n){ var c = lock && res ? (res.right[n] == null ? "" : res.right[n] ? " jok" : " jno") : "";
+      if (inList(j.given, x)) return;
+      h += '<line class="jl' + c + '" x1="' + j.L[x[0]][0] + '" y1="' + j.L[x[0]][1] + '" x2="' + j.R[x[1]][0] + '" y2="' + j.R[x[1]][1] + '"/>'; });
+    if (JSEL && JSEL.f === f && JSEL.to) h += '<line class="jl jrub" x1="' + JSEL.x + '" y1="' + JSEL.y + '" x2="' + JSEL.to[0] + '" y2="' + JSEL.to[1] + '"/>';
+    h += '</svg>';
+    // a tick or a cross at the middle of each marked line, so colour is never the only sign
+    if (lock && res) lines.forEach(function(x, n){ if (res.right[n] == null) return; var a = j.L[x[0]], b = j.R[x[1]];
+      h += '<span class="jbadge ' + (res.right[n] ? "ok" : "no") + '" style="left:' + (a[0] + (b[0] - a[0]) * 0.3) + '%;top:' + (a[1] + (b[1] - a[1]) * 0.3) + '%">' + ic(res.right[n] ? "tick" : "cross") + '</span>'; });
+    ["L", "R"].forEach(function(side){ j[side].forEach(function(d, i){ var r = hit(side, i), on = JSEL && JSEL.f === f && JSEL.side === side && JSEL.i === i;
+      h += '<button class="jbox' + (on ? " on" : "") + '" data-jside="' + side + '" data-ji="' + i + '"' + (lock ? " disabled" : "") + ' style="left:' + r.l + '%;width:' + (r.r - r.l) + '%;top:' + r.t + '%;height:' + (r.b - r.t) + '%" aria-label="' + (side === "L" ? "Left" : "Right") + ' box ' + (i + 1) + '"></button>' +
+        '<span class="jdot' + (on ? " on" : "") + '" style="left:' + d[0] + '%;top:' + d[1] + '%"></span>'; }); });
+    lay.innerHTML = h;
+    lay.style.left = im.offsetLeft + "px"; lay.style.top = im.offsetTop + "px"; lay.style.width = im.offsetWidth + "px"; lay.style.height = im.offsetHeight + "px"; };
+  if (!im.complete) im.addEventListener("load", function(){ draw(); }, {once: true});
+  var pt = function(e){ var r = im.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100]; };
+  var boxAt = function(e){ var x = pt(e), out = null; ["L", "R"].forEach(function(side){ j[side].forEach(function(d, i){ var r = hit(side, i); if (x[0] >= r.l && x[0] <= r.r && x[1] >= r.t && x[1] <= r.b) out = {side: side, i: i}; }); }); return out; };
+  var toggle = function(a, b){ var x = a.side === "L" ? [a.i, b.i] : [b.i, a.i], l = joinGet(p, st).slice(), H = JHIST[p.id] || (JHIST[p.id] = {u: [], r: []});
+    if (inList(j.given, x)) return; H.u.push(l.slice()); H.r = [];
+    var k = l.findIndex(function(y){ return samePair(x, y); }); if (k >= 0) l.splice(k, 1); else l.push(x);
+    joinPut(p, st, l); onChange(); };
+  if (!lock){
+    var down = null;
+    lay.addEventListener("pointerdown", function(e){ var b = boxAt(e); if (!b) return; e.preventDefault();
+      if (JSEL && JSEL.f === f && JSEL.side !== b.side){ toggle(JSEL, b); JSEL = null; draw(); return; }   // second press: the line
+      var d = j[b.side][b.i]; JSEL = {f: f, side: b.side, i: b.i, x: d[0], y: d[1]}; down = {id: e.pointerId, moved: false}; try { lay.setPointerCapture(e.pointerId); } catch (x) {} draw(); });
+    lay.addEventListener("pointermove", function(e){ if (!down || !JSEL) return; down.moved = true; JSEL.to = pt(e); draw(); });
+    lay.addEventListener("pointerup", function(e){ if (!down) return; var b = boxAt(e), m = down.moved; down = null; if (JSEL) JSEL.to = null;
+      if (m && b && JSEL && b.side !== JSEL.side){ toggle(JSEL, b); JSEL = null; } else if (m) JSEL = null;   // dragged into nothing: no line
+      draw(); });
+    lay.addEventListener("keydown", function(e){ var t = e.target.closest && e.target.closest(".jbox"); if (!t || (e.key !== "Enter" && e.key !== " ")) return; e.preventDefault();
+      var b = {side: t.dataset.jside, i: +t.dataset.ji}; if (JSEL && JSEL.f === f && JSEL.side !== b.side){ toggle(JSEL, b); JSEL = null; } else { var d = j[b.side][b.i]; JSEL = {f: f, side: b.side, i: b.i, x: d[0], y: d[1]}; } draw();
+      var again = lay.querySelector('.jbox[data-jside="' + b.side + '"][data-ji="' + b.i + '"]'); if (again) again.focus(); });
+    var acts = document.createElement("div"); acts.className = "jacts";
+    var mk = /Mac/.test(navigator.platform) ? "Cmd" : "Ctrl";
+    acts.innerHTML = '<button class="btn ico" data-jundo title="Undo (' + mk + '+Z)" aria-label="Undo">' + ic("undo") + '</button><button class="btn ico" data-jredo title="Redo (' + mk + '+Shift+Z)" aria-label="Redo">' + ic("undo", "flip") + '</button>';
+    var qs = f.closest(".qsplit"), slot = qs && qs.querySelector(".abox .jslot"); (slot || f).appendChild(acts);
+    acts.addEventListener("click", function(e){ var H = JHIST[p.id] || (JHIST[p.id] = {u: [], r: []}), now = joinGet(p, st);
+      if (e.target.closest("[data-jundo]") && H.u.length){ H.r.push(now); joinPut(p, st, H.u.pop()); }
+      else if (e.target.closest("[data-jredo]") && H.r.length){ H.u.push(now); joinPut(p, st, H.r.pop()); } else return;
+      JSEL = null; onChange(); draw(); });
+    JLAST = {acts: acts};
+  } else if (st.jres){ var key = document.createElement("p"); key.className = "jkey";
+    var rr = st.jres.right, ln = joinGet(p, st), missing = j.key.some(function(k){ return !inList(ln, k) && !ln.some(function(x){ return x[0] === k[0] && inList(j.alt, x); }); });
+    key.innerHTML = (rr.indexOf(true) >= 0 ? '<span><span class="jk ok">' + ic("tick") + '</span>right</span>' : '') + (rr.indexOf(false) >= 0 ? '<span><span class="jk no">' + ic("cross") + '</span>not right</span>' : '') +
+      (missing ? '<span><span class="jk miss"></span>a line the mark scheme wanted</span>' : '');
+    f.appendChild(key); }
+  f._jdraw = draw; draw();
+}
+var JLAST = null;
+// Ctrl+Z and Ctrl+Shift+Z (Cmd on a Mac) undo and redo the last lines drawn, unless the student is typing
+document.addEventListener("keydown", function(e){ if (!JLAST || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "z" || /^(TEXTAREA|INPUT)$/.test((document.activeElement || {}).tagName) || !document.body.contains(JLAST.acts)) return;
+  var b = JLAST.acts.querySelector(e.shiftKey ? "[data-jredo]" : "[data-jundo]"); if (b){ e.preventDefault(); b.click(); } });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && JSEL){ var f = JSEL.f; JSEL = null; if (f._jdraw) f._jdraw(); } });
+function joinFig(root, p){ var src = "fig/" + p.join.fig + ".webp", f = null;
+  [].slice.call(root.querySelectorAll(".qfig img")).forEach(function(im){ if (im.getAttribute("src") === src && im.closest(".qfig").style.display !== "none") f = im.closest(".qfig"); });
+  return f; }
+// every join part on the screen: a single question, or the parts of a paper, test or topic review
+function joinAll(){
+  if (RV && RV.B && document.querySelector("#main .ritem[data-b]")) RV.B.forEach(function(b, k){ var p = b.part; if (!p.join) return;
+    var it = document.querySelector('#main .ritem[data-b="' + k + '"]'), f = it && joinFig(it, p); if (f) joinMount(f, p, b, !!RV.submitted, function(){ keepPaper(); }); });
+  else if (JONE){ var f = joinFig(document.getElementById("main"), JONE.p); if (f) joinMount(f, JONE.p, JONE.st, !!JONE.st.committed, JONE.change); }
+}
+var JONE = null;
 })();

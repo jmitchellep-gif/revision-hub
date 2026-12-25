@@ -399,6 +399,7 @@ def kw_record(p, kw):
     return out if len(out) == len(split_points(p["ms"])) else [[] for _ in split_points(p["ms"])]
 
 
+JOIN = {k: v for k, v in json.load(open(P("data/exam/join-lines.json"), encoding="utf-8")).items() if not k.startswith("_")}
 NEEDS = {k: v for k, v in json.load(open(P("data/exam/also-needs.json"), encoding="utf-8")).items() if not k.startswith("_")}
 
 
@@ -457,7 +458,9 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
                   "ans": EARLIER[p["id"]][q["id"]]} for q in prev],
         "ms": split_points(p["ms"]),
         # answered by drawing, plotting, ticking a table or labelling: "I've drawn it on paper", then self-mark
-        "onpaper": on_paper(p, text), "meas": measures(p), "draws": draws_on_screen(p, parts or {}) or bool(p.get("draw_too")), "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
+        "onpaper": on_paper(p, text) and p["id"] not in JOIN, "meas": measures(p), "draws": (draws_on_screen(p, parts or {}) or bool(p.get("draw_too"))) and p["id"] not in JOIN,
+        # "join the boxes": lines snap from dot to dot on the paper's own picture and the website marks them (join-lines.json)
+        **({"join": {k: v for k, v in JOIN[p["id"]].items()}} if p["id"] in JOIN else {}), "accepted": p.get("accepted") or [], "rejected": p.get("rejected") or [],
         "po": bool(STAR_BY_ID[star].get("route")),   # Physics-only star: 4PH1 route only
         # key words are written per line of the scheme as printed: a part whose lines were split keeps none
         "kw": kw_record(p, kw),
