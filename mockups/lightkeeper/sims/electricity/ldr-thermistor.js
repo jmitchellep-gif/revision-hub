@@ -2,7 +2,6 @@
    Models: LDR R = 9.0 kΩ × (light level ÷ 10)^−0.68, light level in lux; NTC thermistor R = 4.0 kΩ at 25 °C, B = 3500 K. Both are typical of the ones schools buy.
    The circuit is a 6.0 V battery with the component on its own, or in series with a 1.0 kΩ resistor. The lamp, beaker and meters are stand-ins until ChatGPT draws them (docs/IMAGES-TO-REPLACE.md). ===== */
 I.ts = '<path d="M3 8h14v5H3zM1 10.500h2M17 10.500h2M5 2l3 4M9 2l3 4"/>';
-const LT = {ink:'#681858', cream:'#f8e8d0', shade:'#e9d0b0', amber:'#d98a00', metal:'#7d8792', dark:'#4d5761', screen:'#141e3c'};
 const LT_R = {ldr:x => 9*Math.pow(x/10, -.68), thermistor:x => 4*Math.exp(3500*(1/(x + 273.15) - 1/298.15))}; /* in kΩ */
 const LT_N = {ldr:{name:'LDR', a:'an LDR', key:'L', x:'Light level', unit:'lux', min:50, max:1000, step:50, up:'gets brighter'}, thermistor:{name:'Thermistor', a:'a thermistor', key:'T', x:'Temperature', unit:'°C', min:0, max:100, step:5, up:'gets hotter'}};
 const ltR = (c, x) => +LT_R[c](x).toFixed(2), kO = v => fmt(v, 2) + ' kΩ';
@@ -10,9 +9,7 @@ const ltPts = (c, lo, hi) => Array.from({length:81}, (_, i) => { const x = lo + 
 const LT_PAPER = {ldr:{x:{name:'Light level', unit:'lux', dp:0, lo:0, hi:1000, big:200, n:4}, y:{name:'Resistance', unit:'kΩ', dp:2, lo:0, hi:4, big:1, n:5}}, thermistor:{x:{name:'Temperature', unit:'°C', dp:0, lo:0, hi:100, big:20, n:4}, y:{name:'Resistance', unit:'kΩ', dp:2, lo:0, hi:12, big:2, n:4}}};
 
 /* ---- the apparatus ---- */
-const ltShape = (fill, w = 2) => { ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = LT.ink; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.stroke(); };
-/* a meter with a screen. The label is under the reading */
-function ltMeter(x, y, w, h, name, text, bar){ rr(x, y, w, h, 9); ltShape(LT.cream); rr(x + 8, y + 8, w - 16, h - 36, 5); ltShape(LT.screen, 1.5); txt(text, x + w/2, y + 8 + (h - 36)/2 + 1, {size:20, w:800, align:'center', color:'#fff'}); ctx.fillStyle = bar; rr(x + 14, y + 14, 4, h - 48, 2); ctx.fill(); txt(name, x + w/2, y + h - 14, {size:15, w:750, align:'center', color:LT.ink}); }
+const ltShape = stShape;
 function ltLamp(r, light){ const f = Math.pow(light/1000, .6), hx = r.x + r.w*.34, hy = r.y + r.h*.24, base = r.y + r.h - 8, sx = r.x + r.w*.7, sy = base - 22, k = Math.max(.3, Math.min(1.15, r.h/190)), px = r.x + r.w*.12;
   /* the light, from the shade to the bench */
   ctx.save(); const G = ctx.createLinearGradient(hx, hy, sx, sy); G.addColorStop(0, rgba('#ffe9a8', .06 + .84*f)); G.addColorStop(1, rgba('#ffe9a8', .02 + .5*f)); ctx.fillStyle = G; ctx.beginPath(); ctx.moveTo(hx + 30*k, hy - 12*k); ctx.lineTo(Math.min(r.x + r.w - 6, sx + 62*k), base); ctx.lineTo(sx - 78*k, base); ctx.lineTo(hx - 12*k, hy + 32*k); ctx.closePath(); ctx.fill(); ctx.restore();
@@ -42,16 +39,19 @@ function ltCircuit(r, o){ const x0 = r.x + r.w*.12, x1 = r.x + r.w*.88, y0 = r.y
 const ltFig = (title, o) => () => ltCircuit(boardBg(title), o);
 const ltGraph = (c, o = {}) => () => { const P = LT_PAPER[c], r = boardBg(o.title || `${LT_N[c].name}`); figGraph(r, Object.assign({xmax:P.x.hi, xstep:P.x.big, ymax:P.y.hi, ystep:P.y.big, xminor:P.x.n, yminor:P.y.n, xlabel:`${P.x.name} (${P.x.unit})`, ylabel:'Resistance (kΩ)', curves:[{pts:ltPts(c, LT_N[c].min || 0, P.x.hi), c:C.orange}]}, o)); };
 
+const TS_CARDS = [
+  ['LDR', '', wbS(84, qW([60, 56], [220, 56]) + qR(140, 56) + wbA(98, 14, 122, 42, C.yellow) + wbA(118, 14, 142, 42, C.yellow) + wbT(92, 18, 'Light', C.yellow, 'end')), '<p><b>LDR</b> stands for <b>light-dependent resistor</b>.</p><p>As the light gets brighter, its resistance <b>decreases</b>.</p>', 'Move the light level from 50 lux to 1000 lux.', ['set']],
+  ['Thermistor', '', wbS(70, qW([60, 36], [220, 36]) + qR(140, 36) + qW([108, 58], [124, 58], [166, 12])), '<p>The resistance of a <b>thermistor</b> depends on its <b>temperature</b>.</p><p>As it gets hotter, its resistance <b>decreases</b>.</p>', 'Heat the water from 0 °C to 100 °C.', ['set']],
+  ['The graphs', '', wbS(118, nLine(60, 6, 60, 94) + nLine(60, 94, 240, 94) + `<path d="${Array.from({length:41}, (_, i) => (i ? 'L' : 'M') + q1(66 + i*4) + ' ' + q1(90 - 76*Math.exp(-i/9))).join('')}" fill="none" stroke="${C.orange}" stroke-width="3"/>` + `<g transform="translate(48 50) rotate(-90)">${wbT(0, 0, 'Resistance')}</g>` + wbT(150, 112, 'Light level or temperature')), '<p>Both graphs are <b>curves</b>. The resistance decreases quickly at first, then more slowly.</p><p>A curve is not a straight line, so the change is <b>not linear</b>.</p>', 'Record six readings, then plot them.', ['set', 'rd']],
+  ['In a circuit', '', qChain([['Brighter or hotter', C.yellow], ['Less resistance', EC.R], ['More current', EC.I]]), '<p>The battery’s voltage stays the same, so when the resistance <b>decreases</b> the current <b>increases</b>.</p><p>So the current shows how bright or how hot it is.</p>', 'Press In a circuit and watch the ammeter.', ['vw', 'set']],
+  ['With a resistor', '', wbS(100, qW([40, 18], [240, 18], [240, 62], [40, 62], [40, 18]) + qB(140, 18) + qR(90, 62, '3 kΩ') + qR(190, 62, '1 kΩ') + wbT(140, 44, '6.0 V', '#9fd4f5') + wbT(90, 92, '4.5 V', '#9fd4f5') + wbT(190, 92, '1.5 V', '#9fd4f5')), '<p>In series, the two voltages add up to the battery’s voltage. The bigger resistance has the <b>bigger share</b>.</p><p>When a component’s resistance increases, its voltage increases too.</p>', 'Turn on Fixed resistor, then make it dark or cold.', ['vw', 'set']],
+  ['Example', 'V = I × R', '', '<p>A thermistor has 6.0 V across it and a current of 5.0 mA. Find its resistance.</p>' + eW('5.0 mA = 0.0050 A') + eW('6.0 = 0.0050 × R|R = 6.0 ÷ 0.0050|R = 1200 Ω') + '<p>This is <b>1.2 kΩ</b>.</p>', 'Press In a circuit. Work out one resistance.', ['vw', 'set']]];
+
 eSec({
   id:'ts', name:'LDRs and thermistors', icon:'ts', backTo:'Back to the readings',
   base:{comp:'ldr', view:'res', L:200, T:20, fix:false, num:true, mask:'', tab:true},
   units:{L:v => v + ' lux', T:v => v + ' °C'},
-  cards:[
-    ['LDR', '', '<p><b>LDR</b> stands for <b>light-dependent resistor</b>.</p><p>As the light gets brighter, its resistance <b>decreases</b>.</p>', 'Move the light level from 50 lux to 1000 lux.', ['set']],
-    ['Thermistor', '', '<p>The resistance of a <b>thermistor</b> depends on its <b>temperature</b>.</p><p>As it gets hotter, its resistance <b>decreases</b>.</p>', 'Heat the water from 0 °C to 100 °C.', ['set']],
-    ['The graphs', '', '<p>Both graphs are <b>curves</b>. The resistance decreases quickly at first, then more slowly.</p><p>A curve is not a straight line, so the change is <b>not linear</b>.</p>', 'Record six readings, then plot them.', ['set', 'rd']],
-    ['In a circuit', 'I = V ÷ R', '<p>The battery’s voltage stays the same. When the resistance <b>decreases</b>, the current <b>increases</b>.</p><p>So the current shows how bright or how hot it is.</p>', 'Press In a circuit and watch the ammeter.', ['vw', 'set']],
-    ['With a resistor', '', '<p>In series, the two voltages add up to the battery’s voltage. The bigger resistance has the <b>bigger share</b>.</p><p>When a component’s resistance increases, its voltage increases too.</p>', 'Turn on Fixed resistor, then make it dark or cold.', ['vw', 'set']]],
+  cards:TS_CARDS.map(c => [c[0], c[1], c[2] + eNbS2(c[3]), eNbS2(c[4]), c[5]]),
   fresh(){ this.cl = 0; this.bk = {}; this.bc = this.comp; }, /* bk: the readings of the component that is not in use */
   onSet(k){ if(k === 'comp' && this.comp !== this.bc){ this.bk[this.bc] = this.pts; this.pts = this.bk[this.comp] || []; this.bc = this.comp; } this.auto(k === 'comp' || k === 'L' || k === 'T' ? (this.view === 'cir' ? (this.fix ? 5 : 4) : this.comp === 'ldr' ? 1 : 2) : 4); },
   anim(dt){ this.cl += dt; },
@@ -63,14 +63,11 @@ eSec({
   overlay(){ const n = LT_N[this.comp], cir = this.view === 'cir', v = this.X();
     return eBoxes([['vw', cir ? .4 : .36, eHead('Component', eTiles('comp', [['ldr', 'LDR'], ['thermistor', 'Thermistor']], this.comp)) + eHead('Show', eTiles('view', [['res', 'Resistance'], ['cir', 'In a circuit']], this.view))],
       ['set', cir ? .6 : .32, `<div>${sliderHTML(n.key, n.x, n.min, n.max, n.step, v, this.units[n.key](v), C.sky)}</div>`]].concat(cir || !this.tab ? [] : [['rd', .32, this.readBox()]])); },
-  draw(){ drawLab(H - 164, {deco:[], lamps:[W*.25, W*.75]}); const cir = this.view === 'cir', [A, B] = !cir && !this.tab && ePhone() ? [{x:12, y:12, w:W - 24, h:H - 188}] : eSplit(cir ? .46 : .56), n = LT_N[this.comp], hide = k => this.mask.includes(k);
-    panelBox(A.x, A.y, A.w, A.h, this.comp === 'ldr' ? 'LAMP AND LDR' : 'WATER BATH'); const mh = 74, pic = {x:A.x + 10, y:A.y + 28, w:A.w - 20, h:A.h - 28 - mh - 22}, my = A.y + A.h - mh - 10;
-    const at = this.comp === 'ldr' ? ltLamp(pic, this.L) : ltBath(pic, this.T, this.cl), mw = cir ? Math.min(190, A.w - 24) : (A.w - 36)/2; txt(n.name, at[0] + (this.comp === 'ldr' ? 0 : -10), Math.max(at[1] - 8, A.y + 42), {size:15, w:750, align:this.comp === 'ldr' ? 'center' : 'right'});
-    ltMeter(cir ? A.x + (A.w - mw)/2 : A.x + 12, my, mw, mh, this.comp === 'ldr' ? 'Light meter' : 'Thermometer', this.units[n.key](this.X()), C.sky); if(!cir) ltMeter(A.x + 24 + mw, my, mw, mh, 'Ohmmeter', hide('R') ? '?' : kO(this.R()), EC.R);
-    if(!cir){ if(B) this.drawTable(B); this.drawFocus(); return; }
-    panelBox(B.x, B.y, B.w, B.h, 'CIRCUIT'); const VF = this.VF(), low = hide('R') || !this.num ? 0 : 34;
-    ltCircuit({x:B.x, y:B.y + 34, w:B.w, h:B.h - 40 - low}, {comp:this.comp, fix:this.fix ? '1.0 kΩ' : '', Vs:'6.00 V', I:hide('I') ? '?' : fmt(this.mA(), 2) + ' mA', v:this.fix ? [hide('S') ? '?' : fmt(6 - VF, 2) + ' V', hide('F') ? '?' : fmt(VF, 2) + ' V'] : null});
-    if(low) pill(`${n.name}: ${kO(this.R())}`, B.x + B.w/2, B.y + B.h - 20, {align:'center', size:15, w:800, bar:EC.R}); this.drawFocus(); },
+  drawn:labDrawn, draw(){ const cir = this.view === 'cir', two = cir || this.tab, [a, b, v] = enBench(two ? (cir ? .5 : .58) : 1, .46, true), n = LT_N[this.comp], hide = k => this.mask.includes(k), ldr = this.comp === 'ldr', pw = Math.min(a.w, a.h*1.7), pic = {x:a.x + (a.w - pw)/2, y:a.y + 4, w:pw, h:Math.min(a.h - 22, 330)}; elBack(a, pic.y + pic.h - 10);
+    const at = ldr ? ltLamp(pic, this.L) : ltBath(pic, this.T, this.cl); txt(n.name, at[0] + (ldr ? 0 : -10), Math.max(at[1] - 8, a.y + 14), {size:15, w:750, align:ldr ? 'center' : 'right'});
+    wvVals(v, [[ldr ? 'Light meter' : 'Thermometer', ldr ? 'Light meter' : 'Thermometer', this.units[n.key](this.X()), '#9fd4f5']].concat(cir && (hide('R') || !this.num) ? [] : [[cir ? `Resistance of the ${ldr ? 'LDR' : 'thermistor'}` : 'Ohmmeter', cir ? 'Resistance' : 'Ohmmeter', hide('R') ? '?' : kO(this.R()), EC.R]]));
+    if(cir){ const VF = this.VF(), B = enBoard(b); ltCircuit({x:B.x, y:B.y + 14, w:B.w, h:B.h - 18}, {comp:this.comp, fix:this.fix ? '1.0 kΩ' : '', Vs:'6.00 V', I:hide('I') ? '?' : fmt(this.mA(), 2) + ' mA', v:this.fix ? [hide('S') ? '?' : fmt(6 - VF, 2) + ' V', hide('F') ? '?' : fmt(VF, 2) + ' V'] : null}); }
+    else if(two) this.drawTable(b); this.drawFocus(); },
 
   learnSteps(){ const go = (s, o) => s.cfg(o), sl = k => `input[data-k="${k}"]`, REC = k => sl(k) + ', [data-act="take"], [data-act="clear"]', near = (v, a, f = .006) => Math.abs(v - a) <= Math.abs(a)*f, LX = [100, 200, 400, 600, 800, 1000], TX = [0, 20, 40, 60, 80, 100], all = (s, c, X) => s.comp === c && X.every(x => s.pts.some(p => p[0] === x));
     const plotStep = (c, X, key) => s => { const keep = all(s, c, X) && s.pts; go(s, {comp:c, take:X.map(x => ({[key]:x}))}); if(keep) s.pts = keep; s.startPlot(); }; return eNb([
@@ -123,10 +120,10 @@ eSec({
     [3, S, () => ({kind:'board', q:'Build the exam answer: why does the voltage across the <b>LDR</b> decrease when the light gets brighter? One card is not needed.', a:ddOrder(['The resistance of the LDR decreases', 'The current in the circuit increases', 'The voltage across the fixed resistor increases', 'The battery’s voltage is constant, so the LDR’s voltage decreases'], ['The voltage across the LDR is proportional to the current']), fig:() => boardB0('LDR and resistor'), why:'The two voltages always add up to the battery’s voltage. V is not proportional to I for the LDR, because its resistance changes.', hint:'Start with the LDR. End with the voltages adding up.'})],
     [3, S, () => { const [a, b, V] = pick([[3000, 600, 6], [4000, 500, 12], [1500, 300, 3], [2000, 400, 9]]).map(Number), d = (V/b - V/a)*1000; return num(`An LDR is connected to a ${V} V battery. Its resistance is ${a} Ω in dim light and ${b} Ω in bright light. By how much does the current <b>increase</b> when the light gets brighter?`, {v:d, unit:'mA', label:'Increase', wv:{[+(V/b*1000).toFixed(2)]:'That is the current in bright light. Subtract the current in dim light.', [+(d/1000).toFixed(4)]:'That is in amperes. 1 A = 1000 mA.'}}, one('ldr', {Vs:V + ' V'}), eW(`Dim: ${V} = I × ${a}|I = ${V} ÷ ${a} = ${V/a} A|Bright: ${V} = I × ${b}|I = ${V} ÷ ${b} = ${V/b} A|Increase = ${+(V/b*1000).toFixed(2)} − ${+(V/a*1000).toFixed(2)} = ${+d.toFixed(2)} mA`), 'Find each current, then subtract.'); }]]; }});
 TEACH.ts = {
-  1:'An <b>LDR</b> is a <b>light-dependent resistor</b>. Its resistance depends on the light falling on it.<br><b>Lux</b> is the unit of light level.',
+  1:nPic(TS_CARDS, 1) + 'An <b>LDR</b> is a <b>light-dependent resistor</b>. Its resistance depends on the light falling on it.<br><b>Lux</b> is the unit of light level.',
   2:'Change <b>one thing</b>, the light level, and keep everything else the same.',
   3:'1 kΩ is 1000 Ω. Work out what one small square is worth before you plot.',
-  4:'The resistance of a <b>thermistor</b> depends on its <b>temperature</b>.',
+  4:nPic(TS_CARDS, 2) + 'The resistance of a <b>thermistor</b> depends on its <b>temperature</b>.',
   5:'Wait until the water and the thermistor are at the <b>same temperature</b> before each reading.',
   6:'A thermistor’s graph has the same shape as an LDR’s: a <b>curve</b> that slopes down.',
   7:'<b>Voltage = current × resistance</b>, with the current in amperes.<br><b>Example:</b> 6.0 V and 2.0 mA' + eW('V = I × R|6.0 = 0.0020 × R|R = 6.0 ÷ 0.0020 = 3000 Ω'),

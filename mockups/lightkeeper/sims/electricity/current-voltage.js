@@ -21,6 +21,14 @@ const IV_MAX = 13;
 LAB.starsOf.iv = {};
 /* one of these in a round at most: each shows how the meters are connected */
 QSET.push([6, 7, 19, 20, 21, 22].map(n => 'IS' + n));
+const IV_CARDS = [
+  ['The circuit', '', wbS(112, qW([50, 20], [230, 20], [230, 66], [50, 66], [50, 20]) + qB(140, 20) + qM(230, 43, 'A') + qW([105, 66], [105, 97], [175, 97], [175, 66]) + qJ(105, 66) + qJ(175, 66) + qR(140, 66) + qM(140, 97, 'V')), '<p>The <b>ammeter</b> is in <b>series</b> with the component. It measures the current in it, in amperes (A).</p><p>The <b>voltmeter</b> is in <b>parallel</b> with it. It measures the voltage across it, in volts (V).</p>', 'Increase the supply voltage and watch both meters.', ['sup']],
+  ['Resistance', ['voltage = current × resistance', 'V = I × R'], wbS(74, [[62, '20 Ω', 7, 30], [208, '40 Ω', 3.5, 15]].map(([x, t, w, L]) => qW([x - 56, 34], [x + 56, 34]) + qR(x, 34, t) + `<path d="M${x - 20} 60h${2*L*.66}" stroke="${EC.I}" stroke-width="${w}"/>` + wbA(x - 20 + 2*L*.6, 60, x - 20 + 2*L*.66 + 12, 60, EC.I)).join('')), '<p><b>Resistance</b> is measured in ohms (Ω). For the same voltage, a <b>bigger resistance</b> gives a <b>smaller current</b>.</p>', 'Keep the voltage at 6 V and change the resistance.', ['sup']],
+  ['Resistor and metal wire', '', qIV([[u => .95*u, C.orange], [u => .45*u, C.yellow]]), '<p>The graph is a <b>straight line through the origin</b>: the current is <b>directly proportional</b> to the voltage. The resistance is <b>constant</b>, as long as the temperature stays the same.</p><p>A <b>bigger</b> resistance gives a line that is <b>less steep</b>.</p>', 'Take readings from −6 V to 6 V.', ['comp', 'sup', 'rd']],
+  ['Filament lamp', '', qIV([[u => Math.sign(u)*.95*Math.pow(Math.abs(u), .5), C.orange]]), '<p>The graph is a <b>curve</b> that gets less steep. As the current increases, the filament gets <b>hotter</b> and its <b>resistance increases</b>.</p><p>The current still increases. It increases by less and less for each extra volt.</p>', 'Compare the resistance at 1 V and at 6 V.', ['comp', 'sup', 'rd']],
+  ['Diode', '', qIV([[u => u < .5 ? 0 : .95*Math.pow((u - .5)/.5, 1.6), C.orange]]), '<p>A diode lets current through in <b>one direction only</b>. In the other direction its resistance is very high, so the current is zero.</p><p>In the forward direction there is almost no current until about 0.6 V. Then it increases very quickly.</p>', 'Take readings at −6 V, 0 V and 6 V.', ['comp', 'sup', 'rd']],
+  ['The investigation', '', '', '<p>Change the voltage in steps. Record the current and the voltage each time. Then reverse the supply for negative values.</p><p><b>Switch off between readings</b> so the component does not heat up. Repeat each reading and find the mean.</p>', 'Take at least 5 readings, then turn on Best-fit line.', ['sup', 'rd']],
+  ['Example', 'V = I × R', '', '<p>A lamp has a voltage of 6.0 V across it and a current of 0.25 A. Find its resistance.</p>' + eW('6.0 = 0.25 × R|R = 6.0 ÷ 0.25|R = 24 Ω') + '<p>For a curve, use the two values at <b>one point</b>.</p>', 'Choose Resistor. Work out one resistance.', ['comp', 'sup']]];
 SIMS.push({
   id:'iv', name:'Current and voltage', grp:'Circuits', icon:'iv', noPlay:true,
   init(){ this.hand = false; this.comp = 'resistor'; this.R = 20; this.num = true; this.fit = false; this.fresh(); },
@@ -54,40 +62,30 @@ SIMS.push({
       {id:'sup', x:20 + w1 + 12, y, w:w2, cls:'pnl', html:`<div>${sliderHTML('S', 'Supply voltage', -6, 6, .5, this.S, eN(this.S, 1) + ' V', EC.V)}${res ? sliderHTML('R', 'Resistance', 10, 60, 10, this.R, this.R + ' Ω', EC.R) : ''}</div>`},
       {id:'rd', x:W - 20 - w3, y, w:w3, cls:'pnl', html:`<div class="oh">Readings <span>${this.pts.length}</span></div><div class="ecbtn${this.hand ? ' two' : ''}"><button class="btn go" data-act="take" ${this.hand && this.pts.length >= IV_MAX ? 'disabled' : ''}>${this.hand ? 'Record' : 'Take'}</button><button class="btn go" data-act="clear" ${this.pts.length ? '' : 'disabled'}>Clear</button>${this.hand ? `<button class="btn go" data-act="plot" ${this.pts.length > 1 ? '' : 'disabled'}>Plot graph</button>` : ''}</div>`}]}; },
   readouts(){ return []; },
-  draw(){
+  drawn:labDrawn, draw(){
     if(this.plot) return ePlotStage(this, 'CURRENT–VOLTAGE GRAPH');
-    drawLab(H - 164, {deco:[], lamps:[W*.25, W*.75]});
-    const C0 = IVC[this.comp], [A, B] = eSplit(.48, .52), top = A.y, h = A.h, w1 = A.w, w2 = B.w, i = this.I(), rev = this.S < 0;
+    const C0 = IVC[this.comp], [a, b, v] = enBench(.52, .46, true), i = this.I(), rev = this.S < 0, ph = ePhone(); elBack(a);
     /* the circuit */
-    panelBox(12, top, w1, h, 'CIRCUIT');
-    const x0 = 12 + Math.round(w1*.15), x1 = 12 + Math.round(w1*.68), cx = (x0 + x1)/2, y0 = top + Math.round(h*.22) + (ePhone() ? 14 : 0), y1 = top + Math.round(h*.57), yv = y1 + Math.min(74, Math.round(h*.22)), dio = this.comp === 'diode', cp = dio ? cx + (x1 - x0)*.2 : cx, d = dio ? 42 : 58;
+    const x0 = a.x + a.w*.17, x1 = a.x + a.w*.83, cx = (x0 + x1)/2, y0 = a.y + a.h*(ph ? .24 : .21), y1 = a.y + a.h*.58, yv = y1 + Math.min(96, a.h*.27), dio = this.comp === 'diode', cp = dio ? cx + (x1 - x0)*.2 : cx, d = dio ? 42 : 62;
     eLine([x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]); eLine([cp - d, y1], [cp - d, yv], [cp + d, yv], [cp + d, y1]); dot(cp - d, y1, 4, EC.wire); dot(cp + d, y1, 4, EC.wire);
     eSym('supply', cx, y0, {flip:rev}); txt('Variable power supply', cx, y0 - 42, {size:15, w:700, align:'center', color:'#cfe0e6'});
     if(dio){ const px = cx - (x1 - x0)*.27; eSym('resistor', px, y1); txt('10 Ω', px, y1 - 23, {size:15, w:650, align:'center', color:'#cfe0e6'}); }
     eSym(this.comp, cp, y1, {glow:this.comp === 'lamp' ? Math.min(1, Math.pow(Math.abs(this.S)/6, 1.6)) : 0}); txt(C0.name, cp, y1 - (dio ? 26 : 30), {size:15, w:700, align:'center'});
-    const ay = (y0 + y1)/2; eSym('A', x1, ay); pill(this.aI(), x1 + 25, ay, {size:15, w:800, bar:EC.I}); eSym('V', cp, yv); pill(eN(this.mV(), 2) + ' V', cp + d + 10, yv, {size:15, w:800, bar:EC.V});
+    eSym('A', x1, (y0 + y1)/2); eSym('V', cp, yv);
     /* conventional current: from + to −, longer for a bigger current */
     if(Math.abs(i) >= .005){ const L = 16 + Math.min(1, Math.abs(i)/C0.imax)*44, my = (y0 + y1)/2; fArrow(x0, my - (rev ? -L/2 : L/2), x0, my + (rev ? -L/2 : L/2), EC.I, {lw:4.5, h:13}); txt('Current', x0 + 12, my, {size:15, w:700, color:EC.I}); }
-    if(this.num){ const v = this.V(), a = this.I(), t = Math.abs(a) >= .005 ? `Resistance = ${this.comp === 'lamp' ? fmt(Math.abs(this.mV()/parseFloat(this.aI().replace('−', '-'))), 1) : fmt(Math.abs(v/a), Math.abs(v/a) < 10 && this.comp !== 'wire' ? 1 : 0)} Ω` : v ? 'No current: very high resistance' : ''; if(t) pill(t, 12 + w1/2, top + h - 20, {align:'center', size:15, w:750, bar:EC.R}); }
-    /* the graph */
-    const gx = B.x, gt = B.y, gh = B.h; if(this.hand){ const [x, y] = [{name:'Voltage', unit:'V'}, {name:'Current', unit:'A'}]; panelBox(gx, gt, w2, gh, 'READINGS'); labTable({x:gx + 14, y:gt + 30, w:w2 - 28, h:gh - 38}, {x, y, rows:this.pts, min:Math.max(8, this.pts.length), colX:EC.V, colY:EC.I}); this.drawFocus(); return; }
-    panelBox(gx, gt, w2, gh, 'CURRENT–VOLTAGE GRAPH');
-    const g = ivAxes({x:gx + 4, y:gt + 22, w:w2 - 8, h:gh - 26}, {vmax:6, imax:C0.imax, vstep:2, istep:C0.istep, neg:true});
-    if(this.fit && this.pts.length >= 5){ const [a, b] = this.span(); ivCurve(g, ivPts(this.comp, a, b, this.R), C.orange); }
+    const V = this.V(), t = Math.abs(i) >= .005 ? `${this.comp === 'lamp' ? fmt(Math.abs(this.mV()/parseFloat(this.aI().replace('−', '-'))), 1) : fmt(Math.abs(V/i), Math.abs(V/i) < 10 && this.comp !== 'wire' ? 1 : 0)} Ω` : V ? 'Very high' : '–';
+    wvVals(v, [['Voltmeter', 'Voltmeter', eN(this.mV(), 2) + ' V', '#9fd4f5'], ['Ammeter', 'Ammeter', this.aI(), EC.I]].concat(this.num ? [['Resistance', 'Resistance', t, EC.R]] : []));
+    /* the graph, or the table */
+    if(this.hand){ const [x, y] = [{name:'Voltage', unit:'V'}, {name:'Current', unit:'A'}], B = enBoard(b); labTable({x:B.x + 6, y:B.y + 6, w:B.w - 12, h:B.h - 12}, {x, y, rows:this.pts, min:Math.max(8, this.pts.length), colX:EC.V, colY:EC.I}); this.drawFocus(); return; }
+    const B = enBoard(b), g = ivAxes(B, {vmax:6, imax:C0.imax, vstep:2, istep:C0.istep, neg:true});
+    if(this.fit && this.pts.length >= 5){ const [m, n] = this.span(); ivCurve(g, ivPts(this.comp, m, n, this.R), C.orange); }
     this.pts.forEach(p => xMark(g.X(p[0]), g.Y(p[1]), 5.5, C.sky, 2.6)); dot(g.X(this.mV()), g.Y(this.mI()), 6, null, '#eef4f6', 2.2);
-    if(this.fit && this.pts.length < 5) pill('Take at least 5 readings', gx + w2/2, gt + gh - 20, {align:'center', size:15});
+    if(this.fit && this.pts.length < 5) pill('Take at least 5 readings', b.x + b.w/2, b.y + b.h - 18, {align:'center', size:15});
     this.drawFocus(); },
-  CARDS:['The circuit', 'Resistance', 'Resistor and metal wire', 'Filament lamp', 'Diode', 'The investigation'],
-  cardNow(){ return this.card || this.autoCard || 1; },
-  info(){ const n = this.cardNow(), eq = s => `<div class="eqd" style="font-size:1.05rem">${s}</div>`, C6 = [
-      ['', '<p>The <b>ammeter</b> is in <b>series</b> with the component. It measures the current in it, in amperes (A).</p><p>The <b>voltmeter</b> is in <b>parallel</b> with the component. It measures the voltage across it, in volts (V).</p>', 'Increase the supply voltage and watch both meters.'],
-      [eq('voltage = current × resistance') + eq('V = I × R'), '<p><b>Resistance</b> is measured in ohms (Ω). For the same voltage, a <b>bigger resistance</b> gives a <b>smaller current</b>.</p>', 'Keep the voltage at 6 V and change the resistance.'],
-      ['', '<p>The graph is a <b>straight line through the origin</b>: the current is <b>directly proportional</b> to the voltage. The resistance is <b>constant</b>, as long as the temperature stays the same.</p><p>A bigger resistance gives a line that is less steep.</p>', 'Take readings from −6 V to 6 V.'],
-      ['', '<p>The graph is a <b>curve</b> that gets less steep. As the current increases, the filament gets <b>hotter</b> and its <b>resistance increases</b>.</p><p>The current still increases. It increases by less and less for each extra volt.</p>', 'Compare the resistance at 1 V and at 6 V.'],
-      ['', '<p>A diode lets current through in <b>one direction only</b>. In the other direction its resistance is very high, so the current is zero.</p><p>In the forward direction there is almost no current until about 0.6 V. Then it increases very quickly.</p>', 'Take readings at −6 V, 0 V and 6 V.'],
-      ['', '<p>Change the voltage in steps. Record the current and the voltage each time. Then reverse the supply for negative values.</p><p><b>Switch off between readings</b> so the component does not heat up. Repeat each reading and find the mean.</p>', 'Take at least 5 readings, then turn on Best-fit line.']];
-    const [pic, body, tr] = C6[n - 1]; return infoCardsHTML(this.CARDS, n, pic, body, tr); },
-  drawFocus(){ const fc = this.focusOn && this.card && app.mode === 'explore' ? this.card : 0; if(!fc){ focusBoxes(false); return; } focusBoxes(true, [['sup'], ['sup'], ['comp', 'sup', 'rd'], ['comp', 'sup', 'rd'], ['comp', 'sup', 'rd'], ['sup', 'rd']][fc - 1]); },
+  CARDS:IV_CARDS.map(c => c[0]), cardNow(){ return this.card || this.autoCard || 1; },
+  info(){ const n = this.cardNow(), c = IV_CARDS[n - 1]; return infoCardsHTML(this.CARDS, n, (c[1] ? [].concat(c[1]) : []).map(e => `<div class="eqd" style="font-size:1.05rem">${e}</div>`).join(''), c[2] + eNbS2(c[3]), eNbS2(c[4])); },
+  drawFocus(){ const f = this.focusOn && this.card && app.mode === 'explore' ? IV_CARDS[this.card - 1][5] : null; focusBoxes(!!f, f || []); },
 
   learnSteps(){
     const REC = 'input[data-k="S"], [data-act="take"], [data-act="clear"]';
@@ -168,15 +166,15 @@ SIMS.push({
 
 /* Learn: the point of each step, said plainly before the student tries it */
 TEACH.iv = {
-  1:'An <b>ammeter</b> goes in <b>series</b>: it measures the current in the component. A <b>voltmeter</b> goes in <b>parallel</b>: it measures the voltage across the component.',
+  1:nPic(IV_CARDS, 1) + 'An <b>ammeter</b> goes in <b>series</b>: it measures the current in the component. A <b>voltmeter</b> goes in <b>parallel</b>: it measures the voltage across the component.',
   2:'For a resistor at constant temperature, the <b>current is directly proportional to the voltage</b>. Multiply the voltage by 3 and the current is multiplied by 3.',
-  3:'<b>Voltage = current × resistance</b> (V = I × R), so R = V ÷ I.<br><b>Example:</b> 8.0 V and 0.40 A' + eW('R = 8.0 ÷ 0.40 = 20 Ω'),
-  4:'For the same voltage, a <b>bigger resistance</b> gives a <b>smaller current</b> (I = V ÷ R).',
+  3:'<b>Voltage = current × resistance</b>.<br><b>Example:</b> 8.0 V and 0.40 A' + eW('V = I × R|8.0 = 0.40 × R|R = 8.0 ÷ 0.40 = 20 Ω'),
+  4:'For the same voltage, a <b>bigger resistance</b> gives a <b>smaller current</b>.',
   5:'Reversing the supply reverses the current. So <b>negative voltages give negative currents</b>, and the graph can carry on past the origin.',
   6:'For each reading, go <b>across to the voltage</b>, then <b>up or down to the current</b>. Mark a small cross. First work out what one small square is worth on each scale.',
   7:'A current heats the thin metal <b>filament</b> in a lamp. <b>The hotter the filament, the bigger its resistance.</b> So each extra volt adds less current.',
   8:'The scales are not the same as on the last graph. Always work out <b>one small square</b> again.',
-  9:'You can find the resistance at any one point on a curve with <b>R = V ÷ I</b>, using the voltage and current at that point.<br><b>Example:</b> 2 V and 0.25 A' + eW('R = 2 ÷ 0.25 = 8 Ω'),
+  9:'You can find the resistance at any one point on a curve with <b>V = I × R</b>, using the voltage and current at that point.<br><b>Example:</b> 2 V and 0.25 A' + eW('2 = 0.25 × R|R = 2 ÷ 0.25 = 8 Ω'),
   10:'A <b>diode</b> lets current through in <b>one direction only</b>. In the reverse direction its resistance is very high. The arrow in the symbol shows the direction of the current.'};
 TEACH.iv = eNb(TEACH.iv);
 KW9.iv = [['Current', 'The rate of flow of charge, in amperes (A).'], ['Voltage', 'The energy transferred per unit charge passed, in volts (V).'], ['Resistance', 'Voltage ÷ current, in ohms (Ω). For the same voltage, a bigger resistance gives a smaller current.'], ['Directly proportional', 'When one quantity doubles, so does the other. The graph is a straight line through the origin.'], ['Filament lamp', 'A lamp with a thin metal wire that gets hot enough to glow.'], ['Diode', 'A component that lets current through in one direction only.']];

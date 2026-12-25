@@ -17,16 +17,19 @@ function figLamps(r, o){ const n = o.n || 2, cx = r.x + r.w/2, w = Math.min(380,
   const ys = [...Array(n)].map((_, k) => r.y + r.h*(n === 2 ? [.48, .8][k] : [.4, .64, .88][k])); eLine([x0, ys[n - 1]], [x0, y0], [x1, y0], [x1, ys[n - 1]]); eSym('battery', cx, y0); ys.forEach((y, k) => { eLine([x0, y], [x1, y]); if(k < n - 1){ dot(x0, y, 5, EC.wire); dot(x1, y, 5, EC.wire); } L(cx, y, k); }); }
 const twoFig = (t, o) => () => figTwo(boardBg(t), o), lampFig = (t, o) => () => figLamps(boardBg(t), o);
 
+const SP_CARDS = [
+  ['Series circuits', '', wbS(92, qW([40, 20], [240, 20], [240, 74], [40, 74], [40, 20]) + qB(140, 20) + qM(40, 47, 'A') + qM(240, 47, 'A') + qR(105, 74) + qR(175, 74) + wbT(62, 52, '0.3 A', EC.I, 'start') + wbT(218, 52, '0.3 A', EC.I, 'end')), '<p>One loop, one path. The <b>current is the same</b> everywhere in it.</p>', 'Change either resistance and compare the two ammeters.', ['res']],
+  ['Sharing the voltage', ['R = R₁ + R₂', 'V = V₁ + V₂'], wbS(100, qW([40, 18], [240, 18], [240, 62], [40, 62], [40, 18]) + qB(140, 18) + qR(90, 62, '10 Ω') + qR(190, 62, '20 Ω') + wbT(140, 46, '12 V', '#9fd4f5') + wbT(90, 92, '4 V', '#9fd4f5') + wbT(190, 92, '8 V', '#9fd4f5')), '<p>Resistances in series <b>add up</b>. The supply voltage is <b>shared</b>: the bigger resistance gets the bigger share.</p>', 'Make one resistor twice the other.', ['res']],
+  ['Parallel circuits', '', wbS(112, qW([60, 98], [60, 16], [220, 16], [220, 98], [60, 98]) + qW([60, 57], [220, 57]) + qB(140, 16) + qJ(60, 57) + qJ(220, 57) + qR(140, 57) + qR(140, 98) + wbT(140, 42, '12 V', '#9fd4f5') + wbT(140, 83, '12 V', '#9fd4f5')), '<p>Each branch is connected straight across the supply, so <b>each branch has the full supply voltage</b>.</p>', 'Change R₁ and watch the current in the other branch.', ['lay', 'res']],
+  ['Junctions', 'current in = current out', wbS(84, wbA(20, 44, 96, 44, EC.I) + nLine(96, 44, 140, 44, EC.I, 3) + `<path d="M140 44L176 18H206M140 44L176 70H206" fill="none" stroke="${EC.I}" stroke-width="3"/>` + wbA(204, 18, 226, 18, EC.I) + wbA(204, 70, 226, 70, EC.I) + qJ(140, 44) + wbT(66, 32, '0.8 A') + wbT(252, 24, '0.5 A') + wbT(252, 76, '0.3 A')), '<p>Charge is not used up or lost, so the currents in the branches <b>add up</b> to the current from the supply.</p><p>Another branch means a bigger total current.</p>', 'Open and close the switch.', ['lay', 'res']],
+  ['Lamps', '', wbS(116, qW([10, 20], [120, 20], [120, 72], [10, 72], [10, 20]) + qB(65, 20) + qL(42, 72, .25) + qL(88, 72, .25) + qW([160, 92], [160, 20], [270, 20], [270, 92], [160, 92]) + qW([160, 56], [270, 56]) + qB(215, 20) + qL(215, 56, 1) + qL(215, 92, 1) + wbT(65, 112, 'Series') + wbT(160, 112, 'Parallel', '#eef4f6', 'middle')), '<p><b>Series:</b> the lamps share the voltage, so more lamps are dimmer. If one fails, they all go out.</p><p><b>Parallel:</b> each lamp has the full voltage and its own path. Homes are wired in parallel.</p>', 'Remove lamp A in each circuit.', ['lay', 'lmp']],
+  ['Example', 'V = I × R', '', '<p>A 10 Ω and a 30 Ω resistor are in series with a 12 V supply. Find the current.</p>' + eW('R = 10 + 30 = 40 Ω') + eW('12 = I × 40|I = 12 ÷ 40|I = 0.30 A') + '<p>The voltage across the 30 Ω resistor is 0.30 × 30 = 9 V.</p>', 'Choose Series. Set 10 Ω and 30 Ω.', ['lay', 'res']]];
+
 eSec({
   id:'sp', name:'Series and parallel', icon:'sp',
   base:{view:'res', par:'ser', V:12, R1:20, R2:20, s2:true, n:2, out:false, num:true},
   units:{V:v => v + ' V', R1:v => v + ' Ω', R2:v => v + ' Ω', n:v => String(v)},
-  cards:[
-    ['Series circuits', '', '<p>One loop, one path. The <b>current is the same</b> everywhere in it.</p>', 'Change either resistance and compare the two ammeters.', ['res']],
-    ['Sharing the voltage', ['R = R₁ + R₂', 'V = V₁ + V₂'], '<p>Resistances in series <b>add up</b>. The supply voltage is <b>shared</b>: the bigger resistance gets the bigger share.</p>', 'Make one resistor twice the other.', ['res']],
-    ['Parallel circuits', '', '<p>Each branch is connected straight across the supply, so <b>each branch has the full supply voltage</b>.</p>', 'Change R₁ and watch the current in the other branch.', ['lay', 'res']],
-    ['Junctions', 'current in = current out', '<p>Charge is not used up or lost, so the currents in the branches <b>add up</b> to the current from the supply.</p><p>Another branch means a bigger total current.</p>', 'Open and close the switch.', ['lay', 'res']],
-    ['Lamps', '', '<p><b>Series:</b> the lamps share the voltage, so more lamps are dimmer. If one fails, they all go out.</p><p><b>Parallel:</b> each lamp has the full voltage and its own path. Homes are wired in parallel.</p>', 'Remove lamp A in each circuit.', ['lay', 'lmp']]],
+  cards:SP_CARDS.map(c => [c[0], c[1], c[2] + eNbS2(c[3]), eNbS2(c[4]), c[5]]),
   onSet(k){ if(k === 'view' || k === 'par'){ this.out = false; this.s2 = true; } this.auto(this.view === 'lamp' ? 5 : this.par === 'ser' ? (k === 'par' ? 1 : 2) : 3); },
   acts:{sw(){ this.s2 = !this.s2; blip(520, .05, .05); this.auto(4); }, out(){ this.out = !this.out; blip(this.out ? 220 : 520, .08, .05); this.auto(5); }},
   /* readings to 0.01, made so that the shares always add up to the total shown */
@@ -38,8 +41,8 @@ eSec({
   overlay(){ const lamp = this.view === 'lamp', lay = eHead('Circuit', eTiles('par', [['ser', 'Series'], ['par', 'Parallel']], this.par)) + eTiles('view', [['res', 'Resistors'], ['lamp', 'Lamps']], this.view).replace('class="tiles', 'style="margin-top:8px" class="tiles');
     return eBoxes(lamp ? [['lay', .4, lay], ['lmp', .6, sliderHTML('n', 'Lamps', 1, 3, 1, this.n, String(this.n), EC.R) + `<div class="ecbtn"><button class="btn go" data-act="out">${this.out ? 'Put lamp A back' : 'Remove lamp A'}</button></div>`]]
       : [['lay', .36, lay], ['res', .64, `<div class="ovrow2">${sliderHTML('R1', 'R₁', 10, 60, 10, this.R1, this.R1 + ' Ω', EC.R)}${sliderHTML('R2', 'R₂', 10, 60, 10, this.R2, this.R2 + ' Ω', EC.R)}${sliderHTML('V', 'Supply', 3, 12, 3, this.V, this.V + ' V', EC.V)}${this.par === 'par' ? `<button class="btn go" data-act="sw">${this.s2 ? 'Open the switch' : 'Close the switch'}</button>` : ''}</div>`]]); },
-  draw(){ const b = eStage(this.view === 'lamp' ? 'LAMPS' : this.par === 'ser' ? 'SERIES' : 'PARALLEL'); if(this.view === 'lamp') this.drawLamps(b); else this.drawRes(b); this.drawFocus(); },
-  drawRes(b){ const m = this.M(), q = (v, u) => this.num ? `${fmt(v, u === 'A' ? this.dp() : 2)} ${u}` : '?', cx = b.x + b.w/2, w = Math.min(430, b.w*(ePhone() ? .74 : .64)), x0 = cx - w/2, x1 = cx + w/2, y0 = b.y + b.h*(this.par === 'ser' ? .2 : .15), nm = (t, x, y) => txt(t, x, y, {size:15, w:750, align:'center'});
+  drawn:labDrawn, draw(){ const [b] = enBench(1, 1, false); elBack(b); if(this.view === 'lamp') this.drawLamps(b); else this.drawRes(b); this.drawFocus(); },
+  drawRes(b){ const m = this.M(), q = (v, u) => this.num ? `${fmt(v, u === 'A' ? this.dp() : 2)} ${u}` : '?', cx = b.x + b.w/2, w = Math.min(480, b.w*(ePhone() ? .74 : .64)), x0 = cx - w/2, x1 = cx + w/2, y0 = b.y + b.h*(this.par === 'ser' ? .2 : .15), nm = (t, x, y) => txt(t, x, y, {size:15, w:750, align:'center'});
     txt(`${this.V} V supply`, cx, y0 - 26, {size:15, w:750, align:'center', color:EC.V});
     if(this.par === 'ser'){ const y1 = b.y + b.h*.58, d = b.h*.23, a = cx - w*.23, c = cx + w*.23; eLine([x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]); eSym('battery', cx, y0); const ay = (y0 + y1)/2; eMeter('A', x0, ay, q(m.I, 'A'), 'l'); eMeter('A', x1, ay, q(m.I, 'A'));
       [[a, 'R₁', this.R1, m.V1, 'l'], [c, 'R₂', this.R2, m.V2, 'r']].forEach(([x, n, R, V, side]) => { eVolt(x - 46, x + 46, y1, d, null); pill(q(V, 'V'), side === 'l' ? x - 54 : x + 54, y1 + d, {align:side === 'l' ? 'right' : 'left', size:15, w:800, bar:EC.V}); eSym('resistor', x, y1); nm(`${n} = ${R} Ω`, x, y1 - 25); }); return; }
@@ -102,11 +105,11 @@ eSec({
 TEACH.sp = {
   1:'A <b>series</b> circuit has one path. Charge is not used up, so the <b>current is the same everywhere</b>.',
   2:'In series the current goes through every resistor, so the resistances <b>add up</b>.<br><b>Example:</b> 15 Ω and 25 Ω: 15 + 25 = <b>40 Ω</b>.',
-  3:'Use I = V ÷ R with the <b>total</b> resistance.<br><b>Example:</b> 6 V across 40 Ω in total' + eW('I = 6 ÷ 40 = 0.15 A'),
+  3:'Use <b>V = I × R</b> with the <b>total</b> resistance.<br><b>Example:</b> 6 V across 40 Ω in total' + eW('6 = I × 40|I = 6 ÷ 40 = 0.15 A'),
   4:'The supply voltage is <b>shared</b> between components in series. The <b>bigger resistance has the bigger voltage</b>.',
   5:'Once you know the current, use V = I × R for <b>one resistor at a time</b>.<br><b>Example:</b> 0.20 A in 15 Ω' + eW('V = 0.20 × 15 = 3 V'),
-  6:'In a <b>parallel</b> circuit each branch is connected straight across the supply. Every branch has the <b>same voltage</b>.',
-  7:'At a junction, <b>current in = current out</b>.<br><b>Example:</b> 0.8 A in, 0.5 A in one branch: 0.8 − 0.5 = <b>0.3 A</b> in the other.',
+  6:nPic(SP_CARDS, 3) + 'In a <b>parallel</b> circuit each branch is connected straight across the supply. Every branch has the <b>same voltage</b>.',
+  7:nPic(SP_CARDS, 4).replace('0.3 A', '?') + 'At a junction, <b>current in = current out</b>.<br><b>Example:</b> 0.8 A in, 0.5 A in one branch: 0.8 − 0.5 = <b>0.3 A</b> in the other.',
   8:'Each branch takes its own current from the supply. The supply current is the <b>total</b> of the branch currents.',
   9:'In series there is only <b>one path</b>. A gap anywhere stops the current everywhere.',
   10:'In parallel each lamp has its <b>own path</b> and the <b>full voltage</b>.'};
