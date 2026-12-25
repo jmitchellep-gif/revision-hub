@@ -505,7 +505,7 @@ add(id="S55-08", star=S, spec="P7.12", type="typed", level=2,
     accept=list(HL_ACCEPT), reject=list(HL_REJECT), reject_why=dict(HL_RW),
     accept_if=HL_ACCEPT_IF, reject_words=HL_REJECT_WORDS,
     tests={"right": list(HL_RIGHT), "wrong": list(HL_WRONG)},
-    feedback="Half-life is the time taken for the activity of a sample to halve. 'Mass' or 'amount' is not precise enough to earn the mark.",
+    feedback="Half-life is the time taken for the activity of a sample to halve. Avoid 'mass' or 'amount': the mass of a sample hardly changes, and only a few mark schemes accept it.",
     model="activity",
     key_terms=["half-life", "activity", "undecayed nuclei"])
 
