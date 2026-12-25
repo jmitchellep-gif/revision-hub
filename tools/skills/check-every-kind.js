@@ -39,6 +39,8 @@ const STARS = process.env.STARS ? Object.fromEntries(process.env.STARS.split(','
           if (W > 760 && m.box > m0 + 2 && GROW.includes(k)) bad.push(`${W} ${id}: the panel grows ${Math.round(m.box - m0)} px when feedback opens`);   // P16
           if (await p.evaluate(() => [...document.querySelectorAll('#main .fbw')].some(f => { const R = f.getBoundingClientRect().right; return [...f.querySelectorAll('*')].some(e => e.getBoundingClientRect().right > R + 1); })))
             bad.push(`${W} ${id}: feedback text runs out of its box`);
+          if (await p.evaluate(() => [...document.querySelectorAll('#main .copt .cmk')].some(m => { const t = m.parentElement.querySelector('.ctext'); return t && m.getBoundingClientRect().left - t.getBoundingClientRect().right < 8 && m.getBoundingClientRect().top < t.getBoundingClientRect().bottom; })))
+            bad.push(`${W} ${id}: the tick or cross touches its choice`);
           const n = await p.$('#main [data-act=nextq]'); if (n) await n.click(); await p.waitForTimeout(80);
         }
         if (W > 760 && CHECK.includes(k)) {   // the same questions in the Star check, where the card and choices sit side by side with no feedback
