@@ -40,7 +40,11 @@ Technical: the page adds every word, and the motion between stills. Keep a clear
 
 Shape: `starship-v4-reference-grounded-sheet.png`, once John approves it. The page is built from this picture in code, so these are technical needs:
 
-- **Two image files: the ship alone, and the booster alone.** At true proportions a whole rocket in one image is under 100 px wide, too thin to show the parts. Each fills the height of its own portrait image, about 1024 x 1536 or larger. We join them in code.
+- **Two image files: the ship alone, and the booster alone.** At true proportions a whole rocket in one image is under 100 px wide, too thin to show the parts. Portrait, about 1024 x 1536 or larger. We join them in code, so they must match:
+  - the same scale, so the hull is the same width in pixels in both. The booster nearly fills its image, and the ship is a little shorter;
+  - the centre line straight up the middle of each image;
+  - cut flat where they join, with the hot-staging ring on the booster.
+  - Please give the real pixel size of each file.
 - **Straight side-on, with no perspective,** the same light and steel in both, a small margin all round, and a plain dark background with no floor or shadow. The hull is 9 m wide in both: ship 70 m tall, booster 80 m.
 - **All 15 parts visible, each in its own clear area,** because each one lights up when a student earns it.
   - Booster (4): engines, tanks, grid fins, hot-staging ring.
