@@ -44,7 +44,7 @@ def setfb(item_id, fb):
 # Why each scalar is not a vector, and why each vector is not a scalar (shown when that option is picked wrongly).
 SC = {
     "speed": "Speed has a size only. Speed in a given direction is velocity, and that is the vector.",
-    "mass": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force of gravity on a mass, is the vector.",
+    "mass": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force due to gravity on a mass, is the vector.",
     "distance": "Distance has a size only: it doesn't say which way.",
     "energy": "Energy has a size only. It has no direction.",
     "time": "Time has a size only. It has no direction.",
@@ -139,7 +139,7 @@ typed("S1-02", "P1.13", 1, "Both scalar and vector quantities have a size. What 
 
 multi("S1-05", "P1.13", 2, "A skydiver jumps from a plane. Which of these quantities about her fall are vectors? Choose all that apply.",
       [o("Her weight", True), o("Her velocity", True), o("The air resistance on her", True),
-       o("Her mass", why="Mass has a size only: 60 kg doesn't point anywhere. Her weight, the force of gravity on her mass, is the vector."),
+       o("Her mass", why="Mass has a size only: 60 kg doesn't point anywhere. Her weight, the force due to gravity on her mass, is the vector."),
        o("Her speed", why="Speed has a size only. Her velocity (her speed downwards) is the vector."),
        o("The distance she has fallen", why="Distance has a size only. It doesn't include a direction.")],
       "Weight and air resistance are forces, and every force has a direction. Velocity is speed in a given direction. Mass, speed and distance have a size only: they are scalars.",
@@ -147,7 +147,7 @@ multi("S1-05", "P1.13", 2, "A skydiver jumps from a plane. Which of these quanti
 
 cols("S1-06", "P1.13", 2, "Is each quantity a scalar or a vector? Choose one answer in each column.",
      [("Weight", [o("Vector", True), o("Scalar", why="Weight is a force, so it has a direction (downwards). Don't mix it up with mass, which is a scalar.")]),
-      ("Mass", [o("Scalar", True), o("Vector", why="Mass has a size only. Weight is the vector: it is the force of gravity on the mass, acting downwards.")]),
+      ("Mass", [o("Scalar", True), o("Vector", why="Mass has a size only. Weight is the vector: it is the force due to gravity on the mass, acting downwards.")]),
       ("Charge", [o("Scalar", True), o("Vector", why="Charge can be + or −, but the sign shows the type of charge, not a direction. Charge has a size only.")])],
      "Weight is a force, so it is a vector. Mass is a scalar. Charge is a scalar too: its + or − sign is not a direction.",
      ["scalar", "vector", "weight", "mass"], not_with=["S1-03", "S1-04", "S1-05", "S1-18", "S1-20", "S1-24"])
@@ -321,7 +321,7 @@ spot("S1-20", "P1.13", 2, "A student sorts some quantities into scalars and vect
       o("Weight is a vector, because it has a size only.", why="Something with a size only is a scalar. Weight is a vector because it is a force that acts downwards."),
       o("Weight is a scalar, because it is a force that acts downwards.", why="A force that acts downwards has a direction, so it is a vector, not a scalar."),
       o("Weight is a scalar, because it has a size only.", why="Weight acts downwards, so it has a direction as well: a vector.")],
-     "Weight is the force of gravity on a mass, acting downwards, so it is a vector. Mass is a scalar. A common mistake is mixing the two up.",
+     "Weight is the force due to gravity on a mass, acting downwards, so it is a vector. Mass is a scalar. A common mistake is mixing the two up.",
      ["weight", "mass", "vector", "scalar"], not_with=["S1-06", "S1-24", "S1-23"])
 
 # ---------------- P1.14 force is a vector ----------------
@@ -354,7 +354,7 @@ typed("S1-23", "P1.14", 1, "In which direction does the weight of a ball act?", 
        "the way gravity pulls"],
       ["parallel to the ground", "up from the floor", "up", "upwards", "sideways", "no direction", "in all directions", "the way it is moving", "not down", "up and down", "away from the earth",
        "horizontally"],
-      "Weight is the force of gravity on the ball. It always acts downwards, towards the centre of the Earth, whichever way the ball is moving.",
+      "Weight is the force due to gravity on the ball. It always acts downwards, towards the centre of the Earth, whichever way the ball is moving.",
       ["weight", "force", "vector", "direction"],
       rw={"up": "Weight pulls the ball down, towards the Earth.", "upwards": "Weight pulls the ball down, towards the Earth.", "upward": "Weight pulls the ball down, towards the Earth.",
           "sideways": "Weight always acts downwards, towards the centre of the Earth.", "forwards": "Weight always acts downwards, towards the centre of the Earth.",

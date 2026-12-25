@@ -823,7 +823,7 @@ typed("S9-06", "P1.18", 1, "In the equation W = m × g, what is the name of the 
        "gravity field strength", "the strength of the gravitational field"],
       ["gravity", "gravitational force", "weight", "force of gravity", "the force of gravity", "gravitational pull", "mass",
        "gravitational strength", "gravity strength", "strength of gravity"],
-      "g is the gravitational field strength: the force of gravity on each kilogram, in N/kg. Examiners don't accept 'gravity' for g.",
+      "g is the gravitational field strength: the force due to gravity on each kilogram, in N/kg. Examiners don't accept 'gravity' for g.",
       ["gravitational field strength"],
       rw={"gravity": "Examiners don't accept 'gravity'. g is the gravitational field strength, in N/kg.",
           "gravitational force": "That is the weight, W. g is the gravitational field strength: the force on each kilogram.",
@@ -896,7 +896,7 @@ mcq("S9-12", "P1.18", 1, "A student writes: 'The weight of my bag is 5 kg.' What
     [o("Weight is a force, so it is measured in newtons.", True),
      o("Weight should be given in grams, not in kilograms.", why="Grams and kilograms are both units of mass. Weight is a force, in newtons."),
      o("Weight is measured in N/kg, the same unit as g.", why="N/kg is the unit of gravitational field strength. Weight is a force, in newtons."),
-     o("Nothing: weight and mass are the same thing.", why="Mass is the amount of matter, in kg. Weight is the force of gravity on it, in N.")],
+     o("Nothing: weight and mass are the same thing.", why="Mass is the amount of matter, in kg. Weight is the force due to gravity on it, in N.")],
     "5 kg is the mass of the bag. Its weight is a force. On Earth:\nW = m × g\nW = 5 × 10\nW = 50 N",
     ["weight", "mass", "newton"])
 
@@ -971,9 +971,9 @@ numeric("S9-17", "P1.18", 3,
 
 mcq("S9-18", "P1.18", 2, "On Earth, g = 10 N/kg. What does this mean?",
     [o("Each kilogram of mass has a weight of 10 N.", True),
-     o("Each kilogram of mass falls 10 m every second.", why="g is not a distance per second. It is the force of gravity on each kilogram: 10 N."),
+     o("Each kilogram of mass falls 10 m every second.", why="g is not a distance per second. It is the force due to gravity on each kilogram: 10 N."),
      o("Every object has a weight of 10 N.", why="Weight depends on mass: W = m × g. A 3 kg object weighs 30 N. It is each kilogram that has a weight of 10 N."),
-     o("Every object falls 10 m every second.", why="g is not a distance per second, and it isn't about whole objects. It is the force of gravity on each kilogram: 10 N.")],
+     o("Every object falls 10 m every second.", why="g is not a distance per second, and it isn't about whole objects. It is the force due to gravity on each kilogram: 10 N.")],
     "N/kg means newtons per kilogram: on Earth, gravity pulls on each kilogram with a force of 10 N.",
     ["gravitational field strength"])
 

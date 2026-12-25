@@ -1380,7 +1380,7 @@
     "The marble is let go from rest.",
     "As it falls, its gravitational store increases.",
     "Its kinetic store increases as it speeds up.",
-    "Energy is transferred mechanically by the force of gravity."
+    "Energy is transferred mechanically by the force due to gravity."
    ],
    "wrong": 1,
    "fix": {
@@ -2323,7 +2323,7 @@
      "why": "The ball's elastic store fills as it squashes, but empties again as it springs back. The energy that doesn't come back is in thermal stores."
     },
     {
-     "t": "It has been used up by the force of gravity pulling the ball down.",
+     "t": "It has been used up by the force due to gravity pulling the ball down.",
      "ok": false,
      "why": "Gravity transfers energy between the gravitational and kinetic stores. It doesn't use energy up."
     }
@@ -14673,7 +14673,7 @@
      "gravitational pull"
     ]
    },
-   "feedback": "g is the gravitational field strength: 10 N/kg on Earth, the force of gravity on each kilogram. Examiners don't accept 'gravity' for g.",
+   "feedback": "g is the gravitational field strength: 10 N/kg on Earth, the force due to gravity on each kilogram. Examiners don't accept 'gravity' for g.",
    "key_terms": [
     "gravitational field strength"
    ],

@@ -539,7 +539,7 @@ typed("S35-07", "P4.13", 1, "In the equation GPE = m × g × h, what quantity do
        "strength of the gravity", "acceleration due to Earth's gravity", "force per unit of mass",
        "gravitational field strength, not gravity", "weight per kg", "gravitational pull per kg", "weight per unit mass"],
       ["gravity", "weight", "force of gravity", "gravitational force", "gravitational field", "grams", "acceleration", "gravitational potential energy", "gravitational pull"],
-      "g is the gravitational field strength: 10 N/kg on Earth, the force of gravity on each kilogram. Examiners don't accept 'gravity' for g.",
+      "g is the gravitational field strength: 10 N/kg on Earth, the force due to gravity on each kilogram. Examiners don't accept 'gravity' for g.",
       ["gravitational field strength"],
       rw={"gravity": "Too vague: name the quantity. g is the gravitational field strength (10 N/kg on Earth).",
           "the pull of gravity": "Too vague: name the quantity. g is the gravitational field strength (10 N/kg on Earth).",

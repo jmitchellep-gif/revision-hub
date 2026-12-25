@@ -584,14 +584,14 @@
      "c": "Mass",
      "aw": "Speed has a size only. Speed in a given direction is velocity, and that is the vector.",
      "bw": "Temperature has a size only. A temperature below 0 °C is a value on a scale, not a direction.",
-     "cw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force of gravity on a mass, is the vector."
+     "cw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force due to gravity on a mass, is the vector."
     },
     {
      "k": "Weight",
      "a": "Mass",
      "b": "Energy",
      "c": "Power",
-     "aw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force of gravity on a mass, is the vector.",
+     "aw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force due to gravity on a mass, is the vector.",
      "bw": "Energy has a size only. It has no direction.",
      "cw": "Power has a size only. It has no direction."
     },
@@ -600,7 +600,7 @@
      "a": "Mass",
      "b": "Speed",
      "c": "Time",
-     "aw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force of gravity on a mass, is the vector.",
+     "aw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force due to gravity on a mass, is the vector.",
      "bw": "Speed has a size only. Speed in a given direction is velocity, and that is the vector.",
      "cw": "Time has a size only. It has no direction."
     },
@@ -627,7 +627,7 @@
      "a": "Mass",
      "b": "Distance",
      "c": "Charge",
-     "aw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force of gravity on a mass, is the vector.",
+     "aw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force due to gravity on a mass, is the vector.",
      "bw": "Distance has a size only: it doesn't say which way.",
      "cw": "Charge has a size only. Its sign (+ or −) shows the type of charge, not a direction."
     },
@@ -638,7 +638,7 @@
      "c": "Mass",
      "aw": "Volume has a size only. It has no direction.",
      "bw": "Density has a size only. It has no direction.",
-     "cw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force of gravity on a mass, is the vector."
+     "cw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force due to gravity on a mass, is the vector."
     },
     {
      "k": "Drag",
@@ -646,7 +646,7 @@
      "b": "Mass",
      "c": "Power",
      "aw": "Time has a size only. It has no direction.",
-     "bw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force of gravity on a mass, is the vector.",
+     "bw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force due to gravity on a mass, is the vector.",
      "cw": "Power has a size only. It has no direction."
     },
     {
@@ -663,7 +663,7 @@
      "a": "Mass",
      "b": "Time",
      "c": "Charge",
-     "aw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force of gravity on a mass, is the vector.",
+     "aw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force due to gravity on a mass, is the vector.",
      "bw": "Time has a size only. It has no direction.",
      "cw": "Charge has a size only. Its sign (+ or −) shows the type of charge, not a direction."
     },
@@ -674,7 +674,7 @@
      "c": "Mass",
      "aw": "Speed has a size only. Speed in a given direction is velocity, and that is the vector.",
      "bw": "Temperature has a size only. A temperature below 0 °C is a value on a scale, not a direction.",
-     "cw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force of gravity on a mass, is the vector."
+     "cw": "Mass has a size only: 60 kg doesn't point anywhere. Weight, the force due to gravity on a mass, is the vector."
     }
    ],
    "use": [
@@ -868,7 +868,7 @@
     {
      "t": "Her mass",
      "ok": false,
-     "why": "Mass has a size only: 60 kg doesn't point anywhere. Her weight, the force of gravity on her mass, is the vector."
+     "why": "Mass has a size only: 60 kg doesn't point anywhere. Her weight, the force due to gravity on her mass, is the vector."
     },
     {
      "t": "Her speed",
@@ -934,7 +934,7 @@
       {
        "t": "Vector",
        "ok": false,
-       "why": "Mass has a size only. Weight is the vector: it is the force of gravity on the mass, acting downwards."
+       "why": "Mass has a size only. Weight is the vector: it is the force due to gravity on the mass, acting downwards."
       }
      ]
     },
@@ -2060,7 +2060,7 @@
      }
     ]
    },
-   "feedback": "Weight is the force of gravity on a mass, acting downwards, so it is a vector. Mass is a scalar. A common mistake is mixing the two up.",
+   "feedback": "Weight is the force due to gravity on a mass, acting downwards, so it is a vector. Mass is a scalar. A common mistake is mixing the two up.",
    "key_terms": [
     "weight",
     "mass",
@@ -3119,7 +3119,7 @@
      "horizontally"
     ]
    },
-   "feedback": "Weight is the force of gravity on the ball. It always acts downwards, towards the centre of the Earth, whichever way the ball is moving.",
+   "feedback": "Weight is the force due to gravity on the ball. It always acts downwards, towards the centre of the Earth, whichever way the ball is moving.",
    "key_terms": [
     "weight",
     "force",
@@ -31521,7 +31521,7 @@
      "strength of gravity"
     ]
    },
-   "feedback": "g is the gravitational field strength: the force of gravity on each kilogram, in N/kg. Examiners don't accept 'gravity' for g.",
+   "feedback": "g is the gravitational field strength: the force due to gravity on each kilogram, in N/kg. Examiners don't accept 'gravity' for g.",
    "key_terms": [
     "gravitational field strength"
    ],
@@ -31907,7 +31907,7 @@
     {
      "t": "Nothing: weight and mass are the same thing.",
      "ok": false,
-     "why": "Mass is the amount of matter, in kg. Weight is the force of gravity on it, in N."
+     "why": "Mass is the amount of matter, in kg. Weight is the force due to gravity on it, in N."
     }
    ],
    "feedback": "5 kg is the mass of the bag. Its weight is a force. On Earth:\nW = m × g\nW = 5 × 10\nW = 50 N",
@@ -32353,7 +32353,7 @@
     {
      "t": "Each kilogram of mass falls 10 m every second.",
      "ok": false,
-     "why": "g is not a distance per second. It is the force of gravity on each kilogram: 10 N."
+     "why": "g is not a distance per second. It is the force due to gravity on each kilogram: 10 N."
     },
     {
      "t": "Every object has a weight of 10 N.",
@@ -32363,7 +32363,7 @@
     {
      "t": "Every object falls 10 m every second.",
      "ok": false,
-     "why": "g is not a distance per second, and it isn't about whole objects. It is the force of gravity on each kilogram: 10 N."
+     "why": "g is not a distance per second, and it isn't about whole objects. It is the force due to gravity on each kilogram: 10 N."
     }
    ],
    "feedback": "N/kg means newtons per kilogram: on Earth, gravity pulls on each kilogram with a force of 10 N.",

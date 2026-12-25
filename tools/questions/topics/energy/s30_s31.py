@@ -337,7 +337,7 @@ typed("S30-15", "P4.2", 1,
 
 spot("S30-16", "P4.2", 2, "A marble is dropped and falls to the floor. A student describes the energy changes as it falls.",
      ["The marble is let go from rest.", "As it falls, its gravitational store increases.", "Its kinetic store increases as it speeds up.",
-      "Energy is transferred mechanically by the force of gravity."], 1,
+      "Energy is transferred mechanically by the force due to gravity."], 1,
      [o("As it falls, its gravitational store decreases.", True),
       o("As it falls, its gravitational store stays the same.", why="Its height is falling all the time, so its gravitational store decreases."),
       o("As it falls, its kinetic store decreases.", why="It speeds up as it falls, so its kinetic store increases, as the next line says. The store that decreases is gravitational."),
@@ -458,7 +458,7 @@ mcq("S30-26", "P4.3", 2,
     [o("It has been transferred to thermal stores in the ball, floor and air.", True),
      o("It has been destroyed each time the ball has hit the hard floor.", why="Energy can't be destroyed. Each impact transfers some of it to the thermal stores of the ball and floor (some goes by sound first)."),
      o("It has been stored as elastic energy in the ball, where it stays.", why="The ball's elastic store fills as it squashes, but empties again as it springs back. The energy that doesn't come back is in thermal stores."),
-     o("It has been used up by the force of gravity pulling the ball down.", why="Gravity transfers energy between the gravitational and kinetic stores. It doesn't use energy up.")],
+     o("It has been used up by the force due to gravity pulling the ball down.", why="Gravity transfers energy between the gravitational and kinetic stores. It doesn't use energy up.")],
     "Energy is never destroyed. Each impact, and air resistance, transfers some energy to the thermal stores of the ball, the floor and the air (some is carried away by sound first). So less is left to lift the ball.",
     ["conservation of energy", "thermal store", "dissipated"], not_with=["S30-29"])
 

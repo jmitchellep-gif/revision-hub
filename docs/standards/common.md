@@ -91,6 +91,7 @@ The full set of quiz questions, the full set of exam questions, the new simulati
 
 **Words**
 - "Website", never "app". "Cosmos" is the working name. Never "Lightkeeper" in student text.
+- "The force due to gravity", never "the force of gravity" (John, 25 Dec: it leads to misconceptions). Pearson's printed exam and mark scheme text is left alone, and a student who types "force of gravity" is still marked right.
 - Star stages: Nebula, Protostar, Igniting star, Main-sequence star. "Fading" means due for review.
 - With story mode off: Not started, Started, Secure, Strong, Needs review.
 - "Star check" is the only name for a check on one star. "Topic review" is the timed one. "Guided" is the only label on the marking switch.
