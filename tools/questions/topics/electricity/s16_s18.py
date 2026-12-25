@@ -180,10 +180,10 @@ spot("S16-10", "P2.9", 2, "A student uses a filament lamp and a variable resisto
      ["voltmeter", "filament lamp"], not_with=["S16-06", "S16-08", "S16-27", "S16-63"])
 
 cols("S16-12", "P2.9", 2,
-     "A student measures the current through three components, X, Y and Z. "
-     "For X, 1.0 V gives 0.10 A, 2.0 V gives 0.20 A, 4.0 V gives 0.40 A and −2.0 V gives −0.20 A. "
-     "For Y, 1.0 V gives 0.20 A, 2.0 V gives 0.32 A, 4.0 V gives 0.45 A and −2.0 V gives −0.32 A. "
-     "For Z, 1.0 V gives 0.15 A, 2.0 V gives 0.60 A, −1.0 V gives 0 A and −2.0 V gives 0 A. "
+     "A student measures the current through three components, X, Y and Z. A minus sign means the reverse direction. "
+     "X: 0.10 A at 1.0 V, 0.20 A at 2.0 V and −0.20 A at −2.0 V. "
+     "Y: 0.32 A at 2.0 V, 0.45 A at 4.0 V and −0.32 A at −2.0 V. "
+     "Z: 0.15 A at 1.0 V, 0.60 A at 2.0 V and 0 A at −2.0 V. "
      "Which type of component is each one? Choose one answer in each column.",
      [("Component X", [o("Fixed resistor", True), o("Filament lamp", why="X's current doubles when the voltage doubles: directly proportional, so its resistance is constant."), o("Diode", why="X conducts in reverse too (−2.0 V gives −0.20 A), so it isn't a diode.")]),
       ("Component Y", [o("Filament lamp", True), o("Fixed resistor", why="Doubling Y's voltage from 2.0 V to 4.0 V doesn't double the current: its resistance is rising."), o("Diode", why="Y conducts in reverse (−2.0 V gives −0.32 A), so it isn't a diode.")]),
@@ -438,7 +438,7 @@ numeric("S16-31", "P2.9", 2,
         "At constant temperature the current is directly proportional to the voltage: multiply the current by the same factor as the voltage.",
         ["directly proportional", "fixed resistor"], wrong_from=["I1*V1/V2", "I1*V2", "I1+V2-V1", "V2/I1"])
 _split_by("S16-31", notes=("simple factor", "harder factor", "current in mA"))
-work("S16-31a S16-31b S16-31c", "At constant temperature the current is directly proportional to the voltage, so it goes up by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
+work("S16-31a S16-31b S16-31c", "At constant temperature the current is directly proportional to the voltage, so it changes by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
      lambda v: {"ans": g(v["answer"])})
 
 S16L = [("1.0", "0.50", "6.0", "1.5"), ("2.0", "0.40", "12.0", "1.2"), ("0.5", "0.10", "6.0", "0.30"), ("1.5", "0.30", "4.5", "0.50"),
@@ -823,9 +823,9 @@ mcq("S17-26", "P2.11", 2, "A thermistor's resistance falls from 800 Ω to 300 Ω
 S17T = [("6.0", 60, "1.2", "mA", 0), ("6.0", 80, "0.60", "mA", 0), ("4.8", 40, "2.4", "mA", 0),
         ("1.8", 80, "0.60", "A", 2), ("4.5", 20, "5.0", "A", 2), ("4.2", 60, "1.2", "A", 2)]
 S17TB = [(20, "5.0", "1.2"), (40, "2.4", "2.5"), (60, "1.2", "7.5"), (40, "2.4", "5.0")]   # (temperature, kΩ, current in mA): b
-_v30 = [{"q": "It is connected on its own to a %s V supply at %s °C. What is the current through it?" % (v, t), "V": v, "T": t, "Rk": rk, "R": _r(f(rk) * 1000), "u": u,
+_v30 = [{"q": "It is connected on its own to a %s V supply, with the thermistor at %s °C. What is the current through it?" % (v, t), "V": v, "T": t, "Rk": rk, "R": _r(f(rk) * 1000), "u": u,
          "answer": _r(f(v) / f(rk) if u == "mA" else f(v) / (f(rk) * 1000)), "_b": b} for v, t, rk, u, b in S17T]
-_v30 += [{"q": "It is connected on its own to a supply at %s °C. The current through it is %s mA. What is the voltage of the supply?" % (t, i), "T": t, "Rk": rk, "R": _r(f(rk) * 1000),
+_v30 += [{"q": "It is connected on its own to a supply. At %s °C the current through it is %s mA. What is the voltage of the supply?" % (t, i), "T": t, "Rk": rk, "R": _r(f(rk) * 1000),
           "I": i, "u": "V", "answer": _r(f(i) * f(rk)), "_b": 1} for t, rk, i in S17TB]
 numeric("S17-30", "P2.11", 2,
         "A thermistor's resistance is 5.0 kΩ at 20 °C, 2.4 kΩ at 40 °C, 1.2 kΩ at 60 °C and 0.60 kΩ at 80 °C. {q}", "{u}", _v30,

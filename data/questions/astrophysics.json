@@ -785,7 +785,7 @@
     {
      "t": "In the Andromeda galaxy",
      "ok": false,
-     "why": "Andromeda is a different galaxy. {Obj} is in the Milky Way, like the rest of our solar system."
+     "why": "Andromeda is a different galaxy. {Obj} is in the Milky Way galaxy."
     },
     {
      "t": "At the centre of the universe",
@@ -795,7 +795,7 @@
     {
      "t": "In the space between galaxies",
      "ok": false,
-     "why": "{Obj} is part of our solar system, which is inside the Milky Way galaxy."
+     "why": "{Obj} is not between galaxies: it is inside one, the Milky Way."
     }
    ],
    "feedback": "Our solar system, with the Sun, the Earth and the other planets, is in the Milky Way galaxy.",
@@ -3264,7 +3264,7 @@
    "stem": "A science-fiction story says: 'The spaceship left the Milky Way. Days later, it reached the edge of our solar system.' Why does this order not make sense?",
    "options": [
     {
-     "t": "The solar system is inside the Milky Way, so the ship leaves it first.",
+     "t": "The solar system is inside the Milky Way, so its edge comes first.",
      "ok": true,
      "why": ""
     },
@@ -3279,7 +3279,7 @@
      "why": "The Milky Way is one galaxy among billions. Our solar system is inside it, so the ship would leave the solar system first."
     },
     {
-     "t": "The solar system and the Milky Way are the same, so it can't leave one only.",
+     "t": "The solar system and the Milky Way are the same, so there is only one edge to leave.",
      "ok": false,
      "why": "Our solar system has one star; the Milky Way has billions. The solar system is inside the Milky Way, so it would be left first."
     }
@@ -4124,7 +4124,7 @@
       {
        "t": "The same",
        "ok": false,
-       "why": "g depends on the planet's mass and radius, and one of them has changed in a way that makes g bigger."
+       "why": "g depends on the planet's mass and radius, and the change here makes g bigger."
       },
       {
        "t": "Bigger",
@@ -4144,7 +4144,7 @@
       {
        "t": "The same",
        "ok": false,
-       "why": "g depends on the planet's mass and radius, and one of them has changed in a way that makes g smaller."
+       "why": "g depends on the planet's mass and radius, and the change here makes g smaller."
       },
       {
        "t": "Bigger",
@@ -4623,17 +4623,17 @@
     {
      "t": "{a}",
      "ok": false,
-     "why": "There a 1 kg mass weighs {ga} N. At {k}, g = {gk} N/kg, so 1 kg weighs {gk} N: the {which} weight."
+     "why": "There a 1 kg mass weighs {ga} N. {k} has g = {gk} N/kg, so there it weighs {gk} N: the {which} weight."
     },
     {
      "t": "{b}",
      "ok": false,
-     "why": "There a 1 kg mass weighs {gb} N. At {k}, g = {gk} N/kg, so 1 kg weighs {gk} N: the {which} weight."
+     "why": "There a 1 kg mass weighs {gb} N. {k} has g = {gk} N/kg, so there it weighs {gk} N: the {which} weight."
     },
     {
      "t": "{c}",
      "ok": false,
-     "why": "There a 1 kg mass weighs {gc} N. At {k}, g = {gk} N/kg, so 1 kg weighs {gk} N: the {which} weight."
+     "why": "There a 1 kg mass weighs {gc} N. {k} has g = {gk} N/kg, so there it weighs {gk} N: the {which} weight."
     }
    ],
    "feedback": "Weight = mass × g, so a 1 kg mass weighs g newtons. The {which} g gives the {which} weight.",
@@ -8805,7 +8805,7 @@
      "c": "Comet Encke"
     },
     {
-     "c": "a comet"
+     "c": "A comet"
     }
    ],
    "use": [
@@ -17538,7 +17538,7 @@
    "spec": "P8.8",
    "type": "mcq",
    "level": 2,
-   "stem": "As {tool} gets hotter, its glow changes from dull red to orange, then yellow, then white. Stars follow the same pattern. Three stars are white, blue and yellow. Which has the hottest surface?",
+   "stem": "As {tool} gets hotter, its glow changes from dull red to orange, then yellow, then white. Stars follow the same pattern, but the hottest stars go one colour further. Three stars are white, blue and yellow. Which has the hottest surface?",
    "options": [
     {
      "t": "The blue star",
@@ -17574,7 +17574,7 @@
      "tool": "an iron poker in a fire"
     },
     {
-     "tool": "the thin wire inside an old-style filament lamp as the current is turned up"
+     "tool": "the thin wire inside an old-style filament lamp"
     }
    ],
    "use": [
@@ -18436,7 +18436,7 @@
    "spec": "P8.8",
    "type": "typed",
    "level": 2,
-   "stem": "{r} is a red star. What does its colour tell you about its surface? Answer in a few words.",
+   "stem": "{r} is a red star. What does its colour tell you about how hot its surface is? Answer in a few words.",
    "answer_hint": "A short phrase",
    "accept": [
     "it is cool",
@@ -18606,7 +18606,9 @@
    "not_with": [
     "S64-02",
     "S64-13",
-    "S64-26"
+    "S64-26",
+    "S64-11",
+    "S64-12"
    ],
    "accept_if": [
     [
@@ -20389,7 +20391,7 @@
      ]
     }
    ],
-   "feedback": "As a red giant the Sun will be much larger, with a cooler surface. Its huge size means it will give out far more light. Examiners found far fewer candidates knew both changes.",
+   "feedback": "As a red giant the Sun will be much larger, with a cooler surface. Its huge size means it will give out far more light. In the exam, many students knew only one of these two changes.",
    "key_terms": [
     "red giant",
     "surface temperature"
@@ -23293,7 +23295,7 @@
    "spec": "P8.11",
    "type": "mcq",
    "level": 2,
-   "stem": "Astronomers compare stars using absolute magnitude, not how bright the stars look from the Earth. What does this take out of the comparison?",
+   "stem": "Astronomers compare stars using absolute magnitude, not how bright the stars look from the Earth. Which differences does this remove from the comparison?",
    "options": [
     {
      "t": "Differences in the stars' distances",
@@ -26133,7 +26135,7 @@
    "spec": "P8.15",
    "type": "mcq",
    "level": 2,
-   "stem": "A {veh} sounds its {sound} at a steady frequency as it passes a person standing by the road. How does the frequency the person hears change?",
+   "stem": "{veh} sounds its {sound} at a steady frequency as it passes a person standing nearby. How does the frequency the person hears compare with the frequency given out?",
    "options": [
     {
      "t": "Higher than given out as it comes closer, then lower as it moves away",
@@ -26163,15 +26165,15 @@
    ],
    "variants": [
     {
-     "veh": "train",
+     "veh": "A train",
      "sound": "horn"
     },
     {
-     "veh": "police car",
+     "veh": "A police car",
      "sound": "siren"
     },
     {
-     "veh": "ambulance",
+     "veh": "An ambulance",
      "sound": "siren"
     }
    ],
@@ -31633,7 +31635,7 @@
       "why": "If every galaxy is moving away from every other, no galaxy is the centre, not even ours. An observer in any galaxy sees the same."
      },
      {
-      "t": "So almost all distant galaxies are moving away from the Sun: the universe is expanding.",
+      "t": "So almost all distant galaxies are moving away from the Sun only: the universe is expanding.",
       "ok": false,
       "why": "The Sun is not a centre either. Galaxies are moving away from each other, as seen from any galaxy."
      },

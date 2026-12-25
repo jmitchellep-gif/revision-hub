@@ -847,7 +847,7 @@ for ch, big, rev, sz, dr in [
          "The same pole goes in the same way, so the direction is the same."),
         ("pulls the magnet out faster than it went in", 1, 1, "Moving faster cuts field lines faster, so the voltage is bigger.",
          "Pulling out instead of pushing in reverses the voltage."),
-        ("holds the magnet still and moves the coil, the same way round, onto its north pole at the same speed", 0, 0,
+        ("holds the magnet still and moves the coil over the magnet's north pole at the same speed, without turning the coil round", 0, 0,
          "The relative speed is the same, so the voltage is the same size.",
          "The coil moving onto the north pole is the same as the north pole moving into the coil, so the direction is the same."),
         ("pushes a stronger magnet in, north pole first, at the same speed", 1, 0, "A stronger magnet gives a bigger voltage.",
@@ -881,7 +881,7 @@ for b, txt, r, sign in [
     rows.append({"txt": txt, "r": "%.1f" % r, "when": " while it moves out" if b in (0, 2) else "", "answer": r6(sign * r), "_b": b})
 numeric("S49-11", "P6.15", 2, "A bar magnet is pushed, north pole first, into a coil at a steady speed. "
         "The centre-zero voltmeter connected to the coil reaches +{r} mV. {txt} What reading does the voltmeter reach{when}? Put a minus sign in front if the needle moves the other way.", "mV", rows,
-        "Pulling out instead of pushing in reverses the voltage. A south pole instead of a north pole reverses it too. At the same speed the size stays {r} mV.",
+        "Pulling out instead of pushing in reverses the voltage. A south pole instead of a north pole reverses it too. Doing both brings back the first direction. At the same speed the size stays {r} mV.",
         ["induced voltage", "direction of induced voltage"], wrong_from=["r", "-r", "0", "2*r", "-2*r"],
         not_with=["S49-10", "S49-22", "S49-61"])
 _split_by("S49-11", notes=("magnet pulled out", "magnet turned round", "turned round and pulled out"), levels=(2, 2, 3))
@@ -1160,7 +1160,7 @@ twotier("S50-07", "P6.16", 2, "A bicycle dynamo has a magnet that spins inside a
          o("It stays the same", why="The magnet spins faster, so field lines are cut faster and the induced voltage increases."),
          o("It decreases", why="Faster spinning cuts field lines faster, so the voltage increases, not decreases.")],
         "Why?",
-        [o("Its field lines get cut more quickly by the coil.", True, sup="It increases"),
+        [o("The magnet's field lines are cut more quickly.", True, sup="It increases"),
          o("The faster wheel pushes more current into the coil.", why="The wheel turns the magnet; it doesn't put current into the coil. The magnet spins faster, so its field lines are cut faster.", sup="It increases"),
          o("The voltage is fixed; the lamp's resistance falls instead.", why="The induced voltage depends on how fast field lines are cut, so it rises with speed.", sup="It stays the same"),
          o("The coil heats up with speed, so the voltage across it falls.", why="Faster spinning cuts field lines faster, which gives a bigger voltage.", sup="It decreases")],
@@ -1342,7 +1342,7 @@ mcq("S50-19", "P6.16", 2, "Which change would **not** change the peak voltage of
     ["generator", "induced voltage"], not_with=["S50-04", "S50-08", "S50-21"])
 
 mcq("S50-20", "P6.16", 1, "For a generator to induce a voltage, what must happen?",
-    [o("One part must keep moving past the other", True),
+    [o("Either the magnet or the coil has to turn", True),
      o("The coil must carry a current from a cell", why="A generator needs no cell. Movement between the coil and the field induces the voltage."),
      o("The magnet must be stronger than the Earth's field", why="Any field induces a voltage if the coil moves through it, even the Earth's. Without movement, even a strong magnet induces nothing."),
      o("The coil must be wound on an iron core", why="An iron core can make the voltage bigger, but it isn't needed. Without movement nothing is induced, core or not.")],

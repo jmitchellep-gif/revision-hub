@@ -65,7 +65,7 @@ mcq("S70-03", "P2.22", 2, "{m} is an electrical insulator. Why can't charge flow
     ["insulator", "electron"], not_with=["S70-23", "S70-02"],
     variants=[{"m": "Plastic", "ml": "plastic"}, {"m": "Rubber", "ml": "rubber"}, {"m": "Polythene", "ml": "polythene"}])
 
-mcq("S70-04", "P2.22", 1, "The outer part of a {thing} must itself insulate. Which materials should be used for its {p}?",
+mcq("S70-04", "P2.22", 1, "The outer part of a {thing} must be an electrical insulator. Which materials should be used for its {p}?",
     [o("{A}", True), o("{B}", why="{wb}"), o("{C}", why="{wc}"), o("{D}", why="{wd}")],
     "The parts that carry the current must conduct, so they are made of a metal such as {c}. The outer part in this design must be an electrical insulator, such as {i}.",
     ["conductor", "insulator"], not_with=["S70-01"],
@@ -697,11 +697,11 @@ mcq("S71-21", "P2.26", 2, "A {s} charged metal sphere stands on an insulating ba
                "y1": "Losing electrons would make it even more positive. Electrons flow onto it from earth to make it neutral."}])
 
 mcq("S71-22", "P2.26", 3, "A charged {obj} is connected to earth through a sensitive ammeter. The ammeter shows a current for a moment, then reads zero. Why does the current stop?",
-    [o("There is no longer a potential difference to drive electrons.", True),
+    [o("There is no longer a voltage to drive the electrons.", True),
      o("The {obj} is still charged, but electrons can't reach it.", why="If it were still charged, electrons would keep flowing until it was neutral."),
      o("The ammeter has used up the electrons that flowed.", why="An ammeter doesn't use up charge. The flow stops because the {obj} is now neutral."),
      o("The wire's resistance has stopped the electrons.", why="Resistance only limits a current. The flow stops because the {obj} is now neutral.")],
-    "Electrons flow to or from earth only while there is a potential difference. Once it is zero, there is no net flow of charge and the ammeter reads zero.",
+    "Electrons flow to or from earth only while there is a voltage to drive them. Once it is zero, there is no net flow of charge and the ammeter reads zero.",
     ["electron", "earth", "current"], not_with=["S71-21"],
     variants=[{"obj": "metal sphere"}, {"obj": "metal dome"}])
 
@@ -857,7 +857,7 @@ mcq("S72-02", "P2.27", 2, "{ctx} How does it become charged?",
               {"ctx": "An aircraft flies through the air for several hours and becomes charged.", "a": "the aircraft", "b": "the air"},
               {"ctx": "Grain pours down a long chute into a storage silo, and the grain becomes charged.", "a": "the grain", "b": "the chute"}])
 
-typed("S72-03", "P2.27", 1, "Before a tanker lorry unloads fuel, it is connected to the ground by a metal wire, so that charge flows away instead of building up. What is this called?", "One word",
+typed("S72-03", "P2.27", 1, "Before a tanker lorry unloads fuel, it is connected to the ground by a metal wire, so that charge flows away instead of building up. What is the name for connecting it to the ground in this way?", "One word",
       ["earthing", "earthed", "earth", "earthing it", "earth it", "earthing the lorry", "earthing the tanker", "grounding", "grounded", "ground it",
        "earth connection", "connecting to earth",
        "being earthed", "it is earthed", "making it earthed"],
@@ -974,7 +974,7 @@ mcq("S72-43", "P2.27", 2, "Why is the earth wire connected to an aircraft before
     ["earthing", "friction"], not_with=["S72-03", "S72-61", "S72-04"])
 
 mcq("S72-44", "P2.27", 2, "The hoses used to {job} conduct electricity and are connected to earth. Why?",
-    [o("So charge can flow along it to earth, reducing build-up.", True),
+    [o("So charge can flow along them to earth, reducing build-up.", True),
      o("So the fuel flows along the hose more quickly than usual.", why="Conducting electricity doesn't change how fast fuel flows. It lets charge flow away to earth."),
      o("So the charge warms the fuel in the hose before it goes in.", why="Conducting electricity isn't about heating. It lets charge flow away to earth."),
      o("So charge builds up on the hose instead of on the {v}.", why="Charge building up anywhere could make a spark. A conducting hose lets the charge flow away to earth.")],

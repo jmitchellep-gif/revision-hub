@@ -2059,7 +2059,7 @@
    "spec": "P6.3",
    "type": "spot",
    "level": 2,
-   "stem": "Spot the error. A student explains why fridge magnets are made of steel.",
+   "stem": "Spot the error. A student explains why some permanent magnets are made of steel.",
    "lines": [
     "Steel is a magnetic material.",
     "Steel is magnetically soft.",
@@ -4077,7 +4077,7 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "There is a field between the lines too: the lines show its pattern, but the field fills all the space round it.",
+      "t": "There is a field between the lines too: the lines show its pattern, but the field fills all the space round the magnet.",
       "ok": true,
       "why": ""
      },
@@ -7512,22 +7512,22 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "Move the sensor 1 cm away from the wire, with a steady current.",
+      "t": "Move the sensor 1 cm further away, with the same current.",
       "ok": true,
       "why": ""
      },
      {
-      "t": "Move the sensor 1 cm towards the wire, with a steady current.",
+      "t": "Move the sensor 1 cm closer in, with the same current.",
       "ok": false,
       "why": "It is already at 1 cm, and the plan is to take readings further out. The mistake is changing the current."
      },
      {
-      "t": "Move the sensor 1 cm away from the wire, with a reversed current.",
+      "t": "Move the sensor 1 cm further away, with a reversed current.",
       "ok": false,
       "why": "Only the distance should change. Reversing the current changes the field's direction; keep the current the same."
      },
      {
-      "t": "Move the sensor 1 cm towards the wire, with a reversed current.",
+      "t": "Move the sensor 1 cm closer in, with a reversed current.",
       "ok": false,
       "why": "The sensor is already at 1 cm, and only the distance should change. Keep the current the same."
      }
@@ -7815,7 +7815,7 @@
    "spec": "P6.8",
    "type": "mcq",
    "level": 3,
-   "stem": "A plotting compass is moved slowly along under a long, straight wire carrying a steady current, always the same distance below the wire. What happens to how far the needle turns from north?",
+   "stem": "A plotting compass is moved slowly along under a long, straight wire carrying a steady current, always the same distance below the wire. How far does the needle turn from north as the compass moves along?",
    "options": [
     {
      "t": "It turns by the same amount all along the wire.",
@@ -13227,7 +13227,7 @@
      "y3": "Pulling out instead of pushing in reverses the voltage."
     },
     {
-     "ch": "holds the magnet still and moves the coil, the same way round, onto its north pole at the same speed",
+     "ch": "holds the magnet still and moves the coil over the magnet's north pole at the same speed, without turning the coil round",
      "fb": "The coil moving onto the north pole is the same as the north pole moving into the coil, so the direction is the same. The relative speed is the same, so the voltage is the same size.",
      "o0": "The same size and direction",
      "o1": "The same size, but reversed",
@@ -13291,7 +13291,7 @@
      "answer": -0.8
     }
    ],
-   "feedback": "Pulling out instead of pushing in reverses the voltage. A south pole instead of a north pole reverses it too. At the same speed the size stays {r} mV.",
+   "feedback": "Pulling out instead of pushing in reverses the voltage. A south pole instead of a north pole reverses it too. Doing both brings back the first direction. At the same speed the size stays {r} mV.",
    "key_terms": [
     "induced voltage",
     "direction of induced voltage"
@@ -13353,7 +13353,7 @@
      "answer": -6
     }
    ],
-   "feedback": "Pulling out instead of pushing in reverses the voltage. A south pole instead of a north pole reverses it too. At the same speed the size stays {r} mV.",
+   "feedback": "Pulling out instead of pushing in reverses the voltage. A south pole instead of a north pole reverses it too. Doing both brings back the first direction. At the same speed the size stays {r} mV.",
    "key_terms": [
     "induced voltage",
     "direction of induced voltage"
@@ -13415,7 +13415,7 @@
      "answer": 2.6
     }
    ],
-   "feedback": "Pulling out instead of pushing in reverses the voltage. A south pole instead of a north pole reverses it too. At the same speed the size stays {r} mV.",
+   "feedback": "Pulling out instead of pushing in reverses the voltage. A south pole instead of a north pole reverses it too. Doing both brings back the first direction. At the same speed the size stays {r} mV.",
    "key_terms": [
     "induced voltage",
     "direction of induced voltage"
@@ -15780,7 +15780,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Its field lines get cut more quickly by the coil.",
+      "t": "The magnet's field lines are cut more quickly.",
       "ok": true,
       "why": "",
       "sup": "It increases"
@@ -16900,7 +16900,7 @@
    "stem": "For a generator to induce a voltage, what must happen?",
    "options": [
     {
-     "t": "One part must keep moving past the other",
+     "t": "Either the magnet or the coil has to turn",
      "ok": true,
      "why": ""
     },
@@ -17396,7 +17396,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "Its coil turns in a field, so a voltage is induced.",
+      "t": "The motor's coil turns in a field, inducing a voltage.",
       "ok": true,
       "why": "",
       "sup": "Yes"
@@ -20625,9 +20625,9 @@
    ],
    "reject_why": {
     "it is too heavy": "Mass doesn't stop the force. The neutron feels no force at all because it has no charge.",
-    "it is heavier": "A neutron and a proton have almost the same mass. The neutron feels no force because it has no charge.",
+    "it is heavier": "Mass doesn't decide whether there is a force. The neutron feels no force because it has no charge.",
     "it has more mass": "Mass doesn't stop the force. The neutron feels no force at all because it has no charge.",
-    "it is moving parallel to the field": "The stem says both move at right angles to the field. The neutron feels no force because it has no charge.",
+    "it is moving parallel to the field": "The question says both move at right angles to the field. The neutron feels no force because it has no charge.",
     "it is not moving": "It is moving at the same speed as the other particle. The neutron feels no force because it has no charge.",
     "it is negative": "A negative particle would feel a force too. A neutron has no charge, so it feels no force.",
     "it is positive": "A positive particle would feel a force too. A neutron has no charge, so it feels no force.",
@@ -21930,22 +21930,22 @@
    "stem": "A transformer has more turns on its secondary coil than on its primary coil. What does it do to an alternating voltage?",
    "options": [
     {
-     "t": "It increases it",
+     "t": "It increases the voltage",
      "ok": true,
      "why": ""
     },
     {
-     "t": "It decreases it",
+     "t": "It decreases the voltage",
      "ok": false,
      "why": "Fewer turns on the secondary coil would decrease it. More turns on the secondary coil give a bigger output voltage."
     },
     {
-     "t": "It keeps it the same",
+     "t": "It keeps the voltage the same",
      "ok": false,
      "why": "The voltage stays the same only when both coils have the same number of turns."
     },
     {
-     "t": "It changes it to a direct voltage",
+     "t": "It makes the voltage direct (d.c.)",
      "ok": false,
      "why": "A transformer's output is alternating, just like its input."
     }

@@ -64,7 +64,7 @@
    "Type of metal is categoric, so draw a bar chart. Repeat each test and take a mean, leaving out anomalous results."
   ],
   "ex": {
-   "q": "The pin on a copper rod falls after 52 s, 50 s, 71 s and 51 s. Calculate the mean time, leaving out the anomalous result.",
+   "q": "A pin is fixed to a copper rod with wax, and the rod is heated. In four tests the pin falls after 52 s, 50 s, 71 s and 51 s. Calculate the mean time, leaving out the anomalous result.",
    "steps": [
     "Anomalous result: 71 s",
     "Mean = (52 + 50 + 51) ÷ 3",

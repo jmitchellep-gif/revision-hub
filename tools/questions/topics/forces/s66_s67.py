@@ -561,7 +561,7 @@ setfb("S67-02c", "Force = change in momentum ÷ time. Use the force in N. {cv}Th
 _item("S67-02c")["tests"]["wrong_from"] = ["ts", "m*dv/Fr", "F/(m*dv)", "dv/F*1000"]
 
 v = []
-for th, m, a, b, t in [("tennis ball", 0.06, 25, 20, 6), ("football", 0.45, 15, 10, 45), ("squash ball", 0.024, 35, 25, 4),
+for th, m, a, b, t in [("tennis ball", 0.06, 25, 20, 6), ("football", 0.45, 12, 8, 45), ("squash ball", 0.024, 35, 25, 4),
                        ("basketball", 0.6, 8, 6, 30), ("hockey ball", 0.16, 15, 10, 8), ("rubber ball", 0.15, 14, 10, 12)]:
     v.append({"thing": th, "m": m, "u": a, "v": b, "tms": t, "t": t / 1000, "answer": _r(m * (a + b) / (t / 1000)),
               "dvv": nf(a + b), "dp": nf(m * (a + b)), "tS": nf(t / 1000), "ans": nf(m * (a + b) / (t / 1000))})

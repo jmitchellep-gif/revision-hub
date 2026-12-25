@@ -210,7 +210,7 @@ twotier("S50-28", "P6.16", 3, "A small lamp is connected to a small electric mot
         [o("Yes", True), o("No", why="Turning the shaft turns the motor's coil in its magnet's field, so a voltage is induced and the lamp lights."),
          o("Only if it is spun one way", why="Spinning it the other way reverses the induced voltage, but the lamp lights either way.")],
         "Why?",
-        [o("Its coil turns in a field, so a voltage is induced.", True, sup="Yes"),
+        [o("The motor's coil turns in a field, inducing a voltage.", True, sup="Yes"),
          o("The motor effect pushes a current round the circuit.", why="The motor effect needs a current to start with, and there is none. The turning coil cuts field lines, which induces a voltage.", sup="Yes"),
          o("A motor needs a current before it can do anything.", why="A motor needs a current to make it turn. Turned by hand, its coil cuts the magnet's field lines and a voltage is induced.", sup="No"),
          o("Current can pass through a motor in one direction only.", why="Current can pass either way through a motor. Spinning it the other way just reverses the induced voltage.", sup="Only if it is spun one way")],

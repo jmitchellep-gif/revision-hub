@@ -2473,9 +2473,6 @@
     "isotope",
     "neutron"
    ],
-   "carried": [
-    3
-   ],
    "source": "original",
    "not_with": [
     "S51-17"
@@ -4911,7 +4908,7 @@
       "sup": "About the same count rate as before"
      },
      {
-      "t": "The count falls in step with the distance, ten times further.",
+      "t": "Ten times the distance always gives a tenth of the count.",
       "ok": false,
       "why": "Spreading out lowers the count, but here the air absorbs all the alpha: only background is left.",
       "sup": "About a tenth of the first count rate"
@@ -13019,8 +13016,8 @@
     {
      "R0": 1625,
      "B": 25,
-     "T": 1,
-     "t": 4,
+     "T": 2,
+     "t": 8,
      "answer": 125,
      "xC": "1600",
      "xn": 4,
@@ -13985,7 +13982,7 @@
       {
        "t": "Beta",
        "ok": false,
-       "why": "Beta ionises the air only weakly and passes through smoke, so smoke would barely change the current."
+       "why": "Beta ionises the air much less than alpha and passes through smoke, so smoke would barely change the current."
       },
       {
        "t": "Gamma",
@@ -15214,7 +15211,7 @@
      }
     ]
    },
-   "feedback": "Alpha is used because it ionises strongly but has a very short range, so none of it gets out of the alarm.",
+   "feedback": "Smoke absorbs the alpha particles, so fewer ions form in the air. Ions carry the current, so it falls and the alarm sounds.",
    "key_terms": [
     "ionising",
     "alpha particle",
@@ -15233,7 +15230,7 @@
    "type": "multi",
    "pick": "all",
    "level": 2,
-   "stem": "A hospital sterilises sealed packs of syringes with gamma rays. Which statements would score marks in explaining why gamma is used? Choose all of them.",
+   "stem": "A hospital sterilises sealed packs of syringes with gamma rays. Which statements would score marks in explaining why gamma is used? Choose all that apply.",
    "options": [
     {
      "t": "Gamma rays pass through the sealed packaging.",
@@ -16066,9 +16063,9 @@
       "why": ""
      },
      {
-      "t": "They do not become radioactive, as gamma rays are too weak to.",
+      "t": "They do not become radioactive, as gamma rays can't get inside them.",
       "ok": false,
-      "why": "Gamma rays are energetic enough to kill bacteria. They don't make food radioactive because nothing radioactive gets in."
+      "why": "Gamma rays are very penetrating, so they do get inside. They kill bacteria there, but no radioactive material gets in."
      },
      {
       "t": "They do not become radioactive, as the gamma rays are cold.",
@@ -18888,7 +18885,7 @@
     "daughter nuclei"
    ],
    "reject_why": {
-    "daughter cells": "Cells are biology! They are daughter nuclei.",
+    "daughter cells": "Cells are in living things. In fission they are daughter nuclei.",
     "uranium": "Uranium is the fuel that splits, not a product."
    },
    "use": [
@@ -21816,8 +21813,8 @@
    "lines": [
     "The reactor is too hot, so fewer fissions are needed each second.",
     "So the control rods are raised out of the core.",
-    "Then they absorb more neutrons.",
-    "Fewer fissions happen each second."
+    "Then they absorb fewer neutrons.",
+    "So more fissions happen each second."
    ],
    "wrong": 1,
    "fix": {
@@ -22591,9 +22588,9 @@
       "why": "Molecules join by chemical bonds. In fusion it is the nuclei that join."
      },
      {
-      "t": "In fusion, two small ions join together.",
+      "t": "In fusion, two small electrons join together.",
       "ok": false,
-      "why": "Ions are charged atoms, and joining them is chemistry. In fusion it is the nuclei that join."
+      "why": "Electrons play no part in fusion, and they repel each other. In fusion it is the nuclei that join."
      },
      {
       "t": "In fusion, two small elements join together.",
@@ -23217,7 +23214,7 @@
    "spec": "P7.24",
    "type": "mcq",
    "level": 2,
-   "stem": "Where does the energy released in fusion come from?",
+   "stem": "What happens in fusion so that energy is released?",
    "options": [
     {
      "t": "A small amount of mass is lost.",

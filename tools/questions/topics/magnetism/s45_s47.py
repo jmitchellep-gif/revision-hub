@@ -445,7 +445,7 @@ spot("S45-27", "P6.5", 2, "A student explains why an iron nail is attracted to t
      "The induced pole at the near end is always the opposite of the magnet's pole: here a south pole. Unlike poles attract, so the nail is pulled towards the magnet.",
      ["induced magnetism", "unlike poles"], not_with=["S45-20", "S45-21", "S45-22"])
 
-spot("S45-28", "P6.3", 2, "A student explains why fridge magnets are made of steel.",
+spot("S45-28", "P6.3", 2, "A student explains why some permanent magnets are made of steel.",
      ["Steel is a magnetic material.", "Steel is magnetically soft.", "So once it is magnetised, it keeps its magnetism.",
       "So the magnet stays magnetised for years."], 1,
      [o("Steel is magnetically hard.", True),
@@ -1230,10 +1230,10 @@ mcq("S47-22", "P6.8", 2, "A plotting compass is placed near a wire, and a small 
 spot("S47-23", "P6.8", 2, "A student plans how to measure the magnetic field at different distances from a wire.",
      ["Connect a long, straight wire to a power supply, an ammeter and a variable resistor.", "Put the field sensor 1 cm from the wire and record the reading.",
       "Move the sensor 1 cm further away and increase the current.", "Repeat up to 10 cm from the wire."], 2,
-     [o("Move the sensor 1 cm away from the wire, with a steady current.", True),
-      o("Move the sensor 1 cm towards the wire, with a steady current.", why="It is already at 1 cm, and the plan is to take readings further out. The mistake is changing the current."),
-      o("Move the sensor 1 cm away from the wire, with a reversed current.", why="Only the distance should change. Reversing the current changes the field's direction; keep the current the same."),
-      o("Move the sensor 1 cm towards the wire, with a reversed current.", why="The sensor is already at 1 cm, and only the distance should change. Keep the current the same.")],
+     [o("Move the sensor 1 cm further away, with the same current.", True),
+      o("Move the sensor 1 cm closer in, with the same current.", why="It is already at 1 cm, and the plan is to take readings further out. The mistake is changing the current."),
+      o("Move the sensor 1 cm further away, with a reversed current.", why="Only the distance should change. Reversing the current changes the field's direction; keep the current the same."),
+      o("Move the sensor 1 cm closer in, with a reversed current.", why="The sensor is already at 1 cm, and only the distance should change. Keep the current the same.")],
      "Only the distance should change. The current also affects the field, so it is a control variable: use the ammeter and variable resistor to keep it the same.",
      ["control variable", "current", "magnetic field"], not_with=["S47-11", "S47-14"])
 
@@ -1286,7 +1286,7 @@ mcq("S47-26", "P6.8", 3, "A student wants to show that the field near a copper w
     "Switching off removes the current but leaves the copper where it is. If the needle goes back to north, the field must have come from the current.",
     ["current", "magnetic field", "magnetic material"], not_with=["S47-04", "S47-13", "S47-30"])
 
-mcq("S47-27", "P6.8", 3, "A plotting compass is moved slowly along under a long, straight wire carrying a steady current, always the same distance below the wire. What happens to how far the needle turns from north?",
+mcq("S47-27", "P6.8", 3, "A plotting compass is moved slowly along under a long, straight wire carrying a steady current, always the same distance below the wire. How far does the needle turn from north as the compass moves along?",
     [o("It turns by the same amount all along the wire.", True),
      o("It turns more near the end joined to the cell's positive terminal.", why="The current is the same all the way along the wire, so at the same distance the field is the same strength everywhere."),
      o("It turns more under the middle of the wire.", why="The current is the same all along the wire, so at the same distance the field is the same everywhere along it."),

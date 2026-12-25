@@ -147,7 +147,7 @@ K(MISC, ["S25-09", "S25-61"])
 # =====================================================================
 twotier("S26-91", "P3.12", 3,
         "Surgical gloves are sealed in packets, packed into thick cardboard boxes, then sterilised through the box. A student suggests shining a strong ultraviolet lamp on the boxes instead of using gamma rays.",
-        "Would ultraviolet sterilise the gloves as well?",
+        "Would ultraviolet sterilise the gloves inside the boxes?",
         [o("No", True),
          o("Yes", why="Ultraviolet would kill bacteria on the outside of the box, but it can't get through to the gloves inside.")],
         "Why?",

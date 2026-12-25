@@ -733,8 +733,8 @@ twotier("S31-07", "P4.4", 2,
         [o("The useful output can never be more than the energy supplied.", True, sup="A reading must be wrong"),
          o("A motor can be over 100% efficient when it runs very fast.", why="No device can be over 100% efficient, however fast it runs: the useful output can never be more than the energy supplied. So 540 J out from 450 J in means a reading is wrong.", sup="The motor is 120% efficient"),
          o("Efficiency is always the smaller energy ÷ the larger one: 450 ÷ 540.", why="Efficiency is always useful ÷ energy supplied. Here the useful output is the larger number, which shows a reading is wrong.", sup="The motor is 83% efficient"),
-         o("A spinning motor makes extra energy, so its output can be larger.", why="A motor can't make energy. It only transfers the energy it is supplied with, so its useful output must be less than the 450 J supplied.", sup="The motor is creating energy")],
-        "Energy can't be created, so the useful output is always less than the energy supplied and efficiency is always less than 100%. An answer over 100% means a mistake: here, a wrong reading.",
+         o("A spinning motor makes extra energy, so its output can be larger.", why="A motor can't make energy. It only transfers the energy it is supplied with, so its useful output can't be more than the 450 J supplied.", sup="The motor is creating energy")],
+        "Energy can't be created, so the useful output is never more than the energy supplied and efficiency is never more than 100%. An answer over 100% means a mistake: here, a wrong reading.",
         ["efficiency", "conservation of energy"])
 
 twotier("S31-08", "P4.4", 2,

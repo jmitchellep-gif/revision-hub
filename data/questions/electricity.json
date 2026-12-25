@@ -9837,7 +9837,7 @@
    "spec": "P2.9",
    "type": "columns",
    "level": 2,
-   "stem": "A student measures the current through three components, X, Y and Z. For X, 1.0 V gives 0.10 A, 2.0 V gives 0.20 A, 4.0 V gives 0.40 A and −2.0 V gives −0.20 A. For Y, 1.0 V gives 0.20 A, 2.0 V gives 0.32 A, 4.0 V gives 0.45 A and −2.0 V gives −0.32 A. For Z, 1.0 V gives 0.15 A, 2.0 V gives 0.60 A, −1.0 V gives 0 A and −2.0 V gives 0 A. Which type of component is each one? Choose one answer in each column.",
+   "stem": "A student measures the current through three components, X, Y and Z. A minus sign means the reverse direction. X: 0.10 A at 1.0 V, 0.20 A at 2.0 V and −0.20 A at −2.0 V. Y: 0.32 A at 2.0 V, 0.45 A at 4.0 V and −0.32 A at −2.0 V. Z: 0.15 A at 1.0 V, 0.60 A at 2.0 V and 0 A at −2.0 V. Which type of component is each one? Choose one answer in each column.",
    "columns": [
     {
      "q": "Component X",
@@ -11242,7 +11242,7 @@
      "ans": "0.25"
     }
    ],
-   "feedback": "At constant temperature the current is directly proportional to the voltage, so it goes up by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
+   "feedback": "At constant temperature the current is directly proportional to the voltage, so it changes by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
    "key_terms": [
     "directly proportional",
     "fixed resistor"
@@ -11298,7 +11298,7 @@
      "ans": "0.96"
     }
    ],
-   "feedback": "At constant temperature the current is directly proportional to the voltage, so it goes up by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
+   "feedback": "At constant temperature the current is directly proportional to the voltage, so it changes by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
    "key_terms": [
     "directly proportional",
     "fixed resistor"
@@ -11354,7 +11354,7 @@
      "ans": "36"
     }
    ],
-   "feedback": "At constant temperature the current is directly proportional to the voltage, so it goes up by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
+   "feedback": "At constant temperature the current is directly proportional to the voltage, so it changes by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
    "key_terms": [
     "directly proportional",
     "fixed resistor"
@@ -13632,7 +13632,7 @@
    },
    "variants": [
     {
-     "q": "It is connected on its own to a 6.0 V supply at 60 °C. What is the current through it?",
+     "q": "It is connected on its own to a 6.0 V supply, with the thermistor at 60 °C. What is the current through it?",
      "V": "6.0",
      "T": 60,
      "Rk": "1.2",
@@ -13644,7 +13644,7 @@
      "Ia": "0.005"
     },
     {
-     "q": "It is connected on its own to a 6.0 V supply at 80 °C. What is the current through it?",
+     "q": "It is connected on its own to a 6.0 V supply, with the thermistor at 80 °C. What is the current through it?",
      "V": "6.0",
      "T": 80,
      "Rk": "0.60",
@@ -13656,7 +13656,7 @@
      "Ia": "0.01"
     },
     {
-     "q": "It is connected on its own to a 4.8 V supply at 40 °C. What is the current through it?",
+     "q": "It is connected on its own to a 4.8 V supply, with the thermistor at 40 °C. What is the current through it?",
      "V": "4.8",
      "T": 40,
      "Rk": "2.4",
@@ -13707,7 +13707,7 @@
    },
    "variants": [
     {
-     "q": "It is connected on its own to a supply at 20 °C. The current through it is 1.2 mA. What is the voltage of the supply?",
+     "q": "It is connected on its own to a supply. At 20 °C the current through it is 1.2 mA. What is the voltage of the supply?",
      "T": 20,
      "Rk": "5.0",
      "R": 5000.0,
@@ -13719,7 +13719,7 @@
      "Ia": "0.0012"
     },
     {
-     "q": "It is connected on its own to a supply at 40 °C. The current through it is 2.5 mA. What is the voltage of the supply?",
+     "q": "It is connected on its own to a supply. At 40 °C the current through it is 2.5 mA. What is the voltage of the supply?",
      "T": 40,
      "Rk": "2.4",
      "R": 2400.0,
@@ -13731,7 +13731,7 @@
      "Ia": "0.0025"
     },
     {
-     "q": "It is connected on its own to a supply at 60 °C. The current through it is 7.5 mA. What is the voltage of the supply?",
+     "q": "It is connected on its own to a supply. At 60 °C the current through it is 7.5 mA. What is the voltage of the supply?",
      "T": 60,
      "Rk": "1.2",
      "R": 1200.0,
@@ -13743,7 +13743,7 @@
      "Ia": "0.0075"
     },
     {
-     "q": "It is connected on its own to a supply at 40 °C. The current through it is 5.0 mA. What is the voltage of the supply?",
+     "q": "It is connected on its own to a supply. At 40 °C the current through it is 5.0 mA. What is the voltage of the supply?",
      "T": 40,
      "Rk": "2.4",
      "R": 2400.0,
@@ -13796,7 +13796,7 @@
    },
    "variants": [
     {
-     "q": "It is connected on its own to a 1.8 V supply at 80 °C. What is the current through it?",
+     "q": "It is connected on its own to a 1.8 V supply, with the thermistor at 80 °C. What is the current through it?",
      "V": "1.8",
      "T": 80,
      "Rk": "0.60",
@@ -13808,7 +13808,7 @@
      "Ia": "0.003"
     },
     {
-     "q": "It is connected on its own to a 4.5 V supply at 20 °C. What is the current through it?",
+     "q": "It is connected on its own to a 4.5 V supply, with the thermistor at 20 °C. What is the current through it?",
      "V": "4.5",
      "T": 20,
      "Rk": "5.0",
@@ -13820,7 +13820,7 @@
      "Ia": "0.0009"
     },
     {
-     "q": "It is connected on its own to a 4.2 V supply at 60 °C. What is the current through it?",
+     "q": "It is connected on its own to a 4.2 V supply, with the thermistor at 60 °C. What is the current through it?",
      "V": "4.2",
      "T": 60,
      "Rk": "1.2",
@@ -14434,7 +14434,7 @@
    "level": 2,
    "stem": "An LDR and a thermistor sit side by side in a dark, cold room. The heating is switched on, but the lights stay off.",
    "tier1": {
-    "q": "Whose resistance changes?",
+    "q": "Which component's resistance changes?",
     "options": [
      {
       "t": "The thermistor only",
@@ -15104,7 +15104,7 @@
    "spec": "P2.8",
    "type": "columns",
    "level": 3,
-   "stem": "A lamp and a resistor are in series with a 6 V battery. The lamp's filament breaks. An ammeter is in the circuit, and a voltmeter is across the broken lamp. Choose one answer in each column.",
+   "stem": "A lamp and a resistor are in series with a 6 V battery. The lamp's filament breaks. An ammeter is in the circuit, and a voltmeter is across the broken lamp. What does each meter read now? Choose one answer in each column.",
    "columns": [
     {
      "q": "Ammeter",
@@ -17717,7 +17717,7 @@
      ]
     }
    ],
-   "feedback": "Parallel means a broken lamp doesn't stop the heater, and both get the full voltage. A switch next to the battery, before the circuit splits, turns both on and off together.",
+   "feedback": "Parallel means a broken lamp doesn't stop the heater, and both get the full voltage. A switch next to the supply, before the circuit splits, turns both on and off together.",
    "key_terms": [
     "parallel",
     "series",
@@ -20471,7 +20471,7 @@
      "ans": "60"
     },
     {
-     "dev": "electric heater",
+     "dev": "fan heater",
      "I": 8,
      "V": 230,
      "answer": 1840,
@@ -20757,7 +20757,7 @@
     {
      "t": "The 5 A fuse",
      "ok": false,
-     "why": "The normal current is well under 3 A. A 5 A fuse might not melt quickly in a fault, so use the smallest rating above the normal current."
+     "why": "The normal current is under 3 A. A 5 A fuse might not melt quickly in a fault, so use the smallest rating above the normal current."
     },
     {
      "t": "The 13 A fuse",
@@ -20765,7 +20765,7 @@
      "why": "A 13 A fuse would let a dangerous fault current flow without melting. Use the smallest rating above the normal current."
     }
    ],
-   "feedback": "Work out the normal current from P = I × V with a voltage of 230 V, then choose the smallest fuse rating a little above it.",
+   "feedback": "Work out the normal current from P = I × V with a voltage of 230 V, then choose the smallest fuse rating above it. Here the normal current is less than 3 A.",
    "key_terms": [
     "fuse",
     "power",
@@ -20820,7 +20820,7 @@
      "why": "13 A is far above the normal current, so a fault current might not melt it. Use the smallest rating above the normal current."
     }
    ],
-   "feedback": "Work out the normal current from P = I × V with a voltage of 230 V and the power in W, then choose the smallest fuse rating a little above it.",
+   "feedback": "Work out the normal current from P = I × V with a voltage of 230 V and the power in W, then choose the smallest fuse rating a little above it. Here the normal current is between 3 A and 5 A.",
    "key_terms": [
     "fuse",
     "power",
@@ -20875,7 +20875,7 @@
      "why": "The normal current is far more than 3 A, so this fuse would melt as soon as it was switched on."
     }
    ],
-   "feedback": "Work out the normal current from P = I × V with a voltage of 230 V and the power in W, then choose the smallest fuse rating a little above it.",
+   "feedback": "Work out the normal current from P = I × V with a voltage of 230 V and the power in W, then choose the smallest fuse rating a little above it. Here the normal current is between 5 A and 13 A.",
    "key_terms": [
     "fuse",
     "power",
@@ -22862,7 +22862,7 @@
      "app": "washing machine"
     },
     {
-     "app": "electric iron"
+     "app": "steam iron"
     }
    ],
    "use": [
@@ -25529,7 +25529,7 @@
    "spec": "P2.22",
    "type": "mcq",
    "level": 1,
-   "stem": "The outer part of a {thing} must itself insulate. Which materials should be used for its {p}?",
+   "stem": "The outer part of a {thing} must be an electrical insulator. Which materials should be used for its {p}?",
    "options": [
     {
      "t": "{A}",
@@ -30207,7 +30207,7 @@
    "stem": "A charged {obj} is connected to earth through a sensitive ammeter. The ammeter shows a current for a moment, then reads zero. Why does the current stop?",
    "options": [
     {
-     "t": "There is no longer a potential difference to drive electrons.",
+     "t": "There is no longer a voltage to drive the electrons.",
      "ok": true,
      "why": ""
     },
@@ -30227,7 +30227,7 @@
      "why": "Resistance only limits a current. The flow stops because the {obj} is now neutral."
     }
    ],
-   "feedback": "Electrons flow to or from earth only while there is a potential difference. Once it is zero, there is no net flow of charge and the ammeter reads zero.",
+   "feedback": "Electrons flow to or from earth only while there is a voltage to drive them. Once it is zero, there is no net flow of charge and the ammeter reads zero.",
    "key_terms": [
     "electron",
     "earth",
@@ -31095,7 +31095,7 @@
    "spec": "P2.27",
    "type": "typed",
    "level": 1,
-   "stem": "Before a tanker lorry unloads fuel, it is connected to the ground by a metal wire, so that charge flows away instead of building up. What is this called?",
+   "stem": "Before a tanker lorry unloads fuel, it is connected to the ground by a metal wire, so that charge flows away instead of building up. What is the name for connecting it to the ground in this way?",
    "answer_hint": "One word",
    "accept": [
     "earthing",
@@ -31770,7 +31770,7 @@
    "stem": "The hoses used to {job} conduct electricity and are connected to earth. Why?",
    "options": [
     {
-     "t": "So charge can flow along it to earth, reducing build-up.",
+     "t": "So charge can flow along them to earth, reducing build-up.",
      "ok": true,
      "why": ""
     },

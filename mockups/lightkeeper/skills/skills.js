@@ -74,7 +74,7 @@
     m: ['m', 'metre', 'metres', 'meter', 'meters'], J: ['J', 'joule', 'joules'], cm: ['cm', 'centimetre', 'centimetres', 'centimeter', 'centimeters'],
     kPa: ['kPa', 'kilopascal', 'kilopascals'], Hz: ['Hz', 'hertz'], A: ['A', 'amp', 'amps', 'ampere', 'amperes'], V: ['V', 'volt', 'volts'],
     s: ['s', 'sec', 'secs', 'second', 'seconds'], ms: ['ms', 'millisecond', 'milliseconds'], kg: ['kg', 'kilogram', 'kilograms'],
-    '°': ['°', 'º', 'deg', 'degree', 'degrees'], '%': ['%', 'percent', 'per cent', 'percentage'] };
+    '°': ['°', 'º', 'deg', 'degree', 'degrees'], years: ['years', 'year', 'yrs', 'yr'], 'J/kg °C': ['J/kg°C', 'J/kg/°C', 'J/(kg°C)', 'J/kgC'], '%': ['%', 'percent', 'per cent', 'percentage'] };
   function readAns(s, unit) {
     s = String(s || '').replace(/[\u00a0\u202f]/g, ' ').trim().replace(/−/g, '-');
     s = s.replace(/^(-?\d{1,3})((?:[ ,]\d{3})+)(?!\d)/, (all, a, b) => a + b.replace(/[ ,]/g, ''));   // 4,400 and 4 400 are thousands
@@ -107,7 +107,7 @@
   function right(it, a) {
     if (it.type === 'place') { const R = RUNGS['8.4'], p = R.parse(a); return !!p && R.near(p, it.key); }
     if (it.type === 'num') { const r = readAns(a, it.unit);
-      if (it.exact) return !!r && r.unitOk && r.n === it.exact.replace(/\s/g, '');   // a rounding is marked as written: 1.40, not 1.4
+      if (it.exact) return !!r && r.unitOk && (r.n[0] === '.' ? '0' : '') + r.n === it.exact.replace(/\s/g, '');   // a rounding is marked as written: 1.40, not 1.4
       return !!r && r.unitOk && Math.abs(r.v - it.answer) <= 1e-9 * Math.max(1, Math.abs(it.answer)); }   // every key is an exact count of squares
     return String(a) === String(it.answer);
   }

@@ -130,7 +130,7 @@ twotier("S52-82", "P7.5", 2,
         "Why?",
         [o("Alpha particles only travel a few centimetres in air.", True, sup="About the background count rate"),
          o("Alpha particles lose energy only when they hit a solid.", why="Alpha ionises the air all along its path, so it loses its energy within a few centimetres.", sup="About the same count rate as before"),
-         o("The count falls in step with the distance, ten times further.", why="Spreading out lowers the count, but here the air absorbs all the alpha: only background is left.", sup="About a tenth of the first count rate"),
+         o("Ten times the distance always gives a tenth of the count.", why="Spreading out lowers the count, but here the air absorbs all the alpha: only background is left.", sup="About a tenth of the first count rate"),
          o("The source's activity falls when it is further from the detector.", why="Activity belongs to the source. Moving it doesn't change how many nuclei decay each second.", sup="About a tenth of the first count rate")],
         "Alpha particles ionise strongly, so they lose their energy within a few centimetres of air. At 10 cm the detector picks up only background.",
         ["alpha particle", "penetrating", "background"])

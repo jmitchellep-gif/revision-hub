@@ -334,7 +334,7 @@ multi("S1-39", "P1.13", 2, "Two cars have the same velocity. Which of these must
       "Velocity is speed in a given direction. The same velocity means the same speed and the same direction.",
       ["velocity", "speed", "vector"], not_with=["S1-12", "S1-36"])
 
-mcq("S1-40", "P1.14", 3, "A box is pushed to the right with a force of 30 N. A friction force of 30 N acts on it. A student says the two forces are the same. What is wrong?",
+mcq("S1-40", "P1.14", 3, "A box is pushed to the right with a force of 30 N. A friction force of 30 N acts on it. A student says the two forces are the same. What is wrong with this statement?",
     [o("They are the same size but act in opposite directions", True),
      o("Friction is a scalar, so it can't be compared", why="Friction is a force, so it is a vector, with a size and a direction.", cause="knowledge"),
      o("Forces only have a direction while the box moves", why="A force always has a direction, whether or not the box moves.", cause="knowledge"),

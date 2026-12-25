@@ -92,7 +92,7 @@
         numQ('The current is measured at six voltages. Which graph shows the results best?', 'voltage and current'),
         catQ('A trolley rolls across four kinds of surface. Which graph shows how far it goes?', 'the surface'),
         numQ('Cooling water\'s temperature is read every minute. Which graph shows the results best?', 'time and temperature'),
-        catQ('A solar cell is lit by four colours of light. Which graph shows its current best?', 'colour'),
+        catQ('A solar cell is lit by four colours of light. Which graph best shows its current?', 'colour'),
         numQ('Resistance is measured for six lengths of wire. Which graph shows the results best?', 'length and resistance')]); },
       sense(r) {
         const [bad, ok] = pick(r, SENSE);
@@ -157,7 +157,7 @@
       most(r) {
         const D = tableOf(r), c = rint(r, 0, 1), hi = r() < 0.5, col = D.cols[c], sorted = D.rows.slice().sort((a, b) => a[c + 1] - b[c + 1]);
         const best = hi ? sorted[3] : sorted[0];
-        const opts = [[cap(best[0]), '']].concat(D.rows.filter(x => x !== best).map(x => [cap(x[0]), cap(x[0]) + ' has ' + num(x[c + 1]) + ' ' + col.u + ', ' + (x[c + 1] < best[c + 1] ? 'less' : 'more') + ' than ' + cap(best[0])]));
+        const opts = [[cap(best[0]), '']].concat(D.rows.filter(x => x !== best).map(x => [cap(x[0]), cap(x[0]) + ' has ' + num(x[c + 1]) + ' ' + (x[c + 1] === 1 ? 'year' : col.u) + ', ' + (x[c + 1] < best[c + 1] ? 'less' : 'more') + ' than ' + cap(best[0])]));
         return withFig(Object.assign(choice(r, 'S2.4-most', col.most(hi), opts, 'Down the ' + col.name + ' column, ' + cap(best[0]) + ' has the ' + (hi ? 'most' : 'least') + ', ' + num(best[c + 1]) + ' ' + col.u + '.'), { two: true }),
           D.fig, null, null, 'h' + D.rows.map(x => x[0]).join() + c + hi);
       },
@@ -287,7 +287,7 @@
       },
       step(r) {
         const [q, u, steps] = pick(r, SCALES), nb = pick(r, [5, 6]), step = pick(r, steps), max = fix(step * (nb - 1) + step * pick(r, [0.2, 0.4, 0.6]));
-        return typed('S2.8-step', 'The ' + q + ' reaches ' + num(max) + ' ' + u + ' on ' + nb + ' big squares. What easy value should each be?', u, step, null,
+        return typed('S2.8-step', 'The ' + q + ' reaches ' + num(max) + ' ' + u + ' on ' + nb + ' big squares. What is the smallest easy step per square?', u, step, null,
           { key: 'st' + max + nb + u, say: 'The smallest easy step (1, 2, 5, 10 …) that fits ' + num(max) + ' ' + u + ' on ' + nb + ' squares is ' + num(step) + ' ' + u + '.' });
       },
       rule(r) { return fixed(r, 'S2.8-rule', [

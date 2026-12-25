@@ -136,7 +136,7 @@ misc("S46-83", "P6.4", 2, "A student looks at a field diagram of a bar magnet an
       "Each line has arrows to show the direction of the field.",
       "In the spaces between the lines, there is no magnetic field.",
       "So a plotting compass placed between two lines would feel no force from the magnet."], 2,
-     [o("There is a field between the lines too: the lines show its pattern, but the field fills all the space round it.", True),
+     [o("There is a field between the lines too: the lines show its pattern, but the field fills all the space round the magnet.", True),
       o("There is a field between the lines too: the field there points the opposite way to the field along the nearest lines.",
         why="Field lines never cross, so the field between two lines points roughly the same way as they do. The lines show only some of the field, which fills all the space."),
       o("There is a field between the lines too: the field there is stronger than the field along the lines that are drawn.",
@@ -632,10 +632,10 @@ K(None, ["S79-10", "S79-11", "S79-12", "S79-14", "S79-15", "S79-64"])
 
 mcq("S79-85", "P6.17", 1,
     "A transformer has more turns on its secondary coil than on its primary coil. What does it do to an alternating voltage?",
-    [o("It increases it", True),
-     o("It decreases it", why="Fewer turns on the secondary coil would decrease it. More turns on the secondary coil give a bigger output voltage."),
-     o("It keeps it the same", why="The voltage stays the same only when both coils have the same number of turns."),
-     o("It changes it to a direct voltage", why="A transformer's output is alternating, just like its input.")],
+    [o("It increases the voltage", True),
+     o("It decreases the voltage", why="Fewer turns on the secondary coil would decrease it. More turns on the secondary coil give a bigger output voltage."),
+     o("It keeps the voltage the same", why="The voltage stays the same only when both coils have the same number of turns."),
+     o("It makes the voltage direct (d.c.)", why="A transformer's output is alternating, just like its input.")],
     "A transformer with more turns on its secondary coil than its primary coil is a step-up transformer: the output voltage is bigger than the input voltage, in the same ratio as the turns.",
     ["step-up transformer", "turns"])
 K(None, ["S79-06", "S79-07", "S79-24", "S79-82"])

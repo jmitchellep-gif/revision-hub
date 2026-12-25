@@ -60,7 +60,7 @@ typed("S36-02", "P4.16", 1, "What is meant by power? Answer in words.", "A short
       ["rate of energy transfer", "rate of doing work", "rate at which energy is transferred", "rate at which work is done",
        "energy transferred per second", "work done per second", "energy transferred per unit time", "work done per unit time",
        "energy transferred each second", "energy per second", "how fast energy is transferred", "how quickly energy is transferred",
-       "work done divided by time taken", "energy transferred divided by time", "joules transferred per second", "joules transferred each second",
+       "work done divided by time taken", "energy transferred divided by time", "energy transferred / time", "energy transferred / time taken", "work done / time", "work done / time taken", "joules transferred per second", "joules transferred each second",
        "joules of energy per second", "joules of energy transferred per second"],
       ["energy transferred in a given time", "energy in a given time", "amount of energy transferred in a given time", "energy transferred in a unit time",
        "energy", "work done", "energy transferred", "current times voltage", "current x voltage", "energy stored",
@@ -502,7 +502,7 @@ def _f12(v):
 
 
 _P12 = "P = W ÷ t\nP = {Wd} ÷ {tss}\nP = {xA} W"
-_L12 = "{cv}The work done lifting the load is its gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Wd} J\n" + _P12
+_L12 = "{cv}The work done is the gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Wd} J\n" + _P12
 _wk("S36-12", {"a": "The work done lifting the load is its weight × the height.\nW = F × d\nW = {Fw} × {hm}\nW = {Wd} J\n" + _P12, "b": _L12, "c": _L12}, _f12)
 
 _wk("S36-13",

@@ -204,9 +204,9 @@ typed("S4-11", "P1.6", 2, "A car is moving forwards along a straight road. Its a
 
 mcq("S4-12", "P1.6", 1, "A cyclist is speeding up with a constant acceleration of 3 m/s². What does this tell you?",
     [o("Each second, her velocity goes up by 3 m/s.", True),
-     o("Each second, her velocity goes up 3 times.", why="An acceleration adds the same amount of velocity each second: 3 m/s more every second, not 3 times as much."),
+     o("Each second, her velocity is multiplied by 3.", why="An acceleration adds the same amount of velocity each second: 3 m/s more every second, not 3 times as much."),
      o("Each metre, her velocity goes up by 3 m/s.", why="Acceleration is per second, not per metre: a = change in velocity ÷ time."),
-     o("Each metre, her velocity goes up 3 times.", why="Two slips: acceleration is per second, not per metre, and it adds 3 m/s each second rather than multiplying.")],
+     o("Each metre, her velocity is multiplied by 3.", why="Two slips: acceleration is per second, not per metre, and it adds 3 m/s each second rather than multiplying.")],
     "An acceleration of 3 m/s² means the velocity increases by 3 m/s in every second.",
     ["acceleration", "m/s²"], not_with=["S4-01"])
 
@@ -743,17 +743,17 @@ for sit, key, w in [
          {_EF[1]: "The push is along its line of travel, so it keeps rolling the same way, only faster.", _EF[2]: "The toy car keeps its shape. The push makes it go faster."}),
         ("A rocket's engines fire along its line of travel, in deep space, and it goes faster.", _EF[0],
          {_EF[1]: "The engines push along its line of travel, so it keeps going the same way, only faster.", _EF[2]: "The rocket keeps its shape. The thrust makes it go faster."}),
-        ("A satellite moves in a circular orbit at a constant speed.", _EF[1],
+        ("The Earth pulls on a satellite. The satellite moves in a circular orbit at a constant speed.", _EF[1],
          {_EF[0]: "Its speed is constant. The Earth's pull keeps turning it, so its direction changes.", _EF[2]: "The satellite keeps its shape. The Earth's pull bends its path into a circle."}),
-        ("A hammer thrower swings the hammer round in a circle at a steady speed.", _EF[1],
+        ("A wire pulls on a heavy metal ball. The ball moves round in a circle at a steady speed.", _EF[1],
          {_EF[0]: "Its speed is steady. The pull of the wire keeps turning it, so its direction changes.", _EF[2]: "The metal ball keeps its shape. The wire's pull bends its path into a circle."}),
         ("A hand squeezes a soft sponge ball.", _EF[2],
          {_EF[0]: "The sponge ball isn't moving. The squeeze changes its shape.", _EF[1]: "The sponge ball isn't moving. The squeeze changes its shape."}),
-        ("A climber's weight stretches the rope she hangs from, at rest.", _EF[2],
+        ("A climber hangs at rest from a rope. Her weight stretches the rope.", _EF[2],
          {_EF[0]: "Nothing is moving once she hangs at rest. Her weight has stretched the rope.", _EF[1]: "Nothing is moving once she hangs at rest. Her weight has changed the rope's length."}),
-        ("A cyclist stops pedalling on a flat road and gradually slows down.", _EF[0],
+        ("A cyclist stops pedalling on a flat road. Air resistance gradually slows her down.", _EF[0],
          {_EF[1]: "She keeps going the same way. Friction and air resistance slow her down.", _EF[2]: "The cyclist and bike keep their shape. Friction and air resistance slow them down."}),
-        ("A runner goes round the bend of a running track at a steady speed.", _EF[1],
+        ("The track pushes sideways on a runner's feet. She goes round the bend at a steady speed.", _EF[1],
          {_EF[0]: "Her speed is steady. The sideways push of the track on her feet keeps turning her.", _EF[2]: "The runner keeps her shape. The force on her feet turns her round the bend."})]:
     ds = [e for e in _EF if e != key]
     v.append({"sit": sit, "k": key, "d1": ds[0], "d2": ds[1], "w1": w[ds[0]], "w2": w[ds[1]]})
@@ -950,7 +950,7 @@ for sit, key, ds in [("A swimmer swims horizontally through still water. Which f
     v.append(vv)
 mcq("S6-12", "P1.12", 1, "{sit}",
     [o("{k}", True), o("{d1}", why="{w1}"), o("{d2}", why="{w2}"), o("{d3}", why="{w3}")],
-    "Name forces with their exam terms: weight, friction, air resistance, drag, tension, upthrust, thrust, normal reaction, and gravitational, electrostatic and magnetic forces.",
+    "Drag and air resistance act against motion through a liquid or gas. Friction acts along touching surfaces. Tension is the pull of a rope, upthrust the upward push of a liquid or gas, thrust the push of an engine and normal reaction the push of a surface. Gravitational, electrostatic and magnetic forces act without touching.",
     ["force", "contact force", "non-contact force"], variants=v, not_with=["S6-13", "S6-08", "S6-09", "S6-10", "S6-11", "S6-14", "S6-15", "S6-16", "S6-17", "S6-19", "S6-20", "S6-29"])
 
 cols("S6-13", "P1.12", 1, "Which type of force acts in each situation? Choose one answer in each column.",
@@ -1120,7 +1120,7 @@ typed("S6-23", "P1.16", 1, "A box slides across a stationary floor. Complete the
           "negative": "Friction acts against the motion: the word is opposite."},
       not_with=["S6-21", "S6-25"])
 
-mcq("S6-24", "P1.16", 2, "A cyclist brakes and slows down. Friction between the brake pads and the wheels transfers energy. Which energy store does it fill?",
+mcq("S6-24", "P1.16", 2, "A cyclist brakes and slows down. Friction between the brake pads and the wheels transfers energy. Which store is this energy transferred to?",
     [o("The thermal store of the brakes and wheels", True),
      o("The chemical store of the cyclist", why="Braking doesn't refill her chemical store: that is emptied when she pedals. Friction warms the brakes."),
      o("The gravitational store of the bicycle", why="On a flat road the bike doesn't rise, so its gravitational store doesn't change. Friction warms the brakes."),

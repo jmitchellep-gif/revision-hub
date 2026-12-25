@@ -96,7 +96,7 @@ for what, ds, key in [("A ball rolls down a slope from rest.", [0, 1, 4, 9, 16],
               "aw": _SW[others[0]].format(pat=pat), "bw": _SW[others[1]].format(pat=pat), "c": _SH["down"],
               "cw": "The distance travelled never falls, so the line can't slope down. " + {"st": "The same distance every second gives a straight line sloping up.", "up": "The distance gained each second grows, so the line is a curve getting steeper.", "dn": "Slowing down shows as a curve that gets less steep, still rising."}[key]})
 mcq("S3-30", "P1.3", 2,
-    "{what} A student records the distance it has travelled every second. Her results are {d}. What shape will her distance-time graph have?",
+    "{what} Every second, a student records the total distance travelled so far. The results are {d}. What shape will the distance-time graph have?",
     [o("{k}", True), o("{a}", why="{aw}"), o("{b}", why="{bw}"), o("{c}", why="{cw}")],
     "Look at the distance gained each second. The same each time: a straight line (constant speed). Growing: a curve getting steeper (speeding up). Shrinking: a curve getting less steep (slowing down).",
     ["distance-time graph", "gradient", "speed"], variants=v, not_with=["S3-02", "S3-09", "S3-13", "S3-18"])

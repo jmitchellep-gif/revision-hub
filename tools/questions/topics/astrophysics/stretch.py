@@ -89,12 +89,12 @@ K(None, ["S60-33", "S60-81"])
 
 mcq("S60-95", "P8.2", 2,
     "A science-fiction story says: 'The spaceship left the Milky Way. Days later, it reached the edge of our solar system.' Why does this order not make sense?",
-    [o("The solar system is inside the Milky Way, so the ship leaves it first.", True),
+    [o("The solar system is inside the Milky Way, so its edge comes first.", True),
      o("The Milky Way is inside the solar system, so it can't be left at all.",
        why="It is the other way round: our solar system is a tiny part of the Milky Way. The ship would leave the solar system first."),
      o("The Milky Way is the whole universe, so it has no edge to leave.",
        why="The Milky Way is one galaxy among billions. Our solar system is inside it, so the ship would leave the solar system first."),
-     o("The solar system and the Milky Way are the same, so it can't leave one only.",
+     o("The solar system and the Milky Way are the same, so there is only one edge to leave.",
        why="Our solar system has one star; the Milky Way has billions. The solar system is inside the Milky Way, so it would be left first.")],
     "Our solar system is in the Milky Way galaxy, and the Milky Way is one of billions of galaxies in the universe. A ship heading out would leave the solar system long before it left the Milky Way.",
     ["solar system", "Milky Way", "galaxy"])

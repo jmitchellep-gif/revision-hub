@@ -384,7 +384,7 @@ for where, xl, yl, u, L, A, m, xm, xs, ym, ys in SNAP:
     sine_pts(vv, m, A, L, xm, 40)
     v.append(vv)
 numeric("S22-17", "P3.3", 2, "The graph shows the shape of {where} at one instant. With no wave, the height would be {m} {u}. What is the amplitude of the wave?", "{u}", v,
-        "Amplitude is the greatest distance a point moves from its rest position: from the rest height to the top of a crest. The height of a crest above the floor is not the amplitude, and crest to trough is twice the amplitude.",
+        "Amplitude is the greatest distance a point moves from its rest position: from the rest height to the top of a crest. The height of a crest above the floor or sea bed is not the amplitude, and crest to trough is twice the amplitude.",
         ["amplitude", "rest position", "crest"], wrong_from=["2*A", "M+A", "M-A", "L"],
         graph=sine_graph(40, "{xl}", "{yl}"), tol={"abs_from_tmax": 5}, not_with=["S22-16"])
 

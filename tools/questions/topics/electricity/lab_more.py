@@ -193,7 +193,7 @@ multi("S18-32", "P2.19", 2, "A 10 Ω resistor and a 30 Ω resistor are in series
       "R = 10 + 30\nR = 40 Ω\nV = I × R\n8 = I × 40\nI = 8 ÷ 40\nI = 0.2 A\nFor the 30 Ω resistor:\nV = I × R\nV = 0.2 × 30\nV = 6 V",
       ["series", "resistance", "current", "voltage"], not_with=["S18-21", "S18-22", "S18-83", "S18-84"])
 
-cols("S18-33", "P2.8", 3, "A lamp and a resistor are in series with a 6 V battery. The lamp's filament breaks. An ammeter is in the circuit, and a voltmeter is across the broken lamp. Choose one answer in each column.",
+cols("S18-33", "P2.8", 3, "A lamp and a resistor are in series with a 6 V battery. The lamp's filament breaks. An ammeter is in the circuit, and a voltmeter is across the broken lamp. What does each meter read now? Choose one answer in each column.",
      [("Ammeter", [o("0 A", True),
                    o("Same as before", why="A broken filament leaves a gap in the only path, so no current can flow anywhere.", cause="application"),
                    o("More than before", why="A gap stops all current in a series circuit.", cause="application")]),

@@ -1760,7 +1760,7 @@
    "type": "multi",
    "pick": "all",
    "level": 3,
-   "stem": "A lift carrying the same passengers moves up at a steady 2 m/s. Later it moves down at a steady 2 m/s. Which of these are the same while it moves up as while it moves down? Choose all that apply.",
+   "stem": "A lift carrying the same passengers moves up at a steady 2 m/s. Later it moves down at a steady 2 m/s. Which of these are the same on the way up and on the way down? Choose all that apply.",
    "options": [
     {
      "t": "Its speed",
@@ -3733,7 +3733,7 @@
    "spec": "P1.14",
    "type": "mcq",
    "level": 3,
-   "stem": "A box is pushed to the right with a force of 30 N. A friction force of 30 N acts on it. A student says the two forces are the same. What is wrong?",
+   "stem": "A box is pushed to the right with a force of 30 N. A friction force of 30 N acts on it. A student says the two forces are the same. What is wrong with this statement?",
    "options": [
     {
      "t": "They are the same size but act in opposite directions",
@@ -6335,7 +6335,7 @@
    "spec": "P1.5",
    "type": "columns",
    "level": 2,
-   "stem": "A student wants to find out whether a toy car is faster at the bottom of a ramp when the ramp is higher. Choose one answer in each column.",
+   "stem": "A student wants to find out whether a toy car is faster at the bottom of a ramp when the ramp is higher. What is each variable in her investigation? Choose one answer in each column.",
    "columns": [
     {
      "q": "Independent variable",
@@ -8037,17 +8037,17 @@
     {
      "t": "{a}",
      "ok": false,
-     "why": "Between {a} the line slopes upwards, so the distance from the start is increasing: the jogger is moving."
+     "why": "From {a} the line slopes upwards, so the distance from the start is increasing: the jogger is moving."
     },
     {
      "t": "{b}",
      "ok": false,
-     "why": "Between {b} the line slopes upwards, even if only gently, so the jogger is still moving."
+     "why": "From {b} the line slopes upwards, even if only gently, so the jogger is still moving."
     },
     {
      "t": "{c}",
      "ok": false,
-     "why": "Between {c} the line slopes upwards, so the jogger is moving. Stationary means a horizontal line."
+     "why": "From {c} the line slopes upwards, so the jogger is moving. Stationary means a horizontal line."
     }
    ],
    "feedback": "Stationary means the distance isn't changing: a horizontal line on a distance-time graph. A gentle slope is a low speed, not stopped.",
@@ -8592,7 +8592,7 @@
    "spec": "P1.3",
    "type": "columns",
    "level": 2,
-   "stem": "The graph shows the motion of two cars, P and Q. Choose one answer in each column.",
+   "stem": "The graph shows the motion of two cars, P and Q. How is each car moving? Choose one answer in each column.",
    "columns": [
     {
      "q": "Car P",
@@ -10628,7 +10628,7 @@
    "spec": "P1.3",
    "type": "mcq",
    "level": 2,
-   "stem": "{what} A student records the distance it has travelled every second. Her results are {d}. What shape will her distance-time graph have?",
+   "stem": "{what} Every second, a student records the total distance travelled so far. The results are {d}. What shape will the distance-time graph have?",
    "options": [
     {
      "t": "{k}",
@@ -13689,7 +13689,7 @@
      "why": ""
     },
     {
-     "t": "Each second, her velocity goes up 3 times.",
+     "t": "Each second, her velocity is multiplied by 3.",
      "ok": false,
      "why": "An acceleration adds the same amount of velocity each second: 3 m/s more every second, not 3 times as much."
     },
@@ -13699,7 +13699,7 @@
      "why": "Acceleration is per second, not per metre: a = change in velocity ÷ time."
     },
     {
-     "t": "Each metre, her velocity goes up 3 times.",
+     "t": "Each metre, her velocity is multiplied by 3.",
      "ok": false,
      "why": "Two slips: acceleration is per second, not per metre, and it adds 3 m/s each second rather than multiplying."
     }
@@ -15612,7 +15612,7 @@
    "spec": "P1.10",
    "type": "twotier",
    "level": 3,
-   "stem": "A car moving at 20 m/s brakes with a steady deceleration and stops in 40 m. Later it brakes from 40 m/s, with the same deceleration.",
+   "stem": "A car moving at 20 m/s brakes with a steady deceleration and stops in 40 m. Later it brakes from 40 m/s until it stops, with the same deceleration.",
    "tier1": {
     "q": "How far does it travel while braking from 40 m/s?",
     "options": [
@@ -19061,7 +19061,7 @@
      "w2": "The rocket keeps its shape. The thrust makes it go faster."
     },
     {
-     "sit": "A satellite moves in a circular orbit at a constant speed.",
+     "sit": "The Earth pulls on a satellite. The satellite moves in a circular orbit at a constant speed.",
      "k": "Which way it moves",
      "d1": "How fast it moves",
      "d2": "What shape it is",
@@ -19069,7 +19069,7 @@
      "w2": "The satellite keeps its shape. The Earth's pull bends its path into a circle."
     },
     {
-     "sit": "A hammer thrower swings the hammer round in a circle at a steady speed.",
+     "sit": "A wire pulls on a heavy metal ball. The ball moves round in a circle at a steady speed.",
      "k": "Which way it moves",
      "d1": "How fast it moves",
      "d2": "What shape it is",
@@ -19085,7 +19085,7 @@
      "w2": "The sponge ball isn't moving. The squeeze changes its shape."
     },
     {
-     "sit": "A climber's weight stretches the rope she hangs from, at rest.",
+     "sit": "A climber hangs at rest from a rope. Her weight stretches the rope.",
      "k": "What shape it is",
      "d1": "How fast it moves",
      "d2": "Which way it moves",
@@ -19093,7 +19093,7 @@
      "w2": "Nothing is moving once she hangs at rest. Her weight has changed the rope's length."
     },
     {
-     "sit": "A cyclist stops pedalling on a flat road and gradually slows down.",
+     "sit": "A cyclist stops pedalling on a flat road. Air resistance gradually slows her down.",
      "k": "How fast it moves",
      "d1": "Which way it moves",
      "d2": "What shape it is",
@@ -19101,7 +19101,7 @@
      "w2": "The cyclist and bike keep their shape. Friction and air resistance slow them down."
     },
     {
-     "sit": "A runner goes round the bend of a running track at a steady speed.",
+     "sit": "The track pushes sideways on a runner's feet. She goes round the bend at a steady speed.",
      "k": "Which way it moves",
      "d1": "How fast it moves",
      "d2": "What shape it is",
@@ -20094,7 +20094,7 @@
      "why": "{w3}"
     }
    ],
-   "feedback": "Name forces with their exam terms: weight, friction, air resistance, drag, tension, upthrust, thrust, normal reaction, and gravitational, electrostatic and magnetic forces.",
+   "feedback": "Drag and air resistance act against motion through a liquid or gas. Friction acts along touching surfaces. Tension is the pull of a rope, upthrust the upward push of a liquid or gas, thrust the push of an engine and normal reaction the push of a surface. Gravitational, electrostatic and magnetic forces act without touching.",
    "key_terms": [
     "force",
     "contact force",
@@ -21379,7 +21379,7 @@
    "spec": "P1.16",
    "type": "mcq",
    "level": 2,
-   "stem": "A cyclist brakes and slows down. Friction between the brake pads and the wheels transfers energy. Which energy store does it fill?",
+   "stem": "A cyclist brakes and slows down. Friction between the brake pads and the wheels transfers energy. Which store is this energy transferred to?",
    "options": [
     {
      "t": "The thermal store of the brakes and wheels",
@@ -21931,7 +21931,7 @@
      }
     ]
    },
-   "feedback": "Friction is a force that opposes motion. Going up the ramp, it acts down the ramp; once the box slides back down, friction flips round and acts up the ramp.",
+   "feedback": "Friction is a force that opposes motion. Going up the ramp, it acts down the ramp; once the box slides back down, friction changes direction and acts up the ramp.",
    "key_terms": [
     "friction",
     "opposes motion"
@@ -30544,7 +30544,7 @@
       "why": "Twice the force would double it, but twice the mass halves it again."
      },
      {
-      "t": "It goes up 4 times",
+      "t": "It becomes 4 times as big",
       "ok": false,
       "why": "Doubling the mass makes the acceleration smaller, not bigger."
      },
@@ -30574,7 +30574,7 @@
       "t": "Doubling the mass doubles the acceleration as well.",
       "ok": false,
       "why": "More mass makes an object harder to speed up, so it lowers the acceleration.",
-      "sup": "It goes up 4 times"
+      "sup": "It becomes 4 times as big"
      },
      {
       "t": "Mass has no effect on how fast it speeds up.",
@@ -41429,7 +41429,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "It has an original length, and each newton adds the same length.",
+      "t": "The spring has an original length, and each newton adds the same length.",
       "ok": true,
       "why": "",
       "sup": "A straight line not through the origin"
@@ -41827,7 +41827,7 @@
      }
     ]
    },
-   "feedback": "Mass must be in kg: 300 g = 0.3 kg.\nW = m × g\nW = 0.3 × 10\nW = 3 N\nA sense check: 3000 N would be the weight of a small car's load.",
+   "feedback": "Mass must be in kg: 300 g = 0.3 kg.\nW = m × g\nW = 0.3 × 10\nW = 3 N\nA sense check: 3000 N is the weight of 300 kg, not 300 g.",
    "key_terms": [
     "weight",
     "mass"
@@ -42419,7 +42419,7 @@
      {
       "t": "Above 4 N, the extension goes up by the same amount for each newton.",
       "ok": false,
-      "why": "Read the graph: from 4 N to 5 N it rises about 4 cm, from 6 N to 7 N only about 1 cm. The line still curves.",
+      "why": "Read the graph: from 4 N to 5 N it rises about 4.5 cm, from 6 N to 7 N only about 1 cm. The line still curves.",
       "sup": "Only above 4 N"
      }
     ]
@@ -49380,15 +49380,15 @@
     {
      "thing": "football",
      "m": 0.45,
-     "u": 15,
-     "v": 10,
+     "u": 12,
+     "v": 8,
      "tms": 45,
      "t": 0.045,
-     "answer": 250,
-     "dvv": "25",
-     "dp": "11.2",
+     "answer": 200,
+     "dvv": "20",
+     "dp": "9",
      "tS": "0.045",
-     "ans": "250"
+     "ans": "200"
     },
     {
      "thing": "squash ball",
@@ -50699,7 +50699,7 @@
      {
       "t": "Momentum is conserved, so each ball gets the same push.",
       "ok": false,
-      "why": "Each ball has an external force on it from the foot, so its own momentum changes. F = change in momentum ÷ time, and the basketball's change is bigger.",
+      "why": "Each ball has an external force on it from the hand, so its own momentum changes. F = change in momentum ÷ time, and the basketball's change is bigger.",
       "sup": "The same on both"
      },
      {
@@ -51740,7 +51740,7 @@
      "why": ""
     },
     {
-     "t": "They balance each other on either body.",
+     "t": "They cancel each other out.",
      "ok": false,
      "why": "Each force acts on a different body, so they don't balance each other on either body. Forces only balance when they act on the same body."
     },
@@ -51839,7 +51839,7 @@
    "level": 2,
    "stem": "A girl leans against a wall and pushes it with a force of 120 N. Neither the girl nor the wall moves.",
    "tier1": {
-    "q": "What is the size of the force that the wall exerts on the student?",
+    "q": "What is the size of the force that the wall exerts on the girl?",
     "options": [
      {
       "t": "120 N",
@@ -51849,7 +51849,7 @@
      {
       "t": "0 N",
       "ok": false,
-      "why": "The wall does push back, even though it doesn't move. It pushes on the student with an equal and opposite force."
+      "why": "The wall does push back, even though it doesn't move. It pushes on the girl with an equal and opposite force."
      },
      {
       "t": "Less than 120 N",
@@ -51892,7 +51892,7 @@
      }
     ]
    },
-   "feedback": "Newton's third law applies to bodies at rest too: the wall pushes the student with 120 N, in the opposite direction to her push.",
+   "feedback": "Newton's third law applies to bodies at rest too: the wall pushes the girl with 120 N, in the opposite direction to her push.",
    "key_terms": [
     "Newton's third law",
     "equal and opposite"
@@ -57715,25 +57715,25 @@
     "q": "Why?",
     "options": [
      {
-      "t": "About Q, P is 5.0 m away and the box 4.0 m, so P takes most of the weight.",
+      "t": "Moments about Q: P is 5.0 m away and the box 4.0 m, so P takes most of the weight.",
       "ok": true,
       "why": "",
       "sup": "Support P"
      },
      {
-      "t": "About P, Q is 5.0 m away and the box only 1.0 m, so Q must push harder.",
+      "t": "Moments about P: Q is 5.0 m away and the box only 1.0 m, so Q must push harder.",
       "ok": false,
       "why": "About P, Q's force × 5.0 m equals the box's weight × 1.0 m, so Q takes only one-fifth of the weight. Q pushes less, not more.",
       "sup": "Support Q"
      },
      {
-      "t": "About the box, P is 1.0 m away and Q is 4.0 m, so P needs less force.",
+      "t": "Moments about the box: P is 1.0 m away and Q is 4.0 m, so P needs less force.",
       "ok": false,
       "why": "About the box, P's force × 1.0 m must equal Q's force × 4.0 m. P has the smaller distance, so it needs the larger force.",
       "sup": "Support Q"
      },
      {
-      "t": "About the middle, P and Q are both 2.5 m away, so they push equally.",
+      "t": "Moments about the middle: P and Q are both 2.5 m away, so they push equally.",
       "ok": false,
       "why": "About the middle, the box's weight has a moment too (it is 1.5 m from the middle), so the support forces can't be equal.",
       "sup": "Both push equally"

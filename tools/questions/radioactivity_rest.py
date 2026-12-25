@@ -475,7 +475,7 @@ cols("S56-01", "P7.14", 2, "A radioactive tracer is injected into a patient and 
      ["tracer", "half-life", "gamma"])
 
 cols("S56-02", "P7.14", 2, "A smoke detector contains a radioactive source. Choose one answer in each column.",
-     [("Radiation", [o("Alpha", True), o("Beta", why="Beta ionises the air only weakly and passes through smoke, so smoke would barely change the current."), o("Gamma", why="Gamma passes through smoke, and would escape the detector.")]),
+     [("Radiation", [o("Alpha", True), o("Beta", why="Beta ionises the air much less than alpha and passes through smoke, so smoke would barely change the current."), o("Gamma", why="Gamma passes through smoke, and would escape the detector.")]),
       ("Half-life", HL(2, ["The detector would stop working almost at once.", "It would need a new source every day.", ""]))],
      "Smoke detector: alpha ionises the air strongly and is stopped by smoke. A long half-life means it lasts for years.", ["smoke detector", "alpha", "half-life"])
 
@@ -635,7 +635,7 @@ typed("S57-08", "P7.19", 2, "What name is given to the two smaller nuclei produc
       ["daughter nuclei", "daughter nucleus", "fission products", "fission fragments", "daughter products"], ["daughter cells", "uranium"],
       ["daughter nuclei", "Fission products", "dauhgter nuclei"], ["daughter cells", "uranium", "neutrons", "isotopes"],
       "They are the daughter nuclei (fission products), and they are radioactive.", ["daughter nuclei"],
-      rw={"daughter cells": "Cells are biology! They are daughter nuclei.", "uranium": "Uranium is the fuel that splits, not a product."})
+      rw={"daughter cells": "Cells are in living things. In fission they are daughter nuclei.", "uranium": "Uranium is the fuel that splits, not a product."})
 
 twotier("S57-09", "P7.19", 2, "A uranium-235 nucleus splits into two daughter nuclei.",
         "Are they radioactive?",
@@ -809,11 +809,11 @@ spot("S59-04", "P7.23", 2, "A student describes fusion.",
      ["In fusion, two small atoms join together.", "This makes a heavier element.", "Some mass is lost, and energy is released."], 0,
      [o("In fusion, two small nuclei join together.", True),
       o("In fusion, two small molecules join together.", why="Molecules join by chemical bonds. In fusion it is the nuclei that join."),
-      o("In fusion, two small ions join together.", why="Ions are charged atoms, and joining them is chemistry. In fusion it is the nuclei that join."),
+      o("In fusion, two small electrons join together.", why="Electrons play no part in fusion, and they repel each other. In fusion it is the nuclei that join."),
       o("In fusion, two small elements join together.", why="An element is a substance, not a particle. In fusion it is the nuclei that join.")],
      "Nuclei fuse, not atoms: say 'nuclei' to get the mark.", ["fusion", "nucleus"])
 
-mcq("S59-05", "P7.24", 2, "Where does the energy released in fusion come from?",
+mcq("S59-05", "P7.24", 2, "What happens in fusion so that energy is released?",
     [o("A small amount of mass is lost.", True), o("Chemical bonds between nuclei break.", why="Fusion is nuclear, not chemical, and nuclei have no chemical bonds."),
      o("Electrons drop to lower energy levels.", why="Fusion involves nuclei, not electrons."), o("Neutrons are absorbed and give out heat.", why="That isn't how fusion releases energy. The products have less mass, and that mass is released as energy.")],
     "The products have slightly less total mass than the nuclei that fused. That mass difference is released as energy.", ["fusion", "mass"])

@@ -36,7 +36,7 @@ CARDS = {
        "Unstable nuclei can give out ionising radiation: alpha (α) particles, beta (β−) particles and gamma (γ) rays. (Some also give out neutrons: see 7.7.)",
        "Ionising radiation removes electrons from atoms, turning them into ions.",
        "Decay is random: you cannot predict which nucleus will decay next, or when."],
-  ex=dict(q="A detector clicks 30 times in one minute and 26 times the next, with the same source. Why?",
+  ex=dict(q="A detector clicks 30 times in one minute and 26 times the next, with the same source. Why are the two counts different?",
           steps=["decay is random: each nucleus decays at an unpredictable moment",
                  "so the number of decays in each minute varies",
                  "background radiation also varies randomly"]),
@@ -77,7 +77,7 @@ CARDS = {
   right="State both numbers: in beta decay the atomic number goes up by 1 and the mass number stays the same."),
 "P7.8": dict(
   key=["In a nuclear equation the mass (nucleon) numbers add up to the same total on both sides.",
-       "The atomic (proton) numbers also balance: this balances the charge. For example, in [[14|6|C]] → [[14|7|N]] + [[0|−1|β]], 14 = 14 + 0 and 6", " = 7 + (−1).",
+       "The atomic (proton) numbers also balance: this balances the charge. For example, in [[14|6|C]] → [[14|7|N]] + [[0|−1|β]], 14 = 14 + 0 and 6 = 7 + (−1).",
        "Symbols: alpha [[4|2|α]] (also written [[4|2|He]]), beta [[0|−1|β]] (also written [[0|−1|e]]), gamma [[0|0|γ]], neutron [[1|0|n]], proton [[1|1|p]].",
        "Decay chains: find the number of alphas from the fall in mass number (beta does not change it), then the number of betas from the atomic numbers."],
   ex=dict(q="[[238|92|U]] decays to [[226|88|Ra]] by giving out alpha and beta particles. How many of each?",

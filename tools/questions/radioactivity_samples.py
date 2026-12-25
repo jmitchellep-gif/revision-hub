@@ -41,13 +41,13 @@ twotier("S56-71", "P7.14", 2, "A smoke alarm has a small alpha source. The alpha
          o("Smoke slows the decay of the source, so fewer particles come out.", why="Nothing outside a nucleus changes how fast it decays. The smoke only stops the alpha particles.", sup="It falls."),
          o("Alpha particles knock electrons out of the smoke, adding extra ions.", why="Smoke absorbs alpha particles, so fewer reach the air: there are fewer ions overall, not more.", sup="It rises."),
          o("Smoke particles conduct well, so they carry extra current across.", why="Smoke doesn't carry the current. Ions made by the alpha particles carry it.", sup="It rises.")],
-        "Alpha is used because it ionises strongly but has a very short range, so none of it gets out of the alarm.",
+        "Smoke absorbs the alpha particles, so fewer ions form in the air. Ions carry the current, so it falls and the alarm sounds.",
         ["ionising", "alpha particle", "smoke alarm"])
 items[-1].update(SAMPLE, kind="Explain, in two steps")
 
 # 4. Choose the statements that would score (true statements that don't answer the question don't score)
 multi("S56-72", "P7.14", 2,
-      "A hospital sterilises sealed packs of syringes with gamma rays. Which statements would score marks in explaining why gamma is used? Choose all of them.",
+      "A hospital sterilises sealed packs of syringes with gamma rays. Which statements would score marks in explaining why gamma is used? Choose all that apply.",
       [o("Gamma rays pass through the sealed packaging.", True),
        o("Gamma rays kill the bacteria on the syringes.", True),
        o("Gamma rays do not make the syringes radioactive.", True),
@@ -78,7 +78,7 @@ add(id="S56-73", star="S56", spec="P7.15", type="spot", level=2, kind="Spot the 
     wrong=2, carried=[3], not_with=["S56-72"],
     fix={"q": "What should that line say?", "options": [
         o("They do not become radioactive, as the source never touches them.", True),
-        o("They do not become radioactive, as gamma rays are too weak to.", why="Gamma rays are energetic enough to kill bacteria. They don't make food radioactive because nothing radioactive gets in."),
+        o("They do not become radioactive, as gamma rays can't get inside them.", why="Gamma rays are very penetrating, so they do get inside. They kill bacteria there, but no radioactive material gets in."),
         o("They do not become radioactive, as the gamma rays are cold.", why="Temperature has nothing to do with it. Nothing radioactive touches or enters the food."),
         o("They do not become radioactive, as they are washed afterwards.", why="Washing removes contamination, but irradiated food was never contaminated: the source stays outside.")]},
     feedback="This is irradiation, not contamination: the source never touches the food. The strawberries are safe to eat straight away.",

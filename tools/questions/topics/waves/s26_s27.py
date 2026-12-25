@@ -280,7 +280,7 @@ _where = ["internal", "internally", "inside", "within", "organ", "organs", "tiss
 typed("S26-22", "P3.13", 2, "Too much exposure to microwaves is harmful. What do microwaves do to the body?", "A few words",
       ["internal heating", "internal heating of body tissue", "heats internal organs", "heats tissue inside the body", "they heat your insides",
        "heating of internal organs", "they cook you from the inside", "heat the body from inside", "they heat up body tissue", "internal heating of tissue",
-       "heats the inside of your body", "they heat up your organs", "they heat the water in your body"],
+       "heats the inside of your body", "they heat up your organs", "they heat the water in your body", "heats tissue under the skin", "heats tissue below the skin", "heats tissue beneath the skin", "heats the body under the skin"],
       ["burns", "skin burns", "burn", "cancer", "mutation", "mutations", "cell damage", "heats the skin", "damage to surface cells", "heat", "heating", "blindness", "sunburn", "internal heating of cells"],
       ["Internal heating", "internal heating of body tissue", "They heat up tissue inside you", "they heat the water inside your body", "heats your internal organs", "heats the body from the inside",
        "they heat up the water in your body tissue", "cooks your organs", "internal heting", "warms up tissue inside the body", "heating of tissues",

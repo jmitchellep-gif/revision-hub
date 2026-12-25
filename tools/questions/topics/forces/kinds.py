@@ -238,7 +238,7 @@ misc("S4-81", "P1.6", 2, "A car is moving forwards. Its acceleration is −3 m/s
 K(MISC, ["S4-01", "S4-04", "S4-10", "S4-11", "S4-12"])
 
 twotier("S4-82", "P1.10", 3,
-        "A car moving at 20 m/s brakes with a steady deceleration and stops in 40 m. Later it brakes from 40 m/s, with the same deceleration.",
+        "A car moving at 20 m/s brakes with a steady deceleration and stops in 40 m. Later it brakes from 40 m/s until it stops, with the same deceleration.",
         "How far does it travel while braking from 40 m/s?",
         [o("160 m", True),
          o("80 m", why="Twice the speed gives 2² = 4 times the braking distance, not twice."),
@@ -473,12 +473,12 @@ twotier("S8-83", "P1.17", 2,
         "What happens to its acceleration?",
         [o("It stays the same", True),
          o("It doubles", why="Twice the force would double it, but twice the mass halves it again."),
-         o("It goes up 4 times", why="Doubling the mass makes the acceleration smaller, not bigger."),
+         o("It becomes 4 times as big", why="Doubling the mass makes the acceleration smaller, not bigger."),
          o("It halves", why="Twice the mass would halve it, but twice the force doubles it again.")],
         "Why?",
         [o("Each kilogram still has the same force acting on it.", True, sup="It stays the same"),
          o("Doubling the force doubles the acceleration, whatever the mass.", why="That is true only if the mass stays the same. Here the mass doubles too.", sup="It doubles"),
-         o("Doubling the mass doubles the acceleration as well.", why="More mass makes an object harder to speed up, so it lowers the acceleration.", sup="It goes up 4 times"),
+         o("Doubling the mass doubles the acceleration as well.", why="More mass makes an object harder to speed up, so it lowers the acceleration.", sup="It becomes 4 times as big"),
          o("Mass has no effect on how fast it speeds up.", why="With the same force, more mass gives less acceleration.", sup="It doubles")],
         "F = m × a. Doubling F and doubling m leaves the force per kilogram, and so the acceleration, the same.",
         ["force", "mass", "acceleration"])

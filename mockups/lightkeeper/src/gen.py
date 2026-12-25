@@ -1,7 +1,7 @@
 import csv,json,random,re,os
 HERE=os.path.dirname(os.path.abspath(__file__))
 random.seed(42)
-r=[x for x in csv.DictReader(open(os.path.join(HERE,'..','..','..','data','master-spec-points.csv'),encoding='utf-8-sig')) if x['Subject']=='Physics' and x['In Double Award (4SD0)'].strip().lower().startswith('y')]
+r=[x for x in csv.DictReader(open(os.path.join(HERE,'..','..','..','data','master-spec-points.csv'),encoding='utf-8-sig')) if x['Subject']=='Physics' and x['In Double Award (4SD0)'].strip().lower().startswith('y') and x['Hub ID']!='P4.4']   # P4.4 is added below: a slip in the CSV left it out when the sample evidence was drawn
 # evidence profile per topic: list of (weight, lo, hi) ; None = no evidence
 prof={1:[(5,86,98),(4,70,84),(1,50,68)],2:[(2,72,90),(4,45,69),(2,20,38),(2,None,None)],3:[(5,85,97),(4,70,84),(1,55,69)],
 4:[(2,70,84),(3,42,66),(2,25,39),(3,None,None)],5:[(1,None,None)],6:[(3,70,88),(3,42,68),(1,28,39),(2,None,None)],
@@ -97,9 +97,9 @@ for pid,rt in [('P2.9','g'),('P6.4','a'),('P4.4','g'),('P2.16','a')]:
 # Physics-only points (4PH1 only, John 21 Dec): added after the sample evidence is drawn, so the shared points' sample data is unchanged.
 # The sample student hasn't started them (no evidence); demo students (student.js) write their own.
 for x in csv.DictReader(open(os.path.join(HERE,'..','..','..','data','master-spec-points.csv'),encoding='utf-8-sig')):
-  if x['Subject']!='Physics' or x['In Double Award (4SD0)'].strip().lower().startswith('y'):continue
+  if x['Subject']!='Physics' or (x['In Double Award (4SD0)'].strip().lower().startswith('y') and x['Hub ID']!='P4.4'):continue
   sb=re.sub(r'^\([a-z]\)\s*','',x['Sub-topic'])
-  pts.append(dict(id=x['Hub ID'],t=int(x['Topic no']),s=sb,k=x['Key idea'],m=x['What this means (student)'],o=x['Official statement'].replace('\n',' '),pr=1 if x['Practical'].strip() else 0,ma=1 if x['Maths skill'].strip() else 0,ev=None,n=0,h=[],r=None,inf=0,route='4PH1'))
+  pts.append(dict(id=x['Hub ID'],t=int(x['Topic no']),s=sb,k=x['Key idea'],m=x['What this means (student)'],o=x['Official statement'].replace('\n',' '),pr=1 if x['Practical'].strip() else 0,ma=1 if x['Maths skill'].strip() else 0,ev=None,n=0,h=[],r=None,inf=0,**({} if x['Hub ID']=='P4.4' else {'route':'4PH1'})))
 open(os.path.join(HERE,'..','data.js'),'w').write('window.LK='+json.dumps({'points':pts,'sims':SIMS,'missions':MIS,'mock':mock},separators=(',',':'),ensure_ascii=False)+';\n')
 import collections
 for t in range(1,9):

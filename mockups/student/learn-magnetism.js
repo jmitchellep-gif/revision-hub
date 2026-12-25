@@ -66,7 +66,7 @@ LEARN_TOPIC(6,[
  points:[['Coils','Two coils on an iron core'],['Coils','a.c. in the primary makes a changing magnetic field'],['Coils','The core strengthens the field and links the coils'],['Coils','A voltage is induced across the secondary coil'],['Power lines','Step-up: larger voltage, smaller current'],['Power lines','The cables heat up less, so less energy is wasted'],['Power lines','Step-down: a safer voltage for homes'],['Turns','Step-up: more turns on the secondary coil']],
  cards:[['A transformer has more turns on its secondary coil. Is it step-up or step-down?','Step-up. It increases the voltage.','','100 turns on the primary coil and 500 on the secondary make the voltage 5 times as large'],
   ['What does the iron core of a transformer do?','It strengthens the changing magnetic field and links the two coils.','“It carries the current”'],
-  ['A transformer is 100% efficient. The voltage increases. What happens to the current?','It decreases, because the power stays the same.'],
+  ['A 100% efficient transformer increases the voltage. What happens to the current?','It decreases, because the power stays the same.'],
   ['Why is electricity transmitted at a high voltage?','The current is smaller, so the cables heat up less and less energy is wasted.','','1000 W at 100 V needs 10 A, but 1000 W at 10 000 V needs only 0.1 A'],
   ['Why is a step-down transformer used before homes?','It decreases the voltage, so it is safer to use.']],
  long:[['Transformers and d.c.','Explain why a transformer does not work with a constant direct current. (3&nbsp;marks)',['A constant current gives a constant magnetic field','Induction in a transformer needs a changing magnetic field','So no voltage is induced']],

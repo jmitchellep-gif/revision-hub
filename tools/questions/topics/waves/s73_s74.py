@@ -808,7 +808,7 @@ tmcq("S74-23", "P3.28", 2, "The graph shows the traces of two sounds, P (solid l
      ["pitch", "frequency", "loudness", "amplitude"],
      graph=screen([dict(pts=ptsA, label="P"), dict(pts=ptsB, label="Q")]))
 
-typed("S74-24", "P3.28", 1, "A guitar string vibrates faster when it is tightened, so its frequency rises. Which property of the sound we hear depends on its frequency?", "One word",
+typed("S74-24", "P3.28", 1, "A guitar string vibrates faster when it is tightened, so its frequency rises. Which property of the sound does a listener hear change?", "One word",
       ["pitch", "the pitch", "its pitch", "pitch of the sound", "the pitch of the note", "how high the note is", "how high or low the note is", "how high it sounds", "how high or low it sounds"],
       ["loudness", "volume", "amplitude", "speed", "wavelength", "tone", "energy", "quality", "timbre", "loud", "loudness and pitch", "note"],
       ["Pitch", "the pitch", "pich", "pitc", "its pitch", "how high or low the note is", "the pitch of the note"],

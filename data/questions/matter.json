@@ -5478,14 +5478,14 @@
    "stem": "A cork floats on water. How can a student use a measuring cylinder of water to find the cork's volume?",
    "options": [
     {
-     "t": "Tie on a sinker; subtract the sinker's own rise from the total rise",
+     "t": "Tie on a stone; total rise minus the rise with the stone alone",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Tie on a sinker; use the total rise with both the cork and the sinker",
+     "t": "Tie on a stone; use the total rise with both the cork and the stone",
      "ok": false,
-     "why": "That rise includes the sinker's volume too. Subtract the rise with the sinker alone."
+     "why": "That rise includes the stone's volume too. Subtract the rise with the stone alone."
     },
     {
      "t": "Let it float; use the rise in the water level while it floats",
@@ -5495,10 +5495,10 @@
     {
      "t": "Let it float; double the rise in the water level while it floats",
      "ok": false,
-     "why": "You can't know that exactly half the cork is under the water. Hold it fully under with a sinker instead."
+     "why": "You can't know that exactly half the cork is under the water. Hold it fully under with a stone instead."
     }
    ],
-   "feedback": "The sinker holds the cork fully under the water. Rise with cork and sinker − rise with sinker alone = volume of the cork.",
+   "feedback": "The stone holds the cork fully under the water. Rise with cork and stone − rise with stone alone = volume of the cork.",
    "key_terms": [
     "displacement",
     "volume"
@@ -19808,7 +19808,7 @@
    "spec": "P5.18",
    "type": "mcq",
    "level": 3,
-   "stem": "The table gives the average speed of nitrogen molecules at four temperatures. 200 K: 390 m/s. 300 K: 480 m/s. 400 K: 550 m/s. 500 K: 610 m/s. Which statement describes the pattern?",
+   "stem": "The average speed of nitrogen molecules is 390 m/s at 200 K, 480 m/s at 300 K, 550 m/s at 400 K and 610 m/s at 500 K. Which statement describes the pattern?",
    "options": [
     {
      "t": "The speed rises by a smaller amount for each extra 100 K.",
@@ -20308,7 +20308,7 @@
      "why": "Change one temperature to the other scale: {tb} is {tbk}. Then compare."
     }
    ],
-   "feedback": "Put both temperatures on one scale: {tb} = {tbk}. The hotter gas has the higher average kinetic energy, so its molecules move faster on average.",
+   "feedback": "Put both temperatures on one scale: {tb} = {tbk}. If one gas is hotter, its molecules move faster on average. At the same temperature, the average speed is the same.",
    "key_terms": [
     "average speed",
     "kelvin",
@@ -25638,7 +25638,7 @@
    "spec": "P5.8",
    "type": "mcq",
    "level": 1,
-   "stem": "{th} is heated. The energy stored in it increases. What can this do?",
+   "stem": "{th} is heated. The energy stored in it increases. What effect can this extra energy have?",
    "options": [
     {
      "t": "Raise its temperature or change its state",
@@ -26019,7 +26019,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "It overcomes the forces between particles as the wax melts.",
+      "t": "Energy overcomes forces between particles as the wax melts.",
       "ok": true,
       "why": "",
       "sup": "It increases"
@@ -29491,7 +29491,7 @@
      "joules"
     ]
    },
-   "feedback": "Specific heat capacity is the energy needed to change the temperature of 1 kg of a substance by 1 °C. Examiners ignore 'heat' in place of energy. Its unit is J/kg °C: joules of energy, per kilogram, per degree Celsius.",
+   "feedback": "Specific heat capacity is the energy needed to change the temperature of 1 kg of a substance by 1 °C. Write 'energy': 'heat' on its own doesn't get the mark. Its unit is J/kg °C: joules of energy, per kilogram, per degree Celsius.",
    "key_terms": [
     "specific heat capacity",
     "energy"
@@ -32129,7 +32129,7 @@
      "ans": "900"
     },
     {
-     "th": "A beaker of water",
+     "th": "A sample of water",
      "m": "0.5",
      "mk": 0.5,
      "P": 140,
@@ -32177,7 +32177,7 @@
      "ans": "840"
     },
     {
-     "th": "A beaker of cooking oil",
+     "th": "A sample of cooking oil",
      "m": "0.3",
      "mk": 0.3,
      "P": 40,

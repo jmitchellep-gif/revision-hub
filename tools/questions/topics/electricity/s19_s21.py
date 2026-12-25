@@ -263,7 +263,7 @@ cols("S19-25", "P2.7", 3, "A heater has a warning lamp that is on only when the 
       ("Where the switch goes", [o("Next to the supply, before the circuit splits", True),
                                  o("In the heater's branch, after the circuit splits", why="Then the lamp would stay on when the heater is switched off."),
                                  o("In the lamp's branch, after the circuit splits", why="Then switching off would only turn off the lamp, not the heater.")])],
-    "Parallel means a broken lamp doesn't stop the heater, and both get the full voltage. A switch next to the battery, before the circuit splits, turns both on and off together.",
+    "Parallel means a broken lamp doesn't stop the heater, and both get the full voltage. A switch next to the supply, before the circuit splits, turns both on and off together.",
     ["parallel", "series", "switch"])
 
 mcq("S19-26", "P2.7", 3, "A string of 40 identical filament lamps, each made to work at about 6 V, is connected in series to the 230 V mains. Why are they connected in series?",
@@ -357,7 +357,7 @@ mcq("S20-07", "P2.3", 2, "An electric heater and an electric fan are both plugge
 # ---------- P2.4 power = current × voltage, and fuses ----------
 numeric("S20-10a", "P2.4", 1, "A {dev} takes a current of {I} A from a {V} V supply. What is its power?",
         "W", [{"dev": d, "I": i, "V": v, "answer": i * v, "ans": g(i * v, 6)} for d, i, v in
-              [("car headlamp", 5, 12), ("electric heater", 8, 230), ("kettle", 10, 230), ("laptop", 3, 19), ("food mixer", 2, 230)]],
+              [("car headlamp", 5, 12), ("fan heater", 8, 230), ("kettle", 10, 230), ("laptop", 3, 19), ("food mixer", 2, 230)]],
         "P = I × V\nP = {I} × {V}\nP = {ans} W", ["power", "current", "voltage"], wrong_from=["V/I", "I/V", "I+V"], band="whole numbers")
 numeric("S20-10b", "P2.4", 2, "A {P} W {dev} is connected to the {V} V mains. What current does it take?",
         "A", [{"P": p, "dev": d, "V": v, "Pn": p, "Vn": v, "answer": r6(p / v), "ans": g(p / v, 2)} for p, d, v in
@@ -377,21 +377,21 @@ numeric("S20-11", "P2.4", 3, "A small lamp takes a current of {mA} mA and has a 
 
 FUSES = "Fuses of 3 A, 5 A and 13 A are available."
 mcq("S20-12a", "P2.4", 2, "A {P} W {dev} works on the 230 V mains. " + FUSES + " Which fuse should be fitted in its plug?",
-    [o("The 3 A fuse", True), o("The 5 A fuse", why="The normal current is well under 3 A. A 5 A fuse might not melt quickly in a fault, so use the smallest rating above the normal current."),
+    [o("The 3 A fuse", True), o("The 5 A fuse", why="The normal current is under 3 A. A 5 A fuse might not melt quickly in a fault, so use the smallest rating above the normal current."),
      o("The 13 A fuse", why="A 13 A fuse would let a dangerous fault current flow without melting. Use the smallest rating above the normal current.")],
-    "Work out the normal current from P = I × V with a voltage of 230 V, then choose the smallest fuse rating a little above it.",
+    "Work out the normal current from P = I × V with a voltage of 230 V, then choose the smallest fuse rating above it. Here the normal current is less than 3 A.",
     ["fuse", "power", "current"], band="current under 3 A",
     variants=[{"P": 60, "dev": "lamp"}, {"P": 150, "dev": "television"}, {"P": 400, "dev": "fridge"}, {"P": 500, "dev": "games console"}])
 mcq("S20-12b", "P2.4", 2, "A {P} {dev} works on the 230 V mains. " + FUSES + " Which fuse should be fitted in its plug?",
     [o("The 5 A fuse", True), o("The 3 A fuse", why="This fuse is rated below the normal current. Choose the smallest available rating above the normal current."),
      o("The 13 A fuse", why="13 A is far above the normal current, so a fault current might not melt it. Use the smallest rating above the normal current.")],
-    "Work out the normal current from P = I × V with a voltage of 230 V and the power in W, then choose the smallest fuse rating a little above it.",
+    "Work out the normal current from P = I × V with a voltage of 230 V and the power in W, then choose the smallest fuse rating a little above it. Here the normal current is between 3 A and 5 A.",
     ["fuse", "power", "current"], band="current between 3 A and 5 A",
     variants=[{"P": "750 W", "dev": "bread maker"}, {"P": "1.0 kW", "dev": "toaster"}, {"P": "0.9 kW", "dev": "steam iron"}, {"P": "950 W", "dev": "coffee machine"}])
 mcq("S20-12c", "P2.4", 3, "A {P} {dev} works on the 230 V mains. " + FUSES + " Which fuse should be fitted in its plug?",
     [o("The 13 A fuse", True), o("The 5 A fuse", why="Work out the current: it is more than 5 A, so a 5 A fuse would melt in normal use."),
      o("The 3 A fuse", why="The normal current is far more than 3 A, so this fuse would melt as soon as it was switched on.")],
-    "Work out the normal current from P = I × V with a voltage of 230 V and the power in W, then choose the smallest fuse rating a little above it.",
+    "Work out the normal current from P = I × V with a voltage of 230 V and the power in W, then choose the smallest fuse rating a little above it. Here the normal current is between 5 A and 13 A.",
     ["fuse", "power", "current"], band="current between 5 A and 13 A", not_with=["S20-10"],
     variants=[{"P": "2.8 kW", "dev": "kettle"}, {"P": "1.2 kW", "dev": "hair dryer"}, {"P": "2000 W", "dev": "fan heater"}, {"P": "1.6 kW", "dev": "vacuum cleaner"}])
 
@@ -547,7 +547,7 @@ mcq("S21-04", S, 2, "A {app} has a metal case connected to the earth wire. Insid
      o("A tiny current flows to earth and the {app} keeps working.", why="The earth wire has a very low resistance, so a large current flows, and that melts the fuse.")],
     "The earth wire gives the fault current an easy path. The large fault current melts the fuse and disconnects the live supply. The fault must be repaired before the appliance is used again.",
     ["earth wire", "fuse"], not_with=["S21-13", "S21-05", "S21-12", "S21-31"],
-    variants=[{"app": "kettle"}, {"app": "toaster"}, {"app": "washing machine"}, {"app": "electric iron"}])
+    variants=[{"app": "kettle"}, {"app": "toaster"}, {"app": "washing machine"}, {"app": "steam iron"}])
 
 cols("S21-05", S, 2, "Describe the earth wire in a metal-cased appliance. Choose one answer in each column.",
      [("It is connected to", [o("The metal case", True), o("The fuse", why="The fuse is in the live wire. The earth wire connects to the metal case."),

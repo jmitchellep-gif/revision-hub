@@ -108,7 +108,7 @@ twotier("S6-92", "P1.16", 2,
            why="Friction acts along the ramp, against the motion, not with the weight. Going up it acted down the ramp; coming down it acts up the ramp.", sup="Down the ramp"),
          o("Friction acts only while something pushes the box along.",
            why="Friction acts whenever surfaces slide over each other, pushed or not. Here it acts up the ramp, against the sliding.", sup="There is no friction")],
-        "Friction is a force that opposes motion. Going up the ramp, it acts down the ramp; once the box slides back down, friction flips round and acts up the ramp.",
+        "Friction is a force that opposes motion. Going up the ramp, it acts down the ramp; once the box slides back down, friction changes direction and acts up the ramp.",
         ["friction", "opposes motion"])
 K(TWO, ["S6-21", "S6-23", "S6-84"])
 

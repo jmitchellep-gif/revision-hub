@@ -729,7 +729,7 @@ twotier("S12-06", "P1.22", 3, "A student forgets to work out extensions. She plo
          o("A curve not through the origin", why="The length goes up by the same amount for each newton, so the line is straight."),
          o("A curve through the origin", why="At zero force the spring still has its original length, and it grows by the same amount for each newton: a straight line starting above zero.")],
         "Why?",
-        [o("It has an original length, and each newton adds the same length.", True, sup="A straight line not through the origin"),
+        [o("The spring has an original length, and each newton adds the same length.", True, sup="A straight line not through the origin"),
          o("Length is directly proportional to force, just as extension is for a spring.", why="Extension is proportional to force. Length is the original length plus the extension, so it is not proportional.", sup="A straight line through the origin"),
          o("A spring gets harder to stretch as its length grows.", why="Below the limit of proportionality each extra newton gives the same extra length, so the line is straight.", sup="A curve not through the origin")],
         "Length is the original length plus the extension. The extension is proportional to force, so a length-force graph is straight but starts at the original length, not at zero.",
@@ -855,7 +855,7 @@ twotier("S12-16", "P1.23", 2, "The graph shows how the extension of a rubber ban
         [o("The line is curved, so the extension is not proportional to the force.", True, sup="No"),
          o("The line starts at the origin, so the extension is proportional to the force.", why="Starting at the origin isn't enough: the line must also be straight.", sup="Yes"),
          o("The extension keeps increasing whenever the force increases.", why="Increasing together isn't the same as proportional. The extension per newton must stay the same, and here it doesn't.", sup="Yes"),
-         o("Above 4 N, the extension goes up by the same amount for each newton.", why="Read the graph: from 4 N to 5 N it rises about 4 cm, from 6 N to 7 N only about 1 cm. The line still curves.", sup="Only above 4 N")],
+         o("Above 4 N, the extension goes up by the same amount for each newton.", why="Read the graph: from 4 N to 5 N it rises about 4.5 cm, from 6 N to 7 N only about 1 cm. The line still curves.", sup="Only above 4 N")],
         "Hooke's law needs a straight line through the origin (extension proportional to force). A rubber band's graph is curved, so it doesn't obey Hooke's law.",
         ["Hooke's law", "force-extension graph"],
         graph=dict(kind="line", xlabel="force in N", ylabel="extension in cm", xmax=8, ymax=25, xstep=1, ystep=5, lines=[dict(pts=RB)]), not_with=["S12-09"])
@@ -1098,5 +1098,5 @@ spot("S12-64", "P1.22", 2, "A student hangs a 300 g mass on a spring. g = 10 N/k
       o("= 0.3 ÷ 10", why="Weight = mass × g: multiply. Changing 300 g to 0.3 kg was right."),
       o("= 3 × 10", why="300 g ÷ 1000 = 0.3 kg, not 3 kg."),
       o("= 3 ÷ 10", why="Two slips: 300 g is 0.3 kg, and weight = mass × g.")],
-     "Mass must be in kg: 300 g = 0.3 kg.\nW = m × g\nW = 0.3 × 10\nW = 3 N\nA sense check: 3000 N would be the weight of a small car's load.",
+     "Mass must be in kg: 300 g = 0.3 kg.\nW = m × g\nW = 0.3 × 10\nW = 3 N\nA sense check: 3000 N is the weight of 300 kg, not 300 g.",
      ["weight", "mass"], carried=[3], practice=True)

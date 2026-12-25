@@ -326,7 +326,7 @@ typed("S76-15", "P5.9", 2,
       not_with=["S76-13", "S76-14", "S76-17", "S76-18"], model="It pulls them apart")
 
 # ---------------- P5.8 heating changes the energy stored: temperature rise or change of state ----------------
-mcq("S76-16", "P5.8", 1, "{th} is heated. The energy stored in it increases. What can this do?",
+mcq("S76-16", "P5.8", 1, "{th} is heated. The energy stored in it increases. What effect can this extra energy have?",
     [o("Raise its temperature or change its state", True),
      o("Raise its temperature but never change its state", why="Heating can also change the state: at its melting or boiling point the energy goes into changing the state, not raising the temperature."),
      o("Make its particles bigger or change its state", why="Particles don't get bigger when they are heated. Below its melting or boiling point the energy raises the temperature: the particles move faster on average."),
@@ -905,8 +905,8 @@ v = []
 # Every variant: a 40 °C rise over 600 s, end points on small-square lines (2 °C), mass never 1 kg (so leaving out m can't give the answer).
 # Tolerance: one small square (2 °C) on either end reading changes c by up to c × 2/38. The engine takes a per-variant
 # absolute tolerance only through tol.abs_from_tmax, so "tmax" here holds that tolerance in J/kg °C (it is not printed).
-for th, m, P, T1, T2, ts in [("An aluminium block", 0.5, 30, 20, 60, 600), ("A beaker of water", 0.5, 140, 18, 58, 600), ("An iron block", 2, 60, 22, 62, 600),
-                             ("A brick", 0.5, 28, 16, 56, 600), ("A beaker of cooking oil", 0.3, 40, 24, 64, 600), ("An aluminium block", 2, 120, 18, 58, 600)]:
+for th, m, P, T1, T2, ts in [("An aluminium block", 0.5, 30, 20, 60, 600), ("A sample of water", 0.5, 140, 18, 58, 600), ("An iron block", 2, 60, 22, 62, 600),
+                             ("A brick", 0.5, 28, 16, 56, 600), ("A sample of cooking oil", 0.3, 40, 24, 64, 600), ("An aluminium block", 2, 120, 18, 58, 600)]:
     c = _sf3(r6(P * ts / (m * (T2 - T1))))
     v.append({"th": th, "m": _n(m), "mk": m, "P": P, "T1": T1, "T2": T2, "t": ts, "answer": c, "tmax": round(c * 2 / (T2 - T1 - 2) + 0.05, 1),
               "Pw": str(P), "tsec": str(ts), "Qs": _n(P * ts), "dTs": str(T2 - T1), "ans": fa(c)})

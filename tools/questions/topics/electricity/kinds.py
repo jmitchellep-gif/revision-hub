@@ -304,7 +304,7 @@ K(MISC, ["S17-01", "S17-02", "S17-10", "S17-12", "S17-14", "S17-18", "S17-19", "
 
 twotier("S17-83", "P2.11", 2,
         "An LDR and a thermistor sit side by side in a dark, cold room. The heating is switched on, but the lights stay off.",
-        "Whose resistance changes?",
+        "Which component's resistance changes?",
         [o("The thermistor only", True),
          o("The LDR only", why="The light level hasn't changed, so the LDR's resistance stays the same. The temperature has changed."),
          o("Both of the two", why="The LDR responds to light, and the light level hasn't changed. Only the thermistor responds to the warmth."),

@@ -637,11 +637,11 @@ mcq("S38-16", "P5.4", 2, "A student repeats her density measurement several time
     ["mean", "anomalous result", "random error"], not_with=["S38-05"])
 
 mcq("S38-17", "P5.4", 3, "A cork floats on water. How can a student use a measuring cylinder of water to find the cork's volume?",
-    [o("Tie on a sinker; subtract the sinker's own rise from the total rise", True),
-     o("Tie on a sinker; use the total rise with both the cork and the sinker", why="That rise includes the sinker's volume too. Subtract the rise with the sinker alone."),
+    [o("Tie on a stone; total rise minus the rise with the stone alone", True),
+     o("Tie on a stone; use the total rise with both the cork and the stone", why="That rise includes the stone's volume too. Subtract the rise with the stone alone."),
      o("Let it float; use the rise in the water level while it floats", why="A floating cork is only partly under the water, so the rise is less than its volume."),
-     o("Let it float; double the rise in the water level while it floats", why="You can't know that exactly half the cork is under the water. Hold it fully under with a sinker instead.")],
-    "The sinker holds the cork fully under the water. Rise with cork and sinker − rise with sinker alone = volume of the cork.",
+     o("Let it float; double the rise in the water level while it floats", why="You can't know that exactly half the cork is under the water. Hold it fully under with a stone instead.")],
+    "The stone holds the cork fully under the water. Rise with cork and stone − rise with stone alone = volume of the cork.",
     ["displacement", "volume"])
 
 mcq("S38-18", "P5.4", 1, "A student puts an empty beaker on a balance and presses the zero (tare) button. She then pours 100 cm³ of oil into the beaker. What does the balance now show?",

@@ -161,7 +161,7 @@ twotier("S80-05", "P8.11", 2, "{s} has an absolute magnitude of about {m}. The S
         variants=[{"s": "Rigel", "m": "−7.8"}, {"s": "Betelgeuse", "m": "−5.9"}, {"s": "Deneb", "m": "−8.4"}, {"s": "Spica", "m": "−3.5"}],
         not_with=["S80-11", "S80-12"])
 
-mcq("S80-06", "P8.11", 2, "Astronomers compare stars using absolute magnitude, not how bright the stars look from the Earth. What does this take out of the comparison?",
+mcq("S80-06", "P8.11", 2, "Astronomers compare stars using absolute magnitude, not how bright the stars look from the Earth. Which differences does this remove from the comparison?",
     [o("Differences in the stars' distances", True),
      o("Differences in the stars' temperatures", why="A hotter star gives out more light, so temperature still affects absolute magnitude. What absolute magnitude takes out is distance."),
      o("Differences in the stars' sizes", why="A larger star gives out more light, so size still affects absolute magnitude. What absolute magnitude takes out is distance."),
@@ -634,14 +634,14 @@ mcq("S81-06", "P8.15", 3, "A star moves in a circular orbit around a companion. 
     "The red-shift is largest where the star is moving away from us fastest: where its motion points directly away from the Earth. At the nearest and furthest points it moves sideways, with no shift.",
     ["red-shift"], not_with=["S81-04"])
 
-mcq("S81-07", "P8.15", 2, "A {veh} sounds its {sound} at a steady frequency as it passes a person standing by the road. How does the frequency the person hears change?",
+mcq("S81-07", "P8.15", 2, "{veh} sounds its {sound} at a steady frequency as it passes a person standing nearby. How does the frequency the person hears compare with the frequency given out?",
     [o("Higher than given out as it comes closer, then lower as it moves away", True),
      o("Lower than given out as it comes closer, then the same as it moves away", why="Waves from a source moving towards you are squashed: higher frequency. Moving away stretches them: lower frequency."),
      o("Higher than given out as it comes closer, then the same as it moves away", why="Moving away also changes the frequency: it stretches the waves, so the frequency is lower."),
      o("Lower than given out as it comes closer, then higher as it moves away", why="That is the wrong way round. Coming closer squashes the waves: higher frequency. Moving away stretches them: lower frequency.")],
     "A source moving towards you squashes its waves (higher frequency); moving away stretches them (lower frequency). Light from galaxies behaves the same way.",
     ["frequency", "wavelength"],
-    variants=[{"veh": "train", "sound": "horn"}, {"veh": "police car", "sound": "siren"}, {"veh": "ambulance", "sound": "siren"}])
+    variants=[{"veh": "A train", "sound": "horn"}, {"veh": "A police car", "sound": "siren"}, {"veh": "An ambulance", "sound": "siren"}])
 
 multi("S81-08", "P8.15", 2, "Which observations show that a galaxy is moving away from the Earth? Choose all that apply.",
       [o("Lines in its spectrum are at longer wavelengths than in a laboratory.", True),
@@ -1305,7 +1305,7 @@ spot("S82-23", "P8.18", 3, "A student explains why red-shift is evidence for the
       "So long ago, everything started from a single point."], 2,
      [o("So almost all distant galaxies are moving away from each other: the universe is expanding.", True),
       o("So almost all distant galaxies are moving away from each other: the Milky Way is the centre.", why="If every galaxy is moving away from every other, no galaxy is the centre, not even ours. An observer in any galaxy sees the same."),
-      o("So almost all distant galaxies are moving away from the Sun: the universe is expanding.", why="The Sun is not a centre either. Galaxies are moving away from each other, as seen from any galaxy."),
+      o("So almost all distant galaxies are moving away from the Sun only: the universe is expanding.", why="The Sun is not a centre either. Galaxies are moving away from each other, as seen from any galaxy."),
       o("So almost all distant galaxies are moving away from the Milky Way: it is the centre.", why="No galaxy is the centre: an observer in any galaxy would see the others moving away.")],
      "Almost all distant galaxies are moving away from each other, not from a centre at the Earth. That means the universe is expanding, so long ago everything was at a single point.",
      ["red-shift", "expanding", "Big Bang"], not_with=["S82-19", "S82-20", "S82-21", "S82-25"])

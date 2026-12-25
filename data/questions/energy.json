@@ -17,9 +17,9 @@
    "physics_only": false
   },
   "P4.4": {
-   "key_idea": "Select and use efficiency = useful ÷ total",
+   "key_idea": "Select and use efficiency = useful ÷ total, with both as energy outputs. Multiply by 100 for a percentage.",
    "official": "know and use the relationship between efficiency, useful energy output and total energy output:\nefficiency = (useful energy output ÷ total energy output) × 100%",
-   "physics_only": true
+   "physics_only": false
   },
   "P4.5": {
    "key_idea": "Explain energy transfers in devices and draw Sankey diagrams.",
@@ -3007,8 +3007,7 @@
     "fix"
    ],
    "source": "original",
-   "band": "useful and total given",
-   "route": "4PH1"
+   "band": "useful and total given"
   },
   {
    "id": "S31-01b",
@@ -3092,8 +3091,7 @@
     "fix"
    ],
    "source": "original",
-   "band": "kJ or MJ to convert",
-   "route": "4PH1"
+   "band": "kJ or MJ to convert"
   },
   {
    "id": "S31-01c",
@@ -3177,8 +3175,7 @@
     "fix"
    ],
    "source": "original",
-   "band": "wasted energy given",
-   "route": "4PH1"
+   "band": "wasted energy given"
   },
   {
    "id": "S31-02",
@@ -3281,8 +3278,7 @@
     "check",
     "fix"
    ],
-   "source": "original",
-   "route": "4PH1"
+   "source": "original"
   },
   {
    "id": "S31-03a",
@@ -3361,8 +3357,7 @@
     "fix"
    ],
    "source": "original",
-   "band": "efficiency as a decimal",
-   "route": "4PH1"
+   "band": "efficiency as a decimal"
   },
   {
    "id": "S31-03b",
@@ -3442,8 +3437,7 @@
     "fix"
    ],
    "source": "original",
-   "band": "efficiency as a percentage",
-   "route": "4PH1"
+   "band": "efficiency as a percentage"
   },
   {
    "id": "S31-03c",
@@ -3528,8 +3522,7 @@
     "fix"
    ],
    "source": "original",
-   "band": "find the wasted energy",
-   "route": "4PH1"
+   "band": "find the wasted energy"
   },
   {
    "id": "S31-04",
@@ -3640,8 +3633,7 @@
     "check",
     "fix"
    ],
-   "source": "original",
-   "route": "4PH1"
+   "source": "original"
   },
   {
    "id": "S31-05",
@@ -3749,8 +3741,7 @@
     "check",
     "fix"
    ],
-   "source": "original",
-   "route": "4PH1"
+   "source": "original"
   },
   {
    "id": "S31-06",
@@ -3836,8 +3827,7 @@
     "check",
     "fix"
    ],
-   "source": "original",
-   "route": "4PH1"
+   "source": "original"
   },
   {
    "id": "S31-07",
@@ -3895,12 +3885,12 @@
      {
       "t": "A spinning motor makes extra energy, so its output can be larger.",
       "ok": false,
-      "why": "A motor can't make energy. It only transfers the energy it is supplied with, so its useful output must be less than the 450 J supplied.",
+      "why": "A motor can't make energy. It only transfers the energy it is supplied with, so its useful output can't be more than the 450 J supplied.",
       "sup": "The motor is creating energy"
      }
     ]
    },
-   "feedback": "Energy can't be created, so the useful output is always less than the energy supplied and efficiency is always less than 100%. An answer over 100% means a mistake: here, a wrong reading.",
+   "feedback": "Energy can't be created, so the useful output is never more than the energy supplied and efficiency is never more than 100%. An answer over 100% means a mistake: here, a wrong reading.",
    "key_terms": [
     "efficiency",
     "conservation of energy"
@@ -3909,8 +3899,7 @@
     "check",
     "fix"
    ],
-   "source": "original",
-   "route": "4PH1"
+   "source": "original"
   },
   {
    "id": "S31-08",
@@ -3977,8 +3966,7 @@
     "check",
     "fix"
    ],
-   "source": "original",
-   "route": "4PH1"
+   "source": "original"
   },
   {
    "id": "S31-09",
@@ -4025,8 +4013,7 @@
     "check",
     "fix"
    ],
-   "source": "original",
-   "route": "4PH1"
+   "source": "original"
   },
   {
    "id": "S31-10",
@@ -4078,8 +4065,7 @@
     "check",
     "fix"
    ],
-   "source": "original",
-   "route": "4PH1"
+   "source": "original"
   },
   {
    "id": "S31-61",
@@ -4132,8 +4118,7 @@
    "carried": [
     3
    ],
-   "source": "original",
-   "route": "4PH1"
+   "source": "original"
   },
   {
    "id": "S31-62",
@@ -4188,8 +4173,7 @@
    "not_with": [
     "S31-03"
    ],
-   "source": "original",
-   "route": "4PH1"
+   "source": "original"
   },
   {
    "id": "S31-81",
@@ -4236,8 +4220,7 @@
     "S31-09",
     "S31-10",
     "S31-62"
-   ],
-   "route": "4PH1"
+   ]
   },
   {
    "id": "S31-82",
@@ -4302,8 +4285,7 @@
     "S31-61",
     "S31-62",
     "S31-81"
-   ],
-   "route": "4PH1"
+   ]
   },
   {
    "id": "S31-11",
@@ -5467,6 +5449,33 @@
     [
      "zero",
      "particles"
+    ],
+    [
+     "lack",
+     "particles"
+    ],
+    [
+     "absence",
+     "particles"
+    ],
+    [
+     "arent",
+     "any",
+     "particles"
+    ],
+    [
+     "doesnt",
+     "any",
+     "particles"
+    ],
+    [
+     "doesnt",
+     "contain",
+     "particles"
+    ],
+    [
+     "particles",
+     "needed"
     ],
     [
      "empty"
@@ -7581,7 +7590,7 @@
    "spec": "P4.9",
    "type": "numeric",
    "level": 2,
-   "stem": "A student repeats the conduction test four times with a {metal} rod. The pin falls after {t1} s, {t2} s, {t3} s and {t4} s. One result is anomalous. Calculate the mean time, leaving out the anomalous result.",
+   "stem": "A student repeats the conduction test four times with a rod made of {metal}. The pin falls after {t1} s, {t2} s, {t3} s and {t4} s. One result is anomalous. Calculate the mean time, leaving out the anomalous result.",
    "unit": {
     "show": "s"
    },
@@ -8089,12 +8098,12 @@
     {
      "t": "Shiny black",
      "ok": false,
-     "why": "Shiny helps, but a dark colour still absorbs and emits a lot of infrared. Shiny white is the poorest absorber and emitter."
+     "why": "Shiny helps, but a dark colour still absorbs and emits a lot of infrared. Shiny white is the poorest absorber and emitter, and the best reflector."
     },
     {
      "t": "Matt white",
      "ok": false,
-     "why": "White helps, but a matt surface absorbs and emits more than a shiny one. Shiny white is the poorest absorber and emitter."
+     "why": "White helps, but a matt surface absorbs and emits more than a shiny one. Shiny white is the poorest absorber and emitter, and the best reflector."
     }
    ],
    "feedback": "Shiny, light surfaces are the worst absorbers and emitters of infrared, and the best reflectors. Matt black is the opposite.",
@@ -8403,7 +8412,7 @@
      "why": "A good emitter would transfer more energy, not less. Shiny surfaces are poor emitters, which is why they help."
     }
    ],
-   "feedback": "Work out which way energy flows first: from hotter to colder. The shiny surface is on the hotter side of the gap, so it loses energy by emitting infrared. A shiny surface is a poor emitter, so less energy is transferred.",
+   "feedback": "Work out which way energy flows first: from hotter to colder. The shiny surface is on the hotter side, so it loses energy by emitting infrared. A shiny surface is a poor emitter, so less energy is transferred.",
    "key_terms": [
     "emitter",
     "absorber",
@@ -8446,7 +8455,7 @@
      "why": ""
     },
     {
-     "t": "White conducts less heat into the building than black.",
+     "t": "White conducts less heat to the inside than black does.",
      "ok": false,
      "why": "Energy arrives from the Sun as infrared radiation. White helps because it reflects most of it instead of absorbing it."
     },
@@ -9157,7 +9166,7 @@
      "s": "On a sunny day, a black car warms up faster than a white car parked next to it."
     },
     {
-     "s": "A black plastic water butt in a sunny garden warms the water inside faster than a white one."
+     "s": "A black plastic water tank in a sunny garden warms the water inside faster than a white one."
     },
     {
      "s": "A black rubbish bag left in strong sunshine warms up faster than a white one."
@@ -11482,7 +11491,7 @@
      "ans": "120"
     },
     {
-     "txt": "A winch does 18 kJ of work pulling a car 120 m onto a trailer.",
+     "txt": "A winch does 18 kJ of work pulling a sledge 120 m up a slope.",
      "W": 18,
      "Wk": 1000,
      "d": 120,
@@ -11521,7 +11530,7 @@
      "ans": "250"
     },
     {
-     "txt": "A motor does 36 kJ of work pulling a cable car 400 m.",
+     "txt": "A motor does 36 kJ of work pulling a small cart 400 m.",
      "W": 36,
      "Wk": 1000,
      "d": 400,
@@ -13115,7 +13124,7 @@
      "ans": "50"
     },
     {
-     "txt": "A car has 90 kJ in its kinetic store. Its brakes give a steady force that stops it in 45 m.",
+     "txt": "A car has 90 kJ in its kinetic store. Its brakes give a steady friction force that stops it in 45 m.",
      "E": 90,
      "Ek": 1000,
      "d": 45,
@@ -13135,7 +13144,7 @@
      "ans": "30"
     },
     {
-     "txt": "A cyclist and bike have 6.4 kJ in their kinetic store. The brakes give a steady force that stops them in 80 m.",
+     "txt": "A cyclist and bike have 6.4 kJ in their kinetic store. The brakes give a steady friction force that stops them in 80 m.",
      "E": 6.4,
      "Ek": 1000,
      "d": 80,
@@ -13270,7 +13279,7 @@
    "spec": "P4.12",
    "type": "numeric",
    "level": 2,
-   "stem": "A motor raises a {obj} at a steady speed. The {obj}'s gravitational potential energy increases by {Es}. How much work does the motor's lifting force do on the {obj}?",
+   "stem": "A motor raises a {obj} at a steady speed. The gravitational potential energy of the {obj} increases by {Es}. How much work does the motor's lifting force do on the {obj}?",
    "unit": {
     "show": "J"
    },
@@ -16371,6 +16380,9 @@
     "speed squared",
     "velocity squared",
     "the speed",
+    "its speed",
+    "speed (velocity)",
+    "speed or velocity",
     "v"
    ],
    "reject": [
@@ -17957,12 +17969,12 @@
      {
       "t": "h = 6.4 × (0.20 × 10)",
       "ok": false,
-      "why": "In line 4, h is multiplied by 0.20 × 10, so divide by it, don't multiply."
+      "why": "In line 5, h is multiplied by 0.20 × 10, so divide by it, don't multiply."
      },
      {
       "t": "h = 6.4 ÷ (0.20 ÷ 10)",
       "ok": false,
-      "why": "Line 4 has 0.20 × 10, the ball's weight of 2.0 N, not 0.20 ÷ 10. So h = 6.4 ÷ (0.20 × 10)."
+      "why": "Line 5 has 0.20 × 10, the ball's weight of 2.0 N, not 0.20 ÷ 10. So h = 6.4 ÷ (0.20 × 10)."
      },
      {
       "t": "h = 6.4 × (0.20 ÷ 10)",
@@ -18242,6 +18254,10 @@
     "how quickly energy is transferred",
     "work done divided by time taken",
     "energy transferred divided by time",
+    "energy transferred / time",
+    "energy transferred / time taken",
+    "work done / time",
+    "work done / time taken",
     "joules transferred per second",
     "joules transferred each second",
     "joules of energy per second",
@@ -20543,7 +20559,7 @@
      "xA": "210"
     }
    ],
-   "feedback": "{cv}The work done lifting the load is its gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Wd} J\nP = W ÷ t\nP = {Wd} ÷ {tss}\nP = {xA} W",
+   "feedback": "{cv}The work done is the gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Wd} J\nP = W ÷ t\nP = {Wd} ÷ {tss}\nP = {xA} W",
    "key_terms": [
     "power",
     "work done",
@@ -20701,7 +20717,7 @@
      "xA": "240"
     }
    ],
-   "feedback": "{cv}The work done lifting the load is its gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Wd} J\nP = W ÷ t\nP = {Wd} ÷ {tss}\nP = {xA} W",
+   "feedback": "{cv}The work done is the gain in gravitational potential energy.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Wd} J\nP = W ÷ t\nP = {Wd} ÷ {tss}\nP = {xA} W",
    "key_terms": [
     "power",
     "work done",

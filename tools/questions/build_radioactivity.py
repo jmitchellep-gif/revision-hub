@@ -590,7 +590,7 @@ add(id="S55-15", star=S, spec="P7.13", type="numeric", level=2,
     key_terms=["half-life"])
 
 v = []
-for R0, B, T, n in [(340, 20, 2, 1), (500, 20, 3, 2), (980, 20, 5, 3), (430, 30, 4, 2), (1625, 25, 1, 4), (680, 40, 6, 3)]:
+for R0, B, T, n in [(340, 20, 2, 1), (500, 20, 3, 2), (980, 20, 5, 3), (430, 30, 4, 2), (1625, 25, 2, 4), (680, 40, 6, 3)]:
     v.append({"R0": R0, "B": B, "T": T, "t": n * T, "answer": (R0 - B) / 2 ** n + B})
 add(id="S55-16", star=S, spec="P7.13", type="numeric", level=3,
     stem="A Geiger-Müller counter near a source reads {R0} counts per minute. The background count rate is {B} counts per minute. The source has a half-life of {T} hours. What will the counter read after {t} hours?",

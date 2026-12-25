@@ -126,7 +126,7 @@ spot("S42-28", "P5.17", 3, "A gas at 47 °C is cooled by 100 K. A student works 
 
 # ---------------- P5.18 temperature and average speed ----------------
 mcq("S43-21", "P5.18", 3,
-    "The table gives the average speed of nitrogen molecules at four temperatures. 200 K: 390 m/s. 300 K: 480 m/s. 400 K: 550 m/s. 500 K: 610 m/s. Which statement describes the pattern?",
+    "The average speed of nitrogen molecules is 390 m/s at 200 K, 480 m/s at 300 K, 550 m/s at 400 K and 610 m/s at 500 K. Which statement describes the pattern?",
     [o("The speed rises by a smaller amount for each extra 100 K.", True),
      o("The speed rises in proportion to the kelvin temperature.", why="From 200 K to 400 K the temperature doubles, but the speed only goes from 390 m/s to 550 m/s. It is the average kinetic energy that is proportional to the kelvin temperature."),
      o("The speed rises by the same amount for every 100 K.", why="The rises are 90, 70 and 60 m/s: each 100 K adds less than the one before."),
@@ -188,7 +188,7 @@ v = [{"ta": "290 K", "tb": "20 °C", "k": "Flask Y", "d1": "Flask X", "d2": "The
 mcq("S43-25", "P5.18", 2, "Two sealed flasks hold the same gas. Flask X is at {ta}. Flask Y is at {tb}. In which flask do the molecules move faster on average?",
     [o("{k}", True), o("{d1}", why="{w1}"), o("{d2}", why="{w2}"),
      o("You can't tell, as the scales differ", why="Change one temperature to the other scale: {tb} is {tbk}. Then compare.")],
-    "Put both temperatures on one scale: {tb} = {tbk}. The hotter gas has the higher average kinetic energy, so its molecules move faster on average.",
+    "Put both temperatures on one scale: {tb} = {tbk}. If one gas is hotter, its molecules move faster on average. At the same temperature, the average speed is the same.",
     ["average speed", "kelvin", "temperature"], variants=v)
 
 # ---------------- P5.19 kelvin temperature proportional to average kinetic energy ----------------

@@ -560,9 +560,9 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         return typed('S1.18-calc', 'Work out ⟦' + num(a) + ' ' + op + ' ' + num(b) + '⟧. Give it to ' + n + ' significant figures.', '', sf(x, n), [['answer', num(+x.toPrecision(7))], ['answer', t]], { key: 'sc' + a + b, exact: t });
       },
       data(r) { return fixed(r, 'S1.18-data', [
-        ['Data: 4.20 V, 0.340 A. Calculator: 12.352941 Ω. What do you write?', [['12.4 Ω'], ['12 Ω', 'That is only 2 significant figures; the data have 3'], ['12.352941 Ω', 'Far more figures than the data can support'], ['12.35 Ω', 'That is 4 significant figures; the data have 3']]],
-        ['Data: 2.5 kg, 3.0 m/s². Calculator: 7.5 N. What do you write?', [['7.5 N'], ['7.50 N', 'That adds a figure the data don\'t have'], ['8 N', 'That rounds away a figure the data do have'], ['7 N', 'That is rounded down, and to 1 figure']]],
-        ['Data: 1.75 m, 0.80 s. Calculator: 2.1875 m/s. What do you write?', [['2.2 m/s'], ['2.1875 m/s', 'Far more figures than the data can support'], ['2.19 m/s', 'The least precise value, 0.80 s, has 2 significant figures'], ['2 m/s', 'That is 1 figure: the data have at least 2']]]]); }
+        ['Data: 4.20 V, 0.340 A. Calculator: 12.352941 Ω. How should you write the answer?', [['12.4 Ω'], ['12 Ω', 'That is only 2 significant figures; the data have 3'], ['12.352941 Ω', 'Far more figures than the data can support'], ['12.35 Ω', 'That is 4 significant figures; the data have 3']]],
+        ['Data: 2.5 kg, 3.0 m/s². Calculator: 7.5 N. How should you write the answer?', [['7.5 N'], ['7.50 N', 'That adds a figure the data don\'t have'], ['8 N', 'That rounds away a figure the data do have'], ['7 N', 'That is rounded down, and to 1 figure']]],
+        ['Data: 1.75 m, 0.80 s. Calculator: 2.1875 m/s. How should you write the answer?', [['2.2 m/s'], ['2.1875 m/s', 'Far more figures than the data can support'], ['2.19 m/s', 'The least precise value, 0.80 s, has 2 significant figures'], ['2 m/s', 'That is 1 figure: the data have at least 2']]]]); }
     }
   };
 

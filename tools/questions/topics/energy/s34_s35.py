@@ -109,10 +109,10 @@ for txt, W, Wk, d, dk, b in [
         ("A steady pull does 1500 J of work moving a cart 60 m.", 1500, 1, 60, 1, 0),
         ("A steady push does 84 J of work sliding a chair 3.5 m.", 84, 1, 3.5, 1, 0),
         ("A steady pull does 4.2 kJ of work dragging a log 35 m.", 4.2, 1000, 35, 1, 1),
-        ("A winch does 18 kJ of work pulling a car 120 m onto a trailer.", 18, 1000, 120, 1, 1),
+        ("A winch does 18 kJ of work pulling a sledge 120 m up a slope.", 18, 1000, 120, 1, 1),
         ("A crane's cable does 2.4 kJ of work raising a load 8.0 m at a steady speed.", 2.4, 1000, 8, 1, 1),
         ("A horse does 7.5 kJ of work pulling a plough 30 m.", 7.5, 1000, 30, 1, 1),
-        ("A motor does 36 kJ of work pulling a cable car 400 m.", 36, 1000, 400, 1, 1),
+        ("A motor does 36 kJ of work pulling a small cart 400 m.", 36, 1000, 400, 1, 1),
         ("A steady pull does 1.6 kJ of work dragging a crate 64 m.", 1.6, 1000, 64, 1, 1),
         ("A locomotive's driving force does 12 MJ of work moving a train 1.5 km.", 12, 1e6, 1.5, 1000, 2),
         ("A tug boat's pull does 4.5 MJ of work towing a barge 3.0 km.", 4.5, 1e6, 3, 1000, 2),
@@ -363,9 +363,9 @@ v = []
 for txt, E, Ek, d in [("A sledge has 1200 J in its kinetic store. A steady friction force stops it in 30 m.", 1200, 1, 30),
                       ("A loaded trolley has 2.4 kJ in its kinetic store. A steady friction force stops it in 16 m.", 2.4, 1000, 16),
                       ("A skater has 450 J in her kinetic store. A steady friction force stops her in 9.0 m.", 450, 1, 9),
-                      ("A car has 90 kJ in its kinetic store. Its brakes give a steady force that stops it in 45 m.", 90, 1000, 45),
+                      ("A car has 90 kJ in its kinetic store. Its brakes give a steady friction force that stops it in 45 m.", 90, 1000, 45),
                       ("A puck has 36 J in its kinetic store. A steady friction force stops it in 1.2 m.", 36, 1, 1.2),
-                      ("A cyclist and bike have 6.4 kJ in their kinetic store. The brakes give a steady force that stops them in 80 m.", 6.4, 1000, 80)]:
+                      ("A cyclist and bike have 6.4 kJ in their kinetic store. The brakes give a steady friction force that stops them in 80 m.", 6.4, 1000, 80)]:
     import re as _re
     v.append({"txt": txt, "E": E, "Ek": Ek, "d": d, "answer": r6(E * Ek / d), "EJ": gp(E * Ek), "d0": _re.search(r"in ([\d.]+) m", txt).group(1), "ans": fa(E * Ek / d)})
 numeric("S34-16", "P4.12", 3, "{txt} Calculate the size of the friction force.", "N", v,
@@ -397,7 +397,7 @@ for E, Ek, Es, obj in [(3.6, 1000, "3.6 kJ", "load"), (750, 1, "750 J", "bucket 
                        (240, 1, "240 J", "box of books"), (12, 1000, "12 kJ", "steel beam")]:
     v.append({"E": E, "Ek": Ek, "Es": Es, "obj": obj, "answer": r6(E * Ek), "ans": fa(E * Ek)})
 numeric("S34-20", "P4.12", 2,
-        "A motor raises a {obj} at a steady speed. The {obj}'s gravitational potential energy increases by {Es}. How much work does the motor's lifting force do on the {obj}?",
+        "A motor raises a {obj} at a steady speed. The gravitational potential energy of the {obj} increases by {Es}. How much work does the motor's lifting force do on the {obj}?",
         "J", v,
         "Work done = energy transferred.",
         ["work done", "energy transferred", "gravitational potential energy"], wrong_from=["E", "E*Ek/2", "E*Ek*10", "E*Ek*2", "E*Ek/10"])
@@ -833,8 +833,8 @@ spot("S35-62", "P4.13", 2, "A 2.0 kg bag is lifted 85 cm onto a table. Take g = 
 spot("S35-63", "P4.15", 3, "A 0.20 kg ball is thrown straight up at 8.0 m/s. Air resistance can be ignored. Take g = 10 N/kg. A student calculates how high it rises.",
      ["KE = ½ × m × v²", "= 0.5 × 0.20 × 8.0²", "= 6.4 J", "GPE = m × g × h", "6.4 = 0.20 × 10 × h", "h = 6.4 ÷ 0.20", "h = 32 m"], 5,
      [o("h = 6.4 ÷ (0.20 × 10)", True),
-      o("h = 6.4 × (0.20 × 10)", why="In line 4, h is multiplied by 0.20 × 10, so divide by it, don't multiply."),
-      o("h = 6.4 ÷ (0.20 ÷ 10)", why="Line 4 has 0.20 × 10, the ball's weight of 2.0 N, not 0.20 ÷ 10. So h = 6.4 ÷ (0.20 × 10)."),
+      o("h = 6.4 × (0.20 × 10)", why="In line 5, h is multiplied by 0.20 × 10, so divide by it, don't multiply."),
+      o("h = 6.4 ÷ (0.20 ÷ 10)", why="Line 5 has 0.20 × 10, the ball's weight of 2.0 N, not 0.20 ÷ 10. So h = 6.4 ÷ (0.20 × 10)."),
       o("h = 6.4 × (0.20 ÷ 10)", why="Two slips: h is multiplied by 0.20 × 10, so divide, and keep 0.20 × 10, not 0.20 ÷ 10.")],
      "Lines 1 to 5 are right: at the top all the KE has become GPE. Divide both sides by 0.20 × 10.\n6.4 = 0.20 × 10 × h\nh = 6.4 ÷ (0.20 × 10)\nh = 3.2 m",
      ["conservation of energy", "gravitational potential energy"], carried=[6], practice=True)

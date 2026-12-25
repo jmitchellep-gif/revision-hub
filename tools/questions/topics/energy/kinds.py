@@ -383,7 +383,7 @@ K(SCORE, ["S30-03", "S30-28", "S34-13", "S34-14", "S34-81"])
 typed("S35-81", "P4.14", 1,
       "Complete the sentence. The kinetic energy of an object depends on its mass and its ________.",
       "One word",
-      ["speed", "velocity", "speed squared", "velocity squared", "the speed", "v"],
+      ["speed", "velocity", "speed squared", "velocity squared", "the speed", "its speed", "speed (velocity)", "speed or velocity", "v"],
       ["height", "weight", "acceleration", "momentum", "force", "distance", "direction", "energy"],
       ["speed", "Speed.", "velocity", "speeed"],
       ["height", "weight", "acceleration", "momentum"],

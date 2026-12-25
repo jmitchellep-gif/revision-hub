@@ -191,8 +191,8 @@ typed("S64-12", "P8.8", 1, "A star's colour depends on one property of its surfa
       accept_if=[["temperature"], ["temp"], ["how", "hot"]], reject_words=["not", "mass", "size", "distance"],
       not_with=["S64-11", "S64-05"])
 
-v = [{"tool": "a steel bar in a furnace"}, {"tool": "an iron poker in a fire"}, {"tool": "the thin wire inside an old-style filament lamp as the current is turned up"}]
-mcq("S64-07", "P8.8", 2, "As {tool} gets hotter, its glow changes from dull red to orange, then yellow, then white. Stars follow the same pattern. "
+v = [{"tool": "a steel bar in a furnace"}, {"tool": "an iron poker in a fire"}, {"tool": "the thin wire inside an old-style filament lamp"}]
+mcq("S64-07", "P8.8", 2, "As {tool} gets hotter, its glow changes from dull red to orange, then yellow, then white. Stars follow the same pattern, but the hottest stars go one colour further. "
     "Three stars are white, blue and yellow. Which has the hottest surface?",
     [o("The blue star", True),
      o("The white star", why="White-hot metal is very hot, but stars can be hotter still. The hottest stars glow blue, so blue is hotter than white."),
@@ -308,7 +308,7 @@ typed("S64-19", "P8.8", 1, "{b} is a blue star. Is its surface hotter or cooler 
       variants=v, not_with=["S64-02", "S64-03", "S64-14"])
 
 v = [{"r": "Betelgeuse"}, {"r": "Antares"}, {"r": "Proxima Centauri"}, {"r": "Mu Cephei"}]
-typed("S64-20", "P8.8", 2, "{r} is a red star. What does its colour tell you about its surface? Answer in a few words.", "A short phrase",
+typed("S64-20", "P8.8", 2, "{r} is a red star. What does its colour tell you about how hot its surface is? Answer in a few words.", "A short phrase",
       ["it is cool", "cool", "cooler", "relatively cool", "it has a cool surface", "low temperature", "low surface temperature", "it is cooler",
        "it is one of the coolest stars", "its surface is cool", "cooler than other stars", "lower temperature", "coolest", "colder",
        "it is relatively cool", "it is cooler than the sun", "not very hot", "cool surface", "the surface is cool", "the surface is not very hot", "its surface is not very hot", "it is not as hot as other stars", "not as hot as other stars",
@@ -352,7 +352,7 @@ typed("S64-20", "P8.8", 2, "{r} is a red star. What does its colour tell you abo
       accept_if=[["cool"], ["cooler"], ["coolest"], ["colder"], ["low", "temperature"], ["lower", "temperature"], ["low", "temp"], ["lower", "temp"],
                  ["not", "very", "hot"], ["cold"]],
       reject_words=["hot", "hotter", "hottest", "high", "higher", "big", "bright"],
-      variants=v, not_with=["S64-02", "S64-13", "S64-26"], model="It is cool")
+      variants=v, not_with=["S64-02", "S64-13", "S64-26", "S64-11", "S64-12"], model="It is cool")
 
 mcq("S64-22", "P8.8", 2, "The Sun, a yellow star, has a surface temperature of about 5800 K. The surface of another star cools from about 6000 K to about 3500 K. How does its colour change?",
     [o("From yellow to red", True),
@@ -584,7 +584,7 @@ cols("S65-11", "P8.9", 2, "When the Sun becomes a red giant, how will its surfac
       ("Brightness", [o("Increases", True),
                       o("Stays the same", why="The star becomes hugely larger, so it gives out far more light."),
                       o("Decreases", why="The surface is cooler, but it is so much larger that the star gives out far more light.")])],
-     "As a red giant the Sun will be much larger, with a cooler surface. Its huge size means it will give out far more light. Examiners found far fewer candidates knew both changes.",
+     "As a red giant the Sun will be much larger, with a cooler surface. Its huge size means it will give out far more light. In the exam, many students knew only one of these two changes.",
      ["red giant", "surface temperature"], not_with=["S65-09", "S65-10", "S65-02"], scale=True)
 
 typed("S65-12", "P8.9", 1, "Stars form in clouds of dust and gas in space. What is the name for one of these clouds?", "One word",

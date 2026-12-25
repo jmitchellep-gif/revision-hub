@@ -186,9 +186,9 @@ v = [{"obj": "our solar system", "Obj": "Our solar system"}, {"obj": "the Earth"
      {"obj": "the Moon", "Obj": "The Moon"}, {"obj": "Halley's Comet", "Obj": "Halley's Comet"}]
 mcq("S60-08", "P8.2", 1, "Where is {obj}?",
     [o("In the Milky Way galaxy", True),
-     o("In the Andromeda galaxy", why="Andromeda is a different galaxy. {Obj} is in the Milky Way, like the rest of our solar system."),
+     o("In the Andromeda galaxy", why="Andromeda is a different galaxy. {Obj} is in the Milky Way galaxy."),
      o("At the centre of the universe", why="Nothing marks a centre of the universe: the Milky Way is just one of billions of galaxies. {Obj} is in the Milky Way."),
-     o("In the space between galaxies", why="{Obj} is part of our solar system, which is inside the Milky Way galaxy.")],
+     o("In the space between galaxies", why="{Obj} is not between galaxies: it is inside one, the Milky Way.")],
     "Our solar system, with the Sun, the Earth and the other planets, is in the Milky Way galaxy.",
     ["Milky Way", "solar system", "galaxy"], variants=v, not_with=['S60-03', 'S60-18', 'S60-11', 'S60-24', 'S60-30'])
 
@@ -609,10 +609,10 @@ v = [{"c1": "more mass, the same radius", "c2": "the same mass, a larger radius"
       "c3w": "The number of moons doesn't set g at a planet's surface."}]
 cols("S61-07", "P8.3", 2, "Planet Q is compared with planet P in three ways. Each time, how does g at the surface of Q compare with g at the surface of P? Choose one answer in each column.",
      [("Q has {c1}", [o("Smaller", why="More mass makes g bigger, and so does a smaller radius (the surface is closer to the centre). Neither makes it smaller."),
-                    o("The same", why="g depends on the planet's mass and radius, and one of them has changed in a way that makes g bigger."),
+                    o("The same", why="g depends on the planet's mass and radius, and the change here makes g bigger."),
                     o("Bigger", True)]),
       ("Q has {c2}", [o("Smaller", True),
-                    o("The same", why="g depends on the planet's mass and radius, and one of them has changed in a way that makes g smaller."),
+                    o("The same", why="g depends on the planet's mass and radius, and the change here makes g smaller."),
                     o("Bigger", why="Less mass makes g smaller, and so does a larger radius (the surface is further from the centre). Neither makes it bigger.")]),
       ("Q has {c3}", [o("Smaller", why="{c3w} With the same mass and radius, g is the same."),
                     o("The same", True),
@@ -698,9 +698,9 @@ v = [{"which": "smallest", "where": "surface", "list": "the Earth 10 N/kg, Venus
       "k": "Neptune", "a": "The Earth", "b": "Venus", "c": "Uranus", "ga": "10", "gb": "8.9", "gc": "8.7", "gk": "11"}]
 mcq("S61-14", "P8.3", 1, "The gravitational field strength at the {where} of four bodies is: {list}. Where would a 1 kg mass have the {which} weight?",
     [o("{k}", True),
-     o("{a}", why="There a 1 kg mass weighs {ga} N. At {k}, g = {gk} N/kg, so 1 kg weighs {gk} N: the {which} weight."),
-     o("{b}", why="There a 1 kg mass weighs {gb} N. At {k}, g = {gk} N/kg, so 1 kg weighs {gk} N: the {which} weight."),
-     o("{c}", why="There a 1 kg mass weighs {gc} N. At {k}, g = {gk} N/kg, so 1 kg weighs {gk} N: the {which} weight.")],
+     o("{a}", why="There a 1 kg mass weighs {ga} N. {k} has g = {gk} N/kg, so there it weighs {gk} N: the {which} weight."),
+     o("{b}", why="There a 1 kg mass weighs {gb} N. {k} has g = {gk} N/kg, so there it weighs {gk} N: the {which} weight."),
+     o("{c}", why="There a 1 kg mass weighs {gc} N. {k} has g = {gk} N/kg, so there it weighs {gk} N: the {which} weight.")],
     "Weight = mass × g, so a 1 kg mass weighs g newtons. The {which} g gives the {which} weight.",
     ["weight", "gravitational field strength"], variants=v, not_with=["S61-03"])
 
@@ -1105,7 +1105,7 @@ mcq("S62-13", "P8.5", 1, "Where in its orbit does {c} move {w}?",
     "A comet speeds up as it moves towards the Sun and slows down as it moves away. It is fastest at its closest point and slowest at its furthest point.",
     ["comet", "orbit", "speed"], variants=v, not_with=["S62-14", "S62-20"])
 
-v = [{"c": "Halley's Comet"}, {"c": "Comet Encke"}, {"c": "a comet"}]
+v = [{"c": "Halley's Comet"}, {"c": "Comet Encke"}, {"c": "A comet"}]
 twotier("S62-14", "P8.5", 2, "{c} is at the point in its orbit furthest from the Sun. It starts to move back towards the Sun.",
         "What happens to its speed as it moves towards the Sun?",
         [o("It increases", True),

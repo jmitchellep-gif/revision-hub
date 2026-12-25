@@ -26,7 +26,7 @@ twotier("S76-51", "P5.8", 2, "A sample of solid candle wax is heated at a steady
          o("It stays the same", why="The heater is still supplying energy, and it is stored in the wax even though the temperature isn't rising."),
          o("It decreases", why="The heater is supplying energy to the wax, so the energy stored can't fall.")],
         "Why?",
-        [o("It overcomes the forces between particles as the wax melts.", True, sup="It increases"),
+        [o("Energy overcomes forces between particles as the wax melts.", True, sup="It increases"),
          o("The temperature isn't rising, so no energy is being stored.", why="Temperature only shows the particles' kinetic energy. While the wax melts, the energy is used to overcome the forces between the particles.", sup="It stays the same"),
          o("Energy leaves the wax as fast as the heater supplies it.", why="If that were so, the temperature would not rise again afterwards. It stays at 55 °C because the wax is melting.", sup="It stays the same"),
          o("The wax gives out energy as it turns into a liquid.", why="Melting takes in energy. The wax would give energy out when it freezes.", sup="It decreases")],

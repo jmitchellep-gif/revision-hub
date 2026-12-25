@@ -27,7 +27,7 @@ sp("S51-62", "P7.3", 2, "A student explains why [[12|6|X]] and [[14|6|X]] are is
     o("So the second nucleus has two more electrons.", why="Electrons are outside the nucleus and are not counted in the mass number. The extra 2 is neutrons."),
     o("So the second nucleus has one more proton and one more neutron.", why="Both have atomic number 6, so both have 6 protons. All of the extra 2 in the mass number is neutrons."),
     o("So the second nucleus has two more charges.", why="Both have 6 protons, so both nuclei have the same charge. The extra mass number is neutrons, which have no charge.")],
-   "Same atomic number, so the same number of protons (6). The mass number is 2 more, so the second nucleus has two more neutrons.", ["isotope", "neutron"], carried=[3])
+   "Same atomic number, so the same number of protons (6). The mass number is 2 more, so the second nucleus has two more neutrons.", ["isotope", "neutron"])
 sp("S51-63", "P7.2", 2, "A student describes an atom of carbon-12.",
    ["The nucleus is tiny compared with the whole atom.", "The nucleus contains protons and electrons.", "The nucleus is positively charged.", "Most of the atom's mass is in the nucleus."], 1,
    [o("The nucleus contains protons and neutrons.", True), o("The nucleus contains electrons and neutrons.", why="Electrons are outside the nucleus."),
@@ -215,7 +215,7 @@ sp("S58-61", "P7.21", 2, "A student explains the parts of a reactor.",
     o("The moderator's main job is to split U-235 nuclei.", why="Neutrons split U-235 nuclei. The moderator slows those neutrons so they are absorbed.")],
    "Moderator slows neutrons; control rods absorb them.", ["moderator", "control rods"])
 sp("S58-62", "P7.21", 2, "A student explains how to slow the reaction down.",
-   ["The reactor is too hot, so fewer fissions are needed each second.", "So the control rods are raised out of the core.", "Then they absorb more neutrons.", "Fewer fissions happen each second."], 1,
+   ["The reactor is too hot, so fewer fissions are needed each second.", "So the control rods are raised out of the core.", "Then they absorb fewer neutrons.", "So more fissions happen each second."], 1,
    [o("So the control rods are lowered into the core.", True), o("So the control rods are left where they are.", why="Then they absorb no more neutrons than before, so the rate doesn't fall."),
     o("So the coolant is pumped round more slowly.", why="Slower coolant carries less heat away, so the core gets hotter. Lowering the control rods is what reduces the fissions."),
     o("So the control rods are pulled out halfway.", why="Raising them at all means they absorb fewer neutrons, so there are more fissions.")],

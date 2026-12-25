@@ -279,7 +279,7 @@ cols("S1-16", "P1.13", 2, "A ball hits a wall at 8 m/s and bounces straight back
      "Speed is 8 m/s before and after. Velocity includes direction, and the direction reversed, so the velocity changed.",
      ["speed", "velocity", "vector"], not_with=["S1-11", "S1-12"])
 
-multi("S1-15", "P1.13", 3, "A lift carrying the same passengers moves up at a steady 2 m/s. Later it moves down at a steady 2 m/s. Which of these are the same while it moves up as while it moves down? Choose all that apply.",
+multi("S1-15", "P1.13", 3, "A lift carrying the same passengers moves up at a steady 2 m/s. Later it moves down at a steady 2 m/s. Which of these are the same on the way up and on the way down? Choose all that apply.",
       [o("Its speed", True), o("Its mass", True), o("Its weight", True),
        o("Its velocity", why="The lift moves up one time and down the other. Velocity includes direction, so the velocities are different."),
        o("Its direction of motion", why="The lift moves up one time and down the other.")],
@@ -613,7 +613,7 @@ mcq("S2-22", "P1.5", 2, "A student times a trolley between two marks with a stop
     "A person may start and stop a stopwatch late, and the two delays can differ, making the measured time too long or too short. Light gates connected to a timer start and stop automatically.",
     ["light gate", "reaction time", "practical"], not_with=["S2-21"])
 
-cols("S2-23", "P1.5", 2, "A student wants to find out whether a toy car is faster at the bottom of a ramp when the ramp is higher. Choose one answer in each column.",
+cols("S2-23", "P1.5", 2, "A student wants to find out whether a toy car is faster at the bottom of a ramp when the ramp is higher. What is each variable in her investigation? Choose one answer in each column.",
      [("Independent variable", [o("The height of the ramp", True), o("The speed at the bottom", why="The speed is what she measures, so it is the dependent variable."),
                                 o("The mass of the car", why="The mass of the car should be kept the same: a control variable."),
                                 o("The time taken to roll down", why="The total time to roll down may change with ramp height, but it is not the quantity she deliberately changes.")]),
@@ -774,9 +774,9 @@ for k, a, b, c, pts in [("20 s to 30 s", "0 s to 10 s", "10 s to 20 s", "30 s to
     v.append(d)
 mcq("S3-05", "P1.3", 1, "The graph shows a jogger's run. Between which times was the jogger stationary?",
     [o("{k}", True),
-     o("{a}", why="Between {a} the line slopes upwards, so the distance from the start is increasing: the jogger is moving."),
-     o("{b}", why="Between {b} the line slopes upwards, even if only gently, so the jogger is still moving."),
-     o("{c}", why="Between {c} the line slopes upwards, so the jogger is moving. Stationary means a horizontal line.")],
+     o("{a}", why="From {a} the line slopes upwards, so the distance from the start is increasing: the jogger is moving."),
+     o("{b}", why="From {b} the line slopes upwards, even if only gently, so the jogger is still moving."),
+     o("{c}", why="From {c} the line slopes upwards, so the jogger is moving. Stationary means a horizontal line.")],
     "Stationary means the distance isn't changing: a horizontal line on a distance-time graph. A gentle slope is a low speed, not stopped.",
     ["stationary", "distance-time graph"], variants=v, not_with=["S3-06"],
     graph=G([[0, 0], [10, "{y1}"], [20, "{y2}"], [30, "{y3}"], [40, "{y4}"]], 40, 10, 150, 50))
@@ -827,7 +827,7 @@ twotier("S3-09", "P1.3", 2, "The graph shows a car pulling away from traffic lig
         ["gradient", "speed", "distance-time graph"], not_with=["S3-13", "S3-18"],
         graph=G([[t, t * t] for t in range(11)], 10, 2, 100, 20))
 
-cols("S3-10", "P1.3", 2, "The graph shows the motion of two cars, P and Q. Choose one answer in each column.",
+cols("S3-10", "P1.3", 2, "The graph shows the motion of two cars, P and Q. How is each car moving? Choose one answer in each column.",
      [("Car P", [o("Constant speed", True), o("Speeding up", why="P's line is straight, so its gradient (speed) doesn't change."),
                  o("Slowing down", why="P's line is straight, so its gradient (speed) doesn't change."), o("Stationary", why="P's distance keeps increasing, so it is moving.")]),
       ("Car Q", [o("Slowing down", True), o("Speeding up", why="Q's line gets less steep, so its speed is decreasing."),

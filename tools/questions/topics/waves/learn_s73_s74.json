@@ -46,7 +46,7 @@
    "Amplitude = squares from the middle line to the top of a wave × the vertical scale (for example mV per square)."
   ],
   "ex": {
-   "q": "The top of each wave is 4 squares above the middle line. The vertical scale is 5 mV per square. What is the amplitude?",
+   "q": "On an oscilloscope screen, the top of each wave is 4 squares above the middle line. The vertical scale is 5 mV per square. What is the amplitude?",
    "steps": [
     "Amplitude = 4 × 5",
     " = 20 mV"

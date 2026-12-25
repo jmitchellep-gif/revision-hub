@@ -829,7 +829,7 @@ function checkAct(a, el){
   if(a === 'next' || a === 'skip'){ if(a === 'skip') c.first = false; (c.res = c.res || [])[c.i] = c.solved && c.first; (c.res2 = c.res2 || [])[c.i] = c.solved && !c.first && !c.revealed; c.i++; if(c.i < c.set.length) startQ(); else finishRound(c, false); renderControls(); renderPlay(); return; }
   if(a === 'dd'){ checkDD(c, q); return; }
   let ok = false, msg = q.hint || 'Have another look and try again.';
-  if(a === 'submit'){ if(q.a.test(app.sim, 0, c) === true){ solveQ(); } else { c.first = false; c.fb = q.a.wrong ? q.a.wrong(app.sim) : (q.hint || 'Not yet. Check your answer and try again.'); c.card = 'no'; blip(260,.15,.05,'triangle'); renderCheck(); } return; }
+  if(a === 'submit'){ if(q.a.test(app.sim, 0, c) === true){ solveQ(); } else { c.first = false; const sw = q.a.wrong || q.wrong, sm = sw && sw(app.sim); c.fb = typeof sm === 'string' ? sm : (q.hint || 'Not yet. Check your answer and try again.'); c.card = 'no'; blip(260,.15,.05,'triangle'); renderCheck(); } return; }
   if((a === 'mc' || a === 'num' || a === 'nums') && q.a.gate && !q.a.gate(app.sim)){ c.hint = (typeof q.a.gateMsg === 'function' ? q.a.gateMsg(app.sim) : q.a.gateMsg) || 'Use the simulation first.'; renderCheck(); return; }
   if(a === 'mc'){ const i = +el.dataset.i; ok = i === q.a.c; if(!ok){ c.wrong.push(i); if(q.a.w && q.a.w[i]) msg = q.a.w[i]; } }
   if(a === 'num'){ const v = readNum('cbIn'); if(isNaN(v)){ c.hint = numAsk('cbIn'); renderCheck(); return; }

@@ -3132,7 +3132,7 @@
      "y40": 1.2
     }
    ],
-   "feedback": "Amplitude is the greatest distance a point moves from its rest position: from the rest height to the top of a crest. The height of a crest above the floor is not the amplitude, and crest to trough is twice the amplitude.",
+   "feedback": "Amplitude is the greatest distance a point moves from its rest position: from the rest height to the top of a crest. The height of a crest above the floor or sea bed is not the amplitude, and crest to trough is twice the amplitude.",
    "key_terms": [
     "amplitude",
     "rest position",
@@ -17488,7 +17488,7 @@
    "level": 3,
    "stem": "Surgical gloves are sealed in packets, packed into thick cardboard boxes, then sterilised through the box. A student suggests shining a strong ultraviolet lamp on the boxes instead of using gamma rays.",
    "tier1": {
-    "q": "Would ultraviolet sterilise the gloves as well?",
+    "q": "Would ultraviolet sterilise the gloves inside the boxes?",
     "options": [
      {
       "t": "No",
@@ -17781,7 +17781,11 @@
     "internal heating of tissue",
     "heats the inside of your body",
     "they heat up your organs",
-    "they heat the water in your body"
+    "they heat the water in your body",
+    "heats tissue under the skin",
+    "heats tissue below the skin",
+    "heats tissue beneath the skin",
+    "heats the body under the skin"
    ],
    "reject": [
     "burns",
@@ -24783,7 +24787,7 @@
     "= sin 30° ÷ sin 19°",
     "= 1.54",
     "At 60°, the ray bends more, so the refractive index of the glass is bigger than 1.54.",
-    "So at 60°, the angle of refraction is well below 34°."
+    "So at 60°, the ray bends more than n = 1.54 predicts."
    ],
    "wrong": 3,
    "fix": {
@@ -38240,7 +38244,7 @@
    "spec": "P3.28",
    "type": "typed",
    "level": 1,
-   "stem": "A guitar string vibrates faster when it is tightened, so its frequency rises. Which property of the sound we hear depends on its frequency?",
+   "stem": "A guitar string vibrates faster when it is tightened, so its frequency rises. Which property of the sound does a listener hear change?",
    "answer_hint": "One word",
    "accept": [
     "pitch",
