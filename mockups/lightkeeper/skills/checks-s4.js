@@ -103,10 +103,10 @@
       missing(r) { return from(r, 'S4.2-missing', [
         ['It scored 1 of 2. What is missing?', [['The same force acts, so the pressure is bigger'], ['The pressure is bigger under the point', 'That repeats the question'], ['The nail is sharp and made of steel', 'That does not explain the pressure'], ['The nail is pushed into the wood using a hammer', 'That does not explain the pressure']],
           [Q('Explain why the pressure under a pointed nail is higher than under a flat one.', 2), A('The point has a smaller area.')]],
-        ['It scored 1 of 2. What is missing?', [['So the braking force is smaller'], ['So the stopping distance is longer', 'That repeats the question'], ['The stopping distance is longer', 'That repeats the question'], ['Ice is water that has frozen', 'True, but it does not explain the distance']],
+        ['It scored 1 of 2. What is missing?', [['So the braking force is smaller'], ['So the stopping distance is longer', 'That repeats the question'], ['The road is covered in ice', 'The question already says that'], ['Ice is water that has frozen', 'True, but it does not explain the distance']],
           [Q('Explain why a car takes further to stop on an icy road.', 2), A('There is less friction.')]],
         ['It scored 1 of 2. What is missing?', [['So the current in the circuit is smaller'], ['The second bulb is the same type as the first bulb', 'That does not explain the brightness'], ['The bulbs are now dimmer than before', 'That repeats the question'], ['So each bulb uses up some current', 'Current is not used up']],
-          [Q('A second bulb is added in series. Explain why the bulbs are dimmer.', 2), A('The total resistance is bigger.')]],
+          [Q('A second bulb is added in series. Explain why the bulbs are dimmer.', 2), A('The total resistance is bigger.')], 'resist-current'],
         ['It scored 1 of 2. What is missing?', [['It is now bigger than her weight'], ['She slows down when the parachute opens', 'That repeats the question'], ['It acts upwards on her', 'True, but it does not explain the slowing'], ['The parachute is made of nylon', 'That does not explain the slowing']],
           [Q('Explain why a skydiver slows down when her parachute opens.', 2), A('The air resistance increases.')]]
       ]); }
@@ -171,7 +171,7 @@
       linked(r) { return from(r, 'S4.4-linked', [
         ['Which answer links its ideas?', [['The fields interact, so there is a force on the wire'], ['The current is switched on, so the wire moves', 'It only repeats the question'], ['There is a current in the wire and a magnet near it', 'Two facts with no link between them'], ['Motors use magnets and a current to make things move', 'No link between the ideas']], [Q('A wire is between the poles of a magnet. Explain why it moves when a current flows.', 2)], 'motor'],
         ['Which answer links its ideas?', [['Air resistance is now bigger than weight, so she slows'], ['The parachute opens, so the skydiver slows down', 'It only repeats the question'], ['The parachute is big. The skydiver is heavy.', 'Two facts with no link between them'], ['There is air resistance on her and there is her weight', 'Two facts with no link between them']], [Q('Explain why opening a parachute slows a skydiver down.', 2)]],
-        ['Which answer links its ideas?', [['The resistance is larger, so the current is smaller'], ['The wire is longer, so the reading is smaller', 'It only repeats the question'], ['The wire is longer. The current is smaller.', 'Two facts with no link between them'], ['A longer wire has a resistance and also a current in it', 'No link between the ideas']], [Q('Explain why a longer wire gives a smaller current.', 2)]],
+        ['Which answer links its ideas?', [['The resistance is larger, so the current is smaller'], ['The wire is longer, so the reading is smaller', 'It only repeats the question'], ['The wire is longer. The current is smaller.', 'Two facts with no link between them'], ['A longer wire has a resistance and also a current in it', 'No link between the ideas']], [Q('Explain why a longer wire gives a smaller current.', 2)], 'bulbs'],
         ['Which word links two ideas into an explanation?', [['so'], ['also', 'Also adds a fact, but gives no reason'], ['and', 'And joins facts, but gives no reason'], ['then', 'Then gives an order, not a reason']]],
         ['Which answer links its ideas?', [['Her reaction time is longer, so the car goes further before braking'], ['The driver is tired, so the car takes longer to stop', 'It only repeats the question'], ['She is tired. Her reactions are slower. The car stops later.', 'Three facts with no link between them'], ['Tired drivers are slow and so the car is slow', 'The car is not slower: it travels further before braking']], [Q('Explain why a tired driver has a longer stopping distance.', 2)], 'driver']
       ]); },
@@ -374,7 +374,7 @@
       count(r) { return count(r, 'S4.9-count', [
         ['What happens to the water as it is heated?', 1, 'The temperature of the water increases as the time increases.', 0, 'Every word is exact: no vague words'],
         ['Explain why the stone sinks in water.', 1, 'The stone is heavier than the water, so it sinks.', 1, 'Only "heavier" is vague: compare densities', 'density'],
-        ['A bigger force is put on the spring. What happens?', 1, 'The extension of the spring thing increases a lot.', 2, '"Thing" and "a lot": say the extension increases', 'spring-ext'],
+        ['A bigger force is put on the spring. What happens?', 1, 'The extension of the spring thing increases a lot.', 2, '"Thing" and "a lot": name the spring and the change', 'spring-ext'],
         ['What happens when the voltage increases?', 1, 'The current in the wire increases as the voltage increases.', 0, 'Every word is exact: no vague words']
       ], 'How many vague words or phrases are in this answer?'); }
     }
