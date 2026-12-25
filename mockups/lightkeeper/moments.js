@@ -70,6 +70,7 @@
 .qk cite{display:block;margin-top:12px;font:600 var(--fs-small) var(--font-body);font-style:normal;color:var(--mut)}
 .qk .foot{display:flex;gap:10px;align-items:center;padding:14px 24px 20px}
 .qk .foot .done{margin-left:auto}
+body:has(.qk-ov) .lkd-pill{display:none}
 @media (prefers-reduced-motion: reduce){.qk-ov,.qk{transition:none}}`;
   function card(id, o) {
     o = o || {}; const Q = quote(id), m = M.find(x => x.id === id); if (!Q) { if (o.onDone) o.onDone(); return null; }
@@ -90,7 +91,7 @@
     q('.qk-done').onclick = () => close(o.onDone);
     ov.addEventListener('click', e => { if (e.target === ov) close(o.onDone); });
     if (q('.qk-again')) q('.qk-again').onclick = () => close(() => { location.href = o.again; });
-    if (q('.qk-play')) q('.qk-play').onclick = () => { window.LK_PBD.show({ faint: true, onDone: () => q('.qk-play').focus() }); };
+    if (q('.qk-play')) q('.qk-play').onclick = () => { try { localStorage.setItem('lk-sound', 'on'); } catch (e) {} window.LK_PBD.show({ faint: true, onDone: () => q('.qk-play').focus() }); };
     requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('in')));
     setTimeout(() => (q('.qk-play') || q('.qk-done')).focus({ preventScroll: true }), 300);
     return { close: () => close(o.onDone) };

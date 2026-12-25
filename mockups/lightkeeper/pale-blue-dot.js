@@ -54,7 +54,7 @@ const css=`.pbd-ov{position:fixed;inset:0;z-index:200;background:#000;opacity:0;
 @media (max-width:820px){.pbd-ov .words{top:76px}.pbd-ov .cue{font-size:21px}.pbd-ov .aud{right:12px;top:12px}}
 @media (max-height:760px){.pbd-ov .words{top:72px}.pbd-ov .cap{bottom:3vh;padding:14px 20px 12px}}
 body:has(.pbd-ov) .lkd-pill{display:none}
-.pbd-ov.faint .pic{opacity:.35}
+.pbd-ov.faint .pic{opacity:.35}.pbd-ov.faint .sk{display:none}
 @media (prefers-reduced-motion:reduce){.pbd-ov,.pbd-ov .words,.pbd-ov .cap,.pbd-ov .cue{transition:none}.pbd-ov .pic{animation:none}}`;
 const SVG=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const PLAY='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
@@ -103,10 +103,10 @@ function show(opts){
  const done=()=>close(opts.onDone),skip=()=>close(opts.onSkip||opts.onDone);
  const key=e=>{const fo=o.querySelector(".full.on");
   if(e.key==="Escape"){e.stopImmediatePropagation();e.preventDefault();fo?shutP():done()}
-  else if(e.key==="Tab"){e.preventDefault();const f=(fo?[fo.querySelector(".done")]:[pv,nx,pp,sk,fl,ab,go]).filter(b=>b&&!b.disabled);let i=f.indexOf(document.activeElement);i=(i+(e.shiftKey?-1:1)+f.length)%f.length;f[i<0?0:i].focus()}
+  else if(e.key==="Tab"){e.preventDefault();const f=(fo?[fo.querySelector(".done")]:[pv,nx,pp,sk,fl,ab,go]).filter(b=>b&&!b.disabled&&b.offsetParent!==null);let i=f.indexOf(document.activeElement);i=(i+(e.shiftKey?-1:1)+f.length)%f.length;f[i<0?0:i].focus()}
   else if(!fo&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();jump(k+(e.key==="ArrowRight"?1:-1))}};
  go.onclick=done;sk.onclick=skip;addEventListener("keydown",key,true);
- requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("in")));setTimeout(()=>go.focus(),400);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("in")));setTimeout(()=>(opts.faint&&pp?pp:go).focus(),400);
  return {close:done};
 }
 window.LK_PBD={show,cues:CUES,paras:PARAS,audio:AUDIO,start:START,end:END,times:TIMES};

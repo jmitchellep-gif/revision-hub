@@ -81,6 +81,9 @@ body{background:#07060a}
 .cview7{position:fixed;inset:var(--nav) 0 0 0;z-index:40;display:none;background:radial-gradient(ellipse at 50% 0%,#3a2618,#140c08 70%);padding:66px 40px 22px}
 .cview7.open{display:flex;flex-direction:column;gap:12px}
 .cview7 h2{position:absolute;left:50%;top:16px;transform:translateX(-50%);margin:0;font-size:1.5rem}
+.cgrid{flex:2.2;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.cgrid .shelf7{min-height:0}.cgrid .it{height:auto;flex:1 1 0;max-width:76px;aspect-ratio:3/4}
+.shelf7 h3 span{color:var(--mut);letter-spacing:0;text-transform:none;font-weight:700;margin-left:6px}
+.it.got{display:grid;place-items:center;border:2px solid var(--edge2);border-radius:8px;background:var(--panel-solid)}
 .cview7 .cnt{position:absolute;right:24px;top:22px;color:#d9c3a0;font-weight:700;font-size:14px}
 .shelf7{flex:1;min-height:0;display:flex;flex-direction:column}
 .shelf7 h3{margin:0 0 4px 6px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:#d9c3a0}
@@ -141,7 +144,7 @@ body{background:#07060a}
 <div class="ui" id="ui"><header class="top6" id="top"></header><section class="lcol" id="lcol"></section><section class="ppan" id="ppan" aria-label="Topics"></section><section class="strip7" id="strip" aria-label="At a glance"></section></div>
 <div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
-<script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
 {
 const {esc,ic}=HK;
@@ -211,13 +214,23 @@ function render(){const st=HK.story;if(!st){location.replace(LK_STUDENT.offURL()
 /* collection and tools behind the bookshelf (made-up earned items) */
 /* same shelf order as books.js: the i-th book earned is book-open.html?b=i */
 const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["all-systems-red","All Systems Red"],["the-martian","The Martian"],["we-are-legion","We Are Legion (We Are Bob)"],["enders-game","Ender's Game"],["hpmor","Harry Potter and the Methods of Rationality"],["foundation","Prelude to Foundation"],["northern-lights","Northern Lights"]];
-function coll(){/* artefact found with an arm's first lit star, book earned when every star is lit (LK_RULES in artefacts.js) */
- const HA=window.LK_ARMS&&LK_ARMS(LK_RULES.book),nb=HA?HA.length:HK.TOPICS.filter(t=>LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.book)).length,MOS=window.LK_MOMENTS?LK_MOMENTS.list():[],nm=MOS.filter(m=>m.got).length,arts=HK.TOPICS.map((t,i)=>({t,f:ART[i],got:LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact)}));
- return `<button class="btn back" data-door="close">${ic("back",18)}${EARTH?"Back to Earth":"Back to the room"}</button><h2>Collection and tools</h2><span class="cnt">${nb} of 8 books · ${arts.filter(a=>a.got).length} of 8 artefacts · ${nm} of 8 moments</span>
+function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Build the story, rewards and artefacts"): an artefact with a topic's
+ first lit star, a space image when every star in a topic is lit, a book when every one is Main-sequence, rocketry from the core skills.
+ Each set shows its earned slots, then "?" (its need is the hover name); the next need is beside the shelf name. Moments come from moments.js. */
+ const SL=window.LK_SLOTS||[],has=x=>window.LK_EARNED?!!LK_EARNED(x):false,MOS=window.LK_MOMENTS?LK_MOMENTS.list():[];
+ const BOOKN={};BOOKS.forEach(([f,t],i)=>BOOKN[i+1]=[f,t]);
+ const slot=(x,first)=>{if(has(x)){
+   if(x.set==="book"){const [f,t]=BOOKN[x.n];return `<button class="it" data-go="${x.href}" title="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`}
+   if(x.set==="artefact")return `<button class="it art" data-go="${x.href}" title="${esc(HK.TOPICS[x.t-1].short)}"><img src="${x.img}" alt="${esc(HK.TOPICS[x.t-1].short)} artefact"></button>`;
+   return `<button class="it got" data-item="${esc(x.name)}" title="${esc(x.name)}">${x.img?`<img src="${x.img}" alt="${esc(x.name)}">`:ic(x.set==="rocketry"?"skills":"map",22)}</button>`}
+  return `<span class="it lock" title="${esc(x.need)}">?</span>`};
+ const shelf=(set,name)=>{const xs=SL.filter(x=>x.set===set);let nx=true;const n=xs.filter(has).length,nx1=xs.find(x=>!has(x));
+  return `<div class="shelf7"><h3>${name} <span>${n} of ${xs.length}${nx1?" · Next: "+esc(nx1.need):""}</span></h3><div class="row">${xs.map(x=>{const g=has(x),f=!g&&nx;if(f)nx=false;return slot(x,f)}).join("")}</div></div>`};
+ const nm=MOS.filter(m=>m.got).length;
+ return `<button class="btn back" data-door="close">${ic("back",18)}${EARTH?"Back to Earth":"Back to the room"}</button><h2>Collection and tools</h2>
  <div class="shelf7" style="flex:.8"><h3>Tools</h3><div class="row">${[["calc","Calculator","Fractions, powers and roots as written"],["paper","Equations","Pearson's list, words and symbols"],["book","Specification","Every point, with your ratings"]].map(([i,n,d],k)=>`<button class="it tool" data-tool-open="${k}">${ic(i,26)}${n}<span>${d}</span></button>`).join("")}</div></div>
- <div class="shelf7"><h3>Books</h3><div class="row">${BOOKS.map(([f,t],i)=>i<nb?`<button class="it" data-go="book-open.html?b=${i}" title="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`:`<span class="it lock">${i===nb?"Next: light every star on an arm":"?"}</span>`).join("")}</div></div>
- <div class="shelf7"><h3>Artefacts</h3><div class="row">${arts.map(a=>a.got?`<button class="it art" data-go="artefact.html?a=${a.f}" title="${esc(a.t.short)}"><img src="img/artefacts/${a.f}.png" alt="${esc(a.t.short)} artefact"></button>`:`<span class="it lock">${esc(LK_RULE_WORDS(LK_RULES.artefact,a.t.short))}</span>`).join("")}</div></div>
- <div class="shelf7"><h3>Moments</h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock">${esc(m.earn)}</span>`).join("")}</div></div>`}
+ <div class="cgrid">${shelf("book","Books")}${shelf("artefact","Artefacts")}${shelf("image","Space images")}${shelf("rocketry","Rocketry")}</div>
+ <div class="shelf7"><h3>Moments <span>${nm} of ${MOS.length}${(m=>m?" · Next: "+esc(m.earn):"")(MOS.find(m=>!m.got))}</span></h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock" title="${esc(m.earn)}">?</span>`).join("")}</div></div>`}
 let VIEW=null;
 function show(v,t){VIEW=v;const g=document.getElementById("gview"),c=document.getElementById("cview");
  if(v==="galaxy"){g.innerHTML=`<button class="btn back" data-door="close">${ic("back",18)}${EARTH?"Back to Earth":"Back to the room"}</button><iframe src="${LAUNCHED?"map.html":"chart.html"}${t?"#topic-"+t:""}" title="${LAUNCHED?"Your galaxy":"Your star chart"}"></iframe>`}
@@ -236,6 +249,7 @@ if(location.hash==="#collection")show("shelf");else if(window.LK_MOMENTS&&LK_STU
 HK.openTopic=t=>show("galaxy",t);HK.on(render);addEventListener("resize",render);
 /* the book reader links back here with #collection */
 if(location.hash==="#collection")setTimeout(()=>{history.replaceState(null,"",location.pathname+location.search);show("shelf")},0);
+addEventListener("hashchange",()=>{if(location.hash==="#collection"){history.replaceState(null,"",location.pathname+location.search);show("shelf")}});
 }
 </script>
 <script>
