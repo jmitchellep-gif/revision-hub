@@ -18,8 +18,7 @@ function gsBox(x, y, w, h, o = {}){ ctx.fillStyle = '#0a1622'; ctx.fillRect(x, y
 function gsDial(x, y, r, f, z, t){ dot(x, y, r, '#f4f7f8', LT.ink, 2.4); for(let i = 0; i <= 6; i++){ const a = (.75 + 1.5*i/6)*Math.PI; wvLine([[x + (r - 5)*Math.cos(a), y + (r - 5)*Math.sin(a)], [x + (r - 1.5)*Math.cos(a), y + (r - 1.5)*Math.sin(a)]], '#33434d', 1.6); } const a = (.75 + 1.5*clamp(f, 0, 1))*Math.PI; if(f != null) wvLine([[x, y], [x + (r - 5)*Math.cos(a), y + (r - 5)*Math.sin(a)]], '#d0342c', 2.6); dot(x, y, 2.6, '#33434d'); if(t) enTxt(t, x, y + r + 12, z, {align:'center', w:800}); }
 /* a dark room with a bench to stand things on */
 const gsRoom = (floor, c1 = '#16202e', c2 = '#22344a') => (X0, X1, Y0, Y1) => { const g = ctx.createLinearGradient(0, Y0, 0, floor || Y1); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillRect(X0, Y0, X1 - X0, Y1 - Y0); if(floor){ ctx.fillStyle = '#5d4b3b'; ctx.fillRect(X0, floor, X1 - X0, Y1 - floor); } };
-/* where a scene drawn with enFit(r, w, h) puts a point, and the way back */
-const gsAt = (r, w, h) => { const z = Math.min(r.w/w, r.h/h), ox = r.x + (r.w - w*z)/2, oy = r.y + (r.h - h*z)/2; return {z, X:v => ox + v*z, Y:v => oy + v*z, x:v => (v - ox)/z, y:v => (v - oy)/z}; };
+const gsAt = labAt;
 /* molecules for the information cards: a list of [x, y, angle in degrees] with an arrow showing the way each one moves */
 const gsM = (L, n = 24, c = '#8fd0f5') => L.map(([x, y, a, m]) => { const A = a*Math.PI/180, k = (m || 1)*n; return wbA(x, y, x + k*Math.cos(A), y + k*Math.sin(A), '#dbe7ec') + `<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#0a1622"/>`; }).join('');
 const gsC = (x, y, w, h, c = '#a9bcc6') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#0a1622" stroke="${c}" stroke-width="4"/>`;

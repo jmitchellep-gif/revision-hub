@@ -16,7 +16,8 @@ window.COSMOS_LAB_MAP = (function(){
     rix: "Refraction and refractive index", tir: "Total internal reflection", ems: "The EM spectrum",
     emu: "Uses and dangers of EM waves", hea: "Sound and hearing", osc: "Oscilloscope traces",
     sto: "Energy stores and conservation", eff: "Efficiency and Sankey diagrams", con: "Conduction, convection and radiation", ins: "Radiation and insulation", wrk: "Work done", gpe: "GPE and KE", pow: "Power", gen: "Power stations",
-    den: "Density", mea: "Measuring density", prs: "Pressure", flu: "Pressure in liquids and gases", chs: "Changes of state", shc: "Specific heat capacity", gmp: "Gas molecules and pressure", abz: "Absolute zero and the Kelvin scale", tms: "Temperature and molecular speed", gsl: "Gas laws"};
+    den: "Density", mea: "Measuring density", prs: "Pressure", flu: "Pressure in liquids and gases", chs: "Changes of state", shc: "Specific heat capacity", gmp: "Gas molecules and pressure", abz: "Absolute zero and the Kelvin scale", tms: "Temperature and molecular speed", gsl: "Gas laws",
+    mgm: "Magnets and materials", mgf: "Magnetic field patterns", mgw: "Magnetic field of a current", mge: "Electromagnets and fields", mot: "The motor effect", idv: "Induced voltage", gtr: "Generators", tfm: "Transformers"};
   function s(sim, does, also){ return {sim: sim, name: L[sim], does: does, also: also || ""}; }
   return {
     forces: {file: "forces-lab.html", name: "Forces Lab", stars: {
@@ -84,6 +85,16 @@ window.COSMOS_LAB_MAP = (function(){
       S44: [s("gsl", "Squash a gas in a syringe, heat a sealed can and calculate the new pressure.")],
       S76: [s("chs", "Melt ice, plot its temperature and watch the particles as liquids freeze and evaporate.")],
       S77: [s("shc", "Heat blocks of metal and water, and find how much energy each kilogram needs.")]
+    }},
+    magnetism: {file: "magnetism-lab.html", name: "Magnetism Lab", stars: {
+      S45: [s("mgm", "Find out what a magnet attracts, prove which block is a magnet and magnetise two nails.")],
+      S46: [s("mgf", "Plot field lines with a compass, use iron filings and make a uniform field.")],
+      S47: [s("mgw", "Switch on a current and map the magnetic field round the wire.")],
+      S78: [s("mge", "Build an electromagnet, compare the fields of coils and send a particle through a field.")],
+      S48: [s("mot", "Predict the force on a wire, then run a motor and a loudspeaker.")],
+      S49: [s("idv", "Push a magnet into a coil and find what changes the induced voltage.")],
+      S50: [s("gtr", "Turn a generator and see how its voltage changes with time.")],
+      S79: [s("tfm", "Change the turns on a transformer, then send power along the national grid.")]
     }},
     astrophysics: {file: "forces-lab.html", name: "Forces Lab", stars: {
       S62: [s("orbit", "See how gravity keeps a spacecraft in orbit, and switch it off.")],

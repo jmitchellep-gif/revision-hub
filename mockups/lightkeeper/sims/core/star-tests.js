@@ -4,7 +4,7 @@
    and STAR_BANK (quiz questions chosen in tools/labs/make_star_bank.py) where the lab has too few. */
 "use strict";
 {
-const slug = LAB.topic || LAB.id, file = {forces:'forces-lab.html', electricity:'electricity-lab.html', waves:'waves-lab.html', energy:'energy-lab.html', matter:'matter-lab.html'}[slug], TEST = {}, TOPIC = {};
+const slug = LAB.topic || LAB.id, file = {forces:'forces-lab.html', electricity:'electricity-lab.html', waves:'waves-lab.html', energy:'energy-lab.html', matter:'matter-lab.html', magnetism:'magnetism-lab.html'}[slug], TEST = {}, TOPIC = {};
 for(const [t, L] of Object.entries(window.COSMOS_LAB_MAP || {})) if(L.file === file) for(const [star, list] of Object.entries(L.stars)){ TOPIC[star] = t; for(const x of list) (TEST[x.sim] = TEST[x.sim] || []).push(star); }
 const PHYS = ['S66', 'S67', 'S68', 'S69'].concat(LAB.physicsOnly || []);
 const small = matchMedia('(max-width:760px)');
