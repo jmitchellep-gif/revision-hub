@@ -54,6 +54,7 @@ const css=`.pbd-ov{position:fixed;inset:0;z-index:200;background:#000;opacity:0;
 @media (max-width:820px){.pbd-ov .words{top:76px}.pbd-ov .cue{font-size:21px}.pbd-ov .aud{right:12px;top:12px}}
 @media (max-height:760px){.pbd-ov .words{top:72px}.pbd-ov .cap{bottom:3vh;padding:14px 20px 12px}}
 body:has(.pbd-ov) .lkd-pill{display:none}
+.pbd-ov.faint .pic{opacity:.35}
 @media (prefers-reduced-motion:reduce){.pbd-ov,.pbd-ov .words,.pbd-ov .cap,.pbd-ov .cue{transition:none}.pbd-ov .pic{animation:none}}`;
 const SVG=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const PLAY='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
@@ -69,6 +70,7 @@ function show(opts){
  if(!document.getElementById("pbdCss")){const s=document.createElement("style");s.id="pbdCss";s.textContent=css;document.head.appendChild(s);
   if(!document.querySelector('link[href*="IM+Fell"]')){const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap";document.head.appendChild(l)}}
  const o=document.createElement("div");o.className="pbd-ov";o.tabIndex=-1;o.setAttribute("role","dialog");o.setAttribute("aria-label","The Pale Blue Dot");
+ if(opts.faint)o.classList.add("faint");   /* from a quote card: the reading over a faint picture (John, 25 Dec) */
  o.innerHTML=`<div class="pic" role="img" aria-label="Voyager 1's photo of Earth as a tiny dot in a band of scattered sunlight"></div>
   <div class="words"><p class="cue" aria-live="polite"></p><div class="wnav"><button type="button" class="quiet ic pv" title="Previous line" aria-label="Previous line">${PREV}</button><span class="n"></span><button type="button" class="quiet ic nx" title="Next line" aria-label="Next line">${NEXT}</button></div></div>
   <div class="aud">${AUDIO?`<span class="t"></span><button type="button" class="ic pp" title="Play the reading" aria-label="Play the reading">${PLAY}</button>`:""}<button type="button" class="quiet sk">Skip</button></div>

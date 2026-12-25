@@ -141,7 +141,7 @@ body{background:#07060a}
 <div class="ui" id="ui"><header class="top6" id="top"></header><section class="lcol" id="lcol"></section><section class="ppan" id="ppan" aria-label="Topics"></section><section class="strip7" id="strip" aria-label="At a glance"></section></div>
 <div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
-<script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
 {
 const {esc,ic}=HK;
@@ -211,14 +211,13 @@ function render(){const st=HK.story;if(!st){location.replace(LK_STUDENT.offURL()
 /* collection and tools behind the bookshelf (made-up earned items) */
 /* same shelf order as books.js: the i-th book earned is book-open.html?b=i */
 const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["all-systems-red","All Systems Red"],["the-martian","The Martian"],["we-are-legion","We Are Legion (We Are Bob)"],["enders-game","Ender's Game"],["hpmor","Harry Potter and the Methods of Rationality"],["foundation","Prelude to Foundation"],["northern-lights","Northern Lights"]];
-const CARDS=["star-cluster","binary-star","comet","ringed-planet","sun-like-star","pulsar","earth-aurora","cratered-moon","red-giant","white-dwarf","magnetar","quasar"];
 function coll(){/* artefact found with an arm's first lit star, book earned when every star is lit (LK_RULES in artefacts.js) */
- const HA=window.LK_ARMS&&LK_ARMS(LK_RULES.book),nb=HA?HA.length:HK.TOPICS.filter(t=>LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.book)).length,nc=Math.min(CARDS.length,Math.floor(HK.lit/3)),arts=HK.TOPICS.map((t,i)=>({t,f:ART[i],got:LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact)}));
- return `<button class="btn back" data-door="close">${ic("back",18)}${EARTH?"Back to Earth":"Back to the room"}</button><h2>Collection and tools</h2><span class="cnt">${nb} of 8 books · ${arts.filter(a=>a.got).length} of 8 artefacts · ${nc} ${nc===1?"card":"cards"}</span>
+ const HA=window.LK_ARMS&&LK_ARMS(LK_RULES.book),nb=HA?HA.length:HK.TOPICS.filter(t=>LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.book)).length,MOS=window.LK_MOMENTS?LK_MOMENTS.list():[],nm=MOS.filter(m=>m.got).length,arts=HK.TOPICS.map((t,i)=>({t,f:ART[i],got:LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact)}));
+ return `<button class="btn back" data-door="close">${ic("back",18)}${EARTH?"Back to Earth":"Back to the room"}</button><h2>Collection and tools</h2><span class="cnt">${nb} of 8 books · ${arts.filter(a=>a.got).length} of 8 artefacts · ${nm} of 8 moments</span>
  <div class="shelf7" style="flex:.8"><h3>Tools</h3><div class="row">${[["calc","Calculator","Fractions, powers and roots as written"],["paper","Equations","Pearson's list, words and symbols"],["book","Specification","Every point, with your ratings"]].map(([i,n,d],k)=>`<button class="it tool" data-tool-open="${k}">${ic(i,26)}${n}<span>${d}</span></button>`).join("")}</div></div>
  <div class="shelf7"><h3>Books</h3><div class="row">${BOOKS.map(([f,t],i)=>i<nb?`<button class="it" data-go="book-open.html?b=${i}" title="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`:`<span class="it lock">${i===nb?"Next: light every star on an arm":"?"}</span>`).join("")}</div></div>
  <div class="shelf7"><h3>Artefacts</h3><div class="row">${arts.map(a=>a.got?`<button class="it art" data-go="artefact.html?a=${a.f}" title="${esc(a.t.short)}"><img src="img/artefacts/${a.f}.png" alt="${esc(a.t.short)} artefact"></button>`:`<span class="it lock">${esc(LK_RULE_WORDS(LK_RULES.artefact,a.t.short))}</span>`).join("")}</div></div>
- <div class="shelf7"><h3>Cards</h3><div class="row">${CARDS.map((f,i)=>i<nc?`<button class="it card${i===2?" rare":i===5?" gold":""}" data-item="${f.replace(/-/g," ")}"><img src="img/disc/${f}.png" alt="${f.replace(/-/g," ")}"></button>`:`<span class="it lock">?</span>`).join("")}</div></div>`}
+ <div class="shelf7"><h3>Moments</h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock">${esc(m.earn)}</span>`).join("")}</div></div>`}
 let VIEW=null;
 function show(v,t){VIEW=v;const g=document.getElementById("gview"),c=document.getElementById("cview");
  if(v==="galaxy"){g.innerHTML=`<button class="btn back" data-door="close">${ic("back",18)}${EARTH?"Back to Earth":"Back to the room"}</button><iframe src="${LAUNCHED?"map.html":"chart.html"}${t?"#topic-"+t:""}" title="${LAUNCHED?"Your galaxy":"Your star chart"}"></iframe>`}
@@ -228,8 +227,12 @@ document.addEventListener("click",e=>{const d=e.target.closest("[data-door]");if
  const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
  const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
  const gl=e.target.closest("[data-go]");if(gl){location.href=gl.dataset.go;return}
+ /* a moment: its quote card, with Watch again; one with no quote yet plays straight away */
+ const mo=e.target.closest("[data-moment]");if(mo){const m=LK_MOMENTS.list().find(x=>x.id===mo.dataset.moment);if(m.quote)LK_MOMENTS.card(m.id,{again:m.again});else location.href=m.again;return}
  const it=e.target.closest("[data-item]");if(it)HK.uc(it.dataset.item.replace(/^./,c=>c.toUpperCase()))});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW)show(null)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.querySelector(".qk-ov,.pbd-ov"))show(null)});
+/* back from watching a moment again: the Collection; otherwise a big moment just reached plays now */
+if(location.hash==="#collection")show("shelf");else if(window.LK_MOMENTS&&LK_STUDENT&&LK_STUDENT.student){const nx=LK_MOMENTS.next();if(nx)location.replace(nx.play)}
 HK.openTopic=t=>show("galaxy",t);HK.on(render);addEventListener("resize",render);
 /* the book reader links back here with #collection */
 if(location.hash==="#collection")setTimeout(()=>{history.replaceState(null,"",location.pathname+location.search);show("shelf")},0);

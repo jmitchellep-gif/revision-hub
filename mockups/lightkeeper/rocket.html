@@ -125,7 +125,7 @@ h1{font-size:1.8rem}
  <div class="fin" id="fin"><div class="kick">Lift-off complete</div><h2 style="font-size:2rem;margin:6px 0 10px">You're on board</h2><p class="mut" style="margin:0 0 18px">The ship is clear of Earth. The blast shutters are still closed.</p><button class="done" id="finDone">Done</button></div>
 </div>
 
-<script src="student.js"></script><script src="pale-blue-dot.js"></script>
+<script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -233,8 +233,11 @@ function launch(){const q=$("#seq");q.querySelectorAll("img").forEach(i=>i.remov
  q.classList.add("open");$("#fin").classList.remove("on");$("#skip").style.display="";const imgs=[...q.querySelectorAll("img")].reverse();let k=0;
  const step=()=>{imgs.forEach((im,j)=>im.classList.toggle("on",j===k));$("#cap").textContent=SEQ[k][1];$("#cap").style.display="block";k++;
   TM.push(setTimeout(k<SEQ.length?step:lookBack,k<SEQ.length?3600:3200))};step();$("#skip").focus()}
-/* looking back: the Pale Blue Dot (photo, Sagan's words and reading), then on board */
-function lookBack(){TM.forEach(clearTimeout);TM=[];$("#skip").style.display="none";$("#cap").style.display="none";if(window.LK_PBD)LK_PBD.show({onDone:finish,onSkip:()=>{if(LKS){LKS.setLaunched();location.href="home-7.html"}else finish()}});else finish()}
+/* the launch ends on its quote card, Sagan's Pale Blue Dot, which plays his reading over the photo (John, 25 Dec); then on board.
+   Skip leaves the pictures but still gives the card. ?watch=1 (from the Collection) plays it again and goes back there, changing nothing */
+const WATCH=/[?&]watch=1/.test(location.search);
+function lookBack(){TM.forEach(clearTimeout);TM=[];$("#skip").style.display="none";$("#cap").style.display="none";
+ if(window.LK_MOMENTS){LK_MOMENTS.see("launch");LK_MOMENTS.card("launch",{onDone:finish})}else if(window.LK_PBD)LK_PBD.show({onDone:finish});else finish()}
 function finish(){TM.forEach(clearTimeout);TM=[];const q=$("#seq"),imgs=[...q.querySelectorAll("img")];imgs.forEach((im,j)=>im.classList.toggle("on",j===0));$("#cap").style.display="none";$("#skip").style.display="none";$("#fin").classList.add("on");$("#finDone").focus()}
 
 document.addEventListener("click",e=>{const tEl=e.target.closest("[data-t]");if(tEl){openTopic(tEl.dataset.t);return}
@@ -245,21 +248,22 @@ document.addEventListener("click",e=>{const tEl=e.target.closest("[data-t]");if(
   /* opening a simulation or Spot the error is the task itself; every other part is built when the task is done in its own place */
   if(id==="9"||id==="13"){P.add(id);if(LKS)LKS.addPart(id)}if(u){location.href=u;return}closeModal();draw();return}
  if(e.target.closest("#launch")){if(e.target.closest("#launch").getAttribute("aria-disabled")){$("#why").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:260});return}launch();return}
- if(e.target.closest("#skip")){finish();return}
- if(e.target.closest("#finDone")){if(LKS){LKS.setLaunched();location.href="home-7.html";return}$("#seq").classList.remove("open");$("#launch").focus()}});
+ if(e.target.closest("#skip")){lookBack();return}
+ if(e.target.closest("#finDone")){if(WATCH){location.href="home-7.html#collection";return}if(LKS){LKS.setLaunched();location.href="home-7.html";return}$("#seq").classList.remove("open");$("#launch").focus()}});
 document.addEventListener("mouseover",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,true)});
 document.addEventListener("mouseout",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,false)});
 document.addEventListener("focusin",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,true)});
 document.addEventListener("focusout",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,false)});
 document.addEventListener("keydown",e=>{const sq=$("#seq").classList.contains("open"),fin=$("#fin").classList.contains("on");
- if(e.key==="Escape"){if($("#modal").classList.contains("open"))closeModal();else if(sq&&fin)$("#finDone").click();else if(sq)finish()}
+ if(e.key==="Escape"){if($("#modal").classList.contains("open"))closeModal();else if(sq&&fin)$("#finDone").click();else if(sq&&$("#skip").style.display!=="none")lookBack()}
  /* the launch fills the screen: keep the keyboard inside it */
- else if(e.key==="Tab"&&sq&&!document.querySelector(".pbd-ov")){e.preventDefault();(fin?$("#finDone"):$("#skip")).focus()}
+ else if(e.key==="Tab"&&sq&&!document.querySelector(".pbd-ov,.qk-ov")){e.preventDefault();(fin?$("#finDone"):$("#skip")).focus()}
  /* the pop-up keeps the keyboard inside it */
  else if(e.key==="Tab"&&$("#modal").classList.contains("open")){const f=[...$("#modal").querySelectorAll("button,a[href]")];if(!f.length)return;const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 addEventListener("resize",layout);
 document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="wl"><stop offset="0" stop-color="var(--worklight)" stop-opacity=".95"/><stop offset=".4" stop-color="var(--scaf)" stop-opacity=".5"/><stop offset="1" stop-color="var(--scaf)" stop-opacity="0"/></radialGradient></defs></svg>');
 draw();
+if(WATCH&&LKS&&LKS.launched)launch();
 /* "Show me" moments from the demo panel: open the next part, or fuel up and launch */
 if(LKS&&LKS.moment==="part"){if(!NEXT()){D=DEMO.mid;P=new Set(D.p);draw()}const t=NEXT();if(t)setTimeout(()=>openTopic(t.id),500)}
 if(LKS&&LKS.moment==="launch"){D=DEMO.all;P=new Set(D.p);draw();setTimeout(launch,900)}

@@ -46,7 +46,7 @@ body{overflow:hidden;background:var(--black);color:var(--ink);font-family:var(--
 .cap span{color:var(--mut);font-size:16px;display:block}
 .cap .row{margin-top:18px;display:flex;justify-content:center;gap:12px}
 .gal{position:absolute;inset:0;background:url(img/plate-lit.jpg) center/cover;opacity:0;transform:scale(1.25);transition:opacity 3s ease,transform 9s cubic-bezier(.2,.7,.2,1)}
-#sh.gal-on .gal{opacity:1;transform:scale(1)}
+#sh.gal-on .gal,#gn.gal-on .gal{opacity:1;transform:scale(1)}
 #cl .gal{transition:opacity 3s ease,transform 24s cubic-bezier(.2,.7,.2,1)}
 #cl.gal-on .gal{opacity:1;transform:scale(1)}
 .endc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:var(--black)}
@@ -78,18 +78,39 @@ body{overflow:hidden;background:var(--black);color:var(--ink);font-family:var(--
  <div class="cap fade" id="clC"><b>Every star lit.</b><span>Eight topics, every key idea proved.</span><div class="row"><button class="main" id="clNext">Continue</button></div></div>
  <div class="endc fade" id="clEnd" style="display:none"><h1>Cosmos</h1><a class="btn quiet" id="clBack" href="../../index.html">Back to the start</a></div>
 </section>
+<section class="scene" id="gn" aria-labelledby="gnB">
+ <div class="gal" id="gnP" role="img" aria-label=""></div>
+ <div class="cap fade" id="gnC"><b id="gnB"></b><span id="gnS"></span><div class="row"><button class="main" id="gnNext">Continue</button></div></div>
+</section>
 <button class="quiet skip" id="skip">Skip</button>
 
-<script>if(/[?&]m=closing/.test(location.search))window.LK_DEMO_NOBAR=true</script><script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script>
+<script>if(/[?&]m=closing/.test(location.search))window.LK_DEMO_NOBAR=true</script><script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script>
 <script>
 {
-const $=s=>document.querySelector(s),M=(location.search.match(/[?&]m=(\w+)/)||[])[1]||"opening",ST=window.LK_STUDENT||{};
+const $=s=>document.querySelector(s),M=(location.search.match(/[?&]m=([\w-]+)/)||[])[1]||"opening",ST=window.LK_STUDENT||{};
 /* with reduced motion on, every step happens at once, so controls never wait */
-const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,T=[];const at=(ms,f)=>T.push(setTimeout(f,RM?0:ms));const home=()=>{location.href="home-7.html"};
-if(M==="shutters"){
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,T=[];const at=(ms,f)=>T.push(setTimeout(f,RM?0:ms));
+/* ?again=1: watched again from the Collection; it changes nothing and goes back there */
+const AGAIN=/[?&]again=1/.test(location.search),MO=window.LK_MOMENTS,home=()=>{location.href=AGAIN?"home-7.html#collection":"home-7.html"};
+/* each big moment ends on its quote card (John, 25 Dec), then Home */
+const quoteThen=(id,f)=>{if(MO&&MO.quote(id))MO.card(id,{onDone:f});else f()};
+/* the other big moments: a stand-in picture and one line until ChatGPT designs them (pictures are stand-ins) */
+const GEN={"first-star":["img/plate-dark.jpg","The galaxy as a star chart","Your first star is lit.","One key idea proved."],
+ "rocket-built":["img/rocket/l1-pad-dusk.jpg","The rocket on the launch pad","Your rocket is built.","All 15 parts in place."],
+ core:["img/milky-way-core.jpg","The bright core of a galaxy","The core ignites.","Every core skill star at main-sequence."],
+ "all-lit":["img/plate-lit.jpg","A spiral galaxy in full colour, every star lit","Every star lit.","Every key idea on your course proved."],
+ "all-main":["img/abell-3128.jpg","Distant galaxies beyond our own","Every star at main-sequence.","Every key idea on your course mastered."]};
+if(GEN[M]){
+ const [img,alt,b,sub]=GEN[M];$("#gn").classList.add("on");document.title="Cosmos: "+b.replace(/\.$/,"");$("#gnP").style.backgroundImage=`url(${img})`;$("#gnP").setAttribute("aria-label",alt);$("#gnB").textContent=b;$("#gnS").textContent=sub;
+ if(MO&&!AGAIN)MO.see(M);
+ at(300,()=>$("#gn").classList.add("gal-on"));at(2800,()=>{$("#gnC").classList.add("in");$("#skip").style.display="none";$("#gnNext").focus()});
+ let done=false;const fin=()=>{if(done)return;done=true;T.forEach(clearTimeout);$("#skip").style.display="none";$("#gnC").classList.remove("in");quoteThen(M,home)};
+ $("#gnNext").onclick=fin;$("#skip").onclick=fin;
+}else if(M==="shutters"){
  $("#sh").classList.add("on");document.title="Cosmos: the shutters open";
  at(900,()=>{$("#sh").classList.add("open");$("#sh").classList.add("gal-on")});at(4600,()=>{$("#shC2").classList.add("in");$("#skip").style.display="none";$("#shDone").focus()});
- const fin=()=>{if(ST.setShutters)ST.setShutters();home()};$("#shDone").onclick=fin;$("#skip").onclick=fin;
+ if(MO&&!AGAIN)MO.see("doors");
+ let done=false;const fin=()=>{if(done)return;done=true;T.forEach(clearTimeout);if(ST.setShutters&&!AGAIN)ST.setShutters();$("#skip").style.display="none";$("#shC2").classList.remove("in");quoteThen("doors",home)};$("#shDone").onclick=fin;$("#skip").onclick=fin;
 }else if(M==="closing"){
  /* staff demo ending: a finished galaxy, then the Pale Blue Dot, then the name */
  $("#cl").classList.add("on");document.title="Cosmos";
@@ -102,9 +123,9 @@ if(M==="shutters"){
  at(600,()=>$("#opq").classList.add("in"));at(3200,()=>{$("#opNext").classList.add("in");$("#opNext").focus()});
  const welcome=()=>{T.forEach(clearTimeout);/* the quote leaves quickly, then the welcome fades in, so the two never show through each other */const q=$("#opq"),qGone=q.classList.contains("in")&&!RM?400:0;q.style.transition="opacity .35s ease";q.classList.remove("in");$("#opNext").style.display="none";$("#skip").style.display="none";setTimeout(()=>{$("#opW").style.display="";requestAnimationFrame(()=>requestAnimationFrame(()=>$("#opW").classList.add("in")))},qGone);setTimeout(()=>{$("#opStart").focus({preventScroll:true});$("#opW").scrollTop=0;const w=$("#opW .welcome");if(w)w.scrollTop=0},300+qGone)};
  $("#opNext").onclick=welcome;$("#skip").onclick=welcome;
- $("#opStart").onclick=()=>{if(ST.student){ST.mod.opened=true;try{localStorage.setItem("lk-student-mod",JSON.stringify(ST.mod))}catch(e){}}home()};
+ $("#opStart").onclick=()=>{if(MO)MO.see("opening");if(AGAIN){home();return}if(ST.student){ST.mod.opened=true;try{localStorage.setItem("lk-student-mod",JSON.stringify(ST.mod))}catch(e){}}home()};
 }
-addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("#skip").style.display!=="none")$("#skip").click();else if(M==="shutters")$("#shDone").click();else if(M==="closing"&&$("#clEnd").style.display==="none")$("#skip").onclick()});
+addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".qk-ov,.pbd-ov"))return;if($("#skip").style.display!=="none")$("#skip").click();else if(M==="shutters")$("#shDone").click();else if(GEN[M])$("#gnNext").click();else if(M==="closing"&&$("#clEnd").style.display==="none")$("#skip").onclick()});
 }
 </script>
 </body></html>
