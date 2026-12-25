@@ -159,9 +159,12 @@
       },
       find2(r) { return this.find(r); },
       which(r) {
-        const E = pick(r, EQ), s = pick(r, E.q.slice(1)), f = forms(E, s[0]);
+        const E = pick(r, EQ), s = pick(r, E.q.slice(1)), f = forms(E, s[0]), [y, a, b] = E.q.map(q => q[0]);
+        const why = E.op === '×' ? 'Divide both sides by ' + (s[0] === a ? b : a) + ', and ' + s[0] + ' is left on its own'
+          : s[0] === a ? 'Multiply both sides by ' + b + ', and ' + a + ' is left on its own'
+          : 'Multiply both sides by ' + b + ', then divide both sides by ' + y;
         return choice(r, 'S1.10-which', 'Rearrange ⟦' + E.e + '⟧ to make ' + s[0] + ' the subject.',
-          [[f[0][0], 'Doing the same to both sides leaves ' + s[0] + ' on its own']].concat(f.slice(1)), '');
+          [[f[0][0], why]].concat(f.slice(1)), '');
       },
       three(r) {
         const m = pick(r, [0.5, 2, 4, 50, 60]), g = 10, h = pick(r, [1.5, 2, 3, 4, 12, 20]), E = sf(m * g * h, 6), ask = pick(r, ['m', 'h']);
@@ -529,7 +532,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         ['Which is a sensible mass for an apple?', [['1 × 10⁻¹ kg', '0.1 kg is 100 g, about an apple'], ['1 × 10¹ kg', 'That is 10 kg, a heavy suitcase'], ['1 × 10⁻³ kg', 'That is 1 g, about a paper clip'], ['1 × 10² kg', 'That is 100 kg, more than a person']]],
         ['Which is a sensible diameter for an atom?', [['1 × 10⁻¹⁰ m', 'An atom is about 0.1 nm across'], ['1 × 10⁻³ m', 'That is 1 mm, big enough to see'], ['1 × 10⁻⁶ m', 'That is about the size of a bacterium'], ['1 × 10⁻¹⁵ m', 'That is about the size of a nucleus']]],
         ['Which is a sensible wavelength for visible light?', [['5 × 10⁻⁷ m', 'Visible light is about 400 to 700 nm'], ['5 × 10⁻² m', 'That is 5 cm, a microwave'], ['5 × 10⁻¹¹ m', 'That is an X-ray or gamma ray'], ['5 × 10² m', 'That is a radio wave']]],
-        ['Which is the speed of light?', [['3 × 10⁸ m/s', 'Light travels at 3 × 10⁸ m/s'], ['3 × 10² m/s', 'That is about the speed of sound'], ['3 × 10⁵ m/s', 'That is 3 × 10⁵ km/s written as m/s by mistake'], ['3 × 10¹² m/s', 'Nothing travels faster than light']]],
+        ['Which is the speed of light?', [['3 × 10⁸ m/s', 'That is 300 000 km every second'], ['3 × 10² m/s', 'That is about the speed of sound'], ['3 × 10⁵ m/s', 'That is 3 × 10⁵ km/s written as m/s by mistake'], ['3 × 10¹² m/s', 'Nothing travels faster than light']]],
         ['Which is a sensible height for a mountain?', [['5 × 10³ m', '5000 m is a high mountain'], ['5 × 10⁵ m', 'That is 500 km, higher than the space station orbits'], ['5 × 10¹ m', 'That is 50 m, a small hill'], ['5 × 10⁻³ m', 'That is 5 mm']]],
         ['Which is a sensible mass for a person?', [['7 × 10¹ kg', '70 kg is a typical adult'], ['7 × 10³ kg', 'That is 7 tonnes, an elephant'], ['7 × 10⁻¹ kg', 'That is 700 g, less than a bag of sugar'], ['7 × 10⁵ kg', 'That is 700 tonnes, more than a loaded jumbo jet']]]]); },
       estimate(r) {

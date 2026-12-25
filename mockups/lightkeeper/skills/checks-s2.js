@@ -79,11 +79,11 @@
   const numQ = (stem, both) => [stem, [[LINE, cap(both) + ' are both numbers, so plot the points and draw one best-fit line'], [BAR, cap(both) + ' are both numbers, so plot points and draw a line'], [DOTS, 'Physics results get one line of best fit, not dot-to-dot']]];
   /* sense-checking: four values, one of them impossible: [the mistake, [sensible value, why]...] */
   const SENSE = [
-    ['A person walking at 140 m/s', [['A person walking at 1.4 m/s', 'About right: people walk at 1 to 2 m/s'], ['A car on a motorway at 30 m/s', 'About right: 30 m/s is about 70 mph'], ['A sprinter running at 10 m/s', 'About right for a fast sprinter']]],
-    ['A 30 cm ruler of mass 3 kg', [['An apple of mass 0.1 kg', 'About right: an apple is about 100 g'], ['A bag of sugar of mass 1 kg', 'About right: a bag of sugar is 1 kg'], ['A student of mass 60 kg', 'About right for a teenager']]],
-    ['Cold tap water at 85 °C', [['A cup of tea at 70 °C', 'About right: tea is drunk hot'], ['A classroom at 22 °C', 'About right for a room'], ['Ice melting at 0 °C', 'Right: ice melts at 0 °C']]],
-    ['A pendulum swing lasting 15 minutes', [['A pendulum swing lasting 1.5 s', 'About right for a string a little over half a metre long'], ['A 100 m sprint lasting 12 s', 'About right for a fast runner'], ['A kettle boiling in 3 minutes', 'About right for a full kettle']]],
-    ['A classroom door 20 m tall', [['A pencil 18 cm long', 'About right for a new pencil'], ['A room 3 m tall', 'About right for a ceiling'], ['A football pitch 100 m long', 'About right for a full-size pitch']]]];
+    ['A person walking at 140 m/s', [['A person walking at 1.4 m/s', 'About right: people walk at 1 to 2 m/s'], ['A car on a motorway at 30 m/s', 'About right: 30 m/s is about 70 mph'], ['A sprinter running at 10 m/s', 'About right for a fast sprinter']], 'Walking is about 1.5 m/s'],
+    ['A 30 cm ruler of mass 3 kg', [['An apple of mass 0.1 kg', 'About right: an apple is about 100 g'], ['A bag of sugar of mass 1 kg', 'About right: a bag of sugar is 1 kg'], ['A student of mass 60 kg', 'About right for a teenager']], 'A ruler is a few tens of grams'],
+    ['Cold tap water at 85 °C', [['A cup of tea at 70 °C', 'About right: tea is drunk hot'], ['A classroom at 22 °C', 'About right for a room'], ['Ice melting at 0 °C', 'Right: ice melts at 0 °C']], 'Cold tap water is about 10 to 20 °C'],
+    ['A pendulum swing lasting 15 minutes', [['A pendulum swing lasting 1.5 s', 'About right for a string a little over half a metre long'], ['A 100 m sprint lasting 12 s', 'About right for a fast runner'], ['A kettle boiling in 3 minutes', 'About right for a full kettle']], 'A swing takes a second or two'],
+    ['A classroom door 20 m tall', [['A pencil 18 cm long', 'About right for a new pencil'], ['A room 3 m tall', 'About right for a ceiling'], ['A football pitch 100 m long', 'About right for a full-size pitch']], 'A door is about 2 m tall']];
   C['S2.2'] = {
     id: 'S2.2', name: 'Sense-check data, bar or line', point: 'S2.2',
     T: {
@@ -95,8 +95,8 @@
         catQ('A solar cell is lit by four colours of light. Which graph best shows its current?', 'colour'),
         numQ('Resistance is measured for six lengths of wire. Which graph shows the results best?', 'length and resistance')]); },
       sense(r) {
-        const [bad, ok] = pick(r, SENSE);
-        return Object.assign(choice(r, 'S2.2-sense', 'Which of these values must be a mistake?', [[bad, 'That is nowhere near a real value']].concat(ok), ''), { key: 'se' + bad });
+        const [bad, ok, real] = pick(r, SENSE);
+        return Object.assign(choice(r, 'S2.2-sense', 'Which of these values must be a mistake?', [[bad, real]].concat(ok), ''), { key: 'se' + bad });
       }
     }
   };
@@ -263,10 +263,10 @@
       },
       shape(r) { return fixed(r, 'S2.7-shape', [
         ['The points rise steeply, then level off. What line do you draw?', [['A smooth curve through the middle of the points', 'The points follow a curve, so the line does too'], ['A straight line of best fit', 'The points bend, so a straight line misses most of them'], ['Straight lines joining each point', 'Join-the-dots lines aren\'t a line of best fit']]],
-        ['The points lie close to a straight line. What line do you draw?', [['One straight line through the middle of the points', 'The points follow a straight line'], ['A smooth curve through every point', 'A best fit line doesn\'t have to pass through every point'], ['Straight lines joining each point', 'Join-the-dots lines aren\'t a line of best fit']]],
+        ['The points lie close to a straight line. What line do you draw?', [['One straight line through the middle of the points', 'One straight line with points either side fits them all best'], ['A smooth curve through every point', 'A best fit line doesn\'t have to pass through every point'], ['Straight lines joining each point', 'Join-the-dots lines aren\'t a line of best fit']]],
         ['One point is far from the line the others make. What do you do?', [['Draw the line through the others and ignore that one', 'An anomalous point is left out of the line'], ['Bend the line to pass through it', 'An anomaly shouldn\'t pull the line away from the rest'], ['Draw two lines, one each side of it', 'One odd point doesn\'t split the results in two']]],
-        ['Two points sit just above a line and two just below. Is the line right?', [['Yes, points should lie on both sides', 'A good line has points on both sides'], ['No, it must pass through every point', 'A best fit line needn\'t touch any point'], ['No, all the points should sit above it', 'The points should be spread on both sides']]],
-        ['Should a line of best fit always go through the origin?', [['Only if the points head towards it', 'Force it through the origin only if the data head there'], ['Yes, every graph starts at 0', 'Many lines cross an axis away from 0'], ['No, it never should', 'A proportional relationship does go through 0']]]]); }
+        ['Two points sit just above a line and two just below. Is the line right?', [['Yes, points should lie on both sides', 'Two above and two below means the line runs through the middle'], ['No, it must pass through every point', 'A best fit line needn\'t touch any point'], ['No, all the points should sit above it', 'The points should be spread on both sides']]],
+        ['Should a line of best fit always go through the origin?', [['Only if the points head towards it', 'The line follows the points, and many relationships are not zero at zero'], ['Yes, every graph starts at 0', 'Many lines cross an axis away from 0'], ['No, it never should', 'A proportional relationship does go through 0']]]]); }
     }
   };
 
@@ -411,7 +411,7 @@
         const lines = [{ pts: clipLine(x => kA * x, 0, 10, Y), cls: 'g-line', letter: 'A' }, { pts: clipLine(x => kB * x, 0, 10, Y), cls: 'g-line', letter: 'B' }];
         const easy = aFirst ? 'A' : 'B', hard = aFirst ? 'B' : 'A';
         return withFig(choice(r, 'S2.11-compare', 'Two springs are stretched. Which spring is easier to stretch?', [['Spring ' + easy, ''], ['Spring ' + hard, 'Spring ' + hard + ' stretches less for each newton'], ['Both the same', 'The lines have different slopes']],
-          'Spring ' + easy + '\'s line is steeper: it stretches more for each newton.'), G.chart(Object.assign({}, ax, { lines })), null, null, 'cp' + kA + kB);
+          'Its line is steeper: more stretch for each newton.'), G.chart(Object.assign({}, ax, { lines })), null, null, 'cp' + kA + kB);
       },
       explain(r) { return fixed(r, 'S2.11-explain', [
         ['A velocity-time graph is flat. What is the object doing?', [['Moving at a steady velocity', 'Flat means the velocity is not changing'], ['Standing still', 'A flat distance-time graph means still; a flat velocity-time graph means steady velocity'], ['Slowing down', 'Slowing down would make the line fall']]],
