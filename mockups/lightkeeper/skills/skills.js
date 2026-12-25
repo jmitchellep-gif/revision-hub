@@ -593,17 +593,17 @@
   /* Feedback (docs/hub.md, "Feedback"): the box names what is on screen, with the question's own numbers (its id and seed),
      so a teacher can find it. Never what the student answered. */
   if (window.CosmosFeedback) {
-    const plain = t => String(t || '').replace(/[⟦⟧]/g, '').replace(/<[^>]+>/g, '');
+    // like the student pages: the name starts "Question 2 of 10, " and the numbers' version follows a #, so a comment sent without a name drops both
     CosmosFeedback.here(() => {
-      const it = S && S.items && S.items[S.i];
+      const it = S && S.items && S.items[S.i], of = it ? 'Question ' + (S.i + 1) + ' of ' + S.items.length + ', ' : '';
       if (S && S.mode === 'star') {
-        const k = S.star, part = S.sub === 'learn' ? 'Learn' : 'Star check', at = k.id + '/' + (S.sub === 'learn' ? 'learn' : 'check');
-        if (it) return { about: 'question', item: it.id + '#' + it.seed, name: k.id + ' ' + k.name + ', ' + part + ', question ' + (S.i + 1) + ': ' + plain(it.stem) };
-        return { about: 'page', item: at, name: k.id + ' ' + k.name + ', ' + part };
+        const k = S.star, part = S.sub === 'learn' ? 'Learn' : 'Star check';
+        if (it) return { about: 'question', item: it.id + '#n' + it.seed, name: of + k.id + ' ' + k.name + ', ' + part };
+        return { about: 'page', item: k.id + '/' + (S.sub === 'learn' ? 'learn' : 'check'), name: k.id + ' ' + k.name + ', ' + part };
       }
       if (!S || !S.rung) return null;
       const r = S.rung, part = S.mode === 'test' ? 'Test' : STEPS[S.step], at = r.id + '/' + (S.mode === 'test' ? 'test' : 'learn/' + (S.step + 1));
-      if (it && (S.mode === 'test' || S.step >= 2)) return { about: 'question', item: at + '/' + (S.i + 1) + '#' + plain(it.stem).slice(0, 60), name: r.name + ', ' + part + ', question ' + (S.i + 1) + ': ' + plain(it.stem) };
+      if (it && (S.mode === 'test' || S.step >= 2)) return { about: 'question', item: at + '#' + (S.i + 1), name: of + r.name + ', ' + part };
       return { about: 'page', item: at, name: r.name + ', ' + part };
     });
     const FB = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>Feedback</span>';
