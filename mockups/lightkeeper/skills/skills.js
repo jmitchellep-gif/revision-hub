@@ -590,12 +590,12 @@
   const who = document.getElementById('who'), LS = window.LK_STUDENT;
   const ME = DEMO || (LS && LS.student);
   if (who && ME) who.innerHTML = '<span>' + esc(ME.name) + '</span>' + (ME.target ? '<span>Target ' + ME.target + '</span>' : '');
-  /* Feedback (docs/hub.md, "Feedback"): the box names what is on screen, with the question's own numbers (its id and seed),
+  /* Feedback (docs/hub.md, "Feedback"): the box names what is on screen, with the question's own numbers (a star question's id and seed, a rung question's words),
      so a teacher can find it. Never what the student answered. */
   if (window.CosmosFeedback) {
     // like the student pages: the name starts "Question 2 of 10, " and the numbers' version follows a #, so a comment sent without a name drops both
     CosmosFeedback.here(() => {
-      const it = S && S.items && S.items[S.i], of = it ? 'Question ' + (S.i + 1) + ' of ' + S.items.length + ', ' : '';
+      const it = S && S.items && S.items[S.i], of = it && S.items.length > 1 ? 'Question ' + (S.i + 1) + ' of ' + S.items.length + ', ' : '';
       if (S && S.mode === 'star') {
         const k = S.star, part = S.sub === 'learn' ? 'Learn' : 'Star check';
         if (it) return { about: 'question', item: it.id + '#n' + it.seed, name: of + k.id + ' ' + k.name + ', ' + part };
@@ -603,7 +603,7 @@
       }
       if (!S || !S.rung) return null;
       const r = S.rung, part = S.mode === 'test' ? 'Test' : STEPS[S.step], at = r.id + '/' + (S.mode === 'test' ? 'test' : 'learn/' + (S.step + 1));
-      if (it && (S.mode === 'test' || S.step >= 2)) return { about: 'question', item: at + '#' + (S.i + 1), name: of + r.name + ', ' + part };
+      if (it && (S.mode === 'test' || S.step >= 2)) return { about: 'question', item: at + '#' + (String(it.stem || '').replace(/<[^>]+>|[⟦⟧#]/g, '').slice(0, 60) + (it.sc ? ' scale ' + it.sc.join('/') : '') + (it.answer != null ? ' key ' + it.answer : '')).slice(0, 110), name: of + r.name + ', ' + part };   // rung questions have no seed: the question's own words (with its numbers) follow the #, which an unnamed comment drops
       return { about: 'page', item: at, name: r.name + ', ' + part };
     });
     const FB = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>Feedback</span>';
