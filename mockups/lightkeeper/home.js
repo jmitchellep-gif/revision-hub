@@ -87,7 +87,7 @@ function taskHref(s){const slug=s.t&&window.LK_TOPIC_PAGES?LK_TOPIC_PAGES[s.t]:n
  if(s.kind==="Exam questions"&&s.star)return `topic/${slug}.html#${s.star}/exam`;
  /* a star's Star check is in its simulation where a lab section covers it (John, 24 Dec); quick checks, rating checks and stars with no lab use the question page */
  const lab=s.star&&s.kind==="Star check"&&window.COSMOS_LAB_MAP&&COSMOS_LAB_MAP[slug],sec=lab&&(lab.stars[s.star]||[])[0];
- if(sec)return `sims/${lab.file}?route=${window.LK_ROUTE||"4PH1"}#sim=${sec.sim}&mode=check&from=${s.star}`;
+ if(sec)return `sims/${sec.file||lab.file}?route=${window.LK_ROUTE||"4PH1"}#sim=${sec.sim}&mode=check&from=${s.star}`;
  if(s.star&&(s.kind==="Star check"||s.kind==="Quick check"||s.kind==="Rating check"))return `questions/index.html?topic=${slug}#${s.star}/check`;
  return `topic/${slug}.html`}
 function openTask(s){if(window.LKT&&s.kind==="Confidence rating"){LKT.open(2,s.t);return}

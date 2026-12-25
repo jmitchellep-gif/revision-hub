@@ -3,7 +3,7 @@
 /* numbers that look random but are the same every time */
 const asRnd = seed => { let a = seed*2654435761 >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0)/4294967296; }; };
 /* the colour of a star with this surface temperature in K (a little stronger than in the sky, so the classes are easy to tell apart) */
-const AS_T = [[2600, 235, 62, 40], [3400, 250, 88, 52], [4200, 255, 150, 66], [5000, 255, 184, 78], [5800, 255, 224, 108], [6600, 255, 243, 190], [8500, 250, 252, 255], [10000, 226, 236, 255], [14000, 158, 192, 255], [25000, 108, 156, 255], [40000, 92, 138, 255]];
+const AS_T = [[2600, 235, 62, 40], [3400, 250, 88, 52], [4200, 255, 150, 66], [5000, 255, 184, 78], [5800, 255, 224, 108], [6450, 255, 236, 150], [6700, 250, 247, 236], [8500, 246, 249, 255], [10000, 232, 240, 255], [10800, 160, 194, 255], [14000, 138, 178, 255], [25000, 108, 156, 255], [40000, 92, 138, 255]];
 const asCol = (T, a = 1, k = 1) => { const L = AS_T; let i = 0; while(i < L.length - 2 && T > L[i + 1][0]) i++; const u = clamp((T - L[i][0])/(L[i + 1][0] - L[i][0]), 0, 1), c = [1, 2, 3].map(j => Math.round(Math.min(255, (L[i][j] + (L[i + 1][j] - L[i][j])*u)*k))); return `rgba(${c.join()},${a})`; };
 const asClass = T => T < 3700 ? 'Red' : T < 5200 ? 'Orange' : T < 6500 ? 'Yellow' : T <= 10000 ? 'White' : 'Blue';
 /* a dark sky with faint stars that never move */
