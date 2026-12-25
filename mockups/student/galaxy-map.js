@@ -55,7 +55,7 @@ window.GalaxyMap = (function () {
     ctx.restore();
   }
   function keyHTML(story) {
-    var w = 'Strong'; /* one word for a finished star in both modes, as the counts say (John, 24 Dec: "strong" in both) */
+    var w = story ? 'Main-sequence' : 'Strong'; /* the stage names with story on, Strong with it off (John, 22 Dec); the counts say the same */
     function k(st, due, t) { var c = document.createElement('canvas'), d = Math.min(2, devicePixelRatio || 1); c.width = c.height = 26 * d; c.style.width = c.style.height = '26px'; var g = c.getContext('2d'); g.scale(d, d); mark(g, 13, 13, 5.5, st, due); return '<span class="gm-k"><img src="' + c.toDataURL() + '" width="26" height="26" alt="">' + esc(t) + '</span>'; }
     return [['strong', false, w], ['started', false, 'Started'], ['none', false, 'Not started'], ['strong', true, 'To review']].map(function (r) { return k(r[0], r[1], r[2]); }).join('');
   }
@@ -109,12 +109,12 @@ window.GalaxyMap = (function () {
        nearest spot that covers no point and no other name */
     var cc = P(CORE[0], CORE[1]), names = [];
     /* the core has one name with its count; each group's own name shows beside its stretch of the spiral when it is pointed at or chosen */
-    var SK = data.skills || [], cst = 0, cof = 0, cdue = 0; SK.forEach(function (g) { cst += g.strong; cof += g.of; cdue += g.due || 0; });
+    var SW = view.story ? 'main-sequence' : 'strong', SK = data.skills || [], cst = 0, cof = 0, cdue = 0; SK.forEach(function (g) { cst += g.strong; cof += g.of; cdue += g.due || 0; });
     if (cs.length) { var far = 0; cs.forEach(function (c) { far = Math.max(far, Math.hypot(c.sx - cc[0], c.sy - cc[1])); }); names.push({ core: 1, x: cc[0], y: cc[1] + far, ux: 0, uy: 1, href: '#map/s1', T: { name: 'Core skills', strong: cst, of: cof, due: cdue } }); }
     var FAR = 0; cs.forEach(function (c) { FAR = Math.max(FAR, Math.hypot(c.sx - cc[0], c.sy - cc[1])); });
     var groups = SK.map(function (g) { var m = cs.filter(function (c) { return c.g === g; }), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; m.forEach(function (c) { x0 = Math.min(x0, c.sx); y0 = Math.min(y0, c.sy); x1 = Math.max(x1, c.sx); y1 = Math.max(y1, c.sy); });
       var on = view.topic === g.t, mx = (x0 + x1) / 2, my = (y0 + y1) / 2, dx = mx - cc[0], dy = my - cc[1];
-      return '<a class="gm-g' + (on ? ' on' : '') + (dx < 0 ? ' r' : '') + '" href="#map/' + g.t + '" style="left:' + (x0 - 10).toFixed(1) + 'px;top:' + (y0 - 10).toFixed(1) + 'px;width:' + (x1 - x0 + 20).toFixed(1) + 'px;height:' + (y1 - y0 + 20).toFixed(1) + 'px"' + (FOC && !on ? ' tabindex="-1"' : '') + ' aria-label="' + esc(g.name) + '" data-say="' + esc(g.name + ' · ' + g.strong + ' of ' + g.of + ' strong' + (g.due ? ' · ' + g.due + ' to review' : '')) + '"></a>'; }).join('');
+      return '<a class="gm-g' + (on ? ' on' : '') + (dx < 0 ? ' r' : '') + '" href="#map/' + g.t + '" style="left:' + (x0 - 10).toFixed(1) + 'px;top:' + (y0 - 10).toFixed(1) + 'px;width:' + (x1 - x0 + 20).toFixed(1) + 'px;height:' + (y1 - y0 + 20).toFixed(1) + 'px"' + (FOC && !on ? ' tabindex="-1"' : '') + ' aria-label="' + esc(g.name) + '" data-say="' + esc(g.name + ' · ' + g.strong + ' of ' + g.of + ' ' + SW + (g.due ? ' · ' + g.due + ' to review' : '')) + '"></a>'; }).join('');
     (data.topics || []).forEach(function (T) {
       if (FOC && String(T.t) !== FT) return;
       var ps = T.ideas.map(function (x) { return XY[x.id]; }).filter(Boolean); if (!ps.length) return;
@@ -126,7 +126,7 @@ window.GalaxyMap = (function () {
     /* on a chosen arm every key idea is named beside its own point, so the arm reads like the list in the panel */
     var LB = FT ? fT.ideas.filter(function (x) { return SQ[x.id]; }).map(function (x) { return { x: x, q: SQ[x.id] }; }) : FG ? cs.filter(function (c) { return c.g.t === FG; }).map(function (c) { return { x: c.x, q: [c.sx, c.sy] }; }) : [];
     var lbl = LB.map(function (L) { return '<a class="gm-l' + (L.x.id === view.idea ? ' on" aria-current="true' : '') + '" href="#map/' + FOC + '/' + L.x.id + '" data-id="' + L.x.id + '">' + esc(L.x.name) + '</a>'; }).join('');
-    ov.innerHTML = links.join('') + names.map(function (n) { var T = n.T; return '<a class="gm-n' + (n.core ? ' gm-core' : '') + '" href="' + n.href + '"><b>' + esc(T.name) + '</b>' + (n.core ? ' ' : '') + '<span class="gm-cnt">' + T.strong + ' of ' + T.of + ' strong' + (T.due ? ' · <i>' + T.due + ' to review</i>' : '') + '</span><span class="gm-say"></span></a>'; }).join('') + groups + lbl +
+    ov.innerHTML = links.join('') + names.map(function (n) { var T = n.T; return '<a class="gm-n' + (n.core ? ' gm-core' : '') + '" href="' + n.href + '"><b>' + esc(T.name) + '</b>' + (n.core ? ' ' : '') + '<span class="gm-cnt">' + T.strong + ' of ' + T.of + ' ' + SW + (T.due ? ' · <i>' + T.due + ' to review</i>' : '') + '</span><span class="gm-say"></span></a>'; }).join('') + groups + lbl +
       (due ? '<a class="gm-rev" href="#map/review"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + due + ' to review</a>' : '') + '<div class="gm-key">' + keyHTML(view.story) + '</div>';
     var b0 = root.getBoundingClientRect(), keyH = ov.querySelector('.gm-key').offsetHeight, rv = ov.querySelector('.gm-rev');
     var busy = []; if (rv) { var rr = rv.getBoundingClientRect(); busy.push([rr.left - b0.left - 6, rr.top - b0.top - 6, rr.width + 12, rr.height + 12]); }
