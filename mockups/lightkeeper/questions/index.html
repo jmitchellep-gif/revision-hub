@@ -789,7 +789,7 @@ var OFF_ROUTE = '<p class="empty">This star is for Physics only. It isn\'t part 
 function backTo(){ try { var u = new URL(new URLSearchParams(location.search).get("back")); return u.origin === location.origin || u.origin === "https://script.google.com" ? u.href : ""; } catch (e) { return ""; } }
 function renderOne(){
   var b = backTo(), key = "one"; if (state.vi[key] == null) state.vi[key] = +HM[3] || 0;
-  $("#main").innerHTML = '<div class="head">' + (b ? '<a class="back" href="' + esc(b) + '">Back to the teacher view</a>' : '') + '<p class="kick">' + esc(D.topic) + (ONE.id ? ' · Question ' + esc(ONE.id) : '') + '</p><h2>' + esc(ONE.id ? D.stars[ONE.star].name : 'Question ' + HM[2]) + '</h2></div><div id="body">' + (ONE.id ? '<div class="chk">' + tryCard(ONE, key) + '</div>' : '<p class="empty">This question is no longer on the website.</p>') + '</div>';
+  $("#main").innerHTML = '<div class="head">' + (b ? '<a class="back" href="' + esc(b) + '">Back to the teacher view</a>' : '') + '<p class="kick">' + esc(D.topic) + (ONE.id ? ' · Question ' + esc(ONE.id.replace(/^.*?-0*/, '')) : '') + '</p><h2>' + esc(ONE.id ? D.stars[ONE.star].name : 'Question') + '</h2></div><div id="body">' + (ONE.id ? '<div class="chk">' + tryCard(ONE, key) + '</div>' : '<p class="empty">This question is no longer on the website.</p>') + '</div>';
 }
 function render(){
   if (ONE) return renderOne();

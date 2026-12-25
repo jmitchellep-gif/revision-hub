@@ -725,6 +725,8 @@ button.t-bx{position:relative}button.t-bx:hover{outline:2px solid var(--dash-ink
 @media(max-width:760px){.dash .bar{padding:0 8px;gap:4px}.dash .brand{font-size:0;gap:0}.dash .nav a{padding:0 9px;font-size:15px}.tch .d-sts{grid-template-columns:1fr 1fr}.p-home{height:auto;min-height:100vh;overflow:auto}.t-tb{overflow:visible}.d-st:nth-child(3){border-left:0}}
 @media(max-width:900px){.p-home{height:auto;min-height:100vh;overflow:auto}.t-two,.t-low{grid-template-columns:minmax(0,1fr)}.t-pan .t-key{flex-wrap:wrap}}
 @media(max-width:760px){.t-pan .t-pts{grid-auto-flow:row;grid-template-rows:none}.t-ph{flex-wrap:wrap}.t-pt,.t-sk .t-pt{grid-template-columns:130px 62px minmax(0,1fr)}.t-ex{overflow-x:auto}}
+/* phones: the classes get a row of their own under the name and buttons */
+@media(max-width:760px){.dash .bar{height:auto;flex-wrap:wrap;padding:4px 8px 6px}.dash .bar nav.nav{display:flex;order:3;flex:1 0 100%}.dash .bar .nav a{flex:none;min-height:44px}.dash .me a.who,.dash .me .who{padding:0 6px}}
 
 /* What the hub adds to the teacher pages: messages, and the Feedback page */
 .t-msg{margin:auto;text-align:center;font-size:20px;line-height:28px;font-weight:700}.t-msg p{margin:0 0 12px}
@@ -831,7 +833,7 @@ var TeacherSource = (function () {
     now.forEach(function (r) { var k = r.about === 'general' ? 'general' : r.about + ' ' + (r.item.split('#')[0] || r.page); if (!by[k]) l.push(by[k] = { r: r, all: [], i: l.length }); by[k].all.push(r); });
     l.sort(function (a, b) { return b.all.length - a.all.length || a.i - b.i; }); GROUPS = l;
     page.innerHTML = '<div class="f-top"><h1 tabindex="-1">Feedback<small>' + count(now.length, 'comment') + (DONE ? ' done' : '') + '</small></h1>' + (DONE || FB.some(function (r) { return r.done; }) ? '<button data-fbdone aria-pressed="' + DONE + '">Show done</button>' : '') + '</div><div class="f-all">' + (l.map(function (g, i) {
-      var r = g.r, url = place(r), id = r.item.split('#')[0], title = r.about === 'general' ? 'General' : r.about === 'question' ? (r.star ? 'Question ' + id + ': ' + r.star.n : r.name || 'Question ' + id) : r.name;
+      var r = g.r, url = place(r), id = r.item.split('#')[0], title = r.about === 'general' ? 'General' : r.about === 'question' ? (r.star ? r.star.n + ', question ' + id.replace(/^.*?-0*/, '') : r.name || 'Question') : r.name;
       return '<section class="f-one"><div class="f-hd"><h2>' + esc(title).replace(/ = /g, '\u00a0=\u00a0') + '</h2>' + (url ? '<a href="' + esc(url) + '" ' + (r.about === 'question' && ALL.url ? 'target="_top"' : 'target="_blank" rel="noopener"') + '>Open the ' + (r.about === 'question' ? 'question' : 'page') + '</a>' : '') + '<button data-fb="' + i + '">' + (DONE ? 'Not done' : 'Done') + '</button></div><ul>' + g.all.map(said).join('') + '</ul></section>';
     }).join('') || '<div class="t-msg"><p>' + (DONE ? 'Nothing marked as done.' : 'No feedback to look at.') + '</p></div>') + '</div>';
     $('.f-all').scrollTop = y;

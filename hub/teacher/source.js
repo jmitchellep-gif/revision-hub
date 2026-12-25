@@ -81,7 +81,7 @@ var TeacherSource = (function () {
     now.forEach(function (r) { var k = r.about === 'general' ? 'general' : r.about + ' ' + (r.item.split('#')[0] || r.page); if (!by[k]) l.push(by[k] = { r: r, all: [], i: l.length }); by[k].all.push(r); });
     l.sort(function (a, b) { return b.all.length - a.all.length || a.i - b.i; }); GROUPS = l;
     page.innerHTML = '<div class="f-top"><h1 tabindex="-1">Feedback<small>' + count(now.length, 'comment') + (DONE ? ' done' : '') + '</small></h1>' + (DONE || FB.some(function (r) { return r.done; }) ? '<button data-fbdone aria-pressed="' + DONE + '">Show done</button>' : '') + '</div><div class="f-all">' + (l.map(function (g, i) {
-      var r = g.r, url = place(r), id = r.item.split('#')[0], title = r.about === 'general' ? 'General' : r.about === 'question' ? (r.star ? 'Question ' + id + ': ' + r.star.n : r.name || 'Question ' + id) : r.name;
+      var r = g.r, url = place(r), id = r.item.split('#')[0], title = r.about === 'general' ? 'General' : r.about === 'question' ? (r.star ? r.star.n + ', question ' + id.replace(/^.*?-0*/, '') : r.name || 'Question') : r.name;
       return '<section class="f-one"><div class="f-hd"><h2>' + esc(title).replace(/ = /g, '\u00a0=\u00a0') + '</h2>' + (url ? '<a href="' + esc(url) + '" ' + (r.about === 'question' && ALL.url ? 'target="_top"' : 'target="_blank" rel="noopener"') + '>Open the ' + (r.about === 'question' ? 'question' : 'page') + '</a>' : '') + '<button data-fb="' + i + '">' + (DONE ? 'Not done' : 'Done') + '</button></div><ul>' + g.all.map(said).join('') + '</ul></section>';
     }).join('') || '<div class="t-msg"><p>' + (DONE ? 'Nothing marked as done.' : 'No feedback to look at.') + '</p></div>') + '</div>';
     $('.f-all').scrollTop = y;
