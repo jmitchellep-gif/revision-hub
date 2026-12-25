@@ -743,9 +743,10 @@ section.lrn:has(.fc-set,.fc-play,.fc-end){max-width:1320px;padding:10px 24px 14p
 .fc header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:40px;box-sizing:border-box;padding:6px 20px;background:var(--c);color:var(--lt-white);font:700 17px/22px var(--font-body)}
 .fc header span{display:flex;align-items:center;gap:6px;flex:none}.lrn .fc header .l-mk path{stroke:var(--lt-white)}
 .fc-t{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:safe center;gap:.5em;padding:14px 34px;line-height:1.25;overflow:hidden}
-.fc-f .fc-t{font-family:var(--font-head);font-weight:800;text-align:center}.lrn .fc-t p{margin:0}.lrn .fc-b .fc-t>p:first-child{font-weight:700}
+.fc-f .fc-t{font-family:var(--font-head);font-weight:800;text-align:center}.lrn .fc-t p{margin:0}.lrn .fc-b .fc-t>p:first-child{font-weight:500}
 .lrn .fc-t .fc-eg,.lrn .fc-t .fc-not{font-size:max(16px,.74em);line-height:1.35}.fc-t ol{margin:0;padding-left:1.3em;list-style:decimal}.fc-t li{margin-bottom:.3em}
-.lrn .fc-t mark{background:var(--card-mark);box-shadow:none;padding:0 .14em}
+/* key words: bold on a card, plain in the notes, never a highlighter (John, 25 Dec) */
+.lrn .fc-t mark,.lrn .l-def mark,.lrn .l-fd mark{background:none;box-shadow:none;padding:0;border-radius:0;font-weight:900}.lrn .l-fd mark{font-weight:inherit}
 .fc-foot{grid-area:foot;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:0 176px}.lrn .fc-you{flex:1 0 100%;margin:0;text-align:center;font-size:16px;color:var(--lt-soft)}
 .lrn .fc-foot input,.lrn .fc-foot textarea{flex:1;min-width:0;height:52px;box-sizing:border-box;font:400 18px/1.4 var(--font-body);padding:11px 14px;border:1.500px solid var(--lt-edge);border-radius:12px;resize:none;text-align:left}
 .lrn #turn{flex:none;min-height:52px;display:flex;align-items:center;gap:10px}#turn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
