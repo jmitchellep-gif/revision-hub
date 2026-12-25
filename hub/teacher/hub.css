@@ -1,0 +1,12 @@
+/* What the hub adds to the teacher pages: messages, and the Feedback page */
+.t-msg{margin:auto;text-align:center;font-size:20px;line-height:28px;font-weight:700}.t-msg p{margin:0 0 12px}
+.t-bad{position:fixed;z-index:990;left:50%;bottom:20px;transform:translateX(-50%);max-width:calc(100% - 32px);display:flex;align-items:center;gap:16px;padding:10px 12px 10px 18px;border-radius:12px;background:var(--dash-ink);color:var(--lt-white);font-size:16px;line-height:22px;font-weight:700}
+.t-bad button,.t-msg button{min-height:44px;padding:0 16px;border-radius:10px;border:0;font:inherit;font-size:16px;font-weight:800;background:var(--lt-main);color:var(--lt-white);cursor:pointer;white-space:nowrap}
+.t-wait *{cursor:progress!important}
+.dash .me a.who[aria-current]{background:var(--dash-bar-on)}.dash .me a.who{display:inline-flex;align-items:center;text-decoration:none}
+.f-top{padding:8px 16px;border-radius:13px;background:var(--dash-stats);display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none;min-height:48px}.f-top small{font-size:16px;font-weight:700;margin-left:12px}
+.f-all{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:9px}
+.f-one{flex:none;padding:10px 16px 6px;border-radius:13px;background:var(--dash-stats)}
+.f-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.f-hd h2{flex:1;min-width:220px;margin:0;font-size:19px;line-height:25px;font-weight:800}.f-hd a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.f-hd button,.f-top button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--dash-stats-line);background:var(--lt-white);color:var(--dash-ink);font:inherit;font-weight:800;cursor:pointer}.f-hd button:hover,.f-top button:hover{background:var(--dash-stats-hover)}.f-top button[aria-pressed=true]{background:var(--dash-ink);color:var(--lt-white)}
+.f-one ul{list-style:none;margin:6px 0 0;padding:0}.f-one li{padding:8px 0;border-top:1px solid var(--dash-stats-line)}.f-one li p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:75ch}.f-one li>b{display:block}.f-one li small{display:block;font-size:14px;line-height:20px;color:var(--dash-stats-soft)}

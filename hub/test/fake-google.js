@@ -41,7 +41,7 @@
       base64EncodeWebSafe: function (s) { return s; } };
     // the real one is only in Google; the pretend one gives the same student the same code every time
     g.PropertiesService = { getScriptProperties: function () { return { getProperty: function (k) { return k in props ? props[k] : 'made-up secret'; }, setProperty: function (k, v) { props[k] = String(v); }, deleteProperty: function (k) { delete props[k]; }, getProperties: function () { return Object.assign({}, props); } }; } };
-    g.ScriptApp = { getService: function () { return { getUrl: function () { return g.location ? g.location.href : ''; } }; } };
+    g.ScriptApp = { getService: function () { return { getUrl: function () { return g.location ? g.location.origin + g.location.pathname : ''; } }; } };
     g.Logger = { log: function (m) { F.logged = m; } };
     g.HtmlService = { createHtmlOutputFromFile: function (n) { return { getContent: function () { return F.files ? F.files[n] : ''; } }; }, createHtmlOutput: function (h) { var o = { html: h, setTitle: function () { return o; }, addMetaTag: function () { return o; } }; return o; } };
     // google.script.run: values are copied through JSON, as Google does

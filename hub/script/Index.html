@@ -15,88 +15,41 @@ button,select{font-family:inherit;font-size:16px;font-weight:700;line-height:1.2
 button:hover,select:hover{border-color:var(--sel-edge)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .strip{display:flex;align-items:center;gap:14px;padding:6px 16px;background:var(--panel2);border-bottom:1px solid var(--edge2)}
-.strip span{flex:1}.strip.bad{color:var(--warn);font-weight:700;padding:12px 24px}
+.strip span{flex:1}.strip a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--change-edge);background:var(--change);color:var(--ink);font-weight:700;text-decoration:none}.strip a:hover{border-color:var(--sel-edge)}.strip.bad{color:var(--warn);font-weight:700;padding:12px 24px}
 a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padding:0 20px;border-radius:12px;background:var(--main);color:var(--main-ink);font-weight:800;text-decoration:none}
-.t{overflow:auto;flex:1}
-.in{max-width:1400px;margin:0 auto;padding:14px 24px 40px}
-.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.head h1,.box h2,.mid h1{font-family:"Exo 2","Nunito Sans",system-ui,sans-serif}
-.head h1{font-size:24px;margin:0;flex:1}
-.cap{color:var(--mut);font-size:16px}
-.seg{display:inline-flex;border:1px solid var(--edge2);border-radius:10px;overflow:hidden}
-.seg button{border:0;border-radius:0;background:transparent}.seg button[aria-pressed=true]{background:var(--sel)}
-.box{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:14px 18px;margin-bottom:14px}
-.box h2{font-size:19px;margin:0 0 8px}
-.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 28px}
-.need h3{font-size:16px;margin:4px 0 2px;color:var(--warn)}
-.need ul{list-style:none;margin:0;padding:0}
-.need li{border-top:1px solid var(--edge);padding:4px 0 6px}
-.link{background:none;border:0;padding:0;min-height:36px;color:var(--ink);font-weight:700;text-align:left}.link:hover{text-decoration:underline}
-.need li .cap{display:block}.need .link{min-height:32px}
-.wide{overflow-x:auto}
-table{border-collapse:collapse;width:100%}
-th{font-size:16px;color:var(--mut);text-align:left;font-weight:700;padding:6px 8px;vertical-align:bottom}
-td{border-top:1px solid var(--edge);padding:4px 8px;height:44px}
-td .link,.cell,.grid .cap{white-space:nowrap}.grid th{white-space:normal!important}.grid td,.grid th{padding-left:3px;padding-right:3px}
-tbody tr:hover td{background:rgba(255,255,255,.04)}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.grid td.num,.grid th.num{padding-left:11px}.grid .seen{padding-left:12px;white-space:nowrap}.grid .tpc{width:74px;min-width:74px;white-space:nowrap!important}.grid .tpc,.grid .cell{padding-right:10px}.cell b{font-variant-numeric:tabular-nums}
-.bar{height:6px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--info)}
-.fl{color:var(--warn);font-weight:700;white-space:nowrap}
-.none{color:var(--dim)}
-.sort{position:relative;background:none;border:0;border-radius:6px;padding:12px 0 2px;min-height:0;vertical-align:bottom;color:inherit;font-weight:700;text-align:inherit;white-space:inherit}.sort:hover{color:var(--ink);text-decoration:underline}.sort i{position:absolute;margin-left:2px;padding-top:7px;font:700 11px/1 sans-serif;font-style:normal;color:var(--ink)}th[aria-sort]{vertical-align:bottom}th[aria-sort$=ending]{color:var(--ink)}button[aria-pressed=true]{background:var(--sel);border-color:var(--sel-edge)}
-.stack{display:flex;height:26px;border-radius:6px;overflow:hidden;min-width:170px;background:rgba(255,255,255,.06)}
-.stack i{font-style:normal;padding:0 3px;font-size:16px;font-weight:800;display:grid;place-items:center;color:#03050d;min-width:max-content}
-.s0{background:transparent;color:var(--mut)!important}.s1{background:#7f8bb5}.s2{background:#56B4E9}.s3{background:#fff3c4}
-.key{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 10px;color:var(--mut);font-size:16px}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid var(--edge2)}
-.fb ul{list-style:none;margin:0;padding:0}.fb li{border-top:1px solid var(--edge);padding:8px 0}.fb li p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:75ch}.fb h2{flex:1;margin:0;min-width:200px}.fb .head{margin-bottom:8px}.to{color:var(--sel-edge);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
-.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:14px;align-items:start}
-.stage{white-space:nowrap}
-.two th.tp{padding-top:14px;color:var(--ink);font-size:16px}
-@media (max-width:1240px){.in{padding:14px 14px 40px}.box{padding:14px 14px}}
-@media (max-width:1000px){.two{grid-template-columns:1fr}.in{padding:10px 12px 30px}}
 </style>
 </head>
 <body>
 <div id="app"><div class="mid"><h1>Cosmos</h1><p>Opening…</p></div></div>
 <script>
-/* The page Google serves. A student gets the Cosmos website in a frame, and this page carries saves between the website
-   and the Sheet. A teacher gets the teacher view, which never leaves this page, so names stay inside school Google. */
+/* The page Google serves a student: the Cosmos website in a frame. This page carries saves between the website and the Sheet.
+   A teacher who opens a student's website gets it too, with a strip along the top. The teacher view is Teacher.html. */
 (function () {
   'use strict';
-  var app = document.getElementById('app'), START = null, AS = null, C = null, S = null, CLS = '', TAB = 'class', TOPIC = 0, FB = null, GROUPS = [], DONE = false, ALL = false, GROUP = true, ORD = { grid: ['name', 1], stars: ['spec', 1], one: ['spec', 1] };     // ORD: the column each table is sorted by, and which way
+  var app = document.getElementById('app'), START = null, AS = /*AS*/null;      // AS: the code of the student a teacher has opened, filled in by doGet
   var ORIGIN = '*', SENT = false, SAVING = 0, AGAIN = null;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function call(name, args, ok, bad) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(bad || oops); r[name].apply(r, args); }
-  /** A teacher's page stays as it is when Google can't be reached; one line says so. */
-  function stay(html, y) {
-    return function (e) {
-      app.innerHTML = html; var t = document.querySelector('.t'); if (t) t.scrollTop = y;
-      var n = document.createElement('div'); n.className = 'strip bad'; n.setAttribute('role', 'alert'); n.textContent = 'That didn\'t open: ' + (e && e.message || e); app.insertBefore(n, app.firstChild);
-    };
-  }
-  function here() { var old = app.querySelector('.strip.bad'), t = document.querySelector('.t'); if (old) old.remove(); return stay(app.innerHTML, t ? t.scrollTop : 0); }
   function oops(e) { app.innerHTML = '<div class="mid"><h1>Cosmos</h1><p>' + esc(e && e.message || e) + '</p><p><button data-act="again">Try again</button></p></div>'; }
-  function busy(t) { app.innerHTML = '<div class="mid"><h1>Cosmos</h1><p>' + esc(t) + '</p></div>'; }
-  var D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function date(t) { var d = new Date(t); return D[d.getDay()] + '\u00a0' + d.getDate() + '\u00a0' + M[d.getMonth()]; }
-  function nm(s) { return esc(s).replace(/ = /g, '\u00a0=\u00a0'); }     // an equation in a name stays on one line
-  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
-  var SHORT = ['Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'];     // the topic names the website uses, and the only ones shown here
-  function stageKey(l) { return l.map(function (x, i) { return '<span><i class="s' + i + '"></i>' + x[0] + (x[1] ? ' <b>' + x[1] + '</b>' : '') + '</span>'; }).join(''); }
 
   /* ---------------- student: the website in a frame ---------------- */
   /* The website starts loading while Google is still looking up the student's work; whichever is ready first waits for the other. */
   var SITE = window.COSMOS_SITE || 'https://jmitchellep-gif.github.io/revision-hub/hub/start.html', READY = false;
-  function frame(who) {
-    READY = false; SENT = false; START = null; ORIGIN = new URL(SITE).origin;
-    app.innerHTML = who ? '<div class="strip"><span><b>' + esc(who.name) + '</b> · ' + esc(who.cls) + (who.readOnly ? ' · looking only, nothing is saved' : ' · made-up student, saves as them') + '</span><button data-act="back">Back to the teacher view</button></div>' : '';
+  function frame() {
+    READY = false; SENT = false; ORIGIN = new URL(SITE).origin; app.innerHTML = '';
     var f = document.createElement('iframe');
     f.id = 'site'; f.name = 'cosmos-frame'; f.title = 'Cosmos'; f.src = SITE;
     app.appendChild(f);
   }
-  function openSite(d, who) {
-    if (d.site !== SITE) { SITE = d.site; frame(who); }
+  /** A teacher sees whose website this is, and the way back. */
+  function strip(d) {
+    var n = document.createElement('div'), u = d.student; n.className = 'strip';
+    n.innerHTML = '<span><b>' + esc(u.name) + '</b> · ' + esc(u.cls) + (u.readOnly ? ' · looking only, nothing is saved' : ' · made-up student, saves as them') + '</span><a class="back" target="_top" href="' + esc(d.url) + '">Back to the teacher view</a>';
+    app.insertBefore(n, app.firstChild);
+  }
+  function openSite(d) {
+    if (d.site !== SITE) { SITE = d.site; frame(); }
+    if (d.teacher) strip(d);
     START = d;
     if (READY) begin();
   }
@@ -130,180 +83,21 @@ tbody tr:hover td{background:rgba(255,255,255,.04)}
     app.innerHTML = '<div class="mid"><h1>A different person is signed in to Google</h1><p>' + (START.url ? '<a class="go" target="_top" href="' + esc(START.url) + '">Open Cosmos as them</a>' : 'Reload the page to open Cosmos as them.') + '</p></div>';
   }
 
-  /* ---------------- teacher ---------------- */
-  function loadClass() {
-    var back = here(), was = C ? C.cls : '', a = document.activeElement, on = a && a.id === 'cls' ? '#cls' : a && a.dataset && a.dataset.act === 'refresh' ? '[data-act=refresh]' : '';
-    function focus() { var x = on && document.querySelector(on); if (x) x.focus({ preventScroll: true }); }
-    function failed(e) { AGAIN = loadClass; if (!C) return oops(e); CLS = was; back(e); var s = document.getElementById('cls'); if (s) s.value = CLS; focus(); }
-    function got(r) {
-      if (CLS && r.classes.indexOf(CLS) < 0) { CLS = ''; call('api_class', [''], got, failed); return; }     // that class was renamed or emptied in the Sheet
-      C = r; if (TAB === 'feedback') { FB = null; loadFeedback(); } teacher(); focus();
-    }
-    busy('Reading the class…'); S = null;
-    call('api_class', [CLS], got, failed);
-  }
-  function starName(id) { var s = C.stars.filter(function (x) { return x.id === id; })[0]; return s ? s.n : id; }
-
-  /** Draw again without losing the reader's place or the keyboard's. */
-  function draw(html, top) {
-    var a = document.activeElement, id = a && a.id ? '#' + a.id : '', b = document.querySelector('.t');
-    if (a && a.dataset) ['tab', 'act', 'student'].forEach(function (k) { if (a.dataset[k]) id = '[data-' + k + '="' + a.dataset[k] + '"]'; });
-    var y = top == null ? b ? b.scrollTop : 0 : top;
-    app.innerHTML = html;
-    b = document.querySelector('.t'); if (b) b.scrollTop = y;
-    a = id && document.querySelector(id); if (a) a.focus({ preventScroll: true });
-  }
-  var PLACE = 0, OPENED = '';     // where the class list was, and who was opened from it
-
-  function teacher(top) {
-    draw( '<div class="t"><div class="in"><header class="head"><h1>Cosmos · Teacher view</h1>' +
-      '<span class="cap">' + plural(C.students.length, 'student') + ' · read at ' + new Date(C.now).toTimeString().slice(0, 5) + '</span>' +
-      (TAB === 'feedback' ? '' : '<select id="cls" aria-label="Class"><option value="">All classes</option>' + C.classes.map(function (c) { return '<option' + (c === CLS ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>') +
-      '<span class="seg">' + [['class', 'Students'], ['stars', 'Key ideas'], ['feedback', 'Feedback']].map(function (x) { return '<button data-tab="' + x[0] + '" aria-pressed="' + (TAB === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</span>' +
-      '<button data-act="refresh">Refresh</button></header>' + (TAB === 'class' ? needs() + grid() : TAB === 'stars' ? stars() : feedback()) + '</div></div>', top);
-  }
-
-  /* ---- what students sent from the Feedback box, one block for each question or page, most reported first ---- */
-  function loadFeedback() { call('api_feedback', [], function (l) { FB = l; if (C && !S && TAB === 'feedback') teacher(); }, function (e) { if (C && !S && TAB === 'feedback') here()(e); }); }
-  /** The question on John's review page, or the page itself. Only ever an address on the Cosmos website. */
-  function place(r) {
-    var q = /^(S\d+)-[\w-]+$/.exec(r.item.split('#')[0]), s = q && C.stars.filter(function (x) { return x.id === q[1]; })[0], o = new URL(SITE);
-    if (r.about === 'question' && s) return new URL('../mockups/lightkeeper/questions/index.html?topic=' + SHORT[s.t - 1].toLowerCase() + '#' + q[1] + '/try/' + r.item.split('#')[0], SITE).href;
-    return r.about !== 'general' && /^\/[\w-][\w\-.\/#]*$/.test(r.page) && !/#run$/.test(r.page) ? o.origin + r.page : '';
-  }
-  function feedback() {
-    if (!FB) return '<section class="box">Reading the feedback…</section>';
-    var by = {}, l = [], n = FB.filter(function (r) { return r.done; }).length;
-    FB.filter(function (r) { return r.done === DONE; }).forEach(function (r) {
-      var k = r.about === 'general' ? 'general' : r.about + ' ' + (r.item.split('#')[0] || r.page); if (!by[k]) l.push(by[k] = { r: r, all: [], i: l.length }); by[k].all.push(r);
-    });
-    l.sort(function (a, b) { return b.all.length - a.all.length || a.i - b.i; }); GROUPS = l;
-    return '<div class="head">' + '<span class="cap" style="flex:1">' + (DONE ? 'Done' : 'To look at') + ': ' + plural(FB.filter(function (r) { return r.done === DONE; }).length, 'comment') + '</span>' + (n || DONE ? '<button data-act="done" aria-pressed="' + DONE + '">Show done</button>' : '') + '</div>' +
-      (l.length ? l.map(function (g, i) {
-        var r = g.r, url = place(r), id = r.item.split('#')[0], s = C.stars.filter(function (x) { return x.id === id.split(/[-\/]/)[0]; })[0];
-        var title = r.about === 'general' ? 'General' : r.about === 'question' ? (s ? 'Question ' + id + ': ' + s.n : r.name || 'Question ' + id) : r.name;
-        return '<section class="box fb"><div class="head"><h2>' + nm(title) + '</h2><span class="cap">' + plural(g.all.length, 'comment') + '</span>' + (url ? '<a class="to" href="' + esc(url) + '" target="_blank" rel="noopener">Open the ' + (r.about === 'question' ? 'question' : 'page') + '</a>' : '') + '<button data-fb="' + i + '">' + (DONE ? 'Not done' : 'Done') + '</button></div><ul>' +
-          g.all.map(function (x) { var v = x.item.split('#')[1]; return '<li>' + (x.why ? '<b>' + esc(x.why) + '</b>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '<div class="cap">' + (x.named ? esc(x.who) + ' · ' + date(x.t) : 'No name · ' + M[new Date(x.t).getMonth()] + '\u00a0' + new Date(x.t).getFullYear()) + (x.about === 'question' && /^\d+$/.test(v) ? ' · version ' + (Number(v) + 1) + ' of its numbers' : v && !/^n\d+$/.test(v) ? ' · ' + esc(v) : '') + (x.screen ? ' · ' + (x.named ? 'screen ' : '') + esc(x.screen) : '') + '</div></li>'; }).join('') + '</ul></section>';
-      }).join('') : '<section class="box">' + (DONE ? 'Nothing marked as done.' : 'No feedback to look at.') + '</section>');
-  }
-
-  function needs() {
-    var L = C.students, g = [], more = false;
-    function item(s, txt) { return '<li><button class="link" data-student="' + esc(s.email) + '">' + esc(s.name) + '</button><span class="cap">' + txt + '</span></li>'; }
-    function group(h, l) { if (l.length) g.push('<div><h3>' + h + '</h3><ul>' + (ALL ? l : l.slice(0, 3)).join('') + '</ul></div>'); more = more || l.length > 3; }
-    group('Rated high, scored low', L.filter(function (s) { return s.over.length; }).sort(function (a, b) { return b.over.length - a.over.length; }).map(function (s) {
-      var w = s.over.slice().sort(function (a, b) { return a.pct - b.pct; })[0];
-      return item(s, plural(s.over.length, 'key idea') + ', lowest ' + nm(starName(w.star)) + ' ' + w.pct + '%'); }));
-    group('No work for ' + C.inactiveDays + ' days', L.filter(function (s) { return s.inactive; }).map(function (s) { return item(s, s.last ? 'last worked ' + date(s.last) : 'nothing saved yet'); }));
-    group('Marks their own answers high', L.filter(function (s) { return s.selfMark; }).map(function (s) { return item(s, s.selfMark.self + '% self-marked, ' + s.selfMark.site + '% when marked for them'); }));
-    group('Lowered their target', L.filter(function (s) { return s.lowered; }).map(function (s) { return item(s, s.lowered.from + ' to ' + s.lowered.to + ' on ' + date(s.lowered.t)); }));
-    return g.length ? '<section class="box"><div class="head" style="margin:0"><h2 style="flex:1;margin:0">Worth a look</h2>' + (more ? '<button data-act="all" aria-expanded="' + ALL + '">' + (ALL ? 'Show fewer' : 'Show all') + '</button>' : '') + '</div><div class="need">' + g.join('') + '</div></section>' : '';
-  }
-
-  /** A column heading that sorts its table: once for lowest first, again for highest first. */
-  function th(tbl, key, label, cls, full) {
-    var on = ORD[tbl][0] === key, up = ORD[tbl][1] > 0;
-    return '<th' + (cls ? ' class="' + cls + '"' : '') + ' aria-sort="' + (on ? up ? 'ascending' : 'descending' : 'none') + '"><button class="sort" id="by-' + tbl + '-' + key + '" data-by="' + tbl + ' ' + key + '"' + (full ? ' title="' + full + '" aria-label="' + full + '"' : '') + '>' + label + '<i aria-hidden="true">' + (on ? up ? '▲' : '▼' : '') + '</i></button></th>';
-  }
-  /** Sorted copy. Rows with nothing in that column always go last; ties keep the order they had. */
-  function sorted(l, tbl, get) {
-    var key = ORD[tbl][0], dir = ORD[tbl][1], f = get[key] || (/^t\d$/.test(key) ? function (s) { var t = s.topics[key[1]]; return t.tried ? t.lit / t.total : null; } : null);
-    return l.map(function (x, i) { return [f ? f(x) : i, i, x]; }).sort(function (a, b) {
-      if (a[0] == null || b[0] == null) return (a[0] == null) - (b[0] == null) || a[1] - b[1];
-      return (typeof a[0] === 'string' ? a[0].localeCompare(b[0], 'en-GB', { numeric: true }) : a[0] - b[0]) * dir || a[1] - b[1];
-    }).map(function (x) { return x[2]; });
-  }
-
-  function grid() {
-    if (!C.students.length) return '<section class="box">No students yet.</section>';
-    var many = !CLS && C.classes.length > 1, L = sorted(C.students, 'grid', { name: function (s) { return s.name; }, lit: function (s) { return s.lit / s.total; }, due: function (s) { return s.fading; }, rated: function (s) { return s.rated / s.total; }, target: function (s) { return s.target; }, last: function (s) { return s.last; } });
-    function row(s) {
-      return '<tr><td><button class="link" data-student="' + esc(s.email) + '">' + esc(s.name) + '</button><div class="cap">' + esc(s.cls) + (s.route === '4SD0' ? ' · Double Award' : ' · Physics') + '</div></td>' +
-        s.topics.map(function (t) { return '<td class="cell">' + (t.tried ? '<b>' + t.lit + '</b> / ' + t.total + '<div class="bar"><i style="width:' + 100 * t.lit / t.total + '%"></i></div>' : '<span class="none">–</span>') + '</td>'; }).join('') +
-        '<td class="num"><b>' + s.lit + '</b> / ' + s.total + '</td><td class="num">' + s.fading + '</td><td class="num">' + s.rated + ' / ' + s.total + '</td><td class="num">' + (s.target || '–') + '</td><td class="seen">' + (s.inactive ? '<span class="fl">' : '<span>') + (s.last ? date(s.last) : 'No work yet') + '</span></td></tr>';
-    }
-    var groups = many && GROUP ? C.classes.concat(L.some(function (s) { return !s.cls; }) ? [''] : []) : null;
-    return '<section class="box wide"><div class="head" style="margin:0"><h2 style="flex:1;margin:0">Key ideas lit, by topic</h2>' + (many ? '<button data-act="group" aria-pressed="' + GROUP + '">Group by class</button>' : '') + '</div><table class="grid"><thead><tr>' + th('grid', 'name', 'Student') +
-      C.topics.map(function (t, i) { return th('grid', 't' + i, (i + 1) + '. ' + SHORT[i].slice(0, 3), 'tpc', SHORT[i]); }).join('') + th('grid', 'lit', 'Lit', 'num') + th('grid', 'due', 'Due for review', 'num') + th('grid', 'rated', 'Rated', 'num') + th('grid', 'target', 'Target', 'num') + th('grid', 'last', 'Last worked', 'seen') + '</tr></thead><tbody>' +
-      (groups ? groups.map(function (c) { var l = L.filter(function (s) { return s.cls === c; }); return l.length ? '<tr><th class="tp" colspan="14" scope="rowgroup">' + (esc(c) || 'No class') + ' <span class="cap">' + plural(l.length, 'student') + '</span></th></tr>' + l.map(row).join('') : ''; }).join('') : L.map(row).join('')) + '</tbody></table></section>';
-  }
-
-  function stars() {
-    var L = sorted(C.stars.filter(function (s) { return s.students && (!TOPIC || s.t === TOPIC); }), 'stars', { lit: function (s) { return (s.stages[2] + s.stages[3]) / s.students; }, due: function (s) { return s.fading; }, level: function (s) { return s.level; }, pct: function (s) { return s.pct; }, over: function (s) { return s.over; } });
-    if (ORD.stars[0] === 'spec' && ORD.stars[1] < 0) L.reverse();
-    return '<section class="box wide"><div class="head"><select id="topic" aria-label="Topic"><option value="0">All topics</option>' + C.topics.map(function (t, i) { return '<option value="' + (i + 1) + '"' + (TOPIC === i + 1 ? ' selected' : '') + '>' + SHORT[i] + '</option>'; }).join('') + '</select>' +
-      '<div class="key" style="margin:0">' + stageKey(C.stages) + '</div></div>' +
-      (L.length ? '<table><thead><tr>' + th('stars', 'spec', 'Key idea') + th('stars', 'lit', 'Students at each stage') + th('stars', 'due', 'Due for review', 'num') + th('stars', 'level', 'Average rating', 'num') + th('stars', 'pct', 'Average result', 'num') + th('stars', 'over', 'Rated high, scored low', 'num') + '</tr></thead><tbody>' +
-      L.map(function (s) {
-        return '<tr><td><b>' + nm(s.n) + '</b><div class="cap">' + SHORT[s.t - 1] + ' · ' + s.pts.join(', ') + (s.route ? ' · Physics only' : '') + '</div></td><td><div class="stack" role="img" aria-label="' + s.stages.map(function (n, i) { return n + ' ' + C.stages[i][0].toLowerCase(); }).join(', ') + '">' +
-          s.stages.map(function (n, i) { return n ? '<i class="s' + i + '" style="flex:' + n + '">' + n + '</i>' : ''; }).join('') + '</div></td><td class="num">' + s.fading + '</td><td class="num">' + (s.level == null ? '<span class="none">–</span>' : s.level.toFixed(1)) + '</td><td class="num">' + (s.pct == null ? '<span class="none">–</span>' : s.pct + '%') + '</td><td class="num">' + (s.over ? '<span class="fl">' + s.over + '</span>' : '0') + '</td></tr>';
-      }).join('') + '</tbody></table>' : '<p class="cap">None.</p>') + '</section>';
-  }
-
-  function openStudent(email) { var back = here(), was = S; busy('Reading their work…'); call('api_student', [email], function (r) { S = r; student(0); }, function (e) { S = was; back(e); }); }
-  function student(top) {
-    var names = {}; S.stars.forEach(function (s) { names[s.id] = s.n; });
-    function row(s) {
-      var v = S.state[s.id];
-      return '<tr><td>' + nm(s.n) + '</td><td class="stage">' + (v.stage ? S.stages[v.stage][0] : '<span class="none">' + S.stages[0][0] + '</span>') + '</td><td class="num">' + (v.level == null ? '<span class="none">–</span>' : v.level) + '</td><td class="num">' + (v.pct == null ? '<span class="none">–</span>' : v.pct + '%') + '</td><td>' +
-        ([v.fading ? 'Due for review' : '', v.flag === 'over' ? '<span class="fl">Rated high, scored low</span>' : v.flag === 'under' ? 'Better than they think' : ''].filter(String).join('<br>') || (v.due ? 'Next check ' + date(v.due) : '')) + '</td></tr>';
-    }
-    // in course order under topic headings; sorted by any other column, one list
-    var of = function (k) { return function (s) { return S.state[s.id][k]; }; }, L = sorted(S.stars, 'one', { stage: of('stage'), level: of('level'), pct: of('pct'), due: function (s) { var v = S.state[s.id]; return v.fading ? v.flag === 'over' ? 0 : 1 : v.flag === 'over' ? 2 : v.flag === 'under' ? 3 : v.due || null; } });     // in the order of what the column says
-    var rows = ORD.one[0] !== 'spec' ? L.map(row).join('') : S.topics.map(function (t, i) {
-      var l = L.filter(function (s) { return s.t === i + 1; });
-      return l.length ? '<tr><th class="tp" colspan="5" scope="rowgroup">' + SHORT[i] + '</th></tr>' + l.map(row).join('') : '';
-    }).join('');
-    draw('<div class="t"><div class="in"><header class="head"><button data-act="class">Back to the class</button><h1>' + esc(S.name) + '</h1><span class="cap">' + esc(S.cls) + (S.route === '4SD0' ? ' · Double Award' : ' · Physics') + ' · Target ' + (S.target || 'not set') + ' · ' + (S.last ? 'Last worked ' + date(S.last) : 'No work yet') + '</span><button data-act="as">Open their website</button></header>' +
-      '<div class="two"><section class="box wide"><table><thead><tr>' + th('one', 'spec', 'Key idea') + th('one', 'stage', 'Stage') + th('one', 'level', 'Rating', 'num') + th('one', 'pct', 'Recent results', 'num') + th('one', 'due', 'Status') + '</tr></thead><tbody>' + rows + '</tbody></table></section>' +
-      '<div><section class="box"><h2>Results so far</h2><table><tbody>' + S.marks.map(function (m) { return '<tr><td><b>' + m.name + '</b>' + (m.auto == null ? '' : '<div class="cap">' + m.auto + '% automarked</div>') + '</td><td class="num">' + (m.pct == null ? '<span class="none">–</span>' : '<b>' + m.pct + '%</b>') + '</td></tr>'; }).join('') + '</tbody></table></section>' +
-      '<section class="box"><h2>Latest results</h2>' + (S.results.length ? '<table><tbody>' + S.results.map(function (r) { return '<tr><td><b>' + nm(names[r.star] || r.star) + '</b><div class="cap">' + esc(r.kind === 'Teacher exam' ? r.name : r.kind) + (r.auto ? '' : ', self-marked') + ' · ' + date(r.t) + '</div></td><td class="num">' + r.got + ' / ' + r.of + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="cap">None yet.</p>') + '</section></div></div></div></div>', top);
-  }
-
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    var d = b.dataset;
-    if (d.student) { PLACE = document.querySelector('.t').scrollTop; OPENED = d.student; openStudent(d.student); }
-    else if (d.tab) { TAB = d.tab; if (TAB === 'feedback') { FB = null; loadFeedback(); } teacher(0); }
-    else if (d.act === 'done') { DONE = !DONE; teacher(0); }
-    else if (d.fb) {
-      var set = !DONE, some = GROUPS[+d.fb].all, wrong = here(); b.disabled = true;
-      call('api_feedbackDone', [some.map(function (r) { return r.id; }), set], function () { some.forEach(function (r) { r.done = set; }); if (C && !S && TAB === 'feedback') { teacher(); var next = document.querySelector('[data-fb="' + Math.min(+d.fb, GROUPS.length - 1) + '"]') || document.querySelector('[data-act=done]'); if (next) next.focus({ preventScroll: true }); } }, wrong);
-    }
-    else if (d.by) {
-      var q = d.by.split(' '), o = ORD[q[0]];
-      ORD[q[0]] = [q[1], o[0] === q[1] ? -o[1] : 1];
-      if (q[0] === 'one') student(); else teacher();
-    }
-    else if (d.act === 'group') { GROUP = !GROUP; teacher(); }
-    else if (d.act === 'all') { ALL = !ALL; teacher(); }
-    else if (d.act === 'refresh') loadClass();
-    else if (d.act === 'again') { if (AGAIN) AGAIN(); }
-    else if (d.act === 'class') { if (C) { S = null; teacher(PLACE); var f = document.querySelector('td [data-student="' + OPENED + '"]'); if (f) f.focus({ preventScroll: true }); } else loadClass(); }
-    else if (d.act === 'as') {
-      var stop = here(), who = { name: S.name, cls: S.cls, readOnly: !S.test };
-      AS = S.email; frame(who);
-      call('api_start', [AS], function (d) { if (AS === d.email) openSite(d, who); }, function (e) { if (AS) { AS = null; stop(e); } });
-    }
-    else if (d.act === 'back') {
-      b.disabled = true;
-      var until = Date.now() + 10000, from = AS;
-      (function read() {      // work on its way to the Sheet lands first, so the page that opens includes it
-        if (SAVING > 0 && Date.now() < until) return setTimeout(read, 200);
-        call('api_student', [from], function (r) { AS = null; START = null; C = null; S = r; student(0); }, function () { b.disabled = false; b.textContent = 'No connection. Try again'; });
-      })();
-    }
-  });
-  document.addEventListener('change', function (e) {
-    if (e.target.id === 'cls') { CLS = e.target.value; loadClass(); }
-    if (e.target.id === 'topic') { TOPIC = Number(e.target.value); teacher(); }
+    if (e.target.closest('[data-act=again]')) return AGAIN();
+    var a = e.target.closest('a.back'); if (!a || !SAVING) return;
+    e.preventDefault(); var until = Date.now() + 4000;      // work on its way to the Sheet lands first, so the teacher view includes it
+    (function on() { if (SAVING > 0 && Date.now() < until) return setTimeout(on, 200); SAVING = 0; a.click(); })();
   });
 
   var WORK = /*WORK*/null;     // filled in by doGet when this student's work is ready
   function start() {
     AGAIN = start; app.innerHTML = ''; frame();
     if (WORK) { var w = WORK; WORK = null; return openSite(w); }
-    call('api_start', [null], function (d) { if (d.student) openSite(d); else { SITE = d.site; START = null; C = d.first; teacher(); } });
+    call('api_start', [AS], function (d) {
+      if (d.student) return openSite(d);
+      app.innerHTML = '<div class="mid"><h1>Cosmos</h1><p><a class="go" target="_top" href="' + esc(d.url) + '">Open the teacher view</a></p></div>';
+    });
   }
   start();
 })();

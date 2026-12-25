@@ -12,7 +12,8 @@ Strand 8. First build Tue 22 Dec 2026. Try it with a made-up class: https://jmit
 | File | What it does |
 | --- | --- |
 | `hub/script/Code.js` | Sign-in, saving, reading, teacher view data (Apps Script) |
-| `hub/script/Index.html` | The page Google serves: the website's frame, or the teacher view |
+| `hub/script/Index.html` | The page Google serves a student: the website's frame. Also a teacher who opens a student's website |
+| `hub/script/Teacher.html`, `TeacherData.js` | The teacher view, and what works out its numbers. Made from `mockups/teacher` and `hub/teacher` by `node hub/tools/make-teacher-page.js`: change those, never these |
 | `mockups/lightkeeper/star-rules.js` | The star rules, used by the website and the teacher view. `hub/script/Stars.js` is a copy for Google |
 | `hub/script/StarList.js` | The 81 stars, made from `stars.js` by `node hub/tools/make-star-list.js`. Run that after changing `stars.js` or `star-rules.js`; it copies both |
 | `hub/script/TestData.js` | Made-up results for students whose address ends `@example.test` |
@@ -22,6 +23,17 @@ Strand 8. First build Tue 22 Dec 2026. Try it with a made-up class: https://jmit
 | `hub/demo.html`, `hub/test/` | The try-it page, the pretend Sheet and the tests: `node hub/test/hub.test.js` (rules, saving, access) `node hub/test/saving.test.js` (each kind of page saves its work, in a browser) and `node hub/test/student.test.js` (the student site: everything is saved once and comes back) |
 
 The December test build's code is in the Git history (`hub/script/`, first commit). Its Sheet tabs are used as they are; only `CosmosLog` is new.
+
+## The teacher view
+The class page John approved on 26 Dec, and the student page that goes with it (`mockups/teacher/class.html`, designed in "Design a useful teacher dashboard"; why each thing is there: `docs/teacher-view.md`). Needs the next deploy.
+- **Which page opens:** `page_` in `Code.js`. A student gets `Index.html`; a teacher gets `Teacher.html`; `?student=<code>` is a teacher opening that student's website. It only picks the page: every `api_` function checks who is asking.
+- **What reaches the browser:** first names (`Jo S` where two in a class are both Jo), scores and a code for each student. No address, no answers, nothing they typed. A student's own page has their full name. The code is the one that keeps one student's unsent work apart from another's (`key_`), so no address is ever in a link.
+- **`hub/teacher/source.js`** takes the place of `class-demo.js`: `api_classes` for every class at once, `api_studentPage` for one student, `api_taught` for the topics taught. It also draws Feedback.
+- **Topics taught** go in a `Classes` tab, made by the first tick: one row a class, with the topics by name, which a teacher can also edit there. A class with none listed shows all eight. A tick shows at once and is saved behind it; if it can't be saved, the page says so.
+- **A class on both courses** takes the course most of its students are on. Each student is judged on their own.
+- **Exams** are real totals from `ExamQuestions` and `ExamMarks`. Papers sat on the website are listed too, but count towards the average grade only if they were timed and at least half answered.
+- **Left out of the approved page,** and so gone from the hub: Key ideas for a whole class, lowered targets, and the note on students who mark themselves high. The code is in the Git history.
+- Tests: `node hub/test/teacher.test.js` (browser), and the "teacher view" ones in `hub.test.js`.
 
 ## What is saved
 
@@ -75,7 +87,7 @@ To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to
 - **The list:** `mockups/lightkeeper/skill-stars.js` (`LK_SKILL_STARS`) and `COSMOS_CORE` on the Google side. Both are made from `data/skill-spec-points.csv` by `node hub/tools/make-star-list.js`; don't edit them. The number is the topic's in the rungs, so rung 8.3 is on K8. `pts` are skill points: S1.3 is a skill point, S13 is a topic star.
 - **A check** is a row in `lk-skills-results`: `{id, t, star: "K8", kind: "Star check", got, of, auto: true, asked}`, with `of` 10 for the Check and 5 for a quick check. Question ids start with the skill point (`S1.10-to`), so `asked` shows how each point is going. The number after `#` is the seed: `COSMOS_CHECK.remake('S1.10-three#48213')` makes the exact question again. An option is saved by its place in the question's own list, so `0` is the right one. The exception is questions about lettered points on a graph (`S2.7-anom`, and those from rungs 8.3 and 8.4): A is 0.
 - **A finished Learn section** goes in `lk-learned` with the K id. **Confidence** in a skill point goes in `lk-rate5` with its id.
-- They come back in their own list, so they never mix with the 81 topic stars or the Star check percentage. `COSMOS_HUB.read().core` gives `{stars, results, state}` on a page that loads `skill-stars.js`. The teacher view doesn't show them yet.
+- They come back in their own list, so they never mix with the 81 topic stars or the Star check percentage. `COSMOS_HUB.read().core` gives `{stars, results, state}` on a page that loads `skill-stars.js`. The teacher view counts them under Core skills.
 - Rows from before 24 Dec (`Skill learn`, `Skill test`) stay in the Sheet and light nothing.
 
 ## Feedback
@@ -105,7 +117,7 @@ John, 22 to 24 Dec 2026 (`docs/decisions.md`, "Lighting a star"; it replaces the
 - **It fades after 1 day, then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year.** It fades at midnight, so work done on Monday evening is due from Tuesday morning. A review at 80% (4 out of 5) restores it and moves it to the next gap; a failed one takes it back a gap.
 - **Reviewing late changes nothing** (John): the next gap depends on how many reviews the student has passed, not how long they were away.
 - **Exam date:** a star that would next fade after the exam fades 3 weeks before it instead. Set it in `Config` as `Exam date`, or per student in an `Exam date` column in `Students`. Both are optional.
-- **Home** offers at most 3 fading stars a day and never counts them. The teacher view does.
+- **Home** offers at most 3 fading stars a day and never counts them. The teacher view doesn't show fading stars.
 
 Every number is in `RULES` at the top of `mockups/lightkeeper/star-rules.js`. After changing it, run `node hub/tools/make-star-list.js`. Two checks a day count for one star, except reviews of a fading star and tests in a simulation, which always count; Home stops offering a star once its two are used, and a third check says it's practice. A check on a main-sequence star before it fades is practice too. Self-marked answers can restore a fading star but never light one or make it main-sequence (like any answer, one marked right can turn a nebula into a protostar). Exam questions count once a star has 3 marks within 7 days.
 
@@ -164,7 +176,7 @@ A result may carry `asked`: a list of `[question id, 1 or 0 for right]`, with `#
 ## Speed
 
 - Page changes: `live.js` fetches what the next pages need while the student reads, so a suggested page opens in about 0.2 s instead of 0.75 s (150 ms connection). The star chart's glow is blurred once at quarter size: 1.4 s instead of 11.9 s on a machine with no graphics card.
-- Opening the link: the website starts loading while Google looks the student up, and a teacher's first page comes with the first answer, not a second one.
+- Opening the link: the website starts loading while Google looks the student up. A teacher's page opens first and asks for the classes itself.
 - Ready work: reading the Sheet takes about 3 s, so each student's work is kept ready in Google's own cache (never on the laptop) and sent inside the page. `keepReady` makes everyone's copies each hour, and every save updates the student's own. A copy that is missing or may have missed a row isn't used; the Sheet is read instead. The rules are at the top of the cache section in `Code.js`.
 - Saving: only one save can write to the Sheet at a time, about 0.9 s each, so with 30 at once the last waited 27 s (John's test, 24 Dec). Saves that arrive together are now written as one group (`together_` in `Code.js`). **Built and tested on the pretend Sheet; not on Google yet.** Google also allows only 30 calls at once under the owner's account, so a long queue would have kept other students out.
 - New students, class changes and exam marks reach students within an hour. A student taken off the list can still open their own work for that hour. To send changes at once, run **forgetCopies**. The teacher view always reads the Sheet.

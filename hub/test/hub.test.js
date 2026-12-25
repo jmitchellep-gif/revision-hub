@@ -3,11 +3,13 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), assert = r
 const F = require('./fake-google.js'), dir = path.join(__dirname, '../script/');
 const g = { console, Math, Date, JSON }; vm.createContext(g);
 F.install(g, { teacher: 'teacher@example.test', me: 'teacher@example.test', sheet: F.sampleSheet('https://example.test/start.html') });
-['Stars.js', 'StarList.js', 'Code.js', 'TestData.js', 'Timing.js'].forEach(f => vm.runInContext(fs.readFileSync(dir + f, 'utf8'), g, { filename: f }));
+['Stars.js', 'StarList.js', 'TeacherData.js', 'Code.js', 'TestData.js', 'Timing.js'].forEach(f => vm.runInContext(fs.readFileSync(dir + f, 'utf8'), g, { filename: f }));
 let n = 0; const test = (name, f) => { f(); n++; console.log('ok   ' + name); };
 const J = x => JSON.parse(JSON.stringify(x)), D = 86400000, id = () => 'ev-' + Math.random().toString(36).slice(2, 14);
 const T0 = Date.UTC(2026, 11, 1, 2), R = (day, got, of, o) => Object.assign({ id: id(), t: T0 + day * D, star: 'S1', kind: 'Star check', got, of, auto: true }, o);
 const at = (l, day, target) => g.CosmosStars.star(l, target || 6, T0 + day * D);
+// the teacher view: every class, and one student's page (opened with their code, as the page does)
+const classes = () => J(g.api_classes()).classes, kids = () => classes().flatMap(c => c.students), page = e => J(g.api_studentPage(g.key_(e)));
 // as the page does it: with the key of whoever the page was opened for
 const save = (ev, as) => { let k; try { k = g.api_start(as).student.key; } catch (e) {} return g.api_save(ev, as, k); };
 g.setupCosmos();
@@ -116,7 +118,7 @@ test('stretch questions: counted from the saved ids, each once by its latest ans
 const A = 'aisha.test@example.test', B = 'ben.test@example.test';
 test('a student only ever gets their own work, and cannot open another student or the class', () => {
   F.as(A); const d = J(g.api_start(null)); assert.equal(d.student.name, 'Aisha'); assert.ok(!JSON.stringify(d).includes('@'));
-  assert.throws(() => g.api_start(B)); assert.throws(() => g.api_class('')); assert.throws(() => g.api_student(B)); assert.throws(() => g.api_student(A));
+  assert.throws(() => g.api_start(B)); assert.throws(() => g.api_classes(), /teachers/); for (const x of [A, B]) assert.throws(() => g.api_studentPage(g.key_(x)), /teacher/i); assert.throws(() => g.api_taught('11A', [1]), /teachers/); assert.throws(() => g.api_start(g.key_(B)), /Only teachers/);
   assert.throws(() => save([], B));
   F.as('stranger@example.test'); assert.throws(() => g.api_start(null), /not on the Cosmos list/); F.as(''); assert.throws(() => g.api_start(null), /sign in/);
 });
@@ -174,7 +176,7 @@ test('saving: nonsense is refused and never reaches the Sheet', () => {
 });
 test('core skills: saved and given back on their own, and never touch a star', () => {
   F.as(B); const t = Date.now(), sk = { t, type: 'result', kind: 'Skill test', star: 'S2.6', part: '8.3', got: 8, of: 8, auto: true }, x = id();
-  const lit = () => J(g.api_class.call(null, '')).students.find(s => s.email === B).lit;
+  const lit = () => { const u = page(B); return JSON.stringify([u.cols, u.exams]); };
   F.as('teacher@example.test'); const before = lit(); F.as(B); const res = J(g.api_start(null)).results.length;
   assert.equal(save([{ ...sk, id: x, pass: true }, { ...sk, id: id(), kind: 'Skill learn', part: '8.10' }], null).saved.length, 2);
   assert.equal(save([{ ...sk, id: id(), star: 'S26' }, { ...sk, id: id(), star: 'S5.1' }, { ...sk, id: id(), part: 'S26' }, { ...sk, id: id(), got: 9 }, { ...sk, id: id(), kind: 'Star check' }], null).saved.length, 0);
@@ -202,10 +204,10 @@ test('the planner and half-finished quizzes: one row a student, the newest kept,
   const P = F.sheet('Planner'), was = P.rows; F.dropCache(); Object.defineProperty(P, 'rows', { configurable: true, get() { throw new Error('damaged'); } });      // a damaged tab stops nothing else
   assert.equal(mine().s, ''); const both = save([{ id: 'kept-with-1', t: Date.now(), type: 'kept', keep: '{"len":20}' }, { id: 'kept-with-2', t, type: 'profile', target: 6 }], null); assert.deepEqual([J(both.saved), J(both.refused)], [['kept-with-2'], ['kept-with-1']]);
   F.as('teacher@example.test'); g.keepReady(); Object.defineProperty(P, 'rows', { configurable: true, writable: true, value: was }); F.dropCache();
-  F.as('teacher@example.test'); assert.ok(!JSON.stringify(J(g.api_student(A))).includes('"topic":4')); g.keepReady(); F.as(A); assert.equal(val().topic, 4);
+  F.as('teacher@example.test'); assert.ok(!JSON.stringify(page(A)).includes('"topic":4')); g.keepReady(); F.as(A); assert.equal(val().topic, 4);
   F.as('teacher@example.test');
 });
-test('Double Award students have 64 stars, Physics 81', () => { const c = J(g.api_class('')); assert.equal(c.students.find(s => s.name.startsWith('Ben')).total, 64); assert.equal(c.students.find(s => s.name.startsWith('Aisha')).total, 81); });
+test('Double Award students have 64 stars, Physics 81', () => { const all = n => { const u = kids().find(s => s.name === n); return [1, 2, 3, 4, 5, 6, 7, 8].reduce((m, t) => m + u.cols['t' + t].total, 0); }; assert.deepEqual([all('Ben'), all('Aisha')], [64, 81]); });
 test('a joined star: results already in the Sheet for S54 count for S52, and so does one sent late by an old page', () => {
   F.as(A); const L = F.sheet('CosmosLog').rows, mine = () => J(g.api_start(null)).results.filter(r => r.star === 'S52' && [x, y].includes(r.id)), x = id(), y = id(), z = id();
   save([{ id: z, t: Date.now() - 5000, type: 'result', kind: 'Star check', star: 'S51', got: 1, of: 10, auto: true }], null);
@@ -213,14 +215,17 @@ test('a joined star: results already in the Sheet for S54 count for S52, and so 
   assert.deepEqual(mine().map(r => [r.got, r.miss, r.asked]), [[9, ['P7.9'], [['S54-02#1', 0]]]]);
   assert.equal(save([{ id: y, t: Date.now(), type: 'result', kind: 'Star check', star: 'S54', got: 3, of: 10, auto: true }], null).saved.length, 1);
   assert.equal(L[L.length - 1][5], 'S52'); assert.equal(old[5], 'S54'); assert.equal(mine().length, 2); F.dropCache(); assert.equal(mine().length, 2);
-  F.as('teacher@example.test'); const row = J(g.api_student(A)); assert.ok(!JSON.stringify(row).includes('"S54"')); assert.equal(J(g.api_class('')).stars.find(s => s.id === 'S52').stages[3], 1); L.splice(-3); g.forgetCopies();
+  F.as('teacher@example.test'); const row = page(A); assert.ok(!JSON.stringify(row).includes('"S54"')); assert.equal(row.cols.t7.tried, 2); L.splice(-3); g.forgetCopies();
 });
-test('teacher marks from ExamMarks count towards stars', () => { F.as('teacher@example.test'); assert.ok(J(g.api_student(A)).results.some(r => r.kind === 'Teacher exam')); });
-test('made-up class: builds once, and every flag turns up', () => {
+test('teacher marks from ExamMarks count towards topics, and an exam keeps its real total', () => {
+  F.as('teacher@example.test'); const u = page(A), of = F.sheet('ExamQuestions').rows.slice(1).reduce((n, q) => n + q[2], 0), got = F.sheet('ExamMarks').rows.filter(r => r[1] === A).reduce((n, r) => n + r[3], 0);
+  assert.deepEqual(u.exams.map(e => [e.name, e.got, e.of]), [['November test (made up)', got, of]]); assert.equal(u.cols.t1.teacher.of, 9);
+  const q = F.sheet('ExamQuestions').rows, was = q[2][3]; q[2][3] = 'P1.7 P1.17'; assert.equal(page(A).cols.t1.teacher.of, 9); assert.deepEqual(J(g.examResults_()[A].map(r => r.total)), g.examResults_()[A].map(() => [got, of])); assert.ok(g.examResults_()[A].reduce((n, r) => n + r.of, 0) > of); q[2][3] = was;      // a question on two key ideas counts once
+});
+test('made-up class: builds once, with students at every point', () => {
   g.addTestData(); const rows = F.sheet('CosmosLog').rows.length; assert.ok(rows > 500); g.addTestData(); assert.equal(F.sheet('CosmosLog').rows.length, rows);
-  const c = J(g.api_class('')).students; ['over', 'under'].forEach(k => assert.ok(c.some(s => s[k].length), k)); ['selfMark', 'lowered', 'inactive'].forEach(k => assert.ok(c.some(s => s[k]), k));
-  assert.ok(J(g.api_class('11A')).students.every(s => s.cls === '11A'));
-  console.log('     ' + rows + ' rows; ' + c.map(s => s.name.split(' ')[0] + ' ' + s.lit + '/' + s.total + (s.over.length ? ' over' + s.over.length : '')).join(', '));
+  const c = kids(); assert.ok(c.some(s => s.quiet) && c.some(s => !s.quiet) && c.some(s => s.grade) && c.some(s => s.cols.k1.state === 'judged')); assert.deepEqual(classes().map(x => [x.id, x.route, x.taught.length]), [['11A', '4PH1', 8], ['11B', '4PH1', 8]]); classes().forEach(x => assert.ok(x.students.every(s => s.cls === x.id)));
+  console.log('     ' + rows + ' rows; ' + c.map(s => s.name + ' ' + (s.grade || '-') + ' ' + Object.values(s.cols).filter(x => x.state === 'judged').length).join(', '));
 });
 test('only the owner can run the set-up functions', () => {
   F.as(A); const n = F.sheet('CosmosLog').rows.length;
@@ -256,25 +261,21 @@ test('rows changed by hand in the log reach the student', () => {
   save([x], null); assert.deepEqual(got(x), [6]); const L = F.sheet('CosmosLog').rows; L.pop(); F.as('teacher@example.test'); g.forgetCopies(); F.as(A); save([y], null); assert.deepEqual([got(x), got(y)], [[], [6]]);
   L[L.length - 1][8] = 9; F.as('teacher@example.test'); g.forgetCopies(); F.as(A); assert.deepEqual(got(y), [9]); assert.throws(() => g.forgetCopies(), /owner/);
 });
-test('exam questions are one mark, with the share the website marked', () => {
-  const x = (kind, got, of, auto) => ({ kind, got, of, auto }), m = J(g.marks_([x('Star check', 8, 10, true), x('Exam question', 2, 4, true), x('Exam question', 6, 6, false)]));
-  assert.deepEqual(m.map(r => [r.pct, r.auto]), [[80, null], [80, 40]]);
-});
 test('ready work: right student only, never a teacher, never out of date, and safe inside the page', () => {
   const T = 'teacher@example.test', strip = d => { d = J(d); delete d.now; return d; }, slow = e => { F.dropCache(); F.as(e); return strip(g.api_start(null)); };
   const wantA = slow(A), wantB = slow(B); F.dropCache(); F.as(T); g.keepReady();
   const real = g.SpreadsheetApp; g.SpreadsheetApp = { getActiveSpreadsheet() { throw new Error('read the Sheet'); } };
   F.as(A); assert.deepEqual(strip(g.api_start(null)), wantA); F.as(B); assert.deepEqual(strip(g.api_start(null)), wantB); g.SpreadsheetApp = real;
   assert.equal(g.ready_(T), null); assert.equal(g.ready_(''), null); assert.equal(g.ready_('nobody@example.test'), null);
-  F.as(T); assert.ok(J(g.api_start(null)).first); F.as('nobody@example.test'); assert.throws(() => g.api_start(null), /not on the Cosmos list/);
+  F.as(T); assert.equal(J(g.api_start(null)).teacher, true); F.as('nobody@example.test'); assert.throws(() => g.api_start(null), /not on the Cosmos list/);
   // a copy made from an older look at the log, written after a save: not used
   F.as(A); const old = J(g.cacheGet_(g.FORMAT + 'work:' + A)), x = { id: id(), t: Date.now(), type: 'result', star: 'S1', kind: 'Star check', got: 9, of: 10, auto: true };
   save([x], null); assert.ok(J(g.ready_(A)).results.some(r => r.id === x.id)); g.cachePut_(g.FORMAT + 'work:' + A, old); assert.equal(g.ready_(A), null); assert.ok(J(g.api_start(null)).results.some(r => r.id === x.id));
   // a long history goes in pieces
   const big = { a: 'é'.repeat(70000) }; g.cachePut_('big', big); assert.deepEqual(J(g.cacheGet_('big')), big);
-  F.files = { Index: 'var WORK = /*WORK*/null;' }; const m = J(g.cacheGet_(g.FORMAT + 'me:' + A)); m.student.name = '</script><b>x $& \u2028'; g.cachePut_(g.FORMAT + 'me:' + A, m);
+  F.files = { Index: 'var WORK = /*WORK*/null;', Teacher: 'the teacher view' }; const m = J(g.cacheGet_(g.FORMAT + 'me:' + A)); m.student.name = '</script><b>x $& \u2028'; g.cachePut_(g.FORMAT + 'me:' + A, m);
   const h = g.doGet({ parameter: {} }).html; assert.ok(!h.includes('</script>') && !h.includes('\u2028')); assert.equal(JSON.parse(h.slice(11, -1)).student.name, '</script><b>x');
-  F.as(T); assert.equal(g.doGet({ parameter: {} }).html, F.files.Index); g.forgetCopies(); F.as(A); assert.equal(g.doGet({ parameter: {} }).html, F.files.Index);
+  F.as(T); assert.equal(g.doGet({ parameter: {} }).html, F.files.Teacher); g.forgetCopies(); F.as(A); assert.equal(g.doGet({ parameter: {} }).html, F.files.Index);
 g.keepReady(); assert.equal(g.ready_(A), null);      // a student can't set it off
   F.as(''); g.keepReady(); assert.ok(g.ready_(A));
   // a save while the copies are being made: that student's older copy is not written, even if Google has dropped the note of their last row
@@ -295,11 +296,11 @@ test('a repeat is spotted per student, not across students', () => {
 });
 test('real Sheets: ways of saying inactive, surname first, marks that are not numbers, exams with no date', () => {
   const st = F.sheet('Students').rows, was = st[1].slice(); F.as('teacher@example.test');
-  for (const no of ['N', 'No', false, 0, 'left']) { st[1][4] = no; assert.ok(!J(g.api_class('')).students.some(s => s.email === A)); }
+  for (const no of ['N', 'No', false, 0, 'left']) { st[1][4] = no; assert.ok(!kids().some(s => s.name === 'Aisha')); }
   st[1] = was.slice(); st[1][1] = 'SMITH, Jo Ann'; assert.equal(J(g.api_start(A)).student.name, 'Jo'); st[1] = was;
   const m = F.sheet('ExamMarks').rows, old = m[1][3], ex = F.sheet('Exams').rows, d = ex[1][2];
-  m[1][3] = 'absent'; assert.ok(J(g.api_student(A)).results.every(r => r.got >= 0)); m[1][3] = old;
-  ex[1][2] = ''; assert.ok(!J(g.api_student(A)).results.some(r => r.kind === 'Teacher exam')); ex[1][2] = d;
+  m[1][3] = 'absent'; assert.ok(page(A).exams.every(r => r.got >= 0)); m[1][3] = old;
+  ex[1][2] = ''; assert.ok(!page(A).exams.some(e => /November/.test(e.name))); ex[1][2] = d;
   const h = F.sheet('ExamMarks').rows[0], w = h[3]; h[3] = 'Marks'; assert.throws(() => g.setupCosmos(), /ExamMarks: Mark/); h[3] = w;
 });
 test('answers: options and numbers kept in the Sheet, nothing in words, and never sent back to a student or a teacher', () => {
@@ -312,7 +313,7 @@ test('answers: options and numbers kept in the Sheet, nothing in words, and neve
   assert.equal(kept[1].ans, 'ZQ 4.2 m/s'); assert.deepEqual(kept[2].parts, [['2020-Jan-2P-7ai', 1, 2, 'ZQ 1'], ['2021-Jun-1P-3b', 2, 3]]);
   for (const quick of [true, false]) { if (!quick) F.dropCache(); const d = J(g.api_start(null)), f = e => d.results.find(r => r.id === e.id);
     assert.deepEqual(f(x).asked, [['S1-01', 1], ['S1-03#2', 0], ['S1-04', 0], ['S1-05', 1], ['S1-06', 0]]); assert.deepEqual(f(z).parts, [['2020-Jan-2P-7ai', 1, 2], ['2021-Jun-1P-3b', 2, 3]]); assert.ok(!JSON.stringify(d).includes('ZQ')); }
-  F.as('teacher@example.test'); for (const seen of [g.api_class(''), g.api_student(A), g.api_start(A)]) assert.ok(!JSON.stringify(seen).includes('ZQ')); F.as(A);
+  F.as('teacher@example.test'); for (const seen of [g.api_classes(), page(A), g.api_start(A)]) assert.ok(!JSON.stringify(seen).includes('ZQ')); F.as(A);
 });
 test('saves that arrive together are written as one group, each once, and every copy stays right', () => {
   const rows = () => F.sheet('CosmosLog').rows, mk = (star, got) => ({ id: id(), t: Date.now(), type: 'result', star, kind: 'Star check', got, of: 10, auto: true }), people = J(g.students_()).map(s => s.email).slice(0, 12);
@@ -377,7 +378,7 @@ test('feedback without a name: nothing in the Sheet, the cache or the store says
 test('a simulation test can say which points went wrong, and the made-up students have stars at every stage', () => {
   F.as(A); const e = { id: id(), t: Date.now(), type: 'result', star: 'S51', kind: 'Lab check', got: 7, of: 10, auto: true, miss: [g.COSMOS_STARS.find(s => s.id === 'S51').pts[0], 'P9.99'] };
   assert.deepEqual(J(save([e], null)).saved, [e.id]); assert.deepEqual(J(g.api_start(null)).results.find(r => r.id === e.id).miss, [e.miss[0]]);
-  F.as('teacher@example.test'); const all = g.api_class('').stars.reduce((n, s) => n.map((x, i) => x + s.stages[i]), [0, 0, 0, 0]); console.log('     stages ' + all); all.forEach(n => assert.ok(n > 5));
+  const log = g.readLog_(), all = [0, 0, 0, 0]; J(g.students_()).forEach(s => { const u = log[s.email] || g.empty_(), st = g.COSMOS_STARS.filter(x => !x.route || x.route === s.route); Object.values(g.CosmosStars.all(st, u.results, u.ratings, 6, Date.now(), null)).forEach(x => all[x.stage]++); }); console.log('     stages ' + all); all.forEach(n => assert.ok(n > 0));
 });
 test('core skill stars: 15 of them, judged by the same rules, kept apart from the topic stars', () => {
   F.as(A); const d = () => J(g.api_start(null)), was = d().results, t = Date.now(), core = J(g.COSMOS_CORE), k3 = core[2]; assert.deepEqual([core.length, k3.id, k3.n, core.reduce((n, s) => n + s.pts.length, 0)], [15, 'K3', 'Rearranging', new Set(core.flatMap(s => s.pts)).size]);
@@ -385,7 +386,7 @@ test('core skill stars: 15 of them, judged by the same rules, kept apart from th
   const e = { id: id(), t, type: 'result', star: 'K3', part: 'K3', kind: 'Star check', got: 9, of: 10, auto: true, asked: [['S1.10-to', 1, '2']] };
   const les = { id: id(), t, type: 'lesson', star: 'K3' }, rate = { id: id(), t, type: 'rating', level: 4, pts: [k3.pts[0]] }; assert.deepEqual(J(save([e, les, rate, { ...e, id: id(), star: 'K16' }], null)).saved, [e.id, les.id, rate.id]);
   for (const quick of [true, false]) { if (!quick) F.dropCache(); const x = d(); assert.deepEqual(x.results, was); assert.deepEqual(x.core.map(r => [r.star, r.got, r.asked]), [['K3', 9, [['S1.10-to', 1]]]]); assert.equal(x.ratings[k3.pts[0]], 4); assert.ok(x.learned.some(l => l.star === 'K3')); assert.equal(g.CosmosStars.all(core, x.core, x.ratings, 6, t + 1).K3.stage, 3); }
-  F.as('teacher@example.test'); assert.equal(g.api_student(A).marks[0].pct, g.marks_(was)[0].pct);
+  F.as('teacher@example.test'); const u = page(A); assert.equal(u.cols.k1.bars.quiz, 90); assert.ok(!u.latest.some(x => x.n === 'Rearranging' && x.kind !== 'Quiz'));
 });
 test('the website and the Sheet agree on the star list', () => {
   const w = { location: { search: '' }, localStorage: { getItem: () => null } }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../mockups/lightkeeper/stars.js'), 'utf8'), w);
@@ -394,7 +395,35 @@ test('the website and the Sheet agree on the star list', () => {
 test('the website and the Sheet use the same star rules', () => { assert.ok(fs.readFileSync(dir + 'Stars.js', 'utf8').endsWith(fs.readFileSync(path.join(__dirname, '../../mockups/lightkeeper/star-rules.js'), 'utf8'))); });
 test('timing 30 at once: owner only, and nothing about a student changes', () => {
   F.as(A); assert.throws(() => g.api_time('save', A), /owner/); assert.throws(() => g.api_timeWho(), /owner/); assert.throws(() => g.api_timed(1, 'x', []), /owner/);
-  F.as('teacher@example.test'); const pick = () => { const r = J(g.api_class('')); delete r.now; return r; }, was = pick(); const l = J(g.api_timeWho()); assert.ok(l.length > 5); for (let i = 0; i < 30; i++) { g.api_time('open', l[i % l.length]); g.api_time('save', l[i % l.length]); } assert.deepEqual(pick(), was);
+  F.as('teacher@example.test'); const pick = () => classes(), was = pick(); const l = J(g.api_timeWho()); assert.ok(l.length > 5); for (let i = 0; i < 30; i++) { g.api_time('open', l[i % l.length]); g.api_time('save', l[i % l.length]); } assert.deepEqual(pick(), was);
   g.api_timed(60000, 'a', [{ kind: 'save' }]); assert.deepEqual(Object.keys(J(g.api_timed(60000, 'b', []))), ['a', 'b']);
+});
+test('teacher view: which page opens, and nothing in it but first names, scores and codes', () => {
+  F.dropCache(); F.as('teacher@example.test'); assert.equal(g.page_({}).file, 'Teacher'); assert.deepEqual(J(g.page_({ student: g.key_(A) })), { file: 'Index', as: g.key_(A) }); assert.equal(g.page_({ student: '"</script>' }).file, 'Teacher');
+  F.as(A); assert.equal(g.page_({}).file, 'Index'); F.as('stranger@example.test'); assert.equal(g.page_({}).file, 'Index'); F.as(A); assert.throws(() => g.api_start(g.page_({ student: g.key_(B) }).as), /Only teachers/);
+  F.as('teacher@example.test'); const all = JSON.stringify([g.api_classes(), page(A)]); assert.ok(!/@(?!example\.test\/start)/.test(all) && !/asked|"ans"/.test(all)); assert.equal(g.api_start(g.key_(A)).student.name, 'Aisha'); assert.throws(() => g.api_start('not-a-code-1'), /not in the Students tab/);
+  F.sheet('Config').rows[1][1] = 'second@example.test'; F.as('second@example.test'); assert.equal(g.page_({}).file, 'Teacher'); assert.equal(classes().length, 2); F.sheet('Config').rows[1][1] = ''; assert.throws(() => g.api_classes()); F.as('teacher@example.test');
+});
+test('teacher view: the class page and the student page give the same scores', () => {
+  classes().forEach(c => c.students.forEach(s => { const u = J(g.api_studentPage(s.id)); assert.deepEqual([u.target, u.grade, u.last, u.quiet], [s.target, s.grade, s.last, s.quiet]); Object.keys(s.cols).forEach(k => ['state', 'pct', 'answers', 'tried', 'total', 'conf'].forEach(x => assert.deepEqual(u.cols[k][x], s.cols[k][x], s.name + k + x))); }));
+});
+test('teacher view: papers sat on the website have their names, and only a timed one that was tried counts for a grade', () => {
+  F.as(A); const t = Date.now() + 1, row = (part, star, got, dt) => ({ id: id(), t: t - dt, type: 'result', kind: 'Topic review', star, part, got, of: 16, auto: true, parts: [['q' + star, got, 16]] }), L = F.sheet('CosmosLog').rows, n = L.length; F.as('teacher@example.test'); const was = page(A).exams.length; F.as(A);
+  save([row('Paper IG-PH-2P-2411-R timed', 'S51', 16, 0), row('Paper IG-PH-2P-2411-R timed', 'S52', 14, 0), row('Paper TEST-7-32-ab untimed', 'S51', 1, 9e6), row('Paper TEST-7-32-ab untimed', 'S52', 1, 9e6), row('Paper RAD-1 timed few', 'S51', 1, 18e6), row('Paper RAD-1 timed few', 'S52', 1, 18e6)], null);
+  F.as('teacher@example.test'); const u = page(A); assert.deepEqual(u.exams.filter(e => e.of === 32).map(e => [e.name, e.got, e.of, e.grade]), [['Nov 2024 Paper 2PR', 30, 32, '9'], ['Radioactivity test', 2, 32, null], ['Radioactivity paper', 2, 32, null]]); assert.equal(u.exams.length, was + 3); assert.deepEqual(u.latest.filter(x => /2PR/.test(x.n)).map(x => [x.got, x.of]), [[30, 32]]);
+  L.splice(n); g.forgetCopies();
+});
+test('teacher view: topics taught are kept as names a teacher can read and change, for each class', () => {
+  const t = c => J(classes().find(x => x.id === c).taught); g.api_taught('11B', [7, 1, 99, '3']); assert.deepEqual([t('11A'), t('11B')], [[1, 2, 3, 4, 5, 6, 7, 8], [1, 7]]); assert.deepEqual(F.sheet('Classes').rows, [['Class', 'Topics taught'], ['11B', 'Forces, Radioactivity']]);
+  g.api_taught('11B', [2]); g.api_taught('11A', [5]); assert.deepEqual([t('11A'), t('11B'), F.sheet('Classes').rows.length], [[5], [2], 3]); F.sheet('Classes').rows[1][1] = 'waves; Energy'; assert.deepEqual(t('11B'), [3, 4]); F.sheet('Classes').rows[1][1] = ''; assert.equal(t('11B').length, 8);
+  assert.throws(() => g.api_taught('11B', []), /not in/); assert.throws(() => g.api_taught('=1', [1]), /not in/); F.sheet('Classes').rows.splice(1);
+});
+test('teacher view: two students with one first name, a class on both courses, and a student with no class', () => {
+  const st = F.sheet('Students').rows, n = st.length; st.push(['jo1@example.test', 'SMITH, Jo', '10C', 'Double Award', 'Y'], ['jo2@example.test', 'Jo Brown', '10C', 'Double Award', 'Y'], ['al@example.test', 'Test Al Kay', '10C', 'Physics', 'Y'], ['zed@example.test', 'Zed', '', 'Physics', 'Y']);
+  const c = classes(); assert.deepEqual(c.map(x => [x.id, x.route]).slice(0, 1).concat(c.map(x => [x.id, x.route]).slice(-1)), [['10C', '4SD0'], ['No class', '4PH1']]); assert.deepEqual(c[0].students.map(s => s.name).sort(), ['Al Kay', 'Jo B', 'Jo S']); g.api_taught('No class', [1]); assert.deepEqual(J(classes().pop().taught), [1]);
+  st.splice(n); F.sheet('Classes').rows.splice(1);
+});
+test('teacher view: the files Google serves are up to date with mockups/teacher', () => {
+  const now = ['Teacher.html', 'TeacherData.js'].map(f => fs.readFileSync(dir + f, 'utf8')); require('child_process').execFileSync('node', [path.join(__dirname, '../tools/make-teacher-page.js')]); assert.ok(now.every((t, i) => t === fs.readFileSync(dir + ['Teacher.html', 'TeacherData.js'][i], 'utf8')), 'run hub/tools/make-teacher-page.js');
 });
 console.log(n + ' passed');

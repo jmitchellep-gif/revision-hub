@@ -226,6 +226,7 @@
     var row = function (r) {
       var o = { id: txt(r.id), t: Number(r.t), star: starNow(txt(r.star)), kind: txt(r.kind), got: Number(r.got), of: Number(r.of), auto: r.auto === true };
       if (r.part) o.part = txt(r.part); if (r.name) o.name = txt(r.name); if (r.stop === true) o.stop = true; if (typeof r.pass === 'boolean') o.pass = r.pass;
+      if (Array.isArray(r.total) && r.total[1] > 0) o.total = [Number(r.total[0]) || 0, Number(r.total[1])];      // a school exam's own total
       if (Array.isArray(r.miss)) o.miss = r.miss.map(txt);
       if (Array.isArray(r.asked)) o.asked = r.asked.filter(Array.isArray).map(function (a) { return [txt(a[0]), a[1] ? 1 : 0]; });
       if (Array.isArray(r.parts)) o.parts = r.parts.filter(Array.isArray).map(function (a) { return [txt(a[0]), Number(a[1]) || 0, Number(a[2]) || 0]; });

@@ -4,7 +4,9 @@
  * Students never get access to the Sheet; every read and write goes through the functions named api_...
  *
  * How it fits together (docs/hub.md has the full picture):
- *   Index.html   the page Google serves. Teachers see the teacher view. Students see the Cosmos website in a frame.
+ *   Index.html   the page Google serves: the Cosmos website in a frame, for a student, or a teacher who has opened one
+ *   Teacher.html the teacher view: classes, one student, Feedback. Made by hub/tools/make-teacher-page.js
+ *   TeacherData.js  works out what the teacher view shows. Made by the same tool
  *   Code.js      sign-in, saving and reading (this file)
  *   Stars.js     the star rules, shared with the website
  *   StarList.js  the 81 stars
@@ -33,12 +35,23 @@ var TEST_DOMAIN = '@example.test';
 
 function doGet(e) {
   if (timing_(e)) return HtmlService.createHtmlOutputFromFile('TimingPage').setTitle('30 at once');     // Timing.js: does nothing except for the Sheet's owner
-  // a student whose work is ready gets it with the page, instead of asking for it once the page has opened
-  var html = HtmlService.createHtmlOutputFromFile('Index').getContent(), have = null;
-  try { have = ready_(low_(Session.getActiveUser().getEmail())); } catch (x) { Logger.log('Not ready: ' + x); }
-  if (have) html = withWork_(html, have);
+  var p = page_(e && e.parameter || {}), html = HtmlService.createHtmlOutputFromFile(p.file).getContent();
+  if (p.have) html = withWork_(html, p.have);
+  if (p.as) html = html.split('/*AS*/null').join(JSON.stringify(p.as));
   return HtmlService.createHtmlOutput(html).setTitle('Cosmos')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+/** Which page to open. It only picks the page: the functions named api_ check who is asking before they answer.
+    A student whose work is ready gets it with the page, instead of asking for it once the page has opened. ?student=<code> is a teacher opening that student's website. */
+function page_(q) {
+  if (/^[\w=-]{8,60}$/.test(q.student || '')) return { file: 'Index', as: q.student };
+  try {
+    var email = low_(Session.getActiveUser().getEmail()), have = ready_(email);
+    if (have) return { file: 'Index', have: have };
+    if (email && teacher_(email, config_())) return { file: 'Teacher' };
+  } catch (x) { Logger.log('Not ready: ' + x); }
+  return { file: 'Index' };
 }
 
 /** Safe inside a script tag: nothing in a name can end it. */
@@ -99,9 +112,9 @@ function students_(cfg) {
   });
 }
 
-/** Teacher-marked exams: email -> results per star. A part tagged to several stars counts for each. */
-function examResults_() {
-  var starsOf = {}, exams = {}, parts = {}, sum = {}, out = {};
+/** Every mark in ExamMarks that can be used: {email, id, name, t, part, got, of, stars}. */
+function examMarks_() {
+  var starsOf = {}, exams = {}, parts = {}, out = [];
   COSMOS_STARS.forEach(function (s) { s.pts.forEach(function (p) { (starsOf[p] = starsOf[p] || []).push(s.id); }); });
   readTab_('Exams').forEach(function (e) { exams[String(e['Exam ID'])] = e; });
   readTab_('ExamQuestions').forEach(function (q) { parts[q['Exam ID'] + '|' + q['Question part']] = q; });
@@ -110,13 +123,22 @@ function examResults_() {
     if (m.Mark === '' || m.Mark == null || isNaN(m.Mark) || !ex || !(ms_(ex.Date) > 0) || !(max > 0)) return;     // absent, no such exam, or no date
     var stars = {};
     list_(q['Hub IDs']).forEach(function (p) { (starsOf[p] || []).forEach(function (s) { stars[s] = 1; }); });
-    Object.keys(stars).forEach(function (s) {
-      var k = low_(m['Student email']) + '|' + m['Exam ID'] + '|' + s;
-      var r = sum[k] = sum[k] || { id: 'exam-' + m['Exam ID'] + '-' + s, t: ms_(ex.Date), star: s, kind: 'Teacher exam', name: String(ex['Exam name']), got: 0, of: 0, auto: true, email: low_(m['Student email']) };
-      r.got += Number(m.Mark); r.of += max;
+    out.push({ email: low_(m['Student email']), id: String(m['Exam ID']), name: String(ex['Exam name']), t: ms_(ex.Date), part: String(m['Question part']), got: Number(m.Mark), of: max, stars: Object.keys(stars) });
+  });
+  return out;
+}
+
+/** Teacher-marked exams: email -> results per star. A part tagged to several stars counts for each, so total is the exam's own: [marks, out of]. withParts: which question each mark is for, for the teacher view. */
+function examResults_(withParts, marks) {
+  var sum = {}, whole = {}, out = {};
+  (marks || examMarks_()).forEach(function (m) {
+    var w = whole[m.email + '|' + m.id] = whole[m.email + '|' + m.id] || [0, 0]; w[0] += m.got; w[1] += m.of;
+    m.stars.forEach(function (s) {
+      var k = m.email + '|' + m.id + '|' + s, r = sum[k];
+      if (!r) { r = sum[k] = { id: 'exam-' + m.id + '-' + s, t: m.t, star: s, kind: 'Teacher exam', name: m.name, got: 0, of: 0, auto: true, total: w }; if (withParts) r.parts = []; (out[m.email] = out[m.email] || []).push(r); }
+      r.got += m.got; r.of += m.of; if (withParts) r.parts.push([m.part, m.got, m.of]);
     });
   });
-  Object.keys(sum).forEach(function (k) { var r = sum[k], e = r.email; delete r.email; (out[e] = out[e] || []).push(r); });
   return out;
 }
 
@@ -191,14 +213,17 @@ function readLog_(only, upTo) {
 
 /* ------------------------------------------------------------------ who is asking */
 
+function teacher_(email, cfg) { return email === low_(Session.getEffectiveUser().getEmail()) || cfg.teachers.indexOf(email) >= 0; }
+
+/** viewAs: the student a teacher wants to open, by their code (key_) or their address. */
 function who_(viewAs) {
-  var email = low_(Session.getActiveUser().getEmail()), owner = low_(Session.getEffectiveUser().getEmail());
+  var email = low_(Session.getActiveUser().getEmail());
   if (!email) throw new Error('Please sign in with your school Google account.');
-  var cfg = config_(), teacher = email === owner || cfg.teachers.indexOf(email) >= 0;
+  var cfg = config_(), teacher = teacher_(email, cfg);
   if (viewAs && !teacher) throw new Error('Only teachers can open another student.');
-  var want = viewAs ? low_(viewAs) : teacher ? null : email, student = null;
+  var want = viewAs ? String(viewAs) : teacher ? null : email, student = null;
   if (want) {
-    student = students_(cfg).filter(function (s) { return s.email === want; })[0];
+    student = students_(cfg).filter(want.indexOf('@') < 0 ? function (s) { return key_(s.email) === want; } : function (s) { return s.email === low_(want); })[0];
     if (!student) throw new Error(teacher ? 'That student is not in the Students tab.' : 'You are not on the Cosmos list yet. Ask your teacher to add ' + email + '.');
   }
   // A teacher can look at a real student's pages but never save as them. Made-up students can be tried out in full.
@@ -349,13 +374,18 @@ function forgetCopies() {
 
 /** A code for each student that nobody can work out from their address: it keeps one student's saved work apart from another's. */
 function key_(email) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(email, secret_())).slice(0, 24);
+}
+var SECRET = '';      // read once each time Google runs the script: a class needs a code for everyone
+function secret_() {
+  if (SECRET) return SECRET;
   var p = PropertiesService.getScriptProperties(), s = p.getProperty('student key secret');
   if (!s) {
     var lock = LockService.getScriptLock();
     lock.waitLock(25000);
     try { s = p.getProperty('student key secret'); if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); p.setProperty('student key secret', s); } } finally { lock.releaseLock(); }
   }
-  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(email, s)).slice(0, 24);
+  return SECRET = s;
 }
 
 /** This web app's own link, for the button that opens it again. */
@@ -366,9 +396,9 @@ function api_start(viewAs) {
   var have = viewAs ? null : ready_(low_(Session.getActiveUser().getEmail()));
   if (have) return have;
   var w = who_(viewAs);
-  if (!w.student) return { teacher: true, site: w.cfg.site, now: Date.now(), url: link_(), first: classView_(w, '') };      // a teacher's first page, without a second call
+  if (!w.student) return { teacher: true, url: link_() };
   var u = studentLog_(w.student.email), exams = examResults_()[w.student.email] || [], out = start_(w.student, u, exams, w.cfg.site, w.readOnly, kept_(w.student.email));
-  if (w.teacher) { out.teacher = true; out.email = w.student.email; }      // email: so a slow answer never opens under another student
+  if (w.teacher) out.teacher = true;
   else cachePut_(FORMAT + 'me:' + w.student.email, me_(w.student, w.cfg, exams));
   return out;
 }
@@ -736,19 +766,6 @@ function row_(e, student, now) {
 
 /* ------------------------------------------------------------------ teacher */
 
-/** The whole class (or every class): one row per student and one per star. */
-/** The star stages by the names students see, with the marks that reach them: [name, percentage]. */
-function stages_() {
-  var S = CosmosStars;
-  return S.STAGES.map(function (n, i) { return [n, i === 2 ? S.RULES.light + '%' : i === 3 ? S.RULES.strong + '%' : '']; });
-}
-
-function api_class(cls) {
-  var w = who_(null);
-  if (!w.teacher) throw new Error('This page is for teachers.');
-  return classView_(w, cls);
-}
-
 /** What students have sent from the Feedback box, newest first. Rows for a student who has left still show, by their address. */
 function api_feedback() {
   var w = who_(null);
@@ -756,8 +773,8 @@ function api_feedback() {
   try { writeUnnamed_(); } catch (e) { Logger.log('Feedback without names is still waiting: ' + e); }
   var names = {}; students_(w.cfg).forEach(function (s) { names[s.email] = s.name; });
   return readTab_(FEEDBACK).filter(function (r) { return r['Event ID']; }).map(function (r) {
-    var mail = low_(r['Student email']);
-    return { id: String(r['Event ID']), who: names[mail] || mail, named: !!mail, t: ms_(r['Sent at']) || 0, about: String(r.About), item: String(r['Question or page ID']), name: String(r['Where, in words']), why: String(r.Reasons), text: String(r['What they said']), page: String(r.Page), screen: String(r.Screen), done: !!r.Done };
+    var mail = low_(r['Student email']), on = starNow_(String(r['Question or page ID']).split(/[-\/#]/)[0]), star = COSMOS_STARS.filter(function (s) { return s.id === on; })[0];
+    return { id: String(r['Event ID']), star: star ? { id: star.id, t: star.t, n: star.n } : null, who: names[mail] || mail, named: !!mail, t: ms_(r['Sent at']) || 0, about: String(r.About), item: String(r['Question or page ID']), name: String(r['Where, in words']), why: String(r.Reasons), text: String(r['What they said']), page: String(r.Page), screen: String(r.Screen), done: !!r.Done };
   }).reverse();
 }
 
@@ -774,80 +791,90 @@ function api_feedbackDone(ids, done) {
   } finally { lock.releaseLock(); }
 }
 
-function classView_(w, cls) {
-  var now = Date.now(), log = readLog_(), exams = examResults_(), everyone = students_(w.cfg);
-  var studs = everyone.filter(function (s) { return !cls || s.cls === cls; });
-  var perStar = {};
-  COSMOS_STARS.forEach(function (s) { perStar[s.id] = { id: s.id, stages: [0, 0, 0, 0], fading: 0, over: 0, rated: 0, levels: 0, students: 0, pct: [], names: {} }; });
-  var rows = studs.map(function (s) {
-    var u = log[s.email] || empty_();
-    var target = u.profile.target || null;
-    var stars = COSMOS_STARS.filter(function (x) { return !x.route || x.route === s.route; });
-    var res = u.results.concat(exams[s.email] || []);
-    var st = CosmosStars.all(stars, res, u.ratings, target, now, s.exam);
-    var row = { email: s.email, name: s.name, cls: s.cls, route: s.route, target: target, last: u.last || null,
-      lit: 0, fading: 0, total: stars.length, rated: 0, topics: [], over: [], under: [], test: s.email.slice(-TEST_DOMAIN.length) === TEST_DOMAIN };
-    COSMOS_TOPICS.forEach(function (n, i) { row.topics[i] = { lit: 0, fading: 0, tried: 0, total: 0 }; });
-    stars.forEach(function (x) {
-      var v = st[x.id], T = row.topics[x.t - 1], A = perStar[x.id];
-      T.total++; A.students++; A.stages[v.stage]++;
-      if (v.stage || v.tries) T.tried++;
-      if (v.stage >= 2) { row.lit++; T.lit++; }
-      if (v.fading) { row.fading++; T.fading++; A.fading++; }
-      if (v.level != null) { row.rated++; A.rated++; A.levels += v.level; }
-      if (v.pct != null) A.pct.push(v.pct);
-      if (v.flag === 'over') { row.over.push({ star: x.id, level: v.level, pct: v.pct }); A.over++; }
-      if (v.flag === 'under') row.under.push({ star: x.id, level: v.level, pct: v.pct });
-    });
-    var drop = u.targets.filter(function (c) { return c.from && c.to < c.from; }).pop();
-    if (drop) row.lowered = drop;
-    row.selfMark = selfMark_(u.results);
-    row.inactive = !u.last || now - u.last > w.cfg.inactiveDays * CosmosStars.DAY;
-    return row;
+/* The classes and one student, worked out by TeacherData.js (the same files the pages in mockups/teacher use). The page gets first names, scores and a code for each
+   student: no address, no answer, nothing they typed. All eight topics are worked out; the page shows the ones taught. */
+var CLASSES = 'Classes', CLASSES_HEAD = ['Class', 'Topics taught'];      // made the first time a teacher ticks or unticks a topic
+var TOPIC_NAMES = ['Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'], EVERY = [1, 2, 3, 4, 5, 6, 7, 8];
+
+function lists_() { return { stars: COSMOS_STARS, core: COSMOS_CORE, parts: COSMOS_PART_SKILLS, grades: COSMOS_GRADES, stretch: COSMOS_STRETCH }; }
+
+/** Class -> topics taught, from names a teacher can read and change in the Sheet. A class with none listed has them all. */
+function taught_() {
+  var out = Object.create(null);
+  readTab_(CLASSES).forEach(function (r) {
+    var said = low_(r['Topics taught']), l = EVERY.filter(function (t) { return said.indexOf(low_(TOPIC_NAMES[t - 1])) >= 0; });
+    if (l.length) out[String(r.Class).trim()] = l;
   });
-  var classes = {};
-  everyone.forEach(function (s) { if (s.cls) classes[s.cls] = 1; });
-  return {
-    now: now, stages: stages_(), cls: cls || '', classes: Object.keys(classes).sort(), topics: COSMOS_TOPICS, inactiveDays: w.cfg.inactiveDays,
-    students: rows.sort(function (a, b) { return a.name < b.name ? -1 : 1; }),
-    stars: COSMOS_STARS.map(function (s) {
-      var a = perStar[s.id];
-      return { id: s.id, t: s.t, n: s.n, pts: s.pts, route: s.route || '', stages: a.stages, fading: a.fading, over: a.over, students: a.students, rated: a.rated,
-        level: a.rated ? Math.round(10 * a.levels / a.rated) / 10 : null,
-        tried: a.pct.length, pct: a.pct.length ? Math.round(a.pct.reduce(function (x, y) { return x + y; }, 0) / a.pct.length) : null };
-    })
-  };
+  return out;
 }
 
-/** Self-marked answers running well above the site's own marking (20 points, at least 10 marks of each). */
-function selfMark_(results) {
-  var self = [0, 0], site = [0, 0];
-  results.forEach(function (r) { if (r.kind !== 'Exam question') return; var a = r.auto ? site : self; a[0] += r.got; a[1] += r.of; });
-  if (self[1] < 10 || site[1] < 10) return null;
-  var a = Math.round(100 * self[0] / self[1]), b = Math.round(100 * site[0] / site[1]);
-  return a - b >= 20 ? { self: a, site: b } : null;
+/** "Jo", or "Jo S" where two in the class share a first name. */
+function shortNames_(studs) {
+  var n = {}, out = {}, one = function (s) { return firstName_(s.name).replace(/^Test (?=.)/, ''); };
+  studs.forEach(function (s) { var k = s.cls + '|' + one(s); n[k] = (n[k] || 0) + 1; });
+  studs.forEach(function (s) { var a = one(s), last = s.name.indexOf(',') >= 0 ? s.name.split(',')[0].trim() : s.name.split(/\s+/).slice(1).pop() || ''; out[s.email] = n[s.cls + '|' + a] > 1 && last ? a + ' ' + last.charAt(0).toUpperCase() : a; });
+  return out;
 }
 
-/** One student, star by star, with their latest results. */
-/** One percentage for each kind of work, by marks. A simulation quiz is the same as a Star check (John, 23 Dec). Exam questions are one mark, with the share of it that the website marked (John, 22 Dec). */
-function marks_(res) {
-  return [['Star checks', 'Star check', 'Lab check'], ['Exam questions', 'Exam question']].map(function (k) {
-    var got = 0, of = 0, auto = 0;
-    res.forEach(function (r) { if (r.kind === k[1] || r.kind === k[2]) { got += r.got; of += r.of; if (r.auto) auto += r.of; } });
-    return { name: k[0], pct: of ? Math.round(100 * got / of) : null, auto: of && k[1] === 'Exam question' ? Math.round(100 * auto / of) : null };
+/** What a paper sat on the website is called (the same names as mockups/student/hub.js). */
+function paperName_(id) {
+  var m = /^IG-PH-(\dP)-(\d\d)(\d\d)(-R)?$/.exec(id), t = /^TEST-((?:[1-8]-)+)\d+-\w+$/.exec(id);
+  if (t) t = t[1].slice(0, -1).split('-').map(function (x) { return TOPIC_NAMES[x - 1]; });
+  return COSMOS_PAPER_NAMES[id] || (m ? ({ '01': 'Jan', '06': 'Jun', '11': 'Nov' }[m[3]] || m[3]) + ' 20' + m[2] + ' Paper ' + m[1] + (m[4] ? 'R' : '') : t ? t.length < 3 ? t.join(' and ') + ' test' : 'Mixed topic test' : 'Paper');
+}
+
+/** One student as TeacherData.js wants them. exams: every school exam with its real total, and every paper sat on the website; one that was untimed, paused or mostly blank doesn't count towards the average grade. */
+function forTeacher_(s, name, u, rows, marks) {
+  var by = {}, exams = [];
+  function add(k, name, t, m, counts) { var e = by[k]; if (!e) exams.push(e = by[k] = { name: name, t: t, got: 0, of: 0, counts: counts }); e.got += m.got; e.of += m.of; }
+  marks.forEach(function (m) { add('exam ' + m.id, m.name, m.t, m, true); });
+  var results = u.results.map(function (r) {
+    if (r.kind !== 'Topic review') return r;
+    var m = /^Paper (.+?) (timed|untimed|paused)( late)?( few)?$/.exec(r.part || ''), name = m ? paperName_(m[1]) : 'Topic review';
+    if (m) add(r.t + ' ' + m[1], name, r.t, r, m[2] === 'timed' && !m[4]);
+    return Object.assign({}, r, { name: name });
   });
+  return { id: key_(s.email), name: name, cls: s.cls || 'No class', route: s.route, target: u.profile.target || null, exam: s.exam, ratings: u.ratings, results: results.concat(rows), core: u.core,
+    lessons: u.learned.map(function (l) { return l.t; }), exams: exams };
+}
+function marksOf_(marks) { var out = Object.create(null); marks.forEach(function (m) { (out[m.email] = out[m.email] || []).push(m); }); return out; }
+
+/** Every class. A class with students on both courses takes the course most of them are on; each student is still judged on their own. */
+function api_classes() {
+  var w = who_(null); if (!w.teacher) throw new Error('This page is for teachers.');
+  var now = Date.now(), log = readLog_(), marks = examMarks_(), rows = examResults_(true, marks), by = marksOf_(marks), studs = students_(w.cfg), names = shortNames_(studs), taught = taught_(), lists = lists_(), classes = {};
+  studs.forEach(function (s) { var c = s.cls || 'No class'; (classes[c] = classes[c] || []).push(s); });
+  return { now: now, site: w.cfg.site, url: link_(), classes: Object.keys(classes).sort(function (a, b) { return (a === 'No class') - (b === 'No class') || (a < b ? -1 : 1); }).map(function (id) {
+    var l = classes[id], two = l.filter(function (s) { return s.route === '4SD0'; }).length;
+    var g = TeacherData.group({ id: id, route: two * 2 > l.length ? '4SD0' : '4PH1', taught: EVERY }, l.map(function (s) { return forTeacher_(s, names[s.email], log[s.email] || empty_(), rows[s.email] || [], by[s.email] || []); }), now, lists);
+    g.taught = taught[id] || EVERY;
+    return g;
+  }) };
 }
 
-function api_student(email) {
-  var w = who_(email);
-  if (!w.teacher || !w.student) throw new Error('This page is for teachers.');
-  var s = w.student, u = studentLog_(s.email);
-  var res = u.results.concat(examResults_()[s.email] || []), now = Date.now();
-  var stars = COSMOS_STARS.filter(function (x) { return !x.route || x.route === s.route; });
-  return { email: s.email, name: s.name, cls: s.cls, route: s.route, target: u.profile.target || null, targets: u.targets, stages: stages_(), now: now, last: u.last || null,
-    test: !w.readOnly, topics: COSMOS_TOPICS, state: CosmosStars.all(stars, res, u.ratings, u.profile.target, now, s.exam),
-    stars: stars.map(function (x) { return { id: x.id, t: x.t, n: x.n, pts: x.pts }; }),
-    marks: marks_(res), results: res.sort(function (a, b) { return b.t - a.t; }).slice(0, 40) };
+/** One student's own page, by their code. */
+function api_studentPage(key) {
+  var w = who_(key); if (!w.teacher || !w.student) throw new Error('This page is for teachers.');
+  var s = w.student, marks = examMarks_().filter(function (m) { return m.email === s.email; });
+  return TeacherData.student(forTeacher_(s, s.name, studentLog_(s.email), examResults_(true, marks)[s.email] || [], marks), EVERY, Date.now(), lists_(), true);
+}
+
+/** Which topics a class has been taught. The names go in the Sheet, never numbers, which it could read as a date. */
+function api_taught(cls, list) {
+  var w = who_(null); if (!w.teacher) throw new Error('This page is for teachers.');
+  var l = EVERY.filter(function (t) { return Array.isArray(list) && list.indexOf(t) >= 0; });
+  if (!l.length || !students_(w.cfg).some(function (s) { return (s.cls || 'No class') === cls; })) throw new Error('That class is not in the Students tab.');
+  var lock = LockService.getScriptLock(); lock.waitLock(25000);
+  try {
+    var sh = ss_().getSheetByName(CLASSES);
+    if (!sh) { sh = ss_().insertSheet(CLASSES); sh.getRange(1, 1, 1, 2).setValues([CLASSES_HEAD]); sh.setFrozenRows(1); }
+    var v = sh.getDataRange().getValues(), head = v[0].map(function (h) { return String(h).trim(); }), a = head.indexOf(CLASSES_HEAD[0]), b = head.indexOf(CLASSES_HEAD[1]), at = 0;
+    if (a < 0 || b < 0) throw new Error('The Classes tab needs its Class and Topics taught headings.');
+    v.forEach(function (r, i) { if (i && String(r[a]).trim() === cls) at = i + 1; });
+    if (!at) { at = v.length + 1; if (at > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 20); sh.getRange(at, a + 1).setValues([[cls]]); }
+    sh.getRange(at, b + 1).setValues([[l.map(function (t) { return TOPIC_NAMES[t - 1]; }).join(', ')]]);
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
 }
 
 /* ------------------------------------------------------------------ setting up (run from the script editor) */

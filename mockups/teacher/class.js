@@ -71,11 +71,11 @@
 
   /* ---- the class page ---- */
   function link(c, s) { return '#' + encodeURIComponent(c) + (s ? '/' + encodeURIComponent(s) : ''); }
-  function at() { var p = location.hash.slice(1).split('/').map(decodeURIComponent); return { cls: p[0] === 'all' || cls(p[0]) ? p[0] : CLASSES[0].id, student: p[1] || '' }; }
+  function at() { var p = location.hash.slice(1).split('/').map(decodeURIComponent); if (TeacherSource.pages && TeacherSource.pages[p[0]]) return { page: p[0] }; return { cls: p[0] === 'all' || cls(p[0]) ? p[0] : CLASSES[0].id, student: p[1] || '' }; }
   function stat(label, value, note, act) { return '<' + (act ? 'button data-act="' + act + '"' : 'div') + ' class="d-st"><span class="d-lb">' + label + '</span><span class="d-vl"><span class="t-v">' + value + '</span>' + (note ? ' <small>' + note + '</small>' : '') + '</span></' + (act ? 'button' : 'div') + '>'; }
   function top(id, student) {
     $('#bar').innerHTML = '<a class="brand" href="' + link(CLASSES[0].id) + '"><span class="gal" aria-hidden="true"></span>Cosmos</a><nav class="nav" aria-label="Classes">' + CLASSES.map(function (c) { return [c.id, c.id]; }).concat([['all', 'All classes']]).map(function (x) { return '<a href="' + link(x[0]) + '"' + (x[0] === id ? ' aria-current="' + (student ? 'true' : 'page') + '"' : '') + '>' + esc(x[1]) + '</a>'; }).join('') + '</nav>' +
-      '<div class="me">' + (id === 'all' || student ? '' : '<button class="who" data-act="taught">Topics taught</button>') + '</div>';
+      '<div class="me">' + (!cls(id) || student ? '' : '<button class="who" data-act="taught">Topics taught</button>') + (TeacherSource.extra ? TeacherSource.extra(student) : '') + '</div>';
   }
   function classPage(id) {
     var many = id === 'all', shown = many ? CLASSES : [cls(id)], list = [].concat.apply([], shown.map(function (c) { return c.students; }));
@@ -113,7 +113,7 @@
   }
   function studentPage(s) {
     var c = cls(s.cls), n = c.taught.length, half = Math.ceil(n / 2), tried = c.taught.reduce(function (a, t) { return [a[0] + s.cols['t' + t].tried, a[1] + s.cols['t' + t].total]; }, [0, 0]);
-    document.title = 'Cosmos · ' + s.name; top(at().cls, true);
+    document.title = 'Cosmos · ' + s.name; top(at().cls, s);
     $('#page').innerHTML = '<section class="d-sts" aria-label="Student"><div class="d-st t-who"><a class="t-up" href="' + link(at().cls) + '" aria-label="Back to ' + (at().cls === 'all' ? 'all classes' : esc(at().cls)) + '"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg></a><div><h1 tabindex="-1">' + esc(s.name) + '</h1><span class="d-lb">' + esc(s.cls) + ' · ' + lastWork(s) + '</span></div></div>' +
       stat('Target grade', s.target || '–', s.target ? '' : 'Not set') + stat('Average exam grade', s.grade || '–', s.grade ? 'estimated · ' + count(s.graded, 'exam') : 'No exams yet') + stat('Key ideas tried on the website', tried[0] + ' of ' + tried[1]) + '</section>' +
       '<div class="t-two"><section class="t-pan t-kn" aria-label="Topics"><div class="t-ph"><h2>Topics</h2><div class="t-keys">' + key(Object.keys(s.cols).some(function (k) { return s.cols[k].old; })) + '<ul class="t-key">' + BARS.map(function (x) { return '<li><i class="t-' + x[0] + '"></i>' + x[1] + '</li>'; }).join('') + '</ul></div></div><div class="t-pts" style="--rows:' + half + '">' + c.taught.map(function (t) { return part(s, 't' + t, TOPICS[t - 1]); }).join('') + '</div></section>' +
@@ -163,6 +163,7 @@
   /** Draw the page in the address. The class page comes back as it was left. */
   function draw(moved) {
     var w = at(), y = place[w.cls] || 0;
+    if (w.page) { one = null; top(w.page); TeacherSource.pages[w.page]($('#page')); return; }      // a page of the hub's own
     if (!w.student) { one = null; classPage(w.cls); if (moved) { $('.t-tb').scrollTop = y; var a = place.who && $('.t-nme[href$="' + CSS.escape(encodeURIComponent(place.who)) + '"]'); (a || $('h1')).focus({ preventScroll: true }); place.who = ''; } return; }
     TeacherSource.student(w.student, function (s) { if (at().student !== w.student) return; if (!s || w.cls !== 'all' && w.cls !== s.cls) { location.replace(link(s ? s.cls : w.cls, s && s.id)); return; } one = s; place.who = s.id; studentPage(s); whole(); if (moved) $('h1').focus({ preventScroll: true }); });
   }

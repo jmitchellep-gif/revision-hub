@@ -46,6 +46,17 @@ function testEvents_(student, type, now) {
       push(Math.max(type.away, first - 5), { type: 'result', kind: 'Exam question', star: s.id, part: 'TEST-' + s.id, got: self && type.generous ? m : type.generous ? Math.floor(m / 2) : g, of: m, auto: !self });
     }
   });
+  // core skills: some quizzes and ratings, exam questions that test them, and a timed paper
+  var far = rnd, parts = Object.keys(COSMOS_PART_SKILLS); rnd = testRandom_(student.email + ' skills');
+  function mark(of) { return Math.max(0, Math.min(of, Math.round(of * (type.skill - 0.06 + (rnd() - 0.5) * 0.4)))); }
+  COSMOS_CORE.forEach(function (s) {
+    if (rnd() > type.reach + 0.15) return;
+    var ago = type.away + rnd() * 30; push(ago, { type: 'rating', pts: s.pts, level: Math.max(1, Math.min(5, Math.round(type.skill * 4.4) + type.bias)) });
+    push(ago, { type: 'result', kind: 'Star check', star: s.id, got: mark(10), of: 10 });
+  });
+  done.forEach(function (s) { if (rnd() < 0.7) push(type.away + rnd() * 40, { type: 'result', kind: 'Exam question', star: s.id, part: parts[Math.floor(rnd() * parts.length)], got: mark(3), of: 3, auto: true }); });
+  if (type.reach > 0.3) { var when = type.away + 4 + rnd() * 10, at = now - when * D; done.slice(0, 7).forEach(function (s) { push(when, { type: 'result', kind: 'Topic review', star: s.id, part: 'Paper IG-PH-1P-2406 timed', got: mark(5), of: 5, auto: true }); out[out.length - 1].t = at; }); }
+  rnd = far;
   return out.sort(function (a, b) { return a.t - b.t; });
 }
 

@@ -20,9 +20,9 @@
     else if (r.kind === 'Topic review' && r.parts && r.parts.length) r.parts.forEach(function (x) { all.push({ id: r.id + '/' + x[0], star: r.star, kind: 'Exam question', part: x[0], got: x[1], of: x[2], auto: r.auto, t: o.t, sat: o.t }); });
     else all.push(o);
   });
-  /* a school exam on several topics is one exam; one on a single topic is that topic's test, which dashboard.js lists from base.results */
-  school.forEach(function (r) { var k = r.t + '/' + r.name, w = whole[k] = whole[k] || { name: r.name, got: 0, of: 0, t: r.t, on: {}, rows: [] }, s = d.stars.filter(function (x) { return x.id === r.star; })[0]; if (!s) return; w.got += r.got; w.of += r.of; w.on[s.t] = 1; w.rows.push(r); });
-  Object.keys(whole).forEach(function (k) { var w = whole[k]; if (Object.keys(w.on).length > 1) { base.exams.push({ name: w.name, got: w.got, of: w.of, t: w.t }); all = all.concat(w.rows); } else base.results = base.results.concat(w.rows); });
+  /* a question on two key ideas is in both their rows, so the exam's own total (r.total) is the one shown. A school exam on several topics is one exam; one on a single topic is that topic's test, which dashboard.js lists from base.results */
+  school.forEach(function (r) { var k = r.t + '/' + r.name, w = whole[k] = whole[k] || { name: r.name, got: 0, of: 0, t: r.t, on: {}, rows: [] }, s = d.stars.filter(function (x) { return x.id === r.star; })[0]; if (!s) return; w.got += r.got; w.of += r.of; w.on[s.t] = 1; w.rows.push(r); w.total = r.total; });
+  Object.keys(whole).forEach(function (k) { var w = whole[k], on = Object.keys(w.on), T = w.total || [w.got, w.of], e = { name: w.name, got: T[0], of: T[1], t: w.t }; if (on.length === 1) e.topic = +on[0]; if (on.length > 1 || on.length && T[1] !== w.of) { base.exams.push(e); all = all.concat(w.rows); } else base.results = base.results.concat(w.rows); });
   all.sort(function (a, b) { return a.t - b.t; }).forEach(function (r) { had[r.id] = 1; });
 
   /* ---- everything else ---- */
