@@ -37,8 +37,7 @@
   /** a student who came from the student dashboard goes back to its Map, at this skill's group */
   function backHome() {
     if (!WHO || S.mode !== 'star') return;
-    const k = SKS.find(x => x.id === S.star.id), h = '../../student/dashboard.html?as=' + encodeURIComponent(WHO) + '#map/s' + (k ? k.skill : 1);
-    ['homeLink', 'homeCrumb'].forEach(id => { const a = document.getElementById(id); if (a) a.href = h; });
+    const a = document.getElementById('homeLink'); if (a) a.href = '../../student/dashboard.html?as=' + encodeURIComponent(WHO);
   }
   /* ---- core skill stars (John, 24 Dec): the same rules as a physics star, worked out by star-rules.js from these rows ---- */
   const SKS = window.LK_SKILL_STARS || [], CS = window.CosmosStars, KSTARS = CHECKS.STARS || {};
@@ -71,7 +70,7 @@
   /* An answer is a number, with or without its unit after it. The unit is printed beside the box, so a bare number is
      fine; a unit typed in must be the right one, or the answer does not score. */
   // the unit, its name and common ways of typing it; case does not matter
-  const UNIT_SAME = { 'Ω': ['Ω', 'ohm', 'ohms'], '°C': ['°C', 'ºC', '°', 'º', 'oC', 'degC', 'deg', 'C', 'degrees', 'degreesC', 'degreesCelsius', 'celsius', 'centigrade'],
+  const UNIT_SAME = { ': 1': [':1'], 'Ω': ['Ω', 'ohm', 'ohms'], '°C': ['°C', 'ºC', '°', 'º', 'oC', 'degC', 'deg', 'C', 'degrees', 'degreesC', 'degreesCelsius', 'celsius', 'centigrade'],
     'm/s': ['m/s', 'ms-1', 'ms^-1', 'metrespersecond', 'meterspersecond'], N: ['N', 'newton', 'newtons'], g: ['g', 'gram', 'grams', 'gramme', 'grammes', 'gm'],
     m: ['m', 'metre', 'metres', 'meter', 'meters'], J: ['J', 'joule', 'joules'], cm: ['cm', 'centimetre', 'centimetres', 'centimeter', 'centimeters'],
     kPa: ['kPa', 'kilopascal', 'kilopascals'], Hz: ['Hz', 'hertz'], A: ['A', 'amp', 'amps', 'ampere', 'amperes'], V: ['V', 'volt', 'volts'],
@@ -147,8 +146,9 @@
   /* ---- nav ---- */
   function nav(cur) {
     const n = document.getElementById('nav');
+    const noCodes = S.mode === 'star';   // the star pages are the students' own: like the dashboard, they show no K and S codes
     const kItem = k => { const built = !!KSTARS[k.id], st = built ? starNow(k.id) : null;
-      return '<a class="item' + (k.id === cur ? ' on' : '') + '" href="#star/' + k.id + '"' + (built ? '' : ' data-uc="' + esc(k.n) + '"') + '><span class="id">' + k.id + '</span><span class="nm">' + esc(k.n) + '</span>' +
+      return '<a class="item' + (k.id === cur ? ' on' : '') + '" href="#star/' + k.id + '"' + (built ? '' : ' data-uc="' + esc(k.n) + '"') + '>' + (noCodes ? '' : '<span class="id">' + k.id + '</span>') + '<span class="nm">' + esc(k.n) + '</span>' +
         (st && st.stage ? '<span class="mk">' + esc(stageWord(st).replace(' star', '')) + '</span>' : '') + '</a>'; };
     const k2 = SKS.filter(k => k.skill === 2 && KSTARS[k.id]);
     const s2 = '<h2>S2 Data and graphs</h2>' + k2.map(kItem).join('') + '<div class="sub">8 Drawing graphs, step by step</div>' + LADDER.map(r => {
@@ -163,7 +163,7 @@
     const curSk = /^K/.test(cur) ? (SKS.find(k => k.id === cur) || {}).skill || 2 : 2;
     // the group the student is in comes first, so on a phone its strip starts with it
     const order = [curSk].concat([1, 2, 3, 4].filter(g => g !== curSk));
-    n.innerHTML = order.map((g, i) => i ? groups[g].replace('<h2>', '<h2 class="other">') : groups[g]).join('') + (groups[3] && groups[4] ? '' : '<h2 class="other">Other skills</h2>' +
+    n.innerHTML = order.map((g, i) => (i ? groups[g].replace('<h2>', '<h2 class="other">') : groups[g]).replace(noCodes ? /(<h2[^>]*>)S\d /g : /^$/, '$1')).join('') + (groups[3] && groups[4] ? '' : '<h2 class="other">Other skills</h2>' +
       OTHER.filter(o => o[0] === 'S3' && !groups[3] || o[0] === 'S4' && !groups[4]).map(o =>
       '<a class="item" href="#" data-uc="' + esc(o[1]) + '"><span class="id">' + o[0] + '</span><span class="nm">' + esc(o[1]) + '</span></a>').join(''));
   }
@@ -188,17 +188,21 @@
   function render() {
     const m = document.getElementById('main'), rung = S.rung;
     const cr = document.getElementById('homeCrumb'); if (cr) cr.nextSibling.textContent = S.mode === 'star' ? ' › Core skills › ' + ((S.star || {}).skill || 'Calculations') : ' › Core skills › Drawing graphs';
+    if (cr && WHO && S.mode === 'star') {   // from the dashboard: Home is its Home, and Core skills its Map at this skill's group
+      const k = SKS.find(x => x.id === S.star.id), dash = '../../student/dashboard.html?as=' + encodeURIComponent(WHO);
+      cr.parentNode.innerHTML = '<a id="homeCrumb" href="' + dash + '">Home</a> › <a href="' + dash + '#map/s' + (k ? k.skill : 1) + '">Core skills</a> › ' + esc((S.star || {}).skill || 'Calculations');
+    }
     m.innerHTML = S.mode === 'star' ? starHead(S.star) + (S.sub === 'learn' ? starLearn(S.star) : starCheck(S.star)) : head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
     fitFigs(); capFigs(); fitWork();
     const f = m.querySelector('input.tx'); if (f && !f.disabled) f.focus();
     else { const nx = m.querySelector('[data-act=nextq]'); if (nx) nx.focus({ preventScroll: true }); }   // Enter again goes to the next question
     backHome();
   }
-  /* Worked lines never break (equations stay on one line), so a working too wide for the feedback column is set a little smaller, down to 15px. */
+  /* Worked lines never break (equations stay on one line), so a working too wide for the feedback column is set a little smaller, down to 16px. */
   function fitWork() {
     document.querySelectorAll('#main .fbw .work').forEach(w => {
       w.style.fontSize = '';
-      for (let px = parseFloat(getComputedStyle(w).fontSize); px > 15 && [...w.querySelectorAll('.wr')].some(e => e.getBoundingClientRect().right > w.closest('.fbw').getBoundingClientRect().right + 1); px--) w.style.fontSize = (px - 1) + 'px';
+      for (let px = parseFloat(getComputedStyle(w).fontSize); px > 16 && [...w.querySelectorAll('.wr')].some(e => e.getBoundingClientRect().right > w.closest('.fbw').getBoundingClientRect().right + 1); px--) w.style.fontSize = (px - 1) + 'px';
     });
   }
   /* A figure shrunk to fit a narrow screen keeps its text readable: --gs is how much it was shrunk, and the CSS sizes its text to make up for it. */
@@ -372,7 +376,7 @@
   /* ---- a core skill star: Learn (practice with feedback after each answer), then its Star check of 10, then quick checks of 5 ---- */
   function starHead(k) {
     const st = starNow(k.id), word = CS && st.stage ? stageWord(st) + (st.fading ? ', fading' : '') : '';
-    return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + k.id + '</span>' + esc(k.name) + '</h1></div>' +
+    return '<div class="headrow"><div class="grow"><h1 class="title">' + esc(k.name) + '</h1></div>' +
       (word ? '<span class="chip passed">' + esc(word) + '</span>' : '') +
       '<div class="seg" role="tablist"><a role="tab" href="#star/' + k.id + '" class="' + (S.sub === 'learn' ? 'on' : '') + '">Learn</a>' +
       '<a role="tab" href="#star/' + k.id + '/check" class="' + (S.sub === 'check' ? 'on' : '') + '">' + (starKind(k).quick ? 'Quick check' : CHECK) + '</a></div></div>';

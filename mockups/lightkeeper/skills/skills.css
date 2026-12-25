@@ -361,3 +361,5 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .fb.ok svg{color:var(--lt-white);width:28px;height:28px}
 .fb.ok .slip{color:var(--lt-white);font-size:19px}
 .copt.right{box-shadow:inset 0 0 0 2.5px var(--ans-right)} .copt.right .cmk svg{width:24px;height:24px}
+/* star pages show no K codes: the stage word sits under the name in one column */
+@media (min-width:761px){ nav a.item:not(:has(.id)):has(.mk:not(.none)){grid-template-columns:minmax(0,1fr)} nav a.item:not(:has(.id)):has(.mk:not(.none)) .mk{grid-column:1} }

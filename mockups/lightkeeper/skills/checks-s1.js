@@ -427,10 +427,10 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
           [[w, (up ? '(new − old)' : '(old − new)') + ' ÷ old × 100%'], [w, '(' + (up ? num(b) + ' − ' + num(a) : num(a) + ' − ' + num(b)) + ') ÷ ' + num(a) + ' × 100%'], [w, num(pc) + '%']], { key: 'c' + a + b });
       },
       ratio(r) {   // a ratio in the form n : 1
-        const [A, B, unit] = pick(r, [['Wire P carries', 'and wire Q', 'A'], ['Car P moves at', 'and car Q at', 'm/s'], ['Block P has a mass of', 'and block Q', 'kg'], ['Lamp P has', 'and lamp Q', 'V']]);
+        const [unit, P, Q, end] = pick(r, [['A', 'Wire P carries ', 'Wire Q carries ', ''], ['m/s', 'Car P moves at ', 'Car Q moves at ', ''], ['kg', 'Block P has a mass of ', 'Block Q has a mass of ', ''], ['V', 'Lamp P has ', 'Lamp Q has ', ' across it']]);
         const [a, b] = pick(r, [[6, 2], [1.5, 0.5], [12, 4], [10, 2.5], [4.5, 1.5], [20, 8], [9, 6], [7, 2]]), n = sf(a / b, 6);
-        return typed('S1.5-ratio', A + ' ⟦' + num(a) + ' ' + unit + '⟧ ' + B + ' ⟦' + num(b) + ' ' + unit + '⟧. Find n in P : Q = n : 1.', '', n,
-          [['ratio', num(a) + ' ÷ ' + num(b)], ['ratio', num(n) + ' : 1']], { key: 'ra' + a + b, group: 'ratio' });
+        return typed('S1.5-ratio', P + '⟦' + num(a) + ' ' + unit + '⟧' + end + '. ' + Q + '⟦' + num(b) + ' ' + unit + '⟧' + end + '. Write P : Q as n : 1.', ': 1', n,
+          [['n', 'P ÷ Q'], ['n', num(a) + ' ÷ ' + num(b)], ['n', num(n)]], { key: 'ra' + a + b, group: 'ratio' });
       }
     }
   };
