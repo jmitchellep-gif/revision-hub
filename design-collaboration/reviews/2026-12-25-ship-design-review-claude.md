@@ -43,3 +43,5 @@ John decides the flap width. Measured from tip to tip across the forward flaps, 
 ## The 3D ship, 25 Dec
 
 Size, engines and clean steel are right. Five corrections before the cutaway: narrower forward flaps (John, 25 Dec: "still too wide" at 1.74; we suggest about 1.54), a blunter nose, shutters that can close, a larger window and a thicker centre bar. Measurements: [`messages/2026-12-25-claude-ship-model-corrections.md`](../messages/2026-12-25-claude-ship-model-corrections.md). The booster isn't modelled yet.
+
+**Later on 25 Dec:** all five are done, and the booster is added, in [`messages/2026-12-25-claude-corrected-ship-model.md`](../messages/2026-12-25-claude-corrected-ship-model.md). Awaiting John.
