@@ -4,49 +4,49 @@ John asked for an independent check of every question and response: is it accura
 
 "Wrong" means a mistake in the question, feedback or marking. "Unclear" means a student could misread it. Curly brackets are places where the website fills in numbers or names.
 
-## Waiting for John: Radioactivity Lab
+## Radioactivity Lab: approved by John and live
 
-Nothing in this section has been changed in the lab.
+John approved all 13 on 25 December. They are in the live lab and its preview.
 
 1. **Match each radiation to what happens to it (Learn, and test question PS12)**. The spare card is also true of alpha, so a right match is marked wrong.
-   - Now: Spare card: Stopped by a few cm of air
-   - Proposed: Spare card: Not reduced by any absorber
+   - Before: Spare card: Stopped by a few cm of air
+   - After: Spare card: Not reduced by any absorber
 2. **Put the count rate experiment in order (PS32 and its Easier copy)**. The mean background can fairly be worked out later, so a right order can be marked wrong.
-   - Now: Two cards: Measure the background count 3 times / Work out the mean background
-   - Proposed: One card: Measure the background count 3 times and find the mean
+   - Before: Two cards: Measure the background count 3 times / Work out the mean background
+   - After: One card: Measure the background count 3 times and find the mean
 3. **Waste from power stations (DS29)**. The answer, deep underground, is only right for high-level waste. It is also the plan, not what usually happens now.
-   - Now: How is radioactive waste from power stations usually stored?
-   - Proposed: How should high-level radioactive waste from power stations be stored?
+   - Before: How is radioactive waste from power stations usually stored?
+   - After: How should high-level radioactive waste from power stations be stored?
 4. **Waste from a reactor (CS23)**. The same.
-   - Now: How is radioactive waste from a reactor dealt with?
-   - Proposed: How should high-level radioactive waste from a reactor be stored?
+   - Before: How is radioactive waste from a reactor dealt with?
+   - After: How should high-level radioactive waste from a reactor be stored?
 5. **High-level waste (US27)**. The same: most countries are still waiting for a deep store.
-   - Now: How is high-level radioactive waste stored?
-   - Proposed: How should high-level radioactive waste be stored?
+   - Before: How is high-level radioactive waste stored?
+   - After: How should high-level radioactive waste be stored?
 6. **Put the radiations in order of penetration (PE20)**. There is a spare Neutron card, but nothing says a card is spare.
-   - Now: Cards: Gamma, Beta, Alpha, Neutron
-   - Proposed: Cards: Gamma, Beta, Alpha
+   - Before: Cards: Gamma, Beta, Alpha, Neutron
+   - After: Cards: Gamma, Beta, Alpha
 7. **Which absorber first (PS1, part 2, and its Easier copy)**. “First” means nothing until the order is given.
-   - Now: Which absorber first brings Source S down to the background count rate?
-   - Proposed: The absorbers are tried in the order paper, aluminium, lead. Which is the first to bring Source S down to the background count rate?
+   - Before: Which absorber first brings Source S down to the background count rate?
+   - After: The absorbers are tried in the order paper, aluminium, lead. Which is the first to bring Source S down to the background count rate?
 8. **Two apples (US14)**. “More dangerous for a long time” can be read two ways.
-   - Now: Which is more dangerous for a long time: an irradiated apple or a contaminated apple?
-   - Proposed: Which apple is more dangerous to eat: an irradiated apple or a contaminated apple?
+   - Before: Which is more dangerous for a long time: an irradiated apple or a contaminated apple?
+   - After: Which apple is more dangerous to eat: an irradiated apple or a contaminated apple?
 9. **Energy from fission (FS18)**. The question doesn’t match its answer, “It is the kinetic energy of the daughter nuclei and neutrons”.
-   - Now: What happens to the energy released in fission?
-   - Proposed: Which of these is true about the energy released in fission?
+   - Before: What happens to the energy released in fission?
+   - After: Which of these is true about the energy released in fission?
 10. **Read the half-life from the graph (Learn, Easier)**. The feedback doesn’t say what went wrong.
-   - Now: That is half of something else. Read the time where the nuclei have halved.
-   - Proposed: That is too early: more than 200 nuclei are left then. Read the time where 200 are left.
+   - Before: That is half of something else. Read the time where the nuclei have halved.
+   - After: That is too early: more than 200 nuclei are left then. Read the time where 200 are left.
 11. **Feedback on temperature (FS17)**. Temperature isn’t a speed.
-   - Now: Temperature is how fast the particles move.
-   - Proposed: At a higher temperature, particles move faster on average.
+   - Before: Temperature is how fast the particles move.
+   - After: At a higher temperature, particles move faster on average.
 12. **What fraction has decayed (HS19)**. It doesn’t say a fraction of what.
-   - Now: What fraction of it has decayed after …
-   - Proposed: What fraction of its nuclei has decayed after …
+   - Before: What fraction of it has decayed after …
+   - After: What fraction of its nuclei has decayed after …
 13. **Feedback on half-life (HE6)**. The count rate only halves once background is taken away.
-   - Now: The nuclei, the activity and the count rate all halve.
-   - Proposed: The undecayed nuclei, the activity and the corrected count rate all halve.
+   - Before: The nuclei, the activity and the count rate all halve.
+   - After: The undecayed nuclei, the activity and the corrected count rate all halve.
 
 # Changed and live
 
