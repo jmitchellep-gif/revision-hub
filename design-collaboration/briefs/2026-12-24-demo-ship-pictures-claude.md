@@ -52,6 +52,14 @@ Shape: the ship and booster John approved on 25 Dec, in [`2026-12-25-ship-model-
 - **The telescope and instruments are inside,** seen through the cut. Nothing is added outside.
 - **The deck shows behind the one window** and must look like the same room as the deck picture to come.
 
+## The 8 plinths on the deck (added 25 Dec, John)
+
+John wants the topic plinths on board as well, because they show a student's progress before they look at the galaxy. The deck page already draws them today, on the stand-in room, with the same artefacts, lights and plaques as on Earth.
+- Paint **8 empty pedestals** in a row along the foot of the window, one per topic, each with a clear bell jar, a flat plaque front and room for a short row of small lights under the jar. The page puts the artefact, the light above it, the plaque words and the lights on top, so leave all of those out.
+- The same pedestal on Earth and on board is fine: it is the same object carried up in the ship. Ship materials rather than wood.
+- Today's spots, in a 1344 × 756 frame, are x = 314, 409, 513, 618, 726, 832, 936, 1030 with feet at about y = 600 to 640. Keep them near there if you can; otherwise tell us the new spots and we move the code.
+- The same 8 pedestals in `deck-open.jpg` and `deck-closed.jpg`, in the same places.
+
 ## If you make a 3D model (added 25 Dec)
 
 John says you may build one, so that every picture shows the same ship. If you do, please push the model too, because it could also give us the launch video:
