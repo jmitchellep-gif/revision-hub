@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#070b16;--panel:#0f1628;--panel2:#141d33;--line:#26314d;--ink:#eef2fb;--mute:#a6b0c8;--ring:#56B4E9;--track:#2a3552;--dec:#E69F00;--done:#0072B2;--accent:#F0E442}
+:root{color-scheme:dark;--bg:#070b16;--panel:#0f1628;--panel2:#141d33;--line:#26314d;--ink:#eef2fb;--mute:#a6b0c8;--ring:#56B4E9;--track:#2a3552;--dec:#D55E00;--done:#0072B2;--accent:#F0E442}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--ring)}
@@ -28,7 +28,7 @@ button:focus-visible,.node:focus-visible{outline:3px solid var(--accent);outline
 .key{display:flex;flex-wrap:wrap;gap:16px;color:var(--mute);font-size:14px;align-items:center}
 .key i{display:inline-block;vertical-align:middle;margin-right:6px}
 .k-ring{width:16px;height:16px;border-radius:50%;border:3px solid var(--ring)}
-.k-unk{width:16px;height:16px;border-radius:50%;border:2px dashed var(--mute)}
+.k-yel{width:22px;height:8px;border-radius:4px;background:var(--accent)}.k-unk{width:16px;height:16px;border-radius:50%;border:2px dashed var(--mute)}
 .k-dec{background:var(--dec);color:#000;font-weight:800;font-style:normal;border-radius:9px;padding:0 6px;font-size:12px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0;max-width:1400px;margin:0 auto}
 #mapbox{position:relative;border-right:1px solid var(--line)}
@@ -52,8 +52,8 @@ aside li{margin:3px 0}
 .subs{display:grid;gap:6px;margin-top:6px}
 .subs button{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:8px 12px;min-height:44px;font:500 15px Manrope,sans-serif;cursor:pointer}
 .subs button:hover{border-color:var(--ring)}
-.mini{width:110px;height:8px;background:var(--track);border-radius:4px;overflow:hidden}
-.mini i{display:block;height:100%;background:var(--ring)}
+.mini{display:flex;width:110px;height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--ring)}.mini i.y{background:var(--accent)}
 .mini.unk{background:repeating-linear-gradient(90deg,var(--track) 0 6px,transparent 6px 10px)}
 .badge{background:var(--dec);color:#000;font-weight:800;border-radius:9px;padding:0 7px;font-size:13px}
 .links a{display:inline-block;margin:4px 10px 0 0}
@@ -85,7 +85,7 @@ ol.focus span{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .dated{margin:0 0 12px;padding:10px 14px;border:2px solid var(--accent);border-radius:10px;display:inline-block}
 .needs{padding:22px 24px 26px;border-bottom:1px solid var(--line)}.needs h2{margin:0 0 12px}
-.ngrid{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:14px}
+.ngrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px}
 .ng{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .ng h3{margin:0 0 8px;font-size:17px}.ng h3 span{font-weight:500;color:var(--mute);font-size:14px}
 .ng ol{margin:0;padding-left:26px}.ng li{margin:0 0 12px}.ng li::marker{font-weight:800;color:var(--accent)}
@@ -94,7 +94,7 @@ ol.focus span{color:var(--mute)}
 .coming{margin:14px 0 10px;color:#d8deec}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 16px}
-summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+summary{cursor:pointer;min-height:48px;display:block;padding:13px 0;min-height:0;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
 details ul{margin:0 0 12px;padding-left:20px}details li{margin:0 0 6px;font-size:15px}.dnote{color:var(--mute);font-size:14px;margin:0 0 10px}
 @media(max-width:1100px){.ngrid{grid-template-columns:1fr 1fr}}@media(max-width:760px){.ngrid,.two{grid-template-columns:1fr}.needs{padding:16px 14px}#figs{display:none}}
 .figs{margin-top:14px}</style>
@@ -107,7 +107,6 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin:0 0 6px;font-size
 </div></header>
 <section class="needs"><div class="wrap">
 <h2>Needs you</h2>
-<p class="dated"><b>Dated:</b> no. 8, Fri 25 Dec, the free usage reset, before 14:59 (about 13:00 is safe).</p>
 <div class="ngrid" id="needs"></div>
 <p class="coming"><b>Coming to you next, nothing to do yet:</b> <span id="coming"></span></p>
 <div class="two">
@@ -123,7 +122,7 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin:0 0 6px;font-size
 <button id="vList" aria-pressed="false">List</button>
 </div>
 <div class="key">
-<span><i class="k-ring"></i>Ring = how complete</span>
+<span><i class="k-ring"></i>Ring = how complete</span><span><i class="k-yel"></i>Yellow = progress in the last 48 hours</span>
 <span><i class="k-dec">3</i>Items for you</span>
 <span>~ = my estimate</span>
 </div>
@@ -138,26 +137,26 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin:0 0 6px;font-size
 
 <section class="demo"><div class="wrap">
 <h2>Demo must-haves for Tue 5 Jan</h2>
-<p class="dsub">What's left for each.</p>
+<p class="dsub">What's left for each. Yellow shows progress in the last 48 hours; the dashboard is compared with Thu 24 Dec 01:15, when the old Home was set aside.</p>
 <div class="dgrid" id="demo"></div>
 </div></section>
 <div class="lower">
 <section>
 <h2>Next steps, without you</h2>
 <ol class="focus">
-<li><div><b>Student dashboard</b><span>Review ChatGPT's next version for data and build problems, then build it once you approve, before 5 Jan.</span></div></li>
-<li><div><b>Saving</b><span>Once the hub update is deployed (no. 6), connect the new student pages to it.</span></div></li>
-<li><div><b>Learn for the other 7 topics</b><span>Once you OK the Radioactivity style.</span></div></li>
-<li><div><b>Papers and diagnostic tests</b><span>For the other 7 topics, after your look (no. 10).</span></div></li>
-<li><div><b>Labs</b><span>Radioactivity on your yes (no. 1), then new sections to the Motion graphs standard (no. 9).</span></div></li>
+<li><div><b>The Map</b><span>Finish the one galaxy map for story on and off, then check it at every laptop size.</span></div></li>
+<li><div><b>Solids, liquids and gases lab</b><span>Finish its simulations, then Magnetism and Astrophysics.</span></div></li>
+<li><div><b>The last five core skill stars</b><span>Review K11 to K15, then put them live (your yes).</span></div></li>
+<li><div><b>Saving</b><span>Once the hub update is deployed (no. 3), connect the student pages to it.</span></div></li>
+<li><div><b>Pictures</b><span>Send ChatGPT one combined brief after its allowance resets on Tue 29 Dec.</span></div></li>
 </ol>
 </section>
 <section>
 <h2>How to read the map</h2>
-<div class="card"><p>Each ring shows how complete a part is. A number in orange is how many of the items above sit on that part. Each part also has a shape for where it stands: live and reviewed, built but not reviewed, waiting, and so on (key above the map). Percentages marked ~ are estimates; "measured" ones are counted.</p></div>
+<div class="card"><p>Each ring shows how complete a part is; the yellow stretch is what was added in the last 48 hours. A number in orange is how many of the items above sit on that part. Each part also has a shape for where it stands: live and reviewed, built but not reviewed, waiting, and so on (key above the map). Percentages marked ~ are estimates; "measured" ones are counted.</p></div>
 </section>
 </div>
-<p class="foot">Updated Thu 24 Dec, 02:55 (your time), against the repo (50 changes in the last two hours), the project notes and every thread.</p>
+<p class="foot">Updated Fri 25 Dec, 02:15 (your time), against the repo (269 changes since the last version), the project notes and every thread. Yellow on each ring and bar is progress since the map of Tue 22 Dec, 20:40 (about 48 hours); parts that are new since then count from zero. Percentages marked ~ are estimates; "measured" ones are counted.</p>
 
 <script>
 {
@@ -170,151 +169,130 @@ const RADDOC='https://claude.ai/artifact/7c9b2FH5dgxGqMFsZA3o26';
 
 // What needs John: same numbers as the list in the project chat
 const NEEDS=[
- {g:'Quick answers',sub:'You can say "yes to all"',items:[
-  {n:3,t:'Is 2 minutes a mark right for planned exam questions, including the review?',r:'Yes, it leaves time to mark and correct.',h:'Holds up the session planner\'s timings.'},
-  {n:4,t:'Feedback: with the student\'s name, or anonymous?',r:'Try the small Feedback link on a star page.',h:'Holds up loading Feedback on Google.',l:L('Feedback on a star page',STU+'?as=maya#star/S51')}
+ {g:'Quick checks',sub:'A few minutes each',items:[
+  {n:1,t:'Check the nine nuclear questions, and answer the two short questions at the end of that list',r:'Yes or a correction for each is enough.',h:'Holds up those questions going live.',l:L('Question bank thread',T.qb)},
+  {n:2,t:'Check the mains safety values in the Electricity Lab',r:'The fuse, current and power numbers in the new Mains safety simulation.',h:'Holds up Mains safety being signed off.',l:L('Electricity Lab',LK+'sims/electricity-lab.html'),l2:L('Labs thread',T.labs)}
  ]},
- {g:'To try',items:[
-  {n:5,t:'Try the booster in Motion graphs',r:'Fuel gauge, deceleration worked out in Learn and Check.',h:'Holds up new lab sections built to this standard.',l:L('Motion graphs lab',LK+'sims/motion-lab.html')}
+ {g:'Only you can do this',items:[
+  {n:3,t:'Deploy the hub update, when you have time at your Mac',r:'The steps are in the hub thread.',h:'Loads group saving, Feedback, finished lessons, test dates and the 15 core skill stars onto Google.',l:L('Hub thread',T.hub)}
  ]},
- {g:'Later',items:[
-  {n:6,t:'One hub deploy when we say it\'s ready, then the speed test again',r:'Nothing to do yet.',h:'Loads group saving, Feedback, finished lessons and saved reasons.'},
-  {n:7,t:'Check that keepReady is listed in the hub\'s triggers',r:'One look at the triggers page.',h:'Keeps the hub opening fast.',l:L('Hub triggers','https://script.google.com/home/projects/14N5O3248M2r4wyORPipbEhqDjNwElqqsDa8Rxz9ynvhLO3U0s07TiQRE/triggers')},
-  {n:8,t:'Fri 25 Dec, before 14:59: press the free full-week usage reset Claude offered you',r:'About 13:00 is safe.',h:'Holds up the rest of the week\'s work.'}
+ {g:'To try when you have time',items:[
+  {n:4,t:'Try one hard topic\'s notes map and flashcards, and say what to change',r:'Electricity or Forces is a good one to try.',h:'Changes are cheap now, before students use them.',l:L('Student site',STU+'?as=chloe'),l2:L('Notes thread',TH('AqXfzRDVCWgPNMoHAHkNH1'))}
  ]}
 ];
-const COMING='ChatGPT\'s next student dashboard version, then the teacher one; one place to learn and check, with a lab page for stars that have no simulation.';
+const COMING='How to keep stars clear on the bright galaxy (pictures being made), the Solids, liquids and gases simulations, and the rest of the Map.';
 
-// Our calls, easy to undo. Not recorded as John's decisions.
 const AHEAD=[
  'Unit spec points ("use these units") go in the Calculations core skill, not on a star.',
- 'Investigations with no matching spec point sit on their nearest star until the core skills tags arrive.',
+ 'Investigations with no matching spec point sit on their nearest star.',
  'New labs are built in this repo, so their scores save straight to the stars.',
  'Exam marking: Guided starts on; you commit an answer before the scheme opens; the Fix it step is optional and never changes the score.',
  'A repeated exam question counts only after 7 days or more.',
  'Self-marked exam answers count as reviews only for stars already lit, and never light a dark star.',
- 'Core skills lessons: five steps per rung, a 7 out of 8 Test lets a student skip Learn, interpreting graphs opens after Read the scale.',
  'A long-answer rung is done when 2 of 3 examples are marked within 1 mark and the student\'s rewrite scores 4 out of 6 or more.',
- 'Launch fuel: 15 stars lit in any topics (John, 24 Dec).',
- '25%, 50% and 75% milestones count only the stars on the student\'s own route (81 on Physics, 64 on Double Award).',
+ 'Map counts say "strong" both with the story on and off.',
  'Radioactivity\'s topic review stays at about 50 minutes rather than being cut to 40.'
 ];
 
-// Needs a decision later, nothing waits on it now
 const LATER=[
- ['Before the pilot','Student data: school approval, a record of what is kept and a deletion plan; the pilot class and dates; Sheet access; your mark sheet headings.'],
+ ['Before the pilot','Student data: school approval, a record of what is kept and a deletion plan; the pilot class and dates; your mark sheet headings; whether Feedback is named or anonymous.'],
  ['Before the pilot','Teacher moderation of about 1 in 10 self-marked answers.'],
  ['Your own rules','20 older rules that look out of date, and the open items in docs/guide-conflicts.md. Nothing changes until you say.'],
- ['Your own rules','Whether a full check may run after every busy day without asking each time.'],
- ['Content','The 20-point Electricity key-word sample; the 54 hand-written earlier answers; whether S76 and S77 are really outside Double Award.'],
- ['Rewards','The 40 rewards and their milestones; the three quote sets; the Hitchhiker\'s whale passage; the Welcome and "Why" cards; three book choices.'],
- ['Rocket','One of ChatGPT\'s future Starship designs, then the launch video storyboard, when they arrive.'],
- ['Core skills','The drafted skill ladders, and moving 8 common exam skills into Mk I.'],
+ ['Content','The 20-point Electricity key-word sample; the 54 hand-written earlier answers; whether S76 and S77 are really outside Double Award; the two videos a topic.'],
+ ['Pictures','ChatGPT\'s new Radioactivity Lab pictures (one combined brief after 29 Dec); the three plinth artefacts that are factually wrong.'],
+ ['Rewards','The 40 rewards and their milestones; the three quote sets; the Hitchhiker\'s whale passage; the Welcome and "Why" cards.'],
+ ['Rocket','One of ChatGPT\'s future Starship designs, then the launch video storyboard.'],
  ['After the pilot','AI marking of written answers; what counts as 100%; surprise rewards.']
 ];
-const SETTLED='Settled since the last version: the Radioactivity Lab finishing items (version 40 is live), the predicted grade (one grade only: the target grade), test dates (saved in the school version), the core skills tags (loaded), Plot points (live), the hub deploy and 30-at-once test (passed, saving slow).';
+const SETTLED='Settled since the last version: the 2 minutes a mark question (whole papers get their real time, our tests the same rate), rocket fuel (15 lit stars in any topics), quick checks (5 questions, open at 5 out of 10, 5 out of 5 makes a key idea strong), diagnostics (3 questions a key idea), one galaxy map for story on and off with the core as a tight spiral, story off opening the new dashboard, and the Calculations and Data and graphs core skill stars going live.';
 
-const lab=(n,t)=>({n,p:0,st:'plan',miss:['Not started. Lab order after Electricity is our suggestion, not agreed']});
+const lab=(n,why)=>({n,p:0,st:'plan',miss:[why||'Not started']});
 const B=[
 {n:'Foundations',sum:'The content skeleton and the rules everything is built to.',subs:[
- {n:'Master spec list',p:95,st:'live',done:['553 statements, Double Award and Physics-only flags']},
- {n:'81 stars on two routes',p:100,est:false,st:'live',done:['64 shared stars plus 17 Physics-only for 4PH1','Alpha, beta and gamma joined with Detection (you, 23 Dec)']},
- {n:'One scoring scale',p:100,st:'live',done:['You, 23 Dec: out of 10 for every target grade. 0 Nebula, 1 to 4 Protostar, 5 to 8 Igniting, 9 or 10 Main-sequence','Checks, lab quizzes and the diagnostic test all use it']},
- {n:'Roles and ChatGPT link',p:100,st:'live',done:['You: creative director; Claude: lead developer; ChatGPT: design lead and reviewer (in CLAUDE.md)','ChatGPT writes to design-collaboration/ in the repo; checked on a schedule'],links:[L('Thread',T.collab)]},
- {n:'Exam analysis',p:100,est:false,st:'live',done:['54 papers, examiners\' reports; embargoed papers never on GitHub']},
- {n:'Decisions log',p:95,st:'live',done:['Every open question with our recommendation'],links:[L('Open',GH+'docs/decisions.md')]}
+ {n:'81 stars plus 15 core skill stars',p:100,st:'live',done:['64 shared stars, 17 Physics-only for 4PH1','15 core skill stars (K1 to K15) judged by the same rules']},
+ {n:'Star rules',p:95,st:'live',done:['Out of 10 for every target; 5-question quick checks open at 5 out of 10; 5 out of 5 makes a key idea strong','Shown to students on a How it works page']},
+ {n:'How the whole site works',p:90,st:'live',done:['docs/site-concept.md: stars, pathways, story mode, rewards'],links:[L('Open',GH+'docs/site-concept.md')]},
+ {n:'Roles and ChatGPT link',p:100,st:'live',done:['You: creative director; Claude: development; ChatGPT: design lead and reviewer'],links:[L('Thread',T.collab)]},
+ {n:'Decisions log',p:95,st:'live',links:[L('Open',GH+'docs/decisions.md')]}
 ]},
-{n:'Quiz questions (Checks)',sum:'All 81 stars have Checks in mixed question kinds, matched to the target grade.',subs:[
- {n:'Questions for every star',p:95,st:'live',done:['3,384 questions across 8 topics','Every topic now mixes every question kind; extra recall and stretch where a star was short','Each new batch checked blind by a fresh reviewer']},
- {n:'Target-grade mix',p:90,st:'live',done:['A Check starts at the target grade\'s mix of recall, apply and stretch; every spec point still covered first']},
- {n:'Clear wording',p:90,st:'live',done:['161 questions rewritten with shorter set-ups and a plain ask (you, 23 Dec)','317 long equations rewritten so every question fits a phone with equations on one line; a few harder versions left','Two-part questions and Spot the error rebuilt']},
- {n:'Definitions bank',p:90,st:'live',done:['32 terms in the mark schemes\' words (you, 23 Dec)']},
- {n:'ChatGPT question review',p:95,st:'live',done:['Its points applied, including N s never accepting ns']},
- {n:'Diagnostic test',p:85,st:'live',done:['Radioactivity: up to five questions a star; the result shows every star\'s score and stage, then where to start'],miss:['The other 7 topics'],links:[L('Try it',STU+'?as=sam#topic/7'),L('Thread',T.diag)]},
- {n:'Teacher list of rejected answers',p:0,st:'plan',miss:['After the hub is live']}
+{n:'Student website',sum:'The story-off dashboard is Home now, with Map, My results, Confidence, Exams, Plan and Resources.',subs:[
+ {n:'Dashboard (Home)',p:85,st:'live',done:['Your approved story-off design, built: today\'s session, three bars a topic, Paused list, Edit plan','Story off opens it as the same student'],links:[L('Open',STU+'dashboard.html'),L('Thread',T.stu)]},
+ {n:'Map',p:55,st:'wip',done:['One galaxy map for story on and off; core as a tight spiral (you); side panel with one suggested step','Two touching Electricity stars eased apart'],miss:['Being built; how to keep stars clear on the bright galaxy is coming to you']},
+ {n:'My results and Confidence',p:85,st:'live',done:['Quizzes, confidence and exam questions by topic, key idea and core skill','Each row opens its results in place']},
+ {n:'Exams page',p:85,st:'live',done:['Go through a topic, key idea or core skill point','All 48 released papers sat against their real time; Make a test from whole questions; print a paper']},
+ {n:'Plan and Revise for a test',p:70,st:'live',done:['Topic, date and time a day make a day-by-day plan on Home']},
+ {n:'Resources',p:80,st:'live',done:['Every simulation, notes and flashcards by topic; two videos a topic (to approve later)']},
+ {n:'How it works',p:90,st:'live',done:['The rules students can see: stages, quick checks, the 30-mark grade rule']},
+ {n:'Teacher class page',p:40,st:'built',done:['Mock-up from ChatGPT\'s draft, in the dashboard\'s look'],miss:['After the student dashboard (your order)'],links:[L('Open',SITE+'mockups/teacher/class.html')]}
+]},
+{n:'Quizzes and diagnostics',sum:'Every key idea has a 5-question quiz; stars with a simulation have a 10-question test in it.',subs:[
+ {n:'Questions for every star',p:95,st:'live',done:['About 3,400 questions, every kind mixed, matched to the target grade','Every question fits a phone with equations on one line']},
+ {n:'Quick checks',p:95,st:'live',done:['5 questions; pause and leave, submit now or reset; answers kept']},
+ {n:'Diagnostic tests',p:90,st:'live',done:['All 8 topics, 3 questions a key idea, at least 3 kinds; all three right makes it strong']},
+ {n:'Nine nuclear questions',p:80,st:'hold',dec:['No. 1: check them'],miss:['Not live until you have']}
+]},
+{n:'Learn and revision notes',sum:'Our own notes, notes maps, flashcards and Write what you remember for every topic.',subs:[
+ {n:'Revision notes',p:95,st:'live',done:['All 8 topics: definitions, formulas, drawings, worked examples, practicals, common mistakes from released papers'],links:[L('Thread',TH('AqXfzRDVCWgPNMoHAHkNH1'))]},
+ {n:'Notes maps and flashcards',p:90,st:'live',dec:['No. 4: try one hard topic'],done:['All 8 topics, plus Write what you remember']},
+ {n:'Learn lessons',p:60,st:'live',done:['Radioactivity lessons; Nuclear equations and Half-life Learn opens the lab','A Learn finished in a lab counts as learned'],miss:['Lessons for the other topics come from the labs and the star-lab page']},
+ {n:'Star-lab page',p:40,st:'wip',done:['Learn and Check in one place for stars with no simulation; Wave equations as the first example']}
 ]},
 {n:'Exam questions',sum:'Real past-paper parts, answered and marked against the mark scheme.',subs:[
- {n:'Marking and Guided',p:95,st:'live',done:['Answer first, then the scheme; key words underlined, never ticked','Calculation feedback shows the working with the question\'s own numbers, lined up on ='],links:[L('Thread',T.exam)]},
- {n:'Parts ready',p:91,est:false,st:'live',done:['1,795 of 1,971 released parts ready in all 8 topics','743 pictures from your figures file checked by eye; 740 shown, 3 sent back for a recut']},
- {n:'Spec point tags',p:100,st:'live',done:['All 385 unsure tags checked: 20 moved to a better star, 365 kept']},
- {n:'Core skills tags',p:100,st:'live',done:['The whole bank has been gone through for core skills (the other project\'s tags, totals checked)','594 of the 1,978 parts carry no core skill, many of them plain recall']},
- {n:'Timed papers',p:50,st:'live',done:['Radioactivity: rebalanced to 34 marks in the topic\'s real mix; 15 parts typed in place, as printed; timed with your extra time, estimated grade from Pearson\'s averaged boundaries','Specification hidden while sitting, like the exam'],miss:['Papers for the other 7 topics'],links:[L('Try it',LK+'topic/radioactivity.html#paper')]},
- {n:'Key words per mark point',p:15,st:'doc',miss:['Electricity drafted; the rest wait for your sample check (can wait)']}
+ {n:'Marking and Guided',p:95,st:'live',done:['Mark scheme notes read as Pearson writes them','Click to circle, cross or tick; type on pictures and tables']},
+ {n:'Parts ready',p:91,est:false,st:'live',done:['1,795 of 1,971 released parts ready']},
+ {n:'Pencil case',p:90,st:'live',done:['Pen, straight line, point, ruler and protractor while a paper or test is sat']},
+ {n:'Reasons for lost marks',p:60,st:'built',done:['Every wrong option on 136 multiple-choice parts carries its reason','Students\' own reasons: built, switched off until you say yes']},
+ {n:'Average exam grade',p:90,st:'live',done:['Whole papers and timed tests of 30 marks or more; under half answered doesn\'t count']}
 ]},
-{n:'Student view',sum:'The new student website: Home, topics, stars, Checks, Learn, Plan, Galaxy.',subs:[
- {n:'Pages and route',p:80,st:'live',done:['Home, topic, star, Check, result, next task','Star steps: Learn, Check, Exam questions (you, 23 Dec)','Galaxy in the menu; "See it in your galaxy" after a lit star'],links:[L('Open',STU+'?as=chloe'),L('Thread',T.stu)]},
- {n:'Dashboard (Home)',p:35,st:'hold',done:['You sent ChatGPT the latest message (24 Dec)','Direction agreed with ChatGPT (23 Dec); ChatGPT is redrawing it; our review sent'],miss:['ChatGPT\'s next version, then your approval (aim about 30 Dec)','Our own Home designs are paused and kept']},
- {n:'Learn: Radioactivity',p:85,st:'built',done:['All Radioactivity stars: notes, flashcards, write what you remember, worked examples','Nuclear equations now says why the numbers change, with a proton and neutron count before each rule']},
- {n:'Learn: other 7 topics',p:0,st:'plan',miss:['Start once you OK the Radioactivity style']},
- {n:'Planner',p:60,st:'hold',done:['Prototype: 20, 40, 60 minute sessions, swap, move, leave out','Your break and timing decisions recorded'],miss:['Paused while ChatGPT works on it (you, 23 Dec)']},
- {n:'Extra time',p:100,st:'live',done:['None, 25%, 50% or another amount, in the name menu; papers read it']},
- {n:'Saving to the hub',p:30,st:'wip',done:['Finished lessons, test dates and Feedback can be saved (not loaded on Google yet)'],miss:['Connecting the new pages']},
- {n:'One place to learn and check',p:20,st:'wip',done:['Being built, with a lab page for stars that have no simulation']},
- {n:'Feedback link',p:70,st:'built',dec:['No. 4: named or anonymous?'],done:['A small link on student pages; its own Sheet tab and teacher list'],links:[L('Try it',STU+'?as=maya#star/S51')]}
+{n:'Simulation labs',sum:'One simulation per star, each with a 10-question test. Your Radioactivity Lab is the model.',subs:[
+ {n:'Radioactivity',p:95,st:'live',done:['Version 40: eight simulations','The website\'s Learn questions live in Decay and Half-life (your yes)']},
+ {n:'Waves',p:95,st:'live',done:['All 10 stars have their own simulation'],links:[L('Open',LK+'sims/waves-lab.html')]},
+ {n:'Energy',p:85,st:'live',done:['All 8 stars have a simulation'],miss:['Stand-in pictures'],links:[L('Open',LK+'sims/energy-lab.html')]},
+ {n:'Electricity',p:85,st:'live',dec:['No. 2: check the mains safety values'],done:['LDRs and thermistors, three static simulations, Mains safety added','Every star has its own 10-question test'],links:[L('Open',LK+'sims/electricity-lab.html')]},
+ {n:'Forces',p:60,st:'live',done:['Every star has its own 10-question test','Motion graphs with the booster'],miss:['Your first draft still to rebuild to the new standard']},
+ {n:'Solids, liquids and gases',p:15,st:'wip',done:['Being built now']},
+ lab('Magnetism'),lab('Astrophysics')
 ]},
-{n:'Teacher view',sum:'What you see as the teacher. ChatGPT redesigns it next.',subs:[
- {n:'Teacher dashboard',p:60,st:'built',done:['Made-up class, facts only, no advice to the teacher','Going back keeps your place; old results marked'],links:[L('Open',SITE+'mockups/teacher/index.html'),L('Thread',T.teach)]},
- {n:'Redesign by ChatGPT',p:5,st:'hold',done:['Facts ready; one grade only (target grade)'],miss:['After the student dashboard (your order)']},
- {n:'Real results',p:0,st:'plan',miss:['After the redesign and the hub update']}
+{n:'Core skills',sum:'15 core skill stars in four groups, judged like any star. They sit in the galaxy core.',subs:[
+ {n:'Calculations (K1 to K6)',p:95,st:'live',done:['Live (your yes, 24 Dec): questions for all 19 skill points, four review rounds']},
+ {n:'Data and graphs (K7 to K10)',p:95,st:'live',done:['Live (your yes, 24 Dec): all 14 skill points, four review rounds']},
+ {n:'The last five (K11 to K15)',p:50,st:'wip',done:['You said yes to them going live once they pass review'],miss:['Not through review yet']},
+ {n:'Read the scale, Plot points',p:95,st:'live'},
+ {n:'Tags on exam parts',p:100,st:'live',done:['The whole bank gone through; 594 of 1,978 parts carry no core skill']}
 ]},
-{n:'Working hub',sum:'School sign-in and saving to the Sheet. Built and reviewed; the update isn\'t deployed.',subs:[
- {n:'Sign-in and saving',p:90,st:'live',done:['Saves Checks, lab quizzes, papers, extra time; two students on one laptop never mix','Faster opening; results for the joined star carry over'],links:[L('Thread',T.hub)]},
- {n:'Version 7 deployed',p:80,st:'live',dec:['No. 7: check keepReady is listed'],done:['Passed your 30-at-once test with no errors'],miss:['Saving was slow: group saving built, next deploy (no. 6)']},
- {n:'Test dates',p:90,st:'built',done:['Saved with every change kept (you, 23 Dec); loads with the next deploy']},
- {n:'Reason for lost marks',p:40,st:'built',done:['Built, switched off until you say yes'],miss:['Not loaded on Google']},
- {n:'30 at once',p:100,st:'live',done:['Your test: no errors']},
- {n:'Data and rights',p:0,st:'plan',miss:['Can wait until before the pilot']}
+{n:'Working hub',sum:'School sign-in and saving to the Sheet.',subs:[
+ {n:'Version 7 on Google',p:90,st:'live',done:['Passed your 30-at-once test']},
+ {n:'Next update',p:80,st:'hold',dec:['No. 3: deploy it'],done:['Group saving, Feedback, finished lessons, test dates, saved answers, core skill stars'],links:[L('Thread',T.hub)]},
+ {n:'Data and rights',p:0,st:'plan',miss:['Before the pilot']}
 ]},
-{n:'Simulation labs',sum:'Your Radioactivity Lab is the model for every lab. Only Radioactivity matters for now (you, 23 Dec).',subs:[
- {n:'Radioactivity Lab',p:95,st:'live',done:['Version 40 live (your yes): eight simulations, each star opens its own','Every equation on one line'],miss:['ChatGPT\'s new pictures stay on the preview (you); one combined picture brief goes to ChatGPT after 29 Dec'],links:[L('The list',RADDOC),L('Thread',T.labs)]},
- {n:'Motion graphs',p:75,st:'built',dec:['No. 5: try the booster'],done:['Built to your Radioactivity Lab\'s standard','Booster: fuel gauge, work out the deceleration in Learn and Check'],links:[L('Open',LK+'sims/motion-lab.html')]},
- {n:'Forces Lab',p:40,st:'built',miss:['Your first draft; to be rebuilt to the new standard']},
- {n:'Electricity Lab',p:50,st:'built',miss:['3 of 6 sections; paused']},
- lab('Waves Lab'),lab('Energy Lab'),lab('Matter Lab'),lab('Magnetism Lab'),lab('Astrophysics Lab')
-]},
-{n:'Core skills',sum:'Calculations, Data and graphs, Practical, Exam technique. They light the galaxy core.',subs:[
- {n:'Read the scale (8.3)',p:95,st:'live',done:['Teaches on the graph one step at a time; live']},
- {n:'Plot points (8.4)',p:95,st:'live',done:['Live: click to place a cross, taught on the grid one step at a time']},
- {n:'Other rungs',p:2,st:'plan',miss:['About 90 rungs, after 8.4']},
- {n:'Plan and ladders',p:90,st:'doc',miss:['Ladders and Mk I list can wait']},
- {n:'Starting check',p:20,st:'doc'}
-]},
-{n:'Galaxy, rocket and launch',sum:'The story world: star chart, colour galaxy, rocket, launch, Pale Blue Dot.',subs:[
- {n:'Star chart',p:90,st:'live',done:['Arms, stars and names always shown (layer buttons removed, you); ten times faster; phones and keyboard']},
- {n:'Colour galaxy',p:90,st:'live',done:['Each student\'s own glow; discoveries open their arm']},
- {n:'Earth Home and deck',p:70,st:'hold',miss:['Paused while the new dashboard is designed']},
- {n:'Rocket build view',p:75,st:'live',miss:['Art waits for a future Starship design']},
- {n:'Launch and Pale Blue Dot',p:70,st:'built',done:['Launch, your Sagan recording to your timings, credits'],miss:['ChatGPT\'s Pale Blue Dot video not made yet']},
- {n:'Future Starship and launch video',p:5,st:'plan',miss:['ChatGPT drafts, then you choose (can wait)']}
+{n:'Galaxy, rocket and launch',sum:'The story world.',subs:[
+ {n:'Star chart and colour galaxy',p:90,st:'live',done:['Second click opens what was clicked; topic names clear of the edge']},
+ {n:'Earth Home (story on)',p:70,st:'live',done:['Story switch keeps the student both ways']},
+ {n:'Rocket and fuel',p:80,st:'live',done:['Fuel: each lit star adds fuel, 15 in any topics fill the tanks (you, 24 Dec)'],miss:['Art waits for a future Starship design']},
+ {n:'Launch and Pale Blue Dot',p:70,st:'built',miss:['ChatGPT\'s video and new art not made yet']}
 ]},
 {n:'Rewards and artefacts',sum:'Artefacts, books, quotes and the big moments.',subs:[
- {n:'Artefact close-ups (8)',p:95,st:'live',done:['All 8 with quotes, checked facts and calculations; six wordings fixed after a fact check']},
- {n:'Triggers',p:100,st:'live',done:['Artefact with an arm\'s first lit star; book when the arm is complete (you)']},
- {n:'Quote cards',p:60,st:'built',done:['Only verified quotes now']},
- {n:'The 40 rewards',p:70,st:'doc',miss:['Your OK can wait']},
- {n:'Books and excerpts',p:80,st:'live',miss:['Hitchhiker\'s passage (can wait)']}
-]},
-{n:'Images and the look',sum:'ChatGPT is design lead and makes every image.',subs:[
- {n:'Visual guide',p:100,st:'live',done:['In use since 22 Dec']},
- {n:'Dashboard designs',p:40,st:'wip',done:['Two directions; navy look and connected revision path preferred (you)'],miss:['Next version coming to you'],links:[L('Thread',T.collab)]},
- {n:'Art briefs',p:80,st:'live',done:['Motion graphs, Radioactivity notes diagrams, image list']},
- {n:'Images made',p:10,st:'plan',miss:['After the look is chosen']}
+ {n:'Artefact close-ups (8)',p:90,st:'live',miss:['Three plinth artefacts are factually wrong: a brief for ChatGPT once you pick the set']},
+ {n:'Books',p:80,st:'live',done:['"Under construction" instead of stand-in notes']},
+ {n:'Quote cards',p:60,st:'built'},
+ {n:'The 40 rewards',p:70,st:'doc'}
 ]},
 {n:'Quality checks',sum:'How work is checked before you see it.',subs:[
- {n:'Gate before you see it',p:100,st:'live',done:['Fresh reviewer, layout check on every page, your corrections list']},
- {n:'Whole-site check',p:100,st:'live',done:['Run 22 Dec; its fixes are in']},
- {n:'Old rules to tidy',p:0,st:'doc',miss:['20 rules, can wait']}
+ {n:'Gate before you see it',p:100,st:'live',done:['Fresh reviewer, layout check on every page (now catches split equations), your corrections list']},
+ {n:'Whole-site checks',p:100,st:'live',done:['Run again 24 Dec; fixes in']},
+ {n:'Old rules to tidy',p:0,st:'doc'}
 ]},
 {n:'Student pilot',sum:'One class, one topic, two weeks, in January.',subs:[
- {n:'Pilot plan',p:5,st:'plan',miss:['Class, dates, Sheet access, mark sheet headings: can wait']},
- {n:'Bare-bones version (mid Jan)',p:65,st:'wip',done:['Questions, exam practice, student pages, hub built'],miss:['Hub update deployed and the new pages saving']}
+ {n:'Pilot plan',p:5,st:'plan'},
+ {n:'Bare-bones version (mid Jan)',p:80,st:'wip',done:['Dashboard, quizzes, notes, labs for five topics, exams, hub'],miss:['Hub update deployed (no. 3)']}
 ]}
 ];
 
+const WAS={"81 stars plus 15 core skill stars": 90, "Star rules": 90, "How the whole site works": 0, "Roles and ChatGPT link": 100, "Decisions log": 95, "Dashboard (Home)": 0, "Map": 0, "My results and Confidence": 0, "Exams page": 0, "Plan and Revise for a test": 0, "Resources": 0, "How it works": 0, "Teacher class page": 20, "Questions for every star": 90, "Quick checks": 50, "Diagnostic tests": 0, "Nine nuclear questions": 0, "Revision notes": 0, "Notes maps and flashcards": 0, "Learn lessons": 30, "Star-lab page": 0, "Marking and Guided": 90, "Parts ready": 42, "Pencil case": 0, "Reasons for lost marks": 0, "Average exam grade": 0, "Radioactivity": 95, "Waves": 0, "Energy": 0, "Electricity": 50, "Forces": 40, "Solids, liquids and gases": 0, "Magnetism": 0, "Astrophysics": 0, "Calculations (K1 to K6)": 0, "Data and graphs (K7 to K10)": 0, "The last five (K11 to K15)": 0, "Read the scale, Plot points": 80, "Tags on exam parts": 0, "Version 7 on Google": 85, "Next update": 0, "Data and rights": 0, "Star chart and colour galaxy": 85, "Earth Home (story on)": 70, "Rocket and fuel": 75, "Launch and Pale Blue Dot": 70, "Artefact close-ups (8)": 90, "Books": 80, "Quote cards": 55, "The 40 rewards": 70, "Gate before you see it": 100, "Whole-site checks": 80, "Old rules to tidy": 0, "Pilot plan": 5, "Bare-bones version (mid Jan)": 55};
 // compute
 const avg=a=>{const v=a.filter(x=>x!=null);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):null};
-B.forEach(b=>{b.subs.forEach(s=>{s.d=s.decN||(s.dec?s.dec.length:0)});b.p=avg(b.subs.map(s=>s.p));b.d=b.subs.reduce((t,s)=>t+s.d,0)});
-const totD=B.reduce((t,b)=>t+b.d,0),all=B.flatMap(b=>b.subs),zero=all.filter(s=>s.p===0).length,unk=all.filter(s=>s.p==null).length,ovr=avg(B.map(b=>b.p));
+B.forEach(b=>{b.subs.forEach(s=>{s.d=s.decN||(s.dec?s.dec.length:0);const k=b.n==='Simulation labs'||!(s.n in WAS)?(b.n==='Simulation labs'&&s.n in WAS?WAS[s.n]:(s.n in WAS?WAS[s.n]:s.p)):WAS[s.n];s.w=Math.min(s.p,k)});b.p=avg(b.subs.map(s=>s.p));b.w=avg(b.subs.map(s=>s.w));b.d=b.subs.reduce((t,s)=>t+s.d,0)});
+const totD=B.reduce((t,b)=>t+b.d,0),all=B.flatMap(b=>b.subs),zero=all.filter(s=>s.p===0).length,unk=all.filter(s=>s.p==null).length,ovr=avg(B.map(b=>b.p)),ovrW=avg(B.map(b=>b.w));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=k=>all.filter(s=>s.st===k).length;
 document.getElementById('figs').innerHTML=[[NEEDS.reduce((t,g)=>t+g.items.length,0),'things need you'],[AHEAD.length,'we went ahead with'],[LATER.length,'can wait'],[cnt('live'),'parts live and reviewed'],[`~${ovr}%`,'overall, averaged by area']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
@@ -326,14 +304,14 @@ document.getElementById('ahead').innerHTML=AHEAD.map(x=>`<li>${esc(x)}</li>`).jo
 document.getElementById('later').innerHTML=LATER.map(([a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('');
 document.getElementById('settled').textContent=SETTLED;document.getElementById('aheadN').textContent=AHEAD.length;document.getElementById('laterN').textContent=LATER.length;
 const DEMO=[
- {n:'Dashboard and Home',p:55,need:'Student pages work. The dashboard waits on ChatGPT\'s next version, now asked for; approve one by about 30 Dec to leave time to build it.'},
- {n:'Galaxy',p:90,need:'Star chart and colour galaxy work, on phones too, in the student menu.'},
- {n:'Rocket view',p:75,need:'Works. Its art waits for a future Starship design.'},
- {n:'Rocket launch',p:60,need:'Launch and Pale Blue Dot with your recording work. ChatGPT\'s video and new art not made yet.'},
- {n:'Demo students',p:85,need:'Made-up students with results behind every star; the demo button no longer covers pages on phones.'},
- {n:'Artefacts on show',p:85,need:'All 8 close-ups, fact-checked. Pictures with ChatGPT later.'}
+ {n:'Dashboard and Home',p:85,was:55,need:'The approved story-off dashboard is now Home. Left: the Map, and the story-on look.'},
+ {n:'Galaxy',p:90,was:85,need:'Star chart and colour galaxy work; one map for both modes is being built, core as a spiral.'},
+ {n:'Rocket view',p:80,was:75,need:'Works, with fuel from 15 lit stars. Its art waits for a future Starship design.'},
+ {n:'Rocket launch',p:60,was:60,need:'Launch and Pale Blue Dot with your recording work. ChatGPT\'s video and new art not made yet.'},
+ {n:'Demo students',p:85,was:85,need:'Made-up students with results behind every star; story switch keeps the student both ways.'},
+ {n:'Artefacts on show',p:85,was:85,need:'All 8 close-ups. Three plinth artefacts need fixing (a brief for ChatGPT).'}
 ];
-document.getElementById('demo').innerHTML=DEMO.map(x=>`<div class="dcard"><b>${x.n}</b><div class="mini"><i style="width:${x.p}%"></i></div><p>~${x.p}% · ${esc(x.need)}</p></div>`).join('');
+document.getElementById('demo').innerHTML=DEMO.map(x=>`<div class="dcard"><b>${x.n}</b><div class="mini"><i style="width:${x.was}%"></i><i class="y" style="width:${x.p-x.was}%"></i></div><p>~${x.p}%${x.p>x.was?` (up from ~${x.was}%)`:''} · ${esc(x.need)}</p></div>`).join('');
 // status
 const ST={live:'Built, reviewed and live',ready:'Built and reviewed, not live yet',built:'Built, not reviewed yet',wip:'Being built',doc:'Plan or list written',hold:'Waiting on you or ChatGPT',plan:'Not started'};
 const glyph=(st,x,y,r)=>{r=r||6;switch(st){
@@ -349,10 +327,10 @@ document.getElementById('stkey').innerHTML=Object.keys(ST).map(k=>`<span><svg wi
 // layout
 const NS='http://www.w3.org/2000/svg',svg=document.getElementById('svg'),W=1600,H=1600,CX=800,CY=800;
 let html='';
-const ring=(x,y,r,p,w)=>{
+const ring=(x,y,r,p,w,q)=>{
  if(p==null)return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#a6b0c8" stroke-width="2" stroke-dasharray="4 4"/>`;
  const c=2*Math.PI*r,len=c*p/100;
- return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--track)" stroke-width="${w}"/>`+(p>0?`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--ring)" stroke-width="${w}" stroke-linecap="${p<100?'round':'butt'}" stroke-dasharray="${len} ${c}" transform="rotate(-90 ${x} ${y})"/>`:'');
+ return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--track)" stroke-width="${w}"/>`+(p>0?`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--ring)" stroke-width="${w}" stroke-linecap="${p<100?'round':'butt'}" stroke-dasharray="${len} ${c}" transform="rotate(-90 ${x} ${y})"/>`:'')+(q!=null&&p>q?`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--accent)" stroke-width="${w}" stroke-dasharray="${c*(p-q)/100} ${c}" stroke-dashoffset="${-c*q/100}" transform="rotate(-90 ${x} ${y})"/>`:'');
 };
 const badge=(x,y,n)=>n?`<g><rect x="${x-11}" y="${y-10}" width="${n>9?28:22}" height="20" rx="10" fill="var(--dec)"/><text x="${x+(n>9?3:0)}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="800" style="fill:#000">${n}</text></g>`:'';
 let lines='',nodes='';
@@ -371,14 +349,14 @@ B.forEach((b,i)=>{
   lines+=`<path data-b="${i}" d="M${b.x},${b.y} Q${ex},${ey} ${s.x},${s.y}" fill="none" stroke="#2c3756" stroke-width="1.5"/>`;
   let deg=t*180/Math.PI;const flip=Math.cos(t)<0;if(flip)deg+=180;const sg=flip?-1:1;
   const bd=s.d?`<rect x="${sg*24-(flip?24:0)}" y="-10" width="24" height="20" rx="10" fill="var(--dec)"/><text x="${sg*24+(flip?-12:12)}" y="5" text-anchor="middle" font-size="13" font-weight="800" style="fill:#000">${s.d}</text>`:'';
-  nodes+=`<g class="node" tabindex="0" role="button" data-b="${i}" data-s="${j}" aria-label="${esc(s.n)}"><circle class="halo" cx="${s.x}" cy="${s.y}" r="20" fill="none" stroke="none"/><circle class="fill" cx="${s.x}" cy="${s.y}" r="15" fill="#10182c"/>${ring(s.x,s.y,15,s.p,5)}<text x="${s.x}" y="${s.y+4}" text-anchor="middle" font-size="10" font-weight="700">${s.p==null?'?':s.p}</text><g transform="translate(${s.x},${s.y}) rotate(${deg})">${bd}${glyph(s.st,sg*(s.d?62:32),0,6)}<text x="${sg*(s.d?74:44)}" y="5" text-anchor="${flip?'end':'start'}" font-size="16" font-weight="500">${esc(s.n)}</text></g></g>`;
+  nodes+=`<g class="node" tabindex="0" role="button" data-b="${i}" data-s="${j}" aria-label="${esc(s.n)}"><circle class="halo" cx="${s.x}" cy="${s.y}" r="20" fill="none" stroke="none"/><circle class="fill" cx="${s.x}" cy="${s.y}" r="15" fill="#10182c"/>${ring(s.x,s.y,15,s.p,5,s.w)}<text x="${s.x}" y="${s.y+4}" text-anchor="middle" font-size="10" font-weight="700">${s.p==null?'?':s.p}</text><g transform="translate(${s.x},${s.y}) rotate(${deg})">${bd}${glyph(s.st,sg*(s.d?62:32),0,6)}<text x="${sg*(s.d?74:44)}" y="5" text-anchor="${flip?'end':'start'}" font-size="16" font-weight="500">${esc(s.n)}</text></g></g>`;
  });
  k+=n+1;
 });
 B.forEach((b,i)=>{
- nodes+=`<g class="node" tabindex="0" role="button" data-b="${i}" aria-label="${esc(b.n)}"><circle class="halo" cx="${b.x}" cy="${b.y}" r="50" fill="none" stroke="none"/><circle class="fill" cx="${b.x}" cy="${b.y}" r="42" fill="#121b33"/>${ring(b.x,b.y,42,b.p,9)}<text x="${b.x}" y="${b.y+8}" text-anchor="middle" font-size="22" font-weight="800">${b.p}%</text><text x="${b.x}" y="${b.y+68}" text-anchor="middle" font-size="18" font-weight="800" paint-order="stroke" stroke="#070b16" stroke-width="5">${esc(b.n)}</text>${badge(b.x+36,b.y-36,b.d)}</g>`;
+ nodes+=`<g class="node" tabindex="0" role="button" data-b="${i}" aria-label="${esc(b.n)}"><circle class="halo" cx="${b.x}" cy="${b.y}" r="50" fill="none" stroke="none"/><circle class="fill" cx="${b.x}" cy="${b.y}" r="42" fill="#121b33"/>${ring(b.x,b.y,42,b.p,9,b.w)}<text x="${b.x}" y="${b.y+8}" text-anchor="middle" font-size="22" font-weight="800">${b.p}%</text><text x="${b.x}" y="${b.y+68}" text-anchor="middle" font-size="18" font-weight="800" paint-order="stroke" stroke="#070b16" stroke-width="5">${esc(b.n)}</text>${badge(b.x+36,b.y-36,b.d)}</g>`;
 });
-nodes+=`<g class="node" tabindex="0" role="button" data-c="1" aria-label="Whole app"><circle class="fill" cx="${CX}" cy="${CY}" r="70" fill="#121b33" stroke="#3a4666" stroke-width="2"/>${ring(CX,CY,70,ovr,12)}<text x="${CX}" y="${CY-4}" text-anchor="middle" font-size="20" font-weight="800">Cosmos</text><text x="${CX}" y="${CY+22}" text-anchor="middle" font-size="18">~${ovr}%</text></g>`;
+nodes+=`<g class="node" tabindex="0" role="button" data-c="1" aria-label="Whole app"><circle class="fill" cx="${CX}" cy="${CY}" r="70" fill="#121b33" stroke="#3a4666" stroke-width="2"/>${ring(CX,CY,70,ovr,12,ovrW)}<text x="${CX}" y="${CY-4}" text-anchor="middle" font-size="20" font-weight="800">Cosmos</text><text x="${CX}" y="${CY+22}" text-anchor="middle" font-size="18">~${ovr}%</text></g>`;
 svg.innerHTML=`<g id="lines">${lines}</g><g id="nodes">${nodes}</g>`;
 
 // fit viewBox to content
@@ -390,11 +368,11 @@ const zoomTo=v=>{cancelAnimationFrame(anim);if(reduce){cur=v;setVB(v);return}con
 setVB(FULL);
 
 const panel=document.getElementById('panel');
-const subBtns=b=>`<div class="subs">${b.subs.map((s,j)=>`<button data-b="${B.indexOf(b)}" data-s="${j}"><span>${esc(s.n)}</span><span class="mini${s.p==null?' unk':''}"><i style="width:${s.p||0}%"></i></span><span>${s.p==null?'?':s.p+'%'} ${s.d?`<span class="badge">${s.d}</span>`:''}</span></button>`).join('')}</div>`;
-const showCentre=()=>{panel.innerHTML=`<div class="crumb">Whole app</div><h2>${B.length} areas</h2><div class="subs">${B.map((b,i)=>`<button data-b="${i}"><span>${esc(b.n)}</span><span class="mini"><i style="width:${b.p}%"></i></span><span>${b.p}% ${b.d?`<span class="badge">${b.d}</span>`:''}</span></button>`).join('')}</div>`};
-const showBranch=i=>{const b=B[i];panel.innerHTML=`<div class="crumb"><a href="#" data-c="1">Whole app</a> › ${esc(b.n)}</div><h2>${esc(b.n)}</h2><p>${esc(b.sum)}</p><div class="pct"><svg width="70" height="70" viewBox="0 0 70 70">${ring(35,35,28,b.p,8)}</svg><b>~${b.p}%</b>${b.d?`<span class="badge">${b.d} to decide</span>`:''}</div><h3>Parts</h3>${subBtns(b)}`};
+const subBtns=b=>`<div class="subs">${b.subs.map((s,j)=>`<button data-b="${B.indexOf(b)}" data-s="${j}"><span>${esc(s.n)}</span><span class="mini${s.p==null?' unk':''}"><i style="width:${s.w||0}%"></i><i class="y" style="width:${(s.p||0)-(s.w||0)}%"></i></span><span>${s.p==null?'?':s.p+'%'} ${s.d?`<span class="badge">${s.d}</span>`:''}</span></button>`).join('')}</div>`;
+const showCentre=()=>{panel.innerHTML=`<div class="crumb">Whole app</div><h2>${B.length} areas</h2><div class="subs">${B.map((b,i)=>`<button data-b="${i}"><span>${esc(b.n)}</span><span class="mini"><i style="width:${b.w}%"></i><i class="y" style="width:${b.p-b.w}%"></i></span><span>${b.p}% ${b.d?`<span class="badge">${b.d}</span>`:''}</span></button>`).join('')}</div>`};
+const showBranch=i=>{const b=B[i];panel.innerHTML=`<div class="crumb"><a href="#" data-c="1">Whole app</a> › ${esc(b.n)}</div><h2>${esc(b.n)}</h2><p>${esc(b.sum)}</p><div class="pct"><svg width="70" height="70" viewBox="0 0 70 70">${ring(35,35,28,b.p,8,b.w)}</svg><b>~${b.p}%</b>${b.d?`<span class="badge">${b.d} to decide</span>`:''}</div><h3>Parts</h3>${subBtns(b)}`};
 const li=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-const showSub=(i,j)=>{const b=B[i],s=b.subs[j];panel.innerHTML=`<div class="crumb"><a href="#" data-c="1">Whole app</a> › <a href="#" data-b="${i}">${esc(b.n)}</a></div><h2>${esc(s.n)}</h2><div class="pct"><svg width="70" height="70" viewBox="0 0 70 70">${ring(35,35,28,s.p,8)}</svg><b>${s.p==null?'Not seen':(s.est===false?'':'~')+s.p+'%'}</b>${s.est===false?'<span class="tag">measured</span>':'<span class="tag">estimate</span>'}</div><p>${stChip(s.st)}</p>${s.dec?`<h3>Needs you</h3><ul class="decs">${s.dec.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${s.done?`<h3>Done</h3>${li(s.done)}`:''}${s.miss?`<h3>Missing</h3>${li(s.miss)}`:''}${s.links?`<h3>Open</h3><div class="links">${s.links.map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('')}</div>`:''}`};
+const showSub=(i,j)=>{const b=B[i],s=b.subs[j];panel.innerHTML=`<div class="crumb"><a href="#" data-c="1">Whole app</a> › <a href="#" data-b="${i}">${esc(b.n)}</a></div><h2>${esc(s.n)}</h2><div class="pct"><svg width="70" height="70" viewBox="0 0 70 70">${ring(35,35,28,s.p,8,s.w)}</svg><b>${s.p==null?'Not seen':(s.est===false?'':'~')+s.p+'%'}</b>${s.est===false?'<span class="tag">measured</span>':'<span class="tag">estimate</span>'}</div><p>${stChip(s.st)}</p>${s.dec?`<h3>Needs you</h3><ul class="decs">${s.dec.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${s.done?`<h3>Done</h3>${li(s.done)}`:''}${s.miss?`<h3>Missing</h3>${li(s.miss)}`:''}${s.links?`<h3>Open</h3><div class="links">${s.links.map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('')}</div>`:''}`};
 
 const sel=(bi,si)=>{
  document.querySelectorAll('.node').forEach(n=>n.classList.remove('sel'));
@@ -414,9 +392,10 @@ svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')act(e)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sel(null)});
 
 // list
-document.getElementById('list').innerHTML=B.map(b=>`<section><h3>${esc(b.n)} <span class="tag">~${b.p}%</span>${b.d?`<span class="badge">${b.d}</span>`:''}</h3>${b.subs.map(s=>`<div class="row"><span>${esc(s.n)}<br>${stChip(s.st)}</span><span class="mini${s.p==null?' unk':''}"><i style="width:${s.p||0}%"></i></span><span>${s.p==null?'?':(s.est===false?'':'~')+s.p+'%'}${s.d?` <span class="badge">${s.d}</span>`:''}</span><span class="note">${esc((s.dec&&s.dec.length?'Decide: '+s.dec.join('; '):(s.miss||s.done||[''])[0]))}</span></div>`).join('')}</section>`).join('');
+document.getElementById('list').innerHTML=B.map(b=>`<section><h3>${esc(b.n)} <span class="tag">~${b.p}%</span>${b.d?`<span class="badge">${b.d}</span>`:''}</h3>${b.subs.map(s=>`<div class="row"><span>${esc(s.n)}<br>${stChip(s.st)}</span><span class="mini${s.p==null?' unk':''}"><i style="width:${s.w||0}%"></i><i class="y" style="width:${(s.p||0)-(s.w||0)}%"></i></span><span>${s.p==null?'?':(s.est===false?'':'~')+s.p+'%'}${s.d?` <span class="badge">${s.d}</span>`:''}</span><span class="note">${esc((s.dec&&s.dec.length?'Decide: '+s.dec.join('; '):(s.miss||s.done||[''])[0]))}</span></div>`).join('')}</section>`).join('');
 const views={vMap:'map',vList:'list'};
 const setView=v=>{for(const id in views)document.getElementById(id).setAttribute('aria-pressed',views[id]===v);document.getElementById('mapview').style.display=v==='list'?'none':'';document.getElementById('list').style.display=v==='list'?'block':'none';if(v!=='list')sel(null)};
+if(matchMedia('(max-width:760px)').matches)setView('list');
 for(const id in views)document.getElementById(id).addEventListener('click',()=>setView(views[id]));
 showCentre();
 }

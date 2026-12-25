@@ -12,7 +12,7 @@ Marks are the released exam marks tagged to each topic's stars in `data/exam/par
 | 1 | Electricity | 598 | Three sections built: Current and voltage (S15, S16), Series and parallel (S18, S19), Charge and energy (S13, S14, S20) | One circuit model serves seven stars |
 | 2 | Waves | 641 | Not started | Most marks left, but needs several separate models |
 | 3 | Energy resources and energy transfers | 555 | Not started | |
-| 4 | Solids, liquids and gases | 545 | Not started | |
+| 4 | Solids, liquids and gases | 545 | Four of ten stars built (S37 to S40) | |
 | 5 | Magnetism and electromagnetism | 424 | Not started | Transformers alone carry 125 marks |
 | 6 | Astrophysics | 398 | Two stars covered by the Forces Lab | Fewest marks |
 
@@ -78,7 +78,7 @@ First section built to it: Motion graphs, on its own page for now (`sims/motion-
 - **Waves:** one simulation for each star: Wave basics (S22, built); Wave equations (S23, built); Doppler, reflection and refraction (S24, built); Light, sound and ray diagrams (S27, built); Refraction and refractive index (S28, built); Total internal reflection (S29, built); The EM spectrum (S25, built); Uses and dangers of EM waves (S26, built); Sound and hearing (S73, Physics only, built); Oscilloscope traces (S74, Physics only, built).
 - **Energy:** one simulation for each star: Energy stores and conservation (S30, built); Efficiency and Sankey diagrams (S31, built); Conduction, convection and radiation (S32, built); Radiation and insulation (S33, built); Work done (S34, built); GPE and KE (S35, built); Power (S36, built); Power stations (S75, Physics only, built).
 - **Energy:** Energy stores and efficiency (S30, S31); Conduction, convection and radiation (S32, S33); Work, GPE, KE and power (S34 to S36); Power stations (S75).
-- **Solids, liquids and gases:** Density (S37, S38); Pressure (S39, S40); Heating and changes of state (S76, S77); Gas laws (S41 to S44).
+- **Solids, liquids and gases:** one simulation for each star: Density (S37, built); Measuring density (S38, built); Pressure (S39, built); Pressure in liquids and gases (S40, built); Changes of state (S76) and Specific heat capacity (S77), Physics only; Gas molecules and pressure (S41); Absolute zero (S42); Temperature and molecular speed (S43); Gas laws (S44).
 - **Magnetism:** Magnetic fields (S45 to S47, S78); The motor effect (S48); Induced voltage and generators (S49, S50); Transformers (S79).
 - **Astrophysics:** Stars and the HR diagram (S64, S65, S80); Red-shift and the Big Bang (S81, S82); Galaxies and gravity on other worlds (S60, S61).
 
@@ -144,6 +144,7 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - The website's Learn questions are in the lab's Learn, live since 24 Dec: `v41/learn-data.js` (48 of the 54; the six graph ones, S55-L4, are left out) and `v41/learn-questions.js`. Decay: the typing step takes one alpha, beta, gamma and neutron decay, and the two chain steps take new numbers each time through. Half-life: two steps take new numbers, and there is one new step, how long it takes. The lab's own numbers always come first. A set counts as used only when its step is finished.
 - Number boxes on the picture keep the cursor while a student types (`renderOv` in the preview). The live lab has this too since 24 Dec.
 - LIVE 24 Dec (John's yes), without the new pictures. Done as follows. On the live page: add `learn-change.js`, `learn-data.js` and `learn-questions.js` (in that order) before the script that starts the page, as on the preview, and copy the two number-box lines in `renderOv`. Nothing else. Tried on a copy of the live page, 24 Dec: works, and no other simulation's Learn changes. The background radiation step and its three quiz questions stay on the preview with the pictures.
+- Nine more Check questions, live 24 Dec (John read them all and said yes): NSN3 to 5 (Fission), CSN4 to 6 (Reactor), FSN5 to 7 (Fusion), in `v40/eight-questions.js`. Of the repulsion questions (FS16, FS18, FSN6, FSN7, NSN3, NSN5) at most one is in a quiz. A code counts only in the FIRST list of `SAME` that holds it, so put codes that share a partner in one list. Retakes now repeat about 2 (Fission) or 3 (Reactor, Fusion) of the 10.
 
 ## LDRs and thermistors (S17, 24 Dec 2026)
 
@@ -169,7 +170,7 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 
 - `electricity/mains-safety.js`, section `safe`, question codes NS. For both courses.
 - Explore: three appliances (toaster and lamp with metal cases, hair dryer with a plastic one), two faults (live touches case, too much current), earth wire connected or broken, 5 A fuse, 13 A fuse or 6 A breaker, and a person who can touch the case. After a cut-off the fuse has to be replaced or the breaker reset, and it cuts off again if the fault is still there.
-- The numbers are ours and are listed at the top of the file: 200 A to earth, 12 A for the other fault, 0.10 A through a person, 0.10 s for a fuse, 0.01 s for a breaker. On screen the cut-off is slowed down.
+- The numbers are ours and are listed at the top of the file: 200 A to earth, 12 A for the other fault, 0.10 A through a person. On screen the cut-off is slowed down. Checked against sources on 24 Dec 2026 (listed at the top of the file): the old cut-off times, 0.10 s for a fuse and 0.01 s for a breaker at 200 A, had no source and a real plug fuse is faster than that, so they were taken out. One question compares a 13 A fuse (0.15 s) with a breaker (0.01 s) at 100 A.
 - Choosing a fuse with P = I × V stays in Charge and energy (S20).
 - Changed for the Forces and Electricity labs: a star test now starts from a question that uses the simulation, wherever the simulation has one for that star (`poolFor` in `core/star-tests.js`).
 - Two fresh reviews; nothing serious left. Known: on a phone the picture can be off screen while you tap the buttons, as in the other simulations.
@@ -191,6 +192,24 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - On a phone, a row of three short buttons stays in one row during a question (`.tiles.one3`, `core/phone-check.css`).
 - Changed for every lab except Radioactivity: Learn's "right first time" no longer counts a second try; `APART` in `core/star-tests.js` can name a whole family of quiz questions (S23-10) or one version (S23-10b).
 - Known: at 0.5 Hz the wavelength arrow moves between crests, troughs and the middle line, because only one wave fits.
+
+## Wave basics, new version (LIVE 25 Dec 2026)
+
+**John, 24 Dec 20:21Z: "very, very good to start with"**, except that the names "suddenly disappear in one place and reappear somewhere else". Fixed: names stay still while the wave passes (rule for every simulation: a name never jumps; it stays put, rides on what it names, or fades). The wavelength is marked between two places that move in step. A fresh reviewer cleared the physics; its 18 points are dealt with. `waves/basics.js` is the old version, no longer loaded.
+
+John, 24 Dec: the Radioactivity Lab is good and the other simulations "are nowhere near good enough yet". Get one right, then copy the format. This is that one: `waves-lab-preview.html#sim=wav` (`waves/wave-basics.js`, pictures in `waves/wave-bench.js`). 
+
+The format, to copy to the other simulations:
+- One scene fills the lab bench. No boxes round the picture. A graph opens under the picture, lined up with it, only when chosen.
+- Things move by dragging in the picture (the amber marker, two measuring lines). A small tag with ↔ and the value shows what can be dragged.
+- Measure and Slow are buttons above the picture, as ×1, ×10 and ×60 are in Penetration.
+- It starts at rest. The wave leaves the motor and travels, and a counter shows how many waves pass the marker.
+- 8 information cards, each with its own small drawing. The Learn pop-ups use the same drawings.
+- 14 Learn steps (it was 10), with things to drag and measure. The value asked for is hidden from the sliders.
+- The Radioactivity Lab's text and colours, sentence case, and a side list with icons and short names (the full star name is the hover name).
+Ours: the choices above; all waves at 1.2 m/s; frequency in steps of 0.1 Hz; the count starts again when the wave or the marker changes; no results table here, because Wave equations is where students record and plot.
+Waiting for ChatGPT: motor, stand and rail, water tank, duck. Not done: an Easier level, which only the Radioactivity Lab has.
+On a phone an answer choice must not contain bold words: each piece of text becomes its own column.
 
 ## Questions on a phone (24 Dec 2026)
 
@@ -216,3 +235,47 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - **Power stations (S75)**, `energy/stations.js`, codes QRS. Seven stations with their stores and transfers, their pros and cons, and a town's day: demand, wind, solar, an upper lake and gas. The day is made up (ours): the lake is filled by spare wind and solar power and released from 17:00.
 - **Radioactivity Lab, 24 Dec (John's yes):** it now records a finished Learn too (`core/learned.js`), as the other four labs do.
 - While a run plays, the settings are put away (`enPut` in `energy/common.js`, correction F9).
+
+## Feedback and saved questions (25 Dec 2026)
+
+- Every lab opens the website's one Feedback box from the link on the answer card, the Learn answer card and the score page. It replaces "Suggest a change" (John, 24 Dec). `core/feedback-here.js` says what is on screen: a question's id is its bank id (`S22-08`) or the lab and its code (`waves-BS14`).
+- A lab's test now saves which questions were asked and which were right (`asked`, docs/hub.md). The option chosen isn't saved yet.
+- **Radioactivity Lab too** (John's yes, 24 Dec 20:18Z): only the link changed. Suggestions saved before can still be downloaded from its score page. Tried in `hub/demo.html`: a comment on a question reached the teacher view.
+- Teacher view: a lab question shows as "Question 1 of 10, Atom" with no **Open the question** link yet. Its id (such as `radioactivity-AS15`) is in the Sheet.
+
+## Matter Lab (from 24 Dec 2026)
+
+- `matter-lab.html`; shared pictures, tables and question helpers in `matter/common.js` (it also loads `electricity/circuits.js`, `waves/common.js` and `energy/common.js`).
+- **Density (S37)**, `matter/density.js`, codes QDS. **Measuring density (S38, the practical)**, `matter/measuring.js`, codes QMS: a balance, a ruler, a measuring cylinder and a displacement can; students take the readings themselves.
+- **Pressure (S39)**, `matter/pressure.js`, codes QES. A box on foam, a drawing pin and footwear on snow. How far things sink is ours and only shows the order.
+- **Pressure in liquids and gases (S40)**, `matter/fluids.js`, codes QLS. A sensor turned in all directions, a sensor lowered in three liquids (record and plot), and a bottle with holes.
+- `core/plot.js`: a graph axis can carry a `short` name, used only when its table column is too narrow for the full one.
+
+## The whole Waves Lab in the new format (LIVE 25 Dec 2026)
+
+All ten Waves simulations now follow "Wave basics, new version". Each group went through a fresh review; every Blocker, Must fix and Should fix was dealt with.
+
+- **What every section shares:** one scene fills the bench with no boxes round it; readings go in a row under the picture; amber dots mark what can be dragged; 7 or 8 information cards, each with its own small drawing, which Learn uses again (`pic(n)`).
+- **EM spectrum (S25):** drag along the spectrum, or drag the thermometer or the fluorescent card; the readings stay beside each colour. `wvVals()` draws a row of values under any picture.
+- **Uses and dangers (S26):** one line under the picture says whether the wave does the job, and why.
+- **Refraction (S28), Total internal reflection (S29):** drag the ray box, or the light round the block. The angle labels sit just outside the protractor.
+- **Hearing (S73):** drag along the scale, the second person or the second microphone. `haRow()` draws the readings.
+- **Oscilloscope (S74):** Measure puts two lines on the screen and counts squares; two new Learn steps (mark one wave; several waves for a more accurate period).
+- **Lesson:** a section with its own `pointer()` that can also plot must start with `if(this.plot) return this.plot.pointer(e, x, y);`.
+- **Ours, easy to change:** indigo is named as a colour but not drawn as its own band in the prism picture.
+
+
+## Matter in the new format: Changes of state and Specific heat capacity (LIVE 25 Dec 2026)
+
+- S76 (`chs`, sims/matter/changes.js) and S77 (`shc`, sims/matter/heat-capacity.js), Physics only. Each has 7 information cards, 13 to 14 Learn steps and 18 questions, plus about 23 from the question bank. A fresh reviewer's 17 points were all corrected.
+- The helpers shared by every new-format simulation (card drawings, row of values, table of readings, amber dot) now live in `sims/core/cards.js`.
+- Our choices, easy to change: ice 0.10 kg at -20 °C with a 200 W heater; stearic acid as the cooling liquid, freezing at 69 °C; a 50 W heater for the blocks; the thermometer runs a little behind the block, so students must wait for the highest reading.
+- All pictures are stand-ins.
+
+## Matter: the four gas simulations (LIVE 25 Dec 2026)
+
+- S41 (`gmp`, sims/matter/gas-pressure.js), S42 (`abz`, absolute-zero.js), S43 (`tms`, molecular-speed.js), S44 (`gsl`, gas-laws.js). The moving molecules are shared (`matter/gas.js`). 5 to 6 information cards, 12 to 14 Learn steps and 18 questions each, plus 23 to 26 from the question bank. A fresh reviewer's 27 points were all corrected. All ten Matter stars now have a simulation.
+- Our choices, easy to change: 2.5 kPa for each molecule drawn and walls of 0.010 m² (S41); two flasks at 100 kPa and 60 kPa at 0 °C (S42); nitrogen, 476 m/s and 6.21 × 10⁻²¹ J at 300 K, colour from blue (slow) to orange (fast) (S43); a syringe with pV = 6000 kPa cm³ and a sealed can at 100 kPa at 300 K (S44).
+- In S41 the arrows near the gauge are left out, so that they never cross its label.
+- When a reading is hidden for a question, the gauge has no needle and the graph that would show it is not offered.
+- All pictures are stand-ins.

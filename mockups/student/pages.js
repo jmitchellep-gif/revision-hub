@@ -160,7 +160,7 @@ window.Pages = (function () {
   function list(title, items, above) { return head(title, '', '', true) + '<main class="wrap" id="main"><section class="panel pad">' + (above || '') + links(items) + '</section></main>'; }
   function links(items) { return '<ul class="big">' + items.map(function (x) { return '<li><' + (x.go ? 'a href="' + x.go + '"' : 'div') + '>' + x.ic + '<span><b>' + esc(x.n) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + (x.d2 ? '<span class="d2">' + esc(x.d2) + '</span>' : '') + '</span>' + (x.r || '') + (x.go ? I('go') + '</a>' : '</div>') + '</li>'; }).join('') + '</ul>'; }
   function paperRow(p) {     // the grade is an estimate, so it always says so, and says when the clock wasn't kept to
-    var l = p.last, how = l && (/ untimed/.test(l.part) ? ', untimed' : / paused/.test(l.part) ? ', paused' : '') + (/ late$/.test(l.part) && !/ untimed/.test(l.part) ? ', over time' : '');
+    var l = p.last, how = l && (/ untimed/.test(l.part) ? ', untimed' : / paused/.test(l.part) ? ', paused' : '') + (/ late\b/.test(l.part) && !/ untimed/.test(l.part) ? ', over time' : '');
     return { go: p.url, ic: I('paper'), n: p.name, d: p.marks + '\u00a0marks · ' + p.mins + '\u00a0minutes', d2: l ? (l.grade && l.route === LK_ROUTE ? 'Estimated grade ' + l.grade : 'Last tried ' + S.date(l.t)) + how : '', r: l ? box({ state: 'judged', pct: Math.round(100 * l.got / l.of) }, p.name) : '' };
   }
   function examsPage(t) {
@@ -204,8 +204,8 @@ window.Pages = (function () {
   }
   function menu(b, inner) { var was = b.getAttribute('aria-expanded') === 'true'; shut(); if (was) return; back = b; b.setAttribute('aria-expanded', 'true'); b.insertAdjacentHTML('afterend', '<div class="menu">' + inner + '</div>'); $('.menu a,.menu button').focus(); }
   function meMenu(b) {
-    menu(b, '<button data-act="target"><span>Target grade</span><b>' + (S.mine.target || '–') + '</b></button><button data-act="extra"><span>Extra time</span><b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button>' + (window.Dash ? Dash.course() : '<button data-act="story" role="switch" aria-checked="' + S.story() + '"><span>Story</span><span class="sw"></span></button>') + (window.HowItWorks ? '<a href="#how"><span>How it works</span></a>' : '') + '<p>Demo students</p>' +
-      StudentDemo.ORDER.map(function (k) { var w = StudentDemo.WHO[k]; return '<button data-who="' + k + '"' + (k === S.id ? ' aria-current="true"' : '') + '><span>' + w.name + '</span><small>' + w.label + '</small></button>'; }).join('') + '<button data-act="reset"><span>Start ' + S.who + ' again</span></button><a href="../../index.html"><span>Front page</span></a>');
+    menu(b, '<button data-act="target"><span>Target grade</span><b>' + (S.mine.target || '–') + '</b></button><button data-act="extra"><span>Extra time</span><b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button>' + (window.Dash ? Dash.course() : '<button data-act="story" role="switch" aria-checked="' + S.story() + '"><span>Story</span><span class="sw"></span></button>') + (window.HowItWorks ? '<a href="#how"><span>How it works</span></a>' : '') + (window.COSMOS_HUB ? '' : '<p>Demo students</p>' +
+      StudentDemo.ORDER.map(function (k) { var w = StudentDemo.WHO[k]; return '<button data-who="' + k + '"' + (k === S.id ? ' aria-current="true"' : '') + '><span>' + w.name + '</span><small>' + w.label + '</small></button>'; }).join('') + '<button data-act="reset"><span>Start ' + S.who + ' again</span></button><a href="../../index.html"><span>Front page</span></a>'));
   }
 
   /** Load afresh, without the demo options in the address, which would undo the change. */
@@ -237,7 +237,7 @@ window.Pages = (function () {
     if (x.classList.contains('veil')) return !$('#xtp') || extraTyped(true) ? shutDraw() : undefined;
     var b = x.closest('button,a'), m = x.closest('.menu');
     if (!b || !m && !b.closest('.me')) { if ($('.menu') && !m) shut(); }
-    if (x.closest('#ltDrawer')) return setTimeout(function () { try { var r = JSON.parse(localStorage.getItem('lk-rate5')); if (r && JSON.stringify(r) !== JSON.stringify(S.mine.ratings)) { S.mine.ratings = r; S.save(); if (!Run.now()) draw(); } } catch (z) {} });
+    if (e.composedPath().some(function (n) { return n.id === 'ltDrawer'; })) return;     // the button may be redrawn by now. It says when a rating has changed (lk-ratings, below)
     if (!b || b.closest('.card')) { if (b && b.dataset.act === 'reload') location.reload(); return; }
     var d = b.dataset, act = d.act;
     if (m && b.tagName === 'A') shut();
@@ -273,6 +273,7 @@ window.Pages = (function () {
   });
   document.addEventListener('input', function (e) { if (e.target.id === 'xtp') extraTyped(); });
   /* back from an exam page: the browser may show this page as it was left, so read the saved results again */
+  addEventListener('lk-ratings', function () { setTimeout(function () { try { var r = JSON.parse(localStorage.getItem('lk-rate5')); if (r && JSON.stringify(r) !== JSON.stringify(S.mine.ratings)) { S.mine.ratings = r; S.save(); if (!Run.now()) draw(); } } catch (z) {} }); });     // rated, or undone, in the tools drawer
   addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
   addEventListener('storage', function (e) { if (e.key === 'lk-papers' && /^#exams/.test(location.hash) && !$('.veil,.menu')) draw(); });     // a paper finished in another tab
   addEventListener('hashchange', function () { shut(); draw(); var h = $('#page h1'); if (h && !/^#how\/./.test(location.hash)) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });

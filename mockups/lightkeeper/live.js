@@ -1,7 +1,7 @@
 /* Cosmos hub, website side. Does nothing unless the page is open inside the hub's own frame ("cosmos-frame", made by
    hub/script/Index.html after a school sign-in). There it replaces the demo student with the signed-in one:
 
-   - keeps every lk-* setting in this tab only (sessionStorage, as hub:lk-*), so two students signed in on the same browser,
+   - keeps every lk-* and cs-* setting in this tab only (sessionStorage, as hub:lk-*), so two students signed in on the same browser,
      or the public demo, never mix; only the queue of unsent work is kept in the browser, under the student's own key;
    - watches what the pages already save (ratings, Star checks, exam questions, target grade) and queues each change
      for the school Sheet. Nothing leaves the queue until the Sheet confirms it, so a lost connection loses nothing;
@@ -13,14 +13,14 @@
   var top_ = null, w = window;
   try { for (;;) { if (w.name === 'cosmos-frame') { top_ = w; break; } if (w.parent === w) break; w = w.parent; void w.document; } } catch (e) {}
   if (!top_ || window.COSMOS_HUB) return;
-  var HERE = document.currentScript.src.replace(/live\.js.*$/, ''), ROOT = HERE + '../../hub/';
+  var H = {}, HERE = document.currentScript.src.replace(/live\.js.*$/, ''), ROOT = HERE + '../../hub/';
 
   /* ---- storage: lk-* becomes hub:lk-*, and writes are noticed ---- */
   var LS = window.localStorage, SS = window.sessionStorage, SP = Storage.prototype, get0 = SP.getItem, set0 = SP.setItem, del0 = SP.removeItem;
   var raw = {
     get: function (k) { return get0.call(SS, k); }, set: function (k, v) { set0.call(SS, k, v); }, del: function (k) { del0.call(SS, k); }
   };
-  function mine(s, k) { return s === LS && /^lk-/.test(k); }
+  function mine(s, k) { return s === LS && /^(lk|cs)-/.test(k); }
   SP.getItem = function (k) { return mine(this, k) ? raw.get('hub:' + k) : get0.call(this, k); };
   SP.removeItem = function (k) { return mine(this, k) ? raw.del('hub:' + k) : del0.call(this, k); };
   SP.setItem = function (k, v) {
@@ -28,7 +28,9 @@
     var old = raw.get('hub:' + k);
     v = String(v);
     try { v = notice(k, old, v); } catch (e) { console.error('hub: could not queue ' + k, e); }
-    return raw.set('hub:' + k, v);
+    raw.set('hub:' + k, v);
+    if (/^cs-run-hub/.test(k) && H.changed) H.changed();
+    if (k === 'cs-hub' && H.sent) H.sent(parse(v, {}));      // the student site's own things (mockups/student/state.js): hub.js there hands on what is new
   };
 
   function uid() { return crypto.randomUUID ? crypto.randomUUID() : 'e' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); }
@@ -55,12 +57,18 @@
   /** Extra time as a whole percentage, 25 unless the student set another amount. */
   function extraPct(v) { v = Number(v); return v >= 1 && v <= 100 && v % 1 === 0 ? v : 25; }
 
-  /** Why marks were lost on exam parts, and corrections still to do: John said yes to keeping it, 24 Dec. Turn on once the script that takes it is live: the one before would turn it down. */
-  var KEEP_REASONS = false;
+  /** Why marks were lost on exam parts, and corrections still to do: John said yes to keeping it, 24 Dec. On since version 8 of the script went live, 25 Dec. */
+  var KEEP_REASONS = true;
 
   /** Work out what a page just changed, queue it, and return the value to store. */
   function notice(k, old, v) {
     var ev = [], skew = (meta() || {}).skew || 0, t = Date.now() + skew;
+    if (k === 'lk-game' && window.COSMOS_DASHBOARD) return v;      // the student site is story off for now, and that isn't the student's own choice
+    if (k === 'lk-rate5' && window.COSMOS_DASHBOARD && !H.skills) {      // it writes the spec points alone, so the skill points stay as they are, unless hub.js is passing them on
+      var kept = parse(old, {}), said = parse(v, {});
+      [said, kept].forEach(function (o, i) { Object.keys(o).forEach(function (p) { if (/^S/.test(p)) { if (i) said[p] = o[p]; else delete said[p]; } }); });
+      v = JSON.stringify(said);
+    }
     if (k === 'lk-rate5') {
       var a = parse(old, {}), b = parse(v, {}), by = {}, put_ = function (l, p) { l = p[0] + l; (by[l] = by[l] || []).push(p); };      // spec points and skill points go separately
       Object.keys(b).forEach(function (p) { if (a[p] !== b[p]) put_(b[p], p); });
@@ -152,9 +160,17 @@
   }
   function tab() { TAB = TAB || raw.get('hub:tab'); if (!TAB) { TAB = uid(); try { raw.set('hub:tab', TAB); } catch (e) {} } return TAB; }
 
-  /** refused = what the Sheet turned down (say, a new kind of result it doesn't know yet). Kept, shown as not saved, and tried again at the next sign-in. Feedback isn't counted: it isn't the student's work. */
-  function status() { var n = list('queue').length; return { waiting: n, problem: n ? problem : '', refused: list('refused').filter(function (e) { return e.type !== 'feedback'; }).length, readOnly: !!(meta() || { student: {} }).student.readOnly }; }
+  /** refused = what the Sheet turned down (say, a new kind of result it doesn't know yet). Kept, shown as not saved, and tried again at the next sign-in. Feedback and the planner aren't counted: they aren't results. */
+  function status() { var n = list('queue').length; return { waiting: n, problem: n ? problem : '', refused: list('refused').filter(function (e) { return e.type !== 'feedback' && e.type !== 'kept'; }).length, readOnly: !!(meta() || { student: {} }).student.readOnly }; }
   function show() { var s = status(); watchers.forEach(function (f) { f(s); }); }
+
+  /** The planner and half-finished quizzes (mockups/student/hub.js): the parts that have changed, null for one that is gone. One still waiting is joined to it. Not queued for a script too old to keep them. */
+  function keepPlan(parts) {
+    var m = meta(); if (!m || !m.keeps || m.student.readOnly) return;
+    var t = Date.now() + (m.skew || 0), at = raw.json('hub:cs-kept-at', {}); Object.keys(parts).forEach(function (k) { at[k] = t; }); raw.set('hub:cs-kept-at', JSON.stringify(at));
+    list('queue').reverse().forEach(function (e) { if (e.type !== 'kept' || e.tab !== tab()) return; parts = Object.assign(parse(e.keep, {}), parts); drop('queue', e.id); });
+    put({ id: uid(), t: t, type: 'kept', keep: JSON.stringify(parts) }); show(); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin);
+  }
 
   /** One save at a time: whatever is added meanwhile goes together in the next. Another tab's work is left to that tab unless it's been waiting a minute. */
   function send() {
@@ -171,6 +187,8 @@
     if (all.length) timer = setTimeout(send, 41000);      // no answer by then: try again
   }
   if (window === top_) {
+    // the frame's name is how the next page knows it is in the hub, and a page's own `var name` would change it
+    window.addEventListener('pagehide', function () { window.name = 'cosmos-frame'; });
     window.addEventListener('message', function (e) {
       if (!e.data || e.data.cosmos !== 1) return;
       if (e.data.type === 'queued' && e.origin === location.origin) { if (e.data.event) mem.push(e.data.event); if (!problem) send(); return; }
@@ -217,7 +235,7 @@
     var tests = function (l) { return (Array.isArray(l) ? l : []).map(function (x) { return { id: txt(x.id), topic: Number(x.topic), date: txt(x.date), t: Number(x.t) || 0, gone: x.gone === true }; })
       .filter(function (x) { return x.id && x.topic >= 0 && x.topic <= 8 && /^\d{4}-\d{2}-\d{2}$/.test(x.date); }); };
     var times = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { r[txt(k)] = Number(o[k]) || 0; }); return r; };
-    return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), core: rows(d.core), exams: rows(d.exams), tests: tests(d.tests),
+    return { now: Number(d.now), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), core: rows(d.core), exams: rows(d.exams), tests: tests(d.tests), kept: d.kept ? parse(String(d.kept.s).replace(/[<>]/g, ''), {}) : null,
       learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^[SK]\d+$/.test(x.star) && x.t > 0; }),
       lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false } };
@@ -227,13 +245,18 @@
     d = tidy(d);
     var old = meta(), gone = [];
     var other = !old || old.student.key !== d.student.key;     // someone else used this tab last: clear all of it
-    for (var i = 0; i < SS.length; i++) if (other ? /^hub:/.test(SS.key(i)) : /^hub:lk-.+-results$/.test(SS.key(i))) gone.push(SS.key(i));
+    for (var i = 0; i < SS.length; i++) if (other ? !/^hub-/.test(SS.key(i)) : /^hub:lk-.+-results$/.test(SS.key(i))) gone.push(SS.key(i));
     gone.forEach(raw.del);
     if (other) del0.call(LS, 'physlabs.shared.who');           // the initials the last student typed into a lab
     var skew = d.now > 0 ? d.now - Date.now() : 0;             // a laptop whose clock is wrong still saves the right time
-    raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0 }));
+    raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0, keeps: !!d.kept }));
     list('queue').forEach(function (e) { e.tab = tab(); keep('queue', e); });      // left by a tab that closed: this one sends it now (twice does no harm)
     list('refused').forEach(function (e) { e.tab = tab(); if (keep('queue', e)) drop('refused', e.id); });
+    // the planner and half-finished quizzes: whatever is newer than this tab last had, for hub.js to put in place
+    var kept = d.kept || {}, v = Object.assign({}, kept.v), when = Object.assign({}, kept.t), at = raw.json('hub:cs-kept-at', {}), newer = raw.json('hub:cs-kept', {});
+    list('queue').forEach(function (e) { if (e.type === 'kept') { var o = parse(e.keep, {}); Object.keys(o).forEach(function (k) { if (!(when[k] > e.t)) { v[k] = o[k]; when[k] = e.t; } }); } });
+    Object.keys(when).forEach(function (k) { if (when[k] > (at[k] || 0)) { newer[k] = v[k] === undefined ? null : v[k]; at[k] = when[k]; } });
+    raw.set('hub:cs-kept', JSON.stringify(newer)); raw.set('hub:cs-kept-at', JSON.stringify(at));
     var rate = d.ratings, res = d.results.slice(), skills = (d.skills || []).slice(), core = d.core.slice(), st = d.student, have = {}, tests = {};
     d.tests.forEach(function (x) { tests[x.id] = x; });
     var lost = {}; d.lost.forEach(function (x) { lost[x.part] = x; });
@@ -255,15 +278,29 @@
     });
     Object.keys(by).forEach(function (k) { raw.set('hub:lk-' + k + '-results', JSON.stringify(by[k])); });
     putSkills(skills);
+    core.forEach(function (r) { r.who = 'hub'; });      // the skills pages and the student site keep a name with these
     if (core.length) raw.set('hub:lk-skills-results', JSON.stringify(skills.concat(core).sort(function (a, b) { return a.t - b.t; })));
     raw.set('hub:lk-learned', JSON.stringify(learned.sort(function (a, b) { return a.t - b.t; })));
-    raw.set('hub:lk-lost', JSON.stringify(Object.keys(lost).map(function (p) { return lost[p]; })));
+    raw.set('hub:lk-lost', JSON.stringify(Object.keys(lost).map(function (p) { lost[p].who = 'hub'; return lost[p]; })));
     raw.set('hub:lk-tests', JSON.stringify(Object.keys(tests).filter(function (i) { return !tests[i].gone; }).map(function (i) { return { id: i, topic: tests[i].topic, date: tests[i].date }; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })));
     raw.set('hub:lk-rate5', JSON.stringify(rate));
-    raw.set('hub:lk-profile', JSON.stringify({ name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra, extraPct: st.extraPct }));
+    raw.set('hub:lk-profile', JSON.stringify({ who: 'hub', name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra, extraPct: st.extraPct }));
     raw.set('hub:lk-route', st.route);
+    raw.set('hub:lk-papers', JSON.stringify(papers(res)));
+    raw.set('hub:cs-who', '"hub"');
     raw.set('hub:lk-student', st.key);     // the labs clear their own saved work when this changes
     raw.set('hub:lk-game', st.story ? 'on' : 'off');
+  }
+
+  /** Papers sat, worked out from their rows: one sitting = the same paper and time (topic/topic-views.js, savePaper). back = it came from the Sheet, without its name and grade. */
+  function papers(rows) {
+    var by = {};
+    rows.forEach(function (r) {
+      var m = r.kind === 'Topic review' && /^Paper (.+?) (timed|untimed|paused)( late)?( few)?$/.exec(r.part || ''), k = m && r.t + ' ' + m[1]; if (!m) return;
+      var p = by[k] = by[k] || { id: m[1], who: 'hub', t: r.t, got: 0, of: 0, counts: !m[4], part: r.part, self: 0, back: true };
+      p.got += r.got; p.of += r.of; if (!r.auto) p.self += (r.parts || []).length;
+    });
+    return Object.keys(by).map(function (k) { return by[k]; });
   }
 
   /** Core skills: the saved rows, and the passed rungs worked out from them (the shape skills/skills.js uses). */
@@ -295,13 +332,15 @@
     var stars = (window.LK_STARS_ALL || []).filter(function (s) { return !s.route || s.route === m.student.route; });
     var state = CosmosStars.all(stars, res, R, p.target, now, m.student.exam);
     var core = window.LK_SKILL_STARS || [], done = raw.json('hub:lk-skills-results', []).filter(function (r) { return isCore(r.star); });
-    return { core: { stars: core, results: done, state: CosmosStars.all(core, done, R, p.target, now, m.student.exam) }, student: m.student, target: p.target || null, stars: stars, ratings: R, results: res, state: state, steps: CosmosStars.nextSteps(stars, state, now) };
+    return { core: { stars: core, results: done, state: CosmosStars.all(core, done, R, p.target, now, m.student.exam) }, student: m.student, target: p.target || null, stars: stars, ratings: R, results: res, state: state, steps: CosmosStars.nextSteps(stars, state, now), skew: m.skew || 0 };
   }
-  // pages whose numbers are still made up: a signed-in student goes to the hub's own Home instead
+  var HOME = HERE + '../student/dashboard.html';
+  // pages whose numbers are still made up: a signed-in student goes to the student site's Home instead
   var MADE_UP = /\/(home-7|home-plain|index|planner|rocket|moment|task-demo|map|artefact|book-open|quote-cards|finished-arms)\.html$/;
   function boot() {
     if (!meta()) return;
-    if (/\/mockups\/lightkeeper\/[^/]*$/.test(location.pathname) && MADE_UP.test(location.pathname)) { location.replace(ROOT + 'home.html'); return; }
+    if (/\/mockups\/lightkeeper\/[^/]*$/.test(location.pathname) && MADE_UP.test(location.pathname)) { location.replace(HOME); return; }
+    if (/\/skills\/[^/]*$/.test(location.pathname) && !/[?&]who=/.test(location.search)) history.replaceState(null, '', location.pathname + location.search + (location.search ? '&' : '?') + 'who=hub' + location.hash);     // results there are kept with a name
     if (!window.LK_STARS_ALL) return;
     var d = read();
     window.LK_ROUTE = d.student.route; window.LK_STARS = d.stars;
@@ -328,7 +367,7 @@
       var page = window.LK_TOPIC_PAGE;
       window.LK_TOPIC_PAGE = function (id) { var u = page(id); if (u) location.href = u; return null; };
       document.addEventListener('DOMContentLoaded', function () {
-        var a = document.createElement('a'); a.href = ROOT + 'home.html'; a.textContent = 'Home';
+        var a = document.createElement('a'); a.href = HOME; a.textContent = 'Home';
         a.style.cssText = 'position:fixed;left:16px;top:16px;z-index:50;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--change-edge);background:var(--change);color:var(--ink);font:700 16px var(--font-body);text-decoration:none';
         document.body.appendChild(a);
       });
@@ -366,7 +405,7 @@
   }
   function warmNext() {
     if (document.hidden || (navigator.connection || {}).saveData) return;
-    var links = [ROOT + 'home.html', location.href].concat([].map.call(document.querySelectorAll('.main1 a[href], .steps a[href], .next a[href]'), function (a) { return a.href; }));
+    var links = [HOME, location.href].concat([].map.call(document.querySelectorAll('.main1 a[href], .steps a[href], .next a[href]'), function (a) { return a.href; }));
     links.filter(function (u) { return !/\/sims\//.test(u); }).slice(0, 6).forEach(warm);
   }
   window.addEventListener('load', function () { setTimeout(warmNext, 600); setInterval(warmNext, 60000); });
@@ -375,6 +414,12 @@
   // a lab in its own tab would be outside the hub and could not save, so its "new tab" button stays hidden
   document.addEventListener('DOMContentLoaded', function () { var b = document.getElementById('newTabBtn'); if (b) b.style.display = 'none'; });
 
-  window.COSMOS_HUB = { begin: begin, boot: boot, read: read, status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
+  /* the older pages the student site opens look its made-up students up by name (?who=): signed in, there is only this one */
+  if (!/\/student\//.test(location.pathname)) Object.defineProperty(window, 'StudentDemo', { configurable: true, set: function () {}, get: function () {
+    var m = meta(), who = { hub: { name: m ? m.student.name : '', label: '', target: raw.json('hub:lk-profile', {}).target || null, old: 'hub' } };
+    return { WHO: who, ORDER: [], build: function () { return null; } };
+  } });
+
+  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, slugOf: slugOf, keepPlan: keepPlan, status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
   document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
 })();

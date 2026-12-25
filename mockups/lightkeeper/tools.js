@@ -70,8 +70,10 @@ const band=n=>n==null?null:n<=2?"r":n===3?"a":"g";
 let RS={};try{RS=JSON.parse(localStorage.getItem("lk-rate5")||"{}")}catch(e){}
 const rp=p=>RS[p.id]!==undefined?RS[p.id]:({r:2,a:3,g:4})[p.r]||null;
 const starR=s=>{const v=s.pts.map(id=>rp(pt(id))).filter(x=>x!=null);return v.length?Math.min(...v):null};
-const setR=(ids,v)=>{UNDO.push(ids.map(id=>[id,RS[id]]));ids.forEach(id=>RS[id]=v);try{localStorage.setItem("lk-rate5",JSON.stringify(RS))}catch(e){}};
-const undo=()=>{const u=UNDO.pop();if(!u)return;u.forEach(([id,v])=>{if(v===undefined)delete RS[id];else RS[id]=v});try{localStorage.setItem("lk-rate5",JSON.stringify(RS))}catch(e){}render()};
+/* another part of the page may have rated something since: change only these points, and say so */
+const readR=()=>{try{RS=JSON.parse(localStorage.getItem("lk-rate5")||"{}")}catch(e){}},keepR=()=>{try{localStorage.setItem("lk-rate5",JSON.stringify(RS))}catch(e){}dispatchEvent(new Event("lk-ratings"))};
+const setR=(ids,v)=>{readR();UNDO.push(ids.map(id=>[id,RS[id],v]));ids.forEach(id=>RS[id]=v);keepR()};
+const undo=()=>{const u=UNDO.pop();if(!u)return;readR();u.forEach(([id,v,set])=>{if(RS[id]!==set)return;if(v===undefined)delete RS[id];else RS[id]=v});keepR();render()};
 const lvTxt=n=>n==null?"Not rated":`${n} · ${LV5[n-1]}`;
 const picker=(key,cur)=>`<span class="rpick" role="radiogroup" aria-label="Your rating">${[1,2,3,4,5].map(n=>`<button role="radio" aria-checked="${cur===n}" class="r-${band(n)}" data-rate="${n}" data-key="${key}" title="${n}: ${LV5[n-1]}">${n}</button>`).join("")}</span>`;
 
@@ -180,7 +182,7 @@ function html(){const tabs=[["calc","Calculator"],["paper","Equations"],["book",
  :specHTML()}</div>`}
 function render(){const d=$("#ltDrawer");if(d){d.innerHTML=html();if(TOOL===0)cShow()}}
 /* open(tool, topic): a topic (1-8) opens the Specification on that topic */
-function open(i,tp){if(i!=null)TOOL=i;if(tp>=1&&tp<=8)TOPIC=tp;save();let d=$("#ltDrawer");if(!d){d=document.createElement("aside");d.id="ltDrawer";d.className="drawer lt";d.setAttribute("aria-label","Tools");document.body.appendChild(d)}
+function open(i,tp){readR();if(i!=null)TOOL=i;window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used(["calc","eq","spec"][TOOL]);/* a rocket part: first use of each tool */if(tp>=1&&tp<=8)TOPIC=tp;save();let d=$("#ltDrawer");if(!d){d=document.createElement("aside");d.id="ltDrawer";d.className="drawer lt";d.setAttribute("aria-label","Tools");document.body.appendChild(d)}
  if(!d.classList.contains("open"))BACK=document.activeElement;render();requestAnimationFrame(()=>{d.classList.add("open");document.body.classList.add("lt-open");const f=d.querySelector("[data-tool][aria-selected=true]")||d.querySelector("button");if(f)f.focus()})}
 let BACK=null;
 /* beside the page, not over it: laptops, on pages with the tool rail and on the student view's question pages, except while the wide equation list covers the question */

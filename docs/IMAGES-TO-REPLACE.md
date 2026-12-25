@@ -296,6 +296,7 @@ Waves Lab (24 Dec) needs these, in the same style. The page draws every wave, ar
 | What | Where | Now | What it needs | Status |
 | --- | --- | --- | --- | --- |
 | Motor with a moving arm | Wave basics | Stand-in drawn in code (`wvScene`) | Seen from the side; the arm is a separate piece that the page moves | For ChatGPT, after 29 Dec |
+| Stand, rail and water tank | Wave basics, new version | Stand-in drawn in code (`wbRope`, `wbSpring`, `wbPond` in `waves/wave-bench.js`) | Stand and rail from the side; a glass tank seen from slightly above. The page draws the rope, the spring and all the water | For ChatGPT, after 29 Dec |
 | Duck, side view and from above | Wave basics | Stand-in drawn in code (`wvDuck`) | Two pictures of the same toy duck; the waterline is level in the side view | For ChatGPT, after 29 Dec |
 | Metre rule | Wave basics, Wave equations | Stand-in drawn in code (`wvRule`) | Blank rule; the page adds the marks and numbers | For ChatGPT, after 29 Dec |
 | Ripple tank frame and dipper | Wave equations | Stand-in drawn in code (`weScene`) | Seen from above; plain water, no ripples | For ChatGPT, after 29 Dec |
@@ -414,3 +415,14 @@ Everything is drawn in code as a stand-in. One flat style with the other labs: c
 | GPE and KE | Load on a hoist, car, cart on a curved track: drawn in code | Hoist and load on Earth and on the Moon; one car, side view, wheels separate; cart and light gate; the track stays in code so its height is exact |
 | Power | Two lamps, heater with meters, student on stairs: drawn in code | One lamp off and on; heater in a metal block, joulemeter and stopwatch with empty displays; student in two climbing poses; a flight of 12 stairs, side view |
 | Power stations | Seven simple power stations: drawn in code | Boiler, reactor, hot rocks, mirrors and tower, two lakes, wind turbine and solar cells in one style; turbine blades, generator and pylon as separate pieces; no words |
+
+## Matter Lab (`mockups/lightkeeper/sims/matter-lab.html`, 24 Dec 2026)
+
+Everything is drawn in code as a stand-in. Same flat style as the other labs: cream bodies, plum outlines, amber details, grey metal. Parts that move must be separate pictures.
+
+| Where | Now | Wanted |
+|---|---|---|
+| Density | Blocks and cubes of metals, balance: drawn in code | One set of blocks in clearly different metals; a top-pan balance with an empty display |
+| Measuring density | Ruler, balance, measuring cylinder, displacement can, stone: drawn in code | One set of apparatus, side view, with no readings or scales in the picture (scales stay in code so they are exact) |
+| Pressure | Box on foam, drawing pin and thumb, student on snow: drawn in code | Box in three positions; thumb and pin; one student, side view, with snowshoes, boots and heels as separate pieces |
+| Pressure in liquids and gases | Tank, pressure sensor, bottle with holes on a stand: drawn in code | Glass tank and sensor (the sensor turns); bottle on a stand; water jets stay in code |

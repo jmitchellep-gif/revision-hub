@@ -1,0 +1,112 @@
+/* Browser test: the student site (mockups/student) signed in through the try-it hub. Each kind of work reaches the pretend Sheet once, and comes back
+   after signing in again. Needs a server on the repo root, port 8123.   Run: node hub/test/student.test.js */
+const { chromium } = require('playwright'), assert = require('assert');
+(async () => {
+  const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(), errs = [];
+  p.on('dialog', d => d.accept()); p.on('pageerror', e => errs.push(e.message + String(e.stack).split('\n').slice(1, 4).join('')));
+  const S = 'http://localhost:8123/', D = S + 'mockups/student/dashboard.html', W = t => p.waitForTimeout(t), f = () => p.frame({ name: 'cosmos-frame' }), ev = (g, x) => f().evaluate(g, x), ok = n => console.log('ok   ' + n);
+  let who = 'isla';
+  const rows = () => p.evaluate(w => (FakeGoogle.beforeCall(), FakeGoogle).sheet('CosmosLog').rows.slice(1).filter(r => r[2].startsWith(w)).map(r => ({ id: r[1], what: r[4], star: r[5] || r[6], part: r[7], got: r[8], of: r[9], level: r[11], more: r[12] })), who);
+  const step = async (name, go, n) => { const had = (await rows()).length; await go(); await W(1300); const r = (await rows()).slice(had); console.log('     ' + name + ': ' + JSON.stringify(r.map(x => [x.what, x.star, x.got, x.of, x.level]))); if (n != null) assert.equal(r.length, n, name); return r; };
+  const home = () => f().waitForFunction(() => window.Stu && window.Dash && document.querySelector('#page main'));
+  const enter = async w => { who = w || who; await p.goto(S + 'hub/demo.html?' + (w === 'isla' ? 'reset=1&' : '') + 'as=' + who + '.test@example.test'); await W(2200); await home(); };
+  const again = () => enter();                 // the page is closed and opened afresh, so only what the Sheet has comes back
+  const wipe = () => ev(() => sessionStorage.clear());
+  /* the same stage for every star here as in the hub, and so in the teacher's view */
+  const same = async n => assert.deepEqual(await ev(() => { const R = COSMOS_HUB.read(), L = Stu.life(), s = x => [x.stage, x.fading, x.level, x.quick, x.due].join(); return R.stars.filter(x => s(R.state[x.id]) !== s(L[x.id])).map(x => [x.id, s(R.state[x.id]), s(L[x.id])]); }), [], n);
+  const answer = right => ev(r => {
+    const run = Run.now(), s = run.steps[run.pos], it = LK_QUESTIONS[Stu.SLUGS[Stu.by[s.star].t]].items.find(x => x.id === s.id), v = LKMark.variantOf(it, s.v), click = q => { const e = document.querySelector(q); if (e && !e.disabled) e.click(); return !!e; };
+    const pick = (g, k) => click('.card [data-f="' + g + '"][data-i="' + k + '"]'), type = (g, t) => { const e = document.querySelector('.card [data-f=' + g + ']'); e.value = t; e.dispatchEvent(new Event('input', { bubbles: true })); }, good = l => l.findIndex(o => o.ok);
+    if (r && it.type === 'mcq') { pick('one', good(it.options)); click('[data-act=check]'); }
+    else if (r && it.type === 'numeric') { type('value', it.sf ? QText.fmtNum(v.answer, it.sf) : String(v.answer)); if (it.unit && it.unit.ask) type('unit', it.unit.accept ? it.unit.accept[0] : it.unit.accept_map[v[it.unit.accept_from]][0]); click('[data-act=check]'); }
+    else click('[data-act=skip]');
+  }, right);
+  /** Do the set on screen: answers what it can, then hands it in. */
+  const take = async (right, most) => { for (let k = 0; k < (most || 60) && await ev(() => !!Run.now()); k++) { await answer(right); await W(60); await ev(() => { const g = document.querySelector('.act .gold:not([disabled])'); if (g) g.click(); }); await W(60); } };
+
+  await enter('isla');
+  assert.match(f().url(), /student\/dashboard\.html/); assert.equal(await ev(() => Stu.who), 'Isla'); assert.equal((await rows()).length, 0); await same('nothing done yet');
+  assert.equal(await f().locator('.sty').count(), 0); await f().click('[data-act=me]'); assert.doesNotMatch(await f().innerText('.menu'), /Demo|Chloe|again|Front/); await p.keyboard.press('Escape'); ok('a signed-in student has their own Home, with nothing made up and nothing saved by opening it');
+
+  let r = await step('check', async () => { await ev(() => { Run.start({ type: 'check', star: 'S51' }); }); await f().waitForSelector('.card .act'); await take(true); }, 1);
+  assert.equal(r[0].what, 'Star check'); assert.equal(r[0].star, 'S51'); assert.ok(JSON.parse(r[0].more).asked.length); const check1 = await ev(() => Stu.life().S51.stage); assert.ok(check1 >= 1);
+  await wipe(); await again(); assert.equal(await ev(() => Stu.onStar('S51').filter(x => x.kind === 'Star check').length), 1); assert.equal(await ev(() => Stu.life().S51.stage), check1); await same('after a check'); ok('a check is saved once and comes back');
+
+  r = await step('ratings', async () => { await ev(() => { location.hash = 'rate/7'; }); await f().click('[data-key=S52][data-rate="4"]'); });
+  assert.ok(r.length >= 1 && r.every(x => x.what === 'Rating' && x.level === 4));
+  /* the drawer in Tools knows about ratings made on the page since it loaded, and its Undo undoes only its own */
+  r = await step('rating in Tools', async () => { await ev(() => { LKT.open(2, 7); }); await W(500); await f().click('#ltDrawer [data-key=S53][data-rate="2"]'); }, 1); assert.equal(r[0].level, 2);
+  r = await step('undone', () => f().click('#ltDrawer [data-lt=undo]'), 1); assert.equal(r[0].level, 0); await ev(() => LKT.close && LKT.close()); await p.keyboard.press('Escape'); assert.equal(await ev(() => Stu.life().S52.level), 4); await step('nothing brought back', () => ev(() => Stu.save()), 0);
+  /* a rating changed on the page afterwards isn't undone from the drawer */
+  await ev(() => { LKT.open(2, 7); }); await W(500); await f().click('#ltDrawer [data-key=S53][data-rate="2"]'); await ev(() => LKT.close && LKT.close()); await p.keyboard.press('Escape'); await W(500); await ev(() => document.querySelector('#page [data-key=S53][data-rate="5"]').click()); await W(300);
+  await ev(() => LKT.open(2, 7)); await W(500); assert.equal(await f().getAttribute('#ltDrawer [data-key=S53][data-rate="5"]', 'aria-checked'), 'true'); await step('old Undo', async () => { const u = await f().$('#ltDrawer [data-lt=undo]'); if (u) await u.click(); }, 0); assert.equal(await ev(() => Stu.life().S53.level), 5); await p.keyboard.press('Escape');
+  r = await step('skill rating', () => ev(() => { const k = Object.keys(Dash.CORE)[0]; Dash.CORE[k].pts.forEach(q => { Stu.mine.skillRatings[q] = 2; }); Stu.save(); }), 1); assert.match(r[0].star, /^S1\./);
+  r = await step('target grade', async () => { await f().click('[data-act=me]'); await f().click('.menu [data-act=target]'); await f().click('[data-grade="7"]'); await p.keyboard.press('Escape'); }, 1); assert.equal(r[0].what, 'Profile');
+  r = await step('extra time', () => ev(() => Stu.setExtra(50)), 1);
+  await step('going round the site', async () => { for (const h of ['map', 'map/7', 'results', 'results/conf', 'results/exam', 'plan', 'plan/week', 'plan/goals', 'exams', 'resources', 'how', 'home']) { await ev(x => { location.hash = x; }, h); await W(250); } await f().goto(D); await home(); }, 0);
+  await wipe(); await again(); assert.deepEqual(await ev(() => [Stu.life().S52.level, Object.values(Stu.mine.skillRatings).every(x => x === 2), Stu.mine.target, Stu.extra()]), [4, true, 7, 50]); await same('after ratings'); ok('ratings, skill ratings, target grade and extra time are saved once and come back; looking round saves nothing');
+
+  r = await step('lesson', () => ev(() => { Stu.mine.learned.S55 = Date.now(); Stu.save(); Stu.save(); }), 1); assert.deepEqual([r[0].what, r[0].star], ['Lesson', 'S55']);
+  await wipe(); await again(); assert.ok(await ev(() => Stu.mine.learned.S55 > 0)); await step('saving again', () => ev(() => Stu.save()), 0); ok('a finished lesson is saved once and comes back');
+
+  /* a test: added, changed and deleted in its own pop-up */
+  const day = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10), dates = () => ev(() => Stu.tests().map(x => [x.topic, x.date]));
+  r = await step('test date', async () => { await ev(() => TestPlan.open()); await f().selectOption('[data-t=topic]', '7'); await f().fill('#td', day(12)); await f().click('[data-test=save]'); }, 1); assert.equal(r[0].what, 'Test date');
+  await wipe(); await again(); assert.deepEqual(await dates(), [[7, day(12)]]); await step('changed', async () => { await ev(() => TestPlan.open(Stu.tests()[0].id)); await f().fill('#td', day(15)); await f().click('[data-test=save]'); }, 1);
+  await f().goto(D); await home(); assert.deepEqual(await dates(), [[7, day(15)]]); await wipe(); await again(); assert.deepEqual(await dates(), [[7, day(15)]]);
+  await step('deleted', async () => { await ev(() => TestPlan.open(Stu.tests()[0].id)); await f().click('[data-test=del]'); }, 1); await wipe(); await again(); assert.deepEqual(await dates(), []); ok('test dates are saved, changed, deleted and come back');
+
+  /* exam questions, on their own page and back, in the same tab */
+  r = await step('exam question', async () => {
+    await ev(() => { window.open(Stu.examUrl('S51')); }); await f().waitForSelector('.prow'); await f().click('.prow >> nth=0'); await W(400);
+    const k = await f().$('[data-pick]'); if (k) await k.click(); const a = await f().$('[data-ans]'); if (a) await a.fill('neutrons'); await f().click('[data-commit]'); await W(400);
+    for (let i = 0; i < 3; i++) { const d = await f().$('[data-done]'); if (d) await d.click(); await W(200); }
+  }, 1); assert.equal(r[0].what, 'Exam question'); assert.ok(p.context().pages().length === 1);
+  await step('back to the student site', async () => { await f().click('#homeLink'); await home(); }, 0); assert.match(f().url(), /student\/dashboard/); assert.equal(await ev(() => Stu.exams().of > 0), true); await same('after an exam question'); ok('an exam question is saved once, opens in the same tab, and counts on the student site');
+
+  /* a paper: its rows as topic-views.js saves them, one for the website's marks and one for the student's */
+  const t0 = Date.now(); r = await step('paper', () => ev(t => { const l = JSON.parse(localStorage.getItem('lk-rad-results') || '[]'); l.push({ id: 'pp-' + t.toString(36) + '-S51a', t, star: 'S51', kind: 'Topic review', part: 'Paper RAD-1 timed', auto: true, got: 14, of: 16, parts: [['P7.1a', 8, 9], ['P7.1b', 6, 7]] }, { id: 'pp-' + t.toString(36) + '-S52s', t, star: 'S52', kind: 'Topic review', part: 'Paper RAD-1 timed', auto: false, got: 10, of: 16, parts: [['P7.2a', 10, 16]] });
+    localStorage.setItem('lk-rad-results', JSON.stringify(l)); }, t0), 2);
+  await wipe(); await again(); assert.deepEqual(await ev(() => Dash.tests().filter(x => x.name === 'Radioactivity paper').map(x => [x.got, x.of, x.loose])), [[24, 32, false]]); assert.ok(await ev(() => Dash.average().n) === 1); await same('after a paper'); await step('nothing sent twice', async () => { await f().goto(D); await home(); await ev(() => Stu.save()); }, 0); ok('a paper is one sitting with its name and grade after signing in again, and its stars match the hub');
+
+  /* a core skill star, and a lesson finished in a simulation */
+  r = await step('core skill check', async () => { await f().goto(S + 'mockups/lightkeeper/skills/index.html#star/K3/check'); await W(900); assert.match(f().url(), /who=hub/); await ev(() => { const l = JSON.parse(localStorage.getItem('lk-skills-results') || '[]'); l.push({ id: 'K3-abcdefgh1', star: 'K3', kind: 'Star check', part: 'K3', got: 6, of: 10, auto: true, t: Date.now(), who: 'hub', asked: [['S1.10-three#48213', 1]] }); localStorage.setItem('lk-skills-results', JSON.stringify(l)); }); }, 1);
+  await wipe(); await again(); assert.equal(await ev(() => Dash.coreLife().K3.stage), 2); ok('a core skill star comes back');
+  r = await step('lesson in a simulation', () => ev(() => { const l = JSON.parse(localStorage.getItem('lk-learned')); l.push({ id: 'lab-lesson-1', star: 'S53', t: Date.now() }); localStorage.setItem('lk-learned', JSON.stringify(l)); }), 1); await step('found by the student site', async () => { await f().goto(D); await home(); await W(300); assert.ok(await ev(() => Stu.mine.learned.S53 > 0)); }, 0); ok('a lesson finished in a simulation is found, and not sent twice');
+
+  /* diagnostic test */
+  r = await step('diagnostic test', async () => { await ev(() => { Run.start({ type: 'diagnostic', t: 7 }); }); await f().waitForSelector('.card .act'); await take(true); }); assert.ok(r.length >= 6 && r.every(x => x.what === 'Diagnostic test')); await same('after a diagnostic test'); await wipe(); await again(); await same('and after signing in again'); ok('a diagnostic test saves one row a key idea');
+
+  /* the planner and a quiz left half way, kept in a tab of their own: one row a student */
+  const kept = () => p.evaluate(w => { FakeGoogle.beforeCall(); const s = FakeGoogle.sheet('Planner'); return s ? s.rows.slice(1).filter(r => r[0].startsWith(w)).map(r => r[2]) : []; }, who);
+  await step('planner', async () => { await ev(() => { location.hash = 'plan/goals'; }); await W(300); await f().click('[data-pl=goal][data-k=phys][data-n="15"]'); await ev(() => Run.start({ type: 'check', star: 'S57' })); await f().waitForSelector('.card .act'); await answer(false); await W(100); await ev(() => document.querySelector('.act .gold').click()); await W(100);
+    await f().goto(S + 'hub/start.html'); await W(1500); }, 0);
+  assert.equal((await kept()).length, 1); assert.doesNotMatch((await kept())[0], /"resp":\{"/); const half = await ev(() => { const r = Run.all()[0]; return [r.star, r.pos, r.steps.length]; }); assert.deepEqual(half.slice(0, 2), ['S57', 1]);
+  await wipe(); await again(); assert.deepEqual(await ev(() => { const r = Run.all()[0]; return [r.star, r.pos, r.steps.length]; }), half); assert.equal(await ev(() => Stu.mine.plan.goals.phys), 15);
+  await ev(() => Run.start({ type: 'check', star: 'S57' })); await f().waitForSelector('.card .act'); await take(true); await W(300); assert.equal(await ev(() => Stu.onStar('S57').pop().of), half[2]); assert.equal((await kept()).length, 1); ok('the planner and a half-finished quiz come back, and the quiz can be finished');
+
+  /* another laptop keeps a newer planner: an older tab takes it when it signs in again */
+  await f().goto(D); await home(); await W(1500);      // this tab has nothing of its own waiting
+  await p.evaluate(() => { FakeGoogle.as('isla.test@example.test'); const o = JSON.parse(api_start(null).kept.s).v.plan; o.goals.phys = 60; api_save([{ id: 'other-laptop-1', t: Date.now(), type: 'kept', keep: JSON.stringify({ plan: o }) }], null, api_start(null).student.key); });
+  await ev(() => Run.start({ type: 'check', star: 'S58' })); await f().waitForSelector('.card .act'); await answer(false); await W(100); await ev(() => document.querySelector('.act .gold').click()); await f().goto(D); await home(); await W(1500);      // a quiz started here meanwhile leaves the other laptop's planner alone
+  assert.equal(JSON.parse((await kept())[0]).v.plan.goals.phys, 60); assert.equal(JSON.parse((await kept())[0]).v.run.star, 'S58');
+  await f().goto(S + 'hub/start.html'); await W(2000); await home(); assert.equal(await ev(() => Stu.mine.plan.goals.phys), 60); assert.equal(await ev(() => Run.all()[0].star), 'S58'); ok('a newer planner from another laptop is not written over');
+
+  /* every kind of page stays in the hub's frame, by name too */
+  for (const u of ['mockups/lightkeeper/topic/test.html?t=7&marks=15&who=hub&student=hub', 'mockups/lightkeeper/topic/paper.html?id=IG-PH-1P-2406&who=hub', 'mockups/lightkeeper/topic/radioactivity.html?who=hub#review', 'mockups/lightkeeper/questions/index.html?topic=radioactivity#S51/check', 'mockups/lightkeeper/skills/index.html#8.3', ...['forces', 'electricity', 'waves', 'energy', 'matter', 'radioactivity'].map(x => 'mockups/lightkeeper/sims/' + x + '-lab.html')]) {
+    await f().goto(S + u); await W(900); assert.deepEqual(await ev(() => [window.name, !!window.COSMOS_HUB]), ['cosmos-frame', true], u);
+  }
+  await f().goto(D); await home(); assert.equal(await ev(() => Stu.who), 'Isla'); ok('tests, papers, reviews, checks, skills and simulations all stay signed in');
+
+  await p.evaluate(() => { FakeGoogle.offline = true; }); await ev(() => { Stu.mine.results.push({ id: 's' + Date.now() + '-0', star: 'S56', kind: 'Star check', got: 6, of: 10, auto: true, t: Date.now(), asked: [] }); Stu.save(); }); await W(900); assert.equal(await f().innerText('.h-sv'), 'Not saved yet');
+  await p.evaluate(() => { FakeGoogle.offline = false; }); await W(9000); assert.equal(await f().innerText('.h-sv'), 'Saved'); assert.equal((await rows()).filter(x => x.star === 'S56' && x.what === 'Star check').length, 1); ok('work done offline says so, then is saved once');
+
+  /* made-up students with months of work: the same stages as the hub works out, on both courses */
+  for (const n of ['aisha', 'ben', 'chen', 'diya']) { if (!(await p.evaluate(w => FakeGoogle.sheet('Students').rows.some(x => x[0].startsWith(w)), n))) continue; await enter(n); await same(n); assert.equal((await ev(() => COSMOS_HUB.status())).waiting, 0); console.log('     ' + n + ': ' + JSON.stringify(await ev(() => [LK_ROUTE, Stu.mine.results.length, Stu.STARS.filter(s => Stu.life()[s.id].stage >= 2).length]))); }
+  ok('students with months of work show the same stages as the hub');
+
+  /* the demo outside the hub is as it was */
+  const q = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(); q.on('pageerror', e => errs.push('demo: ' + e.message)); await q.goto(D + '?as=chloe'); await q.waitForFunction(() => window.Dash && document.querySelector('#page main'));
+  assert.deepEqual(await q.evaluate(() => [Stu.who, !!window.COSMOS_HUB, !!document.querySelector('.sty'), !!document.querySelector('.h-sv'), Stu.base.results.length > 50]), ['Chloe', false, true, false, true]); ok('the demo with made-up students is as it was');
+  if (errs.length) console.log(errs); assert.equal(errs.length, 0); ok('no page errors'); await b.close();
+})().catch(e => { console.error(e); process.exit(1); });

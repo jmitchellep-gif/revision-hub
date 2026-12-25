@@ -559,9 +559,9 @@ spot("S25-15", "P3.10", 2, "A space probe sends a radio signal and a flash of li
 # ---------------- P3.11 the order of the spectrum, including the colours ----------------
 mcq("S25-20", "P3.11", 2, "Which list is in order of increasing wavelength (shortest first)?",
     [o("{A}, {b}, {c}", True),
-     o("{B}, {a}, {c}", why="{A} has a shorter wavelength than {b}, so it comes first."),
-     o("{B}, {c}, {a}", why="{A} has the shortest wavelength of the three, so it comes first."),
-     o("{C}, {a}, {b}", why="{C} has the longest wavelength of the three, so it comes last.")],
+     o("{B}, {a}, {c}", why="The wavelength of {a} is shorter than that of {b}, so {b} can't come first."),
+     o("{B}, {c}, {a}", why="The wavelength of {a} is the shortest of the three."),
+     o("{C}, {a}, {b}", why="The wavelength of {c} is the longest of the three.")],
     "In order of increasing wavelength: gamma rays, x-rays, ultraviolet, visible light, infrared, microwaves, radio waves. Frequency goes the other way.",
     ["electromagnetic spectrum", "wavelength"], not_with=["S25-21"],
     variants=[{"a": "gamma rays", "b": "ultraviolet", "c": "microwaves", "A": "Gamma rays", "B": "Ultraviolet", "C": "Microwaves"},

@@ -142,6 +142,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --lt-line:#D3DCEA; --lt-edge:#70809A; --lt-track:#DCE5F5; --lt-white:#FFFFFF;
  --lt-shadow:0 8px 24px rgba(20,36,61,.07); --lt-shadow-menu:0 12px 32px rgba(20,36,61,.16);
  --lt-edge-soft:#B7C3D6;                                                         /* graph squares and input edges on light pages */
+  --mind-a:#0067A3; --mind-b:#A84F00; --mind-c:#6A3D9A; --mind-d:#00705A;                      /* the branches of a topic's mind map, one colour for each group of ideas */
  --lt-engrave:#7F9CC9; --lt-star:#F2A900; --lt-star-edge:#A8B4C8; --lt-warn:#FFE9B8; --lt-warn-edge:#C98A00;
  /* results: red bad, two blues middling, green good (John). White numbers on red, --lt-ink on the rest, so red stands out */
  --res-0:#D33C36; --res-1:#5797E3; --res-2:#BFE1FA; --res-3:#59CB93;
@@ -180,6 +181,6 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --dash-quiz:#0072B2; --dash-conf:#E08A1E; --dash-exam:#40517F; --dash-due:#B78529; --dash-review:#795719;
  --dash-skill:#CEE8DB; --dash-skill-line:#AFD3C1; --dash-skill-rule:#ADCCBA; --dash-skill-head:#315B4B; --dash-skill-soft:#40594C; --dash-skill-track:#B5D4C1; --dash-skill-link:#1F5A45; --dash-skill-hover:#BCDDCB;     /* core skills, green */
  --dash-step:#E3EDF3; --dash-over:#A23C27;
- --map-ink:#eef2ff; --map-mut:#bcc5e4; /* Map text, kept light on every page (the student pages redefine --ink for light pages) */
+ --map-dim:#03050d; /* the Map: dims the picture under a pointed-at arm */ --map-ink:#eef2ff; --map-mut:#bcc5e4; /* Map text, kept light on every page (the student pages redefine --ink for light pages) */
  --map-glow:#7FB7E8; --map-point:#8FD3FF; --map-none:#7F99AF; --map-due:#FFD25C; --map-name:#12273CE6; --map-core-glow:#BFE9D666; --map-due-light:#B78529;     /* the student Map: points full, half full, outlined */
 }

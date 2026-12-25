@@ -78,7 +78,7 @@
    "spec": [
     "1.4"
    ],
-   "ask": "A cyclist travels 2.4 km in 5 minutes. Calculate the average speed in m/s.",
+   "ask": "A cyclist travels 2.4 km in 5 minutes. Calculate the average speed in m/s.",
    "lines": [
     [
      "distance",
@@ -588,7 +588,7 @@
    "spec": [
     "1.18"
    ],
-   "ask": "Calculate the weight of a 250 g apple on Earth.",
+   "ask": "Calculate the weight of a 250 g apple on Earth.",
    "lines": [
     [
      "m",

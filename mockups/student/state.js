@@ -5,7 +5,7 @@ window.Stu = (function () {
   'use strict';
   var DAY = CosmosStars.DAY, RULES = CosmosStars.RULES, J = RULES.judge, STARS = LK_STARS;
   var TOPICS = ['', 'Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'], SLUGS = LK_TOPIC_PAGES;
-  var LABS = [{ t: 1, n: 'Forces Lab', f: 'forces-lab.html' }, { t: 2, n: 'Electricity Lab', f: 'electricity-lab.html' }, { t: 3, n: 'Waves Lab', f: 'waves-lab.html' }, { t: 4, n: 'Energy Lab', f: 'energy-lab.html' }, { t: 7, n: 'Radioactivity Lab', f: 'radioactivity-lab.html' }];
+  var LABS = [{ t: 1, n: 'Forces Lab', f: 'forces-lab.html' }, { t: 2, n: 'Electricity Lab', f: 'electricity-lab.html' }, { t: 3, n: 'Waves Lab', f: 'waves-lab.html' }, { t: 4, n: 'Energy Lab', f: 'energy-lab.html' }, { t: 5, n: 'Matter Lab', f: 'matter-lab.html' }, { t: 7, n: 'Radioactivity Lab', f: 'radioactivity-lab.html' }];
   var SKILLS = ['Calculations', 'Data and graphs', 'Practical skills', 'Exam technique'];
   /* LK_JOIN: work saved for a star that has since joined another (stars.js) counts for the star it is part of now */
   function get(k, d) { try { var v = JSON.parse(LK_JOIN(localStorage.getItem(k))); return v == null ? d : v; } catch (e) { return d; } }
@@ -48,7 +48,7 @@ window.Stu = (function () {
   function results() { var l = base.results.concat(mine.results); return LK_ROUTE === '4SD0' ? l.filter(function (r) { return !/-2P-/.test(r.part || ''); }) : l; }
   function target() { return mine.target || 6; }
   var fresh = null;
-  function life() { return fresh || (fresh = CosmosStars.all(STARS, results(), mine.ratings, target(), Date.now(), null)); }
+  function life() { return fresh || (fresh = CosmosStars.all(STARS, results(), mine.ratings, target(), Date.now(), base.exam || null)); }
   function sum(l) { var g = 0, o = 0; l.forEach(function (r) { g += r.got; o += r.of; }); return { got: g, of: o, pct: o ? Math.round(100 * g / o) : null }; }
   function onStar(s) { return results().filter(function (r) { return r.star === s; }).sort(function (a, b) { return a.t - b.t; }); }
   function starsOf(t) { return STARS.filter(function (s) { return s.t === t; }); }
@@ -136,7 +136,7 @@ window.Stu = (function () {
   function isoDay(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   /** Every test, soonest first, each with t (midday on its date) and days (how many until it). A made-up student can come with one. */
   function tests() {
-    var l = mine.plan && mine.plan.tests || (base.test ? [{ id: 'demo-' + id, topic: base.test.topic, date: isoDay(new Date(base.test.t)) }] : []), now = isoDay(new Date());
+    var l = mine.plan && mine.plan.tests || base.tests || (base.test ? [{ id: 'demo-' + id, topic: base.test.topic, date: isoDay(new Date(base.test.t)) }] : []), now = isoDay(new Date());
     return l.map(function (x) { return Object.assign({}, x, { t: Date.parse(x.date + 'T04:00:00Z'), days: Math.round((Date.parse(x.date) - Date.parse(now)) / DAY) }); }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
   }
   /** The next one, or null. */

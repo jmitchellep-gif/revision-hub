@@ -16,9 +16,10 @@ Strand 8. First build Tue 22 Dec 2026. Try it with a made-up class: https://jmit
 | `mockups/lightkeeper/star-rules.js` | The star rules, used by the website and the teacher view. `hub/script/Stars.js` is a copy for Google |
 | `hub/script/StarList.js` | The 81 stars, made from `stars.js` by `node hub/tools/make-star-list.js`. Run that after changing `stars.js` or `star-rules.js`; it copies both |
 | `hub/script/TestData.js` | Made-up results for students whose address ends `@example.test` |
-| `hub/start.html`, `hub/home.html` | The website's first page and a signed-in student's Home |
+| `hub/start.html` | The website's first page. It stores what the Sheet sent, then opens the student site |
+| `mockups/student/hub.js` | Puts the signed-in student in place of the made-up one on the student site, and hands on new work each time it is kept (**The student site**, below) |
 | `mockups/lightkeeper/live.js` | Inside the hub, swaps the demo student for the signed-in one and queues saves. Does nothing on the public site |
-| `hub/demo.html`, `hub/test/` | The try-it page, the pretend Sheet and the tests: `node hub/test/hub.test.js` (rules, saving, access) and `node hub/test/saving.test.js` (each kind of page saves its work, in a browser) |
+| `hub/demo.html`, `hub/test/` | The try-it page, the pretend Sheet and the tests: `node hub/test/hub.test.js` (rules, saving, access) `node hub/test/saving.test.js` (each kind of page saves its work, in a browser) and `node hub/test/student.test.js` (the student site: everything is saved once and comes back) |
 
 The December test build's code is in the Git history (`hub/script/`, first commit). Its Sheet tabs are used as they are; only `CosmosLog` is new.
 
@@ -28,7 +29,7 @@ One row per event in `CosmosLog`, never changed or deleted: confidence ratings (
 
 **Dated history** (John, 23 Dec: "we might at some point choose to look at progress over time"). Nothing is overwritten. Each result, confidence rating, target grade change and test date is its own row with **Done at**, so progress can be worked out later, though no page shows it yet. The option chosen or number typed is kept too (**Answers**, below).
 
-**Finished lessons:** a page adds `{id, star, t}` to the list in `lk-learned` each time a Learn lesson is finished (`id` 8 to 40 letters, numbers or hyphens). It saves a `Lesson` row with the star and the date, nothing else. It never changes a star's stage. **Not on the test Sheet's script yet:** load it after John's deploy, and before the student pages are connected to the hub.
+**Finished lessons:** a page adds `{id, star, t}` to the list in `lk-learned` each time a Learn lesson is finished (`id` 8 to 40 letters, numbers or hyphens). It saves a `Lesson` row with the star and the date, nothing else. It never changes a star's stage.
 
 **Test dates:** a page keeps them in `lk-tests`, as `[{id, topic, date}]`: topic 1 to 8, or 0 for the whole course, and a date like `2027-01-12`. Each needs its own fixed `id`. Adding, changing or removing one saves a row with **What** = `Test date` and the date and topic under **Details**. Past ones stay, even if a page drops them from its list; to delete one the student really doesn't want, write it once with `gone: true`. The student side is "Revise for a test" (`mockups/student/test-plan.js`), which writes the whole list every time a test changes. Everything else about a test (times, marks, key ideas) stays in the student's own planner, not here.
 
@@ -53,7 +54,7 @@ One row per event in `CosmosLog`, never changed or deleted: confidence ratings (
 | Nuclide symbol | mass number, then proton number | `"4/2"` |
 | Skipped, or typed words | leave it out | |
 
-The script keeps an answer only if it holds a digit, is 24 characters or fewer and has at most 5 letters, which is enough for a unit but not for a sentence. Answers stay in the Sheet: they never come back to the website or show in the teacher view. If a question's options are later reordered, use the row's date and Git history to see what the numbers meant. **Size:** about 130 more characters for a 10-question check, no extra rows or cells, and nothing extra to open or keep ready. **Not on the test Sheet's script yet;** the live version ignores the extra part, so pages can start sending it at any time.
+The script keeps an answer only if it holds a digit, is 24 characters or fewer and has at most 5 letters, which is enough for a unit but not for a sentence. Answers stay in the Sheet: they never come back to the website or show in the teacher view. If a question's options are later reordered, use the row's date and Git history to see what the numbers meant. **Size:** about 130 more characters for a 10-question check, no extra rows or cells, and nothing extra to open or keep ready.
 
 **Why marks were lost, and corrections still to do** (John said yes to reasons, 24 Dec: "we can use that data to help us kind of create better revision strategies and revision plans for them"): a page keeps `lk-lost`, one entry for each exam part: `[{part, star, why, by, fix}]`.
 
@@ -63,23 +64,23 @@ The script keeps an answer only if it holds a digit, is 24 characters or fewer a
 - To take a reason off, set `why` to empty with `by: "student"`. It comes back that way, so the website knows not to set it again. Empty with `by: "site"` means no reason yet.
 - Set a whole paper's entries in **one** write to `lk-lost`, keeping every other entry in the list (one left out is cleared): that saves one `Lost marks` row, with all of them under Details. A later change adds a row, and the newest counts for each part. It changes no marks, stages or "last worked".
 
-**Switched off until the script that accepts it is live:** then set `KEEP_REASONS` to true in `live.js`. Until then entries last for the session only.
+Switched on, 25 Dec 2026 (`KEEP_REASONS` in `live.js`).
 
-**Exam parts inside a paper:** a `Paper ...` row may carry `parts: [[part id, marks, out of], ...]`, up to 40, so those marks can count towards the core skills each part tests (`part-skills.js`). Ids and marks only. **Not on the test Sheet's script yet.**
+**Exam parts inside a paper:** a `Paper ...` row may carry `parts: [[part id, marks, out of], ...]`, up to 40, so those marks can count towards the core skills each part tests (`part-skills.js`). Ids and marks only.
 
 To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to its topic's results list in localStorage, as the Star check page does. `kind` must be in `KINDS` in `Code.js`; the labs use `Lab check`, through `sims/lab-results.js`.
 
 **The 15 core skill stars** (John, 24 Dec: "we'll have the same rule") are K1 to K15, with the same rules as any star.
 
 - **The list:** `mockups/lightkeeper/skill-stars.js` (`LK_SKILL_STARS`) and `COSMOS_CORE` on the Google side. Both are made from `data/skill-spec-points.csv` by `node hub/tools/make-star-list.js`; don't edit them. The number is the topic's in the rungs, so rung 8.3 is on K8. `pts` are skill points: S1.3 is a skill point, S13 is a topic star.
-- **A check** is a row in `lk-skills-results`: `{id, t, star: "K8", kind: "Star check", got, of, auto: true, asked}`, with `of` 10 for the Check and 5 for a quick check. Question ids start with the skill point (`S1.10-to`), so `asked` shows how each point is going.
+- **A check** is a row in `lk-skills-results`: `{id, t, star: "K8", kind: "Star check", got, of, auto: true, asked}`, with `of` 10 for the Check and 5 for a quick check. Question ids start with the skill point (`S1.10-to`), so `asked` shows how each point is going. The number after `#` is the seed: `COSMOS_CHECK.remake('S1.10-three#48213')` makes the exact question again. An option is saved by its place in the question's own list, so `0` is the right one. The exception is questions about lettered points on a graph (`S2.7-anom`, and those from rungs 8.3 and 8.4): A is 0.
 - **A finished Learn section** goes in `lk-learned` with the K id. **Confidence** in a skill point goes in `lk-rate5` with its id.
 - They come back in their own list, so they never mix with the 81 topic stars or the Star check percentage. `COSMOS_HUB.read().core` gives `{stars, results, state}` on a page that loads `skill-stars.js`. The teacher view doesn't show them yet.
 - Rows from before 24 Dec (`Skill learn`, `Skill test`) stay in the Sheet and light nothing.
 
 ## Feedback
 
-One small box for the whole website (John, 23 Dec: "general feedback or feedback specific to whatever they're looking at the time. So if they are on a question, then we should link it to that question"). On the student pages now, as a mock-up. **Its saving is not on the test Sheet's script yet.**
+One small box for the whole website (John, 23 Dec: "general feedback or feedback specific to whatever they're looking at the time. So if they are on a question, then we should link it to that question"). On the student pages now, as a mock-up.
 
 - **Files:** `mockups/lightkeeper/feedback.js` and `feedback.css`. `mockups/student/feedback-here.js` puts it on the student pages.
 - **To add it to a page:** load both files, put `data-feedback` on a button, and say what is on screen with `CosmosFeedback.here(...)`. The top of `feedback.js` has an example. A page with a dark background also puts `data-feedback-theme="dark"` on `<html>`. Give the exact question or part id, `#n` for the version of its numbers, and a plain name the student will recognise.
@@ -144,6 +145,17 @@ If you change or delete rows in `CosmosLog` by hand, run **forgetCopies** (in **
 
 It no longer asks for Drive access, because the labs now come from the website.
 
+## The student site
+
+`mockups/student/dashboard.html` is a signed-in student's Home (24 Dec). Outside the hub it still runs on the five made-up students, and nothing about them has changed.
+
+- **Coming in:** `hub.js` runs just before `state.js`. It fills `Stu.mine` from the Sheet: results, ratings, core skill ratings, finished lessons, target grade, extra time and tests. `Stu.base` holds only the teacher's exams. Each part of a paper or topic review becomes its own exam question there, with `sat`, the time it was sat; `star-rules.js` puts those back together, so a star has the same stage on the student site, in the hub and in the teacher view.
+- **Going out:** each `Stu.save()` passes on what is new: results to `lk-<topic>-results`, ratings to `lk-rate5`, lessons to `lk-learned`, and so on. A new kind of work in `Stu.mine` isn't saved until `hub.js` knows about it, so tell the hub thread before adding or renaming a field.
+- **Papers** are rebuilt from their rows at sign-in: one sitting = the same `Paper ...` name and time. ` few` at the end of the name means under half the marks were answered, so it doesn't count towards the average grade.
+- **Planner and half-finished quizzes:** kept in one row for each student in a tab called `Planner`, at most once a minute and when the page is left. Only the parts that changed are sent, each with its time, so two laptops changing different things keep both, and for the same thing the newest wins. The answer being typed, unfinished lessons and unfinished papers are not kept. **This needs the next deploy.** Until then they last while the tab is open. `keepReady` and `forgetCopies` cover it.
+- Everything the website opens stays in the same tab, because a new tab is outside the hub and can't save. Videos still open their own.
+- The course comes from the Sheet, so it can't be changed there. There is no Story switch, because the story pages are still made up.
+
 ## Bringing back missed questions
 
 A result may carry `asked`: a list of `[question id, 1 or 0 for right]`, with `#n` after the id for the version of the numbers used (`S1-03#2`). It goes in Details and comes back in `lk-<topic>-results` when the student signs in, so the question bank can offer the same question with new numbers. Exam questions already save their own id and mark. The answer itself may follow (**Answers**, above).
@@ -163,10 +175,15 @@ Tue 22 Dec 2026, by John with made-up students: set-up, teacher view, opening a 
 
 Thu 24 Dec 2026, by John: 30 made-up students at once, on the version now live (version 7). Least, middle and longest waits: opening with work ready 1.1, 1.4 and 2.3 s; opening from the Sheet 2.1, 2.7 and 4.0 s; saving 1.8, 14.1 and 27.1 s. No errors, and all 30 rows were in the Sheet, each once.
 
+Fri 25 Dec 2026, by John: version 8 live, and the same test with group saving. Least, middle and longest waits: opening with work ready 1.1, 1.4 and 2.4 s; opening from the Sheet 2.8, 3.5 and 4.5 s; saving 3.7, 4.7 and 5.2 s (27.1 s at worst before). No errors, and all 30 rows were in the Sheet, each once. The hourly `keepReady` timer is running.
+
 ## Not done yet
 
-- Real student sign-in still has to be tried on Google, and the 30-at-once test run again once group saving is on.
-- **Load together, then John deploys at the same sitting:** the 15 core skill stars, the 24 Dec star rules (until then the teacher view and the website can show different stages), group saving, Feedback, finished lessons, exam parts in papers, answers, reasons for lost marks and corrections still to do. **Straight after deploying, run `forgetCopies` once** (script editor, choose it in the list at the top, Run): copies made between loading and deploying can miss work saved in between. Between loading and deploying, the hourly `keepReady` makes copies the live version can't use, so opening is slower.
-- **Going back to version 7 after that deploy** is safe for marks and stages, but not tidy: it would show lessons and lost-marks rows as empty results, and send students' own saved answers to their page and the teacher view. Better to fix and deploy again.
-- The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the hub's Home.
+- Real student sign-in still has to be tried on Google.
+- **Waiting for the next deploy:** the planner and half-finished quizzes (`saveKept_` in `Code.js`, and `kept` in `Index.html`). The website starts sending them by itself once that version is live, and `FORMAT` stays the same.
+- A paper left half way lasts only while the tab is open, because its written answers are never saved.
+- **Tried on Google only by the speed test so far:** Feedback, finished lessons, exam parts in papers, answers, reasons for lost marks, corrections still to do and core skill stars. Each needs one try as a made-up student on the live link.
+- **When `FORMAT` in `Code.js` changes, run `forgetCopies` straight after deploying** (script editor, choose it in the list at the top, Run): copies made between loading and deploying can miss work saved in between.
+- **Going back to version 7** is safe for marks and stages, but not tidy: it would show lessons and lost-marks rows as empty results, and send students' own saved answers to their page and the teacher view. Better to fix and deploy again.
+- The story Home, colour map, planner, rocket and rewards still use made-up numbers, so inside the hub they open the student site's Home.
 - Teachers can't yet read or change marks on students' written answers.

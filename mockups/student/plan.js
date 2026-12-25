@@ -34,6 +34,9 @@ window.Plan = (function () {
      https://qualifications.pearson.com/content/dam/pdf/Support/Examination-timetables-for-Edexcel-International-GCSE/int-gcse-summer-2027-final.pdf
      The free times, goals and blocks are made up, like the students. */
   function fresh() {
+    /* signed in to the hub: nothing made up, only Pearson's dates for this course and the tests in the Sheet */
+    if (window.COSMOS_HUB) return { exams: [['Paper 1P', '2027-05-25']].concat(LK_ROUTE === '4PH1' ? [['Paper 2P', '2027-06-18']] : []).filter(function () { return !S.base.exam || new Date(S.base.exam).getFullYear() === 2027; }).map(function (e, i) { return { id: i + 1, sj: 'phys', p: (LK_ROUTE === '4PH1' ? 'Physics ' : 'Science ') + e[0], d: e[1] }; }),
+      free: [[], [], [], [], [], [], []], goals: { phys: 0 }, blocks: [], marks: {}, next: 100, tests: S.base.tests };
     var none = S.id === 'sam';
     return {
       exams: [['bio', 'Science Paper 1B', '2027-05-11'], ['eng', 'English Literature Paper 1', '2027-05-12'], ['maths', 'Maths Paper 1H', '2027-05-14'], ['chem', 'Science Paper 1C', '2027-05-18'], ['hist', 'History Paper 1', '2027-05-20'],
@@ -126,6 +129,20 @@ window.Plan = (function () {
   /** Another topic leaves the test's plan until tomorrow; its own topic goes back to it. */
   function putTopic(t) { var T = NEW && window.TestPlan && TestPlan.current(); if (T) S.mine.away = t === T.topic ? null : { id: T.id, day: iso(midnight()), topic: t }; else S.mine.topic = t; }
   function scored(s) { var x = S.latest(s); return x.state === 'judged' ? x.pct : null; }
+  /** Why exam marks were lost guides the next session (John, 24 Dec; the rules are ours, docs/decisions.md): the newest reason still open, from the last
+      four weeks, or null. Knowledge: learn the key idea, until a later quiz on it gets half right (or, if it is strong already, until the lesson is done).
+      Application: different exam questions on it, until one gets full marks. No stars, grades or difficulty change. The exam pages keep lk-lost
+      (docs/hub.md); each entry says whose it is (who) and when (t). */
+  var LOST = 28;
+  function lost(t) {
+    var l = [], L = S.life(); try { l = JSON.parse(localStorage.getItem('lk-lost')) || []; } catch (e) {}
+    return l.map(function (e) {
+      if (e.who !== S.id || !/^(knowledge|application)$/.test(e.why) || !S.by[e.star] || t && S.by[e.star].t !== t) return null;
+      var rows = S.onStar(e.star), row = rows.filter(function (r) { return r.kind === 'Exam question' && r.part === e.part; }).pop(), at = e.t || row && row.t; if (!at || at < +plus(midnight(), -LOST)) return null;
+      var know = e.why === 'knowledge', over = know ? L[e.star].stage === 3 && S.mine.learned[e.star] > at || rows.some(function (r) { return /^(Star|Lab) check$/.test(r.kind) && r.t > at && r.got / r.of >= S.RULES.open / 100; }) : rows.some(function (r) { return r.kind === 'Exam question' && r.t > at && r.part !== e.part && r.got === r.of; });
+      return over ? null : { star: e.star, know: know, t: at, say: (know && e.by === 'student' ? 'You said you didn\u2019t know this on ' : 'You lost marks on ') + S.date(at) };
+    }).filter(Boolean).sort(function (a, b) { return b.t - a.t; })[0] || null;
+  }
   /** Key ideas to work on, best first, each as the steps it needs: [improve or learn, check], or just a check. */
   function blocksFor(t) {
     var L = S.life(), out = [], seen = {}, here = function (s) { return !seen[s] && (!t || S.by[s].t === t) && !L[s].fading && !(L[s].wait && L[s].stage) && !S.resting(s); };
@@ -133,6 +150,7 @@ window.Plan = (function () {
     function add(s, steps) { if (here(s) && !(strong(s) && steps.some(function (x) { return x.k === 'check'; }))) { seen[s] = 1; out.push(steps); } }
     function study(s) { return [item(S.task('learn', s)), checked(s)]; }
     S.mine.weak.forEach(function (w) { add(w.star, strong(w.star) ? [item(S.improve(w))] : [item(S.improve(w)), checked(w.star)]); });
+    var x = NEW && lost(t); if (x && x.know && here(x.star)) { var l = strong(x.star) ? [item(S.task('learn', x.star))] : S.mine.learned[x.star] > x.t ? [checked(x.star)] : study(x.star); l[0].why = x.say; l[0].lost = 1; add(x.star, l); }
     Object.keys(S.TOPICS).forEach(function (n) { if (!t || t === +n) S.shorts(+n).forEach(function (s) { if (!strong(s)) add(s, [item(S.lesson(s))].concat(S.lesson(s).kind === 'learn' ? checked(s) : [])); }); });     // what a diagnostic test found, in the order its result page gives
     var h = NEW && Run.held(true); if (h && h.star && /^(learn|check)$/.test(h.type)) add(h.star, h.type === 'learn' ? study(h.star) : [checked(h.star)]);     // one left half way stays in the plan
     S.tasks().sort(function (a, b) { return (a.kind === 'learn' ? 0 : 1) - (b.kind === 'learn' ? 0 : 1); }).forEach(function (x) { if (!x.star || !x.run || x.kind === 'review' || x.kind === 'improve' || x.kind === 'held') return; var l = L[x.star]; if (l.stage || l.tries || l.level >= 4) add(x.star, x.kind === 'learn' || l.stage < 2 && (l.stage || l.tries) ? study(x.star) : [item(x)]); });
@@ -164,6 +182,7 @@ window.Plan = (function () {
     function other(tt) { return examStars(tt).filter(function (s) { return !used[s]; })[0]; }
     var rev = room >= 13 && reviews(len < 30 || near && len < 50 ? 1 : len < 50 ? 2 : 3, len < 30 || near || NEW ? t : 0), star = null, i, two;
     if (rev) put(rev);
+    var again = NEW && len >= 30 && lost(t); if (again && !again.know && !used[again.star] && !S.mine.weak.length && test(again.star, 15)) seq[seq.length - 1].why = again.say;     // different exam questions where one was known but not used, once any corrections are done
     if (near) {
       /* close to an exam: go over the weakest idea, then exam questions on it and on others */
       var b = blocksFor(t).filter(function (b) { return b.length > 1; })[0]; if (b && len >= 30 && b[0].m <= 9) { put(b[0]); test(b[0].star, NEW ? 15 : 12); }

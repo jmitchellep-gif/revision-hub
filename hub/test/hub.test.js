@@ -188,6 +188,23 @@ test('a teacher can try out made-up students but never saves as a real one', () 
   assert.equal(save([{ id: id(), t: Date.now(), type: 'profile', target: 5 }], B).saved.length, 1);
   F.sheet('Students').rows.pop();
 });
+test('the planner and half-finished quizzes: one row a student, the newest kept, checked, and never in the log or a teacher page', () => {
+  F.as(A); const L = F.sheet('CosmosLog').rows.length, t = Date.now() - 9000, put = (o, t, s) => save([{ id: id(), t, type: 'kept', keep: s || JSON.stringify(o) }], null), mine = () => J(g.api_start(null)).kept;
+  const val = () => JSON.parse(mine().s).v;
+  assert.deepEqual(mine(), { t: 0, s: '' });
+  assert.equal(put({ topic: 3, plan: { exams: [{ p: '<img src=x>' + 'y'.repeat(200) }] } }, t).saved.length, 1); assert.equal(mine().t, t); assert.ok(!/[<>]/.test(mine().s)); assert.equal(val().plan.exams[0].p.length, 80);
+  put({ topic: 4 }, t + 5000); put({ topic: 5, len: 40 }, t + 1000); assert.deepEqual([val().topic, val().len, !!val().plan], [4, 40, true]);      // an older one from another laptop doesn't win, and other parts stay
+  put({ plan: null }, t + 6000); assert.equal(val().plan, undefined);
+  ['[1]', 'nonsense', '"=1+1"', JSON.stringify({ a: Array(2000).fill('x'.repeat(20)) })].forEach(x => assert.equal(put(null, Date.now(), x).refused.length, 1));
+  F.as(B); put({ topic: 7 }, t); assert.equal(val().topic, 7); F.as(A); F.dropCache(); assert.equal(val().topic, 4);
+  g.api_start(null); assert.equal(val().topic, 4);
+  assert.equal(F.sheet('Planner').rows.length, 3); assert.equal(F.sheet('CosmosLog').rows.length, L);
+  const P = F.sheet('Planner'), was = P.rows; F.dropCache(); Object.defineProperty(P, 'rows', { configurable: true, get() { throw new Error('damaged'); } });      // a damaged tab stops nothing else
+  assert.equal(mine().s, ''); const both = save([{ id: 'kept-with-1', t: Date.now(), type: 'kept', keep: '{"len":20}' }, { id: 'kept-with-2', t, type: 'profile', target: 6 }], null); assert.deepEqual([J(both.saved), J(both.refused)], [['kept-with-2'], ['kept-with-1']]);
+  F.as('teacher@example.test'); g.keepReady(); Object.defineProperty(P, 'rows', { configurable: true, writable: true, value: was }); F.dropCache();
+  F.as('teacher@example.test'); assert.ok(!JSON.stringify(J(g.api_student(A))).includes('"topic":4')); g.keepReady(); F.as(A); assert.equal(val().topic, 4);
+  F.as('teacher@example.test');
+});
 test('Double Award students have 64 stars, Physics 81', () => { const c = J(g.api_class('')); assert.equal(c.students.find(s => s.name.startsWith('Ben')).total, 64); assert.equal(c.students.find(s => s.name.startsWith('Aisha')).total, 81); });
 test('a joined star: results already in the Sheet for S54 count for S52, and so does one sent late by an old page', () => {
   F.as(A); const L = F.sheet('CosmosLog').rows, mine = () => J(g.api_start(null)).results.filter(r => r.star === 'S52' && [x, y].includes(r.id)), x = id(), y = id(), z = id();

@@ -28,7 +28,8 @@ window.HowItWorks = (function () {
         '<h3>Average exam grade</h3><div class="h-cts">' + list('Counts', ['School exams of ' + g + '+\u00a0marks', 'Timed papers and tests of ' + g + '+\u00a0marks'], 'tick') + list('Doesn’t count', ['Single exam questions', 'Untimed or paused papers', 'Papers with under half the marks answered', 'Quizzes and topic reviews'], 'cross') + '</div>' +
         '<h3>Target grade</h3><p>It sets how hard your questions start. It never changes your marks.</p>' +
         '<h3>Exam time</h3><p>' + R.paper.mins + ' minutes for ' + R.paper.marks + ' marks, plus ' + (S.extra() ? 'your ' + S.extra() + '%' : 'any') + ' extra time' + '</p>' +
-        '<h3>Exam questions on Home</h3><p>A bar appears from ' + Dash.NEED + ' marks.</p></section></div></main>';
+        '<h3>Exam questions on Home</h3><p>A bar appears from ' + Dash.NEED + ' marks.</p>' +
+        '<h3>Reasons for lost marks</h3><p>Knowledge: Home suggests learning that key idea. Application: Home suggests different exam questions on it, from the next day. Your marks don’t change.</p></section></div></main>';
   }
   /** Bring one part into view on a phone, where the two are one above the other. */
   function show(part) { var e = document.getElementById('how-' + part); if (!e) return; if (innerWidth <= 900) e.scrollIntoView(); e.querySelector('h2').focus({ preventScroll: true }); }

@@ -1753,38 +1753,11 @@ function frame(t){
   requestAnimationFrame(frame);
 }
 
-/* ===== v37: Suggest a change (core/shell) =====
-   Students and colleagues can suggest a correction, a new question or an improvement. A suggestion is kept in this browser
-   (core/storage) and leaves it only in a CSV someone downloads. Nothing changes a lab until John approves it on the hub's review page. */
-const SUGKINDS = ['Correction', 'New question', 'Improvement'];
-/* where the student is now, in words, so John can find the place */
-function sugWhere(){ const s = app.sim; if(!s) return '';
-  if(app.mode === 'check'){ const c = typeof CHK !== 'undefined' && CHK[s.id], q = c && c.set && c.set[c.i];
-    return c && q ? `Check (${c.lvl === 'easy' ? 'Easier' : 'Standard'}), question ${c.i + 1}${q.code ? ' (' + q.code + ')' : ''}` : 'Check'; }
-  if(app.mode === 'learn'){ const L = typeof LRN !== 'undefined' && LRN[s.id]; return L && L.i != null ? `Learn${L.lvl === 'easy' ? ' (Easier)' : ''}, step ${L.i + 1}` : 'Learn'; }
-  return 'Explore'; }
-const sugLink = () => `<button class="sugl" data-sug type="button">Suggest a change…</button>`;
-function suggestBox(){ const where = sugWhere(), part = app.sim ? app.sim.id : '', partName = app.sim ? app.sim.name || part : '';
-  let kind = SUGKINDS[0];
-  openModal(`${modalHead('Suggest a change')}
-    <p class="note">${partName}${where ? ': ' + where : ''}</p>
-    <div class="seg sugkind" role="group" aria-label="Kind of suggestion">${SUGKINDS.map((k, i) => `<button type="button" data-k="${k}" aria-pressed="${!i}">${k}</button>`).join('')}</div>
-    <label class="sugtext"><span>What should change?</span><textarea id="sugText" maxlength="1000" rows="4"></textarea></label>
-    <p class="note">Your teacher reads every suggestion. Nothing in the lab changes until it is checked.</p>
-    <div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" id="sugGo" disabled>Save suggestion</button></div>`, 'sm sug');
-  const t = $('#sugText'), go = $('#sugGo'); setTimeout(() => t.focus(), 0);
-  t.oninput = () => { go.disabled = !t.value.trim(); };
-  for(const b of document.querySelectorAll('.sugkind [data-k]')) b.onclick = () => { kind = b.dataset.k; for(const x of document.querySelectorAll('.sugkind [data-k]')) x.setAttribute('aria-pressed', String(x === b)); };
-  go.onclick = () => { const text = t.value.trim(); if(!text) return; Storage.saveSuggestion({text, kind, part, where}); sugThanks(); };
-}
-function sugThanks(){ const n = Storage.suggestions().length;
-  openModal(`${modalHead('Thank you')}
-    <p>Your suggestion is saved on this computer.</p>
-    <p class="note">To send it, download the suggestions file and give it to your teacher. ${n === 1 ? 'There is 1 suggestion' : `There are ${n} suggestions`} on this computer.</p>
-    <div class="acts"><button class="btn" id="sugCsv">${ic('download')}Download suggestions (CSV)</button><button class="btn primary" data-close>Done</button></div>`, 'sm');
-}
+/* ===== Feedback: the link that opens the website's one Feedback box (John, 24 Dec; it replaces the lab's own "Suggest a change"). core/feedback-here.js says what is on screen.
+   Suggestions saved before that can still be downloaded from the score page ===== */
+const sugLink = () => `<button class="sugl" data-feedback type="button">Feedback</button>`;
 function sugDownload(){ Storage.download('physics-labs-suggestions.csv', Storage.suggestionsCsv(Storage.suggestions())); }
-document.addEventListener('click', e => { if(e.target.closest('[data-sug]')){ e.preventDefault(); e.stopPropagation(); suggestBox(); } else if(e.target.closest('#sugCsv')) sugDownload(); }, true);
+document.addEventListener('click', e => { if(e.target.closest('#sugCsv')) sugDownload(); }, true);
 { const st = document.createElement('style'); st.textContent = `.sugl{background:none;border:0;padding:6px 2px;color:var(--link);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .sugl:hover{color:var(--text)}
 .modal .box.sug{width:min(560px,100%)}
@@ -8610,6 +8583,7 @@ function cosmosLinks(){
 <script src="radioactivity/phone.js"></script>
 <script src="core/phone.js"></script>
 <script src="core/equations.js"></script>
+<script src="../feedback.js"></script><script src="core/feedback-here.js"></script>
 <script src="core/back.js" data-topic="radioactivity" data-name="Radioactivity"></script>
 </body>
 </html>

@@ -24,6 +24,7 @@
 | F8 | The right answer to a challenge is not at the end of a slider; there is room to miss both ways | 23 Dec | |
 | F9 | If changing a setting restarts a run, that is obvious. In the labs the settings are put away during a run, with Reset in their place | 23 Dec | |
 | F10 | Things in one picture share one viewpoint and one style: no counter seen at an angle on a bench seen side on, no grey shaded parts beside flat outlined ones | 24 Dec |
+| F11 | A name in a moving picture never vanishes in one place and comes back in another (Amplitude and Wavelength on Wave basics). It stays still, rides on what it names, or fades | 24 Dec |
 
 ## Text and working
 
@@ -98,6 +99,7 @@
 | P21 | Right and wrong are shown plainly: a tick on bright green, a cross on red, each with a tinted fill. No warning sign or "!" on a wrong answer ("If they get it wrong, they just get it wrong. We don't need a hazard symbol"). One shared pair for quizzes, exam questions and skills: `--ans-right` and `--ans-wrong` in tokens.css | 24 Dec | |
 | P22 | Everything a student does on the site has an outcome: a quiz always moves key ideas on, and its button says how many. ("There's no point just doing it... everything should have some sort of an outcome") | 24 Dec | |
 | P23 | Working pages are not all dark ("it's all very dark"): what students read sits on white panels, as on the student dashboard John approved (dark top bar, sky behind, light panels) | 24 Dec | |
+| P24 | A map of a topic is a real mind map: pictures, thick branches from the middle, and lines with words that say how one idea affects another. Boxes of facts with "token" lines are just notes. The notes show beside the map, without clicking on and off: pointing shows them, pressing keeps them (`mockups/student/mind-map.js`). Later round for Forces: speed's effect on stopping distances and friction's effect on braking have no line yet; "think" and "brake" shorten the exam terms; at 1180 wide, notes diagrams' words show at about 13 px and the longest equations are made smaller to stay on one line; the open tools drawer covers the notes | 24 Dec | |
 
 ## Galaxy, ship and rewards
 

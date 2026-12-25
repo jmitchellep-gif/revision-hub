@@ -375,7 +375,8 @@ function markingHTML(p, st, after){
   }).join("") + '</ol>';
   if (g && (p.accepted.length || p.rejected.length)) h += '<div class="acc">' + (p.accepted.length ? '<p><b>Also accepted:</b> ' + p.accepted.map(rich).join("; ") + '</p>' : '') + (p.rejected.length ? '<p><b>Not accepted:</b> ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div>';
   if (g && p.er.errors.length) h += '<div class="didyou"><div class="k">Did you…?</div><ul>' + p.er.errors.map(function(e){ return '<li>' + rich(e) + '</li>'; }).join("") + '</ul><p class="small">Common slips from the examiners\' report.</p></div>';
-  h += '<div class="mfoot' + (st.sure && !st.done ? ' asking' : '') + '"><span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</span>' +
+  // a single question's reason sits in the pinned bar, so it is seen beside Next question (the overnight check, 24 Dec)
+  h += '<div class="mfoot' + (st.sure && !st.done ? ' asking' : '') + (st.done && st.whyRow ? ' haswhy' : '') + '">' + (st.done && st.whyRow ? st.whyRow : '') + '<span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</span>' +
     (st.done ? (after || '') : st.sure ? '' : '<button class="btn done" data-done>Done</button>') +
     // Full marks claimed on a calculation whose final answer didn't match: ask once (John, 21 Dec), inside the pinned bar so it's in view
     (st.sure && !st.done ? '<div class="sure"><p>Give yourself full marks anyway?</p>' +
@@ -423,7 +424,7 @@ function renderPart(s, pid){
     var ok = st.pick === p.key;
     right = '<section class="box qbox abox fitbox" data-cmd="' + esc(String(p.cmd || "").split(" ")[0]) + '">' + ask + answerHTML(p, st, st.committed);
     right += '<div class="acts">' + (st.committed ? afterBtns(s, nx, run) : '<button class="btn main" data-commit' + (st.pick ? "" : " disabled") + '>Check</button>') + '</div></section>';
-    if (st.committed){ var ex = examinerHTML(p); left = '<div class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time") + '</div>' + progressHTML(s, st) + left + (ex ? '<div class="mine">' + ex + '</div>' : ''); }
+    if (st.committed){ var ex = examinerHTML(p); left = '<div class="verdict ' + (ok ? "ok" : "no") + '">' + ic(ok ? "tick" : "cross") + (ok ? "Right" : "Not this time") + '</div>' + progressHTML(s, st) + partWhyHTML(p, s, st) + left + (ex ? '<div class="mine">' + ex + '</div>' : ''); }
   } else if (!st.committed){
     right = '<section class="box qbox abox fitbox" data-cmd="' + esc(String(p.cmd || "").split(" ")[0]) + '">' + ask + answerHTML(p, st, false) + '<div class="acts"><button class="btn main" data-commit>' + (onPaper(p) ? "I've drawn it on paper" : "Commit answer") + '</button>' +
       (onPaper(p) ? '' : '<span class="small">You can\'t change your answer after this.</span>') + '</div></section>';
@@ -431,6 +432,7 @@ function renderPart(s, pid){
     left += ask + '<div class="mine"><div class="plab">Your answer</div>' + answerHTML(p, st, true) + '</div>';
     if (st.auto) right += '<section class="box result ok"><h2>' + ic("tick") + 'Right: full marks</h2>' + examinerHTML(p) + '</section>';
     if (fin) right += progressHTML(s, st);
+    st.whyRow = partWhyHTML(p, s, st);
     right += '<section class="box marking">' + markingHTML(p, st, fin ? afterBtns(s, nx, run) : "") + '</section>';
     if (st.done && !st.auto) right += '<section class="box">' + examinerHTML(p) + '<h2 class="fixh">' + ic("fix") + 'Fix it</h2><p>Rewrite your answer using the points you missed. This doesn\'t change your mark.</p>' +
         '<textarea class="ans" data-fix rows="4" aria-label="Your improved answer">' + esc(st.fix) + '</textarea>' +
@@ -722,6 +724,10 @@ function progressHTML(s, st){
   return '<p class="prog">' + ic(st.now.icon || "star") + '<span>' + esc(s.name) + ': ' + (up ? esc(st.was.word) + ' → <b>' + esc(st.now.word) + '</b>' : '<b>' + esc(st.now.word) + '</b>') +
     (st.now.due ? ' · next review ' + esc(st.now.due) : '') + '</span></p>';
 }
+// one exam question marked: its reason worked out and saved (or an old one cleared once it is answered right)
+function partWhy(p, s, st){ if (lostMarks(p, st.pick, st.ticks, st.done || st.committed && p.opts.length, false)) lostPut([{part: p.id, star: s.id, why: siteWhy(p, st.pick, st.fin), by: "site"}]);
+  else if (lostOf(p.id)) lostPut([{part: p.id, star: s.id, why: "", by: "site"}]); }
+function partWhyHTML(p, s, st){ if (!lostMarks(p, st.pick, st.ticks, st.done || st.committed && p.opts.length, false)) return ""; var x = lostOf(p.id); return whyHTML(p.id, x ? x.why : "", null, s.id); }
 function partClick(e, s, pid){
   var p = partsOf(s.id).filter(function(x){ return x.id === pid; })[0], st = exState(pid), t;
   if ((t = e.target.closest("[data-pick]"))){ st.pick = t.dataset.pick; renderPart(s, pid); return; }
@@ -732,6 +738,7 @@ function partClick(e, s, pid){
       saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: p.marks, of: p.marks, date: today(), auto: true, ans: ansOf(p, null, st.fin)});
     }
     if (p.opts.length){ var ok = st.pick === p.key; saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: ok ? p.marks : 0, of: p.marks, date: today(), auto: true, ans: ansOf(p, st.pick)}); }
+    if (p.opts.length || st.auto) partWhy(p, s, st);
     renderPart(s, pid); return;
   }
   if (e.target.closest("[data-guided]")){ setGuided(!getGuided()); renderPart(s, pid); return; }
@@ -740,7 +747,7 @@ function partClick(e, s, pid){
   if ((t = e.target.closest("[data-done]")) && !t.hasAttribute("data-sure") && p.ans && marksFor(p, st.ticks) === p.marks){ st.sure = true; renderPart(s, pid); return; }
   if (e.target.closest("[data-done]")){
     st.done = true; var got = marksFor(p, st.ticks);
-    saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: got, of: p.marks, date: today(), auto: false, ans: ansOf(p, st.pick, st.fin)}); renderPart(s, pid); return;
+    saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: got, of: p.marks, date: today(), auto: false, ans: ansOf(p, st.pick, st.fin)}); partWhy(p, s, st); renderPart(s, pid); return;
   }
   if (e.target.closest("[data-savefix]")){ st.fixSaved = true; var el = $("#fixsaved"); if (el) el.textContent = "Saved."; return; }
 }
@@ -828,6 +835,8 @@ function bItemHTML(b, k, lock){
       (b.blank || (b.auto && !String(b.ans || "").trim() && !String(b.fin || "").trim()) ? '<p class="fb">Not answered</p>' : b.auto ? '<p class="fb ok">' + ic("tick") + 'Right: full marks</p>' : '') +
       '<div class="marking">' + markingHTML(p, b).replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-guided/g, "data-guided-r") + '</div>';
   }
+  // a written part: shown while it is marked, so it is seen before Done moves on (the review, 24 Dec)
+  if (lock && !b.blank && !b.auto && (p.opts.length ? bLost(b) : marksFor(p, b.ticks || {}) < p.marks)) h += whyHTML(p.id, bWhy(b), k, p.star);
   return h + '</div></div>';
 }
 function timerBar(){
@@ -964,6 +973,7 @@ function reviewClick(e){
   if (e.target.closest("[data-totop]")){ window.scrollTo({top: 0, behavior: "smooth"}); return; }
   if (e.target.closest("[data-guided-r]")){ setGuided(!getGuided()); keepScroll(renderReviewResults); return; }
   if (e.target.closest("[data-rsave]") && !RV.saved){
+    lostSaveAll();
     if (RV.kind === "paper") savePaper();
     else { var by = reviewScore(); S.forEach(function(s){ if (by[s.id].of) saveResult({star: s.id, kind: "Topic review", got: by[s.id].got, of: by[s.id].of, date: today()}); }); }
     RV.saved = true; keepScroll(renderReviewResults); return;
@@ -1109,7 +1119,7 @@ function renderPaperResults(got, of, open){
           : nog ? '<p class="saved">' + ic("tick") + 'Saved</p>' : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
             '<p class="saved">' + ic("tick") + 'Saved</p>') +
     '</section>' + paperBody(true) + endBox(open, none ? 'Nothing answered' : '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
-  if (!open && !RV.saved){ if (!none) savePaper(); RV.saved = true; keepPaper(); }
+  if (!open && !RV.saved){ if (!none){ savePaper(); lostSaveAll(); } RV.saved = true; keepPaper(); }
   $("#main").innerHTML = h;
 }
 // a finished paper, saved as the hub reads it (agreed with the hub thread, 23 Dec): ordinary "Topic review" rows, one
@@ -1122,7 +1132,54 @@ function ansOf(p, pick, fin){
   var f = String(fin || "").trim();   // the hub keeps only short answers with a digit and at most 5 letters
   return f && f.length <= 24 && /\d/.test(f) && (f.match(/[a-z]/gi) || []).length <= 5 ? f : undefined;
 }
-function paperPart(){ return "Paper " + RV.id + " " + (RV.everOff ? "untimed" : RV.everPaused ? "paused" : "timed") + (RV.over && !RV.everOff ? " late" : ""); }
+// " few": under half the marks answered, so it has no grade and doesn't count in the average (agreed with the hub thread, 24 Dec)
+/* ---------- Why marks were lost (John, 24 Dec) ----------
+   Three reasons, Knowledge, Application and Exam technique, once for each exam part that lost marks. The website works it
+   out wherever the answer shows it ("if we're able to do it, we should"): a wrong option tagged with its cause
+   (data/exam/causes.json), or the right number spoilt by rounding (Exam technique). Otherwise the three
+   buttons wait, and leaving them is the skip. The student can change or clear any reason. Saved in lk-lost
+   ([{part, star, why, by, fix}], docs/hub.md); a paper's are written in one go when its marking is finished. */
+var WHY = [["knowledge", "Knowledge", "I didn't know or remember the physics"], ["application", "Application", "I knew it but couldn't use it in this question"], ["technique", "Exam technique", "How I answered: the question, units, rounding or working"]];
+function lostAll(){ try { return JSON.parse(localStorage.getItem("lk-lost")) || []; } catch (e) { return []; } }
+function lostOf(pid){ var w = whoNow(); return lostAll().filter(function(x){ return x.part === pid && (!x.who || !w || x.who === w); })[0] || null; }
+// one write for any number of parts, keeping every other entry (and each part's correction note)
+function lostPut(list){ if (!list.length) return; var all = lostAll(), at = {};
+  var me = whoNow(); all.forEach(function(x, i){ if (!x.who || !me || x.who === me) at[x.part] = i; });
+  var now = Date.now(), who = whoNow();
+  // t: when this reason was first given (kept while it stays the same); who: the student, so demo students never mix
+  list.forEach(function(x){ var e = {part: x.part, star: x.star, why: x.why || "", by: x.by === "student" ? "student" : "site", t: now, who: who};
+    if (at[x.part] != null){ var o = all[at[x.part]]; if (o.fix) e.fix = o.fix; if (o.why === e.why && o.t) e.t = o.t; all[at[x.part]] = e; } else { at[x.part] = all.length; all.push(e); } });
+  try { localStorage.setItem("lk-lost", JSON.stringify(all)); } catch (e) {} }
+// the right number spoilt by rounding: within 1% of a listed value
+function numSlip(p, t){ var v = parseNum(t); if (v == null || !p.ans || finalRight(p, t)) return false;
+  if (!unitOk(p, t) || p.ans.pos && /^\s*\(?\s*[-−–]/.test(String(t))) return false;   // a unit spelt another way, or a sign: not worked out (the review, 24 Dec)
+  return (p.ans.v || []).some(function(a){ var av = parseFloat(a); return Math.abs(v - av) <= Math.abs(av) * 0.01; }); }
+function siteWhy(p, pick, fin){
+  if (p.opts.length) return pick && pick !== p.key && p.cause && p.cause[pick] || "";
+  return p.ans && String(fin || "").trim() && numSlip(p, fin) ? "technique" : "";
+}
+// marks lost on a part once it is marked (a blank part has no reason to give)
+function lostMarks(p, pick, ticks, done, blank){ if (blank) return false; return p.opts.length ? !!pick && pick !== p.key : done && marksFor(p, ticks || {}) < p.marks; }
+function whyHTML(pid, why, k, star){
+  return '<div class="why" data-whyfor="' + esc(pid) + '" data-star="' + esc(star || "") + '"' + (k != null ? ' data-whyk="' + k + '"' : '') + '><span class="wl">Reason for lost marks</span><div class="ltseg whyseg" role="group" aria-label="Reason for lost marks">' +
+    WHY.map(function(w){ return '<button type="button" data-why="' + w[0] + '" title="' + esc(w[2]) + '" aria-pressed="' + (why === w[0]) + '">' + w[1] + '</button>'; }).join("") + '</div></div>'; }
+// a paper or review part: the student's own choice, else what the website works out
+function bWhy(b){ if (RV && RV.lostSaved){ var x = lostOf(b.part.id); if (x) return x.why || ""; } return b.wby ? b.why || "" : siteWhy(b.part, b.pick, b.fin); }
+function bLost(b){ return lostMarks(b.part, b.pick, b.ticks, b.done || b.auto, b.blank); }
+function marksOpen(){ return RV.B.some(function(b){ return !b.done && !b.auto && !b.part.opts.length; }); }
+// a finished paper or review: every part's reason in one write; parts answered right this time clear an old reason
+function lostSaveAll(){ var l = []; RV.B.forEach(function(b){ var p = b.part;
+  if (bLost(b)) l.push({part: p.id, star: p.star, why: bWhy(b), by: b.wby ? "student" : "site"});
+  else if (!b.blank && (b.pick || b.done || b.auto) && lostOf(p.id)) l.push({part: p.id, star: p.star, why: "", by: "site"}); });   // only an answer marked right clears an old reason
+  lostPut(l); RV.lostSaved = true; }
+document.addEventListener("click", function(e){ var t = e.target.closest("[data-why]"); if (!t) return; var box = t.closest("[data-whyfor]"); if (!box) return;
+  var on = t.getAttribute("aria-pressed") === "true", why = on ? "" : t.dataset.why, pid = box.dataset.whyfor;
+  box.querySelectorAll("[data-why]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === t && !on)); });
+  if (box.dataset.whyk != null && RV){ var b = RV.B[+box.dataset.whyk]; b.why = why; b.wby = true; keepPaper();
+    if (RV.lostSaved) lostPut([{part: b.part.id, star: b.part.star, why: why, by: "student"}]); return; }
+  var x = lostOf(pid); lostPut([{part: pid, star: x ? x.star : (box.dataset.star || ""), why: why, by: "student"}]); });
+function paperPart(){ var of = RV.B.reduce(function(n, b){ return n + b.part.marks; }, 0);
+  return "Paper " + RV.id + " " + (RV.everOff ? "untimed" : RV.everPaused ? "paused" : "timed") + (RV.over && !RV.everOff ? " late" : "") + (tooFew(of) ? " few" : ""); }
 function savePaper(){
   var t = Date.now(), part = paperPart(), by = {}, got = 0, of = 0;
   RV.B.forEach(function(b){ var p = b.part, auto = !!(p.opts.length || b.auto), r = by[p.star] = by[p.star] || {a: [0, 0, []], s: [0, 0, []]}, x = auto ? r.a : r.s;
@@ -1145,13 +1202,13 @@ var VKEY = "lk-review-now-" + SLUG, RVF = ["started", "endAt", "pauseMs", "pause
 function keepReview(){ try {
   if (!RV.started || RV.saved){ sessionStorage.removeItem(VKEY); return; }
   var k = {total: RV.total, mins: RV.mins, A: RV.A.map(function(a){ return [a.item.id, a.vi, a.order, a.resp, a.star]; }),
-    B: RV.B.map(function(b){ return [b.part.id, b.ans, b.fin, b.pick, b.ticks, b.done, b.auto]; })};
+    B: RV.B.map(function(b){ return [b.part.id, b.ans, b.fin, b.pick, b.ticks, b.done, b.auto, b.why || "", !!b.wby, !!b.blank]; })};
   RVF.forEach(function(f){ k[f] = RV[f]; }); sessionStorage.setItem(VKEY, JSON.stringify(k)); } catch (e) {} }
 function resumeReview(){ try { var k = JSON.parse(sessionStorage.getItem(VKEY)); if (!k) return null;
   var items = {}, parts = {}; Q.items.forEach(function(it){ items[it.id] = it; }); S.forEach(function(st){ partsOf(st.id).forEach(function(p){ parts[p.id] = p; }); });
   var r = {A: [], B: [], total: k.total, mins: k.mins, timer: null};
   k.A.forEach(function(a){ if (items[a[0]]) r.A.push({item: items[a[0]], vi: a[1], order: a[2], resp: a[3], star: a[4]}); });
-  k.B.forEach(function(b){ if (parts[b[0]]) r.B.push({part: parts[b[0]], ans: b[1] || "", fin: b[2] || "", pick: b[3] || null, ticks: b[4] || {}, done: !!b[5], auto: !!b[6]}); });
+  k.B.forEach(function(b){ if (parts[b[0]]) r.B.push({part: parts[b[0]], ans: b[1] || "", fin: b[2] || "", pick: b[3] || null, ticks: b[4] || {}, done: !!b[5], auto: !!b[6], why: b[7] || "", wby: !!b[8], blank: !!b[9]}); });
   if (r.A.length !== k.A.length || r.B.length !== k.B.length) return null;
   RVF.forEach(function(f){ r[f] = k[f]; });
   if (r.submitted) r.A.forEach(function(a){ a.res = a.resp == null || a.resp === "" ? {ok: false, why: ""} : M.markItem(a.item, a.vi, a.resp); });
@@ -1163,10 +1220,10 @@ function keepPaper(){ if (!RV || RV.viewOnly) return; if (RV.kind !== "paper"){ 
   openList(function(l){ return [{key: PKEY, id: RV.id, name: RV.title, href: location.pathname + location.search + (location.hash || "#paper"), who: whoNow(), started: RV.started, paused: !!RV.paused, marking: !!RV.submitted}].concat(l); });
   localStorage.setItem(PKEY, JSON.stringify(paperRec())); } catch (e) {} }
 function paperRec(){ return {id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took, y: RV.y,
-    b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick, b.ticks, b.done, b.auto]; })}; }
+    b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick, b.ticks, b.done, b.auto, b.why || "", !!b.wby, !!b.blank]; })}; }
 function resumePaper(key){ try { var k = JSON.parse(key ? localStorage.getItem(key) : localStorage.getItem(PKEY) || sessionStorage.getItem(PKEY)); if (!k || !paperDef() || k.id !== paperDef().id) return null;
   var r = buildPaper(); ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took", "y"].forEach(function(f){ r[f] = k[f]; });
-  r.B.forEach(function(b, i){ var v = k.b[i] || []; b.ans = v[0] || ""; b.fin = v[1] || ""; b.pick = v[2] || null; b.ticks = v[3] || {}; b.done = !!v[4]; b.auto = !!v[5]; }); return r; } catch (e) { return null; } }
+  r.B.forEach(function(b, i){ var v = k.b[i] || []; b.ans = v[0] || ""; b.fin = v[1] || ""; b.pick = v[2] || null; b.ticks = v[3] || {}; b.done = !!v[4]; b.auto = !!v[5]; b.why = v[6] || ""; b.wby = !!v[7]; b.blank = !!v[8]; }); return r; } catch (e) { return null; } }
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); keepPaper(); }
 window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.matches && e.target.matches("[data-atext],[data-anum]")) e.preventDefault(); });
@@ -1458,7 +1515,7 @@ window.COSMOS_VIEWS = {
       renderNav(h); if (h === "sheet") renderSheet(); else renderPrint(h === "scheme"); return true; }
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
     if (h === "marked"){ if (!paperDef()) return false; var done = resumePaper(PKEY + "-done");   // the last marked sitting
-      if (!done){ location.replace("#paper"); return true; } renderNav("paper"); done.saved = done.viewOnly = true; RV = done; renderReviewResults(); return true; }
+      if (!done){ location.replace("#paper"); return true; } renderNav("paper"); done.saved = done.viewOnly = done.lostSaved = true; RV = done; renderReviewResults(); return true; }
     if (h === "paper"){ if (!paperDef()) return false; renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted){ renderReviewTest(); if (RV.y) setTimeout(function(){ window.scrollTo(0, RV.y); }, 60); } else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
     if (h === "review"){ RV = RVS.review || (RVS.review = resumeReview()) || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted && !RV.saved) renderReviewResults(); else renderReviewIntro(); return true; }
     if (!/^S\d+\/exam\/./.test(h)) try { sessionStorage.removeItem(RUNKEY); } catch (e) {}   // a run ends when the student leaves its questions

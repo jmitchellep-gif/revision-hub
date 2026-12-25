@@ -4,7 +4,7 @@
    Every scene is a stand-in until ChatGPT draws it (docs/IMAGES-TO-REPLACE.md). ===== */
 I.wrk = '<path d="M3 18h18M4 9h8v9H4zM12 13h8M17 10l3 3-3 3"/>';
 const WK = {fr:{rough:60, ice:0}, way:{lift:['Lift it', 50, 'Up', 'Up 1.5 m', 1.5], carry:['Carry it', 50, 'Up', 'Along 10 m', 0], hold:['Hold it', 50, 'Up', 'None', 0]}};
-const wkF = L => Math.round(200/L + 10), wkN = v => wvN(+(+v).toFixed(2));
+const wkF = L => Math.round(200/L + 10);
 /* a crate pulled along a floor, in a space 420 by 200. o: {F, d, fl, hide} */
 function wkPull(r, o){ enFit(r, 420, 200, (X0, X1, Y0, Y1) => { const ice = o.fl === 'ice'; ctx.fillStyle = ice ? '#28536e' : '#213d50'; ctx.fillRect(X0, Y0, X1 - X0, Y1 - Y0); ctx.fillStyle = ice ? '#cfeaf5' : '#8a5a36'; ctx.fillRect(X0, 130, X1 - X0, Y1 - 130); if(!ice) for(let x = X0 - 10; x < X1; x += 13) wvLine([[x, 130], [x + 6, 136]], '#5f3c22', 2); wvLine([[X0, 130], [X1, 130]], LT.ink, 2.6); }, z => {
   const X = 122, x = X + 15.5*o.d, len = 20 + o.F*.36, ice = o.fl === 'ice', dk = ice ? '#14303f' : '#fff'; ctx.globalAlpha = .28; rr(X - 30, 84, 60, 46, 4); stShape(LT.cream); ctx.globalAlpha = 1; rr(x - 30, 84, 60, 46, 4); stShape(LT.cream, 2.6); wvLine([[x - 28, 86], [x + 28, 128]], LT.shade, 4); wvLine([[x + 28, 86], [x - 28, 128]], LT.shade, 4); rr(x - 30, 84, 60, 46, 4); ctx.strokeStyle = LT.ink; ctx.lineWidth = 2.6; ctx.stroke();
@@ -20,8 +20,6 @@ function wkRamp(r, L, o = {}){ enFit(r, 460, 220, (X0, X1, Y0, Y1) => { ctx.fill
   const u = 44, top = 182 - u, xr = 385, b = Math.sqrt(L*L - 1)*u, xl = xr - b, a = Math.atan2(182 - top, b), F = wkF(L); rr(xr, top, 70, 182 - top, 2); stShape(LT.metal); ctx.beginPath(); ctx.moveTo(xl, 182); ctx.lineTo(xr, top); ctx.lineTo(xr, 182); ctx.closePath(); stShape(LT.cream, 2.6);
   const q = o.at == null ? .45 : o.at; ctx.save(); ctx.translate(xl + b*q, 182 - (182 - top)*q); ctx.rotate(-a); for(const d of [-15, 15]) dot(d, -6, 6, LT.dark, LT.ink, 2); rr(-26, -38, 52, 27, 4); stShape(LT.amber, 2.4); fArrow(28, -24, 28 + 16 + F*.42, -24, C.yellow, {lw:5, h:13}); ctx.restore(); const mx = xl + b*q, my = 182 - (182 - top)*q; if(o.F !== false) enTxt(`Pull ${F} N`, mx + 8, my - 60, z, {align:'right', color:C.yellow});
   enTxt(`Ramp ${L.toFixed(1)} m long`, Math.min((xl + xr)/2 + 10, 356), 201, z, {align:'center', color:'#9fd4f5'}); wvArrow2(xl, 188, xr, 188, 'rgba(0,0,0,0)'); wvArrow2(421, top + 2, 421, 181, '#14303f'); enTxt('1.0 m', 421, top - 12, z, {align:'center'}); }); }
-/* rows of name and value down a panel */
-function enRows(b, L){ const n = L.length; L.forEach(([t, v, c, big], i) => { const y = b.y + 26 + (b.h - 26)*(i + .5)/n; txt(t, b.x + b.w/2, y - (big ? 21 : 13), {size:15, w:700, align:'center', color:'#c3d3da'}); txt(v, b.x + b.w/2, y + 12, {size:big ? 30 : 20, w:800, align:'center', color:c}); if(i) wvLine([[b.x + 18, y - (b.h - 26)/n/2], [b.x + b.w - 18, y - (b.h - 26)/n/2]], 'rgba(159,195,208,.25)', 1); }); }
 
 eSec({
   id:'wrk', name:'Work done', icon:'wrk', grp:'Energy', noPlay:true, max:7, backTo:'Back to the ramp',

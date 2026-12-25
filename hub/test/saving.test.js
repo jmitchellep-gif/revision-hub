@@ -55,8 +55,8 @@ const { chromium } = require('playwright'), assert = require('assert');
   assert.equal((await saved()).waiting, 0); assert.equal((await rows()).filter(x => x.star === 'S53').length, 1); ok('a result made while offline is saved once when the connection returns');
 
   r = await step('unknown kind', () => add('rad', 'S52', 'Something new', {})); assert.equal(r.length, 0); assert.equal((await saved()).refused, 1);
-  await f().goto(S + 'hub/home.html'); await W(1200); assert.match(await f().innerText('.saved'), /1 result not saved/); await p.screenshot({ path: '/tmp/refused.png' });
-  await p.reload(); await W(3500); assert.match(await f().innerText('.saved'), /1 result not saved/); ok('a refused result is kept, and Home says it is not saved, also after signing in again');
+  await f().goto(S + 'mockups/student/dashboard.html'); await W(2000); assert.match(await f().innerText('.h-sv'), /1 not saved/); await p.screenshot({ path: '/tmp/refused.png' });
+  await p.reload(); await W(3500); assert.match(await f().innerText('.h-sv'), /1 not saved/); ok('a refused result is kept, and Home says it is not saved, also after signing in again');
 
   // the website started again: it must get what was saved since the page opened
   await f().goto(S + 'hub/start.html'); await W(2500);
@@ -65,7 +65,7 @@ const { chromium } = require('playwright'), assert = require('assert');
   // two tabs, both offline, one student
   const p2 = await p.context().newPage(); p2.on('pageerror', e => errs.push(e.message)); await p2.goto(S + 'hub/demo.html?as=isla.test@example.test'); await p2.waitForTimeout(2500);
   const f2 = () => p2.frame({ name: 'cosmos-frame' }), put = (fr, star) => fr.evaluate(x => { const k = 'lk-rad-results', a = JSON.parse(localStorage.getItem(k) || '[]'); a.push({ star: x, kind: 'Star check', got: 3, of: 4, auto: true }); localStorage.setItem(k, JSON.stringify(a)); }, star);
-  await f().goto(S + 'hub/home.html'); await W(800); for (const t of [p, p2]) await t.evaluate(() => { FakeGoogle.offline = true; });
+  await f().goto(S + 'mockups/student/dashboard.html'); await W(1500); for (const t of [p, p2]) await t.evaluate(() => { FakeGoogle.offline = true; });
   for (let i = 0; i < 8; i++) { await Promise.all([put(f(), 'S58'), put(f2(), 'S56')]); }
   await W(500);      // one tab's writes take a moment to show in the other
   assert.equal((await saved()).waiting, 16); await p.evaluate(() => { FakeGoogle.offline = false; }); await W(20000); await p2.evaluate(() => { FakeGoogle.offline = false; }); await W(30000);

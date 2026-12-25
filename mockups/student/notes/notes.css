@@ -1,7 +1,7 @@
 /* A topic's notes on one page: definitions and formulae first, then a section per star. Prints on A4. */
 @page{size:A4;margin:9mm 11mm}
 *{box-sizing:border-box}
-:root{background:var(--lt-page);color-scheme:light}.tn-eq1,.work span{white-space:nowrap}body{margin:0;background:var(--lt-page);color:var(--lt-ink);font:17px/1.5 var(--font-body)}
+:root{background:var(--lt-page);color-scheme:light}.tn-eq1,.work span{white-space:nowrap}body{margin:0;background:var(--lt-page)}body,.inside{color:var(--lt-ink);font:17px/1.5 var(--font-body)}
 main{max-width:1080px;margin:0 auto;padding:28px 24px 56px}
 h1,h2,h3{font-family:var(--font-head);line-height:1.2;margin:0;text-wrap:balance}
 h1{font-size:38px;font-weight:700;margin-bottom:18px}
@@ -36,7 +36,7 @@ figure{margin:0 0 14px}figure svg{display:block;width:100%;height:auto}figcaptio
  .fx span{font-size:16px}.fx i{display:block;margin:0}.tn-dec,.tn-dec tbody{display:block}.tn-dec tr:first-child{display:none}.tn-dec tr{display:grid;grid-template-columns:74px minmax(0,1fr);border-bottom:1px solid var(--lt-line);padding:8px 0}.tn-dec td,.tn-dec th{border:0;padding:3px 0}.tn-dec td:nth-child(n+3){grid-column:1/-1}.tn-dec td:nth-child(4)::before{content:"Mass number "}.tn-dec td:nth-child(5)::before{content:"Atomic number "}}
 @media screen and (max-width:400px){section{padding-inline:12px}.fx span{letter-spacing:-.02em}.work{font-size:16px;column-gap:6px}}
 @media screen and (max-width:380px){.fx span{font-size:15px;letter-spacing:-.03em}.work{font-size:15px}}
-@media print{:root{background:#fff;background:var(--lt-white)}body{background:none;font-size:8.8pt;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:0}h1{font-size:19pt;margin-bottom:2mm}h2{font-size:13.5pt}h3{font-size:10.5pt;margin-bottom:1.2mm}p{margin-bottom:1.2mm}
+@media print{:root{background:#fff;background:var(--lt-white)}body{background:none}body,.inside{font-size:8.8pt;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:0}h1{font-size:19pt;margin-bottom:2mm}h2{font-size:13.5pt}h3{font-size:10.5pt;margin-bottom:1.2mm}p{margin-bottom:1.2mm}
  section{border:0;border-top:1.2pt solid var(--lt-main);border-radius:0;padding:2mm 0 0;margin-bottom:1.8mm}section>h2{margin-bottom:1.5mm;break-after:avoid}.fx{break-inside:avoid}.fx{break-after:avoid}
  .defs{gap:1mm 7mm}.defs dt,.defs dd{display:inline}.defs dt::after{content:": "}.duo>div:first-child{columns:2;column-gap:7mm}.duo p{break-inside:avoid}.duo .mis{margin-top:0!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}.body.duo{grid-template-columns:minmax(0,1fr)}.two figure{width:62mm;margin-inline:auto}.body{grid-template-columns:minmax(0,1fr) 60mm;gap:1mm 6mm}figure{margin-bottom:1mm;break-inside:avoid}figcaption,.tn-t{font-size:9.6pt}.tn-t{margin-bottom:1.5mm}.tn-t th,.tn-t td{padding:.4mm 3mm .4mm 0}.tn-t{break-inside:avoid}p{orphans:3;widows:3}
  .tn-eq{font-size:11pt;gap:4px}.fx{margin-bottom:2mm;gap:1mm}.fx span{font-size:11pt}.panel{padding:2.5mm 3.5mm;border-radius:2mm;margin:.5mm 0 1.5mm}.prac{grid-template-columns:minmax(0,1fr) 62mm;gap:1mm 6mm}.prac li{margin-bottom:.6mm}
@@ -44,7 +44,11 @@ figure{margin:0 0 14px}figure svg{display:block;width:100%;height:auto}figcaptio
 
 #S58 .two figure:last-child figcaption{padding-left:28%}
 @media print{.nl{margin-bottom:1.2mm}
- .cols main{columns:2;column-gap:8mm}.da main>section:last-child{break-inside:avoid}.cols{line-height:1.21}.cols .prac figure svg,.cols .body figure svg{max-height:34mm}.cols h1,.cols main>section:nth-of-type(1){column-span:all}.cols section>h2{margin-bottom:1mm}
+ .cols main{columns:2;column-gap:8mm}.da main>section:last-child{break-inside:avoid}.cols{line-height:1.21}.cols .prac figure svg,.cols .body figure svg{max-height:34mm}.cols .body figure svg.tall{max-height:56mm}.cols h1,.cols main>section:nth-of-type(1){column-span:all}.cols section>h2{margin-bottom:1mm}
  .cols .prac,.cols .mis ul{display:block}.cols .body{display:block}.cols .uses .body{display:flex;flex-direction:column;gap:0;align-items:stretch}.cols .two{display:block}.cols .uses .body>div{display:contents}.cols .uses figure{order:2}.cols .uses .panel{order:3}.cols .uses .mis{order:4}.cols .duo>div:first-child{columns:auto}.cols .body figure{width:60mm;margin:.5mm auto 1mm}.cols figcaption{margin-top:0;font-size:8.8pt}.cols .prac figure{width:50mm;margin:.5mm auto 0}
  .cols .mis{break-inside:avoid}.cols .panel{padding:1.5mm 3mm;margin-bottom:1mm}.cols .work{line-height:1.2;gap:0 2mm;margin:.5mm 0 0}.cols p{margin-bottom:.8mm}.cols .prac li{margin-bottom:.2mm}.cols .tn-t th,.cols .tn-t td{padding-top:.2mm;padding-bottom:.2mm}.fx i{white-space:nowrap}.cols .mis li{break-inside:avoid;margin-bottom:.7mm}.cols .mis h3,.cols .panel h3{break-after:avoid}.cols .body .mis,.cols .mis{margin-top:1.5mm}.cols .fx span{font-size:10pt}.cols .fx i{margin-left:2mm}.cols .fx span{font-size:9.6pt}.cols .work{break-inside:avoid}.cols .prac .tn-t{width:100%;margin-top:1.5mm}.cols section{padding-top:1.5mm;margin-bottom:1.5mm}.cols .tn-t{font-size:8.8pt}}
 @media screen and (min-width:861px){.body+.prac{margin-top:16px}}
+/* inside the website: the heading above already names the topic, and the website's own page gives the edges */
+@media screen and (max-width:430px){.inside .fx span{font-size:15px;letter-spacing:-.03em}.inside section{padding-inline:10px}}
+@media screen and (max-width:380px){.inside .fx span{font-size:14px}.inside .tn-t:not(.tn-dec){font-size:15px}.inside .tn-t th,.inside .tn-t td{padding-right:6px}}
+@media screen{.inside main{max-width:none;padding:0}.inside h1{display:none}.inside section{margin-bottom:16px}.inside section:last-child{margin-bottom:0}}

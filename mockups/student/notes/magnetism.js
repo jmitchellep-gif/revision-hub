@@ -340,8 +340,8 @@
     "right": "The forces on opposite sides of the coil are in <b>opposite directions</b>."
    },
    {
-    "wrong": "Use more coils or a bigger magnet to get a larger force.",
-    "right": "Use more <b>turns</b> on the coil or a <b>stronger</b> magnet."
+    "wrong": "Use a bigger magnet to get a larger force.",
+    "right": "Use a <b>stronger</b> magnet, or more <b>turns</b> on the coil."
    },
    {
     "wrong": "“Use a.c. to make the wire vibrate”, and nothing more.",
@@ -491,7 +491,7 @@
     "spec": [
      "6.17P"
     ],
-    "html": "The alternating current in the primary coil produces a <b>changing magnetic field</b>. The iron core carries this field through the secondary coil. The changing field induces an alternating voltage across the secondary coil."
+    "html": "The alternating current in the primary coil produces a <b>changing magnetic field</b>. The iron core <b>strengthens</b> the field and links the two coils, so the changing field cuts the secondary coil. This induces an alternating voltage across the secondary coil."
    },
    {
     "spec": [
