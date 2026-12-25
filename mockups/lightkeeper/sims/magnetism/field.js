@@ -2,7 +2,7 @@
    The field is worked out in two dimensions. A list of sources S holds pole faces and wires:
    {f:1, x, y1, y2, q}: a pole face standing at x, from y1 to y2 (q above 0 is a north pole); {i, x, y}: a wire end-on (i above 0 is a current out of the page).
    Magnets, compasses, coils and wires are stand-ins until ChatGPT draws them (docs/IMAGES-TO-REPLACE.md). */
-const MG = {N:'#D55E00', S:'#0072B2', line:'#bfe3f7', cu:'#d98a4a', fe:'#8d98a1', cur:C.yellow, force:'#ffb03b'};
+const MG = {N:'#D55E00', S:'#0072B2', line:'#bfe3f7', cu:'#d98a4a', fe:'#8d98a1', cur:C.yellow, force:'#ffb03b', F:'#f59ccb'};
 /* the field at x, y */
 function mgB(S, x, y){ let X = 0, Y = 0; for(const s of S){ const a = x - s.x; if(s.f){ const u = s.y1 - y, v = s.y2 - y, d = Math.abs(a) < .01 ? .01 : a; X += s.q*(Math.atan(v/d) - Math.atan(u/d)); Y += s.q*.5*Math.log((d*d + u*u + 1e-3)/(d*d + v*v + 1e-3)); } else { const b = y - s.y, r = a*a + b*b + 1e-3; X += s.i*b/r; Y -= s.i*a/r; } } return [X, Y]; }
 /* follow the field from x, y. dir: 1 with the arrow, −1 against it. stop(x, y) ends the line. A line that comes back to its start is closed */
@@ -25,3 +25,16 @@ const mgPaper = (X0, X1, Y0, Y1) => { ctx.fillStyle = '#10202c'; ctx.fillRect(X0
 const mgcBar = (x, y, w, h, n) => `<rect x="${x}" y="${y}" width="${w/2}" height="${h}" fill="${n > 0 ? MG.S : MG.N}"/><rect x="${x + w/2}" y="${y}" width="${w/2}" height="${h}" fill="${n > 0 ? MG.N : MG.S}"/>` + wbT(x + 14, y + h/2 + 6, n > 0 ? 'S' : 'N') + wbT(x + w - 14, y + h/2 + 6, n > 0 ? 'N' : 'S'), mgcBox = (x, y, w, h, c, t) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/>` + (t ? wbT(x + w/2, y + h/2 + 6, t, '#0a1622') : ''),
   mgcL = (d, c = MG.line, w = 2.4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`, mgcH = (x, y, a, c = MG.line) => `<path d="M0 0L-10 -5V5Z" fill="${c}" transform="translate(${x} ${y}) rotate(${a})"/>`,
   mgcW = (x, y, i, r = 9) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${MG.cu}" stroke="#0a1622" stroke-width="2"/>` + (i > 0 ? `<circle cx="${x}" cy="${y}" r="3" fill="#1b1206"/>` : `<path d="M${x - 4} ${y - 4}l8 8m0 -8l-8 8" stroke="#1b1206" stroke-width="2.500"/>`);
+/* simple three-dimensional drawing for the motor, the generator and the wire between two poles: x to the right, y up, d away from us */
+const mgP = (cx, cy, s = 1) => (x, y, d) => [cx + s*(x + d*.42), cy - s*(y + d*.34)];
+const mgFace = (L, c) => { ctx.beginPath(); L.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = '#0a1622'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round'; ctx.stroke(); };
+function mgBlock(P, x0, x1, y0, y1, d0, d1, c, t, s){ mgFace([P(x0, y1, d0), P(x1, y1, d0), P(x1, y1, d1), P(x0, y1, d1)], t); mgFace([P(x1, y0, d0), P(x1, y1, d0), P(x1, y1, d1), P(x1, y0, d1)], s); mgFace([P(x0, y0, d0), P(x1, y0, d0), P(x1, y1, d0), P(x0, y1, d0)], c); }
+/* two poles that face each other. n: 1 has N on the left; g: half of the gap */
+function mgPole(P, side, n, g, z, o = {}){ const N = side*n < 0, w = o.w || 46, h = o.h || 40, x0 = side < 0 ? -g - w : g, c = N ? ['#D55E00', '#ef8a3c', '#a94800'] : ['#0072B2', '#3b9bd4', '#005788']; mgBlock(P, x0, x0 + w, -h, h, 0, o.d || 90, ...c); const p = P(x0 + w/2, 0, 0); if(o.lab !== false) enTxt(N ? 'N' : 'S', p[0], p[1], z, {align:'center', w:800, size:Math.max(20, 16/z)}); }
+/* a rectangular coil that turns about an axis going away from us. a: its angle; side A is at a, side B is opposite.
+   ring: 'split' (a commutator) or 'slip' (two full rings). iA: 1 if the current in side A comes towards us, −1 away, 0 none */
+function mgTurn(P, a, o){ const r = o.r || 52, D = o.D || 90, u = [r*Math.cos(a), r*Math.sin(a)], cu = (L, w = 5) => { wvLine(L, '#7a4520', w + 2.6); wvLine(L, MG.cu, w); }, A = d => P(u[0], u[1], d), B = d => P(-u[0], -u[1], d), k = .16, f = o.f || -34, hub = (q, m) => [q*13*Math.cos(a), q*13*Math.sin(a), m];
+  wvLine([P(0, 0, f - 6), P(0, 0, D + 26)], '#8fa3ae', 5); cu([A(D), B(D)]); const up = u[1] >= 0; for(const s of up ? [B, A] : [A, B]) cu([s(0), s(D)]); cu([A(0), P(u[0]*k, u[1]*k, 0), P(u[0]*k, u[1]*k, f + 4)], 4); cu([B(0), P(-u[0]*k, -u[1]*k, 0), P(-u[0]*k, -u[1]*k, f + 4)], 4);
+  const c = P(0, 0, f), S = c[2] || 1, R = 14*(o.s || 1); if(o.ring === 'split') for(const q of [0, Math.PI]){ ctx.beginPath(); ctx.arc(c[0], c[1], R, -a + q - 1.32, -a + q + 1.32); ctx.strokeStyle = '#0a1622'; ctx.lineWidth = 9; ctx.stroke(); ctx.strokeStyle = q ? '#e8b48a' : '#c9702c'; ctx.lineWidth = 6.4; ctx.stroke(); } else for(const m of [f + (o.gap || 16), f]){ const e = P(0, 0, m); ctx.beginPath(); ctx.arc(e[0], e[1], R, 0, 7); ctx.strokeStyle = '#0a1622'; ctx.lineWidth = 8; ctx.stroke(); ctx.strokeStyle = m === f ? '#e8b48a' : '#c9702c'; ctx.lineWidth = 5.4; ctx.stroke(); } dot(c[0], c[1], 4, '#8fa3ae'); return {A, B}; }
+/* a small arrow along one side of the coil: q 1 towards us, −1 away */
+const mgAlong = (s, q, c, D = 90) => { const a = s(q > 0 ? D*.62 : D*.3), b = s(q > 0 ? D*.3 : D*.62); fArrow(...a, ...b, c, {lw:3.4, h:12}); };
