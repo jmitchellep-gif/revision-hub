@@ -85,8 +85,7 @@ S.append(dict(star='S10',name='Terminal velocity',definitions=[
  mistakes=[m('The object slows down as its air resistance increases.','It is <b>still getting faster</b>. Its <b>acceleration</b> decreases.','IG-PH-1P-2001-R-Q5b'),
  m('Just after the parachute opens, the two force arrows are equal.','The <b>air resistance</b> arrow is longer, because the parachutist is slowing down.','IG-PH-1P-1906-Q8ai')]))
 S.append(dict(star='S11',name='Stopping distances',definitions=[
- d('thinking-distance','Thinking distance','What is thinking distance?','The distance a vehicle travels during the driver’s *reaction time*, between seeing the hazard and starting to brake.'),
- d('braking-distance','Braking distance','What is braking distance?','The distance a vehicle travels from when the *brakes are applied* until it stops.')],
+ d('stopping-distance','Stopping distance','What is stopping distance?','The total distance a vehicle travels from when the driver sees a hazard until the vehicle stops. It is the sum of two distances.<br><b>Thinking distance</b> is the distance travelled during the driver’s *reaction time*.<br><b>Braking distance</b> is the distance travelled from when the *brakes are applied* until the vehicle stops.')],
  formulas=[f('stopping distance = thinking + braking distance','')],
  notes=[n('1.19 1.20',table(['','Increases with'],[['Thinking distance','a higher speed, or a longer reaction time: tiredness, alcohol, drugs, distractions'],['Braking distance','a higher speed, a larger mass, a wet or icy road, worn tyres or worn brakes']])),
  n('1.20','At twice the speed, the car travels twice as far in the reaction time, so the thinking distance <b>doubles</b>. With the same braking force, the braking distance becomes <b>four times</b> as long, because it depends on the initial speed squared: u² in <span class="tn-eq1">v² = u² + (2 × a × s)</span>, with v = 0.'),

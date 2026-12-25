@@ -686,16 +686,10 @@
   "name": "Stopping distances",
   "definitions": [
    {
-    "id": "thinking-distance",
-    "term": "Thinking distance",
-    "q": "What is thinking distance?",
-    "text": "The distance a vehicle travels during the driver’s <mark>reaction time</mark>, between seeing the hazard and starting to brake."
-   },
-   {
-    "id": "braking-distance",
-    "term": "Braking distance",
-    "q": "What is braking distance?",
-    "text": "The distance a vehicle travels from when the <mark>brakes are applied</mark> until it stops."
+    "id": "stopping-distance",
+    "term": "Stopping distance",
+    "q": "What is stopping distance?",
+    "text": "The total distance a vehicle travels from when the driver sees a hazard until the vehicle stops. It is the sum of two distances.<br><b>Thinking distance</b> is the distance travelled during the driver’s <mark>reaction time</mark>.<br><b>Braking distance</b> is the distance travelled from when the <mark>brakes are applied</mark> until the vehicle stops."
    }
   ],
   "formulas": [
