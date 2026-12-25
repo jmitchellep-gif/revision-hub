@@ -1,0 +1,255 @@
+/* Questions for the S3 Practical skills points, and the two core skill stars built from them (K13, K14).
+   Same shape as checks-s1.js and checks-s4.js: COSMOS_CHECK[point].T[name](r) -> one skills.js item.
+   Contexts are the Paper 1 named practicals (4PH1 1.5, 1.22, 2.9, 3.17, 3.19, 4.9, 5.4, 6.6, 7.6) and everyday
+   measuring, so 4PH1 and 4SD0 students get the same questions. Slips taught follow docs/skill-ladders.md, topics 13 and 14.
+   As in checks-s4.js: wrong options are real answers with one fault, no length or wording gives the answer away,
+   each question carries the fact (or investigation) it uses as its group so a check uses it once, and each star has
+   at least 5 easy, 5 middle and 4 hard kinds so the target grade's mix is met exactly. */
+(function () {
+  'use strict';
+  const C = window.COSMOS_CHECK;
+  const { pick, choice, esc, num, typed } = C.lib;
+
+  const keep = t => esc(t).replace(/\S+(?: [+−×÷=] \S+)+/g, m => '<span class="eqn">' + m + '</span>').replace(/(\d) (?=[A-Za-zΩ°])/g, '$1\u00a0');
+  const card = parts => '<div class="qcard">' + parts.map(([h, t, cls]) => '<div class="qc' + (cls ? ' ' + cls : '') + '"><p class="qh">' + esc(h) + '</p>' +
+    (Array.isArray(t) ? '<ul>' + t.map(x => '<li>' + keep(x) + '</li>').join('') + '</ul>' : '<p>' + keep(t) + '</p>') + '</div>').join('') + '</div>';
+  const INV = t => ['Investigation', t];
+  const METHOD = list => ['Method', list, 'ms'];
+  /** a choice question from a list: [stem, [[right], [wrong, why], ...], card parts or a group tag, group tag] */
+  const from = (r, id, list) => {
+    const e = pick(r, list), [stem, opts] = e, parts = Array.isArray(e[2]) ? e[2] : null, tag = typeof e[2] === 'string' ? e[2] : e[3], it = choice(r, id, stem, opts, '');
+    return Object.assign(it, { key: id + stem + (parts ? JSON.stringify(parts[0]) : '') + (tag || '') }, tag ? { group: tag } : {}, parts ? { fig: card(parts), fbUnder: parts.length === 1 } : {});
+  };
+  const r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100, r3 = x => Math.round(x * 1000) / 1000;
+
+  /* ================= K13 Variables and planning ================= */
+  C['S3.1'] = {
+    id: 'S3.1', name: 'Independent, dependent and control variables', point: 'S3.1',
+    T: {
+      which(r) { return from(r, 'S3.1-which', [
+        ['What is the variable you change on purpose called?', [['The independent variable'], ['The dependent variable', 'That is the one you measure'], ['A control variable', 'That is one you keep the same'], ['The range of the results', 'The range is the spread of the values']]],
+        ['What is the variable you measure called?', [['The dependent variable'], ['The independent variable', 'That is the one you change'], ['A control variable', 'That is one you keep the same'], ['The resolution', 'Resolution is the smallest change an instrument shows']]],
+        ['What is a variable you keep the same called?', [['A control variable'], ['The independent variable', 'That is the one you change'], ['The dependent variable', 'That is the one you measure'], ['An anomaly', 'An anomaly is a reading that does not fit the pattern']]]
+      ]); },
+      iv(r) { return from(r, 'S3.1-iv', [
+        ['Which is the independent variable?', [['The weight on the spring'], ['The extension of the spring', 'That is measured: the dependent variable'], ['The spring that is used', 'That stays the same: a control variable'], ['The metre rule', 'That is apparatus, not a variable']], [INV('A student hangs different weights on a spring and measures its extension.')], 'springs'],
+        ['Which is the independent variable?', [['The voltage across the resistor'], ['The current in the resistor', 'That is measured: the dependent variable'], ['The resistor that is used', 'That stays the same: a control variable'], ['The ammeter', 'That is apparatus, not a variable']], [INV('A student changes the voltage across a resistor and records the current.')], 'iv-curve'],
+        ['Which is the independent variable?', [['The height of the ramp'], ['The time taken to roll down', 'That is measured: the dependent variable'], ['The mass of the trolley', 'That stays the same: a control variable'], ['The surface of the ramp', 'That stays the same: a control variable']], [INV('A student raises a ramp to different heights and times a trolley down it.')], 'ramp'],
+        ['Which is the independent variable?', [['The thickness of the foam'], ['The temperature after 10 minutes', 'That is measured: the dependent variable'], ['The starting temperature', 'That stays the same: a control variable'], ['The volume of water', 'That stays the same: a control variable']], [INV('A student wraps cans of hot water in different thicknesses of foam and records the temperature after 10 minutes.')], 'cooling']
+      ]); },
+      dv(r) { return from(r, 'S3.1-dv', [
+        ['Which is the dependent variable?', [['The angle of refraction'], ['The angle of incidence', 'That is changed: the independent variable'], ['The glass block that is used', 'That stays the same: a control variable'], ['The protractor', 'That is apparatus, not a variable']], [INV('A student changes the angle at which a ray enters a glass block and measures the angle inside it.')], 'refraction'],
+        ['Which is the dependent variable?', [['The count rate'], ['The thickness of aluminium', 'That is changed: the independent variable'], ['The distance to the source', 'That stays the same: a control variable'], ['The Geiger–Müller tube', 'That is apparatus, not a variable']], [INV('A student puts different thicknesses of aluminium between a source and a detector and records the count rate.')], 'penetration'],
+        ['Which is the dependent variable?', [['The height of the bounce'], ['The height it is dropped from', 'That is changed: the independent variable'], ['The ball that is used', 'That stays the same: a control variable'], ['The metre rule', 'That is apparatus, not a variable']], [INV('A student drops a ball from different heights and measures how high it bounces.')], 'bounce'],
+        ['Which is the dependent variable?', [['The time for one swing'], ['The length of the string', 'That is changed: the independent variable'], ['The mass on the string', 'That stays the same: a control variable'], ['The stopwatch', 'That is apparatus, not a variable']], [INV('A student changes the length of a pendulum and times its swings.')], 'pendulum']
+      ]); },
+      control(r) { return from(r, 'S3.1-control', [
+        ['Which is a control variable?', [['The mass of the trolley'], ['The force on the trolley', 'That is changed: the independent variable'], ['The acceleration', 'That is measured: the dependent variable'], ['Everything else', 'Too vague: name the variable']], [INV('A student changes the force on a trolley and measures its acceleration.')], 'trolley'],
+        ['Which is a control variable?', [['The starting temperature of the water'], ['The colour of the can', 'That is changed: the independent variable'], ['The fall in temperature', 'That is measured: the dependent variable'], ['Doing it the same way', 'Too vague: name the variable']], [INV('A student compares how fast a black can and a shiny can of hot water cool.')], 'cooling'],
+        ['Which is a control variable?', [['The mass of the water'], ['The heater that is used', 'That is changed: the independent variable'], ['The temperature rise', 'That is measured: the dependent variable'], ['Making it a fair test', 'Too vague: name the variable']], [INV('A student heats water with different heaters and records the temperature rise.')], 'heaters'],
+        ['Which is a control variable?', [['The height they are dropped from'], ['The mass of the cone', 'That is changed: the independent variable'], ['The time taken to fall', 'That is measured: the dependent variable'], ['Keeping things the same', 'Too vague: name the variable']], [INV('A student drops paper cones of different masses and times their fall.')], 'cones']
+      ]); },
+      aim(r) { return from(r, 'S3.1-aim', [
+        ['Which question does this investigation answer?', [['How does the length of a wire affect its resistance?'], ['How does the resistance of a wire affect its length?', 'The length is changed and the resistance found, not the other way'], ['Why do wires have resistance?', 'An investigation shows how one variable affects another'], ['What is the resistance of the longest wire?', 'It finds a pattern, not one value']], [INV('A student uses wires of different lengths and finds the resistance of each.')], 'wire'],
+        ['Which question does this investigation answer?', [['How does the number of bulbs affect the current?'], ['How does the current affect the number of bulbs?', 'The bulbs are changed and the current measured'], ['Why are bulbs dimmer in series?', 'An investigation shows how one variable affects another'], ['What is the current with one bulb?', 'It finds a pattern, not one value']], [INV('A student puts different numbers of bulbs in series and measures the current.')], 'bulbs'],
+        ['Which question does this investigation answer?', [['How does the height of a drop affect the bounce?'], ['How does the bounce affect the height of the drop?', 'The drop height is changed and the bounce measured'], ['Why do some balls bounce higher?', 'An investigation shows how one variable affects another'], ['What is the highest bounce of the ball?', 'It finds a pattern, not one value']], [INV('A student drops a ball from different heights and measures how high it bounces.')], 'bounce'],
+        ['Which question does this investigation answer?', [['How does the mass of a trolley affect its acceleration?'], ['How does the acceleration affect the mass of a trolley?', 'The mass is changed and the acceleration measured'], ['Why do heavy trolleys accelerate less?', 'An investigation shows how one variable affects another'], ['What is the acceleration of the heaviest trolley?', 'It finds a pattern, not one value']], [INV('A student adds masses to a trolley, pulls it with the same force and measures its acceleration.')], 'trolley']
+      ]); },
+      two(r) { return from(r, 'S3.1-two', [
+        ['Why is the conclusion not valid?', [['Mass and slope both changed'], ['The ramp should have been longer', 'Length is not the problem: two things changed at once'], ['More repeats were needed', 'Repeats would not fix two changes at once'], ['Heavier trolleys never go faster', 'Say what is wrong with the method: two things changed']], [INV('To test if a heavier trolley goes faster, a student uses a heavier trolley on a steeper ramp.')], 'ramp'],
+        ['Why is the comparison not valid?', [['The forces were different'], ['The springs were not the same length', 'Different springs are what is being compared'], ['More repeats were needed', 'Repeats would not fix the different forces'], ['The extension should be in metres', 'Units are not the problem: the forces differ']], [INV('A student compares two springs, putting 2 N on one and 4 N on the other.')], 'springs'],
+        ['Why is the comparison not valid?', [['The starting temperatures differed'], ['The cans were made of different materials', 'The insulation is what is being compared'], ['More repeats were needed', 'Repeats would not fix the starting temperatures'], ['The thermometer was not accurate', 'The same thermometer is used for both: the start differs']], [INV('To compare two insulators, a student puts hot water in one can and warm water in the other.')], 'cooling'],
+        ['Why is the comparison not valid?', [['The voltages were different'], ['The lamps were different types', 'The lamps are what is being compared'], ['More repeats were needed', 'Repeats would not fix the different voltages'], ['The ammeter was in series', 'An ammeter goes in series: that is right']], [INV('A student compares two lamps, one on a 3 V battery and one on a 6 V battery.')], 'lamps']
+      ]); }
+    }
+  };
+  /** six values for a line graph: right = spread evenly to the largest, then too few, bunched at one end, a gap in the middle */
+  const VALUES = [
+    ['A student will find how the length of a wire affects its resistance. The longest wire is 60 cm.', ['10, 20, 30, 40, 50, 60 cm', '20, 40, 60 cm', '55, 56, 57, 58, 59, 60 cm', '10, 15, 20, 50, 55, 60 cm'], 'wire'],
+    ['A student will find how the angle of incidence affects the angle of refraction, up to 60°.', ['10°, 20°, 30°, 40°, 50°, 60°', '20°, 40°, 60°', '55°, 56°, 57°, 58°, 59°, 60°', '10°, 15°, 20°, 50°, 55°, 60°'], 'refraction'],
+    ['A student will find how the mass on a spring affects its extension, up to 600 g.', ['100, 200, 300, 400, 500, 600 g', '200, 400, 600 g', '550, 560, 570, 580, 590, 600 g', '100, 150, 200, 500, 550, 600 g'], 'springs'],
+    ['A student will find how the height of a ramp affects the time taken, up to 30 cm.', ['5, 10, 15, 20, 25, 30 cm', '10, 20, 30 cm', '25, 26, 27, 28, 29, 30 cm', '5, 6, 7, 28, 29, 30 cm'], 'ramp']
+  ];
+  C['S3.2'] = {
+    id: 'S3.2', name: 'Results tables and repeats', point: 'S3.2',
+    T: {
+      table(r) { return from(r, 'S3.2-table', [
+        ['Where do the units go in a results table?', [['In the column heading'], ['After every value in the column', 'Units go once, in the heading'], ['In a column of their own', 'Units go in the heading of each column'], ['Nowhere, as they are not needed', 'Every heading needs its unit']]],
+        ['Which column goes first in a results table?', [['The independent variable'], ['The dependent variable', 'The variable you change goes first'], ['The mean', 'The mean comes after the repeats'], ['The control variables', 'Controls stay the same, so they need no column']]],
+        ['Which column heading is set out properly?', [['Extension in cm'], ['Extension cm', 'Put "in" or brackets between the quantity and its unit'], ['cm', 'Name the quantity as well as its unit'], ['Extension', 'Give its unit too']]]
+      ]); },
+      repeat(r) { return from(r, 'S3.2-repeat', [
+        ['Why does a student repeat each reading?', [['To spot anomalies and find a mean'], ['To make every reading accurate', 'Repeats do not remove an error that affects every reading'], ['Because every method says "repeat"', 'Say why: to spot anomalies and find a mean'], ['To check that the meter is switched on', 'That is not why readings are repeated']]],
+        ['Repeats: 3.4 cm, 3.6 cm, 3.5 cm. What goes in the mean column?', [['3.5 cm'], ['3.50 cm', 'One more figure than the readings is not justified'], ['10.5 cm', 'That is the total: divide by 3'], ['3.6 cm', 'That is the largest, not the mean']]],
+        ['How many decimal places should a mean have?', [['The same number as the readings'], ['As many as the calculator shows', 'The extra figures are not measured'], ['One fewer than the readings', 'The readings were taken to more places than that'], ['Always two, whatever the readings', 'Match the readings']]],
+        ['When should a reading be repeated straight away?', [['When it does not fit the pattern'], ['When it is the largest value', 'A large value is fine if it fits the pattern'], ['When the mean is a whole number', 'Whole numbers are fine'], ['Never: repeats come at the end', 'An odd reading is best checked at once']]]
+      ]); },
+      anomaly(r) { return from(r, 'S3.2-anomaly', [
+        ['Repeats: 14.2 s, 14.4 s, 16.9 s, 14.3 s. Which is anomalous?', [['16.9 s'], ['14.2 s', 'It is close to the others'], ['14.4 s', 'It is close to the others'], ['None of them', '16.9 s is far from the others']]],
+        ['Repeats: 2.6 cm, 3.9 cm, 3.8 cm, 4.0 cm. Which is anomalous?', [['2.6 cm'], ['3.9 cm', 'It is close to the others'], ['3.8 cm', 'It is close to the others'], ['4.0 cm', 'It is close to the others']]],
+        ['Repeats: 0.52 A, 0.51 A, 0.53 A, 0.35 A. Which is anomalous?', [['0.35 A'], ['0.52 A', 'It is close to the others'], ['0.51 A', 'It is close to the others'], ['None of them', '0.35 A is far from the others']]],
+        ['Repeats: 31 °C, 34 °C, 33 °C, 32 °C. Which is anomalous?', [['None of them'], ['31 °C', 'All four are within 3 °C: none stands out'], ['34 °C', 'All four are within 3 °C: none stands out'], ['33 °C', 'All four are within 3 °C: none stands out']]]
+      ]); },
+      values(r) {
+        const [q, v, tag] = pick(r, VALUES);
+        const it = choice(r, 'S3.2-values', 'Which values should the student use?', [[v[0]], [v[1], 'Too few values: use at least five, over the whole range'], [v[2], 'All bunched at one end: spread them over the range'], [v[3], 'A gap in the middle hides the shape of the graph there']], '');
+        return Object.assign(it, { key: 'S3.2-values' + q, group: tag, fig: card([INV(q)]), fbUnder: true });
+      }
+    }
+  };
+  C['S3.3'] = {
+    id: 'S3.3', name: 'Safe methods and improvements', point: 'S3.3',
+    T: {
+      hazard(r) { return from(r, 'S3.3-hazard', [
+        ['Hazard: heavy masses could fall on your feet. Which precaution matches it?', [['Put a soft tray under the masses'], ['Wear a lab coat during the experiment', 'A lab coat does not stop falling masses'], ['Be careful when you add the masses', 'Too vague: say what you do'], ['Use a longer spring', 'That does not stop the masses falling']]],
+        ['Hazard: the filament lamp gets hot. Which precaution matches it?', [['Let the lamp cool before you touch it'], ['Wear a lab coat during the experiment', 'A lab coat does not stop a burn to the hand'], ['Be careful with the lamp', 'Too vague: say what you do'], ['Use a higher voltage to finish sooner', 'A higher voltage makes the lamp hotter']]],
+        ['Hazard: the source gives out ionising radiation. Which precaution matches it?', [['Handle it with tongs, held away from your body'], ['Wear a lab coat when the source is out', 'Distance and short times protect you, not a lab coat'], ['Be careful when the source is out', 'Too vague: say what you do'], ['Hold it close so you can see the label', 'Keep it away from your body']]],
+        ['Hazard: hot water could scald you. Which precaution matches it?', [['Stand up, with the beaker away from the edge'], ['Wear a lab coat during the experiment', 'A lab coat does not stop a spill on your hands'], ['Be careful with the hot water', 'Too vague: say what you do'], ['Use more water in the beaker', 'More hot water is a bigger risk']]]
+      ]); },
+      method(r) { return from(r, 'S3.3-method', [
+        ['Which step is written well enough to follow?', [['Measure the new length with a metre rule, then subtract the original'], ['Measure carefully how far the spring stretches each time a mass is added', 'Say how: with what, and what to subtract'], ['Use a metre rule to measure the length of the spring at each stage', 'Say which length, and that you subtract'], ['Find the extension of the spring using the equipment', 'Name the instrument and say how']], 'springs'],
+        ['Which step is written well enough to follow?', [['Read the water level, lower in the stone, read it again and subtract'], ['Find the volume by putting the stone into a measuring cylinder of water', 'Say what is read, and when'], ['Use a measuring cylinder of water to measure the volume of the stone', 'Say what is read, and what is subtracted'], ['Measure the volume of the stone with the right equipment', 'Name the instrument and say how']], 'density'],
+        ['Which step is written well enough to follow?', [['Record the temperature every minute for 10 minutes'], ['Record the temperature until the water has cooled down', 'Say how often, and for how long'], ['Record the temperature a few times as the water cools', 'Say when: every minute, for how long'], ['Take the temperature with the thermometer', 'Say how often, and for how long']], 'cooling'],
+        ['Which step is written well enough to follow?', [['Change the voltage in steps of 1 V and record the current each time'], ['Change the voltage with the variable resistor and record what happens', 'Say what is recorded, and in what steps'], ['Record the current and the voltage at lots of different settings', 'Say what steps the voltage goes up in'], ['Use the variable resistor to change things in the circuit', 'Say what is changed, and what is recorded']], 'iv-curve']
+      ]); },
+      improve(r) { return from(r, 'S3.3-improve', [
+        ['Which improvement would get the mark?', [['Use light gates, so there is no reaction time'], ['Repeat it and take an average', 'Repeating alone does not change the method'], ['Be more careful with the stopwatch', 'Too vague: say what to change'], ['Use a stopwatch that reads to the nearest 0.001 s', 'A finer stopwatch still has the reaction time']], [INV('A student times a ball falling 1 m with a stopwatch. Suggest an improvement.')], 'falling'],
+        ['Which improvement would get the mark?', [['Heat for longer, to give a bigger temperature rise'], ['Repeat it and take an average', 'Repeating alone does not change the method'], ['Use a bigger mass of water in a larger beaker', 'More water gives an even smaller rise'], ['Read the thermometer more carefully', 'Too vague: say what to change']], [INV('The temperature of the water rose by only 2 °C. Suggest an improvement.')], 'heaters'],
+        ['Which improvement would get the mark?', [['Use larger masses, to give bigger extensions'], ['Repeat it and take an average', 'Repeating alone does not change the method'], ['Use a stiffer spring that is harder to stretch', 'A stiffer spring extends even less'], ['Measure each extension more carefully', 'Too vague: say what to change']], [INV('The extensions of the spring were only a few millimetres. Suggest an improvement.')], 'springs'],
+        ['Which improvement would get the mark?', [['Use a narrower ray, in a darker room'], ['Repeat it and take an average', 'Repeating alone does not change the method'], ['Use a thicker glass block with polished sides', 'A thicker block does not make the ray easier to see'], ['Look more carefully at the ray', 'Too vague: say what to change']], [INV('The ray through the glass block was wide and hard to see. Suggest an improvement.')], 'refraction']
+      ]); },
+      gap(r) { return from(r, 'S3.3-gap', [
+        ['Which step is missing from this method?', [['Measure the length with no weight on it first'], ['Find the mass of the spring on a balance', 'The spring\'s mass is not needed'], ['Time how long the spring takes to stretch', 'Time is not measured here'], ['Put the clamp stand on the floor', 'That does not help the measurement']], [INV('Find how the extension of a spring depends on the weight on it.'), METHOD(['Hang the spring from a clamp stand.', 'Add a 1 N weight and measure the length.', 'Add 1 N at a time up to 6 N, measuring each length.', 'Work out each extension.'])], 'springs'],
+        ['Which step is missing from this method?', [['Read the water level before the stone goes in'], ['Measure the length of the stone with a ruler', 'An irregular stone can\'t be measured with a ruler'], ['Find the weight of the water in the cylinder', 'The water\'s weight is not needed'], ['Time how long the stone takes to sink', 'Time is not measured here']], [INV('Find the density of a small stone.'), METHOD(['Find the mass of the stone on a balance.', 'Lower the stone into a measuring cylinder of water.', 'Read the new water level.', 'Work out density = mass ÷ volume.'])], 'density'],
+        ['Which step is missing from this method?', [['Measure the background count with no source'], ['Measure the mass of the source on a balance', 'The source\'s mass is not needed'], ['Hold the source close to your eyes to read it', 'Never: keep the source away from your body'], ['Use a thicker sheet of paper each time', 'The absorbers are already listed']], [INV('Find which materials absorb the radiation from a source.'), METHOD(['Put the source in front of the detector.', 'Record the count rate.', 'Put paper, then aluminium, then lead in between.', 'Record the count rate each time.'])], 'penetration'],
+        ['Which step is missing from this method?', [['Draw the normal where the ray enters the block'], ['Find the mass of the glass block on a balance', 'The block\'s mass is not needed'], ['Time how long the ray takes to cross the block', 'Time is not measured here'], ['Measure the thickness of the paper', 'That does not help the measurement']], [INV('Find how the angle of refraction depends on the angle of incidence.'), METHOD(['Put the glass block on paper and draw round it.', 'Shine a ray into the block.', 'Mark the rays going in and coming out.', 'Measure the angles of incidence and refraction.'])], 'refraction']
+      ]); }
+    }
+  };
+
+  /* ================= K14 Measuring well ================= */
+  C['S3.4'] = {
+    id: 'S3.4', name: 'Instruments and meters', point: 'S3.4',
+    T: {
+      instrument(r) { return from(r, 'S3.4-instrument', [
+        ['Which instrument measures the mass of a stone?', [['A balance'], ['A newtonmeter', 'A newtonmeter measures force'], ['A measuring cylinder', 'A measuring cylinder measures volume'], ['A metre rule', 'A metre rule measures length']]],
+        ['Which instrument measures the current in a lamp?', [['An ammeter'], ['A voltmeter', 'A voltmeter measures voltage'], ['A newtonmeter', 'A newtonmeter measures force'], ['A thermometer', 'A thermometer measures temperature']]],
+        ['Which instrument measures the volume of a liquid?', [['A measuring cylinder'], ['A balance', 'A balance measures mass'], ['A beaker with marks', 'A beaker\'s marks are only rough'], ['A metre rule', 'A metre rule measures length']]],
+        ['Which instrument measures a weight in newtons?', [['A newtonmeter'], ['A balance', 'A balance measures mass'], ['An ammeter', 'An ammeter measures current'], ['A measuring cylinder', 'A measuring cylinder measures volume']]],
+        ['Which instrument measures an angle on a ray diagram?', [['A protractor'], ['A metre rule', 'A metre rule measures length'], ['A voltmeter', 'A voltmeter measures voltage'], ['A set square', 'A set square draws right angles but does not measure angles']]]
+      ]); },
+      meter(r) { return from(r, 'S3.4-meter', [
+        ['How is an ammeter connected?', [['In series with the component'], ['In parallel with the component', 'That is how a voltmeter goes'], ['Across the battery only', 'An ammeter goes in series with the component'], ['To the wall socket', 'An ammeter goes in the circuit, in series']]],
+        ['How is a voltmeter connected?', [['In parallel with the component'], ['In series with the component', 'That is how an ammeter goes'], ['In series with the battery', 'A voltmeter goes across the component'], ['To the wall socket', 'A voltmeter goes across the component']]],
+        ['An ammeter is moved to the other side of a lamp in a series circuit. Its reading:', [['stays the same'], ['goes up', 'The current is the same all round a series circuit'], ['goes down', 'The current is the same all round a series circuit'], ['drops to zero', 'The circuit is still complete']]],
+        ['What should a meter read before the circuit is switched on?', [['Zero'], ['The battery voltage', 'Nothing flows yet: it should read zero'], ['Its largest value', 'Nothing flows yet: it should read zero'], ['The value you expect', 'Nothing flows yet: it should read zero']]]
+      ]); },
+      best(r) { return from(r, 'S3.4-best', [
+        ['Which is the best choice?', [['A ruler marked in millimetres'], ['A metre rule marked in centimetres', 'Centimetre marks are too coarse for 2 cm'], ['A tape measure marked in metres', 'Metre marks are far too coarse'], ['A measuring cylinder', 'That measures volume']], [INV('Measure an extension of about 2 cm.')], 'springs'],
+        ['Which is the best choice?', [['Light gates and a timer'], ['A stopwatch', 'Reaction time is large next to 0.45 s'], ['A clock with a second hand', 'Far too coarse for 0.45 s'], ['A stopwatch and a metre rule', 'Reaction time is large next to 0.45 s']], [INV('Time a ball falling 1 m, which takes about 0.45 s.')], 'falling'],
+        ['Which is the best choice?', [['A thermometer marked every 0.5 °C'], ['A thermometer marked every 5 °C', 'Too coarse for a 3 °C rise'], ['A thermometer marked every 2 °C', 'Too coarse for a 3 °C rise'], ['A thermometer marked every 10 °C', 'Too coarse for a 3 °C rise']], [INV('Measure a temperature rise of about 3 °C.')], 'heaters'],
+        ['Which is the best choice?', [['A 10 cm³ measuring cylinder'], ['A 1000 cm³ measuring cylinder', 'Its marks are too far apart for 5 cm³'], ['A metre rule', 'An irregular stone can\'t be measured with a ruler'], ['A balance', 'A balance measures mass']], [INV('Measure the volume of a small stone, about 5 cm³.')], 'density']
+      ]); },
+      plan(r) { return from(r, 'S3.4-plan', [
+        ['Which instruments are needed?', [['An ammeter and a voltmeter'], ['An ammeter only', 'P = I × V also needs the voltage'], ['A voltmeter and a stopwatch', 'P = I × V needs the current, not a time'], ['A thermometer and an ammeter', 'P = I × V needs the voltage, not a temperature']], [INV('Find the power of a lamp.')], 'power'],
+        ['Which instruments are needed?', [['A balance and a measuring cylinder'], ['A measuring cylinder only', 'ρ = m ÷ V also needs the mass'], ['A newtonmeter and a stopwatch', 'ρ = m ÷ V needs mass and volume'], ['A metre rule and a balance', 'A liquid\'s volume is read from a measuring cylinder']], [INV('Find the density of a liquid.')], 'density'],
+        ['Which instruments are needed?', [['A metre rule and a stopwatch'], ['A stopwatch only', 'Speed = distance ÷ time also needs the distance'], ['A newtonmeter and a metre rule', 'Speed needs a time, not a force'], ['A balance and a stopwatch', 'Speed needs a distance, not a mass']], [INV('Find the average speed of a trolley down a ramp.')], 'ramp'],
+        ['Which instruments are needed?', [['A newtonmeter and a metre rule'], ['A newtonmeter only', 'Work done = force × distance also needs the distance'], ['A balance and a stopwatch', 'Work done needs a force and a distance'], ['A metre rule and a stopwatch', 'Work done needs a force, not a time']], [INV('Find the work done pulling a box along a table.')], 'work']
+      ]); }
+    }
+  };
+  C['S3.5'] = {
+    id: 'S3.5', name: 'Read instruments precisely', point: 'S3.5',
+    T: {
+      where(r) { return from(r, 'S3.5-where', [
+        ['Where is the angle of incidence measured from?', [['The normal'], ['The surface of the block', 'Angles are measured from the normal'], ['The refracted ray', 'Measure from the normal, at 90° to the surface'], ['The edge of the paper', 'Angles are measured from the normal']], 'refraction'],
+        ['Where should your eye be to read a measuring cylinder?', [['Level with the bottom of the meniscus'], ['Above the cylinder, looking down at it', 'Looking from above gives a parallax error'], ['Level with the top of the meniscus', 'Read the bottom of the curve'], ['Below the water level, looking up', 'Looking from below gives a parallax error']], 'parallax'],
+        ['Where should your eye be to read a pointer on a scale?', [['Directly in front of the pointer'], ['To one side of the pointer', 'That gives a parallax error'], ['Above the scale, looking down', 'That gives a parallax error'], ['Far back, so the whole scale can be seen', 'Distance does not stop the parallax error: be in front']], 'parallax'],
+        ['When should you start timing a pendulum swing?', [['As it passes a fixed marker at the centre'], ['When it reaches the end of a swing', 'The end is hard to judge: the centre is quick and clear'], ['As soon as you let go of it', 'The first swing is not steady yet'], ['When it looks as if it is just about to stop', 'Time it as it passes a fixed marker']], 'pendulum']
+      ]); },
+      res(r) { return from(r, 'S3.5-res', [
+        ['A ruler is marked in millimetres. Which length is written to its resolution?', [['5.4 cm'], ['5 cm', 'The millimetre is lost: 5.4 cm'], ['5.40 cm', 'A millimetre ruler can\'t read to 0.01 cm'], ['5.43 cm', 'A millimetre ruler can\'t read to 0.01 cm']]],
+        ['A stopwatch reads to 0.01 s. Which time is written to its resolution?', [['2.47 s'], ['2.5 s', 'The hundredths are lost: 2.47 s'], ['2 s', 'The tenths and hundredths are lost'], ['2.470 s', 'The stopwatch can\'t read to 0.001 s']]],
+        ['A balance reads to 0.1 g. Which mass is written to its resolution?', [['25.3 g'], ['25 g', 'The tenth of a gram is lost: 25.3 g'], ['25.30 g', 'The balance can\'t read to 0.01 g'], ['25.31 g', 'The balance can\'t read to 0.01 g']]],
+        ['A thermometer is marked every 1 °C. Which reading is written to its resolution?', [['23 °C'], ['20 °C', 'That rounds to the nearest 10 °C'], ['23.0 °C', 'The marks are 1 °C apart, not 0.1 °C'], ['23.25 °C', 'The marks are 1 °C apart, not 0.01 °C']]]
+      ]); },
+      diff(r) {
+        if (r() < 0.5) {
+          const a = pick(r, [3.5, 4.2, 5.0, 6.4]), e = pick(r, [1.6, 2.7, 3.3, 4.8]), b = r1(a + e);
+          return typed('S3.5-diff', 'A spring is ⟦' + a.toFixed(1) + ' cm⟧ long. With a load it is ⟦' + b.toFixed(1) + ' cm⟧. Find the extension.', 'cm', e,
+            [['extension', 'new − old length'], ['extension', b.toFixed(1) + ' − ' + a.toFixed(1)], ['extension', num(e) + ' cm']], { key: 'sp' + a + e, group: 'springs' });
+        }
+        const a = pick(r, [18, 21, 23, 24]), e = pick(r, [6, 9, 12, 15]), b = a + e;
+        return typed('S3.5-diff', 'Water starts at ⟦' + a + ' °C⟧ and ends at ⟦' + b + ' °C⟧. Find the temperature rise.', '°C', e,
+          [['rise', 'end − start'], ['rise', b + ' − ' + a], ['rise', e + ' °C']], { key: 'th' + a + e, group: 'heaters' });
+      },
+      many(r) {
+        if (r() < 0.5) {
+          const t = pick(r, [1.42, 1.25, 0.86, 1.6]), n = pick(r, [10, 20]), tot = r2(t * n);
+          return typed('S3.5-many', (n === 10 ? 'Ten' : 'Twenty') + ' swings of a pendulum take ⟦' + num(tot) + ' s⟧. Find the time for one swing.', 's', t,
+            [['one swing', 'total time ÷ ' + n], ['one swing', num(tot) + ' ÷ ' + n], ['one swing', num(t) + ' s']], { key: 'pe' + t + n, group: 'pendulum' });
+        }
+        const T = pick(r, [9.6, 8.4, 11.2, 10.5]), t = r3(T / 100);
+        return typed('S3.5-many', 'A stack of 100 sheets of paper is ⟦' + num(T) + ' mm⟧ thick. Find the thickness of one sheet.', 'mm', t,
+          [['one sheet', 'stack ÷ 100'], ['one sheet', num(T) + ' ÷ 100'], ['one sheet', num(t) + ' mm']], { key: 'pa' + T, group: 'many' });
+      },
+      how(r) { return from(r, 'S3.5-how', [
+        ['Which says exactly how to read the length of the spring?', [['Read the bottom of the spring with your eye level with it'], ['Avoid parallax error when the length is read', 'Say how: eye level with the bottom of the spring'], ['Read the length of the spring very carefully', 'Too vague: say how'], ['Use a ruler to read the length of the spring at each load', 'Say how the ruler is read: eye level, same point each time']], 'parallax'],
+        ['Which says exactly how to measure the thickness of a sheet of paper?', [['Measure a stack of 100 sheets and divide by 100'], ['Measure one sheet very carefully with a ruler', 'One sheet is far thinner than a millimetre mark'], ['Measure one sheet three times and find the mean', 'Each reading is still too small to read'], ['Measure the thickness of one sheet by eye', 'Too vague: say how']], 'many'],
+        ['Which says exactly how to find the volume of an irregular stone?', [['Lower it into water and read the rise in the level'], ['Measure the length, width and height with a ruler', 'An irregular stone has no sides to measure'], ['Find the mass of the stone on a balance', 'A balance gives the mass, not the volume'], ['Estimate the volume of the stone by eye', 'Too vague: say how']], 'density'],
+        ['Which says exactly how to measure the diameter of a wire?', [['Measure it in several places and find the mean'], ['Measure it once, as carefully as you can', 'One reading may hit a thin or thick spot'], ['Measure the length of the wire instead', 'Length is not diameter'], ['Look at it closely under a lamp to judge how thick it is', 'Too vague: say how']], 'wire']
+      ]); }
+    }
+  };
+  C['S3.6'] = {
+    id: 'S3.6', name: 'Accuracy, precision and uncertainty', point: 'S3.6',
+    T: {
+      terms(r) { return from(r, 'S3.6-terms', [
+        ['Readings that are close to each other are…', [['precise'], ['accurate', 'Accurate means close to the true value'], ['valid', 'Valid means it measures what it sets out to'], ['anomalous', 'An anomaly is a reading that does not fit']], 'precise'],
+        ['A reading close to the true value is…', [['accurate'], ['precise', 'Precise means close to each other'], ['repeatable', 'Repeatable means the same when you do it again'], ['anomalous', 'An anomaly is a reading that does not fit']], 'accurate'],
+        ['A balance reads 0.2 g with nothing on it. It has a…', [['zero error'], ['random error', 'A random error scatters readings both ways'], ['parallax error', 'Parallax comes from where the eye is'], ['resolution', 'Resolution is the smallest change it shows']], 'zero'],
+        ['The smallest change an instrument can show is its…', [['resolution'], ['accuracy', 'Accuracy means close to the true value'], ['range', 'The range is the spread of the values'], ['zero error', 'A zero error is a reading with nothing there']]],
+        ['An experiment that measures what it sets out to measure is…', [['valid'], ['precise', 'Precise means the readings are close to each other'], ['accurate', 'Accurate means close to the true value'], ['repeatable', 'Repeatable means the same when you do it again']]]
+      ]); },
+      judge(r) { return from(r, 'S3.6-judge', [
+        ['Which describes these readings?', [['Precise but not accurate'], ['Accurate but not precise', 'They are close together, but far from 9.8'], ['Accurate and precise', 'They are close together, but far from 9.8'], ['Neither accurate nor precise', 'They are close together, so they are precise']], [INV('True value: 9.8 m/s². Readings: 9.1, 9.2, 9.1 m/s².')], 'precise'],
+        ['Which describes these readings?', [['Accurate but not precise'], ['Precise but not accurate', 'They are spread out, but their mean is 9.8'], ['Accurate and precise', 'They are spread out, so they are not precise'], ['Neither accurate nor precise', 'Their mean is 9.8, so they are accurate']], [INV('True value: 9.8 m/s². Readings: 9.0, 10.5, 9.9 m/s².')], 'accurate'],
+        ['Which describes these readings?', [['Accurate and precise'], ['Precise but not accurate', 'Their mean is close to 9.8 too'], ['Accurate but not precise', 'They are close together too'], ['Neither accurate nor precise', 'They are close together and close to 9.8']], [INV('True value: 9.8 m/s². Readings: 9.8, 9.7, 9.8 m/s².')]],
+        ['Which describes these readings?', [['Neither accurate nor precise'], ['Precise but not accurate', 'They are spread out, so they are not precise'], ['Accurate but not precise', 'Their mean is far from 9.8'], ['Accurate and precise', 'They are spread out and far from 9.8']], [INV('True value: 9.8 m/s². Readings: 7.9, 8.8, 8.3 m/s².')]]
+      ]); },
+      zero(r) {
+        const z = pick(r, [0.2, 0.3, 0.5, -0.2, -0.3]), m = pick(r, [24.6, 31.8, 52.4, 18.7]), R = r1(m + z);
+        const zs = z < 0 ? '−' + num(-z) : num(z);
+        return typed('S3.6-zero', 'A balance reads ⟦' + zs + ' g⟧ with nothing on it. A stone reads ⟦' + num(R) + ' g⟧. Find its true mass.', 'g', m,
+          [['mass', 'reading − zero reading'], ['mass', num(R) + ' − ' + (z < 0 ? '(' + zs + ')' : zs)], ['mass', num(m) + ' g']], { key: 'z' + z + m, group: 'zero' });
+      },
+      uncert(r) {
+        const [v, u, d] = pick(r, [[[4.1, 4.3, 4.2], 's', 1], [[2.46, 2.50, 2.48], 's', 2], [[12.4, 12.0, 12.2], 'cm', 1], [[0.52, 0.58, 0.55], 'A', 2], [[31, 35, 33], '°C', 0]]);
+        const hi = Math.max(...v), lo = Math.min(...v), h = Math.round((hi - lo) / 2 * 1000) / 1000, f = x => d ? x.toFixed(d) : String(x);
+        return typed('S3.6-uncert', 'Repeats: ' + v.map(x => '⟦' + f(x) + ' ' + u + '⟧').join(', ') + '. Find the uncertainty from the range.', u, h,
+          [['uncertainty', 'range ÷ 2'], ['uncertainty', '(' + f(hi) + ' − ' + f(lo) + ') ÷ 2'], ['uncertainty', num(h) + ' ' + u]], { key: 'u' + v.join(), group: 'uncert' });
+      },
+      error(r) { const O = (t, e) => [['A zero error: every reading is out by the same amount', e[0]], ['A random error: readings scatter either way', e[1]], ['Parallax: the reading depends on where the eye is', e[2]], ['An anomaly: one reading does not fit', e[3]]].map((o, i) => i === t ? [o[0]] : o);
+        const [q, t, why, tag] = pick(r, [
+          ['Every length is measured from the end of a ruler that is worn down by 2 mm.', 0, ['', 'The worn end shifts every reading the same way', 'Where the eye is does not cause it', 'Every reading is affected, not one'], 'ruler'],
+          ['A student times by hand, and the times scatter by about 0.2 s either way.', 1, ['The times scatter, not shift the same way', '', 'Where the eye is does not cause it', 'Every reading scatters, not one'], 'falling'],
+          ['A student reads a measuring cylinder from above the water level.', 2, ['It depends on how the cylinder is read, not its scale', 'It comes from the eye being above the level', '', 'Every reading is affected, not one'], 'parallax'],
+          ['One time out of five is written as 41.2 s instead of 14.2 s.', 3, ['Only one reading is affected', 'Only one reading is affected', 'Where the eye is does not cause it', ''], 'anomaly']
+        ]);
+        const opts = O(t, why), list = [opts[t]].concat(opts.filter((o, i) => i !== t));
+        return Object.assign(choice(r, 'S3.6-error', 'Which kind of error is this?', list, ''), { key: 'S3.6-error' + q, group: tag, fig: card([INV(q)]), fbUnder: true });
+      }
+    }
+  };
+
+  C.S3 = { name: 'Practical skills', points: ['S3.1', 'S3.2', 'S3.3', 'S3.4', 'S3.5', 'S3.6'] };
+  // at least 5 easy, 5 middle and 4 hard kinds in each star, as for the Exam technique stars
+  Object.assign(C.LEVEL, {
+    'S3.1': { which: 1, iv: 1, dv: 1, control: 2, aim: 2, two: 3 }, 'S3.2': { table: 1, repeat: 2, anomaly: 2, values: 3 }, 'S3.3': { hazard: 1, method: 2, improve: 3, gap: 3 },
+    'S3.4': { instrument: 1, meter: 1, best: 2, plan: 3 }, 'S3.5': { where: 1, res: 1, diff: 2, many: 2, how: 2 }, 'S3.6': { terms: 1, judge: 2, zero: 3, uncert: 3, error: 3 } });
+  const S = (id, name, points, o) => C.star(id, name, points, o, 'Practical skills');
+  Object.assign(C.STARS, {
+    K13: S('K13', 'Variables and planning', ['S3.1', 'S3.2', 'S3.3'], { choice: 1, idCap: 1, groupCap: 1, hardFirst: true }),
+    K14: S('K14', 'Measuring well', ['S3.4', 'S3.5', 'S3.6'], { choice: 1, idCap: 1, groupCap: 1, hardFirst: true })
+  });
+})();

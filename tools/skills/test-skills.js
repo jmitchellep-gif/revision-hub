@@ -70,14 +70,14 @@ for (const id in R) for (let s = 1; s <= 400; s++) {
 // Core skill stars (checks-s1.js, skill-stars.js): each built star's Star check and quick check have the right number of questions for
 // every mix, each with an id, nothing repeated, answers short enough to type, the right choice spread over the letters;
 // and every question template of every skill point passes the same checks on its own
-for (const f of ['checks-s1.js', 'checks-s2.js', 'checks-s4.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
+for (const f of ['checks-s1.js', 'checks-s2.js', 'checks-s3.js', 'checks-s4.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(path.join(dir, '..', 'skill-stars.js'), 'utf8').replace(/^var /mg, 'window.'), ctx);
 const window = ctx.window, CK = window.COSMOS_CHECK, ckKeys = {};
 for (const id of Object.keys(CK.STARS)) { const k = window.LK_SKILL_STARS.find((x) => x.id === id);
   if (!k || JSON.stringify(k.pts) !== JSON.stringify(CK.STARS[id].points)) bad.push(id + ': its skill points differ from skill-stars.js'); }
 const builtQs = Object.keys(CK.STARS);
 vm.runInContext(fs.readFileSync(path.join(dir, 'skill-ready.js'), 'utf8'), ctx);
-if (JSON.stringify(window.COSMOS_SKILL_READY) !== JSON.stringify(builtQs)) bad.push('skill-ready.js does not list exactly the stars built: ' + builtQs.join(', '));
+if (JSON.stringify(window.COSMOS_SKILL_READY.slice().sort()) !== JSON.stringify(builtQs.slice().sort())) bad.push('skill-ready.js does not list exactly the stars built: ' + builtQs.join(', '));
 function itemOK(it, pt, w) { n++;
   if (!it.id || it.id.indexOf(pt + '-') !== 0) bad.push(w + ' question without its id: ' + it.stem);
   if (it.type === 'num') { const a = it.exact ? it.exact.replace(/\s/g, '') : String(it.answer); if (/e/.test(a) || a.replace(/[-.]/g, '').length > 7 || !isFinite(it.answer)) bad.push(w + ' answer too long to type: ' + a);
@@ -89,7 +89,7 @@ function itemOK(it, pt, w) { n++;
   if (it.stem.replace(/[⟦⟧]/g, '').length > 90) bad.push(w + ' question too long: ' + it.stem);
   if ((it.stem.match(/⟦/g) || []).length !== (it.stem.match(/⟧/g) || []).length) bad.push(w + ' unmatched ⟦ ⟧: ' + it.stem);
 }
-for (const pt of CK.S1.points.concat(CK.S2.points, CK.S4.points)) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 150; s++) itemOK(CK[pt].T[k](rng(s)), pt, pt + ' ' + k + ' seed ' + s);
+for (const pt of CK.S1.points.concat(CK.S2.points, CK.S3.points, CK.S4.points)) for (const k of Object.keys(CK[pt].T)) for (let s = 1; s <= 150; s++) itemOK(CK[pt].T[k](rng(s)), pt, pt + ' ' + k + ' seed ' + s);
 const kindsAt = (K) => [1, 2, 3].map((l) => K.points.reduce((n, p) => n + Object.keys(CK[p].T).filter((k) => ((CK.LEVEL[p] || {})[k] || 2) === l).length, 0));
 for (const id of builtQs) {
   const K = CK.STARS[id];
